@@ -18201,6 +18201,57 @@
     "streakTeamName": "Edmonton"
    },
    {
+    "id": "nba|401910049|1q|ats|home",
+    "game": "nba|401910049",
+    "date": "2026-11-28",
+    "sport": "nba",
+    "label": "NBA",
+    "slug": "nba",
+    "start": "2026-11-29T01:00Z",
+    "seg": "1q",
+    "segTag": "1Q",
+    "matchup": "Thunder @ Bucks",
+    "href": "nba/matchups/",
+    "market": "ats",
+    "side": "home",
+    "line": 4.5,
+    "price": -120,
+    "title": "Bucks 1Q +4.5",
+    "est": 0.5933,
+    "edge": 0.0478,
+    "agree": 4,
+    "sample": 20,
+    "tier": "B",
+    "tags": [
+     "Dog Hunter",
+     "Streak Rider"
+    ],
+    "streak": 5,
+    "streakTeam": "mil",
+    "angles": [
+     [
+      "Bucks 1Q ATS at +4.5 at home",
+      "10-0"
+     ],
+     [
+      "Bucks 1Q ATS at +4.5, last 8",
+      "6-2"
+     ],
+     [
+      "Thunder\u2019s opponents 1Q ATS at +4.5, Thunder on the road",
+      "8-3"
+     ],
+     [
+      "Bucks 1Q ATS at +4.5, season",
+      "14-6"
+     ]
+    ],
+    "info": "Bucks avg 1Q margin at home: +3.3",
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "Bucks"
+   },
+   {
     "id": "ncaaf|401862843|1h|total|over",
     "game": "ncaaf|401862843",
     "date": "2026-11-28",
@@ -18246,8 +18297,8 @@
      ]
     ],
     "info": "Avg 1H total in their games: North Texas 36.1 \u00b7 UAB 24.5",
-    "status": "pending",
-    "units": null,
+    "status": "L",
+    "units": -1.0,
     "streakTeamName": "UAB"
    },
    {
@@ -18295,56 +18346,6 @@
     "status": "pending",
     "units": null,
     "streakTeamName": "Auburn"
-   },
-   {
-    "id": "nba|401910049|1q|ats|home",
-    "game": "nba|401910049",
-    "date": "2026-11-28",
-    "sport": "nba",
-    "label": "NBA",
-    "slug": "nba",
-    "start": "2026-11-29T01:00Z",
-    "seg": "1q",
-    "segTag": "1Q",
-    "matchup": "Thunder @ Bucks",
-    "href": "nba/matchups/",
-    "market": "ats",
-    "side": "home",
-    "line": 3.5,
-    "price": -102,
-    "title": "Bucks 1Q +3.5",
-    "est": 0.5498,
-    "edge": 0.0448,
-    "agree": 4,
-    "sample": 20,
-    "tier": "B",
-    "tags": [
-     "Dog Hunter"
-    ],
-    "streak": 1,
-    "streakTeam": "mil",
-    "angles": [
-     [
-      "Bucks 1Q ATS at +3.5 at home",
-      "9-1"
-     ],
-     [
-      "Bucks 1Q ATS at +3.5, season",
-      "13-7"
-     ],
-     [
-      "Thunder\u2019s opponents 1Q ATS at +3.5, Thunder on the road",
-      "7-4"
-     ],
-     [
-      "Bucks 1Q ATS at +3.5, last 8",
-      "5-3"
-     ]
-    ],
-    "info": "Bucks avg 1Q margin at home: +3.3",
-    "status": "pending",
-    "units": null,
-    "streakTeamName": "Bucks"
    },
    {
     "id": "ncaaf|401856874|1q|ats|home",
