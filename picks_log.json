@@ -17561,10 +17561,10 @@
     "market": "ml",
     "side": "away",
     "line": null,
-    "price": 140,
+    "price": 144,
     "title": "Kansas 1Q ML",
-    "est": 0.4909,
-    "edge": 0.0743,
+    "est": 0.4857,
+    "edge": 0.0759,
     "agree": 4,
     "sample": 9,
     "tier": "C",
@@ -18073,10 +18073,10 @@
     "market": "ml",
     "side": "away",
     "line": null,
-    "price": 160,
+    "price": 164,
     "title": "Kansas 1H ML",
-    "est": 0.4351,
-    "edge": 0.0505,
+    "est": 0.4306,
+    "edge": 0.0518,
     "agree": 2,
     "sample": 9,
     "tier": "C",
@@ -18115,10 +18115,10 @@
     "market": "ml",
     "side": "away",
     "line": null,
-    "price": 135,
+    "price": 132,
     "title": "Nevada 1Q ML",
-    "est": 0.4753,
-    "edge": 0.0497,
+    "est": 0.4796,
+    "edge": 0.0486,
     "agree": 4,
     "sample": 8,
     "tier": "C",
@@ -18366,10 +18366,10 @@
     "market": "ml",
     "side": "away",
     "line": null,
-    "price": 350,
+    "price": 340,
     "title": "Auburn 1H ML",
-    "est": 0.2681,
-    "edge": 0.0459,
+    "est": 0.2718,
+    "edge": 0.0445,
     "agree": 3,
     "sample": 11,
     "tier": "B",
@@ -18396,6 +18396,102 @@
     "status": "pending",
     "units": null,
     "streakTeamName": "Auburn"
+   },
+   {
+    "id": "ncaaf|401856874|1q|ats|home",
+    "game": "ncaaf|401856874",
+    "date": "2026-11-28",
+    "sport": "ncaaf",
+    "label": "NCAAF",
+    "slug": "college-football",
+    "start": "2026-11-29T02:30Z",
+    "seg": "1q",
+    "segTag": "1Q",
+    "matchup": "Baylor @ Houston",
+    "href": "college-football/matchups/",
+    "market": "ats",
+    "side": "home",
+    "line": -0.5,
+    "price": 120,
+    "title": "Houston 1Q -0.5",
+    "est": 0.4983,
+    "edge": 0.0438,
+    "agree": 3,
+    "sample": 11,
+    "tier": "B",
+    "tags": [
+     "Chalk Eater"
+    ],
+    "streak": 3,
+    "streakTeam": "houston-cougars",
+    "angles": [
+     [
+      "Houston 1Q ATS at -0.5, season",
+      "9-2"
+     ],
+     [
+      "Houston 1Q ATS at -0.5 at home",
+      "4-1"
+     ],
+     [
+      "Houston 1Q ATS at -0.5, last 8",
+      "6-2"
+     ]
+    ],
+    "info": "Houston avg 1Q margin at home: +8.2",
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "Houston"
+   },
+   {
+    "id": "ncaab|401917551|1h|ml|away",
+    "game": "ncaab|401917551",
+    "date": "2026-11-28",
+    "sport": "ncaab",
+    "label": "NCAAB",
+    "slug": "college-basketball",
+    "start": "2026-11-29T03:00Z",
+    "seg": "1h",
+    "segTag": "1H",
+    "matchup": "Loyola Marymount @ UC San Diego",
+    "href": "college-basketball/matchups/",
+    "market": "ml",
+    "side": "away",
+    "line": null,
+    "price": 110,
+    "title": "Loyola Marymount 1H ML",
+    "est": 0.5187,
+    "edge": 0.0425,
+    "agree": 4,
+    "sample": 7,
+    "tier": "C",
+    "tags": [
+     "Dog Hunter"
+    ],
+    "streak": -1,
+    "streakTeam": "loyola-marymount-lions",
+    "angles": [
+     [
+      "UC San Diego\u2019s opponents 1H ML, UC San Diego at home",
+      "3-1"
+     ],
+     [
+      "Loyola Marymount 1H ML, season",
+      "5-2-1"
+     ],
+     [
+      "Loyola Marymount 1H ML, last 8",
+      "5-2-1"
+     ],
+     [
+      "Loyola Marymount 1H ML on the road",
+      "2-1-1"
+     ]
+    ],
+    "info": null,
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "Loyola Marymount"
    }
   ]
  }
