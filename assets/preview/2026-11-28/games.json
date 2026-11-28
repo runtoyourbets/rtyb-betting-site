@@ -252,14 +252,14 @@
     "value": "ncaab:401918961"
    },
    {
-    "label": "NCAAB · Princeton at St. Thomas · 12:00 PM ET",
-    "trends": 7,
-    "value": "ncaab:401920849"
-   },
-   {
     "label": "NCAAB · Siena at Seton Hall · 12:00 PM ET",
     "trends": 6,
     "value": "ncaab:401920890"
+   },
+   {
+    "label": "NCAAB · St. Thomas at Princeton · 12:00 PM ET",
+    "trends": 8,
+    "value": "ncaab:401920849"
    },
    {
     "label": "NCAAF · Louisville at Kentucky · 12:00 PM ET",
@@ -1099,14 +1099,14 @@
     "value": "ncaab:401918961"
    },
    {
-    "label": "Princeton at St. Thomas · 12:00 PM ET",
-    "trends": 7,
-    "value": "ncaab:401920849"
-   },
-   {
     "label": "Siena at Seton Hall · 12:00 PM ET",
     "trends": 6,
     "value": "ncaab:401920890"
+   },
+   {
+    "label": "St. Thomas at Princeton · 12:00 PM ET",
+    "trends": 8,
+    "value": "ncaab:401920849"
    },
    {
     "label": "Alcorn State at Georgia Tech · 1:00 PM ET",
