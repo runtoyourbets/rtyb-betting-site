@@ -76,7 +76,7 @@ class CardsTest(unittest.TestCase):
             # its mirror ("Fade road underdogs") makes the same bets: one card
             self.assertEqual(sum(1 for c in cards if c['mk'] == 'ml' and c['w'] == 18 and c['l'] == 6), 1)
             self.assertFalse(out['slates']['2026-10-30']['frozen'])
-            self.assertIn(['1p', 'ml3', '3-way ML'], out['markets'])
+            self.assertIn(['1p', 'ml3', 'Tie · 3-Way'], out['markets'])
             # once the first game starts the slate is frozen and kept as it was
             later = datetime(2026, 10, 31, 1, tzinfo=timezone.utc)
             d = doc()
