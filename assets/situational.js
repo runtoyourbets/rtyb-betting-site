@@ -789,7 +789,7 @@
       function tileUnits(x) { return unitsOf(sel, x).replace(/^ /, '').replace('class="ts-u', 'class="ts-u ts-du'); }
       var strip = DOW.map(function(d) {
         var x = agg(pools[sel.k].filter(function(e) { return e.c.dow === d[0]; }), [m0])[sel.id];
-        return dayTile(d[1], x, pctOf(x), recOf(sel.id, x), tileUnits(x), d[0] === nd, d[0] === nd ? 'Next game' : '');
+        return dayTile(d[1], x, pctOf(x), recOf(sel.id, x), tileUnits(x), d[0] === nd);
       }).join('');
       h += '<div class="ts-dow"><div class="ts-dow-head"><span class="ts-gl">Day of week</span>' + pills('ts-pills-desk') + '<span class="ts-dow-m">' + esc(sel.head) + '</span></div>' +
         '<p class="ts-note">' + nm + esc(sel.short) + ' record by day of the week.' + pctNote(sel.id) + '</p><div class="ts-strip ts-strip-dow">' + strip + '</div></div>';
