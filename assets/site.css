@@ -2799,7 +2799,6 @@
     .fv.sw-none > .fv-motd { grid-column: 1 / -1; }
     .fv.sw-none > .fv-pair { display: none; }
     .fv.sw-measure > .fv-motd .st-card, .fv.sw-measure > .fv-pair .st-card { flex: none; }
-    .sw-all { display: none; }
   }
   /* Streaks to Watch: the top streak's big block, then one-line rows */
   .sw-list { list-style: none; margin: 0; padding: 0; }
@@ -2817,7 +2816,7 @@
   .sw-line { flex: 1; min-width: 0; }
   .sw-l1 .sk-len { width: 34px; min-width: 0; padding: 3px 0; }
   .sw-next { display: block; margin-top: 2px; font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
-  .sw-all { margin-top: 6px; }
+  .sw-all { margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--border-soft); }
   @media (max-width: 899px) { .sw-more { display: none !important; } }
   /* no games today: "Next games: Fri, Nov 21"; postseason rounds on cards */
   .nx-line { margin: 0; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); color: var(--text-muted); }
