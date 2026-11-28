@@ -373,7 +373,7 @@
    },
    {
     "label": "NCAAB · Ball State at Southern Indiana · 2:00 PM ET",
-    "trends": 2,
+    "trends": 3,
     "value": "ncaab:401911031"
    },
    {
@@ -398,7 +398,7 @@
    },
    {
     "label": "NCAAB · Fordham at Harvard · 2:00 PM ET",
-    "trends": 5,
+    "trends": 6,
     "value": "ncaab:401911202"
    },
    {
@@ -542,11 +542,6 @@
     "value": "ncaaf:401869939"
    },
    {
-    "label": "NCAAB · Buffalo at Towson · 3:30 PM ET",
-    "trends": 5,
-    "value": "ncaab:401911032"
-   },
-   {
     "label": "NCAAB · Merrimack at Hofstra · 3:30 PM ET",
     "trends": 7,
     "value": "ncaab:401924811"
@@ -555,6 +550,11 @@
     "label": "NCAAB · North Texas at Boise State · 3:30 PM ET",
     "trends": 6,
     "value": "ncaab:401929172"
+   },
+   {
+    "label": "NCAAB · Towson at Buffalo · 3:30 PM ET",
+    "trends": 6,
+    "value": "ncaab:401911032"
    },
    {
     "label": "NCAAF · Georgia Tech at Georgia · 3:30 PM ET",
@@ -608,7 +608,7 @@
    },
    {
     "label": "NHL · Montreal Canadiens at Vegas Golden Knights · 4:00 PM ET",
-    "trends": 11,
+    "trends": 9,
     "value": "nhl:2026020415"
    },
    {
@@ -673,7 +673,7 @@
    },
    {
     "label": "NBA · Orlando Magic at Washington Wizards · 5:00 PM ET",
-    "trends": 15,
+    "trends": 14,
     "value": "nba:401910046"
    },
    {
@@ -907,8 +907,8 @@
     "value": "ncaaf:401860927"
    },
    {
-    "label": "NCAAB · Creighton at Louisville · 10:30 PM ET",
-    "trends": 5,
+    "label": "NCAAB · Louisville at Creighton · 10:30 PM ET",
+    "trends": 6,
     "value": "ncaab:401920536"
    },
    {
@@ -936,7 +936,7 @@
   "games": [
    {
     "label": "Orlando Magic at Washington Wizards · 5:00 PM ET",
-    "trends": 15,
+    "trends": 14,
     "value": "nba:401910046"
    },
    {
@@ -1145,7 +1145,7 @@
    },
    {
     "label": "Ball State at Southern Indiana · 2:00 PM ET",
-    "trends": 2,
+    "trends": 3,
     "value": "ncaab:401911031"
    },
    {
@@ -1170,7 +1170,7 @@
    },
    {
     "label": "Fordham at Harvard · 2:00 PM ET",
-    "trends": 5,
+    "trends": 6,
     "value": "ncaab:401911202"
    },
    {
@@ -1259,11 +1259,6 @@
     "value": "ncaab:401929048"
    },
    {
-    "label": "Buffalo at Towson · 3:30 PM ET",
-    "trends": 5,
-    "value": "ncaab:401911032"
-   },
-   {
     "label": "Merrimack at Hofstra · 3:30 PM ET",
     "trends": 7,
     "value": "ncaab:401924811"
@@ -1272,6 +1267,11 @@
     "label": "North Texas at Boise State · 3:30 PM ET",
     "trends": 6,
     "value": "ncaab:401929172"
+   },
+   {
+    "label": "Towson at Buffalo · 3:30 PM ET",
+    "trends": 6,
+    "value": "ncaab:401911032"
    },
    {
     "label": "Austin Peay at Furman · 4:00 PM ET",
@@ -1404,8 +1404,8 @@
     "value": "ncaab:401917551"
    },
    {
-    "label": "Creighton at Louisville · 10:30 PM ET",
-    "trends": 5,
+    "label": "Louisville at Creighton · 10:30 PM ET",
+    "trends": 6,
     "value": "ncaab:401920536"
    }
   ],
@@ -1910,7 +1910,7 @@
   "games": [
    {
     "label": "Montreal Canadiens at Vegas Golden Knights · 4:00 PM ET",
-    "trends": 11,
+    "trends": 9,
     "value": "nhl:2026020415"
    },
    {

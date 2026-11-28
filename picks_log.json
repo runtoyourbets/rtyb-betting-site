@@ -17686,6 +17686,48 @@
     "streakTeamName": "Stonehill"
    },
    {
+    "id": "ncaab|401922224|1h|ml|away",
+    "game": "ncaab|401922224",
+    "date": "2026-11-28",
+    "sport": "ncaab",
+    "label": "NCAAB",
+    "slug": "college-basketball",
+    "start": "2026-11-28T19:00Z",
+    "seg": "1h",
+    "segTag": "1H",
+    "matchup": "North Florida @ Columbia",
+    "href": "college-basketball/matchups/",
+    "market": "ml",
+    "side": "away",
+    "line": null,
+    "price": 400,
+    "title": "North Florida 1H ML",
+    "est": 0.2593,
+    "edge": 0.0593,
+    "agree": 2,
+    "sample": 8,
+    "tier": "C",
+    "tags": [
+     "Dog Hunter"
+    ],
+    "streak": 1,
+    "streakTeam": "north-florida-ospreys",
+    "angles": [
+     [
+      "North Florida 1H ML, season",
+      "5-3"
+     ],
+     [
+      "North Florida 1H ML, last 8",
+      "5-3"
+     ]
+    ],
+    "info": null,
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "North Florida"
+   },
+   {
     "id": "ncaaf|401858541|1h|ml|away",
     "game": "ncaaf|401858541",
     "date": "2026-11-28",
@@ -17730,48 +17772,6 @@
     "status": "pending",
     "units": null,
     "streakTeamName": "Washington"
-   },
-   {
-    "id": "ncaab|401922224|1h|ml|away",
-    "game": "ncaab|401922224",
-    "date": "2026-11-28",
-    "sport": "ncaab",
-    "label": "NCAAB",
-    "slug": "college-basketball",
-    "start": "2026-11-28T19:00Z",
-    "seg": "1h",
-    "segTag": "1H",
-    "matchup": "North Florida @ Columbia",
-    "href": "college-basketball/matchups/",
-    "market": "ml",
-    "side": "away",
-    "line": null,
-    "price": 380,
-    "title": "North Florida 1H ML",
-    "est": 0.2659,
-    "edge": 0.0575,
-    "agree": 2,
-    "sample": 8,
-    "tier": "C",
-    "tags": [
-     "Dog Hunter"
-    ],
-    "streak": 1,
-    "streakTeam": "north-florida-ospreys",
-    "angles": [
-     [
-      "North Florida 1H ML, season",
-      "5-3"
-     ],
-     [
-      "North Florida 1H ML, last 8",
-      "5-3"
-     ]
-    ],
-    "info": null,
-    "status": "pending",
-    "units": null,
-    "streakTeamName": "North Florida"
    },
    {
     "id": "ncaaf|401871063|1h|ml|home",
