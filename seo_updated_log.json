@@ -25,16 +25,16 @@
  },
  "pages": {
   "/": {
-   "hash": "35a8aa091221e55acd0e0089a76bdb18fff10730",
-   "updated": "2026-11-28T13:42:10Z"
+   "hash": "3e0667f4f2b545d74cafa83ac2f8f7110ea8386e",
+   "updated": "2026-11-28T13:55:04Z"
   },
   "college-basketball/": {
    "hash": "0143cbe2e09ef91889a33f6d9c92e84a0d983fcb",
    "updated": "2026-11-28T13:22:28Z"
   },
   "college-football/": {
-   "hash": "0d50f637b5ba9c7c6cf17a5f0cfd51a07000de0a",
-   "updated": "2026-11-28T13:02:17Z"
+   "hash": "9121da59b4515c6c6c15c027fdcdb4276d2b4e0c",
+   "updated": "2026-11-28T13:55:04Z"
   },
   "mlb/": {
    "hash": "1fe16aaf575b57479f48f45224fe5c4238c744f4",

@@ -17612,10 +17612,10 @@
     "market": "ml",
     "side": "home",
     "line": null,
-    "price": 164,
+    "price": 160,
     "title": "UCLA 1H ML",
-    "est": 0.4463,
-    "edge": 0.0675,
+    "est": 0.4509,
+    "edge": 0.0663,
     "agree": 3,
     "sample": 8,
     "tier": "C",
@@ -17686,52 +17686,6 @@
     "streakTeamName": "Stonehill"
    },
    {
-    "id": "ncaaf|401858541|1h|ml|away",
-    "game": "ncaaf|401858541",
-    "date": "2026-11-28",
-    "sport": "ncaaf",
-    "label": "NCAAF",
-    "slug": "college-football",
-    "start": "2026-11-29T00:30Z",
-    "seg": "1h",
-    "segTag": "1H",
-    "matchup": "Washington @ Oregon",
-    "href": "college-football/matchups/",
-    "market": "ml",
-    "side": "away",
-    "line": null,
-    "price": 285,
-    "title": "Washington 1H ML",
-    "est": 0.3167,
-    "edge": 0.057,
-    "agree": 3,
-    "sample": 9,
-    "tier": "C",
-    "tags": [
-     "Dog Hunter"
-    ],
-    "streak": 0,
-    "streakTeam": "washington-huskies",
-    "angles": [
-     [
-      "Oregon\u2019s opponents 1H ML, Oregon at home",
-      "4-2"
-     ],
-     [
-      "Washington 1H ML on the road",
-      "2-1-1"
-     ],
-     [
-      "Washington 1H ML, season",
-      "5-4-2"
-     ]
-    ],
-    "info": null,
-    "status": "pending",
-    "units": null,
-    "streakTeamName": "Washington"
-   },
-   {
     "id": "ncaaf|401858543|1h|ats|home",
     "game": "ncaaf|401858543",
     "date": "2026-11-28",
@@ -17746,10 +17700,10 @@
     "market": "ats",
     "side": "home",
     "line": 3.5,
-    "price": -110,
+    "price": -108,
     "title": "UCLA 1H +3.5",
-    "est": 0.5804,
-    "edge": 0.0566,
+    "est": 0.577,
+    "edge": 0.0578,
     "agree": 4,
     "sample": 11,
     "tier": "B",
@@ -17781,6 +17735,52 @@
     "status": "pending",
     "units": null,
     "streakTeamName": "UCLA"
+   },
+   {
+    "id": "ncaaf|401858541|1h|ml|away",
+    "game": "ncaaf|401858541",
+    "date": "2026-11-28",
+    "sport": "ncaaf",
+    "label": "NCAAF",
+    "slug": "college-football",
+    "start": "2026-11-29T00:30Z",
+    "seg": "1h",
+    "segTag": "1H",
+    "matchup": "Washington @ Oregon",
+    "href": "college-football/matchups/",
+    "market": "ml",
+    "side": "away",
+    "line": null,
+    "price": 290,
+    "title": "Washington 1H ML",
+    "est": 0.3142,
+    "edge": 0.0577,
+    "agree": 3,
+    "sample": 9,
+    "tier": "C",
+    "tags": [
+     "Dog Hunter"
+    ],
+    "streak": 0,
+    "streakTeam": "washington-huskies",
+    "angles": [
+     [
+      "Oregon\u2019s opponents 1H ML, Oregon at home",
+      "4-2"
+     ],
+     [
+      "Washington 1H ML on the road",
+      "2-1-1"
+     ],
+     [
+      "Washington 1H ML, season",
+      "5-4-2"
+     ]
+    ],
+    "info": null,
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "Washington"
    },
    {
     "id": "ncaaf|401871063|1h|ml|home",
