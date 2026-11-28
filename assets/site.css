@@ -2992,6 +2992,28 @@
   .h2h-x { overflow-x: auto; }
   .h2h-x tbody th, .h2h-x td:not(.num) { white-space: normal; }
   .h2h-2col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  /* starter lists (H2H Goalies / Pitchers, team page By Starting Goalie): desktop a
+     row per starter under one label row; phones each starter stacked, his cells
+     2-up with their own labels; never wider than the screen */
+  .gl-teams { display: grid; gap: 12px; }
+  .gl-teams .st-head h4 { display: flex; align-items: center; gap: 6px; }
+  .gl-list { display: grid; }
+  .gl-row { display: grid; grid-template-columns: minmax(150px, 1.4fr) repeat(var(--gl-n), minmax(0, 1fr)); gap: var(--cell-gap); align-items: center; padding: 10px 0; border-top: 1px solid var(--border-soft); }
+  .gl-row.gl-head { border-top: 0; padding-top: 0; }
+  .gl-who { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .gl-nm { font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); color: var(--text); }
+  .gl-gp { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
+  .gl-c { text-align: right; min-width: 0; }
+  .gl-head .gl-who, .gl-head .gl-c { color: var(--text-muted); }
+  .gl-l { display: none; }
+  @media (max-width: 640px) {
+    .gl-head { display: none; }
+    .gl-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; align-items: stretch; }
+    .gl-row:first-child + .gl-row { border-top: 0; padding-top: 0; }
+    .gl-who { grid-column: 1 / -1; flex-direction: row; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; }
+    .gl-c { text-align: left; display: flex; flex-direction: column; gap: 2px; padding: 6px 8px; background: var(--cell); border-radius: var(--cell-radius); }
+    .gl-l { display: block; color: var(--text-muted); }
+  }
   .h2h-2col .st-head h4 { display: flex; align-items: center; gap: 6px; }
   .h2h-l5h { margin-top: 14px; }
   .h2h-l5 { display: flex; gap: var(--cell-gap); }

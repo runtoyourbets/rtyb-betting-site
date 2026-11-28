@@ -17886,10 +17886,10 @@
     "market": "ml",
     "side": "home",
     "line": null,
-    "price": 425,
+    "price": 440,
     "title": "Missouri State 1H ML",
-    "est": 0.2469,
-    "edge": 0.0564,
+    "est": 0.2429,
+    "edge": 0.0578,
     "agree": 2,
     "sample": 10,
     "tier": "B",
@@ -17912,6 +17912,54 @@
     "status": "pending",
     "units": null,
     "streakTeamName": "Missouri State"
+   },
+   {
+    "id": "ncaaf|401858314|1q|ats|home",
+    "game": "ncaaf|401858314",
+    "date": "2026-11-28",
+    "sport": "ncaaf",
+    "label": "NCAAF",
+    "slug": "college-football",
+    "start": "2026-11-28T17:00Z",
+    "seg": "1q",
+    "segTag": "1Q",
+    "matchup": "Notre Dame @ Syracuse",
+    "href": "college-football/matchups/",
+    "market": "ats",
+    "side": "home",
+    "line": 6.5,
+    "price": 124,
+    "title": "Syracuse 1Q +6.5",
+    "est": 0.5038,
+    "edge": 0.0574,
+    "agree": 3,
+    "sample": 11,
+    "tier": "B",
+    "tags": [
+     "Dog Hunter",
+     "Streak Rider",
+     "Early Bird"
+    ],
+    "streak": 4,
+    "streakTeam": "syracuse-orange",
+    "angles": [
+     [
+      "Syracuse 1Q ATS at +6.5 at home",
+      "5-0"
+     ],
+     [
+      "Syracuse 1Q ATS at +6.5, last 8",
+      "7-1"
+     ],
+     [
+      "Syracuse 1Q ATS at +6.5, season",
+      "9-2"
+     ]
+    ],
+    "info": "Syracuse avg 1Q margin at home: +1.4",
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "Syracuse"
    },
    {
     "id": "ncaaf|401858543|1h|ats|home",
@@ -17963,52 +18011,6 @@
     "status": "pending",
     "units": null,
     "streakTeamName": "UCLA"
-   },
-   {
-    "id": "nba|401910050|1h|ml|away",
-    "game": "nba|401910050",
-    "date": "2026-11-28",
-    "sport": "nba",
-    "label": "NBA",
-    "slug": "nba",
-    "start": "2026-11-29T01:30Z",
-    "seg": "1h",
-    "segTag": "1H",
-    "matchup": "76ers @ Rockets",
-    "href": "nba/matchups/",
-    "market": "ml",
-    "side": "away",
-    "line": null,
-    "price": 310,
-    "title": "76ers 1H ML",
-    "est": 0.2975,
-    "edge": 0.0536,
-    "agree": 3,
-    "sample": 18,
-    "tier": "B",
-    "tags": [
-     "Dog Hunter"
-    ],
-    "streak": 2,
-    "streakTeam": "phi",
-    "angles": [
-     [
-      "76ers 1H ML, last 8",
-      "5-1-2"
-     ],
-     [
-      "76ers 1H ML, season",
-      "12-6-2"
-     ],
-     [
-      "76ers 1H ML on the road",
-      "6-3"
-     ]
-    ],
-    "info": null,
-    "status": "pending",
-    "units": null,
-    "streakTeamName": "76ers"
    }
   ]
  }
