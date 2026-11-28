@@ -14,10 +14,10 @@
    {
     "date": "2026-11-28",
     "headline": "East Carolina Has Stayed Under the First Quarter Total 11 of 11",
-    "live": false,
+    "live": true,
     "page": "admin/preview/all-2026-11-28/",
-    "path": "content/drafts/all-preview-2026-11-28.md",
-    "published": null,
+    "path": "content/published/all-preview-2026-11-28.md",
+    "published": "2026-11-28T17:04:34Z",
     "week": null,
     "written": "2026-11-28T13:07Z"
    },
@@ -86,10 +86,10 @@
    {
     "date": "2026-11-28",
     "headline": "Bucks Have Gone Under the First Quarter Total 85% (17-3)",
-    "live": false,
+    "live": true,
     "page": "admin/preview/nba-2026-11-28/",
-    "path": "content/drafts/nba-preview-2026-11-28.md",
-    "published": null,
+    "path": "content/published/nba-preview-2026-11-28.md",
+    "published": "2026-11-28T17:04:43Z",
     "week": null,
     "written": "2026-11-28T13:05Z"
    },
@@ -148,10 +148,10 @@
    {
     "date": "2026-11-28",
     "headline": "Le Moyne at Niagara: Back-to-Back Games Go Over 60% of the Time",
-    "live": false,
+    "live": true,
     "page": "admin/preview/ncaab-2026-11-28/",
-    "path": "content/drafts/ncaab-preview-2026-11-28.md",
-    "published": null,
+    "path": "content/published/ncaab-preview-2026-11-28.md",
+    "published": "2026-11-28T17:04:47Z",
     "week": null,
     "written": "2026-11-28T13:06Z"
    },
@@ -264,10 +264,10 @@
    {
     "date": "2026-11-28",
     "headline": "Both Teams to Score No Has Hit 82% in Oilers First Periods",
-    "live": false,
+    "live": true,
     "page": "admin/preview/nhl-2026-11-28/",
-    "path": "content/drafts/nhl-preview-2026-11-28.md",
-    "published": null,
+    "path": "content/published/nhl-preview-2026-11-28.md",
+    "published": "2026-11-28T17:04:39Z",
     "week": null,
     "written": "2026-11-28T13:03Z"
    },
