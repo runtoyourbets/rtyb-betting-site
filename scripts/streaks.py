@@ -390,10 +390,37 @@ def build(sp, today=None):
     return out
 
 
+SNAP_V = 1   # bump to rewrite every day's snapshot (a change to what build() writes)
+
+
 def write_data(sp, today=None):
     doc = build(sp, today)
     sport_build.write_json(os.path.join(ROOT, sp['slug'], 'streaks.json'), doc)
+    write_days(sp, today or datetime.now(sport_build.ET).date())
     return doc
+
+
+def write_days(sp, today):
+    """{slug}/streaks/{day}.json: the page as it stood on each past day of
+    this season (?date=2026-11-22; Chris, Nov 28). A past day never changes,
+    so each is written once (again only when SNAP_V moves)."""
+    if not sports.in_season(sp, today):
+        return
+    docs = due_factor.docs(sp)
+    days = sorted((docs[0][0].get('games') or {}) if docs else {})
+    if not days:
+        return
+    folder = os.path.join(ROOT, sp['slug'], 'streaks')
+    os.makedirs(folder, exist_ok=True)
+    d = datetime.strptime(days[0], '%Y-%m-%d').date()
+    while d < today:
+        path = os.path.join(folder, f'{d.isoformat()}.json')
+        old = front.read_json(path, None) if os.path.exists(path) else None
+        if not old or old.get('v') != SNAP_V:
+            snap = build(sp, d)
+            snap['v'] = SNAP_V
+            sport_build.write_json(path, snap)
+        d += timedelta(days=1)
 
 
 # ---------------------------------------------------------------- words
