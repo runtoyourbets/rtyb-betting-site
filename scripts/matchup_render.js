@@ -234,7 +234,15 @@
   // Side by Side, Head to Head, Situational Spots, Scoring, Game Logs,
   // Goalies / Pitchers, About), then the Preview link.
   var SECTIONS = [];
-  function register(id, fn, full) { SECTIONS.push({ id: id, fn: fn, full: !!full }); }
+  // the page's order (Chris's spec): 2 Game card · 3 Odds / Results · 4 Streaks · 5 Trends · 6 Side by
+  // Side · 7 Head to Head · 8 Situational Spots · 9 Scoring by Segment · 10 Game Logs · 11 Goalies /
+  // Starting Pitchers · 12 About this matchup (then the Preview link, Betting Guides)
+  var ORDER = ['game', 'odds', 'streaks', 'trends', 'sbs', 'h2h', 'spots', 'scoring', 'logs', 'starters', 'about'];
+  // full: only pairs with a game near today (the rest get the parts that rarely change)
+  function register(id, fn, full) {
+    SECTIONS.push({ id: id, fn: fn, full: !!full });
+    SECTIONS.sort(function(x, y) { return ORDER.indexOf(x.id) - ORDER.indexOf(y.id); });
+  }
 
 
   // ------------------------------------------------------------ small words
@@ -678,6 +686,202 @@
     return section('trends', 'Trends', body, { link: [ctx.root + ctx.slug + '/trends/', 'All ' + name + ' trends'] });
   }
   register('trends', trendsSec, true);
+
+
+  // ------------------------------------------------------------ team records (the team pages' rules)
+  function fbUnits(r) { return r === 'W' ? 0.9091 : r === 'L' ? -1 : 0; }   // -110 when only the line was saved
+  // one team's result in a market: {r: W | L | T, u}; records count only games with a line
+  function bet(g, k, m, slug) {
+    var r = segRes(g, k);
+    if (!r || !r.sc || r.na) return null;
+    var home = g.home === slug, i = home ? 1 : 0, u = r.u || {}, o = segOdds(g, k) || {};
+    function side(x) { if (!x || x === 'NA') return null; x = home ? flipRes(x) : x; return x === 'P' ? 'T' : x; }
+    if (m === 'ml3') { var su3 = r.su; if (!su3 || su3 === 'NA' || !o.ml3) return null; return { r: su3 === 'T' || su3 === 'P' ? 'W' : 'L', u: u.ml3 ? u.ml3[2] : null }; }
+    if (m === 'ml') { if (!u.su && !o.ml) return null; var x = side(r.su); return x ? { r: x, u: u.su ? u.su[i] : null } : null; }
+    if (m === 'ats') { if (!o.ats && !u.ats) return null; var a = side(r.ats); return a ? { r: a, u: u.ats ? u.ats[i] : fbUnits(a) } : null; }
+    if (m === 'total') {
+      if (!r.tot || r.tot === 'NA' || (!o.total && !u.tot)) return null;
+      var t = { O: 'W', U: 'L', P: 'T' }[r.tot];
+      return { r: t, u: u.tot ? u.tot[0] : fbUnits(t) };
+    }
+    if (m === 'btts') return r.btts === 'Y' || r.btts === 'N' ? { r: r.btts === 'Y' ? 'W' : 'L', u: u.btts ? u.btts[0] : null } : null;
+    if (m === 'rfi') return r.rfi === 'Y' || r.rfi === 'N' ? { r: r.rfi === 'N' ? 'W' : 'L', u: u.rfi ? u.rfi[1] : null } : null;
+    return null;
+  }
+  function agg(games, slug, k, m, side) {
+    var a = { w: 0, l: 0, t: 0, gp: 0, units: 0, priced: 0 };
+    games.forEach(function(g) {
+      if ((side === 'home' && g.home !== slug) || (side === 'away' && g.away !== slug)) return;
+      var b = bet(g, k, m, slug);
+      if (!b) return;
+      a.gp++;
+      if (b.r === 'W') a.w++; else if (b.r === 'L') a.l++; else a.t++;
+      if (b.u != null) { a.units += b.u; a.priced++; }
+    });
+    var d = m === 'ml3' ? a.w + a.l + a.t : a.w + a.l;   // ties and pushes stay out of the % (the Tie bet counts every game)
+    a.pct = d ? a.w / d : null;
+    a.tiePct = a.gp ? a.t / a.gp : null;
+    return a;
+  }
+  // a team's finished games, oldest first: this season, else (no game played yet) last season's
+  function teamFinals(ctx, slug) {
+    ctx._tf = ctx._tf || {};
+    if (ctx._tf[slug]) return ctx._tf[slug];
+    var cur = allGames(ctx.D.games).filter(function(x) { return x.g.state === 'final' && (x.g.away === slug || x.g.home === slug); });
+    var out = { list: cur, last: false };
+    if (!cur.length) out = { list: allGames(ctx.prev).filter(function(x) { return x.g.state === 'final' && (x.g.away === slug || x.g.home === slug); }), last: true };
+    return (ctx._tf[slug] = out);
+  }
+  function recTxt(a, m) {
+    if (!a.gp) return '-';
+    if (m === 'ml' && ctx_ties(a)) return a.w + '-' + a.l + '-' + a.t;
+    return a.w + '-' + a.l + (a.t ? '-' + a.t : '');
+  }
+  function ctx_ties(a) { return a.t > 0; }
+  function ordinal(n) { var s = ['th', 'st', 'nd', 'rd'], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
+  // the team's rank in the league by % in a market (this season, 1st = the highest)
+  function leagueRank(ctx, slug, k, m) {
+    ctx._rk = ctx._rk || {};
+    var key = k + '|' + m;
+    if (!ctx._rk[key]) {
+      var rows = Object.keys(ctx.D.teams).map(function(t) {
+        var tf = teamFinals(ctx, t);
+        return tf.last ? null : { t: t, a: agg(tf.list.map(function(x) { return x.g; }), t, k, m, 'all') };
+      }).filter(function(r) { return r && r.a.pct != null && r.a.gp >= 3; });
+      rows.sort(function(p, q) { return q.a.pct - p.a.pct; });
+      var out = {}, prev = null, rank = 0;
+      rows.forEach(function(r, i) { if (prev === null || r.a.pct !== prev) rank = i + 1; prev = r.a.pct; out[r.t] = rank; });
+      ctx._rk[key] = out;
+    }
+    return ctx._rk[key][slug] || null;
+  }
+  function pctTxt(x) { return x == null ? '-' : Math.round(x * 100) + '%'; }
+  // "58% (11-8) +2.30u"; NHL 1P ML: "4-1-11 · Win 80% · Tie 69%"
+  function recordHtml(a, m, k, ctx) {
+    if (!a.gp) return '-';
+    if (m === 'ml' && ctx.sport === 'nhl' && k !== 'game') {
+      return '<span class="nw">' + a.w + '-' + a.l + '-' + a.t + '</span> · Win ' + pctTxt(a.pct) + ' · Tie ' + pctTxt(a.tiePct) + (a.priced ? ' ' + unitsHtml(a.units) : '');
+    }
+    return pctTxt(a.pct) + ' <span class="mx-rec nw">(' + recTxt(a, m) + ')</span>' + (a.priced ? ' ' + unitsHtml(a.units) : '');
+  }
+  function pairOrder(st, a, b) { var g = st.game && st.game.g; return g ? [g.away, g.home] : [a, b]; }
+  function segsWithData(ctx, ks, has) { return ks.filter(has); }
+
+  // ------------------------------------------------------------ 6. SIDE BY SIDE
+  function sideBySide(ctx, a, b, st) {
+    var t = pairOrder(st, a, b), neu = neutral(st.game && st.game.g);
+    var A = teamFinals(ctx, t[0]), B = teamFinals(ctx, t[1]);
+    if (!A.list.length && !B.list.length) return '';
+    var ga = A.list.map(function(x) { return x.g; }), gb = B.list.map(function(x) { return x.g; });
+    var ks = SPORTS[ctx.sport].segs.filter(function(k) {
+      return markets(ctx.sport, k).some(function(m) { return agg(ga, t[0], k, m, 'all').gp || agg(gb, t[1], k, m, 'all').gp; });
+    });
+    if (!ks.length) return '';
+    var head = '<div class="mx-sbs-h"><span class="mx-sw mx-sw-a">' + badge(ctx, t[0], 20) + nameHtml(ctx, t[0]) + '</span><span class="mx-sw mx-sw-h">' + nameHtml(ctx, t[1]) + badge(ctx, t[1], 20) + '</span></div>';
+    var panes = ks.map(function(k, i) {
+      var blocks = markets(ctx.sport, k).map(function(m) {
+        var xa = agg(ga, t[0], k, m, 'all'), xb = agg(gb, t[1], k, m, 'all');
+        if (!xa.gp && !xb.gp) return '';
+        var ra = A.last ? null : leagueRank(ctx, t[0], k, m), rb = B.last ? null : leagueRank(ctx, t[1], k, m);
+        var sa = neu ? null : agg(ga, t[0], k, m, 'away'), sb = neu ? null : agg(gb, t[1], k, m, 'home');
+        var what = { total: ' · Over %', btts: ' · Yes %', ml3: ' · Tie %', rfi: ' · NRFI %' }[m] || '';
+        return mirror({ label: mktName(ctx.sport, k, m) + what, a: xa.pct, b: xb.pct,
+          away: { v: recordHtml(xa, m, k, ctx), rank: ra ? ordinal(ra) : '', sub: sa && sa.gp ? 'Away ' + recordHtml(sa, m, k, ctx) : '' },
+          home: { v: recordHtml(xb, m, k, ctx), rank: rb ? ordinal(rb) : '', sub: sb && sb.gp ? 'Home ' + recordHtml(sb, m, k, ctx) : '' } });
+      }).join('');
+      return pane('sbs', k, i === 0, blocks);
+    }).join('');
+    var note = A.last || B.last ? '<p class="mx-sub">' + [A, B].map(function(x, i) { return x.last ? esc(code(ctx, t[i])) + ': last season (no game yet this season)' : ''; }).filter(Boolean).join(' · ') + '</p>' : '';
+    return section('sbs', 'Side by Side', '<div class="mx-card">' + head + panes + note + '</div>', { pills: segPills(ctx, 'sbs', ks) });
+  }
+  register('sbs', sideBySide, true);
+
+  // ------------------------------------------------------------ 7. HEAD TO HEAD
+  // the columns per segment: the period family's and the spread family's markets (no Tie · 3-Way here)
+  function logMarkets(ctx, k) {
+    if (ctx.sport === 'nhl') return k === 'game' ? ['su', 'ats', 'total'] : ['su', 'total', 'btts'];
+    if (ctx.sport === 'mlb') return k === '1i' ? ['su', 'rfi'] : ['su', 'ats', 'total'];
+    return ['su', 'ats', 'total'];
+  }
+  // one market's cell for one meeting, from a team's side (log) or the game's (null)
+  function marketCell(ctx, g, k, m, slug) {
+    var r = segRes(g, k), o = segOdds(g, k) || {};
+    if (!r || !r.sc || r.na) return '-';
+    if (m === 'su') {
+      var sc = r.sc, home = slug ? g.home === slug : false;
+      if (!slug) {
+        var w = sc[0] > sc[1] ? g.away : sc[1] > sc[0] ? g.home : null;
+        return '<span class="nw">' + sc[0] + '-' + sc[1] + '</span> ' + (w ? tag('team', code(ctx, w)) : tag('T', 'T'));
+      }
+      var mine = home ? sc[1] : sc[0], theirs = home ? sc[0] : sc[1], res = mine > theirs ? 'W' : mine < theirs ? 'L' : 'T';
+      return '<span class="nw">' + mine + '-' + theirs + '</span> ' + tag(res, res);
+    }
+    if (m === 'ats') {
+      if (!o.ats || !r.ats || r.ats === 'NA') return '-';
+      if (!slug) {
+        var cov = r.ats === 'W' ? 'away' : r.ats === 'L' ? 'home' : null, ln = o.ats.away || {};
+        return '<span class="nw">' + esc(code(ctx, g.away) + ' ' + signed(ln.line)) + '</span> ' + (cov ? tag('team', code(ctx, g[cov])) : tag('P', 'P'));
+      }
+      var h = g.home === slug, mine2 = (o.ats[h ? 'home' : 'away'] || {}).line, x = h ? flipRes(r.ats) : r.ats;
+      return '<span class="nw">' + esc(signed(mine2)) + '</span> ' + tag(x === 'W' || x === 'L' ? x : 'P', x === 'W' || x === 'L' ? x : 'P');
+    }
+    if (m === 'total') {
+      if (!o.total || !r.tot || r.tot === 'NA') return '-';
+      return '<span class="nw">' + esc(o.total.line) + '</span> ' + tag(r.tot, r.tot);
+    }
+    if (m === 'btts') return r.btts === 'Y' || r.btts === 'N' ? tag(r.btts, r.btts === 'Y' ? 'Yes' : 'No') : '-';
+    if (m === 'rfi') return r.rfi === 'Y' || r.rfi === 'N' ? tag(r.rfi === 'Y' ? 'O' : 'U', r.rfi === 'Y' ? 'YRFI' : 'NRFI') : '-';
+    return '-';
+  }
+  function colName(ctx, k, m) { return m === 'su' ? (SEG_TAG[k] || k) : mktShort(ctx.sport, k, m); }
+  function headToHead(ctx, a, b, st) {
+    var meets = st.prev.concat(st.cur.filter(function(x) { return x.g.state === 'final'; })).reverse();
+    if (!meets.length) return section('h2h', 'Head to Head', '<div class="mx-card"><p class="mx-none">First meeting in our tracked history.</p></div>');
+    var ks = SPORTS[ctx.sport].segs.filter(function(k) { return meets.some(function(x) { var r = segRes(x.g, k); return r && r.sc; }); });
+    if (!ks.length) return '';
+    var panes = ks.map(function(k, i) {
+      var ms = logMarkets(ctx, k), game = k === 'game';
+      var head = '<tr><th scope="col">Game</th>' + ms.map(function(m) { return '<th scope="col">' + esc(colName(ctx, k, m)) + '</th>'; }).join('') + (game ? '' : '<th scope="col" class="mx-fin">Final</th>') + '</tr>';
+      var rows = meets.map(function(x) {
+        var g = x.g, fs = g.as != null && g.hs != null ? code(ctx, g.away) + ' ' + g.as + '-' + g.hs + ' ' + code(ctx, g.home) : '';
+        return '<tr><td class="mx-gcol"><span class="mx-d">' + esc(mdy(x.d)) + '</span><span class="mx-at">at ' + esc(code(ctx, g.home)) + '</span>' +
+          (game || !fs ? '' : '<span class="mx-fin-m">' + esc(fs) + '</span>') + '</td>' +
+          ms.map(function(m) { return '<td>' + marketCell(ctx, g, k, m, null) + '</td>'; }).join('') + (game ? '' : '<td class="mx-fin">' + esc(fs) + '</td>') + '</tr>';
+      }).join('');
+      return pane('h2h', k, i === 0, '<table class="mx-tbl"><thead>' + head + '</thead><tbody>' + rows + '</tbody></table>');
+    }).join('');
+    return section('h2h', 'Head to Head', '<div class="mx-card">' + panes + '</div>', { pills: segPills(ctx, 'h2h', ks) });
+  }
+  register('h2h', headToHead, false);
+
+  // ------------------------------------------------------------ 10. GAME LOGS
+  var LOG_N = 6;   // phones show 5 (CSS)
+  function gameLogs(ctx, a, b, st) {
+    var t = pairOrder(st, a, b), segs = SPORTS[ctx.sport].segs;
+    var lists = t.map(function(slug) { var tf = teamFinals(ctx, slug); return tf.list.slice(-(tf.last ? 5 : LOG_N)).reverse(); });
+    if (!lists[0].length && !lists[1].length) return '';
+    var ks = segs.filter(function(k) { return lists.some(function(l) { return l.some(function(x) { var r = segRes(x.g, k); return r && r.sc; }); }); });
+    if (!ks.length) return '';
+    var body = t.map(function(slug, ti) {
+      var inner = ks.map(function(k, i) {
+        var ms = logMarkets(ctx, k), list = lists[ti];
+        if (!list.length) return pane('lgs', k, i === 0, '<p class="mx-none">No games yet.</p>');
+        var head = '<tr><th scope="col">Date</th><th scope="col">Opp</th>' + ms.map(function(m) { return '<th scope="col">' + esc(colName(ctx, k, m)) + '</th>'; }).join('') + '</tr>';
+        var rows = list.map(function(x) {
+          var g = x.g, home = g.home === slug, opp = home ? g.away : g.home;
+          return '<tr><td class="mx-d">' + esc(mdy(x.d)) + '</td><td class="nw">' + (neutral(g) ? 'vs ' : home ? 'vs ' : 'at ') + esc(code(ctx, opp)) + '</td>' +
+            ms.map(function(m) { return '<td>' + marketCell(ctx, g, k, m, slug) + '</td>'; }).join('') + '</tr>';
+        }).join('');
+        return pane('lgs', k, i === 0, '<table class="mx-tbl mx-log"><thead>' + head + '</thead><tbody>' + rows + '</tbody></table>');
+      }).join('');
+      var url = teamUrl(ctx, slug);
+      return pane('lgt', slug, ti === 0, inner + (url ? '<p class="mx-link"><a href="' + url + '#tmLog">More &rarr;</a></p>' : '') +
+        (teamFinals(ctx, slug).last ? '<p class="mx-sub">Last season (no game yet this season).</p>' : ''));
+    }).join('');
+    var tp = pills('lgt', t.map(function(slug) { return [slug, nameHtml(ctx, slug)]; }), t[0]);
+    return section('logs', 'Game Logs', '<div class="mx-card"><div class="mx-pillrow">' + tp + segPills(ctx, 'lgs', ks) + '</div>' + body + '</div>');
+  }
+  register('logs', gameLogs, true);
 
   // the Preview link (every sport): the game's day's Preview, else the sport's
   function previewLink(ctx, st) {

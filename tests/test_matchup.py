@@ -189,3 +189,39 @@ class StreaksTrendsTest(unittest.TestCase):
         self.assertIn('Both teams have won the 1st quarter', html)
         self.assertIn('100% <span class="mx-rec nw">(6-0)</span>', html)
         self.assertIn('All NBA trends', html)
+
+
+@unittest.skipUnless(shutil.which('node'), 'node is not installed')
+class SideBySideH2HLogsTest(unittest.TestCase):
+    def setUp(self):
+        games = {'2026-11-29': [g(99, 'sac', 'bos', 'pre', '2026-11-29T23:00:00Z')]}
+        for i in range(7):
+            d = f'2026-11-{10 + i:02d}'
+            games[d] = [fin(i * 2, d, 'bos', 'x', {'1q': {'sc': [30, 20], 'su': 'W', 'ats': 'W', 'tot': 'O', 'u': {'ats': [0.91, -1]}}}),
+                        fin(i * 2 + 1, d, 'y', 'sac', {'1q': {'sc': [30, 20], 'su': 'W', 'ats': 'W', 'tot': 'U', 'u': {'ats': [0.91, -1]}}})]
+            for x in games[d]:
+                x['odds'] = {'1q': {'ats': {'away': {'line': -1.5, 'price': -110}, 'home': {'line': 1.5, 'price': -110}}, 'total': {'line': 50.5, 'over': -110, 'under': -110}}}
+        games['2026-11-20'] = [fin(50, '2026-11-20', 'sac', 'bos', {'1q': {'sc': [25, 31], 'su': 'L', 'ats': 'L', 'tot': 'O'}})]
+        games['2026-11-20'][0].update({'as': 99, 'hs': 110, 'odds': {'1q': {'ats': {'away': {'line': 2.5, 'price': -110}, 'home': {'line': -2.5, 'price': -110}}, 'total': {'line': 50.5}}}})
+        self.html = run(f'console.log(JSON.stringify(R.page({json.dumps(ctx(games))}, "bos", "sac").html))')
+
+    def test_side_by_side_records_and_sub_rows(self):
+        self.assertIn('id="mx-sbs"', self.html)
+        self.assertIn('Spread', self.html)
+        self.assertIn('Away ', self.html)   # the visitor's road record under the main row
+        self.assertIn('Total · Over %', self.html)
+
+    def test_head_to_head_names_the_winner(self):
+        self.assertIn('id="mx-h2h"', self.html)
+        self.assertIn('11/20/26', self.html)
+        self.assertIn('at BOS', self.html)
+        self.assertIn('25-31</span> <span class="mx-tag mx-t-team">BOS</span>', self.html)   # BOS won the 1Q
+        self.assertNotIn('0 of 1', self.html)
+
+    def test_game_logs_last_six_and_more_link(self):
+        self.assertIn('id="mx-logs"', self.html)
+        self.assertEqual(self.html.count('#tmLog'), 2)
+
+    def test_never_met_head_to_head(self):
+        html = run(f'console.log(JSON.stringify(R.page({json.dumps(ctx({"2026-11-29": [g(3, "sac", "bos", "pre", "2026-11-29T23:00:00Z")]}))}, "bos", "sac").html))')
+        self.assertIn('First meeting in our tracked history.', html)
