@@ -323,7 +323,7 @@
    },
    {
     "label": "NCAAB · Hampton at Radford · 1:00 PM ET",
-    "trends": 8,
+    "trends": 7,
     "value": "ncaab:401921414"
    },
    {
@@ -338,7 +338,7 @@
    },
    {
     "label": "NCAAB · Vermont at Colgate · 1:00 PM ET",
-    "trends": 6,
+    "trends": 4,
     "value": "ncaab:401920775"
    },
    {
@@ -403,7 +403,7 @@
    },
    {
     "label": "NCAAB · Georgia Southern at UNC Asheville · 2:00 PM ET",
-    "trends": 7,
+    "trends": 5,
     "value": "ncaab:401921031"
    },
    {
@@ -493,7 +493,7 @@
    },
    {
     "label": "NCAAB · Denver at New Mexico State · 3:00 PM ET",
-    "trends": 5,
+    "trends": 6,
     "value": "ncaab:401926229"
    },
    {
@@ -693,7 +693,7 @@
    },
    {
     "label": "NHL · Tampa Bay Lightning at Florida Panthers · 6:00 PM ET",
-    "trends": 9,
+    "trends": 11,
     "value": "nhl:2026020416"
    },
    {
@@ -713,7 +713,7 @@
    },
    {
     "label": "NCAAB · South Alabama at South Dakota State · 6:00 PM ET",
-    "trends": 8,
+    "trends": 6,
     "value": "ncaab:401929413"
    },
    {
@@ -758,7 +758,7 @@
    },
    {
     "label": "NHL · Winnipeg Jets at New Jersey Devils · 7:00 PM ET",
-    "trends": 5,
+    "trends": 6,
     "value": "nhl:2026020418"
    },
    {
@@ -1115,7 +1115,7 @@
    },
    {
     "label": "Hampton at Radford · 1:00 PM ET",
-    "trends": 8,
+    "trends": 7,
     "value": "ncaab:401921414"
    },
    {
@@ -1130,7 +1130,7 @@
    },
    {
     "label": "Vermont at Colgate · 1:00 PM ET",
-    "trends": 6,
+    "trends": 4,
     "value": "ncaab:401920775"
    },
    {
@@ -1175,7 +1175,7 @@
    },
    {
     "label": "Georgia Southern at UNC Asheville · 2:00 PM ET",
-    "trends": 7,
+    "trends": 5,
     "value": "ncaab:401921031"
    },
    {
@@ -1225,7 +1225,7 @@
    },
    {
     "label": "Denver at New Mexico State · 3:00 PM ET",
-    "trends": 5,
+    "trends": 6,
     "value": "ncaab:401926229"
    },
    {
@@ -1345,7 +1345,7 @@
    },
    {
     "label": "South Alabama at South Dakota State · 6:00 PM ET",
-    "trends": 8,
+    "trends": 6,
     "value": "ncaab:401929413"
    },
    {
@@ -1915,7 +1915,7 @@
    },
    {
     "label": "Tampa Bay Lightning at Florida Panthers · 6:00 PM ET",
-    "trends": 9,
+    "trends": 11,
     "value": "nhl:2026020416"
    },
    {
@@ -1940,7 +1940,7 @@
    },
    {
     "label": "Winnipeg Jets at New Jersey Devils · 7:00 PM ET",
-    "trends": 5,
+    "trends": 6,
     "value": "nhl:2026020418"
    },
    {
@@ -1975,6 +1975,6 @@
    }
   ],
   "lead": "nhl:2026020427",
-  "motd": "nhl:2026020421"
+  "motd": "nhl:2026020416"
  }
 }
