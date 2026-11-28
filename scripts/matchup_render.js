@@ -395,7 +395,7 @@
       if (!b) return '<td class="mc-cell">' + oddsCell('', null) + '</td>';
       var bk = bestBook(og, k, m, sd, b);
       return '<td class="mc-cell"><button type="button" class="mx-cellbtn" data-mx-open="' + uid + m + '" aria-expanded="false">' + oddsCell(lineTxt(m, sd, b), b.price) +
-        (bk ? '<span class="mx-cb">' + bookLogo(ctx, bk, 14) + '</span>' : '') + '</button></td>';
+        '<span class="mx-cb">' + (bk ? bookLogo(ctx, bk, 14) : '') + '</span></button></td>';
     }
     var rows = ['away', 'home'].map(function(side, i) {
       return '<tr><th scope="row" class="mc-team">' + teamCellHtml(ctx, g[side]) + '</th>' + ms.map(function(m) { return cell(m, SIDES[m][i], i); }).join('') + '</tr>';
@@ -479,6 +479,206 @@
   }
   register('odds', oddsCard, false);
 
+
+  // ------------------------------------------------------------ team results (the Trends page's logic)
+  function heatCls(n) { return 'heat heat-' + (n >= 9 ? 4 : n >= 7 ? 3 : n >= 5 ? 2 : 1); }
+  function pct0(x) { return x == null ? '-' : Math.round(x * 100) + '%'; }
+  var HIT = { ml: 'W', ats: 'W', total: 'O', btts: 'Y', rfi: 'Y' }, MISS = { ml: 'L', ats: 'L', total: 'U', btts: 'N', rfi: 'N' };
+  var LEAN_MIN = 5, STALE_MIN = 0.4;
+  // {team: {ml, ats, total, btts, rfi}} sequences from the finished games before `before`
+  function teamSeqs(ctx, before, k) {
+    ctx._seq = ctx._seq || {};
+    var key = before + '|' + k;
+    if (ctx._seq[key]) return ctx._seq[key];
+    var out = {};
+    allGames(ctx.D.games).forEach(function(x) {
+      if (x.d >= before) return;
+      var g = x.g, r = segRes(g, k);
+      if (g.state !== 'final' || !r || !r.sc || r.na) return;
+      ['away', 'home'].forEach(function(side) {
+        var o = out[g[side]] || (out[g[side]] = { ml: [], ats: [], total: [], btts: [], rfi: [] });
+        if (r.su && r.su !== 'NA') o.ml.push(side === 'away' ? r.su : flipRes(r.su));
+        if (r.ats && r.ats !== 'NA') o.ats.push(side === 'away' ? r.ats : flipRes(r.ats));
+        if (r.tot && r.tot !== 'NA') o.total.push(r.tot);
+        if (r.btts === 'Y' || r.btts === 'N') o.btts.push(r.btts);
+        if (r.rfi === 'Y' || r.rfi === 'N') o.rfi.push(r.rfi);
+      });
+    });
+    return (ctx._seq[key] = out);
+  }
+  function streakOf(seq) {
+    var n = 0, last = seq[seq.length - 1];
+    if (!last || last === 'T' || last === 'P') return null;
+    for (var i = seq.length - 1; i >= 0 && seq[i] === last; i--) n++;
+    return { kind: last, n: n };
+  }
+  // a team's lean in one market: 60%+ of 5+ games ({kind, x, y, rate, a}) or null
+  function leanOf(m, seq) {
+    var a = 0, b = 0, t = 0;
+    seq.forEach(function(v) { if (v === HIT[m]) a++; else if (v === MISS[m]) b++; else t++; });
+    var y = m === 'ml' ? a + b + t : a + b;
+    if (y < LEAN_MIN) return null;
+    var kind = a >= b ? HIT[m] : MISS[m], x = Math.max(a, b);
+    return x / y >= 0.6 ? { kind: kind, x: x, y: y, rate: x / y, a: a } : null;
+  }
+  function staleOf(seq) {
+    var t = 0;
+    seq.forEach(function(v) { if (v === 'T' || v === 'P') t++; });
+    return seq.length >= LEAN_MIN && t / seq.length >= STALE_MIN ? { kind: 'T', x: t, y: seq.length, rate: t / seq.length } : null;
+  }
+  function mtLabelId(m, x) {
+    if (!x || !x.away || !x.home) return null;
+    if (m === 'total' || m === 'btts' || m === 'rfi') return x.away !== x.home ? 'tug_of_war' : x.away === HIT[m] ? 'fireworks' : 'lockdown';
+    if (m === 'ml' || m === 'ats') return x.away !== x.home ? 'mismatch' : x.away === 'W' ? 'heavyweights' : 'dumpster_fire';
+    return null;
+  }
+  var COLLEGE = { ncaab: 1, ncaaf: 1 };
+  // the words for one team's side of a market: "1Q ATS", "1H Over", "NRFI"
+  function sideWords(ctx, k, m, kind) {
+    var t = SEG_TAG[k] || k, nhl15 = ctx.sport === 'nhl' && k !== 'game';
+    if (m === 'ml') return t + ' ML';
+    if (m === 'ats') return t + ' ATS';
+    if (m === 'total') return t + ' ' + (kind === 'O' ? 'Over' : 'Under') + (nhl15 ? ' 1.5' : '');
+    if (m === 'btts') return t + ' BTTS ' + (kind === 'Y' ? 'Yes' : 'No');
+    if (m === 'ml3') return t + ' Tie';
+    return kind === 'Y' ? 'YRFI' : 'NRFI';
+  }
+  // a pill's short market: "1Q Spread", "1H ML", "1P Total 1.5"
+  function mktTag(ctx, k, m) {
+    var t = SEG_TAG[k] || k;
+    var w = { ats: SPORTS[ctx.sport].family === 'spread' ? 'Spread' : lineWord(ctx.sport),
+              ml: 'ML', total: ctx.sport === 'nhl' && k !== 'game' ? 'Total 1.5' : 'Total', btts: 'BTTS', rfi: 'NRFI', ml3: 'Tie · 3-Way' }[m];
+    return m === 'rfi' ? 'NRFI / YRFI' : t + ' ' + w;
+  }
+
+  // ------------------------------------------------------------ 4. STREAKS
+  // the Streaks platform's running streaks (streaks.json: fixed for the day),
+  // the overall ones (not home / away only), 3+ (College Basketball 5+), no 2nd half
+  var STK_M = { su: 'ml', tot: 'total', tie: 'ml3' };
+  function stkWhat(ctx, s) {
+    var t = SEG_TAG[s.k] || s.k, nhl15 = ctx.sport === 'nhl' && s.k !== 'game';
+    if (s.m === 'su') return (s.kd === 'W' ? 'Won ' : 'Lost ') + t;
+    var w = { ats: { W: 'ATS W', L: 'ATS L' }, tie: { Y: 'Tie Yes', N: 'Tie No' },
+      tot: { O: nhl15 ? 'Over 1.5' : 'Over', U: nhl15 ? 'Under 1.5' : 'Under' },
+      btts: { Y: 'BTTS Yes', N: 'BTTS No' }, rfi: { Y: 'YRFI', N: 'NRFI' } }[s.m];
+    w = w ? w[s.kd] : s.m;
+    return s.m === 'rfi' ? w : t + ' ' + w;
+  }
+  function streaksSec(ctx, a, b, st) {
+    var S = ctx.streaks;
+    if (!S || !S.running) return '';
+    var segs = SPORTS[ctx.sport].segs, min = S.min_run || 3;
+    var g = st.game && st.game.g, order = g ? [g.away, g.home] : [a, b];
+    var by = {};
+    order.forEach(function(t) {
+      by[t] = S.running.filter(function(s) { return s.t === t && s.v === 'all' && segs.indexOf(s.k) !== -1 && s.n >= min; })
+        .sort(function(x, y) { return y.n - x.n || segs.indexOf(x.k) - segs.indexOf(y.k); });
+    });
+    if (!by[order[0]].length && !by[order[1]].length) return '';
+    var body = order.map(function(t, i) {
+      var rows = by[t].map(function(s) {
+        return '<li class="mx-stk"><span class="sk-len ' + heatCls(s.n) + '">' + s.n + '</span>' + badge(ctx, t, 20) +
+          '<span class="mx-tcode">' + esc(code(ctx, t)) + '</span><span class="mx-stk-w">' + esc(stkWhat(ctx, s)) + ' · ' + s.n + ' straight</span></li>';
+      }).join('');
+      return pane('stk', t, i === 0, rows ? '<ul class="mx-list">' + rows + '</ul>' : '<p class="mx-none">No active streaks of ' + min + ' or more.</p>');
+    }).join('');
+    var p = pills('stk', order.map(function(t) { return [t, esc(code(ctx, t)) + ' · ' + by[t].length]; }), order[0]);
+    var name = { ncaab: 'College Basketball', ncaaf: 'College Football' }[ctx.sport] || ctx.label;
+    return section('streaks', 'Streaks', '<div class="mx-card">' + body + '</div>', { pills: p, link: [ctx.root + ctx.slug + '/streaks/', 'All ' + name + ' streaks'] });
+  }
+  register('streaks', streaksSec, true);
+
+  // ------------------------------------------------------------ 5. TRENDS
+  // Matchup Trends this game qualifies for (the Trends page's labels and
+  // rules), then the League Trends that pick a side or total in this game
+  function labelText(ctx, l, k, btts) {
+    var seg = ((ctx.trends || {}).segments || {})[k] || 'segment';
+    var t = (btts && l.tooltip_btts) || l.tooltip || '';
+    return t.replace(/\{segment\}s/g, seg === 'first five' ? seg : seg + 's').replace(/\{segment\}/g, seg);
+  }
+  function matchupTrends(ctx, x) {
+    var labels = ((ctx.trends || {}).tips || {}).matchup_labels || {}, g = x.g, out = [];
+    SPORTS[ctx.sport].segs.forEach(function(k) {
+      var seqs = teamSeqs(ctx, x.d, k);
+      markets(ctx.sport, k).forEach(function(m) {
+        if (COLLEGE[ctx.sport] && m === 'ml') return;   // no college moneyline on Trends (Chris, Nov 28)
+        var leans = {}, lines = [];
+        ['away', 'home'].forEach(function(side) {
+          var slug = g[side], seq = ((seqs[slug] || {})[m === 'ml3' ? 'ml' : m]) || [];
+          var ln = m === 'ml3' ? staleOf(seq) : leanOf(m, seq);
+          if (!ln) return;
+          leans[side] = ln.kind;
+          var own = m === 'ml' || m === 'ats', px = own ? ln.a : ln.x, pr = own ? ln.a / ln.y : ln.rate;
+          var run = m === 'ml3' ? null : streakOf(seq), n = 0;
+          if (m === 'ml3') { for (var i = seq.length - 1; i >= 0 && (seq[i] === 'T' || seq[i] === 'P'); i--) n++; }
+          var stN = m === 'ml3' ? n : run ? run.n : 0;
+          lines.push({ rate: ln.rate, html: '<li class="mx-tline">' + badge(ctx, slug, 18) + '<span class="mx-tcode">' + esc(code(ctx, slug)) + '</span>' +
+            '<span class="mx-tw">' + esc(sideWords(ctx, k, m, ln.kind)) + '</span><span class="mx-tp">' + pct0(pr) + ' <span class="mx-rec nw">(' + px + '-' + (ln.y - px) + ')</span></span>' +
+            (stN >= 3 ? '<span class="mt-streak ' + heatCls(stN) + '">' + stN + ' straight</span>' : '') + '</li>' });
+        });
+        var id = m === 'ml3' ? (lines.length === 2 && ctx.sport === 'nhl' ? 'stalemate' : null) : mtLabelId(m, leans);
+        if (!id || !labels[id]) return;
+        lines.sort(function(p, q) { return q.rate - p.rate; });
+        out.push({ k: k, m: m, id: id, label: labels[id], lines: lines });
+      });
+    });
+    return out;
+  }
+  // League Trends cards that include this game, by the bet they make
+  function leagueTrends(ctx, x) {
+    var T = ctx.trends;
+    if (!T || !T.slates) return [];
+    if (!ctx._trIx) {
+      ctx._trIx = {};
+      Object.keys(T.slates).forEach(function(key) {
+        (T.slates[key].cards || []).forEach(function(c) {
+          (c.games || []).forEach(function(r) { (ctx._trIx[String(r.id)] = ctx._trIx[String(r.id)] || []).push({ c: c, r: r }); });
+        });
+      });
+    }
+    var g = x.g, segs = SPORTS[ctx.sport].segs, groups = {}, order = [];
+    (ctx._trIx[String(g.id)] || []).forEach(function(o) {
+      var c = o.c, r = o.r;
+      if (segs.indexOf(c.seg) === -1 || (COLLEGE[ctx.sport] && c.mk === 'ml')) return;
+      var who = r.side ? code(ctx, g[r.side]) + ' ' : '', bet = r.side ? mktTag(ctx, c.seg, c.mk) : (SEG_TAG[c.seg] || c.seg) + ' ' + (r.label || r.bet || '');
+      var key = who + bet;
+      if (!groups[key]) { groups[key] = { key: key, label: (who + bet).trim(), cards: [] }; order.push(key); }
+      if (!groups[key].cards.some(function(y) { return y.id === c.id; })) groups[key].cards.push(c);
+    });
+    return order.map(function(k) { return groups[k]; }).sort(function(p, q) { return q.cards.length - p.cards.length; });
+  }
+  function unitsHtml(u) {
+    var r = Math.round(u * 100) / 100, cls = r > 0.5 ? 'pos' : r < -0.5 ? 'neg' : 'mid';
+    return '<span class="tm-u ' + cls + '">' + (r > 0 ? '+' : '') + r.toFixed(2) + 'u</span>';
+  }
+  function trendsSec(ctx, a, b, st) {
+    var x = st.game;
+    if (!x || !ctx.trends) return '';
+    var mt = matchupTrends(ctx, x), lt = leagueTrends(ctx, x), body = '';
+    if (mt.length) {
+      var keys = mt.map(function(t, i) { return 'm' + i; });
+      body += '<div class="mx-tsub"><h3 class="mx-h3">Matchup Trends</h3>' + pills('mt', mt.map(function(t, i) { return [keys[i], esc(t.label.label + ' · ' + mktTag(ctx, t.k, t.m))]; }), keys[0]) + '</div>' +
+        mt.map(function(t, i) {
+          return pane('mt', keys[i], i === 0, '<div class="mx-card"><h4 class="mx-tn">' + esc(t.label.label) + '</h4><p class="mx-sub">' + esc(labelText(ctx, t.label, t.k, t.m === 'btts')) + '</p>' +
+            '<ul class="mx-list">' + t.lines.map(function(l) { return l.html; }).join('') + '</ul></div>');
+        }).join('');
+    }
+    if (lt.length) {
+      var lk = lt.map(function(t, i) { return 'l' + i; });
+      body += '<div class="mx-tsub"><h3 class="mx-h3">League Trends</h3>' + pills('lt', lt.map(function(t, i) { return [lk[i], esc(t.label) + ' · ' + t.cards.length]; }), lk[0]) + '</div>' +
+        lt.map(function(t, i) {
+          return pane('lt', lk[i], i === 0, '<div class="mx-lgrid">' + t.cards.map(function(c) {
+            var rec = c.mk === 'ml3' && c.avg != null ? 'Hit ' + c.w + ' of ' + (c.w + c.l) : pct0(c.rate) + ' <span class="mx-rec nw">(' + c.w + '-' + c.l + ')</span>';
+            return '<div class="mx-card mx-lt"><span class="lt-tag">' + esc(c.tag) + '</span><h4 class="mx-tn">' + esc(c.title) + '</h4><p class="mx-ltr">' + rec + ' · ' + unitsHtml(c.units) + '</p></div>';
+          }).join('') + '</div>');
+        }).join('');
+    }
+    if (!body) return '';
+    var name = { ncaab: 'College Basketball', ncaaf: 'College Football' }[ctx.sport] || ctx.label;
+    return section('trends', 'Trends', body, { link: [ctx.root + ctx.slug + '/trends/', 'All ' + name + ' trends'] });
+  }
+  register('trends', trendsSec, true);
+
   // the Preview link (every sport): the game's day's Preview, else the sport's
   function previewLink(ctx, st) {
     var label = { ncaab: 'College Basketball', ncaaf: 'College Football' }[ctx.sport] || ctx.label;
@@ -507,7 +707,7 @@
     team: team, code: code, shortName: shortName, nameHtml: nameHtml, teamUrl: teamUrl, badge: badge, teamLink: teamLink,
     allGames: allGames, meetings: meetings, gameState: gameState, segDone: segDone, segRes: segRes, segOdds: segOdds, inWindow: inWindow,
     section: section, pills: pills, pane: pane, segPills: segPills, tag: tag, status: status, heat: heat, mirror: mirror,
-    register: register, page: page, liveText: liveText, segScore: segScore, pairUrl: pairUrl, teamSlug: teamSlug, WINDOW_BACK_DAYS: WINDOW_BACK, WINDOW_AHEAD_DAYS: WINDOW_AHEAD
+    register: register, page: page, teamSeqs: teamSeqs, leanOf: leanOf, matchupTrends: matchupTrends, leagueTrends: leagueTrends, liveText: liveText, segScore: segScore, pairUrl: pairUrl, teamSlug: teamSlug, WINDOW_BACK_DAYS: WINDOW_BACK, WINDOW_AHEAD_DAYS: WINDOW_AHEAD
   };
   module.exports = API;
 })(this);

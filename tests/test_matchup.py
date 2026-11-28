@@ -144,3 +144,48 @@ class OddsCardTest(unittest.TestCase):
 
     def test_never_met_says_lines_not_posted(self):
         self.assertIn('Lines not posted yet.', self.body(ctx({})))
+
+
+def fin(gid, d, away, home, res):
+    return g(gid, away, home, 'final', d + 'T23:00:00Z', res=res)
+
+
+@unittest.skipUnless(shutil.which('node'), 'node is not installed')
+class StreaksTrendsTest(unittest.TestCase):
+    def page(self, c):
+        return run(f'console.log(JSON.stringify(R.page({json.dumps(c)}, "bos", "sac").html))')
+
+    def test_streaks_from_the_platform_3_plus_no_2nd_half(self):
+        c = ctx({'2026-11-29': [g(3, 'sac', 'bos', 'pre', '2026-11-29T23:00:00Z')]})
+        c['streaks'] = {'min_run': 3, 'running': [
+            {'t': 'sac', 'k': '1h', 'm': 'su', 'kd': 'L', 'n': 10, 'v': 'all'},
+            {'t': 'sac', 'k': '2h', 'm': 'su', 'kd': 'L', 'n': 12, 'v': 'all'},      # no 2nd half
+            {'t': 'sac', 'k': '1q', 'm': 'tot', 'kd': 'O', 'n': 4, 'v': 'home'},     # home-only: not here
+            {'t': 'bos', 'k': '1q', 'm': 'ats', 'kd': 'W', 'n': 2, 'v': 'all'}]}     # under 3
+        html = self.page(c)
+        self.assertIn('Lost 1H · 10 straight', html)
+        self.assertNotIn('12 straight', html)
+        self.assertIn('SAC · 1', html)
+        self.assertIn('BOS · 0', html)
+        self.assertIn('No active streaks of 3 or more.', html)
+        self.assertIn('All NBA streaks', html)
+
+    def test_no_streaks_hides_the_section(self):
+        c = ctx({'2026-11-29': [g(3, 'sac', 'bos', 'pre', '2026-11-29T23:00:00Z')]})
+        c['streaks'] = {'min_run': 3, 'running': []}
+        self.assertNotIn('id="mx-streaks"', self.page(c))
+
+    def test_heavyweights_both_cover_the_1q(self):
+        games = {'2026-11-29': [g(99, 'sac', 'bos', 'pre', '2026-11-29T23:00:00Z')]}
+        for i in range(6):   # both teams cover the 1Q in all 6 of their games (against others)
+            d = f'2026-11-{10 + i:02d}'
+            games[d] = [fin(i * 2, d, 'bos', 'x', {'1q': {'sc': [30, 20], 'su': 'W', 'ats': 'W'}}),
+                        fin(i * 2 + 1, d, 'sac', 'y', {'1q': {'sc': [30, 20], 'su': 'W', 'ats': 'W'}})]
+        c = ctx(games)
+        c['trends'] = {'segments': {'1q': '1st quarter'}, 'slates': {}, 'tips': {'matchup_labels': {
+            'heavyweights': {'label': 'Heavyweights', 'tooltip': 'Both teams have won the {segment} or covered it in 60%+ of their games (5+ played).'}}}}
+        html = self.page(c)
+        self.assertIn('Heavyweights · 1Q Spread', html)
+        self.assertIn('Both teams have won the 1st quarter', html)
+        self.assertIn('100% <span class="mx-rec nw">(6-0)</span>', html)
+        self.assertIn('All NBA trends', html)

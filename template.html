@@ -3696,7 +3696,7 @@ __THEME_HEAD__
   .mx-tcode { font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); color: var(--text); }
   .mx-cellbtn { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; position: relative; font: inherit; }
   .mx-cellbtn[aria-expanded="true"] .cell { box-shadow: inset 0 0 0 1px var(--accent); }
-  .mx-cb { display: flex; justify-content: center; margin-top: 3px; line-height: 0; }
+  .mx-cb { display: flex; justify-content: center; min-height: 14px; margin-top: 3px; line-height: 0; }
   .mx-book { border-radius: 3px; object-fit: contain; vertical-align: middle; }
   .mx-books { margin: 10px 0 6px; padding-top: 10px; border-top: 1px solid var(--border-soft); }
   .mx-bgrid th.mx-bk { text-align: left; }
@@ -3717,6 +3717,21 @@ __THEME_HEAD__
     .mx-3way { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .mx-3way > .t-label { grid-column: 1 / -1; }
   }
+  /* 4. Streaks · 5. Trends */
+  .mx-list { list-style: none; margin: 0; padding: 0; }
+  .mx-stk, .mx-tline { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 8px 0; border-top: 1px solid var(--border-soft); font-family: var(--ff-body); font-size: var(--fs-body); color: var(--text); }
+  .mx-stk:first-child, .mx-tline:first-child { border-top: 0; }
+  .mx-stk-w, .mx-tw { color: var(--text); }
+  .mx-tw { flex: 1; min-width: 90px; }
+  .mx-tp { font-weight: var(--fw-num); }
+  .mx-rec { color: var(--text-muted); font-weight: var(--fw-price); }
+  .mx-tsub { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 12px; margin: 14px 0 8px; }
+  .mx-tsub:first-of-type { margin-top: 0; }
+  .mx-h3 { margin: 0; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: var(--ls-label); color: var(--text-muted); }
+  .mx-tn { margin: 0; font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); color: var(--text); }
+  .mx-lgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+  .mx-lt { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+  .mx-ltr { margin: 0; font-family: var(--ff-body); font-size: var(--fs-body); color: var(--text); }
   /* phones: the sticky "Jump to" menu (no sideways scrolling); 44px pills */
   .mx-jump { display: none; }
   @media (max-width: 640px) {
