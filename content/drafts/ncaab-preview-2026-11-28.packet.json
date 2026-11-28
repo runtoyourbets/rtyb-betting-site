@@ -1,0 +1,1129 @@
+{
+ "sport": "College Basketball",
+ "segments": "1st half",
+ "date": "2026-11-28",
+ "games_on_the_slate": 63,
+ "lead_game": "Le Moyne at Niagara",
+ "matchup_of_the_day": "Le Moyne at Niagara",
+ "games": [
+  {
+   "id": "401920849",
+   "matchup": "Princeton at St. Thomas",
+   "away": {
+    "code": "PRIN",
+    "name": "Princeton"
+   },
+   "home": {
+    "code": "STMN",
+    "name": "St. Thomas"
+   },
+   "start": "12:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Over: back-to-back games (Game O/U)",
+     "season_record": "52-35",
+     "season_pct": "60%"
+    },
+    {
+     "trend": "Over: back-to-back games (1H O/U)",
+     "season_record": "49-38",
+     "season_pct": "56%"
+    },
+    {
+     "trend": "Back small underdogs (Game Spread)",
+     "season_record": "142-106",
+     "season_pct": "57%"
+    },
+    {
+     "trend": "Fade small favorites (Game Spread)",
+     "season_record": "115-89",
+     "season_pct": "56%"
+    }
+   ],
+   "streaks": [
+    "St. Thomas have covered the 1st half spread 3 straight"
+   ],
+   "lines": {
+    "1H": {
+     "spread": {
+      "PRIN": {
+       "open": 1.5,
+       "now": 1.5,
+       "price": -110,
+       "best_book": "Fanatics"
+      },
+      "STMN": {
+       "open": -1.5,
+       "now": -1.5,
+       "price": -110,
+       "best_book": "DraftKings"
+      }
+     },
+     "total": {
+      "open": 68.5,
+      "now": 67.5,
+      "over": -105,
+      "under": -115,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401920890",
+   "matchup": "Siena at Seton Hall",
+   "away": {
+    "code": "SIEN",
+    "name": "Siena"
+   },
+   "home": {
+    "code": "HALL",
+    "name": "Seton Hall"
+   },
+   "start": "12:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [],
+   "streaks": [
+    "Seton Hall have covered the 1st half spread 4 straight",
+    "Siena 1st halves have gone Over 5 straight",
+    "Seton Hall 1st halves have gone Under 4 straight"
+   ],
+   "lines": {
+    "1H": {
+     "spread": {
+      "SIEN": {
+       "open": 10.5,
+       "now": 10.5,
+       "price": -120,
+       "best_book": "FanDuel"
+      },
+      "HALL": {
+       "open": -10.5,
+       "now": -10.5,
+       "price": -104,
+       "best_book": "FanDuel"
+      }
+     },
+     "total": {
+      "open": 74.5,
+      "now": 74.5,
+      "over": -105,
+      "under": -115,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401920775",
+   "matchup": "Vermont at Colgate",
+   "away": {
+    "code": "UVM",
+    "name": "Vermont"
+   },
+   "home": {
+    "code": "COLG",
+    "name": "Colgate"
+   },
+   "start": "1:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Over: back-to-back games (Game O/U)",
+     "season_record": "52-35",
+     "season_pct": "60%"
+    },
+    {
+     "trend": "Over: back-to-back games (1H O/U)",
+     "season_record": "49-38",
+     "season_pct": "56%"
+    },
+    {
+     "trend": "Back small underdogs (Game Spread)",
+     "season_record": "142-106",
+     "season_pct": "57%"
+    },
+    {
+     "trend": "Fade small favorites (Game Spread)",
+     "season_record": "115-89",
+     "season_pct": "56%"
+    }
+   ],
+   "streaks": [],
+   "lines": {
+    "1H": {
+     "spread": {
+      "UVM": {
+       "open": 1.5,
+       "now": 1.5,
+       "price": -130,
+       "best_book": "Fanatics"
+      },
+      "COLG": {
+       "open": -1.5,
+       "now": -1.5,
+       "price": 105,
+       "best_book": "Fanatics"
+      }
+     },
+     "total": {
+      "open": 66.5,
+      "now": 66.5,
+      "over": -110,
+      "under": -110,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401926212",
+   "matchup": "Wofford at Purdue Fort Wayne",
+   "away": {
+    "code": "WOFF",
+    "name": "Wofford"
+   },
+   "home": {
+    "code": "PFW",
+    "name": "Purdue Fort Wayne"
+   },
+   "start": "1:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Back small underdogs (Game Spread)",
+     "season_record": "142-106",
+     "season_pct": "57%"
+    },
+    {
+     "trend": "Fade small favorites (Game Spread)",
+     "season_record": "115-89",
+     "season_pct": "56%"
+    }
+   ],
+   "streaks": [
+    "Purdue Fort Wayne have covered the 1st half spread 3 straight",
+    "Purdue Fort Wayne 1st halves have gone Over 3 straight"
+   ],
+   "lines": {
+    "1H": {
+     "spread": {
+      "WOFF": {
+       "open": 0.5,
+       "now": 0.5,
+       "price": -102,
+       "best_book": "FanDuel"
+      },
+      "PFW": {
+       "open": -0.5,
+       "now": -0.5,
+       "price": -122,
+       "best_book": "FanDuel"
+      }
+     },
+     "total": {
+      "open": 72.5,
+      "now": 72.5,
+      "over": -105,
+      "under": -115,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401921245",
+   "matchup": "Central Connecticut at Navy",
+   "away": {
+    "code": "CCSU",
+    "name": "Central Connecticut"
+   },
+   "home": {
+    "code": "NAVY",
+    "name": "Navy"
+   },
+   "start": "2:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Over: back-to-back games (Game O/U)",
+     "season_record": "52-35",
+     "season_pct": "60%"
+    },
+    {
+     "trend": "Over: back-to-back games (1H O/U)",
+     "season_record": "49-38",
+     "season_pct": "56%"
+    },
+    {
+     "trend": "Back small underdogs (Game Spread)",
+     "season_record": "142-106",
+     "season_pct": "57%"
+    },
+    {
+     "trend": "Fade small favorites (Game Spread)",
+     "season_record": "115-89",
+     "season_pct": "56%"
+    }
+   ],
+   "streaks": [
+    "Central Connecticut 1st halves have gone Over 3 straight",
+    "Central Connecticut have failed to cover the 1st half spread 4 straight",
+    "Navy have failed to cover the 1st half spread 4 straight"
+   ],
+   "lines": {
+    "1H": {
+     "total": {
+      "open": 61.5,
+      "now": 61.5,
+      "over": -105,
+      "under": -115,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401921031",
+   "matchup": "Georgia Southern at UNC Asheville",
+   "away": {
+    "code": "GASO",
+    "name": "Georgia Southern"
+   },
+   "home": {
+    "code": "UNCA",
+    "name": "UNC Asheville"
+   },
+   "start": "2:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Back small underdogs (Game Spread)",
+     "season_record": "142-106",
+     "season_pct": "57%"
+    },
+    {
+     "trend": "Fade small favorites (Game Spread)",
+     "season_record": "115-89",
+     "season_pct": "56%"
+    }
+   ],
+   "streaks": [
+    "UNC Asheville 1st halves have gone Over 3 straight"
+   ],
+   "lines": {}
+  },
+  {
+   "id": "401919787",
+   "matchup": "Le Moyne at Niagara",
+   "away": {
+    "code": "LEMO",
+    "name": "Le Moyne"
+   },
+   "home": {
+    "code": "NIAG",
+    "name": "Niagara"
+   },
+   "start": "2:00 PM ET",
+   "matchup_of_the_day": true,
+   "lead_game": true,
+   "trends": [
+    {
+     "trend": "Over: back-to-back games (Game O/U)",
+     "season_record": "52-35",
+     "season_pct": "60%"
+    },
+    {
+     "trend": "Over: back-to-back games (1H O/U)",
+     "season_record": "49-38",
+     "season_pct": "56%"
+    },
+    {
+     "trend": "Over: home underdog games (1H O/U)",
+     "season_record": "126-103",
+     "season_pct": "55%"
+    },
+    {
+     "trend": "Back small underdogs (Game Spread)",
+     "season_record": "142-106",
+     "season_pct": "57%"
+    },
+    {
+     "trend": "Fade small favorites (Game Spread)",
+     "season_record": "115-89",
+     "season_pct": "56%"
+    }
+   ],
+   "streaks": [
+    "Le Moyne 1st halves have gone Under 4 straight"
+   ],
+   "lines": {
+    "1H": {
+     "spread": {
+      "LEMO": {
+       "open": -1.5,
+       "now": -1.5,
+       "price": 110,
+       "best_book": "Fanatics"
+      },
+      "NIAG": {
+       "open": 1.5,
+       "now": 1.5,
+       "price": -135,
+       "best_book": "Fanatics"
+      }
+     },
+     "total": {
+      "open": 68.5,
+      "now": 68.5,
+      "over": -110,
+      "under": -110,
+      "best_book_over": "Fanatics"
+     }
+    }
+   },
+   "headline_trend": {
+    "trend": "Over: back-to-back games (Game O/U)",
+    "card": "OVER: BACK-TO-BACK GAMES · GAME O/U · 60% (52-35)"
+   }
+  },
+  {
+   "id": "401922224",
+   "matchup": "North Florida at Columbia",
+   "away": {
+    "code": "UNF",
+    "name": "North Florida"
+   },
+   "home": {
+    "code": "COLU",
+    "name": "Columbia"
+   },
+   "start": "2:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [],
+   "streaks": [
+    "Columbia have covered the 1st half spread 4 straight",
+    "Columbia 1st halves have gone Under 6 straight"
+   ],
+   "lines": {
+    "1H": {
+     "spread": {
+      "UNF": {
+       "open": 7.5,
+       "now": 8.5,
+       "price": -110,
+       "best_book": "Fanatics"
+      },
+      "COLU": {
+       "open": -7.5,
+       "now": -8.5,
+       "price": -110,
+       "best_book": "Fanatics"
+      }
+     },
+     "total": {
+      "open": 75.5,
+      "now": 75.5,
+      "over": -110,
+      "under": -110,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401911312",
+   "matchup": "Brown at Air Force",
+   "away": {
+    "code": "BRWN",
+    "name": "Brown"
+   },
+   "home": {
+    "code": "AFA",
+    "name": "Air Force"
+   },
+   "start": "3:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Back small underdogs (Game Spread)",
+     "season_record": "142-106",
+     "season_pct": "57%"
+    },
+    {
+     "trend": "Fade small favorites (Game Spread)",
+     "season_record": "115-89",
+     "season_pct": "56%"
+    }
+   ],
+   "streaks": [
+    "Air Force have failed to cover the 1st half spread 3 straight",
+    "Brown 1st halves have gone Over 3 straight"
+   ],
+   "lines": {
+    "1H": {
+     "total": {
+      "open": 76.5,
+      "now": 76.5,
+      "over": 100,
+      "under": -120,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401926229",
+   "matchup": "Denver at New Mexico State",
+   "away": {
+    "code": "DEN",
+    "name": "Denver"
+   },
+   "home": {
+    "code": "NMSU",
+    "name": "New Mexico State"
+   },
+   "start": "3:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Back small underdogs (Game Spread)",
+     "season_record": "142-106",
+     "season_pct": "57%"
+    }
+   ],
+   "streaks": [
+    "Denver 1st halves have gone Under 5 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "DEN": {
+       "open": 130,
+       "now": 124,
+       "best_book": "DraftKings"
+      },
+      "NMSU": {
+       "open": -166,
+       "now": -160,
+       "best_book": "DraftKings"
+      }
+     },
+     "spread": {
+      "DEN": {
+       "open": 2.5,
+       "now": 1.5,
+       "price": -105,
+       "best_book": "Fanatics"
+      },
+      "NMSU": {
+       "open": -2.5,
+       "now": -1.5,
+       "price": -115,
+       "best_book": "Fanatics"
+      }
+     },
+     "total": {
+      "open": 67.5,
+      "now": 66.5,
+      "over": -110,
+      "under": -110,
+      "best_book_over": "DraftKings"
+     }
+    }
+   }
+  },
+  {
+   "id": "401911032",
+   "matchup": "Buffalo at Towson",
+   "away": {
+    "code": "BUFF",
+    "name": "Buffalo"
+   },
+   "home": {
+    "code": "TOWS",
+    "name": "Towson"
+   },
+   "start": "3:30 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Over: back-to-back games (Game O/U)",
+     "season_record": "52-35",
+     "season_pct": "60%"
+    },
+    {
+     "trend": "Over: back-to-back games (1H O/U)",
+     "season_record": "49-38",
+     "season_pct": "56%"
+    },
+    {
+     "trend": "Back small underdogs (Game Spread)",
+     "season_record": "142-106",
+     "season_pct": "57%"
+    },
+    {
+     "trend": "Fade small favorites (Game Spread)",
+     "season_record": "115-89",
+     "season_pct": "56%"
+    }
+   ],
+   "streaks": [
+    "Towson have failed to cover the 1st half spread 3 straight"
+   ],
+   "lines": {
+    "1H": {
+     "spread": {
+      "BUFF": {
+       "open": 1.5,
+       "now": 1.5,
+       "price": -110,
+       "best_book": "Fanatics"
+      },
+      "TOWS": {
+       "open": -1.5,
+       "now": -1.5,
+       "price": -110,
+       "best_book": "Fanatics"
+      }
+     },
+     "total": {
+      "open": 64.5,
+      "now": 64.5,
+      "over": -110,
+      "under": -110,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401924811",
+   "matchup": "Merrimack at Hofstra",
+   "away": {
+    "code": "MRMK",
+    "name": "Merrimack"
+   },
+   "home": {
+    "code": "HOF",
+    "name": "Hofstra"
+   },
+   "start": "3:30 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Over: back-to-back games (Game O/U)",
+     "season_record": "52-35",
+     "season_pct": "60%"
+    },
+    {
+     "trend": "Over: back-to-back games (1H O/U)",
+     "season_record": "49-38",
+     "season_pct": "56%"
+    },
+    {
+     "trend": "Back small underdogs (Game Spread)",
+     "season_record": "142-106",
+     "season_pct": "57%"
+    },
+    {
+     "trend": "Fade small favorites (Game Spread)",
+     "season_record": "115-89",
+     "season_pct": "56%"
+    }
+   ],
+   "streaks": [
+    "Hofstra have failed to cover the 1st half spread 3 straight"
+   ],
+   "lines": {
+    "1H": {
+     "spread": {
+      "MRMK": {
+       "open": 2.5,
+       "now": 1.5,
+       "price": -120,
+       "best_book": "Fanatics"
+      },
+      "HOF": {
+       "open": -2.5,
+       "now": -1.5,
+       "price": 100,
+       "best_book": "Fanatics"
+      }
+     },
+     "total": {
+      "open": 59.5,
+      "now": 58.5,
+      "over": -115,
+      "under": -105,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401923305",
+   "matchup": "Maine at Lafayette",
+   "away": {
+    "code": "MAIN",
+    "name": "Maine"
+   },
+   "home": {
+    "code": "LAF",
+    "name": "Lafayette"
+   },
+   "start": "4:30 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Over: back-to-back games (Game O/U)",
+     "season_record": "52-35",
+     "season_pct": "60%"
+    },
+    {
+     "trend": "Over: back-to-back games (1H O/U)",
+     "season_record": "49-38",
+     "season_pct": "56%"
+    }
+   ],
+   "streaks": [
+    "Lafayette have covered the 1st half spread 5 straight",
+    "Maine 1st halves have gone Under 3 straight"
+   ],
+   "lines": {
+    "1H": {
+     "spread": {
+      "MAIN": {
+       "open": 3.5,
+       "now": 3.5,
+       "price": -110,
+       "best_book": "Fanatics"
+      },
+      "LAF": {
+       "open": -3.5,
+       "now": -3.5,
+       "price": -110,
+       "best_book": "Fanatics"
+      }
+     },
+     "total": {
+      "open": 63.5,
+      "now": 63.5,
+      "over": -105,
+      "under": -115,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401929413",
+   "matchup": "South Alabama at South Dakota State",
+   "away": {
+    "code": "USA",
+    "name": "South Alabama"
+   },
+   "home": {
+    "code": "SDST",
+    "name": "South Dakota State"
+   },
+   "start": "6:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Over: back-to-back games (Game O/U)",
+     "season_record": "52-35",
+     "season_pct": "60%"
+    },
+    {
+     "trend": "Over: back-to-back games (1H O/U)",
+     "season_record": "49-38",
+     "season_pct": "56%"
+    },
+    {
+     "trend": "Back small underdogs (Game Spread)",
+     "season_record": "142-106",
+     "season_pct": "57%"
+    },
+    {
+     "trend": "Fade small favorites (Game Spread)",
+     "season_record": "115-89",
+     "season_pct": "56%"
+    }
+   ],
+   "streaks": [],
+   "lines": {
+    "1H": {
+     "total": {
+      "open": 64.5,
+      "now": 64.5,
+      "over": -105,
+      "under": -113,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401911381",
+   "matchup": "Morehead State at Charleston Southern",
+   "away": {
+    "code": "MORE",
+    "name": "Morehead State"
+   },
+   "home": {
+    "code": "CHSO",
+    "name": "Charleston Southern"
+   },
+   "start": "7:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Over: back-to-back games (Game O/U)",
+     "season_record": "52-35",
+     "season_pct": "60%"
+    },
+    {
+     "trend": "Over: back-to-back games (1H O/U)",
+     "season_record": "49-38",
+     "season_pct": "56%"
+    },
+    {
+     "trend": "Back small underdogs (Game Spread)",
+     "season_record": "142-106",
+     "season_pct": "57%"
+    },
+    {
+     "trend": "Fade small favorites (Game Spread)",
+     "season_record": "115-89",
+     "season_pct": "56%"
+    }
+   ],
+   "streaks": [],
+   "lines": {}
+  }
+ ],
+ "trends_page": "/college-basketball/trends/",
+ "teams": {
+  "AFA": {
+   "name": "Air Force",
+   "rates": []
+  },
+  "BRWN": {
+   "name": "Brown",
+   "rates": []
+  },
+  "BUFF": {
+   "name": "Buffalo",
+   "rates": []
+  },
+  "CCSU": {
+   "name": "Central Connecticut",
+   "rates": []
+  },
+  "CHSO": {
+   "name": "Charleston Southern",
+   "rates": []
+  },
+  "COLG": {
+   "name": "Colgate",
+   "rates": []
+  },
+  "COLU": {
+   "name": "Columbia",
+   "rates": []
+  },
+  "DEN": {
+   "name": "Denver",
+   "rates": []
+  },
+  "GASO": {
+   "name": "Georgia Southern",
+   "rates": []
+  },
+  "HOF": {
+   "name": "Hofstra",
+   "rates": []
+  },
+  "LAF": {
+   "name": "Lafayette",
+   "rates": []
+  },
+  "LEMO": {
+   "name": "Le Moyne",
+   "rates": []
+  },
+  "MAIN": {
+   "name": "Maine",
+   "rates": []
+  },
+  "MRMK": {
+   "name": "Merrimack",
+   "rates": []
+  },
+  "MORE": {
+   "name": "Morehead State",
+   "rates": []
+  },
+  "NAVY": {
+   "name": "Navy",
+   "rates": []
+  },
+  "NMSU": {
+   "name": "New Mexico State",
+   "rates": []
+  },
+  "NIAG": {
+   "name": "Niagara",
+   "rates": []
+  },
+  "UNF": {
+   "name": "North Florida",
+   "rates": []
+  },
+  "PRIN": {
+   "name": "Princeton",
+   "rates": []
+  },
+  "PFW": {
+   "name": "Purdue Fort Wayne",
+   "rates": []
+  },
+  "HALL": {
+   "name": "Seton Hall",
+   "rates": []
+  },
+  "SIEN": {
+   "name": "Siena",
+   "rates": []
+  },
+  "USA": {
+   "name": "South Alabama",
+   "rates": [
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "6-4",
+      "pct": "60%",
+      "games": 10
+     }
+    }
+   ]
+  },
+  "SDST": {
+   "name": "South Dakota State",
+   "rates": []
+  },
+  "STMN": {
+   "name": "St. Thomas",
+   "rates": []
+  },
+  "TOWS": {
+   "name": "Towson",
+   "rates": []
+  },
+  "UNCA": {
+   "name": "UNC Asheville",
+   "rates": []
+  },
+  "UVM": {
+   "name": "Vermont",
+   "rates": []
+  },
+  "WOFF": {
+   "name": "Wofford",
+   "rates": []
+  }
+ },
+ "league_trends": [
+  {
+   "trend": "Back opponents of a back-to-back team",
+   "market": "Game ML",
+   "record": "26-4",
+   "pct": "87%",
+   "games": 30,
+   "fits_tonight": [
+    "Central Connecticut at Navy",
+    "Buffalo at Towson",
+    "South Alabama at South Dakota State",
+    "Morehead State at Charleston Southern"
+   ]
+  },
+  {
+   "trend": "Back opponents of a back-to-back team",
+   "market": "1H ML",
+   "record": "25-4",
+   "pct": "86%",
+   "games": 29,
+   "fits_tonight": [
+    "Central Connecticut at Navy",
+    "Buffalo at Towson",
+    "South Alabama at South Dakota State",
+    "Morehead State at Charleston Southern"
+   ]
+  },
+  {
+   "trend": "Fade teams off a blowout",
+   "market": "Game ML",
+   "record": "315-191",
+   "pct": "62%",
+   "games": 506,
+   "fits_tonight": [
+    "Vermont at Colgate",
+    "Le Moyne at Niagara",
+    "Central Connecticut at Navy",
+    "Denver at New Mexico State",
+    "Merrimack at Hofstra",
+    "South Alabama at South Dakota State",
+    "Morehead State at Charleston Southern"
+   ]
+  },
+  {
+   "trend": "Over: back-to-back games",
+   "market": "Game O/U",
+   "record": "52-35",
+   "pct": "60%",
+   "games": 87,
+   "fits_tonight": [
+    "Princeton at St. Thomas",
+    "Vermont at Colgate",
+    "Le Moyne at Niagara",
+    "Central Connecticut at Navy",
+    "Buffalo at Towson",
+    "Merrimack at Hofstra",
+    "Maine at Lafayette",
+    "South Alabama at South Dakota State",
+    "Morehead State at Charleston Southern"
+   ]
+  },
+  {
+   "trend": "Fade teams off a blowout",
+   "market": "1H ML",
+   "record": "296-201",
+   "pct": "60%",
+   "games": 497,
+   "fits_tonight": [
+    "Vermont at Colgate",
+    "Le Moyne at Niagara",
+    "Central Connecticut at Navy",
+    "Denver at New Mexico State",
+    "Merrimack at Hofstra",
+    "South Alabama at South Dakota State",
+    "Morehead State at Charleston Southern"
+   ]
+  },
+  {
+   "trend": "Over: back-to-back games",
+   "market": "1H O/U",
+   "record": "49-38",
+   "pct": "56%",
+   "games": 87,
+   "fits_tonight": [
+    "Princeton at St. Thomas",
+    "Vermont at Colgate",
+    "Le Moyne at Niagara",
+    "Central Connecticut at Navy",
+    "Buffalo at Towson",
+    "Merrimack at Hofstra",
+    "Maine at Lafayette",
+    "South Alabama at South Dakota State",
+    "Morehead State at Charleston Southern"
+   ]
+  },
+  {
+   "trend": "Back small underdogs",
+   "market": "Game Spread",
+   "record": "142-106",
+   "pct": "57%",
+   "games": 248,
+   "fits_tonight": [
+    "Princeton at St. Thomas",
+    "Vermont at Colgate",
+    "Wofford at Purdue Fort Wayne",
+    "Le Moyne at Niagara",
+    "Georgia Southern at UNC Asheville",
+    "Central Connecticut at Navy",
+    "Brown at Air Force",
+    "Denver at New Mexico State",
+    "Buffalo at Towson",
+    "Merrimack at Hofstra",
+    "South Alabama at South Dakota State",
+    "Morehead State at Charleston Southern"
+   ]
+  },
+  {
+   "trend": "Fade teams off a loss",
+   "market": "Game ML",
+   "record": "358-272",
+   "pct": "57%",
+   "games": 630,
+   "fits_tonight": [
+    "Vermont at Colgate",
+    "Central Connecticut at Navy",
+    "Merrimack at Hofstra",
+    "Morehead State at Charleston Southern"
+   ]
+  },
+  {
+   "trend": "Over: home underdog games",
+   "market": "1H O/U",
+   "record": "126-103",
+   "pct": "55%",
+   "games": 229,
+   "fits_tonight": [
+    "Le Moyne at Niagara"
+   ]
+  },
+  {
+   "trend": "Fade small favorites",
+   "market": "Game Spread",
+   "record": "115-89",
+   "pct": "56%",
+   "games": 204,
+   "fits_tonight": [
+    "Princeton at St. Thomas",
+    "Vermont at Colgate",
+    "Wofford at Purdue Fort Wayne",
+    "Le Moyne at Niagara",
+    "Georgia Southern at UNC Asheville",
+    "Central Connecticut at Navy",
+    "Brown at Air Force",
+    "Buffalo at Towson",
+    "Merrimack at Hofstra",
+    "South Alabama at South Dakota State",
+    "Morehead State at Charleston Southern"
+   ]
+  }
+ ],
+ "edge_plays": [],
+ "boxes": {
+  "stat_of_night": {
+   "sport": "ncaab",
+   "number": "60%",
+   "line": "USA won the 1H · 6-4",
+   "text": "The South Alabama won the 1H in 6 of 10 games this season."
+  },
+  "league_trend": {
+   "sport": "ncaab",
+   "number": "87%",
+   "line": "Back opponents of a back-to-back team · Game ML · 26-4",
+   "text": "Back opponents of a back-to-back team 26-4 this season; tonight it fits Lehigh at Pepperdine and 4 more games.",
+   "id": "b2b_opp:game:ml:back"
+  }
+ }
+}
