@@ -225,3 +225,19 @@ class SideBySideH2HLogsTest(unittest.TestCase):
     def test_never_met_head_to_head(self):
         html = run(f'console.log(JSON.stringify(R.page({json.dumps(ctx({"2026-11-29": [g(3, "sac", "bos", "pre", "2026-11-29T23:00:00Z")]}))}, "bos", "sac").html))')
         self.assertIn('First meeting in our tracked history.', html)
+
+
+@unittest.skipUnless(shutil.which('node'), 'node is not installed')
+class ScoringTest(unittest.TestCase):
+    def test_strip_sum_total_difference_and_rows(self):
+        games = {'2026-11-29': [g(99, 'sac', 'bos', 'pre', '2026-11-29T23:00:00Z')]}
+        games['2026-11-10'] = [fin(1, '2026-11-10', 'sac', 'x', {'1q': {'sc': [30, 20]}}), fin(2, '2026-11-10', 'y', 'bos', {'1q': {'sc': [20, 28]}})]
+        c = ctx(games)
+        c['odds'] = {'2026-11-29': {'games': [{'away': 'sac', 'home': 'bos', 'best': {'1q': {'total': {'line': 55.5, 'over': -110, 'under': -110}}}, 'books': {}}]}}
+        html = run(f'console.log(JSON.stringify(R.page({json.dumps(c)}, "bos", "sac").html))')
+        self.assertIn('SAC away + BOS home scoring</span><b>58.0</b>', html)   # 30 on the road + 28 at home
+        self.assertIn('Tonight&rsquo;s total</span><b>55.5</b>', html)
+        self.assertIn('<b class="mx-warm">+2.5</b>', html)
+        self.assertIn('Points scored', html)
+        self.assertIn('Points allowed', html)
+        self.assertIn('Margin', html)

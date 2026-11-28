@@ -915,7 +915,9 @@
       if (view.after) view.after(box);
     }
     return { render: render, team: teamView, league: leagueView, glossary: glossary, contexts: function(k, mode) { return contexts(k, mode || 'current'); }, tags: tags, nextFits: nextFits, spots: spots, standout: standout,
-             markets: markets, reg: REG, state: st };
+             markets: markets, reg: REG, state: st,
+             // a team's rows this season, grouped, with each market's tally (the matchup pages' Situational Spots)
+             teamTable: function(k, slug) { return table(k, { mode: 'team', slug: slug }, 'current'); }, label: lab };
   }
   window.RTYBSit = { create: create, etParts: etParts };
 })();

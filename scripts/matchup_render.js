@@ -883,6 +883,122 @@
   }
   register('logs', gameLogs, true);
 
+
+  // ------------------------------------------------------------ 8. SITUATIONAL SPOTS
+  // the team's own record in tonight's spots (assets/situational.js: the rows its
+  // game fits, 5+ games), a heat cell per market; grouped under small labels
+  var SPOT_GROUP = { tip: 'Schedule', drop: 'Schedule', ko: 'Schedule', rest: 'Rest & travel', opp: 'Opponent', rank: 'Opponent',
+                     prev: 'Form', ha: 'Line', spread: 'Line', size: 'Line', goalie: 'Goalie' };
+  var SPOT_ORDER = ['Schedule', 'Rest & travel', 'Opponent', 'Form', 'Line', 'Conditions', 'Goalie'];
+  function spotsSec(ctx, a, b, st) {
+    var E = ctx.sit, x = st.game;
+    if (!E || !x || st.state !== 'upcoming') return '';
+    var g = x.g, t = [g.away, g.home], ks = (ctx.D.segments || []).map(function(s) { return s.key; }).filter(function(k) { return SPORTS[ctx.sport].segs.indexOf(k) !== -1; });
+    // the engine's markets in the site's order and names (Spread · Total · Moneyline; NHL Moneyline · Total 1.5 ...)
+    var SM = { su: 'ml', tot: 'total', ats: 'ats', btts: 'btts', rfi: 'rfi', ml3: 'ml3' };
+    var ms = E.markets.filter(function(m) { return SM[m.id] && !(COLLEGE[ctx.sport] && m.id === 'su'); });
+    var want = markets(ctx.sport, ks[0] || 'game');
+    ms.sort(function(p, q) { return want.indexOf(SM[p.id]) - want.indexOf(SM[q.id]); });
+    var any = false;
+    var body = t.map(function(slug, ti) {
+      var inner = ks.map(function(k, ki) {
+        var fit = {};
+        E.nextFits(k, slug, g.id).forEach(function(r) { fit[r.id] = r; });
+        var groups = {}, names = [], seen = {};
+        E.teamTable(k, slug).forEach(function(G) {
+          G.rows.forEach(function(xr) {
+            if (!fit[xr.row.id] || xr.agg.gp < 5) return;
+            var name = SPOT_GROUP[G.group.id] || G.group.label || 'Other';
+            (groups[name] = groups[name] || []).push(xr);
+            var w = E.label(xr.row, k).replace(/\s*\(.*\)$/, '');
+            if (!seen[w]) { seen[w] = 1; names.push(w.charAt(0).toLowerCase() + w.slice(1)); }
+          });
+        });
+        // the intro (above): the spots shown, in words ("TEN tonight: early · 1:00 ET, vs. teams over .500, after a loss.")
+        var order = SPOT_ORDER.filter(function(n) { return groups[n]; }).concat(Object.keys(groups).filter(function(n) { return SPOT_ORDER.indexOf(n) === -1; }));
+        if (!order.length) return pane('sps', k, ki === 0, '<p class="mx-none">No situational edges for tonight&rsquo;s spot.</p>');
+        any = true;
+        var head = '<tr><th scope="col">Spot</th>' + ms.map(function(m) { return '<th scope="col">' + esc(mktName(ctx.sport, k, SM[m.id])) + '</th>'; }).join('') + '</tr>';
+        var rows = order.map(function(n) {
+          return '<tr class="mx-grp"><th colspan="' + (ms.length + 1) + '">' + esc(n) + '</th></tr>' + groups[n].map(function(xr) {
+            return '<tr><td>' + esc(E.label(xr.row, k)) + ' <span class="mx-rec">(' + xr.agg.gp + ')</span></td>' + ms.map(function(m) {
+              var v = xr.agg[m.id];
+              if (!v || !(v.a + v.b)) return '<td>' + heat(null, '-') + '</td>';
+              var pct = v.a / (v.a + v.b);
+              return '<td>' + heat(pct, pctTxt(pct) + ' <span class="mx-rec nw">(' + v.a + '-' + v.b + (v.p ? '-' + v.p : '') + ')</span>') + '</td>';
+            }).join('') + '</tr>';
+          }).join('');
+        }).join('');
+        var intro = names.length ? '<p class="mx-sub">' + esc(code(ctx, slug)) + ' tonight: ' + esc(names.join(', ')) + '.</p>' : '';
+        return pane('sps', k, ki === 0, intro + '<table class="mx-tbl mx-spots"><thead>' + head + '</thead><tbody>' + rows + '</tbody></table>');
+      }).join('');
+      return pane('spt', slug, ti === 0, inner);
+    }).join('');
+    if (!any) return section('spots', 'Situational Spots', '<div class="mx-card"><p class="mx-none">No situational edges for tonight&rsquo;s spot.</p></div>', { nav: 'Spots' });
+    var tp = pills('spt', t.map(function(slug) { return [slug, nameHtml(ctx, slug)]; }), t[0]);
+    var legend = '<p class="mx-legend"><span class="mx-heat mx-hot">60%+</span><span class="mx-heat mx-cold">40% or less</span><span>Only spots that apply tonight · 5+ games</span></p>';
+    return section('spots', 'Situational Spots', '<div class="mx-card"><div class="mx-pillrow">' + tp + segPills(ctx, 'sps', ks) + '</div>' + body + legend + '</div>', { nav: 'Spots' });
+  }
+  register('spots', spotsSec, true);
+
+  // ------------------------------------------------------------ 9. SCORING BY SEGMENT
+  function scoreWord(ctx) { return ctx.sport === 'nhl' ? 'Goals' : ctx.sport === 'mlb' ? 'Runs' : 'Points'; }
+  // {all, away, home: {f, a, n}} a team's average scored / allowed in a segment
+  function scoring(ctx, slug, k) {
+    var out = { all: { f: 0, a: 0, n: 0 }, away: { f: 0, a: 0, n: 0 }, home: { f: 0, a: 0, n: 0 } };
+    teamFinals(ctx, slug).list.forEach(function(x) {
+      var sc = segScore(ctx, x.g, k);
+      if (!sc) return;
+      var home = x.g.home === slug, f = home ? sc[1] : sc[0], a = home ? sc[0] : sc[1];
+      [out.all, out[home ? 'home' : 'away']].forEach(function(o) { o.f += f; o.a += a; o.n++; });
+    });
+    ['all', 'away', 'home'].forEach(function(v) { var o = out[v]; o.fa = o.n ? o.f / o.n : null; o.aa = o.n ? o.a / o.n : null; o.ma = o.n ? (o.f - o.a) / o.n : null; });
+    return out;
+  }
+  function scoreRank(ctx, slug, k, what) {
+    ctx._sr = ctx._sr || {};
+    var key = k + '|' + what;
+    if (!ctx._sr[key]) {
+      var rows = Object.keys(ctx.D.teams).map(function(t) { var tf = teamFinals(ctx, t); return tf.last ? null : { t: t, v: scoring(ctx, t, k).all[what] }; })
+        .filter(function(r) { return r && r.v != null; });
+      rows.sort(function(p, q) { return what === 'aa' ? p.v - q.v : q.v - p.v; });
+      var o = {}; rows.forEach(function(r, i) { o[r.t] = i + 1; });
+      ctx._sr[key] = o;
+    }
+    return teamFinals(ctx, slug).last ? null : ctx._sr[key][slug] || null;
+  }
+  function num1(x) { return x == null ? '-' : (Math.round(x * 10) / 10).toFixed(1); }
+  function sgn1(x) { return x == null ? '-' : (x > 0 ? '+' : '') + num1(x); }
+  // tonight's total in the segment: the best line, else the closing line
+  function segTotal(ctx, x, k) {
+    if (!x) return null;
+    var og = x.g.state === 'pre' ? oddsGame(ctx, x) : null, t = og ? (ogBlock(og, k, 'best').total || null) : (segOdds(x.g, k) || {}).total;
+    return t && typeof t.line === 'number' ? t.line : null;
+  }
+  function scoringSec(ctx, a, b, st) {
+    var t = pairOrder(st, a, b), word = scoreWord(ctx);
+    var ks = SPORTS[ctx.sport].segs.filter(function(k) { return scoring(ctx, t[0], k).all.n && scoring(ctx, t[1], k).all.n; });
+    if (!ks.length) return '';
+    var panes = ks.map(function(k, i) {
+      var A = scoring(ctx, t[0], k), B = scoring(ctx, t[1], k);
+      var sum = A.away.fa != null && B.home.fa != null ? A.away.fa + B.home.fa : null;
+      var tot = segTotal(ctx, st.game, k), diff = sum != null && tot != null ? sum - tot : null;
+      var strip = sum == null ? '' : '<div class="mx-sstrip"><div><span class="t-label">' + esc(code(ctx, t[0])) + ' away + ' + esc(code(ctx, t[1])) + ' home scoring</span><b>' + num1(sum) + '</b></div>' +
+        (tot != null ? '<div><span class="t-label">Tonight&rsquo;s total</span><b>' + esc(tot) + '</b></div><div><span class="t-label">Difference</span><b class="' + (diff > 0 ? 'mx-warm' : diff < 0 ? 'mx-cool' : '') + '">' + sgn1(diff) + '</b></div>' : '') + '</div>';
+      function row(label, what, lower, fmt, first) {
+        var ra = scoreRank(ctx, t[0], k, what), rb = scoreRank(ctx, t[1], k, what);
+        return mirror({ label: label, a: A.all[what], b: B.all[what], lowerBetter: lower,
+          away: { v: fmt(A.all[what]), rank: ra ? ordinal(ra) : '', sub: A.away.n ? 'Away ' + fmt(A.away[what]) + (first ? ' (' + A.away.n + ' games)' : '') : '' },
+          home: { v: fmt(B.all[what]), rank: rb ? ordinal(rb) : '', sub: B.home.n ? 'Home ' + fmt(B.home[what]) + (first ? ' (' + B.home.n + ' games)' : '') : '' } });
+      }
+      // the margin's bar: the better margin wins it (both can be negative)
+      var mr = row('Margin', 'ma', false, sgn1).replace(/width:\d+%/, 'width:' + (A.all.ma === B.all.ma ? 50 : A.all.ma > B.all.ma ? 65 : 35) + '%');
+      return pane('scr', k, i === 0, strip + row(word + ' scored', 'fa', false, num1, true) + row(word + ' allowed', 'aa', true, num1) + mr);
+    }).join('');
+    return section('scoring', 'Scoring by Segment', '<div class="mx-card">' + panes + '</div>', { pills: segPills(ctx, 'scr', ks), nav: 'Scoring' });
+  }
+  register('scoring', scoringSec, true);
+
   // the Preview link (every sport): the game's day's Preview, else the sport's
   function previewLink(ctx, st) {
     var label = { ncaab: 'College Basketball', ncaaf: 'College Football' }[ctx.sport] || ctx.label;

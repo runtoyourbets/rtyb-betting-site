@@ -3757,6 +3757,22 @@ __THEME_HEAD__
     .mx-tbl td .mx-tag { display: table; margin: 3px 0 0; }
     .mx-log tbody tr:nth-child(n+6) { display: none; }
   }
+  /* 8. Situational Spots · 9. Scoring by Segment */
+  .mx-grp th { padding-top: 14px; color: var(--title-text); }
+  .mx-spots td .mx-heat { white-space: nowrap; }
+  .mx-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 10px 0 0; font-family: var(--ff-body); font-size: var(--fs-price); color: var(--text-muted); }
+  .mx-legend .mx-heat { padding: 2px 8px; color: var(--text); }
+  .mx-sstrip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0 0 8px; }
+  .mx-sstrip > div { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border-radius: var(--cell-radius); background: var(--cell); }
+  .mx-sstrip .t-label { color: var(--text-muted); }
+  .mx-sstrip b { font-family: var(--ff-display); font-size: var(--fs-section); font-weight: var(--fw-section); color: var(--text); }
+  .mx-sstrip b.mx-warm { color: var(--warn); }
+  .mx-sstrip b.mx-cool { color: var(--accent-purple-text); }
+  @media (max-width: 640px) {
+    .mx-spots td .mx-heat { white-space: normal; padding: 4px; }
+    .mx-sstrip { grid-template-columns: 1fr 1fr; }
+    .mx-sstrip > div:first-child { grid-column: 1 / -1; }
+  }
   /* phones: the sticky "Jump to" menu (no sideways scrolling); 44px pills */
   .mx-jump { display: none; }
   @media (max-width: 640px) {
