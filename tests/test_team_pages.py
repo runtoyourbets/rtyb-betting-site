@@ -120,7 +120,7 @@ class SplitsTest(unittest.TestCase):
                        "['No off day', between(-1, 0)], ['After an off day', between(1, 999)]",
                        "['Back-to-back', between(0, 0)], ['1 day', between(1, 1)], ['2 days', between(2, 2)], ['3+ days', between(3, 999)]"):
             self.assertIn(bucket, js)
-        self.assertIn("'Next game'", js)
+        self.assertNotIn("'Next game' : ''", js)   # no Next game chip on the day tile (Chris, Nov 28)
         self.assertIn(' record by day of the week.', js)
         self.assertIn(' record by rest.', js)
 
@@ -221,3 +221,18 @@ class FullRunPremiumTest(unittest.TestCase):
 
     def test_premium_visitors_see_everything(self):
         self.assertEqual(self.run_js(True, True, self.ROWS).strip(), '<1Q><1H><2H><GAME>')
+
+
+class StartersTest(unittest.TestCase):
+    """Goalies / pitchers (Chris, Nov 28): off the Matchups cards, a section on
+    the H2H page, the team page's list without last season or a Next game chip."""
+
+    def test_starters_moved_to_h2h(self):
+        js = read('assets', 'sport.js')
+        self.assertNotIn("SECTION === 'games' ? startersBox(g)", js)
+        self.assertIn("id=\"h2Goalies\"", js)
+        self.assertNotIn('<span class="sit-tn">Next game</span>', js)
+        self.assertNotIn('prevRows', js)
+        css = read('template.html')
+        self.assertNotIn('.gl-list { overflow', css)
+

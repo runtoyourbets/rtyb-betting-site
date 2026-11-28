@@ -303,6 +303,29 @@
     }).join('');
     return '<div class="sp-box"><span class="t-label">' + head + '</span>' + rows + '</div>';
   }
+  // a list of starters (H2H Goalies / Pitchers, team page By Starting Goalie):
+  // a row per starter, his name and starts, then a cell per column. Desktop:
+  // one header row of labels; phones: each starter stacked, his cells in a
+  // 2-up grid with their own labels (never scrolls sideways). cols:
+  // [[label, fn(games) -> html]]; note(r): muted text after the name
+  function starterList(rows, cols, note) {
+    var mlb = D.sportType === 'baseball';
+    var head = '<div class="gl-row gl-head"><span class="gl-who t-label">' + (mlb ? 'Pitcher' : 'Goalie') + '</span>' +
+      cols.map(function(c) { return '<span class="gl-c t-label">' + esc(c[0]) + '</span>'; }).join('') + '</div>';
+    return '<div class="gl-list" style="--gl-n:' + cols.length + '">' + head + rows.map(function(r) {
+      var n = note ? note(r) : '';
+      return '<div class="gl-row"><div class="gl-who"><span class="gl-nm">' + esc(r.p.name || starterLast(r.p)) + '</span>' +
+        '<span class="gl-gp">' + r.games.length + (r.games.length === 1 ? ' start' : ' starts') + (n ? ' &middot; ' + n : '') + '</span></div>' +
+        cols.map(function(c) { return '<div class="gl-c"><span class="gl-l t-label">' + esc(c[0]) + '</span><span class="gl-v">' + c[1](r.games) + '</span></div>'; }).join('') + '</div>';
+    }).join('') + '</div>';
+  }
+  function starterCell(slug, k, m, units) {
+    return function(gs) {
+      var a = tmAgg(slug, k, m, 'all', gs);
+      if (!a.gp) return '-';
+      return '<span class="h2h-pct">' + tmPct(a.pct) + '</span> <span class="tp-hr2 nw">(' + h2Rec(a, m) + ')</span>' + (units && a.priced ? ' ' + tmUnits(a) : '');
+    };
+  }
   // a segment's short name in text: "2H", "2P", "Game"
   function segTag(k) { return k === 'game' ? 'Game' : anySeg(k).tag; }
   function isRfi(k) { return D.sportType === 'baseball' && k === '1i'; }
@@ -458,7 +481,7 @@
     return '<div class="game-card mc" data-game="' + esc(g.id) + '" style="--mc-n:' + cols.length + '">' +
       '<table class="mc-grid"><thead><tr><th scope="col" class="mc-st">' + cardStatus(g, k) + '</th>' +
       cols.map(function(c) { return '<th scope="col"><span class="mk-h">' + esc(c[1]) + '</span></th>'; }).join('') + '</tr></thead>' +
-      '<tbody>' + teamRow(g.away, 0) + teamRow(g.home, 1) + tie + '</tbody></table>' + (k === 'game' ? '' : fullGameRow(g)) + (SECTION === 'games' ? startersBox(g) : '') +
+      '<tbody>' + teamRow(g.away, 0) + teamRow(g.home, 1) + tie + '</tbody></table>' + (k === 'game' ? '' : fullGameRow(g)) +
       (h2hUrl(g.away, g.home) && SECTION !== 'h2h' ? '<a class="mc-more" href="' + h2hUrl(g.away, g.home) + '">Full matchup &rarr;</a>' : '') + '</div>';
   }
 
@@ -1542,58 +1565,24 @@
     }
     function marketsHtml() { return off ? finalHtml() : tmSection('Season Markets', marketCards(), 'tpMarkets', tpFinalNote()); }
     // BY STARTING PITCHER / GOALIE: a row per starter with 3+ starts for this
-    // team, most starts first; "Next game" on tonight's starter; then last
-    // season's starters under a season row (D.history's file, loaded once)
+    // team, most starts first (this season only; Chris, Nov 28: no tag on the
+    // next game's starter, no last season rows)
     var SP_MIN = 3;
     function startersHtml() {
       if (!hasStarters()) return '';
       var rows = starterRows(slug, graded, SP_MIN);
-      var prevRows = [];
-      if (D.history && TP.which === 'this') {
-        if (TP.spPrev === null) {
-          TP.spPrev = false;
-          fetch(dataUrl(SPORT_SLUG + '/' + (D.history.file || 'history.json'))).then(function(r) { return r.ok ? r.json() : {}; }).then(function(h) {
-            if (!h || !h.games || Array.isArray(h.games)) return;
-            TP.spPrev = [];
-            Object.keys(h.games).sort().forEach(function(d) { h.games[d].forEach(function(g) { if (g.state === 'final' && g.res) TP.spPrev.push(g); }); });
-            if (TP.which === 'this') renderTeam();
-          }).catch(function() {});
-        }
-        if (TP.spPrev) prevRows = starterRows((D.formerSlugs || {})[slug] || slug, TP.spPrev, SP_MIN);
-      }
       var mlb = D.sportType === 'baseball', title = mlb ? 'By Starting Pitcher' : 'By Starting Goalie';
-      if (!rows.length && !prevRows.length) return tmSection(title, '<p class="tp-none">No ' + (mlb ? 'pitcher' : 'goalie') + ' with ' + SP_MIN + '+ starts yet.</p>', 'tpStarters', tpFinalNote());
-      var np = next ? starterOf(next, next.home === slug ? 'home' : 'away') : null;
-      function cell(a, m, units) {
-        if (!a.gp) return '-';
-        return '<span class="h2h-pct">' + tmPct(a.pct) + '</span> <span class="tp-hr2">(' + tpRec(a, m) + ')</span>' + (units ? ' ' + tmUnits(a) : '');
-      }
-      function ou(a) { return a.gp ? a.w + '-' + a.l : '-'; }
-      var cols = mlb ? [['NRFI %', function(gs) { return cell(tmAgg(slug, '1i', 'rfi', 'all', gs), 'rfi'); }],
-                        ['F5 ML %', function(gs) { return cell(tmAgg(slug, 'f5', 'ml', 'all', gs), 'ml', true); }],
-                        ['F5 Run Line %', function(gs) { return cell(tmAgg(slug, 'f5', 'ats', 'all', gs), 'ats', true); }],
-                        ['F5 O/U (O-U)', function(gs) { return ou(tmAgg(slug, 'f5', 'total', 'all', gs)); }]]
-        : [['1P ML % (W-L-T)', function(gs) { return cell(tmAgg(slug, '1p', 'ml', 'all', gs), 'ml'); }],
-           ['O/U 1.5 (O-U)', function(gs) { return ou(tmAgg(slug, '1p', 'total', 'all', gs)); }],
-           ['BTTS (Y-N)', function(gs) { return ou(tmAgg(slug, '1p', 'btts', 'all', gs)); }],
+      if (!rows.length) return tmSection(title, '<p class="tp-none">No ' + (mlb ? 'pitcher' : 'goalie') + ' with ' + SP_MIN + '+ starts yet.</p>', 'tpStarters', tpFinalNote());
+      function ou(m, k) { return function(gs) { var a = tmAgg(slug, k, m, 'all', gs); return a.gp ? a.w + '-' + a.l : '-'; }; }
+      var cols = mlb ? [['NRFI %', starterCell(slug, '1i', 'rfi')], ['F5 ML %', starterCell(slug, 'f5', 'ml', true)],
+                        ['F5 Run Line %', starterCell(slug, 'f5', 'ats', true)], ['F5 O/U (O-U)', ou('total', 'f5')]]
+        : [['1P ML % (W-L-T)', starterCell(slug, '1p', 'ml')], ['O/U 1.5 (O-U)', ou('total', '1p')], ['BTTS (Y-N)', ou('btts', '1p')],
            ['1P goals allowed', function(gs) {
              var n = 0, ga = 0;
              gs.forEach(function(g) { var r = segRes(g, '1p'); if (r && r.sc) { ga += r.sc[g.home === slug ? 0 : 1]; n++; } });
              return n ? (ga / n).toFixed(2) : '-';
            }]];
-      var head = '<tr><th>' + (mlb ? 'Pitcher' : 'Goalie') + '</th><th class="num">Starts</th>' + cols.map(function(c) { return '<th class="num">' + esc(c[0]) + '</th>'; }).join('') + '</tr>';
-      function rowHtml(r, tag) {
-        return '<tr><th scope="row" class="tp-pl"><span class="tn-full">' + esc(r.p.name || starterLast(r.p)) + '</span><span class="tn-short">' + esc(starterLast(r.p)) + '</span>' + tag + '</th>' +
-          '<td class="num">' + r.games.length + '</td>' + cols.map(function(c) { return '<td class="num">' + c[1](r.games) + '</td>'; }).join('') + '</tr>';
-      }
-      var body = rows.map(function(r) {
-        return rowHtml(r, np && String(np.id) === String(r.p.id) ? ' <span class="sit-tn">Next game</span>' : '');
-      }).join('');
-      if (prevRows.length) {
-        body += '<tr class="tp-sprow"><th scope="rowgroup" colspan="' + (cols.length + 2) + '">' + esc(D.history.label) + '</th></tr>' +
-          prevRows.map(function(r) { return rowHtml(r, ''); }).join('');
-      }
-      return tmSection(title, '<div class="st-card tp-card h2h-x"><table class="tp-table"><thead>' + head + '</thead><tbody>' + body + '</tbody></table></div>', 'tpStarters', tpFinalNote());
+      return tmSection(title, '<div class="st-card tp-card">' + starterList(rows, cols) + '</div>', 'tpStarters', tpFinalNote());
     }
     // CURRENT STREAKS: chips, 3+ only; between seasons, the season's longest per market
     function streakText(m, kind, k) {
@@ -3880,7 +3869,7 @@
     var x = [ta.mu, tb.mu].sort();
     return ROOT + SPORT_SLUG + '/matchups/' + x[0] + '-vs-' + x[1] + '/';
   }
-  var H2 = { k: null, prev: [], label: '', og: null, sources: {}, data: null };
+  var H2 = { k: null, gk: null, prev: [], label: '', og: null, sources: {}, data: null };
   // ?seg= (the Streaks page's Ride / Fade buttons) opens that segment; ?mkt= opens the odds box's market
   function h2K() { return H2.k && seg(H2.k) ? H2.k : seg(SEG_CUR) ? SEG_CUR : D.segments[0].key; }
   // the segment's side market: the spread (NHL the ML, MLB's 1st inning NRFI)
@@ -4025,6 +4014,38 @@
   }
   // side by side: the away team on the road, the home team at home, in the
   // segment's markets; its fav / dog role; the last 10; units
+  // GOALIES (MLB: PITCHERS): every starter each team has used this season, a
+  // card per team (away, then home), the game's expected starter first; a
+  // pill per segment with lines (NHL: 1st Period, Game), a column per market
+  function h2GoalieSegs() {
+    var out = D.segments.filter(function(s) { return tmMarkets(s.key).length; }).map(function(s) { return { k: s.key, label: s.label }; });
+    if (frSeg('game')) out.push({ k: 'game', label: 'Game' });
+    return out;
+  }
+  function h2GK() { var ss = h2GoalieSegs(); return ss.filter(function(x) { return x.k === H2.gk; }).length ? H2.gk : ss[0].k; }
+  function h2GoalieBar() {
+    var ss = h2GoalieSegs(), cur = h2GK();
+    if (ss.length < 2) return '';
+    return '<div class="seg-toggle">' + ss.map(function(x) {
+      return '<button class="seg-btn" data-h2-gk="' + x.k + '" aria-pressed="' + (x.k === cur) + '">' + esc(x.label) + '</button>'; }).join('') + '</div>';
+  }
+  function h2Goalies(G) {
+    var k = h2GK(), mlb = D.sportType === 'baseball';
+    var ps = k === 'game' ? frMarkets('game') : tmMarkets(k);
+    function label(p) {
+      return { ml: 'ML', ml3: 'Tie · 3-Way', ats: spreadWord(), total: D.sport === 'nhl' && k === '1p' ? 'Over 1.5' : 'Over', btts: 'BTTS Yes', rfi: 'NRFI' }[p.m] + ' %';
+    }
+    return '<div class="gl-teams">' + ['away', 'home'].map(function(sd) {
+      var slug = G[sd], cur = G.state === 'pre' ? starterOf(G, sd) : null;
+      var rows = starterRows(slug, h2Finals(slug), 1);
+      if (cur) rows.sort(function(a, b) { return (String(b.p.id) === String(cur.id)) - (String(a.p.id) === String(cur.id)); });
+      var cols = ps.map(function(p) { return [label(p), starterCell(slug, p.k, p.m, true)]; });
+      var body = rows.length ? starterList(rows, cols, function(r) {
+        return cur && String(r.p.id) === String(cur.id) ? (cur.status === 'confirmed' ? 'Confirmed starter' : mlb ? 'Probable starter' : 'Expected starter') : '';
+      }) : '<p class="tp-none">No starts yet this season.</p>';
+      return '<div class="st-card tp-card"><div class="st-head"><h4>' + badge(slug, 18) + esc(tcode(slug)) + '</h4></div>' + body + '</div>';
+    }).join('') + '</div><p class="tp-foot">This season&rsquo;s starts. Records count only games with a line for the market; units at the closing price.</p>';
+  }
   function h2Side(G, k) {
     var fav = segFavSide(G, k), main = h2Main(k);
     function role(side) { return (fav ? (fav === side ? (side === 'home' ? 'Home fav' : 'Road fav') : (side === 'home' ? 'Home dog' : 'Road dog')) : (side === 'home' ? 'Home' : 'Road')); }
@@ -4209,6 +4230,8 @@
       document.getElementById('h2ScoreBox').innerHTML = h2Scoring(G, k);
       var sp = document.getElementById('h2SpotBox');
       if (sp) sp.innerHTML = h2Spots(G, k);
+      var gb = document.getElementById('h2GoalieBox');
+      if (gb) { gb.innerHTML = h2Goalies(G); document.getElementById('h2GoalieBar').innerHTML = h2GoalieBar(); }
       app.querySelectorAll('[data-h2-seg]').forEach(function(b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-h2-seg') === k)); });
     }
     var spots = splitReg() && G.state === 'pre' && findGame(G.id);
@@ -4221,12 +4244,15 @@
       '<div id="h2Trends">' + tmSection('Streaks and last 5', '<div id="h2FormBox"></div>', null, segBar('h2Seg3')) +
       tmSection('Scoring by segment', '<div id="h2ScoreBox"></div>', null, segBar('h2Seg4')) +
       (spots ? tmSection('Situational spots', '<div id="h2SpotBox"></div>', null, segBar('h2Seg5')) : '') + '</div>' +
-      '<div hidden data-h2h-soon="injuries"></div><div hidden data-h2h-soon="starters"></div>' +
+      '<div hidden data-h2h-soon="injuries"></div>' +
+      (hasStarters() ? '<div id="h2Goalies">' + tmSection(D.sportType === 'baseball' ? 'Pitchers' : 'Goalies', '<div id="h2GoalieBox"></div>', null, '<div id="h2GoalieBar">' + h2GoalieBar() + '</div>') + '</div>' : '') +
       '<div id="h2Odds">' + tmSection('Odds', '<div id="h2OddsBox"><p class="tp-none">Loading&hellip;</p></div>') + '</div>' +
       '<div id="h2PrevBox"></div>';
     app.addEventListener('click', function(e) {
       var b = e.target.closest('[data-h2-seg]');
       if (b) { H2.k = b.getAttribute('data-h2-seg'); drawSeg(); }
+      var gk = e.target.closest('[data-h2-gk]');
+      if (gk) { H2.gk = gk.getAttribute('data-h2-gk'); drawSeg(); }
     });
     drawSeg();
     wireTips(app);
