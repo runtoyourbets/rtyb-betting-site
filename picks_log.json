@@ -18492,6 +18492,98 @@
     "status": "pending",
     "units": null,
     "streakTeamName": "Loyola Marymount"
+   },
+   {
+    "id": "nhl|2026020420|1p|total|under",
+    "game": "nhl|2026020420",
+    "date": "2026-11-28",
+    "sport": "nhl",
+    "label": "NHL",
+    "slug": "nhl",
+    "start": "2026-11-29T00:00:00Z",
+    "seg": "1p",
+    "segTag": "1P",
+    "matchup": "Toronto @ Pittsburgh",
+    "href": "nhl/matchups/?date=2026-11-28",
+    "market": "total",
+    "side": "under",
+    "line": 1.5,
+    "price": 147,
+    "title": "1P Under 1.5",
+    "est": 0.4461,
+    "edge": 0.0412,
+    "agree": 2,
+    "sample": 27,
+    "tier": "B",
+    "tags": [
+     "Under Grinder"
+    ],
+    "streak": -1,
+    "streakTeam": "TOR",
+    "angles": [
+     [
+      "Pittsburgh 1P unders, last 8 (1.5)",
+      "6-2"
+     ],
+     [
+      "Pittsburgh 1P unders at home (1.5)",
+      "8-3"
+     ]
+    ],
+    "info": "Avg 1P total in their games: Pittsburgh 2.0 \u00b7 Toronto 1.8",
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "Toronto"
+   },
+   {
+    "id": "nhl|2026020423|1p|ml|away",
+    "game": "nhl|2026020423",
+    "date": "2026-11-28",
+    "sport": "nhl",
+    "label": "NHL",
+    "slug": "nhl",
+    "start": "2026-11-29T00:30:00Z",
+    "seg": "1p",
+    "segTag": "1P",
+    "matchup": "NY Islanders @ Philadelphia",
+    "href": "nhl/matchups/?date=2026-11-28",
+    "market": "ml",
+    "side": "away",
+    "line": null,
+    "price": -115,
+    "title": "NY Islanders 1P ML",
+    "est": 0.5756,
+    "edge": 0.0408,
+    "agree": 4,
+    "sample": 19,
+    "tier": "B",
+    "tags": [
+     "Chalk Eater"
+    ],
+    "streak": -1,
+    "streakTeam": "NYI",
+    "angles": [
+     [
+      "Philadelphia\u2019s opponents 1P ML, Philadelphia at home",
+      "6-3-4"
+     ],
+     [
+      "NY Islanders 1P ML, last 8",
+      "4-2-2"
+     ],
+     [
+      "NY Islanders 1P ML, season",
+      "11-8-6"
+     ],
+     [
+      "NY Islanders 1P ML on the road",
+      "5-4-3"
+     ]
+    ],
+    "info": null,
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "NY Islanders"
    }
   ]
  }
