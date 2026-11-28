@@ -174,7 +174,7 @@ def bet_words(doc, g, k, m, pick):
         return f"{tag} BTTS {'Yes' if pick == 'yes' else 'No'}"
     if m == 'rfi':
         return 'YRFI' if pick == 'yes' else 'NRFI'
-    return f'{tag} 3-way: Tie'
+    return f'{tag} Tie · 3-Way'
 
 
 def lean_words(doc, slug, m, kind, k):

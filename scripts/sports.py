@@ -290,7 +290,7 @@ FAMILY = {'nhl': 'period', 'mlb': 'period',
 SPREAD_FAMILY_MARKETS = [('ats', 'Spread', 'side'), ('total', 'Total', 'yn'), ('ml', 'Moneyline', 'side')]
 FAMILY_MARKETS = {
     'nhl': [('1p', 'ml', 'Moneyline', 'side'), ('1p', 'total', 'Total 1.5', 'yn'), ('1p', 'btts', 'BTTS', 'yn'),
-            ('1p', 'ml3', '3-way ML', 'ml3')],
+            ('1p', 'ml3', 'Tie · 3-Way', 'ml3')],
     'mlb': [('1i', 'rfi', 'NRFI/YRFI', 'yn'), ('f5', 'ml', 'F5 Moneyline', 'side'), ('f5', 'ats', 'F5 Run Line', 'side'),
             ('f5', 'total', 'F5 Total', 'yn')],
 }

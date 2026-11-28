@@ -327,7 +327,7 @@ def result_rows(sport, games, k):
     elif sport.key == 'nhl':
         hm, fv = Row('Home teams', ties=True), Row('Favorites', ties=True)
         ov, bt = Row('O/U: Over 1.5', no_tie=True), Row('BTTS Yes', no_tie=True)
-        m3 = Row('3-way ML (home team)', no_tie=True, always=True)
+        m3 = Row('Tie · 3-Way (period tied)', no_tie=True, always=True)
         rows = [hm, fv, ov, bt, m3]
         for g in games:
             r = done(g, '1p')
@@ -343,7 +343,7 @@ def result_rows(sport, games, k):
             if r.get('btts') in ('Y', 'N'):
                 bt.add('W' if r['btts'] == 'Y' else 'L', u_at(u, 'btts', 0))
             if r.get('su') and r['su'] != 'NA':
-                m3.add('W' if r['su'] == 'L' else 'L', u_at(u, 'ml3', 1))
+                m3.add('W' if r['su'] in ('T', 'P') else 'L', u_at(u, 'ml3', 2))
     elif sport.doc.get('sportType') == 'baseball':
         bh, bf = Row('Home teams (F5 moneyline)', ties=True), Row('Favorites (F5)', ties=True)
         yr, fo = Row('YRFI', no_tie=True), Row('F5 O/U: Over')
@@ -473,8 +473,7 @@ def best_rows(sport, games, k):
                 add(f'{tag} Over{ou}', {'O': 'W', 'U': 'L'}.get(r['tot'], 'T'), u_at(u, 'tot', 0))
                 add(f'{tag} Under{ou}', {'U': 'W', 'O': 'L'}.get(r['tot'], 'T'), u_at(u, 'tot', 1))
             if nhl and r.get('su') and r['su'] != 'NA':   # 3-way: a tie loses both teams
-                add(f'{tag} 3-Way Road', 'W' if r['su'] == 'W' else 'L', u_at(u, 'ml3', 0))
-                add(f'{tag} 3-Way Home', 'W' if r['su'] == 'L' else 'L', u_at(u, 'ml3', 1))
+                add(f'{tag} Tie · 3-Way', 'W' if r['su'] in ('T', 'P') else 'L', u_at(u, 'ml3', 2))
             if nhl and r.get('btts') in ('Y', 'N'):
                 add(f'{tag} BTTS Yes', 'W' if r['btts'] == 'Y' else 'L', u_at(u, 'btts', 0))
                 add(f'{tag} BTTS No', 'W' if r['btts'] == 'N' else 'L', u_at(u, 'btts', 1))
@@ -672,6 +671,11 @@ def nhl_grid(sport, d, g, odds, root):
         s = min(sides, key=lambda x: (-implied(row[x]), x))
         return cell(f'{esc(sport.code(g[s]))} {price_txt(row[s])}', '',
                     book_html(sport, book_of(sport, og, '1p', m, s, row[s]), root) if odds and abs(row[s]) <= ML_CAP else '')
+    def tie_price(row):   # Tie · 3-Way: the Tie price
+        v = row.get('draw')
+        if not isinstance(v, (int, float)):
+            return dash()
+        return cell(f'Tie {price_txt(v)}', '', book_html(sport, book_of(sport, og, '1p', 'ml3', 'draw', v), root) if odds else '')
     c_tot = dash()
     if tot.get('line') is not None and isinstance(tot.get('over'), (int, float)):
         c_tot = cell(f"{esc(line_txt(tot['line']))} o{price_txt(tot['over'])}", '',
@@ -682,7 +686,7 @@ def nhl_grid(sport, d, g, odds, root):
         s, p = min(opts, key=lambda x: -implied(x[1]))
         c_btts = cell(f"{'Yes' if s == 'yes' else 'No'} {price_txt(p)}", '', book_html(sport, book_of(sport, og, '1p', 'btts', s, p), root) if odds else '')
     return ('<div class="sl-grid">' + box('ML', team_price(ml, 'ml')) + box('O/U', c_tot) +
-            box('BTTS', c_btts) + box('3-WAY', team_price(m3, 'ml3')) + '</div>')
+            box('BTTS', c_btts) + box('TIE · 3-WAY', tie_price(m3)) + '</div>')
 
 
 def markets_html(sport, d, g, odds=False, root=''):
@@ -1098,7 +1102,7 @@ def motd_watch(sport, m):
     desktop the nickname, college the school, phones the code)."""
     tag = seg_tag(sport, m['seg'])
     if m.get('pick') in ('away', 'home'):
-        what = {'ml': 'ML', 'ats': 'Spread', 'ml3': '3-Way ML'}.get(m['mk'], m['mk'].upper())
+        what = {'ml': 'ML', 'ats': 'Spread', 'ml3': 'Tie · 3-Way'}.get(m['mk'], m['mk'].upper())
         return f'{sport.name_html(m[m["pick"]])} {esc(tag)} {what}'
     if m['mk'] == 'total':
         what = f"{tag} {'Over' if m['pick'] == 'over' else 'Under'}" + (' 1.5' if sport.key == 'nhl' else '')
