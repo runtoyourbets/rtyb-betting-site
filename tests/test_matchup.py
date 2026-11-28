@@ -241,3 +241,28 @@ class ScoringTest(unittest.TestCase):
         self.assertIn('Points scored', html)
         self.assertIn('Points allowed', html)
         self.assertIn('Margin', html)
+
+
+@unittest.skipUnless(shutil.which('node'), 'node is not installed')
+class StartersTest(unittest.TestCase):
+    def test_goalies_every_starter_tonights_first_no_tag(self):
+        games = {'2026-11-29': [g(99, 'sac', 'bos', 'pre', '2026-11-29T23:00:00Z', ag={'id': 2, 'name': 'B. Backup', 'status': 'expected'}, hg={'id': 3, 'name': 'C. Home'})]}
+        for i in range(4):
+            d = f'2026-11-{10 + i:02d}'
+            games[d] = [fin(i, d, 'sac', 'x', {'1p': {'sc': [1, 0], 'su': 'W', 'tot': 'U', 'btts': 'N'}})]
+            games[d][0]['ag'] = {'id': 1 if i < 3 else 2, 'name': 'A. Starter' if i < 3 else 'B. Backup'}
+            games[d][0]['odds'] = {'1p': {'ml': {'away': -110, 'home': -110}}}
+        c = ctx(games, sport='nhl')
+        html = run(f'console.log(JSON.stringify(R.page({json.dumps(c)}, "bos", "sac").html))')
+        self.assertIn('<h2 class="mx-title">Goalies</h2>', html)
+        self.assertLess(html.index('B. Backup'), html.index('A. Starter'))   # tonight's expected goalie first
+        self.assertIn('3 starts', html)
+        self.assertNotIn('Expected starter', html)
+
+    def test_mlb_pitchers_hand_and_status_no_records(self):
+        game = g(99, 'sac', 'bos', 'pre', '2026-11-29T23:00:00Z', asp={'id': 1, 'name': 'Lefty Arm', 'throws': 'L', 'probable': True})
+        html = run(f'console.log(JSON.stringify(R.page({json.dumps(ctx({"2026-11-29": [game]}, sport="mlb"))}, "bos", "sac").html))')
+        self.assertIn('Starting Pitchers', html)
+        self.assertIn('>LHP<', html)
+        self.assertIn('Probable starter', html)
+        self.assertIn('>TBD<', html)   # the home team has none yet

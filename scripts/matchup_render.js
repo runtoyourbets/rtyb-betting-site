@@ -999,6 +999,65 @@
   }
   register('scoring', scoringSec, true);
 
+
+  // ------------------------------------------------------------ 11. GOALIES (NHL) / STARTING PITCHERS (MLB)
+  function starterOf(ctx, g, side) { return ctx.sport === 'mlb' ? g[side === 'away' ? 'asp' : 'hsp'] : g[side === 'away' ? 'ag' : 'hg']; }
+  // every goalie with a start this season for the team: {p, games}, most starts first
+  function starterRows(ctx, slug) {
+    var by = {}, ids = [];
+    allGames(ctx.D.games).forEach(function(x) {
+      var g = x.g;
+      if (g.state !== 'final' || (g.away !== slug && g.home !== slug)) return;
+      var p = starterOf(ctx, g, g.home === slug ? 'home' : 'away');
+      if (!p || p.id == null) return;
+      var id = String(p.id);
+      if (!by[id]) { by[id] = { p: p, games: [] }; ids.push(id); }
+      by[id].games.push(g);
+    });
+    return ids.map(function(id) { return by[id]; }).sort(function(p, q) { return q.games.length - p.games.length; });
+  }
+  function goaliesSec(ctx, a, b, st) {
+    if (ctx.sport !== 'nhl') return '';
+    var x = st.game, t = pairOrder(st, a, b), ks = SPORTS.nhl.segs;
+    var lists = t.map(function(slug) { return starterRows(ctx, slug); });
+    if (!lists[0].length && !lists[1].length) return '';
+    var body = t.map(function(slug, ti) {
+      var rows = lists[ti], cur = x && x.g.state !== 'final' ? starterOf(ctx, x.g, x.g.home === slug ? 'home' : 'away') : null;
+      // tonight's expected (or confirmed) goalie first, no tag (Chris, Nov 28)
+      if (cur) rows.sort(function(p, q) { return (String(q.p.id) === String(cur.id)) - (String(p.p.id) === String(cur.id)); });
+      var inner = ks.map(function(k, ki) {
+        var ms = markets('nhl', k);
+        if (!rows.length) return pane('gls', k, ki === 0, '<p class="mx-none">No starts yet this season.</p>');
+        var head = '<div class="gl-row gl-head"><span class="gl-who t-label">Goalie</span>' + ms.map(function(m) { return '<span class="gl-c t-label">' + esc(mktName('nhl', k, m)) + '</span>'; }).join('') + '</div>';
+        var list = rows.map(function(r) {
+          return '<div class="gl-row"><div class="gl-who"><span class="gl-nm">' + esc(r.p.name || r.p.last) + '</span><span class="gl-gp">' + r.games.length + (r.games.length === 1 ? ' start' : ' starts') + '</span></div>' +
+            ms.map(function(m) {
+              var ag = agg(r.games, slug, k, m, 'all'), v = ag.gp ? recordHtml(ag, m, k, ctx) : '-';
+              return '<div class="gl-c"><span class="gl-l t-label">' + esc(mktName('nhl', k, m)) + '</span>' + heat(ag.gp ? ag.pct : null, '<span class="gl-v">' + v + '</span>') + '</div>';
+            }).join('') + '</div>';
+        }).join('');
+        return pane('gls', k, ki === 0, '<div class="gl-list" style="--gl-n:' + ms.length + '">' + head + list + '</div>');
+      }).join('');
+      return pane('glt', slug, ti === 0, inner);
+    }).join('');
+    var tp = pills('glt', t.map(function(slug) { return [slug, nameHtml(ctx, slug)]; }), t[0]);
+    return section('starters', 'Goalies', '<div class="mx-card"><div class="mx-pillrow">' + tp + segPills(ctx, 'gls', ks) + '</div>' + body +
+      '<p class="mx-sub">This season&rsquo;s starts. Records count only games with a line for the market; units at the closing price.</p></div>');
+  }
+  // MLB: the two starting pitchers, his hand, no records
+  function pitchersSec(ctx, a, b, st) {
+    if (ctx.sport !== 'mlb' || !st.game) return '';
+    var g = st.game.g;
+    var cards = ['away', 'home'].map(function(side) {
+      var p = starterOf(ctx, g, side), hand = p && p.throws ? (p.throws === 'L' ? 'LHP' : 'RHP') : '';
+      var stt = !p ? '' : g.state === 'final' ? '' : p.probable ? status('Probable starter', 'accent') : status('Confirmed starter', 'good');
+      return '<div class="mx-card mx-sp"><span class="mx-hand' + (hand ? '' : ' mx-hand-none') + '">' + esc(hand || 'TBD') + '</span><div class="mx-sp-who">' +
+        '<span class="mx-sp-team">' + badge(ctx, g[side], 20) + nameHtml(ctx, g[side]) + '</span><span class="mx-sp-name">' + esc(p ? p.name || p.last : 'TBD') + '</span>' + stt + '</div></div>';
+    }).join('');
+    return section('starters', 'Starting Pitchers', '<div class="mx-sps">' + cards + '</div>', { nav: 'Pitchers' });
+  }
+  register('starters', function(ctx, a, b, st) { return ctx.sport === 'mlb' ? pitchersSec(ctx, a, b, st) : goaliesSec(ctx, a, b, st); }, true);
+
   // the Preview link (every sport): the game's day's Preview, else the sport's
   function previewLink(ctx, st) {
     var label = { ncaab: 'College Basketball', ncaaf: 'College Football' }[ctx.sport] || ctx.label;

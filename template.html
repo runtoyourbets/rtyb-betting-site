@@ -3773,6 +3773,18 @@ __THEME_HEAD__
     .mx-sstrip { grid-template-columns: 1fr 1fr; }
     .mx-sstrip > div:first-child { grid-column: 1 / -1; }
   }
+  /* 11. Goalies (the gl-* list) · Starting Pitchers */
+  .mx-sec .gl-c .mx-heat { text-align: left; }
+  .mx-sec .gl-head .gl-c { text-align: left; padding-left: 8px; }
+  @media (max-width: 640px) { .mx-sec .gl-c { background: none; padding: 0; } }
+  .mx-sps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .mx-sp { display: flex; align-items: center; gap: 14px; }
+  .mx-hand { display: inline-flex; align-items: center; justify-content: center; min-width: 56px; height: 56px; border-radius: 12px; background: var(--title-bg); color: var(--title-text); font-family: var(--ff-display); font-size: var(--fs-section); font-weight: var(--fw-section); }
+  .mx-hand-none { color: var(--text-muted); background: var(--cell); }
+  .mx-sp-who { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .mx-sp-team { display: inline-flex; align-items: center; gap: 6px; font-family: var(--ff-body); font-size: var(--fs-price); color: var(--text-muted); }
+  .mx-sp-name { font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); color: var(--text); }
+  @media (max-width: 640px) { .mx-sps { grid-template-columns: 1fr; } }
   /* phones: the sticky "Jump to" menu (no sideways scrolling); 44px pills */
   .mx-jump { display: none; }
   @media (max-width: 640px) {
