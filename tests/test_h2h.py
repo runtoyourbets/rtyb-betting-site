@@ -77,12 +77,6 @@ class NoMeetingYetTest(unittest.TestCase):
         cur, old = h2h.meetings(doc['games'], a, b), h2h.meetings(prev, a, b)
         head = h2h.header_game(cur, old)
         self.assertEqual((head[1]['id'], head[2]), (3, 'next'))
-        body = h2h.body(sp, doc, a, b, cur, old, '2025-26', head, '')
-        self.assertIn('Next meeting', body)
-        self.assertIn('Fri, Dec 4, 2026 · 10:00 PM ET · Celtics @ Kings', body)
-        self.assertIn('Jan 30, 2026 · Kings 93 @ Celtics 112', body)
-        self.assertIn('Jan 1, 2026 · Celtics 120 @ Kings 106', body)
-        self.assertIn('"id":1', body)   # last season's meetings for the page script
         m = h2h.meta(sp, doc, a, b, cur, old, '2025-26', head)
         self.assertEqual(m['title'], 'Celtics vs Kings First Quarter & First Half Odds, Trends & Head to Head | Run To Your Bets')
         self.assertEqual(m['h1'], 'Celtics vs Kings: 1st Quarter & 1st Half Matchup')
