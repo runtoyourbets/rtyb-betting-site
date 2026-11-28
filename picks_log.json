@@ -17505,6 +17505,48 @@
     "streakTeamName": "Charlotte"
    },
    {
+    "id": "ncaab|401911242|1h|ml|away",
+    "game": "ncaab|401911242",
+    "date": "2026-11-28",
+    "sport": "ncaab",
+    "label": "NCAAB",
+    "slug": "college-basketball",
+    "start": "2026-11-28T23:00Z",
+    "seg": "1h",
+    "segTag": "1H",
+    "matchup": "VMI @ Richmond",
+    "href": "college-basketball/matchups/",
+    "market": "ml",
+    "side": "away",
+    "line": null,
+    "price": 420,
+    "title": "VMI 1H ML",
+    "est": 0.2701,
+    "edge": 0.0778,
+    "agree": 2,
+    "sample": 8,
+    "tier": "C",
+    "tags": [
+     "Dog Hunter"
+    ],
+    "streak": 2,
+    "streakTeam": "vmi-keydets",
+    "angles": [
+     [
+      "VMI 1H ML, season",
+      "6-2"
+     ],
+     [
+      "VMI 1H ML, last 8",
+      "6-2"
+     ]
+    ],
+    "info": null,
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "VMI"
+   },
+   {
     "id": "ncaaf|401856877|1q|ml|away",
     "game": "ncaaf|401856877",
     "date": "2026-11-28",
@@ -17600,6 +17642,48 @@
     "status": "pending",
     "units": null,
     "streakTeamName": "UCLA"
+   },
+   {
+    "id": "ncaab|401919851|1h|ml|away",
+    "game": "ncaab|401919851",
+    "date": "2026-11-28",
+    "sport": "ncaab",
+    "label": "NCAAB",
+    "slug": "college-basketball",
+    "start": "2026-11-29T01:00Z",
+    "seg": "1h",
+    "segTag": "1H",
+    "matchup": "Stonehill @ Notre Dame",
+    "href": "college-basketball/matchups/",
+    "market": "ml",
+    "side": "away",
+    "line": null,
+    "price": 2200,
+    "title": "Stonehill 1H ML",
+    "est": 0.1057,
+    "edge": 0.0622,
+    "agree": 2,
+    "sample": 6,
+    "tier": "C",
+    "tags": [
+     "Dog Hunter"
+    ],
+    "streak": 2,
+    "streakTeam": "stonehill-skyhawks",
+    "angles": [
+     [
+      "Stonehill 1H ML, season",
+      "4-2-1"
+     ],
+     [
+      "Stonehill 1H ML, last 8",
+      "4-2-1"
+     ]
+    ],
+    "info": null,
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "Stonehill"
    },
    {
     "id": "ncaaf|401858541|1h|ml|away",
@@ -17741,6 +17825,104 @@
     "streakTeamName": "Missouri State"
    },
    {
+    "id": "ncaab|401926218|1h|ml|home",
+    "game": "ncaab|401926218",
+    "date": "2026-11-28",
+    "sport": "ncaab",
+    "label": "NCAAB",
+    "slug": "college-basketball",
+    "start": "2026-11-28T21:00Z",
+    "seg": "1h",
+    "segTag": "1H",
+    "matchup": "Tennessee Tech @ Eastern Kentucky",
+    "href": "college-basketball/matchups/",
+    "market": "ml",
+    "side": "home",
+    "line": null,
+    "price": 148,
+    "title": "Eastern Kentucky 1H ML",
+    "est": 0.4595,
+    "edge": 0.0562,
+    "agree": 4,
+    "sample": 8,
+    "tier": "C",
+    "tags": [
+     "Dog Hunter",
+     "Streak Rider"
+    ],
+    "streak": 8,
+    "streakTeam": "eastern-kentucky-colonels",
+    "angles": [
+     [
+      "Eastern Kentucky 1H ML, season",
+      "8-0"
+     ],
+     [
+      "Eastern Kentucky 1H ML, last 8",
+      "8-0"
+     ],
+     [
+      "Eastern Kentucky 1H ML at home",
+      "5-0"
+     ],
+     [
+      "Tennessee Tech\u2019s opponents 1H ML, Tennessee Tech on the road",
+      "2-1"
+     ]
+    ],
+    "info": null,
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "Eastern Kentucky"
+   },
+   {
+    "id": "ncaab|401920890|1h|ml|away",
+    "game": "ncaab|401920890",
+    "date": "2026-11-28",
+    "sport": "ncaab",
+    "label": "NCAAB",
+    "slug": "college-basketball",
+    "start": "2026-11-28T17:00Z",
+    "seg": "1h",
+    "segTag": "1H",
+    "matchup": "Siena @ Seton Hall",
+    "href": "college-basketball/matchups/",
+    "market": "ml",
+    "side": "away",
+    "line": null,
+    "price": 600,
+    "title": "Siena 1H ML",
+    "est": 0.1981,
+    "edge": 0.0552,
+    "agree": 3,
+    "sample": 7,
+    "tier": "C",
+    "tags": [
+     "Dog Hunter",
+     "Early Bird"
+    ],
+    "streak": 2,
+    "streakTeam": "siena-saints",
+    "angles": [
+     [
+      "Siena 1H ML on the road",
+      "3-1"
+     ],
+     [
+      "Siena 1H ML, season",
+      "5-2"
+     ],
+     [
+      "Siena 1H ML, last 8",
+      "5-2"
+     ]
+    ],
+    "info": null,
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "Siena"
+   },
+   {
     "id": "nba|401910050|1h|ats|away",
     "game": "nba|401910050",
     "date": "2026-11-28",
@@ -17831,196 +18013,6 @@
      ]
     ],
     "info": "Syracuse avg 1Q margin at home: +1.4",
-    "status": "pending",
-    "units": null,
-    "streakTeamName": "Syracuse"
-   },
-   {
-    "id": "ncaaf|401864548|1q|ml|away",
-    "game": "ncaaf|401864548",
-    "date": "2026-11-28",
-    "sport": "ncaaf",
-    "label": "NCAAF",
-    "slug": "college-football",
-    "start": "2026-11-29T02:00Z",
-    "seg": "1q",
-    "segTag": "1Q",
-    "matchup": "Nevada @ UNLV",
-    "href": "college-football/matchups/",
-    "market": "ml",
-    "side": "away",
-    "line": null,
-    "price": 138,
-    "title": "Nevada 1Q ML",
-    "est": 0.471,
-    "edge": 0.0509,
-    "agree": 4,
-    "sample": 8,
-    "tier": "C",
-    "tags": [
-     "Dog Hunter"
-    ],
-    "streak": 0,
-    "streakTeam": "nevada-wolf-pack",
-    "angles": [
-     [
-      "Nevada 1Q ML, last 8",
-      "4-2-2"
-     ],
-     [
-      "Nevada 1Q ML on the road",
-      "2-1-2"
-     ],
-     [
-      "UNLV\u2019s opponents 1Q ML, UNLV at home",
-      "2-1-2"
-     ],
-     [
-      "Nevada 1Q ML, season",
-      "5-3-3"
-     ]
-    ],
-    "info": null,
-    "status": "pending",
-    "units": null,
-    "streakTeamName": "Nevada"
-   },
-   {
-    "id": "ncaaf|401856757|1h|ml|away",
-    "game": "ncaaf|401856757",
-    "date": "2026-11-28",
-    "sport": "ncaaf",
-    "label": "NCAAF",
-    "slug": "college-football",
-    "start": "2026-11-29T00:30Z",
-    "seg": "1h",
-    "segTag": "1H",
-    "matchup": "Auburn @ Alabama",
-    "href": "college-football/matchups/",
-    "market": "ml",
-    "side": "away",
-    "line": null,
-    "price": 390,
-    "title": "Auburn 1H ML",
-    "est": 0.2548,
-    "edge": 0.0507,
-    "agree": 3,
-    "sample": 11,
-    "tier": "B",
-    "tags": [
-     "Dog Hunter"
-    ],
-    "streak": 2,
-    "streakTeam": "auburn-tigers",
-    "angles": [
-     [
-      "Auburn 1H ML on the road",
-      "3-1"
-     ],
-     [
-      "Auburn 1H ML, season",
-      "7-4"
-     ],
-     [
-      "Auburn 1H ML, last 8",
-      "5-3"
-     ]
-    ],
-    "info": null,
-    "status": "pending",
-    "units": null,
-    "streakTeamName": "Auburn"
-   },
-   {
-    "id": "ncaaf|401856877|1h|ml|away",
-    "game": "ncaaf|401856877",
-    "date": "2026-11-28",
-    "sport": "ncaaf",
-    "label": "NCAAF",
-    "slug": "college-football",
-    "start": "2026-11-28T23:15Z",
-    "seg": "1h",
-    "segTag": "1H",
-    "matchup": "Kansas @ Oklahoma State",
-    "href": "college-football/matchups/",
-    "market": "ml",
-    "side": "away",
-    "line": null,
-    "price": 160,
-    "title": "Kansas 1H ML",
-    "est": 0.4351,
-    "edge": 0.0505,
-    "agree": 2,
-    "sample": 9,
-    "tier": "C",
-    "tags": [
-     "Dog Hunter"
-    ],
-    "streak": 2,
-    "streakTeam": "kansas-jayhawks",
-    "angles": [
-     [
-      "Kansas 1H ML, last 8",
-      "4-3-1"
-     ],
-     [
-      "Kansas 1H ML, season",
-      "5-4-2"
-     ]
-    ],
-    "info": null,
-    "status": "pending",
-    "units": null,
-    "streakTeamName": "Kansas"
-   },
-   {
-    "id": "ncaaf|401858314|1h|ats|home",
-    "game": "ncaaf|401858314",
-    "date": "2026-11-28",
-    "sport": "ncaaf",
-    "label": "NCAAF",
-    "slug": "college-football",
-    "start": "2026-11-28T17:00Z",
-    "seg": "1h",
-    "segTag": "1H",
-    "matchup": "Notre Dame @ Syracuse",
-    "href": "college-football/matchups/",
-    "market": "ats",
-    "side": "home",
-    "line": 14.5,
-    "price": -120,
-    "title": "Syracuse 1H +14.5",
-    "est": 0.5953,
-    "edge": 0.0499,
-    "agree": 4,
-    "sample": 11,
-    "tier": "B",
-    "tags": [
-     "Dog Hunter",
-     "Streak Rider",
-     "Early Bird"
-    ],
-    "streak": 11,
-    "streakTeam": "syracuse-orange",
-    "angles": [
-     [
-      "Syracuse 1H ATS at +14.5, season",
-      "11-0"
-     ],
-     [
-      "Syracuse 1H ATS at +14.5, last 8",
-      "8-0"
-     ],
-     [
-      "Syracuse 1H ATS at +14.5 at home",
-      "5-0"
-     ],
-     [
-      "Notre Dame\u2019s opponents 1H ATS at +14.5, Notre Dame on the road",
-      "3-1"
-     ]
-    ],
-    "info": "Syracuse avg 1H margin at home: +9.6",
     "status": "pending",
     "units": null,
     "streakTeamName": "Syracuse"

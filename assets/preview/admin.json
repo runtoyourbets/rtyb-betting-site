@@ -12,6 +12,16 @@
  "pieces": {
   "all": [
    {
+    "date": "2026-11-28",
+    "headline": "East Carolina Has Stayed Under the First Quarter Total 11 of 11",
+    "live": false,
+    "page": "admin/preview/all-2026-11-28/",
+    "path": "content/drafts/all-preview-2026-11-28.md",
+    "published": null,
+    "week": null,
+    "written": "2026-11-28T13:07Z"
+   },
+   {
     "date": "2026-11-27",
     "headline": "San José State's First Quarter Has Gone Under 11 of 12",
     "live": true,
@@ -74,6 +84,16 @@
   ],
   "nba": [
    {
+    "date": "2026-11-28",
+    "headline": "Bucks Have Gone Under the First Quarter Total 85% (17-3)",
+    "live": false,
+    "page": "admin/preview/nba-2026-11-28/",
+    "path": "content/drafts/nba-preview-2026-11-28.md",
+    "published": null,
+    "week": null,
+    "written": "2026-11-28T13:05Z"
+   },
+   {
     "date": "2026-11-27",
     "headline": "Jazz Have Lost the First Half 79% (15-4) Ahead of Nuggets",
     "live": true,
@@ -125,6 +145,16 @@
    }
   ],
   "ncaab": [
+   {
+    "date": "2026-11-28",
+    "headline": "Le Moyne at Niagara: Back-to-Back Games Go Over 60% of the Time",
+    "live": false,
+    "page": "admin/preview/ncaab-2026-11-28/",
+    "path": "content/drafts/ncaab-preview-2026-11-28.md",
+    "published": null,
+    "week": null,
+    "written": "2026-11-28T13:06Z"
+   },
    {
     "date": "2026-11-27",
     "headline": "Fireworks expected between 'Canes and Tide",
@@ -231,6 +261,16 @@
    }
   ],
   "nhl": [
+   {
+    "date": "2026-11-28",
+    "headline": "Both Teams to Score No Has Hit 82% in Oilers First Periods",
+    "live": false,
+    "page": "admin/preview/nhl-2026-11-28/",
+    "path": "content/drafts/nhl-preview-2026-11-28.md",
+    "published": null,
+    "week": null,
+    "written": "2026-11-28T13:03Z"
+   },
    {
     "date": "2026-11-27",
     "headline": "One Team Held Scoreless in 81% (22-5) of Oilers First Periods",
