@@ -4015,7 +4015,8 @@
   // side by side: the away team on the road, the home team at home, in the
   // segment's markets; its fav / dog role; the last 10; units
   // GOALIES (MLB: PITCHERS): every starter each team has used this season, a
-  // card per team (away, then home), the game's expected starter first; a
+  // card per team (away, then home), the game's expected starter first (no
+  // tag; Chris, Nov 28); a
   // pill per segment with lines (NHL: 1st Period, Game), a column per market
   function h2GoalieSegs() {
     var out = D.segments.filter(function(s) { return tmMarkets(s.key).length; }).map(function(s) { return { k: s.key, label: s.label }; });
@@ -4040,9 +4041,7 @@
       var rows = starterRows(slug, h2Finals(slug), 1);
       if (cur) rows.sort(function(a, b) { return (String(b.p.id) === String(cur.id)) - (String(a.p.id) === String(cur.id)); });
       var cols = ps.map(function(p) { return [label(p), starterCell(slug, p.k, p.m, true)]; });
-      var body = rows.length ? starterList(rows, cols, function(r) {
-        return cur && String(r.p.id) === String(cur.id) ? (cur.status === 'confirmed' ? 'Confirmed starter' : mlb ? 'Probable starter' : 'Expected starter') : '';
-      }) : '<p class="tp-none">No starts yet this season.</p>';
+      var body = rows.length ? starterList(rows, cols) : '<p class="tp-none">No starts yet this season.</p>';
       return '<div class="st-card tp-card"><div class="st-head"><h4>' + badge(slug, 18) + esc(tcode(slug)) + '</h4></div>' + body + '</div>';
     }).join('') + '</div><p class="tp-foot">This season&rsquo;s starts. Records count only games with a line for the market; units at the closing price.</p>';
   }
