@@ -17519,10 +17519,10 @@
     "market": "ml",
     "side": "away",
     "line": null,
-    "price": 410,
+    "price": 430,
     "title": "VMI 1H ML",
-    "est": 0.2731,
-    "edge": 0.077,
+    "est": 0.2673,
+    "edge": 0.0786,
     "agree": 2,
     "sample": 8,
     "tier": "C",
@@ -17705,10 +17705,10 @@
     "market": "ml",
     "side": "away",
     "line": null,
-    "price": 2500,
+    "price": 3000,
     "title": "Stonehill 1H ML",
-    "est": 0.1015,
-    "edge": 0.0631,
+    "est": 0.0964,
+    "edge": 0.0641,
     "agree": 2,
     "sample": 6,
     "tier": "C",
@@ -17920,6 +17920,52 @@
     "streakTeamName": "Syracuse"
    },
    {
+    "id": "nba|401910050|1h|ml|away",
+    "game": "nba|401910050",
+    "date": "2026-11-28",
+    "sport": "nba",
+    "label": "NBA",
+    "slug": "nba",
+    "start": "2026-11-29T01:30Z",
+    "seg": "1h",
+    "segTag": "1H",
+    "matchup": "76ers @ Rockets",
+    "href": "nba/matchups/",
+    "market": "ml",
+    "side": "away",
+    "line": null,
+    "price": 320,
+    "title": "76ers 1H ML",
+    "est": 0.2939,
+    "edge": 0.0558,
+    "agree": 3,
+    "sample": 18,
+    "tier": "B",
+    "tags": [
+     "Dog Hunter"
+    ],
+    "streak": 2,
+    "streakTeam": "phi",
+    "angles": [
+     [
+      "76ers 1H ML, last 8",
+      "5-1-2"
+     ],
+     [
+      "76ers 1H ML, season",
+      "12-6-2"
+     ],
+     [
+      "76ers 1H ML on the road",
+      "6-3"
+     ]
+    ],
+    "info": null,
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "76ers"
+   },
+   {
     "id": "ncaab|401922224|1h|ml|away",
     "game": "ncaab|401922224",
     "date": "2026-11-28",
@@ -18011,52 +18057,6 @@
     "status": "L",
     "units": -1.0,
     "streakTeamName": "UCLA"
-   },
-   {
-    "id": "nba|401910050|1h|ml|away",
-    "game": "nba|401910050",
-    "date": "2026-11-28",
-    "sport": "nba",
-    "label": "NBA",
-    "slug": "nba",
-    "start": "2026-11-29T01:30Z",
-    "seg": "1h",
-    "segTag": "1H",
-    "matchup": "76ers @ Rockets",
-    "href": "nba/matchups/",
-    "market": "ml",
-    "side": "away",
-    "line": null,
-    "price": 310,
-    "title": "76ers 1H ML",
-    "est": 0.2975,
-    "edge": 0.0536,
-    "agree": 3,
-    "sample": 18,
-    "tier": "B",
-    "tags": [
-     "Dog Hunter"
-    ],
-    "streak": 2,
-    "streakTeam": "phi",
-    "angles": [
-     [
-      "76ers 1H ML, last 8",
-      "5-1-2"
-     ],
-     [
-      "76ers 1H ML, season",
-      "12-6-2"
-     ],
-     [
-      "76ers 1H ML on the road",
-      "6-3"
-     ]
-    ],
-    "info": null,
-    "status": "pending",
-    "units": null,
-    "streakTeamName": "76ers"
    },
    {
     "id": "ncaaf|401856877|1h|ml|away",
@@ -18302,6 +18302,56 @@
     "streakTeamName": "UAB"
    },
    {
+    "id": "nhl|2026020416|1p|total|over",
+    "game": "nhl|2026020416",
+    "date": "2026-11-28",
+    "sport": "nhl",
+    "label": "NHL",
+    "slug": "nhl",
+    "start": "2026-11-28T23:00:00Z",
+    "seg": "1p",
+    "segTag": "1P",
+    "matchup": "Tampa Bay @ Florida",
+    "href": "nhl/matchups/?date=2026-11-28",
+    "market": "total",
+    "side": "over",
+    "line": 1.5,
+    "price": -115,
+    "title": "1P Over 1.5",
+    "est": 0.5819,
+    "edge": 0.0471,
+    "agree": 5,
+    "sample": 26,
+    "tier": "B",
+    "tags": [
+     "Over Lover"
+    ],
+    "streak": -2,
+    "streakTeam": "FLA",
+    "angles": [
+     [
+      "Tampa Bay 1P overs on the road (1.5)",
+      "10-1"
+     ],
+     [
+      "Florida 1P overs at home (1.5)",
+      "8-2"
+     ],
+     [
+      "Tampa Bay 1P overs, season (1.5)",
+      "19-6"
+     ],
+     [
+      "Tampa Bay 1P overs, last 8 (1.5)",
+      "5-3"
+     ]
+    ],
+    "info": "Avg 1P total in their games: Florida 1.8 \u00b7 Tampa Bay 1.9",
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "Florida"
+   },
+   {
     "id": "ncaaf|401856757|1h|ml|away",
     "game": "ncaaf|401856757",
     "date": "2026-11-28",
@@ -18346,52 +18396,6 @@
     "status": "pending",
     "units": null,
     "streakTeamName": "Auburn"
-   },
-   {
-    "id": "ncaaf|401856874|1q|ats|home",
-    "game": "ncaaf|401856874",
-    "date": "2026-11-28",
-    "sport": "ncaaf",
-    "label": "NCAAF",
-    "slug": "college-football",
-    "start": "2026-11-29T02:30Z",
-    "seg": "1q",
-    "segTag": "1Q",
-    "matchup": "Baylor @ Houston",
-    "href": "college-football/matchups/",
-    "market": "ats",
-    "side": "home",
-    "line": -0.5,
-    "price": 120,
-    "title": "Houston 1Q -0.5",
-    "est": 0.4983,
-    "edge": 0.0438,
-    "agree": 3,
-    "sample": 11,
-    "tier": "B",
-    "tags": [
-     "Chalk Eater"
-    ],
-    "streak": 3,
-    "streakTeam": "houston-cougars",
-    "angles": [
-     [
-      "Houston 1Q ATS at -0.5, season",
-      "9-2"
-     ],
-     [
-      "Houston 1Q ATS at -0.5 at home",
-      "4-1"
-     ],
-     [
-      "Houston 1Q ATS at -0.5, last 8",
-      "6-2"
-     ]
-    ],
-    "info": "Houston avg 1Q margin at home: +8.2",
-    "status": "pending",
-    "units": null,
-    "streakTeamName": "Houston"
    }
   ]
  }
