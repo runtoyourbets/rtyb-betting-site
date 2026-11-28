@@ -4469,6 +4469,12 @@
   var SK = null, SKF = { seg: null, m: null, v: 'all', rs: 0, more: false, watchMore: false, sort: 'all', wsort: 'all' }, SK_ODDS = {};
   var SK_SHOWN = 30;   // Still Running rows before "Show more"
   var SK_MULTI = app.hasAttribute('data-multi');
+  // ?date=2026-11-22: the page as it stood that day ({slug}/streaks/{day}.json,
+  // scripts/streaks.py write_days); today or later: the live page
+  var SK_DATE = (function() {
+    var d = new URLSearchParams(location.search).get('date') || '';
+    return /^\d{4}-\d{2}-\d{2}$/.test(d) && d < todayET() ? d : null;
+  })();
   function skSeg(k) { return SK.segs.filter(function(x) { return x.k === k; })[0] || {}; }
   function skMkt(id) { return SK.markets.filter(function(x) { return x.id === id; })[0] || { label: id }; }
   // the picks: a segment and a market always (the first of each by default)
@@ -4652,7 +4658,7 @@
     var body = list.length ? '<div class="sk-wgrid">' + skRows(shown, function(x) { return skLine(x.s, x.sub); }) + '</div>' +
       (list.length > SK_WATCH ? '<button type="button" class="sk-more" data-sk-wmore="1">' + (open ? 'Show less' : 'Show all ' + list.length) + '</button>' : '')
       : '<p class="tp-none">No streaks of 5 or more on the line for these picks.</p>';
-    return skHead('In Play ' + (SK.weekly ? 'This Week' : t.mode === 'next' ? skDayLabel(t.day) : 'Today'), skSorts('data-sk-wsort', SKF.wsort)) + '<div class="st-card sk-card sk-plain">' + body + '</div>';
+    return skHead('In Play ' + (SK.weekly ? (SK_DATE ? t.label : 'This Week') : t.mode === 'next' || SK_DATE ? skDayLabel(t.day) : 'Today'), skSorts('data-sk-wsort', SKF.wsort)) + '<div class="st-card sk-card sk-plain">' + body + '</div>';
   }
   function skRunning() {
     var playing = {}, today = (SK.tonight || {}).day || SK.today;
@@ -4729,7 +4735,9 @@
   }
   var SK_WIRED = false;
   function renderStreaks() {
-    fetch(dataUrl(SPORT_SLUG + '/streaks.json')).then(function(r) { return r.json(); }).then(function(x) {
+    var live = function() { return fetch(dataUrl(SPORT_SLUG + '/streaks.json')).then(function(r) { return r.json(); }); };
+    // a past day's snapshot (none for that day, e.g. before the season: the live page)
+    (SK_DATE ? fetch(dataUrl(SPORT_SLUG + '/streaks/' + SK_DATE + '.json')).then(function(r) { return r.ok ? r.json() : live(); }).catch(live) : live()).then(function(x) {
       SK = x;
       if (!SK_WIRED) {
         SK_WIRED = true;
