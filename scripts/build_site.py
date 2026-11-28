@@ -1001,7 +1001,7 @@ def write_hub(template, sp, teams_menu_html=''):
             d = datetime.fromisoformat(st['opening']).date()
             nxt = f"{d.strftime('%b')} {d.day}, {d.year}"
         meta['sub'] = esc(f'{year} season in review · next season {nxt}')
-        meta['desc'] = esc(f'The {year} {sp["label"]} season: the champions, the best bets and the RTYB Awards.')
+        meta['desc'] = esc(f'The {year} {sp["label"]} season: the champions, the best bets and the Run To Your Bets Awards.')
     if sport_has_data(sp['key']):
         # Yesterday's Best, The Slate, Hottest Trends, Yesterday's Results: the
         # home page's sections (scripts/front.py) for this sport, in the HTML;

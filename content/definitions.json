@@ -152,7 +152,7 @@
    "edited": "2026-11-19"
   },
   "feature:awards": {
-   "name": "RTYB Awards",
+   "name": "Run To Your Bets Awards",
    "category": "features",
    "sports": [
     "nhl",
@@ -167,7 +167,7 @@
    "long": "",
    "status": "needs",
    "edited": "2026-11-19",
-   "where": "Sport hubs › RTYB Awards"
+   "where": "Sport hubs › Run To Your Bets Awards"
   },
   "feature:best-bet": {
    "name": "Best Bet of the season",

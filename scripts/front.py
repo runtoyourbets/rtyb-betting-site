@@ -1931,7 +1931,7 @@ def next_games(st):
 def off_sections(sport, st, now_utc, root):
     """A hub between seasons (off-season, preseason, season just ended):
     Countdown + Champions, Best Bet of last season + Season in Review, The
-    RTYB Awards, then the Betting Guide card + the Running Tab. Desktop:
+    Run To Your Bets Awards, then the Betting Guide card + the Running Tab. Desktop:
     template.html .fv-off."""
     import offseason
     b = offseason.blocks(sport, st, now_utc, root)

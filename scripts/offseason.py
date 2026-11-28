@@ -15,7 +15,7 @@ history.json) and the Site settings' dates:
                      the team's season record and units
   Best Bet of last season   the season's best trend by units (55%+, MLB 50%+; 50+ games)
   Season in Review   the season's top 5 trends, one line each
-  The RTYB Awards    every market's pill; per market Best team, Worst team,
+  The Run To Your Bets Awards    every market's pill; per market Best team, Worst team,
                      Best underdog, Worst favorite (totals, BTTS, NRFI: the
                      two outcomes), 20+ games per team, else "Not enough
                      lines tracked" (the Champions cells too)
@@ -379,7 +379,7 @@ def awards(sport, doc, root):
     first = next((v for v, _, h in panes if 'aw-team' in h), panes[0][0])   # open on a market with a winner
     body = ''.join(f'<div class="aw-cards" data-pane="{v}"{"" if v == first else " hidden"}>{h}</div>' for v, _, h in panes)
     link = front.more_link(f'{root}{sport.sp["slug"]}/{sport.sp["sections"]["stats"]}/', f'Full {esc(season_label(doc))} {esc(sport.label)} stats')
-    return (f'<section class="fr-sec aw" id="awards" data-tabs><div class="fr-head"><h2>The RTYB Awards</h2>'
+    return (f'<section class="fr-sec aw" id="awards" data-tabs><div class="fr-head"><h2>The Run To Your Bets Awards</h2>'
             f'<span class="fr-date">{esc(season_label(doc))} season</span></div>'
             f'{front.pills("Market", [(v, p) for v, p, _ in panes], first)}{body}<div class="fr-links">{link}</div></section>')
 
