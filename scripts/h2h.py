@@ -158,29 +158,45 @@ def seg_won(sp, g):
     return 'away' if sc[0] > sc[1] else 'home' if sc[1] > sc[0] else 'tie'
 
 
-def meta(sp, doc, a, b, cur, prev, prev_label, head):
-    """{title, h1, desc}: the title names the header game's away team first."""
-    away, home = (head[1]['away'], head[1]['home']) if head else (a, b)
-    seg_tag = sp['segments'][-1]['tag'] if sp['sport_type'] == 'baseball' else sp['segments'][0]['tag']
-    title = f'{name(doc, away)} vs {name(doc, home)} {sports.seg_words(sp)} Odds, Trends & Head to Head | Run To Your Bets'
-    h1 = f'{name(doc, a)} vs {name(doc, b)}: {seg_h1(sp)} Matchup'
+def mdy(d):
+    """11/29/26: the matchup pages' dates."""
+    x = date.fromisoformat(d)
+    return f'{x.month}/{x.day}/{x.strftime("%y")}'
+
+
+def meta(sp, doc, a, b, cur, prev, prev_label, head, r=None):
+    """{title, h1, desc} by the page's state (scripts/matchup_render.js:
+    upcoming / live / final / series_done / never_met) and its segments.
+    The title names the shown game's away team first."""
+    r = r or {}
+    state = r.get('state') or ('upcoming' if head and head[2] == 'next' else 'series_done' if head else 'never_met')
+    gm = r.get('game') or ({'d': head[0], 'away': head[1]['away'], 'home': head[1]['home'], 'as': head[1].get('as'), 'hs': head[1].get('hs')} if head else None)
+    away, home = (gm['away'], gm['home']) if gm else (a, b)
+    seg = sports.seg_words(sp)
+    A, H = name(doc, away), name(doc, home)
+    title = {'upcoming': f'{A} vs {H} {seg} Odds, Trends & Head to Head',
+             'live': f'{A} vs {H} Live: {seg} Odds, Score & Trends',
+             'final': f'{A} vs {H} Result: {seg} Closing Lines & Trends',
+             'series_done': f'{A} vs {H} Head to Head: {seg} Results & Trends',
+             'never_met': f'{A} vs {H} {seg} Matchup: Odds, Trends & Head to Head'}[state] + ' | Run To Your Bets'
+    word = {'upcoming': 'Matchup', 'live': 'Live Matchup', 'final': 'Result', 'series_done': 'Head to Head', 'never_met': 'Matchup'}[state]
+    h1 = f'{name(doc, a)} vs {name(doc, b)}: {seg_h1(sp)} {word}'
     done = [g for _, g in prev + cur if g.get('state') == 'final']
-    wins = {a: 0, b: 0}
-    for g in done:
-        w = seg_won(sp, g)
-        if w in ('away', 'home'):
-            wins[g[w]] += 1
     since = f' since {prev_label}' if prev_label else ''
-    if done:
-        lead = max((a, b), key=lambda k: wins[k])
-        tally = (f'; the {name(doc, lead)} won the {seg_tag} in {wins[lead]}' if wins[lead] else '')
-        line = f"{len(done)} meeting{'s' if len(done) != 1 else ''}{since}{tally}."
+    n = len(done)
+    hist = f"{n} meeting{'s' if n != 1 else ''}{since}." if n else 'First meeting in our tracked history.'
+    segs = sports.segment_summary(sp).lower()
+    if state in ('upcoming', 'never_met') and gm:
+        desc = f"{sp['label']} {A} vs {H} on {mdy(gm['d'])}: {segs} odds from every book, streaks, trends, situational spots and head to head. {hist}"
+    elif state == 'live':
+        desc = f"{sp['label']} {A} vs {H} live: the {segs} score, closing lines, streaks, trends and head to head. {hist}"
+    elif state in ('final', 'series_done') and gm and gm.get('as') is not None and gm.get('hs') is not None:
+        w = away if gm['as'] > gm['hs'] else home if gm['hs'] > gm['as'] else None
+        score = f"{max(gm['as'], gm['hs'])}-{min(gm['as'], gm['hs'])}"
+        res = f'{name(doc, w)} won {score}' if w else f'tied {score}'
+        desc = f"{sp['label']} {A} vs {H} on {mdy(gm['d'])}: {res}. {segs.capitalize()} closing lines and results, trends and head to head. {hist}"
     else:
-        line = f'No meetings{since}.'
-    if head and head[2] == 'next':
-        line += f" Next game {date.fromisoformat(head[0]).strftime('%b %-d')}."
-    desc = (f"{sp['label']} {name(doc, away)} vs {name(doc, home)} {sports.segment_summary(sp).lower()} odds, "
-            f'trends and head to head: {line}')
+        desc = f"{sp['label']} {A} vs {H}: {segs} odds, trends, streaks and head to head. {hist}"
     return {'title': title, 'h1': h1, 'desc': desc}
 
 
@@ -251,8 +267,8 @@ def write_pages(sp, shell, now_utc=None):
         slug = pair_slug(doc, a, b)
         cur, old = meetings(doc.get('games'), a, b), meetings(prev, a, b)
         head = header_game(cur, old)
-        m = meta(sp, doc, a, b, cur, old, prev_label, head)
         r = bodies.get(slug) or {}
+        m = meta(sp, doc, a, b, cur, old, prev_label, head, r)
         key = f'{folder}/{slug}'
         dest = os.path.join(base, slug, 'index.html')
         last = log.get(key)

@@ -266,3 +266,27 @@ class StartersTest(unittest.TestCase):
         self.assertIn('>LHP<', html)
         self.assertIn('Probable starter', html)
         self.assertIn('>TBD<', html)   # the home team has none yet
+
+
+@unittest.skipUnless(shutil.which('node'), 'node is not installed')
+class AboutSeoTest(unittest.TestCase):
+    def test_about_setup_history_next_and_event_data(self):
+        teams = {'bos': {'name': 'Boston Celtics', 'short': 'Celtics', 'code': 'BOS', 'conference': 'Eastern Conference', 'division': 'Atlantic'},
+                 'sac': {'name': 'Sacramento Kings', 'short': 'Kings', 'code': 'SAC', 'conference': 'Western Conference', 'division': 'Pacific'}}
+        games = {'2026-11-01': [g(1, 'bos', 'sac', 'final', '2026-11-02T00:00:00Z', **{'as': 110, 'hs': 99})],
+                 '2026-11-29': [g(2, 'sac', 'bos', 'pre', '2026-11-30T00:30:00Z', ven='TD Garden, Boston, MA')],
+                 '2027-01-10': [g(3, 'bos', 'sac', 'pre', '2027-01-11T03:00:00Z')]}
+        c = ctx(games)
+        c['D']['teams'] = teams
+        html = run(f'console.log(JSON.stringify(R.page({json.dumps(c)}, "bos", "sac").html))')
+        self.assertIn('The Kings visit the Celtics at TD Garden, Boston, MA on 11/29/26 in a Western vs Eastern Conference game.', html)
+        self.assertIn('They last met on 11/1/26, a 110-99 Celtics win.', html)
+        self.assertIn('They meet again on 1/10/27.', html)
+        self.assertIn('"@type":"SportsEvent"', html)
+        self.assertIn('"startDate":"2026-11-30T00:30:00Z"', html)
+
+    def test_never_met_and_no_event_when_the_series_is_done(self):
+        c = ctx({'2026-11-01': [g(1, 'bos', 'sac', 'final', '2026-11-02T00:00:00Z', **{'as': 110, 'hs': 99})]})
+        html = run(f'console.log(JSON.stringify(R.page({json.dumps(c)}, "bos", "sac").html))')
+        self.assertNotIn('SportsEvent', html)
+        self.assertNotIn('undefined', html)

@@ -1058,6 +1058,163 @@
   }
   register('starters', function(ctx, a, b, st) { return ctx.sport === 'mlb' ? pitchersSec(ctx, a, b, st) : goaliesSec(ctx, a, b, st); }, true);
 
+
+  // ------------------------------------------------------------ 12. ABOUT THIS MATCHUP
+  // 2-4 sentences from the data; a sentence missing any value is dropped
+  var PRO = { nfl: 1, nba: 1, wnba: 1, nhl: 1, mlb: 1 };
+  // "an AFC", "an NFC", "an SEC" (said letter by letter), "an Eastern", "a Western"
+  function an(w) {
+    w = String(w || '');
+    var first = w.split(/[\s-]/)[0];
+    if (/^[A-Z]{2,5}$/.test(first)) return /^[AEFHILMNORSX]/.test(first) ? 'an' : 'a';
+    if (/^\d/.test(first)) return /^(8|11|18|80)/.test(first) ? 'an' : 'a';
+    return /^[aeiou]/i.test(w) && !/^(one|uni|eu)/i.test(w) ? 'an' : 'a';
+  }
+  function proName(ctx, slug) { return (PRO[ctx.sport] ? 'the ' : '') + shortName(ctx, slug); }
+  function cap(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
+  // the conferences' everyday names (College Football's data.json conf.short, and these)
+  var CONF_SHORT = { 'Atlantic Coast Conference': 'ACC', 'Southeastern Conference': 'SEC', 'Big Ten Conference': 'Big Ten', 'Big 12 Conference': 'Big 12',
+    'Big East Conference': 'Big East', 'American Conference': 'American', 'Atlantic 10 Conference': 'Atlantic 10', 'Coastal Athletic Association': 'CAA',
+    'Mid-American Conference': 'MAC', 'Mid-Eastern Athletic Conference': 'MEAC', 'Southwestern Athletic Conference': 'SWAC', 'West Coast Conference': 'WCC',
+    'Missouri Valley Conference': 'Missouri Valley', 'Mountain West Conference': 'Mountain West', 'Atlantic Sun Conference': 'ASUN', 'United Athletic Conference': 'UAC',
+    'FBS Independents': 'independent' };
+  function confShort(ctx, c) {
+    if (!c) return '';
+    var m = ((ctx.D.conf || {}).short || {})[c] || CONF_SHORT[c];
+    return m || String(c).replace(/\s+Conference$/, '');
+  }
+  // "an AFC South division game", "an AFC vs NFC matchup", "an Eastern Conference game", "an interleague matchup"
+  function relation(ctx, a, b) {
+    var A = team(ctx, a), B = team(ctx, b), sp = ctx.sport;
+    if (!PRO[sp]) {
+      var ca = confShort(ctx, A.conference), cb = confShort(ctx, B.conference);
+      if (!ca || !cb) return null;
+      return ca === cb ? { same: true, text: an(ca) + ' ' + ca + ' conference game', ca: ca, cb: cb } : { same: false, ca: ca, cb: cb };
+    }
+    var da = A.division, db = B.division;
+    function confOf(t) {
+      if (sp === 'nfl') return (t.division || '').split(' ')[0];   // AFC / NFC
+      if (sp === 'nhl') return t.conference ? t.conference.replace(/^(East|West)$/, '$1ern Conference') : '';
+      if (sp === 'mlb') return t.conference || '';
+      return t.conference || '';
+    }
+    var fa = confOf(A), fb = confOf(B);
+    if (da && db && da === db) {
+      var dv = sp === 'nfl' || sp === 'mlb' ? da + ' division' : da + ' Division';
+      return { text: an(dv) + ' ' + dv + (sp === 'mlb' ? ' matchup' : ' game') };
+    }
+    if (fa && fb && fa === fb) {
+      if (sp === 'nfl') return { text: an(fa) + ' ' + fa + ' conference game between the ' + (da || '').split(' ').slice(1).join(' ') + ' and ' + (db || '').split(' ').slice(1).join(' ') };
+      if (sp === 'mlb') return { text: an(fa) + ' ' + fa + ' matchup' };
+      return { text: an(fa) + ' ' + fa + ' game' };
+    }
+    if (fa && fb) {
+      if (sp === 'nfl') return { text: an(fa) + ' ' + fa + ' vs ' + fb + ' matchup' };
+      if (sp === 'mlb') return { text: 'an interleague matchup' };
+      var vs = fa.replace(/ Conference$/, '') + ' vs ' + fb.replace(/ Conference$/, '') + ' Conference game';
+      return { text: an(vs) + ' ' + vs };
+    }
+    return null;
+  }
+  // MLB: Game n of an m-game series (same home team on back-to-back days)
+  function seriesOf(st, x) {
+    var run = [], list = st.cur;
+    var i = list.indexOf(x);
+    if (i === -1) return null;
+    var lo = i, hi = i;
+    while (lo > 0 && list[lo - 1].g.home === x.g.home && addDays(list[lo - 1].d, 1) >= list[lo].d) lo--;
+    while (hi < list.length - 1 && list[hi + 1].g.home === x.g.home && addDays(list[hi].d, 1) >= list[hi + 1].d) hi++;
+    run = list.slice(lo, hi + 1);
+    return run.length > 1 ? { n: i - lo + 1, of: run.length } : null;
+  }
+  function setupLine(ctx, st) {
+    var x = st.game;
+    if (!x) return null;
+    var g = x.g, past = g.state === 'final', A = proName(ctx, g.away), H = proName(ctx, g.home);
+    var at = g.ven ? (neutral(g) ? ' at ' + g.ven + ', a neutral site,' : ' at ' + g.ven) : '';
+    var on = ' on ' + mdy(x.d), rel = relation(ctx, g.away, g.home), post = g.post && g.note ? ' in the ' + g.note : '';
+    if (!PRO[ctx.sport]) {
+      if (rel && rel.same === false && !neutral(g) && !post) {
+        return 'This ' + (past ? 'was' : 'is') + ' a non-conference matchup between ' + rel.ca + ' school ' + shortName(ctx, g.away) + ' and ' + rel.cb + ' school ' + shortName(ctx, g.home) + at + on + '.';
+      }
+      var v = neutral(g) ? (past ? ' met' : ' meet') : (past ? ' visited ' : ' visits ');
+      var who = neutral(g) ? shortName(ctx, g.away) + ' and ' + shortName(ctx, g.home) + v : shortName(ctx, g.away) + v + shortName(ctx, g.home);
+      return who + at + on + (post || (rel && rel.same ? ' in ' + rel.text : '')) + '.';
+    }
+    var ser = ctx.sport === 'mlb' ? seriesOf(st, x) : null;
+    if (ser) return 'Game ' + ser.n + ' of a ' + ser.of + '-game series' + at + on + (rel ? ', ' + rel.text : '') + ': ' + shortName(ctx, g.away) + ' at ' + shortName(ctx, g.home) + '.';
+    var verb = neutral(g) ? (past ? ' and ' + H + ' met' : ' and ' + H + ' meet') : (past ? ' visited ' + H : ' visit ' + H);
+    return cap(A) + verb + at + on + (post || (rel ? ' in ' + rel.text : '')) + '.';
+  }
+  function historyLines(ctx, st) {
+    var out = [], shown = st.game;
+    var before = st.prev.concat(st.cur.filter(function(x) { return x.g.state === 'final' && x !== shown; }));
+    var last = before[before.length - 1];
+    if (last && last.g.as != null && last.g.hs != null && last.g.as !== last.g.hs) {
+      var w = last.g.as > last.g.hs ? 'away' : 'home', hi = Math.max(last.g.as, last.g.hs), lo = Math.min(last.g.as, last.g.hs);
+      out.push('They last met on ' + mdy(last.d) + ', ' + an(String(hi)) + ' ' + hi + '-' + lo + ' ' + shortName(ctx, last.g[w]) + ' win.');
+    } else if (!last && (!shown || shown.g.state !== 'final')) out.push('This is the first meeting in our tracked history.');
+    var after = st.cur.filter(function(x) { return x.g.state === 'pre' && (!shown || x.d > shown.d || (x.d === shown.d && x !== shown)); })[0];
+    if (after) out.push('They meet again on ' + mdy(after.d) + '.');
+    else if (shown && (shown.g.state === 'pre' || shown.g.state === 'in')) out.push('This is their final scheduled meeting this season.');
+    return out;
+  }
+  // the page's data line: its top streak, else its first Matchup Trend, else the Side by Side leader
+  var SEGW = { '1q': '1st quarter', '1h': '1st half', '1p': '1st period', '1i': '1st inning', f5: 'first five', game: 'game' };
+  function streakSentence(ctx, s) {
+    var w = SEGW[s.k] || s.k, c = code(ctx, s.t), n = ' ' + s.n + ' straight';
+    if (s.m === 'su') return c + ' has ' + (s.kd === 'W' ? 'won' : 'lost') + ' the ' + w + n + '.';
+    if (s.m === 'ats') return c + ' has ' + (s.kd === 'W' ? 'covered' : 'failed to cover') + ' the ' + w + ' spread' + n + '.';
+    if (s.m === 'tot') return c + ' has gone ' + (s.kd === 'O' ? 'Over' : 'Under') + ' in the ' + w + n + '.';
+    if (s.m === 'btts') return c + '’s ' + w + 's have gone BTTS ' + (s.kd === 'Y' ? 'Yes' : 'No') + n + '.';
+    if (s.m === 'rfi') return c + '’s games have gone ' + (s.kd === 'Y' ? 'YRFI' : 'NRFI') + n + '.';
+    if (s.m === 'tie') return c + '’s ' + w + 's have ' + (s.kd === 'Y' ? 'ended tied' : 'not ended tied') + n + '.';
+    return null;
+  }
+  function dataLine(ctx, a, b, st) {
+    var S = ctx.streaks, t = pairOrder(st, a, b), segs = SPORTS[ctx.sport].segs;
+    if (S && S.running) {
+      var top = S.running.filter(function(s) { return (s.t === t[0] || s.t === t[1]) && s.v === 'all' && segs.indexOf(s.k) !== -1 && s.n >= (S.min_run || 3); })
+        .sort(function(x, y) { return y.n - x.n; })[0];
+      if (top) return streakSentence(ctx, top);
+    }
+    if (st.game && ctx.trends) {
+      var mt = matchupTrends(ctx, st.game)[0];
+      if (mt) return mt.label.label.replace(/^[^A-Za-z]+/, '') + ' in the ' + (SEGW[mt.k] || mt.k) + ': ' + labelText(ctx, mt.label, mt.k, mt.m === 'btts').replace(/\s*\(.*\)\.?$/, '') + '.';
+    }
+    // the Side by Side leader: the best record in the first segment's first market (10+ games)
+    var k = segs[0], m = markets(ctx.sport, k)[0], best = null;
+    t.forEach(function(slug) {
+      var tf = teamFinals(ctx, slug);
+      if (tf.last) return;
+      var x = agg(tf.list.map(function(y) { return y.g; }), slug, k, m, 'all');
+      if (x.w + x.l >= 10 && (!best || x.pct > best.x.pct)) best = { slug: slug, x: x };
+    });
+    if (!best) return null;
+    var verb = { ats: 'covered the ', ml: 'won the ', total: 'gone Over in the ', btts: 'gone BTTS Yes in the ', rfi: 'gone NRFI in the ' }[m];
+    return verb ? code(ctx, best.slug) + ' has ' + verb + (SEGW[k] || k) + ' in ' + best.x.w + ' of ' + (best.x.w + best.x.l) + '.' : null;
+  }
+  function aboutSec(ctx, a, b, st, full) {
+    var lines = [setupLine(ctx, st)].concat(historyLines(ctx, st));
+    if (full) lines.push(dataLine(ctx, a, b, st));
+    lines = lines.filter(function(l) { return l && !/undefined|null|NaN/.test(l); }).slice(0, 4);
+    if (!lines.length) return '';
+    return section('about', 'About this matchup', '<div class="mx-card mx-about"><p>' + esc(lines.join(' ')) + '</p></div>', { nav: 'About' });
+  }
+  register('about', aboutSec, false);
+
+  // SportsEvent data for the next meeting (none when the series is done)
+  function eventLd(ctx, st) {
+    var x = st.state === 'upcoming' || st.state === 'live' ? st.game : st.next;
+    if (!x || !x.g.start) return '';
+    var g = x.g, ev = { '@context': 'https://schema.org', '@type': 'SportsEvent', name: team(ctx, g.away).name + ' at ' + team(ctx, g.home).name,
+      startDate: g.start, sport: { nfl: 'American football', ncaaf: 'American football', nba: 'Basketball', wnba: 'Basketball', ncaab: 'Basketball', nhl: 'Ice hockey', mlb: 'Baseball' }[ctx.sport],
+      eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+      awayTeam: { '@type': 'SportsTeam', name: team(ctx, g.away).name }, homeTeam: { '@type': 'SportsTeam', name: team(ctx, g.home).name } };
+    if (g.ven) ev.location = { '@type': 'Place', name: g.ven.split(',')[0], address: g.ven.split(',').slice(1).join(',').trim() || g.ven };
+    return '<script type="application/ld+json">' + JSON.stringify(ev).replace(/</g, '\\u003c') + '</script>';
+  }
+
   // the Preview link (every sport): the game's day's Preview, else the sport's
   function previewLink(ctx, st) {
     var label = { ncaab: 'College Basketball', ncaaf: 'College Football' }[ctx.sport] || ctx.label;
@@ -1068,15 +1225,17 @@
   // the page body: {html, state, full, game: {d, id} | null}
   function page(ctx, a, b) {
     var st = gameState(ctx, a, b), full = inWindow(ctx, st);
-    var parts = SECTIONS.map(function(s) { return !s.full || full ? s.fn(ctx, a, b, st) : ''; }).filter(Boolean);
+    var parts = SECTIONS.map(function(s) { return !s.full || full ? s.fn(ctx, a, b, st, full) : ''; }).filter(Boolean);
     var nav = parts.map(function(h) { var m = /id="mx-([a-z0-9-]+)" data-mx-sec="([^"]*)"/.exec(h); return m ? [m[1], m[2]] : null; }).filter(Boolean)
       .filter(function(x) { return x[0] !== 'game'; });
     // phones: a sticky "Jump to" menu of the sections on the page (no sideways scrolling)
     var jump = nav.length > 2 ? '<div class="mx-jump"><label class="t-label" for="mxJump">Jump to</label><select id="mxJump" class="conf-select" data-mx-jump>' +
       '<option value="">Sections</option>' + nav.map(function(x) { return '<option value="mx-' + x[0] + '">' + esc(x[1]) + '</option>'; }).join('') + '</select></div>' : '';
     return {
-      html: '<div class="mx-page" data-state="' + st.state + '">' + jump + parts.join('') + previewLink(ctx, st) + '</div>',
-      state: st.state, full: full, game: st.game ? { d: st.game.d, id: String(st.game.g.id || ''), state: st.game.g.state } : null
+      html: '<div class="mx-page" data-state="' + st.state + '">' + jump + parts.join('') + previewLink(ctx, st) + '</div>' + eventLd(ctx, st),
+      state: st.state, full: full, game: st.game ? { d: st.game.d, id: String(st.game.g.id || ''), state: st.game.g.state, away: st.game.g.away, home: st.game.g.home,
+        as: st.game.g.as, hs: st.game.g.hs } : null,
+      next: st.next ? { d: st.next.d } : null, meetings: st.prev.length + st.cur.filter(function(x) { return x.g.state === 'final'; }).length
     };
   }
 

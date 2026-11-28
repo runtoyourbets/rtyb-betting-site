@@ -20,6 +20,7 @@ The share images (assets/share/{home,nhl,nba}.jpg, 1200x630) are drawn
 once; they don't change with the data.
 """
 import html
+import json
 import os
 import re
 
@@ -293,6 +294,14 @@ def finish():
     import preview
     import seo_text
     base, snippet, urls = site_url(), analytics(), []
+    # matchup pages: lastmod = when the page last changed (scripts/h2h.py RENDER_LOG)
+    import h2h
+    from datetime import datetime as _dt, timezone as _tz
+    try:
+        with open(h2h.RENDER_LOG, encoding='utf-8') as f:
+            lastmod = {k: _dt.fromtimestamp(v[0], _tz.utc).date().isoformat() for k, v in json.load(f).items()}
+    except (OSError, ValueError):
+        lastmod = {}
     rels, h1s = list(pages()), {}
     for rel in rels:
         with open(os.path.join(ROOT, rel, 'index.html'), encoding='utf-8') as f:
@@ -316,10 +325,10 @@ def finish():
             with open(path, 'w', encoding='utf-8') as f:
                 f.write(out)
         if rel.split('/')[0] in SITEMAP_TOP and 'content="noindex"' not in out:
-            urls.append(base + rel)
+            urls.append((base + rel, lastmod.get(rel.strip('/'))))
     with open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8') as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
-        f.writelines(f'  <url><loc>{html.escape(u)}</loc></url>\n' for u in urls)
+        f.writelines(f'  <url><loc>{html.escape(u)}</loc>' + (f'<lastmod>{t}</lastmod>' if t else '') + '</url>\n' for u, t in urls)
         f.write('</urlset>\n')
     with open(os.path.join(ROOT, 'robots.txt'), 'w', encoding='utf-8') as f:
         f.write(f'User-agent: *\nDisallow: /admin/\n\nSitemap: {base}sitemap.xml\n')
