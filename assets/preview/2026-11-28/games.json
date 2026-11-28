@@ -542,6 +542,11 @@
     "value": "ncaaf:401856764"
    },
    {
+    "label": "NCAAB · Buffalo at Towson · 3:30 PM ET",
+    "trends": 6,
+    "value": "ncaab:401911032"
+   },
+   {
     "label": "NCAAB · Merrimack at Hofstra · 3:30 PM ET",
     "trends": 7,
     "value": "ncaab:401924811"
@@ -550,11 +555,6 @@
     "label": "NCAAB · North Texas at Boise State · 3:30 PM ET",
     "trends": 6,
     "value": "ncaab:401929172"
-   },
-   {
-    "label": "NCAAB · Towson at Buffalo · 3:30 PM ET",
-    "trends": 6,
-    "value": "ncaab:401911032"
    },
    {
     "label": "NCAAF · Georgia Tech at Georgia · 3:30 PM ET",
@@ -673,7 +673,7 @@
    },
    {
     "label": "NBA · Orlando Magic at Washington Wizards · 5:00 PM ET",
-    "trends": 14,
+    "trends": 12,
     "value": "nba:401910046"
    },
    {
@@ -936,7 +936,7 @@
   "games": [
    {
     "label": "Orlando Magic at Washington Wizards · 5:00 PM ET",
-    "trends": 14,
+    "trends": 12,
     "value": "nba:401910046"
    },
    {
@@ -1259,6 +1259,11 @@
     "value": "ncaab:401929048"
    },
    {
+    "label": "Buffalo at Towson · 3:30 PM ET",
+    "trends": 6,
+    "value": "ncaab:401911032"
+   },
+   {
     "label": "Merrimack at Hofstra · 3:30 PM ET",
     "trends": 7,
     "value": "ncaab:401924811"
@@ -1267,11 +1272,6 @@
     "label": "North Texas at Boise State · 3:30 PM ET",
     "trends": 6,
     "value": "ncaab:401929172"
-   },
-   {
-    "label": "Towson at Buffalo · 3:30 PM ET",
-    "trends": 6,
-    "value": "ncaab:401911032"
    },
    {
     "label": "Austin Peay at Furman · 4:00 PM ET",
