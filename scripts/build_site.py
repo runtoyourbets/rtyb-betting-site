@@ -810,7 +810,7 @@ def how_to_read_html(sp, section):
         if sp['family'] == 'spread' or sp['key'] == 'mlb':
             lines.append('A tied segment is a tie on the moneyline (0 units), counted in its own Tie row.')
         if sp['key'] == 'nhl':
-            lines.append('3-way ML: the tie is its own bet, so a tie loses the Home and Away sides.')
+            lines.append('Tie · 3-Way: the 3-way\'s Tie bet, a Yes when the 1st period ends tied.')
     elif section == 'splits':
         lines = ['Each row is a situation: the record, win % (ties and pushes left out) and units of every team-game that fits it.',
                  'Rows under 5 games stay hidden until they have enough. Green and red mark real edges: 60%+ (or 40% and under) '
@@ -946,7 +946,7 @@ def stats_tabs_html(sp, current):
 def stats_meta(sp, page, season_label):
     segs = sports.segment_summary(sp)
     if page == 'stats':
-        markets = ('moneyline, O/U 1.5, BTTS and 3-way ML' if sp['key'] == 'nhl'
+        markets = ('moneyline, O/U 1.5, BTTS and Tie · 3-Way' if sp['key'] == 'nhl'
                    else 'moneyline, run line and O/U' if sp['key'] == 'mlb'   # MLB's F5 spread is the run line
                    else 'moneyline, spread and O/U' if any(sports.has_ml(s) for s in sp['segments']) else 'spread and O/U')
         return {'title': sports.sport_title(sp, 'stats'), 'h1': sports.h1(sp, 'stats'), 'section': 'stats',
