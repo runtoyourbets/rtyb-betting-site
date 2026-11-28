@@ -697,7 +697,7 @@ def nhl_grid(sport, d, g, odds, root):
         s, p = min(opts, key=lambda x: -implied(x[1]))
         c_btts = cell(f"{'Yes' if s == 'yes' else 'No'} {price_txt(p)}", '', book_html(sport, book_of(sport, og, '1p', 'btts', s, p), root) if odds else '')
     return ('<div class="sl-grid">' + box('ML', team_price(ml, 'ml')) + box('O/U', c_tot) +
-            box('BTTS', c_btts) + box('TIE · 3-WAY', tie_price(m3)) + '</div>')
+            box('BTTS', c_btts) + box('TIE', tie_price(m3)) + '</div>')
 
 
 def markets_html(sport, d, g, odds=False, root=''):

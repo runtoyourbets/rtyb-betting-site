@@ -202,7 +202,7 @@ class FullRunPremiumTest(unittest.TestCase):
         fr_lock = re.search(r"^  var FR_LOCK = .*;$", src, re.M).group(0)
         js = ('var ROOT = "/", PREMIUM = {fullRun: %s}, IS_PREMIUM = %s;\n' % (json.dumps(flag), json.dumps(premium)) +
               'function esc(s) { return String(s); }\n' + fr_lock + '\n' +
-              '\n'.join(one(n) for n in ('premiumLocked', 'lockFrom', 'segPill')) + '\n' + body)
+              '\n'.join(one(n) for n in ('premiumLocked', 'lockFrom', 'segName', 'segPill')) + '\n' + body)
         return subprocess.run(['node', '-e', js], capture_output=True, text=True, check=True).stdout
 
     ROWS = 'console.log(lockFrom(["<1Q>", "<1H>", "<2H>", "<GAME>"], 3, "fullRun"));'

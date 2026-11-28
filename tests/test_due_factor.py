@@ -197,10 +197,10 @@ console.log(JSON.stringify({ today: (html.match(/df2-today/g) || []).length, war
         body = "console.log(JSON.stringify(dfBar('Segment', 'data-df-seg', %s, '1p')));" % json.dumps(segs)
         on = self.run_js(body, {}, '{ fullRun: true }')
         off = self.run_js(body, {}, '{ fullRun: false }')
-        self.assertEqual(on.count('fr-lock'), 3)
-        self.assertEqual(on.count('fr-pill'), 3)
+        self.assertEqual(on.count('fr-lock'), 1)   # Game only: no 2P / 3P (Chris, Nov 28)
+        self.assertEqual(on.count('fr-pill'), 1)
         self.assertNotIn('fr-lock', off)
-        self.assertEqual(off.count('fr-pill'), 3)
+        self.assertEqual(off.count('fr-pill'), 1)
 
 
 def chrome():

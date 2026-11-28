@@ -883,7 +883,7 @@
   // the Teams index's segment pills (Chris, Nov 27): the first segments
   // (NHL / MLB: one pill for their markets), then Game, then 2nd Half
   function tlSegs() {
-    var out = periodFamily() ? [{ key: 'first', label: D.sportType === 'baseball' ? '1st Inning & F5' : D.segments[0].label }]
+    var out = periodFamily() ? [{ key: 'first', label: D.sportType === 'baseball' ? '1st Inning & First 5' : D.segments[0].label }]
       : D.segments.map(function(x) { return { key: x.key, label: x.label }; });
     ['game', '2h'].forEach(function(k) { if (frSeg(k)) out.push({ key: k, label: k === 'game' ? 'Game' : '2nd Half' }); });
     return out;
@@ -4567,7 +4567,7 @@
   function skMkt(id) { return SK.markets.filter(function(x) { return x.id === id; })[0] || { label: id }; }
   // a market's pill name in a segment, as everywhere else (mktName)
   var SK_M = { su: 'ml', tot: 'total', tie: 'ml3' };
-  function skMktName(k, id) { return mktName(k, SK_M[id] || id); }
+  function skPillName(k, id) { return mktName(k, SK_M[id] || id); }
   // the picks: a segment and a market always (the first of each by default)
   // a segment's markets in the Market bar's order (spread sports: Spread · O/U · Moneyline)
   function skSegMkts(k) { var ms = skSeg(k).m || []; return SK.markets.map(function(x) { return x.id; }).filter(function(id) { return ms.indexOf(id) !== -1; }); }
@@ -4784,7 +4784,7 @@
           '<span class="sk-rwhat">' + esc(skWhat(s)) + ' <span class="sk-dates nw">' + esc(dfShort(r.a)) + ' - ' + esc(dfShort(r.b)) + '</span></span></span></li>';
       }).join('');
       var body = '<ul class="sk-list">' + rows + '</ul>';
-      cards.push('<div class="st-card sk-card sk-rcard' + (seg.fr ? ' sk-fr' : '') + '"><div class="st-head"><h4>' + esc(segName({ key: seg.k, label: seg.label }) + ' · ' + skMktName(seg.k, m)) + '</h4></div>' +
+      cards.push('<div class="st-card sk-card sk-rcard' + (seg.fr ? ' sk-fr' : '') + '"><div class="st-head"><h4>' + esc(segName({ key: seg.k, label: seg.label }) + ' · ' + skPillName(seg.k, m)) + '</h4></div>' +
         (locked ? '<div class="pm-blur" aria-hidden="true">' + body + '</div><a class="pm-unlock" href="' + ROOT + '#premium">Unlock with Premium</a>' : body) + '</div>');
     });
     var pills = seasons.length > 1 ? dfBar('Season', 'data-sk-rs', seasons.map(function(x, i) { return { k: String(i), label: x.label }; }), String(SKF.rs)) : '';
@@ -4848,7 +4848,7 @@
     var seg = skSeg(SKF.seg);
     var ctrl = '<div class="tr-filters sk-ctrl">' +
       (SK.segs.length > 1 ? row('data-sk-seg', SK.segs.map(function(x) { return [x.k, esc(segName({ key: x.k, label: x.label }))]; }), SKF.seg, 'Segment') : '') +
-      row('data-sk-m', skSegMkts(SKF.seg).map(function(id) { return [id, esc(skMktName(SKF.seg, id))]; }), SKF.m, 'Market') +
+      row('data-sk-m', skSegMkts(SKF.seg).map(function(id) { return [id, esc(skPillName(SKF.seg, id))]; }), SKF.m, 'Market') +
       row('data-sk-v', [['all', 'All'], ['home', 'Home'], ['away', 'Away']], SKF.v, 'Home or away') + (confOn() ? '<div class="sk-conf">' + confSel() + '</div>' : '') + '</div>';
     var name = { ncaab: 'College Basketball', ncaaf: 'College Football' }[D.sport] || D.label;
     var t = SK.tonight, head = t && !SK_MULTI ? '<h2 class="tr-head">' + esc(name + ' Streaks for ' + (SK.weekly ? t.label : longDay(t.day))) + '</h2>' : '';

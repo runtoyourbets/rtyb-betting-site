@@ -67,24 +67,24 @@ def season_label(doc):
 
 
 def markets(sport):
-    """[(segment, market, pill label, cell label)] in the Awards' order:
-    MLB F5 Moneyline · F5 Run Line · F5 Total · 1st Inning; NHL 1P
-    Moneyline · Over 1.5 · BTTS · 3-Way; spread sports per segment Spread ·
-    Moneyline · Total."""
+    """[(segment, market, pill label, cell label)] in the site's order and
+    names (Chris, Nov 28): MLB NRFI / YRFI · F5 Moneyline · F5 Run Line · F5
+    Total; NHL 1P Moneyline · Total 1.5 · BTTS · Tie · 3-Way; spread sports
+    per segment Spread · Total · Moneyline."""
     key = sport.key
     if key == 'mlb':
-        return [('f5', 'ml', 'F5 Moneyline', 'F5 ML'), ('f5', 'ats', 'F5 Run Line', 'F5 Run Line'),
-                ('f5', 'total', 'F5 Total', 'F5 Total'), ('1i', 'rfi', '1st Inning', '1st Inning')]
+        return [('1i', 'rfi', 'NRFI / YRFI', 'NRFI / YRFI'), ('f5', 'ml', 'F5 Moneyline', 'F5 Moneyline'),
+                ('f5', 'ats', 'F5 Run Line', 'F5 Run Line'), ('f5', 'total', 'F5 Total', 'F5 Total')]
     if key == 'nhl':
-        return [('1p', 'ml', '1P Moneyline', '1P ML'), ('1p', 'total', 'Over 1.5', '1P O/U 1.5'),
-                ('1p', 'btts', 'BTTS', '1P BTTS'), ('1p', 'ml3', '3-Way', '1P 3-Way')]
+        return [('1p', 'ml', '1P Moneyline', '1P Moneyline'), ('1p', 'total', '1P Total 1.5', '1P Total 1.5'),
+                ('1p', 'btts', '1P BTTS', '1P BTTS'), ('1p', 'ml3', '1P Tie · 3-Way', '1P Tie · 3-Way')]
     out = []
     for seg in sport.segments:
         tag = seg['tag']
-        for m, word in (('ats', 'Spread'), ('ml', 'Moneyline'), ('total', 'Total')):
+        for m, word in (('ats', 'Spread'), ('total', 'Total'), ('ml', 'Moneyline')):
             if m == 'ml' and not sports.has_ml(seg):
                 continue
-            out.append((seg['key'], m, f'{tag} {word}', f'{tag} {"ML" if m == "ml" else word}'))
+            out.append((seg['key'], m, f'{tag} {word}', f'{tag} {word}'))
     return out
 
 
