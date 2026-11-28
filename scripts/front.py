@@ -1239,13 +1239,23 @@ STREAK_PHONE = 5        # Matchup of the Day card's height), and on phones
 def streak_day(sport, now_utc, hub=False):
     """[(date, game)] the block covers, fixed for the day (Chris, Nov 27: the
     top streak never changes as games start): today's games, else the next
-    game day's; a football hub: the week's, started or not."""
+    game day's; a football hub: the week's, started or not. A sport hub
+    leaves out games already played (and moves to the next game day or week
+    once they all are)."""
     today = now_utc.astimezone(ET).date().isoformat()
+    # a sport hub drops games already played (Chris, Nov 28); the home page keeps them
+    gone = ('postponed', 'canceled') + (('final', 'post') if hub else ())
     if hub and sport.weekly:
         wk = week_key(sport, today)
-        return [(d, g) for d, g in sport.all_games() if wk and g.get('wk') == wk and game_lined(sport, g)]
+        weeks = [w['key'] for w in sport.doc.get('weeks') or []]
+        for w in ([wk] if wk else []) + (weeks[weeks.index(wk) + 1:] if wk in weeks else []):
+            left = [(d, g) for d, g in sport.all_games() if g.get('wk') == w and game_lined(sport, g) and g.get('state') not in gone]
+            if left:
+                return left
+        return []
     for d in sorted(x for x in (sport.doc.get('games') or {}) if x >= today):
-        day = [(d, g) for g in sport.games(d) if game_lined(sport, g) and g.get('state') not in ('postponed', 'canceled')]
+        # a hub's later day needs no line yet (streaks don't; tomorrow's post in the morning)
+        day = [(d, g) for g in sport.games(d) if (game_lined(sport, g) or (hub and d > today)) and g.get('state') not in gone]
         if day:
             return sorted(day, key=lambda x: (x[1].get('start') or '', x[1]['away']))
     return []
@@ -1279,7 +1289,7 @@ def streaks(S, now_utc, hub=False, nxt=False):
     import hub as H
     skip = preview_lead_teams(next(iter(S)) if hub and S else 'all', now_utc)
     out = []
-    pick = {k: [(d, g) for d, g in (streak_next_day if nxt else streak_day)(sp, now_utc, hub) if game_lined(sp, g)] for k, sp in S.items()}
+    pick = {k: [(d, g) for d, g in (streak_next_day if nxt else streak_day)(sp, now_utc, hub) if hub or game_lined(sp, g)] for k, sp in S.items()}
     if nxt and not (hub and next(iter(S.values())).weekly):
         first = min((gs[0][0] for gs in pick.values() if gs), default=None)
         pick = {k: [(d, g) for d, g in gs if d == first] for k, gs in pick.items()}
