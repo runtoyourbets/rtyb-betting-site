@@ -1,13 +1,25 @@
 /*
  * Matchup pages (/{sport}/matchups/{a}-vs-{b}/): every section is in the
  * HTML (scripts/matchup_render.js at build time). This only drives the
- * pills (each section's own: changing one never changes another) and the
- * phones' "Jump to" menu. Nothing is fetched.
+ * pills (each section's own: changing one never changes another), the
+ * price cells that open every book, and the phones' "Jump to" menu.
+ * Nothing is fetched.
  */
 (function() {
   'use strict';
   function wire(doc) {
     doc.addEventListener('click', function(e) {
+      // a price cell: open (or close) every book on that market, one at a time per pane
+      var o = e.target.closest && e.target.closest('[data-mx-open]');
+      if (o) {
+        var id = o.getAttribute('data-mx-open'), box = doc.getElementById(id), host = o.closest('[data-mx-pane]') || doc;
+        if (!box) return;
+        var show = box.hidden;
+        host.querySelectorAll('.mx-books').forEach(function(x) { x.hidden = true; });
+        host.querySelectorAll('[data-mx-open]').forEach(function(x) { x.setAttribute('aria-expanded', String(show && x.getAttribute('data-mx-open') === id)); });
+        box.hidden = !show;
+        return;
+      }
       var b = e.target.closest && e.target.closest('[data-mx-pills] [data-v]');
       if (!b) return;
       var row = b.parentNode, group = row.getAttribute('data-mx-pills'), v = b.getAttribute('data-v');

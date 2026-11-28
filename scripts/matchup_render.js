@@ -236,6 +236,249 @@
   var SECTIONS = [];
   function register(id, fn, full) { SECTIONS.push({ id: id, fn: fn, full: !!full }); }
 
+
+  // ------------------------------------------------------------ small words
+  function signed(n) { return n == null ? '' : (n > 0 ? '+' : '') + n; }
+  function priceTxt(p) { return typeof p === 'number' ? (p > 0 ? '+' : '') + Math.round(p) : ''; }
+  function flipRes(r) { return { W: 'L', L: 'W' }[r] || r; }
+  function teamSlug(name) {
+    return String(name || '').toLowerCase().replace(/&/g, ' and ').replace(/['.]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  }
+  // a pair's page (scripts/h2h.py pair_slug): both names, alphabetical; only league teams have one
+  function pairUrl(ctx, a, b) {
+    if (!ctx.D.teams[a] || !ctx.D.teams[b] || a === b) return null;
+    var x = [teamSlug(shortName(ctx, a)), teamSlug(shortName(ctx, b))].sort();
+    return ctx.root + ctx.slug + '/matchups/' + x[0] + '-vs-' + x[1] + '/';
+  }
+  // "LIVE · 3RD 11:14", "LIVE · HALFTIME" (the same words as Matchups)
+  function liveText(g) {
+    var d = String(g.detail || '').trim();
+    if (/\b(AM|PM)\b|\bE[SD]?T\b/.test(d)) d = '';
+    var p = d.split(' - '), s;
+    if (p.length > 1) s = p[p.length - 1].trim() + ' ' + p[0].trim();
+    else s = d.replace(/^end of /i, 'End ');
+    s = s.replace(/\s+(quarter|period|inning|half)\b/ig, '').trim().toUpperCase();
+    return 'LIVE' + (s ? ' · ' + s : '');
+  }
+  function segPeriods(ctx, k) { return { '1q': 1, '1p': 1, '1i': 1, f5: 5 }[k] || (k === '1h' ? (ctx.sport === 'ncaab' ? 1 : 2) : 1); }
+  // [away, home] in a segment so far (or final), null before it starts
+  function segScore(ctx, g, k) {
+    var r = segRes(g, k);
+    if (r && r.sc) return r.sc;
+    if (k === 'game') return g.state !== 'pre' && g.as != null && g.hs != null ? [g.as, g.hs] : null;
+    if (g.state === 'pre' || !g.als || !g.hls) return null;
+    var n = segPeriods(ctx, k), a = g.als.slice(0, n).filter(function(x) { return typeof x === 'number'; }), h = g.hls.slice(0, n).filter(function(x) { return typeof x === 'number'; });
+    if (!a.length || !h.length) return null;
+    return [a.reduce(function(t, x) { return t + x; }, 0), h.reduce(function(t, x) { return t + x; }, 0)];
+  }
+  function neutral(g) { return !!(g && g.neutral); }
+  // the book's name and logo (assets/books; a book missing from the list reads its key, capitalized)
+  var BOOK_NAMES = { rebet: 'ReBet', ballybet: 'Bally Bet', betparx: 'betPARX', betrivers: 'BetRivers', hardrockbet: 'Hard Rock Bet', fliff: 'Fliff', betus: 'BetUS', bovada: 'Bovada', betonlineag: 'BetOnline', espnbet: 'ESPN BET' };
+  function bookName(ctx, b) { var s = ctx.sources[b] || {}; return s.name || BOOK_NAMES[b] || (String(b).charAt(0).toUpperCase() + String(b).slice(1)); }
+  function bookLogo(ctx, b, size) {
+    var s = ctx.sources[b] || {}, logo = s.logo || (BOOK_NAMES[b] ? 'assets/books/' + b + '.png' : null);
+    return logo ? '<img class="mx-book" src="' + ctx.root + logo + '" alt="' + esc(bookName(ctx, b)) + '" title="' + esc(bookName(ctx, b)) + '" width="' + (size || 16) + '" height="' + (size || 16) + '" loading="lazy">' : '';
+  }
+
+  // ------------------------------------------------------------ 2. GAME CARD
+  function chip(text, cls) { return '<span class="mx-chip' + (cls ? ' ' + cls : '') + '">' + esc(text) + '</span>'; }
+  function gameCard(ctx, a, b, st) {
+    var x = st.game, g = x && x.g, away = g ? g.away : a, home = g ? g.home : b, neu = neutral(g);
+    var done = g && g.state === 'final', live = g && g.state === 'in';
+    var sc = g && (done || live) && g.as != null && g.hs != null ? [g.as, g.hs] : null;
+    var win = done && sc && sc[0] !== sc[1] ? (sc[0] > sc[1] ? 'away' : 'home') : null;
+    function side(slug, which, i) {
+      var cls = 'mx-gc-team mx-gc-' + which + (win && win !== which ? ' mx-gc-lose' : '');
+      var nm = '<span class="mx-gc-name">' + teamLink(ctx, slug, nameHtml(ctx, slug)) + '</span>';
+      var lbl = '<span class="t-label mx-gc-ha">' + (neu ? 'Neutral' : which === 'away' ? 'Away' : 'Home') + '</span>';
+      var score = sc ? '<span class="mx-gc-score">' + esc(sc[i]) + '</span>' : '';
+      return '<div class="' + cls + '">' + badge(ctx, slug, 48) + '<div class="mx-gc-who">' + nm + lbl + '</div>' + score + '</div>';
+    }
+    var c = !g ? chip('No meeting scheduled') : live ? chip(liveText(g), 'mx-chip-live') : done ? chip('FINAL · ' + mdy(x.d) + (g.ot ? ' · ' + g.ot : '')) : chip(dayChip(g.start, x.d));
+    var where = g ? [g.ven ? (neu ? 'at ' : '') + g.ven : '', (g.tv || []).join(', ')].filter(Boolean).join(' · ') : '';
+    var mid = '<div class="mx-gc-mid">' + c + '<span class="mx-gc-at">' + (neu ? 'vs' : '@') + '</span>' + (where ? '<span class="mx-sub">' + esc(where) + '</span>' : '') + '</div>';
+    var card = '<div class="mx-card mx-gc">' + side(away, 'away', 0) + mid + side(home, 'home', 1) + '</div>';
+    // the strip under a final: the next meeting, else each team's next matchup
+    var strip = '';
+    if (st.state === 'final' || st.state === 'series_done') {
+      if (st.next) {
+        var nd = st.next.d, pv = (ctx.previewDays || []).indexOf(nd) !== -1;
+        strip = '<div class="mx-strip"><span>Next meeting ' + esc(mdy(nd) + (st.next.g.start ? ' · ' + timeET(st.next.g.start) : '')) + '</span>' +
+          (pv ? '<a class="mx-btn" href="' + ctx.root + ctx.slug + '/preview/' + nd + '/">Preview &rarr;</a>' : '') + '</div>';
+      } else {
+        var links = [a, b].map(function(t) {
+          var n = nextGame(ctx, t), u = n && pairUrl(ctx, n.g.away, n.g.home);
+          return u ? '<a href="' + u + '">' + esc(code(ctx, t)) + ' next: ' + esc(n.g.away === t ? '@ ' : 'vs ') + esc(code(ctx, n.g.away === t ? n.g.home : n.g.away)) + ' &rarr;</a>' : '';
+        }).filter(Boolean).join('');
+        strip = '<div class="mx-strip"><span>No more meetings scheduled this season</span>' + (links ? '<span class="mx-strip-links">' + links + '</span>' : '') + '</div>';
+      }
+    }
+    return '<section class="mx-sec mx-game" id="mx-game" data-mx-sec="Game">' + card + strip + '</section>';
+  }
+  // a team's next game still to play (any opponent)
+  function nextGame(ctx, slug) {
+    var all = allGames(ctx.D.games);
+    for (var i = 0; i < all.length; i++) {
+      var x = all[i];
+      if (x.g.state === 'pre' && x.d >= ctx.today && (x.g.away === slug || x.g.home === slug)) return x;
+    }
+    return null;
+  }
+  register('game', gameCard, false);
+
+  // ------------------------------------------------------------ 3. ODDS / RESULTS CARD
+  var SIDES = { ml: ['away', 'home'], ats: ['away', 'home'], total: ['over', 'under'], btts: ['yes', 'no'], rfi: ['yrfi', 'nrfi'], ml3: ['away', 'draw', 'home'] };
+  function oddsGame(ctx, x) {
+    var f = ctx.odds[x.d];
+    return f ? (f.games || []).filter(function(o) { return o.away === x.g.away && o.home === x.g.home; })[0] || null : null;
+  }
+  function ogBlock(og, k, what) { return k === 'game' ? (((og.full || {})[what] || {}).game || {}) : ((og[what] || {})[k] || {}); }
+  function ogLined(og, k) {
+    var bk = ogBlock(og, k, 'books');
+    return Object.keys(bk).some(function(m) { return bk[m] && Object.keys(bk[m]).length; });
+  }
+  // a side's price and line in a market value ({away: {line, price}} | {away: -110} | {line, over})
+  function sideVal(v, m, sd) {
+    if (!v) return null;
+    if (m === 'ats') { var a = v[sd]; return a && a.price != null ? { line: a.line, price: a.price } : null; }
+    if (m === 'total') return v[sd] != null ? { line: v.line, price: v[sd] } : null;
+    var p = v[sd];
+    if (p && typeof p === 'object') return p.price != null ? { line: p.line, price: p.price } : null;
+    return p != null ? { line: null, price: p } : null;
+  }
+  function lineTxt(m, sd, val) {
+    if (!val || val.line == null) return '';
+    if (m === 'total') return (sd === 'over' ? 'O ' : 'U ') + val.line;
+    return signed(val.line);
+  }
+  function oddsCell(line, price) {
+    if (!line && price == null) return '<span class="cell"><span class="mc-dash">-</span></span>';
+    if (!line) return '<span class="cell"><span class="ob-ln">' + esc(priceTxt(price)) + '</span></span>';
+    return '<span class="cell"><span class="ob-ln">' + esc(line) + '</span>' + (price != null ? '<span class="ob-pr">' + esc(priceTxt(price)) + '</span>' : '') + '</span>';
+  }
+  // the book behind the best price on a side
+  function bestBook(og, k, m, sd, best) {
+    var bk = ogBlock(og, k, 'books')[m] || {}, hit = null;
+    Object.keys(bk).forEach(function(b) {
+      var v = sideVal(bk[b], m, sd);
+      if (!hit && v && best && v.price === best.price && (best.line == null || v.line == null || v.line === best.line)) hit = b;
+    });
+    return hit;
+  }
+  function sideLabel(ctx, g, m, sd) {
+    if (sd === 'draw') return 'Tie';
+    if (sd === 'away' || sd === 'home') return code(ctx, g[sd]);
+    return { over: 'Over', under: 'Under', yes: 'Yes', no: 'No', yrfi: 'YRFI', nrfi: 'NRFI' }[sd];
+  }
+  // every book on one market: OPEN first, the best price outlined
+  function allBooks(ctx, og, g, k, m, id) {
+    var sds = SIDES[m], bk = ogBlock(og, k, 'books')[m] || {}, open = ogBlock(og, k, 'open')[m], best = ogBlock(og, k, 'best')[m];
+    var names = Object.keys(bk).filter(function(b) { return sds.some(function(sd) { return sideVal(bk[b], m, sd); }); })
+      .sort(function(x, y) { return bookName(ctx, x).localeCompare(bookName(ctx, y)); });
+    if (!names.length) return '';
+    function row(label, logo, v) {
+      return '<tr><th scope="row" class="mx-bk">' + logo + '<span>' + esc(label) + '</span></th>' + sds.map(function(sd) {
+        var s = sideVal(v, m, sd), b = sideVal(best, m, sd);
+        var isBest = label !== 'Open' && s && b && s.price === b.price && (b.line == null || s.line === b.line);
+        return '<td class="mc-cell' + (isBest ? ' ob-best' : '') + '">' + (s ? oddsCell(lineTxt(m, sd, s), s.price) : oddsCell('', null)) + '</td>';
+      }).join('') + '</tr>';
+    }
+    return '<div class="mx-books" id="' + id + '" hidden><table class="mc-grid mx-bgrid"><thead><tr><th scope="col" class="mc-st">' + esc(mktName(ctx.sport, k, m)) + ' · every book</th>' +
+      sds.map(function(sd) { return '<th scope="col">' + esc(sideLabel(ctx, g, m, sd)) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      (open ? row('Open', '', open) : '') + names.map(function(b) { return row(bookName(ctx, b), bookLogo(ctx, b, 16), bk[b]); }).join('') + '</tbody></table></div>';
+  }
+  // ODDS: the best price and its book in each cell; a tap opens every book
+  function oddsPane(ctx, og, x, k) {
+    var g = x.g, ms = markets(ctx.sport, k).filter(function(m) { return m !== 'ml3'; }), best = ogBlock(og, k, 'best'), uid = 'mxb-' + k + '-';
+    function cell(m, sd, row) {
+      var b = sideVal(best[m], m, sd);
+      if (!b) return '<td class="mc-cell">' + oddsCell('', null) + '</td>';
+      var bk = bestBook(og, k, m, sd, b);
+      return '<td class="mc-cell"><button type="button" class="mx-cellbtn" data-mx-open="' + uid + m + '" aria-expanded="false">' + oddsCell(lineTxt(m, sd, b), b.price) +
+        (bk ? '<span class="mx-cb">' + bookLogo(ctx, bk, 14) + '</span>' : '') + '</button></td>';
+    }
+    var rows = ['away', 'home'].map(function(side, i) {
+      return '<tr><th scope="row" class="mc-team">' + teamCellHtml(ctx, g[side]) + '</th>' + ms.map(function(m) { return cell(m, SIDES[m][i], i); }).join('') + '</tr>';
+    }).join('');
+    var head = '<thead><tr><th scope="col" class="mc-st">' + esc(dayChip(g.start, x.d)) + '</th>' + ms.map(function(m) { return '<th scope="col"><span class="mk-h">' + esc(mktShort(ctx.sport, k, m)) + '</span></th>'; }).join('') + '</tr></thead>';
+    var three = '';
+    if (markets(ctx.sport, k).indexOf('ml3') !== -1 && best.ml3) {
+      three = '<div class="mx-3way"><span class="t-label">Tie · 3-Way</span>' + SIDES.ml3.map(function(sd) {
+        var v = sideVal(best.ml3, 'ml3', sd), bk = v && bestBook(og, k, 'ml3', sd, v);
+        return '<button type="button" class="mx-cellbtn mx-3c" data-mx-open="' + uid + 'ml3" aria-expanded="false"><span class="t-label">' + esc(sideLabel(ctx, g, 'ml3', sd)) + '</span>' +
+          oddsCell('', v ? v.price : null) + (bk ? '<span class="mx-cb">' + bookLogo(ctx, bk, 14) + '</span>' : '') + '</button>';
+      }).join('') + '</div>';
+    }
+    var books = markets(ctx.sport, k).map(function(m) { return allBooks(ctx, og, g, k, m, uid + m); }).join('');
+    return '<table class="mc-grid mx-ogrid" style="--mc-n:' + ms.length + '">' + head + '<tbody>' + rows + '</tbody></table>' + three + books +
+      '<p class="mx-sub">Best price across the books we track. Tap a price for every book, the opening line first.</p>';
+  }
+  function teamCellHtml(ctx, slug) { return '<span class="mx-tc">' + badge(ctx, slug, 22) + '<span class="mx-tcode">' + esc(code(ctx, slug)) + '</span></span>'; }
+  // CLOSING LINES & RESULT: the segment score, the closing line in each
+  // cell; the side that won tinted green (Over / Yes / YRFI warm, Under / No /
+  // NRFI purple, as on Matchups); finished segments FINAL
+  function resultCell(ctx, g, k, m, row) {
+    var o = segOdds(g, k) || {}, r = segRes(g, k), done = r && r.sc ? r : null, home = row === 1, res = null, line = null, price = null;
+    function side(v) { if (!done) return null; if (done.na || !v || v === 'NA') return 'P'; v = home ? flipRes(v) : v; return v === 'W' || v === 'L' ? v : 'P'; }
+    function yn(v, want) { if (!done) return null; if (done.na || !v || v === 'NA' || v === 'P') return 'P'; return v === want ? 'W' : 'L'; }
+    if (m === 'ml') { price = o.ml ? o.ml[home ? 'home' : 'away'] : null; res = side(done && done.su); }
+    else if (m === 'ats') { var a = o.ats && o.ats[home ? 'home' : 'away']; if (a) { line = signed(a.line); price = a.price; } res = side(done && done.ats); }
+    else if (m === 'total') {
+      if (o.total) { line = (home ? 'U ' : 'O ') + o.total.line; price = o.total[home ? 'under' : 'over']; }
+      res = yn(done && done.tot, home ? 'U' : 'O');
+    } else if (m === 'btts') { price = o.btts ? o.btts[home ? 'no' : 'yes'] : null; line = home ? 'No' : 'Yes'; res = yn(done && done.btts, home ? 'N' : 'Y'); if (price == null) line = null; }
+    else if (m === 'rfi') { price = o.nrfi_yrfi ? o.nrfi_yrfi[home ? 'nrfi' : 'yrfi'] : null; line = home ? 'NRFI' : 'YRFI'; res = yn(done && done.rfi, home ? 'N' : 'Y'); if (price == null) line = null; }
+    var none = line == null && price == null, ou = m === 'total' || m === 'btts' || m === 'rfi';
+    var hl = none || !res ? '' : ou ? (res === 'W' ? (row === 0 ? ' mc-warm' : ' mc-cool') : res === 'P' ? ' mc-p' : '') : res === 'W' ? ' mc-w' : res === 'L' ? ' mc-l' : ' mc-p';
+    return '<td class="mc-cell' + hl + '">' + oddsCell(line, price) + '</td>';
+  }
+  function resultPane(ctx, x, k) {
+    var g = x.g, ms = markets(ctx.sport, k).filter(function(m) { return m !== 'ml3'; }), sc = segScore(ctx, g, k);
+    var st = segDone(g, k) ? 'FINAL' : g.state === 'in' ? liveText(g) : '';
+    var rows = ['away', 'home'].map(function(side, i) {
+      return '<tr><th scope="row" class="mc-team"><div class="mc-tw">' + teamCellHtml(ctx, g[side]) + (sc ? '<b class="mc-sc">' + esc(sc[i]) + '</b>' : '') + '</div></th>' +
+        ms.map(function(m) { return resultCell(ctx, g, k, m, i); }).join('') + '</tr>';
+    }).join('');
+    var head = '<thead><tr><th scope="col" class="mc-st">' + esc((SEG_TAG[k] || k) + (st ? ' · ' + st : '')) + '</th>' +
+      ms.map(function(m) { return '<th scope="col"><span class="mk-h">' + esc(mktShort(ctx.sport, k, m)) + '</span></th>'; }).join('') + '</tr></thead>';
+    var three = '';
+    var o3 = (segOdds(g, k) || {}).ml3, r = segRes(g, k);
+    if (markets(ctx.sport, k).indexOf('ml3') !== -1 && o3) {
+      three = '<div class="mx-3way"><span class="t-label">Tie · 3-Way</span>' + SIDES.ml3.map(function(sd, i) {
+        var want = ['W', 'L', 'T'][i === 2 ? 1 : i === 1 ? 2 : 0], hit = r && r.sc && r.su && r.su !== 'NA' && (r.su === want || (want === 'T' && r.su === 'P'));
+        return '<span class="mx-3c' + (hit ? ' mx-3hit' : '') + '"><span class="t-label">' + esc(sideLabel(ctx, g, 'ml3', sd)) + '</span>' + oddsCell('', o3[sd]) + '</span>';
+      }).join('') + '</div>';
+    }
+    return '<table class="mc-grid mx-ogrid" style="--mc-n:' + ms.length + '">' + head + '<tbody>' + rows + '</tbody></table>' + three;
+  }
+  function hasResultData(g, k) { var o = segOdds(g, k), r = segRes(g, k); return !!((o && Object.keys(o).length) || (r && r.sc)); }
+  function oddsCard(ctx, a, b, st) {
+    var x = st.game, segs = SPORTS[ctx.sport].segs, title, body, ks, note = '', panes;
+    if (st.state === 'upcoming') {
+      var og = oddsGame(ctx, x);
+      ks = og ? segs.filter(function(k) { return ogLined(og, k); }) : [];
+      if (ks.length) {
+        title = 'Odds';
+        panes = ks.map(function(k, i) { return pane('odds', k, i === 0, oddsPane(ctx, og, x, k)); }).join('');
+      } else if (st.last) {
+        // no lines yet: the last meeting's closing lines and segment scores
+        ks = segs.filter(function(k) { return hasResultData(st.last.g, k); });
+        if (!ks.length) return section('odds', 'Odds', '<div class="mx-card"><p class="mx-none">Lines not posted yet.</p></div>');
+        title = 'Odds';
+        note = '<p class="mx-lm"><span class="mx-lm-h">Last meeting · ' + esc(mdy(st.last.d)) + '</span> Lines for ' + esc(mdy(x.d)) + ' aren&rsquo;t posted yet.</p>';
+        panes = ks.map(function(k, i) { return pane('odds', k, i === 0, resultPane(ctx, st.last, k)); }).join('');
+      } else return section('odds', 'Odds', '<div class="mx-card"><p class="mx-none">Lines not posted yet.</p></div>');
+    } else if (x) {
+      // live / final / series done: the closing lines and the result
+      ks = segs.filter(function(k) { return hasResultData(x.g, k); });
+      if (!ks.length) return '';
+      title = 'Closing lines & result';
+      panes = ks.map(function(k, i) { return pane('odds', k, i === 0, resultPane(ctx, x, k)); }).join('');
+    } else return section('odds', 'Odds', '<div class="mx-card"><p class="mx-none">Lines not posted yet.</p></div>');
+    return section('odds', title, '<div class="mx-card mx-odds">' + note + panes + '</div>', { nav: 'Odds', pills: segPills(ctx, 'odds', ks) });
+  }
+  register('odds', oddsCard, false);
+
   // the Preview link (every sport): the game's day's Preview, else the sport's
   function previewLink(ctx, st) {
     var label = { ncaab: 'College Basketball', ncaaf: 'College Football' }[ctx.sport] || ctx.label;
@@ -264,7 +507,7 @@
     team: team, code: code, shortName: shortName, nameHtml: nameHtml, teamUrl: teamUrl, badge: badge, teamLink: teamLink,
     allGames: allGames, meetings: meetings, gameState: gameState, segDone: segDone, segRes: segRes, segOdds: segOdds, inWindow: inWindow,
     section: section, pills: pills, pane: pane, segPills: segPills, tag: tag, status: status, heat: heat, mirror: mirror,
-    register: register, page: page, WINDOW_BACK_DAYS: WINDOW_BACK, WINDOW_AHEAD_DAYS: WINDOW_AHEAD
+    register: register, page: page, liveText: liveText, segScore: segScore, pairUrl: pairUrl, teamSlug: teamSlug, WINDOW_BACK_DAYS: WINDOW_BACK, WINDOW_AHEAD_DAYS: WINDOW_AHEAD
   };
   module.exports = API;
 })(this);

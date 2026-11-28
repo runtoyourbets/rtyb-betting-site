@@ -98,3 +98,49 @@ class RulesTest(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+def odds_file(away, home):
+    return {'games': [{'away': away, 'home': home, 'state': 'pre',
+                       'best': {'1q': {'ats': {'away': {'line': 3.5, 'price': -109}, 'home': {'line': -3.5, 'price': -106}}, 'ml': {'away': 275, 'home': -320}}},
+                       'open': {'1q': {'ml': {'away': 260, 'home': -300}}},
+                       'books': {'1q': {'ml': {'rebet': {'away': {'price': 275}, 'home': {'price': -330}}, 'fliff': {'away': {'price': 260}, 'home': {'price': -320}}},
+                                        'ats': {'fliff': {'away': {'line': 3.5, 'price': -109}, 'home': {'line': -3.5, 'price': -106}}}}}}]}
+
+
+@unittest.skipUnless(shutil.which('node'), 'node is not installed')
+class OddsCardTest(unittest.TestCase):
+    def body(self, c):
+        return run(f'console.log(JSON.stringify(R.page({json.dumps(c)}, "bos", "sac").html))')
+
+    def test_odds_mode_best_price_book_and_every_book(self):
+        c = ctx({'2026-11-29': [g(3, 'sac', 'bos', 'pre', '2026-11-29T18:00:00Z')]})
+        c['odds'] = {'2026-11-29': odds_file('sac', 'bos')}
+        html = self.body(c)
+        self.assertIn('<h2 class="mx-title">Odds</h2>', html)
+        self.assertIn('data-mx-open="mxb-1q-ml"', html)
+        self.assertIn('every book', html)
+        self.assertIn('ReBet', html)            # a book missing from the list still has its name
+        self.assertIn('<span>Open</span>', html)   # the opening line first
+        self.assertNotIn('2nd Half', html)
+
+    def test_last_meeting_mode_before_lines(self):
+        last = g(1, 'bos', 'sac', 'final', '2026-11-02T00:00:00Z', **{'as': 110, 'hs': 99},
+                 res={'1q': {'sc': [30, 25], 'su': 'W', 'ats': 'W'}}, odds={'1q': {'ats': {'away': {'line': -2.5, 'price': -110}, 'home': {'line': 2.5, 'price': -110}}}})
+        c = ctx({'2026-11-01': [last], '2026-11-29': [g(3, 'sac', 'bos', 'pre', '2026-11-29T18:00:00Z')]})
+        html = self.body(c)
+        self.assertIn('Last meeting · 11/1/26', html)
+        self.assertIn('Lines for 11/29/26 aren&rsquo;t posted yet.', html)
+
+    def test_final_closing_lines_and_the_next_meeting(self):
+        fin = g(1, 'bos', 'sac', 'final', '2026-11-28T00:00:00Z', **{'as': 110, 'hs': 99},
+                res={'1q': {'sc': [30, 25], 'su': 'W', 'ats': 'W'}}, odds={'1q': {'ats': {'away': {'line': -2.5, 'price': -110}, 'home': {'line': 2.5, 'price': -110}}}})
+        c = ctx({'2026-11-27': [fin], '2026-12-20': [g(3, 'sac', 'bos', 'pre', '2026-12-21T00:00:00Z')]})
+        html = self.body(c)
+        self.assertIn('FINAL · 11/27/26', html)
+        self.assertIn('Closing lines &amp; result', html)
+        self.assertIn('1Q · FINAL', html)
+        self.assertIn('Next meeting 12/20/26', html)
+
+    def test_never_met_says_lines_not_posted(self):
+        self.assertIn('Lines not posted yet.', self.body(ctx({})))
