@@ -875,15 +875,16 @@ TRENDS_PAGES = [('trends', 'Trends', 'League and Matchup Trends'), ('streaks', '
 
 
 def trends_tabs_html(sp, current):
-    """Trends · Streaks · Due Factor: tab cards under the heading (the
+    """Trends · Streaks · Due Factor: compact tabs under the heading (the
     current page tinted, the others with an arrow), on all three pages."""
     out = []
     for sec, name, line in TRENDS_PAGES:
         cur = sec == current
         out.append(f'<a class="stc" href="__ROOT__{sports.section_path(sp, sec).lstrip("/")}"' + (' aria-current="page"' if cur else '')
                    + f'><span class="stc-name">{name}' + ('' if cur else '<span class="stc-go" aria-hidden="true">&rarr;</span>')
-                   + f'</span><span class="stc-sub">{esc(line)}</span></a>')
-    return '<nav class="stats-cards" aria-label="Trends pages">' + ''.join(out) + '</nav>'
+                   + '</span></a>')
+    # compact tabs, no line under the name (Chris, Nov 28)
+    return '<nav class="stats-cards stc-tabs" aria-label="Trends pages">' + ''.join(out) + '</nav>'
 
 
 def write_due_pages(template):

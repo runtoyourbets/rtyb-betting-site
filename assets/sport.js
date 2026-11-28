@@ -2763,15 +2763,23 @@
   }
   // the segments a pill covers: All = every segment
   function trKeys(k) { return k === 'all' ? trSegs().map(function(s) { return s.key; }) : [k]; }
-  // the markets offered under a segment pill (All: each market once)
+  // the markets offered under a segment pill; the period family's Game
+  // reads Moneyline · Puck Line (Run Line) · Total (Chris, Nov 28)
+  var TR_GAME_ORDER = ['ml', 'ats', 'total'];
   function trMkts(k) {
     var seen = {};
-    return TR.markets.filter(function(x) { return (k === 'all' || x[0] === k) && !seen[x[1]] && (seen[x[1]] = 1); });
+    var xs = TR.markets.filter(function(x) { return (k === 'all' || x[0] === k) && !seen[x[1]] && (seen[x[1]] = 1); });
+    if (k === 'game' && periodFamily()) xs.sort(function(a, b) { return TR_GAME_ORDER.indexOf(a[1]) - TR_GAME_ORDER.indexOf(b[1]); });
+    return xs;
   }
+  // a segment and a market are always picked (no All; Chris, Nov 28): the
+  // first of each by default; Home / Away keeps its All
   function trState(sec) {
-    var st = TRF[sec] || (TRF[sec] = { seg: 'all', mkt: 'all', side: 'all', lbl: 'all' });
-    if (st.seg !== 'all' && !trSegs().some(function(s) { return s.key === st.seg; })) st.seg = 'all';
-    if (st.mkt !== 'all' && !trMkts(st.seg).some(function(x) { return x[1] === st.mkt; })) st.mkt = 'all';
+    var st = TRF[sec] || (TRF[sec] = { seg: null, mkt: null, side: 'all', lbl: 'all' });
+    var segs = trSegs();
+    if (!segs.some(function(s) { return s.key === st.seg; })) st.seg = (segs[0] || {}).key;
+    var ms = trMkts(st.seg);
+    if (!ms.some(function(x) { return x[1] === st.mkt; })) st.mkt = (ms[0] || [])[1];
     return st;
   }
   // "1st Quarter · 1st Half · Game" on every device; MLB "1st Inning · First 5"
@@ -2781,6 +2789,7 @@
   }
   // the site's market names: Spread · O/U · Moneyline; NHL Moneyline · O/U 1.5 · BTTS · 3-Way; MLB NRFI/YRFI · F5 ML · F5 Run Line · F5 Total
   function trMktLabel(x) {
+    if (x[0] === 'game' && periodFamily()) return { ml: 'Moneyline', ats: spreadWord(), total: 'Total' }[x[1]] || x[2];
     if (D.sportType === 'baseball') return { rfi: 'NRFI/YRFI', ml: 'F5 ML', ats: 'F5 Run Line', total: 'F5 Total' }[x[1]] || x[2];
     return { ats: spreadWord(), total: D.sport === 'nhl' ? 'O/U 1.5' : 'O/U', ml: 'Moneyline', btts: 'BTTS', ml3: 'Tie · 3-Way' }[x[1]] || x[2];
   }
@@ -2795,8 +2804,8 @@
       }).join('') + '</div>';
     }
     return '<div class="tr-filters">' +
-      (segs.length > 1 ? row('seg', [['all', 'All']].concat(segs.map(function(s) { return [s.key, trSegLabel(s)]; })), st.seg, 'Segment') : '') +
-      row('mkt', [['all', 'All']].concat(trMkts(st.seg).map(function(x) { return [x[1], esc(trMktLabel(x))]; })), st.mkt, 'Market') +
+      (segs.length > 1 ? row('seg', segs.map(function(s) { return [s.key, trSegLabel(s)]; }), st.seg, 'Segment') : '') +
+      row('mkt', trMkts(st.seg).map(function(x) { return [x[1], esc(trMktLabel(x))]; }), st.mkt, 'Market') +
       (noSide ? '' : row('side', [['all', 'All'], ['home', 'Home'], ['away', 'Away']], st.side, 'Side')) + '</div>';
   }
   function tcode(slug) { var t = team(slug); return t.code || String(t.short || slug).slice(0, 4).toUpperCase(); }
@@ -2958,7 +2967,7 @@
     var s = segWord(k);
     if (m === 'ml') return 'has ' + (kind === 'W' ? 'won' : 'lost') + ' the ' + s;
     if (m === 'ats') return kind === 'W' ? 'has covered the ' + s + ' spread' : 'has failed to cover the ' + s + ' spread';
-    if (m === 'total') return 'has gone ' + (kind === 'O' ? 'Over' : 'Under') + (D.sport === 'nhl' ? ' 1.5' : ' the ' + s + ' total');
+    if (m === 'total') return 'has gone ' + (kind === 'O' ? 'Over' : 'Under') + (D.sport === 'nhl' && k !== 'game' ? ' 1.5' : ' the ' + s + ' total');
     if (m === 'btts') return 'has gone BTTS ' + (kind === 'Y' ? 'Yes' : 'No');
     return 'has gone ' + (kind === 'Y' ? 'YRFI' : 'NRFI');
   }
@@ -2966,7 +2975,7 @@
     var nm = shortName(slug), sw = segWords(k), n = s.n + ' straight';
     if (m === 'ml') return nm + ' have ' + (s.kind === 'W' ? 'won' : 'lost') + ' the ' + segWord(k) + ' ' + n;
     if (m === 'ats') return nm + ' have ' + (s.kind === 'W' ? 'covered' : 'failed to cover') + ' the ' + segWord(k) + ' spread ' + n;
-    var w = m === 'total' ? (s.kind === 'O' ? 'Over' : 'Under') + (D.sport === 'nhl' ? ' 1.5' : '') : m === 'btts' ? 'BTTS ' + (s.kind === 'Y' ? 'Yes' : 'No') : (s.kind === 'Y' ? 'YRFI' : 'NRFI');
+    var w = m === 'total' ? (s.kind === 'O' ? 'Over' : 'Under') + (D.sport === 'nhl' && k !== 'game' ? ' 1.5' : '') : m === 'btts' ? 'BTTS ' + (s.kind === 'Y' ? 'Yes' : 'No') : (s.kind === 'Y' ? 'YRFI' : 'NRFI');
     return nm + ' ' + sw + ' have gone ' + w + ' ' + n;
   }
   // The markets a pill covers (ml3 reads the moneyline's results)
@@ -2980,8 +2989,8 @@
   var MT_MAX = 4;
   function mktHead(k, m) {
     var t = k === 'game' ? 'Game' : seg(k).tag;
-    if (m === 'total') return t + ' O/U' + (D.sport === 'nhl' ? ' 1.5' : '');
-    return t + ' ' + ({ ml: 'ML', ats: spreadWord(), btts: 'BTTS', rfi: 'NRFI' }[m] || m);
+    if (m === 'total') return t + (k === 'game' && periodFamily() ? ' Total' : ' O/U' + (D.sport === 'nhl' ? ' 1.5' : ''));
+    return t + ' ' + ({ ml: 'ML', ml3: 'Tie · 3-Way', ats: spreadWord(), btts: 'BTTS', rfi: 'NRFI' }[m] || m);
   }
   function sideWord(m, kind, k) {
     var t = seg(k).tag;
@@ -3028,6 +3037,33 @@
     return v === kind ? 'hit' : v === 'T' || v === 'P' ? 'push' : 'miss';
   }
   var RES_WORD = { hit: 'Hit', miss: 'Miss', push: 'Push' };
+  // Stalemate (NHL Tie · 3-Way): both teams' periods ended tied in STALE_MIN+
+  // of their games (LEAN_MIN+ played); the league runs about 34% (Chris, Nov 28)
+  var STALE_MIN = 0.4;
+  function staleOf(seq) {
+    var t = 0;
+    seq.forEach(function(x) { if (x === 'T' || x === 'P') t++; });
+    return seq.length >= LEAN_MIN && t / seq.length >= STALE_MIN ? { kind: 'T', x: t, y: seq.length, rate: t / seq.length } : null;
+  }
+  function staleItem(g, k, seqs, past) {
+    var lines = [];
+    ['away', 'home'].forEach(function(side) {
+      var slug = g[side], seq = ((seqs[slug] || {}).ml) || [], ln = staleOf(seq);
+      if (!ln) return;
+      var res = null, r = segRes(g, k);
+      if (past && g.state === 'final' && r && r.sc && !r.na && r.su && r.su !== 'NA') res = r.su === 'T' || r.su === 'P' ? 'hit' : 'miss';
+      var n = 0;
+      for (var i = seq.length - 1; i >= 0 && (seq[i] === 'T' || seq[i] === 'P'); i--) n++;
+      var end = past ? (res ? '<span class="mt-res mt-r-' + res + '">' + RES_WORD[res] + '</span>' : '') : (n >= 3 ? '<span class="mt-streak ' + heatCls(n) + '">' + n + ' straight</span>' : '');
+      lines.push({ rate: ln.rate, html: '<div class="mt-line">' + teamLink(slug, badge(slug, 18) + '<b>' + esc(tcode(slug)) + '</b>') +
+        '<span class="mt-side">' + esc(seg(k).tag + ' Tie') + '</span>' +
+        '<span class="mt-pct">' + pct0(ln.rate) + ' <span class="mt-rec">(' + ln.x + '-' + (ln.y - ln.x) + ')</span></span>' +
+        '<span class="mt-st">' + end + '</span></div>' });
+    });
+    if (lines.length < 2) return null;
+    lines.sort(function(a, b) { return b.rate - a.rate; });
+    return { k: k, m: 'ml3', id: 'stalemate', lines: lines, rate: (lines[0].rate + lines[1].rate) / 2 };
+  }
   // One game's labeled markets: [{k, m, id, lines}] (both teams lean in the
   // market; the line per team: NY · 1H Under · 79% (11-3), then on past
   // dates Hit / Miss / Push, today and later its streak of 3+)
@@ -3035,6 +3071,11 @@
     var items = [];
     ks.forEach(function(k) {
       var seqs = teamSeqs(before, k);
+      if (mkt === 'ml3') {
+        var it = D.sport === 'nhl' && (TR.tips.matchup_labels || {}).stalemate ? staleItem(g, k, seqs, past) : null;
+        if (it) items.push(it);
+        return;
+      }
       teamMarkets(k, mkt).forEach(function(m) {
         var leans = {}, lines = [];
         ['away', 'home'].forEach(function(side) {
@@ -3076,16 +3117,29 @@
   // that earned the chosen label, showing only those markets; a game with
   // several labels shows under each. Games with none aren't here (the
   // Matchups page has every game). Strongest first, MT_GAMES at a time.
-  var MT_ORDER = ['fireworks', 'lockdown', 'heavyweights', 'dumpster_fire', 'mismatch', 'tug_of_war'];
+  var MT_ORDER = ['fireworks', 'lockdown', 'heavyweights', 'dumpster_fire', 'mismatch', 'tug_of_war', 'stalemate'];
   function mtSection(o) {
-    var st = trState('mt'), ks = trKeys(st.seg), lbl = st.lbl || 'all';
+    var st = trState('mt');
+    // until a pill is picked: the first segment and market with a labeled matchup
+    if (!st.picked) {
+      var first = null;
+      trSegs().some(function(sg) {
+        return trMkts(sg.key).some(function(x) {
+          var hit = o.games.some(function(g) { return lined(g, sg.key) && matchupItems(g, [sg.key], o.before, o.past, x[1]).length; });
+          if (hit) first = [sg.key, x[1]];
+          return hit;
+        });
+      });
+      if (first) { st.seg = first[0]; st.mkt = first[1]; }
+    }
+    var ks = trKeys(st.seg), lbl = st.lbl || 'all';
     var games = o.games.filter(function(g) { return ks.some(function(k) { return lined(g, k); }); });
     var per = games.map(function(g) { return { g: g, items: matchupItems(g, ks.filter(function(k) { return lined(g, k); }), o.before, o.past, st.mkt) }; });
     var counts = {};
     per.forEach(function(x) { MT_ORDER.forEach(function(id) { if (x.items.some(function(i) { return i.id === id; })) counts[id] = (counts[id] || 0) + 1; }); });
     var labels = TR.tips.matchup_labels || {};
     // the six labels only (no All): the picked one, else the first with matchups
-    var ids = MT_ORDER.filter(function(id) { return labels[id]; });
+    var ids = MT_ORDER.filter(function(id) { return labels[id] && (id !== 'stalemate' || D.sport === 'nhl'); });
     if (ids.indexOf(lbl) === -1 || !counts[lbl]) lbl = ids.filter(function(id) { return counts[id]; })[0] || ids[0];
     var chips = '<div class="seg-toggle tr-frow mt-lbls" role="group" aria-label="Matchup label">' +
       ids.map(function(id) { return [id, labels[id].label, counts[id] || 0]; }).map(function(x) {
@@ -3133,7 +3187,7 @@
     var t = k === 'game' ? 'Game' : seg(k).tag;
     if (m === 'ml' || m === 'ml3') return kind === 'W' ? 'Won ' + t : kind === 'T' ? 'Tied ' + t : 'Lost ' + t;
     if (m === 'ats') return t + ' ATS ' + (kind === 'W' ? 'W' : 'L');
-    if (m === 'total') return t + ' ' + (kind === 'O' ? 'Over' : 'Under') + (D.sport === 'nhl' ? ' 1.5' : '');
+    if (m === 'total') return t + ' ' + (kind === 'O' ? 'Over' : 'Under') + (D.sport === 'nhl' && k !== 'game' ? ' 1.5' : '');
     if (m === 'btts') return t + ' BTTS ' + (kind === 'Y' ? 'Yes' : 'No');
     return kind === 'Y' ? 'YRFI' : 'NRFI';
   }
@@ -3223,13 +3277,14 @@
     return html + '</section>';
   }
   // One slate: a date, or (football) a week; each section has its own filters
-  // One slate: "NBA Trends for Friday, Nov 27" (football: "for Week 13"),
-  // League Trends, then Matchup Trends; no date bar (Streaks has its own page)
+  // One slate: the date bar (football: the week bar), "NBA Trends for Friday,
+  // Nov 27" (football: "for Week 13"), Matchup Trends, then League Trends
+  // (Chris, Nov 28)
   function trendsSlate(o) {
     var name = { ncaab: 'College Basketball', ncaaf: 'College Football' }[D.sport] || D.label;
-    return '<h2 class="tr-head">' + esc(name + ' Trends for ' + o.title) + '</h2>' +
-      '<div id="ltBox">' + ltSection(o) + '</div>' +
-      '<div id="mtBox">' + mtSection(o) + '</div>';
+    return (o.bar || '') + '<h2 class="tr-head">' + esc(name + ' Trends for ' + o.title) + '</h2>' +
+      '<div id="mtBox">' + mtSection(o) + '</div>' +
+      '<div id="ltBox">' + ltSection(o) + '</div>';
   }
   var TR_OPEN = 6, TR_PHONE = 3, MT_GAMES = 5;
   // No card qualifies: early in the season it says when they start; last
@@ -3261,7 +3316,7 @@
     // a section's filter redraws that section only
     function filters(box, sec, redraw) {
       box.querySelectorAll('[data-trf]').forEach(function(b) {
-        b.onclick = function() { trState(sec)[b.getAttribute('data-trf')] = b.getAttribute('data-v'); redraw(); };
+        b.onclick = function() { var st = trState(sec); st[b.getAttribute('data-trf')] = b.getAttribute('data-v'); st.picked = true; redraw(); };
       });
     }
     function ltWire() {
@@ -3324,7 +3379,7 @@
   function renderTrendsByDay() {
     var dates = allDates();
     if (!dates.length) { app.innerHTML = emptyNote('No ' + esc(D.label) + ' games loaded yet - trends appear once games are played.'); return; }
-    // no date bar: today, or the next day with games
+    // today, or the next day with games
     var cur = urlDate() || dates.filter(function(d) { return d >= todayET() && (D.games[d] || []).length; })[0] || defaultDate(dates);
     function go(d) { cur = d; setUrlDate(d); draw(); }
     function draw() {
@@ -3332,8 +3387,12 @@
       var o = {
         key: cur, games: D.games[cur] || [], before: cur, today: today, past: cur < t, title: longDay(cur),
         recLabel: today ? 'Today’s' : shortDay(cur), none: today ? 'today' : 'on ' + shortDay(cur),
+        bar: dateBar(cur, dates, true)
       };
       app.innerHTML = trendsSlate(o);
+      wireDateBar(dates, cur, go);
+      var cal = document.getElementById('dateCal');
+      if (cal) cal.onclick = function() { openCalendar({ days: dayCounts(), cur: cur, onPick: go }); };
       wireSlate(draw, o);
     }
     draw();
@@ -3356,9 +3415,16 @@
       var i = keys.indexOf(cur), w = weeks[i], now = cur === thisWeek;
       var o = {
         key: cur, games: weekGames(cur), before: w.start, today: now, past: i < keys.indexOf(thisWeek), title: w.label,
-        recLabel: now ? 'This Week’s' : w.label, none: now ? 'this week' : 'in ' + w.label
+        recLabel: now ? 'This Week’s' : w.label, none: now ? 'this week' : 'in ' + w.label,
+        bar: weekBar(weeks, cur, thisWeek)
       };
       app.innerHTML = trendsSlate(o);
+      var p = document.getElementById('weekPrev'), n = document.getElementById('weekNext'), nb = document.getElementById('weekNowBtn');
+      if (p) p.onclick = function() { if (i > 0) go(keys[i - 1]); };
+      if (n) n.onclick = function() { if (i < keys.length - 1) go(keys[i + 1]); };
+      if (nb) nb.onclick = function() { go(thisWeek); };
+      var cal = document.getElementById('dateCal');
+      if (cal) cal.onclick = function() { openCalendar({ days: dayCounts(), cur: cur, weeks: weeks, onPick: go }); };
       wireSlate(draw, o);
     }
     draw();

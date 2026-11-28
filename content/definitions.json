@@ -431,6 +431,17 @@
    "status": "live",
    "edited": "2026-11-26"
   },
+  "label:stalemate": {
+   "name": "🤝 Stalemate",
+   "category": "labels",
+   "sports": [
+    "nhl"
+   ],
+   "short": "Both teams’ {segment}s have ended tied in 40%+ of their games (5+ played).",
+   "long": "",
+   "status": "live",
+   "edited": "2026-11-28"
+  },
   "split:adog": {
    "name": "Away underdog",
    "category": "splits",
