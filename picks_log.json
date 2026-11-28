@@ -17784,6 +17784,52 @@
     "streakTeamName": "Eastern Kentucky"
    },
    {
+    "id": "ncaaf|401858541|1h|ml|away",
+    "game": "ncaaf|401858541",
+    "date": "2026-11-28",
+    "sport": "ncaaf",
+    "label": "NCAAF",
+    "slug": "college-football",
+    "start": "2026-11-29T00:30Z",
+    "seg": "1h",
+    "segTag": "1H",
+    "matchup": "Washington @ Oregon",
+    "href": "college-football/matchups/",
+    "market": "ml",
+    "side": "away",
+    "line": null,
+    "price": 295,
+    "title": "Washington 1H ML",
+    "est": 0.3117,
+    "edge": 0.0585,
+    "agree": 3,
+    "sample": 9,
+    "tier": "C",
+    "tags": [
+     "Dog Hunter"
+    ],
+    "streak": 0,
+    "streakTeam": "washington-huskies",
+    "angles": [
+     [
+      "Oregon\u2019s opponents 1H ML, Oregon at home",
+      "4-2"
+     ],
+     [
+      "Washington 1H ML on the road",
+      "2-1-1"
+     ],
+     [
+      "Washington 1H ML, season",
+      "5-4-2"
+     ]
+    ],
+    "info": null,
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "Washington"
+   },
+   {
     "id": "ncaaf|401871063|1h|ml|home",
     "game": "ncaaf|401871063",
     "date": "2026-11-28",
@@ -17824,52 +17870,6 @@
     "status": "pending",
     "units": null,
     "streakTeamName": "Missouri State"
-   },
-   {
-    "id": "ncaaf|401858541|1h|ml|away",
-    "game": "ncaaf|401858541",
-    "date": "2026-11-28",
-    "sport": "ncaaf",
-    "label": "NCAAF",
-    "slug": "college-football",
-    "start": "2026-11-29T00:30Z",
-    "seg": "1h",
-    "segTag": "1H",
-    "matchup": "Washington @ Oregon",
-    "href": "college-football/matchups/",
-    "market": "ml",
-    "side": "away",
-    "line": null,
-    "price": 290,
-    "title": "Washington 1H ML",
-    "est": 0.3142,
-    "edge": 0.0577,
-    "agree": 3,
-    "sample": 9,
-    "tier": "C",
-    "tags": [
-     "Dog Hunter"
-    ],
-    "streak": 0,
-    "streakTeam": "washington-huskies",
-    "angles": [
-     [
-      "Oregon\u2019s opponents 1H ML, Oregon at home",
-      "4-2"
-     ],
-     [
-      "Washington 1H ML on the road",
-      "2-1-1"
-     ],
-     [
-      "Washington 1H ML, season",
-      "5-4-2"
-     ]
-    ],
-    "info": null,
-    "status": "pending",
-    "units": null,
-    "streakTeamName": "Washington"
    },
    {
     "id": "ncaaf|401858314|1q|ats|home",
@@ -17957,8 +17957,8 @@
      ]
     ],
     "info": null,
-    "status": "pending",
-    "units": null,
+    "status": "W",
+    "units": 3.6,
     "streakTeamName": "North Florida"
    },
    {
