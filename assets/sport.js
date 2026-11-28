@@ -4699,6 +4699,53 @@
     var pills = seasons.length > 1 ? dfBar('Season', 'data-sk-rs', seasons.map(function(x, i) { return { k: String(i), label: x.label }; }), String(SKF.rs)) : '';
     return stSection('skRecords', 'Records', pills, cards.length ? '<div class="sk-rgrid">' + cards.join('') + '</div>' : emptyNote('No streaks for these picks.'));
   }
+  // the date bar (football: the week bar), as on Matchups: today (this week)
+  // is the live page, an earlier day its snapshot (?date=); never past today
+  function skBarHtml() {
+    var t = todayET();
+    if (D.schedule === 'week') {
+      var weeks = (D.weeks || []).filter(function(w) { return w.start <= t; });
+      if (!weeks.length) return null;
+      var now = weekFor(weeks, t) || weeks[weeks.length - 1], cur = SK_DATE ? weekFor(weeks, SK_DATE) || now : now;
+      return { html: weekBar(weeks, cur.key, now.key), weeks: weeks, cur: cur.key, now: now.key };
+    }
+    var dates = allDates().filter(function(d) { return d < t && D.games[d].length; }).concat([t]);
+    var cur = SK_DATE && dates.indexOf(SK_DATE) !== -1 ? SK_DATE : SK_DATE ? step(dates, SK_DATE, 1) : t;
+    return { html: dateBar(cur, dates, true), dates: dates, cur: cur };
+  }
+  function skGo(d) {
+    var t = todayET();
+    SK_DATE = d && d < t ? d : null;
+    var u = new URL(location.href);
+    if (SK_DATE) u.searchParams.set('date', SK_DATE); else u.searchParams.delete('date');
+    history.replaceState(null, '', u);
+    SKF.more = false; SKF.watchMore = false;
+    renderStreaks();
+  }
+  function wireSkBar(bar) {
+    if (!bar) return;
+    if (bar.weeks) {
+      var keys = bar.weeks.map(function(w) { return w.key; }), i = keys.indexOf(bar.cur);
+      var start = function(k) { return bar.weeks[keys.indexOf(k)].start; };
+      var p = document.getElementById('weekPrev'), n = document.getElementById('weekNext'), now = document.getElementById('weekNowBtn');
+      if (p) p.onclick = function() { if (i > 0) skGo(start(keys[i - 1])); };
+      if (n) n.onclick = function() { if (i < keys.length - 1) skGo(keys[i + 1] === bar.now ? null : start(keys[i + 1])); };
+      if (now) now.onclick = function() { skGo(null); };
+    } else {
+      wireDateBar(bar.dates, bar.cur, skGo);
+      var tb = document.getElementById('dateTodayBtn');
+      if (tb) tb.onclick = function() { skGo(null); };
+    }
+    var cal = document.getElementById('dateCal');
+    if (cal) cal.onclick = function() {
+      var days = {}, t = todayET();
+      Object.keys(dayCounts()).forEach(function(d) { if (d <= t && D.games[d].length) days[d] = D.games[d].length; });
+      openCalendar({ days: days, cur: bar.cur, weeks: bar.weeks || null, onPick: function(x) {
+        if (bar.weeks) { var w = bar.weeks.filter(function(y) { return y.key === x; })[0]; skGo(!w || w.key === bar.now ? null : w.start); }
+        else skGo(x);
+      } });
+    };
+  }
   function drawStreaks() {
     skPicks();
     // the Trends pills, one always picked (no All) but Home / Away's
@@ -4715,10 +4762,12 @@
     var name = { ncaab: 'College Basketball', ncaaf: 'College Football' }[D.sport] || D.label;
     var t = SK.tonight, head = t && !SK_MULTI ? '<h2 class="tr-head">' + esc(name + ' Streaks for ' + (SK.weekly ? t.label : longDay(t.day))) + '</h2>' : '';
     var top = SK_MULTI ? '' : skTop();
-    app.innerHTML = SK.cur ? head + (top ? skHead('Top Streak of the ' + (SK.weekly ? 'Week' : 'Day')) + top : '') + (SK_MULTI ? '' : skHead('Streaks to Watch')) + ctrl +
+    var bar = SK.cur && !SK_MULTI ? skBarHtml() : null;
+    app.innerHTML = SK.cur ? (bar ? bar.html : '') + head + (top ? skHead('Top Streak of the ' + (SK.weekly ? 'Week' : 'Day')) + top : '') + (SK_MULTI ? '' : skHead('Streaks to Watch')) + ctrl +
       skTonight() + skRunning() + skRecords()
       : ctrl + skRecords();
     wireConf(app, function() { SKF.more = false; SKF.watchMore = false; drawStreaks(); });
+    wireSkBar(bar);
   }
   // the day's odds file (the Top Streak's price), once
   var SK_SRC = null;
