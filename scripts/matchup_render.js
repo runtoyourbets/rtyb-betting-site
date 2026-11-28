@@ -1067,7 +1067,7 @@
     w = String(w || '');
     var first = w.split(/[\s-]/)[0];
     if (/^[A-Z]{2,5}$/.test(first)) return /^[AEFHILMNORSX]/.test(first) ? 'an' : 'a';
-    if (/^\d/.test(first)) return /^(8|11|18|80)/.test(first) ? 'an' : 'a';
+    if (/^\d/.test(first)) { var n = parseInt(first, 10); return /^8/.test(first) || n === 11 || n === 18 ? 'an' : 'a'; }
     return /^[aeiou]/i.test(w) && !/^(one|uni|eu)/i.test(w) ? 'an' : 'a';
   }
   function proName(ctx, slug) { return (PRO[ctx.sport] ? 'the ' : '') + shortName(ctx, slug); }
