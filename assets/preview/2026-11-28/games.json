@@ -323,7 +323,7 @@
    },
    {
     "label": "NCAAB · Hampton at Radford · 1:00 PM ET",
-    "trends": 6,
+    "trends": 8,
     "value": "ncaab:401921414"
    },
    {
@@ -373,12 +373,12 @@
    },
    {
     "label": "NCAAB · Ball State at Southern Indiana · 2:00 PM ET",
-    "trends": 4,
+    "trends": 2,
     "value": "ncaab:401911031"
    },
    {
     "label": "NCAAB · Central Connecticut at Navy · 2:00 PM ET",
-    "trends": 10,
+    "trends": 8,
     "value": "ncaab:401921245"
    },
    {
@@ -403,7 +403,7 @@
    },
    {
     "label": "NCAAB · Georgia Southern at UNC Asheville · 2:00 PM ET",
-    "trends": 6,
+    "trends": 7,
     "value": "ncaab:401921031"
    },
    {
@@ -413,7 +413,7 @@
    },
    {
     "label": "NCAAB · Manhattan at Morgan State · 2:00 PM ET",
-    "trends": 4,
+    "trends": 5,
     "value": "ncaab:401924779"
    },
    {
@@ -443,7 +443,7 @@
    },
    {
     "label": "NCAAB · Troy at Chattanooga · 2:00 PM ET",
-    "trends": 4,
+    "trends": 2,
     "value": "ncaab:401920977"
    },
    {
@@ -493,7 +493,7 @@
    },
    {
     "label": "NCAAB · Denver at New Mexico State · 3:00 PM ET",
-    "trends": 6,
+    "trends": 5,
     "value": "ncaab:401926229"
    },
    {
@@ -508,12 +508,12 @@
    },
    {
     "label": "NCAAB · Southeast Missouri State at Kansas City · 3:00 PM ET",
-    "trends": 4,
+    "trends": 6,
     "value": "ncaab:401921009"
    },
    {
     "label": "NCAAB · Toledo at Valparaiso · 3:00 PM ET",
-    "trends": 6,
+    "trends": 5,
     "value": "ncaab:401928848"
    },
    {
@@ -543,7 +543,7 @@
    },
    {
     "label": "NCAAB · Buffalo at Towson · 3:30 PM ET",
-    "trends": 7,
+    "trends": 5,
     "value": "ncaab:401911032"
    },
    {
@@ -643,7 +643,7 @@
    },
    {
     "label": "NCAAB · Tennessee Tech at Eastern Kentucky · 4:00 PM ET",
-    "trends": 6,
+    "trends": 5,
     "value": "ncaab:401926218"
    },
    {
@@ -738,7 +738,7 @@
    },
    {
     "label": "NHL · Calgary Flames at New York Rangers · 7:00 PM ET",
-    "trends": 6,
+    "trends": 5,
     "value": "nhl:2026020419"
    },
    {
@@ -763,7 +763,7 @@
    },
    {
     "label": "NHL · Washington Capitals at St. Louis Blues · 7:00 PM ET",
-    "trends": 6,
+    "trends": 8,
     "value": "nhl:2026020422"
    },
    {
@@ -788,7 +788,7 @@
    },
    {
     "label": "NCAAB · Saint Joseph's at Monmouth · 7:00 PM ET",
-    "trends": 4,
+    "trends": 2,
     "value": "ncaab:401920197"
    },
    {
@@ -858,7 +858,7 @@
    },
    {
     "label": "NBA · Philadelphia 76ers at Houston Rockets · 8:30 PM ET",
-    "trends": 17,
+    "trends": 18,
     "value": "nba:401910050"
    },
    {
@@ -893,7 +893,7 @@
    },
    {
     "label": "NHL · Edmonton Oilers at Seattle Kraken · 10:00 PM ET",
-    "trends": 9,
+    "trends": 8,
     "value": "nhl:2026020427"
    },
    {
@@ -956,7 +956,7 @@
    },
    {
     "label": "Philadelphia 76ers at Houston Rockets · 8:30 PM ET",
-    "trends": 17,
+    "trends": 18,
     "value": "nba:401910050"
    }
   ],
@@ -1115,7 +1115,7 @@
    },
    {
     "label": "Hampton at Radford · 1:00 PM ET",
-    "trends": 6,
+    "trends": 8,
     "value": "ncaab:401921414"
    },
    {
@@ -1145,12 +1145,12 @@
    },
    {
     "label": "Ball State at Southern Indiana · 2:00 PM ET",
-    "trends": 4,
+    "trends": 2,
     "value": "ncaab:401911031"
    },
    {
     "label": "Central Connecticut at Navy · 2:00 PM ET",
-    "trends": 10,
+    "trends": 8,
     "value": "ncaab:401921245"
    },
    {
@@ -1175,7 +1175,7 @@
    },
    {
     "label": "Georgia Southern at UNC Asheville · 2:00 PM ET",
-    "trends": 6,
+    "trends": 7,
     "value": "ncaab:401921031"
    },
    {
@@ -1185,7 +1185,7 @@
    },
    {
     "label": "Manhattan at Morgan State · 2:00 PM ET",
-    "trends": 4,
+    "trends": 5,
     "value": "ncaab:401924779"
    },
    {
@@ -1215,7 +1215,7 @@
    },
    {
     "label": "Troy at Chattanooga · 2:00 PM ET",
-    "trends": 4,
+    "trends": 2,
     "value": "ncaab:401920977"
    },
    {
@@ -1225,7 +1225,7 @@
    },
    {
     "label": "Denver at New Mexico State · 3:00 PM ET",
-    "trends": 6,
+    "trends": 5,
     "value": "ncaab:401926229"
    },
    {
@@ -1240,12 +1240,12 @@
    },
    {
     "label": "Southeast Missouri State at Kansas City · 3:00 PM ET",
-    "trends": 4,
+    "trends": 6,
     "value": "ncaab:401921009"
    },
    {
     "label": "Toledo at Valparaiso · 3:00 PM ET",
-    "trends": 6,
+    "trends": 5,
     "value": "ncaab:401928848"
    },
    {
@@ -1260,7 +1260,7 @@
    },
    {
     "label": "Buffalo at Towson · 3:30 PM ET",
-    "trends": 7,
+    "trends": 5,
     "value": "ncaab:401911032"
    },
    {
@@ -1305,7 +1305,7 @@
    },
    {
     "label": "Tennessee Tech at Eastern Kentucky · 4:00 PM ET",
-    "trends": 6,
+    "trends": 5,
     "value": "ncaab:401926218"
    },
    {
@@ -1375,7 +1375,7 @@
    },
    {
     "label": "Saint Joseph's at Monmouth · 7:00 PM ET",
-    "trends": 4,
+    "trends": 2,
     "value": "ncaab:401920197"
    },
    {
@@ -1920,7 +1920,7 @@
    },
    {
     "label": "Calgary Flames at New York Rangers · 7:00 PM ET",
-    "trends": 6,
+    "trends": 5,
     "value": "nhl:2026020419"
    },
    {
@@ -1945,7 +1945,7 @@
    },
    {
     "label": "Washington Capitals at St. Louis Blues · 7:00 PM ET",
-    "trends": 6,
+    "trends": 8,
     "value": "nhl:2026020422"
    },
    {
@@ -1970,7 +1970,7 @@
    },
    {
     "label": "Edmonton Oilers at Seattle Kraken · 10:00 PM ET",
-    "trends": 9,
+    "trends": 8,
     "value": "nhl:2026020427"
    }
   ],
