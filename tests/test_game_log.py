@@ -76,13 +76,14 @@ class GameLog(unittest.TestCase):
         self.assertNotIn('tp-rc-', got)
         self.assertNotIn('WAKE', got)
 
-    def test_three_way_is_the_page_teams_side(self):
+    def test_tie_three_way_is_the_tie_bet(self):
+        # Tie · 3-Way (Chris, Nov 28): the log shows the Tie price, won when the period tied
         g = {'away': 'lou', 'home': 'wake', 'res': {'1q': {'sc': [1, 1], 'su': 'T'}},
              'odds': {'1q': {'ml3': {'away': 250, 'draw': 190, 'home': 120}}}}
         got = run([g], 'ml3', nhl=True)[0]
-        self.assertIn('>WAKE<', got['log'])
-        self.assertIn('+120', got['log'])
-        self.assertIn('tp-rc-n', got['log'])        # a tied period loses the team's 3-way bet
+        self.assertIn('>Tie<', got['log'])
+        self.assertIn('+190', got['log'])
+        self.assertIn('tp-rc-w', got['log'])
         self.assertEqual(got['last'], 'Tie')
 
     def test_totals_still_show_what_happened(self):

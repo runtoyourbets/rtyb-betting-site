@@ -63,7 +63,7 @@ def segments(sp):
     if key == 'nhl':
         # no 2nd / 3rd Period, Scored or Over 0.5 (Chris, Nov 27: results-only
         # periods, nothing to bet before the game)
-        return [('1p', '1st Period', '1P', '1P', False, ['su', 'tot', 'btts', 'ml3']),
+        return [('1p', '1st Period', '1P', '1P', False, ['su', 'tot', 'btts', 'tie']),
                 ('game', 'Full Game', 'Game', 'Game', True, ['su', 'ats', 'tot'])]
     if key == 'mlb':
         return [('1i', '1st Inning', '1st Inn', '', False, ['rfi']),
@@ -83,7 +83,7 @@ def market_names(sp):
     spread = {'nhl': 'Puck Line', 'mlb': 'Run Line'}.get(sp['key'], 'Spread')
     names = {'rfi': ('NRFI / YRFI', 'NRFI'), 'su': ('ML' if ml else 'Moneyline', 'ML'),
              'ats': (spread, {'nhl': 'PL', 'mlb': 'RL'}.get(sp['key'], 'Spread')), 'tot': ('O/U', 'O/U'),
-             'btts': ('BTTS', 'BTTS'), 'ml3': ('3-way', '3-way'), 'scored': ('Scored', 'Scored'), 'o05': ('O/U 0.5', 'O/U 0.5')}
+             'btts': ('BTTS', 'BTTS'), 'ml3': ('3-way', '3-way'), 'tie': ('Tie · 3-Way', 'Tie'), 'scored': ('Scored', 'Scored'), 'o05': ('O/U 0.5', 'O/U 0.5')}
     order = []
     for *_, ms in segments(sp):
         order += [m for m in ms if m not in order]
@@ -101,6 +101,9 @@ def outcome(m, k, x, side):
     (ends a streak), or None (not graded in this market)."""
     home = side == 'home'
     sc = x.get('sc') or [0, 0]
+    if m == 'tie':   # Tie · 3-Way: Y = the period ended tied (the 3-way's Tie bet)
+        v = x.get('su')
+        return None if not v or v == 'NA' else ('Y' if v in ('T', 'P') else 'N')
     if m in ('su', 'ml3'):
         v = x.get('su')
         if not v or v == 'NA':
@@ -403,7 +406,7 @@ def what(sp, k, m, kd):
     w = {'ats': {'W': 'ATS W', 'L': 'ATS L'},
          'tot': {'O': 'Over 1.5' if nhl15 else 'Over', 'U': 'Under 1.5' if nhl15 else 'Under'},
          'o05': {'O': 'Over 0.5', 'U': 'Under 0.5'}, 'btts': {'Y': 'BTTS Yes', 'N': 'BTTS No'},
-         'scored': {'Y': 'scored', 'N': 'scoreless'}, 'rfi': {'Y': 'YRFI', 'N': 'NRFI'}}[m][kd]
+         'scored': {'Y': 'scored', 'N': 'scoreless'}, 'rfi': {'Y': 'YRFI', 'N': 'NRFI'}, 'tie': {'Y': 'Tie Yes', 'N': 'Tie No'}}[m][kd]
     return f'{tag} {w}'.strip()
 
 

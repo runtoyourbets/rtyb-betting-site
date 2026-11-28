@@ -180,7 +180,7 @@ def bets_for(sp, k):
         if m in ('ml', 'ats'):
             out.append((m, 'side', None))
         elif m == 'ml3' and period:
-            out += [('ml3', 'side', None), ('ml3', 'game', 'tie')]
+            out += [('ml3', 'game', 'tie')]   # Tie · 3-Way: the Tie bet only (the side 3-way mirrors the ML)
         elif m == 'total':
             out += [('total', 'game', 'over'), ('total', 'game', 'under')]
         elif m == 'btts':

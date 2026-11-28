@@ -175,7 +175,7 @@ class TeamsIndexTest(unittest.TestCase):
     def test_ties_note_per_market(self):
         js = self.body()
         self.assertIn('win % leaves ties out', js)
-        self.assertIn('3-Way: win % counts ties', js)
+        self.assertIn('Tie · 3-Way: how often the period ended tied', js)
         self.assertIn('cover % leaves pushes out', js)
 
     def test_gold_streak_chip_in_light_mode(self):
