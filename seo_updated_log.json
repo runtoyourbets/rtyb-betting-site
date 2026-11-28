@@ -8,12 +8,12 @@
   "updated": "2026-11-28T04:06:30Z"
  },
  "ncaab": {
-  "hash": "3d2ee2407f060c01460ebee3f12bf7b5149c17ba",
-  "updated": "2026-11-28T19:15:41Z"
+  "hash": "20caada1dce41dd2d35908f7f7865ca2ab9140f1",
+  "updated": "2026-11-28T19:37:44Z"
  },
  "ncaaf": {
-  "hash": "c91a2bae0b07a47c8c3d5e8ea6b2334c3366a9d7",
-  "updated": "2026-11-28T19:15:41Z"
+  "hash": "621274879c3fba3b86a1d38dcc90e859fcef4745",
+  "updated": "2026-11-28T19:37:44Z"
  },
  "nfl": {
   "hash": "9290cce15900f114a351b029a37916a201f83631",
@@ -25,16 +25,16 @@
  },
  "pages": {
   "/": {
-   "hash": "1febaf2fe98ba538fd4eb360fb2778bc0fdb5b4c",
-   "updated": "2026-11-28T19:15:41Z"
+   "hash": "69fe769073bac03faf62c789d862f8ec0f04594d",
+   "updated": "2026-11-28T19:37:44Z"
   },
   "college-basketball/": {
-   "hash": "619a0a2b0e3b68f6d6830bcf61e75b6333dbbb33",
-   "updated": "2026-11-28T19:15:41Z"
+   "hash": "41cc1b495f32620a37700872247b8b9cde6c53fa",
+   "updated": "2026-11-28T19:37:44Z"
   },
   "college-football/": {
-   "hash": "a48a9a86135f96097e84972beaea6566e79c1b4d",
-   "updated": "2026-11-28T19:15:41Z"
+   "hash": "e3566b267a50f83752e9a1f1ee3de474987b3b9c",
+   "updated": "2026-11-28T19:37:44Z"
   },
   "mlb/": {
    "hash": "6ec1883465a45868894b3da0cf9521b3e45c7ed3",

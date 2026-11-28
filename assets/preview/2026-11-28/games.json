@@ -527,11 +527,6 @@
     "value": "ncaab:401929048"
    },
    {
-    "label": "NCAAF · South Carolina at Clemson · 3:00 PM ET",
-    "trends": 9,
-    "value": "ncaaf:401856764"
-   },
-   {
     "label": "NCAAF · Virginia at Virginia Tech · 3:00 PM ET",
     "trends": 8,
     "value": "ncaaf:401858317"
@@ -540,6 +535,11 @@
     "label": "NCAAF · Troy at Arkansas State · 3:00 PM ET",
     "trends": 9,
     "value": "ncaaf:401869939"
+   },
+   {
+    "label": "NCAAF · South Carolina at Clemson · 3:10 PM ET",
+    "trends": 9,
+    "value": "ncaaf:401856764"
    },
    {
     "label": "NCAAB · Merrimack at Hofstra · 3:30 PM ET",
@@ -1638,11 +1638,6 @@
     "value": "ncaaf:401871083"
    },
    {
-    "label": "South Carolina at Clemson · 3:00 PM ET",
-    "trends": 9,
-    "value": "ncaaf:401856764"
-   },
-   {
     "label": "Virginia at Virginia Tech · 3:00 PM ET",
     "trends": 8,
     "value": "ncaaf:401858317"
@@ -1651,6 +1646,11 @@
     "label": "Troy at Arkansas State · 3:00 PM ET",
     "trends": 9,
     "value": "ncaaf:401869939"
+   },
+   {
+    "label": "South Carolina at Clemson · 3:10 PM ET",
+    "trends": 9,
+    "value": "ncaaf:401856764"
    },
    {
     "label": "Georgia Tech at Georgia · 3:30 PM ET",
