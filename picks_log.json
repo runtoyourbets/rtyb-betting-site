@@ -18195,6 +18195,106 @@
     "status": "pending",
     "units": null,
     "streakTeamName": "Auburn"
+   },
+   {
+    "id": "ncaaf|401862843|1h|total|over",
+    "game": "ncaaf|401862843",
+    "date": "2026-11-28",
+    "sport": "ncaaf",
+    "label": "NCAAF",
+    "slug": "college-football",
+    "start": "2026-11-28T21:00Z",
+    "seg": "1h",
+    "segTag": "1H",
+    "matchup": "UAB @ North Texas",
+    "href": "college-football/matchups/",
+    "market": "total",
+    "side": "over",
+    "line": 21.5,
+    "price": -102,
+    "title": "1H Over 21.5",
+    "est": 0.5521,
+    "edge": 0.0471,
+    "agree": 6,
+    "sample": 11,
+    "tier": "B",
+    "tags": [
+     "Over Lover"
+    ],
+    "streak": 2,
+    "streakTeam": "uab-blazers",
+    "angles": [
+     [
+      "UAB 1H overs on the road (21.5)",
+      "5-0"
+     ],
+     [
+      "North Texas 1H overs, season (21.5)",
+      "10-1"
+     ],
+     [
+      "North Texas 1H overs, last 8 (21.5)",
+      "7-1"
+     ],
+     [
+      "UAB 1H overs, season (21.5)",
+      "9-2"
+     ]
+    ],
+    "info": "Avg 1H total in their games: North Texas 36.1 \u00b7 UAB 24.5",
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "UAB"
+   },
+   {
+    "id": "nhl|2026020427|1p|ml|away",
+    "game": "nhl|2026020427",
+    "date": "2026-11-28",
+    "sport": "nhl",
+    "label": "NHL",
+    "slug": "nhl",
+    "start": "2026-11-29T03:00:00Z",
+    "seg": "1p",
+    "segTag": "1P",
+    "matchup": "Edmonton @ Seattle",
+    "href": "nhl/matchups/?date=2026-11-28",
+    "market": "ml",
+    "side": "away",
+    "line": null,
+    "price": -143,
+    "title": "Edmonton 1P ML",
+    "est": 0.6347,
+    "edge": 0.0462,
+    "agree": 4,
+    "sample": 19,
+    "tier": "B",
+    "tags": [
+     "Chalk Eater"
+    ],
+    "streak": -2,
+    "streakTeam": "EDM",
+    "angles": [
+     [
+      "Edmonton 1P ML on the road",
+      "10-1-3"
+     ],
+     [
+      "Edmonton 1P ML, season",
+      "14-5-9"
+     ],
+     [
+      "Edmonton 1P ML, last 8",
+      "4-2-2"
+     ],
+     [
+      "Seattle\u2019s opponents 1P ML, Seattle at home",
+      "4-3-5"
+     ]
+    ],
+    "info": null,
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "Edmonton"
    }
   ]
  }
