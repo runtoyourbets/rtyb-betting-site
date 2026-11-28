@@ -296,7 +296,7 @@ def seg_panes(sport, games, today, root, odds_page=False, on_odds=False):
             inner = (f'<div class="bn-rows">{inner}</div>'
                      f'<div class="bn-dcards">{"".join(card_html(sport, r, k, today, root, on_odds) for r in rows)}</div>')
         panes += f'<div data-pane="{k}"{"" if i == 0 else " hidden"}>{inner}</div>'
-    toggle = front.pills(f'{sport.label} segment', [(k, tag) for k, tag, _, _ in segs], segs[0][0]) if len(segs) > 1 else ''
+    toggle = front.pills(f'{sport.label} segment', [(k, front.seg_name(sport, k)) for k, _, _, _ in segs], segs[0][0]) if len(segs) > 1 else ''
     return toggle + panes, segs
 
 

@@ -54,8 +54,7 @@ class CountTest(unittest.TestCase):
         self.assertNotIn('ties', c)                                           # no Ties market (Chris, Nov 26)
 
     def test_every_segment_and_market_from_the_spec(self):
-        want = {'nhl': [('1p', 0, ['home_ml', 'fav_ml', 'ou', 'btts']), ('game', 1, ['home_ml', 'fav_ml', 'pl', 'ou', 'ot']),
-                        ('2p', 1, ['win', 'o05', 'o15']), ('3p', 1, ['win', 'o05', 'o15'])],
+        want = {'nhl': [('1p', 0, ['home_ml', 'fav_ml', 'ou', 'btts']), ('game', 1, ['home_ml', 'fav_ml', 'pl', 'ou', 'ot'])],   # no 2P / 3P (Chris, Nov 28)
                 'mlb': [('1i', 0, ['nrfi']), ('f5', 0, ['home_ml', 'fav_ml', 'rl', 'ou']), ('game', 1, ['home_ml', 'fav_ml', 'rl', 'ou'])],
                 'ncaab': [('1h', 0, ['home_ats', 'fav_ats', 'ou', 'home_ml', 'fav_ml']),
                           ('game', 1, ['home_ats', 'fav_ats', 'ou', 'home_ml', 'fav_ml', 'ot']), ('2h', 1, ['home_ats', 'fav_ats', 'ou', 'home_ml', 'fav_ml'])]}
@@ -109,8 +108,8 @@ class PageTest(unittest.TestCase):
 
     def test_short_phone_labels(self):
         got = {sp['key']: [m.out()['s'] for m in df.segments(sp)[0][3]] for sp in (sports.BY_KEY['nhl'], sports.BY_KEY['nba'])}
-        self.assertEqual(got['nhl'], ['ML H/A', 'ML F/D', 'O/U 1.5', 'BTTS'])
-        self.assertEqual(got['nba'], ['Spread H/A', 'Spread F/D', 'O/U', 'ML H/A', 'ML F/D'])
+        self.assertEqual(got['nhl'], ['ML H/A', 'ML F/D', 'Total 1.5', 'BTTS'])
+        self.assertEqual(got['nba'], ['Spread H/A', 'Spread F/D', 'Total', 'ML H/A', 'ML F/D'])
 
     def test_strip_off_renders_nothing(self):
         self.assertFalse(sports.DUE_STRIP)

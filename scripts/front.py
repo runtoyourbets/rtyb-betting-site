@@ -413,6 +413,16 @@ def seg_tag(sport, k):
     return next((s['tag'] for s in sport.segments if s['key'] == k), k.upper())
 
 
+def seg_name(sport, k):
+    """A segment pill's name, the same on every page and device (Chris,
+    Nov 28): '1st Quarter', 'Game', MLB 'First 5'."""
+    if k == 'game':
+        return 'Game'
+    if k == 'f5':
+        return 'First 5'
+    return next((s['label'] for s in sport.segments if s['key'] == k), k.upper())
+
+
 def result_segments(sport):
     """The segments a Results box is drawn for (NHL 1P, MLB NRFI · F5, the
     spread sports' first segments), then the full game."""
@@ -629,11 +639,12 @@ def spread_rows(sport, d, g, odds, root):
         if tot.get('line') is not None:
             c_tot = cell(esc(line_txt(tot['line'])), ('o' + price_txt(tot.get('over'))) if odds and tot.get('over') is not None else '',
                          book_html(sport, book_of(sport, og, k, 'total', 'over', tot.get('over'), tot['line']), root) if odds else '')
-        rows += f'<span class="sl-rh">{mk_h(s["tag"])}</span>{c_ats}{c_ml}{c_tot}'
+        rows += f'<span class="sl-rh">{mk_h(s["tag"])}</span>{c_ats}{c_tot}{c_ml}'
     if not rows:
         return ''
-    return (f'<div class="sl-mk"><span></span><span class="sl-ch">{mk_h("ATS")}</span><span class="sl-ch">{mk_h("ML")}</span>'
-            f'<span class="sl-ch">{mk_h("O/U")}</span>{rows}</div>')
+    # the site's order and short heads: SPREAD · O/U · ML (Chris, Nov 28)
+    return (f'<div class="sl-mk"><span></span><span class="sl-ch">{mk_h("Spread")}</span><span class="sl-ch">{mk_h("O/U")}</span>'
+            f'<span class="sl-ch">{mk_h("ML")}</span>{rows}</div>')
 
 
 def baseball_rows(sport, d, g, odds, root):
@@ -1629,7 +1640,7 @@ def yesterdays_results(S, yday, root='', hub=False, week=None):
         if not segs:
             continue
         sport_opts.append((sport.key, sport.label, icons.sport_icon(sport.sp)))
-        tags = [(k, 'NRFI · F5' if k == 'f5' and sport.doc.get('sportType') == 'baseball' else 'Game' if k == 'game' else seg_tag(sport, k)) for k, _ in segs]
+        tags = [(k, 'NRFI & First 5' if k == 'f5' and sport.doc.get('sportType') == 'baseball' else seg_name(sport, k)) for k, _ in segs]
         inner = pills(f'{sport.label} segment', tags, segs[0][0])
         inner += ''.join(f'<div data-pane="{k}"{"" if i == 0 else " hidden"}>{box}</div>' for i, (k, box) in enumerate(segs))
         q = f"week={week['key']}" if week else f"date={yday}"

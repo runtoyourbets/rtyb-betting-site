@@ -81,13 +81,14 @@ def market_names(sp):
     """{id: (label, phone label)} in the Market bar's order."""
     ml = sp['key'] in ('nhl', 'mlb')
     spread = {'nhl': 'Puck Line', 'mlb': 'Run Line'}.get(sp['key'], 'Spread')
-    names = {'rfi': ('NRFI / YRFI', 'NRFI'), 'su': ('ML' if ml else 'Moneyline', 'ML'),
-             'ats': (spread, {'nhl': 'PL', 'mlb': 'RL'}.get(sp['key'], 'Spread')), 'tot': ('O/U', 'O/U'),
+    # the site's pill names (Chris, Nov 28); sport.js names them per segment (NHL 1P 'Total 1.5')
+    names = {'rfi': ('NRFI / YRFI', 'NRFI / YRFI'), 'su': ('Moneyline', 'Moneyline'),
+             'ats': (spread, spread), 'tot': ('Total', 'Total'),
              'btts': ('BTTS', 'BTTS'), 'ml3': ('3-way', '3-way'), 'tie': ('Tie · 3-Way', 'Tie'), 'scored': ('Scored', 'Scored'), 'o05': ('O/U 0.5', 'O/U 0.5')}
     order = []
     for *_, ms in segments(sp):
         order += [m for m in ms if m not in order]
-    if not ml:   # the Trends order: Spread · O/U · Moneyline
+    if not ml:   # the site's order: Spread · Total · Moneyline
         order = [m for m in ('ats', 'tot', 'su') if m in order] + [m for m in order if m not in ('ats', 'tot', 'su')]
     return {m: names[m] for m in order}
 

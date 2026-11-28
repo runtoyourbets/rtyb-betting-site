@@ -118,8 +118,9 @@ LINES = {
 
 
 # phones: short pill labels, so the 3-per-row market grid never wraps
-SHORT = {'ML Home / Away': 'ML H/A', 'ML Fav / Dog': 'ML F/D', 'Spread Home / Away': 'Spread H/A',
-         'Spread Fav / Dog': 'Spread F/D', 'Winner Home / Away': 'Win H/A', 'NRFI / YRFI': 'NRFI'}
+# phones: Home / Away and Fav / Dog shorten; every other name stays as on desktop (Chris, Nov 28)
+SHORT = {'Moneyline Home / Away': 'ML H/A', 'Moneyline Fav / Dog': 'ML F/D', 'Spread Home / Away': 'Spread H/A',
+         'Spread Fav / Dog': 'Spread F/D', 'Winner Home / Away': 'Win H/A'}
 
 
 class Market:
@@ -132,14 +133,14 @@ class Market:
 
 
 def M_HOME_ML():
-    return Market('home_ml', 'ML Home / Away', 'Home', 'Away', 'win', 'dim', home_ml)
+    return Market('home_ml', 'Moneyline Home / Away', 'Home', 'Away', 'win', 'dim', home_ml)
 
 
 def M_FAV_ML():
-    return Market('fav_ml', 'ML Fav / Dog', 'Fav', 'Dog', 'win', 'dim', fav_ml)
+    return Market('fav_ml', 'Moneyline Fav / Dog', 'Fav', 'Dog', 'win', 'dim', fav_ml)
 
 
-def M_OU(label='O/U'):
+def M_OU(label='Total'):
     return Market('ou', label, 'Over', 'Under', 'warm', 'cool', over)
 
 
@@ -156,16 +157,16 @@ def segments(sp):
             return [Market('win', 'Winner Home / Away', 'Home', 'Away', 'win', 'dim', home_ml),
                     Market('o05', 'Over 0.5', 'Over', 'Under', 'warm', 'cool', goals_over(0.5)),
                     Market('o15', 'Over 1.5', 'Over', 'Under', 'warm', 'cool', goals_over(1.5))]
-        return [('1p', '1st Period', False, [M_HOME_ML(), M_FAV_ML(), M_OU('O/U 1.5'),
+        return [('1p', '1st Period', False, [M_HOME_ML(), M_FAV_ML(), M_OU('Total 1.5'),
                                              Market('btts', 'BTTS', 'Yes', 'No', 'warm', 'cool', btts)]),
-                ('game', 'Full Game', True, [M_HOME_ML(), M_FAV_ML(), Market('pl', 'Puck Line', 'Fav', 'Dog', 'win', 'dim', fav_ats),
-                                             M_OU(), Market('ot', 'OT / SO', 'OT / SO', 'Regulation', 'win', 'dim', went_ot(key))]),
-                ('2p', '2nd Period', True, period('2p')), ('3p', '3rd Period', True, period('3p'))]
+                ('game', 'Game', True, [M_HOME_ML(), M_FAV_ML(), Market('pl', 'Puck Line', 'Fav', 'Dog', 'win', 'dim', fav_ats),
+                                             M_OU(), Market('ot', 'OT / SO', 'OT / SO', 'Regulation', 'win', 'dim', went_ot(key))])]
+                # no 2nd / 3rd Period (Chris, Nov 28: as on Streaks)
     if key == 'mlb':
         return [('1i', '1st Inning', False, [Market('nrfi', 'NRFI / YRFI', 'NRFI', 'YRFI', 'cool', 'warm', nrfi)]),
                 ('f5', 'First 5', False, [M_HOME_ML(), M_FAV_ML(), Market('rl', 'Run Line', 'Fav', 'Dog', 'win', 'dim', fav_ats),
                                           M_OU()]),
-                ('game', 'Full Game', True, [M_HOME_ML(), M_FAV_ML(), Market('rl', 'Run Line', 'Fav', 'Dog', 'win', 'dim', fav_ats), M_OU()])]
+                ('game', 'Game', True, [M_HOME_ML(), M_FAV_ML(), Market('rl', 'Run Line', 'Fav', 'Dog', 'win', 'dim', fav_ats), M_OU()])]
     out = []
     for seg, fr in [(s, False) for s in sp['segments']] + [(s, True) for s in sp.get('full_run') or []]:
         last = seg['key'] == 'game'
@@ -173,7 +174,7 @@ def segments(sp):
               Market('fav_ats', 'Spread Fav / Dog', 'Fav', 'Dog', 'win', 'dim', fav_ats),
               M_OU(), M_HOME_ML(), M_FAV_ML(),
               ] + ([Market('ot', 'OT', 'OT', 'Regulation', 'win', 'dim', went_ot(key))] if last else [])
-        out.append((seg['key'], seg['label'], fr, ms))
+        out.append((seg['key'], 'Game' if seg['key'] == 'game' else seg['label'], fr, ms))
     return out
 
 
