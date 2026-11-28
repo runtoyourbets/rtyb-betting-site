@@ -17644,57 +17644,6 @@
     "streakTeamName": "UCLA"
    },
    {
-    "id": "ncaab|401926218|1h|ml|home",
-    "game": "ncaab|401926218",
-    "date": "2026-11-28",
-    "sport": "ncaab",
-    "label": "NCAAB",
-    "slug": "college-basketball",
-    "start": "2026-11-28T21:00Z",
-    "seg": "1h",
-    "segTag": "1H",
-    "matchup": "Tennessee Tech @ Eastern Kentucky",
-    "href": "college-basketball/matchups/",
-    "market": "ml",
-    "side": "home",
-    "line": null,
-    "price": 170,
-    "title": "Eastern Kentucky 1H ML",
-    "est": 0.4335,
-    "edge": 0.0632,
-    "agree": 4,
-    "sample": 8,
-    "tier": "C",
-    "tags": [
-     "Dog Hunter",
-     "Streak Rider"
-    ],
-    "streak": 8,
-    "streakTeam": "eastern-kentucky-colonels",
-    "angles": [
-     [
-      "Eastern Kentucky 1H ML, season",
-      "8-0"
-     ],
-     [
-      "Eastern Kentucky 1H ML, last 8",
-      "8-0"
-     ],
-     [
-      "Eastern Kentucky 1H ML at home",
-      "5-0"
-     ],
-     [
-      "Tennessee Tech\u2019s opponents 1H ML, Tennessee Tech on the road",
-      "2-1"
-     ]
-    ],
-    "info": null,
-    "status": "pending",
-    "units": null,
-    "streakTeamName": "Eastern Kentucky"
-   },
-   {
     "id": "ncaab|401919851|1h|ml|away",
     "game": "ncaab|401919851",
     "date": "2026-11-28",
@@ -17830,6 +17779,57 @@
     "streakTeamName": "Washington"
    },
    {
+    "id": "ncaab|401926218|1h|ml|home",
+    "game": "ncaab|401926218",
+    "date": "2026-11-28",
+    "sport": "ncaab",
+    "label": "NCAAB",
+    "slug": "college-basketball",
+    "start": "2026-11-28T21:00Z",
+    "seg": "1h",
+    "segTag": "1H",
+    "matchup": "Tennessee Tech @ Eastern Kentucky",
+    "href": "college-basketball/matchups/",
+    "market": "ml",
+    "side": "home",
+    "line": null,
+    "price": 154,
+    "title": "Eastern Kentucky 1H ML",
+    "est": 0.452,
+    "edge": 0.0583,
+    "agree": 4,
+    "sample": 8,
+    "tier": "C",
+    "tags": [
+     "Dog Hunter",
+     "Streak Rider"
+    ],
+    "streak": 8,
+    "streakTeam": "eastern-kentucky-colonels",
+    "angles": [
+     [
+      "Eastern Kentucky 1H ML, season",
+      "8-0"
+     ],
+     [
+      "Eastern Kentucky 1H ML, last 8",
+      "8-0"
+     ],
+     [
+      "Eastern Kentucky 1H ML at home",
+      "5-0"
+     ],
+     [
+      "Tennessee Tech\u2019s opponents 1H ML, Tennessee Tech on the road",
+      "2-1"
+     ]
+    ],
+    "info": null,
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "Eastern Kentucky"
+   },
+   {
     "id": "ncaaf|401871063|1h|ml|home",
     "game": "ncaaf|401871063",
     "date": "2026-11-28",
@@ -17915,8 +17915,8 @@
      ]
     ],
     "info": "Syracuse avg 1Q margin at home: +1.4",
-    "status": "pending",
-    "units": null,
+    "status": "L",
+    "units": -1.0,
     "streakTeamName": "Syracuse"
    },
    {
