@@ -18585,6 +18585,52 @@
     "streakTeamName": "NY Islanders"
    },
    {
+    "id": "nba|401910048|1h|ml|home",
+    "game": "nba|401910048",
+    "date": "2026-11-28",
+    "sport": "nba",
+    "label": "NBA",
+    "slug": "nba",
+    "start": "2026-11-29T01:00Z",
+    "seg": "1h",
+    "segTag": "1H",
+    "matchup": "Pacers @ Bulls",
+    "href": "nba/matchups/",
+    "market": "ml",
+    "side": "home",
+    "line": null,
+    "price": 105,
+    "title": "Bulls 1H ML",
+    "est": 0.5281,
+    "edge": 0.0403,
+    "agree": 3,
+    "sample": 18,
+    "tier": "B",
+    "tags": [
+     "Dog Hunter"
+    ],
+    "streak": -1,
+    "streakTeam": "chi",
+    "angles": [
+     [
+      "Bulls 1H ML at home",
+      "6-2"
+     ],
+     [
+      "Bulls 1H ML, last 8",
+      "5-3"
+     ],
+     [
+      "Pacers\u2019s opponents 1H ML, Pacers on the road",
+      "5-4"
+     ]
+    ],
+    "info": null,
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "Bulls"
+   },
+   {
     "id": "ncaaf|401856874|1q|ml|home",
     "game": "ncaaf|401856874",
     "date": "2026-11-28",
@@ -18671,52 +18717,6 @@
     "status": "pending",
     "units": null,
     "streakTeamName": "Arizona State"
-   },
-   {
-    "id": "nba|401910048|1h|ml|home",
-    "game": "nba|401910048",
-    "date": "2026-11-28",
-    "sport": "nba",
-    "label": "NBA",
-    "slug": "nba",
-    "start": "2026-11-29T01:00Z",
-    "seg": "1h",
-    "segTag": "1H",
-    "matchup": "Pacers @ Bulls",
-    "href": "nba/matchups/",
-    "market": "ml",
-    "side": "home",
-    "line": null,
-    "price": 100,
-    "title": "Bulls 1H ML",
-    "est": 0.5358,
-    "edge": 0.0358,
-    "agree": 3,
-    "sample": 18,
-    "tier": "C",
-    "tags": [
-     "Dog Hunter"
-    ],
-    "streak": -1,
-    "streakTeam": "chi",
-    "angles": [
-     [
-      "Bulls 1H ML at home",
-      "6-2"
-     ],
-     [
-      "Bulls 1H ML, last 8",
-      "5-3"
-     ],
-     [
-      "Pacers\u2019s opponents 1H ML, Pacers on the road",
-      "5-4"
-     ]
-    ],
-    "info": null,
-    "status": "pending",
-    "units": null,
-    "streakTeamName": "Bulls"
    }
   ]
  }
