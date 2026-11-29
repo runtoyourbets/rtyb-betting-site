@@ -372,7 +372,13 @@ def write_odds_page(sp, slug_dir, now_utc, schedule, meta=None, extra=None, week
             if full and full['best'].get('game'):
                 game['full'] = full
             if state == 'final' and sg.get('h2'):
-                game['half'] = {'best': {'2h': sg['h2']}}   # one halftime line, no books (The Odds API's history)
+                # the 2nd Half pill: each book's halftime price (The Odds API's
+                # next-morning capture) with the best outlined, as on the other
+                # pills (Chris, Nov 29); no books saved: the graded line alone
+                hb = clean((backfill.get('|'.join(key)) or {}).get('books'), {'2h'}).get('2h') or {}
+                hb = {m: by for m, by in hb.items() if by}
+                game['half'] = {'books': {'2h': hb}, 'best': {'2h': dict(sg['h2'], **(bests({'2h': hb}).get('2h') or {}))}} if hb \
+                    else {'best': {'2h': sg['h2']}}
             if state != 'pre' and only_backfill and books:
                 game['close'] = 1   # closing lines only (The Odds API): no Open column
             if state != 'pre' and sg.get('score'):

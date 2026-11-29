@@ -3843,7 +3843,7 @@
       function markets(k) { return k === 'game' ? GAME_MKTS : k === '2h' ? H2_MKTS : (O.markets || []).filter(function(x) { return x[0] === k; }); }
       // a game's odds block for a segment: the Game pill reads the day file's `full` block, 2nd Half its `half`
       function gsrc(g, k) { return k === 'game' ? (g.full || {}) : k === '2h' ? (g.half || {}) : g; }
-      // a 2nd Half line saved for a market (one halftime line, no books)
+      // a 2nd Half line saved for a market (each book's halftime price, else the graded line)
       function h2Line(g, m) { var b = ((g.half || {}).best || {})['2h'] || {}; return !!b[m]; }
       function code(x) { return team(x).code || shortName(x); }
       // the rows for one market: [side key, label (null = the team on that row)]
@@ -3918,7 +3918,7 @@
           var mu = pair ? '<tr class="ob-mu"><th scope="row" class="ob-c-team"><a class="mu-link" href="' + pair + '">Matchup</a></th><td colspan="' + (cols.length + 1) + '"></td></tr>' : '';
           return '<tbody class="ob-game" id="og-' + esc(g.away) + '-' + esc(g.home) + '"><tr class="ob-ghead"><th scope="col" class="ob-c-team"><span class="ob-time"><span class="ob-clock">' + esc(day) + (g.start ? esc(timeET(g.start)) : 'TBD') + '</span>' + oddsStatus(g) + '</span>' +
             '</th>' +
-            '<th scope="col" class="ob-c-open">' + (half ? 'Halftime' : g.close ? 'Close' : 'Open') + '</th>' + cols.map(function(b) { return '<th scope="col" class="ob-src">' + head(b) + '</th>'; }).join('') + '</tr>' + rows + mu + '</tbody>';
+            '<th scope="col" class="ob-c-open">' + (half ? 'Best' : g.close ? 'Close' : 'Open') + '</th>' + cols.map(function(b) { return '<th scope="col" class="ob-src">' + head(b) + '</th>'; }).join('') + '</tr>' + rows + mu + '</tbody>';
         }).join('');
         return '<div class="ob-scroll" id="obBody"><table class="ob-grid" style="--n:' + cols.length + '">' + colgroup(cols) + body + '</table></div>';
       }
@@ -3946,7 +3946,7 @@
         var mk = ms.filter(function(x) { return x[1] === MKT_CUR; })[0];
         var m = mk ? mk[1] : null;
         var lined = mk && games.some(function(g) { if (k === '2h') return h2Line(g, m); var b = ((gsrc(g, k).books || {})[k] || {})[m]; return b && Object.keys(b).length; });
-        var cols = games.length && k !== '2h' ? columns(games, k, m) : [];
+        var cols = games.length ? columns(games, k, m) : [];
         var html = one ? '' : weeks ? weekBar(weeks, cur, thisWeek) : dateBar(cur, dates, true);
         html += '<div class="ob-stick" id="obStick"><div class="sport-seg-row odds-controls">' + oddsSegBar(k, h2) +
           '<div class="seg-toggle" id="oddsMkt">' + ms.map(function(x) {
