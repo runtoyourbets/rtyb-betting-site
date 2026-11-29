@@ -13,7 +13,7 @@ for every pair at once. Pairs with a game near today get every section;
 the rest the parts that rarely change. assets/matchup.js only drives the
 pills: nothing is fetched and nothing shows "Loading…". A page in the
 window is rewritten at most once an hour unless its game's state changes
-(RENDER_LOG), so the 10-minute refresh doesn't rewrite hundreds of pages
+or the renderer does (RENDER_LOG), so the 10-minute refresh doesn't rewrite hundreds of pages
 for every line move.
 
 {slug}/h2h.json, written here by build_data:
@@ -226,6 +226,16 @@ def script_version():
         return hashlib.sha1(f.read()).hexdigest()[:10]
 
 
+def renderer_version():
+    """A short hash of the renderer and the page script (in the RENDER_LOG state key)."""
+    import hashlib
+    h = hashlib.sha1()
+    for f in ('scripts/matchup_render.js', 'assets/matchup.js', 'template.html'):
+        with open(os.path.join(ROOT, f), 'rb') as fh:
+            h.update(fh.read())
+    return h.hexdigest()[:8]
+
+
 def render(sp, doc, prev_label, prev, pairs_list, root, now_utc=None):
     """{page slug: {html, state, full, game}} from scripts/render_matchups.js."""
     now_utc = now_utc or datetime.now(timezone.utc)
@@ -262,6 +272,7 @@ def write_pages(sp, shell, now_utc=None):
     log = read_json(RENDER_LOG, {}) or {}
     now = time.time()
     script = f'<script src="{root}assets/matchup.js?v={script_version()}" defer></script>'
+    ver = renderer_version()   # a change to the renderer or the page script redraws every page
     want = set()
     for a, b in plist:
         slug = pair_slug(doc, a, b)
@@ -273,7 +284,7 @@ def write_pages(sp, shell, now_utc=None):
         dest = os.path.join(base, slug, 'index.html')
         last = log.get(key)
         # a window page: redrawn at most once an hour unless its game's state changed
-        state = f"{r.get('state')}|{(r.get('game') or {}).get('state')}"
+        state = f"{ver}|{r.get('state')}|{(r.get('game') or {}).get('state')}"
         if r.get('full') and last and last[1] == state and now - last[0] < FULL_EVERY and os.path.exists(dest):
             want.update((slug, f'{team_part(doc, b)}-vs-{team_part(doc, a)}'))
             continue
