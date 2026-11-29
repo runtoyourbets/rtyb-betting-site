@@ -416,11 +416,11 @@
         var pct = a + b ? a / (a + b) : null;
         return '<td>' + heat(pct, '<b class="tp2-p">' + I.pctTxt(pct) + '</b> <span class="mx-rec nw">(' + rec + ')</span>' + (!tieCol && x.na ? '<span class="tp2-sub">' + I.unitsHtml(x.ua) + '</span>' : '')) + '</td>';
       }
-      var head = '<tr><th scope="col">Split</th><th scope="col">GP</th>' + ms.map(function(m) { return '<th scope="col">' + esc(R.mktName(ctx.sport, k, SM[m.id])) + '</th>'; }).join('') + '</tr>';
+      var head = '<tr><th scope="col">Split</th>' + ms.map(function(m) { return '<th scope="col">' + esc(R.mktName(ctx.sport, k, SM[m.id])) + '</th>'; }).join('') + '</tr>';
       var rows = order.map(function(n) {
         var some = groups[n].some(function(r) { return r.next; });
-        return '<tr class="mx-grp' + (some ? '' : ' tp2-nofit') + '"><th colspan="' + (ms.length + 2) + '">' + esc(n) + '</th></tr>' + groups[n].map(function(r) {
-          return '<tr class="' + (r.next ? 'tp2-fit' : 'tp2-nofit') + '"><td>' + esc(r.label) + (r.next ? ' <span class="tp2-next">Next</span>' : '') + '</td><td>' + r.agg.gp + '</td>' +
+        return '<tr class="mx-grp' + (some ? '' : ' tp2-nofit') + '"><th colspan="' + (ms.length + 1) + '">' + esc(n) + '</th></tr>' + groups[n].map(function(r) {
+          return '<tr class="' + (r.next ? 'tp2-fit' : 'tp2-nofit') + '"><td>' + esc(r.label) + (r.next ? ' <span class="tp2-next">Next</span>' : '') + '</td>' +
             ms.map(function(m) { return cell(m, r.agg[m.id], r.agg.gp); }).join('') + '</tr>';
         }).join('');
       }).join('');
@@ -429,7 +429,7 @@
         return pane('tssm', SM[m.id], mi === 0, order.map(function(n) {
           var some = groups[n].some(function(r) { return r.next; });
           return '<p class="mx-pgrp' + (some ? '' : ' tp2-nofit') + '">' + esc(n) + '</p>' + groups[n].map(function(r) {
-            return '<div class="mx-prow ' + (r.next ? 'tp2-fit' : 'tp2-nofit') + '"><span class="mx-pname">' + esc(r.label) + ' <span class="mx-rec">(' + r.agg.gp + ')</span>' +
+            return '<div class="mx-prow ' + (r.next ? 'tp2-fit' : 'tp2-nofit') + '"><span class="mx-pname">' + esc(r.label) +
               (r.next ? ' <span class="tp2-next">Next</span>' : '') + '</span>' + cell(m, r.agg[m.id], r.agg.gp).replace(/^<td>|<\/td>$/g, '') + '</div>';
           }).join('');
         }).join(''));

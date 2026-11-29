@@ -773,10 +773,11 @@
       h += pills('ts-pills-phone');
       if (!names.length) h += '<p class="ts-none">No splits with 5 or more games yet.</p>';
       // desktop: one wide table
-      var thead = '<tr><th class="ts-l">Split</th><th class="num">GP</th>' + cols.map(function(c) { return '<th class="num">' + esc(c.head) + '</th>'; }).join('') + '</tr>';
+      // no GP column (Chris, Nov 29)
+      var thead = '<tr><th class="ts-l">Split</th>' + cols.map(function(c) { return '<th class="num">' + esc(c.head) + '</th>'; }).join('') + '</tr>';
       var body = names.map(function(n) {
-        return '<tr class="ts-grp"><th colspan="' + (cols.length + 2) + '"><span class="ts-gl">' + esc(n) + '</span></th></tr>' + groups[n].map(function(x) {
-          return '<tr class="ts-row' + rowCls(x.row) + '"><td class="ts-l">' + nameHtml(x.row, x.a) + '</td><td class="num">' + x.a.gp + '</td>' +
+        return '<tr class="ts-grp"><th colspan="' + (cols.length + 1) + '"><span class="ts-gl">' + esc(n) + '</span></th></tr>' + groups[n].map(function(x) {
+          return '<tr class="ts-row' + rowCls(x.row) + '"><td class="ts-l">' + nameHtml(x.row, x.a) + '</td>' +
             cols.map(function(c, i) { return '<td class="num">' + cellHtml(c, x.a.x[i]) + '</td>'; }).join('') + '</tr>';
         }).join('');
       }).join('');
@@ -784,7 +785,7 @@
       // phones: the selected market only
       if (names.length) h += '<div class="ts-mob">' + names.map(function(n) {
         return '<p class="ts-gl">' + esc(n) + '</p><ul class="ts-list">' + groups[n].map(function(x) {
-          return '<li class="ts-row' + rowCls(x.row) + '"><span class="ts-lcell">' + nameHtml(x.row, x.a) + '</span><span class="ts-gp">' + x.a.gp + ' GP</span>' +
+          return '<li class="ts-row' + rowCls(x.row) + '"><span class="ts-lcell">' + nameHtml(x.row, x.a) + '</span>' +
             '<span class="ts-val">' + cellHtml(sel, x.a.x[ts.col]) + '</span></li>';
         }).join('') + '</ul>';
       }).join('') + '</div>';
@@ -884,17 +885,18 @@
         '<div class="ob-stick sit-stick"><div class="sit-bar"><div class="sit-row1">' + ctl + '</div><div class="sit-full">' + (view.controls || '') + '</div></div></div>' + (view.line || '');
       h += '<div class="lg-body">' + pills('ts-pills-phone');
       if (!names.length) h += '<p class="ts-none">No splits with 5 or more games yet.</p>';
-      var thead = '<tr><th class="ts-l">Split</th><th class="num">GP</th>' + ms.map(function(m) { return '<th class="num">' + esc(m.label) + '</th>'; }).join('') + '</tr>';
+      // no GP column (Chris, Nov 29)
+      var thead = '<tr><th class="ts-l">Split</th>' + ms.map(function(m) { return '<th class="num">' + esc(m.label) + '</th>'; }).join('') + '</tr>';
       if (names.length) h += '<div class="ts-desk"><table class="ts-table"><thead>' + thead + '</thead><tbody>' + names.map(function(n) {
-        return '<tr class="ts-grp"><th colspan="' + (ms.length + 2) + '"><span class="ts-gl">' + esc(n) + '</span></th></tr>' + groups[n].map(function(x) {
-          return '<tr class="ts-row"><td class="ts-l">' + nameHtml(x.row, x.a) + '</td><td class="num">' + x.a.gp + '</td>' +
+        return '<tr class="ts-grp"><th colspan="' + (ms.length + 1) + '"><span class="ts-gl">' + esc(n) + '</span></th></tr>' + groups[n].map(function(x) {
+          return '<tr class="ts-row"><td class="ts-l">' + nameHtml(x.row, x.a) + '</td>' +
             ms.map(function(m, i) { return '<td class="num">' + cellHtml(i, x.a[m.id]) + '</td>'; }).join('') + '</tr>';
         }).join('');
       }).join('') + '</tbody></table></div>';
       var sel = ms[lg.col];
       if (names.length) h += '<div class="ts-mob">' + names.map(function(n) {
         return '<p class="ts-gl">' + esc(n) + '</p><ul class="ts-list">' + groups[n].map(function(x) {
-          return '<li class="ts-row"><span class="ts-lcell">' + nameHtml(x.row, x.a) + '</span><span class="ts-gp">' + x.a.gp + ' GP</span>' +
+          return '<li class="ts-row"><span class="ts-lcell">' + nameHtml(x.row, x.a) + '</span>' +
             '<span class="ts-val">' + cellHtml(lg.col, x.a[sel.id]) + '</span></li>';
         }).join('') + '</ul>';
       }).join('') + '</div>';
