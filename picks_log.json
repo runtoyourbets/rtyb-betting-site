@@ -18723,52 +18723,6 @@
  "2026-11-29": {
   "plays": [
    {
-    "id": "nba|401910055|1q|ml|away",
-    "game": "nba|401910055",
-    "date": "2026-11-29",
-    "sport": "nba",
-    "label": "NBA",
-    "slug": "nba",
-    "start": "2026-11-29T23:00Z",
-    "seg": "1q",
-    "segTag": "1Q",
-    "matchup": "Magic @ Pistons",
-    "href": "nba/matchups/",
-    "market": "ml",
-    "side": "away",
-    "line": null,
-    "price": 118,
-    "title": "Magic 1Q ML",
-    "est": 0.5391,
-    "edge": 0.0804,
-    "agree": 3,
-    "sample": 18,
-    "tier": "A",
-    "tags": [
-     "Dog Hunter"
-    ],
-    "streak": 2,
-    "streakTeam": "orl",
-    "angles": [
-     [
-      "Pistons\u2019s opponents 1Q ML, Pistons at home",
-      "7-0"
-     ],
-     [
-      "Magic 1Q ML, last 8",
-      "6-2"
-     ],
-     [
-      "Magic 1Q ML, season",
-      "10-8"
-     ]
-    ],
-    "info": null,
-    "status": "pending",
-    "units": null,
-    "streakTeamName": "Magic"
-   },
-   {
     "id": "ncaab|401917552|1h|ml|away",
     "game": "ncaab|401917552",
     "date": "2026-11-29",
@@ -18813,6 +18767,52 @@
     "status": "pending",
     "units": null,
     "streakTeamName": "Portland"
+   },
+   {
+    "id": "nba|401910055|1q|ml|away",
+    "game": "nba|401910055",
+    "date": "2026-11-29",
+    "sport": "nba",
+    "label": "NBA",
+    "slug": "nba",
+    "start": "2026-11-29T23:00Z",
+    "seg": "1q",
+    "segTag": "1Q",
+    "matchup": "Magic @ Pistons",
+    "href": "nba/matchups/",
+    "market": "ml",
+    "side": "away",
+    "line": null,
+    "price": 114,
+    "title": "Magic 1Q ML",
+    "est": 0.5445,
+    "edge": 0.0772,
+    "agree": 3,
+    "sample": 18,
+    "tier": "A",
+    "tags": [
+     "Dog Hunter"
+    ],
+    "streak": 2,
+    "streakTeam": "orl",
+    "angles": [
+     [
+      "Pistons\u2019s opponents 1Q ML, Pistons at home",
+      "7-0"
+     ],
+     [
+      "Magic 1Q ML, last 8",
+      "6-2"
+     ],
+     [
+      "Magic 1Q ML, season",
+      "10-8"
+     ]
+    ],
+    "info": null,
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "Magic"
    },
    {
     "id": "ncaab|401925866|1h|ml|away",
@@ -18958,52 +18958,6 @@
     "streakTeamName": "49ers"
    },
    {
-    "id": "nba|401910052|1h|ml|away",
-    "game": "nba|401910052",
-    "date": "2026-11-29",
-    "sport": "nba",
-    "label": "NBA",
-    "slug": "nba",
-    "start": "2026-11-29T21:00Z",
-    "seg": "1h",
-    "segTag": "1H",
-    "matchup": "Celtics @ Spurs",
-    "href": "nba/matchups/",
-    "market": "ml",
-    "side": "away",
-    "line": null,
-    "price": 136,
-    "title": "Celtics 1H ML",
-    "est": 0.4849,
-    "edge": 0.0612,
-    "agree": 3,
-    "sample": 19,
-    "tier": "A",
-    "tags": [
-     "Dog Hunter"
-    ],
-    "streak": 2,
-    "streakTeam": "bos",
-    "angles": [
-     [
-      "Celtics 1H ML, season",
-      "14-5"
-     ],
-     [
-      "Celtics 1H ML on the road",
-      "8-3"
-     ],
-     [
-      "Celtics 1H ML, last 8",
-      "5-3"
-     ]
-    ],
-    "info": null,
-    "status": "pending",
-    "units": null,
-    "streakTeamName": "Celtics"
-   },
-   {
     "id": "nba|401910060|1h|total|over",
     "game": "nba|401910060",
     "date": "2026-11-29",
@@ -19094,6 +19048,52 @@
     "status": "pending",
     "units": null,
     "streakTeamName": "North Dakota"
+   },
+   {
+    "id": "nba|401910052|1h|ml|away",
+    "game": "nba|401910052",
+    "date": "2026-11-29",
+    "sport": "nba",
+    "label": "NBA",
+    "slug": "nba",
+    "start": "2026-11-29T21:00Z",
+    "seg": "1h",
+    "segTag": "1H",
+    "matchup": "Celtics @ Spurs",
+    "href": "nba/matchups/",
+    "market": "ml",
+    "side": "away",
+    "line": null,
+    "price": 130,
+    "title": "Celtics 1H ML",
+    "est": 0.4917,
+    "edge": 0.0569,
+    "agree": 3,
+    "sample": 19,
+    "tier": "B",
+    "tags": [
+     "Dog Hunter"
+    ],
+    "streak": 2,
+    "streakTeam": "bos",
+    "angles": [
+     [
+      "Celtics 1H ML, season",
+      "14-5"
+     ],
+     [
+      "Celtics 1H ML on the road",
+      "8-3"
+     ],
+     [
+      "Celtics 1H ML, last 8",
+      "5-3"
+     ]
+    ],
+    "info": null,
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "Celtics"
    },
    {
     "id": "nba|401910051|1q|ml|away",
@@ -19289,6 +19289,57 @@
     "streakTeamName": "Heat"
    },
    {
+    "id": "nba|401910054|1h|total|under",
+    "game": "nba|401910054",
+    "date": "2026-11-29",
+    "sport": "nba",
+    "label": "NBA",
+    "slug": "nba",
+    "start": "2026-11-29T20:30Z",
+    "seg": "1h",
+    "segTag": "1H",
+    "matchup": "Heat @ Cavaliers",
+    "href": "nba/matchups/",
+    "market": "total",
+    "side": "under",
+    "line": 123.5,
+    "price": -105,
+    "title": "1H Under 123.5",
+    "est": 0.5604,
+    "edge": 0.0482,
+    "agree": 6,
+    "sample": 19,
+    "tier": "B",
+    "tags": [
+     "Under Grinder",
+     "Streak Rider"
+    ],
+    "streak": 5,
+    "streakTeam": "mia",
+    "angles": [
+     [
+      "Heat 1H unders, last 8 (123.5)",
+      "7-1"
+     ],
+     [
+      "Cavaliers 1H unders, season (123.5)",
+      "16-3"
+     ],
+     [
+      "Cavaliers 1H unders, last 8 (123.5)",
+      "6-2"
+     ],
+     [
+      "Cavaliers 1H unders at home (123.5)",
+      "7-3"
+     ]
+    ],
+    "info": "Avg 1H total in their games: Cavaliers 116.0 \u00b7 Heat 119.9",
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "Heat"
+   },
+   {
     "id": "nba|401910053|1h|ml|away",
     "game": "nba|401910053",
     "date": "2026-11-29",
@@ -19337,57 +19388,6 @@
     "status": "pending",
     "units": null,
     "streakTeamName": "Suns"
-   },
-   {
-    "id": "nfl|401873091|1h|ats|home",
-    "game": "nfl|401873091",
-    "date": "2026-11-29",
-    "sport": "nfl",
-    "label": "NFL",
-    "slug": "nfl",
-    "start": "2026-11-29T21:25Z",
-    "seg": "1h",
-    "segTag": "1H",
-    "matchup": "Seahawks @ 49ers",
-    "href": "nfl/matchups/",
-    "market": "ats",
-    "side": "home",
-    "line": 0.5,
-    "price": -124,
-    "title": "49ers 1H +0.5",
-    "est": 0.6003,
-    "edge": 0.0467,
-    "agree": 4,
-    "sample": 10,
-    "tier": "B",
-    "tags": [
-     "Dog Hunter",
-     "Streak Rider"
-    ],
-    "streak": 10,
-    "streakTeam": "sf",
-    "angles": [
-     [
-      "49ers 1H ATS at +0.5, season",
-      "10-0"
-     ],
-     [
-      "49ers 1H ATS at +0.5, last 8",
-      "8-0"
-     ],
-     [
-      "49ers 1H ATS at +0.5 at home",
-      "6-0"
-     ],
-     [
-      "Seahawks\u2019s opponents 1H ATS at +0.5, Seahawks on the road",
-      "4-0"
-     ]
-    ],
-    "info": "49ers avg 1H margin at home: +10.8",
-    "status": "pending",
-    "units": null,
-    "streakTeamName": "49ers"
    }
   ]
  }
