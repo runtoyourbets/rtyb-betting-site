@@ -19,7 +19,7 @@ class MenuTest(unittest.TestCase):
         self.assertLess(h.index('>All sports</p>'), h.index('>Sports</p>'))
         self.assertLess(h.index('>Sports</p>'), h.index('>More</p>'))
         all_row = h[h.index('<div class="hm-all">'):h.index('>Sports</p>')]
-        self.assertEqual(all_row.count('class="hm-all-btn'), 5)
+        self.assertEqual(all_row.count('class="hm-all-btn'), 6)   # Matchups Odds Trends Streaks Stats Picks
         self.assertIn('hm-all-btn gold', all_row)
         self.assertIn('/' + sports.INDEX_FOLDERS['picks'], all_row)
 
