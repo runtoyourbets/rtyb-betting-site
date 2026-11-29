@@ -17542,8 +17542,8 @@
      ]
     ],
     "info": null,
-    "status": "pending",
-    "units": null,
+    "status": "L",
+    "units": -1.0,
     "streakTeamName": "VMI"
    },
    {
@@ -18201,57 +18201,6 @@
     "streakTeamName": "Edmonton"
    },
    {
-    "id": "nba|401910049|1q|ats|home",
-    "game": "nba|401910049",
-    "date": "2026-11-28",
-    "sport": "nba",
-    "label": "NBA",
-    "slug": "nba",
-    "start": "2026-11-29T01:00Z",
-    "seg": "1q",
-    "segTag": "1Q",
-    "matchup": "Thunder @ Bucks",
-    "href": "nba/matchups/",
-    "market": "ats",
-    "side": "home",
-    "line": 4.5,
-    "price": -120,
-    "title": "Bucks 1Q +4.5",
-    "est": 0.5933,
-    "edge": 0.0478,
-    "agree": 4,
-    "sample": 20,
-    "tier": "B",
-    "tags": [
-     "Dog Hunter",
-     "Streak Rider"
-    ],
-    "streak": 5,
-    "streakTeam": "mil",
-    "angles": [
-     [
-      "Bucks 1Q ATS at +4.5 at home",
-      "10-0"
-     ],
-     [
-      "Bucks 1Q ATS at +4.5, last 8",
-      "6-2"
-     ],
-     [
-      "Thunder\u2019s opponents 1Q ATS at +4.5, Thunder on the road",
-      "8-3"
-     ],
-     [
-      "Bucks 1Q ATS at +4.5, season",
-      "14-6"
-     ]
-    ],
-    "info": "Bucks avg 1Q margin at home: +3.3",
-    "status": "pending",
-    "units": null,
-    "streakTeamName": "Bucks"
-   },
-   {
     "id": "ncaaf|401862843|1h|total|over",
     "game": "ncaaf|401862843",
     "date": "2026-11-28",
@@ -18448,6 +18397,56 @@
     "streakTeamName": "Loyola Marymount"
    },
    {
+    "id": "nba|401910049|1q|ats|home",
+    "game": "nba|401910049",
+    "date": "2026-11-28",
+    "sport": "nba",
+    "label": "NBA",
+    "slug": "nba",
+    "start": "2026-11-29T01:00Z",
+    "seg": "1q",
+    "segTag": "1Q",
+    "matchup": "Thunder @ Bucks",
+    "href": "nba/matchups/",
+    "market": "ats",
+    "side": "home",
+    "line": 3.5,
+    "price": -105,
+    "title": "Bucks 1Q +3.5",
+    "est": 0.5541,
+    "edge": 0.0419,
+    "agree": 4,
+    "sample": 20,
+    "tier": "B",
+    "tags": [
+     "Dog Hunter"
+    ],
+    "streak": 1,
+    "streakTeam": "mil",
+    "angles": [
+     [
+      "Bucks 1Q ATS at +3.5 at home",
+      "9-1"
+     ],
+     [
+      "Bucks 1Q ATS at +3.5, season",
+      "13-7"
+     ],
+     [
+      "Thunder\u2019s opponents 1Q ATS at +3.5, Thunder on the road",
+      "7-4"
+     ],
+     [
+      "Bucks 1Q ATS at +3.5, last 8",
+      "5-3"
+     ]
+    ],
+    "info": "Bucks avg 1Q margin at home: +3.3",
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "Bucks"
+   },
+   {
     "id": "ncaaf|401856757|1h|ml|away",
     "game": "ncaaf|401856757",
     "date": "2026-11-28",
@@ -18584,6 +18583,52 @@
     "status": "pending",
     "units": null,
     "streakTeamName": "NY Islanders"
+   },
+   {
+    "id": "ncaaf|401856874|1q|ml|home",
+    "game": "ncaaf|401856874",
+    "date": "2026-11-28",
+    "sport": "ncaaf",
+    "label": "NCAAF",
+    "slug": "college-football",
+    "start": "2026-11-29T02:30Z",
+    "seg": "1q",
+    "segTag": "1Q",
+    "matchup": "Baylor @ Houston",
+    "href": "college-football/matchups/",
+    "market": "ml",
+    "side": "home",
+    "line": null,
+    "price": -135,
+    "title": "Houston 1Q ML",
+    "est": 0.6136,
+    "edge": 0.0392,
+    "agree": 3,
+    "sample": 10,
+    "tier": "C",
+    "tags": [
+     "Chalk Eater"
+    ],
+    "streak": 3,
+    "streakTeam": "houston-cougars",
+    "angles": [
+     [
+      "Houston 1Q ML, season",
+      "9-1-1"
+     ],
+     [
+      "Houston 1Q ML, last 8",
+      "6-1-1"
+     ],
+     [
+      "Houston 1Q ML at home",
+      "4-1"
+     ]
+    ],
+    "info": null,
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "Houston"
    }
   ]
  }
