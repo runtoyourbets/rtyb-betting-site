@@ -18737,10 +18737,10 @@
     "market": "ml",
     "side": "away",
     "line": null,
-    "price": 124,
+    "price": 120,
     "title": "Magic 1Q ML",
-    "est": 0.5315,
-    "edge": 0.085,
+    "est": 0.5365,
+    "edge": 0.082,
     "agree": 3,
     "sample": 18,
     "tier": "A",
@@ -19238,55 +19238,55 @@
     "streakTeamName": "Timberwolves"
    },
    {
-    "id": "nfl|401873091|1h|ats|home",
-    "game": "nfl|401873091",
+    "id": "nba|401910054|1q|total|under",
+    "game": "nba|401910054",
     "date": "2026-11-29",
-    "sport": "nfl",
-    "label": "NFL",
-    "slug": "nfl",
-    "start": "2026-11-29T21:25Z",
-    "seg": "1h",
-    "segTag": "1H",
-    "matchup": "Seahawks @ 49ers",
-    "href": "nfl/matchups/",
-    "market": "ats",
-    "side": "home",
-    "line": 0.5,
-    "price": -124,
-    "title": "49ers 1H +0.5",
-    "est": 0.6003,
-    "edge": 0.0467,
-    "agree": 4,
-    "sample": 10,
+    "sport": "nba",
+    "label": "NBA",
+    "slug": "nba",
+    "start": "2026-11-29T20:30Z",
+    "seg": "1q",
+    "segTag": "1Q",
+    "matchup": "Heat @ Cavaliers",
+    "href": "nba/matchups/",
+    "market": "total",
+    "side": "under",
+    "line": 61.5,
+    "price": -102,
+    "title": "1Q Under 61.5",
+    "est": 0.5521,
+    "edge": 0.0471,
+    "agree": 6,
+    "sample": 19,
     "tier": "B",
     "tags": [
-     "Dog Hunter",
+     "Under Grinder",
      "Streak Rider"
     ],
-    "streak": 10,
-    "streakTeam": "sf",
+    "streak": 5,
+    "streakTeam": "mia",
     "angles": [
      [
-      "49ers 1H ATS at +0.5, season",
-      "10-0"
+      "Heat 1Q unders, last 8 (61.5)",
+      "7-1"
      ],
      [
-      "49ers 1H ATS at +0.5, last 8",
-      "8-0"
+      "Cavaliers 1Q unders, season (61.5)",
+      "15-4"
      ],
      [
-      "49ers 1H ATS at +0.5 at home",
-      "6-0"
+      "Cavaliers 1Q unders, last 8 (61.5)",
+      "6-2"
      ],
      [
-      "Seahawks\u2019s opponents 1H ATS at +0.5, Seahawks on the road",
-      "4-0"
+      "Heat 1Q unders on the road (61.5)",
+      "6-3"
      ]
     ],
-    "info": "49ers avg 1H margin at home: +10.8",
+    "info": "Avg 1Q total in their games: Cavaliers 57.5 \u00b7 Heat 60.3",
     "status": "pending",
     "units": null,
-    "streakTeamName": "49ers"
+    "streakTeamName": "Heat"
    }
   ]
  }
