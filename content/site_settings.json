@@ -5,6 +5,18 @@
       "label": "Sports"
     },
     {
+      "key": "streaks",
+      "label": "Streaks"
+    },
+    {
+      "key": "trends",
+      "label": "Trends"
+    },
+    {
+      "key": "stats",
+      "label": "Stats"
+    },
+    {
       "key": "matchups",
       "label": "Matchups"
     },
@@ -13,31 +25,19 @@
       "label": "Odds"
     },
     {
-      "key": "trends",
-      "label": "Trends"
-    },
-    {
-      "key": "streaks",
-      "label": "Streaks"
-    },
-    {
-      "key": "stats",
-      "label": "Stats"
-    },
-    {
       "key": "picks",
       "label": "Picks"
     }
   ],
   "sports": [
     {
-      "key": "nhl",
-      "label": "NHL",
+      "key": "nba",
+      "label": "NBA",
       "status": "on"
     },
     {
-      "key": "nba",
-      "label": "NBA",
+      "key": "nhl",
+      "label": "NHL",
       "status": "on"
     },
     {
@@ -46,13 +46,13 @@
       "status": "on"
     },
     {
-      "key": "ncaaf",
-      "label": "College Football",
+      "key": "ncaab",
+      "label": "College Basketball",
       "status": "on"
     },
     {
-      "key": "ncaab",
-      "label": "College Basketball",
+      "key": "ncaaf",
+      "label": "College Football",
       "status": "on"
     },
     {
@@ -98,6 +98,16 @@
   ],
   "bottom_bar": [
     {
+      "key": "streaks",
+      "label": "Streaks",
+      "on": true
+    },
+    {
+      "key": "trends",
+      "label": "Trends",
+      "on": true
+    },
+    {
       "key": "matchups",
       "label": "Matchups",
       "on": true
@@ -108,16 +118,6 @@
       "on": true
     },
     {
-      "key": "trends",
-      "label": "Trends",
-      "on": true
-    },
-    {
-      "key": "streaks",
-      "label": "Streaks",
-      "on": true
-    },
-    {
       "key": "stats",
       "label": "Stats",
       "on": true
@@ -125,7 +125,7 @@
     {
       "key": "picks",
       "label": "Picks",
-      "on": true
+      "on": false
     }
   ],
   "switches": {
