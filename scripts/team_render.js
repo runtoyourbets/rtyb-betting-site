@@ -163,7 +163,7 @@
       var u = R.pairUrl(ctx, g.away, g.home);
       cards.push('<div class="mx-card tp2-gc"><div class="tp2-gh"><h3 class="mx-h3">Next Game</h3><span class="mx-chip">' + esc(chip) + '</span></div>' + matchupLine(ctx, g) +
         (where ? '<p class="mx-sub">' + esc(where) + '</p>' : '') + gameGrid(ctx, nx, slug, 'next') +
-        (u ? '<p class="mx-link"><a href="' + u + '">Full matchup &rarr;</a></p>' : '') + '</div>');
+        (u ? '<p class="mx-link"><a class="mu-link" href="' + u + '">Matchup</a></p>' : '') + '</div>');
     } else {
       var tf = finalsOf(ctx, slug), a = agg(ctx, gamesOf(tf), slug, 'game', 'ml', 'all');
       cards.push('<div class="mx-card tp2-gc"><div class="tp2-gh"><h3 class="mx-h3">Next Game</h3><span class="mx-chip">Season over</span></div>' +

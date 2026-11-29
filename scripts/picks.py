@@ -615,7 +615,7 @@ def render(log, plays_today, evaluated, now_utc, depth='../'):
                f'<span class="pk-meta">{esc(g["label"])} · {esc(time_et(g["start"]))}</span></div>'
                f'<h2 class="pk-f-title">{esc(g["matchup"])}</h2>'
                f'<p class="pk-f-sub">{g["agree"]} separate angles point the same way: <b>{esc(g["title"])}</b></p>'
-               f'<div class="pk-angles">{rows}</div><a class="pk-link" href="{depth}{esc(page_href(g["href"]))}">Full matchup stats &rarr;</a></div>')
+               f'<div class="pk-angles">{rows}</div><a class="pk-link mu-link" href="{depth}{esc(page_href(g["href"]))}">Matchup</a></div>')
     # Streak to Watch: the longest active streak at today's line
     stw = ''
     cands = [e for e in evaluated if abs(e['streak']) >= RULES['streak_min'] and e['streak'] > 0]

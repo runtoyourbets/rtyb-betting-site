@@ -490,16 +490,6 @@
     var hl = m === 'total' || m === 'btts' || m === 'rfi' ? ouCls(res, row) : resultCls(res);
     return '<td class="mc-cell' + (none ? '' : hl) + '"' + (tip ? ' data-tip="' + esc(tip) + '" data-tap title="' + esc(tip) + '"' : '') + '>' + body + '</td>';
   }
-  // "FULL GAME  WSH 101 · IND 114 OT", away first, the winner bold
-  function fullGameRow(g) {
-    if (g.as == null || g.hs == null || (g.state !== 'final' && g.state !== 'in')) return '';
-    // LIVE is said once per card, in the top status
-    var fin = g.state === 'final', lbl = 'GAME';
-    function sc(slug, n, other) { return '<span class="mc-fs' + (fin ? (n > other ? ' mc-fs-win' : n < other ? ' mc-fs-lose' : '') : '') + '">' + esc(tcode(slug)) + ' ' + esc(n) + '</span>'; }
-    var ot = fin ? otTag(g) : '';
-    return '<div class="mc-full"><span class="mc-full-lbl">' + lbl + '</span><span class="mc-full-sc">' + sc(g.away, g.as, g.hs) + ' &middot; ' + sc(g.home, g.hs, g.as) +
-      (ot ? ' <span class="mc-ot">' + esc(ot) + '</span>' : '') + '</span></div>';
-  }
   function gameCard(g, k) {
     var cols = cardCols(k), sc = g.state !== 'pre' ? segScore(g, cardSeg(k)) : null;
     function teamRow(slug, i) {
@@ -513,8 +503,8 @@
     return '<div class="game-card mc" data-game="' + esc(g.id) + '" style="--mc-n:' + cols.length + '">' +
       '<table class="mc-grid"><thead><tr><th scope="col" class="mc-st">' + cardStatus(g, k) + '</th>' +
       cols.map(function(c) { return '<th scope="col"><span class="mk-h">' + esc(c[1]) + '</span></th>'; }).join('') + '</tr></thead>' +
-      '<tbody>' + teamRow(g.away, 0) + teamRow(g.home, 1) + tie + '</tbody></table>' + (k === 'game' ? '' : fullGameRow(g)) +
-      (h2hUrl(g.away, g.home) && SECTION !== 'h2h' ? '<a class="mc-more" href="' + h2hUrl(g.away, g.home) + '">Full matchup &rarr;</a>' : '') + '</div>';
+      '<tbody>' + teamRow(g.away, 0) + teamRow(g.home, 1) + tie + '</tbody></table>' +   // the game's score is next to each team on the Game pill, no GAME line under the others (Chris, Nov 29)
+      (h2hUrl(g.away, g.home) && SECTION !== 'h2h' ? '<a class="mc-more mu-link" href="' + h2hUrl(g.away, g.home) + '">Matchup</a>' : '') + '</div>';
   }
 
   var GAME_INDEX = null, GAME_DAY = {};
@@ -1299,7 +1289,7 @@
         esc(new Date(g.start).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' })) + ' ET</h4></div>' +
         '<div class="tp-ng">' + teams + (where ? '<p class="tp-where">' + where + '</p>' : '') + startersLine(g, true) + '</div>' +
         '<div id="tpOdds">' + oddsBlocks(g, null, null) + '</div>' +
-        '<div class="fr-links">' + (h2hUrl(g.away, g.home) ? '<a class="fr-more" href="' + h2hUrl(g.away, g.home) + '">Full matchup &rarr;</a>' : '') +
+        '<div class="fr-links">' + (h2hUrl(g.away, g.home) ? '<a class="mu-link" href="' + h2hUrl(g.away, g.home) + '">Matchup</a>' : '') +
         '<a class="fr-more" href="' + href + '">All odds for this game &rarr;</a></div></div>');
     }
     // the team's side in a market: its own (ML, spread, 3-way), else the
@@ -2818,7 +2808,7 @@
   // a segment and a market are always picked (no All; Chris, Nov 28): the
   // first of each by default; Home / Away keeps its All
   function trState(sec) {
-    var st = TRF[sec] || (TRF[sec] = { seg: null, mkt: null, side: 'all', lbl: 'all' });
+    var st = TRF[sec] || (TRF[sec] = { mode: 'all', seg: null, mkt: null, side: 'all', lbl: 'all', shown: TR_ALL_FIRST });
     var segs = trSegs();
     if (!segs.some(function(s) { return s.key === st.seg; })) st.seg = (segs[0] || {}).key;
     var ms = trMkts(st.seg);
@@ -2837,6 +2827,8 @@
   // the three rows under a section's heading (phones: each scrolls sideways)
   // the filter rows under a section's heading (phones: each scrolls sideways);
   // noSide: Matchup Trends (its labels are about both teams)
+  // All | Segment (Chris, Nov 29): All is every trend on the slate, strongest
+  // first; Segment opens the Segment · Market · Home / Away rows
   function trFilters(sec, noSide) {
     var st = trState(sec), segs = trSegs();
     function row(f, opts, cur, label) {
@@ -2844,7 +2836,9 @@
         return '<button class="seg-btn" data-trf="' + f + '" data-v="' + o[0] + '" aria-pressed="' + (o[0] === cur) + '">' + o[1] + '</button>';
       }).join('') + '</div>';
     }
-    return '<div class="tr-filters">' +
+    var mode = row('mode', [['all', 'All'], ['seg', 'Segment']], st.mode, 'Show');
+    if (st.mode === 'all') return '<div class="tr-filters">' + mode + '</div>';
+    return '<div class="tr-filters">' + mode +
       (segs.length > 1 ? row('seg', segs.map(function(s) { return [s.key, trSegLabel(s)]; }), st.seg, 'Segment') : '') +
       row('mkt', trMkts(st.seg).map(function(x) { return [x[1], esc(trMktLabel(x))]; }), st.mkt, 'Market') +
       (noSide ? '' : row('side', [['all', 'All'], ['home', 'Home'], ['away', 'Away']], st.side, 'Side')) + '</div>';
@@ -3163,9 +3157,9 @@
   // Matchups page has every game). Strongest first, MT_GAMES at a time.
   var MT_ORDER = ['fireworks', 'lockdown', 'heavyweights', 'dumpster_fire', 'mismatch', 'tug_of_war', 'stalemate'];
   function mtSection(o) {
-    var st = trState('mt');
+    var st = trState('mt'), allMode = st.mode === 'all';
     // until a pill is picked: the first segment and market with a labeled matchup
-    if (!st.picked) {
+    if (!allMode && !st.picked) {
       var first = null;
       trSegs().some(function(sg) {
         return trMkts(sg.key).some(function(x) {
@@ -3176,9 +3170,16 @@
       });
       if (first) { st.seg = first[0]; st.mkt = first[1]; }
     }
-    var ks = trKeys(st.seg), lbl = st.lbl || 'all';
+    var ks = allMode ? trSegs().map(function(x) { return x.key; }) : trKeys(st.seg), lbl = st.lbl || 'all';
     var games = o.games.filter(function(g) { return ks.some(function(k) { return mtLined(g, k); }); });
-    var per = games.map(function(g) { return { g: g, items: matchupItems(g, ks.filter(function(k) { return mtLined(g, k); }), o.before, o.past, st.mkt) }; });
+    var per = games.map(function(g) {
+      var gk = ks.filter(function(k) { return mtLined(g, k); });
+      if (!allMode) return { g: g, items: matchupItems(g, gk, o.before, o.past, st.mkt) };
+      // All: every segment and market (NHL's Stalemate too)
+      var its = matchupItems(g, gk, o.before, o.past, 'all');
+      if (D.sport === 'nhl') its = its.concat(matchupItems(g, gk, o.before, o.past, 'ml3'));
+      return { g: g, items: its };
+    });
     var counts = {};
     per.forEach(function(x) { MT_ORDER.forEach(function(id) { if (x.items.some(function(i) { return i.id === id; })) counts[id] = (counts[id] || 0) + 1; }); });
     var labels = TR.tips.matchup_labels || {};
@@ -3193,9 +3194,10 @@
       var its = x.items.filter(function(i) { return i.id === lbl; });
       return its.length ? { g: x.g, items: its, rate: its.reduce(function(a, i) { return a + i.rate; }, 0) / its.length } : null;
     }).filter(Boolean);
-    // by start time, the next game first
-    shown.sort(function(a, b) { return (a.g.start || '').localeCompare(b.g.start || '') || (b.rate - a.rate); });
-    var def = labels[lbl] ? '<h3 class="mt-head">' + esc(labels[lbl].label) + '</h3><p class="tp-sub mt-def">' + esc(labelText(labels[lbl], st.seg === 'all' ? 'segment' : ((TR.segments || {})[st.seg] || 'segment'), false)) + '</p>' : '';
+    // by start time, the next game first (All: the strongest first)
+    shown.sort(allMode ? function(a, b) { return (b.rate - a.rate) || (a.g.start || '').localeCompare(b.g.start || ''); }
+      : function(a, b) { return (a.g.start || '').localeCompare(b.g.start || '') || (b.rate - a.rate); });
+    var def = labels[lbl] ? '<h3 class="mt-head">' + esc(labels[lbl].label) + '</h3><p class="tp-sub mt-def">' + esc(labelText(labels[lbl], allMode || st.seg === 'all' ? 'segment' : ((TR.segments || {})[st.seg] || 'segment'), false)) + '</p>' : '';
     var body = shown.length ? '<div class="mt-grid">' + shown.map(function(x, i) {
       var h = matchupCard(x.g, x.items, lbl, o.past);
       return i >= MT_GAMES ? h.replace('<div class="st-card mt-game"', '<div hidden class="st-card mt-game"') : h;
@@ -3298,8 +3300,31 @@
   // Home / Away: the trends about that side (the rows that bet the home /
   // the away team); trends not about a side (totals, BTTS, NRFI) show under
   // All only.
+  // All: every card on the slate, the strongest first (season units, then
+  // the rate), TR_ALL_FIRST shown, then TR_ALL_STEP more per "Show more";
+  // past TR_OPEN the Running Tab lock still applies
+  var TR_ALL_FIRST = 5, TR_ALL_STEP = 10;
+  function trAllCards(slate) {
+    var college = D.sport === 'ncaab' || D.sport === 'ncaaf';
+    return allCards(slate.cards.filter(function(c) { return !(college && c.mk === 'ml'); }).slice()
+      .sort(function(a, b) { return (b.units || 0) - (a.units || 0) || (b.rate || 0) - (a.rate || 0); }));
+  }
+  function ltAll(o, st, slate) {
+    var html = '<section class="trends-page-section" id="league-trends"><div class="tph"><div><h2>League Trends</h2></div></div>' + trFilters('lt');
+    var cards = trAllCards(slate);
+    if (!o.games.length) return html + '<div class="no-games-note">No ' + esc(D.label) + ' games ' + esc(o.none) + '.</div></section>';
+    if (!cards.length) return html + noTrendsCard(o, trSegs()[0].key) + '</section>';
+    var subbed = document.documentElement.classList.contains('rt-subbed'), open = subbed ? cards.length : Math.min(cards.length, TR_OPEN);
+    var n = Math.min(st.shown, open);
+    if (!subbed && n > TR_ALL_FIRST) n = open;   // the free cards, then the Running Tab lock
+    html += '<div class="tr-cards">' + cards.slice(0, n).map(function(c) { return trendCard(c); }).join('') + '</div>';
+    if (n < open) html += '<button type="button" class="tr-more" data-tr-allmore="lt">Show more</button>';
+    else if (cards.length > open) html += lockedTrends(cards.slice(open));
+    return html + '</section>';
+  }
   function ltSection(o) {
     var st = trState('lt'), k = st.seg, slate = (TR.slates || {})[o.key] || { cards: [] };
+    if (st.mode === 'all') return ltAll(o, st, slate);
     var cards = slate.cards.filter(function(c) { return (k === 'all' || c.seg === k) && (st.mkt === 'all' || c.mk === st.mkt); });
     if (st.side !== 'all') cards = cards.map(function(c) {
       return Object.assign({}, c, { games: (c.games || []).filter(function(x) { return x.side === st.side; }) });
@@ -3360,13 +3385,20 @@
     // a section's filter redraws that section only
     function filters(box, sec, redraw) {
       box.querySelectorAll('[data-trf]').forEach(function(b) {
-        b.onclick = function() { var st = trState(sec); st[b.getAttribute('data-trf')] = b.getAttribute('data-v'); st.picked = true; redraw(); };
+        b.onclick = function() {
+          var st = trState(sec), f = b.getAttribute('data-trf');
+          st[f] = b.getAttribute('data-v');
+          if (f === 'mode') st.shown = TR_ALL_FIRST; else st.picked = true;
+          redraw();
+        };
       });
     }
     function ltWire() {
       var box = document.getElementById('ltBox');
       if (!box) return;
       filters(box, 'lt', function() { box.innerHTML = ltSection(o); ltWire(); });
+      var am = box.querySelector('[data-tr-allmore]');
+      if (am) am.onclick = function() { trState('lt').shown += TR_ALL_STEP; box.innerHTML = ltSection(o); ltWire(); };
       var all = box.querySelector('.tr-show-all');
       if (all) all.onclick = function() {
         var sec = document.getElementById('league-trends'), rest = sec.querySelector('.tr-rest');
@@ -3881,10 +3913,12 @@
           // timeET already names the day in week view
           var day = weeks && g.start && !(D && D.schedule === 'week') ? new Date(g.start).toLocaleDateString('en-US', { weekday: 'short', timeZone: 'America/New_York' }) + ' ' : '';
           // every game's time row carries Open and the book logos, over their columns
-          var pair = one || g.state === 'final' ? null : h2hUrl(g.away, g.home);
-          return '<tbody class="ob-game" id="og-' + esc(g.away) + '-' + esc(g.home) + '"><tr class="ob-ghead"><th scope="col" class="ob-c-team"><span class="ob-time">' + esc(day) + (g.start ? esc(timeET(g.start)) : 'TBD') + oddsStatus(g) + '</span>' +
-            (pair ? '<a class="ob-h2h" href="' + pair + '">Matchup &rarr;</a>' : '') + '</th>' +
-            '<th scope="col" class="ob-c-open">' + (half ? 'Halftime' : g.close ? 'Close' : 'Open') + '</th>' + cols.map(function(b) { return '<th scope="col" class="ob-src">' + head(b) + '</th>'; }).join('') + '</tr>' + rows + '</tbody>';
+          // the Matchup link: under the second team, bottom left (Chris, Nov 29)
+          var pair = one ? null : h2hUrl(g.away, g.home);
+          var mu = pair ? '<tr class="ob-mu"><th scope="row" class="ob-c-team"><a class="mu-link" href="' + pair + '">Matchup</a></th><td colspan="' + (cols.length + 1) + '"></td></tr>' : '';
+          return '<tbody class="ob-game" id="og-' + esc(g.away) + '-' + esc(g.home) + '"><tr class="ob-ghead"><th scope="col" class="ob-c-team"><span class="ob-time"><span class="ob-clock">' + esc(day) + (g.start ? esc(timeET(g.start)) : 'TBD') + '</span>' + oddsStatus(g) + '</span>' +
+            '</th>' +
+            '<th scope="col" class="ob-c-open">' + (half ? 'Halftime' : g.close ? 'Close' : 'Open') + '</th>' + cols.map(function(b) { return '<th scope="col" class="ob-src">' + head(b) + '</th>'; }).join('') + '</tr>' + rows + mu + '</tbody>';
         }).join('');
         return '<div class="ob-scroll" id="obBody"><table class="ob-grid" style="--n:' + cols.length + '">' + colgroup(cols) + body + '</table></div>';
       }
@@ -4585,7 +4619,12 @@
   // for the picked segment's markets. No Run's Over (Chris, Nov 27).
   // /streaks/ (data-multi on #sportApp) shows the same below its own heading,
   // Top Streak and sport pills, one sport at a time (rtybStreaksSport).
-  var SK = null, SKF = { seg: null, m: null, v: 'all', rs: 0, more: false, watchMore: false, sort: 'all', wsort: 'all' }, SK_ODDS = {};
+  // mode: All (every segment and market, longest first, SK_ALL_FIRST rows then
+  // SK_ALL_STEP more per "Show more") or Segment (the Segment · Market · Home /
+  // Away rows); Chris, Nov 29
+  var SK_ALL_FIRST = 5, SK_ALL_STEP = 10;
+  function skFresh() { return { mode: 'all', seg: null, m: null, v: 'all', rs: 0, more: false, watchMore: false, sort: 'all', wsort: 'all', wn: SK_ALL_FIRST, rn: SK_ALL_FIRST, recn: SK_ALL_FIRST }; }
+  var SK = null, SKF = skFresh(), SK_ODDS = {};
   var SK_SHOWN = 30;   // Still Running rows before "Show more"
   var SK_MULTI = app.hasAttribute('data-multi');
   // ?date=2026-11-22: the page as it stood that day ({slug}/streaks/{day}.json,
@@ -4611,6 +4650,7 @@
   // Away: its home-only or road-only streak (Chris, Nov 27: no mixing)
   function skMatch(s) {
     if (!confTeam(s.t)) return false;
+    if (SKF.mode === 'all') return s.v === 'all';
     if (s.k !== SKF.seg || s.m !== SKF.m) return false;
     return s.v === SKF.v;
   }
@@ -4762,7 +4802,7 @@
       '<dt>Opponent</dt><dd>' + esc(skFull(opp)) + ' ' + esc(skRecord(opp, s)) + '</dd></dl>' +
       '<div class="sk-topg"><span>' + esc(when) + '</span>' +
       (best ? '<span class="sk-topbo"><span class="sk-topl">Best odds</span>' + best + '</span>' : '<span class="sk-topp">' + esc(line + ' line not posted yet') + '</span>') +
-      '<a class="sk-mu" href="' + skMatchup(g.away, g.home, g.day) + '">Matchup &rarr;</a></div></div></div></div>';
+      '</div><a class="sk-mu mu-link" href="' + skMatchup(g.away, g.home, g.day) + '">Matchup</a></div></div></div>';
   }
   function skSorts(attr, cur) {
     return '<div class="seg-toggle sk-sorts" role="group" aria-label="Sort">' + [['all', 'All'], ['next', 'Up Next']].map(function(o) {
@@ -4776,9 +4816,10 @@
     var list = skWatchList().filter(function(x) { return skMatch(x.s); });
     // All: longest first; Up Next: by start time, the soonest game first
     list.sort(SKF.wsort === 'next' ? function(a, b) { return (a.g.start || '').localeCompare(b.g.start || '') || b.s.n - a.s.n; } : function(a, b) { return b.s.n - a.s.n || (a.g.start || '').localeCompare(b.g.start || ''); });
-    var open = SKF.watchMore, shown = open ? list : list.slice(0, SK_WATCH);
-    var body = list.length ? '<div class="sk-wgrid">' + skRows(shown, function(x) { return skLine(x.s, x.sub); }) + '</div>' +
-      (list.length > SK_WATCH ? '<button type="button" class="sk-more" data-sk-wmore="1">' + (open ? 'Show less' : 'Show all ' + list.length) + '</button>' : '')
+    var allMode = SKF.mode === 'all', open = SKF.watchMore, shown = allMode ? list.slice(0, SKF.wn) : open ? list : list.slice(0, SK_WATCH);
+    var more = allMode ? (list.length > shown.length ? '<button type="button" class="sk-more" data-sk-step="wn">Show more</button>' : '')
+      : list.length > SK_WATCH ? '<button type="button" class="sk-more" data-sk-wmore="1">' + (open ? 'Show less' : 'Show all ' + list.length) + '</button>' : '';
+    var body = list.length ? '<div class="sk-wgrid">' + skRows(shown, function(x) { return skLine(x.s, x.sub); }) + '</div>' + more
       : '<p class="tp-none">No streaks of ' + (SK.min_tonight || 3) + ' or more on the line for these picks.</p>';
     return skHead('In Play ' + (SK.weekly ? (SK_DATE ? t.label : 'This Week') : t.mode === 'next' || SK_DATE ? skDayLabel(t.day) : 'Today'), skSorts('data-sk-wsort', SKF.wsort)) + '<div class="st-card sk-card sk-plain">' + body + '</div>';
   }
@@ -4791,11 +4832,12 @@
       list = list.filter(function(s) { return !playing[s.t] && nxt[s.t]; });
       list.sort(function(a, b) { var x = nxt[a.t], y = nxt[b.t]; return (x.day + (x.start || '')).localeCompare(y.day + (y.start || '')) || b.n - a.n; });
     }
+    if (SKF.mode === 'all' && SKF.sort !== 'next') list = list.slice().sort(function(a, b) { return b.n - a.n; });
     var total = Math.min(list.length, SK_CAP);
-    list = list.slice(0, SKF.more ? SK_CAP : SK_SHOWN);
+    list = list.slice(0, SKF.mode === 'all' ? SKF.rn : SKF.more ? SK_CAP : SK_SHOWN);
     var rows = skRows(list, function(s) { return skLine(s, skNextTxt(s.t, nxt[s.t], today)); });
     return skHead('Still Running', skSorts('data-sk-sort', SKF.sort)) + '<div class="st-card sk-card sk-plain">' +
-      (list.length ? '<div class="sk-list sk-wgrid">' + rows + '</div>' + (total > list.length ? '<button type="button" class="sk-more" data-sk-more="1">Show more</button>' : '')
+      (list.length ? '<div class="sk-list sk-wgrid">' + rows + '</div>' + (total > list.length ? '<button type="button" class="sk-more" ' + (SKF.mode === 'all' ? 'data-sk-step="rn"' : 'data-sk-more="1"') + '>Show more</button>' : '')
         : '<p class="tp-none">' + (SKF.sort === 'next' ? 'No streaks for teams waiting on their next game.' : 'No streaks of ' + (SK.min_run || 3) + ' or more for these picks.') + '</p>') + '</div>';
   }
   // the seasons with any record (a season with none loses its pill)
@@ -4804,6 +4846,23 @@
     var seasons = skSeasons(), season = seasons[SKF.rs] || seasons[0];
     if (!season) return '';
     var cards = [], seg = skSeg(SKF.seg);
+    if (SKF.mode === 'all') {
+      var all = [];
+      Object.keys(season.list).forEach(function(key) {
+        var p = key.split('|');
+        if (p[2] !== 'all' || (skSeg(p[0]).fr && premiumLocked('fullRun'))) return;
+        season.list[key].forEach(function(r) { if (confTeam(r.t)) all.push({ r: r, s: { k: p[0], m: p[1], kd: r.kd } }); });
+      });
+      all.sort(function(a, b) { return b.r.n - a.r.n || (a.r.b < b.r.b ? 1 : -1); });
+      var rowsA = all.slice(0, SKF.recn).map(function(x) {
+        var r = x.r;
+        return '<li class="sk-rrow"><span class="sk-len ' + heatCls(r.n) + '">' + r.n + '</span><span class="sk-rbody"><span class="sk-who">' + teamLink(r.t, badge(r.t, 22) + '<span>' + esc(skFull(r.t)) + '</span>') + '</span>' +
+          '<span class="sk-rwhat">' + esc(skWhat(x.s)) + ' <span class="sk-dates nw">' + esc(dfShort(r.a)) + ' - ' + esc(dfShort(r.b)) + '</span></span></span></li>';
+      }).join('');
+      var pillsA = seasons.length > 1 ? dfBar('Season', 'data-sk-rs', seasons.map(function(x, i) { return { k: String(i), label: x.label }; }), String(SKF.rs)) : '';
+      return stSection('skRecords', 'Records', pillsA, all.length ? '<div class="st-card sk-card sk-plain"><ul class="sk-list">' + rowsA + '</ul>' +
+        (all.length > SKF.recn ? '<button type="button" class="sk-more" data-sk-step="recn">Show more</button>' : '') + '</div>' : emptyNote('No streaks for these picks.'));
+    }
     skSegMkts(seg.k).forEach(function(m) {
       var rs = (season.list[seg.k + '|' + m + '|' + SKF.v] || []).filter(function(r) { return confTeam(r.t); });
       if (!rs.length) return;
@@ -4841,7 +4900,7 @@
     var u = new URL(location.href);
     if (SK_DATE) u.searchParams.set('date', SK_DATE); else u.searchParams.delete('date');
     history.replaceState(null, '', u);
-    SKF.more = false; SKF.watchMore = false;
+    SKF.more = false; SKF.watchMore = false; SKF.wn = SKF.rn = SKF.recn = SK_ALL_FIRST;
     renderStreaks();
   }
   function wireSkBar(bar) {
@@ -4877,7 +4936,9 @@
       }).join('') + '</div>';
     }
     var seg = skSeg(SKF.seg);
-    var ctrl = '<div class="tr-filters sk-ctrl">' +
+    var mode = row('data-sk-mode', [['all', 'All'], ['seg', 'Segment']], SKF.mode, 'Show');
+    var ctrl = SKF.mode === 'all' ? '<div class="tr-filters sk-ctrl">' + mode + (confOn() ? '<div class="sk-conf">' + confSel() + '</div>' : '') + '</div>'
+      : '<div class="tr-filters sk-ctrl">' + mode +
       (SK.segs.length > 1 ? row('data-sk-seg', SK.segs.map(function(x) { return [x.k, esc(segName({ key: x.k, label: x.label }))]; }), SKF.seg, 'Segment') : '') +
       row('data-sk-m', skSegMkts(SKF.seg).map(function(id) { return [id, esc(skPillName(SKF.seg, id))]; }), SKF.m, 'Market') +
       row('data-sk-v', [['all', 'All'], ['home', 'Home'], ['away', 'Away']], SKF.v, 'Home or away') + (confOn() ? '<div class="sk-conf">' + confSel() + '</div>' : '') + '</div>';
@@ -4913,8 +4974,10 @@
       if (!SK_WIRED) {
         SK_WIRED = true;
         app.addEventListener('click', function(e) {
-          var b = e.target.closest('[data-sk-seg],[data-sk-m],[data-sk-v],[data-sk-rs],[data-sk-more],[data-sk-wmore],[data-sk-sort],[data-sk-wsort]');
+          var b = e.target.closest('[data-sk-mode],[data-sk-step],[data-sk-seg],[data-sk-m],[data-sk-v],[data-sk-rs],[data-sk-more],[data-sk-wmore],[data-sk-sort],[data-sk-wsort]');
           if (!b) return;
+          if (b.hasAttribute('data-sk-step')) { SKF[b.getAttribute('data-sk-step')] += SK_ALL_STEP; drawStreaks(); return; }
+          if (b.hasAttribute('data-sk-mode')) { SKF.mode = b.getAttribute('data-sk-mode'); SKF.wn = SKF.rn = SKF.recn = SK_ALL_FIRST; SKF.more = false; SKF.watchMore = false; drawStreaks(); return; }
           if (b.hasAttribute('data-sk-more')) { SKF.more = true; drawStreaks(); return; }
           if (b.hasAttribute('data-sk-wmore')) { SKF.watchMore = !SKF.watchMore; drawStreaks(); return; }
           if (b.hasAttribute('data-sk-seg')) SKF.seg = b.getAttribute('data-sk-seg');
@@ -4938,7 +5001,7 @@
   window.rtybStreaksSport = function(slug) {
     if (!slug || slug === SPORT_SLUG) return;
     SPORT_SLUG = slug;
-    SKF = { seg: null, m: null, v: 'all', rs: 0, more: false, watchMore: false, sort: 'all', wsort: 'all' };
+    SKF = skFresh();
     CONF = null;
     app.innerHTML = '<div class="no-games-note">Loading&hellip;</div>';
     fetch(dataUrl(slug + '/' + (slug === 'nhl' ? 'sport.json' : 'data.json'))).then(function(r) { return r.json(); }).then(function(data) {
