@@ -328,7 +328,7 @@
         var links = [a, b].map(function(t) {
           var n = nextGame(ctx, t), u = n && pairUrl(ctx, n.g.away, n.g.home);
           var o = n && (n.g.away === t ? n.g.home : n.g.away);
-          return u ? '<span class="mx-nx">' + teamChip(ctx, t, 16) + ' next: ' + esc(n.g.away === t ? '@ ' : 'vs ') + badge(ctx, o, 16) + ' <a href="' + u + '">' + esc(code(ctx, o)) + ' matchup &rarr;</a></span>' : '';
+          return u ? '<span class="mx-nx">' + teamChip(ctx, t, 16) + ' next: ' + esc(n.g.away === t ? '@ ' : 'vs ') + badge(ctx, o, 16) + ' ' + esc(code(ctx, o)) + ' <a class="mu-link mu-inline" href="' + u + '">Matchup</a></span>' : '';
         }).filter(Boolean).join('');
         strip = '<div class="mx-strip"><span>No more meetings scheduled this season</span>' + (links ? '<span class="mx-strip-links">' + links + '</span>' : '') + '</div>';
       }

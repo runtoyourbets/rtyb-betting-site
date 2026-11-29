@@ -572,7 +572,7 @@ def top_card(sport, x, now_utc, root):
             f'<dt>Opponent</dt><dd>{esc(sport.full_name(opp))} {esc(rec(opp))}</dd></dl>'
             f'<div class="sk-topg"><span>{when}</span>'
             + (best_html or f'<span class="sk-topp">{esc(tag)} line not posted yet</span>')
-            + f'<a class="sk-mu" href="{esc(href)}">Matchup &rarr;</a></div></div></div></div>')
+            + f'</div><a class="sk-mu mu-link" href="{esc(href)}">Matchup</a></div></div></div>')
 
 
 def index_html(root=''):
