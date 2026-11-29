@@ -298,7 +298,7 @@
     function side(slug, which, i) {
       var cls = 'mx-gc-team mx-gc-' + which + (win && win !== which ? ' mx-gc-lose' : '');
       var nm = '<span class="mx-gc-name">' + teamLink(ctx, slug, nameHtml(ctx, slug)) + '</span>';
-      var lbl = '<span class="t-label mx-gc-ha">' + (neu ? 'Neutral' : which === 'away' ? 'Away' : 'Home') + '</span>';
+      var lbl = g ? '<span class="t-label mx-gc-ha">' + (neu ? 'Neutral' : which === 'away' ? 'Away' : 'Home') + '</span>' : '';   // no game: no sides
       var score = sc ? '<span class="mx-gc-score">' + esc(sc[i]) + '</span>' : '';
       return '<div class="' + cls + '">' + badge(ctx, slug, 48) + '<div class="mx-gc-who">' + nm + lbl + '</div>' + score + '</div>';
     }
