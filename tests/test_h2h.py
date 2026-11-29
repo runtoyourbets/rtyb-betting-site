@@ -95,7 +95,10 @@ class NoMeetingYetTest(unittest.TestCase):
         done = h2h.meta(sp, doc, 'bos', 'sac', [], [], '', None, {'state': 'series_done', 'game': g})
         self.assertIn('Head to Head:', done['title'])
         live = h2h.meta(sp, doc, 'bos', 'sac', [], [], '', None, {'state': 'live', 'game': g})
-        self.assertIn('Live:', live['title'])
+        if sports.SHOW_LIVE:
+            self.assertIn('Live:', live['title'])
+        else:   # live games hidden (Chris, Nov 29): the pre-game words until it's final
+            self.assertNotIn('Live', live['title'] + live['h1'] + live['desc'])
 
     def test_college_pairs_only_when_they_met_or_are_scheduled(self):
         sp = sports.BY_KEY['ncaab']
