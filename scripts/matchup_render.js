@@ -1052,13 +1052,13 @@
     return section('starters', 'Goalies', '<div class="mx-card"><div class="mx-pillrow">' + tp + segPills(ctx, 'gls', ks) + '</div>' + body +
       '<p class="mx-sub">This season&rsquo;s starts. Records count only games with a line for the market; units at the closing price.</p></div>');
   }
-  // MLB: the two starting pitchers, his hand, no records
+  // MLB: the two starting pitchers, his hand, no records, no status tag
   function pitchersSec(ctx, a, b, st) {
     if (ctx.sport !== 'mlb' || !st.game) return '';
     var g = st.game.g;
     var cards = ['away', 'home'].map(function(side) {
       var p = starterOf(ctx, g, side), hand = p && p.throws ? (p.throws === 'L' ? 'LHP' : 'RHP') : '';
-      var stt = !p ? '' : g.state === 'final' ? '' : p.probable ? status('Probable starter', 'accent') : status('Confirmed starter', 'good');
+      var stt = '';   // no Probable / Confirmed tag: the goalies' logic (Chris, Nov 28)
       return '<div class="mx-card mx-sp"><span class="mx-hand' + (hand ? '' : ' mx-hand-none') + '">' + esc(hand || 'TBD') + '</span><div class="mx-sp-who">' +
         '<span class="mx-sp-team">' + badge(ctx, g[side], 20) + nameHtml(ctx, g[side]) + '</span><span class="mx-sp-name">' + esc(p ? p.name || p.last : 'TBD') + '</span>' + stt + '</div></div>';
     }).join('');

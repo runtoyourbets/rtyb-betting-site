@@ -259,12 +259,12 @@ class StartersTest(unittest.TestCase):
         self.assertIn('3 starts', html)
         self.assertNotIn('Expected starter', html)
 
-    def test_mlb_pitchers_hand_and_status_no_records(self):
+    def test_mlb_pitchers_hand_no_status_no_records(self):
         game = g(99, 'sac', 'bos', 'pre', '2026-11-29T23:00:00Z', asp={'id': 1, 'name': 'Lefty Arm', 'throws': 'L', 'probable': True})
         html = run(f'console.log(JSON.stringify(R.page({json.dumps(ctx({"2026-11-29": [game]}, sport="mlb"))}, "bos", "sac").html))')
         self.assertIn('Starting Pitchers', html)
         self.assertIn('>LHP<', html)
-        self.assertIn('Probable starter', html)
+        self.assertNotIn('Probable starter', html)   # no tag, as with the goalies
         self.assertIn('>TBD<', html)   # the home team has none yet
 
 
