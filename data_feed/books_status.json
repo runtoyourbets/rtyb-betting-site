@@ -44,7 +44,7 @@
     "nba": 98,
     "ncaab": 0,
     "ncaaf": 0,
-    "nfl": 94,
+    "nfl": 100,
     "nhl": 0
    },
    "group": "Exchange",
@@ -158,7 +158,7 @@
   },
   "89": {
    "coverage": {
-    "nba": 98,
+    "nba": 100,
     "ncaab": 81,
     "ncaaf": 100,
     "nfl": 100,
