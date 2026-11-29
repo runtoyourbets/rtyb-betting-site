@@ -3,7 +3,7 @@
   "1": {
    "coverage": {
     "nba": 79,
-    "ncaab": 92,
+    "ncaab": 93,
     "ncaaf": 100,
     "nfl": 100,
     "nhl": 100
@@ -41,10 +41,10 @@
   },
   "111": {
    "coverage": {
-    "nba": 90,
+    "nba": 92,
     "ncaab": 0,
     "ncaaf": 0,
-    "nfl": 94,
+    "nfl": 100,
     "nhl": 0
    },
    "group": "Exchange",
@@ -81,7 +81,7 @@
   "20": {
    "coverage": {
     "nba": 79,
-    "ncaab": 86,
+    "ncaab": 87,
     "ncaaf": 94,
     "nfl": 100,
     "nhl": 13
