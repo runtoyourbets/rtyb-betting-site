@@ -1,0 +1,631 @@
+{
+ "sport": "NHL",
+ "segments": "1st period",
+ "date": "2026-11-29",
+ "games_on_the_slate": 2,
+ "lead_game": "Minnesota Wild at Chicago Blackhawks",
+ "matchup_of_the_day": "Vancouver Canucks at Boston Bruins",
+ "games": [
+  {
+   "id": "2026020428",
+   "matchup": "Minnesota Wild at Chicago Blackhawks",
+   "away": {
+    "code": "MIN",
+    "name": "Minnesota Wild"
+   },
+   "home": {
+    "code": "CHI",
+    "name": "Chicago Blackhawks"
+   },
+   "start": "2:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": true,
+   "trends": [
+    {
+     "trend": "Fade big underdogs (1P ML)",
+     "season_record": "24-7",
+     "season_pct": "77%"
+    },
+    {
+     "trend": "Back big favorites (1P ML)",
+     "season_record": "61-31",
+     "season_pct": "66%"
+    },
+    {
+     "trend": "Fade big underdogs (Game ML)",
+     "season_record": "95-38",
+     "season_pct": "71%"
+    },
+    {
+     "trend": "Back big favorites (Game ML)",
+     "season_record": "117-59",
+     "season_pct": "66%"
+    },
+    {
+     "trend": "Back road favorites (Game ML)",
+     "season_record": "97-61",
+     "season_pct": "61%"
+    },
+    {
+     "trend": "Fade teams off a loss (1P ML)",
+     "season_record": "79-60",
+     "season_pct": "57%"
+    },
+    {
+     "trend": "Under: home underdog games (Game O/U)",
+     "season_record": "85-71",
+     "season_pct": "54%"
+    },
+    {
+     "trend": "MIN has gone Over 1.5",
+     "season_record": "18-10",
+     "season_pct": "64%"
+    },
+    {
+     "trend": "CHI has gone Over 1.5",
+     "season_record": "17-9",
+     "season_pct": "65%"
+    },
+    {
+     "trend": "MIN has gone BTTS No",
+     "season_record": "20-8",
+     "season_pct": "71%"
+    },
+    {
+     "trend": "CHI has gone BTTS No",
+     "season_record": "16-10",
+     "season_pct": "62%"
+    }
+   ],
+   "streaks": [],
+   "lines": {
+    "1P": {
+     "moneyline": {
+      "MIN": {
+       "open": -190,
+       "now": -190,
+       "best_book": "DraftKings"
+      },
+      "CHI": {
+       "open": 160,
+       "now": 165,
+       "best_book": "theScore Bet"
+      }
+     },
+     "total": {
+      "open": 1.5,
+      "now": 1.5,
+      "over": -129,
+      "under": 108,
+      "best_book_over": "Bally Bet"
+     }
+    }
+   },
+   "headline_trend": {
+    "trend": "Fade big underdogs (1P ML)",
+    "card": "FADE BIG UNDERDOGS · 1P ML · 77% (24-7)"
+   }
+  },
+  {
+   "id": "2026020429",
+   "matchup": "Vancouver Canucks at Boston Bruins",
+   "away": {
+    "code": "VAN",
+    "name": "Vancouver Canucks"
+   },
+   "home": {
+    "code": "BOS",
+    "name": "Boston Bruins"
+   },
+   "start": "5:00 PM ET",
+   "matchup_of_the_day": true,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Fade big underdogs (1P ML)",
+     "season_record": "24-7",
+     "season_pct": "77%"
+    },
+    {
+     "trend": "Back big favorites (1P ML)",
+     "season_record": "61-31",
+     "season_pct": "66%"
+    },
+    {
+     "trend": "Fade teams off a blowout (1P ML)",
+     "season_record": "51-39",
+     "season_pct": "57%"
+    },
+    {
+     "trend": "Fade big underdogs (Game ML)",
+     "season_record": "95-38",
+     "season_pct": "71%"
+    },
+    {
+     "trend": "Back big favorites (Game ML)",
+     "season_record": "117-59",
+     "season_pct": "66%"
+    },
+    {
+     "trend": "Fade teams off a blowout (Game ML)",
+     "season_record": "72-54",
+     "season_pct": "57%"
+    },
+    {
+     "trend": "Back road underdogs (Game Spread)",
+     "season_record": "177-92",
+     "season_pct": "66%"
+    },
+    {
+     "trend": "Fade teams off a blowout (Game Spread)",
+     "season_record": "72-54",
+     "season_pct": "57%"
+    },
+    {
+     "trend": "VAN has gone Over 1.5",
+     "season_record": "18-10",
+     "season_pct": "64%"
+    },
+    {
+     "trend": "BOS has gone Over 1.5",
+     "season_record": "16-9",
+     "season_pct": "64%"
+    }
+   ],
+   "streaks": [
+    "Canucks have lost the 1st period 3 straight",
+    "Bruins 1st periods have gone Over 1.5 3 straight",
+    "Bruins 1st periods have gone BTTS Yes 3 straight"
+   ],
+   "lines": {
+    "1P": {
+     "moneyline": {
+      "VAN": {
+       "open": 182,
+       "now": 182,
+       "best_book": "FanDuel"
+      },
+      "BOS": {
+       "open": -200,
+       "now": -220,
+       "best_book": "DraftKings"
+      }
+     },
+     "total": {
+      "open": 1.5,
+      "now": 1.5,
+      "over": -154,
+      "under": 124,
+      "best_book_over": "FanDuel"
+     }
+    }
+   }
+  }
+ ],
+ "trends_page": "/nhl/trends/",
+ "teams": {
+  "BOS": {
+   "name": "Boston Bruins",
+   "rates": [
+    {
+     "rate": "won the 1P",
+     "this season": {
+      "record": "10-9",
+      "pct": "53%",
+      "games": 19
+     },
+     "as underdogs": {
+      "record": "7-4",
+      "pct": "64%",
+      "games": 11
+     },
+     "at home": {
+      "record": "5-6",
+      "pct": "45%",
+      "games": 11
+     }
+    },
+    {
+     "rate": "went Over the 1P total",
+     "this season": {
+      "record": "16-9",
+      "pct": "64%",
+      "games": 25
+     },
+     "at home": {
+      "record": "10-5",
+      "pct": "67%",
+      "games": 15
+     },
+     "as favorites": {
+      "record": "9-3",
+      "pct": "75%",
+      "games": 12
+     },
+     "on the road": {
+      "record": "6-4",
+      "pct": "60%",
+      "games": 10
+     },
+     "as underdogs": {
+      "record": "7-6",
+      "pct": "54%",
+      "games": 13
+     }
+    },
+    {
+     "rate": "had both teams score in the 1P",
+     "this season": {
+      "record": "11-14",
+      "pct": "44%",
+      "games": 25
+     },
+     "at home": {
+      "record": "6-9",
+      "pct": "40%",
+      "games": 15
+     },
+     "as favorites": {
+      "record": "6-6",
+      "pct": "50%",
+      "games": 12
+     },
+     "on the road": {
+      "record": "5-5",
+      "pct": "50%",
+      "games": 10
+     },
+     "as underdogs": {
+      "record": "5-8",
+      "pct": "38%",
+      "games": 13
+     }
+    }
+   ]
+  },
+  "CHI": {
+   "name": "Chicago Blackhawks",
+   "rates": [
+    {
+     "rate": "won the 1P",
+     "this season": {
+      "record": "7-14",
+      "pct": "33%",
+      "games": 21
+     },
+     "on the road": {
+      "record": "3-7",
+      "pct": "30%",
+      "games": 10
+     },
+     "as underdogs": {
+      "record": "6-14",
+      "pct": "30%",
+      "games": 20
+     },
+     "at home": {
+      "record": "4-7",
+      "pct": "36%",
+      "games": 11
+     }
+    },
+    {
+     "rate": "went Over the 1P total",
+     "this season": {
+      "record": "17-9",
+      "pct": "65%",
+      "games": 26
+     },
+     "on the road": {
+      "record": "8-4",
+      "pct": "67%",
+      "games": 12
+     },
+     "as underdogs": {
+      "record": "16-9",
+      "pct": "64%",
+      "games": 25
+     },
+     "at home": {
+      "record": "9-5",
+      "pct": "64%",
+      "games": 14
+     }
+    },
+    {
+     "rate": "had both teams score in the 1P",
+     "this season": {
+      "record": "10-16",
+      "pct": "38%",
+      "games": 26
+     },
+     "on the road": {
+      "record": "3-9",
+      "pct": "25%",
+      "games": 12
+     },
+     "as underdogs": {
+      "record": "9-16",
+      "pct": "36%",
+      "games": 25
+     },
+     "at home": {
+      "record": "7-7",
+      "pct": "50%",
+      "games": 14
+     }
+    }
+   ]
+  },
+  "MIN": {
+   "name": "Minnesota Wild",
+   "rates": [
+    {
+     "rate": "won the 1P",
+     "this season": {
+      "record": "14-4",
+      "pct": "78%",
+      "games": 18
+     },
+     "on the road": {
+      "record": "8-2",
+      "pct": "80%",
+      "games": 10
+     },
+     "as favorites": {
+      "record": "12-3",
+      "pct": "80%",
+      "games": 15
+     }
+    },
+    {
+     "rate": "went Over the 1P total",
+     "this season": {
+      "record": "18-10",
+      "pct": "64%",
+      "games": 28
+     },
+     "on the road": {
+      "record": "11-7",
+      "pct": "61%",
+      "games": 18
+     },
+     "as favorites": {
+      "record": "13-9",
+      "pct": "59%",
+      "games": 22
+     },
+     "at home": {
+      "record": "7-3",
+      "pct": "70%",
+      "games": 10
+     }
+    },
+    {
+     "rate": "had both teams score in the 1P",
+     "this season": {
+      "record": "8-20",
+      "pct": "29%",
+      "games": 28
+     },
+     "on the road": {
+      "record": "5-13",
+      "pct": "28%",
+      "games": 18
+     },
+     "as favorites": {
+      "record": "6-16",
+      "pct": "27%",
+      "games": 22
+     },
+     "at home": {
+      "record": "3-7",
+      "pct": "30%",
+      "games": 10
+     }
+    }
+   ]
+  },
+  "VAN": {
+   "name": "Vancouver Canucks",
+   "rates": [
+    {
+     "rate": "won the 1P",
+     "this season": {
+      "record": "5-14",
+      "pct": "26%",
+      "games": 19
+     },
+     "as underdogs": {
+      "record": "5-13",
+      "pct": "28%",
+      "games": 18
+     },
+     "on the road": {
+      "record": "4-7",
+      "pct": "36%",
+      "games": 11
+     }
+    },
+    {
+     "rate": "went Over the 1P total",
+     "this season": {
+      "record": "18-10",
+      "pct": "64%",
+      "games": 28
+     },
+     "on the road": {
+      "record": "11-5",
+      "pct": "69%",
+      "games": 16
+     },
+     "as underdogs": {
+      "record": "18-9",
+      "pct": "67%",
+      "games": 27
+     },
+     "at home": {
+      "record": "7-5",
+      "pct": "58%",
+      "games": 12
+     }
+    },
+    {
+     "rate": "had both teams score in the 1P",
+     "this season": {
+      "record": "13-15",
+      "pct": "46%",
+      "games": 28
+     },
+     "on the road": {
+      "record": "7-9",
+      "pct": "44%",
+      "games": 16
+     },
+     "as underdogs": {
+      "record": "13-14",
+      "pct": "48%",
+      "games": 27
+     },
+     "at home": {
+      "record": "6-6",
+      "pct": "50%",
+      "games": 12
+     }
+    }
+   ]
+  }
+ },
+ "league_trends": [
+  {
+   "trend": "Fade big underdogs",
+   "market": "1P ML",
+   "record": "24-7",
+   "pct": "77%",
+   "games": 31,
+   "fits_tonight": [
+    "Minnesota Wild at Chicago Blackhawks",
+    "Vancouver Canucks at Boston Bruins"
+   ]
+  },
+  {
+   "trend": "Fade big underdogs",
+   "market": "Game ML",
+   "record": "95-38",
+   "pct": "71%",
+   "games": 133,
+   "fits_tonight": [
+    "Minnesota Wild at Chicago Blackhawks",
+    "Vancouver Canucks at Boston Bruins"
+   ]
+  },
+  {
+   "trend": "Back big favorites",
+   "market": "Game ML",
+   "record": "117-59",
+   "pct": "66%",
+   "games": 176,
+   "fits_tonight": [
+    "Minnesota Wild at Chicago Blackhawks",
+    "Vancouver Canucks at Boston Bruins"
+   ]
+  },
+  {
+   "trend": "Back big favorites",
+   "market": "1P ML",
+   "record": "61-31",
+   "pct": "66%",
+   "games": 92,
+   "fits_tonight": [
+    "Minnesota Wild at Chicago Blackhawks",
+    "Vancouver Canucks at Boston Bruins"
+   ]
+  },
+  {
+   "trend": "Back road underdogs",
+   "market": "Game Spread",
+   "record": "177-92",
+   "pct": "66%",
+   "games": 269,
+   "fits_tonight": [
+    "Vancouver Canucks at Boston Bruins"
+   ]
+  },
+  {
+   "trend": "Back road favorites",
+   "market": "Game ML",
+   "record": "97-61",
+   "pct": "61%",
+   "games": 158,
+   "fits_tonight": [
+    "Minnesota Wild at Chicago Blackhawks"
+   ]
+  },
+  {
+   "trend": "Fade teams off a blowout",
+   "market": "Game Spread",
+   "record": "72-54",
+   "pct": "57%",
+   "games": 126,
+   "fits_tonight": [
+    "Vancouver Canucks at Boston Bruins"
+   ]
+  },
+  {
+   "trend": "Fade teams off a blowout",
+   "market": "Game ML",
+   "record": "72-54",
+   "pct": "57%",
+   "games": 126,
+   "fits_tonight": [
+    "Vancouver Canucks at Boston Bruins"
+   ]
+  },
+  {
+   "trend": "Fade teams off a loss",
+   "market": "1P ML",
+   "record": "79-60",
+   "pct": "57%",
+   "games": 139,
+   "fits_tonight": [
+    "Minnesota Wild at Chicago Blackhawks"
+   ]
+  },
+  {
+   "trend": "Fade teams off a blowout",
+   "market": "1P ML",
+   "record": "51-39",
+   "pct": "57%",
+   "games": 90,
+   "fits_tonight": [
+    "Vancouver Canucks at Boston Bruins"
+   ]
+  },
+  {
+   "trend": "Under: home underdog games",
+   "market": "Game O/U",
+   "record": "85-71",
+   "pct": "54%",
+   "games": 156,
+   "fits_tonight": [
+    "Minnesota Wild at Chicago Blackhawks"
+   ]
+  }
+ ],
+ "edge_plays": [],
+ "boxes": {
+  "stat_of_night": {
+   "sport": "nhl",
+   "number": "75%",
+   "line": "BOS Over the 1P total · 9-3 as favorites",
+   "text": "The Boston Bruins went Over the 1P total in 9 of 12 games as favorites."
+  },
+  "league_trend": {
+   "sport": "nhl",
+   "number": "77%",
+   "line": "Fade big underdogs · 1P ML · 24-7",
+   "text": "Fade big underdogs 24-7 this season; tonight it fits Minnesota Wild at Chicago Blackhawks and 1 more game.",
+   "id": "tier4:1p:ml:fade"
+  }
+ }
+}
