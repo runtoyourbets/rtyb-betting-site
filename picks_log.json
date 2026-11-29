@@ -18737,10 +18737,10 @@
     "market": "ml",
     "side": "away",
     "line": null,
-    "price": 120,
+    "price": 118,
     "title": "Magic 1Q ML",
-    "est": 0.5365,
-    "edge": 0.082,
+    "est": 0.5391,
+    "edge": 0.0804,
     "agree": 3,
     "sample": 18,
     "tier": "A",
@@ -18879,10 +18879,10 @@
     "market": "ml",
     "side": "away",
     "line": null,
-    "price": 194,
+    "price": 190,
     "title": "Pelicans 1Q ML",
-    "est": 0.4155,
-    "edge": 0.0753,
+    "est": 0.4185,
+    "edge": 0.0736,
     "agree": 2,
     "sample": 17,
     "tier": "A",
@@ -18972,10 +18972,10 @@
     "market": "ml",
     "side": "away",
     "line": null,
-    "price": 140,
+    "price": 136,
     "title": "Celtics 1H ML",
-    "est": 0.4806,
-    "edge": 0.064,
+    "est": 0.4849,
+    "edge": 0.0612,
     "agree": 3,
     "sample": 19,
     "tier": "A",
@@ -19146,6 +19146,52 @@
     "streakTeamName": "Lakers"
    },
    {
+    "id": "ncaab|401925821|1h|ml|away",
+    "game": "ncaab|401925821",
+    "date": "2026-11-29",
+    "sport": "ncaab",
+    "label": "NCAAB",
+    "slug": "college-basketball",
+    "start": "2026-11-29T20:00Z",
+    "seg": "1h",
+    "segTag": "1H",
+    "matchup": "Western Carolina @ Charlotte",
+    "href": "college-basketball/matchups/",
+    "market": "ml",
+    "side": "away",
+    "line": null,
+    "price": 280,
+    "title": "Western Carolina 1H ML",
+    "est": 0.3122,
+    "edge": 0.0491,
+    "agree": 3,
+    "sample": 7,
+    "tier": "C",
+    "tags": [
+     "Dog Hunter"
+    ],
+    "streak": 1,
+    "streakTeam": "western-carolina-catamounts",
+    "angles": [
+     [
+      "Charlotte\u2019s opponents 1H ML, Charlotte at home",
+      "2-1-1"
+     ],
+     [
+      "Western Carolina 1H ML, season",
+      "4-3"
+     ],
+     [
+      "Western Carolina 1H ML, last 8",
+      "4-3"
+     ]
+    ],
+    "info": null,
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "Western Carolina"
+   },
+   {
     "id": "nba|401910060|1h|ml|away",
     "game": "nba|401910060",
     "date": "2026-11-29",
@@ -19243,50 +19289,54 @@
     "streakTeamName": "Heat"
    },
    {
-    "id": "ncaab|401925821|1h|ml|away",
-    "game": "ncaab|401925821",
+    "id": "nba|401910053|1h|ml|away",
+    "game": "nba|401910053",
     "date": "2026-11-29",
-    "sport": "ncaab",
-    "label": "NCAAB",
-    "slug": "college-basketball",
-    "start": "2026-11-29T20:00Z",
+    "sport": "nba",
+    "label": "NBA",
+    "slug": "nba",
+    "start": "2026-11-29T22:00Z",
     "seg": "1h",
     "segTag": "1H",
-    "matchup": "Western Carolina @ Charlotte",
-    "href": "college-basketball/matchups/",
+    "matchup": "Suns @ Jazz",
+    "href": "nba/matchups/",
     "market": "ml",
     "side": "away",
     "line": null,
-    "price": 270,
-    "title": "Western Carolina 1H ML",
-    "est": 0.318,
-    "edge": 0.0477,
-    "agree": 3,
-    "sample": 7,
-    "tier": "C",
+    "price": -155,
+    "title": "Suns 1H ML",
+    "est": 0.6559,
+    "edge": 0.048,
+    "agree": 4,
+    "sample": 17,
+    "tier": "B",
     "tags": [
-     "Dog Hunter"
+     "Chalk Eater"
     ],
     "streak": 1,
-    "streakTeam": "western-carolina-catamounts",
+    "streakTeam": "phx",
     "angles": [
      [
-      "Charlotte\u2019s opponents 1H ML, Charlotte at home",
-      "2-1-1"
+      "Suns 1H ML, last 8",
+      "6-2"
      ],
      [
-      "Western Carolina 1H ML, season",
-      "4-3"
+      "Jazz\u2019s opponents 1H ML, Jazz at home",
+      "8-3"
      ],
      [
-      "Western Carolina 1H ML, last 8",
-      "4-3"
+      "Suns 1H ML on the road",
+      "5-3"
+     ],
+     [
+      "Suns 1H ML, season",
+      "10-7-1"
      ]
     ],
     "info": null,
     "status": "pending",
     "units": null,
-    "streakTeamName": "Western Carolina"
+    "streakTeamName": "Suns"
    },
    {
     "id": "nfl|401873091|1h|ats|home",
@@ -19338,57 +19388,6 @@
     "status": "pending",
     "units": null,
     "streakTeamName": "49ers"
-   },
-   {
-    "id": "nba|401910054|1h|total|under",
-    "game": "nba|401910054",
-    "date": "2026-11-29",
-    "sport": "nba",
-    "label": "NBA",
-    "slug": "nba",
-    "start": "2026-11-29T20:30Z",
-    "seg": "1h",
-    "segTag": "1H",
-    "matchup": "Heat @ Cavaliers",
-    "href": "nba/matchups/",
-    "market": "total",
-    "side": "under",
-    "line": 123.5,
-    "price": -108,
-    "title": "1H Under 123.5",
-    "est": 0.5647,
-    "edge": 0.0455,
-    "agree": 6,
-    "sample": 19,
-    "tier": "B",
-    "tags": [
-     "Under Grinder",
-     "Streak Rider"
-    ],
-    "streak": 5,
-    "streakTeam": "mia",
-    "angles": [
-     [
-      "Heat 1H unders, last 8 (123.5)",
-      "7-1"
-     ],
-     [
-      "Cavaliers 1H unders, season (123.5)",
-      "16-3"
-     ],
-     [
-      "Cavaliers 1H unders, last 8 (123.5)",
-      "6-2"
-     ],
-     [
-      "Cavaliers 1H unders at home (123.5)",
-      "7-3"
-     ]
-    ],
-    "info": "Avg 1H total in their games: Cavaliers 116.0 \u00b7 Heat 119.9",
-    "status": "pending",
-    "units": null,
-    "streakTeamName": "Heat"
    }
   ]
  }
