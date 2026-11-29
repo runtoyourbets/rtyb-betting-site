@@ -629,12 +629,12 @@
   },
   "nhl": {
    "away": "MIN",
-   "chip": "FADE BIG UNDERDOGS · GAME ML · 71% (95-38)",
+   "chip": "FADE BIG UNDERDOGS · 1P ML · 77% (24-7)",
    "home": "CHI",
    "id": "2026020428",
    "sport": "nhl",
    "start": "2026-11-29T19:00:00Z",
-   "trend": "Fade big underdogs (Game ML)"
+   "trend": "Fade big underdogs (1P ML)"
   }
  }
 }

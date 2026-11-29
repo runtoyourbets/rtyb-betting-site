@@ -192,7 +192,7 @@
    },
    {
     "label": "NHL · Minnesota Wild at Chicago Blackhawks · 2:00 PM ET",
-    "trends": 10,
+    "trends": 11,
     "value": "nhl:2026020428"
    },
    {
@@ -292,7 +292,7 @@
    },
    {
     "label": "NBA · Miami Heat at Cleveland Cavaliers · 3:30 PM ET",
-    "trends": 13,
+    "trends": 12,
     "value": "nba:401910054"
    },
    {
@@ -485,7 +485,7 @@
   "games": [
    {
     "label": "Miami Heat at Cleveland Cavaliers · 3:30 PM ET",
-    "trends": 13,
+    "trends": 12,
     "value": "nba:401910054"
    },
    {
@@ -1021,7 +1021,7 @@
   "games": [
    {
     "label": "Minnesota Wild at Chicago Blackhawks · 2:00 PM ET",
-    "trends": 10,
+    "trends": 11,
     "value": "nhl:2026020428"
    },
    {
