@@ -18769,6 +18769,52 @@
     "streakTeamName": "Magic"
    },
    {
+    "id": "ncaab|401917552|1h|ml|away",
+    "game": "ncaab|401917552",
+    "date": "2026-11-29",
+    "sport": "ncaab",
+    "label": "NCAAB",
+    "slug": "college-basketball",
+    "start": "2026-11-29T21:00Z",
+    "seg": "1h",
+    "segTag": "1H",
+    "matchup": "Portland @ Stanford",
+    "href": "college-basketball/matchups/",
+    "market": "ml",
+    "side": "away",
+    "line": null,
+    "price": 540,
+    "title": "Portland 1H ML",
+    "est": 0.2363,
+    "edge": 0.08,
+    "agree": 3,
+    "sample": 8,
+    "tier": "C",
+    "tags": [
+     "Dog Hunter"
+    ],
+    "streak": -2,
+    "streakTeam": "portland-pilots",
+    "angles": [
+     [
+      "Portland 1H ML on the road",
+      "3-1"
+     ],
+     [
+      "Portland 1H ML, season",
+      "5-3"
+     ],
+     [
+      "Portland 1H ML, last 8",
+      "5-3"
+     ]
+    ],
+    "info": null,
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "Portland"
+   },
+   {
     "id": "ncaab|401925866|1h|ml|away",
     "game": "ncaab|401925866",
     "date": "2026-11-29",
@@ -18859,52 +18905,6 @@
     "status": "pending",
     "units": null,
     "streakTeamName": "Pelicans"
-   },
-   {
-    "id": "ncaab|401917552|1h|ml|away",
-    "game": "ncaab|401917552",
-    "date": "2026-11-29",
-    "sport": "ncaab",
-    "label": "NCAAB",
-    "slug": "college-basketball",
-    "start": "2026-11-29T21:00Z",
-    "seg": "1h",
-    "segTag": "1H",
-    "matchup": "Portland @ Stanford",
-    "href": "college-basketball/matchups/",
-    "market": "ml",
-    "side": "away",
-    "line": null,
-    "price": 420,
-    "title": "Portland 1H ML",
-    "est": 0.2647,
-    "edge": 0.0724,
-    "agree": 3,
-    "sample": 8,
-    "tier": "C",
-    "tags": [
-     "Dog Hunter"
-    ],
-    "streak": -2,
-    "streakTeam": "portland-pilots",
-    "angles": [
-     [
-      "Portland 1H ML on the road",
-      "3-1"
-     ],
-     [
-      "Portland 1H ML, season",
-      "5-3"
-     ],
-     [
-      "Portland 1H ML, last 8",
-      "5-3"
-     ]
-    ],
-    "info": null,
-    "status": "pending",
-    "units": null,
-    "streakTeamName": "Portland"
    },
    {
     "id": "nfl|401873091|1h|ml|home",
