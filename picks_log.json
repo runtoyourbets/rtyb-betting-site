@@ -18719,5 +18719,564 @@
     "streakTeamName": "Arizona State"
    }
   ]
+ },
+ "2026-11-29": {
+  "plays": [
+   {
+    "id": "nba|401910055|1q|ml|away",
+    "game": "nba|401910055",
+    "date": "2026-11-29",
+    "sport": "nba",
+    "label": "NBA",
+    "slug": "nba",
+    "start": "2026-11-29T23:00Z",
+    "seg": "1q",
+    "segTag": "1Q",
+    "matchup": "Magic @ Pistons",
+    "href": "nba/matchups/",
+    "market": "ml",
+    "side": "away",
+    "line": null,
+    "price": 116,
+    "title": "Magic 1Q ML",
+    "est": 0.5418,
+    "edge": 0.0788,
+    "agree": 3,
+    "sample": 18,
+    "tier": "A",
+    "tags": [
+     "Dog Hunter"
+    ],
+    "streak": 2,
+    "streakTeam": "orl",
+    "angles": [
+     [
+      "Pistons\u2019s opponents 1Q ML, Pistons at home",
+      "7-0"
+     ],
+     [
+      "Magic 1Q ML, last 8",
+      "6-2"
+     ],
+     [
+      "Magic 1Q ML, season",
+      "10-8"
+     ]
+    ],
+    "info": null,
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "Magic"
+   },
+   {
+    "id": "ncaab|401917552|1h|ml|away",
+    "game": "ncaab|401917552",
+    "date": "2026-11-29",
+    "sport": "ncaab",
+    "label": "NCAAB",
+    "slug": "college-basketball",
+    "start": "2026-11-29T21:00Z",
+    "seg": "1h",
+    "segTag": "1H",
+    "matchup": "Portland @ Stanford",
+    "href": "college-basketball/matchups/",
+    "market": "ml",
+    "side": "away",
+    "line": null,
+    "price": 500,
+    "title": "Portland 1H ML",
+    "est": 0.2445,
+    "edge": 0.0778,
+    "agree": 3,
+    "sample": 8,
+    "tier": "C",
+    "tags": [
+     "Dog Hunter"
+    ],
+    "streak": -2,
+    "streakTeam": "portland-pilots",
+    "angles": [
+     [
+      "Portland 1H ML on the road",
+      "3-1"
+     ],
+     [
+      "Portland 1H ML, season",
+      "5-3"
+     ],
+     [
+      "Portland 1H ML, last 8",
+      "5-3"
+     ]
+    ],
+    "info": null,
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "Portland"
+   },
+   {
+    "id": "nba|401910058|1q|ml|away",
+    "game": "nba|401910058",
+    "date": "2026-11-29",
+    "sport": "nba",
+    "label": "NBA",
+    "slug": "nba",
+    "start": "2026-11-29T23:00Z",
+    "seg": "1q",
+    "segTag": "1Q",
+    "matchup": "Pelicans @ Trail Blazers",
+    "href": "nba/matchups/",
+    "market": "ml",
+    "side": "away",
+    "line": null,
+    "price": 186,
+    "title": "Pelicans 1Q ML",
+    "est": 0.4215,
+    "edge": 0.0719,
+    "agree": 2,
+    "sample": 17,
+    "tier": "A",
+    "tags": [
+     "Dog Hunter"
+    ],
+    "streak": 2,
+    "streakTeam": "no",
+    "angles": [
+     [
+      "Pelicans 1Q ML, last 8",
+      "4-3-1"
+     ],
+     [
+      "Pelicans 1Q ML on the road",
+      "4-3-1"
+     ]
+    ],
+    "info": null,
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "Pelicans"
+   },
+   {
+    "id": "nfl|401873091|1h|ml|home",
+    "game": "nfl|401873091",
+    "date": "2026-11-29",
+    "sport": "nfl",
+    "label": "NFL",
+    "slug": "nfl",
+    "start": "2026-11-29T21:25Z",
+    "seg": "1h",
+    "segTag": "1H",
+    "matchup": "Seahawks @ 49ers",
+    "href": "nfl/matchups/",
+    "market": "ml",
+    "side": "home",
+    "line": null,
+    "price": -104,
+    "title": "49ers 1H ML",
+    "est": 0.5786,
+    "edge": 0.0688,
+    "agree": 4,
+    "sample": 9,
+    "tier": "C",
+    "tags": [
+     "Dog Hunter",
+     "Streak Rider"
+    ],
+    "streak": 6,
+    "streakTeam": "sf",
+    "angles": [
+     [
+      "49ers 1H ML, season",
+      "9-0-1"
+     ],
+     [
+      "49ers 1H ML, last 8",
+      "7-0-1"
+     ],
+     [
+      "49ers 1H ML at home",
+      "5-0-1"
+     ],
+     [
+      "Seahawks\u2019s opponents 1H ML, Seahawks on the road",
+      "3-0-1"
+     ]
+    ],
+    "info": null,
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "49ers"
+   },
+   {
+    "id": "ncaab|401928808|1h|ml|away",
+    "game": "ncaab|401928808",
+    "date": "2026-11-29",
+    "sport": "ncaab",
+    "label": "NCAAB",
+    "slug": "college-basketball",
+    "start": "2026-11-29T19:00Z",
+    "seg": "1h",
+    "segTag": "1H",
+    "matchup": "North Dakota @ Green Bay",
+    "href": "college-basketball/matchups/",
+    "market": "ml",
+    "side": "away",
+    "line": null,
+    "price": 240,
+    "title": "North Dakota 1H ML",
+    "est": 0.3549,
+    "edge": 0.0608,
+    "agree": 2,
+    "sample": 8,
+    "tier": "C",
+    "tags": [
+     "Dog Hunter"
+    ],
+    "streak": -1,
+    "streakTeam": "north-dakota-fighting-hawks",
+    "angles": [
+     [
+      "North Dakota 1H ML, season",
+      "5-3"
+     ],
+     [
+      "North Dakota 1H ML, last 8",
+      "5-3"
+     ]
+    ],
+    "info": null,
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "North Dakota"
+   },
+   {
+    "id": "nba|401910052|1h|ml|away",
+    "game": "nba|401910052",
+    "date": "2026-11-29",
+    "sport": "nba",
+    "label": "NBA",
+    "slug": "nba",
+    "start": "2026-11-29T21:00Z",
+    "seg": "1h",
+    "segTag": "1H",
+    "matchup": "Celtics @ Spurs",
+    "href": "nba/matchups/",
+    "market": "ml",
+    "side": "away",
+    "line": null,
+    "price": 132,
+    "title": "Celtics 1H ML",
+    "est": 0.4894,
+    "edge": 0.0584,
+    "agree": 3,
+    "sample": 19,
+    "tier": "B",
+    "tags": [
+     "Dog Hunter"
+    ],
+    "streak": 2,
+    "streakTeam": "bos",
+    "angles": [
+     [
+      "Celtics 1H ML, season",
+      "14-5"
+     ],
+     [
+      "Celtics 1H ML on the road",
+      "8-3"
+     ],
+     [
+      "Celtics 1H ML, last 8",
+      "5-3"
+     ]
+    ],
+    "info": null,
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "Celtics"
+   },
+   {
+    "id": "nba|401910060|1h|total|over",
+    "game": "nba|401910060",
+    "date": "2026-11-29",
+    "sport": "nba",
+    "label": "NBA",
+    "slug": "nba",
+    "start": "2026-11-30T02:00Z",
+    "seg": "1h",
+    "segTag": "1H",
+    "matchup": "Timberwolves @ Kings",
+    "href": "nba/matchups/",
+    "market": "total",
+    "side": "over",
+    "line": 106.5,
+    "price": -115,
+    "title": "1H Over 106.5",
+    "est": 0.5903,
+    "edge": 0.0554,
+    "agree": 5,
+    "sample": 20,
+    "tier": "B",
+    "tags": [
+     "Over Lover"
+    ],
+    "streak": 2,
+    "streakTeam": "sac",
+    "angles": [
+     [
+      "Kings 1H overs, season (106.5)",
+      "17-1"
+     ],
+     [
+      "Kings 1H overs at home (106.5)",
+      "10-1"
+     ],
+     [
+      "Kings 1H overs, last 8 (106.5)",
+      "7-1"
+     ],
+     [
+      "Timberwolves 1H overs on the road (106.5)",
+      "5-2"
+     ]
+    ],
+    "info": "Avg 1H total in their games: Kings 118.5 \u00b7 Timberwolves 110.8",
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "Kings"
+   },
+   {
+    "id": "nfl|401873088|1h|ml|home",
+    "game": "nfl|401873088",
+    "date": "2026-11-29",
+    "sport": "nfl",
+    "label": "NFL",
+    "slug": "nfl",
+    "start": "2026-11-29T18:00Z",
+    "seg": "1h",
+    "segTag": "1H",
+    "matchup": "Giants @ Colts",
+    "href": "nfl/matchups/",
+    "market": "ml",
+    "side": "home",
+    "line": null,
+    "price": 175,
+    "title": "Colts 1H ML",
+    "est": 0.4155,
+    "edge": 0.0519,
+    "agree": 3,
+    "sample": 11,
+    "tier": "B",
+    "tags": [
+     "Dog Hunter",
+     "Early Bird"
+    ],
+    "streak": -1,
+    "streakTeam": "ind",
+    "angles": [
+     [
+      "Giants\u2019s opponents 1H ML, Giants on the road",
+      "3-0-1"
+     ],
+     [
+      "Colts 1H ML at home",
+      "3-2"
+     ],
+     [
+      "Colts 1H ML, season",
+      "6-5"
+     ]
+    ],
+    "info": null,
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "Colts"
+   },
+   {
+    "id": "ncaab|401924745|1h|ml|away",
+    "game": "ncaab|401924745",
+    "date": "2026-11-29",
+    "sport": "ncaab",
+    "label": "NCAAB",
+    "slug": "college-basketball",
+    "start": "2026-11-29T19:00Z",
+    "seg": "1h",
+    "segTag": "1H",
+    "matchup": "Quinnipiac @ Yale",
+    "href": "college-basketball/matchups/",
+    "market": "ml",
+    "side": "away",
+    "line": null,
+    "price": 250,
+    "title": "Quinnipiac 1H ML",
+    "est": 0.3338,
+    "edge": 0.0481,
+    "agree": 2,
+    "sample": 7,
+    "tier": "C",
+    "tags": [
+     "Dog Hunter"
+    ],
+    "streak": 1,
+    "streakTeam": "quinnipiac-bobcats",
+    "angles": [
+     [
+      "Quinnipiac 1H ML, season",
+      "4-3"
+     ],
+     [
+      "Quinnipiac 1H ML, last 8",
+      "4-3"
+     ]
+    ],
+    "info": null,
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "Quinnipiac"
+   },
+   {
+    "id": "ncaab|401925821|1h|ml|away",
+    "game": "ncaab|401925821",
+    "date": "2026-11-29",
+    "sport": "ncaab",
+    "label": "NCAAB",
+    "slug": "college-basketball",
+    "start": "2026-11-29T20:00Z",
+    "seg": "1h",
+    "segTag": "1H",
+    "matchup": "Western Carolina @ Charlotte",
+    "href": "college-basketball/matchups/",
+    "market": "ml",
+    "side": "away",
+    "line": null,
+    "price": 270,
+    "title": "Western Carolina 1H ML",
+    "est": 0.318,
+    "edge": 0.0477,
+    "agree": 3,
+    "sample": 7,
+    "tier": "C",
+    "tags": [
+     "Dog Hunter"
+    ],
+    "streak": 1,
+    "streakTeam": "western-carolina-catamounts",
+    "angles": [
+     [
+      "Charlotte\u2019s opponents 1H ML, Charlotte at home",
+      "2-1-1"
+     ],
+     [
+      "Western Carolina 1H ML, season",
+      "4-3"
+     ],
+     [
+      "Western Carolina 1H ML, last 8",
+      "4-3"
+     ]
+    ],
+    "info": null,
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "Western Carolina"
+   },
+   {
+    "id": "nba|401910060|1h|ml|away",
+    "game": "nba|401910060",
+    "date": "2026-11-29",
+    "sport": "nba",
+    "label": "NBA",
+    "slug": "nba",
+    "start": "2026-11-30T02:00Z",
+    "seg": "1h",
+    "segTag": "1H",
+    "matchup": "Timberwolves @ Kings",
+    "href": "nba/matchups/",
+    "market": "ml",
+    "side": "away",
+    "line": null,
+    "price": -230,
+    "title": "Timberwolves 1H ML",
+    "est": 0.7442,
+    "edge": 0.0472,
+    "agree": 3,
+    "sample": 19,
+    "tier": "B",
+    "tags": [
+     "Chalk Eater"
+    ],
+    "streak": -2,
+    "streakTeam": "min",
+    "angles": [
+     [
+      "Kings\u2019s opponents 1H ML, Kings at home",
+      "10-1"
+     ],
+     [
+      "Timberwolves 1H ML on the road",
+      "5-1-1"
+     ],
+     [
+      "Timberwolves 1H ML, season",
+      "14-5-1"
+     ]
+    ],
+    "info": null,
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "Timberwolves"
+   },
+   {
+    "id": "nfl|401873091|1h|ats|home",
+    "game": "nfl|401873091",
+    "date": "2026-11-29",
+    "sport": "nfl",
+    "label": "NFL",
+    "slug": "nfl",
+    "start": "2026-11-29T21:25Z",
+    "seg": "1h",
+    "segTag": "1H",
+    "matchup": "Seahawks @ 49ers",
+    "href": "nfl/matchups/",
+    "market": "ats",
+    "side": "home",
+    "line": 0.5,
+    "price": -124,
+    "title": "49ers 1H +0.5",
+    "est": 0.6003,
+    "edge": 0.0467,
+    "agree": 4,
+    "sample": 10,
+    "tier": "B",
+    "tags": [
+     "Dog Hunter",
+     "Streak Rider"
+    ],
+    "streak": 10,
+    "streakTeam": "sf",
+    "angles": [
+     [
+      "49ers 1H ATS at +0.5, season",
+      "10-0"
+     ],
+     [
+      "49ers 1H ATS at +0.5, last 8",
+      "8-0"
+     ],
+     [
+      "49ers 1H ATS at +0.5 at home",
+      "6-0"
+     ],
+     [
+      "Seahawks\u2019s opponents 1H ATS at +0.5, Seahawks on the road",
+      "4-0"
+     ]
+    ],
+    "info": "49ers avg 1H margin at home: +10.8",
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "49ers"
+   }
+  ]
  }
 }

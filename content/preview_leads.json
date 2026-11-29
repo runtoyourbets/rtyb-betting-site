@@ -580,5 +580,61 @@
    "start": "2026-11-29T03:00:00Z",
    "trend": "EDM has gone BTTS No"
   }
+ },
+ "2026-11-29": {
+  "all": {
+   "away": "sea",
+   "chip": "SF WON 1H · 9 OF 10",
+   "home": "sf",
+   "id": "401873091",
+   "sport": "nfl",
+   "start": "2026-11-29T21:25Z",
+   "trend": "SF has won the 1st half"
+  },
+  "nba": {
+   "away": "bos",
+   "chip": "BOS UNDER 1Q TOTAL · 14 OF 19",
+   "home": "sa",
+   "id": "401910052",
+   "sport": "nba",
+   "start": "2026-11-29T21:00Z",
+   "trend": "BOS has gone Under the 1st quarter total"
+  },
+  "ncaab": {
+   "away": "niagara-purple-eagles",
+   "chip": "OVER: BACK-TO-BACK GAMES · GAME O/U · 61% (63-40)",
+   "home": "maine-black-bears",
+   "id": "401923306",
+   "sport": "ncaab",
+   "start": "2026-11-29T17:00Z",
+   "trend": "Over: back-to-back games (Game O/U)"
+  },
+  "ncaaf": {
+   "away": "indiana-hoosiers",
+   "chip": "IU UNDER 1H TOTAL · 11 OF 12",
+   "home": "ucla-bruins",
+   "id": "401869534",
+   "sport": "ncaaf",
+   "start": "2026-12-06T01:00Z",
+   "trend": "IU has gone Under the 1st half total"
+  },
+  "nfl": {
+   "away": "sea",
+   "chip": "SF WON 1H · 9 OF 10",
+   "home": "sf",
+   "id": "401873091",
+   "sport": "nfl",
+   "start": "2026-11-29T21:25Z",
+   "trend": "SF has won the 1st half"
+  },
+  "nhl": {
+   "away": "MIN",
+   "chip": "FADE BIG UNDERDOGS · 1P ML · 77% (24-7)",
+   "home": "CHI",
+   "id": "2026020428",
+   "sport": "nhl",
+   "start": "2026-11-29T19:00:00Z",
+   "trend": "Fade big underdogs (1P ML)"
+  }
  }
 }
