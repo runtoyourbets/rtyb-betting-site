@@ -165,8 +165,9 @@ class StreaksTrendsTest(unittest.TestCase):
         html = self.page(c)
         self.assertIn('Lost 1H · 10 straight', html)
         self.assertNotIn('12 straight', html)
-        self.assertIn('SAC · 1', html)
-        self.assertIn('BOS · 0', html)
+        self.assertIn('SAC</span> · 1', html)
+        self.assertIn('BOS</span> · 0', html)
+        self.assertIn('<a class="gm-team" href="../../../nba/teams/sac/"><span class="mx-tm">', html)   # the streak row's team: logo, linked
         self.assertIn('No active streaks of 3 or more.', html)
         self.assertIn('All NBA streaks', html)
 
@@ -214,8 +215,8 @@ class SideBySideH2HLogsTest(unittest.TestCase):
     def test_head_to_head_names_the_winner(self):
         self.assertIn('id="mx-h2h"', self.html)
         self.assertIn('11/20/26', self.html)
-        self.assertIn('at BOS', self.html)
-        self.assertIn('25-31</span> <span class="mx-tag mx-t-team">BOS</span>', self.html)   # BOS won the 1Q
+        self.assertIn('<span class="mx-at">at <a class="gm-team" href="../../../nba/teams/bos/">', self.html)
+        self.assertIn('25-31</span> <a class="gm-team" href="../../../nba/teams/bos/"><span class="mx-tm"><span class="team-badge"', self.html)   # BOS won the 1Q: its logo, linked
         self.assertNotIn('0 of 1', self.html)
 
     def test_game_logs_last_six_and_more_link(self):

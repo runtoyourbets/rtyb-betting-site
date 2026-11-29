@@ -116,6 +116,14 @@
     return '<span class="team-badge" style="width:' + size + 'px;height:' + size + 'px;background:#' + hex + ';color:' + fg +
       ';font-size:' + Math.max(8, Math.round(size * (c.length > 3 ? 0.27 : 0.34))) + 'px">' + esc(c) + '</span>';
   }
+  // a team anywhere on the page: its logo and code, linked to its team page (Chris, Nov 28)
+  function teamChip(ctx, slug, size) {
+    return teamLink(ctx, slug, '<span class="mx-tm">' + badge(ctx, slug, size || 18) + '<span class="mx-tcode">' + esc(code(ctx, slug)) + '</span></span>');
+  }
+  // a pill's team: its logo then the name (desktop) / code (phones); a button can't hold a link
+  function pillTeam(ctx, slug, codeOnly) {
+    return '<span class="mx-ptm">' + badge(ctx, slug, 16) + (codeOnly ? esc(code(ctx, slug)) : nameHtml(ctx, slug)) + '</span>';
+  }
   function teamLink(ctx, slug, inner) {
     var u = teamUrl(ctx, slug);
     return u ? '<a class="gm-team" href="' + u + '">' + inner + '</a>' : '<span class="gm-team">' + inner + '</span>';
@@ -316,7 +324,8 @@
       } else {
         var links = [a, b].map(function(t) {
           var n = nextGame(ctx, t), u = n && pairUrl(ctx, n.g.away, n.g.home);
-          return u ? '<a href="' + u + '">' + esc(code(ctx, t)) + ' next: ' + esc(n.g.away === t ? '@ ' : 'vs ') + esc(code(ctx, n.g.away === t ? n.g.home : n.g.away)) + ' &rarr;</a>' : '';
+          var o = n && (n.g.away === t ? n.g.home : n.g.away);
+          return u ? '<span class="mx-nx">' + teamChip(ctx, t, 16) + ' next: ' + esc(n.g.away === t ? '@ ' : 'vs ') + badge(ctx, o, 16) + ' <a href="' + u + '">' + esc(code(ctx, o)) + ' matchup &rarr;</a></span>' : '';
         }).filter(Boolean).join('');
         strip = '<div class="mx-strip"><span>No more meetings scheduled this season</span>' + (links ? '<span class="mx-strip-links">' + links + '</span>' : '') + '</div>';
       }
@@ -421,7 +430,7 @@
     return '<table class="mc-grid mx-ogrid" style="--mc-n:' + ms.length + '">' + head + '<tbody>' + rows + '</tbody></table>' + three + books +
       '<p class="mx-sub">Best price across the books we track. Tap a price for every book, the opening line first.</p>';
   }
-  function teamCellHtml(ctx, slug) { return '<span class="mx-tc">' + badge(ctx, slug, 22) + '<span class="mx-tcode">' + esc(code(ctx, slug)) + '</span></span>'; }
+  function teamCellHtml(ctx, slug) { return '<span class="mx-tc">' + teamChip(ctx, slug, 22) + '</span>'; }
   // CLOSING LINES & RESULT: the segment score, the closing line in each
   // cell; the side that won tinted green (Over / Yes / YRFI warm, Under / No /
   // NRFI purple, as on Matchups); finished segments FINAL
@@ -585,12 +594,12 @@
     if (!by[order[0]].length && !by[order[1]].length) return '';
     var body = order.map(function(t, i) {
       var rows = by[t].map(function(s) {
-        return '<li class="mx-stk"><span class="sk-len ' + heatCls(s.n) + '">' + s.n + '</span>' + badge(ctx, t, 20) +
-          '<span class="mx-tcode">' + esc(code(ctx, t)) + '</span><span class="mx-stk-w">' + esc(stkWhat(ctx, s)) + ' · ' + s.n + ' straight</span></li>';
+        return '<li class="mx-stk"><span class="sk-len ' + heatCls(s.n) + '">' + s.n + '</span>' + teamChip(ctx, t, 20) +
+          '<span class="mx-stk-w">' + esc(stkWhat(ctx, s)) + ' · ' + s.n + ' straight</span></li>';
       }).join('');
       return pane('stk', t, i === 0, rows ? '<ul class="mx-list">' + rows + '</ul>' : '<p class="mx-none">No active streaks of ' + min + ' or more.</p>');
     }).join('');
-    var p = pills('stk', order.map(function(t) { return [t, esc(code(ctx, t)) + ' · ' + by[t].length]; }), order[0]);
+    var p = pills('stk', order.map(function(t) { return [t, pillTeam(ctx, t, true) + ' · ' + by[t].length]; }), order[0]);
     var name = { ncaab: 'College Basketball', ncaaf: 'College Football' }[ctx.sport] || ctx.label;
     return section('streaks', 'Streaks', '<div class="mx-card">' + body + '</div>', { pills: p, link: [ctx.root + ctx.slug + '/streaks/', 'All ' + name + ' streaks'] });
   }
@@ -620,7 +629,7 @@
           var run = m === 'ml3' ? null : streakOf(seq), n = 0;
           if (m === 'ml3') { for (var i = seq.length - 1; i >= 0 && (seq[i] === 'T' || seq[i] === 'P'); i--) n++; }
           var stN = m === 'ml3' ? n : run ? run.n : 0;
-          lines.push({ rate: ln.rate, html: '<li class="mx-tline">' + badge(ctx, slug, 18) + '<span class="mx-tcode">' + esc(code(ctx, slug)) + '</span>' +
+          lines.push({ rate: ln.rate, html: '<li class="mx-tline">' + teamChip(ctx, slug, 18) +
             '<span class="mx-tw">' + esc(sideWords(ctx, k, m, ln.kind)) + '</span><span class="mx-tp">' + pct0(pr) + ' <span class="mx-rec nw">(' + px + '-' + (ln.y - px) + ')</span></span>' +
             (stN >= 3 ? '<span class="mt-streak ' + heatCls(stN) + '">' + stN + ' straight</span>' : '') + '</li>' });
         });
@@ -650,7 +659,7 @@
       if (segs.indexOf(c.seg) === -1 || (COLLEGE[ctx.sport] && c.mk === 'ml')) return;
       var who = r.side ? code(ctx, g[r.side]) + ' ' : '', bet = r.side ? mktTag(ctx, c.seg, c.mk) : (SEG_TAG[c.seg] || c.seg) + ' ' + (r.label || r.bet || '');
       var key = who + bet;
-      if (!groups[key]) { groups[key] = { key: key, label: (who + bet).trim(), cards: [] }; order.push(key); }
+      if (!groups[key]) { groups[key] = { key: key, label: (who + bet).trim(), team: r.side ? g[r.side] : null, bet: bet, cards: [] }; order.push(key); }
       if (!groups[key].cards.some(function(y) { return y.id === c.id; })) groups[key].cards.push(c);
     });
     return order.map(function(k) { return groups[k]; }).sort(function(p, q) { return q.cards.length - p.cards.length; });
@@ -673,7 +682,7 @@
     }
     if (lt.length) {
       var lk = lt.map(function(t, i) { return 'l' + i; });
-      body += '<div class="mx-tsub"><h3 class="mx-h3">League Trends</h3>' + pills('lt', lt.map(function(t, i) { return [lk[i], esc(t.label) + ' · ' + t.cards.length]; }), lk[0]) + '</div>' +
+      body += '<div class="mx-tsub"><h3 class="mx-h3">League Trends</h3>' + pills('lt', lt.map(function(t, i) { return [lk[i], (t.team ? pillTeam(ctx, t.team, true) + ' ' + esc(t.bet) : esc(t.label)) + ' · ' + t.cards.length]; }), lk[0]) + '</div>' +
         lt.map(function(t, i) {
           return pane('lt', lk[i], i === 0, '<div class="mx-lgrid">' + t.cards.map(function(c) {
             var rec = c.mk === 'ml3' && c.avg != null ? 'Hit ' + c.w + ' of ' + (c.w + c.l) : pct0(c.rate) + ' <span class="mx-rec nw">(' + c.w + '-' + c.l + ')</span>';
@@ -777,7 +786,7 @@
       return markets(ctx.sport, k).some(function(m) { return agg(ga, t[0], k, m, 'all').gp || agg(gb, t[1], k, m, 'all').gp; });
     });
     if (!ks.length) return '';
-    var head = '<div class="mx-sbs-h"><span class="mx-sw mx-sw-a">' + badge(ctx, t[0], 20) + nameHtml(ctx, t[0]) + '</span><span class="mx-sw mx-sw-h">' + nameHtml(ctx, t[1]) + badge(ctx, t[1], 20) + '</span></div>';
+    var head = '<div class="mx-sbs-h"><span class="mx-sw mx-sw-a">' + teamLink(ctx, t[0], badge(ctx, t[0], 20) + nameHtml(ctx, t[0])) + '</span><span class="mx-sw mx-sw-h">' + teamLink(ctx, t[1], nameHtml(ctx, t[1]) + badge(ctx, t[1], 20)) + '</span></div>';
     var panes = ks.map(function(k, i) {
       var blocks = markets(ctx.sport, k).map(function(m) {
         var xa = agg(ga, t[0], k, m, 'all'), xb = agg(gb, t[1], k, m, 'all');
@@ -811,7 +820,7 @@
       var sc = r.sc, home = slug ? g.home === slug : false;
       if (!slug) {
         var w = sc[0] > sc[1] ? g.away : sc[1] > sc[0] ? g.home : null;
-        return '<span class="nw">' + sc[0] + '-' + sc[1] + '</span> ' + (w ? tag('team', code(ctx, w)) : tag('T', 'T'));
+        return '<span class="nw">' + sc[0] + '-' + sc[1] + '</span> ' + (w ? teamChip(ctx, w, 16) : tag('T', 'T'));
       }
       var mine = home ? sc[1] : sc[0], theirs = home ? sc[0] : sc[1], res = mine > theirs ? 'W' : mine < theirs ? 'L' : 'T';
       return '<span class="nw">' + mine + '-' + theirs + '</span> ' + tag(res, res);
@@ -820,7 +829,7 @@
       if (!o.ats || !r.ats || r.ats === 'NA') return '-';
       if (!slug) {
         var cov = r.ats === 'W' ? 'away' : r.ats === 'L' ? 'home' : null, ln = o.ats.away || {};
-        return '<span class="nw">' + esc(code(ctx, g.away) + ' ' + signed(ln.line)) + '</span> ' + (cov ? tag('team', code(ctx, g[cov])) : tag('P', 'P'));
+        return '<span class="nw">' + esc(code(ctx, g.away) + ' ' + signed(ln.line)) + '</span> ' + (cov ? teamChip(ctx, g[cov], 16) : tag('P', 'P'));
       }
       var h = g.home === slug, mine2 = (o.ats[h ? 'home' : 'away'] || {}).line, x = h ? flipRes(r.ats) : r.ats;
       return '<span class="nw">' + esc(signed(mine2)) + '</span> ' + tag(x === 'W' || x === 'L' ? x : 'P', x === 'W' || x === 'L' ? x : 'P');
@@ -843,10 +852,10 @@
       var ms = logMarkets(ctx, k), game = k === 'game';
       var head = '<tr><th scope="col">Game</th>' + ms.map(function(m) { return '<th scope="col">' + esc(colName(ctx, k, m)) + '</th>'; }).join('') + (game ? '' : '<th scope="col" class="mx-fin">Final</th>') + '</tr>';
       var rows = meets.map(function(x) {
-        var g = x.g, fs = g.as != null && g.hs != null ? code(ctx, g.away) + ' ' + g.as + '-' + g.hs + ' ' + code(ctx, g.home) : '';
-        return '<tr><td class="mx-gcol"><span class="mx-d">' + esc(mdy(x.d)) + '</span><span class="mx-at">at ' + esc(code(ctx, g.home)) + '</span>' +
-          (game || !fs ? '' : '<span class="mx-fin-m">' + esc(fs) + '</span>') + '</td>' +
-          ms.map(function(m) { return '<td>' + marketCell(ctx, g, k, m, null) + '</td>'; }).join('') + (game ? '' : '<td class="mx-fin">' + esc(fs) + '</td>') + '</tr>';
+        var g = x.g, fs = g.as != null && g.hs != null ? teamChip(ctx, g.away, 16) + ' <span class="nw">' + g.as + '-' + g.hs + '</span> ' + teamChip(ctx, g.home, 16) : '';
+        return '<tr><td class="mx-gcol"><span class="mx-d">' + esc(mdy(x.d)) + '</span><span class="mx-at">at ' + teamChip(ctx, g.home, 14) + '</span>' +
+          (game || !fs ? '' : '<span class="mx-fin-m">' + fs + '</span>') + '</td>' +
+          ms.map(function(m) { return '<td>' + marketCell(ctx, g, k, m, null) + '</td>'; }).join('') + (game ? '' : '<td class="mx-fin">' + fs + '</td>') + '</tr>';
       }).join('');
       return pane('h2h', k, i === 0, '<table class="mx-tbl"><thead>' + head + '</thead><tbody>' + rows + '</tbody></table>');
     }).join('');
@@ -869,7 +878,7 @@
         var head = '<tr><th scope="col">Date</th><th scope="col">Opp</th>' + ms.map(function(m) { return '<th scope="col">' + esc(colName(ctx, k, m)) + '</th>'; }).join('') + '</tr>';
         var rows = list.map(function(x) {
           var g = x.g, home = g.home === slug, opp = home ? g.away : g.home;
-          return '<tr><td class="mx-d">' + esc(mdy(x.d)) + '</td><td class="nw">' + (neutral(g) ? 'vs ' : home ? 'vs ' : 'at ') + esc(code(ctx, opp)) + '</td>' +
+          return '<tr><td class="mx-d">' + esc(mdy(x.d)) + '</td><td class="nw">' + (neutral(g) ? 'vs ' : home ? 'vs ' : 'at ') + teamChip(ctx, opp, 16) + '</td>' +
             ms.map(function(m) { return '<td>' + marketCell(ctx, g, k, m, slug) + '</td>'; }).join('') + '</tr>';
         }).join('');
         return pane('lgs', k, i === 0, '<table class="mx-tbl mx-log"><thead>' + head + '</thead><tbody>' + rows + '</tbody></table>');
@@ -878,7 +887,7 @@
       return pane('lgt', slug, ti === 0, inner + (url ? '<p class="mx-link"><a href="' + url + '#tmLog">More &rarr;</a></p>' : '') +
         (teamFinals(ctx, slug).last ? '<p class="mx-sub">Last season (no game yet this season).</p>' : ''));
     }).join('');
-    var tp = pills('lgt', t.map(function(slug) { return [slug, nameHtml(ctx, slug)]; }), t[0]);
+    var tp = pills('lgt', t.map(function(slug) { return [slug, pillTeam(ctx, slug)]; }), t[0]);
     return section('logs', 'Game Logs', '<div class="mx-card"><div class="mx-pillrow">' + tp + segPills(ctx, 'lgs', ks) + '</div>' + body + '</div>');
   }
   register('logs', gameLogs, true);
@@ -942,7 +951,7 @@
       return pane('spt', slug, ti === 0, inner);
     }).join('');
     if (!any) return section('spots', 'Situational Spots', '<div class="mx-card"><p class="mx-none">No situational edges for tonight&rsquo;s spot.</p></div>', { nav: 'Spots' });
-    var tp = pills('spt', t.map(function(slug) { return [slug, nameHtml(ctx, slug)]; }), t[0]);
+    var tp = pills('spt', t.map(function(slug) { return [slug, pillTeam(ctx, slug)]; }), t[0]);
     var mp = '<div class="mx-spm">' + pills('spm', ms.map(function(m) { return [SM[m.id], esc(mktName(ctx.sport, ks[0], SM[m.id]))]; }), SM[ms[0].id]) + '</div>';
     var legend = '<p class="mx-legend"><span class="mx-heat mx-hot">60%+</span><span class="mx-heat mx-cold">40% or less</span><span>Only spots that apply tonight · 5+ games</span></p>';
     return section('spots', 'Situational Spots', '<div class="mx-card"><div class="mx-pillrow">' + tp + segPills(ctx, 'sps', ks) + mp + '</div>' + body + legend + '</div>', { nav: 'Spots' });
@@ -1048,7 +1057,7 @@
       }).join('');
       return pane('glt', slug, ti === 0, inner);
     }).join('');
-    var tp = pills('glt', t.map(function(slug) { return [slug, nameHtml(ctx, slug)]; }), t[0]);
+    var tp = pills('glt', t.map(function(slug) { return [slug, pillTeam(ctx, slug)]; }), t[0]);
     return section('starters', 'Goalies', '<div class="mx-card"><div class="mx-pillrow">' + tp + segPills(ctx, 'gls', ks) + '</div>' + body +
       '<p class="mx-sub">This season&rsquo;s starts. Records count only games with a line for the market; units at the closing price.</p></div>');
   }
@@ -1060,7 +1069,7 @@
       var p = starterOf(ctx, g, side), hand = p && p.throws ? (p.throws === 'L' ? 'LHP' : 'RHP') : '';
       var stt = '';   // no Probable / Confirmed tag: the goalies' logic (Chris, Nov 28)
       return '<div class="mx-card mx-sp"><span class="mx-hand' + (hand ? '' : ' mx-hand-none') + '">' + esc(hand || 'TBD') + '</span><div class="mx-sp-who">' +
-        '<span class="mx-sp-team">' + badge(ctx, g[side], 20) + nameHtml(ctx, g[side]) + '</span><span class="mx-sp-name">' + esc(p ? p.name || p.last : 'TBD') + '</span>' + stt + '</div></div>';
+        '<span class="mx-sp-team">' + teamLink(ctx, g[side], badge(ctx, g[side], 20) + nameHtml(ctx, g[side])) + '</span><span class="mx-sp-name">' + esc(p ? p.name || p.last : 'TBD') + '</span>' + stt + '</div></div>';
     }).join('');
     return section('starters', 'Starting Pitchers', '<div class="mx-sps">' + cards + '</div>', { nav: 'Pitchers' });
   }
