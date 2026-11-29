@@ -1138,7 +1138,7 @@ def write_picks_pages(bare):
                 'section': 'picks', 'desc': html_lib.escape(f"{sports.seo_name(sp)} picks from Run To Your Bets.")}
         body = f'<div class="pk-none"><p class="fr-empty">{PICKS_NONE}</p></div>'
         out = render_page(bare, 'sport', '', meta=meta, sport=sp, sport_body=body)
-        if NOINDEX not in out:
+        if 'name="robots"' not in out:
             out = out.replace('</title>', '</title>\n' + NOINDEX, 1)
         write_light(out, sports.picks_path(sp).strip('/') + '/')
 
