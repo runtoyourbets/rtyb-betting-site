@@ -880,7 +880,9 @@
         var head = '<tr><th scope="col">Date</th><th scope="col">Opp</th>' + ms.map(function(m) { return '<th scope="col">' + esc(colName(ctx, k, m)) + '</th>'; }).join('') + '</tr>';
         var rows = list.map(function(x) {
           var g = x.g, home = g.home === slug, opp = home ? g.away : g.home;
-          return '<tr><td class="mx-d">' + esc(mdy(x.d)) + '</td><td class="nw">' + (neutral(g) ? 'vs ' : home ? 'vs ' : 'at ') + teamChip(ctx, opp, 16) + '</td>' +
+          // each game links to its own matchup page (Chris, Nov 28: a game in a log links to its matchup)
+          var gu = pairUrl(ctx, g.away, g.home);
+          return '<tr><td class="mx-d">' + (gu ? '<a href="' + gu + '">' + esc(mdy(x.d)) + '</a>' : esc(mdy(x.d))) + '</td><td class="nw">' + (neutral(g) ? 'vs ' : home ? 'vs ' : 'at ') + teamChip(ctx, opp, 16) + '</td>' +
             ms.map(function(m) { return '<td>' + marketCell(ctx, g, k, m, slug) + '</td>'; }).join('') + '</tr>';
         }).join('');
         return pane('lgs', k, i === 0, '<table class="mx-tbl mx-log"><thead>' + head + '</thead><tbody>' + rows + '</tbody></table>');
