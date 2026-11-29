@@ -158,11 +158,12 @@ class HubTest(unittest.TestCase):
                     self.assertEqual(html.count('stc-go'), 2)
                     self.assertIn(f'href="__ROOT__{sports.section_path(sp, current).lstrip("/")}" aria-current="page"', html)
 
-    def test_the_sport_row_has_six_items_on_every_sport(self):
+    def test_the_sport_row_has_seven_items_on_every_sport(self):
+        # Streaks joined the row (Chris, Nov 29)
         for sp in sports.SPORTS:
             with self.subTest(sp['key']):
                 row = nav.sport_row('/', sp, 'streaks')
-                self.assertEqual(re.findall(r'class="hr2-link[^"]*"[^>]*>([^<]+)<', row), ['Picks', 'Matchups', 'Odds', 'Trends', 'Stats', 'Teams'])
+                self.assertEqual(re.findall(r'class="hr2-link[^"]*"[^>]*>([^<]+)<', row), ['Picks', 'Matchups', 'Odds', 'Trends', 'Streaks', 'Stats', 'Teams'])
 
     def test_full_run_flag_matches_sport_js(self):
         flag = re.search(r'var PREMIUM = \{[^}]*\bfullRun: (true|false)', SRC).group(1)
