@@ -17686,8 +17686,8 @@
      ]
     ],
     "info": "76ers avg 1H margin on the road: +5.2",
-    "status": "pending",
-    "units": null,
+    "status": "L",
+    "units": -1.0,
     "streakTeamName": "76ers"
    },
    {
@@ -17961,8 +17961,8 @@
      ]
     ],
     "info": null,
-    "status": "pending",
-    "units": null,
+    "status": "L",
+    "units": -1.0,
     "streakTeamName": "76ers"
    },
    {
@@ -18146,8 +18146,8 @@
      ]
     ],
     "info": null,
-    "status": "pending",
-    "units": null,
+    "status": "L",
+    "units": -1.0,
     "streakTeamName": "Nevada"
    },
    {
@@ -18488,8 +18488,8 @@
      ]
     ],
     "info": null,
-    "status": "pending",
-    "units": null,
+    "status": "W",
+    "units": 3.2,
     "streakTeamName": "Auburn"
    },
    {
