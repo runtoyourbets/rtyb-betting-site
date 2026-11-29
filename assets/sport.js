@@ -4779,7 +4779,7 @@
     var open = SKF.watchMore, shown = open ? list : list.slice(0, SK_WATCH);
     var body = list.length ? '<div class="sk-wgrid">' + skRows(shown, function(x) { return skLine(x.s, x.sub); }) + '</div>' +
       (list.length > SK_WATCH ? '<button type="button" class="sk-more" data-sk-wmore="1">' + (open ? 'Show less' : 'Show all ' + list.length) + '</button>' : '')
-      : '<p class="tp-none">No streaks of 5 or more on the line for these picks.</p>';
+      : '<p class="tp-none">No streaks of ' + (SK.min_tonight || 3) + ' or more on the line for these picks.</p>';
     return skHead('In Play ' + (SK.weekly ? (SK_DATE ? t.label : 'This Week') : t.mode === 'next' || SK_DATE ? skDayLabel(t.day) : 'Today'), skSorts('data-sk-wsort', SKF.wsort)) + '<div class="st-card sk-card sk-plain">' + body + '</div>';
   }
   function skRunning() {
