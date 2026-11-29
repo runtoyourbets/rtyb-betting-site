@@ -142,12 +142,12 @@
    },
    {
     "label": "NCAAB · Loyola Chicago at Massachusetts · 1:00 PM ET",
-    "trends": 6,
+    "trends": 7,
     "value": "ncaab:401927392"
    },
    {
     "label": "NCAAB · Memphis at Dayton · 1:00 PM ET",
-    "trends": 2,
+    "trends": 3,
     "value": "ncaab:401911189"
    },
    {
@@ -187,7 +187,7 @@
    },
    {
     "label": "NCAAB · Canisius at UIC · 1:30 PM ET",
-    "trends": 3,
+    "trends": 4,
     "value": "ncaab:401920280"
    },
    {
@@ -197,42 +197,42 @@
    },
    {
     "label": "NCAAB · Central Connecticut at Fairfield · 2:00 PM ET",
-    "trends": 7,
+    "trends": 8,
     "value": "ncaab:401924764"
    },
    {
     "label": "NCAAB · Davidson at Florida Atlantic · 2:00 PM ET",
-    "trends": 7,
+    "trends": 8,
     "value": "ncaab:401923263"
    },
    {
     "label": "NCAAB · Howard at Charleston · 2:00 PM ET",
-    "trends": 4,
+    "trends": 5,
     "value": "ncaab:401926815"
    },
    {
     "label": "NCAAB · IU Indianapolis at Tulsa · 2:00 PM ET",
-    "trends": 3,
+    "trends": 4,
     "value": "ncaab:401925866"
    },
    {
     "label": "NCAAB · New Hampshire at Holy Cross · 2:00 PM ET",
-    "trends": 5,
+    "trends": 6,
     "value": "ncaab:401921288"
    },
    {
     "label": "NCAAB · NJIT at Sacred Heart · 2:00 PM ET",
-    "trends": 2,
+    "trends": 3,
     "value": "ncaab:401920869"
    },
    {
     "label": "NCAAB · North Dakota at Green Bay · 2:00 PM ET",
-    "trends": 4,
+    "trends": 5,
     "value": "ncaab:401928808"
    },
    {
     "label": "NCAAB · Quinnipiac at Yale · 2:00 PM ET",
-    "trends": 3,
+    "trends": 4,
     "value": "ncaab:401924745"
    },
    {
@@ -242,17 +242,17 @@
    },
    {
     "label": "NCAAB · UL Monroe at Tulane · 2:00 PM ET",
-    "trends": 2,
+    "trends": 3,
     "value": "ncaab:401917984"
    },
    {
     "label": "NCAAB · Utah State at New Mexico · 2:00 PM ET",
-    "trends": 8,
+    "trends": 9,
     "value": "ncaab:401924898"
    },
    {
     "label": "NCAAB · West Georgia at South Carolina Upstate · 2:00 PM ET",
-    "trends": 7,
+    "trends": 8,
     "value": "ncaab:401917905"
    },
    {
@@ -272,17 +272,17 @@
    },
    {
     "label": "NCAAB · Eastern Washington at Wyoming · 3:00 PM ET",
-    "trends": 4,
+    "trends": 5,
     "value": "ncaab:401920722"
    },
    {
     "label": "NCAAB · Maryland Eastern Shore at Longwood · 3:00 PM ET",
-    "trends": 5,
+    "trends": 6,
     "value": "ncaab:401922049"
    },
    {
     "label": "NCAAB · Tennessee State at Oklahoma State · 3:00 PM ET",
-    "trends": 2,
+    "trends": 3,
     "value": "ncaab:401919043"
    },
    {
@@ -292,17 +292,17 @@
    },
    {
     "label": "NBA · Miami Heat at Cleveland Cavaliers · 3:30 PM ET",
-    "trends": 13,
+    "trends": 15,
     "value": "nba:401910054"
    },
    {
     "label": "NCAAB · South Florida at Saint Louis · 3:30 PM ET",
-    "trends": 3,
+    "trends": 4,
     "value": "ncaab:401911255"
    },
    {
     "label": "NBA · Boston Celtics at San Antonio Spurs · 4:00 PM ET",
-    "trends": 16,
+    "trends": 18,
     "value": "nba:401910052"
    },
    {
@@ -312,7 +312,7 @@
    },
    {
     "label": "NCAAB · Grambling at Southern Miss · 4:00 PM ET",
-    "trends": 3,
+    "trends": 4,
     "value": "ncaab:401928390"
    },
    {
@@ -322,12 +322,12 @@
    },
    {
     "label": "NCAAB · Iona at Bryant · 4:00 PM ET",
-    "trends": 6,
+    "trends": 7,
     "value": "ncaab:401921192"
    },
    {
     "label": "NCAAB · Morehead State at East Tennessee State · 4:00 PM ET",
-    "trends": 8,
+    "trends": 9,
     "value": "ncaab:401920965"
    },
    {
@@ -337,27 +337,27 @@
    },
    {
     "label": "NCAAB · Portland at Stanford · 4:00 PM ET",
-    "trends": 4,
+    "trends": 5,
     "value": "ncaab:401917552"
    },
    {
     "label": "NCAAB · Queens University at Houston · 4:00 PM ET",
-    "trends": 3,
+    "trends": 4,
     "value": "ncaab:401922232"
    },
    {
     "label": "NCAAB · Tarleton State at Texas Southern · 4:00 PM ET",
-    "trends": 3,
+    "trends": 4,
     "value": "ncaab:401929368"
    },
    {
     "label": "NCAAB · UTSA at SIU Edwardsville · 4:00 PM ET",
-    "trends": 3,
+    "trends": 4,
     "value": "ncaab:401926145"
    },
    {
     "label": "NCAAB · William & Mary at James Madison · 4:00 PM ET",
-    "trends": 3,
+    "trends": 4,
     "value": "ncaab:401918456"
    },
    {
@@ -382,7 +382,7 @@
    },
    {
     "label": "NBA · Phoenix Suns at Utah Jazz · 5:00 PM ET",
-    "trends": 14,
+    "trends": 15,
     "value": "nba:401910053"
    },
    {
@@ -392,7 +392,7 @@
    },
    {
     "label": "NCAAB · Nicholls at Texas State · 5:00 PM ET",
-    "trends": 3,
+    "trends": 4,
     "value": "ncaab:401925067"
    },
    {
@@ -402,7 +402,7 @@
    },
    {
     "label": "NBA · Atlanta Hawks at New York Knicks · 6:00 PM ET",
-    "trends": 15,
+    "trends": 17,
     "value": "nba:401910056"
    },
    {
@@ -417,12 +417,12 @@
    },
    {
     "label": "NBA · Orlando Magic at Detroit Pistons · 6:00 PM ET",
-    "trends": 16,
+    "trends": 18,
     "value": "nba:401910055"
    },
    {
     "label": "NCAAB · South Dakota State at Fresno State · 6:00 PM ET",
-    "trends": 11,
+    "trends": 12,
     "value": "ncaab:401929182"
    },
    {
@@ -447,12 +447,12 @@
    },
    {
     "label": "NBA · LA Clippers at Golden State Warriors · 8:30 PM ET",
-    "trends": 16,
+    "trends": 17,
     "value": "nba:401910059"
    },
    {
     "label": "NBA · Minnesota Timberwolves at Sacramento Kings · 9:00 PM ET",
-    "trends": 17,
+    "trends": 19,
     "value": "nba:401910060"
    }
   ],
@@ -485,12 +485,12 @@
   "games": [
    {
     "label": "Miami Heat at Cleveland Cavaliers · 3:30 PM ET",
-    "trends": 13,
+    "trends": 15,
     "value": "nba:401910054"
    },
    {
     "label": "Boston Celtics at San Antonio Spurs · 4:00 PM ET",
-    "trends": 16,
+    "trends": 18,
     "value": "nba:401910052"
    },
    {
@@ -500,12 +500,12 @@
    },
    {
     "label": "Phoenix Suns at Utah Jazz · 5:00 PM ET",
-    "trends": 14,
+    "trends": 15,
     "value": "nba:401910053"
    },
    {
     "label": "Atlanta Hawks at New York Knicks · 6:00 PM ET",
-    "trends": 15,
+    "trends": 17,
     "value": "nba:401910056"
    },
    {
@@ -520,17 +520,17 @@
    },
    {
     "label": "Orlando Magic at Detroit Pistons · 6:00 PM ET",
-    "trends": 16,
+    "trends": 18,
     "value": "nba:401910055"
    },
    {
     "label": "LA Clippers at Golden State Warriors · 8:30 PM ET",
-    "trends": 16,
+    "trends": 17,
     "value": "nba:401910059"
    },
    {
     "label": "Minnesota Timberwolves at Sacramento Kings · 9:00 PM ET",
-    "trends": 17,
+    "trends": 19,
     "value": "nba:401910060"
    }
   ],
@@ -646,12 +646,12 @@
    },
    {
     "label": "Loyola Chicago at Massachusetts · 1:00 PM ET",
-    "trends": 6,
+    "trends": 7,
     "value": "ncaab:401927392"
    },
    {
     "label": "Memphis at Dayton · 1:00 PM ET",
-    "trends": 2,
+    "trends": 3,
     "value": "ncaab:401911189"
    },
    {
@@ -661,47 +661,47 @@
    },
    {
     "label": "Canisius at UIC · 1:30 PM ET",
-    "trends": 3,
+    "trends": 4,
     "value": "ncaab:401920280"
    },
    {
     "label": "Central Connecticut at Fairfield · 2:00 PM ET",
-    "trends": 7,
+    "trends": 8,
     "value": "ncaab:401924764"
    },
    {
     "label": "Davidson at Florida Atlantic · 2:00 PM ET",
-    "trends": 7,
+    "trends": 8,
     "value": "ncaab:401923263"
    },
    {
     "label": "Howard at Charleston · 2:00 PM ET",
-    "trends": 4,
+    "trends": 5,
     "value": "ncaab:401926815"
    },
    {
     "label": "IU Indianapolis at Tulsa · 2:00 PM ET",
-    "trends": 3,
+    "trends": 4,
     "value": "ncaab:401925866"
    },
    {
     "label": "New Hampshire at Holy Cross · 2:00 PM ET",
-    "trends": 5,
+    "trends": 6,
     "value": "ncaab:401921288"
    },
    {
     "label": "NJIT at Sacred Heart · 2:00 PM ET",
-    "trends": 2,
+    "trends": 3,
     "value": "ncaab:401920869"
    },
    {
     "label": "North Dakota at Green Bay · 2:00 PM ET",
-    "trends": 4,
+    "trends": 5,
     "value": "ncaab:401928808"
    },
    {
     "label": "Quinnipiac at Yale · 2:00 PM ET",
-    "trends": 3,
+    "trends": 4,
     "value": "ncaab:401924745"
    },
    {
@@ -711,17 +711,17 @@
    },
    {
     "label": "UL Monroe at Tulane · 2:00 PM ET",
-    "trends": 2,
+    "trends": 3,
     "value": "ncaab:401917984"
    },
    {
     "label": "Utah State at New Mexico · 2:00 PM ET",
-    "trends": 8,
+    "trends": 9,
     "value": "ncaab:401924898"
    },
    {
     "label": "West Georgia at South Carolina Upstate · 2:00 PM ET",
-    "trends": 7,
+    "trends": 8,
     "value": "ncaab:401917905"
    },
    {
@@ -741,17 +741,17 @@
    },
    {
     "label": "Eastern Washington at Wyoming · 3:00 PM ET",
-    "trends": 4,
+    "trends": 5,
     "value": "ncaab:401920722"
    },
    {
     "label": "Maryland Eastern Shore at Longwood · 3:00 PM ET",
-    "trends": 5,
+    "trends": 6,
     "value": "ncaab:401922049"
    },
    {
     "label": "Tennessee State at Oklahoma State · 3:00 PM ET",
-    "trends": 2,
+    "trends": 3,
     "value": "ncaab:401919043"
    },
    {
@@ -761,12 +761,12 @@
    },
    {
     "label": "South Florida at Saint Louis · 3:30 PM ET",
-    "trends": 3,
+    "trends": 4,
     "value": "ncaab:401911255"
    },
    {
     "label": "Grambling at Southern Miss · 4:00 PM ET",
-    "trends": 3,
+    "trends": 4,
     "value": "ncaab:401928390"
    },
    {
@@ -776,12 +776,12 @@
    },
    {
     "label": "Iona at Bryant · 4:00 PM ET",
-    "trends": 6,
+    "trends": 7,
     "value": "ncaab:401921192"
    },
    {
     "label": "Morehead State at East Tennessee State · 4:00 PM ET",
-    "trends": 8,
+    "trends": 9,
     "value": "ncaab:401920965"
    },
    {
@@ -791,27 +791,27 @@
    },
    {
     "label": "Portland at Stanford · 4:00 PM ET",
-    "trends": 4,
+    "trends": 5,
     "value": "ncaab:401917552"
    },
    {
     "label": "Queens University at Houston · 4:00 PM ET",
-    "trends": 3,
+    "trends": 4,
     "value": "ncaab:401922232"
    },
    {
     "label": "Tarleton State at Texas Southern · 4:00 PM ET",
-    "trends": 3,
+    "trends": 4,
     "value": "ncaab:401929368"
    },
    {
     "label": "UTSA at SIU Edwardsville · 4:00 PM ET",
-    "trends": 3,
+    "trends": 4,
     "value": "ncaab:401926145"
    },
    {
     "label": "William & Mary at James Madison · 4:00 PM ET",
-    "trends": 3,
+    "trends": 4,
     "value": "ncaab:401918456"
    },
    {
@@ -821,7 +821,7 @@
    },
    {
     "label": "Nicholls at Texas State · 5:00 PM ET",
-    "trends": 3,
+    "trends": 4,
     "value": "ncaab:401925067"
    },
    {
@@ -831,7 +831,7 @@
    },
    {
     "label": "South Dakota State at Fresno State · 6:00 PM ET",
-    "trends": 11,
+    "trends": 12,
     "value": "ncaab:401929182"
    },
    {
