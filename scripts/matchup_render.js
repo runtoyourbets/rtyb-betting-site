@@ -930,14 +930,26 @@
           }).join('');
         }).join('');
         var intro = names.length ? '<p class="mx-sub">' + esc(code(ctx, slug)) + ' tonight: ' + esc(names.join(', ')) + '.</p>' : '';
-        return pane('sps', k, ki === 0, intro + '<table class="mx-tbl mx-spots"><thead>' + head + '</thead><tbody>' + rows + '</tbody></table>');
+        // phones: one market at a time (the section's market pills), a line per spot: its name, one heat cell
+        var phone = ms.map(function(m, mi) {
+          return pane('spm', SM[m.id], mi === 0, order.map(function(n) {
+            return '<p class="mx-pgrp">' + esc(n) + '</p>' + groups[n].map(function(xr) {
+              var v = xr.agg[m.id], cell = !v || !(v.a + v.b) ? heat(null, '-')
+                : heat(v.a / (v.a + v.b), pctTxt(v.a / (v.a + v.b)) + ' <span class="mx-rec nw">(' + v.a + '-' + v.b + (v.p ? '-' + v.p : '') + ')</span>');
+              return '<div class="mx-prow"><span class="mx-pname">' + esc(E.label(xr.row, k)) + ' <span class="mx-rec">(' + xr.agg.gp + ')</span></span>' + cell + '</div>';
+            }).join('');
+          }).join(''));
+        }).join('');
+        return pane('sps', k, ki === 0, intro + '<table class="mx-tbl mx-spots"><thead>' + head + '</thead><tbody>' + rows + '</tbody></table>' +
+          '<div class="mx-spots-p">' + phone + '</div>');
       }).join('');
       return pane('spt', slug, ti === 0, inner);
     }).join('');
     if (!any) return section('spots', 'Situational Spots', '<div class="mx-card"><p class="mx-none">No situational edges for tonight&rsquo;s spot.</p></div>', { nav: 'Spots' });
     var tp = pills('spt', t.map(function(slug) { return [slug, nameHtml(ctx, slug)]; }), t[0]);
+    var mp = '<div class="mx-spm">' + pills('spm', ms.map(function(m) { return [SM[m.id], esc(mktName(ctx.sport, ks[0], SM[m.id]))]; }), SM[ms[0].id]) + '</div>';
     var legend = '<p class="mx-legend"><span class="mx-heat mx-hot">60%+</span><span class="mx-heat mx-cold">40% or less</span><span>Only spots that apply tonight · 5+ games</span></p>';
-    return section('spots', 'Situational Spots', '<div class="mx-card"><div class="mx-pillrow">' + tp + segPills(ctx, 'sps', ks) + '</div>' + body + legend + '</div>', { nav: 'Spots' });
+    return section('spots', 'Situational Spots', '<div class="mx-card"><div class="mx-pillrow">' + tp + segPills(ctx, 'sps', ks) + mp + '</div>' + body + legend + '</div>', { nav: 'Spots' });
   }
   register('spots', spotsSec, true);
 

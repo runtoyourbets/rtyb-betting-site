@@ -3787,6 +3787,18 @@ __THEME_HEAD__
   @media (max-width: 640px) { .mx-sps { grid-template-columns: 1fr; } }
   /* 12. About this matchup */
   .mx-about p { margin: 0; max-width: 760px; font-family: var(--ff-body); font-size: var(--fs-body); line-height: 1.6; color: var(--text); }
+  /* Situational Spots on phones: one market at a time, a line per spot */
+  .mx-spm, .mx-spots-p { display: none; }
+  .mx-prow { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 0; border-top: 1px solid var(--border-soft); font-family: var(--ff-body); font-size: var(--fs-body); color: var(--text); }
+  .mx-pgrp + .mx-prow { border-top: 0; }
+  .mx-prow .mx-heat { flex: 0 0 auto; white-space: nowrap; }
+  .mx-pname { min-width: 0; }
+  .mx-pgrp { margin: 12px 0 2px; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: var(--ls-label); color: var(--title-text); }
+  @media (max-width: 640px) {
+    .mx-spots { display: none; }
+    .mx-spots-p, .mx-spm { display: block; }
+    .mx-spm { flex-basis: 100%; }
+  }
   /* phones: the sticky "Jump to" menu (no sideways scrolling); 44px pills */
   .mx-jump { display: none; }
   @media (max-width: 640px) {
