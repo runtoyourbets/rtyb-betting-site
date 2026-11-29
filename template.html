@@ -1386,6 +1386,16 @@ __THEME_HEAD__
   .st-sec-head h2 { font-family: var(--ff-display); font-size: var(--fs-section); font-weight: var(--fw-section); text-transform: uppercase; letter-spacing: 0.04em; display: flex; align-items: center; gap: 6px; }
   .st-ctl { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .st-ctl .seg-toggle { margin-bottom: 0; }
+  /* a Stats section's pill rows under its heading (Chris, Nov 29): Segment, Range, % | Units, market */
+  .st-rows { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin: 0 0 12px; }
+  .st-rows .seg-toggle { margin-bottom: 0; flex-wrap: wrap; }
+  .st-row-range { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  /* % | Units: the cards show one */
+  .st-v-pct .st-row:not(.st-stat) .st-u, .st-v-units .st-row:not(.st-stat) .st-pct { display: none; }
+  .st-v-pct .st-row:not(.st-stat), .st-v-units .st-row:not(.st-stat) { grid-template-columns: 1.4fr 1.2fr 1fr; }
+  @media (max-width: 480px) { .st-v-pct .st-row:not(.st-stat), .st-v-units .st-row:not(.st-stat) { grid-template-columns: minmax(0, 1fr) 70px 62px; } }
+  /* Splits: segments on one row, the ranges under them */
+  .sit-bar { flex-direction: column; align-items: flex-start; }
   .st-sec-sub { margin: -4px 0 10px; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
   .st-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: stretch; }
   .st-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
