@@ -18723,6 +18723,52 @@
  "2026-11-29": {
   "plays": [
    {
+    "id": "ncaab|401917552|1h|ml|away",
+    "game": "ncaab|401917552",
+    "date": "2026-11-29",
+    "sport": "ncaab",
+    "label": "NCAAB",
+    "slug": "college-basketball",
+    "start": "2026-11-29T21:00Z",
+    "seg": "1h",
+    "segTag": "1H",
+    "matchup": "Portland @ Stanford",
+    "href": "college-basketball/matchups/",
+    "market": "ml",
+    "side": "away",
+    "line": null,
+    "price": 550,
+    "title": "Portland 1H ML",
+    "est": 0.2344,
+    "edge": 0.0805,
+    "agree": 3,
+    "sample": 8,
+    "tier": "C",
+    "tags": [
+     "Dog Hunter"
+    ],
+    "streak": -2,
+    "streakTeam": "portland-pilots",
+    "angles": [
+     [
+      "Portland 1H ML on the road",
+      "3-1"
+     ],
+     [
+      "Portland 1H ML, season",
+      "5-3"
+     ],
+     [
+      "Portland 1H ML, last 8",
+      "5-3"
+     ]
+    ],
+    "info": null,
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "Portland"
+   },
+   {
     "id": "nba|401910055|1q|ml|away",
     "game": "nba|401910055",
     "date": "2026-11-29",
@@ -18767,52 +18813,6 @@
     "status": "pending",
     "units": null,
     "streakTeamName": "Magic"
-   },
-   {
-    "id": "ncaab|401917552|1h|ml|away",
-    "game": "ncaab|401917552",
-    "date": "2026-11-29",
-    "sport": "ncaab",
-    "label": "NCAAB",
-    "slug": "college-basketball",
-    "start": "2026-11-29T21:00Z",
-    "seg": "1h",
-    "segTag": "1H",
-    "matchup": "Portland @ Stanford",
-    "href": "college-basketball/matchups/",
-    "market": "ml",
-    "side": "away",
-    "line": null,
-    "price": 540,
-    "title": "Portland 1H ML",
-    "est": 0.2363,
-    "edge": 0.08,
-    "agree": 3,
-    "sample": 8,
-    "tier": "C",
-    "tags": [
-     "Dog Hunter"
-    ],
-    "streak": -2,
-    "streakTeam": "portland-pilots",
-    "angles": [
-     [
-      "Portland 1H ML on the road",
-      "3-1"
-     ],
-     [
-      "Portland 1H ML, season",
-      "5-3"
-     ],
-     [
-      "Portland 1H ML, last 8",
-      "5-3"
-     ]
-    ],
-    "info": null,
-    "status": "pending",
-    "units": null,
-    "streakTeamName": "Portland"
    },
    {
     "id": "ncaab|401925866|1h|ml|away",
@@ -19018,10 +19018,10 @@
     "market": "ml",
     "side": "away",
     "line": null,
-    "price": 220,
+    "price": 228,
     "title": "North Dakota 1H ML",
-    "est": 0.3694,
-    "edge": 0.0569,
+    "est": 0.3634,
+    "edge": 0.0585,
     "agree": 2,
     "sample": 8,
     "tier": "C",
@@ -19110,10 +19110,10 @@
     "market": "ml",
     "side": "away",
     "line": null,
-    "price": 280,
+    "price": 300,
     "title": "Western Carolina 1H ML",
-    "est": 0.3122,
-    "edge": 0.0491,
+    "est": 0.3016,
+    "edge": 0.0516,
     "agree": 3,
     "sample": 7,
     "tier": "C",
@@ -19140,6 +19140,48 @@
     "status": "pending",
     "units": null,
     "streakTeamName": "Western Carolina"
+   },
+   {
+    "id": "ncaab|401924745|1h|ml|away",
+    "game": "ncaab|401924745",
+    "date": "2026-11-29",
+    "sport": "ncaab",
+    "label": "NCAAB",
+    "slug": "college-basketball",
+    "start": "2026-11-29T19:00Z",
+    "seg": "1h",
+    "segTag": "1H",
+    "matchup": "Quinnipiac @ Yale",
+    "href": "college-basketball/matchups/",
+    "market": "ml",
+    "side": "away",
+    "line": null,
+    "price": 260,
+    "title": "Quinnipiac 1H ML",
+    "est": 0.3273,
+    "edge": 0.0496,
+    "agree": 2,
+    "sample": 7,
+    "tier": "C",
+    "tags": [
+     "Dog Hunter"
+    ],
+    "streak": 1,
+    "streakTeam": "quinnipiac-bobcats",
+    "angles": [
+     [
+      "Quinnipiac 1H ML, season",
+      "4-3"
+     ],
+     [
+      "Quinnipiac 1H ML, last 8",
+      "4-3"
+     ]
+    ],
+    "info": null,
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "Quinnipiac"
    },
    {
     "id": "nfl|401873088|1h|ml|home",
@@ -19237,56 +19279,6 @@
     "status": "pending",
     "units": null,
     "streakTeamName": "Suns"
-   },
-   {
-    "id": "nba|401910051|1q|ml|away",
-    "game": "nba|401910051",
-    "date": "2026-11-29",
-    "sport": "nba",
-    "label": "NBA",
-    "slug": "nba",
-    "start": "2026-11-29T21:00Z",
-    "seg": "1q",
-    "segTag": "1Q",
-    "matchup": "Lakers @ Grizzlies",
-    "href": "nba/matchups/",
-    "market": "ml",
-    "side": "away",
-    "line": null,
-    "price": -142,
-    "title": "Lakers 1Q ML",
-    "est": 0.6345,
-    "edge": 0.0477,
-    "agree": 4,
-    "sample": 17,
-    "tier": "B",
-    "tags": [
-     "Chalk Eater"
-    ],
-    "streak": 2,
-    "streakTeam": "lal",
-    "angles": [
-     [
-      "Lakers 1Q ML on the road",
-      "7-1-1"
-     ],
-     [
-      "Lakers 1Q ML, last 8",
-      "6-1-1"
-     ],
-     [
-      "Lakers 1Q ML, season",
-      "13-4-2"
-     ],
-     [
-      "Grizzlies\u2019s opponents 1Q ML, Grizzlies at home",
-      "5-4"
-     ]
-    ],
-    "info": null,
-    "status": "pending",
-    "units": null,
-    "streakTeamName": "Lakers"
    }
   ]
  }
