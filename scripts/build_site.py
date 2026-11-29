@@ -765,7 +765,11 @@ def team_detail_html(sport, team, teams=None):
     html = team_bodies(sport).get(key) or ''
     if not html:
         html = f'<div class="section-empty">No {esc(sport["label"])} games tracked yet.</div>'
-    return (team_picker(sport, team, teams or [team]) + f'<div id="tmBody">{html}</div>'
+    st, doc = season_info(sport)
+    state = 'off' if st['layout'] == 'off' else 'early' if st['key'] == 'early' else ''
+    attrs = (f' data-team="{esc(key)}" data-season="{state}" data-season-year="{esc(str((doc or {}).get("seasonLabel") or ""))}"'
+             f' data-opening="{esc(st.get("opening") or "")}"')
+    return (team_picker(sport, team, teams or [team]) + f'<div id="tmBody"{attrs}>{html}</div>'
             + f'<script src="__ROOT__/assets/matchup.js?v={h2h.script_version()}" defer></script>')
 
 
