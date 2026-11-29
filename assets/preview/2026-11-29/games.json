@@ -292,7 +292,7 @@
    },
    {
     "label": "NBA · Miami Heat at Cleveland Cavaliers · 3:30 PM ET",
-    "trends": 12,
+    "trends": 13,
     "value": "nba:401910054"
    },
    {
@@ -377,7 +377,7 @@
    },
    {
     "label": "NHL · Vancouver Canucks at Boston Bruins · 5:00 PM ET",
-    "trends": 12,
+    "trends": 13,
     "value": "nhl:2026020429"
    },
    {
@@ -485,7 +485,7 @@
   "games": [
    {
     "label": "Miami Heat at Cleveland Cavaliers · 3:30 PM ET",
-    "trends": 12,
+    "trends": 13,
     "value": "nba:401910054"
    },
    {
@@ -1026,7 +1026,7 @@
    },
    {
     "label": "Vancouver Canucks at Boston Bruins · 5:00 PM ET",
-    "trends": 12,
+    "trends": 13,
     "value": "nhl:2026020429"
    }
   ],
