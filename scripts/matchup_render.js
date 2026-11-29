@@ -904,17 +904,14 @@
       var inner = ks.map(function(k, ki) {
         var fit = {};
         E.nextFits(k, slug, g.id).forEach(function(r) { fit[r.id] = r; });
-        var groups = {}, names = [], seen = {};
+        var groups = {};
         E.teamTable(k, slug).forEach(function(G) {
           G.rows.forEach(function(xr) {
             if (!fit[xr.row.id] || xr.agg.gp < 5) return;
             var name = SPOT_GROUP[G.group.id] || G.group.label || 'Other';
             (groups[name] = groups[name] || []).push(xr);
-            var w = E.label(xr.row, k).replace(/\s*\(.*\)$/, '');
-            if (!seen[w]) { seen[w] = 1; names.push(w.charAt(0).toLowerCase() + w.slice(1)); }
           });
         });
-        // the intro (above): the spots shown, in words ("TEN tonight: early · 1:00 ET, vs. teams over .500, after a loss.")
         var order = SPOT_ORDER.filter(function(n) { return groups[n]; }).concat(Object.keys(groups).filter(function(n) { return SPOT_ORDER.indexOf(n) === -1; }));
         if (!order.length) return pane('sps', k, ki === 0, '<p class="mx-none">No situational edges for tonight&rsquo;s spot.</p>');
         any = true;
@@ -929,7 +926,6 @@
             }).join('') + '</tr>';
           }).join('');
         }).join('');
-        var intro = names.length ? '<p class="mx-sub">' + esc(code(ctx, slug)) + ' tonight: ' + esc(names.join(', ')) + '.</p>' : '';
         // phones: one market at a time (the section's market pills), a line per spot: its name, one heat cell
         var phone = ms.map(function(m, mi) {
           return pane('spm', SM[m.id], mi === 0, order.map(function(n) {
@@ -940,7 +936,7 @@
             }).join('');
           }).join(''));
         }).join('');
-        return pane('sps', k, ki === 0, intro + '<table class="mx-tbl mx-spots"><thead>' + head + '</thead><tbody>' + rows + '</tbody></table>' +
+        return pane('sps', k, ki === 0, '<table class="mx-tbl mx-spots"><thead>' + head + '</thead><tbody>' + rows + '</tbody></table>' +
           '<div class="mx-spots-p">' + phone + '</div>');
       }).join('');
       return pane('spt', slug, ti === 0, inner);
