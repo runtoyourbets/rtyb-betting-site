@@ -18346,8 +18346,8 @@
      ]
     ],
     "info": null,
-    "status": "pending",
-    "units": null,
+    "status": "W",
+    "units": 1.16,
     "streakTeamName": "Loyola Marymount"
    },
    {
@@ -18714,8 +18714,8 @@
      ]
     ],
     "info": null,
-    "status": "pending",
-    "units": null,
+    "status": "L",
+    "units": -1.0,
     "streakTeamName": "Arizona State"
    }
   ]
