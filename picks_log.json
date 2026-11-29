@@ -19091,8 +19091,8 @@
      ]
     ],
     "info": null,
-    "status": "pending",
-    "units": null,
+    "status": "L",
+    "units": -1.0,
     "streakTeamName": "Celtics"
    },
    {
@@ -19534,8 +19534,8 @@
      ]
     ],
     "info": "Celtics avg 1H margin on the road: +10.3",
-    "status": "pending",
-    "units": null,
+    "status": "W",
+    "units": 0.8696,
     "streakTeamName": "Celtics"
    },
    {
