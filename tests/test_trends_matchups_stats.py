@@ -103,7 +103,10 @@ class NoGamesTest(unittest.TestCase):
 class StatsTest(unittest.TestCase):
     def test_leaders(self):
         js = read('assets', 'sport.js')
-        self.assertIn("stSection('leaders', 'Leaders', pills, body)", js)
+        self.assertIn("stSectionRows('leaders', 'Leaders', (rows || '') + pills, body)", js)
+        # each Stats section's pills under its heading: Segment, Range, % | Units (Chris, Nov 29)
+        self.assertIn("parts.view) out += row('Show', 'data-ss-view', [['pct', '%'], ['units', 'Units']], st.view)", js)
+        self.assertIn("ssRows('statsScoring', c, {})", js)
         self.assertIn('var LEAD_MK = null, LEAD_MIN = 10;', js)
         self.assertIn("statsUrl() + '#leaders\">All leaders &rarr;</a>", js)
 
