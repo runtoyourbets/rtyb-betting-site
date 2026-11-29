@@ -18392,8 +18392,8 @@
      ]
     ],
     "info": "Houston avg 1Q margin at home: +8.2",
-    "status": "pending",
-    "units": null,
+    "status": "W",
+    "units": 1.2,
     "streakTeamName": "Houston"
    },
    {
@@ -18580,8 +18580,8 @@
      ]
     ],
     "info": null,
-    "status": "pending",
-    "units": null,
+    "status": "P",
+    "units": 0.0,
     "streakTeamName": "NY Islanders"
    },
    {
@@ -18672,8 +18672,8 @@
      ]
     ],
     "info": null,
-    "status": "pending",
-    "units": null,
+    "status": "W",
+    "units": 0.7407,
     "streakTeamName": "Houston"
    },
    {
