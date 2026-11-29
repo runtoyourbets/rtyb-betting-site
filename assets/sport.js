@@ -3029,12 +3029,12 @@
   // games), strongest first, with its current streak of 3+
   var MT_MAX = 4;
   function mktHead(k, m) {
-    var t = k === 'game' ? 'Game' : seg(k).tag;
+    var t = segTag(k);
     if (m === 'total') return t + (k === 'game' && periodFamily() ? ' Total' : ' O/U' + (D.sport === 'nhl' ? ' 1.5' : ''));
     return t + ' ' + ({ ml: 'ML', ml3: 'Tie · 3-Way', ats: spreadWord(), btts: 'BTTS', rfi: 'NRFI' }[m] || m);
   }
   function sideWord(m, kind, k) {
-    var t = seg(k).tag;
+    var t = segTag(k);
     if (m === 'ml') return (kind === 'W' ? 'Won ' : 'Lost ') + t;
     if (m === 'ats') return t + ' ATS ' + (kind === 'W' ? 'W' : 'L');
     if (m === 'total') return kind === 'O' ? 'Over' : 'Under';
@@ -3051,6 +3051,9 @@
   // Heavyweights (both win / cover), Dumpster Fire (both lose / miss),
   // Mismatch (one of each); totals, BTTS and NRFI Fireworks (both Over / Yes),
   // Lockdown (both Under / No), Tug of War (they disagree)
+  // a game on Matchup Trends: a line in the segment; the 2nd Half's is only
+  // set at halftime, so before then its Game line counts (Chris, Nov 29)
+  function mtLined(g, k) { return lined(g, k) || (k === '2h' && lined(g, 'game')); }
   function mtLabelId(m, x) {
     if (!x || !x.away || !x.home) return null;
     if (m === 'total' || m === 'btts' || m === 'rfi') return x.away !== x.home ? 'tug_of_war' : x.away === HIT[m] ? 'fireworks' : 'lockdown';
@@ -3128,7 +3131,7 @@
           // moneyline / spread: the team's own record and win (cover) rate,
           // a losing team's too ("Game ML 22% (6-21)"); totals, BTTS and NRFI
           // the side they lean to ("1Q Under 70% (7-3)")
-          var side2 = m === 'ml' || m === 'ats', word = side2 ? (k === 'game' ? 'Game' : seg(k).tag) + (m === 'ml' ? ' ML' : ' ATS') : stkWord(m, ln.kind, k);
+          var side2 = m === 'ml' || m === 'ats', word = side2 ? segTag(k) + (m === 'ml' ? ' ML' : ' ATS') : stkWord(m, ln.kind, k);
           var px = side2 ? ln.a : ln.x, pr = side2 ? ln.a / ln.y : ln.rate;
           lines.push({ rate: ln.rate, html: '<div class="mt-line">' + teamLink(slug, badge(slug, 18) + '<b>' + esc(tcode(slug)) + '</b>') +
             '<span class="mt-side">' + esc(word) + '</span>' +
@@ -3166,7 +3169,7 @@
       var first = null;
       trSegs().some(function(sg) {
         return trMkts(sg.key).some(function(x) {
-          var hit = o.games.some(function(g) { return lined(g, sg.key) && matchupItems(g, [sg.key], o.before, o.past, x[1]).length; });
+          var hit = o.games.some(function(g) { return mtLined(g, sg.key) && matchupItems(g, [sg.key], o.before, o.past, x[1]).length; });
           if (hit) first = [sg.key, x[1]];
           return hit;
         });
@@ -3174,8 +3177,8 @@
       if (first) { st.seg = first[0]; st.mkt = first[1]; }
     }
     var ks = trKeys(st.seg), lbl = st.lbl || 'all';
-    var games = o.games.filter(function(g) { return ks.some(function(k) { return lined(g, k); }); });
-    var per = games.map(function(g) { return { g: g, items: matchupItems(g, ks.filter(function(k) { return lined(g, k); }), o.before, o.past, st.mkt) }; });
+    var games = o.games.filter(function(g) { return ks.some(function(k) { return mtLined(g, k); }); });
+    var per = games.map(function(g) { return { g: g, items: matchupItems(g, ks.filter(function(k) { return mtLined(g, k); }), o.before, o.past, st.mkt) }; });
     var counts = {};
     per.forEach(function(x) { MT_ORDER.forEach(function(id) { if (x.items.some(function(i) { return i.id === id; })) counts[id] = (counts[id] || 0) + 1; }); });
     var labels = TR.tips.matchup_labels || {};
@@ -3225,7 +3228,7 @@
     return ms.sort(function(a, b) { return order.indexOf(a[1]) - order.indexOf(b[1]); });
   }
   function stkWord(m, kind, k) {
-    var t = k === 'game' ? 'Game' : seg(k).tag;
+    var t = segTag(k);
     if (m === 'ml' || m === 'ml3') return kind === 'W' ? 'Won ' + t : kind === 'T' ? 'Tied ' + t : 'Lost ' + t;
     if (m === 'ats') return t + ' ATS ' + (kind === 'W' ? 'W' : 'L');
     if (m === 'total') return t + ' ' + (kind === 'O' ? 'Over' : 'Under') + (D.sport === 'nhl' && k !== 'game' ? ' 1.5' : '');
