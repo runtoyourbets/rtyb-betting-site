@@ -1121,10 +1121,26 @@ def write_previews(template, now_utc):
             write_stub(preview.page_dir(key, day), target)
     for sp in sports.SPORTS:
         write_stub(f"{sp['slug']}/on-tap/", preview.page_dir(sp['key']))
-        if not sports.PICKS_LIVE:
-            write_stub(sports.picks_path(sp).strip('/') + '/', preview.page_dir(sp['key']))
     if not sports.PICKS_LIVE:
-        write_stub('picks/', preview.page_dir(daily.ALL))
+        write_picks_pages(bare)
+
+
+PICKS_NONE = 'No picks posted at this time.'
+
+
+def write_picks_pages(bare):
+    """/{sport}/picks/ while sports.PICKS_LIVE is False (Chris, Nov 29: its
+    own page, not the Preview): the page head and "No picks posted at this
+    time." Out of the sitemap (noindex) until Picks goes live."""
+    for sp in sports.SPORTS:
+        h = sports.h1(sp, 'picks')
+        meta = {'title': html_lib.escape(sports.page_title(h, daily=True, weekly=sp.get('schedule') == 'week')), 'h1': html_lib.escape(h),
+                'section': 'picks', 'desc': html_lib.escape(f"{sports.seo_name(sp)} picks from Run To Your Bets.")}
+        body = f'<div class="pk-none"><p class="fr-empty">{PICKS_NONE}</p></div>'
+        out = render_page(bare, 'sport', '', meta=meta, sport=sp, sport_body=body)
+        if NOINDEX not in out:
+            out = out.replace('</title>', '</title>\n' + NOINDEX, 1)
+        write_light(out, sports.picks_path(sp).strip('/') + '/')
 
 
 def write_light(template_html_page, page_dir):

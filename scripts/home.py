@@ -339,10 +339,17 @@ def picks_soon(h1=None):
             '<div class="pk-soon-tab"><h2>Get the Running Tab</h2><p>Get on the list and you&rsquo;ll hear first.</p><!--signup:tab--></div></section>')
 
 
-def picks_shell():
-    """/picks/ while sports.PICKS_LIVE is False (the sport pages' are
-    build_site.write_sport_extras)."""
-    return picks_soon(PICKS_H1)
+def picks_shell(now_utc=None):
+    """/picks/ while sports.PICKS_LIVE is False (Chris, Nov 29): the index
+    layout, each sport in season saying no picks are posted, then "More
+    {Sport} Picks" (the sport pages: build_site.write_picks_pages)."""
+    now_utc = now_utc or datetime.now(timezone.utc)
+    S = front.load(now_utc)
+    out = ''.join(front.index_section(sport, f'<p class="fr-empty">No {esc(sport.label)} picks posted at this time.</p>',
+                                      f'../{sports.picks_path(sport.sp).lstrip("/")}', f'More {esc(sport.label)} Picks') for sport in S.values())
+    day = front.index_day(now_utc)
+    return (f'<div class="ix" id="ix-top"><div class="ix-head"><h1>{esc(PICKS_H1)}</h1><span class="sl-date">{esc(front.day_label(day))}</span></div>'
+            f'{out}</div>')
 
 
 LEARN_SHOWN = 3   # guides on the home page, then "All guides"
@@ -355,7 +362,7 @@ def write_picks(template, nhl_data, logo_svg, body, now_utc=None):
     by_sport, _ = collect(template, nhl_data)
     status = [(sp,) + sport_status(sp, by_sport.get(sp['key'], {}), today) for sp in sports.LAUNCHED]
     if not sports.PICKS_LIVE:   # the Premium shell; picks.build still keeps the log
-        body = picks_shell()
+        body = picks_shell(now_utc)
     html = page(sports.page_title(PICKS_H1, daily=True), 'Trend-based plays for the first quarter, half, period and inning, ranked by confidence, with every tier’s record public.',
                 body, status, depth='../', noindex=not sports.PICKS_LIVE, current='picks').replace('__LOGO_SVG__', logo_svg)
     os.makedirs(os.path.join(ROOT, 'picks'), exist_ok=True)

@@ -40,7 +40,7 @@ import re
 
 SETTINGS_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'content', 'site_settings.json')
 DEFAULT_SETTINGS = {
-    'main_menu': [{'key': k, 'label': k.title()} for k in ('sports', 'matchups', 'odds', 'trends', 'stats', 'picks')],
+    'main_menu': [{'key': k, 'label': k.title()} for k in ('sports', 'matchups', 'odds', 'trends', 'streaks', 'stats', 'picks')],
     'sports': [],
     'sport_pages': [{'key': 'picks', 'label': 'Picks'}, {'key': 'games', 'label': 'Matchups'}, {'key': 'odds', 'label': 'Odds'},
                     {'key': 'trends', 'label': 'Trends'}, {'key': 'stats', 'label': 'Stats'}, {'key': 'teams', 'label': 'Teams'}],
@@ -85,10 +85,11 @@ def load_settings(path=SETTINGS_PATH):
 SETTINGS = load_settings()
 SWITCHES = SETTINGS['switches']
 # the every-sport pages behind the main menu: key -> folder
-# (while PICKS_LIVE is False, Picks links open the Preview pages)
+# Picks links open the Picks pages either way (Chris, Nov 29: Preview's
+# articles aren't Picks); while PICKS_LIVE is False they say no picks are posted
 PICKS_LIVE = bool(SWITCHES.get('PICKS_LIVE'))
-INDEX_FOLDERS = {'matchups': 'matchups/', 'odds': 'odds/', 'trends': 'trends/', 'stats': 'stats/',
-                 'picks': 'picks/' if PICKS_LIVE else 'preview/', 'preview': 'preview/'}
+INDEX_FOLDERS = {'matchups': 'matchups/', 'odds': 'odds/', 'trends': 'trends/', 'streaks': 'streaks/', 'stats': 'stats/',
+                 'picks': 'picks/', 'preview': 'preview/'}
 MAIN_MENU = [(m['key'], m.get('label') or m['key'].title()) for m in SETTINGS['main_menu']
              if m.get('key') == 'sports' or m.get('key') in INDEX_FOLDERS]
 BOTTOM_BAR = [(m['key'], m.get('label') or m['key'].title()) for m in SETTINGS['bottom_bar'] if m.get('key') in INDEX_FOLDERS][:4]
@@ -483,7 +484,7 @@ def page_links(sport):
     for x in SETTINGS['sport_pages']:
         sec = x.get('key')
         if sec == 'picks':
-            out.append(('picks', x.get('label') or 'Picks', picks_path(s) if PICKS_LIVE else preview_path(s)))
+            out.append(('picks', x.get('label') or 'Picks', picks_path(s)))
         elif sec in s['sections']:
             out.append((sec, x.get('label') or SECTION_LABELS[sec], section_path(s, sec)))
     return out
