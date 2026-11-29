@@ -261,10 +261,10 @@ ${JSON.stringify(list, null, 1)}`;
   return { ok: true, drafts: out };
 }
 const SITE_KEYS = {
-  main_menu: ["sports", "matchups", "odds", "trends", "stats", "picks"],
+  main_menu: ["sports", "matchups", "odds", "trends", "streaks", "stats", "picks"],
   sports: ["nhl", "nba", "wnba", "mlb", "ncaab", "nfl", "ncaaf"],
-  sport_pages: ["picks", "games", "odds", "trends", "stats", "teams"],
-  bottom_bar: ["matchups", "odds", "trends", "stats", "picks"],
+  sport_pages: ["picks", "games", "odds", "trends", "streaks", "stats", "teams"],
+  bottom_bar: ["matchups", "odds", "trends", "streaks", "stats", "picks"],
 };
 // the settings object, cleaned, or a string saying what's wrong
 const BOOK_GROUPS = ["Sportsbook", "Offshore", "Exchange"];
@@ -308,10 +308,15 @@ function validateSite(b) {
         if (!["on", "off", "in_season"].includes(x.status)) return `sports: ${x.key} status must be on, off or in_season`;
         item.status = x.status;
       }
+      if (list === "bottom_bar") {   // each tab on or off (scripts/sports.py BOTTOM_BAR)
+        if (x.on !== undefined && typeof x.on !== "boolean") return `bottom_bar: ${x.key} on must be true or false`;
+        item.on = x.on !== false;
+      }
       out[list].push(item);
     }
   }
-  if (out.bottom_bar.length !== 4) return "bottom_bar needs exactly 4 tabs";
+  const bbOn = out.bottom_bar.filter((x) => x.on).length;
+  if (bbOn < 2 || bbOn > 6) return "bottom_bar needs 2 to 6 tabs switched on";
   const sw = b.switches || {};
   const preview = typeof sw.PREVIEW_LIVE === "boolean" ? sw.PREVIEW_LIVE : sw.ON_TAP_LIVE;   // ON_TAP_LIVE: the old name
   if (typeof preview !== "boolean" || typeof sw.PICKS_LIVE !== "boolean") return "switches: PREVIEW_LIVE and PICKS_LIVE must be true or false";

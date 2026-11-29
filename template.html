@@ -2268,6 +2268,9 @@ __THEME_HEAD__
   .bb-tab[aria-current] svg { stroke-width: 2.2; }
   .bb-chip { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 5px 12px; border-radius: 12px; }
   .bb-tab[aria-current] .bb-chip { background: var(--bb-chip); }
+  /* five or six tabs (admin Site settings): tighter chips, no letter spacing */
+  .bb[data-n="5"] .bb-tab, .bb[data-n="6"] .bb-tab { letter-spacing: 0; }
+  .bb[data-n="5"] .bb-chip, .bb[data-n="6"] .bb-chip { padding: 5px 4px; }
 
   /* ---------- the footer (scripts/nav.py footer(), every page) ---------- */
   .sf { margin-top: 40px; background: var(--foot-bg); border-top: 1px solid var(--card-border); color: var(--text-muted); font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); }
@@ -2345,7 +2348,7 @@ __THEME_HEAD__
     .hn-right { gap: 4px; }
     .hn-premium { min-height: 36px; padding: 0 12px; }
     html.rtyb-premium .hn-picks-pill { display: inline-flex; }
-    .bb { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); position: fixed; left: 0; right: 0; bottom: 0; z-index: 48;
+    .bb { display: grid; grid-template-columns: repeat(var(--bb-n, 4), minmax(0, 1fr)); position: fixed; left: 0; right: 0; bottom: 0; z-index: 48;
       background: var(--bb-bg); border-top: 1px solid var(--bb-line); box-shadow: var(--bb-shadow); padding-bottom: env(safe-area-inset-bottom); }
     body { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
   }
@@ -2377,6 +2380,9 @@ __THEME_HEAD__
     .hr2-sports:not(.hr2-many) .hr2-link { flex: 1 1 0; }
     /* a sport's seven pages: never squeezed under their labels; the row scrolls sideways */
     .hr2-pages .hr2-link { flex: 1 0 auto; padding: 0 5px; }
+    /* seven pages (Streaks joined, Chris, Nov 29): tighter so they fit a 375px phone without scrolling */
+    .hr2-pages { gap: 0; }
+    .hr2-pages .hr2-link { padding: 0 3px; letter-spacing: 0; }
     .hr2-pages:not(.hr2-end) { -webkit-mask-image: linear-gradient(to right, black calc(100% - 32px), transparent); mask-image: linear-gradient(to right, black calc(100% - 32px), transparent); }
     .hr2-sports.hr2-many .hr2-link { flex: 0 0 auto; padding: 0 10px; }
     .hr2-sports .hr2-off { display: none; }
