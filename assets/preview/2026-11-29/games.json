@@ -132,7 +132,7 @@
    },
    {
     "label": "NCAAB · Niagara at Maine · 12:00 PM ET",
-    "trends": 9,
+    "trends": 8,
     "value": "ncaab:401923306"
    },
    {
@@ -322,7 +322,7 @@
    },
    {
     "label": "NCAAB · Iona at Bryant · 4:00 PM ET",
-    "trends": 7,
+    "trends": 9,
     "value": "ncaab:401921192"
    },
    {
@@ -352,7 +352,7 @@
    },
    {
     "label": "NCAAB · UTSA at SIU Edwardsville · 4:00 PM ET",
-    "trends": 4,
+    "trends": 7,
     "value": "ncaab:401926145"
    },
    {
@@ -387,7 +387,7 @@
    },
    {
     "label": "NCAAB · Florida Gulf Coast at LSU New Orleans · 5:00 PM ET",
-    "trends": 4,
+    "trends": 3,
     "value": "ncaab:401922213"
    },
    {
@@ -427,7 +427,7 @@
    },
    {
     "label": "NCAAB · Drake at North Texas · 6:30 PM ET",
-    "trends": 7,
+    "trends": 9,
     "value": "ncaab:401925830"
    },
    {
@@ -636,7 +636,7 @@
    },
    {
     "label": "Niagara at Maine · 12:00 PM ET",
-    "trends": 9,
+    "trends": 8,
     "value": "ncaab:401923306"
    },
    {
@@ -776,7 +776,7 @@
    },
    {
     "label": "Iona at Bryant · 4:00 PM ET",
-    "trends": 7,
+    "trends": 9,
     "value": "ncaab:401921192"
    },
    {
@@ -806,7 +806,7 @@
    },
    {
     "label": "UTSA at SIU Edwardsville · 4:00 PM ET",
-    "trends": 4,
+    "trends": 7,
     "value": "ncaab:401926145"
    },
    {
@@ -816,7 +816,7 @@
    },
    {
     "label": "Florida Gulf Coast at LSU New Orleans · 5:00 PM ET",
-    "trends": 4,
+    "trends": 3,
     "value": "ncaab:401922213"
    },
    {
@@ -836,7 +836,7 @@
    },
    {
     "label": "Drake at North Texas · 6:30 PM ET",
-    "trends": 7,
+    "trends": 9,
     "value": "ncaab:401925830"
    },
    {
