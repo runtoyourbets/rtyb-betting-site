@@ -36,7 +36,8 @@ class NavTest(unittest.TestCase):
         self.assertEqual([s for s, _, _ in sports.page_links('nba')], ['picks', 'games', 'odds', 'trends', 'streaks', 'stats', 'teams'])
 
     def test_main_menu(self):
-        self.assertEqual([k for k, _ in sports.MAIN_MENU], ['sports', 'matchups', 'odds', 'trends', 'streaks', 'stats', 'picks'])
+        # the order is Chris's to set in admin Site settings; every page is in it
+        self.assertEqual(sorted(k for k, _ in sports.MAIN_MENU), sorted(['sports', 'matchups', 'odds', 'trends', 'streaks', 'stats', 'picks']))
 
     def test_no_on_tap(self):
         self.assertTrue(sports.PREVIEW_LIVE)
@@ -45,12 +46,15 @@ class NavTest(unittest.TestCase):
         self.assertNotIn('On Tap', re.sub(r'<script\b.*?</script>', '', html, flags=re.S))
 
     def test_bottom_bar_six_tabs_each_switchable(self):
-        # up to six tabs, each on or off in admin Site settings (Chris, Nov 29)
-        self.assertEqual([k for k, _ in sports.BOTTOM_BAR], ['matchups', 'odds', 'trends', 'streaks', 'stats', 'picks'])
+        # up to six tabs, each on or off in admin Site settings (Chris, Nov 29):
+        # the bar shows exactly the tabs switched on, in the saved order
+        want = [m['key'] for m in sports.SETTINGS['bottom_bar'] if m.get('on', True) is not False]
+        self.assertEqual([k for k, _ in sports.BOTTOM_BAR], want)
+        self.assertTrue(2 <= len(want) <= 6)
         bar = nav.bottom_bar('/')
-        self.assertIn('data-n="6"', bar)
-        self.assertIn('href="/streaks/"', bar)
-        self.assertIn('href="/picks/"', bar)
+        self.assertIn(f'data-n="{len(want)}"', bar)
+        for m in sports.SETTINGS['bottom_bar']:
+            self.assertEqual(f'href="/{sports.INDEX_FOLDERS[m["key"]]}"' in bar, m.get('on', True) is not False, m['key'])
         worker = open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'worker', 'rtyb-admin-worker.js')).read()
         self.assertIn('bottom_bar: ["matchups", "odds", "trends", "streaks", "stats", "picks"]', worker)
         self.assertIn('main_menu: ["sports", "matchups", "odds", "trends", "streaks", "stats", "picks"]', worker)
@@ -60,7 +64,7 @@ class NavTest(unittest.TestCase):
         bar = html[html.index('<nav class="bb"'):]
         self.assertIn('href="../odds/" aria-current="page"', bar)
         self.assertEqual(bar.count('aria-current'), 1)
-        self.assertEqual(re.findall(r'<span>(\w+)</span>', bar), ['Matchups', 'Odds', 'Trends', 'Streaks', 'Stats', 'Picks'])
+        self.assertEqual(re.findall(r'<span>(\w+)</span>', bar), [label for _, label in sports.BOTTOM_BAR])
         # a sport's Stats page lights the Stats tab
         bar = nav.bottom_bar('/', nav.SECTION_TAB.get('stats'))
         self.assertIn('href="/stats/" aria-current="page"', bar)
