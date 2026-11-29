@@ -18723,54 +18723,50 @@
  "2026-11-29": {
   "plays": [
    {
-    "id": "ncaab|401925866|1h|ml|away",
-    "game": "ncaab|401925866",
+    "id": "nba|401910055|1q|ml|away",
+    "game": "nba|401910055",
     "date": "2026-11-29",
-    "sport": "ncaab",
-    "label": "NCAAB",
-    "slug": "college-basketball",
-    "start": "2026-11-29T19:00Z",
-    "seg": "1h",
-    "segTag": "1H",
-    "matchup": "IU Indianapolis @ Tulsa",
-    "href": "college-basketball/matchups/",
+    "sport": "nba",
+    "label": "NBA",
+    "slug": "nba",
+    "start": "2026-11-29T23:00Z",
+    "seg": "1q",
+    "segTag": "1Q",
+    "matchup": "Magic @ Pistons",
+    "href": "nba/matchups/",
     "market": "ml",
     "side": "away",
     "line": null,
-    "price": 420,
-    "title": "IU Indianapolis 1H ML",
-    "est": 0.274,
-    "edge": 0.0817,
-    "agree": 4,
-    "sample": 7,
-    "tier": "C",
+    "price": 124,
+    "title": "Magic 1Q ML",
+    "est": 0.5315,
+    "edge": 0.085,
+    "agree": 3,
+    "sample": 18,
+    "tier": "A",
     "tags": [
      "Dog Hunter"
     ],
-    "streak": 3,
-    "streakTeam": "iu-indianapolis-jaguars",
+    "streak": 2,
+    "streakTeam": "orl",
     "angles": [
      [
-      "IU Indianapolis 1H ML, season",
-      "5-2"
+      "Pistons\u2019s opponents 1Q ML, Pistons at home",
+      "7-0"
      ],
      [
-      "IU Indianapolis 1H ML, last 8",
-      "5-2"
+      "Magic 1Q ML, last 8",
+      "6-2"
      ],
      [
-      "IU Indianapolis 1H ML on the road",
-      "2-1"
-     ],
-     [
-      "Tulsa\u2019s opponents 1H ML, Tulsa at home",
-      "3-2"
+      "Magic 1Q ML, season",
+      "10-8"
      ]
     ],
     "info": null,
     "status": "pending",
     "units": null,
-    "streakTeamName": "IU Indianapolis"
+    "streakTeamName": "Magic"
    },
    {
     "id": "ncaab|401917552|1h|ml|away",
@@ -18819,50 +18815,54 @@
     "streakTeamName": "Portland"
    },
    {
-    "id": "nba|401910055|1q|ml|away",
-    "game": "nba|401910055",
+    "id": "ncaab|401925866|1h|ml|away",
+    "game": "ncaab|401925866",
     "date": "2026-11-29",
-    "sport": "nba",
-    "label": "NBA",
-    "slug": "nba",
-    "start": "2026-11-29T23:00Z",
-    "seg": "1q",
-    "segTag": "1Q",
-    "matchup": "Magic @ Pistons",
-    "href": "nba/matchups/",
+    "sport": "ncaab",
+    "label": "NCAAB",
+    "slug": "college-basketball",
+    "start": "2026-11-29T19:00Z",
+    "seg": "1h",
+    "segTag": "1H",
+    "matchup": "IU Indianapolis @ Tulsa",
+    "href": "college-basketball/matchups/",
     "market": "ml",
     "side": "away",
     "line": null,
-    "price": 118,
-    "title": "Magic 1Q ML",
-    "est": 0.5391,
-    "edge": 0.0804,
-    "agree": 3,
-    "sample": 18,
-    "tier": "A",
+    "price": 390,
+    "title": "IU Indianapolis 1H ML",
+    "est": 0.2836,
+    "edge": 0.0795,
+    "agree": 4,
+    "sample": 7,
+    "tier": "C",
     "tags": [
      "Dog Hunter"
     ],
-    "streak": 2,
-    "streakTeam": "orl",
+    "streak": 3,
+    "streakTeam": "iu-indianapolis-jaguars",
     "angles": [
      [
-      "Pistons\u2019s opponents 1Q ML, Pistons at home",
-      "7-0"
+      "IU Indianapolis 1H ML, season",
+      "5-2"
      ],
      [
-      "Magic 1Q ML, last 8",
-      "6-2"
+      "IU Indianapolis 1H ML, last 8",
+      "5-2"
      ],
      [
-      "Magic 1Q ML, season",
-      "10-8"
+      "IU Indianapolis 1H ML on the road",
+      "2-1"
+     ],
+     [
+      "Tulsa\u2019s opponents 1H ML, Tulsa at home",
+      "3-2"
      ]
     ],
     "info": null,
     "status": "pending",
     "units": null,
-    "streakTeamName": "Magic"
+    "streakTeamName": "IU Indianapolis"
    },
    {
     "id": "nba|401910058|1q|ml|away",
@@ -18879,10 +18879,10 @@
     "market": "ml",
     "side": "away",
     "line": null,
-    "price": 198,
+    "price": 186,
     "title": "Pelicans 1Q ML",
-    "est": 0.4126,
-    "edge": 0.077,
+    "est": 0.4215,
+    "edge": 0.0719,
     "agree": 2,
     "sample": 17,
     "tier": "A",
@@ -19096,56 +19096,6 @@
     "streakTeamName": "North Dakota"
    },
    {
-    "id": "nba|401910051|1q|ml|away",
-    "game": "nba|401910051",
-    "date": "2026-11-29",
-    "sport": "nba",
-    "label": "NBA",
-    "slug": "nba",
-    "start": "2026-11-29T21:00Z",
-    "seg": "1q",
-    "segTag": "1Q",
-    "matchup": "Lakers @ Grizzlies",
-    "href": "nba/matchups/",
-    "market": "ml",
-    "side": "away",
-    "line": null,
-    "price": -130,
-    "title": "Lakers 1Q ML",
-    "est": 0.6207,
-    "edge": 0.0555,
-    "agree": 4,
-    "sample": 17,
-    "tier": "B",
-    "tags": [
-     "Chalk Eater"
-    ],
-    "streak": 2,
-    "streakTeam": "lal",
-    "angles": [
-     [
-      "Lakers 1Q ML on the road",
-      "7-1-1"
-     ],
-     [
-      "Lakers 1Q ML, last 8",
-      "6-1-1"
-     ],
-     [
-      "Lakers 1Q ML, season",
-      "13-4-2"
-     ],
-     [
-      "Grizzlies\u2019s opponents 1Q ML, Grizzlies at home",
-      "5-4"
-     ]
-    ],
-    "info": null,
-    "status": "pending",
-    "units": null,
-    "streakTeamName": "Lakers"
-   },
-   {
     "id": "ncaab|401925821|1h|ml|away",
     "game": "ncaab|401925821",
     "date": "2026-11-29",
@@ -19278,6 +19228,56 @@
     "status": "pending",
     "units": null,
     "streakTeamName": "Quinnipiac"
+   },
+   {
+    "id": "nba|401910051|1q|ml|away",
+    "game": "nba|401910051",
+    "date": "2026-11-29",
+    "sport": "nba",
+    "label": "NBA",
+    "slug": "nba",
+    "start": "2026-11-29T21:00Z",
+    "seg": "1q",
+    "segTag": "1Q",
+    "matchup": "Lakers @ Grizzlies",
+    "href": "nba/matchups/",
+    "market": "ml",
+    "side": "away",
+    "line": null,
+    "price": -142,
+    "title": "Lakers 1Q ML",
+    "est": 0.6345,
+    "edge": 0.0477,
+    "agree": 4,
+    "sample": 17,
+    "tier": "B",
+    "tags": [
+     "Chalk Eater"
+    ],
+    "streak": 2,
+    "streakTeam": "lal",
+    "angles": [
+     [
+      "Lakers 1Q ML on the road",
+      "7-1-1"
+     ],
+     [
+      "Lakers 1Q ML, last 8",
+      "6-1-1"
+     ],
+     [
+      "Lakers 1Q ML, season",
+      "13-4-2"
+     ],
+     [
+      "Grizzlies\u2019s opponents 1Q ML, Grizzlies at home",
+      "5-4"
+     ]
+    ],
+    "info": null,
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "Lakers"
    }
   ]
  }

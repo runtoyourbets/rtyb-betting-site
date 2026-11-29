@@ -2524,6 +2524,12 @@
   .fr-pills::-webkit-scrollbar { display: none; }
   .fr-pills .seg-btn { flex-shrink: 0; white-space: nowrap; min-height: 36px; }
   .fr-res .fr-pills .seg-btn { min-height: 32px; }
+  /* the Slate's sport pills: today's game count, a small gold circle at the top right (Chris, Nov 29) */
+  .fr-pills-n { gap: 12px 12px; padding-top: 8px; }
+  .fr-pills-n .seg-btn { position: relative; }
+  .pill-n { position: absolute; top: -8px; right: -8px; min-width: 18px; height: 18px; padding: 0 5px; box-sizing: border-box; border-radius: 9px;
+    display: inline-flex; align-items: center; justify-content: center; background: var(--gold); color: var(--on-gold);
+    font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-num); line-height: 1; font-variant-numeric: tabular-nums; }
   .fr-links { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 12px; }
   .fr-links:empty { display: none; }
   .fr-more { color: var(--accent); font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); text-decoration: none; }
