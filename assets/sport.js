@@ -391,6 +391,7 @@
   function segScore(g, k) {
     var r = segRes(g, k);
     if (r && r.sc) return r.sc;
+    if (!SHOW_LIVE && g.state !== 'final') return null;   // no score in progress
     if (k === 'game') return g.state !== 'pre' && g.as != null && g.hs != null ? [g.as, g.hs] : null;
     if (g.state === 'pre' || !g.als || !g.hls) return null;
     var n = segPeriods(k), a = g.als.slice(0, n).filter(function(x) { return typeof x === 'number'; }), h = g.hls.slice(0, n).filter(function(x) { return typeof x === 'number'; });
@@ -412,7 +413,10 @@
     s = s.replace(/\s+(quarter|period|inning|half)\b/ig, '').trim().toUpperCase();
     return 'LIVE' + (s ? ' \u00b7 ' + s : '');
   }
-  function liveHtml(g) { return '<span class="st-live">' + esc(liveText(g)) + '</span>'; }
+  // Live games hidden (Chris, Nov 29; scripts/sports.py SHOW_LIVE): a started
+  // game reads its start time, and a segment's score shows once it's final
+  var SHOW_LIVE = false;
+  function liveHtml(g) { return SHOW_LIVE ? '<span class="st-live">' + esc(liveText(g)) + '</span>' : (g.start ? esc(timeET(g.start)) : 'TBD'); }
   function cardStatus(g, k) {
     if (g.state === 'final') return 'FINAL &middot; ' + esc(segTag(cardSeg(k)));
     // a finished segment reads FINAL while the game is still live (not "LIVE · 4TH" on a done 1Q)
@@ -2871,7 +2875,7 @@
   function started(g) { return g.state === 'in' || g.state === 'final' || (g.start && Date.now() >= Date.parse(g.start)); }
   function betRes(g, c, x) { return x.side ? sideRes(g, c.seg, c.mk, x.side) : gameRes(g, c.seg, c.mk, x.bet); }
   // A row's status, neutral: the start time, LIVE or FINAL
-  function rowStatus(g) { return g.state === 'final' ? 'FINAL' : started(g) ? 'LIVE' : trTime(g.start); }
+  function rowStatus(g) { return g.state === 'final' ? 'FINAL' : started(g) && SHOW_LIVE ? 'LIVE' : trTime(g.start); }
   function pct0(x) { return Math.round(x * 100) + '%'; }
   // Start time; football rows say the day ("Sun 1:00 PM")
   function trTime(iso) {
@@ -3186,10 +3190,12 @@
     // the six labels only (no All): the picked one, else the first with matchups
     var ids = MT_ORDER.filter(function(id) { return labels[id] && (id !== 'stalemate' || D.sport === 'nhl'); });
     if (ids.indexOf(lbl) === -1 || !counts[lbl]) lbl = ids.filter(function(id) { return counts[id]; })[0] || ids[0];
-    var chips = '<div class="seg-toggle tr-frow mt-lbls" role="group" aria-label="Matchup label">' +
-      ids.map(function(id) { return [id, labels[id].label, counts[id] || 0]; }).map(function(x) {
-        return '<button class="seg-btn" data-mtl="' + x[0] + '" aria-pressed="' + (x[0] === lbl) + '"' + (x[2] ? '' : ' disabled') + '>' + esc(x[1]) + ' <span class="mt-n">' + x[2] + '</span></button>';
-      }).join('') + '</div>';
+    // only the labels with a matchup on the slate (Chris, Nov 29: no 0 pills)
+    var live = ids.filter(function(id) { return counts[id]; });
+    var chips = live.length ? '<div class="seg-toggle tr-frow mt-lbls" role="group" aria-label="Matchup label">' +
+      live.map(function(id) { return [id, labels[id].label, counts[id]]; }).map(function(x) {
+        return '<button class="seg-btn" data-mtl="' + x[0] + '" aria-pressed="' + (x[0] === lbl) + '">' + esc(x[1]) + ' <span class="mt-n">' + x[2] + '</span></button>';
+      }).join('') + '</div>' : '';
     var shown = per.map(function(x) {
       var its = x.items.filter(function(i) { return i.id === lbl; });
       return its.length ? { g: x.g, items: its, rate: its.reduce(function(a, i) { return a + i.rate; }, 0) / its.length } : null;
@@ -3197,12 +3203,12 @@
     // by start time, the next game first (All: the strongest first)
     shown.sort(allMode ? function(a, b) { return (b.rate - a.rate) || (a.g.start || '').localeCompare(b.g.start || ''); }
       : function(a, b) { return (a.g.start || '').localeCompare(b.g.start || '') || (b.rate - a.rate); });
-    var def = labels[lbl] ? '<h3 class="mt-head">' + esc(labels[lbl].label) + '</h3><p class="tp-sub mt-def">' + esc(labelText(labels[lbl], allMode || st.seg === 'all' ? 'segment' : ((TR.segments || {})[st.seg] || 'segment'), false)) + '</p>' : '';
+    var def = labels[lbl] && live.length ? '<h3 class="mt-head">' + esc(labels[lbl].label) + '</h3><p class="tp-sub mt-def">' + esc(labelText(labels[lbl], allMode || st.seg === 'all' ? 'segment' : ((TR.segments || {})[st.seg] || 'segment'), false)) + '</p>' : '';
     var body = shown.length ? '<div class="mt-grid">' + shown.map(function(x, i) {
       var h = matchupCard(x.g, x.items, lbl, o.past);
       return i >= MT_GAMES ? h.replace('<div class="st-card mt-game"', '<div hidden class="st-card mt-game"') : h;
     }).join('') + '</div>' + (shown.length > MT_GAMES ? '<button type="button" class="tr-more" data-mt-more>Show more games</button>' : '')
-      : '<div class="no-games-note">' + (!games.length ? 'No games ' + esc(o.none) + '.' : 'No matchups fit this label.') + '</div>';
+      : '<div class="no-games-note">' + (!games.length ? 'No games ' + esc(o.none) + '.' : !live.length ? 'No matchup trends for these games.' : 'No matchups fit this label.') + '</div>';
     return '<section class="trends-page-section" id="matchup-trends"><div class="tph"><div><h2>Matchup Trends</h2></div></div>' + trFilters('mt', true) + chips + def + body + '</section>';
   }
   // the label chip with its own "i" next to it
@@ -3722,7 +3728,7 @@
     if (g.state === 'final') return ' &middot; FINAL';
     // a game whose status never came back (off-season, postponed) isn't live
     var stale = g.start && Date.now() - Date.parse(g.start) > 8 * 3600e3;
-    if ((g.state === 'live' || g.state === 'in') && !stale) return ' &middot; ' + liveHtml(g);
+    if ((g.state === 'live' || g.state === 'in') && !stale && SHOW_LIVE) return ' &middot; ' + liveHtml(g);
     return '';
   }
   // one side's result on a finished game (the Odds page's past dates): W / L

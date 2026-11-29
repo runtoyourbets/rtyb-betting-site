@@ -281,9 +281,12 @@
   }
   function segPeriods(ctx, k) { return { '1q': 1, '1p': 1, '1i': 1, f5: 5 }[k] || (k === '1h' ? (ctx.sport === 'ncaab' ? 1 : 2) : 1); }
   // [away, home] in a segment so far (or final), null before it starts
+  // Live games hidden (Chris, Nov 29; scripts/sports.py SHOW_LIVE)
+  var SHOW_LIVE = false;
   function segScore(ctx, g, k) {
     var r = segRes(g, k);
     if (r && r.sc) return r.sc;
+    if (!SHOW_LIVE && g.state !== 'final') return null;   // no score in progress
     if (k === 'game') return g.state !== 'pre' && g.as != null && g.hs != null ? [g.as, g.hs] : null;
     if (g.state === 'pre' || !g.als || !g.hls) return null;
     var n = segPeriods(ctx, k), a = g.als.slice(0, n).filter(function(x) { return typeof x === 'number'; }), h = g.hls.slice(0, n).filter(function(x) { return typeof x === 'number'; });
@@ -313,7 +316,7 @@
       var score = sc ? '<span class="mx-gc-score">' + esc(sc[i]) + '</span>' : '';
       return '<div class="' + cls + '">' + badge(ctx, slug, 48) + '<div class="mx-gc-who">' + nm + lbl + '</div>' + score + '</div>';
     }
-    var c = !g ? chip('No meeting scheduled') : live ? chip(liveText(g), 'mx-chip-live') : done ? chip('FINAL · ' + mdy(x.d) + (g.ot ? ' · ' + g.ot : '')) : chip(dayChip(g.start, x.d));
+    var c = !g ? chip('No meeting scheduled') : live && SHOW_LIVE ? chip(liveText(g), 'mx-chip-live') : done ? chip('FINAL · ' + mdy(x.d) + (g.ot ? ' · ' + g.ot : '')) : chip(dayChip(g.start, x.d));
     var where = g ? [g.ven ? (neu ? 'at ' : '') + g.ven : '', (g.tv || []).join(', ')].filter(Boolean).join(' · ') : '';
     var mid = '<div class="mx-gc-mid">' + c + '<span class="mx-gc-at">' + (neu ? 'vs' : '@') + '</span>' + (where ? '<span class="mx-sub">' + esc(where) + '</span>' : '') + '</div>';
     var card = '<div class="mx-card mx-gc">' + side(away, 'away', 0) + mid + side(home, 'home', 1) + '</div>';
@@ -454,7 +457,7 @@
   }
   function resultPane(ctx, x, k) {
     var g = x.g, ms = markets(ctx.sport, k).filter(function(m) { return m !== 'ml3'; }), sc = segScore(ctx, g, k);
-    var st = segDone(g, k) ? 'FINAL' : g.state === 'in' ? liveText(g) : '';
+    var st = segDone(g, k) ? 'FINAL' : g.state === 'in' && SHOW_LIVE ? liveText(g) : '';
     var rows = ['away', 'home'].map(function(side, i) {
       return '<tr><th scope="row" class="mc-team"><div class="mc-tw">' + teamCellHtml(ctx, g[side]) + (sc ? '<b class="mc-sc">' + esc(sc[i]) + '</b>' : '') + '</div></th>' +
         ms.map(function(m) { return resultCell(ctx, g, k, m, i); }).join('') + '</tr>';
@@ -1267,7 +1270,7 @@
     team: team, code: code, shortName: shortName, nameHtml: nameHtml, teamUrl: teamUrl, badge: badge, teamLink: teamLink,
     allGames: allGames, meetings: meetings, gameState: gameState, segDone: segDone, segRes: segRes, segOdds: segOdds, inWindow: inWindow,
     section: section, pills: pills, pane: pane, segPills: segPills, tag: tag, status: status, heat: heat, mirror: mirror,
-    register: register, page: page, teamSeqs: teamSeqs, leanOf: leanOf, matchupTrends: matchupTrends, leagueTrends: leagueTrends, liveText: liveText, segScore: segScore, pairUrl: pairUrl, teamSlug: teamSlug, WINDOW_BACK_DAYS: WINDOW_BACK, WINDOW_AHEAD_DAYS: WINDOW_AHEAD
+    register: register, page: page, teamSeqs: teamSeqs, leanOf: leanOf, matchupTrends: matchupTrends, leagueTrends: leagueTrends, liveText: liveText, SHOW_LIVE: SHOW_LIVE, segScore: segScore, pairUrl: pairUrl, teamSlug: teamSlug, WINDOW_BACK_DAYS: WINDOW_BACK, WINDOW_AHEAD_DAYS: WINDOW_AHEAD
   };
   // the team pages' renderer (scripts/team_render.js) builds on these: one set of components, no copies
   API.internals = { bet: bet, agg: agg, teamFinals: teamFinals, recordHtml: recordHtml, unitsHtml: unitsHtml, teamChip: teamChip, pillTeam: pillTeam,

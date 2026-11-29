@@ -714,7 +714,7 @@ def when_txt(sport, d, g, today, now, full=False):
     full (the index pages): "LIVE · 4th · TOR 83-80", "FINAL · 1Q TOR 29-23"."""
     if g.get('state') == 'final':
         return 'FINAL' + (f' · {final_seg(sport, g)}' if full and final_seg(sport, g) else '')
-    if started(g, now):
+    if started(g, now) and sports.SHOW_LIVE:
         if not full:
             return 'LIVE'
         detail = str(g.get('detail') or '')
@@ -758,7 +758,7 @@ def slate_card(sport, d, g, today, now, root, odds=False, show_sport=True, full=
     def side(slug, sc):
         return (f'<span class="sl-tm">{sport.badge(slug, 22, root)}<span class="sl-code">{esc(sport.code(slug))}</span>'
                 + (f'<span class="sl-sc">{esc(sc)}</span>' if sc is not None else '') + '</span>')
-    live_or_done = g.get('state') in ('in', 'final')
+    live_or_done = g.get('state') in (('in', 'final') if sports.SHOW_LIVE else ('final',))
     a_sc, h_sc = (g.get('as'), g.get('hs')) if live_or_done else (None, None)
     href = f"{root}{sport.odds_page if odds else sport.matchups}" + (f"?week={g['wk']}" if sport.weekly and g.get('wk') else f'?date={d}')
     pair = None if odds else h2h.path(sport.sp, sport.doc, g['away'], g['home'])
@@ -875,7 +875,7 @@ def slate_key(sport, today):
 def trend_row(sport, c, x, g, root, now, last=''):
     """One game row; last: the trend's "Last time" line, under the row
     (desktop: on hover or a click; phones: a tap opens it, ▾)."""
-    st = 'FINAL' if g.get('state') == 'final' else 'LIVE' if started(g, now) else ''
+    st = 'FINAL' if g.get('state') == 'final' else 'LIVE' if started(g, now) and sports.SHOW_LIVE else ''
     when = st or time_et(g.get('start'))
     t = parse(g.get('start'))
     if not st and t and (sport.weekly or t.astimezone(ET).date() != now.astimezone(ET).date()):
@@ -1895,7 +1895,7 @@ FRONT_JS = '''
     document.querySelectorAll('.fr-trow[data-state="pre"]').forEach(function(r) {
       if (!isOn(r)) return;
       r.setAttribute('data-state', 'in');
-      r.querySelector('.tr-time').textContent = 'LIVE';
+      if (SHOW_LIVE) r.querySelector('.tr-time').textContent = 'LIVE';
     });
   }
   rows();
@@ -1985,6 +1985,7 @@ FRONT_JS = '''
   setInterval(countdown, 30000);
 })();
 </script>'''
+FRONT_JS = FRONT_JS.replace("'use strict';", "'use strict';\n  var SHOW_LIVE = %s;   // sports.SHOW_LIVE" % ('true' if sports.SHOW_LIVE else 'false'), 1)
 FRONT_JS += BN_PICK_JS
 
 

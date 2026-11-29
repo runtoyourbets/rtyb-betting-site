@@ -170,6 +170,8 @@ def meta(sp, doc, a, b, cur, prev, prev_label, head, r=None):
     The title names the shown game's away team first."""
     r = r or {}
     state = r.get('state') or ('upcoming' if head and head[2] == 'next' else 'series_done' if head else 'never_met')
+    if state == 'live' and not sports.SHOW_LIVE:
+        state = 'upcoming'   # live games hidden (Chris, Nov 29): the pre-game words until it's final
     gm = r.get('game') or ({'d': head[0], 'away': head[1]['away'], 'home': head[1]['home'], 'as': head[1].get('as'), 'hs': head[1].get('hs')} if head else None)
     away, home = (gm['away'], gm['home']) if gm else (a, b)
     seg = sports.seg_words(sp)
