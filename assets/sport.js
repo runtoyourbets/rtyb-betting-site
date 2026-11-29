@@ -1898,7 +1898,11 @@
   function hasPost() { return finalGames().some(function(g) { return g.post; }); }
   // the selected range: null (everything), {post: true | false} (Season /
   // Postseason), {from, to, label}, or {none: true}
-  function tfDates() {
+  function tfDates(t) {
+    var tf0 = tf; if (t) tf = t;
+    try { return tfDatesNow(); } finally { tf = tf0; }
+  }
+  function tfDatesNow() {
     if (tf.mode === 'all') return hasPost() ? { post: false } : null;
     if (tf.mode === 'post') return { post: true };
     if (weeklySport()) {
@@ -1912,8 +1916,8 @@
     return { from: mon, to: sun, label: '(' + shortDay(mon) + ' - ' + shortDay(sun) + ')' };
   }
   // {games, line}: the graded games in the selected range, and the range
-  function tfRange() {
-    var r = tfDates();
+  function tfRange(t) {
+    var r = tfDates(t);
     if (!r) return { games: finalGames(), line: '' };
     if (r.none) return { games: [], line: '<div class="sc-week">No week to show yet</div>' };
     if (r.post != null) return { games: finalGames().filter(function(g) { return !!g.post === r.post; }), line: '' };
@@ -2149,6 +2153,12 @@
     return '<div class="st-card' + (cls ? ' ' + cls : '') + '"><div class="st-head"><h4>' + title + '</h4>' + (sub ? '<div class="st-sub">' + sub + '</div>' : '') + '</div>' +
       (chips ? '<div class="st-chips">' + chips + '</div>' : '') + body + '</div>';
   }
+  // a Stats section with its pill rows under the heading (Chris, Nov 29):
+  // Segment, Range, % | Units, then the section's own (market) pills
+  function stSectionRows(id, title, rows, body, cls) {
+    return '<section class="st-sec st-sec-rows' + (cls ? ' ' + cls : '') + '" id="' + id + '"><div class="st-sec-head"><h2>' + title + '</h2></div>' +
+      (rows ? '<div class="st-rows">' + rows + '</div>' : '') + body + '</section>';
+  }
   function stSection(id, title, controls, body) {
     return '<section class="st-sec" id="' + id + '"><div class="st-sec-head"><h2>' + title + '</h2>' + (controls ? '<div class="st-ctl">' + controls + '</div>' : '') + '</div>' + body + '</section>';
   }
@@ -2355,9 +2365,8 @@
     });
     var cards = [boardCard('NRFI / YRFI', 'by the favored side', sides.map(function(x, i) { return boardRow(x[0], by[i], true); }), priced + ' games with a closing NRFI / YRFI price', 'W-L'),
                  boardCard('Odds Tiers', 'NRFI by closing price', tiers.map(function(t, i) { return boardRow(t[0], tr[i], true); }), 'NRFI can&rsquo;t push', 'W-L')];
-    var pills = '<div class="seg-toggle" role="group" aria-label="Show"><button class="seg-btn" data-board-view="pct" aria-pressed="' + (boardState.view === 'pct') + '">Win %</button>' +
-      '<button class="seg-btn" data-board-view="units" aria-pressed="' + (boardState.view === 'units') + '">Profit</button></div>';
-    return stSection('statsBoard', 'Money Board', pills, '<p class="st-sec-sub">NRFI / YRFI at closing prices</p><div class="st-grid st-grid-2">' + cards.join('') + '</div>');
+    var pills = boardState.rows || '';
+    return stSectionRows('statsBoard', 'Money Board', pills, '<p class="st-sec-sub">NRFI / YRFI at closing prices</p><div class="st-grid st-grid-2">' + cards.join('') + '</div>');
   }
   function moneyBoard(games, k) {
     var list = graded(games, k), s = anySeg(k);
@@ -2410,10 +2419,8 @@
     // the site's market order: Spread · Moneyline (the period family: Moneyline first)
     var mlBtn = '<button class="seg-btn" data-board-mk="ml" aria-pressed="' + (mk === 'ml') + '">Moneyline</button>',
         atsBtn = '<button class="seg-btn" data-board-mk="ats" aria-pressed="' + (mk === 'ats') + '">' + spreadWord() + '</button>';
-    var pills = (canMl && canAts ? '<div class="seg-toggle" role="group" aria-label="Market">' + (periodFamily() ? mlBtn + atsBtn : atsBtn + mlBtn) + '</div>' : '') +
-      '<div class="seg-toggle" role="group" aria-label="Show"><button class="seg-btn" data-board-view="pct" aria-pressed="' + (boardState.view === 'pct') + '">Win %</button>' +
-      '<button class="seg-btn" data-board-view="units" aria-pressed="' + (boardState.view === 'units') + '">Profit</button></div>';
-    return stSection('statsBoard', 'Money Board', pills, '<p class="st-sec-sub">' + esc(s.tag) + ' ' + (mk === 'ml' ? 'Moneyline' : spreadWord()) + ' at closing prices</p>' +
+    var pills = (boardState.rows || '') + (canMl && canAts ? '<div class="seg-toggle" role="group" aria-label="Market">' + (periodFamily() ? mlBtn + atsBtn : atsBtn + mlBtn) + '</div>' : '');
+    return stSectionRows('statsBoard', 'Money Board', pills, '<p class="st-sec-sub">' + esc(s.tag) + ' ' + (mk === 'ml' ? 'Moneyline' : spreadWord()) + ' at closing prices</p>' +
       '<div class="st-grid st-grid-2">' + cards.join('') + '</div>');
   }
 
@@ -2647,28 +2654,75 @@
     return function() { if (keep) { var el = document.getElementById(keep.id); if (el) window.scrollBy(0, el.getBoundingClientRect().top - keep.top); } };
   }
   function splitsStandout(k) { var e = leagueSit(); return e && e.standout ? e.standout(k) : null; }
-  // /stats/: Season Results, Money Board, Scoring
+  // /stats/: Season Results, Leaders, Money Board, Scoring. Each section
+  // has its own pills under its heading (Chris, Nov 29): Segment, Range
+  // (Season · This week · Last week · Postseason), % | Units (the cards show
+  // one, % by default), then its market pills; Scoring: Segment only
+  var SS = {};
+  function statsSegList() {
+    // no NHL 2nd / 3rd Period pills (Chris, Nov 28: as on Streaks and Due Factor)
+    return D.segments.concat((D.fullRun || []).filter(function(s) { return s.key !== '2p' && s.key !== '3p'; }));
+  }
+  function ssState(id) {
+    var segs = statsSegList(), st = SS[id] || (SS[id] = { k: null, tf: { mode: 'all', wk: '' }, view: 'pct' });
+    if (!segs.some(function(x) { return x.key === st.k; })) st.k = (segs[0] || {}).key;
+    return st;
+  }
+  function ssRows(id, st, parts) {
+    function row(label, attr, opts, cur) {
+      return '<div class="seg-toggle st-row-pills" role="group" aria-label="' + label + '">' + opts.map(function(o) {
+        return '<button class="seg-btn" data-ss="' + id + '" ' + attr + '="' + o[0] + '" aria-pressed="' + (o[0] === cur) + '">' + o[1] + '</button>';
+      }).join('') + '</div>';
+    }
+    var segs = statsSegList(), out = '';
+    if (segs.length > 1) out += row('Segment', 'data-ss-seg', segs.map(function(x) { return [x.key, esc(segName(x))]; }), st.k);
+    if (parts.range) {
+      var weekly = weeklySport();
+      out += '<div class="st-row-range">' + row('Range', 'data-ss-tf', [['all', 'Season'], ['week', 'This week'], ['lastweek', 'Last week']].concat(hasPost() ? [['post', 'Postseason']] : []), st.tf.mode) +
+        (weekly ? '<select class="conf-select tf-week" data-ss="' + id + '" data-ss-wk aria-label="Pick a week"><option value="">Week&hellip;</option>' +
+          startedWeeks().map(function(w) { return '<option value="' + esc(w.key) + '"' + (st.tf.mode === 'wk' && st.tf.wk === w.key ? ' selected' : '') + '>' + esc(w.label) + '</option>'; }).join('') + '</select>' : '') + '</div>';
+    }
+    if (parts.view) out += row('Show', 'data-ss-view', [['pct', '%'], ['units', 'Units']], st.view);
+    return out;
+  }
   function renderStats() {
     if (!D.season || !allDates().length) { noStats(); return; }
     function draw(anchor) {
       var back = keepPlace(anchor);
-      var k = statsK(), fr = !!frSeg(k), range = tfRange(), games = leagueOnly(fr ? frView(range.games, k, true) : range.games), N = graded(games, k).length;
+      // Season Results
+      var a = ssState('statsSeason'), k = a.k, fr = !!frSeg(k), range = tfRange(a.tf), games = leagueOnly(fr ? frView(range.games, k, true) : range.games), N = graded(games, k).length;
       var cards = seasonCards(games, k);
-      var season = stSection('statsSeason', 'Season Results <small class="st-count">' + N + ' game' + (N === 1 ? '' : 's') + '</small>', tfControls(), range.line +
+      var season = stSectionRows('statsSeason', 'Season Results <small class="st-count">' + N + ' game' + (N === 1 ? '' : 's') + '</small>', ssRows('statsSeason', a, { range: 1, view: 1 }), range.line +
         (N ? '<div class="st-grid">' + cards.map(function(c) { return cardHtml(c, N); }).join('') + '</div>' +
           (seasonMarked(cards, N) ? '<p class="st-foot"><sup>*</sup> Some games had no line for this market (books don&rsquo;t always post it, e.g. a 1H moneyline on a big favorite), so they aren&rsquo;t counted.</p>' : '')
-          : emptyNote('No graded games in this range yet.')));
-      var scoring = stSection('statsScoring', 'Scoring', '', D.sport === 'nhl' && !fr ? goalStats(finalGames()) : '<div id="statsScoringBody"></div>');
-      var board = k === '2p' || k === '3p' ? '' : moneyBoard(fr ? frView(finalGames(), k, true) : finalGames(), k);
-      // PREMIUM.fullRun on: a Full Run pill's sections blurred for free visitors
-      app.innerHTML = statsSegBar(k) + lockFrom([season + statsLeaders(k) + board + scoring], fr ? 0 : 1, 'fullRun');
+          : emptyNote('No graded games in this range yet.')), 'st-v-' + a.view);
+      // Leaders
+      var l = ssState('leaders');
+      var leaders = statsLeaders(l.k, l, ssRows('leaders', l, { range: 1, view: 1 }));
+      // Money Board
+      var m = ssState('statsBoard'), mfr = !!frSeg(m.k), mr = tfRange(m.tf);
+      boardState.view = m.view; boardState.rows = ssRows('statsBoard', m, { range: 1, view: 1 });
+      var board = moneyBoard(mfr ? frView(mr.games, m.k, true) : mr.games, m.k);
+      if (!board) board = stSectionRows('statsBoard', 'Money Board', boardState.rows, emptyNote('No Money Board for this segment.'));
+      // Scoring: Segment only (the season)
+      var c = ssState('statsScoring'), cfr = !!frSeg(c.k);
+      var scoring = stSectionRows('statsScoring', 'Scoring', ssRows('statsScoring', c, {}), D.sport === 'nhl' && c.k === '1p' ? goalStats(finalGames()) : '<div id="statsScoringBody"></div>');
+      app.innerHTML = season + leaders + board + scoring;
       var lm = document.getElementById('leadMkt');
       if (lm) lm.onclick = function(e) { var b = e.target.closest('[data-lead]'); if (b) { LEAD_MK = b.getAttribute('data-lead'); draw(document.getElementById('leaders')); } };
-      wireStatsSeg(function() { draw(document.getElementById('statsSeason')); });
-      wireTf(function() { draw(document.getElementById('statsSeason')); });
-      app.querySelectorAll('[data-board-view]').forEach(function(b) { b.onclick = function() { boardState.view = b.getAttribute('data-board-view'); draw(document.getElementById('statsBoard')); }; });
+      app.querySelectorAll('[data-ss]').forEach(function(b) {
+        var id = b.getAttribute('data-ss'), st = SS[id];
+        function redraw() { draw(document.getElementById(id)); }
+        if (b.hasAttribute('data-ss-wk')) { b.onchange = function() { st.tf = b.value ? { mode: 'wk', wk: b.value } : { mode: 'all', wk: '' }; redraw(); }; return; }
+        b.onclick = function() {
+          if (b.hasAttribute('data-ss-seg')) st.k = b.getAttribute('data-ss-seg');
+          else if (b.hasAttribute('data-ss-tf')) st.tf = { mode: b.getAttribute('data-ss-tf'), wk: '' };
+          else if (b.hasAttribute('data-ss-view')) st.view = b.getAttribute('data-ss-view');
+          redraw();
+        };
+      });
       app.querySelectorAll('[data-board-mk]').forEach(function(b) { b.onclick = function() { boardState.market = b.getAttribute('data-board-mk'); draw(document.getElementById('statsBoard')); }; });
-      if (D.sport !== 'nhl' || fr) renderScoring(fr ? frView(range.games, k, false) : range.games, k);
+      if (!(D.sport === 'nhl' && c.k === '1p')) renderScoring(cfr ? frView(finalGames(), c.k, false) : finalGames(), c.k);
       wireTips(app);
       back();
     }
@@ -2681,22 +2735,27 @@
   // games), the Teams index Leaders' rows: rank · logo · team · % (record) ·
   // units. Ranked by units where most teams have prices, else by the %.
   var LEAD_MK = null, LEAD_MIN = 10;
-  function statsLeaders(k) {
+  function statsLeaders(k, st, rows) {
+    st = st || { tf: { mode: 'all', wk: '' }, view: 'units' };
+    var R = tfRange(st.tf), inRange = {};
+    R.games.forEach(function(g) { inRange[g.id] = 1; });
+    var season = st.tf.mode === 'all', min = season ? LEAD_MIN : 1;
     var ps = frSeg(k) ? frMarkets(k).filter(function(p) { return p.m !== 'gpg'; }).map(function(p) {
       return { k: p.k, m: p.m, label: p.m === 'per' ? 'Result' : p.m === 'ml' ? 'Moneyline' : p.m === 'ats' ? spreadWord() : 'Total' };
     }) : periodFamily() ? tmMarkets() : tmMarkets(k);
     if (!ps.length) return '';
     var p = ps.filter(function(x) { return x.k + '|' + x.m === LEAD_MK; })[0] || ps[0];
     LEAD_MK = p.k + '|' + p.m;
-    var list = Object.keys(D.teams).map(function(s) { return { s: s, a: tmAgg(s, p.k, p.m, 'all', teamGames(s)) }; })
-      .filter(function(x) { return x.a.gp >= LEAD_MIN && x.a.pct != null; });
-    var byU = list.filter(function(x) { return x.a.priced; }).length * 2 > list.length;
+    var list = Object.keys(D.teams).map(function(s) { return { s: s, a: tmAgg(s, p.k, p.m, 'all', teamGames(s).filter(function(g) { return inRange[g.id]; })) }; })
+      .filter(function(x) { return x.a.gp >= min && x.a.pct != null; });
+    // % | Units (Chris, Nov 29): ranked and shown by the one picked (Units: priced games only)
+    var byU = st.view === 'units';
     if (byU) list = list.filter(function(x) { return x.a.priced; });
     list.sort(function(x, y) { return byU ? y.a.units - x.a.units : y.a.pct - x.a.pct || y.a.gp - x.a.gp; });
     function row(x, i) {
       return '<li><a class="tll-row sl-row" href="' + teamUrl(x.s) + '"><span class="tll-rank">' + (i + 1) + '</span>' + badge(x.s, 20) +
-        '<span class="tll-name">' + nameHtml(x.s) + '</span><span class="tll-val">' + tmPct(x.a.pct) + ' <span class="tll-sub">(' + tpRec(x.a, p.m) + ')</span></span>' +
-        '<span class="tll-val">' + tmUnits(x.a) + '</span></a></li>';
+        '<span class="tll-name">' + nameHtml(x.s) + '</span>' + (byU ? '<span class="tll-val">' + tmUnits(x.a) + ' <span class="tll-sub">(' + tpRec(x.a, p.m) + ')</span></span>'
+          : '<span class="tll-val">' + tmPct(x.a.pct) + ' <span class="tll-sub">(' + tpRec(x.a, p.m) + ')</span></span>') + '</a></li>';
     }
     function card(title, rows) {
       return '<div class="st-card tll-card"><div class="st-head"><h4>' + esc(title) + '</h4></div><ol class="tll-list">' + rows.join('') + '</ol></div>';
@@ -2704,12 +2763,12 @@
     var pills = '<div class="seg-toggle" id="leadMkt">' + ps.map(function(x) {
       return '<button class="seg-btn" data-lead="' + x.k + '|' + x.m + '" aria-pressed="' + (x === p) + '">' + esc((periodFamily() && ps.some(function(y) { return y.k !== x.k; }) && x.label.indexOf(segTag(x.k)) !== 0 ? segTag(x.k) + ' ' : '') + x.label) + '</button>';
     }).join('') + '</div>';
-    var n = Math.min(5, Math.floor(list.length / 2)), what = TM_INFO[p.m].pct;
-    var body = list.length < 2 ? emptyNote('Leaders show once teams have played ' + LEAD_MIN + ' games.')
+    var n = Math.min(5, Math.floor(list.length / 2)), what = byU ? 'Units' : TM_INFO[p.m].pct;
+    var body = list.length < 2 ? emptyNote(season ? 'Leaders show once teams have played ' + LEAD_MIN + ' games.' : 'No games in this range yet.')
       : '<div class="ldr-grid">' + card('Top 5 · ' + what, list.slice(0, n).map(row)) +
         card('Bottom 5 · ' + what, list.slice(-n).reverse().map(row)) + '</div>' +
-        '<p class="st-foot">' + (byU ? 'Ranked by units' : 'Ranked by ' + what.toLowerCase() + ' (too few saved prices to rank by units)') + '. ' + LEAD_MIN + '+ games.</p>';
-    return stSection('leaders', 'Leaders', pills, body);
+        '<p class="st-foot">Ranked by ' + what.toLowerCase() + '.' + (season ? ' ' + LEAD_MIN + '+ games.' : '') + '</p>';
+    return stSectionRows('leaders', 'Leaders', (rows || '') + pills, body);
   }
 
   // /stats/splits/: Situational Results, league-wide
@@ -3531,7 +3590,10 @@
   function sitEngine() {
     if (SIT || !splitReg() || !window.RTYBSit) return SIT;
     var seasons = [{ key: 'current', label: D.seasonLabel, games: D.games }];
-    SIT = window.RTYBSit.create({ sport: D.sport, segments: D.segments, teams: D.teams, seasons: seasons, conf: D.conf, rivals: D.rivals,
+    // Stats Splits: every segment, Game and (spread sports) the 2nd Half too (Chris, Nov 29)
+    var sitSegs = SECTION === 'splits' ? D.segments.concat((D.fullRun || []).filter(function(x) { return x.key === 'game' || (x.key === '2h' && !periodFamily()); })
+      .map(function(x) { return { key: x.key, label: x.key === 'game' ? 'Game' : x.label, tag: x.tag }; })) : D.segments;
+    SIT = window.RTYBSit.create({ sport: D.sport, segments: sitSegs, teams: D.teams, seasons: seasons, conf: D.conf, rivals: D.rivals,
       totalCuts: D.totalCuts, tz: D.tz || null, url: SECTION === 'splits', today: todayET(), comboLocked: function() { return premiumLocked('splitCombine'); },
       onSeg: function(k, anchor) { if (SIT_ON_SEG) SIT_ON_SEG(k, anchor); else return false; },
       ties: periodFamily(), tonightLocked: function() { return premiumLocked('tonightOnly'); },
