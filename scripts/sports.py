@@ -127,6 +127,12 @@ def footer_on(is_home=False):
 # the hero.
 PREVIEW_LIVE = bool(SWITCHES.get('PREVIEW_LIVE', True))
 
+# Live games (Chris, Nov 29): False hides every LIVE status, clock and
+# in-progress score; a started game shows its start time and each segment's
+# score once that segment is final. True brings the live display back
+# (assets/sport.js and scripts/matchup_render.js have the same switch).
+SHOW_LIVE = False
+
 # Ad slots (admin Site settings): False (the default) renders nothing; True
 # writes the empty, invisible slots into the Preview pages (preview.ad_slot)
 ADS_ON = bool(SWITCHES.get('ADS_ON', False))

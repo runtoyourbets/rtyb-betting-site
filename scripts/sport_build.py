@@ -1424,7 +1424,10 @@ def build(sp, teams_list, now_utc=None):
             odds_weeks = prior_weeks(seasons[prev], prev) + odds_weeks
     odds_schedule = {d: [{'away': g['away'], 'home': g['home'], 'start': g.get('start'),
                           'state': {'in': 'live', 'final': 'final', 'post': 'final'}.get(g.get('state'), 'pre'),
-                          'score': seg_scores(sp, g), 'detail': g.get('detail') or '',
+                          # live games hidden (sports.SHOW_LIVE): a started game's finished segments only
+                          'score': seg_scores(sp, g) if sports.SHOW_LIVE or g.get('state') in ('final', 'post') else (
+                              {k: r['sc'] for k, r in (g.get('res') or {}).items() if r and r.get('sc') and not r.get('na')} or None),
+                          'detail': g.get('detail') or '',
                           # a segment is graded the moment it ends, live games included
                           'res': g.get('res') if g.get('state') in ('in', 'final', 'post') else None,
                           # the 2nd Half's halftime line (spread sports, finished games): the Odds page's 2nd Half pill
