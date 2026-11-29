@@ -3316,6 +3316,7 @@
     if (!cards.length) return html + noTrendsCard(o, trSegs()[0].key) + '</section>';
     var subbed = document.documentElement.classList.contains('rt-subbed'), open = subbed ? cards.length : Math.min(cards.length, TR_OPEN);
     var n = Math.min(st.shown, open);
+    if (!subbed && n > TR_ALL_FIRST) n = open;   // the free cards, then the Running Tab lock
     html += '<div class="tr-cards">' + cards.slice(0, n).map(function(c) { return trendCard(c); }).join('') + '</div>';
     if (n < open) html += '<button type="button" class="tr-more" data-tr-allmore="lt">Show more</button>';
     else if (cards.length > open) html += lockedTrends(cards.slice(open));
