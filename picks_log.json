@@ -18723,6 +18723,56 @@
  "2026-11-29": {
   "plays": [
    {
+    "id": "ncaab|401925866|1h|ml|away",
+    "game": "ncaab|401925866",
+    "date": "2026-11-29",
+    "sport": "ncaab",
+    "label": "NCAAB",
+    "slug": "college-basketball",
+    "start": "2026-11-29T19:00Z",
+    "seg": "1h",
+    "segTag": "1H",
+    "matchup": "IU Indianapolis @ Tulsa",
+    "href": "college-basketball/matchups/",
+    "market": "ml",
+    "side": "away",
+    "line": null,
+    "price": 420,
+    "title": "IU Indianapolis 1H ML",
+    "est": 0.274,
+    "edge": 0.0817,
+    "agree": 4,
+    "sample": 7,
+    "tier": "C",
+    "tags": [
+     "Dog Hunter"
+    ],
+    "streak": 3,
+    "streakTeam": "iu-indianapolis-jaguars",
+    "angles": [
+     [
+      "IU Indianapolis 1H ML, season",
+      "5-2"
+     ],
+     [
+      "IU Indianapolis 1H ML, last 8",
+      "5-2"
+     ],
+     [
+      "IU Indianapolis 1H ML on the road",
+      "2-1"
+     ],
+     [
+      "Tulsa\u2019s opponents 1H ML, Tulsa at home",
+      "3-2"
+     ]
+    ],
+    "info": null,
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "IU Indianapolis"
+   },
+   {
     "id": "nba|401910055|1q|ml|away",
     "game": "nba|401910055",
     "date": "2026-11-29",
@@ -18813,56 +18863,6 @@
     "status": "pending",
     "units": null,
     "streakTeamName": "Portland"
-   },
-   {
-    "id": "ncaab|401925866|1h|ml|away",
-    "game": "ncaab|401925866",
-    "date": "2026-11-29",
-    "sport": "ncaab",
-    "label": "NCAAB",
-    "slug": "college-basketball",
-    "start": "2026-11-29T19:00Z",
-    "seg": "1h",
-    "segTag": "1H",
-    "matchup": "IU Indianapolis @ Tulsa",
-    "href": "college-basketball/matchups/",
-    "market": "ml",
-    "side": "away",
-    "line": null,
-    "price": 370,
-    "title": "IU Indianapolis 1H ML",
-    "est": 0.2906,
-    "edge": 0.0778,
-    "agree": 4,
-    "sample": 7,
-    "tier": "C",
-    "tags": [
-     "Dog Hunter"
-    ],
-    "streak": 3,
-    "streakTeam": "iu-indianapolis-jaguars",
-    "angles": [
-     [
-      "IU Indianapolis 1H ML, season",
-      "5-2"
-     ],
-     [
-      "IU Indianapolis 1H ML, last 8",
-      "5-2"
-     ],
-     [
-      "IU Indianapolis 1H ML on the road",
-      "2-1"
-     ],
-     [
-      "Tulsa\u2019s opponents 1H ML, Tulsa at home",
-      "3-2"
-     ]
-    ],
-    "info": null,
-    "status": "pending",
-    "units": null,
-    "streakTeamName": "IU Indianapolis"
    },
    {
     "id": "nba|401910058|1q|ml|away",
@@ -19096,50 +19096,97 @@
     "streakTeamName": "Kings"
    },
    {
-    "id": "nba|401910060|1h|ml|away",
-    "game": "nba|401910060",
+    "id": "ncaab|401925821|1h|ml|away",
+    "game": "ncaab|401925821",
     "date": "2026-11-29",
-    "sport": "nba",
-    "label": "NBA",
-    "slug": "nba",
-    "start": "2026-11-30T02:00Z",
+    "sport": "ncaab",
+    "label": "NCAAB",
+    "slug": "college-basketball",
+    "start": "2026-11-29T20:00Z",
     "seg": "1h",
     "segTag": "1H",
-    "matchup": "Timberwolves @ Kings",
-    "href": "nba/matchups/",
+    "matchup": "Western Carolina @ Charlotte",
+    "href": "college-basketball/matchups/",
     "market": "ml",
     "side": "away",
     "line": null,
-    "price": -220,
-    "title": "Timberwolves 1H ML",
-    "est": 0.7384,
-    "edge": 0.0509,
+    "price": 280,
+    "title": "Western Carolina 1H ML",
+    "est": 0.3122,
+    "edge": 0.0491,
     "agree": 3,
-    "sample": 19,
-    "tier": "B",
+    "sample": 7,
+    "tier": "C",
     "tags": [
-     "Chalk Eater"
+     "Dog Hunter"
     ],
-    "streak": -2,
-    "streakTeam": "min",
+    "streak": 1,
+    "streakTeam": "western-carolina-catamounts",
     "angles": [
      [
-      "Kings\u2019s opponents 1H ML, Kings at home",
-      "10-1"
+      "Charlotte\u2019s opponents 1H ML, Charlotte at home",
+      "2-1-1"
      ],
      [
-      "Timberwolves 1H ML on the road",
-      "5-1-1"
+      "Western Carolina 1H ML, season",
+      "4-3"
      ],
      [
-      "Timberwolves 1H ML, season",
-      "14-5-1"
+      "Western Carolina 1H ML, last 8",
+      "4-3"
      ]
     ],
     "info": null,
     "status": "pending",
     "units": null,
-    "streakTeamName": "Timberwolves"
+    "streakTeamName": "Western Carolina"
+   },
+   {
+    "id": "nfl|401873088|1h|ml|home",
+    "game": "nfl|401873088",
+    "date": "2026-11-29",
+    "sport": "nfl",
+    "label": "NFL",
+    "slug": "nfl",
+    "start": "2026-11-29T18:00Z",
+    "seg": "1h",
+    "segTag": "1H",
+    "matchup": "Giants @ Colts",
+    "href": "nfl/matchups/",
+    "market": "ml",
+    "side": "home",
+    "line": null,
+    "price": 166,
+    "title": "Colts 1H ML",
+    "est": 0.4245,
+    "edge": 0.0486,
+    "agree": 3,
+    "sample": 11,
+    "tier": "B",
+    "tags": [
+     "Dog Hunter",
+     "Early Bird"
+    ],
+    "streak": -1,
+    "streakTeam": "ind",
+    "angles": [
+     [
+      "Giants\u2019s opponents 1H ML, Giants on the road",
+      "3-0-1"
+     ],
+     [
+      "Colts 1H ML at home",
+      "3-2"
+     ],
+     [
+      "Colts 1H ML, season",
+      "6-5"
+     ]
+    ],
+    "info": null,
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "Colts"
    },
    {
     "id": "nba|401910053|1h|ml|away",
@@ -19192,97 +19239,54 @@
     "streakTeamName": "Suns"
    },
    {
-    "id": "nfl|401873088|1h|ml|home",
-    "game": "nfl|401873088",
+    "id": "nba|401910051|1q|ml|away",
+    "game": "nba|401910051",
     "date": "2026-11-29",
-    "sport": "nfl",
-    "label": "NFL",
-    "slug": "nfl",
-    "start": "2026-11-29T18:00Z",
-    "seg": "1h",
-    "segTag": "1H",
-    "matchup": "Giants @ Colts",
-    "href": "nfl/matchups/",
-    "market": "ml",
-    "side": "home",
-    "line": null,
-    "price": 164,
-    "title": "Colts 1H ML",
-    "est": 0.4266,
-    "edge": 0.0478,
-    "agree": 3,
-    "sample": 11,
-    "tier": "B",
-    "tags": [
-     "Dog Hunter",
-     "Early Bird"
-    ],
-    "streak": -1,
-    "streakTeam": "ind",
-    "angles": [
-     [
-      "Giants\u2019s opponents 1H ML, Giants on the road",
-      "3-0-1"
-     ],
-     [
-      "Colts 1H ML at home",
-      "3-2"
-     ],
-     [
-      "Colts 1H ML, season",
-      "6-5"
-     ]
-    ],
-    "info": null,
-    "status": "pending",
-    "units": null,
-    "streakTeamName": "Colts"
-   },
-   {
-    "id": "ncaab|401925821|1h|ml|away",
-    "game": "ncaab|401925821",
-    "date": "2026-11-29",
-    "sport": "ncaab",
-    "label": "NCAAB",
-    "slug": "college-basketball",
-    "start": "2026-11-29T20:00Z",
-    "seg": "1h",
-    "segTag": "1H",
-    "matchup": "Western Carolina @ Charlotte",
-    "href": "college-basketball/matchups/",
+    "sport": "nba",
+    "label": "NBA",
+    "slug": "nba",
+    "start": "2026-11-29T21:00Z",
+    "seg": "1q",
+    "segTag": "1Q",
+    "matchup": "Lakers @ Grizzlies",
+    "href": "nba/matchups/",
     "market": "ml",
     "side": "away",
     "line": null,
-    "price": 270,
-    "title": "Western Carolina 1H ML",
-    "est": 0.318,
+    "price": -142,
+    "title": "Lakers 1Q ML",
+    "est": 0.6345,
     "edge": 0.0477,
-    "agree": 3,
-    "sample": 7,
-    "tier": "C",
+    "agree": 4,
+    "sample": 17,
+    "tier": "B",
     "tags": [
-     "Dog Hunter"
+     "Chalk Eater"
     ],
-    "streak": 1,
-    "streakTeam": "western-carolina-catamounts",
+    "streak": 2,
+    "streakTeam": "lal",
     "angles": [
      [
-      "Charlotte\u2019s opponents 1H ML, Charlotte at home",
-      "2-1-1"
+      "Lakers 1Q ML on the road",
+      "7-1-1"
      ],
      [
-      "Western Carolina 1H ML, season",
-      "4-3"
+      "Lakers 1Q ML, last 8",
+      "6-1-1"
      ],
      [
-      "Western Carolina 1H ML, last 8",
-      "4-3"
+      "Lakers 1Q ML, season",
+      "13-4-2"
+     ],
+     [
+      "Grizzlies\u2019s opponents 1Q ML, Grizzlies at home",
+      "5-4"
      ]
     ],
     "info": null,
     "status": "pending",
     "units": null,
-    "streakTeamName": "Western Carolina"
+    "streakTeamName": "Lakers"
    }
   ]
  }
