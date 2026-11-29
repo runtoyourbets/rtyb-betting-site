@@ -296,11 +296,6 @@
     "value": "nba:401910054"
    },
    {
-    "label": "NCAAB · South Florida at Saint Louis · 3:30 PM ET",
-    "trends": 4,
-    "value": "ncaab:401911255"
-   },
-   {
     "label": "NBA · Boston Celtics at San Antonio Spurs · 4:00 PM ET",
     "trends": 17,
     "value": "nba:401910052"
@@ -344,6 +339,11 @@
     "label": "NCAAB · Queens University at Houston · 4:00 PM ET",
     "trends": 4,
     "value": "ncaab:401922232"
+   },
+   {
+    "label": "NCAAB · South Florida at Saint Louis · 4:00 PM ET",
+    "trends": 4,
+    "value": "ncaab:401911255"
    },
    {
     "label": "NCAAB · Tarleton State at Texas Southern · 4:00 PM ET",
@@ -760,11 +760,6 @@
     "value": "ncaab:401925821"
    },
    {
-    "label": "South Florida at Saint Louis · 3:30 PM ET",
-    "trends": 4,
-    "value": "ncaab:401911255"
-   },
-   {
     "label": "Grambling at Southern Miss · 4:00 PM ET",
     "trends": 4,
     "value": "ncaab:401928390"
@@ -798,6 +793,11 @@
     "label": "Queens University at Houston · 4:00 PM ET",
     "trends": 4,
     "value": "ncaab:401922232"
+   },
+   {
+    "label": "South Florida at Saint Louis · 4:00 PM ET",
+    "trends": 4,
+    "value": "ncaab:401911255"
    },
    {
     "label": "Tarleton State at Texas Southern · 4:00 PM ET",

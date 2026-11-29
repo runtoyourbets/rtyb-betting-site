@@ -19187,8 +19187,8 @@
      ]
     ],
     "info": null,
-    "status": "pending",
-    "units": null,
+    "status": "L",
+    "units": -1.0,
     "streakTeamName": "Western Carolina"
    },
    {
@@ -19532,6 +19532,107 @@
     "status": "pending",
     "units": null,
     "streakTeamName": "Magic"
+   },
+   {
+    "id": "nfl|401873086|1q|total|over",
+    "game": "nfl|401873086",
+    "date": "2026-11-29",
+    "sport": "nfl",
+    "label": "NFL",
+    "slug": "nfl",
+    "start": "2026-11-30T01:20Z",
+    "seg": "1q",
+    "segTag": "1Q",
+    "matchup": "Raiders @ Browns",
+    "href": "nfl/matchups/",
+    "market": "total",
+    "side": "over",
+    "line": 7.5,
+    "price": 125,
+    "title": "1Q Over 7.5",
+    "est": 0.4818,
+    "edge": 0.0373,
+    "agree": 4,
+    "sample": 11,
+    "tier": "C",
+    "tags": [
+     "Over Lover"
+    ],
+    "streak": -1,
+    "streakTeam": "lv",
+    "angles": [
+     [
+      "Raiders 1Q overs, last 8 (7.5)",
+      "7-1"
+     ],
+     [
+      "Raiders 1Q overs, season (7.5)",
+      "8-3"
+     ],
+     [
+      "Raiders 1Q overs on the road (7.5)",
+      "4-2"
+     ],
+     [
+      "Browns 1Q overs, season (7.5)",
+      "6-4"
+     ]
+    ],
+    "info": "Avg 1Q total in their games: Browns 9.1 \u00b7 Raiders 10.5",
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "Raiders"
+   },
+   {
+    "id": "nba|401910058|1q|ats|away",
+    "game": "nba|401910058",
+    "date": "2026-11-29",
+    "sport": "nba",
+    "label": "NBA",
+    "slug": "nba",
+    "start": "2026-11-29T23:00Z",
+    "seg": "1q",
+    "segTag": "1Q",
+    "matchup": "Pelicans @ Trail Blazers",
+    "href": "nba/matchups/",
+    "market": "ats",
+    "side": "away",
+    "line": 3.5,
+    "price": -115,
+    "title": "Pelicans 1Q +3.5",
+    "est": 0.5706,
+    "edge": 0.0357,
+    "agree": 4,
+    "sample": 20,
+    "tier": "C",
+    "tags": [
+     "Dog Hunter",
+     "Streak Rider"
+    ],
+    "streak": 6,
+    "streakTeam": "no",
+    "angles": [
+     [
+      "Pelicans 1Q ATS at +3.5 on the road",
+      "7-1"
+     ],
+     [
+      "Pelicans 1Q ATS at +3.5, last 8",
+      "6-2"
+     ],
+     [
+      "Trail Blazers\u2019s opponents 1Q ATS at +3.5, Trail Blazers at home",
+      "5-2"
+     ],
+     [
+      "Pelicans 1Q ATS at +3.5, season",
+      "13-7"
+     ]
+    ],
+    "info": "Pelicans avg 1Q margin on the road: +0.0",
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "Pelicans"
    }
   ]
  }

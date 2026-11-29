@@ -1,24 +1,5 @@
 [
  {
-  "key": "nhl",
-  "label": "NHL",
-  "slug": "nhl",
-  "sport_type": "period",
-  "segments": [
-   {
-    "key": "1p",
-    "label": "1st Period",
-    "tag": "1P",
-    "markets": [
-     "ML",
-     "O/U 1.5",
-     "BTTS"
-    ]
-   }
-  ],
-  "schedule": "day"
- },
- {
   "key": "nba",
   "label": "NBA",
   "slug": "nba",
@@ -48,38 +29,28 @@
   "schedule": "day"
  },
  {
-  "key": "nfl",
-  "label": "NFL",
-  "slug": "nfl",
-  "sport_type": "spread",
+  "key": "nhl",
+  "label": "NHL",
+  "slug": "nhl",
+  "sport_type": "period",
   "segments": [
    {
-    "key": "1q",
-    "label": "1st Quarter",
-    "tag": "1Q",
+    "key": "1p",
+    "label": "1st Period",
+    "tag": "1P",
     "markets": [
-     "ATS",
      "ML",
-     "Total"
-    ]
-   },
-   {
-    "key": "1h",
-    "label": "1st Half",
-    "tag": "1H",
-    "markets": [
-     "ATS",
-     "ML",
-     "Total"
+     "O/U 1.5",
+     "BTTS"
     ]
    }
   ],
-  "schedule": "week"
+  "schedule": "day"
  },
  {
-  "key": "ncaaf",
-  "label": "NCAAF",
-  "slug": "college-football",
+  "key": "nfl",
+  "label": "NFL",
+  "slug": "nfl",
   "sport_type": "spread",
   "segments": [
    {
@@ -123,6 +94,35 @@
    }
   ],
   "schedule": "day"
+ },
+ {
+  "key": "ncaaf",
+  "label": "NCAAF",
+  "slug": "college-football",
+  "sport_type": "spread",
+  "segments": [
+   {
+    "key": "1q",
+    "label": "1st Quarter",
+    "tag": "1Q",
+    "markets": [
+     "ATS",
+     "ML",
+     "Total"
+    ]
+   },
+   {
+    "key": "1h",
+    "label": "1st Half",
+    "tag": "1H",
+    "markets": [
+     "ATS",
+     "ML",
+     "Total"
+    ]
+   }
+  ],
+  "schedule": "week"
  },
  {
   "key": "mlb",
