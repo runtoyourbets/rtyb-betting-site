@@ -132,7 +132,7 @@
    },
    {
     "label": "NCAAB · Niagara at Maine · 12:00 PM ET",
-    "trends": 8,
+    "trends": 9,
     "value": "ncaab:401923306"
    },
    {
@@ -292,7 +292,7 @@
    },
    {
     "label": "NBA · Miami Heat at Cleveland Cavaliers · 3:30 PM ET",
-    "trends": 14,
+    "trends": 15,
     "value": "nba:401910054"
    },
    {
@@ -485,7 +485,7 @@
   "games": [
    {
     "label": "Miami Heat at Cleveland Cavaliers · 3:30 PM ET",
-    "trends": 14,
+    "trends": 15,
     "value": "nba:401910054"
    },
    {
@@ -636,7 +636,7 @@
    },
    {
     "label": "Niagara at Maine · 12:00 PM ET",
-    "trends": 8,
+    "trends": 9,
     "value": "ncaab:401923306"
    },
    {
@@ -929,7 +929,7 @@
    }
   ],
   "lead": "ncaaf:401869534",
-  "motd": null,
+  "motd": "ncaaf:401869536",
   "week": 14
  },
  "nfl": {
