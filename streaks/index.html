@@ -110,6 +110,7 @@
 <script>
 (function() {
   'use strict';
+  var SHOW_LIVE = false;   // sports.SHOW_LIVE
   function now() { return Date.now(); }
   function isOn(el) { var s = el.getAttribute('data-start'); return el.getAttribute('data-state') !== 'pre' || (s && Date.parse(s) <= now()); }
   function etDay(t) { return new Date(t).toLocaleDateString('en-CA', { timeZone: 'America/New_York' }); }
@@ -218,7 +219,7 @@
     document.querySelectorAll('.fr-trow[data-state="pre"]').forEach(function(r) {
       if (!isOn(r)) return;
       r.setAttribute('data-state', 'in');
-      r.querySelector('.tr-time').textContent = 'LIVE';
+      if (SHOW_LIVE) r.querySelector('.tr-time').textContent = 'LIVE';
     });
   }
   rows();
@@ -325,7 +326,7 @@ window.rtybBnPick = function(mb) {
   });
 };
 window.rtybBnPick();
-</script><p class="seo-upd">Updated 5:04 PM ET</p>
+</script><p class="seo-upd">Updated 5:18 PM ET</p>
   <details class="how-to-read seo-about"><summary><h2>Run To Your Bets Betting Streaks</h2><i class="htr-caret" aria-hidden="true">&#9662;</i></summary><div class="gd-page"><div class="dp-body"><p>Every team streak across the sports in season: the Top Streak of the Day, then one sport at a time (the first in the menu to start), with its segment, market and home or road pills, the streaks in play today, every streak still running and the season&#x27;s records. Sports in the off-season sit at the bottom with last season&#x27;s longest.</p>
 <h3>How to read it</h3>
 <p>The chip is the streak&#x27;s length, colored by how long it is. &quot;At home&quot; and &quot;on the road&quot; mark a streak counted over a team&#x27;s home games only, or its road games only.</p>

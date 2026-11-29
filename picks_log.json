@@ -18723,6 +18723,48 @@
  "2026-11-29": {
   "plays": [
    {
+    "id": "nba|401910058|1q|ml|away",
+    "game": "nba|401910058",
+    "date": "2026-11-29",
+    "sport": "nba",
+    "label": "NBA",
+    "slug": "nba",
+    "start": "2026-11-29T23:00Z",
+    "seg": "1q",
+    "segTag": "1Q",
+    "matchup": "Pelicans @ Trail Blazers",
+    "href": "nba/matchups/",
+    "market": "ml",
+    "side": "away",
+    "line": null,
+    "price": 225,
+    "title": "Pelicans 1Q ML",
+    "est": 0.3948,
+    "edge": 0.0871,
+    "agree": 2,
+    "sample": 17,
+    "tier": "A",
+    "tags": [
+     "Dog Hunter"
+    ],
+    "streak": 2,
+    "streakTeam": "no",
+    "angles": [
+     [
+      "Pelicans 1Q ML, last 8",
+      "4-3-1"
+     ],
+     [
+      "Pelicans 1Q ML on the road",
+      "4-3-1"
+     ]
+    ],
+    "info": null,
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "Pelicans"
+   },
+   {
     "id": "ncaab|401917552|1h|ml|away",
     "game": "ncaab|401917552",
     "date": "2026-11-29",
@@ -18764,8 +18806,8 @@
      ]
     ],
     "info": null,
-    "status": "pending",
-    "units": null,
+    "status": "L",
+    "units": -1.0,
     "streakTeamName": "Portland"
    },
    {
@@ -18863,48 +18905,6 @@
     "status": "L",
     "units": -1.0,
     "streakTeamName": "IU Indianapolis"
-   },
-   {
-    "id": "nba|401910058|1q|ml|away",
-    "game": "nba|401910058",
-    "date": "2026-11-29",
-    "sport": "nba",
-    "label": "NBA",
-    "slug": "nba",
-    "start": "2026-11-29T23:00Z",
-    "seg": "1q",
-    "segTag": "1Q",
-    "matchup": "Pelicans @ Trail Blazers",
-    "href": "nba/matchups/",
-    "market": "ml",
-    "side": "away",
-    "line": null,
-    "price": 190,
-    "title": "Pelicans 1Q ML",
-    "est": 0.4185,
-    "edge": 0.0736,
-    "agree": 2,
-    "sample": 17,
-    "tier": "A",
-    "tags": [
-     "Dog Hunter"
-    ],
-    "streak": 2,
-    "streakTeam": "no",
-    "angles": [
-     [
-      "Pelicans 1Q ML, last 8",
-      "4-3-1"
-     ],
-     [
-      "Pelicans 1Q ML on the road",
-      "4-3-1"
-     ]
-    ],
-    "info": null,
-    "status": "pending",
-    "units": null,
-    "streakTeamName": "Pelicans"
    },
    {
     "id": "nfl|401873091|1h|ml|home",
@@ -19144,6 +19144,57 @@
     "status": "W",
     "units": 0.7407,
     "streakTeamName": "Lakers"
+   },
+   {
+    "id": "nba|401910058|1q|ats|away",
+    "game": "nba|401910058",
+    "date": "2026-11-29",
+    "sport": "nba",
+    "label": "NBA",
+    "slug": "nba",
+    "start": "2026-11-29T23:00Z",
+    "seg": "1q",
+    "segTag": "1Q",
+    "matchup": "Pelicans @ Trail Blazers",
+    "href": "nba/matchups/",
+    "market": "ats",
+    "side": "away",
+    "line": 3.5,
+    "price": 100,
+    "title": "Pelicans 1Q +3.5",
+    "est": 0.5497,
+    "edge": 0.0497,
+    "agree": 4,
+    "sample": 20,
+    "tier": "B",
+    "tags": [
+     "Dog Hunter",
+     "Streak Rider"
+    ],
+    "streak": 6,
+    "streakTeam": "no",
+    "angles": [
+     [
+      "Pelicans 1Q ATS at +3.5 on the road",
+      "7-1"
+     ],
+     [
+      "Pelicans 1Q ATS at +3.5, last 8",
+      "6-2"
+     ],
+     [
+      "Trail Blazers\u2019s opponents 1Q ATS at +3.5, Trail Blazers at home",
+      "5-2"
+     ],
+     [
+      "Pelicans 1Q ATS at +3.5, season",
+      "13-7"
+     ]
+    ],
+    "info": "Pelicans avg 1Q margin on the road: +0.0",
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "Pelicans"
    },
    {
     "id": "ncaab|401925821|1h|ml|away",
@@ -19584,55 +19635,51 @@
     "streakTeamName": "Raiders"
    },
    {
-    "id": "nba|401910058|1q|ats|away",
-    "game": "nba|401910058",
+    "id": "ncaab|401925830|1h|ats|home",
+    "game": "ncaab|401925830",
     "date": "2026-11-29",
-    "sport": "nba",
-    "label": "NBA",
-    "slug": "nba",
-    "start": "2026-11-29T23:00Z",
-    "seg": "1q",
-    "segTag": "1Q",
-    "matchup": "Pelicans @ Trail Blazers",
-    "href": "nba/matchups/",
+    "sport": "ncaab",
+    "label": "NCAAB",
+    "slug": "college-basketball",
+    "start": "2026-11-29T23:30Z",
+    "seg": "1h",
+    "segTag": "1H",
+    "matchup": "North Texas @ Drake",
+    "href": "college-basketball/matchups/",
     "market": "ats",
-    "side": "away",
-    "line": 3.5,
-    "price": -115,
-    "title": "Pelicans 1Q +3.5",
-    "est": 0.5706,
-    "edge": 0.0357,
-    "agree": 4,
-    "sample": 20,
+    "side": "home",
+    "line": 0.5,
+    "price": -110,
+    "title": "Drake 1H +0.5",
+    "est": 0.5547,
+    "edge": 0.0308,
+    "agree": 3,
+    "sample": 8,
     "tier": "C",
     "tags": [
      "Dog Hunter",
      "Streak Rider"
     ],
-    "streak": 6,
-    "streakTeam": "no",
+    "streak": 4,
+    "streakTeam": "drake-bulldogs",
     "angles": [
      [
-      "Pelicans 1Q ATS at +3.5 on the road",
+      "Drake 1H ATS at +0.5, season",
       "7-1"
      ],
      [
-      "Pelicans 1Q ATS at +3.5, last 8",
-      "6-2"
+      "Drake 1H ATS at +0.5, last 8",
+      "7-1"
      ],
      [
-      "Trail Blazers\u2019s opponents 1Q ATS at +3.5, Trail Blazers at home",
-      "5-2"
-     ],
-     [
-      "Pelicans 1Q ATS at +3.5, season",
-      "13-7"
+      "Drake 1H ATS at +0.5 at home",
+      "4-1"
      ]
     ],
-    "info": "Pelicans avg 1Q margin on the road: +0.0",
+    "info": "Drake avg 1H margin at home: +7.0",
     "status": "pending",
     "units": null,
-    "streakTeamName": "Pelicans"
+    "streakTeamName": "Drake"
    }
   ]
  }
