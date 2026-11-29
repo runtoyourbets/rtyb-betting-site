@@ -863,12 +863,14 @@
    "LIB",
    "LT",
    "MIA",
+   "NDSU",
    "SDSU",
    "TEX",
    "TOL",
    "TTU",
    "UCLA",
    "UGA",
+   "UNM",
    "UNT",
    "UTAH",
    "UTSA",
@@ -894,6 +896,11 @@
     "label": "San Diego State at Boise State · 8:00 PM ET",
     "trends": 4,
     "value": "ncaaf:401869542"
+   },
+   {
+    "label": "North Dakota State at New Mexico · 9:00 PM ET",
+    "trends": 6,
+    "value": "ncaaf:401874049"
    },
    {
     "label": "Wake Forest at Miami · 12:00 PM ET",
