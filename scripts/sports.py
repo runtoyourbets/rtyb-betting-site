@@ -43,8 +43,10 @@ DEFAULT_SETTINGS = {
     'main_menu': [{'key': k, 'label': k.title()} for k in ('sports', 'matchups', 'odds', 'trends', 'streaks', 'stats', 'picks')],
     'sports': [],
     'sport_pages': [{'key': 'picks', 'label': 'Picks'}, {'key': 'games', 'label': 'Matchups'}, {'key': 'odds', 'label': 'Odds'},
-                    {'key': 'trends', 'label': 'Trends'}, {'key': 'stats', 'label': 'Stats'}, {'key': 'teams', 'label': 'Teams'}],
-    'bottom_bar': [{'key': k, 'label': k.title()} for k in ('matchups', 'odds', 'trends', 'stats')],
+                    {'key': 'trends', 'label': 'Trends'}, {'key': 'streaks', 'label': 'Streaks'}, {'key': 'stats', 'label': 'Stats'},
+                    {'key': 'teams', 'label': 'Teams'}],
+    # the phone's bottom bar: up to six tabs, each switched on or off in admin (Chris, Nov 29)
+    'bottom_bar': [{'key': k, 'label': k.title(), 'on': True} for k in ('matchups', 'odds', 'trends', 'streaks', 'stats', 'picks')],
     'switches': {'PREVIEW_LIVE': True, 'PICKS_LIVE': False, 'FOOTER': 'home-only', 'ADS_ON': False},
     # Preview drafting (admin Site settings): the earliest time the refresh
     # job drafts (ET), the weekly sports' draft day, and each sport's mode
@@ -92,7 +94,8 @@ INDEX_FOLDERS = {'matchups': 'matchups/', 'odds': 'odds/', 'trends': 'trends/', 
                  'picks': 'picks/', 'preview': 'preview/'}
 MAIN_MENU = [(m['key'], m.get('label') or m['key'].title()) for m in SETTINGS['main_menu']
              if m.get('key') == 'sports' or m.get('key') in INDEX_FOLDERS]
-BOTTOM_BAR = [(m['key'], m.get('label') or m['key'].title()) for m in SETTINGS['bottom_bar'] if m.get('key') in INDEX_FOLDERS][:4]
+BOTTOM_BAR = [(m['key'], m.get('label') or m['key'].title()) for m in SETTINGS['bottom_bar']
+              if m.get('key') in INDEX_FOLDERS and m.get('on', True) is not False][:6]
 
 SPREAD_MARKETS = ['ATS', 'ML', 'Total']
 NO_ML_MARKETS = ['ATS', 'Total']

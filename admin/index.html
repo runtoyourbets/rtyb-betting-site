@@ -2207,11 +2207,13 @@
     ['main_menu', 'Main menu', 'The top row on desktop; SPORTS opens the sports menu.'],
     ['sports', 'Sports', 'Menu order and labels. On: shown all year (off-season sports show last season). In season: shown between its season months. Off: hidden.'],
     ['sport_pages', 'Each sport’s pages', 'The row under a sport’s name.'],
-    ['bottom_bar', 'Phone bottom bar', 'Four tabs.']
+    ['bottom_bar', 'Phone bottom bar', 'Up to six tabs; untick one to take it off the bar (at least two stay on).']
   ];
   function siteItem(group, x) {
     var status = group === 'sports' ? '<select data-f="status">' + [['on', 'On'], ['in_season', 'In season'], ['off', 'Off']].map(function(o) {
       return '<option value="' + o[0] + '"' + (x.status === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>' : '';
+    // the bottom bar: each tab on or off
+    if (group === 'bottom_bar') status = '<label class="ss-on"><input type="checkbox" data-f="on"' + (x.on !== false ? ' checked' : '') + '> On</label>';
     return '<li class="ss-item" draggable="true" data-key="' + escHtml(x.key) + '"><span class="ss-key">' + escHtml(x.key) + '</span>' +
       '<input type="text" data-f="label" value="' + escHtml(x.label) + '" maxlength="30" aria-label="' + escHtml(x.key) + ' label">' + status +
       '<button type="button" data-move="-1" aria-label="Move up">&uarr;</button><button type="button" data-move="1" aria-label="Move down">&darr;</button></li>';
@@ -2224,7 +2226,7 @@
     }).join('') +
       '<div class="ss-group"><h3>Switches</h3><div class="ss-switches">' +
       '<label><input type="checkbox" id="ssPreview"' + (sw.PREVIEW_LIVE !== false && sw.ON_TAP_LIVE !== false ? ' checked' : '') + '> Preview live (drafted daily, on the home page, hubs and menus)</label>' +
-      '<label><input type="checkbox" id="ssPicks"' + (sw.PICKS_LIVE ? ' checked' : '') + '> Picks live (off: Picks links go to Preview)</label>' +
+      '<label><input type="checkbox" id="ssPicks"' + (sw.PICKS_LIVE ? ' checked' : '') + '> Picks live (off: the Picks pages say no picks are posted)</label>' +
       '<label>Footer <select id="ssFooter"><option value="home-only"' + (sw.FOOTER !== 'everywhere' ? ' selected' : '') + '>Home page only</option>' +
       '<option value="everywhere"' + (sw.FOOTER === 'everywhere' ? ' selected' : '') + '>Every page</option></select></label>' +
       '<label><input type="checkbox" id="ssAds"' + (sw.ADS_ON ? ' checked' : '') + '> Ad slots on (empty, invisible slots on Preview pages; off: nothing renders)</label></div></div>' +
@@ -2297,6 +2299,8 @@
         var x = { key: li.getAttribute('data-key'), label: li.querySelector('[data-f="label"]').value.trim() };
         var st = li.querySelector('[data-f="status"]');
         if (st) x.status = st.value;
+        var on = li.querySelector('[data-f="on"]');
+        if (on) x.on = on.checked;
         return x;
       });
     });

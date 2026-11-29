@@ -33,7 +33,7 @@ class NavTest(unittest.TestCase):
         self.assertIn('class="hn-picks-pill" href="picks/"', html)
 
     def test_page_order(self):
-        self.assertEqual([s for s, _, _ in sports.page_links('nba')], ['picks', 'games', 'odds', 'trends', 'stats', 'teams'])
+        self.assertEqual([s for s, _, _ in sports.page_links('nba')], ['picks', 'games', 'odds', 'trends', 'streaks', 'stats', 'teams'])
 
     def test_main_menu(self):
         self.assertEqual([k for k, _ in sports.MAIN_MENU], ['sports', 'matchups', 'odds', 'trends', 'streaks', 'stats', 'picks'])
@@ -44,12 +44,23 @@ class NavTest(unittest.TestCase):
         self.assertNotIn('on-tap', html)
         self.assertNotIn('On Tap', re.sub(r'<script\b.*?</script>', '', html, flags=re.S))
 
+    def test_bottom_bar_six_tabs_each_switchable(self):
+        # up to six tabs, each on or off in admin Site settings (Chris, Nov 29)
+        self.assertEqual([k for k, _ in sports.BOTTOM_BAR], ['matchups', 'odds', 'trends', 'streaks', 'stats', 'picks'])
+        bar = nav.bottom_bar('/')
+        self.assertIn('data-n="6"', bar)
+        self.assertIn('href="/streaks/"', bar)
+        self.assertIn('href="/picks/"', bar)
+        worker = open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'worker', 'rtyb-admin-worker.js')).read()
+        self.assertIn('bottom_bar: ["matchups", "odds", "trends", "streaks", "stats", "picks"]', worker)
+        self.assertIn('main_menu: ["sports", "matchups", "odds", "trends", "streaks", "stats", "picks"]', worker)
+
     def test_bottom_bar_current(self):
         html = nav.header('../', status(), current='odds')
         bar = html[html.index('<nav class="bb"'):]
         self.assertIn('href="../odds/" aria-current="page"', bar)
         self.assertEqual(bar.count('aria-current'), 1)
-        self.assertEqual(re.findall(r'<span>(\w+)</span>', bar), ['Matchups', 'Odds', 'Trends', 'Stats'])
+        self.assertEqual(re.findall(r'<span>(\w+)</span>', bar), ['Matchups', 'Odds', 'Trends', 'Streaks', 'Stats', 'Picks'])
         # a sport's Stats page lights the Stats tab
         bar = nav.bottom_bar('/', nav.SECTION_TAB.get('stats'))
         self.assertIn('href="/stats/" aria-current="page"', bar)
@@ -60,14 +71,14 @@ class NavTest(unittest.TestCase):
         html = nav.header('../', status(), current='odds')
         self.assertIn('<p class="hr2-label">Odds</p>', html)
         self.assertIn('href="../nhl/odds/"', html)
-        # a sport page: its six links, the current one marked; Due Factor and
-        # Streaks light Trends (they're its hub cards, not row items)
+        # a sport page: its seven links, the current one marked; Due Factor
+        # lights Trends (its hub card), Streaks its own link (Chris, Nov 29)
         row = nav.sport_row('/', sports.BY_KEY['nhl'], 'games')
-        self.assertEqual(len(re.findall(r'class="hr2-link[ "]', row)), 6)
+        self.assertEqual(len(re.findall(r'class="hr2-link[ "]', row)), 7)
         self.assertIn('href="/nhl/matchups/" aria-current="page"', row)
-        for section in ('trends', 'due', 'streaks'):
+        for section, lit in (('trends', 'trends'), ('due', 'trends'), ('streaks', 'streaks')):
             row = nav.sport_row('/', sports.BY_KEY['nhl'], section)
-            self.assertIn('href="/nhl/trends/" aria-current="page"', row)
+            self.assertIn(f'href="/nhl/{lit}/" aria-current="page"', row)
             self.assertEqual(row.count('aria-current'), 1)
 
     def test_menu_has_no_learn(self):

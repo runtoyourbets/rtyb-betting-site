@@ -84,6 +84,10 @@
       "label": "Trends"
     },
     {
+      "key": "streaks",
+      "label": "Streaks"
+    },
+    {
       "key": "stats",
       "label": "Stats"
     },
@@ -95,19 +99,33 @@
   "bottom_bar": [
     {
       "key": "matchups",
-      "label": "Matchups"
+      "label": "Matchups",
+      "on": true
     },
     {
       "key": "odds",
-      "label": "Odds"
+      "label": "Odds",
+      "on": true
     },
     {
       "key": "trends",
-      "label": "Trends"
+      "label": "Trends",
+      "on": true
+    },
+    {
+      "key": "streaks",
+      "label": "Streaks",
+      "on": true
     },
     {
       "key": "stats",
-      "label": "Stats"
+      "label": "Stats",
+      "on": true
+    },
+    {
+      "key": "picks",
+      "label": "Picks",
+      "on": true
     }
   ],
   "switches": {

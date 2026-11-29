@@ -52,6 +52,7 @@ TAB_ICON = {
     'trends': '<polyline points="3 17 9 11 13 15 21 7"/><polyline points="15 7 21 7 21 13"/>',
     'stats': '<line x1="4" y1="20" x2="20" y2="20"/><line x1="7" y1="16" x2="7" y2="12"/><line x1="12" y1="16" x2="12" y2="7"/><line x1="17" y1="16" x2="17" y2="10"/>',
     'picks': '<polygon points="12 3 14.8 8.8 21 9.7 16.5 14 17.6 20.2 12 17.3 6.4 20.2 7.5 14 3 9.7 9.2 8.8"/>',
+    'streaks': '<path d="M12 3c.5 3.5 4.5 5.5 4.5 10a4.5 4.5 0 0 1-9 0c0-2.2 1.1-3.6 2.2-4.6.2 1.6 1 2.6 2 2.9C11.2 9 11 6 12 3z"/>',
 }
 SUN = ('<svg class="ht-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/>'
        '<path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>')
@@ -120,7 +121,7 @@ def bottom_bar(base, current=None):
         f'<a class="bb-tab" href="{index_href(base, key)}"{CUR if key == current else ""}>'
         f'<span class="bb-chip"><svg viewBox="0 0 24 24" aria-hidden="true">{TAB_ICON[key]}</svg><span>{esc(label)}</span></span></a>'
         for key, label in sports.BOTTOM_BAR)
-    return f'<nav class="bb" aria-label="Sections">{tabs}</nav>'
+    return f'<nav class="bb" aria-label="Sections" style="--bb-n:{len(sports.BOTTOM_BAR)}" data-n="{len(sports.BOTTOM_BAR)}">{tabs}</nav>'
 
 
 def index_row(base, key, sps):
@@ -146,7 +147,7 @@ def _page_name(sec, label):
 
 
 # pages reached through another page's hub cards light up that page
-ROW_PARENT = {'due': 'trends', 'streaks': 'trends'}
+ROW_PARENT = {'due': 'trends'}   # Streaks has its own place in the row (Chris, Nov 29)
 
 
 def sport_row(base, sp, section):
