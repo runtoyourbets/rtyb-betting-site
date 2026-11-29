@@ -18296,8 +18296,8 @@
      ]
     ],
     "info": "Avg 1P total in their games: Florida 1.8 \u00b7 Tampa Bay 1.9",
-    "status": "pending",
-    "units": null,
+    "status": "L",
+    "units": -1.0,
     "streakTeamName": "Florida"
    },
    {
@@ -18442,8 +18442,8 @@
      ]
     ],
     "info": "Bucks avg 1Q margin at home: +3.3",
-    "status": "pending",
-    "units": null,
+    "status": "W",
+    "units": 0.9524,
     "streakTeamName": "Bucks"
    },
    {
