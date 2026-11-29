@@ -34,6 +34,16 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
+  // a start time's ET date (YYYY-MM-DD)
+  function etDay(iso) {
+    if (!iso) return '';
+    var p = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date(iso));
+    var o = {}; p.forEach(function(x) { o[x.type] = x.value; });
+    return o.year + '-' + o.month + '-' + o.day;
+  }
+  // the spread sports' 2nd Half pill: previous days only (results and the
+  // halftime line; nothing live; Chris, Nov 29)
+  function h2Past(g, has) { return g.state === 'final' && !!has && etDay(g.start) < todayET(); }
   function todayET() {
     var p = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
     var o = {}; p.forEach(function(x) { o[x.type] = x.value; });
@@ -349,7 +359,8 @@
   function hasMl(k) { var s = seg(k); return !s || !s.markets || s.markets.indexOf('ML') !== -1; }
   // the Matchups page's Game pill (spread sports): the full game's lines and score
   function gameSegOn() { return (SECTION === 'games' && !!frSeg('game')) || SECTION === 'odds' || SECTION === 'h2h'; }   // NHL / MLB Matchups too (Chris, Nov 28)
-  function getSeg() { return seg(SEG_CUR) || (SEG_CUR === 'game' && gameSegOn()) ? SEG_CUR : D.segments[0].key; }
+  function getSeg() { return seg(SEG_CUR) || (SEG_CUR === 'game' && gameSegOn()) || (SEG_CUR === '2h' && h2SegOn()) ? SEG_CUR : D.segments[0].key; }
+  function h2SegOn() { return !periodFamily() && (SECTION === 'games' && !!frSeg('2h') || SECTION === 'odds'); }
   function setSeg(k) {
     SEG_CUR = k;
     var u = new URL(location.href);
@@ -688,10 +699,11 @@
     }
     return weeks[weeks.length - 1].key;
   }
-  function gmSegBar(k) {
-    // the period family's card covers its first segments together (MLB: 1st inning and First 5), then Game
+  function gmSegBar(k, h2) {
+    // the period family's card covers its first segments together (MLB: 1st inning and First 5), then Game,
+    // then (spread sports, a past slate) the 2nd Half
     var segs = (periodFamily() ? [{ key: D.segments[0].key, label: D.sportType === 'baseball' ? '1st Inning & First 5' : D.segments[0].label }] : D.segments)
-      .concat(gameSegOn() ? [{ key: 'game', label: 'Game' }] : []);
+      .concat(gameSegOn() ? [{ key: 'game', label: 'Game' }] : []).concat(h2 ? [{ key: '2h', label: '2nd Half' }] : []);
     if (segs.length < 2) return '';
     return '<div class="gm-stick" id="gmStick"><div class="sport-seg-row"><div class="seg-toggle" id="pageSeg">' + segs.map(function(s) {
       return '<button class="seg-btn" data-seg="' + s.key + '" aria-pressed="' + (s.key === k) + '">' + esc(segName(s)) + '</button>';
@@ -719,8 +731,11 @@
         games = (D.games[cur] || []).slice().sort(function(a, b) { return (a.start || '') < (b.start || '') ? -1 : (a.start || '') > (b.start || '') ? 1 : 0; });
         title = resultsTitle(cur); none = 'on ' + dateLabel(cur);
       }
-      games = games.filter(function(g) { return (g.state === 'pre' || lined(g, k)) && confGame(g); });
-      var html = (weeks ? weekBar(weeks, cur, thisWeek) : dateBar(cur, dates, true)) + gmSegBar(k) + resultsBox(games, k, title);
+      // 2nd Half: the slate's finished games before today with a halftime line
+      var h2 = h2SegOn() && games.some(function(g) { return h2Past(g, lined(g, '2h')); });
+      if (k === '2h' && !h2) k = 'game';
+      games = games.filter(function(g) { return (k === '2h' ? h2Past(g, lined(g, '2h')) : g.state === 'pre' || lined(g, k)) && confGame(g); });
+      var html = (weeks ? weekBar(weeks, cur, thisWeek) : dateBar(cur, dates, true)) + gmSegBar(k, h2) + resultsBox(games, k, title);
       if (!games.length) {
         if (weeks) WEEK_ORDER = keys;
         html += weeks ? noGamesCard(cur, keys.filter(function(x) { return weekGames(x).length; }), function(x) { return weeks[keys.indexOf(x)].label; }, true, weekGames(cur).length > 0)
@@ -2784,8 +2799,9 @@
   // the first segment, All markets, All sides.
   var TRF = {};
   var TR_GAME = { key: 'game', tag: 'Game', label: 'Game' };
+  var TR_2H = { key: '2h', tag: '2H', label: '2nd Half' };   // spread sports (Chris, Nov 29)
   function trSegs() {
-    return D.segments.concat([TR_GAME]).filter(function(s) { return TR.markets.some(function(x) { return x[0] === s.key; }); });
+    return D.segments.concat([TR_GAME, TR_2H]).filter(function(s) { return TR.markets.some(function(x) { return x[0] === s.key; }); });
   }
   // the segments a pill covers: All = every segment
   function trKeys(k) { return k === 'all' ? trSegs().map(function(s) { return s.key; }) : [k]; }
@@ -3013,12 +3029,12 @@
   // games), strongest first, with its current streak of 3+
   var MT_MAX = 4;
   function mktHead(k, m) {
-    var t = k === 'game' ? 'Game' : seg(k).tag;
+    var t = segTag(k);
     if (m === 'total') return t + (k === 'game' && periodFamily() ? ' Total' : ' O/U' + (D.sport === 'nhl' ? ' 1.5' : ''));
     return t + ' ' + ({ ml: 'ML', ml3: 'Tie · 3-Way', ats: spreadWord(), btts: 'BTTS', rfi: 'NRFI' }[m] || m);
   }
   function sideWord(m, kind, k) {
-    var t = seg(k).tag;
+    var t = segTag(k);
     if (m === 'ml') return (kind === 'W' ? 'Won ' : 'Lost ') + t;
     if (m === 'ats') return t + ' ATS ' + (kind === 'W' ? 'W' : 'L');
     if (m === 'total') return kind === 'O' ? 'Over' : 'Under';
@@ -3035,6 +3051,9 @@
   // Heavyweights (both win / cover), Dumpster Fire (both lose / miss),
   // Mismatch (one of each); totals, BTTS and NRFI Fireworks (both Over / Yes),
   // Lockdown (both Under / No), Tug of War (they disagree)
+  // a game on Matchup Trends: a line in the segment; the 2nd Half's is only
+  // set at halftime, so before then its Game line counts (Chris, Nov 29)
+  function mtLined(g, k) { return lined(g, k) || (k === '2h' && lined(g, 'game')); }
   function mtLabelId(m, x) {
     if (!x || !x.away || !x.home) return null;
     if (m === 'total' || m === 'btts' || m === 'rfi') return x.away !== x.home ? 'tug_of_war' : x.away === HIT[m] ? 'fireworks' : 'lockdown';
@@ -3112,7 +3131,7 @@
           // moneyline / spread: the team's own record and win (cover) rate,
           // a losing team's too ("Game ML 22% (6-21)"); totals, BTTS and NRFI
           // the side they lean to ("1Q Under 70% (7-3)")
-          var side2 = m === 'ml' || m === 'ats', word = side2 ? (k === 'game' ? 'Game' : seg(k).tag) + (m === 'ml' ? ' ML' : ' ATS') : stkWord(m, ln.kind, k);
+          var side2 = m === 'ml' || m === 'ats', word = side2 ? segTag(k) + (m === 'ml' ? ' ML' : ' ATS') : stkWord(m, ln.kind, k);
           var px = side2 ? ln.a : ln.x, pr = side2 ? ln.a / ln.y : ln.rate;
           lines.push({ rate: ln.rate, html: '<div class="mt-line">' + teamLink(slug, badge(slug, 18) + '<b>' + esc(tcode(slug)) + '</b>') +
             '<span class="mt-side">' + esc(word) + '</span>' +
@@ -3150,7 +3169,7 @@
       var first = null;
       trSegs().some(function(sg) {
         return trMkts(sg.key).some(function(x) {
-          var hit = o.games.some(function(g) { return lined(g, sg.key) && matchupItems(g, [sg.key], o.before, o.past, x[1]).length; });
+          var hit = o.games.some(function(g) { return mtLined(g, sg.key) && matchupItems(g, [sg.key], o.before, o.past, x[1]).length; });
           if (hit) first = [sg.key, x[1]];
           return hit;
         });
@@ -3158,8 +3177,8 @@
       if (first) { st.seg = first[0]; st.mkt = first[1]; }
     }
     var ks = trKeys(st.seg), lbl = st.lbl || 'all';
-    var games = o.games.filter(function(g) { return ks.some(function(k) { return lined(g, k); }); });
-    var per = games.map(function(g) { return { g: g, items: matchupItems(g, ks.filter(function(k) { return lined(g, k); }), o.before, o.past, st.mkt) }; });
+    var games = o.games.filter(function(g) { return ks.some(function(k) { return mtLined(g, k); }); });
+    var per = games.map(function(g) { return { g: g, items: matchupItems(g, ks.filter(function(k) { return mtLined(g, k); }), o.before, o.past, st.mkt) }; });
     var counts = {};
     per.forEach(function(x) { MT_ORDER.forEach(function(id) { if (x.items.some(function(i) { return i.id === id; })) counts[id] = (counts[id] || 0) + 1; }); });
     var labels = TR.tips.matchup_labels || {};
@@ -3209,7 +3228,7 @@
     return ms.sort(function(a, b) { return order.indexOf(a[1]) - order.indexOf(b[1]); });
   }
   function stkWord(m, kind, k) {
-    var t = k === 'game' ? 'Game' : seg(k).tag;
+    var t = segTag(k);
     if (m === 'ml' || m === 'ml3') return kind === 'W' ? 'Won ' + t : kind === 'T' ? 'Tied ' + t : 'Lost ' + t;
     if (m === 'ats') return t + ' ATS ' + (kind === 'W' ? 'W' : 'L');
     if (m === 'total') return t + ' ' + (kind === 'O' ? 'Over' : 'Under') + (D.sport === 'nhl' && k !== 'game' ? ' 1.5' : '');
@@ -3738,8 +3757,8 @@
   // one: {box, day, away, home, onBooks} draws one game's table into box (the
   // head to head page): no date bar, the segment and market tabs and the
   // Books picker (onBooks: after a change)
-  function oddsSegBar(k) {
-    var segs = D.segments.concat([{ key: 'game', label: 'Game' }]);
+  function oddsSegBar(k, h2) {
+    var segs = D.segments.concat([{ key: 'game', label: 'Game' }]).concat(h2 ? [{ key: '2h', label: '2nd Half' }] : []);
     return '<div class="seg-toggle" id="pageSeg">' + segs.map(function(s) {
       return '<button class="seg-btn" data-seg="' + s.key + '" aria-pressed="' + (s.key === k) + '">' + esc(segName(s)) + '</button>';
     }).join('') + '</div>';
@@ -3787,9 +3806,13 @@
       // the Game pill: the full game's markets (NHL ML / puck line / total, MLB ML / run line / total)
       var GAME_MKTS = periodFamily() ? [['game', 'ml', 'Moneyline', 'side'], ['game', 'ats', spreadWord(), 'side'], ['game', 'total', 'Total', 'yn']]
         : [['game', 'ats', 'Spread', 'side'], ['game', 'total', 'Total', 'yn'], ['game', 'ml', 'Moneyline', 'side']];
-      function markets(k) { return k === 'game' ? GAME_MKTS : (O.markets || []).filter(function(x) { return x[0] === k; }); }
-      // a game's odds block for a segment: the Game pill reads the day file's `full` block
-      function gsrc(g, k) { return k === 'game' ? (g.full || {}) : g; }
+      // the 2nd Half pill (spread sports, past days): Spread · Total · Moneyline at halftime
+      var H2_MKTS = [['2h', 'ats', 'Spread', 'side'], ['2h', 'total', 'Total', 'yn'], ['2h', 'ml', 'Moneyline', 'side']];
+      function markets(k) { return k === 'game' ? GAME_MKTS : k === '2h' ? H2_MKTS : (O.markets || []).filter(function(x) { return x[0] === k; }); }
+      // a game's odds block for a segment: the Game pill reads the day file's `full` block, 2nd Half its `half`
+      function gsrc(g, k) { return k === 'game' ? (g.full || {}) : k === '2h' ? (g.half || {}) : g; }
+      // a 2nd Half line saved for a market (one halftime line, no books)
+      function h2Line(g, m) { var b = ((g.half || {}).best || {})['2h'] || {}; return !!b[m]; }
       function code(x) { return team(x).code || shortName(x); }
       // the rows for one market: [side key, label (null = the team on that row)]
       function sides(m, kind) {
@@ -3835,11 +3858,12 @@
         return mbColumns(order, ids, picker, sources);
       }
       function table(games, k, m, kind, cols, lined) {
+        var half = k === '2h';
         var body = games.map(function(g) {
           var books = ((gsrc(g, k).books || {})[k] || {})[m] || {};
           // a game with only closing lines (The Odds API backfill): the column shows the close
           // the best price among the visitor's books (the Books picker)
-          var best = pickedBest(gsrc(g, k), k, m, picker, sources), open = g.close ? ((gsrc(g, k).best || {})[k] || {})[m] : ((gsrc(g, k).open || {})[k] || {})[m];
+          var best = pickedBest(gsrc(g, k), k, m, picker, sources), open = g.close || half ? ((gsrc(g, k).best || {})[k] || {})[m] : ((gsrc(g, k).open || {})[k] || {})[m];
           var past = g.state !== 'pre';
           var rows = sides(m, kind).map(function(sd) {
             var s = sd[0], b = top(best, m, s), o = top(open, m, s);
@@ -3860,7 +3884,7 @@
           var pair = one || g.state === 'final' ? null : h2hUrl(g.away, g.home);
           return '<tbody class="ob-game" id="og-' + esc(g.away) + '-' + esc(g.home) + '"><tr class="ob-ghead"><th scope="col" class="ob-c-team"><span class="ob-time">' + esc(day) + (g.start ? esc(timeET(g.start)) : 'TBD') + oddsStatus(g) + '</span>' +
             (pair ? '<a class="ob-h2h" href="' + pair + '">Matchup &rarr;</a>' : '') + '</th>' +
-            '<th scope="col" class="ob-c-open">' + (g.close ? 'Close' : 'Open') + '</th>' + cols.map(function(b) { return '<th scope="col" class="ob-src">' + head(b) + '</th>'; }).join('') + '</tr>' + rows + '</tbody>';
+            '<th scope="col" class="ob-c-open">' + (half ? 'Halftime' : g.close ? 'Close' : 'Open') + '</th>' + cols.map(function(b) { return '<th scope="col" class="ob-src">' + head(b) + '</th>'; }).join('') + '</tr>' + rows + '</tbody>';
         }).join('');
         return '<div class="ob-scroll" id="obBody"><table class="ob-grid" style="--n:' + cols.length + '">' + colgroup(cols) + body + '</table></div>';
       }
@@ -3871,7 +3895,10 @@
         // a finished game with no line in any of the segment's markets doesn't
         // show; a game still to play always does (Chris, Nov 27: the schedule
         // fills every future day and week; lines fill in as books post them)
-        games = games.filter(function(g) { var s = (gsrc(g, k).books || {})[k] || {}; return g.state === 'pre' || Object.keys(s).some(function(m) { return s[m] && Object.keys(s[m]).length; }); });
+        var h2 = !periodFamily() && games.some(function(g) { return h2Past(g, g.half); });
+        if (k === '2h' && !h2) k = 'game', ms = markets(k);
+        if (k === '2h') games = games.filter(function(g) { return h2Past(g, g.half); });
+        else games = games.filter(function(g) { var s = (gsrc(g, k).books || {})[k] || {}; return g.state === 'pre' || Object.keys(s).some(function(m) { return s[m] && Object.keys(s[m]).length; }); });
         if (one) games = games.filter(function(g) { return g.away === one.away && g.home === one.home; });
         else games = games.filter(confGame);
         // football weeks: finished games drop to the bottom, in start order
@@ -3879,20 +3906,21 @@
         if (k === 'game' && !games.some(function(g) { return g.full; })) { /* no full-game lines saved for this slate */ }
         if (!ms.some(function(x) { return x[1] === MKT_CUR; })) {
           // start on the first market with lines on this slate
-          var withLines = ms.filter(function(x) { return games.some(function(g) { var b = ((gsrc(g, k).books || {})[k] || {})[x[1]]; return b && Object.keys(b).length; }); });
+          var withLines = ms.filter(function(x) { return games.some(function(g) { if (k === '2h') return h2Line(g, x[1]); var b = ((gsrc(g, k).books || {})[k] || {})[x[1]]; return b && Object.keys(b).length; }); });
           MKT_CUR = ((withLines[0] || ms[0]) || [])[1] || null;
         }
         var mk = ms.filter(function(x) { return x[1] === MKT_CUR; })[0];
         var m = mk ? mk[1] : null;
-        var lined = mk && games.some(function(g) { var b = ((gsrc(g, k).books || {})[k] || {})[m]; return b && Object.keys(b).length; });
-        var cols = games.length ? columns(games, k, m) : [];
+        var lined = mk && games.some(function(g) { if (k === '2h') return h2Line(g, m); var b = ((gsrc(g, k).books || {})[k] || {})[m]; return b && Object.keys(b).length; });
+        var cols = games.length && k !== '2h' ? columns(games, k, m) : [];
         var html = one ? '' : weeks ? weekBar(weeks, cur, thisWeek) : dateBar(cur, dates, true);
-        html += '<div class="ob-stick" id="obStick"><div class="sport-seg-row odds-controls">' + oddsSegBar(k) +
+        html += '<div class="ob-stick" id="obStick"><div class="sport-seg-row odds-controls">' + oddsSegBar(k, h2) +
           '<div class="seg-toggle" id="oddsMkt">' + ms.map(function(x) {
             return '<button class="seg-btn" data-mkt="' + x[1] + '" aria-pressed="' + (x[1] === MKT_CUR) + '">' + esc(pillLabel(x)) + '</button>';
           }).join('') + '</div>' + (one ? '' : confSel()) + booksBtn(picker, sources) + '</div></div>';
         var first = slate()[0];
-        if (!games.length && one) html += '<p class="tp-none">No ' + esc(k === 'game' ? 'Game' : seg(k).label) + ' lines for this game.</p>';
+        var segWord = k === 'game' ? 'Game' : k === '2h' ? '2nd Half' : seg(k).label;
+        if (!games.length && one) html += '<p class="tp-none">No ' + esc(segWord) + ' lines for this game.</p>';
         else if (!games.length) {
           var days = dates.filter(function(d) { return O.days[d]; }), sched = slate().some(function(d) { return O.days[d]; });
           if (weeks) {
@@ -3903,7 +3931,7 @@
           } else html += noGamesCard(cur, days, dayName, false, sched, cur < todayET());
         }
         else {
-          if (!lined) html += '<div class="no-games-note">' + (first && first < todayET() ? 'Lines not available.' : 'No ' + esc(k === 'game' ? 'Game' : seg(k).label) + ' ' + (mk ? MKT_WORD[m] || esc(mk[2]) : 'lines') + ' posted yet.') + '</div>';
+          if (!lined) html += '<div class="no-games-note">' + (first && first < todayET() ? 'Lines not available.' : 'No ' + esc(segWord) + ' ' + (mk ? MKT_WORD[m] || esc(mk[2]) : 'lines') + ' posted yet.') + '</div>';
           html += table(games, k, m, mk ? mk[3] : 'side', cols, lined);
         }
         if (m === 'btts') html += '<p class="odds-note">Both teams to score in the 1st period. BTTS isn&rsquo;t on our odds feed, so our team enters ' + (cols[0] && cols[0] !== 'consensus' ? esc(name(cols[0])) + '&rsquo;s price' : 'a consensus price across the books') + '.</p>';

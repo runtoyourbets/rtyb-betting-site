@@ -25,7 +25,7 @@
   // the team pages' segments: the matchup pages' plus the 2nd Half (spread sports), after Game
   function segs(ctx) {
     var s = R.SPORTS[ctx.sport].segs.slice();
-    if (R.SPORTS[ctx.sport].family === 'spread' && (ctx.D.fullRun || []).some(function(x) { return x.key === '2h'; })) s.push('2h');
+    if (R.SPORTS[ctx.sport].family === 'spread' && s.indexOf('2h') === -1 && (ctx.D.fullRun || []).some(function(x) { return x.key === '2h'; })) s.push('2h');
     return s;
   }
   // the 2nd Half: results only (no saved lines): the moneyline as a straight-up result
@@ -101,7 +101,6 @@
   // Next Game cells: the best current price for the team's side (totals: the Over; BTTS: Yes; NRFI; the Tie)
   function nextCell(ctx, og, x, k, m, slug) {
     var g = x.g;
-    if (k === '2h') return '<td class="mc-cell"><span class="cell"><span class="mc-dash">-</span></span><span class="tp2-note">at half</span></td>';
     var sd = m === 'total' ? 'over' : m === 'btts' ? 'yes' : m === 'rfi' ? 'nrfi' : m === 'ml3' ? 'draw' : sideOf(g, slug);
     var best = og ? I.sideVal(I.ogBlock(og, k, 'best')[m], m, sd) : null;
     if (!best) return '<td class="mc-cell">' + I.oddsCell('', null) + '</td>';
@@ -135,7 +134,8 @@
     return '<td class="mc-cell mc-w">' + I.oddsCell(v.line, v.price) + '</td>';
   }
   function gameGrid(ctx, x, slug, which) {
-    var g = x.g, ks = segs(ctx), og = which === 'next' ? I.oddsGame(ctx, x) : null;
+    // Next Game: no 2nd Half row (results only; Chris, Nov 29)
+    var g = x.g, ks = segs(ctx).filter(function(k) { return which !== 'next' || k !== '2h'; }), og = which === 'next' ? I.oddsGame(ctx, x) : null;
     var allM = [];
     ks.forEach(function(k) { mkts(ctx, k).forEach(function(m) { if (allM.indexOf(m) === -1) allM.push(m); }); });
     // columns: the first segment's markets (NHL Game's Puck Line joins under Spread's column)
@@ -359,11 +359,12 @@
   function situational(ctx, slug) {
     var E = ctx.sit;
     if (!E) return '';
-    var ks = (ctx.D.segments || []).map(function(s) { return s.key; }), nx = nextOf(ctx, slug);
+    // the first segments, then Game and (spread sports) the 2nd Half (Chris, Nov 29)
+    var ks = segs(ctx), nx = nextOf(ctx, slug);
     var SM = { su: 'ml', tot: 'total', ats: 'ats', btts: 'btts', rfi: 'rfi', ml3: 'ml3' };
     var any = false;
     var panes = ks.map(function(k, ki) {
-      var ms = E.markets.filter(function(m) { return SM[m.id]; }), want = R.markets(ctx.sport, k);
+      var want = R.markets(ctx.sport, k), ms = E.markets.filter(function(m) { return SM[m.id] && want.indexOf(SM[m.id]) !== -1; });   // the segment's own markets
       ms.sort(function(a, b) { return want.indexOf(SM[a.id]) - want.indexOf(SM[b.id]); });
       var fit = {};
       if (nx && nx.g.state === 'pre') E.nextFits(k, slug, nx.g.id).forEach(function(r) { fit[r.id] = 1; });

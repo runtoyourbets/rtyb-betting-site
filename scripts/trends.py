@@ -60,12 +60,15 @@ DOW = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sund
 # the full game, after the first segments (its results and closing lines
 # are the games' Full Run block: res / odds['game'] here, from fr / fo)
 GAME_SEG = {'key': 'game', 'tag': 'Game', 'label': 'Full Game'}
+# the spread sports' 2nd Half (Chris, Nov 29): graded on the halftime line (fr / fo '2h'); bettable at halftime
+H2_SEG = {'key': '2h', 'tag': '2H', 'label': '2nd Half'}
 
 
 def seg_list(sp):
-    """The segments trends are built for: the first ones, then the full game."""
-    has_game = any(s.get('key') == 'game' for s in sp.get('full_run') or [])
-    return list(sp['segments']) + ([GAME_SEG] if has_game else [])
+    """The segments trends are built for: the first ones, then the full game,
+    then (spread sports) the 2nd half."""
+    fr = {s.get('key') for s in sp.get('full_run') or []}
+    return list(sp['segments']) + ([GAME_SEG] if 'game' in fr else []) + ([H2_SEG] if '2h' in fr and sp['family'] != 'period' else [])
 
 
 def tips():
@@ -132,13 +135,14 @@ def prepare(sp, doc):
                    key=lambda g: (g['start'], str(g['id'])))
     last, out = {}, []
     for g in games:
-        if (g.get('fr') or {}).get('game') or (g.get('fo') or {}).get('game'):
-            # the full game rides as one more segment (copies: data.json keeps its shape)
+        if any((g.get('fr') or {}).get(x) or (g.get('fo') or {}).get(x) for x in ('game', '2h')):
+            # the full game and the 2nd half ride as more segments (copies: data.json keeps its shape)
             g = dict(g, res=dict(g.get('res') or {}), odds=dict(g.get('odds') or {}))
-            if (g.get('fr') or {}).get('game'):
-                g['res']['game'] = g['fr']['game']
-            if (g.get('fo') or {}).get('game'):
-                g['odds']['game'] = g['fo']['game']
+            for x in ('game', '2h'):
+                if (g.get('fr') or {}).get(x):
+                    g['res'][x] = g['fr'][x]
+                if (g.get('fo') or {}).get(x):
+                    g['odds'][x] = g['fo'][x]
         d = et_date(g['start'])
         G = {'g': g, 'date': d, 'sides': {}}
         for side in ('away', 'home'):
@@ -171,7 +175,7 @@ def bets_for(sp, k):
     """The bets one segment's trends can make: [(market, kind, bet)], kind
     'side' (back / fade a team) or 'game' (over / under / yes / no / tie)."""
     period = sp['family'] == 'period'
-    if k == 'game':   # spread, moneyline, total (NHL / MLB: puck / run line)
+    if k in ('game', '2h'):   # spread, moneyline, total (NHL / MLB: puck / run line)
         return [('ats', 'side', None), ('ml', 'side', None), ('total', 'game', 'over'), ('total', 'game', 'under')]
     out = []
     for seg, m, _, _ in sp['family_markets']:
@@ -629,7 +633,8 @@ def page_doc(sp, doc, now_utc, log_path=None):
             'markets': [[seg, m, label] for seg, m, label, _ in sp['family_markets']] + (
                 [['game', m, label] for m, label in ((('ml', 'Moneyline'), ('ats', 'Spread'), ('total', 'Total')) if sp['family'] == 'period'
                                                      else (('ats', 'Spread'), ('total', 'Total'), ('ml', 'Moneyline')))]
-                if GAME_SEG in seg_list(sp) else []),
+                if GAME_SEG in seg_list(sp) else []) + (
+                [['2h', m, label] for m, label in (('ats', 'Spread'), ('total', 'Total'), ('ml', 'Moneyline'))] if H2_SEG in seg_list(sp) else []),
             'segments': {s['key']: seg_words(sp, s['key']) for s in seg_list(sp)},
             'tips': {k: T[k] for k in ('matchup_labels', 'streaks', 'record_line', 'team_trends') if k in T} | {'fade': (T.get('direction') or {}).get('Fade', ''),
                                                                                                  'show_last': show_last_ids(T)}}

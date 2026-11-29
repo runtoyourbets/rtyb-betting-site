@@ -1289,16 +1289,19 @@ def streak_next_day(sport, now_utc, hub=False):
     return []
 
 
-def streaks(S, now_utc, hub=False, nxt=False):
+def streaks(S, now_utc, hub=False, nxt=False, need=None, skip_k=(), lead=True):
     """[{sport, game, day, side, m, k, st, rate}]: every team on the
     displayed day with a current run of STREAK_MIN+ (football 4+), its
     longest only; longest first, then the earlier start, then the higher
     season rate in that market (home: today's games first, then each later
     day's, each longest first). Never a team from the lead game of today's
     published Preview at the top (the next one moves up). nxt: the next
-    game day's instead (every sport's games on the earliest such day)."""
+    game day's instead (every sport's games on the earliest such day).
+    need: the shortest run (default STREAK_MIN / STREAK_MIN_WEEKLY);
+    skip_k: segments left out; lead=False: no Preview lead reorder."""
     import hub as H
-    skip = preview_lead_teams(next(iter(S)) if hub and S else 'all', now_utc)
+    skip = preview_lead_teams(next(iter(S)) if hub and S else 'all', now_utc) if lead else set()
+    need_in = need
     out = []
     pick = {k: [(d, g) for d, g in (streak_next_day if nxt else streak_day)(sp, now_utc, hub) if hub or game_lined(sp, g)] for k, sp in S.items()}
     if nxt and not (hub and next(iter(S.values())).weekly):
@@ -1308,13 +1311,15 @@ def streaks(S, now_utc, hub=False, nxt=False):
         games = pick[key]
         if not games:
             continue
-        need = STREAK_MIN_WEEKLY if sport.weekly else STREAK_MIN
+        need = need_in or (STREAK_MIN_WEEKLY if sport.weekly else STREAK_MIN)
         before = min(d for d, _ in games)
         seqs = {k: H.team_seqs(sport.doc, before, k) for k in {x[0] for x in H.market_keys(sport.doc)}}
         for d, g in games:
             for side in ('away', 'home'):
                 best = None
                 for k, m in H.market_keys(sport.doc):
+                    if k in skip_k:
+                        continue
                     seq = ((seqs[k].get(g[side]) or {}).get(m)) or []
                     st = H.streak_of(seq)
                     if not st or st['n'] < need:
@@ -1668,6 +1673,48 @@ INDEX = {
                'desc': 'Every first period, first quarter and first half betting trend with a game today, for {sports}.',
                'link': 'Trends'},
 }
+
+
+# /streaks/ (Chris, Nov 29): the same layout as /matchups/ and /odds/: per
+# sport in season, its top streaks still to play (3+ here, every segment but
+# the 2nd half and NHL's later periods), longest first, up to INDEX_CARDS,
+# then "More {Sport} Streaks"; none: a placeholder. The sport pages keep
+# their own minimums.
+IX_STREAK_MIN = 3
+IX_STREAK_SKIP = ('2h', '2p', '3p')
+
+
+def ix_when(g, now_utc):
+    """'Today · 7:30 PM ET', else 'Mon, Nov 30 · 7:30 PM ET'."""
+    when = parse(g.get('start'))
+    if not when:
+        return 'TBD'
+    when = when.astimezone(ET)
+    day = 'Today' if when.date() == now_utc.astimezone(ET).date() else f"{when.strftime('%a, %b')} {when.day}"
+    return f"{day} &middot; {when.strftime('%-I:%M %p')} ET"
+
+
+def streak_ix_card(x, now_utc, root):
+    sport, g, side = x['sport'], x['game'], x['side']
+    slug, opp = g[side], g['home' if side == 'away' else 'away']
+    vs = '@' if side == 'away' else 'vs'
+    return (f'<div class="st-card tw-card ixs-card"><div class="tw-main">{sport.link(slug, sport.badge(slug, 56, root), root, "tw-logo")}<div class="tw-copy">'
+            f'{sport.link(slug, esc(sport.full_name(slug)), root, "tw-name")}<p class="tw-line">{esc(streak_line(sport, x["m"], x["st"], x["k"]))}</p></div></div>'
+            f'<div class="tw-next"><p class="tw-next-l">Next matchup</p><p class="tw-next-g">{sport.link(opp, sport.badge(opp, 24, root), root, "tw-opp")}'
+            f'<span>{vs} {esc(sport.full_name(opp))} &middot; {ix_when(g, now_utc)}</span></p></div></div>')
+
+
+def streaks_index_body(S, now_utc, h1, root='../'):
+    day = index_day(now_utc)
+    out = ''
+    for sport in S.values():
+        xs = streaks({sport.key: sport}, now_utc, hub=True, need=IX_STREAK_MIN, skip_k=IX_STREAK_SKIP, lead=False)[:INDEX_CARDS]
+        inner = (f'<div class="sl-cards">{"".join(streak_ix_card(x, now_utc, root) for x in xs)}</div>' if xs
+                 else f'<p class="fr-empty">No {esc(sport.label)} streaks of {IX_STREAK_MIN} or more coming up.</p>')
+        wk = week_label([(x['day'], x['game']) for x in xs]) if sport.weekly else ''
+        out += index_section(sport, inner, f'{root}{sports.section_path(sport.sp, "streaks").lstrip("/")}', f'More {esc(sport.label)} Streaks', wk)
+    return (f'<div class="ix" id="ix-top"><div class="ix-head"><h1>{esc(h1)}</h1><span class="sl-date">{esc(day_label(day))}</span></div>'
+            f'{out}</div>')
 
 
 def index_body(S, now_utc, kind, root='../'):

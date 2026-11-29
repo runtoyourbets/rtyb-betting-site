@@ -571,64 +571,10 @@ def top_card(sport, x, now_utc, root):
 
 
 def index_html(root=''):
-    """/streaks/: "Streaks for [today]", the Top Streak of the Day (the home
-    page's top streak), Streaks to Watch: the sport pills (the sports in
-    season, in the admin's menu order; the first picked, no All), then that
-    sport's Segment · Market · Home / Away pills, In Play Today, Still
-    Running and Records (assets/sport.js, data-multi); the off-season sports
-    with last season's longest under it."""
+    """/streaks/ (Chris, Nov 29): the Matchups / Odds index layout, each sport
+    in season with its top streaks (front.streaks_index_body)."""
     now_utc = datetime.now(timezone.utc)
-    today = now_utc.astimezone(sport_build.ET).date()
-    live, off = [], []
-    for sp in sports.LAUNCHED:
-        doc = front.read_json(os.path.join(ROOT, sp['slug'], 'streaks.json'), None) or write_data(sp, today)
-        (live if doc.get('cur') else off).append((front.Sport(sp), doc))
-    first = live[0][0] if live else None
-    pills = ''.join(
-        f'<button type="button" class="seg-btn sk2-pill" data-skp="{esc(s.sp["slug"])}" aria-pressed="{str(s is first).lower()}">{icons.sport_icon(s.sp)}{esc(s.label)}</button>'
-        for s, _ in live)
-    top = ''
-    if live:
-        S = {s.key: s for s, _ in live}
-        xs = front.streaks(S, now_utc)
-        x = next((y for y in xs if y['k'] not in ('2h', '2p', '3p')), None)
-        if x:
-            top = ('<div class="tph sk-h"><div><h2>Top Streak of the Day</h2></div></div>' + top_card(x['sport'], x, now_utc, root))
-    d = today
-    head = f'<h2 class="tr-head">Streaks for {d.strftime("%A")}, {d.strftime("%b")} {d.day}</h2>'
-    app = (f'<div class="tph sk-h"><div><h2>Streaks to Watch</h2></div></div><div class="sk2-pills" role="group" aria-label="Sports">{pills}</div>'
-           f'<div id="sportApp" data-section="streaks" data-multi><div class="no-games-note">Loading&hellip;</div></div>') if live else ''
-    offc = ''
-    for s, d2 in off:
-        rec = (d2['records'] or [{}])[0]
-        best = sorted([(k, r) for k, rs in (rec.get('list') or {}).items() if k.endswith('|all') for r in rs[:1]], key=lambda p: -p[1]['n'])
-        body = ''
-        if best:
-            k, r = best[0]
-            seg, m, _ = k.split('|')
-            body = (f'<ul class="sk2-list"><li class="sk2-row"><span class="sk-len {front.heat_cls(r["n"])}">{r["n"]}</span>'
-                    f'<span class="sk2-who">{s.link(r["t"], s.badge(r["t"], 22, root) + esc(s.full_name(r["t"])), root, "sk2-team")}</span>'
-                    f'<span class="sk2-what">{esc(what(s.sp, seg, m, r["kd"]))} &middot; {esc(short_day(r["a"]))} - {esc(short_day(r["b"]))}</span></li></ul>')
-        offc += (f'<section class="st-card sk2-card sk2-sport sk2-offs"><div class="st-head"><h4>{icons.sport_icon(s.sp)}{esc(s.label)}</h4></div>'
-                 f'<p class="sk2-lab">{esc(rec.get("label") or "")} longest</p>{body or "<p class=tp-none>No streaks last season.</p>"}'
-                 f'<p class="sk2-more"><a href="{root}{sports.section_path(s.sp, "streaks").lstrip("/")}">All {esc(s.label)} streaks &rarr;</a></p></section>')
-    off_block = (f'<h2 class="sk2-h">Off-season</h2><div class="sk2-grid">{offc}</div>') if offc else ''
-    return (f'<div class="sk2-index" id="skIndex" data-first="{esc(first.sp["slug"]) if first else ""}">{head}{top}{app}{off_block}</div>' + INDEX_JS)
-
-
-INDEX_JS = """<script>
-(function() {
-  // the sport pills: one sport at a time (assets/sport.js draws it)
-  var box = document.getElementById('skIndex');
-  if (!box) return;
-  box.addEventListener('click', function(e) {
-    var b = e.target.closest('[data-skp]');
-    if (!b) return;
-    box.querySelectorAll('[data-skp]').forEach(function(x) { x.setAttribute('aria-pressed', String(x === b)); });
-    if (window.rtybStreaksSport) window.rtybStreaksSport(b.getAttribute('data-skp'));
-  });
-})();
-</script>"""
+    return front.streaks_index_body(front.load(now_utc), now_utc, index_meta()['h1'], root)
 
 
 def index_meta():

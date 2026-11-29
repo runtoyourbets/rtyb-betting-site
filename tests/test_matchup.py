@@ -73,12 +73,12 @@ class RulesTest(unittest.TestCase):
     def test_config_segments_and_market_names(self):
         got = run('console.log(JSON.stringify([R.SPORTS.ncaab.segs, R.SPORTS.mlb.segs, R.markets("nhl", "1p"), R.markets("nhl", "game"),'
                   ' R.mktName("nhl", "1p", "total"), R.mktName("nhl", "game", "ats"), R.mktName("mlb", "f5", "ml"), R.mktShort("nba", "1q", "ats")]))')
-        self.assertEqual(got, [['1h', 'game'], ['1i', 'f5', 'game'], ['ml', 'total', 'btts', 'ml3'], ['ml', 'ats', 'total'],
+        self.assertEqual(got, [['1h', 'game', '2h'], ['1i', 'f5', 'game'], ['ml', 'total', 'btts', 'ml3'], ['ml', 'ats', 'total'],
                                'Total 1.5', 'Puck Line', 'F5 Moneyline', 'Spread'])
 
-    def test_no_2nd_half_anywhere(self):
-        got = run('console.log(JSON.stringify(Object.keys(R.SPORTS).map(function(k) { return R.SPORTS[k].segs.indexOf("2h"); })))')
-        self.assertTrue(all(x == -1 for x in got))
+    def test_2nd_half_after_game_spread_sports_only(self):
+        got = run('console.log(JSON.stringify([R.SPORTS.nba.segs, R.SPORTS.ncaab.segs, R.SPORTS.nhl.segs, R.SPORTS.mlb.segs]))')
+        self.assertEqual(got, [['1q', '1h', 'game', '2h'], ['1h', 'game', '2h'], ['1p', 'game'], ['1i', 'f5', 'game']])
 
     def test_numeric_dates_and_tags(self):
         got = run('console.log(JSON.stringify([R.mdy("2026-11-29"), R.tag("O", "O"), R.tag("W", "W")]))')

@@ -371,6 +371,8 @@ def write_odds_page(sp, slug_dir, now_utc, schedule, meta=None, extra=None, week
                     'best': best, 'open': bests(opens) if opens else {}}
             if full and full['best'].get('game'):
                 game['full'] = full
+            if state == 'final' and sg.get('h2'):
+                game['half'] = {'best': {'2h': sg['h2']}}   # one halftime line, no books (The Odds API's history)
             if state != 'pre' and only_backfill and books:
                 game['close'] = 1   # closing lines only (The Odds API): no Open column
             if state != 'pre' and sg.get('score'):
@@ -428,6 +430,12 @@ def seg_scores(sp, g):
         h = [x for x in (g.get('hls') or [])[:n or 0] if grading.num(x) is not None]
         if a and h:
             out[s['key']] = [sum(a), sum(h)]
+    # the Game score (the Odds page's Game pill; Chris, Nov 29) and, once graded, the 2nd Half's
+    if g.get('state') in ('in', 'final', 'post') and grading.num(g.get('as')) is not None and grading.num(g.get('hs')) is not None:
+        out['game'] = [g['as'], g['hs']]
+    h2 = ((g.get('fr') or {}).get('2h') or {}).get('sc')
+    if h2 and sp['family'] != 'period':
+        out['2h'] = h2
     return out or None
 
 
@@ -1412,7 +1420,9 @@ def build(sp, teams_list, now_utc=None):
                           'state': {'in': 'live', 'final': 'final', 'post': 'final'}.get(g.get('state'), 'pre'),
                           'score': seg_scores(sp, g), 'detail': g.get('detail') or '',
                           # a segment is graded the moment it ends, live games included
-                          'res': g.get('res') if g.get('state') in ('in', 'final', 'post') else None} for g in day]
+                          'res': g.get('res') if g.get('state') in ('in', 'final', 'post') else None,
+                          # the 2nd Half's halftime line (spread sports, finished games): the Odds page's 2nd Half pill
+                          'h2': ((g.get('fo') or {}).get('2h') if sp['family'] != 'period' and g.get('state') in ('final', 'post') else None)} for g in day]
                      for d, day in odds_days.items()}
     write_odds_page(sp, slug_dir, now_utc, odds_schedule, weeks=odds_weeks)
     import hub   # the Arena hub (/{slug}/): Matchup of the Day, after the odds files it prices from
