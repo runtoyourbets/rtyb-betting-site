@@ -1715,7 +1715,7 @@
   .sk-topg { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; padding-top: 8px; border-top: 1px solid var(--border-soft); font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); color: var(--text); }
   .sk-topp { color: var(--text); font-weight: var(--fw-num); }
   .sk-topl { font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: var(--ls-label); color: var(--text-muted); }
-  .sk-topg .sk-mu { margin-left: auto; }
+  .sk-topg .sk-mu { margin-left: 0; }
   .sk-topbo { display: inline-flex; align-items: center; gap: 10px; }
   .sk-plain { margin-top: 0; }
   .sk-h .sk-sorts { margin: 0 0 0 auto; }
@@ -1759,7 +1759,7 @@
   .sk-gt { font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); color: var(--text); }
   .sk-collide { padding: 1px 6px; border-radius: 4px; background: var(--gold); color: var(--on-gold); font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: var(--ls-label); }
   .sk-mu, .sk-opp, .sk-more, .sk2-more a { color: var(--accent-purple-text); font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); text-decoration: none; }
-  .sk-mu { margin-left: auto; }
+  .sk-mu { margin-left: 0; }
   .sk-tlist, .sk-list, .sk2-list { list-style: none; margin: 0; padding: 0; }
   .sk-trow { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 10px; padding: 6px 0; }
   .sk-l1 { display: flex; align-items: center; gap: 8px; min-width: 0; flex-wrap: wrap; }
@@ -2024,6 +2024,7 @@
   .ob-ghead .ob-c-team { background: var(--panel-2); padding-left: 8px; }
   .ob-ghead .ob-c-open { background: var(--panel-2); }
   .ob-time { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); letter-spacing: 0.02em; white-space: normal; line-height: 1.25; }
+  .ob-clock { white-space: nowrap; }   /* "3:30 PM ET" on one row (Chris, Nov 29); the status can go under it */
   .st-live { color: var(--bad); }
   .ob-team { display: flex; align-items: center; gap: 6px; min-width: 0; overflow: hidden; font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); color: var(--text); }
   .ob-team .tn-full { overflow: hidden; text-overflow: ellipsis; }
@@ -3032,7 +3033,14 @@
   .h2h-l5h { margin-top: 14px; }
   .h2h-l5 { display: flex; gap: var(--cell-gap); }
   .h2h-l5 .cell { flex: 1 1 0; min-width: 0; justify-content: center; }
-  .mc-more { display: block; margin-top: 10px; color: var(--accent); font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); text-decoration: none; }
+  .mc-more { display: block; margin-top: 10px; }
+  /* One Matchup link everywhere (Chris, Nov 29): "Matchup", no arrow, bottom left */
+  .mu-link, a.mu-link { display: block; margin: 10px 0 0; text-align: left; color: var(--accent); font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body);
+    text-transform: none; letter-spacing: normal; text-decoration: none; white-space: nowrap; }
+  .mu-link:hover { text-decoration: underline; }
+  .mu-link.mu-inline { display: inline; margin: 0 0 0 6px; }
+  .ob-mu th, .ob-mu td { padding-top: 0; border: 0; background: none; }
+  .ob-mu .mu-link { margin: 2px 0 4px; }
   .ob-h2h { margin-left: 10px; color: var(--accent); font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: var(--ls-label); text-decoration: none; white-space: nowrap; }
   .tp-h2h { margin-left: 8px; color: var(--accent); font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); text-decoration: none; white-space: nowrap; }
   @media (max-width: 760px) {
