@@ -19189,56 +19189,6 @@
     "streakTeamName": "Western Carolina"
    },
    {
-    "id": "nhl|2026020428|1p|ml|away",
-    "game": "nhl|2026020428",
-    "date": "2026-11-29",
-    "sport": "nhl",
-    "label": "NHL",
-    "slug": "nhl",
-    "start": "2026-11-29T19:00:00Z",
-    "seg": "1p",
-    "segTag": "1P",
-    "matchup": "Minnesota @ Chicago",
-    "href": "nhl/matchups/?date=2026-11-29",
-    "market": "ml",
-    "side": "away",
-    "line": null,
-    "price": -175,
-    "title": "Minnesota 1P ML",
-    "est": 0.6837,
-    "edge": 0.0474,
-    "agree": 4,
-    "sample": 18,
-    "tier": "B",
-    "tags": [
-     "Chalk Eater"
-    ],
-    "streak": 1,
-    "streakTeam": "MIN",
-    "angles": [
-     [
-      "Minnesota 1P ML, last 8",
-      "5-1-2"
-     ],
-     [
-      "Minnesota 1P ML on the road",
-      "8-2-8"
-     ],
-     [
-      "Minnesota 1P ML, season",
-      "14-4-10"
-     ],
-     [
-      "Chicago\u2019s opponents 1P ML, Chicago at home",
-      "7-4-3"
-     ]
-    ],
-    "info": null,
-    "status": "pending",
-    "units": null,
-    "streakTeamName": "Minnesota"
-   },
-   {
     "id": "nba|401910060|1h|ml|away",
     "game": "nba|401910060",
     "date": "2026-11-29",
@@ -19283,6 +19233,57 @@
     "status": "pending",
     "units": null,
     "streakTeamName": "Timberwolves"
+   },
+   {
+    "id": "nfl|401873091|1h|ats|home",
+    "game": "nfl|401873091",
+    "date": "2026-11-29",
+    "sport": "nfl",
+    "label": "NFL",
+    "slug": "nfl",
+    "start": "2026-11-29T21:25Z",
+    "seg": "1h",
+    "segTag": "1H",
+    "matchup": "Seahawks @ 49ers",
+    "href": "nfl/matchups/",
+    "market": "ats",
+    "side": "home",
+    "line": 0.5,
+    "price": -124,
+    "title": "49ers 1H +0.5",
+    "est": 0.6003,
+    "edge": 0.0467,
+    "agree": 4,
+    "sample": 10,
+    "tier": "B",
+    "tags": [
+     "Dog Hunter",
+     "Streak Rider"
+    ],
+    "streak": 10,
+    "streakTeam": "sf",
+    "angles": [
+     [
+      "49ers 1H ATS at +0.5, season",
+      "10-0"
+     ],
+     [
+      "49ers 1H ATS at +0.5, last 8",
+      "8-0"
+     ],
+     [
+      "49ers 1H ATS at +0.5 at home",
+      "6-0"
+     ],
+     [
+      "Seahawks\u2019s opponents 1H ATS at +0.5, Seahawks on the road",
+      "4-0"
+     ]
+    ],
+    "info": "49ers avg 1H margin at home: +10.8",
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "49ers"
    }
   ]
  }

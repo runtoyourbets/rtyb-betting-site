@@ -152,7 +152,7 @@
    },
    {
     "label": "NCAAB · Radford at UMass Lowell · 1:00 PM ET",
-    "trends": 8,
+    "trends": 10,
     "value": "ncaab:401921415"
    },
    {
@@ -292,7 +292,7 @@
    },
    {
     "label": "NBA · Miami Heat at Cleveland Cavaliers · 3:30 PM ET",
-    "trends": 12,
+    "trends": 13,
     "value": "nba:401910054"
    },
    {
@@ -485,7 +485,7 @@
   "games": [
    {
     "label": "Miami Heat at Cleveland Cavaliers · 3:30 PM ET",
-    "trends": 12,
+    "trends": 13,
     "value": "nba:401910054"
    },
    {
@@ -656,7 +656,7 @@
    },
    {
     "label": "Radford at UMass Lowell · 1:00 PM ET",
-    "trends": 8,
+    "trends": 10,
     "value": "ncaab:401921415"
    },
    {
