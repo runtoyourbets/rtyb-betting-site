@@ -19439,6 +19439,99 @@
     "status": "pending",
     "units": null,
     "streakTeamName": "Timberwolves"
+   },
+   {
+    "id": "nba|401910052|1h|ats|away",
+    "game": "nba|401910052",
+    "date": "2026-11-29",
+    "sport": "nba",
+    "label": "NBA",
+    "slug": "nba",
+    "start": "2026-11-29T21:00Z",
+    "seg": "1h",
+    "segTag": "1H",
+    "matchup": "Celtics @ Spurs",
+    "href": "nba/matchups/",
+    "market": "ats",
+    "side": "away",
+    "line": 2.5,
+    "price": -115,
+    "title": "Celtics 1H +2.5",
+    "est": 0.5736,
+    "edge": 0.0388,
+    "agree": 3,
+    "sample": 19,
+    "tier": "C",
+    "tags": [
+     "Dog Hunter",
+     "Streak Rider"
+    ],
+    "streak": 5,
+    "streakTeam": "bos",
+    "angles": [
+     [
+      "Celtics 1H ATS at +2.5 on the road",
+      "9-2"
+     ],
+     [
+      "Celtics 1H ATS at +2.5, season",
+      "15-4"
+     ],
+     [
+      "Celtics 1H ATS at +2.5, last 8",
+      "6-2"
+     ]
+    ],
+    "info": "Celtics avg 1H margin on the road: +10.3",
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "Celtics"
+   },
+   {
+    "id": "nba|401910055|1h|ml|away",
+    "game": "nba|401910055",
+    "date": "2026-11-29",
+    "sport": "nba",
+    "label": "NBA",
+    "slug": "nba",
+    "start": "2026-11-29T23:00Z",
+    "seg": "1h",
+    "segTag": "1H",
+    "matchup": "Magic @ Pistons",
+    "href": "nba/matchups/",
+    "market": "ml",
+    "side": "away",
+    "line": null,
+    "price": 130,
+    "title": "Magic 1H ML",
+    "est": 0.4724,
+    "edge": 0.0376,
+    "agree": 3,
+    "sample": 18,
+    "tier": "C",
+    "tags": [
+     "Dog Hunter"
+    ],
+    "streak": 1,
+    "streakTeam": "orl",
+    "angles": [
+     [
+      "Pistons\u2019s opponents 1H ML, Pistons at home",
+      "6-1"
+     ],
+     [
+      "Magic 1H ML, last 8",
+      "6-2"
+     ],
+     [
+      "Magic 1H ML on the road",
+      "6-5"
+     ]
+    ],
+    "info": null,
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "Magic"
    }
   ]
  }
