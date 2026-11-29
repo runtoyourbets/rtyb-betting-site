@@ -185,7 +185,7 @@
   "betonlineag": {
    "coverage": {
     "nba": 96,
-    "ncaab": 60,
+    "ncaab": 61,
     "ncaaf": 99,
     "nfl": 94,
     "nhl": 96
@@ -237,7 +237,7 @@
   "bovada": {
    "coverage": {
     "nba": 98,
-    "ncaab": 88,
+    "ncaab": 89,
     "ncaaf": 99,
     "nfl": 100,
     "nhl": 100
