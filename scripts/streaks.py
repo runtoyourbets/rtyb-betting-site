@@ -46,6 +46,8 @@ ROOT = sport_build.ROOT
 MIN_RUN = 3    # Still Running: 3+ (College Basketball 5+: too many teams)
 MIN_RUN_BY = {'ncaab': 5}
 MIN_HOT = 5    # Streaks to Watch and Run's Over: 5+
+MIN_TONIGHT = 3                 # In Play Today: 3+ (Chris, Nov 29) ...
+MIN_TONIGHT_BY = {'ncaab': 5}   # ... College Basketball 5+ (365 teams)
 TOP = 5        # Records: the 5 longest per market
 INDEX_TOP = 10  # the index's Still Running across sports
 # mirrors assets/sport.js PREMIUM.fullRun (tests/test_streaks.py checks they agree)
@@ -328,12 +330,14 @@ def season_doc(sp, doc, cur, today, league=None):
 
 
 def tonight(sp, doc, running, today):
-    """Tonight's games (football: this week's) with a streak of 5+ on the
-    line, else the next game day with lines ('next'); None when neither."""
+    """Tonight's games (football: this week's) with a streak of 3+ (College
+    Basketball 5+) on the line, else the next game day with lines ('next');
+    None when neither."""
     weekly = sp.get('schedule') == 'week'
+    need = MIN_TONIGHT_BY.get(sp['key'], MIN_TONIGHT)
     by_team = {}
     for s in running:
-        if s['n'] >= MIN_HOT and (s['v'] == 'all' or s.get('gt')):
+        if s['n'] >= need and (s['v'] == 'all' or s.get('gt')):
             by_team.setdefault(s['t'], []).append(s)
     pre = []   # every game from today on, whatever its state: the page is fixed for the day
     for d in sorted(doc.get('games') or {}):
@@ -377,6 +381,7 @@ def build(sp, today=None):
            'markets': [{'id': m, 'label': a, 'short': b} for m, (a, b) in market_names(sp).items()],
            'running': [], 'ended': {'label': '', 'list': []}, 'tonight': None, 'records': []}
     out['min_run'] = MIN_RUN_BY.get(sp['key'], MIN_RUN)
+    out['min_tonight'] = MIN_TONIGHT_BY.get(sp['key'], MIN_TONIGHT)
     for i, (doc, is_cur) in enumerate(docs):
         live = cur and is_cur
         upto = cutoff(sp, doc, today.isoformat()) if live else None
@@ -391,7 +396,7 @@ def build(sp, today=None):
     return out
 
 
-SNAP_V = 1   # bump to rewrite every day's snapshot (a change to what build() writes)
+SNAP_V = 2   # bump to rewrite every day's snapshot (a change to what build() writes)
 
 
 def write_data(sp, today=None):
