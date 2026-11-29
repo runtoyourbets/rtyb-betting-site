@@ -20,11 +20,20 @@
         box.hidden = !show;
         return;
       }
+      // "Show 10 more": the hidden rows in its section
+      var mo = e.target.closest && e.target.closest('[data-mx-more]');
+      if (mo) {
+        var sec = mo.closest('.mx-sec') || doc;
+        sec.querySelectorAll('.' + mo.getAttribute('data-mx-more')).forEach(function(r) { r.hidden = false; });
+        mo.remove();
+        return;
+      }
       var b = e.target.closest && e.target.closest('[data-mx-pills] [data-v]');
       if (!b) return;
       var row = b.parentNode, group = row.getAttribute('data-mx-pills'), v = b.getAttribute('data-v');
       row.querySelectorAll('[data-v]').forEach(function(x) { x.setAttribute('aria-pressed', String(x === b)); });
       var scope = row.closest('.mx-sec') || doc;
+      if (scope.setAttribute) scope.setAttribute('data-' + group, v);   // filters read it (Situational: Next game)
       scope.querySelectorAll('[data-mx-pane^="' + group + ':"]').forEach(function(p) { p.hidden = p.getAttribute('data-mx-pane') !== group + ':' + v; });
     });
     var j = doc.querySelector('[data-mx-jump]');

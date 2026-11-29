@@ -595,7 +595,8 @@ def short_group(name):
 
 
 def team_url(sport, team):
-    return f"/{sport['slug']}/teams/{team['slug']}/"
+    # __ROOT__/ (lighten() swaps in the page's ../): a root "/" path 404s on GitHub Pages' project site
+    return f"__ROOT__/{sport['slug']}/teams/{team['slug']}/"
 
 
 def load_teams(sport):
@@ -718,31 +719,58 @@ def team_picker(sport, team, teams):
         body += f'<p class="tp-pick-h">{esc(team["conference"])}</p>{links(conf)}<p class="tp-pick-h">All teams</p>'
     body += links(teams)
     return (f'<details class="tp-pick"><summary>{badge_html(team, 24, sport["key"])}{label(team)}<span class="tp-pick-caret" aria-hidden="true">&#9662;</span></summary>'
-            f'<div class="tp-pick-menu"><a class="tp-pick-all" href="/{sport["slug"]}/teams/">All {esc(sport["label"])} teams &rarr;</a>{body}</div></details>')
+            f'<div class="tp-pick-menu"><a class="tp-pick-all" href="__ROOT__/{sport["slug"]}/teams/">All {esc(sport["label"])} teams &rarr;</a>{body}</div></details>')
+
+
+_TEAM_BODIES = {}
+
+
+def team_bodies(sport):
+    """{team key: html}: every team page's sections for the sport, built at
+    once by scripts/team_render.js (Chris's team page rebuild, Nov 28; the
+    matchup pages' components). Team key: NHL the code, else the slug."""
+    if sport['key'] in _TEAM_BODIES:
+        return _TEAM_BODIES[sport['key']]
+    import subprocess, tempfile
+    from datetime import datetime as _dt, timezone as _tz
+    st, doc = season_info(sport)
+    teams = list((doc or {}).get('teams') or {})
+    label, prev = h2h.prev_season(sport)
+    now = _dt.now(_tz.utc)
+    inp = {'sport': sport['key'], 'slug': sport['slug'], 'label': sport['label'], 'root': '__ROOT__/',
+           'today': now.astimezone(front.ET).date().isoformat(), 'now': int(now.timestamp() * 1000),
+           'dataFile': os.path.join(ROOT, sport['slug'], 'sport.json' if sport['key'] == 'nhl' else 'data.json'),
+           'prevLabel': label, 'prevGames': prev, 'off': st['layout'] == 'off', 'seasonLabel': str((doc or {}).get('seasonLabel') or ''),
+           'teams': teams}
+    out = {}
+    if teams:
+        with tempfile.TemporaryDirectory() as tmp:
+            src, dst = os.path.join(tmp, 'in.json'), os.path.join(tmp, 'out.json')
+            with open(src, 'w', encoding='utf-8') as f:
+                json.dump(inp, f)
+            run = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'render_teams.js'), src, dst], capture_output=True, text=True)
+            if run.returncode != 0:
+                raise RuntimeError(f"render_teams ({sport['key']}): {run.stderr[-2000:]}")
+            with open(dst, encoding='utf-8') as f:
+                out = json.load(f)
+    _TEAM_BODIES[sport['key']] = out
+    return out
 
 
 def team_detail_html(sport, team, teams=None):
-    """The team page body: the team dropdown, then #sportApp. The header
-    (logo + name as the one h1) is the page head (sport_team_meta).
-    #sportApp carries the season state for assets/sport.js: data-season
-    (off = between seasons, early = the first 21 days), data-season-year,
-    data-opening (Site settings' OPENING_DAY) and data-champ (the title
-    winner's "2026 World Series Champions", in the season card's title bar)."""
+    """The team page body: the team dropdown, then every section built into
+    the HTML (team_bodies: scripts/team_render.js). assets/matchup.js only
+    drives the pills; no sport.js, nothing fetched."""
+    key = team.get('code') if sport['key'] == 'nhl' else team['slug']
+    html = team_bodies(sport).get(key) or ''
+    if not html:
+        html = f'<div class="section-empty">No {esc(sport["label"])} games tracked yet.</div>'
     st, doc = season_info(sport)
     state = 'off' if st['layout'] == 'off' else 'early' if st['key'] == 'early' else ''
-    def section(title, msg):
-        return f'<h2 class="team-section-title">{title}</h2><div class="section-empty">{msg}</div>'
-    no_games = f'No {esc(sport["label"])} games tracked yet.'
-    return (team_picker(sport, team, teams or [team])
-            # assets/sport.js fills these in from data.json once games exist
-            + f'<div id="sportApp" data-section="team" data-team="{esc(team.get("code") if sport["key"] == "nhl" else team["slug"])}"'
-            + f' data-season="{state}" data-season-year="{esc(str(doc.get("seasonLabel") or ""))}" data-opening="{esc(st.get("opening") or "")}"'
-            + f' data-champ="{esc(champion_title(sport, team))}">'
-            + section('Next Game', 'No upcoming game scheduled yet.')
-            + section('Last Game', no_games)
-            + section('Season Markets', 'Records and units will appear here once games are graded.')
-            + section('Game Log', no_games)
-            + '</div>')
+    attrs = (f' data-team="{esc(key)}" data-season="{state}" data-season-year="{esc(str((doc or {}).get("seasonLabel") or ""))}"'
+             f' data-opening="{esc(st.get("opening") or "")}"')
+    return (team_picker(sport, team, teams or [team]) + f'<div id="tmBody"{attrs}>{html}</div>'
+            + f'<script src="__ROOT__/assets/matchup.js?v={h2h.script_version()}" defer></script>')
 
 
 def champion_title(sport, team):

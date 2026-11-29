@@ -30,8 +30,8 @@
     nhl: { family: 'moneyline', segs: ['1p', 'game'] },
     mlb: { family: 'moneyline', segs: ['1i', 'f5', 'game'] }
   };
-  var SEG_NAME = { '1q': '1st Quarter', '1h': '1st Half', '1p': '1st Period', '1i': '1st Inning', f5: 'First 5', game: 'Game' };
-  var SEG_TAG = { '1q': '1Q', '1h': '1H', '1p': '1P', '1i': '1st Inn', f5: 'F5', game: 'Game' };
+  var SEG_NAME = { '1q': '1st Quarter', '1h': '1st Half', '1p': '1st Period', '1i': '1st Inning', f5: 'First 5', game: 'Game', '2h': '2nd Half' };
+  var SEG_TAG = { '1q': '1Q', '1h': '1H', '1p': '1P', '1i': '1st Inn', f5: 'F5', game: 'Game', '2h': '2H' };
   // a window around today: these pairs get every section (the rest, the stable parts)
   var WINDOW_BACK = 3, WINDOW_AHEAD = 7;
   // a final stays the page's game until 6 AM ET two days after its date
@@ -179,8 +179,10 @@
     var r = segRes(g, k);
     return !!(r && r.sc && !r.na);
   }
-  function segRes(g, k) { return k === 'game' ? ((g.fr || {}).game || null) : ((g.res || {})[k] || null); }
-  function segOdds(g, k) { return k === 'game' ? ((g.fo || {}).game || null) : ((g.odds || {})[k] || null); }
+  // the Full Run's segments (Game, 2nd Half) ride in fr / fo; the first segments in res / odds
+  var FULL_RUN = { game: 1, '2h': 1 };
+  function segRes(g, k) { return FULL_RUN[k] ? ((g.fr || {})[k] || null) : ((g.res || {})[k] || null); }
+  function segOdds(g, k) { return FULL_RUN[k] ? ((g.fo || {})[k] || null) : ((g.odds || {})[k] || null); }
   // the pair gets every section: a meeting from WINDOW_BACK days ago to WINDOW_AHEAD ahead
   function inWindow(ctx, st) {
     var lo = addDays(ctx.today, -WINDOW_BACK), hi = addDays(ctx.today, WINDOW_AHEAD);
@@ -878,7 +880,9 @@
         var head = '<tr><th scope="col">Date</th><th scope="col">Opp</th>' + ms.map(function(m) { return '<th scope="col">' + esc(colName(ctx, k, m)) + '</th>'; }).join('') + '</tr>';
         var rows = list.map(function(x) {
           var g = x.g, home = g.home === slug, opp = home ? g.away : g.home;
-          return '<tr><td class="mx-d">' + esc(mdy(x.d)) + '</td><td class="nw">' + (neutral(g) ? 'vs ' : home ? 'vs ' : 'at ') + teamChip(ctx, opp, 16) + '</td>' +
+          // each game links to its own matchup page (Chris, Nov 28: a game in a log links to its matchup)
+          var gu = pairUrl(ctx, g.away, g.home);
+          return '<tr><td class="mx-d">' + (gu ? '<a href="' + gu + '">' + esc(mdy(x.d)) + '</a>' : esc(mdy(x.d))) + '</td><td class="nw">' + (neutral(g) ? 'vs ' : home ? 'vs ' : 'at ') + teamChip(ctx, opp, 16) + '</td>' +
             ms.map(function(m) { return '<td>' + marketCell(ctx, g, k, m, slug) + '</td>'; }).join('') + '</tr>';
         }).join('');
         return pane('lgs', k, i === 0, '<table class="mx-tbl mx-log"><thead>' + head + '</thead><tbody>' + rows + '</tbody></table>');
@@ -1264,5 +1268,12 @@
     section: section, pills: pills, pane: pane, segPills: segPills, tag: tag, status: status, heat: heat, mirror: mirror,
     register: register, page: page, teamSeqs: teamSeqs, leanOf: leanOf, matchupTrends: matchupTrends, leagueTrends: leagueTrends, liveText: liveText, segScore: segScore, pairUrl: pairUrl, teamSlug: teamSlug, WINDOW_BACK_DAYS: WINDOW_BACK, WINDOW_AHEAD_DAYS: WINDOW_AHEAD
   };
+  // the team pages' renderer (scripts/team_render.js) builds on these: one set of components, no copies
+  API.internals = { bet: bet, agg: agg, teamFinals: teamFinals, recordHtml: recordHtml, unitsHtml: unitsHtml, teamChip: teamChip, pillTeam: pillTeam,
+    heatCls: heatCls, stkWhat: stkWhat, oddsGame: oddsGame, ogBlock: ogBlock, sideVal: sideVal, lineTxt: lineTxt, oddsCell: oddsCell, bestBook: bestBook,
+    bookLogo: bookLogo, resultCell: resultCell, marketCell: marketCell, logMarkets: logMarkets, colName: colName, starterRows: starterRows,
+    starterOf: starterOf, pctTxt: pctTxt, ordinal: ordinal, leagueRank: leagueRank, scoring: scoring, num1: num1, sgn1: sgn1, signed: signed,
+    priceTxt: priceTxt, SIDES: SIDES, neutral: neutral, segPeriods: segPeriods, flipRes: flipRes, mdy: mdy, nextGame: nextGame, COLLEGE: COLLEGE,
+    SEGW: SEGW, scoreWord: scoreWord, pct0: pct0 };
   module.exports = API;
 })(this);
