@@ -6,11 +6,16 @@ is a redirect stub with a canonical to the real page.
 Which pairs: every pair in a pro league; college pairs (both Division I /
 FBS) that played this season or last, or are scheduled.
 
-The page is static HTML (written once per sport from a shell rendered
-once, so ~8,000 pages build in seconds): the breadcrumb, the H1, the next
-meeting (or the last one) and the meetings list, and last season's
-meetings as JSON (#h2hPrev). assets/sport.js (renderH2H) draws the rest
-from the sport's data.json (NHL: sport.json), odds files and
+The page is static HTML, written once per sport from a shell rendered once.
+Its body comes from ONE renderer for every sport (Chris's matchup rebuild,
+Nov 28): scripts/matchup_render.js, run in Node by scripts/render_matchups.js
+for every pair at once. Pairs with a game near today get every section;
+the rest the parts that rarely change. assets/matchup.js only drives the
+pills: nothing is fetched and nothing shows "Loading…". A page in the
+window is rewritten at most once an hour unless its game's state changes
+(RENDER_LOG), so the 10-minute refresh doesn't rewrite hundreds of pages
+for every line move.
+
 {slug}/h2h.json, written here by build_data:
 
   {angle: {game id: [{bet, n, trends: [{t, r}]}]},   the game's trends by bet,
@@ -22,6 +27,9 @@ import json
 import os
 import re
 import shutil
+import subprocess
+import tempfile
+import time
 from datetime import date, datetime, timedelta, timezone
 from itertools import combinations
 
@@ -33,6 +41,8 @@ COLLEGE = ('ncaab', 'ncaaf')
 ANGLE_DAYS = 4     # the angle: games in the next 4 days
 ANGLE_BETS = 4     # bets per game
 ANGLE_ROWS = 4     # trends per bet
+RENDER_LOG = os.path.join(ROOT, 'data_feed', 'matchup_render.json')   # {page path: [unix time, state]}
+FULL_EVERY = 3600  # a window page's sections are redrawn at most this often (seconds)
 
 
 def esc(s):
@@ -148,29 +158,45 @@ def seg_won(sp, g):
     return 'away' if sc[0] > sc[1] else 'home' if sc[1] > sc[0] else 'tie'
 
 
-def meta(sp, doc, a, b, cur, prev, prev_label, head):
-    """{title, h1, desc}: the title names the header game's away team first."""
-    away, home = (head[1]['away'], head[1]['home']) if head else (a, b)
-    seg_tag = sp['segments'][-1]['tag'] if sp['sport_type'] == 'baseball' else sp['segments'][0]['tag']
-    title = f'{name(doc, away)} vs {name(doc, home)} {sports.seg_words(sp)} Odds, Trends & Head to Head | Run To Your Bets'
-    h1 = f'{name(doc, a)} vs {name(doc, b)}: {seg_h1(sp)} Matchup'
+def mdy(d):
+    """11/29/26: the matchup pages' dates."""
+    x = date.fromisoformat(d)
+    return f'{x.month}/{x.day}/{x.strftime("%y")}'
+
+
+def meta(sp, doc, a, b, cur, prev, prev_label, head, r=None):
+    """{title, h1, desc} by the page's state (scripts/matchup_render.js:
+    upcoming / live / final / series_done / never_met) and its segments.
+    The title names the shown game's away team first."""
+    r = r or {}
+    state = r.get('state') or ('upcoming' if head and head[2] == 'next' else 'series_done' if head else 'never_met')
+    gm = r.get('game') or ({'d': head[0], 'away': head[1]['away'], 'home': head[1]['home'], 'as': head[1].get('as'), 'hs': head[1].get('hs')} if head else None)
+    away, home = (gm['away'], gm['home']) if gm else (a, b)
+    seg = sports.seg_words(sp)
+    A, H = name(doc, away), name(doc, home)
+    title = {'upcoming': f'{A} vs {H} {seg} Odds, Trends & Head to Head',
+             'live': f'{A} vs {H} Live: {seg} Odds, Score & Trends',
+             'final': f'{A} vs {H} Result: {seg} Closing Lines & Trends',
+             'series_done': f'{A} vs {H} Head to Head: {seg} Results & Trends',
+             'never_met': f'{A} vs {H} {seg} Matchup: Odds, Trends & Head to Head'}[state] + ' | Run To Your Bets'
+    word = {'upcoming': 'Matchup', 'live': 'Live Matchup', 'final': 'Result', 'series_done': 'Head to Head', 'never_met': 'Matchup'}[state]
+    h1 = f'{name(doc, a)} vs {name(doc, b)}: {seg_h1(sp)} {word}'
     done = [g for _, g in prev + cur if g.get('state') == 'final']
-    wins = {a: 0, b: 0}
-    for g in done:
-        w = seg_won(sp, g)
-        if w in ('away', 'home'):
-            wins[g[w]] += 1
     since = f' since {prev_label}' if prev_label else ''
-    if done:
-        lead = max((a, b), key=lambda k: wins[k])
-        tally = (f'; the {name(doc, lead)} won the {seg_tag} in {wins[lead]}' if wins[lead] else '')
-        line = f"{len(done)} meeting{'s' if len(done) != 1 else ''}{since}{tally}."
+    n = len(done)
+    hist = f"{n} meeting{'s' if n != 1 else ''}{since}." if n else 'First meeting in our tracked history.'
+    segs = sports.segment_summary(sp).lower()
+    if state in ('upcoming', 'never_met') and gm:
+        desc = f"{sp['label']} {A} vs {H} on {mdy(gm['d'])}: {segs} odds from every book, streaks, trends, situational spots and head to head. {hist}"
+    elif state == 'live':
+        desc = f"{sp['label']} {A} vs {H} live: the {segs} score, closing lines, streaks, trends and head to head. {hist}"
+    elif state in ('final', 'series_done') and gm and gm.get('as') is not None and gm.get('hs') is not None:
+        w = away if gm['as'] > gm['hs'] else home if gm['hs'] > gm['as'] else None
+        score = f"{max(gm['as'], gm['hs'])}-{min(gm['as'], gm['hs'])}"
+        res = f'{name(doc, w)} won {score}' if w else f'tied {score}'
+        desc = f"{sp['label']} {A} vs {H} on {mdy(gm['d'])}: {res}. {segs.capitalize()} closing lines and results, trends and head to head. {hist}"
     else:
-        line = f'No meetings{since}.'
-    if head and head[2] == 'next':
-        line += f" Next game {date.fromisoformat(head[0]).strftime('%b %-d')}."
-    desc = (f"{sp['label']} {name(doc, away)} vs {name(doc, home)} {sports.segment_summary(sp).lower()} odds, "
-            f'trends and head to head: {line}')
+        desc = f"{sp['label']} {A} vs {H}: {segs} odds, trends, streaks and head to head. {hist}"
     return {'title': title, 'h1': h1, 'desc': desc}
 
 
@@ -182,27 +208,6 @@ def game_line(doc, g):
     return f"{esc(name(doc, g['away']))} @ {esc(name(doc, g['home']))}"
 
 
-def body(sp, doc, a, b, cur, prev, prev_label, head, root):
-    """The page's static content (assets/sport.js redraws #sportApp), then
-    last season's meetings for the script."""
-    crumb_name = f'{name(doc, a)} vs {name(doc, b)}'
-    out = ''
-    if head:
-        d, g, which = head
-        where = ' · '.join(x for x in (g.get('ven'), ', '.join(g.get('tv') or [])) if x)
-        out += (f'<section class="tm-sec"><h2 class="team-section-title">{"Next meeting" if which == "next" else "Last meeting"}</h2>'
-                f'<p class="h2h-static">{esc(when_et(g, d))} · {game_line(doc, g)}' + (f' · {esc(where)}' if where else '') + '</p></section>')
-    rows = [(d, g) for d, g in prev + cur if g.get('state') == 'final']
-    out += ('<section class="tm-sec"><h2 class="team-section-title">Head to head</h2>'
-            + (''.join(f'<p class="h2h-static">{esc(short_day(d))} · {game_line(doc, g)}</p>' for d, g in reversed(rows))
-               if rows else f'<p class="h2h-static">No meetings since {esc(prev_label or "last season")}.</p>')
-            + '</section>')
-    # sorted keys: the same bytes every build, so a page only changes when its pair plays
-    data = json.dumps({'label': prev_label, 'games': [g for _, g in prev]}, separators=(',', ':'), sort_keys=True).replace('</', '<\\/')
-    return (f'<div id="sportApp" data-section="h2h" data-a="{esc(a)}" data-b="{esc(b)}" data-pair="{esc(crumb_name)}">{out}</div>'
-            f'<script type="application/json" id="h2hPrev">{data}</script>')
-
-
 def crumb(sp, pair_name, root):
     m = sports.section_path(sp, 'games')
     return (f'<nav class="gd-crumb" aria-label="Breadcrumb"><a href="{root}{sp["slug"]}/">{esc(sports.seo_name(sp))}</a>'
@@ -211,10 +216,36 @@ def crumb(sp, pair_name, root):
 
 
 # the shell's title, H1 and body (the body has #sportApp, so lighten() adds the page code)
-TOKENS = ('@@H2H_TITLE@@', '@@H2H_H1@@', '<div id="sportApp" data-h2h-body></div>')
+TOKENS = ('@@H2H_TITLE@@', '@@H2H_H1@@', '<div id="mxBody" data-h2h-body></div>')
 
 
-def write_pages(sp, shell):
+def script_version():
+    """A short hash of assets/matchup.js for its script tag (changes only with the code)."""
+    import hashlib
+    with open(os.path.join(ROOT, 'assets', 'matchup.js'), 'rb') as f:
+        return hashlib.sha1(f.read()).hexdigest()[:10]
+
+
+def render(sp, doc, prev_label, prev, pairs_list, root, now_utc=None):
+    """{page slug: {html, state, full, game}} from scripts/render_matchups.js."""
+    now_utc = now_utc or datetime.now(timezone.utc)
+    data = 'sport.json' if sp['key'] == 'nhl' else 'data.json'
+    inp = {'sport': sp['key'], 'slug': sp['slug'], 'label': sp['label'], 'root': root,
+           'today': now_utc.astimezone(ET).date().isoformat(), 'now': int(now_utc.timestamp() * 1000),
+           'dataFile': os.path.join(ROOT, sp['slug'], data), 'prevLabel': prev_label, 'prevGames': prev,
+           'pairs': [[a, b, pair_slug(doc, a, b)] for a, b in pairs_list]}
+    with tempfile.TemporaryDirectory() as tmp:
+        src, dst = os.path.join(tmp, 'in.json'), os.path.join(tmp, 'out.json')
+        with open(src, 'w', encoding='utf-8') as f:
+            json.dump(inp, f)
+        run = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'render_matchups.js'), src, dst], capture_output=True, text=True)
+        if run.returncode != 0:
+            raise RuntimeError(f"render_matchups ({sp['key']}): {run.stderr[-2000:]}")
+        with open(dst, encoding='utf-8') as f:
+            return json.load(f)
+
+
+def write_pages(sp, shell, now_utc=None):
     """Every pair's page and its stub; folders of pairs no longer shown are
     removed. shell: the sport's page, rendered once with TOKENS (and the
     __META_DESC__ meta tag), already lightened. Returns the page count."""
@@ -226,36 +257,55 @@ def write_pages(sp, shell):
     folder = sports.section_path(sp, 'games').strip('/')
     base = os.path.join(ROOT, folder)
     root = '../' * 3
+    plist = pairs(sp, doc, prev)
+    bodies = render(sp, doc, prev_label, prev, plist, root, now_utc)
+    log = read_json(RENDER_LOG, {}) or {}
+    now = time.time()
+    script = f'<script src="{root}assets/matchup.js?v={script_version()}" defer></script>'
     want = set()
-    for a, b in pairs(sp, doc, prev):
+    for a, b in plist:
         slug = pair_slug(doc, a, b)
         cur, old = meetings(doc.get('games'), a, b), meetings(prev, a, b)
         head = header_game(cur, old)
-        m = meta(sp, doc, a, b, cur, old, prev_label, head)
+        r = bodies.get(slug) or {}
+        m = meta(sp, doc, a, b, cur, old, prev_label, head, r)
+        key = f'{folder}/{slug}'
+        dest = os.path.join(base, slug, 'index.html')
+        last = log.get(key)
+        # a window page: redrawn at most once an hour unless its game's state changed
+        state = f"{r.get('state')}|{(r.get('game') or {}).get('state')}"
+        if r.get('full') and last and last[1] == state and now - last[0] < FULL_EVERY and os.path.exists(dest):
+            want.update((slug, f'{team_part(doc, b)}-vs-{team_part(doc, a)}'))
+            continue
         page = shell.replace(TOKENS[0], esc(m['title'])).replace(TOKENS[1], esc(m['h1']))
         page = re.sub(r'<meta name="description" content="[^"]*">', lambda x: f'<meta name="description" content="{esc(m["desc"])}">', page, count=1)
         page = page.replace('<div class="page-head">', crumb(sp, f'{name(doc, a)} vs {name(doc, b)}', root) + '<div class="page-head">', 1)
-        page = page.replace(TOKENS[2], body(sp, doc, a, b, cur, old, prev_label, head, root))
-        write(os.path.join(base, slug, 'index.html'), page)
+        page = page.replace(TOKENS[2], f'<div id="mxBody">{r.get("html") or ""}</div>{script}')
+        if write(dest, page) or not last or last[1] != state:
+            log[key] = [int(now), state]
         other = f'{team_part(doc, b)}-vs-{team_part(doc, a)}'
         write(os.path.join(base, other, 'index.html'), redirect_page_html(f'../{slug}/', keep_query=True, canonical=f'../{slug}/'))
         want.update((slug, other))
     for d in os.listdir(base) if os.path.isdir(base) else []:
         if '-vs-' in d and d not in want and os.path.isdir(os.path.join(base, d)):
             shutil.rmtree(os.path.join(base, d))
+    log = {k: v for k, v in log.items() if not k.startswith(folder + '/') or k.split('/')[-1] in want}
+    write_json(RENDER_LOG, log)
     return len(want) // 2
 
 
 def write(p, text):
-    """Writes only when the text changed (the refresh rebuilds every page)."""
+    """Writes only when the text changed (the refresh rebuilds every page);
+    True when it wrote."""
     try:
         with open(p, encoding='utf-8') as f:
             if f.read() == text:
-                return
+                return False
     except OSError:
         os.makedirs(os.path.dirname(p), exist_ok=True)
     with open(p, 'w', encoding='utf-8') as f:
         f.write(text)
+    return True
 
 
 # ------------------------------------------------------------ h2h.json

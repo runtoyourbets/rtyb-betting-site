@@ -404,6 +404,9 @@
   function liveHtml(g) { return '<span class="st-live">' + esc(liveText(g)) + '</span>'; }
   function cardStatus(g, k) {
     if (g.state === 'final') return 'FINAL &middot; ' + esc(segTag(cardSeg(k)));
+    // a finished segment reads FINAL while the game is still live (not "LIVE · 4TH" on a done 1Q)
+    var r = segRes(g, cardSeg(k));
+    if (g.state === 'in' && r && r.sc && !r.na) return 'FINAL &middot; ' + esc(segTag(cardSeg(k)));
     if (g.state === 'in') return liveHtml(g);
     return g.start ? esc(timeET(g.start)) : 'TBD';
   }
@@ -4939,7 +4942,7 @@
     else if (SECTION === 'trends') renderTrends();
     else if (SECTION === 'team') renderTeam();
     else if (SECTION === 'teams') renderTeamsIndex();
-    else if (SECTION === 'h2h') renderH2H();
+    // the matchup pages are built whole (scripts/matchup_render.js); they don't load this file
     else if (SECTION === 'streaks') renderStreaks();
     else if (SECTION === 'odds') renderOdds();
   }).catch(function(e) {

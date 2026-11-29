@@ -77,16 +77,25 @@ class NoMeetingYetTest(unittest.TestCase):
         cur, old = h2h.meetings(doc['games'], a, b), h2h.meetings(prev, a, b)
         head = h2h.header_game(cur, old)
         self.assertEqual((head[1]['id'], head[2]), (3, 'next'))
-        body = h2h.body(sp, doc, a, b, cur, old, '2025-26', head, '')
-        self.assertIn('Next meeting', body)
-        self.assertIn('Fri, Dec 4, 2026 · 10:00 PM ET · Celtics @ Kings', body)
-        self.assertIn('Jan 30, 2026 · Kings 93 @ Celtics 112', body)
-        self.assertIn('Jan 1, 2026 · Celtics 120 @ Kings 106', body)
-        self.assertIn('"id":1', body)   # last season's meetings for the page script
         m = h2h.meta(sp, doc, a, b, cur, old, '2025-26', head)
         self.assertEqual(m['title'], 'Celtics vs Kings First Quarter & First Half Odds, Trends & Head to Head | Run To Your Bets')
         self.assertEqual(m['h1'], 'Celtics vs Kings: 1st Quarter & 1st Half Matchup')
-        self.assertIn('2 meetings since 2025-26; the Celtics won the 1Q in 2. Next game Dec 4.', m['desc'])
+        self.assertIn('NBA Celtics vs Kings on 12/4/26:', m['desc'])
+        self.assertIn('2 meetings since 2025-26.', m['desc'])
+        self.assertNotIn(' 0 of ', m['desc'])   # never a "won ... 0 of 1"
+
+    def test_titles_follow_the_state(self):
+        sp = sports.BY_KEY['nba']
+        doc = {'teams': {'bos': {'short': 'Celtics'}, 'sac': {'short': 'Kings'}}}
+        g = {'d': '2026-11-27', 'away': 'sac', 'home': 'bos', 'as': 99, 'hs': 110}
+        fin = h2h.meta(sp, doc, 'bos', 'sac', [], [], '', None, {'state': 'final', 'game': g})
+        self.assertEqual(fin['title'], 'Kings vs Celtics Result: First Quarter & First Half Closing Lines & Trends | Run To Your Bets')
+        self.assertTrue(fin['h1'].endswith('Result'))
+        self.assertIn('Celtics won 110-99', fin['desc'])
+        done = h2h.meta(sp, doc, 'bos', 'sac', [], [], '', None, {'state': 'series_done', 'game': g})
+        self.assertIn('Head to Head:', done['title'])
+        live = h2h.meta(sp, doc, 'bos', 'sac', [], [], '', None, {'state': 'live', 'game': g})
+        self.assertIn('Live:', live['title'])
 
     def test_college_pairs_only_when_they_met_or_are_scheduled(self):
         sp = sports.BY_KEY['ncaab']
