@@ -23,20 +23,20 @@ def status():
 class NavTest(unittest.TestCase):
     def test_picks_link_everywhere(self):
         # Picks shows in every menu (gold, except the white pills inside an
-        # opened sport in the phone menu); while PICKS_LIVE is off it goes to Preview
+        # opened sport in the phone menu); its own pages, never Preview (Chris, Nov 29)
         self.assertFalse(sports.PICKS_LIVE)
         html = nav.header('', status())
-        self.assertIn('class="hn-link hn-gold" href="preview/">Picks', html)
-        self.assertIn('class="hm-pill" href="nhl/preview/">Picks', html)
+        self.assertIn('class="hn-link hn-gold" href="picks/">Picks', html)
+        self.assertIn('class="hm-pill" href="nhl/picks/">Picks', html)
         self.assertNotIn('hm-pill gold', html)
         self.assertIn('hm-all-btn gold', html)
-        self.assertIn('class="hn-picks-pill" href="preview/"', html)
+        self.assertIn('class="hn-picks-pill" href="picks/"', html)
 
     def test_page_order(self):
         self.assertEqual([s for s, _, _ in sports.page_links('nba')], ['picks', 'games', 'odds', 'trends', 'stats', 'teams'])
 
     def test_main_menu(self):
-        self.assertEqual([k for k, _ in sports.MAIN_MENU], ['sports', 'matchups', 'odds', 'trends', 'stats', 'picks'])
+        self.assertEqual([k for k, _ in sports.MAIN_MENU], ['sports', 'matchups', 'odds', 'trends', 'streaks', 'stats', 'picks'])
 
     def test_no_on_tap(self):
         self.assertTrue(sports.PREVIEW_LIVE)

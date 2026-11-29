@@ -40,10 +40,10 @@ import icons
 import sports
 
 # a sport page's section -> the main-menu item it lights up
-SECTION_TAB = {'games': 'matchups', 'odds': 'odds', 'trends': 'trends', 'due': 'trends', 'streaks': 'trends', 'stats': 'stats', 'picks': 'picks', 'preview': 'picks',
+SECTION_TAB = {'games': 'matchups', 'odds': 'odds', 'trends': 'trends', 'due': 'trends', 'streaks': 'streaks', 'stats': 'stats', 'picks': 'picks', 'preview': None,
                'hub': 'sports', 'teams': 'sports', 'guide': 'sports'}
 # the sport page each index page's sports row opens
-INDEX_SECTION = {'matchups': 'games', 'odds': 'odds', 'trends': 'trends', 'stats': 'stats', 'picks': 'picks', 'preview': 'preview'}
+INDEX_SECTION = {'matchups': 'games', 'odds': 'odds', 'trends': 'trends', 'streaks': 'streaks', 'stats': 'stats', 'picks': 'picks', 'preview': 'preview'}
 
 # simple stroke icons for the bottom bar, all on a 24px grid
 TAB_ICON = {
@@ -72,7 +72,7 @@ def sport_href(base, sp, sec):
     """The sport's page for a section ('hub' = /{slug}/)."""
     if sec == 'hub':
         return f"{base}{sp['slug']}/"
-    if sec == 'preview' or sec == 'picks' and not sports.PICKS_LIVE:
+    if sec == 'preview':
         path = sports.preview_path(sp)
     else:
         path = sports.picks_path(sp) if sec == 'picks' else sports.section_path(sp, sec)
@@ -109,7 +109,7 @@ def _phone_sport(base, sp, i):
 
 
 def _phone_all(base):
-    """ALL SPORTS: the index pages as one row of five equal buttons (Picks gold)."""
+    """ALL SPORTS: the index pages as equal buttons, three to a row (Picks gold)."""
     return '<div class="hm-all">' + ''.join(
         f'<a class="hm-all-btn{" gold" if key == "picks" else ""}" href="{index_href(base, key)}">{esc(label)}</a>'
         for key, label in sports.MAIN_MENU if key != 'sports') + '</div>'
@@ -146,7 +146,7 @@ def _page_name(sec, label):
 
 
 # pages reached through another page's hub cards light up that page
-ROW_PARENT = {'preview': 'picks', 'due': 'trends', 'streaks': 'trends'}
+ROW_PARENT = {'due': 'trends', 'streaks': 'trends'}
 
 
 def sport_row(base, sp, section):

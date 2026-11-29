@@ -17,6 +17,10 @@
       "label": "Trends"
     },
     {
+      "key": "streaks",
+      "label": "Streaks"
+    },
+    {
       "key": "stats",
       "label": "Stats"
     },
