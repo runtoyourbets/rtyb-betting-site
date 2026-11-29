@@ -19251,11 +19251,11 @@
     "href": "nba/matchups/",
     "market": "total",
     "side": "under",
-    "line": 61.5,
-    "price": -102,
-    "title": "1Q Under 61.5",
-    "est": 0.5521,
-    "edge": 0.0471,
+    "line": 62.5,
+    "price": -108,
+    "title": "1Q Under 62.5",
+    "est": 0.5674,
+    "edge": 0.0482,
     "agree": 6,
     "sample": 19,
     "tier": "B",
@@ -19267,20 +19267,20 @@
     "streakTeam": "mia",
     "angles": [
      [
-      "Heat 1Q unders, last 8 (61.5)",
+      "Heat 1Q unders, last 8 (62.5)",
       "7-1"
      ],
      [
-      "Cavaliers 1Q unders, season (61.5)",
+      "Cavaliers 1Q unders, season (62.5)",
       "15-4"
      ],
      [
-      "Cavaliers 1Q unders, last 8 (61.5)",
-      "6-2"
+      "Heat 1Q unders on the road (62.5)",
+      "7-2"
      ],
      [
-      "Heat 1Q unders on the road (61.5)",
-      "6-3"
+      "Cavaliers 1Q unders, last 8 (62.5)",
+      "6-2"
      ]
     ],
     "info": "Avg 1Q total in their games: Cavaliers 57.5 \u00b7 Heat 60.3",
