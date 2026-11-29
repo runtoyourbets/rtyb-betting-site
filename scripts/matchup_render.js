@@ -19,14 +19,15 @@
   'use strict';
 
   // ------------------------------------------------------------ the config
-  // Segments on these pages (no 2nd Half; Chris): the first is the default.
+  // Segments on these pages: the first is the default.
   // Markets per segment, in the site's order and names (Nov 28, option A).
+  // the spread sports' 2nd Half: results and the halftime line only (no live lines); after Game (Chris, Nov 29)
   var SPORTS = {
-    nfl: { family: 'spread', segs: ['1q', '1h', 'game'] },
-    ncaaf: { family: 'spread', segs: ['1q', '1h', 'game'] },
-    nba: { family: 'spread', segs: ['1q', '1h', 'game'] },
-    wnba: { family: 'spread', segs: ['1q', '1h', 'game'] },
-    ncaab: { family: 'spread', segs: ['1h', 'game'] },
+    nfl: { family: 'spread', segs: ['1q', '1h', 'game', '2h'] },
+    ncaaf: { family: 'spread', segs: ['1q', '1h', 'game', '2h'] },
+    nba: { family: 'spread', segs: ['1q', '1h', 'game', '2h'] },
+    wnba: { family: 'spread', segs: ['1q', '1h', 'game', '2h'] },
+    ncaab: { family: 'spread', segs: ['1h', 'game', '2h'] },
     nhl: { family: 'moneyline', segs: ['1p', 'game'] },
     mlb: { family: 'moneyline', segs: ['1i', 'f5', 'game'] }
   };
@@ -586,7 +587,7 @@
   function streaksSec(ctx, a, b, st) {
     var S = ctx.streaks;
     if (!S || !S.running) return '';
-    var segs = SPORTS[ctx.sport].segs, min = S.min_run || 3;
+    var segs = SPORTS[ctx.sport].segs.filter(function(k) { return k !== '2h'; }), min = S.min_run || 3;   // no 2nd Half streaks
     var g = st.game && st.game.g, order = g ? [g.away, g.home] : [a, b];
     var by = {};
     order.forEach(function(t) {
@@ -1193,7 +1194,7 @@
     return null;
   }
   function dataLine(ctx, a, b, st) {
-    var S = ctx.streaks, t = pairOrder(st, a, b), segs = SPORTS[ctx.sport].segs;
+    var S = ctx.streaks, t = pairOrder(st, a, b), segs = SPORTS[ctx.sport].segs.filter(function(k) { return k !== '2h'; });
     if (S && S.running) {
       var top = S.running.filter(function(s) { return (s.t === t[0] || s.t === t[1]) && s.v === 'all' && segs.indexOf(s.k) !== -1 && s.n >= (S.min_run || 3); })
         .sort(function(x, y) { return y.n - x.n; })[0];

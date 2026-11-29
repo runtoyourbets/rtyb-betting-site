@@ -50,6 +50,10 @@
     });
   }
   function flip(r) { return { W: 'L', L: 'W' }[r] || r; }
+  // a segment's result and lines: the first segments in res / odds, the Game and 2nd Half in fr / fo
+  var FULL = { game: 1, '2h': 1 };
+  function resOf(g, k) { return ((FULL[k] ? g.fr : g.res) || {})[k]; }
+  function oddsOf(g, k) { return ((FULL[k] ? g.fo : g.odds) || {})[k]; }
   function fmtU(u) { var r = Math.round(u * 100) / 100; return (r > 0 ? '+' : '') + r.toFixed(2) + 'u'; }
   // tone: 1 / -1 colors the pill green / red (a real edge); else neutral gray
   function pill(u, n, prefix, tone) {
@@ -136,11 +140,11 @@
     // the favorite, by the registry's rule: 'seg-ml' = the segment's own
     // moneyline, else the full-game one; 'fg-ml' = the full-game moneyline
     function fullFav(g, k) {
-      if (REG.favBy === 'seg-ml') return mlFav(((g.odds || {})[k] || {}).ml) || mlFav(g.fml);
+      if (REG.favBy === 'seg-ml') return mlFav((oddsOf(g, k) || {}).ml) || mlFav(g.fml);
       if (REG.favBy === 'fg-ml') return mlFav(g.fml);
       if (REG.favBy === 'fg-spread') return g.fs ? (g.fs < 0 ? 'home' : 'away') : null;
       // football: the segment's own line, else the full-game spread
-      return segFav((g.odds || {})[k]) || (g.fs ? (g.fs < 0 ? 'home' : 'away') : null);
+      return segFav(oddsOf(g, k)) || (g.fs ? (g.fs < 0 ? 'home' : 'away') : null);
     }
 
     // Total Size rows: thirds of this season's posted totals. The build
@@ -179,7 +183,7 @@
           var p = list[i - 1], n = list[i + 1], prev = null;
           if (p && p.g.state === 'final' && p.g.as != null && p.g.hs != null) {
             var pf = p.side === 'away' ? p.g.as : p.g.hs, pa = p.side === 'away' ? p.g.hs : p.g.as, pe = etParts(p.g.start);
-            var pr = (p.g.res || {})[REG.bounceSeg || k];   // MLB: the F5 on every segment
+            var pr = resOf(p.g, REG.bounceSeg || k);   // MLB: the F5 on every segment
             prev = { res: pf > pa ? 'W' : pf < pa ? 'L' : 'T', pf: pf, pa: pa, side: p.side, dow: pe.dow, mins: pe.mins,
                      ot: !!p.g.ot || Math.max((p.g.als || []).length, (p.g.hls || []).length) > (REG.periods || 4),
                      otType: typeof p.g.ot === 'string' ? p.g.ot : '', neutral: !!p.g.neutral,
@@ -215,12 +219,12 @@
       var out = [], today = [];
       dates.forEach(function(d) {
         games[d].forEach(function(g) {
-          var r = (g.res || {})[k];
+          var r = resOf(g, k);
           var pending = seasonKey === 'current' && g.state !== 'final' && g.state !== 'postponed' && g.state !== 'canceled' && !!g.start;
           var isToday = !!src.today && pending && etDate(g.start) === src.today;
           var done = r && r.sc && !r.na;
           if (!done && !pending) return;
-          var fav = fullFav(g, k), et = etParts(g.start), o = (g.odds || {})[k] || {}, date = etDate(g.start);
+          var fav = fullFav(g, k), et = etParts(g.start), o = oddsOf(g, k) || {}, date = etDate(g.start);
           var segTotal = REG.sizeTotal ? REG.sizeTotal(g) : (o.total || {}).line;
           ['away', 'home'].forEach(function(side) {
             var team = g[side], opp = side === 'away' ? g.home : g.away, i = side === 'away' ? 0 : 1;

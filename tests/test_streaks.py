@@ -17,7 +17,7 @@ import sys
 import tempfile
 import threading
 import unittest
-from datetime import date
+from datetime import date, datetime, timezone
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'scripts'))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -124,6 +124,21 @@ console.log(JSON.stringify(out));"""])
         html = streaks.index_html('../')
         self.assertNotIn('Over 0.5', html)
         self.assertNotIn('scored', html)
+        self.assertNotIn('2H ', html)   # no 2nd Half streaks on the index
+        self.assertNotIn('2P ', html)
+
+    def test_the_index_is_cards_per_sport(self):
+        import front
+        html = streaks.index_html('../')
+        S = front.load(datetime.now(timezone.utc))
+        for key, sport in S.items():
+            with self.subTest(key):
+                sec = re.search(r'<section class="ix-group" id="ix-%s">(.*?)</section>' % key, html, re.S).group(1)
+                n = sec.count('ixs-card')
+                self.assertLessEqual(n, 3)
+                self.assertIn('More %s Streaks' % sport.label, sec)
+                if not n:
+                    self.assertIn('streaks of 3 or more coming up', sec)
 
     def test_tonight_rows_have_no_premium_tag(self):
         body = function(SRC, 'skTonight')
@@ -172,7 +187,7 @@ f.onload = function() {
         if (r.width && (r.right > w + 0.5 || r.left < -0.5)) bad.push(tag + ' ' + el.tagName + '.' + el.className + ' ' + Math.round(r.left) + '-' + Math.round(r.right));
       });
     }
-    Array.prototype.forEach.call(doc.querySelectorAll('[data-skp]'), function(p) { p.click(); measure(p.getAttribute('data-skp')); });
+    measure('index');
     document.getElementById('out').textContent = JSON.stringify(bad.slice(0, 8));
   }, 300);
 };
