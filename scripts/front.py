@@ -801,11 +801,17 @@ def upcoming(sport, today, now):
     return sorted(out, key=lambda x: (x[1].get('start') or '', x[1]['away']))
 
 
-def pills(name, opts, cur='all'):
+def pills(name, opts, cur='all', counts=None):
     """A pill row (wraps onto a second row on phones): [(value, label)], or
-    [(value, label, icon html)] for a sport's league icon before its name."""
-    return (f'<div class="fr-pills" role="group" aria-label="{esc(name)}" data-pills="{esc(name)}">' + ''.join(
-        f'<button class="seg-btn" type="button" data-pick="{esc(o[0])}" aria-pressed="{str(o[0] == cur).lower()}">{o[2] if len(o) > 2 else ""}{esc(o[1])}</button>'
+    [(value, label, icon html)] for a sport's league icon before its name.
+    counts: {value: n}, a small number badge at the pill's top right."""
+    counts = counts or {}
+
+    def badge(v):
+        n = counts.get(v)
+        return f'<span class="pill-n" aria-label="{n} game{"" if n == 1 else "s"} today">{n}</span>' if n else ''
+    return (f'<div class="fr-pills{" fr-pills-n" if counts else ""}" role="group" aria-label="{esc(name)}" data-pills="{esc(name)}">' + ''.join(
+        f'<button class="seg-btn" type="button" data-pick="{esc(o[0])}" aria-pressed="{str(o[0] == cur).lower()}">{o[2] if len(o) > 2 else ""}{esc(o[1])}{badge(o[0])}</button>'
         for o in opts) + '</div>')
 
 
@@ -813,9 +819,25 @@ def more_link(href, text, attrs=''):
     return f'<a class="fr-more" href="{esc(href)}"{attrs}>{text} &rarr;</a>'
 
 
+def today_lined(sport, today):
+    """Today's games with a line (ET), postponed and canceled left out."""
+    return [g for g in sport.games(today) if game_lined(sport, g) and g.get('state') not in ('postponed', 'canceled')]
+
+
 def slate(S, now_utc, root='', hub=False):
     now = now_utc
     today = now.astimezone(ET).date().isoformat()
+    counts = {k: len(today_lined(sp, today)) for k, sp in S.items()}
+    if hub:
+        # a sport page: no Slate without games today, unless football's next
+        # matchups already have odds (Chris, Nov 29)
+        sport = next(iter(S.values()), None)
+        if not sport or not (counts[sport.key] or (sport.weekly and upcoming(sport, today, now))):
+            return ''
+    elif any(counts.values()):
+        # home: only the sports with games to bet today, each pill with its count (Chris, Nov 29)
+        S = {k: sp for k, sp in S.items() if counts[k]}
+        counts['all'] = sum(counts[k] for k in S)
     cards, links, opts, ends = [], '', [('all', 'All')] if not hub else [], {}
     for sport in S.values():
         opts.append((sport.key, sport.label, icons.sport_icon(sport.sp)))
@@ -833,7 +855,7 @@ def slate(S, now_utc, root='', hub=False):
     head = (f'<div class="sl-headline"><div class="sl-title"><h2>The Slate</h2>'
             f'<span class="sl-next" data-next hidden><i class="sl-dot" aria-hidden="true"></i><span data-next-text></span></span></div>'
             f'<span class="sl-date">{esc(day_label(today))}</span></div>'
-            + ('' if hub else pills('Sport', opts)))
+            + ('' if hub else pills('Sport', opts, counts={k: v for k, v in counts.items() if k == 'all' or k in S})))
     empty = '<p class="fr-empty" data-empty hidden>No more games on the board today.</p>'
     # every game today started: the next game day's cards under this line
     # (no lines posted yet: the line alone, worded for that)
