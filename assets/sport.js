@@ -2280,11 +2280,14 @@
     if (c.stat) body = c.stat.map(function(x) { return '<div class="st-row st-stat"><span class="st-lbl">' + x[0] + '</span><span class="st-num mono">' + x[1] + '</span></div>'; }).join('');
     else {
       var mark = lineShort(c.gp, total) ? '<sup class="st-mark" title="Some games had no line for this market, so they aren&rsquo;t counted">*</sup>' : '';
-      var fmts = c.rows.map(function(x) { return x.fmt; }).filter(Boolean);
+      // ties / pushes (Chris, Nov 30): the column only when some row has one
+      // in this view (W-L, never 144-151-0); a market that can't tie never shows it
+      var anyT = c.rows.some(function(x) { return x.fmt && x.r.t > 0; });
+      var fmts = anyT ? c.rows.map(function(x) { return x.fmt; }).filter(Boolean) : [];
       body = stHead(fmts.length ? (fmts.indexOf('T') !== -1 && fmts.indexOf('P') !== -1 ? 'Record' : 'W-L-' + fmts[0]) : 'W-L', '%', 'Units') +
-        c.rows.map(function(x) { return stRow(x.label, recOf(x.r, x.fmt) + mark, stPct(x.r.w, x.r.l), stUnits(x.r)); }).join('');
-      // ML only: a tied segment is a tie (0u); its own row, % of every game
-      if (c.tie != null) body += stRow('Tie', String(c.tie), pctCell(c.tie, c.gp), null, 'st-tie');
+        c.rows.map(function(x) { return stRow(x.label, recOf(x.r, anyT ? x.fmt : '') + mark, stPct(x.r.w, x.r.l), stUnits(x.r)); }).join('');
+      // ML only: a tied segment is a tie (0u); its own row, % of every game (only when there were ties)
+      if (c.tie) body += stRow('Tie', String(c.tie), pctCell(c.tie, c.gp), null, 'st-tie');
     }
     return stCard(c.title, '', body);
   }
@@ -2340,7 +2343,13 @@
   function boardRow(label, a, twoWay) {
     return stRow(label, a.w + '-' + a.l + (twoWay ? '' : '-' + a.t), boardState.view === 'pct' ? stPct(a.w, a.l) : '', boardState.view === 'pct' ? null : stUnits(a));
   }
+  // a card's rows with the tie / push column only when some row has one (Chris, Nov 30)
+  function boardRowsT(list, fmt) {
+    var anyT = list.some(function(x) { return x[1].t > 0; });
+    return { rows: list.map(function(x) { return boardRow(x[0], x[1], !anyT); }), fmt: anyT ? fmt : 'W-L' };
+  }
   function boardCard(title, sub, rows, note, fmt) {
+    if (rows && rows.rows) { fmt = rows.fmt; rows = rows.rows; }
     return stCard(title, sub, stHead(fmt, boardState.view === 'pct' ? 'Win %' : '', boardState.view === 'pct' ? '' : 'Units') +
       lockRows(rows, 'board') + (note ? '<div class="st-note">' + note + '</div>' : ''));
   }
@@ -2396,8 +2405,8 @@
           for (var i = 0; i < tiers.length; i++) if (tiers[i][1](ml[x[0]])) { addRec(tr[i], x[1], x[2]); break; }
         });
       });
-      cards.push(boardCard('Home / Road Fav &amp; Dog', s.tag + ' moneyline by side', Object.keys(groups).map(function(g) { return boardRow(g, groups[g]); }), priced + ' games with a closing ' + s.tag + ' moneyline', 'W-L-T'));
-      cards.push(boardCard('Odds Tiers', s.tag + ' moneyline by closing price', tiers.map(function(t, i) { return boardRow(t[0], tr[i]); }), 'Ties are 0u, left out of win %', 'W-L-T'));
+      cards.push(boardCard('Home / Road Fav &amp; Dog', s.tag + ' moneyline by side', boardRowsT(Object.keys(groups).map(function(g) { return [g, groups[g]]; }), 'W-L-T'), priced + ' games with a closing ' + s.tag + ' moneyline', 'W-L-T'));
+      cards.push(boardCard('Odds Tiers', s.tag + ' moneyline by closing price', boardRowsT(tiers.map(function(t, i) { return [t[0], tr[i]]; }), 'W-L-T'), 'Ties are 0u, left out of win %', 'W-L-T'));
     } else {
       var B = [['0.5-2.5', 0.5, 2.5], ['3-4.5', 3, 4.5], ['5+', 5, 999]];
       var fav = B.map(newRec), dog = B.map(newRec);
@@ -2413,8 +2422,8 @@
           break;
         }
       });
-      cards.push(boardCard('Favorites by line', s.tag + ' ' + spreadWord() + ' cover rate', B.map(function(b, i) { return boardRow('Favored by ' + b[0], fav[i]); }), 'Pushes left out of cover %', 'W-L-P'));
-      cards.push(boardCard('Underdogs by line', s.tag + ' Spread cover rate', B.map(function(b, i) { return boardRow('Getting ' + b[0], dog[i]); }), 'Units at the closing price (-110 when only the line was saved)', 'W-L-P'));
+      cards.push(boardCard('Favorites by line', s.tag + ' ' + spreadWord() + ' cover rate', boardRowsT(B.map(function(b, i) { return ['Favored by ' + b[0], fav[i]]; }), 'W-L-P'), 'Pushes left out of cover %', 'W-L-P'));
+      cards.push(boardCard('Underdogs by line', s.tag + ' Spread cover rate', boardRowsT(B.map(function(b, i) { return ['Getting ' + b[0], dog[i]]; }), 'W-L-P'), 'Units at the closing price (-110 when only the line was saved)', 'W-L-P'));
     }
     // the site's market order: Spread · Moneyline (the period family: Moneyline first)
     var mlBtn = '<button class="seg-btn" data-board-mk="ml" aria-pressed="' + (mk === 'ml') + '">Moneyline</button>',
@@ -2783,9 +2792,10 @@
       var k = getSeg(), r = tfDates();
       eng.state.k = k;
       app.innerHTML = '<div id="statsSit"></div>';
-      // one sticky bar: segment, time range, conference (situational.js leagueView)
-      eng.league(document.getElementById('statsSit'), { range: r, controls: tfControls(), line: r && r.label ? '<div class="sc-week">' + r.label + '</div>' : '',
-        after: function(box) { wireTf(function() { draw(document.getElementById('statsSit')); }, comboOk); stickBelowNav(box.querySelector('.sit-stick')); } });
+      // the shared board (situational.js board, assets/splits/sections.js):
+      // Segment, Sides / Totals, time frame, % / Units, then the 5 sections
+      eng.board(document.getElementById('statsSit'), { segs: eng.reg && SIT_SEGS, range: r, controls: tfControls(), line: r && r.label ? '<div class="sc-week">' + r.label + '</div>' : '',
+        after: function() { wireTf(function() { draw(document.getElementById('statsSit')); }, comboOk); } });
       sitGlossary(k);
       back();
     }
@@ -3586,13 +3596,14 @@
   // Stats page: this season only (no season picker); rows that are real
   // edges and fit a game today link to the Trends page; a segment change in
   // any of its bars redraws the whole page (SIT_ON_SEG, set by renderStats).
-  var SIT_ON_SEG = null;
+  var SIT_ON_SEG = null, SIT_SEGS = null;
   function sitEngine() {
     if (SIT || !splitReg() || !window.RTYBSit) return SIT;
     var seasons = [{ key: 'current', label: D.seasonLabel, games: D.games }];
     // Stats Splits: every segment, Game and (spread sports) the 2nd Half too (Chris, Nov 29)
     var sitSegs = SECTION === 'splits' ? D.segments.concat((D.fullRun || []).filter(function(x) { return x.key === 'game' || (x.key === '2h' && !periodFamily()); })
       .map(function(x) { return { key: x.key, label: x.key === 'game' ? 'Game' : x.label, tag: x.tag }; })) : D.segments;
+    SIT_SEGS = sitSegs;
     SIT = window.RTYBSit.create({ sport: D.sport, segments: sitSegs, teams: D.teams, seasons: seasons, conf: D.conf, rivals: D.rivals,
       totalCuts: D.totalCuts, tz: D.tz || null, url: SECTION === 'splits', today: todayET(), comboLocked: function() { return premiumLocked('splitCombine'); },
       onSeg: function(k, anchor) { if (SIT_ON_SEG) SIT_ON_SEG(k, anchor); else return false; },
@@ -3616,12 +3627,15 @@
   }
   function sitGlossaryNow(k, d) {
     var e = sitEngine(), box = document.querySelector('.how-to-read');
-    if (!e || !box || !e.glossary) return;
+    if (!e || !box || !e.boardGlossary) return;
     var old = box.querySelector('.htr-gloss');
     if (old) old.remove();
     var seo = box.querySelector('.htr-seo');
     var div = document.createElement('div');
-    div.innerHTML = e.glossary(k, d);
+    // every definition from the sport's own rows (assets/splits/sections.js),
+    // never the shared Live text (it keyed one row id across sports: NHL's
+    // wording showed on the NBA page)
+    div.innerHTML = e.boardGlossary(k);
     box.insertBefore(div.firstChild, seo || null);
   }
   // ------------------------------------------------------- calendar modal

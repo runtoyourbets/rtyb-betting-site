@@ -111,13 +111,16 @@ class StatsTest(unittest.TestCase):
         self.assertIn("statsUrl() + '#leaders\">All leaders &rarr;</a>", js)
 
     def test_league_splits(self):
+        # the shared board (Chris's Splits rebuild, Nov 30): sections.js defines it, situational.js draws it
         js = read('assets', 'situational.js')
-        self.assertIn("var LEAGUE_ORDER = ['Matchup', 'Opponent', 'Start time', 'Rest', 'Previous game'];", js)
-        self.assertIn("rested: 'Team with more rest'", js)
-        self.assertIn("label: 'Better record team'", js)
+        self.assertIn('function boardHtml(k, side, view)', js)
+        self.assertIn("[['sides', 'Sides'], ['totals', 'Totals']]", js)
+        self.assertIn("[['pct', '%'], ['units', 'Units']]", js)
+        cfg = read('assets', 'splits', 'sections.js')
+        self.assertIn("label: 'Better-record team'", cfg)
         sp = read('assets', 'sport.js')
         body = sp[sp.index('function renderSplits()'):sp.index('// /stats/edges/')]
-        self.assertIn('eng.league(', body)
+        self.assertIn('eng.board(', body)
         self.assertNotIn('View as', body.replace('conference in situational.js', ''))
 
 

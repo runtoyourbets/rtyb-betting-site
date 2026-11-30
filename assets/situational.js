@@ -178,9 +178,12 @@
       var info = {};
       Object.keys(byTeam).forEach(function(slug) {
         var list = byTeam[slug].sort(function(a, b) { return a.g.start < b.g.start ? -1 : 1; });
-        var w = 0, l = 0, streak = 0, trip = 0, starts = {};
+        var w = 0, l = 0, streak = 0, trip = 0, starts = {}, series = 0;
         list.forEach(function(e, i) {
           var p = list[i - 1], n = list[i + 1], prev = null;
+          // game number in a series: consecutive games against the same opponent
+          var eOpp = e.side === 'away' ? e.g.home : e.g.away, pOpp = p ? (p.side === 'away' ? p.g.home : p.g.away) : null;
+          series = p && pOpp === eOpp ? series + 1 : 1;
           if (p && p.g.state === 'final' && p.g.as != null && p.g.hs != null) {
             var pf = p.side === 'away' ? p.g.as : p.g.hs, pa = p.side === 'away' ? p.g.hs : p.g.as, pe = etParts(p.g.start);
             var pr = resOf(p.g, REG.bounceSeg || k);   // MLB: the F5 on every segment
@@ -199,7 +202,7 @@
           Object.keys(starts).forEach(function(id) { if (starts[id] > best) { best = starts[id]; top = id; } });
           info[e.g.id + '|' + slug] = {
             prev: prev, days: p ? dayDiff(p.date, e.date) : null, threeIn4: three >= 3,
-            nextDays: n ? dayDiff(e.date, n.date) : null,
+            nextDays: n ? dayDiff(e.date, n.date) : null, seriesG: series,
             prevWk: p ? regWeek(p.g) : null, nextWk: n ? regWeek(n.g) : null,
             next: n ? { rival: isRival(n.g.away, n.g.home), oppRank: n.side === 'away' ? n.g.hr : n.g.ar } : null,
             w: w, l: l, streak: streak,
@@ -230,9 +233,13 @@
             var team = g[side], opp = side === 'away' ? g.home : g.away, i = side === 'away' ? 0 : 1;
             var mi = info[g.id + '|' + team] || {}, oi = info[g.id + '|' + opp] || {};
             var fml = (g.fml || {})[side];
+            // the team's moneyline price: the segment's own, else the full game's
+            var segMl = (o.ml || {})[side], oSide = side === 'away' ? 'home' : 'away', oFml = (g.fml || {})[oSide], oSeg = (o.ml || {})[oSide];
+            var priceMl = typeof segMl === 'number' ? segMl : typeof fml === 'number' ? fml : null;
+            var oppPriceMl = typeof oSeg === 'number' ? oSeg : typeof oFml === 'number' ? oFml : null;
             var tzPrev = mi.prev && src.tz ? src.tz[mi.prev.venue] : null, tzNow = src.tz ? src.tz[g.home] : null;
             var c = { g: g, season: seasonKey, side: side, team: team, opp: opp, home: side === 'home', neutral: !!g.neutral, intl: g.intl,
-              fav: fav ? fav === side : null, favMl: typeof fml === 'number' ? fml : null,
+              fav: fav ? fav === side : null, favMl: typeof fml === 'number' ? fml : null, priceMl: priceMl, oppPriceMl: oppPriceMl, seriesG: mi.seriesG || null,
               dow: et.dow, mins: et.mins, month: +date.slice(5, 7), date: date,
               ti: src.teams[team] || null, oi: src.teams[opp] || null,
               wk: regWeek(g), prevWk: mi.prevWk, nextWk: mi.nextWk, prev: mi.prev, oppPrev: oi.prev, next: mi.next,
@@ -920,8 +927,294 @@
       if (cs) cs.onchange = function() { st.conf = cs.value; saveUrl(); leagueView(box, view); };
       if (view.after) view.after(box);
     }
+    // ---- THE BOARD: Situational Results from the shared definition
+    // (assets/splits/sections.js, Chris's Splits rebuild, Nov 30). One
+    // renderer for the league Splits page (view.mode 'league'), team pages
+    // (view.mode 'team', view.slug) and anything that passes a filter
+    // (view.filter(e) => bool: a conference, a matchup). 5 sections of
+    // sub-cards; Sides (spread / moneyline / puck line / run line / 3-way) or
+    // Totals (O/U, BTTS, NRFI). Every cell carries the record, the % and the
+    // units; the page's % / Units pills switch them with one attribute
+    // (data-sxv on any ancestor), so nothing is recomputed.
+    // Counting: Sides = per team-game ("own" rows count each team in the
+    // spot, game-wide rows the home team's side); Totals = each GAME once (a
+    // team row counts the game once if either team fits). Team view: the
+    // team's own games.
+    var SX = ((window.RTYB_SECTIONS || {}).sports || {})[src.sport] || null;
+    var SXGEN = (window.RTYB_SECTIONS || {}).gen;
+    var ROW_BY = {};
+    REG.rows.forEach(function(r) { ROW_BY[r.id] = r; });
+    var sxRowCache = {};
+    function sxRows(spec) {
+      if (sxRowCache[spec]) return sxRowCache[spec];
+      var out = spec.charAt(0) === '$' ? (SXGEN ? SXGEN(SX, spec, src.sport) : []) : ROW_BY[spec] ? [ROW_BY[spec]] : [];
+      return (sxRowCache[spec] = out);
+    }
+    // every row a mode shows, once ({row, section, card})
+    function sxEach(side, fn) {
+      if (!SX) return;
+      (SX[side] || []).forEach(function(S) {
+        S.cards.forEach(function(cd) { (cd.rows || []).forEach(function(spec) { sxRows(spec).forEach(function(row) { fn(row, S, cd); }); }); });
+      });
+    }
+    function sxMarkets(side, pool) {
+      return ((SX || {})[side + 'Markets'] || []).map(function(m) {
+        var o = {}, b = MARKETS[m.id] || {};
+        for (var x in b) o[x] = b[x];
+        for (var y in m) o[y] = m[y];
+        return o;
+      }).filter(function(m) {
+        // 3-way: only where 3-way prices were saved (NHL's 1st period), never a straight-up result relabeled
+        if (m.id === 'ml3') return pool.some(function(e) { return e.r.ml3U != null; });
+        return pool.some(function(e) { return e.r[m.id] != null; });
+      });
+    }
+    // the rest buckets (REST, below) and the days the sport plays (DOW)
+    function sxPool(k, view) {
+      var pool = contexts(k, 'current').filter(function(e) { return e.c.season === 'current'; });
+      if (view.mode === 'team') pool = pool.filter(function(e) { return e.c.team === view.slug; });
+      if (view.conf) pool = pool.filter(function(e) { return e.c.teamConf === view.conf; });
+      if (view.filter) pool = pool.filter(view.filter);
+      var R = view.range;
+      if (R) pool = R.none ? [] : pool.filter(function(e) {
+        return R.post != null ? !!e.c.g.post === R.post : R.wk ? e.c.g.wk === R.wk : e.c.date >= R.from && e.c.date <= R.to;
+      });
+      return pool;
+    }
+    // the entries a row counts: Sides per team-game; Totals one per game
+    function sxPick(pool, side, view, test, own) {
+      if (view.mode === 'team') return pool.filter(function(e) { return test(e.c); });
+      if (side === 'sides') return pool.filter(function(e) { return (own || e.c.home) && test(e.c); });
+      var by = {}, order = [];
+      pool.forEach(function(e) { var id = e.c.g.id; if (!by[id]) { by[id] = []; order.push(id); } by[id].push(e); });
+      var out = [];
+      order.forEach(function(id) {
+        var es = by[id], home = es.filter(function(e) { return e.c.home; })[0] || es[0];
+        var fits = own ? es.some(function(e) { return test(e.c); }) : test(home.c);
+        if (fits) out.push(home);
+      });
+      return out;
+    }
+    function sxPct(x) { var d = x.a + x.b; return d ? Math.round(100 * x.a / d) : null; }
+    // a real edge: 60%+ (or 40% and under) over 10+ decided games (% view),
+    // or more than 5 units either way (Units view): each view colors by its own number
+    function sxEdgePct(x) { var d = x.a + x.b; if (d < 10) return 0; var p = 100 * x.a / d; return p >= 60 ? 1 : p <= 40 ? -1 : 0; }
+    function sxEdgeU(x) { return x.na && Math.abs(x.ua) > 5 ? (x.ua > 0 ? 1 : -1) : 0; }
+    function sxTone(m, e, pre) { return !e ? '' : ' ' + pre + (m.pair ? (e > 0 ? 'over' : 'under') : (e > 0 ? 'win' : 'loss')); }
+    // the tie / push count of a market's tally (3-way: the tied periods)
+    function sxTies(m, x) { return m.id === 'ml3' ? x.d : x.p; }
+    function sxRec(m, x, ties) {
+      if (!x.n) return '-';
+      var t = sxTies(m, x), b = m.id === 'ml3' ? x.b - x.d : x.b;
+      return x.a + '-' + b + (ties ? '-' + t : '');
+    }
+    function sxCell(m, x, ties, gp, small, fit) {
+      if (!x || !x.n) return '<span class="sx-cell sx-none"><span class="sx-rec">-</span></span>';
+      var rec = '<span class="sx-rec nw">' + sxRec(m, x, ties) + '</span>';
+      if (gp < 5) return '<span class="sx-cell sx-thin">' + rec + '</span>';
+      var p = sxPct(x), cls = sxTone(m, sxEdgePct(x), 'pe-') + sxTone(m, sxEdgeU(x), 'ue-');
+      var u = x.na ? Math.round(x.ua * 100) / 100 : null;
+      return '<span class="sx-cell' + cls + '">' + rec + '<span class="sx-pct">' + (p == null ? '-' : p + '%') + '</span>' +
+        '<span class="sx-u">' + (u == null ? '-' : '<span class="ts-u ' + (u > 0.5 ? 'pos' : u < -0.5 ? 'neg' : 'mid') + '">' + (m.pair ? m.pair[0] + ' ' : '') + fmtU(u) + '</span>') + '</span></span>';
+    }
+    function sxLabel(row, k, side, view) {
+      var name = lab(row, k), over = ((SX || {}).totLabels || {})[row.id];
+      if (side === 'totals' && view.mode !== 'team' && over) return over;
+      if (side === 'totals' && view.mode !== 'team' && row.own) return 'Either team: ' + name.charAt(0).toLowerCase() + name.slice(1);
+      return name;
+    }
+    // the Rest and Day-of-week strips: one tile per bucket, the first market
+    function sxStrip(kind, k, side, view, pool, m, ties, fit) {
+      var tiles = [], nextC = fit && fit.ctx;
+      function tile(label, list, on) {
+        var a = agg(list, [m]), x = a[m.id];
+        if (!a.gp) return;
+        var small = a.gp < 5;
+        tiles.push('<div class="sx-tile' + (on ? ' sx-fit' : '') + '"><span class="sx-tl">' + esc(label) + '</span>' +
+          (small ? '<span class="sx-cell sx-thin"><span class="sx-rec nw">' + sxRec(m, x, ties) + '</span></span>' : sxCell(m, x, ties, a.gp)) + '</div>');
+      }
+      if (kind === 'dow') {
+        // the sport's usual days first, then any other day it played (NFL's holiday games)
+        DOW.concat([0, 1, 2, 3, 4, 5, 6].filter(function(d) { return PLAYS.indexOf(d) === -1; }).map(function(d) { return [d, DAY_NAME[d]]; })).forEach(function(d) {
+          tile(DAY_LONG[d[0]], sxPick(pool, side, view, function(c) { return c.dow === d[0]; }, false), nextC && nextC.dow === d[0]);
+        });
+        if (!tiles.length) return '';
+        return '<div class="st-card sx-card sx-wide' + (nextC ? '' : ' sx-nofit') + '"><div class="st-head"><h4>Day of week</h4><div class="st-sub">' + esc(m.label) +
+          (side === 'sides' && view.mode !== 'team' ? ', the home team&rsquo;s side' : '') + '</div></div><div class="sx-strip">' + tiles.join('') + '</div></div>';
+      }
+      var parts = [];
+      [['Team rest', REST.field], ['Opponent rest', OPP_FIELD[REST.field]]].forEach(function(p, pi) {
+        if (side === 'totals' && view.mode !== 'team' && pi === 1) return;
+        tiles = [];
+        REST.cells.forEach(function(cell) {
+          var test = side === 'totals' && view.mode !== 'team'
+            ? function(c) { return (c[REST.field] != null && cell[1](c[REST.field])) || (c[OPP_FIELD[REST.field]] != null && cell[1](c[OPP_FIELD[REST.field]])); }
+            : function(c) { return c[p[1]] != null && cell[1](c[p[1]]); };
+          tile(cell[0], sxPick(pool, side, view, test, true), nextC && nextC[p[1]] != null && cell[1](nextC[p[1]]));
+        });
+        if (tiles.length) parts.push('<div class="sx-sl">' + (side === 'totals' && view.mode !== 'team' ? 'Either team&rsquo;s rest' : p[0]) + '</div><div class="sx-strip">' + tiles.join('') + '</div>');
+      });
+      if (!parts.length) return '';
+      return '<div class="st-card sx-card sx-wide' + (nextC ? '' : ' sx-nofit') + '"><div class="st-head"><h4>Rest</h4><div class="st-sub">' + esc(m.label) + '</div></div>' + parts.join('') +
+        '<p class="sx-note">' + esc(REST.def) + '</p></div>';
+    }
+    var DAY_LONG = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    // the board's HTML for one segment and mode. view: {mode, slug, range,
+    // conf, filter, fit: {ids: {rowId: 1}, ctx: the next game's context}
+    // (team pages: the rows the next game fits get .sx-fit), small: 'record'
+    // (team pages: 1-4 games show the record only; else hidden)}
+    function boardHtml(k, side, view) {
+      if (!SX) return '';
+      var pool = sxPool(k, view), ms = sxMarkets(side, pool);
+      if (!ms.length) return pool.length && side === 'sides' && sxMarkets('totals', pool).length
+        ? '<p class="ts-none">This segment has no sides market: see Totals.</p>' : '';
+      var fit = view.fit || null, FIT = (fit && fit.ids) || {};
+      var built = [], anyTie = {};
+      ms.forEach(function(m) { anyTie[m.id] = false; });
+      var seen = {};
+      (SX[side] || []).forEach(function(S) {
+        var cards = [];
+        S.cards.forEach(function(cd) {
+          if (cd.strip) { cards.push({ strip: cd.strip }); return; }
+          var rows = [];
+          cd.rows.forEach(function(spec) {
+            sxRows(spec).forEach(function(row) {
+              if (seen[row.id + '|' + S.id]) return;
+              seen[row.id + '|' + S.id] = 1;
+              if (view.mode === 'team' && row.applies && !row.applies(view.slug, C)) return;
+              var list = sxPick(pool, side, view, function(c) { return !!row.test(c, C); }, view.mode === 'team' || !!row.own);
+              var a = agg(list, ms);
+              if (!a.gp || (a.gp < 5 && view.small !== 'record')) return;
+              if (a.gp >= 5) ms.forEach(function(m) { if (sxTies(m, a[m.id])) anyTie[m.id] = true; });
+              rows.push({ row: row, a: a });
+            });
+          });
+          if (rows.length) cards.push({ title: cd.title, rows: rows });
+        });
+        if (cards.some(function(c) { return c.rows; })) built.push({ S: S, cards: cards });
+      });
+      // the tie / push column: never for a market that can't tie in this
+      // segment, and hidden whenever it's zero for the whole view
+      var TIE = {};
+      ms.forEach(function(m) { TIE[m.id] = anyTie[m.id] && ((SX.noTie || {})[m.id] || []).indexOf(k) === -1; });
+      var n = ms.length;
+      var head = '<div class="sx-row sx-colhead sx-n' + n + '"><span class="sx-lbl"></span>' + ms.map(function(m) {
+        var base = m.pair ? m.pair[0] + '-' + m.pair[1] : 'W-L';
+        return '<span class="sx-mh">' + esc(m.label) + '<small class="sx-mhs">' + esc(base + (TIE[m.id] ? (m.id === 'su' || m.id === 'ml3' ? '-T' : '-P') : '')) + '</small></span>';
+      }).join('') + '</div>';
+      var html = built.map(function(B) {
+        var grid = B.cards.map(function(cd) {
+          if (cd.strip) return sxStrip(cd.strip, k, side, view, pool, ms[0], TIE[ms[0].id], fit);
+          var any = false;
+          var body = cd.rows.map(function(x) {
+            var on = !!FIT[x.row.id];
+            if (on) any = true;
+            return '<div class="sx-row sx-n' + n + (on ? ' sx-fit' : '') + (x.a.gp < 5 ? ' sx-small' : '') + '"><span class="sx-lbl' + (x.row.indent ? ' ind' : '') + '">' +
+              esc(sxLabel(x.row, k, side, view)) + (view.mode !== 'team' && side === 'sides' && x.a.gp > x.a.games ? '<sup class="st-mark">*</sup>' : '') + '</span>' +
+              ms.map(function(m) { return sxCell(m, x.a[m.id], TIE[m.id], x.a.gp); }).join('') + '</div>';
+          }).join('');
+          return '<div class="st-card sx-card' + (any ? '' : ' sx-nofit') + '"><div class="st-head"><h4>' + esc(cd.title) + '</h4></div>' + head + body + '</div>';
+        }).join('');
+        return '<section class="sx-sec" id="sx-' + esc(B.S.id) + '"><div class="sx-sec-head"><h3 class="sx-title">' + esc(B.S.title) + '</h3><p class="sx-sub">' + esc(B.S.sub) + '</p></div>' +
+          '<div class="sx-grid">' + grid + '</div></section>';
+      }).join('');
+      if (!html) return '<p class="ts-none">No situations with 5 or more games yet.</p>';
+      var note = side === 'totals'
+        ? (view.mode === 'team' ? 'Totals: each of this team&rsquo;s games counts once.' : 'Totals count each game once: a team situation (e.g. after a loss) counts the game once if either team fits.')
+        : (view.mode === 'team' ? '' : '<sup>*</sup> Per team: each team&rsquo;s game counts, so one game can count twice. Game-wide rows (division, start time, day) count the home team&rsquo;s side.');
+      return html + (note ? '<p class="st-foot">' + note + '</p>' : '');
+    }
+    // the legend: what the colors mean (league and team pages)
+    function boardLegend(side) {
+      var t = side === 'totals';
+      return '<p class="sx-legend"><span class="sx-pct">' + (t
+        ? '<span class="sx-key res-over">Over 60%+</span><span class="sx-key res-under">Over 40% or less</span>'
+        : '<span class="sx-key res-win">60%+</span><span class="sx-key res-loss">40% or less</span>') + ' over 10+ games</span>' +
+        '<span class="sx-u">' + (t
+        ? '<span class="sx-key res-over">Over +5u or better</span><span class="sx-key res-under">Over -5u or worse</span>'
+        : '<span class="sx-key res-win">+5u or better</span><span class="sx-key res-loss">-5u or worse</span>') + '</span></p>';
+    }
+    // the segment, Sides / Totals and % / Units pills, left-aligned under the
+    // heading (time frame and filters go between, from the page)
+    var bs = { side: 'sides', show: 'pct' };
+    function boardPills(name, opts, cur, attr) {
+      return '<div class="seg-toggle st-row-pills" role="group" aria-label="' + name + '">' + opts.map(function(o) {
+        return '<button type="button" class="seg-btn" ' + attr + '="' + o[0] + '" aria-pressed="' + (o[0] === cur) + '">' + o[1] + '</button>'; }).join('') + '</div>';
+    }
+    // the league page (browser): view = {segs [{key, label}], range, controls
+    // (time frame HTML), line, after(box), onSeg(k)}
+    function board(box, view) {
+      if (!box || !SX) return;
+      var segs = view.segs || src.segments;
+      var k = st.k && segs.some(function(s) { return s.key === st.k; }) ? st.k : segs[0].key;
+      st.k = k;
+      var conf = REG.conferences ? st.conf : '';
+      // a segment with no sides market (MLB's 1st inning: NRFI / YRFI) opens on Totals
+      var pool0 = sxPool(k, { mode: 'league', range: view.range, conf: conf });
+      var side = bs.side === 'sides' && pool0.length && !sxMarkets('sides', pool0).length ? 'totals' : bs.side;
+      var rows = '';
+      if (segs.length > 1) rows += boardPills('Segment', segs.map(function(s) { return [s.key, esc(s.label)]; }), k, 'data-sx-seg');
+      rows += boardPills('Sides or totals', [['sides', 'Sides'], ['totals', 'Totals']], side, 'data-sx-side');
+      rows += '<div class="st-row-range">' + (view.controls || '').replace('seg-toggle seg-sm', 'seg-toggle st-row-pills') + (REG.conferences ? '<select class="conf-select" data-sx-conf aria-label="Conference"><option value="">' + esc(REG.allLabel || 'All') + '</option>' +
+        REG.conferences.map(function(c) { return '<option value="' + esc(c) + '"' + (c === conf ? ' selected' : '') + '>' + esc(((src.conf || {}).short || {})[c] || c) + '</option>'; }).join('') + '</select>' : '') + '</div>';
+      rows += boardPills('Show', [['pct', '%'], ['units', 'Units']], bs.show, 'data-sx-show');
+      var body = boardHtml(k, side, { mode: 'league', range: view.range, conf: conf });
+      var h = '<div class="st-sec st-sec-rows sit sx" data-sxv="' + bs.show + '"><div class="st-sec-head"><h2>Situational Results</h2></div><div class="st-rows">' + rows + '</div>' +
+        (view.line || '') + boardLegend(side) + body + '</div>';
+      var locked = src.locked && src.locked();
+      box.className = 'adv-section' + (locked ? ' locked' : '');
+      box.innerHTML = h + (locked && src.lockHtml ? src.lockHtml() : '');
+      box.querySelectorAll('[data-sx-seg]').forEach(function(b) { b.onclick = function() { st.k = b.getAttribute('data-sx-seg'); saveUrl(); if (!(src.onSeg && src.onSeg(st.k, null) !== false)) board(box, view); }; });
+      box.querySelectorAll('[data-sx-side]').forEach(function(b) { b.onclick = function() { bs.side = b.getAttribute('data-sx-side'); board(box, view); }; });
+      box.querySelectorAll('[data-sx-show]').forEach(function(b) {
+        b.onclick = function() {
+          bs.show = b.getAttribute('data-sx-show');
+          var root = box.querySelector('.sx');
+          if (root) root.setAttribute('data-sxv', bs.show);
+          box.querySelectorAll('[data-sx-show]').forEach(function(x) { x.setAttribute('aria-pressed', String(x === b)); });
+        };
+      });
+      var cs = box.querySelector('[data-sx-conf]');
+      if (cs) cs.onchange = function() { st.conf = cs.value; saveUrl(); board(box, view); };
+      if (view.after) view.after(box);
+    }
+    // the glossary, from the same rows (every sport's own text): each
+    // section's rows and what they mean, Sides then Totals, each row once
+    function boardGlossary(k) {
+      if (!SX) return '';
+      var by = {}, order = [], done = {};
+      ['sides', 'totals'].forEach(function(side) {
+        sxEach(side, function(row, S) {
+          if (done[row.id] || !row.def) return;
+          done[row.id] = 1;
+          var name = S.title;
+          if (!by[name]) { by[name] = []; order.push(name); }
+          var d = typeof row.def === 'function' ? row.def(C, { cuts: cutsFor(k) }) : row.def;
+          by[name].push('<dt>' + esc(lab(row, k)) + '</dt><dd>' + esc(d) + '</dd>');
+        });
+      });
+      var notes = REG.groups.filter(function(G) { return G.note; }).map(function(G) { return '<p>' + esc(G.note) + '</p>'; }).join('');
+      return '<div class="htr-gloss"><h3>Glossary</h3>' + notes +
+        order.map(function(n) { return '<h4>' + esc(n) + '</h4><dl>' + by[n].join('') + '</dl>'; }).join('') +
+        '<h4>Rest</h4><dl><dt>Rest buckets</dt><dd>' + esc(REST.def) + '</dd></dl>' +
+        '<h4>Counting</h4><dl><dt>Sides</dt><dd>Each team&rsquo;s game counts (one game can count twice); game-wide rows count the home team&rsquo;s side.</dd>' +
+        '<dt>Totals</dt><dd>Each game counts once; a team situation counts the game if either team fits.</dd></dl></div>';
+    }
+    // the rows a team's next game fits, by id (team pages' "Next game", the
+    // matchup pages' Situational Spots), and that game's context
+    function boardFit(k, slug, gameId) {
+      contexts(k, 'current');
+      var c = upcoming[k + '|' + gameId + '|' + slug];
+      if (!c || !SX) return null;
+      var ids = {};
+      ['sides', 'totals'].forEach(function(side) {
+        sxEach(side, function(row) { if (!(row.applies && !row.applies(slug, C)) && row.test(c, C)) ids[row.id] = 1; });
+      });
+      return { ids: ids, ctx: c };
+    }
     return { render: render, team: teamView, league: leagueView, glossary: glossary, contexts: function(k, mode) { return contexts(k, mode || 'current'); }, tags: tags, nextFits: nextFits, spots: spots, standout: standout,
              markets: markets, reg: REG, state: st,
+             board: board, boardHtml: boardHtml, boardGlossary: boardGlossary, boardFit: boardFit, boardLegend: boardLegend, sections: SX,
              // a team's rows this season, grouped, with each market's tally (the matchup pages' Situational Spots)
              teamTable: function(k, slug) { return table(k, { mode: 'team', slug: slug }, 'current'); }, label: lab };
   }

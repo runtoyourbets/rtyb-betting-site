@@ -361,7 +361,7 @@ def apply_sport(out, sport, section):
     if not sports.is_launched(sport['key']):   # hidden or out of season: reachable by URL, kept out of search
         out = out.replace('</title>', '</title>\n<meta name="robots" content="noindex">', 1)
     if '__SIT_JS__' in out:   # NHL Stats page: the shared split table, inlined
-        js = ''.join(open(os.path.join(ROOT, 'assets', p), encoding='utf-8').read() for p in ('splits/nhl.js', 'situational.js'))
+        js = ''.join(open(os.path.join(ROOT, 'assets', p), encoding='utf-8').read() for p in ('splits/nhl.js', 'splits/sections.js', 'situational.js'))
         out = out.replace('__SIT_JS__', f'<script>\n{js}</script>')
     out = out.replace('__SPORT_ICON__', icons.sport_icon(sport))
     out = out.replace('__PAGE_ICON__', '')   # arena pages: no sport icon by the heading (team pages fill in their logo first)
@@ -487,7 +487,7 @@ def lighten(html, page_dir):
         # the sport's Situational Results registry (assets/splits/), if it has one
         key = next((sp['key'] for sp in sports.SPORTS if sp['slug'] == page_dir.split('/')[0]), '')
         if os.path.exists(os.path.join(ROOT, 'assets', 'splits', f'{key}.js')) and not any(f'data-section="{x}"' in html for x in ('odds', 'due', 'streaks')):
-            for dep in SPLIT_DEPS.get(key, []) + [key]:
+            for dep in SPLIT_DEPS.get(key, []) + [key, 'sections']:
                 shell += f'\n<script src="{prefix}assets/splits/{dep}.js"></script>'
             shell += f'\n<script src="{prefix}assets/situational.js"></script>'
         shell += f'\n<script src="{prefix}assets/sport.js?v={js_version()}"></script>'

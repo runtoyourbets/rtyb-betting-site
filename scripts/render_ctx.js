@@ -41,7 +41,7 @@ function sit(ctx, sport) {
   sandbox.window.window = sandbox.window;
   vm.createContext(sandbox);
   var deps = { nba: ['basketball'], wnba: ['basketball'] }[sport] || [];   // build_site.SPLIT_DEPS
-  deps.concat([sport]).forEach(function(d) {
+  deps.concat([sport, 'sections']).forEach(function(d) {
     vm.runInContext('(function(window) {' + fs.readFileSync(path.join(ROOT, 'assets', 'splits', d + '.js'), 'utf8') + '\n})(window);', sandbox);
   });
   vm.runInContext('(function(window) {' + fs.readFileSync(path.join(ROOT, 'assets', 'situational.js'), 'utf8') + '\n})(window);', sandbox);
