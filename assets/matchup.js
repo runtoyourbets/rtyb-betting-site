@@ -20,6 +20,15 @@
         box.hidden = !show;
         return;
       }
+      // League Trends (the Trends index's controls): All | Segment, Segment ·
+      // Market · Home / Away, Sort Units | %
+      var lb = e.target.closest && e.target.closest('.mx-ltbox [data-ltf] [data-v]');
+      if (lb) {
+        var lbox = lb.closest('.mx-ltbox');
+        lbox.setAttribute('data-lt-' + lb.parentNode.getAttribute('data-ltf'), lb.getAttribute('data-v'));
+        ltApply(lbox);
+        return;
+      }
       // "Show more": the hidden rows in its section; with data-mx-step, that
       // many more per table (the team page's Game Log: 10 at a time)
       var mo = e.target.closest && e.target.closest('[data-mx-more]');
@@ -57,4 +66,34 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function() { wire(document); });
   else wire(document);
+  function ltApply(box) {
+    function at(f) { return box.getAttribute('data-lt-' + f); }
+    var mode = at('mode'), seg = at('seg'), side = at('side'), byPct = at('sort') === 'pct';
+    box.querySelector('.mx-ltseg').hidden = mode !== 'seg';
+    // the markets this segment has; the picked one, or its first
+    var mbs = box.querySelectorAll('[data-ltf="mkt"] [data-v]'), first = null, keep = false;
+    mbs.forEach(function(b) {
+      var on = (' ' + b.getAttribute('data-segs') + ' ').indexOf(' ' + seg + ' ') !== -1;
+      b.hidden = !on;
+      if (on && !first) first = b.getAttribute('data-v');
+      if (on && b.getAttribute('data-v') === at('mkt')) keep = true;
+    });
+    if (!keep && first) box.setAttribute('data-lt-mkt', first);
+    var mkt = at('mkt');
+    box.querySelectorAll('[data-ltf]').forEach(function(row) {
+      var cur = at(row.getAttribute('data-ltf'));
+      row.querySelectorAll('[data-v]').forEach(function(b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === cur)); });
+    });
+    var grid = box.querySelector('.mx-ltgrid'), cards = Array.prototype.slice.call(grid.children), shown = 0;
+    cards.sort(function(p, q) {
+      var u = (+q.getAttribute('data-u')) - (+p.getAttribute('data-u')), r = (+q.getAttribute('data-r')) - (+p.getAttribute('data-r'));
+      return byPct ? r || u : u || r;
+    }).forEach(function(c) {
+      var on = mode === 'all' || (c.getAttribute('data-seg') === seg && c.getAttribute('data-mk') === mkt && (side === 'all' || c.getAttribute('data-side') === side));
+      c.hidden = !on;
+      if (on) shown++;
+      grid.appendChild(c);
+    });
+    box.querySelector('.mx-ltnone').hidden = shown > 0;
+  }
 })();

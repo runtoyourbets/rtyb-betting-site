@@ -235,6 +235,52 @@ class StreaksTrendsTest(unittest.TestCase):
 
 
 @unittest.skipUnless(shutil.which('node'), 'node is not installed')
+class MatchupLeagueTrendsTest(unittest.TestCase):
+    """Chris, Nov 30: the Trends index's League Trends on matchup pages, every
+    sport: All | Segment (Segment · Market · Home / Away), Sort Units | %, the
+    index's cards. BTTS is its own market, never under Over."""
+
+    def html(self):
+        game = g(77, 'cbj', 'pit', 'pre', '2026-11-30T00:00:00Z',
+                 odds={'1p': {'btts': {'yes': 160, 'no': -210}, 'total': {'line': 1.5}}},
+                 fo={'game': {'ats': {'away': {'line': 1.5, 'price': -180}, 'home': {'line': -1.5, 'price': 150}}, 'ml': {'away': 130, 'home': -150}}})
+        c = ctx({'2026-11-29': [game]}, today='2026-11-29', sport='nhl')
+        c['D']['teams'] = {'cbj': {'name': 'Columbus Blue Jackets', 'short': 'Blue Jackets', 'code': 'CBJ'},
+                           'pit': {'name': 'Pittsburgh Penguins', 'short': 'Penguins', 'code': 'PIT'}}
+        cards = [
+            {'id': 'btts1', 'seg': '1p', 'mk': 'btts', 'tag': '1P BTTS', 'title': 'BTTS Yes: team off a shutout', 'meaning': 'At least one team was shut out last game.',
+             'w': 15, 'l': 17, 'rate': 0.47, 'base': 0.5, 'units': 7.2, 'games': [{'id': 77, 'bet': 'yes', 'label': 'BTTS Yes'}]},
+            {'id': 'pl1', 'seg': 'game', 'mk': 'ats', 'tag': 'Game Spread', 'title': 'Back road underdogs', 'meaning': 'A road team getting goals.',
+             'w': 178, 'l': 92, 'rate': 0.66, 'base': 0.6, 'units': 10.04, 'games': [{'id': 77, 'side': 'away'}]},
+            {'id': 'ml1', 'seg': 'game', 'mk': 'ml', 'tag': 'Game ML', 'title': 'Back home favorites', 'meaning': 'A home favorite.',
+             'w': 60, 'l': 40, 'rate': 0.6, 'base': 0.55, 'units': 2.0, 'games': [{'id': 77, 'side': 'home'}]}]
+        c['trends'] = {'segments': {'1p': '1st period'}, 'slates': {'2026-11-29': {'cards': cards}}, 'tips': {'matchup_labels': {}}}
+        out = run(f'console.log(JSON.stringify(R.page({json.dumps(c)}, "cbj", "pit").html))')
+        sec = out[out.index('id="mx-trends"'):]
+        return sec[:sec.index('</section>')]
+
+    def test_index_controls_and_no_over_pill(self):
+        h = self.html()
+        self.assertIn('data-ltf="mode"', h)
+        self.assertIn('data-ltf="sort"', h)
+        self.assertIn('>Units</button>', h)
+        self.assertIn('>%</button>', h)
+        self.assertNotIn('>Over</button>', h)
+        self.assertIn('data-mk="btts"', h)   # its own market
+        self.assertIn('>BTTS</button>', h)
+
+    def test_index_cards(self):
+        h = self.html()
+        self.assertIn('<span class="lt-tag">Game Puck Line</span>', h)
+        self.assertIn('class="info-tip"', h)
+        self.assertIn('League average 50%', h)   # in the i, not under the record
+        self.assertNotIn('ht-avg', h)
+        self.assertIn('<span class="tr-num nw">+1.5</span>', h)    # CBJ +1.5 on the puck line
+        self.assertIn('<span class="tr-num nw">-150</span>', h)    # PIT's moneyline price
+        self.assertLess(h.index('data-u="10.04"'), h.index('data-u="7.2"'))   # Units first
+
+
+@unittest.skipUnless(shutil.which('node'), 'node is not installed')
 class SideBySideH2HLogsTest(unittest.TestCase):
     def setUp(self):
         games = {'2026-11-29': [g(99, 'sac', 'bos', 'pre', '2026-11-29T23:00:00Z')]}
