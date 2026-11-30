@@ -54203,3 +54203,12 @@
 {"credits": 3, "endpoint": "/sports/basketball_ncaab/events/a9496b6a6ab4c16821a17a7740b46e85/odds", "job": "live", "remaining": 3523618, "sport": "ncaab", "time": "2026-11-30T23:02:14+00:00"}
 {"credits": 3, "endpoint": "/sports/basketball_ncaab/events/96373e5c4048fba07b992ad29646ee87/odds", "job": "live", "remaining": 3523615, "sport": "ncaab", "time": "2026-11-30T23:02:14+00:00"}
 {"credits": 3, "endpoint": "/sports/basketball_ncaab/events/6109ba6156a70a274f6c68c981a89663/odds", "job": "live", "remaining": 3523612, "sport": "ncaab", "time": "2026-11-30T23:02:14+00:00"}
+{"credits": 0, "endpoint": "/sports/basketball_nba/events", "job": "live", "remaining": 3523612, "sport": "nba", "time": "2026-11-30T23:48:36+00:00"}
+{"credits": 9, "endpoint": "/sports/basketball_nba/events/162f2ba4faa79fcb40684730850ad756/odds", "job": "live", "remaining": 3523603, "sport": "nba", "time": "2026-11-30T23:48:36+00:00"}
+{"credits": 9, "endpoint": "/sports/basketball_nba/events/de9f19b83a0f6edafafcecfa5b541362/odds", "job": "live", "remaining": 3523594, "sport": "nba", "time": "2026-11-30T23:48:36+00:00"}
+{"credits": 0, "endpoint": "/sports/icehockey_nhl/events", "job": "live", "remaining": 3523594, "sport": "nhl", "time": "2026-11-30T23:48:36+00:00"}
+{"credits": 7, "endpoint": "/sports/icehockey_nhl/events/e57f7eecd0a73bcdc59c19bbfac0a67e/odds", "job": "live", "remaining": 3523587, "sport": "nhl", "time": "2026-11-30T23:48:36+00:00"}
+{"credits": 7, "endpoint": "/sports/icehockey_nhl/events/92e7c1d160b09ee3dd29c68a141d2029/odds", "job": "live", "remaining": 3523580, "sport": "nhl", "time": "2026-11-30T23:48:36+00:00"}
+{"credits": 0, "endpoint": "/sports/basketball_ncaab/events", "job": "live", "remaining": 3523580, "sport": "ncaab", "time": "2026-11-30T23:48:37+00:00"}
+{"credits": 6, "endpoint": "/sports/basketball_ncaab/events/40d6c871fd811dc0ad6c45f92ecb9fc1/odds", "job": "live", "remaining": 3523574, "sport": "ncaab", "time": "2026-11-30T23:48:37+00:00"}
+{"credits": 6, "endpoint": "/sports/basketball_ncaab/events/df75043872cd9d20f56e20cacfd59e74/odds", "job": "live", "remaining": 3523568, "sport": "ncaab", "time": "2026-11-30T23:48:37+00:00"}
