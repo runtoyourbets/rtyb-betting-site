@@ -19841,11 +19841,11 @@
     "href": "nba/matchups/",
     "market": "ats",
     "side": "away",
-    "line": 2.5,
-    "price": -112,
-    "title": "Lakers 1Q +2.5",
-    "est": 0.58,
-    "edge": 0.0517,
+    "line": 1.5,
+    "price": -105,
+    "title": "Lakers 1Q +1.5",
+    "est": 0.5703,
+    "edge": 0.0581,
     "agree": 3,
     "sample": 20,
     "tier": "B",
@@ -19857,15 +19857,15 @@
     "streakTeam": "lal",
     "angles": [
      [
-      "Lakers 1Q ATS at +2.5 on the road",
+      "Lakers 1Q ATS at +1.5 on the road",
       "9-1"
      ],
      [
-      "Lakers 1Q ATS at +2.5, last 8",
+      "Lakers 1Q ATS at +1.5, last 8",
       "7-1"
      ],
      [
-      "Lakers 1Q ATS at +2.5, season",
+      "Lakers 1Q ATS at +1.5, season",
       "16-4"
      ]
     ],
@@ -19926,6 +19926,53 @@
     "streakTeamName": "Rider"
    },
    {
+    "id": "nba|401910066|1q|total|under",
+    "game": "nba|401910066",
+    "date": "2026-11-30",
+    "sport": "nba",
+    "label": "NBA",
+    "slug": "nba",
+    "start": "2026-12-01T01:00Z",
+    "seg": "1q",
+    "segTag": "1Q",
+    "matchup": "Spurs @ Bucks",
+    "href": "nba/matchups/",
+    "market": "total",
+    "side": "under",
+    "line": 58.5,
+    "price": -102,
+    "title": "1Q Under 58.5",
+    "est": 0.5499,
+    "edge": 0.045,
+    "agree": 3,
+    "sample": 21,
+    "tier": "B",
+    "tags": [
+     "Under Grinder",
+     "Streak Rider"
+    ],
+    "streak": 4,
+    "streakTeam": "mil",
+    "angles": [
+     [
+      "Bucks 1Q unders at home (58.5)",
+      "10-1"
+     ],
+     [
+      "Bucks 1Q unders, last 8 (58.5)",
+      "7-1"
+     ],
+     [
+      "Bucks 1Q unders, season (58.5)",
+      "18-3"
+     ]
+    ],
+    "info": "Avg 1Q total in their games: Bucks 51.2 \u00b7 Spurs 57.0",
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "Bucks"
+   },
+   {
     "id": "nba|401910066|1q|ats|home",
     "game": "nba|401910066",
     "date": "2026-11-30",
@@ -19971,53 +20018,6 @@
      ]
     ],
     "info": "Bucks avg 1Q margin at home: +3.1",
-    "status": "pending",
-    "units": null,
-    "streakTeamName": "Bucks"
-   },
-   {
-    "id": "nba|401910066|1q|total|under",
-    "game": "nba|401910066",
-    "date": "2026-11-30",
-    "sport": "nba",
-    "label": "NBA",
-    "slug": "nba",
-    "start": "2026-12-01T01:00Z",
-    "seg": "1q",
-    "segTag": "1Q",
-    "matchup": "Spurs @ Bucks",
-    "href": "nba/matchups/",
-    "market": "total",
-    "side": "under",
-    "line": 58.5,
-    "price": -105,
-    "title": "1Q Under 58.5",
-    "est": 0.5542,
-    "edge": 0.042,
-    "agree": 3,
-    "sample": 21,
-    "tier": "B",
-    "tags": [
-     "Under Grinder",
-     "Streak Rider"
-    ],
-    "streak": 4,
-    "streakTeam": "mil",
-    "angles": [
-     [
-      "Bucks 1Q unders at home (58.5)",
-      "10-1"
-     ],
-     [
-      "Bucks 1Q unders, last 8 (58.5)",
-      "7-1"
-     ],
-     [
-      "Bucks 1Q unders, season (58.5)",
-      "18-3"
-     ]
-    ],
-    "info": "Avg 1Q total in their games: Bucks 51.2 \u00b7 Spurs 57.0",
     "status": "pending",
     "units": null,
     "streakTeamName": "Bucks"
