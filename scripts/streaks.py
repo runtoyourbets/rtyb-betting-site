@@ -438,7 +438,7 @@ def what(sp, k, m, kd):
     if m in ('su', 'ml3'):
         return f"{tag} {'Win' if kd == 'W' else 'Loss'}".strip() + (' (3-way)' if m == 'ml3' else '')
     aw = sports.ats_word(sp['key'])
-    w = {'ats': {'W': aw + ' W', 'L': aw + ' L'},
+    w = {'ats': {'W': aw + ' Win', 'L': aw + ' Loss'},
          'tot': {'O': 'Over 1.5' if nhl15 else 'Over', 'U': 'Under 1.5' if nhl15 else 'Under'},
          'o05': {'O': 'Over 0.5', 'U': 'Under 0.5'}, 'btts': {'Y': 'BTTS Yes', 'N': 'BTTS No'},
          'scored': {'Y': 'scored', 'N': 'scoreless'}, 'rfi': {'Y': 'YRFI', 'N': 'NRFI'}, 'tie': {'Y': 'Tie Yes', 'N': 'Tie No'}}[m][kd]

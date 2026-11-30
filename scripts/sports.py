@@ -591,6 +591,11 @@ def ats_word(sport_key):
 
 
 def line_abbr(html_text):
+    """Phones: "Puck Line Win" -> "PL W", "ATS Loss" -> "ATS L"; desktop keeps the words."""
     import re as _re
-    return _re.sub(r'Puck Line|Run Line', lambda m: (f'<span class="nm-full">{m.group(0)}</span>'
-                                                       f'<span class="nm-abbr">{"PL" if m.group(0)[0] == "P" else "RL"}</span>'), html_text)
+    ab = {'Puck Line': 'PL', 'Run Line': 'RL', 'ATS': 'ATS'}
+
+    def rep(m):
+        short = ab[m.group(1)] + ({' Win': ' W', ' Loss': ' L'}.get(m.group(2) or '', ''))
+        return f'<span class="nm-full">{m.group(0)}</span><span class="nm-abbr">{short}</span>'
+    return _re.sub(r'(Puck Line|Run Line|ATS)( (?:Win|Loss))?', rep, html_text)

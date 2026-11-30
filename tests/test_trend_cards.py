@@ -1,0 +1,56 @@
+"""
+Trend cards and streak labels (Chris, Nov 30): the NHL / MLB spread is the
+Puck Line / Run Line, Bet rows carry the team's line (spreads), its price
+(moneylines) or the total's line, and streak labels say Win / Loss on
+desktop (W / L on phones).
+"""
+import os
+import sys
+import unittest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, 'scripts'))
+import front  # noqa: E402
+import sports  # noqa: E402
+
+
+class _Sport:
+    def __init__(self, key):
+        self.key = key
+
+
+G = {'odds': {'1p': {'ml': {'away': 180, 'home': -210}, 'total': {'line': 1.5, 'over': -150, 'under': 137}}},
+     'fo': {'game': {'ats': {'away': {'line': 1.5, 'price': -180}, 'home': {'line': -1.5, 'price': 150}},
+                     'ml': {'away': 130, 'home': -150}, 'total': {'line': 6.5}}}}
+
+
+class BetNumTest(unittest.TestCase):
+    def test_spread_is_the_line(self):
+        self.assertEqual(front.bet_num({'seg': 'game', 'mk': 'ats'}, {'side': 'home'}, G), '-1.5')
+        self.assertEqual(front.bet_num({'seg': 'game', 'mk': 'ats'}, {'side': 'away'}, G), '+1.5')
+
+    def test_moneyline_is_the_price(self):
+        self.assertEqual(front.bet_num({'seg': 'game', 'mk': 'ml'}, {'side': 'away'}, G), '+130')
+        self.assertEqual(front.bet_num({'seg': '1p', 'mk': 'ml'}, {'side': 'home'}, G), '-210')
+
+    def test_total_is_the_line(self):
+        self.assertEqual(front.bet_num({'seg': '1p', 'mk': 'total'}, {'bet': 'over', 'label': 'Over'}, G), '1.5')
+
+    def test_no_line_yet(self):
+        self.assertEqual(front.bet_num({'seg': '1q', 'mk': 'ats'}, {'side': 'home'}, {}), '')
+
+
+class TagAndLabelTest(unittest.TestCase):
+    def test_puck_line_and_run_line_tags(self):
+        self.assertEqual(front.trend_tag(_Sport('nhl'), {'tag': 'Game Spread', 'mk': 'ats'}), 'Game Puck Line')
+        self.assertEqual(front.trend_tag(_Sport('mlb'), {'tag': 'F5 ATS', 'mk': 'ats'}), 'F5 Run Line')
+        self.assertEqual(front.trend_tag(_Sport('nba'), {'tag': '1Q ATS', 'mk': 'ats'}), '1Q Spread')
+
+    def test_win_loss_on_desktop_w_l_on_phones(self):
+        self.assertEqual(sports.line_abbr('Game Puck Line Win'),
+                         'Game <span class="nm-full">Puck Line Win</span><span class="nm-abbr">PL W</span>')
+        self.assertEqual(sports.line_abbr('1Q ATS Loss'), '1Q <span class="nm-full">ATS Loss</span><span class="nm-abbr">ATS L</span>')
+
+
+if __name__ == '__main__':
+    unittest.main()

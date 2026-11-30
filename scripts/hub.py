@@ -205,10 +205,10 @@ def streak_words(doc, slug, m, st, k):
 
 
 def market_short(doc, m, kind, k):
-    """A team's outcome in a market, short: "1H Under", "Won 1Q", "1H ATS L"."""
+    """A team's outcome in a market, short: "1H Under", "1Q Win", "1H ATS Loss"."""
     tag = seg_of(doc, k)['tag']
     return {'ml': f"{tag} {'Win' if kind == 'W' else 'Loss'}",
-            'ats': f"{tag} {sports.ats_word(doc['sport'])} {'W' if kind == 'W' else 'L'}",
+            'ats': f"{tag} {sports.ats_word(doc['sport'])} {'Win' if kind == 'W' else 'Loss'}",
             'total': f"{tag} {'Over' if kind == 'O' else 'Under'}" + (' 1.5' if doc['sport'] == 'nhl' else ''),
             'btts': f"{tag} BTTS {'Yes' if kind == 'Y' else 'No'}",
             'rfi': 'YRFI' if kind == 'Y' else 'NRFI'}[m]

@@ -884,6 +884,35 @@ def slate_key(sport, today):
     return week_key(sport, today) if sport.weekly else today
 
 
+def bet_num(c, x, g):
+    """A Bet row's number (Chris, Nov 30): the team's spread line (-1.5), its
+    moneyline price (+130), the total's line (Over 55.5); '' before lines post."""
+    seg = c.get('seg')
+    o = ((g.get('fo') if seg in ('game', '2h') else g.get('odds')) or {}).get(seg) or {}
+    side, mk = x.get('side'), c.get('mk')
+    try:
+        if side and mk == 'ats':
+            ln = ((o.get('ats') or {}).get(side) or {}).get('line')
+            return '' if ln is None else (f'+{ln:g}' if ln > 0 else f'{ln:g}')
+        if side and mk == 'ml':
+            p = (o.get('ml') or {}).get(side)
+            return '' if not isinstance(p, (int, float)) else f'{int(round(p)):+d}'
+        if not side and mk == 'total':
+            ln = (o.get('total') or {}).get('line')
+            return '' if ln is None else f'{ln:g}'
+    except (TypeError, ValueError):
+        return ''
+    return ''
+
+
+def trend_tag(sport, c):
+    """The card's market tag; the NHL / MLB spread is the Puck Line / Run Line."""
+    t = c['tag'].replace(' ATS', ' Spread')
+    if c.get('mk') == 'ats' and sports.ats_word(sport.key) != 'ATS':
+        t = t[:-len(' Spread')] + ' ' + sports.ats_word(sport.key) if t.endswith(' Spread') else t
+    return t
+
+
 def trend_row(sport, c, x, g, root, now, last=''):
     """One game row; last: the trend's "Last time" line, under the row
     (desktop: on hover or a click; phones: a tap opens it, ▾)."""
@@ -894,7 +923,9 @@ def trend_row(sport, c, x, g, root, now, last=''):
         when = t.astimezone(ET).strftime('%a %-I:%M %p') + ' ET'   # not today: the day first ("Sat 1:00 PM")
     # the logo loads right away (a lazy one could stay blank as rows move up)
     logo = sport.badge(g[x['side']], 16, root).replace(' loading="lazy"', '') if x.get('side') else ''
-    bet = (f'Bet {sport.link(g[x["side"]], logo + " " + esc(sport.code(g[x["side"]])), root)}' if x.get('side') else esc(x.get('label')))
+    num = bet_num(c, x, g)
+    num = f' <span class="tr-num nw">{esc(num)}</span>' if num else ''
+    bet = (f'Bet {sport.link(g[x["side"]], logo + " " + esc(sport.code(g[x["side"]])), root)}{num}' if x.get('side') else (esc(re.sub(r'\s+\d+(\.\d+)?$', '', x.get('label') or '')) + num if num else esc(x.get('label'))))
     opens = ' tabindex="0" aria-expanded="false"' if last else ''
     caret = '<i class="tr-caret" aria-hidden="true">&#9662;</i>' if last else ''
     return (f'<div class="tr-row fr-trow{" tr-has-last" if last else ""}" data-start="{esc(g.get("start") or "")}" data-state="{esc(g.get("state") or "pre")}"'
@@ -1052,15 +1083,14 @@ def hot_card(sport, c, by_id, xs, root, now, show_sport=True, n_rows=HOT_ROWS, a
                    trend_row(sport, c, x, by_id[str(x['id'])], root, now, last) for i, x in enumerate(xs))
     if not rows:
         return ''
-    tag = esc(c['tag'].replace(' ATS', ' Spread'))
+    tag = esc(trend_tag(sport, c))
     rate, base = c['rate'] * 100, c['base'] * 100
     this_attr = ' data-season="this"' if last_recs is not None else ''
     return (f'<div class="st-card tr-card ht-card"{attrs}><div class="st-head"><h4><span class="sl-sport">{icons.sport_icon(sport.sp) + esc(sport.label) + " &middot; " if show_sport else ""}{tag}</span>{trend_tip(sport, c)}</h4></div>'
             f'<h3 class="tr-title">{esc(c["title"])}</h3>'
             f'<p class="ht-rec"{this_attr}>{round(rate)}% ({c["w"]}-{c["l"]}) &middot; <span class="{unit_tone(c["units"])}">{fmt_units(c["units"])}</span></p>'
             + (last_rec_html(last_recs.get(c['id'])) if last_recs is not None else '') +
-            f'<p class="ht-avg">League average {round(base)}%</p>'
-            f'<div class="tr-rows">{rows}</div></div>')
+            f'<div class="tr-rows">{rows}</div></div>')   # League average: in the i (Chris, Nov 30)
 
 
 def last_rec_html(r):
@@ -1277,7 +1307,7 @@ def streak_line(sport, m, st, k):
     """The market first, then the run: "1H Under · 7 straight"."""
     tag = seg_tag(sport, k)
     w = {'ml': f"{tag} {'Win' if st['kind'] == 'W' else 'Loss'}",
-         'ats': f"{tag} {sports.ats_word(sport.key)} {'W' if st['kind'] == 'W' else 'L'}",
+         'ats': f"{tag} {sports.ats_word(sport.key)} {'Win' if st['kind'] == 'W' else 'Loss'}",
          'total': f"{tag} {'Over' if st['kind'] == 'O' else 'Under'}" + (' 1.5' if sport.key == 'nhl' else ''),
          'btts': f"{tag} BTTS {'Yes' if st['kind'] == 'Y' else 'No'}",
          'rfi': 'YRFI' if st['kind'] == 'Y' else 'NRFI'}[m]
@@ -1576,7 +1606,7 @@ def last_week(sport, today):
 WR_ROWS = 3   # Week N Results: best / worst results shown
 WR_STREAKS = 4   # ... and streaks that grew, and that ended
 # a streak that ended, by its market and the result it ran on: "1Q Under · ended at 11"
-STREAK_WORD = {'su': {'W': 'Win', 'L': 'Loss'}, 'ats': {'W': 'ATS W', 'L': 'ATS L'}, 'tot': {'O': 'Over', 'U': 'Under'},
+STREAK_WORD = {'su': {'W': 'Win', 'L': 'Loss'}, 'ats': {'W': 'ATS Win', 'L': 'ATS Loss'}, 'tot': {'O': 'Over', 'U': 'Under'},
                'rfi': {'Y': 'YRFI', 'N': 'NRFI'}}
 
 

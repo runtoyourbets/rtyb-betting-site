@@ -1619,7 +1619,7 @@
     function streakText(m, kind, k) {
       var tag = D.sportType === 'baseball' ? (m === 'rfi' ? '' : 'F5 ') : seg(k).tag + ' ';
       if (m === 'ml') return tag + (kind === 'W' ? 'Win' : 'Loss');
-      if (m === 'ats') return tag + atsWord() + ' ' + (kind === 'W' ? 'W' : 'L');
+      if (m === 'ats') return tag + atsWord() + ' ' + (kind === 'W' ? 'Win' : 'Loss');
       if (m === 'total') return tag + (kind === 'O' ? 'Over' : 'Under') + (D.sport === 'nhl' ? ' 1.5' : '');
       if (m === 'btts') return 'BTTS ' + (kind === 'Y' ? 'Yes' : 'No');
       return kind === 'Y' ? 'YRFI' : 'NRFI';
@@ -2106,8 +2106,12 @@
   // the spread's name in streak labels: Puck Line (NHL), Run Line (MLB), ATS elsewhere;
   // lineAbbr turns the name into PL / RL on phones (Chris, Nov 30)
   function atsWord() { return D.sportType === 'baseball' ? 'Run Line' : D.sport === 'nhl' ? 'Puck Line' : 'ATS'; }
+  // phones: "Puck Line Win" -> "PL W", "ATS Loss" -> "ATS L"; desktop keeps the words
   function lineAbbr(h) {
-    return String(h).replace(/Puck Line|Run Line/g, function(w) { return '<span class="nm-full">' + w + '</span><span class="nm-abbr">' + (w.charAt(0) === 'P' ? 'PL' : 'RL') + '</span>'; });
+    function ab(w) { return w === 'Puck Line' ? 'PL' : w === 'Run Line' ? 'RL' : w; }
+    return String(h).replace(/(Puck Line|Run Line|ATS)( (?:Win|Loss))?/g, function(all, w, r) {
+      return '<span class="nm-full">' + all + '</span><span class="nm-abbr">' + ab(w) + (r ? (r === ' Win' ? ' W' : ' L') : '') + '</span>';
+    });
   }
   function spreadWord() { return D.sportType === 'baseball' ? 'Run Line' : D.sport === 'nhl' ? 'Puck Line' : 'Spread'; }   // MLB's spreads are run lines, NHL's (the full game) the puck line
   function totalWord(k) { return D.sport === 'nhl' && k === '1p' ? 'O/U 1.5' : 'O/U'; }
@@ -2917,6 +2921,9 @@
       }).join('') + '</div>';
     }
     var mode = row('mode', [['all', 'All'], ['seg', 'Segment']], st.mode, 'Show');
+    // League Trends: Sort by % | Units (Units first, the default)
+    if (sec === 'lt') mode = '<div class="tr-frow2">' + mode + '<span class="tr-sortl t-label">Sort</span>' +
+      row('sort', [['units', 'Units'], ['pct', '%']], st.sort || 'units', 'Sort by') + '</div>';
     if (st.mode === 'all') return '<div class="tr-filters">' + mode + '</div>';
     return '<div class="tr-filters">' + mode +
       (segs.length > 1 ? row('seg', segs.map(function(s) { return [s.key, trSegLabel(s)]; }), st.seg, 'Segment') : '') +
@@ -2982,6 +2989,25 @@
   // One league card. The "i": the title, what it means and how it compares
   // to the league (nothing else). The "Last time" line under the rows shows
   // only when the trend's show_last switch is on (off by default).
+  // the card's market tag: the NHL / MLB spread is the Puck Line / Run Line (Chris, Nov 30)
+  function trTag(c) {
+    var t = String(c.tag || '');
+    return c.mk === 'ats' && atsWord() !== 'ATS' ? t.replace(/\b(Spread|ATS)$/, atsWord()) : t;
+  }
+  // a Bet row's number (Chris, Nov 30): the team's spread line (-1.5), its
+  // moneyline price (+130), the total's line (Over 55.5); none before lines post
+  function trBetNum(g, c, x) {
+    var o = segOdds(g, c.seg) || {};
+    if (x.side && c.mk === 'ats') { var a = (o.ats || {})[x.side]; return a && a.line != null ? signedLine(a.line) : ''; }
+    if (x.side && c.mk === 'ml') { var p = (o.ml || {})[x.side]; return typeof p === 'number' ? priceTxt(p) : ''; }
+    if (!x.side && c.mk === 'total' && o.total && o.total.line != null) return String(o.total.line);
+    return '';
+  }
+  // the (i) on every card: the title, what it means, the league average
+  function trTip(c) {
+    var cmp = c.mk === 'ml3' && c.avg != null ? '' : c.base != null ? 'League average ' + pct0(c.base) : '';
+    return infoTip(tipBody(c.title, c.meaning || '', cmp), false, c.title);
+  }
   function showLast(c) { return c.last && ((TR.tips || {}).show_last || []).indexOf(c.angle) !== -1 ? c.last : ''; }
   function trendCard(c) {
     var last = showLast(c);
@@ -2991,7 +3017,9 @@
     var rows = list.map(function(o, i) {
       var g = o.g, x = o.x;
       // the logo loads right away (a lazy one could stay blank as rows move)
-      var bet = x.side ? 'Bet ' + badge(g[x.side], 16).replace(/ loading="lazy"/g, '') + ' ' + codeLink(g[x.side]) : esc(x.label);
+      var num = trBetNum(g, c, x);
+      var bet = x.side ? 'Bet ' + badge(g[x.side], 16).replace(/ loading="lazy"/g, '') + ' ' + codeLink(g[x.side]) + (num ? ' <span class="tr-num nw">' + esc(num) + '</span>' : '')
+        : num ? esc(String(x.label || '').replace(/\s+\d+(\.\d+)?$/, '')) + ' <span class="tr-num nw">' + esc(num) + '</span>' : esc(x.label);   // the total's current line replaces the saved one
       // the trend's "Last time" line under the row: hover or click (desktop), tap (phones, ▾)
       return '<div class="tr-row' + (last ? ' tr-has-last' : '') + '"' + (i >= TR_ROWS ? ' hidden data-extra' : '') + (last ? ' tabindex="0" aria-expanded="false"' : '') + '><span class="tr-time">' + esc(rowStatus(g)) + '</span>' +
         '<span class="tr-match">' + codeLink(g.away) + ' @ ' + codeLink(g.home) + '</span>' +
@@ -3001,9 +3029,9 @@
     var rec = c.mk === 'ml3' && c.avg != null
       ? 'Hit ' + c.w + ' of ' + (c.w + c.l) + ' at avg ' + priceTxt(c.avg) + ' · <span class="' + unitCls(c.units) + '">' + fmtUnits(c.units) + '</span>'
       : pct0(c.rate) + ' (' + c.w + '-' + c.l + ') · <span class="' + unitCls(c.units) + '">' + fmtUnits(c.units) + '</span>';
-    var avg = c.mk === 'ml3' && c.avg != null ? '' : '<p class="ht-avg">League average ' + pct0(c.base) + '</p>';
-    return '<div class="tr-card"><div class="tr-top"><span class="lt-tag">' + esc(c.tag) + '</span></div>' +
-      '<h3 class="tr-title">' + esc(c.title) + '</h3><div class="tr-rec" title="' + esc((TR.tips.record_line || {}).tooltip || '') + '">' + rec + '</div>' + avg +
+    // no League average line: it's in the (i) (Chris, Nov 30)
+    return '<div class="tr-card"><div class="tr-top"><span class="lt-tag">' + esc(trTag(c)) + '</span>' + trTip(c) + '</div>' +
+      '<h3 class="tr-title">' + esc(c.title) + '</h3><div class="tr-rec" title="' + esc((TR.tips.record_line || {}).tooltip || '') + '">' + rec + '</div>' +
       '<div class="tr-rows">' + rows + '</div>' + more + '</div>';
   }
   // The "All" view: 3-way ML cards never in the first 8, at most one, never a Tie card
@@ -3110,7 +3138,7 @@
   function sideWord(m, kind, k) {
     var t = segTag(k);
     if (m === 'ml') return t + (kind === 'W' ? ' Win' : ' Loss');
-    if (m === 'ats') return t + ' ' + atsWord() + ' ' + (kind === 'W' ? 'W' : 'L');
+    if (m === 'ats') return t + ' ' + atsWord() + ' ' + (kind === 'W' ? 'Win' : 'Loss');
     if (m === 'total') return kind === 'O' ? 'Over' : 'Under';
     if (m === 'btts') return kind === 'Y' ? 'Yes' : 'No';
     return kind === 'Y' ? 'YRFI' : 'NRFI';
@@ -3314,7 +3342,7 @@
   function stkWord(m, kind, k) {
     var t = segTag(k);
     if (m === 'ml' || m === 'ml3') return t + (kind === 'W' ? ' Win' : kind === 'T' ? ' Tie' : ' Loss');
-    if (m === 'ats') return t + ' ' + atsWord() + ' ' + (kind === 'W' ? 'W' : 'L');
+    if (m === 'ats') return t + ' ' + atsWord() + ' ' + (kind === 'W' ? 'Win' : 'Loss');
     if (m === 'total') return t + ' ' + (kind === 'O' ? 'Over' : 'Under') + (D.sport === 'nhl' && k !== 'game' ? ' 1.5' : '');
     if (m === 'btts') return t + ' BTTS ' + (kind === 'Y' ? 'Yes' : 'No');
     return kind === 'Y' ? 'YRFI' : 'NRFI';
@@ -3386,10 +3414,17 @@
   // the rate), TR_ALL_FIRST shown, then TR_ALL_STEP more per "Show more";
   // past TR_OPEN the Running Tab lock still applies
   var TR_ALL_FIRST = 5, TR_ALL_STEP = 10;
+  // League Trends' sort (Chris, Nov 30): Units (season units, then the rate) or % (the rate, then units)
+  function trSort(cards) {
+    var byPct = (TRF.lt || {}).sort === 'pct';
+    return cards.slice().sort(function(a, b) {
+      return byPct ? (b.rate || 0) - (a.rate || 0) || (b.units || 0) - (a.units || 0)
+        : (b.units || 0) - (a.units || 0) || (b.rate || 0) - (a.rate || 0);
+    });
+  }
   function trAllCards(slate) {
     var college = D.sport === 'ncaab' || D.sport === 'ncaaf';
-    return allCards(slate.cards.filter(function(c) { return !(college && c.mk === 'ml'); }).slice()
-      .sort(function(a, b) { return (b.units || 0) - (a.units || 0) || (b.rate || 0) - (a.rate || 0); }));
+    return allCards(trSort(slate.cards.filter(function(c) { return !(college && c.mk === 'ml'); })));
   }
   function ltAll(o, st, slate) {
     var html = '<section class="trends-page-section" id="league-trends"><div class="tph"><div><h2>League Trends</h2></div></div>' + trFilters('lt');
@@ -3411,6 +3446,7 @@
     if (st.side !== 'all') cards = cards.map(function(c) {
       return Object.assign({}, c, { games: (c.games || []).filter(function(x) { return x.side === st.side; }) });
     }).filter(function(c) { return c.games.length; });
+    cards = trSort(cards);
     if (st.mkt === 'all') cards = allCards(cards);
     var html = '<section class="trends-page-section" id="league-trends"><div class="tph"><div><h2>League Trends</h2></div></div>' + trFilters('lt');
     if (!o.games.length) html += '<div class="no-games-note">No ' + esc(D.label) + ' games ' + esc(o.none) + '.</div>';
@@ -3451,9 +3487,8 @@
   }
   function lastSeasonCard(c) {
     var u = c.units == null ? '' : ' · <span class="' + unitCls(c.units) + '">' + fmtUnits(c.units) + '</span>';
-    return '<div class="tr-card"><div class="tr-top"><span class="lt-tag">' + esc(c.tag) + '</span><span class="lt-season">' + esc(TR.lastSeason.label) + ' season</span></div>' +
-      '<h3 class="tr-title">' + esc(c.title) + '</h3><div class="tr-rec">' + pct0(c.rate) + ' (' + c.w + '-' + c.l + ')' + u + '</div>' +
-      '<p class="ht-avg">League average ' + pct0(c.base) + '</p></div>';
+    return '<div class="tr-card"><div class="tr-top"><span class="lt-tag">' + esc(trTag(c)) + '</span><span class="lt-season">' + esc(TR.lastSeason.label) + ' season</span>' + trTip(c) + '</div>' +
+      '<h3 class="tr-title">' + esc(c.title) + '</h3><div class="tr-rec">' + pct0(c.rate) + ' (' + c.w + '-' + c.l + ')' + u + '</div></div>';
   }
   function lockedTrends(rest) {
     var n = rest.length;
@@ -4375,7 +4410,7 @@
   function h2StreakText(m, kind, k) {
     var tag = D.sportType === 'baseball' ? (m === 'rfi' ? '' : 'F5 ') : seg(k).tag + ' ';
     if (m === 'ml') return tag + (kind === 'W' ? 'Win' : 'Loss');
-    if (m === 'ats') return tag + atsWord() + ' ' + (kind === 'W' ? 'W' : 'L');
+    if (m === 'ats') return tag + atsWord() + ' ' + (kind === 'W' ? 'Win' : 'Loss');
     if (m === 'total') return tag + (kind === 'O' ? 'Over' : 'Under') + (D.sport === 'nhl' ? ' 1.5' : '');
     if (m === 'btts') return 'BTTS ' + (kind === 'Y' ? 'Yes' : 'No');
     return kind === 'Y' ? 'YRFI' : 'NRFI';
@@ -4750,7 +4785,7 @@
   function skWhat(s) {
     var tag = skSeg(s.k).tag || '', nhl15 = D.sport === 'nhl' && s.k !== 'game';
     if (s.m === 'su') return (tag ? tag + ' ' : '') + (s.kd === 'W' ? 'Win' : 'Loss');
-    var w = { ats: { W: atsWord() + ' W', L: atsWord() + ' L' }, tie: { Y: 'Tie Yes', N: 'Tie No' },
+    var w = { ats: { W: atsWord() + ' Win', L: atsWord() + ' Loss' }, tie: { Y: 'Tie Yes', N: 'Tie No' },
       tot: { O: nhl15 ? 'Over 1.5' : 'Over', U: nhl15 ? 'Under 1.5' : 'Under' },
       btts: { Y: 'BTTS Yes', N: 'BTTS No' }, rfi: { Y: 'YRFI', N: 'NRFI' } }[s.m][s.kd];
     return (tag ? tag + ' ' : '') + w;

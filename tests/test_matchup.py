@@ -179,10 +179,10 @@ class StreaksTrendsTest(unittest.TestCase):
         c['streaks'] = {'min_run': 3, 'running': [{'t': 'sac', 'k': 'game', 'm': 'ats', 'kd': 'W', 'n': 5, 'v': 'all'}]}
         html = run('var R2 = require(' + json.dumps(os.path.abspath(os.path.join(ROOT, 'scripts', 'matchup_render.js'))) + ');'
                    'console.log(JSON.stringify(R2.internals.lineAbbr(R2.internals.stkWhat({sport: "nhl"}, {k: "game", m: "ats", kd: "W"}))))')
-        self.assertEqual(html, 'Game <span class="nm-full">Puck Line</span><span class="nm-abbr">PL</span> W')
+        self.assertEqual(html, 'Game <span class="nm-full">Puck Line Win</span><span class="nm-abbr">PL W</span>')   # Win on desktop, W on phones
         mlb = run('var R2 = require(' + json.dumps(os.path.abspath(os.path.join(ROOT, 'scripts', 'matchup_render.js'))) + ');'
                   'console.log(JSON.stringify(R2.internals.stkWhat({sport: "mlb"}, {k: "f5", m: "ats", kd: "L"})))')
-        self.assertIn('Run Line L', mlb)
+        self.assertIn('Run Line Loss', mlb)
 
     def test_streaks_from_the_platform_3_plus_no_2nd_half(self):
         c = ctx({'2026-11-29': [g(3, 'sac', 'bos', 'pre', '2026-11-29T23:00:00Z')]})

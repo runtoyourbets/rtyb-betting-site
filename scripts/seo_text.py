@@ -570,7 +570,7 @@ def streak_text(sp, k, m, kind):
     if m == 'ml':
         return tag + ('Win' if kind == 'W' else 'Loss')
     if m == 'ats':
-        return tag + {'nhl': 'Puck Line', 'mlb': 'Run Line'}.get(sp['key'], 'ATS') + ' ' + ('W' if kind == 'W' else 'L')
+        return tag + {'nhl': 'Puck Line', 'mlb': 'Run Line'}.get(sp['key'], 'ATS') + ' ' + ('Win' if kind == 'W' else 'Loss')
     if m == 'total':
         return tag + ('Over' if kind == 'O' else 'Under') + (' 1.5' if sp['key'] == 'nhl' else '')
     if m == 'btts':

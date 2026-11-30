@@ -587,14 +587,18 @@
   var STK_M = { su: 'ml', tot: 'total', tie: 'ml3' };
   // Market | Result (Chris, Nov 30): "Game Win", "1P Loss", "Game Puck Line W"
   function atsWord(ctx) { return ctx.sport === 'mlb' ? 'Run Line' : ctx.sport === 'nhl' ? 'Puck Line' : 'ATS'; }
+  // phones: "Puck Line Win" -> "PL W", "ATS Loss" -> "ATS L"; desktop keeps the words
   function lineAbbr(h) {
-    return String(h).replace(/Puck Line|Run Line/g, function(w) { return '<span class="nm-full">' + w + '</span><span class="nm-abbr">' + (w.charAt(0) === 'P' ? 'PL' : 'RL') + '</span>'; });
+    function ab(w) { return w === 'Puck Line' ? 'PL' : w === 'Run Line' ? 'RL' : w; }
+    return String(h).replace(/(Puck Line|Run Line|ATS)( (?:Win|Loss))?/g, function(all, w, r) {
+      return '<span class="nm-full">' + all + '</span><span class="nm-abbr">' + ab(w) + (r ? (r === ' Win' ? ' W' : ' L') : '') + '</span>';
+    });
   }
   function stkWhat(ctx, s) {
     var t = SEG_TAG[s.k] || s.k, nhl15 = ctx.sport === 'nhl' && s.k !== 'game';
     if (s.m === 'su') return t + (s.kd === 'W' ? ' Win' : ' Loss');
     var aw = atsWord(ctx);
-    var w = { ats: { W: aw + ' W', L: aw + ' L' }, tie: { Y: 'Tie Yes', N: 'Tie No' },
+    var w = { ats: { W: aw + ' Win', L: aw + ' Loss' }, tie: { Y: 'Tie Yes', N: 'Tie No' },
       tot: { O: nhl15 ? 'Over 1.5' : 'Over', U: nhl15 ? 'Under 1.5' : 'Under' },
       btts: { Y: 'BTTS Yes', N: 'BTTS No' }, rfi: { Y: 'YRFI', N: 'NRFI' } }[s.m];
     w = w ? w[s.kd] : s.m;
