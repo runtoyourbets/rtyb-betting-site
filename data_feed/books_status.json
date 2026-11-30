@@ -185,7 +185,7 @@
   "betonlineag": {
    "coverage": {
     "nba": 96,
-    "ncaab": 61,
+    "ncaab": 62,
     "ncaaf": 99,
     "nfl": 94,
     "nhl": 96
@@ -249,7 +249,7 @@
   },
   "fliff": {
    "coverage": {
-    "nba": 73,
+    "nba": 78,
     "ncaab": 0,
     "ncaaf": 97,
     "nfl": 100,
