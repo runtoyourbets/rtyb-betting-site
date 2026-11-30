@@ -18760,8 +18760,8 @@
      ]
     ],
     "info": null,
-    "status": "pending",
-    "units": null,
+    "status": "L",
+    "units": -1.0,
     "streakTeamName": "Pelicans"
    },
    {
@@ -18852,8 +18852,8 @@
      ]
     ],
     "info": null,
-    "status": "pending",
-    "units": null,
+    "status": "W",
+    "units": 1.14,
     "streakTeamName": "Magic"
    },
    {
@@ -19192,8 +19192,8 @@
      ]
     ],
     "info": "Pelicans avg 1Q margin on the road: +0.0",
-    "status": "pending",
-    "units": null,
+    "status": "W",
+    "units": 1.0,
     "streakTeamName": "Pelicans"
    },
    {
