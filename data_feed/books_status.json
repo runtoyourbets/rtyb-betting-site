@@ -171,7 +171,7 @@
   },
   "ballybet": {
    "coverage": {
-    "nba": 84,
+    "nba": 100,
     "ncaab": 0,
     "ncaaf": 70,
     "nfl": 100,
@@ -184,8 +184,8 @@
   },
   "betonlineag": {
    "coverage": {
-    "nba": 80,
-    "ncaab": 59,
+    "nba": 96,
+    "ncaab": 61,
     "ncaaf": 99,
     "nfl": 94,
     "nhl": 96
@@ -197,7 +197,7 @@
   },
   "betparx": {
    "coverage": {
-    "nba": 84,
+    "nba": 100,
     "ncaab": 0,
     "ncaaf": 0,
     "nfl": 100,
@@ -210,8 +210,8 @@
   },
   "betrivers": {
    "coverage": {
-    "nba": 84,
-    "ncaab": 84,
+    "nba": 100,
+    "ncaab": 83,
     "ncaaf": 68,
     "nfl": 100,
     "nhl": 100
@@ -236,7 +236,7 @@
   },
   "bovada": {
    "coverage": {
-    "nba": 82,
+    "nba": 98,
     "ncaab": 89,
     "ncaaf": 99,
     "nfl": 100,

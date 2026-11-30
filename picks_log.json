@@ -20037,10 +20037,10 @@
     "market": "btts",
     "side": "yes",
     "line": null,
-    "price": 145,
+    "price": 143,
     "title": "1P BTTS Yes",
-    "est": 0.4501,
-    "edge": 0.0419,
+    "est": 0.4518,
+    "edge": 0.0403,
     "agree": 2,
     "sample": 28,
     "tier": "B",
@@ -20063,56 +20063,6 @@
     "status": "pending",
     "units": null,
     "streakTeamName": "Utah"
-   },
-   {
-    "id": "nba|401910063|1q|total|over",
-    "game": "nba|401910063",
-    "date": "2026-11-30",
-    "sport": "nba",
-    "label": "NBA",
-    "slug": "nba",
-    "start": "2026-12-01T00:30Z",
-    "seg": "1q",
-    "segTag": "1Q",
-    "matchup": "Thunder @ Nets",
-    "href": "nba/matchups/",
-    "market": "total",
-    "side": "over",
-    "line": 54.5,
-    "price": -102,
-    "title": "1Q Over 54.5",
-    "est": 0.5433,
-    "edge": 0.0384,
-    "agree": 5,
-    "sample": 20,
-    "tier": "C",
-    "tags": [
-     "Over Lover"
-    ],
-    "streak": -3,
-    "streakTeam": "okc",
-    "angles": [
-     [
-      "Nets 1Q overs, last 8 (54.5)",
-      "7-1"
-     ],
-     [
-      "Thunder 1Q overs on the road (54.5)",
-      "9-3"
-     ],
-     [
-      "Thunder 1Q overs, season (54.5)",
-      "13-7"
-     ],
-     [
-      "Nets 1Q overs, season (54.5)",
-      "12-7"
-     ]
-    ],
-    "info": "Avg 1Q total in their games: Nets 56.3 \u00b7 Thunder 56.4",
-    "status": "pending",
-    "units": null,
-    "streakTeamName": "Thunder"
    },
    {
     "id": "ncaab|401925881|1h|ml|home",
@@ -20201,6 +20151,56 @@
     "status": "pending",
     "units": null,
     "streakTeamName": "Celtics"
+   },
+   {
+    "id": "nba|401910063|1q|total|over",
+    "game": "nba|401910063",
+    "date": "2026-11-30",
+    "sport": "nba",
+    "label": "NBA",
+    "slug": "nba",
+    "start": "2026-12-01T00:30Z",
+    "seg": "1q",
+    "segTag": "1Q",
+    "matchup": "Thunder @ Nets",
+    "href": "nba/matchups/",
+    "market": "total",
+    "side": "over",
+    "line": 54.5,
+    "price": -110,
+    "title": "1Q Over 54.5",
+    "est": 0.5547,
+    "edge": 0.0308,
+    "agree": 5,
+    "sample": 20,
+    "tier": "C",
+    "tags": [
+     "Over Lover"
+    ],
+    "streak": -3,
+    "streakTeam": "okc",
+    "angles": [
+     [
+      "Nets 1Q overs, last 8 (54.5)",
+      "7-1"
+     ],
+     [
+      "Thunder 1Q overs on the road (54.5)",
+      "9-3"
+     ],
+     [
+      "Thunder 1Q overs, season (54.5)",
+      "13-7"
+     ],
+     [
+      "Nets 1Q overs, season (54.5)",
+      "12-7"
+     ]
+    ],
+    "info": "Avg 1Q total in their games: Nets 56.3 \u00b7 Thunder 56.4",
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "Thunder"
    }
   ]
  }
