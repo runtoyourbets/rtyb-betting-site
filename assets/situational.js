@@ -1075,13 +1075,14 @@
       (SX[side] || []).forEach(function(S) {
         var cards = [];
         S.cards.forEach(function(cd) {
-          if (cd.strip) { cards.push({ strip: cd.strip }); return; }
+          if (cd.strip) { if (!view.only) cards.push({ strip: cd.strip }); return; }
           var rows = [];
           cd.rows.forEach(function(spec) {
             sxRows(spec).forEach(function(row) {
               if (seen[row.id + '|' + S.id]) return;
               seen[row.id + '|' + S.id] = 1;
               if (view.mode === 'team' && row.applies && !row.applies(view.slug, C)) return;
+              if (view.only && !FIT[row.id]) return;   // only the situations tonight's game fits (matchup Situational Spots)
               var list = sxPick(pool, side, view, function(c) { return !!row.test(c, C); }, view.mode === 'team' || !!row.own);
               var a = agg(list, ms);
               if (!a.gp || (a.gp < 5 && view.small !== 'record')) return;
@@ -1118,7 +1119,7 @@
         return '<section class="sx-sec" id="sx-' + esc(B.S.id) + '"><div class="sx-sec-head"><h3 class="sx-title">' + esc(B.S.title) + '</h3><p class="sx-sub">' + esc(B.S.sub) + '</p></div>' +
           '<div class="sx-grid">' + grid + '</div></section>';
       }).join('');
-      if (!html) return '<p class="ts-none">No situations with 5 or more games yet.</p>';
+      if (!html) return view.only ? '' : '<p class="ts-none">No situations with 5 or more games yet.</p>';
       var note = side === 'totals'
         ? (view.mode === 'team' ? 'Totals: each of this team&rsquo;s games counts once.' : 'Totals count each game once: a team situation (e.g. after a loss) counts the game once if either team fits.')
         : (view.mode === 'team' ? '' : '<sup>*</sup> Per team: each team&rsquo;s game counts, so one game can count twice. Game-wide rows (division, start time, day) count the home team&rsquo;s side.');

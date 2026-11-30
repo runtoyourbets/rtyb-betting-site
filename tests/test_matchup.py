@@ -113,15 +113,16 @@ class OddsCardTest(unittest.TestCase):
     def body(self, c):
         return run(f'console.log(JSON.stringify(R.page({json.dumps(c)}, "bos", "sac").html))')
 
-    def test_odds_mode_best_price_book_and_every_book(self):
+    def test_odds_mode_large_cells_with_the_book(self):
+        # Chris, Nov 30: large cells, the best price's sportsbook logo in the cell; no cells that open every book
         c = ctx({'2026-11-29': [g(3, 'sac', 'bos', 'pre', '2026-11-29T18:00:00Z')]})
         c['odds'] = {'2026-11-29': odds_file('sac', 'bos')}
         html = self.body(c)
         self.assertIn('<h2 class="mx-title">Odds</h2>', html)
-        self.assertIn('data-mx-open="mxb-1q-ml"', html)
-        self.assertIn('every book', html)
-        self.assertIn('ReBet', html)            # a book missing from the list still has its name
-        self.assertIn('<span>Open</span>', html)   # the opening line first
+        self.assertIn('class="mc-cell mx-big"', html)
+        self.assertIn('alt="ReBet"', html)      # the best +275 is ReBet's: its logo in the cell
+        self.assertNotIn('data-mx-open', html)
+        self.assertNotIn('every book', html)
         self.assertNotIn('2nd Half', html)
 
     def test_last_meeting_mode_before_lines(self):
@@ -171,10 +172,20 @@ class StreaksTrendsTest(unittest.TestCase):
         self.assertIn('No active streaks of 3 or more.', html)
         self.assertIn('All NBA streaks', html)
 
-    def test_no_streaks_hides_the_section(self):
+    def test_no_streaks_says_so(self):
         c = ctx({'2026-11-29': [g(3, 'sac', 'bos', 'pre', '2026-11-29T23:00:00Z')]})
         c['streaks'] = {'min_run': 3, 'running': []}
-        self.assertNotIn('id="mx-streaks"', self.page(c))
+        html = self.page(c)
+        self.assertIn('id="mx-streaks"', html)
+        self.assertIn('No active streaks of 3 or more.', html)
+        self.assertNotIn('data-mx-pills="stk"', html)
+
+    def test_streaks_open_on_the_team_with_one(self):
+        c = ctx({'2026-11-29': [g(3, 'sac', 'bos', 'pre', '2026-11-29T23:00:00Z')]})
+        c['streaks'] = {'min_run': 3, 'running': [{'t': 'bos', 'k': '1q', 'm': 'ats', 'kd': 'W', 'n': 4, 'v': 'all'}]}
+        html = self.page(c)
+        self.assertIn('data-v="bos" aria-pressed="true"', html)
+        self.assertIn('data-v="sac" aria-pressed="false"', html)
 
     def test_heavyweights_both_cover_the_1q(self):
         games = {'2026-11-29': [g(99, 'sac', 'bos', 'pre', '2026-11-29T23:00:00Z')]}
@@ -186,7 +197,10 @@ class StreaksTrendsTest(unittest.TestCase):
         c['trends'] = {'segments': {'1q': '1st quarter'}, 'slates': {}, 'tips': {'matchup_labels': {
             'heavyweights': {'label': 'Heavyweights', 'tooltip': 'Both teams have won the {segment} or covered it in 60%+ of their games (5+ played).'}}}}
         html = self.page(c)
-        self.assertIn('Heavyweights · 1Q Spread', html)
+        # one button per trend type (no market label); a card per market under it
+        self.assertIn('<p class="mx-ttype">Heavyweights</p>', html)   # the only type: no pill row, its name heads the cards
+        self.assertNotIn('Heavyweights · 1Q Spread', html)
+        self.assertIn('<h4 class="mx-tn">1Q Spread</h4>', html)
         self.assertIn('Both teams have won the 1st quarter', html)
         self.assertIn('100% <span class="mx-rec nw">(6-0)</span>', html)
         self.assertIn('All NBA trends', html)
@@ -212,16 +226,23 @@ class SideBySideH2HLogsTest(unittest.TestCase):
         self.assertIn('Away ', self.html)   # the visitor's road record under the main row
         self.assertIn('Total · Over %', self.html)
 
-    def test_head_to_head_names_the_winner(self):
-        self.assertIn('id="mx-h2h"', self.html)
-        self.assertIn('11/20/26', self.html)
-        self.assertIn('<span class="mx-at">at <a class="gm-team" href="../../../nba/teams/bos/">', self.html)
-        self.assertIn('25-31</span> <a class="gm-team" href="../../../nba/teams/bos/"><span class="mx-tm"><span class="team-badge"', self.html)   # BOS won the 1Q: its logo, linked
-        self.assertNotIn('0 of 1', self.html)
+    def test_head_to_head_is_the_shared_log(self):
+        # the team page's log from the first team's side (SAC): colored cells, no pills
+        h = self.html[self.html.index('id="mx-h2h"'):]
+        h = h[:h.index('</section>')]
+        self.assertIn('From the Kings side.', h)
+        self.assertIn('11/20/26', h)
+        self.assertIn('<td class="mx-lc"><span class="nw">25-31</span></td>', h)   # SAC lost the 1Q: transparent
+        self.assertIn('<td class="mx-lc res-over"><span class="nw">50.5</span></td>', h)
+        self.assertIn('<td class="mx-lf"><span class="nw">99-110</span></td>', h)   # SAC's score first
+        self.assertNotIn('mx-tag', h)
 
-    def test_game_logs_last_six_and_more_link(self):
-        self.assertIn('id="mx-logs"', self.html)
-        self.assertEqual(self.html.count('#tmLog'), 2)
+    def test_game_logs_five_then_show_more(self):
+        h = self.html[self.html.index('id="mx-logs"'):]
+        h = h[:h.index('</section>')]
+        self.assertEqual(h.count('Full game log'), 2)
+        self.assertIn('data-mx-more="lg-more-0">Show 3 more</button>', h)   # 8 games: 5, then 3 more
+        self.assertNotIn('mx-tag', h)
 
     def test_never_met_head_to_head(self):
         html = run(f'console.log(JSON.stringify(R.page({json.dumps(ctx({"2026-11-29": [g(3, "sac", "bos", "pre", "2026-11-29T23:00:00Z")]}))}, "bos", "sac").html))')
@@ -236,9 +257,17 @@ class ScoringTest(unittest.TestCase):
         c = ctx(games)
         c['odds'] = {'2026-11-29': {'games': [{'away': 'sac', 'home': 'bos', 'best': {'1q': {'total': {'line': 55.5, 'over': -110, 'under': -110}}}, 'books': {}}]}}
         html = run(f'console.log(JSON.stringify(R.page({json.dumps(c)}, "bos", "sac").html))')
-        self.assertIn('SAC away + BOS home scoring</span><b>58.0</b>', html)   # 30 on the road + 28 at home
-        self.assertIn('Tonight&rsquo;s total</span><b>55.5</b>', html)
+        # Offense vs. Defense (default): averages, never sums
+        # SAC (30 scored away + 20 BOS allows at home) / 2 = 25.0; BOS (28 + 20 SAC allows away) / 2 = 24.0
+        self.assertIn('SAC projection<small>(30.0 SAC away scored + 20.0 BOS home allowed) / 2</small></span><b class="">25.0</b>', html)
+        self.assertIn('BOS projection<small>', html)
+        self.assertIn('Projected total</span><b class="">49.0</b>', html)
+        self.assertIn('Posted total</span><b class="">55.5</b>', html)
+        self.assertIn('<b class="mx-cool">-6.5</b>', html)
+        # Offensive Scoring by Segment: the sum, as before
+        self.assertIn('SAC away + BOS home scoring</span><b class="">58.0</b>', html)
         self.assertIn('<b class="mx-warm">+2.5</b>', html)
+        self.assertNotIn('mx-bar', html[html.index('id="mx-scoring"'):])
         self.assertIn('Points scored', html)
         self.assertIn('Points allowed', html)
         self.assertIn('Margin', html)

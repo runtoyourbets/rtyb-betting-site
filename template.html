@@ -3987,6 +3987,60 @@ __THEME_HEAD__
   }
   /* team pages' "Next game": only the rows (and cards, tiles) the next game fits */
   [data-tsf="next"] .sx-row:not(.sx-colhead):not(.sx-fit), [data-tsf="next"] .sx-card.sx-nofit, [data-tsf="next"] .sx-tile:not(.sx-fit) { display: none; }
+  .mx-page .mx-tsub { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 8px; }
+  .mx-page .mx-tsub .mx-pills { justify-content: flex-start; }
+  /* ---- Matchup pages (Chris, Nov 30) ---- */
+  /* team names, opponents and dates: plain text, never purple links */
+  .mx-page a.gm-team, .tp2-page a.gm-team { color: inherit; text-decoration: none; }
+  .mx-page a.gm-team:hover, .tp2-page a.gm-team:hover { text-decoration: underline; }
+  /* the "Matchup" link: a quiet button */
+  .mx-page .mu-link, .tp2-page .mu-link, .mx-page .mx-btn { display: inline-flex; align-items: center; min-height: 32px; padding: 4px 12px; border: 1px solid var(--card-border); border-radius: 8px; color: var(--text); text-decoration: none; background: var(--cell); }
+  .mx-page .mu-link:hover, .tp2-page .mu-link:hover { border-color: var(--text-muted); text-decoration: none; }
+  /* Odds: large cells, the sportsbook logo and the odds (the Odds page's Big Numbers size) */
+  .mx-bigtbl td.mx-big .cell { min-height: var(--book-tile-sq); padding: 8px 6px; }
+  .mx-bigtbl td.mx-big .cell.mx-bigc { display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 10px; }
+  .mx-bigo { display: flex; flex-direction: column; align-items: center; }
+  .mx-bigbk { display: inline-flex; flex: none; }
+  .mx-bigbk img { width: 22px; height: 22px; border-radius: 5px; }
+  .mx-bigtbl .ob-ln { font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-num); }
+  .mx-bigtbl + .mx-bigtbl { margin-top: 10px; }
+  /* 4 segment cards (Side by Side, Scoring): one row on desktop (2 x 2 when they don't fit), phones one card + a toggle */
+  .mx-segcards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; align-items: start; }
+  .mx-mob { display: none; }
+  @media (min-width: 701px) {
+    .mx-segcards > [data-mx-pane][hidden] { display: block; }
+    .mx-segcards.mx-n4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  @media (min-width: 701px) and (max-width: 1100px) { .mx-segcards.mx-n4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 700px) { .mx-segcards { grid-template-columns: minmax(0, 1fr); } .mx-mob { display: contents; } }
+  .mx-sbc { padding: 12px 14px; }
+  .mx-sbc .mx-h3 { margin: 0 0 8px; }
+  .mx-sb2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+  .mx-sbh { padding: 0 0 6px; border-bottom: 1px solid var(--border-soft); }
+  .mx-sbh > :last-child { justify-self: end; }
+  .mx-sbr { padding: 8px 0; border-bottom: 1px solid var(--border-soft); }
+  .mx-sbr:last-child { border-bottom: 0; }
+  .mx-sbl { margin: 0 0 4px; color: var(--text-muted); }
+  .mx-sv { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .mx-sv + .mx-sv { text-align: right; align-items: flex-end; }
+  .mx-svm { font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-num); color: var(--text); }
+  .mx-svs { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
+  .mx-scl { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--border-soft); }
+  .mx-scl:last-child { border-bottom: 0; }
+  .mx-scn { display: flex; flex-direction: column; gap: 2px; font-family: var(--ff-body); font-size: var(--fs-body); color: var(--text); }
+  .mx-scn small { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
+  .mx-scl b { font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-num); color: var(--text); white-space: nowrap; }
+  .mx-scl b.mx-warm { color: var(--text); background: var(--warm-bg); box-shadow: inset 0 0 0 1px var(--warm-line); padding: 1px 8px; border-radius: 6px; }
+  .mx-scl b.mx-cool { color: var(--text); background: var(--cool-bg); box-shadow: inset 0 0 0 1px var(--cool-line); padding: 1px 8px; border-radius: 6px; }
+  .mx-tdesc { margin: 0 0 10px; }
+  .mx-ttype { margin: 0 0 4px; font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); color: var(--text); }
+  .mx-side { margin: 0 0 8px; }
+  /* no sideways scrolling on phones: tables fit, cards stack */
+  @media (max-width: 480px) {
+    .mx-bigtbl td.mx-big .cell { padding: 6px 2px; }
+    .mx-bigtbl td.mx-big .cell.mx-bigc { flex-direction: column; gap: 2px; }
+    .mx-bigbk img { width: 18px; height: 18px; }
+  }
 </style>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
