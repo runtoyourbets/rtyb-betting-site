@@ -528,7 +528,7 @@
         var x0 = a[sel.id], p = pctOf(sel, x0), tone = edgeOf(sel, x0);
         var mark = lineShortSit(a) ? '<sup class="st-mark">&dagger;</sup>' : '';
         if (lineShortSit(a)) MARKED = true;
-        var h = labelCell(row, a, tone) + '<td class="num mono">' + (a.gp || '-') + perTeam(a) + '</td>';
+        var h = labelCell(row, a, tone).replace(/<\/td>$/, perTeam(a) + '</td>');   // no GP column (Chris, Nov 29)
         h += '<td class="num mono sit-sel">' + recTxt(sel, x0) + mark + '</td>' +
           '<td class="num"><div class="pct-cell' + (tone > 0 ? ' edge-pos' : tone < 0 ? ' edge-neg' : '') + '"><div class="pct-bar"><span style="width:' + (p || 0) + '%"></span></div><span class="pct-num mono">' + (p == null ? '-' : p + '%') + '</span></div></td>' +
           (isSu ? '<td class="num mono">' + (tieOf(x0) == null ? '-' : tieOf(x0) + '%') + '</td>' : '') +
@@ -536,10 +536,10 @@
         return h;
       }
       var MARKED = false;
-      var ncol = 5 + (isSu ? 1 : 0);
+      var ncol = 4 + (isSu ? 1 : 0);
       // fixed column widths, so every group's card lines up
-      var cols = '<colgroup><col class="sc-l"><col class="sc-gp"><col class="sc-rec"><col class="sc-pct">' + (isSu ? '<col class="sc-tie">' : '') + '<col class="sc-u"></colgroup>';
-      var thead = '<tr><th class="sit-label">Split</th><th class="num">GP</th><th class="num">' + esc(sel.head) + '</th><th class="num">' + esc(sel.pctHead) +
+      var cols = '<colgroup><col class="sc-l"><col class="sc-rec"><col class="sc-pct">' + (isSu ? '<col class="sc-tie">' : '') + '<col class="sc-u"></colgroup>';
+      var thead = '<tr><th class="sit-label">Split</th><th class="num">' + esc(sel.head) + '</th><th class="num">' + esc(sel.pctHead) +
         '</th>' + (isSu ? '<th class="num">Tie %</th>' : '') + '<th class="num">Units</th></tr>';
       function mobRows(G) {
         return G.rows.map(function(x) {
@@ -550,7 +550,7 @@
             '<div class="sit-mbody"><p class="sit-mname">' + esc(lab(x.row, k)) + '</p>' +
               '<div class="pct-cell' + (tone > 0 ? ' edge-pos' : tone < 0 ? ' edge-neg' : '') + '"><div class="pct-bar"><span style="width:' + (p || 0) + '%"></span></div><span class="pct-num mono">' + (p == null ? '-' : p + '%') + '</span></div>' +
               '<div class="sit-m3">' + markets.map(function(m) { var xx = a[m.id]; return '<div><b>' + esc(m.label) + '</b><span class="mono">' + recTxt(m, xx) + '</span>' + unitsOf(m, xx, edgeOf(m, xx)) + '</div>'; }).join('') + '</div>' +
-              '<div class="sit-mfoot">' + a.gp + (a.gp > a.games ? ' team-games' : ' game' + (a.gp === 1 ? '' : 's')) + (lineShortSit(a) ? '<sup class="st-mark">&dagger;</sup>' : '') + '</div></div></details>';
+              (lineShortSit(a) ? '<div class="sit-mfoot"><sup class="st-mark">&dagger;</sup></div>' : '') + '</div></details>';
         }).join('');
       }
       var tip = esc(REG.foot || 'Records count every game; units count only games with saved closing odds, 1 unit at the closing price (spreads and totals at -110 when only the line was saved).') +
