@@ -19700,10 +19700,10 @@
     "market": "ml",
     "side": "away",
     "line": null,
-    "price": 102,
+    "price": 100,
     "title": "Nuggets 1Q ML",
-    "est": 0.5721,
-    "edge": 0.0771,
+    "est": 0.5752,
+    "edge": 0.0752,
     "agree": 3,
     "sample": 18,
     "tier": "A",
@@ -19730,6 +19730,52 @@
     "status": "pending",
     "units": null,
     "streakTeamName": "Nuggets"
+   },
+   {
+    "id": "nba|401910064|1q|ml|away",
+    "game": "nba|401910064",
+    "date": "2026-11-30",
+    "sport": "nba",
+    "label": "NBA",
+    "slug": "nba",
+    "start": "2026-12-01T00:30Z",
+    "seg": "1q",
+    "segTag": "1Q",
+    "matchup": "Lakers @ Rockets",
+    "href": "nba/matchups/",
+    "market": "ml",
+    "side": "away",
+    "line": null,
+    "price": 150,
+    "title": "Lakers 1Q ML",
+    "est": 0.4719,
+    "edge": 0.0719,
+    "agree": 3,
+    "sample": 18,
+    "tier": "A",
+    "tags": [
+     "Dog Hunter"
+    ],
+    "streak": 3,
+    "streakTeam": "lal",
+    "angles": [
+     [
+      "Lakers 1Q ML on the road",
+      "8-1-1"
+     ],
+     [
+      "Lakers 1Q ML, last 8",
+      "6-1-1"
+     ],
+     [
+      "Lakers 1Q ML, season",
+      "14-4-2"
+     ]
+    ],
+    "info": null,
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "Lakers"
    },
    {
     "id": "nba|401910066|1q|ml|home",
@@ -19792,10 +19838,10 @@
     "market": "ats",
     "side": "home",
     "line": 4.5,
-    "price": -113,
+    "price": -115,
     "title": "Bucks 1Q +4.5",
-    "est": 0.5958,
-    "edge": 0.0653,
+    "est": 0.5984,
+    "edge": 0.0635,
     "agree": 4,
     "sample": 21,
     "tier": "A",
@@ -19827,99 +19873,6 @@
     "status": "pending",
     "units": null,
     "streakTeamName": "Bucks"
-   },
-   {
-    "id": "nba|401910064|1q|ml|away",
-    "game": "nba|401910064",
-    "date": "2026-11-30",
-    "sport": "nba",
-    "label": "NBA",
-    "slug": "nba",
-    "start": "2026-12-01T00:30Z",
-    "seg": "1q",
-    "segTag": "1Q",
-    "matchup": "Lakers @ Rockets",
-    "href": "nba/matchups/",
-    "market": "ml",
-    "side": "away",
-    "line": null,
-    "price": 136,
-    "title": "Lakers 1Q ML",
-    "est": 0.4867,
-    "edge": 0.063,
-    "agree": 3,
-    "sample": 18,
-    "tier": "A",
-    "tags": [
-     "Dog Hunter"
-    ],
-    "streak": 3,
-    "streakTeam": "lal",
-    "angles": [
-     [
-      "Lakers 1Q ML on the road",
-      "8-1-1"
-     ],
-     [
-      "Lakers 1Q ML, last 8",
-      "6-1-1"
-     ],
-     [
-      "Lakers 1Q ML, season",
-      "14-4-2"
-     ]
-    ],
-    "info": null,
-    "status": "pending",
-    "units": null,
-    "streakTeamName": "Lakers"
-   },
-   {
-    "id": "nba|401910064|1q|ats|away",
-    "game": "nba|401910064",
-    "date": "2026-11-30",
-    "sport": "nba",
-    "label": "NBA",
-    "slug": "nba",
-    "start": "2026-12-01T00:30Z",
-    "seg": "1q",
-    "segTag": "1Q",
-    "matchup": "Lakers @ Rockets",
-    "href": "nba/matchups/",
-    "market": "ats",
-    "side": "away",
-    "line": 1.5,
-    "price": 100,
-    "title": "Lakers 1Q +1.5",
-    "est": 0.563,
-    "edge": 0.063,
-    "agree": 3,
-    "sample": 20,
-    "tier": "A",
-    "tags": [
-     "Dog Hunter",
-     "Streak Rider"
-    ],
-    "streak": 5,
-    "streakTeam": "lal",
-    "angles": [
-     [
-      "Lakers 1Q ATS at +1.5 on the road",
-      "9-1"
-     ],
-     [
-      "Lakers 1Q ATS at +1.5, last 8",
-      "7-1"
-     ],
-     [
-      "Lakers 1Q ATS at +1.5, season",
-      "16-4"
-     ]
-    ],
-    "info": "Lakers avg 1Q margin on the road: +8.2",
-    "status": "pending",
-    "units": null,
-    "streakTeamName": "Lakers"
    },
    {
     "id": "nba|401910065|1q|ml|away",
@@ -19970,6 +19923,53 @@
     "status": "pending",
     "units": null,
     "streakTeamName": "Celtics"
+   },
+   {
+    "id": "nba|401910064|1q|ats|away",
+    "game": "nba|401910064",
+    "date": "2026-11-30",
+    "sport": "nba",
+    "label": "NBA",
+    "slug": "nba",
+    "start": "2026-12-01T00:30Z",
+    "seg": "1q",
+    "segTag": "1Q",
+    "matchup": "Lakers @ Rockets",
+    "href": "nba/matchups/",
+    "market": "ats",
+    "side": "away",
+    "line": 2.5,
+    "price": -112,
+    "title": "Lakers 1Q +2.5",
+    "est": 0.58,
+    "edge": 0.0517,
+    "agree": 3,
+    "sample": 20,
+    "tier": "B",
+    "tags": [
+     "Dog Hunter",
+     "Streak Rider"
+    ],
+    "streak": 5,
+    "streakTeam": "lal",
+    "angles": [
+     [
+      "Lakers 1Q ATS at +2.5 on the road",
+      "9-1"
+     ],
+     [
+      "Lakers 1Q ATS at +2.5, last 8",
+      "7-1"
+     ],
+     [
+      "Lakers 1Q ATS at +2.5, season",
+      "16-4"
+     ]
+    ],
+    "info": "Lakers avg 1Q margin on the road: +8.2",
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "Lakers"
    },
    {
     "id": "ncaab|401920687|1h|ats|away",
@@ -20065,6 +20065,56 @@
     "streakTeamName": "Utah"
    },
    {
+    "id": "nba|401910063|1q|total|over",
+    "game": "nba|401910063",
+    "date": "2026-11-30",
+    "sport": "nba",
+    "label": "NBA",
+    "slug": "nba",
+    "start": "2026-12-01T00:30Z",
+    "seg": "1q",
+    "segTag": "1Q",
+    "matchup": "Thunder @ Nets",
+    "href": "nba/matchups/",
+    "market": "total",
+    "side": "over",
+    "line": 54.5,
+    "price": -102,
+    "title": "1Q Over 54.5",
+    "est": 0.5433,
+    "edge": 0.0384,
+    "agree": 5,
+    "sample": 20,
+    "tier": "C",
+    "tags": [
+     "Over Lover"
+    ],
+    "streak": -3,
+    "streakTeam": "okc",
+    "angles": [
+     [
+      "Nets 1Q overs, last 8 (54.5)",
+      "7-1"
+     ],
+     [
+      "Thunder 1Q overs on the road (54.5)",
+      "9-3"
+     ],
+     [
+      "Thunder 1Q overs, season (54.5)",
+      "13-7"
+     ],
+     [
+      "Nets 1Q overs, season (54.5)",
+      "12-7"
+     ]
+    ],
+    "info": "Avg 1Q total in their games: Nets 56.3 \u00b7 Thunder 56.4",
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "Thunder"
+   },
+   {
     "id": "ncaab|401925881|1h|ml|home",
     "game": "ncaab|401925881",
     "date": "2026-11-30",
@@ -20151,102 +20201,6 @@
     "status": "pending",
     "units": null,
     "streakTeamName": "Celtics"
-   },
-   {
-    "id": "nba|401910063|1q|total|over",
-    "game": "nba|401910063",
-    "date": "2026-11-30",
-    "sport": "nba",
-    "label": "NBA",
-    "slug": "nba",
-    "start": "2026-12-01T00:30Z",
-    "seg": "1q",
-    "segTag": "1Q",
-    "matchup": "Thunder @ Nets",
-    "href": "nba/matchups/",
-    "market": "total",
-    "side": "over",
-    "line": 54.5,
-    "price": -108,
-    "title": "1Q Over 54.5",
-    "est": 0.5519,
-    "edge": 0.0327,
-    "agree": 5,
-    "sample": 20,
-    "tier": "C",
-    "tags": [
-     "Over Lover"
-    ],
-    "streak": -3,
-    "streakTeam": "okc",
-    "angles": [
-     [
-      "Nets 1Q overs, last 8 (54.5)",
-      "7-1"
-     ],
-     [
-      "Thunder 1Q overs on the road (54.5)",
-      "9-3"
-     ],
-     [
-      "Thunder 1Q overs, season (54.5)",
-      "13-7"
-     ],
-     [
-      "Nets 1Q overs, season (54.5)",
-      "12-7"
-     ]
-    ],
-    "info": "Avg 1Q total in their games: Nets 56.3 \u00b7 Thunder 56.4",
-    "status": "pending",
-    "units": null,
-    "streakTeamName": "Thunder"
-   },
-   {
-    "id": "nba|401910062|1h|ats|away",
-    "game": "nba|401910062",
-    "date": "2026-11-30",
-    "sport": "nba",
-    "label": "NBA",
-    "slug": "nba",
-    "start": "2026-12-01T00:00Z",
-    "seg": "1h",
-    "segTag": "1H",
-    "matchup": "Nuggets @ Pistons",
-    "href": "nba/matchups/",
-    "market": "ats",
-    "side": "away",
-    "line": 0.5,
-    "price": -102,
-    "title": "Nuggets 1H +0.5",
-    "est": 0.536,
-    "edge": 0.031,
-    "agree": 3,
-    "sample": 18,
-    "tier": "C",
-    "tags": [
-     "Dog Hunter"
-    ],
-    "streak": 1,
-    "streakTeam": "den",
-    "angles": [
-     [
-      "Pistons\u2019s opponents 1H ATS at +0.5, Pistons at home",
-      "7-1"
-     ],
-     [
-      "Nuggets 1H ATS at +0.5 on the road",
-      "8-2"
-     ],
-     [
-      "Nuggets 1H ATS at +0.5, season",
-      "10-8"
-     ]
-    ],
-    "info": "Nuggets avg 1H margin on the road: +4.8",
-    "status": "pending",
-    "units": null,
-    "streakTeamName": "Nuggets"
    }
   ]
  }
