@@ -172,7 +172,7 @@
    }
   ],
   "lead": "nba:401910066",
-  "motd": null
+  "motd": "nhl:2026020432"
  },
  "nba": {
   "codes": [
@@ -307,7 +307,7 @@
    }
   ],
   "lead": "ncaab:401911280",
-  "motd": null
+  "motd": "ncaab:401911280"
  },
  "ncaaf": {
   "codes": [
@@ -452,6 +452,6 @@
    }
   ],
   "lead": "nhl:2026020430",
-  "motd": null
+  "motd": "nhl:2026020432"
  }
 }
