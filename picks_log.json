@@ -19045,8 +19045,8 @@
      ]
     ],
     "info": "Avg 1H total in their games: Kings 118.5 \u00b7 Timberwolves 110.8",
-    "status": "pending",
-    "units": null,
+    "status": "W",
+    "units": 0.8929,
     "streakTeamName": "Kings"
    },
    {
@@ -19630,8 +19630,8 @@
      ]
     ],
     "info": null,
-    "status": "pending",
-    "units": null,
+    "status": "W",
+    "units": 0.3846,
     "streakTeamName": "Timberwolves"
    },
    {

@@ -4,8 +4,8 @@
   "updated": "2026-11-22T23:33:26Z"
  },
  "nba": {
-  "hash": "bb13bfaa60abb52eabf0b3fd9e01055ee0be4b6c",
-  "updated": "2026-11-30T03:02:34Z"
+  "hash": "da9aa9f31a798296892d9a1271986c150141e079",
+  "updated": "2026-11-30T03:23:12Z"
  },
  "ncaab": {
   "hash": "e636d0694a83723360d68b176597c82574399bc1",
@@ -25,12 +25,12 @@
  },
  "pages": {
   "/": {
-   "hash": "132d579c6ebae9051a9d049c068b358e132858c1",
-   "updated": "2026-11-30T03:02:34Z"
+   "hash": "bc37b8910e9d575937199b9f3e28b941beade50a",
+   "updated": "2026-11-30T03:23:12Z"
   },
   "college-basketball/": {
-   "hash": "7f7eadc812665d5230af55b02718dcf571d30af1",
-   "updated": "2026-11-30T02:42:33Z"
+   "hash": "518d0bc241bf7f40eabb05e0e1bcb46368fd6cf3",
+   "updated": "2026-11-30T03:23:12Z"
   },
   "college-football/": {
    "hash": "8be7b468d47db7abb17bfbd753d9d55a3c7cccf0",
@@ -45,12 +45,12 @@
    "updated": "2026-11-30T02:08:02Z"
   },
   "nfl/": {
-   "hash": "6d2e3c236e7e8c4e3266d97a47c5cdfc13c2a89e",
-   "updated": "2026-11-30T03:02:34Z"
+   "hash": "442328fdb673d60a86f815bd71f60e4739d053c4",
+   "updated": "2026-11-30T03:23:12Z"
   },
   "nhl/": {
-   "hash": "b3a3fa0b5731cad2ab7c38067085ecdbc72b23d5",
-   "updated": "2026-11-30T02:42:33Z"
+   "hash": "28b927cc55ab004687b5e2ef43a4375437bfef91",
+   "updated": "2026-11-30T03:23:12Z"
   },
   "wnba/": {
    "hash": "9d4790ccf997cc41a0100c4efbc5ff5192018c30",
