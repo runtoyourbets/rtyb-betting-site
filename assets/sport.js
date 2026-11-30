@@ -4865,7 +4865,7 @@
     return '<div class="st-card sk-card sk-top"><div class="st-head"><h4>Hottest Run</h4></div><div class="sk-topc">' +
       '<span class="sk-len sk-topn ' + heatCls(s.n) + '">' + s.n + '</span>' +
       '<div class="sk-topb"><div class="sk-topt">' + teamLink(s.t, badge(s.t, 32) + '<span class="sk-topname">' + esc(skFull(s.t)) + '</span>') + '</div>' +
-      '<p class="sk-topw">' + esc(skWhat(s)) + ' &middot; ' + s.n + ' straight</p>' +
+      '<p class="sk-topw">' + esc(skWhat(s)) + '</p>' +   // the count is the chip (Chris, Nov 29)
       '<dl class="sk-topr"><dt>' + esc(mk + ' this season') + '</dt><dd>' + esc(skFull(s.t)) + ' ' + esc(skRecord(s.t, s)) + '</dd>' +
       '<dt>Opponent</dt><dd>' + esc(skFull(opp)) + ' ' + esc(skRecord(opp, s)) + '</dd></dl>' +
       '<div class="sk-topg"><span>' + esc(when) + '</span>' +

@@ -567,7 +567,7 @@ def top_card(sport, x, now_utc, root):
     return (f'<div class="st-card sk-card sk-top"><div class="st-head"><h4>{icons.sport_icon(sport.sp)}{esc(sport.label)} &middot; Hottest Run</h4></div><div class="sk-topc">'
             f'<span class="sk-len sk-topn {front.heat_cls(st["n"])}">{st["n"]}</span><div class="sk-topb">'
             f'<div class="sk-topt">{sport.link(slug, sport.badge(slug, 32, root) + "<span class=sk-topname>" + esc(sport.full_name(slug)) + "</span>", root, "sk2-team")}</div>'
-            f'<p class="sk-topw">{esc(run)} &middot; {st["n"]} straight</p>'
+            f'<p class="sk-topw">{esc(run)}</p>'   # the count is the chip (Chris, Nov 29)
             f'<dl class="sk-topr"><dt>{esc(mk)} this season</dt><dd>{esc(sport.full_name(slug))} {esc(rec(slug))}</dd>'
             f'<dt>Opponent</dt><dd>{esc(sport.full_name(opp))} {esc(rec(opp))}</dd></dl>'
             f'<div class="sk-topg"><span>{when}</span>'
