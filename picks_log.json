@@ -19986,10 +19986,10 @@
     "market": "ats",
     "side": "away",
     "line": 25.5,
-    "price": -105,
+    "price": -110,
     "title": "Rider 1H +25.5",
-    "est": 0.5607,
-    "edge": 0.0485,
+    "est": 0.5696,
+    "edge": 0.0458,
     "agree": 4,
     "sample": 9,
     "tier": "C",
@@ -20166,31 +20166,35 @@
     "href": "nba/matchups/",
     "market": "ats",
     "side": "away",
-    "line": 0.5,
-    "price": -102,
-    "title": "Nuggets 1H +0.5",
-    "est": 0.536,
-    "edge": 0.031,
-    "agree": 3,
+    "line": 1.5,
+    "price": -118,
+    "title": "Nuggets 1H +1.5",
+    "est": 0.5736,
+    "edge": 0.0323,
+    "agree": 4,
     "sample": 18,
     "tier": "C",
     "tags": [
      "Dog Hunter"
     ],
-    "streak": 1,
+    "streak": 2,
     "streakTeam": "den",
     "angles": [
      [
-      "Pistons\u2019s opponents 1H ATS at +0.5, Pistons at home",
+      "Nuggets 1H ATS at +1.5 on the road",
+      "9-1"
+     ],
+     [
+      "Pistons\u2019s opponents 1H ATS at +1.5, Pistons at home",
       "7-1"
      ],
      [
-      "Nuggets 1H ATS at +0.5 on the road",
-      "8-2"
+      "Nuggets 1H ATS at +1.5, last 8",
+      "5-3"
      ],
      [
-      "Nuggets 1H ATS at +0.5, season",
-      "10-8"
+      "Nuggets 1H ATS at +1.5, season",
+      "11-7"
      ]
     ],
     "info": "Nuggets avg 1H margin on the road: +4.8",
