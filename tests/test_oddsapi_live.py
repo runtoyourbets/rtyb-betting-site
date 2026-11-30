@@ -209,3 +209,34 @@ class SeasonFilesOnly(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class CollegeFootballAhead(unittest.TestCase):
+    """Chris, Nov 30 2026: college football's next two weeks get odds as soon
+    as the books post them (every 6 hours, every book), not 36 hours out."""
+
+    def test_window_is_two_weeks_for_college_football_only(self):
+        self.assertEqual(F.window('ncaaf'), timedelta(days=14))
+        self.assertEqual(U.ahead_days('ncaaf'), 14)
+        for sport in ('nfl', 'nba', 'ncaab', 'nhl'):
+            self.assertEqual(F.window(sport), F.LOOKAHEAD)
+            self.assertEqual(U.ahead_days(sport), U.LOOKAHEAD_DAYS)
+
+    def test_game_days_out_pulled_every_six_hours_on_any_run(self):
+        start = NOW + timedelta(days=5)
+        self.assertTrue(F.due(None, start, NOW, hourly=False))   # never pulled: this run
+        rec = {'pulled': (NOW - timedelta(hours=2)).isoformat()}
+        self.assertFalse(F.due(rec, start, NOW, hourly=True))    # pulled 2 hours ago: wait
+        rec = {'pulled': (NOW - timedelta(hours=6)).isoformat()}
+        self.assertTrue(F.due(rec, start, NOW, hourly=False))
+
+    def test_inside_36_hours_keeps_the_hourly_rule(self):
+        start = NOW + timedelta(hours=10)
+        self.assertFalse(F.due(None, start, NOW, hourly=False))
+        self.assertTrue(F.due(None, start, NOW, hourly=True))
+
+    def test_days_out_asks_every_book(self):
+        books = F.ahead_books('ncaaf')
+        self.assertEqual(len(books), len(set(books)))
+        self.assertTrue(set(A.BOOKS) <= set(books) and set(A.LIVE_BOOKS['ncaaf']) <= set(books))
+        self.assertEqual(A.regions(books), 2)

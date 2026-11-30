@@ -77,6 +77,13 @@ PARTNER_CODE = 'rtyb'
 GAP = 5.5            # seconds between requests (limit is one per 5s)
 TRIES = 3            # per bet type per run
 LOOKAHEAD_DAYS = 7   # games this far out get odds
+# sports that look further ahead (Chris, Nov 30 2026: college football's
+# next two weeks are on the board early); fetch_odds_theoddsapi.AHEAD matches
+AHEAD_DAYS = {'ncaaf': 14}
+
+
+def ahead_days(sport):
+    return AHEAD_DAYS.get(sport, LOOKAHEAD_DAYS)
 TEAMS_MAX_AGE = timedelta(days=7)
 SOURCES_MAX_AGE = timedelta(days=1)
 
@@ -228,7 +235,7 @@ def upcoming_nhl(now):
 
 
 def upcoming_games(sport, now):
-    """RTYB games that haven't started and start within the lookahead."""
+    """RTYB games that haven't started and start within the sport's lookahead (ahead_days)."""
     if sport == 'nhl':
         return upcoming_nhl(now)
     d = os.path.join(ROOT, 'data_seed', 'games', sport)
@@ -239,7 +246,7 @@ def upcoming_games(sport, now):
     for name in seasons:
         for g in (read_json(os.path.join(d, name), {}).get('games') or {}).values():
             start = parse_time(g.get('start'))
-            if start and now < start <= now + timedelta(days=LOOKAHEAD_DAYS) and g.get('away') and g.get('home'):
+            if start and now < start <= now + timedelta(days=ahead_days(sport)) and g.get('away') and g.get('home'):
                 out.append(dict(g, _start=start))
     return out
 

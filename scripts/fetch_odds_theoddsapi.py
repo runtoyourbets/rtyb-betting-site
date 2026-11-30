@@ -26,6 +26,10 @@ Cadence (refresh.yml, every 10 minutes):
     show that starts in the next 36 hours
   every run: the closing capture, games starting in the next 20 minutes not
     pulled in the last 15
+  every run, sports in AHEAD (college football: 14 days): games past the 36
+    hours not pulled in the last AHEAD_GAP (6 hours), from every book in
+    BOOKS and the sport's LIVE_BOOKS (2 regions), so next week's lines are up
+    as soon as the books post them
 Only the markets probe.json shows live for the sport (first segments plus the
 full game's h2h / spreads / totals, every sport), only games that
 haven't started, only in-season sports and Division I / FBS college games.
@@ -84,6 +88,8 @@ STATUS = os.path.join(A.OUT_DIR, 'status.json')
 BREAKS = os.path.join(A.OUT_DIR, 'breaks.json')
 UNABATED_DIR = os.path.join(A.ROOT, 'data_feed', 'unabated')
 LOOKAHEAD = timedelta(hours=36)
+AHEAD = {'ncaaf': timedelta(days=U.AHEAD_DAYS['ncaaf'])}   # sports that look further ahead
+AHEAD_GAP = timedelta(hours=6)          # ...pulling games past LOOKAHEAD this often
 CLOSE_WINDOW = timedelta(minutes=20)   # the closing capture: games starting this soon...
 CLOSE_GAP = timedelta(minutes=15)      # ...not pulled this recently
 MONTHLY_BUDGET = 150_000
@@ -159,19 +165,37 @@ def live_keys(sport):
 
 
 def shown_games(sport, now):
-    """Games we show that haven't started and start within LOOKAHEAD
+    """Games we show that haven't started and start within window(sport)
     (college: involving a Division I / FBS team)."""
-    games = [g for g in U.upcoming_games(sport, now) if g['_start'] <= now + LOOKAHEAD]
+    games = [g for g in U.upcoming_games(sport, now) if g['_start'] <= now + window(sport)]
     if sport in sports.COLLEGE:
         league = sports.league_slugs(sport, U.read_json(os.path.join(A.ROOT, 'data_seed', 'teams', sport + '.json'), {}).get('teams') or [])
         games = [g for g in games if g['away'] in league or g['home'] in league]
     return games
 
 
+def window(sport):
+    return AHEAD.get(sport, LOOKAHEAD)
+
+
+def ahead(start, now):
+    """A game past the usual 36 hours (only sports in AHEAD have these)."""
+    return start - now > LOOKAHEAD
+
+
+def ahead_books(sport):
+    """Every book we know for a game days out: the sport's LIVE_BOOKS, then BOOKS."""
+    return tuple(dict.fromkeys(A.LIVE_BOOKS[sport] + A.BOOKS))
+
+
 def due(rec, start, now, hourly):
-    """Whether this run pulls the game: the hourly pull, or the closing capture."""
+    """Whether this run pulls the game: the hourly pull, the closing capture,
+    or (past LOOKAHEAD) not pulled in the last AHEAD_GAP."""
     if start <= now:
         return False
+    if ahead(start, now):
+        pulled = A.parse((rec or {}).get('pulled'))
+        return not pulled or now - pulled >= AHEAD_GAP
     if hourly:
         return True
     pulled = A.parse((rec or {}).get('pulled'))
@@ -215,7 +239,7 @@ def pull_sport(sport, now, hourly):
               f"{len(gaps)} game{'s' if len(gaps) != 1 else ''} starting within {SAFETY_HOURS} hours: "
               f"{', '.join(g['away'] + ' @ ' + g['home'] for g in gaps[:5])})")
     if todo and keys:
-        events = A.events(sport, now, now + LOOKAHEAD)   # free
+        events = A.events(sport, now, now + window(sport))   # free
         pairs, missed = A.match(sport, events, [{k: v for k, v in g.items() if k != '_start'} for g in todo])
         unmatched = sorted(f"{e.get('away_team')} @ {e.get('home_team')}" for e in missed
                            if (A.parse(e.get('commence_time')) or now) > now)
@@ -223,11 +247,12 @@ def pull_sport(sport, now, hourly):
             if (A.parse(e.get('commence_time')) or now) <= now:   # skip events already started
                 continue
             away_name, home_name = (e['home_team'], e['away_team']) if flipped else (e['away_team'], e['home_team'])
-            data = A.event_odds(sport, e['id'], [k for _, _, k in keys], books)
+            use = ahead_books(sport) if ahead(A.parse(g.get('start')) or now, now) else books
+            data = A.event_odds(sport, e['id'], [k for _, _, k in keys], use)
             if not data:
                 status['failed'] += 1
                 continue
-            lines, rows = B.closing(sport, data.get('bookmakers'), keys, away_name, home_name, books)
+            lines, rows = B.closing(sport, data.get('bookmakers'), keys, away_name, home_name, use)
             key = f"{g['date']}|{g['away']}|{g['home']}"
             rec = games_doc.setdefault(key, {'date': g['date'], 'away': g['away'], 'home': g['home'], 'segments': {}})
             rec.update(start=g.get('start'), event=e['id'], pulled=now.isoformat(timespec='seconds'))
@@ -243,7 +268,8 @@ def pull_sport(sport, now, hourly):
     old = U.read_json(path, {})
     if any(old.get(k) != v for k, v in new.items() if k != 'status') or status['pulled']:
         U.write_json(path, dict(new, updated=now.isoformat(timespec='seconds')))
-    print(f"{sport}: {len(games)} games in the next 36 hours, {len(todo)} due, {status['pulled']} pulled, "
+    hours = int(window(sport).total_seconds() // 3600)
+    print(f"{sport}: {len(games)} games in the next {hours} hours, {len(todo)} due, {status['pulled']} pulled, "
           f"{status['failed']} failed, {len(unmatched)} unmatched events")
 
 
