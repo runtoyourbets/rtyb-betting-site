@@ -102,7 +102,7 @@
    },
    {
     "label": "NBA · Los Angeles Lakers at Houston Rockets · 7:30 PM ET",
-    "trends": 27,
+    "trends": 28,
     "value": "nba:401910064"
    },
    {
@@ -167,7 +167,7 @@
    },
    {
     "label": "NBA · New Orleans Pelicans at Sacramento Kings · 10:00 PM ET",
-    "trends": 17,
+    "trends": 16,
     "value": "nba:401910067"
    }
   ],
@@ -204,7 +204,7 @@
    },
    {
     "label": "Los Angeles Lakers at Houston Rockets · 7:30 PM ET",
-    "trends": 27,
+    "trends": 28,
     "value": "nba:401910064"
    },
    {
@@ -224,7 +224,7 @@
    },
    {
     "label": "New Orleans Pelicans at Sacramento Kings · 10:00 PM ET",
-    "trends": 17,
+    "trends": 16,
     "value": "nba:401910067"
    }
   ],
