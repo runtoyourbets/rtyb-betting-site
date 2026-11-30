@@ -19972,6 +19972,57 @@
     "streakTeamName": "Celtics"
    },
    {
+    "id": "ncaab|401920687|1h|ats|away",
+    "game": "ncaab|401920687",
+    "date": "2026-11-30",
+    "sport": "ncaab",
+    "label": "NCAAB",
+    "slug": "college-basketball",
+    "start": "2026-11-30T23:30Z",
+    "seg": "1h",
+    "segTag": "1H",
+    "matchup": "Rider @ UConn",
+    "href": "college-basketball/matchups/",
+    "market": "ats",
+    "side": "away",
+    "line": 24.5,
+    "price": -112,
+    "title": "Rider 1H +24.5",
+    "est": 0.5731,
+    "edge": 0.0448,
+    "agree": 4,
+    "sample": 9,
+    "tier": "C",
+    "tags": [
+     "Dog Hunter",
+     "Streak Rider"
+    ],
+    "streak": 9,
+    "streakTeam": "rider-broncs",
+    "angles": [
+     [
+      "Rider 1H ATS at +24.5, season",
+      "9-0"
+     ],
+     [
+      "Rider 1H ATS at +24.5, last 8",
+      "8-0"
+     ],
+     [
+      "Rider 1H ATS at +24.5 on the road",
+      "6-0"
+     ],
+     [
+      "UConn\u2019s opponents 1H ATS at +24.5, UConn at home",
+      "3-1"
+     ]
+    ],
+    "info": "Rider avg 1H margin on the road: -16.7",
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "Rider"
+   },
+   {
     "id": "nhl|2026020435|1p|btts|yes",
     "game": "nhl|2026020435",
     "date": "2026-11-30",
@@ -20054,6 +20105,56 @@
     "status": "pending",
     "units": null,
     "streakTeamName": "South Dakota"
+   },
+   {
+    "id": "nba|401910063|1h|total|over",
+    "game": "nba|401910063",
+    "date": "2026-11-30",
+    "sport": "nba",
+    "label": "NBA",
+    "slug": "nba",
+    "start": "2026-12-01T00:30Z",
+    "seg": "1h",
+    "segTag": "1H",
+    "matchup": "Thunder @ Nets",
+    "href": "nba/matchups/",
+    "market": "total",
+    "side": "over",
+    "line": 107.5,
+    "price": -105,
+    "title": "1H Over 107.5",
+    "est": 0.543,
+    "edge": 0.0309,
+    "agree": 6,
+    "sample": 20,
+    "tier": "C",
+    "tags": [
+     "Over Lover"
+    ],
+    "streak": 2,
+    "streakTeam": "bkn",
+    "angles": [
+     [
+      "Nets 1H overs, last 8 (107.5)",
+      "7-1"
+     ],
+     [
+      "Nets 1H overs, season (107.5)",
+      "13-6"
+     ],
+     [
+      "Thunder 1H overs on the road (107.5)",
+      "8-4"
+     ],
+     [
+      "Thunder 1H overs, last 8 (107.5)",
+      "5-3"
+     ]
+    ],
+    "info": "Avg 1H total in their games: Nets 117.6 \u00b7 Thunder 109.7",
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "Nets"
    },
    {
     "id": "nba|401910063|1q|total|over",

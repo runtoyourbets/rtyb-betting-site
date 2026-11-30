@@ -1,0 +1,760 @@
+{
+ "sport": "College Basketball",
+ "segments": "1st half",
+ "date": "2026-11-30",
+ "games_on_the_slate": 10,
+ "lead_game": "Binghamton at Fairleigh Dickinson",
+ "matchup_of_the_day": "Binghamton at Fairleigh Dickinson",
+ "games": [
+  {
+   "id": "401920687",
+   "matchup": "Rider at UConn",
+   "away": {
+    "code": "RID",
+    "name": "Rider"
+   },
+   "home": {
+    "code": "CONN",
+    "name": "UConn"
+   },
+   "start": "6:30 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [],
+   "streaks": [],
+   "lines": {
+    "1H": {
+     "spread": {
+      "RID": {
+       "open": 24.5,
+       "now": 24.5,
+       "price": -112,
+       "best_book": "FanDuel"
+      },
+      "CONN": {
+       "open": -24.5,
+       "now": -24.5,
+       "price": -112,
+       "best_book": "FanDuel"
+      }
+     },
+     "total": {
+      "open": 66.5,
+      "now": 66.5,
+      "over": 110,
+      "under": -145,
+      "best_book_over": "Hard Rock Bet"
+     }
+    }
+   }
+  },
+  {
+   "id": "401911280",
+   "matchup": "Binghamton at Fairleigh Dickinson",
+   "away": {
+    "code": "BING",
+    "name": "Binghamton"
+   },
+   "home": {
+    "code": "FDU",
+    "name": "Fairleigh Dickinson"
+   },
+   "start": "7:00 PM ET",
+   "matchup_of_the_day": true,
+   "lead_game": true,
+   "trends": [
+    {
+     "trend": "Back small underdogs (Game Spread)",
+     "season_record": "155-120",
+     "season_pct": "56%"
+    },
+    {
+     "trend": "Fade small favorites (Game Spread)",
+     "season_record": "128-103",
+     "season_pct": "55%"
+    }
+   ],
+   "streaks": [
+    "Fairleigh Dickinson have covered the 1st half spread 4 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "BING": {
+       "open": 124,
+       "now": 124,
+       "best_book": "FanDuel"
+      },
+      "FDU": {
+       "open": -145,
+       "now": -145,
+       "best_book": "Hard Rock Bet"
+      }
+     },
+     "spread": {
+      "BING": {
+       "open": 1.5,
+       "now": 1.5,
+       "price": -108,
+       "best_book": "FanDuel"
+      },
+      "FDU": {
+       "open": -1.5,
+       "now": -1.5,
+       "price": -109,
+       "best_book": "BetRivers"
+      }
+     },
+     "total": {
+      "open": 64.5,
+      "now": 64.5,
+      "over": -110,
+      "under": -110,
+      "best_book_over": "Fanatics"
+     }
+    }
+   },
+   "headline_trend": {
+    "trend": "Back small underdogs (Game Spread)",
+    "card": "BACK SMALL UNDERDOGS · GAME SPREAD · 56% (155-120)"
+   }
+  },
+  {
+   "id": "401926789",
+   "matchup": "Florida A&M at Kennesaw State",
+   "away": {
+    "code": "FAMU",
+    "name": "Florida A&M"
+   },
+   "home": {
+    "code": "KENN",
+    "name": "Kennesaw State"
+   },
+   "start": "7:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [],
+   "streaks": [
+    "Florida A&M have failed to cover the 1st half spread 6 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "FAMU": {
+       "open": 900,
+       "now": 900,
+       "best_book": "BetRivers"
+      },
+      "KENN": {
+       "open": -2500,
+       "now": -2500,
+       "best_book": "BetRivers"
+      }
+     },
+     "spread": {
+      "FAMU": {
+       "open": 13.5,
+       "now": 14.5,
+       "price": 100,
+       "best_book": "Fanatics"
+      },
+      "KENN": {
+       "open": -13.5,
+       "now": -14.5,
+       "price": -112,
+       "best_book": "FanDuel"
+      }
+     },
+     "total": {
+      "open": 73.5,
+      "now": 73.5,
+      "over": -105,
+      "under": -104,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401919034",
+   "matchup": "Southeast Missouri State at Wichita State",
+   "away": {
+    "code": "SEMO",
+    "name": "Southeast Missouri State"
+   },
+   "home": {
+    "code": "WICH",
+    "name": "Wichita State"
+   },
+   "start": "7:30 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [],
+   "streaks": [
+    "Southeast Missouri State have failed to cover the 1st half spread 4 straight",
+    "Wichita State 1st halves have gone Under 3 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "SEMO": {
+       "open": 730,
+       "now": 730,
+       "best_book": "FanDuel"
+      },
+      "WICH": {
+       "open": -1000,
+       "now": -1000,
+       "best_book": "Caesars"
+      }
+     },
+     "spread": {
+      "SEMO": {
+       "open": 11.5,
+       "now": 11.5,
+       "price": -110,
+       "best_book": "Caesars"
+      },
+      "WICH": {
+       "open": -11.5,
+       "now": -11.5,
+       "price": -102,
+       "best_book": "FanDuel"
+      }
+     },
+     "total": {
+      "open": 70.5,
+      "now": 70.5,
+      "over": -113,
+      "under": -105,
+      "best_book_over": "FanDuel"
+     }
+    }
+   }
+  },
+  {
+   "id": "401919737",
+   "matchup": "Chicago State at Evansville",
+   "away": {
+    "code": "CHST",
+    "name": "Chicago State"
+   },
+   "home": {
+    "code": "EVAN",
+    "name": "Evansville"
+   },
+   "start": "8:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [],
+   "streaks": [
+    "Evansville have covered the 1st half spread 3 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "CHST": {
+       "open": 190,
+       "now": 190,
+       "best_book": "Hard Rock Bet"
+      },
+      "EVAN": {
+       "open": -275,
+       "now": -275,
+       "best_book": "BetRivers"
+      }
+     },
+     "spread": {
+      "CHST": {
+       "open": 4.5,
+       "now": 4.5,
+       "price": -115,
+       "best_book": "Caesars"
+      },
+      "EVAN": {
+       "open": -4.5,
+       "now": -4.5,
+       "price": -105,
+       "best_book": "Caesars"
+      }
+     },
+     "total": {
+      "open": 62.5,
+      "now": 62.5,
+      "over": 100,
+      "under": -115,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401928625",
+   "matchup": "Lindenwood at Missouri State",
+   "away": {
+    "code": "LIND",
+    "name": "Lindenwood"
+   },
+   "home": {
+    "code": "MOST",
+    "name": "Missouri State"
+   },
+   "start": "8:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [],
+   "streaks": [
+    "Lindenwood have covered the 1st half spread 4 straight",
+    "Lindenwood 1st halves have gone Under 4 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "LIND": {
+       "open": 200,
+       "now": 200,
+       "best_book": "DraftKings"
+      },
+      "MOST": {
+       "open": -250,
+       "now": -250,
+       "best_book": "FanDuel"
+      }
+     },
+     "spread": {
+      "LIND": {
+       "open": 3.5,
+       "now": 3.5,
+       "price": -102,
+       "best_book": "FanDuel"
+      },
+      "MOST": {
+       "open": -3.5,
+       "now": -3.5,
+       "price": -122,
+       "best_book": "FanDuel"
+      }
+     },
+     "total": {
+      "open": 65.5,
+      "now": 65.5,
+      "over": -105,
+      "under": -113,
+      "best_book_over": "DraftKings"
+     }
+    }
+   }
+  },
+  {
+   "id": "401925881",
+   "matchup": "Montana State at South Dakota",
+   "away": {
+    "code": "MTST",
+    "name": "Montana State"
+   },
+   "home": {
+    "code": "SDAK",
+    "name": "South Dakota"
+   },
+   "start": "8:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Over: home underdog games (1H O/U)",
+     "season_record": "140-110",
+     "season_pct": "56%"
+    }
+   ],
+   "streaks": [
+    "Montana State have covered the 1st half spread 3 straight",
+    "South Dakota have covered the 1st half spread 4 straight",
+    "South Dakota 1st halves have gone Under 4 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "MTST": {
+       "open": -164,
+       "now": -164,
+       "best_book": "FanDuel"
+      },
+      "SDAK": {
+       "open": 150,
+       "now": 150,
+       "best_book": "DraftKings"
+      }
+     },
+     "spread": {
+      "MTST": {
+       "open": -2.5,
+       "now": -2.5,
+       "price": -115,
+       "best_book": "Caesars"
+      },
+      "SDAK": {
+       "open": 2.5,
+       "now": 2.5,
+       "price": -105,
+       "best_book": "Caesars"
+      }
+     },
+     "total": {
+      "open": 69.5,
+      "now": 69.5,
+      "over": -113,
+      "under": -113,
+      "best_book_over": "FanDuel"
+     }
+    }
+   }
+  },
+  {
+   "id": "401927383",
+   "matchup": "Washington State at Murray State",
+   "away": {
+    "code": "WSU",
+    "name": "Washington State"
+   },
+   "home": {
+    "code": "MURR",
+    "name": "Murray State"
+   },
+   "start": "8:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [],
+   "streaks": [],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "WSU": {
+       "open": 260,
+       "now": 260,
+       "best_book": "Caesars"
+      },
+      "MURR": {
+       "open": -335,
+       "now": -335,
+       "best_book": "Caesars"
+      }
+     },
+     "spread": {
+      "WSU": {
+       "open": 5.5,
+       "now": 5.5,
+       "price": 100,
+       "best_book": "Caesars"
+      },
+      "MURR": {
+       "open": -5.5,
+       "now": -5.5,
+       "price": -115,
+       "best_book": "BetRivers"
+      }
+     },
+     "total": {
+      "open": 74.5,
+      "now": 74.5,
+      "over": -105,
+      "under": -110,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401924954",
+   "matchup": "Western Illinois at Houston Christian",
+   "away": {
+    "code": "WIU",
+    "name": "Western Illinois"
+   },
+   "home": {
+    "code": "HCU",
+    "name": "Houston Christian"
+   },
+   "start": "8:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [],
+   "streaks": [
+    "Houston Christian 1st halves have gone Over 3 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "WIU": {
+       "open": 350,
+       "now": 350,
+       "best_book": "Hard Rock Bet"
+      },
+      "HCU": {
+       "open": -550,
+       "now": -550,
+       "best_book": "Hard Rock Bet"
+      }
+     },
+     "spread": {
+      "WIU": {
+       "open": 7.5,
+       "now": 7.5,
+       "price": -115,
+       "best_book": "Caesars"
+      },
+      "HCU": {
+       "open": -7.5,
+       "now": -7.5,
+       "price": -105,
+       "best_book": "Caesars"
+      }
+     },
+     "total": {
+      "open": 64.5,
+      "now": 64.5,
+      "over": -110,
+      "under": -110,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401921735",
+   "matchup": "Montana at Arizona State",
+   "away": {
+    "code": "MONT",
+    "name": "Montana"
+   },
+   "home": {
+    "code": "ASU",
+    "name": "Arizona State"
+   },
+   "start": "9:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [],
+   "streaks": [],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "MONT": {
+       "open": 980,
+       "now": 980,
+       "best_book": "FanDuel"
+      },
+      "ASU": {
+       "open": -1700,
+       "now": -1700,
+       "best_book": "Caesars"
+      }
+     },
+     "spread": {
+      "MONT": {
+       "open": 12.5,
+       "now": 12.5,
+       "price": -105,
+       "best_book": "Caesars"
+      },
+      "ASU": {
+       "open": -12.5,
+       "now": -12.5,
+       "price": -115,
+       "best_book": "Caesars"
+      }
+     },
+     "total": {
+      "open": 67.5,
+      "now": 67.5,
+      "over": 100,
+      "under": -110,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  }
+ ],
+ "trends_page": "/college-basketball/trends/",
+ "teams": {
+  "ASU": {
+   "name": "Arizona State",
+   "rates": []
+  },
+  "BING": {
+   "name": "Binghamton",
+   "rates": []
+  },
+  "CHST": {
+   "name": "Chicago State",
+   "rates": []
+  },
+  "EVAN": {
+   "name": "Evansville",
+   "rates": []
+  },
+  "FDU": {
+   "name": "Fairleigh Dickinson",
+   "rates": []
+  },
+  "FAMU": {
+   "name": "Florida A&M",
+   "rates": []
+  },
+  "HCU": {
+   "name": "Houston Christian",
+   "rates": []
+  },
+  "KENN": {
+   "name": "Kennesaw State",
+   "rates": []
+  },
+  "LIND": {
+   "name": "Lindenwood",
+   "rates": []
+  },
+  "MOST": {
+   "name": "Missouri State",
+   "rates": []
+  },
+  "MONT": {
+   "name": "Montana",
+   "rates": []
+  },
+  "MTST": {
+   "name": "Montana State",
+   "rates": []
+  },
+  "MURR": {
+   "name": "Murray State",
+   "rates": []
+  },
+  "RID": {
+   "name": "Rider",
+   "rates": []
+  },
+  "SDAK": {
+   "name": "South Dakota",
+   "rates": [
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "5-5",
+      "pct": "50%",
+      "games": 10
+     }
+    }
+   ]
+  },
+  "SEMO": {
+   "name": "Southeast Missouri State",
+   "rates": []
+  },
+  "CONN": {
+   "name": "UConn",
+   "rates": []
+  },
+  "WSU": {
+   "name": "Washington State",
+   "rates": []
+  },
+  "WIU": {
+   "name": "Western Illinois",
+   "rates": []
+  },
+  "WICH": {
+   "name": "Wichita State",
+   "rates": []
+  }
+ },
+ "league_trends": [
+  {
+   "trend": "Fade teams off a blowout",
+   "market": "Game ML",
+   "record": "346-210",
+   "pct": "62%",
+   "games": 556,
+   "fits_tonight": [
+    "Rider at UConn",
+    "Chicago State at Evansville"
+   ]
+  },
+  {
+   "trend": "Fade teams off a loss",
+   "market": "Game ML",
+   "record": "393-289",
+   "pct": "58%",
+   "games": 682,
+   "fits_tonight": [
+    "Southeast Missouri State at Wichita State",
+    "Chicago State at Evansville",
+    "Western Illinois at Houston Christian",
+    "Montana at Arizona State"
+   ]
+  },
+  {
+   "trend": "Over: home underdog games",
+   "market": "1H O/U",
+   "record": "140-110",
+   "pct": "56%",
+   "games": 250,
+   "fits_tonight": [
+    "Montana State at South Dakota"
+   ]
+  },
+  {
+   "trend": "Back small underdogs",
+   "market": "Game Spread",
+   "record": "155-120",
+   "pct": "56%",
+   "games": 275,
+   "fits_tonight": [
+    "Binghamton at Fairleigh Dickinson"
+   ]
+  },
+  {
+   "trend": "Fade small favorites",
+   "market": "Game Spread",
+   "record": "128-103",
+   "pct": "55%",
+   "games": 231,
+   "fits_tonight": [
+    "Binghamton at Fairleigh Dickinson"
+   ]
+  }
+ ],
+ "edge_plays": [
+  {
+   "game": "Montana State at South Dakota",
+   "bet": "SDAK 1H ML",
+   "line": null,
+   "best_price": "+150",
+   "book": "DraftKings",
+   "tier": "C",
+   "why": "South Dakota has won the first half 50% (5-5)."
+  }
+ ],
+ "boxes": {
+  "stat_of_night": {
+   "sport": "ncaab",
+   "number": "50%",
+   "line": "SDAK won the 1H · 5-5",
+   "text": "The South Dakota won the 1H in 5 of 10 games this season."
+  },
+  "league_trend": {
+   "sport": "ncaab",
+   "number": "62%",
+   "line": "Fade teams off a blowout · Game ML · 346-210",
+   "text": "Fade teams off a blowout 346-210 this season; tonight it fits Rider at UConn and 1 more game.",
+   "id": "off_loss3:game:ml:fade"
+  },
+  "edge_play": {
+   "sport": "ncaab",
+   "number": "SDAK 1H ML",
+   "bet": "SDAK 1H ML",
+   "price": "+150",
+   "book": "DraftKings",
+   "line": "SDAK 1H ML · best +150 at DraftKings",
+   "text": "South Dakota has won the first half 50% (5-5)."
+  }
+ }
+}
