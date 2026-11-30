@@ -19682,5 +19682,51 @@
     "streakTeamName": "Drake"
    }
   ]
+ },
+ "2026-11-30": {
+  "plays": [
+   {
+    "id": "nhl|2026020435|1p|btts|yes",
+    "game": "nhl|2026020435",
+    "date": "2026-11-30",
+    "sport": "nhl",
+    "label": "NHL",
+    "slug": "nhl",
+    "start": "2026-12-01T02:30:00Z",
+    "seg": "1p",
+    "segTag": "1P",
+    "matchup": "Montreal @ Utah",
+    "href": "nhl/matchups/?date=2026-11-30",
+    "market": "btts",
+    "side": "yes",
+    "line": null,
+    "price": 143,
+    "title": "1P BTTS Yes",
+    "est": 0.4518,
+    "edge": 0.0403,
+    "agree": 2,
+    "sample": 28,
+    "tier": "B",
+    "tags": [
+     "Over Lover"
+    ],
+    "streak": 2,
+    "streakTeam": "UTA",
+    "angles": [
+     [
+      "Utah 1P BTTS, last 8",
+      "5-3"
+     ],
+     [
+      "Montreal 1P BTTS, season",
+      "14-13"
+     ]
+    ],
+    "info": null,
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "Utah"
+   }
+  ]
  }
 }

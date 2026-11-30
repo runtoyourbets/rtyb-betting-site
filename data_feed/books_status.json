@@ -3,13 +3,13 @@
   "1": {
    "coverage": {
     "nba": 100,
-    "ncaab": 97,
+    "ncaab": 95,
     "ncaaf": 100,
     "nfl": 100,
     "nhl": 100
    },
    "group": "Sportsbook",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "name": "DraftKings",
    "source": "Unabated + The Odds API"
   },
@@ -22,7 +22,7 @@
     "nhl": 100
    },
    "group": "Exchange",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "name": "Kalshi",
    "source": "Unabated"
   },
@@ -48,7 +48,7 @@
     "nhl": 0
    },
    "group": "Exchange",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "name": "Polymarket",
    "source": "Unabated"
   },
@@ -61,59 +61,59 @@
     "nhl": 100
    },
    "group": "Exchange",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "name": "Underdog",
    "source": "Unabated"
   },
   "2": {
    "coverage": {
     "nba": 100,
-    "ncaab": 59,
+    "ncaab": 55,
     "ncaaf": 100,
     "nfl": 100,
-    "nhl": 100
+    "nhl": 88
    },
    "group": "Sportsbook",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "name": "FanDuel",
    "source": "Unabated + The Odds API"
   },
   "20": {
    "coverage": {
     "nba": 100,
-    "ncaab": 90,
+    "ncaab": 89,
     "ncaaf": 94,
     "nfl": 100,
-    "nhl": 13
+    "nhl": 0
    },
    "group": "Sportsbook",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "name": "Caesars",
    "source": "Unabated + The Odds API"
   },
   "36": {
    "coverage": {
     "nba": 100,
-    "ncaab": 88,
+    "ncaab": 85,
     "ncaaf": 100,
     "nfl": 100,
     "nhl": 100
    },
    "group": "Sportsbook",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "name": "theScore Bet",
    "source": "Unabated + The Odds API"
   },
   "4": {
    "coverage": {
     "nba": 100,
-    "ncaab": 96,
+    "ncaab": 94,
     "ncaaf": 99,
     "nfl": 100,
-    "nhl": 98
+    "nhl": 86
    },
    "group": "Sportsbook",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "name": "BetMGM",
    "source": "Unabated + The Odds API"
   },
@@ -133,13 +133,13 @@
   "66": {
    "coverage": {
     "nba": 100,
-    "ncaab": 88,
+    "ncaab": 85,
     "ncaaf": 100,
     "nfl": 100,
     "nhl": 0
    },
    "group": "Exchange",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "name": "ProphetX",
    "source": "Unabated"
   },
@@ -152,124 +152,124 @@
     "nhl": 100
    },
    "group": "Sportsbook",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "name": "Fanatics",
    "source": "Unabated + The Odds API"
   },
   "89": {
    "coverage": {
     "nba": 100,
-    "ncaab": 85,
+    "ncaab": 83,
     "ncaaf": 100,
     "nfl": 100,
     "nhl": 0
    },
    "group": "Exchange",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "name": "Novig",
    "source": "Unabated"
   },
   "ballybet": {
    "coverage": {
-    "nba": 83,
+    "nba": 100,
     "ncaab": 0,
     "ncaaf": 70,
-    "nfl": 94,
-    "nhl": 90
+    "nfl": 100,
+    "nhl": 100
    },
    "group": "Sportsbook",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "name": "Bally Bet",
    "source": "The Odds API"
   },
   "betonlineag": {
    "coverage": {
-    "nba": 96,
-    "ncaab": 61,
+    "nba": 95,
+    "ncaab": 59,
     "ncaaf": 99,
     "nfl": 94,
-    "nhl": 96
+    "nhl": 84
    },
    "group": "Offshore",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "name": "BetOnline",
    "source": "The Odds API"
   },
   "betparx": {
    "coverage": {
-    "nba": 83,
+    "nba": 100,
     "ncaab": 0,
     "ncaaf": 0,
-    "nfl": 94,
+    "nfl": 100,
     "nhl": 0
    },
    "group": "Sportsbook",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "name": "betPARX",
    "source": "The Odds API"
   },
   "betrivers": {
    "coverage": {
     "nba": 100,
-    "ncaab": 83,
+    "ncaab": 81,
     "ncaaf": 68,
     "nfl": 100,
     "nhl": 100
    },
    "group": "Sportsbook",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "name": "BetRivers",
    "source": "The Odds API"
   },
   "betus": {
    "coverage": {
-    "nba": 83,
+    "nba": 100,
     "ncaab": 0,
     "ncaaf": 100,
-    "nfl": 94,
-    "nhl": 90
+    "nfl": 100,
+    "nhl": 88
    },
    "group": "Offshore",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "name": "BetUS",
    "source": "The Odds API"
   },
   "bovada": {
    "coverage": {
-    "nba": 98,
-    "ncaab": 89,
+    "nba": 97,
+    "ncaab": 86,
     "ncaaf": 99,
     "nfl": 100,
     "nhl": 100
    },
    "group": "Offshore",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "name": "Bovada",
    "source": "The Odds API"
   },
   "fliff": {
    "coverage": {
-    "nba": 62,
+    "nba": 74,
     "ncaab": 0,
     "ncaaf": 97,
-    "nfl": 94,
+    "nfl": 100,
     "nhl": 0
    },
    "group": "Sportsbook",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "name": "Fliff",
    "source": "The Odds API"
   },
   "hardrockbet": {
    "coverage": {
     "nba": 100,
-    "ncaab": 96,
+    "ncaab": 94,
     "ncaaf": 100,
     "nfl": 100,
     "nhl": 100
    },
    "group": "Sportsbook",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "name": "Hard Rock Bet",
    "source": "The Odds API"
   },
@@ -279,13 +279,13 @@
     "ncaab": 0,
     "ncaaf": 0,
     "nfl": 0,
-    "nhl": 90
+    "nhl": 100
    },
    "group": "Sportsbook",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "name": "ReBet",
    "source": "The Odds API"
   }
  },
- "updated": "2026-11-29"
+ "updated": "2026-11-30"
 }

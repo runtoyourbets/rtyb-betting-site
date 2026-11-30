@@ -70,16 +70,6 @@
     "published": "2026-11-24T16:20:48Z",
     "week": null,
     "written": "2026-11-24T13:25Z"
-   },
-   {
-    "date": "2026-11-23",
-    "headline": "Milwaukee Bucks Have Lost 8 Straight First Halves Heading Into Toronto",
-    "live": true,
-    "page": "admin/preview/all-2026-11-23/",
-    "path": "content/published/all-preview-2026-11-23.md",
-    "published": "2026-11-23T14:11:41Z",
-    "week": null,
-    "written": "2026-11-23T13:12Z"
    }
   ],
   "nba": [
@@ -132,16 +122,6 @@
     "published": "2026-11-24T16:20:58Z",
     "week": null,
     "written": "2026-11-24T13:20Z"
-   },
-   {
-    "date": "2026-11-23",
-    "headline": "Bucks Bring an 88% First-Quarter Under Rate to Toronto",
-    "live": true,
-    "page": "admin/preview/nba-2026-11-23/",
-    "path": "content/published/nba-preview-2026-11-23.md",
-    "published": "2026-11-23T14:11:54Z",
-    "week": null,
-    "written": "2026-11-23T13:10Z"
    }
   ],
   "ncaab": [
@@ -204,16 +184,6 @@
     "published": "2026-11-24T16:21:12Z",
     "week": null,
     "written": "2026-11-24T13:23Z"
-   },
-   {
-    "date": "2026-11-23",
-    "headline": "Monmouth Carries a Five-Game First-Half Skid Into North Carolina",
-    "live": true,
-    "page": "admin/preview/ncaab-2026-11-23/",
-    "path": "content/published/ncaab-preview-2026-11-23.md",
-    "published": "2026-11-23T14:11:58Z",
-    "week": null,
-    "written": "2026-11-23T13:10Z"
    }
   ],
   "ncaaf": [
@@ -310,16 +280,6 @@
     "published": "2026-11-24T16:20:53Z",
     "week": null,
     "written": "2026-11-24T13:20Z"
-   },
-   {
-    "date": "2026-11-23",
-    "headline": "Kraken and Ducks Bring Over Form to Seattle's First Period",
-    "live": true,
-    "page": "admin/preview/nhl-2026-11-23/",
-    "path": "content/published/nhl-preview-2026-11-23.md",
-    "published": "2026-11-23T14:11:49Z",
-    "week": null,
-    "written": "2026-11-23T13:08Z"
    }
   ]
  }
