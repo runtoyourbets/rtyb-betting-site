@@ -19700,10 +19700,10 @@
     "market": "ml",
     "side": "away",
     "line": null,
-    "price": 102,
+    "price": -104,
     "title": "Nuggets 1Q ML",
-    "est": 0.5721,
-    "edge": 0.0771,
+    "est": 0.5814,
+    "edge": 0.0715,
     "agree": 3,
     "sample": 18,
     "tier": "A",
@@ -19730,52 +19730,6 @@
     "status": "pending",
     "units": null,
     "streakTeamName": "Nuggets"
-   },
-   {
-    "id": "nba|401910064|1q|ml|away",
-    "game": "nba|401910064",
-    "date": "2026-11-30",
-    "sport": "nba",
-    "label": "NBA",
-    "slug": "nba",
-    "start": "2026-12-01T00:30Z",
-    "seg": "1q",
-    "segTag": "1Q",
-    "matchup": "Lakers @ Rockets",
-    "href": "nba/matchups/",
-    "market": "ml",
-    "side": "away",
-    "line": null,
-    "price": 142,
-    "title": "Lakers 1Q ML",
-    "est": 0.4802,
-    "edge": 0.0669,
-    "agree": 3,
-    "sample": 18,
-    "tier": "A",
-    "tags": [
-     "Dog Hunter"
-    ],
-    "streak": 3,
-    "streakTeam": "lal",
-    "angles": [
-     [
-      "Lakers 1Q ML on the road",
-      "8-1-1"
-     ],
-     [
-      "Lakers 1Q ML, last 8",
-      "6-1-1"
-     ],
-     [
-      "Lakers 1Q ML, season",
-      "14-4-2"
-     ]
-    ],
-    "info": null,
-    "status": "pending",
-    "units": null,
-    "streakTeamName": "Lakers"
    },
    {
     "id": "nba|401910065|1q|ml|away",
@@ -19842,10 +19796,10 @@
     "market": "ats",
     "side": "away",
     "line": 1.5,
-    "price": -105,
+    "price": -108,
     "title": "Lakers 1Q +1.5",
-    "est": 0.5703,
-    "edge": 0.0581,
+    "est": 0.5745,
+    "edge": 0.0553,
     "agree": 3,
     "sample": 20,
     "tier": "B",
@@ -19870,6 +19824,52 @@
      ]
     ],
     "info": "Lakers avg 1Q margin on the road: +8.2",
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "Lakers"
+   },
+   {
+    "id": "nba|401910064|1q|ml|away",
+    "game": "nba|401910064",
+    "date": "2026-11-30",
+    "sport": "nba",
+    "label": "NBA",
+    "slug": "nba",
+    "start": "2026-12-01T00:30Z",
+    "seg": "1q",
+    "segTag": "1Q",
+    "matchup": "Lakers @ Rockets",
+    "href": "nba/matchups/",
+    "market": "ml",
+    "side": "away",
+    "line": null,
+    "price": 125,
+    "title": "Lakers 1Q ML",
+    "est": 0.4997,
+    "edge": 0.0552,
+    "agree": 3,
+    "sample": 18,
+    "tier": "B",
+    "tags": [
+     "Dog Hunter"
+    ],
+    "streak": 3,
+    "streakTeam": "lal",
+    "angles": [
+     [
+      "Lakers 1Q ML on the road",
+      "8-1-1"
+     ],
+     [
+      "Lakers 1Q ML, last 8",
+      "6-1-1"
+     ],
+     [
+      "Lakers 1Q ML, season",
+      "14-4-2"
+     ]
+    ],
+    "info": null,
     "status": "pending",
     "units": null,
     "streakTeamName": "Lakers"
@@ -20103,52 +20103,6 @@
     "streakTeamName": "Celtics"
    },
    {
-    "id": "nba|401910066|1q|ml|home",
-    "game": "nba|401910066",
-    "date": "2026-11-30",
-    "sport": "nba",
-    "label": "NBA",
-    "slug": "nba",
-    "start": "2026-12-01T01:00Z",
-    "seg": "1q",
-    "segTag": "1Q",
-    "matchup": "Spurs @ Bucks",
-    "href": "nba/matchups/",
-    "market": "ml",
-    "side": "home",
-    "line": null,
-    "price": 156,
-    "title": "Bucks 1Q ML",
-    "est": 0.4275,
-    "edge": 0.0369,
-    "agree": 3,
-    "sample": 20,
-    "tier": "C",
-    "tags": [
-     "Dog Hunter"
-    ],
-    "streak": 2,
-    "streakTeam": "mil",
-    "angles": [
-     [
-      "Bucks 1Q ML at home",
-      "7-4"
-     ],
-     [
-      "Bucks 1Q ML, last 8",
-      "4-3-1"
-     ],
-     [
-      "Spurs\u2019s opponents 1Q ML, Spurs on the road",
-      "5-4"
-     ]
-    ],
-    "info": null,
-    "status": "pending",
-    "units": null,
-    "streakTeamName": "Bucks"
-   },
-   {
     "id": "nba|401910063|1q|total|over",
     "game": "nba|401910063",
     "date": "2026-11-30",
@@ -20199,7 +20153,53 @@
     "streakTeamName": "Thunder"
    },
    {
-    "id": "nba|401910062|1h|ml|away",
+    "id": "nba|401910066|1q|ml|home",
+    "game": "nba|401910066",
+    "date": "2026-11-30",
+    "sport": "nba",
+    "label": "NBA",
+    "slug": "nba",
+    "start": "2026-12-01T01:00Z",
+    "seg": "1q",
+    "segTag": "1Q",
+    "matchup": "Spurs @ Bucks",
+    "href": "nba/matchups/",
+    "market": "ml",
+    "side": "home",
+    "line": null,
+    "price": 152,
+    "title": "Bucks 1Q ML",
+    "est": 0.4312,
+    "edge": 0.0344,
+    "agree": 3,
+    "sample": 20,
+    "tier": "C",
+    "tags": [
+     "Dog Hunter"
+    ],
+    "streak": 2,
+    "streakTeam": "mil",
+    "angles": [
+     [
+      "Bucks 1Q ML at home",
+      "7-4"
+     ],
+     [
+      "Bucks 1Q ML, last 8",
+      "4-3-1"
+     ],
+     [
+      "Spurs\u2019s opponents 1Q ML, Spurs on the road",
+      "5-4"
+     ]
+    ],
+    "info": null,
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "Bucks"
+   },
+   {
+    "id": "nba|401910062|1h|ats|away",
     "game": "nba|401910062",
     "date": "2026-11-30",
     "sport": "nba",
@@ -20210,36 +20210,36 @@
     "segTag": "1H",
     "matchup": "Nuggets @ Pistons",
     "href": "nba/matchups/",
-    "market": "ml",
+    "market": "ats",
     "side": "away",
-    "line": null,
-    "price": 110,
-    "title": "Nuggets 1H ML",
-    "est": 0.5073,
-    "edge": 0.0311,
+    "line": 0.5,
+    "price": -102,
+    "title": "Nuggets 1H +0.5",
+    "est": 0.536,
+    "edge": 0.031,
     "agree": 3,
-    "sample": 17,
+    "sample": 18,
     "tier": "C",
     "tags": [
      "Dog Hunter"
     ],
-    "streak": 0,
+    "streak": 1,
     "streakTeam": "den",
     "angles": [
      [
-      "Pistons\u2019s opponents 1H ML, Pistons at home",
-      "6-1-1"
+      "Pistons\u2019s opponents 1H ATS at +0.5, Pistons at home",
+      "7-1"
      ],
      [
-      "Nuggets 1H ML on the road",
-      "7-2-1"
+      "Nuggets 1H ATS at +0.5 on the road",
+      "8-2"
      ],
      [
-      "Nuggets 1H ML, season",
-      "9-8-1"
+      "Nuggets 1H ATS at +0.5, season",
+      "10-8"
      ]
     ],
-    "info": null,
+    "info": "Nuggets avg 1H margin on the road: +4.8",
     "status": "pending",
     "units": null,
     "streakTeamName": "Nuggets"
