@@ -233,15 +233,19 @@ class SideBySideH2HLogsTest(unittest.TestCase):
         self.assertIn('From the Kings side.', h)
         self.assertIn('11/20/26', h)
         self.assertIn('<td class="mx-lc"><span class="nw">25-31</span></td>', h)   # SAC lost the 1Q: transparent
-        self.assertIn('<td class="mx-lc res-over"><span class="nw">50.5</span></td>', h)
-        self.assertIn('<td class="mx-lf"><span class="nw">99-110</span></td>', h)   # SAC's score first
+        self.assertIn('<td class="mx-lc"><span class="nw">+2.5</span><span class="mx-px nw">-110</span></td>', h)   # the spread's price in the cell
+        self.assertIn('<td class="mx-lc res-over"><span class="nw">50.5</span>', h)
+        self.assertNotIn('mx-lf', h)   # no Final column (Chris, Nov 30)
         self.assertNotIn('mx-tag', h)
 
-    def test_game_logs_five_then_show_more(self):
+    def test_game_logs_five_then_the_team_page(self):
+        # Chris, Nov 30: the last 5 games, then a link to the team page's full season
         h = self.html[self.html.index('id="mx-logs"'):]
         h = h[:h.index('</section>')]
         self.assertEqual(h.count('Full game log'), 2)
-        self.assertIn('data-mx-more="lg-more-0">Show 3 more</button>', h)   # 8 games: 5, then 3 more
+        self.assertNotIn('data-mx-more', h)
+        self.assertEqual(h.count('<tr><td class="mx-d">'), 10)   # 5 per team (8 games each)
+        self.assertIn('<span class="mx-px nw">o -110</span>', h)   # the Over's price where it hit
         self.assertNotIn('mx-tag', h)
 
     def test_never_met_head_to_head(self):

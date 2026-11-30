@@ -790,11 +790,13 @@
     return ctx._rk[key][slug] || null;
   }
   function pctTxt(x) { return x == null ? '-' : Math.round(x * 100) + '%'; }
-  // "58% (11-8) +2.30u"; NHL 1P ML: "4-1-11 · Win 80% · Tie 69%"
+  // games before a record gets a color (Chris, Nov 30): 5 for daily sports, 3 for weekly
+  function minEdge(ctx) { return { nfl: 3, ncaaf: 3 }[ctx.sport] || 5; }
+  // "58% (11-8) +2.30u"; ties in the record when the market has them (NHL 1P ML: "80% (4-1-11)")
   function recordHtml(a, m, k, ctx) {
     if (!a.gp) return '-';
     if (m === 'ml' && ctx.sport === 'nhl' && k !== 'game') {
-      return '<span class="nw">' + a.w + '-' + a.l + '-' + a.t + '</span> · Win ' + pctTxt(a.pct) + ' · Tie ' + pctTxt(a.tiePct) + (a.priced ? ' ' + unitsHtml(a.units) : '');
+      return pctTxt(a.pct) + ' <span class="mx-rec nw">(' + a.w + '-' + a.l + '-' + a.t + ')</span>' + (a.priced ? ' ' + unitsHtml(a.units) : '');
     }
     return pctTxt(a.pct) + ' <span class="mx-rec nw">(' + recTxt(a, m) + ')</span>' + (a.priced ? ' ' + unitsHtml(a.units) : '');
   }
@@ -879,42 +881,55 @@
   // number kept in them, no W / L / O / U pills: the segment score and the
   // spread get the win color when this team won or covered (transparent
   // otherwise); the O/U gets the Over or Under color (BTTS Yes / YRFI warm,
-  // No / NRFI cool). Dates are plain text; Final is the score only, this
-  // team's first.
+  // No / NRFI cool). Dates are plain text. Each cell carries its closing
+  // price (Chris, Nov 30): the score with this team's moneyline, the spread
+  // with its price, the total / BTTS / NRFI with the price of the side that
+  // hit ("o -150"); beside the number on desktop, under it on phones. No
+  // Final column: the segment's score is the first column (the Game pane's
+  // is the final).
+  function priceTxt(p) { return p == null || p === '' || isNaN(+p) ? '' : (+p > 0 ? '+' : '') + Math.round(+p); }
   function logCell(ctx, g, k, m, slug) {
-    var r = segRes(g, k), o = segOdds(g, k) || {}, home = g.home === slug;
-    function td(txt, cls) { return '<td class="mx-lc' + (cls ? ' ' + cls : '') + '"><span class="nw">' + esc(txt) + '</span></td>'; }
+    var r = segRes(g, k), o = segOdds(g, k) || {}, home = g.home === slug, sd = home ? 'home' : 'away';
+    function td(txt, cls, px) {
+      return '<td class="mx-lc' + (cls ? ' ' + cls : '') + '"><span class="nw">' + esc(txt) + '</span>' +
+        (px ? '<span class="mx-px nw">' + esc(px) + '</span>' : '') + '</td>';
+    }
     if (!r || !r.sc || r.na) return td('-');
     if (m === 'su') {
       var mine = home ? r.sc[1] : r.sc[0], theirs = home ? r.sc[0] : r.sc[1];
-      return td(mine + '-' + theirs, mine > theirs ? 'res-win' : '');
+      return td(mine + '-' + theirs, mine > theirs ? 'res-win' : '', priceTxt((o.ml || {})[sd]));
     }
     if (m === 'ats') {
       if (!o.ats || !r.ats || r.ats === 'NA') return td('-');
-      var ln = (o.ats[home ? 'home' : 'away'] || {}).line, x = home ? flipRes(r.ats) : r.ats;
-      return td(ln == null ? '-' : signed(ln), x === 'W' ? 'res-win' : '');
+      var row = o.ats[sd] || {}, x = home ? flipRes(r.ats) : r.ats;
+      return td(row.line == null ? '-' : signed(row.line), x === 'W' ? 'res-win' : '', priceTxt(row.price));
     }
     if (m === 'total') {
       if (!o.total || !r.tot || r.tot === 'NA') return td('-');
-      return td(String(o.total.line), r.tot === 'O' ? 'res-over' : r.tot === 'U' ? 'res-under' : '');
+      var hit = r.tot === 'O' ? 'over' : r.tot === 'U' ? 'under' : null, tp = hit ? priceTxt(o.total[hit]) : '';
+      return td(String(o.total.line), hit === 'over' ? 'res-over' : hit === 'under' ? 'res-under' : '', tp ? hit.charAt(0) + ' ' + tp : '');
     }
-    if (m === 'btts') return r.btts === 'Y' || r.btts === 'N' ? td(r.btts === 'Y' ? 'Yes' : 'No', r.btts === 'Y' ? 'res-over' : 'res-under') : td('-');
-    if (m === 'rfi') return r.rfi === 'Y' || r.rfi === 'N' ? td(r.rfi === 'Y' ? 'YRFI' : 'NRFI', r.rfi === 'Y' ? 'res-over' : 'res-under') : td('-');
+    if (m === 'btts') {
+      if (r.btts !== 'Y' && r.btts !== 'N') return td('-');
+      return td(r.btts === 'Y' ? 'Yes' : 'No', r.btts === 'Y' ? 'res-over' : 'res-under', priceTxt((o.btts || {})[r.btts === 'Y' ? 'yes' : 'no']));
+    }
+    if (m === 'rfi') {
+      if (r.rfi !== 'Y' && r.rfi !== 'N') return td('-');
+      return td(r.rfi === 'Y' ? 'YRFI' : 'NRFI', r.rfi === 'Y' ? 'res-over' : 'res-under', priceTxt((o.nrfi_yrfi || {})[r.rfi === 'Y' ? 'yrfi' : 'nrfi']));
+    }
     return td('-');
   }
   // list: [{g, d}] newest first; first: rows shown before "Show more"
   // (5 is the site standard); more: the class the button reveals
   function logTable(ctx, list, slug, k, first, more) {
     var ms = k === '2h' ? ['su', 'ats', 'total'] : logMarkets(ctx, k);
-    var head = '<tr><th scope="col">Date</th><th scope="col">Opp</th>' + ms.map(function(m) { return '<th scope="col">' + esc(colName(ctx, k, m)) + '</th>'; }).join('') +
-      '<th scope="col">Final</th></tr>';
+    var head = '<tr><th scope="col">Date</th><th scope="col">Opp</th>' + ms.map(function(m) { return '<th scope="col">' + esc(colName(ctx, k, m)) + '</th>'; }).join('') + '</tr>';
     var rows = list.map(function(x, i) {
       var g = x.g, home = g.home === slug, opp = home ? g.away : g.home;
-      var fin = g.as != null && g.hs != null ? (home ? g.hs + '-' + g.as : g.as + '-' + g.hs) : '-';
       var dd = mdy(x.d);
       return '<tr' + (i >= first ? ' class="' + more + '" hidden' : '') + '><td class="mx-d"><span class="nm-full">' + esc(dd) + '</span><span class="nm-abbr">' + esc(dd.replace(/\/\d+$/, '')) + '</span></td>' +
         '<td class="mx-oc"><span class="nw">' + (neutral(g) ? 'vs ' : home ? 'vs ' : '@ ') + teamChip(ctx, opp, 16) + '</span></td>' +
-        ms.map(function(m) { return logCell(ctx, g, k, m, slug); }).join('') + '<td class="mx-lf"><span class="nw">' + fin + '</span></td></tr>';
+        ms.map(function(m) { return logCell(ctx, g, k, m, slug); }).join('') + '</tr>';
     }).join('');
     return '<table class="mx-tbl mx-log2"><thead>' + head + '</thead><tbody>' + rows + '</tbody></table>';
   }
@@ -932,20 +947,19 @@
   register('h2h', headToHead, false);
 
   // ------------------------------------------------------------ 10. GAME LOGS
-  var LOG_N = 15, LOG_FIRST = 5;
+  var LOG_FIRST = 5;
   function gameLogs(ctx, a, b, st) {
     var t = pairOrder(st, a, b), segs = SPORTS[ctx.sport].segs;
-    var lists = t.map(function(slug) { var tf = teamFinals(ctx, slug); return tf.list.slice(-LOG_N).reverse(); });
+    var lists = t.map(function(slug) { var tf = teamFinals(ctx, slug); return tf.list.slice(-LOG_FIRST).reverse(); });
     if (!lists[0].length && !lists[1].length) return '';
     var ks = segs.filter(function(k) { return lists.some(function(l) { return l.some(function(x) { var r = segRes(x.g, k); return r && r.sc; }); }); });
     if (!ks.length) return '';
-    // the team pages' log: 5 games, then Show more
+    // the team pages' log: the last 5 games; the team page has the season (Chris, Nov 30)
     var body = t.map(function(slug, ti) {
-      var list = lists[ti], cls = 'lg-more-' + ti;
-      var inner = ks.map(function(k, i) { return pane('lgs', k, i === 0, list.length ? logTable(ctx, list, slug, k, LOG_FIRST, cls) : '<p class="mx-none">No games yet.</p>'); }).join('');
-      var more = list.length > LOG_FIRST ? '<button type="button" class="tr-more" data-mx-more="' + cls + '">Show ' + (list.length - LOG_FIRST) + ' more</button>' : '';
+      var list = lists[ti];
+      var inner = ks.map(function(k, i) { return pane('lgs', k, i === 0, list.length ? logTable(ctx, list, slug, k, LOG_FIRST, 'lg-more') : '<p class="mx-none">No games yet.</p>'); }).join('');
       var url = teamUrl(ctx, slug);
-      return pane('lgt', slug, ti === 0, inner + more + (url ? '<p class="mx-link"><a href="' + url + '#mx-log">Full game log &rarr;</a></p>' : '') +
+      return pane('lgt', slug, ti === 0, inner + (url ? '<p class="mx-link"><a href="' + url + '#mx-log">Full game log &rarr;</a></p>' : '') +
         (teamFinals(ctx, slug).last ? '<p class="mx-sub">Last season (no game yet this season).</p>' : ''));
     }).join('');
     var tp = pills('lgt', t.map(function(slug) { return [slug, pillTeam(ctx, slug)]; }), t[0]);
@@ -1094,7 +1108,7 @@
           return '<div class="gl-row"><div class="gl-who"><span class="gl-nm">' + esc(r.p.name || r.p.last) + '</span><span class="gl-gp">' + r.games.length + (r.games.length === 1 ? ' start' : ' starts') + '</span></div>' +
             ms.map(function(m) {
               var ag = agg(r.games, slug, k, m, 'all'), v = ag.gp ? recordHtml(ag, m, k, ctx) : '-';
-              return '<div class="gl-c"><span class="gl-l t-label">' + esc(mktName('nhl', k, m)) + '</span>' + heat(ag.gp ? ag.pct : null, '<span class="gl-v">' + v + '</span>') + '</div>';
+              return '<div class="gl-c"><span class="gl-l t-label">' + esc(mktName('nhl', k, m)) + '</span>' + heat(ag.gp >= minEdge(ctx) ? ag.pct : null, '<span class="gl-v">' + v + '</span>') + '</div>';
             }).join('') + '</div>';
         }).join('');
         return pane('gls', k, ki === 0, '<div class="gl-list" style="--gl-n:' + ms.length + '">' + head + list + '</div>');
@@ -1243,13 +1257,13 @@
       var mt = matchupTrends(ctx, st.game)[0];
       if (mt) return mt.label.label.replace(/^[^A-Za-z]+/, '') + ' in the ' + (SEGW[mt.k] || mt.k) + ': ' + labelText(ctx, mt.label, mt.k, mt.m === 'btts').replace(/\s*\(.*\)\.?$/, '') + '.';
     }
-    // the Side by Side leader: the best record in the first segment's first market (10+ games)
+    // the Side by Side leader: the best record in the first segment's first market (minEdge+ games)
     var k = segs[0], m = markets(ctx.sport, k)[0], best = null;
     t.forEach(function(slug) {
       var tf = teamFinals(ctx, slug);
       if (tf.last) return;
       var x = agg(tf.list.map(function(y) { return y.g; }), slug, k, m, 'all');
-      if (x.w + x.l >= 10 && (!best || x.pct > best.x.pct)) best = { slug: slug, x: x };
+      if (x.w + x.l >= minEdge(ctx) && (!best || x.pct > best.x.pct)) best = { slug: slug, x: x };
     });
     if (!best) return null;
     var verb = { ats: 'covered the ', ml: 'won the ', total: 'gone Over in the ', btts: 'gone BTTS Yes in the ', rfi: 'gone NRFI in the ' }[m];
@@ -1309,7 +1323,7 @@
     register: register, page: page, teamSeqs: teamSeqs, leanOf: leanOf, matchupTrends: matchupTrends, leagueTrends: leagueTrends, liveText: liveText, SHOW_LIVE: SHOW_LIVE, segScore: segScore, pairUrl: pairUrl, teamSlug: teamSlug, WINDOW_BACK_DAYS: WINDOW_BACK, WINDOW_AHEAD_DAYS: WINDOW_AHEAD
   };
   // the team pages' renderer (scripts/team_render.js) builds on these: one set of components, no copies
-  API.internals = { bet: bet, agg: agg, teamFinals: teamFinals, recordHtml: recordHtml, unitsHtml: unitsHtml, teamChip: teamChip, pillTeam: pillTeam,
+  API.internals = { minEdge: minEdge, bet: bet, agg: agg, teamFinals: teamFinals, recordHtml: recordHtml, unitsHtml: unitsHtml, teamChip: teamChip, pillTeam: pillTeam,
     heatCls: heatCls, stkWhat: stkWhat, oddsGame: oddsGame, ogBlock: ogBlock, sideVal: sideVal, lineTxt: lineTxt, oddsCell: oddsCell, bestBook: bestBook,
     bookLogo: bookLogo, resultCell: resultCell, marketCell: marketCell, logMarkets: logMarkets, colName: colName, starterRows: starterRows,
     starterOf: starterOf, pctTxt: pctTxt, ordinal: ordinal, leagueRank: leagueRank, scoring: scoring, num1: num1, sgn1: sgn1, signed: signed,

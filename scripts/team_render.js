@@ -31,7 +31,9 @@
   // the 2nd Half: results only (no saved lines): the moneyline as a straight-up result
   function mkts(ctx, k) { return k === '2h' ? ['ats', 'total', 'ml'] : R.markets(ctx.sport, k); }
   function segPills(ctx, group, ks) { return pills(group, ks.map(function(k) { return [k, esc(SEG_NAME[k])]; }), ks[0]); }
-  var MIN_N = 5;   // fewer games in a split: the record only, dimmed, no %
+  // fewer games in a split: the record only, dimmed, no % or color (Chris, Nov 30:
+  // 5 for daily sports, 3 for weekly)
+  function minN(ctx) { return I.minEdge(ctx); }
   function finalsOf(ctx, slug) { return I.teamFinals(ctx, slug); }
   function gamesOf(tf) { return tf.list.map(function(x) { return x.g; }); }
   // one team's result in a market; the 2nd Half's moneyline counts every game (no lines saved)
@@ -66,13 +68,13 @@
   function cellHtml(ctx, a, m, k) {
     if (!a.gp) return heat(null, '<span class="tp2-dash">-</span>');
     var rec = a.w + '-' + a.l + (a.t ? '-' + a.t : '');
-    if (a.gp < MIN_N) return '<div class="mx-heat tp2-thin"><span class="mx-rec nw">' + rec + '</span></div>';
+    if (a.gp < minN(ctx)) return '<div class="mx-heat tp2-thin"><span class="mx-rec nw">' + rec + '</span></div>';
     var units = a.priced ? I.unitsHtml(a.units) : '-';
     var pair = m === 'total' || m === 'btts' || m === 'rfi', p = a.pct;
     var cls = p == null ? '' : pair ? (p >= 0.6 ? ' res-over' : p <= 0.4 ? ' res-under' : '') : (p >= 0.6 ? ' mx-hot' : p <= 0.4 ? ' mx-cold' : '');
-    var tie = m === 'ml' && a.t && TIES[ctx.sport] ? '<span class="tp2-sub sx-pct">T ' + I.pctTxt(a.tiePct) + '</span>' : '';
+    // % view: "55% (6-5-4)"; Units view: "+1.20u (6-5-4)"; ties stay in the record (no separate tie %)
     return '<div class="mx-heat' + cls + '"><span class="sx-pct"><b class="tp2-p">' + I.pctTxt(p) + '</b></span><span class="sx-u"><b class="tp2-p">' + units + '</b></span> ' +
-      '<span class="mx-rec nw">' + rec + '</span>' + tie + '</div>';
+      '<span class="mx-rec nw">(' + rec + ')</span></div>';
   }
   // the headers: O/U (over-under record), BTTS (yes-no), NRFI, the rest by name
   function colHead(ctx, k, m) {
@@ -216,7 +218,7 @@
         return '<tr><th scope="row" class="tp2-rs">' + esc(SEG_NAME[k]) + '</th>' + cols.map(function(m) {
           if (mkts(ctx, k).indexOf(m) === -1) return '<td></td>';
           var a = agg(ctx, gs, slug, k, m, side);
-          var rk = side === 'all' && !tf.last && a.gp >= MIN_N ? I.leagueRank(ctx, slug, k, m) : null;
+          var rk = side === 'all' && !tf.last && a.gp >= minN(ctx) ? I.leagueRank(ctx, slug, k, m) : null;
           return '<td>' + cellHtml(ctx, a, m, k).replace('</div>', rk && rk <= 5 ? '<span class="tp2-top" title="Top 5 in the league">Top 5</span></div>' : '</div>') + '</td>';
         }).join('') + '</tr>';
       }).join('');
@@ -346,12 +348,14 @@
   // ------------------------------------------------------------ 6. GAME LOG
   // the shared log (matchup_render logTable): colored cells, plain dates,
   // Final = the score, this team's first; 5 games, then Show more
+  // the whole season: 5 games, then Show 10 more at a time (Chris, Nov 30)
   var LOG_FIRST = 5, LOG_MORE = 10;
   function gameLog(ctx, slug) {
-    var tf = finalsOf(ctx, slug), list = tf.list.slice().reverse().slice(0, LOG_FIRST + LOG_MORE), ks = segs(ctx);
+    var tf = finalsOf(ctx, slug), list = tf.list.slice().reverse(), ks = segs(ctx);
     if (!list.length) return '';
     var panes = ks.map(function(k, ki) { return pane('tlg', k, ki === 0, I.logTable(ctx, list, slug, k, LOG_FIRST, 'tp2-more')); }).join('');
-    var more = list.length > LOG_FIRST ? '<button type="button" class="tr-more" data-mx-more="tp2-more">Show ' + (list.length - LOG_FIRST) + ' more</button>' : '';
+    var more = list.length > LOG_FIRST ? '<button type="button" class="tr-more" data-mx-more="tp2-more" data-mx-step="' + LOG_MORE + '">Show ' +
+      Math.min(LOG_MORE, list.length - LOG_FIRST) + ' more</button>' : '';
     return section('log', 'Game Log', '<div class="mx-card">' + panes + more + (tf.last ? '<p class="mx-sub">Last season (no game yet this season).</p>' : '') + '</div>',
       { pills: segPills(ctx, 'tlg', ks), nav: 'Game Log' });
   }

@@ -96,6 +96,8 @@
 
   function create(src) {
     var REG = (window.RTYB_SPLITS || {})[src.sport];
+    // games before a cell gets a color (Chris, Nov 30): 5 for daily sports, 3 for weekly (NFL, NCAAF)
+    var MIN_EDGE = { nfl: 3, ncaaf: 3 }[src.sport] || 5;
     if (!REG) return null;
     // groups marked hidden stay off every page: the Stats page, team pages,
     // game log tags
@@ -373,7 +375,7 @@
           });
           var a = agg(list);
           // rows with fewer than 5 games stay hidden ("Not yet" on the league table)
-          if (a.gp >= 5) rows.push({ row: row, agg: a });
+          if (a.gp >= MIN_EDGE) rows.push({ row: row, agg: a });
           else if (a.gp && view.mode === 'league') hidden.push(row);
         });
         return { group: gr, rows: rows, hidden: hidden };
@@ -405,7 +407,7 @@
           if (!fit[x.row.id]) return;
           var a = x.agg[m.id], d = a.a + a.b, u = m.pair ? Math.max(a.ua, a.ub) : a.ua, edge = 0;
           if ((m.pair ? a.na || a.nb : a.na) && Math.abs(u) > 5) edge = u > 0 ? 1 : -1;
-          else if (d >= 10) edge = a.a / d >= 0.6 ? 1 : a.a / d <= 0.4 ? -1 : 0;
+          else if (d >= MIN_EDGE) edge = a.a / d >= 0.6 ? 1 : a.a / d <= 0.4 ? -1 : 0;
           if (edge) out.push({ label: lab(x.row, k), rec: a.a + '-' + a.b + (a.p ? '-' + a.p : ''), pct: d ? a.a / d : null, edge: edge });
         });
       });
@@ -532,7 +534,7 @@
       function edgeOf(m, x) {
         var d = x.a + x.b, up = unitsPick(m, x);
         if (up.n && Math.abs(up.u) > 5) return up.u > 0 ? 1 : -1;
-        if (d >= 10) { var p = 100 * x.a / d; return p >= 60 ? 1 : p <= 40 ? -1 : 0; }
+        if (d >= MIN_EDGE) { var p = 100 * x.a / d; return p >= 60 ? 1 : p <= 40 ? -1 : 0; }
         return 0;
       }
       function unitsOf(m, x, tone) {
@@ -576,8 +578,8 @@
         }).join('');
       }
       var tip = esc(REG.foot || 'Records count every game; units count only games with saved closing odds, 1 unit at the closing price (spreads and totals at -110 when only the line was saved).') +
-        ' Rows under 5 games stay hidden. ' +
-        '&ldquo;Per team&rdquo; rows count each team&rsquo;s game, so one game can count twice. Green and red mark real edges: 60%+ (or 40% and under) over 10+ games, or more than 5 units either way.';
+        ' Rows under ' + MIN_EDGE + ' games stay hidden. ' +
+        '&ldquo;Per team&rdquo; rows count each team&rsquo;s game, so one game can count twice. Green and red mark real edges: 60%+ (or 40% and under) over ' + MIN_EDGE + '+ games, or more than 5 units either way.';
       var html = '<div class="st-sec sit"><div class="st-sec-head"><h2>Situational Results <button type="button" class="info-tip" aria-label="About Situational Results" data-tip-title="Situational Results">i<span class="tip-bubble" role="tooltip">' + tip + '</span></button></h2>' +
         '</div>' + bar() + (view.line || '') +
         (st.comboMsg ? '<p class="sit-combo">Combining filters is a Premium feature: one at a time for now.</p>' : '');
@@ -714,7 +716,7 @@
         var nv = next ? next[field] : null;
         return '<p class="ts-rl">' + esc(label) + '</p><div class="ts-strip ts-strip-' + REST.cells.length + '">' + REST.cells.map(function(cell) {
           var a = agg(pool.filter(function(e) { return e.c[field] != null && cell[1](e.c[field]); }), [m]), x = a[m.id], p = pctOf(x);
-          return dayTile(cell[0], x, a.gp >= 5 ? p : null, recOf(m.id, x), a.gp >= 5 && unitsOf ? unitsOf(x) : '', nv != null && cell[1](nv));
+          return dayTile(cell[0], x, a.gp >= MIN_EDGE ? p : null, recOf(m.id, x), a.gp >= MIN_EDGE && unitsOf ? unitsOf(x) : '', nv != null && cell[1](nv));
         }).join('') + '</div>';
       }
       return '<div class="ts-dow ts-rest"><div class="ts-dow-head"><span class="ts-gl">Rest</span><span class="ts-dow-m">' + esc(mHead || '') + '</span></div>' +
@@ -771,7 +773,7 @@
         if (!name) return;
         if (row.applies && !row.applies(view.slug, C)) return;
         var a = aggRow(function(e) { return !!row.test(e.c, C); });
-        if (a.gp < 5) return;   // rows under 5 games stay hidden
+        if (a.gp < MIN_EDGE) return;   // rows under MIN_EDGE games stay hidden
         (groups[name] = groups[name] || []).push({ row: row, a: a });
       });
       var names = TEAM_ORDER.filter(function(n) { return groups[n]; });
@@ -886,7 +888,7 @@
         var name = LEAGUE_GROUP[row.group];
         if (!name) return;
         var a = agg(pool.filter(function(e) { return (row.own || e.c.home) && !!row.test(e.c, C); }), ms);
-        if (a.gp < 5) return;
+        if (a.gp < MIN_EDGE) return;
         if (a.gp > a.games) PER = true;
         (groups[name] = groups[name] || []).push({ row: row, a: a });
       });
@@ -1012,9 +1014,9 @@
       return out;
     }
     function sxPct(x) { var d = x.a + x.b; return d ? Math.round(100 * x.a / d) : null; }
-    // a real edge: 60%+ (or 40% and under) over 10+ decided games (% view),
+    // a real edge: 60%+ (or 40% and under) over MIN_EDGE+ decided games (% view),
     // or more than 5 units either way (Units view): each view colors by its own number
-    function sxEdgePct(x) { var d = x.a + x.b; if (d < 10) return 0; var p = 100 * x.a / d; return p >= 60 ? 1 : p <= 40 ? -1 : 0; }
+    function sxEdgePct(x) { var d = x.a + x.b; if (d < MIN_EDGE) return 0; var p = 100 * x.a / d; return p >= 60 ? 1 : p <= 40 ? -1 : 0; }
     function sxEdgeU(x) { return x.na && Math.abs(x.ua) > 5 ? (x.ua > 0 ? 1 : -1) : 0; }
     function sxTone(m, e, pre) { return !e ? '' : ' ' + pre + (m.pair ? (e > 0 ? 'over' : 'under') : (e > 0 ? 'win' : 'loss')); }
     // the tie / push count of a market's tally (3-way: the tied periods)
@@ -1026,12 +1028,13 @@
     }
     function sxCell(m, x, ties, gp, small, fit) {
       if (!x || !x.n) return '<span class="sx-cell sx-none"><span class="sx-rec">-</span></span>';
-      var rec = '<span class="sx-rec nw">' + sxRec(m, x, ties) + '</span>';
-      if (gp < 5) return '<span class="sx-cell sx-thin">' + rec + '</span>';
+      var r0 = sxRec(m, x, ties);
+      if (gp < MIN_EDGE) return '<span class="sx-cell sx-thin"><span class="sx-rec nw">' + r0 + '</span></span>';
+      var rec = ' <span class="sx-rec nw">(' + r0 + ')</span>';
       var p = sxPct(x), cls = sxTone(m, sxEdgePct(x), 'pe-') + sxTone(m, sxEdgeU(x), 'ue-');
       var u = x.na ? Math.round(x.ua * 100) / 100 : null;
-      return '<span class="sx-cell' + cls + '">' + rec + '<span class="sx-pct">' + (p == null ? '-' : p + '%') + '</span>' +
-        '<span class="sx-u">' + (u == null ? '-' : '<span class="ts-u ' + (u > 0.5 ? 'pos' : u < -0.5 ? 'neg' : 'mid') + '">' + (m.pair ? m.pair[0] + ' ' : '') + fmtU(u) + '</span>') + '</span></span>';
+      return '<span class="sx-cell' + cls + '"><span class="sx-pct">' + (p == null ? '-' : p + '%') + '</span>' +
+        '<span class="sx-u">' + (u == null ? '-' : '<span class="ts-u ' + (u > 0.5 ? 'pos' : u < -0.5 ? 'neg' : 'mid') + '">' + (m.pair ? m.pair[0] + ' ' : '') + fmtU(u) + '</span>') + '</span>' + rec + '</span>';
     }
     function sxLabel(row, k, side, view) {
       var name = lab(row, k), over = ((SX || {}).totLabels || {})[row.id];
@@ -1045,7 +1048,7 @@
       function tile(label, list, on) {
         var a = agg(list, [m]), x = a[m.id];
         if (!a.gp) return;
-        var small = a.gp < 5;
+        var small = a.gp < MIN_EDGE;
         tiles.push('<div class="sx-tile' + (on ? ' sx-fit' : '') + '"><span class="sx-tl">' + esc(label) + '</span>' +
           (small ? '<span class="sx-cell sx-thin"><span class="sx-rec nw">' + sxRec(m, x, ties && sxTies(m, x) > 0) + '</span></span>' : sxCell(m, x, ties && sxTies(m, x) > 0, a.gp)) + '</div>');
       }
@@ -1101,8 +1104,8 @@
               if (view.only && !FIT[row.id]) return;   // only the situations tonight's game fits (matchup Situational Spots)
               var list = sxPick(pool, side, view, function(c) { return !!row.test(c, C); }, view.mode === 'team' || !!row.own);
               var a = agg(list, ms);
-              if (!a.gp || (a.gp < 5 && view.small !== 'record')) return;
-              if (a.gp >= 5) ms.forEach(function(m) { if (sxTies(m, a[m.id])) anyTie[m.id] = true; });
+              if (!a.gp || (a.gp < MIN_EDGE && view.small !== 'record')) return;
+              if (a.gp >= MIN_EDGE) ms.forEach(function(m) { if (sxTies(m, a[m.id])) anyTie[m.id] = true; });
               rows.push({ row: row, a: a });
             });
           });
@@ -1118,7 +1121,7 @@
       // the tie / push column per card: only when one of its rows has a tie (W-L, never 144-151-0)
       function cardTie(rows) {
         var o = {};
-        ms.forEach(function(m) { o[m.id] = TIE[m.id] && rows.some(function(x) { return x.a.gp >= 5 && sxTies(m, x.a[m.id]) > 0; }); });
+        ms.forEach(function(m) { o[m.id] = TIE[m.id] && rows.some(function(x) { return x.a.gp >= MIN_EDGE && sxTies(m, x.a[m.id]) > 0; }); });
         return o;
       }
       function headFor(T) {
@@ -1134,7 +1137,7 @@
           var body = cd.rows.map(function(x) {
             var on = !!FIT[x.row.id];
             if (on) any = true;
-            return '<div class="sx-row sx-n' + n + (on ? ' sx-fit' : '') + (x.a.gp < 5 ? ' sx-small' : '') + '"><span class="sx-lbl' + (x.row.indent ? ' ind' : '') + '">' +
+            return '<div class="sx-row sx-n' + n + (on ? ' sx-fit' : '') + (x.a.gp < MIN_EDGE ? ' sx-small' : '') + '"><span class="sx-lbl' + (x.row.indent ? ' ind' : '') + '">' +
               esc(sxLabel(x.row, k, side, view)) + (view.mode !== 'team' && side === 'sides' && x.a.gp > x.a.games ? '<sup class="st-mark">*</sup>' : '') + '</span>' +
               ms.map(function(m) { return sxCell(m, x.a[m.id], CT[m.id], x.a.gp); }).join('') + '</div>';
           }).join('');
@@ -1154,7 +1157,7 @@
       var t = side === 'totals';
       return '<p class="sx-legend"><span class="sx-pct">' + (t
         ? '<span class="sx-key res-over">Over 60%+</span><span class="sx-key res-under">Over 40% or less</span>'
-        : '<span class="sx-key res-win">60%+</span><span class="sx-key res-loss">40% or less</span>') + ' over 10+ games</span>' +
+        : '<span class="sx-key res-win">60%+</span><span class="sx-key res-loss">40% or less</span>') + ' over ' + MIN_EDGE + '+ games</span>' +
         '<span class="sx-u">' + (t
         ? '<span class="sx-key res-over">Over +5u or better</span><span class="sx-key res-under">Over -5u or worse</span>'
         : '<span class="sx-key res-win">+5u or better</span><span class="sx-key res-loss">-5u or worse</span>') + '</span></p>';

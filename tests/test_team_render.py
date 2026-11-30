@@ -68,3 +68,33 @@ class TeamPageTest(unittest.TestCase):
 
     def test_numeric_dates(self):
         self.assertIn('11/15/26', self.page(ctx(self.games(6))))
+
+
+@unittest.skipUnless(shutil.which('node'), 'node is not installed')
+class GameLogAndRecordsTest(TeamPageTest):
+    """Chris, Nov 30: the whole season in the Game Log (5, then 10 more at a
+    time), the closing price in each cell, no Final column; records as
+    "55% (6-5)", the record after the % or units; color from 5 games
+    (3 for weekly sports)."""
+
+    def test_season_log_five_then_ten_at_a_time(self):
+        html = self.page(ctx(self.games(18)))
+        log = html[html.index('id="mx-log"'):]
+        log = log[:log.index('</section>')]
+        pane = log[:log.index('</table>')]
+        self.assertEqual(pane.count('<tr'), 1 + 18)   # header + every game
+        self.assertEqual(pane.count(' hidden>'), 13)
+        self.assertIn('data-mx-step="10">Show 10 more</button>', log)
+        self.assertNotIn('>Final<', log)
+        self.assertIn('<span class="mx-px nw">-110</span>', log)   # the spread's price
+
+    def test_record_after_the_percent_in_parentheses(self):
+        html = self.page(ctx(self.games(6)))
+        self.assertIn('<span class="mx-rec nw">(6-0)</span>', html)
+        self.assertNotIn('>T ', html)
+
+    def test_weekly_sports_color_from_3_games(self):
+        html = self.page(ctx(self.games(3), sport='nfl'))
+        self.assertIn('<span class="mx-rec nw">(3-0)</span>', html)
+        html = self.page(ctx(self.games(3)))
+        self.assertNotIn('<span class="mx-rec nw">(3-0)</span>', html)   # daily: the record only, dimmed

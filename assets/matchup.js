@@ -20,12 +20,24 @@
         box.hidden = !show;
         return;
       }
-      // "Show 10 more": the hidden rows in its section
+      // "Show more": the hidden rows in its section; with data-mx-step, that
+      // many more per table (the team page's Game Log: 10 at a time)
       var mo = e.target.closest && e.target.closest('[data-mx-more]');
       if (mo) {
-        var sec = mo.closest('.mx-sec') || doc;
-        sec.querySelectorAll('.' + mo.getAttribute('data-mx-more')).forEach(function(r) { r.hidden = false; });
-        mo.remove();
+        var sec = mo.closest('.mx-sec') || doc, cls = mo.getAttribute('data-mx-more'), step = +mo.getAttribute('data-mx-step') || 0;
+        if (!step) {
+          sec.querySelectorAll('.' + cls).forEach(function(r) { r.hidden = false; });
+          mo.remove();
+          return;
+        }
+        var left = 0;
+        sec.querySelectorAll('tbody').forEach(function(tb) {
+          var rows = Array.prototype.filter.call(tb.querySelectorAll('.' + cls), function(r) { return r.hidden; });
+          rows.slice(0, step).forEach(function(r) { r.hidden = false; });
+          left = Math.max(left, rows.length - step);
+        });
+        if (left > 0) mo.textContent = 'Show ' + Math.min(step, left) + ' more';
+        else mo.remove();
         return;
       }
       var b = e.target.closest && e.target.closest('[data-mx-pills] [data-v]');
