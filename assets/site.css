@@ -3799,6 +3799,9 @@
   .mx-log2 th:not(:first-child):not(:nth-child(2)) { text-align: center; }
   .mx-log2 { border-collapse: separate; border-spacing: 0 4px; }
   .mx-log2 td.mx-lf { text-align: center; color: var(--text); }
+  /* the closing price in the cell: beside the number on desktop, under it on phones (Chris, Nov 30) */
+  .mx-log2 .mx-px { margin-left: 8px; font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
+  @media (max-width: 640px) { .mx-log2 .mx-px { display: block; margin-left: 0; } }
   td.mc-o .cell { background: var(--warm-bg); box-shadow: inset 0 0 0 1px var(--warm-line); }
   td.mc-u .cell { background: var(--cool-bg); box-shadow: inset 0 0 0 1px var(--cool-line); }
   .tp2-one { grid-template-columns: minmax(0, 1fr); }
@@ -3954,7 +3957,10 @@
   .sx-cell { display: flex; align-items: baseline; justify-content: center; gap: 6px; flex-wrap: wrap; padding: 4px 6px; border-radius: 6px; min-height: 28px;
     font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-num); font-variant-numeric: tabular-nums; color: var(--text); }
   .sx-rec { color: var(--text); }
-  .sx-pct, .sx-u { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
+  /* % or units first, then the record in ( ) (Chris, Nov 30) */
+  .sx-pct, .sx-u { color: var(--text); }
+  .sx-cell:not(.sx-thin):not(.sx-none) .sx-rec { font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
+  .sx-legend .sx-pct, .sx-legend .sx-u { font-size: var(--fs-price); font-weight: var(--fw-price); }
   .sx-u { display: none; }
   [data-sxv="units"] .sx-u { display: inline; }
   [data-sxv="units"] .sx-pct { display: none; }
