@@ -126,6 +126,9 @@ def footer_on(is_home=False):
 # Preview section). False: no drafts (no API calls) and Yesterday's Best is
 # the hero.
 PREVIEW_LIVE = bool(SWITCHES.get('PREVIEW_LIVE', True))
+# the Preview as the home page's and hubs' hero: off for now (Chris, Nov 29);
+# Yesterday's Best (on its window) is the hero
+PREVIEW_HERO = False
 
 # Live games (Chris, Nov 29): False hides every LIVE status, clock and
 # in-progress score; a started game shows its start time and each segment's

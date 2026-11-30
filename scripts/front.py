@@ -824,10 +824,21 @@ def today_lined(sport, today):
     return [g for g in sport.games(today) if game_lined(sport, g) and g.get('state') not in ('postponed', 'canceled')]
 
 
+def slate_day(S, now_utc):
+    """The day the Slate and the Big Numbers are on (Chris, Nov 29): today
+    while a game with a line is still to start, else the next day with one."""
+    today = now_utc.astimezone(ET).date().isoformat()
+    if any(not started(g, now_utc) for sp in S.values() for g in today_lined(sp, today)):
+        return today
+    days = sorted({d for sp in S.values() for d in (sp.doc.get('games') or {}) if d > today and today_lined(sp, d)})
+    return days[0] if days else today
+
+
 def slate(S, now_utc, root='', hub=False):
     now = now_utc
     today = now.astimezone(ET).date().isoformat()
-    counts = {k: len(today_lined(sp, today)) for k, sp in S.items()}
+    sday = slate_day(S, now_utc)
+    counts = {k: len(today_lined(sp, sday)) for k, sp in S.items()}
     if hub:
         # a sport page: no Slate without games today, unless football's next
         # matchups already have odds (Chris, Nov 29)
@@ -1720,10 +1731,27 @@ def streak_ix_card(x, now_utc, root):
     sport, g, side = x['sport'], x['game'], x['side']
     slug, opp = g[side], g['home' if side == 'away' else 'away']
     vs = '@' if side == 'away' else 'vs'
+    # the run's length in a heat chip, not "· 10 straight" (Chris, Nov 29)
+    what = streak_line(sport, x['m'], x['st'], x['k']).split(' · ')[0]
     return (f'<div class="st-card tw-card ixs-card"><div class="tw-main">{sport.link(slug, sport.badge(slug, 56, root), root, "tw-logo")}<div class="tw-copy">'
-            f'{sport.link(slug, esc(sport.full_name(slug)), root, "tw-name")}<p class="tw-line">{esc(streak_line(sport, x["m"], x["st"], x["k"]))}</p></div></div>'
+            f'{sport.link(slug, esc(sport.full_name(slug)), root, "tw-name")}<p class="tw-line"><span class="sk-len {heat_cls(x["st"]["n"])}">{x["st"]["n"]}</span>{esc(what)}</p></div></div>'
             f'<div class="tw-next"><p class="tw-next-l">Next matchup</p><p class="tw-next-g">{sport.link(opp, sport.badge(opp, 24, root), root, "tw-opp")}'
             f'<span>{vs} {esc(sport.full_name(opp))} &middot; {ix_when(g, now_utc)}</span></p></div></div>')
+
+
+def streaks_cards(S, now_utc, root='', hub=False):
+    """Home and every hub: Streaks to Watch as the Streaks index's cards, per
+    sport up to INDEX_CARDS (longest first, then the start), then "More
+    {Sport} Streaks" (Chris, Nov 29)."""
+    out = ''
+    for sport in S.values():
+        xs = streaks({sport.key: sport}, now_utc, hub=True, need=IX_STREAK_MIN, skip_k=IX_STREAK_SKIP, lead=False)[:INDEX_CARDS]
+        inner = (f'<div class="sl-cards">{"".join(streak_ix_card(x, now_utc, root) for x in xs)}</div>' if xs
+                 else f'<p class="fr-empty">No {esc(sport.label)} streaks of {IX_STREAK_MIN} or more coming up.</p>')
+        more = more_link(f'{root}{sports.section_path(sport.sp, "streaks").lstrip("/")}', f'More {esc(sport.label)} Streaks')
+        out += (f'<div class="ix-group sw2-group"><h3 class="ix-sport">{icons.sport_icon(sport.sp)}{esc(sport.label)}</h3>{inner}<div class="fr-links">{more}</div></div>'
+                if not hub else f'{inner}<div class="fr-links">{more}</div>')
+    return f'<section class="fr-sec sw2" id="team-watch"><div class="fr-head"><h2>Streaks to Watch</h2></div>{out}</section>' if out else ''
 
 
 def streaks_index_body(S, now_utc, h1, root='../'):
@@ -1993,6 +2021,33 @@ def yesterday(now_utc):
     return (now_utc.astimezone(ET).date() - timedelta(days=1)).isoformat()
 
 
+# Yesterday's Best's window (Chris, Nov 29): up an hour after the day's last
+# game ends (every game final; its end estimated from the start), down at
+# noon ET the next day or an hour before the next day's first game, the
+# earlier one
+GAME_HOURS = {'nba': 2.5, 'wnba': 2, 'nhl': 2.5, 'nfl': 3.25, 'ncaaf': 3.5, 'ncaab': 2, 'mlb': 3}
+
+
+def best_day(S, now_utc):
+    """The game day Yesterday's Best shows now (YYYY-MM-DD), or None."""
+    today = now_utc.astimezone(ET).date()
+    for D in (today, today - timedelta(days=1)):
+        d = D.isoformat()
+        gs = [(sp, g) for sp in S.values() for g in sp.games(d) if game_lined(sp, g) and g.get('state') not in ('postponed', 'canceled')]
+        if not gs or any(g.get('state') not in ('final', 'post') for _, g in gs):
+            continue
+        ends = [parse(g.get('start')) + timedelta(hours=GAME_HOURS.get(sp.key, 3)) for sp, g in gs if parse(g.get('start'))]
+        if not ends or now_utc < max(ends) + timedelta(hours=1):
+            continue
+        nxt = [parse(g.get('start')) for sp in S.values() for x in sorted(k for k in (sp.doc.get('games') or {}) if k > d)
+               for g in sp.games(x) if g.get('start') and g.get('state') not in ('postponed', 'canceled')]
+        noon = datetime.combine(D + timedelta(days=1), datetime.min.time()).replace(hour=12, tzinfo=ET)
+        down = min([noon] + ([min(nxt) - timedelta(hours=1)] if nxt else []))
+        if now_utc < down:
+            return d
+    return None
+
+
 def next_games(st):
     """No games today: "Next games: Fri, Nov 21"."""
     return f'<section class="fr-sec nx" id="next-games"><p class="nx-line">Next games: <span class="nx-day">{esc(day_label(st["next"]))}</span></p></section>' if st.get('next') else ''
@@ -2023,7 +2078,8 @@ def hub_hero(S, st, pv, now_utc, root=''):
     wk = between_weeks(sport, now_utc.astimezone(ET).date().isoformat()) if sport and sport.weekly else None
     if wk:
         return week_results(sport, wk, now_utc, root)
-    return (next_games(st) if st and st['layout'] == 'no_games' else '') + best_hero(S, yesterday(now_utc), True)
+    d = best_day(S, now_utc)
+    return (next_games(st) if st and st['layout'] == 'no_games' else '') + (best_hero(S, d, True) if d else '')
 
 
 def sections(S, now_utc, root='', hub=False, learn=''):
@@ -2058,14 +2114,16 @@ def sections(S, now_utc, root='', hub=False, learn=''):
         if st['layout'] == 'off':
             return off_sections(sport, st, now_utc, root)
     no_games = bool(st) and st['layout'] == 'no_games'
+    # the Preview stays off the home page and hubs for now (Chris, Nov 29: sports.PREVIEW_HERO)
     if hub:
-        pv = preview.hub_section(next(iter(S)), now_utc, root, day=st['next'] if no_games else None) if sports.PREVIEW_LIVE and S else ''
+        pv = preview.hub_section(next(iter(S)), now_utc, root, day=st['next'] if no_games else None) if sports.PREVIEW_LIVE and sports.PREVIEW_HERO and S else ''
         hero = hub_hero(S, st, pv, now_utc, root)
         best = ''
     else:
-        p = preview.hero(now_utc, root) if sports.PREVIEW_LIVE else ''
-        hero = p or best_hero(S, yday, hub)
-        best = yesterdays_best(S, yday) if p else ''
+        p = preview.hero(now_utc, root) if sports.PREVIEW_LIVE and sports.PREVIEW_HERO else ''
+        bd = best_day(S, now_utc)
+        hero = p or (best_hero(S, bd, hub) if bd else '')
+        best = yesterdays_best(S, bd) if p and bd else ''
     res_day = st['last'] if no_games and st.get('last') else yday
     res_week = None
     if hub and S and next(iter(S.values())).weekly:
@@ -2076,11 +2134,12 @@ def sections(S, now_utc, root='', hub=False, learn=''):
     def box(cls, html):
         return f'<div class="{cls}">{html}</div>' if html else ''
     ad = preview.ad_slot('front')
-    pair = streaks_watch(S, now_utc, root, hub)
-    return (f'<div class="fv{"" if hub else " fv-home"}{"" if pair else " sw-none"}">' + ('' if hub else box('fv-slogan', slogan(S))) + box('fv-hero', hero) + box('fv-yb', best)
-            + box('fv-slate', slate(S, now_utc, root, hub)) + box('fv-df', due_factor.strip(S, now_utc.astimezone(ET).date(), root))
-            + box('fv-motd', motd(S, now_utc, root, hub))
-            + box('fv-pair', pair) + box('fv-bn', bignums.section(S, now_utc, root, hub))
+    # Chris, Nov 29: Slate, Big Numbers, Streaks to Watch (the Streaks index's
+    # cards), Hottest Trends, Yesterday's Results; no Matchup of the Day
+    pair = streaks_cards(S, now_utc, root, hub)
+    return (f'<div class="fv fv-v2{"" if hub else " fv-home"}">' + ('' if hub else box('fv-slogan', slogan(S))) + box('fv-hero', hero) + box('fv-yb', best)
+            + box('fv-slate', slate(S, now_utc, root, hub)) + box('fv-bn', bignums.section(S, now_utc, root, hub))
+            + box('fv-pair', pair)
             + box('fv-trends', hottest_trends(S, now_utc, root, hub, early=bool(st) and st['key'] == 'early'))
             + box('fv-results', yesterdays_results(S, res_day, root, hub, week=res_week)) + box('fv-learn', learn) + (f'<div class="fv-ad">{ad}</div>' if ad else '')
             + f'</div>{FRONT_JS}')

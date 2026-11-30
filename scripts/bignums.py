@@ -322,12 +322,19 @@ def section(S, now_utc, root='', hub=False):
     (no games today: its next game day's), a card per sport; a hub: its own
     card. Each card shows its game's day and time (bignums.when)."""
     cards = []
+    # the Slate's day (front.slate_day, Chris, Nov 29): home shows the sports
+    # with a game that day still to start, the soonest first (the default pill)
+    sday = front.slate_day(S, now_utc) if not hub else None
     for sport in S.values():
+        if sday and not any(not front.started(g, now_utc) for g in front.today_lined(sport, sday)):
+            continue
         html, day = sport_card(sport, now_utc, root)
         if html:
-            cards.append((sport, html, day))
+            first = min((g.get('start') or '9') for _, g in board(sport, now_utc)[1])
+            cards.append((sport, html, day, first))
     if not cards:
         return ''
+    cards = [c[:3] for c in sorted(cards, key=lambda c: c[3])]
     pill = '' if hub or len(cards) == 1 else front.pills('Sport', [(s.key, s.label, icons.sport_icon(s.sp)) for s, _, _ in cards], cards[0][0].key)
     panes = ''.join(f'<div data-pane="{s.key}"{"" if i == 0 else " hidden"}>{h}</div>' for i, (s, h, _) in enumerate(cards))
     return (f'<section class="fr-sec bn" id="big-numbers"><div class="fr-head fr-stack"><h2>The Big Numbers</h2>'
