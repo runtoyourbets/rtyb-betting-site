@@ -3784,6 +3784,12 @@
   .mx-lgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
   .mx-lt { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
   .mx-ltr { margin: 0; font-family: var(--ff-body); font-size: var(--fs-body); color: var(--text); }
+  .mx-ltc { display: flex; flex-direction: column; gap: 6px; }
+  .mx-ltc .tr-top { width: 100%; }
+  .mx-ltbet { margin: 0; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-family: var(--ff-body); font-size: var(--fs-body); color: var(--text-muted); }
+  .mx-ltbox .tr-filters { margin-bottom: 12px; }
+  .mx-ltseg { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+  .mx-ltbox [hidden] { display: none !important; }
   /* 6. Side by Side · 7. Head to Head · 10. Game Logs */
   .mx-sbs-h { display: flex; justify-content: space-between; gap: 10px; margin: 0 0 6px; }
   .mx-sw { display: inline-flex; align-items: center; gap: 8px; font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); color: var(--text); }
