@@ -2789,7 +2789,8 @@
     function comboOk() { return !(premiumLocked('splitCombine') && tf.mode !== 'all' && eng.state.conf); }
     function draw(anchor) {
       var back = keepPlace(anchor);
-      var k = getSeg(), r = tfDates();
+      // the board's own segments (Game and the 2nd Half included), else the page's
+      var k = (SIT_SEGS || []).some(function(x) { return x.key === SEG_CUR; }) ? SEG_CUR : getSeg(), r = tfDates();
       eng.state.k = k;
       app.innerHTML = '<div id="statsSit"></div>';
       // the shared board (situational.js board, assets/splits/sections.js):
