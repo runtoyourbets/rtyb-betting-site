@@ -19936,13 +19936,13 @@
     "market": "ml",
     "side": "away",
     "line": null,
-    "price": -122,
+    "price": -125,
     "title": "Celtics 1Q ML",
-    "est": 0.6105,
-    "edge": 0.0609,
+    "est": 0.6142,
+    "edge": 0.0586,
     "agree": 4,
     "sample": 19,
-    "tier": "A",
+    "tier": "B",
     "tags": [
      "Chalk Eater"
     ],
@@ -19970,6 +19970,57 @@
     "status": "pending",
     "units": null,
     "streakTeamName": "Celtics"
+   },
+   {
+    "id": "ncaab|401920687|1h|ats|away",
+    "game": "ncaab|401920687",
+    "date": "2026-11-30",
+    "sport": "ncaab",
+    "label": "NCAAB",
+    "slug": "college-basketball",
+    "start": "2026-11-30T23:30Z",
+    "seg": "1h",
+    "segTag": "1H",
+    "matchup": "Rider @ UConn",
+    "href": "college-basketball/matchups/",
+    "market": "ats",
+    "side": "away",
+    "line": 25.5,
+    "price": -110,
+    "title": "Rider 1H +25.5",
+    "est": 0.5696,
+    "edge": 0.0458,
+    "agree": 4,
+    "sample": 9,
+    "tier": "C",
+    "tags": [
+     "Dog Hunter",
+     "Streak Rider"
+    ],
+    "streak": 9,
+    "streakTeam": "rider-broncs",
+    "angles": [
+     [
+      "Rider 1H ATS at +25.5, season",
+      "9-0"
+     ],
+     [
+      "Rider 1H ATS at +25.5, last 8",
+      "8-0"
+     ],
+     [
+      "Rider 1H ATS at +25.5 on the road",
+      "6-0"
+     ],
+     [
+      "UConn\u2019s opponents 1H ATS at +25.5, UConn at home",
+      "3-1"
+     ]
+    ],
+    "info": "Rider avg 1H margin on the road: -16.7",
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "Rider"
    },
    {
     "id": "nhl|2026020435|1p|btts|yes",
@@ -20012,57 +20063,6 @@
     "status": "pending",
     "units": null,
     "streakTeamName": "Utah"
-   },
-   {
-    "id": "ncaab|401920687|1h|ats|away",
-    "game": "ncaab|401920687",
-    "date": "2026-11-30",
-    "sport": "ncaab",
-    "label": "NCAAB",
-    "slug": "college-basketball",
-    "start": "2026-11-30T23:30Z",
-    "seg": "1h",
-    "segTag": "1H",
-    "matchup": "Rider @ UConn",
-    "href": "college-basketball/matchups/",
-    "market": "ats",
-    "side": "away",
-    "line": 26.5,
-    "price": -125,
-    "title": "Rider 1H +26.5",
-    "est": 0.5969,
-    "edge": 0.0413,
-    "agree": 4,
-    "sample": 9,
-    "tier": "C",
-    "tags": [
-     "Dog Hunter",
-     "Streak Rider"
-    ],
-    "streak": 9,
-    "streakTeam": "rider-broncs",
-    "angles": [
-     [
-      "Rider 1H ATS at +26.5, season",
-      "9-0"
-     ],
-     [
-      "Rider 1H ATS at +26.5, last 8",
-      "8-0"
-     ],
-     [
-      "Rider 1H ATS at +26.5 on the road",
-      "6-0"
-     ],
-     [
-      "UConn\u2019s opponents 1H ATS at +26.5, UConn at home",
-      "4-0"
-     ]
-    ],
-    "info": "Rider avg 1H margin on the road: -16.7",
-    "status": "pending",
-    "units": null,
-    "streakTeamName": "Rider"
    },
    {
     "id": "nba|401910063|1q|total|over",
