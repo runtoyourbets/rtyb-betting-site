@@ -152,7 +152,7 @@ __THEME_HEAD__
     --push: var(--gold);
     --push-dim: rgba(245, 197, 66, 0.14);
     --bad: #F87171;
-    --bad-dim: #4A1620;
+    --bad-dim: rgba(248, 113, 113, 0.13);
     --neutral-chip: #2A3542;
     --warn: #FF8A3D;
     --warn-dim: #4A2A12;
@@ -474,8 +474,8 @@ __THEME_HEAD__
   .ys-item .ys-label { color: var(--text-muted); }
   .ys-item .ys-rec { font-weight: var(--fw-num); }
   .ys-item .ys-pct { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); padding: 1px 6px; border-radius: 5px; }
-  .ys-item .ys-pct.good { background: var(--good-dim); color: var(--good); }
-  .ys-item .ys-pct.bad { background: var(--bad-dim); color: var(--bad); }
+  .ys-item .ys-pct.good { background: var(--win-bg); box-shadow: inset 0 0 0 1px var(--win-line); color: var(--good); }
+  .ys-item .ys-pct.bad { background: var(--loss-bg); box-shadow: inset 0 0 0 1px var(--loss-line); color: var(--bad); }
   .ys-item .ys-pct.warn { background: var(--warn-dim); color: var(--warn); }
 
   /* ---------- No games / next game day ---------- */
@@ -737,8 +737,8 @@ __THEME_HEAD__
   .ds-right { display: flex; align-items: center; gap: 10px; }
   .ds-record { font-weight: var(--fw-num); }
   .ds-pct { font-family: var(--ff-body); font-size: var(--fs-num); font-weight: var(--fw-num); padding: 2px 7px; border-radius: 5px; }
-  .ds-pct.good { background: var(--good-dim); color: var(--good); }
-  .ds-pct.bad { background: var(--bad-dim); color: var(--bad); }
+  .ds-pct.good { background: var(--win-bg); box-shadow: inset 0 0 0 1px var(--win-line); color: var(--good); }
+  .ds-pct.bad { background: var(--loss-bg); box-shadow: inset 0 0 0 1px var(--loss-line); color: var(--bad); }
   .ds-pct.warn { background: var(--warn-dim); color: var(--warn); }
   .ds-empty { color: var(--text-muted); font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); padding: 2px 0; }
   /* Fixed-width Record / Win % / Units columns so values line up. */
@@ -790,7 +790,7 @@ __THEME_HEAD__
      a tie or push gets the yellow fill; the best price (Odds only) gets the
      green tint and outline. Emphasis is color and fill, never bold. */
   .cell { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: var(--cell-min-h); padding: var(--cell-pad); border-radius: var(--cell-radius); background: var(--cell); color: var(--text); }
-  td.mc-w .cell { background: var(--good-dim); }
+  td.mc-w .cell { background: var(--win-bg); box-shadow: inset 0 0 0 1px var(--win-line); }
   td.mc-l .cell { opacity: 0.5; }
   td.mc-p .cell { background: var(--push-dim); }
   td.mc-warm .cell { background: var(--warm-bg); box-shadow: inset 0 0 0 1px var(--warm-line); }
@@ -1292,7 +1292,7 @@ __THEME_HEAD__
     text-align: center; line-height: 20px; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price);
   }
   /* a past result: win = green fill, loss = dimmed neutral cell, tie/push = yellow fill */
-  .result-pill.W { background: var(--good-dim); color: var(--text); }
+  .result-pill.W { background: var(--win-bg); box-shadow: inset 0 0 0 1px var(--win-line); color: var(--text); }
   .result-pill.L { background: var(--cell); color: var(--text); opacity: 0.5; }
   .result-pill.T { background: var(--push-dim); color: var(--text); }
   .btts-badge {
@@ -1528,8 +1528,8 @@ __THEME_HEAD__
   .lt-game { font-weight: var(--fw-num); white-space: nowrap; }
   .lt-chip { font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: var(--ls-label); padding: 1px 5px; border-radius: 3px; margin-left: 2px; }
   .lt-pending { background: var(--neutral-chip); color: var(--text-muted); }
-  .lt-w { background: var(--good-dim); color: var(--good); }
-  .lt-l { background: var(--bad-dim); color: var(--bad); }
+  .lt-w { background: var(--win-bg); box-shadow: inset 0 0 0 1px var(--win-line); color: var(--good); }
+  .lt-l { background: var(--loss-bg); box-shadow: inset 0 0 0 1px var(--loss-line); color: var(--bad); }
   /* League trends for the other sports (assets/sport.js) */
   .lt-row.weak { opacity: 0.55; }
   .lt-str { flex-shrink: 0; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: var(--ls-label); margin-left: auto; }
@@ -1679,7 +1679,7 @@ __THEME_HEAD__
   .df-table thead th:not(:first-child) { text-align: center; padding: 0 4px; }
   .df-table tbody th { font-size: var(--fs-body); font-weight: var(--fw-body); text-transform: none; letter-spacing: 0; color: var(--text); overflow: hidden; text-overflow: ellipsis; }
   .df-c { display: block; padding: 6px 8px; text-align: center; white-space: nowrap; border-radius: var(--cell-radius); background: var(--cell); font-family: var(--ff-body); font-size: var(--fs-num); font-weight: var(--fw-num); color: var(--text); }
-  .df-win { background: var(--good-dim); }
+  .df-win { background: var(--win-bg); box-shadow: inset 0 0 0 1px var(--win-line); }
   .df-dim { opacity: 0.5; }
   .df-warm { background: var(--warm-bg); box-shadow: inset 0 0 0 1px var(--warm-line); }
   .df-cool { background: var(--cool-bg); box-shadow: inset 0 0 0 1px var(--cool-line); }
@@ -1696,7 +1696,7 @@ __THEME_HEAD__
   .df2-day { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 0; min-height: 76px; padding: 18px 4px 6px; box-sizing: border-box; border-radius: var(--cell-radius); background: var(--cell); color: var(--text); text-decoration: none; }
   .df2-pad, .df2-future { background: transparent; }
   .df2-none { background: transparent; border: 1px dashed var(--card-border); }
-  .df2-day.df-win, .df2-sw.df-win { background: var(--good-dim); }
+  .df2-day.df-win, .df2-sw.df-win { background: var(--win-bg); box-shadow: inset 0 0 0 1px var(--win-line); }
   .df2-day.df-warm, .df2-sw.df-warm { background: var(--warm-bg); }
   .df2-day.df-cool, .df2-sw.df-cool { background: var(--cool-bg); }
   .df2-dn { position: absolute; top: 5px; left: 7px; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
@@ -3113,7 +3113,7 @@ __THEME_HEAD__
   .tp-line { margin: 0 0 12px; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-num); color: var(--text); }
   /* result cells (Matchups style): green = the team's side happened, gold = tie / push, gray = it didn't */
   .tp-res .cell { display: flex; width: 100%; }
-  .tp-rc-w { background: var(--good-dim); box-shadow: inset 0 0 0 1px var(--best); }
+  .tp-rc-w { background: var(--win-bg); box-shadow: inset 0 0 0 1px var(--win-line); }
   .tp-rc-p { background: var(--push-dim); }
   .tp-rc-n { opacity: 0.5; }
   .tp-rc-warm { background: var(--warm-bg); box-shadow: inset 0 0 0 1px var(--warm-line); }
@@ -3699,7 +3699,7 @@ __THEME_HEAD__
   .mx-sub { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); margin: 6px 0 0; }
   /* result tags: the text always there; W green fill, L dims, T / P yellow, Over / Yes warm, Under / No purple */
   .mx-tag { display: inline-block; min-width: 18px; padding: 1px 6px; border-radius: 5px; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: var(--ls-label); text-align: center; color: var(--text); background: var(--cell); }
-  .mx-t-w { background: var(--good-dim); }
+  .mx-t-w { background: var(--win-bg); box-shadow: inset 0 0 0 1px var(--win-line); }
   .mx-t-l { opacity: 0.5; }
   .mx-t-p { background: var(--push-dim); }
   .mx-t-warm { background: var(--warm-bg); box-shadow: inset 0 0 0 1px var(--warm-line); }
@@ -3711,8 +3711,8 @@ __THEME_HEAD__
   .mx-s-accent i { background: var(--accent); }
   /* heat cells: green tint at 60%+, red at 40% or less */
   .mx-heat { padding: 6px 8px; border-radius: var(--cell-radius); background: var(--cell); }
-  .mx-heat.mx-hot { background: var(--good-dim); }
-  .mx-heat.mx-cold { background: var(--bad-dim); }
+  .mx-heat.mx-hot { background: var(--win-bg); box-shadow: inset 0 0 0 1px var(--win-line); }
+  .mx-heat.mx-cold { background: var(--loss-bg); box-shadow: inset 0 0 0 1px var(--loss-line); }
   /* mirrored rows: away | label | home, a split bar, the Away / Home sub-row */
   .mx-mrow { padding: 10px 0; border-top: 1px solid var(--border-soft); }
   .mx-mrow:first-child { border-top: 0; }
@@ -3760,7 +3760,7 @@ __THEME_HEAD__
   .mx-3way { display: grid; grid-template-columns: auto repeat(3, minmax(0, 1fr)); align-items: center; gap: var(--cell-gap); margin-top: 8px; }
   .mx-3c { display: flex; flex-direction: column; align-items: center; gap: 2px; }
   .mx-3c .t-label { color: var(--text-muted); }
-  .mx-3hit .cell { background: var(--good-dim); }
+  .mx-3hit .cell { background: var(--win-bg); box-shadow: inset 0 0 0 1px var(--win-line); }
   .mx-lm { margin: 0 0 10px; font-family: var(--ff-body); font-size: var(--fs-price); color: var(--text-muted); }
   .mx-lm-h { margin-right: 6px; color: var(--warn); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: var(--ls-label); }
   .mx-none { margin: 0; font-family: var(--ff-body); font-size: var(--fs-body); color: var(--text-muted); }

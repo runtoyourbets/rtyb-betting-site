@@ -56,8 +56,13 @@ how to push safely and what's still open: HANDOFF.md (read it first).
 - Color rule (tokens in template.html):
   - Best price (Odds only) = soft green tint with a thin green outline
     (`--best-bg` + `--best`).
-  - Win = soft green fill (`--good-dim`); loss = the cell dims to 50%;
-    tie/push = soft yellow fill (`--push-dim`).
+  - Shared result colors (Nov 30, every page, both themes): win / cover /
+    positive = light green fill + thin green border (`--win-bg` +
+    `--win-line`, class `.res-win`); loss / negative = a lighter red fill +
+    thin red border (`--loss-bg` + `--loss-line`, `.res-loss`); Over = warm,
+    Under = cool (`.res-over`, `.res-under`); didn't happen = transparent;
+    tie/push = soft yellow fill (`--push-dim`). Game logs color the cell
+    (the number stays in it), never W / L / O / U pills.
   - Units: green above +0.5u (`--good`), red below -0.5u (`--bad`), yellow in
     between (`--push`).
   - Never blue for results or units.
@@ -205,6 +210,8 @@ Colors:
 | muted text | `--text-muted` | #A3AFBE (7.9:1 on cards) | #5A6676 (5.8:1) |
 | cell | `--cell` | #1A212B | #F1F4F8 |
 | win fill | `--good-dim` | rgba(34,197,94,0.16) | #DFF3E6 |
+| win cell | `--win-bg` + `--win-line` | rgba(34,197,94,0.16) / rgba(74,222,128,0.55) | #DFF3E6 / #7FCF9C |
+| loss cell | `--loss-bg` + `--loss-line` | rgba(248,113,113,0.13) / 0.55 | #FDEEEE / #EFA3A3 |
 | best bg | `--best-bg` | rgba(34,197,94,0.10) | #EEFAF2 |
 | best outline | `--best` | rgba(74,222,128,0.55) | #7FCF9C |
 | units up | `--good` | #4ADE80 | #15803D |
