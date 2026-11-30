@@ -60,21 +60,24 @@
     return a;
   }
   var TIES = { nhl: 1, mlb: 1, nfl: 1 };   // a tied segment is its own result (W-L-T); else a push (W-L-P)
-  // a cell: % (bold), the record, units; ties: "W-L-T · Win % · T %"; under 5 games: the record, dimmed
+  // a cell: the % or the units (the section's % / Units pills), then the
+  // record; ties only when there were some. Win markets: green 60%+, red 40%
+  // or less; O/U and BTTS: the Over / Under colors. Under 5 games: the record, dimmed
   function cellHtml(ctx, a, m, k) {
     if (!a.gp) return heat(null, '<span class="tp2-dash">-</span>');
     var rec = a.w + '-' + a.l + (a.t ? '-' + a.t : '');
     if (a.gp < MIN_N) return '<div class="mx-heat tp2-thin"><span class="mx-rec nw">' + rec + '</span></div>';
-    var units = a.priced ? ' ' + I.unitsHtml(a.units) : '';
-    if (m === 'ml' && a.t && TIES[ctx.sport]) {
-      return heat(a.pct, '<b class="tp2-p">' + I.pctTxt(a.pct) + '</b> <span class="mx-rec nw">' + rec + '</span><span class="tp2-sub">Win ' + I.pctTxt(a.pct) + ' · T ' + I.pctTxt(a.tiePct) + units + '</span>');
-    }
-    return heat(a.pct, '<b class="tp2-p">' + I.pctTxt(a.pct) + '</b> <span class="mx-rec nw">' + rec + '</span>' + (units ? '<span class="tp2-sub">' + units + '</span>' : ''));
+    var units = a.priced ? I.unitsHtml(a.units) : '-';
+    var pair = m === 'total' || m === 'btts' || m === 'rfi', p = a.pct;
+    var cls = p == null ? '' : pair ? (p >= 0.6 ? ' res-over' : p <= 0.4 ? ' res-under' : '') : (p >= 0.6 ? ' mx-hot' : p <= 0.4 ? ' mx-cold' : '');
+    var tie = m === 'ml' && a.t && TIES[ctx.sport] ? '<span class="tp2-sub sx-pct">T ' + I.pctTxt(a.tiePct) + '</span>' : '';
+    return '<div class="mx-heat' + cls + '"><span class="sx-pct"><b class="tp2-p">' + I.pctTxt(p) + '</b></span><span class="sx-u"><b class="tp2-p">' + units + '</b></span> ' +
+      '<span class="mx-rec nw">' + rec + '</span>' + tie + '</div>';
   }
-  // the headers: "Spread %", "Over %", "BTTS Yes %", "Tie %" (the side the % counts)
+  // the headers: O/U (over-under record), BTTS (yes-no), NRFI, the rest by name
   function colHead(ctx, k, m) {
-    var n = R.mktName(ctx.sport, k, m);
-    return n + ({ total: ' · Over', btts: ' · Yes', ml3: '', rfi: '' }[m] || '');
+    if (m === 'total') return 'O/U';
+    return R.mktName(ctx.sport, k, m);
   }
   function teamGamesAll(ctx, slug) {
     return R.allGames(ctx.D.games).filter(function(x) { return x.g.away === slug || x.g.home === slug; });
@@ -108,30 +111,37 @@
     var bk = I.bestBook(og, k, m, sd, best);
     return '<td class="mc-cell">' + I.oddsCell(I.lineTxt(m, sd, best), best.price) + '<span class="tp2-note">' + esc(who) + (bk ? ' ' + I.bookLogo(ctx, bk, 12) : '') + '</span></td>';
   }
-  // Last Game cells: the closing line and price of the side that won, that cell green
-  function lastCell(ctx, g, k, m) {
-    var r = segRes(g, k), o = segOdds(g, k) || {};
-    if (!r || !r.sc || r.na) return '<td class="mc-cell">' + I.oddsCell('', null) + '</td>';
-    var v = null, who = '';
+  // Last Game cells (Chris, Nov 30): THIS team's line and price; the win
+  // color only when it went this team's way (won the segment, covered),
+  // transparent otherwise; totals: the Over or Under color, as on Matchups
+  function lastCell(ctx, g, k, m, slug) {
+    var r = segRes(g, k), o = segOdds(g, k) || {}, sd = sideOf(g, slug), home = sd === 'home';
+    function cell(line, price, cls) { return '<td class="mc-cell' + (cls ? ' ' + cls : '') + '">' + I.oddsCell(line, price) + '</td>'; }
+    if (!r || !r.sc || r.na) return cell('', null);
+    function mineRes(x) { return home ? I.flipRes(x) : x; }
     if (m === 'ml' && o.ml && r.su && r.su !== 'NA') {
-      if (r.su === 'T' || r.su === 'P') return '<td class="mc-cell mc-p">' + I.oddsCell('Tie', null) + '</td>';
-      var w = r.su === 'W' ? 'away' : 'home'; v = { line: code(ctx, g[w]), price: o.ml[w] };
-    } else if (m === 'ats' && o.ats && r.ats && r.ats !== 'NA') {
-      if (r.ats === 'P') return '<td class="mc-cell mc-p">' + I.oddsCell('Push', null) + '</td>';
-      var c = r.ats === 'W' ? 'away' : 'home', a = o.ats[c] || {}; v = { line: code(ctx, g[c]) + ' ' + I.signed(a.line), price: a.price };
-    } else if (m === 'total' && o.total && r.tot && r.tot !== 'NA') {
-      if (r.tot === 'P') return '<td class="mc-cell mc-p">' + I.oddsCell('Push', null) + '</td>';
-      v = { line: (r.tot === 'O' ? 'O ' : 'U ') + o.total.line, price: o.total[r.tot === 'O' ? 'over' : 'under'] };
-    } else if (m === 'btts' && o.btts && (r.btts === 'Y' || r.btts === 'N')) {
-      v = { line: r.btts === 'Y' ? 'Yes' : 'No', price: o.btts[r.btts === 'Y' ? 'yes' : 'no'] };
-    } else if (m === 'rfi' && o.nrfi_yrfi && (r.rfi === 'Y' || r.rfi === 'N')) {
-      v = { line: r.rfi === 'Y' ? 'YRFI' : 'NRFI', price: o.nrfi_yrfi[r.rfi === 'Y' ? 'yrfi' : 'nrfi'] };
-    } else if (m === 'ml3' && o.ml3 && r.su && r.su !== 'NA') {
-      var s3 = r.su === 'W' ? 'away' : r.su === 'L' ? 'home' : 'draw';
-      v = { line: s3 === 'draw' ? 'Tie' : code(ctx, g[s3]), price: o.ml3[s3] };
+      var x = mineRes(r.su);
+      return cell(code(ctx, slug), o.ml[sd], x === 'W' ? 'mc-w' : '');
     }
-    if (!v) return '<td class="mc-cell">' + I.oddsCell('', null) + '</td>';
-    return '<td class="mc-cell mc-w">' + I.oddsCell(v.line, v.price) + '</td>';
+    if (m === 'ats' && o.ats && r.ats && r.ats !== 'NA') {
+      var a = o.ats[sd] || {}, y = mineRes(r.ats);
+      return cell(code(ctx, slug) + ' ' + I.signed(a.line), a.price, y === 'W' ? 'mc-w' : '');
+    }
+    if (m === 'total' && o.total && r.tot && r.tot !== 'NA') {
+      if (r.tot === 'P') return cell('P ' + o.total.line, null);
+      return cell((r.tot === 'O' ? 'O ' : 'U ') + o.total.line, o.total[r.tot === 'O' ? 'over' : 'under'], r.tot === 'O' ? 'mc-o' : 'mc-u');
+    }
+    if (m === 'btts' && o.btts && (r.btts === 'Y' || r.btts === 'N')) {
+      return cell(r.btts === 'Y' ? 'Yes' : 'No', o.btts[r.btts === 'Y' ? 'yes' : 'no'], r.btts === 'Y' ? 'mc-o' : 'mc-u');
+    }
+    if (m === 'rfi' && o.nrfi_yrfi && (r.rfi === 'Y' || r.rfi === 'N')) {
+      return cell(r.rfi === 'Y' ? 'YRFI' : 'NRFI', o.nrfi_yrfi[r.rfi === 'Y' ? 'yrfi' : 'nrfi'], r.rfi === 'Y' ? 'mc-o' : 'mc-u');
+    }
+    if (m === 'ml3' && o.ml3 && r.su && r.su !== 'NA') {
+      var z = mineRes(r.su);
+      return cell(code(ctx, slug), o.ml3[sd], z === 'W' ? 'mc-w' : '');
+    }
+    return cell('', null);
   }
   function gameGrid(ctx, x, slug, which) {
     // Next Game: no 2nd Half row (results only; Chris, Nov 29)
@@ -150,14 +160,22 @@
       }
       return '<tr><th scope="row" class="mc-team">' + label + '</th>' + cols.map(function(m) {
         if (mkts(ctx, k).indexOf(m) === -1) return '<td class="mc-cell mc-none"></td>';
-        return which === 'next' ? nextCell(ctx, og, x, k, m, slug) : lastCell(ctx, g, k, m);
+        return which === 'next' ? nextCell(ctx, og, x, k, m, slug) : lastCell(ctx, g, k, m, slug);
       }).join('') + '</tr>';
     }).join('');
     return '<table class="mc-grid tp2-grid" style="--mc-n:' + cols.length + '"><thead>' + head + '</thead><tbody>' + rows + '</tbody></table>';
   }
+  // the next game's odds are posted (any segment has a best price)
+  function nextPriced(ctx, nx) {
+    var og = I.oddsGame(ctx, nx);
+    return !!og && segs(ctx).some(function(k) { var b = I.ogBlock(og, k, 'best'); return Object.keys(b).some(function(m) { return b[m] && Object.keys(b[m]).length; }); });
+  }
   function nextLast(ctx, slug) {
     var nx = nextOf(ctx, slug), ls = lastOf(ctx, slug), cards = [];
-    if (nx) {
+    // Next Game only once its odds are posted (Chris, Nov 30); until then the Last Game alone
+    if (nx && !nextPriced(ctx, nx)) {
+      // nothing
+    } else if (nx) {
       var g = nx.g, chip = g.state === 'in' && R.SHOW_LIVE ? R.liveText(g) : R.dayChip(g.start, nx.d);
       var where = [g.ven, (g.tv || []).join(', ')].filter(Boolean).join(' · ');
       var u = R.pairUrl(ctx, g.away, g.home);
@@ -175,7 +193,8 @@
         '<p class="mx-sub">Closing lines' + (lg.as != null ? ' · Final ' + esc(code(ctx, lg.away)) + ' ' + lg.as + '-' + lg.hs + ' ' + esc(code(ctx, lg.home)) : '') + '</p>' +
         gameGrid(ctx, ls, slug, 'last') + (lu ? '<p class="mx-link"><a href="' + lu + '">Recap &rarr;</a></p>' : '') + '</div>');
     }
-    return '<section class="mx-sec tp2-nl" id="tp-games" data-mx-sec="Games"><div class="tp2-two">' + cards.join('') + '</div></section>';
+    if (!cards.length) return '';
+    return '<section class="mx-sec tp2-nl" id="tp-games" data-mx-sec="Games"><div class="tp2-two' + (cards.length === 1 ? ' tp2-one' : '') + '">' + cards.join('') + '</div></section>';
   }
 
   // ------------------------------------------------------------ 3. SEASON MARKETS
@@ -216,7 +235,9 @@
     if (lines2h) note = note.replace(' The 2nd Half: results only (no lines saved).', '');
     var foot = '<p class="mx-sub">' + esc(note) + '</p>';
     var title = tf.last ? (ctx.prevLabel ? ctx.prevLabel + ' Season · Final' : 'Last Season · Final') : ctx.off ? (ctx.seasonLabel || '') + ' Season · Final' : 'Season Markets';
-    return section('markets', title, '<div class="mx-card">' + mp + body + foot + '</div>', { nav: 'Markets', pills: pills('tsm', [['all', 'All'], ['home', 'Home'], ['away', 'Away']], 'all') });
+    // one row of pills, left-aligned: All / Home / Away, then % / Units
+    return section('markets', title, '<div class="mx-card">' + mp + body + foot + '</div>', { nav: 'Markets',
+      pills: pills('tsm', [['all', 'All'], ['home', 'Home'], ['away', 'Away']], 'all') + pills('sxv', [['pct', '%'], ['units', 'Units']], 'pct') });
   }
 
   // ------------------------------------------------------------ 4. CURRENT STREAKS | LINES & RESULTS
@@ -323,126 +344,44 @@
   }
 
   // ------------------------------------------------------------ 6. GAME LOG
+  // the shared log (matchup_render logTable): colored cells, plain dates,
+  // Final = the score, this team's first; 5 games, then Show more
   var LOG_FIRST = 5, LOG_MORE = 10;
   function gameLog(ctx, slug) {
-    var tf = finalsOf(ctx, slug), list = tf.list.slice().reverse(), ks = segs(ctx);
+    var tf = finalsOf(ctx, slug), list = tf.list.slice().reverse().slice(0, LOG_FIRST + LOG_MORE), ks = segs(ctx);
     if (!list.length) return '';
-    var panes = ks.map(function(k, ki) {
-      var ms = (k === '2h' ? ['su'] : I.logMarkets(ctx, k)).filter(function(m) { return true; });
-      var head = '<tr><th scope="col">Game</th>' + ms.map(function(m) { return '<th scope="col">' + esc(m === 'su' ? SEG_TAG[k] : I.colName(ctx, k, m)) + '</th>'; }).join('') + '<th scope="col" class="mx-fin">Final</th></tr>';
-      var rows = list.slice(0, LOG_FIRST + LOG_MORE).map(function(x, i) {
-        var g = x.g, u = R.pairUrl(ctx, g.away, g.home);
-        var fin = g.as != null ? I.teamChip(ctx, g.away, 14) + ' <span class="nw">' + g.as + '-' + g.hs + '</span> ' + I.teamChip(ctx, g.home, 14) : '';
-        return '<tr' + (i >= LOG_FIRST ? ' class="tp2-more" hidden' : '') + '><td class="mx-gcol">' + oppHtml(ctx, slug, g, 16) +
-          '<span class="mx-at">' + (u ? '<a href="' + u + '">' + esc(mdy(x.d)) + '</a>' : esc(mdy(x.d))) + '</span><span class="mx-fin-m">' + fin + '</span></td>' +
-          ms.map(function(m) { return '<td>' + I.marketCell(ctx, g, k, m, slug) + '</td>'; }).join('') + '<td class="mx-fin">' + fin + '</td></tr>';
-      }).join('');
-      return pane('tlg', k, ki === 0, '<table class="mx-tbl"><thead>' + head + '</thead><tbody>' + rows + '</tbody></table>');
-    }).join('');
-    var more = list.length > LOG_FIRST ? '<button type="button" class="tr-more" data-mx-more="tp2-more">Show ' + Math.min(LOG_MORE, list.length - LOG_FIRST) + ' more</button>' : '';
+    var panes = ks.map(function(k, ki) { return pane('tlg', k, ki === 0, I.logTable(ctx, list, slug, k, LOG_FIRST, 'tp2-more')); }).join('');
+    var more = list.length > LOG_FIRST ? '<button type="button" class="tr-more" data-mx-more="tp2-more">Show ' + (list.length - LOG_FIRST) + ' more</button>' : '';
     return section('log', 'Game Log', '<div class="mx-card">' + panes + more + (tf.last ? '<p class="mx-sub">Last season (no game yet this season).</p>' : '') + '</div>',
       { pills: segPills(ctx, 'tlg', ks), nav: 'Game Log' });
   }
 
   // ------------------------------------------------------------ 7. SITUATIONAL RESULTS
-  // the situational engine's rows (the team's, 5+ games), grouped; Day of Week and Rest as rows;
-  // "Next game" shows only the rows the next game fits (each tagged NEXT)
-  var GROUPS = { ha: 'Venue', spread: 'Line', size: 'Line', opp: 'Opponent', rank: 'Opponent', tip: 'Schedule', drop: 'Schedule', ko: 'Schedule', rest: 'Rest', prev: 'Form', goalie: 'Goalie' };
-  var ORDER = ['Venue', 'Line', 'Opponent', 'Schedule', 'Day of week', 'Rest', 'Form', 'Goalie'];
-  var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-  function restBuckets(sport) {
-    if (sport === 'nfl') return { f: 'rest', of: 'oppRest', cells: [['Short week', 0, 5], ['Normal week', 6, 7], ['Extra rest', 8, 999]] };
-    if (sport === 'ncaaf') return { f: 'rest', of: 'oppRest', cells: [['Short week', 0, 5], ['Normal week', 6, 8], ['Extra rest', 9, 999]] };
-    if (sport === 'mlb') return { f: 'restDays', of: 'oppRestDays', cells: [['No off day', -1, 0], ['After an off day', 1, 999]] };
-    return { f: 'restDays', of: 'oppRestDays', cells: [['Back-to-back', 0, 0], ['1 day off', 1, 1], ['2 days off', 2, 2], ['3+ days off', 3, 999]] };
-  }
+  // the league Splits page's board (assets/situational.js boardHtml, the
+  // definition in assets/splits/sections.js) filtered to this team: the 5
+  // sections, Sides / Totals, % / Units, the ties rule. One row of pills:
+  // segment, Sides / Totals, % / Units, Next game (the rows the next game
+  // fits). Each game is one team-game, so Totals is the team's games.
   function situational(ctx, slug) {
     var E = ctx.sit;
-    if (!E) return '';
-    // the first segments, then Game and (spread sports) the 2nd Half (Chris, Nov 29)
-    var ks = segs(ctx), nx = nextOf(ctx, slug);
-    var SM = { su: 'ml', tot: 'total', ats: 'ats', btts: 'btts', rfi: 'rfi', ml3: 'ml3' };
-    var any = false;
+    if (!E || !E.boardHtml || !E.sections) return '';
+    var ks = segs(ctx), nx = nextOf(ctx, slug), any = false;
+    var nextOn = !!(nx && nx.g.state === 'pre');
     var panes = ks.map(function(k, ki) {
-      var want = R.markets(ctx.sport, k), ms = E.markets.filter(function(m) { return SM[m.id] && want.indexOf(SM[m.id]) !== -1; });   // the segment's own markets
-      ms.sort(function(a, b) { return want.indexOf(SM[a.id]) - want.indexOf(SM[b.id]); });
-      var fit = {};
-      if (nx && nx.g.state === 'pre') E.nextFits(k, slug, nx.g.id).forEach(function(r) { fit[r.id] = 1; });
-      var groups = {};
-      E.teamTable(k, slug).forEach(function(G) {
-        G.rows.forEach(function(xr) {
-          var n = GROUPS[G.group.id] || G.group.label || 'Other';
-          (groups[n] = groups[n] || []).push({ label: E.label(xr.row, k), agg: xr.agg, next: !!fit[xr.row.id] });
-        });
-      });
-      // Day of week and Rest, from the engine's team-games
-      var ctxs = E.contexts(k).filter(function(e) { return e.c.team === slug && e.c.season === 'current'; });
-      function tally(list) {
-        var a = { gp: list.length };
-        ms.forEach(function(m) {
-          var x = { a: 0, b: 0, p: 0, d: 0, n: 0, ua: 0, na: 0 };
-          list.forEach(function(e) {
-            var v = e.r[m.id];
-            if (v == null) return;
-            x.n++;
-            if (m.pair) { if (v === m.pair[0]) x.a++; else if (v === m.pair[1]) x.b++; else x.p++; var ua = e.r[m.id + 'A']; if (ua != null) { x.ua += ua; x.na++; } }
-            else { if (v === 'W') x.a++; else if (v === 'L') x.b++; else x.p++; if (e.r[m.id + 'Tie']) x.d++; var u = e.r[m.id + 'U']; if (u != null) { x.ua += u; x.na++; } }
-          });
-          a[m.id] = x;
-        });
-        return a;
-      }
-      var nd = nx ? new Date(nx.g.start).toLocaleDateString('en-US', { weekday: 'long', timeZone: 'America/New_York' }) : null;
-      DAYS.forEach(function(d, di) {
-        var l = ctxs.filter(function(e) { return e.c.dow === di; });
-        if (l.length) (groups['Day of week'] = groups['Day of week'] || []).push({ label: d, agg: tally(l), next: d === nd });
-      });
-      var RB = restBuckets(ctx.sport);
-      [['Team rest: ', RB.f], ['Opponent rest: ', RB.of]].forEach(function(p) {
-        RB.cells.forEach(function(c) {
-          var l = ctxs.filter(function(e) { var v = e.c[p[1]]; return v != null && v >= c[1] && v <= c[2]; });
-          if (l.length) (groups.Rest = groups.Rest || []).push({ label: p[0] + c[0], agg: tally(l), next: false });
-        });
-      });
-      var order = ORDER.filter(function(n) { return groups[n]; }).concat(Object.keys(groups).filter(function(n) { return ORDER.indexOf(n) === -1; }));
-      if (!order.length) return pane('tss', k, ki === 0, '<p class="mx-none">No situational results yet.</p>');
-      any = true;
-      function cell(m, x, gp) {
-        if (!x || !x.n) return '<td>' + heat(null, '-') + '</td>';
-        var tieCol = m.id === 'ml3';   // the Tie bet: how often the period ended tied (Yes-No)
-        var a = tieCol ? x.d : x.a, b = tieCol ? x.n - x.d : x.b, p = tieCol ? 0 : x.p;
-        var rec = a + '-' + b + (p ? '-' + p : '');
-        if (gp < MIN_N) return '<td><div class="mx-heat tp2-thin"><span class="mx-rec nw">' + rec + '</span></div></td>';
-        var pct = a + b ? a / (a + b) : null;
-        return '<td>' + heat(pct, '<b class="tp2-p">' + I.pctTxt(pct) + '</b> <span class="mx-rec nw">(' + rec + ')</span>' + (!tieCol && x.na ? '<span class="tp2-sub">' + I.unitsHtml(x.ua) + '</span>' : '')) + '</td>';
-      }
-      var head = '<tr><th scope="col">Split</th>' + ms.map(function(m) { return '<th scope="col">' + esc(R.mktName(ctx.sport, k, SM[m.id])) + '</th>'; }).join('') + '</tr>';
-      var rows = order.map(function(n) {
-        var some = groups[n].some(function(r) { return r.next; });
-        return '<tr class="mx-grp' + (some ? '' : ' tp2-nofit') + '"><th colspan="' + (ms.length + 1) + '">' + esc(n) + '</th></tr>' + groups[n].map(function(r) {
-          return '<tr class="' + (r.next ? 'tp2-fit' : 'tp2-nofit') + '"><td>' + esc(r.label) + (r.next ? ' <span class="tp2-next">Next</span>' : '') + '</td>' +
-            ms.map(function(m) { return cell(m, r.agg[m.id], r.agg.gp); }).join('') + '</tr>';
-        }).join('');
-      }).join('');
-      // phones: one market at a time, a line per split (its name, games and one cell)
-      var phone = ms.map(function(m, mi) {
-        return pane('tssm', SM[m.id], mi === 0, order.map(function(n) {
-          var some = groups[n].some(function(r) { return r.next; });
-          return '<p class="mx-pgrp' + (some ? '' : ' tp2-nofit') + '">' + esc(n) + '</p>' + groups[n].map(function(r) {
-            return '<div class="mx-prow ' + (r.next ? 'tp2-fit' : 'tp2-nofit') + '"><span class="mx-pname">' + esc(r.label) +
-              (r.next ? ' <span class="tp2-next">Next</span>' : '') + '</span>' + cell(m, r.agg[m.id], r.agg.gp).replace(/^<td>|<\/td>$/g, '') + '</div>';
-          }).join('');
-        }).join(''));
-      }).join('');
-      return pane('tss', k, ki === 0, '<table class="mx-tbl tp2-sit"><thead>' + head + '</thead><tbody>' + rows + '</tbody></table><div class="mx-spots-p">' + phone + '</div>');
+      var fit = nextOn ? E.boardFit(k, slug, nx.g.id) : null;
+      var view = { mode: 'team', slug: slug, small: 'record', fit: fit };
+      var sides = E.boardHtml(k, 'sides', view), totals = E.boardHtml(k, 'totals', view);
+      if (sides || totals) any = true;
+      var none = '<p class="mx-none">No situational results yet.</p>';
+      // a segment with no sides market (MLB's 1st inning) shows its Totals under both pills
+      if (/no sides market/.test(sides)) sides = totals;
+      return pane('tss', k, ki === 0, pane('sxs', 'sides', true, E.boardLegend('sides') + (sides || none)) + pane('sxs', 'totals', false, E.boardLegend('totals') + (totals || none)));
     }).join('');
-    var ms0 = E.markets.filter(function(m) { return SM[m.id]; }), w0 = R.markets(ctx.sport, ks[0]);
-    ms0.sort(function(a, b) { return w0.indexOf(SM[a.id]) - w0.indexOf(SM[b.id]); });
-    var mp = '<div class="mx-spm">' + pills('tssm', ms0.map(function(m) { return [SM[m.id], esc(R.mktName(ctx.sport, ks[0], SM[m.id]))]; }), SM[ms0[0].id]) + '</div>';
     if (!any) return '';
-    var filt = nx && nx.g.state === 'pre' ? pills('tsf', [['all', 'All splits'], ['next', 'Next game']], 'all') : '';
-    return section('sit', 'Situational Results', '<div class="mx-card" data-tsf="all"><div class="mx-pillrow">' + filt + segPills(ctx, 'tss', ks) + mp + '</div>' + panes +
-      '<p class="mx-legend"><span class="mx-heat mx-hot">60%+</span><span class="mx-heat mx-cold">40% or less</span><span>Under 5 games: the record only</span></p></div>', { nav: 'Situational' });
+    var row = segPills(ctx, 'tss', ks) + pills('sxs', [['sides', 'Sides'], ['totals', 'Totals']], 'sides') + pills('sxv', [['pct', '%'], ['units', 'Units']], 'pct') +
+      (nextOn ? pills('tsf', [['all', 'All splits'], ['next', 'Next game']], 'all') : '');
+    return section('sit', 'Situational Results', '<div class="mx-card sx tp2-sx">' + panes +
+      '<p class="mx-legend"><span>Under 5 games: the record only</span></p></div>', { nav: 'Situational', pills: row });
   }
 
   // ------------------------------------------------------------ the page

@@ -197,7 +197,8 @@
     opts = opts || {};
     if (!body) return '';
     return '<section class="mx-sec" id="mx-' + id + '" data-mx-sec="' + esc(opts.nav || title) + '">' +
-      '<div class="mx-head"><h2 class="mx-title">' + esc(title) + '</h2>' + (opts.pills || '') + '</div>' + body +
+      // every pill row on the LEFT, directly under its header (Chris, Nov 30)
+      '<div class="mx-head"><h2 class="mx-title">' + esc(title) + '</h2></div>' + (opts.pills ? '<div class="mx-pillbar">' + opts.pills + '</div>' : '') + body +
       (opts.link ? '<p class="mx-link"><a href="' + opts.link[0] + '">' + esc(opts.link[1]) + ' &rarr;</a></p>' : '') + '</section>';
   }
   // a pill row: [[value, label]]; the panes it drives carry data-mx-pane="{group}:{value}"
@@ -849,6 +850,50 @@
     return '-';
   }
   function colName(ctx, k, m) { return m === 'su' ? (SEG_TAG[k] || k) : mktShort(ctx.sport, k, m); }
+  // ---- the shared game log (team pages' Game Log, matchup pages' Game Logs
+  // and Head to Head; Chris, Nov 30): one team's side. Colored cells, the
+  // number kept in them, no W / L / O / U pills: the segment score and the
+  // spread get the win color when this team won or covered (transparent
+  // otherwise); the O/U gets the Over or Under color (BTTS Yes / YRFI warm,
+  // No / NRFI cool). Dates are plain text; Final is the score only, this
+  // team's first.
+  function logCell(ctx, g, k, m, slug) {
+    var r = segRes(g, k), o = segOdds(g, k) || {}, home = g.home === slug;
+    function td(txt, cls) { return '<td class="mx-lc' + (cls ? ' ' + cls : '') + '"><span class="nw">' + esc(txt) + '</span></td>'; }
+    if (!r || !r.sc || r.na) return td('-');
+    if (m === 'su') {
+      var mine = home ? r.sc[1] : r.sc[0], theirs = home ? r.sc[0] : r.sc[1];
+      return td(mine + '-' + theirs, mine > theirs ? 'res-win' : '');
+    }
+    if (m === 'ats') {
+      if (!o.ats || !r.ats || r.ats === 'NA') return td('-');
+      var ln = (o.ats[home ? 'home' : 'away'] || {}).line, x = home ? flipRes(r.ats) : r.ats;
+      return td(ln == null ? '-' : signed(ln), x === 'W' ? 'res-win' : '');
+    }
+    if (m === 'total') {
+      if (!o.total || !r.tot || r.tot === 'NA') return td('-');
+      return td(String(o.total.line), r.tot === 'O' ? 'res-over' : r.tot === 'U' ? 'res-under' : '');
+    }
+    if (m === 'btts') return r.btts === 'Y' || r.btts === 'N' ? td(r.btts === 'Y' ? 'Yes' : 'No', r.btts === 'Y' ? 'res-over' : 'res-under') : td('-');
+    if (m === 'rfi') return r.rfi === 'Y' || r.rfi === 'N' ? td(r.rfi === 'Y' ? 'YRFI' : 'NRFI', r.rfi === 'Y' ? 'res-over' : 'res-under') : td('-');
+    return td('-');
+  }
+  // list: [{g, d}] newest first; first: rows shown before "Show more"
+  // (5 is the site standard); more: the class the button reveals
+  function logTable(ctx, list, slug, k, first, more) {
+    var ms = k === '2h' ? ['su', 'ats', 'total'] : logMarkets(ctx, k);
+    var head = '<tr><th scope="col">Date</th><th scope="col">Opp</th>' + ms.map(function(m) { return '<th scope="col">' + esc(colName(ctx, k, m)) + '</th>'; }).join('') +
+      '<th scope="col">Final</th></tr>';
+    var rows = list.map(function(x, i) {
+      var g = x.g, home = g.home === slug, opp = home ? g.away : g.home;
+      var fin = g.as != null && g.hs != null ? (home ? g.hs + '-' + g.as : g.as + '-' + g.hs) : '-';
+      var dd = mdy(x.d);
+      return '<tr' + (i >= first ? ' class="' + more + '" hidden' : '') + '><td class="mx-d"><span class="nm-full">' + esc(dd) + '</span><span class="nm-abbr">' + esc(dd.replace(/\/\d+$/, '')) + '</span></td>' +
+        '<td class="mx-oc"><span class="nw">' + (neutral(g) ? 'vs ' : home ? 'vs ' : '@ ') + teamChip(ctx, opp, 16) + '</span></td>' +
+        ms.map(function(m) { return logCell(ctx, g, k, m, slug); }).join('') + '<td class="mx-lf"><span class="nw">' + fin + '</span></td></tr>';
+    }).join('');
+    return '<table class="mx-tbl mx-log2"><thead>' + head + '</thead><tbody>' + rows + '</tbody></table>';
+  }
   function headToHead(ctx, a, b, st) {
     var meets = st.prev.concat(st.cur.filter(function(x) { return x.g.state === 'final'; })).reverse();
     if (!meets.length) return section('h2h', 'Head to Head', '<div class="mx-card"><p class="mx-none">First meeting in our tracked history.</p></div>');
@@ -1278,6 +1323,6 @@
     bookLogo: bookLogo, resultCell: resultCell, marketCell: marketCell, logMarkets: logMarkets, colName: colName, starterRows: starterRows,
     starterOf: starterOf, pctTxt: pctTxt, ordinal: ordinal, leagueRank: leagueRank, scoring: scoring, num1: num1, sgn1: sgn1, signed: signed,
     priceTxt: priceTxt, SIDES: SIDES, neutral: neutral, segPeriods: segPeriods, flipRes: flipRes, mdy: mdy, nextGame: nextGame, COLLEGE: COLLEGE,
-    SEGW: SEGW, scoreWord: scoreWord, pct0: pct0 };
+    SEGW: SEGW, scoreWord: scoreWord, pct0: pct0, logCell: logCell, logTable: logTable };
   module.exports = API;
 })(this);
