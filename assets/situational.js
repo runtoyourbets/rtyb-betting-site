@@ -1031,7 +1031,7 @@
         if (!a.gp) return;
         var small = a.gp < 5;
         tiles.push('<div class="sx-tile' + (on ? ' sx-fit' : '') + '"><span class="sx-tl">' + esc(label) + '</span>' +
-          (small ? '<span class="sx-cell sx-thin"><span class="sx-rec nw">' + sxRec(m, x, ties) + '</span></span>' : sxCell(m, x, ties, a.gp)) + '</div>');
+          (small ? '<span class="sx-cell sx-thin"><span class="sx-rec nw">' + sxRec(m, x, ties && sxTies(m, x) > 0) + '</span></span>' : sxCell(m, x, ties && sxTies(m, x) > 0, a.gp)) + '</div>');
       }
       if (kind === 'dow') {
         // the sport's usual days first, then any other day it played (NFL's holiday games)
@@ -1099,22 +1099,30 @@
       var TIE = {};
       ms.forEach(function(m) { TIE[m.id] = anyTie[m.id] && ((SX.noTie || {})[m.id] || []).indexOf(k) === -1; });
       var n = ms.length;
-      var head = '<div class="sx-row sx-colhead sx-n' + n + '"><span class="sx-lbl"></span>' + ms.map(function(m) {
-        var base = m.pair ? m.pair[0] + '-' + m.pair[1] : 'W-L';
-        return '<span class="sx-mh">' + esc(m.label) + '<small class="sx-mhs">' + esc(base + (TIE[m.id] ? (m.id === 'su' || m.id === 'ml3' ? '-T' : '-P') : '')) + '</small></span>';
-      }).join('') + '</div>';
+      // the tie / push column per card: only when one of its rows has a tie (W-L, never 144-151-0)
+      function cardTie(rows) {
+        var o = {};
+        ms.forEach(function(m) { o[m.id] = TIE[m.id] && rows.some(function(x) { return x.a.gp >= 5 && sxTies(m, x.a[m.id]) > 0; }); });
+        return o;
+      }
+      function headFor(T) {
+        return '<div class="sx-row sx-colhead sx-n' + n + '"><span class="sx-lbl"></span>' + ms.map(function(m) {
+          var base = m.pair ? m.pair[0] + '-' + m.pair[1] : 'W-L';
+          return '<span class="sx-mh">' + esc(m.label) + '<small class="sx-mhs">' + esc(base + (T[m.id] ? (m.id === 'su' || m.id === 'ml3' ? '-T' : '-P') : '')) + '</small></span>';
+        }).join('') + '</div>';
+      }
       var html = built.map(function(B) {
         var grid = B.cards.map(function(cd) {
           if (cd.strip) return sxStrip(cd.strip, k, side, view, pool, ms[0], TIE[ms[0].id], fit);
-          var any = false;
+          var any = false, CT = cardTie(cd.rows);
           var body = cd.rows.map(function(x) {
             var on = !!FIT[x.row.id];
             if (on) any = true;
             return '<div class="sx-row sx-n' + n + (on ? ' sx-fit' : '') + (x.a.gp < 5 ? ' sx-small' : '') + '"><span class="sx-lbl' + (x.row.indent ? ' ind' : '') + '">' +
               esc(sxLabel(x.row, k, side, view)) + (view.mode !== 'team' && side === 'sides' && x.a.gp > x.a.games ? '<sup class="st-mark">*</sup>' : '') + '</span>' +
-              ms.map(function(m) { return sxCell(m, x.a[m.id], TIE[m.id], x.a.gp); }).join('') + '</div>';
+              ms.map(function(m) { return sxCell(m, x.a[m.id], CT[m.id], x.a.gp); }).join('') + '</div>';
           }).join('');
-          return '<div class="st-card sx-card' + (any ? '' : ' sx-nofit') + '"><div class="st-head"><h4>' + esc(cd.title) + '</h4></div>' + head + body + '</div>';
+          return '<div class="st-card sx-card' + (any ? '' : ' sx-nofit') + '"><div class="st-head"><h4>' + esc(cd.title) + '</h4></div>' + headFor(CT) + body + '</div>';
         }).join('');
         return '<section class="sx-sec" id="sx-' + esc(B.S.id) + '"><div class="sx-sec-head"><h3 class="sx-title">' + esc(B.S.title) + '</h3><p class="sx-sub">' + esc(B.S.sub) + '</p></div>' +
           '<div class="sx-grid">' + grid + '</div></section>';
