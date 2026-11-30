@@ -107,7 +107,7 @@
    },
    {
     "label": "NBA · Oklahoma City Thunder at Brooklyn Nets · 7:30 PM ET",
-    "trends": 16,
+    "trends": 17,
     "value": "nba:401910063"
    },
    {
@@ -117,12 +117,12 @@
    },
    {
     "label": "NBA · Boston Celtics at Dallas Mavericks · 8:00 PM ET",
-    "trends": 31,
+    "trends": 32,
     "value": "nba:401910065"
    },
    {
     "label": "NBA · San Antonio Spurs at Milwaukee Bucks · 8:00 PM ET",
-    "trends": 23,
+    "trends": 24,
     "value": "nba:401910066"
    },
    {
@@ -162,12 +162,12 @@
    },
    {
     "label": "NHL · Montreal Canadiens at Utah Mammoth · 9:30 PM ET",
-    "trends": 4,
+    "trends": 7,
     "value": "nhl:2026020435"
    },
    {
     "label": "NBA · New Orleans Pelicans at Sacramento Kings · 10:00 PM ET",
-    "trends": 16,
+    "trends": 17,
     "value": "nba:401910067"
    }
   ],
@@ -209,22 +209,22 @@
    },
    {
     "label": "Oklahoma City Thunder at Brooklyn Nets · 7:30 PM ET",
-    "trends": 16,
+    "trends": 17,
     "value": "nba:401910063"
    },
    {
     "label": "Boston Celtics at Dallas Mavericks · 8:00 PM ET",
-    "trends": 31,
+    "trends": 32,
     "value": "nba:401910065"
    },
    {
     "label": "San Antonio Spurs at Milwaukee Bucks · 8:00 PM ET",
-    "trends": 23,
+    "trends": 24,
     "value": "nba:401910066"
    },
    {
     "label": "New Orleans Pelicans at Sacramento Kings · 10:00 PM ET",
-    "trends": 16,
+    "trends": 17,
     "value": "nba:401910067"
    }
   ],
@@ -447,7 +447,7 @@
    },
    {
     "label": "Montreal Canadiens at Utah Mammoth · 9:30 PM ET",
-    "trends": 4,
+    "trends": 7,
     "value": "nhl:2026020435"
    }
   ],
