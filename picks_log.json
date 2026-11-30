@@ -19686,6 +19686,52 @@
  "2026-11-30": {
   "plays": [
    {
+    "id": "nba|401910062|1q|ml|away",
+    "game": "nba|401910062",
+    "date": "2026-11-30",
+    "sport": "nba",
+    "label": "NBA",
+    "slug": "nba",
+    "start": "2026-12-01T00:00Z",
+    "seg": "1q",
+    "segTag": "1Q",
+    "matchup": "Nuggets @ Pistons",
+    "href": "nba/matchups/",
+    "market": "ml",
+    "side": "away",
+    "line": null,
+    "price": 102,
+    "title": "Nuggets 1Q ML",
+    "est": 0.5721,
+    "edge": 0.0771,
+    "agree": 3,
+    "sample": 18,
+    "tier": "A",
+    "tags": [
+     "Dog Hunter"
+    ],
+    "streak": -1,
+    "streakTeam": "den",
+    "angles": [
+     [
+      "Pistons\u2019s opponents 1Q ML, Pistons at home",
+      "8-0"
+     ],
+     [
+      "Nuggets 1Q ML on the road",
+      "7-3"
+     ],
+     [
+      "Nuggets 1Q ML, season",
+      "10-8"
+     ]
+    ],
+    "info": null,
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "Nuggets"
+   },
+   {
     "id": "nba|401910066|1q|ml|home",
     "game": "nba|401910066",
     "date": "2026-11-30",
@@ -19730,52 +19776,6 @@
     "status": "pending",
     "units": null,
     "streakTeamName": "Bucks"
-   },
-   {
-    "id": "nba|401910062|1q|ml|away",
-    "game": "nba|401910062",
-    "date": "2026-11-30",
-    "sport": "nba",
-    "label": "NBA",
-    "slug": "nba",
-    "start": "2026-12-01T00:00Z",
-    "seg": "1q",
-    "segTag": "1Q",
-    "matchup": "Nuggets @ Pistons",
-    "href": "nba/matchups/",
-    "market": "ml",
-    "side": "away",
-    "line": null,
-    "price": -102,
-    "title": "Nuggets 1Q ML",
-    "est": 0.5783,
-    "edge": 0.0734,
-    "agree": 3,
-    "sample": 18,
-    "tier": "A",
-    "tags": [
-     "Dog Hunter"
-    ],
-    "streak": -1,
-    "streakTeam": "den",
-    "angles": [
-     [
-      "Pistons\u2019s opponents 1Q ML, Pistons at home",
-      "8-0"
-     ],
-     [
-      "Nuggets 1Q ML on the road",
-      "7-3"
-     ],
-     [
-      "Nuggets 1Q ML, season",
-      "10-8"
-     ]
-    ],
-    "info": null,
-    "status": "pending",
-    "units": null,
-    "streakTeamName": "Nuggets"
    },
    {
     "id": "nba|401910066|1q|ats|home",
