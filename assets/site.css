@@ -117,6 +117,14 @@
     --warm-line: rgba(245, 158, 11, 0.55);
     --cool-bg: rgba(167, 139, 250, 0.18);
     --cool-line: rgba(167, 139, 250, 0.55);
+    /* Shared result colors (Chris, Nov 30; every page): win / cover = light
+       green fill + thin green border; loss = a lighter red fill + thin red
+       border; Over = the warm pair, Under = the cool pair; didn't happen =
+       transparent. Classes: .res-win .res-loss .res-over .res-under */
+    --win-bg: rgba(34, 197, 94, 0.16);
+    --win-line: rgba(74, 222, 128, 0.55);
+    --loss-bg: rgba(248, 113, 113, 0.13);
+    --loss-line: rgba(248, 113, 113, 0.55);
     --premium-bg: #15112A;
     --premium-text: #F1EEFB;
     --premium-muted: #B3A9D6;
@@ -207,6 +215,10 @@
     --push-dim: #FBF3D6;
     --bad: #B91C1C;
     --bad-dim: #FCE7EA;
+    --win-bg: #DFF3E6;
+    --win-line: #7FCF9C;
+    --loss-bg: #FDEEEE;
+    --loss-line: #EFA3A3;
     --neutral-chip: #EEF1F5;
     --warn: #D9601A;
     --warn-dim: #FDEBDD;
@@ -265,6 +277,10 @@
       --push-dim: #FBF3D6;
       --bad: #B91C1C;
       --bad-dim: #FCE7EA;
+      --win-bg: #DFF3E6;
+      --win-line: #7FCF9C;
+      --loss-bg: #FDEEEE;
+      --loss-line: #EFA3A3;
       --neutral-chip: #EEF1F5;
       --warn: #D9601A;
       --warn-dim: #FDEBDD;
@@ -3876,3 +3892,66 @@
     .mx-jump select { flex: 1; min-height: 44px; }
     .mx-pills .seg-btn { min-height: 44px; }
   }
+  /* ---- Situational Results board (assets/situational.js boardHtml; Splits,
+     team pages, matchup Situational Spots). 5 sections of sub-cards, 2-3 a
+     row on desktop, stacked on phones; each cell = record + % or units
+     (data-sxv on an ancestor: pct | units); result colors are the shared
+     .res-* classes */
+  .res-win { background: var(--win-bg); box-shadow: inset 0 0 0 1px var(--win-line); }
+  .res-loss { background: var(--loss-bg); box-shadow: inset 0 0 0 1px var(--loss-line); }
+  .res-over { background: var(--warm-bg); box-shadow: inset 0 0 0 1px var(--warm-line); }
+  .res-under { background: var(--cool-bg); box-shadow: inset 0 0 0 1px var(--cool-line); }
+  .res-none { background: transparent; }
+  /* the board's edge cells: the % view colors by the % rule, the Units view by the units rule */
+  .sx .pe-win, [data-sxv="pct"] .pe-win, .sx-legend .pe-win { background: var(--win-bg); box-shadow: inset 0 0 0 1px var(--win-line); }
+  .sx .pe-loss, [data-sxv="pct"] .pe-loss, .sx-legend .pe-loss { background: var(--loss-bg); box-shadow: inset 0 0 0 1px var(--loss-line); }
+  .sx .pe-over, [data-sxv="pct"] .pe-over, .sx-legend .pe-over { background: var(--warm-bg); box-shadow: inset 0 0 0 1px var(--warm-line); }
+  .sx .pe-under, [data-sxv="pct"] .pe-under, .sx-legend .pe-under { background: var(--cool-bg); box-shadow: inset 0 0 0 1px var(--cool-line); }
+  [data-sxv="units"] .sx-cell { background: transparent; box-shadow: none; }
+  [data-sxv="units"] .ue-win { background: var(--win-bg); box-shadow: inset 0 0 0 1px var(--win-line); }
+  [data-sxv="units"] .ue-loss { background: var(--loss-bg); box-shadow: inset 0 0 0 1px var(--loss-line); }
+  [data-sxv="units"] .ue-over { background: var(--warm-bg); box-shadow: inset 0 0 0 1px var(--warm-line); }
+  [data-sxv="units"] .ue-under { background: var(--cool-bg); box-shadow: inset 0 0 0 1px var(--cool-line); }
+  .sx-sec { margin: 0 0 22px; }
+  .sx-sec-head { margin: 0 0 10px; }
+  .sx-title { margin: 0; font-family: var(--ff-display); font-size: var(--fs-section); font-weight: var(--fw-section); color: var(--text); }
+  .sx-sub { margin: 2px 0 0; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
+  .sx-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: start; }
+  .sx-grid .sx-wide { grid-column: span 2; }
+  @media (max-width: 1100px) { .sx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 700px) { .sx-grid { grid-template-columns: minmax(0, 1fr); } .sx-grid .sx-wide { grid-column: auto; } }
+  .sx-card { padding: 12px 14px; }
+  .sx-card .st-head { margin-bottom: 4px; }
+  .sx-row { display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(var(--sx-n, 1), minmax(0, 1fr)); gap: 6px; align-items: center; padding: 5px 0;
+    border-top: 1px solid var(--border-soft); font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); }
+  .sx-row.sx-n2 { --sx-n: 2; } .sx-row.sx-n3 { --sx-n: 3; }
+  .sx-colhead { border-top: 0; padding: 2px 0 4px; }
+  .sx-mh { text-align: center; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--text-muted); line-height: 1.2; }
+  .sx-mhs { display: block; text-transform: none; letter-spacing: 0; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-body); color: var(--text-muted); }
+  .sx-lbl { min-width: 0; overflow-wrap: anywhere; color: var(--text); }
+  .sx-lbl.ind { padding-left: 12px; color: var(--text-muted); }
+  .sx-cell { display: flex; align-items: baseline; justify-content: center; gap: 6px; flex-wrap: wrap; padding: 4px 6px; border-radius: 6px; min-height: 28px;
+    font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-num); font-variant-numeric: tabular-nums; color: var(--text); }
+  .sx-rec { color: var(--text); }
+  .sx-pct, .sx-u { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
+  .sx-u { display: none; }
+  [data-sxv="units"] .sx-u { display: inline; }
+  [data-sxv="units"] .sx-pct { display: none; }
+  .sx-thin .sx-rec, .sx-small .sx-lbl { color: var(--text-muted); }
+  .sx-none .sx-rec { color: var(--text-muted); }
+  .sx-sl { margin: 8px 0 6px; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--text-muted); }
+  .sx-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); gap: 6px; }
+  .sx-tile { display: flex; flex-direction: column; gap: 4px; padding: 6px; border: 1px solid var(--border-soft); border-radius: 8px; min-width: 0; }
+  .sx-tl { font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--text-muted); }
+  .sx-tile .sx-cell { justify-content: flex-start; }
+  .sx-note { margin: 8px 0 0; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
+  .sx-legend { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 4px 0 14px; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
+  .sx-key { display: inline-block; margin-right: 6px; padding: 2px 8px; border-radius: 6px; color: var(--text); }
+  .sx-legend > .sx-pct, .sx-legend > .sx-u { color: var(--text-muted); }
+  /* phones: the record over the % / units inside each cell */
+  @media (max-width: 480px) {
+    .sx-cell { flex-direction: column; align-items: center; gap: 0; padding: 3px 4px; }
+    .sx-row { grid-template-columns: minmax(0, 1.3fr) repeat(var(--sx-n, 1), minmax(0, 1fr)); }
+  }
+  /* team pages' "Next game": only the rows (and cards, tiles) the next game fits */
+  [data-tsf="next"] .sx-row:not(.sx-colhead):not(.sx-fit), [data-tsf="next"] .sx-card.sx-nofit, [data-tsf="next"] .sx-tile:not(.sx-fit) { display: none; }
