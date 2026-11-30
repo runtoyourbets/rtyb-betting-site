@@ -26,6 +26,7 @@ trend cards from {slug}/trends.json. `root` prefixes every link and asset:
 import html as html_lib
 import json
 import os
+import re
 from datetime import date as Date, datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
@@ -1636,7 +1637,7 @@ def week_results(sport, wk, now_utc, root=''):
             return (f'<li class="yb-row"><span class="sk-len sk-over">{n}</span><span class="yb-sp">{esc(c["team"])}</span><span class="yb-dot">&middot;</span>'
                     f'<span class="yb-mk">{esc(" ".join(x for x in ((what, tag) if m == "su" else ((tag if m != "rfi" else ""), what)) if x))} &middot; ended at {n}</span>{game}</li>')
         return (f'<li class="yb-row"><span class="sk-len {heat_cls(n)}">{n}</span><span class="yb-sp">{esc(c["team"])}</span>'
-                f'<span class="yb-mk">{esc(c["streak"])}</span></li>')
+                f'<span class="yb-mk">{esc(re.sub(r" \d+ straight$", "", c["streak"]))}</span></li>')   # the count is the chip (Chris, Nov 29)
     grew = sorted([c for c in changes if c['change'] == 'extended'], key=lambda c: -n_of(c))[:WR_STREAKS]
     ended = sorted([c for c in changes if c['change'] == 'snapped'], key=lambda c: -n_of(c))[:WR_STREAKS]
 
