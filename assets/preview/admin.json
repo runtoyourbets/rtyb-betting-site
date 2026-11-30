@@ -12,6 +12,16 @@
  "pieces": {
   "all": [
    {
+    "date": "2026-11-30",
+    "headline": "The Milwaukee Bucks have gone Under the first quarter total 18 of 21",
+    "live": false,
+    "page": "admin/preview/all-2026-11-30/",
+    "path": "content/drafts/all-preview-2026-11-30.md",
+    "published": null,
+    "week": null,
+    "written": "2026-11-30T13:15Z"
+   },
+   {
     "date": "2026-11-29",
     "headline": "San Francisco 49ers Have Won the First Half in 9 of 10 Games",
     "live": false,
@@ -74,6 +84,16 @@
   ],
   "nba": [
    {
+    "date": "2026-11-30",
+    "headline": "Bucks First Quarters Have Gone Under 86% (18-3) With Spurs in Town",
+    "live": false,
+    "page": "admin/preview/nba-2026-11-30/",
+    "path": "content/drafts/nba-preview-2026-11-30.md",
+    "published": null,
+    "week": null,
+    "written": "2026-11-30T13:12Z"
+   },
+   {
     "date": "2026-11-29",
     "headline": "Boston Celtics Have Gone Under the First-Quarter Total 74% (14-5)",
     "live": false,
@@ -125,6 +145,16 @@
    }
   ],
   "ncaab": [
+   {
+    "date": "2026-11-30",
+    "headline": "Binghamton at Fairleigh Dickinson: Back Small Underdogs at 56% (155-120)",
+    "live": false,
+    "page": "admin/preview/ncaab-2026-11-30/",
+    "path": "content/drafts/ncaab-preview-2026-11-30.md",
+    "published": null,
+    "week": null,
+    "written": "2026-11-30T13:14Z"
+   },
    {
     "date": "2026-11-29",
     "headline": "Niagara at Maine: Back-to-Back Games Have Gone Over 62% (64-40)",
@@ -231,6 +261,16 @@
    }
   ],
   "nhl": [
+   {
+    "date": "2026-11-30",
+    "headline": "Predators' First Periods Have Gone Over 1.5 in 20 of 26",
+    "live": false,
+    "page": "admin/preview/nhl-2026-11-30/",
+    "path": "content/drafts/nhl-preview-2026-11-30.md",
+    "published": null,
+    "week": null,
+    "written": "2026-11-30T13:13Z"
+   },
    {
     "date": "2026-11-29",
     "headline": "Fade Big Underdogs Hits 77% as Wild Visit Blackhawks",

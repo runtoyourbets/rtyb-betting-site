@@ -2,8 +2,8 @@
  "books": {
   "1": {
    "coverage": {
-    "nba": 84,
-    "ncaab": 96,
+    "nba": 100,
+    "ncaab": 98,
     "ncaaf": 100,
     "nfl": 100,
     "nhl": 100
@@ -41,7 +41,7 @@
   },
   "111": {
    "coverage": {
-    "nba": 84,
+    "nba": 93,
     "ncaab": 0,
     "ncaaf": 0,
     "nfl": 100,
@@ -68,7 +68,7 @@
   "2": {
    "coverage": {
     "nba": 100,
-    "ncaab": 56,
+    "ncaab": 57,
     "ncaaf": 100,
     "nfl": 100,
     "nhl": 100
@@ -94,7 +94,7 @@
   "36": {
    "coverage": {
     "nba": 100,
-    "ncaab": 84,
+    "ncaab": 87,
     "ncaaf": 100,
     "nfl": 100,
     "nhl": 100
@@ -107,7 +107,7 @@
   "4": {
    "coverage": {
     "nba": 100,
-    "ncaab": 93,
+    "ncaab": 96,
     "ncaaf": 99,
     "nfl": 100,
     "nhl": 90
@@ -145,7 +145,7 @@
   },
   "86": {
    "coverage": {
-    "nba": 93,
+    "nba": 98,
     "ncaab": 74,
     "ncaaf": 99,
     "nfl": 100,
