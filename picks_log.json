@@ -19686,6 +19686,291 @@
  "2026-11-30": {
   "plays": [
    {
+    "id": "nba|401910062|1q|ml|away",
+    "game": "nba|401910062",
+    "date": "2026-11-30",
+    "sport": "nba",
+    "label": "NBA",
+    "slug": "nba",
+    "start": "2026-12-01T00:00Z",
+    "seg": "1q",
+    "segTag": "1Q",
+    "matchup": "Nuggets @ Pistons",
+    "href": "nba/matchups/",
+    "market": "ml",
+    "side": "away",
+    "line": null,
+    "price": -106,
+    "title": "Nuggets 1Q ML",
+    "est": 0.5843,
+    "edge": 0.0698,
+    "agree": 3,
+    "sample": 18,
+    "tier": "A",
+    "tags": [
+     "Dog Hunter"
+    ],
+    "streak": -1,
+    "streakTeam": "den",
+    "angles": [
+     [
+      "Pistons\u2019s opponents 1Q ML, Pistons at home",
+      "8-0"
+     ],
+     [
+      "Nuggets 1Q ML on the road",
+      "7-3"
+     ],
+     [
+      "Nuggets 1Q ML, season",
+      "10-8"
+     ]
+    ],
+    "info": null,
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "Nuggets"
+   },
+   {
+    "id": "nba|401910064|1q|ml|away",
+    "game": "nba|401910064",
+    "date": "2026-11-30",
+    "sport": "nba",
+    "label": "NBA",
+    "slug": "nba",
+    "start": "2026-12-01T00:30Z",
+    "seg": "1q",
+    "segTag": "1Q",
+    "matchup": "Lakers @ Rockets",
+    "href": "nba/matchups/",
+    "market": "ml",
+    "side": "away",
+    "line": null,
+    "price": 138,
+    "title": "Lakers 1Q ML",
+    "est": 0.4845,
+    "edge": 0.0643,
+    "agree": 3,
+    "sample": 18,
+    "tier": "A",
+    "tags": [
+     "Dog Hunter"
+    ],
+    "streak": 3,
+    "streakTeam": "lal",
+    "angles": [
+     [
+      "Lakers 1Q ML on the road",
+      "8-1-1"
+     ],
+     [
+      "Lakers 1Q ML, last 8",
+      "6-1-1"
+     ],
+     [
+      "Lakers 1Q ML, season",
+      "14-4-2"
+     ]
+    ],
+    "info": null,
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "Lakers"
+   },
+   {
+    "id": "nba|401910064|1q|ats|away",
+    "game": "nba|401910064",
+    "date": "2026-11-30",
+    "sport": "nba",
+    "label": "NBA",
+    "slug": "nba",
+    "start": "2026-12-01T00:30Z",
+    "seg": "1q",
+    "segTag": "1Q",
+    "matchup": "Lakers @ Rockets",
+    "href": "nba/matchups/",
+    "market": "ats",
+    "side": "away",
+    "line": 1.5,
+    "price": -102,
+    "title": "Lakers 1Q +1.5",
+    "est": 0.566,
+    "edge": 0.061,
+    "agree": 3,
+    "sample": 20,
+    "tier": "A",
+    "tags": [
+     "Dog Hunter",
+     "Streak Rider"
+    ],
+    "streak": 5,
+    "streakTeam": "lal",
+    "angles": [
+     [
+      "Lakers 1Q ATS at +1.5 on the road",
+      "9-1"
+     ],
+     [
+      "Lakers 1Q ATS at +1.5, last 8",
+      "7-1"
+     ],
+     [
+      "Lakers 1Q ATS at +1.5, season",
+      "16-4"
+     ]
+    ],
+    "info": "Lakers avg 1Q margin on the road: +8.2",
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "Lakers"
+   },
+   {
+    "id": "nba|401910066|1q|ml|home",
+    "game": "nba|401910066",
+    "date": "2026-11-30",
+    "sport": "nba",
+    "label": "NBA",
+    "slug": "nba",
+    "start": "2026-12-01T01:00Z",
+    "seg": "1q",
+    "segTag": "1Q",
+    "matchup": "Spurs @ Bucks",
+    "href": "nba/matchups/",
+    "market": "ml",
+    "side": "home",
+    "line": null,
+    "price": 198,
+    "title": "Bucks 1Q ML",
+    "est": 0.3945,
+    "edge": 0.0589,
+    "agree": 3,
+    "sample": 20,
+    "tier": "B",
+    "tags": [
+     "Dog Hunter"
+    ],
+    "streak": 2,
+    "streakTeam": "mil",
+    "angles": [
+     [
+      "Bucks 1Q ML at home",
+      "7-4"
+     ],
+     [
+      "Bucks 1Q ML, last 8",
+      "4-3-1"
+     ],
+     [
+      "Spurs\u2019s opponents 1Q ML, Spurs on the road",
+      "5-4"
+     ]
+    ],
+    "info": null,
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "Bucks"
+   },
+   {
+    "id": "nba|401910065|1q|ml|away",
+    "game": "nba|401910065",
+    "date": "2026-11-30",
+    "sport": "nba",
+    "label": "NBA",
+    "slug": "nba",
+    "start": "2026-12-01T01:00Z",
+    "seg": "1q",
+    "segTag": "1Q",
+    "matchup": "Celtics @ Mavericks",
+    "href": "nba/matchups/",
+    "market": "ml",
+    "side": "away",
+    "line": null,
+    "price": -134,
+    "title": "Celtics 1Q ML",
+    "est": 0.6246,
+    "edge": 0.052,
+    "agree": 4,
+    "sample": 19,
+    "tier": "B",
+    "tags": [
+     "Chalk Eater"
+    ],
+    "streak": 3,
+    "streakTeam": "bos",
+    "angles": [
+     [
+      "Celtics 1Q ML, last 8",
+      "6-2"
+     ],
+     [
+      "Celtics 1Q ML on the road",
+      "8-3-1"
+     ],
+     [
+      "Celtics 1Q ML, season",
+      "13-6-1"
+     ],
+     [
+      "Mavericks\u2019s opponents 1Q ML, Mavericks at home",
+      "5-4"
+     ]
+    ],
+    "info": null,
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "Celtics"
+   },
+   {
+    "id": "nba|401910066|1q|ats|home",
+    "game": "nba|401910066",
+    "date": "2026-11-30",
+    "sport": "nba",
+    "label": "NBA",
+    "slug": "nba",
+    "start": "2026-12-01T01:00Z",
+    "seg": "1q",
+    "segTag": "1Q",
+    "matchup": "Spurs @ Bucks",
+    "href": "nba/matchups/",
+    "market": "ats",
+    "side": "home",
+    "line": 3.5,
+    "price": -111,
+    "title": "Bucks 1Q +3.5",
+    "est": 0.578,
+    "edge": 0.052,
+    "agree": 4,
+    "sample": 21,
+    "tier": "B",
+    "tags": [
+     "Dog Hunter"
+    ],
+    "streak": 2,
+    "streakTeam": "mil",
+    "angles": [
+     [
+      "Bucks 1Q ATS at +3.5 at home",
+      "10-1"
+     ],
+     [
+      "Spurs\u2019s opponents 1Q ATS at +3.5, Spurs on the road",
+      "7-2"
+     ],
+     [
+      "Bucks 1Q ATS at +3.5, last 8",
+      "6-2"
+     ],
+     [
+      "Bucks 1Q ATS at +3.5, season",
+      "14-7"
+     ]
+    ],
+    "info": "Bucks avg 1Q margin at home: +3.1",
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "Bucks"
+   },
+   {
     "id": "nhl|2026020435|1p|btts|yes",
     "game": "nhl|2026020435",
     "date": "2026-11-30",
