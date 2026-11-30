@@ -88,3 +88,35 @@ class BoardTest(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+@unittest.skipUnless(shutil.which('node'), 'needs Node')
+class SegmentLineTest(unittest.TestCase):
+    """Favorite / underdog tiers use the graded segment's OWN spread (Chris,
+    Nov 30: a 1st quarter is never 8 points)."""
+    def tiers(self, sport):
+        js = (f"var C = require({json.dumps(os.path.join(ROOT, 'scripts', 'sit_check.js'))});"
+              f"var D = JSON.parse(require('fs').readFileSync({json.dumps(os.path.join(ROOT, FILES[sport]))}, 'utf8'));"
+              f"process.stdout.write(JSON.stringify(C.tiers({json.dumps(sport)}, D)));")
+        return json.loads(subprocess.run(['node', '-e', js], capture_output=True, text=True, encoding='utf-8', check=True).stdout)
+
+    def test_tiers_count_the_segments_own_line(self):
+        for sport in ('nba', 'wnba', 'ncaab', 'nfl', 'ncaaf'):
+            for k, groups in self.tiers(sport).items():
+                for rows in groups:
+                    prev_hi = 0
+                    for r in rows:
+                        self.assertEqual(r['bad'], 0, f'{sport} {k} {r["label"]}: counted a game with no {k} line')
+                        hi = re.search(r'(\d+(?:\.\d+)?)\+?$', r['label'])
+                        top = None if r['label'].endswith('+') else float(hi.group(1))
+                        if r['n']:
+                            self.assertGreater(r['min'], prev_hi - 1e-9, f'{sport} {k} {r["label"]}')
+                            if top is not None:
+                                self.assertLessEqual(r['max'], top, f'{sport} {k} {r["label"]}')
+                        prev_hi = top or prev_hi
+
+    def test_no_game_sized_tiers_on_a_first_quarter(self):
+        for sport in ('nba', 'wnba', 'nfl', 'ncaaf'):
+            for rows in self.tiers(sport)['1q']:
+                for r in rows:
+                    self.assertNotRegex(r['label'], r'\b(8|7|10)\+?$', f'{sport} 1Q: {r["label"]}')

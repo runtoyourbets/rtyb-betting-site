@@ -14,8 +14,9 @@
  * comes from these rows, so text and rows can't drift.
  *
  * Editable settings (never hard-coded in the renderer):
- *   tiers.spread  favorite / underdog tiers by the closing full-game spread,
- *                 [low, high] in points (high null = no top)
+ *   tiers.spread  favorite / underdog tiers by each SEGMENT's own closing
+ *                 spread, per segment {1q, 1h, game, 2h: [[low, high]]} in
+ *                 points (high null = no top); the Full-game line card uses game's
  *   tiers.ml      moneyline price tiers, [label, low, high] in American odds
  *   tiers.total   null = thirds of this season's posted totals, or fixed
  *                 cutoffs [a, b] (low under a, middle a to b - 0.5, high b+)
@@ -58,7 +59,7 @@
       totalsMarkets: [{ id: 'tot', label: 'O/U' }],
       sides: [
         sec('market', [card('Home / Away', ['home', 'away', 'neutral']), card('Favorite', ['fav', '$favSpread']), card('Underdog', ['dog', '$dogSpread']),
-          card('Posted total', ['tlow', 'tmid', 'thigh'])]),
+          card('Posted total', ['tlow', 'tmid', 'thigh']), card('Full-game line', ['$fgFav', '$fgDog'])]),
         sec('rest', [REST].concat(o.rest)),
         sec('opp', o.opp),
         sec('mom', o.mom),
@@ -87,10 +88,13 @@
   function basket(extra) { var o = {}; for (var x in BASKET) o[x] = BASKET[x]; for (var y in extra) o[y] = extra[y]; return spread(o); }
 
   var S = {};
-  S.nba = basket({ spread: [[0.5, 3.5], [4, 7.5], [8, null]], high: 125, cal: ['tv', 'cup'] });
-  S.wnba = basket({ spread: [[0.5, 3.5], [4, 7.5], [8, null]], high: 95, cal: ['tv', 'cup'] });
+  // spread tiers, per segment (Chris, Nov 30: a 1st quarter is never 8 points):
+  // set from this season's real lines; a row counts the segment's OWN spread
+  var BASKET_TIERS = { '1q': [[0.5, 1], [1.5, 2.5], [3, null]], '1h': [[0.5, 2.5], [3, 4.5], [5, null]], '2h': [[0.5, 2.5], [3, 4.5], [5, null]], game: [[0.5, 3.5], [4, 7.5], [8, null]] };
+  S.nba = basket({ spread: BASKET_TIERS, high: 125, cal: ['tv', 'cup'] });
+  S.wnba = basket({ spread: BASKET_TIERS, high: 95, cal: ['tv', 'cup'] });
   S.ncaab = spread({
-    spread: [[0.5, 4.5], [5, 9.5], [10, 14.5], [15, null]], high: 85,
+    spread: { '1h': [[0.5, 2.5], [3, 7.5], [8, null]], '2h': [[0.5, 2.5], [3, 7.5], [8, null]], game: [[0.5, 4.5], [5, 9.5], [10, 14.5], [15, null]] }, high: 85,
     rest: [card('Schedule', ['g2in3', 'r4'])],
     restT: [card('Schedule', ['g2in3', 'r4'])],
     opp: [card('Alignment', ['conf', 'nonconf', 'pvm', 'mvp']), card('Rankings', ['rvu', 'uvr', 'rvr']), card('Opponent record', ['vo500', 'vu500', '$better', '$worse'])],
@@ -101,7 +105,7 @@
     schedTitle: 'Schedule, Tip-Off & Calendar',
   });
   S.nfl = spread({
-    spread: [[0.5, 3], [3.5, 6.5], [7, null]], high: 30, noTie: {},
+    spread: { '1q': [[0.5, 0.5], [1, 1.5], [2, null]], '1h': [[0.5, 2.5], [3, 3.5], [4, null]], '2h': [[0.5, 2.5], [3, 3.5], [4, null]], game: [[0.5, 3], [3.5, 6.5], [7, null]] }, high: 30, noTie: {},
     rest: [card('Week', ['short', 'aftermnf', 'prebye', 'postbye']), card('Rest edge', ['restadv', 'restdis']), card('Travel', ['road2', 'tz', 'altden', 'west1'])],
     restT: [card('Week', ['short', 'postbye']), card('Travel', ['road2', 'tz', 'altden'])],
     opp: [card('Alignment', ['div', 'conf', 'nonconf']), card('Opponent record', ['vo500', 'vu500', '$better', '$worse'])],
@@ -112,7 +116,7 @@
     schedTitle: 'Schedule, Kickoff & Calendar',
   });
   S.ncaaf = spread({
-    spread: [[0.5, 6.5], [7, 13.5], [14, 20.5], [21, null]], high: 40,
+    spread: { '1q': [[0.5, 1.5], [2, 3.5], [4, null]], '1h': [[0.5, 3.5], [4, 8.5], [9, null]], '2h': [[0.5, 3.5], [4, 7.5], [8, null]], game: [[0.5, 6.5], [7, 13.5], [14, 20.5], [21, null]] }, high: 40,
     rest: [card('Week', ['prebye', 'postbye', 'look', 'letdown']), card('Rest edge', ['restadv', 'restdis']), card('Travel', ['road2'])],
     restT: [card('Week', ['postbye']), card('Travel', ['road2'])],
     opp: [card('Alignment', ['conf', 'nonconf', 'vp4', 'vg5', 'vfcs']), card('Rankings', ['asrk', 'asur', 'vrk', 'vur', 'rvr', 'uvr', 'vt10']),
@@ -176,21 +180,37 @@
 
   // ---- generated rows ('$' specs), built from a sport's settings ---------------
   function num(x) { return String(x); }
-  function spreadName(lo, hi) { return hi == null ? lo + '+' : num(lo) + '-' + num(hi); }
+  function spreadName(lo, hi) { return hi == null ? lo + '+' : lo === hi ? num(lo) : num(lo) + '-' + num(hi); }
   function mlName(lo, hi) { return lo == null ? hi + ' or shorter' : hi == null ? '+' + lo + ' or longer' : (lo > 0 ? '+' + lo : lo) + ' to ' + (hi > 0 ? '+' + hi : hi); }
   function inMl(p, lo, hi) { return p != null && (lo == null || p >= lo) && (hi == null || p <= hi); }
-  function gen(cfg, spec, sport) {
+  function gen(cfg, spec, sport, k) {
     var noun = { nhl: 'goals', mlb: 'runs' }[sport] || 'points';
+    // spread tiers: the segment's own (game's for the Full-game line card); a
+    // tier runs from just above the one before it to its top, so no line falls between
+    function tiersFor(seg) { var t = cfg.tiers.spread || {}; return Array.isArray(t) ? t : (t[seg] || t.game || []); }
+    function inTier(list, i, v) { var lo = i ? list[i - 1][1] : 0, hi = list[i][1]; return v > lo && (hi == null || v <= hi); }
     if (spec === '$favSpread' || spec === '$dogSpread' || spec === '$gameFavSpread') {
-      return (cfg.tiers.spread || []).map(function(t, i) {
-        var lo = t[0], hi = t[1], name = spreadName(lo, hi);
-        if (spec === '$gameFavSpread') return { id: 'gfs' + i, label: 'Favorite by ' + name, short: 'Fav ' + name, indent: 0,
-          def: 'Games with a favorite of ' + name + ' points (closing full-game spread).',
-          test: function(c) { if (c.fs == null || c.fs === 0) return false; var v = Math.abs(c.fs); return v >= lo && (hi == null || v <= hi); }, game: true };
+      var tl = tiersFor(k);
+      return tl.map(function(t, i) {
+        var name = spreadName(t[0], t[1]);
+        if (spec === '$gameFavSpread') return { id: 'gfs' + i, label: 'Favorite by ' + name, short: 'Fav ' + name, indent: 0, game: true,
+          def: 'Games with a favorite of ' + name + ' points on this segment’s own spread.',
+          test: function(c) { return c.ss != null && c.ss !== 0 && inTier(tl, i, Math.abs(c.ss)); } };
         var fav = spec === '$favSpread';
         return { id: (fav ? 'xf' : 'xd') + i, label: (fav ? 'Favorite by ' : 'Underdog by ') + name, short: (fav ? 'Fav ' : 'Dog ') + name, indent: 1, own: true,
-          def: (fav ? 'Favored by ' : 'Getting ') + name + ' points (closing full-game spread).',
-          test: function(c) { if (c.fs == null) return false; var v = fav ? -c.fs : c.fs; return v > 0 && v >= lo && (hi == null || v <= hi); } };
+          def: (fav ? 'Favored by ' : 'Getting ') + name + ' points on this segment’s own spread.',
+          test: function(c) { if (c.ss == null) return false; var v = fav ? -c.ss : c.ss; return v > 0 && inTier(tl, i, v); } };
+      });
+    }
+    // the Full-game line card (not on the Game itself): how game favorites and dogs do in this segment
+    if (spec === '$fgFav' || spec === '$fgDog') {
+      if (k === 'game') return [];
+      var gl = tiersFor('game'), fv = spec === '$fgFav';
+      return gl.map(function(t, i) {
+        var name = spreadName(t[0], t[1]);
+        return { id: (fv ? 'gf' : 'gd') + i, label: (fv ? 'Game favorite by ' : 'Game underdog by ') + name, short: (fv ? 'Game fav ' : 'Game dog ') + name, own: true,
+          def: (fv ? 'Favored by ' : 'Getting ') + name + ' points on the FULL-GAME spread (not this segment’s line).',
+          test: function(c) { if (c.fs == null) return false; var v = fv ? -c.fs : c.fs; return v > 0 && inTier(gl, i, v); } };
       });
     }
     if (spec === '$mlFav' || spec === '$mlDog' || spec === '$gameFavMl') {

@@ -31,18 +31,18 @@
     }
     var groups = [
       { id: 'ha', label: 'Home / Away / Favorite / Underdog',
-        note: 'Away and Underdog rows are the mirror of Home and Favorite (W and L swapped). Favorite / underdog by the closing full-game spread; a pick’em is neither.' },
+        note: 'Away and Underdog rows are the mirror of Home and Favorite (W and L swapped). Favorite / underdog by the segment’s own closing spread (its moneyline on a pick’em); no line, neither.' },
       { id: 'opp', label: 'Opponent' }, { id: 'tip', label: 'Tip-off Window' }, { id: 'rest', label: 'Rest & Schedule' },
       { id: 'prev', label: 'Previous Game' }, { id: 'size', label: 'Total Size' },
     ];
     var rows = [
       { id: 'home', label: 'Home', short: 'Home', group: 'ha', own: true, def: 'Games as the home team.', test: function(c) { return c.home; } },
       { id: 'away', label: 'Away', short: 'Away', group: 'ha', own: true, def: 'Games as the road team.', test: function(c) { return !c.home; } },
-      { id: 'fav', label: 'Favorite', short: 'Fav', group: 'ha', own: true, def: 'Favored by the closing full-game spread.', test: function(c) { return c.fav === true; } },
+      { id: 'fav', label: 'Favorite', short: 'Fav', group: 'ha', own: true, def: 'Favored by the segment’s own closing spread (its moneyline on a pick’em).', test: function(c) { return c.fav === true; } },
       { id: 'f1', label: 'Favorite by 1-3.5', short: 'Fav 1-3.5', group: 'ha', indent: 1, own: true, def: 'Favored by 1 to 3.5 points (full game).', test: function(c) { return fav(c, 0.5, 3.5); } },
       { id: 'f4', label: 'Favorite by 4-7.5', short: 'Fav 4-7.5', group: 'ha', indent: 1, own: true, def: 'Favored by 4 to 7.5 points (full game).', test: function(c) { return fav(c, 4, 7.5); } },
       { id: 'f8', label: 'Favorite by 8+', short: 'Fav 8+', group: 'ha', indent: 1, own: true, def: 'Favored by 8 or more points (full game).', test: function(c) { return fav(c, 8, 999); } },
-      { id: 'dog', label: 'Underdog', short: 'Dog', group: 'ha', own: true, def: 'The underdog by the closing full-game spread.', test: function(c) { return c.fav === false; } },
+      { id: 'dog', label: 'Underdog', short: 'Dog', group: 'ha', own: true, def: 'The underdog by the segment’s own closing spread (its moneyline on a pick’em).', test: function(c) { return c.fav === false; } },
       { id: 'd1', label: 'Underdog by 1-3.5', short: 'Dog 1-3.5', group: 'ha', indent: 1, own: true, def: 'Getting 1 to 3.5 points (full game).', test: function(c) { return dog(c, 0.5, 3.5); } },
       { id: 'd4', label: 'Underdog by 4-7.5', short: 'Dog 4-7.5', group: 'ha', indent: 1, own: true, def: 'Getting 4 to 7.5 points (full game).', test: function(c) { return dog(c, 4, 7.5); } },
       { id: 'd8', label: 'Underdog by 8+', short: 'Dog 8+', group: 'ha', indent: 1, own: true, def: 'Getting 8 or more points (full game).', test: function(c) { return dog(c, 8, 999); } },
@@ -96,7 +96,7 @@
       { id: 'tmid', label: cutLabel('Middle total', 1), short: 'Mid total', group: 'size', def: cutDef(1), test: function(c) { return third(c, 1); } },
       { id: 'thigh', label: cutLabel('High total', 2), short: 'High total', group: 'size', def: cutDef(2), test: function(c) { return third(c, 2); } },
     ].filter(Boolean);
-    return { config: C, groups: groups, rows: rows, markets: [{ id: 'ats' }, { id: 'tot' }, { id: 'su' }], favBy: 'fg-spread', periods: 4,
+    return { config: C, groups: groups, rows: rows, markets: [{ id: 'ats' }, { id: 'tot' }, { id: 'su' }], favBy: 'seg-spread', periods: 4,
              perspectives: [['home', 'Home team'], ['fav', 'Favorite']], defaultSeason: o.defaultSeason, smallSample: 10 };
   };
 })();

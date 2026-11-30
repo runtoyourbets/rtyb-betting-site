@@ -39,12 +39,12 @@
     { id: 'home', label: 'Home', short: 'Home', group: 'ha', own: true, def: 'Games as the home team (not neutral site).', test: function(c) { return c.home && !c.neutral; } },
     { id: 'away', label: 'Away', short: 'Away', group: 'ha', own: true, def: 'Games as the road team (not neutral site).', test: function(c) { return !c.home && !c.neutral; } },
     { id: 'neutral', label: 'Neutral site', short: 'Neutral', group: 'ha', def: 'Tournaments and other neutral-site games.', test: function(c) { return c.neutral; } },
-    { id: 'fav', label: 'Favorite', short: 'Fav', group: 'ha', own: true, def: 'Favored by the closing full-game spread.', test: function(c) { return c.fav === true; } },
+    { id: 'fav', label: 'Favorite', short: 'Fav', group: 'ha', own: true, def: 'Favored by the segment’s own closing spread.', test: function(c) { return c.fav === true; } },
     { id: 'f1', label: 'Favorite by 1-4.5', short: 'Fav 1-4.5', group: 'ha', indent: 1, own: true, def: 'Favored by 1 to 4.5 points.', test: function(c) { return fav(c, 0.5, 4.5); } },
     { id: 'f5', label: 'Favorite by 5-9.5', short: 'Fav 5-9.5', group: 'ha', indent: 1, own: true, def: 'Favored by 5 to 9.5 points.', test: function(c) { return fav(c, 5, 9.5); } },
     { id: 'f10', label: 'Favorite by 10-14.5', short: 'Fav 10-14.5', group: 'ha', indent: 1, own: true, def: 'Favored by 10 to 14.5 points.', test: function(c) { return fav(c, 10, 14.5); } },
     { id: 'f15', label: 'Favorite by 15+', short: 'Fav 15+', group: 'ha', indent: 1, own: true, def: 'Favored by 15 or more points.', test: function(c) { return fav(c, 15, 999); } },
-    { id: 'dog', label: 'Underdog', short: 'Dog', group: 'ha', own: true, def: 'The underdog by the closing full-game spread.', test: function(c) { return c.fav === false; } },
+    { id: 'dog', label: 'Underdog', short: 'Dog', group: 'ha', own: true, def: 'The underdog by the segment’s own closing spread.', test: function(c) { return c.fav === false; } },
     { id: 'd1', label: 'Underdog by 1-4.5', short: 'Dog 1-4.5', group: 'ha', indent: 1, own: true, def: 'Getting 1 to 4.5 points.', test: function(c) { return dog(c, 0.5, 4.5); } },
     { id: 'd5', label: 'Underdog by 5-9.5', short: 'Dog 5-9.5', group: 'ha', indent: 1, own: true, def: 'Getting 5 to 9.5 points.', test: function(c) { return dog(c, 5, 9.5); } },
     { id: 'd10', label: 'Underdog by 10-14.5', short: 'Dog 10-14.5', group: 'ha', indent: 1, own: true, def: 'Getting 10 to 14.5 points.', test: function(c) { return dog(c, 10, 14.5); } },
@@ -86,6 +86,6 @@
       test: function(c) { return c.oppW < c.oppL; } },
   ];
   window.RTYB_SPLITS = window.RTYB_SPLITS || {};
-  window.RTYB_SPLITS.ncaab = { config: C, groups: groups, rows: rows, markets: [{ id: 'ats' }, { id: 'tot' }], favBy: 'fg-spread', periods: 2,
+  window.RTYB_SPLITS.ncaab = { config: C, groups: groups, rows: rows, markets: [{ id: 'ats' }, { id: 'tot' }], favBy: 'seg-spread', periods: 2,
     perspectives: [['home', 'Home team'], ['fav', 'Favorite']], smallSample: 10 };
 })();

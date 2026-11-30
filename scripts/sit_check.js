@@ -48,3 +48,20 @@ if (require.main === module) {
   });
   process.stdout.write(JSON.stringify(out));
 }
+
+// tier check (tests): for every segment and generated spread-tier row, the
+// team-games it counts and their own segment spreads
+module.exports.tiers = function(sport, D) {
+  var x = engine(sport, D), out = {};
+  x.segs.forEach(function(s) {
+    var ctx = x.E.contexts(s.key);
+    out[s.key] = ['$favSpread', '$dogSpread'].map(function(spec) {
+      return x.E.rowsFor(spec, s.key).map(function(row) {
+        var ss = ctx.filter(function(e) { return row.test(e.c, {}); }).map(function(e) { return e.c.ss; });
+        return { id: row.id, label: row.label, n: ss.length, min: ss.length ? Math.min.apply(null, ss.map(Math.abs)) : null, max: ss.length ? Math.max.apply(null, ss.map(Math.abs)) : null,
+                 bad: ss.filter(function(v) { return v == null; }).length };
+      });
+    });
+  });
+  return out;
+};

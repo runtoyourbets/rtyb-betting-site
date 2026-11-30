@@ -142,9 +142,11 @@
     function fullFav(g, k) {
       if (REG.favBy === 'seg-ml') return mlFav((oddsOf(g, k) || {}).ml) || mlFav(g.fml);
       if (REG.favBy === 'fg-ml') return mlFav(g.fml);
-      if (REG.favBy === 'fg-spread') return g.fs ? (g.fs < 0 ? 'home' : 'away') : null;
-      // football: the segment's own line, else the full-game spread
-      return segFav(oddsOf(g, k)) || (g.fs ? (g.fs < 0 ? 'home' : 'away') : null);
+      // spread sports (Chris, Nov 30): the graded segment's own spread, else its
+      // moneyline (a pick'em), else neither; never the full-game line on a segment
+      var o = oddsOf(g, k) || {}, line = ((o.ats || {}).away || {}).line;
+      if (typeof line === 'number' && line !== 0) return line < 0 ? 'away' : 'home';
+      return mlFav(o.ml);
     }
 
     // Total Size rows: thirds of this season's posted totals. The build
@@ -152,8 +154,20 @@
     // sizeTotal(g) (NHL's full-game total, MLB's F5 total) splits that line
     // instead, on every segment, cut the same way (sport_build.py)
     var SIZE = null;
+    var CUTS = {};
     function cutsFor(k) {
-      if (!REG.sizeTotal) return (src.totalCuts || {})[k] || null;
+      if (!REG.sizeTotal) {
+        if ((src.totalCuts || {})[k]) return src.totalCuts[k];
+        if (!(k in CUTS)) {
+          var cur0 = (src.seasons || []).filter(function(s) { return s.key === 'current'; })[0] || {}, ls = [];
+          Object.keys(cur0.games || {}).forEach(function(d) {
+            (cur0.games[d] || []).forEach(function(g) { var t = ((oddsOf(g, k) || {}).total || {}).line; if (typeof t === 'number') ls.push(t); });
+          });
+          ls.sort(function(a, b) { return a - b; });
+          CUTS[k] = ls.length >= 6 ? [ls[Math.floor(ls.length / 3)], ls[Math.floor(2 * ls.length / 3)]] : null;
+        }
+        return CUTS[k];
+      }
       if (!SIZE) {
         var cur = (src.seasons || []).filter(function(s) { return s.key === 'current'; })[0] || {}, lines = [];
         Object.keys(cur.games || {}).forEach(function(d) {
@@ -239,6 +253,7 @@
             var oppPriceMl = typeof oSeg === 'number' ? oSeg : typeof oFml === 'number' ? oFml : null;
             var tzPrev = mi.prev && src.tz ? src.tz[mi.prev.venue] : null, tzNow = src.tz ? src.tz[g.home] : null;
             var c = { g: g, season: seasonKey, side: side, team: team, opp: opp, home: side === 'home', neutral: !!g.neutral, intl: g.intl,
+              ss: typeof ((o.ats || {})[side] || {}).line === 'number' ? o.ats[side].line : null,
               fav: fav ? fav === side : null, favMl: typeof fml === 'number' ? fml : null, priceMl: priceMl, oppPriceMl: oppPriceMl, seriesG: mi.seriesG || null,
               dow: et.dow, mins: et.mins, month: +date.slice(5, 7), date: date,
               ti: src.teams[team] || null, oi: src.teams[opp] || null,
@@ -945,16 +960,17 @@
     var ROW_BY = {};
     REG.rows.forEach(function(r) { ROW_BY[r.id] = r; });
     var sxRowCache = {};
-    function sxRows(spec) {
-      if (sxRowCache[spec]) return sxRowCache[spec];
-      var out = spec.charAt(0) === '$' ? (SXGEN ? SXGEN(SX, spec, src.sport) : []) : ROW_BY[spec] ? [ROW_BY[spec]] : [];
-      return (sxRowCache[spec] = out);
+    function sxRows(spec, k) {
+      var key = spec + '|' + k;
+      if (sxRowCache[key]) return sxRowCache[key];
+      var out = spec.charAt(0) === '$' ? (SXGEN ? SXGEN(SX, spec, src.sport, k) : []) : ROW_BY[spec] ? [ROW_BY[spec]] : [];
+      return (sxRowCache[key] = out);
     }
     // every row a mode shows, once ({row, section, card})
-    function sxEach(side, fn) {
+    function sxEach(side, fn, k) {
       if (!SX) return;
       (SX[side] || []).forEach(function(S) {
-        S.cards.forEach(function(cd) { (cd.rows || []).forEach(function(spec) { sxRows(spec).forEach(function(row) { fn(row, S, cd); }); }); });
+        S.cards.forEach(function(cd) { (cd.rows || []).forEach(function(spec) { sxRows(spec, k).forEach(function(row) { fn(row, S, cd); }); }); });
       });
     }
     function sxMarkets(side, pool) {
@@ -1078,7 +1094,7 @@
           if (cd.strip) { if (!view.only) cards.push({ strip: cd.strip }); return; }
           var rows = [];
           cd.rows.forEach(function(spec) {
-            sxRows(spec).forEach(function(row) {
+            sxRows(spec, k).forEach(function(row) {
               if (seen[row.id + '|' + S.id]) return;
               seen[row.id + '|' + S.id] = 1;
               if (view.mode === 'team' && row.applies && !row.applies(view.slug, C)) return;
@@ -1200,7 +1216,7 @@
           if (!by[name]) { by[name] = []; order.push(name); }
           var d = typeof row.def === 'function' ? row.def(C, { cuts: cutsFor(k) }) : row.def;
           by[name].push('<dt>' + esc(lab(row, k)) + '</dt><dd>' + esc(d) + '</dd>');
-        });
+        }, k);
       });
       var notes = REG.groups.filter(function(G) { return G.note; }).map(function(G) { return '<p>' + esc(G.note) + '</p>'; }).join('');
       return '<div class="htr-gloss"><h3>Glossary</h3>' + notes +
@@ -1217,12 +1233,13 @@
       if (!c || !SX) return null;
       var ids = {};
       ['sides', 'totals'].forEach(function(side) {
-        sxEach(side, function(row) { if (!(row.applies && !row.applies(slug, C)) && row.test(c, C)) ids[row.id] = 1; });
+        sxEach(side, function(row) { if (!(row.applies && !row.applies(slug, C)) && row.test(c, C)) ids[row.id] = 1; }, k);
       });
       return { ids: ids, ctx: c };
     }
     return { render: render, team: teamView, league: leagueView, glossary: glossary, contexts: function(k, mode) { return contexts(k, mode || 'current'); }, tags: tags, nextFits: nextFits, spots: spots, standout: standout,
              markets: markets, reg: REG, state: st,
+             rowsFor: function(spec, k) { return sxRows(spec, k); },
              board: board, boardHtml: boardHtml, boardGlossary: boardGlossary, boardFit: boardFit, boardLegend: boardLegend, sections: SX,
              // a team's rows this season, grouped, with each market's tally (the matchup pages' Situational Spots)
              teamTable: function(k, slug) { return table(k, { mode: 'team', slug: slug }, 'current'); }, label: lab };
