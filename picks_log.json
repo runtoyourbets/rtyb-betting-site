@@ -19446,6 +19446,56 @@
     "streakTeamName": "49ers"
    },
    {
+    "id": "nfl|401873086|1q|total|over",
+    "game": "nfl|401873086",
+    "date": "2026-11-29",
+    "sport": "nfl",
+    "label": "NFL",
+    "slug": "nfl",
+    "start": "2026-11-30T01:20Z",
+    "seg": "1q",
+    "segTag": "1Q",
+    "matchup": "Raiders @ Browns",
+    "href": "nfl/matchups/",
+    "market": "total",
+    "side": "over",
+    "line": 7.5,
+    "price": 135,
+    "title": "1Q Over 7.5",
+    "est": 0.468,
+    "edge": 0.0424,
+    "agree": 4,
+    "sample": 11,
+    "tier": "B",
+    "tags": [
+     "Over Lover"
+    ],
+    "streak": -1,
+    "streakTeam": "lv",
+    "angles": [
+     [
+      "Raiders 1Q overs, last 8 (7.5)",
+      "7-1"
+     ],
+     [
+      "Raiders 1Q overs, season (7.5)",
+      "8-3"
+     ],
+     [
+      "Raiders 1Q overs on the road (7.5)",
+      "4-2"
+     ],
+     [
+      "Browns 1Q overs, season (7.5)",
+      "6-4"
+     ]
+    ],
+    "info": "Avg 1Q total in their games: Browns 9.1 \u00b7 Raiders 10.5",
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "Raiders"
+   },
+   {
     "id": "nba|401910060|1h|ml|away",
     "game": "nba|401910060",
     "date": "2026-11-29",
@@ -19490,56 +19540,6 @@
     "status": "pending",
     "units": null,
     "streakTeamName": "Timberwolves"
-   },
-   {
-    "id": "nfl|401873086|1q|total|over",
-    "game": "nfl|401873086",
-    "date": "2026-11-29",
-    "sport": "nfl",
-    "label": "NFL",
-    "slug": "nfl",
-    "start": "2026-11-30T01:20Z",
-    "seg": "1q",
-    "segTag": "1Q",
-    "matchup": "Raiders @ Browns",
-    "href": "nfl/matchups/",
-    "market": "total",
-    "side": "over",
-    "line": 7.5,
-    "price": 128,
-    "title": "1Q Over 7.5",
-    "est": 0.4775,
-    "edge": 0.0389,
-    "agree": 4,
-    "sample": 11,
-    "tier": "C",
-    "tags": [
-     "Over Lover"
-    ],
-    "streak": -1,
-    "streakTeam": "lv",
-    "angles": [
-     [
-      "Raiders 1Q overs, last 8 (7.5)",
-      "7-1"
-     ],
-     [
-      "Raiders 1Q overs, season (7.5)",
-      "8-3"
-     ],
-     [
-      "Raiders 1Q overs on the road (7.5)",
-      "4-2"
-     ],
-     [
-      "Browns 1Q overs, season (7.5)",
-      "6-4"
-     ]
-    ],
-    "info": "Avg 1Q total in their games: Browns 9.1 \u00b7 Raiders 10.5",
-    "status": "pending",
-    "units": null,
-    "streakTeamName": "Raiders"
    },
    {
     "id": "nba|401910052|1h|ats|away",
@@ -19677,8 +19677,8 @@
      ]
     ],
     "info": "Drake avg 1H margin at home: +7.0",
-    "status": "pending",
-    "units": null,
+    "status": "L",
+    "units": -1.0,
     "streakTeamName": "Drake"
    }
   ]
