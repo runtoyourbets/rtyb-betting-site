@@ -57,7 +57,7 @@
    },
    {
     "label": "NCAAB · Rider at UConn · 6:30 PM ET",
-    "trends": 5,
+    "trends": 4,
     "value": "ncaab:401920687"
    },
    {
@@ -82,12 +82,12 @@
    },
    {
     "label": "NCAAB · Binghamton at Fairleigh Dickinson · 7:00 PM ET",
-    "trends": 7,
+    "trends": 6,
     "value": "ncaab:401911280"
    },
    {
     "label": "NCAAB · Florida A&M at Kennesaw State · 7:00 PM ET",
-    "trends": 6,
+    "trends": 5,
     "value": "ncaab:401926789"
    },
    {
@@ -112,7 +112,7 @@
    },
    {
     "label": "NCAAB · Southeast Missouri State at Wichita State · 7:30 PM ET",
-    "trends": 5,
+    "trends": 4,
     "value": "ncaab:401919034"
    },
    {
@@ -127,27 +127,27 @@
    },
    {
     "label": "NCAAB · Chicago State at Evansville · 8:00 PM ET",
-    "trends": 5,
+    "trends": 4,
     "value": "ncaab:401919737"
    },
    {
     "label": "NCAAB · Lindenwood at Missouri State · 8:00 PM ET",
-    "trends": 5,
+    "trends": 4,
     "value": "ncaab:401928625"
    },
    {
     "label": "NCAAB · Montana State at South Dakota · 8:00 PM ET",
-    "trends": 5,
+    "trends": 4,
     "value": "ncaab:401925881"
    },
    {
     "label": "NCAAB · Washington State at Murray State · 8:00 PM ET",
-    "trends": 4,
+    "trends": 3,
     "value": "ncaab:401927383"
    },
    {
     "label": "NCAAB · Western Illinois at Houston Christian · 8:00 PM ET",
-    "trends": 2,
+    "trends": 1,
     "value": "ncaab:401924954"
    },
    {
@@ -157,7 +157,7 @@
    },
    {
     "label": "NCAAB · Montana at Arizona State · 9:00 PM ET",
-    "trends": 1,
+    "trends": 0,
     "value": "ncaab:401921735"
    },
    {
@@ -257,52 +257,52 @@
   "games": [
    {
     "label": "Rider at UConn · 6:30 PM ET",
-    "trends": 5,
+    "trends": 4,
     "value": "ncaab:401920687"
    },
    {
     "label": "Binghamton at Fairleigh Dickinson · 7:00 PM ET",
-    "trends": 7,
+    "trends": 6,
     "value": "ncaab:401911280"
    },
    {
     "label": "Florida A&M at Kennesaw State · 7:00 PM ET",
-    "trends": 6,
+    "trends": 5,
     "value": "ncaab:401926789"
    },
    {
     "label": "Southeast Missouri State at Wichita State · 7:30 PM ET",
-    "trends": 5,
+    "trends": 4,
     "value": "ncaab:401919034"
    },
    {
     "label": "Chicago State at Evansville · 8:00 PM ET",
-    "trends": 5,
+    "trends": 4,
     "value": "ncaab:401919737"
    },
    {
     "label": "Lindenwood at Missouri State · 8:00 PM ET",
-    "trends": 5,
+    "trends": 4,
     "value": "ncaab:401928625"
    },
    {
     "label": "Montana State at South Dakota · 8:00 PM ET",
-    "trends": 5,
+    "trends": 4,
     "value": "ncaab:401925881"
    },
    {
     "label": "Washington State at Murray State · 8:00 PM ET",
-    "trends": 4,
+    "trends": 3,
     "value": "ncaab:401927383"
    },
    {
     "label": "Western Illinois at Houston Christian · 8:00 PM ET",
-    "trends": 2,
+    "trends": 1,
     "value": "ncaab:401924954"
    },
    {
     "label": "Montana at Arizona State · 9:00 PM ET",
-    "trends": 1,
+    "trends": 0,
     "value": "ncaab:401921735"
    }
   ],
