@@ -1083,6 +1083,23 @@ def next_trend_day(S, now_utc):
 
 
 def hottest_trends(S, now_utc, root='', hub=False, early=False):
+    """Home: All · each sport pills (Chris, Nov 29), 3 cards each (All:
+    the strongest across the sports); a hub: its own."""
+    if hub or len(S) < 2:
+        return hot_block(S, now_utc, root, hub, early)
+    blocks = [('all', None, hot_block(S, now_utc, root, False, early, pane=True))]
+    for key, sport in S.items():
+        h = hot_block({key: sport}, now_utc, root, False, early, pane=True, href=root + sport.trends_page, more=f'More {esc(sport.label)} Trends')
+        if h:
+            blocks.append((key, sport, h))
+    if not blocks[0][2]:
+        return ''
+    tabs = pills('Sport', [('all', 'All')] + [(k, sp.label, icons.sport_icon(sp.sp)) for k, sp, _ in blocks[1:]])
+    panes = ''.join(f'<div data-pane="{k}"{"" if k == "all" else " data-only hidden"}>{h}</div>' for k, _, h in blocks)
+    return f'<section class="fr-sec" id="trends"><div class="fr-head fr-stack"><h2>Hottest Trends</h2></div>{tabs}{panes}</section>'
+
+
+def hot_block(S, now_utc, root='', hub=False, early=False, pane=False, href=None, more='More trends'):
     """Exactly 3 trend cards, each with a game still to start (hot_cards,
     left=True), rows only for those games. As a trend's last game starts it
     drops off and the next one moves up (FRONT_JS); when today has none left,
@@ -1110,11 +1127,14 @@ def hottest_trends(S, now_utc, root='', hub=False, early=False):
     if not cards:
         return ''
     date = next((x for x in shown if x != 'This week'), 'This week')   # the shown cards' day; football only: "This week"
-    href = root + (next(iter(S.values())).trends_page if hub and S else 'trends/')
+    href = href or root + (next(iter(S.values())).trends_page if hub and S else 'trends/')
     toggle = pills('Season', [('this', 'This season'), ('last', 'Last season')], 'this').replace('data-pills=', 'data-season-pills data-pills=', 1) if last_recs is not None else ''
+    if pane:   # one of home's pill panes: no heading of its own, its date over the cards
+        return (f'<div class="ht-pane" data-hot data-shown="{HOT_SHOWN}" data-rows="{HOT_ROWS}"><p class="fr-date ht-pdate" data-hot-date>{esc(date)}</p>'
+                f'<div class="tr-cards ht-cards">{cards}</div><div class="fr-links">{more_link(href, more)}</div></div>')
     return (f'<section class="fr-sec" id="trends" data-hot data-shown="{HOT_SHOWN}" data-rows="{HOT_ROWS}">'
             f'<div class="fr-head fr-stack"><h2>Hottest Trends</h2><span class="fr-date" data-hot-date>{esc(date)}</span></div>{toggle}'
-            f'<div class="tr-cards ht-cards">{cards}</div><div class="fr-links">{more_link(href, "More trends")}</div></section>')
+            f'<div class="tr-cards ht-cards">{cards}</div><div class="fr-links">{more_link(href, more)}</div></section>')
 
 
 # ---------------------------------------------------- Matchup of the Day
@@ -1728,31 +1748,50 @@ def ix_when(g, now_utc):
     return f"{day} &middot; {when.strftime('%-I:%M %p')} ET"
 
 
-def streak_ix_card(x, now_utc, root):
+def streak_ix_card(x, now_utc, root, tag=False):
     sport, g, side = x['sport'], x['game'], x['side']
     slug, opp = g[side], g['home' if side == 'away' else 'away']
     vs = '@' if side == 'away' else 'vs'
     # the run's length in a heat chip, not "· 10 straight" (Chris, Nov 29)
     what = streak_line(sport, x['m'], x['st'], x['k']).split(' · ')[0]
-    return (f'<div class="st-card tw-card ixs-card"><div class="tw-main">{sport.link(slug, sport.badge(slug, 56, root), root, "tw-logo")}<div class="tw-copy">'
+    sp_tag = f'<span class="sl-sport ixs-sport">{icons.sport_icon(sport.sp)}{esc(sport.label)}</span>' if tag else ''
+    return (f'<div class="st-card tw-card ixs-card">{sp_tag}<div class="tw-main">{sport.link(slug, sport.badge(slug, 56, root), root, "tw-logo")}<div class="tw-copy">'
             f'{sport.link(slug, esc(sport.full_name(slug)), root, "tw-name")}<p class="tw-line"><span class="sk-len {heat_cls(x["st"]["n"])}">{x["st"]["n"]}</span>{esc(what)}</p></div></div>'
             f'<div class="tw-next"><p class="tw-next-l">Next matchup</p><p class="tw-next-g">{sport.link(opp, sport.badge(opp, 24, root), root, "tw-opp")}'
             f'<span>{vs} {esc(sport.full_name(opp))} &middot; {ix_when(g, now_utc)}</span></p></div></div>')
 
 
 def streaks_cards(S, now_utc, root='', hub=False):
-    """Home and every hub: Streaks to Watch as the Streaks index's cards, per
-    sport up to INDEX_CARDS (longest first, then the start), then "More
-    {Sport} Streaks" (Chris, Nov 29)."""
-    out = ''
+    """Home and every hub: Streaks to Watch as the Streaks index's cards
+    (Chris, Nov 29). Home: All · each sport pills; All the 3 longest across
+    the sports (then the start), a sport its 3, each with its "More"
+    link. A hub: its 3."""
+    per, every = {}, []
     for sport in S.values():
-        xs = streaks({sport.key: sport}, now_utc, hub=True, need=IX_STREAK_MIN, skip_k=IX_STREAK_SKIP, lead=False)[:INDEX_CARDS]
-        inner = (f'<div class="sl-cards">{"".join(streak_ix_card(x, now_utc, root) for x in xs)}</div>' if xs
-                 else f'<p class="fr-empty">No {esc(sport.label)} streaks of {IX_STREAK_MIN} or more coming up.</p>')
-        more = more_link(f'{root}{sports.section_path(sport.sp, "streaks").lstrip("/")}', f'More {esc(sport.label)} Streaks')
-        out += (f'<div class="ix-group sw2-group"><h3 class="ix-sport">{icons.sport_icon(sport.sp)}{esc(sport.label)}</h3>{inner}<div class="fr-links">{more}</div></div>'
-                if not hub else f'{inner}<div class="fr-links">{more}</div>')
-    return f'<section class="fr-sec sw2" id="team-watch"><div class="fr-head"><h2>Streaks to Watch</h2></div>{out}</section>' if out else ''
+        xs = streaks({sport.key: sport}, now_utc, hub=True, need=IX_STREAK_MIN, skip_k=IX_STREAK_SKIP, lead=False)
+        per[sport.key] = (sport, xs[:INDEX_CARDS])
+        every += xs[:INDEX_CARDS]
+
+    def cards(xs, tag=False):
+        return f'<div class="sl-cards">{"".join(streak_ix_card(x, now_utc, root, tag) for x in xs)}</div>'
+
+    def link(sport):
+        return f'<div class="fr-links">{more_link(f"{root}{sports.section_path(sport.sp, chr(115) + "treaks").lstrip(chr(47))}", f"More {esc(sport.label)} Streaks")}</div>'
+    head = '<div class="fr-head"><h2>Streaks to Watch</h2></div>'
+    if hub:
+        sport, xs = next(iter(per.values()), (None, []))
+        if not sport:
+            return ''
+        body = cards(xs) if xs else f'<p class="fr-empty">No {esc(sport.label)} streaks of {IX_STREAK_MIN} or more coming up.</p>'
+        return f'<section class="fr-sec sw2" id="team-watch">{head}{body}{link(sport)}</section>'
+    live = [(sp, xs) for sp, xs in per.values() if xs]
+    if not live:
+        return ''
+    every.sort(key=lambda x: (-x['st']['n'], x['game'].get('start') or ''))
+    tabs = pills('Sport', [('all', 'All')] + [(sp.key, sp.label, icons.sport_icon(sp.sp)) for sp, _ in live])
+    panes = (f'<div data-pane="all">{cards(every[:INDEX_CARDS], True)}<div class="fr-links">{more_link(f"{root}streaks/", "More streaks")}</div></div>'
+             + ''.join(f'<div data-pane="{sp.key}" data-only hidden>{cards(xs)}{link(sp)}</div>' for sp, xs in live))
+    return f'<section class="fr-sec sw2" id="team-watch">{head}{tabs}{panes}</section>'
 
 
 def streaks_index_body(S, now_utc, h1, root='../'):
@@ -1943,7 +1982,7 @@ FRONT_JS = '''
     var g = alive.some(function(c) { return c.getAttribute('data-group') === '0'; }) ? '0' : '1';
     var keep = alive.filter(function(c) { return c.getAttribute('data-group') === g; }).slice(0, n);
     cards.forEach(function(c) { c.hidden = keep.indexOf(c) === -1; });
-    sec.hidden = !keep.length;
+    sec.classList.toggle('ht-empty', !keep.length);
     var d = sec.querySelector('[data-hot-date]');
     if (d && keep.length) d.textContent = keep.map(function(c) { return c.getAttribute('data-label'); }).filter(function(l) { return l !== 'This week'; })[0] || 'This week';
   }
