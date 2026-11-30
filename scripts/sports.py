@@ -582,3 +582,15 @@ def matchup_slug(a, b):
     both orders give the same page."""
     x, y = sorted((team_slug(a), team_slug(b)))
     return f'{x}-vs-{y}'
+
+
+# ---- streak labels (Chris, Nov 30): the spread is the Puck Line (NHL) or the
+# Run Line (MLB), never ATS; on phones PL / RL (line_abbr, on escaped HTML)
+def ats_word(sport_key):
+    return {'nhl': 'Puck Line', 'mlb': 'Run Line'}.get(sport_key, 'ATS')
+
+
+def line_abbr(html_text):
+    import re as _re
+    return _re.sub(r'Puck Line|Run Line', lambda m: (f'<span class="nm-full">{m.group(0)}</span>'
+                                                       f'<span class="nm-abbr">{"PL" if m.group(0)[0] == "P" else "RL"}</span>'), html_text)

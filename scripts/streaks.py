@@ -431,12 +431,14 @@ def write_days(sp, today):
 
 # ---------------------------------------------------------------- words
 def what(sp, k, m, kd):
-    """The streak, short: "Game ATS L", "1Q Under", "Lost 2H", "NRFI"."""
+    """The streak, short, Market | Result (Chris, Nov 30): "Game Puck Line L",
+    "1Q Under", "2H Loss", "NRFI"."""
     tag = next((x[3] for x in segments(sp) if x[0] == k), '')
     nhl15 = sp['key'] == 'nhl' and k != 'game'
     if m in ('su', 'ml3'):
-        return f"{'Won' if kd == 'W' else 'Lost'} {tag}" + (' (3-way)' if m == 'ml3' else '')
-    w = {'ats': {'W': 'ATS W', 'L': 'ATS L'},
+        return f"{tag} {'Win' if kd == 'W' else 'Loss'}".strip() + (' (3-way)' if m == 'ml3' else '')
+    aw = sports.ats_word(sp['key'])
+    w = {'ats': {'W': aw + ' W', 'L': aw + ' L'},
          'tot': {'O': 'Over 1.5' if nhl15 else 'Over', 'U': 'Under 1.5' if nhl15 else 'Under'},
          'o05': {'O': 'Over 0.5', 'U': 'Under 0.5'}, 'btts': {'Y': 'BTTS Yes', 'N': 'BTTS No'},
          'scored': {'Y': 'scored', 'N': 'scoreless'}, 'rfi': {'Y': 'YRFI', 'N': 'NRFI'}, 'tie': {'Y': 'Tie Yes', 'N': 'Tie No'}}[m][kd]
@@ -485,7 +487,7 @@ def _row(sport, s, root, sport_tag=True, alt=False):
     return (f'<li class="sk2-row{" sk2-frow" if fr else ""}{" sk2-alt" if alt else ""}" data-sport="{esc(sport.key)}">'
             f'<span class="sk-len {front.heat_cls(s["n"])}">{s["n"]}</span>'
             f'<span class="sk2-who">{icons.sport_icon(sport.sp) if sport_tag else ""}{sport.link(s["t"], sport.badge(s["t"], 22, root) + sport.name_html(s["t"]), root, "sk2-team")}</span>'
-            f'<span class="sk2-what">{esc(what(sport.sp, s["k"], s["m"], s["kd"]))}'
+            f'<span class="sk2-what">{sports.line_abbr(esc(what(sport.sp, s["k"], s["m"], s["kd"])))}'
             + (f' <span class="sk2-vt">{tag}</span>' if tag else '')  + '</span></li>')
 
 
@@ -503,7 +505,7 @@ def _ended_row(sport, e, root, sport_tag=True):
     return (f'<li class="sk2-row sk2-ended{" sk2-frow" if fr else ""}" data-sport="{esc(sport.key)}">'
             f'<span class="sk-len sk-over">{e["n"]}</span>'
             f'<span class="sk2-who">{icons.sport_icon(sport.sp) if sport_tag else ""}{sport.link(e["t"], sport.badge(e["t"], 22, root) + sport.name_html(e["t"]), root, "sk2-team")}</span>'
-            f'<span class="sk2-what">{esc(what(sport.sp, e["k"], e["m"], e["kd"]))}' + (f' <span class="sk2-vt">{tag}</span>' if tag else '')
+            f'<span class="sk2-what">{sports.line_abbr(esc(what(sport.sp, e["k"], e["m"], e["kd"])))}' + (f' <span class="sk2-vt">{tag}</span>' if tag else '')
             + f' &middot; ended at {e["n"]} &middot; <span class="sk2-opp">{game}</span></span></li>')
 
 

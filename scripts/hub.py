@@ -207,8 +207,8 @@ def streak_words(doc, slug, m, st, k):
 def market_short(doc, m, kind, k):
     """A team's outcome in a market, short: "1H Under", "Won 1Q", "1H ATS L"."""
     tag = seg_of(doc, k)['tag']
-    return {'ml': f"{'Won' if kind == 'W' else 'Lost'} {tag}",
-            'ats': f"{tag} ATS {'W' if kind == 'W' else 'L'}",
+    return {'ml': f"{tag} {'Win' if kind == 'W' else 'Loss'}",
+            'ats': f"{tag} {sports.ats_word(doc['sport'])} {'W' if kind == 'W' else 'L'}",
             'total': f"{tag} {'Over' if kind == 'O' else 'Under'}" + (' 1.5' if doc['sport'] == 'nhl' else ''),
             'btts': f"{tag} BTTS {'Yes' if kind == 'Y' else 'No'}",
             'rfi': 'YRFI' if kind == 'Y' else 'NRFI'}[m]
@@ -298,7 +298,7 @@ def game_trends(doc, g, cards, seqs_by_seg):
                 own = m in ('ml', 'ats')
                 wins = sum(1 for x in seq if x == HIT[m])
                 found.append((ln['kind'], {'kind': 'matchup', 'side': side, 'text': lean_words(doc, g[side], m, ln['kind'], k),
-                                           'short': f"{code(doc, g[side])} · " + (f"{seg_of(doc, k)['tag']} {'ML' if m == 'ml' else 'ATS'}" if own else market_short(doc, m, ln['kind'], k)),
+                                           'short': f"{code(doc, g[side])} · " + (f"{seg_of(doc, k)['tag']} {'ML' if m == 'ml' else sports.ats_word(doc['sport'])}" if own else market_short(doc, m, ln['kind'], k)),
                                            'rec': pct_rec(wins, ln['y'] - wins) if own else pct_rec(ln['x'], ln['y'] - ln['x']),
                                            'edge': ln['rate'] - league_rate(seqs, m, ln['kind']), 'rate': ln['rate']}))
             if st and st['n'] >= 3:

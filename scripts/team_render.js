@@ -262,7 +262,7 @@
       rows = rows.slice(0, 8);
     }
     var list = rows.length ? '<ul class="mx-list">' + rows.map(function(s) {
-      return '<li class="mx-stk"><span class="sk-len ' + I.heatCls(s.n) + '">' + s.n + '</span><span class="mx-stk-w">' + esc(I.stkWhat(ctx, s)) + ' · ' + s.n + ' straight</span>' +
+      return '<li class="mx-stk"><span class="sk-len ' + I.heatCls(s.n) + '">' + s.n + '</span><span class="mx-stk-w">' + I.lineAbbr(esc(I.stkWhat(ctx, s))) + ' · ' + s.n + ' straight</span>' +
         (s.a && s.b && ctx.off ? '<span class="mx-rec">' + esc(mdy(s.a) + ' - ' + mdy(s.b)) + '</span>' : '') + '</li>';
     }).join('') + '</ul>' : '<p class="mx-none">No active streaks of ' + ((S && S.min_run) || 3) + ' or more.</p>';
     return '<div class="mx-card tp2-gc">' + head + list + '<p class="mx-link"><a href="' + ctx.root + ctx.slug + '/streaks/">All ' + esc(label) + ' streaks &rarr;</a></p></div>';

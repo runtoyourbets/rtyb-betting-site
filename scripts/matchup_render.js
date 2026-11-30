@@ -368,7 +368,12 @@
   function sideVal(v, m, sd) {
     if (!v) return null;
     if (m === 'ats') { var a = v[sd]; return a && a.price != null ? { line: a.line, price: a.price } : null; }
-    if (m === 'total') return v[sd] != null ? { line: v.line, price: v[sd] } : null;
+    // totals: the best row is {line, over: -110}; a book's row is {line, over: {price, link}}
+    if (m === 'total') {
+      var t = v[sd];
+      if (t && typeof t === 'object') return t.price != null ? { line: t.line != null ? t.line : v.line, price: t.price } : null;
+      return t != null ? { line: v.line, price: t } : null;
+    }
     var p = v[sd];
     if (p && typeof p === 'object') return p.price != null ? { line: p.line, price: p.price } : null;
     return p != null ? { line: null, price: p } : null;
@@ -580,10 +585,16 @@
   // the Streaks platform's running streaks (streaks.json: fixed for the day),
   // the overall ones (not home / away only), 3+ (College Basketball 5+), no 2nd half
   var STK_M = { su: 'ml', tot: 'total', tie: 'ml3' };
+  // Market | Result (Chris, Nov 30): "Game Win", "1P Loss", "Game Puck Line W"
+  function atsWord(ctx) { return ctx.sport === 'mlb' ? 'Run Line' : ctx.sport === 'nhl' ? 'Puck Line' : 'ATS'; }
+  function lineAbbr(h) {
+    return String(h).replace(/Puck Line|Run Line/g, function(w) { return '<span class="nm-full">' + w + '</span><span class="nm-abbr">' + (w.charAt(0) === 'P' ? 'PL' : 'RL') + '</span>'; });
+  }
   function stkWhat(ctx, s) {
     var t = SEG_TAG[s.k] || s.k, nhl15 = ctx.sport === 'nhl' && s.k !== 'game';
-    if (s.m === 'su') return (s.kd === 'W' ? 'Won ' : 'Lost ') + t;
-    var w = { ats: { W: 'ATS W', L: 'ATS L' }, tie: { Y: 'Tie Yes', N: 'Tie No' },
+    if (s.m === 'su') return t + (s.kd === 'W' ? ' Win' : ' Loss');
+    var aw = atsWord(ctx);
+    var w = { ats: { W: aw + ' W', L: aw + ' L' }, tie: { Y: 'Tie Yes', N: 'Tie No' },
       tot: { O: nhl15 ? 'Over 1.5' : 'Over', U: nhl15 ? 'Under 1.5' : 'Under' },
       btts: { Y: 'BTTS Yes', N: 'BTTS No' }, rfi: { Y: 'YRFI', N: 'NRFI' } }[s.m];
     w = w ? w[s.kd] : s.m;
@@ -607,7 +618,7 @@
     var body = order.map(function(t) {
       var rows = by[t].map(function(s) {
         return '<li class="mx-stk"><span class="sk-len ' + heatCls(s.n) + '">' + s.n + '</span>' + teamChip(ctx, t, 20) +
-          '<span class="mx-stk-w">' + esc(stkWhat(ctx, s)) + ' · ' + s.n + ' straight</span></li>';
+          '<span class="mx-stk-w">' + lineAbbr(esc(stkWhat(ctx, s))) + ' · ' + s.n + ' straight</span></li>';
       }).join('');
       return pane('stk', t, t === cur, rows ? '<ul class="mx-list">' + rows + '</ul>' : '<p class="mx-none">No active streaks of ' + min + ' or more.</p>');
     }).join('');
@@ -1323,7 +1334,7 @@
     register: register, page: page, teamSeqs: teamSeqs, leanOf: leanOf, matchupTrends: matchupTrends, leagueTrends: leagueTrends, liveText: liveText, SHOW_LIVE: SHOW_LIVE, segScore: segScore, pairUrl: pairUrl, teamSlug: teamSlug, WINDOW_BACK_DAYS: WINDOW_BACK, WINDOW_AHEAD_DAYS: WINDOW_AHEAD
   };
   // the team pages' renderer (scripts/team_render.js) builds on these: one set of components, no copies
-  API.internals = { minEdge: minEdge, bet: bet, agg: agg, teamFinals: teamFinals, recordHtml: recordHtml, unitsHtml: unitsHtml, teamChip: teamChip, pillTeam: pillTeam,
+  API.internals = { lineAbbr: lineAbbr, minEdge: minEdge, bet: bet, agg: agg, teamFinals: teamFinals, recordHtml: recordHtml, unitsHtml: unitsHtml, teamChip: teamChip, pillTeam: pillTeam,
     heatCls: heatCls, stkWhat: stkWhat, oddsGame: oddsGame, ogBlock: ogBlock, sideVal: sideVal, lineTxt: lineTxt, oddsCell: oddsCell, bestBook: bestBook,
     bookLogo: bookLogo, resultCell: resultCell, marketCell: marketCell, logMarkets: logMarkets, colName: colName, starterRows: starterRows,
     starterOf: starterOf, pctTxt: pctTxt, ordinal: ordinal, leagueRank: leagueRank, scoring: scoring, num1: num1, sgn1: sgn1, signed: signed,

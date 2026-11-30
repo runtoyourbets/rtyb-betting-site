@@ -125,6 +125,22 @@ class OddsCardTest(unittest.TestCase):
         self.assertNotIn('every book', html)
         self.assertNotIn('2nd Half', html)
 
+    def test_total_cells_carry_their_book(self):
+        # Chris, Nov 30: the O/U cells had no sportsbook. A book's total row is
+        # {line, over: {price, link}}, the best row {line, over: -105}
+        c = ctx({'2026-11-29': [g(3, 'sac', 'bos', 'pre', '2026-11-29T18:00:00Z')]})
+        f = odds_file('sac', 'bos')
+        f['games'][0]['best']['1q']['total'] = {'line': 55.5, 'over': -105, 'under': -104}
+        f['games'][0]['books']['1q']['total'] = {
+            'fliff': {'line': 55.5, 'over': {'price': -110}, 'under': {'price': -104}},
+            'rebet': {'line': 55.5, 'over': {'price': -105, 'link': 'x'}, 'under': {'price': -115}}}
+        c['odds'] = {'2026-11-29': f}
+        html = self.body(c)
+        over = html[html.index('O 55.5') - 400:html.index('O 55.5')]
+        under = html[html.index('U 55.5') - 400:html.index('U 55.5')]
+        self.assertIn('alt="ReBet"', over[over.rindex('<td'):])
+        self.assertIn('alt="Fliff"', under[under.rindex('<td'):])
+
     def test_last_meeting_mode_before_lines(self):
         last = g(1, 'bos', 'sac', 'final', '2026-11-02T00:00:00Z', **{'as': 110, 'hs': 99},
                  res={'1q': {'sc': [30, 25], 'su': 'W', 'ats': 'W'}}, odds={'1q': {'ats': {'away': {'line': -2.5, 'price': -110}, 'home': {'line': 2.5, 'price': -110}}}})
@@ -156,6 +172,18 @@ class StreaksTrendsTest(unittest.TestCase):
     def page(self, c):
         return run(f'console.log(JSON.stringify(R.page({json.dumps(c)}, "bos", "sac").html))')
 
+    def test_nhl_streaks_say_puck_line_pl_on_phones(self):
+        # Chris, Nov 30: never ATS in the NHL; "Game Puck Line W", PL on phones
+        c = ctx({'2026-11-29': [g(3, 'sac', 'bos', 'pre', '2026-11-29T23:00:00Z')]})
+        c['sport'] = 'nhl'
+        c['streaks'] = {'min_run': 3, 'running': [{'t': 'sac', 'k': 'game', 'm': 'ats', 'kd': 'W', 'n': 5, 'v': 'all'}]}
+        html = run('var R2 = require(' + json.dumps(os.path.abspath(os.path.join(ROOT, 'scripts', 'matchup_render.js'))) + ');'
+                   'console.log(JSON.stringify(R2.internals.lineAbbr(R2.internals.stkWhat({sport: "nhl"}, {k: "game", m: "ats", kd: "W"}))))')
+        self.assertEqual(html, 'Game <span class="nm-full">Puck Line</span><span class="nm-abbr">PL</span> W')
+        mlb = run('var R2 = require(' + json.dumps(os.path.abspath(os.path.join(ROOT, 'scripts', 'matchup_render.js'))) + ');'
+                  'console.log(JSON.stringify(R2.internals.stkWhat({sport: "mlb"}, {k: "f5", m: "ats", kd: "L"})))')
+        self.assertIn('Run Line L', mlb)
+
     def test_streaks_from_the_platform_3_plus_no_2nd_half(self):
         c = ctx({'2026-11-29': [g(3, 'sac', 'bos', 'pre', '2026-11-29T23:00:00Z')]})
         c['streaks'] = {'min_run': 3, 'running': [
@@ -164,7 +192,7 @@ class StreaksTrendsTest(unittest.TestCase):
             {'t': 'sac', 'k': '1q', 'm': 'tot', 'kd': 'O', 'n': 4, 'v': 'home'},     # home-only: not here
             {'t': 'bos', 'k': '1q', 'm': 'ats', 'kd': 'W', 'n': 2, 'v': 'all'}]}     # under 3
         html = self.page(c)
-        self.assertIn('Lost 1H · 10 straight', html)
+        self.assertIn('1H Loss · 10 straight', html)   # Team | Market | Result (Chris, Nov 30)
         self.assertNotIn('12 straight', html)
         self.assertIn('SAC</span> · 1', html)
         self.assertIn('BOS</span> · 0', html)

@@ -1618,14 +1618,14 @@
     // CURRENT STREAKS: chips, 3+ only; between seasons, the season's longest per market
     function streakText(m, kind, k) {
       var tag = D.sportType === 'baseball' ? (m === 'rfi' ? '' : 'F5 ') : seg(k).tag + ' ';
-      if (m === 'ml') return (kind === 'W' ? 'Won ' : 'Lost ') + tag.trim();
-      if (m === 'ats') return tag + 'ATS ' + (kind === 'W' ? 'W' : 'L');
+      if (m === 'ml') return tag + (kind === 'W' ? 'Win' : 'Loss');
+      if (m === 'ats') return tag + atsWord() + ' ' + (kind === 'W' ? 'W' : 'L');
       if (m === 'total') return tag + (kind === 'O' ? 'Over' : 'Under') + (D.sport === 'nhl' ? ' 1.5' : '');
       if (m === 'btts') return 'BTTS ' + (kind === 'Y' ? 'Yes' : 'No');
       return kind === 'Y' ? 'YRFI' : 'NRFI';
     }
     function chip(n, m, kind, k, dates) {
-      return '<div class="tp-chip"><span class="tp-cn ' + heatCls(n) + '">' + n + '</span><span class="tp-ct">' + esc(streakText(m, kind, k)) + ' &middot; ' + n + ' straight' +
+      return '<div class="tp-chip"><span class="tp-cn ' + heatCls(n) + '">' + n + '</span><span class="tp-ct">' + lineAbbr(esc(streakText(m, kind, k))) + ' &middot; ' + n + ' straight' +
         (dates ? '<small>' + dates + '</small>' : '') + '</span></div>';
     }
     function eachSeq(fn) {
@@ -2103,6 +2103,12 @@
   // Stats: the Full Run segment pills).
   var PREMIUM = { board: false, edge1q: false, edge1h: false, edge1p: false, edgef5: false, edge1i: false, tonightOnly: false, splitCombine: false, edgesPage: false, fullRun: false };
   function periodFamily() { return D.sport === 'nhl' || D.sport === 'mlb'; }
+  // the spread's name in streak labels: Puck Line (NHL), Run Line (MLB), ATS elsewhere;
+  // lineAbbr turns the name into PL / RL on phones (Chris, Nov 30)
+  function atsWord() { return D.sportType === 'baseball' ? 'Run Line' : D.sport === 'nhl' ? 'Puck Line' : 'ATS'; }
+  function lineAbbr(h) {
+    return String(h).replace(/Puck Line|Run Line/g, function(w) { return '<span class="nm-full">' + w + '</span><span class="nm-abbr">' + (w.charAt(0) === 'P' ? 'PL' : 'RL') + '</span>'; });
+  }
   function spreadWord() { return D.sportType === 'baseball' ? 'Run Line' : D.sport === 'nhl' ? 'Puck Line' : 'Spread'; }   // MLB's spreads are run lines, NHL's (the full game) the puck line
   function totalWord(k) { return D.sport === 'nhl' && k === '1p' ? 'O/U 1.5' : 'O/U'; }
   function scoreUnit() { return D.sport === 'nhl' ? 'goals' : D.sportType === 'baseball' ? 'runs' : 'points'; }
@@ -3103,8 +3109,8 @@
   }
   function sideWord(m, kind, k) {
     var t = segTag(k);
-    if (m === 'ml') return (kind === 'W' ? 'Won ' : 'Lost ') + t;
-    if (m === 'ats') return t + ' ATS ' + (kind === 'W' ? 'W' : 'L');
+    if (m === 'ml') return t + (kind === 'W' ? ' Win' : ' Loss');
+    if (m === 'ats') return t + ' ' + atsWord() + ' ' + (kind === 'W' ? 'W' : 'L');
     if (m === 'total') return kind === 'O' ? 'Over' : 'Under';
     if (m === 'btts') return kind === 'Y' ? 'Yes' : 'No';
     return kind === 'Y' ? 'YRFI' : 'NRFI';
@@ -3199,7 +3205,7 @@
           // moneyline / spread: the team's own record and win (cover) rate,
           // a losing team's too ("Game ML 22% (6-21)"); totals, BTTS and NRFI
           // the side they lean to ("1Q Under 70% (7-3)")
-          var side2 = m === 'ml' || m === 'ats', word = side2 ? segTag(k) + (m === 'ml' ? ' ML' : ' ATS') : stkWord(m, ln.kind, k);
+          var side2 = m === 'ml' || m === 'ats', word = side2 ? segTag(k) + (m === 'ml' ? ' ML' : ' ' + atsWord()) : stkWord(m, ln.kind, k);
           var px = side2 ? ln.a : ln.x, pr = side2 ? ln.a / ln.y : ln.rate;
           lines.push({ rate: ln.rate, html: '<div class="mt-line">' + teamLink(slug, badge(slug, 18) + '<b>' + esc(tcode(slug)) + '</b>') +
             '<span class="mt-side">' + esc(word) + '</span>' +
@@ -3307,8 +3313,8 @@
   }
   function stkWord(m, kind, k) {
     var t = segTag(k);
-    if (m === 'ml' || m === 'ml3') return kind === 'W' ? 'Won ' + t : kind === 'T' ? 'Tied ' + t : 'Lost ' + t;
-    if (m === 'ats') return t + ' ATS ' + (kind === 'W' ? 'W' : 'L');
+    if (m === 'ml' || m === 'ml3') return t + (kind === 'W' ? ' Win' : kind === 'T' ? ' Tie' : ' Loss');
+    if (m === 'ats') return t + ' ' + atsWord() + ' ' + (kind === 'W' ? 'W' : 'L');
     if (m === 'total') return t + ' ' + (kind === 'O' ? 'Over' : 'Under') + (D.sport === 'nhl' && k !== 'game' ? ' 1.5' : '');
     if (m === 'btts') return t + ' BTTS ' + (kind === 'Y' ? 'Yes' : 'No');
     return kind === 'Y' ? 'YRFI' : 'NRFI';
@@ -3356,7 +3362,7 @@
       var when = g ? (g.state === 'final' ? 'FINAL' : weekly ? trTime(g.start) : rowStatus(g)) : '';
       return '<div class="stk-row"><span class="sk-len ' + heatCls(x.s.n) + '">' + x.s.n + '</span>' +
         '<span class="stk-l1">' + teamLink(x.slug, badge(x.slug, 20) + '<span>' + esc(tcode(x.slug)) + '</span>') +
-        '<span class="stk-run">' + esc(stkWord(x.m, x.s.kind, k) + where) + '</span></span>' +
+        '<span class="stk-run">' + lineAbbr(esc(stkWord(x.m, x.s.kind, k) + where)) + '</span></span>' +
         '<span class="stk-l2">' + esc([opp, when].filter(Boolean).join(' · ')) + '</span></div>';
     }
     var when = weekly ? 'this week' : 'today';
@@ -4368,8 +4374,8 @@
   }
   function h2StreakText(m, kind, k) {
     var tag = D.sportType === 'baseball' ? (m === 'rfi' ? '' : 'F5 ') : seg(k).tag + ' ';
-    if (m === 'ml') return (kind === 'W' ? 'Won ' : 'Lost ') + tag.trim();
-    if (m === 'ats') return tag + 'ATS ' + (kind === 'W' ? 'W' : 'L');
+    if (m === 'ml') return tag + (kind === 'W' ? 'Win' : 'Loss');
+    if (m === 'ats') return tag + atsWord() + ' ' + (kind === 'W' ? 'W' : 'L');
     if (m === 'total') return tag + (kind === 'O' ? 'Over' : 'Under') + (D.sport === 'nhl' ? ' 1.5' : '');
     if (m === 'btts') return 'BTTS ' + (kind === 'Y' ? 'Yes' : 'No');
     return kind === 'Y' ? 'YRFI' : 'NRFI';
@@ -4384,7 +4390,7 @@
         tmMarkets(s.key).forEach(function(p) {
           var m = p.m === 'ml3' ? 'ml' : p.m, st = !done[m] && HIT[m] ? streakOf(((seqs[slug] || {})[m]) || []) : null;
           done[m] = 1;
-          if (st && st.n >= 3) chips.push({ n: st.n, html: '<div class="tp-chip"><span class="tp-cn ' + heatCls(st.n) + '">' + st.n + '</span><span class="tp-ct">' + esc(h2StreakText(m, st.kind, s.key)) + ' &middot; ' + st.n + ' straight</span></div>' });
+          if (st && st.n >= 3) chips.push({ n: st.n, html: '<div class="tp-chip"><span class="tp-cn ' + heatCls(st.n) + '">' + st.n + '</span><span class="tp-ct">' + lineAbbr(esc(h2StreakText(m, st.kind, s.key))) + ' &middot; ' + st.n + ' straight</span></div>' });
         });
       });
       chips.sort(function(a, b) { return b.n - a.n; });
@@ -4739,11 +4745,12 @@
   }
   // the whole name: pro teams' full name (Milwaukee Bucks), college the school
   function skFull(slug) { return tlCollege() ? shortName(slug) : (team(slug).name || shortName(slug)); }
-  // "Game ATS L", "1Q Under", "Lost 2H", "NRFI" (the chip is the count)
+  // Team | Market | Result (Chris, Nov 30): "Game Puck Line L", "1Q Under",
+  // "2H Loss", "NRFI" (the chip is the count)
   function skWhat(s) {
     var tag = skSeg(s.k).tag || '', nhl15 = D.sport === 'nhl' && s.k !== 'game';
-    if (s.m === 'su') return (s.kd === 'W' ? 'Won ' : 'Lost ') + tag;
-    var w = { ats: { W: 'ATS W', L: 'ATS L' }, tie: { Y: 'Tie Yes', N: 'Tie No' },
+    if (s.m === 'su') return (tag ? tag + ' ' : '') + (s.kd === 'W' ? 'Win' : 'Loss');
+    var w = { ats: { W: atsWord() + ' W', L: atsWord() + ' L' }, tie: { Y: 'Tie Yes', N: 'Tie No' },
       tot: { O: nhl15 ? 'Over 1.5' : 'Over', U: nhl15 ? 'Under 1.5' : 'Under' },
       btts: { Y: 'BTTS Yes', N: 'BTTS No' }, rfi: { Y: 'YRFI', N: 'NRFI' } }[s.m][s.kd];
     return (tag ? tag + ' ' : '') + w;
@@ -4775,7 +4782,7 @@
   function skLine(s, sub) {
     return '<div class="stk-row sk-line"><span class="sk-len ' + heatCls(s.n) + '">' + s.n + '</span>' +
       '<span class="stk-l1">' + teamLink(s.t, badge(s.t, 20) + '<span class="sk-nm">' + esc(shortName(s.t)) + '</span>') +
-      '<span class="stk-run">' + esc(skWhat(s)) + '</span></span>' +
+      '<span class="stk-run">' + lineAbbr(esc(skWhat(s))) + '</span></span>' +
       (sub ? '<span class="stk-l2">' + esc(sub) + '</span>' : '') + '</div>';
   }
   function skWatchList() {
@@ -4880,7 +4887,7 @@
     return '<div class="st-card sk-card sk-top"><div class="st-head"><h4>Hottest Run</h4></div><div class="sk-topc">' +
       '<span class="sk-len sk-topn ' + heatCls(s.n) + '">' + s.n + '</span>' +
       '<div class="sk-topb"><div class="sk-topt">' + teamLink(s.t, badge(s.t, 32) + '<span class="sk-topname">' + esc(skFull(s.t)) + '</span>') + '</div>' +
-      '<p class="sk-topw">' + esc(skWhat(s)) + '</p>' +   // the count is the chip (Chris, Nov 29)
+      '<p class="sk-topw">' + lineAbbr(esc(skWhat(s))) + '</p>' +   // the count is the chip (Chris, Nov 29)
       '<dl class="sk-topr"><dt>' + esc(mk + ' this season') + '</dt><dd>' + esc(skFull(s.t)) + ' ' + esc(skRecord(s.t, s)) + '</dd>' +
       '<dt>Opponent</dt><dd>' + esc(skFull(opp)) + ' ' + esc(skRecord(opp, s)) + '</dd></dl>' +
       '<div class="sk-topg"><span>' + esc(when) + '</span>' +
@@ -4940,7 +4947,7 @@
       var rowsA = all.slice(0, SKF.recn).map(function(x) {
         var r = x.r;
         return '<li class="sk-rrow"><span class="sk-len ' + heatCls(r.n) + '">' + r.n + '</span><span class="sk-rbody"><span class="sk-who">' + teamLink(r.t, badge(r.t, 22) + '<span>' + esc(skFull(r.t)) + '</span>') + '</span>' +
-          '<span class="sk-rwhat">' + esc(skWhat(x.s)) + ' <span class="sk-dates nw">' + esc(dfShort(r.a)) + ' - ' + esc(dfShort(r.b)) + '</span></span></span></li>';
+          '<span class="sk-rwhat">' + lineAbbr(esc(skWhat(x.s))) + ' <span class="sk-dates nw">' + esc(dfShort(r.a)) + ' - ' + esc(dfShort(r.b)) + '</span></span></span></li>';
       }).join('');
       var pillsA = seasons.length > 1 ? dfBar('Season', 'data-sk-rs', seasons.map(function(x, i) { return { k: String(i), label: x.label }; }), String(SKF.rs)) : '';
       return stSection('skRecords', 'Records', pillsA, all.length ? '<div class="st-card sk-card sk-plain"><ul class="sk-list">' + rowsA + '</ul>' +
@@ -4954,7 +4961,7 @@
         var s = { k: seg.k, m: m, kd: r.kd };
         // stacked: the whole name on top (never cut off), the run and its dates under it
         return '<li class="sk-rrow"><span class="sk-len ' + heatCls(r.n) + '">' + r.n + '</span><span class="sk-rbody"><span class="sk-who">' + teamLink(r.t, badge(r.t, 22) + '<span>' + esc(skFull(r.t)) + '</span>') + '</span>' +
-          '<span class="sk-rwhat">' + esc(skWhat(s)) + ' <span class="sk-dates nw">' + esc(dfShort(r.a)) + ' - ' + esc(dfShort(r.b)) + '</span></span></span></li>';
+          '<span class="sk-rwhat">' + lineAbbr(esc(skWhat(s))) + ' <span class="sk-dates nw">' + esc(dfShort(r.a)) + ' - ' + esc(dfShort(r.b)) + '</span></span></span></li>';
       }).join('');
       var body = '<ul class="sk-list">' + rows + '</ul>';
       cards.push('<div class="st-card sk-card sk-rcard' + (seg.fr ? ' sk-fr' : '') + '"><div class="st-head"><h4>' + esc(segName({ key: seg.k, label: seg.label }) + ' · ' + skPillName(seg.k, m)) + '</h4></div>' +

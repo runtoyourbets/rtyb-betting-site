@@ -1276,8 +1276,8 @@ STREAK_ORDER = {'ml': 0, 'ats': 1, 'total': 2, 'btts': 3, 'rfi': 4}   # ties: a 
 def streak_line(sport, m, st, k):
     """The market first, then the run: "1H Under · 7 straight"."""
     tag = seg_tag(sport, k)
-    w = {'ml': f"{'Won' if st['kind'] == 'W' else 'Lost'} {tag}",
-         'ats': f"{tag} ATS {'W' if st['kind'] == 'W' else 'L'}",
+    w = {'ml': f"{tag} {'Win' if st['kind'] == 'W' else 'Loss'}",
+         'ats': f"{tag} {sports.ats_word(sport.key)} {'W' if st['kind'] == 'W' else 'L'}",
          'total': f"{tag} {'Over' if st['kind'] == 'O' else 'Under'}" + (' 1.5' if sport.key == 'nhl' else ''),
          'btts': f"{tag} BTTS {'Yes' if st['kind'] == 'Y' else 'No'}",
          'rfi': 'YRFI' if st['kind'] == 'Y' else 'NRFI'}[m]
@@ -1422,7 +1422,7 @@ def streak_item(x, i, now_utc, root, hub, phone_more):
     picks which shows as games start."""
     sport, g, side = x['sport'], x['game'], x['side']
     slug, opp = g[side], g['home' if side == 'away' else 'away']
-    line = esc(streak_line(sport, x['m'], x['st'], x['k']))
+    line = sports.line_abbr(esc(streak_line(sport, x['m'], x['st'], x['k'])))
     sp_tag = '' if hub else f'<span class="sl-sport">{icons.sport_icon(sport.sp)}{esc(sport.label)}</span>'
     head = f'<div class="st-head"><h4>{sp_tag}</h4></div>' if sp_tag else ''
     big = (f'<div class="sw-big">{head}'
@@ -1576,7 +1576,7 @@ def last_week(sport, today):
 WR_ROWS = 3   # Week N Results: best / worst results shown
 WR_STREAKS = 4   # ... and streaks that grew, and that ended
 # a streak that ended, by its market and the result it ran on: "1Q Under · ended at 11"
-STREAK_WORD = {'su': {'W': 'Won', 'L': 'Lost'}, 'ats': {'W': 'ATS W', 'L': 'ATS L'}, 'tot': {'O': 'Over', 'U': 'Under'},
+STREAK_WORD = {'su': {'W': 'Win', 'L': 'Loss'}, 'ats': {'W': 'ATS W', 'L': 'ATS L'}, 'tot': {'O': 'Over', 'U': 'Under'},
                'rfi': {'Y': 'YRFI', 'N': 'NRFI'}}
 
 
@@ -1651,11 +1651,11 @@ def week_results(sport, wk, now_utc, root=''):
             g = next((g for g in reversed(finals) if c['team'] in (dc.team_of(D, g['away'])[1], dc.team_of(D, g['home'])[1])), None)
             seg, m = c['market'].split(':')
             tag = next((s['tag'] for s in sport.segments if s['key'] == seg), seg)
-            what = STREAK_WORD.get(m, {}).get(c.get('was'), '')
+            what = STREAK_WORD.get(m, {}).get(c.get('was'), '').replace('ATS', sports.ats_word(sport.key))
             game = (f'<span class="yb-dot">&middot;</span><a class="wr-bet" href="{esc(game_href(g))}">'
                     f'{esc(sport.code(g["away"]))} @ {esc(sport.code(g["home"]))}</a>') if g else ''
             return (f'<li class="yb-row"><span class="sk-len sk-over">{n}</span><span class="yb-sp">{esc(c["team"])}</span><span class="yb-dot">&middot;</span>'
-                    f'<span class="yb-mk">{esc(" ".join(x for x in ((what, tag) if m == "su" else ((tag if m != "rfi" else ""), what)) if x))} &middot; ended at {n}</span>{game}</li>')
+                    f'<span class="yb-mk">{sports.line_abbr(esc(" ".join(x for x in ((tag if m != "rfi" else ""), what) if x)))} &middot; ended at {n}</span>{game}</li>')
         return (f'<li class="yb-row"><span class="sk-len {heat_cls(n)}">{n}</span><span class="yb-sp">{esc(c["team"])}</span>'
                 f'<span class="yb-mk">{esc(re.sub(r" \d+ straight$", "", c["streak"]))}</span></li>')   # the count is the chip (Chris, Nov 29)
     grew = sorted([c for c in changes if c['change'] == 'extended'], key=lambda c: -n_of(c))[:WR_STREAKS]
@@ -1756,7 +1756,7 @@ def streak_ix_card(x, now_utc, root, tag=False):
     what = streak_line(sport, x['m'], x['st'], x['k']).split(' · ')[0]
     sp_tag = f'<span class="sl-sport ixs-sport">{icons.sport_icon(sport.sp)}{esc(sport.label)}</span>' if tag else ''
     return (f'<div class="st-card tw-card ixs-card">{sp_tag}<div class="tw-main">{sport.link(slug, sport.badge(slug, 56, root), root, "tw-logo")}<div class="tw-copy">'
-            f'{sport.link(slug, esc(sport.full_name(slug)), root, "tw-name")}<p class="tw-line"><span class="sk-len {heat_cls(x["st"]["n"])}">{x["st"]["n"]}</span>{esc(what)}</p></div></div>'
+            f'{sport.link(slug, esc(sport.full_name(slug)), root, "tw-name")}<p class="tw-line"><span class="sk-len {heat_cls(x["st"]["n"])}">{x["st"]["n"]}</span>{sports.line_abbr(esc(what))}</p></div></div>'
             f'<div class="tw-next"><p class="tw-next-l">Next matchup</p><p class="tw-next-g">{sport.link(opp, sport.badge(opp, 24, root), root, "tw-opp")}'
             f'<span>{vs} {esc(sport.full_name(opp))} &middot; {ix_when(g, now_utc)}</span></p></div></div>')
 
