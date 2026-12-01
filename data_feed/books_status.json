@@ -16,7 +16,7 @@
   "105": {
    "coverage": {
     "nba": 100,
-    "ncaab": 20,
+    "ncaab": 21,
     "ncaaf": 99,
     "nfl": 0,
     "nhl": 100
@@ -41,14 +41,14 @@
   },
   "111": {
    "coverage": {
-    "nba": 84,
+    "nba": 98,
     "ncaab": 0,
     "ncaaf": 0,
     "nfl": 100,
     "nhl": 0
    },
    "group": "Exchange",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-01",
    "name": "Polymarket",
    "source": "Unabated"
   },
@@ -81,7 +81,7 @@
   "20": {
    "coverage": {
     "nba": 100,
-    "ncaab": 88,
+    "ncaab": 89,
     "ncaaf": 94,
     "nfl": 100,
     "nhl": 0
@@ -106,7 +106,7 @@
   },
   "4": {
    "coverage": {
-    "nba": 84,
+    "nba": 100,
     "ncaab": 90,
     "ncaaf": 99,
     "nfl": 100,
@@ -133,7 +133,7 @@
   "66": {
    "coverage": {
     "nba": 100,
-    "ncaab": 86,
+    "ncaab": 88,
     "ncaaf": 100,
     "nfl": 100,
     "nhl": 0
@@ -145,7 +145,7 @@
   },
   "86": {
    "coverage": {
-    "nba": 90,
+    "nba": 92,
     "ncaab": 76,
     "ncaaf": 99,
     "nfl": 100,
