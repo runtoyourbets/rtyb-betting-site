@@ -88,3 +88,20 @@ class LeaguePickTest(unittest.TestCase):
         self.assertIn("by_pct", src)
         self.assertIn('by_pct=True', inspect.getsource(front.hot3_pane))
         self.assertIn('by_pct=True', inspect.getsource(front.trends_index_body))
+
+
+class WordsTest(unittest.TestCase):
+    """Chris, Dec 1: NRFI / YRFI words only in MLB; the home Team card's split
+    tag sits on the right."""
+
+    def test_rfi_words_only_for_mlb(self):
+        js = open(os.path.join(ROOT, 'assets', 'team_trends.js'), encoding='utf-8').read()
+        defs = js.split('var DEF = {', 1)[1].split('};', 1)[0]
+        self.assertNotIn('RFI', defs)
+        self.assertIn("data-tt-rfi", js)
+
+    def test_split_tag_on_the_right(self):
+        import inspect
+        self.assertIn('ht-split', inspect.getsource(front.hot_team_card))
+        css = open(os.path.join(ROOT, 'template.html'), encoding='utf-8').read()
+        self.assertIn('.ht3 .ht-split { margin-left: auto; }', css)

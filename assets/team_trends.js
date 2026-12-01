@@ -44,14 +44,19 @@
   var SPLIT = { dow: { icon: '📅', name: 'Day Edge' } };
   // the definition under the pills, for the picked badge
   var DEF = {
-    fireworks: 'One team has gone Over (or YRFI) in 70% or more of its games in this market.',
-    lockdown: 'One team has gone Under (or NRFI) in 70% or more of its games in this market.',
+    fireworks: 'One team has gone Over in 70% or more of its games in this market.',
+    lockdown: 'One team has gone Under in 70% or more of its games in this market.',
     steamroller: 'One team has covered (or won, with positive units) in 70% or more of its games in this market.',
     dumpster_fire: 'One team has covered or won in 30% or fewer of its games in this market. The card backs its opponent.',
     trading_blows: 'Both teams have scored in the 1st period in 70% or more of one team\u2019s games (BTTS Yes).',
     clean_sheet: 'At least one team has been held scoreless in the 1st period in 70% or more of one team\u2019s games (BTTS No).',
     knotted_up: 'One team\u2019s 1st period has ended tied in 40% or more of its games, with a profit at the tie price (3-Way).',
     dow: 'A team that hits 70% or more (or 30% or less) in this market on tonight’s day of the week.'
+  };
+  // MLB only (its 1st inning market): NRFI / YRFI in the words (Chris, Dec 1)
+  var DEF_RFI = {
+    fireworks: 'One team has gone Over (or YRFI) in 70% or more of its games in this market.',
+    lockdown: 'One team has gone Under (or NRFI) in 70% or more of its games in this market.'
   };
   var DOW_PLURAL = ['Sundays', 'Mondays', 'Tuesdays', 'Wednesdays', 'Thursdays', 'Fridays', 'Saturdays'];
   var WIN_ORDER = { last10: 0, season: 1 };
@@ -353,7 +358,8 @@
         .concat(SPLITS.map(function(id) { return [id, esc(SPLIT[id].icon + ' ' + SPLIT[id].name) + ' <span class="mt-n"></span>']; })), '', 'Badge');
       var modes = [['all', 'All'], ['seg', 'Segment']];
       var top = '<div class="tr-frow2">' + row('mode', modes, 'all', 'Show') + '<span class="tr-sortl t-label">Sort</span>' + row('sort', [['pct', '%'], ['units', 'Units']], 'pct', 'Sort by') + '</div>';   // % by default (Chris, Dec 1)
-      return '<div class="tt-box" data-tt-mode="all" data-tt-sort="pct" data-tt-side="all" data-tt-seg="' + esc(k0) + '" data-tt-mkt="' + esc(m0 || '') + '" data-tt-b="" data-tt-shown="' + (opts.first || FIRST) + '" data-tt-step="' + STEP + '">' +
+      var rfi = list.some(function(c) { return c.m === 'rfi'; }) ? ' data-tt-rfi="1"' : '';
+      return '<div class="tt-box"' + rfi + ' data-tt-mode="all" data-tt-sort="pct" data-tt-side="all" data-tt-seg="' + esc(k0) + '" data-tt-mkt="' + esc(m0 || '') + '" data-tt-b="" data-tt-shown="' + (opts.first || FIRST) + '" data-tt-step="' + STEP + '">' +
         '<div class="tr-filters">' + top + '<div class="tt-segrows" hidden>' + segRows + '</div>' + badges + '</div>' +
         '<p class="tp-sub mt-def tt-def"></p>' +
         '<div class="tr-cards tt-cards">' + list.map(function(c) { return card(c, h, opts.past); }).join('') + '</div>' +
@@ -414,7 +420,7 @@
     });
     box.querySelector('[data-tt-more]').hidden = n <= shown;
     var def = box.querySelector('.tt-def');
-    if (def) def.textContent = DEF[b] || '';
+    if (def) def.textContent = (box.hasAttribute('data-tt-rfi') && DEF_RFI[b]) || DEF[b] || '';
     box.querySelector('.tt-none').hidden = n > 0;
   }
   function wire(doc) {
