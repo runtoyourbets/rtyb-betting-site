@@ -1596,7 +1596,14 @@ __THEME_HEAD__
   .ht3 .ht-line .gm-team { display: inline-flex; align-items: center; gap: 4px; text-decoration: none; }
   .ht3 .ht-lw { color: var(--text-muted); }
   .ht3 .ht-lp { margin-left: auto; }
-  .ht3 .tr-title .info-tip { margin-left: 6px; }
+  /* the head bar: kind left, badge / market and its i right (Chris, Nov 30) */
+  .ht-card .st-head .ht-right { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; text-align: right; }
+  .ht-card .st-head .ht-right .info-tip { margin-left: 0; }
+  /* cards top-aligned at their own height; the rows' divider with room above it */
+  .ht-pane .ht-cards { align-items: start; }
+  .ht3 .ht-body { display: flex; flex-direction: column; gap: 4px; }
+  .ht-pane .ht-card .tr-rows { margin-top: 12px; padding-top: 4px; border-top: 1px solid var(--border-soft); }
+  .ht-pane .ht-card .tr-rows .tr-row:first-child { border-top: 0; }
   /* sorted by %: the % and record take the color, units go plain; by Units: units colored (Chris, Nov 30) */
   #league-trends[data-sort="pct"] .tr-pr, .tt-box[data-tt-sort="pct"] .tr-pr, .mx-ltbox[data-lt-sort="pct"] .tr-pr { color: var(--good); }
   #league-trends[data-sort="pct"] .tr-pr .mx-rec, .mx-ltbox[data-lt-sort="pct"] .tr-pr .mx-rec { color: inherit; }

@@ -44,6 +44,7 @@ var out = {};
         var rates = (t.lines || []).map(function(l) { return l.rate; });
         if (rates.length < 2) return;
         mt.push({ id: x.g.id, k: t.k, m: t.m, label: parts.join(' '), icon: icon, rate: (rates[0] + rates[1]) / 2,
+          def: I.labelText(ctx, lab, t.k, t.m === 'btts'), mkt: I.mktTag ? I.mktTag(ctx, t.k, t.m) : '',
           lines: (t.lines || []).map(function(l) { return { t: l.slug, word: l.word, pct: l.pct, rec: l.rec }; }),
           bet: t.id === 'fireworks' ? (t.m === 'btts' ? 'BTTS Yes' : 'Over') : t.id === 'lockdown' ? (t.m === 'btts' ? 'BTTS No' : 'Under') : '' });
       });

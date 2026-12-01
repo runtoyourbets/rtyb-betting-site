@@ -1071,7 +1071,7 @@ def last_line(sport, c):
     return (c.get('last') or '') if c.get('angle') in on else ''
 
 
-def hot_card(sport, c, by_id, xs, root, now, show_sport=True, n_rows=HOT_ROWS, attrs='', last_recs=None):
+def hot_card(sport, c, by_id, xs, root, now, show_sport=True, n_rows=HOT_ROWS, attrs='', last_recs=None, kind_head=False):
     """A Hottest Trends card: the market in the purple bar ("NBA · 1H ML")
     with the "i" on the right, the title, the record and units, then up to
     3 game rows (games still to play first; n_rows: more in the HTML, for
@@ -1086,7 +1086,11 @@ def hot_card(sport, c, by_id, xs, root, now, show_sport=True, n_rows=HOT_ROWS, a
     tag = esc(trend_tag(sport, c))
     rate, base = c['rate'] * 100, c['base'] * 100
     this_attr = ' data-season="this"' if last_recs is not None else ''
-    return (f'<div class="st-card tr-card ht-card"{attrs}><div class="st-head"><h4><span class="sl-sport">{icons.sport_icon(sport.sp) + esc(sport.label) + " &middot; " if show_sport else ""}{tag}</span>{trend_tip(sport, c)}</h4></div>'
+    sp = icons.sport_icon(sport.sp) + esc(sport.label) + " &middot; " if show_sport else ""
+    # Hottest Trends (kind_head, Chris, Nov 30): "League" on the left, the market and its i on the right
+    head = (f'<span class="sl-sport">{sp}League</span><span class="ht-right">{tag}{trend_tip(sport, c)}</span>' if kind_head
+            else f'<span class="sl-sport">{sp}{tag}</span>{trend_tip(sport, c)}')
+    return (f'<div class="st-card tr-card ht-card"{attrs}><div class="st-head"><h4>{head}</h4></div>'
             f'<h3 class="tr-title">{esc(c["title"])}</h3>'
             f'<p class="ht-rec"{this_attr}>{round(rate)}% ({c["w"]}-{c["l"]}) &middot; <span class="{unit_tone(c["units"])}">{fmt_units(c["units"])}</span></p>'
             + (last_rec_html(last_recs.get(c['id'])) if last_recs is not None else '') +
@@ -1176,9 +1180,9 @@ def hot_picks(S, now_utc):
     return {k: _HOT_PICKS.get(k) or {'matchup': [], 'team': []} for k in S}
 
 
-def hot_kind_head(sport, kind, show_sport):
+def hot_kind_head(sport, kind, show_sport, right=''):
     sp = f'{icons.sport_icon(sport.sp)}{esc(sport.label)} &middot; ' if show_sport else ''
-    return f'<div class="st-head"><h4><span class="sl-sport">{sp}{kind}</span></h4></div>'
+    return f'<div class="st-head"><h4><span class="sl-sport">{sp}{kind}</span><span class="ht-right">{right}</span></h4></div>'
 
 
 def hot_matchup_card(sport, p, g, root, now, show_sport):
@@ -1186,8 +1190,10 @@ def hot_matchup_card(sport, p, g, root, now, show_sport):
     lines = ''.join(f'<p class="ht-line">{sport.link(l["t"], sport.badge(l["t"], 18, root) + " " + esc(sport.code(l["t"])), root)}'
                     f'<span class="ht-lw">{esc(l["word"])}</span><span class="ht-lp">{esc(l["pct"])} <span class="mx-rec nw">({esc(l["rec"])})</span></span></p>'
                     for l in p['lines'])
-    return (f'<div class="st-card tr-card ht-card ht3" data-kind="matchup">{hot_kind_head(sport, "Matchup Trend", show_sport)}'
-            f'<h3 class="tr-title">{esc((p.get("icon") + " " if p.get("icon") else "") + p["label"])}</h3>{lines}'
+    name = (p.get('icon') + ' ' if p.get('icon') else '') + p['label']
+    right = esc(name) + info_tip(p['label'], tip_body(p['label'], p.get('def') or ''))
+    return (f'<div class="st-card tr-card ht-card ht3" data-kind="matchup">{hot_kind_head(sport, "Matchup", show_sport, right)}'
+            f'<div class="ht-body">{lines}</div>'
             f'<div class="tr-rows">{trend_row(sport, c, x, g, root, now)}</div></div>')
 
 
@@ -1197,10 +1203,9 @@ def hot_team_card(sport, p, g, root, now, show_sport):
     x = {'side': p['side']} if p.get('side') else {'label': p.get('word') or ''}
     pr = f'{round(p["rate"] * 100)}% ({p["w"]}-{p["l"]})'
     tip = info_tip(name, tip_body(f'{name} · {p["split"]}', p.get('tip') or ''))
-    return (f'<div class="st-card tr-card ht-card ht3" data-kind="team">{hot_kind_head(sport, "Team Trend", show_sport)}'
-            f'<h3 class="tr-title">{esc(icon + " " + name)}{tip}</h3>'
-            f'<p class="ht-line">{sport.link(p["slug"], sport.badge(p["slug"], 18, root) + " " + esc(sport.code(p["slug"])), root)}<span class="ht-lw">{esc(p["split"])}</span></p>'
-            f'<p class="ht-rec">{esc(p["mkt"])} &middot; {pr} &middot; <span class="{unit_tone(p["units"])}">{fmt_units(p["units"])}</span></p>'
+    return (f'<div class="st-card tr-card ht-card ht3" data-kind="team">{hot_kind_head(sport, "Team", show_sport, esc(icon + " " + name) + tip)}'
+            f'<div class="ht-body"><p class="ht-line">{sport.link(p["slug"], sport.badge(p["slug"], 18, root) + " " + esc(sport.code(p["slug"])), root)}<span class="ht-lw">{esc(p["split"])}</span></p>'
+            f'<p class="ht-rec">{esc(p["mkt"])} &middot; {pr} &middot; <span class="{unit_tone(p["units"])}">{fmt_units(p["units"])}</span></p></div>'
             f'<div class="tr-rows">{trend_row(sport, c, x, g, root, now)}</div></div>')
 
 
@@ -1223,7 +1228,7 @@ def hot3_pane(S, picks, now_utc, root, show_sport):
         if g:
             cards.append(hot_team_card(sport, p, g, root, now_utc, show_sport))
     for sp, c, b, xs in hot_cards(S, now_utc, left=True)[:HOT_BUFFER]:
-        h = hot_card(sp, c, b, xs, root, now_utc, show_sport, n_rows=TREND_ROWS * 2, attrs=' data-kind="league"')
+        h = hot_card(sp, c, b, xs, root, now_utc, show_sport, n_rows=TREND_ROWS * 2, attrs=' data-kind="league"', kind_head=True)
         if h:
             cards.append(h.replace('class="st-card tr-card ht-card"', 'class="st-card tr-card ht-card ht3"', 1))
     if not cards:
