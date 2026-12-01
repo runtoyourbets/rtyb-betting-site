@@ -1215,7 +1215,7 @@ def hot_team_card(sport, p, g, root, now, show_sport):
     pr = f'{round(p["rate"] * 100)}% ({p["w"]}-{p["l"]})'
     tip = info_tip(name, tip_body(f'{name} · {p["split"]}', p.get('tip') or ''))
     return (f'<div class="st-card tr-card ht-card ht3" data-kind="team">{hot_kind_head(sport, "Team", show_sport, esc(icon + " " + name) + tip)}'
-            f'<div class="ht-body"><p class="ht-line">{sport.link(p["slug"], sport.badge(p["slug"], 18, root) + " " + esc(sport.code(p["slug"])), root)}<span class="ht-lw">{esc(p["split"])}</span></p>'
+            f'<div class="ht-body"><p class="ht-line">{sport.link(p["slug"], sport.badge(p["slug"], 18, root) + " " + esc(sport.code(p["slug"])), root)}<span class="ht-lw ht-split">{esc(p["split"])}</span></p>'
             f'<p class="ht-rec">{esc(p["mkt"])} &middot; {pr} &middot; <span class="{unit_tone(p["units"])}">{fmt_units(p["units"])}</span></p></div>'
             f'<div class="tr-rows">{trend_row(sport, c, x, g, root, now)}</div></div>')
 
