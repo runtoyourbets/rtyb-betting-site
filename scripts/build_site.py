@@ -1505,9 +1505,19 @@ def main():
                          'books': {'1p': {'btts': {btts_book: row}}},
                          'best': {'1p': {'btts': {'yes': o.get('btts_yes'), 'no': o.get('btts_no')}}}})
     nhl_state = {'LIVE': 'live', 'CRIT': 'live', 'FINAL': 'final', 'OFF': 'final'}
+
+    def nhl_odds_score(g):
+        # the Odds page's score next to each team: the 1st period and the Game
+        # (the final), so the Game pill shows it too (Chris, Nov 30)
+        sc = {}
+        if g.get('awayP1') is not None and g.get('homeP1') is not None:
+            sc['1p'] = [g['awayP1'], g['homeP1']]
+        if g.get('awayFinal') is not None and g.get('homeFinal') is not None:
+            sc['game'] = [g['awayFinal'], g['homeFinal']]
+        return sc or None
     nhl_schedule = {d: [{'away': g['away'], 'home': g['home'], 'start': g.get('startTimeUTC'),
                          'state': nhl_state.get(g.get('state'), 'pre'),
-                         'score': {'1p': [g['awayP1'], g['homeP1']]} if g.get('awayP1') is not None and g.get('homeP1') is not None else None,
+                         'score': nhl_odds_score(g),
                          'detail': g.get('detail') or '',
                          'res': nhl_sport.game(g, d).get('res') if nhl_state.get(g.get('state')) in ('live', 'final') else None}
                         for g in games]
@@ -1518,7 +1528,7 @@ def main():
             if g['date'] < SEASON_START and g.get('awayFinal') is not None:
                 nhl_schedule.setdefault(g['date'], []).append({
                     'away': g['away'], 'home': g['home'], 'start': g.get('startTimeUTC'), 'state': 'final',
-                    'score': {'1p': [g['awayP1'], g['homeP1']]} if g.get('awayP1') is not None and g.get('homeP1') is not None else None,
+                    'score': nhl_odds_score(g),
                     'detail': '', 'res': nhl_sport.game(dict(g, state='OFF'), g['date']).get('res')})
     two_word = ('Blue Jackets', 'Maple Leafs', 'Red Wings', 'Golden Knights')
     sport_build.write_odds_page(nhl, nhl_dir, datetime.now(timezone.utc), nhl_schedule, extra=btts, meta={
