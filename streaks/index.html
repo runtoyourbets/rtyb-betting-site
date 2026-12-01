@@ -242,8 +242,25 @@
     var d = sec.querySelector('[data-hot-date]');
     if (d && keep.length) d.textContent = keep.map(function(c) { return c.getAttribute('data-label'); }).filter(function(l) { return l !== 'This week'; })[0] || 'This week';
   }
+  // Hottest Trends (Chris, Nov 30): one Matchup, one Team, one League card,
+  // each the first whose game hasn't started; started rows hide
+  function hot3(p) {
+    var r = +p.getAttribute('data-rows') || 3;
+    ['matchup', 'team', 'league'].forEach(function(kind) {
+      var first = null;
+      [].slice.call(p.querySelectorAll('.ht3[data-kind="' + kind + '"]')).forEach(function(c) {
+        var rows = [].slice.call(c.querySelectorAll('.fr-trow')), left = rows.filter(function(x) { return !isOn(x); }).slice(0, r);
+        rows.forEach(function(x) { x.hidden = left.indexOf(x) === -1; });
+        var on = !first && left.length > 0;
+        if (on) first = c;
+        c.hidden = !on;
+      });
+    });
+    p.classList.toggle('ht-empty', !p.querySelector('.ht3:not([hidden])'));
+  }
   function live() {
     document.querySelectorAll('[data-hot]').forEach(hot);
+    document.querySelectorAll('[data-hot3]').forEach(hot3);
   }
   live();
   setInterval(live, 60000);

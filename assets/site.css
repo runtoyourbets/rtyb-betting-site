@@ -1580,6 +1580,12 @@
   @media (max-width: 900px) { .tt-box .tt-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 640px) { .tt-box .tt-cards { grid-template-columns: 1fr; } }
   .tt-def { margin: 0 0 10px; }
+  /* Hottest Trends' Matchup and Team cards (Chris, Nov 30) */
+  .ht3 .ht-line { display: flex; align-items: center; gap: 8px; margin: 4px 0; font-family: var(--ff-body); font-size: var(--fs-body); color: var(--text); }
+  .ht3 .ht-line .gm-team { display: inline-flex; align-items: center; gap: 4px; text-decoration: none; }
+  .ht3 .ht-lw { color: var(--text-muted); }
+  .ht3 .ht-lp { margin-left: auto; }
+  .ht3 .tr-title .info-tip { margin-left: 6px; }
   /* sorted by %: the % and record take the color, units go plain; by Units: units colored (Chris, Nov 30) */
   #league-trends[data-sort="pct"] .tr-pr, .tt-box[data-tt-sort="pct"] .tr-pr, .mx-ltbox[data-lt-sort="pct"] .tr-pr { color: var(--good); }
   #league-trends[data-sort="pct"] .tr-pr .mx-rec, .mx-ltbox[data-lt-sort="pct"] .tr-pr .mx-rec { color: inherit; }
