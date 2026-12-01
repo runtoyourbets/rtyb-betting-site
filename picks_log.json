@@ -20321,10 +20321,10 @@
     "market": "ml",
     "side": "away",
     "line": null,
-    "price": 215,
+    "price": 230,
     "title": "Boston College 1H ML",
-    "est": 0.3867,
-    "edge": 0.0693,
+    "est": 0.3753,
+    "edge": 0.0723,
     "agree": 2,
     "sample": 8,
     "tier": "C",
@@ -20350,52 +20350,6 @@
     "streakTeamName": "Boston College"
    },
    {
-    "id": "ncaab|401929177|1h|ml|away",
-    "game": "ncaab|401929177",
-    "date": "2026-12-01",
-    "sport": "ncaab",
-    "label": "NCAAB",
-    "slug": "college-basketball",
-    "start": "2026-12-02T02:00Z",
-    "seg": "1h",
-    "segTag": "1H",
-    "matchup": "UT Arlington @ Colorado State",
-    "href": "college-basketball/matchups/",
-    "market": "ml",
-    "side": "away",
-    "line": null,
-    "price": 350,
-    "title": "UT Arlington 1H ML",
-    "est": 0.2901,
-    "edge": 0.0679,
-    "agree": 3,
-    "sample": 7,
-    "tier": "C",
-    "tags": [
-     "Dog Hunter"
-    ],
-    "streak": -2,
-    "streakTeam": "ut-arlington-mavericks",
-    "angles": [
-     [
-      "UT Arlington 1H ML on the road",
-      "3-1-1"
-     ],
-     [
-      "UT Arlington 1H ML, season",
-      "5-2-1"
-     ],
-     [
-      "UT Arlington 1H ML, last 8",
-      "5-2-1"
-     ]
-    ],
-    "info": null,
-    "status": "pending",
-    "units": null,
-    "streakTeamName": "UT Arlington"
-   },
-   {
     "id": "ncaab|401909764|1h|ml|away",
     "game": "ncaab|401909764",
     "date": "2026-12-01",
@@ -20410,10 +20364,10 @@
     "market": "ml",
     "side": "away",
     "line": null,
-    "price": 190,
+    "price": 215,
     "title": "UTEP 1H ML",
-    "est": 0.4125,
-    "edge": 0.0676,
+    "est": 0.3897,
+    "edge": 0.0722,
     "agree": 4,
     "sample": 6,
     "tier": "C",
@@ -20445,6 +20399,52 @@
     "status": "pending",
     "units": null,
     "streakTeamName": "UTEP"
+   },
+   {
+    "id": "ncaab|401929177|1h|ml|away",
+    "game": "ncaab|401929177",
+    "date": "2026-12-01",
+    "sport": "ncaab",
+    "label": "NCAAB",
+    "slug": "college-basketball",
+    "start": "2026-12-02T02:00Z",
+    "seg": "1h",
+    "segTag": "1H",
+    "matchup": "UT Arlington @ Colorado State",
+    "href": "college-basketball/matchups/",
+    "market": "ml",
+    "side": "away",
+    "line": null,
+    "price": 370,
+    "title": "UT Arlington 1H ML",
+    "est": 0.2825,
+    "edge": 0.0697,
+    "agree": 3,
+    "sample": 7,
+    "tier": "C",
+    "tags": [
+     "Dog Hunter"
+    ],
+    "streak": -2,
+    "streakTeam": "ut-arlington-mavericks",
+    "angles": [
+     [
+      "UT Arlington 1H ML on the road",
+      "3-1-1"
+     ],
+     [
+      "UT Arlington 1H ML, season",
+      "5-2-1"
+     ],
+     [
+      "UT Arlington 1H ML, last 8",
+      "5-2-1"
+     ]
+    ],
+    "info": null,
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "UT Arlington"
    },
    {
     "id": "ncaab|401909744|1h|ml|away",
@@ -20631,6 +20631,49 @@
     "streakTeamName": "Timberwolves"
    },
    {
+    "id": "ncaab|401918962|1h|ml|away",
+    "game": "ncaab|401918962",
+    "date": "2026-12-01",
+    "sport": "ncaab",
+    "label": "NCAAB",
+    "slug": "college-basketball",
+    "start": "2026-12-02T00:00Z",
+    "seg": "1h",
+    "segTag": "1H",
+    "matchup": "South Carolina @ NC State",
+    "href": "college-basketball/matchups/",
+    "market": "ml",
+    "side": "away",
+    "line": null,
+    "price": 220,
+    "title": "South Carolina 1H ML",
+    "est": 0.3712,
+    "edge": 0.0587,
+    "agree": 2,
+    "sample": 7,
+    "tier": "C",
+    "tags": [
+     "Dog Hunter",
+     "Streak Rider"
+    ],
+    "streak": 7,
+    "streakTeam": "south-carolina-gamecocks",
+    "angles": [
+     [
+      "South Carolina 1H ML, season",
+      "7-0"
+     ],
+     [
+      "South Carolina 1H ML, last 8",
+      "7-0"
+     ]
+    ],
+    "info": null,
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "South Carolina"
+   },
+   {
     "id": "ncaab|401909731|1h|ml|away",
     "game": "ncaab|401909731",
     "date": "2026-12-01",
@@ -20771,49 +20814,6 @@
     "status": "pending",
     "units": null,
     "streakTeamName": "Grizzlies"
-   },
-   {
-    "id": "ncaab|401918962|1h|ml|away",
-    "game": "ncaab|401918962",
-    "date": "2026-12-01",
-    "sport": "ncaab",
-    "label": "NCAAB",
-    "slug": "college-basketball",
-    "start": "2026-12-02T00:00Z",
-    "seg": "1h",
-    "segTag": "1H",
-    "matchup": "South Carolina @ NC State",
-    "href": "college-basketball/matchups/",
-    "market": "ml",
-    "side": "away",
-    "line": null,
-    "price": 190,
-    "title": "South Carolina 1H ML",
-    "est": 0.3974,
-    "edge": 0.0526,
-    "agree": 2,
-    "sample": 7,
-    "tier": "C",
-    "tags": [
-     "Dog Hunter",
-     "Streak Rider"
-    ],
-    "streak": 7,
-    "streakTeam": "south-carolina-gamecocks",
-    "angles": [
-     [
-      "South Carolina 1H ML, season",
-      "7-0"
-     ],
-     [
-      "South Carolina 1H ML, last 8",
-      "7-0"
-     ]
-    ],
-    "info": null,
-    "status": "pending",
-    "units": null,
-    "streakTeamName": "South Carolina"
    }
   ]
  }
