@@ -3704,8 +3704,6 @@
   .pk-tags { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
   .pk-tag { font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: var(--ls-label); color: var(--accent); background: var(--accent-dim); border: 1px solid var(--accent); border-radius: 999px; padding: 2px 9px; }
   .pk-agree { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
-  .pk-link { font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: var(--ls-label); color: var(--accent); text-decoration: none; }
-  .pk-link:hover { text-decoration: underline; }
   .pk-res { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); padding: 2px 8px; border-radius: 5px; background: var(--neutral-chip); color: var(--text-muted); }
   .pk-res.W { background: var(--good-dim); color: var(--good); }
   .pk-res.L { background: var(--bad-dim); color: var(--bad); }
@@ -4103,7 +4101,9 @@
   }
   /* Picks (Chris, Dec 1): leans told as a story; themes, then cards (scripts/picks_pages.py) */
   .pk-note { margin: 4px 0 12px; }
-  .pk-pills { flex-wrap: wrap; gap: 6px; width: auto; margin-bottom: 6px; }
+  .pk .pk-filters { display: flex; flex-direction: column; gap: 8px; margin: 4px 0 6px; padding: 0; background: none; border: 0; border-radius: 0; }
+  .pk-segrows { display: flex; flex-direction: column; gap: 8px; }
+  .pk-segrows[hidden], .pk-none[hidden] { display: none; }
   .pk-theme { margin-top: 22px; }
   .pk-theme[hidden], .pk-card[hidden] { display: none !important; }
   .pk-th { margin: 0; font-family: var(--ff-display); font-size: var(--fs-section); font-weight: var(--fw-section); color: var(--text); }
@@ -4120,8 +4120,6 @@
   .pk-why li::marker { color: var(--accent); }
   .pk-other { margin: 0; padding: 8px 10px; border-radius: 8px; background: var(--cell); font-size: var(--fs-price); color: var(--text-muted); }
   .pk-ol { display: block; margin-bottom: 2px; font-size: var(--fs-label); font-weight: var(--fw-label); letter-spacing: 0.6px; text-transform: uppercase; color: var(--text-muted); }
-  .pk-link { margin-top: auto; padding-top: 8px; border-top: 1px solid var(--border-soft); font-size: var(--fs-price); color: var(--accent); text-decoration: none; }
-  .pk-link:hover { text-decoration: underline; }
   /* every trend card grid (Matchup, Team, League Trends; matchup pages): 3 across on desktop, 2 on tablets, 1 on phones (Chris, Nov 30) */
   @media (max-width: 900px) { .tt-box .tt-cards, .tr-cards, .mt-grid, .mx-lgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 640px) { .tt-box .tt-cards, .tr-cards, .mt-grid, .mx-lgrid { grid-template-columns: 1fr; } }
