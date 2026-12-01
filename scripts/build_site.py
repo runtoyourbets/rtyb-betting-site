@@ -65,6 +65,8 @@ import league_trends  # noqa: E402
 import periods  # noqa: E402
 import picks  # noqa: E402
 import picks_v2  # noqa: E402
+import picks_pages  # noqa: E402
+
 import seo  # noqa: E402
 import daily  # noqa: E402
 import due_factor  # noqa: E402
@@ -1124,24 +1126,31 @@ def write_previews(template, now_utc):
             write_stub(preview.page_dir(key, day), target)
     for sp in sports.SPORTS:
         write_stub(f"{sp['slug']}/on-tap/", preview.page_dir(sp['key']))
-    if not sports.PICKS_LIVE:
-        write_picks_pages(bare)
+    write_picks_pages(bare, now_utc)
 
 
 PICKS_NONE = 'No picks posted at this time.'
 
 
-def write_picks_pages(bare):
-    """/{sport}/picks/ while sports.PICKS_LIVE is False (Chris, Nov 29: its
-    own page, not the Preview): the page head and "No picks posted at this
-    time." Out of the sitemap (noindex) until Picks goes live."""
+def write_picks_pages(bare, now_utc=None):
+    """/{sport}/picks/: while sports.PICKS_LIVE is False (Chris, Nov 29: its
+    own page, not the Preview) the page head and "No picks posted at this
+    time.", out of the sitemap (noindex); live, the day's leans by theme
+    (scripts/picks_pages.py, Chris, Dec 1)."""
+    now_utc = now_utc or datetime.now(timezone.utc)
+    S = leans = None
+    if sports.PICKS_LIVE:
+        S = front.load(now_utc)
+        leans = picks_pages.todays(sport_build.read_json(picks_v2.LOG_PATH, {}), now_utc)
     for sp in sports.SPORTS:
         h = sports.h1(sp, 'picks')
         meta = {'title': html_lib.escape(sports.page_title(h, daily=True, weekly=sp.get('schedule') == 'week')), 'h1': html_lib.escape(h),
                 'section': 'picks', 'desc': html_lib.escape(f"{sports.seo_name(sp)} picks from Run To Your Bets.")}
         body = f'<div class="pk-none"><p class="fr-empty">{PICKS_NONE}</p></div>'
+        if sports.PICKS_LIVE and S and sp['key'] in S:
+            body = picks_pages.sport_body(S[sp['key']], leans.get(sp['key']) or [])
         out = render_page(bare, 'sport', '', meta=meta, sport=sp, sport_body=body)
-        if 'name="robots"' not in out:
+        if not sports.PICKS_LIVE and 'name="robots"' not in out:
             out = out.replace('</title>', '</title>\n' + NOINDEX, 1)
         write_light(out, sports.picks_path(sp).strip('/') + '/')
 

@@ -361,9 +361,14 @@ def write_picks(template, nhl_data, logo_svg, body, now_utc=None):
     today = now_utc.astimezone(ET).date().isoformat()
     by_sport, _ = collect(template, nhl_data)
     status = [(sp,) + sport_status(sp, by_sport.get(sp['key'], {}), today) for sp in sports.LAUNCHED]
-    if not sports.PICKS_LIVE:   # the Premium shell; picks.build still keeps the log
+    if not sports.PICKS_LIVE:   # the shell: no picks posted
         body = picks_shell(now_utc)
-    html = page(sports.page_title(PICKS_H1, daily=True), 'Trend-based plays for the first quarter, half, period and inning, ranked by confidence, with every tier’s record public.',
+    else:   # the day's leans, a few per sport (scripts/picks_pages.py, Chris, Dec 1)
+        import picks_pages
+        import picks_v2
+        log = json.load(open(picks_v2.LOG_PATH, encoding='utf-8')) if os.path.exists(picks_v2.LOG_PATH) else {}
+        body = picks_pages.index_body(front.load(now_utc), picks_pages.todays(log, now_utc), now_utc)
+    html = page(sports.page_title(PICKS_H1, daily=True), 'Today’s leans by theme: the streaks, recent form and league trends that back a side in every game.',
                 body, status, depth='../', noindex=not sports.PICKS_LIVE, current='picks').replace('__LOGO_SVG__', logo_svg)
     os.makedirs(os.path.join(ROOT, 'picks'), exist_ok=True)
     with open(os.path.join(ROOT, 'picks', 'index.html'), 'w', encoding='utf-8') as f:

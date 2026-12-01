@@ -82,3 +82,29 @@ class ConfigTest(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class PagesTest(unittest.TestCase):
+    """The Picks pages (Chris, Dec 1): leans as stories by theme; Spot is off."""
+
+    def test_spot_is_off(self):
+        import picks_pages
+        self.assertNotIn('Spot', P.TAGS)
+        self.assertNotIn('Spot', [t for t, _, _ in picks_pages.THEMES])
+        self.assertIn('E6', R.get('drop_evidence') or [])
+
+    def test_only_narrated_leans_still_to_start(self):
+        import picks_pages
+        from datetime import datetime, timezone
+        now = datetime(2026, 12, 1, 15, 0, tzinfo=timezone.utc)
+        base = {'sport': 'nba', 'net': 5, 'agree': 3, 'status': 'pending', 'says': ['x']}
+        log = {'picks': {'a': dict(base, id='a', start='2026-12-02T00:00Z'),
+                         'b': dict(base, id='b', start='2026-12-01T14:00Z'),          # started
+                         'c': dict(base, id='c', start='2026-12-02T00:00Z', says=None)}}   # no narrative
+        self.assertEqual([p['id'] for p in picks_pages.todays(log, now)['nba']], ['a'])
+
+    def test_league_trend_sentences(self):
+        self.assertEqual(P.league_say({'title': 'Over: divisional games', 'w': 41, 'l': 24, 'rate': 0.63}),
+                         'League trend: divisional games have gone Over, 41-24 (63%) this season.')
+        self.assertEqual(P.league_say({'title': 'Fade big underdogs', 'w': 64, 'l': 19, 'rate': 0.77}),
+                         'League trend: fading big underdogs is 64-19 (77%) this season.')
