@@ -1151,7 +1151,9 @@ def hottest_trends(S, now_utc, root='', hub=False, early=False):
 
 # the Team Trends badges (assets/team_trends.js BADGE)
 TT_BADGE = {'fireworks': ('\U0001F3AF', 'Over Magnet'), 'lockdown': ('\U0001F9F1', 'Brick Wall'),
-            'steamroller': ('\U0001F4B0', 'Cash Cow'), 'dumpster_fire': ('\U0001F6A8', 'Fade Alert')}
+            'steamroller': ('\U0001F4B0', 'Cash Cow'), 'dumpster_fire': ('\U0001F6A8', 'Fade Alert'),
+            'trading_blows': ('\U0001F501', 'Trading Blows'), 'clean_sheet': ('\U0001F945', 'Clean Sheet'),
+            'knotted_up': ('\U0001FAA2', 'Knotted Up')}
 _HOT_PICKS = {}
 
 
@@ -1204,7 +1206,7 @@ def hot_matchup_card(sport, p, g, root, now, show_sport):
 def hot_team_card(sport, p, g, root, now, show_sport):
     icon, name = TT_BADGE.get(p['badge'], ('', p['badge']))
     c = {'seg': p['k'], 'mk': p['m']}
-    x = {'side': p['side']} if p.get('side') else {'label': p.get('word') or ''}
+    x = {'side': p['side']} if p.get('side') else {'label': (p.get('word') or '') + (f" {p['num']}" if p.get('m') in ('btts', 'ml3') and p.get('num') else '')}
     pr = f'{round(p["rate"] * 100)}% ({p["w"]}-{p["l"]})'
     tip = info_tip(name, tip_body(f'{name} · {p["split"]}', p.get('tip') or ''))
     return (f'<div class="st-card tr-card ht-card ht3" data-kind="team">{hot_kind_head(sport, "Team", show_sport, esc(icon + " " + name) + tip)}'

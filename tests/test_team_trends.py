@@ -164,3 +164,40 @@ class TeamTrendsTest(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+def nhl_season(rows):
+    """NHL 1st periods for team aaa (away): rows are (btts 'Y'/'N', tied True/False, tie units)."""
+    games = {}
+    for i, (btts, tied, tu) in enumerate(rows):
+        d = (date(2026, 10, 1) + timedelta(days=i * 2)).isoformat()
+        r = {'sc': [1, 1] if tied else [1, 0], 'su': 'T' if tied else 'W', 'btts': btts,
+             'u': {'btts': [0.9, -1] if btts == 'Y' else [-1, 0.9], 'ml3': [-1, -1, tu]}}
+        games[d] = [{'id': f'g{i}', 'away': 'aaa', 'home': 'bbb', 'state': 'final', 'start': d + 'T23:00:00Z', 'res': {'1q': r}}]
+    games['2026-11-30'] = [{'id': 'tonight', 'away': 'aaa', 'home': 'zzz', 'state': 'pre', 'start': '2026-11-30T23:00:00Z',
+                            'odds': {'1q': {'btts': {'yes': 150, 'no': -190}, 'ml3': {'away': 300, 'draw': 185, 'home': 120}}}}]
+    return games
+
+
+NHL_TIE_MK = [['1q', 'btts'], ['1q', 'ml3']]
+
+
+@unittest.skipUnless(shutil.which('node'), 'node is not installed')
+class NhlBadgesTest(unittest.TestCase):
+    """Chris, Dec 1: Trading Blows (BTTS Yes 70%+), Clean Sheet (BTTS No 70%+),
+    Knotted Up (40%+ tied, 8+ games, positive units at the tie price)."""
+
+    def test_trading_blows_and_clean_sheet(self):
+        c = run('nhl', nhl_season([('Y', False, -1)] * 8 + [('N', False, -1)] * 2), NHL_TIE_MK, win='season')
+        self.assertEqual([x['id'] for x in c if x['m'] == 'btts' and x['slug'] == 'aaa'], ['trading_blows'])
+        c = run('nhl', nhl_season([('N', False, -1)] * 8 + [('Y', False, -1)] * 2), NHL_TIE_MK, win='season')
+        x = [x for x in c if x['m'] == 'btts' and x['slug'] == 'aaa'][0]
+        self.assertEqual((x['id'], x['w'], x['l'], x['bet']), ('clean_sheet', 8, 2, 'N'))
+
+    def test_knotted_up_needs_40_percent_and_positive_units(self):
+        tied = [('N', True, 1.85)] * 4 + [('N', False, -1)] * 6   # 40% tied, +7.4 - 6 = +1.4u
+        self.assertEqual([x['id'] for x in run('nhl', nhl_season(tied), NHL_TIE_MK, win='season') if x['m'] == 'ml3'], ['knotted_up'])
+        cold = [('N', True, 1.0)] * 4 + [('N', False, -1)] * 6     # 40% tied, but -2u at short prices
+        self.assertEqual([x for x in run('nhl', nhl_season(cold), NHL_TIE_MK, win='season') if x['m'] == 'ml3'], [])
+        few = [('N', True, 1.85)] * 3 + [('N', False, -1)] * 4     # 7 games: under 8
+        self.assertEqual([x for x in run('nhl', nhl_season(few), NHL_TIE_MK, win='season') if x['m'] == 'ml3'], [])

@@ -23,7 +23,7 @@ var BUFFER = 12;   // candidates per kind, so the next moves up as games start
 // the Trends page's order (Chris, Dec 1: the cards match what each section shows first):
 // Matchup Trends by label (its pill order), then the rate; Team Trends by badge, then %, then units
 var MT_ORDER = ['fireworks', 'lockdown', 'heavyweights', 'dumpster_fire', 'mismatch', 'tug_of_war', 'stalemate'];
-var TT_ORDER = ['fireworks', 'lockdown', 'steamroller', 'dumpster_fire'];
+var TT_ORDER = ['fireworks', 'lockdown', 'steamroller', 'dumpster_fire', 'trading_blows', 'clean_sheet', 'knotted_up'];
 
 var input = C.readJson(process.argv[2], null);
 if (!input) { console.error('hot_trends: no input'); process.exit(1); }
@@ -63,7 +63,7 @@ var out = {};
       var b = E.bet(c);
       var bo = TT_ORDER.indexOf(c.id);
       tt.push({ id: c.g.id, k: c.k, m: c.m, badge: c.id, slug: c.slug, split: E.splitTag(c), w: c.w, l: c.l, rate: c.rate, units: c.units, ord: [bo === -1 ? 99 : bo, -c.rate, -c.units],
-        side: b.side, word: b.word, mkt: E.mktHead(c.k, c.m), tip: E.tipText(c) });
+        side: b.side, word: b.word, num: b.num, mkt: E.mktHead(c.k, c.m), tip: E.tipText(c) });
     });
     tt.sort(byOrd);
     out[sp.sport] = { matchup: mt.slice(0, BUFFER), team: tt.slice(0, BUFFER) };

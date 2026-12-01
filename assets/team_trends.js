@@ -28,13 +28,18 @@
   // Alert, Day Edge. ids stay the outcome's (fireworks = Over, lockdown =
   // Under, steamroller = covers / wins, dumpster_fire = fade); dow is the
   // day-of-week split
-  var BADGES = ['fireworks', 'lockdown', 'steamroller', 'dumpster_fire'];
+  var BADGES = ['fireworks', 'lockdown', 'steamroller', 'dumpster_fire', 'trading_blows', 'clean_sheet', 'knotted_up'];
   var BADGE = {
     fireworks: { icon: '🎯', name: 'Over Magnet' },
     lockdown: { icon: '🧱', name: 'Brick Wall' },
     steamroller: { icon: '💰', name: 'Cash Cow' },
-    dumpster_fire: { icon: '🚨', name: 'Fade Alert' }
+    dumpster_fire: { icon: '🚨', name: 'Fade Alert' },
+    // NHL (Chris, Dec 1): BTTS Yes / BTTS No / the 3-way tie
+    trading_blows: { icon: '🔁', name: 'Trading Blows' },
+    clean_sheet: { icon: '🥅', name: 'Clean Sheet' },
+    knotted_up: { icon: '🪢', name: 'Knotted Up' }
   };
+  var TIE_HI = 0.4, TIE_MIN = 8;   // Knotted Up: 40%+ of 1st periods tied, 8+ games (league ~34%)
   var SPLITS = ['dow'];
   var SPLIT = { dow: { icon: '📅', name: 'Day Edge' } };
   // the definition under the pills, for the picked badge
@@ -43,6 +48,9 @@
     lockdown: 'One team has gone Under (or NRFI) in 70% or more of its games in this market.',
     steamroller: 'One team has covered (or won, with positive units) in 70% or more of its games in this market.',
     dumpster_fire: 'One team has covered or won in 30% or fewer of its games in this market. The card backs its opponent.',
+    trading_blows: 'Both teams have scored in the 1st period in 70% or more of one team\u2019s games (BTTS Yes).',
+    clean_sheet: 'At least one team has been held scoreless in the 1st period in 70% or more of one team\u2019s games (BTTS No).',
+    knotted_up: 'One team\u2019s 1st period has ended tied in 40% or more of its games, with a profit at the tie price (3-Way).',
     dow: 'A team that hits 70% or more (or 30% or less) in this market on tonight’s day of the week.'
   };
   var DOW_PLURAL = ['Sundays', 'Mondays', 'Tuesdays', 'Wednesdays', 'Thursdays', 'Fridays', 'Saturdays'];
@@ -82,11 +90,11 @@
     function mktHead(k, m) {
       var t = segTag(k);
       if (m === 'total') return t + (k === 'game' && period ? ' Total' : ' O/U' + (D.sport === 'nhl' ? ' 1.5' : ''));
-      return t + ' ' + ({ ml: 'ML', ats: lineWord(), rfi: 'NRFI' }[m] || m);
+      return t + ' ' + ({ ml: 'ML', ats: lineWord(), rfi: 'NRFI', btts: 'BTTS', ml3: 'Tie (3-Way)' }[m] || m);
     }
     function mktName(k, m) {
       if (m === 'total') return k === 'game' && period ? 'Total' : D.sport === 'nhl' ? 'Total 1.5' : 'Total';
-      return { ml: 'Moneyline', ats: lineWord(), rfi: 'NRFI / YRFI' }[m] || m;
+      return { ml: 'Moneyline', ats: lineWord(), rfi: 'NRFI / YRFI', btts: 'BTTS', ml3: 'Tie \u00b7 3-Way' }[m] || m;
     }
     function segName(k) {
       if (k === 'game') return 'Game';
@@ -95,7 +103,7 @@
     }
     // the markets per segment: spread sports Spread + Total (no Moneyline)
     function mkts(k) {
-      var ok = period ? { ml: 1, ats: 1, total: 1, rfi: 1 } : { ats: 1, total: 1 }, order = period ? ['ml', 'ats', 'total', 'rfi'] : ['ats', 'total'];
+      var ok = period ? { ml: 1, ats: 1, total: 1, rfi: 1, btts: 1, ml3: 1 } : { ats: 1, total: 1 }, order = period ? ['ml', 'ats', 'total', 'rfi', 'btts', 'ml3'] : ['ats', 'total'];
       var have = {};
       (markets || []).forEach(function(x) { if (x[0] === k && ok[x[1]]) have[x[1]] = 1; });
       return order.filter(function(m) { return have[m]; });
@@ -137,6 +145,14 @@
         if ((r.rfi !== 'Y' && r.rfi !== 'N') || !u.rfi) return null;
         return { r: r.rfi === 'Y' ? 'W' : 'L', u: u.rfi[0] || 0, uf: u.rfi[1] || 0 };
       }
+      if (m === 'btts') {
+        if ((r.btts !== 'Y' && r.btts !== 'N') || !u.btts) return null;
+        return { r: r.btts === 'Y' ? 'W' : 'L', u: u.btts[0] || 0, uf: u.btts[1] || 0 };
+      }
+      if (m === 'ml3') {   // u.ml3: [away, home, tie]
+        if (!r.su || r.su === 'NA' || !u.ml3) return null;
+        return { r: r.su === 'T' || r.su === 'P' ? 'W' : 'L', u: u.ml3[2] || 0, uf: 0 };
+      }
       return null;
     }
     var SEQ = {};
@@ -173,6 +189,14 @@
     }
     function badgeOf(m, t) {
       if (t.rate == null) return null;
+      if (m === 'ml3') {   // Knotted Up: 40%+ tied, 8+ games, positive units at the tie price
+        return t.n >= TIE_MIN && t.rate >= TIE_HI && t.u > 0 ? { id: 'knotted_up', units: t.u, rate: t.rate, w: t.w, l: t.l } : null;
+      }
+      if (m === 'btts') {
+        if (t.rate >= HI) return { id: 'trading_blows', units: t.u, rate: t.rate, w: t.w, l: t.l };
+        if (t.rate <= LO) return { id: 'clean_sheet', units: t.uf, rate: 1 - t.rate, w: t.l, l: t.w };
+        return null;
+      }
       var pair = m === 'total' || m === 'rfi';
       if (t.rate >= HI) {
         if (m === 'ml' && !(t.u > 0)) return null;   // a moneyline win trend needs positive units
@@ -239,6 +263,14 @@
     // the bet: {side (a team) | null, kind (for the result), num, word}
     function bet(c) {
       var o = segOdds(c.g, c.k) || {}, pair = c.m === 'total' || c.m === 'rfi';
+      if (c.m === 'btts') {
+        var yes = c.id === 'trading_blows', bp = (o.btts || {})[yes ? 'yes' : 'no'];
+        return { side: null, kind: yes ? 'Y' : 'N', word: yes ? 'BTTS Yes' : 'BTTS No', num: typeof bp === 'number' ? price(bp) : '' };
+      }
+      if (c.m === 'ml3') {
+        var tp = (o.ml3 || {}).draw;
+        return { side: null, kind: 'T', word: 'Tie', num: typeof tp === 'number' ? price(tp) : '' };
+      }
       if (pair) {
         var over = c.id === 'fireworks';
         if (c.m === 'rfi') return { side: null, kind: over ? 'Y' : 'N', word: over ? 'YRFI' : 'NRFI', num: '' };
@@ -254,7 +286,8 @@
     function result(c) {
       var b = bet(c), r = segRes(c.g, c.k);
       if (c.g.state !== 'final' || !r || !r.sc || r.na) return null;
-      var v = c.m === 'ats' ? r.ats : c.m === 'ml' ? r.su : c.m === 'total' ? r.tot : r.rfi;
+      var v = c.m === 'ats' ? r.ats : c.m === 'ml' || c.m === 'ml3' ? r.su : c.m === 'total' ? r.tot : c.m === 'btts' ? r.btts : r.rfi;
+      if (c.m === 'ml3') return v === 'T' || v === 'P' ? 'hit' : v && v !== 'NA' ? 'miss' : null;
       if (!v || v === 'NA') return null;
       if ((c.m === 'ats' || c.m === 'ml') && b.side === 'home') v = flip(v);
       return v === b.kind ? 'hit' : v === 'T' || v === 'P' ? 'push' : 'miss';
@@ -270,6 +303,12 @@
         away: 'its road games this season', dog: 'its games as the underdog this season',
         rest: D.schedule === 'week' ? 'its games off a bye this season' : 'its games on no rest this season',
         dow: 'games played on ' + DOW_PLURAL[dow(dayOf(c.g))] + ' this season' }[c.w0];
+      if (c.id === 'trading_blows' || c.id === 'clean_sheet' || c.id === 'knotted_up') {
+        var seg = segName(c.k).toLowerCase();
+        var did = { trading_blows: 'seen both teams score in the ' + seg, clean_sheet: 'seen at least one team held scoreless in the ' + seg,
+          knotted_up: 'been tied after the ' + seg }[c.id];
+        return name + ' has ' + did + ' in ' + (c.id === 'knotted_up' ? '40%' : '70%') + ' or more of ' + games + '.';
+      }
       var lead = name + ' has ' + what + ' ' + mk + ' in ';
       return c.id === 'dumpster_fire' ? lead + '30% or fewer of ' + games + ', so the card backs the opponent.'
         : lead + '70% or more of ' + games + '.';
