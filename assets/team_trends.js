@@ -24,13 +24,14 @@
     nfl: { season: 5, last10: 0, split: 4, dow: 3 },
     ncaaf: { season: 4, last10: 0, split: 4, dow: 0 }
   };
-  // the five badges (Chris, Nov 30; names being settled: one place to change them).
-  // ids stay the outcome's (fireworks = Over, lockdown = Under, steamroller =
-  // covers / wins, dumpster_fire = fade); dow is the day-of-week split
+  // the five badges (Chris, Nov 30): Over Magnet, Brick Wall, Cash Cow, Fade
+  // Alert, Day Edge. ids stay the outcome's (fireworks = Over, lockdown =
+  // Under, steamroller = covers / wins, dumpster_fire = fade); dow is the
+  // day-of-week split
   var BADGES = ['fireworks', 'lockdown', 'steamroller', 'dumpster_fire'];
   var BADGE = {
-    fireworks: { icon: '🔥', name: 'Over Machine' },
-    lockdown: { icon: '🧊', name: 'Under Machine' },
+    fireworks: { icon: '🎯', name: 'Over Magnet' },
+    lockdown: { icon: '🧱', name: 'Brick Wall' },
     steamroller: { icon: '💰', name: 'Cash Cow' },
     dumpster_fire: { icon: '🚨', name: 'Fade Alert' }
   };
