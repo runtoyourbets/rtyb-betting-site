@@ -58,7 +58,7 @@
     fireworks: 'One team has gone Over (or YRFI) in 70% or more of its games in this market.',
     lockdown: 'One team has gone Under (or NRFI) in 70% or more of its games in this market.'
   };
-  var DOW_PLURAL = ['Sundays', 'Mondays', 'Tuesdays', 'Wednesdays', 'Thursdays', 'Fridays', 'Saturdays'];
+  var DOW_NAME = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];   // singular (Chris, Dec 1)
   var WIN_ORDER = { last10: 0, season: 1 };
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function(c) {
@@ -263,7 +263,7 @@
       if (w === 'last10') return 'Last 10';
       if (w === 'home') return 'Home';
       if (w === 'away') return 'Road';
-      return DOW_PLURAL[dow(dayOf(c.g))].slice(0, 3);
+      return DOW_NAME[dow(dayOf(c.g))].slice(0, 3);
     }
     // the bet: {side (a team) | null, kind (for the result), num, word}
     function bet(c) {
@@ -298,7 +298,7 @@
       return v === b.kind ? 'hit' : v === 'T' || v === 'P' ? 'push' : 'miss';
     }
     // the i: one plain sentence with the team's name (Chris, Dec 1), e.g. "Vegas Golden
-    // Knights has won the 1P ML in 70% or more of games played on Tuesdays this season."
+    // Knights has won the 1P ML in 70% or more of games played on Tuesday this season."
     function tipText(c) {
       var t = (D.teams || {})[c.slug] || {}, name = t.name || t.short || t.code || String(c.slug).toUpperCase();
       var mk = mktHead(c.k, c.m);
@@ -307,7 +307,7 @@
       var games = { season: 'its games this season', last10: 'its last 10 games', home: 'its home games this season',
         away: 'its road games this season', dog: 'its games as the underdog this season',
         rest: D.schedule === 'week' ? 'its games off a bye this season' : 'its games on no rest this season',
-        dow: 'games played on ' + DOW_PLURAL[dow(dayOf(c.g))] + ' this season' }[c.w0];
+        dow: 'games played on ' + DOW_NAME[dow(dayOf(c.g))] + ' this season' }[c.w0];
       if (c.id === 'trading_blows' || c.id === 'clean_sheet' || c.id === 'knotted_up') {
         var seg = segName(c.k).toLowerCase();
         var did = { trading_blows: 'seen both teams score in the ' + seg, clean_sheet: 'seen at least one team held scoreless in the ' + seg,
