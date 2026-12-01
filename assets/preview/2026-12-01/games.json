@@ -141,7 +141,7 @@
   "games": [
    {
     "label": "NCAAB · Southern Indiana at West Georgia · 11:00 AM ET",
-    "trends": 3,
+    "trends": 4,
     "value": "ncaab:401917906"
    },
    {
@@ -311,7 +311,7 @@
    },
    {
     "label": "NCAAB · New Haven at Delaware State · 7:30 PM ET",
-    "trends": 5,
+    "trends": 6,
     "value": "ncaab:401927343"
    },
    {
@@ -669,7 +669,7 @@
   "games": [
    {
     "label": "Southern Indiana at West Georgia · 11:00 AM ET",
-    "trends": 3,
+    "trends": 4,
     "value": "ncaab:401917906"
    },
    {
@@ -804,7 +804,7 @@
    },
    {
     "label": "New Haven at Delaware State · 7:30 PM ET",
-    "trends": 5,
+    "trends": 6,
     "value": "ncaab:401927343"
    },
    {
