@@ -79,7 +79,7 @@ TRIES = 3            # per bet type per run
 LOOKAHEAD_DAYS = 7   # games this far out get odds
 # sports that look further ahead (Chris, Nov 30 2026: college football's
 # next two weeks are on the board early); fetch_odds_theoddsapi.AHEAD matches
-AHEAD_DAYS = {'ncaaf': 14}
+AHEAD_DAYS = {'ncaaf': 14, 'nfl': 14}   # football: the week's lines as soon as books post them (Chris, Dec 1: NFL too)
 
 
 def ahead_days(sport):

@@ -26,7 +26,7 @@ Cadence (refresh.yml, every 10 minutes):
     show that starts in the next 36 hours
   every run: the closing capture, games starting in the next 20 minutes not
     pulled in the last 15
-  every run, sports in AHEAD (college football: 14 days): games past the 36
+  every run, sports in AHEAD (college football, NFL: 14 days): games past the 36
     hours not pulled in the last AHEAD_GAP (6 hours), from every book in
     BOOKS and the sport's LIVE_BOOKS (2 regions), so next week's lines are up
     as soon as the books post them
@@ -88,7 +88,7 @@ STATUS = os.path.join(A.OUT_DIR, 'status.json')
 BREAKS = os.path.join(A.OUT_DIR, 'breaks.json')
 UNABATED_DIR = os.path.join(A.ROOT, 'data_feed', 'unabated')
 LOOKAHEAD = timedelta(hours=36)
-AHEAD = {'ncaaf': timedelta(days=U.AHEAD_DAYS['ncaaf'])}   # sports that look further ahead
+AHEAD = {k: timedelta(days=n) for k, n in U.AHEAD_DAYS.items()}   # sports that look further ahead (college football, NFL)
 AHEAD_GAP = timedelta(hours=6)          # ...pulling games past LOOKAHEAD this often
 CLOSE_WINDOW = timedelta(minutes=20)   # the closing capture: games starting this soon...
 CLOSE_GAP = timedelta(minutes=15)      # ...not pulled this recently

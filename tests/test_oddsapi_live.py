@@ -215,10 +215,11 @@ class CollegeFootballAhead(unittest.TestCase):
     """Chris, Nov 30 2026: college football's next two weeks get odds as soon
     as the books post them (every 6 hours, every book), not 36 hours out."""
 
-    def test_window_is_two_weeks_for_college_football_only(self):
-        self.assertEqual(F.window('ncaaf'), timedelta(days=14))
-        self.assertEqual(U.ahead_days('ncaaf'), 14)
-        for sport in ('nfl', 'nba', 'ncaab', 'nhl'):
+    def test_window_is_two_weeks_for_football_only(self):
+        for sport in ('ncaaf', 'nfl'):   # Chris, Dec 1: the NFL's Game lines too
+            self.assertEqual(F.window(sport), timedelta(days=14))
+            self.assertEqual(U.ahead_days(sport), 14)
+        for sport in ('nba', 'ncaab', 'nhl'):
             self.assertEqual(F.window(sport), F.LOOKAHEAD)
             self.assertEqual(U.ahead_days(sport), U.LOOKAHEAD_DAYS)
 
