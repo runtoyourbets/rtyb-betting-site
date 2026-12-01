@@ -226,7 +226,8 @@ def game_lined(sport, g, k=None):
     if sport.doc.get('sportType') == 'baseball':
         keys = ['1i', 'f5']
     for x in keys:
-        o = (g.get('odds') or {}).get(x) or {}
+        # full game / 2nd half lines live in g['fo'] (Chris, Dec 1: Game trends reach the index)
+        o = ((g.get('fo') if x in ('game', '2h') else g.get('odds')) or {}).get(x) or {}
         for v in o.values():
             if v is not None and (not isinstance(v, dict) or any(y is not None for y in v.values())):
                 return True
@@ -990,7 +991,7 @@ def trend_card(sport, c, by_id, root, now, show_sport, hidden=False, xs=None):
             f'<div class="tr-rows">{rows}</div></div>')
 
 
-def hot_cards(S, now_utc, bar=True, day=None, left=False):
+def hot_cards(S, now_utc, bar=True, day=None, left=False, by_pct=False):
     """[(sport, card, by_id, rows)] in order: cards with a game today (ET)
     or live now, rows for today's games only; no 3-way ML; a 55%+ win rate
     (TREND_MIN_RATE); ranked by season
@@ -1000,7 +1001,8 @@ def hot_cards(S, now_utc, bar=True, day=None, left=False):
     already shown above it is skipped. The first 3 never repeat a sport +
     market; the next card moves up. day: that day's cards instead of
     today's (football: none; its week counts today). left: rows only for
-    games still to start."""
+    games still to start. by_pct: rank (and keep mirrors / repeats) by
+    win rate, then units, as the Trends page opens (Chris, Dec 1)."""
     today = day or now_utc.astimezone(ET).date().isoformat()
     found = []
     for sport in S.values():
@@ -1017,7 +1019,10 @@ def hot_cards(S, now_utc, bar=True, day=None, left=False):
             xs = today_rows(sport, c, by_id, today, now_utc, left)
             if xs:
                 found.append((sport, c, by_id, xs))
-    found.sort(key=lambda f: (-f[1]['units'], -(f[1]['rate'] - f[1]['base']), f[1]['id']))
+    if by_pct:
+        found.sort(key=lambda f: (-f[1]['rate'], -f[1]['units'], f[1]['id']))
+    else:
+        found.sort(key=lambda f: (-f[1]['units'], -(f[1]['rate'] - f[1]['base']), f[1]['id']))
     kept, shown, mirrors = [], set(), set()
     for f in found:
         bets = {bet_key(f[0], f[1], x) for x in f[3]}
@@ -1234,7 +1239,7 @@ def hot3_pane(S, picks, now_utc, root, show_sport, league=None):
         g = by[sport.key].get(str(p['id']))
         if g:
             cards.append(hot_team_card(sport, p, g, root, now_utc, show_sport))
-    league = hot_cards(S, now_utc, left=True) if league is None else league
+    league = hot_cards(S, now_utc, left=True, by_pct=True) if league is None else league
     league = [f for f in league if f[1].get('seg') != '2h']   # no 2nd Half trends in the cards (Chris, Dec 1)
     # by %, then units, as the Trends page opens (Chris, Dec 1)
     league = sorted(league, key=lambda f: (-(f[1].get('rate') or 0), -(f[1].get('units') or 0)))
@@ -1712,13 +1717,12 @@ def trends_index_body(S, now_utc, root='../'):
     out, today = '', index_day(now_utc)
     for sport in S.values():
         games = index_games(sport, now_utc)
-        ids, day = {str(g['id']) for _, g in games}, games[0][0] if games else None
+        day = games[0][0] if games else None
         found = []
         if games:
-            for sp, c, b, xs in hot_cards({sport.key: sport}, now_utc, bar=False, day=None if sport.weekly else day, left=sport.weekly):
-                xs = [x for x in xs if str(x['id']) in ids]
-                if xs:
-                    found.append((sp, c, b, xs))
+            # the whole day's (football: week's) games, as the Matchup and Team picks
+            # and the Trends page, not only the 3 shown on /odds/ (Chris, Dec 1)
+            found = list(hot_cards({sport.key: sport}, now_utc, bar=False, day=None if sport.weekly else day, left=sport.weekly, by_pct=True))
         found.sort(key=lambda f: -f[1]['units'])
         # 1 Matchup, 1 Team, 1 League Trend (Chris, Dec 1), as Hottest Trends
         pane = hot3_pane({sport.key: sport}, hot_picks({sport.key: sport}, now_utc), now_utc, root, False, league=found) if games else ''

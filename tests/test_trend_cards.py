@@ -69,3 +69,22 @@ class HottestTrendsTest(unittest.TestCase):
     def test_one_of_each_kind(self):
         self.assertIn("['matchup', 'team', 'league'].forEach", front.FRONT_JS)
         self.assertIn('data-hot3', front.FRONT_JS)
+
+
+class LeaguePickTest(unittest.TestCase):
+    """Chris, Dec 1: the index's League card matches the Trends page: Game
+    trends qualify (their lines are in g['fo']) and repeats are judged by %."""
+
+    def test_full_game_lines_count(self):
+        sp = _Sport('nhl')
+        sp.doc, sp.seg_keys = {}, (lambda: ['1p'])
+        self.assertTrue(front.game_lined(sp, G, 'game'))
+        self.assertTrue(front.game_lined(sp, G, '1p'))
+        self.assertFalse(front.game_lined(sp, {'odds': G['odds']}, 'game'))
+
+    def test_pct_order(self):
+        import inspect
+        src = inspect.getsource(front.hot_cards)
+        self.assertIn("by_pct", src)
+        self.assertIn('by_pct=True', inspect.getsource(front.hot3_pane))
+        self.assertIn('by_pct=True', inspect.getsource(front.trends_index_body))
