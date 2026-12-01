@@ -1559,7 +1559,7 @@ __THEME_HEAD__
   .tr-filters .tr-frow { display: flex; flex-wrap: wrap; gap: 6px; width: auto; max-width: 100%; margin: 0; }
   .tr-filters .tr-frow::-webkit-scrollbar { display: none; }
   .tr-frow .seg-btn { flex: none; white-space: nowrap; }
-  .tr-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 10px; margin-top: 12px; }
+  .tr-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
   .tr-card { background: var(--panel); border: 1px solid var(--card-border); border-radius: var(--card-radius); padding: var(--card-pad); min-width: 0; }
   .tr-card[hidden] { display: none; }
   .tr-show-all.tr-ph-only { display: none; }
@@ -1615,7 +1615,7 @@ __THEME_HEAD__
   .tr-bet { display: inline-flex; align-items: center; gap: 4px; font-weight: var(--fw-body); white-space: nowrap; }
   .tr-more { margin-top: 10px; background: none; border: 1px solid var(--border); border-radius: 8px; padding: 7px 14px; color: var(--accent); font-weight: var(--fw-body); cursor: pointer; }
   /* Matchup Trends (option A): one card per game, two across on desktop */
-  .mt-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 10px; align-items: start; }
+  .mt-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 10px; align-items: start; }
   /* Matchup Trends grouped by label: the chip, its "i", the count */
   .mt-grp + .mt-grp { margin-top: 22px; }
   .mt-ghd { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -3810,7 +3810,7 @@ __THEME_HEAD__
   .mx-tsub:first-of-type { margin-top: 0; }
   .mx-h3 { margin: 0; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: var(--ls-label); color: var(--text-muted); }
   .mx-tn { margin: 0; font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); color: var(--text); }
-  .mx-lgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+  .mx-lgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
   .mx-lt { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
   .mx-ltr { margin: 0; font-family: var(--ff-body); font-size: var(--fs-body); color: var(--text); }
   .mx-ltc { display: flex; flex-direction: column; gap: 6px; }
@@ -4075,6 +4075,9 @@ __THEME_HEAD__
     .mx-bigtbl td.mx-big .cell.mx-bigc { flex-direction: column; gap: 2px; }
     .mx-bigbk img { width: 18px; height: 18px; }
   }
+  /* every trend card grid (Matchup, Team, League Trends; matchup pages): 3 across on desktop, 2 on tablets, 1 on phones (Chris, Nov 30) */
+  @media (max-width: 900px) { .tt-box .tt-cards, .tr-cards, .mt-grid, .mx-lgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .tt-box .tt-cards, .tr-cards, .mt-grid, .mx-lgrid { grid-template-columns: 1fr; } }
 </style>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
