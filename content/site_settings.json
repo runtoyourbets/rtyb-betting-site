@@ -130,7 +130,7 @@
   ],
   "switches": {
     "PREVIEW_LIVE": true,
-    "PICKS_LIVE": false,
+    "PICKS_LIVE": true,
     "FOOTER": "everywhere",
     "ADS_ON": false
   },

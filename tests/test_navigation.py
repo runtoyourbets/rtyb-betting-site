@@ -24,7 +24,7 @@ class NavTest(unittest.TestCase):
     def test_picks_link_everywhere(self):
         # Picks shows in every menu (gold, except the white pills inside an
         # opened sport in the phone menu); its own pages, never Preview (Chris, Nov 29)
-        self.assertFalse(sports.PICKS_LIVE)
+        self.assertTrue(sports.PICKS_LIVE)   # the Picks pages are live (Chris, Dec 1)
         html = nav.header('', status())
         self.assertIn('class="hn-link hn-gold" href="picks/">Picks', html)
         self.assertIn('class="hm-pill" href="nhl/picks/">Picks', html)
