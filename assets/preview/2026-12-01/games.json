@@ -141,7 +141,7 @@
   "games": [
    {
     "label": "NCAAB · Southern Indiana at West Georgia · 11:00 AM ET",
-    "trends": 5,
+    "trends": 3,
     "value": "ncaab:401917906"
    },
    {
@@ -196,7 +196,7 @@
    },
    {
     "label": "NCAAB · Auburn at Clemson · 7:00 PM ET",
-    "trends": 5,
+    "trends": 6,
     "value": "ncaab:401918077"
    },
    {
@@ -221,7 +221,7 @@
    },
    {
     "label": "NCAAB · Furman at Troy · 7:00 PM ET",
-    "trends": 4,
+    "trends": 3,
     "value": "ncaab:401926114"
    },
    {
@@ -296,7 +296,7 @@
    },
    {
     "label": "NBA · Atlanta Hawks at Miami Heat · 7:30 PM ET",
-    "trends": 17,
+    "trends": 16,
     "value": "nba:401910070"
    },
    {
@@ -311,7 +311,7 @@
    },
    {
     "label": "NCAAB · New Haven at Delaware State · 7:30 PM ET",
-    "trends": 7,
+    "trends": 5,
     "value": "ncaab:401927343"
    },
    {
@@ -381,7 +381,7 @@
    },
    {
     "label": "NBA · Toronto Raptors at Houston Rockets · 8:30 PM ET",
-    "trends": 18,
+    "trends": 19,
     "value": "nba:401910072"
    },
    {
@@ -391,7 +391,7 @@
    },
    {
     "label": "NCAAB · Denver at Air Force · 9:00 PM ET",
-    "trends": 6,
+    "trends": 4,
     "value": "ncaab:401911339"
    },
    {
@@ -406,7 +406,7 @@
    },
    {
     "label": "NCAAB · Portland at UC Davis · 9:00 PM ET",
-    "trends": 6,
+    "trends": 7,
     "value": "ncaab:401911525"
    },
    {
@@ -441,7 +441,7 @@
    },
    {
     "label": "NCAAB · Duke at Florida · 9:30 PM ET",
-    "trends": 5,
+    "trends": 6,
     "value": "ncaab:401906775"
    },
    {
@@ -525,7 +525,7 @@
    },
    {
     "label": "Atlanta Hawks at Miami Heat · 7:30 PM ET",
-    "trends": 17,
+    "trends": 16,
     "value": "nba:401910070"
    },
    {
@@ -535,7 +535,7 @@
    },
    {
     "label": "Toronto Raptors at Houston Rockets · 8:30 PM ET",
-    "trends": 18,
+    "trends": 19,
     "value": "nba:401910072"
    },
    {
@@ -669,7 +669,7 @@
   "games": [
    {
     "label": "Southern Indiana at West Georgia · 11:00 AM ET",
-    "trends": 5,
+    "trends": 3,
     "value": "ncaab:401917906"
    },
    {
@@ -699,7 +699,7 @@
    },
    {
     "label": "Auburn at Clemson · 7:00 PM ET",
-    "trends": 5,
+    "trends": 6,
     "value": "ncaab:401918077"
    },
    {
@@ -724,7 +724,7 @@
    },
    {
     "label": "Furman at Troy · 7:00 PM ET",
-    "trends": 4,
+    "trends": 3,
     "value": "ncaab:401926114"
    },
    {
@@ -804,7 +804,7 @@
    },
    {
     "label": "New Haven at Delaware State · 7:30 PM ET",
-    "trends": 7,
+    "trends": 5,
     "value": "ncaab:401927343"
    },
    {
@@ -859,7 +859,7 @@
    },
    {
     "label": "Denver at Air Force · 9:00 PM ET",
-    "trends": 6,
+    "trends": 4,
     "value": "ncaab:401911339"
    },
    {
@@ -874,7 +874,7 @@
    },
    {
     "label": "Portland at UC Davis · 9:00 PM ET",
-    "trends": 6,
+    "trends": 7,
     "value": "ncaab:401911525"
    },
    {
@@ -909,7 +909,7 @@
    },
    {
     "label": "Duke at Florida · 9:30 PM ET",
-    "trends": 5,
+    "trends": 6,
     "value": "ncaab:401906775"
    },
    {
@@ -934,7 +934,7 @@
    }
   ],
   "lead": "ncaab:401912712",
-  "motd": "ncaab:401927343"
+  "motd": "ncaab:401911525"
  },
  "ncaaf": {
   "codes": [
