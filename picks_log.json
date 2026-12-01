@@ -20687,10 +20687,10 @@
     "market": "ml",
     "side": "away",
     "line": null,
-    "price": 235,
+    "price": 215,
     "title": "South Carolina 1H ML",
-    "est": 0.3598,
-    "edge": 0.0613,
+    "est": 0.3752,
+    "edge": 0.0577,
     "agree": 2,
     "sample": 7,
     "tier": "C",
@@ -20714,6 +20714,56 @@
     "status": "pending",
     "units": null,
     "streakTeamName": "South Carolina"
+   },
+   {
+    "id": "nba|401910072|1h|total|over",
+    "game": "nba|401910072",
+    "date": "2026-12-01",
+    "sport": "nba",
+    "label": "NBA",
+    "slug": "nba",
+    "start": "2026-12-02T01:30Z",
+    "seg": "1h",
+    "segTag": "1H",
+    "matchup": "Raptors @ Rockets",
+    "href": "nba/matchups/",
+    "market": "total",
+    "side": "over",
+    "line": 103.5,
+    "price": -110,
+    "title": "1H Over 103.5",
+    "est": 0.5793,
+    "edge": 0.0555,
+    "agree": 5,
+    "sample": 21,
+    "tier": "B",
+    "tags": [
+     "Over Lover"
+    ],
+    "streak": 3,
+    "streakTeam": "hou",
+    "angles": [
+     [
+      "Rockets 1H overs, last 8 (103.5)",
+      "7-1"
+     ],
+     [
+      "Rockets 1H overs at home (103.5)",
+      "10-2"
+     ],
+     [
+      "Rockets 1H overs, season (103.5)",
+      "16-5"
+     ],
+     [
+      "Raptors 1H overs on the road (103.5)",
+      "6-2"
+     ]
+    ],
+    "info": "Avg 1H total in their games: Rockets 109.0 \u00b7 Raptors 110.9",
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "Rockets"
    },
    {
     "id": "nhl|2026020438|1p|ml|home",
@@ -20764,48 +20814,6 @@
     "status": "pending",
     "units": null,
     "streakTeamName": "NY Islanders"
-   },
-   {
-    "id": "ncaab|401909731|1h|ml|away",
-    "game": "ncaab|401909731",
-    "date": "2026-12-01",
-    "sport": "ncaab",
-    "label": "NCAAB",
-    "slug": "college-basketball",
-    "start": "2026-12-02T02:00Z",
-    "seg": "1h",
-    "segTag": "1H",
-    "matchup": "Wake Forest @ LSU",
-    "href": "college-basketball/matchups/",
-    "market": "ml",
-    "side": "away",
-    "line": null,
-    "price": 250,
-    "title": "Wake Forest 1H ML",
-    "est": 0.3401,
-    "edge": 0.0544,
-    "agree": 2,
-    "sample": 8,
-    "tier": "C",
-    "tags": [
-     "Dog Hunter"
-    ],
-    "streak": -1,
-    "streakTeam": "wake-forest-demon-deacons",
-    "angles": [
-     [
-      "Wake Forest 1H ML, season",
-      "6-2"
-     ],
-     [
-      "Wake Forest 1H ML, last 8",
-      "6-2"
-     ]
-    ],
-    "info": null,
-    "status": "pending",
-    "units": null,
-    "streakTeamName": "Wake Forest"
    }
   ]
  }
