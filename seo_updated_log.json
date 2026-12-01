@@ -4,12 +4,12 @@
   "updated": "2026-11-22T23:33:26Z"
  },
  "nba": {
-  "hash": "92e13f4ddd5fde32ad8522a1c930252d958001b6",
-  "updated": "2026-12-01T01:01:15Z"
+  "hash": "9efb08360e5fe13892eb363a2e198d27edd37a1e",
+  "updated": "2026-12-01T01:22:58Z"
  },
  "ncaab": {
-  "hash": "8e14d46725271476b2ef53af551876290a967493",
-  "updated": "2026-12-01T00:38:54Z"
+  "hash": "5db76a676b7d535ef4f46f2a6f327a020979d1cc",
+  "updated": "2026-12-01T01:22:58Z"
  },
  "ncaaf": {
   "hash": "4b6f19a6c2da563b4c659064611e1098a59da517",
@@ -20,17 +20,17 @@
   "updated": "2026-11-30T03:02:34Z"
  },
  "nhl": {
-  "hash": "4e229105e537d3c0855e63e50c78e0725cd42835",
-  "updated": "2026-12-01T01:01:15Z"
+  "hash": "c780044b9641b0dcf5c43753d3d8e19551306410",
+  "updated": "2026-12-01T01:22:58Z"
  },
  "pages": {
   "/": {
-   "hash": "d358165752e0397516be30d211492d3365c83237",
-   "updated": "2026-12-01T01:01:15Z"
+   "hash": "2f8798bf554c09373d3974b806d91c1f24a5809b",
+   "updated": "2026-12-01T01:22:58Z"
   },
   "college-basketball/": {
-   "hash": "1a2301316c964e7710e51fd71a505aebfb59b970",
-   "updated": "2026-12-01T01:01:15Z"
+   "hash": "4c55c938ab45896de93d681cabfa7648590eec5a",
+   "updated": "2026-12-01T01:22:58Z"
   },
   "college-football/": {
    "hash": "6d98544cf7c5ec03fae88362478baee2481288d0",
@@ -41,16 +41,16 @@
    "updated": "2026-12-01T00:24:32Z"
   },
   "nba/": {
-   "hash": "5ddd3915b2f549b46f66ec23cbade5247d03822a",
-   "updated": "2026-12-01T01:01:15Z"
+   "hash": "6cc5e1a9941893e8d5965510b83d1162ace7352f",
+   "updated": "2026-12-01T01:22:58Z"
   },
   "nfl/": {
-   "hash": "39116086fd809622adf74ade5c07f48c3e5283e7",
-   "updated": "2026-12-01T01:01:15Z"
+   "hash": "50d0f2c21ee783602e40cefbde41fd601426b0b8",
+   "updated": "2026-12-01T01:22:58Z"
   },
   "nhl/": {
-   "hash": "d0896f01d075bbf406c7c7de2704e01c5e9b8597",
-   "updated": "2026-12-01T01:01:15Z"
+   "hash": "e8e1903bf3a04447790c016e09dcdbf05d7f3173",
+   "updated": "2026-12-01T01:22:58Z"
   },
   "wnba/": {
    "hash": "2a0345b4a8b164e43ae0c3622d9ebe78aa350499",

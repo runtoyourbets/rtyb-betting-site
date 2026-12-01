@@ -19823,8 +19823,8 @@
      ]
     ],
     "info": null,
-    "status": "pending",
-    "units": null,
+    "status": "P",
+    "units": 0.0,
     "streakTeamName": "Lakers"
    },
    {
@@ -19870,8 +19870,8 @@
      ]
     ],
     "info": "Lakers avg 1Q margin on the road: +8.2",
-    "status": "pending",
-    "units": null,
+    "status": "W",
+    "units": 0.9524,
     "streakTeamName": "Lakers"
    },
    {
@@ -20156,8 +20156,8 @@
      ]
     ],
     "info": "Avg 1Q total in their games: Nets 56.3 \u00b7 Thunder 56.4",
-    "status": "pending",
-    "units": null,
+    "status": "W",
+    "units": 0.9804,
     "streakTeamName": "Thunder"
    },
    {
