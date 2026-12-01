@@ -25,8 +25,8 @@
  },
  "pages": {
   "/": {
-   "hash": "a92157296a8e2e5be582b36c5e624a6721916483",
-   "updated": "2026-12-01T06:42:32Z"
+   "hash": "7e8104227a54ebf3b472f645733d89b7ea59b541",
+   "updated": "2026-12-01T07:03:22Z"
   },
   "college-basketball/": {
    "hash": "b71e12836201e1fe5636d5e9bdb149e9bb60d0f9",
@@ -49,8 +49,8 @@
    "updated": "2026-12-01T06:21:22Z"
   },
   "nhl/": {
-   "hash": "c5c9bd23dd0c0c407a8e2ade9b60e6f81abb9213",
-   "updated": "2026-12-01T06:42:32Z"
+   "hash": "c40e4df120c0f0c0be5946505e57287f0c87cc7f",
+   "updated": "2026-12-01T07:03:22Z"
   },
   "wnba/": {
    "hash": "23a0d0dfbfce7aa8edc6fcc28851af857a761174",
