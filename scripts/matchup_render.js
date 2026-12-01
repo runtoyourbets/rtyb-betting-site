@@ -655,7 +655,7 @@
           var run = m === 'ml3' ? null : streakOf(seq), n = 0;
           if (m === 'ml3') { for (var i = seq.length - 1; i >= 0 && (seq[i] === 'T' || seq[i] === 'P'); i--) n++; }
           var stN = m === 'ml3' ? n : run ? run.n : 0;
-          lines.push({ rate: ln.rate, html: '<li class="mx-tline">' + teamChip(ctx, slug, 18) +
+          lines.push({ rate: ln.rate, slug: slug, word: sideWords(ctx, k, m, ln.kind), pct: pct0(pr), rec: px + '-' + (ln.y - px), html: '<li class="mx-tline">' + teamChip(ctx, slug, 18) +
             '<span class="mx-tw">' + esc(sideWords(ctx, k, m, ln.kind)) + '</span><span class="mx-tp">' + pct0(pr) + ' <span class="mx-rec nw">(' + px + '-' + (ln.y - px) + ')</span></span>' +
             (stN >= 3 ? '<span class="mt-streak ' + heatCls(stN) + '">' + stN + ' straight</span>' : '') + '</li>' });
         });
@@ -1401,7 +1401,7 @@
     register: register, page: page, teamSeqs: teamSeqs, leanOf: leanOf, matchupTrends: matchupTrends, leagueTrends: leagueTrends, liveText: liveText, SHOW_LIVE: SHOW_LIVE, segScore: segScore, pairUrl: pairUrl, teamSlug: teamSlug, WINDOW_BACK_DAYS: WINDOW_BACK, WINDOW_AHEAD_DAYS: WINDOW_AHEAD
   };
   // the team pages' renderer (scripts/team_render.js) builds on these: one set of components, no copies
-  API.internals = { ttOf: ttOf, ttHelpers: ttHelpers, lineAbbr: lineAbbr, minEdge: minEdge, bet: bet, agg: agg, teamFinals: teamFinals, recordHtml: recordHtml, unitsHtml: unitsHtml, teamChip: teamChip, pillTeam: pillTeam,
+  API.internals = { matchupTrends: matchupTrends, ttOf: ttOf, ttHelpers: ttHelpers, lineAbbr: lineAbbr, minEdge: minEdge, bet: bet, agg: agg, teamFinals: teamFinals, recordHtml: recordHtml, unitsHtml: unitsHtml, teamChip: teamChip, pillTeam: pillTeam,
     heatCls: heatCls, stkWhat: stkWhat, oddsGame: oddsGame, ogBlock: ogBlock, sideVal: sideVal, lineTxt: lineTxt, oddsCell: oddsCell, bestBook: bestBook,
     bookLogo: bookLogo, resultCell: resultCell, marketCell: marketCell, logMarkets: logMarkets, colName: colName, starterRows: starterRows,
     starterOf: starterOf, pctTxt: pctTxt, ordinal: ordinal, leagueRank: leagueRank, scoring: scoring, num1: num1, sgn1: sgn1, signed: signed,

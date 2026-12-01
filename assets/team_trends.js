@@ -259,7 +259,7 @@
       return v === b.kind ? 'hit' : v === 'T' || v === 'P' ? 'push' : 'miss';
     }
     function tipText(c) {
-      var mk = mktHead(c.k, c.m), code = c.code || c.slug.toUpperCase();
+      var mk = mktHead(c.k, c.m), code = c.code || ((D.teams || {})[c.slug] || {}).code || String(c.slug).toUpperCase();   // the team's code (college slugs are long)
       var what = { fireworks: 'gone ' + (c.m === 'rfi' ? 'YRFI' : 'Over'), lockdown: 'gone ' + (c.m === 'rfi' ? 'NRFI' : 'Under'),
         steamroller: c.m === 'ml' ? 'won (with positive units)' : 'covered', dumpster_fire: c.m === 'ml' ? 'won' : 'covered' }[c.id];
       var rule = c.id === 'dumpster_fire' ? code + ' has ' + what + ' the ' + mk + ' in 30% or fewer of these games, so the card backs the opponent.'

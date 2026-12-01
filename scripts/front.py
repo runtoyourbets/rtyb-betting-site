@@ -1113,20 +1113,128 @@ def next_trend_day(S, now_utc):
 
 
 def hottest_trends(S, now_utc, root='', hub=False, early=False):
-    """Home: All · each sport pills (Chris, Nov 29), 3 cards each (All:
-    the strongest across the sports); a hub: its own."""
-    if hub or len(S) < 2:
+    """Home: All · each sport pills; every pane one Matchup Trend, one Team
+    Trend and one League Trend (Chris, Nov 30), the best of each whose game
+    hasn't started (All: across the sports). A hub: its own three. A hub in
+    its first 21 days keeps the This season / Last season League cards."""
+    if hub and early:
         return hot_block(S, now_utc, root, hub, early)
-    blocks = [('all', None, hot_block(S, now_utc, root, False, early, pane=True))]
+    picks = hot_picks(S, now_utc)
+    if hub or len(S) < 2:
+        body = hot3_pane(S, picks, now_utc, root, show_sport=not hub)
+        if not body:
+            return ''
+        href = root + (next(iter(S.values())).trends_page if hub and S else 'trends/')
+        sp = next(iter(S.values())) if S else None
+        return (f'<section class="fr-sec" id="trends"><div class="fr-head fr-stack"><h2>Hottest Trends</h2></div>{body}'
+                f'<div class="fr-links">{more_link(href, f"More {esc(sp.label)} Trends" if hub and sp else "More trends")}</div></section>')
+    blocks = [('all', None, hot3_pane(S, picks, now_utc, root, True))]
     for key, sport in S.items():
-        h = hot_block({key: sport}, now_utc, root, False, early, pane=True, href=root + sport.trends_page, more=f'More {esc(sport.label)} Trends')
+        h = hot3_pane({key: sport}, picks, now_utc, root, False)
         if h:
-            blocks.append((key, sport, h))
+            blocks.append((key, sport, h + f'<div class="fr-links">{more_link(root + sport.trends_page, f"More {esc(sport.label)} Trends")}</div>'))
     if not blocks[0][2]:
         return ''
+    blocks[0] = ('all', None, blocks[0][2] + f'<div class="fr-links">{more_link(root + "trends/", "More trends")}</div>')
     tabs = pills('Sport', [('all', 'All')] + [(k, sp.label, icons.sport_icon(sp.sp)) for k, sp, _ in blocks[1:]])
     panes = ''.join(f'<div data-pane="{k}"{"" if k == "all" else " data-only hidden"}>{h}</div>' for k, _, h in blocks)
     return f'<section class="fr-sec" id="trends"><div class="fr-head fr-stack"><h2>Hottest Trends</h2></div>{tabs}{panes}</section>'
+
+
+# the Team Trends badges (assets/team_trends.js BADGE)
+TT_BADGE = {'fireworks': ('\U0001F3AF', 'Over Magnet'), 'lockdown': ('\U0001F9F1', 'Brick Wall'),
+            'steamroller': ('\U0001F4B0', 'Cash Cow'), 'dumpster_fire': ('\U0001F6A8', 'Fade Alert')}
+_HOT_PICKS = {}
+
+
+def hot_picks(S, now_utc):
+    """{sport key: {matchup: [...], team: [...]}} from scripts/hot_trends.js
+    (the Trends pages' Matchup and Team Trends), best first; {} if Node fails."""
+    import subprocess
+    import tempfile
+    todo = [sp for k, sp in S.items() if k not in _HOT_PICKS]
+    if todo:
+        today = now_utc.astimezone(ET).date().isoformat()
+        inp = {'sports': [{'sport': sp.key, 'slug': sp.sp['slug'], 'label': sp.label, 'weekly': sp.weekly, 'today': today,
+                           'now': int(now_utc.timestamp() * 1000),
+                           'dataFile': os.path.join(ROOT, sp.sp['slug'], 'sport.json' if sp.key == 'nhl' else 'data.json')} for sp in todo]}
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                src, dst = os.path.join(tmp, 'in.json'), os.path.join(tmp, 'out.json')
+                with open(src, 'w', encoding='utf-8') as f:
+                    json.dump(inp, f)
+                run = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'hot_trends.js'), src, dst], capture_output=True, text=True)
+                if run.returncode:
+                    print(f'hot_trends: {run.stderr[-500:]}')
+                with open(dst, encoding='utf-8') as f:
+                    got = json.load(f)
+        except Exception as e:   # the League cards still show
+            print(f'hot_trends skipped: {e}')
+            got = {}
+        for sp in todo:
+            _HOT_PICKS[sp.key] = got.get(sp.key) or {'matchup': [], 'team': []}
+    return {k: _HOT_PICKS.get(k) or {'matchup': [], 'team': []} for k in S}
+
+
+def hot_kind_head(sport, kind, show_sport):
+    sp = f'{icons.sport_icon(sport.sp)}{esc(sport.label)} &middot; ' if show_sport else ''
+    return f'<div class="st-head"><h4><span class="sl-sport">{sp}{kind}</span></h4></div>'
+
+
+def hot_matchup_card(sport, p, g, root, now, show_sport):
+    c, x = {'seg': p['k'], 'mk': p['m']}, {'label': p.get('bet') or ''}
+    lines = ''.join(f'<p class="ht-line">{sport.link(l["t"], sport.badge(l["t"], 18, root) + " " + esc(sport.code(l["t"])), root)}'
+                    f'<span class="ht-lw">{esc(l["word"])}</span><span class="ht-lp">{esc(l["pct"])} <span class="mx-rec nw">({esc(l["rec"])})</span></span></p>'
+                    for l in p['lines'])
+    return (f'<div class="st-card tr-card ht-card ht3" data-kind="matchup">{hot_kind_head(sport, "Matchup Trend", show_sport)}'
+            f'<h3 class="tr-title">{esc((p.get("icon") + " " if p.get("icon") else "") + p["label"])}</h3>{lines}'
+            f'<div class="tr-rows">{trend_row(sport, c, x, g, root, now)}</div></div>')
+
+
+def hot_team_card(sport, p, g, root, now, show_sport):
+    icon, name = TT_BADGE.get(p['badge'], ('', p['badge']))
+    c = {'seg': p['k'], 'mk': p['m']}
+    x = {'side': p['side']} if p.get('side') else {'label': p.get('word') or ''}
+    pr = f'{round(p["rate"] * 100)}% ({p["w"]}-{p["l"]})'
+    tip = info_tip(name, tip_body(f'{name} · {p["split"]}', p.get('tip') or ''))
+    return (f'<div class="st-card tr-card ht-card ht3" data-kind="team">{hot_kind_head(sport, "Team Trend", show_sport)}'
+            f'<h3 class="tr-title">{esc(icon + " " + name)}{tip}</h3>'
+            f'<p class="ht-line">{sport.link(p["slug"], sport.badge(p["slug"], 18, root) + " " + esc(sport.code(p["slug"])), root)}<span class="ht-lw">{esc(p["split"])}</span></p>'
+            f'<p class="ht-rec">{esc(p["mkt"])} &middot; {pr} &middot; <span class="{unit_tone(p["units"])}">{fmt_units(p["units"])}</span></p>'
+            f'<div class="tr-rows">{trend_row(sport, c, x, g, root, now)}</div></div>')
+
+
+def hot3_pane(S, picks, now_utc, root, show_sport):
+    """One pane: the Matchup, Team and League candidates in that order, best
+    first, each with its game's start; FRONT_JS (hot3) shows the first of
+    each kind whose game hasn't started."""
+    by = {}
+    for sport in S.values():
+        by[sport.key] = {str(g['id']): g for _, g in sport.all_games()}
+    mts = sorted(((S[k], p) for k in S for p in picks.get(k, {}).get('matchup', [])), key=lambda x: -x[1]['rate'])
+    tts = sorted(((S[k], p) for k in S for p in picks.get(k, {}).get('team', [])), key=lambda x: (-x[1]['units'], -x[1]['rate']))
+    cards = []
+    for sport, p in mts[:HOT_BUFFER]:
+        g = by[sport.key].get(str(p['id']))
+        if g:
+            cards.append(hot_matchup_card(sport, p, g, root, now_utc, show_sport))
+    for sport, p in tts[:HOT_BUFFER]:
+        g = by[sport.key].get(str(p['id']))
+        if g:
+            cards.append(hot_team_card(sport, p, g, root, now_utc, show_sport))
+    for sp, c, b, xs in hot_cards(S, now_utc, left=True)[:HOT_BUFFER]:
+        h = hot_card(sp, c, b, xs, root, now_utc, show_sport, n_rows=TREND_ROWS * 2, attrs=' data-kind="league"')
+        if h:
+            cards.append(h.replace('class="st-card tr-card ht-card"', 'class="st-card tr-card ht-card ht3"', 1))
+    if not cards:
+        return ''
+    # the first of each kind shows before the script runs
+    shown, out = set(), []
+    for h in cards:
+        kind = h.split('data-kind="', 1)[1].split('"', 1)[0]
+        out.append(h if kind not in shown else h.replace('<div class="st-card tr-card ht-card ht3"', '<div hidden class="st-card tr-card ht-card ht3"', 1))
+        shown.add(kind)
+    return f'<div class="ht-pane" data-hot3 data-rows="{HOT_ROWS}"><div class="tr-cards ht-cards">{"".join(out)}</div></div>'
 
 
 def hot_block(S, now_utc, root='', hub=False, early=False, pane=False, href=None, more='More trends'):
@@ -2024,8 +2132,25 @@ FRONT_JS = '''
     var d = sec.querySelector('[data-hot-date]');
     if (d && keep.length) d.textContent = keep.map(function(c) { return c.getAttribute('data-label'); }).filter(function(l) { return l !== 'This week'; })[0] || 'This week';
   }
+  // Hottest Trends (Chris, Nov 30): one Matchup, one Team, one League card,
+  // each the first whose game hasn't started; started rows hide
+  function hot3(p) {
+    var r = +p.getAttribute('data-rows') || 3;
+    ['matchup', 'team', 'league'].forEach(function(kind) {
+      var first = null;
+      [].slice.call(p.querySelectorAll('.ht3[data-kind="' + kind + '"]')).forEach(function(c) {
+        var rows = [].slice.call(c.querySelectorAll('.fr-trow')), left = rows.filter(function(x) { return !isOn(x); }).slice(0, r);
+        rows.forEach(function(x) { x.hidden = left.indexOf(x) === -1; });
+        var on = !first && left.length > 0;
+        if (on) first = c;
+        c.hidden = !on;
+      });
+    });
+    p.classList.toggle('ht-empty', !p.querySelector('.ht3:not([hidden])'));
+  }
   function live() {
     document.querySelectorAll('[data-hot]').forEach(hot);
+    document.querySelectorAll('[data-hot3]').forEach(hot3);
   }
   live();
   setInterval(live, 60000);

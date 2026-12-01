@@ -54,3 +54,18 @@ class TagAndLabelTest(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class HottestTrendsTest(unittest.TestCase):
+    """Chris, Nov 30: Hottest Trends shows one Matchup, one Team and one League
+    card (FRONT_JS hot3); the Team Trend badges match assets/team_trends.js."""
+
+    def test_badges_match_the_engine(self):
+        js = open(os.path.join(ROOT, 'assets', 'team_trends.js'), encoding='utf-8').read()
+        for _, (icon, name) in front.TT_BADGE.items():
+            self.assertIn("name: '%s'" % name, js)
+            self.assertIn(icon, js)
+
+    def test_one_of_each_kind(self):
+        self.assertIn("['matchup', 'team', 'league'].forEach", front.FRONT_JS)
+        self.assertIn('data-hot3', front.FRONT_JS)
