@@ -19777,8 +19777,8 @@
      ]
     ],
     "info": null,
-    "status": "pending",
-    "units": null,
+    "status": "W",
+    "units": 0.8475,
     "streakTeamName": "Celtics"
    },
    {
@@ -19921,8 +19921,8 @@
      ]
     ],
     "info": "Avg 1Q total in their games: Bucks 51.2 \u00b7 Spurs 57.0",
-    "status": "pending",
-    "units": null,
+    "status": "L",
+    "units": -1.0,
     "streakTeamName": "Bucks"
    },
    {
