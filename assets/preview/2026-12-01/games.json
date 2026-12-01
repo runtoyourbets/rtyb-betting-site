@@ -1049,72 +1049,72 @@
   "games": [
    {
     "label": "Kansas City Chiefs at Los Angeles Rams · 8:15 PM ET",
-    "trends": 18,
+    "trends": 22,
     "value": "nfl:401873096"
    },
    {
     "label": "San Francisco 49ers at New York Giants · 1:00 PM ET",
-    "trends": 16,
+    "trends": 19,
     "value": "nfl:401873095"
    },
    {
     "label": "Cincinnati Bengals at Cleveland Browns · 1:00 PM ET",
-    "trends": 16,
+    "trends": 19,
     "value": "nfl:401873097"
    },
    {
     "label": "Detroit Lions at Atlanta Falcons · 1:00 PM ET",
-    "trends": 27,
+    "trends": 30,
     "value": "nfl:401873098"
    },
    {
     "label": "Green Bay Packers at New Orleans Saints · 1:00 PM ET",
-    "trends": 25,
+    "trends": 28,
     "value": "nfl:401873099"
    },
    {
     "label": "Jacksonville Jaguars at Chicago Bears · 1:00 PM ET",
-    "trends": 24,
+    "trends": 25,
     "value": "nfl:401873100"
    },
    {
     "label": "Los Angeles Chargers at Tampa Bay Buccaneers · 1:00 PM ET",
-    "trends": 26,
+    "trends": 27,
     "value": "nfl:401873101"
    },
    {
     "label": "Washington Commanders at Tennessee Titans · 1:00 PM ET",
-    "trends": 23,
+    "trends": 26,
     "value": "nfl:401873102"
    },
    {
     "label": "Miami Dolphins at Denver Broncos · 4:05 PM ET",
-    "trends": 25,
+    "trends": 26,
     "value": "nfl:401873103"
    },
    {
     "label": "Philadelphia Eagles at Arizona Cardinals · 4:05 PM ET",
-    "trends": 23,
+    "trends": 26,
     "value": "nfl:401873104"
    },
    {
     "label": "Buffalo Bills at New England Patriots · 4:25 PM ET",
-    "trends": 23,
+    "trends": 26,
     "value": "nfl:401873105"
    },
    {
     "label": "Carolina Panthers at Minnesota Vikings · 4:25 PM ET",
-    "trends": 21,
+    "trends": 22,
     "value": "nfl:401873106"
    },
    {
     "label": "Houston Texans at Pittsburgh Steelers · 8:20 PM ET",
-    "trends": 14,
+    "trends": 18,
     "value": "nfl:401873107"
    },
    {
     "label": "Dallas Cowboys at Seattle Seahawks · 8:15 PM ET",
-    "trends": 30,
+    "trends": 31,
     "value": "nfl:401873108"
    }
   ],

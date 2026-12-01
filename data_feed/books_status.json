@@ -3,7 +3,7 @@
   "1": {
    "coverage": {
     "nba": 84,
-    "ncaab": 92,
+    "ncaab": 95,
     "ncaaf": 100,
     "nfl": 100,
     "nhl": 100
@@ -16,7 +16,7 @@
   "105": {
    "coverage": {
     "nba": 100,
-    "ncaab": 19,
+    "ncaab": 20,
     "ncaaf": 99,
     "nfl": 0,
     "nhl": 100
@@ -81,7 +81,7 @@
   "20": {
    "coverage": {
     "nba": 100,
-    "ncaab": 83,
+    "ncaab": 88,
     "ncaaf": 94,
     "nfl": 100,
     "nhl": 0
@@ -94,7 +94,7 @@
   "36": {
    "coverage": {
     "nba": 100,
-    "ncaab": 82,
+    "ncaab": 81,
     "ncaaf": 100,
     "nfl": 100,
     "nhl": 100
@@ -107,13 +107,13 @@
   "4": {
    "coverage": {
     "nba": 84,
-    "ncaab": 80,
+    "ncaab": 90,
     "ncaaf": 99,
     "nfl": 100,
     "nhl": 81
    },
    "group": "Sportsbook",
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-01",
    "name": "BetMGM",
    "source": "Unabated + The Odds API"
   },
@@ -133,7 +133,7 @@
   "66": {
    "coverage": {
     "nba": 100,
-    "ncaab": 85,
+    "ncaab": 86,
     "ncaaf": 100,
     "nfl": 100,
     "nhl": 0
@@ -211,7 +211,7 @@
   "betrivers": {
    "coverage": {
     "nba": 84,
-    "ncaab": 74,
+    "ncaab": 73,
     "ncaaf": 67,
     "nfl": 100,
     "nhl": 100
@@ -263,7 +263,7 @@
   "hardrockbet": {
    "coverage": {
     "nba": 100,
-    "ncaab": 85,
+    "ncaab": 84,
     "ncaaf": 100,
     "nfl": 100,
     "nhl": 100

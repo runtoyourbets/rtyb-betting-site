@@ -246,16 +246,19 @@
   // each the first whose game hasn't started; started rows hide
   function hot3(p) {
     var r = +p.getAttribute('data-rows') || 3;
-    ['matchup', 'team', 'league'].forEach(function(kind) {
-      var first = null;
-      [].slice.call(p.querySelectorAll('.ht3[data-kind="' + kind + '"]')).forEach(function(c) {
-        var rows = [].slice.call(c.querySelectorAll('.fr-trow')), left = rows.filter(function(x) { return !isOn(x); }).slice(0, r);
-        rows.forEach(function(x) { x.hidden = left.indexOf(x) === -1; });
-        var on = !first && left.length > 0;
-        if (on) first = c;
-        c.hidden = !on;
-      });
+    var all = [].slice.call(p.querySelectorAll('.ht3')), alive = [], shown = [];
+    all.forEach(function(c) {
+      var rows = [].slice.call(c.querySelectorAll('.fr-trow')), left = rows.filter(function(x) { return !isOn(x); }).slice(0, r);
+      rows.forEach(function(x) { x.hidden = left.indexOf(x) === -1; });
+      if (left.length) alive.push(c);
     });
+    ['matchup', 'team', 'league'].forEach(function(kind) {
+      var c = alive.filter(function(x) { return x.getAttribute('data-kind') === kind; })[0];
+      if (c) shown.push(c);
+    });
+    // a kind with none left: the next best of the others fills in (Chris, Dec 1)
+    alive.forEach(function(c) { if (shown.length < 3 && shown.indexOf(c) === -1) shown.push(c); });
+    all.forEach(function(c) { c.hidden = shown.indexOf(c) === -1; });
     p.classList.toggle('ht-empty', !p.querySelector('.ht3:not([hidden])'));
   }
   function live() {
