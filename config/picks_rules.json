@@ -1,0 +1,43 @@
+{
+ "_about": "Picks engine v2 (scripts/picks_v2.py): every threshold, so they can be tuned without code changes. Spec: Chris, Dec 1, 2026.",
+ "sports": ["nba", "nhl", "ncaab", "nfl", "ncaaf", "mlb", "wnba"],
+ "segments_note": "Pre-game picks only: the first segments and the Full Game (2nd Half lines exist only at halftime).",
+ "points": {
+  "season_badge": 2,
+  "season_lean": 1,
+  "matchup_badge": 1,
+  "hot": 1,
+  "rider": 1,
+  "rider_long": 2,
+  "league_trend": 2,
+  "team_split": 1,
+  "team_split_max": 2,
+  "due": 1,
+  "projection": 1,
+  "starter": 1
+ },
+ "lean": {"rate": 0.6, "min_games": 5},
+ "stalemate": {"rate": 0.4, "min_games": 5},
+ "rider": {"min": 3, "min_by_sport": {"ncaab": 5}, "long": 5},
+ "situational": {"rate": 0.7, "min_games": 6},
+ "due": {"gap": 0.10, "min_games": 15, "window_days": 7},
+ "projection": {
+  "min_games": 5,
+  "margin": {
+   "nba": {"1q": 2.0, "1h": 3.0, "2h": 3.0, "game": 5.0},
+   "wnba": {"1q": 2.0, "1h": 3.0, "2h": 3.0, "game": 5.0},
+   "ncaab": {"1h": 3.0, "2h": 3.0, "game": 5.0},
+   "nfl": {"1q": 1.5, "1h": 3.0, "2h": 3.0, "game": 4.0},
+   "ncaaf": {"1q": 1.5, "1h": 3.0, "2h": 3.0, "game": 4.0},
+   "nhl": {"game": 0.5},
+   "mlb": {"f5": 0.5, "game": 0.75}
+  },
+  "nhl_1p": {"over_at": 1.9, "under_at": 1.2}
+ },
+ "starter": {"min_starts": 5, "hi": 0.6, "lo": 0.4},
+ "caps": {"chalk_segment": -200, "chalk_game": -250, "plus_max": 400},
+ "tiers": {"A": 6, "B": 4},
+ "per_game": 2,
+ "per_sport_day": 12,
+ "free": 3
+}

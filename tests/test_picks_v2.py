@@ -1,0 +1,84 @@
+"""
+Picks engine v2 (Chris's spec, Dec 1): the rules that decide a pick, its
+tags and its grade (scripts/picks_v2.py, config/picks_rules.json).
+"""
+import os
+import sys
+import unittest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, 'scripts'))
+import picks_v2 as P  # noqa: E402
+
+R = P.rules()
+
+
+def g(odds=None, res=None):
+    return {'id': 1, 'away': 'a', 'home': 'h', 'start': '2026-12-01T00:00Z', 'state': 'final',
+            'odds': odds or {}, 'res': res or {}}
+
+
+class TagsTest(unittest.TestCase):
+    def test_market_tags(self):
+        self.assertEqual(P.market_tags('total', 'hi', 6.5, -110), ['Over'])
+        self.assertEqual(P.market_tags('btts', 'hi', None, 145), ['Over', 'Plus'])   # BTTS Yes +145 = Over · Plus
+        self.assertEqual(P.market_tags('ml3', 'tie', None, 210), ['Plus'])           # 1P Tie +210 = Plus
+        self.assertEqual(P.market_tags('ats', 'home', -6.5, -110), ['Chalk'])        # laying points
+        self.assertEqual(P.market_tags('ats', 'away', 6.5, -110), ['Plus'])          # getting points
+        self.assertEqual(P.market_tags('ml', 'away', None, -150), ['Chalk'])
+        self.assertEqual(P.market_tags('rfi', 'lo', None, -140), ['Under'])          # NRFI
+
+
+class RulesTest(unittest.TestCase):
+    def test_lean_and_streak(self):
+        self.assertEqual(P.lean('total', list('OOOOU'), R), 'O')
+        self.assertIsNone(P.lean('total', list('OOOU'), R))                         # 5+ games
+        self.assertEqual(P.lean('ml', list('WWWLT'), R), 'W')                        # 3 of 5, ties count
+        self.assertEqual(P.streak(list('LWWW')), ('W', 3))
+        self.assertEqual(P.streak(list('WWP')), (None, 0))                           # a push ends it
+
+    def test_score_caps_team_splits_and_counts_league_once(self):
+        items = [{'e': 'E6', 'sel': 'hi', 'pts': 1, 'team': 'away'}, {'e': 'E6', 'sel': 'hi', 'pts': 1, 'team': 'home'},
+                 {'e': 'E6', 'sel': 'hi', 'pts': 1, 'team': 'home'}, {'e': 'E5', 'sel': 'hi', 'pts': 2, 'team': None},
+                 {'e': 'E5', 'sel': 'hi', 'pts': 2, 'team': None}]
+        pts, keep = P.score(items, 'hi', R)
+        self.assertEqual(pts, 4)   # 2 team splits + one League Trend
+
+    def test_caps_per_game(self):
+        mk = lambda i, net: {'id': str(i), 'sport': 'nba', 'game': '1', 'date': 'd', 'start': 's', 'seg': str(i), 'mkt': 'ml', 'net': net}
+        out = P.cap([mk(1, 4), mk(2, 7), mk(3, 5)], R)
+        self.assertEqual([p['id'] for p in out], ['2', '3'])
+
+
+class GradeTest(unittest.TestCase):
+    def test_results(self):
+        x = g(res={'1q': {'sc': [30, 27], 'su': 'W', 'ats': 'L', 'tot': 'O'}})
+        self.assertEqual(P.result(x, '1q', 'ml', 'away'), 'W')
+        self.assertEqual(P.result(x, '1q', 'ml', 'home'), 'L')
+        self.assertEqual(P.result(x, '1q', 'ats', 'home'), 'W')
+        self.assertEqual(P.result(x, '1q', 'total', 'lo'), 'L')
+        tie = g(res={'1p': {'sc': [1, 1], 'su': 'T'}})
+        self.assertEqual(P.result(tie, '1p', 'ml3', 'tie'), 'W')
+        self.assertEqual(P.result(tie, '1p', 'ml', 'away'), 'P')   # a 2-way ML tie is a push
+
+    def test_units_at_the_posted_price(self):
+        self.assertAlmostEqual(P.units('W', -110), 0.9091, places=4)
+        self.assertEqual(P.units('W', 150), 1.5)
+        self.assertEqual(P.units('L', 150), -1.0)
+        self.assertEqual(P.units('P', -110), 0.0)
+
+    def test_only_real_prices(self):
+        x = g(odds={'1q': {'ats': {'away': {'line': 2.5}, 'home': {'line': -2.5, 'price': -110}}}})
+        self.assertEqual(P.options(x, '1q', 'ats'), [('home', -2.5, -110)])   # no price, no pick (never -110)
+
+
+class ConfigTest(unittest.TestCase):
+    def test_every_threshold_is_in_the_config(self):
+        for key in ('points', 'lean', 'rider', 'situational', 'due', 'projection', 'starter', 'caps', 'tiers', 'per_game', 'per_sport_day'):
+            self.assertIn(key, R)
+        self.assertEqual(R['caps'], {'chalk_segment': -200, 'chalk_game': -250, 'plus_max': 400})
+        self.assertEqual(R['tiers'], {'A': 6, 'B': 4})
+
+
+if __name__ == '__main__':
+    unittest.main()

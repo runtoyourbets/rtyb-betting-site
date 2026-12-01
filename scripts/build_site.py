@@ -64,6 +64,7 @@ import hyphens  # noqa: E402
 import league_trends  # noqa: E402
 import periods  # noqa: E402
 import picks  # noqa: E402
+import picks_v2  # noqa: E402
 import seo  # noqa: E402
 import daily  # noqa: E402
 import due_factor  # noqa: E402
@@ -1600,6 +1601,13 @@ def main():
     home_info = home.build(template, full_data, LOGO_SVG)
     # Today's Picks: after every data.json is written (picks.py reads them)
     picks_body, picks_info = picks.build(full_data, TEAM_CITY)
+    # Picks engine v2 (scripts/picks_v2.py): posts, closes and grades picks in
+    # picks_log_v2.json; the page waits for the backtest (PICKS_LIVE)
+    try:
+        _, fresh_v2 = picks_v2.update(now_utc)
+        print(f'picks v2: {len(fresh_v2)} new picks')
+    except Exception as e:   # never stops the refresh
+        print(f'picks v2 failed: {e!r}')
     home.write_picks(template, full_data, LOGO_SVG, picks_body)
     write_sport_extras(template)
     write_moved()   # /daily/, /on-tap/ -> /preview/, /learn/ -> /betting-guides/
