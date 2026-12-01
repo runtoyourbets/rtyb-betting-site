@@ -20206,8 +20206,8 @@
      ]
     ],
     "info": "Avg 1H total in their games: Bucks 107.9 \u00b7 Spurs 114.1",
-    "status": "pending",
-    "units": null,
+    "status": "L",
+    "units": -1.0,
     "streakTeamName": "Spurs"
    },
    {
@@ -20252,8 +20252,8 @@
      ]
     ],
     "info": null,
-    "status": "pending",
-    "units": null,
+    "status": "W",
+    "units": 0.8197,
     "streakTeamName": "Celtics"
    }
   ]
