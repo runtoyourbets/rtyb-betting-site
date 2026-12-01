@@ -63,8 +63,9 @@ FULL = ('game', '2h')
 SIT_MARKETS = {'nba': ['ats', 'tot', 'su'], 'wnba': ['ats', 'tot', 'su'], 'ncaab': ['ats', 'tot'],
                'nhl': ['su', 'tot', 'btts'], 'mlb': ['su', 'ats', 'tot', 'rfi'], 'nfl': ['su', 'ats', 'tot'], 'ncaaf': ['su', 'ats', 'tot']}
 OPP = {'away': 'home', 'home': 'away', 'hi': 'lo', 'lo': 'hi', 'tie': None}
-ANGLE_TAG = {'E3': 'Hot', 'E4': 'Rider', 'E5': 'Spot', 'E6': 'Spot', 'E7': 'Due'}
-TAGS = ['Over', 'Under', 'Chalk', 'Plus', 'Rider', 'Hot', 'Due', 'Spot']
+# Spot is off for now (Chris, Dec 1): a League Trend still backs a lean, as a reason, with no tag
+ANGLE_TAG = {'E3': 'Hot', 'E4': 'Rider', 'E7': 'Due'}
+TAGS = ['Over', 'Under', 'Chalk', 'Plus', 'Rider', 'Hot', 'Due']
 
 
 def rules():
@@ -374,16 +375,98 @@ def due_items(season, d, R, snap, cur_wk=None):
 
 
 # -------------------------------------------------------------- evidence
+SEGW = {'1q': '1st quarter', '1h': '1st half', '1p': '1st period', '1i': '1st inning', 'f5': 'first five', 'game': 'game', '2h': '2nd half'}
+
+
+def seg_word(k):
+    return SEGW.get(k, k)
+
+
+def seg_words(k):
+    w = seg_word(k)
+    return w if w == 'first five' else w + 's'
+
+
+def did(m, letter, k):
+    """What a team's letter means, as a verb phrase: 'covered the 1st-quarter spread'."""
+    sw = seg_word(k)
+    adj = sw.replace(' ', '-')
+    if k == 'game':   # the full game reads plainly: 'covered', 'gone Under', 'won'
+        return {'ml': {'W': 'won', 'L': 'lost'}, 'ats': {'W': 'covered', 'L': 'failed to cover'},
+                'total': {'O': 'gone Over', 'U': 'gone Under'}}.get(m, {}).get(letter, sw)
+    if m == 'ml':
+        return f'won the {sw}' if letter == 'W' else f'lost the {sw}'
+    if m == 'ats':
+        return f'covered the {adj} spread' if letter == 'W' else f'failed to cover the {adj} spread'
+    if m == 'total':
+        return f'gone Over in the {sw}' if letter == 'O' else f'gone Under in the {sw}'
+    if m == 'btts':
+        return f'seen both teams score in the {sw}' if letter == 'Y' else f'seen a team held scoreless in the {sw}'
+    if m == 'rfi':
+        return 'seen a run in the 1st inning' if letter == 'Y' else 'kept the 1st inning scoreless'
+    if m == 'ml3':
+        return f'been tied after the {sw}'
+    return sw
+
+
+def run_word(m, letter, k, n):
+    """'won 6 straight 1st quarters', 'gone Under in 5 straight 1st quarters'."""
+    sws = 'games' if k == 'game' else seg_words(k)
+    if m == 'ml':
+        return f"{'won' if letter == 'W' else 'lost'} {n} straight {sws}"
+    if m == 'ats':
+        verb = 'covered' if letter == 'W' else 'failed to cover'
+        return f"{verb} {n} straight" if k == 'game' else f"{verb} {n} straight {seg_word(k).replace(' ', '-')} spreads"
+    if m == 'total':
+        return f"gone {'Over' if letter == 'O' else 'Under'} in {n} straight {sws}"
+    if m == 'btts':
+        return f"{'seen both teams score' if letter == 'Y' else 'seen a team held scoreless'} in {n} straight {sws}"
+    if m == 'rfi':
+        return f"{'seen a 1st-inning run' if letter == 'Y' else 'kept the 1st inning scoreless'} in {n} straight games"
+    return f'{n} straight'
+
+
+BADGE_LETTER = {'fireworks': {'total': 'O', 'rfi': 'Y'}, 'lockdown': {'total': 'U', 'rfi': 'N'},
+                'steamroller': 'W', 'dumpster_fire': 'W', 'trading_blows': 'Y', 'clean_sheet': 'N', 'knotted_up': 'T'}
+
+
+def badge_say(code, c, window):
+    """A Team Trends card as a sentence: 'WSH has gone Over in the 1st period in 18 of 24 this season (75%).'"""
+    b = BADGE_LETTER.get(c['id'])
+    letter = b.get(c['m']) if isinstance(b, dict) else b
+    n = c['w'] + c['l']
+    just = 'just ' if c['id'] == 'dumpster_fire' else ''
+    return f"{code} has {did(c['m'], letter, c['k'])} in {just}{c['w']} of {n} {window} ({round(c['rate'] * 100)}%)."
+
+
+DIM_WORD = {'hi': {'total': 'Overs', 'btts': 'BTTS Yes', 'rfi': 'YRFIs'}, 'lo': {'total': 'Unders', 'btts': 'BTTS No', 'rfi': 'NRFIs'},
+            'home': 'home teams', 'away': 'road teams', 'fav': 'favorites', 'dog': 'underdogs'}
+
+
+def league_say(c):
+    """'League trend: non-conference games have gone Over, 40-33 (55%) this season.'
+    (game angles are titled 'Over: non-conference games'; side angles 'Fade big underdogs')"""
+    rec = f"{c['w']}-{c['l']} ({round(c['rate'] * 100)}%) this season"
+    if ': ' in c['title']:
+        word, rest = c['title'].split(': ', 1)
+        verb = 'ended tied' if word == 'Tie' else f'gone {word}'
+        return f"League trend: {rest} have {verb}, {rec}."
+    first, _, rest = c['title'].partition(' ')
+    return f"League trend: {({'Back': 'backing', 'Fade': 'fading'}.get(first, first.lower()))} {rest} is {rec}."
+
+
 def evidence(season, g, d, snap, node, cards, due, R):
-    """{(k, m): [item]} for one game; item = {e, sel, pts, team, tag, text}."""
-    sp, key = season.sp, season.key
+    """{(k, m): [item]} for one game; item = {e, sel, pts, team, text, say}:
+    say is the plain-English line the Picks page shows."""
+    key = season.key
     P = R['points']
+    drop = set(R.get('drop_evidence') or [])
     out = defaultdict(list)
     seqs = snap['seqs']
     code = {s: ((season.teams.get(g[s]) or {}).get('code') or str(g[s]).upper()[:4]) for s in ('away', 'home')}
     gid = str(g['id'])
     tt = [c for c in node.get('tt') or [] if c['g'] == gid]
-    sit = [c for c in node.get('sit') or [] if c['g'] == gid]
+    sit = [c for c in node.get('sit') or [] if c['g'] == gid] if 'E6' not in drop else []
 
     def tt_sel(c):
         if c['bs']:
@@ -393,63 +476,67 @@ def evidence(season, g, d, snap, node, cards, due, R):
     def pct(x):
         return f"{round(x * 100)}%"
 
+    def add(items, e, sel, pts, team, text, say):
+        if e not in drop and sel:
+            items.append({'e': e, 'sel': sel, 'pts': pts, 'team': team, 'text': text, 'say': say})
+
     pairs = list(season.mk) + ([('1p', 'ml3')] if key == 'nhl' else [])
     for k, m in pairs:
         items = out[(k, m)]
         leans = {}
         for side in ('away', 'home'):
+            T = code[side]
             seq = seqs.get(g[side], {}).get((k, m), [])
             leans[side] = lean(m, seq, R)
             # E1: the Season badge, else the lean
             badge = [c for c in tt if c['side'] == side and c['k'] == k and c['m'] == m and c['w0'] == 'season']
             if badge:
                 c = badge[0]
-                items.append({'e': 'E1', 'sel': tt_sel(c), 'pts': P['season_badge'], 'team': side,
-                              'text': f"{code[side]} {k.upper()} {m}, season badge {pct(c['rate'])} ({c['w']}-{c['l']}) {c['units']:+.2f}u"})
+                add(items, 'E1', tt_sel(c), P['season_badge'], side,
+                    f"{T} {k.upper()} {m}, season badge {pct(c['rate'])} ({c['w']}-{c['l']}) {c['units']:+.2f}u", badge_say(T, c, 'this season'))
             elif leans[side]:
-                s = sel_of(m, side, leans[side])
-                if s:
-                    a = seq.count(leans[side])
-                    items.append({'e': 'E1', 'sel': s, 'pts': P['season_lean'], 'team': side,
-                                  'text': f"{code[side]} {k.upper()} {m}, leans {leans[side]} {a} of {len(seq)}"})
+                a = seq.count(leans[side])
+                add(items, 'E1', sel_of(m, side, leans[side]), P['season_lean'], side,
+                    f"{T} {k.upper()} {m}, leans {leans[side]} {a} of {len(seq)}", f"{T} has {did(m, leans[side], k)} in {a} of {len(seq)} this season.")
             # E3: Last 10
             for c in tt:
                 if c['side'] == side and c['k'] == k and c['m'] == m and c['w0'] == 'last10':
-                    items.append({'e': 'E3', 'sel': tt_sel(c), 'pts': P['hot'], 'team': side,
-                                  'text': f"{code[side]} {k.upper()} {m}, Last 10 {pct(c['rate'])} ({c['w']}-{c['l']}) {c['units']:+.2f}u"})
+                    add(items, 'E3', tt_sel(c), P['hot'], side,
+                        f"{T} {k.upper()} {m}, Last 10 {pct(c['rate'])} ({c['w']}-{c['l']}) {c['units']:+.2f}u",
+                        badge_say(T, c, 'games').replace(f" of {c['w'] + c['l']} games", ' of its last 10'))
             # E4: the streak
             x, n = streak(seq)
             mn = R['rider']['min_by_sport'].get(key, R['rider']['min'])
             if n >= mn:
-                s = sel_of(m, side, x)
-                if s:
-                    items.append({'e': 'E4', 'sel': s, 'pts': P['rider_long'] if n >= R['rider']['long'] else P['rider'], 'team': side,
-                                  'text': f"{code[side]} {k.upper()} {m}, {n} straight {x}"})
-            # E6: Team Trends Home / Road / Day badges, Situational Results spots
+                add(items, 'E4', sel_of(m, side, x), P['rider_long'] if n >= R['rider']['long'] else P['rider'], side,
+                    f"{T} {k.upper()} {m}, {n} straight {x}", f"{T} has {run_word(m, x, k, n)}.")
+            # E6: Team Trends Home / Road / Day badges, Situational Results spots (off: drop_evidence)
             for c in tt:
                 if c['side'] == side and c['k'] == k and c['m'] == m and c['w0'] in ('home', 'away', 'dow'):
-                    items.append({'e': 'E6', 'sel': tt_sel(c), 'pts': P['team_split'], 'team': side,
-                                  'text': f"{code[side]} {k.upper()} {m}, {c['w0']} {pct(c['rate'])} ({c['w']}-{c['l']})"})
+                    add(items, 'E6', tt_sel(c), P['team_split'], side, f"{T} {k.upper()} {m}, {c['w0']} {pct(c['rate'])} ({c['w']}-{c['l']})",
+                        badge_say(T, c, {'home': 'home games', 'away': 'road games', 'dow': 'games on this day'}[c['w0']]))
             for c in sit:
                 if c['team'] == side and c['k'] == k and c['mk'] == m:
                     hi = c['pct'] >= R['situational']['rate']
                     s = (side if hi else OPP[side]) if m in ('ml', 'ats') else ('hi' if hi else 'lo')
                     if m == 'rfi':   # the board's NRFI %: high = NRFI
                         s = 'lo' if hi else 'hi'
-                    items.append({'e': 'E6', 'sel': s, 'pts': P['team_split'], 'team': side,
-                                  'text': f"{code[side]} {k.upper()} {m}, {c['label']} {c['rec']}"})
+                    add(items, 'E6', s, P['team_split'], side, f"{T} {k.upper()} {m}, {c['label']} {c['rec']}", f"{T} in this spot ({c['label']}): {c['rec']}.")
         # E2: the matchup badge
         a, h = leans['away'], leans['home']
         if a and h:
             if m in ('total', 'btts', 'rfi') and a == h:
-                items.append({'e': 'E2', 'sel': sel_of(m, 'away', a), 'pts': P['matchup_badge'], 'team': None,
-                              'text': f"{'Fireworks' if a in ('O', 'Y') else 'Lockdown'} {k.upper()} {m}"})
+                word = 'Fireworks' if a in ('O', 'Y') else 'Lockdown'
+                lean_w = {'O': 'Over', 'U': 'Under', 'Y': 'Yes', 'N': 'No'}[a]
+                add(items, 'E2', sel_of(m, 'away', a), P['matchup_badge'], None, f"{word} {k.upper()} {m}",
+                    f"Matchup: both teams lean {lean_w}{'' if k == 'game' else ' in the ' + seg_word(k)} ({word}).")
             elif m in ('ml', 'ats') and a != h and 'T' not in (a, h):
                 strong = 'away' if a == 'W' else 'home'
-                items.append({'e': 'E2', 'sel': strong, 'pts': P['matchup_badge'], 'team': None,
-                              'text': f"Mismatch {k.upper()} {m}, {code[strong]}"})
+                add(items, 'E2', strong, P['matchup_badge'], None, f"Mismatch {k.upper()} {m}, {code[strong]}",
+                    f"Matchup: {code[strong]} usually {'wins' if m == 'ml' else 'covers'}{'' if k == 'game' else ' the ' + seg_word(k)} and {code[OPP[strong]]} usually doesn't (Mismatch).")
             elif m == 'ml3' and a == h == 'T':
-                items.append({'e': 'E2', 'sel': 'tie', 'pts': P['matchup_badge'], 'team': None, 'text': f"Stalemate {k.upper()}"})
+                add(items, 'E2', 'tie', P['matchup_badge'], None, f"Stalemate {k.upper()}",
+                    f"Matchup: both teams' {seg_words(k)} end tied 40%+ of the time (Stalemate).")
         # E5: League Trends
         for c in cards:
             if c['seg'] != k or c['mk'] != m:
@@ -458,24 +545,24 @@ def evidence(season, g, d, snap, node, cards, due, R):
                 if str(x['id']) != gid:
                     continue
                 s = x.get('side') or {'over': 'hi', 'yes': 'hi', 'under': 'lo', 'no': 'lo', 'tie': 'tie'}.get(x.get('bet'))
-                if s:
-                    items.append({'e': 'E5', 'sel': s, 'pts': P['league_trend'], 'team': None,
-                                  'text': f"League: {c['title']} {round(c['rate'] * 100)}% ({c['w']}-{c['l']}) {c['units']:+.2f}u"})
+                add(items, 'E5', s, P['league_trend'], None, f"League: {c['title']} {round(c['rate'] * 100)}% ({c['w']}-{c['l']}) {c['units']:+.2f}u",
+                    league_say(c))
         # E7: Due
         dd = due.get((k, m)) or {}
         o = seg_odds(g, k)
         f = favorite(o)
         for dim, (wr, sr, wa, wb) in dd.items():
-            if dim in ('hi', 'lo'):
-                s = dim
-            elif dim in ('home', 'away'):
+            if dim in ('hi', 'lo', 'home', 'away'):
                 s = dim
             elif f:
                 s = f if dim == 'fav' else OPP[f]
             else:
                 continue
-            items.append({'e': 'E7', 'sel': s, 'pts': P['due'], 'team': None,
-                          'text': f"Due: league {k.upper()} {m} {dim} {pct(wr)} lately vs {pct(sr)} season"})
+            dw = DIM_WORD[dim]
+            dw = dw.get(m, dw['total']) if isinstance(dw, dict) else dw
+            span = 'last week' if season.weekly else 'over the last 7 days'
+            add(items, 'E7', s, P['due'], None, f"Due: league {k.upper()} {m} {dim} {pct(wr)} lately vs {pct(sr)} season",
+                f"Due: league-wide, {'full-game' if k == 'game' else seg_word(k)} {dw} have hit {pct(wr)} {span}, against {pct(sr)} on the season.")
         # E8: the projection (totals)
         if m == 'total':
             line = (o.get('total') or {}).get('line')
@@ -494,9 +581,8 @@ def evidence(season, g, d, snap, node, cards, due, R):
                     mg = (R['projection']['margin'].get(key) or {}).get(k)
                     if mg is not None:
                         s = 'hi' if proj - line >= mg else 'lo' if line - proj >= mg else None
-                if s:
-                    items.append({'e': 'E8', 'sel': s, 'pts': P['projection'], 'team': None,
-                                  'text': f"Projection {k.upper()} {proj:.1f} vs {line:g}"})
+                add(items, 'E8', s, P['projection'], None, f"Projection {k.upper()} {proj:.1f} vs {line:g}",
+                    f"Season scoring averages project {proj:.1f}{'' if k == 'game' else ' in the ' + seg_word(k)}, against a total of {line:g}.")
         # E9: starters
         if (key == 'mlb' and m == 'rfi') or (key == 'nhl' and k == '1p' and m == 'ml'):
             st = R['starter']
@@ -506,26 +592,25 @@ def evidence(season, g, d, snap, node, cards, due, R):
                 gs = snap['starts'].get(g[side], {}).get(str((p or {}).get('id')), [])
                 if not p or len(gs) < st['min_starts']:
                     continue
+                name = p.get('last') or p.get('name')
                 if key == 'mlb':
                     rs = [(seg_res(x, '1i') or {}).get('rfi') for x, _ in gs]
                     rs = [r for r in rs if r in ('Y', 'N')]
                     if len(rs) >= st['min_starts']:
-                        vals[side] = rs.count('N') / len(rs)
+                        vals[side] = (rs.count('N') / len(rs), name)
                 else:
                     ws = [Season.letter(x, '1p', 'ml', sd) for x, sd in gs]
                     w, l = ws.count('W'), ws.count('L')
                     if w + l >= st['min_starts']:
-                        vals[side] = w / (w + l)
-                        name = p.get('last') or p.get('name')
-                        if vals[side] >= st['hi'] or vals[side] <= st['lo']:
-                            s = side if vals[side] >= st['hi'] else OPP[side]
-                            items.append({'e': 'E9', 'sel': s, 'pts': P['starter'], 'team': side,
-                                          'text': f"{code[side]} 1P {w}-{l} with {name} in goal"})
+                        v = w / (w + l)
+                        if v >= st['hi'] or v <= st['lo']:
+                            add(items, 'E9', side if v >= st['hi'] else OPP[side], P['starter'], side,
+                                f"{code[side]} 1P {w}-{l} with {name} in goal", f"With {name} in goal, {code[side]} is {w}-{l} in 1st periods.")
             if key == 'mlb' and len(vals) == 2:
-                if min(vals.values()) >= st['hi']:
-                    items.append({'e': 'E9', 'sel': 'lo', 'pts': P['starter'], 'team': None, 'text': 'Both starters NRFI ' + ' / '.join(pct(v) for v in vals.values())})
-                elif max(vals.values()) <= st['lo']:
-                    items.append({'e': 'E9', 'sel': 'hi', 'pts': P['starter'], 'team': None, 'text': 'Both starters NRFI ' + ' / '.join(pct(v) for v in vals.values())})
+                rates = [v for v, _ in vals.values()]
+                txt = ' and '.join(f"{n} {pct(v)}" for v, n in vals.values())
+                s = 'lo' if min(rates) >= st['hi'] else 'hi' if max(rates) <= st['lo'] else None
+                add(items, 'E9', s, P['starter'], None, 'Both starters NRFI ' + txt, f"NRFI rate in the probable starters' outings: {txt}.")
     return out
 
 
@@ -641,6 +726,9 @@ def evaluate(season, games, d, snap, node, cards, R, now=None, live=False):
                     'tier': 'A' if net >= R['tiers']['A'] else 'B', 'net': net, 'for': pf, 'against': pa,
                     'tags': tags, 'align': align, 'agree': len(keep),
                     'lines': [x['text'] for x in sorted(keep, key=lambda x: -x['pts'])[:3]],
+                    # the narrative: the reasons in plain English, strongest first; the best case for the other side
+                    'says': [x['say'] for x in sorted(keep, key=lambda x: (-x['pts'], x['e']))],
+                    'other': next((x['say'] for x in sorted(against, key=lambda x: (-x['pts'], x['e']))), None),
                     'evidence': [x['e'] for x in keep], 'evidence_against': [x['e'] for x in against],
                 })
     return out
@@ -674,7 +762,7 @@ def run_node(sp, data_file, markets, dates, with_sit=True):
     fin, fout = os.path.join(tmp, 'in.json'), os.path.join(tmp, 'out.json')
     R = rules()
     with open(fin, 'w', encoding='utf-8') as f:
-        json.dump({'sport': sp['key'], 'data': data_file, 'markets': markets, 'dates': dates, 'sit': with_sit,
+        json.dump({'sport': sp['key'], 'data': data_file, 'markets': markets, 'dates': dates, 'sit': with_sit and 'E6' not in (R.get('drop_evidence') or []),
                    'sitMarkets': SIT_MARKETS.get(sp['key'], []), 'sitRate': R['situational']['rate'], 'sitMin': R['situational']['min_games']}, f)
     subprocess.run(['node', NODE_HELPER, fin, fout], check=True)
     return read_json(fout, {}) or {}
