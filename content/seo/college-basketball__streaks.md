@@ -15,7 +15,7 @@ Pick the segment and the market (the first of each is picked to start), then All
 - **Top Streak of the Day:** the longest streak on the line today, in its own card. It's never a 2nd half or later period streak.
 - **In Play Today:** every streak of 5 or more on the line today, the longest first, with the opponent and start time under each one. A home streak counts only when the team is home, a road streak only on the road. The page is fixed for the day: streaks count the games before it.
 - **Still Running:** every streak of 5 or more, longest first, with each team's next game under it (30 at a time, up to 100). Up Next lists the teams not playing today, in the order they play next. The chip is the count, colored by length.
-- **Records:** the 5 longest streaks per market this season and last, with their dates. "Alive" marks one still running.
+- **Season's Longest:** the longest streaks this season and last, with their dates: every market under All, or one segment, market and side under Segment.
 
 ### Example
 
