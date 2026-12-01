@@ -20353,48 +20353,6 @@
     "streakTeamName": "UT Arlington"
    },
    {
-    "id": "ncaab|401909744|1h|ml|away",
-    "game": "ncaab|401909744",
-    "date": "2026-12-01",
-    "sport": "ncaab",
-    "label": "NCAAB",
-    "slug": "college-basketball",
-    "start": "2026-12-02T02:00Z",
-    "seg": "1h",
-    "segTag": "1H",
-    "matchup": "LSU New Orleans @ Arizona",
-    "href": "college-basketball/matchups/",
-    "market": "ml",
-    "side": "away",
-    "line": null,
-    "price": 3500,
-    "title": "LSU New Orleans 1H ML",
-    "est": 0.0955,
-    "edge": 0.0677,
-    "agree": 2,
-    "sample": 7,
-    "tier": "C",
-    "tags": [
-     "Dog Hunter"
-    ],
-    "streak": -1,
-    "streakTeam": "lsu-new-orleans-privateers",
-    "angles": [
-     [
-      "LSU New Orleans 1H ML, season",
-      "4-3"
-     ],
-     [
-      "LSU New Orleans 1H ML, last 8",
-      "4-3"
-     ]
-    ],
-    "info": null,
-    "status": "pending",
-    "units": null,
-    "streakTeamName": "LSU New Orleans"
-   },
-   {
     "id": "ncaab|401909764|1h|ml|away",
     "game": "ncaab|401909764",
     "date": "2026-12-01",
@@ -20444,6 +20402,48 @@
     "status": "pending",
     "units": null,
     "streakTeamName": "UTEP"
+   },
+   {
+    "id": "ncaab|401909744|1h|ml|away",
+    "game": "ncaab|401909744",
+    "date": "2026-12-01",
+    "sport": "ncaab",
+    "label": "NCAAB",
+    "slug": "college-basketball",
+    "start": "2026-12-02T02:00Z",
+    "seg": "1h",
+    "segTag": "1H",
+    "matchup": "LSU New Orleans @ Arizona",
+    "href": "college-basketball/matchups/",
+    "market": "ml",
+    "side": "away",
+    "line": null,
+    "price": 2800,
+    "title": "LSU New Orleans 1H ML",
+    "est": 0.1009,
+    "edge": 0.0664,
+    "agree": 2,
+    "sample": 7,
+    "tier": "C",
+    "tags": [
+     "Dog Hunter"
+    ],
+    "streak": -1,
+    "streakTeam": "lsu-new-orleans-privateers",
+    "angles": [
+     [
+      "LSU New Orleans 1H ML, season",
+      "4-3"
+     ],
+     [
+      "LSU New Orleans 1H ML, last 8",
+      "4-3"
+     ]
+    ],
+    "info": null,
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "LSU New Orleans"
    },
    {
     "id": "ncaab|401906785|1h|ml|away",
@@ -20687,10 +20687,10 @@
     "market": "ml",
     "side": "away",
     "line": null,
-    "price": 185,
+    "price": 190,
     "title": "South Carolina 1H ML",
-    "est": 0.4023,
-    "edge": 0.0514,
+    "est": 0.3974,
+    "edge": 0.0526,
     "agree": 2,
     "sample": 7,
     "tier": "C",
