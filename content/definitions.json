@@ -325,7 +325,7 @@
     "nfl",
     "ncaaf"
    ],
-   "short": "Both teams’ {segment}s have gone Over in 60%+ of their games (5+ played).",
+   "short": "Both teams’ {segment}s have gone Over in 60%+ of their games.",
    "long": "",
    "status": "live",
    "edited": "2026-11-26"
@@ -336,7 +336,7 @@
    "sports": [
     "nhl"
    ],
-   "short": "Both teams’ {segment}s have gone BTTS Yes in 60%+ of their games (5+ played).",
+   "short": "Both teams’ {segment}s have gone BTTS Yes in 60%+ of their games.",
    "long": "",
    "status": "live",
    "edited": "2026-11-26"
@@ -353,7 +353,7 @@
     "nfl",
     "ncaaf"
    ],
-   "short": "Both teams have won the {segment} (moneyline) or covered it (spread) in 60%+ of their games (5+ played).",
+   "short": "Both teams have won the {segment} (moneyline) or covered it (spread) in 60%+ of their games.",
    "long": "",
    "status": "live",
    "edited": "2026-11-26"
@@ -370,7 +370,7 @@
     "nfl",
     "ncaaf"
    ],
-   "short": "Both teams’ {segment}s have gone Under in 60%+ of their games (5+ played).",
+   "short": "Both teams’ {segment}s have gone Under in 60%+ of their games.",
    "long": "",
    "status": "live",
    "edited": "2026-11-26"
@@ -381,7 +381,7 @@
    "sports": [
     "nhl"
    ],
-   "short": "Both teams’ {segment}s have gone BTTS No in 60%+ of their games (5+ played).",
+   "short": "Both teams’ {segment}s have gone BTTS No in 60%+ of their games.",
    "long": "",
    "status": "live",
    "edited": "2026-11-26"
@@ -398,7 +398,7 @@
     "nfl",
     "ncaaf"
    ],
-   "short": "One team has won (or covered) the {segment} in 60%+ of its games, the other in 40% or fewer (5+ played).",
+   "short": "One team has won (or covered) the {segment} in 60%+ of its games, the other in 40% or fewer.",
    "long": "",
    "status": "live",
    "edited": "2026-11-27"
@@ -415,7 +415,7 @@
     "nfl",
     "ncaaf"
    ],
-   "short": "One team’s {segment}s have gone Over in 60%+ of its games, the other’s have gone Under in 60%+ (5+ played).",
+   "short": "One team’s {segment}s have gone Over in 60%+ of its games, the other’s have gone Under in 60%+.",
    "long": "",
    "status": "live",
    "edited": "2026-11-26"
@@ -426,7 +426,7 @@
    "sports": [
     "nhl"
    ],
-   "short": "One team’s {segment}s have gone BTTS Yes in 60%+ of its games, the other’s have gone BTTS No in 60%+ (5+ played).",
+   "short": "One team’s {segment}s have gone BTTS Yes in 60%+ of its games, the other’s have gone BTTS No in 60%+.",
    "long": "",
    "status": "live",
    "edited": "2026-11-26"
@@ -437,7 +437,7 @@
    "sports": [
     "nhl"
    ],
-   "short": "Both teams’ {segment}s have ended tied in 40%+ of their games (5+ played).",
+   "short": "Both teams’ {segment}s have ended tied in 40%+ of their games.",
    "long": "",
    "status": "live",
    "edited": "2026-11-28"
@@ -3284,7 +3284,7 @@
     "nfl",
     "ncaaf"
    ],
-   "short": "Both teams have won (moneyline) or covered (spread) the {segment} in 40% or fewer of their games (5+ played).",
+   "short": "Both teams have won (moneyline) or covered (spread) the {segment} in 40% or fewer of their games.",
    "long": "",
    "status": "live",
    "edited": "2026-11-27"

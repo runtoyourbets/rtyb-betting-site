@@ -54,9 +54,9 @@ class TipBoxTest(unittest.TestCase):
 class LabelTextTest(unittest.TestCase):
     def test_label_texts(self):
         L = definitions.tooltips()['matchup_labels']
-        self.assertEqual(L['lockdown']['tooltip'], 'Both teams’ {segment}s have gone Under in 60%+ of their games (5+ played).')
-        self.assertEqual(L['fireworks']['tooltip'], 'Both teams’ {segment}s have gone Over in 60%+ of their games (5+ played).')
-        self.assertEqual(L['tug_of_war']['tooltip'], 'One team’s {segment}s have gone Over in 60%+ of its games, the other’s have gone Under in 60%+ (5+ played).')
+        self.assertEqual(L['lockdown']['tooltip'], 'Both teams’ {segment}s have gone Under in 60%+ of their games.')
+        self.assertEqual(L['fireworks']['tooltip'], 'Both teams’ {segment}s have gone Over in 60%+ of their games.')
+        self.assertEqual(L['tug_of_war']['tooltip'], 'One team’s {segment}s have gone Over in 60%+ of its games, the other’s have gone Under in 60%+.')
         self.assertIn('gone BTTS No', L['lockdown']['tooltip_btts'])
         self.assertIn('gone BTTS Yes', L['fireworks']['tooltip_btts'])
 
