@@ -137,3 +137,24 @@ class IndexTest(unittest.TestCase):
         leans = [mk('1', 'a', 'b', ['Over', 'Hot']), mk('2', 'a', 'b', ['Under']), mk('3', 'c', 'd', ['Under', 'Plus']),
                  mk('4', 'e', 'f', ['Chalk']), mk('5', 'g', 'h', ['Plus'])]
         self.assertEqual([p['id'] for p in picks_pages.index_leans(leans)], ['1', '3', '4'])   # Over, Under (not a-b again), Chalk
+
+
+class CardTextTest(unittest.TestCase):
+    """The cards (Chris, Dec 1): percent then record, in bold; no Matchup reasons; no
+    "The other side"; in start order."""
+
+    def test_percent_then_record(self):
+        import picks_pages
+        self.assertEqual(picks_pages.numbers('COL has won the 1st period in 16 of 26 this season.'),
+                         'COL has won the 1st period in <strong class="pk-num">62% (16-10)</strong> of games this season.')
+        self.assertEqual(picks_pages.numbers('MIA has covered in 9 of its last 10 (90%).'),
+                         'MIA has covered in <strong class="pk-num">90% (9-1)</strong> of its last 10.')
+        self.assertEqual(picks_pages.numbers('League trend: fading big underdogs is 384-92 (81%) this season.'),
+                         'League trend: fading big underdogs is <strong class="pk-num">81% (384-92)</strong> this season.')
+
+    def test_no_matchup_reasons_and_time_order(self):
+        import picks_pages
+        p = {'says': ['Matchup: both teams lean Over (Fireworks).', 'a', 'b'], 'other': 'x'}
+        self.assertEqual(picks_pages.reasons_of(p), ['a', 'b'])
+        xs = [{'id': '1', 'start': '2026-12-02T03:00Z', 'net': 9}, {'id': '2', 'start': '2026-12-02T00:00Z', 'net': 4}]
+        self.assertEqual([p['id'] for p in picks_pages.by_time(xs)], ['2', '1'])

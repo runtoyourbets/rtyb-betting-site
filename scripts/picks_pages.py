@@ -92,17 +92,46 @@ def price_txt(x):
     return f'+{x}' if x > 0 else f'{x}'
 
 
+# "in 16 of 26 this season (62%)" -> "in 62% (16-10) of games this season"
+OF_N = re.compile(r'in (just )?(\d+) of (its last )?(\d+)( this season)?(?: \(\d+%\))?')
+REC = re.compile(r'(\d+)-(\d+) \((\d+)%\)')
+
+
+def strong(t):
+    return f'<strong class="pk-num">{t}</strong>'
+
+
+def numbers(html):
+    """A reason's numbers as the percent, then the record, in bold (Chris, Dec 1):
+    "62% (16-10)", "81% (384-92)"."""
+    def of_n(m):
+        w, n = int(m.group(2)), int(m.group(4))
+        pct = round(w * 100 / n) if n else 0
+        rest = f'its last {n}' if m.group(3) else 'games'
+        return f'in {m.group(1) or ""}{strong(f"{pct}% ({w}-{n - w})")} of {rest}{m.group(5) or ""}'
+    html = OF_N.sub(of_n, html)
+    return REC.sub(lambda m: strong(f'{m.group(3)}% ({m.group(1)}-{m.group(2)})'), html)
+
+
+def reasons_of(p):
+    """The reasons a card shows: no Matchup badges, which repeat the teams' own records (Chris, Dec 1)."""
+    return [x for x in p.get('says') or [] if not x.startswith('Matchup:')][:REASONS]
+
+
+def by_time(xs):
+    return sorted(xs, key=lambda p: (p.get('start') or '', -p['net'], p['id']))
+
+
 def card(sport, p, root, hidden=False):
     g = {'away': p['away'], 'home': p['home']}
     team = lambda s: f'{sport.badge(g[s], 18, root)}<span>{esc(sport.code(g[s]))}</span>'
     say = lambda x: picks_v2.line_words(x, sport.key)
-    reasons = ''.join(f'<li>{esc(say(x))}</li>' for x in p['says'][:REASONS])
-    other = (f'<p class="pk-other"><span class="pk-ol">The other side</span>{esc(say(p["other"]))}</p>' if p.get('other') else '')
+    reasons = ''.join(f'<li>{numbers(esc(say(x)))}</li>' for x in reasons_of(p))
     return (f'<div class="st-card pk-card"{" hidden" if hidden else ""} data-seg="{esc(p.get("seg") or "")}" data-mk="{esc(p.get("mkt") or "")}">'
             f'<div class="pk-top"><span class="pk-game">{team("away")}<span class="pk-at">@</span>{team("home")}</span>'
             f'<span class="pk-time">{esc(when(p, sport.weekly))}</span></div>'
             f'<p class="pk-pick">{esc(say(p["pick"]))} <span class="pk-price">{esc(price_txt(p["price"]))}</span></p>'
-            f'<ul class="pk-why">{reasons}</ul>{other}'
+            f'<ul class="pk-why">{reasons}</ul>'
             '</div>')
 
 
@@ -135,7 +164,7 @@ def sport_body(sport, leans, root='../../'):
                 slug(themes[0][0]), 'Theme')
     secs = ''
     for t, i, xs in themes:
-        cards = ''.join(card(sport, p, root) for p in xs)
+        cards = ''.join(card(sport, p, root) for p in by_time(xs))   # in start order (Chris, Dec 1)
         secs += (f'<section class="pk-theme" data-theme="{slug(t)}"><h2 class="pk-th">{i} {esc(t)}</h2>'
                  f'<p class="tp-sub pk-def">{esc(theme_def(t, sport.key))}</p><div class="tr-cards pk-cards">{cards}</div>'
                  f'<button type="button" class="tr-more" data-pk-more hidden>More</button></section>')
@@ -163,7 +192,7 @@ def index_body(S, leans, now_utc, root='../'):
     """/picks/: per sport, one lean from each of its first 3 themes, then More {Sport} Picks."""
     out = ''
     for sport in S.values():
-        xs = index_leans(leans.get(sport.key) or [])
+        xs = by_time(index_leans(leans.get(sport.key) or []))
         inner = (f'<div class="tr-cards pk-cards">{"".join(card(sport, p, root) for p in xs)}</div>' if xs
                  else f'<p class="fr-empty">No {esc(sport.label)} leans for {"this week" if sport.weekly else "today"} yet.</p>')
         out += front.index_section(sport, inner, f'{root}{sports.picks_path(sport.sp).lstrip("/")}', f'More {esc(sport.label)} Picks')
