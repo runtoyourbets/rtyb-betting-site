@@ -3843,6 +3843,9 @@
   .mx-log2 td { vertical-align: middle; }
   .mx-log2 .mx-d { color: var(--text-muted); white-space: nowrap; }
   .mx-log2 td.mx-lc { text-align: center; border-radius: 6px; }
+  /* room between result cells: a transparent edge on each side, so two colored cells never touch (Chris, Dec 1) */
+  .mx-log2 td.mx-lc { border-left: 3px solid transparent; border-right: 3px solid transparent; background-clip: padding-box; }
+  @media (max-width: 640px) { .mx-log2 td.mx-lc { border-left-width: 2px; border-right-width: 2px; } }
   .mx-log2 td.mx-lc.res-win, .mx-log2 td.mx-lc.res-over, .mx-log2 td.mx-lc.res-under { border-bottom-color: transparent; }
   .mx-log2 th:not(:first-child):not(:nth-child(2)) { text-align: center; }
   .mx-log2 { border-collapse: separate; border-spacing: 0 4px; }
