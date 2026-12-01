@@ -4772,7 +4772,7 @@
   // SK_ALL_STEP more per "Show more") or Segment (the Segment · Market · Home /
   // Away rows); Chris, Nov 29
   var SK_ALL_FIRST = 5, SK_ALL_STEP = 10;
-  function skFresh() { return { mode: 'all', seg: null, m: null, v: 'all', rs: 0, rmode: 'all', rseg: null, rm: null, rv: 'all', more: false, watchMore: false, sort: 'all', wsort: 'all', wn: SK_ALL_FIRST, rn: SK_ALL_FIRST, recn: SK_ALL_FIRST }; }
+  function skFresh() { return { mode: 'all', seg: null, m: null, v: 'all', rs: 0, rmode: 'all', rseg: null, rm: null, rv: 'all', rsort: 'long', more: false, watchMore: false, sort: 'all', wsort: 'all', wn: SK_ALL_FIRST, rn: SK_ALL_FIRST, recn: SK_ALL_FIRST }; }
   var SK = null, SKF = skFresh(), SK_ODDS = {};
   var SK_SHOWN = 30;   // Still Running rows before "Show more"
   var SK_MULTI = app.hasAttribute('data-multi');
@@ -5012,7 +5012,8 @@
   // Market · Home / Away. All: every segment and market, longest first.
   function skRecRow(r, s) {
     return '<li class="sk-rrow"><span class="sk-len ' + heatCls(r.n) + '">' + r.n + '</span><span class="sk-rbody"><span class="sk-who">' + teamLink(r.t, badge(r.t, 22) + '<span>' + esc(skFull(r.t)) + '</span>') + '</span>' +
-      '<span class="sk-rwhat">' + lineAbbr(esc(skWhat(s))) + ' <span class="sk-dates nw">' + esc(dfShort(r.a)) + ' - ' + esc(dfShort(r.b)) + '</span></span></span></li>';
+      '<span class="sk-rwhat">' + lineAbbr(esc(skWhat(s))) + ' <span class="sk-dates nw">' + esc(dfShort(r.a)) + ' - ' + esc(dfShort(r.b)) + '</span>' +
+      (r.alive ? ' <span class="sk-alive">Running</span>' : '') + '</span></span></li>';
   }
   function skRecords() {
     var seasons = skSeasons(), season = seasons[SKF.rs] || seasons[0];
@@ -5026,8 +5027,13 @@
       }).join('') + '</div>';
     }
     var allMode = SKF.rmode !== 'seg';
+    // Sort: Longest | Most Recent | Still Running (only when a run in the season is still going)
+    var anyAlive = Object.keys(season.list).some(function(key) { return season.list[key].some(function(r) { return r.alive; }); });
+    var sorts = [['long', 'Longest'], ['recent', 'Most Recent']].concat(anyAlive ? [['alive', 'Still Running']] : []);
+    if (!sorts.some(function(x) { return x[0] === SKF.rsort; })) SKF.rsort = 'long';
     var top = '<div class="tr-frow2">' + row('data-skr-mode', [['all', 'All'], ['seg', 'Segment']], allMode ? 'all' : 'seg', 'Show') +
-      row('data-sk-rs', seasons.map(function(x, i) { return [String(i), esc(x.label)]; }), String(SKF.rs), 'Season') + '</div>';
+      row('data-sk-rs', seasons.map(function(x, i) { return [String(i), esc(x.label)]; }), String(SKF.rs), 'Season') +
+      '<span class="tr-sortl t-label">Sort</span>' + row('data-skr-sort', sorts, SKF.rsort, 'Sort by') + '</div>';
     var ctrl = '<div class="tr-filters sk-ctrl">' + top + (allMode ? '' :
       (SK.segs.length > 1 ? row('data-skr-seg', SK.segs.map(function(x) { return [x.k, esc(segName({ key: x.k, label: x.label }))]; }), SKF.rseg, 'Segment') : '') +
       row('data-skr-m', rms.map(function(id) { return [id, esc(skPillName(SKF.rseg, id))]; }), SKF.rm, 'Market') +
@@ -5044,7 +5050,10 @@
         if (confTeam(r.t)) list.push({ r: r, s: { k: SKF.rseg, m: SKF.rm, kd: r.kd } });
       });
     }
-    list.sort(function(a, b) { return b.r.n - a.r.n || (a.r.b < b.r.b ? 1 : -1); });
+    function recent(a, b) { return a.r.b < b.r.b ? 1 : a.r.b > b.r.b ? -1 : 0; }
+    list.sort(SKF.rsort === 'recent' ? function(a, b) { return recent(a, b) || b.r.n - a.r.n; }
+      : SKF.rsort === 'alive' ? function(a, b) { return (b.r.alive || 0) - (a.r.alive || 0) || b.r.n - a.r.n || recent(a, b); }
+      : function(a, b) { return b.r.n - a.r.n || recent(a, b); });
     var locked = !allMode && skSeg(SKF.rseg).fr && premiumLocked('fullRun');
     var rows = '<ul class="sk-list">' + list.slice(0, SKF.recn).map(function(x) { return skRecRow(x.r, x.s); }).join('') + '</ul>';
     var body = list.length ? '<div class="st-card sk-card sk-plain">' + (locked ? '<div class="pm-blur" aria-hidden="true">' + rows + '</div><a class="pm-unlock" href="' + ROOT + '#premium">Unlock with Premium</a>' : rows) +
@@ -5145,11 +5154,11 @@
       if (!SK_WIRED) {
         SK_WIRED = true;
         app.addEventListener('click', function(e) {
-          var b = e.target.closest('[data-sk-mode],[data-sk-step],[data-sk-seg],[data-sk-m],[data-sk-v],[data-sk-rs],[data-sk-more],[data-sk-wmore],[data-sk-sort],[data-sk-wsort],[data-skr-mode],[data-skr-seg],[data-skr-m],[data-skr-v]');
+          var b = e.target.closest('[data-sk-mode],[data-sk-step],[data-sk-seg],[data-sk-m],[data-sk-v],[data-sk-rs],[data-sk-more],[data-sk-wmore],[data-sk-sort],[data-sk-wsort],[data-skr-mode],[data-skr-seg],[data-skr-m],[data-skr-v],[data-skr-sort]');
           if (!b) return;
           // Season's Longest: its own pills
-          var rk = ['mode', 'seg', 'm', 'v'].filter(function(f) { return b.hasAttribute('data-skr-' + f); })[0];
-          if (rk) { SKF[{ mode: 'rmode', seg: 'rseg', m: 'rm', v: 'rv' }[rk]] = b.getAttribute('data-skr-' + rk); SKF.recn = SK_ALL_FIRST; drawStreaks(); return; }
+          var rk = ['mode', 'seg', 'm', 'v', 'sort'].filter(function(f) { return b.hasAttribute('data-skr-' + f); })[0];
+          if (rk) { SKF[{ mode: 'rmode', seg: 'rseg', m: 'rm', v: 'rv', sort: 'rsort' }[rk]] = b.getAttribute('data-skr-' + rk); SKF.recn = SK_ALL_FIRST; drawStreaks(); return; }
           if (b.hasAttribute('data-sk-step')) { SKF[b.getAttribute('data-sk-step')] += SK_ALL_STEP; drawStreaks(); return; }
           if (b.hasAttribute('data-sk-mode')) { SKF.mode = b.getAttribute('data-sk-mode'); SKF.wn = SKF.rn = SK_ALL_FIRST; SKF.more = false; SKF.watchMore = false; drawStreaks(); return; }
           if (b.hasAttribute('data-sk-more')) { SKF.more = true; drawStreaks(); return; }
