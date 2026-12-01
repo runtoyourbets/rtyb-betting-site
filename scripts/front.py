@@ -1338,13 +1338,19 @@ def streak_day(sport, now_utc, hub=False):
     leaves out games already played (and moves to the next game day or week
     once they all are)."""
     today = now_utc.astimezone(ET).date().isoformat()
-    # a sport hub drops games already played (Chris, Nov 28); the home page keeps them
-    gone = ('postponed', 'canceled') + (('final', 'post') if hub else ())
+    # Top Streaks of the Day (Chris, Nov 30): a daily sport's stay all day, even
+    # once played; football's (of the Week) drop off as each game starts
+    gone = ('postponed', 'canceled')
     if hub and sport.weekly:
         wk = week_key(sport, today)
         weeks = [w['key'] for w in sport.doc.get('weeks') or []]
+        gone_wk = gone + ('final', 'post', 'in')
+
+        def started(g):
+            t = parse(g.get('start'))
+            return bool(t) and t <= now_utc
         for w in ([wk] if wk else []) + (weeks[weeks.index(wk) + 1:] if wk in weeks else []):
-            left = [(d, g) for d, g in sport.all_games() if g.get('wk') == w and game_lined(sport, g) and g.get('state') not in gone]
+            left = [(d, g) for d, g in sport.all_games() if g.get('wk') == w and game_lined(sport, g) and g.get('state') not in gone_wk and not started(g)]
             if left:
                 return left
         return []
@@ -1807,11 +1813,13 @@ def streaks_cards(S, now_utc, root='', hub=False):
 
     def link(sport):
         return f'<div class="fr-links">{more_link(f"{root}{sports.section_path(sport.sp, chr(115) + "treaks").lstrip(chr(47))}", f"More {esc(sport.label)} Streaks")}</div>'
-    head = '<div class="fr-head"><h2>Streaks to Watch</h2></div>'
+    head = '<div class="fr-head"><h2>Top Streaks of the Day</h2></div>'
     if hub:
         sport, xs = next(iter(per.values()), (None, []))
         if not sport:
             return ''
+        if sport.weekly:
+            head = '<div class="fr-head"><h2>Top Streaks of the Week</h2></div>'
         body = cards(xs) if xs else f'<p class="fr-empty">No {esc(sport.label)} streaks of {IX_STREAK_MIN} or more coming up.</p>'
         return f'<section class="fr-sec sw2" id="team-watch">{head}{body}{link(sport)}</section>'
     live = [(sp, xs) for sp, xs in per.values() if xs]

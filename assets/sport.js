@@ -4938,21 +4938,35 @@
       : b.mk === 'btts' ? (b.side === 'yes' ? 'Yes' : 'No') : b.side.toUpperCase();
     return '<span class="bn-odds sk-bo"><span class="bn-book">' + logo + '</span><span class="bn-cell"><span class="cell"><span class="ob-ln">' + esc(top) + '</span><span class="ob-pr">' + esc(priceTxt(want.price)) + '</span></span></span></span>';
   }
+  // Top Streaks of the Day / Week: the home page's cards (front.streak_ix_card):
+  // the 3 longest on the card, one per team; football drops a game's once it starts
+  var SK_TOP_N = 3;
+  function skWhenTxt(g) {
+    if (!g.start) return 'TBD';
+    var d = new Date(g.start), day = d.toLocaleDateString('en-CA', { timeZone: 'America/New_York' }) === todayET() ? 'Today'
+      : d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'America/New_York' });
+    return day + ' · ' + d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' }) + ' ET';
+  }
+  function skTopList() {
+    var now = Date.now(), seen = {};
+    var list = skWatchList().filter(function(x) {
+      if (SK_TOP_SKIP[x.s.k] || x.s.v !== 'all' || !confTeam(x.s.t)) return false;
+      return !SK.weekly || !x.g.start || Date.parse(x.g.start) > now;
+    });
+    list.sort(function(p, q) { return q.s.n - p.s.n || (p.g.start || '').localeCompare(q.g.start || ''); });
+    return list.filter(function(x) { if (seen[x.s.t]) return false; seen[x.s.t] = 1; return true; }).slice(0, SK_TOP_N);
+  }
+  function skTopCard(x) {
+    var s = x.s, g = x.g, opp = g.away === s.t ? g.home : g.away, tu = teamUrl(s.t), ou = teamUrl(opp);
+    function a(u, cls, html) { return u ? '<a class="' + cls + '" href="' + u + '">' + html + '</a>' : '<span class="' + cls + '">' + html + '</span>'; }
+    return '<div class="st-card tw-card ixs-card"><div class="tw-main">' + a(tu, 'tw-logo', badge(s.t, 56)) + '<div class="tw-copy">' +
+      a(tu, 'tw-name', esc(skFull(s.t))) + '<p class="tw-line"><span class="sk-len ' + heatCls(s.n) + '">' + s.n + '</span>' + lineAbbr(esc(skWhat(s))) + '</p></div></div>' +
+      '<div class="tw-next"><p class="tw-next-l">Next matchup</p><p class="tw-next-g">' + a(ou, 'tw-opp', badge(opp, 24)) +
+      '<span>' + (g.away === s.t ? '@ ' : 'vs ') + esc(skFull(opp)) + ' &middot; ' + esc(skWhenTxt(g)) + '</span></p></div></div>';
+  }
   function skTop() {
-    var x = skTopPick();
-    if (!x) return '';
-    var s = x.s, g = x.g, opp = g.away === s.t ? g.home : g.away, mk = skMktName(s), best = skBest(s, g);
-    var line = skSeg(s.k).fr ? 'Game' : skSeg(s.k).tag;
-    var when = (g.away === s.t ? '@ ' : 'vs ') + skFull(opp) + (g.start ? ' · ' + timeET(g.start) : '');
-    return '<div class="st-card sk-card sk-top"><div class="st-head"><h4>Hottest Run</h4></div><div class="sk-topc">' +
-      '<span class="sk-len sk-topn ' + heatCls(s.n) + '">' + s.n + '</span>' +
-      '<div class="sk-topb"><div class="sk-topt">' + teamLink(s.t, badge(s.t, 32) + '<span class="sk-topname">' + esc(skFull(s.t)) + '</span>') + '</div>' +
-      '<p class="sk-topw">' + lineAbbr(esc(skWhat(s))) + '</p>' +   // the count is the chip (Chris, Nov 29)
-      '<dl class="sk-topr"><dt>' + esc(mk + ' this season') + '</dt><dd>' + esc(skFull(s.t)) + ' ' + esc(skRecord(s.t, s)) + '</dd>' +
-      '<dt>Opponent</dt><dd>' + esc(skFull(opp)) + ' ' + esc(skRecord(opp, s)) + '</dd></dl>' +
-      '<div class="sk-topg"><span>' + esc(when) + '</span>' +
-      (best ? '<span class="sk-topbo"><span class="sk-topl">Best odds</span>' + best + '</span>' : '<span class="sk-topp">' + esc(line + ' line not posted yet') + '</span>') +
-      '</div><a class="sk-mu mu-link" href="' + skMatchup(g.away, g.home, g.day) + '">Matchup</a></div></div></div>';
+    var list = skTopList();
+    return list.length ? '<div class="sl-cards">' + list.map(skTopCard).join('') + '</div>' : '';
   }
   function skSorts(attr, cur) {
     return '<div class="seg-toggle sk-sorts" role="group" aria-label="Sort">' + [['all', 'All'], ['next', 'Up Next']].map(function(o) {
@@ -5096,7 +5110,7 @@
     var t = SK.tonight, head = t && !SK_MULTI ? '<h2 class="tr-head">' + esc(name + ' Streaks for ' + (SK.weekly ? t.label : longDay(t.day))) + '</h2>' : '';
     var top = SK_MULTI ? '' : skTop();
     var bar = SK.cur && !SK_MULTI ? skBarHtml() : null;
-    app.innerHTML = SK.cur ? (bar ? bar.html : '') + head + (top ? skHead('Top Streak of the ' + (SK.weekly ? 'Week' : 'Day')) + top : '') + (SK_MULTI ? '' : skHead('Streaks to Watch')) + ctrl +
+    app.innerHTML = SK.cur ? (bar ? bar.html : '') + head + (top ? skHead('Top Streaks of the ' + (SK.weekly ? 'Week' : 'Day')) + top : '') + (SK_MULTI ? '' : skHead('Streaks to Watch')) + ctrl +
       skTonight() + skRunning() + skRecords()
       : ctrl + skRecords();
     wireConf(app, function() { SKF.more = false; SKF.watchMore = false; drawStreaks(); });
@@ -5105,7 +5119,7 @@
   // the day's odds file (the Top Streak's price), once
   var SK_SRC = null;
   function skOdds() {
-    var x = SK.cur && !SK_MULTI ? skTopPick() : null;
+    var x = null;   // the Top Streaks show no odds (Chris, Nov 30)
     if (!x || SK_ODDS[x.g.day]) return;
     SK_ODDS[x.g.day] = {};
     Promise.all([fetch(dataUrl(SPORT_SLUG + '/odds/' + x.g.day + '.json')).then(function(r) { return r.ok ? r.json() : { games: [] }; }),
