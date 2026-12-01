@@ -31,6 +31,15 @@
     steamroller: { icon: '🚀', name: 'Steamroller' },
     dumpster_fire: { icon: '🗑️🔥', name: 'Dumpster Fire' }
   };
+  // the splits are badges of their own (a split card counts under its outcome badge too)
+  var SPLITS = ['home', 'away', 'dog', 'rest', 'dow'];
+  var SPLIT = {
+    home: { icon: '\uD83C\uDFE0', name: 'Home Cooking' },
+    away: { icon: '\u2708\uFE0F', name: 'Road Warriors' },
+    dog: { icon: '\uD83D\uDC36', name: 'Barking Dog' },
+    rest: { icon: '\uD83D\uDE34', name: 'Tired Legs' },
+    dow: { icon: '\uD83D\uDCC5', name: 'Day of Week' }
+  };
   var DOW_PLURAL = ['Sundays', 'Mondays', 'Tuesdays', 'Wednesdays', 'Thursdays', 'Fridays', 'Saturdays'];
   var WIN_ORDER = { last10: 0, season: 1 };
   function esc(s) {
@@ -269,8 +278,8 @@
         esc(b.name + ' · ' + tag) + '</span><span class="tip-d">' + esc(tipText(c)) + '</span></span></button>';
       var betHtml = bt.side ? 'Bet ' + h.logo(c.g[bt.side]) + ' ' + h.code(c.g[bt.side]) + (bt.num ? ' <span class="tr-num nw">' + esc(bt.num) + '</span>' : '')
         : esc(bt.word) + (bt.num ? ' <span class="tr-num nw">' + esc(bt.num) + '</span>' : '');
-      return '<div class="tr-card tt-card" data-seg="' + esc(c.k) + '" data-mk="' + esc(c.m) + '" data-b="' + c.id + '">' +
-        '<div class="tr-top"><span class="lt-tag tt-badge">' + esc(b.icon + ' ' + b.name) + '</span>' + h.team(c.slug) +
+      return '<div class="tr-card tt-card" data-seg="' + esc(c.k) + '" data-mk="' + esc(c.m) + '" data-b="' + c.id + '" data-s="' + (SPLIT[c.w0] ? c.w0 : '') + '" data-w="' + c.w0 + '">' +
+        '<div class="tr-top">' + h.team(c.slug) +
         '<span class="tt-split">' + esc(tag) + '</span>' + tip + '</div>' +
         '<div class="tr-rec"><span class="tt-mkt">' + esc(mktHead(c.k, c.m)) + '</span> &middot; ' + pct0(c.rate) + ' (' + c.w + '-' + c.l + ') &middot; <span class="' + uCls(c.units) + '">' + fmtU(c.units) + '</span></div>' +
         '<div class="tr-rows"><div class="tr-row"><span class="tr-time">' + esc(past ? 'FINAL' : h.time(c.g)) + '</span>' +
@@ -296,9 +305,11 @@
           var at = ks.filter(function(k) { return list.some(function(c) { return c.k === k && c.m === m; }); });
           return [m, esc(mktName(at[0], m)), ' data-segs="' + at.join(' ') + '"'];
         }), m0, 'Market');
-      var badges = row('b', BADGES.map(function(id) { return [id, esc(BADGE[id].icon + ' ' + BADGE[id].name) + ' <span class="mt-n"></span>']; }), '', 'Badge');
+      var badges = row('b', BADGES.map(function(id) { return [id, esc(BADGE[id].icon + ' ' + BADGE[id].name) + ' <span class="mt-n"></span>']; })
+        .concat(SPLITS.map(function(id) { return [id, esc(SPLIT[id].icon + ' ' + SPLIT[id].name) + ' <span class="mt-n"></span>']; })), '', 'Badge');
+      var modes = [['all', 'All']].concat(list.some(function(c) { return c.w0 === 'last10'; }) ? [['last10', 'Last 10']] : []).concat([['seg', 'Segment']]);
       return '<div class="tt-box" data-tt-mode="all" data-tt-seg="' + esc(k0) + '" data-tt-mkt="' + esc(m0 || '') + '" data-tt-b="" data-tt-shown="' + (opts.first || FIRST) + '" data-tt-step="' + STEP + '">' +
-        '<div class="tr-filters">' + row('mode', [['all', 'All'], ['seg', 'Segment']], 'all', 'Show') + '<div class="tt-segrows" hidden>' + segRows + '</div>' + badges + '</div>' +
+        '<div class="tr-filters">' + row('mode', modes, 'all', 'Show') + '<div class="tt-segrows" hidden>' + segRows + '</div>' + badges + '</div>' +
         '<div class="tr-cards tt-cards">' + list.map(function(c) { return card(c, h, opts.past); }).join('') + '</div>' +
         '<button type="button" class="tr-more" data-tt-more hidden>Show more</button>' +
         '<p class="mx-none tt-none" hidden>No team trends here.</p></div>';
@@ -320,11 +331,19 @@
     });
     if (!keep && first) box.setAttribute('data-tt-mkt', first);
     var mkt = at('mkt'), cards = box.querySelectorAll('.tt-card'), counts = {};
-    function inView(c) { return mode === 'all' || (c.getAttribute('data-seg') === seg && c.getAttribute('data-mk') === mkt); }
-    cards.forEach(function(c) { if (inView(c)) counts[c.getAttribute('data-b')] = (counts[c.getAttribute('data-b')] || 0) + 1; });
+    function inView(c) {
+      if (mode === 'all') return true;
+      if (mode === 'last10') return c.getAttribute('data-w') === 'last10';
+      return c.getAttribute('data-seg') === seg && c.getAttribute('data-mk') === mkt;
+    }
+    function hasBadge(c, id) { return c.getAttribute('data-b') === id || c.getAttribute('data-s') === id; }
+    cards.forEach(function(c) {
+      if (!inView(c)) return;
+      [c.getAttribute('data-b'), c.getAttribute('data-s')].forEach(function(id) { if (id) counts[id] = (counts[id] || 0) + 1; });
+    });
     // the badges with cards here only; the picked one, else the first
     var b = at('b');
-    if (!counts[b]) { b = BADGES.filter(function(id) { return counts[id]; })[0] || ''; box.setAttribute('data-tt-b', b); }
+    if (!counts[b]) { b = BADGES.concat(SPLITS).filter(function(id) { return counts[id]; })[0] || ''; box.setAttribute('data-tt-b', b); }
     box.querySelectorAll('[data-ttf="b"] [data-v]').forEach(function(x) {
       var id = x.getAttribute('data-v');
       x.hidden = !counts[id];
@@ -336,7 +355,7 @@
     });
     var shown = +at('shown') || FIRST, n = 0;
     cards.forEach(function(c) {
-      var on = inView(c) && c.getAttribute('data-b') === b;
+      var on = inView(c) && hasBadge(c, b);
       if (on) n++;
       c.hidden = !on || n > shown;
     });
@@ -360,7 +379,7 @@
     var init = function() { doc.querySelectorAll('.tt-box').forEach(apply); };
     if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init); else init();
   }
-  var API = { create: create, apply: apply, wire: wire, BADGES: BADGES };
+  var API = { create: create, apply: apply, wire: wire, BADGES: BADGES, SPLITS: SPLITS };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   if (root) root.RTYBTeamTrends = API;
   if (typeof document !== 'undefined') wire(document);
