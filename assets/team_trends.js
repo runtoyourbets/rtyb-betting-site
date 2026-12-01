@@ -60,6 +60,8 @@
   };
   var DOW_NAME = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];   // singular (Chris, Dec 1)
   var WIN_ORDER = { last10: 0, season: 1 };
+  // the definition line: the threshold ("70% or more", "60%+") in the text color (Chris, Dec 1)
+  function defHi(html) { return html.replace(/(\d+%(?:\+| or more| or fewer| or less)?)/g, '<span class="def-hi">$1</span>'); }
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function(c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -420,7 +422,10 @@
     });
     box.querySelector('[data-tt-more]').hidden = n <= shown;
     var def = box.querySelector('.tt-def');
-    if (def) def.textContent = (box.hasAttribute('data-tt-rfi') && DEF_RFI[b]) || DEF[b] || '';
+    if (def) {   // the badge's name, then its rule, the threshold highlighted (Chris, Dec 1)
+      var dt = (box.hasAttribute('data-tt-rfi') && DEF_RFI[b]) || DEF[b] || '', bn = (BADGE[b] || SPLIT[b] || {}).name;
+      def.innerHTML = dt ? (bn ? '<span class="def-hi def-name">' + esc(bn) + ':</span> ' : '') + defHi(esc(dt)) : '';
+    }
     box.querySelector('.tt-none').hidden = n > 0;
   }
   function wire(doc) {

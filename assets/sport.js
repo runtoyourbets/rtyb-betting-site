@@ -29,6 +29,8 @@
   var SEG_CUR = new URLSearchParams(location.search).get('seg');
 
   // ---------------------------------------------------------------- utils
+  // the definition line: the threshold ("70% or more", "60%+") in the text color (Chris, Dec 1)
+  function defHi(html) { return html.replace(/(\d+%(?:\+| or more| or fewer| or less)?)/g, '<span class="def-hi">$1</span>'); }
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function(c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -3309,7 +3311,7 @@
     // by start time, the next game first (All: the strongest first)
     shown.sort(allMode ? function(a, b) { return (b.rate - a.rate) || (a.g.start || '').localeCompare(b.g.start || ''); }
       : function(a, b) { return (a.g.start || '').localeCompare(b.g.start || '') || (b.rate - a.rate); });
-    var def = labels[lbl] && live.length ? '<h3 class="mt-head">' + esc(labels[lbl].label) + '</h3><p class="tp-sub mt-def">' + esc(labelText(labels[lbl], allMode || st.seg === 'all' ? 'segment' : ((TR.segments || {})[st.seg] || 'segment'), false)) + '</p>' : '';
+    var def = labels[lbl] && live.length ? '<h3 class="mt-head">' + esc(labels[lbl].label) + '</h3><p class="tp-sub mt-def">' + defHi(esc(labelText(labels[lbl], allMode || st.seg === 'all' ? 'segment' : ((TR.segments || {})[st.seg] || 'segment'), false))) + '</p>' : '';
     var body = shown.length ? '<div class="mt-grid">' + shown.map(function(x, i) {
       var h = matchupCard(x.g, x.items, lbl, o.past);
       return i >= MT_GAMES ? h.replace('<div class="st-card mt-game"', '<div hidden class="st-card mt-game"') : h;

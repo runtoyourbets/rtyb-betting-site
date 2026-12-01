@@ -58,6 +58,8 @@
   }
 
   // ------------------------------------------------------------ helpers
+  // the definition line: the threshold ("70% or more", "60%+") in the text color (Chris, Dec 1)
+  function defHi(html) { return html.replace(/(\d+%(?:\+| or more| or fewer| or less)?)/g, '<span class="def-hi">$1</span>'); }
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function(c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -785,7 +787,7 @@
           var list = by[id];
           // a lone type has no pill row: its name heads the cards
           return pane('mt', id, i === 0, (types.length === 1 ? '<p class="mx-ttype">' + esc(list[0].label.label) + '</p>' : '') +
-            '<p class="mx-sub mx-tdesc">' + esc(labelText(ctx, list[0].label, list[0].k, list[0].m === 'btts')) + '</p><div class="mx-lgrid">' + list.map(function(t) {
+            '<p class="mx-sub mx-tdesc"><span class="def-hi def-name">' + esc(list[0].label.label.replace(/^[^A-Za-z]+/, '')) + ':</span> ' + defHi(esc(labelText(ctx, list[0].label, list[0].k, list[0].m === 'btts'))) + '</p><div class="mx-lgrid">' + list.map(function(t) {
             return '<div class="mx-card"><h4 class="mx-tn">' + esc(mktTag(ctx, t.k, t.m)) + '</h4><ul class="mx-list">' + t.lines.map(function(l) { return l.html; }).join('') + '</ul></div>';
           }).join('') + '</div>');
         }).join('');
