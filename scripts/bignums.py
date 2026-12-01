@@ -39,8 +39,9 @@ ET = front.ET
 
 # (market key, side picker, phone label, desktop card label)
 SPREAD_ROWS = (('ats', 'Spread', 'Largest Spread'), ('ml', 'Moneyline', 'Heaviest Favorite'), ('total', 'Total', 'Highest Total'))
-NHL_ROWS = (('ml', '1P Moneyline', 'Heaviest Favorite'), ('total', '1P Over 1.5', 'Heaviest Over 1.5'),
-            ('ml3', '1P 3-Way', 'Heaviest 3-Way Favorite'), ('tie', '1P Tie', 'Shortest Tie Price'))
+# NHL 1st period: the pill already says 1st Period, so the rows don't (Chris, Dec 1)
+NHL_ROWS = (('ml', 'Moneyline', 'Heaviest Favorite'), ('total', 'Total', 'Heaviest Over 1.5'),
+            ('ml3', '3-Way', 'Heaviest 3-Way Favorite'), ('tie', 'Tie', 'Shortest Tie Price'))
 # the Game pill: the full game (NHL / MLB: the puck / run line is always 1.5, so no "largest" one)
 GAME_ROWS = (('ats', 'Spread', 'Largest Spread'), ('ml', 'Moneyline', 'Heaviest Favorite'), ('total', 'Total', 'Highest Total'))
 PERIOD_GAME_ROWS = (('ml', 'Moneyline', 'Heaviest Favorite'), ('total', 'Total', 'Highest Total'))
@@ -199,6 +200,8 @@ def rows_for(sport, k, games):
             if best is None or score < best[0]:
                 best = (score, dict(row, game=g, day=d))
         if best:
+            if m == 'ats' and sport.key == 'mlb':   # MLB's spread is the Run Line
+                label = 'Run Line'
             out.append(dict(best[1], key=m, label=label, long=long))
     return out
 

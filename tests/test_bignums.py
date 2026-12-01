@@ -99,3 +99,9 @@ class PickTest(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class NhlLabelsTest(unittest.TestCase):
+    def test_no_segment_tag_on_the_rows(self):
+        # the 1st Period pill names the segment; the rows say Moneyline, Total, 3-Way, Tie (Chris, Dec 1)
+        self.assertEqual([r[1] for r in bignums.NHL_ROWS], ['Moneyline', 'Total', '3-Way', 'Tie'])
