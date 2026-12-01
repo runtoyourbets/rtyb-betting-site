@@ -90,7 +90,7 @@ class PagesTest(unittest.TestCase):
     def test_spot_is_off(self):
         import picks_pages
         self.assertNotIn('Spot', P.TAGS)
-        self.assertNotIn('Spot', [t for t, _, _ in picks_pages.THEMES])
+        self.assertNotIn('Spot', [t for t, _ in picks_pages.THEMES])
         self.assertIn('E6', R.get('drop_evidence') or [])
 
     def test_only_narrated_leans_still_to_start(self):
@@ -108,3 +108,32 @@ class PagesTest(unittest.TestCase):
                          'League trend: divisional games have gone Over, 41-24 (63%) this season.')
         self.assertEqual(P.league_say({'title': 'Fade big underdogs', 'w': 64, 'l': 19, 'rate': 0.77}),
                          'League trend: fading big underdogs is 64-19 (77%) this season.')
+
+
+class SportWordsTest(unittest.TestCase):
+    """Each sport in its own words (Chris, Dec 1): no Puck Line outside the NHL, no Run Line
+    outside MLB, BTTS only in the NHL, NRFI / YRFI only in MLB."""
+
+    def test_line_words(self):
+        self.assertEqual(P.line_words('NJ has covered the 1st-period spread in 7 of 10.', 'nhl'),
+                         'NJ has covered the 1st-period puck line in 7 of 10.')
+        self.assertEqual(P.line_words('NYY F5 RL -0.5', 'mlb'), 'NYY F5 Run Line -0.5')
+        self.assertEqual(P.line_words('MIA 1Q Spread -0.5', 'nba'), 'MIA 1Q Spread -0.5')
+
+    def test_theme_lines(self):
+        import picks_pages
+        for key in ('nba', 'wnba', 'ncaab', 'nfl', 'ncaaf', 'nhl', 'mlb'):
+            text = ' '.join(picks_pages.theme_def(t, key) for t, _ in picks_pages.THEMES)
+            self.assertEqual('BTTS' in text, key == 'nhl', key)
+            self.assertEqual('RFI' in text, key == 'mlb', key)
+            self.assertEqual('puck line' in text, key == 'nhl', key)
+            self.assertEqual('run line' in text, key == 'mlb', key)
+
+
+class IndexTest(unittest.TestCase):
+    def test_one_lean_from_each_of_the_first_three_themes_no_team_twice(self):
+        import picks_pages
+        mk = lambda i, a, h, tags: {'id': i, 'away': a, 'home': h, 'tags': tags}
+        leans = [mk('1', 'a', 'b', ['Over', 'Hot']), mk('2', 'a', 'b', ['Under']), mk('3', 'c', 'd', ['Under', 'Plus']),
+                 mk('4', 'e', 'f', ['Chalk']), mk('5', 'g', 'h', ['Plus'])]
+        self.assertEqual([p['id'] for p in picks_pages.index_leans(leans)], ['1', '3', '4'])   # Over, Under (not a-b again), Chalk

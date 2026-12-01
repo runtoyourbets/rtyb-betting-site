@@ -15,24 +15,50 @@ import re
 from datetime import datetime, timezone
 
 import front
-import h2h
+import picks_v2
 import sports
 from front import esc
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FIRST, STEP = 3, 3     # cards per theme, then More
-INDEX_LEANS = 3        # per sport on /picks/
+INDEX_LEANS = 3        # per sport on /picks/: one from each of the first 3 themes
 REASONS = 4            # reasons on a card
 THEMES = [
-    ('Over', '\U0001F4C8', 'Leans to the Over, BTTS Yes or a 1st-inning run.'),
-    ('Under', '\U0001F4C9', 'Leans to the Under, BTTS No or a scoreless 1st inning.'),
-    ('Chalk', '\U0001F3DB️', 'Leans to the favorite: a minus price, or laying the points.'),
-    ('Plus', '\U0001F4B8', 'Leans to the underdog: a plus price, or getting the points.'),
-    ('Rider', '\U0001F3C7', 'A streak that is still running backs the lean.'),
-    ('Hot', '\U0001F525', 'A team’s last 10 games back the lean.'),
-    ('Due', '⏳', 'The league’s market has run cold lately; the lean expects it to bounce back.'),
+    ('Over', '\U0001F4C8'), ('Under', '\U0001F4C9'), ('Chalk', '\U0001F3DB️'), ('Plus', '\U0001F4B8'),
+    ('Rider', '\U0001F3C7'), ('Hot', '\U0001F525'), ('Due', '⏳'),
 ]
-THEME_ICON = {t: i for t, i, _ in THEMES}
+
+
+def theme_def(t, key):
+    """A theme's line in the sport's own words (Chris, Dec 1): BTTS only in the NHL,
+    NRFI / YRFI only in MLB, the Puck Line / Run Line by name."""
+    line = picks_v2.LINE_WORD.get(key, 'spread').lower()
+    return {
+        'Over': {'nhl': 'Leans to the Over or BTTS Yes.', 'mlb': 'Leans to the Over or YRFI.'}.get(key, 'Leans to the Over.'),
+        'Under': {'nhl': 'Leans to the Under or BTTS No.', 'mlb': 'Leans to the Under or NRFI.'}.get(key, 'Leans to the Under.'),
+        'Chalk': f'Leans to the favorite: a minus price, or laying the {line}.',
+        'Plus': f'Leans to the underdog: a plus price, or getting the {line}.',
+        'Rider': 'A streak that is still running backs the lean.',
+        'Hot': 'A team’s last 10 games back the lean.',
+        'Due': 'The league’s market has run cold lately; the lean expects it to bounce back.',
+    }[t]
+
+
+SEG_NAME = {'game': 'Game', 'f5': 'First 5'}
+MKT_ORDER = {'spread': ['ats', 'ml', 'total'], 'period': ['ml', 'ats', 'total', 'btts', 'ml3'],
+             'baseball': ['rfi', 'ml', 'ats', 'total']}
+
+
+def seg_name(sport, k):
+    return SEG_NAME.get(k) or next((x['label'] for x in sport.sp['segments'] if x['key'] == k), k.upper())
+
+
+def mkt_name(sport, m):
+    return {'ml': 'Moneyline', 'ats': picks_v2.LINE_WORD.get(sport.key, 'Spread'), 'total': 'Total',
+            'btts': 'BTTS', 'rfi': 'NRFI / YRFI', 'ml3': 'Tie (3-Way)'}.get(m, m)
+
+
+THEME_ICON = dict(THEMES)
 NOTE = 'Leans built from past results: streaks, recent form and league trends that back a side today. Past results don’t predict future ones.'
 
 
@@ -68,48 +94,76 @@ def price_txt(x):
 
 def card(sport, p, root, hidden=False):
     g = {'away': p['away'], 'home': p['home']}
-    pair = h2h.path(sport.sp, sport.doc, p['away'], p['home'])
-    href = f'{root}{pair.lstrip("/")}' if pair else f'{root}{sport.matchups}'
     team = lambda s: f'{sport.badge(g[s], 18, root)}<span>{esc(sport.code(g[s]))}</span>'
-    reasons = ''.join(f'<li>{esc(x)}</li>' for x in p['says'][:REASONS])
-    other = (f'<p class="pk-other"><span class="pk-ol">The other side</span>{esc(p["other"])}</p>' if p.get('other') else '')
-    return (f'<div class="st-card pk-card"{" hidden" if hidden else ""} data-tags="{" ".join(slug(t) for t in p["tags"])}">'
+    say = lambda x: picks_v2.line_words(x, sport.key)
+    reasons = ''.join(f'<li>{esc(say(x))}</li>' for x in p['says'][:REASONS])
+    other = (f'<p class="pk-other"><span class="pk-ol">The other side</span>{esc(say(p["other"]))}</p>' if p.get('other') else '')
+    return (f'<div class="st-card pk-card"{" hidden" if hidden else ""} data-seg="{esc(p.get("seg") or "")}" data-mk="{esc(p.get("mkt") or "")}">'
             f'<div class="pk-top"><span class="pk-game">{team("away")}<span class="pk-at">@</span>{team("home")}</span>'
             f'<span class="pk-time">{esc(when(p, sport.weekly))}</span></div>'
-            f'<p class="pk-pick"><span class="pk-lean">Lean</span>{esc(p["pick"])} <span class="pk-price">{esc(price_txt(p["price"]))}</span></p>'
+            f'<p class="pk-pick">{esc(say(p["pick"]))} <span class="pk-price">{esc(price_txt(p["price"]))}</span></p>'
             f'<ul class="pk-why">{reasons}</ul>{other}'
-            f'<a class="pk-link" href="{esc(href)}">Matchup &rarr;</a></div>')
+            '</div>')
 
 
 def sport_body(sport, leans, root='../../'):
-    """/{sport}/picks/: the theme pills, then each theme's leans (3, then More)."""
+    """/{sport}/picks/: All | Segment, then the Segment and Market pills (Segment mode),
+    the theme pills with their counts (one theme at a time), then its leans (3, then More).
+    Like the Trends pills, without Sort or Home / Away (Chris, Dec 1)."""
     if not leans:
         return f'<div class="pk"><p class="tp-sub pk-note">{esc(NOTE)}</p><p class="fr-empty">No {esc(sport.label)} leans for {"this week" if sport.weekly else "today"} yet.</p></div>'
-    themes = [(t, i, d, [p for p in leans if t in p['tags']]) for t, i, d in THEMES]
-    themes = [x for x in themes if x[3]]
-    pills = ('<div class="seg-toggle pk-pills" role="group" aria-label="Theme">'
-             '<button type="button" class="seg-btn" data-pk="all" aria-pressed="true">All</button>'
-             + ''.join(f'<button type="button" class="seg-btn" data-pk="{slug(t)}" aria-pressed="false">{i} {esc(t)} <span class="mt-n">{len(xs)}</span></button>'
-                       for t, i, d, xs in themes) + '</div>')
+    themes = [(t, i, [p for p in leans if t in p['tags']]) for t, i in THEMES]
+    themes = [x for x in themes if x[2]]
+    order = [x['key'] for x in sport.sp['segments'] if x['key'] != 'game'] + ['game']
+    segs = [k for k in order if any(p.get('seg') == k for p in leans)]
+    segs += sorted({p.get('seg') for p in leans} - set(segs) - {None})
+    morder = MKT_ORDER.get(sport.sp.get('sport_type'), MKT_ORDER['spread'])
+    mks = [m for m in morder if any(p.get('mkt') == m for p in leans)]
+    mks += sorted({p.get('mkt') for p in leans} - set(mks) - {None})
+
+    def row(f, items, cur, label):
+        return (f'<div class="seg-toggle tr-frow" role="group" aria-label="{label}" data-pkf="{f}">'
+                + ''.join(f'<button type="button" class="seg-btn" data-v="{v}"{extra} aria-pressed="{"true" if v == cur else "false"}">{txt}</button>'
+                          for v, txt, extra in items) + '</div>')
+
+    def at(m):
+        return ' '.join(k for k in segs if any(p.get('seg') == k and p.get('mkt') == m for p in leans))
+    mode = row('mode', [('all', 'All', ''), ('seg', 'Segment', '')], 'all', 'Show')
+    segrow = row('seg', [(k, esc(seg_name(sport, k)), '') for k in segs], segs[0], 'Segment') if len(segs) > 1 else ''
+    mkrow = row('mkt', [(m, esc(mkt_name(sport, m)), f' data-segs="{at(m)}"') for m in mks], '', 'Market')
+    pills = row('theme', [(slug(t), f'{i} {esc(t)} <span class="mt-n">{len(xs)}</span>', '') for t, i, xs in themes],
+                slug(themes[0][0]), 'Theme')
     secs = ''
-    for t, i, d, xs in themes:
-        cards = ''.join(card(sport, p, root, hidden=j >= FIRST) for j, p in enumerate(xs))
-        more = '<button type="button" class="tr-more" data-pk-more>More</button>' if len(xs) > FIRST else ''
+    for t, i, xs in themes:
+        cards = ''.join(card(sport, p, root) for p in xs)
         secs += (f'<section class="pk-theme" data-theme="{slug(t)}"><h2 class="pk-th">{i} {esc(t)}</h2>'
-                 f'<p class="tp-sub pk-def">{esc(d)}</p><div class="tr-cards pk-cards">{cards}</div>{more}</section>')
-    return f'<div class="pk" data-pk-step="{STEP}"><p class="tp-sub pk-note">{esc(NOTE)}</p>{pills}{secs}</div>{PICKS_JS}'
+                 f'<p class="tp-sub pk-def">{esc(theme_def(t, sport.key))}</p><div class="tr-cards pk-cards">{cards}</div>'
+                 f'<button type="button" class="tr-more" data-pk-more hidden>More</button></section>')
+    return (f'<div class="pk" data-pk-step="{STEP}" data-pk-mode="all" data-pk-seg="{esc(segs[0])}" data-pk-mkt="" data-pk-theme="{slug(themes[0][0])}">'
+            f'<p class="tp-sub pk-note">{esc(NOTE)}</p>'
+            f'<div class="tr-filters pk-filters">{mode}<div class="pk-segrows" hidden>{segrow}{mkrow}</div>{pills}</div>'
+            f'{secs}<p class="fr-empty pk-none" hidden>No leans here.</p></div>{PICKS_JS}')
+
+
+def index_leans(leans):
+    """The index's leans for a sport (Chris, Dec 1): the strongest lean from each of the
+    first 3 themes that have one, never two from the same game (so never the same team)."""
+    out, teams = [], set()
+    for t, _ in THEMES:
+        p = next((p for p in leans if t in p['tags'] and p['away'] not in teams and p['home'] not in teams), None)
+        if p:
+            out.append(p)
+            teams |= {p['away'], p['home']}
+        if len(out) == INDEX_LEANS:
+            break
+    return out
 
 
 def index_body(S, leans, now_utc, root='../'):
-    """/picks/: per sport, its strongest leans (one per game), then More {Sport} Picks."""
+    """/picks/: per sport, one lean from each of its first 3 themes, then More {Sport} Picks."""
     out = ''
     for sport in S.values():
-        xs, seen = [], set()
-        for p in leans.get(sport.key) or []:
-            if p['game'] not in seen:
-                seen.add(p['game'])
-                xs.append(p)
-        xs = xs[:INDEX_LEANS]
+        xs = index_leans(leans.get(sport.key) or [])
         inner = (f'<div class="tr-cards pk-cards">{"".join(card(sport, p, root) for p in xs)}</div>' if xs
                  else f'<p class="fr-empty">No {esc(sport.label)} leans for {"this week" if sport.weekly else "today"} yet.</p>')
         out += front.index_section(sport, inner, f'{root}{sports.picks_path(sport.sp).lstrip("/")}', f'More {esc(sport.label)} Picks')
@@ -118,13 +172,25 @@ def index_body(S, leans, now_utc, root='../'):
             f'<p class="tp-sub pk-note">{esc(NOTE)}</p>{out}</div>')
 
 
-# the theme pills show one theme (All: every theme); More shows 3 more cards
+# All | Segment, then Segment and Market (Segment mode), then the theme pills (counts for
+# the leans in view; one theme at a time); the theme shows 3 cards, More shows 3 more
 PICKS_JS = """<script>(function(){
-var box=document.querySelector('.pk[data-pk-step]');if(!box)return;var step=+box.getAttribute('data-pk-step')||3;
-box.querySelectorAll('[data-pk]').forEach(function(b){b.addEventListener('click',function(){var v=b.getAttribute('data-pk');
-box.querySelectorAll('[data-pk]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
-box.querySelectorAll('.pk-theme').forEach(function(s){s.hidden=v!=='all'&&s.getAttribute('data-theme')!==v;});});});
-box.querySelectorAll('[data-pk-more]').forEach(function(m){m.addEventListener('click',function(){var s=m.closest('.pk-theme'),n=0;
-s.querySelectorAll('.pk-card[hidden]').forEach(function(c){if(n<step){c.hidden=false;n++;}});
-if(!s.querySelector('.pk-card[hidden]'))m.hidden=true;});});
-})();</script>"""
+var box=document.querySelector('.pk[data-pk-step]');if(!box)return;var step=+box.getAttribute('data-pk-step')||3,shown={};
+function at(f){return box.getAttribute('data-pk-'+f);}
+function apply(){var mode=at('mode'),seg=at('seg');box.querySelector('.pk-segrows').hidden=mode!=='seg';
+var first=null,keep=false;box.querySelectorAll('[data-pkf="mkt"] [data-v]').forEach(function(b){var on=(' '+b.getAttribute('data-segs')+' ').indexOf(' '+seg+' ')!==-1;b.hidden=!on;if(on&&!first)first=b.getAttribute('data-v');if(on&&b.getAttribute('data-v')===at('mkt'))keep=true;});
+if(!keep)box.setAttribute('data-pk-mkt',first||'');var mkt=at('mkt');
+function inView(c){return mode==='all'||(c.getAttribute('data-seg')===seg&&c.getAttribute('data-mk')===mkt);}
+var counts={},any=0;box.querySelectorAll('.pk-theme').forEach(function(s){var n=0;s.querySelectorAll('.pk-card').forEach(function(c){if(inView(c))n++;});counts[s.getAttribute('data-theme')]=n;});
+var th=at('theme');if(!counts[th]){th=Object.keys(counts).filter(function(k){return counts[k];})[0]||'';box.setAttribute('data-pk-theme',th);}
+box.querySelectorAll('[data-pkf="theme"] [data-v]').forEach(function(b){var v=b.getAttribute('data-v');b.hidden=!counts[v];b.querySelector('.mt-n').textContent=counts[v]||'';});
+box.querySelectorAll('[data-pkf]').forEach(function(r){var cur=at(r.getAttribute('data-pkf'));r.querySelectorAll('[data-v]').forEach(function(x){x.setAttribute('aria-pressed',String(x.getAttribute('data-v')===cur));});});
+box.querySelectorAll('.pk-theme').forEach(function(s){var t=s.getAttribute('data-theme'),lim=shown[t]||step,n=0;
+s.hidden=!counts[t]||th!==t;if(!s.hidden)any++;
+s.querySelectorAll('.pk-card').forEach(function(c){var on=inView(c);if(on)n++;c.hidden=!on||n>lim;});
+s.querySelector('[data-pk-more]').hidden=n<=lim;});
+box.querySelector('.pk-none').hidden=any>0;}
+box.addEventListener('click',function(e){var t=e.target.closest('[data-pkf] [data-v],[data-pk-more]');if(!t)return;
+if(t.hasAttribute('data-pk-more')){var s=t.closest('.pk-theme').getAttribute('data-theme');shown[s]=(shown[s]||step)+step;}
+else{box.setAttribute('data-pk-'+t.parentNode.getAttribute('data-pkf'),t.getAttribute('data-v'));shown={};}apply();});
+apply();})();</script>"""

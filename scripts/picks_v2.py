@@ -42,6 +42,7 @@ segment is final, with the closing price and CLV saved.
 """
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -666,12 +667,27 @@ def market_tags(m, sel, line, price):
     return t
 
 
+# the spread's name: Puck Line (NHL), Run Line (MLB), Spread everywhere else (Chris, Dec 1)
+LINE_WORD = {'nhl': 'Puck Line', 'mlb': 'Run Line'}
+
+
+def line_words(text, key):
+    """A sentence in the sport's words: 'spread' becomes 'puck line' (NHL) / 'run line' (MLB);
+    an older pick's 'PL' / 'RL' is written out."""
+    w = LINE_WORD.get(key)
+    if not text or not w:
+        return text
+    text = re.sub(r'\bspread(s?)\b', lambda x: w.lower() + x.group(1), text)
+    text = re.sub(r'\bSpread(s?)\b', lambda x: w + x.group(1), text)
+    return re.sub(r'\b(PL|RL)\b', w, text)
+
+
 def pick_word(season, g, k, m, sel, line):
     code = {s: ((season.teams.get(g[s]) or {}).get('code') or str(g[s]).upper()[:4]) for s in ('away', 'home')}
     seg = 'Game' if k == 'game' else k.upper()
     if m in ('ml', 'ats'):
         lw = '' if m == 'ml' else f" {'+' if line > 0 else ''}{line:g}"
-        return f"{code[sel]} {seg} {'ML' if m == 'ml' else {'nhl': 'PL', 'mlb': 'RL'}.get(season.key, 'Spread')}{lw}"
+        return f"{code[sel]} {seg} {'ML' if m == 'ml' else LINE_WORD.get(season.key, 'Spread')}{lw}"
     if m == 'ml3':
         return f"{seg} Tie (3-Way)"
     if m == 'btts':
@@ -896,7 +912,13 @@ def update(now=None):
     R = rules()
     log = read_json(LOG_PATH, None) or {'v': 2, 'picks': {}}
     taken = list(log['picks'].values())
-    fresh = cap([p for p in todays_picks(now, R) if p['id'] not in log['picks']], R, taken)
+    today = todays_picks(now, R)
+    # a pick posted before its story was written (Dec 1) gets its reasons once, the pick unchanged
+    for p in today:
+        q = log['picks'].get(p['id'])
+        if q and not q.get('says') and p.get('says'):
+            q['says'], q['other'] = p['says'], p.get('other')
+    fresh = cap([p for p in today if p['id'] not in log['picks']], R, taken)
     for p in fresh:
         p['status'] = 'pending'
         log['picks'][p['id']] = p
