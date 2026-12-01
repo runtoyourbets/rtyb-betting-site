@@ -24,33 +24,25 @@
     nfl: { season: 5, last10: 0, split: 4, dow: 3 },
     ncaaf: { season: 4, last10: 0, split: 4, dow: 0 }
   };
+  // the five badges (Chris, Nov 30; names being settled: one place to change them).
+  // ids stay the outcome's (fireworks = Over, lockdown = Under, steamroller =
+  // covers / wins, dumpster_fire = fade); dow is the day-of-week split
   var BADGES = ['fireworks', 'lockdown', 'steamroller', 'dumpster_fire'];
   var BADGE = {
-    fireworks: { icon: '🎆', name: 'Fireworks' },
-    lockdown: { icon: '🔒', name: 'Lockdown' },
-    steamroller: { icon: '🚀', name: 'Steamroller' },
-    dumpster_fire: { icon: '🗑️🔥', name: 'Dumpster Fire' }
+    fireworks: { icon: '🔥', name: 'Over Machine' },
+    lockdown: { icon: '🧊', name: 'Under Machine' },
+    steamroller: { icon: '💰', name: 'Cash Cow' },
+    dumpster_fire: { icon: '🚨', name: 'Fade Alert' }
   };
-  // the splits are badges of their own (a split card counts under its outcome badge too)
-  var SPLITS = ['home', 'away', 'dog', 'rest', 'dow'];
-  var SPLIT = {
-    home: { icon: '\uD83C\uDFE0', name: 'Home Cooking' },
-    away: { icon: '\u2708\uFE0F', name: 'Road Warriors' },
-    dog: { icon: '\uD83D\uDC36', name: 'Barking Dog' },
-    rest: { icon: '\uD83D\uDE34', name: 'Tired Legs' },
-    dow: { icon: '\uD83D\uDCC5', name: 'Day of Week' }
-  };
+  var SPLITS = ['dow'];
+  var SPLIT = { dow: { icon: '📅', name: 'Day Edge' } };
   // the definition under the pills, for the picked badge
   var DEF = {
     fireworks: 'One team has gone Over (or YRFI) in 70% or more of its games in this market.',
     lockdown: 'One team has gone Under (or NRFI) in 70% or more of its games in this market.',
     steamroller: 'One team has covered (or won, with positive units) in 70% or more of its games in this market.',
     dumpster_fire: 'One team has covered or won in 30% or fewer of its games in this market. The card backs its opponent.',
-    home: 'A team at home tonight that hits 70% or more (or 30% or less) in this market in its home games.',
-    away: 'A team on the road tonight that hits 70% or more (or 30% or less) in this market in its road games.',
-    dog: 'A team that is the underdog tonight and hits 70% or more (or 30% or less) as an underdog in this market.',
-    rest: 'A team on no rest tonight (football: off a bye) that hits 70% or more (or 30% or less) in those games.',
-    dow: 'A team that hits 70% or more (or 30% or less) on tonight\u2019s day of the week.'
+    dow: 'A team that hits 70% or more (or 30% or less) in this market on tonight’s day of the week.'
   };
   var DOW_PLURAL = ['Sundays', 'Mondays', 'Tuesdays', 'Wednesdays', 'Thursdays', 'Fridays', 'Saturdays'];
   var WIN_ORDER = { last10: 0, season: 1 };
@@ -205,8 +197,6 @@
         add('last10', dec.slice(-10), dec.length >= 10 ? mins.last10 : 0);
       }
       add(side, seq.filter(function(e) { return e.home === (side === 'home'); }), g.neutral ? 0 : mins.split);
-      if (dogNow) add('dog', seq.filter(function(e) { return e.res[m].dog; }), mins.split);
-      if (rested0(slug, d)) add('rest', seq.filter(function(e) { return e.rest0; }), mins.split);
       if (mins.dow) add('dow', seq.filter(function(e) { return e.dow === dow(d); }), mins.dow);
       return out;
     }
@@ -240,10 +230,8 @@
       var w = c.w0;
       if (w === 'season') return 'Season';
       if (w === 'last10') return '🔥 Last 10';
-      if (w === 'home') return '🏠 Home Cooking';
-      if (w === 'away') return '✈️ Road Warriors';
-      if (w === 'dog') return '🐶 Barking Dog';
-      if (w === 'rest') return '😴 Tired Legs';
+      if (w === 'home') return 'Home games';
+      if (w === 'away') return 'Road games';
       return '📅 ' + DOW_PLURAL[dow(dayOf(c.g))];
     }
     // the bet: {side (a team) | null, kind (for the result), num, word}
@@ -290,7 +278,7 @@
         esc(b.name + ' · ' + tag) + '</span><span class="tip-d">' + esc(tipText(c)) + '</span></span></button>';
       var betHtml = bt.side ? 'Bet ' + h.logo(c.g[bt.side]) + ' ' + h.code(c.g[bt.side]) + (bt.num ? ' <span class="tr-num nw">' + esc(bt.num) + '</span>' : '')
         : esc(bt.word) + (bt.num ? ' <span class="tr-num nw">' + esc(bt.num) + '</span>' : '');
-      return '<div class="tr-card tt-card" data-seg="' + esc(c.k) + '" data-mk="' + esc(c.m) + '" data-b="' + c.id + '" data-s="' + (SPLIT[c.w0] ? c.w0 : '') + '" data-w="' + c.w0 + '">' +
+      return '<div class="tr-card tt-card" data-seg="' + esc(c.k) + '" data-mk="' + esc(c.m) + '" data-b="' + c.id + '" data-s="' + (SPLIT[c.w0] ? c.w0 : '') + '" data-w="' + c.w0 + '" data-side="' + c.side + '" data-u="' + c.units + '" data-r="' + c.rate + '">' +
         '<div class="tr-top">' + h.team(c.slug) +
         '<span class="tt-split">' + esc(tag) + '</span>' + tip + '</div>' +
         '<div class="tr-rec"><span class="tt-mkt">' + esc(mktHead(c.k, c.m)) + '</span> &middot; ' + pct0(c.rate) + ' (' + c.w + '-' + c.l + ') &middot; <span class="' + uCls(c.units) + '">' + fmtU(c.units) + '</span></div>' +
@@ -316,12 +304,14 @@
         row('mkt', ms.map(function(m) {
           var at = ks.filter(function(k) { return list.some(function(c) { return c.k === k && c.m === m; }); });
           return [m, esc(mktName(at[0], m)), ' data-segs="' + at.join(' ') + '"'];
-        }), m0, 'Market');
+        }), m0, 'Market') +
+        row('side', [['all', 'All'], ['home', 'Home'], ['away', 'Away']], 'all', 'Side');
       var badges = row('b', BADGES.map(function(id) { return [id, esc(BADGE[id].icon + ' ' + BADGE[id].name) + ' <span class="mt-n"></span>']; })
         .concat(SPLITS.map(function(id) { return [id, esc(SPLIT[id].icon + ' ' + SPLIT[id].name) + ' <span class="mt-n"></span>']; })), '', 'Badge');
       var modes = [['all', 'All'], ['seg', 'Segment']];
-      return '<div class="tt-box" data-tt-mode="all" data-tt-seg="' + esc(k0) + '" data-tt-mkt="' + esc(m0 || '') + '" data-tt-b="" data-tt-shown="' + (opts.first || FIRST) + '" data-tt-step="' + STEP + '">' +
-        '<div class="tr-filters">' + row('mode', modes, 'all', 'Show') + '<div class="tt-segrows" hidden>' + segRows + '</div>' + badges + '</div>' +
+      var top = '<div class="tr-frow2">' + row('mode', modes, 'all', 'Show') + '<span class="tr-sortl t-label">Sort</span>' + row('sort', [['pct', '%'], ['units', 'Units']], 'units', 'Sort by') + '</div>';
+      return '<div class="tt-box" data-tt-mode="all" data-tt-sort="units" data-tt-side="all" data-tt-seg="' + esc(k0) + '" data-tt-mkt="' + esc(m0 || '') + '" data-tt-b="" data-tt-shown="' + (opts.first || FIRST) + '" data-tt-step="' + STEP + '">' +
+        '<div class="tr-filters">' + top + '<div class="tt-segrows" hidden>' + segRows + '</div>' + badges + '</div>' +
         '<p class="tp-sub mt-def tt-def"></p>' +
         '<div class="tr-cards tt-cards">' + list.map(function(c) { return card(c, h, opts.past); }).join('') + '</div>' +
         '<button type="button" class="tr-more" data-tt-more hidden>Show more</button>' +
@@ -346,8 +336,8 @@
     var mkt = at('mkt'), cards = box.querySelectorAll('.tt-card'), counts = {};
     function inView(c) {
       if (mode === 'all') return true;
-      if (mode === 'last10') return c.getAttribute('data-w') === 'last10';
-      return c.getAttribute('data-seg') === seg && c.getAttribute('data-mk') === mkt;
+      var side = at('side');
+      return c.getAttribute('data-seg') === seg && c.getAttribute('data-mk') === mkt && (side === 'all' || c.getAttribute('data-side') === side);
     }
     function hasBadge(c, id) { return c.getAttribute('data-b') === id || c.getAttribute('data-s') === id; }
     cards.forEach(function(c) {
@@ -366,6 +356,13 @@
       var cur = at(row.getAttribute('data-ttf'));
       row.querySelectorAll('[data-v]').forEach(function(x) { x.setAttribute('aria-pressed', String(x.getAttribute('data-v') === cur)); });
     });
+    // Sort: % (the rate, then units) or Units (units, then the rate)
+    var byPct = at('sort') === 'pct', grid = box.querySelector('.tt-cards');
+    cards = Array.prototype.slice.call(cards).sort(function(p, q) {
+      var u = (+q.getAttribute('data-u')) - (+p.getAttribute('data-u')), r = (+q.getAttribute('data-r')) - (+p.getAttribute('data-r'));
+      return byPct ? r || u : u || r;
+    });
+    cards.forEach(function(c) { grid.appendChild(c); });
     var shown = +at('shown') || FIRST, n = 0;
     cards.forEach(function(c) {
       var on = inView(c) && hasBadge(c, b);
