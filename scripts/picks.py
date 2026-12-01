@@ -45,7 +45,10 @@ import sports
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ET = ZoneInfo('America/New_York')
-LOG_PATH = os.path.join(ROOT, 'picks_log.json')
+# Retired (Chris, Dec 1): the v2 engine (scripts/picks_v2.py, picks_log_v2.json)
+# replaces this one; its log is kept as an archive and no longer written.
+LOG_PATH = os.path.join(ROOT, 'picks_log_v1.json')
+LOGGING = False
 
 # Tune here.
 RULES = {
@@ -525,6 +528,14 @@ def update_log(games, plays, now_utc):
     return log
 
 
+def read_archive():
+    """The archived v1 log (read only)."""
+    try:
+        return json.load(open(LOG_PATH, encoding='utf-8'))
+    except (OSError, ValueError):
+        return {}
+
+
 def records(plays):
     w = sum(1 for p in plays if p['status'] == 'W')
     l = sum(1 for p in plays if p['status'] == 'L')
@@ -741,7 +752,7 @@ def build(nhl_data, nhl_city, now_utc=None):
     for e in evaluated:   # names for Streak to Watch
         g = by_key[e['game']]
         e['streakTeamName'] = g['names'].get(e['streakTeam'], e['streakTeam'])
-    log = update_log(games, plays, now_utc)
+    log = update_log(games, plays, now_utc) if LOGGING else (read_archive())
     today = now_utc.astimezone(ET).date().isoformat()
     # every sport is still logged and graded; the page shows launched ones only
     shown = {d: dict(day, plays=[p for p in day['plays'] if sports.is_launched(p['sport'])]) for d, day in log.items()}
