@@ -1040,8 +1040,12 @@ def hot_cards(S, now_utc, bar=True, day=None, left=False):
 def tip_body(title, definition, compare=''):
     """The "i" box's contents (template.html #tipBox): the title, a short
     definition and, on trends only, the comparison line. Nothing else."""
+    if isinstance(compare, (list, tuple)):   # lines, stacked (Chris, Dec 1)
+        compare = '<br>'.join(esc(x) for x in compare)
+    else:
+        compare = esc(compare)
     return (f'<span class="tip-t">{esc(title)}</span>' + (f'<span class="tip-d">{esc(definition)}</span>' if definition else '')
-            + (f'<span class="tip-c">{esc(compare)}</span>' if compare else ''))
+            + (f'<span class="tip-c">{compare}</span>' if compare else ''))
 
 
 TERM_OF = {'ml': 'moneyline', 'ml3': '3-way-moneyline', 'total': 'total', 'btts': 'btts', 'rfi': 'nrfi'}
@@ -1054,8 +1058,8 @@ def info_tip(label, body, term=''):
 
 
 def trend_compare(c):
-    """"This trend: 62% (57-35). League average: 50%." """
-    return f'This trend: {round(c["rate"] * 100)}% ({c["w"]}-{c["l"]}). League average: {round(c["base"] * 100)}%.'
+    """["Trend: 62% (57-35)", "League Average: 50%"], stacked in the i (Chris, Dec 1)"""
+    return [f'Trend: {round(c["rate"] * 100)}% ({c["w"]}-{c["l"]})', f'League Average: {round(c["base"] * 100)}%']
 
 
 def trend_tip(sport, c):

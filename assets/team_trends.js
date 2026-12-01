@@ -229,11 +229,12 @@
     }
     function splitTag(c) {
       var w = c.w0;
+      // no icons, short words (Chris, Dec 1); the day in 3 letters (spelled out in the i)
       if (w === 'season') return 'Season';
-      if (w === 'last10') return '🔥 Last 10';
-      if (w === 'home') return 'Home games';
-      if (w === 'away') return 'Road games';
-      return '📅 ' + DOW_PLURAL[dow(dayOf(c.g))];
+      if (w === 'last10') return 'Last 10';
+      if (w === 'home') return 'Home';
+      if (w === 'away') return 'Road';
+      return DOW_PLURAL[dow(dayOf(c.g))].slice(0, 3);
     }
     // the bet: {side (a team) | null, kind (for the result), num, word}
     function bet(c) {
@@ -258,18 +259,20 @@
       if ((c.m === 'ats' || c.m === 'ml') && b.side === 'home') v = flip(v);
       return v === b.kind ? 'hit' : v === 'T' || v === 'P' ? 'push' : 'miss';
     }
+    // the i: one plain sentence with the team's name (Chris, Dec 1), e.g. "Vegas Golden
+    // Knights has won the 1P ML in 70% or more of games played on Tuesdays this season."
     function tipText(c) {
-      var mk = mktHead(c.k, c.m), code = c.code || ((D.teams || {})[c.slug] || {}).code || String(c.slug).toUpperCase();   // the team's code (college slugs are long)
-      var what = { fireworks: 'gone ' + (c.m === 'rfi' ? 'YRFI' : 'Over'), lockdown: 'gone ' + (c.m === 'rfi' ? 'NRFI' : 'Under'),
-        steamroller: c.m === 'ml' ? 'won (with positive units)' : 'covered', dumpster_fire: c.m === 'ml' ? 'won' : 'covered' }[c.id];
-      var rule = c.id === 'dumpster_fire' ? code + ' has ' + what + ' the ' + mk + ' in 30% or fewer of these games, so the card backs the opponent.'
-        : code + ' has ' + what + ' the ' + mk + ' in 70% or more of these games.';
-      var win = { season: 'Every game this season (' + mins.season + '+ with a line).', last10: 'The last 10 games with a result in this market.',
-        home: 'Home games this season (' + mins.split + '+).', away: 'Road games this season (' + mins.split + '+).',
-        dog: 'Games as the underdog in this market (' + mins.split + '+).',
-        rest: (D.schedule === 'week' ? 'Games off a bye' : 'Games on no rest (the second of a back-to-back)') + ' (' + mins.split + '+).',
-        dow: 'Games on ' + DOW_PLURAL[dow(dayOf(c.g))] + ' this season (' + mins.dow + '+).' }[c.w0];
-      return rule + ' ' + win + ' Pushes and tied segments don’t count.';
+      var t = (D.teams || {})[c.slug] || {}, name = t.name || t.short || t.code || String(c.slug).toUpperCase();
+      var mk = mktHead(c.k, c.m);
+      var what = { fireworks: c.m === 'rfi' ? 'gone YRFI in the' : 'gone Over the', lockdown: c.m === 'rfi' ? 'gone NRFI in the' : 'gone Under the',
+        steamroller: (c.m === 'ml' ? 'won' : 'covered') + ' the', dumpster_fire: (c.m === 'ml' ? 'won' : 'covered') + ' the' }[c.id];
+      var games = { season: 'its games this season', last10: 'its last 10 games', home: 'its home games this season',
+        away: 'its road games this season', dog: 'its games as the underdog this season',
+        rest: D.schedule === 'week' ? 'its games off a bye this season' : 'its games on no rest this season',
+        dow: 'games played on ' + DOW_PLURAL[dow(dayOf(c.g))] + ' this season' }[c.w0];
+      var lead = name + ' has ' + what + ' ' + mk + ' in ';
+      return c.id === 'dumpster_fire' ? lead + '30% or fewer of ' + games + ', so the card backs the opponent.'
+        : lead + '70% or more of ' + games + '.';
     }
     // one card. h: {team(slug) -> logo + code html, code(slug) -> linked code, logo(slug) -> 16px logo, time(g) -> status text}
     function card(c, h, past) {

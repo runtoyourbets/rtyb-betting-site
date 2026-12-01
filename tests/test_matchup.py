@@ -273,7 +273,7 @@ class MatchupLeagueTrendsTest(unittest.TestCase):
         h = self.html()
         self.assertIn('<span class="lt-tag">Game Puck Line</span>', h)
         self.assertIn('class="info-tip"', h)
-        self.assertIn('League average 50%', h)   # in the i, not under the record
+        self.assertIn('League Average: 50%', h)   # stacked under Trend: (Chris, Dec 1)   # in the i, not under the record
         self.assertNotIn('ht-avg', h)
         self.assertIn('<span class="tr-num nw">+1.5</span>', h)    # CBJ +1.5 on the puck line
         self.assertIn('<span class="tr-num nw">-150</span>', h)    # PIT's moneyline price

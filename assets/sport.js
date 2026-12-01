@@ -2149,7 +2149,9 @@
     return '<button type="button" class="info-tip"' + ' aria-label="About ' + esc(label || 'this section') + '"' + (term ? ' data-term="' + esc(term) + '"' : '') + '>i<span class="tip-bubble" role="tooltip">' + html + '</span></button>';
   }
   function tipBody(title, def, cmp) {
-    return '<span class="tip-t">' + esc(title) + '</span>' + (def ? '<span class="tip-d">' + esc(def) + '</span>' : '') + (cmp ? '<span class="tip-c">' + esc(cmp) + '</span>' : '');
+    // cmp: a line, or lines stacked (Trend / League Average, Chris, Dec 1)
+    var c2 = Array.isArray(cmp) ? cmp.map(esc).join('<br>') : cmp ? esc(cmp) : '';
+    return '<span class="tip-t">' + esc(title) + '</span>' + (def ? '<span class="tip-d">' + esc(def) + '</span>' : '') + (c2 ? '<span class="tip-c">' + c2 + '</span>' : '');
   }
   // a market's glossary entry (content/definitions.json term:{anchor})
   function termOf(m) {
@@ -3005,7 +3007,7 @@
   }
   // the (i) on every card: the title, what it means, the league average
   function trTip(c) {
-    var cmp = c.mk === 'ml3' && c.avg != null ? '' : c.base != null ? 'League average ' + pct0(c.base) : '';
+    var cmp = c.mk === 'ml3' && c.avg != null ? '' : c.base != null ? ['Trend: ' + pct0(c.rate) + ' (' + c.w + '-' + c.l + ')', 'League Average: ' + pct0(c.base)] : '';
     return infoTip(tipBody(c.title, c.meaning || '', cmp), false, c.title);
   }
   function showLast(c) { return c.last && ((TR.tips || {}).show_last || []).indexOf(c.angle) !== -1 ? c.last : ''; }

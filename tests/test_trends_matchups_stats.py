@@ -37,7 +37,7 @@ class TipBoxTest(unittest.TestCase):
              'last': 'Last time: ...', 'angle': 'home_fav'}
         html = front.trend_tip(None, c)
         self.assertIn('<span class="tip-t">Back home favorites</span>', html)
-        self.assertIn('This trend: 62% (57-35). League average: 50%.', html)
+        self.assertIn('Trend: 62% (57-35)<br>League Average: 50%', html)
         self.assertNotIn('Last time', html)
 
     def test_last_time_behind_its_switch(self):

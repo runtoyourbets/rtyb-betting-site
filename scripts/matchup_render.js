@@ -726,9 +726,9 @@
     var bet = r.side ? 'Bet ' + teamChip(ctx, g[r.side], 16) + n
       : (num ? esc(String(r.label || '').replace(/\s+\d+(\.\d+)?$/, '')) + n : esc(r.label || ''));
     var rec = c.mk === 'ml3' && c.avg != null ? 'Hit ' + c.w + ' of ' + (c.w + c.l) : '<span class="tr-pr">' + pct0(c.rate) + ' <span class="mx-rec nw">(' + c.w + '-' + c.l + ')</span></span>';
-    var cmp = c.mk === 'ml3' && c.avg != null ? '' : c.base != null ? 'League average ' + pct0(c.base) : '';
+    var cmp = c.mk === 'ml3' && c.avg != null ? '' : c.base != null ? esc('Trend: ' + pct0(c.rate) + ' (' + c.w + '-' + c.l + ')') + '<br>' + esc('League Average: ' + pct0(c.base)) : '';
     var tip = '<button type="button" class="info-tip" aria-label="About ' + esc(c.title) + '">i<span class="tip-bubble" role="tooltip"><span class="tip-t">' + esc(c.title) + '</span>' +
-      (c.meaning ? '<span class="tip-d">' + esc(c.meaning) + '</span>' : '') + (cmp ? '<span class="tip-c">' + esc(cmp) + '</span>' : '') + '</span></button>';
+      (c.meaning ? '<span class="tip-d">' + esc(c.meaning) + '</span>' : '') + (cmp ? '<span class="tip-c">' + cmp + '</span>' : '') + '</span></button>';
     return '<div class="mx-card tr-card mx-ltc" data-seg="' + esc(c.seg) + '" data-mk="' + esc(c.mk) + '" data-side="' + esc(r.side || '') + '" data-u="' + (c.units || 0) + '" data-r="' + (c.rate || 0) + '">' +
       '<div class="tr-top"><span class="lt-tag">' + esc(ltTag(ctx, c)) + '</span>' + tip + '</div><h4 class="mx-tn">' + esc(c.title) + '</h4>' +
       '<p class="mx-ltr">' + rec + ' · ' + unitsHtml(c.units || 0) + '</p><p class="mx-ltbet">' + bet + '</p></div>';
