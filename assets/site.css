@@ -4120,11 +4120,7 @@
   .pk-why li::marker { color: var(--accent); }
   .pk-other { margin: 0; padding: 8px 10px; border-radius: 8px; background: var(--cell); font-size: var(--fs-price); color: var(--text-muted); }
   .pk-ol { display: block; margin-bottom: 2px; font-size: var(--fs-label); font-weight: var(--fw-label); letter-spacing: 0.6px; text-transform: uppercase; color: var(--text-muted); }
-  .pk-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: auto; padding-top: 8px; border-top: 1px solid var(--border-soft); }
-  .pk-tags { display: inline-flex; flex-wrap: wrap; gap: 5px; }
-  .pk-tag { font-size: var(--fs-label); font-weight: var(--fw-label); letter-spacing: 0.4px; color: var(--title-text); background: var(--title-bg); border-radius: 999px; padding: 2px 8px; white-space: nowrap; }
-  .pk-agree { font-size: var(--fs-price); color: var(--text-muted); white-space: nowrap; }
-  .pk-link { font-size: var(--fs-price); color: var(--accent); text-decoration: none; }
+  .pk-link { margin-top: auto; padding-top: 8px; border-top: 1px solid var(--border-soft); font-size: var(--fs-price); color: var(--accent); text-decoration: none; }
   .pk-link:hover { text-decoration: underline; }
   /* every trend card grid (Matchup, Team, League Trends; matchup pages): 3 across on desktop, 2 on tablets, 1 on phones (Chris, Nov 30) */
   @media (max-width: 900px) { .tt-box .tt-cards, .tr-cards, .mt-grid, .mx-lgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
