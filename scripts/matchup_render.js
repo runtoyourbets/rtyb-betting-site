@@ -974,8 +974,12 @@
     }
     if (!r || !r.sc || r.na) return td('-');
     if (m === 'su') {
-      var mine = home ? r.sc[1] : r.sc[0], theirs = home ? r.sc[0] : r.sc[1];
-      return td(mine + '-' + theirs, mine > theirs ? 'res-win' : '', priceTxt((o.ml || {})[sd]));
+      // Score (green when the team won the segment; phones: its price under it), then ML (desktop)
+      var mine = home ? r.sc[1] : r.sc[0], theirs = home ? r.sc[0] : r.sc[1], px = priceTxt((o.ml || {})[sd]);
+      var won = mine > theirs ? 'res-win' : '';
+      var score = '<td class="mx-lc' + (won ? ' ' + won : '') + '"><span class="nw">' + esc(mine + '-' + theirs) + '</span>' +
+        (px ? '<span class="mx-px mx-px-m nw">' + esc(px) + '</span>' : '') + '</td>';
+      return score + '<td class="mx-lc mx-mlc' + (px && won ? ' res-win' : '') + '"><span class="nw">' + esc(px || '-') + '</span></td>';
     }
     if (m === 'ats') {
       if (!o.ats || !r.ats || r.ats === 'NA') return td('-');
@@ -1001,7 +1005,9 @@
   // (5 is the site standard); more: the class the button reveals
   function logTable(ctx, list, slug, k, first, more) {
     var ms = k === '2h' ? ['su', 'ats', 'total'] : logMarkets(ctx, k);
-    var head = '<tr><th scope="col">Date</th><th scope="col">Opp</th>' + ms.map(function(m) { return '<th scope="col">' + esc(colName(ctx, k, m)) + '</th>'; }).join('') + '</tr>';
+    var head = '<tr><th scope="col">Date</th><th scope="col">Opp</th>' + ms.map(function(m) {
+      return m === 'su' ? '<th scope="col">Score</th><th scope="col" class="mx-mlc">ML</th>' : '<th scope="col">' + esc(colName(ctx, k, m)) + '</th>';
+    }).join('') + '</tr>';
     var rows = list.map(function(x, i) {
       var g = x.g, home = g.home === slug, opp = home ? g.away : g.home;
       var dd = mdy(x.d);

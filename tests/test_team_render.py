@@ -114,3 +114,18 @@ class TeamTrendsPlacementTest(TeamPageTest):
         self.assertNotIn('Lines &amp; Results', streaks)
         self.assertGreater(html.index('id="tp-lines"'), html.index('id="mx-sit"') if 'id="mx-sit"' in html else 0)
         self.assertEqual(html.rindex('</section>'), html.index('id="tp-lines"') + html[html.index('id="tp-lines"'):].index('</section>'))
+
+
+@unittest.skipUnless(shutil.which('node'), 'node is not installed')
+class GameLogScoreMlTest(TeamPageTest):
+    """Chris, Nov 30: Score and ML columns (phones: the price under the score)."""
+
+    def test_score_then_ml(self):
+        games = self.games(6)
+        for d in games:
+            games[d][0]['odds']['1q']['ml'] = {'away': -150, 'home': 130}
+        html = self.page(ctx(games))
+        log = html[html.index('id="mx-log"'):]
+        self.assertIn('<th scope="col">Score</th><th scope="col" class="mx-mlc">ML</th>', log)
+        self.assertIn('<td class="mx-lc mx-mlc res-win"><span class="nw">-150</span></td>', log)   # BOS won the 1Q at -150
+        self.assertIn('<span class="mx-px mx-px-m nw">-150</span>', log)

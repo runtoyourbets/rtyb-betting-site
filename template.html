@@ -3861,6 +3861,9 @@ __THEME_HEAD__
   /* the closing price in the cell: beside the number on desktop, under it on phones (Chris, Nov 30) */
   .mx-log2 .mx-px { margin-left: 8px; font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
   @media (max-width: 640px) { .mx-log2 .mx-px { display: block; margin-left: 0; } }
+  /* Score and ML columns on desktop; phones: no ML column, the price under the score (Chris, Nov 30) */
+  .mx-log2 .mx-px-m { display: none; }
+  @media (max-width: 640px) { .mx-log2 .mx-mlc { display: none; } .mx-log2 .mx-px-m { display: block; } }
   td.mc-o .cell { background: var(--warm-bg); box-shadow: inset 0 0 0 1px var(--warm-line); }
   td.mc-u .cell { background: var(--cool-bg); box-shadow: inset 0 0 0 1px var(--cool-line); }
   .tp2-one { grid-template-columns: minmax(0, 1fr); }
