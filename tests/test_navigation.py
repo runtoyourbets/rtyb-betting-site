@@ -33,7 +33,10 @@ class NavTest(unittest.TestCase):
         self.assertIn('class="hn-picks-pill" href="picks/"', html)
 
     def test_page_order(self):
-        self.assertEqual([s for s, _, _ in sports.page_links('nba')], ['picks', 'games', 'odds', 'trends', 'streaks', 'stats', 'teams'])
+        # the order is Chris's to set in admin Site settings (sport_pages); every page is in it
+        got = [s for s, _, _ in sports.page_links('nba')]
+        self.assertEqual(got, [x['key'] for x in sports.SETTINGS['sport_pages'] if x['key'] in got])
+        self.assertEqual(sorted(got), sorted(['picks', 'games', 'odds', 'trends', 'streaks', 'stats', 'teams']))
 
     def test_main_menu(self):
         # the order is Chris's to set in admin Site settings; every page is in it
@@ -65,9 +68,10 @@ class NavTest(unittest.TestCase):
         self.assertIn('href="../odds/" aria-current="page"', bar)
         self.assertEqual(bar.count('aria-current'), 1)
         self.assertEqual(re.findall(r'<span>(\w+)</span>', bar), [label for _, label in sports.BOTTOM_BAR])
-        # a sport's Stats page lights the Stats tab
-        bar = nav.bottom_bar('/', nav.SECTION_TAB.get('stats'))
-        self.assertIn('href="/stats/" aria-current="page"', bar)
+        # a sport's Stats page lights the Stats tab, when admin has it on
+        if 'stats' in dict(sports.BOTTOM_BAR):
+            bar = nav.bottom_bar('/', nav.SECTION_TAB.get('stats'))
+            self.assertIn('href="/stats/" aria-current="page"', bar)
 
     def test_rows(self):
         # home: no row 2; an index page: the section, All and the sports to the same section

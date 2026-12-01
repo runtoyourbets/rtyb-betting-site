@@ -163,7 +163,9 @@ class HubTest(unittest.TestCase):
         for sp in sports.SPORTS:
             with self.subTest(sp['key']):
                 row = nav.sport_row('/', sp, 'streaks')
-                self.assertEqual(re.findall(r'class="hr2-link[^"]*"[^>]*>([^<]+)<', row), ['Picks', 'Matchups', 'Odds', 'Trends', 'Streaks', 'Stats', 'Teams'])
+                # in the order Chris sets in admin (sport_pages)
+                self.assertEqual(re.findall(r'class="hr2-link[^"]*"[^>]*>([^<]+)<', row), [label for _, label, _ in sports.page_links(sp)])
+                self.assertEqual(sorted(re.findall(r'class="hr2-link[^"]*"[^>]*>([^<]+)<', row)), sorted(['Picks', 'Matchups', 'Odds', 'Trends', 'Streaks', 'Stats', 'Teams']))
 
     def test_full_run_flag_matches_sport_js(self):
         flag = re.search(r'var PREMIUM = \{[^}]*\bfullRun: (true|false)', SRC).group(1)
