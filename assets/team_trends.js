@@ -40,6 +40,18 @@
     rest: { icon: '\uD83D\uDE34', name: 'Tired Legs' },
     dow: { icon: '\uD83D\uDCC5', name: 'Day of Week' }
   };
+  // the definition under the pills, for the picked badge
+  var DEF = {
+    fireworks: 'One team has gone Over (or YRFI) in 70% or more of its games in this market.',
+    lockdown: 'One team has gone Under (or NRFI) in 70% or more of its games in this market.',
+    steamroller: 'One team has covered (or won, with positive units) in 70% or more of its games in this market.',
+    dumpster_fire: 'One team has covered or won in 30% or fewer of its games in this market. The card backs its opponent.',
+    home: 'A team at home tonight that hits 70% or more (or 30% or less) in this market in its home games.',
+    away: 'A team on the road tonight that hits 70% or more (or 30% or less) in this market in its road games.',
+    dog: 'A team that is the underdog tonight and hits 70% or more (or 30% or less) as an underdog in this market.',
+    rest: 'A team on no rest tonight (football: off a bye) that hits 70% or more (or 30% or less) in those games.',
+    dow: 'A team that hits 70% or more (or 30% or less) on tonight\u2019s day of the week.'
+  };
   var DOW_PLURAL = ['Sundays', 'Mondays', 'Tuesdays', 'Wednesdays', 'Thursdays', 'Fridays', 'Saturdays'];
   var WIN_ORDER = { last10: 0, season: 1 };
   function esc(s) {
@@ -307,9 +319,10 @@
         }), m0, 'Market');
       var badges = row('b', BADGES.map(function(id) { return [id, esc(BADGE[id].icon + ' ' + BADGE[id].name) + ' <span class="mt-n"></span>']; })
         .concat(SPLITS.map(function(id) { return [id, esc(SPLIT[id].icon + ' ' + SPLIT[id].name) + ' <span class="mt-n"></span>']; })), '', 'Badge');
-      var modes = [['all', 'All']].concat(list.some(function(c) { return c.w0 === 'last10'; }) ? [['last10', 'Last 10']] : []).concat([['seg', 'Segment']]);
+      var modes = [['all', 'All'], ['seg', 'Segment']];
       return '<div class="tt-box" data-tt-mode="all" data-tt-seg="' + esc(k0) + '" data-tt-mkt="' + esc(m0 || '') + '" data-tt-b="" data-tt-shown="' + (opts.first || FIRST) + '" data-tt-step="' + STEP + '">' +
         '<div class="tr-filters">' + row('mode', modes, 'all', 'Show') + '<div class="tt-segrows" hidden>' + segRows + '</div>' + badges + '</div>' +
+        '<p class="tp-sub mt-def tt-def"></p>' +
         '<div class="tr-cards tt-cards">' + list.map(function(c) { return card(c, h, opts.past); }).join('') + '</div>' +
         '<button type="button" class="tr-more" data-tt-more hidden>Show more</button>' +
         '<p class="mx-none tt-none" hidden>No team trends here.</p></div>';
@@ -360,6 +373,8 @@
       c.hidden = !on || n > shown;
     });
     box.querySelector('[data-tt-more]').hidden = n <= shown;
+    var def = box.querySelector('.tt-def');
+    if (def) def.textContent = DEF[b] || '';
     box.querySelector('.tt-none').hidden = n > 0;
   }
   function wire(doc) {
