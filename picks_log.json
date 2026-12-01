@@ -20257,5 +20257,562 @@
     "streakTeamName": "Celtics"
    }
   ]
+ },
+ "2026-12-01": {
+  "plays": [
+   {
+    "id": "ncaab|401920683|1h|ml|away",
+    "game": "ncaab|401920683",
+    "date": "2026-12-01",
+    "sport": "ncaab",
+    "label": "NCAAB",
+    "slug": "college-basketball",
+    "start": "2026-12-01T23:30Z",
+    "seg": "1h",
+    "segTag": "1H",
+    "matchup": "Columbia @ St. John's",
+    "href": "college-basketball/matchups/",
+    "market": "ml",
+    "side": "away",
+    "line": null,
+    "price": 1200,
+    "title": "Columbia 1H ML",
+    "est": 0.1685,
+    "edge": 0.0916,
+    "agree": 3,
+    "sample": 8,
+    "tier": "C",
+    "tags": [
+     "Dog Hunter"
+    ],
+    "streak": -1,
+    "streakTeam": "columbia-lions",
+    "angles": [
+     [
+      "Columbia 1H ML on the road",
+      "3-0"
+     ],
+     [
+      "Columbia 1H ML, season",
+      "5-3"
+     ],
+     [
+      "Columbia 1H ML, last 8",
+      "5-3"
+     ]
+    ],
+    "info": null,
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "Columbia"
+   },
+   {
+    "id": "ncaab|401906785|1h|ml|away",
+    "game": "ncaab|401906785",
+    "date": "2026-12-01",
+    "sport": "ncaab",
+    "label": "NCAAB",
+    "slug": "college-basketball",
+    "start": "2026-12-01T22:00Z",
+    "seg": "1h",
+    "segTag": "1H",
+    "matchup": "Boston College @ Georgia",
+    "href": "college-basketball/matchups/",
+    "market": "ml",
+    "side": "away",
+    "line": null,
+    "price": 250,
+    "title": "Boston College 1H ML",
+    "est": 0.3617,
+    "edge": 0.0759,
+    "agree": 2,
+    "sample": 8,
+    "tier": "C",
+    "tags": [
+     "Dog Hunter",
+     "Streak Rider"
+    ],
+    "streak": 8,
+    "streakTeam": "boston-college-eagles",
+    "angles": [
+     [
+      "Boston College 1H ML, season",
+      "8-0"
+     ],
+     [
+      "Boston College 1H ML, last 8",
+      "8-0"
+     ]
+    ],
+    "info": null,
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "Boston College"
+   },
+   {
+    "id": "ncaab|401929177|1h|ml|away",
+    "game": "ncaab|401929177",
+    "date": "2026-12-01",
+    "sport": "ncaab",
+    "label": "NCAAB",
+    "slug": "college-basketball",
+    "start": "2026-12-02T02:00Z",
+    "seg": "1h",
+    "segTag": "1H",
+    "matchup": "UT Arlington @ Colorado State",
+    "href": "college-basketball/matchups/",
+    "market": "ml",
+    "side": "away",
+    "line": null,
+    "price": 350,
+    "title": "UT Arlington 1H ML",
+    "est": 0.2901,
+    "edge": 0.0679,
+    "agree": 3,
+    "sample": 7,
+    "tier": "C",
+    "tags": [
+     "Dog Hunter"
+    ],
+    "streak": -2,
+    "streakTeam": "ut-arlington-mavericks",
+    "angles": [
+     [
+      "UT Arlington 1H ML on the road",
+      "3-1-1"
+     ],
+     [
+      "UT Arlington 1H ML, season",
+      "5-2-1"
+     ],
+     [
+      "UT Arlington 1H ML, last 8",
+      "5-2-1"
+     ]
+    ],
+    "info": null,
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "UT Arlington"
+   },
+   {
+    "id": "ncaab|401909744|1h|ml|away",
+    "game": "ncaab|401909744",
+    "date": "2026-12-01",
+    "sport": "ncaab",
+    "label": "NCAAB",
+    "slug": "college-basketball",
+    "start": "2026-12-02T02:00Z",
+    "seg": "1h",
+    "segTag": "1H",
+    "matchup": "LSU New Orleans @ Arizona",
+    "href": "college-basketball/matchups/",
+    "market": "ml",
+    "side": "away",
+    "line": null,
+    "price": 3500,
+    "title": "LSU New Orleans 1H ML",
+    "est": 0.0955,
+    "edge": 0.0677,
+    "agree": 2,
+    "sample": 7,
+    "tier": "C",
+    "tags": [
+     "Dog Hunter"
+    ],
+    "streak": -1,
+    "streakTeam": "lsu-new-orleans-privateers",
+    "angles": [
+     [
+      "LSU New Orleans 1H ML, season",
+      "4-3"
+     ],
+     [
+      "LSU New Orleans 1H ML, last 8",
+      "4-3"
+     ]
+    ],
+    "info": null,
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "LSU New Orleans"
+   },
+   {
+    "id": "ncaab|401909764|1h|ml|away",
+    "game": "ncaab|401909764",
+    "date": "2026-12-01",
+    "sport": "ncaab",
+    "label": "NCAAB",
+    "slug": "college-basketball",
+    "start": "2026-12-02T02:00Z",
+    "seg": "1h",
+    "segTag": "1H",
+    "matchup": "UTEP @ Colorado",
+    "href": "college-basketball/matchups/",
+    "market": "ml",
+    "side": "away",
+    "line": null,
+    "price": 190,
+    "title": "UTEP 1H ML",
+    "est": 0.4125,
+    "edge": 0.0676,
+    "agree": 4,
+    "sample": 6,
+    "tier": "C",
+    "tags": [
+     "Dog Hunter",
+     "Streak Rider"
+    ],
+    "streak": 4,
+    "streakTeam": "utep-miners",
+    "angles": [
+     [
+      "UTEP 1H ML, season",
+      "5-1-1"
+     ],
+     [
+      "UTEP 1H ML, last 8",
+      "5-1-1"
+     ],
+     [
+      "Colorado\u2019s opponents 1H ML, Colorado at home",
+      "4-1"
+     ],
+     [
+      "UTEP 1H ML on the road",
+      "2-1"
+     ]
+    ],
+    "info": null,
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "UTEP"
+   },
+   {
+    "id": "nhl|2026020439|1p|btts|yes",
+    "game": "nhl|2026020439",
+    "date": "2026-12-01",
+    "sport": "nhl",
+    "label": "NHL",
+    "slug": "nhl",
+    "start": "2026-12-02T00:00:00Z",
+    "seg": "1p",
+    "segTag": "1P",
+    "matchup": "Vancouver @ Washington",
+    "href": "nhl/matchups/?date=2026-12-01",
+    "market": "btts",
+    "side": "yes",
+    "line": null,
+    "price": 150,
+    "title": "1P BTTS Yes",
+    "est": 0.4622,
+    "edge": 0.0622,
+    "agree": 3,
+    "sample": 29,
+    "tier": "A",
+    "tags": [
+     "Over Lover"
+    ],
+    "streak": -3,
+    "streakTeam": "VAN",
+    "angles": [
+     [
+      "Washington 1P BTTS, last 8",
+      "7-1"
+     ],
+     [
+      "Washington 1P BTTS at home",
+      "10-5"
+     ],
+     [
+      "Washington 1P BTTS, season",
+      "15-9"
+     ]
+    ],
+    "info": null,
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "Vancouver"
+   },
+   {
+    "id": "ncaab|401909731|1h|ml|away",
+    "game": "ncaab|401909731",
+    "date": "2026-12-01",
+    "sport": "ncaab",
+    "label": "NCAAB",
+    "slug": "college-basketball",
+    "start": "2026-12-02T02:00Z",
+    "seg": "1h",
+    "segTag": "1H",
+    "matchup": "Wake Forest @ LSU",
+    "href": "college-basketball/matchups/",
+    "market": "ml",
+    "side": "away",
+    "line": null,
+    "price": 250,
+    "title": "Wake Forest 1H ML",
+    "est": 0.3401,
+    "edge": 0.0544,
+    "agree": 2,
+    "sample": 8,
+    "tier": "C",
+    "tags": [
+     "Dog Hunter"
+    ],
+    "streak": -1,
+    "streakTeam": "wake-forest-demon-deacons",
+    "angles": [
+     [
+      "Wake Forest 1H ML, season",
+      "6-2"
+     ],
+     [
+      "Wake Forest 1H ML, last 8",
+      "6-2"
+     ]
+    ],
+    "info": null,
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "Wake Forest"
+   },
+   {
+    "id": "ncaab|401911313|1h|ml|away",
+    "game": "ncaab|401911313",
+    "date": "2026-12-01",
+    "sport": "ncaab",
+    "label": "NCAAB",
+    "slug": "college-basketball",
+    "start": "2026-12-02T00:00Z",
+    "seg": "1h",
+    "segTag": "1H",
+    "matchup": "Brown @ Rhode Island",
+    "href": "college-basketball/matchups/",
+    "market": "ml",
+    "side": "away",
+    "line": null,
+    "price": 350,
+    "title": "Brown 1H ML",
+    "est": 0.275,
+    "edge": 0.0528,
+    "agree": 3,
+    "sample": 8,
+    "tier": "C",
+    "tags": [
+     "Dog Hunter"
+    ],
+    "streak": -1,
+    "streakTeam": "brown-bears",
+    "angles": [
+     [
+      "Brown 1H ML, season",
+      "6-2-1"
+     ],
+     [
+      "Brown 1H ML on the road",
+      "3-1-1"
+     ],
+     [
+      "Brown 1H ML, last 8",
+      "5-2-1"
+     ]
+    ],
+    "info": null,
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "Brown"
+   },
+   {
+    "id": "ncaab|401918962|1h|ml|away",
+    "game": "ncaab|401918962",
+    "date": "2026-12-01",
+    "sport": "ncaab",
+    "label": "NCAAB",
+    "slug": "college-basketball",
+    "start": "2026-12-02T00:00Z",
+    "seg": "1h",
+    "segTag": "1H",
+    "matchup": "South Carolina @ NC State",
+    "href": "college-basketball/matchups/",
+    "market": "ml",
+    "side": "away",
+    "line": null,
+    "price": 185,
+    "title": "South Carolina 1H ML",
+    "est": 0.4023,
+    "edge": 0.0514,
+    "agree": 2,
+    "sample": 7,
+    "tier": "C",
+    "tags": [
+     "Dog Hunter",
+     "Streak Rider"
+    ],
+    "streak": 7,
+    "streakTeam": "south-carolina-gamecocks",
+    "angles": [
+     [
+      "South Carolina 1H ML, season",
+      "7-0"
+     ],
+     [
+      "South Carolina 1H ML, last 8",
+      "7-0"
+     ]
+    ],
+    "info": null,
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "South Carolina"
+   },
+   {
+    "id": "nhl|2026020438|1p|ml|home",
+    "game": "nhl|2026020438",
+    "date": "2026-12-01",
+    "sport": "nhl",
+    "label": "NHL",
+    "slug": "nhl",
+    "start": "2026-12-02T00:00:00Z",
+    "seg": "1p",
+    "segTag": "1P",
+    "matchup": "Florida @ NY Islanders",
+    "href": "nhl/matchups/?date=2026-12-01",
+    "market": "ml",
+    "side": "home",
+    "line": null,
+    "price": 100,
+    "title": "NY Islanders 1P ML",
+    "est": 0.5485,
+    "edge": 0.0485,
+    "agree": 4,
+    "sample": 19,
+    "tier": "B",
+    "tags": [
+     "Dog Hunter"
+    ],
+    "streak": 0,
+    "streakTeam": "NYI",
+    "angles": [
+     [
+      "Florida\u2019s opponents 1P ML, Florida on the road",
+      "7-4-5"
+     ],
+     [
+      "NY Islanders 1P ML at home",
+      "6-4-3"
+     ],
+     [
+      "NY Islanders 1P ML, last 8",
+      "3-2-3"
+     ],
+     [
+      "NY Islanders 1P ML, season",
+      "11-8-7"
+     ]
+    ],
+    "info": null,
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "NY Islanders"
+   },
+   {
+    "id": "ncaab|401919830|1h|ats|away",
+    "game": "ncaab|401919830",
+    "date": "2026-12-01",
+    "sport": "ncaab",
+    "label": "NCAAB",
+    "slug": "college-basketball",
+    "start": "2026-12-02T00:00Z",
+    "seg": "1h",
+    "segTag": "1H",
+    "matchup": "Mercyhurst @ West Virginia",
+    "href": "college-basketball/matchups/",
+    "market": "ats",
+    "side": "away",
+    "line": 17.5,
+    "price": 100,
+    "title": "Mercyhurst 1H +17.5",
+    "est": 0.5467,
+    "edge": 0.0467,
+    "agree": 4,
+    "sample": 9,
+    "tier": "C",
+    "tags": [
+     "Dog Hunter",
+     "Streak Rider"
+    ],
+    "streak": 8,
+    "streakTeam": "mercyhurst-lakers",
+    "angles": [
+     [
+      "Mercyhurst 1H ATS at +17.5, last 8",
+      "8-0"
+     ],
+     [
+      "West Virginia\u2019s opponents 1H ATS at +17.5, West Virginia at home",
+      "5-0"
+     ],
+     [
+      "Mercyhurst 1H ATS at +17.5, season",
+      "8-1"
+     ],
+     [
+      "Mercyhurst 1H ATS at +17.5 on the road",
+      "5-1"
+     ]
+    ],
+    "info": "Mercyhurst avg 1H margin on the road: -8.5",
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "Mercyhurst"
+   },
+   {
+    "id": "ncaab|401906775|1h|ats|home",
+    "game": "ncaab|401906775",
+    "date": "2026-12-01",
+    "sport": "ncaab",
+    "label": "NCAAB",
+    "slug": "college-basketball",
+    "start": "2026-12-02T02:30Z",
+    "seg": "1h",
+    "segTag": "1H",
+    "matchup": "Duke @ Florida",
+    "href": "college-basketball/matchups/",
+    "market": "ats",
+    "side": "home",
+    "line": -1.5,
+    "price": -112,
+    "title": "Florida 1H -1.5",
+    "est": 0.5729,
+    "edge": 0.0446,
+    "agree": 3,
+    "sample": 8,
+    "tier": "C",
+    "tags": [
+     "Chalk Eater",
+     "Streak Rider"
+    ],
+    "streak": 8,
+    "streakTeam": "florida-gators",
+    "angles": [
+     [
+      "Florida 1H ATS at -1.5, season",
+      "8-0"
+     ],
+     [
+      "Florida 1H ATS at -1.5, last 8",
+      "8-0"
+     ],
+     [
+      "Florida 1H ATS at -1.5 at home",
+      "6-0"
+     ]
+    ],
+    "info": "Florida avg 1H margin at home: +11.7",
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "Florida"
+   }
+  ]
  }
 }

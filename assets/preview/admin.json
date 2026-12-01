@@ -70,16 +70,6 @@
     "published": "2026-11-25T16:27:51Z",
     "week": null,
     "written": "2026-11-25T13:16Z"
-   },
-   {
-    "date": "2026-11-24",
-    "headline": "Eastern Michigan Has Gone Under the First Quarter Total 82% (9-2)",
-    "live": true,
-    "page": "admin/preview/all-2026-11-24/",
-    "path": "content/published/all-preview-2026-11-24.md",
-    "published": "2026-11-24T16:20:48Z",
-    "week": null,
-    "written": "2026-11-24T13:25Z"
    }
   ],
   "nba": [
@@ -132,16 +122,6 @@
     "published": "2026-11-25T16:28:02Z",
     "week": null,
     "written": "2026-11-25T13:14Z"
-   },
-   {
-    "date": "2026-11-24",
-    "headline": "Celtics First Quarters Keep Going Under: 76% (13-4) Heading to Washington",
-    "live": true,
-    "page": "admin/preview/nba-2026-11-24/",
-    "path": "content/published/nba-preview-2026-11-24.md",
-    "published": "2026-11-24T16:20:58Z",
-    "week": null,
-    "written": "2026-11-24T13:20Z"
    }
   ],
   "ncaab": [
@@ -204,16 +184,6 @@
     "published": "2026-11-25T16:28:07Z",
     "week": null,
     "written": "2026-11-25T13:15Z"
-   },
-   {
-    "date": "2026-11-24",
-    "headline": "North Dakota at Detroit Mercy: Fade Teams Off a Blowout Runs 60%",
-    "live": true,
-    "page": "admin/preview/ncaab-2026-11-24/",
-    "path": "content/published/ncaab-preview-2026-11-24.md",
-    "published": "2026-11-24T16:21:12Z",
-    "week": null,
-    "written": "2026-11-24T13:23Z"
    }
   ],
   "ncaaf": [
@@ -310,16 +280,6 @@
     "published": "2026-11-25T16:27:57Z",
     "week": null,
     "written": "2026-11-25T13:13Z"
-   },
-   {
-    "date": "2026-11-24",
-    "headline": "Edmonton Oilers: No on Both Teams to Score (BTTS), 81% (21-5)",
-    "live": true,
-    "page": "admin/preview/nhl-2026-11-24/",
-    "path": "content/published/nhl-preview-2026-11-24.md",
-    "published": "2026-11-24T16:20:53Z",
-    "week": null,
-    "written": "2026-11-24T13:20Z"
    }
   ]
  }
