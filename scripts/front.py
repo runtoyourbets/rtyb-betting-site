@@ -1230,6 +1230,8 @@ def hot3_pane(S, picks, now_utc, root, show_sport, league=None):
             cards.append(hot_team_card(sport, p, g, root, now_utc, show_sport))
     league = hot_cards(S, now_utc, left=True) if league is None else league
     league = [f for f in league if f[1].get('seg') != '2h']   # no 2nd Half trends in the cards (Chris, Dec 1)
+    # by %, then units, as the Trends page opens (Chris, Dec 1)
+    league = sorted(league, key=lambda f: (-(f[1].get('rate') or 0), -(f[1].get('units') or 0)))
     for sp, c, b, xs in league[:HOT_BUFFER]:
         h = hot_card(sp, c, b, xs, root, now_utc, show_sport, n_rows=TREND_ROWS * 2, attrs=' data-kind="league"', kind_head=True)
         if h:
