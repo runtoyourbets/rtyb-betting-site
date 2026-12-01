@@ -84,7 +84,7 @@ class GameLogAndRecordsTest(TeamPageTest):
         pane = log[:log.index('</table>')]
         self.assertEqual(pane.count('<tr'), 1 + 18)   # header + every game
         self.assertEqual(pane.count(' hidden>'), 13)
-        self.assertIn('data-mx-step="10">Show 10 more</button>', log)
+        self.assertIn('data-mx-step="10">More</button>', log)
         self.assertNotIn('>Final<', log)
         self.assertIn('<span class="mx-px nw">-110</span>', log)   # the spread's price
 

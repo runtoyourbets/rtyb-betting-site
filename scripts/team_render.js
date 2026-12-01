@@ -370,8 +370,7 @@
     var tf = finalsOf(ctx, slug), list = tf.list.slice().reverse(), ks = segs(ctx);
     if (!list.length) return '';
     var panes = ks.map(function(k, ki) { return pane('tlg', k, ki === 0, I.logTable(ctx, list, slug, k, LOG_FIRST, 'tp2-more')); }).join('');
-    var more = list.length > LOG_FIRST ? '<button type="button" class="tr-more" data-mx-more="tp2-more" data-mx-step="' + LOG_MORE + '">Show ' +
-      Math.min(LOG_MORE, list.length - LOG_FIRST) + ' more</button>' : '';
+    var more = list.length > LOG_FIRST ? '<button type="button" class="tr-more" data-mx-more="tp2-more" data-mx-step="' + LOG_MORE + '">More</button>' : '';
     return section('log', 'Game Log', '<div class="mx-card">' + panes + more + (tf.last ? '<p class="mx-sub">Last season (no game yet this season).</p>' : '') + '</div>',
       { pills: segPills(ctx, 'tlg', ks), nav: 'Game Log' });
   }

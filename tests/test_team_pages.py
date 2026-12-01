@@ -140,7 +140,7 @@ class TeamScriptTest(unittest.TestCase):
         for gone in ('Matchup trends', 'tm-edge-rank', 'sit-tag', '✓'):
             self.assertNotIn(gone, body)
         self.assertIn('No active streaks of 3 or more.</p>', body)
-        self.assertIn("'Show 10 more' : 'Load more'", body)
+        self.assertIn('id="tpLogMore" type="button">', body)   # "More" (Chris, Nov 30)
 
 
 class TeamsIndexTest(unittest.TestCase):
@@ -156,7 +156,7 @@ class TeamsIndexTest(unittest.TestCase):
         self.assertNotIn('pct-bar', js)
         self.assertNotIn('>small sample<', js)   # Evening fixes (Nov 19): no "small sample" anywhere
         self.assertIn('var TL_PAGE = 50;', js)
-        self.assertIn(">Show ' + Math.min(TL_PAGE", js)
+        self.assertIn('id="tlMore" type="button">More</button>', js)
         self.assertIn("' of ' + list.length", js)
         self.assertIn('var TL_LEAD_MIN = 10;', js)
         self.assertIn("' Leaders</h2>'", js)

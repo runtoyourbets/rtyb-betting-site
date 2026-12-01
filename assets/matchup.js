@@ -45,7 +45,7 @@
           rows.slice(0, step).forEach(function(r) { r.hidden = false; });
           left = Math.max(left, rows.length - step);
         });
-        if (left > 0) mo.textContent = 'Show ' + Math.min(step, left) + ' more';
+        if (left > 0) mo.textContent = 'More';
         else mo.remove();
         return;
       }

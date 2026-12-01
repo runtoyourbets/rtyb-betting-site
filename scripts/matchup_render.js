@@ -1019,7 +1019,7 @@
     // the shared game log, from the first team's side: the last 5 meetings, then Show more (5 is the site standard)
     var me = pairOrder(st, a, b)[0];
     var panes = ks.map(function(k, i) { return pane('h2h', k, i === 0, logTable(ctx, meets, me, k, 5, 'h2h-more')); }).join('');
-    var more = meets.length > 5 ? '<button type="button" class="tr-more" data-mx-more="h2h-more">Show ' + (meets.length - 5) + ' more</button>' : '';
+    var more = meets.length > 5 ? '<button type="button" class="tr-more" data-mx-more="h2h-more">More</button>' : '';
     return section('h2h', 'Head to Head', '<div class="mx-card"><p class="mx-sub mx-side">From the ' + esc(shortName(ctx, me)) + ' side.</p>' + panes + more + '</div>', { pills: segPills(ctx, 'h2h', ks) });
   }
   register('h2h', headToHead, false);

@@ -1112,7 +1112,7 @@
         return '<th class="' + (key2 === 'name' ? '' : 'num') + '" data-sort="' + key2 + '" aria-sort="' + (on ? (tl.sortDir < 0 ? 'descending' : 'ascending') : 'none') + '">' + label + '<span class="arrow">' + (on ? (tl.sortDir < 0 ? '▼' : '▲') : '') + '</span></th>';
       }
       function sidePill(v, label) { return '<button class="seg-btn" data-tl-side="' + v + '" aria-pressed="' + (tl.side === v) + '">' + label + '</button>'; }
-      var more = college && list.length > shown.length ? '<div class="tl-more"><button class="seg-btn" id="tlMore" type="button">Show ' + Math.min(TL_PAGE, list.length - shown.length) + ' more</button>' +
+      var more = college && list.length > shown.length ? '<div class="tl-more"><button class="seg-btn" id="tlMore" type="button">More</button>' +
         '<span class="tl-count">' + shown.length + ' of ' + list.length + '</span></div>' : college && list.length ? '<div class="tl-more"><span class="tl-count">' + list.length + ' of ' + list.length + '</span></div>' : '';
       if (leadK !== tl.seg) { leadK = tl.seg; leadHtml = tlLeaders(byTeam, k, pills); }
       var segRow = segs.length > 1 ? '<div class="seg-toggle" data-tl-segs>' + segs.map(function(x) {
@@ -1695,7 +1695,7 @@
           '<td class="num tp-sc">' + (tmScore(g, sk, slug) || '-') + '</td>' + ms.map(function(p) { return '<td class="tp-lc">' + logCell(g, p) + '</td>'; }).join('') +
           '<td class="num tp-fin">' + fin + '</td></tr>';
       }).join('');
-      var more = list.length > shown.length ? '<button class="seg-btn tp-more" id="tpLogMore" type="button">' + (TP.log === 5 ? 'Show 10 more' : 'Load more') + '</button>' : '';
+      var more = list.length > shown.length ? '<button class="seg-btn tp-more" id="tpLogMore" type="button">' + 'More' + '</button>' : '';
       var segBtns = segs.length > 1 ? '<div class="seg-toggle" id="tmLogSeg">' + segs.map(function(s) { return segPill(s, s.key === k, !!frSeg(s.key), 'data-log-seg'); }).join('') + '</div>' : '';
       var head = '<tr><th>Date</th><th>Opp</th><th class="num tp-sc">' + esc(sk === '1i' ? '1st' : segTag(sk)) + '</th>' + ms.map(function(p) {
         var short = mktShort(p.k, p.m), full = tpName(p);
@@ -2033,7 +2033,7 @@
     var max1 = Math.max.apply(null, top.map(function(x) { return x.n; }).concat([0]));
     var card1 = top.map(function(x) { return fbRow(x.label, x.n, n, max1); }).join('') +
       (!fbState.open && rest.length ? fbRow('Other', other, n, max1) : '') +
-      (rest.length ? '<button type="button" class="fb-more" id="fbMore">' + (fbState.open ? 'Show less &#9652;' : 'Show all (' + rest.length + ' more) &#9662;') + '</button>' : '');
+      (rest.length ? '<button type="button" class="fb-more" id="fbMore">' + (fbState.open ? 'Less &#9652;' : 'More &#9662;') + '</button>' : '');
     // card 3: combined score in buckets
     var rows = scoreBuckets(k, totals).map(function(b, i) {
       var c = totals.filter(function(t) { return (b[0] == null || t >= b[0]) && (b[1] == null || t <= b[1]); }).length;
@@ -2982,7 +2982,7 @@
       if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('tr-has-last')) { e.preventDefault(); lastRow(e.target); }
     });
   }
-  var TR_ROWS = 5;   // game rows per card before "Show all N games"
+  var TR_ROWS = 5;   // game rows per card before "More"
   // games not started (soonest first), then live, then finished
   function rowOrder(g) { return g.state === 'final' ? 2 : started(g) ? 1 : 0; }
 
@@ -3025,7 +3025,7 @@
         '<span class="tr-match">' + codeLink(g.away) + ' @ ' + codeLink(g.home) + '</span>' +
         '<span class="tr-bet">' + bet + '</span>' + (last ? '<i class="tr-caret" aria-hidden="true">&#9662;</i></div><p class="tr-last">' + esc(last) + '</p>' : '</div>');
     }).join('');
-    var more = list.length > TR_ROWS ? '<button type="button" class="tr-more tr-all">Show all ' + list.length + ' games</button>' : '';
+    var more = list.length > TR_ROWS ? '<button type="button" class="tr-more tr-all">More</button>' : '';
     var rec = c.mk === 'ml3' && c.avg != null
       ? 'Hit ' + c.w + ' of ' + (c.w + c.l) + ' at avg ' + priceTxt(c.avg) + ' · <span class="' + unitCls(c.units) + '">' + fmtUnits(c.units) + '</span>'
       : '<span class="tr-pr">' + pct0(c.rate) + ' (' + c.w + '-' + c.l + ')</span> · <span class="' + unitCls(c.units) + '">' + fmtUnits(c.units) + '</span>';
@@ -4765,7 +4765,7 @@
   // mode: All (every segment and market, longest first, SK_ALL_FIRST rows then
   // SK_ALL_STEP more per "Show more") or Segment (the Segment · Market · Home /
   // Away rows); Chris, Nov 29
-  var SK_ALL_FIRST = 5, SK_ALL_STEP = 10;
+  var SK_ALL_FIRST = 5, SK_ALL_STEP = 5;   // 5 rows, then More, 5 a click (Chris, Nov 30)
   function skFresh() { return { mode: 'all', seg: null, m: null, v: 'all', rs: 0, rmode: 'all', rseg: null, rm: null, rv: 'all', rsort: 'long', more: false, watchMore: false, sort: 'all', wsort: 'all', wn: SK_ALL_FIRST, rn: SK_ALL_FIRST, recn: SK_ALL_FIRST }; }
   var SK = null, SKF = skFresh(), SK_ODDS = {};
   var SK_SHOWN = 30;   // Still Running rows before "Show more"
@@ -4974,9 +4974,8 @@
     var list = skWatchList().filter(function(x) { return skMatch(x.s); });
     // All: longest first; Up Next: by start time, the soonest game first
     list.sort(SKF.wsort === 'next' ? function(a, b) { return (a.g.start || '').localeCompare(b.g.start || '') || b.s.n - a.s.n; } : function(a, b) { return b.s.n - a.s.n || (a.g.start || '').localeCompare(b.g.start || ''); });
-    var allMode = SKF.mode === 'all', open = SKF.watchMore, shown = allMode ? list.slice(0, SKF.wn) : open ? list : list.slice(0, SK_WATCH);
-    var more = allMode ? (list.length > shown.length ? '<button type="button" class="sk-more" data-sk-step="wn">Show more</button>' : '')
-      : list.length > SK_WATCH ? '<button type="button" class="sk-more" data-sk-wmore="1">' + (open ? 'Show less' : 'Show all ' + list.length) + '</button>' : '';
+    var shown = list.slice(0, SKF.wn);
+    var more = list.length > shown.length ? '<button type="button" class="sk-more" data-sk-step="wn">More</button>' : '';
     var body = list.length ? '<div class="sk-wgrid">' + skRows(shown, function(x) { return skLine(x.s, x.sub); }) + '</div>' + more
       : '<p class="tp-none">No streaks of ' + (SK.min_tonight || 3) + ' or more on the line for these picks.</p>';
     return skHead('In Play ' + (SK.weekly ? (SK_DATE ? t.label : 'This Week') : t.mode === 'next' || SK_DATE ? skDayLabel(t.day) : 'Today'), skSorts('data-sk-wsort', SKF.wsort)) + '<div class="st-card sk-card sk-plain">' + body + '</div>';
@@ -4992,10 +4991,10 @@
     }
     if (SKF.mode === 'all' && SKF.sort !== 'next') list = list.slice().sort(function(a, b) { return b.n - a.n; });
     var total = Math.min(list.length, SK_CAP);
-    list = list.slice(0, SKF.mode === 'all' ? SKF.rn : SKF.more ? SK_CAP : SK_SHOWN);
+    list = list.slice(0, SKF.rn);
     var rows = skRows(list, function(s) { return skLine(s, skNextTxt(s.t, nxt[s.t], today)); });
     return skHead('Still Running', skSorts('data-sk-sort', SKF.sort)) + '<div class="st-card sk-card sk-plain">' +
-      (list.length ? '<div class="sk-list sk-wgrid">' + rows + '</div>' + (total > list.length ? '<button type="button" class="sk-more" ' + (SKF.mode === 'all' ? 'data-sk-step="rn"' : 'data-sk-more="1"') + '>Show more</button>' : '')
+      (list.length ? '<div class="sk-list sk-wgrid">' + rows + '</div>' + (total > list.length ? '<button type="button" class="sk-more" data-sk-step="rn">More</button>' : '')
         : '<p class="tp-none">' + (SKF.sort === 'next' ? 'No streaks for teams waiting on their next game.' : 'No streaks of ' + (SK.min_run || 3) + ' or more for these picks.') + '</p>') + '</div>';
   }
   // the seasons with any record (a season with none loses its pill)
@@ -5051,7 +5050,7 @@
     var locked = !allMode && skSeg(SKF.rseg).fr && premiumLocked('fullRun');
     var rows = '<ul class="sk-list">' + list.slice(0, SKF.recn).map(function(x) { return skRecRow(x.r, x.s); }).join('') + '</ul>';
     var body = list.length ? '<div class="st-card sk-card sk-plain">' + (locked ? '<div class="pm-blur" aria-hidden="true">' + rows + '</div><a class="pm-unlock" href="' + ROOT + '#premium">Unlock with Premium</a>' : rows) +
-      (list.length > SKF.recn ? '<button type="button" class="sk-more" data-sk-step="recn">Show more</button>' : '') + '</div>' : emptyNote('No streaks for these picks.');
+      (list.length > SKF.recn ? '<button type="button" class="sk-more" data-sk-step="recn">More</button>' : '') + '</div>' : emptyNote('No streaks for these picks.');
     return '<section class="st-sec" id="skRecords"><div class="st-sec-head"><h2>Season&rsquo;s Longest</h2></div>' + ctrl + body + '</section>';
   }
   // the date bar (football: the week bar), as on Matchups: today (this week)
