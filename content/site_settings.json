@@ -5,16 +5,16 @@
       "label": "Sports"
     },
     {
+      "key": "picks",
+      "label": "Picks"
+    },
+    {
       "key": "streaks",
       "label": "Streaks"
     },
     {
       "key": "trends",
       "label": "Trends"
-    },
-    {
-      "key": "stats",
-      "label": "Stats"
     },
     {
       "key": "matchups",
@@ -25,8 +25,8 @@
       "label": "Odds"
     },
     {
-      "key": "picks",
-      "label": "Picks"
+      "key": "stats",
+      "label": "Stats"
     }
   ],
   "sports": [
@@ -72,20 +72,20 @@
       "label": "Picks"
     },
     {
-      "key": "games",
-      "label": "Matchups"
-    },
-    {
-      "key": "odds",
-      "label": "Odds"
+      "key": "streaks",
+      "label": "Streaks"
     },
     {
       "key": "trends",
       "label": "Trends"
     },
     {
-      "key": "streaks",
-      "label": "Streaks"
+      "key": "games",
+      "label": "Matchups"
+    },
+    {
+      "key": "odds",
+      "label": "Odds"
     },
     {
       "key": "stats",
@@ -97,6 +97,11 @@
     }
   ],
   "bottom_bar": [
+    {
+      "key": "picks",
+      "label": "Picks",
+      "on": true
+    },
     {
       "key": "streaks",
       "label": "Streaks",
@@ -120,11 +125,6 @@
     {
       "key": "stats",
       "label": "Stats",
-      "on": true
-    },
-    {
-      "key": "picks",
-      "label": "Picks",
       "on": false
     }
   ],
