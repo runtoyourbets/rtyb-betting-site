@@ -3028,7 +3028,7 @@
     var more = list.length > TR_ROWS ? '<button type="button" class="tr-more tr-all">Show all ' + list.length + ' games</button>' : '';
     var rec = c.mk === 'ml3' && c.avg != null
       ? 'Hit ' + c.w + ' of ' + (c.w + c.l) + ' at avg ' + priceTxt(c.avg) + ' · <span class="' + unitCls(c.units) + '">' + fmtUnits(c.units) + '</span>'
-      : pct0(c.rate) + ' (' + c.w + '-' + c.l + ') · <span class="' + unitCls(c.units) + '">' + fmtUnits(c.units) + '</span>';
+      : '<span class="tr-pr">' + pct0(c.rate) + ' (' + c.w + '-' + c.l + ')</span> · <span class="' + unitCls(c.units) + '">' + fmtUnits(c.units) + '</span>';
     // no League average line: it's in the (i) (Chris, Nov 30)
     return '<div class="tr-card"><div class="tr-top"><span class="lt-tag">' + esc(trTag(c)) + '</span>' + trTip(c) + '</div>' +
       '<h3 class="tr-title">' + esc(c.title) + '</h3><div class="tr-rec" title="' + esc((TR.tips.record_line || {}).tooltip || '') + '">' + rec + '</div>' +
@@ -3311,7 +3311,7 @@
     var body = shown.length ? '<div class="mt-grid">' + shown.map(function(x, i) {
       var h = matchupCard(x.g, x.items, lbl, o.past);
       return i >= MT_GAMES ? h.replace('<div class="st-card mt-game"', '<div hidden class="st-card mt-game"') : h;
-    }).join('') + '</div>' + (shown.length > MT_GAMES ? '<button type="button" class="tr-more" data-mt-more>Show more games</button>' : '')
+    }).join('') + '</div>' + (shown.length > MT_GAMES ? '<button type="button" class="tr-more" data-mt-more>More</button>' : '')
       : '<div class="no-games-note">' + (!games.length ? 'No games ' + esc(o.none) + '.' : !live.length ? 'No matchup trends for these games.' : 'No matchups fit this label.') + '</div>';
     return '<section class="trends-page-section" id="matchup-trends"><div class="tph"><div><h2>Matchup Trends</h2></div></div>' + trFilters('mt', true) + chips + def + body + '</section>';
   }
@@ -3431,7 +3431,7 @@
   // All: every card on the slate, the strongest first (season units, then
   // the rate), TR_ALL_FIRST shown, then TR_ALL_STEP more per "Show more";
   // past TR_OPEN the Running Tab lock still applies
-  var TR_ALL_FIRST = 5, TR_ALL_STEP = 10;
+  var TR_ALL_FIRST = 3, TR_ALL_STEP = 3;   // 3 cards, then More, 3 a click (Chris, Nov 30)
   // League Trends' sort (Chris, Nov 30): Units (season units, then the rate) or % (the rate, then units)
   function trSort(cards) {
     var byPct = (TRF.lt || {}).sort === 'pct';
@@ -3449,13 +3449,15 @@
     var cards = trAllCards(slate);
     if (!o.games.length) return html + '<div class="no-games-note">No ' + esc(D.label) + ' games ' + esc(o.none) + '.</div></section>';
     if (!cards.length) return html + noTrendsCard(o, trSegs()[0].key) + '</section>';
+    return html.replace('id="league-trends"', 'id="league-trends" data-sort="' + (st.sort || 'units') + '"') + ltPaged(cards, st) + '</section>';
+  }
+  // the cards so far (st.shown), then More; past TR_OPEN the Running Tab lock
+  function ltPaged(cards, st) {
     var subbed = document.documentElement.classList.contains('rt-subbed'), open = subbed ? cards.length : Math.min(cards.length, TR_OPEN);
-    var n = Math.min(st.shown, open);
-    if (!subbed && n > TR_ALL_FIRST) n = open;   // the free cards, then the Running Tab lock
-    html += '<div class="tr-cards">' + cards.slice(0, n).map(function(c) { return trendCard(c); }).join('') + '</div>';
-    if (n < open) html += '<button type="button" class="tr-more" data-tr-allmore="lt">Show more</button>';
+    var n = Math.min(st.shown, open), html = '<div class="tr-cards">' + cards.slice(0, n).map(function(c) { return trendCard(c); }).join('') + '</div>';
+    if (n < open) html += '<button type="button" class="tr-more" data-tr-allmore="lt">More</button>';
     else if (cards.length > open) html += lockedTrends(cards.slice(open));
-    return html + '</section>';
+    return html;
   }
   function ltSection(o) {
     var st = trState('lt'), k = st.seg, slate = (TR.slates || {})[o.key] || { cards: [] };
@@ -3466,19 +3468,10 @@
     }).filter(function(c) { return c.games.length; });
     cards = trSort(cards);
     if (st.mkt === 'all') cards = allCards(cards);
-    var html = '<section class="trends-page-section" id="league-trends"><div class="tph"><div><h2>League Trends</h2></div></div>' + trFilters('lt');
+    var html = '<section class="trends-page-section" id="league-trends" data-sort="' + (st.sort || 'units') + '"><div class="tph"><div><h2>League Trends</h2></div></div>' + trFilters('lt');
     if (!o.games.length) html += '<div class="no-games-note">No ' + esc(D.label) + ' games ' + esc(o.none) + '.</div>';
     else if (!cards.length) html += noTrendsCard(o, k);
-    else {
-      // strongest first: 6 on desktop, 3 on phones, then "Show all N trends"
-      // opens the rest in place. Past TR_OPEN they unlock with the Running
-      // Tab (the signup box is at the bottom of the page: front.running_tab).
-      html += '<div class="tr-cards">' + cards.slice(0, TR_OPEN).map(function(c, i) {
-        return i >= TR_PHONE ? trendCard(c).replace('<div class="tr-card"', '<div class="tr-card tr-ph-more"') : trendCard(c);
-      }).join('') + '</div>';
-      if (cards.length > TR_OPEN) html += '<div class="tr-rest" hidden>' + lockedTrends(cards.slice(TR_OPEN)) + '</div>';
-      if (cards.length > TR_PHONE) html += '<button type="button" class="tr-more tr-show-all' + (cards.length <= TR_OPEN ? ' tr-ph-only' : '') + '">Show all ' + cards.length + ' trends</button>';
-    }
+    else html += ltPaged(cards, st);   // 3, then More (Chris, Nov 30)
     return html + '</section>';
   }
   // One slate: a date, or (football) a week; each section has its own filters
@@ -3492,7 +3485,7 @@
       '<div id="ttBox">' + ttSection(o) + '</div>' +   // Team Trends (Chris, Nov 30)
       '<div id="ltBox">' + ltSection(o) + '</div>';
   }
-  var TR_OPEN = 6, TR_PHONE = 3, MT_GAMES = 5;
+  var TR_OPEN = 6, TR_PHONE = 3, MT_GAMES = 3;   // 3 cards, then More (Chris, Nov 30)
   // No card qualifies: early in the season it says when they start; last
   // season's strongest trends (trends.json lastSeason) open in place
   function noTrendsCard(o, k) {
@@ -3524,7 +3517,8 @@
         b.onclick = function() {
           var st = trState(sec), f = b.getAttribute('data-trf');
           st[f] = b.getAttribute('data-v');
-          if (f === 'mode') st.shown = TR_ALL_FIRST; else st.picked = true;
+          st.shown = TR_ALL_FIRST;
+          if (f !== 'mode') st.picked = true;
           redraw();
         };
       });

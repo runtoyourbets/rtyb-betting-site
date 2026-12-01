@@ -725,7 +725,7 @@
     var c = o.c, r = o.r, num = ltBetNum(g, c, r), n = num ? ' <span class="tr-num nw">' + esc(num) + '</span>' : '';
     var bet = r.side ? 'Bet ' + teamChip(ctx, g[r.side], 16) + n
       : (num ? esc(String(r.label || '').replace(/\s+\d+(\.\d+)?$/, '')) + n : esc(r.label || ''));
-    var rec = c.mk === 'ml3' && c.avg != null ? 'Hit ' + c.w + ' of ' + (c.w + c.l) : pct0(c.rate) + ' <span class="mx-rec nw">(' + c.w + '-' + c.l + ')</span>';
+    var rec = c.mk === 'ml3' && c.avg != null ? 'Hit ' + c.w + ' of ' + (c.w + c.l) : '<span class="tr-pr">' + pct0(c.rate) + ' <span class="mx-rec nw">(' + c.w + '-' + c.l + ')</span></span>';
     var cmp = c.mk === 'ml3' && c.avg != null ? '' : c.base != null ? 'League average ' + pct0(c.base) : '';
     var tip = '<button type="button" class="info-tip" aria-label="About ' + esc(c.title) + '">i<span class="tip-bubble" role="tooltip"><span class="tip-t">' + esc(c.title) + '</span>' +
       (c.meaning ? '<span class="tip-d">' + esc(c.meaning) + '</span>' : '') + (cmp ? '<span class="tip-c">' + esc(cmp) + '</span>' : '') + '</span></button>';

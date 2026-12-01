@@ -73,13 +73,14 @@ class LabelTextTest(unittest.TestCase):
 class TrendsPageTest(unittest.TestCase):
     def test_rules(self):
         js = read('assets', 'sport.js')
-        self.assertIn('var TR_OPEN = 6, TR_PHONE = 3, MT_GAMES = 5;', js)
-        self.assertIn("'\">Show all ' + cards.length + ' trends</button>'", js)
+        self.assertIn('MT_GAMES = 3;   // 3 cards, then More', js)   # Chris, Nov 30: 3, then More
+        self.assertIn('TR_ALL_FIRST = 3, TR_ALL_STEP = 3;', js)
+        self.assertIn('data-tr-allmore="lt">More</button>', js)
         self.assertIn('League trends start once teams have played 10 games.', js)
         self.assertIn('See last season&rsquo;s trends &rarr;', js)
         self.assertIn("' season</span>' + trTip(c) + '</div>'", js)   # the (i) on every card (Chris, Nov 30)
         self.assertNotIn('<p class="ht-avg">League average', js)
-        self.assertIn('Show more games', js)
+        self.assertIn('data-mt-more>More</button>', js)
         self.assertIn("var RES_WORD = { hit: 'Hit', miss: 'Miss', push: 'Push' };", js)
         self.assertIn("STK_ORDER = { nhl: ['ml', 'total', 'btts', 'ml3'], mlb: ['rfi', 'ml', 'ats', 'total'] }", js)
         self.assertIn("|| ['ats', 'ml', 'total']", js)

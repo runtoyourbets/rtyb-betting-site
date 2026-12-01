@@ -18,7 +18,7 @@
  */
 (function(root) {
   'use strict';
-  var HI = 0.7, LO = 0.3, FIRST = 4, STEP = 10;
+  var HI = 0.7, LO = 0.3, FIRST = 3, STEP = 3;   // 3 cards, then More, 3 a click (Chris, Nov 30)
   var MIN = {
     daily: { season: 8, last10: 10, split: 6, dow: 5 },
     nfl: { season: 5, last10: 0, split: 4, dow: 3 },
@@ -282,7 +282,7 @@
       return '<div class="tr-card tt-card" data-seg="' + esc(c.k) + '" data-mk="' + esc(c.m) + '" data-b="' + c.id + '" data-s="' + (SPLIT[c.w0] ? c.w0 : '') + '" data-w="' + c.w0 + '" data-side="' + c.side + '" data-u="' + c.units + '" data-r="' + c.rate + '">' +
         '<div class="tr-top">' + h.team(c.slug) +
         '<span class="tt-split">' + esc(tag) + '</span>' + tip + '</div>' +
-        '<div class="tr-rec"><span class="tt-mkt">' + esc(mktHead(c.k, c.m)) + '</span> &middot; ' + pct0(c.rate) + ' (' + c.w + '-' + c.l + ') &middot; <span class="' + uCls(c.units) + '">' + fmtU(c.units) + '</span></div>' +
+        '<div class="tr-rec"><span class="tt-mkt">' + esc(mktHead(c.k, c.m)) + '</span> &middot; <span class="tr-pr' + (c.id === 'dumpster_fire' ? ' tr-pr-bad' : '') + '">' + pct0(c.rate) + ' (' + c.w + '-' + c.l + ')</span> &middot; <span class="' + uCls(c.units) + '">' + fmtU(c.units) + '</span></div>' +
         '<div class="tr-rows"><div class="tr-row"><span class="tr-time">' + esc(past ? 'FINAL' : h.time(c.g)) + '</span>' +
         '<span class="tr-match">' + h.code(c.g.away) + ' @ ' + h.code(c.g.home) + '</span>' +
         '<span class="tr-bet">' + betHtml + (rs ? ' <span class="mt-res mt-r-' + rs + '">' + { hit: 'Hit', miss: 'Miss', push: 'Push' }[rs] + '</span>' : '') + '</span></div></div></div>';
@@ -315,7 +315,7 @@
         '<div class="tr-filters">' + top + '<div class="tt-segrows" hidden>' + segRows + '</div>' + badges + '</div>' +
         '<p class="tp-sub mt-def tt-def"></p>' +
         '<div class="tr-cards tt-cards">' + list.map(function(c) { return card(c, h, opts.past); }).join('') + '</div>' +
-        '<button type="button" class="tr-more" data-tt-more hidden>Show more</button>' +
+        '<button type="button" class="tr-more" data-tt-more hidden>More</button>' +
         '<p class="mx-none tt-none" hidden>No team trends here.</p></div>';
     }
     return { cards: cards, box: box, segs: segs, mkts: mkts, bet: bet, result: result, splitTag: splitTag, mktHead: mktHead, tipText: tipText };
