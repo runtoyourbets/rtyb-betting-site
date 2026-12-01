@@ -166,7 +166,7 @@
    },
    {
     "label": "NHL · Calgary Flames at Detroit Red Wings · 7:00 PM ET",
-    "trends": 11,
+    "trends": 13,
     "value": "nhl:2026020436"
    },
    {
@@ -1084,7 +1084,7 @@
    },
    {
     "label": "Washington Commanders at Tennessee Titans · 1:00 PM ET",
-    "trends": 25,
+    "trends": 26,
     "value": "nfl:401873102"
    },
    {
@@ -1146,7 +1146,7 @@
   "games": [
    {
     "label": "Calgary Flames at Detroit Red Wings · 7:00 PM ET",
-    "trends": 11,
+    "trends": 13,
     "value": "nhl:2026020436"
    },
    {
