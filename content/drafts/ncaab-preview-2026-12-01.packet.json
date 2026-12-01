@@ -1,0 +1,1096 @@
+{
+ "sport": "College Basketball",
+ "segments": "1st half",
+ "date": "2026-12-01",
+ "games_on_the_slate": 53,
+ "lead_game": "Arkansas at North Carolina",
+ "matchup_of_the_day": "New Haven at Delaware State",
+ "games": [
+  {
+   "id": "401917906",
+   "matchup": "Southern Indiana at West Georgia",
+   "away": {
+    "code": "USI",
+    "name": "Southern Indiana"
+   },
+   "home": {
+    "code": "WGA",
+    "name": "West Georgia"
+   },
+   "start": "11:00 AM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Back small underdogs (Game Spread)",
+     "season_record": "155-121",
+     "season_pct": "56%"
+    },
+    {
+     "trend": "Fade small favorites (Game Spread)",
+     "season_record": "128-104",
+     "season_pct": "55%"
+    }
+   ],
+   "streaks": [
+    "West Georgia have failed to cover the 1st half spread 4 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "USI": {
+       "open": 122,
+       "now": 122,
+       "best_book": "Caesars"
+      },
+      "WGA": {
+       "open": -145,
+       "now": -145,
+       "best_book": "Caesars"
+      }
+     },
+     "spread": {
+      "USI": {
+       "open": 1.5,
+       "now": 1.5,
+       "price": -110,
+       "best_book": "Fanatics"
+      },
+      "WGA": {
+       "open": -1.5,
+       "now": -1.5,
+       "price": -105,
+       "best_book": "Caesars"
+      }
+     },
+     "total": {
+      "open": 69.5,
+      "now": 69.5,
+      "over": -115,
+      "under": 100,
+      "best_book_over": "FanDuel"
+     }
+    }
+   }
+  },
+  {
+   "id": "401918077",
+   "matchup": "Auburn at Clemson",
+   "away": {
+    "code": "AUB",
+    "name": "Auburn"
+   },
+   "home": {
+    "code": "CLEM",
+    "name": "Clemson"
+   },
+   "start": "7:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Over: home underdog games (1H O/U)",
+     "season_record": "140-111",
+     "season_pct": "56%"
+    }
+   ],
+   "streaks": [
+    "Clemson have failed to cover the 1st half spread 7 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "AUB": {
+       "open": -155,
+       "now": -155,
+       "best_book": "Hard Rock Bet"
+      },
+      "CLEM": {
+       "open": 135,
+       "now": 134,
+       "best_book": "FanDuel"
+      }
+     },
+     "spread": {
+      "AUB": {
+       "open": -1.5,
+       "now": -1.5,
+       "price": -115,
+       "best_book": "Hard Rock Bet"
+      },
+      "CLEM": {
+       "open": 1.5,
+       "now": 1.5,
+       "price": -110,
+       "best_book": "DraftKings"
+      }
+     },
+     "total": {
+      "open": 70.5,
+      "now": 70.5,
+      "over": -110,
+      "under": -110,
+      "best_book_over": "DraftKings"
+     }
+    }
+   }
+  },
+  {
+   "id": "401920880",
+   "matchup": "Jacksonville at UCF",
+   "away": {
+    "code": "JAX",
+    "name": "Jacksonville"
+   },
+   "home": {
+    "code": "UCF",
+    "name": "UCF"
+   },
+   "start": "7:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [],
+   "streaks": [
+    "Jacksonville have failed to cover the 1st half spread 4 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "JAX": {
+       "open": 525,
+       "now": 750,
+       "best_book": "Fanatics"
+      },
+      "UCF": {
+       "open": -900,
+       "now": -1400,
+       "best_book": "Fanatics"
+      }
+     },
+     "spread": {
+      "JAX": {
+       "open": 9.5,
+       "now": 11.5,
+       "price": -105,
+       "best_book": "Fanatics"
+      },
+      "UCF": {
+       "open": -9.5,
+       "now": -11.5,
+       "price": -115,
+       "best_book": "Fanatics"
+      }
+     },
+     "total": {
+      "open": 73.5,
+      "now": 73.5,
+      "over": -105,
+      "under": -115,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401911243",
+   "matchup": "Richmond at East Carolina",
+   "away": {
+    "code": "RICH",
+    "name": "Richmond"
+   },
+   "home": {
+    "code": "ECU",
+    "name": "East Carolina"
+   },
+   "start": "7:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Over: home underdog games (1H O/U)",
+     "season_record": "140-111",
+     "season_pct": "56%"
+    },
+    {
+     "trend": "Back small underdogs (Game Spread)",
+     "season_record": "155-121",
+     "season_pct": "56%"
+    },
+    {
+     "trend": "Fade small favorites (Game Spread)",
+     "season_record": "128-104",
+     "season_pct": "55%"
+    }
+   ],
+   "streaks": [
+    "East Carolina have failed to cover the 1st half spread 3 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "RICH": {
+       "open": -140,
+       "now": -140,
+       "best_book": "theScore Bet"
+      },
+      "ECU": {
+       "open": 118,
+       "now": 118,
+       "best_book": "FanDuel"
+      }
+     },
+     "spread": {
+      "RICH": {
+       "open": -1.5,
+       "now": -1.5,
+       "price": -105,
+       "best_book": "theScore Bet"
+      },
+      "ECU": {
+       "open": 1.5,
+       "now": 1.5,
+       "price": -112,
+       "best_book": "FanDuel"
+      }
+     },
+     "total": {
+      "open": 70.5,
+      "now": 70.5,
+      "over": -110,
+      "under": -105,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401918962",
+   "matchup": "South Carolina at NC State",
+   "away": {
+    "code": "SC",
+    "name": "South Carolina"
+   },
+   "home": {
+    "code": "NCSU",
+    "name": "NC State"
+   },
+   "start": "7:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [],
+   "streaks": [
+    "South Carolina have covered the 1st half spread 3 straight",
+    "NC State have failed to cover the 1st half spread 3 straight",
+    "South Carolina 1st halves have gone Over 4 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "SC": {
+       "open": 220,
+       "now": 210,
+       "best_book": "FanDuel"
+      },
+      "NCSU": {
+       "open": -250,
+       "now": -260,
+       "best_book": "DraftKings"
+      }
+     },
+     "spread": {
+      "SC": {
+       "open": 4.5,
+       "now": 4.5,
+       "price": -112,
+       "best_book": "FanDuel"
+      },
+      "NCSU": {
+       "open": -4.5,
+       "now": -4.5,
+       "price": -105,
+       "best_book": "Fanatics"
+      }
+     },
+     "total": {
+      "open": 70.5,
+      "now": 70.5,
+      "over": -110,
+      "under": -110,
+      "best_book_over": "DraftKings"
+     }
+    }
+   }
+  },
+  {
+   "id": "401909537",
+   "matchup": "Stonehill at Providence",
+   "away": {
+    "code": "STON",
+    "name": "Stonehill"
+   },
+   "home": {
+    "code": "PROV",
+    "name": "Providence"
+   },
+   "start": "7:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [],
+   "streaks": [
+    "Providence 1st halves have gone Over 3 straight"
+   ],
+   "lines": {}
+  },
+  {
+   "id": "401912712",
+   "matchup": "Arkansas at North Carolina",
+   "away": {
+    "code": "ARK",
+    "name": "Arkansas"
+   },
+   "home": {
+    "code": "UNC",
+    "name": "North Carolina"
+   },
+   "start": "7:30 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": true,
+   "trends": [
+    {
+     "trend": "Over: home underdog games (1H O/U)",
+     "season_record": "140-111",
+     "season_pct": "56%"
+    }
+   ],
+   "streaks": [
+    "Arkansas 1st halves have gone Under 7 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "ARK": {
+       "open": -115,
+       "now": -125,
+       "best_book": "DraftKings"
+      },
+      "UNC": {
+       "open": 105,
+       "now": 105,
+       "best_book": "Caesars"
+      }
+     },
+     "spread": {
+      "ARK": {
+       "open": -0.5,
+       "now": -0.5,
+       "price": -110,
+       "best_book": "Caesars"
+      },
+      "UNC": {
+       "open": 0.5,
+       "now": 0.5,
+       "price": -108,
+       "best_book": "FanDuel"
+      }
+     },
+     "total": {
+      "open": 72.5,
+      "now": 72.5,
+      "over": 100,
+      "under": -120,
+      "best_book_over": "Fanatics"
+     }
+    }
+   },
+   "headline_trend": {
+    "trend": "Over: home underdog games (1H O/U)",
+    "card": "OVER: HOME UNDERDOG GAMES · 1H O/U · 56% (140-111)"
+   }
+  },
+  {
+   "id": "401920762",
+   "matchup": "Belmont at Western Kentucky",
+   "away": {
+    "code": "BELM",
+    "name": "Belmont"
+   },
+   "home": {
+    "code": "WKU",
+    "name": "Western Kentucky"
+   },
+   "start": "7:30 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [],
+   "streaks": [
+    "Western Kentucky have covered the 1st half spread 4 straight",
+    "Western Kentucky 1st halves have gone Over 3 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "BELM": {
+       "open": 175,
+       "now": 190,
+       "best_book": "Fanatics"
+      },
+      "WKU": {
+       "open": -235,
+       "now": -260,
+       "best_book": "Fanatics"
+      }
+     },
+     "spread": {
+      "BELM": {
+       "open": 3.5,
+       "now": 3.5,
+       "price": 105,
+       "best_book": "Fanatics"
+      },
+      "WKU": {
+       "open": -3.5,
+       "now": -3.5,
+       "price": -130,
+       "best_book": "Fanatics"
+      }
+     },
+     "total": {
+      "open": 74.5,
+      "now": 72.5,
+      "over": 100,
+      "under": -120,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401927343",
+   "matchup": "New Haven at Delaware State",
+   "away": {
+    "code": "NHVN",
+    "name": "New Haven"
+   },
+   "home": {
+    "code": "DSU",
+    "name": "Delaware State"
+   },
+   "start": "7:30 PM ET",
+   "matchup_of_the_day": true,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Back small underdogs (Game Spread)",
+     "season_record": "155-121",
+     "season_pct": "56%"
+    },
+    {
+     "trend": "Fade small favorites (Game Spread)",
+     "season_record": "128-104",
+     "season_pct": "55%"
+    }
+   ],
+   "streaks": [
+    "New Haven have failed to cover the 1st half spread 3 straight",
+    "New Haven 1st halves have gone Under 6 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "NHVN": {
+       "open": -105,
+       "now": -110,
+       "best_book": "Fanatics"
+      },
+      "DSU": {
+       "open": -125,
+       "now": -120,
+       "best_book": "Fanatics"
+      }
+     },
+     "total": {
+      "open": 60.5,
+      "now": 61.5,
+      "over": -105,
+      "under": -115,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401926219",
+   "matchup": "Tennessee Tech at Middle Tennessee",
+   "away": {
+    "code": "TNTC",
+    "name": "Tennessee Tech"
+   },
+   "home": {
+    "code": "MTSU",
+    "name": "Middle Tennessee"
+   },
+   "start": "7:30 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Over: home underdog games (1H O/U)",
+     "season_record": "140-111",
+     "season_pct": "56%"
+    },
+    {
+     "trend": "Back small underdogs (Game Spread)",
+     "season_record": "155-121",
+     "season_pct": "56%"
+    }
+   ],
+   "streaks": [
+    "Tennessee Tech 1st halves have gone Over 4 straight",
+    "Tennessee Tech have covered the 1st half spread 6 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "TNTC": {
+       "open": -145,
+       "now": -145,
+       "best_book": "Caesars"
+      },
+      "MTSU": {
+       "open": 122,
+       "now": 122,
+       "best_book": "Caesars"
+      }
+     },
+     "spread": {
+      "TNTC": {
+       "open": -1.5,
+       "now": -1.5,
+       "price": -110,
+       "best_book": "Caesars"
+      },
+      "MTSU": {
+       "open": 1.5,
+       "now": 1.5,
+       "price": -110,
+       "best_book": "Caesars"
+      }
+     },
+     "total": {
+      "open": 77.5,
+      "now": 77.5,
+      "over": -115,
+      "under": -115,
+      "best_book_over": "DraftKings"
+     }
+    }
+   }
+  },
+  {
+   "id": "401909528",
+   "matchup": "Wagner at Marquette",
+   "away": {
+    "code": "WAGN",
+    "name": "Wagner"
+   },
+   "home": {
+    "code": "MARQ",
+    "name": "Marquette"
+   },
+   "start": "7:30 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [],
+   "streaks": [
+    "Marquette have covered the 1st half spread 3 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "WAGN": {
+       "open": 3000,
+       "now": 4000,
+       "best_book": "Fanatics"
+      },
+      "MARQ": {
+       "open": -12000,
+       "now": -20000,
+       "best_book": "Fanatics"
+      }
+     },
+     "spread": {
+      "WAGN": {
+       "open": 18.5,
+       "now": 20.5,
+       "price": -105,
+       "best_book": "Fanatics"
+      },
+      "MARQ": {
+       "open": -18.5,
+       "now": -20.5,
+       "price": -115,
+       "best_book": "Fanatics"
+      }
+     },
+     "total": {
+      "open": 65.5,
+      "now": 65.5,
+      "over": -115,
+      "under": -105,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401925734",
+   "matchup": "Mississippi Valley State at Michigan",
+   "away": {
+    "code": "MVSU",
+    "name": "Mississippi Valley State"
+   },
+   "home": {
+    "code": "MICH",
+    "name": "Michigan"
+   },
+   "start": "8:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [],
+   "streaks": [
+    "Mississippi Valley State have covered the 1st half spread 3 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "MVSU": {
+       "open": 5000,
+       "now": 4500,
+       "best_book": "Fanatics"
+      },
+      "MICH": {
+       "open": -20000,
+       "now": -20000,
+       "best_book": "Fanatics"
+      }
+     },
+     "spread": {
+      "MVSU": {
+       "open": 21.5,
+       "now": 24.5,
+       "price": -115,
+       "best_book": "Fanatics"
+      },
+      "MICH": {
+       "open": -21.5,
+       "now": -24.5,
+       "price": -105,
+       "best_book": "Fanatics"
+      }
+     },
+     "total": {
+      "open": 78.5,
+      "now": 78.5,
+      "over": 100,
+      "under": -120,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401911339",
+   "matchup": "Denver at Air Force",
+   "away": {
+    "code": "DEN",
+    "name": "Denver"
+   },
+   "home": {
+    "code": "AFA",
+    "name": "Air Force"
+   },
+   "start": "9:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Back small underdogs (Game Spread)",
+     "season_record": "155-121",
+     "season_pct": "56%"
+    },
+    {
+     "trend": "Fade small favorites (Game Spread)",
+     "season_record": "128-104",
+     "season_pct": "55%"
+    }
+   ],
+   "streaks": [
+    "Denver 1st halves have gone Under 6 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "DEN": {
+       "open": 120,
+       "now": 120,
+       "best_book": "DraftKings"
+      },
+      "AFA": {
+       "open": -140,
+       "now": -150,
+       "best_book": "Fanatics"
+      }
+     },
+     "spread": {
+      "DEN": {
+       "open": 1.5,
+       "now": 1.5,
+       "price": -110,
+       "best_book": "Fanatics"
+      },
+      "AFA": {
+       "open": -1.5,
+       "now": -1.5,
+       "price": -110,
+       "best_book": "Fanatics"
+      }
+     },
+     "total": {
+      "open": 77.5,
+      "now": 76.5,
+      "over": 100,
+      "under": -120,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401911525",
+   "matchup": "Portland at UC Davis",
+   "away": {
+    "code": "PORT",
+    "name": "Portland"
+   },
+   "home": {
+    "code": "UCD",
+    "name": "UC Davis"
+   },
+   "start": "9:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Back small underdogs (Game Spread)",
+     "season_record": "155-121",
+     "season_pct": "56%"
+    }
+   ],
+   "streaks": [
+    "Portland have failed to cover the 1st half spread 3 straight",
+    "UC Davis have failed to cover the 1st half spread 4 straight",
+    "Portland 1st halves have gone Over 4 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "PORT": {
+       "open": 120,
+       "now": 120,
+       "best_book": "DraftKings"
+      },
+      "UCD": {
+       "open": -140,
+       "now": -140,
+       "best_book": "Caesars"
+      }
+     },
+     "spread": {
+      "PORT": {
+       "open": 1.5,
+       "now": 1.5,
+       "price": -110,
+       "best_book": "Caesars"
+      },
+      "UCD": {
+       "open": -1.5,
+       "now": -1.5,
+       "price": -110,
+       "best_book": "Caesars"
+      }
+     },
+     "total": {
+      "open": 69.5,
+      "now": 69.5,
+      "over": -110,
+      "under": -110,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401917555",
+   "matchup": "Hawai'i at San Diego",
+   "away": {
+    "code": "HAW",
+    "name": "Hawai'i"
+   },
+   "home": {
+    "code": "USD",
+    "name": "San Diego"
+   },
+   "start": "9:30 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [],
+   "streaks": [
+    "Hawai'i have failed to cover the 1st half spread 4 straight",
+    "San Diego 1st halves have gone Over 3 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "HAW": {
+       "open": 165,
+       "now": 160,
+       "best_book": "DraftKings"
+      },
+      "USD": {
+       "open": -210,
+       "now": -200,
+       "best_book": "Fanatics"
+      }
+     },
+     "spread": {
+      "HAW": {
+       "open": 3.5,
+       "now": 2.5,
+       "price": 100,
+       "best_book": "Fanatics"
+      },
+      "USD": {
+       "open": -3.5,
+       "now": -2.5,
+       "price": -120,
+       "best_book": "Fanatics"
+      }
+     },
+     "total": {
+      "open": 66.5,
+      "now": 66.5,
+      "over": -115,
+      "under": -105,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  }
+ ],
+ "trends_page": "/college-basketball/trends/",
+ "teams": {
+  "AFA": {
+   "name": "Air Force",
+   "rates": []
+  },
+  "ARK": {
+   "name": "Arkansas",
+   "rates": []
+  },
+  "AUB": {
+   "name": "Auburn",
+   "rates": []
+  },
+  "BELM": {
+   "name": "Belmont",
+   "rates": []
+  },
+  "CLEM": {
+   "name": "Clemson",
+   "rates": []
+  },
+  "DSU": {
+   "name": "Delaware State",
+   "rates": []
+  },
+  "DEN": {
+   "name": "Denver",
+   "rates": []
+  },
+  "ECU": {
+   "name": "East Carolina",
+   "rates": []
+  },
+  "HAW": {
+   "name": "Hawai'i",
+   "rates": []
+  },
+  "JAX": {
+   "name": "Jacksonville",
+   "rates": []
+  },
+  "MARQ": {
+   "name": "Marquette",
+   "rates": []
+  },
+  "MICH": {
+   "name": "Michigan",
+   "rates": []
+  },
+  "MTSU": {
+   "name": "Middle Tennessee",
+   "rates": []
+  },
+  "MVSU": {
+   "name": "Mississippi Valley State",
+   "rates": []
+  },
+  "NCSU": {
+   "name": "NC State",
+   "rates": []
+  },
+  "NHVN": {
+   "name": "New Haven",
+   "rates": []
+  },
+  "UNC": {
+   "name": "North Carolina",
+   "rates": []
+  },
+  "PORT": {
+   "name": "Portland",
+   "rates": []
+  },
+  "PROV": {
+   "name": "Providence",
+   "rates": []
+  },
+  "RICH": {
+   "name": "Richmond",
+   "rates": []
+  },
+  "USD": {
+   "name": "San Diego",
+   "rates": []
+  },
+  "SC": {
+   "name": "South Carolina",
+   "rates": []
+  },
+  "USI": {
+   "name": "Southern Indiana",
+   "rates": []
+  },
+  "STON": {
+   "name": "Stonehill",
+   "rates": []
+  },
+  "TNTC": {
+   "name": "Tennessee Tech",
+   "rates": []
+  },
+  "UCD": {
+   "name": "UC Davis",
+   "rates": []
+  },
+  "UCF": {
+   "name": "UCF",
+   "rates": []
+  },
+  "WAGN": {
+   "name": "Wagner",
+   "rates": []
+  },
+  "WGA": {
+   "name": "West Georgia",
+   "rates": []
+  },
+  "WKU": {
+   "name": "Western Kentucky",
+   "rates": []
+  }
+ },
+ "league_trends": [
+  {
+   "trend": "Fade teams off a blowout",
+   "market": "Game ML",
+   "record": "347-212",
+   "pct": "62%",
+   "games": 559,
+   "fits_tonight": [
+    "Southern Indiana at West Georgia",
+    "Stonehill at Providence",
+    "Arkansas at North Carolina",
+    "Belmont at Western Kentucky",
+    "New Haven at Delaware State",
+    "Mississippi Valley State at Michigan",
+    "Denver at Air Force"
+   ]
+  },
+  {
+   "trend": "Fade teams off a loss",
+   "market": "Game ML",
+   "record": "396-291",
+   "pct": "58%",
+   "games": 687,
+   "fits_tonight": [
+    "Auburn at Clemson",
+    "Wagner at Marquette",
+    "New Haven at Delaware State",
+    "Mississippi Valley State at Michigan",
+    "Denver at Air Force"
+   ]
+  },
+  {
+   "trend": "Over: home underdog games",
+   "market": "1H O/U",
+   "record": "140-111",
+   "pct": "56%",
+   "games": 251,
+   "fits_tonight": [
+    "Richmond at East Carolina",
+    "Auburn at Clemson",
+    "Arkansas at North Carolina",
+    "Tennessee Tech at Middle Tennessee"
+   ]
+  },
+  {
+   "trend": "Back small underdogs",
+   "market": "Game Spread",
+   "record": "155-121",
+   "pct": "56%",
+   "games": 276,
+   "fits_tonight": [
+    "Southern Indiana at West Georgia",
+    "Richmond at East Carolina",
+    "Tennessee Tech at Middle Tennessee",
+    "New Haven at Delaware State",
+    "Denver at Air Force",
+    "Portland at UC Davis"
+   ]
+  },
+  {
+   "trend": "Fade small favorites",
+   "market": "Game Spread",
+   "record": "128-104",
+   "pct": "55%",
+   "games": 232,
+   "fits_tonight": [
+    "Southern Indiana at West Georgia",
+    "Richmond at East Carolina",
+    "New Haven at Delaware State",
+    "Denver at Air Force"
+   ]
+  }
+ ],
+ "edge_plays": [],
+ "boxes": {
+  "league_trend": {
+   "sport": "ncaab",
+   "number": "62%",
+   "line": "Fade teams off a blowout · Game ML · 347-212",
+   "text": "Fade teams off a blowout 347-212 this season; tonight it fits Southern Indiana at West Georgia and 14 more games.",
+   "id": "off_loss3:game:ml:fade"
+  }
+ }
+}

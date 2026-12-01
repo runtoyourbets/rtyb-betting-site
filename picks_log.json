@@ -20415,10 +20415,10 @@
     "market": "ml",
     "side": "away",
     "line": null,
-    "price": 370,
+    "price": 345,
     "title": "UT Arlington 1H ML",
-    "est": 0.2825,
-    "edge": 0.0697,
+    "est": 0.2922,
+    "edge": 0.0674,
     "agree": 3,
     "sample": 7,
     "tier": "C",
@@ -20645,10 +20645,10 @@
     "market": "ml",
     "side": "away",
     "line": null,
-    "price": 220,
+    "price": 210,
     "title": "South Carolina 1H ML",
-    "est": 0.3712,
-    "edge": 0.0587,
+    "est": 0.3793,
+    "edge": 0.0568,
     "agree": 2,
     "sample": 7,
     "tier": "C",
@@ -20672,6 +20672,56 @@
     "status": "pending",
     "units": null,
     "streakTeamName": "South Carolina"
+   },
+   {
+    "id": "nhl|2026020438|1p|ml|home",
+    "game": "nhl|2026020438",
+    "date": "2026-12-01",
+    "sport": "nhl",
+    "label": "NHL",
+    "slug": "nhl",
+    "start": "2026-12-02T00:00:00Z",
+    "seg": "1p",
+    "segTag": "1P",
+    "matchup": "Florida @ NY Islanders",
+    "href": "nhl/matchups/?date=2026-12-01",
+    "market": "ml",
+    "side": "home",
+    "line": null,
+    "price": 107,
+    "title": "NY Islanders 1P ML",
+    "est": 0.5382,
+    "edge": 0.0551,
+    "agree": 4,
+    "sample": 19,
+    "tier": "B",
+    "tags": [
+     "Dog Hunter"
+    ],
+    "streak": 0,
+    "streakTeam": "NYI",
+    "angles": [
+     [
+      "Florida\u2019s opponents 1P ML, Florida on the road",
+      "7-4-5"
+     ],
+     [
+      "NY Islanders 1P ML at home",
+      "6-4-3"
+     ],
+     [
+      "NY Islanders 1P ML, last 8",
+      "3-2-3"
+     ],
+     [
+      "NY Islanders 1P ML, season",
+      "11-8-7"
+     ]
+    ],
+    "info": null,
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "NY Islanders"
    },
    {
     "id": "ncaab|401909731|1h|ml|away",
@@ -20714,56 +20764,6 @@
     "status": "pending",
     "units": null,
     "streakTeamName": "Wake Forest"
-   },
-   {
-    "id": "nhl|2026020438|1p|ml|home",
-    "game": "nhl|2026020438",
-    "date": "2026-12-01",
-    "sport": "nhl",
-    "label": "NHL",
-    "slug": "nhl",
-    "start": "2026-12-02T00:00:00Z",
-    "seg": "1p",
-    "segTag": "1P",
-    "matchup": "Florida @ NY Islanders",
-    "href": "nhl/matchups/?date=2026-12-01",
-    "market": "ml",
-    "side": "home",
-    "line": null,
-    "price": 106,
-    "title": "NY Islanders 1P ML",
-    "est": 0.5396,
-    "edge": 0.0542,
-    "agree": 4,
-    "sample": 19,
-    "tier": "B",
-    "tags": [
-     "Dog Hunter"
-    ],
-    "streak": 0,
-    "streakTeam": "NYI",
-    "angles": [
-     [
-      "Florida\u2019s opponents 1P ML, Florida on the road",
-      "7-4-5"
-     ],
-     [
-      "NY Islanders 1P ML at home",
-      "6-4-3"
-     ],
-     [
-      "NY Islanders 1P ML, last 8",
-      "3-2-3"
-     ],
-     [
-      "NY Islanders 1P ML, season",
-      "11-8-7"
-     ]
-    ],
-    "info": null,
-    "status": "pending",
-    "units": null,
-    "streakTeamName": "NY Islanders"
    },
    {
     "id": "nba|401910069|1h|ats|away",
