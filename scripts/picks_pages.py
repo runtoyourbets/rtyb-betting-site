@@ -73,14 +73,11 @@ def card(sport, p, root, hidden=False):
     team = lambda s: f'{sport.badge(g[s], 18, root)}<span>{esc(sport.code(g[s]))}</span>'
     reasons = ''.join(f'<li>{esc(x)}</li>' for x in p['says'][:REASONS])
     other = (f'<p class="pk-other"><span class="pk-ol">The other side</span>{esc(p["other"])}</p>' if p.get('other') else '')
-    tags = ''.join(f'<span class="pk-tag" data-tag="{slug(t)}">{THEME_ICON.get(t, "")} {esc(t)}</span>' for t in p['tags'])
-    n = p['agree']
     return (f'<div class="st-card pk-card"{" hidden" if hidden else ""} data-tags="{" ".join(slug(t) for t in p["tags"])}">'
             f'<div class="pk-top"><span class="pk-game">{team("away")}<span class="pk-at">@</span>{team("home")}</span>'
             f'<span class="pk-time">{esc(when(p, sport.weekly))}</span></div>'
             f'<p class="pk-pick"><span class="pk-lean">Lean</span>{esc(p["pick"])} <span class="pk-price">{esc(price_txt(p["price"]))}</span></p>'
             f'<ul class="pk-why">{reasons}</ul>{other}'
-            f'<div class="pk-foot"><span class="pk-tags">{tags}</span><span class="pk-agree">{n} {"angle agrees" if n == 1 else "angles agree"}</span></div>'
             f'<a class="pk-link" href="{esc(href)}">Matchup &rarr;</a></div>')
 
 
