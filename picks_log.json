@@ -20673,6 +20673,56 @@
     "streakTeamName": "Wake Forest"
    },
    {
+    "id": "nba|401910069|1h|ats|away",
+    "game": "nba|401910069",
+    "date": "2026-12-01",
+    "sport": "nba",
+    "label": "NBA",
+    "slug": "nba",
+    "start": "2026-12-02T00:00Z",
+    "seg": "1h",
+    "segTag": "1H",
+    "matchup": "Grizzlies @ 76ers",
+    "href": "nba/matchups/",
+    "market": "ats",
+    "side": "away",
+    "line": 2.5,
+    "price": -106,
+    "title": "Grizzlies 1H +2.5",
+    "est": 0.5681,
+    "edge": 0.0536,
+    "agree": 4,
+    "sample": 21,
+    "tier": "B",
+    "tags": [
+     "Dog Hunter"
+    ],
+    "streak": -1,
+    "streakTeam": "mem",
+    "angles": [
+     [
+      "Grizzlies 1H ATS at +2.5 on the road",
+      "9-2"
+     ],
+     [
+      "Grizzlies 1H ATS at +2.5, season",
+      "16-5"
+     ],
+     [
+      "76ers\u2019s opponents 1H ATS at +2.5, 76ers at home",
+      "7-4"
+     ],
+     [
+      "Grizzlies 1H ATS at +2.5, last 8",
+      "5-3"
+     ]
+    ],
+    "info": "Grizzlies avg 1H margin on the road: +2.5",
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "Grizzlies"
+   },
+   {
     "id": "ncaab|401918962|1h|ml|away",
     "game": "ncaab|401918962",
     "date": "2026-12-01",
@@ -20714,56 +20764,6 @@
     "status": "pending",
     "units": null,
     "streakTeamName": "South Carolina"
-   },
-   {
-    "id": "nba|401910069|1h|ats|away",
-    "game": "nba|401910069",
-    "date": "2026-12-01",
-    "sport": "nba",
-    "label": "NBA",
-    "slug": "nba",
-    "start": "2026-12-02T00:00Z",
-    "seg": "1h",
-    "segTag": "1H",
-    "matchup": "Grizzlies @ 76ers",
-    "href": "nba/matchups/",
-    "market": "ats",
-    "side": "away",
-    "line": 2.5,
-    "price": -110,
-    "title": "Grizzlies 1H +2.5",
-    "est": 0.5736,
-    "edge": 0.0498,
-    "agree": 4,
-    "sample": 21,
-    "tier": "B",
-    "tags": [
-     "Dog Hunter"
-    ],
-    "streak": -1,
-    "streakTeam": "mem",
-    "angles": [
-     [
-      "Grizzlies 1H ATS at +2.5 on the road",
-      "9-2"
-     ],
-     [
-      "Grizzlies 1H ATS at +2.5, season",
-      "16-5"
-     ],
-     [
-      "76ers\u2019s opponents 1H ATS at +2.5, 76ers at home",
-      "7-4"
-     ],
-     [
-      "Grizzlies 1H ATS at +2.5, last 8",
-      "5-3"
-     ]
-    ],
-    "info": "Grizzlies avg 1H margin on the road: +2.5",
-    "status": "pending",
-    "units": null,
-    "streakTeamName": "Grizzlies"
    },
    {
     "id": "nhl|2026020438|1p|ml|home",
