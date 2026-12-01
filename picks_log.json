@@ -20766,24 +20766,24 @@
     "streakTeamName": "Vancouver"
    },
    {
-    "id": "nba|401910072|1h|total|over",
+    "id": "nba|401910072|1q|total|over",
     "game": "nba|401910072",
     "date": "2026-12-01",
     "sport": "nba",
     "label": "NBA",
     "slug": "nba",
     "start": "2026-12-02T01:30Z",
-    "seg": "1h",
-    "segTag": "1H",
+    "seg": "1q",
+    "segTag": "1Q",
     "matchup": "Raptors @ Rockets",
     "href": "nba/matchups/",
     "market": "total",
     "side": "over",
-    "line": 103.5,
-    "price": -110,
-    "title": "1H Over 103.5",
-    "est": 0.5793,
-    "edge": 0.0555,
+    "line": 52.5,
+    "price": -108,
+    "title": "1Q Over 52.5",
+    "est": 0.5739,
+    "edge": 0.0547,
     "agree": 5,
     "sample": 21,
     "tier": "B",
@@ -20791,29 +20791,29 @@
      "Over Lover"
     ],
     "streak": 3,
-    "streakTeam": "hou",
+    "streakTeam": "tor",
     "angles": [
      [
-      "Rockets 1H overs, last 8 (103.5)",
+      "Raptors 1Q overs on the road (52.5)",
       "7-1"
      ],
      [
-      "Rockets 1H overs at home (103.5)",
+      "Rockets 1Q overs at home (52.5)",
       "10-2"
      ],
      [
-      "Rockets 1H overs, season (103.5)",
+      "Rockets 1Q overs, season (52.5)",
       "16-5"
      ],
      [
-      "Raptors 1H overs on the road (103.5)",
-      "6-2"
+      "Raptors 1Q overs, season (52.5)",
+      "14-5"
      ]
     ],
-    "info": "Avg 1H total in their games: Rockets 109.0 \u00b7 Raptors 110.9",
+    "info": "Avg 1Q total in their games: Rockets 56.9 \u00b7 Raptors 55.9",
     "status": "pending",
     "units": null,
-    "streakTeamName": "Rockets"
+    "streakTeamName": "Raptors"
    }
   ]
  }
