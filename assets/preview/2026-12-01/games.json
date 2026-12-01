@@ -250,6 +250,11 @@
     "value": "ncaab:401919830"
    },
    {
+    "label": "NCAAB · Mississippi Valley State at Michigan · 7:00 PM ET",
+    "trends": 5,
+    "value": "ncaab:401925734"
+   },
+   {
     "label": "NCAAB · Pittsburgh at Missouri · 7:00 PM ET",
     "trends": 4,
     "value": "ncaab:401909710"
@@ -343,11 +348,6 @@
     "label": "NCAAB · Alcorn State at Iowa State · 8:00 PM ET",
     "trends": 1,
     "value": "ncaab:401925689"
-   },
-   {
-    "label": "NCAAB · Mississippi Valley State at Michigan · 8:00 PM ET",
-    "trends": 5,
-    "value": "ncaab:401925734"
    },
    {
     "label": "NCAAB · North Alabama at DePaul · 8:00 PM ET",
@@ -456,7 +456,7 @@
    },
    {
     "label": "NHL · Dallas Stars at Seattle Kraken · 9:40 PM ET",
-    "trends": 8,
+    "trends": 9,
     "value": "nhl:2026020442"
    },
    {
@@ -471,7 +471,7 @@
    },
    {
     "label": "NBA · Utah Jazz at Golden State Warriors · 10:00 PM ET",
-    "trends": 15,
+    "trends": 13,
     "value": "nba:401910075"
    },
    {
@@ -545,7 +545,7 @@
    },
    {
     "label": "Utah Jazz at Golden State Warriors · 10:00 PM ET",
-    "trends": 15,
+    "trends": 13,
     "value": "nba:401910075"
    },
    {
@@ -753,6 +753,11 @@
     "value": "ncaab:401919830"
    },
    {
+    "label": "Mississippi Valley State at Michigan · 7:00 PM ET",
+    "trends": 5,
+    "value": "ncaab:401925734"
+   },
+   {
     "label": "Pittsburgh at Missouri · 7:00 PM ET",
     "trends": 4,
     "value": "ncaab:401909710"
@@ -821,11 +826,6 @@
     "label": "Alcorn State at Iowa State · 8:00 PM ET",
     "trends": 1,
     "value": "ncaab:401925689"
-   },
-   {
-    "label": "Mississippi Valley State at Michigan · 8:00 PM ET",
-    "trends": 5,
-    "value": "ncaab:401925734"
    },
    {
     "label": "North Alabama at DePaul · 8:00 PM ET",
@@ -1176,7 +1176,7 @@
    },
    {
     "label": "Dallas Stars at Seattle Kraken · 9:40 PM ET",
-    "trends": 8,
+    "trends": 9,
     "value": "nhl:2026020442"
    },
    {
