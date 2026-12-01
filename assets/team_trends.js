@@ -310,8 +310,8 @@
       var badges = row('b', BADGES.map(function(id) { return [id, esc(BADGE[id].icon + ' ' + BADGE[id].name) + ' <span class="mt-n"></span>']; })
         .concat(SPLITS.map(function(id) { return [id, esc(SPLIT[id].icon + ' ' + SPLIT[id].name) + ' <span class="mt-n"></span>']; })), '', 'Badge');
       var modes = [['all', 'All'], ['seg', 'Segment']];
-      var top = '<div class="tr-frow2">' + row('mode', modes, 'all', 'Show') + '<span class="tr-sortl t-label">Sort</span>' + row('sort', [['pct', '%'], ['units', 'Units']], 'units', 'Sort by') + '</div>';
-      return '<div class="tt-box" data-tt-mode="all" data-tt-sort="units" data-tt-side="all" data-tt-seg="' + esc(k0) + '" data-tt-mkt="' + esc(m0 || '') + '" data-tt-b="" data-tt-shown="' + (opts.first || FIRST) + '" data-tt-step="' + STEP + '">' +
+      var top = '<div class="tr-frow2">' + row('mode', modes, 'all', 'Show') + '<span class="tr-sortl t-label">Sort</span>' + row('sort', [['pct', '%'], ['units', 'Units']], 'pct', 'Sort by') + '</div>';   // % by default (Chris, Dec 1)
+      return '<div class="tt-box" data-tt-mode="all" data-tt-sort="pct" data-tt-side="all" data-tt-seg="' + esc(k0) + '" data-tt-mkt="' + esc(m0 || '') + '" data-tt-b="" data-tt-shown="' + (opts.first || FIRST) + '" data-tt-step="' + STEP + '">' +
         '<div class="tr-filters">' + top + '<div class="tt-segrows" hidden>' + segRows + '</div>' + badges + '</div>' +
         '<p class="tp-sub mt-def tt-def"></p>' +
         '<div class="tr-cards tt-cards">' + list.map(function(c) { return card(c, h, opts.past); }).join('') + '</div>' +

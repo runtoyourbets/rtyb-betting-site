@@ -66,6 +66,9 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function() { wire(document); });
   else wire(document);
+  // League Trends boxes start sorted by % (the default; Chris, Dec 1)
+  function ltInit() { document.querySelectorAll('.mx-ltbox').forEach(ltApply); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ltInit); else ltInit();
   function ltApply(box) {
     function at(f) { return box.getAttribute('data-lt-' + f); }
     var mode = at('mode'), seg = at('seg'), side = at('side'), byPct = at('sort') === 'pct';

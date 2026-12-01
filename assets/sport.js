@@ -2923,7 +2923,7 @@
     var mode = row('mode', [['all', 'All'], ['seg', 'Segment']], st.mode, 'Show');
     // League Trends: Sort by % | Units (Units first, the default)
     if (sec === 'lt') mode = '<div class="tr-frow2">' + mode + '<span class="tr-sortl t-label">Sort</span>' +
-      row('sort', [['pct', '%'], ['units', 'Units']], st.sort || 'units', 'Sort by') + '</div>';
+      row('sort', [['pct', '%'], ['units', 'Units']], st.sort || 'pct', 'Sort by') + '</div>';   // % by default (Chris, Dec 1)
     if (st.mode === 'all') return '<div class="tr-filters">' + mode + '</div>';
     return '<div class="tr-filters">' + mode +
       (segs.length > 1 ? row('seg', segs.map(function(s) { return [s.key, trSegLabel(s)]; }), st.seg, 'Segment') : '') +
@@ -3434,7 +3434,7 @@
   var TR_ALL_FIRST = 3, TR_ALL_STEP = 3;   // 3 cards, then More, 3 a click (Chris, Nov 30)
   // League Trends' sort (Chris, Nov 30): Units (season units, then the rate) or % (the rate, then units)
   function trSort(cards) {
-    var byPct = (TRF.lt || {}).sort === 'pct';
+    var byPct = (TRF.lt || {}).sort !== 'units';   // % by default (Chris, Dec 1)
     return cards.slice().sort(function(a, b) {
       return byPct ? (b.rate || 0) - (a.rate || 0) || (b.units || 0) - (a.units || 0)
         : (b.units || 0) - (a.units || 0) || (b.rate || 0) - (a.rate || 0);
@@ -3449,7 +3449,7 @@
     var cards = trAllCards(slate);
     if (!o.games.length) return html + '<div class="no-games-note">No ' + esc(D.label) + ' games ' + esc(o.none) + '.</div></section>';
     if (!cards.length) return html + noTrendsCard(o, trSegs()[0].key) + '</section>';
-    return html.replace('id="league-trends"', 'id="league-trends" data-sort="' + (st.sort || 'units') + '"') + ltPaged(cards, st) + '</section>';
+    return html.replace('id="league-trends"', 'id="league-trends" data-sort="' + (st.sort || 'pct') + '"') + ltPaged(cards, st) + '</section>';
   }
   // the cards so far (st.shown), then More; past TR_OPEN the Running Tab lock
   function ltPaged(cards, st) {
@@ -3468,7 +3468,7 @@
     }).filter(function(c) { return c.games.length; });
     cards = trSort(cards);
     if (st.mkt === 'all') cards = allCards(cards);
-    var html = '<section class="trends-page-section" id="league-trends" data-sort="' + (st.sort || 'units') + '"><div class="tph"><div><h2>League Trends</h2></div></div>' + trFilters('lt');
+    var html = '<section class="trends-page-section" id="league-trends" data-sort="' + (st.sort || 'pct') + '"><div class="tph"><div><h2>League Trends</h2></div></div>' + trFilters('lt');
     if (!o.games.length) html += '<div class="no-games-note">No ' + esc(D.label) + ' games ' + esc(o.none) + '.</div>';
     else if (!cards.length) html += noTrendsCard(o, k);
     else html += ltPaged(cards, st);   // 3, then More (Chris, Nov 30)

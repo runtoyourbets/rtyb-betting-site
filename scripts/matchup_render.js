@@ -748,13 +748,13 @@
     order.forEach(function(m) { var ss = segs.filter(function(k) { return list.some(function(o) { return o.c.seg === k && o.c.mk === m; }); }); if (ss.length) mks.push([m, ss]); });
     var seg0 = segs[0], mk0 = (mks.filter(function(x) { return x[1].indexOf(seg0) !== -1; })[0] || [])[0];
     var mode = ltRow('mode', [['all', 'All'], ['seg', 'Segment']], 'all', 'Show');
-    var sort = ltRow('sort', [['pct', '%'], ['units', 'Units']], 'units', 'Sort by');   // % before Units (Chris, Nov 30)
+    var sort = ltRow('sort', [['pct', '%'], ['units', 'Units']], 'pct', 'Sort by');   // % first and the default (Chris, Dec 1)
     var segRow = segs.length > 1 ? ltRow('seg', segs.map(function(k) { return [k, esc(SEG_NAME[k])]; }), seg0, 'Segment') : '';
     var mkRow = ltRow('mkt', mks.map(function(x) {
       return [x[0], esc(mktName(ctx.sport, x[1].indexOf(seg0) !== -1 ? seg0 : x[1][0], x[0])), ' data-segs="' + x[1].join(' ') + '"' + (x[1].indexOf(seg0) === -1 ? ' hidden' : '')];
     }), mk0, 'Market');
     var sideRow = ltRow('side', [['all', 'All'], ['home', 'Home'], ['away', 'Away']], 'all', 'Side');
-    return '<div class="mx-ltbox" data-lt-mode="all" data-lt-sort="units" data-lt-seg="' + esc(seg0) + '" data-lt-mkt="' + esc(mk0 || '') + '" data-lt-side="all">' +
+    return '<div class="mx-ltbox" data-lt-mode="all" data-lt-sort="pct" data-lt-seg="' + esc(seg0) + '" data-lt-mkt="' + esc(mk0 || '') + '" data-lt-side="all">' +
       '<div class="tr-filters"><div class="tr-frow2">' + mode + '<span class="tr-sortl t-label">Sort</span>' + sort + '</div>' +
       '<div class="mx-ltseg" hidden>' + segRow + mkRow + sideRow + '</div></div>' +
       '<div class="mx-lgrid mx-ltgrid">' + list.map(function(o) { return ltCard(ctx, g, o); }).join('') + '</div>' +
