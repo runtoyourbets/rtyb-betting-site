@@ -311,9 +311,25 @@
     }).join('');
     return '<div class="mx-card tp2-gc"><div class="tp2-gh"><h3 class="mx-h3">Lines &amp; Results</h3>' + segPills(ctx, 'tlr', ks) + '</div>' + panes + '</div>';
   }
-  function streaksLines(ctx, slug) {
+  // Team Trends for the team's next game (the Trends page's engine and card),
+  // next to Streaks on desktop, under it on phones (Chris, Nov 30)
+  function teamTrendsCard(ctx, slug) {
+    var nx = nextOf(ctx, slug), head = '<div class="tp2-gh"><h3 class="mx-h3">Team Trends</h3></div>';
+    var body;
+    if (!nx || !ctx.trends) body = '<p class="mx-none">No upcoming game.</p>';
+    else {
+      var tt = I.ttOf(ctx), list = tt.cards({ games: [nx.g], before: nx.d }, { only: slug });
+      body = list.length ? tt.box(list, I.ttHelpers(ctx), {}) : '<p class="mx-none">No team trends for the next game.</p>';
+    }
+    return '<div class="mx-card tp2-gc tp2-tt">' + head + body + '</div>';
+  }
+  function streaksTrends(ctx, slug) {
+    return '<section class="mx-sec" id="tp-streaks" data-mx-sec="Streaks"><div class="tp2-two">' + streaksCard(ctx, slug) + teamTrendsCard(ctx, slug) + '</div></section>';
+  }
+  // Lines & Results: its own section at the bottom, after Situational Results (Chris, Nov 30)
+  function linesSection(ctx, slug) {
     var lr = linesResults(ctx, slug);
-    return '<section class="mx-sec" id="tp-streaks" data-mx-sec="Streaks"><div class="tp2-two">' + streaksCard(ctx, slug) + lr + '</div></section>';
+    return lr ? '<section class="mx-sec" id="tp-lines" data-mx-sec="Lines &amp; Results">' + lr + '</section>' : '';
   }
 
   // ------------------------------------------------------------ 5. GOALIES / STARTING PITCHERS
@@ -390,7 +406,7 @@
 
   // ------------------------------------------------------------ the page
   function page(ctx, slug) {
-    var parts = [nextLast(ctx, slug), seasonMarkets(ctx, slug), streaksLines(ctx, slug), starters(ctx, slug), gameLog(ctx, slug), situational(ctx, slug)].filter(Boolean);
+    var parts = [nextLast(ctx, slug), seasonMarkets(ctx, slug), streaksTrends(ctx, slug), starters(ctx, slug), gameLog(ctx, slug), situational(ctx, slug), linesSection(ctx, slug)].filter(Boolean);
     return '<div class="mx-page tp2-page">' + parts.join('') + '</div>';
   }
   module.exports = { page: page, segs: segs };

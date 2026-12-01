@@ -748,7 +748,7 @@
     order.forEach(function(m) { var ss = segs.filter(function(k) { return list.some(function(o) { return o.c.seg === k && o.c.mk === m; }); }); if (ss.length) mks.push([m, ss]); });
     var seg0 = segs[0], mk0 = (mks.filter(function(x) { return x[1].indexOf(seg0) !== -1; })[0] || [])[0];
     var mode = ltRow('mode', [['all', 'All'], ['seg', 'Segment']], 'all', 'Show');
-    var sort = ltRow('sort', [['units', 'Units'], ['pct', '%']], 'units', 'Sort by');
+    var sort = ltRow('sort', [['pct', '%'], ['units', 'Units']], 'units', 'Sort by');   // % before Units (Chris, Nov 30)
     var segRow = segs.length > 1 ? ltRow('seg', segs.map(function(k) { return [k, esc(SEG_NAME[k])]; }), seg0, 'Segment') : '';
     var mkRow = ltRow('mkt', mks.map(function(x) {
       return [x[0], esc(mktName(ctx.sport, x[1].indexOf(seg0) !== -1 ? seg0 : x[1][0], x[0])), ' data-segs="' + x[1].join(' ') + '"' + (x[1].indexOf(seg0) === -1 ? ' hidden' : '')];
@@ -760,10 +760,22 @@
       '<div class="mx-lgrid mx-ltgrid">' + list.map(function(o) { return ltCard(ctx, g, o); }).join('') + '</div>' +
       '<p class="mx-none mx-ltnone" hidden>No league trends here for this game.</p></div>';
   }
+  // Team Trends (assets/team_trends.js, the Trends page's engine and card)
+  var TTM = require('../assets/team_trends.js');
+  function ttOf(ctx) { return ctx._tt || (ctx._tt = TTM.create(ctx.D, (ctx.trends || {}).markets || [])); }
+  function ttHelpers(ctx) {
+    return {
+      team: function(slug) { return teamChip(ctx, slug, 18); },
+      code: function(slug) { return esc(code(ctx, slug)); },
+      logo: function(slug) { return badge(ctx, slug, 16); },
+      time: function(g) { return g.start ? timeET(g.start) : 'TBD'; }
+    };
+  }
   function trendsSec(ctx, a, b, st) {
     var x = st.game;
     if (!x || !ctx.trends) return '';
     var mt = matchupTrends(ctx, x), lt = leagueTrends(ctx, x), body = '', g = x.g;
+    var tt = ttOf(ctx).cards({ games: [g], before: x.d });
     if (mt.length) {
       // one button per trend type, no repeats and no market labels; its cards: one per market it applies to
       var types = [], by = {};
@@ -778,8 +790,10 @@
           }).join('') + '</div>');
         }).join('');
     }
+    // Team Trends under Matchup Trends (first when there are none); neither: says so (Chris, Nov 30)
+    if (tt.length) body += '<div class="mx-tsub"><h3 class="mx-h3">Team Trends</h3></div>' + ttOf(ctx).box(tt, ttHelpers(ctx), { past: g.state === 'final' });
+    if (!mt.length && !tt.length) body += '<p class="mx-none">' + (lt.length ? 'No matchup or team trends for this game.' : 'No trends are available for this matchup.') + '</p>';
     if (lt.length) body += '<div class="mx-tsub"><h3 class="mx-h3">League Trends</h3></div>' + ltBox(ctx, g, lt);
-    if (!body) return '';
     var name = { ncaab: 'College Basketball', ncaaf: 'College Football' }[ctx.sport] || ctx.label;
     return section('trends', 'Trends', body, { link: [ctx.root + ctx.slug + '/trends/', 'All ' + name + ' trends'] });
   }
@@ -1387,7 +1401,7 @@
     register: register, page: page, teamSeqs: teamSeqs, leanOf: leanOf, matchupTrends: matchupTrends, leagueTrends: leagueTrends, liveText: liveText, SHOW_LIVE: SHOW_LIVE, segScore: segScore, pairUrl: pairUrl, teamSlug: teamSlug, WINDOW_BACK_DAYS: WINDOW_BACK, WINDOW_AHEAD_DAYS: WINDOW_AHEAD
   };
   // the team pages' renderer (scripts/team_render.js) builds on these: one set of components, no copies
-  API.internals = { lineAbbr: lineAbbr, minEdge: minEdge, bet: bet, agg: agg, teamFinals: teamFinals, recordHtml: recordHtml, unitsHtml: unitsHtml, teamChip: teamChip, pillTeam: pillTeam,
+  API.internals = { ttOf: ttOf, ttHelpers: ttHelpers, lineAbbr: lineAbbr, minEdge: minEdge, bet: bet, agg: agg, teamFinals: teamFinals, recordHtml: recordHtml, unitsHtml: unitsHtml, teamChip: teamChip, pillTeam: pillTeam,
     heatCls: heatCls, stkWhat: stkWhat, oddsGame: oddsGame, ogBlock: ogBlock, sideVal: sideVal, lineTxt: lineTxt, oddsCell: oddsCell, bestBook: bestBook,
     bookLogo: bookLogo, resultCell: resultCell, marketCell: marketCell, logMarkets: logMarkets, colName: colName, starterRows: starterRows,
     starterOf: starterOf, pctTxt: pctTxt, ordinal: ordinal, leagueRank: leagueRank, scoring: scoring, num1: num1, sgn1: sgn1, signed: signed,

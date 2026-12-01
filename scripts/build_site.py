@@ -490,6 +490,7 @@ def lighten(html, page_dir):
             for dep in SPLIT_DEPS.get(key, []) + [key, 'sections']:
                 shell += f'\n<script src="{prefix}assets/splits/{dep}.js"></script>'
             shell += f'\n<script src="{prefix}assets/situational.js"></script>'
+        shell += f'\n<script src="{prefix}assets/team_trends.js?v={js_version()}"></script>'   # Team Trends (Chris, Nov 30)
         shell += f'\n<script src="{prefix}assets/sport.js?v={js_version()}"></script>'
         html = html.replace('<body ', f'<body data-sport-slug="{page_dir.split("/")[0]}" ', 1)
     html = html.replace('__ROOT__/', prefix)   # team logo paths (icons.team_logo)
@@ -770,6 +771,7 @@ def team_detail_html(sport, team, teams=None):
     attrs = (f' data-team="{esc(key)}" data-season="{state}" data-season-year="{esc(str((doc or {}).get("seasonLabel") or ""))}"'
              f' data-opening="{esc(st.get("opening") or "")}"')
     return (team_picker(sport, team, teams or [team]) + f'<div id="tmBody"{attrs}>{html}</div>'
+            + f'<script src="__ROOT__/assets/team_trends.js?v={h2h.script_version()}" defer></script>'
             + f'<script src="__ROOT__/assets/matchup.js?v={h2h.script_version()}" defer></script>')
 
 

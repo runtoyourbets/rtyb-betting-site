@@ -398,3 +398,30 @@ class AboutSeoTest(unittest.TestCase):
         html = run(f'console.log(JSON.stringify(R.page({json.dumps(c)}, "bos", "sac").html))')
         self.assertNotIn('SportsEvent', html)
         self.assertNotIn('undefined', html)
+
+
+@unittest.skipUnless(shutil.which('node'), 'node is not installed')
+class MatchupTeamTrendsTest(unittest.TestCase):
+    """Chris, Nov 30: Team Trends under Matchup Trends on matchup pages; with
+    neither, the section says so."""
+
+    def test_no_trends_says_so(self):
+        c = ctx({'2026-11-29': [g(3, 'sac', 'bos', 'pre', '2026-11-29T23:00:00Z')]})
+        c['trends'] = {'segments': {'1q': '1st quarter'}, 'slates': {}, 'markets': [['1q', 'ats'], ['1q', 'total']], 'tips': {'matchup_labels': {}}}
+        html = run(f'console.log(JSON.stringify(R.page({json.dumps(c)}, "bos", "sac").html))')
+        self.assertIn('No trends are available for this matchup.', html)
+
+    def test_team_trends_under_matchup_trends(self):
+        games = {'2026-11-29': [g(99, 'sac', 'bos', 'pre', '2026-11-29T23:00:00Z')]}
+        for i in range(10):   # SAC covers the 1Q in all 10 of its games
+            d = f'2026-11-{10 + i:02d}'
+            games[d] = [fin(i, d, 'sac', 'x', {'1q': {'sc': [30, 20], 'su': 'W', 'ats': 'W', 'u': {'ats': [0.91, -1]}}})]
+        c = ctx(games)
+        c['D']['segments'] = [{'key': '1q', 'tag': '1Q', 'label': '1st Quarter'}]
+        c['trends'] = {'segments': {'1q': '1st quarter'}, 'slates': {}, 'markets': [['1q', 'ats'], ['1q', 'total']], 'tips': {'matchup_labels': {}}}
+        html = run(f'console.log(JSON.stringify(R.page({json.dumps(c)}, "bos", "sac").html))')
+        sec = html[html.index('id="mx-trends"'):]
+        self.assertIn('<h3 class="mx-h3">Team Trends</h3>', sec)
+        self.assertIn('data-b="steamroller"', sec)
+        self.assertIn('data-ttf="mode"', sec)
+        self.assertNotIn('No trends are available', sec)

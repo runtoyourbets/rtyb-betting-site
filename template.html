@@ -922,7 +922,7 @@ __THEME_HEAD__
     flex-wrap: wrap;
     gap: 10px;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-start;   /* pills on the left, never spread to the right (Chris, Nov 30) */
     margin-bottom: 16px;
     padding: 12px 14px;
     background: var(--panel);
@@ -1581,9 +1581,15 @@ __THEME_HEAD__
   .tt-card .tt-split { margin-left: auto; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); white-space: nowrap; }
   .tt-card .tt-split + .info-tip { margin-left: 4px; }
   .tt-card .tt-mkt { color: var(--text); }
+  .tt-box [hidden] { display: none !important; }
+  .tt-box .tt-segrows { display: flex; flex-direction: column; gap: 8px; }
+  .tt-box .tr-filters { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+  /* matchup and team pages: the cards stack in their column */
+  .mx-sec .tt-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+  .tp2-tt .tt-cards { grid-template-columns: 1fr; }
   .tr-num { color: var(--text); }
   .tr-frow2 { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .tr-frow2 .tr-sortl { margin-left: auto; }
+  .tr-frow2 .tr-sortl { margin-left: 8px; }
   .tr-title { font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); margin: 6px 0 2px; text-transform: none; letter-spacing: 0; }
   .tr-rec { font-family: var(--ff-body); font-size: var(--fs-num); font-weight: var(--fw-num); color: var(--text-muted); cursor: help; }
   .tr-rec b { color: var(--text); }
@@ -1765,7 +1771,7 @@ __THEME_HEAD__
   .sk-topg .sk-mu { margin-left: 0; }
   .sk-topbo { display: inline-flex; align-items: center; gap: 10px; }
   .sk-plain { margin-top: 0; }
-  .sk-h .sk-sorts { margin: 0 0 0 auto; }
+  .sk-h .sk-sorts { margin: 0; }   /* next to the heading, not pushed right (Chris, Nov 30) */
   @media (max-width: 640px) {
     .sk-topc { grid-template-columns: 48px minmax(0, 1fr); gap: 12px; }
     .sk-len.sk-topn { width: 48px; padding: 10px 0; }
@@ -2959,7 +2965,7 @@ __THEME_HEAD__
     font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: var(--ls-label); text-decoration: none; }
   .tph { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-bottom: 8px; }
   .tph .team-section-title { margin: 0; }
-  .tph .seg-toggle { margin: 0 0 0 auto; }
+  .tph .seg-toggle { margin: 0; }   /* next to the heading: no right-aligned pills anywhere (Chris, Nov 30) */
   .tp-final { margin: 0; flex-basis: 100%; order: 2; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: var(--ls-label); color: var(--text-muted); }
   .tp-none { margin: 0; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); color: var(--text-muted); }
   .tp-small { display: block; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-body); color: var(--text-muted); }
@@ -3842,7 +3848,7 @@ __THEME_HEAD__
   .mx-d { white-space: nowrap; }
   .mx-at, .mx-fin-m { font-size: var(--fs-price); color: var(--text-muted); }
   .mx-fin-m { display: none; }
-  .mx-pillrow { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin: 0 0 10px; }
+  .mx-pillrow { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 8px; margin: 0 0 10px; }   /* no right-aligned pills (Chris, Nov 30) */
   @media (max-width: 640px) {
     .mx-fin { display: none; }
     .mx-fin-m { display: block; }
@@ -3903,7 +3909,7 @@ __THEME_HEAD__
   /* ================= Team pages (scripts/team_render.js; the matchup pages' components) ================= */
   .tp2-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
   .tp2-gc { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-  .tp2-gh { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  .tp2-gh { display: flex; align-items: center; justify-content: flex-start; flex-wrap: wrap; gap: 8px 16px; }   /* pills next to the title, never pushed right (Chris, Nov 30) */
   .tp2-ml { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); color: var(--text); }
   .tp2-ml a { display: inline-flex; align-items: center; gap: 6px; color: inherit; text-decoration: none; }
   .tp2-at { color: var(--text-muted); }

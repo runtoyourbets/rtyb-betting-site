@@ -222,17 +222,20 @@ TOKENS = ('@@H2H_TITLE@@', '@@H2H_H1@@', '<div id="mxBody" data-h2h-body></div>'
 
 
 def script_version():
-    """A short hash of assets/matchup.js for its script tag (changes only with the code)."""
+    """A short hash of assets/matchup.js and assets/team_trends.js for their script tags (changes only with the code)."""
     import hashlib
-    with open(os.path.join(ROOT, 'assets', 'matchup.js'), 'rb') as f:
-        return hashlib.sha1(f.read()).hexdigest()[:10]
+    h = hashlib.sha1()
+    for name in ('matchup.js', 'team_trends.js'):
+        with open(os.path.join(ROOT, 'assets', name), 'rb') as f:
+            h.update(f.read())
+    return h.hexdigest()[:10]
 
 
 def renderer_version():
     """A short hash of the renderer and the page script (in the RENDER_LOG state key)."""
     import hashlib
     h = hashlib.sha1()
-    for f in ('scripts/matchup_render.js', 'assets/matchup.js', 'template.html'):
+    for f in ('scripts/matchup_render.js', 'assets/matchup.js', 'assets/team_trends.js', 'template.html'):
         with open(os.path.join(ROOT, f), 'rb') as fh:
             h.update(fh.read())
     return h.hexdigest()[:8]
@@ -273,7 +276,8 @@ def write_pages(sp, shell, now_utc=None):
     bodies = render(sp, doc, prev_label, prev, plist, root, now_utc)
     log = read_json(RENDER_LOG, {}) or {}
     now = time.time()
-    script = f'<script src="{root}assets/matchup.js?v={script_version()}" defer></script>'
+    script = (f'<script src="{root}assets/team_trends.js?v={script_version()}" defer></script>'
+              f'<script src="{root}assets/matchup.js?v={script_version()}" defer></script>')
     ver = renderer_version()   # a change to the renderer or the page script redraws every page
     want = set()
     for a, b in plist:

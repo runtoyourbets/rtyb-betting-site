@@ -2923,7 +2923,7 @@
     var mode = row('mode', [['all', 'All'], ['seg', 'Segment']], st.mode, 'Show');
     // League Trends: Sort by % | Units (Units first, the default)
     if (sec === 'lt') mode = '<div class="tr-frow2">' + mode + '<span class="tr-sortl t-label">Sort</span>' +
-      row('sort', [['units', 'Units'], ['pct', '%']], st.sort || 'units', 'Sort by') + '</div>';
+      row('sort', [['pct', '%'], ['units', 'Units']], st.sort || 'units', 'Sort by') + '</div>';
     if (st.mode === 'all') return '<div class="tr-filters">' + mode + '</div>';
     return '<div class="tr-filters">' + mode +
       (segs.length > 1 ? row('seg', segs.map(function(s) { return [s.key, trSegLabel(s)]; }), st.seg, 'Segment') : '') +
@@ -3316,253 +3316,22 @@
     return '<section class="trends-page-section" id="matchup-trends"><div class="tph"><div><h2>Matchup Trends</h2></div></div>' + trFilters('mt', true) + chips + def + body + '</section>';
   }
   // ---------------------------------------------------------------- TEAM TRENDS
-  // (Chris, Nov 30) One team's outlier on the slate, between Matchup Trends
-  // and League Trends: 70%+ or 30% or less in one segment's market, over the
-  // season, the last 10, or tonight's split (home / away, as an underdog, on
-  // no rest or off a bye, this day of the week). Spread sports: Spread and
-  // Total only; NHL / MLB: Moneyline, Puck / Run Line, Total, NRFI. A win
-  // trend on a moneyline also needs positive units. One card per team,
-  // segment and market (Last 10, then Season, then the split with the most
-  // units). Records count only games with a line for the market, pushes and
-  // tied segments out; NCAAF counts FBS opponents only. TT_FIRST cards, then
-  // Show more.
-  var TT_FIRST = 4, TT_STEP = 10, TT_HI = 0.7, TT_LO = 0.3;
-  var TT_MIN = {
-    daily: { season: 8, last10: 10, split: 6, dow: 5 },
-    nfl: { season: 5, last10: 0, split: 4, dow: 3 },
-    ncaaf: { season: 4, last10: 0, split: 4, dow: 0 }
+  // the shared engine and card (assets/team_trends.js): All | Segment, the
+  // badge pills, units first; the same on team and matchup pages
+  var TT = null;
+  function ttEngine() { return TT || (TT = window.RTYBTeamTrends ? window.RTYBTeamTrends.create(D, TR.markets) : null); }
+  var TT_H = {
+    team: function(slug) { return teamLink(slug, badge(slug, 18) + '<b class="tt-team">' + esc(tcode(slug)) + '</b>'); },
+    code: function(slug) { return codeLink(slug); },
+    logo: function(slug) { return badge(slug, 16).replace(/ loading="lazy"/g, ''); },
+    time: function(g) { return rowStatus(g); }
   };
-  function ttMin() { return TT_MIN[D.sport] || TT_MIN.daily; }
-  var TT_BADGE = {
-    fireworks: { icon: '🎆', name: 'Fireworks' },
-    lockdown: { icon: '🔒', name: 'Lockdown' },
-    steamroller: { icon: '🚀', name: 'Steamroller' },
-    dumpster_fire: { icon: '🗑️🔥', name: 'Dumpster Fire' }
-  };
-  var DOW_PLURAL = ['Sundays', 'Mondays', 'Tuesdays', 'Wednesdays', 'Thursdays', 'Fridays', 'Saturdays'];
-  function ttSplitTag(w, g) {
-    if (w === 'season') return 'Season';
-    if (w === 'last10') return '🔥 Last 10';
-    if (w === 'home') return '🏠 Home Cooking';
-    if (w === 'away') return '✈️ Road Warriors';
-    if (w === 'dog') return '🐶 Barking Dog';
-    if (w === 'rest') return '😴 Tired Legs';
-    return '📅 ' + DOW_PLURAL[ttDow(ttDay(g))];
-  }
-  // the game's date (ET), from the schedule it sits under
-  function ttDay(g) { findGame(g.id); return GAME_DAY[g.id] || ''; }
-  function ttDow(d) { return new Date(d + 'T12:00:00Z').getUTCDay(); }
-  // the markets per segment: spread sports Spread + Total (no Moneyline, no 2nd Half)
-  function ttMarkets(k) {
-    var allowed = periodFamily() ? { ml: 1, ats: 1, total: 1, rfi: 1 } : { ats: 1, total: 1 };
-    return TR.markets.filter(function(x) { return x[0] === k && allowed[x[1]]; }).map(function(x) { return x[1]; })
-      .filter(function(m, i, a) { return a.indexOf(m) === i; });
-  }
-  function ttSegs() { return trSegs().filter(function(s) { return s.key !== '2h' && ttMarkets(s.key).length; }); }
-  // each team's dates this season (rest: a game the day before; football: off a bye = 13+ days since the last)
-  var TT_DATES = null;
-  function ttDates() {
-    if (TT_DATES) return TT_DATES;
-    TT_DATES = {};
-    allDates().forEach(function(d) { D.games[d].forEach(function(g) { [g.away, g.home].forEach(function(s) { (TT_DATES[s] = TT_DATES[s] || []).push(d); }); }); });
-    return TT_DATES;
-  }
-  function ttRested0(slug, d) {
-    var ds = ttDates()[slug] || [], prev = null;
-    ds.forEach(function(x) { if (x < d) prev = x; });
-    if (!prev) return false;
-    var gap = Math.round((Date.parse(d + 'T12:00:00Z') - Date.parse(prev + 'T12:00:00Z')) / 864e5);
-    return D.schedule === 'week' ? gap >= 13 : gap <= 1;
-  }
-  // one team's market result in a game, its side's units and the other side's:
-  // {r: 'W' | 'L' | null (push / tie), u, uf, dog}; totals and NRFI: r = 'W' for
-  // the Over / YRFI, u = the Over's (YRFI's) units, uf = the Under's (NRFI's)
-  function ttRes(g, k, m, side) {
-    var r = segRes(g, k);
-    if (!r || !r.sc || r.na) return null;
-    var u = r.u || {}, i = side === 'home' ? 1 : 0, o = segOdds(g, k) || {};
-    if (m === 'ats' || m === 'ml') {
-      var key = m === 'ats' ? 'ats' : 'su', v = r[key], uu = u[key];
-      if (!v || v === 'NA' || !uu) return null;   // no line: not counted
-      if (side === 'home') v = flipR(v);
-      var dog = m === 'ats' ? (((o.ats || {})[side] || {}).line > 0) : (typeof (o.ml || {})[side] === 'number' && o.ml[side] > 0);
-      return { r: v === 'W' || v === 'L' ? v : null, u: uu[i] || 0, uf: uu[1 - i] || 0, dog: dog };
-    }
-    if (m === 'total') {
-      if (!r.tot || r.tot === 'NA' || !u.tot) return null;
-      return { r: r.tot === 'O' ? 'W' : r.tot === 'U' ? 'L' : null, u: u.tot[0] || 0, uf: u.tot[1] || 0 };
-    }
-    if (m === 'rfi') {
-      if ((r.rfi !== 'Y' && r.rfi !== 'N') || !u.rfi) return null;
-      return { r: r.rfi === 'Y' ? 'W' : 'L', u: u.rfi[0] || 0, uf: u.rfi[1] || 0 };
-    }
-    return null;
-  }
-  // each team's games before the slate in a segment, oldest first:
-  // [{d, g, home, dow, rest0, res: {m: ttRes}}]
-  var TT_SEQ = {};
-  function ttSeqs(before, k) {
-    var key = before + '|' + k;
-    if (TT_SEQ[key]) return TT_SEQ[key];
-    var out = {}, ms = ttMarkets(k), fbs = D.sport === 'ncaaf';
-    allDates().forEach(function(d) {
-      if (d >= before) return;
-      D.games[d].forEach(function(g) {
-        if (g.state !== 'final') return;
-        ['away', 'home'].forEach(function(side) {
-          var slug = g[side], opp = g[side === 'away' ? 'home' : 'away'];
-          if (fbs && !D.teams[opp]) return;   // NCAAF: FBS opponents only
-          var res = {}, any = false;
-          ms.forEach(function(m) { var x = ttRes(g, k, m, side); if (x) { res[m] = x; any = true; } });
-          if (any) (out[slug] = out[slug] || []).push({ d: d, g: g, home: side === 'home', dow: ttDow(d), rest0: ttRested0(slug, d), res: res });
-        });
-      });
-    });
-    return (TT_SEQ[key] = out);
-  }
-  // the tally of a list in one market: w / l (pushes out), the team's units and the other side's
-  function ttTally(list, m) {
-    var t = { w: 0, l: 0, u: 0, uf: 0 };
-    list.forEach(function(e) {
-      var x = e.res[m];
-      if (!x) return;
-      if (x.r === 'W') t.w++; else if (x.r === 'L') t.l++;
-      t.u += x.u; t.uf += x.uf;
-    });
-    t.n = t.w + t.l;
-    t.rate = t.n ? t.w / t.n : null;
-    return t;
-  }
-  // the badge a tally earns, or null: totals / NRFI Fireworks (Over / YRFI
-  // 70%+) or Lockdown (30% or less); sides Steamroller (70%+; a moneyline
-  // also needs positive units) or Dumpster Fire (30% or less: back the opponent)
-  function ttBadge(m, t) {
-    if (t.rate == null) return null;
-    var pair = m === 'total' || m === 'rfi';
-    if (t.rate >= TT_HI) {
-      if (!pair && m === 'ml' && !(t.u > 0)) return null;
-      return { id: pair ? 'fireworks' : 'steamroller', units: t.u, rate: t.rate, w: t.w, l: t.l };
-    }
-    if (t.rate <= TT_LO) return { id: pair ? 'lockdown' : 'dumpster_fire', units: t.uf, rate: pair ? 1 - t.rate : t.rate, w: pair ? t.l : t.w, l: pair ? t.w : t.l };
-    return null;
-  }
-  // every qualifying trend for one team in one segment and market, by window
-  var TT_ORDER = { last10: 0, season: 1 };
-  function ttCandidates(g, side, k, m, before) {
-    var slug = g[side], seq = (ttSeqs(before, k)[slug] || []).filter(function(e) { return e.res[m]; }), mins = ttMin(), out = [];
-    var d = ttDay(g);
-    var o = segOdds(g, k) || {}, dogNow = m === 'ats' ? (((o.ats || {})[side] || {}).line > 0) : m === 'ml' ? (typeof (o.ml || {})[side] === 'number' && o.ml[side] > 0) : false;
-    function add(w, list, min) {
-      if (!min) return;
-      var t = ttTally(list, m);
-      if (t.n < min) return;
-      var b = ttBadge(m, t);
-      if (b) out.push(Object.assign(b, { w0: w, slug: slug, side: side, k: k, m: m, g: g }));
-    }
-    add('season', seq, mins.season);
-    if (mins.last10) {
-      var dec = seq.filter(function(e) { return e.res[m].r; });
-      add('last10', dec.slice(-10), dec.length >= 10 ? mins.last10 : 0);
-    }
-    add(side, seq.filter(function(e) { return e.home === (side === 'home'); }), g.neutral ? 0 : mins.split);
-    if (dogNow) add('dog', seq.filter(function(e) { return e.res[m].dog; }), mins.split);
-    if (ttRested0(slug, d)) add('rest', seq.filter(function(e) { return e.rest0; }), mins.split);
-    if (mins.dow) add('dow', seq.filter(function(e) { return e.dow === ttDow(d); }), mins.dow);
-    return out;
-  }
-  // the slate's cards for a window pill (all | season | last10 | venue | dow) and a segment (all | key)
-  function ttCards(o, win, segKey) {
-    var ks = ttSegs().map(function(s) { return s.key; }).filter(function(k) { return segKey === 'all' || k === segKey; }), best = {};
-    function inWin(c) {
-      if (win === 'all') return true;
-      if (win === 'venue') return c.w0 === 'home' || c.w0 === 'away';
-      return c.w0 === win;
-    }
-    function better(a, b) {   // a beats b: Last 10, then Season, then the split with more units (then the rate)
-      var pa = TT_ORDER[a.w0] != null ? TT_ORDER[a.w0] : 2, pb = TT_ORDER[b.w0] != null ? TT_ORDER[b.w0] : 2;
-      if (pa !== pb) return pa < pb;
-      return a.units !== b.units ? a.units > b.units : a.rate > b.rate;
-    }
-    o.games.forEach(function(g) {
-      ks.forEach(function(k) {
-        ttMarkets(k).forEach(function(m) {
-          ['away', 'home'].forEach(function(side) {
-            ttCandidates(g, side, k, m, o.before).filter(inWin).forEach(function(c) {
-              var id = g.id + '|' + side + '|' + k + '|' + m;
-              if (!best[id] || better(c, best[id])) best[id] = c;
-            });
-          });
-        });
-      });
-    });
-    return Object.keys(best).map(function(id) { return best[id]; })
-      .sort(function(a, b) { return (b.units - a.units) || (b.rate - a.rate); });
-  }
-  // the bet a card makes: {side (a team) | over (totals / NRFI), text}
-  function ttBet(c) {
-    var g = c.g, o = segOdds(g, c.k) || {}, pair = c.m === 'total' || c.m === 'rfi';
-    if (pair) {
-      var over = c.id === 'fireworks';
-      if (c.m === 'rfi') return { side: null, kind: over ? 'Y' : 'N', html: esc(over ? 'YRFI' : 'NRFI') };
-      var ln = o.total && o.total.line != null ? ' <span class="tr-num nw">' + esc(String(o.total.line)) + '</span>' : (D.sport === 'nhl' && c.k !== 'game' ? ' <span class="tr-num nw">1.5</span>' : '');
-      return { side: null, kind: over ? 'O' : 'U', html: (over ? 'Over' : 'Under') + ln };
-    }
-    var side = c.id === 'dumpster_fire' ? (c.side === 'away' ? 'home' : 'away') : c.side, num = '';
-    if (c.m === 'ats') { var a = (o.ats || {})[side]; num = a && a.line != null ? signedLine(a.line) : ''; }
-    if (c.m === 'ml') { var p = (o.ml || {})[side]; num = typeof p === 'number' ? priceTxt(p) : ''; }
-    return { side: side, kind: 'W', html: 'Bet ' + badge(g[side], 16).replace(/ loading="lazy"/g, '') + ' ' + codeLink(g[side]) + (num ? ' <span class="tr-num nw">' + esc(num) + '</span>' : '') };
-  }
-  // the (i): the badge's rule, then the window's
-  function ttTipText(c) {
-    var mk = mktHead(c.k, c.m), b = TT_BADGE[c.id].name, w = c.w0, min = ttMin();
-    var what = { fireworks: 'gone ' + (c.m === 'rfi' ? 'YRFI' : 'Over'), lockdown: 'gone ' + (c.m === 'rfi' ? 'NRFI' : 'Under'),
-      steamroller: c.m === 'ml' ? 'won (with positive units)' : 'covered', dumpster_fire: c.m === 'ml' ? 'won' : 'covered' }[c.id];
-    var rule = c.id === 'dumpster_fire' ? tcode(c.slug) + ' has ' + what + ' the ' + mk + ' in 30% or fewer of these games, so the card backs the opponent.'
-      : tcode(c.slug) + ' has ' + what + ' the ' + mk + ' in 70% or more of these games.';
-    var win = { season: 'Every game this season (' + min.season + '+ with a line).', last10: 'The last 10 games with a result in this market.',
-      home: 'Home games this season (' + min.split + '+).', away: 'Road games this season (' + min.split + '+).',
-      dog: 'Games as the underdog in this market (' + min.split + '+).',
-      rest: (D.schedule === 'week' ? 'Games off a bye' : 'Games on no rest (the second of a back-to-back)') + ' (' + min.split + '+).',
-      dow: 'Games on ' + DOW_PLURAL[ttDow(ttDay(c.g))] + ' this season (' + min.dow + '+).' }[w];
-    return rule + ' ' + win + ' Pushes and tied segments don’t count.';
-  }
-  function ttCard(c, past) {
-    var g = c.g, b = TT_BADGE[c.id], bet = ttBet(c);
-    var res = past ? leanResult(g, c.k, c.m, bet.side || 'away', bet.kind) : null;
-    var title = b.icon + ' ' + b.name;
-    var rec = pct0(c.rate) + ' (' + c.w + '-' + c.l + ') &middot; <span class="' + unitCls(c.units) + '">' + fmtUnits(c.units) + '</span>';
-    return '<div class="tr-card tt-card"><div class="tr-top"><span class="lt-tag tt-badge">' + esc(title) + '</span>' +
-      teamLink(c.slug, badge(c.slug, 18) + '<b class="tt-team">' + esc(tcode(c.slug)) + '</b>') +
-      '<span class="tt-split">' + esc(ttSplitTag(c.w0, g)) + '</span>' + infoTip(tipBody(b.name + ' · ' + ttSplitTag(c.w0, g), ttTipText(c)), false, b.name) + '</div>' +
-      '<div class="tr-rec"><span class="tt-mkt">' + esc(mktHead(c.k, c.m)) + '</span> &middot; ' + rec + '</div>' +
-      '<div class="tr-rows"><div class="tr-row"><span class="tr-time">' + esc(past ? 'FINAL' : rowStatus(g)) + '</span>' +
-      '<span class="tr-match">' + codeLink(g.away) + ' @ ' + codeLink(g.home) + '</span>' +
-      '<span class="tr-bet">' + bet.html + (res ? ' <span class="mt-res mt-r-' + res + '">' + RES_WORD[res] + '</span>' : '') + '</span></div></div></div>';
-  }
-  function ttState() { return TRF.tt || (TRF.tt = { win: 'all', seg: 'all', shown: TT_FIRST }); }
   function ttSection(o) {
-    var st = ttState(), mins = ttMin(), segs = ttSegs();
-    function row(f, opts, cur, label) {
-      return '<div class="seg-toggle tr-frow" role="group" aria-label="' + label + '">' + opts.map(function(x) {
-        return '<button class="seg-btn" data-ttf="' + f + '" data-v="' + x[0] + '" aria-pressed="' + (x[0] === cur) + '">' + x[1] + '</button>';
-      }).join('') + '</div>';
-    }
-    var wins = [['all', 'All'], ['season', 'Season']];
-    if (mins.last10) wins.push(['last10', 'Last 10']);
-    wins.push(['venue', 'Home/Away']);
-    if (mins.dow) wins.push(['dow', 'Day of Week']);
-    if (!wins.some(function(x) { return x[0] === st.win; })) st.win = 'all';
-    if (st.seg !== 'all' && !segs.some(function(s) { return s.key === st.seg; })) st.seg = 'all';
-    var ctrl = '<div class="tr-filters">' + row('win', wins, st.win, 'Window') +
-      (segs.length > 1 ? row('seg', [['all', 'All']].concat(segs.map(function(s) { return [s.key, trSegLabel(s)]; })), st.seg, 'Segment') : '') + '</div>';
-    var html = '<section class="trends-page-section" id="team-trends"><div class="tph"><div><h2>Team Trends</h2></div></div>' + ctrl;
+    var html = '<section class="trends-page-section" id="team-trends"><div class="tph"><div><h2>Team Trends</h2></div></div>';
+    var e = ttEngine();
+    if (!e) return '';
     if (!o.games.length) return html + '<div class="no-games-note">No ' + esc(D.label) + ' games ' + esc(o.none) + '.</div></section>';
-    var cards = ttCards(o, st.win, st.seg);
-    if (!cards.length) return html + '<div class="no-games-note">No team on this slate is at 70%+ or 30% or less here yet.</div></section>';
-    var n = Math.min(st.shown, cards.length);
-    html += '<div class="tr-cards">' + cards.slice(0, n).map(function(c) { return ttCard(c, o.past); }).join('') + '</div>';
-    if (n < cards.length) html += '<button type="button" class="tr-more" data-tt-more>Show more</button>';
-    return html + '</section>';
+    return html + e.box(e.cards({ games: o.games, before: o.before }), TT_H, { past: o.past, none: 'No team on this slate is at 70%+ or 30% or less yet.' }) + '</section>';
   }
   // the label chip with its own "i" next to it
   function labelChip(text, def) {
@@ -3801,15 +3570,10 @@
         };
       });
     }
-    // Team Trends: its pills redraw it; Show more opens TT_STEP more
+    // Team Trends: the shared pills filter in place (assets/team_trends.js)
     function ttWire() {
-      var box = document.getElementById('ttBox');
-      if (!box) return;
-      box.querySelectorAll('[data-ttf]').forEach(function(b) {
-        b.onclick = function() { var st = ttState(); st[b.getAttribute('data-ttf')] = b.getAttribute('data-v'); st.shown = TT_FIRST; box.innerHTML = ttSection(o); ttWire(); };
-      });
-      var more = box.querySelector('[data-tt-more]');
-      if (more) more.onclick = function() { ttState().shown += TT_STEP; box.innerHTML = ttSection(o); ttWire(); };
+      var box = document.querySelector('#ttBox .tt-box');
+      if (box && window.RTYBTeamTrends) window.RTYBTeamTrends.apply(box);
     }
     ltWire();
     ttWire();

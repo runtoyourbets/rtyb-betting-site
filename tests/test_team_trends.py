@@ -8,7 +8,6 @@ segment and market (Last 10 > Season > splits).
 """
 import json
 import os
-import re
 import shutil
 import subprocess
 import unittest
@@ -17,31 +16,7 @@ from datetime import date, timedelta
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
-def engine():
-    src = open(os.path.join(ROOT, 'assets', 'sport.js'), encoding='utf-8').read()
-    a = src.index('  // ---------------------------------------------------------------- TEAM TRENDS')
-    b = src.index('  function ttState()')
-    return src[a:b]
-
-
-STUBS = r"""
-var D, TR, GAME_INDEX = null, GAME_DAY = {};
-function esc(s) { return String(s == null ? '' : s); }
-function allDates() { return Object.keys(D.games).sort(); }
-function frSeg(k) { return k === 'game'; }
-function segRes(g, k) { return (g.res || {})[k] || (frSeg(k) ? (g.fr || {})[k] : null); }
-function segOdds(g, k) { return (g.odds || {})[k] || (frSeg(k) ? (g.fo || {})[k] : null); }
-function flipR(x) { return x === 'W' ? 'L' : x === 'L' ? 'W' : x; }
-function findGame(id) { if (!GAME_INDEX) { GAME_INDEX = {}; Object.keys(D.games).forEach(function(d) { D.games[d].forEach(function(g) { GAME_INDEX[g.id] = g; GAME_DAY[g.id] = d; }); }); } return GAME_INDEX[id]; }
-function periodFamily() { return D.sport === 'nhl' || D.sport === 'mlb'; }
-function trSegs() { return [{ key: '1q' }, { key: 'game' }]; }
-function badge() { return ''; }
-function codeLink(s) { return s.toUpperCase(); }
-function signedLine(x) { return (x > 0 ? '+' : '') + x; }
-function priceTxt(p) { return (p > 0 ? '+' : '') + p; }
-function tcode(s) { return s.toUpperCase(); }
-function mktHead(k, m) { return k + ' ' + m; }
-"""
+ENGINE = os.path.join(ROOT, 'assets', 'team_trends.js')
 
 
 def units(x, a, b):
@@ -80,15 +55,19 @@ def slate(games, d, away='aaa', home='zzz', odds=None):
 
 
 def run(sport, games, markets, teams=None, win='all', seg='all', schedule='day'):
-    D = {'sport': sport, 'games': games, 'teams': teams or {}, 'schedule': schedule}
-    TR = {'markets': markets}
+    """The cards for the slate (the latest date). win: 'all' = one card per
+    team, segment and market; else only that window's cards."""
+    D = {'sport': sport, 'games': games, 'teams': teams or {}, 'schedule': schedule,
+         'segments': [{'key': '1q', 'tag': '1Q', 'label': '1st Quarter'}], 'fullRun': [{'key': 'game'}]}
     d = max(games)
-    js = (STUBS + engine() + f"""
-D = {json.dumps(D)}; TR = {json.dumps(TR)};
-var o = {{ games: D.games[{json.dumps(d)}], before: {json.dumps(d)} }};
-console.log(JSON.stringify(ttCards(o, {json.dumps(win)}, {json.dumps(seg)}).map(function(c) {{
-  var b = ttBet(c); return {{ id: c.id, w0: c.w0, k: c.k, m: c.m, slug: c.slug, w: c.w, l: c.l, units: Math.round(c.units * 100) / 100, bet: b.side ? c.g[b.side] : b.kind }};
-}})));""")
+    js = f"""
+var T = require({json.dumps(ENGINE)}), D = {json.dumps(D)};
+var e = T.create(D, {json.dumps(markets)});
+var g = D.games[{json.dumps(d)}], win = {json.dumps(win)};
+var list = win === 'all' ? e.cards({{ games: g, before: {json.dumps(d)} }}) : e.cards({{ games: g, before: {json.dumps(d)} }}, {{ win: win }});
+console.log(JSON.stringify(list.filter(function(c) {{ return win === 'all' || c.w0 === win || (win === 'venue' && (c.w0 === 'home' || c.w0 === 'away')); }}).map(function(c) {{
+  var b = e.bet(c); return {{ id: c.id, w0: c.w0, k: c.k, m: c.m, slug: c.slug, w: c.w, l: c.l, units: Math.round(c.units * 100) / 100, bet: b.side ? c.g[b.side] : b.kind }};
+}})));"""
     out = subprocess.run(['node', '-e', js], capture_output=True, text=True)
     if out.returncode:
         raise AssertionError(out.stderr)

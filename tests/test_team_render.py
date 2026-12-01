@@ -98,3 +98,19 @@ class GameLogAndRecordsTest(TeamPageTest):
         self.assertIn('<span class="mx-rec nw">(3-0)</span>', html)
         html = self.page(ctx(self.games(3)))
         self.assertNotIn('<span class="mx-rec nw">(3-0)</span>', html)   # daily: the record only, dimmed
+
+
+@unittest.skipUnless(shutil.which('node'), 'node is not installed')
+class TeamTrendsPlacementTest(TeamPageTest):
+    """Chris, Nov 30: Team Trends next to Streaks; Lines & Results last."""
+
+    def test_team_trends_next_to_streaks_lines_last(self):
+        c = ctx(self.games(6))
+        c['trends'] = {'markets': [['1q', 'ats'], ['1q', 'total']]}
+        html = self.page(c)
+        streaks = html[html.index('id="tp-streaks"'):]
+        streaks = streaks[:streaks.index('</section>')]
+        self.assertIn('<h3 class="mx-h3">Team Trends</h3>', streaks)
+        self.assertNotIn('Lines &amp; Results', streaks)
+        self.assertGreater(html.index('id="tp-lines"'), html.index('id="mx-sit"') if 'id="mx-sit"' in html else 0)
+        self.assertEqual(html.rindex('</section>'), html.index('id="tp-lines"') + html[html.index('id="tp-lines"'):].index('</section>'))
