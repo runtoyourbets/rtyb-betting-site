@@ -20489,6 +20489,56 @@
     "streakTeamName": "Boston College"
    },
    {
+    "id": "nba|401910075|1h|total|over",
+    "game": "nba|401910075",
+    "date": "2026-12-01",
+    "sport": "nba",
+    "label": "NBA",
+    "slug": "nba",
+    "start": "2026-12-02T03:00Z",
+    "seg": "1h",
+    "segTag": "1H",
+    "matchup": "Jazz @ Warriors",
+    "href": "nba/matchups/",
+    "market": "total",
+    "side": "over",
+    "line": 104.5,
+    "price": -110,
+    "title": "1H Over 104.5",
+    "est": 0.5871,
+    "edge": 0.0633,
+    "agree": 5,
+    "sample": 21,
+    "tier": "A",
+    "tags": [
+     "Over Lover"
+    ],
+    "streak": 3,
+    "streakTeam": "gs",
+    "angles": [
+     [
+      "Jazz 1H overs, last 8 (104.5)",
+      "7-1"
+     ],
+     [
+      "Jazz 1H overs, season (104.5)",
+      "18-3"
+     ],
+     [
+      "Warriors 1H overs at home (104.5)",
+      "8-2"
+     ],
+     [
+      "Jazz 1H overs on the road (104.5)",
+      "7-2"
+     ]
+    ],
+    "info": "Avg 1H total in their games: Warriors 108.5 \u00b7 Jazz 111.3",
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "Warriors"
+   },
+   {
     "id": "nhl|2026020439|1p|btts|yes",
     "game": "nhl|2026020439",
     "date": "2026-12-01",
@@ -20533,6 +20583,52 @@
     "status": "pending",
     "units": null,
     "streakTeamName": "Vancouver"
+   },
+   {
+    "id": "nba|401910074|1h|ml|away",
+    "game": "nba|401910074",
+    "date": "2026-12-01",
+    "sport": "nba",
+    "label": "NBA",
+    "slug": "nba",
+    "start": "2026-12-02T04:00Z",
+    "seg": "1h",
+    "segTag": "1H",
+    "matchup": "Timberwolves @ Trail Blazers",
+    "href": "nba/matchups/",
+    "market": "ml",
+    "side": "away",
+    "line": null,
+    "price": 112,
+    "title": "Timberwolves 1H ML",
+    "est": 0.5305,
+    "edge": 0.0588,
+    "agree": 3,
+    "sample": 20,
+    "tier": "B",
+    "tags": [
+     "Dog Hunter"
+    ],
+    "streak": 1,
+    "streakTeam": "min",
+    "angles": [
+     [
+      "Timberwolves 1H ML on the road",
+      "6-1-1"
+     ],
+     [
+      "Timberwolves 1H ML, season",
+      "15-5-1"
+     ],
+     [
+      "Timberwolves 1H ML, last 8",
+      "5-3"
+     ]
+    ],
+    "info": null,
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "Timberwolves"
    },
    {
     "id": "ncaab|401909731|1h|ml|away",
@@ -20620,6 +20716,56 @@
     "streakTeamName": "South Carolina"
    },
    {
+    "id": "nba|401910069|1h|ats|away",
+    "game": "nba|401910069",
+    "date": "2026-12-01",
+    "sport": "nba",
+    "label": "NBA",
+    "slug": "nba",
+    "start": "2026-12-02T00:00Z",
+    "seg": "1h",
+    "segTag": "1H",
+    "matchup": "Grizzlies @ 76ers",
+    "href": "nba/matchups/",
+    "market": "ats",
+    "side": "away",
+    "line": 2.5,
+    "price": -110,
+    "title": "Grizzlies 1H +2.5",
+    "est": 0.5736,
+    "edge": 0.0498,
+    "agree": 4,
+    "sample": 21,
+    "tier": "B",
+    "tags": [
+     "Dog Hunter"
+    ],
+    "streak": -1,
+    "streakTeam": "mem",
+    "angles": [
+     [
+      "Grizzlies 1H ATS at +2.5 on the road",
+      "9-2"
+     ],
+     [
+      "Grizzlies 1H ATS at +2.5, season",
+      "16-5"
+     ],
+     [
+      "76ers\u2019s opponents 1H ATS at +2.5, 76ers at home",
+      "7-4"
+     ],
+     [
+      "Grizzlies 1H ATS at +2.5, last 8",
+      "5-3"
+     ]
+    ],
+    "info": "Grizzlies avg 1H margin on the road: +2.5",
+    "status": "pending",
+    "units": null,
+    "streakTeamName": "Grizzlies"
+   },
+   {
     "id": "nhl|2026020438|1p|ml|home",
     "game": "nhl|2026020438",
     "date": "2026-12-01",
@@ -20668,146 +20814,6 @@
     "status": "pending",
     "units": null,
     "streakTeamName": "NY Islanders"
-   },
-   {
-    "id": "ncaab|401906775|1h|ats|home",
-    "game": "ncaab|401906775",
-    "date": "2026-12-01",
-    "sport": "ncaab",
-    "label": "NCAAB",
-    "slug": "college-basketball",
-    "start": "2026-12-02T02:30Z",
-    "seg": "1h",
-    "segTag": "1H",
-    "matchup": "Duke @ Florida",
-    "href": "college-basketball/matchups/",
-    "market": "ats",
-    "side": "home",
-    "line": -1.5,
-    "price": -112,
-    "title": "Florida 1H -1.5",
-    "est": 0.5729,
-    "edge": 0.0446,
-    "agree": 3,
-    "sample": 8,
-    "tier": "C",
-    "tags": [
-     "Chalk Eater",
-     "Streak Rider"
-    ],
-    "streak": 8,
-    "streakTeam": "florida-gators",
-    "angles": [
-     [
-      "Florida 1H ATS at -1.5, season",
-      "8-0"
-     ],
-     [
-      "Florida 1H ATS at -1.5, last 8",
-      "8-0"
-     ],
-     [
-      "Florida 1H ATS at -1.5 at home",
-      "6-0"
-     ]
-    ],
-    "info": "Florida avg 1H margin at home: +11.7",
-    "status": "pending",
-    "units": null,
-    "streakTeamName": "Florida"
-   },
-   {
-    "id": "ncaab|401919830|1h|ats|away",
-    "game": "ncaab|401919830",
-    "date": "2026-12-01",
-    "sport": "ncaab",
-    "label": "NCAAB",
-    "slug": "college-basketball",
-    "start": "2026-12-02T00:00Z",
-    "seg": "1h",
-    "segTag": "1H",
-    "matchup": "Mercyhurst @ West Virginia",
-    "href": "college-basketball/matchups/",
-    "market": "ats",
-    "side": "away",
-    "line": 17.5,
-    "price": -105,
-    "title": "Mercyhurst 1H +17.5",
-    "est": 0.5561,
-    "edge": 0.0439,
-    "agree": 4,
-    "sample": 9,
-    "tier": "C",
-    "tags": [
-     "Dog Hunter",
-     "Streak Rider"
-    ],
-    "streak": 8,
-    "streakTeam": "mercyhurst-lakers",
-    "angles": [
-     [
-      "Mercyhurst 1H ATS at +17.5, last 8",
-      "8-0"
-     ],
-     [
-      "West Virginia\u2019s opponents 1H ATS at +17.5, West Virginia at home",
-      "5-0"
-     ],
-     [
-      "Mercyhurst 1H ATS at +17.5, season",
-      "8-1"
-     ],
-     [
-      "Mercyhurst 1H ATS at +17.5 on the road",
-      "5-1"
-     ]
-    ],
-    "info": "Mercyhurst avg 1H margin on the road: -8.5",
-    "status": "pending",
-    "units": null,
-    "streakTeamName": "Mercyhurst"
-   },
-   {
-    "id": "ncaab|401906808|1h|ml|away",
-    "game": "ncaab|401906808",
-    "date": "2026-12-01",
-    "sport": "ncaab",
-    "label": "NCAAB",
-    "slug": "college-basketball",
-    "start": "2026-12-02T02:00Z",
-    "seg": "1h",
-    "segTag": "1H",
-    "matchup": "Syracuse @ Oklahoma",
-    "href": "college-basketball/matchups/",
-    "market": "ml",
-    "side": "away",
-    "line": null,
-    "price": 145,
-    "title": "Syracuse 1H ML",
-    "est": 0.4478,
-    "edge": 0.0396,
-    "agree": 2,
-    "sample": 6,
-    "tier": "C",
-    "tags": [
-     "Dog Hunter"
-    ],
-    "streak": 0,
-    "streakTeam": "syracuse-orange",
-    "angles": [
-     [
-      "Syracuse 1H ML, season",
-      "5-1-1"
-     ],
-     [
-      "Syracuse 1H ML, last 8",
-      "5-1-1"
-     ]
-    ],
-    "info": null,
-    "status": "pending",
-    "units": null,
-    "streakTeamName": "Syracuse"
    }
   ]
  }

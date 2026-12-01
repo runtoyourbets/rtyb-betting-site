@@ -181,12 +181,12 @@
    },
    {
     "label": "NBA · Indiana Pacers at Cleveland Cavaliers · 7:00 PM ET",
-    "trends": 12,
+    "trends": 18,
     "value": "nba:401910068"
    },
    {
     "label": "NBA · Memphis Grizzlies at Philadelphia 76ers · 7:00 PM ET",
-    "trends": 14,
+    "trends": 19,
     "value": "nba:401910069"
    },
    {
@@ -296,7 +296,7 @@
    },
    {
     "label": "NBA · Atlanta Hawks at Miami Heat · 7:30 PM ET",
-    "trends": 11,
+    "trends": 17,
     "value": "nba:401910070"
    },
    {
@@ -336,7 +336,7 @@
    },
    {
     "label": "NBA · New York Knicks at Chicago Bulls · 8:00 PM ET",
-    "trends": 22,
+    "trends": 26,
     "value": "nba:401910071"
    },
    {
@@ -381,12 +381,12 @@
    },
    {
     "label": "NBA · Toronto Raptors at Houston Rockets · 8:30 PM ET",
-    "trends": 15,
+    "trends": 18,
     "value": "nba:401910072"
    },
    {
     "label": "NBA · LA Clippers at Phoenix Suns · 9:00 PM ET",
-    "trends": 3,
+    "trends": 6,
     "value": "nba:401910073"
    },
    {
@@ -471,7 +471,7 @@
    },
    {
     "label": "NBA · Utah Jazz at Golden State Warriors · 10:00 PM ET",
-    "trends": 9,
+    "trends": 13,
     "value": "nba:401910075"
    },
    {
@@ -486,12 +486,12 @@
    },
    {
     "label": "NBA · Minnesota Timberwolves at Portland Trail Blazers · 11:00 PM ET",
-    "trends": 8,
+    "trends": 14,
     "value": "nba:401910074"
    }
   ],
   "lead": "nhl:2026020442",
-  "motd": "nhl:2026020441"
+  "motd": "nba:401910071"
  },
  "nba": {
   "codes": [
@@ -515,47 +515,47 @@
   "games": [
    {
     "label": "Indiana Pacers at Cleveland Cavaliers · 7:00 PM ET",
-    "trends": 12,
+    "trends": 18,
     "value": "nba:401910068"
    },
    {
     "label": "Memphis Grizzlies at Philadelphia 76ers · 7:00 PM ET",
-    "trends": 14,
+    "trends": 19,
     "value": "nba:401910069"
    },
    {
     "label": "Atlanta Hawks at Miami Heat · 7:30 PM ET",
-    "trends": 11,
+    "trends": 17,
     "value": "nba:401910070"
    },
    {
     "label": "New York Knicks at Chicago Bulls · 8:00 PM ET",
-    "trends": 22,
+    "trends": 26,
     "value": "nba:401910071"
    },
    {
     "label": "Toronto Raptors at Houston Rockets · 8:30 PM ET",
-    "trends": 15,
+    "trends": 18,
     "value": "nba:401910072"
    },
    {
     "label": "LA Clippers at Phoenix Suns · 9:00 PM ET",
-    "trends": 3,
+    "trends": 6,
     "value": "nba:401910073"
    },
    {
     "label": "Utah Jazz at Golden State Warriors · 10:00 PM ET",
-    "trends": 9,
+    "trends": 13,
     "value": "nba:401910075"
    },
    {
     "label": "Minnesota Timberwolves at Portland Trail Blazers · 11:00 PM ET",
-    "trends": 8,
+    "trends": 14,
     "value": "nba:401910074"
    }
   ],
   "lead": "nba:401910072",
-  "motd": null
+  "motd": "nba:401910071"
  },
  "ncaab": {
   "codes": [
