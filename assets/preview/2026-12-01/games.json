@@ -151,7 +151,7 @@
    },
    {
     "label": "NCAAB · UNC Greensboro at VMI · 6:00 PM ET",
-    "trends": 2,
+    "trends": 3,
     "value": "ncaab:401911819"
    },
    {
@@ -241,7 +241,7 @@
    },
    {
     "label": "NCAAB · Mercer at Georgia State · 7:00 PM ET",
-    "trends": 2,
+    "trends": 3,
     "value": "ncaab:401929390"
    },
    {
@@ -301,7 +301,7 @@
    },
    {
     "label": "NCAAB · Arkansas at North Carolina · 7:30 PM ET",
-    "trends": 7,
+    "trends": 5,
     "value": "ncaab:401912712"
    },
    {
@@ -316,7 +316,7 @@
    },
    {
     "label": "NCAAB · Tennessee Tech at Middle Tennessee · 7:30 PM ET",
-    "trends": 6,
+    "trends": 5,
     "value": "ncaab:401926219"
    },
    {
@@ -441,7 +441,7 @@
    },
    {
     "label": "NCAAB · Duke at Florida · 9:30 PM ET",
-    "trends": 5,
+    "trends": 6,
     "value": "ncaab:401906775"
    },
    {
@@ -456,12 +456,12 @@
    },
    {
     "label": "NHL · Dallas Stars at Seattle Kraken · 9:40 PM ET",
-    "trends": 10,
+    "trends": 8,
     "value": "nhl:2026020442"
    },
    {
     "label": "NHL · Minnesota Wild at Anaheim Ducks · 10:00 PM ET",
-    "trends": 10,
+    "trends": 9,
     "value": "nhl:2026020443"
    },
    {
@@ -679,7 +679,7 @@
    },
    {
     "label": "UNC Greensboro at VMI · 6:00 PM ET",
-    "trends": 2,
+    "trends": 3,
     "value": "ncaab:401911819"
    },
    {
@@ -744,7 +744,7 @@
    },
    {
     "label": "Mercer at Georgia State · 7:00 PM ET",
-    "trends": 2,
+    "trends": 3,
     "value": "ncaab:401929390"
    },
    {
@@ -794,7 +794,7 @@
    },
    {
     "label": "Arkansas at North Carolina · 7:30 PM ET",
-    "trends": 7,
+    "trends": 5,
     "value": "ncaab:401912712"
    },
    {
@@ -809,7 +809,7 @@
    },
    {
     "label": "Tennessee Tech at Middle Tennessee · 7:30 PM ET",
-    "trends": 6,
+    "trends": 5,
     "value": "ncaab:401926219"
    },
    {
@@ -909,7 +909,7 @@
    },
    {
     "label": "Duke at Florida · 9:30 PM ET",
-    "trends": 5,
+    "trends": 6,
     "value": "ncaab:401906775"
    },
    {
@@ -934,7 +934,7 @@
    }
   ],
   "lead": "ncaab:401912712",
-  "motd": "ncaab:401912712"
+  "motd": "ncaab:401927343"
  },
  "ncaaf": {
   "codes": [
@@ -1176,12 +1176,12 @@
    },
    {
     "label": "Dallas Stars at Seattle Kraken · 9:40 PM ET",
-    "trends": 10,
+    "trends": 8,
     "value": "nhl:2026020442"
    },
    {
     "label": "Minnesota Wild at Anaheim Ducks · 10:00 PM ET",
-    "trends": 10,
+    "trends": 9,
     "value": "nhl:2026020443"
    },
    {

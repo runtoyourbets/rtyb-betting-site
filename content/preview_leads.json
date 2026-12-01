@@ -714,12 +714,12 @@
   },
   "ncaab": {
    "away": "arkansas-razorbacks",
-   "chip": "BACK SMALL UNDERDOGS · GAME SPREAD · 56% (155-121)",
+   "chip": "OVER: HOME UNDERDOG GAMES · 1H O/U · 56% (140-111)",
    "home": "north-carolina-tar-heels",
    "id": "401912712",
    "sport": "ncaab",
    "start": "2026-12-02T00:30Z",
-   "trend": "Back small underdogs (Game Spread)"
+   "trend": "Over: home underdog games (1H O/U)"
   },
   "ncaaf": {
    "away": "louisiana-tech-bulldogs",
