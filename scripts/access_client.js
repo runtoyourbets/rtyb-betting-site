@@ -139,14 +139,6 @@
   // list's limits: open to everyone, Free, or Premium. slotFor() turns the visitor's state and
   // the item's tier into what it shows; one card a row gets the solid button and the glow.
   var busy = false;
-  function cta(need, what) {   // whole views (Due Factor, Day of Week)
-    var free = need === 'free';
-    return '<div class="acc-cta" role="note"><p class="acc-cta-t">' + (free ? 'Sign up free to see this' : 'Go Premium to see all') + '</p>' +
-      (what ? '<p class="acc-cta-d">' + what + '</p>' : '') +
-      '<button type="button" class="acc-btn' + (free ? '' : ' acc-btn-gold') + '" data-acc-open="' + (free ? 'signup' : 'premium') + '">' +
-      (free ? 'Sign up free' : 'Go Premium') + '</button></div>';
-  }
-
   // SLOT-LOGIC-START (a pure function: tests/test_access.py runs it in Node)
   // Gated content v2 (Chris, Dec 2). state: the visitor's ('guest' | 'free' | 'premium');
   // tier: the item's ('guest' = open to everyone, 'free', 'premium'); seen: what this grid
@@ -517,19 +509,6 @@
     if (b) b.remove();
   }
   // whole views a free account unlocks (Due Factor, Day of Week)
-  function gateViews(type) {
-    var app = document.getElementById('sportApp');
-    if (!app) return;
-    var feat = { due: 'due', days: 'days' }[type];
-    var box = app.parentNode.querySelector(':scope > .acc-view');
-    if (feat && !canSee(feat)) {
-      app.classList.add('acc-blur');
-      if (!box) app.insertAdjacentHTML('beforebegin', '<div class="acc-view">' + cta('free', esc(CFG.feature_words[feat]) + ' is free with an account.') + '</div>');
-    } else {
-      app.classList.remove('acc-blur');
-      if (box) box.remove();
-    }
-  }
   // picks: a card's pick, line, price and stats come in only for unlocked cards
   var BODIES = null, loading = null;
   function fillPicks() {
@@ -565,7 +544,6 @@
       pageLists();
       gateContent(type);
       gateLists(type);
-      gateViews(type);
       fillPicks();
       daily();
     } finally { busy = false; }

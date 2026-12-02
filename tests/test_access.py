@@ -287,6 +287,22 @@ class TeamMatchupTest(unittest.TestCase):
         self.assertEqual(self.c['copy']['listGuest'], 'See all {team} {noun}s free')
 
 
+class ContentGateTest(unittest.TestCase):
+    """Gated content v2, Phase 4 (Chris, Dec 2): whole features behind one panel (a skeleton, never the real view)."""
+
+    def test_due_factor_and_day_of_week(self):
+        c = access.config()
+        self.assertEqual(c['content_gates']['due'], [['due-factor', 'free', '#sportApp']])
+        self.assertEqual(c['content_gates']['days'], [['day-of-week', 'free', '#sportApp']])
+        for g in [g for gs in c['content_gates'].values() if isinstance(gs, list) for g in gs]:
+            self.assertIn(g[0], c['copy']['feature'])          # one copy entry per gated feature
+            self.assertIn(g[1], ('free', 'premium'))
+        js = access.script()
+        self.assertNotIn('Sign up free to see this', js)        # the old box is gone
+        self.assertNotIn('function gateViews', js)
+        self.assertIn("data-tier=\"premium\"", js)              # the Premium panel is built too
+
+
 class PagerTest(unittest.TestCase):
     """Chris, Dec 2: every list of trends, streaks and picks shows 3, then More (3 more) and Less."""
 
