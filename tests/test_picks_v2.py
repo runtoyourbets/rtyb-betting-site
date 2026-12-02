@@ -46,8 +46,8 @@ class RulesTest(unittest.TestCase):
 
     def test_caps_per_game(self):
         mk = lambda i, net: {'id': str(i), 'sport': 'nba', 'game': '1', 'date': 'd', 'start': 's', 'seg': str(i), 'mkt': 'ml', 'net': net}
-        out = P.cap([mk(1, 4), mk(2, 7), mk(3, 5)], R)
-        self.assertEqual([p['id'] for p in out], ['2', '3'])
+        out = P.cap([mk(1, 4), mk(2, 7), mk(3, 5), mk(4, 6)], R)
+        self.assertEqual([p['id'] for p in out], ['2', '4', '3'])   # up to 3 a game (Chris, Dec 1: more cards)
 
 
 class GradeTest(unittest.TestCase):
@@ -87,11 +87,17 @@ if __name__ == '__main__':
 class PagesTest(unittest.TestCase):
     """The Picks pages (Chris, Dec 1): leans as stories by theme; Spot is off."""
 
-    def test_spot_is_off(self):
+    def test_spot_is_off_and_the_situational_narratives_are_on(self):
+        # Spot stays Chris's (his own journey); the situational spots come back as
+        # Fresh / Tired / Home Cooking / Road Weary (Chris, Dec 1)
         import picks_pages
         self.assertNotIn('Spot', P.TAGS)
         self.assertNotIn('Spot', [t for t, _ in picks_pages.THEMES])
-        self.assertIn('E6', R.get('drop_evidence') or [])
+        self.assertNotIn('E6', R.get('drop_evidence') or [])
+        for t in ('Fresh', 'Tired', 'Home Cooking', 'Road Weary'):
+            self.assertIn(t, P.TAGS)
+            self.assertIn(t, [x for x, _ in picks_pages.THEMES])
+        self.assertEqual({tag for tag, _ in P.SPOTS.values()}, {'Fresh', 'Tired', 'Home Cooking', 'Road Weary'})
 
     def test_only_narrated_leans_still_to_start(self):
         import picks_pages
@@ -133,10 +139,10 @@ class SportWordsTest(unittest.TestCase):
 class IndexTest(unittest.TestCase):
     def test_one_lean_from_each_of_the_first_three_themes_no_team_twice(self):
         import picks_pages
-        mk = lambda i, a, h, tags: {'id': i, 'away': a, 'home': h, 'tags': tags}
+        mk = lambda i, a, h, tags: {'id': i, 'away': a, 'home': h, 'tags': tags, 'net': 5}
         leans = [mk('1', 'a', 'b', ['Over', 'Hot']), mk('2', 'a', 'b', ['Under']), mk('3', 'c', 'd', ['Under', 'Plus']),
                  mk('4', 'e', 'f', ['Chalk']), mk('5', 'g', 'h', ['Plus'])]
-        self.assertEqual([p['id'] for p in picks_pages.index_leans(leans)], ['1', '3', '4'])   # Over, Under (not a-b again), Chalk
+        self.assertEqual([p['id'] for _, p in picks_pages.index_leans(leans)], ['1', '3', '4'])   # Over, Under (not a-b again), Chalk
 
 
 class CardTextTest(unittest.TestCase):
@@ -171,3 +177,24 @@ class NoRepeatsTest(unittest.TestCase):
                       'SEA has been tied after the 1st period in 9 of 25 this season (36%).',
                       'DAL has been tied after 3 straight 1st periods.']}
         self.assertEqual(picks_pages.reasons_of(p), [p['says'][0], p['says'][1], p['says'][4], p['says'][5]])
+
+
+class StoryTest(unittest.TestCase):
+    """The card (Chris, Dec 1): every narrative it carries, Stacked at 3+, and a short story
+    in the lead narrative's voice, its own kind of sentence first, two teams' same record merged."""
+
+    def test_merge_two_teams(self):
+        import picks_pages
+        got = picks_pages.merge(['ANH has gone Over in the 1st period in 20 of 28 this season (71%).',
+                                 'MIN has gone Over in the 1st period in 19 of 29 this season.'])
+        self.assertEqual(got, ['ANH has gone Over in the 1st period in 20 of 28 this season (71%), and MIN in 19 of 29.'])
+        self.assertIn('<strong class="pk-num">66% (19-10)</strong>', picks_pages.numbers(got[0]))
+
+    def test_lead_sentence_first_and_stacked(self):
+        import picks_pages
+        p = {'tags': ['Over', 'Due', 'Fresh'], 'says': ['TB has gone Over in the 1st period in 19 of 26 this season (73%).',
+                                                       'TB has gone Over in the 1st period in 8 of 8 with more rest than the opponent.']}
+        xs = picks_pages.reasons_of(p)
+        self.assertEqual(len(xs), 2)   # a spot is not the same record as the season
+        self.assertTrue(picks_pages.of_kind(xs[1], 'Fresh'))
+        self.assertTrue(picks_pages.stacked(p))

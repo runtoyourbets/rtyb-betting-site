@@ -1,10 +1,11 @@
 """
-The Picks pages (Chris, Dec 1): leans told as a story, not a record. Each
-lean is a side the site's own data backs today (scripts/picks_v2.py): the
-reasons in plain English, the best case for the other side, and its themes.
+The Picks pages (Chris, Dec 1): plays told as narratives. Each lean is a side
+the site's own data backs today (scripts/picks_v2.py), told as a short story in
+its narrative's voice, with every narrative it carries; one with 3+ is Stacked.
 
-  /{sport}/picks/   the themes (Over, Under, Chalk, Plus, Rider, Hot, Due),
-                    each with its leans: 3, then More
+  /{sport}/picks/   the narratives (Over, Under, Chalk, Plus, Rider, Hot, Due,
+                    Fresh, Tired, Home Cooking, Road Weary), each with its
+                    leans (up to per_theme): 3, then More
   /picks/           a few leans per sport, then "More {Sport} Picks"
 
 Leans come from picks_log_v2.json (the picks posted today, for games still
@@ -22,11 +23,18 @@ from front import esc
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FIRST, STEP = 3, 3     # cards per theme, then More
 INDEX_LEANS = 3        # per sport on /picks/: one from each of the first 3 themes
-REASONS = 4            # reasons on a card
+REASONS = 4            # sentences a story draws on
+STACKED = 3            # narratives on one play that make it Stacked
+PER_THEME = picks_v2.rules().get('per_theme', 6)   # leans per narrative per sport
 THEMES = [
     ('Over', '\U0001F4C8'), ('Under', '\U0001F4C9'), ('Chalk', '\U0001F3DB️'), ('Plus', '\U0001F4B8'),
     ('Rider', '\U0001F3C7'), ('Hot', '\U0001F525'), ('Due', '⏳'),
+    ('Fresh', '\U0001F50B'), ('Tired', '\U0001F634'), ('Home Cooking', '\U0001F3E0'), ('Road Weary', '✈️'),
 ]
+# each narrative's voice: the story's first words (Chris, Dec 1)
+VOICE = {'Over': 'Shootout spot.', 'Under': 'Grind-it-out spot.', 'Chalk': 'Favorite spot.', 'Plus': 'Plus-money spot.',
+         'Rider': 'Ride the streak.', 'Hot': 'Running hot.', 'Due': 'Bounce-back spot.', 'Fresh': 'Rest edge.',
+         'Tired': 'Tired spot.', 'Home Cooking': 'Home cooking.', 'Road Weary': 'Road-weary spot.'}
 
 
 def theme_def(t, key):
@@ -41,6 +49,10 @@ def theme_def(t, key):
         'Rider': 'A streak that is still running backs the lean.',
         'Hot': 'A team’s last 10 games back the lean.',
         'Due': 'The league’s market has run cold lately; the lean expects it to bounce back.',
+        'Fresh': 'A team’s record with extra rest, or against a tired opponent, backs the lean.',
+        'Tired': 'A team’s record when short on rest backs the lean.',
+        'Home Cooking': 'A team’s record at home backs the lean.',
+        'Road Weary': 'A team’s record on the road or after travel backs the lean.',
     }[t]
 
 
@@ -59,11 +71,10 @@ def mkt_name(sport, m):
 
 
 THEME_ICON = dict(THEMES)
-NOTE = 'Leans built from past results: streaks, recent form and league trends that back a side today. Past results don’t predict future ones.'
 
 
 def slug(t):
-    return t.lower()
+    return t.lower().replace(' ', '-')
 
 
 def todays(log, now_utc):
@@ -113,7 +124,8 @@ def numbers(html):
     return REC.sub(lambda m: strong(f'{m.group(3)}% ({m.group(1)}-{m.group(2)})'), html)
 
 
-SAME = re.compile(r' in (just )?\d+ of .*$')
+# one record per team per bet: the season and the last 10 say the same thing; a spot doesn't
+SAME = re.compile(r' in (just )?\d+ of (its last )?\d+( this season)?( \(\d+%\))?')
 
 
 def reasons_of(p):
@@ -122,7 +134,7 @@ def reasons_of(p):
     whichever backs the lean more; the reasons come strongest first)."""
     out, seen = [], set()
     for x in p.get('says') or []:
-        key = SAME.sub('', x)
+        key = SAME.sub('', x).rstrip('.')
         if x.startswith('Matchup:') or key in seen:
             continue
         seen.add(key)
@@ -134,16 +146,71 @@ def by_time(xs):
     return sorted(xs, key=lambda p: (p.get('start') or '', -p['net'], p['id']))
 
 
-def card(sport, p, root, hidden=False):
+def stacked(p):
+    return len(p.get('tags') or []) >= STACKED
+
+
+def by_stack(xs):
+    """Stacked plays first, then the rest; each in start order (Chris, Dec 1)."""
+    return sorted(xs, key=lambda p: (not stacked(p), p.get('start') or '', -p['net'], p['id']))
+
+
+# a sentence of the lead narrative's own kind goes first
+SPOT_WORDS = {t: [w for tag, w in picks_v2.SPOTS.values() if tag == t] for t in ('Fresh', 'Tired', 'Home Cooking', 'Road Weary')}
+
+
+def of_kind(x, lead):
+    if lead in SPOT_WORDS:
+        return any(x.endswith(w + '.') for w in SPOT_WORDS[lead])
+    return {'Hot': 'of its last' in x, 'Rider': ' straight' in x, 'Due': x.startswith('Due:')}.get(lead, False)
+
+
+REC_SAY = re.compile(r'^(\S+) (has .+?) in (just )?(\d+) of (its last \d+|\d+)(.*)\.$')
+
+
+def merge(xs):
+    """Two teams, the same record: one sentence ("ANH has gone Over in ... 71% (20-8) of
+    games this season, and MIN in 66% (19-10) of games")."""
+    out, used = [], set()
+    for i, x in enumerate(xs):
+        if i in used:
+            continue
+        a = REC_SAY.match(x)
+        for j in range(i + 1, len(xs)):
+            b = REC_SAY.match(xs[j]) if j not in used else None
+            if a and b and a.group(1) != b.group(1) and a.group(2) == b.group(2) and ('last' in a.group(5)) == ('last' in b.group(5)) \
+                    and re.sub(r' \(\d+%\)', '', a.group(6)) == re.sub(r' \(\d+%\)', '', b.group(6)):
+                n = b.group(5).replace('its last ', '')
+                x = f"{x[:-1]}, and {b.group(1)} in {b.group(3) or ''}{b.group(4)} of {'its last ' if 'last' in b.group(5) else ''}{n}."
+                used.add(j)
+                break
+        out.append(x)
+    return out
+
+
+def story(sport, p, lead):
+    """The card's story in its lead narrative's voice: up to 3 sentences, the numbers in bold."""
+    xs = reasons_of(p)
+    xs = [x for x in xs if of_kind(x, lead)] + [x for x in xs if not of_kind(x, lead)]
+    xs = merge(xs)[:3]
+    text = ' '.join([VOICE.get(lead, '')] + [picks_v2.line_words(x, sport.key) for x in xs]).strip()
+    return numbers(esc(text))
+
+
+def card(sport, p, root, lead=None, hidden=False):
     g = {'away': p['away'], 'home': p['home']}
     team = lambda s: f'{sport.badge(g[s], 18, root)}<span>{esc(sport.code(g[s]))}</span>'
-    say = lambda x: picks_v2.line_words(x, sport.key)
-    reasons = ''.join(f'<li>{numbers(esc(say(x)))}</li>' for x in reasons_of(p))
+    tags = list(p.get('tags') or [])
+    lead = lead if lead in tags else (tags[0] if tags else None)
+    order = [lead] + [t for t in tags if t != lead] if lead else tags
+    nar = ' &middot; '.join(f'<span class="pk-n">{THEME_ICON.get(t, "")} {esc(t)}</span>' for t in order)
+    stack = '<span class="pk-stack">Stacked</span>' if stacked(p) else ''
     return (f'<div class="st-card pk-card"{" hidden" if hidden else ""} data-seg="{esc(p.get("seg") or "")}" data-mk="{esc(p.get("mkt") or "")}">'
             f'<div class="pk-top"><span class="pk-game">{team("away")}<span class="pk-at">@</span>{team("home")}</span>'
             f'<span class="pk-time">{esc(when(p, sport.weekly))}</span></div>'
-            f'<p class="pk-pick">{esc(say(p["pick"]))} <span class="pk-price">{esc(price_txt(p["price"]))}</span></p>'
-            f'<ul class="pk-why">{reasons}</ul>'
+            f'<p class="pk-nar">{stack}{nar}</p>'
+            f'<p class="pk-pick">{esc(picks_v2.line_words(p["pick"], sport.key))} <span class="pk-price">{esc(price_txt(p["price"]))}</span></p>'
+            f'<p class="pk-story">{story(sport, p, lead)}</p>'
             '</div>')
 
 
@@ -152,8 +219,10 @@ def sport_body(sport, leans, root='../../'):
     the theme pills with their counts (one theme at a time), then its leans (3, then More).
     Like the Trends pills, without Sort or Home / Away (Chris, Dec 1)."""
     if not leans:
-        return f'<div class="pk"><p class="tp-sub pk-note">{esc(NOTE)}</p><p class="fr-empty">No {esc(sport.label)} leans for {"this week" if sport.weekly else "today"} yet.</p></div>'
-    themes = [(t, i, [p for p in leans if t in p['tags']]) for t, i in THEMES]
+        return f'<div class="pk"><p class="fr-empty">No {esc(sport.label)} leans for {"this week" if sport.weekly else "today"} yet.</p></div>'
+    # each narrative: its strongest leans (Stacked first, then the most points), up to per_theme
+    themes = [(t, i, sorted([p for p in leans if t in p['tags']], key=lambda p: (not stacked(p), -p['net'], p['id']))[:PER_THEME])
+              for t, i in THEMES]
     themes = [x for x in themes if x[2]]
     order = [x['key'] for x in sport.sp['segments'] if x['key'] != 'game'] + ['game']
     segs = [k for k in order if any(p.get('seg') == k for p in leans)]
@@ -176,24 +245,25 @@ def sport_body(sport, leans, root='../../'):
                 slug(themes[0][0]), 'Theme')
     secs = ''
     for t, i, xs in themes:
-        cards = ''.join(card(sport, p, root) for p in by_time(xs))   # in start order (Chris, Dec 1)
+        cards = ''.join(card(sport, p, root, lead=t) for p in by_stack(xs))   # Stacked, then start order (Chris, Dec 1)
         secs += (f'<section class="pk-theme" data-theme="{slug(t)}"><h2 class="pk-th">{i} {esc(t)}</h2>'
                  f'<p class="tp-sub pk-def">{esc(theme_def(t, sport.key))}</p><div class="tr-cards pk-cards">{cards}</div>'
                  f'<button type="button" class="tr-more" data-pk-more hidden>More</button></section>')
     return (f'<div class="pk" data-pk-step="{STEP}" data-pk-mode="all" data-pk-seg="{esc(segs[0])}" data-pk-mkt="" data-pk-theme="{slug(themes[0][0])}">'
-            f'<p class="tp-sub pk-note">{esc(NOTE)}</p>'
             f'<div class="tr-filters pk-filters">{mode}<div class="pk-segrows" hidden>{segrow}{mkrow}</div>{pills}</div>'
             f'{secs}<p class="fr-empty pk-none" hidden>No leans here.</p></div>{PICKS_JS}')
 
 
 def index_leans(leans):
-    """The index's leans for a sport (Chris, Dec 1): the strongest lean from each of the
-    first 3 themes that have one, never two from the same game (so never the same team)."""
+    """The index's leans for a sport (Chris, Dec 1): [(narrative, lean)], the strongest lean
+    (Stacked first) from each of the first 3 narratives that have one, never two from the
+    same game (so never the same team)."""
     out, teams = [], set()
+    leans = sorted(leans, key=lambda p: (not stacked(p), -p['net'], p['id']))
     for t, _ in THEMES:
         p = next((p for p in leans if t in p['tags'] and p['away'] not in teams and p['home'] not in teams), None)
         if p:
-            out.append(p)
+            out.append((t, p))
             teams |= {p['away'], p['home']}
         if len(out) == INDEX_LEANS:
             break
@@ -204,13 +274,13 @@ def index_body(S, leans, now_utc, root='../'):
     """/picks/: per sport, one lean from each of its first 3 themes, then More {Sport} Picks."""
     out = ''
     for sport in S.values():
-        xs = by_time(index_leans(leans.get(sport.key) or []))
-        inner = (f'<div class="tr-cards pk-cards">{"".join(card(sport, p, root) for p in xs)}</div>' if xs
+        xs = sorted(index_leans(leans.get(sport.key) or []), key=lambda x: (x[1].get('start') or '', x[1]['id']))
+        inner = (f'<div class="tr-cards pk-cards">{"".join(card(sport, p, root, lead=t) for t, p in xs)}</div>' if xs
                  else f'<p class="fr-empty">No {esc(sport.label)} leans for {"this week" if sport.weekly else "today"} yet.</p>')
         out += front.index_section(sport, inner, f'{root}{sports.picks_path(sport.sp).lstrip("/")}', f'More {esc(sport.label)} Picks')
     day = front.index_day(now_utc)
     return (f'<div class="ix" id="ix-top"><div class="ix-head"><h1>{esc(sports.CROSS_WORDS)} Picks</h1><span class="sl-date">{esc(front.day_label(day))}</span></div>'
-            f'<p class="tp-sub pk-note">{esc(NOTE)}</p>{out}</div>')
+            f'{out}</div>')
 
 
 # All | Segment, then Segment and Market (Segment mode), then the theme pills (counts for
