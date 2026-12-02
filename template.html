@@ -4161,7 +4161,10 @@ __THEME_HEAD__
      lock panel and the button across the whole bottom; nothing else of the card, no badges */
   .acc-card { padding: 0 !important; display: flex !important; flex-direction: column; overflow: hidden; }
   .acc-card > *:not(.acc-face) { display: none !important; }
-  .acc-face { flex: 1; display: flex; flex-direction: column; min-height: 200px; }
+  .acc-face { flex: 1; display: flex; flex-direction: column; }
+  /* a row with a locked card: every card the same height, tops and bottoms level (Chris, Dec 2) */
+  .ht-pane .ht-cards:has(> .acc-card), .ht-cards:has(> .acc-card), .sl-cards:has(> .acc-card), .pk-cards:has(> .acc-card),
+  .tr-cards:has(> .acc-card), .mt-grid:has(> .acc-card) { align-items: stretch; }
   .acc-face-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 14px 0; }
   .acc-sport { display: inline-flex; align-items: center; gap: 6px; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: var(--ls-label); color: var(--text-muted); }
   .acc-tier { padding: 2px 8px; border-radius: 6px; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: var(--ls-label); }
