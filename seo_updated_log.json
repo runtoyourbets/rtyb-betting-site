@@ -4,12 +4,12 @@
   "updated": "2026-11-22T23:33:26Z"
  },
  "nba": {
-  "hash": "e7f833aec424abbea018531c0fd1a09d14245a47",
-  "updated": "2026-12-02T01:52:36Z"
+  "hash": "8c19cb43b7a865eb51adc5324b5e94a4b8dd71b2",
+  "updated": "2026-12-02T02:05:00Z"
  },
  "ncaab": {
-  "hash": "549425ad0bb52b58e100b0b69890208b43321606",
-  "updated": "2026-12-02T01:52:36Z"
+  "hash": "24e813e94b36a510355898ae9ad4b43b3c261f30",
+  "updated": "2026-12-02T02:05:00Z"
  },
  "ncaaf": {
   "hash": "4b6f19a6c2da563b4c659064611e1098a59da517",
@@ -20,17 +20,17 @@
   "updated": "2026-12-01T03:02:11Z"
  },
  "nhl": {
-  "hash": "ee826b55b990ce95e8f2ab2c72599cb17ad52e7d",
-  "updated": "2026-12-02T01:32:02Z"
+  "hash": "b6535fcb0b5aef5a5f80ccf90711a043e6c75e7e",
+  "updated": "2026-12-02T02:05:00Z"
  },
  "pages": {
   "/": {
-   "hash": "471f325c4ec42b5b32bdd8ea3df7e69e5f7061c5",
-   "updated": "2026-12-02T01:52:36Z"
+   "hash": "3c1e46b42f80ce4105a34ff62e5501a7fb864584",
+   "updated": "2026-12-02T02:05:00Z"
   },
   "college-basketball/": {
-   "hash": "c8cdc9c1191f9b7088842f3511c1ffb1548b4f46",
-   "updated": "2026-12-02T01:52:36Z"
+   "hash": "fc1d6a429f90905a3f19e2b5bf07edb144392c96",
+   "updated": "2026-12-02T02:05:00Z"
   },
   "college-football/": {
    "hash": "455734b7edb57e0f9e928a2c293dd1ecb4ba76c6",
@@ -41,16 +41,16 @@
    "updated": "2026-12-01T23:53:03Z"
   },
   "nba/": {
-   "hash": "24cf2020db19c09ef8d7a4aa5fce6015373c5bc7",
-   "updated": "2026-12-02T01:52:36Z"
+   "hash": "ccaae7435af9389cbcc595655ccb272afbee5fcb",
+   "updated": "2026-12-02T02:05:00Z"
   },
   "nfl/": {
-   "hash": "f4d6cc74c32b38e3c07e1712839cfce785918ca7",
-   "updated": "2026-12-02T01:52:36Z"
+   "hash": "136c0d5b1bcd357e47fae5c286b2d1543941bb6e",
+   "updated": "2026-12-02T02:05:00Z"
   },
   "nhl/": {
-   "hash": "c793bc8eec51d7a82a9f61b313c4fa5f5ca0c4fb",
-   "updated": "2026-12-02T01:52:36Z"
+   "hash": "c9ec3bf966bcb54543d6210f871ba99d55420969",
+   "updated": "2026-12-02T02:05:00Z"
   },
   "wnba/": {
    "hash": "0981ce0860e71b828c494ca3f6fb451d79472faf",

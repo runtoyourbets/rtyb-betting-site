@@ -557,6 +557,12 @@
    "agree": 3,
    "align": "Mixed",
    "away": "lac",
+   "close": {
+    "line": 54.5,
+    "price": -104
+   },
+   "clv": 0.0,
+   "clv_line": 0.0,
    "date": "2026-12-01",
    "evidence": [
     "E5",
@@ -601,6 +607,11 @@
    "agree": 4,
    "align": "Split",
    "away": "lac",
+   "close": {
+    "line": null,
+    "price": -240
+   },
+   "clv": 0.0,
    "date": "2026-12-01",
    "evidence": [
     "E4",
@@ -651,6 +662,12 @@
    "agree": 3,
    "align": "Split",
    "away": "lac",
+   "close": {
+    "line": 222.5,
+    "price": -110
+   },
+   "clv": 0.0,
+   "clv_line": 0.0,
    "date": "2026-12-01",
    "evidence": [
     "E4",
@@ -1090,6 +1107,11 @@
    "agree": 4,
    "align": "Aligned",
    "away": "utep-miners",
+   "close": {
+    "line": null,
+    "price": 210
+   },
+   "clv": 0.0,
    "date": "2026-12-01",
    "evidence": [
     "E4",
@@ -1136,6 +1158,11 @@
    "agree": 3,
    "align": "Aligned",
    "away": "utep-miners",
+   "close": {
+    "line": null,
+    "price": 310
+   },
+   "clv": 0.0086,
    "date": "2026-12-01",
    "evidence": [
     "E4",
@@ -1268,19 +1295,26 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-02T00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Rider",
     "Spot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.9524
   },
   "ncaab|401911339|game|total|lo": {
    "against": 0,
    "agree": 3,
    "align": "Aligned",
    "away": "denver-pioneers",
+   "close": {
+    "line": 160.5,
+    "price": -109
+   },
+   "clv": 0.0,
+   "clv_line": 0.0,
    "date": "2026-12-01",
    "evidence": [
     "E4",
@@ -1463,12 +1497,13 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-02T00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Over",
     "Spot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "ncaab|401921874|game|ats|away": {
    "against": 0,
@@ -1508,12 +1543,13 @@
    "sel": "away",
    "sport": "ncaab",
    "start": "2026-12-02T00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Plus",
     "Spot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.9804
   },
   "ncaab|401925734|1h|ats|away": {
    "against": 0,
@@ -1554,12 +1590,13 @@
    "sel": "away",
    "sport": "ncaab",
    "start": "2026-12-02T00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Plus",
     "Spot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.9524
   },
   "ncaab|401926784|game|total|hi": {
    "against": 0,

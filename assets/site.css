@@ -4113,8 +4113,15 @@
   .pk-game { display: inline-flex; align-items: center; gap: 5px; font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); color: var(--text); }
   .pk-game .pk-at { color: var(--text-muted); font-weight: var(--fw-body); margin: 0 2px; }
   .pk-time { font-size: var(--fs-price); color: var(--text-muted); white-space: nowrap; }
-  .pk-nar { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: var(--fs-price); color: var(--text-muted); }
-  .pk-stack { font-size: var(--fs-label); font-weight: var(--fw-label); letter-spacing: 0.6px; text-transform: uppercase; color: var(--on-gold); background: var(--gold); border-radius: 4px; padding: 1px 6px; }
+  /* a Stacked play's narratives: an even grid of badges, 2 across (Chris, Dec 1) */
+  .pk-nar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .pk-n { display: flex; align-items: center; justify-content: center; gap: 4px; padding: 4px 6px; border: 1px solid var(--card-border); border-radius: 999px; background: var(--cell); font-size: var(--fs-price); color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pk-stats { display: flex; flex-direction: column; }
+  .pk-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 6px 0; border-top: 1px solid var(--border-soft); font-size: var(--fs-body); }
+  .pk-row:first-child { border-top: 0; padding-top: 0; }
+  .pk-k { color: var(--text-muted); }
+  .pk-v { color: var(--text); font-weight: var(--fw-team); white-space: nowrap; }
+  .pk-row-full { display: block; color: var(--text); }
   .pk-story { margin: 0; font-size: var(--fs-body); line-height: 1.55; color: var(--text); }
   .pk-pick { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px; font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); color: var(--text); }
   .pk-lean { font-size: var(--fs-label); font-weight: var(--fw-label); letter-spacing: 0.6px; text-transform: uppercase; color: var(--on-gold); background: var(--gold); border-radius: 4px; padding: 1px 6px; }
