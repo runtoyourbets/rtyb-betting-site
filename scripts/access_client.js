@@ -92,7 +92,7 @@
   // time, then a lock panel and the button across the whole bottom; nothing else, no badges
   var SPORT_RE = /\b(NBA|NHL|NFL|NCAAB|NCAAF|MLB|WNBA)\b/;
   var SLUG_SPORT = { nba: 'NBA', nhl: 'NHL', nfl: 'NFL', mlb: 'MLB', wnba: 'WNBA', 'college-basketball': 'NCAAB', 'college-football': 'NCAAF' };
-  var LOCK_SVG = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>';
+  var LOCK_SVG = '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>';
   function isCard(el) {
     return el.tagName !== 'TR' && /(^|\s)(st-card|tr-card|pk-card|mt-game|mx-card|tt-card|ht-card)(\s|$)/.test(el.className);
   }
@@ -177,7 +177,8 @@
         (i.when ? '<span class="acc-face-time">' + esc(i.when) + '</span>' : '') + '</div>';
     }
     return '<div class="acc-face" data-need="' + need + '">' + top +
-      '<div class="acc-face-lock">' + LOCK_SVG + '<p class="acc-face-t">' + (free ? 'Free ' : 'Premium ') + Wd + '</p></div>' +
+      // just the lock: no text under it (Chris, Dec 2); the button says it
+      '<div class="acc-face-lock" aria-label="' + (free ? 'Free ' : 'Premium ') + Wd + '">' + LOCK_SVG + '</div>' +
       '<button type="button" class="acc-face-btn' + (free ? '' : ' acc-face-btn-gold') + '" data-acc-open="' + (free ? 'signup' : 'premium') + '">' +
       (free ? 'View Free ' : 'Unlock All ') + Wd + 's</button></div>';
   }

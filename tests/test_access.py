@@ -112,5 +112,5 @@ class RowsTest(unittest.TestCase):
             self.assertIn(bit, js)
         self.assertNotIn('acc-tier-', js)
         self.assertNotIn('Free with an account', js)            # no extra line under the title
-        self.assertIn("charAt(0).toUpperCase()", js)             # Free Pick, Premium Trend
+        self.assertNotIn('acc-face-t"', js)                       # just the lock, no text under it (Chris, Dec 2)
         self.assertEqual(self.c['phone_cards'], 2)               # phones: 2 cards a row section
