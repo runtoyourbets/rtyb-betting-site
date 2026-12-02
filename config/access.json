@@ -33,6 +33,17 @@
  "phone_cards": 2,
  "_phone_cards": "Phones show this many cards in a row section (home, the Arenas, the index pages); desktop shows 3 (Chris, Dec 2).",
 
+ "copy": {
+  "_about": "Every word on a gated card, row band and banner (Chris, Dec 2: the gated-cards reference); {noun} is pick, trend or streak. Plain hyphens only.",
+  "banner": {
+   "guest": {"lead": "You're seeing a preview.", "rest": "Join free to unlock more - or go Premium to see everything.", "link": "Log in", "open": "signup"},
+   "free": {"lead": "You're on Free.", "rest": "Premium unlocks every pick, trend and streak, every day.", "link": "Upgrade →", "open": "premium"}
+  },
+  "joinFree": {"title": "Unlock this {noun} - free", "body": "Create a free account in seconds. No payment needed.", "cta": "Join for Free", "login": "Already a member?", "loginLink": "Log in"},
+  "premiumGuest": {"title": "Want everything?", "body": "Premium unlocks every {noun}, every day.", "cta": "Check out Premium"},
+  "premiumFree": {"title": "More {noun}s today", "perks": ["Every {noun}, unlocked", "Every pick, trend and streak, every day"], "cta": "Go Premium"}
+ },
+
  "pools": {
   "_about": "A cap across several lists on a page, counted in page order over the cards in view; past it, Premium.",
   "trends": {"_about": "Chris, Dec 2: a free account sees 5 trend cards in all on a sport Trends page and on a matchup page.",

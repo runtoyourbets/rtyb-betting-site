@@ -83,19 +83,39 @@
   }
 
   // ------------------------------------------------------------ gates
+  // The gated-card system (Chris, Dec 2: the gated-cards reference). Every list on the page
+  // that config "where" names is one row of cards (or rows); each item's tier comes from the
+  // list's limits: open to everyone, Free, or Premium. slotFor() turns the visitor's state and
+  // the item's tier into what it shows; one card a row gets the solid button and the glow.
   var busy = false;
-  function cta(need, what) {
+  function cta(need, what) {   // whole views (Due Factor, Day of Week)
     var free = need === 'free';
     return '<div class="acc-cta" role="note"><p class="acc-cta-t">' + (free ? 'Sign up free to see this' : 'Go Premium to see all') + '</p>' +
       (what ? '<p class="acc-cta-d">' + what + '</p>' : '') +
       '<button type="button" class="acc-btn' + (free ? '' : ' acc-btn-gold') + '" data-acc-open="' + (free ? 'signup' : 'premium') + '">' +
       (free ? 'Sign up free' : 'Go Premium') + '</button></div>';
   }
-  // ---- a locked card (Chris, Dec 2: like PropBomb / VegasInsider): its sport, matchup and
-  // time, then a lock panel and the button across the whole bottom; nothing else, no badges
+
+  // SLOT-LOGIC-START (a pure function: tests/test_access.py runs it in Node)
+  // state: the visitor's ('guest' | 'free' | 'premium'); tier: the item's ('guest' = open to
+  // everyone, 'free', 'premium'); primaryTaken: a card in this row already has the solid button.
+  // Returns {kind: 'open' | 'free-cta' | 'premium-cta', tier: null | 'free' | 'premium', emphasis}.
+  function slotFor(state, tier, primaryTaken) {
+    if (tier === 'guest') return { kind: 'open', tier: null, emphasis: null };
+    if (state === 'premium') return { kind: 'open', tier: tier, emphasis: 'secondary' };
+    if (state === 'free') {
+      if (tier === 'free') return { kind: 'open', tier: 'free', emphasis: 'secondary' };
+      return { kind: 'premium-cta', tier: 'premium', emphasis: primaryTaken ? 'secondary' : 'primary' };
+    }
+    if (tier === 'free') return { kind: 'free-cta', tier: 'free', emphasis: primaryTaken ? 'secondary' : 'primary' };
+    return { kind: 'premium-cta', tier: 'premium', emphasis: 'secondary' };
+  }
+  // SLOT-LOGIC-END
+
   var SPORT_RE = /\b(NBA|NHL|NFL|NCAAB|NCAAF|MLB|WNBA)\b/;
   var SLUG_SPORT = { nba: 'NBA', nhl: 'NHL', nfl: 'NFL', mlb: 'MLB', wnba: 'WNBA', 'college-basketball': 'NCAAB', 'college-football': 'NCAAF' };
-  var LOCK_SVG = '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>';
+  var ARROW = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  var CHECK = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
   function isCard(el) {
     return el.tagName !== 'TR' && /(^|\s)(st-card|tr-card|pk-card|mt-game|mx-card|tt-card|ht-card)(\s|$)/.test(el.className);
   }
@@ -112,8 +132,7 @@
     }
     return ICONS[sport] || '';
   }
-  // a team's logo by its code, from anywhere on the page it sits next to that code (the
-  // Slate, pick cards, matchup rows); a locked card's matchup reads [logo] A @ [logo] B
+  // a team's logo by its code, from anywhere on the page it sits next to that code
   var LOGO_SEL = 'img, .tlogo, [class*="logo"], [class*="badge"]';
   var LOGOS = {};
   function findLogo(code) {
@@ -131,99 +150,90 @@
     return '<span class="acc-tm">' + findLogo(a) + '<span>' + esc(a) + '</span></span><span class="acc-at">@</span>' +
       '<span class="acc-tm">' + findLogo(b) + '<span>' + esc(b) + '</span></span>';
   }
+  // a locked card's header: the sport, the matchup and the time (public schedule facts only)
   function cardInfo(el) {
     if (el.__acc) return el.__acc;
     var t = (el.innerText || el.textContent || '').replace(/ /g, ' ');
-    var lines = t.split('\n').map(function(x) { return x.trim(); }).filter(Boolean);
-    var sport = (t.match(SPORT_RE) || [])[1], m;
+    var sport = (t.match(SPORT_RE) || [])[1];
     if (!sport) {
       var slug = (location.pathname.match(/\/(nba|nhl|nfl|mlb|wnba|college-basketball|college-football)\//) || [])[1];
       var group = el.closest('.ix-group');
       sport = SLUG_SPORT[slug] || (group && group.querySelector('.ix-sport') ? LONG[group.querySelector('.ix-sport').textContent.trim()] || group.querySelector('.ix-sport').textContent.trim() : '');
     }
-    var match = '';
-    if ((m = t.match(/\b([A-Z][A-Z0-9&]{1,4})\s*@\s*([A-Z][A-Z0-9&]{1,4})\b/))) match = m[1] + ' @ ' + m[2];
-    else if ((m = t.match(/(?:^|\n)\s*(vs\.?|@)\s+([^\n·]+?)\s*(?:·|\n|$)/))) {
-      var team = lines.filter(function(x) { return !/^(NBA|NHL|NFL|NCAAB|NCAAF|MLB|WNBA)$/.test(x) && !/^\d+$/.test(x) && !/^next matchup$/i.test(x); })[0] || '';
-      match = (team ? team + ' ' : '') + m[1] + ' ' + m[2];
-    }
+    var codes = t.match(/\b([A-Z][A-Z0-9&]{1,4})\s*@\s*([A-Z][A-Z0-9&]{1,4})\b/);
     var when = (t.match(/((?:Today|Tonight|Tomorrow|Mon|Tue|Wed|Thu|Fri|Sat|Sun)[^\n\d]{0,6})?\d{1,2}:\d{2}\s?[AP]M(?: ET)?/) || [''])[0].replace(/^[\s·]+|[\s·]+$/g, '');
     if (!when && /\bFINAL\b/.test(t)) when = 'Final';
-    // a streak card's top part (logo, streak cell, streak), shown blurred (Chris, Dec 2)
-    var top = el.querySelector('.tw-main'), logo = '';
-    if (top) {
-      var c = top.cloneNode(true);
-      c.querySelectorAll('a').forEach(function(a) { var x = document.createElement('span'); x.className = a.className; x.innerHTML = a.innerHTML; a.replaceWith(x); });
-      c.querySelectorAll('[id]').forEach(function(x) { x.removeAttribute('id'); });
-      logo = c.outerHTML;
+    return (el.__acc = { sport: sport || '', logos: codes ? logoLine(codes[1], codes[2]) : '', when: when });
+  }
+  function wordOf(kind) { return /picks/.test(kind) ? 'pick' : /streaks/.test(kind) ? 'streak' : /history/.test(kind) ? 'meeting' : 'trend'; }
+  function fill(s, noun) { return String(s || '').replace(/\{noun\}/g, noun); }
+  // the call to action for a slot, from config "copy" (one place for every word)
+  function gateHtml(slot, kind, compact) {
+    var C = CFG.copy || {}, noun = wordOf(kind), h = '';
+    if (slot.kind === 'free-cta') {
+      var j = C.joinFree || {};
+      h = '<h3 class="acc-gate-t">' + esc(fill(j.title, noun)) + '</h3>' + (compact ? '' : '<p class="acc-gate-d">' + esc(j.body) + '</p>') +
+        '<button type="button" class="acc-gbtn ' + (slot.emphasis === 'primary' ? 'acc-gbtn-free' : 'acc-gbtn-free-outline') + '" data-acc-open="signup">' + esc(j.cta) + ' ' + ARROW + '</button>' +
+        '<p class="acc-small">' + esc(j.login) + ' <button type="button" class="acc-link" data-acc-open="signup">' + esc(j.loginLink) + '</button></p>';
+    } else if (slot.emphasis === 'primary') {   // a free account's next step: Premium
+      var f = C.premiumFree || {};
+      h = '<h3 class="acc-gate-t">' + esc(fill(f.title, noun)) + '</h3>' +
+        (compact ? '' : '<ul class="acc-perks">' + (f.perks || []).slice(0, 2).map(function(x) { return '<li>' + CHECK + '<span>' + esc(fill(x, noun)) + '</span></li>'; }).join('') + '</ul>') +
+        '<button type="button" class="acc-gbtn acc-gbtn-premium" data-acc-open="premium">' + esc(f.cta) + ' ' + ARROW + '</button>';
+    } else {   // Premium, the quieter way (a guest's, or a free account's second Premium card)
+      var g = C.premiumGuest || {};
+      h = '<h3 class="acc-gate-t">' + esc(fill(g.title, noun)) + '</h3>' + (compact ? '' : '<p class="acc-gate-d">' + esc(fill(g.body, noun)) + '</p>') +
+        '<button type="button" class="acc-gbtn acc-gbtn-premium-outline" data-acc-open="premium">' + esc(g.cta) + '</button>';
     }
-    var codes = t.match(/\b([A-Z][A-Z0-9&]{1,4})\s*@\s*([A-Z][A-Z0-9&]{1,4})\b/);
-    return (el.__acc = { sport: sport || '', match: match, logos: codes ? logoLine(codes[1], codes[2]) : '', when: when, logo: logo });
+    return h;
   }
-  function wordOf(kind) { return /picks/.test(kind) ? 'pick' : /streaks/.test(kind) ? 'streak' : /matchups/.test(kind) ? 'matchup' : /odds/.test(kind) ? 'odds' : /history/.test(kind) ? 'meeting' : 'trend'; }
-  function btnLabel(need, kind) {
-    var w = wordOf(kind);
-    return need === 'free' ? 'View All ' + w.charAt(0).toUpperCase() + w.slice(1) + (w === 'odds' ? '' : 's') : 'Go Premium';
+  function faceHtml(el, slot, kind) {
+    var i = cardInfo(el), key = slot.kind + slot.emphasis;
+    var head = i.logos || i.when ? '<div class="acc-face-top"><span class="acc-face-match">' + sportIcon(i.sport) + '<span class="acc-face-logos">' + i.logos + '</span></span>' +
+      (i.when ? '<span class="acc-face-time">' + esc(i.when) + '</span>' : '') + '</div>'
+      : '<div class="acc-face-top"><span class="acc-sport">' + sportIcon(i.sport) + esc(i.sport) + '</span></div>';
+    // the preview is placeholder bars, never the card's own content
+    var preview = '<div class="acc-preview" aria-hidden="true"><span class="acc-ph-logo"></span><span class="acc-ph-lines">' +
+      '<span class="acc-ph-line"></span><span class="acc-ph-line acc-ph-stat"></span><span class="acc-ph-line" style="width:55%"></span></span></div>';
+    return '<div class="acc-face" data-key="' + key + '">' + head + preview + '<div class="acc-gate">' + gateHtml(slot, kind) + '</div></div>';
   }
-  // a list of rows (not cards): one call to action across the section, centered (Chris, Dec 2)
-  function bandHtml(need, kind) {
-    return '<div class="acc-band" data-need="' + need + '">' + LOCK_SVG +
-      '<button type="button" class="acc-btn' + (need === 'free' ? '' : ' acc-btn-gold') + '" data-acc-open="' + (need === 'free' ? 'signup' : 'premium') + '">' +
-      btnLabel(need, kind) + '</button></div>';
+  function bandHtml(slot, kind) {
+    return '<div class="acc-band" data-key="' + slot.kind + slot.emphasis + '" data-tier="' + slot.tier + '">' + gateHtml(slot, kind, true) + '</div>';
   }
-  // a locked card (Chris, Dec 2): the sport's icon and name; picks and trends their matchup
-  // with the team logos and time, a streak its team logo blurred; then the lock and the
-  // button across the bottom. No tier pill, no badges.
-  // the face (Chris, Dec 2): picks and trends: the sport icon and [logo] A @ [logo] B on the
-  // left, the time top right (level with an open card's header); a streak: the sport, then
-  // its top part blurred; then the gold lock and "Free Pick" / "Premium Trend", and the
-  // button across the bottom
-  function faceHtml(el, need, kind) {
-    var i = cardInfo(el), free = need === 'free', w = wordOf(kind), Wd = w.charAt(0).toUpperCase() + w.slice(1);
-    var top;
-    if (w === 'streak') {
-      top = '<div class="acc-face-top"><span class="acc-sport">' + sportIcon(i.sport) + esc(i.sport) + '</span></div>' +
-        (i.logo ? '<div class="acc-face-blur" aria-hidden="true">' + i.logo + '</div>' : '');
-    } else {
-      var m = i.logos ? '<span class="acc-face-logos">' + i.logos + '</span>' : '<span>' + esc(i.match) + '</span>';
-      top = '<div class="acc-face-top acc-face-head"><span class="acc-face-match">' + sportIcon(i.sport) + m + '</span>' +
-        (i.when ? '<span class="acc-face-time">' + esc(i.when) + '</span>' : '') + '</div>';
-    }
-    return '<div class="acc-face" data-need="' + need + '">' + top +
-      // just the lock: no text under it (Chris, Dec 2); the button says it
-      '<div class="acc-face-lock" aria-label="' + (free ? 'Free ' : 'Premium ') + Wd + '">' + LOCK_SVG + '</div>' +
-      '<button type="button" class="acc-face-btn' + (free ? '' : ' acc-face-btn-gold') + '" data-acc-open="' + (free ? 'signup' : 'premium') + '">' +
-      btnLabel(need, kind) + '</button></div>';
+  function setTier(el, slot) {
+    if (!isCard(el)) return;
+    if (slot && slot.tier) { el.setAttribute('data-tier', slot.tier); el.setAttribute('data-emphasis', slot.emphasis || 'primary'); }
+    else { el.removeAttribute('data-tier'); el.removeAttribute('data-emphasis'); }
   }
-  function lockItem(el, need, withCta, kind) {
+  function lockItem(el, slot, withCta, kind) {
+    el.setAttribute('data-acc-need', slot.kind === 'free-cta' ? 'free' : 'premium');
     if (isCard(el)) {
       cardInfo(el);   // read before the card's own content is hidden
       el.classList.add('acc-lock', 'acc-card');
-      el.setAttribute('data-acc-need', need);
-      var f = el.querySelector(':scope > .acc-face');
-      if (f && f.getAttribute('data-need') !== need) { f.remove(); f = null; }
-      if (!f) el.insertAdjacentHTML('beforeend', faceHtml(el, need, kind));
-      var oc = el.querySelector(':scope > .acc-cta'); if (oc) oc.remove();
+      setTier(el, slot);
+      var f = el.querySelector(':scope > .acc-face'), key = slot.kind + slot.emphasis;
+      if (f && f.getAttribute('data-key') !== key) { f.remove(); f = null; }
+      if (!f) el.insertAdjacentHTML('beforeend', faceHtml(el, slot, kind));
       return;
     }
     el.classList.add('acc-lock');
-    el.setAttribute('data-acc-need', need);
     var old = el.querySelector(':scope > .acc-cta');
     if (old) old.remove();
     if (withCta && el.tagName === 'TR') {
-      var pv = el.previousElementSibling;
-      if (pv && pv.classList.contains('acc-cta-row') && pv.getAttribute('data-need') === need) return;
+      var pv = el.previousElementSibling, k = slot.kind + slot.emphasis;
+      if (pv && pv.classList.contains('acc-cta-row') && pv.getAttribute('data-key') === k) return;
       if (pv && pv.classList.contains('acc-cta-row')) pv.remove();
       var row = document.createElement('tr');
       row.className = 'acc-cta-row';
-      row.setAttribute('data-need', need);
-      row.innerHTML = '<td colspan="99">' + bandHtml(need, kind) + '</td>';
+      row.setAttribute('data-key', k);
+      row.innerHTML = '<td colspan="99">' + bandHtml(slot, kind) + '</td>';
       el.parentNode.insertBefore(row, el);
     }
   }
-  function unlockItem(el) {
+  function unlockItem(el, slot) {
     el.classList.remove('acc-lock', 'acc-card');
     el.removeAttribute('data-acc-need');
+    setTier(el, slot || null);
     var c = el.querySelector(':scope > .acc-cta');
     if (c) c.remove();
     var f = el.querySelector(':scope > .acc-face');
@@ -234,18 +244,16 @@
       return !c.classList.contains('acc-cta') && !c.classList.contains('acc-cta-row') && !c.classList.contains('acc-band') && !c.classList.contains('acc-face') && c.tagName !== 'BUTTON';
     });
   }
+  function within(lim, i, pi) { return lim === null || lim === undefined || (typeof lim === 'object' ? pi < lim.page : i < lim); }
   function gateLists(type) {
-    var page = {};   // per kind: items used so far across the page
-    // pools (Chris, Dec 2): a cap across several lists, e.g. a free account sees 5 trend cards in
-    // all on a sport Trends page or a matchup page (the cards in view, in page order)
-    var pooled = {};
+    var page = {}, pooled = {}, state = getState();
     function poolOf(kind) {
       return Object.keys(CFG.pools || {}).filter(function(n) { return n.charAt(0) !== '_' && CFG.pools[n].kinds.indexOf(kind) !== -1; })[0];
     }
     (CFG.where[type] || []).forEach(function(w) {
-      var kind = w[0], lim = limit(kind);
+      var kind = w[0];
       document.querySelectorAll(w[1]).forEach(function(list) {
-        var items = itemsOf(list), perPage = lim !== null && typeof lim === 'object', first = null;
+        var items = itemsOf(list), first = null, firstSlot = null, primary = false;
         if (/^(front|index)\./.test(kind)) {   // phones: 2 cards a row (the 3rd stays on desktop)
           var phone = window.matchMedia('(max-width: 640px)').matches, k = 0;
           items.forEach(function(el) {
@@ -255,24 +263,24 @@
           items = items.filter(function(el) { return !el.classList.contains('acc-phone-off'); });
         }
         if ((CFG.count_visible || []).indexOf(kind) !== -1) {   // badge-filtered lists: the cards in view
-          var shown = function(el) { return !el.hidden && el.getClientRects().length > 0; };   // a hidden tab or pane counts as hidden
+          var shown = function(el) { return !el.hidden && el.getClientRects().length > 0; };
           items.forEach(function(el) { if (!shown(el)) unlockItem(el); });
           items = items.filter(shown);
         }
         items.forEach(function(el, i) {
-          var pi = (page[kind] = (page[kind] || 0) + 1) - 1, at = perPage ? pi : i;
-          var n = lim === null ? Infinity : perPage ? lim.page : lim;
-          if (at < n) {
-            var pn = poolOf(kind), cap = pn ? CFG.pools[pn][getState()] : null;
-            if (cap !== null && cap !== undefined && !el.hidden && el.getClientRects().length) {
-              if ((pooled[pn] || 0) >= cap) { lockItem(el, 'premium', !first, kind); first = first || el; return; }
-              pooled[pn] = (pooled[pn] || 0) + 1;
-            }
-            unlockItem(el);
-            return;
+          var pi = (page[kind] = (page[kind] || 0) + 1) - 1;
+          // the item's tier: open to everyone, Free, or Premium (a pool caps a free account across lists)
+          var tier = within(limit(kind, 'guest'), i, pi) ? 'guest' : within(limit(kind, 'free'), i, pi) ? 'free' : 'premium';
+          var pn = poolOf(kind), cap = pn ? CFG.pools[pn].free : null;
+          if (tier !== 'premium' && cap !== null && cap !== undefined && !el.hidden && el.getClientRects().length) {
+            if ((pooled[pn] || 0) >= cap) tier = 'premium';
+            else pooled[pn] = (pooled[pn] || 0) + 1;
           }
-          lockItem(el, needFor(kind, i, pi), !first, kind);
-          first = first || el;
+          var slot = slotFor(state, tier, primary);
+          if (slot.kind === 'open') { unlockItem(el, slot); return; }
+          if (slot.emphasis === 'primary') primary = true;
+          lockItem(el, slot, !first, kind);
+          if (!first) { first = el; firstSlot = slot; }
         });
         // a table's call to action is its own row, right above the first locked row
         list.querySelectorAll(':scope > .acc-cta-row').forEach(function(r) {
@@ -280,20 +288,35 @@
         });
         // a list of rows: one band across the section, right above the first locked row
         var band = list.querySelector(':scope > .acc-band'), rows = first && !isCard(first) && first.tagName !== 'TR';
-        var need = rows ? first.getAttribute('data-acc-need') : '';
-        if (band && (!rows || band.nextElementSibling !== first || band.getAttribute('data-need') !== need)) { band.remove(); band = null; }
-        if (rows && !band) first.insertAdjacentHTML('beforebegin', bandHtml(need, kind));
+        var key = rows ? firstSlot.kind + firstSlot.emphasis : '';
+        if (band && (!rows || band.nextElementSibling !== first || band.getAttribute('data-key') !== key)) { band.remove(); band = null; }
+        if (rows && !band) first.insertAdjacentHTML('beforebegin', bandHtml(firstSlot, kind));
       });
     });
     // a pick unlocked under one narrative is unlocked everywhere it appears
-    var open = {};
     // (only a pick unlocked in view counts: a hidden tab's copy is left unlocked, not opened)
+    var open = {};
     document.querySelectorAll('[data-pk-id]:not(.acc-lock)').forEach(function(el) {
       if (!el.hidden && el.getClientRects().length) open[el.getAttribute('data-pk-id')] = 1;
     });
     document.querySelectorAll('[data-pk-id].acc-lock').forEach(function(el) { if (open[el.getAttribute('data-pk-id')]) unlockItem(el); });
-    // no row keeps an old overlay (the band carries the call to action)
     document.querySelectorAll('.acc-lock:not(.acc-card) > .acc-cta').forEach(function(c) { c.remove(); });
+    banner();
+  }
+  // the banner (Guest: a preview; Free: you're on Free), above the first gated section; none for Premium
+  function banner() {
+    var state = getState(), b = document.getElementById('accBanner'), C = (CFG.copy || {}).banner || {};
+    var copy = C[state], locked = document.querySelector('.acc-lock');
+    if (!copy || !locked) { if (b) b.remove(); return; }
+    if (b && b.getAttribute('data-state') === state) return;
+    if (b) b.remove();
+    var html = '<div class="acc-banner" id="accBanner" role="note" data-state="' + state + '" data-tier="' + (state === 'guest' ? 'free' : 'premium') + '">' +
+      '<p><strong>' + esc(copy.lead) + '</strong> ' + esc(copy.rest) + '</p>' +
+      '<button type="button" class="acc-banner-link" data-acc-open="' + esc(copy.open) + '">' + esc(copy.link) + '</button></div>';
+    var head = document.querySelector('.ix-head') || document.querySelector('.page-head');
+    if (head) { head.insertAdjacentHTML('afterend', html); return; }
+    var sec = locked.closest('section, .fr-sec') || locked.parentNode;
+    sec.insertAdjacentHTML('beforebegin', html);
   }
   // whole views a free account unlocks (Due Factor, Day of Week)
   function gateViews(type) {
