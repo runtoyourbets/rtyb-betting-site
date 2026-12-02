@@ -1787,6 +1787,56 @@
    ],
    "tier": "A"
   },
+  "nba|401910083|game|ats|home": {
+   "against": 2,
+   "agree": 4,
+   "align": "Split",
+   "away": "sac",
+   "date": "2026-12-02",
+   "evidence": [
+    "E1",
+    "E5",
+    "E3",
+    "E4"
+   ],
+   "evidence_against": [
+    "E1",
+    "E4"
+   ],
+   "for": 6,
+   "game": "401910083",
+   "home": "phx",
+   "id": "nba|401910083|game|ats|home",
+   "line": -10.5,
+   "lines": [
+    "SAC GAME ats, season badge 30% (6-14) +7.13u",
+    "League: Back teams on a back-to-back 55% (37-30) +4.55u",
+    "SAC GAME ats, Last 10 20% (2-8) +5.54u"
+   ],
+   "mkt": "ats",
+   "net": 4,
+   "other": "PHX has failed to cover in 13 of 20 this season.",
+   "pick": "PHX Game Spread -10.5",
+   "posted": "2026-12-02T10:11Z",
+   "price": -110,
+   "says": [
+    "SAC has covered in just 6 of 20 this season (30%).",
+    "League trend: backing teams on a back-to-back is 37-30 (55%) this season.",
+    "SAC has covered in just 2 of its last 10 (20%).",
+    "SAC has failed to cover 4 straight."
+   ],
+   "seg": "game",
+   "sel": "home",
+   "sport": "nba",
+   "start": "2026-12-03T02:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "B"
+  },
   "nba|401910084|1q|ats|home": {
    "against": 0,
    "agree": 4,
@@ -1833,6 +1883,54 @@
     "Hot"
    ],
    "tier": "B"
+  },
+  "nba|401910084|game|ml|away": {
+   "against": 0,
+   "agree": 5,
+   "align": "Mixed",
+   "away": "min",
+   "date": "2026-12-02",
+   "evidence": [
+    "E5",
+    "E1",
+    "E1",
+    "E2",
+    "E7"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "401910084",
+   "home": "lac",
+   "id": "nba|401910084|game|ml|away",
+   "line": null,
+   "lines": [
+    "League: Back road favorites 69% (86-39) +1.57u",
+    "MIN GAME ml, leans W 16 of 22",
+    "LAC GAME ml, leans L 15 of 20"
+   ],
+   "mkt": "ml",
+   "net": 6,
+   "other": null,
+   "pick": "MIN Game ML",
+   "posted": "2026-12-02T10:11Z",
+   "price": -193,
+   "says": [
+    "League trend: backing road favorites is 86-39 (69%) this season.",
+    "MIN has won in 16 of 22 this season.",
+    "LAC has lost in 15 of 20 this season.",
+    "Matchup: MIN usually wins and LAC usually doesn't (Mismatch).",
+    "Due: league-wide, full-game favorites have hit 52% over the last 7 days, against 67% on the season."
+   ],
+   "seg": "game",
+   "sel": "away",
+   "sport": "nba",
+   "start": "2026-12-03T03:30Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Due"
+   ],
+   "tier": "A"
   },
   "nba|401910085|1q|ats|away": {
    "against": 0,

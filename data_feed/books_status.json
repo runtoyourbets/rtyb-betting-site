@@ -3,7 +3,7 @@
   "1": {
    "coverage": {
     "nba": 79,
-    "ncaab": 85,
+    "ncaab": 86,
     "ncaaf": 100,
     "nfl": 100,
     "nhl": 100
@@ -68,7 +68,7 @@
   "2": {
    "coverage": {
     "nba": 100,
-    "ncaab": 55,
+    "ncaab": 57,
     "ncaaf": 100,
     "nfl": 100,
     "nhl": 94
@@ -94,7 +94,7 @@
   "36": {
    "coverage": {
     "nba": 100,
-    "ncaab": 74,
+    "ncaab": 73,
     "ncaaf": 100,
     "nfl": 100,
     "nhl": 100
@@ -107,7 +107,7 @@
   "4": {
    "coverage": {
     "nba": 79,
-    "ncaab": 79,
+    "ncaab": 78,
     "ncaaf": 99,
     "nfl": 100,
     "nhl": 92
@@ -132,8 +132,8 @@
   },
   "66": {
    "coverage": {
-    "nba": 79,
-    "ncaab": 77,
+    "nba": 100,
+    "ncaab": 81,
     "ncaaf": 100,
     "nfl": 100,
     "nhl": 0
@@ -146,7 +146,7 @@
   "86": {
    "coverage": {
     "nba": 79,
-    "ncaab": 83,
+    "ncaab": 81,
     "ncaaf": 99,
     "nfl": 100,
     "nhl": 100
@@ -159,7 +159,7 @@
   "89": {
    "coverage": {
     "nba": 100,
-    "ncaab": 78,
+    "ncaab": 79,
     "ncaaf": 100,
     "nfl": 100,
     "nhl": 0
@@ -188,10 +188,10 @@
     "ncaab": 53,
     "ncaaf": 99,
     "nfl": 100,
-    "nhl": 94
+    "nhl": 100
    },
    "group": "Offshore",
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "BetOnline",
    "source": "The Odds API"
   },
@@ -211,7 +211,7 @@
   "betrivers": {
    "coverage": {
     "nba": 79,
-    "ncaab": 68,
+    "ncaab": 67,
     "ncaaf": 67,
     "nfl": 100,
     "nhl": 100
@@ -237,7 +237,7 @@
   "bovada": {
    "coverage": {
     "nba": 77,
-    "ncaab": 76,
+    "ncaab": 79,
     "ncaaf": 99,
     "nfl": 100,
     "nhl": 100
@@ -249,21 +249,21 @@
   },
   "fliff": {
    "coverage": {
-    "nba": 67,
+    "nba": 88,
     "ncaab": 0,
     "ncaaf": 100,
     "nfl": 100,
     "nhl": 0
    },
    "group": "Sportsbook",
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "Fliff",
    "source": "The Odds API"
   },
   "hardrockbet": {
    "coverage": {
-    "nba": 79,
-    "ncaab": 79,
+    "nba": 100,
+    "ncaab": 77,
     "ncaaf": 100,
     "nfl": 100,
     "nhl": 100

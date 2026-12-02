@@ -156,7 +156,7 @@
   "games": [
    {
     "label": "NCAAB · UMBC at Army · 11:00 AM ET",
-    "trends": 5,
+    "trends": 7,
     "value": "ncaab:401912233"
    },
    {
@@ -186,7 +186,7 @@
    },
    {
     "label": "NCAAB · Robert Morris at IU Indianapolis · 6:30 PM ET",
-    "trends": 5,
+    "trends": 6,
     "value": "ncaab:401919205"
    },
    {
@@ -216,7 +216,7 @@
    },
    {
     "label": "NCAAB · Bowling Green at Kent State · 7:00 PM ET",
-    "trends": 6,
+    "trends": 5,
     "value": "ncaab:401911035"
    },
    {
@@ -271,7 +271,7 @@
    },
    {
     "label": "NCAAB · Georgia Southern at South Carolina Upstate · 7:00 PM ET",
-    "trends": 2,
+    "trends": 3,
     "value": "ncaab:401921032"
    },
    {
@@ -401,12 +401,12 @@
    },
    {
     "label": "NBA · Los Angeles Lakers at New Orleans Pelicans · 8:00 PM ET",
-    "trends": 23,
+    "trends": 24,
     "value": "nba:401910081"
    },
    {
     "label": "NBA · New York Knicks at Milwaukee Bucks · 8:00 PM ET",
-    "trends": 30,
+    "trends": 31,
     "value": "nba:401910080"
    },
    {
@@ -526,7 +526,7 @@
    },
    {
     "label": "NBA · Minnesota Timberwolves at LA Clippers · 10:30 PM ET",
-    "trends": 14,
+    "trends": 15,
     "value": "nba:401910084"
    },
    {
@@ -591,12 +591,12 @@
    },
    {
     "label": "Los Angeles Lakers at New Orleans Pelicans · 8:00 PM ET",
-    "trends": 23,
+    "trends": 24,
     "value": "nba:401910081"
    },
    {
     "label": "New York Knicks at Milwaukee Bucks · 8:00 PM ET",
-    "trends": 30,
+    "trends": 31,
     "value": "nba:401910080"
    },
    {
@@ -616,7 +616,7 @@
    },
    {
     "label": "Minnesota Timberwolves at LA Clippers · 10:30 PM ET",
-    "trends": 14,
+    "trends": 15,
     "value": "nba:401910084"
    }
   ],
@@ -753,7 +753,7 @@
   "games": [
    {
     "label": "UMBC at Army · 11:00 AM ET",
-    "trends": 5,
+    "trends": 7,
     "value": "ncaab:401912233"
    },
    {
@@ -783,7 +783,7 @@
    },
    {
     "label": "Robert Morris at IU Indianapolis · 6:30 PM ET",
-    "trends": 5,
+    "trends": 6,
     "value": "ncaab:401919205"
    },
    {
@@ -803,7 +803,7 @@
    },
    {
     "label": "Bowling Green at Kent State · 7:00 PM ET",
-    "trends": 6,
+    "trends": 5,
     "value": "ncaab:401911035"
    },
    {
@@ -858,7 +858,7 @@
    },
    {
     "label": "Georgia Southern at South Carolina Upstate · 7:00 PM ET",
-    "trends": 2,
+    "trends": 3,
     "value": "ncaab:401921032"
    },
    {
