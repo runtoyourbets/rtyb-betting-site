@@ -34,7 +34,7 @@ class ConfigTest(unittest.TestCase):
             self.assertTrue(self.c['where']['index:' + page])
         # sport Streaks pages (Chris, Dec 2): Top G-F-P; In Play Today and Still Running G-F-F, rest Premium
         self.assertEqual((L['sport.streaks.top']['guest'], L['sport.streaks.top']['free']), (1, 2))
-        for k in ('sport.streaks.inplay', 'sport.streaks.running'):
+        for k in ('sport.streaks.inplay', 'sport.streaks.running', 'sport.streaks.longest'):
             self.assertEqual((L[k]['guest'], L[k]['free'], L[k]['premium']), (1, 3, None))
         for page in ('matchups', 'odds', 'stats'):   # open to every state, nothing gated (Chris, Dec 2)
             self.assertEqual(self.c['where']['index:' + page], [])
