@@ -201,7 +201,7 @@
    },
    {
     "label": "NBA · Memphis Grizzlies at Detroit Pistons · 7:00 PM ET",
-    "trends": 25,
+    "trends": 27,
     "value": "nba:401910076"
    },
    {
@@ -406,7 +406,7 @@
    },
    {
     "label": "NBA · New York Knicks at Milwaukee Bucks · 8:00 PM ET",
-    "trends": 31,
+    "trends": 30,
     "value": "nba:401910080"
    },
    {
@@ -526,7 +526,7 @@
    },
    {
     "label": "NBA · Minnesota Timberwolves at LA Clippers · 10:30 PM ET",
-    "trends": 15,
+    "trends": 16,
     "value": "nba:401910084"
    },
    {
@@ -571,7 +571,7 @@
    },
    {
     "label": "Memphis Grizzlies at Detroit Pistons · 7:00 PM ET",
-    "trends": 25,
+    "trends": 27,
     "value": "nba:401910076"
    },
    {
@@ -596,7 +596,7 @@
    },
    {
     "label": "New York Knicks at Milwaukee Bucks · 8:00 PM ET",
-    "trends": 31,
+    "trends": 30,
     "value": "nba:401910080"
    },
    {
@@ -616,7 +616,7 @@
    },
    {
     "label": "Minnesota Timberwolves at LA Clippers · 10:30 PM ET",
-    "trends": 15,
+    "trends": 16,
     "value": "nba:401910084"
    }
   ],
