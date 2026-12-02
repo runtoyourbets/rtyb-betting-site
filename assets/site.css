@@ -4176,6 +4176,11 @@
   :root[data-theme="light"] .acc-face-lock svg { color: var(--text); }
   .acc-face-t { margin: 0; font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); color: var(--gold); }
   .acc-phone-off { display: none !important; }
+  .acc-band { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 14px 0 10px; text-align: center; }
+  .acc-band svg { width: 30px; height: 30px; color: var(--gold); }
+  :root[data-theme="light"] .acc-band svg { color: var(--text); }
+  .acc-band .acc-btn { min-width: 220px; }
+  .acc-cta-row td { padding: 0 !important; border: 0 !important; }
   .acc-face-d { margin: 0; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
   .acc-face-btn { width: 100%; min-height: 46px; border: 0; border-radius: 0; background: var(--accent); color: var(--on-accent); font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-team); text-transform: uppercase; letter-spacing: 0.05em; cursor: pointer; }
   .acc-face-btn-gold { background: var(--gold); color: var(--on-gold); }
