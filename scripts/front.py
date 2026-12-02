@@ -1981,6 +1981,61 @@ def streaks_cards(S, now_utc, root='', hub=False):
     return f'<section class="fr-sec sw2" id="team-watch">{head}{tabs}{panes}</section>'
 
 
+def picks_row(S, now_utc, root='', hub=False):
+    """Today's Picks (Chris, Dec 2): under Hottest Trends on home and every hub, laid out
+    like Top Streaks of the Day. Home: All · each sport pills; All the 3 strongest across
+    the sports (one a game), a sport its 3 (one from each of its first 3 narratives, as
+    /picks/), each with its "More" link. A hub: its 3. The cards are the Picks pages'
+    (scripts/picks_pages.py): their picks come in from picks/cards.json (assets/access.js)."""
+    if not sports.PICKS_LIVE:
+        return ''
+    import picks_pages
+    import picks_v2
+    try:
+        with open(picks_v2.LOG_PATH, encoding='utf-8') as f:
+            log = json.load(f)
+    except (OSError, ValueError):
+        log = {}
+    leans = picks_pages.todays(log, now_utc, S)
+    per = {}
+    for sport in S.values():
+        xs = picks_pages.index_leans(leans.get(sport.key) or [], now_utc)
+        per[sport.key] = (sport, sorted(xs, key=lambda x: (x[1].get('start') or '', x[1]['id'])))
+
+    def cards(sport_of, xs):
+        return f'<div class="tr-cards pk-cards">{"".join(picks_pages.card(sport_of(p), p, root, lead=picks_pages.row_lead(t, p)) for t, p in xs)}</div>'
+
+    def link(sport):
+        return f'<div class="fr-links">{more_link(f"{root}{sports.picks_path(sport.sp).lstrip(chr(47))}", f"More {esc(sport.label)} Picks")}</div>'
+    head = '<div class="fr-head"><h2>Today&rsquo;s Picks</h2></div>'
+    src = f' data-pk-src="{root}picks/cards.json"'
+    if hub:
+        sport, xs = next(iter(per.values()), (None, []))
+        if not sport:
+            return ''
+        if sport.weekly:
+            head = '<div class="fr-head"><h2>This Week&rsquo;s Picks</h2></div>'
+        body = cards(lambda p: sport, xs) if xs else f'<p class="fr-empty">No {esc(sport.label)} picks posted yet.</p>'
+        out = f'<section class="fr-sec" id="picks"{src}>{head}{body}{link(sport)}</section>'
+    else:
+        live = [(sp, xs) for sp, xs in per.values() if xs]
+        if not live:
+            return ''
+        every, games = [], set()
+        for t, p in sorted([x for _, xs in live for x in xs], key=lambda x: (picks_pages.started(x[1], now_utc), -x[1]['net'], x[1]['id'])):
+            if p['game'] not in games:
+                games.add(p['game'])
+                every.append((t, p))
+        every = sorted(every[:INDEX_CARDS], key=lambda x: (x[1].get('start') or '', x[1]['id']))
+        of = {sp.key: sp for sp, _ in live}
+        tabs = pills('Sport', [('all', 'All')] + [(sp.key, sp.label, icons.sport_icon(sp.sp)) for sp, _ in live])
+        panes = (f'<div data-pane="all">{cards(lambda p: of[p["sport"]], every)}<div class="fr-links">{more_link(f"{root}picks/", "More picks")}</div></div>'
+                 + ''.join(f'<div data-pane="{sp.key}" data-only hidden>{cards(lambda p, sp=sp: sp, xs)}{link(sp)}</div>' for sp, xs in live))
+        out = f'<section class="fr-sec" id="picks"{src}>{head}{tabs}{panes}</section>'
+    picks_pages.save_bodies(picks_pages.ROOT)   # these cards' picks, for assets/access.js
+    return out
+
+
 def streaks_index_body(S, now_utc, h1, root='../'):
     day = index_day(now_utc)
     out = ''
@@ -2388,5 +2443,6 @@ def sections(S, now_utc, root='', hub=False, learn=''):
             + box('fv-slate', slate(S, now_utc, root, hub)) + box('fv-bn', bignums.section(S, now_utc, root, hub))
             + box('fv-pair', pair)
             + box('fv-trends', hottest_trends(S, now_utc, root, hub, early=bool(st) and st['key'] == 'early'))
+            + box('fv-picks', picks_row(S, now_utc, root, hub))   # Today's Picks (Chris, Dec 2)
             + box('fv-results', yesterdays_results(S, res_day, root, hub, week=res_week)) + box('fv-learn', learn) + (f'<div class="fv-ad">{ad}</div>' if ad else '')
             + f'</div>{FRONT_JS}')

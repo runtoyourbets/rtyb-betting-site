@@ -391,6 +391,12 @@ def sport_body(sport, leans, root='../../', now_utc=None):
             f'{secs}<p class="fr-empty pk-none" hidden>No leans here.</p></div>{PICKS_JS}')
 
 
+def row_lead(t, p):
+    """A row's card (the index, home and the Arenas) shows no badges: Stacked leads with the
+    pick's own first narrative (badges stay in a sport page's Stacked section; Chris, Dec 2)."""
+    return t if t != 'Stacked' else (tags_of(p) or [t])[0]
+
+
 def index_leans(leans, now_utc=None):
     """The index's leans for a sport (Chris, Dec 1): [(narrative, lean)], the strongest lean
     (Stacked first) from each of the first 3 narratives that have one, never two from the
@@ -421,7 +427,7 @@ def index_body(S, leans, now_utc, root='../'):
     out = ''
     for sport in S.values():
         xs = sorted(index_leans(leans.get(sport.key) or [], now_utc), key=lambda x: (x[1].get('start') or '', x[1]['id']))
-        inner = (f'<div class="tr-cards pk-cards">{"".join(card(sport, p, root, lead=t) for t, p in xs)}</div>' if xs
+        inner = (f'<div class="tr-cards pk-cards">{"".join(card(sport, p, root, lead=row_lead(t, p)) for t, p in xs)}</div>' if xs
                  else f'<p class="fr-empty">No {esc(sport.label)} leans for {"this week" if sport.weekly else "today"} yet.</p>')
         out += front.index_section(sport, inner, f'{root}{sports.picks_path(sport.sp).lstrip("/")}', f'More {esc(sport.label)} Picks')
     day = front.index_day(now_utc)
