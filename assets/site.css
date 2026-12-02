@@ -107,7 +107,7 @@
     --fs-gate-title: clamp(20px, 0.9vw + 16px, 26px); --fs-gate-body: clamp(14px, 0.2vw + 13px, 15px); --fs-gate-btn: clamp(15px, 0.3vw + 14px, 17px);
     /* gated content v2 (Chris, Dec 2): tints, the Premium ghost card, the paywall scrim, compact sizes */
     --free-tint: #171B2E; --free-tint-border: #3B3470;
-    --prem-border: var(--gold); --prem-text: var(--premium-ink); --prem-tint: #1C1806; --prem-tint-border: #5C4A12; --prem-ghost: #16140C;
+    --prem-border: var(--gold); --prem-text: var(--premium-ink); --prem-tint: #1C1806; --prem-tint-border: #5C4A12; --prem-ghost: #16140C; --prem-card: #1A1710;
     --blur-a: #7A5A3A; --blur-b: #2A3240; --scrim: rgba(11, 14, 20, 0.85); --overlay: rgba(0, 0, 0, 0.6);
     --btn-h: 44px; --btn-h-lg: 50px;
     --fs-gate-cta: clamp(18px, 0.5vw + 16px, 22px); --fs-gate-panel: clamp(22px, 1vw + 18px, 30px); --fs-gate-small: 13px; --fs-gate-meta: 12px;
@@ -218,7 +218,7 @@
     --premium-ink: #8A5A00; --premium-on: #1A1400; --premium-glow: rgba(217, 160, 20, 0.20); --premium-shadow: rgba(217, 160, 20, 0.20);
     --premium-banner-bg: #FFF8E1; --premium-banner-border: #F0D77A;
     --free-tint: #F3EFFF; --free-tint-border: #D6C8FB;
-    --prem-border: var(--gold); --prem-tint: #FFF8E1; --prem-tint-border: #F0D77A; --prem-ghost: #FFFDF5;
+    --prem-border: var(--gold); --prem-tint: #FFF8E1; --prem-tint-border: #F0D77A; --prem-ghost: #FFFDF5; --prem-card: #FFFBEC;
     --blur-a: #F2C9A5; --blur-b: #E8EBF1; --scrim: rgba(245, 246, 250, 0.88); --overlay: rgba(11, 14, 20, 0.45);
     --stat: #B45309;
     --mkh-text: #4B2FB8;
@@ -288,7 +288,7 @@
       --premium-ink: #8A5A00; --premium-on: #1A1400; --premium-glow: rgba(217, 160, 20, 0.20); --premium-shadow: rgba(217, 160, 20, 0.20);
       --premium-banner-bg: #FFF8E1; --premium-banner-border: #F0D77A;
       --free-tint: #F3EFFF; --free-tint-border: #D6C8FB;
-      --prem-border: var(--gold); --prem-tint: #FFF8E1; --prem-tint-border: #F0D77A; --prem-ghost: #FFFDF5;
+      --prem-border: var(--gold); --prem-tint: #FFF8E1; --prem-tint-border: #F0D77A; --prem-ghost: #FFFDF5; --prem-card: #FFFBEC;
       --blur-a: #F2C9A5; --blur-b: #E8EBF1; --scrim: rgba(245, 246, 250, 0.88); --overlay: rgba(11, 14, 20, 0.45);
       --stat: #B45309;
       --mkh-text: #4B2FB8;
@@ -4187,9 +4187,15 @@
   /* locked cards */
   .acc-card[data-cta="free"] { border: 2px solid var(--free); box-shadow: 0 0 0 4px var(--free-glow); }
   .acc-card[data-cta="free-quiet"] { border: 2px solid var(--free); }
-  .acc-card[data-cta="premium"] { border: 2px solid var(--prem-border); box-shadow: 0 0 0 4px var(--prem-glow); }
-  .acc-card[data-cta="premium-ghost"] { border-color: var(--prem-border); background: var(--prem-ghost); }
-  .acc-card[data-cta="premium-ghost"] .acc-face { padding: 0; }
+  /* the locked Premium card, guest and free (Chris, Dec 2): gold only here */
+  .acc-card[data-cta="premium"], .acc-card[data-cta="premium-ghost"] { border: 1px solid var(--prem-border) !important; border-radius: 14px !important; background: var(--prem-card); box-shadow: none; min-height: 170px; }
+  [data-cta^="premium"] .acc-face { gap: 14px; padding: 18px; }
+  [data-cta^="premium"] .acc-hd-end { color: var(--text-muted); font-weight: var(--fw-price); }
+  .acc-chip { flex: none; padding: 3px 8px; border: 1px solid var(--prem-border); border-radius: 6px; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-team); text-transform: uppercase; letter-spacing: var(--ls-label); color: var(--premium-ink); white-space: nowrap; }
+  .acc-b.acc-b-join { gap: 7px; min-height: var(--btn-h); padding: 0 18px 0 12px; border: 0; border-radius: 10px; background: var(--gold); color: var(--premium-on); font-family: var(--ff-display); font-size: var(--fs-gate-btn); font-weight: var(--fw-section); letter-spacing: 0.04em; text-transform: uppercase; }
+  .acc-b.acc-b-join:hover { filter: brightness(0.92); }
+  .acc-b.acc-b-join:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+  .acc-watch { flex: none; }
   .acc-ghost-link { flex: 1; display: flex; flex-direction: column; gap: 10px; padding: var(--card-pad-y) var(--card-pad-x); color: inherit; text-decoration: none; border-radius: inherit; }
   .acc-ghost-link:focus-visible { outline: 3px solid var(--text); outline-offset: -3px; }
   .acc-hd { display: flex; align-items: center; gap: 6px; min-width: 0; font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); color: var(--text); }
@@ -4199,7 +4205,6 @@
   .acc-tm { display: inline-flex; align-items: center; gap: 5px; }
   .acc-at { color: var(--text-muted); font-weight: var(--fw-body); }
   .acc-hd-end { margin-left: auto; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
-  [data-cta="premium-ghost"] .acc-hd-end { color: var(--premium-ink); font-weight: var(--fw-team); }
   .acc-blur-bar { display: block; flex: 1; min-width: 40px; height: 12px; border-radius: 6px; background: var(--blur-a); filter: blur(3px); opacity: 0.75; }
   .acc-face > .acc-blur-bar, .acc-ghost-link > .acc-blur-bar { flex: none; }
   .acc-mk { display: flex; align-items: center; gap: 8px; font-family: var(--ff-body); font-size: var(--fs-body); color: var(--text); }

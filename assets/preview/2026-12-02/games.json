@@ -406,7 +406,7 @@
    },
    {
     "label": "NBA · New York Knicks at Milwaukee Bucks · 8:00 PM ET",
-    "trends": 30,
+    "trends": 31,
     "value": "nba:401910080"
    },
    {
@@ -526,7 +526,7 @@
    },
    {
     "label": "NBA · Minnesota Timberwolves at LA Clippers · 10:30 PM ET",
-    "trends": 16,
+    "trends": 15,
     "value": "nba:401910084"
    },
    {
@@ -596,7 +596,7 @@
    },
    {
     "label": "New York Knicks at Milwaukee Bucks · 8:00 PM ET",
-    "trends": 30,
+    "trends": 31,
     "value": "nba:401910080"
    },
    {
@@ -616,7 +616,7 @@
    },
    {
     "label": "Minnesota Timberwolves at LA Clippers · 10:30 PM ET",
-    "trends": 16,
+    "trends": 15,
     "value": "nba:401910084"
    }
   ],
