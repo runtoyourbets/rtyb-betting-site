@@ -329,7 +329,8 @@ def section(S, now_utc, root='', hub=False):
     # with a game that day still to start, the soonest first (the default pill)
     sday = front.slate_day(S, now_utc) if not hub else None
     for sport in S.values():
-        if sday and not any(not front.started(g, now_utc) for g in front.today_lined(sport, sday)):
+        # football: its week's games with a line, whatever the Slate's day (Chris, Dec 2)
+        if sday and not sport.weekly and not any(not front.started(g, now_utc) for g in front.today_lined(sport, sday)):
             continue
         html, day = sport_card(sport, now_utc, root)
         if html:
