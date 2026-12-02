@@ -766,12 +766,13 @@
    "sel": "lo",
    "sport": "nba",
    "start": "2026-12-02T04:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Spot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.8696
   },
   "nba|401910074|game|total|lo": {
    "against": 2,
@@ -825,13 +826,14 @@
    "sel": "lo",
    "sport": "nba",
    "start": "2026-12-02T04:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Hot",
     "Spot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.9091
   },
   "nba|401910075|1h|ml|home": {
    "against": 0,
@@ -1784,6 +1786,53 @@
     "Hot"
    ],
    "tier": "A"
+  },
+  "nba|401910084|1q|ats|home": {
+   "against": 0,
+   "agree": 4,
+   "align": "Aligned",
+   "away": "min",
+   "date": "2026-12-02",
+   "evidence": [
+    "E5",
+    "E3",
+    "E4",
+    "E1"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401910084",
+   "home": "lac",
+   "id": "nba|401910084|1q|ats|home",
+   "line": 1.5,
+   "lines": [
+    "League: Back small underdogs 57% (98-75) +14.83u",
+    "MIN 1Q ats, Last 10 30% (3-7) +3.62u",
+    "MIN 1Q ats, 3 straight L"
+   ],
+   "mkt": "ats",
+   "net": 5,
+   "other": null,
+   "pick": "LAC 1Q Spread +1.5",
+   "posted": "2026-12-02T07:02Z",
+   "price": -122,
+   "says": [
+    "League trend: backing small underdogs is 98-75 (57%) this season.",
+    "LAC has covered the 1st-quarter spread in 12 of 20 this season.",
+    "MIN has covered the 1st-quarter spread in just 3 of its last 10 (30%).",
+    "MIN has failed to cover 3 straight 1st-quarter spreads."
+   ],
+   "seg": "1q",
+   "sel": "home",
+   "sport": "nba",
+   "start": "2026-12-03T03:30Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "B"
   },
   "nba|401910085|1q|ats|away": {
    "against": 0,
