@@ -27,7 +27,7 @@ REASONS = 4            # sentences a story draws on
 STACKED = 4            # narratives on one play that make it Stacked (Chris, Dec 1: 4, the heaviest plays)
 PER_THEME = picks_v2.rules().get('per_theme', 6)   # leans per narrative per sport
 THEMES = [
-    ('Stacked', '\U0001F9F1'),
+    ('Stacked', '\U0001F4DA'),   # not the brick: that's Brick Wall in Team Trends
     ('Over', '\U0001F4C8'), ('Under', '\U0001F4C9'), ('Chalk', '\U0001F3DB️'), ('Plus', '\U0001F4B8'),
     ('Rider', '\U0001F3C7'), ('Hot', '\U0001F525'), ('Due', '⏳'),
     ('Fresh', '\U0001F50B'), ('Tired', '\U0001F634'), ('Home Cooking', '\U0001F3E0'), ('Road Weary', '✈️'),
