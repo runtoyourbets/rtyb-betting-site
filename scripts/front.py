@@ -320,11 +320,12 @@ def result_rows(sport, games, k):
         return v[i] if v and len(v) > i else None
 
     rows = []
-    if k == 'game':
-        # the full game: its result and closing lines (fr / fo) in the shape the segments use
-        games = [dict(g, res={'game': g['fr']['game']}, odds={'game': (g.get('fo') or {}).get('game') or {}})
-                 for g in games if (g.get('fr') or {}).get('game')]
-    if k == 'game':
+    full = k in ('game', '2h')   # the full game and the 2nd Half: from fr / fo, the same shape
+    if full:
+        # the full game (or 2nd Half): its result and closing lines (fr / fo) in the shape the segments use
+        games = [dict(g, res={k: g['fr'][k]}, odds={k: (g.get('fo') or {}).get(k) or {}})
+                 for g in games if (g.get('fr') or {}).get(k)]
+    if full:
         pass
     elif sport.key == 'nhl':
         hm, fv = Row('Home teams', ties=True), Row('Favorites', ties=True)
@@ -363,7 +364,7 @@ def result_rows(sport, games, k):
                 bf.add(su_side(r, f == 'home'), u_at(u, 'su', 0 if f == 'away' else 1))
             if r.get('tot') and r['tot'] != 'NA':
                 fo.add({'O': 'W', 'U': 'L'}.get(r['tot'], 'T'), u_at(u, 'tot', 0))
-    if k == 'game' or not (sport.key == 'nhl' or sport.doc.get('sportType') == 'baseball'):
+    if full or not (sport.key == 'nhl' or sport.doc.get('sportType') == 'baseball'):
         seg = next((s for s in sport.segments if s['key'] == k), {})
         ml = 'ML' in (seg.get('markets') or ['ML']) and sport.key not in sports.COLLEGE   # college: no moneyline here
         sh = Row('Home teams (moneyline)') if ml else None
@@ -422,17 +423,20 @@ def seg_name(sport, k):
         return 'Game'
     if k == 'f5':
         return 'First 5'
+    if k == '2h':
+        return '2nd Half'
     return next((s['label'] for s in sport.segments if s['key'] == k), k.upper())
 
 
 def result_segments(sport):
     """The segments a Results box is drawn for (NHL 1P, MLB NRFI · F5, the
-    spread sports' first segments), then the full game."""
+    spread sports' first segments), then the full game; the spread sports
+    then the 2nd Half (Chris, Dec 2: free with an account, config actions)."""
     if sport.key == 'nhl':
         return ['1p', 'game']
     if sport.doc.get('sportType') == 'baseball':
         return ['f5', 'game']
-    return sport.seg_keys() + ['game']
+    return sport.seg_keys() + ['game', '2h']
 
 
 # ------------------------------------------------------ Yesterday's Best

@@ -306,6 +306,9 @@ class ContentGateTest(unittest.TestCase):
         self.assertEqual((a['need'], a['copy']['guest'], a['copy']['free']), ('premium', 'dueGuest', 'duePremium'))
         self.assertIn(':not(:first-child)', a['selector'])
         self.assertEqual(c['copy']['duePremium']['tier'], 'premium')
+        rh = c['actions']['results-2h']   # Yesterday's Results: the 2nd Half tab needs a free account
+        self.assertEqual((rh['need'], sorted(rh['pages']), rh['copy']), ('free', ['home', 'hub'], 'segGuest2h'))
+        self.assertIn('[data-pick="2h"]', rh['selector'])
         gs = c['actions']['games-segment']   # Matchups and Odds: any date; Game and 2nd Half ask a guest
         self.assertEqual((gs['need'], sorted(gs['pages']), gs['copy']), ('free', ['games', 'odds'], 'segGuest'))
         self.assertIn('[data-seg="game"]', gs['selector'])
