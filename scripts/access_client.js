@@ -82,6 +82,57 @@
     return '';
   }
 
+  // ------------------------------------------------------------ pager
+  // Every list of trends, streaks and picks (config "pager"; Chris, Dec 2): 3 at a time in
+  // the list's own order, More for the next 3, Less to fold back to 3. The page's own filters
+  // and sorts hide items with [hidden]; the pager pages what they leave, and starts over at 3
+  // when that changes. Gating then sees only the cards in view.
+  var PG_ID = 0;
+  function pageLists() {
+    var P = CFG.pager || {}, first = P.first || 3, step = P.step || 3;
+    (P.lists || []).forEach(function(sel) {
+      document.querySelectorAll(sel).forEach(function(list) {
+        var items = Array.prototype.filter.call(list.children, function(c) {
+          return c.tagName !== 'BUTTON' && !c.hasAttribute('data-acc-part') && !c.classList.contains('acc-li') && !c.classList.contains('acc-phone-off') && !c.hidden;
+        });
+        var sig = items.map(function(c) { return c.__pgi || (c.__pgi = ++PG_ID); }).join(',');
+        var st = list.__pg || (list.__pg = { n: first, sig: sig });
+        if (st.sig !== sig) { st.sig = sig; st.n = first; }   // a new filter or sort: back to 3
+        items.forEach(function(c, i) {
+          var off = i >= st.n;
+          if (off !== c.hasAttribute('data-pg-off')) { if (off) c.setAttribute('data-pg-off', ''); else c.removeAttribute('data-pg-off'); }
+        });
+        // a paywall or an inline gate already stands for the rest (all locked): no More past it
+        var walled = !!list.querySelector(':scope > [data-acc-part="acc-paywall"], :scope > [data-acc-part="acc-inline"], :scope > .acc-li > .acc-inline');
+        var more = items.length > st.n && !walled, less = st.n > first && items.length > first;
+        var bar = list.nextElementSibling && list.nextElementSibling.classList.contains('pg-bar') ? list.nextElementSibling : null;
+        if (!more && !less) { if (bar) bar.remove(); return; }
+        if (!bar) {
+          list.insertAdjacentHTML('afterend', '<div class="pg-bar"><button type="button" class="tr-more pg-more" data-pg="more">More</button>' +
+            '<button type="button" class="tr-more pg-less" data-pg="less">Less</button></div>');
+          bar = list.nextElementSibling;
+        }
+        bar.__list = list;
+        var m = bar.querySelector('[data-pg="more"]'), l = bar.querySelector('[data-pg="less"]');
+        if (m.hidden !== !more) m.hidden = !more;
+        if (l.hidden !== !less) l.hidden = !less;
+      });
+    });
+  }
+  document.addEventListener('click', function(e) {
+    var b = e.target.closest && e.target.closest('.pg-bar [data-pg]');
+    if (!b) return;
+    var bar = b.parentNode, list = bar.__list, P = CFG.pager || {};
+    if (!list || !list.__pg) return;
+    if (b.getAttribute('data-pg') === 'more') list.__pg.n += P.step || 3;
+    else {
+      list.__pg.n = P.first || 3;
+      var top = list.getBoundingClientRect().top;
+      if (top < 0) window.scrollBy(0, top - 90);   // back to the top of the list when it folds
+    }
+    apply();
+  });
+
   // ------------------------------------------------------------ gates
   // The gated-card system (Chris, Dec 2: the gated-cards reference). Every list on the page
   // that config "where" names is one row of cards (or rows); each item's tier comes from the
@@ -333,7 +384,7 @@
           items = items.filter(function(el) { return !el.classList.contains('acc-phone-off'); });
         }
         if ((CFG.count_visible || []).indexOf(kind) !== -1) {   // badge-filtered lists: the cards in view
-          var shown = function(el) { return !el.hidden && (el.classList.contains('acc-rest') || el.getClientRects().length > 0); };
+          var shown = function(el) { return !el.hidden && !el.hasAttribute('data-pg-off') && (el.classList.contains('acc-rest') || el.getClientRects().length > 0); };
           items.forEach(function(el) { if (!shown(el)) unlockItem(el); });
           items = items.filter(shown);
         }
@@ -342,7 +393,7 @@
           // the item's tier: open to everyone, Free, or Premium (a pool caps a free account across lists)
           var tier = within(limit(kind, 'guest'), i, pi) ? 'guest' : within(limit(kind, 'free'), i, pi) ? 'free' : 'premium';
           var pn = poolOf(kind), cap = pn ? CFG.pools[pn].free : null;
-          if (tier !== 'premium' && cap !== null && cap !== undefined && !el.hidden && (el.classList.contains('acc-rest') || el.getClientRects().length)) {
+          if (tier !== 'premium' && cap !== null && cap !== undefined && !el.hidden && !el.hasAttribute('data-pg-off') && (el.classList.contains('acc-rest') || el.getClientRects().length)) {
             if ((pooled[pn] || 0) >= cap) tier = 'premium';
             else pooled[pn] = (pooled[pn] || 0) + 1;
           }
@@ -511,6 +562,7 @@
     try {
       var type = pageType();
       gateColumns();
+      pageLists();
       gateContent(type);
       gateLists(type);
       gateViews(type);

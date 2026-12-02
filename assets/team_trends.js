@@ -18,7 +18,7 @@
  */
 (function(root) {
   'use strict';
-  var HI = 0.7, LO = 0.3, FIRST = 3, STEP = 3;   // 3 cards, then More, 3 a click (Chris, Nov 30)
+  var HI = 0.7, LO = 0.3, FIRST = 1000, STEP = 1000;   // all drawn: the shared pager (assets/access.js) shows 3, then More / Less (Chris, Dec 2)
   var MIN = {
     daily: { season: 8, last10: 10, split: 6, dow: 5 },
     nfl: { season: 5, last10: 0, split: 4, dow: 3 },
@@ -361,7 +361,7 @@
       var modes = [['all', 'All'], ['seg', 'Segment']];
       var top = '<div class="tr-frow2">' + row('mode', modes, 'all', 'Show') + '<span class="tr-sortl t-label">Sort</span>' + row('sort', [['pct', '%'], ['units', 'Units']], 'pct', 'Sort by') + '</div>';   // % by default (Chris, Dec 1)
       var rfi = list.some(function(c) { return c.m === 'rfi'; }) ? ' data-tt-rfi="1"' : '';
-      return '<div class="tt-box"' + rfi + ' data-tt-mode="all" data-tt-sort="pct" data-tt-side="all" data-tt-seg="' + esc(k0) + '" data-tt-mkt="' + esc(m0 || '') + '" data-tt-b="" data-tt-shown="' + (opts.first || FIRST) + '" data-tt-step="' + STEP + '">' +
+      return '<div class="tt-box"' + rfi + ' data-tt-mode="all" data-tt-sort="pct" data-tt-side="all" data-tt-seg="' + esc(k0) + '" data-tt-mkt="' + esc(m0 || '') + '" data-tt-b="" data-tt-shown="' + FIRST + '" data-tt-step="' + STEP + '">' +
         '<div class="tr-filters">' + top + '<div class="tt-segrows" hidden>' + segRows + '</div>' + badges + '</div>' +
         '<p class="tp-sub mt-def tt-def"></p>' +
         '<div class="tr-cards tt-cards">' + list.map(function(c) { return card(c, h, opts.past); }).join('') + '</div>' +

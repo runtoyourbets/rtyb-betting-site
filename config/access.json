@@ -102,6 +102,17 @@
   "h2h": [["past-matchups", "free", "#mx-h2h .mx-card", "#mx-h2h .mx-pillbar"]]
  },
 
+ "pager": {
+  "_about": "Every list of trends, streaks and picks (Chris, Dec 2): 3 at a time in the list's own order (% or units), More for the next 3, Less to fold back to 3. A new filter or sort starts at 3 again. [CSS of the list; its children are the items].",
+  "first": 3,
+  "step": 3,
+  "lists": [
+   "#matchup-trends .mt-grid", ".tt-box .tt-cards", "#league-trends .tr-cards",
+   "#mx-trends .mx-lgrid", "#mx-streaks .mx-list", "#tp-streaks .mx-list",
+   "#sportApp .sk-wgrid", "#skRecords .sk-list", ".pk-theme .pk-cards"
+  ]
+ },
+
  "features": {
   "due": "free",
   "days": "free",

@@ -286,3 +286,18 @@ class TeamMatchupTest(unittest.TestCase):
             self.assertIn(bit, js)
         self.assertEqual(self.c['copy']['listGuest'], 'See all {team} {noun}s free')
 
+
+class PagerTest(unittest.TestCase):
+    """Chris, Dec 2: every list of trends, streaks and picks shows 3, then More (3 more) and Less."""
+
+    def test_three_then_more_and_less(self):
+        P = access.config()['pager']
+        self.assertEqual((P['first'], P['step']), (3, 3))
+        for sel in ('#mx-trends .mx-lgrid', '.tt-box .tt-cards', '#league-trends .tr-cards', '#matchup-trends .mt-grid',
+                    '#mx-streaks .mx-list', '#tp-streaks .mx-list', '#sportApp .sk-wgrid', '.pk-theme .pk-cards'):
+            self.assertIn(sel, P['lists'])
+        js = access.script()
+        for bit in ('function pageLists', 'data-pg="more"', 'data-pg="less"', 'data-pg-off'):
+            self.assertIn(bit, js)
+        css = open(os.path.join(ROOT, 'template.html'), encoding='utf-8').read()
+        self.assertIn('[data-pg-off] { display: none !important; }', css)

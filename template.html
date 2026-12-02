@@ -4256,6 +4256,10 @@ __THEME_HEAD__
   .acc-panel-icon { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--prem-tint); color: var(--premium-ink); }
   .acc-panel[data-tier="free"] .acc-panel-icon { background: var(--free-tint); color: var(--free); }
   .acc-li { list-style: none; }
+  /* the shared pager: 3 at a time, More / Less (Chris, Dec 2) */
+  [data-pg-off] { display: none !important; }
+  .pg-bar { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pg-bar [hidden] { display: none; }
   /* Free on phones: one sticky Go Premium bar above the tab bar */
   .acc-sticky { display: none; }
   @media (max-width: 640px) {

@@ -22,7 +22,7 @@ import sports
 from front import esc
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FIRST, STEP = 3, 3     # cards per theme, then More
+FIRST, STEP = 3, 1000  # all drawn: the shared pager (assets/access.js) shows 3, then More / Less (Chris, Dec 2)
 INDEX_LEANS = 3        # per sport on /picks/: one from each of the first 3 themes
 REASONS = 4            # sentences a story draws on
 STACKED = 4            # narratives on one play that make it Stacked (Chris, Dec 1: 4, the heaviest plays)

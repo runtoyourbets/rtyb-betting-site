@@ -73,8 +73,9 @@ class LabelTextTest(unittest.TestCase):
 class TrendsPageTest(unittest.TestCase):
     def test_rules(self):
         js = read('assets', 'sport.js')
-        self.assertIn('MT_GAMES = 3;   // 3 cards, then More', js)   # Chris, Nov 30: 3, then More
-        self.assertIn('TR_ALL_FIRST = 3, TR_ALL_STEP = 3;', js)
+        # Chris, Dec 2: every card drawn; the shared pager (config "pager") shows 3, then More / Less
+        self.assertIn('MT_GAMES = 1000;', js)
+        self.assertIn('TR_ALL_FIRST = 1000, TR_ALL_STEP = 1000;', js)
         self.assertIn('data-tr-allmore="lt">More</button>', js)
         self.assertIn('League trends start once teams have played 10 games.', js)
         self.assertIn('See last season&rsquo;s trends &rarr;', js)

@@ -3500,7 +3500,7 @@
   // All: every card on the slate, the strongest first (season units, then
   // the rate), TR_ALL_FIRST shown, then TR_ALL_STEP more per "Show more";
   // past TR_OPEN the Running Tab lock still applies
-  var TR_ALL_FIRST = 3, TR_ALL_STEP = 3;   // 3 cards, then More, 3 a click (Chris, Nov 30)
+  var TR_ALL_FIRST = 1000, TR_ALL_STEP = 1000;   // all drawn: the shared pager (assets/access.js) shows 3, then More / Less (Chris, Dec 2)
   // League Trends' sort (Chris, Nov 30): Units (season units, then the rate) or % (the rate, then units)
   function trSort(cards) {
     var byPct = (TRF.lt || {}).sort !== 'units';   // % by default (Chris, Dec 1)
@@ -3555,7 +3555,7 @@
       '<div id="ttBox">' + ttSection(o) + '</div>' +   // Team Trends (Chris, Nov 30)
       '<div id="ltBox">' + ltSection(o) + '</div>';
   }
-  var TR_OPEN = 6, TR_PHONE = 3, MT_GAMES = 3;   // 3 cards, then More (Chris, Nov 30)
+  var TR_OPEN = 6, TR_PHONE = 3, MT_GAMES = 1000;   // all drawn: the shared pager (assets/access.js) shows 3, then More / Less (Chris, Dec 2)
   // No card qualifies: early in the season it says when they start; last
   // season's strongest trends (trends.json lastSeason) open in place
   function noTrendsCard(o, k) {
@@ -4835,7 +4835,7 @@
   // mode: All (every segment and market, longest first, SK_ALL_FIRST rows then
   // SK_ALL_STEP more per "Show more") or Segment (the Segment · Market · Home /
   // Away rows); Chris, Nov 29
-  var SK_ALL_FIRST = 5, SK_ALL_STEP = 5;   // 5 rows, then More, 5 a click (Chris, Nov 30)
+  var SK_ALL_FIRST = 1000, SK_ALL_STEP = 1000;   // all drawn: the shared pager (assets/access.js) shows 3, then More / Less (Chris, Dec 2)
   function skFresh() { return { mode: 'all', seg: null, m: null, v: 'all', rs: 0, rmode: 'all', rseg: null, rm: null, rv: 'all', rsort: 'long', more: false, watchMore: false, sort: 'all', wsort: 'all', wn: SK_ALL_FIRST, rn: SK_ALL_FIRST, recn: SK_ALL_FIRST }; }
   var SK = null, SKF = skFresh(), SK_ODDS = {};
   var SK_SHOWN = 30;   // Still Running rows before "Show more"
