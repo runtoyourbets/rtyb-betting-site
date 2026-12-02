@@ -1,7 +1,7 @@
 """
 The Picks pages (Chris, Dec 1): plays told as narratives. Each lean is a side
 the site's own data backs today (scripts/picks_v2.py), told as a short story in
-its narrative's voice, with every narrative it carries; one with 3+ is Stacked.
+its narrative's voice, with every narrative it carries; one with 4+ is Stacked.
 
   /{sport}/picks/   the narratives (Over, Under, Chalk, Plus, Rider, Hot, Due,
                     Fresh, Tired, Home Cooking, Road Weary), each with its
@@ -24,7 +24,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FIRST, STEP = 3, 3     # cards per theme, then More
 INDEX_LEANS = 3        # per sport on /picks/: one from each of the first 3 themes
 REASONS = 4            # sentences a story draws on
-STACKED = 3            # narratives on one play that make it Stacked
+STACKED = 4            # narratives on one play that make it Stacked (Chris, Dec 1: 4, the heaviest plays)
 PER_THEME = picks_v2.rules().get('per_theme', 6)   # leans per narrative per sport
 THEMES = [
     ('Over', '\U0001F4C8'), ('Under', '\U0001F4C9'), ('Chalk', '\U0001F3DB️'), ('Plus', '\U0001F4B8'),

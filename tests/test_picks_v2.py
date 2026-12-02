@@ -192,9 +192,10 @@ class StoryTest(unittest.TestCase):
 
     def test_lead_sentence_first_and_stacked(self):
         import picks_pages
-        p = {'tags': ['Over', 'Due', 'Fresh'], 'says': ['TB has gone Over in the 1st period in 19 of 26 this season (73%).',
+        p = {'tags': ['Over', 'Due', 'Fresh', 'Road Weary'], 'says': ['TB has gone Over in the 1st period in 19 of 26 this season (73%).',
                                                        'TB has gone Over in the 1st period in 8 of 8 with more rest than the opponent.']}
         xs = picks_pages.reasons_of(p)
         self.assertEqual(len(xs), 2)   # a spot is not the same record as the season
         self.assertTrue(picks_pages.of_kind(xs[1], 'Fresh'))
         self.assertTrue(picks_pages.stacked(p))
+        self.assertFalse(picks_pages.stacked(dict(p, tags=['Over', 'Due', 'Fresh'])))   # Stacked is 4+ (Chris, Dec 1)
