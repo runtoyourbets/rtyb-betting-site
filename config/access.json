@@ -23,7 +23,7 @@
   "sport.trends.league": {"guest": 2, "free": 4, "premium": null},
 
   "h2h.picks": {"guest": {"page": 1}, "free": {"page": 3}, "premium": null},
-  "h2h.trends": {"guest": {"page": 1}, "free": {"page": 3}, "premium": null},
+  "h2h.trends": {"guest": {"page": 1}, "free": {"page": 5}, "premium": null},
   "h2h.streaks": {"guest": {"page": 1}, "free": {"page": 3}, "premium": null},
   "team.trends": {"guest": {"page": 1}, "free": {"page": 3}, "premium": null},
   "team.streaks": {"guest": {"page": 1}, "free": {"page": 3}, "premium": null},
@@ -32,6 +32,13 @@
 
  "phone_cards": 2,
  "_phone_cards": "Phones show this many cards in a row section (home, the Arenas, the index pages); desktop shows 3 (Chris, Dec 2).",
+
+ "pools": {
+  "_about": "A cap across several lists on a page, counted in page order over the cards in view; past it, Premium.",
+  "trends": {"_about": "Chris, Dec 2: a free account sees 5 trend cards in all on a sport Trends page and on a matchup page.",
+             "kinds": ["sport.trends.matchup", "sport.trends.team", "sport.trends.league", "h2h.trends"],
+             "guest": null, "free": 5, "premium": null}
+ },
 
  "count_visible": ["sport.trends.team", "team.trends", "h2h.trends", "index.trends", "index.streaks", "index.picks", "front.trends", "front.streaks", "front.picks"],
  "_count_visible": "Lists filtered by badge pills: the limit counts the cards in view, so each badge shows its top card(s).",

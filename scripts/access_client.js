@@ -236,6 +236,12 @@
   }
   function gateLists(type) {
     var page = {};   // per kind: items used so far across the page
+    // pools (Chris, Dec 2): a cap across several lists, e.g. a free account sees 5 trend cards in
+    // all on a sport Trends page or a matchup page (the cards in view, in page order)
+    var pooled = {};
+    function poolOf(kind) {
+      return Object.keys(CFG.pools || {}).filter(function(n) { return n.charAt(0) !== '_' && CFG.pools[n].kinds.indexOf(kind) !== -1; })[0];
+    }
     (CFG.where[type] || []).forEach(function(w) {
       var kind = w[0], lim = limit(kind);
       document.querySelectorAll(w[1]).forEach(function(list) {
@@ -256,7 +262,15 @@
         items.forEach(function(el, i) {
           var pi = (page[kind] = (page[kind] || 0) + 1) - 1, at = perPage ? pi : i;
           var n = lim === null ? Infinity : perPage ? lim.page : lim;
-          if (at < n) { unlockItem(el); return; }
+          if (at < n) {
+            var pn = poolOf(kind), cap = pn ? CFG.pools[pn][getState()] : null;
+            if (cap !== null && cap !== undefined && !el.hidden && el.getClientRects().length) {
+              if ((pooled[pn] || 0) >= cap) { lockItem(el, 'premium', !first, kind); first = first || el; return; }
+              pooled[pn] = (pooled[pn] || 0) + 1;
+            }
+            unlockItem(el);
+            return;
+          }
           lockItem(el, needFor(kind, i, pi), !first, kind);
           first = first || el;
         });
