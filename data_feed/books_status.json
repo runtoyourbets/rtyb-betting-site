@@ -15,7 +15,7 @@
   },
   "105": {
    "coverage": {
-    "nba": 87,
+    "nba": 96,
     "ncaab": 22,
     "ncaaf": 99,
     "nfl": 0,
@@ -80,14 +80,14 @@
   },
   "20": {
    "coverage": {
-    "nba": 79,
+    "nba": 83,
     "ncaab": 75,
     "ncaaf": 94,
     "nfl": 100,
     "nhl": 0
    },
    "group": "Sportsbook",
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "Caesars",
    "source": "Unabated + The Odds API"
   },
@@ -158,7 +158,7 @@
   },
   "89": {
    "coverage": {
-    "nba": 81,
+    "nba": 96,
     "ncaab": 75,
     "ncaaf": 100,
     "nfl": 100,
