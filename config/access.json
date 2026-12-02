@@ -41,7 +41,7 @@
   "_about": "Every word on a gated card, panel, strip and banner (Chris, Dec 2: gated content v2); {noun} is pick, trend or streak, {team} a team. Plain hyphens only.",
   "banner": {
    "_once": "Shown on the first page view of a visit, once per state; x closes it for the rest of the visit. None for Premium.",
-   "guest": {"lead": "You're seeing a preview.", "rest": "Join free to unlock more, or go Premium for everything."},
+   "guest": {"lead": "You're seeing a preview.", "leadTeam": "You're seeing a preview of {team}.", "leadMatchup": "You're seeing a preview of this matchup.", "rest": "Join free to unlock more, or go Premium for everything."},
    "free": {"lead": "You're on Free.", "rest": "Premium unlocks every pick, trend and streak, every day.", "cta": "Go Premium →"}
   },
   "freeCard": {"label": "Free with an account", "cta": "Join free"},
@@ -59,6 +59,7 @@
    "past-odds": {"name": "Past Odds", "title": "See past odds free", "body": "Past odds are free with an account."},
    "past-matchups": {"name": "Past Matchups", "title": "See past matchups free", "body": "Past matchups are free with an account."}
   },
+  "featurePremium": {"title": "{feature} is Premium", "cta": "Go Premium →"},
   "save": {"title": "Save your odds setup", "body": "Create a free account to keep your books and format every time you visit.", "cta": "Sign up free", "dismiss": "Not now"},
   "signup": "Sign up free",
   "login": "Log in",
@@ -93,7 +94,12 @@
   "streaks": [["sport.streaks.top", "#sportApp .sl-cards"], ["sport.streaks.inplay", "#sportApp .sk-wgrid:not(.sk-list)"], ["sport.streaks.running", "#sportApp .sk-list.sk-wgrid"], ["sport.streaks.longest", "#skRecords .sk-list"]],
   "trends": [["sport.trends.matchup", "#matchup-trends .mt-grid"], ["sport.trends.team", "#team-trends .tt-cards"], ["sport.trends.league", "#league-trends .tr-cards"]],
   "team": [["team.streaks", "#tp-streaks .mx-list"], ["team.trends", "#tp-streaks .tt-cards, #sportApp .tt-cards"]],
-  "h2h": [["h2h.streaks", "#mx-streaks .mx-list"], ["h2h.history", "#mx-h2h tbody"], ["h2h.trends", "#mx-trends .tt-cards, #mx-trends .mx-ltgrid, #mx-trends .mx-lgrid"]]
+  "h2h": [["h2h.streaks", "#mx-streaks .mx-list"], ["h2h.trends", "#mx-trends .tt-cards, #mx-trends .mx-ltgrid, #mx-trends .mx-lgrid"]]
+ },
+
+ "content_gates": {
+  "_about": "Whole sections a state needs (gated content v2, Chris, Dec 2): [copy.feature key, the state it needs, the box it covers, CSS of controls to hide with it]. The box shows a placeholder skeleton behind one panel.",
+  "h2h": [["past-matchups", "free", "#mx-h2h .mx-card", "#mx-h2h .mx-pillbar"]]
  },
 
  "features": {

@@ -262,3 +262,27 @@ class RoutesCopyTest(unittest.TestCase):
                   '--fs-gate-cta:', '--fs-gate-panel:', '.acc-b-free {', '.acc-b-free-outline {', '.acc-b-prem {', '.acc-dismiss {'):
             self.assertIn(t, css, t)
         self.assertEqual(css.count('--free-tint:'), 3)       # dark, light, system light
+
+
+class TeamMatchupTest(unittest.TestCase):
+    """Gated content v2, Phase 3 (Chris, Dec 2): team pages and matchup pages."""
+
+    def setUp(self):
+        self.c = access.config()
+
+    def test_past_matchups_is_a_content_gate(self):
+        self.assertEqual(self.c['content_gates']['h2h'][0][:2], ['past-matchups', 'free'])
+        kinds = [k for k, _ in self.c['where']['h2h']]
+        self.assertNotIn('h2h.history', kinds)          # the whole section is gated now, not its rows
+        self.assertIn('h2h.trends', kinds)
+        self.assertIn('h2h.streaks', kinds)
+
+    def test_page_banners_and_team_names(self):
+        g = self.c['copy']['banner']['guest']
+        self.assertEqual(g['leadTeam'], "You're seeing a preview of {team}.")
+        self.assertEqual(g['leadMatchup'], "You're seeing a preview of this matchup.")
+        js = access.script()
+        for bit in ('function teamOf', 'function pageTeam', 'function gateContent', 'acc-cg', 'data-acc-login', 'acc-li'):
+            self.assertIn(bit, js)
+        self.assertEqual(self.c['copy']['listGuest'], 'See all {team} {noun}s free')
+

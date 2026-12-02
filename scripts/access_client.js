@@ -100,7 +100,7 @@
   // Gated content v2 (Chris, Dec 2). state: the visitor's ('guest' | 'free' | 'premium');
   // tier: the item's ('guest' = open to everyone, 'free', 'premium'); seen: what this grid
   // already shows ({freeCta: count, premCard: bool}). Returns {kind, tier, emphasis}:
-  //   open       the card itself (Premium sees every card; the border marks its tier)
+  //   open       the card itself (Free's free-tier cards get a purple border; Premium sees plain cards)
   //   free-cta   a guest's Join free card: the first in a grid solid with the glow, the rest outline
   //   prem-ghost a guest's quiet Premium card (the whole card links to pricing)
   //   prem-card  a free account's one Premium card a grid: market shown, result blurred, Unlock
@@ -272,7 +272,8 @@
     if (old && html && old.__h === html && onlyExtrasAfter(old)) return;
     if (old) old.remove();
     if (!html) return;
-    var out = list.tagName === 'TBODY' ? '<tr class="acc-cta-row"><td colspan="99">' + html + '</td></tr>' : html;
+    var out = list.tagName === 'TBODY' ? '<tr class="acc-cta-row"><td colspan="99">' + html + '</td></tr>'
+      : /^(UL|OL)$/.test(list.tagName) ? '<li class="acc-li">' + html + '</li>' : html;
     list.insertAdjacentHTML('beforeend', out);
     list.lastElementChild.setAttribute('data-acc-part', part);
     list.lastElementChild.__h = html;
@@ -298,8 +299,21 @@
       '<a class="acc-b acc-b-prem acc-b-lg acc-b-block" href="' + esc(route('pricing')) + '">' + esc(p.cta) + '</a>' +
       '<a class="acc-panel-link" href="' + esc(route('pricing')) + '">' + esc(p.secondary) + '</a></div></div></div>';
   }
-  // a team page's team, for "See all Denver streaks free" (Phase 3 fills this in)
-  function teamOf() { return ''; }
+  // the team a list belongs to, for "See all Nuggets streaks free": a matchup page's streak
+  // tab (its team code), or a team page's team (the name the page shows)
+  function teamOf(list) {
+    var pane = list && list.closest && list.closest('[data-mx-pane^="stk:"]');
+    if (pane) {
+      var b = document.querySelector('[data-mx-pills="stk"] [data-v="' + pane.getAttribute('data-mx-pane').slice(4) + '"] .mx-ptm');
+      if (b) return b.textContent.trim();
+    }
+    return pageTeam();
+  }
+  function pageTeam() {
+    if (pageType() !== 'team') return '';
+    var n = document.querySelector('.tp-pick > summary .nm-full');
+    return n ? n.textContent.trim() : '';
+  }
   function within(lim, i, pi) { return lim === null || lim === undefined || (typeof lim === 'object' ? pi < lim.page : i < lim); }
   function gateLists(type) {
     var page = {}, pooled = {}, state = getState(), stripDone = {}, nouns = [];
@@ -361,6 +375,37 @@
     sticky(state === 'free' && document.querySelector('[data-cta="premium"], .acc-rest, .acc-inline[data-tier="premium"]') ? nouns : null);
     banner();
   }
+  // CONTENT GATE: a whole section a state needs. The box is out of view; a placeholder
+  // skeleton (never the real rows) sits behind one panel from config "copy".
+  var LOCK_LG = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+  function registerUrl() {   // the sign-up page returns the visitor here once it exists
+    var r = route('register');
+    return r.charAt(0) === '#' ? r : r + '?next=' + encodeURIComponent(location.pathname);
+  }
+  function contentGateHtml(fk, need) {
+    var C = CFG.copy || {}, f = (C.feature || {})[fk] || {}, P = C.featurePremium || {};
+    var sk = '<div class="acc-cg-behind" aria-hidden="true">' + new Array(7).join('<div class="acc-sk"></div>') + '</div>';
+    var panel = need === 'free'
+      ? '<div class="acc-panel" data-tier="free"><span class="acc-panel-icon">' + LOCK_LG + '</span><h3 class="acc-panel-t">' + esc(f.title) + '</h3>' +
+        '<p class="acc-panel-d">' + esc(f.body) + '</p>' +
+        '<a class="acc-b acc-b-free acc-b-lg acc-b-block" href="' + esc(registerUrl()) + '">' + esc(C.signup) + '</a>' +
+        '<p class="acc-panel-d" data-acc-login>' + esc(C.member) + ' <a class="acc-banner-link" href="' + esc(route('login')) + '">' + esc(C.login) + '</a></p></div>'
+      : '<div class="acc-panel" data-tier="premium"><span class="acc-panel-icon">' + LOCK_LG + '</span><h3 class="acc-panel-t">' + esc(String(P.title || '').replace('{feature}', f.name || '')) + '</h3>' +
+        '<a class="acc-b acc-b-prem acc-b-lg acc-b-block" href="' + esc(route('pricing')) + '">' + esc(P.cta) + '</a></div>';
+    return '<div class="acc-cg" data-for="' + esc(fk) + '"><div class="acc-cg-wrap">' + sk + '<div class="acc-paywall-front">' + panel + '</div></div></div>';
+  }
+  function gateContent(type) {
+    ((CFG.content_gates || {})[type] || []).forEach(function(g) {
+      var fk = g[0], need = g[1], box = document.querySelector(g[2]);
+      if (!box) return;
+      var locked = RANK[getState()] < RANK[need];
+      var old = box.parentNode.querySelector(':scope > .acc-cg[data-for="' + fk + '"]');
+      box.classList.toggle('acc-cg-off', locked);
+      if (g[3]) document.querySelectorAll(g[3]).forEach(function(h) { h.classList.toggle('acc-cg-off', locked); });
+      if (locked && !old) box.insertAdjacentHTML('afterend', contentGateHtml(fk, need));
+      if (!locked && old) old.remove();
+    });
+  }
   // a free account on a phone: one sticky Go Premium bar (CSS shows it at 640px and under)
   function sticky(nouns) {
     var s = (CFG.copy || {}).stickyBar || {}, b = document.getElementById('accSticky');
@@ -395,15 +440,18 @@
   // the banner above the first gated section (Guest: a preview; Free: you're on Free); none for Premium
   function banner() {
     var state = getState(), b = document.getElementById('accBanner'), C = CFG.copy || {}, copy = (C.banner || {})[state];
-    var locked = document.querySelector('.acc-lock');
+    var locked = document.querySelector('.acc-lock, .acc-cg');
     if (!copy || !locked || !bannerShows(VISIT, SHOWN, state)) { if (b) b.remove(); return; }
     if (b && b.getAttribute('data-state') === state) return;
     if (b) b.remove();
+    var type = pageType(), team = pageTeam();
+    var lead = state !== 'guest' ? copy.lead : type === 'team' && team && copy.leadTeam ? fill(copy.leadTeam, '', (/\/college-/.test(location.pathname) ? '' : 'the ') + team)
+      : type === 'h2h' && copy.leadMatchup ? copy.leadMatchup : copy.lead;
     var end = state === 'guest'
-      ? '<span>' + esc(C.member) + ' <a class="acc-banner-link" href="' + esc(route('login')) + '">' + esc(C.login) + '</a></span>'
+      ? (document.querySelector('[data-acc-login]') ? '' : '<span>' + esc(C.member) + ' <a class="acc-banner-link" href="' + esc(route('login')) + '">' + esc(C.login) + '</a></span>')
       : '<a class="acc-b acc-b-prem" href="' + esc(route('pricing')) + '">' + esc(copy.cta) + '</a>';
     var html = '<div class="acc-banner" id="accBanner" role="region" aria-label="Account status" data-state="' + state + '" data-tier="' + (state === 'guest' ? 'free' : 'premium') + '">' +
-      '<p><strong>' + esc(copy.lead) + '</strong> ' + esc(copy.rest) + '</p>' +
+      '<p><strong>' + esc(lead) + '</strong> ' + esc(copy.rest) + '</p>' +
       '<div class="acc-banner-end">' + end + '<button type="button" class="acc-dismiss" data-acc-dismiss aria-label="' + esc(C.dismiss || 'Dismiss') + '">' + X_ICON + '</button></div></div>';
     var head = document.querySelector('.ix-head') || document.querySelector('.page-head');
     if (head) { head.insertAdjacentHTML('afterend', html); return; }
@@ -463,6 +511,7 @@
     try {
       var type = pageType();
       gateColumns();
+      gateContent(type);
       gateLists(type);
       gateViews(type);
       fillPicks();
