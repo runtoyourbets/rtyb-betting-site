@@ -743,7 +743,7 @@ def evaluate(season, games, d, snap, node, cards, R, now=None, live=False):
                     'tags': tags, 'align': align, 'agree': len(keep),
                     'lines': [x['text'] for x in sorted(keep, key=lambda x: -x['pts'])[:3]],
                     # the narrative: the reasons in plain English, strongest first; the best case for the other side
-                    'says': [x['say'] for x in sorted(keep, key=lambda x: (-x['pts'], x['e']))],
+                    'says': list(dict.fromkeys(x['say'] for x in sorted(keep, key=lambda x: (-x['pts'], x['e'])))),   # a sentence once
                     'other': next((x['say'] for x in sorted(against, key=lambda x: (-x['pts'], x['e']))), None),
                     'evidence': [x['e'] for x in keep], 'evidence_against': [x['e'] for x in against],
                 })

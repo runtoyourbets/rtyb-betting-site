@@ -158,3 +158,16 @@ class CardTextTest(unittest.TestCase):
         self.assertEqual(picks_pages.reasons_of(p), ['a', 'b'])
         xs = [{'id': '1', 'start': '2026-12-02T03:00Z', 'net': 9}, {'id': '2', 'start': '2026-12-02T00:00Z', 'net': 4}]
         self.assertEqual([p['id'] for p in picks_pages.by_time(xs)], ['2', '1'])
+
+
+class NoRepeatsTest(unittest.TestCase):
+    def test_one_record_per_team_per_bet(self):
+        # Chris, Dec 1: "a lot of duplicate bullets"
+        import picks_pages
+        p = {'says': ['DAL has been tied after the 1st period in 11 of 26 this season (42%).',
+                      'League trend: home underdog games have ended tied, 64-94 (41%) this season.',
+                      'DAL has been tied after the 1st period in 5 of its last 10 (50%).',
+                      'DAL has been tied after the 1st period in 5 of its last 10 (50%).',
+                      'SEA has been tied after the 1st period in 9 of 25 this season (36%).',
+                      'DAL has been tied after 3 straight 1st periods.']}
+        self.assertEqual(picks_pages.reasons_of(p), [p['says'][0], p['says'][1], p['says'][4], p['says'][5]])

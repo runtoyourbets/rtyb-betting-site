@@ -113,9 +113,21 @@ def numbers(html):
     return REC.sub(lambda m: strong(f'{m.group(3)}% ({m.group(1)}-{m.group(2)})'), html)
 
 
+SAME = re.compile(r' in (just )?\d+ of .*$')
+
+
 def reasons_of(p):
-    """The reasons a card shows: no Matchup badges, which repeat the teams' own records (Chris, Dec 1)."""
-    return [x for x in p.get('says') or [] if not x.startswith('Matchup:')][:REASONS]
+    """The reasons a card shows (Chris, Dec 1): no Matchup badges, which repeat the teams'
+    own records; no sentence twice; one record per team per bet (its season or its last 10,
+    whichever backs the lean more; the reasons come strongest first)."""
+    out, seen = [], set()
+    for x in p.get('says') or []:
+        key = SAME.sub('', x)
+        if x.startswith('Matchup:') or key in seen:
+            continue
+        seen.add(key)
+        out.append(x)
+    return out[:REASONS]
 
 
 def by_time(xs):
