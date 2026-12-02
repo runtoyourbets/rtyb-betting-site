@@ -196,12 +196,12 @@
    },
    {
     "label": "NBA · Denver Nuggets at Philadelphia 76ers · 7:00 PM ET",
-    "trends": 24,
+    "trends": 30,
     "value": "nba:401910077"
    },
    {
     "label": "NBA · Memphis Grizzlies at Detroit Pistons · 7:00 PM ET",
-    "trends": 23,
+    "trends": 25,
     "value": "nba:401910076"
    },
    {
@@ -371,7 +371,7 @@
    },
    {
     "label": "NBA · Charlotte Hornets at Boston Celtics · 7:30 PM ET",
-    "trends": 12,
+    "trends": 13,
     "value": "nba:401910078"
    },
    {
@@ -391,22 +391,22 @@
    },
    {
     "label": "NBA · Brooklyn Nets at Oklahoma City Thunder · 8:00 PM ET",
-    "trends": 15,
+    "trends": 16,
     "value": "nba:401910082"
    },
    {
     "label": "NBA · Indiana Pacers at Atlanta Hawks · 8:00 PM ET",
-    "trends": 12,
+    "trends": 14,
     "value": "nba:401910085"
    },
    {
     "label": "NBA · Los Angeles Lakers at New Orleans Pelicans · 8:00 PM ET",
-    "trends": 19,
+    "trends": 23,
     "value": "nba:401910081"
    },
    {
     "label": "NBA · New York Knicks at Milwaukee Bucks · 8:00 PM ET",
-    "trends": 25,
+    "trends": 30,
     "value": "nba:401910080"
    },
    {
@@ -416,7 +416,7 @@
    },
    {
     "label": "NBA · Toronto Raptors at San Antonio Spurs · 8:00 PM ET",
-    "trends": 21,
+    "trends": 22,
     "value": "nba:401910088"
    },
    {
@@ -476,7 +476,7 @@
    },
    {
     "label": "NBA · Sacramento Kings at Phoenix Suns · 9:00 PM ET",
-    "trends": 24,
+    "trends": 25,
     "value": "nba:401910083"
    },
    {
@@ -526,7 +526,7 @@
    },
    {
     "label": "NBA · Minnesota Timberwolves at LA Clippers · 10:30 PM ET",
-    "trends": 14,
+    "trends": 19,
     "value": "nba:401910084"
    },
    {
@@ -536,7 +536,7 @@
    }
   ],
   "lead": "nba:401910080",
-  "motd": "nhl:2026020445"
+  "motd": "nba:401910080"
  },
  "nba": {
   "codes": [
@@ -566,37 +566,37 @@
   "games": [
    {
     "label": "Denver Nuggets at Philadelphia 76ers · 7:00 PM ET",
-    "trends": 24,
+    "trends": 30,
     "value": "nba:401910077"
    },
    {
     "label": "Memphis Grizzlies at Detroit Pistons · 7:00 PM ET",
-    "trends": 23,
+    "trends": 25,
     "value": "nba:401910076"
    },
    {
     "label": "Charlotte Hornets at Boston Celtics · 7:30 PM ET",
-    "trends": 12,
+    "trends": 13,
     "value": "nba:401910078"
    },
    {
     "label": "Brooklyn Nets at Oklahoma City Thunder · 8:00 PM ET",
-    "trends": 15,
+    "trends": 16,
     "value": "nba:401910082"
    },
    {
     "label": "Indiana Pacers at Atlanta Hawks · 8:00 PM ET",
-    "trends": 12,
+    "trends": 14,
     "value": "nba:401910085"
    },
    {
     "label": "Los Angeles Lakers at New Orleans Pelicans · 8:00 PM ET",
-    "trends": 19,
+    "trends": 23,
     "value": "nba:401910081"
    },
    {
     "label": "New York Knicks at Milwaukee Bucks · 8:00 PM ET",
-    "trends": 25,
+    "trends": 30,
     "value": "nba:401910080"
    },
    {
@@ -606,22 +606,22 @@
    },
    {
     "label": "Toronto Raptors at San Antonio Spurs · 8:00 PM ET",
-    "trends": 21,
+    "trends": 22,
     "value": "nba:401910088"
    },
    {
     "label": "Sacramento Kings at Phoenix Suns · 9:00 PM ET",
-    "trends": 24,
+    "trends": 25,
     "value": "nba:401910083"
    },
    {
     "label": "Minnesota Timberwolves at LA Clippers · 10:30 PM ET",
-    "trends": 14,
+    "trends": 19,
     "value": "nba:401910084"
    }
   ],
   "lead": "nba:401910080",
-  "motd": null
+  "motd": "nba:401910080"
  },
  "ncaab": {
   "codes": [

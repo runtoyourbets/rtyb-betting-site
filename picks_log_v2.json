@@ -1004,6 +1004,644 @@
    "tier": "A",
    "units": -1.0
   },
+  "nba|401910076|1h|ats|away": {
+   "against": 0,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "mem",
+   "date": "2026-12-02",
+   "evidence": [
+    "E5",
+    "E1",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401910076",
+   "home": "det",
+   "id": "nba|401910076|1h|ats|away",
+   "line": 4.5,
+   "lines": [
+    "League: Back tired teams 55% (77-62) +8.30u",
+    "MEM 1H ats, leans W 15 of 22",
+    "MEM 1H ats, Last 10 70% (7-3) +3.45u"
+   ],
+   "mkt": "ats",
+   "net": 4,
+   "other": null,
+   "pick": "MEM 1H Spread +4.5",
+   "posted": "2026-12-02T06:41Z",
+   "price": -114,
+   "says": [
+    "League trend: backing tired teams is 77-62 (55%) this season.",
+    "MEM has covered the 1st-half spread in 15 of 22 this season.",
+    "MEM has covered the 1st-half spread in 7 of its last 10 (70%)."
+   ],
+   "seg": "1h",
+   "sel": "away",
+   "sport": "nba",
+   "start": "2026-12-03T00:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "nba|401910076|1h|total|lo": {
+   "against": 0,
+   "agree": 5,
+   "align": "Aligned",
+   "away": "mem",
+   "date": "2026-12-02",
+   "evidence": [
+    "E1",
+    "E4",
+    "E4",
+    "E3",
+    "E6"
+   ],
+   "evidence_against": [],
+   "for": 7,
+   "game": "401910076",
+   "home": "det",
+   "id": "nba|401910076|1h|total|lo",
+   "line": 111.5,
+   "lines": [
+    "DET 1H total, season badge 75% (15-5) +8.82u",
+    "DET 1H total, 6 straight U",
+    "MEM 1H total, 4 straight U"
+   ],
+   "mkt": "total",
+   "net": 7,
+   "other": null,
+   "pick": "1H Under 111.5",
+   "posted": "2026-12-02T06:41Z",
+   "price": -110,
+   "says": [
+    "DET has gone Under in the 1st half in 15 of 20 this season (75%).",
+    "DET has gone Under in 6 straight 1st halfs.",
+    "DET has gone Under in the 1st half in 7 of its last 10 (70%).",
+    "MEM has gone Under in 4 straight 1st halfs.",
+    "DET has gone Over in the 1st half in just 1 of 9 at home."
+   ],
+   "seg": "1h",
+   "sel": "lo",
+   "sport": "nba",
+   "start": "2026-12-03T00:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Rider",
+    "Hot",
+    "Home Cooking"
+   ],
+   "tier": "A"
+  },
+  "nba|401910076|1q|ats|away": {
+   "against": 0,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "mem",
+   "date": "2026-12-02",
+   "evidence": [
+    "E1",
+    "E5",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401910076",
+   "home": "det",
+   "id": "nba|401910076|1q|ats|away",
+   "line": 2.5,
+   "lines": [
+    "DET 1Q ats, season badge 30% (6-14) +6.92u",
+    "League: Fade big favorites 58% (91-65) +19.36u",
+    "DET 1Q ats, Last 10 20% (2-8) +5.35u"
+   ],
+   "mkt": "ats",
+   "net": 5,
+   "other": null,
+   "pick": "MEM 1Q Spread +2.5",
+   "posted": "2026-12-02T06:41Z",
+   "price": -120,
+   "says": [
+    "DET has covered the 1st-quarter spread in just 6 of 20 this season (30%).",
+    "League trend: fading big favorites is 91-65 (58%) this season.",
+    "DET has covered the 1st-quarter spread in just 2 of its last 10 (20%)."
+   ],
+   "seg": "1q",
+   "sel": "away",
+   "sport": "nba",
+   "start": "2026-12-03T00:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "nba|401910078|1h|ats|home": {
+   "against": 0,
+   "agree": 4,
+   "align": "Aligned",
+   "away": "cha",
+   "date": "2026-12-02",
+   "evidence": [
+    "E1",
+    "E3",
+    "E4",
+    "E6"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401910078",
+   "home": "bos",
+   "id": "nba|401910078|1h|ats|home",
+   "line": -6.5,
+   "lines": [
+    "BOS 1H ats, season badge 76% (16-5) +9.42u",
+    "BOS 1H ats, Last 10 70% (7-3) +3.31u",
+    "BOS 1H ats, 4 straight W"
+   ],
+   "mkt": "ats",
+   "net": 5,
+   "other": null,
+   "pick": "BOS 1H Spread -6.5",
+   "posted": "2026-12-02T06:41Z",
+   "price": -118,
+   "says": [
+    "BOS has covered the 1st-half spread in 16 of 21 this season (76%).",
+    "BOS has covered the 1st-half spread in 7 of its last 10 (70%).",
+    "BOS has covered 4 straight 1st-half spreads.",
+    "BOS has covered the 1st-half spread in 6 of 8 at home."
+   ],
+   "seg": "1h",
+   "sel": "home",
+   "sport": "nba",
+   "start": "2026-12-03T00:30Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider",
+    "Hot",
+    "Home Cooking"
+   ],
+   "tier": "B"
+  },
+  "nba|401910078|1q|total|lo": {
+   "against": 0,
+   "agree": 5,
+   "align": "Aligned",
+   "away": "cha",
+   "date": "2026-12-02",
+   "evidence": [
+    "E1",
+    "E6",
+    "E3",
+    "E4",
+    "E6"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "401910078",
+   "home": "bos",
+   "id": "nba|401910078|1q|total|lo",
+   "line": 53.5,
+   "lines": [
+    "BOS 1Q total, season badge 76% (16-5) +9.63u",
+    "CHA 1Q total, Away 1-7",
+    "BOS 1Q total, Last 10 80% (8-2) +5.25u"
+   ],
+   "mkt": "total",
+   "net": 6,
+   "other": null,
+   "pick": "1Q Under 53.5",
+   "posted": "2026-12-02T06:41Z",
+   "price": -106,
+   "says": [
+    "BOS has gone Under in the 1st quarter in 16 of 21 this season (76%).",
+    "BOS has gone Under in the 1st quarter in 8 of its last 10 (80%).",
+    "BOS has gone Under in 3 straight 1st quarters.",
+    "CHA has gone Over in the 1st quarter in just 1 of 8 on the road.",
+    "BOS has gone Over in the 1st quarter in just 1 of 8 at home."
+   ],
+   "seg": "1q",
+   "sel": "lo",
+   "sport": "nba",
+   "start": "2026-12-03T00:30Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Rider",
+    "Hot",
+    "Home Cooking",
+    "Road Weary"
+   ],
+   "tier": "A"
+  },
+  "nba|401910079|1q|ats|away": {
+   "against": 0,
+   "agree": 6,
+   "align": "Aligned",
+   "away": "orl",
+   "date": "2026-12-02",
+   "evidence": [
+    "E1",
+    "E3",
+    "E4",
+    "E1",
+    "E3",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "401910079",
+   "home": "dal",
+   "id": "nba|401910079|1q|ats|away",
+   "line": 0.5,
+   "lines": [
+    "ORL 1Q ats, leans W 12 of 19",
+    "ORL 1Q ats, Last 10 80% (8-2) +5.38u",
+    "ORL 1Q ats, 3 straight W"
+   ],
+   "mkt": "ats",
+   "net": 6,
+   "other": null,
+   "pick": "ORL 1Q Spread +0.5",
+   "posted": "2026-12-02T06:41Z",
+   "price": -122,
+   "says": [
+    "ORL has covered the 1st-quarter spread in 12 of 19 this season.",
+    "DAL has failed to cover the 1st-quarter spread in 12 of 20 this season.",
+    "Matchup: ORL usually covers the 1st quarter and DAL usually doesn't (Mismatch).",
+    "ORL has covered the 1st-quarter spread in 8 of its last 10 (80%).",
+    "DAL has covered the 1st-quarter spread in just 3 of its last 10 (30%).",
+    "ORL has covered 3 straight 1st-quarter spreads."
+   ],
+   "seg": "1q",
+   "sel": "away",
+   "sport": "nba",
+   "start": "2026-12-03T01:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "A"
+  },
+  "nba|401910080|1q|ats|home": {
+   "against": 0,
+   "agree": 9,
+   "align": "Aligned",
+   "away": "ny",
+   "date": "2026-12-02",
+   "evidence": [
+    "E4",
+    "E5",
+    "E1",
+    "E3",
+    "E1",
+    "E3",
+    "E4",
+    "E6",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 11,
+   "game": "401910080",
+   "home": "mil",
+   "id": "nba|401910080|1q|ats|home",
+   "line": 2.5,
+   "lines": [
+    "NY 1Q ats, 5 straight L",
+    "League: Fade big favorites 58% (91-65) +19.36u",
+    "NY 1Q ats, leans L 13 of 21"
+   ],
+   "mkt": "ats",
+   "net": 11,
+   "other": null,
+   "pick": "MIL 1Q Spread +2.5",
+   "posted": "2026-12-02T06:41Z",
+   "price": -115,
+   "says": [
+    "NY has failed to cover 5 straight 1st-quarter spreads.",
+    "League trend: fading big favorites is 91-65 (58%) this season.",
+    "NY has failed to cover the 1st-quarter spread in 13 of 21 this season.",
+    "MIL has covered the 1st-quarter spread in 15 of 22 this season.",
+    "Matchup: MIL usually covers the 1st quarter and NY usually doesn't (Mismatch).",
+    "NY has covered the 1st-quarter spread in just 3 of its last 10 (30%).",
+    "MIL has covered the 1st-quarter spread in 7 of its last 10 (70%).",
+    "MIL has covered 3 straight 1st-quarter spreads.",
+    "MIL has covered the 1st-quarter spread in 11 of 12 at home."
+   ],
+   "seg": "1q",
+   "sel": "home",
+   "sport": "nba",
+   "start": "2026-12-03T01:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Rider",
+    "Hot",
+    "Home Cooking"
+   ],
+   "tier": "A"
+  },
+  "nba|401910080|1q|ml|home": {
+   "against": 0,
+   "agree": 3,
+   "align": "Aligned",
+   "away": "ny",
+   "date": "2026-12-02",
+   "evidence": [
+    "E5",
+    "E4",
+    "E4"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401910080",
+   "home": "mil",
+   "id": "nba|401910080|1q|ml|home",
+   "line": null,
+   "lines": [
+    "League: Back opponents of a back-to-back team 60% (37-25) +9.28u",
+    "NY 1Q ml, 4 straight L",
+    "MIL 1Q ml, 3 straight W"
+   ],
+   "mkt": "ml",
+   "net": 4,
+   "other": null,
+   "pick": "MIL 1Q ML",
+   "posted": "2026-12-02T06:41Z",
+   "price": 146,
+   "says": [
+    "League trend: backing opponents of a back-to-back team is 37-25 (60%) this season.",
+    "NY has lost 4 straight 1st quarters.",
+    "MIL has won 3 straight 1st quarters."
+   ],
+   "seg": "1q",
+   "sel": "home",
+   "sport": "nba",
+   "start": "2026-12-03T01:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Rider"
+   ],
+   "tier": "B"
+  },
+  "nba|401910080|1q|total|lo": {
+   "against": 0,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "ny",
+   "date": "2026-12-02",
+   "evidence": [
+    "E1",
+    "E3",
+    "E6",
+    "E8"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401910080",
+   "home": "mil",
+   "id": "nba|401910080|1q|total|lo",
+   "line": 57.5,
+   "lines": [
+    "MIL 1Q total, season badge 82% (18-4) +12.77u",
+    "MIL 1Q total, Last 10 70% (7-3) +3.64u",
+    "MIL 1Q total, Home 2-10"
+   ],
+   "mkt": "total",
+   "net": 5,
+   "other": null,
+   "pick": "1Q Under 57.5",
+   "posted": "2026-12-02T06:41Z",
+   "price": -120,
+   "says": [
+    "MIL has gone Under in the 1st quarter in 18 of 22 this season (82%).",
+    "MIL has gone Under in the 1st quarter in 7 of its last 10 (70%).",
+    "MIL has gone Over in the 1st quarter in just 2 of 12 at home.",
+    "Season scoring averages project 53.5 in the 1st quarter, against a total of 57.5."
+   ],
+   "seg": "1q",
+   "sel": "lo",
+   "sport": "nba",
+   "start": "2026-12-03T01:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Hot",
+    "Home Cooking"
+   ],
+   "tier": "B"
+  },
+  "nba|401910081|1h|ats|away": {
+   "against": 1,
+   "agree": 4,
+   "align": "Split",
+   "away": "lal",
+   "date": "2026-12-02",
+   "evidence": [
+    "E5",
+    "E1",
+    "E3",
+    "E4"
+   ],
+   "evidence_against": [
+    "E4"
+   ],
+   "for": 5,
+   "game": "401910081",
+   "home": "no",
+   "id": "nba|401910081|1h|ats|away",
+   "line": -5.5,
+   "lines": [
+    "League: Back road favorites 59% (74-51) +16.53u",
+    "LAL 1H ats, leans W 14 of 21",
+    "LAL 1H ats, Last 10 70% (7-3) +3.34u"
+   ],
+   "mkt": "ats",
+   "net": 4,
+   "other": "NO has covered 3 straight 1st-half spreads.",
+   "pick": "LAL 1H Spread -5.5",
+   "posted": "2026-12-02T06:41Z",
+   "price": -105,
+   "says": [
+    "League trend: backing road favorites is 74-51 (59%) this season.",
+    "LAL has covered the 1st-half spread in 14 of 21 this season.",
+    "LAL has covered the 1st-half spread in 7 of its last 10 (70%).",
+    "LAL has covered 4 straight 1st-half spreads."
+   ],
+   "seg": "1h",
+   "sel": "away",
+   "sport": "nba",
+   "start": "2026-12-03T01:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "nba|401910081|1h|total|lo": {
+   "against": 0,
+   "agree": 5,
+   "align": "Aligned",
+   "away": "lal",
+   "date": "2026-12-02",
+   "evidence": [
+    "E4",
+    "E4",
+    "E3",
+    "E3",
+    "E6"
+   ],
+   "evidence_against": [],
+   "for": 7,
+   "game": "401910081",
+   "home": "no",
+   "id": "nba|401910081|1h|total|lo",
+   "line": 117.5,
+   "lines": [
+    "LAL 1H total, 6 straight U",
+    "NO 1H total, 5 straight U",
+    "LAL 1H total, Last 10 70% (7-3) +3.42u"
+   ],
+   "mkt": "total",
+   "net": 7,
+   "other": null,
+   "pick": "1H Under 117.5",
+   "posted": "2026-12-02T06:41Z",
+   "price": -106,
+   "says": [
+    "LAL has gone Under in 6 straight 1st halfs.",
+    "NO has gone Under in 5 straight 1st halfs.",
+    "LAL has gone Under in the 1st half in 7 of its last 10 (70%).",
+    "NO has gone Under in the 1st half in 7 of its last 10 (70%).",
+    "NO has gone Over in the 1st half in just 2 of 9 in a 3rd game in 4 nights."
+   ],
+   "seg": "1h",
+   "sel": "lo",
+   "sport": "nba",
+   "start": "2026-12-03T01:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Rider",
+    "Hot",
+    "Tired"
+   ],
+   "tier": "A"
+  },
+  "nba|401910081|1q|total|lo": {
+   "against": 0,
+   "agree": 7,
+   "align": "Aligned",
+   "away": "lal",
+   "date": "2026-12-02",
+   "evidence": [
+    "E4",
+    "E1",
+    "E3",
+    "E6",
+    "E6",
+    "E4",
+    "E8"
+   ],
+   "evidence_against": [],
+   "for": 8,
+   "game": "401910081",
+   "home": "no",
+   "id": "nba|401910081|1q|total|lo",
+   "line": 59.5,
+   "lines": [
+    "LAL 1Q total, 5 straight U",
+    "LAL 1Q total, leans U 13 of 21",
+    "LAL 1Q total, Last 10 80% (8-2) +5.51u"
+   ],
+   "mkt": "total",
+   "net": 8,
+   "other": null,
+   "pick": "1Q Under 59.5",
+   "posted": "2026-12-02T06:41Z",
+   "price": -108,
+   "says": [
+    "LAL has gone Under in 5 straight 1st quarters.",
+    "LAL has gone Under in the 1st quarter in 13 of 21 this season.",
+    "LAL has gone Under in the 1st quarter in 8 of its last 10 (80%).",
+    "NO has gone Under in 3 straight 1st quarters.",
+    "LAL has gone Over in the 1st quarter in just 1 of 11 on the road.",
+    "LAL has gone Over in the 1st quarter in just 2 of 9 in a 3rd game in 4 nights.",
+    "Season scoring averages project 57.4 in the 1st quarter, against a total of 59.5."
+   ],
+   "seg": "1q",
+   "sel": "lo",
+   "sport": "nba",
+   "start": "2026-12-03T01:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Rider",
+    "Hot",
+    "Tired",
+    "Road Weary"
+   ],
+   "tier": "A"
+  },
+  "nba|401910082|1q|ats|away": {
+   "against": 0,
+   "agree": 4,
+   "align": "Aligned",
+   "away": "bkn",
+   "date": "2026-12-02",
+   "evidence": [
+    "E4",
+    "E5",
+    "E1",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "401910082",
+   "home": "okc",
+   "id": "nba|401910082|1q|ats|away",
+   "line": 3.5,
+   "lines": [
+    "OKC 1Q ats, 7 straight L",
+    "League: Fade big favorites 58% (91-65) +19.36u",
+    "OKC 1Q ats, leans L 13 of 21"
+   ],
+   "mkt": "ats",
+   "net": 6,
+   "other": null,
+   "pick": "BKN 1Q Spread +3.5",
+   "posted": "2026-12-02T06:41Z",
+   "price": -111,
+   "says": [
+    "OKC has failed to cover 7 straight 1st-quarter spreads.",
+    "League trend: fading big favorites is 91-65 (58%) this season.",
+    "OKC has failed to cover the 1st-quarter spread in 13 of 21 this season.",
+    "OKC has covered the 1st-quarter spread in just 2 of its last 10 (20%)."
+   ],
+   "seg": "1q",
+   "sel": "away",
+   "sport": "nba",
+   "start": "2026-12-03T01:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "A"
+  },
   "nba|401910082|game|ats|away": {
    "against": 0,
    "agree": 3,
@@ -1097,6 +1735,295 @@
     "Over",
     "Hot",
     "Due"
+   ],
+   "tier": "B"
+  },
+  "nba|401910083|1h|ats|home": {
+   "against": 0,
+   "agree": 4,
+   "align": "Aligned",
+   "away": "sac",
+   "date": "2026-12-02",
+   "evidence": [
+    "E1",
+    "E4",
+    "E5",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 7,
+   "game": "401910083",
+   "home": "phx",
+   "id": "nba|401910083|1h|ats|home",
+   "line": -5.5,
+   "lines": [
+    "SAC 1H ats, season badge 20% (4-16) +10.60u",
+    "SAC 1H ats, 5 straight L",
+    "League: Back tired teams 55% (77-62) +8.30u"
+   ],
+   "mkt": "ats",
+   "net": 7,
+   "other": null,
+   "pick": "PHX 1H Spread -5.5",
+   "posted": "2026-12-02T06:41Z",
+   "price": -118,
+   "says": [
+    "SAC has covered the 1st-half spread in just 4 of 20 this season (20%).",
+    "SAC has failed to cover 5 straight 1st-half spreads.",
+    "League trend: backing tired teams is 77-62 (55%) this season.",
+    "SAC has covered the 1st-half spread in just 1 of its last 10 (10%)."
+   ],
+   "seg": "1h",
+   "sel": "home",
+   "sport": "nba",
+   "start": "2026-12-03T02:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "A"
+  },
+  "nba|401910085|1q|ats|away": {
+   "against": 0,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "ind",
+   "date": "2026-12-02",
+   "evidence": [
+    "E5",
+    "E3",
+    "E1",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401910085",
+   "home": "atl",
+   "id": "nba|401910085|1q|ats|away",
+   "line": 1.5,
+   "lines": [
+    "League: Fade big favorites 58% (91-65) +19.36u",
+    "IND 1Q ats, Last 10 70% (7-3) +3.46u",
+    "ATL 1Q ats, leans L 13 of 20"
+   ],
+   "mkt": "ats",
+   "net": 5,
+   "other": null,
+   "pick": "IND 1Q Spread +1.5",
+   "posted": "2026-12-02T06:41Z",
+   "price": -108,
+   "says": [
+    "League trend: fading big favorites is 91-65 (58%) this season.",
+    "ATL has failed to cover the 1st-quarter spread in 13 of 20 this season.",
+    "IND has covered the 1st-quarter spread in 7 of its last 10 (70%).",
+    "ATL has covered the 1st-quarter spread in just 3 of its last 10 (30%)."
+   ],
+   "seg": "1q",
+   "sel": "away",
+   "sport": "nba",
+   "start": "2026-12-03T01:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "nba|401910085|1q|total|lo": {
+   "against": 0,
+   "agree": 7,
+   "align": "Aligned",
+   "away": "ind",
+   "date": "2026-12-02",
+   "evidence": [
+    "E4",
+    "E1",
+    "E3",
+    "E1",
+    "E3",
+    "E6",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 8,
+   "game": "401910085",
+   "home": "atl",
+   "id": "nba|401910085|1q|total|lo",
+   "line": 56.5,
+   "lines": [
+    "IND 1Q total, 6 straight U",
+    "IND 1Q total, leans U 13 of 21",
+    "IND 1Q total, Last 10 80% (8-2) +5.48u"
+   ],
+   "mkt": "total",
+   "net": 8,
+   "other": null,
+   "pick": "1Q Under 56.5",
+   "posted": "2026-12-02T06:41Z",
+   "price": -113,
+   "says": [
+    "IND has gone Under in 6 straight 1st quarters.",
+    "IND has gone Under in the 1st quarter in 13 of 21 this season.",
+    "ATL has gone Under in the 1st quarter in 12 of 20 this season.",
+    "Matchup: both teams lean Under in the 1st quarter (Lockdown).",
+    "IND has gone Under in the 1st quarter in 8 of its last 10 (80%).",
+    "ATL has gone Under in the 1st quarter in 7 of its last 10 (70%).",
+    "ATL has gone Over in the 1st quarter in just 2 of 8 at home."
+   ],
+   "seg": "1q",
+   "sel": "lo",
+   "sport": "nba",
+   "start": "2026-12-03T01:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Rider",
+    "Hot",
+    "Home Cooking"
+   ],
+   "tier": "A"
+  },
+  "nba|401910088|1h|ats|away": {
+   "against": 0,
+   "agree": 4,
+   "align": "Aligned",
+   "away": "tor",
+   "date": "2026-12-02",
+   "evidence": [
+    "E5",
+    "E4",
+    "E3",
+    "E4"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401910088",
+   "home": "sa",
+   "id": "nba|401910088|1h|ats|away",
+   "line": 7.5,
+   "lines": [
+    "League: Back tired teams 55% (77-62) +8.30u",
+    "TOR 1H ats, 3 straight W",
+    "SA 1H ats, Last 10 30% (3-7) +3.45u"
+   ],
+   "mkt": "ats",
+   "net": 5,
+   "other": null,
+   "pick": "TOR 1H Spread +7.5",
+   "posted": "2026-12-02T06:41Z",
+   "price": -110,
+   "says": [
+    "League trend: backing tired teams is 77-62 (55%) this season.",
+    "SA has covered the 1st-half spread in just 3 of its last 10 (30%).",
+    "TOR has covered 3 straight 1st-half spreads.",
+    "SA has failed to cover 4 straight 1st-half spreads."
+   ],
+   "seg": "1h",
+   "sel": "away",
+   "sport": "nba",
+   "start": "2026-12-03T01:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "nba|401910088|1q|ats|away": {
+   "against": 0,
+   "agree": 6,
+   "align": "Aligned",
+   "away": "tor",
+   "date": "2026-12-02",
+   "evidence": [
+    "E4",
+    "E5",
+    "E1",
+    "E3",
+    "E4",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 8,
+   "game": "401910088",
+   "home": "sa",
+   "id": "nba|401910088|1q|ats|away",
+   "line": 4.5,
+   "lines": [
+    "SA 1Q ats, 7 straight L",
+    "League: Fade big favorites 58% (91-65) +19.36u",
+    "TOR 1Q ats, leans W 12 of 20"
+   ],
+   "mkt": "ats",
+   "net": 8,
+   "other": null,
+   "pick": "TOR 1Q Spread +4.5",
+   "posted": "2026-12-02T06:41Z",
+   "price": -120,
+   "says": [
+    "SA has failed to cover 7 straight 1st-quarter spreads.",
+    "League trend: fading big favorites is 91-65 (58%) this season.",
+    "TOR has covered the 1st-quarter spread in 12 of 20 this season.",
+    "TOR has covered the 1st-quarter spread in 7 of its last 10 (70%).",
+    "SA has covered the 1st-quarter spread in just 2 of its last 10 (20%).",
+    "TOR has covered 3 straight 1st-quarter spreads."
+   ],
+   "seg": "1q",
+   "sel": "away",
+   "sport": "nba",
+   "start": "2026-12-03T01:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "A"
+  },
+  "nba|401910088|1q|total|hi": {
+   "against": 0,
+   "agree": 3,
+   "align": "Aligned",
+   "away": "tor",
+   "date": "2026-12-02",
+   "evidence": [
+    "E5",
+    "E4",
+    "E8"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401910088",
+   "home": "sa",
+   "id": "nba|401910088|1q|total|hi",
+   "line": 52.5,
+   "lines": [
+    "League: Over: non-conference games 55% (41-34) +2.93u",
+    "TOR 1Q total, 4 straight O",
+    "Projection 1Q 57.1 vs 52.5"
+   ],
+   "mkt": "total",
+   "net": 4,
+   "other": null,
+   "pick": "1Q Over 52.5",
+   "posted": "2026-12-02T06:41Z",
+   "price": -128,
+   "says": [
+    "League trend: non-conference games have gone Over, 41-34 (55%) this season.",
+    "TOR has gone Over in 4 straight 1st quarters.",
+    "Season scoring averages project 57.1 in the 1st quarter, against a total of 52.5."
+   ],
+   "seg": "1q",
+   "sel": "hi",
+   "sport": "nba",
+   "start": "2026-12-03T01:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Rider"
    ],
    "tier": "B"
   },
