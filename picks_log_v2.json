@@ -278,6 +278,12 @@
    "agree": 7,
    "align": "Split",
    "away": "ny",
+   "close": {
+    "line": 2.5,
+    "price": -113
+   },
+   "clv": 0.0,
+   "clv_line": 0.0,
    "date": "2026-12-01",
    "evidence": [
     "E5",
@@ -335,6 +341,12 @@
    "agree": 7,
    "align": "Aligned",
    "away": "ny",
+   "close": {
+    "line": 56.5,
+    "price": 100
+   },
+   "clv": -0.0122,
+   "clv_line": 0.0,
    "date": "2026-12-01",
    "evidence": [
     "E1",
@@ -777,6 +789,12 @@
    "agree": 5,
    "align": "Mixed",
    "away": "northern-iowa-panthers",
+   "close": {
+    "line": -28.5,
+    "price": -110
+   },
+   "clv": 0.0,
+   "clv_line": 0.0,
    "date": "2026-12-01",
    "evidence": [
     "E1",
@@ -2924,6 +2942,12 @@
    "agree": 7,
    "align": "Aligned",
    "away": "COL",
+   "close": {
+    "line": 1.5,
+    "price": -120
+   },
+   "clv": -0.0198,
+   "clv_line": 0.0,
    "date": "2026-12-01",
    "evidence": [
     "E1",
@@ -2976,6 +3000,11 @@
    "agree": 6,
    "align": "Mixed",
    "away": "COL",
+   "close": {
+    "line": null,
+    "price": -115
+   },
+   "clv": 0.0022,
    "date": "2026-12-01",
    "evidence": [
     "E5",
@@ -3029,6 +3058,11 @@
    "agree": 5,
    "align": "Mixed",
    "away": "BUF",
+   "close": {
+    "line": null,
+    "price": 185
+   },
+   "clv": 0.006,
    "date": "2026-12-01",
    "evidence": [
     "E1",
@@ -3076,6 +3110,11 @@
    "agree": 5,
    "align": "Mixed",
    "away": "BUF",
+   "close": {
+    "line": null,
+    "price": -130
+   },
+   "clv": -0.0181,
    "date": "2026-12-01",
    "evidence": [
     "E5",
