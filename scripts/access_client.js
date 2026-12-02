@@ -571,6 +571,7 @@
       daily();
       resumeIntent();
     } finally { busy = false; }
+    resetBlocked(pageType());
   }
 
   // ----------------------------------------------------------- action gate
@@ -581,9 +582,15 @@
   var INTENT_KEY = 'rtyb-intent';
   function actionFor(el) {
     var A = CFG.actions || {};
-    for (var k in A) if (k.charAt(0) !== '_' && A[k].selector && el.closest && el.closest(A[k].selector)) return k;
+    for (var k in A) {
+      if (k.charAt(0) === '_' || !A[k].selector || !el.closest) continue;
+      if (A[k].pages && A[k].pages.indexOf(pageType()) === -1) continue;
+      if (el.closest(A[k].selector)) return k;
+    }
     return null;
   }
+  function blocked(A) { return A.need ? RANK[getState()] < RANK[A.need] : !canSee(A.feature); }
+  function copyKey(A) { return A.copy && typeof A.copy === 'object' ? A.copy[getState()] : A.copy; }
   function intentUrl(name, intent) {   // the real Register / Log in pages get next + intent
     var r = route(name);
     return r.charAt(0) === '#' ? r : r + '?next=' + encodeURIComponent(location.pathname) + '&intent=' + encodeURIComponent(intent);
@@ -602,16 +609,17 @@
   function gateKey(e) { if (e.key === 'Escape') { e.stopPropagation(); closeGate(); } }
   function openGate(intent, anchor) {
     closeGate();
-    var A = CFG.actions[intent], C = CFG.copy || {}, k = (C[A.copy] || {});
+    var A = CFG.actions[intent], C = CFG.copy || {}, k = (C[copyKey(A)] || {}), prem = k.tier === 'premium';
     var phone = window.matchMedia && window.matchMedia('(max-width: 640px)').matches;
     VISIT.set(INTENT_KEY, JSON.stringify({ intent: intent, path: location.pathname }));
-    var html = '<div class="acc-ag' + (phone ? ' acc-ag-sheet' : '') + '" id="accGate" role="dialog" aria-modal="' + (phone ? 'true' : 'false') + '" aria-labelledby="accGateT">' +
+    var html = '<div class="acc-ag' + (phone ? ' acc-ag-sheet' : '') + '"' + (prem ? ' data-tier="premium"' : '') + ' id="accGate" role="dialog" aria-modal="' + (phone ? 'true' : 'false') + '" aria-labelledby="accGateT">' +
       (phone ? '<span class="acc-ag-grab" aria-hidden="true"></span>' : '') +
       '<button type="button" class="acc-dismiss acc-ag-x" data-acc-gate-close aria-label="' + esc(C.dismiss || 'Dismiss') + '">' + X_ICON + '</button>' +
       '<h2 class="acc-ag-t" id="accGateT">' + esc(k.title) + '</h2>' +
       '<p class="acc-panel-d">' + esc(k.body) + '</p>' +
-      '<a class="acc-b acc-b-free acc-b-lg acc-b-block" data-acc-gate-go href="' + esc(intentUrl('register', intent)) + '">' + esc(k.cta || C.signup) + '</a>' +
-      '<p class="acc-panel-d">' + esc(C.member) + ' <a class="acc-banner-link" data-acc-gate-go href="' + esc(intentUrl('login', intent)) + '">' + esc(C.login) + '</a></p>' +
+      (prem ? '<a class="acc-b acc-b-prem acc-b-lg acc-b-block" data-acc-gate-go href="' + esc(route('pricing')) + '">' + esc(k.cta) + '</a>'
+        : '<a class="acc-b acc-b-free acc-b-lg acc-b-block" data-acc-gate-go href="' + esc(intentUrl('register', intent)) + '">' + esc(k.cta || C.signup) + '</a>' +
+          '<p class="acc-panel-d">' + esc(C.member) + ' <a class="acc-banner-link" data-acc-gate-go href="' + esc(intentUrl('login', intent)) + '">' + esc(C.login) + '</a></p>') +
       (phone && k.dismiss ? '<button type="button" class="acc-ag-later" data-acc-gate-close>' + esc(k.dismiss) + '</button>' : '') + '</div>';
     if (phone) document.body.insertAdjacentHTML('beforeend', '<div class="acc-ag-scrim" id="accGateScrim" data-acc-gate-close></div>');
     document.body.insertAdjacentHTML('beforeend', html);
@@ -627,13 +635,30 @@
     var first = g.querySelector('[data-acc-gate-go]');
     if (first) first.focus();
   }
+  // a blocked pill can't stay picked (a segment remembered from before, a sign-out): back to
+  // the open one, the group's first (a toggle like Today switches itself off)
+  var resetting = false;
+  function resetBlocked(type) {
+    var A = CFG.actions || {};
+    Object.keys(A).forEach(function(k) {
+      var a = A[k];
+      if (k.charAt(0) === '_' || !a.pages || a.pages.indexOf(type) === -1 || !blocked(a)) return;
+      document.querySelectorAll(a.selector).forEach(function(el) {
+        if (el.getAttribute('aria-pressed') !== 'true') return;
+        var first = el.parentNode && el.parentNode.firstElementChild;
+        var target = first && first !== el && first.getAttribute('aria-pressed') !== 'true' ? first : el;
+        resetting = true;
+        try { target.click(); } finally { resetting = false; }
+      });
+    });
+  }
   // back with an account: run the action the visitor asked for
   function resumeIntent() {
     var raw = VISIT.get(INTENT_KEY);
     if (!raw) return;
     var it; try { it = JSON.parse(raw); } catch (e) { it = null; }
     var A = it && (CFG.actions || {})[it.intent];
-    if (!A || it.path !== location.pathname || !canSee(A.feature)) return;
+    if (!A || it.path !== location.pathname || blocked(A)) return;
     var el = document.querySelector(A.selector);
     if (!el) return;   // the control isn't drawn yet: the next apply tries again
     VISIT.set(INTENT_KEY, '');
@@ -649,19 +674,7 @@
     if (g && !g.contains(t) && !(g.__anchor && g.__anchor.contains(t))) closeGate();
   });
 
-  // Games: guests see today and yesterday; earlier dates need an account
-  function gamesPastBlocked(e) {
-    if (pageType() !== 'games' || canSee('games_past')) return false;
-    var cal = e.target.closest('#dateCal'), prev = e.target.closest('#datePrev');
-    if (cal) return true;
-    if (!prev) return false;
-    var lbl = document.querySelector('.date-label');
-    if (!lbl) return false;
-    var now = new Date(), d = new Date(lbl.textContent + ' ' + now.getFullYear() + ' 12:00');
-    if (d - now > 60 * 864e5) d.setFullYear(d.getFullYear() - 1);
-    var back = Math.round((new Date(now.toDateString()) - new Date(d.toDateString())) / 864e5);
-    return back >= (CFG.games_guest_days || 2) - 1;
-  }
+
 
   // ---------------------------------------------------------- modals
   function esc(s) { return String(s).replace(/[&<>"]/g, function(c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -759,8 +772,8 @@
   });
   // controls a free account unlocks: caught before the page's own handlers
   document.addEventListener('click', function(e) {
-    var act = actionFor(e.target);
-    if (act && !canSee(CFG.actions[act].feature)) {
+    var act = !resetting && actionFor(e.target);
+    if (act && blocked(CFG.actions[act])) {
       e.preventDefault(); e.stopImmediatePropagation(); openGate(act, e.target.closest(CFG.actions[act].selector)); return;
     }
     var type = pageType(), rules = (CFG.clicks.all || []).concat(CFG.clicks[type] || []);
@@ -769,7 +782,6 @@
         e.preventDefault(); e.stopImmediatePropagation(); openModal('signup', rules[i][0]); return;
       }
     }
-    if (gamesPastBlocked(e)) { e.preventDefault(); e.stopImmediatePropagation(); openModal('signup', 'games_past'); }
   }, true);
   document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeModal(); });
   window.addEventListener('storage', function(e) { if (e.key === KEY) refresh(); });

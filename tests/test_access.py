@@ -301,8 +301,26 @@ class ContentGateTest(unittest.TestCase):
 
     def test_due_factor_and_day_of_week(self):
         c = access.config()
-        self.assertEqual(c['content_gates']['due'], [['due-factor', 'free', '#sportApp']])
-        self.assertEqual(c['content_gates']['days'], [['day-of-week', 'free', '#sportApp']])
+        self.assertNotIn('due', c['content_gates'])   # Due Factor: the first segment open, the rest Premium (Chris, Dec 2)
+        a = c['actions']['due-segment']
+        self.assertEqual((a['need'], a['copy']['guest'], a['copy']['free']), ('premium', 'dueGuest', 'duePremium'))
+        self.assertIn(':not(:first-child)', a['selector'])
+        self.assertEqual(c['copy']['duePremium']['tier'], 'premium')
+        gs = c['actions']['games-segment']   # Matchups and Odds: any date; Game and 2nd Half ask a guest
+        self.assertEqual((gs['need'], sorted(gs['pages']), gs['copy']), ('free', ['games', 'odds'], 'segGuest'))
+        self.assertIn('[data-seg="game"]', gs['selector'])
+        self.assertIn('[data-seg="2h"]', gs['selector'])
+        self.assertNotIn('gamesPastBlocked', access.script())
+        tp = c['actions']['teams-pills']   # Teams index: a guest sees the first segment; other pills and Today ask
+        self.assertEqual((tp['need'], tp['pages'], tp['copy']), ('free', ['teams'], 'teamsGuest'))
+        for bit in ('[data-tl-seg]:not(:first-child)', '[data-tm-pill]:not(:first-child)', '[data-tl-side]:not(:first-child)', '#tlToday'):
+            self.assertIn(bit, tp['selector'])
+        self.assertIn('function resetBlocked', access.script())
+        self.assertNotIn('days', c['content_gates'])  # Stats: guests see the first segment, the rest free (Chris, Dec 2)
+        st = c['actions']['stats-segment']
+        self.assertEqual((st['need'], st['copy'], sorted(st['pages'])), ('free', 'statsGuest', ['days', 'splits', 'stats']))
+        for attr in ('data-ss-seg', 'data-sit-seg', 'data-lg-seg', 'data-sx-seg'):
+            self.assertIn('[' + attr + ']:not(:first-child)', st['selector'])
         for g in [g for gs in c['content_gates'].values() if isinstance(gs, list) for g in gs]:
             self.assertIn(g[0], c['copy']['feature'])          # one copy entry per gated feature
             self.assertIn(g[1], ('free', 'premium'))
