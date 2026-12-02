@@ -214,7 +214,7 @@ def section(sport, root):
 def body(root='../'):
     import front
     S = {sp['key']: front.Sport(sp) for sp in sports.LAUNCHED}
-    return (f'<div class="ix" id="ix-top"><div class="ix-head"><h1>{esc(H1)}</h1></div>'
+    return (f'<div class="ix" id="ix-top"><div class="ix-head"><h1>{esc(H1)}</h1>{front.ix_sub("stats")}</div>'
             + ''.join(section(s, root) for s in S.values()) + '</div>')
 
 

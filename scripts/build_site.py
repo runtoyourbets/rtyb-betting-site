@@ -941,7 +941,7 @@ def write_streaks_pages(template):
     today = datetime.now(timezone.utc).astimezone(sport_build.ET).date()
     for sp in sports.SPORTS:
         meta = streaks.page_meta(sp)
-        html = render_page(template, 'sport', '', meta=dict(meta, desc=''), sport=sp,   # no line under the title
+        html = render_page(template, 'sport', '', meta=meta, sport=sp,   # the line under the title, as Trends (Chris, Dec 1)
                            sport_body=streaks.page_body(sp, today, trends_tabs_html(sp, 'streaks')))
         write_light(html, f"{sp['slug']}/{sp['sections']['streaks']}")
 
@@ -1155,14 +1155,14 @@ def write_picks_pages(bare, now_utc=None):
     S = leans = None
     if sports.PICKS_LIVE:
         S = front.load(now_utc)
-        leans = picks_pages.todays(sport_build.read_json(picks_v2.LOG_PATH, {}), now_utc)
+        leans = picks_pages.todays(sport_build.read_json(picks_v2.LOG_PATH, {}), now_utc, S)
     for sp in sports.SPORTS:
         h = sports.h1(sp, 'picks')
         meta = {'title': html_lib.escape(sports.page_title(h, daily=True, weekly=sp.get('schedule') == 'week')), 'h1': html_lib.escape(h),
                 'section': 'picks', 'desc': html_lib.escape(f"{sports.seo_name(sp)} picks from Run To Your Bets.")}
         body = f'<div class="pk-none"><p class="fr-empty">{PICKS_NONE}</p></div>'
         if sports.PICKS_LIVE and S and sp['key'] in S:
-            body = picks_pages.sport_body(S[sp['key']], leans.get(sp['key']) or [])
+            body = picks_pages.sport_body(S[sp['key']], leans.get(sp['key']) or [], now_utc=now_utc)
         out = render_page(bare, 'sport', '', meta=meta, sport=sp, sport_body=body)
         if not sports.PICKS_LIVE and 'name="robots"' not in out:
             out = out.replace('</title>', '</title>\n' + NOINDEX, 1)

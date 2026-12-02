@@ -1703,8 +1703,23 @@ def index_section(sport, inner, more_href, more_text, heading_extra=''):
             f'{inner}<div class="fr-links">{more_link(more_href, more_text)}</div></section>')
 
 
+# the line under each index page's H1 (Chris, Dec 1: like the sport pages')
+IX_SUB = {
+    'matchups': 'Every game today with first period, first quarter and first half odds, scores and results, for every sport in season.',
+    'odds': 'The best first period, first quarter and first half price at every sportsbook today, with the best price outlined.',
+    'trends': 'League Trends and Matchup Trends for every game today, graded as games finish.',
+    'streaks': 'Team streaks still running in every sport, the ones in play today first.',
+    'picks': 'Today’s plays by narrative in every sport, with the records and trends behind each one.',
+    'stats': 'League-wide results, splits and day of week records for every sport, with units.',
+}
+
+
+def ix_sub(kind):
+    return f'<p class="ix-sub">{esc(IX_SUB[kind])}</p>'
+
+
 def index_page(kind, day, sections_html, S):
-    return (f'<div class="ix" id="ix-top"><div class="ix-head"><h1>{esc(INDEX[kind]["h1"])}</h1><span class="sl-date">{esc(day_label(day))}</span></div>'
+    return (f'<div class="ix" id="ix-top"><div class="ix-head"><h1>{esc(INDEX[kind]["h1"])}</h1><span class="sl-date">{esc(day_label(day))}</span>{ix_sub(kind)}</div>'
             f'{sections_html}</div>')
 
 
@@ -1975,7 +1990,7 @@ def streaks_index_body(S, now_utc, h1, root='../'):
                  else f'<p class="fr-empty">No {esc(sport.label)} streaks of {IX_STREAK_MIN} or more coming up.</p>')
         wk = week_label([(x['day'], x['game']) for x in xs]) if sport.weekly else ''
         out += index_section(sport, inner, f'{root}{sports.section_path(sport.sp, "streaks").lstrip("/")}', f'More {esc(sport.label)} Streaks', wk)
-    return (f'<div class="ix" id="ix-top"><div class="ix-head"><h1>{esc(h1)}</h1><span class="sl-date">{esc(day_label(day))}</span></div>'
+    return (f'<div class="ix" id="ix-top"><div class="ix-head"><h1>{esc(h1)}</h1><span class="sl-date">{esc(day_label(day))}</span>{ix_sub("streaks")}</div>'
             f'{out}</div>')
 
 
