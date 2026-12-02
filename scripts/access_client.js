@@ -357,6 +357,28 @@
     var n = document.querySelector('.tp-pick > summary .nm-full');
     return n ? n.textContent.trim() : '';
   }
+  // BUDGET lists (config "budget"): a fixed allowance across every view of a list. A card is
+  // known by its own text; the first cards seen take the open places, kept for the visit.
+  function cardKey(el) {
+    if (!el.__acck) {
+      el.__acck = el.getAttribute('data-pk-id') ||   // a pick is the same pick under every narrative
+        Array.prototype.filter.call(el.childNodes, function(n) { return !(n.classList && n.classList.contains('acc-face')); })
+        .map(function(n) { return n.textContent; }).join('|').replace(/\s+/g, ' ').trim().slice(0, 300);
+    }
+    return el.__acck;
+  }
+  function budgetTier(kind, el, i) {
+    var cap = ((CFG.budget || {}).per_list || {})[kind];
+    var store = 'rtyb-budget:' + location.pathname + location.search + ':' + kind, b;
+    try { b = JSON.parse(VISIT.get(store) || '{}'); } catch (e) { b = {}; }
+    var k = cardKey(el);
+    if (b[k]) return b[k];
+    if (cap !== undefined && i >= cap) return 'premium';   // at most this many open in one list (a narrative)
+    var n = Object.keys(b).length, g = limit(kind, 'guest'), f = limit(kind, 'free');
+    var tier = n < (g || 0) ? 'guest' : n < (f || 0) ? 'free' : 'premium';
+    if (tier !== 'premium') { b[k] = tier; VISIT.set(store, JSON.stringify(b)); }
+    return tier;
+  }
   function within(lim, i, pi) { return lim === null || lim === undefined || (typeof lim === 'object' ? pi < lim.page : i < lim); }
   function gateLists(type) {
     var page = {}, pooled = {}, state = getState(), stripDone = {}, nouns = [];
@@ -375,7 +397,8 @@
           });
           items = items.filter(function(el) { return !el.classList.contains('acc-phone-off'); });
         }
-        if ((CFG.count_visible || []).indexOf(kind) !== -1) {   // badge-filtered lists: the cards in view
+        var budget = ((CFG.budget || {}).kinds || []).indexOf(kind) !== -1;
+        if (budget || (CFG.count_visible || []).indexOf(kind) !== -1) {   // badge-filtered lists: the cards in view
           var shown = function(el) { return !el.hidden && !el.hasAttribute('data-pg-off') && (el.classList.contains('acc-rest') || el.getClientRects().length > 0); };
           items.forEach(function(el) { if (!shown(el)) unlockItem(el); });
           items = items.filter(shown);
@@ -383,7 +406,7 @@
         items.forEach(function(el, i) {
           var pi = (page[kind] = (page[kind] || 0) + 1) - 1;
           // the item's tier: open to everyone, Free, or Premium (a pool caps a free account across lists)
-          var tier = within(limit(kind, 'guest'), i, pi) ? 'guest' : within(limit(kind, 'free'), i, pi) ? 'free' : 'premium';
+          var tier = budget ? budgetTier(kind, el, i) : within(limit(kind, 'guest'), i, pi) ? 'guest' : within(limit(kind, 'free'), i, pi) ? 'free' : 'premium';
           var pn = poolOf(kind), cap = pn ? CFG.pools[pn].free : null;
           if (tier !== 'premium' && cap !== null && cap !== undefined && !el.hidden && !el.hasAttribute('data-pg-off') && (el.classList.contains('acc-rest') || el.getClientRects().length)) {
             if ((pooled[pn] || 0) >= cap) tier = 'premium';

@@ -12,15 +12,16 @@
   "index.trends": {"guest": 1, "free": 2, "premium": null},
   "index.streaks": {"guest": 1, "free": 2, "premium": null},
 
-  "sport.picks": {"guest": {"page": 1}, "free": 1, "premium": null, "_free": "1 per narrative; a pick unlocked under one narrative is unlocked everywhere it appears"},
+  "sport.picks": {"guest": 1, "free": 4, "premium": null, "_free": "Chris, Dec 2: Stacked (the view it opens on) 1 open + 1 free, then only 2 more free picks across all the other narratives (budget, at most 2 open a narrative); a pick unlocked under one narrative is unlocked everywhere it appears"},
   "_sport_streaks": "Sport Streaks pages (Chris, Dec 2): Top Streaks of the Day Guest - Free - Premium; In Play Today (All and Up Next) and Still Running Guest - Free - Free, the rest Premium; Season's Longest the same (Chris, Dec 2).",
   "sport.streaks.top": {"guest": 1, "free": 2, "premium": null},
   "sport.streaks.inplay": {"guest": 1, "free": 3, "premium": null},
   "sport.streaks.running": {"guest": 1, "free": 3, "premium": null},
   "sport.streaks.longest": {"guest": 1, "free": 3, "premium": null},
+  "_sport_trends": "Sport Trends pages (Chris, Dec 2): each section 1 open, 2 more with a free account, the rest Premium; in total across every badge, segment and sort (see \"budget\").",
   "sport.trends.matchup": {"guest": 1, "free": 3, "premium": null},
   "sport.trends.team": {"guest": 1, "free": 3, "premium": null},
-  "sport.trends.league": {"guest": 2, "free": 4, "premium": null},
+  "sport.trends.league": {"guest": 1, "free": 3, "premium": null},
 
   "h2h.picks": {"guest": {"page": 1}, "free": {"page": 3}, "premium": null},
   "h2h.trends": {"guest": {"page": 1}, "free": {"page": 5}, "premium": null},
@@ -68,13 +69,16 @@
  },
 
  "pools": {
-  "_about": "A cap across several lists on a page, counted in page order over the cards in view; past it, Premium.",
-  "trends": {"_about": "Chris, Dec 2: a free account sees 5 trend cards in all on a sport Trends page and on a matchup page.",
-             "kinds": ["sport.trends.matchup", "sport.trends.team", "sport.trends.league", "h2h.trends"],
-             "guest": null, "free": 5, "premium": null}
+  "_about": "A cap across several lists on a page, counted in page order over the cards in view; past it, Premium. (The 5-trend cap on sport Trends pages is gone: Chris, Dec 2, the budget below.)"
  },
 
- "count_visible": ["sport.trends.team", "team.trends", "h2h.trends", "index.trends", "index.streaks", "index.picks", "front.trends", "front.streaks", "front.picks"],
+ "budget": {
+  "_about": "Lists whose limits are a total for the day, not per view (Chris, Dec 2: 'Total Badges...not each Badge'). The cards a visitor sees first are the open ones (1 for everyone, up to the free limit with an account); once they're used, every other card in every badge, segment or sort is Premium. Kept for the visit, per page and date.",
+  "kinds": ["sport.trends.matchup", "sport.trends.team", "sport.trends.league", "sport.picks"],
+  "per_list": {"sport.picks": 2}
+ },
+
+ "count_visible": ["team.trends", "h2h.trends", "index.trends", "index.streaks", "index.picks", "front.trends", "front.streaks", "front.picks"],
  "_count_visible": "Lists filtered by badge pills: the limit counts the cards in view, so each badge shows its top card(s).",
 
  "where": {
