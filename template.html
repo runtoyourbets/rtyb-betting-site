@@ -4163,14 +4163,23 @@ __THEME_HEAD__
   .acc-card > *:not(.acc-face) { display: none !important; }
   .acc-face { flex: 1; display: flex; flex-direction: column; min-height: 200px; }
   .acc-face-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 14px 0; }
-  .acc-sport { font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: var(--ls-label); color: var(--text-muted); }
+  .acc-sport { display: inline-flex; align-items: center; gap: 6px; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: var(--ls-label); color: var(--text-muted); }
   .acc-tier { padding: 2px 8px; border-radius: 6px; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: var(--ls-label); }
   .acc-tier-free { border: 1px solid var(--accent); color: var(--accent); }
   .acc-tier-premium { background: var(--gold); color: var(--on-gold); }
   .acc-face-match { padding: 8px 14px 0; font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); color: var(--text); }
   .acc-face-time { padding: 2px 14px 0; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
-  .acc-face-lock { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; margin-top: 12px; padding: 14px; text-align: center; background: var(--title-bg); border-top: 1px solid var(--border-soft); }
-  .acc-face-lock svg { color: var(--text-muted); }
+  .acc-sport .sport-icon { width: 16px; height: 16px; }
+  .acc-face-logos { display: flex; align-items: center; gap: 6px; }
+  .acc-tm { display: inline-flex; align-items: center; gap: 5px; }
+  .acc-at { color: var(--text-muted); font-weight: var(--fw-body); }
+  .acc-face-logos img, .acc-face-logos .tlogo, .acc-face-logos svg { width: 20px !important; height: 20px !important; }
+  .acc-face-blur { padding: 12px 14px 0; }
+  .acc-face-blur > * { width: 56px !important; height: 56px !important; filter: blur(7px); opacity: 0.85; }
+  .acc-face-blur img { width: 56px !important; height: 56px !important; }
+  /* the lock sits on the card itself (Chris, Dec 2: no tinted fill; it blends in, sharp) */
+  .acc-face-lock { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; margin: 12px 14px 0; padding: 14px 0; text-align: center; border-top: 1px solid var(--card-border); }
+  .acc-face-lock svg { color: var(--text); }
   .acc-face-t { margin: 0; font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); color: var(--text); }
   .acc-face-d { margin: 0; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
   .acc-face-btn { width: 100%; min-height: 46px; border: 0; border-radius: 0; background: var(--accent); color: var(--on-accent); font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-team); text-transform: uppercase; letter-spacing: 0.05em; cursor: pointer; }

@@ -103,5 +103,8 @@ class RowsTest(unittest.TestCase):
 
     def test_locked_card_face(self):
         js = access.script()
-        for bit in ('acc-face', 'acc-tier', 'acc-face-btn', 'Make a free account to see it'):
+        # Chris, Dec 2: View Free Picks / Unlock All Picks; the sport icon and the logos; a
+        # streak's logo blurred; no Free / Premium pill
+        for bit in ('acc-face', 'acc-face-btn', "'View Free '", "'Unlock All '", 'sportIcon', 'logoLine', 'acc-face-blur'):
             self.assertIn(bit, js)
+        self.assertNotIn('acc-tier-', js)

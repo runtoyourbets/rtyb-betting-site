@@ -96,6 +96,38 @@
   function isCard(el) {
     return el.tagName !== 'TR' && /(^|\s)(st-card|tr-card|pk-card|mt-game|mx-card|tt-card|ht-card)(\s|$)/.test(el.className);
   }
+  // the sport's league icon, from any on the page that sits next to its name (nav, headings)
+  var ICONS = null, LONG = { 'College Basketball': 'NCAAB', 'College Football': 'NCAAF' };
+  function sportIcon(sport) {
+    if (!ICONS) {
+      ICONS = {};
+      document.querySelectorAll('svg.sport-icon').forEach(function(svg) {
+        var p = svg.parentNode, name = p ? (p.textContent || '').trim() : '';
+        name = LONG[name] || name;
+        if (/^[A-Z]{2,5}$/.test(name) && !ICONS[name]) ICONS[name] = svg.outerHTML;
+      });
+    }
+    return ICONS[sport] || '';
+  }
+  // a team's logo by its code, from anywhere on the page it sits next to that code (the
+  // Slate, pick cards, matchup rows); a locked card's matchup reads [logo] A @ [logo] B
+  var LOGO_SEL = 'img, .tlogo, [class*="logo"], [class*="badge"]';
+  var LOGOS = {};
+  function findLogo(code) {
+    if (LOGOS[code]) return LOGOS[code];
+    var hit = '';
+    document.querySelectorAll('span, b, strong, a').forEach(function(x) {
+      if (hit || x.children.length || (x.textContent || '').trim() !== code || x.closest('.acc-face')) return;
+      var prev = x.previousElementSibling;
+      if (prev && prev.matches(LOGO_SEL)) hit = prev.outerHTML;
+      else if (x.parentNode && x.parentNode.querySelector(':scope > img, :scope > .tlogo')) hit = x.parentNode.querySelector(':scope > img, :scope > .tlogo').outerHTML;
+    });
+    return (LOGOS[code] = hit);
+  }
+  function logoLine(a, b) {
+    return '<span class="acc-tm">' + findLogo(a) + '<span>' + esc(a) + '</span></span><span class="acc-at">@</span>' +
+      '<span class="acc-tm">' + findLogo(b) + '<span>' + esc(b) + '</span></span>';
+  }
   function cardInfo(el) {
     if (el.__acc) return el.__acc;
     var t = (el.innerText || el.textContent || '').replace(/ /g, ' ');
@@ -104,28 +136,37 @@
     if (!sport) {
       var slug = (location.pathname.match(/\/(nba|nhl|nfl|mlb|wnba|college-basketball|college-football)\//) || [])[1];
       var group = el.closest('.ix-group');
-      sport = SLUG_SPORT[slug] || (group && group.querySelector('.ix-sport') ? group.querySelector('.ix-sport').textContent.trim() : '');
+      sport = SLUG_SPORT[slug] || (group && group.querySelector('.ix-sport') ? LONG[group.querySelector('.ix-sport').textContent.trim()] || group.querySelector('.ix-sport').textContent.trim() : '');
     }
     var match = '';
     if ((m = t.match(/\b([A-Z][A-Z0-9&]{1,4})\s*@\s*([A-Z][A-Z0-9&]{1,4})\b/))) match = m[1] + ' @ ' + m[2];
     else if ((m = t.match(/(?:^|\n)\s*(vs\.?|@)\s+([^\n·]+?)\s*(?:·|\n|$)/))) {
       var team = lines.filter(function(x) { return !/^(NBA|NHL|NFL|NCAAB|NCAAF|MLB|WNBA)$/.test(x) && !/^\d+$/.test(x) && !/^next matchup$/i.test(x); })[0] || '';
       match = (team ? team + ' ' : '') + m[1] + ' ' + m[2];
-    } else if ((m = t.match(/([A-Z][A-Za-z.' ]+)\s+@\s+([A-Z][A-Za-z.' ]+)/))) match = m[1].trim() + ' @ ' + m[2].trim();
+    }
     var when = (t.match(/((?:Today|Tonight|Tomorrow|Mon|Tue|Wed|Thu|Fri|Sat|Sun)[^\n\d]{0,6})?\d{1,2}:\d{2}\s?[AP]M(?: ET)?/) || [''])[0].replace(/^[\s·]+|[\s·]+$/g, '');
     if (!when && /\bFINAL\b/.test(t)) when = 'Final';
-    return (el.__acc = { sport: sport || '', match: match, when: when });
+    // a streak card's team logo (shown blurred): its biggest logo
+    var logo = el.querySelector('.tw-logo, .tw-main ' + LOGO_SEL);
+    var codes = t.match(/\b([A-Z][A-Z0-9&]{1,4})\s*@\s*([A-Z][A-Z0-9&]{1,4})\b/);
+    return (el.__acc = { sport: sport || '', match: match, logos: codes ? logoLine(codes[1], codes[2]) : '', when: when, logo: logo ? logo.outerHTML : '' });
   }
   function wordOf(kind) { return /picks/.test(kind) ? 'pick' : /streaks/.test(kind) ? 'streak' : 'trend'; }
+  // a locked card (Chris, Dec 2): the sport's icon and name; picks and trends their matchup
+  // with the team logos and time, a streak its team logo blurred; then the lock and the
+  // button across the bottom. No tier pill, no badges.
   function faceHtml(el, need, kind) {
-    var i = cardInfo(el), free = need === 'free', w = wordOf(kind);
-    return '<div class="acc-face" data-need="' + need + '"><div class="acc-face-top"><span class="acc-sport">' + esc(i.sport) + '</span>' +
-      '<span class="acc-tier acc-tier-' + need + '">' + (free ? 'Free' : 'Premium') + '</span></div>' +
-      (i.match ? '<div class="acc-face-match">' + esc(i.match) + '</div>' : '') + (i.when ? '<div class="acc-face-time">' + esc(i.when) + '</div>' : '') +
+    var i = cardInfo(el), free = need === 'free', w = wordOf(kind), W = w.charAt(0).toUpperCase() + w.slice(1) + 's';
+    var body = w === 'streak'
+      ? (i.logo ? '<div class="acc-face-blur" aria-hidden="true">' + i.logo + '</div>' : '')
+      : (i.logos ? '<div class="acc-face-match acc-face-logos">' + i.logos + '</div>' : i.match ? '<div class="acc-face-match">' + esc(i.match) + '</div>' : '') +
+        (i.when ? '<div class="acc-face-time">' + esc(i.when) + '</div>' : '');
+    return '<div class="acc-face" data-need="' + need + '"><div class="acc-face-top"><span class="acc-sport">' + sportIcon(i.sport) + esc(i.sport) + '</span></div>' +
+      body +
       '<div class="acc-face-lock">' + LOCK_SVG + '<p class="acc-face-t">' + (free ? 'Free ' : 'Premium ') + w + '</p>' +
-      '<p class="acc-face-d">' + (free ? 'Make a free account to see it' : 'Go Premium to see every ' + w) + '</p></div>' +
+      '<p class="acc-face-d">' + (free ? 'Free with an account' : 'Every ' + w + ' with Premium') + '</p></div>' +
       '<button type="button" class="acc-face-btn' + (free ? '' : ' acc-face-btn-gold') + '" data-acc-open="' + (free ? 'signup' : 'premium') + '">' +
-      (free ? 'Sign up free' : 'Go Premium') + ' &rarr;</button></div>';
+      (free ? 'View Free ' : 'Unlock All ') + W + '</button></div>';
   }
   function lockItem(el, need, withCta, kind) {
     if (isCard(el)) {
