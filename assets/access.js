@@ -1,7 +1,7 @@
 /*
  * Guest / Free / Premium (Chris, Dec 1), TEST MODE: front end only, not secure.
  * The build writes this file to assets/access.js with config/access.json in
- * place of {"_about":"Guest / Free / Premium (Chris, Dec 1). TEST MODE: front end only, state in localStorage, not secure. The data is free; Premium is Picks, Trends and Streaks everywhere they appear; a free account (an email) unlocks more of those and the features below. Read by assets/access.js (scripts/access.py bakes this file into it at build). A limit is a number of items per list, {\"page\": n} for n across every list of that kind on the page, or null for all.","states":["guest","free","premium"],"default_state":"guest","lists":{"_rows":"Chris, Dec 2: a row of 3 cards. Home and every sport Arena: Guest - Free - Free (card 1 open, 2 and 3 with a free account). The Picks, Trends and Streaks index pages: Guest - Free - Premium (card 1 open, 2 free, 3 Premium). The Matchups, Odds and Stats index pages: open.","front.picks":{"guest":1,"free":3,"premium":null},"front.trends":{"guest":1,"free":3,"premium":null},"front.streaks":{"guest":1,"free":3,"premium":null},"index.picks":{"guest":1,"free":2,"premium":null},"index.trends":{"guest":1,"free":2,"premium":null},"index.streaks":{"guest":1,"free":2,"premium":null},"sport.picks":{"guest":{"page":1},"free":1,"premium":null,"_free":"1 per narrative; a pick unlocked under one narrative is unlocked everywhere it appears"},"_sport_streaks":"Sport Streaks pages (Chris, Dec 2): Top Streaks of the Day Guest - Free - Premium; In Play Today (All and Up Next) and Still Running Guest - Free - Free, the rest Premium; Season's Longest the same (Chris, Dec 2).","sport.streaks.top":{"guest":1,"free":2,"premium":null},"sport.streaks.inplay":{"guest":1,"free":3,"premium":null},"sport.streaks.running":{"guest":1,"free":3,"premium":null},"sport.streaks.longest":{"guest":1,"free":3,"premium":null},"sport.trends.matchup":{"guest":1,"free":3,"premium":null},"sport.trends.team":{"guest":1,"free":3,"premium":null},"sport.trends.league":{"guest":2,"free":4,"premium":null},"h2h.picks":{"guest":{"page":1},"free":{"page":3},"premium":null},"h2h.trends":{"guest":{"page":1},"free":{"page":5},"premium":null},"h2h.streaks":{"guest":{"page":1},"free":{"page":3},"premium":null},"team.trends":{"guest":{"page":1},"free":{"page":3},"premium":null},"team.streaks":{"guest":{"page":1},"free":{"page":3},"premium":null},"h2h.history":{"guest":3,"free":null,"premium":null,"_about":"the full head-to-head history is a free feature: guests see the last 3 meetings"}},"phone_cards":2,"_phone_cards":"Phones show this many cards in a row section (home, the Arenas, the index pages); desktop shows 3 (Chris, Dec 2).","gating":{"_about":"v2 defaults (Chris, Dec 2): cards open to a guest and to a free account when a list sets no limits of its own. The lists above override these.","guestUnlocks":1,"freeUnlocks":2},"routes":{"_about":"Every sign-up, log-in and Premium link goes through these. The Register and Pricing pages don't exist yet: the # routes open the test-mode modals. Swap a value for the real page when it ships.","register":"#register","login":"#login","pricing":"#pricing"},"copy":{"_about":"Every word on a gated card, panel, strip and banner (Chris, Dec 2: gated content v2); {noun} is pick, trend or streak, {team} a team. Plain hyphens only.","banner":{"_once":"Shown on the first page view of a visit, once per state; x closes it for the rest of the visit. None for Premium.","guest":{"lead":"You're seeing a preview.","rest":"Join free to unlock more, or go Premium for everything."},"free":{"lead":"You're on Free.","rest":"Premium unlocks every pick, trend and streak, every day.","cta":"Go Premium →"}},"freeCard":{"label":"Free with an account","cta":"Join free"},"premGhost":{"label":"Premium"},"premCard":{"label":"Premium {noun}","cta":"Unlock"},"premStrip":{"title":"More {noun}s today","body":"Premium unlocks every {noun}, every day.","cta":"Check out Premium →"},"paywall":{"title":"More {noun}s today","perks":["Every pick, trend and streak, unlocked","Segment filters and sorting"],"cta":"Go Premium →","secondary":"Compare plans"},"stickyBar":{"text":"Unlock every {noun}","cta":"Go Premium →"},"listGuest":"See all {team} {noun}s free","listFree":"More {team} {noun}s with Premium","feature":{"due-factor":{"name":"Due Factor","title":"See Due Factor free","body":"Due Factor is free with an account."},"day-of-week":{"name":"Day of Week","title":"See Day of Week free","body":"Day of Week stats are free with an account."},"stats":{"name":"Stats","title":"See full stats free","body":"Stats are free with an account."},"past-odds":{"name":"Past Odds","title":"See past odds free","body":"Past odds are free with an account."},"past-matchups":{"name":"Past Matchups","title":"See past matchups free","body":"Past matchups are free with an account."}},"save":{"title":"Save your odds setup","body":"Create a free account to keep your books and format every time you visit.","cta":"Sign up free","dismiss":"Not now"},"signup":"Sign up free","login":"Log in","member":"Already a member?","dismiss":"Dismiss","_v1":"The v1 card copy below stays until Phase 2 replaces those cards.","joinFree":{"title":"Unlock this {noun} - free","body":"Create a free account in seconds. No payment needed.","cta":"Join for Free","login":"Already a member?","loginLink":"Log in"},"premiumGuest":{"title":"Want everything?","body":"Premium unlocks every {noun}, every day.","cta":"Check out Premium"},"premiumFree":{"title":"More {noun}s today","perks":["Every {noun}, unlocked","Every pick, trend and streak, every day"],"cta":"Go Premium"}},"pools":{"_about":"A cap across several lists on a page, counted in page order over the cards in view; past it, Premium.","trends":{"_about":"Chris, Dec 2: a free account sees 5 trend cards in all on a sport Trends page and on a matchup page.","kinds":["sport.trends.matchup","sport.trends.team","sport.trends.league","h2h.trends"],"guest":null,"free":5,"premium":null}},"count_visible":["sport.trends.team","team.trends","h2h.trends","index.trends","index.streaks","index.picks","front.trends","front.streaks","front.picks"],"_count_visible":"Lists filtered by badge pills: the limit counts the cards in view, so each badge shows its top card(s).","where":{"_about":"Which lists on which page: [list kind, CSS selector of the list; its children are the items]. Page types come from the page (see access.js pageType).","home":[["front.streaks","#team-watch .sl-cards"],["front.trends","#trends .ht-cards"],["front.picks","#picks .pk-cards"]],"hub":[["front.streaks","#team-watch .sl-cards"],["front.trends","#trends .ht-cards"],["front.picks","#picks .pk-cards"]],"_index":"index:{page} (from the address) picks the rules for one index page; index is the fallback.","index":[],"index:picks":[["index.picks",".ix-group .pk-cards"]],"index:trends":[["index.trends",".ix-group .ht-cards"]],"index:streaks":[["index.streaks",".ix-group .sl-cards"]],"_index_open":"The Matchups, Odds and Stats index pages: open to every state, nothing gated (Chris, Dec 2).","index:matchups":[],"index:odds":[],"index:stats":[],"picks":[["sport.picks",".pk-theme .pk-cards"]],"streaks":[["sport.streaks.top","#sportApp .sl-cards"],["sport.streaks.inplay","#sportApp .sk-wgrid:not(.sk-list)"],["sport.streaks.running","#sportApp .sk-list.sk-wgrid"],["sport.streaks.longest","#skRecords .sk-list"]],"trends":[["sport.trends.matchup","#matchup-trends .mt-grid"],["sport.trends.team","#team-trends .tt-cards"],["sport.trends.league","#league-trends .tr-cards"]],"team":[["team.streaks","#tp-streaks .mx-list"],["team.trends","#tp-streaks .tt-cards, #sportApp .tt-cards"]],"h2h":[["h2h.streaks","#mx-streaks .mx-list"],["h2h.history","#mx-h2h tbody"],["h2h.trends","#mx-trends .tt-cards, #mx-trends .mx-ltgrid, #mx-trends .mx-lgrid"]]},"features":{"due":"free","days":"free","odds_settings":"free","stats_recent":"free","stats_sort":"free","units":"free","games_past":"free","h2h_history":"free","daily_card":"free","teams_today":"free"},"feature_words":{"due":"Due Factor","days":"Day of Week stats","odds_settings":"saving your books","stats_recent":"Last 5 and Last 10","stats_sort":"sorting and filters","units":"units and ROI","games_past":"past dates","h2h_history":"the full head-to-head history","daily_card":"the daily card email","teams_today":"the Today filter"},"games_guest_days":2,"h2h_guest_meetings":3,"clicks":{"_about":"Controls that need a feature: [feature, CSS selector]. A click without the feature opens Sign up free.","all":[["odds_settings","#mbBtn"],["daily_card","[data-daily-card]"]],"teams":[["teams_today","#tlToday"],["stats_sort","th[data-sort]"],["stats_sort","[data-tl-side]"]],"stats":[["units","[data-ss-view=\"units\"]"]],"days":[["units","[data-ss-view=\"units\"]"]]},"hide_for_guests":{"_about":"Columns guests don't see (CSS selectors); the row's W-L record stays.","units":".tm-u, .st-u, th[data-sort=\"units\"], .dw-u, .tll-val .tm-u","stats_recent":"th[data-sort=\"l10\"], td.tl-l10, .h2h-l5h"}} (scripts/access.py). Every page loads it after
+ * place of {"_about":"Guest / Free / Premium (Chris, Dec 1). TEST MODE: front end only, state in localStorage, not secure. The data is free; Premium is Picks, Trends and Streaks everywhere they appear; a free account (an email) unlocks more of those and the features below. Read by assets/access.js (scripts/access.py bakes this file into it at build). A limit is a number of items per list, {\"page\": n} for n across every list of that kind on the page, or null for all.","states":["guest","free","premium"],"default_state":"guest","lists":{"_rows":"Chris, Dec 2: a row of 3 cards. Home and every sport Arena: Guest - Free - Free (card 1 open, 2 and 3 with a free account). The Picks, Trends and Streaks index pages: Guest - Free - Premium (card 1 open, 2 free, 3 Premium). The Matchups, Odds and Stats index pages: open.","front.picks":{"guest":1,"free":3,"premium":null},"front.trends":{"guest":1,"free":3,"premium":null},"front.streaks":{"guest":1,"free":3,"premium":null},"index.picks":{"guest":1,"free":2,"premium":null},"index.trends":{"guest":1,"free":2,"premium":null},"index.streaks":{"guest":1,"free":2,"premium":null},"sport.picks":{"guest":{"page":1},"free":1,"premium":null,"_free":"1 per narrative; a pick unlocked under one narrative is unlocked everywhere it appears"},"_sport_streaks":"Sport Streaks pages (Chris, Dec 2): Top Streaks of the Day Guest - Free - Premium; In Play Today (All and Up Next) and Still Running Guest - Free - Free, the rest Premium; Season's Longest the same (Chris, Dec 2).","sport.streaks.top":{"guest":1,"free":2,"premium":null},"sport.streaks.inplay":{"guest":1,"free":3,"premium":null},"sport.streaks.running":{"guest":1,"free":3,"premium":null},"sport.streaks.longest":{"guest":1,"free":3,"premium":null},"sport.trends.matchup":{"guest":1,"free":3,"premium":null},"sport.trends.team":{"guest":1,"free":3,"premium":null},"sport.trends.league":{"guest":2,"free":4,"premium":null},"h2h.picks":{"guest":{"page":1},"free":{"page":3},"premium":null},"h2h.trends":{"guest":{"page":1},"free":{"page":5},"premium":null},"h2h.streaks":{"guest":{"page":1},"free":{"page":3},"premium":null},"team.trends":{"guest":{"page":1},"free":{"page":3},"premium":null},"team.streaks":{"guest":{"page":1},"free":{"page":3},"premium":null},"h2h.history":{"guest":3,"free":null,"premium":null,"_about":"the full head-to-head history is a free feature: guests see the last 3 meetings"}},"phone_cards":2,"_phone_cards":"Phones show this many cards in a row section (home, the Arenas, the index pages); desktop shows 3 (Chris, Dec 2).","gating":{"_about":"v2 defaults (Chris, Dec 2): cards open to a guest and to a free account when a list sets no limits of its own. The lists above override these.","guestUnlocks":1,"freeUnlocks":2},"routes":{"_about":"Every sign-up, log-in and Premium link goes through these. The Register and Pricing pages don't exist yet: the # routes open the test-mode modals. Swap a value for the real page when it ships.","register":"#register","login":"#login","pricing":"#pricing"},"copy":{"_about":"Every word on a gated card, panel, strip and banner (Chris, Dec 2: gated content v2); {noun} is pick, trend or streak, {team} a team. Plain hyphens only.","banner":{"_once":"Shown on the first page view of a visit, once per state; x closes it for the rest of the visit. None for Premium.","guest":{"lead":"You're seeing a preview.","rest":"Join free to unlock more, or go Premium for everything."},"free":{"lead":"You're on Free.","rest":"Premium unlocks every pick, trend and streak, every day.","cta":"Go Premium →"}},"freeCard":{"label":"Free with an account","cta":"Join free"},"premGhost":{"label":"Premium"},"premCard":{"label":"Premium {noun}","cta":"Unlock"},"premStrip":{"title":"More {noun}s today","body":"Premium unlocks every {noun}, every day.","cta":"Check out Premium →"},"paywall":{"title":"More {noun}s today","perks":["Every pick, trend and streak, unlocked","Segment filters and sorting"],"cta":"Go Premium →","secondary":"Compare plans"},"stickyBar":{"text":"Unlock every {noun}","cta":"Go Premium →"},"listGuest":"See all {team} {noun}s free","listFree":"More {team} {noun}s with Premium","feature":{"due-factor":{"name":"Due Factor","title":"See Due Factor free","body":"Due Factor is free with an account."},"day-of-week":{"name":"Day of Week","title":"See Day of Week free","body":"Day of Week stats are free with an account."},"stats":{"name":"Stats","title":"See full stats free","body":"Stats are free with an account."},"past-odds":{"name":"Past Odds","title":"See past odds free","body":"Past odds are free with an account."},"past-matchups":{"name":"Past Matchups","title":"See past matchups free","body":"Past matchups are free with an account."}},"save":{"title":"Save your odds setup","body":"Create a free account to keep your books and format every time you visit.","cta":"Sign up free","dismiss":"Not now"},"signup":"Sign up free","login":"Log in","member":"Already a member?","dismiss":"Dismiss"},"pools":{"_about":"A cap across several lists on a page, counted in page order over the cards in view; past it, Premium.","trends":{"_about":"Chris, Dec 2: a free account sees 5 trend cards in all on a sport Trends page and on a matchup page.","kinds":["sport.trends.matchup","sport.trends.team","sport.trends.league","h2h.trends"],"guest":null,"free":5,"premium":null}},"count_visible":["sport.trends.team","team.trends","h2h.trends","index.trends","index.streaks","index.picks","front.trends","front.streaks","front.picks"],"_count_visible":"Lists filtered by badge pills: the limit counts the cards in view, so each badge shows its top card(s).","where":{"_about":"Which lists on which page: [list kind, CSS selector of the list; its children are the items]. Page types come from the page (see access.js pageType).","home":[["front.streaks","#team-watch .sl-cards"],["front.trends","#trends .ht-cards"],["front.picks","#picks .pk-cards"]],"hub":[["front.streaks","#team-watch .sl-cards"],["front.trends","#trends .ht-cards"],["front.picks","#picks .pk-cards"]],"_index":"index:{page} (from the address) picks the rules for one index page; index is the fallback.","index":[],"index:picks":[["index.picks",".ix-group .pk-cards"]],"index:trends":[["index.trends",".ix-group .ht-cards"]],"index:streaks":[["index.streaks",".ix-group .sl-cards"]],"_index_open":"The Matchups, Odds and Stats index pages: open to every state, nothing gated (Chris, Dec 2).","index:matchups":[],"index:odds":[],"index:stats":[],"picks":[["sport.picks",".pk-theme .pk-cards"]],"streaks":[["sport.streaks.top","#sportApp .sl-cards"],["sport.streaks.inplay","#sportApp .sk-wgrid:not(.sk-list)"],["sport.streaks.running","#sportApp .sk-list.sk-wgrid"],["sport.streaks.longest","#skRecords .sk-list"]],"trends":[["sport.trends.matchup","#matchup-trends .mt-grid"],["sport.trends.team","#team-trends .tt-cards"],["sport.trends.league","#league-trends .tr-cards"]],"team":[["team.streaks","#tp-streaks .mx-list"],["team.trends","#tp-streaks .tt-cards, #sportApp .tt-cards"]],"h2h":[["h2h.streaks","#mx-streaks .mx-list"],["h2h.history","#mx-h2h tbody"],["h2h.trends","#mx-trends .tt-cards, #mx-trends .mx-ltgrid, #mx-trends .mx-lgrid"]]},"features":{"due":"free","days":"free","odds_settings":"free","stats_recent":"free","stats_sort":"free","units":"free","games_past":"free","h2h_history":"free","daily_card":"free","teams_today":"free"},"feature_words":{"due":"Due Factor","days":"Day of Week stats","odds_settings":"saving your books","stats_recent":"Last 5 and Last 10","stats_sort":"sorting and filters","units":"units and ROI","games_past":"past dates","h2h_history":"the full head-to-head history","daily_card":"the daily card email","teams_today":"the Today filter"},"games_guest_days":2,"h2h_guest_meetings":3,"clicks":{"_about":"Controls that need a feature: [feature, CSS selector]. A click without the feature opens Sign up free.","all":[["odds_settings","#mbBtn"],["daily_card","[data-daily-card]"]],"teams":[["teams_today","#tlToday"],["stats_sort","th[data-sort]"],["stats_sort","[data-tl-side]"]],"stats":[["units","[data-ss-view=\"units\"]"]],"days":[["units","[data-ss-view=\"units\"]"]]},"hide_for_guests":{"_about":"Columns guests don't see (CSS selectors); the row's W-L record stays.","units":".tm-u, .st-u, th[data-sort=\"units\"], .dw-u, .tll-val .tm-u","stats_recent":"th[data-sort=\"l10\"], td.tl-l10, .h2h-l5h"}} (scripts/access.py). Every page loads it after
  * the account script (scripts/account.py, window.rtybAccount).
  *
  *   RTYBAccess.getState()        'guest' | 'free' | 'premium'
@@ -19,7 +19,7 @@
  */
 (function() {
   'use strict';
-  var CFG = {"_about":"Guest / Free / Premium (Chris, Dec 1). TEST MODE: front end only, state in localStorage, not secure. The data is free; Premium is Picks, Trends and Streaks everywhere they appear; a free account (an email) unlocks more of those and the features below. Read by assets/access.js (scripts/access.py bakes this file into it at build). A limit is a number of items per list, {\"page\": n} for n across every list of that kind on the page, or null for all.","states":["guest","free","premium"],"default_state":"guest","lists":{"_rows":"Chris, Dec 2: a row of 3 cards. Home and every sport Arena: Guest - Free - Free (card 1 open, 2 and 3 with a free account). The Picks, Trends and Streaks index pages: Guest - Free - Premium (card 1 open, 2 free, 3 Premium). The Matchups, Odds and Stats index pages: open.","front.picks":{"guest":1,"free":3,"premium":null},"front.trends":{"guest":1,"free":3,"premium":null},"front.streaks":{"guest":1,"free":3,"premium":null},"index.picks":{"guest":1,"free":2,"premium":null},"index.trends":{"guest":1,"free":2,"premium":null},"index.streaks":{"guest":1,"free":2,"premium":null},"sport.picks":{"guest":{"page":1},"free":1,"premium":null,"_free":"1 per narrative; a pick unlocked under one narrative is unlocked everywhere it appears"},"_sport_streaks":"Sport Streaks pages (Chris, Dec 2): Top Streaks of the Day Guest - Free - Premium; In Play Today (All and Up Next) and Still Running Guest - Free - Free, the rest Premium; Season's Longest the same (Chris, Dec 2).","sport.streaks.top":{"guest":1,"free":2,"premium":null},"sport.streaks.inplay":{"guest":1,"free":3,"premium":null},"sport.streaks.running":{"guest":1,"free":3,"premium":null},"sport.streaks.longest":{"guest":1,"free":3,"premium":null},"sport.trends.matchup":{"guest":1,"free":3,"premium":null},"sport.trends.team":{"guest":1,"free":3,"premium":null},"sport.trends.league":{"guest":2,"free":4,"premium":null},"h2h.picks":{"guest":{"page":1},"free":{"page":3},"premium":null},"h2h.trends":{"guest":{"page":1},"free":{"page":5},"premium":null},"h2h.streaks":{"guest":{"page":1},"free":{"page":3},"premium":null},"team.trends":{"guest":{"page":1},"free":{"page":3},"premium":null},"team.streaks":{"guest":{"page":1},"free":{"page":3},"premium":null},"h2h.history":{"guest":3,"free":null,"premium":null,"_about":"the full head-to-head history is a free feature: guests see the last 3 meetings"}},"phone_cards":2,"_phone_cards":"Phones show this many cards in a row section (home, the Arenas, the index pages); desktop shows 3 (Chris, Dec 2).","gating":{"_about":"v2 defaults (Chris, Dec 2): cards open to a guest and to a free account when a list sets no limits of its own. The lists above override these.","guestUnlocks":1,"freeUnlocks":2},"routes":{"_about":"Every sign-up, log-in and Premium link goes through these. The Register and Pricing pages don't exist yet: the # routes open the test-mode modals. Swap a value for the real page when it ships.","register":"#register","login":"#login","pricing":"#pricing"},"copy":{"_about":"Every word on a gated card, panel, strip and banner (Chris, Dec 2: gated content v2); {noun} is pick, trend or streak, {team} a team. Plain hyphens only.","banner":{"_once":"Shown on the first page view of a visit, once per state; x closes it for the rest of the visit. None for Premium.","guest":{"lead":"You're seeing a preview.","rest":"Join free to unlock more, or go Premium for everything."},"free":{"lead":"You're on Free.","rest":"Premium unlocks every pick, trend and streak, every day.","cta":"Go Premium →"}},"freeCard":{"label":"Free with an account","cta":"Join free"},"premGhost":{"label":"Premium"},"premCard":{"label":"Premium {noun}","cta":"Unlock"},"premStrip":{"title":"More {noun}s today","body":"Premium unlocks every {noun}, every day.","cta":"Check out Premium →"},"paywall":{"title":"More {noun}s today","perks":["Every pick, trend and streak, unlocked","Segment filters and sorting"],"cta":"Go Premium →","secondary":"Compare plans"},"stickyBar":{"text":"Unlock every {noun}","cta":"Go Premium →"},"listGuest":"See all {team} {noun}s free","listFree":"More {team} {noun}s with Premium","feature":{"due-factor":{"name":"Due Factor","title":"See Due Factor free","body":"Due Factor is free with an account."},"day-of-week":{"name":"Day of Week","title":"See Day of Week free","body":"Day of Week stats are free with an account."},"stats":{"name":"Stats","title":"See full stats free","body":"Stats are free with an account."},"past-odds":{"name":"Past Odds","title":"See past odds free","body":"Past odds are free with an account."},"past-matchups":{"name":"Past Matchups","title":"See past matchups free","body":"Past matchups are free with an account."}},"save":{"title":"Save your odds setup","body":"Create a free account to keep your books and format every time you visit.","cta":"Sign up free","dismiss":"Not now"},"signup":"Sign up free","login":"Log in","member":"Already a member?","dismiss":"Dismiss","_v1":"The v1 card copy below stays until Phase 2 replaces those cards.","joinFree":{"title":"Unlock this {noun} - free","body":"Create a free account in seconds. No payment needed.","cta":"Join for Free","login":"Already a member?","loginLink":"Log in"},"premiumGuest":{"title":"Want everything?","body":"Premium unlocks every {noun}, every day.","cta":"Check out Premium"},"premiumFree":{"title":"More {noun}s today","perks":["Every {noun}, unlocked","Every pick, trend and streak, every day"],"cta":"Go Premium"}},"pools":{"_about":"A cap across several lists on a page, counted in page order over the cards in view; past it, Premium.","trends":{"_about":"Chris, Dec 2: a free account sees 5 trend cards in all on a sport Trends page and on a matchup page.","kinds":["sport.trends.matchup","sport.trends.team","sport.trends.league","h2h.trends"],"guest":null,"free":5,"premium":null}},"count_visible":["sport.trends.team","team.trends","h2h.trends","index.trends","index.streaks","index.picks","front.trends","front.streaks","front.picks"],"_count_visible":"Lists filtered by badge pills: the limit counts the cards in view, so each badge shows its top card(s).","where":{"_about":"Which lists on which page: [list kind, CSS selector of the list; its children are the items]. Page types come from the page (see access.js pageType).","home":[["front.streaks","#team-watch .sl-cards"],["front.trends","#trends .ht-cards"],["front.picks","#picks .pk-cards"]],"hub":[["front.streaks","#team-watch .sl-cards"],["front.trends","#trends .ht-cards"],["front.picks","#picks .pk-cards"]],"_index":"index:{page} (from the address) picks the rules for one index page; index is the fallback.","index":[],"index:picks":[["index.picks",".ix-group .pk-cards"]],"index:trends":[["index.trends",".ix-group .ht-cards"]],"index:streaks":[["index.streaks",".ix-group .sl-cards"]],"_index_open":"The Matchups, Odds and Stats index pages: open to every state, nothing gated (Chris, Dec 2).","index:matchups":[],"index:odds":[],"index:stats":[],"picks":[["sport.picks",".pk-theme .pk-cards"]],"streaks":[["sport.streaks.top","#sportApp .sl-cards"],["sport.streaks.inplay","#sportApp .sk-wgrid:not(.sk-list)"],["sport.streaks.running","#sportApp .sk-list.sk-wgrid"],["sport.streaks.longest","#skRecords .sk-list"]],"trends":[["sport.trends.matchup","#matchup-trends .mt-grid"],["sport.trends.team","#team-trends .tt-cards"],["sport.trends.league","#league-trends .tr-cards"]],"team":[["team.streaks","#tp-streaks .mx-list"],["team.trends","#tp-streaks .tt-cards, #sportApp .tt-cards"]],"h2h":[["h2h.streaks","#mx-streaks .mx-list"],["h2h.history","#mx-h2h tbody"],["h2h.trends","#mx-trends .tt-cards, #mx-trends .mx-ltgrid, #mx-trends .mx-lgrid"]]},"features":{"due":"free","days":"free","odds_settings":"free","stats_recent":"free","stats_sort":"free","units":"free","games_past":"free","h2h_history":"free","daily_card":"free","teams_today":"free"},"feature_words":{"due":"Due Factor","days":"Day of Week stats","odds_settings":"saving your books","stats_recent":"Last 5 and Last 10","stats_sort":"sorting and filters","units":"units and ROI","games_past":"past dates","h2h_history":"the full head-to-head history","daily_card":"the daily card email","teams_today":"the Today filter"},"games_guest_days":2,"h2h_guest_meetings":3,"clicks":{"_about":"Controls that need a feature: [feature, CSS selector]. A click without the feature opens Sign up free.","all":[["odds_settings","#mbBtn"],["daily_card","[data-daily-card]"]],"teams":[["teams_today","#tlToday"],["stats_sort","th[data-sort]"],["stats_sort","[data-tl-side]"]],"stats":[["units","[data-ss-view=\"units\"]"]],"days":[["units","[data-ss-view=\"units\"]"]]},"hide_for_guests":{"_about":"Columns guests don't see (CSS selectors); the row's W-L record stays.","units":".tm-u, .st-u, th[data-sort=\"units\"], .dw-u, .tll-val .tm-u","stats_recent":"th[data-sort=\"l10\"], td.tl-l10, .h2h-l5h"}};
+  var CFG = {"_about":"Guest / Free / Premium (Chris, Dec 1). TEST MODE: front end only, state in localStorage, not secure. The data is free; Premium is Picks, Trends and Streaks everywhere they appear; a free account (an email) unlocks more of those and the features below. Read by assets/access.js (scripts/access.py bakes this file into it at build). A limit is a number of items per list, {\"page\": n} for n across every list of that kind on the page, or null for all.","states":["guest","free","premium"],"default_state":"guest","lists":{"_rows":"Chris, Dec 2: a row of 3 cards. Home and every sport Arena: Guest - Free - Free (card 1 open, 2 and 3 with a free account). The Picks, Trends and Streaks index pages: Guest - Free - Premium (card 1 open, 2 free, 3 Premium). The Matchups, Odds and Stats index pages: open.","front.picks":{"guest":1,"free":3,"premium":null},"front.trends":{"guest":1,"free":3,"premium":null},"front.streaks":{"guest":1,"free":3,"premium":null},"index.picks":{"guest":1,"free":2,"premium":null},"index.trends":{"guest":1,"free":2,"premium":null},"index.streaks":{"guest":1,"free":2,"premium":null},"sport.picks":{"guest":{"page":1},"free":1,"premium":null,"_free":"1 per narrative; a pick unlocked under one narrative is unlocked everywhere it appears"},"_sport_streaks":"Sport Streaks pages (Chris, Dec 2): Top Streaks of the Day Guest - Free - Premium; In Play Today (All and Up Next) and Still Running Guest - Free - Free, the rest Premium; Season's Longest the same (Chris, Dec 2).","sport.streaks.top":{"guest":1,"free":2,"premium":null},"sport.streaks.inplay":{"guest":1,"free":3,"premium":null},"sport.streaks.running":{"guest":1,"free":3,"premium":null},"sport.streaks.longest":{"guest":1,"free":3,"premium":null},"sport.trends.matchup":{"guest":1,"free":3,"premium":null},"sport.trends.team":{"guest":1,"free":3,"premium":null},"sport.trends.league":{"guest":2,"free":4,"premium":null},"h2h.picks":{"guest":{"page":1},"free":{"page":3},"premium":null},"h2h.trends":{"guest":{"page":1},"free":{"page":5},"premium":null},"h2h.streaks":{"guest":{"page":1},"free":{"page":3},"premium":null},"team.trends":{"guest":{"page":1},"free":{"page":3},"premium":null},"team.streaks":{"guest":{"page":1},"free":{"page":3},"premium":null},"h2h.history":{"guest":3,"free":null,"premium":null,"_about":"the full head-to-head history is a free feature: guests see the last 3 meetings"}},"phone_cards":2,"_phone_cards":"Phones show this many cards in a row section (home, the Arenas, the index pages); desktop shows 3 (Chris, Dec 2).","gating":{"_about":"v2 defaults (Chris, Dec 2): cards open to a guest and to a free account when a list sets no limits of its own. The lists above override these.","guestUnlocks":1,"freeUnlocks":2},"routes":{"_about":"Every sign-up, log-in and Premium link goes through these. The Register and Pricing pages don't exist yet: the # routes open the test-mode modals. Swap a value for the real page when it ships.","register":"#register","login":"#login","pricing":"#pricing"},"copy":{"_about":"Every word on a gated card, panel, strip and banner (Chris, Dec 2: gated content v2); {noun} is pick, trend or streak, {team} a team. Plain hyphens only.","banner":{"_once":"Shown on the first page view of a visit, once per state; x closes it for the rest of the visit. None for Premium.","guest":{"lead":"You're seeing a preview.","rest":"Join free to unlock more, or go Premium for everything."},"free":{"lead":"You're on Free.","rest":"Premium unlocks every pick, trend and streak, every day.","cta":"Go Premium →"}},"freeCard":{"label":"Free with an account","cta":"Join free"},"premGhost":{"label":"Premium"},"premCard":{"label":"Premium {noun}","cta":"Unlock"},"premStrip":{"title":"More {noun}s today","body":"Premium unlocks every {noun}, every day.","cta":"Check out Premium →"},"paywall":{"title":"More {noun}s today","perks":["Every pick, trend and streak, unlocked","Segment filters and sorting"],"cta":"Go Premium →","secondary":"Compare plans"},"stickyBar":{"text":"Unlock every {noun}","cta":"Go Premium →"},"listGuest":"See all {team} {noun}s free","listFree":"More {team} {noun}s with Premium","feature":{"due-factor":{"name":"Due Factor","title":"See Due Factor free","body":"Due Factor is free with an account."},"day-of-week":{"name":"Day of Week","title":"See Day of Week free","body":"Day of Week stats are free with an account."},"stats":{"name":"Stats","title":"See full stats free","body":"Stats are free with an account."},"past-odds":{"name":"Past Odds","title":"See past odds free","body":"Past odds are free with an account."},"past-matchups":{"name":"Past Matchups","title":"See past matchups free","body":"Past matchups are free with an account."}},"save":{"title":"Save your odds setup","body":"Create a free account to keep your books and format every time you visit.","cta":"Sign up free","dismiss":"Not now"},"signup":"Sign up free","login":"Log in","member":"Already a member?","dismiss":"Dismiss"},"pools":{"_about":"A cap across several lists on a page, counted in page order over the cards in view; past it, Premium.","trends":{"_about":"Chris, Dec 2: a free account sees 5 trend cards in all on a sport Trends page and on a matchup page.","kinds":["sport.trends.matchup","sport.trends.team","sport.trends.league","h2h.trends"],"guest":null,"free":5,"premium":null}},"count_visible":["sport.trends.team","team.trends","h2h.trends","index.trends","index.streaks","index.picks","front.trends","front.streaks","front.picks"],"_count_visible":"Lists filtered by badge pills: the limit counts the cards in view, so each badge shows its top card(s).","where":{"_about":"Which lists on which page: [list kind, CSS selector of the list; its children are the items]. Page types come from the page (see access.js pageType).","home":[["front.streaks","#team-watch .sl-cards"],["front.trends","#trends .ht-cards"],["front.picks","#picks .pk-cards"]],"hub":[["front.streaks","#team-watch .sl-cards"],["front.trends","#trends .ht-cards"],["front.picks","#picks .pk-cards"]],"_index":"index:{page} (from the address) picks the rules for one index page; index is the fallback.","index":[],"index:picks":[["index.picks",".ix-group .pk-cards"]],"index:trends":[["index.trends",".ix-group .ht-cards"]],"index:streaks":[["index.streaks",".ix-group .sl-cards"]],"_index_open":"The Matchups, Odds and Stats index pages: open to every state, nothing gated (Chris, Dec 2).","index:matchups":[],"index:odds":[],"index:stats":[],"picks":[["sport.picks",".pk-theme .pk-cards"]],"streaks":[["sport.streaks.top","#sportApp .sl-cards"],["sport.streaks.inplay","#sportApp .sk-wgrid:not(.sk-list)"],["sport.streaks.running","#sportApp .sk-list.sk-wgrid"],["sport.streaks.longest","#skRecords .sk-list"]],"trends":[["sport.trends.matchup","#matchup-trends .mt-grid"],["sport.trends.team","#team-trends .tt-cards"],["sport.trends.league","#league-trends .tr-cards"]],"team":[["team.streaks","#tp-streaks .mx-list"],["team.trends","#tp-streaks .tt-cards, #sportApp .tt-cards"]],"h2h":[["h2h.streaks","#mx-streaks .mx-list"],["h2h.history","#mx-h2h tbody"],["h2h.trends","#mx-trends .tt-cards, #mx-trends .mx-ltgrid, #mx-trends .mx-lgrid"]]},"features":{"due":"free","days":"free","odds_settings":"free","stats_recent":"free","stats_sort":"free","units":"free","games_past":"free","h2h_history":"free","daily_card":"free","teams_today":"free"},"feature_words":{"due":"Due Factor","days":"Day of Week stats","odds_settings":"saving your books","stats_recent":"Last 5 and Last 10","stats_sort":"sorting and filters","units":"units and ROI","games_past":"past dates","h2h_history":"the full head-to-head history","daily_card":"the daily card email","teams_today":"the Today filter"},"games_guest_days":2,"h2h_guest_meetings":3,"clicks":{"_about":"Controls that need a feature: [feature, CSS selector]. A click without the feature opens Sign up free.","all":[["odds_settings","#mbBtn"],["daily_card","[data-daily-card]"]],"teams":[["teams_today","#tlToday"],["stats_sort","th[data-sort]"],["stats_sort","[data-tl-side]"]],"stats":[["units","[data-ss-view=\"units\"]"]],"days":[["units","[data-ss-view=\"units\"]"]]},"hide_for_guests":{"_about":"Columns guests don't see (CSS selectors); the row's W-L record stays.","units":".tm-u, .st-u, th[data-sort=\"units\"], .dw-u, .tll-val .tm-u","stats_recent":"th[data-sort=\"l10\"], td.tl-l10, .h2h-l5h"}};
   var RANK = { guest: 0, free: 1, premium: 2 };
   var KEY = 'rtyb-user', DEV = 'rtyb-dev';
 
@@ -97,25 +97,32 @@
   }
 
   // SLOT-LOGIC-START (a pure function: tests/test_access.py runs it in Node)
-  // state: the visitor's ('guest' | 'free' | 'premium'); tier: the item's ('guest' = open to
-  // everyone, 'free', 'premium'); primaryTaken: a card in this row already has the solid button.
-  // Returns {kind: 'open' | 'free-cta' | 'premium-cta', tier: null | 'free' | 'premium', emphasis}.
-  function slotFor(state, tier, primaryTaken) {
+  // Gated content v2 (Chris, Dec 2). state: the visitor's ('guest' | 'free' | 'premium');
+  // tier: the item's ('guest' = open to everyone, 'free', 'premium'); seen: what this grid
+  // already shows ({freeCta: count, premCard: bool}). Returns {kind, tier, emphasis}:
+  //   open       the card itself (Premium sees every card; the border marks its tier)
+  //   free-cta   a guest's Join free card: the first in a grid solid with the glow, the rest outline
+  //   prem-ghost a guest's quiet Premium card (the whole card links to pricing)
+  //   prem-card  a free account's one Premium card a grid: market shown, result blurred, Unlock
+  //   paywall    a free account's other Premium cards: behind the grid's one paywall panel
+  function slotFor(state, tier, seen) {
+    seen = seen || {};
     if (tier === 'guest') return { kind: 'open', tier: null, emphasis: null };
     if (state === 'premium') return { kind: 'open', tier: tier, emphasis: 'secondary' };
     if (state === 'free') {
       if (tier === 'free') return { kind: 'open', tier: 'free', emphasis: 'secondary' };
-      return { kind: 'premium-cta', tier: 'premium', emphasis: primaryTaken ? 'secondary' : 'primary' };
+      return seen.premCard ? { kind: 'paywall', tier: 'premium', emphasis: null } : { kind: 'prem-card', tier: 'premium', emphasis: 'primary' };
     }
-    if (tier === 'free') return { kind: 'free-cta', tier: 'free', emphasis: primaryTaken ? 'secondary' : 'primary' };
-    return { kind: 'premium-cta', tier: 'premium', emphasis: 'secondary' };
+    if (tier === 'free') return { kind: 'free-cta', tier: 'free', emphasis: seen.freeCta ? 'secondary' : 'primary' };
+    return { kind: 'prem-ghost', tier: 'premium', emphasis: 'secondary' };
   }
   // SLOT-LOGIC-END
 
   var SPORT_RE = /\b(NBA|NHL|NFL|NCAAB|NCAAF|MLB|WNBA)\b/;
   var SLUG_SPORT = { nba: 'NBA', nhl: 'NHL', nfl: 'NFL', mlb: 'MLB', wnba: 'WNBA', 'college-basketball': 'NCAAB', 'college-football': 'NCAAF' };
-  var ARROW = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   var CHECK = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
+  var LOCK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+  var BLUR = '<span class="acc-blur-bar" aria-hidden="true"></span>';
   function isCard(el) {
     return el.tagName !== 'TR' && /(^|\s)(st-card|tr-card|pk-card|mt-game|mx-card|tt-card|ht-card)(\s|$)/.test(el.className);
   }
@@ -139,7 +146,7 @@
     if (LOGOS[code]) return LOGOS[code];
     var hit = '';
     document.querySelectorAll('span, b, strong, a').forEach(function(x) {
-      if (hit || x.children.length || (x.textContent || '').trim() !== code || x.closest('.acc-face')) return;
+      if (hit || x.children.length || (x.textContent || '').trim() !== code || x.closest('.acc-face, .acc-paywall')) return;
       var prev = x.previousElementSibling;
       if (prev && prev.matches(LOGO_SEL)) hit = prev.outerHTML;
       else if (x.parentNode && x.parentNode.querySelector(':scope > img, :scope > .tlogo')) hit = x.parentNode.querySelector(':scope > img, :scope > .tlogo').outerHTML;
@@ -153,7 +160,7 @@
   // a locked card's header: the sport, the matchup and the time (public schedule facts only)
   function cardInfo(el) {
     if (el.__acc) return el.__acc;
-    var t = (el.innerText || el.textContent || '').replace(/ /g, ' ');
+    var t = (el.innerText || el.textContent || '').replace(/ /g, ' ');
     var sport = (t.match(SPORT_RE) || [])[1];
     if (!sport) {
       var slug = (location.pathname.match(/\/(nba|nhl|nfl|mlb|wnba|college-basketball|college-football)\//) || [])[1];
@@ -163,97 +170,146 @@
     var codes = t.match(/\b([A-Z][A-Z0-9&]{1,4})\s*@\s*([A-Z][A-Z0-9&]{1,4})\b/);
     var when = (t.match(/((?:Today|Tonight|Tomorrow|Mon|Tue|Wed|Thu|Fri|Sat|Sun)[^\n\d]{0,6})?\d{1,2}:\d{2}\s?[AP]M(?: ET)?/) || [''])[0].replace(/^[\s·]+|[\s·]+$/g, '');
     if (!when && /\bFINAL\b/.test(t)) when = 'Final';
-    return (el.__acc = { sport: sport || '', logos: codes ? logoLine(codes[1], codes[2]) : '', when: when });
+    return (el.__acc = { sport: sport || '', logos: codes ? logoLine(codes[1], codes[2]) : '', plain: codes ? codes[1] + ' @ ' + codes[2] : (sport || ''), when: when, market: marketOf(el, t) });
+  }
+  // the market a Premium card shows (segment and bet type, never the side): "1H O/U", "1Q ATS"
+  var SEG = { '1p': '1P', '1q': '1Q', '1h': '1H', '2h': '2H', f5: 'F5', '1i': '1st Inn', game: 'Game', fg: 'Game' };
+  var MKT = { total: 'O/U', ou: 'O/U', ats: 'ATS', spread: 'ATS', ml: 'ML', btts: 'BTTS', nrfi: 'NRFI', puck: 'Puck Line', run: 'Run Line' };
+  function marketOf(el, t) {
+    var seg = SEG[(el.getAttribute('data-seg') || '').toLowerCase()], mk = MKT[(el.getAttribute('data-mk') || '').toLowerCase()];
+    if (seg && mk) return seg + ' ' + mk;
+    var lab = el.querySelector('.tt-mkt, .mt-ghead .t-label');
+    if (lab && lab.textContent.trim()) return lab.textContent.trim();
+    var m = String(t || '').match(/(1P|1Q|1H|2H|F5|Game)\b\s*(Over|Under|Total|O\/U|ATS|Cover|No cover|Spread|ML|Win|BTTS)?/i);   // case-blind: some labels are upper case on screen
+    if (!m) return '';
+    var w = (m[2] || '').toLowerCase();
+    return (/game/i.test(m[1]) ? 'Game' : m[1].toUpperCase()) + (/over|under|total|o\/u/.test(w) ? ' O/U' : /ats|cover|spread/.test(w) ? ' ATS' : /ml|win/.test(w) ? ' ML' : w === 'btts' ? ' BTTS' : '');
   }
   function wordOf(kind) { return /picks/.test(kind) ? 'pick' : /streaks/.test(kind) ? 'streak' : /history/.test(kind) ? 'meeting' : 'trend'; }
-  function fill(s, noun) { return String(s || '').replace(/\{noun\}/g, noun); }
-  // the call to action for a slot, from config "copy" (one place for every word)
-  function gateHtml(slot, kind, compact) {
-    var C = CFG.copy || {}, noun = wordOf(kind), h = '';
-    if (slot.kind === 'free-cta') {
-      var j = C.joinFree || {};
-      h = '<h3 class="acc-gate-t">' + esc(fill(j.title, noun)) + '</h3>' + (compact ? '' : '<p class="acc-gate-d">' + esc(j.body) + '</p>') +
-        '<button type="button" class="acc-gbtn ' + (slot.emphasis === 'primary' ? 'acc-gbtn-free' : 'acc-gbtn-free-outline') + '" data-acc-open="signup">' + esc(j.cta) + ' ' + ARROW + '</button>' +
-        '<p class="acc-small">' + esc(j.login) + ' <button type="button" class="acc-link" data-acc-open="signup">' + esc(j.loginLink) + '</button></p>';
-    } else if (slot.emphasis === 'primary') {   // a free account's next step: Premium
-      var f = C.premiumFree || {};
-      h = '<h3 class="acc-gate-t">' + esc(fill(f.title, noun)) + '</h3>' +
-        (compact ? '' : '<ul class="acc-perks">' + (f.perks || []).slice(0, 2).map(function(x) { return '<li>' + CHECK + '<span>' + esc(fill(x, noun)) + '</span></li>'; }).join('') + '</ul>') +
-        '<button type="button" class="acc-gbtn acc-gbtn-premium" data-acc-open="premium">' + esc(f.cta) + ' ' + ARROW + '</button>';
-    } else {   // Premium, the quieter way (a guest's, or a free account's second Premium card)
-      var g = C.premiumGuest || {};
-      h = '<h3 class="acc-gate-t">' + esc(fill(g.title, noun)) + '</h3>' + (compact ? '' : '<p class="acc-gate-d">' + esc(fill(g.body, noun)) + '</p>') +
-        '<button type="button" class="acc-gbtn acc-gbtn-premium-outline" data-acc-open="premium">' + esc(g.cta) + '</button>';
-    }
-    return h;
+  function fill(s, noun, team) {
+    return String(s || '').replace(/\{noun\}/g, noun).replace(/\{team\}/g, team || '').replace(/\s{2,}/g, ' ').trim();
   }
+  function headHtml(el, end) {
+    var i = cardInfo(el);
+    var left = i.logos ? sportIcon(i.sport) + i.logos : sportIcon(i.sport) + '<span>' + esc(i.sport) + '</span>';
+    return '<div class="acc-hd"><span class="acc-hd-match">' + left + '</span><span class="acc-hd-end">' + end + '</span></div>';
+  }
+  // a locked card's face, from config "copy" (one place for every word); no real locked content
   function faceHtml(el, slot, kind) {
-    var i = cardInfo(el), key = slot.kind + slot.emphasis;
-    var head = i.logos || i.when ? '<div class="acc-face-top"><span class="acc-face-match">' + sportIcon(i.sport) + '<span class="acc-face-logos">' + i.logos + '</span></span>' +
-      (i.when ? '<span class="acc-face-time">' + esc(i.when) + '</span>' : '') + '</div>'
-      : '<div class="acc-face-top"><span class="acc-sport">' + sportIcon(i.sport) + esc(i.sport) + '</span></div>';
-    // the preview is placeholder bars, never the card's own content
-    var preview = '<div class="acc-preview" aria-hidden="true"><span class="acc-ph-logo"></span><span class="acc-ph-lines">' +
-      '<span class="acc-ph-line"></span><span class="acc-ph-line acc-ph-stat"></span><span class="acc-ph-line" style="width:55%"></span></span></div>';
-    return '<div class="acc-face" data-key="' + key + '">' + head + preview + '<div class="acc-gate">' + gateHtml(slot, kind) + '</div></div>';
+    var C = CFG.copy || {}, noun = wordOf(kind), i = cardInfo(el), time = esc(i.when || ''), body;
+    if (slot.kind === 'free-cta') {
+      body = headHtml(el, time) + BLUR + '<div class="acc-act"><span class="acc-act-l">' + esc(C.freeCard.label) + '</span>' +
+        '<a class="acc-b ' + (slot.emphasis === 'primary' ? 'acc-b-free' : 'acc-b-free-outline') + '" href="' + esc(route('register')) + '">' + esc(C.freeCard.cta) + '</a></div>';
+    } else if (slot.kind === 'prem-card') {
+      body = headHtml(el, time) + '<div class="acc-mk">' + (i.market ? '<strong>' + esc(i.market) + '</strong>' : '') + BLUR + '</div>' +
+        '<div class="acc-act"><span class="acc-act-l acc-prem-l">' + LOCK + esc(fill(C.premCard.label, noun)) + '</span>' +
+        '<a class="acc-b acc-b-prem" href="' + esc(route('pricing')) + '">' + esc(C.premCard.cta) + '</a></div>';
+    } else {   // prem-ghost: the whole card is the link
+      body = '<a class="acc-ghost-link" href="' + esc(route('pricing')) + '" aria-label="' + esc((i.plain || noun) + ' - ' + C.premGhost.label) + '">' +
+        headHtml(el, LOCK + esc(C.premGhost.label)) + BLUR + '</a>';
+    }
+    return '<div class="acc-face" data-key="' + slot.kind + slot.emphasis + '">' + body + '</div>';
   }
-  function bandHtml(slot, kind) {
-    return '<div class="acc-band" data-key="' + slot.kind + slot.emphasis + '" data-tier="' + slot.tier + '">' + gateHtml(slot, kind, true) + '</div>';
-  }
+  var CTA_ATTR = { 'free-ctaprimary': 'free', 'free-ctasecondary': 'free-quiet', 'prem-cardprimary': 'premium', 'prem-ghostsecondary': 'premium-ghost' };
   function setTier(el, slot) {
     if (!isCard(el)) return;
-    if (slot && slot.tier) { el.setAttribute('data-tier', slot.tier); el.setAttribute('data-emphasis', slot.emphasis || 'primary'); }
-    else { el.removeAttribute('data-tier'); el.removeAttribute('data-emphasis'); }
+    if (slot && slot.tier) el.setAttribute('data-tier', slot.tier); else el.removeAttribute('data-tier');
+    el.removeAttribute('data-emphasis');
   }
-  function lockItem(el, slot, withCta, kind) {
+  function lockCard(el, slot, kind) {
+    cardInfo(el);   // read before the card's own content is hidden
+    el.classList.remove('acc-rest', 'acc-row');
+    el.classList.add('acc-lock', 'acc-card');
     el.setAttribute('data-acc-need', slot.kind === 'free-cta' ? 'free' : 'premium');
-    if (isCard(el)) {
-      cardInfo(el);   // read before the card's own content is hidden
-      el.classList.add('acc-lock', 'acc-card');
-      setTier(el, slot);
-      var f = el.querySelector(':scope > .acc-face'), key = slot.kind + slot.emphasis;
-      if (f && f.getAttribute('data-key') !== key) { f.remove(); f = null; }
-      if (!f) el.insertAdjacentHTML('beforeend', faceHtml(el, slot, kind));
-      return;
-    }
-    el.classList.add('acc-lock');
-    var old = el.querySelector(':scope > .acc-cta');
-    if (old) old.remove();
-    if (withCta && el.tagName === 'TR') {
-      var pv = el.previousElementSibling, k = slot.kind + slot.emphasis;
-      if (pv && pv.classList.contains('acc-cta-row') && pv.getAttribute('data-key') === k) return;
-      if (pv && pv.classList.contains('acc-cta-row')) pv.remove();
-      var row = document.createElement('tr');
-      row.className = 'acc-cta-row';
-      row.setAttribute('data-key', k);
-      row.innerHTML = '<td colspan="99">' + bandHtml(slot, kind) + '</td>';
-      el.parentNode.insertBefore(row, el);
-    }
+    el.setAttribute('data-cta', CTA_ATTR[slot.kind + slot.emphasis]);
+    el.removeAttribute('data-tier');
+    var f = el.querySelector(':scope > .acc-face'), key = slot.kind + slot.emphasis;
+    if (f && f.getAttribute('data-key') !== key) { f.remove(); f = null; }
+    if (!f) el.insertAdjacentHTML('beforeend', faceHtml(el, slot, kind));
   }
-  function unlockItem(el, slot) {
-    el.classList.remove('acc-lock', 'acc-card');
-    el.removeAttribute('data-acc-need');
-    setTier(el, slot || null);
-    var c = el.querySelector(':scope > .acc-cta');
-    if (c) c.remove();
+  function lockRest(el) {   // behind the paywall: out of the page, the panel stands in
+    cardInfo(el);
+    unlockFace(el);
+    el.classList.add('acc-lock', 'acc-rest');
+    el.setAttribute('data-acc-need', 'premium');
+  }
+  function lockRow(el, need) {   // a row of a list: a placeholder bar, not the row
+    el.classList.add('acc-lock', 'acc-row');
+    el.setAttribute('data-acc-need', need);
+    if (!el.inert) { el.inert = true; el.setAttribute('data-acc-inert', ''); }
+  }
+  function unlockFace(el) {
+    el.classList.remove('acc-card');
+    el.removeAttribute('data-cta');
     var f = el.querySelector(':scope > .acc-face');
     if (f) f.remove();
   }
+  function unlockItem(el, slot) {
+    unlockFace(el);
+    el.classList.remove('acc-lock', 'acc-rest', 'acc-row');
+    el.removeAttribute('data-acc-need');
+    if (el.hasAttribute('data-acc-inert')) { el.inert = false; el.removeAttribute('data-acc-inert'); }
+    setTier(el, slot || null);
+    var c = el.querySelector(':scope > .acc-cta');
+    if (c) c.remove();
+  }
+  var EXTRA = ['acc-cta', 'acc-cta-row', 'acc-band', 'acc-face', 'acc-inline', 'acc-strip', 'acc-paywall'];
   function itemsOf(list) {
     return Array.prototype.filter.call(list.children, function(c) {
-      return !c.classList.contains('acc-cta') && !c.classList.contains('acc-cta-row') && !c.classList.contains('acc-band') && !c.classList.contains('acc-face') && c.tagName !== 'BUTTON';
+      return c.tagName !== 'BUTTON' && !c.hasAttribute('data-acc-part') && !EXTRA.some(function(x) { return c.classList.contains(x); });
     });
   }
+  // a piece after a list (inline gate, strip, paywall): drawn once, redrawn only when it changes
+  // or when an item has come in after it
+  function onlyExtrasAfter(el) {
+    for (var n = el.nextElementSibling; n; n = n.nextElementSibling) {
+      if (!n.hasAttribute('data-acc-part')) return false;
+    }
+    return true;
+  }
+  function place(list, part, html) {
+    var old = list.querySelector(':scope > [data-acc-part="' + part + '"]');
+    if (old && html && old.__h === html && onlyExtrasAfter(old)) return;
+    if (old) old.remove();
+    if (!html) return;
+    var out = list.tagName === 'TBODY' ? '<tr class="acc-cta-row"><td colspan="99">' + html + '</td></tr>' : html;
+    list.insertAdjacentHTML('beforeend', out);
+    list.lastElementChild.setAttribute('data-acc-part', part);
+    list.lastElementChild.__h = html;
+  }
+  function inlineHtml(state, kind, team) {
+    var C = CFG.copy || {}, noun = wordOf(kind);
+    if (state === 'guest') return '<div class="acc-inline" data-tier="free"><span>' + esc(fill(C.listGuest, noun, team)) + '</span>' +
+      '<a class="acc-b acc-b-free" href="' + esc(route('register')) + '">' + esc(C.freeCard.cta) + '</a></div>';
+    return '<div class="acc-inline" data-tier="premium"><span>' + LOCK + esc(fill(C.listFree, noun, team)) + '</span>' +
+      '<a class="acc-b acc-b-prem" href="' + esc(route('pricing')) + '">' + esc(C.premCard.cta) + '</a></div>';
+  }
+  function stripHtml(kind) {
+    var s = (CFG.copy || {}).premStrip || {}, noun = wordOf(kind);
+    return '<div class="acc-strip"><div><h3 class="acc-strip-t">' + esc(fill(s.title, noun)) + '</h3><p class="acc-strip-d">' + esc(fill(s.body, noun)) + '</p></div>' +
+      '<a class="acc-b acc-b-prem" href="' + esc(route('pricing')) + '">' + esc(s.cta) + '</a></div>';
+  }
+  function paywallHtml(rest, kind) {
+    var p = (CFG.copy || {}).paywall || {}, noun = wordOf(kind);
+    var behind = rest.slice(0, 3).map(function(el) { return '<div class="st-card acc-ph-card">' + headHtml(el, '') + BLUR + '</div>'; }).join('');
+    return '<div class="acc-paywall"><div class="acc-paywall-behind" aria-hidden="true" inert>' + behind + '</div>' +
+      '<div class="acc-paywall-front"><div class="acc-panel" data-tier="premium"><h3 class="acc-panel-t">' + esc(fill(p.title, noun)) + '</h3>' +
+      '<ul class="acc-perks">' + (p.perks || []).map(function(x) { return '<li>' + CHECK + '<span>' + esc(fill(x, noun)) + '</span></li>'; }).join('') + '</ul>' +
+      '<a class="acc-b acc-b-prem acc-b-lg acc-b-block" href="' + esc(route('pricing')) + '">' + esc(p.cta) + '</a>' +
+      '<a class="acc-panel-link" href="' + esc(route('pricing')) + '">' + esc(p.secondary) + '</a></div></div></div>';
+  }
+  // a team page's team, for "See all Denver streaks free" (Phase 3 fills this in)
+  function teamOf() { return ''; }
   function within(lim, i, pi) { return lim === null || lim === undefined || (typeof lim === 'object' ? pi < lim.page : i < lim); }
   function gateLists(type) {
-    var page = {}, pooled = {}, state = getState();
+    var page = {}, pooled = {}, state = getState(), stripDone = {}, nouns = [];
     function poolOf(kind) {
       return Object.keys(CFG.pools || {}).filter(function(n) { return n.charAt(0) !== '_' && CFG.pools[n].kinds.indexOf(kind) !== -1; })[0];
     }
     (CFG.where[type] || []).forEach(function(w) {
       var kind = w[0];
       document.querySelectorAll(w[1]).forEach(function(list) {
-        var items = itemsOf(list), first = null, firstSlot = null, primary = false;
+        var items = itemsOf(list), seen = { freeCta: 0, premCard: false }, rows = 0, ghosts = false, rest = [];
         if (/^(front|index)\./.test(kind)) {   // phones: 2 cards a row (the 3rd stays on desktop)
           var phone = window.matchMedia('(max-width: 640px)').matches, k = 0;
           items.forEach(function(el) {
@@ -263,7 +319,7 @@
           items = items.filter(function(el) { return !el.classList.contains('acc-phone-off'); });
         }
         if ((CFG.count_visible || []).indexOf(kind) !== -1) {   // badge-filtered lists: the cards in view
-          var shown = function(el) { return !el.hidden && el.getClientRects().length > 0; };
+          var shown = function(el) { return !el.hidden && (el.classList.contains('acc-rest') || el.getClientRects().length > 0); };
           items.forEach(function(el) { if (!shown(el)) unlockItem(el); });
           items = items.filter(shown);
         }
@@ -272,25 +328,26 @@
           // the item's tier: open to everyone, Free, or Premium (a pool caps a free account across lists)
           var tier = within(limit(kind, 'guest'), i, pi) ? 'guest' : within(limit(kind, 'free'), i, pi) ? 'free' : 'premium';
           var pn = poolOf(kind), cap = pn ? CFG.pools[pn].free : null;
-          if (tier !== 'premium' && cap !== null && cap !== undefined && !el.hidden && el.getClientRects().length) {
+          if (tier !== 'premium' && cap !== null && cap !== undefined && !el.hidden && (el.classList.contains('acc-rest') || el.getClientRects().length)) {
             if ((pooled[pn] || 0) >= cap) tier = 'premium';
             else pooled[pn] = (pooled[pn] || 0) + 1;
           }
-          var slot = slotFor(state, tier, primary);
+          var slot = slotFor(state, tier, seen);
           if (slot.kind === 'open') { unlockItem(el, slot); return; }
-          if (slot.emphasis === 'primary') primary = true;
-          lockItem(el, slot, !first, kind);
-          if (!first) { first = el; firstSlot = slot; }
+          if (nouns.indexOf(wordOf(kind)) === -1) nouns.push(wordOf(kind));
+          if (!isCard(el)) { lockRow(el, slot.kind === 'free-cta' ? 'free' : 'premium'); rows++; return; }
+          if (slot.kind === 'free-cta') seen.freeCta++;
+          if (slot.kind === 'prem-card') seen.premCard = true;
+          if (slot.kind === 'prem-ghost') ghosts = true;
+          if (slot.kind === 'paywall') { lockRest(el); rest.push(el); return; }
+          lockCard(el, slot, kind);
         });
-        // a table's call to action is its own row, right above the first locked row
-        list.querySelectorAll(':scope > .acc-cta-row').forEach(function(r) {
-          if (!first || r.nextElementSibling !== first) r.remove();
-        });
-        // a list of rows: one band across the section, right above the first locked row
-        var band = list.querySelector(':scope > .acc-band'), rows = first && !isCard(first) && first.tagName !== 'TR';
-        var key = rows ? firstSlot.kind + firstSlot.emphasis : '';
-        if (band && (!rows || band.nextElementSibling !== first || band.getAttribute('data-key') !== key)) { band.remove(); band = null; }
-        if (rows && !band) first.insertAdjacentHTML('beforebegin', bandHtml(firstSlot, kind));
+        // after the list: one inline gate (rows), one Premium strip (a guest; once a kind a page),
+        // one paywall panel (a free account)
+        place(list, 'acc-inline', rows ? inlineHtml(state, kind, teamOf(list)) : '');
+        place(list, 'acc-strip', ghosts && !stripDone[kind] ? stripHtml(kind) : '');
+        if (ghosts) stripDone[kind] = true;
+        place(list, 'acc-paywall', rest.length ? paywallHtml(rest, kind) : '');
       });
     });
     // a pick unlocked under one narrative is unlocked everywhere it appears
@@ -301,7 +358,19 @@
     });
     document.querySelectorAll('[data-pk-id].acc-lock').forEach(function(el) { if (open[el.getAttribute('data-pk-id')]) unlockItem(el); });
     document.querySelectorAll('.acc-lock:not(.acc-card) > .acc-cta').forEach(function(c) { c.remove(); });
+    sticky(state === 'free' && document.querySelector('[data-cta="premium"], .acc-rest, .acc-inline[data-tier="premium"]') ? nouns : null);
     banner();
+  }
+  // a free account on a phone: one sticky Go Premium bar (CSS shows it at 640px and under)
+  function sticky(nouns) {
+    var s = (CFG.copy || {}).stickyBar || {}, b = document.getElementById('accSticky');
+    if (!nouns || !nouns.length) { if (b) b.remove(); return; }
+    var noun = nouns.length === 1 ? nouns[0] : nouns.slice(0, -1).join(', ') + ' and ' + nouns[nouns.length - 1];
+    var html = '<div class="acc-sticky" id="accSticky"><span>' + esc(fill(s.text, noun)) + '</span><a class="acc-b acc-b-prem" href="' + esc(route('pricing')) + '">' + esc(s.cta) + '</a></div>';
+    if (b && b.__h === html) return;
+    if (b) b.remove();
+    document.body.insertAdjacentHTML('beforeend', html);
+    document.getElementById('accSticky').__h = html;
   }
   // BANNER-LOGIC-START (a pure function: tests/test_access.py runs it in Node)
   // The tier banner shows on the first page view of a visit only, once per state (Chris, Dec 2:
