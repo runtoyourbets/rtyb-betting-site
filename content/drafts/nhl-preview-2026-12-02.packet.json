@@ -1,0 +1,867 @@
+{
+ "sport": "NHL",
+ "segments": "1st period",
+ "date": "2026-12-02",
+ "games_on_the_slate": 3,
+ "lead_game": "Pittsburgh Penguins at St. Louis Blues",
+ "matchup_of_the_day": "Tampa Bay Lightning at Montreal Canadiens",
+ "games": [
+  {
+   "id": "2026020445",
+   "matchup": "Tampa Bay Lightning at Montreal Canadiens",
+   "away": {
+    "code": "TB",
+    "name": "Tampa Bay Lightning"
+   },
+   "home": {
+    "code": "MTL",
+    "name": "Montreal Canadiens"
+   },
+   "start": "7:30 PM ET",
+   "matchup_of_the_day": true,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Back small underdogs (Game Spread)",
+     "season_record": "190-82",
+     "season_pct": "70%"
+    },
+    {
+     "trend": "Fade small favorites (Game Spread)",
+     "season_record": "156-73",
+     "season_pct": "68%"
+    },
+    {
+     "trend": "Back road underdogs (Game Spread)",
+     "season_record": "183-94",
+     "season_pct": "66%"
+    },
+    {
+     "trend": "BTTS Yes: team off a shutout (1P BTTS)",
+     "season_record": "17-17",
+     "season_pct": "50%"
+    },
+    {
+     "trend": "Fade teams off a shutout (Game ML)",
+     "season_record": "21-13",
+     "season_pct": "62%"
+    },
+    {
+     "trend": "Back small favorites (Game ML)",
+     "season_record": "135-94",
+     "season_pct": "59%"
+    },
+    {
+     "trend": "Fade small underdogs (Game ML)",
+     "season_record": "157-115",
+     "season_pct": "58%"
+    },
+    {
+     "trend": "Fade teams off a loss (1P ML)",
+     "season_record": "84-63",
+     "season_pct": "57%"
+    },
+    {
+     "trend": "Over 1.5: team off a shutout (1P O/U)",
+     "season_record": "22-12",
+     "season_pct": "65%"
+    },
+    {
+     "trend": "TB has gone Over 1.5",
+     "season_record": "19-7",
+     "season_pct": "73%"
+    },
+    {
+     "trend": "MTL has gone Over 1.5",
+     "season_record": "18-10",
+     "season_pct": "64%"
+    },
+    {
+     "trend": "TB has gone BTTS No",
+     "season_record": "17-9",
+     "season_pct": "65%"
+    }
+   ],
+   "streaks": [
+    "Lightning 1st periods have gone BTTS No 3 straight"
+   ],
+   "lines": {
+    "1P": {
+     "moneyline": {
+      "TB": {
+       "open": 106,
+       "now": 106,
+       "best_book": "FanDuel"
+      },
+      "MTL": {
+       "open": -120,
+       "now": -130,
+       "best_book": "DraftKings"
+      }
+     },
+     "total": {
+      "open": 1.5,
+      "now": 1.5,
+      "over": -130,
+      "under": 105,
+      "best_book_over": "theScore Bet"
+     }
+    }
+   }
+  },
+  {
+   "id": "2026020446",
+   "matchup": "Pittsburgh Penguins at St. Louis Blues",
+   "away": {
+    "code": "PIT",
+    "name": "Pittsburgh Penguins"
+   },
+   "home": {
+    "code": "STL",
+    "name": "St. Louis Blues"
+   },
+   "start": "8:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": true,
+   "trends": [
+    {
+     "trend": "Back small underdogs (Game Spread)",
+     "season_record": "190-82",
+     "season_pct": "70%"
+    },
+    {
+     "trend": "Fade small favorites (Game Spread)",
+     "season_record": "156-73",
+     "season_pct": "68%"
+    },
+    {
+     "trend": "Back road underdogs (Game Spread)",
+     "season_record": "183-94",
+     "season_pct": "66%"
+    },
+    {
+     "trend": "Fade teams off a blowout (Game Spread)",
+     "season_record": "73-56",
+     "season_pct": "57%"
+    },
+    {
+     "trend": "Back small favorites (Game ML)",
+     "season_record": "135-94",
+     "season_pct": "59%"
+    },
+    {
+     "trend": "Fade small underdogs (Game ML)",
+     "season_record": "157-115",
+     "season_pct": "58%"
+    },
+    {
+     "trend": "Fade teams off a blowout (Game ML)",
+     "season_record": "75-54",
+     "season_pct": "58%"
+    },
+    {
+     "trend": "Fade teams off a blowout (1P ML)",
+     "season_record": "53-40",
+     "season_pct": "57%"
+    },
+    {
+     "trend": "STL has gone BTTS No",
+     "season_record": "19-8",
+     "season_pct": "70%"
+    }
+   ],
+   "streaks": [],
+   "lines": {
+    "1P": {
+     "moneyline": {
+      "PIT": {
+       "open": 108,
+       "now": 108,
+       "best_book": "FanDuel"
+      },
+      "STL": {
+       "open": -135,
+       "now": -130,
+       "best_book": "DraftKings"
+      }
+     },
+     "total": {
+      "open": 1.5,
+      "now": 1.5,
+      "over": -140,
+      "under": 124,
+      "best_book_over": "BetMGM"
+     }
+    }
+   },
+   "headline_trend": {
+    "trend": "STL has gone BTTS No",
+    "card": "STL BTTS NO 1P · 19 OF 27"
+   }
+  },
+  {
+   "id": "2026020447",
+   "matchup": "Winnipeg Jets at Utah Mammoth",
+   "away": {
+    "code": "WPG",
+    "name": "Winnipeg Jets"
+   },
+   "home": {
+    "code": "UTA",
+    "name": "Utah Mammoth"
+   },
+   "start": "9:30 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Back small underdogs (Game Spread)",
+     "season_record": "190-82",
+     "season_pct": "70%"
+    },
+    {
+     "trend": "Fade small favorites (Game Spread)",
+     "season_record": "156-73",
+     "season_pct": "68%"
+    },
+    {
+     "trend": "Back road underdogs (Game Spread)",
+     "season_record": "183-94",
+     "season_pct": "66%"
+    },
+    {
+     "trend": "Back small favorites (Game ML)",
+     "season_record": "135-94",
+     "season_pct": "59%"
+    },
+    {
+     "trend": "Fade small underdogs (Game ML)",
+     "season_record": "157-115",
+     "season_pct": "58%"
+    },
+    {
+     "trend": "Fade teams off a loss (1P ML)",
+     "season_record": "84-63",
+     "season_pct": "57%"
+    },
+    {
+     "trend": "UTA has gone Over 1.5",
+     "season_record": "19-10",
+     "season_pct": "66%"
+    },
+    {
+     "trend": "WPG has gone BTTS No",
+     "season_record": "20-9",
+     "season_pct": "69%"
+    }
+   ],
+   "streaks": [
+    "Jets 1st periods have gone BTTS No 3 straight"
+   ],
+   "lines": {
+    "1P": {
+     "moneyline": {
+      "WPG": {
+       "open": 106,
+       "now": 105,
+       "best_book": "Bally Bet"
+      },
+      "UTA": {
+       "open": -126,
+       "now": -126,
+       "best_book": "FanDuel"
+      }
+     },
+     "total": {
+      "open": 1.5,
+      "now": 1.5,
+      "over": -137,
+      "under": 116,
+      "best_book_over": "Bally Bet"
+     }
+    }
+   }
+  }
+ ],
+ "trends_page": "/nhl/trends/",
+ "teams": {
+  "MTL": {
+   "name": "Montreal Canadiens",
+   "rates": [
+    {
+     "rate": "won the 1P",
+     "this season": {
+      "record": "6-4",
+      "pct": "60%",
+      "games": 10
+     }
+    },
+    {
+     "rate": "went Over the 1P total",
+     "this season": {
+      "record": "18-10",
+      "pct": "64%",
+      "games": 28
+     },
+     "on the road": {
+      "record": "9-6",
+      "pct": "60%",
+      "games": 15
+     },
+     "as favorites": {
+      "record": "11-6",
+      "pct": "65%",
+      "games": 17
+     },
+     "at home": {
+      "record": "9-4",
+      "pct": "69%",
+      "games": 13
+     },
+     "as underdogs": {
+      "record": "7-4",
+      "pct": "64%",
+      "games": 11
+     }
+    },
+    {
+     "rate": "had both teams score in the 1P",
+     "this season": {
+      "record": "14-14",
+      "pct": "50%",
+      "games": 28
+     },
+     "on the road": {
+      "record": "7-8",
+      "pct": "47%",
+      "games": 15
+     },
+     "as favorites": {
+      "record": "8-9",
+      "pct": "47%",
+      "games": 17
+     },
+     "at home": {
+      "record": "7-6",
+      "pct": "54%",
+      "games": 13
+     },
+     "as underdogs": {
+      "record": "6-5",
+      "pct": "55%",
+      "games": 11
+     }
+    }
+   ]
+  },
+  "PIT": {
+   "name": "Pittsburgh Penguins",
+   "rates": [
+    {
+     "rate": "won the 1P",
+     "this season": {
+      "record": "11-10",
+      "pct": "52%",
+      "games": 21
+     },
+     "on the road": {
+      "record": "5-6",
+      "pct": "45%",
+      "games": 11
+     },
+     "as underdogs": {
+      "record": "6-6",
+      "pct": "50%",
+      "games": 12
+     },
+     "at home": {
+      "record": "6-4",
+      "pct": "60%",
+      "games": 10
+     }
+    },
+    {
+     "rate": "went Over the 1P total",
+     "this season": {
+      "record": "14-13",
+      "pct": "52%",
+      "games": 27
+     },
+     "on the road": {
+      "record": "10-4",
+      "pct": "71%",
+      "games": 14
+     },
+     "as underdogs": {
+      "record": "11-6",
+      "pct": "65%",
+      "games": 17
+     },
+     "at home": {
+      "record": "4-9",
+      "pct": "31%",
+      "games": 13
+     },
+     "as favorites": {
+      "record": "3-7",
+      "pct": "30%",
+      "games": 10
+     }
+    },
+    {
+     "rate": "had both teams score in the 1P",
+     "this season": {
+      "record": "11-16",
+      "pct": "41%",
+      "games": 27
+     },
+     "on the road": {
+      "record": "8-6",
+      "pct": "57%",
+      "games": 14
+     },
+     "as underdogs": {
+      "record": "8-9",
+      "pct": "47%",
+      "games": 17
+     },
+     "at home": {
+      "record": "3-10",
+      "pct": "23%",
+      "games": 13
+     },
+     "as favorites": {
+      "record": "3-7",
+      "pct": "30%",
+      "games": 10
+     }
+    }
+   ]
+  },
+  "STL": {
+   "name": "St. Louis Blues",
+   "rates": [
+    {
+     "rate": "won the 1P",
+     "this season": {
+      "record": "9-9",
+      "pct": "50%",
+      "games": 18
+     },
+     "as favorites": {
+      "record": "4-6",
+      "pct": "40%",
+      "games": 10
+     },
+     "at home": {
+      "record": "6-4",
+      "pct": "60%",
+      "games": 10
+     }
+    },
+    {
+     "rate": "went Over the 1P total",
+     "this season": {
+      "record": "13-14",
+      "pct": "48%",
+      "games": 27
+     },
+     "on the road": {
+      "record": "5-8",
+      "pct": "38%",
+      "games": 13
+     },
+     "as underdogs": {
+      "record": "6-6",
+      "pct": "50%",
+      "games": 12
+     },
+     "as favorites": {
+      "record": "7-8",
+      "pct": "47%",
+      "games": 15
+     },
+     "at home": {
+      "record": "8-6",
+      "pct": "57%",
+      "games": 14
+     }
+    },
+    {
+     "rate": "had both teams score in the 1P",
+     "this season": {
+      "record": "8-19",
+      "pct": "30%",
+      "games": 27
+     },
+     "on the road": {
+      "record": "4-9",
+      "pct": "31%",
+      "games": 13
+     },
+     "as underdogs": {
+      "record": "3-9",
+      "pct": "25%",
+      "games": 12
+     },
+     "as favorites": {
+      "record": "5-10",
+      "pct": "33%",
+      "games": 15
+     },
+     "at home": {
+      "record": "4-10",
+      "pct": "29%",
+      "games": 14
+     }
+    }
+   ]
+  },
+  "TB": {
+   "name": "Tampa Bay Lightning",
+   "rates": [
+    {
+     "rate": "won the 1P",
+     "this season": {
+      "record": "10-6",
+      "pct": "62%",
+      "games": 16
+     },
+     "as favorites": {
+      "record": "8-6",
+      "pct": "57%",
+      "games": 14
+     }
+    },
+    {
+     "rate": "went Over the 1P total",
+     "this season": {
+      "record": "19-7",
+      "pct": "73%",
+      "games": 26
+     },
+     "on the road": {
+      "record": "10-2",
+      "pct": "83%",
+      "games": 12
+     },
+     "as favorites": {
+      "record": "16-5",
+      "pct": "76%",
+      "games": 21
+     },
+     "at home": {
+      "record": "9-5",
+      "pct": "64%",
+      "games": 14
+     }
+    },
+    {
+     "rate": "had both teams score in the 1P",
+     "this season": {
+      "record": "9-17",
+      "pct": "35%",
+      "games": 26
+     },
+     "on the road": {
+      "record": "5-7",
+      "pct": "42%",
+      "games": 12
+     },
+     "as favorites": {
+      "record": "6-15",
+      "pct": "29%",
+      "games": 21
+     },
+     "at home": {
+      "record": "4-10",
+      "pct": "29%",
+      "games": 14
+     }
+    }
+   ]
+  },
+  "UTA": {
+   "name": "Utah Mammoth",
+   "rates": [
+    {
+     "rate": "won the 1P",
+     "this season": {
+      "record": "9-6",
+      "pct": "60%",
+      "games": 15
+     },
+     "as favorites": {
+      "record": "7-4",
+      "pct": "64%",
+      "games": 11
+     }
+    },
+    {
+     "rate": "went Over the 1P total",
+     "this season": {
+      "record": "19-10",
+      "pct": "66%",
+      "games": 29
+     },
+     "at home": {
+      "record": "6-6",
+      "pct": "50%",
+      "games": 12
+     },
+     "as favorites": {
+      "record": "14-5",
+      "pct": "74%",
+      "games": 19
+     },
+     "on the road": {
+      "record": "13-4",
+      "pct": "76%",
+      "games": 17
+     }
+    },
+    {
+     "rate": "had both teams score in the 1P",
+     "this season": {
+      "record": "14-15",
+      "pct": "48%",
+      "games": 29
+     },
+     "at home": {
+      "record": "4-8",
+      "pct": "33%",
+      "games": 12
+     },
+     "as favorites": {
+      "record": "9-10",
+      "pct": "47%",
+      "games": 19
+     },
+     "on the road": {
+      "record": "10-7",
+      "pct": "59%",
+      "games": 17
+     }
+    }
+   ]
+  },
+  "WPG": {
+   "name": "Winnipeg Jets",
+   "rates": [
+    {
+     "rate": "won the 1P",
+     "this season": {
+      "record": "7-11",
+      "pct": "39%",
+      "games": 18
+     },
+     "on the road": {
+      "record": "3-8",
+      "pct": "27%",
+      "games": 11
+     },
+     "as underdogs": {
+      "record": "4-7",
+      "pct": "36%",
+      "games": 11
+     }
+    },
+    {
+     "rate": "went Over the 1P total",
+     "this season": {
+      "record": "16-13",
+      "pct": "55%",
+      "games": 29
+     },
+     "at home": {
+      "record": "8-7",
+      "pct": "53%",
+      "games": 15
+     },
+     "on the road": {
+      "record": "8-6",
+      "pct": "57%",
+      "games": 14
+     },
+     "as underdogs": {
+      "record": "9-11",
+      "pct": "45%",
+      "games": 20
+     }
+    },
+    {
+     "rate": "had both teams score in the 1P",
+     "this season": {
+      "record": "9-20",
+      "pct": "31%",
+      "games": 29
+     },
+     "at home": {
+      "record": "6-9",
+      "pct": "40%",
+      "games": 15
+     },
+     "on the road": {
+      "record": "3-11",
+      "pct": "21%",
+      "games": 14
+     },
+     "as underdogs": {
+      "record": "3-17",
+      "pct": "15%",
+      "games": 20
+     }
+    }
+   ]
+  }
+ },
+ "league_trends": [
+  {
+   "trend": "Back small underdogs",
+   "market": "Game Spread",
+   "record": "190-82",
+   "pct": "70%",
+   "games": 272,
+   "fits_tonight": [
+    "Tampa Bay Lightning at Montreal Canadiens",
+    "Pittsburgh Penguins at St. Louis Blues",
+    "Winnipeg Jets at Utah Mammoth"
+   ]
+  },
+  {
+   "trend": "Fade small favorites",
+   "market": "Game Spread",
+   "record": "156-73",
+   "pct": "68%",
+   "games": 229,
+   "fits_tonight": [
+    "Tampa Bay Lightning at Montreal Canadiens",
+    "Pittsburgh Penguins at St. Louis Blues",
+    "Winnipeg Jets at Utah Mammoth"
+   ]
+  },
+  {
+   "trend": "Back road underdogs",
+   "market": "Game Spread",
+   "record": "183-94",
+   "pct": "66%",
+   "games": 277,
+   "fits_tonight": [
+    "Tampa Bay Lightning at Montreal Canadiens",
+    "Pittsburgh Penguins at St. Louis Blues",
+    "Winnipeg Jets at Utah Mammoth"
+   ]
+  },
+  {
+   "trend": "BTTS Yes: team off a shutout",
+   "market": "1P BTTS",
+   "record": "17-17",
+   "pct": "50%",
+   "games": 34,
+   "fits_tonight": [
+    "Tampa Bay Lightning at Montreal Canadiens"
+   ]
+  },
+  {
+   "trend": "Fade teams off a shutout",
+   "market": "Game ML",
+   "record": "21-13",
+   "pct": "62%",
+   "games": 34,
+   "fits_tonight": [
+    "Tampa Bay Lightning at Montreal Canadiens"
+   ]
+  },
+  {
+   "trend": "Back small favorites",
+   "market": "Game ML",
+   "record": "135-94",
+   "pct": "59%",
+   "games": 229,
+   "fits_tonight": [
+    "Tampa Bay Lightning at Montreal Canadiens",
+    "Pittsburgh Penguins at St. Louis Blues",
+    "Winnipeg Jets at Utah Mammoth"
+   ]
+  },
+  {
+   "trend": "Fade teams off a blowout",
+   "market": "Game ML",
+   "record": "75-54",
+   "pct": "58%",
+   "games": 129,
+   "fits_tonight": [
+    "Pittsburgh Penguins at St. Louis Blues"
+   ]
+  },
+  {
+   "trend": "Fade small underdogs",
+   "market": "Game ML",
+   "record": "157-115",
+   "pct": "58%",
+   "games": 272,
+   "fits_tonight": [
+    "Tampa Bay Lightning at Montreal Canadiens",
+    "Pittsburgh Penguins at St. Louis Blues",
+    "Winnipeg Jets at Utah Mammoth"
+   ]
+  },
+  {
+   "trend": "Fade teams off a loss",
+   "market": "1P ML",
+   "record": "84-63",
+   "pct": "57%",
+   "games": 147,
+   "fits_tonight": [
+    "Tampa Bay Lightning at Montreal Canadiens",
+    "Winnipeg Jets at Utah Mammoth"
+   ]
+  },
+  {
+   "trend": "Fade teams off a blowout",
+   "market": "1P ML",
+   "record": "53-40",
+   "pct": "57%",
+   "games": 93,
+   "fits_tonight": [
+    "Pittsburgh Penguins at St. Louis Blues"
+   ]
+  },
+  {
+   "trend": "Fade teams off a blowout",
+   "market": "Game Spread",
+   "record": "73-56",
+   "pct": "57%",
+   "games": 129,
+   "fits_tonight": [
+    "Pittsburgh Penguins at St. Louis Blues"
+   ]
+  },
+  {
+   "trend": "Over 1.5: team off a shutout",
+   "market": "1P O/U",
+   "record": "22-12",
+   "pct": "65%",
+   "games": 34,
+   "fits_tonight": [
+    "Tampa Bay Lightning at Montreal Canadiens"
+   ]
+  }
+ ],
+ "edge_plays": [],
+ "boxes": {
+  "stat_of_night": {
+   "sport": "nhl",
+   "number": "85%",
+   "line": "WPG had a team held scoreless in the 1P · 17-3 as underdogs",
+   "text": "The Winnipeg Jets had a team held scoreless in the 1P in 17 of 20 games as underdogs."
+  },
+  "league_trend": {
+   "sport": "nhl",
+   "number": "70%",
+   "line": "Back small underdogs · Game Spread · 190-82",
+   "text": "Back small underdogs 190-82 this season; tonight it fits Tampa Bay Lightning at Montreal Canadiens and 2 more games.",
+   "id": "tier3:game:ats:back"
+  }
+ }
+}
