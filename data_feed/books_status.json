@@ -2,7 +2,7 @@
  "books": {
   "1": {
    "coverage": {
-    "nba": 79,
+    "nba": 100,
     "ncaab": 97,
     "ncaaf": 100,
     "nfl": 100,
@@ -106,7 +106,7 @@
   },
   "4": {
    "coverage": {
-    "nba": 79,
+    "nba": 81,
     "ncaab": 93,
     "ncaaf": 99,
     "nfl": 100,
@@ -145,7 +145,7 @@
   },
   "86": {
    "coverage": {
-    "nba": 96,
+    "nba": 98,
     "ncaab": 81,
     "ncaaf": 99,
     "nfl": 100,

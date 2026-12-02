@@ -4156,20 +4156,22 @@
   .acc-tier { padding: 2px 8px; border-radius: 6px; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: var(--ls-label); }
   .acc-tier-free { border: 1px solid var(--accent); color: var(--accent); }
   .acc-tier-premium { background: var(--gold); color: var(--on-gold); }
-  .acc-face-match { padding: 8px 14px 0; font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); color: var(--text); }
-  .acc-face-time { padding: 2px 14px 0; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
+  .acc-face-head { padding-top: 14px; }
+  .acc-face-match { display: inline-flex; align-items: center; gap: 6px; min-width: 0; font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); color: var(--text); }
+  .acc-face-match .sport-icon { width: 16px; height: 16px; flex-shrink: 0; }
+  .acc-face-time { flex-shrink: 0; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); white-space: nowrap; }
   .acc-sport .sport-icon { width: 16px; height: 16px; }
   .acc-face-logos { display: flex; align-items: center; gap: 6px; }
   .acc-tm { display: inline-flex; align-items: center; gap: 5px; }
   .acc-at { color: var(--text-muted); font-weight: var(--fw-body); }
   .acc-face-logos img, .acc-face-logos .tlogo, .acc-face-logos svg { width: 20px !important; height: 20px !important; }
-  .acc-face-blur { padding: 12px 14px 0; }
-  .acc-face-blur > * { width: 56px !important; height: 56px !important; filter: blur(7px); opacity: 0.85; }
-  .acc-face-blur img { width: 56px !important; height: 56px !important; }
+  .acc-face-blur { padding: 10px 14px 0; filter: blur(6px); pointer-events: none; user-select: none; }
   /* the lock sits on the card itself (Chris, Dec 2: no tinted fill; it blends in, sharp) */
   .acc-face-lock { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; margin: 12px 14px 0; padding: 14px 0; text-align: center; border-top: 1px solid var(--card-border); }
-  .acc-face-lock svg { color: var(--text); }
-  .acc-face-t { margin: 0; font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); color: var(--text); }
+  /* the lock and "Free Pick" in gold, both themes (Chris, Dec 2: to pop) */
+  .acc-face-lock svg { color: var(--gold); }
+  .acc-face-t { margin: 0; font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); color: var(--gold); }
+  .acc-phone-off { display: none !important; }
   .acc-face-d { margin: 0; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
   .acc-face-btn { width: 100%; min-height: 46px; border: 0; border-radius: 0; background: var(--accent); color: var(--on-accent); font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-team); text-transform: uppercase; letter-spacing: 0.05em; cursor: pointer; }
   .acc-face-btn-gold { background: var(--gold); color: var(--on-gold); }
