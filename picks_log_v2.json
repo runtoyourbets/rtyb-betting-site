@@ -39,12 +39,13 @@
    "sel": "home",
    "sport": "nba",
    "start": "2026-12-02T00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Spot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.7246
   },
   "nba|401910068|1q|total|lo": {
    "against": 1,
@@ -94,14 +95,15 @@
    "sel": "lo",
    "sport": "nba",
    "start": "2026-12-02T00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Hot",
     "Rider",
     "Spot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.9804
   },
   "nba|401910069|1h|ats|away": {
    "against": 2,
@@ -146,13 +148,14 @@
    "sel": "away",
    "sport": "nba",
    "start": "2026-12-02T00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Plus",
     "Hot",
     "Spot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.8696
   },
   "nba|401910070|1q|ats|home": {
    "against": 2,
@@ -998,12 +1001,13 @@
    "sel": "home",
    "sport": "ncaab",
    "start": "2026-12-02T00:30Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Spot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 1.0
   },
   "ncaab|401909528|game|total|lo": {
    "against": 0,
@@ -1044,12 +1048,13 @@
    "sel": "lo",
    "sport": "ncaab",
    "start": "2026-12-02T00:30Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Spot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.9174
   },
   "ncaab|401909710|game|ats|away": {
    "against": 0,
@@ -3904,6 +3909,11 @@
    "agree": 6,
    "align": "Mixed",
    "away": "DAL",
+   "close": {
+    "line": null,
+    "price": 165
+   },
+   "clv": 0.0137,
    "date": "2026-12-01",
    "evidence": [
     "E1",
@@ -3953,6 +3963,11 @@
    "agree": 3,
    "align": "Mixed",
    "away": "DAL",
+   "close": {
+    "line": null,
+    "price": -190
+   },
+   "clv": 0.0188,
    "date": "2026-12-01",
    "evidence": [
     "E5",
