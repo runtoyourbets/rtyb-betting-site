@@ -196,12 +196,12 @@
    },
    {
     "label": "NBA · Denver Nuggets at Philadelphia 76ers · 7:00 PM ET",
-    "trends": 29,
+    "trends": 30,
     "value": "nba:401910077"
    },
    {
     "label": "NBA · Memphis Grizzlies at Detroit Pistons · 7:00 PM ET",
-    "trends": 25,
+    "trends": 26,
     "value": "nba:401910076"
    },
    {
@@ -566,12 +566,12 @@
   "games": [
    {
     "label": "Denver Nuggets at Philadelphia 76ers · 7:00 PM ET",
-    "trends": 29,
+    "trends": 30,
     "value": "nba:401910077"
    },
    {
     "label": "Memphis Grizzlies at Detroit Pistons · 7:00 PM ET",
-    "trends": 25,
+    "trends": 26,
     "value": "nba:401910076"
    },
    {
