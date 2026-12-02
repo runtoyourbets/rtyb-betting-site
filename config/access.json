@@ -4,9 +4,13 @@
  "default_state": "guest",
 
  "lists": {
-  "index.picks": {"guest": 1, "free": 3, "premium": null},
-  "index.trends": {"guest": 1, "free": 3, "premium": null},
-  "index.streaks": {"guest": 1, "free": 3, "premium": null},
+  "_rows": "Chris, Dec 2: a row of 3 cards. Home and every sport Arena: Guest - Free - Free (card 1 open, 2 and 3 with a free account). The Picks, Trends and Streaks index pages: Guest - Free - Premium (card 1 open, 2 free, 3 Premium). The Matchups, Odds and Stats index pages: open.",
+  "front.picks": {"guest": 1, "free": 3, "premium": null},
+  "front.trends": {"guest": 1, "free": 3, "premium": null},
+  "front.streaks": {"guest": 1, "free": 3, "premium": null},
+  "index.picks": {"guest": 1, "free": 2, "premium": null},
+  "index.trends": {"guest": 1, "free": 2, "premium": null},
+  "index.streaks": {"guest": 1, "free": 2, "premium": null},
 
   "sport.picks": {"guest": {"page": 1}, "free": 1, "premium": null, "_free": "1 per narrative; a pick unlocked under one narrative is unlocked everywhere it appears"},
   "sport.streaks": {"guest": {"page": 1}, "free": 1, "premium": null, "_free": "1 per section"},
@@ -22,12 +26,13 @@
   "h2h.history": {"guest": 3, "free": null, "premium": null, "_about": "the full head-to-head history is a free feature: guests see the last 3 meetings"}
  },
 
- "count_visible": ["sport.trends.team", "team.trends", "h2h.trends", "index.trends", "index.streaks", "index.picks"],
+ "count_visible": ["sport.trends.team", "team.trends", "h2h.trends", "index.trends", "index.streaks", "index.picks", "front.trends", "front.streaks", "front.picks"],
  "_count_visible": "Lists filtered by badge pills: the limit counts the cards in view, so each badge shows its top card(s).",
 
  "where": {
   "_about": "Which lists on which page: [list kind, CSS selector of the list; its children are the items]. Page types come from the page (see access.js pageType).",
-  "home": [["index.streaks", "#team-watch .sl-cards"], ["index.trends", "#trends .ht-cards"]],
+  "home": [["front.streaks", "#team-watch .sl-cards"], ["front.trends", "#trends .ht-cards"], ["front.picks", "#picks .pk-cards"]],
+  "hub": [["front.streaks", "#team-watch .sl-cards"], ["front.trends", "#trends .ht-cards"], ["front.picks", "#picks .pk-cards"]],
   "index": [["index.picks", ".ix-group .pk-cards"], ["index.trends", ".ix-group .ht-cards"], ["index.streaks", ".ix-group .sl-cards"]],
   "picks": [["sport.picks", ".pk-theme .pk-cards"]],
   "streaks": [["sport.streaks", "#sportApp .sl-cards, #sportApp .sk-wgrid, #sportApp .sk-list"]],

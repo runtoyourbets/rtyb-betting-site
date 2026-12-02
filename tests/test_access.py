@@ -25,8 +25,11 @@ class ConfigTest(unittest.TestCase):
 
     def test_the_rules_chris_set(self):
         L = self.c['lists']
-        for k in ('index.picks', 'index.trends', 'index.streaks'):
+        for k in ('front.picks', 'front.trends', 'front.streaks'):   # home and every Arena: Guest - Free - Free
             self.assertEqual((L[k]['guest'], L[k]['free'], L[k]['premium']), (1, 3, None))
+        for k in ('index.picks', 'index.trends', 'index.streaks'):   # the index pages: Guest - Free - Premium
+            self.assertEqual((L[k]['guest'], L[k]['free'], L[k]['premium']), (1, 2, None))
+        self.assertEqual(self.c['where']['home'], self.c['where']['hub'])   # home and the Arenas the same
         self.assertEqual((L['sport.trends.matchup']['guest'], L['sport.trends.team']['guest'], L['sport.trends.league']['guest']), (1, 1, 2))
         self.assertEqual((L['sport.trends.matchup']['free'], L['sport.trends.team']['free'], L['sport.trends.league']['free']), (3, 3, 4))
         self.assertEqual(L['sport.picks']['guest'], {'page': 1})
@@ -80,3 +83,25 @@ class PicksCardTest(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class RowsTest(unittest.TestCase):
+    """Chris, Dec 2: home and every Arena get a Today's Picks row under Hottest Trends; row
+    cards show no badges (Stacked leads with the pick's own first narrative)."""
+
+    def test_row_lead(self):
+        p = {'tags': ['Over', 'Due', 'Fresh', 'Road Weary']}
+        self.assertEqual(picks_pages.row_lead('Stacked', p), 'Over')
+        self.assertEqual(picks_pages.row_lead('Hot', p), 'Hot')
+
+    def test_picks_row_sits_under_hottest_trends(self):
+        src = open(os.path.join(ROOT, 'scripts', 'front.py'), encoding='utf-8').read()
+        i, j = src.index("box('fv-trends'"), src.index("box('fv-picks'")
+        self.assertLess(i, j)
+        css = open(os.path.join(ROOT, 'template.html'), encoding='utf-8').read()
+        self.assertIn('"trends trends" "picks picks"', css)
+
+    def test_locked_card_face(self):
+        js = access.script()
+        for bit in ('acc-face', 'acc-tier', 'acc-face-btn', 'Make a free account to see it'):
+            self.assertIn(bit, js)
