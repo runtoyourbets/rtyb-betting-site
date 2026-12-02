@@ -1904,6 +1904,60 @@ def yesterdays_results(S, yday, root='', hub=False, week=None):
     return f'<section class="fr-sec" id="results" data-tabs>{head}{panes}</section>'
 
 
+# ---------------------------------------------------------------- Leaders
+_LEADERS = {}
+
+
+def leader_panes(sport):
+    """[(segment key, html)]: the Teams index's Leaders for the sport, built
+    by scripts/render_leaders.js (the team pages' records); links start
+    __ROOT__/. Cached for the build."""
+    if sport.key in _LEADERS:
+        return _LEADERS[sport.key]
+    import subprocess, tempfile
+    import seasons
+    now = datetime.now(timezone.utc)
+    st = seasons.of(sport.sp, sport.doc, now)
+    inp = {'sport': sport.key, 'slug': sport.sp['slug'], 'label': sport.label, 'root': '__ROOT__/',
+           'today': now.astimezone(ET).date().isoformat(), 'now': int(now.timestamp() * 1000),
+           'dataFile': os.path.join(sport.dir, 'sport.json' if sport.key == 'nhl' else 'data.json'),
+           'prevLabel': '', 'prevGames': {}, 'off': st['layout'] == 'off', 'seasonLabel': str(sport.doc.get('seasonLabel') or '')}
+    out = []
+    if sport.doc.get('teams'):
+        with tempfile.TemporaryDirectory() as tmp:
+            src, dst = os.path.join(tmp, 'in.json'), os.path.join(tmp, 'out.json')
+            with open(src, 'w', encoding='utf-8') as f:
+                json.dump(inp, f)
+            run = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'render_leaders.js'), src, dst], capture_output=True, text=True)
+            if run.returncode != 0:
+                raise RuntimeError(f"render_leaders ({sport.key}): {run.stderr[-2000:]}")
+            with open(dst, encoding='utf-8') as f:
+                out = [tuple(x) for x in json.load(f)]
+    _LEADERS[sport.key] = out
+    return out
+
+
+def leaders(S, root='', hub=False):
+    """Leaders, above Yesterday's Results on home and every sport page
+    (Chris, Dec 2): Yesterday's Results' format (home: a pill per live sport,
+    then the sport's segment pills), each pane the Teams index's Leaders."""
+    panes, sport_opts = '', []
+    for sport in S.values():
+        segs = leader_panes(sport)
+        if not segs:
+            continue
+        sport_opts.append((sport.key, sport.label, icons.sport_icon(sport.sp)))
+        inner = pills(f'{sport.label} segment', [(k, seg_name(sport, k)) for k, _ in segs], segs[0][0]) if len(segs) > 1 else ''
+        inner += ''.join(f'<div data-pane="{k}"{"" if i == 0 else " hidden"}><div class="ld-grid">{html.replace("__ROOT__/", root)}</div></div>'
+                         for i, (k, html) in enumerate(segs))
+        inner += f'<div class="fr-links">{more_link(root + sports.section_path(sport.sp, "teams").lstrip("/"), "All " + esc(sport.label) + " teams")}</div>'
+        panes += f'<div class="fr-res" data-pane="{sport.key}"{"" if not panes else " hidden"} data-sub>{inner}</div>'
+    if not panes:
+        return ''
+    head = '<div class="fr-head"><h2>Leaders</h2></div>' + (pills('Sport', sport_opts, sport_opts[0][0]) if not hub else '')
+    return f'<section class="fr-sec" id="leaders" data-tabs>{head}{panes}</section>'
+
+
 # --------------------------------------------------------- index pages
 INDEX = {
     'matchups': {'title': sports.page_title(f'{sports.CROSS_WORDS} Matchups', daily=True), 'h1': f'{sports.CROSS_WORDS} Matchups',
@@ -2448,5 +2502,6 @@ def sections(S, now_utc, root='', hub=False, learn=''):
             + box('fv-pair', pair)
             + box('fv-trends', hottest_trends(S, now_utc, root, hub, early=bool(st) and st['key'] == 'early'))
             + box('fv-picks', picks_row(S, now_utc, root, hub))   # Today's Picks (Chris, Dec 2)
+            + box('fv-leaders', leaders(S, root, hub))   # Leaders, above Yesterday's Results (Chris, Dec 2)
             + box('fv-results', yesterdays_results(S, res_day, root, hub, week=res_week)) + box('fv-learn', learn) + (f'<div class="fv-ad">{ad}</div>' if ad else '')
             + f'</div>{FRONT_JS}')

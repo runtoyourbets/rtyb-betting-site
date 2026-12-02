@@ -403,10 +403,72 @@
       '<p class="mx-legend"><span>Under 5 games: the record only</span></p></div>', { nav: 'Situational', pills: row });
   }
 
+  // ------------------------------------------------------------ LEADERS
+  // Home and every sport page, above Yesterday's Results (Chris, Dec 2): the
+  // Teams index's Leaders, built into the page. [[segment, html]]: per segment
+  // a card per market (top 5: units where most teams have prices, else win %),
+  // Hottest and Coldest Last 10 in its first market, Longest Active Streaks.
+  var LEAD_N = 5;
+  function leaders(ctx) {
+    if (ctx.off) return [];
+    var min = minN(ctx), slugs = Object.keys(ctx.D.teams || {});
+    var games = {};
+    slugs.forEach(function(s) { var tf = finalsOf(ctx, s); games[s] = tf.last ? [] : gamesOf(tf); });
+    function row(i, s, val) {
+      var u = teamUrl(ctx, s), inner = '<span class="tll-rank">' + (i + 1) + '</span>' + badge(ctx, s, 20) + '<span class="tll-name">' + nameHtml(ctx, s) + '</span><span class="tll-val">' + val + '</span>';
+      return '<li>' + (u ? '<a class="tll-row" href="' + u + '">' + inner + '</a>' : '<span class="tll-row">' + inner + '</span>') + '</li>';
+    }
+    function card(title, rows) {
+      return rows.length ? '<div class="st-card tll-card"><div class="st-head"><h4>' + esc(title) + '</h4></div><ol class="tll-list">' + rows.join('') + '</ol></div>' : '';
+    }
+    var S = ctx.streaks;
+    return segs(ctx).filter(function(k) { return k !== '2h'; }).map(function(k) {
+      var ms = mkts(ctx, k), tag = SEG_TAG[k] || k;
+      var out = ms.map(function(m) {
+        var list = slugs.map(function(s) { return { s: s, a: agg(ctx, games[s], s, k, m, 'all') }; }).filter(function(x) { return x.a.gp >= min; });
+        var side = m === 'ml' || m === 'ats';
+        var byU = side && list.filter(function(x) { return x.a.priced; }).length * 2 > list.length;
+        function rate(a) { return m === 'btts' ? (a.w + a.l ? a.l / (a.w + a.l) : null) : a.pct; }   // BTTS No
+        list = list.filter(function(x) { return byU ? x.a.priced : rate(x.a) != null; });
+        list.sort(function(x, y) { return byU ? y.a.units - x.a.units : rate(y.a) - rate(x.a) || y.a.gp - x.a.gp; });
+        var name = { total: ctx.sport === 'nhl' && k !== 'game' ? 'Over 1.5' : 'Over', btts: 'BTTS No', ml3: 'Tie' }[m] || R.mktName(ctx.sport, 'game', m);
+        if (ctx.sport === 'mlb' && m === 'rfi') name = 'NRFI';
+        return card(tag + ' ' + name, list.slice(0, LEAD_N).map(function(x, i) {
+          var rec = m === 'btts' ? x.a.l + '-' + x.a.w : x.a.w + '-' + x.a.l + (x.a.t ? '-' + x.a.t : '');
+          return row(i, x.s, (byU ? I.unitsHtml(x.a.units) : I.pctTxt(rate(x.a))) + ' <span class="tll-sub">(<span class="nw">' + rec + '</span>)</span>');
+        }));
+      }).join('');
+      // Hottest / Coldest Last 10, in the first market
+      var m0 = ms[0];
+      var l10 = slugs.map(function(s) {
+        var bs = games[s].map(function(g) { return bet(ctx, g, k, m0, s); }).filter(Boolean).slice(-10), w = 0, l = 0;
+        bs.forEach(function(b) { if (b.r === 'W') w++; else if (b.r === 'L') l++; });
+        return { s: s, w: w, l: l, n: bs.length };
+      }).filter(function(x) { return x.n >= Math.min(10, min * 2); });
+      var l10Name = tag + ' ' + ({ total: 'Over' }[m0] || R.mktName(ctx.sport, 'game', m0));
+      function l10Row(x, i) { return row(i, x.s, '<span class="nw">' + x.w + '-' + x.l + '</span>'); }
+      out += card('Hottest Last 10 · ' + l10Name, l10.slice().sort(function(a, b) { return (b.w - b.l) - (a.w - a.l); }).slice(0, LEAD_N).map(l10Row));
+      out += card('Coldest Last 10 · ' + l10Name, l10.slice().sort(function(a, b) { return (a.w - a.l) - (b.w - b.l); }).slice(0, LEAD_N).map(l10Row));
+      // Longest Active Streaks in the segment, any market
+      if (S && S.running) {
+        var best = {};
+        S.running.forEach(function(s) {
+          if (s.k !== k || s.v !== 'all' || s.n < (S.min_run || 3) || !ctx.D.teams[s.t]) return;
+          if (!best[s.t] || s.n > best[s.t].n) best[s.t] = s;
+        });
+        var runs = Object.keys(best).map(function(t) { return best[t]; }).sort(function(a, b) { return b.n - a.n; });
+        out += card('Longest Active Streaks · ' + tag, runs.slice(0, LEAD_N).map(function(s, i) {
+          return row(i, s.t, '<span class="sk-len ' + I.heatCls(s.n) + '">' + s.n + '</span> <span class="tll-sub">' + I.lineAbbr(esc(I.stkWhat(ctx, s))) + '</span>');
+        }));
+      }
+      return [k, out];
+    }).filter(function(x) { return x[1]; });
+  }
+
   // ------------------------------------------------------------ the page
   function page(ctx, slug) {
     var parts = [nextLast(ctx, slug), seasonMarkets(ctx, slug), streaksTrends(ctx, slug), starters(ctx, slug), gameLog(ctx, slug), situational(ctx, slug), linesSection(ctx, slug)].filter(Boolean);
     return '<div class="mx-page tp2-page">' + parts.join('') + '</div>';
   }
-  module.exports = { page: page, segs: segs };
+  module.exports = { page: page, segs: segs, leaders: leaders };
 })();
