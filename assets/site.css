@@ -3360,6 +3360,11 @@
   .tlm-r .tm-u { font-size: var(--fs-price); }
   .tll { display: none; }
   @media (min-width: 1100px) { .tll { display: grid; gap: 12px; align-content: start; } }
+  @media (min-width: 1280px) {
+    .tl-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 560px); }
+    .tll { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tll > .tll-h, .tll > .tll-all, .tll > .tl-small { grid-column: 1 / -1; }
+  }
   .tll-h { margin: 0; font-family: var(--ff-display); font-size: var(--fs-section); font-weight: var(--fw-title); text-transform: uppercase; color: var(--text); }
   .tll-card { padding-bottom: 6px; }
   .tll-list { list-style: none; margin: 0; padding: 0; }
@@ -4194,6 +4199,13 @@
   .acc-chip { flex: none; padding: 3px 8px; border: 1px solid var(--prem-border); border-radius: 6px; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-team); text-transform: uppercase; letter-spacing: var(--ls-label); color: var(--premium-ink); white-space: nowrap; }
   .acc-b.acc-b-join { gap: 7px; min-height: var(--btn-h); padding: 0 18px 0 12px; border: 0; border-radius: 10px; background: var(--gold); color: var(--premium-on); font-family: var(--ff-display); font-size: var(--fs-gate-btn); font-weight: var(--fw-section); letter-spacing: 0.04em; text-transform: uppercase; }
   .acc-b.acc-b-join:hover { filter: brightness(0.92); }
+  /* Free cards: the market pill and the blur in the card's purple (Chris, Dec 2) */
+  [data-cta^="free"] .acc-chip { border-color: var(--free); color: var(--free-text); }
+  [data-cta^="free"] .acc-blur-bar { background: var(--free); opacity: 0.5; }
+  [data-cta^="premium"] .acc-blur-bar { background: var(--gold); opacity: 0.45; }
+  .acc-hd-match:empty { display: none; }
+  .acc-row[data-acc-need="free"]:not(tr)::after { background: var(--free); opacity: 0.5; }
+  .acc-row[data-acc-need="premium"]:not(tr)::after { background: var(--gold); opacity: 0.45; }
   .acc-b.acc-b-join:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
   .acc-watch { flex: none; }
   .acc-ghost-link { flex: 1; display: flex; flex-direction: column; gap: 10px; padding: var(--card-pad-y) var(--card-pad-x); color: inherit; text-decoration: none; border-radius: inherit; }
