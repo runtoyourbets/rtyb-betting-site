@@ -816,6 +816,11 @@
    "agree": 3,
    "align": "Mixed",
    "away": "utah",
+   "close": {
+    "line": null,
+    "price": -157
+   },
+   "clv": 0.0077,
    "date": "2026-12-01",
    "evidence": [
     "E5",
@@ -860,6 +865,12 @@
    "agree": 6,
    "align": "Split",
    "away": "utah",
+   "close": {
+    "line": 1.5,
+    "price": -121
+   },
+   "clv": -0.002,
+   "clv_line": 0.0,
    "date": "2026-12-01",
    "evidence": [
     "E5",
@@ -912,6 +923,12 @@
    "agree": 7,
    "align": "Split",
    "away": "utah",
+   "close": {
+    "line": 216.5,
+    "price": -110
+   },
+   "clv": 0.0116,
+   "clv_line": -1.0,
    "date": "2026-12-01",
    "evidence": [
     "E1",
@@ -1423,6 +1440,12 @@
    "agree": 5,
    "align": "Aligned",
    "away": "norfolk-state-spartans",
+   "close": {
+    "line": 138.5,
+    "price": -111
+   },
+   "clv": 0.0139,
+   "clv_line": 0.0,
    "date": "2026-12-01",
    "evidence": [
     "E1",
@@ -1712,13 +1735,14 @@
    "sel": "lo",
    "sport": "ncaab",
    "start": "2026-12-02T00:30Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Under",
     "Rider",
     "Spot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "ncaaf|401858318|1h|ats|away": {
    "against": 0,
@@ -4016,6 +4040,12 @@
    "agree": 8,
    "align": "Mixed",
    "away": "MIN",
+   "close": {
+    "line": 1.5,
+    "price": -140
+   },
+   "clv": -0.0017,
+   "clv_line": 0.0,
    "date": "2026-12-01",
    "evidence": [
     "E1",
@@ -4072,6 +4102,11 @@
    "agree": 4,
    "align": "Mixed",
    "away": "VGK",
+   "close": {
+    "line": null,
+    "price": 175
+   },
+   "clv": 0.0,
    "date": "2026-12-01",
    "evidence": [
     "E1",
