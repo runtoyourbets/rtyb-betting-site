@@ -1099,7 +1099,7 @@
       function rowHtml(r) {
         return '<tr class="tl-row" data-href="' + teamUrl(r.slug) + '"><td class="team-cell"><span class="tl-team">' + badge(r.slug, 24) +
           '<span class="tl-nm"><a class="tl-name" href="' + teamUrl(r.slug) + '">' + esc(r.name) + '</a>' + today(r) + '</span></span></td>' +
-          '<td class="num">' + tlRecTxt(r, m) + '</td><td class="num">' + tlL10Txt(r.l10, m) + '</td>' +
+          '<td class="num">' + tlRecTxt(r, m) + '</td><td class="num tl-l10">' + tlL10Txt(r.l10, m) + '</td>' +
           '<td class="num">' + tlStreak(r.run, m) + '</td><td class="num">' + tmUnits(r) + '</td></tr>';
       }
       function mobHtml(r) {
@@ -3522,7 +3522,8 @@
   }
   // the cards so far (st.shown), then More; past TR_OPEN the Running Tab lock
   function ltPaged(cards, st) {
-    var subbed = document.documentElement.classList.contains('rt-subbed'), open = subbed ? cards.length : Math.min(cards.length, TR_OPEN);
+    // Guest / Free / Premium (Chris, Dec 1): assets/access.js locks past the state's limit
+    var open = cards.length;
     var n = Math.min(st.shown, open), html = '<div class="tr-cards">' + cards.slice(0, n).map(function(c) { return trendCard(c); }).join('') + '</div>';
     if (n < open) html += '<button type="button" class="tr-more" data-tr-allmore="lt">More</button>';
     else if (cards.length > open) html += lockedTrends(cards.slice(open));
