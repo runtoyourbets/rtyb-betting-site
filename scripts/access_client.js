@@ -546,8 +546,85 @@
       gateLists(type);
       fillPicks();
       daily();
+      resumeIntent();
     } finally { busy = false; }
   }
+
+  // ----------------------------------------------------------- action gate
+  // Actions that need an account (config "actions"; gated content v2, Phase 5): a guest's
+  // click doesn't run the action. A popover next to the control opens (a bottom sheet on
+  // phones) with Sign up free; the intent waits in the visit, and once the visitor has an
+  // account the action runs (the control is clicked again). A new action is one config entry.
+  var INTENT_KEY = 'rtyb-intent';
+  function actionFor(el) {
+    var A = CFG.actions || {};
+    for (var k in A) if (k.charAt(0) !== '_' && A[k].selector && el.closest && el.closest(A[k].selector)) return k;
+    return null;
+  }
+  function intentUrl(name, intent) {   // the real Register / Log in pages get next + intent
+    var r = route(name);
+    return r.charAt(0) === '#' ? r : r + '?next=' + encodeURIComponent(location.pathname) + '&intent=' + encodeURIComponent(intent);
+  }
+  function closeGate(keepIntent) {
+    var g = document.getElementById('accGate');
+    if (!g) return;
+    if (!keepIntent) VISIT.set(INTENT_KEY, '');
+    var back = g.__anchor;
+    g.remove();
+    var s = document.getElementById('accGateScrim');
+    if (s) s.remove();
+    document.removeEventListener('keydown', gateKey, true);
+    if (back && document.contains(back) && !keepIntent) back.focus();
+  }
+  function gateKey(e) { if (e.key === 'Escape') { e.stopPropagation(); closeGate(); } }
+  function openGate(intent, anchor) {
+    closeGate();
+    var A = CFG.actions[intent], C = CFG.copy || {}, k = (C[A.copy] || {});
+    var phone = window.matchMedia && window.matchMedia('(max-width: 640px)').matches;
+    VISIT.set(INTENT_KEY, JSON.stringify({ intent: intent, path: location.pathname }));
+    var html = '<div class="acc-ag' + (phone ? ' acc-ag-sheet' : '') + '" id="accGate" role="dialog" aria-modal="' + (phone ? 'true' : 'false') + '" aria-labelledby="accGateT">' +
+      (phone ? '<span class="acc-ag-grab" aria-hidden="true"></span>' : '') +
+      '<button type="button" class="acc-dismiss acc-ag-x" data-acc-gate-close aria-label="' + esc(C.dismiss || 'Dismiss') + '">' + X_ICON + '</button>' +
+      '<h2 class="acc-ag-t" id="accGateT">' + esc(k.title) + '</h2>' +
+      '<p class="acc-panel-d">' + esc(k.body) + '</p>' +
+      '<a class="acc-b acc-b-free acc-b-lg acc-b-block" data-acc-gate-go href="' + esc(intentUrl('register', intent)) + '">' + esc(k.cta || C.signup) + '</a>' +
+      '<p class="acc-panel-d">' + esc(C.member) + ' <a class="acc-banner-link" data-acc-gate-go href="' + esc(intentUrl('login', intent)) + '">' + esc(C.login) + '</a></p>' +
+      (phone && k.dismiss ? '<button type="button" class="acc-ag-later" data-acc-gate-close>' + esc(k.dismiss) + '</button>' : '') + '</div>';
+    if (phone) document.body.insertAdjacentHTML('beforeend', '<div class="acc-ag-scrim" id="accGateScrim" data-acc-gate-close></div>');
+    document.body.insertAdjacentHTML('beforeend', html);
+    var g = document.getElementById('accGate');
+    g.__anchor = anchor;
+    if (!phone && anchor) {   // under the control, kept inside the window
+      var r = anchor.getBoundingClientRect(), w = g.offsetWidth;
+      var left = Math.max(12, Math.min(r.right - w, document.documentElement.clientWidth - w - 12));
+      g.style.top = (r.bottom + window.scrollY + 8) + 'px';
+      g.style.left = (left + window.scrollX) + 'px';
+    }
+    document.addEventListener('keydown', gateKey, true);
+    var first = g.querySelector('[data-acc-gate-go]');
+    if (first) first.focus();
+  }
+  // back with an account: run the action the visitor asked for
+  function resumeIntent() {
+    var raw = VISIT.get(INTENT_KEY);
+    if (!raw) return;
+    var it; try { it = JSON.parse(raw); } catch (e) { it = null; }
+    var A = it && (CFG.actions || {})[it.intent];
+    if (!A || it.path !== location.pathname || !canSee(A.feature)) return;
+    var el = document.querySelector(A.selector);
+    if (!el) return;   // the control isn't drawn yet: the next apply tries again
+    VISIT.set(INTENT_KEY, '');
+    closeGate(true);
+    setTimeout(function() { el.click(); }, 0);
+  }
+  document.addEventListener('click', function(e) {
+    var t = e.target;
+    if (!t.closest) return;
+    if (t.closest('[data-acc-gate-close]')) { closeGate(); return; }
+    if (t.closest('[data-acc-gate-go]')) { closeGate(true); return; }   // on to sign-up, the intent kept
+    var g = document.getElementById('accGate');
+    if (g && !g.contains(t) && !(g.__anchor && g.__anchor.contains(t))) closeGate();
+  });
 
   // Games: guests see today and yesterday; earlier dates need an account
   function gamesPastBlocked(e) {
@@ -659,6 +736,10 @@
   });
   // controls a free account unlocks: caught before the page's own handlers
   document.addEventListener('click', function(e) {
+    var act = actionFor(e.target);
+    if (act && !canSee(CFG.actions[act].feature)) {
+      e.preventDefault(); e.stopImmediatePropagation(); openGate(act, e.target.closest(CFG.actions[act].selector)); return;
+    }
     var type = pageType(), rules = (CFG.clicks.all || []).concat(CFG.clicks[type] || []);
     for (var i = 0; i < rules.length; i++) {
       if (e.target.closest(rules[i][1]) && !canSee(rules[i][0])) {

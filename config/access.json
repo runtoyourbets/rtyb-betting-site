@@ -142,9 +142,14 @@
  "games_guest_days": 2,
  "h2h_guest_meetings": 3,
 
+ "actions": {
+  "_about": "Actions that need an account (gated content v2, Phase 5): {intent: {feature, CSS of the control, copy key}}. A guest's click opens a popover by the control (a bottom sheet on phones) with Sign up free; once signed up, the action runs. Odds saves your books as you pick them, so the gate sits on the Settings gear that opens them.",
+  "save-odds": {"feature": "odds_settings", "selector": "#mbBtn", "copy": "save"}
+ },
+
  "clicks": {
   "_about": "Controls that need a feature: [feature, CSS selector]. A click without the feature opens Sign up free.",
-  "all": [["odds_settings", "#mbBtn"], ["daily_card", "[data-daily-card]"]],
+  "all": [["daily_card", "[data-daily-card]"]],
   "teams": [["teams_today", "#tlToday"], ["stats_sort", "th[data-sort]"], ["stats_sort", "[data-tl-side]"]],
   "stats": [["units", "[data-ss-view=\"units\"]"]],
   "days": [["units", "[data-ss-view=\"units\"]"]]

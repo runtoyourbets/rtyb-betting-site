@@ -303,6 +303,27 @@ class ContentGateTest(unittest.TestCase):
         self.assertIn("data-tier=\"premium\"", js)              # the Premium panel is built too
 
 
+class ActionGateTest(unittest.TestCase):
+    """Gated content v2, Phase 5 (Chris, Dec 2): actions that need an account."""
+
+    def test_save_odds(self):
+        c = access.config()
+        a = c['actions']['save-odds']
+        self.assertEqual((a['feature'], a['selector'], a['copy']), ('odds_settings', '#mbBtn', 'save'))
+        self.assertIn(a['copy'], c['copy'])
+        for k in ('title', 'body', 'cta', 'dismiss'):
+            self.assertTrue(c['copy']['save'][k])
+        # the gear is the action gate's now, not a plain click rule
+        self.assertNotIn('#mbBtn', [sel for rules in c['clicks'].values() if isinstance(rules, list) for _, sel in rules])
+        self.assertEqual(c['features']['odds_settings'], 'free')
+
+    def test_gate_keeps_the_intent(self):
+        js = access.script()
+        for bit in ('function openGate', 'function resumeIntent', "'rtyb-intent'", 'acc-ag-sheet', 'acc-ag-grab',
+                    "'&intent='", "'?next='", 'stopImmediatePropagation(); openGate('):
+            self.assertIn(bit, js)
+
+
 class PagerTest(unittest.TestCase):
     """Chris, Dec 2: every list of trends, streaks and picks shows 3, then More (3 more) and Less."""
 
