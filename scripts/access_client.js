@@ -108,7 +108,7 @@
   function slotFor(state, tier, seen) {
     seen = seen || {};
     if (tier === 'guest') return { kind: 'open', tier: null, emphasis: null };
-    if (state === 'premium') return { kind: 'open', tier: tier, emphasis: 'secondary' };
+    if (state === 'premium') return { kind: 'open', tier: null, emphasis: null };   // Premium: plain cards, no tier borders (Chris, Dec 2)
     if (state === 'free') {
       if (tier === 'free') return { kind: 'open', tier: 'free', emphasis: 'secondary' };
       return seen.premCard ? { kind: 'paywall', tier: 'premium', emphasis: null } : { kind: 'prem-card', tier: 'premium', emphasis: 'primary' };

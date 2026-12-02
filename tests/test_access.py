@@ -182,9 +182,9 @@ class SlotLogicTest(unittest.TestCase):
         self.assertEqual(self.slot('free', 'free'), T('open', 'free', 'secondary'))
         self.assertEqual(self.slot('free', 'premium'), T('prem-card', 'premium', 'primary'))
         self.assertEqual(self.slot('free', 'premium', {'premCard': True}), T('paywall', 'premium', None))
-        # Premium: everything open, the border marks the tier
-        self.assertEqual(self.slot('premium', 'free'), T('open', 'free', 'secondary'))
-        self.assertEqual(self.slot('premium', 'premium'), T('open', 'premium', 'secondary'))
+        # Premium: everything open, plain cards with no purple or gold tier borders (Chris, Dec 2)
+        self.assertEqual(self.slot('premium', 'free'), T('open', None, None))
+        self.assertEqual(self.slot('premium', 'premium'), T('open', None, None))
 
     def test_one_solid_button_a_grid(self):
         # only the first Join free card in a grid is solid; one Premium card a grid for a free account
