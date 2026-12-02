@@ -303,20 +303,50 @@
     document.querySelectorAll('.acc-lock:not(.acc-card) > .acc-cta').forEach(function(c) { c.remove(); });
     banner();
   }
-  // the banner (Guest: a preview; Free: you're on Free), above the first gated section; none for Premium
+  // BANNER-LOGIC-START (a pure function: tests/test_access.py runs it in Node)
+  // The tier banner shows on the first page view of a visit only, once per state (Chris, Dec 2:
+  // gated content v2). store: the visit's storage (get/set); shown: this page view's memory;
+  // state: 'guest' | 'free' | 'premium'. x writes 'dismissed' and clears shown[state].
+  function bannerShows(store, shown, state) {
+    if (state !== 'guest' && state !== 'free') return false;
+    if (shown[state]) return true;                              // already up on this page view
+    if (store.get('rtyb:tierBanner:' + state)) return false;    // seen or closed earlier this visit
+    store.set('rtyb:tierBanner:' + state, 'seen');
+    shown[state] = true;
+    return true;
+  }
+  // BANNER-LOGIC-END
+  var MEM = {}, SHOWN = {};
+  var VISIT = {   // sessionStorage, or memory where storage is blocked
+    get: function(k) { try { return sessionStorage.getItem(k); } catch (e) { return MEM[k] || null; } },
+    set: function(k, v) { try { sessionStorage.setItem(k, v); } catch (e) { MEM[k] = v; } }
+  };
+  function route(name) { return ((CFG.routes || {})[name]) || '#' + name; }
+  var X_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  // the banner above the first gated section (Guest: a preview; Free: you're on Free); none for Premium
   function banner() {
-    var state = getState(), b = document.getElementById('accBanner'), C = (CFG.copy || {}).banner || {};
-    var copy = C[state], locked = document.querySelector('.acc-lock');
-    if (!copy || !locked) { if (b) b.remove(); return; }
+    var state = getState(), b = document.getElementById('accBanner'), C = CFG.copy || {}, copy = (C.banner || {})[state];
+    var locked = document.querySelector('.acc-lock');
+    if (!copy || !locked || !bannerShows(VISIT, SHOWN, state)) { if (b) b.remove(); return; }
     if (b && b.getAttribute('data-state') === state) return;
     if (b) b.remove();
-    var html = '<div class="acc-banner" id="accBanner" role="note" data-state="' + state + '" data-tier="' + (state === 'guest' ? 'free' : 'premium') + '">' +
+    var end = state === 'guest'
+      ? '<span>' + esc(C.member) + ' <a class="acc-banner-link" href="' + esc(route('login')) + '">' + esc(C.login) + '</a></span>'
+      : '<a class="acc-b acc-b-prem" href="' + esc(route('pricing')) + '">' + esc(copy.cta) + '</a>';
+    var html = '<div class="acc-banner" id="accBanner" role="region" aria-label="Account status" data-state="' + state + '" data-tier="' + (state === 'guest' ? 'free' : 'premium') + '">' +
       '<p><strong>' + esc(copy.lead) + '</strong> ' + esc(copy.rest) + '</p>' +
-      '<button type="button" class="acc-banner-link" data-acc-open="' + esc(copy.open) + '">' + esc(copy.link) + '</button></div>';
+      '<div class="acc-banner-end">' + end + '<button type="button" class="acc-dismiss" data-acc-dismiss aria-label="' + esc(C.dismiss || 'Dismiss') + '">' + X_ICON + '</button></div></div>';
     var head = document.querySelector('.ix-head') || document.querySelector('.page-head');
     if (head) { head.insertAdjacentHTML('afterend', html); return; }
     var sec = locked.closest('section, .fr-sec') || locked.parentNode;
     sec.insertAdjacentHTML('beforebegin', html);
+  }
+  function dismissBanner() {
+    var state = getState();
+    VISIT.set('rtyb:tierBanner:' + state, 'dismissed');
+    SHOWN[state] = false;
+    var b = document.getElementById('accBanner');
+    if (b) b.remove();
   }
   // whole views a free account unlocks (Due Factor, Day of Week)
   function gateViews(type) {
@@ -465,6 +495,9 @@
     if (open) { e.preventDefault(); openModal(open.getAttribute('data-acc-open')); return; }
     // the header's Sign in, and every Go Premium / #premium link
     var a = t.closest('a');
+    if (t.closest('[data-acc-dismiss]')) { dismissBanner(); return; }
+    var r = a && routeOf(a.getAttribute('href'));
+    if (r) { e.preventDefault(); openModal(r === 'pricing' ? 'premium' : 'signup'); return; }
     if (a && a.classList.contains('hn-signin')) { e.preventDefault(); openModal('signup'); return; }
     if (a && /#premium$/.test(a.getAttribute('href') || '') && !a.closest('.acct-menu')) {
       e.preventDefault(); openModal(getState() === 'guest' && !/premium/i.test(a.textContent) ? 'signup' : 'premium'); return;
@@ -500,7 +533,15 @@
     document.head.appendChild(st);
   }
 
-  window.RTYBAccess = { getState: getState, setState: setState, canSee: canSee, limit: limit, apply: apply, open: openModal };
+  // a link to one of config "routes" that is still a # route (no page yet): which one
+  function routeOf(href) {
+    if (!href || href.charAt(0) !== '#') return null;
+    var R = CFG.routes || {};
+    for (var k in R) { if (k.charAt(0) !== '_' && R[k] === href) return k; }
+    return null;
+  }
+
+  window.RTYBAccess = { getState: getState, getTier: getState, routes: CFG.routes, copy: CFG.copy, setState: setState, canSee: canSee, limit: limit, apply: apply, open: openModal };
   function init() {
     hideCss();
     // any account change (the avatar menu's Sign out too) re-gates the page
@@ -511,6 +552,9 @@
       acct.__acc = true;
     }
     refresh();
+    // arriving on a # route (a link from elsewhere): open its modal
+    var r0 = routeOf(location.hash);
+    if (r0) openModal(r0 === 'pricing' ? 'premium' : 'signup');
     // pages draw in the browser (sport.js, matchup pages): gate whatever they add
     var t = null;
     new MutationObserver(function() {

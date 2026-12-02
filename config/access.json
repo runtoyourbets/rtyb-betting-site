@@ -33,12 +33,38 @@
  "phone_cards": 2,
  "_phone_cards": "Phones show this many cards in a row section (home, the Arenas, the index pages); desktop shows 3 (Chris, Dec 2).",
 
+ "gating": {"_about": "v2 defaults (Chris, Dec 2): cards open to a guest and to a free account when a list sets no limits of its own. The lists above override these.", "guestUnlocks": 1, "freeUnlocks": 2},
+
+ "routes": {"_about": "Every sign-up, log-in and Premium link goes through these. The Register and Pricing pages don't exist yet: the # routes open the test-mode modals. Swap a value for the real page when it ships.", "register": "#register", "login": "#login", "pricing": "#pricing"},
+
  "copy": {
-  "_about": "Every word on a gated card, row band and banner (Chris, Dec 2: the gated-cards reference); {noun} is pick, trend or streak. Plain hyphens only.",
+  "_about": "Every word on a gated card, panel, strip and banner (Chris, Dec 2: gated content v2); {noun} is pick, trend or streak, {team} a team. Plain hyphens only.",
   "banner": {
-   "guest": {"lead": "You're seeing a preview.", "rest": "Join free to unlock more - or go Premium to see everything.", "link": "Log in", "open": "signup"},
-   "free": {"lead": "You're on Free.", "rest": "Premium unlocks every pick, trend and streak, every day.", "link": "Upgrade →", "open": "premium"}
+   "_once": "Shown on the first page view of a visit, once per state; x closes it for the rest of the visit. None for Premium.",
+   "guest": {"lead": "You're seeing a preview.", "rest": "Join free to unlock more, or go Premium for everything."},
+   "free": {"lead": "You're on Free.", "rest": "Premium unlocks every pick, trend and streak, every day.", "cta": "Go Premium →"}
   },
+  "freeCard": {"label": "Free with an account", "cta": "Join free"},
+  "premGhost": {"label": "Premium"},
+  "premCard": {"label": "Premium {noun}", "cta": "Unlock"},
+  "premStrip": {"title": "More {noun}s today", "body": "Premium unlocks every {noun}, every day.", "cta": "Check out Premium →"},
+  "paywall": {"title": "More {noun}s today", "perks": ["Every pick, trend and streak, unlocked", "Segment filters and sorting"], "cta": "Go Premium →", "secondary": "Compare plans"},
+  "stickyBar": {"text": "Unlock every {noun}", "cta": "Go Premium →"},
+  "listGuest": "See all {team} {noun}s free",
+  "listFree": "More {team} {noun}s with Premium",
+  "feature": {
+   "due-factor": {"name": "Due Factor", "title": "See Due Factor free", "body": "Due Factor is free with an account."},
+   "day-of-week": {"name": "Day of Week", "title": "See Day of Week free", "body": "Day of Week stats are free with an account."},
+   "stats": {"name": "Stats", "title": "See full stats free", "body": "Stats are free with an account."},
+   "past-odds": {"name": "Past Odds", "title": "See past odds free", "body": "Past odds are free with an account."},
+   "past-matchups": {"name": "Past Matchups", "title": "See past matchups free", "body": "Past matchups are free with an account."}
+  },
+  "save": {"title": "Save your odds setup", "body": "Create a free account to keep your books and format every time you visit.", "cta": "Sign up free", "dismiss": "Not now"},
+  "signup": "Sign up free",
+  "login": "Log in",
+  "member": "Already a member?",
+  "dismiss": "Dismiss",
+  "_v1": "The v1 card copy below stays until Phase 2 replaces those cards.",
   "joinFree": {"title": "Unlock this {noun} - free", "body": "Create a free account in seconds. No payment needed.", "cta": "Join for Free", "login": "Already a member?", "loginLink": "Log in"},
   "premiumGuest": {"title": "Want everything?", "body": "Premium unlocks every {noun}, every day.", "cta": "Check out Premium"},
   "premiumFree": {"title": "More {noun}s today", "perks": ["Every {noun}, unlocked", "Every pick, trend and streak, every day"], "cta": "Go Premium"}

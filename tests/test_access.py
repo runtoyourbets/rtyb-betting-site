@@ -185,3 +185,75 @@ class SlotLogicTest(unittest.TestCase):
     def test_one_solid_button_a_row(self):
         self.assertEqual(self.slot('guest', 'free', True)['emphasis'], 'secondary')
         self.assertEqual(self.slot('free', 'premium', True)['emphasis'], 'secondary')
+
+
+@unittest.skipUnless(NODE, 'node is not installed')
+class BannerLogicTest(unittest.TestCase):
+    """Gated content v2 (Chris, Dec 2): the tier banner shows on the first page view of a visit,
+    once per state; x closes it for the visit; Premium never sees one. Runs access_client.js's
+    bannerShows() in Node over a stand-in for sessionStorage."""
+
+    def run_js(self, body):
+        src = open(os.path.join(ROOT, 'scripts', 'access_client.js'), encoding='utf-8').read()
+        fn = src[src.index('// BANNER-LOGIC-START'):src.index('// BANNER-LOGIC-END')]
+        js = (fn + '\nvar data = {}; var store = {get: function(k) { return data[k] || null; }, set: function(k, v) { data[k] = v; }};\n'
+              'var out = [];\n' + body + '\nprocess.stdout.write(JSON.stringify(out));')
+        r = subprocess.run([NODE, '-e', js], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        return json.loads(r.stdout)
+
+    def test_first_view_shows_and_the_next_page_does_not(self):
+        out = self.run_js('var view1 = {}; out.push(bannerShows(store, view1, "guest")); out.push(bannerShows(store, view1, "guest"));'
+                          'var view2 = {}; out.push(bannerShows(store, view2, "guest"));')
+        self.assertEqual(out, [True, True, False])   # stays up on its own page view, gone on the next
+
+    def test_dismiss_hides_it_for_the_visit(self):
+        out = self.run_js('var v = {}; out.push(bannerShows(store, v, "free"));'
+                          'store.set("rtyb:tierBanner:free", "dismissed"); v.free = false;'   # what x does
+                          'out.push(bannerShows(store, v, "free")); out.push(bannerShows(store, {}, "free"));')
+        self.assertEqual(out, [True, False, False])
+
+    def test_a_new_state_shows_its_own_banner_once(self):
+        out = self.run_js('var v = {}; out.push(bannerShows(store, v, "guest"));'
+                          'out.push(bannerShows(store, v, "free"));'           # signed up mid-visit
+                          'out.push(bannerShows(store, {}, "free")); out.push(bannerShows(store, {}, "guest"));')
+        self.assertEqual(out, [True, True, False, False])
+
+    def test_premium_never(self):
+        self.assertEqual(self.run_js('out.push(bannerShows(store, {}, "premium"));'), [False])
+
+
+class RoutesCopyTest(unittest.TestCase):
+    """Gated content v2: one place for routes and every word (Chris, Dec 2)."""
+
+    def setUp(self):
+        self.c = access.config()
+
+    def test_routes(self):
+        R = self.c['routes']
+        self.assertEqual({k for k in R if not k.startswith('_')}, {'register', 'login', 'pricing'})
+        js = access.script()
+        self.assertIn("route('login')", js)
+        self.assertIn("route('pricing')", js)
+        self.assertIn('getTier:', js)
+
+    def test_v2_copy(self):
+        cp = self.c['copy']
+        self.assertEqual(cp['banner']['guest']['lead'], "You're seeing a preview.")
+        self.assertEqual(cp['banner']['free']['cta'], 'Go Premium →')
+        self.assertEqual(cp['freeCard'], {'label': 'Free with an account', 'cta': 'Join free'})
+        self.assertEqual(cp['premStrip']['title'], 'More {noun}s today')
+        self.assertEqual(cp['listGuest'], 'See all {team} {noun}s free')
+        for f in ('due-factor', 'stats', 'past-odds', 'past-matchups'):
+            self.assertIn('title', cp['feature'][f])
+        self.assertEqual(cp['member'], 'Already a member?')
+        self.assertEqual((self.c['gating']['guestUnlocks'], self.c['gating']['freeUnlocks']), (1, 2))
+        for k in ('premStrip', 'paywall', 'stickyBar'):      # no "+X more" counts
+            self.assertNotIn('+', json.dumps(cp[k]))
+
+    def test_v2_tokens(self):
+        css = open(os.path.join(ROOT, 'template.html'), encoding='utf-8').read()
+        for t in ('--free-tint:', '--prem-tint:', '--prem-ghost:', '--prem-border:', '--scrim:', '--overlay:', '--btn-h:', '--btn-h-lg:',
+                  '--fs-gate-cta:', '--fs-gate-panel:', '.acc-b-free {', '.acc-b-free-outline {', '.acc-b-prem {', '.acc-dismiss {'):
+            self.assertIn(t, css, t)
+        self.assertEqual(css.count('--free-tint:'), 3)       # dark, light, system light
