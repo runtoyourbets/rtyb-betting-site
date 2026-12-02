@@ -369,6 +369,7 @@ def write_picks(template, nhl_data, logo_svg, body, now_utc=None):
         log = json.load(open(picks_v2.LOG_PATH, encoding='utf-8')) if os.path.exists(picks_v2.LOG_PATH) else {}
         S = front.load(now_utc)
         body = picks_pages.index_body(S, picks_pages.todays(log, now_utc, S), now_utc)
+        picks_pages.save_bodies(ROOT)   # the cards' picks, for assets/access.js
     html = page(sports.page_title(PICKS_H1, daily=True), 'Today’s leans by theme: the streaks, recent form and league trends that back a side in every game.',
                 body, status, depth='../', noindex=not sports.PICKS_LIVE, current='picks').replace('__LOGO_SVG__', logo_svg)
     os.makedirs(os.path.join(ROOT, 'picks'), exist_ok=True)

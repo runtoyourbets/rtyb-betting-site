@@ -224,7 +224,9 @@ class BadgesTest(unittest.TestCase):
         p = {'away': 'tb', 'home': 'mtl', 'start': None, 'pick': '1P Over 1.5', 'price': -125, 'net': 6, 'id': 'x',
              'tags': ['Over', 'Due', 'Fresh', 'Road Weary'], 'says': ['TB has gone Over in the 1st period in 19 of 26 this season (73%).']}
         self.assertIn('pk-nar', picks_pages.card(S, p, '', lead='Stacked'))
-        self.assertNotIn('pk-nar', picks_pages.card(S, p, '', lead='Over'))
+        over = picks_pages.card(S, p, '', lead='Over')
+        self.assertNotIn('class="pk-nar" ', over)         # no badges in view under Over...
+        self.assertIn('pk-nar pk-nar-lock', over)          # ...only on a locked card (Guest / Free / Premium)
 
 
 class AllDayTest(unittest.TestCase):

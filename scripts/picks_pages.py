@@ -11,6 +11,7 @@ its narrative's voice, with every narrative it carries; one with 4+ is Stacked.
 Leans come from picks_log_v2.json (the picks posted today, for games still
 to start); a lean with no narrative (logged before Dec 1's themes) is left out.
 """
+import hashlib
 import os
 import re
 from datetime import datetime, timezone
@@ -317,13 +318,35 @@ def card(sport, p, root, lead=None, hidden=False):
     # Over, Hot and the rest a card shows no badges (Chris, Dec 1)
     nar = ''.join(f'<span class="pk-n">{THEME_ICON.get(t, "")} {esc(t)}</span>' for t in order if t != 'Stacked')
     body_lead = next((t for t in order if t != 'Stacked'), lead)
-    return (f'<div class="st-card pk-card"{" hidden" if hidden else ""} data-seg="{esc(p.get("seg") or "")}" data-mk="{esc(p.get("mkt") or "")}">'
+    # Guest / Free / Premium (Chris, Dec 1): the pick, line, price and stats stay out of the
+    # page; assets/access.js puts them in from picks/cards.json for the cards the visitor's
+    # state unlocks. A locked card keeps its game, time and narrative badges.
+    # the ids say nothing about the pick (a pick's own id names its side and market)
+    pid = hashlib.sha1(p['id'].encode('utf-8')).hexdigest()[:12]
+    key = hashlib.sha1(f"{p['id']}|{body_lead}".encode('utf-8')).hexdigest()[:12]
+    BODIES[key] = (f'<p class="pk-pick">{esc(picks_v2.line_words(p["pick"], sport.key))} <span class="pk-price">{esc(price_txt(p["price"]))}</span></p>'
+                   f'{stat_block(sport, p, body_lead)}')
+    badges = (f'<div class="pk-nar" aria-label="Narratives">{nar}</div>' if lead == 'Stacked'
+              else f'<div class="pk-nar pk-nar-lock" aria-label="Narratives">{nar}</div>')
+    return (f'<div class="st-card pk-card"{" hidden" if hidden else ""} data-pk-id="{pid}" data-seg="{esc(p.get("seg") or "")}" data-mk="{esc(p.get("mkt") or "")}">'
             f'<div class="pk-top"><span class="pk-game">{team("away")}<span class="pk-at">@</span>{team("home")}</span>'
             f'<span class="pk-time">{esc(when(p, sport.weekly))}</span></div>'
-            + (f'<div class="pk-nar" aria-label="Narratives">{nar}</div>' if lead == 'Stacked' else '') +
-            f'<p class="pk-pick">{esc(picks_v2.line_words(p["pick"], sport.key))} <span class="pk-price">{esc(price_txt(p["price"]))}</span></p>'
-            f'{stat_block(sport, p, body_lead)}'
+            f'{badges}<div class="pk-slot" data-pk-slot data-pk-key="{esc(key)}"></div>'
             '</div>')
+
+
+BODIES = {}   # card key -> the card's pick, price and stats (picks/cards.json)
+
+
+def save_bodies(root):
+    """picks/cards.json: today's cards' picks, prices and stats, for assets/access.js.
+    Test mode: a public file; with real accounts this comes from an endpoint that checks
+    the visitor's plan."""
+    import json
+    path = os.path.join(root, 'picks', 'cards.json')
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, 'w', encoding='utf-8', newline='\n') as f:
+        json.dump(BODIES, f, ensure_ascii=False, separators=(',', ':'), sort_keys=True)
 
 
 def sport_body(sport, leans, root='../../', now_utc=None):
@@ -363,7 +386,7 @@ def sport_body(sport, leans, root='../../', now_utc=None):
         secs += (f'<section class="pk-theme" data-theme="{slug(t)}"><h2 class="pk-th">{i} {esc(t)}</h2>'
                  f'<p class="tp-sub pk-def">{esc(theme_def(t, sport.key))}</p><div class="tr-cards pk-cards">{cards}</div>'
                  f'<button type="button" class="tr-more" data-pk-more hidden>More</button></section>')
-    return (f'<div class="pk" data-pk-step="{STEP}" data-pk-mode="all" data-pk-seg="{esc(segs[0])}" data-pk-mkt="" data-pk-theme="{slug(themes[0][0])}">'
+    return (f'<div class="pk" data-pk-src="{root}picks/cards.json" data-pk-step="{STEP}" data-pk-mode="all" data-pk-seg="{esc(segs[0])}" data-pk-mkt="" data-pk-theme="{slug(themes[0][0])}">'
             f'<div class="tr-filters pk-filters">{mode}<div class="pk-segrows" hidden>{segrow}{mkrow}</div>{pills}</div>'
             f'{secs}<p class="fr-empty pk-none" hidden>No leans here.</p></div>{PICKS_JS}')
 
@@ -402,7 +425,7 @@ def index_body(S, leans, now_utc, root='../'):
                  else f'<p class="fr-empty">No {esc(sport.label)} leans for {"this week" if sport.weekly else "today"} yet.</p>')
         out += front.index_section(sport, inner, f'{root}{sports.picks_path(sport.sp).lstrip("/")}', f'More {esc(sport.label)} Picks')
     day = front.index_day(now_utc)
-    return (f'<div class="ix" id="ix-top"><div class="ix-head"><h1>{esc(sports.CROSS_WORDS)} Picks</h1><span class="sl-date">{esc(front.day_label(day))}</span>{front.ix_sub("picks")}</div>'
+    return (f'<div class="ix" id="ix-top" data-pk-src="{root}picks/cards.json"><div class="ix-head"><h1>{esc(sports.CROSS_WORDS)} Picks</h1><span class="sl-date">{esc(front.day_label(day))}</span>{front.ix_sub("picks")}</div>'
             f'{out}</div>')
 
 
