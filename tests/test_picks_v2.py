@@ -210,3 +210,18 @@ class PlainTextTest(unittest.TestCase):
         self.assertEqual(picks_pages.plain('Due: league-wide, 1st period Overs have hit 48% over the last 7 days.'),
                          'League-wide, 1st period Overs have hit 48% over the last 7 days.')
         self.assertFalse(hasattr(picks_pages, 'VOICE'))
+
+
+class BadgesTest(unittest.TestCase):
+    def test_badges_only_in_the_stacked_section(self):
+        # Chris, Dec 1: "If I click on Over... I only see Over cards... no pills on each card"
+        import picks_pages
+
+        class S:
+            key, weekly = 'nhl', False
+            badge = staticmethod(lambda slug, size, root: '')
+            code = staticmethod(lambda slug: slug.upper())
+        p = {'away': 'tb', 'home': 'mtl', 'start': None, 'pick': '1P Over 1.5', 'price': -125, 'net': 6, 'id': 'x',
+             'tags': ['Over', 'Due', 'Fresh', 'Road Weary'], 'says': ['TB has gone Over in the 1st period in 19 of 26 this season (73%).']}
+        self.assertIn('pk-nar', picks_pages.card(S, p, '', lead='Stacked'))
+        self.assertNotIn('pk-nar', picks_pages.card(S, p, '', lead='Over'))

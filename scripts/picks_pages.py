@@ -27,6 +27,7 @@ REASONS = 4            # sentences a story draws on
 STACKED = 4            # narratives on one play that make it Stacked (Chris, Dec 1: 4, the heaviest plays)
 PER_THEME = picks_v2.rules().get('per_theme', 6)   # leans per narrative per sport
 THEMES = [
+    ('Stacked', '\U0001F9F1'),
     ('Over', '\U0001F4C8'), ('Under', '\U0001F4C9'), ('Chalk', '\U0001F3DB️'), ('Plus', '\U0001F4B8'),
     ('Rider', '\U0001F3C7'), ('Hot', '\U0001F525'), ('Due', '⏳'),
     ('Fresh', '\U0001F50B'), ('Tired', '\U0001F634'), ('Home Cooking', '\U0001F3E0'), ('Road Weary', '✈️'),
@@ -36,6 +37,7 @@ def theme_def(t, key):
     NRFI / YRFI only in MLB, the Puck Line / Run Line by name."""
     line = picks_v2.LINE_WORD.get(key, 'spread').lower()
     return {
+        'Stacked': 'Four or more narratives line up behind the play.',
         'Over': {'nhl': 'Leans to the Over or BTTS Yes.', 'mlb': 'Leans to the Over or YRFI.'}.get(key, 'Leans to the Over.'),
         'Under': {'nhl': 'Leans to the Under or BTTS No.', 'mlb': 'Leans to the Under or NRFI.'}.get(key, 'Leans to the Under.'),
         'Chalk': f'Leans to the favorite: a minus price, or laying the {line}.',
@@ -144,6 +146,11 @@ def stacked(p):
     return len(p.get('tags') or []) >= STACKED
 
 
+def narratives(p):
+    """The play's narratives: Stacked (4+) first, then its own (Chris, Dec 1)."""
+    return (['Stacked'] if stacked(p) else []) + list(p.get('tags') or [])
+
+
 def by_stack(xs):
     """Stacked plays first, then the rest; each in start order (Chris, Dec 1)."""
     return sorted(xs, key=lambda p: (not stacked(p), p.get('start') or '', -p['net'], p['id']))
@@ -204,20 +211,93 @@ def story(sport, p, lead):
     return numbers(esc(text))
 
 
+# ---- the stat block (Chris, Dec 1): each reason as one short row, who / what / where, then
+# the number in bold; no sentences
+SEG_TAG = [('1st quarter', '1Q'), ('1st half', '1H'), ('1st period', '1P'), ('1st inning', '1st inning'), ('first five', 'F5'),
+           ('2nd half', '2H')]
+SCOPE = re.compile(r' in (just )?(\d+) of (its last (\d+)|(\d+))( this season)?(?: \(\d+%\))?(.*)\.$')
+
+
+def seg_of(x):
+    low = x.lower().replace('-', ' ')
+    return next((t for w, t in SEG_TAG if w in low or w + 's' in low), '')
+
+
+def mkt_of(x, key):
+    """The bet a sentence is about, in a few words: 'Over', 'Under', 'cover', 'win', 'BTTS', 'tie'."""
+    if 'failed to cover' in x:
+        return 'no cover'
+    for word, out in (('Over', 'Over'), ('Under', 'Under'), ('covered', 'cover'), ('both teams score', 'BTTS'),
+                      ('held scoreless', 'BTTS No'), ('tied', 'tie'), ('1st-inning run', 'YRFI'), ('run in the 1st inning', 'YRFI'),
+                      ('1st inning scoreless', 'NRFI'), ('lost', 'loss'), ('won', 'win')):
+        if word in x:
+            return out
+    return ''
+
+
+def pct_rec(w, l):
+    n = w + l
+    return f'{round(w * 100 / n) if n else 0}% ({w}-{l})'
+
+
+def stat_row(x, key):
+    """(label, value) for one reason, or None to show it as written."""
+    team = x.split(' ', 1)[0]
+    what = ' '.join(t for t in (seg_of(x), mkt_of(x, key)) if t)
+    m = SCOPE.search(x)
+    if m and ' has ' in x:   # a team's record: season, last 10, or a spot
+        w = int(m.group(2))
+        n = int(m.group(4) or m.group(5))
+        where = 'last 10' if m.group(3).startswith('its last') else ('season' if m.group(6) else m.group(7).strip())
+        return f'{team} {what}, {where}', pct_rec(w, n - w)
+    m = re.match(r'^(\S+) has .*? (\d+) straight', x)
+    if m:   # a streak
+        return f'{team} {what} streak', f'{m.group(2)} straight'
+    m = re.match(r'^(.*?),? (?:is )?(\d+)-(\d+) \((\d+)%\) this season\.$', x)
+    if m:   # a league trend
+        what = re.sub(r' have (?:gone (Over|Under)|ended (tied))', lambda y: ', ' + (y.group(1) or y.group(2)), m.group(1))
+        return f'League: {what[:1].lower() + what[1:]}', pct_rec(int(m.group(2)), int(m.group(3)))
+    m = re.match(r'^League-wide, (.*?) have hit (\d+)% (?:over the last (\d+) days|last week), against (\d+)% on the season', x)
+    if m:   # Due
+        span = f'last {m.group(3)} days' if m.group(3) else 'last week'
+        return f'League {m.group(1)}, {span}', f'{m.group(2)}% vs {m.group(4)}% season'
+    m = re.match(r'^Season scoring averages project ([\d.]+)(?: in the (.+?))?, against a total of ([\d.]+)', x)
+    if m:   # the projection
+        return f'Projected {seg_of(x) + " " if seg_of(x) else ""}total', f'{m.group(1)} vs {m.group(3)}'
+    m = re.match(r'^With (.+?) in goal, (\S+) is (\d+)-(\d+) in (.+)\.$', x)
+    if m:   # the goalie
+        return f'{m.group(2)} {seg_of(x)} with {m.group(1)}'.replace('  ', ' '), pct_rec(int(m.group(3)), int(m.group(4)))
+    return None
+
+
+def stat_block(sport, p, lead):
+    xs = reasons_of(p)
+    xs = [x for x in xs if of_kind(x, lead)] + [x for x in xs if not of_kind(x, lead)]
+    rows = ''
+    for x in xs:
+        x = plain(picks_v2.line_words(x, sport.key))
+        r = stat_row(x, sport.key)
+        rows += (f'<div class="pk-row"><span class="pk-k">{esc(r[0])}</span><span class="pk-v">{esc(r[1])}</span></div>' if r
+                 else f'<div class="pk-row pk-row-full">{numbers(esc(x))}</div>')
+    return f'<div class="pk-stats">{rows}</div>'
+
+
 def card(sport, p, root, lead=None, hidden=False):
     g = {'away': p['away'], 'home': p['home']}
     team = lambda s: f'{sport.badge(g[s], 18, root)}<span>{esc(sport.code(g[s]))}</span>'
-    tags = list(p.get('tags') or [])
+    tags = narratives(p)
     lead = lead if lead in tags else (tags[0] if tags else None)
     order = [lead] + [t for t in tags if t != lead] if lead else tags
-    nar = ' &middot; '.join(f'<span class="pk-n">{THEME_ICON.get(t, "")} {esc(t)}</span>' for t in order)
-    stack = '<span class="pk-stack">Stacked</span>' if stacked(p) else ''
+    # the badges show in the Stacked section only: a play's 4+ narratives in an even grid; under
+    # Over, Hot and the rest a card shows no badges (Chris, Dec 1)
+    nar = ''.join(f'<span class="pk-n">{THEME_ICON.get(t, "")} {esc(t)}</span>' for t in order if t != 'Stacked')
+    body_lead = next((t for t in order if t != 'Stacked'), lead)
     return (f'<div class="st-card pk-card"{" hidden" if hidden else ""} data-seg="{esc(p.get("seg") or "")}" data-mk="{esc(p.get("mkt") or "")}">'
             f'<div class="pk-top"><span class="pk-game">{team("away")}<span class="pk-at">@</span>{team("home")}</span>'
             f'<span class="pk-time">{esc(when(p, sport.weekly))}</span></div>'
-            f'<p class="pk-nar">{stack}{nar}</p>'
+            + (f'<div class="pk-nar" aria-label="Narratives">{nar}</div>' if lead == 'Stacked' else '') +
             f'<p class="pk-pick">{esc(picks_v2.line_words(p["pick"], sport.key))} <span class="pk-price">{esc(price_txt(p["price"]))}</span></p>'
-            f'<p class="pk-story">{story(sport, p, lead)}</p>'
+            f'{stat_block(sport, p, body_lead)}'
             '</div>')
 
 
@@ -228,7 +308,7 @@ def sport_body(sport, leans, root='../../'):
     if not leans:
         return f'<div class="pk"><p class="fr-empty">No {esc(sport.label)} leans for {"this week" if sport.weekly else "today"} yet.</p></div>'
     # each narrative: its strongest leans (Stacked first, then the most points), up to per_theme
-    themes = [(t, i, sorted([p for p in leans if t in p['tags']], key=lambda p: (not stacked(p), -p['net'], p['id']))[:PER_THEME])
+    themes = [(t, i, sorted([p for p in leans if t in narratives(p)], key=lambda p: (not stacked(p), -p['net'], p['id']))[:PER_THEME])
               for t, i in THEMES]
     themes = [x for x in themes if x[2]]
     order = [x['key'] for x in sport.sp['segments'] if x['key'] != 'game'] + ['game']
@@ -268,7 +348,7 @@ def index_leans(leans):
     out, teams = [], set()
     leans = sorted(leans, key=lambda p: (not stacked(p), -p['net'], p['id']))
     for t, _ in THEMES:
-        p = next((p for p in leans if t in p['tags'] and p['away'] not in teams and p['home'] not in teams), None)
+        p = next((p for p in leans if t in narratives(p) and p['away'] not in teams and p['home'] not in teams), None)
         if p:
             out.append((t, p))
             teams |= {p['away'], p['home']}
