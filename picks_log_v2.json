@@ -605,12 +605,13 @@
    "sel": "lo",
    "sport": "nba",
    "start": "2026-12-02T02:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Under",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nba|401910073|game|ml|home": {
    "against": 1,
@@ -658,14 +659,15 @@
    "sel": "home",
    "sport": "nba",
    "start": "2026-12-02T02:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Rider",
     "Due",
     "Road Weary"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nba|401910073|game|total|lo": {
    "against": 1,
@@ -712,12 +714,13 @@
    "sel": "lo",
    "sport": "nba",
    "start": "2026-12-02T02:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Rider"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.9091
   },
   "nba|401910074|1q|total|lo": {
    "against": 0,
