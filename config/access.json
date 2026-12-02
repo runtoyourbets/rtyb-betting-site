@@ -26,6 +26,9 @@
   "h2h.history": {"guest": 3, "free": null, "premium": null, "_about": "the full head-to-head history is a free feature: guests see the last 3 meetings"}
  },
 
+ "phone_cards": 2,
+ "_phone_cards": "Phones show this many cards in a row section (home, the Arenas, the index pages); desktop shows 3 (Chris, Dec 2).",
+
  "count_visible": ["sport.trends.team", "team.trends", "h2h.trends", "index.trends", "index.streaks", "index.picks", "front.trends", "front.streaks", "front.picks"],
  "_count_visible": "Lists filtered by badge pills: the limit counts the cards in view, so each badge shows its top card(s).",
 

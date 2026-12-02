@@ -101,6 +101,9 @@ class RowsTest(unittest.TestCase):
         css = open(os.path.join(ROOT, 'template.html'), encoding='utf-8').read()
         self.assertIn('"trends trends" "picks picks"', css)
 
+    def setUp(self):
+        self.c = access.config()
+
     def test_locked_card_face(self):
         js = access.script()
         # Chris, Dec 2: View Free Picks / Unlock All Picks; the sport icon and the logos; a
@@ -108,3 +111,6 @@ class RowsTest(unittest.TestCase):
         for bit in ('acc-face', 'acc-face-btn', "'View Free '", "'Unlock All '", 'sportIcon', 'logoLine', 'acc-face-blur'):
             self.assertIn(bit, js)
         self.assertNotIn('acc-tier-', js)
+        self.assertNotIn('Free with an account', js)            # no extra line under the title
+        self.assertIn("charAt(0).toUpperCase()", js)             # Free Pick, Premium Trend
+        self.assertEqual(self.c['phone_cards'], 2)               # phones: 2 cards a row section

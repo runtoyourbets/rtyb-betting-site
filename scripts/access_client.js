@@ -146,27 +146,40 @@
     }
     var when = (t.match(/((?:Today|Tonight|Tomorrow|Mon|Tue|Wed|Thu|Fri|Sat|Sun)[^\n\d]{0,6})?\d{1,2}:\d{2}\s?[AP]M(?: ET)?/) || [''])[0].replace(/^[\s·]+|[\s·]+$/g, '');
     if (!when && /\bFINAL\b/.test(t)) when = 'Final';
-    // a streak card's team logo (shown blurred): its biggest logo
-    var logo = el.querySelector('.tw-logo, .tw-main ' + LOGO_SEL);
+    // a streak card's top part (logo, streak cell, streak), shown blurred (Chris, Dec 2)
+    var top = el.querySelector('.tw-main'), logo = '';
+    if (top) {
+      var c = top.cloneNode(true);
+      c.querySelectorAll('a').forEach(function(a) { var x = document.createElement('span'); x.className = a.className; x.innerHTML = a.innerHTML; a.replaceWith(x); });
+      c.querySelectorAll('[id]').forEach(function(x) { x.removeAttribute('id'); });
+      logo = c.outerHTML;
+    }
     var codes = t.match(/\b([A-Z][A-Z0-9&]{1,4})\s*@\s*([A-Z][A-Z0-9&]{1,4})\b/);
-    return (el.__acc = { sport: sport || '', match: match, logos: codes ? logoLine(codes[1], codes[2]) : '', when: when, logo: logo ? logo.outerHTML : '' });
+    return (el.__acc = { sport: sport || '', match: match, logos: codes ? logoLine(codes[1], codes[2]) : '', when: when, logo: logo });
   }
   function wordOf(kind) { return /picks/.test(kind) ? 'pick' : /streaks/.test(kind) ? 'streak' : 'trend'; }
   // a locked card (Chris, Dec 2): the sport's icon and name; picks and trends their matchup
   // with the team logos and time, a streak its team logo blurred; then the lock and the
   // button across the bottom. No tier pill, no badges.
+  // the face (Chris, Dec 2): picks and trends: the sport icon and [logo] A @ [logo] B on the
+  // left, the time top right (level with an open card's header); a streak: the sport, then
+  // its top part blurred; then the gold lock and "Free Pick" / "Premium Trend", and the
+  // button across the bottom
   function faceHtml(el, need, kind) {
-    var i = cardInfo(el), free = need === 'free', w = wordOf(kind), W = w.charAt(0).toUpperCase() + w.slice(1) + 's';
-    var body = w === 'streak'
-      ? (i.logo ? '<div class="acc-face-blur" aria-hidden="true">' + i.logo + '</div>' : '')
-      : (i.logos ? '<div class="acc-face-match acc-face-logos">' + i.logos + '</div>' : i.match ? '<div class="acc-face-match">' + esc(i.match) + '</div>' : '') +
-        (i.when ? '<div class="acc-face-time">' + esc(i.when) + '</div>' : '');
-    return '<div class="acc-face" data-need="' + need + '"><div class="acc-face-top"><span class="acc-sport">' + sportIcon(i.sport) + esc(i.sport) + '</span></div>' +
-      body +
-      '<div class="acc-face-lock">' + LOCK_SVG + '<p class="acc-face-t">' + (free ? 'Free ' : 'Premium ') + w + '</p>' +
-      '<p class="acc-face-d">' + (free ? 'Free with an account' : 'Every ' + w + ' with Premium') + '</p></div>' +
+    var i = cardInfo(el), free = need === 'free', w = wordOf(kind), Wd = w.charAt(0).toUpperCase() + w.slice(1);
+    var top;
+    if (w === 'streak') {
+      top = '<div class="acc-face-top"><span class="acc-sport">' + sportIcon(i.sport) + esc(i.sport) + '</span></div>' +
+        (i.logo ? '<div class="acc-face-blur" aria-hidden="true">' + i.logo + '</div>' : '');
+    } else {
+      var m = i.logos ? '<span class="acc-face-logos">' + i.logos + '</span>' : '<span>' + esc(i.match) + '</span>';
+      top = '<div class="acc-face-top acc-face-head"><span class="acc-face-match">' + sportIcon(i.sport) + m + '</span>' +
+        (i.when ? '<span class="acc-face-time">' + esc(i.when) + '</span>' : '') + '</div>';
+    }
+    return '<div class="acc-face" data-need="' + need + '">' + top +
+      '<div class="acc-face-lock">' + LOCK_SVG + '<p class="acc-face-t">' + (free ? 'Free ' : 'Premium ') + Wd + '</p></div>' +
       '<button type="button" class="acc-face-btn' + (free ? '' : ' acc-face-btn-gold') + '" data-acc-open="' + (free ? 'signup' : 'premium') + '">' +
-      (free ? 'View Free ' : 'Unlock All ') + W + '</button></div>';
+      (free ? 'View Free ' : 'Unlock All ') + Wd + 's</button></div>';
   }
   function lockItem(el, need, withCta, kind) {
     if (isCard(el)) {
@@ -212,6 +225,14 @@
       var kind = w[0], lim = limit(kind);
       document.querySelectorAll(w[1]).forEach(function(list) {
         var items = itemsOf(list), perPage = lim !== null && typeof lim === 'object', first = null;
+        if (/^(front|index)\./.test(kind)) {   // phones: 2 cards a row (the 3rd stays on desktop)
+          var phone = window.matchMedia('(max-width: 640px)').matches, k = 0;
+          items.forEach(function(el) {
+            var drop = phone && !el.hidden && ++k > (CFG.phone_cards || 2);
+            el.classList.toggle('acc-phone-off', !!drop);
+          });
+          items = items.filter(function(el) { return !el.classList.contains('acc-phone-off'); });
+        }
         if ((CFG.count_visible || []).indexOf(kind) !== -1) {   // badge-filtered lists: the cards in view
           var shown = function(el) { return !el.hidden && el.getClientRects().length > 0; };   // a hidden tab or pane counts as hidden
           items.forEach(function(el) { if (!shown(el)) unlockItem(el); });
@@ -446,4 +467,5 @@
     }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+  window.matchMedia('(max-width: 640px)').addEventListener('change', function() { apply(); });
 })();
