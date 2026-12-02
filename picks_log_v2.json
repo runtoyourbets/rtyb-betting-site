@@ -4643,13 +4643,14 @@
    "sel": "tie",
    "sport": "nhl",
    "start": "2026-12-02T03:00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Plus",
     "Hot",
     "Spot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "nhl|2026020445|1p|total|hi": {
    "against": 0,
