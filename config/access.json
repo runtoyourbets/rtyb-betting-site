@@ -59,13 +59,19 @@
    "day-of-week": {"name": "Day of Week", "title": "See Day of Week free", "body": "Day of Week stats are free with an account."},
    "stats": {"name": "Stats", "title": "See full stats free", "body": "Stats are free with an account."},
    "past-odds": {"name": "Past Odds", "title": "See past odds free", "body": "Past odds are free with an account."},
-   "past-matchups": {"name": "Past Matchups", "title": "See past matchups free", "body": "Past matchups are free with an account."}
+   "past-matchups": {"name": "Past Matchups", "title": "See past matchups free", "body": "Past matchups are free with an account."},
+   "next-game": {"name": "Next Game", "title": "Next Game is Premium", "body": "Next Game comes with Premium."}
   },
   "featurePremium": {"title": "{feature} is Premium", "cta": "Go Premium →"},
   "statsGuest": {"title": "See every segment free", "body": "The first segment is open to everyone. Every other segment is free with an account.", "cta": "Sign up free", "dismiss": "Not now"},
   "segGuest2h": {"title": "See 2nd Half results free", "body": "2nd Half results are free with an account.", "cta": "Sign up free", "dismiss": "Not now"},
   "segGuest": {"title": "See Game and 2nd Half free", "body": "Game and 2nd Half odds and results are free with an account.", "cta": "Sign up free", "dismiss": "Not now"},
-  "teamsGuest": {"title": "See every team stat free", "body": "The first segment is open to everyone. Every other segment, market, Home / Away and Today are free with an account.", "cta": "Sign up free", "dismiss": "Not now"},
+  "teamsGuest": {"title": "See every team stat free", "body": "The first segment is open to everyone. Every other segment, market and Home / Away are free with an account.", "cta": "Sign up free", "dismiss": "Not now"},
+  "streakGuest": {"title": "See every streak free", "body": "Each team's current streak is free with an account.", "cta": "Sign up free", "dismiss": "Not now"},
+  "todayGuest": {"title": "Today is Premium", "body": "Today and Next Game come with Premium: start with a free account.", "cta": "Sign up free", "dismiss": "Not now"},
+  "todayPremium": {"tier": "premium", "title": "Today is Premium", "body": "Today and Next Game come with Premium.", "cta": "Go Premium →", "dismiss": "Not now"},
+  "seasonGuest": {"title": "Past seasons are Premium", "body": "Last season's numbers come with Premium: start with a free account.", "cta": "Sign up free", "dismiss": "Not now"},
+  "seasonPremium": {"tier": "premium", "title": "Past seasons are Premium", "body": "Last season's numbers come with Premium.", "cta": "Go Premium →", "dismiss": "Not now"},
   "dueGuest": {"title": "Unlock every segment", "body": "The first segment is open to everyone. Every other segment comes with Premium: start with a free account.", "cta": "Sign up free", "dismiss": "Not now"},
   "duePremium": {"tier": "premium", "title": "Every segment is Premium", "body": "Due Factor for every other segment comes with Premium.", "cta": "Go Premium →", "dismiss": "Not now"},
   "save": {"title": "Save your odds setup", "body": "Create a free account to keep your books and format every time you visit.", "cta": "Sign up free", "dismiss": "Not now"},
@@ -110,7 +116,8 @@
 
  "content_gates": {
   "_about": "Whole sections a state needs (gated content v2, Chris, Dec 2): [copy.feature key, the state it needs, the box it covers, CSS of controls to hide with it]. The box shows a placeholder skeleton behind one panel.",
-  "h2h": [["past-matchups", "free", "#mx-h2h .mx-card", "#mx-h2h .mx-pillbar"]]
+  "h2h": [["past-matchups", "free", "#mx-h2h .mx-card", "#mx-h2h .mx-pillbar"]],
+  "team": [["next-game", "premium", "#tp-games .tp2-next, #tp-next > .st-card", ""]]
  },
 
  "pager": {
@@ -134,7 +141,7 @@
   "games_past": "free",
   "h2h_history": "free",
   "daily_card": "free",
-  "teams_today": "free"
+  "teams_today": "premium"
  },
  "feature_words": {
   "due": "Due Factor",
@@ -161,7 +168,13 @@
   "games-segment": {"_about": "Matchups and Odds (Chris, Dec 2): a guest can go back to any date; Game and 2nd Half ask them to sign up free (Settings has its own gate, save-odds). Free and Premium see everything.",
                     "need": "free", "pages": ["games", "odds"], "selector": "#pageSeg [data-seg=\"game\"], #pageSeg [data-seg=\"2h\"]", "copy": "segGuest"},
   "teams-pills": {"_about": "Teams index (Chris, Dec 2): a guest sees the first segment, first market and All, with the Streak column blurred behind locks; any other pill or Today asks them to sign up free. Free and Premium see everything.",
-                  "need": "free", "pages": ["teams"], "selector": "[data-tl-seg]:not(:first-child), [data-tm-pill]:not(:first-child), [data-tl-side]:not(:first-child), #tlToday", "copy": "teamsGuest"},
+                  "need": "free", "pages": ["teams"], "selector": "[data-tl-seg]:not(:first-child), [data-tm-pill]:not(:first-child), [data-tl-side]:not(:first-child)", "copy": "teamsGuest"},
+  "teams-streak": {"_about": "Teams index, a guest (Chris, Dec 2): the blurred Streak cell opens the sign-up popover, never the team page.",
+                   "need": "free", "pages": ["teams"], "selector": "#leagueTable td:has(> .tl-streak), .tlm-sub .tl-streak", "copy": "streakGuest"},
+  "today-premium": {"_about": "Today and Next Game are Premium everywhere (Chris, Dec 2): the Teams index Today filter. (The team page's Next Game card: content_gates team.)",
+                    "need": "premium", "pages": ["teams"], "selector": "#tlToday", "copy": {"guest": "todayGuest", "free": "todayPremium"}},
+  "season-premium": {"_about": "Past seasons are Premium (Chris, Dec 2): Last season on team pages and on the early-season Hottest Trends (home and hubs).",
+                     "need": "premium", "pages": ["team", "home", "hub"], "selector": "[data-tp-season=\"last\"], [data-season-pills] [data-pick=\"last\"]", "copy": {"guest": "seasonGuest", "free": "seasonPremium"}},
   "stats-segment": {"_about": "Stats: Overview, Splits, Day of Week (Chris, Dec 2): a guest sees the first segment (1st Quarter, 1st Period...) with every pill; any other segment asks them to sign up free. Free and Premium see everything.",
                     "need": "free", "pages": ["stats", "splits", "days"], "selector": "[data-ss-seg]:not(:first-child), [data-sit-seg]:not(:first-child), [data-lg-seg]:not(:first-child), [data-sx-seg]:not(:first-child)", "copy": "statsGuest"}
  },

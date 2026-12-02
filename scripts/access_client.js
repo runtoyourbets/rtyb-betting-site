@@ -194,7 +194,8 @@
     if (LOGOS[code]) return LOGOS[code];
     var hit = '';
     document.querySelectorAll('span, b, strong, a').forEach(function(x) {
-      if (hit || x.children.length || (x.textContent || '').trim() !== code || x.closest('.acc-face, .acc-paywall')) return;
+      if (hit || (x.textContent || '').trim() !== code || x.closest('.acc-face, .acc-paywall')) return;
+      if (x.children.length) { var own = x.matches('a') && x.querySelector(LOGO_SEL); if (own) hit = own.outerHTML; return; }
       var prev = x.previousElementSibling;
       if (prev && prev.matches(LOGO_SEL)) hit = prev.outerHTML;
       else if (x.parentNode && x.parentNode.querySelector(':scope > img, :scope > .tlogo')) hit = x.parentNode.querySelector(':scope > img, :scope > .tlogo').outerHTML;
@@ -206,9 +207,23 @@
       '<span class="acc-tm">' + findLogo(b) + '<span>' + esc(b) + '</span></span>';
   }
   // a locked card's header: the sport, the matchup and the time (public schedule facts only)
+  function spaced(el) {
+    var out = [], w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: function(n) {
+      return n.parentNode.closest('.nm-full, .tn-full, .acc-face, .tip-bubble') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+    } });
+    while (w.nextNode()) out.push(w.currentNode.nodeValue);
+    return out.join(' ').replace(/\u00a0/g, ' ').replace(/[ \t]+/g, ' ');
+  }
+  // a Team Trend's one team: the team the trend is about
+  function trendTeam(el) {
+    var x = el.querySelector('.tt-team, .ht-body .gm-team, .tr-top .gm-team, .tw-name');
+    if (!x) return '';
+    var ab = x.querySelector('.nm-abbr');
+    return ((ab || x).textContent || '').trim().match(/^[A-Z][A-Z0-9&]{1,4}$/) ? ((ab || x).textContent || '').trim() : '';
+  }
   function cardInfo(el) {
     if (el.__acc) return el.__acc;
-    var t = (el.innerText || el.textContent || '').replace(/ /g, ' ');
+    var t = spaced(el);
     var sport = (t.match(SPORT_RE) || [])[1];
     if (!sport) {
       var slug = (location.pathname.match(/\/(nba|nhl|nfl|mlb|wnba|college-basketball|college-football)\//) || [])[1];
@@ -218,7 +233,7 @@
     var codes = t.match(/\b([A-Z][A-Z0-9&]{1,4})\s*@\s*([A-Z][A-Z0-9&]{1,4})\b/);
     var when = (t.match(/((?:Today|Tonight|Tomorrow|Mon|Tue|Wed|Thu|Fri|Sat|Sun)[^\n\d]{0,6})?\d{1,2}:\d{2}\s?[AP]M(?: ET)?/) || [''])[0].replace(/^[\s·]+|[\s·]+$/g, '');
     if (!when && /\bFINAL\b/.test(t)) when = 'Final';
-    return (el.__acc = { sport: sport || '', logos: codes ? logoLine(codes[1], codes[2]) : '', plain: codes ? codes[1] + ' @ ' + codes[2] : (sport || ''), when: when, market: marketOf(el, t) });
+    return (el.__acc = { sport: sport || '', logos: codes ? logoLine(codes[1], codes[2]) : '', plain: codes ? codes[1] + ' @ ' + codes[2] : (sport || ''), when: when, market: marketOf(el, t), team: trendTeam(el) });
   }
   // the market a Premium card shows (segment and bet type, never the side): "1H O/U", "1Q ATS"
   var SEG = { '1p': '1P', '1q': '1Q', '1h': '1H', '2h': '2H', f5: 'F5', '1i': '1st Inn', game: 'Game', fg: 'Game' };
@@ -226,12 +241,12 @@
   function marketOf(el, t) {
     var seg = SEG[(el.getAttribute('data-seg') || '').toLowerCase()], mk = MKT[(el.getAttribute('data-mk') || '').toLowerCase()];
     if (seg && mk) return seg + ' ' + mk;
-    var lab = el.querySelector('.tt-mkt, .mt-ghead .t-label');
+    var lab = el.querySelector('.tt-mkt, .mt-ghead .t-label, .lt-tag');
     if (lab && lab.textContent.trim()) return lab.textContent.trim();
-    var m = String(t || '').match(/(1P|1Q|1H|2H|F5|Game)\b\s*(Over|Under|Total|O\/U|ATS|Cover|No cover|Spread|ML|Win|BTTS)?/i);   // case-blind: some labels are upper case on screen
+    var m = String(t || '').match(/(1P|1Q|1H|2H|F5|Game)\b\s*(Over|Under|Total|O\/U|ATS|Cover|No cover|Spread|Puck Line|Run Line|ML|Win|BTTS)?/i);   // case-blind: some labels are upper case on screen
     if (!m) return '';
     var w = (m[2] || '').toLowerCase();
-    return (/game/i.test(m[1]) ? 'Game' : m[1].toUpperCase()) + (/over|under|total|o\/u/.test(w) ? ' O/U' : /ats|cover|spread/.test(w) ? ' ATS' : /ml|win/.test(w) ? ' ML' : w === 'btts' ? ' BTTS' : '');
+    return (/game/i.test(m[1]) ? 'Game' : m[1].toUpperCase()) + (/over|under|total|o\/u/.test(w) ? ' O/U' : /ats|cover|spread/.test(w) ? ' ATS' : /puck line/.test(w) ? ' Puck Line' : /run line/.test(w) ? ' Run Line' : /ml|win/.test(w) ? ' ML' : w === 'btts' ? ' BTTS' : '');
   }
   // a locked card's time with its day, always: "Sun · 1:00 PM ET" (Chris, Dec 2)
   var DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -260,22 +275,33 @@
   function fill(s, noun, team) {
     return String(s || '').replace(/\{noun\}/g, noun).replace(/\{team\}/g, team || '').replace(/\s{2,}/g, ' ').trim();
   }
-  function headHtml(el, end) {
-    var i = cardInfo(el);
-    var left = i.logos ? i.logos : sportIcon(i.sport) + '<span>' + esc(i.sport) + '</span>';   // the matchup alone: no sport ball (Chris, Dec 2)
-    return '<div class="acc-hd"><span class="acc-hd-match">' + left + '</span><span class="acc-hd-end">' + end + '</span></div>';
+  // a locked card's layout (Chris, Dec 2): streaks and League Trends show the market top left;
+  // Team Trends the one team; picks and Matchup Trends the matchup, the market under it
+  function layoutOf(el, kind) {
+    var dk = el.getAttribute('data-kind');
+    if (/streaks/.test(kind) || kind === 'sport.trends.league' || dk === 'league') return 'mk';
+    if (kind === 'sport.trends.team' || dk === 'team' || el.classList.contains('tt-card')) return 'team';
+    return 'match';
+  }
+  function chipHtml(c) { return c ? '<span class="acc-chip">' + esc(c) + '</span>' : ''; }
+  // header (left: market, team or matchup; right: day and time), then the teaser
+  function headHtml(el, kind) {
+    var i = cardInfo(el), lay = layoutOf(el, kind), chip = chipOf(i.market), left = '', top = false;
+    if (lay === 'team' && i.team) left = '<span class="acc-tm">' + findLogo(i.team) + '<span>' + esc(i.team) + '</span></span>';
+    else if (lay !== 'mk') left = i.logos;
+    if (!left) { left = chipHtml(chip); top = true; }   // no matchup to show: the market goes top left
+    return '<div class="acc-hd"><span class="acc-hd-match">' + left + '</span><span class="acc-hd-end">' + esc(whenLine(i.when)) + '</span></div>' +
+      (top || !chip ? BLUR : '<div class="acc-mk">' + chipHtml(chip) + BLUR + '</div>');
   }
   // a locked card's face, from config "copy" (one place for every word); no real locked content
   function faceHtml(el, slot, kind) {
-    var C = CFG.copy || {}, noun = wordOf(kind), i = cardInfo(el), time = esc(i.when || ''), body;
+    var C = CFG.copy || {}, body;
     if (slot.kind === 'free-cta') {
-      body = headHtml(el, time) + BLUR + '<div class="acc-act"><span class="acc-act-l">' + esc(C.freeCard.label) + '</span>' +
+      body = headHtml(el, kind) + '<div class="acc-act"><span class="acc-act-l">' + esc(C.freeCard.label) + '</span>' +
         '<a class="acc-b ' + (slot.emphasis === 'primary' ? 'acc-b-free' : 'acc-b-free-outline') + '" href="' + esc(route('register')) + '">' + esc(C.freeCard.cta) + '</a></div>';
     } else {   // a locked Premium card, guest (prem-ghost) or free (prem-card): one design (Chris, Dec 2)
-      var J = C.premJoin || {}, chip = chipOf(i.market);
-      body = headHtml(el, esc(whenLine(i.when))) +
-        '<div class="acc-mk">' + (chip ? '<span class="acc-chip">' + esc(chip) + '</span>' : '') + BLUR + '</div>' +
-        '<div class="acc-act"><span class="acc-act-l acc-prem-l">' + LOCK + esc(C.premGhost.label) + '</span>' +
+      var J = C.premJoin || {};
+      body = headHtml(el, kind) + '<div class="acc-act"><span class="acc-act-l acc-prem-l">' + LOCK + esc(C.premGhost.label) + '</span>' +
         '<a class="acc-b acc-b-join" href="' + esc(route(slot.kind === 'prem-ghost' ? 'register' : 'pricing')) + '" aria-label="' + esc(J.aria) + '">' + WATCH + '<span>' + esc(J.cta) + '</span></a></div>';
     }
     return '<div class="acc-face" data-key="' + slot.kind + slot.emphasis + '">' + body + '</div>';

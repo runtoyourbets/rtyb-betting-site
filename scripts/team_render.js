@@ -181,7 +181,7 @@
       var g = nx.g, chip = g.state === 'in' && R.SHOW_LIVE ? R.liveText(g) : R.dayChip(g.start, nx.d);
       var where = [g.ven, (g.tv || []).join(', ')].filter(Boolean).join(' · ');
       var u = R.pairUrl(ctx, g.away, g.home);
-      cards.push('<div class="mx-card tp2-gc"><div class="tp2-gh"><h3 class="mx-h3">Next Game</h3><span class="mx-chip">' + esc(chip) + '</span></div>' + matchupLine(ctx, g) +
+      cards.push('<div class="mx-card tp2-gc tp2-next"><div class="tp2-gh"><h3 class="mx-h3">Next Game</h3><span class="mx-chip">' + esc(chip) + '</span></div>' + matchupLine(ctx, g) +
         (where ? '<p class="mx-sub">' + esc(where) + '</p>' : '') + gameGrid(ctx, nx, slug, 'next') +
         (u ? '<p class="mx-link"><a class="mu-link" href="' + u + '">Matchup</a></p>' : '') + '</div>');
     } else {

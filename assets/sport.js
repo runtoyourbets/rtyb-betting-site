@@ -992,6 +992,7 @@
   }
   // LEADERS (desktop): a card per market, Hottest / Coldest Last 10, Longest Active Streaks
   function tlLeaders(byTeam, k, pills) {
+    var TL_TOP = 5;   // the Teams index Leaders: top 5 a card (Chris, Dec 2: fill the desktop column)
     var cards = pills || (periodFamily() ? tmMarkets() : tmMarkets(k));
     if (D.sportType === 'baseball') {
       var order = { ml: 0, ats: 1, rfi: 2, total: 3 };
@@ -1019,7 +1020,7 @@
       function rate(a) { return p.m === 'btts' ? (a.w + a.l ? a.l / (a.w + a.l) : null) : a.pct; }   // BTTS No
       list = list.filter(function(x) { return byU ? x.a.priced : rate(x.a) != null; });
       list.sort(function(x, y) { return byU ? y.a.units - x.a.units : rate(y.a) - rate(x.a) || y.a.gp - x.a.gp; });
-      return card(title, list.slice(0, 3).map(function(x, i) {
+      return card(title, list.slice(0, TL_TOP).map(function(x, i) {
         return row(i, x.s, byU ? tmUnits(x.a) : tmPct(rate(x.a)) + ' <span class="tll-sub">(' + (p.m === 'btts' ? x.a.l + '-' + x.a.w : tpRec(x.a, p.m)) + ')</span>');
       }));
     }).join('');
@@ -1027,8 +1028,8 @@
     var p0 = cards[0];
     var l10 = slugs.map(function(s) { var a = agg(s, p0); return { s: s, x: tlL10(a.seq), gp: a.gp }; })
       .filter(function(x) { return x.gp >= TL_LEAD_MIN && x.x.v != null; });
-    var hot = l10.slice().sort(function(a, b) { return (b.x.w - b.x.l) - (a.x.w - a.x.l); }).slice(0, 3);
-    var cold = l10.slice().sort(function(a, b) { return (a.x.w - a.x.l) - (b.x.w - b.x.l); }).slice(0, 3);
+    var hot = l10.slice().sort(function(a, b) { return (b.x.w - b.x.l) - (a.x.w - a.x.l); }).slice(0, TL_TOP);
+    var cold = l10.slice().sort(function(a, b) { return (a.x.w - a.x.l) - (b.x.w - b.x.l); }).slice(0, TL_TOP);
     var l10Name = tpName(p0);
     out += card('Hottest Last 10 · ' + l10Name, hot.map(function(x, i) { return row(i, x.s, tlL10Txt(x.x, p0.m)); }));
     out += card('Coldest Last 10 · ' + l10Name, cold.map(function(x, i) { return row(i, x.s, tlL10Txt(x.x, p0.m)); }));
@@ -1044,7 +1045,7 @@
       if (best) runs.push(best);
     });
     runs.sort(function(a, b) { return b.run.n - a.run.n; });
-    out += card('Longest Active Streaks', runs.slice(0, 3).map(function(x, i) {
+    out += card('Longest Active Streaks', runs.slice(0, TL_TOP).map(function(x, i) {
       return row(i, x.s, tlStreak(x.run, x.p.m) + ' <span class="tll-sub">' + esc(tpName(x.p)) + '</span>');
     }));
     if (!out) out = '<p class="tl-small">A team needs ' + TL_LEAD_MIN + ' games to make a Leaders card.</p>';
@@ -1283,7 +1284,7 @@
     // NEXT GAME: title bar, both teams, venue + TV, the best price per market
     function nextHtml() {
       if (off) return '';   // between seasons: the one season card (marketsHtml)
-      if (!next) return tmSection('Next Game', emptyNote('No upcoming game scheduled.'));
+      if (!next) return tmSection('Next Game', emptyNote('No upcoming game scheduled.'), 'tp-next');
       var g = next, day = gameDay(g);
       var when = day === todayET() ? 'Today' : wdDate(g);
       var where = [g.ven, (g.tv || []).join(', ')].filter(Boolean).map(esc).join(' &middot; ');
@@ -1296,7 +1297,7 @@
         '<div class="tp-ng">' + teams + (where ? '<p class="tp-where">' + where + '</p>' : '') + startersLine(g, true) + '</div>' +
         '<div id="tpOdds">' + oddsBlocks(g, null, null) + '</div>' +
         '<div class="fr-links">' + (h2hUrl(g.away, g.home) ? '<a class="mu-link" href="' + h2hUrl(g.away, g.home) + '">Matchup</a>' : '') +
-        '<a class="fr-more" href="' + href + '">All odds for this game &rarr;</a></div></div>');
+        '<a class="fr-more" href="' + href + '">All odds for this game &rarr;</a></div></div>', 'tp-next');
     }
     // the team's side in a market: its own (ML, spread, 3-way), else the
     // side its season leans to (Over / Under, BTTS Yes / No, NRFI / YRFI).
