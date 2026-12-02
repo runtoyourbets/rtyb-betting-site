@@ -1692,13 +1692,14 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-02T03:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Over",
     "Rider",
     "Spot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "ncaab|401918077|1h|total|hi": {
    "against": 0,

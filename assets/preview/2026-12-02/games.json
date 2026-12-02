@@ -176,17 +176,17 @@
    },
    {
     "label": "NCAAB · Massachusetts at Eastern Michigan · 6:30 PM ET",
-    "trends": 8,
+    "trends": 9,
     "value": "ncaab:401911037"
    },
    {
     "label": "NCAAB · Minnesota at Michigan State · 6:30 PM ET",
-    "trends": 5,
+    "trends": 6,
     "value": "ncaab:401921877"
    },
    {
     "label": "NCAAB · Robert Morris at IU Indianapolis · 6:30 PM ET",
-    "trends": 4,
+    "trends": 5,
     "value": "ncaab:401919205"
    },
    {
@@ -211,12 +211,12 @@
    },
    {
     "label": "NCAAB · Ball State at Akron · 7:00 PM ET",
-    "trends": 4,
+    "trends": 5,
     "value": "ncaab:401911033"
    },
    {
     "label": "NCAAB · Bowling Green at Kent State · 7:00 PM ET",
-    "trends": 5,
+    "trends": 6,
     "value": "ncaab:401911035"
    },
    {
@@ -226,7 +226,7 @@
    },
    {
     "label": "NCAAB · Buffalo at Western Michigan · 7:00 PM ET",
-    "trends": 5,
+    "trends": 6,
     "value": "ncaab:401911036"
    },
    {
@@ -236,7 +236,7 @@
    },
    {
     "label": "NCAAB · Central Michigan at Miami (OH) · 7:00 PM ET",
-    "trends": 3,
+    "trends": 4,
     "value": "ncaab:401911034"
    },
    {
@@ -256,7 +256,7 @@
    },
    {
     "label": "NCAAB · Detroit Mercy at Purdue Fort Wayne · 7:00 PM ET",
-    "trends": 4,
+    "trends": 5,
     "value": "ncaab:401919203"
    },
    {
@@ -296,7 +296,7 @@
    },
    {
     "label": "NCAAB · Northern Kentucky at Oakland · 7:00 PM ET",
-    "trends": 3,
+    "trends": 4,
     "value": "ncaab:401919202"
    },
    {
@@ -306,7 +306,7 @@
    },
    {
     "label": "NCAAB · Saint Peter's at Manhattan · 7:00 PM ET",
-    "trends": 6,
+    "trends": 7,
     "value": "ncaab:401924780"
    },
    {
@@ -321,7 +321,7 @@
    },
    {
     "label": "NCAAB · Toledo at Ohio · 7:00 PM ET",
-    "trends": 7,
+    "trends": 8,
     "value": "ncaab:401911038"
    },
    {
@@ -341,7 +341,7 @@
    },
    {
     "label": "NCAAB · Valparaiso at UIC · 7:00 PM ET",
-    "trends": 5,
+    "trends": 6,
     "value": "ncaab:401922510"
    },
    {
@@ -351,7 +351,7 @@
    },
    {
     "label": "NCAAB · Youngstown State at Cleveland State · 7:00 PM ET",
-    "trends": 8,
+    "trends": 9,
     "value": "ncaab:401919204"
    },
    {
@@ -466,7 +466,7 @@
    },
    {
     "label": "NCAAB · Ohio State at Nebraska · 8:30 PM ET",
-    "trends": 4,
+    "trends": 5,
     "value": "ncaab:401921878"
    },
    {
@@ -531,7 +531,7 @@
    },
    {
     "label": "NCAAB · Washington at USC · 10:30 PM ET",
-    "trends": 2,
+    "trends": 3,
     "value": "ncaab:401921879"
    }
   ],
@@ -773,17 +773,17 @@
    },
    {
     "label": "Massachusetts at Eastern Michigan · 6:30 PM ET",
-    "trends": 8,
+    "trends": 9,
     "value": "ncaab:401911037"
    },
    {
     "label": "Minnesota at Michigan State · 6:30 PM ET",
-    "trends": 5,
+    "trends": 6,
     "value": "ncaab:401921877"
    },
    {
     "label": "Robert Morris at IU Indianapolis · 6:30 PM ET",
-    "trends": 4,
+    "trends": 5,
     "value": "ncaab:401919205"
    },
    {
@@ -798,12 +798,12 @@
    },
    {
     "label": "Ball State at Akron · 7:00 PM ET",
-    "trends": 4,
+    "trends": 5,
     "value": "ncaab:401911033"
    },
    {
     "label": "Bowling Green at Kent State · 7:00 PM ET",
-    "trends": 5,
+    "trends": 6,
     "value": "ncaab:401911035"
    },
    {
@@ -813,7 +813,7 @@
    },
    {
     "label": "Buffalo at Western Michigan · 7:00 PM ET",
-    "trends": 5,
+    "trends": 6,
     "value": "ncaab:401911036"
    },
    {
@@ -823,7 +823,7 @@
    },
    {
     "label": "Central Michigan at Miami (OH) · 7:00 PM ET",
-    "trends": 3,
+    "trends": 4,
     "value": "ncaab:401911034"
    },
    {
@@ -843,7 +843,7 @@
    },
    {
     "label": "Detroit Mercy at Purdue Fort Wayne · 7:00 PM ET",
-    "trends": 4,
+    "trends": 5,
     "value": "ncaab:401919203"
    },
    {
@@ -883,7 +883,7 @@
    },
    {
     "label": "Northern Kentucky at Oakland · 7:00 PM ET",
-    "trends": 3,
+    "trends": 4,
     "value": "ncaab:401919202"
    },
    {
@@ -893,7 +893,7 @@
    },
    {
     "label": "Saint Peter's at Manhattan · 7:00 PM ET",
-    "trends": 6,
+    "trends": 7,
     "value": "ncaab:401924780"
    },
    {
@@ -908,7 +908,7 @@
    },
    {
     "label": "Toledo at Ohio · 7:00 PM ET",
-    "trends": 7,
+    "trends": 8,
     "value": "ncaab:401911038"
    },
    {
@@ -928,7 +928,7 @@
    },
    {
     "label": "Valparaiso at UIC · 7:00 PM ET",
-    "trends": 5,
+    "trends": 6,
     "value": "ncaab:401922510"
    },
    {
@@ -938,7 +938,7 @@
    },
    {
     "label": "Youngstown State at Cleveland State · 7:00 PM ET",
-    "trends": 8,
+    "trends": 9,
     "value": "ncaab:401919204"
    },
    {
@@ -1008,7 +1008,7 @@
    },
    {
     "label": "Ohio State at Nebraska · 8:30 PM ET",
-    "trends": 4,
+    "trends": 5,
     "value": "ncaab:401921878"
    },
    {
@@ -1058,12 +1058,12 @@
    },
    {
     "label": "Washington at USC · 10:30 PM ET",
-    "trends": 2,
+    "trends": 3,
     "value": "ncaab:401921879"
    }
   ],
   "lead": "ncaab:401911037",
-  "motd": null
+  "motd": "ncaab:401919204"
  },
  "ncaaf": {
   "codes": [
