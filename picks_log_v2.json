@@ -399,6 +399,12 @@
    "agree": 4,
    "align": "Aligned",
    "away": "tor",
+   "close": {
+    "line": 52.5,
+    "price": -113
+   },
+   "clv": 0.0022,
+   "clv_line": 0.0,
    "date": "2026-12-01",
    "evidence": [
     "E5",
@@ -445,6 +451,12 @@
    "agree": 5,
    "align": "Mixed",
    "away": "tor",
+   "close": {
+    "line": -5.5,
+    "price": -115
+   },
+   "clv": 0.0,
+   "clv_line": 0.0,
    "date": "2026-12-01",
    "evidence": [
     "E5",
@@ -492,6 +504,11 @@
    "agree": 4,
    "align": "Aligned",
    "away": "tor",
+   "close": {
+    "line": null,
+    "price": -205
+   },
+   "clv": 0.0,
    "date": "2026-12-01",
    "evidence": [
     "E1",
