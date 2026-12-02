@@ -4248,6 +4248,15 @@
   .pg-bar { display: flex; flex-wrap: wrap; gap: 8px; }
   .pg-bar [hidden] { display: none; }
   /* Free on phones: one sticky Go Premium bar above the tab bar */
+  /* the action gate (Phase 5): a popover by the control; a bottom sheet on phones */
+  .acc-ag { position: absolute; z-index: 70; width: min(340px, calc(100vw - 24px)); display: flex; flex-direction: column; align-items: stretch; gap: 10px; padding: 18px; text-align: left; background: var(--panel); border: 2px solid var(--free); border-radius: 14px; box-shadow: 0 0 0 4px var(--free-glow), 0 12px 32px rgba(0, 0, 0, 0.25); }
+  .acc-ag-t { margin: 0; padding-right: 32px; font-family: var(--ff-display); font-size: var(--fs-gate-panel); font-weight: var(--fw-section); line-height: 1.05; letter-spacing: 0.02em; text-transform: uppercase; color: var(--text); }
+  .acc-ag-x { position: absolute; top: 10px; right: 10px; }
+  .acc-ag-sheet { position: fixed; left: 0; right: 0; bottom: 0; width: auto; padding: 12px 20px calc(20px + env(safe-area-inset-bottom)); border-width: 2px 0 0; border-radius: 18px 18px 0 0; box-shadow: 0 -12px 32px rgba(0, 0, 0, 0.25); }
+  .acc-ag-sheet .acc-ag-x { top: 16px; }
+  .acc-ag-grab { align-self: center; width: 40px; height: 4px; margin-bottom: 4px; border-radius: 2px; background: var(--card-border); }
+  .acc-ag-scrim { position: fixed; inset: 0; z-index: 69; background: var(--overlay); }
+  .acc-ag-later { align-self: center; min-height: var(--btn-h); padding: 0 16px; border: 0; background: none; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-team); color: var(--text-muted); cursor: pointer; }
   .acc-sticky { display: none; }
   @media (max-width: 640px) {
     .acc-sticky { display: flex; position: fixed; left: 0; right: 0; bottom: calc(60px + env(safe-area-inset-bottom)); z-index: 47; align-items: center; gap: 12px; padding: 10px 16px; background: var(--panel); border-top: 2px solid var(--prem-border); box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.08); }
