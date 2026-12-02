@@ -196,12 +196,12 @@
    },
    {
     "label": "NBA · Denver Nuggets at Philadelphia 76ers · 7:00 PM ET",
-    "trends": 30,
+    "trends": 29,
     "value": "nba:401910077"
    },
    {
     "label": "NBA · Memphis Grizzlies at Detroit Pistons · 7:00 PM ET",
-    "trends": 26,
+    "trends": 27,
     "value": "nba:401910076"
    },
    {
@@ -396,7 +396,7 @@
    },
    {
     "label": "NBA · Indiana Pacers at Atlanta Hawks · 8:00 PM ET",
-    "trends": 13,
+    "trends": 14,
     "value": "nba:401910085"
    },
    {
@@ -566,12 +566,12 @@
   "games": [
    {
     "label": "Denver Nuggets at Philadelphia 76ers · 7:00 PM ET",
-    "trends": 30,
+    "trends": 29,
     "value": "nba:401910077"
    },
    {
     "label": "Memphis Grizzlies at Detroit Pistons · 7:00 PM ET",
-    "trends": 26,
+    "trends": 27,
     "value": "nba:401910076"
    },
    {
@@ -586,7 +586,7 @@
    },
    {
     "label": "Indiana Pacers at Atlanta Hawks · 8:00 PM ET",
-    "trends": 13,
+    "trends": 14,
     "value": "nba:401910085"
    },
    {
