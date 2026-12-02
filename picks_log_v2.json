@@ -5,6 +5,11 @@
    "agree": 6,
    "align": "Mixed",
    "away": "ind",
+   "close": {
+    "line": null,
+    "price": -120
+   },
+   "clv": -0.0344,
    "date": "2026-12-01",
    "evidence": [
     "E5",
@@ -46,6 +51,12 @@
    "agree": 5,
    "align": "Mixed",
    "away": "ind",
+   "close": {
+    "line": 57.5,
+    "price": -108
+   },
+   "clv": 0.0143,
+   "clv_line": 1.0,
    "date": "2026-12-01",
    "evidence": [
     "E4",
@@ -97,6 +108,12 @@
    "agree": 7,
    "align": "Mixed",
    "away": "mem",
+   "close": {
+    "line": 2.5,
+    "price": -115
+   },
+   "clv": 0.0,
+   "clv_line": 0.0,
    "date": "2026-12-01",
    "evidence": [
     "E1",
@@ -686,6 +703,12 @@
    "agree": 4,
    "align": "Aligned",
    "away": "pittsburgh-panthers",
+   "close": {
+    "line": 7.5,
+    "price": -110
+   },
+   "clv": 0.0,
+   "clv_line": 0.0,
    "date": "2026-12-01",
    "evidence": [
     "E1",
@@ -771,6 +794,12 @@
    "agree": 6,
    "align": "Aligned",
    "away": "richmond-spiders",
+   "close": {
+    "line": 148.5,
+    "price": -110
+   },
+   "clv": 0.0116,
+   "clv_line": 0.0,
    "date": "2026-12-01",
    "evidence": [
     "E1",
@@ -820,6 +849,12 @@
    "agree": 7,
    "align": "Aligned",
    "away": "ualbany-great-danes",
+   "close": {
+    "line": 156.5,
+    "price": -110
+   },
+   "clv": 0.0,
+   "clv_line": -4.0,
    "date": "2026-12-01",
    "evidence": [
     "E1",
@@ -918,6 +953,12 @@
    "agree": 5,
    "align": "Mixed",
    "away": "auburn-tigers",
+   "close": {
+    "line": 69.5,
+    "price": -110
+   },
+   "clv": -0.0067,
+   "clv_line": 0.0,
    "date": "2026-12-01",
    "evidence": [
     "E1",
@@ -958,6 +999,12 @@
    "agree": 4,
    "align": "Mixed",
    "away": "iowa-hawkeyes",
+   "close": {
+    "line": 2.5,
+    "price": -104
+   },
+   "clv": 0.0049,
+   "clv_line": -1.0,
    "date": "2026-12-01",
    "evidence": [
     "E1",
@@ -997,6 +1044,12 @@
    "agree": 5,
    "align": "Mixed",
    "away": "mississippi-valley-state-delta-devils",
+   "close": {
+    "line": 22.5,
+    "price": -105
+   },
+   "clv": 0.0,
+   "clv_line": 0.0,
    "date": "2026-12-01",
    "evidence": [
     "E1",
@@ -1037,6 +1090,12 @@
    "agree": 7,
    "align": "Aligned",
    "away": "little-rock-trojans",
+   "close": {
+    "line": 142.5,
+    "price": -110
+   },
+   "clv": 0.0023,
+   "clv_line": -2.0,
    "date": "2026-12-01",
    "evidence": [
     "E4",
@@ -2588,6 +2647,12 @@
    "agree": 5,
    "align": "Split",
    "away": "CGY",
+   "close": {
+    "line": 5.5,
+    "price": 100
+   },
+   "clv": -0.0025,
+   "clv_line": 0.0,
    "date": "2026-12-01",
    "evidence": [
     "E4",
@@ -2681,6 +2746,11 @@
    "agree": 4,
    "align": "Mixed",
    "away": "FLA",
+   "close": {
+    "line": null,
+    "price": 104
+   },
+   "clv": 0.0,
    "date": "2026-12-01",
    "evidence": [
     "E5",
@@ -2771,6 +2841,12 @@
    "agree": 5,
    "align": "Split",
    "away": "VAN",
+   "close": {
+    "line": 1.5,
+    "price": 135
+   },
+   "clv": -0.0093,
+   "clv_line": 0.0,
    "date": "2026-12-01",
    "evidence": [
     "E5",
