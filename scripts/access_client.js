@@ -234,7 +234,7 @@
   }
   function headHtml(el, end) {
     var i = cardInfo(el);
-    var left = i.logos ? sportIcon(i.sport) + i.logos : sportIcon(i.sport) + '<span>' + esc(i.sport) + '</span>';
+    var left = i.logos ? i.logos : sportIcon(i.sport) + '<span>' + esc(i.sport) + '</span>';   // the matchup alone: no sport ball (Chris, Dec 2)
     return '<div class="acc-hd"><span class="acc-hd-match">' + left + '</span><span class="acc-hd-end">' + end + '</span></div>';
   }
   // a locked card's face, from config "copy" (one place for every word); no real locked content
