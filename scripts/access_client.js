@@ -160,7 +160,17 @@
     var codes = t.match(/\b([A-Z][A-Z0-9&]{1,4})\s*@\s*([A-Z][A-Z0-9&]{1,4})\b/);
     return (el.__acc = { sport: sport || '', match: match, logos: codes ? logoLine(codes[1], codes[2]) : '', when: when, logo: logo });
   }
-  function wordOf(kind) { return /picks/.test(kind) ? 'pick' : /streaks/.test(kind) ? 'streak' : /matchups/.test(kind) ? 'matchup' : /odds/.test(kind) ? 'odds' : 'trend'; }
+  function wordOf(kind) { return /picks/.test(kind) ? 'pick' : /streaks/.test(kind) ? 'streak' : /matchups/.test(kind) ? 'matchup' : /odds/.test(kind) ? 'odds' : /history/.test(kind) ? 'meeting' : 'trend'; }
+  function btnLabel(need, kind) {
+    var w = wordOf(kind);
+    return need === 'free' ? 'View All ' + w.charAt(0).toUpperCase() + w.slice(1) + (w === 'odds' ? '' : 's') : 'Go Premium';
+  }
+  // a list of rows (not cards): one call to action across the section, centered (Chris, Dec 2)
+  function bandHtml(need, kind) {
+    return '<div class="acc-band" data-need="' + need + '">' + LOCK_SVG +
+      '<button type="button" class="acc-btn' + (need === 'free' ? '' : ' acc-btn-gold') + '" data-acc-open="' + (need === 'free' ? 'signup' : 'premium') + '">' +
+      btnLabel(need, kind) + '</button></div>';
+  }
   // a locked card (Chris, Dec 2): the sport's icon and name; picks and trends their matchup
   // with the team logos and time, a streak its team logo blurred; then the lock and the
   // button across the bottom. No tier pill, no badges.
@@ -183,7 +193,7 @@
       // just the lock: no text under it (Chris, Dec 2); the button says it
       '<div class="acc-face-lock" aria-label="' + (free ? 'Free ' : 'Premium ') + Wd + '">' + LOCK_SVG + '</div>' +
       '<button type="button" class="acc-face-btn' + (free ? '' : ' acc-face-btn-gold') + '" data-acc-open="' + (free ? 'signup' : 'premium') + '">' +
-      (free ? 'View Free ' : 'Unlock All ') + Wd + (w === 'odds' ? '' : 's') + '</button></div>';
+      btnLabel(need, kind) + '</button></div>';
   }
   function lockItem(el, need, withCta, kind) {
     if (isCard(el)) {
@@ -198,17 +208,18 @@
     }
     el.classList.add('acc-lock');
     el.setAttribute('data-acc-need', need);
-    var old = el.querySelector(':scope > .acc-cta, :scope > td > .acc-cta');
-    if (withCta && !old) {
-      if (el.tagName === 'TR') {
-        if (el.previousElementSibling && el.previousElementSibling.classList.contains('acc-cta-row')) return;
-        var row = document.createElement('tr');
-        row.className = 'acc-cta-row';
-        row.innerHTML = '<td colspan="99">' + cta(need) + '</td>';
-        el.parentNode.insertBefore(row, el);
-      } else el.insertAdjacentHTML('beforeend', cta(need));
+    var old = el.querySelector(':scope > .acc-cta');
+    if (old) old.remove();
+    if (withCta && el.tagName === 'TR') {
+      var pv = el.previousElementSibling;
+      if (pv && pv.classList.contains('acc-cta-row') && pv.getAttribute('data-need') === need) return;
+      if (pv && pv.classList.contains('acc-cta-row')) pv.remove();
+      var row = document.createElement('tr');
+      row.className = 'acc-cta-row';
+      row.setAttribute('data-need', need);
+      row.innerHTML = '<td colspan="99">' + bandHtml(need, kind) + '</td>';
+      el.parentNode.insertBefore(row, el);
     }
-    if (!withCta && old) old.remove();
   }
   function unlockItem(el) {
     el.classList.remove('acc-lock', 'acc-card');
@@ -220,7 +231,7 @@
   }
   function itemsOf(list) {
     return Array.prototype.filter.call(list.children, function(c) {
-      return !c.classList.contains('acc-cta') && !c.classList.contains('acc-cta-row') && !c.classList.contains('acc-face') && c.tagName !== 'BUTTON';
+      return !c.classList.contains('acc-cta') && !c.classList.contains('acc-cta-row') && !c.classList.contains('acc-band') && !c.classList.contains('acc-face') && c.tagName !== 'BUTTON';
     });
   }
   function gateLists(type) {
@@ -253,6 +264,11 @@
         list.querySelectorAll(':scope > .acc-cta-row').forEach(function(r) {
           if (!first || r.nextElementSibling !== first) r.remove();
         });
+        // a list of rows: one band across the section, right above the first locked row
+        var band = list.querySelector(':scope > .acc-band'), rows = first && !isCard(first) && first.tagName !== 'TR';
+        var need = rows ? first.getAttribute('data-acc-need') : '';
+        if (band && (!rows || band.nextElementSibling !== first || band.getAttribute('data-need') !== need)) { band.remove(); band = null; }
+        if (rows && !band) first.insertAdjacentHTML('beforebegin', bandHtml(need, kind));
       });
     });
     // a pick unlocked under one narrative is unlocked everywhere it appears
@@ -262,12 +278,8 @@
       if (!el.hidden && el.getClientRects().length) open[el.getAttribute('data-pk-id')] = 1;
     });
     document.querySelectorAll('[data-pk-id].acc-lock').forEach(function(el) { if (open[el.getAttribute('data-pk-id')]) unlockItem(el); });
-    // each list keeps one call to action, on its first locked item
-    document.querySelectorAll('.acc-lock:not(.acc-card)').forEach(function(el) {
-      var first = el.parentNode && Array.prototype.filter.call(el.parentNode.children, function(c) { return c.classList.contains('acc-lock') && !c.classList.contains('acc-card'); })[0];
-      if (first !== el) { var c = el.querySelector(':scope > .acc-cta'); if (c) c.remove(); }
-      else if (!el.querySelector(':scope > .acc-cta') && el.tagName !== 'TR') el.insertAdjacentHTML('beforeend', cta(el.getAttribute('data-acc-need')));
-    });
+    // no row keeps an old overlay (the band carries the call to action)
+    document.querySelectorAll('.acc-lock:not(.acc-card) > .acc-cta').forEach(function(c) { c.remove(); });
   }
   // whole views a free account unlocks (Due Factor, Day of Week)
   function gateViews(type) {

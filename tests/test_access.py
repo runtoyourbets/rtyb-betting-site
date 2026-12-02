@@ -32,6 +32,10 @@ class ConfigTest(unittest.TestCase):
         self.assertEqual(self.c['where']['home'], self.c['where']['hub'])   # home and the Arenas the same
         for page in ('picks', 'trends', 'streaks'):   # each index page its own rules
             self.assertTrue(self.c['where']['index:' + page])
+        # sport Streaks pages (Chris, Dec 2): Top G-F-P; In Play Today and Still Running G-F-F, rest Premium
+        self.assertEqual((L['sport.streaks.top']['guest'], L['sport.streaks.top']['free']), (1, 2))
+        for k in ('sport.streaks.inplay', 'sport.streaks.running'):
+            self.assertEqual((L[k]['guest'], L[k]['free'], L[k]['premium']), (1, 3, None))
         for page in ('matchups', 'odds', 'stats'):   # open to every state, nothing gated (Chris, Dec 2)
             self.assertEqual(self.c['where']['index:' + page], [])
         self.assertEqual((L['sport.trends.matchup']['guest'], L['sport.trends.team']['guest'], L['sport.trends.league']['guest']), (1, 1, 2))
@@ -112,9 +116,13 @@ class RowsTest(unittest.TestCase):
         js = access.script()
         # Chris, Dec 2: View Free Picks / Unlock All Picks; the sport icon and the logos; a
         # streak's logo blurred; no Free / Premium pill
-        for bit in ('acc-face', 'acc-face-btn', "'View Free '", "'Unlock All '", 'sportIcon', 'logoLine', 'acc-face-blur'):
+        for bit in ('acc-face', 'acc-face-btn', 'sportIcon', 'logoLine', 'acc-face-blur'):
             self.assertIn(bit, js)
         self.assertNotIn('acc-tier-', js)
         self.assertNotIn('Free with an account', js)            # no extra line under the title
+        self.assertIn("'View All '", js)                          # View All Streaks / Picks / Trends
+        self.assertIn("'Go Premium'", js)                         # the premium call to action
+        self.assertIn('acc-band', js)                             # rows: one centered band a section
+        self.assertNotIn("'View Free '", js)
         self.assertNotIn('acc-face-t"', js)                       # just the lock, no text under it (Chris, Dec 2)
         self.assertEqual(self.c['phone_cards'], 2)               # phones: 2 cards a row section

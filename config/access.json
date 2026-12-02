@@ -13,7 +13,10 @@
   "index.streaks": {"guest": 1, "free": 2, "premium": null},
 
   "sport.picks": {"guest": {"page": 1}, "free": 1, "premium": null, "_free": "1 per narrative; a pick unlocked under one narrative is unlocked everywhere it appears"},
-  "sport.streaks": {"guest": {"page": 1}, "free": 1, "premium": null, "_free": "1 per section"},
+  "_sport_streaks": "Sport Streaks pages (Chris, Dec 2): Top Streaks of the Day Guest - Free - Premium; In Play Today (All and Up Next) and Still Running Guest - Free - Free, the rest Premium; Season's Longest open.",
+  "sport.streaks.top": {"guest": 1, "free": 2, "premium": null},
+  "sport.streaks.inplay": {"guest": 1, "free": 3, "premium": null},
+  "sport.streaks.running": {"guest": 1, "free": 3, "premium": null},
   "sport.trends.matchup": {"guest": 1, "free": 3, "premium": null},
   "sport.trends.team": {"guest": 1, "free": 3, "premium": null},
   "sport.trends.league": {"guest": 2, "free": 4, "premium": null},
@@ -46,7 +49,7 @@
   "index:odds": [],
   "index:stats": [],
   "picks": [["sport.picks", ".pk-theme .pk-cards"]],
-  "streaks": [["sport.streaks", "#sportApp .sl-cards, #sportApp .sk-wgrid, #sportApp .sk-list"]],
+  "streaks": [["sport.streaks.top", "#sportApp .sl-cards"], ["sport.streaks.inplay", "#sportApp .sk-wgrid:not(.sk-list)"], ["sport.streaks.running", "#sportApp .sk-list.sk-wgrid"]],
   "trends": [["sport.trends.matchup", "#matchup-trends .mt-grid"], ["sport.trends.team", "#team-trends .tt-cards"], ["sport.trends.league", "#league-trends .tr-cards"]],
   "team": [["team.streaks", "#tp-streaks .mx-list"], ["team.trends", "#tp-streaks .tt-cards, #sportApp .tt-cards"]],
   "h2h": [["h2h.streaks", "#mx-streaks .mx-list"], ["h2h.history", "#mx-h2h tbody"], ["h2h.trends", "#mx-trends .tt-cards, #mx-trends .mx-ltgrid, #mx-trends .mx-lgrid"]]
