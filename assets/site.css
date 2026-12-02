@@ -4237,6 +4237,18 @@
   .acc-perks { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; text-align: left; font-family: var(--ff-body); font-size: var(--fs-gate-body); font-weight: var(--fw-body); color: var(--text); }
   .acc-perks li { display: flex; align-items: center; gap: 8px; }
   .acc-perks svg { flex: none; color: var(--premium-ink); }
+  /* a content gate: a whole section a state needs (skeleton behind one panel) */
+  .acc-cg-off { display: none !important; }
+  .acc-cg-wrap { position: relative; min-height: 360px; border: 1px solid var(--card-border); border-radius: var(--card-radius); background: var(--panel); overflow: hidden; }
+  .acc-cg-behind { display: flex; flex-direction: column; gap: 12px; padding: 16px; filter: blur(2px); opacity: 0.5; }
+  .acc-sk { height: 30px; border-radius: 8px; background: var(--cell); }
+  .acc-panel-icon { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--prem-tint); color: var(--premium-ink); }
+  .acc-panel[data-tier="free"] .acc-panel-icon { background: var(--free-tint); color: var(--free); }
+  .acc-li { list-style: none; }
+  /* the shared pager: 3 at a time, More / Less (Chris, Dec 2) */
+  [data-pg-off] { display: none !important; }
+  .pg-bar { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pg-bar [hidden] { display: none; }
   /* Free on phones: one sticky Go Premium bar above the tab bar */
   .acc-sticky { display: none; }
   @media (max-width: 640px) {
