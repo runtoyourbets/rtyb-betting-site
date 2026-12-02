@@ -166,6 +166,11 @@
   var CHECK = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
   var LOCK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
   var BLUR = '<span class="acc-blur-bar" aria-hidden="true"></span>';
+  // the stopwatch from the logo, one colour (currentColor) for the JOIN RTYB button
+  var WATCH = '<svg class="acc-watch" width="24" height="24" viewBox="3 19 54 58" fill="none" stroke="currentColor" aria-hidden="true">' +
+    '<rect x="25" y="21" width="10" height="6" rx="2" fill="currentColor" stroke="none"/><line x1="45.8" y1="36.2" x2="48.9" y2="33.1" stroke-width="4" stroke-linecap="round"/>' +
+    '<circle cx="30" cy="52" r="22" stroke-width="4.5"/><path d="M30 52 L30 36 A16 16 0 0 1 43.9 44.0 Z" fill="currentColor" stroke="none" opacity=".4"/>' +
+    '<line x1="30" y1="52" x2="40.8" y2="43" stroke-width="4" stroke-linecap="round"/><circle cx="30" cy="52" r="3.5" fill="currentColor" stroke="none"/></svg>';
   function isCard(el) {
     return el.tagName !== 'TR' && /(^|\s)(st-card|tr-card|pk-card|mt-game|mx-card|tt-card|ht-card)(\s|$)/.test(el.className);
   }
@@ -228,6 +233,29 @@
     var w = (m[2] || '').toLowerCase();
     return (/game/i.test(m[1]) ? 'Game' : m[1].toUpperCase()) + (/over|under|total|o\/u/.test(w) ? ' O/U' : /ats|cover|spread/.test(w) ? ' ATS' : /ml|win/.test(w) ? ' ML' : w === 'btts' ? ' BTTS' : '');
   }
+  // a locked card's time with its day, always: "Sun · 1:00 PM ET" (Chris, Dec 2)
+  var DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  function dayOf(off) {
+    var q = (location.search.match(/[?&]date=(\d{4})-(\d{2})-(\d{2})/) || []), d;
+    if (q[1]) d = new Date(Date.UTC(+q[1], +q[2] - 1, +q[3]));
+    else { var et = new Date().toLocaleDateString('en-US', { timeZone: 'America/New_York' }).split('/'); d = new Date(Date.UTC(+et[2], +et[0] - 1, +et[1])); }
+    return DAYS[(d.getUTCDay() + (off || 0)) % 7];
+  }
+  function whenLine(w) {
+    w = String(w || '').trim();
+    var t = (w.match(/\d{1,2}:\d{2}\s?[AP]M/) || [])[0];
+    if (!t) return w;
+    var day = (w.match(/\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun)\b/) || [])[1] || dayOf(/Tomorrow/.test(w) ? 1 : 0);
+    return day + ' · ' + t.replace(/\s?([AP]M)/, ' $1') + ' ET';
+  }
+  // the market chip: the segment and the bet type in words ("1H SPREAD", "TOTAL", "MONEYLINE")
+  var CHIP = { 'O/U': 'Total', ATS: 'Spread', ML: 'Moneyline' };
+  function chipOf(m) {
+    var p = String(m || '').split(' '), last = p[p.length - 1];
+    if (CHIP[last]) p[p.length - 1] = CHIP[last];
+    if (p[0] === 'Game' && p.length > 1) p.shift();
+    return p.join(' ');
+  }
   function wordOf(kind) { return /picks/.test(kind) ? 'pick' : /streaks/.test(kind) ? 'streak' : /history/.test(kind) ? 'meeting' : 'trend'; }
   function fill(s, noun, team) {
     return String(s || '').replace(/\{noun\}/g, noun).replace(/\{team\}/g, team || '').replace(/\s{2,}/g, ' ').trim();
@@ -243,13 +271,12 @@
     if (slot.kind === 'free-cta') {
       body = headHtml(el, time) + BLUR + '<div class="acc-act"><span class="acc-act-l">' + esc(C.freeCard.label) + '</span>' +
         '<a class="acc-b ' + (slot.emphasis === 'primary' ? 'acc-b-free' : 'acc-b-free-outline') + '" href="' + esc(route('register')) + '">' + esc(C.freeCard.cta) + '</a></div>';
-    } else if (slot.kind === 'prem-card') {
-      body = headHtml(el, time) + '<div class="acc-mk">' + (i.market ? '<strong>' + esc(i.market) + '</strong>' : '') + BLUR + '</div>' +
-        '<div class="acc-act"><span class="acc-act-l acc-prem-l">' + LOCK + esc(fill(C.premCard.label, noun)) + '</span>' +
-        '<a class="acc-b acc-b-prem" href="' + esc(route('pricing')) + '">' + esc(C.premCard.cta) + '</a></div>';
-    } else {   // prem-ghost: the whole card is the link
-      body = '<a class="acc-ghost-link" href="' + esc(route('pricing')) + '" aria-label="' + esc((i.plain || noun) + ' - ' + C.premGhost.label) + '">' +
-        headHtml(el, LOCK + esc(C.premGhost.label)) + BLUR + '</a>';
+    } else {   // a locked Premium card, guest (prem-ghost) or free (prem-card): one design (Chris, Dec 2)
+      var J = C.premJoin || {}, chip = chipOf(i.market);
+      body = headHtml(el, esc(whenLine(i.when))) +
+        '<div class="acc-mk">' + (chip ? '<span class="acc-chip">' + esc(chip) + '</span>' : '') + BLUR + '</div>' +
+        '<div class="acc-act"><span class="acc-act-l acc-prem-l">' + LOCK + esc(C.premGhost.label) + '</span>' +
+        '<a class="acc-b acc-b-join" href="' + esc(route(slot.kind === 'prem-ghost' ? 'register' : 'pricing')) + '" aria-label="' + esc(J.aria) + '">' + WATCH + '<span>' + esc(J.cta) + '</span></a></div>';
     }
     return '<div class="acc-face" data-key="' + slot.kind + slot.emphasis + '">' + body + '</div>';
   }

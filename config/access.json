@@ -48,6 +48,7 @@
   "freeCard": {"label": "Free with an account", "cta": "Join free"},
   "premGhost": {"label": "Premium"},
   "premCard": {"label": "Premium {noun}", "cta": "Unlock"},
+  "premJoin": {"_about": "The locked Premium card's button, guest and free (Chris, Dec 2). JOIN RTYB is the one approved exception to writing the full name; the aria-label says it in full. Guests go to register, free accounts to pricing.", "cta": "JOIN RTYB", "aria": "Join Run To Your Bets"},
   "premStrip": {"title": "More {noun}s today", "body": "Premium unlocks every {noun}, every day.", "cta": "Check out Premium →"},
   "paywall": {"title": "More {noun}s today", "perks": ["Every pick, trend and streak, unlocked", "Segment filters and sorting"], "cta": "Go Premium →", "secondary": "Compare plans"},
   "stickyBar": {"text": "Unlock every {noun}", "cta": "Go Premium →"},

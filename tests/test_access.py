@@ -132,7 +132,7 @@ class RowsTest(unittest.TestCase):
         # gated content v2 (Chris, Dec 2): compact locked cards (header, a blurred line, one action),
         # a guest's Premium ghosts and strip, a free account's paywall panel and sticky bar
         js = access.script()
-        for bit in ('acc-face', 'acc-ghost-link', 'acc-strip', 'acc-paywall', 'acc-inline', 'accSticky', 'sportIcon', 'logoLine', 'slotFor', 'accBanner'):
+        for bit in ('acc-face', 'acc-b-join', 'acc-chip', 'whenLine', 'acc-strip', 'acc-paywall', 'acc-inline', 'accSticky', 'sportIcon', 'logoLine', 'slotFor', 'accBanner'):
             self.assertIn(bit, js)
         self.assertNotIn('acc-tier-', js)          # no pills or badges
         self.assertNotIn('.tw-main', js)           # the preview never copies the card's own content
@@ -144,6 +144,8 @@ class RowsTest(unittest.TestCase):
         cp = self.c['copy']
         self.assertEqual(cp['freeCard']['cta'], 'Join free')
         self.assertEqual(cp['premCard']['cta'], 'Unlock')
+        # the locked Premium card's button (Chris, Dec 2): JOIN RTYB, the one exception; aria in full
+        self.assertEqual((cp['premJoin']['cta'], cp['premJoin']['aria']), ('JOIN RTYB', 'Join Run To Your Bets'))
         self.assertEqual(cp['paywall']['cta'], 'Go Premium →')
         self.assertEqual(cp['banner']['guest']['lead'], "You're seeing a preview.")
         self.assertEqual(cp['banner']['free']['lead'], "You're on Free.")
