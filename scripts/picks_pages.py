@@ -73,14 +73,29 @@ def slug(t):
     return t.lower().replace(' ', '-')
 
 
-def todays(log, now_utc):
-    """{sport: [lean]} posted for games still to start, strongest first."""
-    out = {}
+def todays(log, now_utc, S=None):
+    """{sport: [lean]}: today's leans, strongest first, kept all day (Chris, Dec 1: a game
+    that starts stays, at the bottom). Daily sports: the index day (6 AM to 6 AM ET);
+    football: this week's games (S, front.load). Without S, only games still to start."""
+    import hub
+    out, day = {}, front.index_day(now_utc)
     stamp = now_utc.strftime('%Y-%m-%dT%H:%M')
+    week = {}
+    for sport in (S or {}).values():
+        if sport.weekly:
+            w = hub.current_week(sport.doc)
+            week[sport.key] = {str(g['id']) for _, g in hub.all_games(sport.doc) if w and g.get('wk') == w['key']}
     for p in (log or {}).get('picks', {}).values():
-        if not p.get('says') or (p.get('start') or '')[:16] <= stamp or p.get('status') not in ('pending', None):
+        if not p.get('says') or p.get('status') == 'NA':
             continue
-        out.setdefault(p['sport'], []).append(p)
+        if p['sport'] in week:
+            keep = p['game'] in week[p['sport']]
+        elif S is not None and p['sport'] in {s.key for s in S.values()}:
+            keep = p.get('date') == day
+        else:
+            keep = (p.get('start') or '')[:16] > stamp and p.get('status') in ('pending', None)
+        if keep:
+            out.setdefault(p['sport'], []).append(p)
     for xs in out.values():
         xs.sort(key=lambda p: (-p['net'], -p['agree'], p.get('start') or '', p['id']))
     return out
@@ -142,18 +157,28 @@ def by_time(xs):
     return sorted(xs, key=lambda p: (p.get('start') or '', -p['net'], p['id']))
 
 
+def started(p, now_utc):
+    return bool(p.get('start')) and p['start'][:16] <= now_utc.strftime('%Y-%m-%dT%H:%M')
+
+
+def tags_of(p):
+    """The play's narratives that still exist (a pick posted earlier may carry Spot)."""
+    return [t for t in p.get('tags') or [] if t in THEME_ICON and t != 'Stacked']
+
+
 def stacked(p):
-    return len(p.get('tags') or []) >= STACKED
+    return len(tags_of(p)) >= STACKED
 
 
 def narratives(p):
     """The play's narratives: Stacked (4+) first, then its own (Chris, Dec 1)."""
-    return (['Stacked'] if stacked(p) else []) + list(p.get('tags') or [])
+    return (['Stacked'] if stacked(p) else []) + tags_of(p)
 
 
-def by_stack(xs):
-    """Stacked plays first, then the rest; each in start order (Chris, Dec 1)."""
-    return sorted(xs, key=lambda p: (not stacked(p), p.get('start') or '', -p['net'], p['id']))
+def by_stack(xs, now_utc):
+    """Games still to start on top, started ones at the bottom (Chris, Dec 1); then Stacked
+    plays first; each in start order."""
+    return sorted(xs, key=lambda p: (started(p, now_utc), not stacked(p), p.get('start') or '', -p['net'], p['id']))
 
 
 # a sentence of the lead narrative's own kind goes first
@@ -301,14 +326,16 @@ def card(sport, p, root, lead=None, hidden=False):
             '</div>')
 
 
-def sport_body(sport, leans, root='../../'):
+def sport_body(sport, leans, root='../../', now_utc=None):
     """/{sport}/picks/: All | Segment, then the Segment and Market pills (Segment mode),
     the theme pills with their counts (one theme at a time), then its leans (3, then More).
     Like the Trends pills, without Sort or Home / Away (Chris, Dec 1)."""
     if not leans:
         return f'<div class="pk"><p class="fr-empty">No {esc(sport.label)} leans for {"this week" if sport.weekly else "today"} yet.</p></div>'
     # each narrative: its strongest leans (Stacked first, then the most points), up to per_theme
-    themes = [(t, i, sorted([p for p in leans if t in narratives(p)], key=lambda p: (not stacked(p), -p['net'], p['id']))[:PER_THEME])
+    now_utc = now_utc or datetime.now(timezone.utc)
+    # games still to start first, so the cap keeps them over ones already played
+    themes = [(t, i, sorted([p for p in leans if t in narratives(p)], key=lambda p: (started(p, now_utc), not stacked(p), -p['net'], p['id']))[:PER_THEME])
               for t, i in THEMES]
     themes = [x for x in themes if x[2]]
     order = [x['key'] for x in sport.sp['segments'] if x['key'] != 'game'] + ['game']
@@ -332,7 +359,7 @@ def sport_body(sport, leans, root='../../'):
                 slug(themes[0][0]), 'Theme')
     secs = ''
     for t, i, xs in themes:
-        cards = ''.join(card(sport, p, root, lead=t) for p in by_stack(xs))   # Stacked, then start order (Chris, Dec 1)
+        cards = ''.join(card(sport, p, root, lead=t) for p in by_stack(xs, now_utc))   # Stacked, then start order (Chris, Dec 1)
         secs += (f'<section class="pk-theme" data-theme="{slug(t)}"><h2 class="pk-th">{i} {esc(t)}</h2>'
                  f'<p class="tp-sub pk-def">{esc(theme_def(t, sport.key))}</p><div class="tr-cards pk-cards">{cards}</div>'
                  f'<button type="button" class="tr-more" data-pk-more hidden>More</button></section>')
@@ -341,19 +368,28 @@ def sport_body(sport, leans, root='../../'):
             f'{secs}<p class="fr-empty pk-none" hidden>No leans here.</p></div>{PICKS_JS}')
 
 
-def index_leans(leans):
+def index_leans(leans, now_utc=None):
     """The index's leans for a sport (Chris, Dec 1): [(narrative, lean)], the strongest lean
     (Stacked first) from each of the first 3 narratives that have one, never two from the
     same game (so never the same team)."""
+    now_utc = now_utc or datetime.now(timezone.utc)
     out, teams = [], set()
-    leans = sorted(leans, key=lambda p: (not stacked(p), -p['net'], p['id']))
+    ahead = sorted([p for p in leans if not started(p, now_utc)], key=lambda p: (not stacked(p), -p['net'], p['id']))
     for t, _ in THEMES:
-        p = next((p for p in leans if t in narratives(p) and p['away'] not in teams and p['home'] not in teams), None)
+        p = next((p for p in ahead if t in narratives(p) and p['away'] not in teams and p['home'] not in teams), None)
         if p:
             out.append((t, p))
             teams |= {p['away'], p['home']}
         if len(out) == INDEX_LEANS:
-            break
+            return out
+    # fewer than 3 still to start: the latest games already under way fill in, so the
+    # index keeps 3 until the day flips (Chris, Dec 1: "10:00, 10:30, 11:00")
+    for p in sorted([p for p in leans if started(p, now_utc)], key=lambda p: (p.get('start') or '', p['id']), reverse=True):
+        if p['away'] not in teams and p['home'] not in teams and narratives(p):
+            out.append((narratives(p)[0], p))
+            teams |= {p['away'], p['home']}
+            if len(out) == INDEX_LEANS:
+                break
     return out
 
 
@@ -361,12 +397,12 @@ def index_body(S, leans, now_utc, root='../'):
     """/picks/: per sport, one lean from each of its first 3 themes, then More {Sport} Picks."""
     out = ''
     for sport in S.values():
-        xs = sorted(index_leans(leans.get(sport.key) or []), key=lambda x: (x[1].get('start') or '', x[1]['id']))
+        xs = sorted(index_leans(leans.get(sport.key) or [], now_utc), key=lambda x: (x[1].get('start') or '', x[1]['id']))
         inner = (f'<div class="tr-cards pk-cards">{"".join(card(sport, p, root, lead=t) for t, p in xs)}</div>' if xs
                  else f'<p class="fr-empty">No {esc(sport.label)} leans for {"this week" if sport.weekly else "today"} yet.</p>')
         out += front.index_section(sport, inner, f'{root}{sports.picks_path(sport.sp).lstrip("/")}', f'More {esc(sport.label)} Picks')
     day = front.index_day(now_utc)
-    return (f'<div class="ix" id="ix-top"><div class="ix-head"><h1>{esc(sports.CROSS_WORDS)} Picks</h1><span class="sl-date">{esc(front.day_label(day))}</span></div>'
+    return (f'<div class="ix" id="ix-top"><div class="ix-head"><h1>{esc(sports.CROSS_WORDS)} Picks</h1><span class="sl-date">{esc(front.day_label(day))}</span>{front.ix_sub("picks")}</div>'
             f'{out}</div>')
 
 

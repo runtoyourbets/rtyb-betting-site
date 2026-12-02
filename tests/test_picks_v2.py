@@ -225,3 +225,40 @@ class BadgesTest(unittest.TestCase):
              'tags': ['Over', 'Due', 'Fresh', 'Road Weary'], 'says': ['TB has gone Over in the 1st period in 19 of 26 this season (73%).']}
         self.assertIn('pk-nar', picks_pages.card(S, p, '', lead='Stacked'))
         self.assertNotIn('pk-nar', picks_pages.card(S, p, '', lead='Over'))
+
+
+class AllDayTest(unittest.TestCase):
+    """Chris, Dec 1: games don't drop off. The sport pages put started games at the bottom;
+    the index keeps 3 a sport, the latest started games filling in late at night."""
+
+    def lean(self, i, start, a, h, tags=('Over', 'Hot')):
+        return {'id': i, 'sport': 'nhl', 'game': i, 'date': '2026-12-01', 'start': start, 'away': a, 'home': h,
+                'tags': list(tags), 'net': 5, 'agree': 2, 'status': 'pending', 'says': ['x']}
+
+    def test_started_games_stay_for_the_day(self):
+        import picks_pages
+        from datetime import datetime, timezone
+
+        class Sp:
+            key, weekly, doc = 'nhl', False, {}
+        now = datetime(2026, 12, 2, 4, 0, tzinfo=timezone.utc)   # 11 PM ET, Dec 1
+        log = {'picks': {'a': self.lean('a', '2026-12-02T00:00Z', 'x', 'y'),
+                         'b': dict(self.lean('b', '2026-12-02T03:30Z', 'p', 'q'), status='W'),
+                         'c': dict(self.lean('c', '2026-11-30T00:00Z', 'm', 'n'), date='2026-11-29')}}
+        got = picks_pages.todays(log, now, {'nhl': Sp()})
+        self.assertEqual(sorted(p['id'] for p in got['nhl']), ['a', 'b'])   # today's, started or graded; not Sunday's
+
+    def test_started_at_the_bottom_and_index_fills_with_the_latest(self):
+        import picks_pages
+        from datetime import datetime, timezone
+        now = datetime(2026, 12, 2, 3, 15, tzinfo=timezone.utc)   # 10:15 PM ET
+        xs = [self.lean('1', '2026-12-02T00:00Z', 'a', 'b'), self.lean('2', '2026-12-02T03:00Z', 'c', 'd'),
+              self.lean('3', '2026-12-02T03:30Z', 'e', 'f', ('Under', 'Rider')), self.lean('4', '2026-12-02T04:00Z', 'g', 'h', ('Chalk', 'Due'))]
+        self.assertEqual([p['id'] for p in picks_pages.by_stack(xs, now)], ['3', '4', '1', '2'])
+        got = sorted(p['id'] for _, p in picks_pages.index_leans(xs, now))
+        self.assertEqual(got, ['2', '3', '4'])   # 10:30 and 11:00 still to come, then the 10:00 game
+
+    def test_a_retired_narrative_never_shows(self):
+        import picks_pages
+        p = self.lean('1', None, 'a', 'b', ('Under', 'Hot', 'Rider', 'Spot'))
+        self.assertEqual(picks_pages.narratives(p), ['Under', 'Hot', 'Rider'])   # Spot dropped; 3, so not Stacked
