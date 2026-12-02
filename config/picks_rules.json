@@ -41,7 +41,7 @@
  },
  "situational": {
   "rate": 0.7,
-  "min_games": 6
+  "min_games": 8
  },
  "due": {
   "gap": 0.1,
@@ -107,11 +107,11 @@
   "A": 6,
   "B": 4
  },
- "per_game": 2,
- "per_sport_day": 12,
+ "per_game": 3,
+ "per_sport_day": 30,
  "free": 3,
- "drop_evidence": [
-  "E6"
- ],
- "_drop_evidence": "Evidence left out of every pick: E6 (team splits; the Spot theme) is off for now (Chris, Dec 1)."
+ "drop_evidence": [],
+ "_drop_evidence": "Evidence left out of every pick. E6 (Situational Results spots) is back as the Fresh / Tired / Home Cooking / Road Weary narratives (Chris, Dec 1).",
+ "per_theme": 6,
+ "_per_theme": "Leans shown per narrative per sport on a sport Picks page (Chris, Dec 1)."
 }

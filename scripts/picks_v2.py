@@ -66,7 +66,50 @@ SIT_MARKETS = {'nba': ['ats', 'tot', 'su'], 'wnba': ['ats', 'tot', 'su'], 'ncaab
 OPP = {'away': 'home', 'home': 'away', 'hi': 'lo', 'lo': 'hi', 'tie': None}
 # Spot is off for now (Chris, Dec 1): a League Trend still backs a lean, as a reason, with no tag
 ANGLE_TAG = {'E3': 'Hot', 'E4': 'Rider', 'E7': 'Due'}
-TAGS = ['Over', 'Under', 'Chalk', 'Plus', 'Rider', 'Hot', 'Due']
+TAGS = ['Over', 'Under', 'Chalk', 'Plus', 'Rider', 'Hot', 'Due', 'Fresh', 'Tired', 'Home Cooking', 'Road Weary']
+
+# The situational narratives (Chris, Dec 1): a Situational Results spot today's game fits,
+# as (narrative, the words after the record). Spots outside these four don't count.
+SPOTS = {
+    # Fresh: more rest than usual, or than the opponent
+    'Rest advantage': ('Fresh', 'with a rest advantage'),
+    'Rested': ('Fresh', 'with more rest than the opponent'),
+    '2+ days rest': ('Fresh', 'on 2+ days of rest'),
+    'After 4+ days off': ('Fresh', 'after 4+ days off'),
+    'After bye': ('Fresh', 'coming off a bye'),
+    'After an off day': ('Fresh', 'after an off day'),
+    'Opponent on 2nd leg of back-to-back': ('Fresh', 'when the opponent is on the 2nd night of a back-to-back'),
+    'Opponent on back-to-back': ('Fresh', 'when the opponent is on a back-to-back'),
+    # Tired: less rest, a busy stretch
+    'Back-to-back, 2nd leg': ('Tired', 'on the 2nd night of a back-to-back'),
+    'Back-to-back team': ('Tired', 'on a back-to-back when the opponent is not'),
+    'Back-to-back': ('Tired', 'on a back-to-back'),
+    '3 games in 4 nights': ('Tired', 'in a 3rd game in 4 nights'),
+    'Rest disadvantage': ('Tired', 'with less rest than the opponent'),
+    'Tired': ('Tired', 'with less rest than the opponent'),
+    'Short week': ('Tired', 'on a short week'),
+    'After Monday night': ('Tired', 'after playing Monday night'),
+    '2nd game in 3 days': ('Tired', 'in a 2nd game in 3 days'),
+    'Day game after a night game': ('Tired', 'in a day game after a night game'),
+    '2nd game of a doubleheader': ('Tired', 'in the 2nd game of a doubleheader'),
+    # Home Cooking
+    'Home': ('Home Cooking', 'at home'),
+    'First home game after a road trip': ('Home Cooking', 'in its first home game after a road trip'),
+    'First home game after a 3+ game road trip': ('Home Cooking', 'in its first home game after a road trip'),
+    # Road Weary
+    'Away': ('Road Weary', 'on the road'),
+    '3rd+ game of a road trip': ('Road Weary', 'in the 3rd+ game of a road trip'),
+    '2nd straight road game': ('Road Weary', 'in a 2nd straight road game'),
+    'Last game of a road trip': ('Road Weary', 'in the last game of a road trip'),
+    'Crossed 2+ time zones': ('Road Weary', 'after crossing 2+ time zones'),
+    'At altitude': ('Road Weary', 'at altitude'),
+    'At altitude (Denver)': ('Road Weary', 'at altitude in Denver'),
+    'At altitude (Coors Field)': ('Road Weary', 'at Coors Field'),
+}
+# a side bet's story points one way: Fresh / Home Cooking back a team that does well there,
+# Tired / Road Weary fade a team that does badly there (totals: either way)
+SPOT_UP = {'Fresh', 'Home Cooking'}
+SPOT_LETTER = {'ml': 'W', 'ats': 'W', 'total': 'O', 'btts': 'Y', 'rfi': 'N'}
 
 
 def rules():
@@ -477,9 +520,9 @@ def evidence(season, g, d, snap, node, cards, due, R):
     def pct(x):
         return f"{round(x * 100)}%"
 
-    def add(items, e, sel, pts, team, text, say):
+    def add(items, e, sel, pts, team, text, say, tag=None):
         if e not in drop and sel:
-            items.append({'e': e, 'sel': sel, 'pts': pts, 'team': team, 'text': text, 'say': say})
+            items.append({'e': e, 'sel': sel, 'pts': pts, 'team': team, 'text': text, 'say': say, 'tag': tag})
 
     pairs = list(season.mk) + ([('1p', 'ml3')] if key == 'nhl' else [])
     for k, m in pairs:
@@ -511,18 +554,22 @@ def evidence(season, g, d, snap, node, cards, due, R):
             if n >= mn:
                 add(items, 'E4', sel_of(m, side, x), P['rider_long'] if n >= R['rider']['long'] else P['rider'], side,
                     f"{T} {k.upper()} {m}, {n} straight {x}", f"{T} has {run_word(m, x, k, n)}.")
-            # E6: Team Trends Home / Road / Day badges, Situational Results spots (off: drop_evidence)
-            for c in tt:
-                if c['side'] == side and c['k'] == k and c['m'] == m and c['w0'] in ('home', 'away', 'dow'):
-                    add(items, 'E6', tt_sel(c), P['team_split'], side, f"{T} {k.upper()} {m}, {c['w0']} {pct(c['rate'])} ({c['w']}-{c['l']})",
-                        badge_say(T, c, {'home': 'home games', 'away': 'road games', 'dow': 'games on this day'}[c['w0']]))
+            # E6: the Situational Results spots today's game fits, as the Fresh / Tired /
+            # Home Cooking / Road Weary narratives (Chris, Dec 1)
             for c in sit:
-                if c['team'] == side and c['k'] == k and c['mk'] == m:
-                    hi = c['pct'] >= R['situational']['rate']
-                    s = (side if hi else OPP[side]) if m in ('ml', 'ats') else ('hi' if hi else 'lo')
-                    if m == 'rfi':   # the board's NRFI %: high = NRFI
-                        s = 'lo' if hi else 'hi'
-                    add(items, 'E6', s, P['team_split'], side, f"{T} {k.upper()} {m}, {c['label']} {c['rec']}", f"{T} in this spot ({c['label']}): {c['rec']}.")
+                if c['team'] != side or c['k'] != k or c['mk'] != m or c['label'] not in SPOTS:
+                    continue
+                tag, words = SPOTS[c['label']]
+                hi = c['pct'] >= R['situational']['rate']
+                if m in ('ml', 'ats') and hi != (tag in SPOT_UP):
+                    continue
+                s = (side if hi else OPP[side]) if m in ('ml', 'ats') else ('hi' if hi else 'lo')
+                if m == 'rfi':   # the board's NRFI %: high = NRFI
+                    s = 'lo' if hi else 'hi'
+                w, l = (int(x) for x in str(c['rec']).split('-')[:2])
+                just = 'just ' if w < l else ''
+                add(items, 'E6', s, P['team_split'], side, f"{T} {k.upper()} {m}, {c['label']} {c['rec']}",
+                    f"{T} has {did(m, SPOT_LETTER.get(m, 'W'), k)} in {just}{w} of {w + l} {words}.", tag)
         # E2: the matchup badge
         a, h = leans['away'], leans['home']
         if a and h:
@@ -724,7 +771,8 @@ def evaluate(season, games, d, snap, node, cards, R, now=None, live=False):
                 net = pf - pa
                 if net < R['tiers']['B']:
                     continue
-                angles = sorted({ANGLE_TAG[x['e']] for x in keep if x['e'] in ANGLE_TAG})
+                angles = sorted({x.get('tag') or ANGLE_TAG[x['e']] for x in keep if x.get('tag') or x['e'] in ANGLE_TAG},
+                                key=TAGS.index)
                 if not angles:
                     continue
                 tags = market_tags(m, sel, line, price) + angles
