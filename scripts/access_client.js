@@ -1,0 +1,354 @@
+/*
+ * Guest / Free / Premium (Chris, Dec 1), TEST MODE: front end only, not secure.
+ * The build writes this file to assets/access.js with config/access.json in
+ * place of __ACCESS_CONFIG__ (scripts/access.py). Every page loads it after
+ * the account script (scripts/account.py, window.rtybAccount).
+ *
+ *   RTYBAccess.getState()        'guest' | 'free' | 'premium'
+ *   RTYBAccess.canSee(feature)   a free feature (config "features")
+ *   RTYBAccess.setState(state)   test mode: sets the fake account
+ *   RTYBAccess.limit(kind)       a list's limit for the state (config "lists")
+ *   RTYBAccess.apply()           re-gate the page (runs on its own on changes)
+ *
+ * Real accounts later: replace readUser / writeUser with Supabase (the
+ * session and the user's plan) and the Go Premium modal with Stripe
+ * Checkout. Nothing else changes: every gate goes through getState / canSee.
+ * Picks cards stay out of the page HTML: a card's pick, line, price and
+ * stats come from picks/cards.json for the cards this state unlocks (later:
+ * an endpoint that checks the plan).
+ */
+(function() {
+  'use strict';
+  var CFG = __ACCESS_CONFIG__;
+  var RANK = { guest: 0, free: 1, premium: 2 };
+  var KEY = 'rtyb-user', DEV = 'rtyb-dev';
+
+  // ---------------------------------------------------------- state
+  function readUser() {
+    if (window.rtybAccount && window.rtybAccount.get) return window.rtybAccount.get();
+    try { var u = JSON.parse(localStorage.getItem(KEY) || 'null'); return u && u.name ? u : null; } catch (e) { return null; }
+  }
+  function writeUser(u) {
+    if (window.rtybAccount && window.rtybAccount.set) { window.rtybAccount.set(u); return; }
+    try { if (u) localStorage.setItem(KEY, JSON.stringify(u)); else localStorage.removeItem(KEY); } catch (e) {}
+  }
+  function getState() {
+    var u = readUser();
+    return !u ? 'guest' : u.premium ? 'premium' : 'free';
+  }
+  function setState(s, email) {
+    if (!RANK.hasOwnProperty(s)) return;
+    var u = readUser();
+    if (s === 'guest') writeUser(null);
+    else {
+      email = email || (u && u.email) || 'test@example.com';
+      var name = (u && u.name) || email.split('@')[0].replace(/[._-]+/g, ' ').replace(/\b\w/g, function(c) { return c.toUpperCase(); });
+      writeUser({ name: name, email: email, photo: null, premium: s === 'premium' });
+    }
+    refresh();
+  }
+  function canSee(feature) {
+    var need = CFG.features[feature];
+    return !need || RANK[getState()] >= RANK[need];
+  }
+  function limit(kind, state) {
+    var x = (CFG.lists[kind] || {})[state || getState()];
+    return x === undefined ? null : x;
+  }
+  // the state a locked item needs: the next state up whose limit lets it show.
+  // i: its place in its list; pi: its place among that kind's items on the page
+  function needFor(kind, i, pi) {
+    var s = getState(), up = ['free', 'premium'];
+    for (var j = 0; j < up.length; j++) {
+      if (RANK[up[j]] <= RANK[s]) continue;
+      var x = limit(kind, up[j]);
+      if (x === null || (typeof x === 'object' ? pi < x.page : i < x)) return up[j];
+    }
+    return 'premium';
+  }
+
+  // ------------------------------------------------------------- page
+  function pageType() {
+    if (document.getElementById('mx-trends') || document.getElementById('mx-streaks')) return 'h2h';
+    if (document.querySelector('.pk[data-pk-step]')) return 'picks';
+    if (/\/teams\/[^\/]+\/$/.test(location.pathname)) return 'team';
+    var app = document.getElementById('sportApp');
+    if (app) return app.getAttribute('data-section');
+    if (document.querySelector('.ix')) return 'index';
+    if (document.getElementById('slate') || document.body.classList.contains('home')) return 'home';
+    return '';
+  }
+
+  // ------------------------------------------------------------ gates
+  var busy = false;
+  function cta(need, what) {
+    var free = need === 'free';
+    return '<div class="acc-cta" role="note"><p class="acc-cta-t">' + (free ? 'Sign up free to see this' : 'Go Premium to see all') + '</p>' +
+      (what ? '<p class="acc-cta-d">' + what + '</p>' : '') +
+      '<button type="button" class="acc-btn' + (free ? '' : ' acc-btn-gold') + '" data-acc-open="' + (free ? 'signup' : 'premium') + '">' +
+      (free ? 'Sign up free' : 'Go Premium') + '</button></div>';
+  }
+  function lockItem(el, need, withCta) {
+    el.classList.add('acc-lock');
+    el.setAttribute('data-acc-need', need);
+    var old = el.querySelector(':scope > .acc-cta, :scope > td > .acc-cta');
+    if (withCta && !old) {
+      if (el.tagName === 'TR') {
+        if (el.previousElementSibling && el.previousElementSibling.classList.contains('acc-cta-row')) return;
+        var row = document.createElement('tr');
+        row.className = 'acc-cta-row';
+        row.innerHTML = '<td colspan="99">' + cta(need) + '</td>';
+        el.parentNode.insertBefore(row, el);
+      } else el.insertAdjacentHTML('beforeend', cta(need));
+    }
+    if (!withCta && old) old.remove();
+  }
+  function unlockItem(el) {
+    el.classList.remove('acc-lock');
+    el.removeAttribute('data-acc-need');
+    var c = el.querySelector(':scope > .acc-cta');
+    if (c) c.remove();
+  }
+  function itemsOf(list) {
+    return Array.prototype.filter.call(list.children, function(c) {
+      return !c.classList.contains('acc-cta') && !c.classList.contains('acc-cta-row') && c.tagName !== 'BUTTON';
+    });
+  }
+  function gateLists(type) {
+    var page = {};   // per kind: items used so far across the page
+    (CFG.where[type] || []).forEach(function(w) {
+      var kind = w[0], lim = limit(kind);
+      document.querySelectorAll(w[1]).forEach(function(list) {
+        var items = itemsOf(list), perPage = lim !== null && typeof lim === 'object', first = null;
+        if ((CFG.count_visible || []).indexOf(kind) !== -1) {   // badge-filtered lists: the cards in view
+          var shown = function(el) { return !el.hidden && el.getClientRects().length > 0; };   // a hidden tab or pane counts as hidden
+          items.forEach(function(el) { if (!shown(el)) unlockItem(el); });
+          items = items.filter(shown);
+        }
+        items.forEach(function(el, i) {
+          var pi = (page[kind] = (page[kind] || 0) + 1) - 1, at = perPage ? pi : i;
+          var n = lim === null ? Infinity : perPage ? lim.page : lim;
+          if (at < n) { unlockItem(el); return; }
+          lockItem(el, needFor(kind, i, pi), !first);
+          first = first || el;
+        });
+        // a table's call to action is its own row, right above the first locked row
+        list.querySelectorAll(':scope > .acc-cta-row').forEach(function(r) {
+          if (!first || r.nextElementSibling !== first) r.remove();
+        });
+      });
+    });
+    // a pick unlocked under one narrative is unlocked everywhere it appears
+    var open = {};
+    document.querySelectorAll('[data-pk-id]:not(.acc-lock)').forEach(function(el) { open[el.getAttribute('data-pk-id')] = 1; });
+    document.querySelectorAll('[data-pk-id].acc-lock').forEach(function(el) { if (open[el.getAttribute('data-pk-id')]) unlockItem(el); });
+    // each list keeps one call to action, on its first locked item
+    document.querySelectorAll('.acc-lock').forEach(function(el) {
+      var first = el.parentNode && Array.prototype.filter.call(el.parentNode.children, function(c) { return c.classList.contains('acc-lock'); })[0];
+      if (first !== el) { var c = el.querySelector(':scope > .acc-cta'); if (c) c.remove(); }
+      else if (!el.querySelector(':scope > .acc-cta') && el.tagName !== 'TR') el.insertAdjacentHTML('beforeend', cta(el.getAttribute('data-acc-need')));
+    });
+  }
+  // whole views a free account unlocks (Due Factor, Day of Week)
+  function gateViews(type) {
+    var app = document.getElementById('sportApp');
+    if (!app) return;
+    var feat = { due: 'due', days: 'days' }[type];
+    var box = app.parentNode.querySelector(':scope > .acc-view');
+    if (feat && !canSee(feat)) {
+      app.classList.add('acc-blur');
+      if (!box) app.insertAdjacentHTML('beforebegin', '<div class="acc-view">' + cta('free', esc(CFG.feature_words[feat]) + ' is free with an account.') + '</div>');
+    } else {
+      app.classList.remove('acc-blur');
+      if (box) box.remove();
+    }
+  }
+  // picks: a card's pick, line, price and stats come in only for unlocked cards
+  var BODIES = null, loading = null;
+  function fillPicks() {
+    var cards = document.querySelectorAll('[data-pk-id]');
+    if (!cards.length) return;
+    var src = (document.querySelector('[data-pk-src]') || {}).getAttribute && document.querySelector('[data-pk-src]').getAttribute('data-pk-src');
+    if (!BODIES && src && !loading) {
+      loading = fetch(src, { cache: 'no-store' }).then(function(r) { return r.ok ? r.json() : {}; }).catch(function() { return {}; })
+        .then(function(d) { BODIES = d || {}; apply(); });
+      return;
+    }
+    if (!BODIES) return;
+    cards.forEach(function(c) {
+      var slot = c.querySelector('[data-pk-slot]'), id = slot && slot.getAttribute('data-pk-key'), locked = c.classList.contains('acc-lock');
+      if (!slot) return;
+      var want = locked ? 'lock' : 'open';
+      if (slot.getAttribute('data-pk-has') === want) return;
+      slot.innerHTML = locked || !BODIES[id] ? '<p class="pk-pick pk-hid">Pick, line and price unlock with an account</p>'
+        : BODIES[id];
+      slot.setAttribute('data-pk-has', want);
+    });
+  }
+  // columns and controls
+  function gateColumns() {
+    document.documentElement.setAttribute('data-access', getState());
+  }
+  function apply() {
+    if (busy) return;
+    busy = true;
+    try {
+      var type = pageType();
+      gateColumns();
+      gateLists(type);
+      gateViews(type);
+      fillPicks();
+      daily();
+    } finally { busy = false; }
+  }
+
+  // Games: guests see today and yesterday; earlier dates need an account
+  function gamesPastBlocked(e) {
+    if (pageType() !== 'games' || canSee('games_past')) return false;
+    var cal = e.target.closest('#dateCal'), prev = e.target.closest('#datePrev');
+    if (cal) return true;
+    if (!prev) return false;
+    var lbl = document.querySelector('.date-label');
+    if (!lbl) return false;
+    var now = new Date(), d = new Date(lbl.textContent + ' ' + now.getFullYear() + ' 12:00');
+    if (d - now > 60 * 864e5) d.setFullYear(d.getFullYear() - 1);
+    var back = Math.round((new Date(now.toDateString()) - new Date(d.toDateString())) / 864e5);
+    return back >= (CFG.games_guest_days || 2) - 1;
+  }
+
+  // ---------------------------------------------------------- modals
+  function esc(s) { return String(s).replace(/[&<>"]/g, function(c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function closeModal() { var m = document.getElementById('accModal'); if (m) m.remove(); }
+  function openModal(kind, feature) {
+    closeModal();
+    var am = document.getElementById('acctMenu');
+    if (am) { am.hidden = true; var av = document.getElementById('acctAvatar'); if (av) av.setAttribute('aria-expanded', 'false'); }
+    var free = kind === 'signup', what = feature && CFG.feature_words[feature];
+    var body = free
+      ? '<h2 class="acc-m-h">Sign up free</h2><p class="acc-m-p">' + (what ? esc(what.charAt(0).toUpperCase() + what.slice(1)) + ' is free with an account. ' : '') +
+        'More picks, trends and streaks, plus Due Factor, Day of Week and more.</p>' +
+        '<form class="acc-form" id="accForm"><label class="acc-m-l" for="accEmail">Email</label>' +
+        '<input class="acc-in" id="accEmail" type="email" required autocomplete="email" placeholder="you@example.com">' +
+        '<button type="submit" class="acc-btn">Sign up free</button></form>' +
+        '<p class="acc-m-small">Already have an account? Enter the same email to sign in.</p>'
+      : '<h2 class="acc-m-h">Go Premium</h2><p class="acc-m-p">Every pick, trend and streak, on every page.</p>' +
+        '<div class="acc-test">Test mode, no payment</div>' +
+        '<button type="button" class="acc-btn acc-btn-gold" id="accPay">Start Premium</button>';
+    document.body.insertAdjacentHTML('beforeend', '<div class="acc-modal" id="accModal" role="dialog" aria-modal="true" aria-label="' + (free ? 'Sign up free' : 'Go Premium') + '">' +
+      '<div class="acc-m-card"><button type="button" class="acc-x" data-acc-close aria-label="Close">&times;</button>' + body + '</div></div>');
+    var f = document.getElementById('accForm');
+    if (f) {
+      document.getElementById('accEmail').focus();
+      f.addEventListener('submit', function(e) { e.preventDefault(); setState(getState() === 'premium' ? 'premium' : 'free', document.getElementById('accEmail').value.trim()); closeModal(); });
+    }
+    var pay = document.getElementById('accPay');
+    if (pay) pay.addEventListener('click', function() { setState('premium'); closeModal(); });
+  }
+
+  // ------------------------------------------------- header + account menu
+  function header() {
+    var plan = document.getElementById('acctPlan'), s = getState();
+    if (plan) { plan.className = 'acct-plan acc-plan acc-plan-' + s; plan.textContent = s === 'premium' ? 'Premium' : 'Free'; }
+    var menu = document.getElementById('acctMenu');
+    if (menu && !menu.querySelector('[data-acc-go]')) {
+      var out = menu.querySelector('#acctSignOut');
+      out.insertAdjacentHTML('beforebegin', '<button type="button" class="acct-item" data-daily-card role="switch" aria-checked="false">Daily card email <span class="acct-switch" aria-hidden="true"></span></button>' +
+        '<button type="button" class="acct-item acc-go" data-acc-go data-acc-open="premium">Go Premium</button>');
+    }
+    var go = menu && menu.querySelector('[data-acc-go]');
+    if (go) go.hidden = s === 'premium';
+  }
+  function daily() {
+    var b = document.querySelector('[data-daily-card]');
+    if (!b) return;
+    var on = false;
+    try { on = localStorage.getItem('rtyb-daily-card') === '1'; } catch (e) {}
+    b.setAttribute('aria-checked', String(on && canSee('daily_card')));
+  }
+
+  // ------------------------------------------------------ dev switcher
+  function devOn() {
+    var m = /[?&]dev=([01])\b/.exec(location.search);
+    try {
+      if (m) { if (m[1] === '1') localStorage.setItem(DEV, '1'); else localStorage.removeItem(DEV); }
+      return localStorage.getItem(DEV) === '1';
+    } catch (e) { return !!(m && m[1] === '1'); }
+  }
+  function devBar() {
+    var bar = document.getElementById('accDev');
+    if (!devOn()) { if (bar) bar.remove(); return; }
+    if (!bar) {
+      document.body.insertAdjacentHTML('beforeend', '<div class="acc-dev" id="accDev" role="group" aria-label="Test: access state"><span class="acc-dev-l">Test</span>' +
+        CFG.states.map(function(s) { return '<button type="button" class="acc-dev-b" data-acc-dev="' + s + '">' + s.charAt(0).toUpperCase() + s.slice(1) + '</button>'; }).join('') + '</div>');
+      bar = document.getElementById('accDev');
+    }
+    bar.querySelectorAll('[data-acc-dev]').forEach(function(b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-acc-dev') === getState())); });
+  }
+
+  // ------------------------------------------------------------ wiring
+  function refresh() { header(); devBar(); apply(); }
+  document.addEventListener('click', function(e) {
+    var t = e.target;
+    var dev = t.closest('[data-acc-dev]');
+    if (dev) { setState(dev.getAttribute('data-acc-dev')); return; }
+    if (t.closest('[data-acc-close]') || t.id === 'accModal') { closeModal(); return; }
+    var open = t.closest('[data-acc-open]');
+    if (open) { e.preventDefault(); openModal(open.getAttribute('data-acc-open')); return; }
+    // the header's Sign in, and every Go Premium / #premium link
+    var a = t.closest('a');
+    if (a && a.classList.contains('hn-signin')) { e.preventDefault(); openModal('signup'); return; }
+    if (a && /#premium$/.test(a.getAttribute('href') || '') && !a.closest('.acct-menu')) {
+      e.preventDefault(); openModal(getState() === 'guest' && !/premium/i.test(a.textContent) ? 'signup' : 'premium'); return;
+    }
+    var dc = t.closest('[data-daily-card]');
+    if (dc && canSee('daily_card')) {
+      e.stopPropagation();
+      try { localStorage.setItem('rtyb-daily-card', dc.getAttribute('aria-checked') === 'true' ? '0' : '1'); } catch (x) {}
+      daily(); return;
+    }
+  });
+  // controls a free account unlocks: caught before the page's own handlers
+  document.addEventListener('click', function(e) {
+    var type = pageType(), rules = (CFG.clicks.all || []).concat(CFG.clicks[type] || []);
+    for (var i = 0; i < rules.length; i++) {
+      if (e.target.closest(rules[i][1]) && !canSee(rules[i][0])) {
+        e.preventDefault(); e.stopImmediatePropagation(); openModal('signup', rules[i][0]); return;
+      }
+    }
+    if (gamesPastBlocked(e)) { e.preventDefault(); e.stopImmediatePropagation(); openModal('signup', 'games_past'); }
+  }, true);
+  document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeModal(); });
+  window.addEventListener('storage', function(e) { if (e.key === KEY) refresh(); });
+
+  // columns guests don't see
+  function hideCss() {
+    var css = Object.keys(CFG.hide_for_guests).filter(function(k) { return k.charAt(0) !== '_'; }).map(function(k) {
+      return 'html[data-access="guest"] ' + CFG.hide_for_guests[k].split(',').join(', html[data-access="guest"] ') + ' { display: none !important; }';
+    }).join('\n');
+    var st = document.createElement('style');
+    st.id = 'accHide';
+    st.textContent = css;
+    document.head.appendChild(st);
+  }
+
+  window.RTYBAccess = { getState: getState, setState: setState, canSee: canSee, limit: limit, apply: apply, open: openModal };
+  function init() {
+    hideCss();
+    // any account change (the avatar menu's Sign out too) re-gates the page
+    var acct = window.rtybAccount;
+    if (acct && acct.set && !acct.__acc) {
+      var set = acct.set;
+      acct.set = function(u) { set(u); refresh(); };
+      acct.__acc = true;
+    }
+    refresh();
+    // pages draw in the browser (sport.js, matchup pages): gate whatever they add
+    var t = null;
+    new MutationObserver(function() {
+      if (busy) return;
+      if (t) cancelAnimationFrame(t);
+      t = requestAnimationFrame(function() { t = null; apply(); });
+    }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();

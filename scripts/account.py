@@ -115,3 +115,8 @@ ACCOUNT_JS = '''<script>
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 </script>'''
+
+
+# Guest / Free / Premium, test mode (Chris, Dec 1): the access helper loads right after this
+import access as _access  # noqa: E402
+ACCOUNT_JS = ACCOUNT_JS + _access.SCRIPT_TAG

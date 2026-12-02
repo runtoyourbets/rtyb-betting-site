@@ -65,6 +65,7 @@ import league_trends  # noqa: E402
 import periods  # noqa: E402
 import picks  # noqa: E402
 import picks_v2  # noqa: E402
+import access  # noqa: E402
 import picks_pages  # noqa: E402
 
 import seo  # noqa: E402
@@ -1167,6 +1168,8 @@ def write_picks_pages(bare, now_utc=None):
         if not sports.PICKS_LIVE and 'name="robots"' not in out:
             out = out.replace('</title>', '</title>\n' + NOINDEX, 1)
         write_light(out, sports.picks_path(sp).strip('/') + '/')
+    if sports.PICKS_LIVE:
+        picks_pages.save_bodies(ROOT)   # the cards' picks, for assets/access.js
 
 
 def write_light(template_html_page, page_dir):
@@ -1184,6 +1187,7 @@ def build_other_sports(template):
     os.makedirs(os.path.join(ROOT, 'assets'), exist_ok=True)
     with open(os.path.join(ROOT, 'assets', 'site.css'), 'w', encoding='utf-8') as f:
         f.write(site_css(template))
+    access.write_asset()   # Guest / Free / Premium (config/access.json baked in)
     # The Admin page reads the registry from here (sport menu, segments).
     with open(os.path.join(ROOT, 'assets', 'sports.json'), 'w', encoding='utf-8') as f:
         json.dump([{k: sp[k] for k in ('key', 'label', 'slug', 'sport_type', 'segments', 'schedule')} for sp in sports.SPORTS], f, indent=1)

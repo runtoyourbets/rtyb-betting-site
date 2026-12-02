@@ -4145,6 +4145,41 @@ __THEME_HEAD__
   .pk-why { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 5px; font-size: var(--fs-body); color: var(--text); }
   .pk-why li::marker { color: var(--accent); }
   .pk-num { font-weight: var(--fw-team); color: var(--text); white-space: nowrap; }   /* a reason's percent and record (Chris, Dec 1) */
+  /* ---- Guest / Free / Premium, test mode (scripts/access_client.js, config/access.json; Chris, Dec 1) ---- */
+  .acc-lock { position: relative; }
+  .acc-lock > *:not(.acc-cta), .acc-lock > td { filter: blur(6px); pointer-events: none; user-select: none; }
+  .acc-blur { filter: blur(6px); pointer-events: none; user-select: none; max-height: 520px; overflow: hidden; }
+  .acc-cta { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 12px; text-align: center; }
+  .acc-cta-row .acc-cta, .acc-view .acc-cta { position: static; }
+  .acc-view { margin: 0 0 12px; border: 1px solid var(--card-border); border-radius: var(--card-radius); background: var(--panel); }
+  .acc-cta-t { margin: 0; font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); color: var(--text); }
+  .acc-cta-d { margin: 0; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
+  .acc-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 16px; border: 0; border-radius: 10px; background: var(--accent); color: var(--on-accent); font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-team); text-transform: uppercase; letter-spacing: 0.05em; cursor: pointer; }
+  .acc-btn-gold { background: var(--gold); color: var(--on-gold); }
+  /* a locked pick keeps its game, time and badges in view; the call to action sits under them */
+  .acc-lock.pk-card > .pk-top, .acc-lock.pk-card > .pk-nar { filter: none; pointer-events: auto; }
+  .acc-lock.pk-card > .acc-cta { position: static; padding: 6px 0 0; }
+  .pk-hid { color: var(--text-muted); font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); }
+  .pk-nar-lock { display: none; }
+  .acc-lock .pk-nar-lock { display: grid; }
+  .acc-modal { position: fixed; inset: 0; z-index: 300; display: flex; align-items: center; justify-content: center; background: rgba(0, 0, 0, 0.55); }
+  .acc-m-card { position: relative; width: min(380px, calc(100vw - 32px)); display: flex; flex-direction: column; gap: 10px; padding: 22px 20px 18px; background: var(--panel); border: 1px solid var(--card-border); border-radius: 14px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35); }
+  .acc-m-h { margin: 0; font-family: var(--ff-display); font-size: var(--fs-section); font-weight: var(--fw-section); color: var(--text); }
+  .acc-m-p, .acc-m-small { margin: 0; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); color: var(--text-muted); }
+  .acc-m-small { font-size: var(--fs-price); }
+  .acc-m-l { font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: var(--ls-label); color: var(--text-muted); }
+  .acc-form { display: flex; flex-direction: column; gap: 8px; }
+  .acc-in { min-height: 44px; padding: 0 12px; border: 1px solid var(--card-border); border-radius: 10px; background: var(--cell); color: var(--text); font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); }
+  .acc-x { position: absolute; top: 8px; right: 8px; width: 36px; height: 36px; border: 0; background: none; color: var(--text-muted); font-family: var(--ff-display); font-size: var(--fs-section); font-weight: var(--fw-section); cursor: pointer; }
+  .acc-test { align-self: flex-start; padding: 3px 8px; border: 1px dashed var(--gold); border-radius: 6px; color: var(--text); font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: var(--ls-label); }
+  .acc-plan { align-self: flex-start; padding: 1px 6px; border-radius: 4px; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: var(--ls-label); }
+  .acc-plan-free { border: 1px solid var(--card-border); color: var(--text-muted); }
+  .acc-plan-premium { background: var(--gold); color: var(--on-gold); }
+  .acc-go[hidden] { display: none; }
+  .acc-dev { position: fixed; right: 12px; bottom: 84px; z-index: 250; display: flex; align-items: center; gap: 4px; padding: 6px; border: 1px dashed var(--gold); border-radius: 12px; background: var(--panel); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); }
+  .acc-dev-l { padding: 0 6px; color: var(--text-muted); font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: var(--ls-label); }
+  .acc-dev-b { min-height: 32px; padding: 0 10px; border: 1px solid var(--card-border); border-radius: 8px; background: var(--cell); color: var(--text); font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-team); cursor: pointer; }
+  .acc-dev-b[aria-pressed="true"] { background: var(--gold); color: var(--on-gold); border-color: var(--gold); }
   /* every trend card grid (Matchup, Team, League Trends; matchup pages): 3 across on desktop, 2 on tablets, 1 on phones (Chris, Nov 30) */
   @media (max-width: 900px) { .tt-box .tt-cards, .tr-cards, .mt-grid, .mx-lgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 640px) { .tt-box .tt-cards, .tr-cards, .mt-grid, .mx-lgrid { grid-template-columns: 1fr; } }
