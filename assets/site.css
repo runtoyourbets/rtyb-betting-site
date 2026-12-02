@@ -4168,8 +4168,9 @@
   .acc-face-blur { padding: 10px 14px 0; filter: blur(6px); pointer-events: none; user-select: none; }
   /* the lock sits on the card itself (Chris, Dec 2: no tinted fill; it blends in, sharp) */
   .acc-face-lock { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; margin: 12px 14px 0; padding: 14px 0; text-align: center; border-top: 1px solid var(--card-border); }
-  /* the lock and "Free Pick" in gold, both themes (Chris, Dec 2: to pop) */
-  .acc-face-lock svg { color: var(--gold); }
+  /* the lock: gold in dark mode, black in light mode (Chris, Dec 2) */
+  .acc-face-lock svg { width: 34px; height: 34px; color: var(--gold); }
+  :root[data-theme="light"] .acc-face-lock svg { color: var(--text); }
   .acc-face-t { margin: 0; font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); color: var(--gold); }
   .acc-phone-off { display: none !important; }
   .acc-face-d { margin: 0; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
