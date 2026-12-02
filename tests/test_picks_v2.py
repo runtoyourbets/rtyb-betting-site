@@ -199,3 +199,14 @@ class StoryTest(unittest.TestCase):
         self.assertTrue(picks_pages.of_kind(xs[1], 'Fresh'))
         self.assertTrue(picks_pages.stacked(p))
         self.assertFalse(picks_pages.stacked(dict(p, tags=['Over', 'Due', 'Fresh'])))   # Stacked is 4+ (Chris, Dec 1)
+
+
+class PlainTextTest(unittest.TestCase):
+    def test_no_labels_no_opener(self):
+        # Chris, Dec 1: no "Shootout spot." opener, no "League trend:" / "Due:" label
+        import picks_pages
+        self.assertEqual(picks_pages.plain('League trend: divisional games have gone Under, 40-26 (61%) this season.'),
+                         'Divisional games have gone Under, 40-26 (61%) this season.')
+        self.assertEqual(picks_pages.plain('Due: league-wide, 1st period Overs have hit 48% over the last 7 days.'),
+                         'League-wide, 1st period Overs have hit 48% over the last 7 days.')
+        self.assertFalse(hasattr(picks_pages, 'VOICE'))

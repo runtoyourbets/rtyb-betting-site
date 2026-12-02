@@ -31,12 +31,6 @@ THEMES = [
     ('Rider', '\U0001F3C7'), ('Hot', '\U0001F525'), ('Due', '⏳'),
     ('Fresh', '\U0001F50B'), ('Tired', '\U0001F634'), ('Home Cooking', '\U0001F3E0'), ('Road Weary', '✈️'),
 ]
-# each narrative's voice: the story's first words (Chris, Dec 1)
-VOICE = {'Over': 'Shootout spot.', 'Under': 'Grind-it-out spot.', 'Chalk': 'Favorite spot.', 'Plus': 'Plus-money spot.',
-         'Rider': 'Ride the streak.', 'Hot': 'Running hot.', 'Due': 'Bounce-back spot.', 'Fresh': 'Rest edge.',
-         'Tired': 'Tired spot.', 'Home Cooking': 'Home cooking.', 'Road Weary': 'Road-weary spot.'}
-
-
 def theme_def(t, key):
     """A theme's line in the sport's own words (Chris, Dec 1): BTTS only in the NHL,
     NRFI / YRFI only in MLB, the Puck Line / Run Line by name."""
@@ -188,12 +182,25 @@ def merge(xs):
     return out
 
 
+LABEL = re.compile(r'^(League trend|Due): ')
+
+
+def plain(x):
+    """No "League trend:" or "Due:" label in front (Chris, Dec 1): "Divisional games have gone Under, ..."."""
+    m = LABEL.match(x)
+    if not m:
+        return x
+    x = x[m.end():]
+    return x[:1].upper() + x[1:]
+
+
 def story(sport, p, lead):
-    """The card's story in its lead narrative's voice: up to 3 sentences, the numbers in bold."""
+    """The card's story: up to 3 sentences, the lead narrative's kind first, the numbers in bold;
+    no opener, no labels (Chris, Dec 1)."""
     xs = reasons_of(p)
     xs = [x for x in xs if of_kind(x, lead)] + [x for x in xs if not of_kind(x, lead)]
     xs = merge(xs)[:3]
-    text = ' '.join([VOICE.get(lead, '')] + [picks_v2.line_words(x, sport.key) for x in xs]).strip()
+    text = ' '.join(plain(picks_v2.line_words(x, sport.key)) for x in xs)
     return numbers(esc(text))
 
 
