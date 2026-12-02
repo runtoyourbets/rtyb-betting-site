@@ -120,27 +120,29 @@ class RowsTest(unittest.TestCase):
         self.c = access.config()
 
     def test_locked_card_face(self):
-        # Chris, Dec 2 (the gated-cards reference): the header (sport icon, logos, time), a
-        # placeholder preview, then the call to action from config "copy"; rows get one band
+        # gated content v2 (Chris, Dec 2): compact locked cards (header, a blurred line, one action),
+        # a guest's Premium ghosts and strip, a free account's paywall panel and sticky bar
         js = access.script()
-        for bit in ('acc-face', 'acc-preview', 'acc-gate', 'acc-band', 'sportIcon', 'logoLine', 'slotFor', 'accBanner'):
+        for bit in ('acc-face', 'acc-ghost-link', 'acc-strip', 'acc-paywall', 'acc-inline', 'accSticky', 'sportIcon', 'logoLine', 'slotFor', 'accBanner'):
             self.assertIn(bit, js)
         self.assertNotIn('acc-tier-', js)          # no pills or badges
         self.assertNotIn('.tw-main', js)           # the preview never copies the card's own content
-        self.assertNotIn('more today', js)         # no "+X more" counts (the copy says "More streaks today")
+        self.assertNotIn('acc-gbtn', js)           # the v1 tall cards are gone
+        for old in ('Unlock this {noun}', 'Want everything?', 'Join for Free'):
+            self.assertNotIn(old, js)
 
     def test_copy_in_one_place(self):
         cp = self.c['copy']
-        self.assertEqual(cp['joinFree']['cta'], 'Join for Free')
-        self.assertEqual(cp['premiumGuest']['cta'], 'Check out Premium')
-        self.assertEqual(cp['premiumFree']['cta'], 'Go Premium')
+        self.assertEqual(cp['freeCard']['cta'], 'Join free')
+        self.assertEqual(cp['premCard']['cta'], 'Unlock')
+        self.assertEqual(cp['paywall']['cta'], 'Go Premium →')
         self.assertEqual(cp['banner']['guest']['lead'], "You're seeing a preview.")
         self.assertEqual(cp['banner']['free']['lead'], "You're on Free.")
         self.assertNotIn('premium', cp['banner'])   # no banner for Premium
         text = json.dumps(cp, ensure_ascii=False)
         self.assertNotIn(chr(0x2014), text)          # plain hyphens only
         self.assertNotIn(chr(0x2013), text)
-        self.assertLessEqual(len(cp['premiumFree']['perks']), 2)
+        self.assertNotIn('- FREE', text.upper())     # no "- FREE" suffix in titles
 
     def test_tier_tokens_light_and_dark(self):
         css = open(os.path.join(ROOT, 'template.html'), encoding='utf-8').read()
@@ -160,10 +162,10 @@ NODE = shutil.which('node')
 class SlotLogicTest(unittest.TestCase):
     """The gated-cards reference's table (Chris, Dec 2), run on access_client.js's slotFor()."""
 
-    def slot(self, state, tier, taken=False):
+    def slot(self, state, tier, seen=None):
         src = open(os.path.join(ROOT, 'scripts', 'access_client.js'), encoding='utf-8').read()
         fn = src[src.index('// SLOT-LOGIC-START'):src.index('// SLOT-LOGIC-END')]
-        js = fn + '\n' + f'process.stdout.write(JSON.stringify(slotFor({json.dumps(state)}, {json.dumps(tier)}, {json.dumps(taken)})));'
+        js = fn + '\n' + f'process.stdout.write(JSON.stringify(slotFor({json.dumps(state)}, {json.dumps(tier)}, {json.dumps(seen or {})})));'
         out = subprocess.run([NODE, '-e', js], capture_output=True, text=True)
         self.assertEqual(out.returncode, 0, out.stderr)
         return json.loads(out.stdout)
@@ -173,18 +175,21 @@ class SlotLogicTest(unittest.TestCase):
         # card 1 (open to everyone): open and neutral for every state
         for st in ('guest', 'free', 'premium'):
             self.assertEqual(self.slot(st, 'guest'), T('open', None, None))
-        # a Free card: a guest gets Join Free (primary); Free and Premium see it open with the purple marker
+        # Guest (soft sell): Join free cards, then quiet Premium ghosts
         self.assertEqual(self.slot('guest', 'free'), T('free-cta', 'free', 'primary'))
+        self.assertEqual(self.slot('guest', 'premium'), T('prem-ghost', 'premium', 'secondary'))
+        # Free (hard sell): Free-tier cards open (purple border), one Premium card, the rest behind the paywall
         self.assertEqual(self.slot('free', 'free'), T('open', 'free', 'secondary'))
+        self.assertEqual(self.slot('free', 'premium'), T('prem-card', 'premium', 'primary'))
+        self.assertEqual(self.slot('free', 'premium', {'premCard': True}), T('paywall', 'premium', None))
+        # Premium: everything open, the border marks the tier
         self.assertEqual(self.slot('premium', 'free'), T('open', 'free', 'secondary'))
-        # a Premium card: a guest gets the quiet Premium card, Free the primary one, Premium sees it open (gold marker)
-        self.assertEqual(self.slot('guest', 'premium'), T('premium-cta', 'premium', 'secondary'))
-        self.assertEqual(self.slot('free', 'premium'), T('premium-cta', 'premium', 'primary'))
         self.assertEqual(self.slot('premium', 'premium'), T('open', 'premium', 'secondary'))
 
-    def test_one_solid_button_a_row(self):
-        self.assertEqual(self.slot('guest', 'free', True)['emphasis'], 'secondary')
-        self.assertEqual(self.slot('free', 'premium', True)['emphasis'], 'secondary')
+    def test_one_solid_button_a_grid(self):
+        # only the first Join free card in a grid is solid; one Premium card a grid for a free account
+        self.assertEqual(self.slot('guest', 'free', {'freeCta': 1})['emphasis'], 'secondary')
+        self.assertEqual(self.slot('free', 'premium', {'premCard': True})['kind'], 'paywall')
 
 
 @unittest.skipUnless(NODE, 'node is not installed')

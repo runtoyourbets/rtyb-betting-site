@@ -63,11 +63,7 @@
   "signup": "Sign up free",
   "login": "Log in",
   "member": "Already a member?",
-  "dismiss": "Dismiss",
-  "_v1": "The v1 card copy below stays until Phase 2 replaces those cards.",
-  "joinFree": {"title": "Unlock this {noun} - free", "body": "Create a free account in seconds. No payment needed.", "cta": "Join for Free", "login": "Already a member?", "loginLink": "Log in"},
-  "premiumGuest": {"title": "Want everything?", "body": "Premium unlocks every {noun}, every day.", "cta": "Check out Premium"},
-  "premiumFree": {"title": "More {noun}s today", "perks": ["Every {noun}, unlocked", "Every pick, trend and streak, every day"], "cta": "Go Premium"}
+  "dismiss": "Dismiss"
  },
 
  "pools": {
