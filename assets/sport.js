@@ -2794,6 +2794,71 @@
     return stSectionRows('leaders', 'Leaders', (rows || '') + pills, body);
   }
 
+  // /stats/day-of-week/ (Chris, Dec 1): pick a day (opens on today), a segment and a
+  // market; every team ranked by how it has done on that day this season: rank · logo ·
+  // team · % (record) · units, today's teams marked. The stats behind the Day Edge badge.
+  var DW_DAYS = [[1, 'Mon', 'Monday'], [2, 'Tue', 'Tuesday'], [3, 'Wed', 'Wednesday'], [4, 'Thu', 'Thursday'],
+                 [5, 'Fri', 'Friday'], [6, 'Sat', 'Saturday'], [0, 'Sun', 'Sunday']];
+  var DW_MIN = 3, DW = { day: null, mk: null };
+  function dwDay(d) { return new Date(d + 'T12:00:00Z').getUTCDay(); }
+  function renderDays() {
+    if (!D.season || !allDates().length) { noStats(); return; }
+    if (DW.day == null) DW.day = dwDay(todayET());
+    function draw(anchor) {
+      var back = keepPlace(anchor);
+      var st = ssState('days'), k = st.k;
+      var ps = frSeg(k) ? frMarkets(k).filter(function(p) { return p.m !== 'gpg' && p.m !== 'per'; }).map(function(p) {
+        return { k: p.k, m: p.m, label: p.m === 'ml' ? 'Moneyline' : p.m === 'ats' ? spreadWord() : 'Total' };
+      }) : tmMarkets(k);
+      if (!ps.length) { app.innerHTML = emptyNote('No markets for this segment yet.'); return; }
+      var p = ps.filter(function(x) { return x.k + '|' + x.m === DW.mk; })[0] || ps[0];
+      DW.mk = p.k + '|' + p.m;
+      var day = DW_DAYS.filter(function(x) { return x[0] === DW.day; })[0];
+      var onDay = {};
+      allDates().forEach(function(d) { if (dwDay(d) === DW.day) D.games[d].forEach(function(g) { onDay[g.id] = 1; }); });
+      var today = dwDay(todayET()) === DW.day, tonight = {};
+      if (today) tmSlate().forEach(function(g) { tonight[g.away] = 1; tonight[g.home] = 1; });
+      var byU = st.view === 'units';
+      var list = Object.keys(D.teams).map(function(s) {
+        return { s: s, a: tmAgg(s, p.k, p.m, 'all', teamGames(s).filter(function(g) { return onDay[g.id]; })) };
+      }).filter(function(x) {   // 3+ decided games (ties and pushes don't count toward it), so 2-0-5 doesn't top the list
+        var n = p.m === 'ml3' || p.m === 'per' ? x.a.gp : x.a.w + x.a.l;
+        return n >= DW_MIN && x.a.pct != null && (!byU || x.a.priced);
+      });
+      list.sort(function(x, y) { return byU ? y.a.units - x.a.units || y.a.pct - x.a.pct : y.a.pct - x.a.pct || y.a.gp - x.a.gp; });
+      var what = byU ? 'Units' : TM_INFO[p.m].pct;
+      function row(x, i) {
+        return '<li><a class="tll-row sl-row' + (tonight[x.s] ? ' dw-today' : '') + '" href="' + teamUrl(x.s) + '"><span class="tll-rank">' + (i + 1) + '</span>' + badge(x.s, 20) +
+          '<span class="tll-name">' + nameHtml(x.s) + (tonight[x.s] ? ' <span class="dw-tag"><span class="dw-w">Today</span></span>' : '') + '</span>' +
+          '<span class="tll-val">' + (byU ? tmUnits(x.a) : tmPct(x.a.pct)) + ' <span class="tll-sub">(' + tpRec(x.a, p.m) + ')</span>' +
+          (byU ? '' : ' <span class="dw-u">' + tmUnits(x.a) + '</span>') + '</span></a></li>';
+      }
+      var days = '<div class="seg-toggle st-row-pills" role="group" aria-label="Day" id="dwDays">' + DW_DAYS.map(function(x) {
+        return '<button class="seg-btn" data-dw-day="' + x[0] + '" aria-pressed="' + (x[0] === DW.day) + '">' + x[1] + '</button>';
+      }).join('') + '</div>';
+      var mks = '<div class="seg-toggle st-row-pills" role="group" aria-label="Market" id="dwMkt">' + ps.map(function(x) {
+        return '<button class="seg-btn" data-dw-mk="' + x.k + '|' + x.m + '" aria-pressed="' + (x === p) + '">' + esc(x.label) + '</button>';
+      }).join('') + '</div>';
+      var body = list.length ? '<div class="st-card tll-card dw-card"><div class="st-head"><h4>' + esc(day[2] + 's · ' + segName(statsSegList().filter(function(s) { return s.key === k; })[0] || { key: k }) + ' · ' + p.label + ' · ' + what) + '</h4></div>' +
+          '<ol class="tll-list">' + list.map(row).join('') + '</ol></div>' +
+          '<p class="st-foot">Ranked by ' + what.toLowerCase() + '. Teams with ' + DW_MIN + '+ decided games on ' + day[2] + 's (ties and pushes don&rsquo;t count).' + (today ? ' <span class="dw-tag" aria-hidden="true"><span class="dw-w">Today</span></span> = playing today.' : '') + '</p>'
+        : emptyNote('No team has ' + DW_MIN + ' games on ' + day[2] + 's in this market yet.');
+      app.innerHTML = stSectionRows('dayOfWeek', 'Day of Week', days + ssRows('days', st, { view: 1 }) + mks, body);
+      app.querySelectorAll('[data-dw-day]').forEach(function(b) { b.onclick = function() { DW.day = +b.getAttribute('data-dw-day'); draw(document.getElementById('dayOfWeek')); }; });
+      app.querySelectorAll('[data-dw-mk]').forEach(function(b) { b.onclick = function() { DW.mk = b.getAttribute('data-dw-mk'); draw(document.getElementById('dayOfWeek')); }; });
+      app.querySelectorAll('[data-ss]').forEach(function(b) {
+        b.onclick = function() {
+          if (b.hasAttribute('data-ss-seg')) st.k = b.getAttribute('data-ss-seg');
+          else if (b.hasAttribute('data-ss-view')) st.view = b.getAttribute('data-ss-view');
+          draw(document.getElementById('dayOfWeek'));
+        };
+      });
+      wireTips(app);
+      back();
+    }
+    draw();
+  }
+
   // /stats/splits/: Situational Results, league-wide
   function renderSplits() {
     if (!D.season || !allDates().length) { noStats(); return; }
@@ -5192,7 +5257,7 @@
 
   // ---------------------------------------------------------------- boot
   // NHL's data.json is its own shape; its Matchups, Stats, Trends and Teams pages read the shared shape (nhl/sport.json)
-  var DATA_FILE = SPORT_SLUG === 'nhl' && ['games', 'stats', 'splits', 'edges', 'trends', 'teams', 'team', 'h2h', 'streaks'].indexOf(SECTION) !== -1 ? 'sport.json' : 'data.json';
+  var DATA_FILE = SPORT_SLUG === 'nhl' && ['games', 'stats', 'splits', 'days', 'edges', 'trends', 'teams', 'team', 'h2h', 'streaks'].indexOf(SECTION) !== -1 ? 'sport.json' : 'data.json';
   // the hub (/{sport}/) is all static HTML (scripts/front.py sections)
   if (SECTION === 'due') fetch(dataUrl(SPORT_SLUG + '/due.json')).then(function(r) { return r.json(); }).then(function(data) {
     DUE = data;
@@ -5209,6 +5274,7 @@
     if (SECTION === 'games') renderGames();
     else if (SECTION === 'stats') renderStats();
     else if (SECTION === 'splits') renderSplits();
+    else if (SECTION === 'days') renderDays();
     else if (SECTION === 'edges') renderEdges();
     else if (SECTION === 'trends') renderTrends();
     else if (SECTION === 'team') renderTeam();

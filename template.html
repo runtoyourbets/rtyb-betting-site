@@ -1373,6 +1373,10 @@ __THEME_HEAD__
   }
   /* ---------- Stats pages (Overview, Splits, Edges): the card style ---------- */
   /* Overview / Splits / Edges: three tab cards under the heading */
+  /* Stats · Day of Week (Chris, Dec 1): today's teams marked */
+  .dw-tag { margin-left: 6px; font-size: var(--fs-label); font-weight: var(--fw-label); letter-spacing: 0.6px; text-transform: uppercase; color: var(--on-gold); background: var(--gold); border-radius: 4px; padding: 1px 5px; vertical-align: middle; }
+  .dw-u { margin-left: 6px; }
+  @media (max-width: 640px) { .dw-tag { width: 8px; height: 8px; padding: 0; border-radius: 50%; display: inline-block; } .dw-tag .dw-w { display: none; } }   /* phones: a gold dot */
   .stats-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: -4px 0 18px; }
   .stc { display: flex; flex-direction: column; gap: 4px; padding: 12px 16px; background: var(--panel); border: 1px solid var(--card-border); border-radius: var(--card-radius); color: var(--text); text-decoration: none; }
   .stc:hover { border-color: var(--accent); }

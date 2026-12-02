@@ -56,7 +56,7 @@ ET = ZoneInfo('America/New_York')
 MIN_TEAM = 5   # graded games before a team page gets its full About and FAQ
 
 PAGE_NAME = {'': 'Betting', 'odds/': 'Odds', 'matchups/': 'Matchups', 'trends/': 'Trends', 'stats/': 'Stats',
-             'stats/splits/': 'Splits', 'teams/': 'Teams', 'preview/': 'Preview', 'betting-guide/': 'Betting Guide'}
+             'stats/splits/': 'Splits', 'stats/day-of-week/': 'Day of Week', 'teams/': 'Teams', 'preview/': 'Preview', 'betting-guide/': 'Betting Guide'}
 SEG_WORD = {'1p': 'first period', '1q': 'first quarter', '1h': 'first half', '1i': 'first inning', 'f5': 'first five'}
 SEG_PLURAL = {'1p': 'first periods', '1q': 'first quarters', '1h': 'first halves', '1i': 'first innings', 'f5': 'first fives'}
 

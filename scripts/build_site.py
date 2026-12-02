@@ -36,7 +36,7 @@ root" compatible):
                               page's client JS, instead of being inlined
                               into each page individually.
   nhl/matchups/index.html  -- the Matchups page (nhl/games/ forwards to it)
-  nhl/stats/index.html (+ stats/splits/, stats/edges/), nhl/trends/index.html -- drawn by assets/sport.js from nhl/sport.json
+  nhl/stats/index.html (+ stats/splits/, stats/day-of-week/, stats/edges/), nhl/trends/index.html -- drawn by assets/sport.js from nhl/sport.json
                          (and nhl/trends.json, scripts/trends.py)
   nhl/1st-period-stats/, nhl/hit-rates/ -- redirect stubs to nhl/stats/ (old URLs)
   schedule_data.json       -- OVERWRITTEN with the merged result, so the next
@@ -848,6 +848,10 @@ def how_to_read_html(sp, section):
         lines = ['Each row is a situation: the record, win % (ties and pushes left out) and units of every team-game that fits it.',
                  'Rows under 5 games stay hidden until they have enough. Green and red mark real edges: 60%+ (or 40% and under) '
                  'over 10+ games, or more than 5 units either way.']
+    elif section == 'days':
+        lines = ['Pick a day, a segment and a market: every team ranked by how it has done on that day of the week this season.',
+                 'Each row is the team\'s % (ties and pushes left out), its record, then its units at the closing price. '
+                 'Teams need 3 decided games on that day to show (ties and pushes don\'t count). Today\'s teams are marked.']
     elif section == 'edges':
         lines = ['How often: the share of finished games where the row came true.',
                  'Worth it at: the break-even price for that rate. A live price better than it (a bigger plus number, or a '
@@ -954,7 +958,14 @@ def write_h2h_pages(template):
 
 # The Stats pages: (data-section, folder under /{slug}/stats/, tab name, line under it)
 STATS_PAGES = [('stats', '', 'Overview', 'The big picture'), ('splits', 'splits', 'Splits', 'Find your spot'),
+               ('days', 'day-of-week', 'Day of Week', 'Who’s best each day'),
                ('edges', 'edges', 'Edges', 'Live-bet angles')]
+
+
+def stats_pages(sp):
+    """The sport's Stats pages: Day of Week for the daily sports only (Chris, Dec 1:
+    football's games all land on a couple of days)."""
+    return [x for x in STATS_PAGES if not (x[0] == 'days' and sp.get('schedule') == 'week')]
 
 
 # Edges is hidden (Nov 20): no tab or link anywhere, noindexed and out of
@@ -967,7 +978,7 @@ def stats_tabs_html(sp, current):
     tinted, the others with an arrow); hidden pages get no tab."""
     base = sports.section_path(sp, 'stats')
     out = []
-    for sec, sub, name, line in STATS_PAGES:
+    for sec, sub, name, line in stats_pages(sp):
         if sec in HIDDEN_STATS:
             continue
         cur = sec == current
@@ -985,6 +996,9 @@ def stats_meta(sp, page, season_label):
                    else 'moneyline, spread and O/U' if any(sports.has_ml(s) for s in sp['segments']) else 'spread and O/U')
         return {'title': sports.sport_title(sp, 'stats'), 'h1': sports.h1(sp, 'stats'), 'section': 'stats',
                 'desc': f"{sp['label']} {segs} results league-wide: {markets} records with units, scoring and the Money Board."}
+    if page == 'days':
+        return {'title': sports.sport_title(sp, 'days'), 'h1': sports.h1(sp, 'days'), 'section': 'stats',
+                'desc': f"{sp['label']} {segs} records by day of the week: every team's win, cover and Over rates on each day, with units."}
     if page == 'splits':
         return {'title': sports.sport_title(sp, 'splits'), 'h1': sports.h1(sp, 'splits'), 'section': 'stats',
                 'desc': f"{sp['label']} {segs} records by situation: home and road, favorite and underdog, rest and schedule."}
@@ -999,8 +1013,8 @@ def league_in(sp):
 
 
 def write_stats_pages(template, sp, teams_menu_html, season_label, has_data):
-    """/{slug}/stats/ (Overview), /stats/splits/ and /stats/edges/, every sport."""
-    for sec, sub, _, _ in STATS_PAGES:
+    """/{slug}/stats/ (Overview), /stats/splits/, /stats/day-of-week/ (daily sports) and /stats/edges/."""
+    for sec, sub, _, _ in stats_pages(sp):
         meta = stats_meta(sp, sec, season_label)
         if has_data:
             html = render_page(template, 'sport', teams_menu_html, meta=meta, sport=sp,
