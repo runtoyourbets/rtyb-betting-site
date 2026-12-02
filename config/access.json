@@ -11,6 +11,8 @@
   "index.picks": {"guest": 1, "free": 2, "premium": null},
   "index.trends": {"guest": 1, "free": 2, "premium": null},
   "index.streaks": {"guest": 1, "free": 2, "premium": null},
+  "index.matchups": {"guest": 1, "free": 2, "premium": null},
+  "index.odds": {"guest": 1, "free": 2, "premium": null},
 
   "sport.picks": {"guest": {"page": 1}, "free": 1, "premium": null, "_free": "1 per narrative; a pick unlocked under one narrative is unlocked everywhere it appears"},
   "sport.streaks": {"guest": {"page": 1}, "free": 1, "premium": null, "_free": "1 per section"},
@@ -29,14 +31,20 @@
  "phone_cards": 2,
  "_phone_cards": "Phones show this many cards in a row section (home, the Arenas, the index pages); desktop shows 3 (Chris, Dec 2).",
 
- "count_visible": ["sport.trends.team", "team.trends", "h2h.trends", "index.trends", "index.streaks", "index.picks", "front.trends", "front.streaks", "front.picks"],
+ "count_visible": ["sport.trends.team", "team.trends", "h2h.trends", "index.trends", "index.streaks", "index.picks", "index.matchups", "index.odds", "front.trends", "front.streaks", "front.picks"],
  "_count_visible": "Lists filtered by badge pills: the limit counts the cards in view, so each badge shows its top card(s).",
 
  "where": {
   "_about": "Which lists on which page: [list kind, CSS selector of the list; its children are the items]. Page types come from the page (see access.js pageType).",
   "home": [["front.streaks", "#team-watch .sl-cards"], ["front.trends", "#trends .ht-cards"], ["front.picks", "#picks .pk-cards"]],
   "hub": [["front.streaks", "#team-watch .sl-cards"], ["front.trends", "#trends .ht-cards"], ["front.picks", "#picks .pk-cards"]],
-  "index": [["index.picks", ".ix-group .pk-cards"], ["index.trends", ".ix-group .ht-cards"], ["index.streaks", ".ix-group .sl-cards"]],
+  "_index": "index:{page} (from the address) picks the rules for one index page; index is the fallback.",
+  "index": [],
+  "index:picks": [["index.picks", ".ix-group .pk-cards"]],
+  "index:trends": [["index.trends", ".ix-group .ht-cards"]],
+  "index:streaks": [["index.streaks", ".ix-group .sl-cards"]],
+  "index:matchups": [["index.matchups", ".ix-group .sl-cards"]],
+  "index:odds": [["index.odds", ".ix-group .sl-cards"]],
   "picks": [["sport.picks", ".pk-theme .pk-cards"]],
   "streaks": [["sport.streaks", "#sportApp .sl-cards, #sportApp .sk-wgrid, #sportApp .sk-list"]],
   "trends": [["sport.trends.matchup", "#matchup-trends .mt-grid"], ["sport.trends.team", "#team-trends .tt-cards"], ["sport.trends.league", "#league-trends .tr-cards"]],

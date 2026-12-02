@@ -30,6 +30,10 @@ class ConfigTest(unittest.TestCase):
         for k in ('index.picks', 'index.trends', 'index.streaks'):   # the index pages: Guest - Free - Premium
             self.assertEqual((L[k]['guest'], L[k]['free'], L[k]['premium']), (1, 2, None))
         self.assertEqual(self.c['where']['home'], self.c['where']['hub'])   # home and the Arenas the same
+        for k in ('index.matchups', 'index.odds'):   # the Matchups and Odds index pages too (Chris, Dec 2)
+            self.assertEqual((L[k]['guest'], L[k]['free'], L[k]['premium']), (1, 2, None))
+        for page in ('picks', 'trends', 'streaks', 'matchups', 'odds'):   # each index page its own rules
+            self.assertTrue(self.c['where']['index:' + page])
         self.assertEqual((L['sport.trends.matchup']['guest'], L['sport.trends.team']['guest'], L['sport.trends.league']['guest']), (1, 1, 2))
         self.assertEqual((L['sport.trends.matchup']['free'], L['sport.trends.team']['free'], L['sport.trends.league']['free']), (3, 3, 4))
         self.assertEqual(L['sport.picks']['guest'], {'page': 1})

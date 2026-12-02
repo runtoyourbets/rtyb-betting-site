@@ -74,7 +74,10 @@
     if (/\/teams\/[^\/]+\/$/.test(location.pathname)) return 'team';
     var app = document.getElementById('sportApp');
     if (app) return app.getAttribute('data-section');
-    if (document.querySelector('.ix')) return 'index';
+    if (document.querySelector('.ix')) {   // each index page its own rules (Chris, Dec 2)
+      var ix = (location.pathname.match(/\/(picks|trends|streaks|matchups|odds|stats)\/(?:index\.html)?$/) || [])[1];
+      return ix && CFG.where['index:' + ix] ? 'index:' + ix : 'index';
+    }
     if (document.getElementById('slate') || document.body.classList.contains('home')) return 'home';
     return '';
   }
@@ -157,7 +160,7 @@
     var codes = t.match(/\b([A-Z][A-Z0-9&]{1,4})\s*@\s*([A-Z][A-Z0-9&]{1,4})\b/);
     return (el.__acc = { sport: sport || '', match: match, logos: codes ? logoLine(codes[1], codes[2]) : '', when: when, logo: logo });
   }
-  function wordOf(kind) { return /picks/.test(kind) ? 'pick' : /streaks/.test(kind) ? 'streak' : 'trend'; }
+  function wordOf(kind) { return /picks/.test(kind) ? 'pick' : /streaks/.test(kind) ? 'streak' : /matchups/.test(kind) ? 'matchup' : /odds/.test(kind) ? 'odds' : 'trend'; }
   // a locked card (Chris, Dec 2): the sport's icon and name; picks and trends their matchup
   // with the team logos and time, a streak its team logo blurred; then the lock and the
   // button across the bottom. No tier pill, no badges.
@@ -180,7 +183,7 @@
       // just the lock: no text under it (Chris, Dec 2); the button says it
       '<div class="acc-face-lock" aria-label="' + (free ? 'Free ' : 'Premium ') + Wd + '">' + LOCK_SVG + '</div>' +
       '<button type="button" class="acc-face-btn' + (free ? '' : ' acc-face-btn-gold') + '" data-acc-open="' + (free ? 'signup' : 'premium') + '">' +
-      (free ? 'View Free ' : 'Unlock All ') + Wd + 's</button></div>';
+      (free ? 'View Free ' : 'Unlock All ') + Wd + (w === 'odds' ? '' : 's') + '</button></div>';
   }
   function lockItem(el, need, withCta, kind) {
     if (isCard(el)) {
