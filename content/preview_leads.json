@@ -748,5 +748,61 @@
    "start": "2026-12-02T02:40:00Z",
    "trend": "DAL has gone BTTS No"
   }
+ },
+ "2026-12-02": {
+  "all": {
+   "away": "ny",
+   "chip": "MIL UNDER 1Q TOTAL · 18 OF 22",
+   "home": "mil",
+   "id": "401910080",
+   "sport": "nba",
+   "start": "2026-12-03T01:00Z",
+   "trend": "MIL has gone Under the 1st quarter total"
+  },
+  "nba": {
+   "away": "ny",
+   "chip": "MIL UNDER 1Q TOTAL · 18 OF 22",
+   "home": "mil",
+   "id": "401910080",
+   "sport": "nba",
+   "start": "2026-12-03T01:00Z",
+   "trend": "MIL has gone Under the 1st quarter total"
+  },
+  "ncaab": {
+   "away": "massachusetts-minutemen",
+   "chip": "OVER: CONFERENCE GAMES · 1H O/U · 75% (15-5)",
+   "home": "eastern-michigan-eagles",
+   "id": "401911037",
+   "sport": "ncaab",
+   "start": "2026-12-02T23:30Z",
+   "trend": "Over: conference games (1H O/U)"
+  },
+  "ncaaf": {
+   "away": "louisiana-tech-bulldogs",
+   "chip": "GASO COVERED 1H SPREAD · 11 OF 12",
+   "home": "georgia-southern-eagles",
+   "id": "401869546",
+   "sport": "ncaaf",
+   "start": "2026-12-05T00:00Z",
+   "trend": "GASO has covered the 1st half spread"
+  },
+  "nfl": {
+   "away": "det",
+   "chip": "ATL OVER 1Q TOTAL · 9 OF 11",
+   "home": "atl",
+   "id": "401873098",
+   "sport": "nfl",
+   "start": "2026-12-06T18:00Z",
+   "trend": "ATL has gone Over the 1st quarter total"
+  },
+  "nhl": {
+   "away": "PIT",
+   "chip": "STL BTTS NO 1P · 19 OF 27",
+   "home": "STL",
+   "id": "2026020446",
+   "sport": "nhl",
+   "start": "2026-12-03T01:00:00Z",
+   "trend": "STL has gone BTTS No"
+  }
  }
 }
