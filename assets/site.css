@@ -2690,8 +2690,9 @@
     .fv-slate { grid-area: slate; } .fv-motd { grid-area: motd; } .fv-pair { grid-area: pair; } .fv-trends { grid-area: trends; }
     .fv-results { grid-area: results; } .fv-learn { grid-area: learn; }
     /* Chris, Nov 29: Slate, Big Numbers, Streaks to Watch, Hottest Trends, Yesterday's Results, Betting Guides */
-    .fv.fv-v2, .fv.fv-v2.fv-home { grid-template-rows: none; grid-template-areas: "slogan slogan" "hero hero" "yb yb" "slate slate" "bn bn" "pair pair" "trends trends" "results ad" "learn ad"; }
-    .fv-slate .sl-cards, .fv-trends .ht-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .fv.fv-v2, .fv.fv-v2.fv-home { grid-template-rows: none; grid-template-areas: "slogan slogan" "hero hero" "yb yb" "slate slate" "bn bn" "pair pair" "trends trends" "picks picks" "results ad" "learn ad"; }
+    .fv-picks { grid-area: picks; }   /* Today's Picks, under Hottest Trends (Chris, Dec 2) */
+    .fv-slate .sl-cards, .fv-trends .ht-cards, .fv-picks .pk-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .fv-learn .hl-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .fv-yb .fr-sec, .fv-tab .fr-sec, .fv-pair .fr-sec { padding-top: 20px; }
   }
@@ -4136,7 +4137,7 @@
   .pk-num { font-weight: var(--fw-team); color: var(--text); white-space: nowrap; }   /* a reason's percent and record (Chris, Dec 1) */
   /* ---- Guest / Free / Premium, test mode (scripts/access_client.js, config/access.json; Chris, Dec 1) ---- */
   .acc-lock { position: relative; }
-  .acc-lock > *:not(.acc-cta), .acc-lock > td { filter: blur(6px); pointer-events: none; user-select: none; }
+  .acc-lock > *:not(.acc-cta):not(.acc-face), .acc-lock > td { filter: blur(6px); pointer-events: none; user-select: none; }
   .acc-blur { filter: blur(6px); pointer-events: none; user-select: none; max-height: 520px; overflow: hidden; }
   .acc-cta { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 12px; text-align: center; }
   .acc-cta-row .acc-cta, .acc-view .acc-cta { position: static; }
@@ -4145,9 +4146,33 @@
   .acc-cta-d { margin: 0; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
   .acc-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 16px; border: 0; border-radius: 10px; background: var(--accent); color: var(--on-accent); font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-team); text-transform: uppercase; letter-spacing: 0.05em; cursor: pointer; }
   .acc-btn-gold { background: var(--gold); color: var(--on-gold); }
-  /* a locked pick keeps its game, time and badges in view; the call to action sits under them */
-  .acc-lock.pk-card > .pk-top, .acc-lock.pk-card > .pk-nar { filter: none; pointer-events: auto; }
-  .acc-lock.pk-card > .acc-cta { position: static; padding: 6px 0 0; }
+  /* a locked card (Picks, Trends, Streaks; Chris, Dec 2): its sport, matchup and time, then a
+     lock panel and the button across the whole bottom; nothing else of the card, no badges */
+  .acc-card { padding: 0 !important; display: flex !important; flex-direction: column; overflow: hidden; }
+  .acc-card > *:not(.acc-face) { display: none !important; }
+  .acc-face { flex: 1; display: flex; flex-direction: column; min-height: 200px; }
+  .acc-face-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 14px 0; }
+  .acc-sport { display: inline-flex; align-items: center; gap: 6px; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: var(--ls-label); color: var(--text-muted); }
+  .acc-tier { padding: 2px 8px; border-radius: 6px; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: var(--ls-label); }
+  .acc-tier-free { border: 1px solid var(--accent); color: var(--accent); }
+  .acc-tier-premium { background: var(--gold); color: var(--on-gold); }
+  .acc-face-match { padding: 8px 14px 0; font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); color: var(--text); }
+  .acc-face-time { padding: 2px 14px 0; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
+  .acc-sport .sport-icon { width: 16px; height: 16px; }
+  .acc-face-logos { display: flex; align-items: center; gap: 6px; }
+  .acc-tm { display: inline-flex; align-items: center; gap: 5px; }
+  .acc-at { color: var(--text-muted); font-weight: var(--fw-body); }
+  .acc-face-logos img, .acc-face-logos .tlogo, .acc-face-logos svg { width: 20px !important; height: 20px !important; }
+  .acc-face-blur { padding: 12px 14px 0; }
+  .acc-face-blur > * { width: 56px !important; height: 56px !important; filter: blur(7px); opacity: 0.85; }
+  .acc-face-blur img { width: 56px !important; height: 56px !important; }
+  /* the lock sits on the card itself (Chris, Dec 2: no tinted fill; it blends in, sharp) */
+  .acc-face-lock { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; margin: 12px 14px 0; padding: 14px 0; text-align: center; border-top: 1px solid var(--card-border); }
+  .acc-face-lock svg { color: var(--text); }
+  .acc-face-t { margin: 0; font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); color: var(--text); }
+  .acc-face-d { margin: 0; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
+  .acc-face-btn { width: 100%; min-height: 46px; border: 0; border-radius: 0; background: var(--accent); color: var(--on-accent); font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-team); text-transform: uppercase; letter-spacing: 0.05em; cursor: pointer; }
+  .acc-face-btn-gold { background: var(--gold); color: var(--on-gold); }
   .pk-hid { color: var(--text-muted); font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); }
   .pk-nar-lock { display: none; }
   .acc-lock .pk-nar-lock { display: grid; }
