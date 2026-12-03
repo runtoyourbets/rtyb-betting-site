@@ -2310,6 +2310,12 @@
    "agree": 4,
    "align": "Aligned",
    "away": "alabama-crimson-tide",
+   "close": {
+    "line": -5.5,
+    "price": -104
+   },
+   "clv": -0.014,
+   "clv_line": -1.0,
    "date": "2026-12-02",
    "evidence": [
     "E1",
@@ -2967,6 +2973,12 @@
    "agree": 4,
    "align": "Aligned",
    "away": "stanford-cardinal",
+   "close": {
+    "line": 73.5,
+    "price": -110
+   },
+   "clv": 0.0,
+   "clv_line": 0.0,
    "date": "2026-12-02",
    "evidence": [
     "E1",
@@ -3054,12 +3066,13 @@
    "sel": "away",
    "sport": "ncaab",
    "start": "2026-12-03T00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Rider"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "ncaab|401921874|game|ats|away": {
    "against": 0,
@@ -3152,12 +3165,13 @@
    "sel": "away",
    "sport": "ncaab",
    "start": "2026-12-03T00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Plus",
     "Rider"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "ncaab|401924780|game|ml|home": {
    "against": 1,
@@ -3306,12 +3320,13 @@
    "sel": "away",
    "sport": "ncaab",
    "start": "2026-12-03T00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.7407
   },
   "ncaab|401925734|1h|ats|away": {
    "against": 0,
