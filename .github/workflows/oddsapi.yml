@@ -11,6 +11,8 @@ name: The Odds API
 #   (scripts/oddsapi_markets_probe.py, at most 400 credits).
 # - baseball-books: how many books posted college baseball lines on sample
 #   days, Feb to May 2026 (scripts/oddsapi_baseball_books.py, at most 150).
+# - baseball-teams: every 2026 college baseball game with a moneyline, and
+#   per team how many (scripts/oddsapi_baseball_teams.py, at most 9,000).
 # - oddsapi-backfill: closing lines for finished games the admin and the
 #   Unabated feed don't have (scripts/backfill_oddsapi.py). Resumable; it
 #   commits every 30 minutes and at the end, and stops at 5h30m.
@@ -21,9 +23,9 @@ on:
   workflow_dispatch:
     inputs:
       job:
-        description: "backfill, second-half, probe, books, markets or baseball-books"
+        description: "backfill, second-half, probe, books, markets, baseball-books or baseball-teams"
         type: choice
-        options: [backfill, second-half, probe, books, markets, baseball-books]
+        options: [backfill, second-half, probe, books, markets, baseball-books, baseball-teams]
         default: backfill
       sport:
         description: "backfill: nhl, nba, ncaab, nfl, ncaaf, mlb, wnba or all"
@@ -46,7 +48,7 @@ concurrency:
 
 jobs:
   oddsapi-probe:
-    if: github.event.inputs.job == 'probe' || github.event.inputs.job == 'books' || github.event.inputs.job == 'markets' || github.event.inputs.job == 'baseball-books'
+    if: github.event.inputs.job == 'probe' || github.event.inputs.job == 'books' || github.event.inputs.job == 'markets' || github.event.inputs.job == 'baseball-books' || github.event.inputs.job == 'baseball-teams'
     runs-on: ubuntu-latest
     steps:
       - name: Check out repo
@@ -67,6 +69,7 @@ jobs:
           if [ "$JOB" = "books" ]; then python3 scripts/oddsapi_probe.py --books
           elif [ "$JOB" = "markets" ]; then python3 scripts/oddsapi_markets_probe.py
           elif [ "$JOB" = "baseball-books" ]; then python3 scripts/oddsapi_baseball_books.py
+          elif [ "$JOB" = "baseball-teams" ]; then python3 scripts/oddsapi_baseball_teams.py
           else python3 scripts/oddsapi_probe.py; fi
 
       - name: Commit and push the results
