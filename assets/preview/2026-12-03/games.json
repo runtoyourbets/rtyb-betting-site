@@ -112,7 +112,7 @@
    },
    {
     "label": "NHL · San Jose Sharks at New York Rangers · 7:00 PM ET",
-    "trends": 6,
+    "trends": 7,
     "value": "nhl:2026020451"
    },
    {
@@ -152,7 +152,7 @@
    },
    {
     "label": "NHL · Buffalo Sabres at Calgary Flames · 8:00 PM ET",
-    "trends": 8,
+    "trends": 7,
     "value": "nhl:2026020455"
    },
    {
@@ -202,7 +202,7 @@
    },
    {
     "label": "NCAAB · Washington State at Southern Illinois · 8:00 PM ET",
-    "trends": 6,
+    "trends": 5,
     "value": "ncaab:401920955"
    },
    {
@@ -432,7 +432,7 @@
    },
    {
     "label": "Washington State at Southern Illinois · 8:00 PM ET",
-    "trends": 6,
+    "trends": 5,
     "value": "ncaab:401920955"
    },
    {
@@ -637,7 +637,7 @@
    },
    {
     "label": "Washington Commanders at Tennessee Titans · 1:00 PM ET",
-    "trends": 26,
+    "trends": 24,
     "value": "nfl:401873102"
    },
    {
@@ -725,7 +725,7 @@
    },
    {
     "label": "San Jose Sharks at New York Rangers · 7:00 PM ET",
-    "trends": 6,
+    "trends": 7,
     "value": "nhl:2026020451"
    },
    {
@@ -735,7 +735,7 @@
    },
    {
     "label": "Buffalo Sabres at Calgary Flames · 8:00 PM ET",
-    "trends": 8,
+    "trends": 7,
     "value": "nhl:2026020455"
    },
    {

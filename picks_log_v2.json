@@ -3428,6 +3428,54 @@
    "tier": "A",
    "units": -1.0
   },
+  "ncaab|401917376|1h|total|hi": {
+   "against": 0,
+   "agree": 5,
+   "align": "Aligned",
+   "away": "uc-riverside-highlanders",
+   "date": "2026-12-03",
+   "evidence": [
+    "E4",
+    "E5",
+    "E1",
+    "E1",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 7,
+   "game": "401917376",
+   "home": "uc-irvine-anteaters",
+   "id": "ncaab|401917376|1h|total|hi",
+   "line": 66.5,
+   "lines": [
+    "UCI 1H total, 5 straight O",
+    "League: Over: conference games 60% (21-14) +5.02u",
+    "UCR 1H total, leans O 3 of 5"
+   ],
+   "mkt": "total",
+   "net": 7,
+   "other": null,
+   "pick": "1H Over 66.5",
+   "posted": "2026-12-03T18:10Z",
+   "price": -115,
+   "says": [
+    "UCI has gone Over in 5 straight 1st halfs.",
+    "League trend: conference games have gone Over, 21-14 (60%) this season.",
+    "UCR has gone Over in the 1st half in 3 of 5 this season.",
+    "UCI has gone Over in the 1st half in 5 of 5 this season.",
+    "Matchup: both teams lean Over in the 1st half (Fireworks)."
+   ],
+   "seg": "1h",
+   "sel": "hi",
+   "sport": "ncaab",
+   "start": "2026-12-04T03:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Rider"
+   ],
+   "tier": "A"
+  },
   "ncaab|401917377|game|total|hi": {
    "against": 0,
    "agree": 5,
