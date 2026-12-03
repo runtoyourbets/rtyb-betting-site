@@ -1889,13 +1889,14 @@
    "sel": "home",
    "sport": "nba",
    "start": "2026-12-03T02:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.8475
   },
   "nba|401910083|game|ats|home": {
    "against": 2,
@@ -1945,13 +1946,14 @@
    "sel": "home",
    "sport": "nba",
    "start": "2026-12-03T02:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.9091
   },
   "nba|401910084|1q|ats|home": {
    "against": 0,
@@ -2436,12 +2438,13 @@
    "sel": "home",
    "sport": "ncaab",
    "start": "2026-12-03T02:15Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.9091
   },
   "ncaab|401909528|1h|ats|home": {
    "against": 0,
@@ -3100,12 +3103,13 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-03T02:15Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Over",
     "Rider"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "ncaab|401920870|game|ml|away": {
    "against": 0,
