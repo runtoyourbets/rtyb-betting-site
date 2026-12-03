@@ -1390,14 +1390,15 @@
    "sel": "home",
    "sport": "nba",
    "start": "2026-12-03T01:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Plus",
     "Rider",
     "Hot",
     "Home Cooking"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "nba|401910080|1q|ml|home": {
    "against": 0,
@@ -1441,12 +1442,13 @@
    "sel": "home",
    "sport": "nba",
    "start": "2026-12-03T01:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Plus",
     "Rider"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nba|401910080|1q|total|lo": {
    "against": 0,
@@ -1493,13 +1495,14 @@
    "sel": "lo",
    "sport": "nba",
    "start": "2026-12-03T01:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Under",
     "Hot",
     "Home Cooking"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nba|401910081|1h|ats|away": {
    "against": 1,
@@ -1948,6 +1951,12 @@
    "agree": 4,
    "align": "Aligned",
    "away": "min",
+   "close": {
+    "line": 0.5,
+    "price": 100
+   },
+   "clv": -0.0495,
+   "clv_line": 1.0,
    "date": "2026-12-02",
    "evidence": [
     "E5",
@@ -1995,6 +2004,11 @@
    "agree": 5,
    "align": "Mixed",
    "away": "min",
+   "close": {
+    "line": null,
+    "price": -161
+   },
+   "clv": -0.0418,
    "date": "2026-12-02",
    "evidence": [
     "E5",
@@ -2043,6 +2057,12 @@
    "agree": 4,
    "align": "Mixed",
    "away": "min",
+   "close": {
+    "line": 220.5,
+    "price": -105
+   },
+   "clv": -0.0093,
+   "clv_line": 0.0,
    "date": "2026-12-02",
    "evidence": [
     "E4",
@@ -2805,12 +2825,13 @@
    "sel": "lo",
    "sport": "ncaab",
    "start": "2026-12-03T01:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Under",
     "Road Weary"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "ncaab|401911339|game|total|lo": {
    "against": 0,
