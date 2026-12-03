@@ -15,8 +15,8 @@ replace those two calls in PLANS_JS; nothing else changes.
               checkout. Free: straight to checkout. Premium: "You're
               Premium" instead of the plan cards, no upgrade buttons.
 
-Visible text: /register/ says Run To Your Bets; /pricing/ says RTYB (Chris,
-Dec 2: the brand on the Premium page). Titles and descriptions keep the full
+Visible text: RTYB in the page bodies (Chris, Dec 2: the pricing page, then
+the register page's RTYB Newsletter). Titles and descriptions keep the full
 name. CSS: template.html
 (.pl-*).
 """
@@ -40,7 +40,7 @@ WATCH = ('<svg class="pl-watch" width="22" height="22" viewBox="3 19 54 58" fill
          '<line x1="30" y1="52" x2="40.8" y2="43" stroke-width="4" stroke-linecap="round"/><circle cx="30" cy="52" r="3.5" fill="currentColor" stroke="none"/></svg>')
 
 FREE_PERKS = ['Free Picks, Trends and Streaks', 'Full Game &amp; 2nd Half Lines', 'Units, ROI &amp; Recent Form',
-              'Head-to-Head History &amp; Team Stats', 'The Run To Your Bets Newsletter']
+              'Head-to-Head History &amp; Team Stats', 'The RTYB Newsletter']
 
 # (feature, in Free) - Premium has every row
 INCLUDED = [('Free Picks, Trends &amp; Streaks', True), ('Full Game &amp; 2nd Half Lines', True),

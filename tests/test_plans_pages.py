@@ -48,8 +48,8 @@ class PlansPagesTest(unittest.TestCase):
         self.assertEqual(len(re.findall(r'<details class="pl-q" open>', h)), 1)
 
     def test_names_and_hyphens(self):
-        # /register/ says the full name; /pricing/ says RTYB (Chris, Dec 2)
-        self.assertNotIn('RTYB', visible(P.register_body()))
+        # the page bodies say RTYB (Chris, Dec 2)
+        self.assertIn('The RTYB Newsletter', visible(P.register_body()))
         pr = visible(P.pricing_body())
         for s in ('RTYB Premium', 'RTYB Newsletter', 'Does RTYB take bets?', 'No. RTYB is information only.'):
             self.assertIn(s, pr)
