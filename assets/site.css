@@ -1408,7 +1408,6 @@
   /* Day of Week cleanup (Chris, Dec 3): All Games table, team search */
   .dw-sample { margin: 4px 0 10px; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); color: var(--text-muted); }
   .dw-sample b { color: var(--text); font-weight: var(--fw-team); }
-  .dw-split { margin: 0 0 10px; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
   .dw-none .tll-name, .dw-none .tll-val { color: var(--text-muted); }
   .dw-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--card-border); border-radius: var(--card-radius); background: var(--panel); }
   .dw-table { width: 100%; min-width: 640px; border-collapse: collapse; }
@@ -1425,7 +1424,31 @@
   .dw-lock > * { filter: blur(5px); user-select: none; pointer-events: none; }
   .dw-unlock { min-height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
   .dw-h3 { margin: 22px 0 8px; font-family: var(--ff-display); font-size: var(--fs-section); font-weight: var(--fw-section); color: var(--text); }
-  .dw-search input { width: 100%; max-width: 320px; min-height: 44px; margin: 0 0 10px; padding: 0 12px; border: 1px solid var(--card-border); border-radius: 10px;
+  /* Teams on desktop (Chris, Dec 3 pm, option A): every market as a column, the picked one ranks;
+     phones keep the one-market list and its Market pills */
+  .dw-desk { overflow: hidden; padding-bottom: 6px; }
+  .dw-ttable { width: 100%; border-collapse: collapse; }
+  .dw-ttable th { cursor: default; }
+  .dw-ttable .dw-rk { width: 28px; color: var(--text-muted); }
+  .dw-ttable td { white-space: normal; }
+  .dw-ttable td.team-cell { font-weight: var(--fw-team); }
+  .dw-tn { color: var(--text); text-decoration: none; flex-wrap: nowrap; }
+  .dw-tn:hover span { color: var(--accent); }
+  .dw-sort { padding: 0; border: 0; background: none; cursor: pointer; font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; min-height: 32px; }
+  .dw-sort.dw-on, .dw-sort:hover { color: var(--accent-purple-text); }
+  .dw-ttable td.dw-on { background: var(--cell); }
+  .st-card.dw-mob { display: none; }
+  @media (max-width: 640px) {
+    .st-card.dw-desk { display: none; }
+    .st-card.dw-mob { display: flex; }
+  }
+  @media (min-width: 641px) {
+    #dwMkt { display: none; }
+  }
+  .dw-search { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 10px; }
+  .dw-search .dw-conf { min-height: 44px; flex: 0 1 260px; }
+  .dw-empty { padding: 12px 0; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); list-style: none; }
+  .dw-search input { flex: 1 1 220px; width: 100%; max-width: 320px; min-height: 44px; margin: 0; padding: 0 12px; border: 1px solid var(--card-border); border-radius: 10px;
     background: var(--cell); color: var(--text); font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); }
   /* phones (Chris, Dec 3: no side scrolling): each segment its own card, the markets stacked
      under it with their names; team abbreviations instead of cut-off names */

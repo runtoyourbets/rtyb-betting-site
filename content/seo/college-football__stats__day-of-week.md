@@ -1,20 +1,20 @@
 ---
 path: "/college-football/stats/day-of-week/"
 title: "College Football First Quarter & First Half Day of Week Stats | Run To Your Bets"
-description: "College Football first quarter and first half records on Saturdays vs every other day: favorites, underdogs, Overs and every team's cover rate, with units."
-description_offseason: "College Football first quarter and first half records on Saturdays vs every other day from last season, with units. Next season starts {{season_start}}."
+description: "College Football first quarter and first half records for each day they play: favorites, underdogs, Overs and every team's cover rate, with units."
+description_offseason: "College Football first quarter and first half records for each day they play, last season, with units. Next season starts {{season_start}}."
 ---
 ## Run To Your Bets College Football First Quarter & First Half Day of Week Stats
 
-Most College Football games are played on a Saturday, so Run To Your Bets splits the season in two: Saturday and Every Other Day (weeknight games, holiday games and bowls). All Games shows the whole league on each side of the split: favorites and underdogs, Overs and Unders, and home and away, for every segment. Teams ranks every team on either side.
+Run To Your Bets splits the College Football season by the day each game was played, and lists every day that had a game. All Games shows the whole league on that day: favorites and underdogs, Overs and Unders, and home and away, for every segment. Teams ranks every team on that day, with every market side by side.
 
 ### Example
 
-Open Every Other Day, pick the 1st half spread, and you see how favorites have done in weeknight games compared with the rest of the season. Switch to Teams to see who has covered most away from Saturday.
+Open Tuesday, pick the 1st half, and compare how favorites have done there with how they have done on a Saturday. Switch to Teams to see who has covered most in weeknight games.
 
 ### What I look for
 
-A gap between Saturday and every other day that holds across a full season, not a handful of games. Short weeks squeeze teams, so that is the first place to look.
+A day that plays differently from Saturday across a full season, not a handful of games. Short weeks squeeze teams, so the odd days are the first place to look.
 
 ## More College Football first quarter and first half betting
 
@@ -26,9 +26,9 @@ A gap between Saturday and every other day that holds across a full season, not 
 
 ## FAQ
 
-### What counts as Every Other Day?
+### Which days are listed?
 
-Every College Football game that does not start on a Saturday (Eastern time): weeknight games, holiday games and bowls.
+Every day of the week that had a College Football game this season, by its start date in Eastern time. A day with no games is left out.
 
 ### Does every team show?
 

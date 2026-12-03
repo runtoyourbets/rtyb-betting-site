@@ -2803,26 +2803,22 @@
   //     closing price, then a Home / Away block.
   //   Teams: every team ranked on the picked day in one segment and market. No minimum:
   //     teams with 0 decided games at the bottom with "-". No sample tags or footnote (Chris, Dec 3).
-  // Daily sports pick Mon-Sun (opens on today); NFL picks Sunday | Every Other Day,
-  // College Football Saturday | Every Other Day. ?view=all|teams&day=thu|sun|sat|other.
+  // Daily sports pick Mon-Sun (opens on today). NFL and College Football (Chris, Dec 3
+  // pm): every day separately, only the days with a game this season, in game-week
+  // order (Tue, Wed, Thu, Fri, Sat, Sun, Mon). ?view=all|teams&day=mon..sun.
+  // College Teams: 50 teams, then More (50 at a time), and the conference dropdown.
   // A game's day is its start date in ET. Nothing here grades a game: it tallies the
   // results and units already on each game (res / fr, u).
   var DW_DAYS = [[1, 'mon', 'Mon', 'Monday'], [2, 'tue', 'Tue', 'Tuesday'], [3, 'wed', 'Wed', 'Wednesday'], [4, 'thu', 'Thu', 'Thursday'],
                  [5, 'fri', 'Fri', 'Friday'], [6, 'sat', 'Sat', 'Saturday'], [0, 'sun', 'Sun', 'Sunday']];
-  var DW = { day: null, mk: null, view: null, q: '' };
+  var DW_PAGE = 50;
+  var DW = { day: null, mk: null, view: null, q: '', shown: DW_PAGE };
   function dwDay(d) { return new Date(d + 'T12:00:00Z').getUTCDay(); }
-  // football's two groups: the main day, then every other day (Thu, Mon, Fri, bowls...)
-  function dwGroup() {
-    return D.sport === 'nfl' ? { n: 0, key: 'sun', name: 'Sunday' } : D.sport === 'ncaaf' ? { n: 6, key: 'sat', name: 'Saturday' } : null;
-  }
+  function dwFootball() { return D.sport === 'nfl' || D.sport === 'ncaaf'; }
   // the picks: [key, pill, words for "on ___", weekday numbers]
   function dwPicks() {
-    var G = dwGroup();
-    if (G) {
-      var rest = [0, 1, 2, 3, 4, 5, 6].filter(function(n) { return n !== G.n; });
-      return [[G.key, G.name, G.name + 's', [G.n]], ['other', 'Every Other Day', 'every other day', rest]];
-    }
-    return DW_DAYS.map(function(x) { return [x[1], x[2], x[3] + 's', [x[0]]]; });
+    var days = dwFootball() ? [2, 3, 4, 5, 6, 0, 1].map(function(n) { return DW_DAYS.filter(function(x) { return x[0] === n; })[0]; }) : DW_DAYS;
+    return days.map(function(x) { return [x[1], x[2], x[3] + 's', [x[0]]]; });
   }
   function dwGameDate(g, d) { return g.start ? etDay(g.start) : d; }
   // every game in the season with its ET date, once
@@ -2972,9 +2968,10 @@
   }
   function renderDays() {
     if (!D.season || !allDates().length) { noStats(); return; }
-    var picks = dwPicks(), G = dwGroup(), today = todayET(), all = dwAll();
-    var counts = {};   // games (any state) per pick: a pick with none this season is disabled
+    var picks = dwPicks(), today = todayET(), all = dwAll();
+    var counts = {};   // games (any state) per pick: a pick with none this season is disabled (football: left out)
     picks.forEach(function(p) { counts[p[0]] = all.filter(function(x) { return dwIn(p, x.d); }).length; });
+    if (dwFootball() && picks.some(function(p) { return counts[p[0]]; })) picks = picks.filter(function(p) { return counts[p[0]]; });
     if (DW.view == null) {
       var q = new URLSearchParams(location.search);
       DW.view = q.get('view') === 'teams' ? 'teams' : 'all';
@@ -2983,12 +2980,13 @@
     }
     if (!DW.day) {
       var tn = dwDay(today);
-      var p0 = G ? (tn === G.n ? picks[0] : picks[1]) : picks.filter(function(p) { return p[3][0] === tn; })[0];
-      // today's weekday with no games this season: the next day that has some
-      if (!counts[p0[0]]) {
-        for (var i = 1; i <= 7 && !counts[p0[0]]; i++) { var nn = (tn + i) % 7; p0 = picks.filter(function(p) { return p[3].indexOf(nn) !== -1; })[0] || p0; }
+      // today, or the next day of the week that has games this season
+      var p0 = null;
+      for (var i = 0; i < 7 && !p0; i++) {
+        var nn = (tn + i) % 7;
+        p0 = picks.filter(function(p) { return p[3][0] === nn && counts[p[0]]; })[0] || null;
       }
-      DW.day = p0[0];
+      DW.day = (p0 || picks[0])[0];
     }
     document.addEventListener('rtyb-access', function() { draw(document.getElementById('dayOfWeek')); });
     function draw(anchor) {
@@ -3006,21 +3004,13 @@
       var unitPills = '<div class="seg-toggle st-row-pills" role="group" aria-label="Show">' + [['pct', '%'], ['units', 'Units']].map(function(o) {
         return '<button class="seg-btn" data-ss="days" data-ss-view="' + o[0] + '" aria-pressed="' + (o[0] === st.view) + '">' + o[1] + '</button>';
       }).join('') + '</div>';
-      // football's Every Other Day: which days those are
-      var spread = '';
-      if (G && pick[0] === 'other') {
-        var by = {};
-        played.forEach(function(x) { var n = dwDay(x.d); by[n] = (by[n] || 0) + 1; });
-        var parts = Object.keys(by).map(Number).sort(function(a, b) { return by[b] - by[a]; }).map(function(n) { return DW_DAYS.filter(function(x) { return x[0] === n; })[0][2] + ' ' + by[n]; });
-        if (parts.length) spread = '<p class="dw-split">' + esc(parts.join(' · ')) + ' game' + (played.length === 1 ? '' : 's') + '</p>';
-      }
       var tonightTag = isToday && slate ? ' <span class="dw-tag"><span class="dw-w">Tonight</span></span>' : '';
       var body, rows;
       if (DW.view === 'all') {
         rows = viewPills + dayPills + unitPills;
         var games = leagueOnly(played.map(function(x) { return x.g; }));
         var segsK = dwSegs(), cols = dwAllCols(), locked = dwLocked();
-        var n = games.length, word = G ? (pick[0] === 'other' ? 'Every other day' : pick[2]) : pick[2];
+        var n = games.length, word = pick[2];
         var sample = '<p class="dw-sample">' + esc(word) + ' this season: <b>' + n + ' game' + (n === 1 ? '' : 's') + '</b>' + tonightTag + '</p>';
         var pkN = 0, notes = [];
         var table = dwTable(cols, segsK, byU, function(k, c, lock) {
@@ -3045,7 +3035,7 @@
         }, locked);
         if (pkN) notes.push("PK: pick'ems, left out of Fav / Dog.");
         notes.push('Ties and pushes are in the record (the last number) and left out of the %. Units at the closing price; a push is 0u.');
-        body = sample + spread +
+        body = sample +
           (n ? table + (locked ? '<button type="button" class="pm-unlock dw-unlock" data-dw-unlock>Unlock every segment</button>' : '') +
             '<h3 class="dw-h3">Home / Away</h3>' + ha +
             '<p class="st-foot">' + (neutral ? 'Neutral: ' + neutral + ' game' + (neutral === 1 ? '' : 's') + ' at a neutral site, left out of Home / Away. ' : '') + notes.join(' ') + '</p>'
@@ -3070,10 +3060,20 @@
           onDay.forEach(function(x) { ids[x.g.id] = 1; });
           var tonight = {};
           if (isToday) tmSlate().forEach(function(g) { tonight[g.away] = 1; tonight[g.home] = 1; });
-          var list = Object.keys(D.teams).map(function(s) {
-            var a = tmAgg(s, p.k, p.m, 'all', teamGames(s).filter(function(g) { return ids[g.id]; }));
-            a.dec = p.m === 'ml3' || p.m === 'per' ? a.gp : a.w + a.l;
-            return { s: s, a: a };
+          // college: the conference dropdown (shared with Matchups, Odds and Streaks)
+          // every market of the segment per team: desktop shows them all as columns (Chris, Dec 3 pm:
+          // option A), phones the picked one. The picked market (DW.mk) ranks the list.
+          function agg(s, x, gs) {
+            var a = tmAgg(s, x.k, x.m, 'all', gs);
+            a.dec = x.m === 'ml3' || x.m === 'per' ? a.gp : a.w + a.l;
+            return a;
+          }
+          var list = Object.keys(D.teams).filter(confTeam).map(function(s) {
+            var gs = teamGames(s).filter(function(g) { return ids[g.id]; }), all2 = {};
+            ps.forEach(function(x) { all2[x.k + '|' + x.m] = x === p ? null : agg(s, x, gs); });
+            var a = agg(s, p, gs);
+            all2[p.k + '|' + p.m] = a;
+            return { s: s, a: a, all: all2 };
           });
           // % (then decided games, then units): a 5-0 team above a 1-0 team. Units: units first.
           list.sort(function(x, y) {
@@ -3083,28 +3083,56 @@
             return byU ? (Y.units - X.units || (Y.pct || 0) - (X.pct || 0) || Y.dec - X.dec)
               : ((Y.pct || 0) - (X.pct || 0) || Y.dec - X.dec || Y.units - X.units);
           });
-          var what = byU ? 'Units' : TM_INFO[p.m].pct, q = DW.q.trim().toLowerCase(), rank = 0;
-          var lis = list.map(function(x) {
+          var what = byU ? 'Units' : TM_INFO[p.m].pct, q = DW.q.trim().toLowerCase(), rank = 0, paged = tlCollege();
+          // college: DW.shown teams (50, then 50 more per More); a search looks through all of them
+          var lis = list.map(function(x, i) {
             var a = x.a, ranked = a.dec > 0;
             if (ranked) rank++;
-            var hide = q && (shortName(x.s) + ' ' + (team(x.s).name || '') + ' ' + tcode(x.s)).toLowerCase().indexOf(q) === -1;
-            return '<li' + (hide ? ' hidden' : '') + '><a class="tll-row sl-row' + (tonight[x.s] ? ' dw-today' : '') + (ranked ? '' : ' dw-none') + '" href="' + teamUrl(x.s) + '">' +
+            var hide = q ? (shortName(x.s) + ' ' + (team(x.s).name || '') + ' ' + tcode(x.s)).toLowerCase().indexOf(q) === -1 : paged && i >= DW.shown;
+            return '<li data-i="' + i + '"' + (hide ? ' hidden' : '') + '><a class="tll-row sl-row' + (tonight[x.s] ? ' dw-today' : '') + (ranked ? '' : ' dw-none') + '" href="' + teamUrl(x.s) + '">' +
               '<span class="tll-rank">' + (ranked ? rank : '-') + '</span>' + badge(x.s, 20) +
               '<span class="tll-name">' + nameHtml(x.s) + (tonight[x.s] ? ' <span class="dw-tag"><span class="dw-w">Today</span></span>' : '') + '</span>' +
               '<span class="tll-val">' + (ranked ? (byU ? tmUnits(a) : tmPct(a.pct)) + ' <span class="tll-sub">(' + tpRec(a, p.m) + ')</span>' + (byU ? '' : ' <span class="dw-u">' + tmUnits(a) + '</span>') : '-') + '</span></a></li>';
           }).join('');
-          var search = tlCollege() ? '<div class="dw-search"><input type="search" id="dwSearch" placeholder="Find a team" aria-label="Find a team" value="' + esc(DW.q) + '" autocomplete="off"></div>' : '';
-          body = (G ? spread : '') + search + '<div class="st-card tll-card dw-card"><div class="st-head"><h4>' + esc(pick[2].charAt(0).toUpperCase() + pick[2].slice(1) + ' · ' + segName(anySeg(k) || { key: k }) + ' · ' + p.label + ' · ' + what) + tonightTag + '</h4></div>' +
-            '<ol class="tll-list">' + lis + '</ol></div>';
+          // desktop: a row per team, a column per market; click a column to rank by it
+          rank = 0;
+          function cellTxt(a, m) {
+            if (!a || !a.dec) return '<span class="dw-na">-</span>';
+            return byU ? tmUnits(a) + ' <span class="tll-sub">' + tmPct(a.pct) + ' (' + tpRec(a, m) + ')</span>'
+              : tmPct(a.pct) + ' <span class="tll-sub">(' + tpRec(a, m) + ')</span> ' + tmUnits(a);
+          }
+          var trs = list.map(function(x, i) {
+            var ranked = x.a.dec > 0;
+            if (ranked) rank++;
+            var hide = q ? (shortName(x.s) + ' ' + (team(x.s).name || '') + ' ' + tcode(x.s)).toLowerCase().indexOf(q) === -1 : paged && i >= DW.shown;
+            return '<tr data-i="' + i + '"' + (hide ? ' hidden' : '') + (tonight[x.s] ? ' class="dw-today"' : '') + '><td class="dw-rk">' + (ranked ? rank : '-') + '</td>' +
+              '<td class="team-cell"><a class="tl-team dw-tn" href="' + teamUrl(x.s) + '">' + badge(x.s, 20) + '<span>' + esc(tlName(x.s)) + '</span>' +
+              (tonight[x.s] ? ' <span class="dw-tag"><span class="dw-w">Today</span></span>' : '') + '</a></td>' +
+              ps.map(function(y) { var key = y.k + '|' + y.m; return '<td class="num' + (y === p ? ' dw-on' : '') + '">' + cellTxt(x.all[key], y.m) + '</td>'; }).join('') + '</tr>';
+          }).join('');
+          var thead = '<tr><th class="dw-rk" scope="col">#</th><th scope="col">Team</th>' + ps.map(function(y) {
+            var on = y === p;
+            return '<th class="num" scope="col" aria-sort="' + (on ? 'descending' : 'none') + '"><button type="button" class="dw-sort' + (on ? ' dw-on' : '') + '" data-dw-mk="' + y.k + '|' + y.m + '">' +
+              esc(y.label) + '<span class="arrow">' + (on ? '▼' : '') + '</span></button></th>';
+          }).join('') + '</tr>';
+          var desk = '<div class="st-card dw-desk"><div class="st-head"><h4>' + esc(pick[2].charAt(0).toUpperCase() + pick[2].slice(1) + ' · ' + segName(anySeg(k) || { key: k }) + ' · ' + (byU ? 'Units' : '%')) + tonightTag + '</h4></div>' +
+            '<table class="tl-table dw-ttable"><thead>' + thead + '</thead><tbody>' + (trs || '<tr><td colspan="' + (ps.length + 2) + '" class="dw-empty">No teams in this conference.</td></tr>') + '</tbody></table></div>';
+          var search = tlCollege() ? '<div class="dw-search"><input type="search" id="dwSearch" placeholder="Find a team" aria-label="Find a team" value="' + esc(DW.q) + '" autocomplete="off">' + confSel(' dw-conf') + '</div>' : '';
+          var more = paged && list.length ? '<div class="tl-more dw-more"' + (q ? ' hidden' : '') + '>' + (list.length > DW.shown ? '<button class="seg-btn" type="button" data-dw-more>More</button>' : '') +
+            '<span class="tl-count">' + Math.min(DW.shown, list.length) + ' of ' + list.length + '</span></div>' : '';
+          body = search + desk + '<div class="st-card tll-card dw-card dw-mob"><div class="st-head"><h4>' + esc(pick[2].charAt(0).toUpperCase() + pick[2].slice(1) + ' · ' + segName(anySeg(k) || { key: k }) + ' · ' + p.label + ' · ' + what) + tonightTag + '</h4></div>' +
+            '<ol class="tll-list">' + (lis || '<li class="dw-empty">No teams in this conference.</li>') + '</ol></div>' + more;
         }
       }
       app.innerHTML = stSectionRows('dayOfWeek', 'Day of Week', rows, body, DW.view === 'all' ? 'dw-all' : '');
-      app.querySelectorAll('[data-dw-day]').forEach(function(b) { b.onclick = function() { if (b.disabled) return; DW.day = b.getAttribute('data-dw-day'); dwUrl(); draw(document.getElementById('dayOfWeek')); }; });
+      app.querySelectorAll('[data-dw-day]').forEach(function(b) { b.onclick = function() { if (b.disabled) return; DW.day = b.getAttribute('data-dw-day'); DW.shown = DW_PAGE; dwUrl(); draw(document.getElementById('dayOfWeek')); }; });
+      app.querySelectorAll('[data-dw-more]').forEach(function(b) { b.onclick = function() { DW.shown += DW_PAGE; draw(document.getElementById('dayOfWeek')); }; });
+      wireConf(app, function() { DW.shown = DW_PAGE; draw(document.getElementById('dayOfWeek')); });
       app.querySelectorAll('[data-dw-view]').forEach(function(b) { b.onclick = function() { DW.view = b.getAttribute('data-dw-view'); dwUrl(); draw(document.getElementById('dayOfWeek')); }; });
-      app.querySelectorAll('[data-dw-mk]').forEach(function(b) { b.onclick = function() { DW.mk = b.getAttribute('data-dw-mk'); draw(document.getElementById('dayOfWeek')); }; });
+      app.querySelectorAll('[data-dw-mk]').forEach(function(b) { b.onclick = function() { DW.mk = b.getAttribute('data-dw-mk'); DW.shown = DW_PAGE; draw(document.getElementById('dayOfWeek')); }; });
       app.querySelectorAll('[data-ss]').forEach(function(b) {
         b.onclick = function() {
-          if (b.hasAttribute('data-ss-seg')) st.k = b.getAttribute('data-ss-seg');
+          if (b.hasAttribute('data-ss-seg')) { st.k = b.getAttribute('data-ss-seg'); DW.shown = DW_PAGE; }
           else if (b.hasAttribute('data-ss-view')) st.view = b.getAttribute('data-ss-view');
           draw(document.getElementById('dayOfWeek'));
         };
@@ -3113,7 +3141,11 @@
       if (sb) sb.oninput = function() {
         DW.q = sb.value;
         var q = DW.q.trim().toLowerCase();
-        app.querySelectorAll('.dw-card .tll-list > li').forEach(function(li) { li.hidden = !!q && li.textContent.toLowerCase().indexOf(q) === -1; });
+        app.querySelectorAll('.dw-card .tll-list > li[data-i], .dw-ttable tbody tr[data-i]').forEach(function(li) {
+          li.hidden = q ? li.textContent.toLowerCase().indexOf(q) === -1 : +li.getAttribute('data-i') >= DW.shown;
+        });
+        var mo = app.querySelector('.dw-more');
+        if (mo) mo.hidden = !!q;
       };
       wireTips(app);
       back();

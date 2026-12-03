@@ -1,20 +1,20 @@
 ---
 path: "/nfl/stats/day-of-week/"
 title: "NFL First Quarter & First Half Day of Week Stats | Run To Your Bets"
-description: "NFL first quarter and first half records on Sundays vs every other day: favorites, underdogs, Overs and every team's cover rate, with units."
-description_offseason: "NFL first quarter and first half records on Sundays vs every other day from last season, with units. Next season starts {{season_start}}."
+description: "NFL first quarter and first half records for each day they play, Thursday to Monday: favorites, underdogs, Overs and every team's cover rate, with units."
+description_offseason: "NFL first quarter and first half records for each day they play, Thursday to Monday, from last season, with units. Next season starts {{season_start}}."
 ---
 ## Run To Your Bets NFL First Quarter & First Half Day of Week Stats
 
-Most NFL games are played on a Sunday, so Run To Your Bets splits the season in two: Sunday and Every Other Day (Thursday, Monday and Saturday games, holidays and international games). All Games shows the whole league on each side of the split: favorites and underdogs, Overs and Unders, and home and away, for every segment. Teams ranks every team on either side.
+Run To Your Bets splits the NFL season by the day each game was played, and lists every day that had a game. All Games shows the whole league on that day: favorites and underdogs, Overs and Unders, and home and away, for every segment. Teams ranks every team on that day, with every market side by side.
 
 ### Example
 
-Open Every Other Day, pick the 1st half spread, and you see how favorites have done in Thursday and Monday night games compared with the rest of the season. Switch to Teams to see who has covered most away from Sunday.
+Open Thursday, pick the 1st half, and compare how favorites have done there with how they have done on a Sunday. Switch to Teams to see who has covered most in short-week Thursday games.
 
 ### What I look for
 
-A gap between Sunday and every other day that holds across a full season, not a handful of games. Short weeks squeeze teams, so that is the first place to look.
+A day that plays differently from Sunday across a full season, not a handful of games. Short weeks squeeze teams, so the odd days are the first place to look.
 
 ## More NFL first quarter and first half betting
 
@@ -26,9 +26,9 @@ A gap between Sunday and every other day that holds across a full season, not a 
 
 ## FAQ
 
-### What counts as Every Other Day?
+### Which days are listed?
 
-Every NFL game that does not start on a Sunday (Eastern time): Thursday, Monday and Saturday games, holidays and international games.
+Every day of the week that had a NFL game this season, by its start date in Eastern time. A day with no games is left out.
 
 ### Does every team show?
 

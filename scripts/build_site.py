@@ -851,18 +851,18 @@ def how_to_read_html(sp, section):
                  'Rows under 5 games stay hidden until they have enough. Green and red mark real edges: 60%+ (or 40% and under) '
                  'over 10+ games, or more than 5 units either way.']
     elif section == 'days':
-        # Chris, Dec 3: All Games + Teams, no minimum, football's day groups
-        main = {'nfl': 'Sunday', 'ncaaf': 'Saturday'}.get(sp['key'])
+        # Chris, Dec 3: All Games + Teams, no minimum; football every day separately (pm), college 50 at a time
+        football = sp['key'] in ('nfl', 'ncaaf')
         fav = 'closing moneyline' if sp['key'] in ('nhl', 'mlb') else 'closing spread'
-        lines = [(f'Pick {main} or Every Other Day: every game not on a {main} (Thursday, Monday, Friday'
-                  + (', Saturday' if main == 'Sunday' else ', Tuesday and Wednesday') + ' games, holidays and the postseason). '
-                  'Every Other Day lists which days those were above the table.') if main else
-                 'Pick a day of the week. A game\'s day is its start date in Eastern time; a day with no games this season is greyed out.',
+        lines = ['Pick a day of the week. A game\'s day is its start date in Eastern time; '
+                 + ('only the days with a game this season are listed.' if football else 'a day with no games this season is greyed out.'),
                  'All Games: the whole league on that day this season, a row per segment and a column per market. Each cell shows both sides: '
                  f'the record, the % (ties and pushes left out) and the units at the closing price. Favorite and underdog come from the {fav}; '
                  'pick\'ems are left out and counted as PK. Home / Away below leaves out neutral-site games.',
-                 'Teams: pick a segment and a market. Every team with a decided game on that day is ranked by % (or units), then by decided games, '
-                 'so a 5-0 team sits above a 1-0 team. Teams with none sit at the bottom with a dash. Today\'s teams are marked.']
+                 'Teams: pick a segment. On a computer every market is a column (click one to rank by it); on a phone, pick the market. '
+                 'Every team with a decided game on that day is ranked by % (or units), then by decided games, '
+                 'so a 5-0 team sits above a 1-0 team. Teams with none sit at the bottom with a dash. Today\'s teams are marked.'
+                 + (' College: 50 teams at a time (More shows the next 50), a conference filter and a team search.' if sp['key'] in ('ncaab', 'ncaaf') else '')]
     elif section == 'edges':
         lines = ['How often: the share of finished games where the row came true.',
                  'Worth it at: the break-even price for that rate. A live price better than it (a bigger plus number, or a '
@@ -975,7 +975,7 @@ STATS_PAGES = [('stats', '', 'Overview', 'The big picture'), ('splits', 'splits'
 
 def stats_pages(sp):
     """The sport's Stats pages. Day of Week for every sport (Chris, Dec 3): NFL and
-    College Football group their days (Sunday / Saturday | Every Other Day)."""
+    College Football list every day with a game separately (Chris, Dec 3 pm)."""
     return list(STATS_PAGES)
 
 
@@ -1009,7 +1009,7 @@ def stats_meta(sp, page, season_label):
                 'desc': f"{sp['label']} {segs} results league-wide: {markets} records with units, scoring and the Money Board."}
     if page == 'days':
         return {'title': sports.sport_title(sp, 'days'), 'h1': sports.h1(sp, 'days'), 'section': 'stats',
-                'desc': (f"{sp['label']} {segs} records on {'Sundays vs every other day' if sp['key'] == 'nfl' else 'Saturdays vs every other day' if sp['key'] == 'ncaaf' else 'each day of the week'}: "
+                'desc': (f"{sp['label']} {segs} records on {'each day they play, Thursday to Monday' if sp['key'] == 'nfl' else 'each day they play, Saturdays and weeknights' if sp['key'] == 'ncaaf' else 'each day of the week'}: "
                          f"the league's favorites, underdogs, Overs and Unders, and every team's win, cover and Over rates, with units.")}
     if page == 'splits':
         return {'title': sports.sport_title(sp, 'splits'), 'h1': sports.h1(sp, 'splits'), 'section': 'stats',

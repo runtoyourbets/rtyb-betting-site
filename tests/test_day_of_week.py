@@ -1,7 +1,7 @@
 """
 Stats · Day of Week (Chris, Dec 1; Dec 3 cleanup): All Games (the league on a day, every
 segment and market) and Teams (every team ranked, no minimum). Every sport; NFL and
-College Football pick Sunday / Saturday | Every Other Day.
+College Football list every day with a game separately; college Teams 50 at a time.
 """
 import os
 import sys
@@ -40,9 +40,13 @@ class DayOfWeekTest(unittest.TestCase):
         self.assertIn("[['all', 'All Games'], ['teams', 'Teams']]", js)
         self.assertIn("u.searchParams.set('view'", js)       # ?view=all|teams&day=...
         self.assertIn("u.searchParams.set('day', DW.day)", js)
-        self.assertIn("D.sport === 'nfl' ? { n: 0, key: 'sun', name: 'Sunday' }", js)
-        self.assertIn("D.sport === 'ncaaf' ? { n: 6, key: 'sat', name: 'Saturday' }", js)
-        self.assertIn("['other', 'Every Other Day'", js)
+        self.assertNotIn('Every Other Day', js)              # football: every day separately (Dec 3 pm)
+        self.assertIn("function dwFootball() { return D.sport === 'nfl' || D.sport === 'ncaaf'; }", js)
+        self.assertIn('picks = picks.filter(function(p) { return counts[p[0]]; })', js)   # only days with a game
+        self.assertIn('var DW_PAGE = 50;', js)               # college: 50, then More
+        self.assertIn('data-dw-more', js)
+        self.assertIn('Object.keys(D.teams).filter(confTeam)', js)   # conference dropdown
+        self.assertIn('dw-ttable', js)                       # desktop: every market a column (option A)
 
     def test_how_to_read_has_no_minimum(self):
         for key in ('nba', 'nfl', 'ncaaf'):
@@ -50,7 +54,8 @@ class DayOfWeekTest(unittest.TestCase):
                 html = build_site.how_to_read_html(sports.BY_KEY[key], 'days')
                 self.assertNotIn('need 3 decided', html)
                 self.assertNotIn('Small sample', html)
-        self.assertIn('Every Other Day', build_site.how_to_read_html(sports.BY_KEY['nfl'], 'days'))
+        self.assertNotIn('Every Other Day', build_site.how_to_read_html(sports.BY_KEY['nfl'], 'days'))
+        self.assertIn('More shows the next 50', build_site.how_to_read_html(sports.BY_KEY['ncaab'], 'days'))
 
 
 if __name__ == '__main__':
