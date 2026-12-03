@@ -1011,6 +1011,12 @@
    "agree": 3,
    "align": "Mixed",
    "away": "mem",
+   "close": {
+    "line": 2.5,
+    "price": -115
+   },
+   "clv": 0.0022,
+   "clv_line": 2.0,
    "date": "2026-12-02",
    "evidence": [
     "E5",
@@ -1055,6 +1061,12 @@
    "agree": 5,
    "align": "Aligned",
    "away": "mem",
+   "close": {
+    "line": 110.5,
+    "price": -108
+   },
+   "clv": -0.0046,
+   "clv_line": 1.0,
    "date": "2026-12-02",
    "evidence": [
     "E1",
@@ -1105,6 +1117,12 @@
    "agree": 3,
    "align": "Mixed",
    "away": "mem",
+   "close": {
+    "line": 0.5,
+    "price": -102
+   },
+   "clv": -0.0405,
+   "clv_line": 2.0,
    "date": "2026-12-02",
    "evidence": [
     "E1",
@@ -2876,6 +2894,11 @@
    "agree": 5,
    "align": "Aligned",
    "away": "navy-midshipmen",
+   "close": {
+    "line": null,
+    "price": 110
+   },
+   "clv": -0.089,
    "date": "2026-12-02",
    "evidence": [
     "E4",
@@ -2970,6 +2993,12 @@
    "agree": 4,
    "align": "Aligned",
    "away": "valparaiso-beacons",
+   "close": {
+    "line": 3.5,
+    "price": -102
+   },
+   "clv": 0.0,
+   "clv_line": 1.0,
    "date": "2026-12-02",
    "evidence": [
     "E4",
@@ -3016,6 +3045,11 @@
    "agree": 3,
    "align": "Mixed",
    "away": "saint-peters-peacocks",
+   "close": {
+    "line": null,
+    "price": -150
+   },
+   "clv": -0.0296,
    "date": "2026-12-02",
    "evidence": [
     "E4",
@@ -3062,6 +3096,12 @@
    "agree": 4,
    "align": "Aligned",
    "away": "saint-peters-peacocks",
+   "close": {
+    "line": 129.5,
+    "price": -110
+   },
+   "clv": 0.0,
+   "clv_line": -2.0,
    "date": "2026-12-02",
    "evidence": [
     "E4",
@@ -3108,6 +3148,11 @@
    "agree": 3,
    "align": "Mixed",
    "away": "winthrop-eagles",
+   "close": {
+    "line": null,
+    "price": -115
+   },
+   "clv": -0.0396,
    "date": "2026-12-02",
    "evidence": [
     "E4",
