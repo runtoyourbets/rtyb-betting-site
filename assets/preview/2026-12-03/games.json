@@ -167,7 +167,7 @@
    },
    {
     "label": "NBA · Cleveland Cavaliers at Chicago Bulls · 8:00 PM ET",
-    "trends": 26,
+    "trends": 25,
     "value": "nba:401910087"
    },
    {
@@ -282,7 +282,7 @@
    }
   ],
   "lead": "nhl:2026020456",
-  "motd": "nba:401910087"
+  "motd": "nba:401910086"
  },
  "nba": {
   "codes": [
@@ -301,7 +301,7 @@
    },
    {
     "label": "Cleveland Cavaliers at Chicago Bulls · 8:00 PM ET",
-    "trends": 26,
+    "trends": 25,
     "value": "nba:401910087"
    },
    {
@@ -311,7 +311,7 @@
    }
   ],
   "lead": "nba:401910089",
-  "motd": "nba:401910087"
+  "motd": "nba:401910086"
  },
  "ncaab": {
   "codes": [
