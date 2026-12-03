@@ -9,6 +9,8 @@ name: The Odds API
 # - markets: which market keys (segments, team totals) the books list per
 #   sport, ours plus college baseball, women's college basketball and CFL
 #   (scripts/oddsapi_markets_probe.py, at most 400 credits).
+# - baseball-books: how many books posted college baseball lines on sample
+#   days, Feb to May 2026 (scripts/oddsapi_baseball_books.py, at most 150).
 # - oddsapi-backfill: closing lines for finished games the admin and the
 #   Unabated feed don't have (scripts/backfill_oddsapi.py). Resumable; it
 #   commits every 30 minutes and at the end, and stops at 5h30m.
@@ -19,9 +21,9 @@ on:
   workflow_dispatch:
     inputs:
       job:
-        description: "backfill, second-half, probe, books or markets"
+        description: "backfill, second-half, probe, books, markets or baseball-books"
         type: choice
-        options: [backfill, second-half, probe, books, markets]
+        options: [backfill, second-half, probe, books, markets, baseball-books]
         default: backfill
       sport:
         description: "backfill: nhl, nba, ncaab, nfl, ncaaf, mlb, wnba or all"
@@ -44,7 +46,7 @@ concurrency:
 
 jobs:
   oddsapi-probe:
-    if: github.event.inputs.job == 'probe' || github.event.inputs.job == 'books' || github.event.inputs.job == 'markets'
+    if: github.event.inputs.job == 'probe' || github.event.inputs.job == 'books' || github.event.inputs.job == 'markets' || github.event.inputs.job == 'baseball-books'
     runs-on: ubuntu-latest
     steps:
       - name: Check out repo
@@ -64,6 +66,7 @@ jobs:
         run: |
           if [ "$JOB" = "books" ]; then python3 scripts/oddsapi_probe.py --books
           elif [ "$JOB" = "markets" ]; then python3 scripts/oddsapi_markets_probe.py
+          elif [ "$JOB" = "baseball-books" ]; then python3 scripts/oddsapi_baseball_books.py
           else python3 scripts/oddsapi_probe.py; fi
 
       - name: Commit and push the results
