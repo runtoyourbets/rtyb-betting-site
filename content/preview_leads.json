@@ -804,5 +804,61 @@
    "start": "2026-12-03T01:00:00Z",
    "trend": "STL has gone BTTS No"
   }
+ },
+ "2026-12-03": {
+  "all": {
+   "away": "WSH",
+   "chip": "EDM BTTS NO 1P · 25 OF 30",
+   "home": "EDM",
+   "id": "2026020456",
+   "sport": "nhl",
+   "start": "2026-12-04T01:00:00Z",
+   "trend": "EDM has gone BTTS No"
+  },
+  "nba": {
+   "away": "utah",
+   "chip": "POR UNDER 1Q TOTAL · 15 OF 21",
+   "home": "por",
+   "id": "401910089",
+   "sport": "nba",
+   "start": "2026-12-04T03:00Z",
+   "trend": "POR has gone Under the 1st quarter total"
+  },
+  "ncaab": {
+   "away": "montana-grizzlies",
+   "chip": "OVER: CONFERENCE GAMES · GAME O/U · 71% (24-10)",
+   "home": "northern-arizona-lumberjacks",
+   "id": "401913419",
+   "sport": "ncaab",
+   "start": "2026-12-04T01:00Z",
+   "trend": "Over: conference games (Game O/U)"
+  },
+  "ncaaf": {
+   "away": "louisiana-tech-bulldogs",
+   "chip": "GASO COVERED 1H SPREAD · 11 OF 12",
+   "home": "georgia-southern-eagles",
+   "id": "401869546",
+   "sport": "ncaaf",
+   "start": "2026-12-05T00:00Z",
+   "trend": "GASO has covered the 1st half spread"
+  },
+  "nfl": {
+   "away": "det",
+   "chip": "ATL OVER 1Q TOTAL · 9 OF 11",
+   "home": "atl",
+   "id": "401873098",
+   "sport": "nfl",
+   "start": "2026-12-06T18:00Z",
+   "trend": "ATL has gone Over the 1st quarter total"
+  },
+  "nhl": {
+   "away": "WSH",
+   "chip": "EDM BTTS NO 1P · 25 OF 30",
+   "home": "EDM",
+   "id": "2026020456",
+   "sport": "nhl",
+   "start": "2026-12-04T01:00:00Z",
+   "trend": "EDM has gone BTTS No"
+  }
  }
 }
