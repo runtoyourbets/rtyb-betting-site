@@ -188,7 +188,7 @@
     "ncaab": 60,
     "ncaaf": 98,
     "nfl": 100,
-    "nhl": 80
+    "nhl": 97
    },
    "group": "Offshore",
    "last_seen": "2026-12-03",
@@ -249,7 +249,7 @@
   },
   "fliff": {
    "coverage": {
-    "nba": 84,
+    "nba": 89,
     "ncaab": 0,
     "ncaaf": 100,
     "nfl": 100,
@@ -262,7 +262,7 @@
   },
   "hardrockbet": {
    "coverage": {
-    "nba": 95,
+    "nba": 100,
     "ncaab": 90,
     "ncaaf": 100,
     "nfl": 100,

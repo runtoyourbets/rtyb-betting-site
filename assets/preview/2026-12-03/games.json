@@ -112,7 +112,7 @@
    },
    {
     "label": "NHL · San Jose Sharks at New York Rangers · 7:00 PM ET",
-    "trends": 7,
+    "trends": 6,
     "value": "nhl:2026020451"
    },
    {
@@ -167,7 +167,7 @@
    },
    {
     "label": "NBA · Cleveland Cavaliers at Chicago Bulls · 8:00 PM ET",
-    "trends": 26,
+    "trends": 27,
     "value": "nba:401910087"
    },
    {
@@ -301,7 +301,7 @@
    },
    {
     "label": "Cleveland Cavaliers at Chicago Bulls · 8:00 PM ET",
-    "trends": 26,
+    "trends": 27,
     "value": "nba:401910087"
    },
    {
@@ -725,7 +725,7 @@
    },
    {
     "label": "San Jose Sharks at New York Rangers · 7:00 PM ET",
-    "trends": 7,
+    "trends": 6,
     "value": "nhl:2026020451"
    },
    {
