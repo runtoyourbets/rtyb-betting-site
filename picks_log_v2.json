@@ -1167,6 +1167,12 @@
    "agree": 4,
    "align": "Aligned",
    "away": "cha",
+   "close": {
+    "line": -7.5,
+    "price": -108
+   },
+   "clv": -0.0221,
+   "clv_line": 1.0,
    "date": "2026-12-02",
    "evidence": [
     "E1",
@@ -1215,6 +1221,12 @@
    "agree": 5,
    "align": "Aligned",
    "away": "cha",
+   "close": {
+    "line": 52.5,
+    "price": -104
+   },
+   "clv": -0.0048,
+   "clv_line": 1.0,
    "date": "2026-12-02",
    "evidence": [
     "E1",
@@ -5776,6 +5788,12 @@
    "agree": 6,
    "align": "Mixed",
    "away": "TB",
+   "close": {
+    "line": 1.5,
+    "price": -120
+   },
+   "clv": 0.0,
+   "clv_line": 0.0,
    "date": "2026-12-02",
    "evidence": [
     "E1",
@@ -5827,6 +5845,12 @@
    "agree": 4,
    "align": "Aligned",
    "away": "TB",
+   "close": {
+    "line": 1.5,
+    "price": -210
+   },
+   "clv": -0.0196,
+   "clv_line": 0.0,
    "date": "2026-12-02",
    "evidence": [
     "E4",
@@ -5874,6 +5898,11 @@
    "agree": 5,
    "align": "Mixed",
    "away": "TB",
+   "close": {
+    "line": null,
+    "price": 122
+   },
+   "clv": -0.0147,
    "date": "2026-12-02",
    "evidence": [
     "E4",
