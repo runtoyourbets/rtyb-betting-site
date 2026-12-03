@@ -74,6 +74,8 @@
   "seasonPremium": {"tier": "premium", "title": "Past seasons are Premium", "body": "Last season's numbers come with Premium.", "cta": "Go Premium →", "dismiss": "Not now"},
   "dueGuest": {"title": "Unlock every segment", "body": "The first segment is open to everyone. Every other segment comes with Premium: start with a free account.", "cta": "Sign up free", "dismiss": "Not now"},
   "duePremium": {"tier": "premium", "title": "Every segment is Premium", "body": "Due Factor for every other segment comes with Premium.", "cta": "Go Premium →", "dismiss": "Not now"},
+  "daysGuest": {"title": "Unlock every segment", "body": "The first segment is open to everyone. Day of Week for every other segment comes with Premium: start with a free account.", "cta": "Sign up free", "dismiss": "Not now"},
+  "daysPremium": {"tier": "premium", "title": "Every segment is Premium", "body": "Day of Week for every other segment comes with Premium.", "cta": "Go Premium →", "dismiss": "Not now"},
   "save": {"title": "Save your odds setup", "body": "Create a free account to keep your books and format every time you visit.", "cta": "Sign up free", "dismiss": "Not now"},
   "signup": "Sign up free",
   "login": "Log in",
@@ -176,7 +178,9 @@
   "season-premium": {"_about": "Past seasons are Premium (Chris, Dec 2): Last season on team pages and on the early-season Hottest Trends (home and hubs).",
                      "need": "premium", "pages": ["team", "home", "hub"], "selector": "[data-tp-season=\"last\"], [data-season-pills] [data-pick=\"last\"]", "copy": {"guest": "seasonGuest", "free": "seasonPremium"}},
   "stats-segment": {"_about": "Stats: Overview, Splits, Day of Week (Chris, Dec 2): a guest sees the first segment (1st Quarter, 1st Period...) with every pill; any other segment asks them to sign up free. Free and Premium see everything.",
-                    "need": "free", "pages": ["stats", "splits", "days"], "selector": "[data-ss-seg]:not(:first-child), [data-sit-seg]:not(:first-child), [data-lg-seg]:not(:first-child), [data-sx-seg]:not(:first-child)", "copy": "statsGuest"}
+                    "need": "free", "pages": ["stats", "splits"], "selector": "[data-ss-seg]:not(:first-child), [data-sit-seg]:not(:first-child), [data-lg-seg]:not(:first-child), [data-sx-seg]:not(:first-child)", "copy": "statsGuest"},
+  "days-segment": {"_about": "Day of Week (Chris, Dec 2): the same rule as Due Factor. Guest and Free see the first segment with every pill; any other segment is Premium. A guest is asked to sign up free, a free account to go Premium. Overview and Splits keep every segment for Free (stats-segment).",
+                   "need": "premium", "pages": ["days"], "selector": "#sportApp [data-ss-seg]:not(:first-child)", "copy": {"guest": "daysGuest", "free": "daysPremium"}}
  },
 
  "clicks": {

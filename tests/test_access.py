@@ -331,7 +331,11 @@ class ContentGateTest(unittest.TestCase):
         self.assertIn('function resetBlocked', access.script())
         self.assertNotIn('days', c['content_gates'])  # Stats: guests see the first segment, the rest free (Chris, Dec 2)
         st = c['actions']['stats-segment']
-        self.assertEqual((st['need'], st['copy'], sorted(st['pages'])), ('free', 'statsGuest', ['days', 'splits', 'stats']))
+        self.assertEqual((st['need'], st['copy'], sorted(st['pages'])), ('free', 'statsGuest', ['splits', 'stats']))
+        # Day of Week beyond the first segment is Premium, like Due Factor (Chris, Dec 2)
+        dw = c['actions']['days-segment']
+        self.assertEqual((dw['need'], dw['pages'], dw['copy']), ('premium', ['days'], {'guest': 'daysGuest', 'free': 'daysPremium'}))
+        self.assertEqual(c['copy']['daysPremium']['tier'], 'premium')
         for attr in ('data-ss-seg', 'data-sit-seg', 'data-lg-seg', 'data-sx-seg'):
             self.assertIn('[' + attr + ']:not(:first-child)', st['selector'])
         for g in [g for gs in c['content_gates'].values() if isinstance(gs, list) for g in gs]:
