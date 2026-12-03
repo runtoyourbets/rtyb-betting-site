@@ -2644,6 +2644,7 @@
   .fr-pills::-webkit-scrollbar { display: none; }
   .fr-pills .seg-btn { flex-shrink: 0; white-space: nowrap; min-height: 36px; }
   .fr-res .fr-pills .seg-btn { min-height: 32px; }
+  .ld-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); align-items: start; }
   /* the Slate's sport pills: today's game count, a small gold circle at the top right (Chris, Nov 29) */
   .fr-pills-n { gap: 12px 12px; padding-top: 8px; }
   .fr-pills-n .seg-btn { position: relative; }
@@ -2720,7 +2721,9 @@
     .fv-slate { grid-area: slate; } .fv-motd { grid-area: motd; } .fv-pair { grid-area: pair; } .fv-trends { grid-area: trends; }
     .fv-results { grid-area: results; } .fv-learn { grid-area: learn; }
     /* Chris, Nov 29: Slate, Big Numbers, Streaks to Watch, Hottest Trends, Yesterday's Results, Betting Guides */
-    .fv.fv-v2, .fv.fv-v2.fv-home { grid-template-rows: none; grid-template-areas: "slogan slogan" "hero hero" "yb yb" "slate slate" "bn bn" "pair pair" "trends trends" "picks picks" "results ad" "learn ad"; }
+    .fv.fv-v2, .fv.fv-v2.fv-home { grid-template-rows: none; grid-template-areas: "slogan slogan" "hero hero" "yb yb" "slate slate" "bn bn" "pair pair" "trends trends" "picks picks" "leaders leaders" "results ad" "learn ad"; }
+    .fv-leaders { grid-area: leaders; }   /* Leaders, above Yesterday's Results (Chris, Dec 2) */
+    .fv-leaders .ld-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .fv-picks { grid-area: picks; }   /* Today's Picks, under Hottest Trends (Chris, Dec 2) */
     .fv-slate .sl-cards, .fv-trends .ht-cards, .fv-picks .pk-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .fv-learn .hl-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
