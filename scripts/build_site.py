@@ -851,9 +851,19 @@ def how_to_read_html(sp, section):
                  'Rows under 5 games stay hidden until they have enough. Green and red mark real edges: 60%+ (or 40% and under) '
                  'over 10+ games, or more than 5 units either way.']
     elif section == 'days':
-        lines = ['Pick a day, a segment and a market: every team ranked by how it has done on that day of the week this season.',
-                 'Each row is the team\'s % (ties and pushes left out), its record, then its units at the closing price. '
-                 'Teams need 3 decided games on that day to show (ties and pushes don\'t count). Today\'s teams are marked.']
+        # Chris, Dec 3: All Games + Teams, no minimum, football's day groups
+        main = {'nfl': 'Sunday', 'ncaaf': 'Saturday'}.get(sp['key'])
+        fav = 'closing moneyline' if sp['key'] in ('nhl', 'mlb') else 'closing spread'
+        lines = [(f'Pick {main} or Every Other Day: every game not on a {main} (Thursday, Monday, Friday'
+                  + (', Saturday' if main == 'Sunday' else ', Tuesday and Wednesday') + ' games, holidays and the postseason). '
+                  'Every Other Day lists which days those were above the table.') if main else
+                 'Pick a day of the week. A game\'s day is its start date in Eastern time; a day with no games this season is greyed out.',
+                 'All Games: the whole league on that day this season, a row per segment and a column per market. Each cell shows both sides: '
+                 f'the record, the % (ties and pushes left out) and the units at the closing price. Favorite and underdog come from the {fav}; '
+                 'pick\'ems are left out and counted as PK. Home / Away below leaves out neutral-site games. Under 20 games is marked Small sample.',
+                 'Teams: pick a segment and a market. Every team with a decided game on that day is ranked by % (or units), then by decided games, '
+                 'so a 5-0 team sits above a 1-0 team. Under 3 decided games is muted and tagged Small sample; teams with none sit at the bottom '
+                 'with a dash. Today\'s teams are marked.']
     elif section == 'edges':
         lines = ['How often: the share of finished games where the row came true.',
                  'Worth it at: the break-even price for that rate. A live price better than it (a bigger plus number, or a '
@@ -965,9 +975,9 @@ STATS_PAGES = [('stats', '', 'Overview', 'The big picture'), ('splits', 'splits'
 
 
 def stats_pages(sp):
-    """The sport's Stats pages: Day of Week for the daily sports only (Chris, Dec 1:
-    football's games all land on a couple of days)."""
-    return [x for x in STATS_PAGES if not (x[0] == 'days' and sp.get('schedule') == 'week')]
+    """The sport's Stats pages. Day of Week for every sport (Chris, Dec 3): NFL and
+    College Football group their days (Sunday / Saturday | Every Other Day)."""
+    return list(STATS_PAGES)
 
 
 # Edges is hidden (Nov 20): no tab or link anywhere, noindexed and out of
@@ -1000,7 +1010,8 @@ def stats_meta(sp, page, season_label):
                 'desc': f"{sp['label']} {segs} results league-wide: {markets} records with units, scoring and the Money Board."}
     if page == 'days':
         return {'title': sports.sport_title(sp, 'days'), 'h1': sports.h1(sp, 'days'), 'section': 'stats',
-                'desc': f"{sp['label']} {segs} records by day of the week: every team's win, cover and Over rates on each day, with units."}
+                'desc': (f"{sp['label']} {segs} records on {'Sundays vs every other day' if sp['key'] == 'nfl' else 'Saturdays vs every other day' if sp['key'] == 'ncaaf' else 'each day of the week'}: "
+                         f"the league's favorites, underdogs, Overs and Unders, and every team's win, cover and Over rates, with units.")}
     if page == 'splits':
         return {'title': sports.sport_title(sp, 'splits'), 'h1': sports.h1(sp, 'splits'), 'section': 'stats',
                 'desc': f"{sp['label']} {segs} records by situation: home and road, favorite and underdog, rest and schedule."}

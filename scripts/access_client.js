@@ -817,7 +817,11 @@
   }
 
   // ------------------------------------------------------------ wiring
-  function refresh() { header(); devBar(); apply(); }
+  function refresh() {
+    header(); devBar(); apply();
+    // pages that draw by account (Day of Week's Premium segments) redraw on this
+    try { document.dispatchEvent(new CustomEvent('rtyb-access', { detail: { state: getState() } })); } catch (e) {}
+  }
   document.addEventListener('click', function(e) {
     var t = e.target;
     var dev = t.closest('[data-acc-dev]');

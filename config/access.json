@@ -191,8 +191,8 @@
                      "need": "premium", "pages": ["team", "home", "hub"], "selector": "[data-tp-season=\"last\"], [data-season-pills] [data-pick=\"last\"]", "copy": {"guest": "seasonGuest", "free": "seasonPremium"}},
   "stats-segment": {"_about": "Stats: Overview, Splits, Day of Week (Chris, Dec 2): a guest sees the first segment (1st Quarter, 1st Period...) with every pill; any other segment asks them to sign up free. Free and Premium see everything.",
                     "need": "free", "pages": ["stats", "splits"], "selector": "[data-ss-seg]:not(:first-child), [data-sit-seg]:not(:first-child), [data-lg-seg]:not(:first-child), [data-sx-seg]:not(:first-child)", "copy": "statsGuest"},
-  "days-segment": {"_about": "Day of Week (Chris, Dec 2): the same rule as Due Factor. Guest and Free see the first segment with every pill; any other segment is Premium. A guest is asked to sign up free, a free account to go Premium. Overview and Splits keep every segment for Free (stats-segment).",
-                   "need": "premium", "pages": ["days"], "selector": "#sportApp [data-ss-seg]:not(:first-child)", "copy": {"guest": "daysGuest", "free": "daysPremium"}}
+  "days-segment": {"_about": "Day of Week (Chris, Dec 2): the same rule as Due Factor. Guest and Free see the first segment with every pill; any other segment is Premium. A guest is asked to sign up free, a free account to go Premium. Overview and Splits keep every segment for Free (stats-segment). All Games view (Dec 3): the first segment row is open, the rest blurred behind Unlock every segment.",
+                   "need": "premium", "pages": ["days"], "selector": "#sportApp [data-ss-seg]:not(:first-child), #sportApp [data-dw-unlock]", "copy": {"guest": "daysGuest", "free": "daysPremium"}}
  },
 
  "clicks": {
