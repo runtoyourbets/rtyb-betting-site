@@ -22,6 +22,11 @@
   var CFG = __ACCESS_CONFIG__;
   var RANK = { guest: 0, free: 1, premium: 2 };
   var KEY = 'rtyb-user', DEV = 'rtyb-dev';
+  // the site root (this script is ROOT + assets/access.js): config "routes" are paths from it
+  var ROOT = (function() {
+    var s = document.currentScript || document.querySelector('script[src*="assets/access.js"]');
+    try { return new URL(s.src, location.href).pathname.replace(/assets\/access\.js$/, ''); } catch (e) { return '/'; }
+  })();
 
   // ---------------------------------------------------------- state
   function readUser() {
@@ -69,6 +74,7 @@
 
   // ------------------------------------------------------------- page
   function pageType() {
+    if (document.querySelector('[data-plans-page]')) return 'plans';   // Register and Pricing: nothing gated
     if (document.getElementById('mx-trends') || document.getElementById('mx-streaks')) return 'h2h';
     if (document.querySelector('.pk[data-pk-step]')) return 'picks';
     if (/\/teams\/[^\/]+\/$/.test(location.pathname)) return 'team';
@@ -497,10 +503,7 @@
   // CONTENT GATE: a whole section a state needs. The box is out of view; a placeholder
   // skeleton (never the real rows) sits behind one panel from config "copy".
   var LOCK_LG = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
-  function registerUrl() {   // the sign-up page returns the visitor here once it exists
-    var r = route('register');
-    return r.charAt(0) === '#' ? r : r + '?next=' + encodeURIComponent(location.pathname);
-  }
+  function registerUrl() { return route('register'); }   // the sign-up page returns the visitor here
   function contentGateHtml(fk, need) {
     var C = CFG.copy || {}, f = (C.feature || {})[fk] || {}, P = C.featurePremium || {};
     var sk = '<div class="acc-cg-behind" aria-hidden="true">' + new Array(7).join('<div class="acc-sk"></div>') + '</div>';
@@ -554,7 +557,12 @@
     get: function(k) { try { return sessionStorage.getItem(k); } catch (e) { return MEM[k] || null; } },
     set: function(k, v) { try { sessionStorage.setItem(k, v); } catch (e) { MEM[k] = v; } }
   };
-  function route(name) { return ((CFG.routes || {})[name]) || '#' + name; }
+  // a sign-up, log-in or Premium link: a # route as it is (a test-mode modal), a page with
+  // ?next= the page the visitor is on, so the page sends them back here afterwards
+  function route(name) {
+    var r = ((CFG.routes || {})[name]) || '#' + name;
+    return r.charAt(0) === '#' ? r : ROOT + r + '?next=' + encodeURIComponent(location.pathname);
+  }
   var X_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   // the banner above the first gated section (Guest: a preview; Free: you're on Free); none for Premium
   function banner() {
@@ -646,7 +654,7 @@
   function copyKey(A) { return A.copy && typeof A.copy === 'object' ? A.copy[getState()] : A.copy; }
   function intentUrl(name, intent) {   // the real Register / Log in pages get next + intent
     var r = route(name);
-    return r.charAt(0) === '#' ? r : r + '?next=' + encodeURIComponent(location.pathname) + '&intent=' + encodeURIComponent(intent);
+    return r.charAt(0) === '#' ? r : r + '&intent=' + encodeURIComponent(intent);
   }
   function closeGate(keepIntent) {
     var g = document.getElementById('accGate');
@@ -739,7 +747,7 @@
     var free = kind === 'signup', what = feature && CFG.feature_words[feature];
     var body = free
       ? '<h2 class="acc-m-h">Sign up free</h2><p class="acc-m-p">' + (what ? esc(what.charAt(0).toUpperCase() + what.slice(1)) + ' is free with an account. ' : '') +
-        'More picks, trends and streaks, plus Due Factor, Day of Week and more.</p>' +
+        'More picks, trends and streaks, plus every stat and more.</p>' +
         '<form class="acc-form" id="accForm"><label class="acc-m-l" for="accEmail">Email</label>' +
         '<input class="acc-in" id="accEmail" type="email" required autocomplete="email" placeholder="you@example.com">' +
         '<button type="submit" class="acc-btn">Sign up free</button></form>' +
@@ -858,7 +866,7 @@
     return null;
   }
 
-  window.RTYBAccess = { getState: getState, getTier: getState, routes: CFG.routes, copy: CFG.copy, setState: setState, canSee: canSee, limit: limit, apply: apply, open: openModal };
+  window.RTYBAccess = { root: ROOT, getState: getState, getTier: getState, routes: CFG.routes, copy: CFG.copy, setState: setState, canSee: canSee, limit: limit, apply: apply, open: openModal };
   function init() {
     hideCss();
     // any account change (the avatar menu's Sign out too) re-gates the page

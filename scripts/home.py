@@ -323,6 +323,8 @@ def build(template, nhl_data, logo_svg, now_utc=None):
     guides.write(page, status, logo_svg)
     daily.write_pages(page, status, logo_svg, pieces)   # columns (previews: build_site.write_previews)
     seo.write_legal(page, status, logo_svg)
+    import plans_pages
+    plans_pages.write(page, status, logo_svg)   # /register/ and /pricing/ (Chris, Dec 2)
     today_n = sum(1 for sp in S.values() for g in sp.games(today) if front.game_lined(sp, g))
     return {'today': today_n, 'trends': front_html.count('ht-card')}
 

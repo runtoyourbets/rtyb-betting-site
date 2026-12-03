@@ -36,7 +36,15 @@
 
  "gating": {"_about": "v2 defaults (Chris, Dec 2): cards open to a guest and to a free account when a list sets no limits of its own. The lists above override these.", "guestUnlocks": 1, "freeUnlocks": 2},
 
- "routes": {"_about": "Every sign-up, log-in and Premium link goes through these. The Register and Pricing pages don't exist yet: the # routes open the test-mode modals. Swap a value for the real page when it ships.", "register": "#register", "login": "#login", "pricing": "#pricing"},
+ "routes": {"_about": "Every sign-up, log-in and Premium link goes through these: a path from the site root (the page adds ?next= with where the visitor was), or a # route that opens a test-mode modal (Log in, until its page ships). Register and Pricing: Chris, Dec 2.", "register": "register/", "login": "#login", "pricing": "pricing/"},
+
+ "plans": {
+  "_about": "Plan names and prices, the one place (Chris, Dec 2): /register/ and /pricing/ (scripts/plans_pages.py) read them at build. TEST MODE checkout: no payment; Stripe Checkout later.",
+  "free": {"name": "Free"},
+  "premium": {"name": "Premium"},
+  "monthly": {"name": "Monthly", "price": 9.99, "per": "month", "note": "Billed monthly. Cancel anytime."},
+  "yearly": {"name": "Yearly", "price": 99.99, "per": "year", "badge": "2 months free", "highlight": true}
+ },
 
  "copy": {
   "_about": "Every word on a gated card, panel, strip and banner (Chris, Dec 2: gated content v2); {noun} is pick, trend or streak, {team} a team. Plain hyphens only.",
