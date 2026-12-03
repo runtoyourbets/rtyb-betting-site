@@ -22,7 +22,7 @@ A team at the top of a day with a real sample behind it, playing today. A few ga
 
 ## Day of Week in other sports
 
-[NHL First Period](/nhl/stats/day-of-week/) · [NBA First Quarter & First Half](/nba/stats/day-of-week/) · [WNBA First Quarter & First Half](/wnba/stats/day-of-week/) · [MLB First Inning & First Five](/mlb/stats/day-of-week/)
+[NHL First Period](/nhl/stats/day-of-week/) · [NBA First Quarter & First Half](/nba/stats/day-of-week/) · [WNBA First Quarter & First Half](/wnba/stats/day-of-week/) · [MLB First Inning & First Five](/mlb/stats/day-of-week/) · [NFL First Quarter & First Half](/nfl/stats/day-of-week/) · [College Football First Quarter & First Half](/college-football/stats/day-of-week/)
 
 ## FAQ
 
@@ -30,6 +30,6 @@ A team at the top of a day with a real sample behind it, playing today. A few ga
 
 Sometimes. Travel, rest and schedule habits repeat on the same days, so some teams play better or worse on certain nights. This page shows where that has held up this season.
 
-### How many games does a team need to show?
+### Does every team show?
 
-Three games on that day. Treat a short sample as a lead, not a rule: the more games behind a number, the more it means.
+Yes. Every team with a decided game on that day is ranked, and a team with none sits at the bottom. The more games behind a number, the more it means.
