@@ -48,12 +48,14 @@
       <div class="acct-user" hidden>
         <button class="acct-avatar" id="acctAvatar" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="acctMenu" aria-label="Account menu"><span class="acct-face" id="acctFace"></span></button>
         <div class="acct-menu" id="acctMenu" hidden>
-          <div class="acct-head"><span class="acct-name" id="acctName"></span><span class="acct-plan" id="acctPlan"></span></div>
+          <div class="acct-head"><span class="acct-face acct-face-lg" id="acctFaceL" aria-hidden="true"></span><span class="acct-who"><span class="acct-name" id="acctName"></span><span class="acct-plan" id="acctPlan"></span></span></div>
+          <p class="acct-label">Account</p>
           <a class="acct-item" href="/#premium">Profile</a>
           <a class="acct-item" href="/#premium">Plan &amp; billing</a>
-          <a class="acct-item" href="/#premium">Newsletter settings</a>
+          <p class="acct-label">Settings</p>
           <button class="acct-item acct-dark" id="themeToggle" type="button" role="switch" aria-checked="false">Dark mode <span class="acct-switch" aria-hidden="true"></span></button>
-          <button class="acct-item" id="acctSignOut" type="button">Sign out</button>
+          <a class="acct-item" id="acctNews" href="/#premium">Newsletter settings</a>
+          <button class="acct-item acct-out" id="acctSignOut" type="button">Sign out</button>
         </div>
       </div>
     </div>
@@ -128,7 +130,7 @@
   var KEY = 'rtyb-user', preview = null;
   try {
     var m = /[?&]user=([^&#]*)/.exec(window.location.search);
-    if (m) preview = { name: 'Test User', premium: m[1] === 'premium' };
+    if (m) preview = { name: 'Chris David', premium: m[1] === 'premium' };   // test accounts (Chris, Dec 3)
   } catch (e) {}
   function current() {
     if (preview) return preview;
@@ -143,14 +145,16 @@
     box.querySelector('.acct-user').hidden = !signedIn;
     if (!signedIn) return;   // guests switch with the sun/moon in the top bar (scripts/nav.py)
     syncDark();
-    var face = document.getElementById('acctFace');
-    face.innerHTML = '';
-    if (u.photo) { var img = document.createElement('img'); img.src = u.photo; img.alt = ''; face.appendChild(img); }
-    // no photo: a silhouette (Chris, Dec 3), purple for Free, gold for Premium (template.html .acct-face)
-    else face.innerHTML = '<svg class="acct-sil" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4.5"/><path d="M3.5 22c0-4.7 3.8-8 8.5-8s8.5 3.3 8.5 8z"/></svg>';
+    // their initials (Chris, Dec 3: no photo uploads), purple for Free, gold for Premium (template.html .acct-face)
+    ['acctFace', 'acctFaceL'].forEach(function(id) { var f = document.getElementById(id); if (f) f.textContent = initials(u.name); });
     document.getElementById('acctName').textContent = u.name;
     document.getElementById('acctPlan').textContent = u.premium ? 'Premium' : 'Free';
     var go = document.getElementById('acctGo'); if (go) go.hidden = !!u.premium;
+  }
+  function initials(name) {
+    var p = String(name || '').trim().split(' ').filter(Boolean);
+    if (!p.length) return '?';
+    return ((p[0].charAt(0)) + (p.length > 1 ? p[p.length - 1].charAt(0) : '')).toUpperCase();
   }
   function isDark() {
     var t = document.documentElement.getAttribute('data-theme');
@@ -187,7 +191,7 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
-</script><script src="../../../assets/access.js?v=17f8605ab1"></script>
+</script><script src="../../../assets/access.js?v=cf02762b66"></script>
 
 <main>
   <nav class="gd-crumb" aria-label="Breadcrumb"><a href="../../../college-football/">College Football</a><span aria-hidden="true">›</span><a href="../../../college-football/matchups/">Matchups</a><span aria-hidden="true">›</span><span aria-current="page">Central Michigan vs Eastern Michigan</span></nav><div class="page-head">
