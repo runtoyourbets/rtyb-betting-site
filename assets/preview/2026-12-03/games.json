@@ -82,7 +82,7 @@
   "games": [
    {
     "label": "NCAAB · Princeton at Vermont · 6:00 PM ET",
-    "trends": 8,
+    "trends": 7,
     "value": "ncaab:401920696"
    },
    {
@@ -117,7 +117,7 @@
    },
    {
     "label": "NCAAB · Binghamton at Le Moyne · 7:00 PM ET",
-    "trends": 5,
+    "trends": 4,
     "value": "ncaab:401911281"
    },
    {
@@ -127,12 +127,12 @@
    },
    {
     "label": "NCAAB · James Madison at Elon · 7:00 PM ET",
-    "trends": 6,
+    "trends": 5,
     "value": "ncaab:401921143"
    },
    {
     "label": "NCAAB · South Dakota at North Florida · 7:00 PM ET",
-    "trends": 6,
+    "trends": 5,
     "value": "ncaab:401922225"
    },
    {
@@ -147,7 +147,7 @@
    },
    {
     "label": "NCAAB · Northern Illinois at Green Bay · 7:30 PM ET",
-    "trends": 3,
+    "trends": 2,
     "value": "ncaab:401919206"
    },
    {
@@ -187,7 +187,7 @@
    },
    {
     "label": "NCAAB · Montana at Northern Arizona · 8:00 PM ET",
-    "trends": 9,
+    "trends": 8,
     "value": "ncaab:401913419"
    },
    {
@@ -197,12 +197,12 @@
    },
    {
     "label": "NCAAB · UT Rio Grande Valley at Nicholls · 8:00 PM ET",
-    "trends": 10,
+    "trends": 9,
     "value": "ncaab:401925068"
    },
    {
     "label": "NCAAB · Washington State at Southern Illinois · 8:00 PM ET",
-    "trends": 7,
+    "trends": 6,
     "value": "ncaab:401920955"
    },
    {
@@ -217,7 +217,7 @@
    },
    {
     "label": "NCAAB · Idaho State at Southern Utah · 8:30 PM ET",
-    "trends": 5,
+    "trends": 4,
     "value": "ncaab:401913418"
    },
    {
@@ -367,7 +367,7 @@
   "games": [
    {
     "label": "Princeton at Vermont · 6:00 PM ET",
-    "trends": 8,
+    "trends": 7,
     "value": "ncaab:401920696"
    },
    {
@@ -377,7 +377,7 @@
    },
    {
     "label": "Binghamton at Le Moyne · 7:00 PM ET",
-    "trends": 5,
+    "trends": 4,
     "value": "ncaab:401911281"
    },
    {
@@ -387,17 +387,17 @@
    },
    {
     "label": "James Madison at Elon · 7:00 PM ET",
-    "trends": 6,
+    "trends": 5,
     "value": "ncaab:401921143"
    },
    {
     "label": "South Dakota at North Florida · 7:00 PM ET",
-    "trends": 6,
+    "trends": 5,
     "value": "ncaab:401922225"
    },
    {
     "label": "Northern Illinois at Green Bay · 7:30 PM ET",
-    "trends": 3,
+    "trends": 2,
     "value": "ncaab:401919206"
    },
    {
@@ -417,7 +417,7 @@
    },
    {
     "label": "Montana at Northern Arizona · 8:00 PM ET",
-    "trends": 9,
+    "trends": 8,
     "value": "ncaab:401913419"
    },
    {
@@ -427,12 +427,12 @@
    },
    {
     "label": "UT Rio Grande Valley at Nicholls · 8:00 PM ET",
-    "trends": 10,
+    "trends": 9,
     "value": "ncaab:401925068"
    },
    {
     "label": "Washington State at Southern Illinois · 8:00 PM ET",
-    "trends": 7,
+    "trends": 6,
     "value": "ncaab:401920955"
    },
    {
@@ -442,7 +442,7 @@
    },
    {
     "label": "Idaho State at Southern Utah · 8:30 PM ET",
-    "trends": 5,
+    "trends": 4,
     "value": "ncaab:401913418"
    },
    {
@@ -487,7 +487,7 @@
    }
   ],
   "lead": "ncaab:401913419",
-  "motd": "ncaab:401925068"
+  "motd": "ncaab:401917378"
  },
  "ncaaf": {
   "codes": [
