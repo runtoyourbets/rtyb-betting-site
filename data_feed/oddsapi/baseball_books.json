@@ -1,0 +1,5482 @@
+{
+ "budget": 150,
+ "credits_remaining": 4982387,
+ "credits_used": 96,
+ "days": {
+  "2026-02-21": {
+   "events": 39,
+   "games": [
+    {
+     "away": "VCU Rams",
+     "books": {
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "bovada": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "Illinois Fighting Illini",
+     "start": "2026-02-21T16:00:00Z"
+    },
+    {
+     "away": "Xavier Musketeers",
+     "books": {
+      "ballybet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betparx": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betrivers": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betus": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "bovada": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fanduel": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "hardrockbet": [
+       "alternate_spreads",
+       "alternate_totals",
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "Arkansas Razorbacks",
+     "start": "2026-02-21T19:00:00Z"
+    },
+    {
+     "away": "North Carolina Tar Heels",
+     "books": {
+      "ballybet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betparx": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betrivers": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betus": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "bovada": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "totals"
+      ],
+      "fanduel": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "hardrockbet": [
+       "alternate_spreads",
+       "alternate_totals",
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "East Carolina Pirates",
+     "start": "2026-02-21T19:00:00Z"
+    },
+    {
+     "away": "Lamar Cardinals",
+     "books": {
+      "ballybet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betparx": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betrivers": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "bovada": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fanduel": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "UT-Arlington Mavericks",
+     "start": "2026-02-21T19:00:00Z"
+    },
+    {
+     "away": "Michigan St Spartans",
+     "books": {
+      "ballybet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betparx": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betrivers": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betus": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "bovada": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fanduel": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "hardrockbet": [
+       "alternate_spreads",
+       "alternate_totals",
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "Texas Longhorns",
+     "start": "2026-02-21T20:00:00Z"
+    },
+    {
+     "away": "Illinois Fighting Illini",
+     "books": {
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "bovada": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fanduel": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "hardrockbet": [
+       "alternate_spreads",
+       "alternate_totals",
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "Coastal Carolina Chanticleers",
+     "start": "2026-02-21T21:00:00Z"
+    },
+    {
+     "away": "Kent State Golden Flashes",
+     "books": {
+      "ballybet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betparx": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betrivers": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "bovada": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fanduel": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "hardrockbet": [
+       "alternate_spreads",
+       "alternate_totals",
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "Tennessee Volunteers",
+     "start": "2026-02-21T21:00:00Z"
+    },
+    {
+     "away": "Kennesaw St Owls",
+     "books": {
+      "ballybet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betparx": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betrivers": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "bovada": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fanduel": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "hardrockbet": [
+       "alternate_spreads",
+       "alternate_totals",
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "Florida Gators",
+     "start": "2026-02-21T22:30:00Z"
+    },
+    {
+     "away": "Oregon St Beavers",
+     "books": {
+      "ballybet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betparx": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betrivers": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betus": [
+       "h2h",
+       "totals"
+      ],
+      "bovada": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fanduel": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "Southern Miss Golden Eagles",
+     "start": "2026-02-21T23:00:00Z"
+    },
+    {
+     "away": "Nebraska Cornhuskers",
+     "books": {
+      "ballybet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betparx": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betrivers": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betus": [
+       "h2h",
+       "totals"
+      ],
+      "bovada": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fanduel": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "Kansas St Wildcats",
+     "start": "2026-02-22T01:00:00Z"
+    }
+   ]
+  },
+  "2026-03-07": {
+   "events": 31,
+   "games": [
+    {
+     "away": "UNLV Rebels",
+     "books": {
+      "ballybet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betonlineag": [
+       "h2h"
+      ],
+      "betparx": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betrivers": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betus": [
+       "h2h"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "lowvig": [
+       "h2h"
+      ],
+      "mybookieag": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "Southern Illinois Salukis",
+     "start": "2026-03-07T17:00:00Z"
+    },
+    {
+     "away": "Virginia Tech Hokies",
+     "books": {
+      "ballybet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betonlineag": [
+       "h2h"
+      ],
+      "betparx": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betrivers": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betus": [
+       "h2h"
+      ],
+      "bovada": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fanduel": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "hardrockbet": [
+       "alternate_spreads",
+       "alternate_totals",
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "lowvig": [
+       "h2h"
+      ],
+      "mybookieag": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "Georgia Tech Yellow Jackets",
+     "start": "2026-03-07T19:00:00Z"
+    },
+    {
+     "away": "Michigan St Spartans",
+     "books": {
+      "ballybet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betonlineag": [
+       "h2h"
+      ],
+      "betparx": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betrivers": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betus": [
+       "h2h"
+      ],
+      "bovada": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fanduel": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "lowvig": [
+       "h2h"
+      ],
+      "mybookieag": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "Nebraska Cornhuskers",
+     "start": "2026-03-07T19:00:00Z"
+    },
+    {
+     "away": "North Florida Ospreys",
+     "books": {},
+     "home": "Alabama Crimson Tide",
+     "start": "2026-03-07T20:00:00Z"
+    },
+    {
+     "away": "Louisiana Tech Bulldogs",
+     "books": {
+      "ballybet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betonlineag": [
+       "h2h",
+       "totals"
+      ],
+      "betparx": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betrivers": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betus": [
+       "h2h",
+       "totals"
+      ],
+      "bovada": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "lowvig": [
+       "h2h",
+       "totals"
+      ],
+      "mybookieag": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "South Alabama Jaguars",
+     "start": "2026-03-07T20:00:00Z"
+    },
+    {
+     "away": "CSU Northridge Matadors",
+     "books": {
+      "ballybet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betparx": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betrivers": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "bovada": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "mybookieag": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "UC Irvine Anteaters",
+     "start": "2026-03-07T21:00:00Z"
+    },
+    {
+     "away": "Illinois Fighting Illini",
+     "books": {
+      "ballybet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betonlineag": [
+       "h2h",
+       "totals"
+      ],
+      "betparx": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betrivers": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betus": [
+       "h2h",
+       "totals"
+      ],
+      "bovada": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fanduel": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "lowvig": [
+       "h2h",
+       "totals"
+      ],
+      "mybookieag": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "USC Trojans",
+     "start": "2026-03-07T21:00:00Z"
+    },
+    {
+     "away": "Tulane Green Wave",
+     "books": {
+      "ballybet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betonlineag": [
+       "h2h",
+       "totals"
+      ],
+      "betparx": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betrivers": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "bovada": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fanduel": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "hardrockbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "lowvig": [
+       "h2h",
+       "totals"
+      ],
+      "mybookieag": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "TCU Horned Frogs",
+     "start": "2026-03-07T22:00:00Z"
+    },
+    {
+     "away": "Long Beach State Dirtbags",
+     "books": {
+      "ballybet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betparx": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betrivers": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "bovada": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "mybookieag": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "UC Santa Barbara Gauchos",
+     "start": "2026-03-07T23:00:00Z"
+    },
+    {
+     "away": "New Orleans Privateers",
+     "books": {
+      "ballybet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betparx": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betrivers": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "bovada": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "UT Rio Grande Valley Vaqueros",
+     "start": "2026-03-08T00:30:00Z"
+    }
+   ]
+  },
+  "2026-03-10": {
+   "events": 22,
+   "games": [
+    {
+     "away": "Maryland Terrapins",
+     "books": {
+      "ballybet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betonlineag": [
+       "h2h",
+       "totals"
+      ],
+      "betparx": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betrivers": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betus": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "bovada": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fanduel": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "lowvig": [
+       "h2h",
+       "totals"
+      ],
+      "mybookieag": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "West Virginia Mountaineers",
+     "start": "2026-03-10T18:00:00Z"
+    },
+    {
+     "away": "Wright St Raiders",
+     "books": {
+      "ballybet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betonlineag": [
+       "h2h",
+       "totals"
+      ],
+      "betparx": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betrivers": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betus": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "bovada": [
+       "h2h",
+       "spreads"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fanduel": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "lowvig": [
+       "h2h",
+       "totals"
+      ],
+      "mybookieag": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "Indiana Hoosiers",
+     "start": "2026-03-10T21:00:00Z"
+    },
+    {
+     "away": "Charleston Southern Buccaneers",
+     "books": {
+      "ballybet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betparx": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betrivers": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "bovada": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fanduel": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "mybookieag": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "UNC Wilmington Seahawks",
+     "start": "2026-03-10T22:00:00Z"
+    },
+    {
+     "away": "Duke Blue Devils",
+     "books": {
+      "ballybet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betonlineag": [
+       "h2h",
+       "totals"
+      ],
+      "betparx": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betrivers": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betus": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "bovada": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fanduel": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "lowvig": [
+       "h2h",
+       "totals"
+      ],
+      "mybookieag": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "High Point Panthers",
+     "start": "2026-03-10T22:00:00Z"
+    },
+    {
+     "away": "Wofford Terriers",
+     "books": {
+      "ballybet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betparx": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betrivers": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "bovada": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fanduel": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "mybookieag": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "South Carolina Upstate Spartans",
+     "start": "2026-03-10T22:00:00Z"
+    },
+    {
+     "away": "Dallas Baptist Patriots",
+     "books": {
+      "ballybet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betonlineag": [
+       "h2h",
+       "totals"
+      ],
+      "betparx": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betrivers": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betus": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "bovada": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fanduel": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "lowvig": [
+       "h2h",
+       "totals"
+      ],
+      "mybookieag": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "Oklahoma St Cowboys",
+     "start": "2026-03-10T23:00:00Z"
+    },
+    {
+     "away": "Wichita St Shockers",
+     "books": {
+      "ballybet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betonlineag": [
+       "h2h",
+       "totals"
+      ],
+      "betparx": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betrivers": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betus": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "bovada": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fanduel": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "lowvig": [
+       "h2h",
+       "totals"
+      ],
+      "mybookieag": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "Kansas St Wildcats",
+     "start": "2026-03-10T23:00:00Z"
+    },
+    {
+     "away": "Texas Longhorns",
+     "books": {
+      "ballybet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betonlineag": [
+       "h2h",
+       "totals"
+      ],
+      "betparx": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betrivers": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betus": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "bovada": [
+       "spreads"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fanduel": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "hardrockbet": [
+       "alternate_spreads",
+       "alternate_totals",
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "lowvig": [
+       "h2h",
+       "totals"
+      ],
+      "mybookieag": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "Texas State Bobcats",
+     "start": "2026-03-10T23:00:00Z"
+    },
+    {
+     "away": "UTSA Roadrunners",
+     "books": {
+      "ballybet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betonlineag": [
+       "h2h",
+       "totals"
+      ],
+      "betparx": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betrivers": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betus": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "bovada": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fanduel": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "lowvig": [
+       "h2h",
+       "totals"
+      ],
+      "mybookieag": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "Texas Tech Red Raiders",
+     "start": "2026-03-10T23:30:00Z"
+    },
+    {
+     "away": "Fresno St Bulldogs",
+     "books": {
+      "ballybet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betonlineag": [
+       "h2h",
+       "totals"
+      ],
+      "betparx": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betrivers": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betus": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "bovada": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fanduel": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "lowvig": [
+       "h2h",
+       "totals"
+      ],
+      "mybookieag": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "Cal Poly Mustangs",
+     "start": "2026-03-11T00:05:00Z"
+    }
+   ]
+  },
+  "2026-03-14": {
+   "events": 35,
+   "games": [
+    {
+     "away": "Virginia Tech Hokies",
+     "books": {
+      "ballybet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betonlineag": [
+       "h2h",
+       "totals"
+      ],
+      "betparx": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betrivers": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betus": [
+       "h2h",
+       "totals"
+      ],
+      "bovada": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fanduel": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fliff": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "lowvig": [
+       "h2h",
+       "totals"
+      ],
+      "mybookieag": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "Virginia Cavaliers",
+     "start": "2026-03-14T17:00:00Z"
+    },
+    {
+     "away": "High Point Panthers",
+     "books": {
+      "ballybet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betparx": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betrivers": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "bovada": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fanduel": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fliff": [
+       "totals"
+      ],
+      "mybookieag": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "South Carolina Upstate Spartans",
+     "start": "2026-03-14T18:00:00Z"
+    },
+    {
+     "away": "Coastal Carolina Chanticleers",
+     "books": {
+      "ballybet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betonlineag": [
+       "h2h",
+       "totals"
+      ],
+      "betparx": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betrivers": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betus": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "bovada": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fanduel": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "hardrockbet": [
+       "alternate_spreads",
+       "alternate_totals",
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "lowvig": [
+       "h2h",
+       "totals"
+      ],
+      "mybookieag": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "Appalachian St Mountaineers",
+     "start": "2026-03-14T19:00:00Z"
+    },
+    {
+     "away": "Georgia Tech Yellow Jackets",
+     "books": {
+      "ballybet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betonlineag": [
+       "h2h",
+       "totals"
+      ],
+      "betparx": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betrivers": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betus": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "bovada": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fanduel": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fliff": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "hardrockbet": [
+       "alternate_spreads",
+       "alternate_totals",
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "lowvig": [
+       "h2h",
+       "totals"
+      ],
+      "mybookieag": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "Clemson Tigers",
+     "start": "2026-03-14T19:00:00Z"
+    },
+    {
+     "away": "Ole Miss Rebels",
+     "books": {
+      "ballybet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betonlineag": [
+       "h2h",
+       "totals"
+      ],
+      "betparx": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betrivers": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betus": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "bovada": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fanduel": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fliff": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "hardrockbet": [
+       "alternate_spreads",
+       "alternate_totals",
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "lowvig": [
+       "h2h",
+       "totals"
+      ],
+      "mybookieag": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "Texas Longhorns",
+     "start": "2026-03-14T19:30:00Z"
+    },
+    {
+     "away": "Florida St Seminoles",
+     "books": {
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betonlineag": [
+       "h2h",
+       "totals"
+      ],
+      "betus": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "bovada": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fanduel": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fliff": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "hardrockbet": [
+       "alternate_spreads",
+       "alternate_totals",
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "lowvig": [
+       "h2h",
+       "totals"
+      ],
+      "mybookieag": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "Wake Forest Demon Deacons",
+     "start": "2026-03-14T20:00:00Z"
+    },
+    {
+     "away": "Michigan Wolverines",
+     "books": {
+      "ballybet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betonlineag": [
+       "h2h",
+       "totals"
+      ],
+      "betparx": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betrivers": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betus": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "bovada": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fanduel": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fliff": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "hardrockbet": [
+       "alternate_spreads",
+       "alternate_totals",
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "lowvig": [
+       "h2h",
+       "totals"
+      ],
+      "mybookieag": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "UCLA Bruins",
+     "start": "2026-03-14T21:00:00Z"
+    },
+    {
+     "away": "Indiana Hoosiers",
+     "books": {
+      "ballybet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betonlineag": [
+       "h2h",
+       "totals"
+      ],
+      "betparx": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betrivers": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betus": [
+       "h2h",
+       "totals"
+      ],
+      "bovada": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fanduel": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fliff": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "hardrockbet": [
+       "alternate_spreads",
+       "alternate_totals",
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "lowvig": [
+       "h2h",
+       "totals"
+      ],
+      "mybookieag": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "Oregon Ducks",
+     "start": "2026-03-14T21:05:00Z"
+    },
+    {
+     "away": "Kansas St Wildcats",
+     "books": {
+      "ballybet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betonlineag": [
+       "h2h",
+       "totals"
+      ],
+      "betparx": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betrivers": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betus": [
+       "h2h",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fanduel": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fliff": [
+       "totals"
+      ],
+      "lowvig": [
+       "h2h",
+       "totals"
+      ],
+      "mybookieag": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "Houston Cougars",
+     "start": "2026-03-14T23:30:00Z"
+    },
+    {
+     "away": "Oregon St Beavers",
+     "books": {
+      "ballybet": [
+       "h2h",
+       "spreads"
+      ],
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betonlineag": [
+       "h2h",
+       "totals"
+      ],
+      "betparx": [
+       "h2h",
+       "spreads"
+      ],
+      "betrivers": [
+       "h2h",
+       "spreads"
+      ],
+      "betus": [
+       "h2h",
+       "totals"
+      ],
+      "bovada": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fanduel": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fliff": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "lowvig": [
+       "h2h",
+       "totals"
+      ],
+      "mybookieag": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "San Diego Toreros",
+     "start": "2026-03-15T00:00:00Z"
+    }
+   ]
+  },
+  "2026-03-20": {
+   "events": 44,
+   "games": [
+    {
+     "away": "Georgia Tech Yellow Jackets",
+     "books": {
+      "ballybet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betonlineag": [
+       "h2h",
+       "totals"
+      ],
+      "betparx": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betrivers": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betus": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fanduel": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "hardrockbet": [
+       "alternate_spreads",
+       "alternate_totals",
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "lowvig": [
+       "h2h",
+       "totals"
+      ],
+      "mybookieag": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "williamhill_us": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "Pittsburgh Panthers",
+     "start": "2026-03-20T17:00:00Z"
+    },
+    {
+     "away": "Iowa Hawkeyes",
+     "books": {
+      "ballybet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betonlineag": [
+       "h2h",
+       "totals"
+      ],
+      "betparx": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betrivers": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betus": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "bovada": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fanduel": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fliff": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "lowvig": [
+       "h2h",
+       "totals"
+      ],
+      "mybookieag": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "williamhill_us": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "Michigan St Spartans",
+     "start": "2026-03-20T19:30:00Z"
+    },
+    {
+     "away": "Arkansas St Red Wolves",
+     "books": {
+      "ballybet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betonlineag": [
+       "h2h",
+       "totals"
+      ],
+      "betparx": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betrivers": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betus": [
+       "h2h",
+       "totals"
+      ],
+      "bovada": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fanduel": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fliff": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "lowvig": [
+       "h2h",
+       "totals"
+      ],
+      "mybookieag": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "williamhill_us": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "Georgia St Panthers",
+     "start": "2026-03-20T21:00:00Z"
+    },
+    {
+     "away": "UAB Blazers",
+     "books": {
+      "ballybet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betparx": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betrivers": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "bovada": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fanduel": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fliff": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "mybookieag": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "East Carolina Pirates",
+     "start": "2026-03-20T22:00:00Z"
+    },
+    {
+     "away": "UTSA Roadrunners",
+     "books": {
+      "ballybet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betonlineag": [
+       "h2h",
+       "totals"
+      ],
+      "betparx": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betrivers": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betus": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "bovada": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fanduel": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fliff": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "hardrockbet": [
+       "alternate_spreads",
+       "alternate_totals",
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "lowvig": [
+       "h2h",
+       "totals"
+      ],
+      "mybookieag": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "williamhill_us": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "Florida Atlantic Owls",
+     "start": "2026-03-20T22:30:00Z"
+    },
+    {
+     "away": "Texas Longhorns",
+     "books": {
+      "ballybet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betonlineag": [
+       "h2h",
+       "totals"
+      ],
+      "betparx": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betrivers": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betus": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "bovada": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fanduel": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fliff": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "hardrockbet": [
+       "alternate_spreads",
+       "alternate_totals",
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "lowvig": [
+       "h2h",
+       "totals"
+      ],
+      "mybookieag": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "williamhill_us": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "Auburn Tigers",
+     "start": "2026-03-20T23:00:00Z"
+    },
+    {
+     "away": "Houston Cougars",
+     "books": {
+      "ballybet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betonlineag": [
+       "h2h",
+       "totals"
+      ],
+      "betparx": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betrivers": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betus": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "bovada": [
+       "h2h"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fanduel": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "lowvig": [
+       "h2h",
+       "totals"
+      ],
+      "mybookieag": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "williamhill_us": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "Kansas Jayhawks",
+     "start": "2026-03-20T23:00:00Z"
+    },
+    {
+     "away": "Louisville Cardinals",
+     "books": {
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betonlineag": [
+       "h2h",
+       "totals"
+      ],
+      "betus": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "bovada": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fanduel": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fliff": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "hardrockbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "lowvig": [
+       "h2h",
+       "totals"
+      ],
+      "mybookieag": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "williamhill_us": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "North Carolina Tar Heels",
+     "start": "2026-03-20T23:00:00Z"
+    },
+    {
+     "away": "UT Rio Grande Valley Vaqueros",
+     "books": {
+      "ballybet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betparx": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betrivers": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "bovada": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fanduel": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fliff": [
+       "spreads",
+       "totals"
+      ],
+      "mybookieag": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "Houston Baptist Huskies",
+     "start": "2026-03-20T23:30:00Z"
+    },
+    {
+     "away": "Vanderbilt Commodores",
+     "books": {
+      "ballybet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betonlineag": [
+       "h2h",
+       "totals"
+      ],
+      "betparx": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betrivers": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betus": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "bovada": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fanduel": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fliff": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "hardrockbet": [
+       "alternate_spreads",
+       "alternate_totals",
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "lowvig": [
+       "h2h",
+       "totals"
+      ],
+      "mybookieag": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "williamhill_us": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "Mississippi St Bulldogs",
+     "start": "2026-03-21T00:00:00Z"
+    }
+   ]
+  },
+  "2026-03-21": {
+   "events": 42,
+   "games": [
+    {
+     "away": "BYU Cougars",
+     "books": {
+      "ballybet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betonlineag": [
+       "h2h",
+       "totals"
+      ],
+      "betparx": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betrivers": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betus": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "bovada": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fanduel": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fliff": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "lowvig": [
+       "h2h",
+       "totals"
+      ],
+      "mybookieag": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "williamhill_us": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "West Virginia Mountaineers",
+     "start": "2026-03-21T16:30:00Z"
+    },
+    {
+     "away": "NC State Wolfpack",
+     "books": {
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betonlineag": [
+       "h2h",
+       "totals"
+      ],
+      "betus": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "bovada": [
+       "h2h"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fliff": [
+       "h2h",
+       "totals"
+      ],
+      "hardrockbet": [
+       "alternate_spreads",
+       "alternate_totals",
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "lowvig": [
+       "h2h",
+       "totals"
+      ],
+      "mybookieag": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "williamhill_us": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "Florida St Seminoles",
+     "start": "2026-03-21T18:00:00Z"
+    },
+    {
+     "away": "Penn State Nittany Lions",
+     "books": {
+      "ballybet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betonlineag": [
+       "h2h",
+       "totals"
+      ],
+      "betparx": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betrivers": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betus": [
+       "h2h",
+       "totals"
+      ],
+      "bovada": [
+       "h2h"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fanduel": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fliff": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "lowvig": [
+       "h2h",
+       "totals"
+      ],
+      "mybookieag": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "williamhill_us": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "Purdue Boilermakers",
+     "start": "2026-03-21T18:00:00Z"
+    },
+    {
+     "away": "Arkansas St Red Wolves",
+     "books": {
+      "ballybet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betonlineag": [
+       "h2h",
+       "totals"
+      ],
+      "betparx": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betrivers": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betus": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "bovada": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fanduel": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fliff": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "lowvig": [
+       "h2h",
+       "totals"
+      ],
+      "mybookieag": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "williamhill_us": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "Georgia St Panthers",
+     "start": "2026-03-21T19:00:00Z"
+    },
+    {
+     "away": "Georgia Bulldogs",
+     "books": {
+      "ballybet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betonlineag": [
+       "h2h",
+       "totals"
+      ],
+      "betparx": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betrivers": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betus": [
+       "h2h",
+       "totals"
+      ],
+      "bovada": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fanduel": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fliff": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "hardrockbet": [
+       "alternate_spreads",
+       "alternate_totals",
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "lowvig": [
+       "h2h",
+       "totals"
+      ],
+      "mybookieag": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "williamhill_us": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "Texas A&M Aggies",
+     "start": "2026-03-21T19:00:00Z"
+    },
+    {
+     "away": "SE Louisiana Lions",
+     "books": {
+      "betmgm": [
+       "h2h",
+       "totals"
+      ],
+      "bovada": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fanduel": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fliff": [
+       "h2h",
+       "totals"
+      ],
+      "mybookieag": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "McNeese Cowboys",
+     "start": "2026-03-21T19:00:00Z"
+    },
+    {
+     "away": "UAB Blazers",
+     "books": {
+      "ballybet": [
+       "h2h"
+      ],
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betparx": [
+       "h2h"
+      ],
+      "betrivers": [
+       "h2h"
+      ],
+      "bovada": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fanduel": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fliff": [
+       "h2h",
+       "totals"
+      ],
+      "mybookieag": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "East Carolina Pirates",
+     "start": "2026-03-21T20:00:00Z"
+    },
+    {
+     "away": "Wake Forest Demon Deacons",
+     "books": {
+      "ballybet": [
+       "h2h"
+      ],
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betonlineag": [
+       "h2h",
+       "totals"
+      ],
+      "betparx": [
+       "h2h"
+      ],
+      "betrivers": [
+       "h2h"
+      ],
+      "betus": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "bovada": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fanduel": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fliff": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "lowvig": [
+       "h2h",
+       "totals"
+      ],
+      "mybookieag": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "williamhill_us": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "Virginia Cavaliers",
+     "start": "2026-03-21T20:00:00Z"
+    },
+    {
+     "away": "Missouri Tigers",
+     "books": {
+      "ballybet": [
+       "h2h"
+      ],
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betonlineag": [
+       "h2h",
+       "totals"
+      ],
+      "betparx": [
+       "h2h"
+      ],
+      "betrivers": [
+       "h2h"
+      ],
+      "betus": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "bovada": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fanduel": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fliff": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "hardrockbet": [
+       "alternate_spreads",
+       "alternate_totals",
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "lowvig": [
+       "h2h",
+       "totals"
+      ],
+      "mybookieag": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "williamhill_us": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "Tennessee Volunteers",
+     "start": "2026-03-21T22:00:00Z"
+    },
+    {
+     "away": "Baylor Bears",
+     "books": {
+      "ballybet": [
+       "h2h"
+      ],
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betonlineag": [
+       "h2h",
+       "totals"
+      ],
+      "betparx": [
+       "h2h"
+      ],
+      "betrivers": [
+       "h2h"
+      ],
+      "betus": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "bovada": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fanduel": [
+       "h2h",
+       "spreads"
+      ],
+      "fliff": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "lowvig": [
+       "h2h",
+       "totals"
+      ],
+      "mybookieag": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "williamhill_us": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "Oklahoma St Cowboys",
+     "start": "2026-03-21T23:00:00Z"
+    }
+   ]
+  },
+  "2026-03-28": {
+   "events": 38,
+   "games": [
+    {
+     "away": "Florida Gators",
+     "books": {
+      "ballybet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betonlineag": [
+       "h2h",
+       "totals"
+      ],
+      "betparx": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betrivers": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betus": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "bovada": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fanduel": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fliff": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "hardrockbet": [
+       "alternate_spreads",
+       "alternate_totals",
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "lowvig": [
+       "h2h",
+       "totals"
+      ],
+      "mybookieag": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "williamhill_us": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "Arkansas Razorbacks",
+     "start": "2026-03-28T18:00:00Z"
+    },
+    {
+     "away": "Duke Blue Devils",
+     "books": {
+      "ballybet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betonlineag": [
+       "h2h",
+       "totals"
+      ],
+      "betparx": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betrivers": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betus": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "bovada": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fanduel": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fliff": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "hardrockbet": [
+       "alternate_spreads",
+       "alternate_totals",
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "lowvig": [
+       "h2h",
+       "totals"
+      ],
+      "mybookieag": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "williamhill_us": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "Florida St Seminoles",
+     "start": "2026-03-28T18:00:00Z"
+    },
+    {
+     "away": "Tennessee Volunteers",
+     "books": {
+      "ballybet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betonlineag": [
+       "h2h",
+       "totals"
+      ],
+      "betparx": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betrivers": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betus": [
+       "h2h",
+       "totals"
+      ],
+      "bovada": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fanduel": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fliff": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "hardrockbet": [
+       "alternate_spreads",
+       "alternate_totals",
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "lowvig": [
+       "h2h",
+       "totals"
+      ],
+      "mybookieag": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "williamhill_us": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "Vanderbilt Commodores",
+     "start": "2026-03-28T18:00:00Z"
+    },
+    {
+     "away": "Kansas Jayhawks",
+     "books": {
+      "ballybet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betonlineag": [
+       "h2h",
+       "totals"
+      ],
+      "betparx": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betrivers": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betus": [
+       "h2h",
+       "totals"
+      ],
+      "bovada": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fanduel": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fliff": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "lowvig": [
+       "h2h",
+       "totals"
+      ],
+      "mybookieag": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "williamhill_us": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "Cincinnati Bearcats",
+     "start": "2026-03-28T19:00:00Z"
+    },
+    {
+     "away": "UCLA Bruins",
+     "books": {},
+     "home": "Iowa Hawkeyes",
+     "start": "2026-03-28T19:00:00Z"
+    },
+    {
+     "away": "Stanford Cardinal",
+     "books": {
+      "ballybet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betonlineag": [
+       "h2h",
+       "totals"
+      ],
+      "betparx": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betrivers": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betus": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "bovada": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fanduel": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fliff": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "lowvig": [
+       "h2h",
+       "totals"
+      ],
+      "mybookieag": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "williamhill_us": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "Virginia Tech Hokies",
+     "start": "2026-03-28T19:00:00Z"
+    },
+    {
+     "away": "California Golden Bears",
+     "books": {
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betonlineag": [
+       "h2h",
+       "totals"
+      ],
+      "betus": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "bovada": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fanduel": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fliff": [
+       "h2h",
+       "spreads"
+      ],
+      "lowvig": [
+       "h2h",
+       "totals"
+      ],
+      "mybookieag": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "williamhill_us": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "Wake Forest Demon Deacons",
+     "start": "2026-03-28T20:00:00Z"
+    },
+    {
+     "away": "Missouri St Bears",
+     "books": {
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betonlineag": [
+       "h2h",
+       "totals"
+      ],
+      "betus": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "bovada": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fanduel": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fliff": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "lowvig": [
+       "h2h",
+       "totals"
+      ],
+      "mybookieag": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "williamhill_us": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "Dallas Baptist Patriots",
+     "start": "2026-03-28T20:05:00Z"
+    },
+    {
+     "away": "Arizona Wildcats",
+     "books": {
+      "ballybet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betparx": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betrivers": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fanduel": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fliff": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "hardrockbet": [
+       "alternate_spreads",
+       "alternate_totals",
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "mybookieag": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "williamhill_us": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "UCF Knights",
+     "start": "2026-03-28T22:00:00Z"
+    },
+    {
+     "away": "Auburn Tigers",
+     "books": {
+      "ballybet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betonlineag": [
+       "h2h",
+       "totals"
+      ],
+      "betparx": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betrivers": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betus": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "bovada": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fanduel": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fliff": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "hardrockbet": [
+       "alternate_spreads",
+       "alternate_totals",
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "lowvig": [
+       "h2h",
+       "totals"
+      ],
+      "mybookieag": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "williamhill_us": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "Alabama Crimson Tide",
+     "start": "2026-03-29T00:00:00Z"
+    }
+   ]
+  },
+  "2026-04-18": {
+   "events": 41,
+   "games": [
+    {
+     "away": "Houston Cougars",
+     "books": {
+      "ballybet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betonlineag": [
+       "h2h",
+       "totals"
+      ],
+      "betparx": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betrivers": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betus": [
+       "h2h",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fanduel": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "lowvig": [
+       "h2h",
+       "totals"
+      ],
+      "mybookieag": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "West Virginia Mountaineers",
+     "start": "2026-04-18T15:00:00Z"
+    },
+    {
+     "away": "Arkansas St Red Wolves",
+     "books": {
+      "ballybet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betparx": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betrivers": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "bovada": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "mybookieag": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "UL Monroe Warhawks",
+     "start": "2026-04-18T17:00:00Z"
+    },
+    {
+     "away": "Rutgers Scarlet Knights",
+     "books": {
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betonlineag": [
+       "h2h",
+       "totals"
+      ],
+      "betus": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "bovada": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "lowvig": [
+       "h2h",
+       "totals"
+      ],
+      "mybookieag": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "williamhill_us": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "Penn State Nittany Lions",
+     "start": "2026-04-18T17:00:00Z"
+    },
+    {
+     "away": "Ohio State Buckeyes",
+     "books": {
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betonlineag": [
+       "h2h",
+       "totals"
+      ],
+      "betus": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "bovada": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "lowvig": [
+       "h2h",
+       "totals"
+      ],
+      "mybookieag": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "williamhill_us": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "Purdue Boilermakers",
+     "start": "2026-04-18T18:00:00Z"
+    },
+    {
+     "away": "Charlotte 49ers",
+     "books": {
+      "ballybet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betonlineag": [
+       "h2h",
+       "totals"
+      ],
+      "betparx": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betrivers": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betus": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "bovada": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "lowvig": [
+       "h2h",
+       "totals"
+      ],
+      "mybookieag": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "williamhill_us": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "UTSA Roadrunners",
+     "start": "2026-04-18T19:00:00Z"
+    },
+    {
+     "away": "Cal Baptist Lancers",
+     "books": {
+      "bovada": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "mybookieag": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "Tarleton State Texans",
+     "start": "2026-04-18T20:00:00Z"
+    },
+    {
+     "away": "Texas State Bobcats",
+     "books": {
+      "ballybet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betonlineag": [
+       "h2h",
+       "totals"
+      ],
+      "betparx": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betrivers": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betus": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "bovada": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fanduel": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "lowvig": [
+       "h2h",
+       "totals"
+      ],
+      "mybookieag": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "williamhill_us": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "Southern Miss Golden Eagles",
+     "start": "2026-04-18T20:00:00Z"
+    },
+    {
+     "away": "Louisiana Ragin' Cajuns",
+     "books": {
+      "ballybet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betparx": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betrivers": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "bovada": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "mybookieag": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "Troy Trojans",
+     "start": "2026-04-18T20:30:00Z"
+    },
+    {
+     "away": "Miami Hurricanes",
+     "books": {
+      "ballybet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betonlineag": [
+       "h2h",
+       "totals"
+      ],
+      "betparx": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betrivers": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betus": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "bovada": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "hardrockbet": [
+       "alternate_totals",
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "lowvig": [
+       "h2h",
+       "totals"
+      ],
+      "mybookieag": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "williamhill_us": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "Stanford Cardinal",
+     "start": "2026-04-18T21:05:00Z"
+    },
+    {
+     "away": "Georgia St Panthers",
+     "books": {
+      "ballybet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betonlineag": [
+       "h2h",
+       "totals"
+      ],
+      "betparx": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betrivers": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betus": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "bovada": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fanduel": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "hardrockbet": [
+       "alternate_spreads",
+       "alternate_totals",
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "lowvig": [
+       "h2h",
+       "totals"
+      ],
+      "mybookieag": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "williamhill_us": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "Coastal Carolina Chanticleers",
+     "start": "2026-04-18T23:00:00Z"
+    }
+   ]
+  },
+  "2026-05-16": {
+   "events": 47,
+   "games": [
+    {
+     "away": "Georgia Tech Yellow Jackets",
+     "books": {
+      "ballybet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betonlineag": [
+       "h2h",
+       "totals"
+      ],
+      "betparx": [
+       "h2h",
+       "spreads"
+      ],
+      "betrivers": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betus": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "bovada": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "hardrockbet": [
+       "alternate_spreads",
+       "alternate_totals",
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "lowvig": [
+       "h2h",
+       "totals"
+      ],
+      "mybookieag": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "williamhill_us": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "Boston College Eagles",
+     "start": "2026-05-16T16:00:00Z"
+    },
+    {
+     "away": "Appalachian St Mountaineers",
+     "books": {
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "bovada": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "hardrockbet": [
+       "alternate_spreads",
+       "alternate_totals",
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "Georgia St Panthers",
+     "start": "2026-05-16T17:00:00Z"
+    },
+    {
+     "away": "James Madison Dukes",
+     "books": {
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "bovada": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "hardrockbet": [
+       "alternate_spreads",
+       "alternate_totals",
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "mybookieag": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "Old Dominion Monarchs",
+     "start": "2026-05-16T17:00:00Z"
+    },
+    {
+     "away": "Notre Dame Fighting Irish",
+     "books": {
+      "ballybet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betonlineag": [
+       "h2h",
+       "totals"
+      ],
+      "betparx": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betrivers": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betus": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "bovada": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fanduel": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "hardrockbet": [
+       "alternate_spreads",
+       "alternate_totals",
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "lowvig": [
+       "h2h",
+       "totals"
+      ],
+      "mybookieag": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "williamhill_us": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "Pittsburgh Panthers",
+     "start": "2026-05-16T17:00:00Z"
+    },
+    {
+     "away": "Jacksonville St Gamecocks",
+     "books": {
+      "ballybet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betparx": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betrivers": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "bovada": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fanduel": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "hardrockbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "Dallas Baptist Patriots",
+     "start": "2026-05-16T18:00:00Z"
+    },
+    {
+     "away": "Nebraska Cornhuskers",
+     "books": {
+      "ballybet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betonlineag": [
+       "h2h",
+       "totals"
+      ],
+      "betparx": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betrivers": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betus": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "bovada": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fanduel": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "hardrockbet": [
+       "alternate_spreads",
+       "alternate_totals",
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "lowvig": [
+       "h2h",
+       "totals"
+      ],
+      "mybookieag": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "williamhill_us": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "Minnesota Golden Gophers",
+     "start": "2026-05-16T18:00:00Z"
+    },
+    {
+     "away": "Tulane Green Wave",
+     "books": {
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "bovada": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fanduel": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "hardrockbet": [
+       "alternate_spreads",
+       "alternate_totals",
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "mybookieag": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "Rice Owls",
+     "start": "2026-05-16T18:05:00Z"
+    },
+    {
+     "away": "Coastal Carolina Chanticleers",
+     "books": {
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "bovada": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "hardrockbet": [
+       "alternate_spreads",
+       "alternate_totals",
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "mybookieag": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "Louisiana Ragin' Cajuns",
+     "start": "2026-05-16T19:00:00Z"
+    },
+    {
+     "away": "Rutgers Scarlet Knights",
+     "books": {},
+     "home": "Northwestern Wildcats",
+     "start": "2026-05-16T19:00:00Z"
+    },
+    {
+     "away": "Air Force Falcons",
+     "books": {
+      "ballybet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betmgm": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betonlineag": [
+       "h2h",
+       "totals"
+      ],
+      "betparx": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betrivers": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "betus": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "bovada": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "draftkings": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "espnbet": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "fanduel": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "hardrockbet": [
+       "alternate_spreads",
+       "alternate_totals",
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "lowvig": [
+       "h2h",
+       "totals"
+      ],
+      "mybookieag": [
+       "h2h",
+       "spreads",
+       "totals"
+      ],
+      "williamhill_us": [
+       "h2h",
+       "spreads",
+       "totals"
+      ]
+     },
+     "home": "Oregon St Beavers",
+     "start": "2026-05-16T20:35:00Z"
+    }
+   ]
+  }
+ },
+ "generated": "2026-12-03T03:13:39+00:00",
+ "regions": "us,us2",
+ "stopped": null
+}
