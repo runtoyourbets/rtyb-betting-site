@@ -2298,7 +2298,8 @@
     color: var(--text-muted); text-decoration: none; cursor: pointer;
   }
   .hn-link:hover, .hn-link[aria-current] { color: var(--text); }
-  .hn-link[aria-current] { border-bottom-color: var(--accent); }
+  /* Chris, Dec 3: option A, the current page in purple with a purple bar */
+  .hn-link[aria-current] { color: var(--accent-purple-text); border-bottom-color: var(--accent); }
   .hn-link.hn-gold { color: var(--gold); }
   .hn-sp { position: relative; }
   .hn-sp-menu {
@@ -2317,7 +2318,8 @@
   .hn-theme .ht-moon { display: none; }
   :root[data-theme="light"] .hn-theme .ht-sun { display: none; }
   :root[data-theme="light"] .hn-theme .ht-moon { display: block; }
-  html.rtyb-signed-in .hn-theme { display: none; }
+  /* Chris, Dec 3: guests get no theme switch; signed-in people switch it in the avatar menu */
+  .hn-theme { display: none !important; }
   .hn-right { margin-left: auto; display: flex; align-items: center; gap: 8px; }
   .hn-signin { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; color: var(--text); text-decoration: none; white-space: nowrap;
     font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); text-transform: uppercase; letter-spacing: 0.05em; }
@@ -2461,6 +2463,8 @@
     .hpp-ico { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
     .hpp-ico, .hpp-prem, html.rtyb-premium .hpp-free { display: none; }
     html.rtyb-premium .hpp-ico, html.rtyb-premium .hpp-prem { display: inline; }
+    /* Chris, Dec 3: Premium's Picks pill is purple (the avatar stays gold); Free keeps the gold FREE PICKS */
+    html.rtyb-premium .hn-picks-pill { background: var(--accent); color: var(--on-accent); }
     .bb { display: grid; grid-template-columns: repeat(var(--bb-n, 4), minmax(0, 1fr)); position: fixed; left: 0; right: 0; bottom: 0; z-index: 48;
       background: var(--bb-bg); border-top: 1px solid var(--bb-line); box-shadow: var(--bb-shadow); padding-bottom: env(safe-area-inset-bottom); }
     body { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }

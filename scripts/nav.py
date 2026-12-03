@@ -6,10 +6,10 @@ page_links, BOTTOM_BAR).
 
 Desktop, row 1 (every page):
   Logo · SPORTS · MATCHUPS · ODDS · TRENDS · STATS · PICKS (gold), then on
-  the right: the sun/moon switch (guests) · SIGN IN · GO PREMIUM, or the
-  avatar when signed in. SPORTS opens one menu of the sports (league icon +
+  the right: SIGN UP (guests; the register page has the Sign in link) or the
+  avatar when signed in, whose menu has the light / dark switch. SPORTS opens one menu of the sports (league icon +
   name, each to its hub); the rest go to the index pages. The current one
-  has a purple bar under it.
+  is purple with a purple bar under it (Chris, Dec 3).
 Row 2:
   home            none
   index pages     a yellow label row with the section name, then All and
@@ -17,8 +17,8 @@ Row 2:
   sport pages     a yellow row with the sport's icon and name (its hub),
                   then its pages: Picks · Matchups · Odds · Trends ·
                   Stats · Teams
-Phones: ☰ · Logo, then the account controls (guest: sun/moon · Sign in ·
-FREE PICKS; free: FREE PICKS · avatar; Premium: ticket + PICKS · avatar; Chris, Dec 3), row 2 as
+Phones: ☰ · Logo, then the account controls (guest: FREE PICKS · Sign up;
+free: gold FREE PICKS · purple avatar; Premium: purple ticket + PICKS · gold avatar; Chris, Dec 3), row 2 as
 on desktop (the index sports row keeps only the sports in season), a fixed
 bottom bar (sports.BOTTOM_BAR) and the ☰ menu: ALL SPORTS (the index pages
 as one row of five buttons, Picks gold), SPORTS (icon + name; tapping a row
@@ -195,7 +195,7 @@ def header(base, status, sport=None, section=None, home_href=None, current=None)
     <a class="hn-picks-pill" href="{index_href(base, 'picks')}">{_tab_svg('picks', 'hpp-ico')}<span class="hpp-free">Free Picks</span><span class="hpp-prem">Picks</span></a>
     <div class="hn-right">
       <button class="hn-theme" type="button" aria-label="Switch to light mode">{SUN}{MOON}</button>
-      <a class="hn-signin" href="{premium}">Sign in</a>
+      <a class="hn-signin" href="{premium}">Sign up</a>
       {account.account_html(base)}
     </div>
   </div>
@@ -269,8 +269,8 @@ JS = '''
 </script>'''
 
 # First thing in every page's <head>: the saved theme, else dark, before
-# anything paints.
-THEME_HEAD = ("<script>(function(){var t='dark';try{if(localStorage.getItem('rtyb-theme')==='light')t='light';}catch(e){}"
+# anything paints. Guests always get dark (they have no switch; Chris, Dec 3).
+THEME_HEAD = ("<script>(function(){var t='dark';try{if(localStorage.getItem('rtyb-theme')==='light'&&(localStorage.getItem('rtyb-user')||/[?&]user=/.test(location.search)))t='light';}catch(e){}"
               "document.documentElement.setAttribute('data-theme',t);})();</script>")
 
 

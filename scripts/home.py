@@ -191,7 +191,8 @@ PAGE_JS = '''
 (function() {
   'use strict';
   var root = document.documentElement;
-  try { var saved = localStorage.getItem('rtyb-theme'); if (saved) root.setAttribute('data-theme', saved); } catch (e) {}
+  // guests stay dark: only signed-in people have the switch (Chris, Dec 3)
+  try { var saved = localStorage.getItem('rtyb-theme'); if (saved && (localStorage.getItem('rtyb-user') || /[?&]user=/.test(location.search))) root.setAttribute('data-theme', saved); } catch (e) {}
   function toggleTheme() {
     var cur = root.getAttribute('data-theme');
     var isDark = cur ? cur === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;

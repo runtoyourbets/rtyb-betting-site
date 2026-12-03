@@ -403,7 +403,8 @@ SHELL_JS = """<script>
   }
   try {
     var saved = localStorage.getItem('rtyb-theme');
-    if (saved) document.documentElement.setAttribute('data-theme', saved);
+    // guests stay dark: only signed-in people have the switch (Chris, Dec 3)
+    if (saved && (localStorage.getItem('rtyb-user') || /[?&]user=/.test(location.search))) document.documentElement.setAttribute('data-theme', saved);
   } catch (e) {}
   document.getElementById('themeToggle').addEventListener('click', function() {
     var cur = document.documentElement.getAttribute('data-theme');

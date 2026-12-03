@@ -3,13 +3,12 @@ Account controls in the header, shared by every page (desktop and phone):
 the avatar and its menu. The Sign in / Go Premium links next to it are in
 scripts/nav.py; this script switches them by state (classes on <html>):
 
-  guest:      Sign in · Go Premium; the site follows the device's light /
-              dark setting
+  guest:      Sign up; always dark (no switch)
   signed in:  Go Premium · avatar (html.rtyb-signed-in)
   Premium:    avatar, plus Picks while sports.PICKS_LIVE (html.rtyb-premium)
 
-The avatar menu: name and plan, then Profile · Plan & billing · Alerts
-(Premium) · Newsletter settings · Dark mode (the switch, #themeToggle, which
+The avatar menu: name and plan, then Profile · Plan & billing · Newsletter
+settings (Alerts left out for now; Chris, Dec 3) · Dark mode (the switch, #themeToggle, which
 each page's own script wires) · Sign out, and a gold Go Premium box for
 free members.
 
@@ -37,7 +36,6 @@ def account_html(root):
           <div class="acct-head"><span class="acct-name" id="acctName"></span><span class="acct-plan" id="acctPlan"></span></div>
           <a class="acct-item" href="{href}">Profile</a>
           <a class="acct-item" href="{href}">Plan &amp; billing</a>
-          <a class="acct-item" href="{href}">Alerts</a>
           <a class="acct-item" href="{href}">Newsletter settings</a>
           <button class="acct-item acct-dark" id="themeToggle" type="button" role="switch" aria-checked="false">Dark mode <span class="acct-switch" aria-hidden="true"></span></button>
           <button class="acct-item" id="acctSignOut" type="button">Sign out</button>
