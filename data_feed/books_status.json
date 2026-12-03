@@ -3,7 +3,7 @@
   "1": {
    "coverage": {
     "nba": 95,
-    "ncaab": 95,
+    "ncaab": 96,
     "ncaaf": 100,
     "nfl": 100,
     "nhl": 100
@@ -80,8 +80,8 @@
   },
   "20": {
    "coverage": {
-    "nba": 95,
-    "ncaab": 87,
+    "nba": 98,
+    "ncaab": 89,
     "ncaaf": 94,
     "nfl": 100,
     "nhl": 0
@@ -110,7 +110,7 @@
     "ncaab": 90,
     "ncaaf": 98,
     "nfl": 100,
-    "nhl": 77
+    "nhl": 83
    },
    "group": "Sportsbook",
    "last_seen": "2026-12-03",
@@ -159,7 +159,7 @@
   "89": {
    "coverage": {
     "nba": 100,
-    "ncaab": 83,
+    "ncaab": 86,
     "ncaaf": 100,
     "nfl": 100,
     "nhl": 0
