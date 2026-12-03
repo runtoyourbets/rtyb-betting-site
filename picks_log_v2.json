@@ -1834,6 +1834,12 @@
    "agree": 4,
    "align": "Aligned",
    "away": "sac",
+   "close": {
+    "line": -5.5,
+    "price": -105
+   },
+   "clv": -0.0291,
+   "clv_line": 0.0,
    "date": "2026-12-02",
    "evidence": [
     "E1",
@@ -1881,6 +1887,12 @@
    "agree": 4,
    "align": "Split",
    "away": "sac",
+   "close": {
+    "line": -9.5,
+    "price": -105
+   },
+   "clv": -0.0116,
+   "clv_line": -1.0,
    "date": "2026-12-02",
    "evidence": [
     "E1",
