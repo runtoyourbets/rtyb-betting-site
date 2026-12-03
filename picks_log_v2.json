@@ -1049,12 +1049,13 @@
    "sel": "away",
    "sport": "nba",
    "start": "2026-12-03T00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Plus",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.8772
   },
   "nba|401910076|1h|total|lo": {
    "against": 0,
@@ -1103,14 +1104,15 @@
    "sel": "lo",
    "sport": "nba",
    "start": "2026-12-03T00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Rider",
     "Hot",
     "Home Cooking"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.9091
   },
   "nba|401910076|1q|ats|away": {
    "against": 0,
@@ -1155,12 +1157,13 @@
    "sel": "away",
    "sport": "nba",
    "start": "2026-12-03T00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Plus",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.8333
   },
   "nba|401910078|1h|ats|home": {
    "against": 0,
@@ -1207,14 +1210,15 @@
    "sel": "home",
    "sport": "nba",
    "start": "2026-12-03T00:30Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Rider",
     "Hot",
     "Home Cooking"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nba|401910078|1q|total|lo": {
    "against": 0,
@@ -1263,7 +1267,7 @@
    "sel": "lo",
    "sport": "nba",
    "start": "2026-12-03T00:30Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Rider",
@@ -1271,7 +1275,8 @@
     "Home Cooking",
     "Road Weary"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.9434
   },
   "nba|401910079|1q|ats|away": {
    "against": 0,
@@ -2032,6 +2037,55 @@
     "Due"
    ],
    "tier": "A"
+  },
+  "nba|401910084|game|total|lo": {
+   "against": 2,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "min",
+   "date": "2026-12-02",
+   "evidence": [
+    "E4",
+    "E5",
+    "E1",
+    "E3"
+   ],
+   "evidence_against": [
+    "E5"
+   ],
+   "for": 6,
+   "game": "401910084",
+   "home": "lac",
+   "id": "nba|401910084|game|total|lo",
+   "line": 220.5,
+   "lines": [
+    "LAC GAME total, 6 straight U",
+    "League: Under: even rest games 59% (92-63) +23.06u",
+    "MIN GAME total, leans U 14 of 22"
+   ],
+   "mkt": "total",
+   "net": 4,
+   "other": "League trend: back-to-back games have gone Over, 46-39 (54%) this season.",
+   "pick": "Game Under 220.5",
+   "posted": "2026-12-03T03:21Z",
+   "price": -109,
+   "says": [
+    "LAC has gone Under in 6 straight games.",
+    "League trend: even rest games have gone Under, 92-63 (59%) this season.",
+    "MIN has gone Under in 14 of 22 this season.",
+    "MIN has gone Under in 8 of its last 10 (80%)."
+   ],
+   "seg": "game",
+   "sel": "lo",
+   "sport": "nba",
+   "start": "2026-12-03T03:30Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "B"
   },
   "nba|401910085|1q|ats|away": {
    "against": 0,
