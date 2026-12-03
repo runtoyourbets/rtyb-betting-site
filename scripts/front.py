@@ -553,8 +553,7 @@ HOME_H1 = 'Run to Your Bets: First Period, Quarter & Half Betting'
 PRODUCT_LINE = ('Early bets settle fast. Run to yours with the numbers. '
                 'First period, quarter, half and inning odds, stats, trends and picks for every game, and much more!')
 
-# the brand colors (Chris, Dec 3): Period and Inning purple, Quarter and Half yellow; two lines of two
-# on desktop (period + quarter, half + inning), one a line on phones
+# the brand colors (Chris, Dec 3): Period and Inning purple, Quarter and Half yellow; stacked, one a line
 HOME_LINES = (('period', 'fr-b1'), ('quarter', 'fr-b2'), ('half', 'fr-b2'), ('inning', 'fr-b1'))
 
 

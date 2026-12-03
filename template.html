@@ -2752,9 +2752,8 @@ __THEME_HEAD__
     .fv-yb .fr-sec, .fv-tab .fr-sec, .fv-pair .fr-sec { padding-top: 20px; }
   }
   .fr-big { margin: 0; font-family: var(--ff-display); font-size: var(--fs-hero); font-weight: var(--fw-title); line-height: 0.98; letter-spacing: 0.01em; color: var(--text); }
-  .fr-pair { display: block; }
-  .fr-line { display: inline; }
-  @media (max-width: 640px) { .fr-line { display: block; } }
+  .fr-pair { display: contents; }
+  .fr-line { display: block; }   /* stacked, one a line, every screen (Chris, Dec 3) */
   .fr-b1 { color: var(--accent); }
   .fr-b2 { color: var(--gold); }   /* light mode too: gold text, no underline (Chris, Nov 29) */
   .fr-slogan { margin: 14px 0 0; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: var(--ls-label); color: var(--text-muted); }
