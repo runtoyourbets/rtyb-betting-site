@@ -47,9 +47,16 @@ class PlansPagesTest(unittest.TestCase):
         self.assertEqual(len(re.findall(r'<details class="pl-q"', h)), 5)
         self.assertEqual(len(re.findall(r'<details class="pl-q" open>', h)), 1)
 
-    def test_visible_text_says_the_full_name(self):
+    def test_names_and_hyphens(self):
+        # /register/ says the full name; /pricing/ says RTYB (Chris, Dec 2)
+        self.assertNotIn('RTYB', visible(P.register_body()))
+        pr = visible(P.pricing_body())
+        for s in ('RTYB Premium', 'RTYB Newsletter', 'Does RTYB take bets?', 'No. RTYB is information only.'):
+            self.assertIn(s, pr)
+        self.assertNotIn('Run To Your Bets', pr)
+        for title, desc, _, _ in P.PAGES.values():
+            self.assertNotIn('RTYB', title + desc)
         for body in (P.register_body(), P.pricing_body()):
-            self.assertNotIn('RTYB', visible(body))
             self.assertNotRegex(body, '[–—−]')
 
     def test_the_password_is_never_kept(self):

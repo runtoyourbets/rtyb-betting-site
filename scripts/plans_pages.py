@@ -15,7 +15,9 @@ replace those two calls in PLANS_JS; nothing else changes.
               checkout. Free: straight to checkout. Premium: "You're
               Premium" instead of the plan cards, no upgrade buttons.
 
-Visible text says Run To Your Bets, never the short name. CSS: template.html
+Visible text: /register/ says Run To Your Bets; /pricing/ says RTYB (Chris,
+Dec 2: the brand on the Premium page). Titles and descriptions keep the full
+name. CSS: template.html
 (.pl-*).
 """
 import html
@@ -43,7 +45,7 @@ FREE_PERKS = ['Free Picks, Trends and Streaks', 'Full Game &amp; 2nd Half Lines'
 # (feature, in Free) - Premium has every row
 INCLUDED = [('Free Picks, Trends &amp; Streaks', True), ('Full Game &amp; 2nd Half Lines', True),
             ('Units, ROI &amp; Recent Form', True), ('Head-to-Head History', True), ('Team Stats &amp; Splits', True),
-            ('Run To Your Bets Newsletter', True), ('Premium Picks &amp; Parlays', False),
+            ('RTYB Newsletter', True), ('Premium Picks &amp; Parlays', False),
             ('Premium Streaks &amp; Trends', False), ('Due Factor &amp; Day Stats', False),
             ('Season Archives', False), ('Everything Unlocked', False)]
 
@@ -72,7 +74,7 @@ def faq():
             ('Which sports are covered?', esc(sport_list())),
             ('Can I cancel anytime?', '[CANCELLATION / REFUND POLICY]'),
             ('How do I pay?', '[PAYMENT METHODS]'),
-            ('Does Run To Your Bets take bets?', 'No. Run To Your Bets is information only. You place bets with your own sportsbook. 21+.')]
+            ('Does RTYB take bets?', 'No. RTYB is information only. You place bets with your own sportsbook. 21+.')]
 
 
 # ------------------------------------------------------------------ /register/
@@ -132,7 +134,7 @@ def pricing_body():
                  f'<p>{a}</p></details>' for i, (q, a) in enumerate(faq()))
     return f'''<div class="pl pl-pri" data-plans-page="pricing">
   <header class="pl-hero">
-    <p class="pl-eyebrow pl-eyebrow-prem">Run To Your Bets {esc(P['premium']['name'])}</p>
+    <p class="pl-eyebrow pl-eyebrow-prem">RTYB {esc(P['premium']['name'])}</p>
     <h1 class="pl-h1">Every pick. Every list.<br><span class="pl-gold">Every sport.</span></h1>
     <p class="pl-lede">Free gets you Free Picks, Trends and Streaks. Premium adds Premium Picks, Trends, Streaks and Parlays, plus Due Factor &amp; Day Stats and Season Archives.</p>
   </header>
