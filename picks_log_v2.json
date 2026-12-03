@@ -5615,6 +5615,50 @@
    ],
    "tier": "A"
   },
+  "nfl|401873099|game|ml|away": {
+   "against": 0,
+   "agree": 3,
+   "align": "Aligned",
+   "away": "gb",
+   "date": "2026-12-06",
+   "evidence": [
+    "E5",
+    "E1",
+    "E4"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401873099",
+   "home": "no",
+   "id": "nfl|401873099|game|ml|away",
+   "line": null,
+   "lines": [
+    "League: Back big favorites 73% (99-37) +3.46u",
+    "NO GAME ml, leans L 8 of 11",
+    "NO GAME ml, 3 straight L"
+   ],
+   "mkt": "ml",
+   "net": 4,
+   "other": null,
+   "pick": "GB Game ML",
+   "posted": "2026-12-03T15:20Z",
+   "price": -250,
+   "says": [
+    "League trend: backing big favorites is 99-37 (73%) this season.",
+    "NO has lost in 8 of 11 this season.",
+    "NO has lost 3 straight games."
+   ],
+   "seg": "game",
+   "sel": "away",
+   "sport": "nfl",
+   "start": "2026-12-06T18:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider"
+   ],
+   "tier": "B"
+  },
   "nfl|401873100|game|ml|home": {
    "against": 2,
    "agree": 5,
