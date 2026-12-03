@@ -7211,12 +7211,13 @@
    "sel": "tie",
    "sport": "nhl",
    "start": "2026-12-03T02:30:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Plus",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nhl|2026020447|game|ats|away": {
    "against": 0,
@@ -7265,12 +7266,13 @@
    "sel": "away",
    "sport": "nhl",
    "start": "2026-12-03T02:30:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Plus",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.4444
   },
   "nhl|2026020448|1p|btts|lo": {
    "against": 0,
