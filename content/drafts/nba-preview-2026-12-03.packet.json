@@ -1,0 +1,1595 @@
+{
+ "sport": "NBA",
+ "segments": "1st quarter and 1st half",
+ "date": "2026-12-03",
+ "games_on_the_slate": 3,
+ "lead_game": "Utah Jazz at Portland Trail Blazers",
+ "matchup_of_the_day": "Cleveland Cavaliers at Chicago Bulls",
+ "games": [
+  {
+   "id": "401910086",
+   "matchup": "Washington Wizards at Miami Heat",
+   "away": {
+    "code": "WSH",
+    "name": "Washington Wizards"
+   },
+   "home": {
+    "code": "MIA",
+    "name": "Miami Heat"
+   },
+   "start": "7:30 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Fade teams off a loss (Game ML)",
+     "season_record": "102-41",
+     "season_pct": "71%"
+    },
+    {
+     "trend": "Fade teams off a blowout (Game ML)",
+     "season_record": "76-44",
+     "season_pct": "63%"
+    },
+    {
+     "trend": "Fade teams off a loss (2H ML)",
+     "season_record": "91-46",
+     "season_pct": "66%"
+    },
+    {
+     "trend": "Fade teams off a blowout (2H ML)",
+     "season_record": "67-47",
+     "season_pct": "59%"
+    },
+    {
+     "trend": "Fade teams off a blowout (1H ML)",
+     "season_record": "71-46",
+     "season_pct": "61%"
+    },
+    {
+     "trend": "Fade teams off a loss (1H ML)",
+     "season_record": "84-56",
+     "season_pct": "60%"
+    },
+    {
+     "trend": "WSH has lost the 1st half",
+     "season_record": "6-15",
+     "season_pct": "29%"
+    },
+    {
+     "trend": "Under: divisional games (Game O/U)",
+     "season_record": "45-26",
+     "season_pct": "63%"
+    },
+    {
+     "trend": "Fade big favorites (1Q Spread)",
+     "season_record": "96-67",
+     "season_pct": "59%"
+    },
+    {
+     "trend": "Under: divisional games (1Q O/U)",
+     "season_record": "45-25",
+     "season_pct": "64%"
+    },
+    {
+     "trend": "Back rested teams (2H ML)",
+     "season_record": "81-59",
+     "season_pct": "58%"
+    },
+    {
+     "trend": "Fade teams off a loss (2H Spread)",
+     "season_record": "82-61",
+     "season_pct": "57%"
+    },
+    {
+     "trend": "Over: divisional games (1H O/U)",
+     "season_record": "38-33",
+     "season_pct": "54%"
+    },
+    {
+     "trend": "Back tired teams (1H Spread)",
+     "season_record": "82-63",
+     "season_pct": "57%"
+    },
+    {
+     "trend": "WSH has failed to cover the 1st half spread",
+     "season_record": "7-14",
+     "season_pct": "33%"
+    },
+    {
+     "trend": "Fade teams off a loss (Game Spread)",
+     "season_record": "80-63",
+     "season_pct": "56%"
+    },
+    {
+     "trend": "MIA has covered the 1st quarter spread",
+     "season_record": "14-6",
+     "season_pct": "70%"
+    },
+    {
+     "trend": "MIA has won the 1st quarter",
+     "season_record": "14-6",
+     "season_pct": "70%"
+    }
+   ],
+   "streaks": [
+    "Wizards have lost the 1st half 3 straight",
+    "Wizards have failed to cover the 1st half spread 3 straight",
+    "Wizards have failed to cover the 1st quarter spread 3 straight",
+    "Heat have covered the 1st quarter spread 7 straight",
+    "Wizards have lost the 1st quarter 3 straight",
+    "Heat have won the 1st quarter 7 straight",
+    "Heat 1st halves have gone Under 4 straight"
+   ],
+   "lines": {
+    "1Q": {
+     "moneyline": {
+      "WSH": {
+       "open": 176,
+       "now": 175,
+       "best_book": "Hard Rock Bet"
+      },
+      "MIA": {
+       "open": -210,
+       "now": -210,
+       "best_book": "theScore Bet"
+      }
+     },
+     "spread": {
+      "WSH": {
+       "open": 3.5,
+       "now": 3.5,
+       "price": -120,
+       "best_book": "theScore Bet"
+      },
+      "MIA": {
+       "open": -3.5,
+       "now": -3.5,
+       "price": -102,
+       "best_book": "FanDuel"
+      }
+     },
+     "total": {
+      "open": 60.5,
+      "now": 60.5,
+      "over": 101,
+      "under": -120,
+      "best_book_over": "Caesars"
+     }
+    },
+    "1H": {
+     "moneyline": {
+      "WSH": {
+       "open": 225,
+       "now": 220,
+       "best_book": "Caesars"
+      },
+      "MIA": {
+       "open": -265,
+       "now": -260,
+       "best_book": "Hard Rock Bet"
+      }
+     },
+     "spread": {
+      "WSH": {
+       "open": 5.5,
+       "now": 5.5,
+       "price": -107,
+       "best_book": "Caesars"
+      },
+      "MIA": {
+       "open": -5.5,
+       "now": -5.5,
+       "price": -112,
+       "best_book": "FanDuel"
+      }
+     },
+     "total": {
+      "open": 118.5,
+      "now": 118.5,
+      "over": -113,
+      "under": -106,
+      "best_book_over": "Caesars"
+     }
+    }
+   }
+  },
+  {
+   "id": "401910087",
+   "matchup": "Cleveland Cavaliers at Chicago Bulls",
+   "away": {
+    "code": "CLE",
+    "name": "Cleveland Cavaliers"
+   },
+   "home": {
+    "code": "CHI",
+    "name": "Chicago Bulls"
+   },
+   "start": "8:00 PM ET",
+   "matchup_of_the_day": true,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Fade teams off a loss (Game ML)",
+     "season_record": "102-41",
+     "season_pct": "71%"
+    },
+    {
+     "trend": "Fade teams off a blowout (Game ML)",
+     "season_record": "76-44",
+     "season_pct": "63%"
+    },
+    {
+     "trend": "Back road favorites (Game ML)",
+     "season_record": "88-41",
+     "season_pct": "68%"
+    },
+    {
+     "trend": "Fade teams off a loss (2H ML)",
+     "season_record": "91-46",
+     "season_pct": "66%"
+    },
+    {
+     "trend": "Fade teams off a blowout (2H ML)",
+     "season_record": "67-47",
+     "season_pct": "59%"
+    },
+    {
+     "trend": "Back road favorites (1H ML)",
+     "season_record": "83-42",
+     "season_pct": "66%"
+    },
+    {
+     "trend": "Fade small underdogs (1H ML)",
+     "season_record": "79-52",
+     "season_pct": "60%"
+    },
+    {
+     "trend": "Back small favorites (1H ML)",
+     "season_record": "46-31",
+     "season_pct": "60%"
+    },
+    {
+     "trend": "CLE has won the 1st half",
+     "season_record": "13-8",
+     "season_pct": "62%"
+    },
+    {
+     "trend": "CHI has lost the 1st half",
+     "season_record": "8-12",
+     "season_pct": "40%"
+    },
+    {
+     "trend": "Fade teams off a blowout (1H ML)",
+     "season_record": "71-46",
+     "season_pct": "61%"
+    },
+    {
+     "trend": "Fade teams off a loss (1H ML)",
+     "season_record": "84-56",
+     "season_pct": "60%"
+    },
+    {
+     "trend": "Under: divisional games (Game O/U)",
+     "season_record": "45-26",
+     "season_pct": "63%"
+    },
+    {
+     "trend": "Under: divisional games (1Q O/U)",
+     "season_record": "45-25",
+     "season_pct": "64%"
+    },
+    {
+     "trend": "CHI has gone Under the 1st quarter total",
+     "season_record": "12-8",
+     "season_pct": "60%"
+    },
+    {
+     "trend": "Back road favorites (1H Spread)",
+     "season_record": "74-55",
+     "season_pct": "57%"
+    },
+    {
+     "trend": "Fade teams off a loss (2H Spread)",
+     "season_record": "82-61",
+     "season_pct": "57%"
+    },
+    {
+     "trend": "Over: divisional games (1H O/U)",
+     "season_record": "38-33",
+     "season_pct": "54%"
+    },
+    {
+     "trend": "Back small underdogs (1Q Spread)",
+     "season_record": "101-77",
+     "season_pct": "57%"
+    },
+    {
+     "trend": "Back home underdogs (1Q Spread)",
+     "season_record": "73-56",
+     "season_pct": "57%"
+    },
+    {
+     "trend": "Fade teams off a loss (Game Spread)",
+     "season_record": "80-63",
+     "season_pct": "56%"
+    },
+    {
+     "trend": "CHI has lost the 1st quarter",
+     "season_record": "7-13",
+     "season_pct": "35%"
+    }
+   ],
+   "streaks": [
+    "Cavaliers have won the 1st half 3 straight",
+    "Bulls have lost the 1st half 3 straight",
+    "Cavaliers have covered the 1st half spread 3 straight",
+    "Bulls have failed to cover the 1st half spread 3 straight"
+   ],
+   "lines": {
+    "1Q": {
+     "moneyline": {
+      "CLE": {
+       "open": -140,
+       "now": -144,
+       "best_book": "FanDuel"
+      },
+      "CHI": {
+       "open": 122,
+       "now": 125,
+       "best_book": "Hard Rock Bet"
+      }
+     },
+     "spread": {
+      "CLE": {
+       "open": -1.5,
+       "now": -1.5,
+       "price": -104,
+       "best_book": "FanDuel"
+      },
+      "CHI": {
+       "open": 1.5,
+       "now": 1.5,
+       "price": -122,
+       "best_book": "FanDuel"
+      }
+     },
+     "total": {
+      "open": 58.5,
+      "now": 58.5,
+      "over": -118,
+      "under": -108,
+      "best_book_over": "FanDuel"
+     }
+    },
+    "1H": {
+     "moneyline": {
+      "CLE": {
+       "open": -141,
+       "now": -141,
+       "best_book": "Caesars"
+      },
+      "CHI": {
+       "open": 120,
+       "now": 120,
+       "best_book": "Caesars"
+      }
+     },
+     "spread": {
+      "CLE": {
+       "open": -1.5,
+       "now": -1.5,
+       "price": -114,
+       "best_book": "FanDuel"
+      },
+      "CHI": {
+       "open": 1.5,
+       "now": 1.5,
+       "price": -106,
+       "best_book": "FanDuel"
+      }
+     },
+     "total": {
+      "open": 115.5,
+      "now": 115.5,
+      "over": -106,
+      "under": -114,
+      "best_book_over": "FanDuel"
+     }
+    }
+   }
+  },
+  {
+   "id": "401910089",
+   "matchup": "Utah Jazz at Portland Trail Blazers",
+   "away": {
+    "code": "UTA",
+    "name": "Utah Jazz"
+   },
+   "home": {
+    "code": "POR",
+    "name": "Portland Trail Blazers"
+   },
+   "start": "10:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": true,
+   "trends": [
+    {
+     "trend": "Fade teams off a loss (Game ML)",
+     "season_record": "102-41",
+     "season_pct": "71%"
+    },
+    {
+     "trend": "Fade teams off a loss (2H ML)",
+     "season_record": "91-46",
+     "season_pct": "66%"
+    },
+    {
+     "trend": "Fade teams off a loss (1H ML)",
+     "season_record": "84-56",
+     "season_pct": "60%"
+    },
+    {
+     "trend": "Under: divisional games (Game O/U)",
+     "season_record": "45-26",
+     "season_pct": "63%"
+    },
+    {
+     "trend": "Fade big favorites (1Q Spread)",
+     "season_record": "96-67",
+     "season_pct": "59%"
+    },
+    {
+     "trend": "POR has failed to cover the 1st quarter spread",
+     "season_record": "8-13",
+     "season_pct": "38%"
+    },
+    {
+     "trend": "Under: divisional games (1Q O/U)",
+     "season_record": "45-25",
+     "season_pct": "64%"
+    },
+    {
+     "trend": "UTA has gone Under the 1st quarter total",
+     "season_record": "15-7",
+     "season_pct": "68%"
+    },
+    {
+     "trend": "POR has gone Under the 1st quarter total",
+     "season_record": "15-6",
+     "season_pct": "71%"
+    },
+    {
+     "trend": "Fade teams off a loss (2H Spread)",
+     "season_record": "82-61",
+     "season_pct": "57%"
+    },
+    {
+     "trend": "Over: divisional games (1H O/U)",
+     "season_record": "38-33",
+     "season_pct": "54%"
+    },
+    {
+     "trend": "Fade teams off a loss (Game Spread)",
+     "season_record": "80-63",
+     "season_pct": "56%"
+    },
+    {
+     "trend": "UTA has gone Under the 1st half total",
+     "season_record": "14-8",
+     "season_pct": "64%"
+    },
+    {
+     "trend": "UTA has lost the 1st half",
+     "season_record": "5-17",
+     "season_pct": "23%"
+    }
+   ],
+   "streaks": [
+    "Jazz 1st quarters have gone Under 4 straight",
+    "Trail Blazers 1st quarters have gone Under 3 straight",
+    "Trail Blazers have won the 1st quarter 4 straight"
+   ],
+   "lines": {
+    "1Q": {
+     "moneyline": {
+      "UTA": {
+       "open": 176,
+       "now": 176,
+       "best_book": "FanDuel"
+      },
+      "POR": {
+       "open": -210,
+       "now": -210,
+       "best_book": "Hard Rock Bet"
+      }
+     },
+     "spread": {
+      "UTA": {
+       "open": 3.5,
+       "now": 3.5,
+       "price": -120,
+       "best_book": "Hard Rock Bet"
+      },
+      "POR": {
+       "open": -3.5,
+       "now": -3.5,
+       "price": 100,
+       "best_book": "Hard Rock Bet"
+      }
+     },
+     "total": {
+      "open": 55.5,
+      "now": 55.5,
+      "over": -102,
+      "under": -125,
+      "best_book_over": "FanDuel"
+     }
+    },
+    "1H": {
+     "moneyline": {
+      "UTA": {
+       "open": 240,
+       "now": 240,
+       "best_book": "Caesars"
+      },
+      "POR": {
+       "open": -295,
+       "now": -295,
+       "best_book": "Caesars"
+      }
+     },
+     "spread": {
+      "UTA": {
+       "open": 5.5,
+       "now": 6.5,
+       "price": -115,
+       "best_book": "FanDuel"
+      },
+      "POR": {
+       "open": -5.5,
+       "now": -6.5,
+       "price": -105,
+       "best_book": "FanDuel"
+      }
+     },
+     "total": {
+      "open": 108.5,
+      "now": 108.5,
+      "over": -115,
+      "under": -105,
+      "best_book_over": "FanDuel"
+     }
+    }
+   },
+   "headline_trend": {
+    "trend": "POR has gone Under the 1st quarter total",
+    "card": "POR UNDER 1Q TOTAL · 15 OF 21"
+   }
+  }
+ ],
+ "trends_page": "/nba/trends/",
+ "teams": {
+  "CHI": {
+   "name": "Chicago Bulls",
+   "rates": [
+    {
+     "rate": "covered the 1Q spread",
+     "this season": {
+      "record": "10-10",
+      "pct": "50%",
+      "games": 20
+     },
+     "on the road": {
+      "record": "3-7",
+      "pct": "30%",
+      "games": 10
+     },
+     "as underdogs": {
+      "record": "9-9",
+      "pct": "50%",
+      "games": 18
+     },
+     "at home": {
+      "record": "7-3",
+      "pct": "70%",
+      "games": 10
+     }
+    },
+    {
+     "rate": "went Over the 1Q total",
+     "this season": {
+      "record": "8-12",
+      "pct": "40%",
+      "games": 20
+     },
+     "on the road": {
+      "record": "3-7",
+      "pct": "30%",
+      "games": 10
+     },
+     "as underdogs": {
+      "record": "8-10",
+      "pct": "44%",
+      "games": 18
+     },
+     "at home": {
+      "record": "5-5",
+      "pct": "50%",
+      "games": 10
+     }
+    },
+    {
+     "rate": "won the 1Q",
+     "this season": {
+      "record": "7-13",
+      "pct": "35%",
+      "games": 20
+     },
+     "on the road": {
+      "record": "3-7",
+      "pct": "30%",
+      "games": 10
+     },
+     "as underdogs": {
+      "record": "6-12",
+      "pct": "33%",
+      "games": 18
+     },
+     "at home": {
+      "record": "4-6",
+      "pct": "40%",
+      "games": 10
+     }
+    },
+    {
+     "rate": "covered the 1H spread",
+     "this season": {
+      "record": "10-10",
+      "pct": "50%",
+      "games": 20
+     },
+     "on the road": {
+      "record": "3-7",
+      "pct": "30%",
+      "games": 10
+     },
+     "as underdogs": {
+      "record": "9-9",
+      "pct": "50%",
+      "games": 18
+     },
+     "at home": {
+      "record": "7-3",
+      "pct": "70%",
+      "games": 10
+     }
+    },
+    {
+     "rate": "went Over the 1H total",
+     "this season": {
+      "record": "11-9",
+      "pct": "55%",
+      "games": 20
+     },
+     "on the road": {
+      "record": "6-4",
+      "pct": "60%",
+      "games": 10
+     },
+     "as underdogs": {
+      "record": "10-8",
+      "pct": "56%",
+      "games": 18
+     },
+     "at home": {
+      "record": "5-5",
+      "pct": "50%",
+      "games": 10
+     }
+    },
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "8-12",
+      "pct": "40%",
+      "games": 20
+     },
+     "on the road": {
+      "record": "2-8",
+      "pct": "20%",
+      "games": 10
+     },
+     "as underdogs": {
+      "record": "7-11",
+      "pct": "39%",
+      "games": 18
+     },
+     "at home": {
+      "record": "6-4",
+      "pct": "60%",
+      "games": 10
+     }
+    }
+   ]
+  },
+  "CLE": {
+   "name": "Cleveland Cavaliers",
+   "rates": [
+    {
+     "rate": "covered the 1Q spread",
+     "this season": {
+      "record": "12-9",
+      "pct": "57%",
+      "games": 21
+     },
+     "at home": {
+      "record": "7-5",
+      "pct": "58%",
+      "games": 12
+     },
+     "as favorites": {
+      "record": "5-7",
+      "pct": "42%",
+      "games": 12
+     }
+    },
+    {
+     "rate": "went Over the 1Q total",
+     "this season": {
+      "record": "9-12",
+      "pct": "43%",
+      "games": 21
+     },
+     "at home": {
+      "record": "5-7",
+      "pct": "42%",
+      "games": 12
+     },
+     "as favorites": {
+      "record": "5-7",
+      "pct": "42%",
+      "games": 12
+     }
+    },
+    {
+     "rate": "won the 1Q",
+     "this season": {
+      "record": "11-8",
+      "pct": "58%",
+      "games": 19
+     },
+     "at home": {
+      "record": "6-4",
+      "pct": "60%",
+      "games": 10
+     },
+     "as favorites": {
+      "record": "5-6",
+      "pct": "45%",
+      "games": 11
+     }
+    },
+    {
+     "rate": "covered the 1H spread",
+     "this season": {
+      "record": "11-10",
+      "pct": "52%",
+      "games": 21
+     },
+     "at home": {
+      "record": "6-6",
+      "pct": "50%",
+      "games": 12
+     },
+     "as favorites": {
+      "record": "5-7",
+      "pct": "42%",
+      "games": 12
+     }
+    },
+    {
+     "rate": "went Over the 1H total",
+     "this season": {
+      "record": "12-9",
+      "pct": "57%",
+      "games": 21
+     },
+     "at home": {
+      "record": "7-5",
+      "pct": "58%",
+      "games": 12
+     },
+     "as favorites": {
+      "record": "8-4",
+      "pct": "67%",
+      "games": 12
+     }
+    },
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "13-8",
+      "pct": "62%",
+      "games": 21
+     },
+     "at home": {
+      "record": "8-4",
+      "pct": "67%",
+      "games": 12
+     },
+     "as favorites": {
+      "record": "7-5",
+      "pct": "58%",
+      "games": 12
+     }
+    }
+   ]
+  },
+  "MIA": {
+   "name": "Miami Heat",
+   "rates": [
+    {
+     "rate": "covered the 1Q spread",
+     "this season": {
+      "record": "14-6",
+      "pct": "70%",
+      "games": 20
+     },
+     "at home": {
+      "record": "6-4",
+      "pct": "60%",
+      "games": 10
+     },
+     "as favorites": {
+      "record": "9-3",
+      "pct": "75%",
+      "games": 12
+     },
+     "on the road": {
+      "record": "8-2",
+      "pct": "80%",
+      "games": 10
+     }
+    },
+    {
+     "rate": "went Over the 1Q total",
+     "this season": {
+      "record": "9-11",
+      "pct": "45%",
+      "games": 20
+     },
+     "at home": {
+      "record": "5-5",
+      "pct": "50%",
+      "games": 10
+     },
+     "as favorites": {
+      "record": "5-7",
+      "pct": "42%",
+      "games": 12
+     },
+     "on the road": {
+      "record": "4-6",
+      "pct": "40%",
+      "games": 10
+     }
+    },
+    {
+     "rate": "won the 1Q",
+     "this season": {
+      "record": "14-5",
+      "pct": "74%",
+      "games": 19
+     },
+     "at home": {
+      "record": "6-4",
+      "pct": "60%",
+      "games": 10
+     },
+     "as favorites": {
+      "record": "9-2",
+      "pct": "82%",
+      "games": 11
+     }
+    },
+    {
+     "rate": "covered the 1H spread",
+     "this season": {
+      "record": "10-10",
+      "pct": "50%",
+      "games": 20
+     },
+     "at home": {
+      "record": "5-5",
+      "pct": "50%",
+      "games": 10
+     },
+     "as favorites": {
+      "record": "5-7",
+      "pct": "42%",
+      "games": 12
+     },
+     "on the road": {
+      "record": "5-5",
+      "pct": "50%",
+      "games": 10
+     }
+    },
+    {
+     "rate": "went Over the 1H total",
+     "this season": {
+      "record": "11-9",
+      "pct": "55%",
+      "games": 20
+     },
+     "at home": {
+      "record": "5-5",
+      "pct": "50%",
+      "games": 10
+     },
+     "as favorites": {
+      "record": "8-4",
+      "pct": "67%",
+      "games": 12
+     },
+     "on the road": {
+      "record": "6-4",
+      "pct": "60%",
+      "games": 10
+     }
+    },
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "9-9",
+      "pct": "50%",
+      "games": 18
+     },
+     "as favorites": {
+      "record": "5-6",
+      "pct": "45%",
+      "games": 11
+     }
+    }
+   ]
+  },
+  "POR": {
+   "name": "Portland Trail Blazers",
+   "rates": [
+    {
+     "rate": "covered the 1Q spread",
+     "this season": {
+      "record": "8-13",
+      "pct": "38%",
+      "games": 21
+     },
+     "as favorites": {
+      "record": "5-7",
+      "pct": "42%",
+      "games": 12
+     },
+     "on the road": {
+      "record": "4-8",
+      "pct": "33%",
+      "games": 12
+     }
+    },
+    {
+     "rate": "went Over the 1Q total",
+     "this season": {
+      "record": "6-15",
+      "pct": "29%",
+      "games": 21
+     },
+     "as favorites": {
+      "record": "3-9",
+      "pct": "25%",
+      "games": 12
+     },
+     "on the road": {
+      "record": "4-8",
+      "pct": "33%",
+      "games": 12
+     }
+    },
+    {
+     "rate": "won the 1Q",
+     "this season": {
+      "record": "9-10",
+      "pct": "47%",
+      "games": 19
+     },
+     "as favorites": {
+      "record": "7-4",
+      "pct": "64%",
+      "games": 11
+     },
+     "on the road": {
+      "record": "4-7",
+      "pct": "36%",
+      "games": 11
+     }
+    },
+    {
+     "rate": "covered the 1H spread",
+     "this season": {
+      "record": "11-10",
+      "pct": "52%",
+      "games": 21
+     },
+     "as favorites": {
+      "record": "6-6",
+      "pct": "50%",
+      "games": 12
+     },
+     "on the road": {
+      "record": "6-6",
+      "pct": "50%",
+      "games": 12
+     }
+    },
+    {
+     "rate": "went Over the 1H total",
+     "this season": {
+      "record": "10-11",
+      "pct": "48%",
+      "games": 21
+     },
+     "as favorites": {
+      "record": "5-7",
+      "pct": "42%",
+      "games": 12
+     },
+     "on the road": {
+      "record": "6-6",
+      "pct": "50%",
+      "games": 12
+     }
+    },
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "9-8",
+      "pct": "53%",
+      "games": 17
+     },
+     "as favorites": {
+      "record": "7-3",
+      "pct": "70%",
+      "games": 10
+     },
+     "on the road": {
+      "record": "5-6",
+      "pct": "45%",
+      "games": 11
+     }
+    }
+   ]
+  },
+  "UTA": {
+   "name": "Utah Jazz",
+   "rates": [
+    {
+     "rate": "covered the 1Q spread",
+     "this season": {
+      "record": "13-9",
+      "pct": "59%",
+      "games": 22
+     },
+     "on the road": {
+      "record": "6-4",
+      "pct": "60%",
+      "games": 10
+     },
+     "as underdogs": {
+      "record": "12-9",
+      "pct": "57%",
+      "games": 21
+     },
+     "at home": {
+      "record": "7-5",
+      "pct": "58%",
+      "games": 12
+     }
+    },
+    {
+     "rate": "went Over the 1Q total",
+     "this season": {
+      "record": "7-15",
+      "pct": "32%",
+      "games": 22
+     },
+     "on the road": {
+      "record": "3-7",
+      "pct": "30%",
+      "games": 10
+     },
+     "as underdogs": {
+      "record": "7-14",
+      "pct": "33%",
+      "games": 21
+     },
+     "at home": {
+      "record": "4-8",
+      "pct": "33%",
+      "games": 12
+     }
+    },
+    {
+     "rate": "won the 1Q",
+     "this season": {
+      "record": "10-10",
+      "pct": "50%",
+      "games": 20
+     },
+     "as underdogs": {
+      "record": "9-10",
+      "pct": "47%",
+      "games": 19
+     },
+     "at home": {
+      "record": "7-5",
+      "pct": "58%",
+      "games": 12
+     }
+    },
+    {
+     "rate": "covered the 1H spread",
+     "this season": {
+      "record": "9-13",
+      "pct": "41%",
+      "games": 22
+     },
+     "on the road": {
+      "record": "3-7",
+      "pct": "30%",
+      "games": 10
+     },
+     "as underdogs": {
+      "record": "8-12",
+      "pct": "40%",
+      "games": 20
+     },
+     "at home": {
+      "record": "6-6",
+      "pct": "50%",
+      "games": 12
+     }
+    },
+    {
+     "rate": "went Over the 1H total",
+     "this season": {
+      "record": "8-14",
+      "pct": "36%",
+      "games": 22
+     },
+     "on the road": {
+      "record": "4-6",
+      "pct": "40%",
+      "games": 10
+     },
+     "as underdogs": {
+      "record": "8-12",
+      "pct": "40%",
+      "games": 20
+     },
+     "at home": {
+      "record": "4-8",
+      "pct": "33%",
+      "games": 12
+     }
+    },
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "5-16",
+      "pct": "24%",
+      "games": 21
+     },
+     "as underdogs": {
+      "record": "4-15",
+      "pct": "21%",
+      "games": 19
+     },
+     "at home": {
+      "record": "4-8",
+      "pct": "33%",
+      "games": 12
+     }
+    }
+   ]
+  },
+  "WSH": {
+   "name": "Washington Wizards",
+   "rates": [
+    {
+     "rate": "covered the 1Q spread",
+     "this season": {
+      "record": "10-11",
+      "pct": "48%",
+      "games": 21
+     },
+     "at home": {
+      "record": "4-6",
+      "pct": "40%",
+      "games": 10
+     },
+     "as underdogs": {
+      "record": "8-10",
+      "pct": "44%",
+      "games": 18
+     },
+     "on the road": {
+      "record": "6-5",
+      "pct": "55%",
+      "games": 11
+     }
+    },
+    {
+     "rate": "went Over the 1Q total",
+     "this season": {
+      "record": "11-10",
+      "pct": "52%",
+      "games": 21
+     },
+     "at home": {
+      "record": "6-4",
+      "pct": "60%",
+      "games": 10
+     },
+     "as underdogs": {
+      "record": "11-7",
+      "pct": "61%",
+      "games": 18
+     },
+     "on the road": {
+      "record": "5-6",
+      "pct": "45%",
+      "games": 11
+     }
+    },
+    {
+     "rate": "won the 1Q",
+     "this season": {
+      "record": "9-12",
+      "pct": "43%",
+      "games": 21
+     },
+     "at home": {
+      "record": "3-7",
+      "pct": "30%",
+      "games": 10
+     },
+     "as underdogs": {
+      "record": "7-11",
+      "pct": "39%",
+      "games": 18
+     },
+     "on the road": {
+      "record": "6-5",
+      "pct": "55%",
+      "games": 11
+     }
+    },
+    {
+     "rate": "covered the 1H spread",
+     "this season": {
+      "record": "7-14",
+      "pct": "33%",
+      "games": 21
+     },
+     "at home": {
+      "record": "4-6",
+      "pct": "40%",
+      "games": 10
+     },
+     "as underdogs": {
+      "record": "6-12",
+      "pct": "33%",
+      "games": 18
+     },
+     "on the road": {
+      "record": "3-8",
+      "pct": "27%",
+      "games": 11
+     }
+    },
+    {
+     "rate": "went Over the 1H total",
+     "this season": {
+      "record": "11-10",
+      "pct": "52%",
+      "games": 21
+     },
+     "at home": {
+      "record": "6-4",
+      "pct": "60%",
+      "games": 10
+     },
+     "as underdogs": {
+      "record": "11-7",
+      "pct": "61%",
+      "games": 18
+     },
+     "on the road": {
+      "record": "5-6",
+      "pct": "45%",
+      "games": 11
+     }
+    },
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "6-15",
+      "pct": "29%",
+      "games": 21
+     },
+     "at home": {
+      "record": "3-7",
+      "pct": "30%",
+      "games": 10
+     },
+     "as underdogs": {
+      "record": "5-13",
+      "pct": "28%",
+      "games": 18
+     },
+     "on the road": {
+      "record": "3-8",
+      "pct": "27%",
+      "games": 11
+     }
+    }
+   ]
+  }
+ },
+ "league_trends": [
+  {
+   "trend": "Fade teams off a loss",
+   "market": "Game ML",
+   "record": "102-41",
+   "pct": "71%",
+   "games": 143,
+   "fits_tonight": [
+    "Washington Wizards at Miami Heat",
+    "Cleveland Cavaliers at Chicago Bulls",
+    "Utah Jazz at Portland Trail Blazers"
+   ]
+  },
+  {
+   "trend": "Back road favorites",
+   "market": "Game ML",
+   "record": "88-41",
+   "pct": "68%",
+   "games": 129,
+   "fits_tonight": [
+    "Cleveland Cavaliers at Chicago Bulls"
+   ]
+  },
+  {
+   "trend": "Fade teams off a loss",
+   "market": "2H ML",
+   "record": "91-46",
+   "pct": "66%",
+   "games": 137,
+   "fits_tonight": [
+    "Washington Wizards at Miami Heat",
+    "Cleveland Cavaliers at Chicago Bulls",
+    "Utah Jazz at Portland Trail Blazers"
+   ]
+  },
+  {
+   "trend": "Back road favorites",
+   "market": "1H ML",
+   "record": "83-42",
+   "pct": "66%",
+   "games": 125,
+   "fits_tonight": [
+    "Cleveland Cavaliers at Chicago Bulls"
+   ]
+  },
+  {
+   "trend": "Fade teams off a blowout",
+   "market": "Game ML",
+   "record": "76-44",
+   "pct": "63%",
+   "games": 120,
+   "fits_tonight": [
+    "Washington Wizards at Miami Heat",
+    "Cleveland Cavaliers at Chicago Bulls"
+   ]
+  },
+  {
+   "trend": "Fade teams off a blowout",
+   "market": "1H ML",
+   "record": "71-46",
+   "pct": "61%",
+   "games": 117,
+   "fits_tonight": [
+    "Washington Wizards at Miami Heat",
+    "Cleveland Cavaliers at Chicago Bulls"
+   ]
+  },
+  {
+   "trend": "Fade small underdogs",
+   "market": "1H ML",
+   "record": "79-52",
+   "pct": "60%",
+   "games": 131,
+   "fits_tonight": [
+    "Cleveland Cavaliers at Chicago Bulls"
+   ]
+  },
+  {
+   "trend": "Fade teams off a loss",
+   "market": "1H ML",
+   "record": "84-56",
+   "pct": "60%",
+   "games": 140,
+   "fits_tonight": [
+    "Washington Wizards at Miami Heat",
+    "Cleveland Cavaliers at Chicago Bulls",
+    "Utah Jazz at Portland Trail Blazers"
+   ]
+  },
+  {
+   "trend": "Back small favorites",
+   "market": "1H ML",
+   "record": "46-31",
+   "pct": "60%",
+   "games": 77,
+   "fits_tonight": [
+    "Cleveland Cavaliers at Chicago Bulls"
+   ]
+  },
+  {
+   "trend": "Under: divisional games",
+   "market": "Game O/U",
+   "record": "45-26",
+   "pct": "63%",
+   "games": 71,
+   "fits_tonight": [
+    "Washington Wizards at Miami Heat",
+    "Cleveland Cavaliers at Chicago Bulls",
+    "Utah Jazz at Portland Trail Blazers"
+   ]
+  },
+  {
+   "trend": "Fade big favorites",
+   "market": "1Q Spread",
+   "record": "96-67",
+   "pct": "59%",
+   "games": 163,
+   "fits_tonight": [
+    "Washington Wizards at Miami Heat",
+    "Utah Jazz at Portland Trail Blazers"
+   ]
+  },
+  {
+   "trend": "Fade teams off a blowout",
+   "market": "2H ML",
+   "record": "67-47",
+   "pct": "59%",
+   "games": 114,
+   "fits_tonight": [
+    "Washington Wizards at Miami Heat",
+    "Cleveland Cavaliers at Chicago Bulls"
+   ]
+  },
+  {
+   "trend": "Under: divisional games",
+   "market": "1Q O/U",
+   "record": "45-25",
+   "pct": "64%",
+   "games": 70,
+   "fits_tonight": [
+    "Washington Wizards at Miami Heat",
+    "Cleveland Cavaliers at Chicago Bulls",
+    "Utah Jazz at Portland Trail Blazers"
+   ]
+  },
+  {
+   "trend": "Back rested teams",
+   "market": "2H ML",
+   "record": "81-59",
+   "pct": "58%",
+   "games": 140,
+   "fits_tonight": [
+    "Washington Wizards at Miami Heat"
+   ]
+  },
+  {
+   "trend": "Back road favorites",
+   "market": "1H Spread",
+   "record": "74-55",
+   "pct": "57%",
+   "games": 129,
+   "fits_tonight": [
+    "Cleveland Cavaliers at Chicago Bulls"
+   ]
+  },
+  {
+   "trend": "Fade teams off a loss",
+   "market": "2H Spread",
+   "record": "82-61",
+   "pct": "57%",
+   "games": 143,
+   "fits_tonight": [
+    "Washington Wizards at Miami Heat",
+    "Cleveland Cavaliers at Chicago Bulls",
+    "Utah Jazz at Portland Trail Blazers"
+   ]
+  },
+  {
+   "trend": "Over: divisional games",
+   "market": "1H O/U",
+   "record": "38-33",
+   "pct": "54%",
+   "games": 71,
+   "fits_tonight": [
+    "Washington Wizards at Miami Heat",
+    "Cleveland Cavaliers at Chicago Bulls",
+    "Utah Jazz at Portland Trail Blazers"
+   ]
+  },
+  {
+   "trend": "Back small underdogs",
+   "market": "1Q Spread",
+   "record": "101-77",
+   "pct": "57%",
+   "games": 178,
+   "fits_tonight": [
+    "Cleveland Cavaliers at Chicago Bulls"
+   ]
+  },
+  {
+   "trend": "Back home underdogs",
+   "market": "1Q Spread",
+   "record": "73-56",
+   "pct": "57%",
+   "games": 129,
+   "fits_tonight": [
+    "Cleveland Cavaliers at Chicago Bulls"
+   ]
+  },
+  {
+   "trend": "Back tired teams",
+   "market": "1H Spread",
+   "record": "82-63",
+   "pct": "57%",
+   "games": 145,
+   "fits_tonight": [
+    "Washington Wizards at Miami Heat"
+   ]
+  },
+  {
+   "trend": "Fade teams off a loss",
+   "market": "Game Spread",
+   "record": "80-63",
+   "pct": "56%",
+   "games": 143,
+   "fits_tonight": [
+    "Washington Wizards at Miami Heat",
+    "Cleveland Cavaliers at Chicago Bulls",
+    "Utah Jazz at Portland Trail Blazers"
+   ]
+  }
+ ],
+ "edge_plays": [],
+ "boxes": {
+  "stat_of_night": {
+   "sport": "nba",
+   "number": "82%",
+   "line": "MIA won the 1Q · 9-2 as favorites",
+   "text": "The Miami Heat won the 1Q in 9 of 11 games as favorites."
+  },
+  "league_trend": {
+   "sport": "nba",
+   "number": "71%",
+   "line": "Fade teams off a loss · Game ML · 102-41",
+   "text": "Fade teams off a loss 102-41 this season; tonight it fits Washington Wizards at Miami Heat and 2 more games.",
+   "id": "off_loss:game:ml:fade"
+  }
+ }
+}
