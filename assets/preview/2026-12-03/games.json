@@ -102,7 +102,7 @@
    },
    {
     "label": "NHL · Florida Panthers at Toronto Maple Leafs · 7:00 PM ET",
-    "trends": 7,
+    "trends": 8,
     "value": "nhl:2026020448"
    },
    {
@@ -152,7 +152,7 @@
    },
    {
     "label": "NHL · Buffalo Sabres at Calgary Flames · 8:00 PM ET",
-    "trends": 7,
+    "trends": 8,
     "value": "nhl:2026020455"
    },
    {
@@ -177,7 +177,7 @@
    },
    {
     "label": "NCAAB · Idaho at Northern Colorado · 8:00 PM ET",
-    "trends": 7,
+    "trends": 8,
     "value": "ncaab:401913417"
    },
    {
@@ -202,7 +202,7 @@
    },
    {
     "label": "NCAAB · Washington State at Southern Illinois · 8:00 PM ET",
-    "trends": 5,
+    "trends": 6,
     "value": "ncaab:401920955"
    },
    {
@@ -407,7 +407,7 @@
    },
    {
     "label": "Idaho at Northern Colorado · 8:00 PM ET",
-    "trends": 7,
+    "trends": 8,
     "value": "ncaab:401913417"
    },
    {
@@ -432,7 +432,7 @@
    },
    {
     "label": "Washington State at Southern Illinois · 8:00 PM ET",
-    "trends": 5,
+    "trends": 6,
     "value": "ncaab:401920955"
    },
    {
@@ -715,7 +715,7 @@
    },
    {
     "label": "Florida Panthers at Toronto Maple Leafs · 7:00 PM ET",
-    "trends": 7,
+    "trends": 8,
     "value": "nhl:2026020448"
    },
    {
@@ -735,7 +735,7 @@
    },
    {
     "label": "Buffalo Sabres at Calgary Flames · 8:00 PM ET",
-    "trends": 7,
+    "trends": 8,
     "value": "nhl:2026020455"
    },
    {
