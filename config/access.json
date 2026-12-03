@@ -76,8 +76,8 @@
   "segGuest": {"title": "See Game and 2nd Half free", "body": "Game and 2nd Half odds and results are free with an account.", "cta": "Sign up free", "dismiss": "Not now"},
   "teamsGuest": {"title": "See every team stat free", "body": "The first segment is open to everyone. Every other segment, market and Home / Away are free with an account.", "cta": "Sign up free", "dismiss": "Not now"},
   "streakGuest": {"title": "See every streak free", "body": "Each team's current streak is free with an account.", "cta": "Sign up free", "dismiss": "Not now"},
-  "todayGuest": {"title": "Today is Premium", "body": "Today and Next Game come with Premium: start with a free account.", "cta": "Sign up free", "dismiss": "Not now"},
-  "todayPremium": {"tier": "premium", "title": "Today is Premium", "body": "Today and Next Game come with Premium.", "cta": "Go Premium →", "dismiss": "Not now"},
+  "todayGuest": {"title": "Today is Premium", "body": "The Today filter comes with Premium: start with a free account.", "cta": "Sign up free", "dismiss": "Not now"},
+  "todayPremium": {"tier": "premium", "title": "Today is Premium", "body": "The Today filter comes with Premium.", "cta": "Go Premium →", "dismiss": "Not now"},
   "seasonGuest": {"title": "Past seasons are Premium", "body": "Last season's numbers come with Premium: start with a free account.", "cta": "Sign up free", "dismiss": "Not now"},
   "seasonPremium": {"tier": "premium", "title": "Past seasons are Premium", "body": "Last season's numbers come with Premium.", "cta": "Go Premium →", "dismiss": "Not now"},
   "dueGuest": {"title": "Unlock every segment", "body": "The first segment is open to everyone. Every other segment comes with Premium: start with a free account.", "cta": "Sign up free", "dismiss": "Not now"},
@@ -127,7 +127,8 @@
  "content_gates": {
   "_about": "Whole sections a state needs (gated content v2, Chris, Dec 2): [copy.feature key, the state it needs, the box it covers, CSS of controls to hide with it]. The box shows a placeholder skeleton behind one panel.",
   "h2h": [["past-matchups", "free", "#mx-h2h .mx-card", "#mx-h2h .mx-pillbar"]],
-  "team": [["next-game", "premium", "#tp-games .tp2-next, #tp-next > .st-card", ""]]
+  "_team": "The team page's Next Game card is open to everyone (Chris, Dec 2, reversing the earlier Premium gate).",
+  "team": []
  },
 
  "pager": {
@@ -181,7 +182,7 @@
                   "need": "free", "pages": ["teams"], "selector": "[data-tl-seg]:not(:first-child), [data-tm-pill]:not(:first-child), [data-tl-side]:not(:first-child)", "copy": "teamsGuest"},
   "teams-streak": {"_about": "Teams index, a guest (Chris, Dec 2): the blurred Streak cell opens the sign-up popover, never the team page.",
                    "need": "free", "pages": ["teams"], "selector": "#leagueTable td:has(> .tl-streak), .tlm-sub .tl-streak", "copy": "streakGuest"},
-  "today-premium": {"_about": "Today and Next Game are Premium everywhere (Chris, Dec 2): the Teams index Today filter. (The team page's Next Game card: content_gates team.)",
+  "today-premium": {"_about": "The Teams index Today filter is Premium (Chris, Dec 2). The team page's Next Game card is open to everyone (Chris, Dec 2).",
                     "need": "premium", "pages": ["teams"], "selector": "#tlToday", "copy": {"guest": "todayGuest", "free": "todayPremium"}},
   "season-premium": {"_about": "Past seasons are Premium (Chris, Dec 2): Last season on team pages and on the early-season Hottest Trends (home and hubs).",
                      "need": "premium", "pages": ["team", "home", "hub"], "selector": "[data-tp-season=\"last\"], [data-season-pills] [data-pick=\"last\"]", "copy": {"guest": "seasonGuest", "free": "seasonPremium"}},

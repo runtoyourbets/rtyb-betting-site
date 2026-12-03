@@ -326,7 +326,7 @@ class ContentGateTest(unittest.TestCase):
         sp = c['actions']['season-premium']
         self.assertEqual(sp['need'], 'premium')
         self.assertIn('[data-tp-season="last"]', sp['selector'])
-        self.assertIn(['next-game', 'premium', '#tp-games .tp2-next, #tp-next > .st-card', ''], c['content_gates']['team'])
+        self.assertEqual(c['content_gates']['team'], [])   # Next Game open to everyone (Chris, Dec 2)
         self.assertEqual(c['actions']['teams-streak']['need'], 'free')
         self.assertIn('function resetBlocked', access.script())
         self.assertNotIn('days', c['content_gates'])  # Stats: guests see the first segment, the rest free (Chris, Dec 2)
