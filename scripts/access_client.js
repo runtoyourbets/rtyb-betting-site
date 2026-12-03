@@ -766,8 +766,16 @@
     if (pay) pay.addEventListener('click', function() { setState('premium'); closeModal(); });
   }
 
+  // a route's page (or its modal while it is still a # route)
+  function goTo(name) {
+    var r = route(name);
+    if (r.charAt(0) === '#') openModal(name === 'pricing' ? 'premium' : 'signup'); else location.href = r;
+  }
+
   // ------------------------------------------------- header + account menu
   function header() {
+    var si = document.querySelector('.hn-signin');
+    if (si) si.setAttribute('href', route('register'));
     var plan = document.getElementById('acctPlan'), s = getState();
     if (plan) { plan.className = 'acct-plan acc-plan acc-plan-' + s; plan.textContent = s === 'premium' ? 'Premium' : 'Free'; }
     var menu = document.getElementById('acctMenu');
@@ -813,16 +821,17 @@
     var dev = t.closest('[data-acc-dev]');
     if (dev) { setState(dev.getAttribute('data-acc-dev')); return; }
     if (t.closest('[data-acc-close]') || t.id === 'accModal') { closeModal(); return; }
+    // the header's Sign in, the account menu's Go Premium and every #premium link go to the
+    // Register / Pricing pages (Chris, Dec 2); a # route still opens its test-mode modal
     var open = t.closest('[data-acc-open]');
-    if (open) { e.preventDefault(); openModal(open.getAttribute('data-acc-open')); return; }
-    // the header's Sign in, and every Go Premium / #premium link
+    if (open) { e.preventDefault(); goTo(open.getAttribute('data-acc-open') === 'premium' ? 'pricing' : 'register'); return; }
     var a = t.closest('a');
     if (t.closest('[data-acc-dismiss]')) { dismissBanner(); return; }
     var r = a && routeOf(a.getAttribute('href'));
     if (r) { e.preventDefault(); openModal(r === 'pricing' ? 'premium' : 'signup'); return; }
-    if (a && a.classList.contains('hn-signin')) { e.preventDefault(); openModal('signup'); return; }
+    if (a && a.classList.contains('hn-signin')) { e.preventDefault(); goTo('register'); return; }
     if (a && /#premium$/.test(a.getAttribute('href') || '') && !a.closest('.acct-menu')) {
-      e.preventDefault(); openModal(getState() === 'guest' && !/premium/i.test(a.textContent) ? 'signup' : 'premium'); return;
+      e.preventDefault(); goTo(getState() === 'guest' && !/premium/i.test(a.textContent) ? 'register' : 'pricing'); return;
     }
     var dc = t.closest('[data-daily-card]');
     if (dc && canSee('daily_card')) {
