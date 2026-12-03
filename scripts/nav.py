@@ -18,7 +18,7 @@ Row 2:
                   then its pages: Picks · Matchups · Odds · Trends ·
                   Stats · Teams
 Phones: ☰ · Logo, then the account controls (guest: sun/moon · Sign in ·
-GO PREMIUM; free: GO PREMIUM · avatar; Premium: PICKS · avatar), row 2 as
+FREE PICKS; free: FREE PICKS · avatar; Premium: ticket + PICKS · avatar; Chris, Dec 3), row 2 as
 on desktop (the index sports row keeps only the sports in season), a fixed
 bottom bar (sports.BOTTOM_BAR) and the ☰ menu: ALL SPORTS (the index pages
 as one row of five buttons, Picks gold), SPORTS (icon + name; tapping a row
@@ -47,11 +47,12 @@ INDEX_SECTION = {'matchups': 'games', 'odds': 'odds', 'trends': 'trends', 'strea
 
 # simple stroke icons for the bottom bar, all on a 24px grid
 TAB_ICON = {
-    'matchups': '<rect x="3" y="5" width="8" height="14" rx="2"/><rect x="13" y="5" width="8" height="14" rx="2"/>',
+    # Chris, Dec 3: Matchups head-to-head arrows, Stats numbers, Picks a bet ticket
+    'matchups': '<path d="M4 8h14l-3-3"/><path d="M20 16H6l3 3"/>',
     'odds': '<path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
     'trends': '<polyline points="3 17 9 11 13 15 21 7"/><polyline points="15 7 21 7 21 13"/>',
-    'stats': '<line x1="4" y1="20" x2="20" y2="20"/><line x1="7" y1="16" x2="7" y2="12"/><line x1="12" y1="16" x2="12" y2="7"/><line x1="17" y1="16" x2="17" y2="10"/>',
-    'picks': '<polygon points="12 3 14.8 8.8 21 9.7 16.5 14 17.6 20.2 12 17.3 6.4 20.2 7.5 14 3 9.7 9.2 8.8"/>',
+    'stats': '<path d="M3.5 9.5L5.5 8v9"/><path d="M9 9.8a2 2 0 0 1 3.8.6c0 2-3.8 3.6-3.8 6.6h4"/><path d="M15.5 8h4l-2.3 3.2a2.9 2.9 0 1 1-1.9 5.2"/>',
+    'picks': '<path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z"/><path d="M14 7v2M14 11v2M14 15v2"/>',
     'streaks': '<path d="M12 3c.5 3.5 4.5 5.5 4.5 10a4.5 4.5 0 0 1-9 0c0-2.2 1.1-3.6 2.2-4.6.2 1.6 1 2.6 2 2.9C11.2 9 11 6 12 3z"/>',
 }
 SUN = ('<svg class="ht-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/>'
@@ -112,8 +113,14 @@ def _phone_sport(base, sp, i):
 def _phone_all(base):
     """ALL SPORTS: the index pages as equal buttons, three to a row (Picks gold)."""
     return '<div class="hm-all">' + ''.join(
-        f'<a class="hm-all-btn{" gold" if key == "picks" else ""}" href="{index_href(base, key)}">{esc(label)}</a>'
+        f'<a class="hm-all-btn{" gold" if key == "picks" else ""}" href="{index_href(base, key)}">{_tab_svg(key, "hm-ico")}<span>{esc(label)}</span></a>'
         for key, label in sports.MAIN_MENU if key != 'sports') + '</div>'
+
+
+def _tab_svg(key, cls=''):
+    """A section's tab bar icon (the ☰ menu shows it smaller, Chris Dec 3); '' if it has none."""
+    ic = TAB_ICON.get(key)
+    return f'<svg class="{cls}" viewBox="0 0 24 24" aria-hidden="true">{ic}</svg>' if ic else ''
 
 
 def bottom_bar(base, current=None):
@@ -185,10 +192,10 @@ def header(base, status, sport=None, section=None, home_href=None, current=None)
       <span class="hb-lines" aria-hidden="true"><span></span><span></span><span></span></span><span class="hb-x" aria-hidden="true">&times;</span></button>
     <a class="brand" href="{home_href}" aria-label="RTYB home">__LOGO_SVG__</a>
     <nav class="hn-links" aria-label="Main">{desk}</nav>
+    <a class="hn-picks-pill" href="{index_href(base, 'picks')}">{_tab_svg('picks', 'hpp-ico')}<span class="hpp-free">Free Picks</span><span class="hpp-prem">Picks</span></a>
     <div class="hn-right">
       <button class="hn-theme" type="button" aria-label="Switch to light mode">{SUN}{MOON}</button>
       <a class="hn-signin" href="{premium}">Sign in</a>
-      <a class="hn-picks-pill" href="{index_href(base, 'picks')}">Picks</a>
       {account.account_html(base)}
     </div>
   </div>

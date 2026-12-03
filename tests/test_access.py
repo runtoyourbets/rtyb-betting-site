@@ -59,7 +59,8 @@ class ConfigTest(unittest.TestCase):
         self.assertEqual(self.c['budget']['per_list']['sport.picks'], 2)
         for k in ('h2h.streaks', 'team.trends', 'team.streaks'):
             self.assertEqual((L[k]['guest'], L[k]['free']), ({'page': 1}, {'page': 3}))
-        self.assertEqual((L['h2h.trends']['guest'], L['h2h.trends']['free']), ({'page': 1}, {'page': 5}))   # 5 trend cards (Chris, Dec 2)
+        for k in ('h2h.trends.matchup', 'h2h.trends.team', 'h2h.trends.league'):   # 1 of each open to a guest (Chris, Dec 3)
+            self.assertEqual((L[k]['guest'], L[k]['free']), ({'page': 1}, {'page': 3}))
         for f in ('due', 'days', 'odds_settings', 'stats_recent', 'stats_sort', 'units', 'games_past', 'h2h_history', 'daily_card'):
             self.assertEqual(self.c['features'][f], 'free')
 
@@ -285,7 +286,8 @@ class TeamMatchupTest(unittest.TestCase):
         self.assertEqual(self.c['content_gates']['h2h'][0][:2], ['past-matchups', 'free'])
         kinds = [k for k, _ in self.c['where']['h2h']]
         self.assertNotIn('h2h.history', kinds)          # the whole section is gated now, not its rows
-        self.assertIn('h2h.trends', kinds)
+        for k in ('h2h.trends.matchup', 'h2h.trends.team', 'h2h.trends.league'):
+            self.assertIn(k, kinds)
         self.assertIn('h2h.streaks', kinds)
 
     def test_page_banners_and_team_names(self):
@@ -311,10 +313,13 @@ class ContentGateTest(unittest.TestCase):
         rh = c['actions']['results-2h']   # Yesterday's Results: the 2nd Half tab needs a free account
         self.assertEqual((rh['need'], sorted(rh['pages']), rh['copy']), ('free', ['home', 'hub'], 'segGuest2h'))
         self.assertIn('[data-pick="2h"]', rh['selector'])
-        gs = c['actions']['games-segment']   # Matchups and Odds: any date; Game and 2nd Half ask a guest
+        gs = c['actions']['games-segment']   # Matchups and Odds (Chris, Dec 3): all open today; past dates ask a guest for Game and 2nd Half
         self.assertEqual((gs['need'], sorted(gs['pages']), gs['copy']), ('free', ['games', 'odds'], 'segGuest'))
-        self.assertIn('[data-seg="game"]', gs['selector'])
-        self.assertIn('[data-seg="2h"]', gs['selector'])
+        self.assertIn('#pageSeg[data-past] [data-seg="game"]', gs['selector'])
+        self.assertIn('#pageSeg[data-past] [data-seg="2h"]', gs['selector'])
+        with open(os.path.join(access.ROOT, 'assets', 'sport.js'), encoding='utf-8') as f:
+            self.assertEqual(f.read().count("(past ? ' data-past' : '')"), 2)   # Matchups and Odds
+        self.assertNotIn('odds-segment', c['actions'])
         self.assertNotIn('gamesPastBlocked', access.script())
         tp = c['actions']['teams-pills']   # Teams index: a guest sees the first segment; other pills and Today ask
         self.assertEqual((tp['need'], tp['pages'], tp['copy']), ('free', ['teams'], 'teamsGuest'))

@@ -695,13 +695,15 @@
     }
     return weeks[weeks.length - 1].key;
   }
-  function gmSegBar(k, h2) {
+  // past: a slate before today (a week before this week). Matchups gates Game and 2nd Half for a
+  // guest on past slates only (Chris, Dec 3): config "actions" games-segment reads data-past.
+  function gmSegBar(k, h2, past) {
     // the period family's card covers its first segments together (MLB: 1st inning and First 5), then Game,
     // then (spread sports, a past slate) the 2nd Half
     var segs = (periodFamily() ? [{ key: D.segments[0].key, label: D.sportType === 'baseball' ? '1st Inning & First 5' : D.segments[0].label }] : D.segments)
       .concat(gameSegOn() ? [{ key: 'game', label: 'Game' }] : []).concat(h2 ? [{ key: '2h', label: '2nd Half' }] : []);
     if (segs.length < 2) return '';
-    return '<div class="gm-stick" id="gmStick"><div class="sport-seg-row"><div class="seg-toggle" id="pageSeg">' + segs.map(function(s) {
+    return '<div class="gm-stick" id="gmStick"><div class="sport-seg-row"><div class="seg-toggle" id="pageSeg"' + (past ? ' data-past' : '') + '>' + segs.map(function(s) {
       return '<button class="seg-btn" data-seg="' + s.key + '" aria-pressed="' + (s.key === k) + '">' + esc(segName(s)) + '</button>';
     }).join('') + '</div>' + confSel() + '</div></div>';
   }
@@ -731,7 +733,7 @@
       var h2 = h2SegOn() && games.some(function(g) { return h2Past(g, lined(g, '2h')); });
       if (k === '2h' && !h2) k = 'game';
       games = games.filter(function(g) { return (k === '2h' ? h2Past(g, lined(g, '2h')) : g.state === 'pre' || lined(g, k)) && confGame(g); });
-      var html = (weeks ? weekBar(weeks, cur, thisWeek) : dateBar(cur, dates, true)) + gmSegBar(k, h2) + resultsBox(games, k, title);
+      var html = (weeks ? weekBar(weeks, cur, thisWeek) : dateBar(cur, dates, true)) + gmSegBar(k, h2, weeks ? keys.indexOf(cur) < keys.indexOf(thisWeek) : cur < todayET()) + resultsBox(games, k, title);
       if (!games.length) {
         if (weeks) WEEK_ORDER = keys;
         html += weeks ? noGamesCard(cur, keys.filter(function(x) { return weekGames(x).length; }), function(x) { return weeks[keys.indexOf(x)].label; }, true, weekGames(cur).length > 0)
@@ -4003,9 +4005,11 @@
   // one: {box, day, away, home, onBooks} draws one game's table into box (the
   // head to head page): no date bar, the segment and market tabs and the
   // Books picker (onBooks: after a change)
-  function oddsSegBar(k, h2) {
+  // past: a slate before today (a week before this week); Odds, like Matchups, gates Game and
+  // 2nd Half for a guest on past slates only (Chris, Dec 3; config "actions" games-segment)
+  function oddsSegBar(k, h2, past) {
     var segs = D.segments.concat([{ key: 'game', label: 'Game' }]).concat(h2 ? [{ key: '2h', label: '2nd Half' }] : []);
-    return '<div class="seg-toggle" id="pageSeg">' + segs.map(function(s) {
+    return '<div class="seg-toggle" id="pageSeg"' + (past ? ' data-past' : '') + '>' + segs.map(function(s) {
       return '<button class="seg-btn" data-seg="' + s.key + '" aria-pressed="' + (s.key === k) + '">' + esc(segName(s)) + '</button>';
     }).join('') + '</div>';
   }
@@ -4162,7 +4166,7 @@
         var lined = mk && games.some(function(g) { if (k === '2h') return h2Line(g, m); var b = ((gsrc(g, k).books || {})[k] || {})[m]; return b && Object.keys(b).length; });
         var cols = games.length ? columns(games, k, m) : [];
         var html = one ? '' : weeks ? weekBar(weeks, cur, thisWeek) : dateBar(cur, dates, true);
-        html += '<div class="ob-stick" id="obStick"><div class="sport-seg-row odds-controls">' + oddsSegBar(k, h2) +
+        html += '<div class="ob-stick" id="obStick"><div class="sport-seg-row odds-controls">' + oddsSegBar(k, h2, !one && (weeks ? keys.indexOf(cur) < keys.indexOf(thisWeek) : cur < todayET())) +
           '<div class="seg-toggle" id="oddsMkt">' + ms.map(function(x) {
             return '<button class="seg-btn" data-mkt="' + x[1] + '" aria-pressed="' + (x[1] === MKT_CUR) + '">' + esc(pillLabel(x)) + '</button>';
           }).join('') + '</div>' + (one ? '' : confSel()) + booksBtn(picker, sources) + '</div></div>';

@@ -551,9 +551,11 @@ HOME_H1 = 'Run to Your Bets: First Period, Quarter & Half Betting'
 
 
 PRODUCT_LINE = ('Early bets settle fast. Run to yours with the numbers. '
-                'First period, quarter and half odds, stats and trends for every game.')
+                'First period, quarter, half and inning odds, stats, trends and picks for every game, and much more!')
 
-HOME_LINES = (('period', 'fr-b1'), ('quarter', 'fr-b2'), ('half', 'fr-b1'))   # the brand colors: purple, yellow, purple
+# the brand colors (Chris, Dec 3): Period and Inning purple, Quarter and Half yellow; two lines of two
+# on desktop (period + quarter, half + inning), one a line on phones
+HOME_LINES = (('period', 'fr-b1'), ('quarter', 'fr-b2'), ('half', 'fr-b2'), ('inning', 'fr-b1'))
 
 
 def slogan(S, hub=False):
@@ -561,7 +563,8 @@ def slogan(S, hub=False):
     them (HOME_H1 stays the page title); a hub's segments line (the hub's H1
     is its page head)."""
     if not hub:
-        lines = ''.join(f'<span class="fr-line">The first <span class="{c}">{w}.</span></span>' for w, c in HOME_LINES)
+        one = [f'<span class="fr-line">The first <span class="{c}">{w}.</span></span>' for w, c in HOME_LINES]
+        lines = ''.join(f'<span class="fr-pair">{" ".join(one[i:i + 2])}</span>' for i in range(0, len(one), 2))
         return f'<h1 class="fr-big">{lines}</h1><p class="fr-lede">{esc(PRODUCT_LINE)}</p>'
     sp = next(iter(S.values()))
     words = ['The ' + x['label'].replace('1st ', 'first ').lower() for x in sp.segments]

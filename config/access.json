@@ -24,7 +24,10 @@
   "sport.trends.league": {"guest": 1, "free": 3, "premium": null},
 
   "h2h.picks": {"guest": {"page": 1}, "free": {"page": 3}, "premium": null},
-  "h2h.trends": {"guest": {"page": 1}, "free": {"page": 5}, "premium": null},
+  "_h2h_trends": "Matchup pages (Chris, Dec 3): one Matchup Trend, one Team Trend and one League Trend open to a guest; a free account 3 of each (the sport Trends pages' rule); the rest Premium.",
+  "h2h.trends.matchup": {"guest": {"page": 1}, "free": {"page": 3}, "premium": null},
+  "h2h.trends.team": {"guest": {"page": 1}, "free": {"page": 3}, "premium": null},
+  "h2h.trends.league": {"guest": {"page": 1}, "free": {"page": 3}, "premium": null},
   "h2h.streaks": {"guest": {"page": 1}, "free": {"page": 3}, "premium": null},
   "team.trends": {"guest": {"page": 1}, "free": {"page": 3}, "premium": null},
   "team.streaks": {"guest": {"page": 1}, "free": {"page": 3}, "premium": null},
@@ -101,7 +104,7 @@
   "per_list": {"sport.picks": 2}
  },
 
- "count_visible": ["team.trends", "h2h.trends", "index.trends", "index.streaks", "index.picks", "front.trends", "front.streaks", "front.picks"],
+ "count_visible": ["team.trends", "h2h.trends.matchup", "h2h.trends.team", "h2h.trends.league", "index.trends", "index.streaks", "index.picks", "front.trends", "front.streaks", "front.picks"],
  "_count_visible": "Lists filtered by badge pills: the limit counts the cards in view, so each badge shows its top card(s).",
 
  "where": {
@@ -121,7 +124,7 @@
   "streaks": [["sport.streaks.top", "#sportApp .sl-cards"], ["sport.streaks.inplay", "#sportApp .sk-wgrid:not(.sk-list)"], ["sport.streaks.running", "#sportApp .sk-list.sk-wgrid"], ["sport.streaks.longest", "#skRecords .sk-list"]],
   "trends": [["sport.trends.matchup", "#matchup-trends .mt-grid"], ["sport.trends.team", "#team-trends .tt-cards"], ["sport.trends.league", "#league-trends .tr-cards"]],
   "team": [["team.streaks", "#tp-streaks .mx-list"], ["team.trends", "#tp-streaks .tt-cards, #sportApp .tt-cards"]],
-  "h2h": [["h2h.streaks", "#mx-streaks .mx-list"], ["h2h.trends", "#mx-trends .tt-cards, #mx-trends .mx-ltgrid, #mx-trends .mx-lgrid"]]
+  "h2h": [["h2h.streaks", "#mx-streaks .mx-list"], ["h2h.trends.matchup", "#mx-trends .mx-lgrid:not(.mx-ltgrid)"], ["h2h.trends.team", "#mx-trends .tt-cards"], ["h2h.trends.league", "#mx-trends .mx-ltgrid"]]
  },
 
  "content_gates": {
@@ -176,8 +179,8 @@
                   "need": "premium", "pages": ["due"], "selector": "#sportApp [data-df-seg]:not(:first-child)", "copy": {"guest": "dueGuest", "free": "duePremium"}},
   "results-2h": {"_about": "Yesterday's Results on home and every sport page (Chris, Dec 2): the 2nd Half tab (spread sports) is free with an account; a guest sees every other tab. NHL has no 2nd Half: all open.",
                  "need": "free", "pages": ["home", "hub"], "selector": "#results [data-pick=\"2h\"]", "copy": "segGuest2h"},
-  "games-segment": {"_about": "Matchups and Odds (Chris, Dec 2): a guest can go back to any date; Game and 2nd Half ask them to sign up free (Settings has its own gate, save-odds). Free and Premium see everything.",
-                    "need": "free", "pages": ["games", "odds"], "selector": "#pageSeg [data-seg=\"game\"], #pageSeg [data-seg=\"2h\"]", "copy": "segGuest"},
+  "games-segment": {"_about": "Matchups and Odds (Chris, Dec 3): every segment and market is open to every state on today's and upcoming slates (2nd Half only shows on past slates); on a past date (a past week for NFL / NCAAF) Game and 2nd Half ask a guest to sign up free (sport.js marks #pageSeg data-past). Odds Settings has its own gate (save-odds). Free and Premium see everything.",
+                    "need": "free", "pages": ["games", "odds"], "selector": "#pageSeg[data-past] [data-seg=\"game\"], #pageSeg[data-past] [data-seg=\"2h\"]", "copy": "segGuest"},
   "teams-pills": {"_about": "Teams index (Chris, Dec 2): a guest sees the first segment, first market and All, with the Streak column blurred behind locks; any other pill or Today asks them to sign up free. Free and Premium see everything.",
                   "need": "free", "pages": ["teams"], "selector": "[data-tl-seg]:not(:first-child), [data-tm-pill]:not(:first-child), [data-tl-side]:not(:first-child)", "copy": "teamsGuest"},
   "teams-streak": {"_about": "Teams index, a guest (Chris, Dec 2): the blurred Streak cell opens the sign-up popover, never the team page.",

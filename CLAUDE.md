@@ -224,9 +224,7 @@ Colors:
 | tab bar bg | `--bb-bg` | #1D1733 | #4B2FB8 |
 | tab bar top line | `--bb-line` | rgba(167,139,250,0.40) | #4B2FB8 |
 | tab off | `--bb-off` | #C9C2E6 | #D9D0FF |
-| tab on | `--bb-on` | #FFFFFF | #FFFFFF |
-| active tab chip | `--bb-chip` | rgba(167,139,250,0.32) | rgba(255,255,255,0.20) |
-| active tab bar (3px) | `--bb-mark` | #A78BFA | `--gold` |
+| tab on | `--gold` (Dec 3: the active tab is gold icon + label, no chip or bar) | #F5C542 | #F5C542 |
 | card title bar | `--title-bg` | rgba(167,139,250,0.14) | #EFEAFE |
 | card title text | `--title-text` | #D6CCFF | #4B2FB8 |
 | guide section heading | `--accent-purple-text` | #A78BFA | #4B2FB8 |

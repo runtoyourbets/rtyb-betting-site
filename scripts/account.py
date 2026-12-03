@@ -58,10 +58,6 @@ ACCOUNT_JS = '''<script>
     if (preview) return preview;
     try { var u = JSON.parse(localStorage.getItem(KEY) || 'null'); return u && u.name ? u : null; } catch (e) { return null; }
   }
-  function initials(name) {
-    var p = String(name).trim().split(/\\s+/);
-    return ((p[0] || '').charAt(0) + (p.length > 1 ? p[p.length - 1].charAt(0) : '')).toUpperCase() || '?';
-  }
   function render() {
     var box = document.getElementById('acctM');
     if (!box) return;
@@ -74,7 +70,8 @@ ACCOUNT_JS = '''<script>
     var face = document.getElementById('acctFace');
     face.innerHTML = '';
     if (u.photo) { var img = document.createElement('img'); img.src = u.photo; img.alt = ''; face.appendChild(img); }
-    else face.textContent = initials(u.name);
+    // no photo: a silhouette (Chris, Dec 3), purple for Free, gold for Premium (template.html .acct-face)
+    else face.innerHTML = '<svg class="acct-sil" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4.5"/><path d="M3.5 22c0-4.7 3.8-8 8.5-8s8.5 3.3 8.5 8z"/></svg>';
     document.getElementById('acctName').textContent = u.name;
     document.getElementById('acctPlan').textContent = u.premium ? 'Premium' : 'Free';
     var go = document.getElementById('acctGo'); if (go) go.hidden = !!u.premium;
