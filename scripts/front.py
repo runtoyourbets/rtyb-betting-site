@@ -551,10 +551,12 @@ HOME_H1 = 'Run to Your Bets: First Period, Quarter & Half Betting'
 
 
 PRODUCT_LINE = ('Early bets settle fast. Run to yours with the numbers. '
-                'First period, quarter, half and inning odds, stats, trends and picks for every game, and much more!')
+                'First period, quarter, half and inning odds, stats, trends, picks for every game and much more!')
 
-# the brand colors (Chris, Dec 3): Period and Inning purple, Quarter and Half yellow; stacked, one a line
-HOME_LINES = (('period', 'fr-b1'), ('quarter', 'fr-b2'), ('half', 'fr-b2'), ('inning', 'fr-b1'))
+# Chris, Dec 3: "The First Period. The First Quarter." / "The First Half. The First Inning." on desktop
+# (two lines of two), one a line on phones; Yesterday's Best to the right on desktop
+# purple, yellow, purple, yellow on every screen (Chris, Dec 3)
+HOME_LINES = (('period', 'fr-b1'), ('quarter', 'fr-b2'), ('half', 'fr-b1'), ('inning', 'fr-b2'))
 
 
 def slogan(S, hub=False):
@@ -562,7 +564,7 @@ def slogan(S, hub=False):
     them (HOME_H1 stays the page title); a hub's segments line (the hub's H1
     is its page head)."""
     if not hub:
-        one = [f'<span class="fr-line">The first <span class="{c}">{w}.</span></span>' for w, c in HOME_LINES]
+        one = [f'<span class="fr-line">The First <span class="{c}">{w.title()}.</span></span>' for w, c in HOME_LINES]
         lines = ''.join(f'<span class="fr-pair">{" ".join(one[i:i + 2])}</span>' for i in range(0, len(one), 2))
         return f'<h1 class="fr-big">{lines}</h1><p class="fr-lede">{esc(PRODUCT_LINE)}</p>'
     sp = next(iter(S.values()))
@@ -2499,7 +2501,10 @@ def sections(S, now_utc, root='', hub=False, learn=''):
     # Chris, Nov 29: Slate, Big Numbers, Streaks to Watch (the Streaks index's
     # cards), Hottest Trends, Yesterday's Results; no Matchup of the Day
     pair = streaks_cards(S, now_utc, root, hub)
-    return (f'<div class="fv fv-v2{"" if hub else " fv-home"}">' + ('' if hub else box('fv-slogan', slogan(S))) + box('fv-hero', hero) + box('fv-yb', best)
+    # Yesterday's Best as the home hero sits top right of the header on desktop (Chris, Dec 3); when it
+    # comes down for the day the header takes the full width
+    ybtop = not hub and bool(hero) and not p
+    return (f'<div class="fv fv-v2{"" if hub else " fv-home"}{" fv-ybtop" if ybtop else ""}">' + ('' if hub else box('fv-slogan', slogan(S))) + box('fv-hero', hero) + box('fv-yb', best)
             + box('fv-slate', slate(S, now_utc, root, hub)) + box('fv-bn', bignums.section(S, now_utc, root, hub))
             + box('fv-pair', pair)
             + box('fv-trends', hottest_trends(S, now_utc, root, hub, early=bool(st) and st['key'] == 'early'))
