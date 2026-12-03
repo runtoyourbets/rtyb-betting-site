@@ -137,7 +137,7 @@
    },
    {
     "label": "NHL · New York Islanders at Philadelphia Flyers · 7:30 PM ET",
-    "trends": 8,
+    "trends": 12,
     "value": "nhl:2026020452"
    },
    {
@@ -730,7 +730,7 @@
    },
    {
     "label": "New York Islanders at Philadelphia Flyers · 7:30 PM ET",
-    "trends": 8,
+    "trends": 12,
     "value": "nhl:2026020452"
    },
    {
@@ -765,6 +765,6 @@
    }
   ],
   "lead": "nhl:2026020456",
-  "motd": "nhl:2026020457"
+  "motd": "nhl:2026020452"
  }
 }

@@ -3676,6 +3676,12 @@
    "agree": 4,
    "align": "Mixed",
    "away": "princeton-tigers",
+   "close": {
+    "line": -3.5,
+    "price": -110
+   },
+   "clv": 0.0116,
+   "clv_line": 2.0,
    "date": "2026-12-03",
    "evidence": [
     "E1",
@@ -7656,6 +7662,49 @@
    "tags": [
     "Plus",
     "Rider",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "nhl|2026020452|1p|ml3|tie": {
+   "against": 0,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "NYI",
+   "date": "2026-12-03",
+   "evidence": [
+    "E5",
+    "E3",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "2026020452",
+   "home": "PHI",
+   "id": "nhl|2026020452|1p|ml3|tie",
+   "line": null,
+   "lines": [
+    "League: Tie: home underdog games 40% (65-98) +20.29u",
+    "PHI 1P ml3, Last 10 50% (5-5) +3.69u",
+    "PHI 1P ml3, Last 10 50% (5-5) +3.69u"
+   ],
+   "mkt": "ml3",
+   "net": 4,
+   "other": null,
+   "pick": "1P Tie (3-Way)",
+   "posted": "2026-12-03T23:12Z",
+   "price": 170,
+   "says": [
+    "League trend: home underdog games have ended tied, 65-98 (40%) this season.",
+    "PHI has been tied after the 1st period in 5 of its last 10 (50%)."
+   ],
+   "seg": "1p",
+   "sel": "tie",
+   "sport": "nhl",
+   "start": "2026-12-04T00:30:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
     "Hot"
    ],
    "tier": "B"
