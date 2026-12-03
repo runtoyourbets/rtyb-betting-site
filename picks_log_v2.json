@@ -1327,13 +1327,14 @@
    "sel": "away",
    "sport": "nba",
    "start": "2026-12-03T01:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Plus",
     "Rider",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "nba|401910080|1q|ats|home": {
    "against": 0,
@@ -1551,13 +1552,14 @@
    "sel": "away",
    "sport": "nba",
    "start": "2026-12-03T01:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Rider",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nba|401910081|1h|total|lo": {
    "against": 0,
@@ -1606,14 +1608,15 @@
    "sel": "lo",
    "sport": "nba",
    "start": "2026-12-03T01:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Under",
     "Rider",
     "Hot",
     "Tired"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "nba|401910081|1q|total|lo": {
    "against": 0,
@@ -1666,7 +1669,7 @@
    "sel": "lo",
    "sport": "nba",
    "start": "2026-12-03T01:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Under",
     "Rider",
@@ -1674,7 +1677,8 @@
     "Tired",
     "Road Weary"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "nba|401910082|1q|ats|away": {
    "against": 0,
@@ -1721,13 +1725,14 @@
    "sel": "away",
    "sport": "nba",
    "start": "2026-12-03T01:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Plus",
     "Rider",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "nba|401910082|game|ats|away": {
    "against": 0,
@@ -1772,13 +1777,14 @@
    "sel": "away",
    "sport": "nba",
    "start": "2026-12-03T01:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Plus",
     "Rider",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.9174
   },
   "nba|401910082|game|total|hi": {
    "against": 2,
@@ -1829,13 +1835,14 @@
    "sel": "hi",
    "sport": "nba",
    "start": "2026-12-03T01:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Hot",
     "Due"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.9524
   },
   "nba|401910083|1h|ats|home": {
    "against": 0,
@@ -2152,12 +2159,13 @@
    "sel": "away",
    "sport": "nba",
    "start": "2026-12-03T01:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Plus",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.9259
   },
   "nba|401910085|1q|total|lo": {
    "against": 0,
@@ -2210,14 +2218,15 @@
    "sel": "lo",
    "sport": "nba",
    "start": "2026-12-03T01:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Under",
     "Rider",
     "Hot",
     "Home Cooking"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "nba|401910088|1h|ats|away": {
    "against": 0,
@@ -2264,13 +2273,14 @@
    "sel": "away",
    "sport": "nba",
    "start": "2026-12-03T01:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Plus",
     "Rider",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.9091
   },
   "nba|401910088|1q|ats|away": {
    "against": 0,
@@ -2321,13 +2331,14 @@
    "sel": "away",
    "sport": "nba",
    "start": "2026-12-03T01:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Plus",
     "Rider",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "nba|401910088|1q|total|hi": {
    "against": 0,
@@ -2372,12 +2383,13 @@
    "sel": "hi",
    "sport": "nba",
    "start": "2026-12-03T01:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Rider"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.7812
   },
   "ncaab|401906763|game|ats|home": {
    "against": 0,
@@ -6031,13 +6043,14 @@
    "sel": "hi",
    "sport": "nhl",
    "start": "2026-12-03T00:30:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Over",
     "Fresh",
     "Road Weary"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "nhl|2026020445|game|ats|away": {
    "against": 0,
@@ -6084,13 +6097,14 @@
    "sel": "away",
    "sport": "nhl",
    "start": "2026-12-03T00:30:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Plus",
     "Rider",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.4348
   },
   "nhl|2026020445|game|ml|away": {
    "against": 2,
@@ -6140,14 +6154,15 @@
    "sel": "away",
    "sport": "nhl",
    "start": "2026-12-03T00:30:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Plus",
     "Rider",
     "Hot",
     "Fresh"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 1.15
   },
   "nhl|2026020446|1p|btts|lo": {
    "against": 0,
@@ -6193,13 +6208,14 @@
    "sel": "lo",
    "sport": "nhl",
    "start": "2026-12-03T01:00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Under",
     "Hot",
     "Home Cooking"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nhl|2026020446|1p|ml|away": {
    "against": 0,
@@ -6243,12 +6259,13 @@
    "sel": "away",
    "sport": "nhl",
    "start": "2026-12-03T01:00:00Z",
-   "status": "pending",
+   "status": "P",
    "tags": [
     "Plus",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.0
   },
   "nhl|2026020446|game|ml|home": {
    "against": 2,
@@ -6300,14 +6317,15 @@
    "sel": "home",
    "sport": "nhl",
    "start": "2026-12-03T01:00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Hot",
     "Tired",
     "Road Weary"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nhl|2026020447|1p|ml3|tie": {
    "against": 0,
