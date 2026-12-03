@@ -7,15 +7,17 @@ scripts/nav.py; this script switches them by state (classes on <html>):
   signed in:  Go Premium · avatar (html.rtyb-signed-in)
   Premium:    avatar, plus Picks while sports.PICKS_LIVE (html.rtyb-premium)
 
-The avatar menu: name and plan, then Profile · Plan & billing · Newsletter
-settings (Alerts left out for now; Chris, Dec 3) · Dark mode (the switch, #themeToggle, which
-each page's own script wires) · Sign out, and a gold Go Premium box for
-free members.
+The avatar is their initials (no photo uploads), purple for Free, gold for
+Premium. The menu (layout B, Chris, Dec 3): initials, name and plan, then
+ACCOUNT (Profile · Plan & billing), SETTINGS (Dark mode, the switch
+#themeToggle that each page's own script wires · Daily card email, added by
+access.js · Newsletter settings), the gold Go Premium box for free members,
+then Sign out. Alerts is left out for now.
 
 There are no accounts yet, so the signed-in state comes from a small hook
 the sign-in flow will call once it exists:
 
-  window.rtybAccount.set({name: 'Pat D', photo: null, premium: false})
+  window.rtybAccount.set({name: 'Chris David', photo: null, premium: false})
   window.rtybAccount.set(null)          // sign out
 
 It keeps the user in localStorage ('rtyb-user'). Preview it on any page with
@@ -33,12 +35,14 @@ def account_html(root):
       <div class="acct-user" hidden>
         <button class="acct-avatar" id="acctAvatar" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="acctMenu" aria-label="Account menu"><span class="acct-face" id="acctFace"></span></button>
         <div class="acct-menu" id="acctMenu" hidden>
-          <div class="acct-head"><span class="acct-name" id="acctName"></span><span class="acct-plan" id="acctPlan"></span></div>
+          <div class="acct-head"><span class="acct-face acct-face-lg" id="acctFaceL" aria-hidden="true"></span><span class="acct-who"><span class="acct-name" id="acctName"></span><span class="acct-plan" id="acctPlan"></span></span></div>
+          <p class="acct-label">Account</p>
           <a class="acct-item" href="{href}">Profile</a>
           <a class="acct-item" href="{href}">Plan &amp; billing</a>
-          <a class="acct-item" href="{href}">Newsletter settings</a>
+          <p class="acct-label">Settings</p>
           <button class="acct-item acct-dark" id="themeToggle" type="button" role="switch" aria-checked="false">Dark mode <span class="acct-switch" aria-hidden="true"></span></button>
-          <button class="acct-item" id="acctSignOut" type="button">Sign out</button>
+          <a class="acct-item" id="acctNews" href="{href}">Newsletter settings</a>
+          <button class="acct-item acct-out" id="acctSignOut" type="button">Sign out</button>
         </div>
       </div>
     </div>'''
@@ -50,7 +54,7 @@ ACCOUNT_JS = '''<script>
   var KEY = 'rtyb-user', preview = null;
   try {
     var m = /[?&]user=([^&#]*)/.exec(window.location.search);
-    if (m) preview = { name: 'Test User', premium: m[1] === 'premium' };
+    if (m) preview = { name: 'Chris David', premium: m[1] === 'premium' };   // test accounts (Chris, Dec 3)
   } catch (e) {}
   function current() {
     if (preview) return preview;
@@ -65,14 +69,16 @@ ACCOUNT_JS = '''<script>
     box.querySelector('.acct-user').hidden = !signedIn;
     if (!signedIn) return;   // guests switch with the sun/moon in the top bar (scripts/nav.py)
     syncDark();
-    var face = document.getElementById('acctFace');
-    face.innerHTML = '';
-    if (u.photo) { var img = document.createElement('img'); img.src = u.photo; img.alt = ''; face.appendChild(img); }
-    // no photo: a silhouette (Chris, Dec 3), purple for Free, gold for Premium (template.html .acct-face)
-    else face.innerHTML = '<svg class="acct-sil" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4.5"/><path d="M3.5 22c0-4.7 3.8-8 8.5-8s8.5 3.3 8.5 8z"/></svg>';
+    // their initials (Chris, Dec 3: no photo uploads), purple for Free, gold for Premium (template.html .acct-face)
+    ['acctFace', 'acctFaceL'].forEach(function(id) { var f = document.getElementById(id); if (f) f.textContent = initials(u.name); });
     document.getElementById('acctName').textContent = u.name;
     document.getElementById('acctPlan').textContent = u.premium ? 'Premium' : 'Free';
     var go = document.getElementById('acctGo'); if (go) go.hidden = !!u.premium;
+  }
+  function initials(name) {
+    var p = String(name || '').trim().split(' ').filter(Boolean);
+    if (!p.length) return '?';
+    return ((p[0].charAt(0)) + (p.length > 1 ? p[p.length - 1].charAt(0) : '')).toUpperCase();
   }
   function isDark() {
     var t = document.documentElement.getAttribute('data-theme');

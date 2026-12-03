@@ -48,7 +48,7 @@
     else {
       email = email || (u && u.email) || 'test@example.com';
       var name = (u && u.name) || email.split('@')[0].replace(/[._-]+/g, ' ').replace(/\b\w/g, function(c) { return c.toUpperCase(); });
-      writeUser({ name: name, email: email, photo: null, premium: s === 'premium' });
+      writeUser({ name: 'Chris David', email: email, photo: null, premium: s === 'premium' });   // the test accounts are Chris David (Chris, Dec 3)
     }
     refresh();
   }
@@ -781,8 +781,10 @@
     var menu = document.getElementById('acctMenu');
     if (menu && !menu.querySelector('[data-acc-go]')) {
       var out = menu.querySelector('#acctSignOut');
-      out.insertAdjacentHTML('beforebegin', '<button type="button" class="acct-item" data-daily-card role="switch" aria-checked="false">Daily card email <span class="acct-switch" aria-hidden="true"></span></button>' +
-        '<button type="button" class="acct-item acc-go" data-acc-go data-acc-open="premium">Go Premium</button>');
+      // menu layout B (Chris, Dec 3): Daily card email under Settings, Go Premium just above Sign out
+      var news = menu.querySelector('#acctNews') || out;
+      news.insertAdjacentHTML('beforebegin', '<button type="button" class="acct-item" data-daily-card role="switch" aria-checked="false">Daily card email <span class="acct-switch" aria-hidden="true"></span></button>');
+      out.insertAdjacentHTML('beforebegin', '<button type="button" class="acct-item acc-go" data-acc-go data-acc-open="premium">Go Premium</button>');
     }
     var go = menu && menu.querySelector('[data-acc-go]');
     if (go) go.hidden = s === 'premium';

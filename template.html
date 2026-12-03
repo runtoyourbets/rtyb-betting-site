@@ -553,7 +553,6 @@ __THEME_HEAD__
     box-shadow: 0 0 0 2px var(--panel-2);
   }
   .acct-face img { width: 100%; height: 100%; object-fit: cover; }
-  .acct-sil { width: 24px; height: 24px; margin-top: 6px; fill: currentColor; }
   html.rtyb-premium .acct-face { background: var(--gold); color: var(--on-gold); }
   .acct-menu {
     position: absolute; right: 0; top: calc(100% + 6px); min-width: 240px; z-index: 60;
@@ -561,7 +560,13 @@ __THEME_HEAD__
     box-shadow: 0 12px 32px var(--shadow); display: flex; flex-direction: column;
   }
   .acct-menu[hidden] { display: none; }
-  .acct-head { display: flex; flex-direction: column; gap: 2px; padding: 8px 10px 10px; border-bottom: 1px solid var(--border-soft); margin-bottom: 4px; }
+  .acct-face { font-family: var(--ff-display); font-size: var(--fs-team); font-weight: var(--fw-section); letter-spacing: 0.02em; }
+  /* menu layout B (Chris, Dec 3): initials + name + plan, then Account and Settings groups */
+  .acct-head { display: flex; align-items: center; gap: 12px; padding: 8px 10px 12px; border-bottom: 1px solid var(--border-soft); margin-bottom: 2px; }
+  .acct-face-lg { width: 44px; height: 44px; box-shadow: none; font-size: var(--fs-section); flex-shrink: 0; }
+  .acct-who { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .acct-label { margin: 8px 10px 2px; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: var(--ls-label); color: var(--text-muted); }
+  .acct-out { margin-top: 6px; border-top: 1px solid var(--border-soft); border-radius: 0 0 8px 8px; color: var(--text-muted); }
   .acct-name { font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); color: var(--text); }
   .acct-plan { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
   .acct-item {
@@ -4480,6 +4485,10 @@ __THEME_HEAD__
   .acc-plan-free { border: 1px solid var(--card-border); color: var(--text-muted); }
   .acc-plan-premium { background: var(--gold); color: var(--on-gold); }
   .acc-go[hidden] { display: none; }
+  .acct-item.acc-go { justify-content: center; margin-top: 6px; border-radius: 10px; background: var(--gold); color: var(--on-gold); font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); text-transform: uppercase; letter-spacing: 0.05em; }
+  .acct-item.acc-go:hover { background: var(--gold); }
+  [data-daily-card][aria-checked="true"] .acct-switch { background: var(--accent); }
+  [data-daily-card][aria-checked="true"] .acct-switch::after { left: 18px; }
   .acc-dev { position: fixed; right: 12px; bottom: 84px; z-index: 250; display: flex; align-items: center; gap: 4px; padding: 6px; border: 1px dashed var(--gold); border-radius: 12px; background: var(--panel); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); }
   .acc-dev-l { padding: 0 6px; color: var(--text-muted); font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: var(--ls-label); }
   .acc-dev-b { min-height: 32px; padding: 0 10px; border: 1px solid var(--card-border); border-radius: 8px; background: var(--cell); color: var(--text); font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-team); cursor: pointer; }
