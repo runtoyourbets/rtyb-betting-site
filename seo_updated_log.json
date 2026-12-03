@@ -8,8 +8,8 @@
   "updated": "2026-12-03T04:53:22Z"
  },
  "ncaab": {
-  "hash": "ae1581e7f264c7724d208b75fe38727d972a3e59",
-  "updated": "2026-12-03T06:14:30Z"
+  "hash": "27bf203fc016abf223142876a56cf5e78fa7e3f3",
+  "updated": "2026-12-03T06:33:33Z"
  },
  "ncaaf": {
   "hash": "4b6f19a6c2da563b4c659064611e1098a59da517",
@@ -25,12 +25,12 @@
  },
  "pages": {
   "/": {
-   "hash": "b04fa014ca121a0f58ce61b2353f3407f66da613",
-   "updated": "2026-12-03T06:14:30Z"
+   "hash": "2aa1b1bed48b0e8d91ee567b9fb721679685e89e",
+   "updated": "2026-12-03T06:33:33Z"
   },
   "college-basketball/": {
-   "hash": "b6c5506304b63cc659fdf90acc83d6ff8a51bea6",
-   "updated": "2026-12-03T06:14:30Z"
+   "hash": "6b5b7671d97228867902bccd47493a201fcc3e1d",
+   "updated": "2026-12-03T06:33:33Z"
   },
   "college-football/": {
    "hash": "8ec717bbdaca069a2150985d05d36df9dc95d4e8",
