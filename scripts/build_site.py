@@ -860,10 +860,9 @@ def how_to_read_html(sp, section):
                  'Pick a day of the week. A game\'s day is its start date in Eastern time; a day with no games this season is greyed out.',
                  'All Games: the whole league on that day this season, a row per segment and a column per market. Each cell shows both sides: '
                  f'the record, the % (ties and pushes left out) and the units at the closing price. Favorite and underdog come from the {fav}; '
-                 'pick\'ems are left out and counted as PK. Home / Away below leaves out neutral-site games. Under 20 games is marked Small sample.',
+                 'pick\'ems are left out and counted as PK. Home / Away below leaves out neutral-site games.',
                  'Teams: pick a segment and a market. Every team with a decided game on that day is ranked by % (or units), then by decided games, '
-                 'so a 5-0 team sits above a 1-0 team. Under 3 decided games is muted and tagged Small sample; teams with none sit at the bottom '
-                 'with a dash. Today\'s teams are marked.']
+                 'so a 5-0 team sits above a 1-0 team. Teams with none sit at the bottom with a dash. Today\'s teams are marked.']
     elif section == 'edges':
         lines = ['How often: the share of finished games where the row came true.',
                  'Worth it at: the break-even price for that rate. A live price better than it (a bigger plus number, or a '

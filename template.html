@@ -1416,13 +1416,11 @@ __THEME_HEAD__
   /* Stats · Day of Week (Chris, Dec 1): today's teams marked */
   .dw-tag { margin-left: 6px; font-size: var(--fs-label); font-weight: var(--fw-label); letter-spacing: 0.6px; text-transform: uppercase; color: var(--on-gold); background: var(--gold); border-radius: 4px; padding: 1px 5px; vertical-align: middle; }
   .dw-u { margin-left: 6px; }
-  /* Day of Week cleanup (Chris, Dec 3): All Games table, Small sample, team search */
+  /* Day of Week cleanup (Chris, Dec 3): All Games table, team search */
   .dw-sample { margin: 4px 0 10px; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); color: var(--text-muted); }
   .dw-sample b { color: var(--text); font-weight: var(--fw-team); }
   .dw-split { margin: 0 0 10px; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
-  .dw-small-tag { display: inline-block; margin-left: 6px; padding: 1px 6px; border: 1px solid var(--card-border); border-radius: 4px; vertical-align: middle;
-    font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: var(--ls-label); color: var(--text-muted); }
-  .dw-small .tll-name, .dw-small .tll-val, .dw-none .tll-name, .dw-none .tll-val { color: var(--text-muted); }
+  .dw-none .tll-name, .dw-none .tll-val { color: var(--text-muted); }
   .dw-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--card-border); border-radius: var(--card-radius); background: var(--panel); }
   .dw-table { width: 100%; min-width: 640px; border-collapse: collapse; }
   .dw-table th, .dw-table td { padding: 10px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border-soft);
@@ -1440,7 +1438,22 @@ __THEME_HEAD__
   .dw-h3 { margin: 22px 0 8px; font-family: var(--ff-display); font-size: var(--fs-section); font-weight: var(--fw-section); color: var(--text); }
   .dw-search input { width: 100%; max-width: 320px; min-height: 44px; margin: 0 0 10px; padding: 0 12px; border: 1px solid var(--card-border); border-radius: 10px;
     background: var(--cell); color: var(--text); font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); }
-  @media (max-width: 640px) { .dw-table { min-width: 560px; } .dw-table th, .dw-table td { padding: 8px 10px; } }
+  /* phones (Chris, Dec 3: no side scrolling): each segment its own card, the markets stacked
+     under it with their names; team abbreviations instead of cut-off names */
+  @media (max-width: 640px) {
+    .dw-scroll { overflow: visible; border: 0; background: none; }
+    .dw-table, .dw-table tbody, .dw-table tr, .dw-table th, .dw-table td { display: block; width: auto; min-width: 0; }
+    .dw-table thead { display: none; }
+    .dw-table tbody tr { margin: 0 0 12px; border: 1px solid var(--card-border); border-radius: var(--card-radius); background: var(--panel); overflow: hidden; }
+    .dw-table tbody th { position: static; padding: 10px 12px; background: var(--panel-2); border-bottom: 1px solid var(--border-soft); }
+    .dw-table td { padding: 8px 12px; }
+    .dw-table td::before { content: attr(data-label); display: block; margin-bottom: 2px; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: var(--ls-label); color: var(--text-muted); }
+    .dw-table td.dw-td-na { display: none; }
+    .dw-table tbody tr:last-child > * { border-bottom: 1px solid var(--border-soft); }
+    .dw-table tbody tr > *:last-child { border-bottom: 0; }
+    .dw-card .tn-full { display: none; }
+    .dw-card .tn-short { display: inline; }
+  }
   @media (max-width: 640px) { .dw-tag { width: 8px; height: 8px; padding: 0; border-radius: 50%; display: inline-block; } .dw-tag .dw-w { display: none; } }   /* phones: a gold dot */
   .stats-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: -4px 0 18px; }
   .stc { display: flex; flex-direction: column; gap: 4px; padding: 12px 16px; background: var(--panel); border: 1px solid var(--card-border); border-radius: var(--card-radius); color: var(--text); text-decoration: none; }

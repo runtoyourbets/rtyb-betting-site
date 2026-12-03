@@ -49,7 +49,7 @@ class DayOfWeekTest(unittest.TestCase):
             with self.subTest(key):
                 html = build_site.how_to_read_html(sports.BY_KEY[key], 'days')
                 self.assertNotIn('need 3 decided', html)
-                self.assertIn('Small sample', html)
+                self.assertNotIn('Small sample', html)
         self.assertIn('Every Other Day', build_site.how_to_read_html(sports.BY_KEY['nfl'], 'days'))
 
 

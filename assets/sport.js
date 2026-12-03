@@ -2802,14 +2802,14 @@
   //     column per market, both sides of each market with record · % · units at the
   //     closing price, then a Home / Away block.
   //   Teams: every team ranked on the picked day in one segment and market. No minimum:
-  //     under 3 decided games is a muted "Small sample", 0 decided at the bottom with "-".
+  //     teams with 0 decided games at the bottom with "-". No sample tags or footnote (Chris, Dec 3).
   // Daily sports pick Mon-Sun (opens on today); NFL picks Sunday | Every Other Day,
   // College Football Saturday | Every Other Day. ?view=all|teams&day=thu|sun|sat|other.
   // A game's day is its start date in ET. Nothing here grades a game: it tallies the
   // results and units already on each game (res / fr, u).
   var DW_DAYS = [[1, 'mon', 'Mon', 'Monday'], [2, 'tue', 'Tue', 'Tuesday'], [3, 'wed', 'Wed', 'Wednesday'], [4, 'thu', 'Thu', 'Thursday'],
                  [5, 'fri', 'Fri', 'Friday'], [6, 'sat', 'Sat', 'Saturday'], [0, 'sun', 'Sun', 'Sunday']];
-  var DW_SMALL = 3, DW_SAMPLE = 20, DW = { day: null, mk: null, view: null, q: '' };
+  var DW = { day: null, mk: null, view: null, q: '' };
   function dwDay(d) { return new Date(d + 'T12:00:00Z').getUTCDay(); }
   // football's two groups: the main day, then every other day (Thu, Mon, Fri, bowls...)
   function dwGroup() {
@@ -2959,7 +2959,7 @@
     var body = rows.map(function(k, i) {
       var lock = locked && i > 0;
       return '<tr' + (lock ? ' class="dw-lock" aria-hidden="true"' : '') + '><th scope="row">' + esc(segName(anySeg(k) || { key: k })) + '</th>' +
-        cols.map(function(c) { return '<td>' + cellFn(k, c, lock) + '</td>'; }).join('') + '</tr>';
+        cols.map(function(c) { var h = cellFn(k, c, lock); return '<td data-label="' + esc(c.label) + '"' + (h.indexOf('<span class="dw-na">') === 0 ? ' class="dw-td-na"' : '') + '>' + h + '</td>'; }).join('') + '</tr>';
     }).join('');
     return '<div class="dw-scroll"><table class="dw-table">' + '<thead>' + head + '</thead><tbody>' + body + '</tbody></table></div>';
   }
@@ -3021,8 +3021,7 @@
         var games = leagueOnly(played.map(function(x) { return x.g; }));
         var segsK = dwSegs(), cols = dwAllCols(), locked = dwLocked();
         var n = games.length, word = G ? (pick[0] === 'other' ? 'Every other day' : pick[2]) : pick[2];
-        var sample = '<p class="dw-sample">' + esc(word) + ' this season: <b>' + n + ' game' + (n === 1 ? '' : 's') + '</b>' +
-          (n < DW_SAMPLE ? ' <span class="dw-small-tag">Small sample</span>' : '') + tonightTag + '</p>';
+        var sample = '<p class="dw-sample">' + esc(word) + ' this season: <b>' + n + ' game' + (n === 1 ? '' : 's') + '</b>' + tonightTag + '</p>';
         var pkN = 0, notes = [];
         var table = dwTable(cols, segsK, byU, function(k, c, lock) {
           var ok = dwCols(k).some(function(x) { return x.m === c.m; });
@@ -3088,19 +3087,15 @@
           var lis = list.map(function(x) {
             var a = x.a, ranked = a.dec > 0;
             if (ranked) rank++;
-            var small = ranked && a.dec < DW_SMALL;
             var hide = q && (shortName(x.s) + ' ' + (team(x.s).name || '') + ' ' + tcode(x.s)).toLowerCase().indexOf(q) === -1;
-            return '<li' + (hide ? ' hidden' : '') + '><a class="tll-row sl-row' + (tonight[x.s] ? ' dw-today' : '') + (small ? ' dw-small' : '') + (ranked ? '' : ' dw-none') + '" href="' + teamUrl(x.s) + '">' +
+            return '<li' + (hide ? ' hidden' : '') + '><a class="tll-row sl-row' + (tonight[x.s] ? ' dw-today' : '') + (ranked ? '' : ' dw-none') + '" href="' + teamUrl(x.s) + '">' +
               '<span class="tll-rank">' + (ranked ? rank : '-') + '</span>' + badge(x.s, 20) +
-              '<span class="tll-name">' + nameHtml(x.s) + (tonight[x.s] ? ' <span class="dw-tag"><span class="dw-w">Today</span></span>' : '') + (small ? ' <span class="dw-small-tag">Small sample</span>' : '') + '</span>' +
+              '<span class="tll-name">' + nameHtml(x.s) + (tonight[x.s] ? ' <span class="dw-tag"><span class="dw-w">Today</span></span>' : '') + '</span>' +
               '<span class="tll-val">' + (ranked ? (byU ? tmUnits(a) : tmPct(a.pct)) + ' <span class="tll-sub">(' + tpRec(a, p.m) + ')</span>' + (byU ? '' : ' <span class="dw-u">' + tmUnits(a) + '</span>') : '-') + '</span></a></li>';
           }).join('');
           var search = tlCollege() ? '<div class="dw-search"><input type="search" id="dwSearch" placeholder="Find a team" aria-label="Find a team" value="' + esc(DW.q) + '" autocomplete="off"></div>' : '';
           body = (G ? spread : '') + search + '<div class="st-card tll-card dw-card"><div class="st-head"><h4>' + esc(pick[2].charAt(0).toUpperCase() + pick[2].slice(1) + ' · ' + segName(anySeg(k) || { key: k }) + ' · ' + p.label + ' · ' + what) + tonightTag + '</h4></div>' +
-            '<ol class="tll-list">' + lis + '</ol></div>' +
-            '<p class="st-foot">Ranked by ' + what.toLowerCase() + ', then decided games, every team with a decided game on ' + esc(pick[2]) +
-            ' (ties and pushes don&rsquo;t count as decided). <span class="dw-small-tag">Small sample</span> = under ' + DW_SMALL + ' decided games. Teams without one are at the bottom.' +
-            (isToday ? ' <span class="dw-tag" aria-hidden="true"><span class="dw-w">Today</span></span> = playing today.' : '') + '</p>';
+            '<ol class="tll-list">' + lis + '</ol></div>';
         }
       }
       app.innerHTML = stSectionRows('dayOfWeek', 'Day of Week', rows, body, DW.view === 'all' ? 'dw-all' : '');
