@@ -3837,6 +3837,11 @@
    "agree": 4,
    "align": "Aligned",
    "away": "james-madison-dukes",
+   "close": {
+    "line": null,
+    "price": -140
+   },
+   "clv": 0.0,
    "date": "2026-12-03",
    "evidence": [
     "E4",
@@ -3883,6 +3888,12 @@
    "agree": 4,
    "align": "Aligned",
    "away": "james-madison-dukes",
+   "close": {
+    "line": 70.5,
+    "price": -110
+   },
+   "clv": -0.0111,
+   "clv_line": 0.0,
    "date": "2026-12-03",
    "evidence": [
     "E4",
@@ -3929,6 +3940,11 @@
    "agree": 5,
    "align": "Aligned",
    "away": "james-madison-dukes",
+   "close": {
+    "line": null,
+    "price": -155
+   },
+   "clv": 0.0334,
    "date": "2026-12-03",
    "evidence": [
     "E4",
@@ -4023,6 +4039,12 @@
    "agree": 5,
    "align": "Aligned",
    "away": "south-dakota-coyotes",
+   "close": {
+    "line": 77.5,
+    "price": -105
+   },
+   "clv": 0.0,
+   "clv_line": 0.0,
    "date": "2026-12-03",
    "evidence": [
     "E4",
@@ -7380,6 +7402,11 @@
    "agree": 6,
    "align": "Mixed",
    "away": "FLA",
+   "close": {
+    "line": null,
+    "price": -190
+   },
+   "clv": 0.0,
    "date": "2026-12-03",
    "evidence": [
     "E1",
@@ -7431,6 +7458,11 @@
    "agree": 4,
    "align": "Mixed",
    "away": "FLA",
+   "close": {
+    "line": null,
+    "price": -140
+   },
+   "clv": -0.0151,
    "date": "2026-12-03",
    "evidence": [
     "E5",
@@ -7477,6 +7509,11 @@
    "agree": 3,
    "align": "Mixed",
    "away": "COL",
+   "close": {
+    "line": null,
+    "price": 170
+   },
+   "clv": -0.0142,
    "date": "2026-12-03",
    "evidence": [
     "E5",
@@ -7520,6 +7557,11 @@
    "agree": 7,
    "align": "Aligned",
    "away": "COL",
+   "close": {
+    "line": null,
+    "price": -134
+   },
+   "clv": -0.0192,
    "date": "2026-12-03",
    "evidence": [
     "E4",
@@ -7573,6 +7615,11 @@
    "agree": 5,
    "align": "Mixed",
    "away": "SJ",
+   "close": {
+    "line": null,
+    "price": -145
+   },
+   "clv": -0.0235,
    "date": "2026-12-03",
    "evidence": [
     "E1",
@@ -7624,6 +7671,12 @@
    "agree": 3,
    "align": "Mixed",
    "away": "SJ",
+   "close": {
+    "line": 1.5,
+    "price": -170
+   },
+   "clv": 0.007,
+   "clv_line": 0.0,
    "date": "2026-12-03",
    "evidence": [
     "E4",
