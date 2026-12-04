@@ -4122,12 +4122,13 @@
    "sel": "lo",
    "sport": "ncaab",
    "start": "2026-12-04T00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Rider"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.9524
   },
   "ncaab|401922510|game|ats|away": {
    "against": 0,
