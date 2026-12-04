@@ -5497,12 +5497,13 @@
    "sel": "away",
    "sport": "nfl",
    "start": "2026-12-04T01:15Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Spot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.8333
   },
   "nfl|401873096|1h|total|lo": {
    "against": 0,
@@ -5549,13 +5550,14 @@
    "sel": "lo",
    "sport": "nfl",
    "start": "2026-12-04T01:15Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Due",
     "Spot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.9524
   },
   "nfl|401873096|game|ats|home": {
    "against": 1,
@@ -5602,12 +5604,13 @@
    "sel": "home",
    "sport": "nfl",
    "start": "2026-12-04T01:15Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Plus",
     "Rider"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nfl|401873098|1h|ats|away": {
    "against": 1,
