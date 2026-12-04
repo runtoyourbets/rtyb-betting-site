@@ -171,7 +171,12 @@ def head_block(rel, page_html, base, snippet):
     own = meta(page_html, 'rtyb:image')   # a page's own share image (Preview's image cards)
     img = base + own if own else f'{base}assets/share/{SHARE.get(rel.split("/")[0], "home")}.jpg'
     e = lambda s: html.escape(s, quote=True)
-    tags = [f'<meta property="og:type" content="website">',
+    # the stopwatch favicon (Dec 4): browser tabs, bookmarks, Google results, phone home screens
+    tags = [f'<link rel="icon" href="{base}favicon.ico" sizes="48x48">',
+            f'<link rel="icon" href="{base}assets/icons/favicon.svg" type="image/svg+xml">',
+            f'<link rel="apple-touch-icon" href="{base}assets/icons/apple-touch-icon.png">',
+            f'<link rel="manifest" href="{base}site.webmanifest">',
+            f'<meta property="og:type" content="website">',
             f'<meta property="og:site_name" content="Run To Your Bets">',
             f'<meta property="og:title" content="{e(title)}">',
             f'<meta property="og:description" content="{e(desc)}">',
