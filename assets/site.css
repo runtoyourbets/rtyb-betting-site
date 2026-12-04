@@ -4558,6 +4558,11 @@
   .gg-r { fill: var(--g-red); } .gg-b { fill: var(--g-blue); } .gg-y { fill: var(--g-yellow); } .gg-g { fill: var(--g-green); }
   .pl-or { display: flex; align-items: center; gap: 12px; margin: 18px 0; color: var(--text-muted); font-family: var(--ff-body); font-size: var(--fs-price); }
   .pl-or::before, .pl-or::after { content: ''; flex: 1; height: 1px; background: var(--border-soft); }
+  .pl-exists { margin: 14px 0 0; padding: 14px; border: 1px solid var(--free); border-radius: 12px; background: var(--free-glow); }
+  .pl-exists[hidden] { display: none; }
+  .pl-exists-t { margin: 0 0 10px; color: var(--text); font-family: var(--ff-body); font-size: var(--fs-team); }
+  .pl-exists-t strong { font-weight: var(--fw-title); overflow-wrap: anywhere; }
+  .pl-exists-s { margin: 10px 0 0; color: var(--text-muted); font-family: var(--ff-body); font-size: var(--fs-price); line-height: 1.45; }
   /* "Check your email" after sign-up (Dec 4) */
   .pl-mail-card { max-width: 400px; border-color: var(--free); background: var(--panel); text-align: center; padding: 30px 26px 18px; }
   .pl-mail-i { display: block; margin: 0 auto 12px; color: var(--free-text); }

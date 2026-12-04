@@ -114,6 +114,11 @@ def register_body():
       <input class="pl-in" id="plPass" name="password" type="password" required minlength="8" autocomplete="new-password" placeholder="8+ characters">
       <button class="pl-btn pl-btn-free pl-btn-block" type="submit">Sign up free</button>
       <p class="pl-small" id="plMsg" role="status" aria-live="polite" hidden></p>
+      <div class="pl-exists" id="plExists" role="alert" hidden>
+        <p class="pl-exists-t"><strong id="plExistsTo">That email</strong> already has an account.</p>
+        <a class="pl-btn pl-btn-free pl-btn-block" id="plExistsIn" href="../login/">Sign in instead</a>
+        <p class="pl-exists-s">Signed up with Google? Use Continue with Google above. Forgot your password? Reset it on the Sign in page.</p>
+      </div>
       <p class="pl-small">By signing up you confirm you're 21+ and agree to the <a href="../terms/">Terms</a> and <a href="../privacy/">Privacy Policy</a>. No card needed.</p>
       <p class="pl-alt">Already have an account? <a href="../login/" data-pl-next>Sign in</a></p>
     </form>
@@ -588,6 +593,7 @@ def plans_js():
                 function(err) { b.disabled = false; say(errText(err)); });
       });
     });
+    if (param('email')) document.getElementById('plEmail').value = param('email');
     var forgot = document.getElementById('plForgot');
     if (forgot) forgot.addEventListener('click', function(e) {
       e.preventDefault();
@@ -603,6 +609,7 @@ def plans_js():
       if (kind === 'register') pw.setCustomValidity(pw.value.length < 8 ? 'Use 8 or more characters.' : '');
       if (!f.checkValidity()) { f.reportValidity(); return; }
       var email = document.getElementById('plEmail').value.trim(), pass = pw.value;
+      var ex0 = document.getElementById('plExists'); if (ex0) ex0.hidden = true;
       btn.disabled = true; say(kind === 'register' ? 'Creating your account...' : 'Signing you in...');
       var call = kind === 'register'
         ? sb.auth.signUp({ email: email, password: pass, options: { emailRedirectTo: location.origin + ROOT + 'login/' } })
@@ -615,6 +622,16 @@ def plans_js():
           say(errText(r.error)); return;
         }
         if (r.data && r.data.session) { say(''); signedIn(r.data.session, true); return; }
+        // an email that already has an account: Supabase answers like a new sign-up (no error, for
+        // privacy) but with no identities; say so, and point to Sign in, Google and the reset link
+        if (kind === 'register' && r.data && r.data.user && Array.isArray(r.data.user.identities) && !r.data.user.identities.length) {
+          say('');
+          var ex = document.getElementById('plExists');
+          document.getElementById('plExistsTo').textContent = email;
+          document.getElementById('plExistsIn').href = withNext(ROOT + 'login/', n) + (n ? '&' : '?') + 'email=' + encodeURIComponent(email);
+          ex.hidden = false; document.getElementById('plExistsIn').focus();
+          return;
+        }
         // the project asks new members to confirm their email first
         say(''); openMail(email);
       }, function(err) { btn.disabled = false; say(errText(err)); });

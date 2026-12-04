@@ -424,6 +424,7 @@
                 function(err) { b.disabled = false; say(errText(err)); });
       });
     });
+    if (param('email')) document.getElementById('plEmail').value = param('email');
     var forgot = document.getElementById('plForgot');
     if (forgot) forgot.addEventListener('click', function(e) {
       e.preventDefault();
@@ -439,6 +440,7 @@
       if (kind === 'register') pw.setCustomValidity(pw.value.length < 8 ? 'Use 8 or more characters.' : '');
       if (!f.checkValidity()) { f.reportValidity(); return; }
       var email = document.getElementById('plEmail').value.trim(), pass = pw.value;
+      var ex0 = document.getElementById('plExists'); if (ex0) ex0.hidden = true;
       btn.disabled = true; say(kind === 'register' ? 'Creating your account...' : 'Signing you in...');
       var call = kind === 'register'
         ? sb.auth.signUp({ email: email, password: pass, options: { emailRedirectTo: location.origin + ROOT + 'login/' } })
@@ -451,6 +453,16 @@
           say(errText(r.error)); return;
         }
         if (r.data && r.data.session) { say(''); signedIn(r.data.session, true); return; }
+        // an email that already has an account: Supabase answers like a new sign-up (no error, for
+        // privacy) but with no identities; say so, and point to Sign in, Google and the reset link
+        if (kind === 'register' && r.data && r.data.user && Array.isArray(r.data.user.identities) && !r.data.user.identities.length) {
+          say('');
+          var ex = document.getElementById('plExists');
+          document.getElementById('plExistsTo').textContent = email;
+          document.getElementById('plExistsIn').href = withNext(ROOT + 'login/', n) + (n ? '&' : '?') + 'email=' + encodeURIComponent(email);
+          ex.hidden = false; document.getElementById('plExistsIn').focus();
+          return;
+        }
         // the project asks new members to confirm their email first
         say(''); openMail(email);
       }, function(err) { btn.disabled = false; say(errText(err)); });

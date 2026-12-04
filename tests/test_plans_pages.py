@@ -42,6 +42,9 @@ class PlansPagesTest(unittest.TestCase):
             self.assertIn('data-pl-oauth="google"', page)
             self.assertNotIn('Apple', page)
         self.assertIn('sb.auth.signInWithOAuth({ provider:', P.plans_js())
+        # an email that already has an account says so (Supabase hides it: no identities)
+        self.assertIn('id="plExists"', h)
+        self.assertIn('!r.data.user.identities.length', P.plans_js())
 
     def test_table_rows_and_marks(self):
         h = P.pricing_body()
