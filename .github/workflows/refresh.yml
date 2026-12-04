@@ -140,6 +140,9 @@ jobs:
           python3 scripts/hyphens.py
           python3 -m unittest tests.test_plain_hyphen
 
+      - name: IndexNow list (pages whose sitemap date changed this run)
+        run: python3 scripts/indexnow.py diff
+
       - name: Commit and push if anything changed
         run: |
           git config user.name "rtyb-bot"
@@ -189,3 +192,7 @@ jobs:
           # Pages is set to "Deploy from a branch" (main / root) in repo
           # settings -- see README -- so pushing index.html here is what
           # actually publishes it. No separate deploy step needed.
+
+      - name: IndexNow (tell Bing and the others which pages changed; never fails the run)
+        if: success()
+        run: python3 scripts/indexnow.py send

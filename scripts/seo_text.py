@@ -803,6 +803,41 @@ def team_pages(rels):
     return out
 
 
+# ------------------------------------------------------------------ Preview articles (Dec 4)
+PREVIEW_REL = re.compile(r'^([a-z0-9-]+)/preview/(?:(\d{4}-\d{2}-\d{2})/)?$')
+
+
+def preview_article(rel, page_html):
+    """A Preview page (today's or a dated one) as a NewsArticle, so Google can show it in article
+    results: headline and description from the page, the day from the address or its image card."""
+    m = PREVIEW_REL.match(rel)
+    if not m or m.group(1) in ('admin', 'assets'):
+        return None
+    day = m.group(2)
+    if not day:
+        im = re.search(r'assets/preview/(\d{4}-\d{2}-\d{2})/', page_html)
+        day = im.group(1) if im else None
+    t = re.search(r'<title>([^<]*)</title>', page_html)
+    d = re.search(r'<meta name="description" content="([^"]*)"', page_html)
+    h1 = re.search(r'<h1[^>]*>(.*?)</h1>', page_html, re.S)
+    if not day or not (h1 or t):
+        return None   # no piece yet ("Coming")
+    head = html.unescape(re.sub(r'<[^>]+>', '', h1.group(1) if h1 else t.group(1).split(' | ')[0])).strip()
+    site = seo_site()
+    art = {'@type': 'NewsArticle', 'headline': head[:110],
+           'datePublished': f'{day}T11:00:00-05:00',
+           'author': {'@type': 'Organization', 'name': 'Run To Your Bets', 'url': site},
+           'publisher': {'@type': 'Organization', 'name': 'Run To Your Bets',
+                         'logo': {'@type': 'ImageObject', 'url': site + 'assets/icons/icon-512.png'}},
+           'mainEntityOfPage': site + rel}
+    card = re.search(r'assets/preview/' + day + r'/([a-z0-9]+)\.png', page_html)
+    if card:
+        art['image'] = [f'{site}assets/preview/{day}/{card.group(1)}.png']
+    if d:
+        art['description'] = html.unescape(d.group(1))
+    return art
+
+
 # ------------------------------------------------------------------ apply
 
 class Pass:
@@ -851,6 +886,11 @@ class Pass:
                 page_html = set_updated(page_html, when)
             graph += faq_graph(body)
             graph += home_graph() if rel == '' else [crumbs(rel, sp)] if sp else []
+            art = preview_article(rel, page_html)
+            if art:
+                graph.insert(0, art)
+        elif PREVIEW_REL.match(rel) and preview_article(rel, page_html):   # a dated Preview: just the article
+            return page_html.replace('</head>', ld([preview_article(rel, page_html)]) + '</head>', 1)
         elif sp and pair_page(rel):   # its own title and description (scripts/h2h.py); the breadcrumb data
             return page_html.replace('</head>', ld([crumbs(rel, sp, self.h1s.get(rel, '').split(':')[0])]) + '</head>', 1)
         else:

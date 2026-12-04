@@ -481,6 +481,21 @@ def fetch_bytes(url):
         return r.read(LOGO_MAX_BYTES + 1)
 
 
+def shrink_logo(path, size=96):
+    """Logos show at 32px at most: keep them 96x96 (sharp on phones), optimized. Dec 4: a few were
+    256px and up to 81 KB, slowing every Odds page. Skipped quietly without Pillow or for SVGs."""
+    try:
+        from PIL import Image
+        with Image.open(path) as im:
+            if max(im.size) <= size:
+                return
+            im = im.convert('RGBA')
+            im.thumbnail((size, size), Image.LANCZOS)
+            im.save(path, optimize=True) if path.endswith('.png') else im.convert('RGB').save(path, quality=85, optimize=True)
+    except Exception:
+        pass
+
+
 def download_logos(sources, now, fetch=fetch_bytes):
     """Save each source's thumbnail when it's new or changed (by URL and
     modifiedOn), at most once a day. Returns how many were saved."""
@@ -517,6 +532,7 @@ def download_logos(sources, now, fetch=fetch_bytes):
                 os.remove(old)
         with open(path, 'wb') as f:
             f.write(data)
+        shrink_logo(path)
         man[sid] = {'name': src.get('name'), 'url': url, 'modified': src.get('modifiedOn'), 'file': f'{sid}.{ext}'}
         saved += 1
     man['_checked'] = now.isoformat(timespec='seconds')
