@@ -2745,6 +2745,12 @@
    "agree": 9,
    "align": "Aligned",
    "away": "utah",
+   "close": {
+    "line": 55.5,
+    "price": -106
+   },
+   "clv": -0.041,
+   "clv_line": 0.0,
    "date": "2026-12-03",
    "evidence": [
     "E1",
@@ -2804,6 +2810,12 @@
    "agree": 7,
    "align": "Aligned",
    "away": "utah",
+   "close": {
+    "line": 226.5,
+    "price": -105
+   },
+   "clv": -0.0116,
+   "clv_line": -2.0,
    "date": "2026-12-03",
    "evidence": [
     "E5",
@@ -3473,6 +3485,12 @@
    "agree": 5,
    "align": "Aligned",
    "away": "uc-riverside-highlanders",
+   "close": {
+    "line": 66.5,
+    "price": -105
+   },
+   "clv": -0.0227,
+   "clv_line": 0.0,
    "date": "2026-12-03",
    "evidence": [
     "E4",
@@ -7565,13 +7583,14 @@
    "sel": "lo",
    "sport": "nhl",
    "start": "2026-12-04T00:00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Under",
     "Hot",
     "Home Cooking"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "nhl|2026020448|game|ml|away": {
    "against": 0,
@@ -7617,12 +7636,13 @@
    "sel": "away",
    "sport": "nhl",
    "start": "2026-12-04T00:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.6711
   },
   "nhl|2026020450|1p|ml3|tie": {
    "against": 0,
@@ -7780,13 +7800,14 @@
    "sel": "home",
    "sport": "nhl",
    "start": "2026-12-04T00:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Hot",
     "Road Weary"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.625
   },
   "nhl|2026020451|game|ats|away": {
    "against": 1,
@@ -7833,13 +7854,14 @@
    "sel": "away",
    "sport": "nhl",
    "start": "2026-12-04T00:00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Plus",
     "Rider",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nhl|2026020452|1p|ml3|tie": {
    "against": 0,
@@ -8219,6 +8241,11 @@
    "agree": 4,
    "align": "Mixed",
    "away": "DAL",
+   "close": {
+    "line": null,
+    "price": 180
+   },
+   "clv": -0.0202,
    "date": "2026-12-03",
    "evidence": [
     "E1",
@@ -8264,6 +8291,12 @@
    "agree": 4,
    "align": "Aligned",
    "away": "DAL",
+   "close": {
+    "line": 1.5,
+    "price": -135
+   },
+   "clv": 0.0189,
+   "clv_line": 0.0,
    "date": "2026-12-03",
    "evidence": [
     "E1",
@@ -8312,6 +8345,11 @@
    "agree": 4,
    "align": "Mixed",
    "away": "DAL",
+   "close": {
+    "line": null,
+    "price": -208
+   },
+   "clv": 0.039,
    "date": "2026-12-03",
    "evidence": [
     "E5",
@@ -8358,6 +8396,12 @@
    "agree": 7,
    "align": "Mixed",
    "away": "UTA",
+   "close": {
+    "line": 1.5,
+    "price": -140
+   },
+   "clv": 0.0089,
+   "clv_line": 0.0,
    "date": "2026-12-03",
    "evidence": [
     "E1",
@@ -8412,6 +8456,11 @@
    "agree": 3,
    "align": "Mixed",
    "away": "MIN",
+   "close": {
+    "line": null,
+    "price": -135
+   },
+   "clv": 0.0,
    "date": "2026-12-03",
    "evidence": [
     "E1",
