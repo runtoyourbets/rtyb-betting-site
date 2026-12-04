@@ -128,7 +128,7 @@
    },
    {
     "label": "NCAAB · Rider at Canisius · 7:00 PM ET",
-    "trends": 9,
+    "trends": 8,
     "value": "ncaab:401920281"
    },
    {
@@ -324,7 +324,7 @@
    },
    {
     "label": "Rider at Canisius · 7:00 PM ET",
-    "trends": 9,
+    "trends": 8,
     "value": "ncaab:401920281"
    },
    {
@@ -364,7 +364,7 @@
    }
   ],
   "lead": "ncaab:401924797",
-  "motd": "ncaab:401920281"
+  "motd": "ncaab:401924797"
  },
  "ncaaf": {
   "codes": [

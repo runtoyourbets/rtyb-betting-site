@@ -9045,6 +9045,50 @@
    ],
    "tier": "B"
   },
+  "nhl|2026020461|1p|ml|home": {
+   "against": 0,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "CHI",
+   "date": "2026-12-04",
+   "evidence": [
+    "E5",
+    "E6",
+    "E9"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "2026020461",
+   "home": "STL",
+   "id": "nhl|2026020461|1p|ml|home",
+   "line": null,
+   "lines": [
+    "League: Fade big underdogs 76% (28-9) +4.66u",
+    "CHI 1P ml, Away 3-9-2",
+    "CHI 1P 7-12 with Knight in goal"
+   ],
+   "mkt": "ml",
+   "net": 4,
+   "other": null,
+   "pick": "STL 1P ML",
+   "posted": "2026-12-04T07:09Z",
+   "price": -185,
+   "says": [
+    "League trend: fading big underdogs is 28-9 (76%) this season.",
+    "CHI has won the 1st period in just 3 of 12 on the road.",
+    "With Knight in goal, CHI is 7-12 in 1st periods."
+   ],
+   "seg": "1p",
+   "sel": "home",
+   "sport": "nhl",
+   "start": "2026-12-05T01:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Road Weary"
+   ],
+   "tier": "B"
+  },
   "nhl|2026020461|1p|total|hi": {
    "against": 0,
    "agree": 3,
