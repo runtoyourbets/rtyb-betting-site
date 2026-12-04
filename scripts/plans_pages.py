@@ -121,6 +121,29 @@ def register_body():
       <span class="pl-up-go">See plans &rarr;</span>
     </a>
   </div>
+</div>
+{mail_modal()}'''
+
+
+# "Check your email" (Dec 4, Chris: the one-line note was easy to miss): a popup after sign-up,
+# and on Sign in when the account isn't confirmed yet. Open-your-inbox button, Resend, Change email.
+MAIL_ICON = ('<svg class="pl-mail-i" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+             'stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+             '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>')
+
+
+def mail_modal():
+    return f'''<div class="pl-co pl-mail" id="plMail" role="dialog" aria-modal="true" aria-labelledby="plMailT" hidden>
+  <div class="pl-co-card pl-mail-card">
+    {MAIL_ICON}
+    <h2 class="pl-co-t" id="plMailT">Check your email</h2>
+    <p class="pl-mail-p">We sent a link to <strong id="plMailTo">your email</strong>. Tap it to confirm your account, and you&rsquo;re in.</p>
+    <p class="pl-mail-s">It can take a minute. Not there? Check Spam or Promotions.</p>
+    <a class="pl-btn pl-btn-free pl-btn-block" id="plMailOpen" href="#" target="_blank" rel="noopener" hidden>Open Gmail</a>
+    <button type="button" class="pl-btn pl-btn-ghost pl-btn-block" id="plMailResend">Resend the email</button>
+    <p class="pl-mail-s pl-mail-msg" id="plMailMsg" role="status" aria-live="polite"></p>
+    <button type="button" class="pl-mail-x" data-pl-mail-x>Use a different email</button>
+  </div>
 </div>'''
 
 
@@ -145,7 +168,8 @@ def login_body():
       <p class="pl-alt">New here? <a href="../register/" data-pl-next>Create a free account</a></p>
     </form>
   </div>
-</div>'''
+</div>
+{mail_modal()}'''
 
 
 # ------------------------------------------------------------------- /account/
@@ -508,6 +532,36 @@ def plans_js():
       if (A.getState() !== 'guest') A.setState('guest');   // an old test account on this browser: not a real one
     });
     pw.addEventListener('input', function() { this.setCustomValidity(''); });
+    // the "Check your email" popup
+    var mail = document.getElementById('plMail'), mailTo = '';
+    var INBOX = { 'gmail.com': ['Open Gmail', 'https://mail.google.com/mail/u/0/#search/from%3Aruntoyourbets.com'],
+      'googlemail.com': ['Open Gmail', 'https://mail.google.com/'], 'yahoo.com': ['Open Yahoo Mail', 'https://mail.yahoo.com/'],
+      'outlook.com': ['Open Outlook', 'https://outlook.live.com/mail/'], 'hotmail.com': ['Open Outlook', 'https://outlook.live.com/mail/'],
+      'live.com': ['Open Outlook', 'https://outlook.live.com/mail/'], 'icloud.com': ['Open iCloud Mail', 'https://www.icloud.com/mail/'],
+      'me.com': ['Open iCloud Mail', 'https://www.icloud.com/mail/'], 'aol.com': ['Open AOL Mail', 'https://mail.aol.com/'] };
+    function openMail(em) {
+      mailTo = em;
+      document.getElementById('plMailTo').textContent = em;
+      document.getElementById('plMailMsg').textContent = '';
+      var box = INBOX[(em.split('@')[1] || '').toLowerCase()], open = document.getElementById('plMailOpen');
+      if (box) { open.textContent = box[0]; open.href = box[1]; }
+      open.hidden = !box; open.style.display = box ? '' : 'none';
+      mail.hidden = false;
+      (box ? open : document.getElementById('plMailResend')).focus();
+    }
+    function closeMail() { mail.hidden = true; var em = document.getElementById('plEmail'); em.focus(); em.select(); }
+    mail.addEventListener('click', function(e) {
+      if (e.target === mail || e.target.closest('[data-pl-mail-x]')) closeMail();
+    });
+    document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && !mail.hidden) closeMail(); });
+    document.getElementById('plMailResend').addEventListener('click', function() {
+      var b = this, m = document.getElementById('plMailMsg');
+      b.disabled = true; m.textContent = 'Sending...';
+      sb.auth.resend({ type: 'signup', email: mailTo, options: { emailRedirectTo: location.origin + ROOT + 'login/' } }).then(function(r) {
+        m.textContent = r.error ? errText(r.error) : 'Sent again. Give it a minute.';
+        setTimeout(function() { b.disabled = false; }, 30000);   // one resend every 30 seconds
+      }, function(err) { m.textContent = errText(err); b.disabled = false; });
+    });
     var forgot = document.getElementById('plForgot');
     if (forgot) forgot.addEventListener('click', function(e) {
       e.preventDefault();
@@ -529,10 +583,14 @@ def plans_js():
         : sb.auth.signInWithPassword({ email: email, password: pass });
       call.then(function(r) {
         btn.disabled = false;
-        if (r.error) { say(errText(r.error)); return; }
+        if (r.error) {
+          // signing in before confirming: the same popup, with Resend
+          if (kind === 'login' && /not confirmed/i.test(r.error.message || '')) { say(''); openMail(email); return; }
+          say(errText(r.error)); return;
+        }
         if (r.data && r.data.session) { say(''); signedIn(r.data.session, true); return; }
         // the project asks new members to confirm their email first
-        say('Almost done: we sent a link to ' + email + '. Open it to confirm your account, then sign in.');
+        say(''); openMail(email);
       }, function(err) { btn.disabled = false; say(errText(err)); });
     });
     return;

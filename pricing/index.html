@@ -1,4 +1,4 @@
-<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><script>(function(){var t='dark';try{if(localStorage.getItem('rtyb-theme')==='light'&&(localStorage.getItem('rtyb-user')||/[?&]user=/.test(location.search)))t='light';}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Premium Plans and Pricing | Run To Your Bets</title><meta name="description" content="Run To Your Bets Premium: every pick, trend and streak in every sport, plus Due Factor, Day of Week stats and season archives. Monthly or yearly."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Source+Sans+3:wght@400;500;600&display=swap"><link rel="stylesheet" href="../assets/site.css"><!--seo--><meta property="og:type" content="website"><meta property="og:site_name" content="Run To Your Bets"><meta property="og:title" content="Premium Plans and Pricing | Run To Your Bets"><meta property="og:description" content="Run To Your Bets Premium: every pick, trend and streak in every sport, plus Due Factor, Day of Week stats and season archives. Monthly or yearly."><meta property="og:url" content="https://runtoyourbets.com/pricing/"><meta property="og:image" content="https://runtoyourbets.com/assets/share/home.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://runtoyourbets.com/assets/share/home.jpg"><link rel="canonical" href="https://runtoyourbets.com/pricing/"><script type="text/javascript" async src="https://subscribe-forms.beehiiv.com/attribution.js"></script><script>
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><script>(function(){var t='dark';try{if(localStorage.getItem('rtyb-theme')==='light'&&(localStorage.getItem('rtyb-user')||/[?&]user=/.test(location.search)))t='light';}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Premium Plans and Pricing | Run To Your Bets</title><meta name="description" content="Run To Your Bets Premium: every pick, trend and streak in every sport, plus Due Factor, Day of Week stats and season archives. Monthly or yearly."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Source+Sans+3:wght@400;500;600&display=swap"><link rel="stylesheet" href="../assets/site.css"><!--seo--><link rel="icon" href="https://runtoyourbets.com/favicon.ico" sizes="48x48"><link rel="icon" href="https://runtoyourbets.com/assets/icons/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="https://runtoyourbets.com/assets/icons/apple-touch-icon.png"><link rel="manifest" href="https://runtoyourbets.com/site.webmanifest"><meta property="og:type" content="website"><meta property="og:site_name" content="Run To Your Bets"><meta property="og:title" content="Premium Plans and Pricing | Run To Your Bets"><meta property="og:description" content="Run To Your Bets Premium: every pick, trend and streak in every sport, plus Due Factor, Day of Week stats and season archives. Monthly or yearly."><meta property="og:url" content="https://runtoyourbets.com/pricing/"><meta property="og:image" content="https://runtoyourbets.com/assets/share/home.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://runtoyourbets.com/assets/share/home.jpg"><link rel="canonical" href="https://runtoyourbets.com/pricing/"><script type="text/javascript" async src="https://subscribe-forms.beehiiv.com/attribution.js"></script><script>
 (function() {
   var KEY = 'rtyb-tab', COOKIE = 'bhv_472a073a-28e9-4b25-9c4e-ff1a9bfe239d_subscribed=';
   function signedUp() {
@@ -18,6 +18,17 @@
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply); else apply();
   }
 })();
+</script><!--
+  Analytics snippet for every page of the site: the build adds it to the <head> of
+  every page. Google Analytics 4 (Dec 4, 2026): account "Run To Your Bets", web stream
+  runtoyourbets.com, Measurement ID G-RNCMC2241C.
+-->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RNCMC2241C"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-RNCMC2241C');
 </script><!--/seo--></head><body class="home">
 <header class="hn">
   <div class="hn-inner">
@@ -361,6 +372,36 @@
       if (A.getState() !== 'guest') A.setState('guest');   // an old test account on this browser: not a real one
     });
     pw.addEventListener('input', function() { this.setCustomValidity(''); });
+    // the "Check your email" popup
+    var mail = document.getElementById('plMail'), mailTo = '';
+    var INBOX = { 'gmail.com': ['Open Gmail', 'https://mail.google.com/mail/u/0/#search/from%3Aruntoyourbets.com'],
+      'googlemail.com': ['Open Gmail', 'https://mail.google.com/'], 'yahoo.com': ['Open Yahoo Mail', 'https://mail.yahoo.com/'],
+      'outlook.com': ['Open Outlook', 'https://outlook.live.com/mail/'], 'hotmail.com': ['Open Outlook', 'https://outlook.live.com/mail/'],
+      'live.com': ['Open Outlook', 'https://outlook.live.com/mail/'], 'icloud.com': ['Open iCloud Mail', 'https://www.icloud.com/mail/'],
+      'me.com': ['Open iCloud Mail', 'https://www.icloud.com/mail/'], 'aol.com': ['Open AOL Mail', 'https://mail.aol.com/'] };
+    function openMail(em) {
+      mailTo = em;
+      document.getElementById('plMailTo').textContent = em;
+      document.getElementById('plMailMsg').textContent = '';
+      var box = INBOX[(em.split('@')[1] || '').toLowerCase()], open = document.getElementById('plMailOpen');
+      if (box) { open.textContent = box[0]; open.href = box[1]; }
+      open.hidden = !box; open.style.display = box ? '' : 'none';
+      mail.hidden = false;
+      (box ? open : document.getElementById('plMailResend')).focus();
+    }
+    function closeMail() { mail.hidden = true; var em = document.getElementById('plEmail'); em.focus(); em.select(); }
+    mail.addEventListener('click', function(e) {
+      if (e.target === mail || e.target.closest('[data-pl-mail-x]')) closeMail();
+    });
+    document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && !mail.hidden) closeMail(); });
+    document.getElementById('plMailResend').addEventListener('click', function() {
+      var b = this, m = document.getElementById('plMailMsg');
+      b.disabled = true; m.textContent = 'Sending...';
+      sb.auth.resend({ type: 'signup', email: mailTo, options: { emailRedirectTo: location.origin + ROOT + 'login/' } }).then(function(r) {
+        m.textContent = r.error ? errText(r.error) : 'Sent again. Give it a minute.';
+        setTimeout(function() { b.disabled = false; }, 30000);   // one resend every 30 seconds
+      }, function(err) { m.textContent = errText(err); b.disabled = false; });
+    });
     var forgot = document.getElementById('plForgot');
     if (forgot) forgot.addEventListener('click', function(e) {
       e.preventDefault();
@@ -382,10 +423,14 @@
         : sb.auth.signInWithPassword({ email: email, password: pass });
       call.then(function(r) {
         btn.disabled = false;
-        if (r.error) { say(errText(r.error)); return; }
+        if (r.error) {
+          // signing in before confirming: the same popup, with Resend
+          if (kind === 'login' && /not confirmed/i.test(r.error.message || '')) { say(''); openMail(email); return; }
+          say(errText(r.error)); return;
+        }
         if (r.data && r.data.session) { say(''); signedIn(r.data.session, true); return; }
         // the project asks new members to confirm their email first
-        say('Almost done: we sent a link to ' + email + '. Open it to confirm your account, then sign in.');
+        say(''); openMail(email);
       }, function(err) { btn.disabled = false; say(errText(err)); });
     });
     return;
