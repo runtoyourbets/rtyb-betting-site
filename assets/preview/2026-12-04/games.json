@@ -93,7 +93,7 @@
    },
    {
     "label": "NBA · Philadelphia 76ers at Atlanta Hawks · 7:00 PM ET",
-    "trends": 14,
+    "trends": 13,
     "value": "nba:401909450"
    },
    {
@@ -133,7 +133,7 @@
    },
    {
     "label": "NCAAB · Sacred Heart at Marist · 7:00 PM ET",
-    "trends": 9,
+    "trends": 10,
     "value": "ncaab:401924797"
    },
    {
@@ -220,7 +220,7 @@
   "games": [
    {
     "label": "Philadelphia 76ers at Atlanta Hawks · 7:00 PM ET",
-    "trends": 14,
+    "trends": 13,
     "value": "nba:401909450"
    },
    {
@@ -329,7 +329,7 @@
    },
    {
     "label": "Sacred Heart at Marist · 7:00 PM ET",
-    "trends": 9,
+    "trends": 10,
     "value": "ncaab:401924797"
    },
    {
