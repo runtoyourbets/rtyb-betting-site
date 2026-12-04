@@ -4448,8 +4448,45 @@ __THEME_HEAD__
   .pl a:not(.pl-btn):not(.pl-up), .pl-co a { color: var(--free-text); }
   /* register: copy left, form right; stacked on phones */
   .pl-reg { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 56px; align-items: center; }
-  .pl-acct { align-items: start; }
-  .pl-acct .pl-reg-side { display: grid; gap: 16px; }   /* /account/: Profile, Plan & billing, Password stacked */
+  /* /account/ (Dec 4, Chris: tighter): one column. Plan card first (plan, price, renewal, card,
+     upgrade / cancel), then Profile, Change password (folded), Sign out */
+  .ac { max-width: 520px; display: grid; gap: 14px; padding-top: 36px; }
+  .ac-head { margin-bottom: 4px; }
+  .ac-head .pl-h1 { margin: 0 0 6px; font-size: var(--fs-title); }
+  .ac-hi { margin: 0; color: var(--text-muted); font-family: var(--ff-body); font-size: var(--fs-body); }
+  .ac-card { padding: var(--card-pad-y) var(--card-pad-x); border: 1px solid var(--card-border); border-radius: var(--card-radius); background: var(--panel); }
+  .ac-plan-prem { border-color: var(--gold); background: var(--prem-card); }
+  .ac-plan-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .ac-t { margin: 0; color: var(--text-muted); font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); letter-spacing: var(--ls-label); text-transform: uppercase; }
+  .ac-tag { padding: 3px 10px; border-radius: 999px; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); letter-spacing: var(--ls-label); text-transform: uppercase; }
+  .ac-tag-free { border: 1px solid var(--free); color: var(--free-text); }
+  .ac-tag-prem { background: var(--gold); color: var(--on-gold); }
+  .ac-price { display: flex; align-items: baseline; gap: 4px; margin: 10px 0 4px; }
+  .ac-amt { color: var(--text); font-family: var(--ff-display); font-size: var(--fs-pl-h2); font-weight: var(--fw-title); line-height: 1; }
+  .ac-per { color: var(--text-muted); font-family: var(--ff-body); font-size: var(--fs-price); }
+  .ac-rows { margin: 8px 0 0; }
+  .ac-row { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-top: 1px solid var(--border-soft); font-family: var(--ff-body); font-size: var(--fs-body); }
+  .ac-row[hidden] { display: none; }
+  .ac-row dt { color: var(--text-muted); }
+  .ac-row dd { margin: 0; color: var(--text); text-align: right; overflow-wrap: anywhere; }
+  .ac-warn { margin: 10px 0 0; padding: 9px 12px; border: 1px solid var(--push); border-radius: 10px; background: var(--push-dim); color: var(--text); font-family: var(--ff-body); font-size: var(--fs-price); line-height: 1.45; }
+  .ac-acts { display: grid; gap: 8px; margin-top: 14px; }
+  .ac-acts .pl-btn { min-height: 46px; }
+  .ac-sub { margin: 0; color: var(--text-muted); font-family: var(--ff-body); font-size: var(--fs-price); text-align: center; }
+  .ac-links { display: flex; justify-content: space-between; gap: 12px; }
+  .ac-link { min-height: 40px; padding: 0; border: 0; background: none; color: var(--free-text); font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-team); cursor: pointer; }
+  .ac-link:hover { text-decoration: underline; }
+  .ac-link:disabled { cursor: default; opacity: 0.6; }
+  .ac-link-quiet { color: var(--text-muted); }
+  .ac-l { display: block; margin: 14px 0 6px; color: var(--text-muted); font-family: var(--ff-body); font-size: var(--fs-price); }
+  .ac-inline { display: flex; gap: 8px; }
+  .ac-inline .pl-in { margin: 0; min-height: 44px; }
+  .ac-inline .pl-btn { flex: none; min-height: 44px; padding: 0 18px; }
+  .ac-msg { margin: 8px 0 0; color: var(--text-muted); font-family: var(--ff-body); font-size: var(--fs-price); }
+  .ac-pass summary { display: flex; align-items: center; justify-content: space-between; min-height: 24px; cursor: pointer; list-style: none; }
+  .ac-pass summary::-webkit-details-marker { display: none; }
+  .ac-pass[open] .pl-q-i::after { display: none; }
+  .ac > .pl-btn-ghost { min-height: 44px; }
   .pl-checks { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; }
   .pl-checks li { display: flex; align-items: center; gap: 12px; color: var(--text); font-family: var(--ff-body); font-size: var(--fs-pl-check); font-weight: var(--fw-team); }
   .pl-checks .pl-ck { color: var(--free-text); flex: none; }

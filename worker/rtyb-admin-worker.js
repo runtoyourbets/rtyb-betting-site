@@ -68,6 +68,10 @@
  *   /members/list       body: {} -- every account in Supabase's profiles table (plan, billing, name,
  *                        state, dates) plus last sign-in from Supabase Auth; read-only (the Members tab)
  *
+ * Members' account page (Dec 4; the member's Supabase access token as "Authorization: Bearer", no admin secret):
+ *   /account/summary   plan, price, renewal date, cancel-at-period-end and card, live from Stripe
+ *   /account/portal     body: {flow: manage|cancel|switch, return_url} -- a Stripe portal link for that member
+ *
  * Stripe (Dec 3; no admin secret -- Stripe signs the request instead):
  *   POST /stripe/webhook  Stripe's events for the Premium Payment Links. Checks the Stripe-Signature
  *                        header with the STRIPE_WEBHOOK_SECRET secret, then updates the member's row in
@@ -82,7 +86,7 @@ const BRANCH = "main";
 
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*", // tighten to your site's origin once it has a custom domain, if you want
-  "Access-Control-Allow-Headers": "Content-Type, X-Admin-Secret",
+  "Access-Control-Allow-Headers": "Content-Type, X-Admin-Secret, Authorization",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
 
@@ -931,6 +935,103 @@ async function listMembers(env) {
   return { ok: true, members, note: authNote };
 }
 
+
+// --- Members' own account (the /account/ page; no admin secret -- the member's Supabase sign-in) ---
+// POST /account/summary  {}                      -> the member's plan, price, renewal and card, live from Stripe
+// POST /account/portal   {flow: "manage"|"cancel"|"switch", return_url}
+//                                                -> a Stripe customer-portal link for that member, opened on the
+//                                                   cancel or switch-plan screen (no separate Stripe sign-in)
+const RETURN_HOSTS = ["runtoyourbets.com", "www.runtoyourbets.com", "runtoyourbets.github.io"];
+
+async function memberFromToken(env, request) {
+  const m = /^Bearer\s+(.+)$/i.exec(request.headers.get("Authorization") || "");
+  if (!m || !env.SUPABASE_SECRET_KEY) return null;
+  const r = await fetch(`${SUPABASE_URL}/auth/v1/user`, { headers: { "apikey": sbKey(env), "Authorization": `Bearer ${m[1]}` } });
+  if (!r.ok) return null;
+  const u = await r.json();
+  return u && UUID_RE.test(u.id || "") ? u : null;
+}
+
+async function profileOf(env, id) {
+  const r = await fetch(`${SUPABASE_URL}/rest/v1/profiles?select=*&id=eq.${id}`, { headers: { "apikey": sbKey(env) } });
+  if (!r.ok) throw new Error(`Supabase ${r.status}`);
+  return (await r.json())[0] || null;
+}
+
+async function stripe(env, method, path, form) {
+  const body = form ? new URLSearchParams(form).toString() : undefined;
+  const r = await fetch(`https://api.stripe.com/v1/${path}`, {
+    method,
+    headers: { "Authorization": `Bearer ${String(env.STRIPE_SECRET_KEY || "").replace(/\s+/g, "")}`,
+      ...(body ? { "Content-Type": "application/x-www-form-urlencoded" } : {}) },
+    body,
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(`Stripe ${r.status}: ${(j.error && j.error.message) || ""}`.slice(0, 200));
+  return j;
+}
+
+// The subscription as the account page shows it
+function subSummary(sub) {
+  const item = sub.items && sub.items.data && sub.items.data[0];
+  const price = item && item.price;
+  const end = (item && item.current_period_end) || sub.current_period_end;
+  const pm = sub.default_payment_method && typeof sub.default_payment_method === "object" ? sub.default_payment_method : null;
+  return {
+    status: sub.status || null,
+    interval: (price && price.recurring && price.recurring.interval) || null,
+    amount: price && Number.isFinite(price.unit_amount) ? price.unit_amount / 100 : null,
+    current_period_end: end ? new Date(end * 1000).toISOString() : null,
+    cancel_at_period_end: !!(sub.cancel_at_period_end || sub.cancel_at),
+    card: pm && pm.card ? { brand: pm.card.brand || "", last4: pm.card.last4 || "" } : null,
+  };
+}
+
+async function accountRoute(request, env, path) {
+  const user = await memberFromToken(env, request);
+  if (!user) return json({ ok: false, error: "Sign in again" }, 401);
+  let body = {};
+  try { body = await request.json(); } catch { body = {}; }
+  const p = await profileOf(env, user.id);
+  if (!p) return json({ ok: false, error: "No profile yet" }, 404);
+  if (path === "/account/summary") {
+    let sub = null;
+    if (p.stripe_subscription_id && env.STRIPE_SECRET_KEY) {
+      try {
+        sub = subSummary(await stripe(env, "GET",
+          `subscriptions/${encodeURIComponent(p.stripe_subscription_id)}?expand[]=default_payment_method`));
+      } catch (e) { console.log(`account: ${e.message}`); }
+    }
+    return json({ ok: true, plan: p.plan || "free", billing_interval: p.billing_interval || null,
+      current_period_end: p.current_period_end || null, subscription_status: p.subscription_status || null,
+      has_billing: !!p.stripe_customer_id, sub });
+  }
+  // /account/portal
+  if (!p.stripe_customer_id || !env.STRIPE_SECRET_KEY) return json({ ok: false, error: "No billing account yet" }, 404);
+  let ret;
+  try { ret = new URL(String(body.return_url || "")); } catch { ret = null; }
+  if (!ret || ret.protocol !== "https:" || !RETURN_HOSTS.includes(ret.hostname)) ret = new URL("https://runtoyourbets.com/account/");
+  const form = { customer: p.stripe_customer_id, return_url: ret.toString() };
+  const sid = p.stripe_subscription_id;
+  if (sid && body.flow === "cancel") {
+    Object.assign(form, { "flow_data[type]": "subscription_cancel", "flow_data[subscription_cancel][subscription]": sid,
+      "flow_data[after_completion][type]": "redirect", "flow_data[after_completion][redirect][return_url]": ret.toString() });
+  } else if (sid && body.flow === "switch") {
+    Object.assign(form, { "flow_data[type]": "subscription_update", "flow_data[subscription_update][subscription]": sid });
+  }
+  try {
+    return json({ ok: true, url: (await stripe(env, "POST", "billing_portal/sessions", form)).url });
+  } catch (e) {
+    console.log(`account portal (${body.flow || "manage"}): ${e.message}`);
+    if (!form["flow_data[type]"]) return json({ ok: false, error: "Billing is unavailable right now" }, 502);
+    // the portal may not allow that flow (Stripe settings): open the main billing page instead
+    try {
+      return json({ ok: true, url: (await stripe(env, "POST", "billing_portal/sessions",
+        { customer: p.stripe_customer_id, return_url: ret.toString() })).url, fallback: true });
+    } catch (e2) { return json({ ok: false, error: "Billing is unavailable right now" }, 502); }
+  }
+}
+
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const ACTIVE = ["active", "trialing", "past_due"];   // past_due: Stripe is still retrying the card
 
@@ -961,14 +1062,22 @@ async function stripeWebhook(request, env) {
         subscription_status: "active",
         billing_interval: o.amount_total >= 5000 ? "year" : "month",   // $99.99 yearly, $9.99 monthly
       };
+      if (o.subscription && env.STRIPE_SECRET_KEY) {   // the renewal date and plan from the subscription itself
+        try {
+          const s2 = subSummary(await stripe(env, "GET", `subscriptions/${encodeURIComponent(o.subscription)}`));
+          if (s2.current_period_end) fields.current_period_end = s2.current_period_end;
+          if (s2.interval === "month" || s2.interval === "year") fields.billing_interval = s2.interval;
+        } catch (e) { console.log(`stripe: checkout ${o.id} subscription lookup: ${e.message}`); }
+      }
       const ref = o.client_reference_id || "";
       const email = ((o.customer_details && o.customer_details.email) || o.customer_email || "").toLowerCase();
       let n = UUID_RE.test(ref) ? await updateProfiles(env, `id=eq.${ref}`, fields) : 0;
       if (!n && email) n = await updateProfiles(env, `email=ilike.${encodeURIComponent(email)}`, fields);
       console.log(`stripe: checkout ${o.id} -> ${n} profile(s) premium`);
       if (!n) console.log(`stripe: no member for checkout ${o.id} (ref ${ref || "-"}, ${email || "no email"})`);
-    } else if (event.type === "customer.subscription.updated" || event.type === "customer.subscription.deleted") {
-      const live = event.type === "customer.subscription.updated" && ACTIVE.includes(o.status);
+    } else if (event.type === "customer.subscription.created" || event.type === "customer.subscription.updated" ||
+               event.type === "customer.subscription.deleted") {
+      const live = event.type !== "customer.subscription.deleted" && ACTIVE.includes(o.status);
       const item = o.items && o.items.data && o.items.data[0];
       const end = (item && item.current_period_end) || o.current_period_end;
       const fields = {
@@ -1021,6 +1130,14 @@ export default {
     }
     // Stripe signs its own requests (no admin secret)
     if (new URL(request.url).pathname === "/stripe/webhook") return stripeWebhook(request, env);
+    // a member's own account page (their Supabase sign-in, no admin secret)
+    {
+      const path = new URL(request.url).pathname;
+      if (path === "/account/summary" || path === "/account/portal") {
+        try { return await accountRoute(request, env, path); }
+        catch (e) { console.log(`account: ${e.message}`); return json({ ok: false, error: "Account is unavailable right now" }, 502); }
+      }
+    }
 
     const providedSecret = request.headers.get("X-Admin-Secret") || "";
     if (!env.ADMIN_SECRET || providedSecret !== env.ADMIN_SECRET) {

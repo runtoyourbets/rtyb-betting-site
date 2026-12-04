@@ -277,12 +277,12 @@
         <div class="mb-totals" id="mbTotals"></div>
         <div class="mb-filters">
           <div class="seg-tabs" id="mbPlan" style="margin-top:0"><button type="button" data-plan="" aria-pressed="true">All</button><button type="button" data-plan="premium" aria-pressed="false">Premium</button><button type="button" data-plan="free" aria-pressed="false">Free</button></div>
-          <input type="text" id="mbSearch" placeholder="Search name, email or state" aria-label="Search members">
+          <input type="text" id="mbSearch" placeholder="Search name or email" aria-label="Search members">
         </div>
         <p class="status" id="mbStatus"></p>
         <div class="mb-scroll"><table id="mbTable"><thead><tr>
-          <th data-sort="name">Member</th><th data-sort="state">State</th><th data-sort="plan">Plan</th><th data-sort="renews">Renews</th><th data-sort="joined">Joined</th><th data-sort="seen">Last sign-in</th>
-        </tr></thead><tbody id="mbBody"><tr><td colspan="6" class="empty">Loading&hellip;</td></tr></tbody></table></div>
+          <th data-sort="name">Member</th><th data-sort="plan">Plan</th><th data-sort="renews">Renews</th><th data-sort="joined">Joined</th><th data-sort="seen">Last sign-in</th>
+        </tr></thead><tbody id="mbBody"><tr><td colspan="5" class="empty">Loading&hellip;</td></tr></tbody></table></div>
         <p class="note" id="mbNote"></p>
       </div>
     </div>
@@ -2684,7 +2684,7 @@
       if (MB.plan === 'premium' && !mbPrem(r)) return false;
       if (MB.plan === 'free' && mbPrem(r)) return false;
       if (!q) return true;
-      return [r.full_name, r.email, r.state].some(function(x) { return x && String(x).toLowerCase().indexOf(q) >= 0; });
+      return [r.full_name, r.email].some(function(x) { return x && String(x).toLowerCase().indexOf(q) >= 0; });
     }).sort(function(a, b) {
       var x = mbKey(a, MB.sort), y = mbKey(b, MB.sort);
       return x < y ? -MB.dir : x > y ? MB.dir : 0;
@@ -2713,7 +2713,7 @@
       th.textContent = th.textContent.replace(/ [▲▼]$/, '') + (on ? (MB.dir > 0 ? ' ▲' : ' ▼') : '');
     });
     var body = document.getElementById('mbBody');
-    if (!rows.length) { body.innerHTML = '<tr><td colspan="6" class="empty">' + (MB.rows.length ? 'No members match.' : 'No members yet.') + '</td></tr>'; return; }
+    if (!rows.length) { body.innerHTML = '<tr><td colspan="5" class="empty">' + (MB.rows.length ? 'No members match.' : 'No members yet.') + '</td></tr>'; return; }
     body.innerHTML = rows.map(function(r) {
       var plan = mbPrem(r)
         ? '<span class="mb-chip prem">Premium</span> ' + (r.billing_interval === 'year' ? 'Yearly $' + MB_PRICE.year : 'Monthly $' + MB_PRICE.month)
@@ -2722,7 +2722,7 @@
       if (st && st !== 'active' && st !== 'trialing') plan += ' <span class="mb-chip warn">' + escapeHtml(st.replace(/_/g, ' ')) + '</span>';
       var who = r.full_name ? escapeHtml(r.full_name) + '<span class="mb-email">' + escapeHtml(r.email || '') + '</span>' : escapeHtml(r.email || '-');
       if (r.confirmed === false) who += '<span class="mb-email">Email not confirmed</span>';
-      return '<tr><td class="mb-who">' + who + '</td><td>' + escapeHtml(r.state || '-') + '</td><td>' + plan + '</td><td>' +
+      return '<tr><td class="mb-who">' + who + '</td><td>' + plan + '</td><td>' +
         (mbPrem(r) ? mbDate(r.current_period_end) : '-') + '</td><td>' + mbDate(r.created_at) + '</td><td>' + mbAgo(r.last_sign_in_at) + '</td></tr>';
     }).join('');
     var st = document.getElementById('mbStatus');
@@ -2736,11 +2736,11 @@
       mbRender();
     }).catch(function() {
       if (/Unknown endpoint/.test(st.textContent)) st.textContent = 'The Worker doesn’t have the Members list yet: deploy the latest worker/rtyb-admin-worker.js (cd worker && npx wrangler deploy), then Reload.';
-      document.getElementById('mbBody').innerHTML = '<tr><td colspan="6" class="empty">Couldn’t load members.</td></tr>';
+      document.getElementById('mbBody').innerHTML = '<tr><td colspan="5" class="empty">Couldn’t load members.</td></tr>';
     });
   }
   function mbCsv() {
-    var cols = ['full_name', 'email', 'state', 'plan', 'billing_interval', 'subscription_status', 'current_period_end', 'created_at', 'last_sign_in_at'];
+    var cols = ['full_name', 'email', 'plan', 'billing_interval', 'subscription_status', 'current_period_end', 'created_at', 'last_sign_in_at'];
     var q = function(v) { v = v == null ? '' : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
     var text = cols.join(',') + '\n' + mbShown().map(function(r) { return cols.map(function(c) { return q(r[c]); }).join(','); }).join('\n') + '\n';
     var a = document.createElement('a');

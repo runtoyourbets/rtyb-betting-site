@@ -76,13 +76,21 @@ class PlansPagesTest(unittest.TestCase):
 
     def test_account_page(self):
         h = P.account_body()
-        for i in ('acEmail', 'acPlan', 'billing', 'acPortal', 'acPass', 'acOut'):
+        for i in ('acEmail', 'acTag', 'acAmt', 'acRenew', 'billing', 'acPortal', 'acCancel', 'acSwitch', 'acGo',
+                  'acPass', 'acOut'):
             self.assertIn(f'id="{i}"', h)
+        self.assertNotIn('acState', h)   # no state on the profile (Chris, Dec 4)
+        self.assertIn('data-flow="cancel"', h)
+        self.assertIn('data-flow="switch"', h)
         self.assertIn(P.BILLING_PORTAL, h)
         self.assertIn('account', P.PAGES)
         js = P.plans_js()
         self.assertIn("'?prefilled_email=' + encodeURIComponent(email)", js)
         self.assertIn('sb.auth.updateUser({ password: pw.value })', js)
+        # cancel / switch / payment open Stripe for this member through the Worker, with the member's own token
+        self.assertIn("worker('/account/portal'", js)
+        self.assertIn("'Authorization': 'Bearer ' + token", js)
+        self.assertNotIn('state:', js)
 
     def test_checkout_carries_the_member(self):
         js = P.plans_js()

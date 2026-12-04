@@ -150,49 +150,63 @@ def login_body():
 
 # ------------------------------------------------------------------- /account/
 def account_body():
+    """Dec 4 (Chris): one tight column. Plan first (plan, price, renewal, card; upgrade and cancel),
+    then Profile (email, member since, name) and Password, then Sign out. No state."""
     P = plans()
-    states = ''.join(f'<option value="{k}">{esc(v)}</option>' for k, v in US_STATES)
-    return f'''<div class="pl pl-reg pl-acct" data-plans-page="account">
-  <div class="pl-reg-copy">
-    <p class="pl-eyebrow pl-eyebrow-free">Your account</p>
+    mo, yr = P['monthly'], P['yearly']
+    save = money(mo['price'] * 12 - yr['price'])
+    return f'''<div class="pl ac" data-plans-page="account">
+  <header class="ac-head">
     <h1 class="pl-h1">Account</h1>
-    <p class="pl-lede" id="acHello">Your profile, your plan and your billing in one place.</p>
-  </div>
-  <div class="pl-reg-side">
-    <form class="pl-form" id="acProf" aria-labelledby="acProfT">
-      <h2 class="pl-form-t" id="acProfT">Profile</h2>
-      <p class="pl-l">Email</p>
-      <p class="pl-note" id="acEmail">-</p>
-      <p class="pl-l">Member since</p>
-      <p class="pl-note" id="acSince">-</p>
-      <label class="pl-l" for="acName">Name (optional)</label>
-      <input class="pl-in" id="acName" name="name" type="text" maxlength="80" autocomplete="name" placeholder="Your name">
-      <label class="pl-l" for="acState">State (optional)</label>
-      <select class="pl-in" id="acState" name="state" autocomplete="address-level1">
-        <option value="">Choose your state</option>{states}
-      </select>
-      <button class="pl-btn pl-btn-free pl-btn-block" type="submit">Save profile</button>
-      <p class="pl-small" id="acProfMsg" role="status" aria-live="polite" hidden></p>
-    </form>
-    <section class="pl-form" id="billing" aria-labelledby="acBillT">
-      <h2 class="pl-form-t" id="acBillT">Plan &amp; billing</h2>
-      <p class="pl-l">Plan</p>
-      <p class="pl-note" id="acPlan">-</p>
-      <p class="pl-l" id="acRenewL" hidden>Current period ends</p>
-      <p class="pl-note" id="acRenew" hidden>-</p>
-      <a class="pl-btn pl-btn-gold-line pl-btn-block" id="acPortal" href="{BILLING_PORTAL}" hidden>Manage billing</a>
-      <p class="pl-small" id="acPortalNote" hidden>Cancel, switch between Monthly and Yearly, update your card or get receipts on Stripe&rsquo;s secure page. Sign in there with the email above.</p>
+    <p class="ac-hi" id="acHello">Signed in as <span id="acEmailTop">-</span></p>
+  </header>
+  <section class="ac-card ac-plan" id="billing" aria-labelledby="acBillT">
+    <div class="ac-plan-top">
+      <h2 class="ac-t" id="acBillT">Your plan</h2>
+      <span class="ac-tag" id="acTag">-</span>
+    </div>
+    <p class="ac-price" id="acPriceBox"><span class="ac-amt" id="acAmt">-</span><span class="ac-per" id="acPer"></span></p>
+    <dl class="ac-rows">
+      <div class="ac-row" id="acRenewRow" hidden><dt id="acRenewL">Renews</dt><dd id="acRenew">-</dd></div>
+      <div class="ac-row" id="acCardRow" hidden><dt>Payment</dt><dd id="acCard">-</dd></div>
+    </dl>
+    <p class="ac-warn" id="acWarn" role="status" hidden></p>
+    <div class="ac-acts">
       <a class="pl-btn pl-btn-gold pl-btn-block" id="acGo" href="../pricing/" hidden>{WATCH}<span>Go {esc(P['premium']['name'])}</span></a>
-    </section>
-    <form class="pl-form" id="acPass" aria-labelledby="acPassT" data-id="password">
-      <h2 class="pl-form-t" id="acPassT">Password</h2>
-      <label class="pl-l" for="plPass">New password</label>
-      <input class="pl-in" id="plPass" name="password" type="password" required minlength="8" autocomplete="new-password" placeholder="8+ characters">
-      <button class="pl-btn pl-btn-free pl-btn-block" type="submit">Update password</button>
-      <p class="pl-small" id="plMsg" role="status" aria-live="polite" hidden></p>
+      <p class="ac-sub" id="acGoNote" hidden>{money(mo['price'])} a month, or {money(yr['price'])} a year ({esc(yr.get('badge', ''))}). Cancel anytime.</p>
+      <button type="button" class="pl-btn pl-btn-gold pl-btn-block" id="acSwitch" data-flow="switch" hidden>Switch to Yearly, save {save}</button>
+      <button type="button" class="pl-btn pl-btn-gold-line pl-btn-block" id="acResume" data-flow="manage" hidden>Keep {esc(P['premium']['name'])}</button>
+      <div class="ac-links" id="acLinks" hidden>
+        <button type="button" class="ac-link" id="acPortal" data-flow="manage" data-href="{BILLING_PORTAL}">Payment &amp; receipts</button>
+        <button type="button" class="ac-link ac-link-quiet" id="acCancel" data-flow="cancel">Cancel plan</button>
+      </div>
+    </div>
+  </section>
+  <form class="ac-card" id="acProf" aria-labelledby="acProfT">
+    <h2 class="ac-t" id="acProfT">Profile</h2>
+    <dl class="ac-rows">
+      <div class="ac-row"><dt>Email</dt><dd id="acEmail">-</dd></div>
+      <div class="ac-row"><dt>Member since</dt><dd id="acSince">-</dd></div>
+    </dl>
+    <label class="ac-l" for="acName">Name</label>
+    <div class="ac-inline">
+      <input class="pl-in" id="acName" name="name" type="text" maxlength="80" autocomplete="name" placeholder="Your name">
+      <button class="pl-btn pl-btn-free" type="submit">Save</button>
+    </div>
+    <p class="ac-msg" id="acProfMsg" role="status" aria-live="polite" hidden></p>
+  </form>
+  <details class="ac-card ac-pass" id="acPassBox">
+    <summary class="ac-t">Change password<span class="pl-q-i" aria-hidden="true"></span></summary>
+    <form id="acPass" data-id="password">
+      <label class="ac-l" for="plPass">New password</label>
+      <div class="ac-inline">
+        <input class="pl-in" id="plPass" name="password" type="password" required minlength="8" autocomplete="new-password" placeholder="8+ characters">
+        <button class="pl-btn pl-btn-free" type="submit">Update</button>
+      </div>
     </form>
-    <button type="button" class="pl-btn pl-btn-ghost pl-btn-block" id="acOut">Sign out</button>
-  </div>
+  </details>
+  <p class="ac-msg" id="plMsg" role="status" aria-live="polite" hidden></p>
+  <button type="button" class="pl-btn pl-btn-ghost pl-btn-block" id="acOut">Sign out</button>
 </div>'''
 
 
@@ -266,18 +280,8 @@ def pricing_body():
 
 SUPABASE_URL = 'https://hctywjnsetqknxnysfpk.supabase.co'
 SUPABASE_KEY = 'sb_publishable_DjQxzM3l5Niikxe6EUY9tA_5I1DvsAs'   # publishable: made to be public (browser key)
-US_STATES = [('AL', 'Alabama'), ('AK', 'Alaska'), ('AZ', 'Arizona'), ('AR', 'Arkansas'), ('CA', 'California'),
-             ('CO', 'Colorado'), ('CT', 'Connecticut'), ('DE', 'Delaware'), ('DC', 'District of Columbia'),
-             ('FL', 'Florida'), ('GA', 'Georgia'), ('HI', 'Hawaii'), ('ID', 'Idaho'), ('IL', 'Illinois'),
-             ('IN', 'Indiana'), ('IA', 'Iowa'), ('KS', 'Kansas'), ('KY', 'Kentucky'), ('LA', 'Louisiana'),
-             ('ME', 'Maine'), ('MD', 'Maryland'), ('MA', 'Massachusetts'), ('MI', 'Michigan'), ('MN', 'Minnesota'),
-             ('MS', 'Mississippi'), ('MO', 'Missouri'), ('MT', 'Montana'), ('NE', 'Nebraska'), ('NV', 'Nevada'),
-             ('NH', 'New Hampshire'), ('NJ', 'New Jersey'), ('NM', 'New Mexico'), ('NY', 'New York'),
-             ('NC', 'North Carolina'), ('ND', 'North Dakota'), ('OH', 'Ohio'), ('OK', 'Oklahoma'), ('OR', 'Oregon'),
-             ('PA', 'Pennsylvania'), ('RI', 'Rhode Island'), ('SC', 'South Carolina'), ('SD', 'South Dakota'),
-             ('TN', 'Tennessee'), ('TX', 'Texas'), ('UT', 'Utah'), ('VT', 'Vermont'), ('VA', 'Virginia'),
-             ('WA', 'Washington'), ('WV', 'West Virginia'), ('WI', 'Wisconsin'), ('WY', 'Wyoming')]
 BILLING_PORTAL = 'https://billing.stripe.com/p/login/4gM7sN3OHa8X37C06E77O00'   # Stripe's customer portal (cancel, card, invoices)
+WORKER_URL = 'https://rtyb-admin.cdavid1919.workers.dev'   # /account/summary and /account/portal (Dec 4)
 SUPABASE_JS = '<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>'
 
 
@@ -341,56 +345,97 @@ def plans_js():
   }
 
   if (kind === 'account') {
-    // .pl-btn and .pl-l set display, so hidden alone doesn't hide them
+    // .pl-btn sets display, so hidden alone doesn't hide it
     function show(id, on) { var el = document.getElementById(id); if (el) { el.hidden = !on; el.style.display = on ? '' : 'none'; } }
-    function day(iso) { try { return new Date(iso).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }); } catch (e) { return '-'; } }
-    ['acPortal', 'acPortalNote', 'acGo', 'acRenewL', 'acRenew'].forEach(function(id) { show(id, false); });
+    function txt(id, t) { var el = document.getElementById(id); if (el) el.textContent = t; }
+    function day(iso) { try { var d = new Date(iso); return isNaN(d) ? '-' : d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }); } catch (e) { return '-'; } }
+    var PRICE = { month: PLANS.monthly, year: PLANS.yearly };
+    ['acGo', 'acGoNote', 'acSwitch', 'acResume', 'acLinks', 'acRenewRow', 'acCardRow', 'acWarn'].forEach(function(id) { show(id, false); });
     if (!sb) { say('Your account is unavailable right now. Try again in a minute.'); return; }
+    var email = '', token = '';
+    function worker(path, body) {
+      return fetch(''' + json.dumps(WORKER_URL) + ''' + path, { method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+        body: JSON.stringify(body || {}) }).then(function(r) { return r.json(); });
+    }
+    // the plan box: from the profile first, then live from Stripe (renewal, card, a cancel in progress)
+    function drawPlan(p, sub) {
+      var prem = p.plan === 'premium', iv = (sub && sub.interval) || p.billing_interval || 'month';
+      var tag = document.getElementById('acTag');
+      tag.textContent = prem ? 'Premium ' + (iv === 'year' ? 'Yearly' : 'Monthly') : 'Free';
+      tag.className = 'ac-tag ' + (prem ? 'ac-tag-prem' : 'ac-tag-free');
+      document.getElementById('billing').classList.toggle('ac-plan-prem', prem);
+      var pr = PRICE[iv] || PRICE.month;
+      txt('acAmt', prem ? (sub && sub.amount != null ? '$' + sub.amount.toFixed(2) : pr.amt) : '$0');
+      txt('acPer', prem ? '/' + iv : ' Free forever');
+      var end = (sub && sub.current_period_end) || p.current_period_end, ending = !!(sub && sub.cancel_at_period_end);
+      if (prem && end) { txt('acRenewL', ending ? 'Premium ends' : 'Renews'); txt('acRenew', day(end)); show('acRenewRow', true); }
+      else show('acRenewRow', false);
+      if (sub && sub.card && sub.card.last4) {
+        var b = sub.card.brand ? sub.card.brand.charAt(0).toUpperCase() + sub.card.brand.slice(1) : 'Card';
+        txt('acCard', b + ' ending ' + sub.card.last4); show('acCardRow', true);
+      }
+      var st = (sub && sub.status) || p.subscription_status;
+      var warn = ending ? 'Your plan is canceled. Premium stays on until ' + day(end) + ', then your account goes back to Free.'
+        : st === 'past_due' || st === 'unpaid' ? 'Your last payment didn\\'t go through. Update your card to keep Premium.' : '';
+      txt('acWarn', warn); show('acWarn', !!warn);
+      show('acGo', !prem); show('acGoNote', !prem);
+      show('acSwitch', prem && iv === 'month' && !ending);
+      show('acResume', prem && ending);
+      show('acLinks', prem || !!p.stripe_customer_id || !!(sub));
+      show('acCancel', prem && !ending);
+    }
     session().then(function(s) {
       if (!s) { location.replace(ROOT + 'login/?next=' + encodeURIComponent(location.pathname + location.hash)); return; }
-      var email = s.user.email;
-      document.getElementById('acEmail').textContent = email;
-      document.getElementById('acSince').textContent = day(s.user.created_at);
-      sb.from('profiles').select('plan, billing_interval, current_period_end, subscription_status, stripe_customer_id, full_name, state')
+      email = s.user.email; token = s.access_token;
+      txt('acEmail', email); txt('acEmailTop', email);
+      txt('acSince', day(s.user.created_at));
+      sb.from('profiles').select('plan, billing_interval, current_period_end, subscription_status, stripe_customer_id, full_name')
         .eq('id', s.user.id).maybeSingle().then(function(r) {
           var p = (r && r.data) || {}, prem = p.plan === 'premium';
           A.setState(prem ? 'premium' : 'free', email);
           document.getElementById('acName').value = p.full_name || '';
-          document.getElementById('acState').value = p.state || '';
           showName(p.full_name);
-          document.getElementById('acPlan').textContent = prem
-            ? 'Premium' + (p.billing_interval === 'year' ? ' Yearly' : p.billing_interval === 'month' ? ' Monthly' : '')
-            : 'Free';
-          if (p.current_period_end) { document.getElementById('acRenew').textContent = day(p.current_period_end); show('acRenewL', true); show('acRenew', true); }
-          var portal = document.getElementById('acPortal');
-          portal.href = portal.getAttribute('href').split('?')[0] + '?prefilled_email=' + encodeURIComponent(email);
-          show('acPortal', prem || !!p.stripe_customer_id); show('acPortalNote', prem || !!p.stripe_customer_id);
-          show('acGo', !prem);
+          drawPlan(p, null);
+          if (prem || p.stripe_customer_id) {
+            worker('/account/summary').then(function(j) { if (j && j.ok && j.sub) drawPlan(p, j.sub); }, function() {});
+          }
         });
+    });
+    // Cancel, switch to Yearly, payment: a Stripe page opened for this member (the Worker); the
+    // plain Stripe sign-in page if the Worker can't
+    document.getElementById('billing').addEventListener('click', function(e) {
+      var b = e.target.closest('[data-flow]'); if (!b || b.disabled) return;
+      var label = b.textContent; b.disabled = true; b.textContent = 'Opening...';
+      var plain = document.getElementById('acPortal').getAttribute('data-href') + '?prefilled_email=' + encodeURIComponent(email);
+      worker('/account/portal', { flow: b.getAttribute('data-flow'), return_url: location.origin + ROOT + 'account/' })
+        .then(function(j) { location.href = j && j.ok && j.url ? j.url : plain; }, function() { location.href = plain; })
+        .then(function() { setTimeout(function() { b.disabled = false; b.textContent = label; }, 4000); });
     });
     // the account menu shows the member's name (initials) once they've given one
     function showName(name) {
-      if (!name || !window.rtybAccount || !window.rtybAccount.get) return;
+      if (!name) return;
+      txt('acHello', 'Hi, ' + name.split(' ')[0] + '.');
+      if (!window.rtybAccount || !window.rtybAccount.get) return;
       var u = window.rtybAccount.get();
       if (u && u.name !== name) { u.name = name; window.rtybAccount.set(u); }
-      document.getElementById('acHello').textContent = 'Hi, ' + name.split(' ')[0] + '. Your profile, your plan and your billing in one place.';
     }
     var prof = document.getElementById('acProf'), pmsg = document.getElementById('acProfMsg');
     function psay(t) { pmsg.textContent = t; pmsg.hidden = !t; }
     prof.addEventListener('submit', function(e) {
       e.preventDefault();
       var name = document.getElementById('acName').value.trim().replace(/\\s+/g, ' ').slice(0, 80);
-      var st = document.getElementById('acState').value;
       psay('Saving...');
       session().then(function(s) {
         if (!s) { psay('Your session ended. Sign in again.'); return; }
-        sb.from('profiles').update({ full_name: name || null, state: st || null }).eq('id', s.user.id).then(function(r) {
+        sb.from('profiles').update({ full_name: name || null }).eq('id', s.user.id).then(function(r) {
           if (r.error) { psay(errText(r.error)); return; }
           psay('Saved.'); showName(name);
         });
       });
     });
     if (param('reset')) {   // back from the reset-password email: set a new one
+      document.getElementById('acPassBox').open = true;
       say('Set your new password below.');
       setTimeout(function() { document.getElementById('plPass').focus(); }, 300);
     }

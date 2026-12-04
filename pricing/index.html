@@ -202,56 +202,97 @@
   }
 
   if (kind === 'account') {
-    // .pl-btn and .pl-l set display, so hidden alone doesn't hide them
+    // .pl-btn sets display, so hidden alone doesn't hide it
     function show(id, on) { var el = document.getElementById(id); if (el) { el.hidden = !on; el.style.display = on ? '' : 'none'; } }
-    function day(iso) { try { return new Date(iso).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }); } catch (e) { return '-'; } }
-    ['acPortal', 'acPortalNote', 'acGo', 'acRenewL', 'acRenew'].forEach(function(id) { show(id, false); });
+    function txt(id, t) { var el = document.getElementById(id); if (el) el.textContent = t; }
+    function day(iso) { try { var d = new Date(iso); return isNaN(d) ? '-' : d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }); } catch (e) { return '-'; } }
+    var PRICE = { month: PLANS.monthly, year: PLANS.yearly };
+    ['acGo', 'acGoNote', 'acSwitch', 'acResume', 'acLinks', 'acRenewRow', 'acCardRow', 'acWarn'].forEach(function(id) { show(id, false); });
     if (!sb) { say('Your account is unavailable right now. Try again in a minute.'); return; }
+    var email = '', token = '';
+    function worker(path, body) {
+      return fetch("https://rtyb-admin.cdavid1919.workers.dev" + path, { method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+        body: JSON.stringify(body || {}) }).then(function(r) { return r.json(); });
+    }
+    // the plan box: from the profile first, then live from Stripe (renewal, card, a cancel in progress)
+    function drawPlan(p, sub) {
+      var prem = p.plan === 'premium', iv = (sub && sub.interval) || p.billing_interval || 'month';
+      var tag = document.getElementById('acTag');
+      tag.textContent = prem ? 'Premium ' + (iv === 'year' ? 'Yearly' : 'Monthly') : 'Free';
+      tag.className = 'ac-tag ' + (prem ? 'ac-tag-prem' : 'ac-tag-free');
+      document.getElementById('billing').classList.toggle('ac-plan-prem', prem);
+      var pr = PRICE[iv] || PRICE.month;
+      txt('acAmt', prem ? (sub && sub.amount != null ? '$' + sub.amount.toFixed(2) : pr.amt) : '$0');
+      txt('acPer', prem ? '/' + iv : ' Free forever');
+      var end = (sub && sub.current_period_end) || p.current_period_end, ending = !!(sub && sub.cancel_at_period_end);
+      if (prem && end) { txt('acRenewL', ending ? 'Premium ends' : 'Renews'); txt('acRenew', day(end)); show('acRenewRow', true); }
+      else show('acRenewRow', false);
+      if (sub && sub.card && sub.card.last4) {
+        var b = sub.card.brand ? sub.card.brand.charAt(0).toUpperCase() + sub.card.brand.slice(1) : 'Card';
+        txt('acCard', b + ' ending ' + sub.card.last4); show('acCardRow', true);
+      }
+      var st = (sub && sub.status) || p.subscription_status;
+      var warn = ending ? 'Your plan is canceled. Premium stays on until ' + day(end) + ', then your account goes back to Free.'
+        : st === 'past_due' || st === 'unpaid' ? 'Your last payment didn\'t go through. Update your card to keep Premium.' : '';
+      txt('acWarn', warn); show('acWarn', !!warn);
+      show('acGo', !prem); show('acGoNote', !prem);
+      show('acSwitch', prem && iv === 'month' && !ending);
+      show('acResume', prem && ending);
+      show('acLinks', prem || !!p.stripe_customer_id || !!(sub));
+      show('acCancel', prem && !ending);
+    }
     session().then(function(s) {
       if (!s) { location.replace(ROOT + 'login/?next=' + encodeURIComponent(location.pathname + location.hash)); return; }
-      var email = s.user.email;
-      document.getElementById('acEmail').textContent = email;
-      document.getElementById('acSince').textContent = day(s.user.created_at);
-      sb.from('profiles').select('plan, billing_interval, current_period_end, subscription_status, stripe_customer_id, full_name, state')
+      email = s.user.email; token = s.access_token;
+      txt('acEmail', email); txt('acEmailTop', email);
+      txt('acSince', day(s.user.created_at));
+      sb.from('profiles').select('plan, billing_interval, current_period_end, subscription_status, stripe_customer_id, full_name')
         .eq('id', s.user.id).maybeSingle().then(function(r) {
           var p = (r && r.data) || {}, prem = p.plan === 'premium';
           A.setState(prem ? 'premium' : 'free', email);
           document.getElementById('acName').value = p.full_name || '';
-          document.getElementById('acState').value = p.state || '';
           showName(p.full_name);
-          document.getElementById('acPlan').textContent = prem
-            ? 'Premium' + (p.billing_interval === 'year' ? ' Yearly' : p.billing_interval === 'month' ? ' Monthly' : '')
-            : 'Free';
-          if (p.current_period_end) { document.getElementById('acRenew').textContent = day(p.current_period_end); show('acRenewL', true); show('acRenew', true); }
-          var portal = document.getElementById('acPortal');
-          portal.href = portal.getAttribute('href').split('?')[0] + '?prefilled_email=' + encodeURIComponent(email);
-          show('acPortal', prem || !!p.stripe_customer_id); show('acPortalNote', prem || !!p.stripe_customer_id);
-          show('acGo', !prem);
+          drawPlan(p, null);
+          if (prem || p.stripe_customer_id) {
+            worker('/account/summary').then(function(j) { if (j && j.ok && j.sub) drawPlan(p, j.sub); }, function() {});
+          }
         });
+    });
+    // Cancel, switch to Yearly, payment: a Stripe page opened for this member (the Worker); the
+    // plain Stripe sign-in page if the Worker can't
+    document.getElementById('billing').addEventListener('click', function(e) {
+      var b = e.target.closest('[data-flow]'); if (!b || b.disabled) return;
+      var label = b.textContent; b.disabled = true; b.textContent = 'Opening...';
+      var plain = document.getElementById('acPortal').getAttribute('data-href') + '?prefilled_email=' + encodeURIComponent(email);
+      worker('/account/portal', { flow: b.getAttribute('data-flow'), return_url: location.origin + ROOT + 'account/' })
+        .then(function(j) { location.href = j && j.ok && j.url ? j.url : plain; }, function() { location.href = plain; })
+        .then(function() { setTimeout(function() { b.disabled = false; b.textContent = label; }, 4000); });
     });
     // the account menu shows the member's name (initials) once they've given one
     function showName(name) {
-      if (!name || !window.rtybAccount || !window.rtybAccount.get) return;
+      if (!name) return;
+      txt('acHello', 'Hi, ' + name.split(' ')[0] + '.');
+      if (!window.rtybAccount || !window.rtybAccount.get) return;
       var u = window.rtybAccount.get();
       if (u && u.name !== name) { u.name = name; window.rtybAccount.set(u); }
-      document.getElementById('acHello').textContent = 'Hi, ' + name.split(' ')[0] + '. Your profile, your plan and your billing in one place.';
     }
     var prof = document.getElementById('acProf'), pmsg = document.getElementById('acProfMsg');
     function psay(t) { pmsg.textContent = t; pmsg.hidden = !t; }
     prof.addEventListener('submit', function(e) {
       e.preventDefault();
       var name = document.getElementById('acName').value.trim().replace(/\s+/g, ' ').slice(0, 80);
-      var st = document.getElementById('acState').value;
       psay('Saving...');
       session().then(function(s) {
         if (!s) { psay('Your session ended. Sign in again.'); return; }
-        sb.from('profiles').update({ full_name: name || null, state: st || null }).eq('id', s.user.id).then(function(r) {
+        sb.from('profiles').update({ full_name: name || null }).eq('id', s.user.id).then(function(r) {
           if (r.error) { psay(errText(r.error)); return; }
           psay('Saved.'); showName(name);
         });
       });
     });
     if (param('reset')) {   // back from the reset-password email: set a new one
+      document.getElementById('acPassBox').open = true;
       say('Set your new password below.');
       setTimeout(function() { document.getElementById('plPass').focus(); }, 300);
     }
