@@ -1251,6 +1251,7 @@ const SITE = "https://runtoyourbets.com/";
 const MAIL_FROM = "Run To Your Bets <noreply@runtoyourbets.com>";
 const MAIL_REPLY = "info@runtoyourbets.com";
 const FOLLOWUP_DAYS = 5;
+const FOLLOWUP_ON = false;   // Chris, Dec 4: the day-5 Running Tab email waits until the newsletter is set; true turns it on
 const MAIL_BATCH = 25;   // per timer run, per email
 
 const E = {   // the email palette (light card, dark header: the same as the sign-in emails)
@@ -1388,7 +1389,7 @@ async function memberEmails(env) {
     } catch (e) { console.log(`mail: welcome ${p.id}: ${e.message}`); }
   }
   // 3. Day 5: members 5+ days old who aren't on the Running Tab (once; checked with Beehiiv)
-  if (!env.BEEHIIV_API_KEY || !env.BEEHIIV_PUB_ID) return;
+  if (!FOLLOWUP_ON || !env.BEEHIIV_API_KEY || !env.BEEHIIV_PUB_ID) return;
   const cutoff = new Date(Date.now() - FOLLOWUP_DAYS * 86400000).toISOString();
   for (const p of await q(`followup_sent_at=is.null&welcome_sent_at=not.is.null&created_at=lt.${encodeURIComponent(cutoff)}`)) {
     const to = await confirmedEmail(env, p.id); if (!to) continue;
