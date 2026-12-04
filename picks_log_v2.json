@@ -2846,7 +2846,7 @@
    "sel": "lo",
    "sport": "nba",
    "start": "2026-12-04T03:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Rider",
@@ -2854,7 +2854,8 @@
     "Home Cooking",
     "Road Weary"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.8
   },
   "nba|401910089|game|total|lo": {
    "against": 0,
@@ -2907,14 +2908,15 @@
    "sel": "lo",
    "sport": "nba",
    "start": "2026-12-04T03:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Under",
     "Rider",
     "Hot",
     "Home Cooking"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "ncaab|401906763|game|ats|home": {
    "against": 0,
@@ -3728,12 +3730,13 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-04T03:30Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Rider"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.9091
   },
   "ncaab|401917378|1h|ats|away": {
    "against": 0,
