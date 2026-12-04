@@ -168,7 +168,7 @@
    },
    {
     "label": "NCAAF · Texas Tech at Utah · 8:00 PM ET",
-    "trends": 6,
+    "trends": 8,
     "value": "ncaaf:401869533"
    },
    {
@@ -402,7 +402,7 @@
    },
    {
     "label": "Texas Tech at Utah · 8:00 PM ET",
-    "trends": 6,
+    "trends": 8,
     "value": "ncaaf:401869533"
    },
    {
@@ -442,7 +442,7 @@
    }
   ],
   "lead": "ncaaf:401869546",
-  "motd": "ncaaf:401858318",
+  "motd": "ncaaf:401869533",
   "week": 14
  },
  "nfl": {
