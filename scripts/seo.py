@@ -59,9 +59,9 @@ def analytics():
 
 PRIVACY = '''
 <h1>Privacy Policy</h1>
-<p class="dp-date">Last updated: November 26, 2026</p>
+<p class="dp-date">Last updated: December 3, 2026</p>
 <p>This policy explains what RTYB - Run to Your Bets (&ldquo;RTYB&rdquo;, &ldquo;we&rdquo;) collects when you use
-runtoyourbets.com, and what we do with it. RTYB is run by Christopher David, [CITY, STATE].</p>
+runtoyourbets.com, and what we do with it.</p>
 <h2>What we collect</h2>
 <ul>
 <li><b>Usage data.</b> We use Cloudflare Web Analytics to count visits and see which pages are used: pages viewed,
@@ -75,9 +75,6 @@ doesn&rsquo;t ask you again.</li>
 It isn&rsquo;t sent to us.</li>
 </ul>
 <p>We don&rsquo;t ask for your name, address, payment details or betting history, and we don&rsquo;t sell personal information.</p>
-<h2>Sportsbook links</h2>
-<p>Odds on RTYB link to sportsbooks through our odds partner, Gambly. Those links carry a partner code that tells the
-partner the visit came from RTYB, and RTYB may earn a commission when you sign up or bet there. Once you leave RTYB, that site&rsquo;s own privacy policy applies.</p>
 <h2>Who we share it with</h2>
 <p>Only the services named above, which process data for us, and anyone the law requires us to share it with.</p>
 <h2>How long we keep it</h2>
@@ -87,7 +84,7 @@ so there&rsquo;s nothing in them tied to you.</p>
 <p>You can unsubscribe from emails at any time, block or clear cookies in your browser, and ask us to see or delete
 the data we hold about you by writing to <a href="mailto:info@runtoyourbets.com">info@runtoyourbets.com</a>.</p>
 <h2>Age</h2>
-<p>RTYB is for adults 21 and over. We don&rsquo;t knowingly collect information from anyone under 21.</p>
+<p>RTYB is for adults 18 and over. We don&rsquo;t knowingly collect information from anyone under 18.</p>
 <h2>Changes</h2>
 <p>If this policy changes, we&rsquo;ll update the date above.</p>
 <h2>Contact</h2>
@@ -96,8 +93,8 @@ the data we hold about you by writing to <a href="mailto:info@runtoyourbets.com"
 
 TERMS = '''
 <h1>Terms of Use</h1>
-<p class="dp-date">Last updated: November 26, 2026</p>
-<p>These terms cover your use of RTYB - Run to Your Bets (runtoyourbets.com), run by Christopher David.
+<p class="dp-date">Last updated: December 3, 2026</p>
+<p>These terms cover your use of RTYB - Run to Your Bets (runtoyourbets.com).
 By using the site you agree to them.</p>
 <h2>21 and over</h2>
 <p>RTYB is for people 21 and over, and only where sports betting is legal for you. You&rsquo;re responsible for knowing
@@ -120,10 +117,8 @@ or bet through them. That never changes the odds, stats or trends we show.</p>
 <p>Don&rsquo;t copy the site&rsquo;s content or data in bulk, scrape it, or use it to build a competing product without
 our written permission.</p>
 <h2>Limit of liability</h2>
-<p>To the extent the law allows, Christopher David and RTYB aren&rsquo;t liable for any losses, including betting losses, that
+<p>To the extent the law allows, RTYB and the people who run it aren&rsquo;t liable for any losses, including betting losses, that
 come from using the site or relying on its information.</p>
-<h2>Governing law</h2>
-<p>These terms are governed by the laws of [STATE].</p>
 <h2>Changes</h2>
 <p>We may update these terms; the date above shows the latest version.</p>
 <h2>Gambling problem?</h2>

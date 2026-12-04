@@ -146,7 +146,6 @@ These are the habits that kept the live site from breaking. Keep them.
   - Point runtoyourbets.com at GitHub Pages: Chris adds the DNS records and
     removes Porkbun's parking and forwarding records, keeping the email MX
     records. Then the site-wide audit (Chris's prompt 19).
-  - The legal owner's city and state, in [BRACKETS] in `scripts/seo.py`.
   - The Cloudflare Web Analytics snippet in `content/analytics.html`.
   - `sports.PICKS_LIVE` is False (Picks pages unlinked and noindexed).
 - Known open items:
