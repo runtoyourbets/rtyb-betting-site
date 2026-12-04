@@ -2759,7 +2759,7 @@
   function mbStatus(r) { return r.subscription_status === 'comp' ? 'comp' : r.plan === 'premium' ? 'premium' : 'free'; }
   function mbPaying(r) { return r.plan === 'premium' && !!r.stripe_customer_id && r.subscription_status !== 'comp' && r.subscription_status !== 'manual'; }
   function mbKey(r, k) {
-    if (k === 'name') return (r.full_name || r.email || '').toLowerCase();
+    if (k === 'name') return (r.email || '').toLowerCase();
     if (k === 'state') return (r.state || '').toLowerCase();
     if (k === 'plan') return { premium: '0', comp: '1', free: '2' }[mbStatus(r)] + (r.billing_interval || '');
     if (k === 'renews') return r.current_period_end || '';
@@ -2811,7 +2811,7 @@
       else if (r.subscription_status === 'manual') plan += '<span class="mb-sub2">Set by hand, not billed</span>';
       var st = r.subscription_status;
       if (st && st !== 'active' && st !== 'trialing' && st !== 'comp' && st !== 'manual') plan += ' <span class="mb-chip warn">' + escapeHtml(st.replace(/_/g, ' ')) + '</span>';
-      var who = r.full_name ? escapeHtml(r.full_name) + '<span class="mb-email">' + escapeHtml(r.email || '') + '</span>' : escapeHtml(r.email || '-');
+      var who = escapeHtml(r.email || '-');   // Dec 4 (Chris): the list shows emails only; the name is in the member's details
       if (r.confirmed === false) who += '<span class="mb-email">Email not confirmed</span>';
       var open = MB.open === r.id;
       return '<tr class="mb-row' + (open ? ' open' : '') + '" data-row="' + escapeHtml(r.id) + '"><td class="mb-who">' + who + '</td><td>' + plan + '</td><td>' +
@@ -2857,12 +2857,12 @@
       box.querySelectorAll('.ask').forEach(function(x) { x.classList.remove('ask'); x.textContent = { free: 'Free', premium: 'Premium', comp: 'Comp' }[x.getAttribute('data-set')]; });
       b.classList.add('ask'); b.textContent = 'Confirm';
       st.className = 'status';
-      st.textContent = 'Click Confirm to make ' + (r.full_name || r.email) + ' ' + { free: 'Free', premium: 'Premium', comp: 'Comp (Premium at no charge)' }[to] + '.' +
+      st.textContent = 'Click Confirm to make ' + (r.email || 'this member') + ' ' + { free: 'Free', premium: 'Premium', comp: 'Comp (Premium at no charge)' }[to] + '.' +
         (mbPaying(r) && to !== 'premium' ? ' They pay through Stripe: this doesn\u2019t cancel their subscription, so cancel it in Stripe too.' : '');
       return;
     }
     box.querySelectorAll('button').forEach(function(x) { x.disabled = true; });
-    callWorker('/members/set', { id: id, status: to }, st, b, 'Saving', 'Saved: ' + (r.full_name || r.email) + ' is now ' + { free: 'Free', premium: 'Premium', comp: 'Comp' }[to] + '.').then(function() {
+    callWorker('/members/set', { id: id, status: to }, st, b, 'Saving', 'Saved: ' + (r.email || 'this member') + ' is now ' + { free: 'Free', premium: 'Premium', comp: 'Comp' }[to] + '.').then(function() {
       var keep = st.textContent;
       return mbLoad().then(function() { st.className = 'status ok'; st.textContent = keep; });
     }).catch(function() { mbRender(); });
@@ -2886,7 +2886,7 @@
     var r = MB.rows.filter(function(x) { return x.id === id; })[0]; if (!r) return;
     var chk = box.querySelector('.mb-del-stripe'), st = document.getElementById('mbStatus');
     callWorker('/members/delete', { id: id, email: box.querySelector('.mb-del-mail').value.trim(), cancel_stripe: !!(chk && chk.checked) },
-      st, go, 'Deleting', 'Deleted ' + (r.full_name || r.email) + '.').then(function(res) {
+      st, go, 'Deleting', 'Deleted ' + (r.email || 'this member') + '.').then(function(res) {
       var keep = st.textContent + (res && res.body && res.body.canceled ? ' Their Stripe subscription was canceled.' : '');
       MB.open = '';
       return mbLoad().then(function() { st.className = 'status ok'; st.textContent = keep; });

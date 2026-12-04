@@ -780,6 +780,7 @@
   function header() {
     var si = document.querySelector('.hn-signin');
     if (si) si.setAttribute('href', route('register'));
+    document.querySelectorAll('.hn-login, .hm-login').forEach(function(x) { x.setAttribute('href', route('login')); });   // Dec 4: LOG IN + JOIN FREE
     var plan = document.getElementById('acctPlan'), s = getState();
     if (plan) { plan.className = 'acct-plan acc-plan acc-plan-' + s; plan.textContent = s === 'premium' ? 'Premium' : 'Free'; }
     var menu = document.getElementById('acctMenu');

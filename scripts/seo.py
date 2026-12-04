@@ -149,6 +149,49 @@ def write_legal(page, status, logo_svg):
             f.write(out)
 
 
+NF_WATCH = ('<svg class="nf-watch" viewBox="2 5.5 60 60" aria-hidden="true">'
+            '<rect x="27" y="5.5" width="10" height="6.5" rx="2" fill="#A78BFA"/>'
+            '<line x1="47.8" y1="21.7" x2="50.9" y2="18.6" stroke="#A78BFA" stroke-width="4" stroke-linecap="round"/>'
+            '<circle cx="32" cy="37.5" r="21" fill="none" stroke="#A78BFA" stroke-width="4.5"/>'
+            '<path d="M32 37.5 L32 21.5 A16 16 0 0 1 45.9 29.5 Z" fill="#A78BFA" opacity="0.85"/>'
+            '<line x1="32" y1="37.5" x2="42.8" y2="28.5" stroke="#F5C542" stroke-width="4.5" stroke-linecap="round"/>'
+            '<circle cx="32" cy="37.5" r="4" fill="#F5C542"/></svg>')
+
+
+def write_404(page, status, logo_svg):
+    """404.html at the site root (Chris, Dec 4): GitHub Pages serves it for any missing path, at
+    that path, so every link is from the root ('/'). The big stopwatch, the logo, back to home."""
+    body = (f'<section class="nf"><div class="nf-mark">{NF_WATCH}</div>'
+            f'<a class="nf-logo" href="/" aria-label="Run To Your Bets home">{logo_svg}</a>'
+            '<p class="nf-code">404</p>'
+            '<h1 class="nf-h1">This page ran off.</h1>'
+            '<p class="nf-p">We couldn&rsquo;t find that page. It may have moved, or the link is a little off.</p>'
+            '<a class="nf-home" href="/">Back to home</a>'
+            '<p class="nf-more"><a href="/picks/">Picks</a><a href="/matchups/">Matchups</a><a href="/odds/">Odds</a>'
+            '<a href="/trends/">Trends</a><a href="/betting-guides/">Betting Guides</a></p></section>')
+    out = page('Page not found | Run To Your Bets', 'That page isn\'t here. Head back to Run To Your Bets for picks, odds, trends and matchups.',
+               body, status, depth='/', noindex=True).replace('__LOGO_SVG__', logo_svg)
+    with open(os.path.join(ROOT, '404.html'), 'w', encoding='utf-8') as f:
+        f.write(out)
+
+
+def finish_404(base, snippet):
+    """The same finishing as every page (root links, analytics, favicon), minus canonical and share tags."""
+    import signup
+    path = os.path.join(ROOT, '404.html')
+    if not os.path.exists(path):
+        return
+    with open(path, encoding='utf-8') as f:
+        out = f.read()
+    out = tip_script(nowrap(signup.fill(out.replace('__ROOT__', '/'))))
+    tags = (f'<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">'
+            f'<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">{snippet}')
+    if 'rel="icon"' not in out:
+        out = out.replace('</head>', tags + '</head>', 1)
+    with open(path, 'w', encoding='utf-8') as f:
+        f.write(out)
+
+
 # ------------------------------------------------- head tags, sitemap, robots
 
 def pages():
@@ -340,5 +383,6 @@ def finish():
         f.write('</urlset>\n')
     with open(os.path.join(ROOT, 'robots.txt'), 'w', encoding='utf-8') as f:
         f.write(f'User-agent: *\nAllow: /\n\nSitemap: {base}sitemap.xml\n')
+    finish_404(base, snippet)
     COUNTS.update(text.counts)
     return len(urls)
