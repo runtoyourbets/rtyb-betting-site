@@ -1,0 +1,1013 @@
+{
+ "sport": "NBA",
+ "segments": "1st quarter and 1st half",
+ "date": "2026-12-04",
+ "games_on_the_slate": 2,
+ "lead_game": "San Antonio Spurs at Dallas Mavericks",
+ "matchup_of_the_day": "San Antonio Spurs at Dallas Mavericks",
+ "games": [
+  {
+   "id": "401909450",
+   "matchup": "Philadelphia 76ers at Atlanta Hawks",
+   "away": {
+    "code": "PHI",
+    "name": "Philadelphia 76ers"
+   },
+   "home": {
+    "code": "ATL",
+    "name": "Atlanta Hawks"
+   },
+   "start": "7:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Fade teams off a loss (Game ML)",
+     "season_record": "103-43",
+     "season_pct": "71%"
+    },
+    {
+     "trend": "Back road favorites (Game ML)",
+     "season_record": "89-41",
+     "season_pct": "68%"
+    },
+    {
+     "trend": "Back road favorites (1H ML)",
+     "season_record": "84-42",
+     "season_pct": "67%"
+    },
+    {
+     "trend": "Fade teams off a loss (2H ML)",
+     "season_record": "92-48",
+     "season_pct": "66%"
+    },
+    {
+     "trend": "Back road favorites (1H Spread)",
+     "season_record": "75-55",
+     "season_pct": "58%"
+    },
+    {
+     "trend": "Fade teams off a loss (2H Spread)",
+     "season_record": "83-63",
+     "season_pct": "57%"
+    },
+    {
+     "trend": "Back small underdogs (1Q Spread)",
+     "season_record": "101-78",
+     "season_pct": "56%"
+    },
+    {
+     "trend": "Back home underdogs (1Q Spread)",
+     "season_record": "73-57",
+     "season_pct": "56%"
+    },
+    {
+     "trend": "PHI has failed to cover the 1st quarter spread",
+     "season_record": "9-14",
+     "season_pct": "39%"
+    },
+    {
+     "trend": "Fade teams off a loss (Game Spread)",
+     "season_record": "81-65",
+     "season_pct": "55%"
+    },
+    {
+     "trend": "ATL has failed to cover the 1st quarter spread",
+     "season_record": "7-14",
+     "season_pct": "33%"
+    },
+    {
+     "trend": "ATL has gone Under the 1st quarter total",
+     "season_record": "12-8",
+     "season_pct": "60%"
+    },
+    {
+     "trend": "ATL has lost the 1st quarter",
+     "season_record": "7-14",
+     "season_pct": "33%"
+    },
+    {
+     "trend": "PHI has failed to cover the 1st half spread",
+     "season_record": "9-14",
+     "season_pct": "39%"
+    }
+   ],
+   "streaks": [],
+   "lines": {
+    "1Q": {
+     "moneyline": {
+      "PHI": {
+       "open": -120,
+       "now": -120,
+       "best_book": "DraftKings"
+      },
+      "ATL": {
+       "open": 102,
+       "now": 100,
+       "best_book": "DraftKings"
+      }
+     },
+     "spread": {
+      "PHI": {
+       "open": -0.5,
+       "now": -0.5,
+       "price": -108,
+       "best_book": "Caesars"
+      },
+      "ATL": {
+       "open": 0.5,
+       "now": 0.5,
+       "price": -110,
+       "best_book": "DraftKings"
+      }
+     },
+     "total": {
+      "open": 59.5,
+      "now": 59.5,
+      "over": -105,
+      "under": -115,
+      "best_book_over": "DraftKings"
+     }
+    },
+    "1H": {
+     "moneyline": {
+      "PHI": {
+       "open": -115,
+       "now": -112,
+       "best_book": "DraftKings"
+      },
+      "ATL": {
+       "open": 101,
+       "now": -105,
+       "best_book": "Hard Rock Bet"
+      }
+     },
+     "spread": {
+      "PHI": {
+       "open": -0.5,
+       "now": -0.5,
+       "price": -102,
+       "best_book": "DraftKings"
+      },
+      "ATL": {
+       "open": 0.5,
+       "now": 0.5,
+       "price": -115,
+       "best_book": "FanDuel"
+      }
+     },
+     "total": {
+      "open": 117.5,
+      "now": 116.5,
+      "over": -115,
+      "under": -105,
+      "best_book_over": "DraftKings"
+     }
+    }
+   }
+  },
+  {
+   "id": "401909451",
+   "matchup": "San Antonio Spurs at Dallas Mavericks",
+   "away": {
+    "code": "SA",
+    "name": "San Antonio Spurs"
+   },
+   "home": {
+    "code": "DAL",
+    "name": "Dallas Mavericks"
+   },
+   "start": "9:30 PM ET",
+   "matchup_of_the_day": true,
+   "lead_game": true,
+   "trends": [
+    {
+     "trend": "Fade teams off a loss (Game ML)",
+     "season_record": "103-43",
+     "season_pct": "71%"
+    },
+    {
+     "trend": "Back road favorites (Game ML)",
+     "season_record": "89-41",
+     "season_pct": "68%"
+    },
+    {
+     "trend": "Back road favorites (1H ML)",
+     "season_record": "84-42",
+     "season_pct": "67%"
+    },
+    {
+     "trend": "SA has won the 1st half",
+     "season_record": "14-9",
+     "season_pct": "61%"
+    },
+    {
+     "trend": "Fade teams off a loss (2H ML)",
+     "season_record": "92-48",
+     "season_pct": "66%"
+    },
+    {
+     "trend": "Under: divisional games (1Q O/U)",
+     "season_record": "48-25",
+     "season_pct": "66%"
+    },
+    {
+     "trend": "Fade big favorites (1Q Spread)",
+     "season_record": "98-67",
+     "season_pct": "59%"
+    },
+    {
+     "trend": "Back home underdogs (1Q Spread)",
+     "season_record": "73-57",
+     "season_pct": "56%"
+    },
+    {
+     "trend": "Under: divisional games (Game O/U)",
+     "season_record": "46-28",
+     "season_pct": "62%"
+    },
+    {
+     "trend": "Back road favorites (1H Spread)",
+     "season_record": "75-55",
+     "season_pct": "58%"
+    },
+    {
+     "trend": "Fade teams off a loss (2H Spread)",
+     "season_record": "83-63",
+     "season_pct": "57%"
+    },
+    {
+     "trend": "Fade teams off a loss (Game Spread)",
+     "season_record": "81-65",
+     "season_pct": "55%"
+    },
+    {
+     "trend": "DAL has lost the 1st quarter",
+     "season_record": "7-14",
+     "season_pct": "33%"
+    }
+   ],
+   "streaks": [
+    "Mavericks 1st quarters have gone Under 4 straight",
+    "Spurs have failed to cover the 1st half spread 5 straight"
+   ],
+   "lines": {
+    "1Q": {
+     "moneyline": {
+      "SA": {
+       "open": -190,
+       "now": -220,
+       "best_book": "FanDuel"
+      },
+      "DAL": {
+       "open": 175,
+       "now": 190,
+       "best_book": "DraftKings"
+      }
+     },
+     "spread": {
+      "SA": {
+       "open": -2.5,
+       "now": -3.5,
+       "price": -102,
+       "best_book": "FanDuel"
+      },
+      "DAL": {
+       "open": 2.5,
+       "now": 3.5,
+       "price": -112,
+       "best_book": "DraftKings"
+      }
+     },
+     "total": {
+      "open": 60.5,
+      "now": 58.5,
+      "over": -113,
+      "under": -105,
+      "best_book_over": "FanDuel"
+     }
+    },
+    "1H": {
+     "moneyline": {
+      "SA": {
+       "open": -250,
+       "now": -240,
+       "best_book": "Hard Rock Bet"
+      },
+      "DAL": {
+       "open": 210,
+       "now": 210,
+       "best_book": "BetRivers"
+      }
+     },
+     "spread": {
+      "SA": {
+       "open": -4.5,
+       "now": -5.5,
+       "price": -105,
+       "best_book": "DraftKings"
+      },
+      "DAL": {
+       "open": 4.5,
+       "now": 5.5,
+       "price": -110,
+       "best_book": "Caesars"
+      }
+     },
+     "total": {
+      "open": 114.5,
+      "now": 115.5,
+      "over": -105,
+      "under": -110,
+      "best_book_over": "DraftKings"
+     }
+    }
+   },
+   "headline_trend": {
+    "trend": "Fade teams off a loss (Game ML)",
+    "card": "FADE TEAMS OFF A LOSS · GAME ML · 71% (103-43)"
+   }
+  }
+ ],
+ "trends_page": "/nba/trends/",
+ "teams": {
+  "ATL": {
+   "name": "Atlanta Hawks",
+   "rates": [
+    {
+     "rate": "covered the 1Q spread",
+     "this season": {
+      "record": "7-14",
+      "pct": "33%",
+      "games": 21
+     },
+     "on the road": {
+      "record": "6-6",
+      "pct": "50%",
+      "games": 12
+     },
+     "as favorites": {
+      "record": "3-11",
+      "pct": "21%",
+      "games": 14
+     }
+    },
+    {
+     "rate": "went Over the 1Q total",
+     "this season": {
+      "record": "8-12",
+      "pct": "40%",
+      "games": 20
+     },
+     "on the road": {
+      "record": "5-6",
+      "pct": "45%",
+      "games": 11
+     },
+     "as favorites": {
+      "record": "5-9",
+      "pct": "36%",
+      "games": 14
+     }
+    },
+    {
+     "rate": "won the 1Q",
+     "this season": {
+      "record": "7-14",
+      "pct": "33%",
+      "games": 21
+     },
+     "on the road": {
+      "record": "6-6",
+      "pct": "50%",
+      "games": 12
+     },
+     "as favorites": {
+      "record": "3-11",
+      "pct": "21%",
+      "games": 14
+     }
+    },
+    {
+     "rate": "covered the 1H spread",
+     "this season": {
+      "record": "10-11",
+      "pct": "48%",
+      "games": 21
+     },
+     "on the road": {
+      "record": "8-4",
+      "pct": "67%",
+      "games": 12
+     },
+     "as favorites": {
+      "record": "5-9",
+      "pct": "36%",
+      "games": 14
+     }
+    },
+    {
+     "rate": "went Over the 1H total",
+     "this season": {
+      "record": "11-10",
+      "pct": "52%",
+      "games": 21
+     },
+     "on the road": {
+      "record": "5-7",
+      "pct": "42%",
+      "games": 12
+     },
+     "as favorites": {
+      "record": "8-6",
+      "pct": "57%",
+      "games": 14
+     }
+    },
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "10-10",
+      "pct": "50%",
+      "games": 20
+     },
+     "on the road": {
+      "record": "8-3",
+      "pct": "73%",
+      "games": 11
+     },
+     "as favorites": {
+      "record": "6-8",
+      "pct": "43%",
+      "games": 14
+     }
+    }
+   ]
+  },
+  "DAL": {
+   "name": "Dallas Mavericks",
+   "rates": [
+    {
+     "rate": "covered the 1Q spread",
+     "this season": {
+      "record": "9-12",
+      "pct": "43%",
+      "games": 21
+     },
+     "on the road": {
+      "record": "3-7",
+      "pct": "30%",
+      "games": 10
+     },
+     "as underdogs": {
+      "record": "6-6",
+      "pct": "50%",
+      "games": 12
+     },
+     "at home": {
+      "record": "6-5",
+      "pct": "55%",
+      "games": 11
+     }
+    },
+    {
+     "rate": "went Over the 1Q total",
+     "this season": {
+      "record": "9-12",
+      "pct": "43%",
+      "games": 21
+     },
+     "on the road": {
+      "record": "4-6",
+      "pct": "40%",
+      "games": 10
+     },
+     "as underdogs": {
+      "record": "4-8",
+      "pct": "33%",
+      "games": 12
+     },
+     "at home": {
+      "record": "5-6",
+      "pct": "45%",
+      "games": 11
+     }
+    },
+    {
+     "rate": "won the 1Q",
+     "this season": {
+      "record": "7-13",
+      "pct": "35%",
+      "games": 20
+     },
+     "as underdogs": {
+      "record": "4-8",
+      "pct": "33%",
+      "games": 12
+     },
+     "at home": {
+      "record": "5-6",
+      "pct": "45%",
+      "games": 11
+     }
+    },
+    {
+     "rate": "covered the 1H spread",
+     "this season": {
+      "record": "9-12",
+      "pct": "43%",
+      "games": 21
+     },
+     "on the road": {
+      "record": "4-6",
+      "pct": "40%",
+      "games": 10
+     },
+     "as underdogs": {
+      "record": "4-8",
+      "pct": "33%",
+      "games": 12
+     },
+     "at home": {
+      "record": "5-6",
+      "pct": "45%",
+      "games": 11
+     }
+    },
+    {
+     "rate": "went Over the 1H total",
+     "this season": {
+      "record": "10-11",
+      "pct": "48%",
+      "games": 21
+     },
+     "on the road": {
+      "record": "5-5",
+      "pct": "50%",
+      "games": 10
+     },
+     "as underdogs": {
+      "record": "5-7",
+      "pct": "42%",
+      "games": 12
+     },
+     "at home": {
+      "record": "5-6",
+      "pct": "45%",
+      "games": 11
+     }
+    },
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "9-11",
+      "pct": "45%",
+      "games": 20
+     },
+     "on the road": {
+      "record": "4-6",
+      "pct": "40%",
+      "games": 10
+     },
+     "as underdogs": {
+      "record": "4-8",
+      "pct": "33%",
+      "games": 12
+     },
+     "at home": {
+      "record": "5-5",
+      "pct": "50%",
+      "games": 10
+     }
+    }
+   ]
+  },
+  "PHI": {
+   "name": "Philadelphia 76ers",
+   "rates": [
+    {
+     "rate": "covered the 1Q spread",
+     "this season": {
+      "record": "9-14",
+      "pct": "39%",
+      "games": 23
+     },
+     "on the road": {
+      "record": "3-7",
+      "pct": "30%",
+      "games": 10
+     },
+     "at home": {
+      "record": "6-7",
+      "pct": "46%",
+      "games": 13
+     },
+     "as favorites": {
+      "record": "6-9",
+      "pct": "40%",
+      "games": 15
+     }
+    },
+    {
+     "rate": "went Over the 1Q total",
+     "this season": {
+      "record": "10-13",
+      "pct": "43%",
+      "games": 23
+     },
+     "on the road": {
+      "record": "5-5",
+      "pct": "50%",
+      "games": 10
+     },
+     "at home": {
+      "record": "5-8",
+      "pct": "38%",
+      "games": 13
+     },
+     "as favorites": {
+      "record": "7-8",
+      "pct": "47%",
+      "games": 15
+     }
+    },
+    {
+     "rate": "won the 1Q",
+     "this season": {
+      "record": "10-12",
+      "pct": "45%",
+      "games": 22
+     },
+     "at home": {
+      "record": "6-7",
+      "pct": "46%",
+      "games": 13
+     },
+     "as favorites": {
+      "record": "7-7",
+      "pct": "50%",
+      "games": 14
+     }
+    },
+    {
+     "rate": "covered the 1H spread",
+     "this season": {
+      "record": "9-14",
+      "pct": "39%",
+      "games": 23
+     },
+     "on the road": {
+      "record": "6-4",
+      "pct": "60%",
+      "games": 10
+     },
+     "at home": {
+      "record": "3-10",
+      "pct": "23%",
+      "games": 13
+     },
+     "as favorites": {
+      "record": "5-10",
+      "pct": "33%",
+      "games": 15
+     }
+    },
+    {
+     "rate": "went Over the 1H total",
+     "this season": {
+      "record": "11-12",
+      "pct": "48%",
+      "games": 23
+     },
+     "on the road": {
+      "record": "3-7",
+      "pct": "30%",
+      "games": 10
+     },
+     "at home": {
+      "record": "8-5",
+      "pct": "62%",
+      "games": 13
+     },
+     "as favorites": {
+      "record": "8-7",
+      "pct": "53%",
+      "games": 15
+     }
+    },
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "13-8",
+      "pct": "62%",
+      "games": 21
+     },
+     "on the road": {
+      "record": "6-4",
+      "pct": "60%",
+      "games": 10
+     },
+     "at home": {
+      "record": "7-4",
+      "pct": "64%",
+      "games": 11
+     },
+     "as favorites": {
+      "record": "9-4",
+      "pct": "69%",
+      "games": 13
+     }
+    }
+   ]
+  },
+  "SA": {
+   "name": "San Antonio Spurs",
+   "rates": [
+    {
+     "rate": "covered the 1Q spread",
+     "this season": {
+      "record": "10-13",
+      "pct": "43%",
+      "games": 23
+     },
+     "at home": {
+      "record": "7-6",
+      "pct": "54%",
+      "games": 13
+     },
+     "as favorites": {
+      "record": "10-13",
+      "pct": "43%",
+      "games": 23
+     },
+     "on the road": {
+      "record": "3-7",
+      "pct": "30%",
+      "games": 10
+     }
+    },
+    {
+     "rate": "went Over the 1Q total",
+     "this season": {
+      "record": "13-10",
+      "pct": "57%",
+      "games": 23
+     },
+     "at home": {
+      "record": "7-6",
+      "pct": "54%",
+      "games": 13
+     },
+     "as favorites": {
+      "record": "13-10",
+      "pct": "57%",
+      "games": 23
+     },
+     "on the road": {
+      "record": "6-4",
+      "pct": "60%",
+      "games": 10
+     }
+    },
+    {
+     "rate": "won the 1Q",
+     "this season": {
+      "record": "13-10",
+      "pct": "57%",
+      "games": 23
+     },
+     "at home": {
+      "record": "9-4",
+      "pct": "69%",
+      "games": 13
+     },
+     "as favorites": {
+      "record": "13-10",
+      "pct": "57%",
+      "games": 23
+     },
+     "on the road": {
+      "record": "4-6",
+      "pct": "40%",
+      "games": 10
+     }
+    },
+    {
+     "rate": "covered the 1H spread",
+     "this season": {
+      "record": "10-13",
+      "pct": "43%",
+      "games": 23
+     },
+     "at home": {
+      "record": "5-8",
+      "pct": "38%",
+      "games": 13
+     },
+     "as favorites": {
+      "record": "10-13",
+      "pct": "43%",
+      "games": 23
+     },
+     "on the road": {
+      "record": "5-5",
+      "pct": "50%",
+      "games": 10
+     }
+    },
+    {
+     "rate": "went Over the 1H total",
+     "this season": {
+      "record": "11-12",
+      "pct": "48%",
+      "games": 23
+     },
+     "at home": {
+      "record": "6-7",
+      "pct": "46%",
+      "games": 13
+     },
+     "as favorites": {
+      "record": "11-12",
+      "pct": "48%",
+      "games": 23
+     },
+     "on the road": {
+      "record": "5-5",
+      "pct": "50%",
+      "games": 10
+     }
+    },
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "14-9",
+      "pct": "61%",
+      "games": 23
+     },
+     "at home": {
+      "record": "8-5",
+      "pct": "62%",
+      "games": 13
+     },
+     "as favorites": {
+      "record": "14-9",
+      "pct": "61%",
+      "games": 23
+     },
+     "on the road": {
+      "record": "6-4",
+      "pct": "60%",
+      "games": 10
+     }
+    }
+   ]
+  }
+ },
+ "league_trends": [
+  {
+   "trend": "Fade teams off a loss",
+   "market": "Game ML",
+   "record": "103-43",
+   "pct": "71%",
+   "games": 146,
+   "fits_tonight": [
+    "Philadelphia 76ers at Atlanta Hawks",
+    "San Antonio Spurs at Dallas Mavericks"
+   ]
+  },
+  {
+   "trend": "Back road favorites",
+   "market": "Game ML",
+   "record": "89-41",
+   "pct": "68%",
+   "games": 130,
+   "fits_tonight": [
+    "Philadelphia 76ers at Atlanta Hawks",
+    "San Antonio Spurs at Dallas Mavericks"
+   ]
+  },
+  {
+   "trend": "Back road favorites",
+   "market": "1H ML",
+   "record": "84-42",
+   "pct": "67%",
+   "games": 126,
+   "fits_tonight": [
+    "Philadelphia 76ers at Atlanta Hawks",
+    "San Antonio Spurs at Dallas Mavericks"
+   ]
+  },
+  {
+   "trend": "Fade teams off a loss",
+   "market": "2H ML",
+   "record": "92-48",
+   "pct": "66%",
+   "games": 140,
+   "fits_tonight": [
+    "Philadelphia 76ers at Atlanta Hawks",
+    "San Antonio Spurs at Dallas Mavericks"
+   ]
+  },
+  {
+   "trend": "Under: divisional games",
+   "market": "1Q O/U",
+   "record": "48-25",
+   "pct": "66%",
+   "games": 73,
+   "fits_tonight": [
+    "San Antonio Spurs at Dallas Mavericks"
+   ]
+  },
+  {
+   "trend": "Fade big favorites",
+   "market": "1Q Spread",
+   "record": "98-67",
+   "pct": "59%",
+   "games": 165,
+   "fits_tonight": [
+    "San Antonio Spurs at Dallas Mavericks"
+   ]
+  },
+  {
+   "trend": "Under: divisional games",
+   "market": "Game O/U",
+   "record": "46-28",
+   "pct": "62%",
+   "games": 74,
+   "fits_tonight": [
+    "San Antonio Spurs at Dallas Mavericks"
+   ]
+  },
+  {
+   "trend": "Back road favorites",
+   "market": "1H Spread",
+   "record": "75-55",
+   "pct": "58%",
+   "games": 130,
+   "fits_tonight": [
+    "Philadelphia 76ers at Atlanta Hawks",
+    "San Antonio Spurs at Dallas Mavericks"
+   ]
+  },
+  {
+   "trend": "Fade teams off a loss",
+   "market": "2H Spread",
+   "record": "83-63",
+   "pct": "57%",
+   "games": 146,
+   "fits_tonight": [
+    "Philadelphia 76ers at Atlanta Hawks",
+    "San Antonio Spurs at Dallas Mavericks"
+   ]
+  },
+  {
+   "trend": "Back small underdogs",
+   "market": "1Q Spread",
+   "record": "101-78",
+   "pct": "56%",
+   "games": 179,
+   "fits_tonight": [
+    "Philadelphia 76ers at Atlanta Hawks"
+   ]
+  },
+  {
+   "trend": "Back home underdogs",
+   "market": "1Q Spread",
+   "record": "73-57",
+   "pct": "56%",
+   "games": 130,
+   "fits_tonight": [
+    "Philadelphia 76ers at Atlanta Hawks",
+    "San Antonio Spurs at Dallas Mavericks"
+   ]
+  },
+  {
+   "trend": "Fade teams off a loss",
+   "market": "Game Spread",
+   "record": "81-65",
+   "pct": "55%",
+   "games": 146,
+   "fits_tonight": [
+    "Philadelphia 76ers at Atlanta Hawks",
+    "San Antonio Spurs at Dallas Mavericks"
+   ]
+  }
+ ],
+ "edge_plays": [],
+ "boxes": {
+  "stat_of_night": {
+   "sport": "nba",
+   "number": "70%",
+   "line": "PHI failed to cover the 1Q spread · 7-3 on the road",
+   "text": "The Philadelphia 76ers failed to cover the 1Q spread in 7 of 10 games on the road."
+  },
+  "league_trend": {
+   "sport": "nba",
+   "number": "71%",
+   "line": "Fade teams off a loss · Game ML · 103-43",
+   "text": "Fade teams off a loss 103-43 this season; tonight it fits Philadelphia 76ers at Atlanta Hawks and 1 more game.",
+   "id": "off_loss:game:ml:fade"
+  }
+ }
+}
