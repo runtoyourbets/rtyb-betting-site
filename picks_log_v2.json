@@ -3378,6 +3378,12 @@
    "agree": 4,
    "align": "Mixed",
    "away": "brown-bears",
+   "close": {
+    "line": -1.5,
+    "price": -110
+   },
+   "clv": 0.0116,
+   "clv_line": -1.0,
    "date": "2026-12-04",
    "evidence": [
     "E1",
@@ -4510,6 +4516,12 @@
    "agree": 4,
    "align": "Mixed",
    "away": "columbia-lions",
+   "close": {
+    "line": 61.5,
+    "price": -115
+   },
+   "clv": 0.0349,
+   "clv_line": 1.0,
    "date": "2026-12-04",
    "evidence": [
     "E1",
@@ -5281,6 +5293,12 @@
    "agree": 3,
    "align": "Mixed",
    "away": "jacksonville-state-gamecocks",
+   "close": {
+    "line": -3.5,
+    "price": 100
+   },
+   "clv": -0.0098,
+   "clv_line": 0.0,
    "date": "2026-12-04",
    "evidence": [
     "E1",
@@ -5319,6 +5337,12 @@
    "agree": 3,
    "align": "Mixed",
    "away": "jacksonville-state-gamecocks",
+   "close": {
+    "line": 10.5,
+    "price": -140
+   },
+   "clv": 0.0219,
+   "clv_line": 0.0,
    "date": "2026-12-04",
    "evidence": [
     "E1",
