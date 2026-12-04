@@ -112,3 +112,22 @@ class PlansPagesTest(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class DeviceLimitTest(unittest.TestCase):
+    """2 devices per account (Dec 4): every page checks in with the Worker; a bumped device signs out."""
+
+    def test_access_checks_in(self):
+        import access
+        js = access.script()
+        self.assertIn("'/account/device'", js)
+        self.assertIn('fresh: !known', js)
+        self.assertIn('bumpedNote()', js)
+
+    def test_worker_route_and_table(self):
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        w = open(os.path.join(root, 'worker', 'rtyb-admin-worker.js')).read()
+        self.assertIn('path === "/account/device"', w)
+        self.assertIn('DEVICE_LIMIT', w)
+        sql = open(os.path.join(root, 'supabase', 'device_sessions.sql')).read()
+        self.assertIn('enable row level security', sql)

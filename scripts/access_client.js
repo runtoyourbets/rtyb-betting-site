@@ -936,14 +936,65 @@
         });
     fresh.then(function(s) {
       if (!s) return;
-      return fetch(SB_URL + '/rest/v1/profiles?select=plan&id=eq.' + encodeURIComponent(s.user.id), {
-        headers: { apikey: SB_KEY, Authorization: 'Bearer ' + s.access_token }
-      }).then(function(r) { return r.ok ? r.json() : null; }).then(function(rows) {
+      return checkDevice(s).then(function(bumped) {
+        if (bumped) return null;   // signed out here: no plan to show
+        return fetch(SB_URL + '/rest/v1/profiles?select=plan&id=eq.' + encodeURIComponent(s.user.id), {
+          headers: { apikey: SB_KEY, Authorization: 'Bearer ' + s.access_token }
+        }).then(function(r) { return r.ok ? r.json() : null; });
+      }).then(function(rows) {
         if (!rows || !rows.length) return;
         var plan = rows[0].plan === 'premium' ? 'premium' : 'free';
         if (plan !== getState()) setState(plan, s.user.email);
       });
     })['catch'](function() {});
+  }
+
+  // ------------------------------------------- 2 devices per account (Dec 4)
+  // Each browser has its own device id. Signed in here for the first time: it checks in as new, and
+  // the Worker signs out the account's least recently used device beyond 2. Signed in before: it
+  // checks in (every few minutes), and if a newer sign-in elsewhere bumped it, it signs out here.
+  var WORKER = 'https://rtyb-admin.cdavid1919.workers.dev';
+  var DEV_ID = 'rtyb-device', DEV_USER = 'rtyb-device-user', DEV_AT = 'rtyb-device-at';
+  function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} return null; }
+  function deviceId() {
+    var id = ls(DEV_ID);
+    if (!id) {
+      var a = new Uint8Array(16); (window.crypto || {}).getRandomValues ? crypto.getRandomValues(a) : a.forEach(function(_, i) { a[i] = Math.random() * 256; });
+      id = Array.prototype.map.call(a, function(b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+      ls(DEV_ID, id);
+    }
+    return id;
+  }
+  function deviceLabel() {
+    var u = navigator.userAgent || '';
+    var os = /iPhone|iPad/.test(u) ? 'iPhone/iPad' : /Android/.test(u) ? 'Android' : /Mac OS/.test(u) ? 'Mac' : /Windows/.test(u) ? 'Windows' : 'Other';
+    var br = /Edg\//.test(u) ? 'Edge' : /CriOS|Chrome\//.test(u) ? 'Chrome' : /FxiOS|Firefox\//.test(u) ? 'Firefox' : /Safari\//.test(u) ? 'Safari' : 'Browser';
+    return os + ' ' + br;
+  }
+  function checkDevice(s) {
+    var known = ls(DEV_USER) === s.user.id, at = +(ls(DEV_AT) || 0);
+    if (known && Date.now() - at < 5 * 60000) return Promise.resolve(false);   // checked in a few minutes ago
+    ls(DEV_AT, String(Date.now()));
+    return fetch(WORKER + '/account/device', {
+      method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + s.access_token },
+      body: JSON.stringify({ device: deviceId(), fresh: !known, label: deviceLabel() })
+    }).then(function(r) { return r.ok ? r.json() : null; }).then(function(j) {
+      if (!j || !j.ok) return false;
+      if (j.active) { ls(DEV_USER, s.user.id); return false; }
+      // signed in on 2 newer devices since: sign out here
+      ls(SB_TOKEN, null); ls(DEV_USER, null);
+      setState('guest');
+      bumpedNote();
+      return true;
+    })['catch'](function() { return false; });
+  }
+  function bumpedNote() {
+    var d = document.createElement('div');
+    d.className = 'acc-bump'; d.setAttribute('role', 'alert');
+    d.innerHTML = '<p><strong>You were signed out.</strong> Your account is signed in on 2 other devices. Each account works on up to 2 at a time.</p>' +
+      '<a class="acc-bump-in" href="' + (window.RTYB_ROOT || '/') + 'login/">Sign in again</a><button type="button" class="acc-bump-x" aria-label="Close">&times;</button>';
+    d.querySelector('.acc-bump-x').addEventListener('click', function() { d.remove(); });
+    document.body.appendChild(d);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

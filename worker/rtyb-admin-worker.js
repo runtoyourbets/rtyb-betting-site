@@ -73,6 +73,7 @@
  * Members' account page (Dec 4; the member's Supabase access token as "Authorization: Bearer", no admin secret):
  *   /account/summary   plan, price, renewal date, cancel-at-period-end and card, live from Stripe
  *   /account/portal     body: {flow: manage|cancel|switch, return_url} -- a Stripe portal link for that member
+ *   /account/device     body: {device, fresh, label} -- the 2-device limit (see deviceCheckIn)
  *
  * Stripe (Dec 3; no admin secret -- Stripe signs the request instead):
  *   POST /stripe/webhook  Stripe's events for the Premium Payment Links. Checks the Stripe-Signature
@@ -1045,6 +1046,42 @@ async function accountRoute(request, env, path) {
   }
 }
 
+// --- Shared-login limit (Dec 4): an account is signed in on at most DEVICE_LIMIT devices (default 2).
+// Every page (access.js) checks in with its device id, at most every few minutes. A device the
+// account already knows: still in, last_seen updated. A device that just signed in (fresh): added,
+// and the least recently used beyond the limit are dropped. A device that was dropped: told to sign
+// out. Table public.device_sessions (supabase/device_sessions.sql); RLS on, no policies.
+const DEVICE_RE = /^[A-Za-z0-9_-]{8,64}$/;
+
+async function deviceCheckIn(env, user, body) {
+  const device = String((body && body.device) || "");
+  if (!DEVICE_RE.test(device)) return { ok: false, status: 400, detail: "Bad device id" };
+  const limit = Math.max(1, parseInt(env.DEVICE_LIMIT || "2", 10) || 2);
+  const h = { "apikey": sbKey(env), "Content-Type": "application/json" };
+  const base = `${SUPABASE_URL}/rest/v1/device_sessions`;
+  const r = await fetch(`${base}?select=device_id,last_seen&user_id=eq.${user.id}&order=last_seen.desc`, { headers: h });
+  if (!r.ok) return { ok: false, status: 502, detail: `Supabase ${r.status}` };
+  const rows = await r.json();
+  const now = new Date().toISOString();
+  const label = String((body && body.label) || "").slice(0, 60) || null;
+  if (rows.some((x) => x.device_id === device)) {
+    await fetch(`${base}?user_id=eq.${user.id}&device_id=eq.${encodeURIComponent(device)}`,
+      { method: "PATCH", headers: { ...h, "Prefer": "return=minimal" }, body: JSON.stringify({ last_seen: now }) });
+    return { ok: true, active: true };
+  }
+  if (!body.fresh) return { ok: true, active: false };   // dropped by a newer sign-in elsewhere
+  const ins = await fetch(base, { method: "POST", headers: { ...h, "Prefer": "return=minimal,resolution=merge-duplicates" },
+    body: JSON.stringify({ user_id: user.id, device_id: device, label, last_seen: now }) });
+  if (!ins.ok) return { ok: false, status: 502, detail: `Supabase ${ins.status}` };
+  const drop = rows.slice(Math.max(0, limit - 1));   // keep the newest limit-1 others, plus this one
+  for (const x of drop) {
+    await fetch(`${base}?user_id=eq.${user.id}&device_id=eq.${encodeURIComponent(x.device_id)}`,
+      { method: "DELETE", headers: { ...h, "Prefer": "return=minimal" } });
+  }
+  if (drop.length) console.log(`devices: ${user.id} signed in on a new device; ${drop.length} older signed out`);
+  return { ok: true, active: true, signed_out: drop.length };
+}
+
 // Admin: set a member's status by hand (the Members tab's Free | Premium | Comp pills).
 // Comp = Premium access for free: plan "premium", subscription_status "comp" (the Stripe webhook only
 // touches rows by their Stripe subscription, so a comp is never overwritten). This never changes a
@@ -1166,6 +1203,16 @@ export default {
     // a member's own account page (their Supabase sign-in, no admin secret)
     {
       const path = new URL(request.url).pathname;
+      if (path === "/account/device") {
+        try {
+          const user = await memberFromToken(env, request);
+          if (!user) return json({ ok: false, error: "Sign in again" }, 401);
+          let body = {};
+          try { body = await request.json(); } catch { body = {}; }
+          const r = await deviceCheckIn(env, user, body);
+          return r.ok ? json(r) : json({ ok: false, error: r.detail }, r.status);
+        } catch (e) { console.log(`devices: ${e.message}`); return json({ ok: false, error: "Unavailable" }, 502); }
+      }
       if (path === "/account/summary" || path === "/account/portal") {
         try { return await accountRoute(request, env, path); }
         catch (e) { console.log(`account: ${e.message}`); return json({ ok: false, error: "Account is unavailable right now" }, 502); }

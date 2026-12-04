@@ -4562,6 +4562,12 @@ __THEME_HEAD__
   .pl-co-t { margin: 0 0 12px; color: var(--text); font-family: var(--ff-display); font-size: var(--fs-pl-h2); font-weight: var(--fw-title); text-transform: uppercase; }
   .pl-co-test { margin: 0 0 18px; color: var(--text-muted); font-family: var(--ff-body); font-size: var(--fs-price); }
   .pl-co-card .pl-btn + .pl-btn { margin-top: 8px; }
+  /* "You were signed out" (2 devices per account, Dec 4) */
+  .acc-bump { position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%); z-index: 1000; width: min(440px, calc(100% - 24px)); box-sizing: border-box; display: grid; grid-template-columns: 1fr auto; gap: 10px 12px; align-items: center; padding: 14px 16px; border: 1px solid var(--free); border-radius: 14px; background: var(--panel); box-shadow: 0 10px 30px rgba(0,0,0,0.35); }
+  .acc-bump p { grid-column: 1 / -1; margin: 0; padding-right: 28px; color: var(--text); font-family: var(--ff-body); font-size: var(--fs-body); line-height: 1.45; }
+  .acc-bump strong { font-weight: var(--fw-title); }
+  .acc-bump-in { justify-self: start; color: var(--free-text); font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-team); }
+  .acc-bump-x { position: absolute; top: 6px; right: 8px; width: 36px; height: 36px; border: 0; background: none; color: var(--text-muted); font-size: var(--fs-section); cursor: pointer; }
   /* Continue with Google (Dec 4): Google's own button style, white with the four-color G */
   .pl-oauth { gap: 12px; margin: 0; background: var(--g-btn-bg); color: var(--g-btn-text); border: 1px solid var(--g-btn-line); font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); letter-spacing: normal; text-transform: none; }
   .pl-oauth:disabled { opacity: 0.6; cursor: default; }
