@@ -850,7 +850,7 @@ async function stripeSignatureOk(env, raw, header) {
   }
   const t = (parts.t || [])[0];
   if (!t || Math.abs(Date.now() / 1000 - Number(t)) > STRIPE_TOLERANCE_S) return false;
-  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(env.STRIPE_WEBHOOK_SECRET),
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(String(env.STRIPE_WEBHOOK_SECRET).trim()),
     { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
   const want = hex(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(`${t}.${raw}`)));
   return (parts.v1 || []).some((v) => sameText(v, want));
@@ -861,7 +861,7 @@ async function updateProfiles(env, filter, fields) {
   const r = await fetch(`${SUPABASE_URL}/rest/v1/profiles?${filter}`, {
     method: "PATCH",
     headers: {
-      "apikey": env.SUPABASE_SECRET_KEY,
+      "apikey": String(env.SUPABASE_SECRET_KEY).trim(),   // a pasted secret can carry a stray space or line break
       "Content-Type": "application/json",
       "Prefer": "return=representation",
     },

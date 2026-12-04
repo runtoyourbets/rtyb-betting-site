@@ -257,7 +257,7 @@
     document.getElementById('plCoT').textContent = title;
     document.getElementById('plCoAmt').textContent = ''; document.getElementById('plCoPer').textContent = '';
     co.querySelector('.pl-co-test').textContent = text;
-    document.getElementById('plCoGo').hidden = true;
+    document.getElementById('plCoGo').style.display = 'none';   // .pl-btn sets display, so hidden alone doesn't hide it
     co.hidden = false;
   }
   document.addEventListener('click', function(e) {
