@@ -3569,6 +3569,12 @@
    "agree": 4,
    "align": "Aligned",
    "away": "uc-santa-barbara-gauchos",
+   "close": {
+    "line": -4.5,
+    "price": 100
+   },
+   "clv": 0.0,
+   "clv_line": -2.0,
    "date": "2026-12-03",
    "evidence": [
     "E4",
@@ -3917,12 +3923,13 @@
    "sel": "away",
    "sport": "ncaab",
    "start": "2026-12-04T00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Rider"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "ncaab|401921143|1h|total|hi": {
    "against": 0,
@@ -3969,12 +3976,13 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-04T00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Over",
     "Rider"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "ncaab|401921143|game|ml|away": {
    "against": 0,
@@ -4022,12 +4030,13 @@
    "sel": "away",
    "sport": "ncaab",
    "start": "2026-12-04T00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Rider"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "ncaab|401921874|game|ats|away": {
    "against": 0,
@@ -7656,12 +7665,13 @@
    "sel": "tie",
    "sport": "nhl",
    "start": "2026-12-04T00:00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Plus",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nhl|2026020450|game|ml|away": {
    "against": 0,
@@ -7713,13 +7723,14 @@
    "sel": "away",
    "sport": "nhl",
    "start": "2026-12-04T00:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.6897
   },
   "nhl|2026020451|1p|ml|home": {
    "against": 1,
