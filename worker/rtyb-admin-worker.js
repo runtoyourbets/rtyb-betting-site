@@ -1242,6 +1242,166 @@ async function stripeWebhook(request, env) {
   return json({ ok: true });
 }
 
+// --- member emails (Chris, Dec 4): Welcome, Premium welcome (paid or comp), and a day-5 newsletter nudge ---
+// Sent by the 10-minute timer (scheduled), never by a page. Each goes once per member: profiles keeps
+// welcome_sent_at, premium_welcome_sent_at and followup_sent_at (supabase/member_emails.sql). Needs the
+// RESEND_API_KEY secret; the day-5 email also needs BEEHIIV_API_KEY + BEEHIIV_PUB_ID (it goes only to
+// members who aren't on the Running Tab). Missing keys: that email waits, nothing breaks.
+const SITE = "https://runtoyourbets.com/";
+const MAIL_FROM = "Run To Your Bets <noreply@runtoyourbets.com>";
+const MAIL_REPLY = "info@runtoyourbets.com";
+const FOLLOWUP_DAYS = 5;
+const MAIL_BATCH = 25;   // per timer run, per email
+
+const E = {   // the email palette (light card, dark header: the same as the sign-in emails)
+  page: "#F5F7FA", card: "#FFFFFF", line: "#D5DCE5", soft: "#E6EBF1", ink: "#141B24", muted: "#5A6676",
+  dark: "#0B0F15", gold: "#F5C542", purple: "#4B2FB8", lilac: "#EFEAFE", goldTint: "#FBF3D6",
+  head: "'Barlow Condensed','Arial Narrow',Arial,sans-serif", body: "'Source Sans 3',Helvetica,Arial,sans-serif",
+};
+function escMail(t) { return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+function mailButton(label, href, kind) {
+  const bg = kind === "purple" ? E.purple : E.gold, fg = kind === "purple" ? "#FFFFFF" : E.dark;
+  return `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:6px 0 4px;"><tr><td style="border-radius:10px;background:${bg};">` +
+    `<a href="${href}" style="display:inline-block;padding:15px 28px;font-family:${E.head};font-size:19px;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:${fg};text-decoration:none;border-radius:10px;">${label}</a></td></tr></table>`;
+}
+function mailList(items, tick) {   // a checklist: a colored tick, a bold lead, the rest
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:4px 0 20px;">` + items.map(([b, rest]) =>
+    `<tr><td width="30" valign="top" style="padding:7px 0;font-family:${E.body};font-size:17px;line-height:1.4;color:${tick};font-weight:700;">&#10003;</td>` +
+    `<td valign="top" style="padding:7px 0;font-family:${E.body};font-size:16px;line-height:1.45;color:${E.ink};"><strong>${b}</strong>${rest ? ` ${rest}` : ""}</td></tr>`).join("") + `</table>`;
+}
+function mailShell({ preheader, eyebrow, eyebrowColor, title, body, note }) {
+  return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>${escMail(title)}</title></head>
+<body style="margin:0;padding:0;background:${E.page};">
+<div style="display:none;max-height:0;overflow:hidden;">${escMail(preheader)}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${E.page};"><tr><td align="center" style="padding:24px 12px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;border-radius:14px;overflow:hidden;background:${E.card};border:1px solid ${E.line};">
+<tr><td align="center" style="background:${E.dark};padding:24px 20px 20px;">
+<a href="${SITE}" style="text-decoration:none;"><img src="${SITE}assets/email/logo.png" width="176" height="72" alt="RTYB - Run To Your Bets" style="display:block;border:0;width:176px;height:72px;"></a>
+</td></tr>
+<tr><td style="height:4px;line-height:4px;font-size:0;background:${E.gold};">&nbsp;</td></tr>
+<tr><td style="padding:32px 30px 10px;font-family:${E.body};color:${E.ink};">
+<p style="margin:0 0 8px;font-family:${E.body};font-size:12px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:${eyebrowColor};">${eyebrow}</p>
+<h1 style="margin:0 0 16px;font-family:${E.head};font-size:34px;line-height:1.05;font-weight:700;text-transform:uppercase;color:${E.ink};">${title}</h1>
+${body}
+<p style="margin:24px 0 0;font-size:14px;line-height:1.5;color:${E.muted};">${note || `Questions? Email <a href="mailto:${MAIL_REPLY}" style="color:${E.purple};">${MAIL_REPLY}</a>.`}</p>
+</td></tr>
+<tr><td style="padding:24px 30px 26px;font-family:Helvetica,Arial,sans-serif;font-size:12px;line-height:1.6;color:${E.muted};border-top:1px solid ${E.soft};">
+Run To Your Bets &middot; <a href="${SITE}" style="color:${E.muted};">runtoyourbets.com</a> &middot; <a href="${SITE}account/" style="color:${E.muted};">Your account</a><br>
+21+ only. Gambling problem? Call 1-800-GAMBLER.
+</td></tr></table>
+</td></tr></table></body></html>`;
+}
+const P = (t) => `<p style="margin:0 0 18px;font-size:17px;line-height:1.55;color:${E.ink};">${t}</p>`;
+
+function welcomeEmail() {
+  const body = P("Thanks for joining Run To Your Bets. We cover the bets that settle first: first period, first quarter, first half and first five innings, across the NHL, NBA, NFL, MLB and college.") +
+    P("Your free account unlocks:") +
+    mailList([["Free Picks", "every day"], ["More of every list:", "Trends and Streaks go deeper than for guests"], ["Matchups and Odds", "for every game, with the best price marked"]], E.purple) +
+    mailButton("See today&rsquo;s Free Picks", `${SITE}picks/`) +
+    `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:26px 0 0;"><tr><td style="padding:16px 18px;border-radius:12px;background:${E.goldTint};border:1px solid #E9D48A;font-family:${E.body};font-size:15px;line-height:1.5;color:${E.ink};">` +
+    `<strong>Want everything?</strong> Premium adds Premium Picks and Parlays, Due Factor &amp; Day Stats and Season Archives. From $9.99/month, auto-renews, cancel anytime. <a href="${SITE}pricing/" style="color:${E.purple};font-weight:700;">See Premium &rarr;</a></td></tr></table>`;
+  return { subject: "You're in. Welcome to Run To Your Bets",
+    html: mailShell({ preheader: "Your free account is ready: Free Picks, Trends, Streaks and more.", eyebrow: "Free account", eyebrowColor: E.purple, title: "You&rsquo;re in.", body }),
+    text: `You're in. Welcome to Run To Your Bets.\n\nWe cover the bets that settle first: first period, first quarter, first half and first five innings.\n\nYour free account unlocks:\n- Free Picks every day\n- More of every Trends and Streaks list\n- Matchups and Odds for every game\n\nToday's Free Picks: ${SITE}picks/\n\nWant everything? Premium from $9.99/month, auto-renews, cancel anytime: ${SITE}pricing/\n\nQuestions? ${MAIL_REPLY}\n21+ only. Gambling problem? Call 1-800-GAMBLER.` };
+}
+
+function premiumEmail(p) {
+  const comp = !ACTIVE.includes(p.subscription_status) || !p.stripe_subscription_id;
+  const yearly = p.billing_interval === "year";
+  const renew = p.current_period_end ? new Date(p.current_period_end).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "America/New_York" }) : "";
+  const planLine = comp
+    ? `<strong>Your plan:</strong> Premium, on us. Nothing to pay and nothing renews.`
+    : `<strong>Your plan:</strong> Premium ${yearly ? "Yearly, $99.99/year" : "Monthly, $9.99/month"}, auto-renews${renew ? ` on ${renew}` : ""}. Change or cancel anytime from <a href="${SITE}account/#billing" style="color:${E.purple};font-weight:700;">your account page</a>.`;
+  const body = P(comp ? "You&rsquo;ve been given Premium on Run To Your Bets. Everything is unlocked." : "Thanks for going Premium, and welcome to the full Run To Your Bets. Everything is unlocked now.") +
+    mailList([["Premium Picks and Parlays:", "every pick, every sport"], ["Every Trends and Streaks list,", "in full"], ["Due Factor &amp; Day Stats", ""], ["Season Archives", ""]], "#B8860B") +
+    mailButton("See today&rsquo;s Premium Picks", `${SITE}picks/`) +
+    `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:26px 0 0;"><tr><td style="padding:16px 18px;border-radius:12px;background:${E.lilac};border:1px solid #CFC3FA;font-family:${E.body};font-size:15px;line-height:1.5;color:${E.ink};">${planLine}</td></tr></table>`;
+  const textPlan = comp ? "Your plan: Premium, on us. Nothing to pay and nothing renews." :
+    `Your plan: Premium ${yearly ? "Yearly, $99.99/year" : "Monthly, $9.99/month"}, auto-renews${renew ? ` on ${renew}` : ""}. Change or cancel anytime: ${SITE}account/`;
+  return { subject: comp ? "Premium is on, on us" : "Premium is on. Here's everything you just unlocked",
+    html: mailShell({ preheader: "Premium Picks, Parlays, every list in full, Due Factor and Season Archives.", eyebrow: "RTYB Premium", eyebrowColor: "#8A5A00", title: "Premium is on.", body }),
+    text: `Premium is on.\n\n${comp ? "You've been given Premium on Run To Your Bets." : "Thanks for going Premium."} Everything is unlocked:\n- Premium Picks and Parlays\n- Every Trends and Streaks list, in full\n- Due Factor & Day Stats\n- Season Archives\n\nToday's Premium Picks: ${SITE}picks/\n\n${textPlan}\n\nQuestions? ${MAIL_REPLY}\n21+ only. Gambling problem? Call 1-800-GAMBLER.` };
+}
+
+function followupEmail() {
+  const body = P("You&rsquo;ve had your Run To Your Bets account for a few days. Thanks for sticking with us.") +
+    P("One thing you haven&rsquo;t turned on yet: <strong>the Running Tab</strong>, our free newsletter. Each issue has:") +
+    mailList([["Last night&rsquo;s results,", "how the early bets landed"], ["Tonight&rsquo;s best spots", "in the bets that settle first"], ["Streaks worth watching", "before the puck drops or the ball tips"]], E.purple) +
+    mailButton("Join the Running Tab, free", `${SITE}#running-tab`, "purple");
+  return { subject: "Get the Running Tab in your inbox",
+    html: mailShell({ preheader: "Our free newsletter: last night's results, tonight's spots.", eyebrow: "The Running Tab", eyebrowColor: E.purple, title: "One more free thing.", body,
+      note: `This is the only reminder we&rsquo;ll send about the newsletter. Questions? Email <a href="mailto:${MAIL_REPLY}" style="color:${E.purple};">${MAIL_REPLY}</a>.` }),
+    text: `One more free thing.\n\nYou've had your Run To Your Bets account for a few days. One thing you haven't turned on yet: the Running Tab, our free newsletter: last night's results, tonight's best spots, streaks worth watching.\n\nJoin free: ${SITE}#running-tab\n\nThis is the only reminder we'll send about the newsletter.\n21+ only. Gambling problem? Call 1-800-GAMBLER.` };
+}
+
+async function sendMail(env, to, m) {
+  const r = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { "Authorization": `Bearer ${String(env.RESEND_API_KEY).replace(/\s+/g, "")}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ from: MAIL_FROM, to: [to], reply_to: MAIL_REPLY, subject: m.subject, html: m.html, text: m.text }),
+  });
+  if (!r.ok) throw new Error(`Resend ${r.status}: ${(await r.text()).slice(0, 160)}`);
+}
+
+async function onNewsletter(env, email) {   // true / false, or null when Beehiiv can't say (try again next run)
+  if (!env.BEEHIIV_API_KEY || !env.BEEHIIV_PUB_ID) return null;
+  const r = await fetch(`https://api.beehiiv.com/v2/publications/${encodeURIComponent(env.BEEHIIV_PUB_ID)}/subscriptions/by_email/${encodeURIComponent(email)}`,
+    { headers: { "Authorization": `Bearer ${String(env.BEEHIIV_API_KEY).replace(/\s+/g, "")}` } });
+  if (r.status === 404) return false;
+  if (!r.ok) return null;
+  const j = await r.json().catch(() => ({}));
+  return !!(j.data && ["active", "validating", "pending"].includes(j.data.status));
+}
+
+async function confirmedEmail(env, id) {   // the member's email if they've confirmed it (Supabase Auth), else ""
+  const r = await fetch(`${SUPABASE_URL}/auth/v1/admin/users/${id}`, { headers: { "apikey": sbKey(env) } });
+  if (!r.ok) return "";
+  const u = await r.json();
+  return u.email_confirmed_at || u.confirmed_at ? String(u.email || "") : "";
+}
+
+async function memberEmails(env) {
+  if (!env.RESEND_API_KEY || !env.SUPABASE_SECRET_KEY) return;
+  const h = { "apikey": sbKey(env) };
+  const q = async (filter) => {
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/profiles?select=*&${filter}&limit=${MAIL_BATCH}`, { headers: h });
+    if (!r.ok) throw new Error(`profiles ${r.status}: ${(await r.text()).slice(0, 120)}`);
+    return r.json();
+  };
+  const now = () => new Date().toISOString();
+  // 1. Premium welcome: anyone Premium (paid, comp or set by hand) who hasn't had it
+  for (const p of await q("plan=eq.premium&premium_welcome_sent_at=is.null")) {
+    const to = await confirmedEmail(env, p.id); if (!to) continue;
+    try {
+      await sendMail(env, to, premiumEmail(p));
+      await updateProfiles(env, `id=eq.${p.id}`, { premium_welcome_sent_at: now(), welcome_sent_at: p.welcome_sent_at || now() });   // Premium first: no separate free welcome
+      console.log(`mail: premium welcome -> ${p.id}`);
+    } catch (e) { console.log(`mail: premium welcome ${p.id}: ${e.message}`); }
+  }
+  // 2. Welcome: confirmed members who haven't had one
+  for (const p of await q("welcome_sent_at=is.null")) {
+    const to = await confirmedEmail(env, p.id); if (!to) continue;
+    try {
+      await sendMail(env, to, welcomeEmail());
+      await updateProfiles(env, `id=eq.${p.id}`, { welcome_sent_at: now() });
+      console.log(`mail: welcome -> ${p.id}`);
+    } catch (e) { console.log(`mail: welcome ${p.id}: ${e.message}`); }
+  }
+  // 3. Day 5: members 5+ days old who aren't on the Running Tab (once; checked with Beehiiv)
+  if (!env.BEEHIIV_API_KEY || !env.BEEHIIV_PUB_ID) return;
+  const cutoff = new Date(Date.now() - FOLLOWUP_DAYS * 86400000).toISOString();
+  for (const p of await q(`followup_sent_at=is.null&welcome_sent_at=not.is.null&created_at=lt.${encodeURIComponent(cutoff)}`)) {
+    const to = await confirmedEmail(env, p.id); if (!to) continue;
+    const on = await onNewsletter(env, to);
+    if (on === null) continue;
+    try {
+      if (!on) await sendMail(env, to, followupEmail());
+      await updateProfiles(env, `id=eq.${p.id}`, { followup_sent_at: now() });   // on the newsletter already: marked, never sent
+      console.log(`mail: day 5 ${on ? "skipped (on the newsletter)" : "sent"} -> ${p.id}`);
+    } catch (e) { console.log(`mail: day 5 ${p.id}: ${e.message}`); }
+  }
+}
+
 // --- the 10-minute timer: start a refresh unless one is already queued or running ---
 const REFRESH_WORKFLOW = "refresh.yml";
 
@@ -1264,6 +1424,7 @@ async function startRefresh(env) {
 export default {
   async scheduled(event, env, ctx) {
     ctx.waitUntil(startRefresh(env));
+    ctx.waitUntil(memberEmails(env).catch((e) => console.log(`mail: ${e.message}`)));   // Welcome, Premium welcome, day 5 (Dec 4)
   },
 
   async fetch(request, env) {
