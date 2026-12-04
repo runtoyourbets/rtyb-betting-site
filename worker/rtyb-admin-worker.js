@@ -850,7 +850,7 @@ async function stripeSignatureOk(env, raw, header) {
   }
   const t = (parts.t || [])[0];
   if (!t || Math.abs(Date.now() / 1000 - Number(t)) > STRIPE_TOLERANCE_S) return false;
-  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(String(env.STRIPE_WEBHOOK_SECRET).trim()),
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(String(env.STRIPE_WEBHOOK_SECRET).replace(/\s+/g, "")),
     { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
   const want = hex(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(`${t}.${raw}`)));
   return (parts.v1 || []).some((v) => sameText(v, want));
@@ -861,7 +861,7 @@ async function updateProfiles(env, filter, fields) {
   const r = await fetch(`${SUPABASE_URL}/rest/v1/profiles?${filter}`, {
     method: "PATCH",
     headers: {
-      "apikey": String(env.SUPABASE_SECRET_KEY).trim(),   // a pasted secret can carry a stray space or line break
+      "apikey": String(env.SUPABASE_SECRET_KEY).replace(/\s+/g, ""),   // a pasted secret can carry spaces or line breaks
       "Content-Type": "application/json",
       "Prefer": "return=representation",
     },
@@ -882,7 +882,7 @@ async function stripeWebhook(request, env) {
   if (!env.SUPABASE_SECRET_KEY) return json({ ok: false, error: "SUPABASE_SECRET_KEY isn't set" }, 500);
   {
     // the key's shape, never the key: length, prefix and the codes of characters a header can't carry
-    const k = String(env.SUPABASE_SECRET_KEY).trim();
+    const k = String(env.SUPABASE_SECRET_KEY).replace(/\s+/g, "");
     const bad = [...k].filter((c) => !/[A-Za-z0-9_.-]/.test(c)).map((c) => c.charCodeAt(0));
     if (bad.length || !k.startsWith("sb_secret_")) {
       console.log(`stripe: SUPABASE_SECRET_KEY looks wrong: length ${k.length}, starts with sb_secret_: ${k.startsWith("sb_secret_")}, ` +
