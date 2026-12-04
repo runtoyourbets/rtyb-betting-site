@@ -37,7 +37,11 @@ class PlansPagesTest(unittest.TestCase):
         self.assertRegex(h, r'(?s)<a class="pl-up" href="\.\./pricing/"[^>]*>.*\$9\.99/mo')
         for f in ('plEmail', 'plPass'):
             self.assertIn(f'<label class="pl-l" for="{f}">', h)
-        self.assertNotIn('Google', h)   # not built yet: hidden
+        # Continue with Google (Dec 4) on Register and Sign in; Apple not yet
+        for page in (h, P.login_body()):
+            self.assertIn('data-pl-oauth="google"', page)
+            self.assertNotIn('Apple', page)
+        self.assertIn('sb.auth.signInWithOAuth({ provider:', P.plans_js())
 
     def test_table_rows_and_marks(self):
         h = P.pricing_body()

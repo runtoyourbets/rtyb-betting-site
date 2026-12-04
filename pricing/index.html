@@ -402,6 +402,16 @@
         setTimeout(function() { b.disabled = false; }, 30000);   // one resend every 30 seconds
       }, function(err) { m.textContent = errText(err); b.disabled = false; });
     });
+    // Continue with Google: Supabase sends them to Google and back to this page, signed in
+    document.querySelectorAll('[data-pl-oauth]').forEach(function(b) {
+      b.addEventListener('click', function() {
+        b.disabled = true; say('Opening Google...');
+        sb.auth.signInWithOAuth({ provider: b.getAttribute('data-pl-oauth'),
+          options: { redirectTo: location.origin + ROOT + kind + '/' + (n ? '?next=' + encodeURIComponent(n) : '') } })
+          .then(function(r) { if (r && r.error) { b.disabled = false; say(errText(r.error)); } },
+                function(err) { b.disabled = false; say(errText(err)); });
+      });
+    });
     var forgot = document.getElementById('plForgot');
     if (forgot) forgot.addEventListener('click', function(e) {
       e.preventDefault();

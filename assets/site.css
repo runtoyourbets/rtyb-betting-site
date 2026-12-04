@@ -1,6 +1,7 @@
   /* Design tokens (CLAUDE.md "Design tokens"). Six type styles, one set of
      cell colors, one spacing rule; every page and component uses these only. */
   :root {
+    --g-btn-bg: #FFFFFF; --g-btn-text: #1F1F1F; --g-btn-line: #747775; --g-blue: #4285F4; --g-red: #EA4335; --g-yellow: #FBBC05; --g-green: #34A853;   /* Google sign-in button (their brand colors) */
     --ff-display: 'Barlow Condensed', sans-serif;
     --ff-body: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji';
     --fs-title: 32px;   --fw-title: 700;
@@ -4550,6 +4551,13 @@
   .pl-co-t { margin: 0 0 12px; color: var(--text); font-family: var(--ff-display); font-size: var(--fs-pl-h2); font-weight: var(--fw-title); text-transform: uppercase; }
   .pl-co-test { margin: 0 0 18px; color: var(--text-muted); font-family: var(--ff-body); font-size: var(--fs-price); }
   .pl-co-card .pl-btn + .pl-btn { margin-top: 8px; }
+  /* Continue with Google (Dec 4): Google's own button style, white with the four-color G */
+  .pl-oauth { gap: 12px; margin: 0; background: var(--g-btn-bg); color: var(--g-btn-text); border: 1px solid var(--g-btn-line); font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); letter-spacing: normal; text-transform: none; }
+  .pl-oauth:disabled { opacity: 0.6; cursor: default; }
+  .pl-g-i { flex: none; }
+  .gg-r { fill: var(--g-red); } .gg-b { fill: var(--g-blue); } .gg-y { fill: var(--g-yellow); } .gg-g { fill: var(--g-green); }
+  .pl-or { display: flex; align-items: center; gap: 12px; margin: 18px 0; color: var(--text-muted); font-family: var(--ff-body); font-size: var(--fs-price); }
+  .pl-or::before, .pl-or::after { content: ''; flex: 1; height: 1px; background: var(--border-soft); }
   /* "Check your email" after sign-up (Dec 4) */
   .pl-mail-card { max-width: 400px; border-color: var(--free); background: var(--panel); text-align: center; padding: 30px 26px 18px; }
   .pl-mail-i { display: block; margin: 0 auto 12px; color: var(--free-text); }
