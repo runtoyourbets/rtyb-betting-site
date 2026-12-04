@@ -42,11 +42,11 @@
  "routes": {"_about": "Every sign-up, log-in and Premium link goes through these: a path from the site root (the page adds ?next= with where the visitor was), or a # route that opens a test-mode modal (Log in, until its page ships). Register and Pricing: Chris, Dec 2.", "register": "register/", "login": "#login", "pricing": "pricing/"},
 
  "plans": {
-  "_about": "Plan names and prices, the one place (Chris, Dec 2): /register/ and /pricing/ (scripts/plans_pages.py) read them at build. TEST MODE checkout: no payment; Stripe Checkout later.",
+  "_about": "Plan names and prices, the one place (Chris, Dec 2): /register/ and /pricing/ (scripts/plans_pages.py) read them at build. checkout: the plan's live Stripe Payment Link (Dec 3); Stripe sends the buyer back to /pricing/?paid={plan}, which marks the browser Premium (still the front-end account, not secure, until the Worker checks Stripe).",
   "free": {"name": "Free"},
   "premium": {"name": "Premium"},
-  "monthly": {"name": "Monthly", "price": 9.99, "per": "month", "note": "Billed monthly. Cancel anytime."},
-  "yearly": {"name": "Yearly", "price": 99.99, "per": "year", "badge": "2 months free", "highlight": true}
+  "monthly": {"name": "Monthly", "price": 9.99, "per": "month", "note": "Billed monthly. Cancel anytime.", "checkout": "https://buy.stripe.com/4gM7sN3OHa8X37C06E77O00"},
+  "yearly": {"name": "Yearly", "price": 99.99, "per": "year", "badge": "2 months free", "checkout": "https://buy.stripe.com/bJe28tbh994T9w08Da77O01", "highlight": true}
  },
 
  "copy": {

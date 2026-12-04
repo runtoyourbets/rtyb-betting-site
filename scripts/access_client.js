@@ -48,7 +48,7 @@
     else {
       email = email || (u && u.email) || 'test@example.com';
       var name = (u && u.name) || email.split('@')[0].replace(/[._-]+/g, ' ').replace(/\b\w/g, function(c) { return c.toUpperCase(); });
-      writeUser({ name: 'Chris David', email: email, photo: null, premium: s === 'premium' });   // the test accounts are Chris David (Chris, Dec 3)
+      writeUser({ name: name, email: email, photo: null, premium: s === 'premium' });   // the test account's name comes from its email
     }
     refresh();
   }

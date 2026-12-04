@@ -130,7 +130,7 @@
   var KEY = 'rtyb-user', preview = null;
   try {
     var m = /[?&]user=([^&#]*)/.exec(window.location.search);
-    if (m) preview = { name: 'Chris David', premium: m[1] === 'premium' };   // test accounts (Chris, Dec 3)
+    if (m) preview = { name: 'RTYB Member', premium: m[1] === 'premium' };   // the ?user= preview account
   } catch (e) {}
   function current() {
     if (preview) return preview;
@@ -191,7 +191,7 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
-</script><script src="../../../assets/access.js?v=254d949773"></script>
+</script><script src="../../../assets/access.js?v=b8d08e8597"></script>
 
 <main>
   <nav class="gd-crumb" aria-label="Breadcrumb"><a href="../../../wnba/">WNBA</a><span aria-hidden="true">›</span><a href="../../../wnba/matchups/">Matchups</a><span aria-hidden="true">›</span><span aria-current="page">Fire vs Sky</span></nav><div class="page-head">

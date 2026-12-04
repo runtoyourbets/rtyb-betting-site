@@ -144,7 +144,7 @@
     <p class="pl-eyebrow pl-eyebrow-prem">Checkout</p>
     <h2 class="pl-co-t" id="plCoT"></h2>
     <p class="pl-price"><span class="pl-amt" id="plCoAmt"></span><span class="pl-per" id="plCoPer"></span></p>
-    <p class="pl-co-test">Test mode, no payment</p>
+    <p class="pl-co-test">Secure checkout with Stripe. You&rsquo;ll come back here when it&rsquo;s done.</p>
     <button type="button" class="pl-btn pl-btn-gold pl-btn-block" id="plCoGo"><svg class="pl-watch" width="22" height="22" viewBox="3 19 54 58" fill="none" stroke="currentColor" aria-hidden="true"><rect x="25" y="21" width="10" height="6" rx="2" fill="currentColor" stroke="none"/><line x1="45.8" y1="36.2" x2="48.9" y2="33.1" stroke-width="4" stroke-linecap="round"/><circle cx="30" cy="52" r="22" stroke-width="4.5"/><path d="M30 52 L30 36 A16 16 0 0 1 43.9 44.0 Z" fill="currentColor" stroke="none" opacity=".4"/><line x1="30" y1="52" x2="40.8" y2="43" stroke-width="4" stroke-linecap="round"/><circle cx="30" cy="52" r="3.5" fill="currentColor" stroke="none"/></svg><span>Start Premium</span></button>
     <button type="button" class="pl-btn pl-btn-ghost pl-btn-block" data-pl-co-x>Cancel</button>
   </div>
@@ -155,7 +155,7 @@
   function start() {
   var A = window.RTYBAccess, page = document.querySelector('[data-plans-page]');
   if (!A || !page) return;
-  var PLANS = {"monthly": {"name": "Premium Monthly", "amt": "$9.99", "per": "/month"}, "yearly": {"name": "Premium Yearly", "amt": "$99.99", "per": "/year"}}, kind = page.getAttribute('data-plans-page'), ROOT = A.root || '/';
+  var PLANS = {"monthly": {"name": "Premium Monthly", "amt": "$9.99", "per": "/month", "url": "https://buy.stripe.com/4gM7sN3OHa8X37C06E77O00"}, "yearly": {"name": "Premium Yearly", "amt": "$99.99", "per": "/year", "url": "https://buy.stripe.com/bJe28tbh994T9w08Da77O01"}}, kind = page.getAttribute('data-plans-page'), ROOT = A.root || '/';
   function param(k) { var m = new RegExp('[?&]' + k + '=([^&#]*)').exec(location.search); try { return m ? decodeURIComponent(m[1]) : ''; } catch (e) { return ''; } }
   // where to send the visitor afterwards: a path on this site only
   function next() { var p = param('next'); return /^\/(?!\/)/.test(p) && p.indexOf('\\') === -1 ? p : ''; }
@@ -211,8 +211,13 @@
     if (b && A.getState() === 'free') { e.preventDefault(); openCo(b.getAttribute('data-pl-buy'), b); return; }
     if (e.target.closest('[data-pl-co-x]') || e.target === co) { closeCo(); return; }
     if (e.target.closest('#plCoGo') && plan) {
-      // TEST MODE checkout: no payment. Stripe Checkout replaces this step.
-      A.setState('premium'); go(n); return;
+      // the plan's Stripe Payment Link, the account's email filled in; Stripe sends the buyer back with ?paid=
+      var url = PLANS[plan].url, email = '';
+      try { email = (JSON.parse(localStorage.getItem('rtyb-user') || 'null') || {}).email || ''; } catch (err) {}
+      try { if (n) sessionStorage.setItem('rtyb-paid-next', n); } catch (err) {}
+      if (!url) { A.setState('premium'); go(n); return; }
+      location.href = url + (email ? '?prefilled_email=' + encodeURIComponent(email) : '');
+      return;
     }
     if (e.target.closest('[data-pl-manage]')) {
       var av = document.getElementById('acctAvatar');
@@ -222,6 +227,15 @@
   document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && !co.hidden) closeCo(); });
   new MutationObserver(links).observe(document.documentElement, { attributes: true, attributeFilter: ['data-access'] });
   links();
+  // back from Stripe after paying: Premium on this browser, then where they were
+  var paid = param('paid');
+  if (PLANS[paid]) {
+    var back2 = '';
+    try { back2 = sessionStorage.getItem('rtyb-paid-next') || ''; sessionStorage.removeItem('rtyb-paid-next'); } catch (err) {}
+    A.setState('premium');
+    go(/^\/(?!\/)/.test(back2) ? back2 : n);
+    return;
+  }
   // back from sign-up with a plan picked: on to checkout
   var want = param('checkout');
   if (want && state === 'free') openCo(want);
@@ -278,7 +292,7 @@
   var KEY = 'rtyb-user', preview = null;
   try {
     var m = /[?&]user=([^&#]*)/.exec(window.location.search);
-    if (m) preview = { name: 'Chris David', premium: m[1] === 'premium' };   // test accounts (Chris, Dec 3)
+    if (m) preview = { name: 'RTYB Member', premium: m[1] === 'premium' };   // the ?user= preview account
   } catch (e) {}
   function current() {
     if (preview) return preview;
@@ -339,4 +353,4 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
-</script><script src="../assets/access.js?v=254d949773"></script></body></html>
+</script><script src="../assets/access.js?v=b8d08e8597"></script></body></html>

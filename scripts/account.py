@@ -17,7 +17,7 @@ then Sign out. Alerts is left out for now.
 There are no accounts yet, so the signed-in state comes from a small hook
 the sign-in flow will call once it exists:
 
-  window.rtybAccount.set({name: 'Chris David', photo: null, premium: false})
+  window.rtybAccount.set({name: 'Jordan Lee', photo: null, premium: false})
   window.rtybAccount.set(null)          // sign out
 
 It keeps the user in localStorage ('rtyb-user'). Preview it on any page with
@@ -54,7 +54,7 @@ ACCOUNT_JS = '''<script>
   var KEY = 'rtyb-user', preview = null;
   try {
     var m = /[?&]user=([^&#]*)/.exec(window.location.search);
-    if (m) preview = { name: 'Chris David', premium: m[1] === 'premium' };   // test accounts (Chris, Dec 3)
+    if (m) preview = { name: 'RTYB Member', premium: m[1] === 'premium' };   // the ?user= preview account
   } catch (e) {}
   function current() {
     if (preview) return preview;

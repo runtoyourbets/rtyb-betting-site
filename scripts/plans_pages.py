@@ -5,10 +5,13 @@ place); every sign-up and Premium link on the site reaches these pages
 through config "routes" (assets/access.js adds ?next=, the page the visitor
 was on, and these pages send them back there).
 
-TEST MODE, like the rest of access.js: signing up sets the fake account
-(RTYBAccess.setState, the email only: the password is never kept), and
-checkout is a test step with no payment. Real accounts and Stripe Checkout
-replace those two calls in PLANS_JS; nothing else changes.
+TEST MODE accounts, like the rest of access.js: signing up sets the fake
+account (RTYBAccess.setState, the email only: the password is never kept).
+Checkout is real (Dec 3): Start Premium opens the plan's live Stripe Payment
+Link (config plans.{monthly,yearly}.checkout) with the account's email filled
+in; Stripe sends the buyer back to /pricing/?paid={plan}, which marks the
+browser Premium. That return step is still front end only (anyone can type
+the address) until real accounts and the Worker's Stripe check replace it.
 
   /register/  guest: the form. Free: on to /pricing/ (next kept). Premium: home.
   /pricing/   guest: a plan button signs up free first, then comes back to
@@ -169,7 +172,7 @@ def pricing_body():
     <p class="pl-eyebrow pl-eyebrow-prem">Checkout</p>
     <h2 class="pl-co-t" id="plCoT"></h2>
     <p class="pl-price"><span class="pl-amt" id="plCoAmt"></span><span class="pl-per" id="plCoPer"></span></p>
-    <p class="pl-co-test">Test mode, no payment</p>
+    <p class="pl-co-test">Secure checkout with Stripe. You&rsquo;ll come back here when it&rsquo;s done.</p>
     <button type="button" class="pl-btn pl-btn-gold pl-btn-block" id="plCoGo">{WATCH}<span>Start Premium</span></button>
     <button type="button" class="pl-btn pl-btn-ghost pl-btn-block" data-pl-co-x>Cancel</button>
   </div>
@@ -178,7 +181,8 @@ def pricing_body():
 
 def plans_js():
     P = plans()
-    data = {k: {'name': f'{P["premium"]["name"]} {P[k]["name"]}', 'amt': money(P[k]['price']), 'per': '/' + P[k]['per']}
+    data = {k: {'name': f'{P["premium"]["name"]} {P[k]["name"]}', 'amt': money(P[k]['price']), 'per': '/' + P[k]['per'],
+                'url': P[k].get('checkout', '')}
             for k in ('monthly', 'yearly')}
     import json
     return '''<script>
@@ -244,8 +248,13 @@ def plans_js():
     if (b && A.getState() === 'free') { e.preventDefault(); openCo(b.getAttribute('data-pl-buy'), b); return; }
     if (e.target.closest('[data-pl-co-x]') || e.target === co) { closeCo(); return; }
     if (e.target.closest('#plCoGo') && plan) {
-      // TEST MODE checkout: no payment. Stripe Checkout replaces this step.
-      A.setState('premium'); go(n); return;
+      // the plan's Stripe Payment Link, the account's email filled in; Stripe sends the buyer back with ?paid=
+      var url = PLANS[plan].url, email = '';
+      try { email = (JSON.parse(localStorage.getItem('rtyb-user') || 'null') || {}).email || ''; } catch (err) {}
+      try { if (n) sessionStorage.setItem('rtyb-paid-next', n); } catch (err) {}
+      if (!url) { A.setState('premium'); go(n); return; }
+      location.href = url + (email ? '?prefilled_email=' + encodeURIComponent(email) : '');
+      return;
     }
     if (e.target.closest('[data-pl-manage]')) {
       var av = document.getElementById('acctAvatar');
@@ -255,6 +264,15 @@ def plans_js():
   document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && !co.hidden) closeCo(); });
   new MutationObserver(links).observe(document.documentElement, { attributes: true, attributeFilter: ['data-access'] });
   links();
+  // back from Stripe after paying: Premium on this browser, then where they were
+  var paid = param('paid');
+  if (PLANS[paid]) {
+    var back2 = '';
+    try { back2 = sessionStorage.getItem('rtyb-paid-next') || ''; sessionStorage.removeItem('rtyb-paid-next'); } catch (err) {}
+    A.setState('premium');
+    go(/^\\/(?!\\/)/.test(back2) ? back2 : n);
+    return;
+  }
   // back from sign-up with a plan picked: on to checkout
   var want = param('checkout');
   if (want && state === 'free') openCo(want);
