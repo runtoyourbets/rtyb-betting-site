@@ -346,11 +346,12 @@ LAUNCHED = shown()
 # off, nothing of it renders; True brings it back (in-season sports only)
 DUE_STRIP = False
 
-# Before launch: every page carries <meta name="robots" content="noindex,
-# nofollow"> so search engines stay out while Chris QAs the site (the pages
-# still open for anyone with the link). Set False on launch day, with the
-# domain switch, then submit sitemap.xml in Search Console.
-PRELAUNCH_NOINDEX = True
+# Before launch: every page carried <meta name="robots" content="noindex,
+# nofollow"> so search engines stayed out while Chris QA'd the site.
+# Turned off Dec 4, 2026 (Chris: "let's get this baby going"): the site is open
+# to search engines. Pages with their own noindex (account, login, hidden sports...)
+# keep it. Next: verify the domain in Search Console and submit sitemap.xml.
+PRELAUNCH_NOINDEX = False
 # ...of those, the ones in season now (the phone sports row on index pages)
 IN_SEASON = [s for s in LAUNCHED if in_season(s)]
 
