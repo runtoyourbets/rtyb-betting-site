@@ -157,7 +157,7 @@
   function start() {
   var A = window.RTYBAccess, page = document.querySelector('[data-plans-page]');
   if (!A || !page) return;
-  var PLANS = {"monthly": {"name": "Premium Monthly", "amt": "$9.99", "per": "/month", "url": "https://buy.stripe.com/4gM7sN3OHa8X37C06E77O00"}, "yearly": {"name": "Premium Yearly", "amt": "$99.99", "per": "/year", "url": "https://buy.stripe.com/bJe28tbh994T9w08Da77O01"}}, kind = page.getAttribute('data-plans-page'), ROOT = A.root || '/';
+  var PLANS = {"monthly": {"name": "Premium Monthly", "amt": "$9.99", "per": "/month", "url": "https://buy.stripe.com/4gM7sN3OHa8X37C06E77O00", "renew": "Renews automatically every month at $9.99 until you cancel. Cancel anytime from your account."}, "yearly": {"name": "Premium Yearly", "amt": "$99.99", "per": "/year", "url": "https://buy.stripe.com/bJe28tbh994T9w08Da77O01", "renew": "Renews automatically every year at $99.99 until you cancel. Cancel anytime from your account."}}, kind = page.getAttribute('data-plans-page'), ROOT = A.root || '/';
   var sb = window.supabase ? window.supabase.createClient("https://hctywjnsetqknxnysfpk.supabase.co", "sb_publishable_DjQxzM3l5Niikxe6EUY9tA_5I1DvsAs") : null;
   function param(k) { var m = new RegExp('[?&]' + k + '=([^&#]*)').exec(location.search); try { return m ? decodeURIComponent(m[1]) : ''; } catch (e) { return ''; } }
   // where to send the visitor afterwards: a path on this site only
@@ -466,6 +466,7 @@
     document.getElementById('plCoT').textContent = PLANS[k].name;
     document.getElementById('plCoAmt').textContent = PLANS[k].amt;
     document.getElementById('plCoPer').textContent = PLANS[k].per;
+    document.getElementById('plCoRenew').textContent = PLANS[k].renew || '';
     co.hidden = false;
     document.getElementById('plCoGo').focus();
   }
@@ -474,6 +475,7 @@
   function status(title, text) {
     document.getElementById('plCoT').textContent = title;
     document.getElementById('plCoAmt').textContent = ''; document.getElementById('plCoPer').textContent = '';
+    document.getElementById('plCoRenew').textContent = '';
     co.querySelector('.pl-co-test').textContent = text;
     document.getElementById('plCoGo').style.display = 'none';   // .pl-btn sets display, so hidden alone doesn't hide it
     co.hidden = false;
@@ -665,4 +667,4 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
-</script><script src="../assets/access.js?v=8736a4bc22"></script></body></html>
+</script><script src="../assets/access.js?v=8ef48838a0"></script></body></html>
