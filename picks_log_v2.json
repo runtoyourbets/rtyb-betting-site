@@ -2405,6 +2405,11 @@
    "agree": 7,
    "align": "Mixed",
    "away": "cle",
+   "close": {
+    "line": null,
+    "price": -144
+   },
+   "clv": 0.0,
    "date": "2026-12-03",
    "evidence": [
     "E5",
@@ -2460,6 +2465,12 @@
    "agree": 3,
    "align": "Mixed",
    "away": "cle",
+   "close": {
+    "line": 58.5,
+    "price": -113
+   },
+   "clv": 0.016,
+   "clv_line": 0.0,
    "date": "2026-12-03",
    "evidence": [
     "E5",
@@ -2504,6 +2515,12 @@
    "agree": 9,
    "align": "Split",
    "away": "cle",
+   "close": {
+    "line": 4.5,
+    "price": -105
+   },
+   "clv": 0.0,
+   "clv_line": 0.0,
    "date": "2026-12-03",
    "evidence": [
     "E4",
@@ -3736,12 +3753,13 @@
    "sel": "away",
    "sport": "ncaab",
    "start": "2026-12-03T23:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.9524
   },
   "ncaab|401920811|1h|total|hi": {
    "against": 0,
@@ -4484,6 +4502,12 @@
    "agree": 2,
    "align": "Aligned",
    "away": "missouri-state-bears",
+   "close": {
+    "line": 158.5,
+    "price": -109
+   },
+   "clv": -0.0023,
+   "clv_line": 0.0,
    "date": "2026-12-03",
    "evidence": [
     "E1",
@@ -5474,6 +5498,52 @@
     "Spot"
    ],
    "tier": "A"
+  },
+  "nfl|401873096|game|ats|home": {
+   "against": 1,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "kc",
+   "date": "2026-12-03",
+   "evidence": [
+    "E4",
+    "E5",
+    "E1"
+   ],
+   "evidence_against": [
+    "E1"
+   ],
+   "for": 5,
+   "game": "401873096",
+   "home": "lar",
+   "id": "nfl|401873096|game|ats|home",
+   "line": 0.5,
+   "lines": [
+    "LAR GAME ats, 5 straight W",
+    "League: Fade small underdogs 59% (30-21) +7.19u",
+    "LAR GAME ats, leans W 7 of 11"
+   ],
+   "mkt": "ats",
+   "net": 4,
+   "other": "KC has covered in 6 of 11 this season.",
+   "pick": "LAR Game Spread +0.5",
+   "posted": "2026-12-04T01:02Z",
+   "price": -109,
+   "says": [
+    "LAR has covered 5 straight.",
+    "League trend: fading small underdogs is 30-21 (59%) this season.",
+    "LAR has covered in 7 of 11 this season."
+   ],
+   "seg": "game",
+   "sel": "home",
+   "sport": "nfl",
+   "start": "2026-12-04T01:15Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Rider"
+   ],
+   "tier": "B"
   },
   "nfl|401873098|1h|ats|away": {
    "against": 1,
@@ -7847,6 +7917,12 @@
    "agree": 6,
    "align": "Mixed",
    "away": "CHI",
+   "close": {
+    "line": 1.5,
+    "price": -135
+   },
+   "clv": 0.0093,
+   "clv_line": 0.0,
    "date": "2026-12-03",
    "evidence": [
     "E1",
@@ -7898,6 +7974,12 @@
    "agree": 3,
    "align": "Mixed",
    "away": "CHI",
+   "close": {
+    "line": 1.5,
+    "price": -145
+   },
+   "clv": 0.0174,
+   "clv_line": 0.0,
    "date": "2026-12-03",
    "evidence": [
     "E4",
@@ -7945,6 +8027,11 @@
    "agree": 4,
    "align": "Mixed",
    "away": "BUF",
+   "close": {
+    "line": null,
+    "price": 180
+   },
+   "clv": 0.0,
    "date": "2026-12-03",
    "evidence": [
     "E1",
@@ -7990,6 +8077,12 @@
    "agree": 4,
    "align": "Mixed",
    "away": "WSH",
+   "close": {
+    "line": 1.5,
+    "price": -145
+   },
+   "clv": -0.0082,
+   "clv_line": 0.0,
    "date": "2026-12-03",
    "evidence": [
     "E1",
@@ -8037,6 +8130,12 @@
    "agree": 4,
    "align": "Mixed",
    "away": "WSH",
+   "close": {
+    "line": 1.5,
+    "price": -235
+   },
+   "clv": -0.0087,
+   "clv_line": 0.0,
    "date": "2026-12-03",
    "evidence": [
     "E5",

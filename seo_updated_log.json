@@ -8,8 +8,8 @@
   "updated": "2026-12-03T04:53:22Z"
  },
  "ncaab": {
-  "hash": "21fa88c221f73ff9b0545751f82ab9f4256469ac",
-  "updated": "2026-12-04T00:21:31Z"
+  "hash": "65d5213a447c61a73d1135ea4e1716aab27da5b5",
+  "updated": "2026-12-04T01:03:01Z"
  },
  "ncaaf": {
   "hash": "4b6f19a6c2da563b4c659064611e1098a59da517",
@@ -20,37 +20,37 @@
   "updated": "2026-12-01T03:02:11Z"
  },
  "nhl": {
-  "hash": "65e80a5132aca29fc42ede5597db836f26666926",
-  "updated": "2026-12-03T03:36:07Z"
+  "hash": "c751f489688800e311831dd52959c0411ad7b716",
+  "updated": "2026-12-04T01:03:01Z"
  },
  "pages": {
   "/": {
-   "hash": "758cc16dd098c72f7ac2e9509807140d1255f2c9",
-   "updated": "2026-12-04T00:41:44Z"
+   "hash": "3f8b91c5473d9db19c6c0f60829d5b0e393431a1",
+   "updated": "2026-12-04T01:03:01Z"
   },
   "college-basketball/": {
-   "hash": "1dff0341f24ebae60410c0261a9925e882380883",
-   "updated": "2026-12-04T00:41:44Z"
+   "hash": "5f5c7a45e63fe53aafb319c945caf235972680d8",
+   "updated": "2026-12-04T01:03:01Z"
   },
   "college-football/": {
-   "hash": "4249cd03b0f9aa8f48ee085881c1b3a3e36acd50",
-   "updated": "2026-12-04T00:41:44Z"
+   "hash": "8035a539e08593d4301ff156927d4576b8f7e6f9",
+   "updated": "2026-12-04T01:03:01Z"
   },
   "mlb/": {
    "hash": "9e47e1b7bd5c52746858b6e53c97f172b0651f02",
    "updated": "2026-12-03T21:04:44Z"
   },
   "nba/": {
-   "hash": "e4964aa9e88e12cfceebe9454e0a065d9b5a91b6",
-   "updated": "2026-12-04T00:41:44Z"
+   "hash": "57af790d9611f8b158decaf5d8c647ccc39483f5",
+   "updated": "2026-12-04T01:03:01Z"
   },
   "nfl/": {
-   "hash": "7d7f18437ddc17ea2572f2225220ba015fe76f9e",
-   "updated": "2026-12-04T00:41:44Z"
+   "hash": "c3a74b03f35b60799b73d937a3eb4326af1d5edc",
+   "updated": "2026-12-04T01:03:01Z"
   },
   "nhl/": {
-   "hash": "01736c9a05c12c88cd52b93071015c27be4c2d71",
-   "updated": "2026-12-04T00:41:44Z"
+   "hash": "0ee07b3fbb7eab3048f22bf234deb5a503a9f8f9",
+   "updated": "2026-12-04T01:03:01Z"
   },
   "wnba/": {
    "hash": "70a2163caf624515f17ee34cecc3ca060ce406ff",
