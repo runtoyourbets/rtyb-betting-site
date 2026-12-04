@@ -896,6 +896,7 @@
       acct.__acc = true;
     }
     refresh();
+    syncPlan();
     // arriving on a # route (a link from elsewhere): open its modal
     var r0 = routeOf(location.hash);
     if (r0) openModal(r0 === 'pricing' ? 'premium' : 'signup');
@@ -907,6 +908,47 @@
       t = requestAnimationFrame(function() { t = null; apply(); });
     }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
   }
+  // ------------------------------------------- real accounts (Supabase, Dec 3)
+  // Every page checks the signed-in member's plan, so a payment or a cancellation shows everywhere,
+  // not only on the pages that load supabase-js (Register, Log in, Pricing, Account: they sync
+  // themselves, so this skips them). No session: not signed in, so a leftover account is signed out.
+  var SB_URL = 'https://hctywjnsetqknxnysfpk.supabase.co', SB_KEY = 'sb_publishable_DjQxzM3l5Niikxe6EUY9tA_5I1DvsAs';
+  var SB_TOKEN = 'sb-hctywjnsetqknxnysfpk-auth-token';
+  function syncPlan() {
+    if (document.querySelector('[data-plans-page]') || devOn() || !window.fetch) return;
+    var sess = null;
+    try { sess = JSON.parse(localStorage.getItem(SB_TOKEN) || 'null'); } catch (e) {}
+    if (!sess || !sess.access_token || !sess.user) { if (getState() !== 'guest') setState('guest'); return; }
+    var fresh = sess.expires_at && sess.expires_at * 1000 > Date.now() + 60000
+      ? Promise.resolve(sess)
+      : fetch(SB_URL + '/auth/v1/token?grant_type=refresh_token', {
+          method: 'POST', headers: { apikey: SB_KEY, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ refresh_token: sess.refresh_token })
+        }).then(function(r) {
+          if (r.status === 400 || r.status === 401) {   // the session is over (signed out elsewhere, expired)
+            try { localStorage.removeItem(SB_TOKEN); } catch (e) {}
+            setState('guest');
+            return null;
+          }
+          if (!r.ok) return null;
+          return r.json().then(function(n) {
+            if (!n.expires_at && n.expires_in) n.expires_at = Math.floor(Date.now() / 1000) + n.expires_in;
+            try { localStorage.setItem(SB_TOKEN, JSON.stringify(n)); } catch (e) {}
+            return n;
+          });
+        });
+    fresh.then(function(s) {
+      if (!s) return;
+      return fetch(SB_URL + '/rest/v1/profiles?select=plan&id=eq.' + encodeURIComponent(s.user.id), {
+        headers: { apikey: SB_KEY, Authorization: 'Bearer ' + s.access_token }
+      }).then(function(r) { return r.ok ? r.json() : null; }).then(function(rows) {
+        if (!rows || !rows.length) return;
+        var plan = rows[0].plan === 'premium' ? 'premium' : 'free';
+        if (plan !== getState()) setState(plan, s.user.email);
+      });
+    })['catch'](function() {});
+  }
+
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
   window.matchMedia('(max-width: 640px)').addEventListener('change', function() { apply(); });
 })();

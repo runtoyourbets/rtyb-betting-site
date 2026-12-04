@@ -12,7 +12,8 @@ Premium. The menu (layout B, Chris, Dec 3): initials, name and plan, then
 ACCOUNT (Profile · Plan & billing), SETTINGS (Dark mode, the switch
 #themeToggle that each page's own script wires · Daily card email, added by
 access.js · Newsletter settings), the gold Go Premium box for free members,
-then Sign out. Alerts is left out for now.
+then Sign out. Alerts is left out for now. Profile and Plan & billing open
+/account/ (scripts/plans_pages.py; Dec 3).
 
 There are no accounts yet, so the signed-in state comes from a small hook
 the sign-in flow will call once it exists:
@@ -37,8 +38,8 @@ def account_html(root):
         <div class="acct-menu" id="acctMenu" hidden>
           <div class="acct-head"><span class="acct-face acct-face-lg" id="acctFaceL" aria-hidden="true"></span><span class="acct-who"><span class="acct-name" id="acctName"></span><span class="acct-plan" id="acctPlan"></span></span></div>
           <p class="acct-label">Account</p>
-          <a class="acct-item" href="{href}">Profile</a>
-          <a class="acct-item" href="{href}">Plan &amp; billing</a>
+          <a class="acct-item" href="{root}account/">Profile</a>
+          <a class="acct-item" href="{root}account/#billing">Plan &amp; billing</a>
           <p class="acct-label">Settings</p>
           <button class="acct-item acct-dark" id="themeToggle" type="button" role="switch" aria-checked="false">Dark mode <span class="acct-switch" aria-hidden="true"></span></button>
           <a class="acct-item" id="acctNews" href="{href}">Newsletter settings</a>

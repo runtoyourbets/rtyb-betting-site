@@ -21,6 +21,8 @@ also clears the Supabase session.
 
   /register/  guest: the form. Signed in, Free: on to /pricing/ (next kept). Premium: home.
   /login/     the same form, Sign in.
+  /account/   signed in: Profile, Plan & billing (Stripe's customer portal to cancel,
+              switch plans, update the card), password, Sign out. Signed out: Log in.
   /pricing/   guest: a plan button signs up free first, then comes back to
               checkout. Free: straight to checkout. Premium: "You're
               Premium" instead of the plan cards, no upgrade buttons.
@@ -142,6 +144,45 @@ def login_body():
 </div>'''
 
 
+# ------------------------------------------------------------------- /account/
+def account_body():
+    P = plans()
+    return f'''<div class="pl pl-reg pl-acct" data-plans-page="account">
+  <div class="pl-reg-copy">
+    <p class="pl-eyebrow pl-eyebrow-free">Your account</p>
+    <h1 class="pl-h1">Account</h1>
+    <p class="pl-lede" id="acHello">Your profile, your plan and your billing in one place.</p>
+  </div>
+  <div class="pl-reg-side">
+    <section class="pl-form" aria-labelledby="acProfT">
+      <h2 class="pl-form-t" id="acProfT">Profile</h2>
+      <p class="pl-l">Email</p>
+      <p class="pl-note" id="acEmail">-</p>
+      <p class="pl-l">Member since</p>
+      <p class="pl-note" id="acSince">-</p>
+    </section>
+    <section class="pl-form" id="billing" aria-labelledby="acBillT">
+      <h2 class="pl-form-t" id="acBillT">Plan &amp; billing</h2>
+      <p class="pl-l">Plan</p>
+      <p class="pl-note" id="acPlan">-</p>
+      <p class="pl-l" id="acRenewL" hidden>Current period ends</p>
+      <p class="pl-note" id="acRenew" hidden>-</p>
+      <a class="pl-btn pl-btn-gold-line pl-btn-block" id="acPortal" href="{BILLING_PORTAL}" hidden>Manage billing</a>
+      <p class="pl-small" id="acPortalNote" hidden>Cancel, switch between Monthly and Yearly, update your card or get receipts on Stripe&rsquo;s secure page. Sign in there with the email above.</p>
+      <a class="pl-btn pl-btn-gold pl-btn-block" id="acGo" href="../pricing/" hidden>{WATCH}<span>Go {esc(P['premium']['name'])}</span></a>
+    </section>
+    <form class="pl-form" id="acPass" aria-labelledby="acPassT">
+      <h2 class="pl-form-t" id="acPassT">Password</h2>
+      <label class="pl-l" for="plPass">New password</label>
+      <input class="pl-in" id="plPass" name="password" type="password" required minlength="8" autocomplete="new-password" placeholder="8+ characters">
+      <button class="pl-btn pl-btn-free pl-btn-block" type="submit">Update password</button>
+      <p class="pl-small" id="plMsg" role="status" aria-live="polite" hidden></p>
+    </form>
+    <button type="button" class="pl-btn pl-btn-ghost pl-btn-block" id="acOut">Sign out</button>
+  </div>
+</div>'''
+
+
 # ------------------------------------------------------------------- /pricing/
 def plan_card(key, p):
     hi = p.get('highlight')
@@ -176,8 +217,8 @@ def pricing_body():
   <p class="pl-under" data-pl-up>Both plans unlock everything below.<span data-pl-guest> <a href="../register/" data-pl-next>Not ready? Sign up free &rarr;</a></span></p>
   <div class="pl-you" data-pl-you>
     <p class="pl-you-t">You're {esc(P['premium']['name'])}</p>
-    <p class="pl-note">Everything below is unlocked. Your plan and billing are in your account menu.</p>
-    <button type="button" class="pl-btn pl-btn-gold-line" data-pl-manage>Manage your plan</button>
+    <p class="pl-note">Everything below is unlocked. Your plan and billing are on your account page.</p>
+    <a class="pl-btn pl-btn-gold-line" href="../account/#billing">Manage your plan</a>
   </div>
   <section class="pl-sec" aria-labelledby="plIncT">
     <h2 class="pl-h2" id="plIncT">What's <span class="pl-gold">included</span></h2>
@@ -212,6 +253,7 @@ def pricing_body():
 
 SUPABASE_URL = 'https://hctywjnsetqknxnysfpk.supabase.co'
 SUPABASE_KEY = 'sb_publishable_DjQxzM3l5Niikxe6EUY9tA_5I1DvsAs'   # publishable: made to be public (browser key)
+BILLING_PORTAL = 'https://billing.stripe.com/p/login/4gM7sN3OHa8X37C06E77O00'   # Stripe's customer portal (cancel, card, invoices)
 SUPABASE_JS = '<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>'
 
 
@@ -272,6 +314,51 @@ def plans_js():
     if (/not confirmed/i.test(m)) return 'Confirm your email first: check your inbox for the link, then sign in.';
     if (/rate limit|too many/i.test(m)) return 'Too many tries right now. Wait a minute and try again.';
     return m || 'Something went wrong. Try again.';
+  }
+
+  if (kind === 'account') {
+    function show(id, on) { var el = document.getElementById(id); if (el) { el.hidden = !on; if (el.classList.contains('pl-btn')) el.style.display = on ? '' : 'none'; } }
+    function day(iso) { try { return new Date(iso).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }); } catch (e) { return '-'; } }
+    show('acPortal', false); show('acGo', false);
+    if (!sb) { say('Your account is unavailable right now. Try again in a minute.'); return; }
+    session().then(function(s) {
+      if (!s) { location.replace(ROOT + 'login/?next=' + encodeURIComponent(location.pathname + location.hash)); return; }
+      var email = s.user.email;
+      document.getElementById('acEmail').textContent = email;
+      document.getElementById('acSince').textContent = day(s.user.created_at);
+      sb.from('profiles').select('plan, billing_interval, current_period_end, subscription_status, stripe_customer_id')
+        .eq('id', s.user.id).maybeSingle().then(function(r) {
+          var p = (r && r.data) || {}, prem = p.plan === 'premium';
+          A.setState(prem ? 'premium' : 'free', email);
+          document.getElementById('acPlan').textContent = prem
+            ? 'Premium' + (p.billing_interval === 'year' ? ' Yearly' : p.billing_interval === 'month' ? ' Monthly' : '')
+            : 'Free';
+          if (p.current_period_end) { document.getElementById('acRenew').textContent = day(p.current_period_end); show('acRenewL', true); show('acRenew', true); }
+          var portal = document.getElementById('acPortal');
+          portal.href = portal.getAttribute('href').split('?')[0] + '?prefilled_email=' + encodeURIComponent(email);
+          show('acPortal', prem || !!p.stripe_customer_id); show('acPortalNote', prem || !!p.stripe_customer_id);
+          show('acGo', !prem);
+        });
+    });
+    var pf = document.getElementById('acPass'), pw = document.getElementById('plPass');
+    pw.addEventListener('input', function() { this.setCustomValidity(''); });
+    pf.addEventListener('submit', function(e) {
+      e.preventDefault();
+      pw.setCustomValidity(pw.value.length < 8 ? 'Use 8 or more characters.' : '');
+      if (!pf.checkValidity()) { pf.reportValidity(); return; }
+      say('Updating your password...');
+      sb.auth.updateUser({ password: pw.value }).then(function(r) {
+        if (r.error) { say(errText(r.error)); return; }
+        pw.value = ''; say('Your password is updated.');
+      }, function(err) { say(errText(err)); });
+    });
+    document.getElementById('acOut').addEventListener('click', function() {
+      sb.auth.signOut().then(null, function() {}).then(function() {
+        if (window.rtybAccount) window.rtybAccount.set(null); else A.setState('guest');
+        go(ROOT);
+      });
+    });
+    return;
   }
 
   if (kind === 'register' || kind === 'login') {
@@ -397,6 +484,9 @@ PAGES = {
     'login': ('Sign In | Run To Your Bets',
               'Sign in to your Run To Your Bets account to see your picks, trends, streaks and stats on any device.',
               login_body, True),
+    'account': ('Your Account | Run To Your Bets',
+                'Your Run To Your Bets account: your profile, your plan, billing and password, and a link to manage or cancel Premium.',
+                account_body, True),
     'pricing': ('Premium Plans and Pricing | Run To Your Bets',
                 'Run To Your Bets Premium: every pick, trend and streak in every sport, plus Due Factor, Day of Week stats and season archives. Monthly or yearly.',
                 pricing_body, False),
@@ -404,7 +494,7 @@ PAGES = {
 
 
 def write(page, status, logo_svg):
-    """register/, login/ and pricing/. `page` is home.page."""
+    """register/, login/, account/ and pricing/. `page` is home.page."""
     for slug, (title, desc, body, noindex) in PAGES.items():
         out = page(title, desc, body() + plans_js(), status, depth='../', noindex=noindex).replace('__LOGO_SVG__', logo_svg)
         os.makedirs(os.path.join(ROOT, slug), exist_ok=True)

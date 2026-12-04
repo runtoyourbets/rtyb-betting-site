@@ -74,6 +74,16 @@ class PlansPagesTest(unittest.TestCase):
         self.assertIn('autocomplete="current-password"', h)
         self.assertIn('href="../login/" data-pl-next>Sign in</a>', P.register_body())
 
+    def test_account_page(self):
+        h = P.account_body()
+        for i in ('acEmail', 'acPlan', 'billing', 'acPortal', 'acPass', 'acOut'):
+            self.assertIn(f'id="{i}"', h)
+        self.assertIn(P.BILLING_PORTAL, h)
+        self.assertIn('account', P.PAGES)
+        js = P.plans_js()
+        self.assertIn("'?prefilled_email=' + encodeURIComponent(email)", js)
+        self.assertIn('sb.auth.updateUser({ password: pw.value })', js)
+
     def test_checkout_carries_the_member(self):
         js = P.plans_js()
         self.assertIn("'&client_reference_id=' + encodeURIComponent(member.user.id)", js)

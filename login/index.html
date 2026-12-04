@@ -35,8 +35,8 @@
         <div class="acct-menu" id="acctMenu" hidden>
           <div class="acct-head"><span class="acct-face acct-face-lg" id="acctFaceL" aria-hidden="true"></span><span class="acct-who"><span class="acct-name" id="acctName"></span><span class="acct-plan" id="acctPlan"></span></span></div>
           <p class="acct-label">Account</p>
-          <a class="acct-item" href="../#premium">Profile</a>
-          <a class="acct-item" href="../#premium">Plan &amp; billing</a>
+          <a class="acct-item" href="../account/">Profile</a>
+          <a class="acct-item" href="../account/#billing">Plan &amp; billing</a>
           <p class="acct-label">Settings</p>
           <button class="acct-item acct-dark" id="themeToggle" type="button" role="switch" aria-checked="false">Dark mode <span class="acct-switch" aria-hidden="true"></span></button>
           <a class="acct-item" id="acctNews" href="../#premium">Newsletter settings</a>
@@ -176,6 +176,51 @@
     if (/not confirmed/i.test(m)) return 'Confirm your email first: check your inbox for the link, then sign in.';
     if (/rate limit|too many/i.test(m)) return 'Too many tries right now. Wait a minute and try again.';
     return m || 'Something went wrong. Try again.';
+  }
+
+  if (kind === 'account') {
+    function show(id, on) { var el = document.getElementById(id); if (el) { el.hidden = !on; if (el.classList.contains('pl-btn')) el.style.display = on ? '' : 'none'; } }
+    function day(iso) { try { return new Date(iso).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }); } catch (e) { return '-'; } }
+    show('acPortal', false); show('acGo', false);
+    if (!sb) { say('Your account is unavailable right now. Try again in a minute.'); return; }
+    session().then(function(s) {
+      if (!s) { location.replace(ROOT + 'login/?next=' + encodeURIComponent(location.pathname + location.hash)); return; }
+      var email = s.user.email;
+      document.getElementById('acEmail').textContent = email;
+      document.getElementById('acSince').textContent = day(s.user.created_at);
+      sb.from('profiles').select('plan, billing_interval, current_period_end, subscription_status, stripe_customer_id')
+        .eq('id', s.user.id).maybeSingle().then(function(r) {
+          var p = (r && r.data) || {}, prem = p.plan === 'premium';
+          A.setState(prem ? 'premium' : 'free', email);
+          document.getElementById('acPlan').textContent = prem
+            ? 'Premium' + (p.billing_interval === 'year' ? ' Yearly' : p.billing_interval === 'month' ? ' Monthly' : '')
+            : 'Free';
+          if (p.current_period_end) { document.getElementById('acRenew').textContent = day(p.current_period_end); show('acRenewL', true); show('acRenew', true); }
+          var portal = document.getElementById('acPortal');
+          portal.href = portal.getAttribute('href').split('?')[0] + '?prefilled_email=' + encodeURIComponent(email);
+          show('acPortal', prem || !!p.stripe_customer_id); show('acPortalNote', prem || !!p.stripe_customer_id);
+          show('acGo', !prem);
+        });
+    });
+    var pf = document.getElementById('acPass'), pw = document.getElementById('plPass');
+    pw.addEventListener('input', function() { this.setCustomValidity(''); });
+    pf.addEventListener('submit', function(e) {
+      e.preventDefault();
+      pw.setCustomValidity(pw.value.length < 8 ? 'Use 8 or more characters.' : '');
+      if (!pf.checkValidity()) { pf.reportValidity(); return; }
+      say('Updating your password...');
+      sb.auth.updateUser({ password: pw.value }).then(function(r) {
+        if (r.error) { say(errText(r.error)); return; }
+        pw.value = ''; say('Your password is updated.');
+      }, function(err) { say(errText(err)); });
+    });
+    document.getElementById('acOut').addEventListener('click', function() {
+      sb.auth.signOut().then(null, function() {}).then(function() {
+        if (window.rtybAccount) window.rtybAccount.set(null); else A.setState('guest');
+        go(ROOT);
+      });
+    });
+    return;
   }
 
   if (kind === 'register' || kind === 'login') {
@@ -408,4 +453,4 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
-</script><script src="../assets/access.js?v=8c91403c84"></script></body></html>
+</script><script src="../assets/access.js?v=416845472c"></script></body></html>

@@ -4437,6 +4437,8 @@
   .pl a:not(.pl-btn):not(.pl-up), .pl-co a { color: var(--free-text); }
   /* register: copy left, form right; stacked on phones */
   .pl-reg { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+  .pl-acct { align-items: start; }
+  .pl-acct .pl-reg-side { display: grid; gap: 16px; }   /* /account/: Profile, Plan & billing, Password stacked */
   .pl-checks { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; }
   .pl-checks li { display: flex; align-items: center; gap: 12px; color: var(--text); font-family: var(--ff-body); font-size: var(--fs-pl-check); font-weight: var(--fw-team); }
   .pl-checks .pl-ck { color: var(--free-text); flex: none; }
