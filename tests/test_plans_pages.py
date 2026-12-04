@@ -86,6 +86,8 @@ class PlansPagesTest(unittest.TestCase):
         self.assertIn('account', P.PAGES)
         js = P.plans_js()
         self.assertIn("'?prefilled_email=' + encodeURIComponent(email)", js)
+        for i in ('acNameEdit', 'acPassEdit', 'acNameBox', 'acPassBox'):   # Name and Password open in place
+            self.assertIn(f'id="{i}"', h)
         self.assertIn('sb.auth.updateUser({ password: pw.value })', js)
         # cancel / switch / payment open Stripe for this member through the Worker, with the member's own token
         self.assertIn("worker('/account/portal'", js)

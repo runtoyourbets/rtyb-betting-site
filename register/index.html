@@ -190,7 +190,7 @@
     function txt(id, t) { var el = document.getElementById(id); if (el) el.textContent = t; }
     function day(iso) { try { var d = new Date(iso); return isNaN(d) ? '-' : d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }); } catch (e) { return '-'; } }
     var PRICE = { month: PLANS.monthly, year: PLANS.yearly };
-    ['acGo', 'acGoNote', 'acSwitch', 'acResume', 'acLinks', 'acRenewRow', 'acCardRow', 'acWarn'].forEach(function(id) { show(id, false); });
+    ['acGo', 'acGoNote', 'acSwitch', 'acResume', 'acPortal', 'acCancel', 'acMeta', 'acWarn'].forEach(function(id) { show(id, false); });
     if (!sb) { say('Your account is unavailable right now. Try again in a minute.'); return; }
     var email = '', token = '';
     function worker(path, body) {
@@ -206,16 +206,17 @@
       tag.textContent = comp ? 'Premium' : prem ? 'Premium ' + (iv === 'year' ? 'Yearly' : 'Monthly') : 'Free';
       tag.className = 'ac-tag ' + (prem ? 'ac-tag-prem' : 'ac-tag-free');
       document.getElementById('billing').classList.toggle('ac-plan-prem', prem);
+      document.getElementById('billing').classList.toggle('ac-plan-comp', comp);
       var pr = PRICE[iv] || PRICE.month;
       txt('acAmt', prem ? (sub && sub.amount != null ? '$' + sub.amount.toFixed(2) : pr.amt) : '$0');
       txt('acPer', comp ? ' Complimentary' : prem ? '/' + iv : ' Free forever');
       if (comp) { txt('acAmt', '$0'); sub = null; }
       var end = (sub && sub.current_period_end) || p.current_period_end, ending = !!(sub && sub.cancel_at_period_end);
-      if (prem && !comp && end) { txt('acRenewL', ending ? 'Premium ends' : 'Renews'); txt('acRenew', day(end)); show('acRenewRow', true); }
-      else show('acRenewRow', false);
+      if (prem && !comp && end) { txt('acRenewL', ending ? 'Premium ends' : 'Renews'); txt('acRenew', day(end)); show('acMeta', true); }
+      else show('acMeta', false);
       if (sub && sub.card && sub.card.last4) {
         var b = sub.card.brand ? sub.card.brand.charAt(0).toUpperCase() + sub.card.brand.slice(1) : 'Card';
-        txt('acCard', b + ' ending ' + sub.card.last4); show('acCardRow', true);
+        txt('acCard', b + ' ' + sub.card.last4); document.getElementById('acCardBit').hidden = false;
       }
       var st = (sub && sub.status) || p.subscription_status;
       var warn = ending ? 'Your plan is canceled. Premium stays on until ' + day(end) + ', then your account goes back to Free.'
@@ -224,7 +225,7 @@
       show('acGo', !prem); show('acGoNote', !prem);
       show('acSwitch', prem && !comp && iv === 'month' && !ending);
       show('acResume', prem && ending);
-      show('acLinks', !comp && (prem || !!p.stripe_customer_id || !!(sub)));
+      show('acPortal', !comp && (prem || !!p.stripe_customer_id || !!(sub)));
       show('acCancel', prem && !comp && !ending);
     }
     session().then(function(s) {
@@ -237,6 +238,7 @@
           var p = (r && r.data) || {}, prem = p.plan === 'premium';
           A.setState(prem ? 'premium' : 'free', email);
           document.getElementById('acName').value = p.full_name || '';
+          txt('acNameV', p.full_name || 'Add your name');
           showName(p.full_name);
           drawPlan(p, null);
           if ((prem || p.stripe_customer_id) && p.subscription_status !== 'comp' && p.subscription_status !== 'manual') {
@@ -246,13 +248,13 @@
     });
     // Cancel, switch to Yearly, payment: a Stripe page opened for this member (the Worker); the
     // plain Stripe sign-in page if the Worker can't
-    document.getElementById('billing').addEventListener('click', function(e) {
+    document.querySelector('.ac').addEventListener('click', function(e) {
       var b = e.target.closest('[data-flow]'); if (!b || b.disabled) return;
-      var label = b.textContent; b.disabled = true; b.textContent = 'Opening...';
+      var label = b.innerHTML; b.disabled = true; b.style.opacity = '0.6';
       var plain = document.getElementById('acPortal').getAttribute('data-href') + '?prefilled_email=' + encodeURIComponent(email);
       worker('/account/portal', { flow: b.getAttribute('data-flow'), return_url: location.origin + ROOT + 'account/' })
         .then(function(j) { location.href = j && j.ok && j.url ? j.url : plain; }, function() { location.href = plain; })
-        .then(function() { setTimeout(function() { b.disabled = false; b.textContent = label; }, 4000); });
+        .then(function() { setTimeout(function() { b.disabled = false; b.style.opacity = ''; b.innerHTML = label; }, 4000); });
     });
     // the account menu shows the member's name (initials) once they've given one
     function showName(name) {
@@ -262,6 +264,17 @@
       var u = window.rtybAccount.get();
       if (u && u.name !== name) { u.name = name; window.rtybAccount.set(u); }
     }
+    // Name and Password open in place: Edit / Change shows the field, Cancel closes it
+    function toggle(btn, box, field, label) {
+      document.getElementById(btn).addEventListener('click', function() {
+        var bx = document.getElementById(box), open = bx.hidden;
+        bx.hidden = !open; this.textContent = open ? 'Cancel' : label;
+        if (open) document.getElementById(field).focus();
+      });
+    }
+    toggle('acNameEdit', 'acNameBox', 'acName', 'Edit');
+    toggle('acPassEdit', 'acPassBox', 'plPass', 'Change');
+    function closeBox(btn, box, label) { document.getElementById(box).hidden = true; document.getElementById(btn).textContent = label; }
     var prof = document.getElementById('acProf'), pmsg = document.getElementById('acProfMsg');
     function psay(t) { pmsg.textContent = t; pmsg.hidden = !t; }
     prof.addEventListener('submit', function(e) {
@@ -272,12 +285,12 @@
         if (!s) { psay('Your session ended. Sign in again.'); return; }
         sb.from('profiles').update({ full_name: name || null }).eq('id', s.user.id).then(function(r) {
           if (r.error) { psay(errText(r.error)); return; }
-          psay('Saved.'); showName(name);
+          psay(''); txt('acNameV', name || 'Add your name'); closeBox('acNameEdit', 'acNameBox', 'Edit'); showName(name);
         });
       });
     });
     if (param('reset')) {   // back from the reset-password email: set a new one
-      document.getElementById('acPassBox').open = true;
+      document.getElementById('acPassBox').hidden = false; txt('acPassEdit', 'Cancel');
       say('Set your new password below.');
       setTimeout(function() { document.getElementById('plPass').focus(); }, 300);
     }
@@ -290,7 +303,7 @@
       say('Updating your password...');
       sb.auth.updateUser({ password: pw.value }).then(function(r) {
         if (r.error) { say(errText(r.error)); return; }
-        pw.value = ''; say('Your password is updated.');
+        pw.value = ''; closeBox('acPassEdit', 'acPassBox', 'Change'); say('Your password is updated.');
       }, function(err) { say(errText(err)); });
     });
     document.getElementById('acOut').addEventListener('click', function() {
