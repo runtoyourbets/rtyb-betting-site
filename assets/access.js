@@ -802,12 +802,11 @@
   }
 
   // ------------------------------------------------------ dev switcher
+  // Off for good (Chris, Dec 4, launch): ?dev=1 no longer shows the Guest / Free / Premium
+  // test bar, and a browser that had it on forgets it. Test states with real test accounts.
   function devOn() {
-    var m = /[?&]dev=([01])\b/.exec(location.search);
-    try {
-      if (m) { if (m[1] === '1') localStorage.setItem(DEV, '1'); else localStorage.removeItem(DEV); }
-      return localStorage.getItem(DEV) === '1';
-    } catch (e) { return !!(m && m[1] === '1'); }
+    try { localStorage.removeItem(DEV); } catch (e) {}
+    return false;
   }
   function devBar() {
     var bar = document.getElementById('accDev');
@@ -828,8 +827,6 @@
   }
   document.addEventListener('click', function(e) {
     var t = e.target;
-    var dev = t.closest('[data-acc-dev]');
-    if (dev) { setState(dev.getAttribute('data-acc-dev')); return; }
     if (t.closest('[data-acc-close]') || t.id === 'accModal') { closeModal(); return; }
     // the header's Sign in, the account menu's Go Premium and every #premium link go to the
     // Register / Pricing pages (Chris, Dec 2); a # route still opens its test-mode modal
