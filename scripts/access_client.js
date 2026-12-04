@@ -741,6 +741,10 @@
   function esc(s) { return String(s).replace(/[&<>"]/g, function(c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function closeModal() { var m = document.getElementById('accModal'); if (m) m.remove(); }
   function openModal(kind, feature) {
+    // real accounts and real payments (Dec 3): the old test pop-ups (a free account from an email alone,
+    // Premium with no payment) are gone; every ask goes to the Register or Pricing page
+    var dest = route(kind === 'premium' ? 'pricing' : 'register');
+    if (dest.charAt(0) !== '#') { location.href = dest; return; }
     closeModal();
     var am = document.getElementById('acctMenu');
     if (am) { am.hidden = true; var av = document.getElementById('acctAvatar'); if (av) av.setAttribute('aria-expanded', 'false'); }

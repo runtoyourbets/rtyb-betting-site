@@ -457,7 +457,14 @@ window.rtybBnPick();
     get: current,
     set: function(u) {
       preview = null;
-      try { if (u) localStorage.setItem(KEY, JSON.stringify(u)); else localStorage.removeItem(KEY); } catch (e) {}
+      try {
+        if (u) localStorage.setItem(KEY, JSON.stringify(u));
+        else {
+          localStorage.removeItem(KEY);
+          // signing out also ends the Supabase session (its sb-*-auth-token key; plans_pages.py)
+          Object.keys(localStorage).forEach(function(k) { if (/^sb-.*-auth-token$/.test(k)) localStorage.removeItem(k); });
+        }
+      } catch (e) {}
       setMenu(false); render();
     }
   };
@@ -474,7 +481,7 @@ window.rtybBnPick();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
-</script><script src="assets/access.js?v=b8d08e8597"></script><script>
+</script><script src="assets/access.js?v=8c91403c84"></script><script>
   // ---- the one "i" box: every .info-tip on the site opens it
   // Content comes from the button's hidden .tip-bubble: .tip-t (title),
   // .tip-d (definition), .tip-c (the trend's comparison line); no link

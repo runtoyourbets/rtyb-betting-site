@@ -5,15 +5,22 @@ place); every sign-up and Premium link on the site reaches these pages
 through config "routes" (assets/access.js adds ?next=, the page the visitor
 was on, and these pages send them back there).
 
-TEST MODE accounts, like the rest of access.js: signing up sets the fake
-account (RTYBAccess.setState, the email only: the password is never kept).
-Checkout is real (Dec 3): Start Premium opens the plan's live Stripe Payment
-Link (config plans.{monthly,yearly}.checkout) with the account's email filled
-in; Stripe sends the buyer back to /pricing/?paid={plan}, which marks the
-browser Premium. That return step is still front end only (anyone can type
-the address) until real accounts and the Worker's Stripe check replace it.
+Real accounts (Dec 3): /register/ and /login/ use Supabase Auth (email and
+password, supabase-js from jsDelivr, the project's publishable key below).
+Every account gets a row in Supabase's profiles table (plan free/premium) by
+a database trigger, so members are listed there. After signing in, the page
+reads that row and calls RTYBAccess.setState with the plan, so the rest of
+the site (access.js) keeps working from localStorage as before.
 
-  /register/  guest: the form. Free: on to /pricing/ (next kept). Premium: home.
+Checkout: Start Premium opens the plan's live Stripe Payment Link (config
+plans.{monthly,yearly}.checkout) with the member's email and id
+(client_reference_id). Stripe tells the Worker (POST /stripe/webhook), which
+marks the profile premium; Stripe sends the buyer back to /pricing/?paid=,
+which waits for that and then sets Premium. Sign out (scripts/account.py)
+also clears the Supabase session.
+
+  /register/  guest: the form. Signed in, Free: on to /pricing/ (next kept). Premium: home.
+  /login/     the same form, Sign in.
   /pricing/   guest: a plan button signs up free first, then comes back to
               checkout. Free: straight to checkout. Premium: "You're
               Premium" instead of the plan cards, no upgrade buttons.
@@ -100,13 +107,37 @@ def register_body():
       <label class="pl-l" for="plPass">Password</label>
       <input class="pl-in" id="plPass" name="password" type="password" required minlength="8" autocomplete="new-password" placeholder="8+ characters">
       <button class="pl-btn pl-btn-free pl-btn-block" type="submit">Sign up free</button>
+      <p class="pl-small" id="plMsg" role="status" aria-live="polite" hidden></p>
       <p class="pl-small">By signing up you confirm you're 21+ and agree to the <a href="../terms/">Terms</a> and <a href="../privacy/">Privacy Policy</a>. No card needed.</p>
-      <p class="pl-alt">Already have an account? <a href="#login">Sign in</a></p>
+      <p class="pl-alt">Already have an account? <a href="../login/" data-pl-next>Sign in</a></p>
     </form>
     <a class="pl-up" href="../pricing/" data-pl-next>
       <span>Want everything? <strong>{esc(P['premium']['name'])} from {money(lo)}/mo</strong></span>
       <span class="pl-up-go">See plans &rarr;</span>
     </a>
+  </div>
+</div>'''
+
+
+# --------------------------------------------------------------------- /login/
+def login_body():
+    return f'''<div class="pl pl-reg" data-plans-page="login">
+  <div class="pl-reg-copy">
+    <p class="pl-eyebrow pl-eyebrow-free">Welcome back</p>
+    <h1 class="pl-h1">Sign in to <span class="pl-free">RTYB.</span></h1>
+    <p class="pl-lede">Your picks, trends and streaks, on any device.</p>
+  </div>
+  <div class="pl-reg-side">
+    <form class="pl-form" id="plLogin" aria-labelledby="plLoginT">
+      <h2 class="pl-form-t" id="plLoginT">Sign in</h2>
+      <label class="pl-l" for="plEmail">Email</label>
+      <input class="pl-in" id="plEmail" name="email" type="email" required autocomplete="email" placeholder="you@example.com">
+      <label class="pl-l" for="plPass">Password</label>
+      <input class="pl-in" id="plPass" name="password" type="password" required autocomplete="current-password" placeholder="Your password">
+      <button class="pl-btn pl-btn-free pl-btn-block" type="submit">Sign in</button>
+      <p class="pl-small" id="plMsg" role="status" aria-live="polite" hidden></p>
+      <p class="pl-alt">New here? <a href="../register/" data-pl-next>Create a free account</a></p>
+    </form>
   </div>
 </div>'''
 
@@ -179,13 +210,18 @@ def pricing_body():
 </div>'''
 
 
+SUPABASE_URL = 'https://hctywjnsetqknxnysfpk.supabase.co'
+SUPABASE_KEY = 'sb_publishable_DjQxzM3l5Niikxe6EUY9tA_5I1DvsAs'   # publishable: made to be public (browser key)
+SUPABASE_JS = '<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>'
+
+
 def plans_js():
     P = plans()
     data = {k: {'name': f'{P["premium"]["name"]} {P[k]["name"]}', 'amt': money(P[k]['price']), 'per': '/' + P[k]['per'],
                 'url': P[k].get('checkout', '')}
             for k in ('monthly', 'yearly')}
     import json
-    return '''<script>
+    return SUPABASE_JS + '''<script>
 (function() {
   'use strict';
   // access.js loads after the page body: start once it has run
@@ -193,37 +229,83 @@ def plans_js():
   var A = window.RTYBAccess, page = document.querySelector('[data-plans-page]');
   if (!A || !page) return;
   var PLANS = ''' + json.dumps(data) + ''', kind = page.getAttribute('data-plans-page'), ROOT = A.root || '/';
+  var sb = window.supabase ? window.supabase.createClient(''' + json.dumps(SUPABASE_URL) + ', ' + json.dumps(SUPABASE_KEY) + ''') : null;
   function param(k) { var m = new RegExp('[?&]' + k + '=([^&#]*)').exec(location.search); try { return m ? decodeURIComponent(m[1]) : ''; } catch (e) { return ''; } }
   // where to send the visitor afterwards: a path on this site only
-  function next() { var p = param('next'); return /^\\/(?!\\/)/.test(p) && p.indexOf('\\\\') === -1 ? p : ''; }
+  function safe(p) { return /^\\/(?!\\/)/.test(p || '') && p.indexOf('\\\\') === -1 ? p : ''; }
+  function next() { return safe(param('next')); }
   function go(p) { location.href = p || ROOT; }
   function withNext(url, n) { return n ? url + (url.indexOf('?') === -1 ? '?' : '&') + 'next=' + encodeURIComponent(n) : url; }
-  var n = next(), state = A.getState();
-  // links that pass next along (Sign up free, See plans)
+  var n = next();
+  // links that pass next along (Sign up free, Sign in, See plans)
   document.querySelectorAll('[data-pl-next]').forEach(function(a) { a.href = withNext(a.getAttribute('href').split('?')[0], n); });
+  var msg = document.getElementById('plMsg');
+  function say(t) { if (msg) { msg.textContent = t; msg.hidden = !t; } }
 
-  if (kind === 'register') {
-    if (state === 'free') { location.replace(withNext(ROOT + 'pricing/', n)); return; }
-    if (state === 'premium') { location.replace(ROOT); return; }
-    var f = document.getElementById('plReg');
-    document.getElementById('plPass').addEventListener('input', function() { this.setCustomValidity(''); });
+  // the signed-in member, or null
+  function session() {
+    if (!sb) return Promise.resolve(null);
+    return sb.auth.getSession().then(function(r) { return (r && r.data && r.data.session) || null; }, function() { return null; });
+  }
+  // read the member's plan from Supabase and set the site's account to it
+  function sync(s) {
+    return sb.from('profiles').select('plan').eq('id', s.user.id).maybeSingle().then(function(r) {
+      var plan = r && r.data && r.data.plan === 'premium' ? 'premium' : 'free';
+      A.setState(plan, s.user.email);
+      return plan;
+    }, function() { A.setState('free', s.user.email); return 'free'; });
+  }
+  // signed in: a new free member goes where they were headed (the plans if nowhere); landing on
+  // Register while already signed in sends a free member to the plans, Premium home
+  function signedIn(s, justNow) {
+    return sync(s).then(function(plan) {
+      if (kind === 'login') go(n);
+      else if (justNow) go(n || (plan === 'premium' ? ROOT : ROOT + 'pricing/'));
+      else if (plan === 'premium') location.replace(ROOT);
+      else location.replace(withNext(ROOT + 'pricing/', n));
+    });
+  }
+  function errText(e) {
+    var m = (e && e.message) || '';
+    if (/already registered|already exists/i.test(m)) return 'That email already has an account. Sign in instead.';
+    if (/invalid login|invalid credentials/i.test(m)) return 'That email and password don\\'t match.';
+    if (/not confirmed/i.test(m)) return 'Confirm your email first: check your inbox for the link, then sign in.';
+    if (/rate limit|too many/i.test(m)) return 'Too many tries right now. Wait a minute and try again.';
+    return m || 'Something went wrong. Try again.';
+  }
+
+  if (kind === 'register' || kind === 'login') {
+    var f = document.getElementById(kind === 'register' ? 'plReg' : 'plLogin');
+    var pw = document.getElementById('plPass'), btn = f.querySelector('button[type="submit"]');
+    if (!sb) { say('Sign-in is unavailable right now. Try again in a minute.'); btn.disabled = true; return; }
+    // already signed in (or just back from the confirmation email): on to where they were going
+    session().then(function(s) {
+      if (s) { signedIn(s); return; }
+      if (A.getState() !== 'guest') A.setState('guest');   // an old test account on this browser: not a real one
+    });
+    pw.addEventListener('input', function() { this.setCustomValidity(''); });
     f.addEventListener('submit', function(e) {
       e.preventDefault();
-      var pw = document.getElementById('plPass');
-      pw.setCustomValidity(pw.value.length < 8 ? 'Use 8 or more characters.' : '');
+      if (kind === 'register') pw.setCustomValidity(pw.value.length < 8 ? 'Use 8 or more characters.' : '');
       if (!f.checkValidity()) { f.reportValidity(); return; }
-      // TEST MODE: the email only; the password is never kept. Real accounts replace this call.
-      A.setState('free', document.getElementById('plEmail').value.trim());
-      go(n);
+      var email = document.getElementById('plEmail').value.trim(), pass = pw.value;
+      btn.disabled = true; say(kind === 'register' ? 'Creating your account...' : 'Signing you in...');
+      var call = kind === 'register'
+        ? sb.auth.signUp({ email: email, password: pass, options: { emailRedirectTo: location.origin + ROOT + 'login/' } })
+        : sb.auth.signInWithPassword({ email: email, password: pass });
+      call.then(function(r) {
+        btn.disabled = false;
+        if (r.error) { say(errText(r.error)); return; }
+        if (r.data && r.data.session) { say(''); signedIn(r.data.session, true); return; }
+        // the project asks new members to confirm their email first
+        say('Almost done: we sent a link to ' + email + '. Open it to confirm your account, then sign in.');
+      }, function(err) { btn.disabled = false; say(errText(err)); });
     });
-    // signed in from the Sign in modal: back where they came from
-    new MutationObserver(function() { if (A.getState() !== 'guest') go(n); })
-      .observe(document.documentElement, { attributes: true, attributeFilter: ['data-access'] });
     return;
   }
 
   // ------------------------------------------------------------- pricing
-  var co = document.getElementById('plCo'), plan = null, back = null;
+  var co = document.getElementById('plCo'), plan = null, back = null, member = null;
   function here(k) { return location.pathname + '?checkout=' + k + (n ? '&next=' + encodeURIComponent(n) : ''); }
   function links() {
     var s = A.getState();
@@ -243,17 +325,24 @@ def plans_js():
     document.getElementById('plCoGo').focus();
   }
   function closeCo() { co.hidden = true; plan = null; if (back) back.focus(); }
+  // a status note in the checkout box (back from Stripe)
+  function status(title, text) {
+    document.getElementById('plCoT').textContent = title;
+    document.getElementById('plCoAmt').textContent = ''; document.getElementById('plCoPer').textContent = '';
+    co.querySelector('.pl-co-test').textContent = text;
+    document.getElementById('plCoGo').hidden = true;
+    co.hidden = false;
+  }
   document.addEventListener('click', function(e) {
     var b = e.target.closest('[data-pl-buy]');
     if (b && A.getState() === 'free') { e.preventDefault(); openCo(b.getAttribute('data-pl-buy'), b); return; }
     if (e.target.closest('[data-pl-co-x]') || e.target === co) { closeCo(); return; }
     if (e.target.closest('#plCoGo') && plan) {
-      // the plan's Stripe Payment Link, the account's email filled in; Stripe sends the buyer back with ?paid=
-      var url = PLANS[plan].url, email = '';
-      try { email = (JSON.parse(localStorage.getItem('rtyb-user') || 'null') || {}).email || ''; } catch (err) {}
+      if (!member) { go(ROOT + 'login/?next=' + encodeURIComponent(here(plan))); return; }
+      // the plan's Stripe Payment Link with the member's email and id; Stripe tells the Worker, then sends them back with ?paid=
       try { if (n) sessionStorage.setItem('rtyb-paid-next', n); } catch (err) {}
-      if (!url) { A.setState('premium'); go(n); return; }
-      location.href = url + (email ? '?prefilled_email=' + encodeURIComponent(email) : '');
+      location.href = PLANS[plan].url + '?prefilled_email=' + encodeURIComponent(member.user.email) +
+        '&client_reference_id=' + encodeURIComponent(member.user.id);
       return;
     }
     if (e.target.closest('[data-pl-manage]')) {
@@ -263,29 +352,51 @@ def plans_js():
   });
   document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && !co.hidden) closeCo(); });
   new MutationObserver(links).observe(document.documentElement, { attributes: true, attributeFilter: ['data-access'] });
-  links();
-  // back from Stripe after paying: Premium on this browser, then where they were
-  var paid = param('paid');
-  if (PLANS[paid]) {
-    var back2 = '';
-    try { back2 = sessionStorage.getItem('rtyb-paid-next') || ''; sessionStorage.removeItem('rtyb-paid-next'); } catch (err) {}
-    A.setState('premium');
-    go(/^\\/(?!\\/)/.test(back2) ? back2 : n);
-    return;
-  }
-  // back from sign-up with a plan picked: on to checkout
-  var want = param('checkout');
-  if (want && state === 'free') openCo(want);
+
+  session().then(function(s) {
+    member = s;
+    if (!s && A.getState() !== 'guest') A.setState('guest');   // an old test account on this browser: not a real one
+    links();
+    if (!s) return;
+    var paid = param('paid');
+    if (PLANS[paid]) {
+      // back from Stripe: wait for the Worker to mark the profile premium
+      status('Payment received', 'Turning on Premium...');
+      var tries = 0;
+      (function check() {
+        sync(s).then(function(p) {
+          if (p === 'premium') {
+            var to = '';
+            try { to = safe(sessionStorage.getItem('rtyb-paid-next') || ''); sessionStorage.removeItem('rtyb-paid-next'); } catch (err) {}
+            status('You\\'re Premium', 'Everything is unlocked. Taking you back...');
+            setTimeout(function() { go(to || n); }, 1200);
+          } else if (++tries < 15) setTimeout(check, 2000);
+          else status('Payment received', 'Premium is taking a little longer than usual. Refresh this page in a minute, or write to info@runtoyourbets.com.');
+        });
+      })();
+      return;
+    }
+    sync(s).then(function() {
+      links();
+      // back from sign-up with a plan picked: on to checkout
+      var want = param('checkout');
+      if (want && A.getState() === 'free') openCo(want);
+    });
+  });
   }
   if (window.RTYBAccess) start(); else document.addEventListener('DOMContentLoaded', start);
 })();
 </script>'''
 
 
+
 PAGES = {
     'register': ('Sign Up Free | Run To Your Bets',
                  'Create a free Run To Your Bets account: more first quarter, first period and first half picks, trends and streaks, plus units, ROI and team stats.',
                  register_body, True),
+    'login': ('Sign In | Run To Your Bets',
+              'Sign in to your Run To Your Bets account to see your picks, trends, streaks and stats on any device.',
+              login_body, True),
     'pricing': ('Premium Plans and Pricing | Run To Your Bets',
                 'Run To Your Bets Premium: every pick, trend and streak in every sport, plus Due Factor, Day of Week stats and season archives. Monthly or yearly.',
                 pricing_body, False),
@@ -293,7 +404,7 @@ PAGES = {
 
 
 def write(page, status, logo_svg):
-    """register/ and pricing/. `page` is home.page."""
+    """register/, login/ and pricing/. `page` is home.page."""
     for slug, (title, desc, body, noindex) in PAGES.items():
         out = page(title, desc, body() + plans_js(), status, depth='../', noindex=noindex).replace('__LOGO_SVG__', logo_svg)
         os.makedirs(os.path.join(ROOT, slug), exist_ok=True)

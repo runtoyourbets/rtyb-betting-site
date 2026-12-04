@@ -174,7 +174,14 @@
     get: current,
     set: function(u) {
       preview = null;
-      try { if (u) localStorage.setItem(KEY, JSON.stringify(u)); else localStorage.removeItem(KEY); } catch (e) {}
+      try {
+        if (u) localStorage.setItem(KEY, JSON.stringify(u));
+        else {
+          localStorage.removeItem(KEY);
+          // signing out also ends the Supabase session (its sb-*-auth-token key; plans_pages.py)
+          Object.keys(localStorage).forEach(function(k) { if (/^sb-.*-auth-token$/.test(k)) localStorage.removeItem(k); });
+        }
+      } catch (e) {}
       setMenu(false); render();
     }
   };
@@ -191,7 +198,7 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
-</script><script src="../../../assets/access.js?v=b8d08e8597"></script>
+</script><script src="../../../assets/access.js?v=8c91403c84"></script>
 
 <main>
   <nav class="gd-crumb" aria-label="Breadcrumb"><a href="../../../college-basketball/">College Basketball</a><span aria-hidden="true">›</span><a href="../../../college-basketball/matchups/">Matchups</a><span aria-hidden="true">›</span><span aria-current="page">Marshall vs Miami (OH)</span></nav><div class="page-head">

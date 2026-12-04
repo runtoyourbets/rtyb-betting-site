@@ -60,9 +60,24 @@ class PlansPagesTest(unittest.TestCase):
             self.assertNotRegex(body, '[–—−]')
 
     def test_the_password_is_never_kept(self):
+        # the password goes to Supabase Auth only (Dec 3): never into the site's account or storage
         js = P.plans_js()
-        self.assertIn("A.setState('free', document.getElementById('plEmail').value.trim())", js)
-        self.assertNotRegex(js, r"setState\([^)]*plPass")
+        self.assertIn('sb.auth.signUp({ email: email, password: pass', js)
+        self.assertIn('sb.auth.signInWithPassword({ email: email, password: pass })', js)
+        self.assertNotRegex(js, r"setState\([^)]*(plPass|pass\b)")
+        self.assertNotRegex(js, r"(localStorage|sessionStorage)\.setItem\([^)]*pass")
+
+    def test_login_page_and_route(self):
+        self.assertEqual(access.config()['routes']['login'], 'login/')
+        h = P.login_body()
+        self.assertIn('id="plLogin"', h)
+        self.assertIn('autocomplete="current-password"', h)
+        self.assertIn('href="../login/" data-pl-next>Sign in</a>', P.register_body())
+
+    def test_checkout_carries_the_member(self):
+        js = P.plans_js()
+        self.assertIn("'&client_reference_id=' + encodeURIComponent(member.user.id)", js)
+        self.assertNotIn("A.setState('premium')", js)   # Premium only from the member's profile (the Worker's Stripe check)
 
 
 if __name__ == '__main__':

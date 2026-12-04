@@ -39,7 +39,7 @@
 
  "gating": {"_about": "v2 defaults (Chris, Dec 2): cards open to a guest and to a free account when a list sets no limits of its own. The lists above override these.", "guestUnlocks": 1, "freeUnlocks": 2},
 
- "routes": {"_about": "Every sign-up, log-in and Premium link goes through these: a path from the site root (the page adds ?next= with where the visitor was), or a # route that opens a test-mode modal (Log in, until its page ships). Register and Pricing: Chris, Dec 2.", "register": "register/", "login": "#login", "pricing": "pricing/"},
+ "routes": {"_about": "Every sign-up, log-in and Premium link goes through these: a path from the site root (the page adds ?next= with where the visitor was), or a # route that opens a test-mode modal (none left: Log in is login/, Dec 3). Register and Pricing: Chris, Dec 2.", "register": "register/", "login": "login/", "pricing": "pricing/"},
 
  "plans": {
   "_about": "Plan names and prices, the one place (Chris, Dec 2): /register/ and /pricing/ (scripts/plans_pages.py) read them at build. checkout: the plan's live Stripe Payment Link (Dec 3); Stripe sends the buyer back to /pricing/?paid={plan}, which marks the browser Premium (still the front-end account, not secure, until the Worker checks Stripe).",

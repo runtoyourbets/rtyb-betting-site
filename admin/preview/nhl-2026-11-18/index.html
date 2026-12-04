@@ -157,7 +157,14 @@
     get: current,
     set: function(u) {
       preview = null;
-      try { if (u) localStorage.setItem(KEY, JSON.stringify(u)); else localStorage.removeItem(KEY); } catch (e) {}
+      try {
+        if (u) localStorage.setItem(KEY, JSON.stringify(u));
+        else {
+          localStorage.removeItem(KEY);
+          // signing out also ends the Supabase session (its sb-*-auth-token key; plans_pages.py)
+          Object.keys(localStorage).forEach(function(k) { if (/^sb-.*-auth-token$/.test(k)) localStorage.removeItem(k); });
+        }
+      } catch (e) {}
       setMenu(false); render();
     }
   };

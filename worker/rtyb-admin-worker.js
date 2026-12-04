@@ -64,6 +64,13 @@
  *                        -- merges into content/definitions.json (the admin's Definitions tab)
  *   /definitions/draft  body: {items: [{id, name, category, sports, calc, short}]} (up to 25) -- asks Claude
  *                        for a short (max 200 characters) and long definition each; writes nothing
+ *
+ * Stripe (Dec 3; no admin secret -- Stripe signs the request instead):
+ *   POST /stripe/webhook  Stripe's events for the Premium Payment Links. Checks the Stripe-Signature
+ *                        header with the STRIPE_WEBHOOK_SECRET secret, then updates the member's row in
+ *                        Supabase's profiles table (SUPABASE_SECRET_KEY): checkout.session.completed makes
+ *                        it premium (the member is client_reference_id, set by /pricing/, or the email);
+ *                        customer.subscription.updated / .deleted keep the plan in step with the subscription.
  */
 
 const REPO_OWNER = "runtoyourbets"; // GitHub org that owns the repo (moved from captbosh-glitch 2026-11)
@@ -821,6 +828,97 @@ Rules:
   return { ok: true, matchups: parsed.matchups };
 }
 
+// --- Stripe -> Supabase: Premium for members who pay ---
+const SUPABASE_URL = "https://hctywjnsetqknxnysfpk.supabase.co";
+const STRIPE_TOLERANCE_S = 300;   // reject events signed more than 5 minutes ago (replays)
+
+function hex(buf) {
+  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+function sameText(a, b) {   // constant-time compare
+  if (a.length !== b.length) return false;
+  let d = 0;
+  for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return d === 0;
+}
+async function stripeSignatureOk(env, raw, header) {
+  if (!env.STRIPE_WEBHOOK_SECRET || !header) return false;
+  const parts = {};
+  for (const kv of header.split(",")) {
+    const i = kv.indexOf("=");
+    if (i > 0) (parts[kv.slice(0, i).trim()] ||= []).push(kv.slice(i + 1).trim());
+  }
+  const t = (parts.t || [])[0];
+  if (!t || Math.abs(Date.now() / 1000 - Number(t)) > STRIPE_TOLERANCE_S) return false;
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(env.STRIPE_WEBHOOK_SECRET),
+    { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const want = hex(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(`${t}.${raw}`)));
+  return (parts.v1 || []).some((v) => sameText(v, want));
+}
+
+// PATCH profiles rows matching `filter` (PostgREST query, e.g. "id=eq.<uuid>"); returns how many changed
+async function updateProfiles(env, filter, fields) {
+  const r = await fetch(`${SUPABASE_URL}/rest/v1/profiles?${filter}`, {
+    method: "PATCH",
+    headers: {
+      "apikey": env.SUPABASE_SECRET_KEY,
+      "Content-Type": "application/json",
+      "Prefer": "return=representation",
+    },
+    body: JSON.stringify(fields),
+  });
+  if (!r.ok) throw new Error(`Supabase ${r.status}: ${(await r.text()).slice(0, 200)}`);
+  return (await r.json()).length;
+}
+
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const ACTIVE = ["active", "trialing", "past_due"];   // past_due: Stripe is still retrying the card
+
+async function stripeWebhook(request, env) {
+  const raw = await request.text();
+  if (!(await stripeSignatureOk(env, raw, request.headers.get("Stripe-Signature")))) {
+    return json({ ok: false, error: "Bad signature" }, 400);
+  }
+  if (!env.SUPABASE_SECRET_KEY) return json({ ok: false, error: "SUPABASE_SECRET_KEY isn't set" }, 500);
+  let event;
+  try { event = JSON.parse(raw); } catch { return json({ ok: false, error: "Invalid JSON" }, 400); }
+  const o = (event.data && event.data.object) || {};
+  try {
+    if (event.type === "checkout.session.completed" && o.mode === "subscription") {
+      const fields = {
+        plan: "premium",
+        stripe_customer_id: o.customer || null,
+        stripe_subscription_id: o.subscription || null,
+        subscription_status: "active",
+        billing_interval: o.amount_total >= 5000 ? "year" : "month",   // $99.99 yearly, $9.99 monthly
+      };
+      const ref = o.client_reference_id || "";
+      const email = ((o.customer_details && o.customer_details.email) || o.customer_email || "").toLowerCase();
+      let n = UUID_RE.test(ref) ? await updateProfiles(env, `id=eq.${ref}`, fields) : 0;
+      if (!n && email) n = await updateProfiles(env, `email=ilike.${encodeURIComponent(email)}`, fields);
+      console.log(`stripe: checkout ${o.id} -> ${n} profile(s) premium`);
+      if (!n) console.log(`stripe: no member for checkout ${o.id} (ref ${ref || "-"}, ${email || "no email"})`);
+    } else if (event.type === "customer.subscription.updated" || event.type === "customer.subscription.deleted") {
+      const live = event.type === "customer.subscription.updated" && ACTIVE.includes(o.status);
+      const item = o.items && o.items.data && o.items.data[0];
+      const end = (item && item.current_period_end) || o.current_period_end;
+      const fields = {
+        plan: live ? "premium" : "free",
+        subscription_status: o.status || null,
+        current_period_end: end ? new Date(end * 1000).toISOString() : null,
+      };
+      const interval = item && item.price && item.price.recurring && item.price.recurring.interval;
+      if (interval === "month" || interval === "year") fields.billing_interval = interval;
+      const n = await updateProfiles(env, `stripe_subscription_id=eq.${encodeURIComponent(o.id)}`, fields);
+      console.log(`stripe: ${event.type} ${o.id} (${o.status}) -> ${n} profile(s) ${fields.plan}`);
+    }
+  } catch (e) {
+    console.log(`stripe: ${event.type} failed: ${e.message}`);
+    return json({ ok: false, error: "Update failed" }, 500);   // Stripe retries
+  }
+  return json({ ok: true });
+}
+
 // --- the 10-minute timer: start a refresh unless one is already queued or running ---
 const REFRESH_WORKFLOW = "refresh.yml";
 
@@ -852,6 +950,8 @@ export default {
     if (request.method !== "POST") {
       return json({ ok: false, error: "Method not allowed" }, 405);
     }
+    // Stripe signs its own requests (no admin secret)
+    if (new URL(request.url).pathname === "/stripe/webhook") return stripeWebhook(request, env);
 
     const providedSecret = request.headers.get("X-Admin-Secret") || "";
     if (!env.ADMIN_SECRET || providedSecret !== env.ADMIN_SECRET) {
