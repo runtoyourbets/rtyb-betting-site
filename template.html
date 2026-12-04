@@ -124,7 +124,7 @@ __THEME_HEAD__
     --btn-h: 44px; --btn-h-lg: 50px;
     /* /register/ and /pricing/ (Chris, Dec 2) */
     --fs-pl-h1: clamp(40px, 3.4vw + 26px, 64px); --fs-pl-h2: clamp(26px, 1vw + 22px, 34px); --fs-pl-price: clamp(40px, 1vw + 34px, 48px);
-    --fs-pl-eyebrow: 12px; --fs-pl-eyebrow-lg: 26px; --fs-pl-btn: 18px; --fs-pl-check: 17px; --fs-pl-form-t: 24px;
+    --fs-pl-eyebrow: 12px; --fs-pl-eyebrow-lg: 36px; --fs-pl-btn: 18px; --fs-pl-check: 17px; --fs-pl-form-t: 24px;
     --fs-gate-cta: clamp(18px, 0.5vw + 16px, 22px); --fs-gate-panel: clamp(22px, 1vw + 18px, 30px); --fs-gate-small: 13px; --fs-gate-meta: 12px;
     /* The Full Run's Premium style (both themes): a thin gold left bar on
        its rows, a PREMIUM chip (dark text on gold) on the row label, a
@@ -4432,9 +4432,9 @@ __THEME_HEAD__
   .pl-eyebrow { margin: 0 0 14px; font-family: var(--ff-body); font-size: var(--fs-pl-eyebrow); font-weight: var(--fw-label); letter-spacing: 0.16em; text-transform: uppercase; }
   .pl-eyebrow-free { color: var(--free-text); }
   /* Dec 4 (Chris): the big eyebrow, watch + name, over the pricing and register headlines */
-  .pl-eyebrow.pl-eyebrow-lg { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 16px; font-family: var(--ff-display); font-size: var(--fs-pl-eyebrow-lg); font-weight: var(--fw-title); letter-spacing: 0.08em; }
+  .pl-eyebrow.pl-eyebrow-lg { display: inline-flex; align-items: center; gap: 12px; margin-bottom: 16px; font-family: var(--ff-display); font-size: var(--fs-pl-eyebrow-lg); font-weight: var(--fw-title); letter-spacing: 0.06em; }
   .pl-eyebrow-lg .pl-watch { width: 1.15em; height: 1.15em; }
-  @media (max-width: 640px) { .pl-eyebrow.pl-eyebrow-lg { font-size: var(--fs-section); } }
+  @media (max-width: 640px) { .pl-eyebrow.pl-eyebrow-lg { font-size: var(--fs-title); } }
   .pl-hero.pl-free-sec .pl-lede { margin: 0 auto 24px; }
   .pl-eyebrow-prem { color: var(--premium-ink); }
   .pl-h1 { margin: 0 0 18px; font-family: var(--ff-display); font-size: var(--fs-pl-h1); font-weight: var(--fw-title); line-height: 0.98; text-transform: uppercase; color: var(--text); }
