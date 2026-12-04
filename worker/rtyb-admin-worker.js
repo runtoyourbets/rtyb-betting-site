@@ -880,6 +880,15 @@ async function stripeWebhook(request, env) {
     return json({ ok: false, error: "Bad signature" }, 400);
   }
   if (!env.SUPABASE_SECRET_KEY) return json({ ok: false, error: "SUPABASE_SECRET_KEY isn't set" }, 500);
+  {
+    // the key's shape, never the key: length, prefix and the codes of characters a header can't carry
+    const k = String(env.SUPABASE_SECRET_KEY).trim();
+    const bad = [...k].filter((c) => !/[A-Za-z0-9_.-]/.test(c)).map((c) => c.charCodeAt(0));
+    if (bad.length || !k.startsWith("sb_secret_")) {
+      console.log(`stripe: SUPABASE_SECRET_KEY looks wrong: length ${k.length}, starts with sb_secret_: ${k.startsWith("sb_secret_")}, ` +
+        `other characters: ${bad.length ? [...new Set(bad)].join(",") : "none"}`);
+    }
+  }
   let event;
   try { event = JSON.parse(raw); } catch { return json({ ok: false, error: "Invalid JSON" }, 400); }
   const o = (event.data && event.data.object) || {};
