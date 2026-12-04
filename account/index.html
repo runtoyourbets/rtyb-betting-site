@@ -133,7 +133,16 @@
       </div>
       <p class="ac-msg" id="acProfMsg" role="status" aria-live="polite" hidden></p>
     </form>
-    <div class="ac-item"><span class="ac-k">Email</span><span class="ac-v" id="acEmail">-</span></div>
+    <form class="ac-item" id="acMail">
+      <span class="ac-k">Email</span>
+      <span class="ac-v" id="acEmail">-</span>
+      <button type="button" class="ac-act" id="acMailEdit">Edit</button>
+      <div class="ac-open" id="acMailBox" hidden>
+        <input class="pl-in" id="acMailIn" name="email" type="email" required maxlength="120" autocomplete="email" placeholder="New email" aria-label="New email">
+        <button class="pl-btn pl-btn-free" type="submit">Save</button>
+      </div>
+      <p class="ac-msg" id="acMailMsg" role="status" aria-live="polite" hidden></p>
+    </form>
     <div class="ac-item"><span class="ac-k">Member since</span><span class="ac-v" id="acSince">-</span></div>
     <form class="ac-item" id="acPass" data-id="password">
       <span class="ac-k">Password</span>
@@ -253,12 +262,15 @@
       email = s.user.email; token = s.access_token;
       txt('acEmail', email); txt('acEmailTop', email);
       txt('acSince', day(s.user.created_at));
-      sb.from('profiles').select('plan, billing_interval, current_period_end, subscription_status, stripe_customer_id, full_name')
+      sb.from('profiles').select('*')
         .eq('id', s.user.id).maybeSingle().then(function(r) {
           var p = (r && r.data) || {}, prem = p.plan === 'premium';
           A.setState(prem ? 'premium' : 'free', email);
           document.getElementById('acName').value = p.full_name || '';
           txt('acNameV', p.full_name || 'Add your name');
+          if (p.email !== undefined && email && (p.email || '').toLowerCase() !== email.toLowerCase()) {
+            sb.from('profiles').update({ email: email }).eq('id', s.user.id).then(function() {}, function() {});
+          }
           showName(p.full_name);
           drawPlan(p, null);
           if ((prem || p.stripe_customer_id) && p.subscription_status !== 'comp' && p.subscription_status !== 'manual') {
@@ -294,6 +306,22 @@
     }
     toggle('acNameEdit', 'acNameBox', 'acName', 'Edit');
     toggle('acPassEdit', 'acPassBox', 'plPass', 'Change');
+    toggle('acMailEdit', 'acMailBox', 'acMailIn', 'Edit');
+    // a new email: Supabase sends a confirmation link to it; the email changes once it's clicked
+    var mf = document.getElementById('acMail'), mmsg = document.getElementById('acMailMsg');
+    function msay(t) { mmsg.textContent = t; mmsg.hidden = !t; }
+    mf.addEventListener('submit', function(e) {
+      e.preventDefault();
+      var ne = document.getElementById('acMailIn').value.trim().toLowerCase();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(ne)) { msay('Enter a valid email.'); return; }
+      if (ne === (email || '').toLowerCase()) { msay('That is already your email.'); return; }
+      msay('Saving...');
+      sb.auth.updateUser({ email: ne }, { emailRedirectTo: location.origin + ROOT + 'account/' }).then(function(r) {
+        if (r.error) { msay(errText(r.error)); return; }
+        closeBox('acMailEdit', 'acMailBox', 'Edit');
+        msay('Almost done: we sent a link to ' + ne + '. Open it to confirm, and your email changes then.');
+      }, function(err) { msay(errText(err)); });
+    });
     function closeBox(btn, box, label) { document.getElementById(box).hidden = true; document.getElementById(btn).textContent = label; }
     var prof = document.getElementById('acProf'), pmsg = document.getElementById('acProfMsg');
     function psay(t) { pmsg.textContent = t; pmsg.hidden = !t; }

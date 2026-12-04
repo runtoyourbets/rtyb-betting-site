@@ -86,13 +86,14 @@ class PlansPagesTest(unittest.TestCase):
         self.assertIn('account', P.PAGES)
         js = P.plans_js()
         self.assertIn("'?prefilled_email=' + encodeURIComponent(email)", js)
-        for i in ('acNameEdit', 'acPassEdit', 'acNameBox', 'acPassBox'):   # Name and Password open in place
+        for i in ('acNameEdit', 'acPassEdit', 'acMailEdit', 'acNameBox', 'acPassBox', 'acMailBox'):   # Name and Password open in place
             self.assertIn(f'id="{i}"', h)
         self.assertIn('sb.auth.updateUser({ password: pw.value })', js)
         # cancel / switch / payment open Stripe for this member through the Worker, with the member's own token
         self.assertIn("worker('/account/portal'", js)
         self.assertIn("'Authorization': 'Bearer ' + token", js)
         self.assertNotIn('state:', js)
+        self.assertIn("sb.auth.updateUser({ email: ne }", js)   # email changes through Supabase's confirm link
 
     def test_checkout_carries_the_member(self):
         js = P.plans_js()
