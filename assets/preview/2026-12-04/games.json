@@ -93,7 +93,7 @@
    },
    {
     "label": "NBA · Philadelphia 76ers at Atlanta Hawks · 7:00 PM ET",
-    "trends": 16,
+    "trends": 14,
     "value": "nba:401909450"
    },
    {
@@ -220,7 +220,7 @@
   "games": [
    {
     "label": "Philadelphia 76ers at Atlanta Hawks · 7:00 PM ET",
-    "trends": 16,
+    "trends": 14,
     "value": "nba:401909450"
    },
    {
@@ -230,7 +230,7 @@
    }
   ],
   "lead": "nba:401909451",
-  "motd": "nba:401909450"
+  "motd": "nba:401909451"
  },
  "ncaab": {
   "codes": [
