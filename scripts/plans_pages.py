@@ -674,10 +674,26 @@ def plans_js():
     if (e.target.closest('[data-pl-co-x]') || e.target === co) { closeCo(); return; }
     if (e.target.closest('#plCoGo') && plan) {
       if (!member) { go(ROOT + 'login/?next=' + encodeURIComponent(here(plan))); return; }
-      // the plan's Stripe Payment Link with the member's email and id; Stripe tells the Worker, then sends them back with ?paid=
-      try { if (n) sessionStorage.setItem('rtyb-paid-next', n); } catch (err) {}
-      location.href = PLANS[plan].url + '?prefilled_email=' + encodeURIComponent(member.user.email) +
-        '&client_reference_id=' + encodeURIComponent(member.user.id);
+      // one plan at a time (Chris, Dec 4): check the member's profile (not this browser) first; anyone
+      // already Premium (paying or Comp) goes to their account to switch or cancel instead of a second checkout
+      var go2 = document.getElementById('plCoGo'), want = plan;
+      go2.disabled = true;
+      sb.from('profiles').select('plan, subscription_status').eq('id', member.user.id).maybeSingle().then(function(r) {
+        go2.disabled = false;
+        var p = (r && r.data) || {};
+        if (p.plan === 'premium') {
+          A.setState('premium', member.user.email);
+          status('You already have Premium', p.subscription_status === 'comp'
+            ? 'Your Premium is on the house, so there is nothing to buy.'
+            : 'To switch between Monthly and Yearly, or to cancel, use your account page. Taking you there...');
+          if (p.subscription_status !== 'comp') setTimeout(function() { go(ROOT + 'account/#billing'); }, 1800);
+          return;
+        }
+        // the plan's Stripe Payment Link with the member's email and id; Stripe tells the Worker, then sends them back with ?paid=
+        try { if (n) sessionStorage.setItem('rtyb-paid-next', n); } catch (err) {}
+        location.href = PLANS[want].url + '?prefilled_email=' + encodeURIComponent(member.user.email) +
+          '&client_reference_id=' + encodeURIComponent(member.user.id);
+      }, function() { go2.disabled = false; });
       return;
     }
     if (e.target.closest('[data-pl-manage]')) {

@@ -105,7 +105,9 @@ class PlansPagesTest(unittest.TestCase):
     def test_checkout_carries_the_member(self):
         js = P.plans_js()
         self.assertIn("'&client_reference_id=' + encodeURIComponent(member.user.id)", js)
-        self.assertNotIn("A.setState('premium')", js)   # Premium only from the member's profile (the Worker's Stripe check)
+        self.assertNotIn("A.setState('premium')", js)
+        # one plan at a time: the profile is checked before a second checkout (Dec 4)
+        self.assertIn("status('You already have Premium'", js)   # Premium only from the member's profile (the Worker's Stripe check)
 
 
 if __name__ == '__main__':
