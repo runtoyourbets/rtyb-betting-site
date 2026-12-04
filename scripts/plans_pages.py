@@ -99,7 +99,7 @@ def register_body():
     perks = ''.join(f'<li>{CHECK}<span>{p}</span></li>' for p in FREE_PERKS)
     return f'''<div class="pl pl-reg" data-plans-page="register">
   <div class="pl-reg-copy">
-    <p class="pl-eyebrow pl-eyebrow-free">Free account</p>
+    <p class="pl-eyebrow pl-eyebrow-lg pl-eyebrow-free">{WATCH}<span>Free account</span></p>
     <h1 class="pl-h1">See more of every list.<br><span class="pl-free">Free.</span></h1>
     <p class="pl-lede">First quarter, first period, first half. Create an account and unlock more of the bets that settle first.</p>
     <ul class="pl-checks">{perks}</ul>
@@ -285,7 +285,7 @@ def pricing_body():
                  f'<p>{a}</p></details>' for i, (q, a) in enumerate(faq()))
     return f'''<div class="pl pl-pri" data-plans-page="pricing">
   <header class="pl-hero">
-    <p class="pl-eyebrow pl-eyebrow-prem">RTYB {esc(P['premium']['name'])}</p>
+    <p class="pl-eyebrow pl-eyebrow-lg pl-eyebrow-prem">{WATCH}<span>RTYB {esc(P['premium']['name'])}</span></p>
     <h1 class="pl-h1">Every pick. Every list.<br><span class="pl-gold">Every sport.</span></h1>
     <p class="pl-lede">Free gets you Free Picks, Trends and Streaks. Premium adds Premium Picks, Trends, Streaks and Parlays, plus Due Factor &amp; Day Stats and Season Archives.</p>
   </header>
@@ -302,6 +302,12 @@ def pricing_body():
       <thead><tr><th scope="col">Feature</th><th scope="col" class="pl-c-free">{esc(P['free']['name'])}</th><th scope="col" class="pl-c-prem">{esc(P['premium']['name'])}</th></tr></thead>
       <tbody>{rows}</tbody>
     </table></div>
+  </section>
+  <section class="pl-sec pl-hero pl-free-sec" data-pl-guest aria-labelledby="plFreeT">
+    <p class="pl-eyebrow pl-eyebrow-lg pl-eyebrow-free">{WATCH}<span>Free account</span></p>
+    <h2 class="pl-h1" id="plFreeT">See more of every list.<br><span class="pl-free">Free.</span></h2>
+    <p class="pl-lede">First quarter, first period, first half. Create an account and unlock more of the bets that settle first. No card needed.</p>
+    <a class="pl-btn pl-btn-free" href="../register/" data-pl-next>Sign up free</a>
   </section>
   <section class="pl-sec pl-faq" aria-labelledby="plFaqT">
     <h2 class="pl-h2" id="plFaqT">Questions</h2>
