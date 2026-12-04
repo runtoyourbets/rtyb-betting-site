@@ -2799,24 +2799,41 @@
     loadSports();
   }
 
-  document.getElementById('secretSubmit').addEventListener('click', function() {
+  // The password is checked with the Worker before anything opens (Dec 4: it used to unlock on
+  // any text and fail only at the first save). /site/get needs the password and changes nothing.
+  function checkSecret(v) {
+    return fetch(WORKER_URL + '/site/get', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Admin-Secret': v },
+      body: '{}',
+    }).then(function(r) { return r.status === 401 ? 'wrong' : 'ok'; }, function() { return 'offline'; });
+  }
+  var gateBtn = document.getElementById('secretSubmit');
+  gateBtn.addEventListener('click', function() {
     var v = document.getElementById('secretInput').value.trim();
     if (!v) return;
-    setSecret(v);
-    showMain();
+    gateBtn.disabled = true;
+    document.getElementById('gateStatus').className = 'status';
+    document.getElementById('gateStatus').textContent = 'Checking…';
+    checkSecret(v).then(function(res) {
+      gateBtn.disabled = false;
+      if (res === 'ok') { setSecret(v); document.getElementById('secretInput').value = ''; showMain(); return; }
+      document.getElementById('secretInput').value = '';
+      showGate(res === 'wrong' ? 'That password isn’t right.' : 'Couldn’t reach the Worker to check the password. Try again in a minute.');
+    });
   });
   document.getElementById('secretInput').addEventListener('keydown', function(e) {
-    if (e.key === 'Enter') document.getElementById('secretSubmit').click();
+    if (e.key === 'Enter') gateBtn.click();
   });
 
   wireButtons();
 
-  // This page doesn't verify the password itself (there's no read endpoint
-  // that checks it) -- it's checked the first time you actually Save
-  // something, by the Worker. Entering it just unlocks the UI locally; a
-  // wrong password simply fails on first use (status 401) and re-prompts.
+  // A password kept from earlier in this tab is checked again before the page opens.
   if (getSecret()) {
-    showMain();
+    checkSecret(getSecret()).then(function(res) {
+      if (res === 'ok') showMain();
+      else { clearSecret(); showGate(res === 'wrong' ? '' : 'Couldn’t reach the Worker to check the password. Try again in a minute.'); }
+    });
   } else {
     showGate('');
   }
