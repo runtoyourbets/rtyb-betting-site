@@ -4449,6 +4449,10 @@ __THEME_HEAD__
   .pl-btn-free { background: var(--free); color: var(--free-on); }
   .pl-btn-gold { background: var(--gold); color: var(--on-gold); }
   .pl-btn-gold-line { background: transparent; color: var(--premium-ink); border-color: var(--gold); }
+  /* Dec 4 (Chris): Premium buttons on Pricing, Register and Account = the locked card's JOIN RTYB button (.acc-b-join) */
+  .pl-btn.pl-btn-join { gap: 7px; min-height: var(--btn-h); padding: 0 18px 0 12px; border: 0; border-radius: 10px; background: var(--gold); color: var(--premium-on); font-family: var(--ff-display); font-size: var(--fs-gate-btn); font-weight: var(--fw-section); letter-spacing: 0.04em; }
+  .pl-btn.pl-btn-join .pl-watch { width: 24px; height: 24px; }
+  .pl-up .pl-btn-join { flex: none; color: var(--premium-on); }
   .pl-btn-ghost { background: transparent; color: var(--text-muted); }
   .pl-watch { flex: none; }
   .pl a:not(.pl-btn):not(.pl-up), .pl-co a { color: var(--free-text); }

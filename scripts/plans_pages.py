@@ -124,7 +124,7 @@ def register_body():
     </form>
     <a class="pl-up" href="../pricing/" data-pl-next>
       <span>Want everything? <strong>{esc(P['premium']['name'])} from {money(lo)}/mo</strong>, auto-renews, cancel anytime</span>
-      <span class="pl-up-go">See plans &rarr;</span>
+      <span class="pl-btn pl-btn-gold pl-btn-join pl-up-go">{WATCH}<span>See plans</span></span>
     </a>
   </div>
 </div>
@@ -213,7 +213,7 @@ def account_body():
     <p class="ac-price"><span class="ac-amt" id="acAmt">-</span><span class="ac-per" id="acPer"></span></p>
     <p class="ac-meta" id="acMeta" hidden><span id="acRenewL">Renews</span> <span id="acRenew">-</span><span id="acCardBit" hidden> &middot; <span id="acCard">-</span></span></p>
     <p class="ac-warn" id="acWarn" role="status" hidden></p>
-    <a class="pl-btn pl-btn-gold pl-btn-block" id="acGo" href="../pricing/" hidden>{WATCH}<span>Go {esc(P['premium']['name'])}</span></a>
+    <a class="pl-btn pl-btn-gold pl-btn-join pl-btn-block" id="acGo" href="../pricing/" hidden>{WATCH}<span>Go {esc(P['premium']['name'])}</span></a>
     <p class="ac-sub" id="acGoNote" hidden>{money(mo['price'])}/month or {money(yr['price'])}/year, auto-renewing until you cancel. Cancel anytime.</p>
     <button type="button" class="pl-btn pl-btn-gold pl-btn-block" id="acSwitch" data-flow="switch" hidden>Go Yearly, save {save}</button>
     <button type="button" class="pl-btn pl-btn-gold-line pl-btn-block" id="acResume" data-flow="manage" hidden>Keep {esc(P['premium']['name'])}</button>
@@ -265,8 +265,8 @@ def plan_card(key, p):
     badge = f'<span class="pl-badge">{esc(p["badge"])}</span>' if p.get('badge') else ''
     note = p['note'] if p.get('note') else f'Works out to <strong>{money(per_month(p))}/month</strong>.'   # config text (may hold <strong>)
     cta = f'Get Premium {p["name"]}'
-    btn = (f'<a class="pl-btn {"pl-btn-gold" if hi else "pl-btn-gold-line"} pl-btn-block" href="../register/" data-pl-buy="{key}">'
-           f'{WATCH if hi else ""}<span>{esc(cta)}</span></a>')
+    btn = (f'<a class="pl-btn pl-btn-gold pl-btn-join pl-btn-block" href="../register/" data-pl-buy="{key}">'
+           f'{WATCH}<span>{esc(cta)}</span></a>')   # Dec 4 (Chris): both plans get the locked card's JOIN RTYB look
     return (f'<div class="pl-plan{" pl-plan-hi" if hi else ""}">{badge}'
             f'<p class="pl-plan-n">{esc(p["name"])}</p>'
             f'<p class="pl-price"><span class="pl-amt">{money(p["price"])}</span><span class="pl-per">/{esc(p["per"])}</span></p>'
@@ -317,7 +317,7 @@ def pricing_body():
     <h2 class="pl-h2" id="plCloseT">Start free. Go Premium when you're ready.</h2>
     <div class="pl-close-b">
       <a class="pl-btn pl-btn-free" href="../register/" data-pl-guest data-pl-next>Sign up free</a>
-      <a class="pl-btn pl-btn-gold" href="../register/" data-pl-buy="{hi}">{WATCH}<span>Get Premium</span></a>
+      <a class="pl-btn pl-btn-gold pl-btn-join" href="../register/" data-pl-buy="{hi}">{WATCH}<span>Get Premium</span></a>
     </div>
   </section>
 </div>
@@ -328,7 +328,7 @@ def pricing_body():
     <p class="pl-price"><span class="pl-amt" id="plCoAmt"></span><span class="pl-per" id="plCoPer"></span></p>
     <p class="pl-co-renew" id="plCoRenew"></p>
     <p class="pl-co-test">Secure checkout with Stripe. You&rsquo;ll come back here when it&rsquo;s done.</p>
-    <button type="button" class="pl-btn pl-btn-gold pl-btn-block" id="plCoGo">{WATCH}<span>Start Premium</span></button>
+    <button type="button" class="pl-btn pl-btn-gold pl-btn-join pl-btn-block" id="plCoGo">{WATCH}<span>Start Premium</span></button>
     <button type="button" class="pl-btn pl-btn-ghost pl-btn-block" data-pl-co-x>Cancel</button>
   </div>
 </div>'''
