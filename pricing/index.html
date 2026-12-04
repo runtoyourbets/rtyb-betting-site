@@ -218,15 +218,17 @@
     // the plan box: from the profile first, then live from Stripe (renewal, card, a cancel in progress)
     function drawPlan(p, sub) {
       var prem = p.plan === 'premium', iv = (sub && sub.interval) || p.billing_interval || 'month';
+      var comp = prem && (p.subscription_status === 'comp' || p.subscription_status === 'manual');   // Premium at no charge (admin)
       var tag = document.getElementById('acTag');
-      tag.textContent = prem ? 'Premium ' + (iv === 'year' ? 'Yearly' : 'Monthly') : 'Free';
+      tag.textContent = comp ? 'Premium' : prem ? 'Premium ' + (iv === 'year' ? 'Yearly' : 'Monthly') : 'Free';
       tag.className = 'ac-tag ' + (prem ? 'ac-tag-prem' : 'ac-tag-free');
       document.getElementById('billing').classList.toggle('ac-plan-prem', prem);
       var pr = PRICE[iv] || PRICE.month;
       txt('acAmt', prem ? (sub && sub.amount != null ? '$' + sub.amount.toFixed(2) : pr.amt) : '$0');
-      txt('acPer', prem ? '/' + iv : ' Free forever');
+      txt('acPer', comp ? ' Complimentary' : prem ? '/' + iv : ' Free forever');
+      if (comp) { txt('acAmt', '$0'); sub = null; }
       var end = (sub && sub.current_period_end) || p.current_period_end, ending = !!(sub && sub.cancel_at_period_end);
-      if (prem && end) { txt('acRenewL', ending ? 'Premium ends' : 'Renews'); txt('acRenew', day(end)); show('acRenewRow', true); }
+      if (prem && !comp && end) { txt('acRenewL', ending ? 'Premium ends' : 'Renews'); txt('acRenew', day(end)); show('acRenewRow', true); }
       else show('acRenewRow', false);
       if (sub && sub.card && sub.card.last4) {
         var b = sub.card.brand ? sub.card.brand.charAt(0).toUpperCase() + sub.card.brand.slice(1) : 'Card';
@@ -237,10 +239,10 @@
         : st === 'past_due' || st === 'unpaid' ? 'Your last payment didn\'t go through. Update your card to keep Premium.' : '';
       txt('acWarn', warn); show('acWarn', !!warn);
       show('acGo', !prem); show('acGoNote', !prem);
-      show('acSwitch', prem && iv === 'month' && !ending);
+      show('acSwitch', prem && !comp && iv === 'month' && !ending);
       show('acResume', prem && ending);
-      show('acLinks', prem || !!p.stripe_customer_id || !!(sub));
-      show('acCancel', prem && !ending);
+      show('acLinks', !comp && (prem || !!p.stripe_customer_id || !!(sub)));
+      show('acCancel', prem && !comp && !ending);
     }
     session().then(function(s) {
       if (!s) { location.replace(ROOT + 'login/?next=' + encodeURIComponent(location.pathname + location.hash)); return; }
@@ -254,7 +256,7 @@
           document.getElementById('acName').value = p.full_name || '';
           showName(p.full_name);
           drawPlan(p, null);
-          if (prem || p.stripe_customer_id) {
+          if ((prem || p.stripe_customer_id) && p.subscription_status !== 'comp' && p.subscription_status !== 'manual') {
             worker('/account/summary').then(function(j) { if (j && j.ok && j.sub) drawPlan(p, j.sub); }, function() {});
           }
         });

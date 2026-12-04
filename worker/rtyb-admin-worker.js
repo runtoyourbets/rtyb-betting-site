@@ -67,6 +67,8 @@
  *
  *   /members/list       body: {} -- every account in Supabase's profiles table (plan, billing, name,
  *                        state, dates) plus last sign-in from Supabase Auth; read-only (the Members tab)
+ *   /members/set        body: {id, status: free|premium|comp} -- sets the member's plan by hand (Comp =
+ *                        Premium at no charge); never touches Stripe
  *
  * Members' account page (Dec 4; the member's Supabase access token as "Authorization: Bearer", no admin secret):
  *   /account/summary   plan, price, renewal date, cancel-at-period-end and card, live from Stripe
@@ -1032,6 +1034,26 @@ async function accountRoute(request, env, path) {
   }
 }
 
+// Admin: set a member's status by hand (the Members tab's Free | Premium | Comp pills).
+// Comp = Premium access for free: plan "premium", subscription_status "comp" (the Stripe webhook only
+// touches rows by their Stripe subscription, so a comp is never overwritten). This never changes a
+// Stripe subscription: a paying member set to Free here is still billed until they cancel in Stripe.
+async function setMemberStatus(env, body) {
+  if (!env.SUPABASE_SECRET_KEY) return { ok: false, status: 500, detail: "SUPABASE_SECRET_KEY isn't set" };
+  const id = String((body && body.id) || ""), status = String((body && body.status) || "");
+  if (!UUID_RE.test(id)) return { ok: false, status: 400, detail: "Bad member id" };
+  if (!["free", "premium", "comp"].includes(status)) return { ok: false, status: 400, detail: "status must be free, premium or comp" };
+  const p = await profileOf(env, id);
+  if (!p) return { ok: false, status: 404, detail: "No such member" };
+  const paying = !!p.stripe_subscription_id && ["active", "trialing", "past_due"].includes(p.subscription_status);
+  const fields = status === "free" ? { plan: "free", subscription_status: paying ? p.subscription_status : null }
+    : status === "comp" ? { plan: "premium", subscription_status: "comp" }
+    : { plan: "premium", subscription_status: paying ? p.subscription_status : "manual" };
+  const n = await updateProfiles(env, `id=eq.${id}`, fields);
+  console.log(`admin: member ${id} -> ${status} (${n})`);
+  return n ? { ok: true } : { ok: false, status: 404, detail: "Nothing changed" };
+}
+
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const ACTIVE = ["active", "trialing", "past_due"];   // past_due: Stripe is still retrying the card
 
@@ -1251,6 +1273,11 @@ export default {
         if (err) return json({ ok: false, error: err }, 400);
         result = await saveDefinitions(env, body);
         break;
+      }
+      case "/members/set": {
+        const r = await setMemberStatus(env, body);
+        if (r.ok) return json({ ok: true });
+        return json({ ok: false, error: r.detail }, r.status);
       }
       case "/members/list": {
         const listed = await listMembers(env);
