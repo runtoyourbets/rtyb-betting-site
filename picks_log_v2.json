@@ -3364,6 +3364,11 @@
    "agree": 3,
    "align": "Mixed",
    "away": "idaho-state-bengals",
+   "close": {
+    "line": null,
+    "price": 128
+   },
+   "clv": -0.0119,
    "date": "2026-12-03",
    "evidence": [
     "E4",
