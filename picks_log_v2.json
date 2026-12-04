@@ -3542,6 +3542,12 @@
    "agree": 5,
    "align": "Aligned",
    "away": "california-baptist-lancers",
+   "close": {
+    "line": 146.5,
+    "price": -108
+   },
+   "clv": -0.0046,
+   "clv_line": -1.0,
    "date": "2026-12-03",
    "evidence": [
     "E4",
