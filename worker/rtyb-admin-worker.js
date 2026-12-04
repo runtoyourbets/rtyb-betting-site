@@ -69,6 +69,10 @@
  *                        state, dates) plus last sign-in from Supabase Auth; read-only (the Members tab)
  *   /members/set        body: {id, status: free|premium|comp} -- sets the member's plan by hand (Comp =
  *                        Premium at no charge); never touches Stripe
+ *   /members/delete     body: {id, email, cancel_stripe} -- deletes the account for good (Supabase Auth user,
+ *                        profile, devices). email must match the account's (typed in admin to confirm). A
+ *                        member with a live Stripe subscription needs cancel_stripe: true, which cancels it
+ *                        now with no refund; the Stripe customer and invoices are kept (Dec 4)
  *
  * Members' account page (Dec 4; the member's Supabase access token as "Authorization: Bearer", no admin secret):
  *   /account/summary   plan, price, renewal date, cancel-at-period-end and card, live from Stripe
@@ -1144,6 +1148,35 @@ async function setMemberStatus(env, body) {
   return n ? { ok: true } : { ok: false, status: 404, detail: "Nothing changed" };
 }
 
+async function deleteMember(env, body) {
+  if (!env.SUPABASE_SECRET_KEY) return { ok: false, status: 500, detail: "SUPABASE_SECRET_KEY isn't set" };
+  const id = String((body && body.id) || ""), typed = String((body && body.email) || "").trim().toLowerCase();
+  if (!UUID_RE.test(id)) return { ok: false, status: 400, detail: "Bad member id" };
+  const h = { "apikey": sbKey(env) };   // the same header /members/list uses for Auth admin
+  const ur = await fetch(`${SUPABASE_URL}/auth/v1/admin/users/${id}`, { headers: h });
+  const user = ur.ok ? await ur.json() : null;
+  const p = await profileOf(env, id).catch(() => null);
+  if (!user && !p) return { ok: false, status: 404, detail: "No such member" };
+  const email = String((user && user.email) || (p && p.email) || "").toLowerCase();
+  if (!typed || typed !== email) return { ok: false, status: 400, detail: "Type the member's email exactly to confirm" };
+  const paying = p && p.stripe_subscription_id && ACTIVE.includes(p.subscription_status);
+  if (paying) {
+    if (!(body && body.cancel_stripe)) return { ok: false, status: 409, detail: "This member has a live Stripe subscription. Tick 'Cancel their Stripe subscription' to delete them." };
+    if (!env.STRIPE_SECRET_KEY) return { ok: false, status: 500, detail: "STRIPE_SECRET_KEY isn't set" };
+    try { await stripe(env, "DELETE", `subscriptions/${encodeURIComponent(p.stripe_subscription_id)}`); }
+    catch (e) { if (!/No such subscription|canceled/i.test(String(e.message))) return { ok: false, status: 502, detail: `Stripe didn't cancel the subscription: ${e.message}` }; }
+  }
+  const rh = { "apikey": sbKey(env), "Prefer": "return=minimal" };
+  await fetch(`${SUPABASE_URL}/rest/v1/device_sessions?user_id=eq.${id}`, { method: "DELETE", headers: rh }).catch(() => {});
+  if (user) {
+    const d = await fetch(`${SUPABASE_URL}/auth/v1/admin/users/${id}`, { method: "DELETE", headers: h });
+    if (!d.ok) return { ok: false, status: 502, detail: `Supabase didn't delete the account (${d.status}): ${(await d.text()).slice(0, 160)}` };
+  }
+  await fetch(`${SUPABASE_URL}/rest/v1/profiles?id=eq.${id}`, { method: "DELETE", headers: rh }).catch(() => {});
+  console.log(`admin: deleted member ${id}${paying ? " (Stripe subscription canceled)" : ""}`);
+  return { ok: true, canceled: !!paying };
+}
+
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const ACTIVE = ["active", "trialing", "past_due"];   // past_due: Stripe is still retrying the card
 
@@ -1386,6 +1419,11 @@ export default {
       case "/members/set": {
         const r = await setMemberStatus(env, body);
         if (r.ok) return json({ ok: true });
+        return json({ ok: false, error: r.detail }, r.status);
+      }
+      case "/members/delete": {
+        const r = await deleteMember(env, body);
+        if (r.ok) return json({ ok: true, canceled: r.canceled });
         return json({ ok: false, error: r.detail }, r.status);
       }
       case "/members/list": {

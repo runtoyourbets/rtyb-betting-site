@@ -113,6 +113,16 @@
   #mbTable td.mb-who .mb-open { color: var(--accent); font-size: 0.72rem; font-weight: 600; margin-left: 6px; }
   #mbTable tr.mb-detail td { background: var(--panel-2); padding: 4px 14px 18px; white-space: normal; }
   .mb-d { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px 28px; }
+  .mb-del { grid-column: 1 / -1; border-top: 1px solid var(--border); padding-top: 4px; }
+  .mb-del h3 { color: var(--bad) !important; }
+  .mb-del button { font-family: inherit; font-size: 0.8rem; font-weight: 600; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--bad); background: transparent; color: var(--bad); cursor: pointer; }
+  .mb-del .mb-del-go { background: var(--bad); color: #fff; }
+  .mb-del .mb-del-go:disabled { opacity: 0.45; cursor: default; }
+  .mb-del .mb-del-x { border-color: var(--border); color: var(--text-muted); }
+  .mb-del-box { display: grid; gap: 10px; max-width: 420px; margin-top: 8px; }
+  .mb-del-box label { display: grid; gap: 6px; font-size: 0.84rem; }
+  .mb-del-box label.mb-del-chk { display: flex; gap: 8px; align-items: flex-start; }
+  .mb-del-box input[type=text] { font: inherit; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--panel); color: var(--text); }
   .mb-d h3 { margin: 10px 0 6px; font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
   .mb-d dl { margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 14px; font-size: 0.84rem; }
   .mb-d dt { color: var(--text-muted); }
@@ -2720,6 +2730,14 @@
         '<dt>Stripe status</dt><dd>' + e(r.subscription_status && r.subscription_status !== 'comp' && r.subscription_status !== 'manual' ? r.subscription_status.replace(/_/g, ' ') : '-') + '</dd>' +
         '<dt>Stripe</dt><dd>' + stripeLink + '</dd>' +
       '</dl></div>' +
+      '<div class="mb-del" data-del="' + e(r.id) + '"><h3>Delete member</h3>' +
+        '<p class="mb-help">Deletes the account for good: they can&rsquo;t sign in, and their name, email and settings are gone. Can&rsquo;t be undone. Stripe keeps its own customer record and invoices.</p>' +
+        '<button type="button" class="mb-del-open">Delete member&hellip;</button>' +
+        '<div class="mb-del-box" hidden>' +
+          '<label>Type <b>' + e(r.email || '') + '</b> to confirm<input type="text" class="mb-del-mail" autocomplete="off" spellcheck="false"></label>' +
+          (mbPaying(r) ? '<label class="mb-del-chk"><input type="checkbox" class="mb-del-stripe"> Cancel their Stripe subscription now (no refund). Needed: they pay through Stripe.</label>' : '') +
+          '<span class="row"><button type="button" class="mb-del-go" disabled>Delete for good</button><button type="button" class="mb-del-x">Cancel</button></span>' +
+        '</div></div>' +
       '</div></td></tr>';
   }
   var MB_PRICE = { month: 9.99, year: 99.99 };   // config/access.json plans
@@ -2849,6 +2867,31 @@
       return mbLoad().then(function() { st.className = 'status ok'; st.textContent = keep; });
     }).catch(function() { mbRender(); });
   });
+  // Delete member (Dec 4): open the box, type the email (and tick Cancel Stripe for a payer), then Delete for good
+  document.getElementById('mbBody').addEventListener('input', function(e) {
+    var box = e.target.closest('[data-del]'); if (!box) return;
+    var r = MB.rows.filter(function(x) { return x.id === box.getAttribute('data-del'); })[0]; if (!r) return;
+    var typed = (box.querySelector('.mb-del-mail').value || '').trim().toLowerCase();
+    var chk = box.querySelector('.mb-del-stripe');
+    box.querySelector('.mb-del-go').disabled = !(typed && typed === String(r.email || '').toLowerCase() && (!chk || chk.checked));
+  });
+  document.getElementById('mbBody').addEventListener('click', function(e) {
+    var box = e.target.closest('[data-del]'); if (!box) return;
+    e.stopPropagation();
+    var panel = box.querySelector('.mb-del-box');
+    if (e.target.closest('.mb-del-open')) { panel.hidden = false; box.querySelector('.mb-del-open').hidden = true; box.querySelector('.mb-del-mail').focus(); return; }
+    if (e.target.closest('.mb-del-x')) { panel.hidden = true; box.querySelector('.mb-del-open').hidden = false; return; }
+    var go = e.target.closest('.mb-del-go'); if (!go || go.disabled) return;
+    var id = box.getAttribute('data-del');
+    var r = MB.rows.filter(function(x) { return x.id === id; })[0]; if (!r) return;
+    var chk = box.querySelector('.mb-del-stripe'), st = document.getElementById('mbStatus');
+    callWorker('/members/delete', { id: id, email: box.querySelector('.mb-del-mail').value.trim(), cancel_stripe: !!(chk && chk.checked) },
+      st, go, 'Deleting', 'Deleted ' + (r.full_name || r.email) + '.').then(function(res) {
+      var keep = st.textContent + (res && res.body && res.body.canceled ? ' Their Stripe subscription was canceled.' : '');
+      MB.open = '';
+      return mbLoad().then(function() { st.className = 'status ok'; st.textContent = keep; });
+    }).catch(function() {});
+  }, true);
   document.getElementById('mbReload').addEventListener('click', mbLoad);
   document.getElementById('mbCsv').addEventListener('click', mbCsv);
   document.getElementById('mbSearch').addEventListener('input', function(e) { MB.q = e.target.value.trim(); mbRender(); });
