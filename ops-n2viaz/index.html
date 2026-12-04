@@ -299,12 +299,12 @@
     <h1>RTYB - Admin</h1>
     <p class="sub">Members, Matchups Tool, Results Tool, Preview&rsquo;s drafts, Definitions, the sportsbooks and the site settings. <a href="#" id="signOut" style="color:var(--text-muted)">Sign out</a></p>
     <div class="seg-tabs" id="viewTabs" style="margin-bottom:14px">
-      <button type="button" data-view="members" aria-pressed="false">Members</button>
+      <button type="button" data-view="members" aria-pressed="true">Members</button>
       <button type="button" data-view="drafts" aria-pressed="false">Preview</button>
       <button type="button" data-view="books" aria-pressed="false">Books</button>
       <button type="button" data-view="defs" aria-pressed="false">Definitions</button>
       <button type="button" data-view="site" aria-pressed="false">Site settings</button>
-      <button type="button" data-view="tools" aria-pressed="true">Odds &amp; results</button>
+      <button type="button" data-view="tools" aria-pressed="false" hidden>Odds &amp; results</button><!-- Dec 4 (Chris): hidden; the odds feeds fill everything now -->
     </div>
 
     <div id="membersView" hidden>
@@ -366,7 +366,7 @@
       <details class="card" id="pvColumns" hidden><summary>Columns</summary><div id="pvColumnList"></div></details>
     </div>
 
-    <div id="toolsView">
+    <div id="toolsView" hidden>
     <div class="card">
       <div class="row">
         <label for="sportSelect">Sport</label>
@@ -2941,6 +2941,7 @@
     document.getElementById('main').hidden = false;
     loadAll();
     loadSports();
+    document.querySelector('#viewTabs [data-view="members"]').click();   // Members opens first (Odds & results is hidden)
   }
 
   // The password is checked with the Worker before anything opens (Dec 4: it used to unlock on
