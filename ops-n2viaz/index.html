@@ -2907,7 +2907,11 @@
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-Admin-Secret': v },
       body: '{}',
-    }).then(function(r) { return r.status === 401 ? 'wrong' : 'ok'; }, function() { return 'offline'; });
+    }).then(function(r) {
+      if (r.status === 429) return r.json().then(function(j) { return { locked: j.error || 'Too many wrong passwords. Try again later.' }; }, function() { return { locked: 'Too many wrong passwords. Try again later.' }; });
+      if (r.status === 401) return r.json().then(function(j) { return { wrong: j.tries_left || 0 }; }, function() { return { wrong: 0 }; });
+      return r.ok ? 'ok' : 'offline';
+    }, function() { return 'offline'; });
   }
   var gateBtn = document.getElementById('secretSubmit');
   gateBtn.addEventListener('click', function() {
@@ -2920,7 +2924,9 @@
       gateBtn.disabled = false;
       if (res === 'ok') { setSecret(v); document.getElementById('secretInput').value = ''; showMain(); return; }
       document.getElementById('secretInput').value = '';
-      showGate(res === 'wrong' ? 'That password isn’t right.' : 'Couldn’t reach the Worker to check the password. Try again in a minute.');
+      showGate(res && res.locked ? res.locked
+        : res && 'wrong' in res ? 'That password isn’t right.' + (res.wrong ? ' ' + res.wrong + (res.wrong === 1 ? ' try' : ' tries') + ' left before a 15-minute lockout.' : '')
+        : 'Couldn’t reach the Worker to check the password. Try again in a minute.');
     });
   });
   document.getElementById('secretInput').addEventListener('keydown', function(e) {
@@ -2933,7 +2939,7 @@
   if (getSecret()) {
     checkSecret(getSecret()).then(function(res) {
       if (res === 'ok') showMain();
-      else { clearSecret(); showGate(res === 'wrong' ? '' : 'Couldn’t reach the Worker to check the password. Try again in a minute.'); }
+      else { clearSecret(); showGate(res && res.locked ? res.locked : res && 'wrong' in res ? '' : 'Couldn’t reach the Worker to check the password. Try again in a minute.'); }
     });
   } else {
     showGate('');

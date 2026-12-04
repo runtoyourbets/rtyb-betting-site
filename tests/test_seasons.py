@@ -165,7 +165,7 @@ class StreaksTest(unittest.TestCase):
 
 class GoldTest(unittest.TestCase):
     def test_one_gold(self):
-        out = subprocess.run(['git', 'grep', '-n', '-i', '-E', 'FACC15|A87400|A16207', '--', '*.py', '*.js', 'template.html', 'admin', 'worker',
+        out = subprocess.run(['git', 'grep', '-n', '-i', '-E', 'FACC15|A87400|A16207', '--', '*.py', '*.js', 'template.html', 'ops-n2viaz', 'worker',
                               ':!assets/site.css', ':!tests'], cwd=ROOT, capture_output=True, text=True).stdout
         self.assertEqual(out, '')
         tpl = open(os.path.join(ROOT, 'template.html'), encoding='utf-8').read()

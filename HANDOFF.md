@@ -52,7 +52,7 @@ Super Administrator on the Cloudflare account that runs the Worker.
 | Code, data, built pages | GitHub `runtoyourbets/rtyb-betting-site`, served by GitHub Pages | org (Chris, Pat) |
 | Refresh (fetch, grade, build, publish) | `.github/workflows/refresh.yml`, every 10 minutes | org |
 | 10-minute timer | Cron Trigger on the Cloudflare Worker `rtyb-admin` (GitHub's own cron skips hours) | Chris's Cloudflare account (moved from Pat's 2026-12-03; deployed from the dashboard, cron set under Settings > Trigger events) |
-| Admin page | `/admin/` on the site, talks to `https://rtyb-admin.cdavid1919.workers.dev` | same |
+| Admin page | `/ops-n2viaz/` on the site (moved off /admin/ Dec 4; unlisted, 3 wrong passwords = 15-min lockout), talks to `https://rtyb-admin.cdavid1919.workers.dev` | same |
 | Preview drafting | `.github/workflows/draft.yml`, started by the admin's Draft buttons | org |
 | Odds API backfill | `.github/workflows/oddsapi.yml`, manual only (Run workflow) | org |
 | Domain runtoyourbets.com | Porkbun | Chris |

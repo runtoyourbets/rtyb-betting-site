@@ -1277,7 +1277,8 @@ def write_all(page, status, logo_svg, now_utc, render_sport):
 
 # ------------------------------------------------------ the admin's Preview tab
 ADMIN_DAYS, ADMIN_WEEKS = 7, 4   # History: the last 7 days (weekly sports: the last 4 weeks)
-ADMIN_DIR = 'admin/preview'      # each piece as it will publish (the Preview tab's frame)
+ADMIN_DIR = 'ops-n2viaz/preview'   # the admin's folder: seo.ADMIN_DIR
+_ADMIN_OLD = 'admin/preview'      # each piece as it will publish (the Preview tab's frame)
 
 
 def admin_pieces(now_utc):

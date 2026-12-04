@@ -811,7 +811,7 @@ def preview_article(rel, page_html):
     """A Preview page (today's or a dated one) as a NewsArticle, so Google can show it in article
     results: headline and description from the page, the day from the address or its image card."""
     m = PREVIEW_REL.match(rel)
-    if not m or m.group(1) in ('admin', 'assets'):
+    if not m or m.group(1) in ('admin', 'assets', 'ops-n2viaz'):
         return None
     day = m.group(2)
     if not day:

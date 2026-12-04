@@ -55,7 +55,7 @@ class FileTest(unittest.TestCase):
 
 class AdminTest(unittest.TestCase):
     def test_tab_and_worker(self):
-        html = read('admin', 'index.html')
+        html = read('ops-n2viaz', 'index.html')
         self.assertIn('data-view="defs"', html)
         for s in ("'/definitions/save'", "'/definitions/draft'", 'Draft all with AI', 'Discard and switch', "' / ' + DF.max"):
             self.assertIn(s, html)

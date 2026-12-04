@@ -1046,6 +1046,48 @@ async function accountRoute(request, env, path) {
   }
 }
 
+// --- Admin password lockout (Dec 4): public.admin_lockouts (supabase/admin_lockouts.sql).
+// Any Supabase error leaves the admin usable (never locks Chris out because of a hiccup).
+const ADMIN_MAX_FAILS = 3, ADMIN_LOCK_MIN = 15;
+
+async function adminLock(env, request) {
+  const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+  const out = { ip, fails: 0, locked: false, minutes: 0 };
+  if (!env.SUPABASE_SECRET_KEY) return out;
+  try {
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/admin_lockouts?ip=eq.${encodeURIComponent(ip)}&select=fails,locked_until`,
+      { headers: { "apikey": sbKey(env) } });
+    const row = r.ok ? (await r.json())[0] : null;
+    if (row) {
+      const until = row.locked_until ? Date.parse(row.locked_until) : 0;
+      if (until > Date.now()) return { ...out, fails: row.fails, locked: true, minutes: Math.ceil((until - Date.now()) / 60000) };
+      out.fails = until ? 0 : row.fails;   // a lockout that ran out starts the count over
+    }
+  } catch (e) { console.log(`admin lock: ${e.message}`); }
+  return out;
+}
+
+async function adminFail(env, lock) {
+  const fails = lock.fails + 1, locked = fails >= ADMIN_MAX_FAILS;
+  if (env.SUPABASE_SECRET_KEY) {
+    try {
+      await fetch(`${SUPABASE_URL}/rest/v1/admin_lockouts`, { method: "POST",
+        headers: { "apikey": sbKey(env), "Content-Type": "application/json", "Prefer": "resolution=merge-duplicates,return=minimal" },
+        body: JSON.stringify({ ip: lock.ip, fails: locked ? 0 : fails, updated_at: new Date().toISOString(),
+          locked_until: locked ? new Date(Date.now() + ADMIN_LOCK_MIN * 60000).toISOString() : null }) });
+      if (locked) console.log(`admin: ${lock.ip} locked out for ${ADMIN_LOCK_MIN} min after ${ADMIN_MAX_FAILS} wrong passwords`);
+    } catch (e) { console.log(`admin fail: ${e.message}`); }
+  }
+  return { locked, left: Math.max(0, ADMIN_MAX_FAILS - fails) };
+}
+
+async function adminClear(env, lock) {
+  try {
+    await fetch(`${SUPABASE_URL}/rest/v1/admin_lockouts?ip=eq.${encodeURIComponent(lock.ip)}`,
+      { method: "DELETE", headers: { "apikey": sbKey(env), "Prefer": "return=minimal" } });
+  } catch (e) { /* the count clears on its own after the next lockout */ }
+}
+
 // --- Shared-login limit (Dec 4): an account is signed in on at most DEVICE_LIMIT devices (default 2).
 // Every page (access.js) checks in with its device id, at most every few minutes. A device the
 // account already knows: still in, last_seen updated. A device that just signed in (fresh): added,
@@ -1220,9 +1262,18 @@ export default {
     }
 
     const providedSecret = request.headers.get("X-Admin-Secret") || "";
-    if (!env.ADMIN_SECRET || providedSecret !== env.ADMIN_SECRET) {
-      return json({ ok: false, error: "Unauthorized" }, 401);
+    // 3 wrong passwords from one connection: locked out 15 minutes (Dec 4). Checked before the
+    // password, so a locked connection can't keep guessing; a right password clears the count.
+    const lock = await adminLock(env, request);
+    if (lock.locked) {
+      return json({ ok: false, error: `Too many wrong passwords. Try again in ${lock.minutes} min.`, locked: true }, 429);
     }
+    if (!env.ADMIN_SECRET || providedSecret !== env.ADMIN_SECRET) {
+      const after = await adminFail(env, lock);
+      return json({ ok: false, error: after.locked ? "Too many wrong passwords. Try again in 15 min." : "Unauthorized",
+        locked: after.locked, tries_left: after.left }, after.locked ? 429 : 401);
+    }
+    if (lock.fails) await adminClear(env, lock);
 
     let body;
     try {

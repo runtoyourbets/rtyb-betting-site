@@ -70,7 +70,7 @@ class PlainHyphenTest(unittest.TestCase):
 
     def test_admin_converts_every_save(self):
         # every admin write goes through callWorker, which converts the body's strings
-        admin = open(os.path.join(ROOT, 'admin', 'index.html'), encoding='utf-8').read()
+        admin = open(os.path.join(ROOT, 'ops-n2viaz', 'index.html'), encoding='utf-8').read()
         self.assertEqual(admin.count('fetch(WORKER_URL + path'), 1)
         self.assertRegex(admin, r'body: JSON\.stringify\(plainDashes\(body\)\)')
         self.assertIn('String.fromCharCode(8211, 8212, 8722)', admin)

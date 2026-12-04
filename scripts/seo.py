@@ -30,7 +30,9 @@ import sports
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGES_URL = 'https://runtoyourbets.github.io/rtyb-betting-site/'
 ANALYTICS_FILE = os.path.join(ROOT, 'content', 'analytics.html')
-SKIP_DIRS = {'.git', 'admin', 'worker', 'tests', 'content', 'scripts', 'data_admin', 'data_feed', 'data_seed', 'trends_log', '__pycache__'}
+# The admin page's folder (Dec 4: moved off /admin/ to an unlisted address; not in robots.txt either)
+ADMIN_DIR = 'ops-n2viaz'
+SKIP_DIRS = {'.git', ADMIN_DIR, 'admin', 'worker', 'tests', 'content', 'scripts', 'data_admin', 'data_feed', 'data_seed', 'trends_log', '__pycache__'}
 # first path segment: the home-style pages, the index pages and every sport on the site
 SITEMAP_TOP = ('', 'preview', 'column', 'betting-guides', 'matchups', 'odds', 'trends', 'stats', 'picks') + tuple(sp['slug'] for sp in sports.LAUNCHED)
 SHARE = {'nhl': 'nhl', 'nba': 'nba'}                          # first segment -> image
@@ -337,6 +339,6 @@ def finish():
         f.writelines(f'  <url><loc>{html.escape(u)}</loc>' + (f'<lastmod>{t}</lastmod>' if t else '') + '</url>\n' for u, t in urls)
         f.write('</urlset>\n')
     with open(os.path.join(ROOT, 'robots.txt'), 'w', encoding='utf-8') as f:
-        f.write(f'User-agent: *\nDisallow: /admin/\n\nSitemap: {base}sitemap.xml\n')
+        f.write(f'User-agent: *\nAllow: /\n\nSitemap: {base}sitemap.xml\n')
     COUNTS.update(text.counts)
     return len(urls)
