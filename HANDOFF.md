@@ -51,8 +51,8 @@ Super Administrator on the Cloudflare account that runs the Worker.
 |---|---|---|
 | Code, data, built pages | GitHub `runtoyourbets/rtyb-betting-site`, served by GitHub Pages | org (Chris, Pat) |
 | Refresh (fetch, grade, build, publish) | `.github/workflows/refresh.yml`, every 10 minutes | org |
-| 10-minute timer | Cron Trigger on the Cloudflare Worker `rtyb-admin` (GitHub's own cron skips hours) | Pat's Cloudflare account, Chris is Super admin; runs on Chris's GitHub token |
-| Admin page | `/admin/` on the site, talks to `https://rtyb-admin.captbosh-glitch.workers.dev` | same |
+| 10-minute timer | Cron Trigger on the Cloudflare Worker `rtyb-admin` (GitHub's own cron skips hours) | Chris's Cloudflare account (moved from Pat's 2026-12-03; deployed from the dashboard, cron set under Settings > Trigger events) |
+| Admin page | `/admin/` on the site, talks to `https://rtyb-admin.cdavid1919.workers.dev` | same |
 | Preview drafting | `.github/workflows/draft.yml`, started by the admin's Draft buttons | org |
 | Odds API backfill | `.github/workflows/oddsapi.yml`, manual only (Run workflow) | org |
 | Domain runtoyourbets.com | Porkbun | Chris |
@@ -63,7 +63,8 @@ Super Administrator on the Cloudflare account that runs the Worker.
 **Secrets.** GitHub Actions: `ODDS_API_KEY` (The Odds API), `UNABATED_API_KEY`
 (Unabated, through Chris's Gambly account), `ANTHROPIC_API_KEY` (Chris's
 Anthropic Console account, $25/month limit). Worker: `GITHUB_TOKEN`, `ADMIN_SECRET` (the
-admin page password), `ANTHROPIC_API_KEY`. Never print, log or commit any of
+admin page password), `ANTHROPIC_API_KEY`, `SUPABASE_SECRET_KEY` and `STRIPE_SECRET_KEY`
+(members and Premium, Dec 2026). Never print, log or commit any of
 them, never put a URL with a key in a committed file, and never paste one into
 a Claude chat: set them in the GitHub or Cloudflare screens directly.
 
