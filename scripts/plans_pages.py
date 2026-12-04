@@ -84,8 +84,11 @@ def sport_list():
 def faq():
     return [('What does Premium unlock?', UNLOCKS),
             ('Which sports are covered?', esc(sport_list())),
-            ('Can I cancel anytime?', '[CANCELLATION / REFUND POLICY]'),
-            ('How do I pay?', '[PAYMENT METHODS]'),
+            ('Can I cancel anytime?', 'Yes. Cancel anytime from your account page (Plan &amp; billing). Premium stays on until the end '
+             'of the period you&rsquo;ve paid for, then your account goes back to Free. All payments are final: there are '
+             'no refunds or credits for partly used months or years.'),
+            ('How do I pay?', 'Checkout is through Stripe: card, Apple Pay, Cash App Pay, Klarna and Amazon Pay. RTYB never sees '
+             'or stores your card details. Monthly renews every month and Yearly every year until you cancel.'),
             ('Does RTYB take bets?', 'No. RTYB is information only. You place bets with your own sportsbook. 21+.')]
 
 
@@ -138,6 +141,7 @@ def login_body():
       <input class="pl-in" id="plPass" name="password" type="password" required autocomplete="current-password" placeholder="Your password">
       <button class="pl-btn pl-btn-free pl-btn-block" type="submit">Sign in</button>
       <p class="pl-small" id="plMsg" role="status" aria-live="polite" hidden></p>
+      <p class="pl-alt"><a href="#" id="plForgot">Forgot your password?</a></p>
       <p class="pl-alt">New here? <a href="../register/" data-pl-next>Create a free account</a></p>
     </form>
   </div>
@@ -147,6 +151,7 @@ def login_body():
 # ------------------------------------------------------------------- /account/
 def account_body():
     P = plans()
+    states = ''.join(f'<option value="{k}">{esc(v)}</option>' for k, v in US_STATES)
     return f'''<div class="pl pl-reg pl-acct" data-plans-page="account">
   <div class="pl-reg-copy">
     <p class="pl-eyebrow pl-eyebrow-free">Your account</p>
@@ -154,13 +159,21 @@ def account_body():
     <p class="pl-lede" id="acHello">Your profile, your plan and your billing in one place.</p>
   </div>
   <div class="pl-reg-side">
-    <section class="pl-form" aria-labelledby="acProfT">
+    <form class="pl-form" id="acProf" aria-labelledby="acProfT">
       <h2 class="pl-form-t" id="acProfT">Profile</h2>
       <p class="pl-l">Email</p>
       <p class="pl-note" id="acEmail">-</p>
       <p class="pl-l">Member since</p>
       <p class="pl-note" id="acSince">-</p>
-    </section>
+      <label class="pl-l" for="acName">Name (optional)</label>
+      <input class="pl-in" id="acName" name="name" type="text" maxlength="80" autocomplete="name" placeholder="Your name">
+      <label class="pl-l" for="acState">State (optional)</label>
+      <select class="pl-in" id="acState" name="state" autocomplete="address-level1">
+        <option value="">Choose your state</option>{states}
+      </select>
+      <button class="pl-btn pl-btn-free pl-btn-block" type="submit">Save profile</button>
+      <p class="pl-small" id="acProfMsg" role="status" aria-live="polite" hidden></p>
+    </form>
     <section class="pl-form" id="billing" aria-labelledby="acBillT">
       <h2 class="pl-form-t" id="acBillT">Plan &amp; billing</h2>
       <p class="pl-l">Plan</p>
@@ -171,7 +184,7 @@ def account_body():
       <p class="pl-small" id="acPortalNote" hidden>Cancel, switch between Monthly and Yearly, update your card or get receipts on Stripe&rsquo;s secure page. Sign in there with the email above.</p>
       <a class="pl-btn pl-btn-gold pl-btn-block" id="acGo" href="../pricing/" hidden>{WATCH}<span>Go {esc(P['premium']['name'])}</span></a>
     </section>
-    <form class="pl-form" id="acPass" aria-labelledby="acPassT">
+    <form class="pl-form" id="acPass" aria-labelledby="acPassT" data-id="password">
       <h2 class="pl-form-t" id="acPassT">Password</h2>
       <label class="pl-l" for="plPass">New password</label>
       <input class="pl-in" id="plPass" name="password" type="password" required minlength="8" autocomplete="new-password" placeholder="8+ characters">
@@ -253,6 +266,17 @@ def pricing_body():
 
 SUPABASE_URL = 'https://hctywjnsetqknxnysfpk.supabase.co'
 SUPABASE_KEY = 'sb_publishable_DjQxzM3l5Niikxe6EUY9tA_5I1DvsAs'   # publishable: made to be public (browser key)
+US_STATES = [('AL', 'Alabama'), ('AK', 'Alaska'), ('AZ', 'Arizona'), ('AR', 'Arkansas'), ('CA', 'California'),
+             ('CO', 'Colorado'), ('CT', 'Connecticut'), ('DE', 'Delaware'), ('DC', 'District of Columbia'),
+             ('FL', 'Florida'), ('GA', 'Georgia'), ('HI', 'Hawaii'), ('ID', 'Idaho'), ('IL', 'Illinois'),
+             ('IN', 'Indiana'), ('IA', 'Iowa'), ('KS', 'Kansas'), ('KY', 'Kentucky'), ('LA', 'Louisiana'),
+             ('ME', 'Maine'), ('MD', 'Maryland'), ('MA', 'Massachusetts'), ('MI', 'Michigan'), ('MN', 'Minnesota'),
+             ('MS', 'Mississippi'), ('MO', 'Missouri'), ('MT', 'Montana'), ('NE', 'Nebraska'), ('NV', 'Nevada'),
+             ('NH', 'New Hampshire'), ('NJ', 'New Jersey'), ('NM', 'New Mexico'), ('NY', 'New York'),
+             ('NC', 'North Carolina'), ('ND', 'North Dakota'), ('OH', 'Ohio'), ('OK', 'Oklahoma'), ('OR', 'Oregon'),
+             ('PA', 'Pennsylvania'), ('RI', 'Rhode Island'), ('SC', 'South Carolina'), ('SD', 'South Dakota'),
+             ('TN', 'Tennessee'), ('TX', 'Texas'), ('UT', 'Utah'), ('VT', 'Vermont'), ('VA', 'Virginia'),
+             ('WA', 'Washington'), ('WV', 'West Virginia'), ('WI', 'Wisconsin'), ('WY', 'Wyoming')]
 BILLING_PORTAL = 'https://billing.stripe.com/p/login/4gM7sN3OHa8X37C06E77O00'   # Stripe's customer portal (cancel, card, invoices)
 SUPABASE_JS = '<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>'
 
@@ -327,10 +351,13 @@ def plans_js():
       var email = s.user.email;
       document.getElementById('acEmail').textContent = email;
       document.getElementById('acSince').textContent = day(s.user.created_at);
-      sb.from('profiles').select('plan, billing_interval, current_period_end, subscription_status, stripe_customer_id')
+      sb.from('profiles').select('plan, billing_interval, current_period_end, subscription_status, stripe_customer_id, full_name, state')
         .eq('id', s.user.id).maybeSingle().then(function(r) {
           var p = (r && r.data) || {}, prem = p.plan === 'premium';
           A.setState(prem ? 'premium' : 'free', email);
+          document.getElementById('acName').value = p.full_name || '';
+          document.getElementById('acState').value = p.state || '';
+          showName(p.full_name);
           document.getElementById('acPlan').textContent = prem
             ? 'Premium' + (p.billing_interval === 'year' ? ' Yearly' : p.billing_interval === 'month' ? ' Monthly' : '')
             : 'Free';
@@ -341,6 +368,32 @@ def plans_js():
           show('acGo', !prem);
         });
     });
+    // the account menu shows the member's name (initials) once they've given one
+    function showName(name) {
+      if (!name || !window.rtybAccount || !window.rtybAccount.get) return;
+      var u = window.rtybAccount.get();
+      if (u && u.name !== name) { u.name = name; window.rtybAccount.set(u); }
+      document.getElementById('acHello').textContent = 'Hi, ' + name.split(' ')[0] + '. Your profile, your plan and your billing in one place.';
+    }
+    var prof = document.getElementById('acProf'), pmsg = document.getElementById('acProfMsg');
+    function psay(t) { pmsg.textContent = t; pmsg.hidden = !t; }
+    prof.addEventListener('submit', function(e) {
+      e.preventDefault();
+      var name = document.getElementById('acName').value.trim().replace(/\\s+/g, ' ').slice(0, 80);
+      var st = document.getElementById('acState').value;
+      psay('Saving...');
+      session().then(function(s) {
+        if (!s) { psay('Your session ended. Sign in again.'); return; }
+        sb.from('profiles').update({ full_name: name || null, state: st || null }).eq('id', s.user.id).then(function(r) {
+          if (r.error) { psay(errText(r.error)); return; }
+          psay('Saved.'); showName(name);
+        });
+      });
+    });
+    if (param('reset')) {   // back from the reset-password email: set a new one
+      say('Set your new password below.');
+      setTimeout(function() { document.getElementById('plPass').focus(); }, 300);
+    }
     var pf = document.getElementById('acPass'), pw = document.getElementById('plPass');
     pw.addEventListener('input', function() { this.setCustomValidity(''); });
     pf.addEventListener('submit', function(e) {
@@ -372,6 +425,16 @@ def plans_js():
       if (A.getState() !== 'guest') A.setState('guest');   // an old test account on this browser: not a real one
     });
     pw.addEventListener('input', function() { this.setCustomValidity(''); });
+    var forgot = document.getElementById('plForgot');
+    if (forgot) forgot.addEventListener('click', function(e) {
+      e.preventDefault();
+      var em = document.getElementById('plEmail');
+      if (!em.value.trim() || !em.checkValidity()) { say('Enter your email above, then tap Forgot your password? again.'); em.focus(); return; }
+      say('Sending a reset link...');
+      sb.auth.resetPasswordForEmail(em.value.trim(), { redirectTo: location.origin + ROOT + 'account/?reset=1' }).then(function(r) {
+        say(r.error ? errText(r.error) : 'If that email has an account, a reset link is on its way. Open it on this device to set a new password.');
+      }, function(err) { say(errText(err)); });
+    });
     f.addEventListener('submit', function(e) {
       e.preventDefault();
       if (kind === 'register') pw.setCustomValidity(pw.value.length < 8 ? 'Use 8 or more characters.' : '');

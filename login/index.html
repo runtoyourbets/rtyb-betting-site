@@ -122,6 +122,7 @@
       <input class="pl-in" id="plPass" name="password" type="password" required autocomplete="current-password" placeholder="Your password">
       <button class="pl-btn pl-btn-free pl-btn-block" type="submit">Sign in</button>
       <p class="pl-small" id="plMsg" role="status" aria-live="polite" hidden></p>
+      <p class="pl-alt"><a href="#" id="plForgot">Forgot your password?</a></p>
       <p class="pl-alt">New here? <a href="../register/" data-pl-next>Create a free account</a></p>
     </form>
   </div>
@@ -189,10 +190,13 @@
       var email = s.user.email;
       document.getElementById('acEmail').textContent = email;
       document.getElementById('acSince').textContent = day(s.user.created_at);
-      sb.from('profiles').select('plan, billing_interval, current_period_end, subscription_status, stripe_customer_id')
+      sb.from('profiles').select('plan, billing_interval, current_period_end, subscription_status, stripe_customer_id, full_name, state')
         .eq('id', s.user.id).maybeSingle().then(function(r) {
           var p = (r && r.data) || {}, prem = p.plan === 'premium';
           A.setState(prem ? 'premium' : 'free', email);
+          document.getElementById('acName').value = p.full_name || '';
+          document.getElementById('acState').value = p.state || '';
+          showName(p.full_name);
           document.getElementById('acPlan').textContent = prem
             ? 'Premium' + (p.billing_interval === 'year' ? ' Yearly' : p.billing_interval === 'month' ? ' Monthly' : '')
             : 'Free';
@@ -203,6 +207,32 @@
           show('acGo', !prem);
         });
     });
+    // the account menu shows the member's name (initials) once they've given one
+    function showName(name) {
+      if (!name || !window.rtybAccount || !window.rtybAccount.get) return;
+      var u = window.rtybAccount.get();
+      if (u && u.name !== name) { u.name = name; window.rtybAccount.set(u); }
+      document.getElementById('acHello').textContent = 'Hi, ' + name.split(' ')[0] + '. Your profile, your plan and your billing in one place.';
+    }
+    var prof = document.getElementById('acProf'), pmsg = document.getElementById('acProfMsg');
+    function psay(t) { pmsg.textContent = t; pmsg.hidden = !t; }
+    prof.addEventListener('submit', function(e) {
+      e.preventDefault();
+      var name = document.getElementById('acName').value.trim().replace(/\s+/g, ' ').slice(0, 80);
+      var st = document.getElementById('acState').value;
+      psay('Saving...');
+      session().then(function(s) {
+        if (!s) { psay('Your session ended. Sign in again.'); return; }
+        sb.from('profiles').update({ full_name: name || null, state: st || null }).eq('id', s.user.id).then(function(r) {
+          if (r.error) { psay(errText(r.error)); return; }
+          psay('Saved.'); showName(name);
+        });
+      });
+    });
+    if (param('reset')) {   // back from the reset-password email: set a new one
+      say('Set your new password below.');
+      setTimeout(function() { document.getElementById('plPass').focus(); }, 300);
+    }
     var pf = document.getElementById('acPass'), pw = document.getElementById('plPass');
     pw.addEventListener('input', function() { this.setCustomValidity(''); });
     pf.addEventListener('submit', function(e) {
@@ -234,6 +264,16 @@
       if (A.getState() !== 'guest') A.setState('guest');   // an old test account on this browser: not a real one
     });
     pw.addEventListener('input', function() { this.setCustomValidity(''); });
+    var forgot = document.getElementById('plForgot');
+    if (forgot) forgot.addEventListener('click', function(e) {
+      e.preventDefault();
+      var em = document.getElementById('plEmail');
+      if (!em.value.trim() || !em.checkValidity()) { say('Enter your email above, then tap Forgot your password? again.'); em.focus(); return; }
+      say('Sending a reset link...');
+      sb.auth.resetPasswordForEmail(em.value.trim(), { redirectTo: location.origin + ROOT + 'account/?reset=1' }).then(function(r) {
+        say(r.error ? errText(r.error) : 'If that email has an account, a reset link is on its way. Open it on this device to set a new password.');
+      }, function(err) { say(errText(err)); });
+    });
     f.addEventListener('submit', function(e) {
       e.preventDefault();
       if (kind === 'register') pw.setCustomValidity(pw.value.length < 8 ? 'Use 8 or more characters.' : '');
