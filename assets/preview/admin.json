@@ -70,16 +70,6 @@
     "published": "2026-11-28T17:04:34Z",
     "week": null,
     "written": "2026-11-28T13:07Z"
-   },
-   {
-    "date": "2026-11-27",
-    "headline": "San José State's First Quarter Has Gone Under 11 of 12",
-    "live": true,
-    "page": "admin/preview/all-2026-11-27/",
-    "path": "content/published/all-preview-2026-11-27.md",
-    "published": "2026-11-27T13:18:55Z",
-    "week": null,
-    "written": "2026-11-27T13:16Z"
    }
   ],
   "nba": [
@@ -142,16 +132,6 @@
     "published": "2026-11-28T17:04:43Z",
     "week": null,
     "written": "2026-11-28T13:05Z"
-   },
-   {
-    "date": "2026-11-27",
-    "headline": "Jazz Have Lost the First Half 79% (15-4) Ahead of Nuggets",
-    "live": true,
-    "page": "admin/preview/nba-2026-11-27/",
-    "path": "content/published/nba-preview-2026-11-27.md",
-    "published": "2026-11-27T13:19:03Z",
-    "week": null,
-    "written": "2026-11-27T13:14Z"
    }
   ],
   "ncaab": [
@@ -214,16 +194,6 @@
     "published": "2026-11-28T17:04:47Z",
     "week": null,
     "written": "2026-11-28T13:06Z"
-   },
-   {
-    "date": "2026-11-27",
-    "headline": "Fireworks expected between 'Canes and Tide",
-    "live": true,
-    "page": "admin/preview/ncaab-2026-11-27/",
-    "path": "content/published/ncaab-preview-2026-11-27.md",
-    "published": "2026-11-27T13:18:35Z",
-    "week": null,
-    "written": "2026-11-27T13:15Z"
    }
   ],
   "ncaaf": [
@@ -350,16 +320,6 @@
     "published": "2026-11-28T17:04:39Z",
     "week": null,
     "written": "2026-11-28T13:03Z"
-   },
-   {
-    "date": "2026-11-27",
-    "headline": "One Team Held Scoreless in 81% (22-5) of Oilers First Periods",
-    "live": true,
-    "page": "admin/preview/nhl-2026-11-27/",
-    "path": "content/published/nhl-preview-2026-11-27.md",
-    "published": "2026-11-27T13:18:58Z",
-    "week": null,
-    "written": "2026-11-27T13:13Z"
    }
   ]
  }

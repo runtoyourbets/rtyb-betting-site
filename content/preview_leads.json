@@ -860,5 +860,61 @@
    "start": "2026-12-04T01:00:00Z",
    "trend": "EDM has gone BTTS No"
   }
+ },
+ "2026-12-04": {
+  "all": {
+   "away": "louisiana-tech-bulldogs",
+   "chip": "GASO COVERED 1H SPREAD · 11 OF 12",
+   "home": "georgia-southern-eagles",
+   "id": "401869546",
+   "sport": "ncaaf",
+   "start": "2026-12-05T00:00Z",
+   "trend": "GASO has covered the 1st half spread"
+  },
+  "nba": {
+   "away": "sa",
+   "chip": "FADE TEAMS OFF A LOSS · GAME ML · 71% (103-42)",
+   "home": "dal",
+   "id": "401909451",
+   "sport": "nba",
+   "start": "2026-12-05T02:30Z",
+   "trend": "Fade teams off a loss (Game ML)"
+  },
+  "ncaab": {
+   "away": "sacred-heart-pioneers",
+   "chip": "OVER: CONFERENCE GAMES · GAME O/U · 68% (27-13)",
+   "home": "marist-red-foxes",
+   "id": "401924797",
+   "sport": "ncaab",
+   "start": "2026-12-05T00:00Z",
+   "trend": "Over: conference games (Game O/U)"
+  },
+  "ncaaf": {
+   "away": "louisiana-tech-bulldogs",
+   "chip": "GASO COVERED 1H SPREAD · 11 OF 12",
+   "home": "georgia-southern-eagles",
+   "id": "401869546",
+   "sport": "ncaaf",
+   "start": "2026-12-05T00:00Z",
+   "trend": "GASO has covered the 1st half spread"
+  },
+  "nfl": {
+   "away": "det",
+   "chip": "ATL OVER 1Q TOTAL · 9 OF 11",
+   "home": "atl",
+   "id": "401873098",
+   "sport": "nfl",
+   "start": "2026-12-06T18:00Z",
+   "trend": "ATL has gone Over the 1st quarter total"
+  },
+  "nhl": {
+   "away": "CHI",
+   "chip": "FADE BIG UNDERDOGS · 1P ML · 76% (28-9)",
+   "home": "STL",
+   "id": "2026020461",
+   "sport": "nhl",
+   "start": "2026-12-05T01:00:00Z",
+   "trend": "Fade big underdogs (1P ML)"
+  }
  }
 }
