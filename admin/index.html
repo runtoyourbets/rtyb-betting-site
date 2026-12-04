@@ -79,7 +79,24 @@
   a.note-link { font-size: 0.78rem; color: var(--text-muted); margin-left: auto; }
   .back-link { display: inline-block; font-size: 0.82rem; font-weight: 600; color: var(--accent); text-decoration: none; margin-bottom: 14px; }
   .back-link:hover { text-decoration: underline; }
-  .seg-tabs { display: flex; gap: 6px; margin-top: 14px; }
+  .seg-tabs { display: flex; gap: 6px; margin-top: 14px; flex-wrap: wrap; }
+  /* Members tab */
+  .mb-totals { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-top: 14px; }
+  .mb-tot { background: var(--panel-2); border: 1px solid var(--border-soft); border-radius: 10px; padding: 10px 12px; }
+  .mb-tot .k { font-size: 0.7rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+  .mb-tot .v { font-size: 1.35rem; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .mb-tot .s { font-size: 0.74rem; color: var(--text-muted); }
+  .mb-filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 16px; }
+  .mb-filters input[type=text] { flex: 1; min-width: 180px; font-family: inherit; }
+  .mb-scroll { overflow-x: auto; }
+  #mbTable td, #mbTable th { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  #mbTable th[data-sort] { cursor: pointer; }
+  #mbTable th[data-sort]:hover { color: var(--text); }
+  #mbTable td.mb-who { white-space: normal; min-width: 180px; }
+  #mbTable .mb-email { display: block; font-size: 0.76rem; color: var(--text-muted); }
+  .mb-chip { display: inline-block; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; border-radius: 999px; padding: 2px 9px; border: 1px solid var(--border); color: var(--text-muted); }
+  .mb-chip.prem { background: var(--gold-chip); border-color: var(--gold); color: var(--gold-text); }
+  .mb-chip.warn { border-color: var(--bad); color: var(--bad); }
   .seg-tabs button { background: var(--panel-2); color: var(--text-muted); border: 1px solid var(--border); padding: 6px 14px; }
   .seg-tabs button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
   td input { display: block; }
@@ -243,13 +260,31 @@
 
   <div id="main" hidden>
     <h1>RTYB - Admin</h1>
-    <p class="sub">Matchups Tool, Results Tool, Preview&rsquo;s drafts, Definitions, the sportsbooks and the site settings. <a href="#" id="signOut" style="color:var(--text-muted)">Sign out</a></p>
+    <p class="sub">Members, Matchups Tool, Results Tool, Preview&rsquo;s drafts, Definitions, the sportsbooks and the site settings. <a href="#" id="signOut" style="color:var(--text-muted)">Sign out</a></p>
     <div class="seg-tabs" id="viewTabs" style="margin-bottom:14px">
+      <button type="button" data-view="members" aria-pressed="false">Members</button>
       <button type="button" data-view="drafts" aria-pressed="false">Preview</button>
       <button type="button" data-view="books" aria-pressed="false">Books</button>
       <button type="button" data-view="defs" aria-pressed="false">Definitions</button>
       <button type="button" data-view="site" aria-pressed="false">Site settings</button>
       <button type="button" data-view="tools" aria-pressed="true">Odds &amp; results</button>
+    </div>
+
+    <div id="membersView" hidden>
+      <div class="card">
+        <div class="row"><h2>Members</h2><span style="margin-left:auto" class="row"><button class="save" id="mbCsv" type="button">Download CSV</button><button class="save" id="mbReload" type="button">Reload</button></span></div>
+        <p class="sub" style="margin-bottom:0">Everyone with a Run To Your Bets account, read live from Supabase. Premium and billing come from Stripe through the webhook. Read only: nothing here changes an account.</p>
+        <div class="mb-totals" id="mbTotals"></div>
+        <div class="mb-filters">
+          <div class="seg-tabs" id="mbPlan" style="margin-top:0"><button type="button" data-plan="" aria-pressed="true">All</button><button type="button" data-plan="premium" aria-pressed="false">Premium</button><button type="button" data-plan="free" aria-pressed="false">Free</button></div>
+          <input type="text" id="mbSearch" placeholder="Search name, email or state" aria-label="Search members">
+        </div>
+        <p class="status" id="mbStatus"></p>
+        <div class="mb-scroll"><table id="mbTable"><thead><tr>
+          <th data-sort="name">Member</th><th data-sort="state">State</th><th data-sort="plan">Plan</th><th data-sort="renews">Renews</th><th data-sort="joined">Joined</th><th data-sort="seen">Last sign-in</th>
+        </tr></thead><tbody id="mbBody"><tr><td colspan="6" class="empty">Loading&hellip;</td></tr></tbody></table></div>
+        <p class="note" id="mbNote"></p>
+      </div>
     </div>
 
     <div id="booksView" hidden>
@@ -2616,6 +2651,119 @@
     };
   });
 
+  // ---- Members (read only): /members/list on the Worker reads Supabase ----
+  var mbLoaded = false;
+  var MB = { rows: [], plan: '', q: '', sort: 'joined', dir: -1 };
+  var MB_PRICE = { month: 9.99, year: 99.99 };   // config/access.json plans
+  function mbDate(iso) {
+    if (!iso) return '-';
+    var d = new Date(iso); if (isNaN(d)) return '-';
+    return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'America/New_York' });
+  }
+  function mbAgo(iso) {
+    if (!iso) return 'Never';
+    var d = new Date(iso); if (isNaN(d)) return '-';
+    var m = Math.round((Date.now() - d) / 60000);
+    if (m < 60) return m <= 1 ? 'Just now' : m + ' min ago';
+    var h = Math.round(m / 60); if (h < 24) return h + (h === 1 ? ' hour ago' : ' hours ago');
+    var dd = Math.round(h / 24); if (dd < 14) return dd + (dd === 1 ? ' day ago' : ' days ago');
+    return mbDate(iso);
+  }
+  function mbPrem(r) { return r.plan === 'premium'; }
+  function mbKey(r, k) {
+    if (k === 'name') return (r.full_name || r.email || '').toLowerCase();
+    if (k === 'state') return (r.state || '').toLowerCase();
+    if (k === 'plan') return (mbPrem(r) ? '0' : '1') + (r.billing_interval || '');
+    if (k === 'renews') return r.current_period_end || '';
+    if (k === 'seen') return r.last_sign_in_at || '';
+    return r.created_at || '';
+  }
+  function mbShown() {
+    var q = MB.q.toLowerCase();
+    return MB.rows.filter(function(r) {
+      if (MB.plan === 'premium' && !mbPrem(r)) return false;
+      if (MB.plan === 'free' && mbPrem(r)) return false;
+      if (!q) return true;
+      return [r.full_name, r.email, r.state].some(function(x) { return x && String(x).toLowerCase().indexOf(q) >= 0; });
+    }).sort(function(a, b) {
+      var x = mbKey(a, MB.sort), y = mbKey(b, MB.sort);
+      return x < y ? -MB.dir : x > y ? MB.dir : 0;
+    });
+  }
+  function mbTotals() {
+    var all = MB.rows, prem = all.filter(mbPrem);
+    var mo = prem.filter(function(r) { return r.billing_interval !== 'year'; }).length, yr = prem.length - mo;
+    var mrr = mo * MB_PRICE.month + yr * MB_PRICE.year / 12;
+    var week = Date.now() - 7 * 864e5;
+    var fresh = all.filter(function(r) { return r.created_at && new Date(r.created_at) >= week; }).length;
+    var issues = prem.filter(function(r) { return r.subscription_status && r.subscription_status !== 'active' && r.subscription_status !== 'trialing'; }).length;
+    var box = function(k, v, s) { return '<div class="mb-tot"><div class="k">' + k + '</div><div class="v">' + v + '</div><div class="s">' + (s || '&nbsp;') + '</div></div>'; };
+    document.getElementById('mbTotals').innerHTML =
+      box('Members', all.length, fresh + ' new this week') +
+      box('Free', all.length - prem.length, '') +
+      box('Premium', prem.length, mo + ' monthly, ' + yr + ' yearly') +
+      box('Monthly revenue', '$' + mrr.toFixed(2), 'Yearly counted as 1/12') +
+      box('Billing issues', issues, issues ? 'Past due or unpaid' : 'None');
+  }
+  function mbRender() {
+    mbTotals();
+    var rows = mbShown();
+    document.querySelectorAll('#mbTable th[data-sort]').forEach(function(th) {
+      var on = th.getAttribute('data-sort') === MB.sort;
+      th.textContent = th.textContent.replace(/ [▲▼]$/, '') + (on ? (MB.dir > 0 ? ' ▲' : ' ▼') : '');
+    });
+    var body = document.getElementById('mbBody');
+    if (!rows.length) { body.innerHTML = '<tr><td colspan="6" class="empty">' + (MB.rows.length ? 'No members match.' : 'No members yet.') + '</td></tr>'; return; }
+    body.innerHTML = rows.map(function(r) {
+      var plan = mbPrem(r)
+        ? '<span class="mb-chip prem">Premium</span> ' + (r.billing_interval === 'year' ? 'Yearly $' + MB_PRICE.year : 'Monthly $' + MB_PRICE.month)
+        : '<span class="mb-chip">Free</span>';
+      var st = r.subscription_status;
+      if (st && st !== 'active' && st !== 'trialing') plan += ' <span class="mb-chip warn">' + escapeHtml(st.replace(/_/g, ' ')) + '</span>';
+      var who = r.full_name ? escapeHtml(r.full_name) + '<span class="mb-email">' + escapeHtml(r.email || '') + '</span>' : escapeHtml(r.email || '-');
+      if (r.confirmed === false) who += '<span class="mb-email">Email not confirmed</span>';
+      return '<tr><td class="mb-who">' + who + '</td><td>' + escapeHtml(r.state || '-') + '</td><td>' + plan + '</td><td>' +
+        (mbPrem(r) ? mbDate(r.current_period_end) : '-') + '</td><td>' + mbDate(r.created_at) + '</td><td>' + mbAgo(r.last_sign_in_at) + '</td></tr>';
+    }).join('');
+    var st = document.getElementById('mbStatus');
+    if (st.className.indexOf('err') < 0) { st.className = 'status'; st.textContent = 'Showing ' + rows.length + ' of ' + MB.rows.length + '.'; }
+  }
+  function mbLoad() {
+    var btn = document.getElementById('mbReload'), st = document.getElementById('mbStatus');
+    callWorker('/members/list', {}, st, btn, 'Loading members', '').then(function(res) {
+      MB.rows = res.body.members || [];
+      document.getElementById('mbNote').textContent = (res.body.note ? res.body.note + '. ' : '') + 'Times are Eastern. Updated ' + new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' }) + ' ET.';
+      mbRender();
+    }).catch(function() {
+      if (/Unknown endpoint/.test(st.textContent)) st.textContent = 'The Worker doesn’t have the Members list yet: deploy the latest worker/rtyb-admin-worker.js (cd worker && npx wrangler deploy), then Reload.';
+      document.getElementById('mbBody').innerHTML = '<tr><td colspan="6" class="empty">Couldn’t load members.</td></tr>';
+    });
+  }
+  function mbCsv() {
+    var cols = ['full_name', 'email', 'state', 'plan', 'billing_interval', 'subscription_status', 'current_period_end', 'created_at', 'last_sign_in_at'];
+    var q = function(v) { v = v == null ? '' : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+    var text = cols.join(',') + '\n' + mbShown().map(function(r) { return cols.map(function(c) { return q(r[c]); }).join(','); }).join('\n') + '\n';
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([text], { type: 'text/csv' }));
+    a.download = 'members-' + new Date().toISOString().slice(0, 10) + '.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+  document.getElementById('mbReload').addEventListener('click', mbLoad);
+  document.getElementById('mbCsv').addEventListener('click', mbCsv);
+  document.getElementById('mbSearch').addEventListener('input', function(e) { MB.q = e.target.value.trim(); mbRender(); });
+  document.getElementById('mbPlan').addEventListener('click', function(e) {
+    var b = e.target.closest('[data-plan]'); if (!b) return;
+    MB.plan = b.getAttribute('data-plan');
+    this.querySelectorAll('[data-plan]').forEach(function(x) { x.setAttribute('aria-pressed', String(x === b)); });
+    mbRender();
+  });
+  document.querySelector('#mbTable thead').addEventListener('click', function(e) {
+    var th = e.target.closest('[data-sort]'); if (!th) return;
+    var k = th.getAttribute('data-sort');
+    MB.dir = MB.sort === k ? -MB.dir : (k === 'name' || k === 'state' || k === 'plan' ? 1 : -1);
+    MB.sort = k; mbRender();
+  });
+
   document.getElementById('viewTabs').addEventListener('click', function(e) {
     var b = e.target.closest('[data-view]');
     if (!b) return;
@@ -2627,6 +2775,8 @@
     document.querySelector('.wrap').classList.toggle('wide', v === 'drafts' || v === 'defs');
     document.getElementById('siteView').hidden = v !== 'site';
     document.getElementById('booksView').hidden = v !== 'books';
+    document.getElementById('membersView').hidden = v !== 'members';
+    if (v === 'members' && !mbLoaded) { mbLoaded = true; mbLoad(); }
     document.querySelector('.wrap').classList.toggle('wide', v === 'drafts' || v === 'defs' || v === 'books');
     if (v === 'books' && !booksLoaded) { booksLoaded = true; loadBooks(); }
     if (v === 'drafts' && !draftsLoaded) { draftsLoaded = true; loadDrafts(); }

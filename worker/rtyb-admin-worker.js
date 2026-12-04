@@ -65,6 +65,9 @@
  *   /definitions/draft  body: {items: [{id, name, category, sports, calc, short}]} (up to 25) -- asks Claude
  *                        for a short (max 200 characters) and long definition each; writes nothing
  *
+ *   /members/list       body: {} -- every account in Supabase's profiles table (plan, billing, name,
+ *                        state, dates) plus last sign-in from Supabase Auth; read-only (the Members tab)
+ *
  * Stripe (Dec 3; no admin secret -- Stripe signs the request instead):
  *   POST /stripe/webhook  Stripe's events for the Premium Payment Links. Checks the Stripe-Signature
  *                        header with the STRIPE_WEBHOOK_SECRET secret, then updates the member's row in
@@ -871,6 +874,63 @@ async function updateProfiles(env, filter, fields) {
   return (await r.json()).length;
 }
 
+// --- Members (the admin's Members tab): read-only list of every account ---
+function sbKey(env) {
+  return String(env.SUPABASE_SECRET_KEY).replace(/\s+/g, "");
+}
+
+// Every profiles row, plus each account's sign-in details from Supabase Auth (when the
+// admin API answers). Nothing here writes; the admin secret already gated the request.
+async function listMembers(env) {
+  if (!env.SUPABASE_SECRET_KEY) return { ok: false, status: 500, detail: "SUPABASE_SECRET_KEY isn't set" };
+  const headers = { "apikey": sbKey(env) };   // the same header the webhook uses
+  const rows = [];
+  for (let from = 0; ; from += 1000) {
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/profiles?select=*`, {
+      headers: { ...headers, "Range-Unit": "items", "Range": `${from}-${from + 999}` },
+    });
+    if (!r.ok) return { ok: false, status: 502, detail: `Supabase ${r.status}: ${(await r.text()).slice(0, 200)}` };
+    const page = await r.json();
+    rows.push(...page);
+    if (page.length < 1000) break;
+  }
+  // Sign-in details (last sign-in, email confirmed). Optional: the list still works without them.
+  const auth = {};
+  let authNote = "";
+  try {
+    for (let p = 1; p <= 50; p++) {
+      const r = await fetch(`${SUPABASE_URL}/auth/v1/admin/users?page=${p}&per_page=1000`, { headers });
+      if (!r.ok) { authNote = `Sign-in details unavailable (Supabase ${r.status})`; break; }
+      const users = (await r.json()).users || [];
+      for (const u of users) {
+        auth[u.id] = { email: u.email || null, created_at: u.created_at || null,
+          last_sign_in_at: u.last_sign_in_at || null, confirmed: !!(u.email_confirmed_at || u.confirmed_at) };
+      }
+      if (users.length < 1000) break;
+    }
+  } catch (e) {
+    authNote = "Sign-in details unavailable";
+  }
+  const members = rows.map((p) => {
+    const a = auth[p.id] || {};
+    return {
+      id: p.id,
+      email: p.email || a.email || null,
+      full_name: p.full_name || null,
+      state: p.state || null,
+      plan: p.plan || "free",
+      billing_interval: p.billing_interval || null,
+      subscription_status: p.subscription_status || null,
+      current_period_end: p.current_period_end || null,
+      stripe_customer_id: p.stripe_customer_id || null,
+      created_at: p.created_at || a.created_at || null,
+      last_sign_in_at: a.last_sign_in_at || null,
+      confirmed: a.confirmed === undefined ? null : a.confirmed,
+    };
+  });
+  return { ok: true, members, note: authNote };
+}
+
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const ACTIVE = ["active", "trialing", "past_due"];   // past_due: Stripe is still retrying the card
 
@@ -1074,6 +1134,11 @@ export default {
         if (err) return json({ ok: false, error: err }, 400);
         result = await saveDefinitions(env, body);
         break;
+      }
+      case "/members/list": {
+        const listed = await listMembers(env);
+        if (listed.ok) return json({ ok: true, members: listed.members, note: listed.note });
+        return json({ ok: false, error: listed.detail }, listed.status);
       }
       case "/definitions/draft": {
         const drafted = await draftDefinitions(env, body);
