@@ -123,7 +123,7 @@ def register_body():
       <p class="pl-alt">Already have an account? <a href="../login/" data-pl-next>Sign in</a></p>
     </form>
     <a class="pl-up" href="../pricing/" data-pl-next>
-      <span>Want everything? <strong>{esc(P['premium']['name'])} from {money(lo)}/mo</strong></span>
+      <span>Want everything? <strong>{esc(P['premium']['name'])} from {money(lo)}/mo</strong>, auto-renews, cancel anytime</span>
       <span class="pl-up-go">See plans &rarr;</span>
     </a>
   </div>
@@ -214,7 +214,7 @@ def account_body():
     <p class="ac-meta" id="acMeta" hidden><span id="acRenewL">Renews</span> <span id="acRenew">-</span><span id="acCardBit" hidden> &middot; <span id="acCard">-</span></span></p>
     <p class="ac-warn" id="acWarn" role="status" hidden></p>
     <a class="pl-btn pl-btn-gold pl-btn-block" id="acGo" href="../pricing/" hidden>{WATCH}<span>Go {esc(P['premium']['name'])}</span></a>
-    <p class="ac-sub" id="acGoNote" hidden>{money(mo['price'])}/month or {money(yr['price'])}/year. Cancel anytime.</p>
+    <p class="ac-sub" id="acGoNote" hidden>{money(mo['price'])}/month or {money(yr['price'])}/year, auto-renewing until you cancel. Cancel anytime.</p>
     <button type="button" class="pl-btn pl-btn-gold pl-btn-block" id="acSwitch" data-flow="switch" hidden>Go Yearly, save {save}</button>
     <button type="button" class="pl-btn pl-btn-gold-line pl-btn-block" id="acResume" data-flow="manage" hidden>Keep {esc(P['premium']['name'])}</button>
   </section>
@@ -263,7 +263,7 @@ def account_body():
 def plan_card(key, p):
     hi = p.get('highlight')
     badge = f'<span class="pl-badge">{esc(p["badge"])}</span>' if p.get('badge') else ''
-    note = esc(p['note']) if p.get('note') else f'Works out to <strong>{money(per_month(p))}/month</strong>.'
+    note = p['note'] if p.get('note') else f'Works out to <strong>{money(per_month(p))}/month</strong>.'   # config text (may hold <strong>)
     cta = f'Get Premium {p["name"]}'
     btn = (f'<a class="pl-btn {"pl-btn-gold" if hi else "pl-btn-gold-line"} pl-btn-block" href="../register/" data-pl-buy="{key}">'
            f'{WATCH if hi else ""}<span>{esc(cta)}</span></a>')
@@ -320,6 +320,7 @@ def pricing_body():
     <p class="pl-eyebrow pl-eyebrow-prem">Checkout</p>
     <h2 class="pl-co-t" id="plCoT"></h2>
     <p class="pl-price"><span class="pl-amt" id="plCoAmt"></span><span class="pl-per" id="plCoPer"></span></p>
+    <p class="pl-co-renew" id="plCoRenew"></p>
     <p class="pl-co-test">Secure checkout with Stripe. You&rsquo;ll come back here when it&rsquo;s done.</p>
     <button type="button" class="pl-btn pl-btn-gold pl-btn-block" id="plCoGo">{WATCH}<span>Start Premium</span></button>
     <button type="button" class="pl-btn pl-btn-ghost pl-btn-block" data-pl-co-x>Cancel</button>
@@ -337,7 +338,7 @@ SUPABASE_JS = '<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2
 def plans_js():
     P = plans()
     data = {k: {'name': f'{P["premium"]["name"]} {P[k]["name"]}', 'amt': money(P[k]['price']), 'per': '/' + P[k]['per'],
-                'url': P[k].get('checkout', '')}
+                'url': P[k].get('checkout', ''), 'renew': P[k].get('renew', '')}
             for k in ('monthly', 'yearly')}
     import json
     return SUPABASE_JS + '''<script>
@@ -656,6 +657,7 @@ def plans_js():
     document.getElementById('plCoT').textContent = PLANS[k].name;
     document.getElementById('plCoAmt').textContent = PLANS[k].amt;
     document.getElementById('plCoPer').textContent = PLANS[k].per;
+    document.getElementById('plCoRenew').textContent = PLANS[k].renew || '';
     co.hidden = false;
     document.getElementById('plCoGo').focus();
   }
@@ -664,6 +666,7 @@ def plans_js():
   function status(title, text) {
     document.getElementById('plCoT').textContent = title;
     document.getElementById('plCoAmt').textContent = ''; document.getElementById('plCoPer').textContent = '';
+    document.getElementById('plCoRenew').textContent = '';
     co.querySelector('.pl-co-test').textContent = text;
     document.getElementById('plCoGo').style.display = 'none';   // .pl-btn sets display, so hidden alone doesn't hide it
     co.hidden = false;
