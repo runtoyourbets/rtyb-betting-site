@@ -179,9 +179,10 @@
   }
 
   if (kind === 'account') {
-    function show(id, on) { var el = document.getElementById(id); if (el) { el.hidden = !on; if (el.classList.contains('pl-btn')) el.style.display = on ? '' : 'none'; } }
+    // .pl-btn and .pl-l set display, so hidden alone doesn't hide them
+    function show(id, on) { var el = document.getElementById(id); if (el) { el.hidden = !on; el.style.display = on ? '' : 'none'; } }
     function day(iso) { try { return new Date(iso).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }); } catch (e) { return '-'; } }
-    show('acPortal', false); show('acGo', false);
+    ['acPortal', 'acPortalNote', 'acGo', 'acRenewL', 'acRenew'].forEach(function(id) { show(id, false); });
     if (!sb) { say('Your account is unavailable right now. Try again in a minute.'); return; }
     session().then(function(s) {
       if (!s) { location.replace(ROOT + 'login/?next=' + encodeURIComponent(location.pathname + location.hash)); return; }
