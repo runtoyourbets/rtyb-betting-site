@@ -106,6 +106,23 @@
   .mb-pill.on.comp { background: var(--good); border-color: var(--good); color: #0B0F14; }
   .mb-pill.ask { border-color: var(--bad); color: var(--bad); }
   .mb-pill:disabled { opacity: 0.5; cursor: default; }
+  /* a member's detail (click a row) */
+  #mbTable tr.mb-row { cursor: pointer; }
+  #mbTable tr.mb-row:hover td { background: var(--panel-2); }
+  #mbTable tr.mb-row.open td { background: var(--panel-2); border-bottom-color: transparent; }
+  #mbTable td.mb-who .mb-open { color: var(--accent); font-size: 0.72rem; font-weight: 600; margin-left: 6px; }
+  #mbTable tr.mb-detail td { background: var(--panel-2); padding: 4px 14px 18px; white-space: normal; }
+  .mb-d { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px 28px; }
+  .mb-d h3 { margin: 10px 0 6px; font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+  .mb-d dl { margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 14px; font-size: 0.84rem; }
+  .mb-d dt { color: var(--text-muted); }
+  .mb-d dd { margin: 0; overflow-wrap: anywhere; }
+  .mb-d .mb-pills { margin-top: 4px; }
+  .mb-d .mb-pill { font-size: 0.8rem; padding: 6px 16px; }
+  .mb-d .mb-help { font-size: 0.78rem; color: var(--text-muted); margin: 8px 0 0; line-height: 1.45; }
+  .mb-d a { color: var(--accent); }
+  .mb-d code { font-size: 0.78rem; }
+  @media (max-width: 700px) { .mb-d { grid-template-columns: minmax(0, 1fr); } }
   .mb-sub2 { display: block; font-size: 0.74rem; color: var(--text-muted); margin-top: 3px; }
   .seg-tabs button { background: var(--panel-2); color: var(--text-muted); border: 1px solid var(--border); padding: 6px 14px; }
   .seg-tabs button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
@@ -2663,7 +2680,48 @@
 
   // ---- Members (read only): /members/list on the Worker reads Supabase ----
   var mbLoaded = false;
-  var MB = { rows: [], plan: '', q: '', sort: 'joined', dir: -1 };
+  var MB = { rows: [], plan: '', q: '', sort: 'joined', dir: -1, open: '' };
+  var MB_NAMES = { free: 'Free', premium: 'Premium', comp: 'Comp' };
+  function mbStatusText(r) {
+    var s = mbStatus(r);
+    if (s === 'comp') return 'Comp: Premium at no charge (set in admin)';
+    if (s === 'free') return 'Free';
+    if (r.subscription_status === 'manual') return 'Premium, set by hand (not billed)';
+    var st = r.subscription_status;
+    return 'Premium ' + (r.billing_interval === 'year' ? 'Yearly $' + MB_PRICE.year : 'Monthly $' + MB_PRICE.month) +
+      (st && st !== 'active' ? ' (' + st.replace(/_/g, ' ') + ')' : '');
+  }
+  function mbFull(iso) {
+    if (!iso) return '-';
+    var d = new Date(iso); if (isNaN(d)) return '-';
+    return d.toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' }) + ' ET';
+  }
+  // the open member: everything we know, and the status pills big
+  function mbDetail(r) {
+    var cur = mbStatus(r), e = escapeHtml;
+    var pills = '<span class="mb-pills" data-id="' + e(r.id) + '">' + ['free', 'premium', 'comp'].map(function(k) {
+      return '<button type="button" class="mb-pill ' + k + (k === cur ? ' on' : '') + '" data-set="' + k + '">' + MB_NAMES[k] + '</button>';
+    }).join('') + '</span>';
+    var stripeLink = r.stripe_customer_id ? '<a href="https://dashboard.stripe.com/customers/' + encodeURIComponent(r.stripe_customer_id) + '" target="_blank" rel="noopener">Open in Stripe</a>' : '-';
+    return '<tr class="mb-detail"><td colspan="5"><div class="mb-d">' +
+      '<div><h3>Status</h3>' + pills +
+      '<p class="mb-help">Now: <b>' + e(mbStatusText(r)) + '</b>. Click a status, then Confirm. Comp gives Premium at no charge. ' +
+      (mbPaying(r) ? 'This member pays through Stripe: changing them here doesn&rsquo;t cancel or refund anything, so do that in Stripe too.' : 'Nothing here touches Stripe.') + '</p></div>' +
+      '<div><h3>Member</h3><dl>' +
+        '<dt>Name</dt><dd>' + e(r.full_name || '-') + '</dd>' +
+        '<dt>Email</dt><dd>' + (r.email ? '<a href="mailto:' + e(r.email) + '">' + e(r.email) + '</a>' : '-') + (r.confirmed === false ? ' (not confirmed)' : '') + '</dd>' +
+        '<dt>Joined</dt><dd>' + mbFull(r.created_at) + '</dd>' +
+        '<dt>Last sign-in</dt><dd>' + (r.last_sign_in_at ? mbFull(r.last_sign_in_at) : 'Never') + '</dd>' +
+        '<dt>Member ID</dt><dd><code>' + e(r.id) + '</code></dd>' +
+      '</dl></div>' +
+      '<div><h3>Billing</h3><dl>' +
+        '<dt>Plan</dt><dd>' + e(mbStatusText(r)) + '</dd>' +
+        '<dt>Renews</dt><dd>' + (mbPaying(r) ? mbDate(r.current_period_end) : '-') + '</dd>' +
+        '<dt>Stripe status</dt><dd>' + e(r.subscription_status && r.subscription_status !== 'comp' && r.subscription_status !== 'manual' ? r.subscription_status.replace(/_/g, ' ') : '-') + '</dd>' +
+        '<dt>Stripe</dt><dd>' + stripeLink + '</dd>' +
+      '</dl></div>' +
+      '</div></td></tr>';
+  }
   var MB_PRICE = { month: 9.99, year: 99.99 };   // config/access.json plans
   function mbDate(iso) {
     if (!iso) return '-';
@@ -2737,8 +2795,10 @@
       if (st && st !== 'active' && st !== 'trialing' && st !== 'comp' && st !== 'manual') plan += ' <span class="mb-chip warn">' + escapeHtml(st.replace(/_/g, ' ')) + '</span>';
       var who = r.full_name ? escapeHtml(r.full_name) + '<span class="mb-email">' + escapeHtml(r.email || '') + '</span>' : escapeHtml(r.email || '-');
       if (r.confirmed === false) who += '<span class="mb-email">Email not confirmed</span>';
-      return '<tr><td class="mb-who">' + who + '</td><td>' + plan + '</td><td>' +
-        (mbPaying(r) ? mbDate(r.current_period_end) : '-') + '</td><td>' + mbDate(r.created_at) + '</td><td>' + mbAgo(r.last_sign_in_at) + '</td></tr>';
+      var open = MB.open === r.id;
+      return '<tr class="mb-row' + (open ? ' open' : '') + '" data-row="' + escapeHtml(r.id) + '"><td class="mb-who">' + who + '</td><td>' + plan + '</td><td>' +
+        (mbPaying(r) ? mbDate(r.current_period_end) : '-') + '</td><td>' + mbDate(r.created_at) + '</td><td>' + mbAgo(r.last_sign_in_at) + '</td></tr>' +
+        (open ? mbDetail(r) : '');
     }).join('');
     var st = document.getElementById('mbStatus');
     if (st.className.indexOf('err') < 0) { st.className = 'status'; st.textContent = 'Showing ' + rows.length + ' of ' + MB.rows.length + '.'; }
@@ -2765,7 +2825,13 @@
   }
   // a status pill: first click asks, second click saves (/members/set); never touches Stripe
   document.getElementById('mbBody').addEventListener('click', function(e) {
-    var b = e.target.closest('[data-set]'); if (!b || b.classList.contains('on') || b.disabled) return;
+    var b = e.target.closest('[data-set]');
+    if (!b) {   // a click on a member (not a pill or link) opens or closes their detail
+      var row = e.target.closest('tr[data-row]');
+      if (row && !e.target.closest('a')) { var id0 = row.getAttribute('data-row'); MB.open = MB.open === id0 ? '' : id0; mbRender(); }
+      return;
+    }
+    if (b.classList.contains('on') || b.disabled) return;
     var box = b.closest('[data-id]'), id = box.getAttribute('data-id'), to = b.getAttribute('data-set');
     var r = MB.rows.filter(function(x) { return x.id === id; })[0]; if (!r) return;
     var st = document.getElementById('mbStatus');
