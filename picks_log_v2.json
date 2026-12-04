@@ -5419,6 +5419,11 @@
    "agree": 3,
    "align": "Mixed",
    "away": "kc",
+   "close": {
+    "line": null,
+    "price": -104
+   },
+   "clv": -0.0357,
    "date": "2026-12-03",
    "evidence": [
     "E5",
@@ -5457,6 +5462,12 @@
    "agree": 5,
    "align": "Mixed",
    "away": "kc",
+   "close": {
+    "line": 20.5,
+    "price": -108
+   },
+   "clv": 0.007,
+   "clv_line": 1.0,
    "date": "2026-12-03",
    "evidence": [
     "E5",
@@ -5504,6 +5515,12 @@
    "agree": 3,
    "align": "Mixed",
    "away": "kc",
+   "close": {
+    "line": 0.5,
+    "price": -109
+   },
+   "clv": 0.0,
+   "clv_line": 0.0,
    "date": "2026-12-03",
    "evidence": [
     "E4",
