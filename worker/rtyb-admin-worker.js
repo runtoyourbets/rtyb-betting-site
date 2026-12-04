@@ -1002,6 +1002,17 @@ async function accountRoute(request, env, path) {
       try {
         sub = subSummary(await stripe(env, "GET",
           `subscriptions/${encodeURIComponent(p.stripe_subscription_id)}?expand[]=default_payment_method`));
+        // Payment Links usually keep the card on the customer, not the subscription: look there too
+        if (!sub.card && p.stripe_customer_id) {
+          const c = await stripe(env, "GET",
+            `customers/${encodeURIComponent(p.stripe_customer_id)}?expand[]=invoice_settings.default_payment_method`);
+          let pm = c.invoice_settings && c.invoice_settings.default_payment_method;
+          if (!pm || typeof pm !== "object") {
+            const list = await stripe(env, "GET", `customers/${encodeURIComponent(p.stripe_customer_id)}/payment_methods?type=card&limit=1`);
+            pm = list.data && list.data[0];
+          }
+          if (pm && pm.card) sub.card = { brand: pm.card.brand || "", last4: pm.card.last4 || "" };
+        }
       } catch (e) { console.log(`account: ${e.message}`); }
     }
     return json({ ok: true, plan: p.plan || "free", billing_interval: p.billing_interval || null,
