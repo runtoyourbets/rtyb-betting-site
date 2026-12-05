@@ -3386,6 +3386,12 @@
    "agree": 2,
    "align": "Aligned",
    "away": "tarleton-state-texans",
+   "close": {
+    "line": -22.5,
+    "price": -110
+   },
+   "clv": 0.0,
+   "clv_line": 0.0,
    "date": "2026-12-05",
    "evidence": [
     "E1",
@@ -4856,6 +4862,11 @@
    "agree": 5,
    "align": "Aligned",
    "away": "milwaukee-panthers",
+   "close": {
+    "line": null,
+    "price": -188
+   },
+   "clv": 0.0037,
    "date": "2026-12-05",
    "evidence": [
     "E4",
@@ -5833,12 +5844,13 @@
    "sel": "lo",
    "sport": "ncaab",
    "start": "2026-12-05T18:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Rider"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.8333
   },
   "ncaab|401923308|game|ats|home": {
    "against": 0,
@@ -5885,12 +5897,13 @@
    "sel": "home",
    "sport": "ncaab",
    "start": "2026-12-05T18:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Plus",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "ncaab|401924706|1h|total|lo": {
    "against": 2,
@@ -11732,6 +11745,11 @@
    "agree": 6,
    "align": "Split",
    "away": "NJ",
+   "close": {
+    "line": null,
+    "price": -123
+   },
+   "clv": -0.0318,
    "date": "2026-12-05",
    "evidence": [
     "E1",
@@ -11785,6 +11803,12 @@
    "agree": 5,
    "align": "Mixed",
    "away": "NJ",
+   "close": {
+    "line": 6.5,
+    "price": -114
+   },
+   "clv": 0.0022,
+   "clv_line": 0.0,
    "date": "2026-12-05",
    "evidence": [
     "E1",
