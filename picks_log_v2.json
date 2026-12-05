@@ -4032,12 +4032,13 @@
    "sel": "away",
    "sport": "ncaab",
    "start": "2026-12-05T18:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Plus",
     "Rider"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "ncaab|401913418|game|ml|away": {
    "against": 1,
@@ -6798,12 +6799,13 @@
    "sel": "away",
    "sport": "ncaaf",
    "start": "2026-12-05T17:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Plus",
     "Spot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "ncaaf|401858318|1q|ats|away": {
    "against": 0,
@@ -6850,13 +6852,14 @@
    "sel": "away",
    "sport": "ncaaf",
    "start": "2026-12-05T17:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Plus",
     "Rider",
     "Spot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.6897
   },
   "ncaaf|401869533|1h|ats|home": {
    "against": 0,
@@ -11858,6 +11861,11 @@
    "agree": 3,
    "align": "Mixed",
    "away": "WSH",
+   "close": {
+    "line": null,
+    "price": 175
+   },
+   "clv": 0.0,
    "date": "2026-12-05",
    "evidence": [
     "E5",
@@ -11901,6 +11909,12 @@
    "agree": 5,
    "align": "Mixed",
    "away": "WSH",
+   "close": {
+    "line": 1.5,
+    "price": -140
+   },
+   "clv": -0.0085,
+   "clv_line": 0.0,
    "date": "2026-12-05",
    "evidence": [
     "E1",
