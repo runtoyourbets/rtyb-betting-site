@@ -205,6 +205,58 @@
    ],
    "tier": "A"
   },
+  "nba|401909453|1q|total|lo": {
+   "against": 0,
+   "agree": 6,
+   "align": "Aligned",
+   "away": "mem",
+   "date": "2026-12-05",
+   "evidence": [
+    "E1",
+    "E4",
+    "E3",
+    "E4",
+    "E6",
+    "E8"
+   ],
+   "evidence_against": [],
+   "for": 7,
+   "game": "401909453",
+   "home": "por",
+   "id": "nba|401909453|1q|total|lo",
+   "line": 58.5,
+   "lines": [
+    "POR 1Q total, season badge 73% (16-6) +8.71u",
+    "MEM 1Q total, 3 straight U",
+    "POR 1Q total, Last 10 70% (7-3) +3.33u"
+   ],
+   "mkt": "total",
+   "net": 7,
+   "other": null,
+   "pick": "1Q Under 58.5",
+   "posted": "2026-12-05T06:41Z",
+   "price": -113,
+   "says": [
+    "POR has gone Under in the 1st quarter in 16 of 22 this season (73%).",
+    "POR has gone Under in the 1st quarter in 7 of its last 10 (70%).",
+    "MEM has gone Under in 3 straight 1st quarters.",
+    "POR has gone Under in 4 straight 1st quarters.",
+    "POR has gone Over in the 1st quarter in just 2 of 10 at home.",
+    "Season scoring averages project 55.3 in the 1st quarter, against a total of 58.5."
+   ],
+   "seg": "1q",
+   "sel": "lo",
+   "sport": "nba",
+   "start": "2026-12-06T03:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Rider",
+    "Hot",
+    "Home Cooking"
+   ],
+   "tier": "A"
+  },
   "nba|401909453|game|ml|home": {
    "against": 1,
    "agree": 5,
@@ -7410,12 +7462,13 @@
    "sel": "home",
    "sport": "ncaaf",
    "start": "2026-12-05T02:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Spot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "ncaaf|401874049|1q|ats|home": {
    "against": 1,
@@ -7457,13 +7510,14 @@
    "sel": "home",
    "sport": "ncaaf",
    "start": "2026-12-05T02:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Rider",
     "Spot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nfl|401873095|1h|ml|away": {
    "against": 0,
