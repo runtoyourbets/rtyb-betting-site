@@ -721,6 +721,10 @@
    "start": "2026-12-02T00:30Z",
    "trend": "Over: home underdog games (1H O/U)"
   },
+  "ncaaf": {
+   "id": "401869534",
+   "sport": "ncaaf"
+  },
   "nfl": {
    "away": "det",
    "chip": "ATL OVER 1Q TOTAL · 9 OF 11",
