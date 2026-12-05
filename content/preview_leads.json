@@ -721,15 +721,6 @@
    "start": "2026-12-02T00:30Z",
    "trend": "Over: home underdog games (1H O/U)"
   },
-  "ncaaf": {
-   "away": "louisiana-tech-bulldogs",
-   "chip": "GASO COVERED 1H SPREAD · 11 OF 12",
-   "home": "georgia-southern-eagles",
-   "id": "401869546",
-   "sport": "ncaaf",
-   "start": "2026-12-05T00:00Z",
-   "trend": "GASO has covered the 1st half spread"
-  },
   "nfl": {
    "away": "det",
    "chip": "ATL OVER 1Q TOTAL · 9 OF 11",

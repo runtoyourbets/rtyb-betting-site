@@ -2,578 +2,10 @@
  "sport": "College Football",
  "segments": "1st quarter and 1st half",
  "date": "2026-12-01",
- "games_on_the_slate": 10,
- "lead_game": "Louisiana Tech at Georgia Southern",
- "matchup_of_the_day": "Texas Tech at Utah",
+ "games_on_the_slate": 5,
+ "lead_game": "UCLA at Indiana",
+ "matchup_of_the_day": null,
  "games": [
-  {
-   "id": "401869535",
-   "matchup": "Jacksonville State at Liberty",
-   "away": {
-    "code": "JXST",
-    "name": "Jacksonville State"
-   },
-   "home": {
-    "code": "LIB",
-    "name": "Liberty"
-   },
-   "start": "Friday 6:00 PM ET",
-   "matchup_of_the_day": false,
-   "lead_game": false,
-   "trends": [
-    {
-     "trend": "LIB has covered the 1st quarter spread",
-     "season_record": "9-3",
-     "season_pct": "75%"
-    },
-    {
-     "trend": "JXST has gone Under the 1st quarter total",
-     "season_record": "8-4",
-     "season_pct": "67%"
-    }
-   ],
-   "streaks": [],
-   "lines": {
-    "1Q": {
-     "moneyline": {
-      "JXST": {
-       "open": 225,
-       "now": 220,
-       "best_book": "theScore Bet"
-      },
-      "LIB": {
-       "open": -270,
-       "now": -270,
-       "best_book": "DraftKings"
-      }
-     },
-     "spread": {
-      "JXST": {
-       "open": 3.5,
-       "now": 3.5,
-       "price": -115,
-       "best_book": "Hard Rock Bet"
-      },
-      "LIB": {
-       "open": -3.5,
-       "now": -3.5,
-       "price": 100,
-       "best_book": "DraftKings"
-      }
-     },
-     "total": {
-      "open": 10.5,
-      "now": 10.5,
-      "over": 110,
-      "under": -130,
-      "best_book_over": "BetMGM"
-     }
-    },
-    "1H": {
-     "moneyline": {
-      "JXST": {
-       "open": 305,
-       "now": 310,
-       "best_book": "DraftKings"
-      },
-      "LIB": {
-       "open": -350,
-       "now": -350,
-       "best_book": "BetMGM"
-      }
-     },
-     "spread": {
-      "JXST": {
-       "open": 7.5,
-       "now": 7.5,
-       "price": -115,
-       "best_book": "Hard Rock Bet"
-      },
-      "LIB": {
-       "open": -7.5,
-       "now": -7.5,
-       "price": 106,
-       "best_book": "FanDuel"
-      }
-     },
-     "total": {
-      "open": 26.5,
-      "now": 26.5,
-      "over": -118,
-      "under": 100,
-      "best_book_over": "FanDuel"
-     }
-    }
-   },
-   "window": "Friday"
-  },
-  {
-   "id": "401869546",
-   "matchup": "Louisiana Tech at Georgia Southern",
-   "away": {
-    "code": "LT",
-    "name": "Louisiana Tech"
-   },
-   "home": {
-    "code": "GASO",
-    "name": "Georgia Southern"
-   },
-   "start": "Friday 7:00 PM ET",
-   "matchup_of_the_day": false,
-   "lead_game": true,
-   "trends": [
-    {
-     "trend": "Fade small favorites (1Q Spread)",
-     "season_record": "134-96",
-     "season_pct": "58%"
-    },
-    {
-     "trend": "Back small underdogs (1Q Spread)",
-     "season_record": "167-128",
-     "season_pct": "57%"
-    },
-    {
-     "trend": "LT has covered the 1st half spread",
-     "season_record": "9-3",
-     "season_pct": "75%"
-    },
-    {
-     "trend": "GASO has covered the 1st half spread",
-     "season_record": "11-1",
-     "season_pct": "92%"
-    }
-   ],
-   "streaks": [
-    "Georgia Southern have covered the 1st half spread 8 straight"
-   ],
-   "lines": {
-    "1Q": {
-     "moneyline": {
-      "LT": {
-       "open": 116,
-       "now": 112,
-       "best_book": "FanDuel"
-      },
-      "GASO": {
-       "open": -129,
-       "now": -132,
-       "best_book": "FanDuel"
-      }
-     },
-     "spread": {
-      "LT": {
-       "open": 0.5,
-       "now": 0.5,
-       "price": -145,
-       "best_book": "Hard Rock Bet"
-      },
-      "GASO": {
-       "open": -0.5,
-       "now": -0.5,
-       "price": 124,
-       "best_book": "DraftKings"
-      }
-     },
-     "total": {
-      "open": 10.5,
-      "now": 10.5,
-      "over": 115,
-      "under": -128,
-      "best_book_over": "Hard Rock Bet"
-     }
-    },
-    "1H": {
-     "moneyline": {
-      "LT": {
-       "open": 120,
-       "now": 120,
-       "best_book": "DraftKings"
-      },
-      "GASO": {
-       "open": -134,
-       "now": -135,
-       "best_book": "BetMGM"
-      }
-     },
-     "spread": {
-      "LT": {
-       "open": 1.5,
-       "now": 1.5,
-       "price": -110,
-       "best_book": "BetMGM"
-      },
-      "GASO": {
-       "open": -1.5,
-       "now": -1.5,
-       "price": -105,
-       "best_book": "FanDuel"
-      }
-     },
-     "total": {
-      "open": 26.5,
-      "now": 26.5,
-      "over": -105,
-      "under": -104,
-      "best_book_over": "Hard Rock Bet"
-     }
-    }
-   },
-   "window": "Friday",
-   "headline_trend": {
-    "trend": "GASO has covered the 1st half spread",
-    "card": "GASO COVERED 1H SPREAD · 11 OF 12"
-   }
-  },
-  {
-   "id": "401869533",
-   "matchup": "Texas Tech at Utah",
-   "away": {
-    "code": "TTU",
-    "name": "Texas Tech"
-   },
-   "home": {
-    "code": "UTAH",
-    "name": "Utah"
-   },
-   "start": "Friday 8:00 PM ET",
-   "matchup_of_the_day": true,
-   "lead_game": false,
-   "trends": [
-    {
-     "trend": "Fade small favorites (1Q Spread)",
-     "season_record": "134-96",
-     "season_pct": "58%"
-    },
-    {
-     "trend": "Back small underdogs (1Q Spread)",
-     "season_record": "167-128",
-     "season_pct": "57%"
-    },
-    {
-     "trend": "UTAH has covered the 1st quarter spread",
-     "season_record": "10-2",
-     "season_pct": "83%"
-    },
-    {
-     "trend": "TTU has gone Under the 1st quarter total",
-     "season_record": "8-4",
-     "season_pct": "67%"
-    },
-    {
-     "trend": "TTU has failed to cover the 1st half spread",
-     "season_record": "4-8",
-     "season_pct": "33%"
-    },
-    {
-     "trend": "UTAH has covered the 1st half spread",
-     "season_record": "9-3",
-     "season_pct": "75%"
-    },
-    {
-     "trend": "UTAH has gone Over the 1st half total",
-     "season_record": "8-4",
-     "season_pct": "67%"
-    }
-   ],
-   "streaks": [
-    "Utah have covered the 1st half spread 3 straight"
-   ],
-   "lines": {
-    "1Q": {
-     "moneyline": {
-      "TTU": {
-       "open": 106,
-       "now": 110,
-       "best_book": "Hard Rock Bet"
-      },
-      "UTAH": {
-       "open": -124,
-       "now": -124,
-       "best_book": "FanDuel"
-      }
-     },
-     "spread": {
-      "TTU": {
-       "open": 0.5,
-       "now": 0.5,
-       "price": -154,
-       "best_book": "DraftKings"
-      },
-      "UTAH": {
-       "open": -0.5,
-       "now": -0.5,
-       "price": 120,
-       "best_book": "DraftKings"
-      }
-     },
-     "total": {
-      "open": 13.5,
-      "now": 13.5,
-      "over": -125,
-      "under": 110,
-      "best_book_over": "DraftKings"
-     }
-    },
-    "1H": {
-     "moneyline": {
-      "TTU": {
-       "open": 114,
-       "now": 115,
-       "best_book": "Hard Rock Bet"
-      },
-      "UTAH": {
-       "open": -130,
-       "now": -130,
-       "best_book": "BetMGM"
-      }
-     },
-     "spread": {
-      "TTU": {
-       "open": 1.5,
-       "now": 0.5,
-       "price": -108,
-       "best_book": "BetMGM"
-      },
-      "UTAH": {
-       "open": -1.5,
-       "now": -0.5,
-       "price": -110,
-       "best_book": "BetMGM"
-      }
-     },
-     "total": {
-      "open": 30.5,
-      "now": 30.5,
-      "over": -115,
-      "under": 106,
-      "best_book_over": "Hard Rock Bet"
-     }
-    }
-   },
-   "window": "Friday"
-  },
-  {
-   "id": "401869542",
-   "matchup": "San Diego State at Boise State",
-   "away": {
-    "code": "SDSU",
-    "name": "San Diego State"
-   },
-   "home": {
-    "code": "BOIS",
-    "name": "Boise State"
-   },
-   "start": "Friday 8:00 PM ET",
-   "matchup_of_the_day": false,
-   "lead_game": false,
-   "trends": [
-    {
-     "trend": "SDSU has failed to cover the 1st quarter spread",
-     "season_record": "4-8",
-     "season_pct": "33%"
-    },
-    {
-     "trend": "BOIS has covered the 1st quarter spread",
-     "season_record": "8-4",
-     "season_pct": "67%"
-    },
-    {
-     "trend": "BOIS has gone Over the 1st half total",
-     "season_record": "8-4",
-     "season_pct": "67%"
-    }
-   ],
-   "streaks": [
-    "San Diego State 1st halves have gone Under 3 straight"
-   ],
-   "lines": {
-    "1Q": {
-     "moneyline": {
-      "SDSU": {
-       "open": 280,
-       "now": 300,
-       "best_book": "Hard Rock Bet"
-      },
-      "BOIS": {
-       "open": -325,
-       "now": -325,
-       "best_book": "BetMGM"
-      }
-     },
-     "spread": {
-      "SDSU": {
-       "open": 4.5,
-       "now": 4.5,
-       "price": -115,
-       "best_book": "Hard Rock Bet"
-      },
-      "BOIS": {
-       "open": -4.5,
-       "now": -4.5,
-       "price": 100,
-       "best_book": "DraftKings"
-      }
-     },
-     "total": {
-      "open": 13.5,
-      "now": 13.5,
-      "over": -115,
-      "under": -102,
-      "best_book_over": "DraftKings"
-     }
-    },
-    "1H": {
-     "moneyline": {
-      "SDSU": {
-       "open": 410,
-       "now": 410,
-       "best_book": "FanDuel"
-      },
-      "BOIS": {
-       "open": -450,
-       "now": -450,
-       "best_book": "BetMGM"
-      }
-     },
-     "spread": {
-      "SDSU": {
-       "open": 9.5,
-       "now": 9.5,
-       "price": 110,
-       "best_book": "Bally Bet"
-      },
-      "BOIS": {
-       "open": -9.5,
-       "now": -9.5,
-       "price": -112,
-       "best_book": "BetMGM"
-      }
-     },
-     "total": {
-      "open": 30.5,
-      "now": 30.5,
-      "over": -105,
-      "under": -112,
-      "best_book_over": "FanDuel"
-     }
-    }
-   },
-   "window": "Friday"
-  },
-  {
-   "id": "401874049",
-   "matchup": "North Dakota State at New Mexico",
-   "away": {
-    "code": "NDSU",
-    "name": "North Dakota State"
-   },
-   "home": {
-    "code": "UNM",
-    "name": "New Mexico"
-   },
-   "start": "Friday 9:00 PM ET",
-   "matchup_of_the_day": false,
-   "lead_game": false,
-   "trends": [
-    {
-     "trend": "UNM has covered the 1st quarter spread",
-     "season_record": "9-3",
-     "season_pct": "75%"
-    },
-    {
-     "trend": "NDSU has gone Under the 1st quarter total",
-     "season_record": "8-4",
-     "season_pct": "67%"
-    },
-    {
-     "trend": "UNM has covered the 1st half spread",
-     "season_record": "9-3",
-     "season_pct": "75%"
-    },
-    {
-     "trend": "UNM has gone Under the 1st half total",
-     "season_record": "8-4",
-     "season_pct": "67%"
-    }
-   ],
-   "streaks": [
-    "North Dakota State have covered the 1st quarter spread 3 straight",
-    "New Mexico have covered the 1st quarter spread 4 straight"
-   ],
-   "lines": {
-    "1Q": {
-     "moneyline": {
-      "NDSU": {
-       "open": 158,
-       "now": 152,
-       "best_book": "FanDuel"
-      },
-      "UNM": {
-       "open": -180,
-       "now": -180,
-       "best_book": "DraftKings"
-      }
-     },
-     "spread": {
-      "NDSU": {
-       "open": 0.5,
-       "now": 0.5,
-       "price": -114,
-       "best_book": "Bally Bet"
-      },
-      "UNM": {
-       "open": -0.5,
-       "now": -0.5,
-       "price": 105,
-       "best_book": "DraftKings"
-      }
-     },
-     "total": {
-      "open": 7.5,
-      "now": 7.5,
-      "over": 124,
-      "under": -128,
-      "best_book_over": "DraftKings"
-     }
-    },
-    "1H": {
-     "moneyline": {
-      "NDSU": {
-       "open": 192,
-       "now": 180,
-       "best_book": "DraftKings"
-      },
-      "UNM": {
-       "open": -225,
-       "now": -210,
-       "best_book": "BetMGM"
-      }
-     },
-     "spread": {
-      "NDSU": {
-       "open": 3.5,
-       "now": 3.5,
-       "price": -103,
-       "best_book": "Bally Bet"
-      },
-      "UNM": {
-       "open": -3.5,
-       "now": -3.5,
-       "price": -112,
-       "best_book": "DraftKings"
-      }
-     },
-     "total": {
-      "open": 20.5,
-      "now": 19.5,
-      "over": -129,
-      "under": 105,
-      "best_book_over": "Caesars"
-     }
-    }
-   },
-   "window": "Friday"
-  },
   {
    "id": "401858318",
    "matchup": "Wake Forest at Miami",
@@ -629,11 +61,11 @@
       "WAKE": {
        "open": 114,
        "now": 115,
-       "best_book": "BetMGM"
+       "best_book": "Hard Rock Bet"
       },
       "MIA": {
        "open": -132,
-       "now": -132,
+       "now": -124,
        "best_book": "FanDuel"
       }
      },
@@ -641,56 +73,56 @@
       "WAKE": {
        "open": 0.5,
        "now": 0.5,
-       "price": -140,
+       "price": -145,
        "best_book": "DraftKings"
       },
       "MIA": {
        "open": -0.5,
        "now": -0.5,
-       "price": 115,
-       "best_book": "Hard Rock Bet"
+       "price": 120,
+       "best_book": "theScore Bet"
       }
      },
      "total": {
       "open": 13.5,
-      "now": 13.5,
-      "over": -108,
-      "under": -112,
-      "best_book_over": "FanDuel"
+      "now": 12.5,
+      "over": -115,
+      "under": -105,
+      "best_book_over": "DraftKings"
      }
     },
     "1H": {
      "moneyline": {
       "WAKE": {
        "open": 124,
-       "now": 126,
-       "best_book": "FanDuel"
+       "now": 124,
+       "best_book": "DraftKings"
       },
       "MIA": {
        "open": -135,
-       "now": -140,
-       "best_book": "Hard Rock Bet"
+       "now": -135,
+       "best_book": "BetMGM"
       }
      },
      "spread": {
       "WAKE": {
        "open": 2.5,
-       "now": 2.5,
+       "now": 1.5,
        "price": -108,
-       "best_book": "FanDuel"
+       "best_book": "DraftKings"
       },
       "MIA": {
        "open": -2.5,
-       "now": -2.5,
-       "price": -110,
-       "best_book": "DraftKings"
+       "now": -1.5,
+       "price": -106,
+       "best_book": "FanDuel"
       }
      },
      "total": {
       "open": 29.5,
-      "now": 29.5,
-      "over": -115,
-      "under": -105,
+      "now": 28.5,
+      "over": -110,
+      "under": -108,
       "best_book_over": "DraftKings"
      }
     }
@@ -738,47 +170,47 @@
      "moneyline": {
       "TOL": {
        "open": -186,
-       "now": -188,
+       "now": -200,
        "best_book": "DraftKings"
       },
       "BUFF": {
        "open": 158,
-       "now": 162,
+       "now": 170,
        "best_book": "FanDuel"
       }
      },
      "spread": {
       "TOL": {
-       "open": -1.5,
+       "open": -0.5,
        "now": -1.5,
-       "price": -110,
-       "best_book": "FanDuel"
+       "price": -112,
+       "best_book": "BetMGM"
       },
       "BUFF": {
-       "open": 1.5,
+       "open": 0.5,
        "now": 1.5,
-       "price": -110,
-       "best_book": "FanDuel"
+       "price": -112,
+       "best_book": "BetMGM"
       }
      },
      "total": {
       "open": 10.5,
-      "now": 10.5,
-      "over": 132,
-      "under": -146,
-      "best_book_over": "Bally Bet"
+      "now": 9.5,
+      "over": -125,
+      "under": 115,
+      "best_book_over": "Hard Rock Bet"
      }
     },
     "1H": {
      "moneyline": {
       "TOL": {
        "open": -210,
-       "now": -210,
+       "now": -225,
        "best_book": "BetMGM"
       },
       "BUFF": {
        "open": 190,
-       "now": 186,
+       "now": 192,
        "best_book": "FanDuel"
       }
      },
@@ -786,21 +218,21 @@
       "TOL": {
        "open": -4.5,
        "now": -4.5,
-       "price": 100,
+       "price": -102,
        "best_book": "DraftKings"
       },
       "BUFF": {
        "open": 4.5,
        "now": 4.5,
-       "price": -120,
-       "best_book": "DraftKings"
+       "price": -109,
+       "best_book": "BetRivers"
       }
      },
      "total": {
       "open": 24.5,
       "now": 24.5,
-      "over": 100,
-      "under": -115,
+      "over": 105,
+      "under": -120,
       "best_book_over": "DraftKings"
      }
     }
@@ -850,31 +282,31 @@
        "best_book": "Hard Rock Bet"
       },
       "UGA": {
-       "open": -220,
-       "now": -210,
-       "best_book": "DraftKings"
+       "open": -218,
+       "now": -205,
+       "best_book": "FanDuel"
       }
      },
      "spread": {
       "TEX": {
        "open": 2.5,
        "now": 2.5,
-       "price": 100,
+       "price": -105,
        "best_book": "Hard Rock Bet"
       },
       "UGA": {
        "open": -2.5,
        "now": -2.5,
-       "price": -118,
-       "best_book": "FanDuel"
+       "price": -115,
+       "best_book": "theScore Bet"
       }
      },
      "total": {
       "open": 9.5,
-      "now": 9.5,
-      "over": -115,
-      "under": 100,
-      "best_book_over": "DraftKings"
+      "now": 7.5,
+      "over": 100,
+      "under": -112,
+      "best_book_over": "Hard Rock Bet"
      }
     },
     "1H": {
@@ -886,15 +318,15 @@
       },
       "UGA": {
        "open": -235,
-       "now": -250,
-       "best_book": "DraftKings"
+       "now": -235,
+       "best_book": "BetMGM"
       }
      },
      "spread": {
       "TEX": {
        "open": 5.5,
        "now": 5.5,
-       "price": -106,
+       "price": -110,
        "best_book": "FanDuel"
       },
       "UGA": {
@@ -906,10 +338,10 @@
      },
      "total": {
       "open": 23.5,
-      "now": 23.5,
-      "over": -102,
-      "under": -118,
-      "best_book_over": "BetMGM"
+      "now": 22.5,
+      "over": -108,
+      "under": -102,
+      "best_book_over": "DraftKings"
      }
     }
    },
@@ -931,6 +363,16 @@
    "lead_game": false,
    "trends": [
     {
+     "trend": "Fade small favorites (1Q Spread)",
+     "season_record": "134-96",
+     "season_pct": "58%"
+    },
+    {
+     "trend": "Back small underdogs (1Q Spread)",
+     "season_record": "167-128",
+     "season_pct": "57%"
+    },
+    {
      "trend": "UTSA has gone Over the 1st half total",
      "season_record": "8-4",
      "season_pct": "67%"
@@ -944,69 +386,69 @@
      "moneyline": {
       "UNT": {
        "open": 166,
-       "now": 164,
-       "best_book": "FanDuel"
+       "now": 130,
+       "best_book": "Bally Bet"
       },
       "UTSA": {
-       "open": -196,
-       "now": -196,
+       "open": -180,
+       "now": -138,
        "best_book": "FanDuel"
       }
      },
      "spread": {
       "UNT": {
        "open": 0.5,
-       "now": 1.5,
-       "price": -110,
-       "best_book": "FanDuel"
+       "now": 0.5,
+       "price": -135,
+       "best_book": "DraftKings"
       },
       "UTSA": {
        "open": -0.5,
-       "now": -1.5,
-       "price": -110,
-       "best_book": "FanDuel"
+       "now": -0.5,
+       "price": 110,
+       "best_book": "Hard Rock Bet"
       }
      },
      "total": {
       "open": 10.5,
-      "now": 10.5,
-      "over": 100,
-      "under": -120,
-      "best_book_over": "DraftKings"
+      "now": 13.5,
+      "over": -108,
+      "under": -106,
+      "best_book_over": "BetMGM"
      }
     },
     "1H": {
      "moneyline": {
       "UNT": {
        "open": 200,
-       "now": 210,
-       "best_book": "DraftKings"
+       "now": 150,
+       "best_book": "BetRivers"
       },
       "UTSA": {
        "open": -225,
-       "now": -225,
+       "now": -165,
        "best_book": "BetMGM"
       }
      },
      "spread": {
       "UNT": {
        "open": 4.5,
-       "now": 4.5,
+       "now": 3.5,
        "price": -110,
-       "best_book": "DraftKings"
+       "best_book": "Hard Rock Bet"
       },
       "UTSA": {
        "open": -4.5,
-       "now": -4.5,
-       "price": -106,
-       "best_book": "FanDuel"
+       "now": -3.5,
+       "price": 100,
+       "best_book": "BetMGM"
       }
      },
      "total": {
       "open": 27.5,
-      "now": 27.5,
-      "over": 100,
-      "under": -120,
+      "now": 28.5,
+      "over": -102,
+      "under": -118,
       "best_book_over": "DraftKings"
      }
     }
@@ -1015,18 +457,18 @@
   },
   {
    "id": "401869534",
-   "matchup": "Indiana at UCLA",
+   "matchup": "UCLA at Indiana",
    "away": {
-    "code": "IU",
-    "name": "Indiana"
-   },
-   "home": {
     "code": "UCLA",
     "name": "UCLA"
    },
+   "home": {
+    "code": "IU",
+    "name": "Indiana"
+   },
    "start": "Saturday 8:00 PM ET",
    "matchup_of_the_day": false,
-   "lead_game": false,
+   "lead_game": true,
    "trends": [
     {
      "trend": "IU has failed to cover the 1st half spread",
@@ -1034,14 +476,14 @@
      "season_pct": "33%"
     },
     {
-     "trend": "IU has gone Under the 1st half total",
-     "season_record": "11-1",
-     "season_pct": "92%"
-    },
-    {
      "trend": "UCLA has gone Under the 1st half total",
      "season_record": "8-4",
      "season_pct": "67%"
+    },
+    {
+     "trend": "IU has gone Under the 1st half total",
+     "season_record": "11-1",
+     "season_pct": "92%"
     }
    ],
    "streaks": [
@@ -1050,158 +492,84 @@
    "lines": {
     "1Q": {
      "moneyline": {
-      "IU": {
-       "open": -325,
-       "now": -325,
-       "best_book": "BetMGM"
-      },
       "UCLA": {
        "open": 270,
        "now": 270,
+       "best_book": "DraftKings"
+      },
+      "IU": {
+       "open": -310,
+       "now": -320,
        "best_book": "FanDuel"
       }
      },
      "spread": {
+      "UCLA": {
+       "open": 3.5,
+       "now": 3.5,
+       "price": -120,
+       "best_book": "Hard Rock Bet"
+      },
       "IU": {
        "open": -3.5,
        "now": -3.5,
        "price": 100,
-       "best_book": "FanDuel"
-      },
-      "UCLA": {
-       "open": 3.5,
-       "now": 3.5,
-       "price": -122,
        "best_book": "FanDuel"
       }
      },
      "total": {
       "open": 7.5,
       "now": 7.5,
-      "over": 115,
-      "under": -128,
+      "over": 120,
+      "under": -124,
       "best_book_over": "Fanatics"
      }
     },
     "1H": {
      "moneyline": {
-      "IU": {
-       "open": -450,
-       "now": -450,
+      "UCLA": {
+       "open": 380,
+       "now": 400,
        "best_book": "Hard Rock Bet"
       },
-      "UCLA": {
-       "open": 370,
-       "now": 375,
-       "best_book": "BetMGM"
+      "IU": {
+       "open": -455,
+       "now": -455,
+       "best_book": "DraftKings"
       }
      },
      "spread": {
-      "IU": {
-       "open": -7.5,
-       "now": -7.5,
-       "price": -105,
-       "best_book": "FanDuel"
-      },
       "UCLA": {
        "open": 7.5,
        "now": 7.5,
-       "price": -112,
-       "best_book": "BetMGM"
+       "price": -118,
+       "best_book": "DraftKings"
+      },
+      "IU": {
+       "open": -7.5,
+       "now": -7.5,
+       "price": -102,
+       "best_book": "DraftKings"
       }
      },
      "total": {
-      "open": 20.5,
+      "open": 19.5,
       "now": 19.5,
-      "over": -120,
-      "under": 103,
-      "best_book_over": "BetMGM"
+      "over": -118,
+      "under": 100,
+      "best_book_over": "DraftKings"
      }
     }
    },
-   "window": "Saturday"
+   "window": "Saturday",
+   "headline_trend": {
+    "trend": "IU has gone Under the 1st half total",
+    "card": "IU UNDER 1H TOTAL · 11 OF 12"
+   }
   }
  ],
  "trends_page": "/college-football/trends/",
  "teams": {
-  "BOIS": {
-   "name": "Boise State",
-   "rates": [
-    {
-     "rate": "covered the 1Q spread",
-     "this season": {
-      "record": "8-4",
-      "pct": "67%",
-      "games": 12
-     },
-     "as favorites": {
-      "record": "7-4",
-      "pct": "64%",
-      "games": 11
-     }
-    },
-    {
-     "rate": "went Over the 1Q total",
-     "this season": {
-      "record": "6-6",
-      "pct": "50%",
-      "games": 12
-     },
-     "as favorites": {
-      "record": "6-5",
-      "pct": "55%",
-      "games": 11
-     }
-    },
-    {
-     "rate": "won the 1Q",
-     "this season": {
-      "record": "8-2",
-      "pct": "80%",
-      "games": 10
-     }
-    },
-    {
-     "rate": "covered the 1H spread",
-     "this season": {
-      "record": "7-5",
-      "pct": "58%",
-      "games": 12
-     },
-     "as favorites": {
-      "record": "6-5",
-      "pct": "55%",
-      "games": 11
-     }
-    },
-    {
-     "rate": "went Over the 1H total",
-     "this season": {
-      "record": "8-4",
-      "pct": "67%",
-      "games": 12
-     },
-     "as favorites": {
-      "record": "7-4",
-      "pct": "64%",
-      "games": 11
-     }
-    },
-    {
-     "rate": "won the 1H",
-     "this season": {
-      "record": "11-1",
-      "pct": "92%",
-      "games": 12
-     },
-     "as favorites": {
-      "record": "10-1",
-      "pct": "91%",
-      "games": 11
-     }
-    }
-   ]
-  },
   "BUFF": {
    "name": "Buffalo",
    "rates": [
@@ -1317,59 +685,6 @@
     }
    ]
   },
-  "GASO": {
-   "name": "Georgia Southern",
-   "rates": [
-    {
-     "rate": "covered the 1Q spread",
-     "this season": {
-      "record": "7-5",
-      "pct": "58%",
-      "games": 12
-     }
-    },
-    {
-     "rate": "went Over the 1Q total",
-     "this season": {
-      "record": "6-6",
-      "pct": "50%",
-      "games": 12
-     }
-    },
-    {
-     "rate": "won the 1Q",
-     "this season": {
-      "record": "7-3",
-      "pct": "70%",
-      "games": 10
-     }
-    },
-    {
-     "rate": "covered the 1H spread",
-     "this season": {
-      "record": "11-1",
-      "pct": "92%",
-      "games": 12
-     }
-    },
-    {
-     "rate": "went Over the 1H total",
-     "this season": {
-      "record": "6-6",
-      "pct": "50%",
-      "games": 12
-     }
-    },
-    {
-     "rate": "won the 1H",
-     "this season": {
-      "record": "10-2",
-      "pct": "83%",
-      "games": 12
-     }
-    }
-   ]
-  },
   "IU": {
    "name": "Indiana",
    "rates": [
@@ -1431,179 +746,6 @@
       "record": "7-3",
       "pct": "70%",
       "games": 10
-     }
-    }
-   ]
-  },
-  "JXST": {
-   "name": "Jacksonville State",
-   "rates": [
-    {
-     "rate": "covered the 1Q spread",
-     "this season": {
-      "record": "6-6",
-      "pct": "50%",
-      "games": 12
-     }
-    },
-    {
-     "rate": "went Over the 1Q total",
-     "this season": {
-      "record": "4-8",
-      "pct": "33%",
-      "games": 12
-     }
-    },
-    {
-     "rate": "covered the 1H spread",
-     "this season": {
-      "record": "5-7",
-      "pct": "42%",
-      "games": 12
-     }
-    },
-    {
-     "rate": "went Over the 1H total",
-     "this season": {
-      "record": "7-5",
-      "pct": "58%",
-      "games": 12
-     }
-    },
-    {
-     "rate": "won the 1H",
-     "this season": {
-      "record": "7-4",
-      "pct": "64%",
-      "games": 11
-     }
-    }
-   ]
-  },
-  "LIB": {
-   "name": "Liberty",
-   "rates": [
-    {
-     "rate": "covered the 1Q spread",
-     "this season": {
-      "record": "9-3",
-      "pct": "75%",
-      "games": 12
-     },
-     "as favorites": {
-      "record": "9-2",
-      "pct": "82%",
-      "games": 11
-     }
-    },
-    {
-     "rate": "went Over the 1Q total",
-     "this season": {
-      "record": "7-5",
-      "pct": "58%",
-      "games": 12
-     },
-     "as favorites": {
-      "record": "7-4",
-      "pct": "64%",
-      "games": 11
-     }
-    },
-    {
-     "rate": "won the 1Q",
-     "this season": {
-      "record": "9-2",
-      "pct": "82%",
-      "games": 11
-     },
-     "as favorites": {
-      "record": "9-1",
-      "pct": "90%",
-      "games": 10
-     }
-    },
-    {
-     "rate": "covered the 1H spread",
-     "this season": {
-      "record": "6-6",
-      "pct": "50%",
-      "games": 12
-     },
-     "as favorites": {
-      "record": "6-5",
-      "pct": "55%",
-      "games": 11
-     }
-    },
-    {
-     "rate": "went Over the 1H total",
-     "this season": {
-      "record": "6-6",
-      "pct": "50%",
-      "games": 12
-     },
-     "as favorites": {
-      "record": "6-5",
-      "pct": "55%",
-      "games": 11
-     }
-    },
-    {
-     "rate": "won the 1H",
-     "this season": {
-      "record": "9-3",
-      "pct": "75%",
-      "games": 12
-     },
-     "as favorites": {
-      "record": "9-2",
-      "pct": "82%",
-      "games": 11
-     }
-    }
-   ]
-  },
-  "LT": {
-   "name": "Louisiana Tech",
-   "rates": [
-    {
-     "rate": "covered the 1Q spread",
-     "this season": {
-      "record": "7-5",
-      "pct": "58%",
-      "games": 12
-     }
-    },
-    {
-     "rate": "went Over the 1Q total",
-     "this season": {
-      "record": "7-5",
-      "pct": "58%",
-      "games": 12
-     }
-    },
-    {
-     "rate": "covered the 1H spread",
-     "this season": {
-      "record": "9-3",
-      "pct": "75%",
-      "games": 12
-     }
-    },
-    {
-     "rate": "went Over the 1H total",
-     "this season": {
-      "record": "6-6",
-      "pct": "50%",
-      "games": 12
-     }
-    },
-    {
-     "rate": "won the 1H",
-     "this season": {
-      "record": "8-3",
-      "pct": "73%",
-      "games": 11
      }
     }
    ]
@@ -1686,162 +828,6 @@
     }
    ]
   },
-  "UNM": {
-   "name": "New Mexico",
-   "rates": [
-    {
-     "rate": "covered the 1Q spread",
-     "this season": {
-      "record": "9-3",
-      "pct": "75%",
-      "games": 12
-     },
-     "as favorites": {
-      "record": "8-3",
-      "pct": "73%",
-      "games": 11
-     }
-    },
-    {
-     "rate": "went Over the 1Q total",
-     "this season": {
-      "record": "7-5",
-      "pct": "58%",
-      "games": 12
-     },
-     "as favorites": {
-      "record": "7-4",
-      "pct": "64%",
-      "games": 11
-     }
-    },
-    {
-     "rate": "won the 1Q",
-     "this season": {
-      "record": "8-2",
-      "pct": "80%",
-      "games": 10
-     },
-     "as favorites": {
-      "record": "8-2",
-      "pct": "80%",
-      "games": 10
-     }
-    },
-    {
-     "rate": "covered the 1H spread",
-     "this season": {
-      "record": "9-3",
-      "pct": "75%",
-      "games": 12
-     },
-     "as favorites": {
-      "record": "8-3",
-      "pct": "73%",
-      "games": 11
-     }
-    },
-    {
-     "rate": "went Over the 1H total",
-     "this season": {
-      "record": "4-8",
-      "pct": "33%",
-      "games": 12
-     },
-     "as favorites": {
-      "record": "4-7",
-      "pct": "36%",
-      "games": 11
-     }
-    },
-    {
-     "rate": "won the 1H",
-     "this season": {
-      "record": "10-2",
-      "pct": "83%",
-      "games": 12
-     },
-     "as favorites": {
-      "record": "10-1",
-      "pct": "91%",
-      "games": 11
-     }
-    }
-   ]
-  },
-  "NDSU": {
-   "name": "North Dakota State",
-   "rates": [
-    {
-     "rate": "covered the 1Q spread",
-     "this season": {
-      "record": "6-6",
-      "pct": "50%",
-      "games": 12
-     },
-     "as favorites": {
-      "record": "6-5",
-      "pct": "55%",
-      "games": 11
-     }
-    },
-    {
-     "rate": "went Over the 1Q total",
-     "this season": {
-      "record": "4-8",
-      "pct": "33%",
-      "games": 12
-     },
-     "as favorites": {
-      "record": "3-8",
-      "pct": "27%",
-      "games": 11
-     }
-    },
-    {
-     "rate": "won the 1Q",
-     "this season": {
-      "record": "7-3",
-      "pct": "70%",
-      "games": 10
-     }
-    },
-    {
-     "rate": "covered the 1H spread",
-     "this season": {
-      "record": "7-5",
-      "pct": "58%",
-      "games": 12
-     },
-     "as favorites": {
-      "record": "7-4",
-      "pct": "64%",
-      "games": 11
-     }
-    },
-    {
-     "rate": "went Over the 1H total",
-     "this season": {
-      "record": "6-6",
-      "pct": "50%",
-      "games": 12
-     },
-     "as favorites": {
-      "record": "6-5",
-      "pct": "55%",
-      "games": 11
-     }
-    },
-    {
-     "rate": "won the 1H",
-     "this season": {
-      "record": "9-1",
-      "pct": "90%",
-      "games": 10
-     }
-    }
-   ]
-  },
   "UNT": {
    "name": "North Texas",
    "rates": [
@@ -1883,51 +869,6 @@
       "record": "5-7",
       "pct": "42%",
       "games": 12
-     }
-    }
-   ]
-  },
-  "SDSU": {
-   "name": "San Diego State",
-   "rates": [
-    {
-     "rate": "covered the 1Q spread",
-     "this season": {
-      "record": "4-8",
-      "pct": "33%",
-      "games": 12
-     }
-    },
-    {
-     "rate": "went Over the 1Q total",
-     "this season": {
-      "record": "7-5",
-      "pct": "58%",
-      "games": 12
-     }
-    },
-    {
-     "rate": "covered the 1H spread",
-     "this season": {
-      "record": "6-6",
-      "pct": "50%",
-      "games": 12
-     }
-    },
-    {
-     "rate": "went Over the 1H total",
-     "this season": {
-      "record": "5-7",
-      "pct": "42%",
-      "games": 12
-     }
-    },
-    {
-     "rate": "won the 1H",
-     "this season": {
-      "record": "4-7",
-      "pct": "36%",
-      "games": 11
      }
     }
    ]
@@ -2010,89 +951,6 @@
      "as favorites": {
       "record": "9-1",
       "pct": "90%",
-      "games": 10
-     }
-    }
-   ]
-  },
-  "TTU": {
-   "name": "Texas Tech",
-   "rates": [
-    {
-     "rate": "covered the 1Q spread",
-     "this season": {
-      "record": "5-7",
-      "pct": "42%",
-      "games": 12
-     },
-     "as favorites": {
-      "record": "4-7",
-      "pct": "36%",
-      "games": 11
-     }
-    },
-    {
-     "rate": "went Over the 1Q total",
-     "this season": {
-      "record": "4-8",
-      "pct": "33%",
-      "games": 12
-     },
-     "as favorites": {
-      "record": "3-8",
-      "pct": "27%",
-      "games": 11
-     }
-    },
-    {
-     "rate": "won the 1Q",
-     "this season": {
-      "record": "7-4",
-      "pct": "64%",
-      "games": 11
-     },
-     "as favorites": {
-      "record": "6-4",
-      "pct": "60%",
-      "games": 10
-     }
-    },
-    {
-     "rate": "covered the 1H spread",
-     "this season": {
-      "record": "4-8",
-      "pct": "33%",
-      "games": 12
-     },
-     "as favorites": {
-      "record": "3-8",
-      "pct": "27%",
-      "games": 11
-     }
-    },
-    {
-     "rate": "went Over the 1H total",
-     "this season": {
-      "record": "7-5",
-      "pct": "58%",
-      "games": 12
-     },
-     "as favorites": {
-      "record": "6-5",
-      "pct": "55%",
-      "games": 11
-     }
-    },
-    {
-     "rate": "won the 1H",
-     "this season": {
-      "record": "7-4",
-      "pct": "64%",
-      "games": 11
-     },
-     "as favorites": {
-      "record": "6-4",
-      "pct": "60%",
       "games": 10
      }
     }
@@ -2238,89 +1096,6 @@
     }
    ]
   },
-  "UTAH": {
-   "name": "Utah",
-   "rates": [
-    {
-     "rate": "covered the 1Q spread",
-     "this season": {
-      "record": "10-2",
-      "pct": "83%",
-      "games": 12
-     },
-     "as favorites": {
-      "record": "10-2",
-      "pct": "83%",
-      "games": 12
-     }
-    },
-    {
-     "rate": "went Over the 1Q total",
-     "this season": {
-      "record": "7-5",
-      "pct": "58%",
-      "games": 12
-     },
-     "as favorites": {
-      "record": "7-5",
-      "pct": "58%",
-      "games": 12
-     }
-    },
-    {
-     "rate": "won the 1Q",
-     "this season": {
-      "record": "10-1",
-      "pct": "91%",
-      "games": 11
-     },
-     "as favorites": {
-      "record": "10-1",
-      "pct": "91%",
-      "games": 11
-     }
-    },
-    {
-     "rate": "covered the 1H spread",
-     "this season": {
-      "record": "9-3",
-      "pct": "75%",
-      "games": 12
-     },
-     "as favorites": {
-      "record": "9-3",
-      "pct": "75%",
-      "games": 12
-     }
-    },
-    {
-     "rate": "went Over the 1H total",
-     "this season": {
-      "record": "8-4",
-      "pct": "67%",
-      "games": 12
-     },
-     "as favorites": {
-      "record": "8-4",
-      "pct": "67%",
-      "games": 12
-     }
-    },
-    {
-     "rate": "won the 1H",
-     "this season": {
-      "record": "10-2",
-      "pct": "83%",
-      "games": 12
-     },
-     "as favorites": {
-      "record": "10-2",
-      "pct": "83%",
-      "games": 12
-     }
-    }
-   ]
-  },
   "UTSA": {
    "name": "UTSA",
    "rates": [
@@ -2428,14 +1203,10 @@
    "pct": "81%",
    "games": 607,
    "fits_tonight": [
-    "Jacksonville State at Liberty",
-    "Louisiana Tech at Georgia Southern",
-    "Texas Tech at Utah",
-    "San Diego State at Boise State",
-    "North Dakota State at New Mexico",
     "Wake Forest at Miami",
     "Texas at Georgia",
-    "North Texas at UTSA"
+    "North Texas at UTSA",
+    "UCLA at Indiana"
    ]
   },
   {
@@ -2445,13 +1216,9 @@
    "pct": "81%",
    "games": 476,
    "fits_tonight": [
-    "Jacksonville State at Liberty",
-    "San Diego State at Boise State",
-    "North Dakota State at New Mexico",
     "Toledo at Buffalo",
     "Texas at Georgia",
-    "North Texas at UTSA",
-    "Indiana at UCLA"
+    "UCLA at Indiana"
    ]
   },
   {
@@ -2461,13 +1228,9 @@
    "pct": "79%",
    "games": 529,
    "fits_tonight": [
-    "Jacksonville State at Liberty",
-    "San Diego State at Boise State",
-    "North Dakota State at New Mexico",
     "Toledo at Buffalo",
     "Texas at Georgia",
-    "North Texas at UTSA",
-    "Indiana at UCLA"
+    "UCLA at Indiana"
    ]
   },
   {
@@ -2477,8 +1240,7 @@
    "pct": "71%",
    "games": 284,
    "fits_tonight": [
-    "Toledo at Buffalo",
-    "Indiana at UCLA"
+    "Toledo at Buffalo"
    ]
   },
   {
@@ -2488,8 +1250,7 @@
    "pct": "66%",
    "games": 222,
    "fits_tonight": [
-    "Toledo at Buffalo",
-    "Indiana at UCLA"
+    "Toledo at Buffalo"
    ]
   },
   {
@@ -2499,8 +1260,7 @@
    "pct": "64%",
    "games": 218,
    "fits_tonight": [
-    "Louisiana Tech at Georgia Southern",
-    "Indiana at UCLA"
+    "UCLA at Indiana"
    ]
   },
   {
@@ -2510,8 +1270,7 @@
    "pct": "60%",
    "games": 167,
    "fits_tonight": [
-    "Louisiana Tech at Georgia Southern",
-    "Texas Tech at Utah"
+    "Wake Forest at Miami"
    ]
   },
   {
@@ -2521,20 +1280,7 @@
    "pct": "60%",
    "games": 152,
    "fits_tonight": [
-    "Louisiana Tech at Georgia Southern",
-    "Texas Tech at Utah",
     "Wake Forest at Miami"
-   ]
-  },
-  {
-   "trend": "Back small favorites",
-   "market": "Game ML",
-   "record": "84-57",
-   "pct": "60%",
-   "games": 141,
-   "fits_tonight": [
-    "Louisiana Tech at Georgia Southern",
-    "Texas Tech at Utah"
    ]
   },
   {
@@ -2544,9 +1290,7 @@
    "pct": "59%",
    "games": 345,
    "fits_tonight": [
-    "Louisiana Tech at Georgia Southern",
-    "San Diego State at Boise State",
-    "Indiana at UCLA"
+    "UCLA at Indiana"
    ]
   },
   {
@@ -2556,9 +1300,8 @@
    "pct": "59%",
    "games": 200,
    "fits_tonight": [
-    "Louisiana Tech at Georgia Southern",
-    "Texas Tech at Utah",
-    "Wake Forest at Miami"
+    "Wake Forest at Miami",
+    "North Texas at UTSA"
    ]
   },
   {
@@ -2568,9 +1311,8 @@
    "pct": "58%",
    "games": 230,
    "fits_tonight": [
-    "Louisiana Tech at Georgia Southern",
-    "Texas Tech at Utah",
-    "Wake Forest at Miami"
+    "Wake Forest at Miami",
+    "North Texas at UTSA"
    ]
   },
   {
@@ -2580,9 +1322,8 @@
    "pct": "57%",
    "games": 295,
    "fits_tonight": [
-    "Louisiana Tech at Georgia Southern",
-    "Texas Tech at Utah",
-    "Wake Forest at Miami"
+    "Wake Forest at Miami",
+    "North Texas at UTSA"
    ]
   }
  ],
@@ -2598,7 +1339,7 @@
    "sport": "ncaaf",
    "number": "81%",
    "line": "Back home favorites · Game ML · 493-114",
-   "text": "Back home favorites 493-114 this season; tonight it fits Jacksonville State at Liberty and 7 more games.",
+   "text": "Back home favorites 493-114 this season; tonight it fits Wake Forest at Miami and 3 more games.",
    "id": "home_fav:game:ml:back"
   }
  },
