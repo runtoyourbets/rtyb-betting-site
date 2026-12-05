@@ -3628,6 +3628,11 @@
    "agree": 3,
    "align": "Aligned",
    "away": "western-michigan-broncos",
+   "close": {
+    "line": null,
+    "price": 105
+   },
+   "clv": -0.036,
    "date": "2026-12-05",
    "evidence": [
     "E4",
@@ -3728,6 +3733,12 @@
    "agree": 3,
    "align": "Aligned",
    "away": "richmond-spiders",
+   "close": {
+    "line": 136.5,
+    "price": -110
+   },
+   "clv": 0.0238,
+   "clv_line": -4.0,
    "date": "2026-12-05",
    "evidence": [
     "E1",
@@ -4686,6 +4697,12 @@
    "agree": 3,
    "align": "Aligned",
    "away": "radford-highlanders",
+   "close": {
+    "line": 68.5,
+    "price": -110
+   },
+   "clv": -0.0111,
+   "clv_line": 0.0,
    "date": "2026-12-05",
    "evidence": [
     "E4",
@@ -4730,6 +4747,12 @@
    "agree": 5,
    "align": "Mixed",
    "away": "tcu-horned-frogs",
+   "close": {
+    "line": 71.5,
+    "price": -111
+   },
+   "clv": 0.0023,
+   "clv_line": -1.0,
    "date": "2026-12-05",
    "evidence": [
     "E1",
@@ -4778,6 +4801,12 @@
    "agree": 5,
    "align": "Mixed",
    "away": "tcu-horned-frogs",
+   "close": {
+    "line": 153.0,
+    "price": -110
+   },
+   "clv": 0.0116,
+   "clv_line": 0.5,
    "date": "2026-12-05",
    "evidence": [
     "E1",
@@ -4982,6 +5011,12 @@
    "agree": 3,
    "align": "Aligned",
    "away": "cornell-big-red",
+   "close": {
+    "line": 157.5,
+    "price": -110
+   },
+   "clv": 0.0238,
+   "clv_line": -3.0,
    "date": "2026-12-05",
    "evidence": [
     "E4",
@@ -5080,6 +5115,12 @@
    "agree": 6,
    "align": "Aligned",
    "away": "st-thomas-tommies",
+   "close": {
+    "line": 145.5,
+    "price": -110
+   },
+   "clv": 0.0046,
+   "clv_line": 0.0,
    "date": "2026-12-05",
    "evidence": [
     "E1",
@@ -5443,6 +5484,11 @@
    "agree": 5,
    "align": "Aligned",
    "away": "north-carolina-aandt-aggies",
+   "close": {
+    "line": null,
+    "price": -225
+   },
+   "clv": 0.0313,
    "date": "2026-12-05",
    "evidence": [
     "E4",
@@ -6253,6 +6299,11 @@
    "agree": 3,
    "align": "Aligned",
    "away": "monmouth-hawks",
+   "close": {
+    "line": null,
+    "price": -113
+   },
+   "clv": -0.0044,
    "date": "2026-12-05",
    "evidence": [
     "E4",
@@ -6551,6 +6602,12 @@
    "agree": 4,
    "align": "Aligned",
    "away": "omaha-mavericks",
+   "close": {
+    "line": 69.5,
+    "price": -110
+   },
+   "clv": 0.0,
+   "clv_line": 0.0,
    "date": "2026-12-05",
    "evidence": [
     "E4",
@@ -11549,6 +11606,11 @@
    "agree": 6,
    "align": "Split",
    "away": "CBJ",
+   "close": {
+    "line": null,
+    "price": -122
+   },
+   "clv": -0.0157,
    "date": "2026-12-05",
    "evidence": [
     "E4",
@@ -11603,6 +11665,12 @@
    "agree": 7,
    "align": "Mixed",
    "away": "CBJ",
+   "close": {
+    "line": 1.5,
+    "price": -129
+   },
+   "clv": 0.0078,
+   "clv_line": 0.0,
    "date": "2026-12-05",
    "evidence": [
     "E1",
