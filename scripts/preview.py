@@ -230,9 +230,11 @@ def motd_of(key, day):
     best = None
     for k in keys:
         sp = sport_of(k)
-        sk = slate(sp, day)[0]
+        sk, games, _ = slate(sp, day)
         e = (log.get(k) or {}).get(sk)
         if not e or (key == ALL and e.get('date') != day):
+            continue
+        if SKIP_PLAYED and str(e['id']) not in {str(g['id']) for g in games}:   # a Redraft: the week's pick is already played
             continue
         score = hub.rank_key(e)
         if best is None or score < best[0]:
