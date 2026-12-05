@@ -5766,6 +5766,12 @@
    "agree": 3,
    "align": "Mixed",
    "away": "north-dakota-state-bison",
+   "close": {
+    "line": -4.5,
+    "price": -108
+   },
+   "clv": -0.0091,
+   "clv_line": 1.0,
    "date": "2026-12-04",
    "evidence": [
     "E1",
@@ -5804,6 +5810,12 @@
    "agree": 4,
    "align": "Split",
    "away": "north-dakota-state-bison",
+   "close": {
+    "line": -0.5,
+    "price": -115
+   },
+   "clv": 0.0349,
+   "clv_line": 0.0,
    "date": "2026-12-04",
    "evidence": [
     "E1",
@@ -9247,6 +9259,11 @@
    "agree": 5,
    "align": "Mixed",
    "away": "BUF",
+   "close": {
+    "line": null,
+    "price": -158
+   },
+   "clv": -0.0172,
    "date": "2026-12-04",
    "evidence": [
     "E1",
@@ -9295,6 +9312,12 @@
    "agree": 6,
    "align": "Mixed",
    "away": "BUF",
+   "close": {
+    "line": 1.5,
+    "price": -155
+   },
+   "clv": 0.0078,
+   "clv_line": 0.0,
    "date": "2026-12-04",
    "evidence": [
     "E5",
@@ -9345,6 +9368,11 @@
    "agree": 4,
    "align": "Mixed",
    "away": "BUF",
+   "close": {
+    "line": null,
+    "price": -180
+   },
+   "clv": -0.0227,
    "date": "2026-12-04",
    "evidence": [
     "E1",
