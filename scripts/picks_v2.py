@@ -554,6 +554,8 @@ def evidence(season, g, d, snap, node, cards, due, R):
             if n >= mn:
                 add(items, 'E4', sel_of(m, side, x), P['rider_long'] if n >= R['rider']['long'] else P['rider'], side,
                     f"{T} {k.upper()} {m}, {n} straight {x}", f"{T} has {run_word(m, x, k, n)}.")
+                if items and items[-1]['e'] == 'E4':
+                    items[-1]['n'] = n   # the streak's length (Picks Edge buckets)
             # E6: the Situational Results spots today's game fits, as the Fresh / Tired /
             # Home Cooking / Road Weary narratives (Chris, Dec 1)
             for c in sit:
@@ -744,8 +746,10 @@ def pick_word(season, g, k, m, sel, line):
     return f"{seg} {'Over' if sel == 'hi' else 'Under'} {line:g}"
 
 
-def evaluate(season, games, d, snap, node, cards, R, now=None, live=False):
-    """The qualifying picks on a day's games (before the per-game / per-day caps)."""
+def evaluate(season, games, d, snap, node, cards, R, now=None, live=False, everything=False):
+    """The qualifying picks on a day's games (before the per-game / per-day caps).
+    everything=True (Picks Edge, Dec 4): every priced option with evidence on either side, qualifying or not
+    ('qualified' says which), for the research view; the live picks never pass it."""
     due = due_items(season, d, R, snap, next((g.get('wk') for g in games if g.get('wk')), None))
     out = []
     for g in games:
@@ -769,11 +773,10 @@ def evaluate(season, games, d, snap, node, cards, R, now=None, live=False):
                 pf, keep = score(items, sel, R)
                 pa, against = score(items, OPP.get(sel), R) if OPP.get(sel) else (0, [])
                 net = pf - pa
-                if net < R['tiers']['B']:
-                    continue
                 angles = sorted({x.get('tag') or ANGLE_TAG[x['e']] for x in keep if x.get('tag') or x['e'] in ANGLE_TAG},
                                 key=TAGS.index)
-                if not angles:
+                qualified = net >= R['tiers']['B'] and bool(angles)
+                if not qualified and not (everything and (keep or against)):
                     continue
                 tags = market_tags(m, sel, line, price) + angles
                 rider = any(x['e'] == 'E4' for x in keep)
@@ -794,6 +797,9 @@ def evaluate(season, games, d, snap, node, cards, R, now=None, live=False):
                     'says': list(dict.fromkeys(x['say'] for x in sorted(keep, key=lambda x: (-x['pts'], x['e'])))),   # a sentence once
                     'other': next((x['say'] for x in sorted(against, key=lambda x: (-x['pts'], x['e']))), None),
                     'evidence': [x['e'] for x in keep], 'evidence_against': [x['e'] for x in against],
+                    **({'qualified': qualified, 'ev_pts': [[x['e'], x['pts']] for x in keep], 'ev_pts_against': [[x['e'], x['pts']] for x in against],
+                        'rider_n': max([x.get('n') or 0 for x in keep if x['e'] == 'E4'] or [0]),
+                        'rider_n_against': max([x.get('n') or 0 for x in against if x['e'] == 'E4'] or [0])} if everything else {}),
                 })
     return out
 
@@ -897,6 +903,44 @@ def backtest(keys, out_path=None):
         with open(out_path, 'w', encoding='utf-8') as f:
             json.dump(report, f)
     return report
+
+
+def backtest_all(keys, out_path=None):
+    """Picks Edge (Dec 4): every candidate on every final game of both seasons, graded at the saved price."""
+    R = rules()
+    out = []
+    for key in keys:
+        sp = sports.BY_KEY[key]
+        for which in ('prev', 'current'):
+            doc = load_doc(sp, which)
+            season = Season(sp, doc)
+            lg = League(sp, doc)
+            days = sorted({g['_d'] for g in season.games if g.get('state') == 'final'})
+            if not days:
+                continue
+            tmp = tempfile.mkdtemp(prefix='picks_v2_bt_')
+            dfile = os.path.join(tmp, 'data.json')
+            with open(dfile, 'w', encoding='utf-8') as f:
+                json.dump(doc, f)
+            node = run_node(sp, dfile, tt_markets(sp), days)
+            for d in days:
+                games = [g for g in season.games if g['_d'] == d and g.get('state') == 'final']
+                snap = season.snap(d)
+                cards = lg.cards([g['id'] for g in games])
+                for p in evaluate(season, games, d, snap, node.get(d) or {}, cards, R, everything=True):
+                    g = next(x for x in games if str(x['id']) == p['game'])
+                    r = result(g, p['seg'], p['mkt'], p['sel'])
+                    if not r:
+                        continue
+                    for k in ('says', 'other', 'lines'):
+                        p.pop(k, None)
+                    p['season'], p['status'], p['units'] = which, r, units(r, p['price'])
+                    out.append(p)
+            print(f"{key} {which}: {len(days)} days, {sum(1 for p in out if p['sport'] == key and p['season'] == which)} candidates", flush=True)
+    if out_path:
+        with open(out_path, 'w', encoding='utf-8') as f:
+            json.dump(out, f, separators=(',', ':'))
+    return out
 
 
 def summarize(picks, keyf):
