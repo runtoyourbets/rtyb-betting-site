@@ -3974,6 +3974,12 @@
    "agree": 4,
    "align": "Aligned",
    "away": "the-citadel-bulldogs",
+   "close": {
+    "line": 4.5,
+    "price": -105
+   },
+   "clv": 0.0122,
+   "clv_line": 0.0,
    "date": "2026-12-05",
    "evidence": [
     "E4",
@@ -5736,6 +5742,12 @@
    "agree": 5,
    "align": "Mixed",
    "away": "stony-brook-seawolves",
+   "close": {
+    "line": 63.5,
+    "price": -105
+   },
+   "clv": -0.0333,
+   "clv_line": 1.0,
    "date": "2026-12-05",
    "evidence": [
     "E4",
@@ -5786,6 +5798,12 @@
    "agree": 4,
    "align": "Mixed",
    "away": "stony-brook-seawolves",
+   "close": {
+    "line": 6.5,
+    "price": -102
+   },
+   "clv": 0.005,
+   "clv_line": -1.0,
    "date": "2026-12-05",
    "evidence": [
     "E1",
@@ -11315,6 +11333,12 @@
    "agree": 5,
    "align": "Aligned",
    "away": "DET",
+   "close": {
+    "line": 1.5,
+    "price": -118
+   },
+   "clv": -0.0143,
+   "clv_line": 0.0,
    "date": "2026-12-05",
    "evidence": [
     "E4",
@@ -11365,6 +11389,12 @@
    "agree": 4,
    "align": "Aligned",
    "away": "DET",
+   "close": {
+    "line": 1.5,
+    "price": -175
+   },
+   "clv": -0.0103,
+   "clv_line": 0.0,
    "date": "2026-12-05",
    "evidence": [
     "E5",
@@ -11412,6 +11442,11 @@
    "agree": 4,
    "align": "Split",
    "away": "DET",
+   "close": {
+    "line": null,
+    "price": -160
+   },
+   "clv": 0.0,
    "date": "2026-12-05",
    "evidence": [
     "E5",
@@ -11461,6 +11496,11 @@
    "agree": 4,
    "align": "Aligned",
    "away": "FLA",
+   "close": {
+    "line": null,
+    "price": 104
+   },
+   "clv": -0.022,
    "date": "2026-12-05",
    "evidence": [
     "E4",
