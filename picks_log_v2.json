@@ -6808,12 +6808,13 @@
    "sel": "away",
    "sport": "ncaab",
    "start": "2026-12-05T21:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Plus",
     "Rider"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.9174
   },
   "ncaaf|401858318|1h|ats|away": {
    "against": 0,
@@ -11967,12 +11968,13 @@
    "sel": "tie",
    "sport": "nhl",
    "start": "2026-12-05T20:30:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Plus",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nhl|2026020468|1p|total|hi": {
    "against": 0,
@@ -12021,13 +12023,14 @@
    "sel": "hi",
    "sport": "nhl",
    "start": "2026-12-05T20:30:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Hot",
     "Road Weary"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.6897
   },
   "nhl|2026020469|1p|ml3|tie": {
    "against": 0,
