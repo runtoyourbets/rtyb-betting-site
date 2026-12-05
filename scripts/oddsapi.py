@@ -54,6 +54,15 @@ MARKETS = {
             'f5': {'ml': 'h2h_1st_5_innings', 'ats': 'spreads_1st_5_innings', 'total': 'totals_1st_5_innings'}},
 }
 GAME = {'ml': 'h2h', 'ats': 'spreads', 'total': 'totals'}   # the full game (segment "game")
+# Team totals (market "tt"; Chris, Dec 5): each team's Over / Under, pregame,
+# by segment. Live pull only (fetch_odds_theoddsapi.live_keys): never in
+# MARKETS / backfill_oddsapi.wanted, so the history backfill doesn't go back
+# for them. No NCAAB (thin), no 2nd half yet (Chris: add and backfill if
+# someone wants them).
+_TT_QH = {'1q': 'team_totals_q1', '1h': 'team_totals_h1', 'game': 'team_totals'}
+TT = {'nba': _TT_QH, 'wnba': _TT_QH, 'nfl': _TT_QH, 'ncaaf': _TT_QH,
+      'nhl': {'1p': 'team_totals_p1', 'game': 'team_totals'},
+      'mlb': {'f5': 'team_totals_1st_5_innings', 'game': 'team_totals'}}
 
 BOOKS = ('draftkings', 'fanduel', 'betmgm', 'williamhill_us', 'espnbet', 'fanatics', 'betrivers', 'hardrockbet',
          'bovada', 'betonlineag')

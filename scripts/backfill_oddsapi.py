@@ -248,6 +248,11 @@ def closing(sport, bookmakers, keys, away_name, home_name, keep=None):
     keys: [(seg, market, api key)]; keep: the books asked for (A.BOOKS)."""
     lines, books = {}, {}
     for seg, market, api_key in keys:
+        if market == 'tt':
+            got = team_totals(bookmakers, api_key, away_name, home_name, keep)
+            if got:
+                lines.setdefault(seg, {})['tt'], books.setdefault(seg, {})['tt'] = got
+            continue
         rows = {}
         for b in bookmakers or []:
             if b.get('key') not in (keep or A.BOOKS):
@@ -267,6 +272,36 @@ def closing(sport, bookmakers, keys, away_name, home_name, keep=None):
         lines.setdefault(seg, {})[market] = dict(best, books=len(rows))
         books.setdefault(seg, {})[market] = rows
     return lines, books
+
+
+def team_totals(bookmakers, api_key, away_name, home_name, keep=None):
+    """Team totals: (line, {book: row}) or None. A book's row is
+    {away: total row, home: total row} (book_row's total shape, either side
+    may be missing); the line is each side's best_of total plus the number
+    of books: {away: {line, over, under}, home: {...}, books}."""
+    rows = {}
+    for b in bookmakers or []:
+        if b.get('key') not in (keep or A.BOOKS):
+            continue
+        m = next((x for x in b.get('markets') or [] if x.get('key') == api_key), None)
+        if not m:
+            continue
+        row = {}
+        for side, name in (('away', away_name), ('home', home_name)):
+            r = book_row('total', api_key, [o for o in m.get('outcomes') or [] if o.get('description') == name], away_name, home_name)
+            if r:
+                row[side] = r
+        if row:
+            rows[b['key']] = row
+    line = {}
+    for side in ('away', 'home'):
+        by = main_lines('total', {b: r[side] for b, r in rows.items() if side in r})
+        best = best_of('total', by, ()) if by else None
+        if best:
+            line[side] = best
+    if not line:
+        return None
+    return dict(line, books=len(rows)), rows
 
 
 # ------------------------------------------------------------ the run

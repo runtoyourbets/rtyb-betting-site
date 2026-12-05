@@ -3494,6 +3494,10 @@
   .tl-table td { padding: 9px 8px; border-top: 1px solid var(--border-soft); font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-num); color: var(--text); white-space: nowrap; }
   #leagueTable.tl-table td.team-cell { display: table-cell; white-space: normal; font-weight: var(--fw-team); }
   .tl-team { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+  /* desktop table: the logo stays beside the name, long pro names on one line (Chris, Dec 5) */
+  #leagueTable .tl-team { flex-wrap: nowrap; }
+  #leagueTable .tl-name { white-space: nowrap; }
+  .tl-th2 { display: block; }
   .tl-table .arrow { margin-left: 4px; }
   .tl-small { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); white-space: nowrap; }
   .tl-nm { display: grid; min-width: 0; }
