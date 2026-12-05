@@ -3427,6 +3427,12 @@
    "agree": 4,
    "align": "Aligned",
    "away": "arizona-wildcats",
+   "close": {
+    "line": 78.5,
+    "price": -113
+   },
+   "clv": 0.0067,
+   "clv_line": 0.0,
    "date": "2026-12-05",
    "evidence": [
     "E1",
@@ -6665,6 +6671,12 @@
    "agree": 3,
    "align": "Mixed",
    "away": "wake-forest-demon-deacons",
+   "close": {
+    "line": 1.5,
+    "price": -108
+   },
+   "clv": 0.0,
+   "clv_line": 1.0,
    "date": "2026-12-05",
    "evidence": [
     "E1",
@@ -6703,6 +6715,12 @@
    "agree": 5,
    "align": "Aligned",
    "away": "wake-forest-demon-deacons",
+   "close": {
+    "line": 0.5,
+    "price": -145
+   },
+   "clv": 0.0,
+   "clv_line": 0.0,
    "date": "2026-12-05",
    "evidence": [
     "E5",
@@ -7085,6 +7103,12 @@
    "agree": 5,
    "align": "Aligned",
    "away": "toledo-rockets",
+   "close": {
+    "line": -0.5,
+    "price": -115
+   },
+   "clv": 0.0111,
+   "clv_line": 0.0,
    "date": "2026-12-05",
    "evidence": [
     "E1",
@@ -7132,6 +7156,11 @@
    "agree": 7,
    "align": "Aligned",
    "away": "toledo-rockets",
+   "close": {
+    "line": null,
+    "price": -195
+   },
+   "clv": 0.0107,
    "date": "2026-12-05",
    "evidence": [
     "E4",
@@ -7183,6 +7212,12 @@
    "agree": 2,
    "align": "Aligned",
    "away": "toledo-rockets",
+   "close": {
+    "line": 7.5,
+    "price": -105
+   },
+   "clv": -0.0205,
+   "clv_line": 0.0,
    "date": "2026-12-05",
    "evidence": [
     "E1",
