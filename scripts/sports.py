@@ -524,7 +524,7 @@ def guide_path(sport):
 # Pills, menus, tags and badges keep the short label.
 SEO_NAME = {'ncaab': 'College Basketball', 'ncaaf': 'College Football'}
 H1_TOPIC = {'hub': 'Betting', 'picks': 'Picks', 'games': 'Matchups', 'odds': 'Odds', 'trends': 'Betting Trends',
-            'stats': 'Stats', 'splits': 'Splits', 'days': 'Day of Week Stats', 'edges': 'Edges: Closers & Faders', 'teams': 'Team Records',
+            'stats': 'Stats', 'splits': 'Splits', 'days': 'Day of Week Stats', 'combos': 'Combos', 'edges': 'Edges: Closers & Faders', 'teams': 'Team Records',
             'guide': 'Betting Guide', 'preview': 'Preview'}
 DAILY_TOPICS = {'hub', 'picks', 'games', 'odds', 'trends'}   # "... Today" in the title
 TITLE_MAX = 77   # 65 before the suffix became "Run To Your Bets"

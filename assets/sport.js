@@ -3154,6 +3154,282 @@
     draw();
   }
 
+  // /stats/combos/ (Chris, Dec 5): how the side and the total landed together.
+  // Pills: Pairings | Sides | Totals, then All Games | Teams, then the segment
+  // (Pairings), the range and, for college, the conference. Sides: the spread
+  // (spread sports) or the moneyline (NHL, MLB, where a segment can end tied:
+  // its own Tied row). Results only, no picks: counts and the share of games.
+  // The chains use every combo segment: 1Q + 1H + Game, NCAAB 1H + Game,
+  // NHL 1P + Game, MLB F5 + Game. Nothing here grades a game.
+  var CB_PAGE = 50;
+  var CB = { view: null, who: null, shown: CB_PAGE, q: '' };
+  function cbSegs() {
+    var want = D.sport === 'nhl' ? ['1p', 'game'] : D.sport === 'mlb' ? ['f5', 'game'] : ['1q', '1h', 'game'];
+    return want.filter(function(k) { return !!anySeg(k); });
+  }
+  function cbMl() { return periodFamily(); }
+  function cbSegName(k) { return segName(anySeg(k) || { key: k, label: k }); }
+  // a game's side and total in segment k: {fav: 'away'|'home', away: W/L/T/P, tot: O/U/P} or null
+  function cbSeg(g, k) {
+    var r = segRes(g, k), o = segOdds(g, k);
+    if (!r || !r.sc || r.na || !o) return null;
+    var fav, res;
+    if (cbMl()) {
+      fav = mlFavSide(o.ml); res = r.su;
+    } else {
+      var line = ((o.ats || {}).away || {}).line;
+      if (typeof line !== 'number' || line === 0) return null;
+      fav = line < 0 ? 'away' : 'home'; res = r.ats;
+    }
+    if (!fav || !res || res === 'NA') return null;
+    var tot = r.tot && r.tot !== 'NA' ? r.tot : null;
+    return { fav: fav, away: res, tot: tot };
+  }
+  function cbFavRes(x) { return x.fav === 'away' ? x.away : flipRes(x.away); }
+  function cbTeamRes(x, home) { return home ? flipRes(x.away) : x.away; }
+  function cbWord(res) { return cbMl() ? { W: 'won', L: 'lost', T: 'tied' }[res] : { W: 'covered', L: 'didn’t cover' }[res]; }
+  function cbPct(n, d) { return d ? Math.round(100 * n / d) + '%' : '-'; }
+  function cbUrl() {
+    try {
+      var u = new URL(location.href);
+      u.searchParams.set('view', CB.view);
+      u.searchParams.set('show', CB.who);
+      history.replaceState(history.state, '', u.pathname + u.search + u.hash);
+    } catch (e) {}
+  }
+  function cbRows() {   // the boxes: Fav / Dog (+ Tied on a moneyline segment that can tie) x Over / Under
+    return ['Fav', 'Dog'];
+  }
+  function cbPairings(games, k) {
+    var c = {}, n = 0, push = 0, tied = false;
+    games.forEach(function(g) {
+      var x = cbSeg(g, k);
+      if (!x) return;
+      var f = cbFavRes(x);
+      if (f === 'P' || x.tot === 'P' || !x.tot) { push++; return; }
+      var row = f === 'W' ? 'Fav' : f === 'L' ? 'Dog' : 'Tied';
+      if (row === 'Tied') tied = true;
+      var key = row + '/' + (x.tot === 'O' ? 'Over' : 'Under');
+      c[key] = (c[key] || 0) + 1; n++;
+    });
+    return { c: c, n: n, push: push, rows: tied ? ['Fav', 'Dog', 'Tied'] : ['Fav', 'Dog'] };
+  }
+  function cbGrid(P, k) {
+    if (!P.n) return emptyNote('No graded games with a ' + (cbMl() ? 'moneyline' : 'spread') + ' and a total in this range yet.');
+    var mx = 0;
+    P.rows.forEach(function(r) { ['Over', 'Under'].forEach(function(t) { mx = Math.max(mx, P.c[r + '/' + t] || 0); }); });
+    var cells = '<span></span><span class="cb-colh">Over</span><span class="cb-colh">Under</span>';
+    P.rows.forEach(function(r) {
+      cells += '<span class="cb-rowh">' + r + '</span>';
+      ['Over', 'Under'].forEach(function(t) {
+        var v = P.c[r + '/' + t] || 0;
+        cells += '<div class="cb-box' + (v && v === mx ? ' res-win' : '') + '"><span class="cb-big">' + cbPct(v, P.n) + '</span>' +
+          '<span class="cb-sub">' + r + '/' + t + ' &middot; ' + v + ' game' + (v === 1 ? '' : 's') + '</span></div>';
+      });
+    });
+    var fav = cbMl() ? 'Fav = the moneyline favorite won' + (k === 'game' ? '' : ' the ' + esc(cbSegName(k))) : 'Fav = the spread favorite covered';
+    return '<div class="st-card cb-card"><div class="st-head"><h4>Pairings &middot; ' + esc(cbSegName(k)) + ' &middot; ' + P.n + ' games</h4></div>' +
+      '<div class="cb-grid">' + cells + '</div><p class="st-foot">' + fav + '. Most common box in green.' + (P.push ? ' ' + P.push + ' game' + (P.push === 1 ? '' : 's') + ' with a push (or no total) sit out.' : '') + '</p></div>';
+  }
+  // the box table: a row per box, a column per segment (or week); the most common per column in green
+  function cbBoxTable(title, cols, colLabel) {
+    var rows = [];
+    cols.forEach(function(c) { c.P.rows.forEach(function(r) { if (rows.indexOf(r) === -1) rows.push(r); }); });
+    var boxes = [];
+    rows.forEach(function(r) { boxes.push(r + '/Over', r + '/Under'); });
+    var mx = cols.map(function(c) { return Math.max.apply(null, boxes.map(function(b) { return c.P.c[b] || 0; })); });
+    var head = '<tr><th scope="col">Box</th>' + cols.map(function(c) { return '<th scope="col">' + esc(c.label) + '</th>'; }).join('') + '</tr>';
+    var body = boxes.map(function(b) {
+      return '<tr><th scope="row">' + esc(b) + '</th>' + cols.map(function(c, i) {
+        var v = c.P.c[b] || 0;
+        return '<td data-label="' + esc(c.label) + '"><span class="cb-cell' + (v && v === mx[i] ? ' res-win' : '') + '">' + (colLabel === 'pct' ? cbPct(v, c.P.n) + ' <span class="tll-sub">(' + v + ')</span>' : v) + '</span></td>';
+      }).join('') + '</tr>';
+    }).join('');
+    return '<h3 class="dw-h3">' + esc(title) + '</h3><div class="dw-scroll"><table class="dw-table cb-table"><thead>' + head + '</thead><tbody>' + body + '</tbody></table></div>';
+  }
+  // the last four weeks (football: game weeks; others Mon-Sun)
+  function cbWeeks(games) {
+    var out = [];
+    if (weeklySport()) {
+      startedWeeks().slice(-4).forEach(function(w) { out.push({ label: w.label, games: games.filter(function(g) { return g.wk === w.key; }) }); });
+    } else {
+      var mon = mondayOf(todayET());
+      for (var i = 3; i >= 0; i--) {
+        var a = addDaysStr(mon, -7 * i), b = addDaysStr(a, 6);
+        out.push({ label: shortDay(a) + ' - ' + shortDay(b), games: games.filter(function(g) { var d = g.start ? etDay(g.start) : ''; return d >= a && d <= b; }) });
+      }
+    }
+    return out;
+  }
+  // each game's results in every chain segment (only games graded in all of them)
+  function cbChains(games) {
+    var segs = cbSegs();
+    return games.map(function(g) {
+      var xs = segs.map(function(k) { return cbSeg(g, k); });
+      return xs.every(function(x) { return !!x; }) ? { g: g, xs: xs } : null;
+    }).filter(Boolean);
+  }
+  // Wire to Wire: did the early result hold to the final?
+  function cbHeld(chains, kind) {
+    var segs = cbSegs(), last = segs.length - 1, rows = [];
+    segs.slice(0, last).forEach(function(k, i) {
+      var name = cbSegName(k);
+      (kind === 'tot' ? ['O', 'U'] : ['W', 'L']).forEach(function(v) {
+        var h = 0, n = 0;
+        chains.forEach(function(c) {
+          var a = kind === 'tot' ? c.xs[i].tot : cbFavRes(c.xs[i]), b = kind === 'tot' ? c.xs[last].tot : cbFavRes(c.xs[last]);
+          if (a !== v || (b !== 'O' && b !== 'U' && b !== 'W' && b !== 'L')) return;
+          n++; if (a === b) h++;
+        });
+        var when = kind === 'tot' ? name + ' ' + (v === 'O' ? 'Over' : 'Under') : name + ' favorite ' + cbWord(v);
+        var then = kind === 'tot' ? 'Game ' + (v === 'O' ? 'Over' : 'Under') : 'Game favorite ' + cbWord(v);
+        rows.push({ when: when, then: then, h: h, f: n - h, n: n });
+      });
+    });
+    var body = rows.map(function(r) {
+      var p = r.n ? Math.round(100 * r.h / r.n) : 0;
+      return '<tr><th scope="row">' + esc(r.when) + '</th><td data-label="Then">' + esc(r.then) + '</td><td data-label="Held" class="num">' + r.h + '</td><td data-label="Flipped" class="num">' + r.f + '</td>' +
+        '<td data-label="Held %"><span class="cb-bar" aria-hidden="true"><span style="width:' + p + '%"></span></span> ' + (r.n ? p + '%' : '-') + '</td></tr>';
+    }).join('');
+    return '<h3 class="dw-h3">Wire to Wire</h3><div class="dw-scroll"><table class="dw-table cb-table"><thead><tr><th scope="col">When</th><th scope="col">Then</th><th scope="col">Held</th><th scope="col">Flipped</th><th scope="col">Held %</th></tr></thead><tbody>' + body + '</tbody></table></div>';
+  }
+  // per team over the chains: boat (won / covered every segment), run (lost every one), fast (Over in all), slow (Under in all)
+  function cbTeams(chains) {
+    var T = {};
+    function t(s) { return T[s] || (T[s] = { s: s, games: 0, boat: 0, run: 0, fast: 0, slow: 0, firstO: 0, gameO: 0 }); }
+    chains.forEach(function(c) {
+      var tots = c.xs.map(function(x) { return x.tot; });
+      [[c.g.away, false], [c.g.home, true]].forEach(function(p) {
+        if (!D.teams[p[0]]) return;
+        var a = t(p[0]), res = c.xs.map(function(x) { return cbTeamRes(x, p[1]); });
+        a.games++;
+        if (res.every(function(r) { return r === 'W'; })) a.boat++;
+        if (res.every(function(r) { return r === 'L'; })) a.run++;
+        if (tots.every(function(r) { return r === 'O'; })) a.fast++;
+        if (tots.every(function(r) { return r === 'U'; })) a.slow++;
+        if (tots[0] === 'O') a.firstO++;
+        if (tots[tots.length - 1] === 'O') a.gameO++;
+      });
+    });
+    return Object.keys(T).map(function(s) { return T[s]; });
+  }
+  function cbBoard(list, key, title, sub) {
+    var rows = list.filter(function(a) { return confTeam(a.s); }).sort(function(x, y) { return y[key] - x[key] || x.games - y.games || shortName(x.s).localeCompare(shortName(y.s)); }).slice(0, 5);
+    return '<div class="st-card cb-board"><div class="st-head"><h4>' + esc(title) + '</h4></div><p class="cb-lead">' + esc(sub) + '</p><ol class="tll-list">' + rows.map(function(a, i) {
+      return '<li><a class="tll-row sl-row" href="' + teamUrl(a.s) + '"><span class="tll-rank">' + (i + 1) + '</span>' + badge(a.s, 20) + '<span class="tll-name">' + nameHtml(a.s) + '</span>' +
+        '<span class="tll-val">' + a[key] + ' of ' + a.games + ' <span class="tll-sub">' + cbPct(a[key], a.games) + '</span></span></a></li>';
+    }).join('') + '</ol></div>';
+  }
+  // a team table (Teams view): college pages 50 at a time with a search
+  function cbTeamTable(title, heads, list, cells) {
+    var q = CB.q.trim().toLowerCase(), paged = tlCollege();
+    var trs = list.map(function(x, i) {
+      var hide = q ? (shortName(x.s) + ' ' + (team(x.s).name || '') + ' ' + tcode(x.s)).toLowerCase().indexOf(q) === -1 : paged && i >= CB.shown;
+      return '<tr data-i="' + i + '"' + (hide ? ' hidden' : '') + '><td class="team-cell"><a class="tl-team dw-tn" href="' + teamUrl(x.s) + '">' + badge(x.s, 20) + '<span>' + nameHtml(x.s) + '</span></a></td>' +
+        cells(x).map(function(c, j) { return '<td class="num" data-label="' + esc(heads[j]) + '">' + c + '</td>'; }).join('') + '</tr>';
+    }).join('');
+    var search = tlCollege() ? '<div class="dw-search"><input type="search" id="cbSearch" placeholder="Find a team" aria-label="Find a team" value="' + esc(CB.q) + '" autocomplete="off">' + confSel(' dw-conf') + '</div>' : '';
+    var more = paged && list.length ? '<div class="tl-more cb-more"' + (q ? ' hidden' : '') + '>' + (list.length > CB.shown ? '<button class="seg-btn" type="button" data-cb-more>More</button>' : '') +
+      '<span class="tl-count">' + Math.min(CB.shown, list.length) + ' of ' + list.length + '</span></div>' : '';
+    return search + '<div class="st-card cb-tcard"><div class="st-head"><h4>' + esc(title) + '</h4></div><div class="cb-tscroll"><table class="tl-table cb-ttable"><thead><tr><th scope="col">Team</th>' +
+      heads.map(function(h) { return '<th class="num" scope="col">' + esc(h) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      (trs || '<tr><td colspan="' + (heads.length + 1) + '" class="dw-empty">No teams in this conference.</td></tr>') + '</tbody></table></div></div>' + more;
+  }
+  function cbHi(vals) { var mx = Math.max.apply(null, vals); return vals.map(function(v) { return '<span class="cb-cell' + (v && v === mx ? ' res-win' : '') + '">' + v + '</span>'; }); }
+  function renderCombos() {
+    if (!D.season || !allDates().length) { noStats(); return; }
+    var segs = cbSegs();
+    if (segs.length < 2) { app.innerHTML = emptyNote('Combos aren&rsquo;t set up for ' + esc(D.label) + ' yet.'); return; }
+    if (CB.view == null) {
+      var q0 = new URLSearchParams(location.search);
+      CB.view = ['pairings', 'sides', 'totals'].indexOf(q0.get('view')) !== -1 ? q0.get('view') : 'pairings';
+      CB.who = q0.get('show') === 'teams' ? 'teams' : 'all';
+    }
+    function draw(anchor) {
+      var back = keepPlace(anchor);
+      var st = ssState('combos');
+      if (!CB.seg0) { CB.seg0 = 1; st.k = 'game'; }   // opens on the full game
+      if (segs.indexOf(st.k) === -1) st.k = segs[segs.length - 1];
+      var range = tfRange(st.tf), games = leagueOnly(range.games);
+      function pills(label, attr, opts, cur) {
+        return '<div class="seg-toggle st-row-pills" role="group" aria-label="' + label + '">' + opts.map(function(o) {
+          return '<button class="seg-btn" ' + attr + '="' + o[0] + '" aria-pressed="' + (o[0] === cur) + '">' + o[1] + '</button>';
+        }).join('') + '</div>';
+      }
+      var rows = pills('View', 'data-cb-view', [['pairings', 'Pairings'], ['sides', 'Sides'], ['totals', 'Totals']], CB.view) +
+        pills('Show', 'data-cb-who', [['all', 'All Games'], ['teams', 'Teams']], CB.who) +
+        (CB.view === 'pairings' ? pills('Segment', 'data-cb-seg', segs.map(function(k) { return [k, esc(cbSegName(k))]; }), st.k) : '') +
+        ssRows('combos', st, { range: 1 }).replace(/<div class="seg-toggle st-row-pills" role="group" aria-label="Segment">[\s\S]*?<\/div>/, '');
+      var chainWord = segs.map(cbSegName).join(', ').replace(/, ([^,]*)$/, ' and $1');
+      var body = range.line;
+      if (CB.view === 'pairings') {
+        if (CB.who === 'all') {
+          body += cbGrid(cbPairings(games, st.k), st.k) +
+            cbBoxTable('By segment', segs.map(function(k) { return { label: cbSegName(k), P: cbPairings(games, k) }; }), 'pct') +
+            cbBoxTable((weeklySport() ? 'Week by week' : 'Week by week (Mon - Sun)') + ' · ' + cbSegName(st.k), cbWeeks(games).map(function(w) { return { label: w.label, P: cbPairings(w.games, st.k) }; }), 'n');
+        } else {
+          var tied = cbMl() && st.k !== 'game';
+          var heads = cbMl() ? ['Won/Over', 'Won/Under', 'Lost/Over', 'Lost/Under'].concat(tied ? ['Tied/Over', 'Tied/Under'] : []) : ['Covered/Over', 'Covered/Under', 'Lost/Over', 'Lost/Under'];
+          var keys = ['W/O', 'W/U', 'L/O', 'L/U'].concat(tied ? ['T/O', 'T/U'] : []);
+          var T = {};
+          games.forEach(function(g) {
+            var x = cbSeg(g, st.k);
+            if (!x || !x.tot || x.tot === 'P') return;
+            [[g.away, false], [g.home, true]].forEach(function(p) {
+              if (!D.teams[p[0]]) return;
+              var r = cbTeamRes(x, p[1]);
+              if (r === 'P') return;
+              var a = T[p[0]] || (T[p[0]] = { s: p[0], n: 0 });
+              a[r + '/' + x.tot] = (a[r + '/' + x.tot] || 0) + 1; a.n++;
+            });
+          });
+          var list = Object.keys(D.teams).filter(confTeam).map(function(s) { return T[s] || { s: s, n: 0 }; }).sort(function(x, y) { return shortName(x.s).localeCompare(shortName(y.s)); });
+          body += cbTeamTable('Team Index · ' + cbSegName(st.k) + ' · each team’s ' + (cbMl() ? 'result' : 'spread result') + ' and the total', heads.concat(['Games']), list, function(a) {
+            return cbHi(keys.map(function(k2) { return a[k2] || 0; })).concat(['<span class="dw-dim">' + a.n + '</span>']);
+          }) + '<p class="st-foot">Each team&rsquo;s most common box in green.</p>';
+        }
+      } else {
+        var chains = cbChains(games), tlist = cbTeams(chains), sides = CB.view === 'sides';
+        var did = cbMl() ? 'won' : 'covered';
+        if (CB.who === 'all') {
+          body += '<p class="dw-sample">' + chains.length + ' games graded in the ' + esc(chainWord) + '</p>' + cbHeld(chains, sides ? 'side' : 'tot') +
+            '<h3 class="dw-h3">Leaderboards</h3><div class="cb-boards">' +
+            (sides ? cbBoard(tlist, 'boat', 'Boat Racers', 'Never in doubt: ' + did + ' the ' + chainWord + '.') + cbBoard(tlist, 'run', 'Getting Run', 'Lost the ' + chainWord + (cbMl() ? '.' : ' against the spread.'))
+              : cbBoard(tlist, 'fast', 'Fast Lane', 'Over in the ' + chainWord + '.') + cbBoard(tlist, 'slow', 'Slow Lane', 'Under in the ' + chainWord + '.')) + '</div>';
+        } else {
+          var all = Object.keys(D.teams).filter(confTeam).map(function(s) { return tlist.filter(function(a) { return a.s === s; })[0] || { s: s, games: 0, boat: 0, run: 0, fast: 0, slow: 0, firstO: 0, gameO: 0 }; })
+            .sort(function(x, y) { return shortName(x.s).localeCompare(shortName(y.s)); });
+          var first = cbSegName(segs[0]);
+          body += sides ? cbTeamTable('Sides · ' + chainWord, ['Boat Races', 'Getting Run', 'Games'], all, function(a) { return [a.boat, a.run, '<span class="dw-dim">' + a.games + '</span>']; })
+            : cbTeamTable('Totals · ' + chainWord, ['Over in all', 'Under in all', first + ' Over %', 'Game Over %', 'Games'], all, function(a) {
+              return [a.fast, a.slow, cbPct(a.firstO, a.games), cbPct(a.gameO, a.games), '<span class="dw-dim">' + a.games + '</span>'];
+            });
+        }
+      }
+      app.innerHTML = stSectionRows('combos', 'Combos', rows, body, 'cb-sec');
+      app.querySelectorAll('[data-cb-view]').forEach(function(b) { b.onclick = function() { CB.view = b.getAttribute('data-cb-view'); CB.shown = CB_PAGE; cbUrl(); draw(document.getElementById('combos')); }; });
+      app.querySelectorAll('[data-cb-who]').forEach(function(b) { b.onclick = function() { CB.who = b.getAttribute('data-cb-who'); CB.shown = CB_PAGE; cbUrl(); draw(document.getElementById('combos')); }; });
+      app.querySelectorAll('[data-cb-seg]').forEach(function(b) { b.onclick = function() { st.k = b.getAttribute('data-cb-seg'); draw(document.getElementById('combos')); }; });
+      app.querySelectorAll('[data-cb-more]').forEach(function(b) { b.onclick = function() { CB.shown += CB_PAGE; draw(document.getElementById('combos')); }; });
+      wireConf(app, function() { CB.shown = CB_PAGE; draw(document.getElementById('combos')); });
+      app.querySelectorAll('[data-ss]').forEach(function(b) {
+        if (b.hasAttribute('data-ss-wk')) { b.onchange = function() { st.tf = b.value ? { mode: 'wk', wk: b.value } : { mode: 'all', wk: '' }; draw(document.getElementById('combos')); }; return; }
+        b.onclick = function() { if (b.hasAttribute('data-ss-tf')) st.tf = { mode: b.getAttribute('data-ss-tf'), wk: '' }; draw(document.getElementById('combos')); };
+      });
+      var sb = document.getElementById('cbSearch');
+      if (sb) sb.oninput = function() {
+        CB.q = sb.value;
+        var q = CB.q.trim().toLowerCase();
+        app.querySelectorAll('.cb-ttable tbody tr[data-i]').forEach(function(tr) { tr.hidden = q ? tr.textContent.toLowerCase().indexOf(q) === -1 : +tr.getAttribute('data-i') >= CB.shown; });
+        var mo = app.querySelector('.cb-more');
+        if (mo) mo.hidden = !!q;
+      };
+      back();
+    }
+    cbUrl();
+    draw();
+  }
+
   // /stats/splits/: Situational Results, league-wide
   function renderSplits() {
     if (!D.season || !allDates().length) { noStats(); return; }
@@ -5555,7 +5831,7 @@
 
   // ---------------------------------------------------------------- boot
   // NHL's data.json is its own shape; its Matchups, Stats, Trends and Teams pages read the shared shape (nhl/sport.json)
-  var DATA_FILE = SPORT_SLUG === 'nhl' && ['games', 'stats', 'splits', 'days', 'edges', 'trends', 'teams', 'team', 'h2h', 'streaks'].indexOf(SECTION) !== -1 ? 'sport.json' : 'data.json';
+  var DATA_FILE = SPORT_SLUG === 'nhl' && ['games', 'stats', 'splits', 'days', 'combos', 'edges', 'trends', 'teams', 'team', 'h2h', 'streaks'].indexOf(SECTION) !== -1 ? 'sport.json' : 'data.json';
   // the hub (/{sport}/) is all static HTML (scripts/front.py sections)
   if (SECTION === 'due') fetch(dataUrl(SPORT_SLUG + '/due.json')).then(function(r) { return r.json(); }).then(function(data) {
     DUE = data;
@@ -5573,6 +5849,7 @@
     else if (SECTION === 'stats') renderStats();
     else if (SECTION === 'splits') renderSplits();
     else if (SECTION === 'days') renderDays();
+    else if (SECTION === 'combos') renderCombos();
     else if (SECTION === 'edges') renderEdges();
     else if (SECTION === 'trends') renderTrends();
     else if (SECTION === 'team') renderTeam();

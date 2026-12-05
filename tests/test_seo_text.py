@@ -46,7 +46,7 @@ def team_page(rel):
 class FilesTest(unittest.TestCase):
     def test_every_file_has_a_path_title_and_description(self):
         got = seo_text.files()
-        self.assertEqual(len(got), 84)   # + Stats · Day of Week: the 5 daily sports (Dec 1), NFL and College Football (Dec 3)
+        self.assertEqual(len(got), 91)   # + Stats · Combos, every sport (Dec 5); + Stats · Day of Week: the 5 daily sports (Dec 1), NFL and College Football (Dec 3)
         for rel, (name, meta, body) in got.items():
             with self.subTest(name):
                 self.assertTrue(meta.get('title') and meta.get('description'))

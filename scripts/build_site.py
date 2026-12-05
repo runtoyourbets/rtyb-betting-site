@@ -863,6 +863,18 @@ def how_to_read_html(sp, section):
                  'Every team with a decided game on that day is ranked by % (or units), then by decided games, '
                  'so a 5-0 team sits above a 1-0 team. Teams with none sit at the bottom with a dash. Today\'s teams are marked.'
                  + (' College: 50 teams at a time (More shows the next 50), a conference filter and a team search.' if sp['key'] in ('ncaab', 'ncaaf') else '')]
+    elif section == 'combos':
+        # Chris, Dec 5: Pairings | Sides | Totals, results only
+        ml = sp['key'] in ('nhl', 'mlb')
+        chain = {'nhl': 'the 1st period and the game', 'mlb': 'the First 5 and the game', 'ncaab': 'the 1st half and the game'}.get(sp['key'], 'the 1st quarter, the 1st half and the game')
+        lines = ['Pairings: every game lands in one box, the side and the total together: Fav/Over, Fav/Under, Dog/Over or Dog/Under. '
+                 + ('Fav means the moneyline favorite won; a segment that ended tied has its own Tied row. ' if ml else 'Fav means the spread favorite covered. ')
+                 + 'The most common box is green. Pushes sit out.',
+                 f'Sides and Totals follow {chain}. Wire to Wire: when the early result came in, how often the final matched it (Held) or turned (Flipped). '
+                 + ('Boat Racers won every one of them; Getting Run lost every one. ' if ml else 'Boat Racers covered every one of them; Getting Run lost every one against the spread. ')
+                 + 'Fast Lane went Over in every one; Slow Lane stayed Under in every one.',
+                 'All Games is the whole league; Teams lists every team.'
+                 + (' College: 50 teams at a time (More shows the next 50), a conference filter and a team search.' if sp['key'] in ('ncaab', 'ncaaf') else '')]
     elif section == 'edges':
         lines = ['How often: the share of finished games where the row came true.',
                  'Worth it at: the break-even price for that rate. A live price better than it (a bigger plus number, or a '
@@ -970,6 +982,7 @@ def write_h2h_pages(template):
 # The Stats pages: (data-section, folder under /{slug}/stats/, tab name, line under it)
 STATS_PAGES = [('stats', '', 'Overview', 'The big picture'), ('splits', 'splits', 'Splits', 'Find your spot'),
                ('days', 'day-of-week', 'Day of Week', 'Who’s best each day'),
+               ('combos', 'combos', 'Combos', 'Sides and totals together'),
                ('edges', 'edges', 'Edges', 'Live-bet angles')]
 
 
@@ -1011,6 +1024,11 @@ def stats_meta(sp, page, season_label):
         return {'title': sports.sport_title(sp, 'days'), 'h1': sports.h1(sp, 'days'), 'section': 'stats',
                 'desc': (f"{sp['label']} {segs} records on {'each day they play, Thursday to Monday' if sp['key'] == 'nfl' else 'each day they play, Saturdays and weeknights' if sp['key'] == 'ncaaf' else 'each day of the week'}: "
                          f"the league's favorites, underdogs, Overs and Unders, and every team's win, cover and Over rates, with units.")}
+    if page == 'combos':
+        side = 'moneyline' if sp['key'] in ('nhl', 'mlb') else 'spread'
+        return {'title': sports.sport_title(sp, 'combos'), 'h1': sports.h1(sp, 'combos'), 'section': 'stats',
+                'desc': f"{sp['label']} {segs} combos: how the {side} and the total landed together, which early results held "
+                        f"to the final, and the teams that won or lost every segment."}
     if page == 'splits':
         return {'title': sports.sport_title(sp, 'splits'), 'h1': sports.h1(sp, 'splits'), 'section': 'stats',
                 'desc': f"{sp['label']} {segs} records by situation: home and road, favorite and underdog, rest and schedule."}
