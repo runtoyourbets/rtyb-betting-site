@@ -1473,7 +1473,23 @@ __THEME_HEAD__
   .cb-lead { margin: 0; padding: 0 var(--card-pad-x); font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
   .cb-tscroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
   .cb-ttable { width: 100%; min-width: 560px; border-collapse: collapse; }
-  @media (max-width: 640px) { .cb-boards { grid-template-columns: minmax(0, 1fr); } .cb-bar { width: 64px; } }
+  @media (max-width: 640px) {
+    .cb-boards { grid-template-columns: minmax(0, 1fr); }
+    .cb-bar { width: 64px; }
+    /* Teams on phones (Chris, Dec 5: never scroll sideways): each team a block, its numbers
+       three to a row under the name, each with its own label */
+    .cb-tscroll { overflow: visible; }
+    .cb-ttable { min-width: 0; }
+    .cb-ttable thead { display: none; }
+    .cb-ttable, .cb-ttable tbody, .cb-ttable td { display: block; }
+    .cb-ttable tbody tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 10px; padding: 12px var(--card-pad-x); border-top: 1px solid var(--border-soft); }
+    .cb-ttable tbody tr[hidden] { display: none; }
+    .cb-ttable { width: 100%; table-layout: fixed; }
+    .st-card .cb-ttable tbody td, .st-card .cb-ttable tbody td.num { padding: 0; border: 0; text-align: left; min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+    .cb-ttable td.team-cell { grid-column: 1 / -1; }
+    .cb-ttable td.num::before { content: attr(data-label); display: block; margin-bottom: 2px; font-family: var(--ff-body); font-size: var(--fs-label);
+      font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: var(--ls-label); color: var(--text-muted); overflow-wrap: anywhere; }
+  }
   .dw-search { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 10px; }
   .dw-search .dw-conf { min-height: 44px; flex: 0 1 260px; }
   .dw-empty { padding: 12px 0; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); list-style: none; }

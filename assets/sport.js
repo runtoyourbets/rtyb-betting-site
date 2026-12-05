@@ -3326,7 +3326,7 @@
     var trs = list.map(function(x, i) {
       var hide = q ? (shortName(x.s) + ' ' + (team(x.s).name || '') + ' ' + tcode(x.s)).toLowerCase().indexOf(q) === -1 : paged && i >= CB.shown;
       return '<tr data-i="' + i + '"' + (hide ? ' hidden' : '') + '><td class="team-cell"><a class="tl-team dw-tn" href="' + teamUrl(x.s) + '">' + badge(x.s, 20) + '<span>' + nameHtml(x.s) + '</span></a></td>' +
-        cells(x).map(function(c, j) { return '<td class="num" data-label="' + esc(heads[j]) + '">' + c + '</td>'; }).join('') + '</tr>';
+        cells(x).map(function(c, j) { return '<td class="num" data-label="' + esc(cbShort(heads[j])) + '">' + c + '</td>'; }).join('') + '</tr>';
     }).join('');
     var search = tlCollege() ? '<div class="dw-search"><input type="search" id="cbSearch" placeholder="Find a team" aria-label="Find a team" value="' + esc(CB.q) + '" autocomplete="off">' + confSel(' dw-conf') + '</div>' : '';
     var more = paged && list.length ? '<div class="tl-more cb-more"' + (q ? ' hidden' : '') + '>' + (list.length > CB.shown ? '<button class="seg-btn" type="button" data-cb-more>More</button>' : '') +
@@ -3334,6 +3334,10 @@
     return search + '<div class="st-card cb-tcard"><div class="st-head"><h4>' + esc(title) + '</h4></div><div class="cb-tscroll"><table class="tl-table cb-ttable"><thead><tr><th scope="col">Team</th>' +
       heads.map(function(h) { return '<th class="num" scope="col">' + esc(h) + '</th>'; }).join('') + '</tr></thead><tbody>' +
       (trs || '<tr><td colspan="' + (heads.length + 1) + '" class="dw-empty">No teams in this conference.</td></tr>') + '</tbody></table></div></div>' + more;
+  }
+  // phones: the column names short enough for three to a row
+  function cbShort(h) {
+    return h.replace('Covered', 'Cov').replace(' in all', ' all').replace('1st Quarter', '1Q').replace('1st Period', '1P').replace('1st Half', '1H').replace('First 5', 'F5');
   }
   function cbHi(vals) { var mx = Math.max.apply(null, vals); return vals.map(function(v) { return '<span class="cb-cell' + (v && v === mx ? ' res-win' : '') + '">' + v + '</span>'; }); }
   function renderCombos() {

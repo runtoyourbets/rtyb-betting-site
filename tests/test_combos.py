@@ -51,3 +51,11 @@ class CombosTest(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class CombosPhoneTest(unittest.TestCase):
+    def test_teams_never_scroll_sideways_on_phones(self):
+        css = open(os.path.join(ROOT, 'template.html'), encoding='utf-8').read()
+        self.assertIn('Teams on phones (Chris, Dec 5: never scroll sideways)', css)
+        self.assertIn('.cb-ttable tbody tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));', css)
+        self.assertIn('function cbShort(h)', JS)
