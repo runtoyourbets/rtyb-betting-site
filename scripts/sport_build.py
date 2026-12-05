@@ -474,7 +474,7 @@ def oddsapi_odds(sport, segs=None):
     for doc in [read_json(p, {}) for p in oddsapi_seasons(sport)] + live:
         for key, g in (doc.get('games') or {}).items():
             seg_odds = {seg: {m: {k: v for k, v in line.items() if k != 'books'} for m, line in markets.items() if m != 'tt'}
-                        for seg, markets in (g.get('segments') or {}).items() if segs is None or seg in segs}
+                        for seg, markets in (g.get('segments') or {}).items() if (segs is None or seg in segs) and set(markets) - {'tt'}}
             if seg_odds:
                 was = out.setdefault(key, {'date': g.get('date'), 'away': g.get('away'), 'home': g.get('home'), 'segments': {}})
                 for seg, mk in seg_odds.items():

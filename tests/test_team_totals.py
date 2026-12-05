@@ -41,6 +41,28 @@ class TeamTotalsTest(unittest.TestCase):
         self.assertFalse(any('h2' in k for v in A.TT.values() for k in v.values()))
         self.assertEqual(F.MONTHLY_BUDGET, 200_000)
 
+    def test_backfill_mode(self):
+        import tempfile, json
+        from unittest import mock
+        run = B.Run(1000, False)
+        run.state, run.files = {}, {}
+        games = [{'date': '2026-11-20', 'away': 'bos', 'home': 'mia', 'start': '2026-11-21T00:30:00Z'}]
+        with mock.patch.object(B, 'seasons_for', return_value={'this': (2027, games)}), \
+             mock.patch.object(B.Run, 'hist', return_value={'games': {}}):
+            season, days = B.tt_pending(run, 'nba', 'this')
+        self.assertEqual((season, list(days)), (2027, ['2026-11-20']))
+        self.assertEqual(B.tt_estimate(days, 'nba'), 1 + 30)
+        self.assertEqual(B.tt_pending(run, 'ncaab', 'this'), (None, {}))
+
+    def test_tt_kept_off_grading(self):
+        import sport_build
+        from unittest import mock
+        doc = {'games': {'k': {'date': 'd', 'away': 'a', 'home': 'h', 'segments': {'1q': {'tt': {'away': {}}}, 'game': {'ml': {'away': -110, 'home': -110}, 'tt': {}}}}}}
+        with mock.patch.object(sport_build, 'oddsapi_seasons', return_value=[]), \
+             mock.patch.object(sport_build, 'oddsapi_live', return_value=doc['games']):
+            out = sport_build.oddsapi_odds('nba')
+        self.assertEqual(out['k']['segments'], {'game': {'ml': {'away': -110, 'home': -110}}})
+
 
 if __name__ == '__main__':
     unittest.main()

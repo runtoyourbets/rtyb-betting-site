@@ -19,16 +19,19 @@ name: The Odds API
 # - second-half: the same job with --second-half: past games' 2nd half lines
 #   (NHL: the full game's line after the 1st) at the typical time to the
 #   break. Prints its estimate first; resumable, max_credits per run.
+# - team-totals: the same job with --team-totals: past games' team totals
+#   (oddsapi.TT segments, no NCAAB), 5 minutes before the start, 10 x 2-3
+#   markets a game. sport may be a list (nba,nhl,nfl,ncaaf). Resumable.
 on:
   workflow_dispatch:
     inputs:
       job:
-        description: "backfill, second-half, probe, books, markets, baseball-books or baseball-teams"
+        description: "backfill, second-half, team-totals, probe, books, markets, baseball-books or baseball-teams"
         type: choice
-        options: [backfill, second-half, probe, books, markets, baseball-books, baseball-teams]
+        options: [backfill, second-half, team-totals, probe, books, markets, baseball-books, baseball-teams]
         default: backfill
       sport:
-        description: "backfill: nhl, nba, ncaab, nfl, ncaaf, mlb, wnba or all"
+        description: "backfill: nhl, nba, ncaab, nfl, ncaaf, mlb, wnba or all (team-totals: a list, nba,nhl,nfl,ncaaf)"
         default: all
       season:
         description: "backfill: this, last or both"
@@ -93,7 +96,7 @@ jobs:
           exit 1
 
   oddsapi-backfill:
-    if: github.event.inputs.job == 'backfill' || github.event.inputs.job == 'second-half'
+    if: github.event.inputs.job == 'backfill' || github.event.inputs.job == 'second-half' || github.event.inputs.job == 'team-totals'
     runs-on: ubuntu-latest
     timeout-minutes: 360
     steps:
@@ -115,10 +118,11 @@ jobs:
           MAX_CREDITS: ${{ github.event.inputs.max_credits }}
           JOB: ${{ github.event.inputs.job }}
         run: |
-          echo "$SPORT" | grep -Eqx 'nhl|nba|ncaab|nfl|ncaaf|mlb|wnba|all' || { echo "unknown sport"; exit 1; }
+          echo "$SPORT" | grep -Eqx '((nhl|nba|ncaab|nfl|ncaaf|mlb|wnba),)*(nhl|nba|ncaab|nfl|ncaaf|mlb|wnba)|all' || { echo "unknown sport"; exit 1; }
           echo "$MAX_CREDITS" | grep -Eqx '[0-9]+' || { echo "max_credits must be a number"; exit 1; }
           git config user.name "rtyb-bot"
           git config user.email "actions@users.noreply.github.com"
           EXTRA=""
           if [ "$JOB" = "second-half" ]; then EXTRA="--second-half"; fi
+          if [ "$JOB" = "team-totals" ]; then EXTRA="--team-totals"; fi
           python3 scripts/backfill_oddsapi.py --sport "$SPORT" --season "$SEASON" --max-credits "$MAX_CREDITS" --commit $EXTRA
