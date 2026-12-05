@@ -137,6 +137,16 @@
     if (!Object.keys(use).length && m === 'ml3') use = all;
     var ids = Object.keys(use), out = null;
     if (!ids.length) return null;
+    if (m === 'tt') {   // team totals: each team's total, by the total's rule
+      out = {};
+      ['away', 'home'].forEach(function(sd) {
+        var by = {};
+        Object.keys(books).forEach(function(b) { if (books[b] && books[b][sd]) by[b] = books[b][sd]; });
+        var r = mbBest('total', by, picker, sources);
+        if (r) out[sd] = r;
+      });
+      return Object.keys(out).length ? out : null;
+    }
     if (m !== 'ats' && m !== 'total') {
       var sides = Object.keys(use[ids[0]]).filter(function(k) { return k !== 'line'; });
       use = mbDropOutliers(use, sides);
@@ -348,13 +358,13 @@
   // tight column heads (Matchups cards, game log on phones, hub tables): short and the same everywhere
   function mktShort(k, m) {
     var line = D.sportType === 'baseball' ? 'RL' : D.sport === 'nhl' ? 'PL' : 'Spread';
-    return { ml: 'ML', ml3: 'Tie', ats: line, total: 'O/U', btts: 'BTTS', rfi: 'NRFI', per: 'Result' }[m] || m;
+    return { ml: 'ML', ml3: 'Tie', ats: line, total: 'O/U', btts: 'BTTS', rfi: 'NRFI', per: 'Result', tt: 'TT' }[m] || m;
   }
   function segName(s) { return s.key === 'game' ? 'Game' : s.key === 'f5' ? 'First 5' : s.label; }
   function mktName(k, m) {
-    if (k === 'game') return { ml: 'Moneyline', ats: spreadWord(), total: 'Total', ml3: 'Tie · 3-Way' }[m] || m;
-    if (D.sportType === 'baseball') return { rfi: 'NRFI / YRFI', ml: 'F5 Moneyline', ats: 'F5 Run Line', total: 'F5 Total' }[m] || m;
-    return { ats: spreadWord(), total: D.sport === 'nhl' ? 'Total 1.5' : 'Total', ml: 'Moneyline', btts: 'BTTS', ml3: 'Tie · 3-Way', rfi: 'NRFI / YRFI' }[m] || m;
+    if (k === 'game') return { ml: 'Moneyline', ats: spreadWord(), total: 'Total', ml3: 'Tie · 3-Way', tt: 'Team Total' }[m] || m;
+    if (D.sportType === 'baseball') return { rfi: 'NRFI / YRFI', ml: 'F5 Moneyline', ats: 'F5 Run Line', total: 'F5 Total', tt: 'F5 Team Total' }[m] || m;
+    return { ats: spreadWord(), total: D.sport === 'nhl' ? 'Total 1.5' : 'Total', ml: 'Moneyline', btts: 'BTTS', ml3: 'Tie · 3-Way', rfi: 'NRFI / YRFI', tt: 'Team Total' }[m] || m;
   }
   function isRfi(k) { return D.sportType === 'baseball' && k === '1i'; }
   // Segments without 'ML' in their markets (NCAAB 1st half) show no moneyline / SU anywhere.
@@ -4599,7 +4609,7 @@
     root.addEventListener('contextmenu', function(e) { if (e.target.closest('img[data-tip]')) e.preventDefault(); });
     window.addEventListener('scroll', hide, { passive: true });
   }
-  var MKT_WORD = { ml: 'moneyline', ml3: '3-way moneyline', ats: 'spread', total: 'total', btts: 'BTTS', rfi: 'NRFI / YRFI' };
+  var MKT_WORD = { ml: 'moneyline', ml3: '3-way moneyline', ats: 'spread', total: 'total', btts: 'BTTS', rfi: 'NRFI / YRFI', tt: 'team totals' };
   var YN_SIDES = { total: ['over', 'under'], btts: ['yes', 'no'], rfi: ['yrfi', 'nrfi'] };
   // one: {box, day, away, home, onBooks} draws one game's table into box (the
   // head to head page): no date bar, the segment and market tabs and the
@@ -4657,6 +4667,8 @@
         : [['game', 'ats', 'Spread', 'side'], ['game', 'total', 'Total', 'yn'], ['game', 'ml', 'Moneyline', 'side']];
       // the 2nd Half pill (spread sports, past days): Spread · Total · Moneyline at halftime
       var H2_MKTS = [['2h', 'ats', 'Spread', 'side'], ['2h', 'total', 'Total', 'yn'], ['2h', 'ml', 'Moneyline', 'side']];
+      // Team Total (Dec 5): the last pill wherever its lines are saved (odds.json `tt`)
+      if ((O.tt || []).indexOf('game') !== -1) GAME_MKTS = GAME_MKTS.concat([['game', 'tt', 'Team Total', 'tt']]);
       function markets(k) { return k === 'game' ? GAME_MKTS : k === '2h' ? H2_MKTS : (O.markets || []).filter(function(x) { return x[0] === k; }); }
       // a game's odds block for a segment: the Game pill reads the day file's `full` block, 2nd Half its `half`
       function gsrc(g, k) { return k === 'game' ? (g.full || {}) : k === '2h' ? (g.half || {}) : g; }
@@ -4666,11 +4678,18 @@
       // the rows for one market: [side key, label (null = the team on that row)]
       function sides(m, kind) {
         if (kind === 'ml3') return [['away', null], ['draw', 'Tie'], ['home', null]];
+        // team totals: each team's Over, then its Under (four rows a game)
+        if (kind === 'tt') return [['away.over', null, 'away'], ['away.under', null, 'away'], ['home.over', null, 'home'], ['home.under', null, 'home']];
         if (kind === 'yn') return [[(YN_SIDES[m] || ['over', 'under'])[0], null, 'away'], [(YN_SIDES[m] || ['over', 'under'])[1], null, 'home']];
         return [['away', null], ['home', null]];
       }
       // {line, price, link} for one source and side
+      function ttSplit(s) { var x = s.split('.'); return { t: x[0], ou: x[1], pre: x[1] === 'over' ? 'o' : 'u' }; }
       function val(row, m, s) {
+        if (m === 'tt') {
+          var q = ttSplit(s), r = row && row[q.t];
+          return r && r[q.ou] ? { line: q.pre + r.line, price: r[q.ou].price, link: r[q.ou].link } : null;
+        }
         if (!row || !row[s]) return null;
         if (m === 'total') return { line: row.line, price: row[s].price, link: row[s].link };
         return { line: row[s].line != null ? signed(row[s].line) : null, price: row[s].price, link: row[s].link };
@@ -4678,6 +4697,7 @@
       // the best (or Open) price for a side, from g.best / g.open
       function top(src, m, s) {
         if (!src) return null;
+        if (m === 'tt') { var q = ttSplit(s), r = src[q.t]; return r && r[q.ou] != null ? { line: q.pre + r.line, price: r[q.ou] } : null; }
         if (m === 'total') return src[s] != null ? { line: src.line, price: src[s] } : null;
         if (m === 'ats') return src[s] ? { line: signed(src[s].line), price: src[s].price } : null;
         return src[s] != null ? { line: null, price: src[s] } : null;

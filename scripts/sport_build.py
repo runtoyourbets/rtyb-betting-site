@@ -231,6 +231,17 @@ def best_price(market, books):
         return {s: (row.get(s) or {}).get('price') for s in ('yes', 'no')}
     cfg = books_cfg.settings()
     sharp = {b for b in books if b not in EXCHANGES and b not in EXTRA_BOOKS and cfg.counts(b)}
+    if market == 'tt':   # team totals: each team's total, by the total's rule
+        out = {}
+        for side in ('away', 'home'):
+            by = {b: r[side] for b, r in books.items() if isinstance(r, dict) and r.get(side)}
+            try:
+                best = feed.best_of('total', by, sharp) if by else None
+            except (KeyError, TypeError, ValueError):
+                best = None
+            if best:
+                out[side] = best
+        return out or None
     try:
         return feed.best_of(market, books, sharp)
     except (KeyError, TypeError, ValueError):
@@ -276,6 +287,11 @@ def write_odds_page(sp, slug_dir, now_utc, schedule, meta=None, extra=None, week
             extras.setdefault((x['date'], x['away'], x['home']), {}).setdefault(seg, {}).update(mk)
 
     shown = {(x[0], x[1]) for x in sp['family_markets']}
+    # team totals (oddsapi.TT, Dec 5): a TT pill after the segment's markets
+    import oddsapi
+    tt_segs = list(oddsapi.TT.get(sp['key']) or {})
+    shown |= {(seg, 'tt') for seg in tt_segs}
+    tt_have = set()
 
     cfg = books_cfg.settings()
 
@@ -284,7 +300,7 @@ def write_odds_page(sp, slug_dir, now_utc, schedule, meta=None, extra=None, week
         show (3-way: NHL only); `segs`: the full game's ml / ats / total instead."""
         books = cfg.filter(books)
         if segs:
-            return {seg: {m: dict(by) for m, by in mk.items() if m in ('ml', 'ats', 'total') and by}
+            return {seg: {m: dict(by) for m, by in mk.items() if m in ('ml', 'ats', 'total', 'tt') and by}
                     for seg, mk in books.items() if seg in segs}
         return {seg: {m: dict(by) for m, by in mk.items() if (seg, m) in shown}
                 for seg, mk in books.items()}
@@ -371,6 +387,8 @@ def write_odds_page(sp, slug_dir, now_utc, schedule, meta=None, extra=None, week
                     'best': best, 'open': bests(opens) if opens else {}}
             if full and full['best'].get('game'):
                 game['full'] = full
+                if (full['books'].get('game') or {}).get('tt'):
+                    tt_have.add('game')
             if state == 'final' and sg.get('h2'):
                 # the 2nd Half pill: each book's halftime price (The Odds API's
                 # next-morning capture) with the best outlined, as on the other
@@ -405,8 +423,11 @@ def write_odds_page(sp, slug_dir, now_utc, schedule, meta=None, extra=None, week
             os.remove(os.path.join(out_dir, name))
     names = all_book_names()
     markets = [list(x) for x in sp['family_markets'] if not have or (x[0], x[1]) in have]
+    markets += [[seg, 'tt', 'Team Total', 'tt'] for seg in tt_segs if seg != 'game' and (seg, 'tt') in have]
+    tt_have |= {seg for seg in tt_segs if (seg, 'tt') in have}
     write_json(index_path, dict(meta or {}, updated=feed.get('updated'), calendar=sp['calendar'],
-                                weeks=weeks or None, markets=markets, days=days, lineDays=line_days,
+                                weeks=weeks or None, markets=markets, tt=[x for x in tt_segs if x in tt_have] or None,
+                                days=days, lineDays=line_days,
                                 order=cfg.order(used, lambda ids: source_order(ids, names)),
                                 sources={b: dict({'name': names.get(b, f'Source {b}')},
                                                  **({'logo': book_logo(b)} if book_logo(b) else {}),

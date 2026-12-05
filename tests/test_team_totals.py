@@ -63,6 +63,20 @@ class TeamTotalsTest(unittest.TestCase):
             out = sport_build.oddsapi_odds('nba')
         self.assertEqual(out['k']['segments'], {'game': {'ml': {'away': -110, 'home': -110}}})
 
+    def test_best_price(self):
+        import sport_build
+        row = lambda a, b: {'away': {'line': a, 'over': {'price': -115}, 'under': {'price': -105}},
+                            'home': {'line': b, 'over': {'price': -110}, 'under': {'price': -110}}}
+        best = sport_build.best_price('tt', {'1': row(28.5, 27.5), '2': row(28.5, 27.5)})
+        self.assertEqual(best['away'], {'line': 28.5, 'over': -115, 'under': -105})
+        self.assertEqual(best['home']['line'], 27.5)
+
+    def test_odds_page_pill(self):
+        js = open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'assets', 'sport.js'), encoding='utf-8').read()
+        self.assertIn("tt: 'TT'", js)                       # the short name
+        self.assertIn("['game', 'tt', 'Team Total', 'tt']", js)   # the Game pill's last market
+        self.assertIn("if (kind === 'tt')", js)             # four rows: each team's Over, then Under
+
 
 if __name__ == '__main__':
     unittest.main()
