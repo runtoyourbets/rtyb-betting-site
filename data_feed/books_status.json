@@ -82,7 +82,7 @@
    "coverage": {
     "nba": 95,
     "ncaab": 64,
-    "ncaaf": 70,
+    "ncaaf": 80,
     "nfl": 100,
     "nhl": 0
    },
@@ -110,7 +110,7 @@
     "ncaab": 67,
     "ncaaf": 100,
     "nfl": 100,
-    "nhl": 77
+    "nhl": 81
    },
    "group": "Sportsbook",
    "last_seen": "2026-12-05",
@@ -159,7 +159,7 @@
   "89": {
    "coverage": {
     "nba": 100,
-    "ncaab": 67,
+    "ncaab": 66,
     "ncaaf": 100,
     "nfl": 100,
     "nhl": 0
