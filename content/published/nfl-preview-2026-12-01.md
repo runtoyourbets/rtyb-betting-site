@@ -8,7 +8,7 @@ written: 2026-12-01T13:16Z
 model: claude-opus-5-5
 check: ["91"]
 week: 13
-lead: nfl:401873108
+lead: nfl:401873098
 motd: nfl:401873108
 stat_of_night: {"sport":"nfl","number":"100%","line":"TEN lost the 1H · 11-0","text":"The Tennessee Titans have lost the first half in all 11 games this season, and they host the Washington Commanders on Sunday."}
 league_trend: {"sport":"nfl","number":"77%","line":"Fade big underdogs · 1H ML · 64-19","text":"Fading big underdogs on first-half moneylines is 77% (64-19), fitting San Francisco 49ers at New York Giants, Detroit Lions at Atlanta Falcons and 9 more.","id":"tier4:1h:ml:fade"}
