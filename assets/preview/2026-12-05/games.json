@@ -286,7 +286,7 @@
    },
    {
     "label": "NCAAB · Providence at Rhode Island · 12:00 PM ET",
-    "trends": 3,
+    "trends": 4,
     "value": "ncaab:401909538"
    },
    {
@@ -441,12 +441,12 @@
    },
    {
     "label": "NCAAB · Oakland at IU Indianapolis · 2:00 PM ET",
-    "trends": 8,
+    "trends": 9,
     "value": "ncaab:401919211"
    },
    {
     "label": "NCAAB · Omaha at Lindenwood · 2:00 PM ET",
-    "trends": 7,
+    "trends": 8,
     "value": "ncaab:401929041"
    },
    {
@@ -1202,7 +1202,7 @@
    },
    {
     "label": "Providence at Rhode Island · 12:00 PM ET",
-    "trends": 3,
+    "trends": 4,
     "value": "ncaab:401909538"
    },
    {
@@ -1332,12 +1332,12 @@
    },
    {
     "label": "Oakland at IU Indianapolis · 2:00 PM ET",
-    "trends": 8,
+    "trends": 9,
     "value": "ncaab:401919211"
    },
    {
     "label": "Omaha at Lindenwood · 2:00 PM ET",
-    "trends": 7,
+    "trends": 8,
     "value": "ncaab:401929041"
    },
    {
