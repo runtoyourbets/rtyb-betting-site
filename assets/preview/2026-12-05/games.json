@@ -680,11 +680,6 @@
     "value": "ncaab:401921724"
    },
    {
-    "label": "NCAAB · UAB at Troy · 5:15 PM ET",
-    "trends": 5,
-    "value": "ncaab:401919023"
-   },
-   {
     "label": "NCAAB · Kennesaw State at Austin Peay · 5:30 PM ET",
     "trends": 7,
     "value": "ncaab:401917956"
@@ -698,6 +693,11 @@
     "label": "NCAAB · Texas State at Houston · 5:30 PM ET",
     "trends": 4,
     "value": "ncaab:401925704"
+   },
+   {
+    "label": "NCAAB · UAB at Troy · 5:47 PM ET",
+    "trends": 5,
+    "value": "ncaab:401919023"
    },
    {
     "label": "NCAAB · Kent State at Toledo · 6:00 PM ET",
@@ -1556,11 +1556,6 @@
     "value": "ncaab:401921724"
    },
    {
-    "label": "UAB at Troy · 5:15 PM ET",
-    "trends": 5,
-    "value": "ncaab:401919023"
-   },
-   {
     "label": "Kennesaw State at Austin Peay · 5:30 PM ET",
     "trends": 7,
     "value": "ncaab:401917956"
@@ -1574,6 +1569,11 @@
     "label": "Texas State at Houston · 5:30 PM ET",
     "trends": 4,
     "value": "ncaab:401925704"
+   },
+   {
+    "label": "UAB at Troy · 5:47 PM ET",
+    "trends": 5,
+    "value": "ncaab:401919023"
    },
    {
     "label": "Kent State at Toledo · 6:00 PM ET",
