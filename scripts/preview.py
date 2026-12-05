@@ -75,6 +75,7 @@ MIN_TRENDS = 2          # the lead game needs 2+ trends
 RATE_MIN = 10           # a season rate counts with 10+ games
 PACKET_MAX = 15         # games in a sport's packet (college slates run 60+)
 LEADS = os.path.join(ROOT, 'content', 'preview_leads.json')
+SKIP_PLAYED = False     # the admin's Redraft: a week's games already started or final are left out (Chris, Dec 5)
 CARD_DIR = 'assets/preview'
 CARD_W, CARD_H = 600, 315   # CSS px, drawn at 2x: 1200x630
 BIG_LOGO = 320              # px, the card's logos (assets/logos/{sport}/lg/)
@@ -166,7 +167,8 @@ def slate(sport, day):
         w = week_of(sport, day)
         if not w:
             return None, [], day
-        games = [g for d, g in sport.all_games() if g.get('wk') == w['key'] and d >= day and in_league(sport, g)]
+        games = [g for d, g in sport.all_games() if g.get('wk') == w['key'] and d >= day and in_league(sport, g)
+                 and not (SKIP_PLAYED and g.get('state') in ('in', 'final', 'post'))]
         if not weekly(sport):
             games = [g for g in games if on_day(g, day)]
         return w['key'], sorted(games, key=lambda g: g.get('start') or ''), w['start']

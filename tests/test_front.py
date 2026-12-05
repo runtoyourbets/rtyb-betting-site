@@ -279,12 +279,12 @@ def nfl_game(i, day, wk, state='final', away_wins=True):
 
 class WeekResults(unittest.TestCase):
     """Football hubs between weeks: Week N Results, not Yesterday's Best."""
-    def hub(self, now):
+    def hub(self, now, wk2='2026-09-20'):
         S = FakeSport('nfl', {'2026-09-13': [nfl_game(i, '2026-09-13', '2-1', away_wins=i % 4 != 0) for i in range(12)],
-                              '2026-09-20': [nfl_game(20 + i, '2026-09-20', '2-2', state='pre') for i in range(2)]})
+                              wk2: [nfl_game(20 + i, wk2, '2-2', state='pre') for i in range(2)]})
         S.weekly = True
         S.doc['weeks'] = [{'key': '2-1', 'label': 'Week 1', 'start': '2026-09-13', 'end': '2026-09-13', 'games': 12},
-                          {'key': '2-2', 'label': 'Week 2', 'start': '2026-09-20', 'end': '2026-09-20', 'games': 2}]
+                          {'key': '2-2', 'label': 'Week 2', 'start': wk2, 'end': '2026-09-21', 'games': 2}]
         S.odds_page = 'nfl/odds/'
         return front.hub_hero({'nfl': S}, {'layout': 'no_games', 'next': '2026-09-20'}, '', now)
 
@@ -295,7 +295,17 @@ class WeekResults(unittest.TestCase):
         self.assertIn('1Q</span><span class="yb-dot">&middot;</span><span class="yb-mk">Favorites ATS', html)
         self.assertIn('75% (9-3)', html)                                      # the guides' fav_ats numbers
         self.assertIn('href="nfl/odds/?week=2-1#og-', html)                   # each result links to its game
-        self.assertIn('Week 2 preview coming Thu, Sep 17', html)
+        self.assertIn('Week 2 preview coming Tue, Sep 15', html)          # drafted Tuesday (sports.weekly_draft_day)
+
+    def test_no_coming_line_once_the_preview_is_drafted(self):
+        html = self.hub(datetime(2026, 9, 16, 16, tzinfo=timezone.utc))   # Wednesday: drafted, waiting in admin
+        self.assertIn('Week 1 Results', html)
+        self.assertNotIn('preview coming', html)
+
+    def test_next_week_started_drops_last_weeks_results(self):
+        # Week 2 opened Thursday; Saturday shows Week 2, preview approved or not (Chris, Dec 5)
+        html = self.hub(datetime(2026, 9, 19, 16, tzinfo=timezone.utc), wk2='2026-09-17')
+        self.assertNotIn('Week 1 Results', html)
 
     def test_game_day_of_the_week_is_not_between_weeks(self):
         self.assertNotIn('Week 1 Results', self.hub(datetime(2026, 9, 13, 23, tzinfo=timezone.utc)))

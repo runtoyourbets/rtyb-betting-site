@@ -1777,7 +1777,11 @@ def between_weeks(sport, today):
     """Football: the week just finished when `today` is after its last game
     (the hub shows its results until the next week's preview is up), else None."""
     wk = last_week(sport, today)
-    return wk if wk and wk['end'] < today else None
+    if not wk or wk['end'] >= today:
+        return None
+    # the next week has kicked off (preview approved or not): show it, not last week (Chris, Dec 5)
+    nxt = next((w for w in sport.doc.get('weeks') or [] if w['start'] > wk['end']), None)
+    return None if nxt and nxt['start'] <= today else wk
 
 
 def week_results(sport, wk, now_utc, root=''):
@@ -1860,8 +1864,11 @@ def week_results(sport, wk, now_utc, root=''):
     coming = ''
     if nxt and pv.weekly(sport):
         today = now_utc.astimezone(ET).date()
-        thu = today + timedelta(days=(3 - today.weekday()) % 7)   # the Week Preview is drafted Thursday
-        coming = f'<p class="wr-next">{esc(nxt["label"])} preview coming {esc(day_label(thu.isoformat()))}</p>'
+        start = Date.fromisoformat(nxt["start"])
+        # the Week Preview is drafted on sports.weekly_draft_day() (Tuesday) before the week's first game
+        due = start - timedelta(days=(start.weekday() - sports.weekly_draft_day()) % 7)
+        if due >= today:   # once it's drafted the line goes (it waits in admin, not on the page)
+            coming = f'<p class="wr-next">{esc(nxt["label"])} preview coming {esc(day_label(due.isoformat()))}</p>'
     def pair(a, b):   # side by side on desktop, stacked on phones
         return f'<div class="wr-two"><div>{a}</div><div>{b}</div></div>' if a and b else a or b
     records = part('Records', rec)

@@ -690,6 +690,29 @@ def save(kind, sport, day, body, model, packet):
     print(f'wrote {os.path.relpath(draft_path(kind, sport, day), ROOT)}' + (f' (check: {", ".join(check)})' if check else ''))
 
 
+def redraft_setup(sport, day):
+    """The admin's Redraft (and Draft now): a weekly preview covers only the
+    week's games still to play, and the lead game picked in admin (the
+    draft's saved `lead:`) is the one the new draft is written around; a
+    lead that's already played or gone falls back to a fresh pick."""
+    pv.SKIP_PLAYED = True
+    path = draft_path('preview', sport, day)
+    m = re.search(r'^lead:\s*(\S+)\s*$', open(path, encoding='utf-8').read(), re.M) if os.path.exists(path) else None
+    leads = pv.read_json(pv.LEADS, {}) or {}
+    got = pv.find_game(sport, day, m.group(1)) if m else None
+    if got:
+        sp, g, _ = got
+        leads.setdefault(day, {})[sport] = {'sport': sp.key, 'id': str(g['id'])}
+    elif (leads.get(day) or {}).get(sport):   # the stored lead: kept only while it's still to play
+        saved = leads[day][sport]
+        if pv.find_game(sport, day, f"{saved['sport']}:{saved['id']}"):
+            return
+        del leads[day][sport]
+    else:
+        return
+    pv.write_json(pv.LEADS, leads)
+
+
 def exists(kind, sport, day):
     """A draft or published piece for that day; a weekly preview: for that week."""
     name = f'{sport}-{kind}-{day}.md'
@@ -771,6 +794,8 @@ if __name__ == '__main__':
         day = args[2] if len(args) > 2 else datetime.now(ET).date().isoformat()
         if published(kind, sport, day) and '--dry-run' not in sys.argv:   # the admin's Redraft: unpublish first
             sys.exit(f'{sport}-{kind}-{day} is published; unpublish it before redrafting')
+        if kind == 'preview':
+            redraft_setup(sport, day)
         packet = packet_for(kind, sport, day)
         if '--dry-run' in sys.argv or not packet:
             print(json.dumps(packet, indent=1, ensure_ascii=False))

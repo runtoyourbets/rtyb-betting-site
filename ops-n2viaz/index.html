@@ -1910,6 +1910,10 @@
     if (withDay) { o.weekday = 'short'; o.month = 'short'; o.day = 'numeric'; }
     return d.toLocaleString('en-US', o);
   }
+  function etDay(iso) {   // "2026-12-05", the ET date of a time
+    var d = new Date(iso);
+    return isNaN(d) ? '' : d.toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
+  }
   function dayLabel(d) { return new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' }); }
   function isPreview(f) { return /^content\/(drafts|published)\/[a-z]+-preview-\d{4}-\d{2}-\d{2}\.md$/.test(f.path); }
   function keyOf(path) { return /([a-z]+)-preview-(\d{4}-\d{2}-\d{2})\.md$/.exec(path); }
@@ -1972,9 +1976,11 @@
   function histRows(key) { return ((PV.index || {})[key] || []); }
   function entryOf(p) { return histRows(p.key).filter(function(x) { return x.date === p.date; })[0] || {}; }
   function whenLine(p) {
-    var meta = draftMeta(p.text), e = entryOf(p), past = p.date !== PV.today && !p.current;
-    if (p.live) return 'Published ' + etTime(meta.published || e.published, past);
-    return 'Drafted ' + etTime(meta.written || e.written, past) + ' · not published';
+    var meta = draftMeta(p.text), e = entryOf(p);
+    // the day shows whenever it isn't today ("Drafted Tue, Dec 1, 8:18 AM": a weekly draft is days old by Saturday)
+    function when(iso) { return etTime(iso, etDay(iso) !== PV.today); }
+    if (p.live) return 'Published ' + when(meta.published || e.published);
+    return 'Drafted ' + when(meta.written || e.written) + ' · not published';
   }
   function boxField(cls, label, value, key, f, area) {
     return '<label class="pv-f ' + cls + '">' + label + (area ? '<textarea data-box="' + key + '" data-f="' + f + '" rows="4">' + escHtml(value) + '</textarea>'
@@ -2108,9 +2114,13 @@
       document.getElementById('pvLead').innerHTML =
         '<p class="pv-l">Lead game</p>' + (opts ? '<select data-lead>' + opts + '</select>' : '<p class="empty">' + escHtml(gameLabel(info, lead)) + '</p>') +
         '<p class="draft-warn" data-warn' + (lead && lead === motd ? '' : ' hidden') + '>That&rsquo;s the Matchup of the Day. Allowed, but the lead is usually a different game.</p>' +
+        (p.live ? '' : '<p class="draft-warn" data-relead hidden>The story is still about the old lead game. Click Redraft to rewrite it around this one (the pick is saved first, about 2 minutes).</p>') +
         '<p class="pv-l">' + (p.key === 'all' ? 'Site&rsquo;s' : 'Sport&rsquo;s') + ' Matchup of the Day</p><p>' + escHtml(motd ? gameLabel(info, motd) : 'None') + '</p>';
       var sel = document.querySelector('#pvLead [data-lead]');
-      if (sel) sel.addEventListener('change', function() { PV.dirty = true; document.querySelector('#pvLead [data-warn]').hidden = sel.value !== motd; });
+      if (sel) sel.addEventListener('change', function() {
+        PV.dirty = true; document.querySelector('#pvLead [data-warn]').hidden = sel.value !== motd;
+        var rl = document.querySelector('#pvLead [data-relead]'); if (rl) rl.hidden = sel.value === (draftMeta(p.saved).lead || lead);
+      });
     });
     card.querySelectorAll('#pvEdit input, #pvEdit textarea').forEach(function(el) {
       el.addEventListener(el.type === 'checkbox' ? 'change' : 'input', function() { PV.dirty = true; if (el.id === 'pvBody' || el.id === 'pvHead') refreshFlags(p); });
@@ -2137,8 +2147,17 @@
     if (pub) pub.addEventListener('click', function() { if (armed(pub, 'Click again to publish')) save(p, pub, 'publish'); });
     var rd = document.getElementById('pvRedraft');
     if (rd) rd.addEventListener('click', function() {
-      if (!armed(rd, PV.dirty ? 'Unsaved edits will be lost: click again' : 'Click again to redraft')) return;
-      runDraft(p.key, p.date, p.path, draftMeta(p.saved).written, rd);
+      var sel = document.querySelector('#pvLead [data-lead]'), relead = sel && sel.value && sel.value !== (draftMeta(p.saved).lead || '');
+      if (!armed(rd, relead ? 'Click again to redraft around the new lead' : PV.dirty ? 'Unsaved edits will be lost: click again' : 'Click again to redraft')) return;
+      if (!relead) return runDraft(p.key, p.date, p.path, draftMeta(p.saved).written, rd);
+      // a new lead game: save just the pick (the drafter reads the draft's lead:), then redraft around it
+      var text = fmSet(p.saved, 'lead', sel.value), st = document.getElementById('pvStatus');
+      callWorker('/content/save', { path: p.path, text: text }, st, rd, 'Saving the lead', 'Lead saved.')
+        .then(function() {
+          p.text = p.saved = text; PV.dirty = false;
+          PV.files.forEach(function(x) { if (x.path === p.path) x.text = text; });
+          runDraft(p.key, p.date, p.path, draftMeta(text).written, rd);
+        }).catch(function() {});
     });
   }
   function save(p, btn, act) {
