@@ -3420,12 +3420,13 @@
    "sel": "home",
    "sport": "ncaab",
    "start": "2026-12-04T23:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Rider"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "ncaab|401911339|game|total|lo": {
    "against": 0,
@@ -4169,6 +4170,12 @@
    "agree": 3,
    "align": "Mixed",
    "away": "sam-houston-bearkats",
+   "close": {
+    "line": 1.5,
+    "price": -114
+   },
+   "clv": 0.0089,
+   "clv_line": 0.0,
    "date": "2026-12-04",
    "evidence": [
     "E1",
@@ -4570,13 +4577,14 @@
    "sel": "lo",
    "sport": "ncaab",
    "start": "2026-12-04T23:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Plus",
     "Rider"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 1.0
   },
   "ncaab|401924780|game|ml|home": {
    "against": 1,
@@ -5086,6 +5094,12 @@
    "agree": 6,
    "align": "Aligned",
    "away": "texas-tech-red-raiders",
+   "close": {
+    "line": -0.5,
+    "price": 105
+   },
+   "clv": -0.022,
+   "clv_line": -1.0,
    "date": "2026-12-04",
    "evidence": [
     "E1",
@@ -5135,6 +5149,11 @@
    "agree": 3,
    "align": "Aligned",
    "away": "texas-tech-red-raiders",
+   "close": {
+    "line": null,
+    "price": -108
+   },
+   "clv": -0.046,
    "date": "2026-12-04",
    "evidence": [
     "E5",
@@ -5179,6 +5198,12 @@
    "agree": 6,
    "align": "Aligned",
    "away": "texas-tech-red-raiders",
+   "close": {
+    "line": 62.5,
+    "price": -109
+   },
+   "clv": 0.0,
+   "clv_line": 1.0,
    "date": "2026-12-04",
    "evidence": [
     "E1",
@@ -5538,6 +5563,12 @@
    "agree": 5,
    "align": "Mixed",
    "away": "san-diego-state-aztecs",
+   "close": {
+    "line": -4.5,
+    "price": -105
+   },
+   "clv": 0.0122,
+   "clv_line": 0.0,
    "date": "2026-12-04",
    "evidence": [
     "E1",
@@ -9117,6 +9148,11 @@
    "agree": 3,
    "align": "Mixed",
    "away": "CHI",
+   "close": {
+    "line": null,
+    "price": -190
+   },
+   "clv": 0.006,
    "date": "2026-12-04",
    "evidence": [
     "E5",
@@ -9161,6 +9197,12 @@
    "agree": 3,
    "align": "Aligned",
    "away": "CHI",
+   "close": {
+    "line": 1.5,
+    "price": -135
+   },
+   "clv": 0.0093,
+   "clv_line": 0.0,
    "date": "2026-12-04",
    "evidence": [
     "E5",
