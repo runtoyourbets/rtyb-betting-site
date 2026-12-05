@@ -901,7 +901,7 @@
    },
    {
     "label": "NBA · Memphis Grizzlies at Portland Trail Blazers · 10:00 PM ET",
-    "trends": 14,
+    "trends": 18,
     "value": "nba:401909453"
    },
    {
@@ -921,7 +921,7 @@
    }
   ],
   "lead": "ncaaf:401869534",
-  "motd": "nba:401909452"
+  "motd": "nba:401909453"
  },
  "nba": {
   "codes": [
@@ -938,12 +938,12 @@
    },
    {
     "label": "Memphis Grizzlies at Portland Trail Blazers · 10:00 PM ET",
-    "trends": 14,
+    "trends": 18,
     "value": "nba:401909453"
    }
   ],
   "lead": "nba:401909453",
-  "motd": "nba:401909452"
+  "motd": "nba:401909453"
  },
  "ncaab": {
   "codes": [
