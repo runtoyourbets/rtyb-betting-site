@@ -3535,6 +3535,12 @@
    "agree": 4,
    "align": "Aligned",
    "away": "uconn-huskies",
+   "close": {
+    "line": 161.5,
+    "price": -110
+   },
+   "clv": 0.0,
+   "clv_line": -0.5,
    "date": "2026-12-04",
    "evidence": [
     "E1",
@@ -3949,6 +3955,12 @@
    "agree": 3,
    "align": "Mixed",
    "away": "lafayette-leopards",
+   "close": {
+    "line": 1.5,
+    "price": -110
+   },
+   "clv": 0.0,
+   "clv_line": 0.0,
    "date": "2026-12-04",
    "evidence": [
     "E4",
@@ -4676,6 +4688,12 @@
    "agree": 3,
    "align": "Aligned",
    "away": "merrimack-warriors",
+   "close": {
+    "line": 71.5,
+    "price": 100
+   },
+   "clv": -0.0122,
+   "clv_line": 0.0,
    "date": "2026-12-04",
    "evidence": [
     "E1",
@@ -5605,6 +5623,11 @@
    "agree": 5,
    "align": "Mixed",
    "away": "louisiana-tech-bulldogs",
+   "close": {
+    "line": null,
+    "price": -145
+   },
+   "clv": 0.0192,
    "date": "2026-12-04",
    "evidence": [
     "E4",
@@ -5656,6 +5679,11 @@
    "agree": 5,
    "align": "Mixed",
    "away": "louisiana-tech-bulldogs",
+   "close": {
+    "line": null,
+    "price": -169
+   },
+   "clv": 0.0574,
    "date": "2026-12-04",
    "evidence": [
     "E4",
@@ -8933,6 +8961,11 @@
    "agree": 3,
    "align": "Mixed",
    "away": "SJ",
+   "close": {
+    "line": null,
+    "price": -185
+   },
+   "clv": 0.0,
    "date": "2026-12-04",
    "evidence": [
     "E1",
@@ -8978,6 +9011,11 @@
    "agree": 6,
    "align": "Aligned",
    "away": "SJ",
+   "close": {
+    "line": null,
+    "price": -145
+   },
+   "clv": -0.016,
    "date": "2026-12-04",
    "evidence": [
     "E1",
@@ -9030,6 +9068,11 @@
    "agree": 3,
    "align": "Aligned",
    "away": "SJ",
+   "close": {
+    "line": null,
+    "price": -143
+   },
+   "clv": -0.0412,
    "date": "2026-12-04",
    "evidence": [
     "E5",
