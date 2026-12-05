@@ -772,17 +772,21 @@ def visible(now_utc):
     return [p for p in daily.load() if p['kind'] == 'preview' and p['date'] <= today]
 
 
-def drafts(day):
-    """Today's drafts ({key: piece}), for the admin's image cards."""
+def drafts(day, weekly_too=False):
+    """Today's drafts ({key: piece}), for the admin's image cards;
+    weekly_too: also a weekly sport's draft from earlier in the week
+    (drafted Tuesday, redrafted Saturday: its card follows the redraft)."""
     out = {}
     folder = os.path.join(ROOT, 'content', 'drafts')
+    week_ago = (date.fromisoformat(day) - timedelta(days=6)).isoformat()
     for name in sorted(os.listdir(folder)) if os.path.isdir(folder) else []:
         m = re.fullmatch(r'([a-z]+)-preview-(\d{4}-\d{2}-\d{2})\.md', name)
-        if not m or m.group(2) != day:
+        if not m or not (m.group(2) == day or (weekly_too and week_ago <= m.group(2) < day and m.group(1) in sports.BY_KEY
+                                                and weekly(sport_of(m.group(1))))):
             continue
         with open(os.path.join(folder, name), encoding='utf-8') as f:
             meta, body = daily.parse(f.read())
-        out[m.group(1)] = {'sport': m.group(1), 'date': day, 'lead': meta.get('lead'), 'body': body}
+        out[m.group(1) if m.group(2) == day else (m.group(1), m.group(2))] = {'sport': m.group(1), 'date': m.group(2), 'lead': meta.get('lead'), 'body': body}
     return out
 
 
@@ -1742,9 +1746,9 @@ def build_cards(now_utc, logo_svg):
     for p in visible(now_utc):
         want[(p['sport'], p['date'])] = p.get('lead')
         bodies[(p['sport'], p['date'])] = p.get('body')
-    for key, p in drafts(today).items():
-        want.setdefault((key, today), p.get('lead'))
-        bodies.setdefault((key, today), p.get('body'))
+    for p in drafts(today, weekly_too=True).values():
+        want.setdefault((p['sport'], p['date']), p.get('lead'))
+        bodies.setdefault((p['sport'], p['date']), p.get('body'))
     jobs, keys = [], []
     for (key, day), override in sorted(want.items()):
         if key != ALL and key not in sports.BY_KEY:
