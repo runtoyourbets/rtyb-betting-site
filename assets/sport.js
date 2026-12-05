@@ -3340,6 +3340,33 @@
     return h.replace('Covered', 'Cov').replace(' in all', ' all').replace('1st Quarter', '1Q').replace('1st Period', '1P').replace('1st Half', '1H').replace('First 5', 'F5');
   }
   function cbHi(vals) { var mx = Math.max.apply(null, vals); return vals.map(function(v) { return '<span class="cb-cell' + (v && v === mx ? ' res-win' : '') + '">' + v + '</span>'; }); }
+  // what the view shows, in plain words, with an example (Chris, Dec 5: "these need explaining")
+  function cbHelp(k, P) {
+    var ml = cbMl(), fav = ml ? 'won' : 'covered', seg = cbSegName(k), chain = cbSegs().map(function(x) { return x === 'game' ? 'the game' : cbSegName(x); }).join(', ').replace(/, ([^,]*)$/, ' and $1');
+    var t;
+    if (CB.view === 'pairings' && CB.who === 'all') {
+      t = '<b>Every game lands in one box.</b> Two questions: did the favorite ' + (ml ? 'win' : 'cover') + ' the ' + esc(seg.toLowerCase() === 'game' ? 'game' : seg) + ', and did it go Over or Under? ' +
+        cbExample(P, fav) + ' The green box has hit most: that is the pairing a same-game parlay on the ' + (ml ? 'moneyline' : 'spread') + ' and the total would have cashed most often.' +
+        (ml && k !== 'game' ? ' <b>Tied</b>: the ' + esc(seg) + ' ended level, so neither side won it.' : '');
+    } else if (CB.view === 'pairings') {
+      t = '<b>Each team&rsquo;s own boxes.</b> ' + (ml ? 'Won' : 'Covered') + '/Over 6: in 6 of its games the team ' + fav + ' the ' + esc(seg.toLowerCase() === 'game' ? 'game' : seg) + ' and the game went Over. The green box is the team&rsquo;s most common one.';
+    } else if (CB.view === 'sides') {
+      t = '<b>Did the early ' + (ml ? 'winner' : 'cover') + ' hold?</b> Wire to Wire: when the favorite ' + fav + ' the ' + esc(cbSegName(cbSegs()[0])) + ', how often it also ' + fav + ' the game (Held) or not (Flipped). ' +
+        '<b>Boat Racers</b> ' + fav + ' the ' + esc(chain) + '; <b>Getting Run</b> lost all of them.';
+    } else {
+      t = '<b>Did the early total hold?</b> Wire to Wire: when the ' + esc(cbSegName(cbSegs()[0])) + ' went Over, how often the game went Over too (Held) or turned Under (Flipped). ' +
+        '<b>Fast Lane</b> teams went Over in the ' + esc(chain) + '; <b>Slow Lane</b> teams stayed Under in all of them.';
+    }
+    return '<p class="cb-help">' + t + '</p>';
+  }
+  function cbExample(P, fav) {
+    var best = null;
+    if (P && P.n) P.rows.forEach(function(r) { ['Over', 'Under'].forEach(function(t) { var v = P.c[r + '/' + t] || 0; if (!best || v > best.v) best = { b: r + '/' + t, v: v, r: r, t: t }; }); });
+    if (!best) return 'Fav/Under 30% would mean 3 in 10 games ended with the favorite ' + (fav === 'won' ? 'winning' : 'covering') + ' <i>and</i> the game going Under. ';
+    var ing = fav === 'won' ? 'winning' : 'covering';
+    var who = best.r === 'Fav' ? 'the favorite ' + ing : best.r === 'Dog' ? 'the underdog ' + ing : 'a tie';
+    return esc(best.b) + ' ' + cbPct(best.v, P.n) + ': ' + best.v + ' of ' + P.n + ' games ended with ' + who + ' <i>and</i> the game going ' + best.t + '. ';
+  }
   function renderCombos() {
     if (!D.season || !allDates().length) { noStats(); return; }
     var segs = cbSegs();
@@ -3365,12 +3392,12 @@
         (CB.view === 'pairings' ? pills('Segment', 'data-cb-seg', segs.map(function(k) { return [k, esc(cbSegName(k))]; }), st.k) : '') +
         ssRows('combos', st, { range: 1 }).replace(/<div class="seg-toggle st-row-pills" role="group" aria-label="Segment">[\s\S]*?<\/div>/, '');
       var chainWord = segs.map(cbSegName).join(', ').replace(/, ([^,]*)$/, ' and $1');
-      var body = range.line;
+      var body = range.line + cbHelp(st.k, CB.view === 'pairings' && CB.who === 'all' ? cbPairings(games, st.k) : null);
       if (CB.view === 'pairings') {
         if (CB.who === 'all') {
           body += cbGrid(cbPairings(games, st.k), st.k) +
             cbBoxTable('By segment', segs.map(function(k) { return { label: cbSegName(k), P: cbPairings(games, k) }; }), 'pct') +
-            cbBoxTable((weeklySport() ? 'Week by week' : 'Week by week (Mon - Sun)') + ' · ' + cbSegName(st.k), cbWeeks(games).map(function(w) { return { label: w.label, P: cbPairings(w.games, st.k) }; }), 'n');
+            cbBoxTable((weeklySport() ? 'The last 4 weeks' : 'The last 4 weeks (Mon - Sun)') + ' · ' + cbSegName(st.k), cbWeeks(leagueOnly(finalGames())).map(function(w) { return { label: w.label, P: cbPairings(w.games, st.k) }; }), 'n');
         } else {
           var tied = cbMl() && st.k !== 'game';
           var heads = cbMl() ? ['Won/Over', 'Won/Under', 'Lost/Over', 'Lost/Under'].concat(tied ? ['Tied/Over', 'Tied/Under'] : []) : ['Covered/Over', 'Covered/Under', 'Lost/Over', 'Lost/Under'];

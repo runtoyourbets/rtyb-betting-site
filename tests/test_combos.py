@@ -59,3 +59,12 @@ class CombosPhoneTest(unittest.TestCase):
         self.assertIn('Teams on phones (Chris, Dec 5: never scroll sideways)', css)
         self.assertIn('.cb-ttable tbody tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));', css)
         self.assertIn('function cbShort(h)', JS)
+
+
+class CombosHelpTest(unittest.TestCase):
+    def test_every_view_explains_itself(self):
+        self.assertIn('function cbHelp(k, P)', JS)
+        self.assertIn('Every game lands in one box.', JS)
+        self.assertIn('Did the early total hold?', JS)
+        # the last 4 weeks read the whole season, whatever the range pill says
+        self.assertIn('cbWeeks(leagueOnly(finalGames()))', JS)

@@ -1448,6 +1448,8 @@
   }
   /* Stats · Combos (Chris, Dec 5): the Pairings grid, Wire to Wire bars, leaderboards two to a row */
   .cb-card { padding-bottom: 4px; }
+  .cb-help { margin: 2px 0 14px; max-width: 760px; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); line-height: 1.5; color: var(--text-muted); }
+  .cb-help b { color: var(--text); font-weight: var(--fw-team); }
   .cb-grid { display: grid; grid-template-columns: 56px minmax(0, 1fr) minmax(0, 1fr); gap: var(--cell-gap); padding: 4px var(--card-pad-x) 8px; }
   .cb-colh, .cb-rowh { font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: var(--ls-label); color: var(--text-muted); }
   .cb-colh { text-align: center; }
