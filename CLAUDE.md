@@ -77,6 +77,10 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   converts on save, the drafter as it writes, the build and the refresh's
   last step in everything written (scripts/hyphens.py); the check runs on
   the finished pages (tests/test_plain_hyphen.py).
+- Phones never scroll sideways (Chris, Dec 5: every page, every table). At phone
+  width a wide table becomes stacked blocks: the row's name on top, its values
+  in a 2- or 3-up grid under it, each with its own label (short labels on
+  phones if needed). Check new pages at 375px: nothing wider than the screen.
 - Muted text is `--text-muted` everywhere (4.5:1+ on cards in both themes);
   never `--text-faint` for words. Cards: one 1px `--card-border`, no card
   inside a card (template.html `.st-card`, shared by Stats, Matchups and Odds).
