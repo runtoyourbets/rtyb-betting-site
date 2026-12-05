@@ -12,6 +12,16 @@
  "pieces": {
   "all": [
    {
+    "date": "2026-12-05",
+    "headline": "Indiana Has Gone Under the First-Half Total 11 of 12 Times",
+    "live": false,
+    "page": "ops-n2viaz/preview/all-2026-12-05/",
+    "path": "content/drafts/all-preview-2026-12-05.md",
+    "published": null,
+    "week": null,
+    "written": "2026-12-05T13:15Z"
+   },
+   {
     "date": "2026-12-04",
     "headline": "Georgia Southern has covered the first half spread 92% (11-1)",
     "live": false,
@@ -74,6 +84,16 @@
   ],
   "nba": [
    {
+    "date": "2026-12-05",
+    "headline": "Trail Blazers First Quarters Have Gone Under 73% (16-6)",
+    "live": false,
+    "page": "ops-n2viaz/preview/nba-2026-12-05/",
+    "path": "content/drafts/nba-preview-2026-12-05.md",
+    "published": null,
+    "week": null,
+    "written": "2026-12-05T13:12Z"
+   },
+   {
     "date": "2026-12-04",
     "headline": "Spurs at Mavericks: Fading Teams Off a Loss Has Hit 71%",
     "live": false,
@@ -135,6 +155,16 @@
    }
   ],
   "ncaab": [
+   {
+    "date": "2026-12-05",
+    "headline": "Miami Has Gone Over the First-Half Total 70% (7-3)",
+    "live": false,
+    "page": "ops-n2viaz/preview/ncaab-2026-12-05/",
+    "path": "content/drafts/ncaab-preview-2026-12-05.md",
+    "published": null,
+    "week": null,
+    "written": "2026-12-05T13:14Z"
+   },
    {
     "date": "2026-12-04",
     "headline": "Sacred Heart at Marist: Conference Overs Have Cashed 70% (30-13)",
@@ -200,10 +230,10 @@
    {
     "date": "2026-12-01",
     "headline": "Indiana's First Halves Have Stayed Under 92% (11-1) Heading Into UCLA",
-    "live": false,
+    "live": true,
     "page": "ops-n2viaz/preview/ncaaf-2026-12-01/",
-    "path": "content/drafts/ncaaf-preview-2026-12-01.md",
-    "published": null,
+    "path": "content/published/ncaaf-preview-2026-12-01.md",
+    "published": "2026-12-05T12:58:41Z",
     "week": 14,
     "written": "2026-12-05T12:54Z"
    },
@@ -232,10 +262,10 @@
    {
     "date": "2026-12-01",
     "headline": "The Falcons Have Gone Over the First Quarter Total 82% (9-2)",
-    "live": false,
+    "live": true,
     "page": "ops-n2viaz/preview/nfl-2026-12-01/",
-    "path": "content/drafts/nfl-preview-2026-12-01.md",
-    "published": null,
+    "path": "content/published/nfl-preview-2026-12-01.md",
+    "published": "2026-12-05T13:01:02Z",
     "week": 13,
     "written": "2026-12-01T13:16Z"
    },
@@ -261,6 +291,16 @@
    }
   ],
   "nhl": [
+   {
+    "date": "2026-12-05",
+    "headline": "Hurricanes Host Maple Leafs: Both Teams to Score No at 79% (22-6)",
+    "live": false,
+    "page": "ops-n2viaz/preview/nhl-2026-12-05/",
+    "path": "content/drafts/nhl-preview-2026-12-05.md",
+    "published": null,
+    "week": null,
+    "written": "2026-12-05T13:13Z"
+   },
    {
     "date": "2026-12-04",
     "headline": "Fading Big Underdogs Hits 76% as Blackhawks Visit the Blues",
