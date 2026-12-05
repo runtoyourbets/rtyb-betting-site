@@ -266,7 +266,7 @@
    },
    {
     "label": "NCAAB · Arizona at St. John's · 12:00 PM ET",
-    "trends": 7,
+    "trends": 6,
     "value": "ncaab:401909745"
    },
    {
@@ -311,7 +311,7 @@
    },
    {
     "label": "NHL · Florida Panthers at Montreal Canadiens · 1:00 PM ET",
-    "trends": 5,
+    "trends": 9,
     "value": "nhl:2026020465"
    },
    {
@@ -451,7 +451,7 @@
    },
    {
     "label": "NCAAB · Presbyterian at Morehead State · 2:00 PM ET",
-    "trends": 4,
+    "trends": 3,
     "value": "ncaab:401920967"
    },
    {
@@ -461,7 +461,7 @@
    },
    {
     "label": "NCAAB · Richmond at Old Dominion · 2:00 PM ET",
-    "trends": 6,
+    "trends": 4,
     "value": "ncaab:401911244"
    },
    {
@@ -1182,7 +1182,7 @@
    },
    {
     "label": "Arizona at St. John's · 12:00 PM ET",
-    "trends": 7,
+    "trends": 6,
     "value": "ncaab:401909745"
    },
    {
@@ -1342,7 +1342,7 @@
    },
    {
     "label": "Presbyterian at Morehead State · 2:00 PM ET",
-    "trends": 4,
+    "trends": 3,
     "value": "ncaab:401920967"
    },
    {
@@ -1352,7 +1352,7 @@
    },
    {
     "label": "Richmond at Old Dominion · 2:00 PM ET",
-    "trends": 6,
+    "trends": 4,
     "value": "ncaab:401911244"
    },
    {
@@ -1923,7 +1923,7 @@
    },
    {
     "label": "Florida Panthers at Montreal Canadiens · 1:00 PM ET",
-    "trends": 5,
+    "trends": 9,
     "value": "nhl:2026020465"
    },
    {
