@@ -4745,12 +4745,13 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-05T19:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Over",
     "Rider"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "ncaab|401919051|1h|total|hi": {
    "against": 0,
@@ -6688,6 +6689,11 @@
    "agree": 4,
    "align": "Aligned",
    "away": "temple-owls",
+   "close": {
+    "line": null,
+    "price": 115
+   },
+   "clv": -0.0587,
    "date": "2026-12-05",
    "evidence": [
     "E4",
@@ -11706,14 +11712,15 @@
    "sel": "home",
    "sport": "nhl",
    "start": "2026-12-05T19:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider",
     "Hot",
     "Road Weary"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.7692
   },
   "nhl|2026020466|1p|total|hi": {
    "against": 0,
@@ -11766,14 +11773,15 @@
    "sel": "hi",
    "sport": "nhl",
    "start": "2026-12-05T19:00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Over",
     "Hot",
     "Home Cooking",
     "Road Weary"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "nhl|2026020467|game|ml|away": {
    "against": 1,
