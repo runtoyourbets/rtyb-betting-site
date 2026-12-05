@@ -3870,6 +3870,12 @@
    "agree": 4,
    "align": "Aligned",
    "away": "hawaii-rainbow-warriors",
+   "close": {
+    "line": -1.5,
+    "price": -112
+   },
+   "clv": 0.0161,
+   "clv_line": -1.0,
    "date": "2026-12-04",
    "evidence": [
     "E4",
@@ -9052,13 +9058,14 @@
    "sel": "lo",
    "sport": "nhl",
    "start": "2026-12-05T00:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Hot",
     "Home Cooking"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.5405
   },
   "nhl|2026020460|1p|ml|home": {
    "against": 0,
@@ -9108,14 +9115,15 @@
    "sel": "home",
    "sport": "nhl",
    "start": "2026-12-05T00:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider",
     "Hot",
     "Road Weary"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.6452
   },
   "nhl|2026020460|game|ml|home": {
    "against": 0,
@@ -9159,12 +9167,13 @@
    "sel": "home",
    "sport": "nhl",
    "start": "2026-12-05T00:00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Rider"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nhl|2026020461|1p|ml|home": {
    "against": 0,
@@ -9433,6 +9442,11 @@
    "agree": 6,
    "align": "Aligned",
    "away": "SEA",
+   "close": {
+    "line": null,
+    "price": -185
+   },
+   "clv": 0.0,
    "date": "2026-12-04",
    "evidence": [
     "E4",
@@ -9486,6 +9500,12 @@
    "agree": 7,
    "align": "Mixed",
    "away": "SEA",
+   "close": {
+    "line": 1.5,
+    "price": -145
+   },
+   "clv": -0.0308,
+   "clv_line": 0.0,
    "date": "2026-12-04",
    "evidence": [
     "E1",
@@ -9542,6 +9562,12 @@
    "agree": 6,
    "align": "Mixed",
    "away": "SEA",
+   "close": {
+    "line": 6.5,
+    "price": -124
+   },
+   "clv": 0.0081,
+   "clv_line": 0.0,
    "date": "2026-12-04",
    "evidence": [
     "E1",
