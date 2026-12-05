@@ -4464,6 +4464,12 @@
    "agree": 3,
    "align": "Aligned",
    "away": "cal-state-northridge-matadors",
+   "close": {
+    "line": 76.5,
+    "price": -105
+   },
+   "clv": 0.0122,
+   "clv_line": -2.0,
    "date": "2026-12-05",
    "evidence": [
     "E4",
@@ -4909,12 +4915,13 @@
    "sel": "home",
    "sport": "ncaab",
    "start": "2026-12-05T20:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.5405
   },
   "ncaab|401919763|game|ats|home": {
    "against": 1,
@@ -5558,6 +5565,12 @@
    "agree": 6,
    "align": "Aligned",
    "away": "stetson-hatters",
+   "close": {
+    "line": 73.5,
+    "price": -105
+   },
+   "clv": -0.0116,
+   "clv_line": 0.0,
    "date": "2026-12-05",
    "evidence": [
     "E1",
@@ -5609,6 +5622,12 @@
    "agree": 4,
    "align": "Mixed",
    "away": "stetson-hatters",
+   "close": {
+    "line": -35.5,
+    "price": -105
+   },
+   "clv": 0.0,
+   "clv_line": -1.0,
    "date": "2026-12-05",
    "evidence": [
     "E1",
@@ -6131,6 +6150,12 @@
    "agree": 4,
    "align": "Aligned",
    "away": "houston-christian-huskies",
+   "close": {
+    "line": 67.5,
+    "price": -115
+   },
+   "clv": 0.0227,
+   "clv_line": 0.0,
    "date": "2026-12-05",
    "evidence": [
     "E4",
@@ -6364,12 +6389,13 @@
    "sel": "home",
    "sport": "ncaab",
    "start": "2026-12-05T19:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.8696
   },
   "ncaab|401926784|game|total|hi": {
    "against": 0,
@@ -6576,12 +6602,13 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-05T19:30Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Rider"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.9524
   },
   "ncaab|401928626|game|total|hi": {
    "against": 0,
