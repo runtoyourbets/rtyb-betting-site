@@ -3778,13 +3778,14 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-05T19:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Over",
     "Plus",
     "Rider"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "ncaab|401911256|1h|total|lo": {
    "against": 0,
@@ -5062,13 +5063,14 @@
    "sel": "lo",
    "sport": "ncaab",
    "start": "2026-12-05T19:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Plus",
     "Rider"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 1.0
   },
   "ncaab|401920811|1h|total|hi": {
    "against": 0,
@@ -6169,6 +6171,11 @@
    "agree": 3,
    "align": "Mixed",
    "away": "texas-aandm-corpus-christi-islanders",
+   "close": {
+    "line": null,
+    "price": -120
+   },
+   "clv": 0.0106,
    "date": "2026-12-05",
    "evidence": [
     "E4",
@@ -6721,6 +6728,12 @@
    "agree": 4,
    "align": "Aligned",
    "away": "oral-roberts-golden-eagles",
+   "close": {
+    "line": 22.5,
+    "price": -102
+   },
+   "clv": -0.0166,
+   "clv_line": 1.0,
    "date": "2026-12-05",
    "evidence": [
     "E4",
@@ -7241,13 +7254,14 @@
    "sel": "away",
    "sport": "ncaaf",
    "start": "2026-12-05T17:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider",
     "Spot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.9091
   },
   "ncaaf|401869536|1q|ml|away": {
    "against": 0,
@@ -7297,13 +7311,14 @@
    "sel": "away",
    "sport": "ncaaf",
    "start": "2026-12-05T17:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider",
     "Spot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.5376
   },
   "ncaaf|401869536|game|ats|home": {
    "against": 0,
@@ -7345,12 +7360,13 @@
    "sel": "home",
    "sport": "ncaaf",
    "start": "2026-12-05T17:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Plus",
     "Rider"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.8772
   },
   "ncaaf|401869542|1q|ats|home": {
    "against": 0,
@@ -7404,6 +7420,12 @@
    "agree": 4,
    "align": "Aligned",
    "away": "texas-longhorns",
+   "close": {
+    "line": -7.5,
+    "price": -110
+   },
+   "clv": 0.0,
+   "clv_line": -2.0,
    "date": "2026-12-05",
    "evidence": [
     "E1",
@@ -11455,14 +11477,15 @@
    "sel": "hi",
    "sport": "nhl",
    "start": "2026-12-05T18:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Rider",
     "Hot",
     "Home Cooking"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.8
   },
   "nhl|2026020464|game|ats|away": {
    "against": 0,
@@ -11509,13 +11532,14 @@
    "sel": "away",
    "sport": "nhl",
    "start": "2026-12-05T18:00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Plus",
     "Rider",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nhl|2026020464|game|ml|home": {
    "against": 1,
@@ -11563,13 +11587,14 @@
    "sel": "home",
    "sport": "nhl",
    "start": "2026-12-05T18:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.625
   },
   "nhl|2026020465|game|ml|away": {
    "against": 0,
@@ -11615,14 +11640,15 @@
    "sel": "away",
    "sport": "nhl",
    "start": "2026-12-05T18:00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Rider",
     "Hot",
     "Due"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nhl|2026020466|1p|ml|home": {
    "against": 1,
