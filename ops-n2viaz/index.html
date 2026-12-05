@@ -2921,6 +2921,7 @@
     document.getElementById('booksView').hidden = v !== 'books';
     document.getElementById('membersView').hidden = v !== 'members';
     if (v === 'members' && !mbLoaded) { mbLoaded = true; mbLoad(); }
+    if (v === 'tools' && !toolsLoaded) { toolsLoaded = true; loadAll(); loadSports(); }   // Dec 4: the hidden tab's big files load only when it opens
     document.querySelector('.wrap').classList.toggle('wide', v === 'drafts' || v === 'defs' || v === 'books');
     if (v === 'books' && !booksLoaded) { booksLoaded = true; loadBooks(); }
     if (v === 'drafts' && !draftsLoaded) { draftsLoaded = true; loadDrafts(); }
@@ -2936,11 +2937,10 @@
     document.getElementById('secretInput').focus();
   }
 
+  var toolsLoaded = false;
   function showMain() {
     document.getElementById('gate').hidden = true;
     document.getElementById('main').hidden = false;
-    loadAll();
-    loadSports();
     document.querySelector('#viewTabs [data-view="members"]').click();   // Members opens first (Odds & results is hidden)
   }
 

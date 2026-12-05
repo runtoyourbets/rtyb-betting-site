@@ -922,6 +922,18 @@ async function listMembers(env) {
   } catch (e) {
     authNote = "Sign-in details unavailable";
   }
+  // a paying member saved before the renewal date was stored (Dec 3): read it from Stripe once and keep it (Dec 4)
+  if (env.STRIPE_SECRET_KEY) {
+    for (const p of rows.filter((x) => x.stripe_subscription_id && !x.current_period_end && ACTIVE.includes(x.subscription_status)).slice(0, 10)) {
+      try {
+        const s2 = subSummary(await stripe(env, "GET", `subscriptions/${encodeURIComponent(p.stripe_subscription_id)}`));
+        if (s2.current_period_end) {
+          p.current_period_end = s2.current_period_end;
+          await updateProfiles(env, `id=eq.${p.id}`, { current_period_end: s2.current_period_end });
+        }
+      } catch (e) { console.log(`members: renewal for ${p.id}: ${e.message}`); }
+    }
+  }
   const members = rows.map((p) => {
     const a = auth[p.id] || {};
     return {
