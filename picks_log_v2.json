@@ -3467,12 +3467,13 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-05T17:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Over",
     "Rider"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "ncaab|401909764|1h|ml|away": {
    "against": 0,
@@ -6510,6 +6511,12 @@
    "agree": 3,
    "align": "Aligned",
    "away": "southern-jaguars",
+   "close": {
+    "line": 153.5,
+    "price": -105
+   },
+   "clv": 0.0,
+   "clv_line": 0.0,
    "date": "2026-12-05",
    "evidence": [
     "E4",
