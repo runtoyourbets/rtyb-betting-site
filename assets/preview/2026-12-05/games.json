@@ -421,7 +421,7 @@
    },
    {
     "label": "NCAAB · Mercyhurst at Morgan State · 2:00 PM ET",
-    "trends": 4,
+    "trends": 5,
     "value": "ncaab:401919831"
    },
    {
@@ -461,7 +461,7 @@
    },
    {
     "label": "NCAAB · Richmond at Old Dominion · 2:00 PM ET",
-    "trends": 4,
+    "trends": 6,
     "value": "ncaab:401911244"
    },
    {
@@ -476,12 +476,12 @@
    },
    {
     "label": "NCAAB · TCU at Notre Dame · 2:00 PM ET",
-    "trends": 5,
+    "trends": 7,
     "value": "ncaab:401919051"
    },
    {
     "label": "NCAAB · UMBC at Delaware State · 2:00 PM ET",
-    "trends": 4,
+    "trends": 5,
     "value": "ncaab:401921089"
    },
    {
@@ -491,7 +491,7 @@
    },
    {
     "label": "NCAAB · Western Michigan at Bowling Green · 2:00 PM ET",
-    "trends": 9,
+    "trends": 7,
     "value": "ncaab:401911040"
    },
    {
@@ -571,7 +571,7 @@
    },
    {
     "label": "NHL · Washington Capitals at Calgary Flames · 3:30 PM ET",
-    "trends": 12,
+    "trends": 11,
     "value": "nhl:2026020468"
    },
    {
@@ -866,7 +866,7 @@
    },
    {
     "label": "NCAAB · Weber State at Southern Utah · 8:30 PM ET",
-    "trends": 4,
+    "trends": 3,
     "value": "ncaab:401913425"
    },
    {
@@ -1312,7 +1312,7 @@
    },
    {
     "label": "Mercyhurst at Morgan State · 2:00 PM ET",
-    "trends": 4,
+    "trends": 5,
     "value": "ncaab:401919831"
    },
    {
@@ -1352,7 +1352,7 @@
    },
    {
     "label": "Richmond at Old Dominion · 2:00 PM ET",
-    "trends": 4,
+    "trends": 6,
     "value": "ncaab:401911244"
    },
    {
@@ -1367,12 +1367,12 @@
    },
    {
     "label": "TCU at Notre Dame · 2:00 PM ET",
-    "trends": 5,
+    "trends": 7,
     "value": "ncaab:401919051"
    },
    {
     "label": "UMBC at Delaware State · 2:00 PM ET",
-    "trends": 4,
+    "trends": 5,
     "value": "ncaab:401921089"
    },
    {
@@ -1382,7 +1382,7 @@
    },
    {
     "label": "Western Michigan at Bowling Green · 2:00 PM ET",
-    "trends": 9,
+    "trends": 7,
     "value": "ncaab:401911040"
    },
    {
@@ -1702,7 +1702,7 @@
    },
    {
     "label": "Weber State at Southern Utah · 8:30 PM ET",
-    "trends": 4,
+    "trends": 3,
     "value": "ncaab:401913425"
    },
    {
@@ -1938,7 +1938,7 @@
    },
    {
     "label": "Washington Capitals at Calgary Flames · 3:30 PM ET",
-    "trends": 12,
+    "trends": 11,
     "value": "nhl:2026020468"
    },
    {
