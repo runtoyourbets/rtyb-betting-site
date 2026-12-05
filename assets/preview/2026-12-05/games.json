@@ -266,7 +266,7 @@
    },
    {
     "label": "NCAAB · Arizona at St. John's · 12:00 PM ET",
-    "trends": 6,
+    "trends": 7,
     "value": "ncaab:401909745"
    },
    {
@@ -306,7 +306,7 @@
    },
    {
     "label": "NHL · Detroit Red Wings at Boston Bruins · 1:00 PM ET",
-    "trends": 13,
+    "trends": 12,
     "value": "nhl:2026020464"
    },
    {
@@ -326,7 +326,7 @@
    },
    {
     "label": "NCAAB · Eastern Michigan at Ball State · 1:00 PM ET",
-    "trends": 10,
+    "trends": 9,
     "value": "ncaab:401911041"
    },
    {
@@ -441,12 +441,12 @@
    },
    {
     "label": "NCAAB · Oakland at IU Indianapolis · 2:00 PM ET",
-    "trends": 9,
+    "trends": 7,
     "value": "ncaab:401919211"
    },
    {
     "label": "NCAAB · Omaha at Lindenwood · 2:00 PM ET",
-    "trends": 7,
+    "trends": 9,
     "value": "ncaab:401929041"
    },
    {
@@ -461,7 +461,7 @@
    },
    {
     "label": "NCAAB · Richmond at Old Dominion · 2:00 PM ET",
-    "trends": 6,
+    "trends": 4,
     "value": "ncaab:401911244"
    },
    {
@@ -491,7 +491,7 @@
    },
    {
     "label": "NCAAB · Western Michigan at Bowling Green · 2:00 PM ET",
-    "trends": 9,
+    "trends": 10,
     "value": "ncaab:401911040"
    },
    {
@@ -531,7 +531,7 @@
    },
    {
     "label": "NCAAB · Florida International at Jacksonville · 3:00 PM ET",
-    "trends": 10,
+    "trends": 8,
     "value": "ncaab:401920881"
    },
    {
@@ -556,7 +556,7 @@
    },
    {
     "label": "NCAAB · Washington at Utah · 3:00 PM ET",
-    "trends": 2,
+    "trends": 4,
     "value": "ncaab:401921760"
    },
    {
@@ -581,7 +581,7 @@
    },
    {
     "label": "NCAAB · Eastern Washington at Northern Colorado · 4:00 PM ET",
-    "trends": 9,
+    "trends": 10,
     "value": "ncaab:401913421"
    },
    {
@@ -611,7 +611,7 @@
    },
    {
     "label": "NCAAB · Texas A&M-Corpus Christi at Nicholls · 4:00 PM ET",
-    "trends": 8,
+    "trends": 10,
     "value": "ncaab:401925069"
    },
    {
@@ -646,12 +646,12 @@
    },
    {
     "label": "NCAAB · Temple at Pennsylvania · 4:45 PM ET",
-    "trends": 4,
+    "trends": 6,
     "value": "ncaab:401929279"
    },
    {
     "label": "NCAAB · Cal State Northridge at Cal State Bakersfield · 5:00 PM ET",
-    "trends": 6,
+    "trends": 8,
     "value": "ncaab:401917385"
    },
    {
@@ -701,7 +701,7 @@
    },
    {
     "label": "NCAAB · Kent State at Toledo · 6:00 PM ET",
-    "trends": 8,
+    "trends": 9,
     "value": "ncaab:401911039"
    },
    {
@@ -736,7 +736,7 @@
    },
    {
     "label": "NHL · Winnipeg Jets at Vegas Golden Knights · 7:00 PM ET",
-    "trends": 11,
+    "trends": 10,
     "value": "nhl:2026020472"
    },
    {
@@ -1182,7 +1182,7 @@
    },
    {
     "label": "Arizona at St. John's · 12:00 PM ET",
-    "trends": 6,
+    "trends": 7,
     "value": "ncaab:401909745"
    },
    {
@@ -1222,7 +1222,7 @@
    },
    {
     "label": "Eastern Michigan at Ball State · 1:00 PM ET",
-    "trends": 10,
+    "trends": 9,
     "value": "ncaab:401911041"
    },
    {
@@ -1332,12 +1332,12 @@
    },
    {
     "label": "Oakland at IU Indianapolis · 2:00 PM ET",
-    "trends": 9,
+    "trends": 7,
     "value": "ncaab:401919211"
    },
    {
     "label": "Omaha at Lindenwood · 2:00 PM ET",
-    "trends": 7,
+    "trends": 9,
     "value": "ncaab:401929041"
    },
    {
@@ -1352,7 +1352,7 @@
    },
    {
     "label": "Richmond at Old Dominion · 2:00 PM ET",
-    "trends": 6,
+    "trends": 4,
     "value": "ncaab:401911244"
    },
    {
@@ -1382,7 +1382,7 @@
    },
    {
     "label": "Western Michigan at Bowling Green · 2:00 PM ET",
-    "trends": 9,
+    "trends": 10,
     "value": "ncaab:401911040"
    },
    {
@@ -1417,7 +1417,7 @@
    },
    {
     "label": "Florida International at Jacksonville · 3:00 PM ET",
-    "trends": 10,
+    "trends": 8,
     "value": "ncaab:401920881"
    },
    {
@@ -1442,7 +1442,7 @@
    },
    {
     "label": "Washington at Utah · 3:00 PM ET",
-    "trends": 2,
+    "trends": 4,
     "value": "ncaab:401921760"
    },
    {
@@ -1462,7 +1462,7 @@
    },
    {
     "label": "Eastern Washington at Northern Colorado · 4:00 PM ET",
-    "trends": 9,
+    "trends": 10,
     "value": "ncaab:401913421"
    },
    {
@@ -1492,7 +1492,7 @@
    },
    {
     "label": "Texas A&M-Corpus Christi at Nicholls · 4:00 PM ET",
-    "trends": 8,
+    "trends": 10,
     "value": "ncaab:401925069"
    },
    {
@@ -1522,12 +1522,12 @@
    },
    {
     "label": "Temple at Pennsylvania · 4:45 PM ET",
-    "trends": 4,
+    "trends": 6,
     "value": "ncaab:401929279"
    },
    {
     "label": "Cal State Northridge at Cal State Bakersfield · 5:00 PM ET",
-    "trends": 6,
+    "trends": 8,
     "value": "ncaab:401917385"
    },
    {
@@ -1577,7 +1577,7 @@
    },
    {
     "label": "Kent State at Toledo · 6:00 PM ET",
-    "trends": 8,
+    "trends": 9,
     "value": "ncaab:401911039"
    },
    {
@@ -1918,7 +1918,7 @@
   "games": [
    {
     "label": "Detroit Red Wings at Boston Bruins · 1:00 PM ET",
-    "trends": 13,
+    "trends": 12,
     "value": "nhl:2026020464"
    },
    {
@@ -1958,7 +1958,7 @@
    },
    {
     "label": "Winnipeg Jets at Vegas Golden Knights · 7:00 PM ET",
-    "trends": 11,
+    "trends": 10,
     "value": "nhl:2026020472"
    },
    {

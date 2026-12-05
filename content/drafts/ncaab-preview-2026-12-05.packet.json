@@ -1,0 +1,1532 @@
+{
+ "sport": "College Basketball",
+ "segments": "1st half",
+ "date": "2026-12-05",
+ "games_on_the_slate": 113,
+ "lead_game": "Stetson at Miami",
+ "matchup_of_the_day": "Ohio at Central Michigan",
+ "games": [
+  {
+   "id": "401911821",
+   "matchup": "East Tennessee State at VMI",
+   "away": {
+    "code": "ETSU",
+    "name": "East Tennessee State"
+   },
+   "home": {
+    "code": "VMI",
+    "name": "VMI"
+   },
+   "start": "1:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Over: conference games (Game O/U)",
+     "season_record": "33-16",
+     "season_pct": "67%"
+    },
+    {
+     "trend": "Over: conference games (2H O/U)",
+     "season_record": "32-17",
+     "season_pct": "65%"
+    },
+    {
+     "trend": "Back small underdogs (Game Spread)",
+     "season_record": "183-138",
+     "season_pct": "57%"
+    },
+    {
+     "trend": "Over: home underdog games (1H O/U)",
+     "season_record": "156-124",
+     "season_pct": "56%"
+    },
+    {
+     "trend": "Over: conference games (1H O/U)",
+     "season_record": "27-22",
+     "season_pct": "55%"
+    }
+   ],
+   "streaks": [
+    "East Tennessee State 1st halves have gone Over 3 straight",
+    "VMI 1st halves have gone Over 3 straight",
+    "East Tennessee State have failed to cover the 1st half spread 5 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "ETSU": {
+       "open": -145,
+       "now": -150,
+       "best_book": "Caesars"
+      },
+      "VMI": {
+       "open": 130,
+       "now": 130,
+       "best_book": "DraftKings"
+      }
+     },
+     "spread": {
+      "ETSU": {
+       "open": -1.5,
+       "now": -1.5,
+       "price": -110,
+       "best_book": "Caesars"
+      },
+      "VMI": {
+       "open": 1.5,
+       "now": 1.5,
+       "price": -110,
+       "best_book": "Caesars"
+      }
+     },
+     "total": {
+      "open": 67.5,
+      "now": 67.5,
+      "over": -110,
+      "under": -110,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401911041",
+   "matchup": "Eastern Michigan at Ball State",
+   "away": {
+    "code": "EMU",
+    "name": "Eastern Michigan"
+   },
+   "home": {
+    "code": "BALL",
+    "name": "Ball State"
+   },
+   "start": "1:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Over: conference games (Game O/U)",
+     "season_record": "33-16",
+     "season_pct": "67%"
+    },
+    {
+     "trend": "Over: conference games (2H O/U)",
+     "season_record": "32-17",
+     "season_pct": "65%"
+    },
+    {
+     "trend": "Back small underdogs (Game Spread)",
+     "season_record": "183-138",
+     "season_pct": "57%"
+    },
+    {
+     "trend": "Over: home underdog games (1H O/U)",
+     "season_record": "156-124",
+     "season_pct": "56%"
+    },
+    {
+     "trend": "Over: conference games (1H O/U)",
+     "season_record": "27-22",
+     "season_pct": "55%"
+    }
+   ],
+   "streaks": [
+    "Eastern Michigan 1st halves have gone Under 4 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "EMU": {
+       "open": -150,
+       "now": -145,
+       "best_book": "Fanatics"
+      },
+      "BALL": {
+       "open": 126,
+       "now": 126,
+       "best_book": "Caesars"
+      }
+     },
+     "spread": {
+      "EMU": {
+       "open": -1.5,
+       "now": -1.5,
+       "price": -110,
+       "best_book": "Caesars"
+      },
+      "BALL": {
+       "open": 1.5,
+       "now": 1.5,
+       "price": -110,
+       "best_book": "Caesars"
+      }
+     },
+     "total": {
+      "open": 59.5,
+      "now": 59.5,
+      "over": -105,
+      "under": -115,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401911820",
+   "matchup": "The Citadel at Western Carolina",
+   "away": {
+    "code": "CIT",
+    "name": "The Citadel"
+   },
+   "home": {
+    "code": "WCU",
+    "name": "Western Carolina"
+   },
+   "start": "1:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Over: conference games (Game O/U)",
+     "season_record": "33-16",
+     "season_pct": "67%"
+    },
+    {
+     "trend": "Over: conference games (2H O/U)",
+     "season_record": "32-17",
+     "season_pct": "65%"
+    },
+    {
+     "trend": "Over: conference games (1H O/U)",
+     "season_record": "27-22",
+     "season_pct": "55%"
+    }
+   ],
+   "streaks": [
+    "The Citadel 1st halves have gone Over 4 straight",
+    "The Citadel have covered the 1st half spread 5 straight",
+    "Western Carolina have failed to cover the 1st half spread 3 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "CIT": {
+       "open": 250,
+       "now": 250,
+       "best_book": "DraftKings"
+      },
+      "WCU": {
+       "open": -275,
+       "now": -320,
+       "best_book": "Caesars"
+      }
+     },
+     "spread": {
+      "CIT": {
+       "open": 5.5,
+       "now": 5.5,
+       "price": -110,
+       "best_book": "Caesars"
+      },
+      "WCU": {
+       "open": -5.5,
+       "now": -5.5,
+       "price": 100,
+       "best_book": "Fanatics"
+      }
+     },
+     "total": {
+      "open": 69.5,
+      "now": 69.5,
+      "over": -110,
+      "under": -110,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401919213",
+   "matchup": "Youngstown State at Robert Morris",
+   "away": {
+    "code": "YSU",
+    "name": "Youngstown State"
+   },
+   "home": {
+    "code": "RMU",
+    "name": "Robert Morris"
+   },
+   "start": "1:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Over: conference games (Game O/U)",
+     "season_record": "33-16",
+     "season_pct": "67%"
+    },
+    {
+     "trend": "Over: conference games (2H O/U)",
+     "season_record": "32-17",
+     "season_pct": "65%"
+    },
+    {
+     "trend": "Back small underdogs (Game Spread)",
+     "season_record": "183-138",
+     "season_pct": "57%"
+    },
+    {
+     "trend": "Fade small favorites (Game Spread)",
+     "season_record": "150-118",
+     "season_pct": "56%"
+    },
+    {
+     "trend": "Over: conference games (1H O/U)",
+     "season_record": "27-22",
+     "season_pct": "55%"
+    }
+   ],
+   "streaks": [],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "YSU": {
+       "open": 105,
+       "now": 105,
+       "best_book": "Caesars"
+      },
+      "RMU": {
+       "open": -125,
+       "now": -125,
+       "best_book": "BetMGM"
+      }
+     },
+     "spread": {
+      "YSU": {
+       "open": 0.5,
+       "now": 0.5,
+       "price": -110,
+       "best_book": "DraftKings"
+      },
+      "RMU": {
+       "open": -0.5,
+       "now": -0.5,
+       "price": -110,
+       "best_book": "Caesars"
+      }
+     },
+     "total": {
+      "open": 66.5,
+      "now": 66.5,
+      "over": -110,
+      "under": -110,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401929041",
+   "matchup": "Omaha at Lindenwood",
+   "away": {
+    "code": "OMA",
+    "name": "Omaha"
+   },
+   "home": {
+    "code": "LIND",
+    "name": "Lindenwood"
+   },
+   "start": "2:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Back small underdogs (Game Spread)",
+     "season_record": "183-138",
+     "season_pct": "57%"
+    },
+    {
+     "trend": "Fade small favorites (Game Spread)",
+     "season_record": "150-118",
+     "season_pct": "56%"
+    }
+   ],
+   "streaks": [
+    "Lindenwood have covered the 1st half spread 5 straight",
+    "Omaha 1st halves have gone Under 4 straight",
+    "Lindenwood 1st halves have gone Under 5 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "OMA": {
+       "open": 105,
+       "now": 105,
+       "best_book": "Caesars"
+      },
+      "LIND": {
+       "open": -120,
+       "now": -120,
+       "best_book": "DraftKings"
+      }
+     },
+     "spread": {
+      "OMA": {
+       "open": 0.5,
+       "now": 0.5,
+       "price": -110,
+       "best_book": "Caesars"
+      },
+      "LIND": {
+       "open": -0.5,
+       "now": -0.5,
+       "price": -110,
+       "best_book": "Caesars"
+      }
+     },
+     "total": {
+      "open": 70.5,
+      "now": 70.5,
+      "over": -110,
+      "under": -110,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401911040",
+   "matchup": "Western Michigan at Bowling Green",
+   "away": {
+    "code": "WMU",
+    "name": "Western Michigan"
+   },
+   "home": {
+    "code": "BGSU",
+    "name": "Bowling Green"
+   },
+   "start": "2:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Over: conference games (Game O/U)",
+     "season_record": "33-16",
+     "season_pct": "67%"
+    },
+    {
+     "trend": "Over: conference games (2H O/U)",
+     "season_record": "32-17",
+     "season_pct": "65%"
+    },
+    {
+     "trend": "Back small underdogs (Game Spread)",
+     "season_record": "183-138",
+     "season_pct": "57%"
+    },
+    {
+     "trend": "Fade small favorites (Game Spread)",
+     "season_record": "150-118",
+     "season_pct": "56%"
+    },
+    {
+     "trend": "Over: home underdog games (1H O/U)",
+     "season_record": "156-124",
+     "season_pct": "56%"
+    },
+    {
+     "trend": "Over: conference games (1H O/U)",
+     "season_record": "27-22",
+     "season_pct": "55%"
+    }
+   ],
+   "streaks": [],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "WMU": {
+       "open": -115,
+       "now": -115,
+       "best_book": "BetMGM"
+      },
+      "BGSU": {
+       "open": -115,
+       "now": -115,
+       "best_book": "BetMGM"
+      }
+     },
+     "spread": {
+      "WMU": {
+       "open": -0.5,
+       "now": -0.5,
+       "price": -105,
+       "best_book": "BetMGM"
+      },
+      "BGSU": {
+       "open": 0.5,
+       "now": 0.5,
+       "price": -125,
+       "best_book": "BetMGM"
+      }
+     },
+     "total": {
+      "open": 67.5,
+      "now": 67.5,
+      "over": -125,
+      "under": -105,
+      "best_book_over": "BetMGM"
+     }
+    }
+   }
+  },
+  {
+   "id": "401920881",
+   "matchup": "Florida International at Jacksonville",
+   "away": {
+    "code": "FIU",
+    "name": "Florida International"
+   },
+   "home": {
+    "code": "JAX",
+    "name": "Jacksonville"
+   },
+   "start": "3:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Over: home underdog games (1H O/U)",
+     "season_record": "156-124",
+     "season_pct": "56%"
+    }
+   ],
+   "streaks": [
+    "Jacksonville 1st halves have gone Over 3 straight",
+    "Florida International have failed to cover the 1st half spread 4 straight",
+    "Jacksonville have failed to cover the 1st half spread 5 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "FIU": {
+       "open": -140,
+       "now": -160,
+       "best_book": "Fanatics"
+      },
+      "JAX": {
+       "open": 105,
+       "now": 120,
+       "best_book": "Fanatics"
+      }
+     },
+     "spread": {
+      "FIU": {
+       "open": -1.5,
+       "now": -1.5,
+       "price": -115,
+       "best_book": "Fanatics"
+      },
+      "JAX": {
+       "open": 1.5,
+       "now": 1.5,
+       "price": -105,
+       "best_book": "Fanatics"
+      }
+     },
+     "total": {
+      "open": 74.5,
+      "now": 74.5,
+      "over": -115,
+      "under": -105,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401911043",
+   "matchup": "Ohio at Central Michigan",
+   "away": {
+    "code": "OHIO",
+    "name": "Ohio"
+   },
+   "home": {
+    "code": "CMU",
+    "name": "Central Michigan"
+   },
+   "start": "3:00 PM ET",
+   "matchup_of_the_day": true,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Over: conference games (Game O/U)",
+     "season_record": "33-16",
+     "season_pct": "67%"
+    },
+    {
+     "trend": "Over: conference games (2H O/U)",
+     "season_record": "32-17",
+     "season_pct": "65%"
+    },
+    {
+     "trend": "Back small underdogs (Game Spread)",
+     "season_record": "183-138",
+     "season_pct": "57%"
+    },
+    {
+     "trend": "Fade small favorites (Game Spread)",
+     "season_record": "150-118",
+     "season_pct": "56%"
+    },
+    {
+     "trend": "Over: home underdog games (1H O/U)",
+     "season_record": "156-124",
+     "season_pct": "56%"
+    },
+    {
+     "trend": "Over: conference games (1H O/U)",
+     "season_record": "27-22",
+     "season_pct": "55%"
+    }
+   ],
+   "streaks": [
+    "Central Michigan 1st halves have gone Over 3 straight",
+    "Ohio have failed to cover the 1st half spread 4 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "OHIO": {
+       "open": -125,
+       "now": -130,
+       "best_book": "Fanatics"
+      },
+      "CMU": {
+       "open": -105,
+       "now": 100,
+       "best_book": "Fanatics"
+      }
+     },
+     "spread": {
+      "OHIO": {
+       "open": -1.5,
+       "now": -1.5,
+       "price": 100,
+       "best_book": "Fanatics"
+      },
+      "CMU": {
+       "open": 1.5,
+       "now": 1.5,
+       "price": -120,
+       "best_book": "Fanatics"
+      }
+     },
+     "total": {
+      "open": 76.5,
+      "now": 75.5,
+      "over": -120,
+      "under": 100,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401913421",
+   "matchup": "Eastern Washington at Northern Colorado",
+   "away": {
+    "code": "EWU",
+    "name": "Eastern Washington"
+   },
+   "home": {
+    "code": "UNCO",
+    "name": "Northern Colorado"
+   },
+   "start": "4:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Over: conference games (Game O/U)",
+     "season_record": "33-16",
+     "season_pct": "67%"
+    },
+    {
+     "trend": "Over: conference games (2H O/U)",
+     "season_record": "32-17",
+     "season_pct": "65%"
+    },
+    {
+     "trend": "Back small underdogs (Game Spread)",
+     "season_record": "183-138",
+     "season_pct": "57%"
+    },
+    {
+     "trend": "Fade small favorites (Game Spread)",
+     "season_record": "150-118",
+     "season_pct": "56%"
+    },
+    {
+     "trend": "Over: home underdog games (1H O/U)",
+     "season_record": "156-124",
+     "season_pct": "56%"
+    },
+    {
+     "trend": "Over: conference games (1H O/U)",
+     "season_record": "27-22",
+     "season_pct": "55%"
+    }
+   ],
+   "streaks": [
+    "Eastern Washington 1st halves have gone Under 5 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "EWU": {
+       "open": -125,
+       "now": -125,
+       "best_book": "Caesars"
+      },
+      "UNCO": {
+       "open": 105,
+       "now": 105,
+       "best_book": "DraftKings"
+      }
+     },
+     "spread": {
+      "EWU": {
+       "open": -0.5,
+       "now": -0.5,
+       "price": -115,
+       "best_book": "Caesars"
+      },
+      "UNCO": {
+       "open": 0.5,
+       "now": 0.5,
+       "price": -105,
+       "best_book": "DraftKings"
+      }
+     },
+     "total": {
+      "open": 72.5,
+      "now": 72.5,
+      "over": -115,
+      "under": -115,
+      "best_book_over": "DraftKings"
+     }
+    }
+   }
+  },
+  {
+   "id": "401925069",
+   "matchup": "Texas A&M-Corpus Christi at Nicholls",
+   "away": {
+    "code": "AMCC",
+    "name": "Texas A&M-Corpus Christi"
+   },
+   "home": {
+    "code": "NICH",
+    "name": "Nicholls"
+   },
+   "start": "4:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Over: conference games (Game O/U)",
+     "season_record": "33-16",
+     "season_pct": "67%"
+    },
+    {
+     "trend": "Over: conference games (2H O/U)",
+     "season_record": "32-17",
+     "season_pct": "65%"
+    },
+    {
+     "trend": "Back small underdogs (Game Spread)",
+     "season_record": "183-138",
+     "season_pct": "57%"
+    },
+    {
+     "trend": "Fade small favorites (Game Spread)",
+     "season_record": "150-118",
+     "season_pct": "56%"
+    },
+    {
+     "trend": "Over: home underdog games (1H O/U)",
+     "season_record": "156-124",
+     "season_pct": "56%"
+    },
+    {
+     "trend": "Over: conference games (1H O/U)",
+     "season_record": "27-22",
+     "season_pct": "55%"
+    }
+   ],
+   "streaks": [],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "AMCC": {
+       "open": -120,
+       "now": -125,
+       "best_book": "Fanatics"
+      },
+      "NICH": {
+       "open": -110,
+       "now": -105,
+       "best_book": "Fanatics"
+      }
+     },
+     "spread": {
+      "AMCC": {
+       "open": -1.5,
+       "now": -1.5,
+       "price": 110,
+       "best_book": "Fanatics"
+      },
+      "NICH": {
+       "open": 1.5,
+       "now": 1.5,
+       "price": -135,
+       "best_book": "Fanatics"
+      }
+     },
+     "total": {
+      "open": 65.5,
+      "now": 65.5,
+      "over": -115,
+      "under": -105,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401921880",
+   "matchup": "USC at Oregon",
+   "away": {
+    "code": "USC",
+    "name": "USC"
+   },
+   "home": {
+    "code": "ORE",
+    "name": "Oregon"
+   },
+   "start": "4:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Over: conference games (Game O/U)",
+     "season_record": "33-16",
+     "season_pct": "67%"
+    },
+    {
+     "trend": "Over: conference games (2H O/U)",
+     "season_record": "32-17",
+     "season_pct": "65%"
+    },
+    {
+     "trend": "Over: home underdog games (1H O/U)",
+     "season_record": "156-124",
+     "season_pct": "56%"
+    },
+    {
+     "trend": "Over: conference games (1H O/U)",
+     "season_record": "27-22",
+     "season_pct": "55%"
+    }
+   ],
+   "streaks": [
+    "USC have failed to cover the 1st half spread 3 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "USC": {
+       "open": -170,
+       "now": -185,
+       "best_book": "Fanatics"
+      },
+      "ORE": {
+       "open": 154,
+       "now": 154,
+       "best_book": "DraftKings"
+      }
+     },
+     "spread": {
+      "USC": {
+       "open": -2.5,
+       "now": -2.5,
+       "price": -115,
+       "best_book": "Fanatics"
+      },
+      "ORE": {
+       "open": 2.5,
+       "now": 2.5,
+       "price": -105,
+       "best_book": "Fanatics"
+      }
+     },
+     "total": {
+      "open": 72.5,
+      "now": 73.5,
+      "over": 100,
+      "under": -120,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401921724",
+   "matchup": "Stetson at Miami",
+   "away": {
+    "code": "STET",
+    "name": "Stetson"
+   },
+   "home": {
+    "code": "MIA",
+    "name": "Miami"
+   },
+   "start": "5:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": true,
+   "trends": [
+    {
+     "trend": "MIA has gone Over the 1st half total",
+     "season_record": "7-3",
+     "season_pct": "70%"
+    }
+   ],
+   "streaks": [
+    "Miami have covered the 1st half spread 3 straight",
+    "Stetson 1st halves have gone Over 4 straight",
+    "Miami 1st halves have gone Over 5 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "STET": {
+       "open": 1700,
+       "now": 2200,
+       "best_book": "Fanatics"
+      },
+      "MIA": {
+       "open": -5000,
+       "now": -8000,
+       "best_book": "Fanatics"
+      }
+     },
+     "spread": {
+      "STET": {
+       "open": 16.5,
+       "now": 17.5,
+       "price": 100,
+       "best_book": "Fanatics"
+      },
+      "MIA": {
+       "open": -16.5,
+       "now": -17.5,
+       "price": -120,
+       "best_book": "Fanatics"
+      }
+     },
+     "total": {
+      "open": 73.5,
+      "now": 73.5,
+      "over": -110,
+      "under": -110,
+      "best_book_over": "Fanatics"
+     }
+    }
+   },
+   "headline_trend": {
+    "trend": "MIA has gone Over the 1st half total",
+    "card": "MIA OVER 1H TOTAL · 7 OF 10"
+   }
+  },
+  {
+   "id": "401911039",
+   "matchup": "Kent State at Toledo",
+   "away": {
+    "code": "KENT",
+    "name": "Kent State"
+   },
+   "home": {
+    "code": "TOL",
+    "name": "Toledo"
+   },
+   "start": "6:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Over: conference games (Game O/U)",
+     "season_record": "33-16",
+     "season_pct": "67%"
+    },
+    {
+     "trend": "Over: conference games (2H O/U)",
+     "season_record": "32-17",
+     "season_pct": "65%"
+    },
+    {
+     "trend": "Back small underdogs (Game Spread)",
+     "season_record": "183-138",
+     "season_pct": "57%"
+    },
+    {
+     "trend": "Fade small favorites (Game Spread)",
+     "season_record": "150-118",
+     "season_pct": "56%"
+    },
+    {
+     "trend": "Over: conference games (1H O/U)",
+     "season_record": "27-22",
+     "season_pct": "55%"
+    }
+   ],
+   "streaks": [
+    "Kent State have covered the 1st half spread 3 straight",
+    "Toledo 1st halves have gone Under 3 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "KENT": {
+       "open": 130,
+       "now": 130,
+       "best_book": "DraftKings"
+      },
+      "TOL": {
+       "open": -145,
+       "now": -150,
+       "best_book": "Fanatics"
+      }
+     },
+     "spread": {
+      "KENT": {
+       "open": 1.5,
+       "now": 1.5,
+       "price": -110,
+       "best_book": "DraftKings"
+      },
+      "TOL": {
+       "open": -1.5,
+       "now": -1.5,
+       "price": -110,
+       "best_book": "Fanatics"
+      }
+     },
+     "total": {
+      "open": 71.5,
+      "now": 71.5,
+      "over": -120,
+      "under": 100,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401911709",
+   "matchup": "Tennessee State at Florida A&M",
+   "away": {
+    "code": "TNST",
+    "name": "Tennessee State"
+   },
+   "home": {
+    "code": "FAMU",
+    "name": "Florida A&M"
+   },
+   "start": "6:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Over: back-to-back games (Game O/U)",
+     "season_record": "71-45",
+     "season_pct": "61%"
+    },
+    {
+     "trend": "Over: back-to-back games (1H O/U)",
+     "season_record": "67-49",
+     "season_pct": "58%"
+    },
+    {
+     "trend": "Over: home underdog games (1H O/U)",
+     "season_record": "156-124",
+     "season_pct": "56%"
+    }
+   ],
+   "streaks": [
+    "Florida A&M have failed to cover the 1st half spread 8 straight",
+    "Florida A&M 1st halves have gone Under 3 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "TNST": {
+       "open": -700,
+       "now": -1000,
+       "best_book": "Fanatics"
+      },
+      "FAMU": {
+       "open": 440,
+       "now": 575,
+       "best_book": "Fanatics"
+      }
+     },
+     "spread": {
+      "TNST": {
+       "open": -9.5,
+       "now": -11.5,
+       "price": 100,
+       "best_book": "Fanatics"
+      },
+      "FAMU": {
+       "open": 9.5,
+       "now": 11.5,
+       "price": -120,
+       "best_book": "Fanatics"
+      }
+     },
+     "total": {
+      "open": 72.5,
+      "now": 72.5,
+      "over": -110,
+      "under": -110,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401920985",
+   "matchup": "East Texas A&M at Stephen F. Austin",
+   "away": {
+    "code": "ETAM",
+    "name": "East Texas A&M"
+   },
+   "home": {
+    "code": "SFA",
+    "name": "Stephen F. Austin"
+   },
+   "start": "8:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Over: conference games (Game O/U)",
+     "season_record": "33-16",
+     "season_pct": "67%"
+    },
+    {
+     "trend": "Over: conference games (2H O/U)",
+     "season_record": "32-17",
+     "season_pct": "65%"
+    },
+    {
+     "trend": "Over: conference games (1H O/U)",
+     "season_record": "27-22",
+     "season_pct": "55%"
+    }
+   ],
+   "streaks": [
+    "East Texas A&M 1st halves have gone Over 3 straight",
+    "East Texas A&M have failed to cover the 1st half spread 5 straight",
+    "Stephen F. Austin have covered the 1st half spread 3 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "ETAM": {
+       "open": 235,
+       "now": 280,
+       "best_book": "Fanatics"
+      },
+      "SFA": {
+       "open": -330,
+       "now": -400,
+       "best_book": "Fanatics"
+      }
+     },
+     "spread": {
+      "ETAM": {
+       "open": 5.5,
+       "now": 6.5,
+       "price": -105,
+       "best_book": "Fanatics"
+      },
+      "SFA": {
+       "open": -5.5,
+       "now": -6.5,
+       "price": -115,
+       "best_book": "Fanatics"
+      }
+     },
+     "total": {
+      "open": 68.5,
+      "now": 67.5,
+      "over": -105,
+      "under": -115,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  }
+ ],
+ "trends_page": "/college-basketball/trends/",
+ "teams": {
+  "BALL": {
+   "name": "Ball State",
+   "rates": []
+  },
+  "BGSU": {
+   "name": "Bowling Green",
+   "rates": []
+  },
+  "CMU": {
+   "name": "Central Michigan",
+   "rates": []
+  },
+  "ETSU": {
+   "name": "East Tennessee State",
+   "rates": []
+  },
+  "ETAM": {
+   "name": "East Texas A&M",
+   "rates": []
+  },
+  "EMU": {
+   "name": "Eastern Michigan",
+   "rates": []
+  },
+  "EWU": {
+   "name": "Eastern Washington",
+   "rates": []
+  },
+  "FAMU": {
+   "name": "Florida A&M",
+   "rates": []
+  },
+  "FIU": {
+   "name": "Florida International",
+   "rates": []
+  },
+  "JAX": {
+   "name": "Jacksonville",
+   "rates": []
+  },
+  "KENT": {
+   "name": "Kent State",
+   "rates": []
+  },
+  "LIND": {
+   "name": "Lindenwood",
+   "rates": []
+  },
+  "MIA": {
+   "name": "Miami",
+   "rates": [
+    {
+     "rate": "covered the 1H spread",
+     "this season": {
+      "record": "5-5",
+      "pct": "50%",
+      "games": 10
+     }
+    },
+    {
+     "rate": "went Over the 1H total",
+     "this season": {
+      "record": "7-3",
+      "pct": "70%",
+      "games": 10
+     }
+    }
+   ]
+  },
+  "NICH": {
+   "name": "Nicholls",
+   "rates": []
+  },
+  "UNCO": {
+   "name": "Northern Colorado",
+   "rates": [
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "4-6",
+      "pct": "40%",
+      "games": 10
+     }
+    }
+   ]
+  },
+  "OHIO": {
+   "name": "Ohio",
+   "rates": []
+  },
+  "OMA": {
+   "name": "Omaha",
+   "rates": [
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "3-7",
+      "pct": "30%",
+      "games": 10
+     }
+    }
+   ]
+  },
+  "ORE": {
+   "name": "Oregon",
+   "rates": []
+  },
+  "RMU": {
+   "name": "Robert Morris",
+   "rates": []
+  },
+  "SFA": {
+   "name": "Stephen F. Austin",
+   "rates": []
+  },
+  "STET": {
+   "name": "Stetson",
+   "rates": []
+  },
+  "TNST": {
+   "name": "Tennessee State",
+   "rates": []
+  },
+  "AMCC": {
+   "name": "Texas A&M-Corpus Christi",
+   "rates": []
+  },
+  "CIT": {
+   "name": "The Citadel",
+   "rates": []
+  },
+  "TOL": {
+   "name": "Toledo",
+   "rates": []
+  },
+  "USC": {
+   "name": "USC",
+   "rates": []
+  },
+  "VMI": {
+   "name": "VMI",
+   "rates": [
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "7-3",
+      "pct": "70%",
+      "games": 10
+     }
+    }
+   ]
+  },
+  "WCU": {
+   "name": "Western Carolina",
+   "rates": []
+  },
+  "WMU": {
+   "name": "Western Michigan",
+   "rates": []
+  },
+  "YSU": {
+   "name": "Youngstown State",
+   "rates": []
+  }
+ },
+ "league_trends": [
+  {
+   "trend": "Over: conference games",
+   "market": "Game O/U",
+   "record": "33-16",
+   "pct": "67%",
+   "games": 49,
+   "fits_tonight": [
+    "Eastern Michigan at Ball State",
+    "The Citadel at Western Carolina",
+    "East Tennessee State at VMI",
+    "Youngstown State at Robert Morris",
+    "Western Michigan at Bowling Green",
+    "Ohio at Central Michigan",
+    "Eastern Washington at Northern Colorado",
+    "USC at Oregon",
+    "Texas A&M-Corpus Christi at Nicholls",
+    "Kent State at Toledo",
+    "East Texas A&M at Stephen F. Austin"
+   ]
+  },
+  {
+   "trend": "Over: conference games",
+   "market": "2H O/U",
+   "record": "32-17",
+   "pct": "65%",
+   "games": 49,
+   "fits_tonight": [
+    "Eastern Michigan at Ball State",
+    "The Citadel at Western Carolina",
+    "East Tennessee State at VMI",
+    "Youngstown State at Robert Morris",
+    "Western Michigan at Bowling Green",
+    "Ohio at Central Michigan",
+    "Eastern Washington at Northern Colorado",
+    "USC at Oregon",
+    "Texas A&M-Corpus Christi at Nicholls",
+    "Kent State at Toledo",
+    "East Texas A&M at Stephen F. Austin"
+   ]
+  },
+  {
+   "trend": "Fade teams off a blowout",
+   "market": "Game ML",
+   "record": "389-240",
+   "pct": "62%",
+   "games": 629,
+   "fits_tonight": [
+    "Eastern Michigan at Ball State",
+    "Ohio at Central Michigan",
+    "Eastern Washington at Northern Colorado",
+    "USC at Oregon",
+    "Tennessee State at Florida A&M",
+    "East Texas A&M at Stephen F. Austin"
+   ]
+  },
+  {
+   "trend": "Over: back-to-back games",
+   "market": "Game O/U",
+   "record": "71-45",
+   "pct": "61%",
+   "games": 116,
+   "fits_tonight": [
+    "Tennessee State at Florida A&M"
+   ]
+  },
+  {
+   "trend": "Over: back-to-back games",
+   "market": "1H O/U",
+   "record": "67-49",
+   "pct": "58%",
+   "games": 116,
+   "fits_tonight": [
+    "Tennessee State at Florida A&M"
+   ]
+  },
+  {
+   "trend": "Fade teams off a loss",
+   "market": "Game ML",
+   "record": "453-332",
+   "pct": "58%",
+   "games": 785,
+   "fits_tonight": [
+    "Eastern Michigan at Ball State",
+    "The Citadel at Western Carolina",
+    "Youngstown State at Robert Morris",
+    "Western Michigan at Bowling Green",
+    "Eastern Washington at Northern Colorado",
+    "USC at Oregon",
+    "Texas A&M-Corpus Christi at Nicholls",
+    "Tennessee State at Florida A&M"
+   ]
+  },
+  {
+   "trend": "Back small underdogs",
+   "market": "Game Spread",
+   "record": "183-138",
+   "pct": "57%",
+   "games": 321,
+   "fits_tonight": [
+    "Eastern Michigan at Ball State",
+    "East Tennessee State at VMI",
+    "Youngstown State at Robert Morris",
+    "Western Michigan at Bowling Green",
+    "Omaha at Lindenwood",
+    "Ohio at Central Michigan",
+    "Eastern Washington at Northern Colorado",
+    "Texas A&M-Corpus Christi at Nicholls",
+    "Kent State at Toledo"
+   ]
+  },
+  {
+   "trend": "Over: home underdog games",
+   "market": "1H O/U",
+   "record": "156-124",
+   "pct": "56%",
+   "games": 280,
+   "fits_tonight": [
+    "Eastern Michigan at Ball State",
+    "East Tennessee State at VMI",
+    "Western Michigan at Bowling Green",
+    "Ohio at Central Michigan",
+    "Florida International at Jacksonville",
+    "Eastern Washington at Northern Colorado",
+    "USC at Oregon",
+    "Texas A&M-Corpus Christi at Nicholls",
+    "Tennessee State at Florida A&M"
+   ]
+  },
+  {
+   "trend": "Over: conference games",
+   "market": "1H O/U",
+   "record": "27-22",
+   "pct": "55%",
+   "games": 49,
+   "fits_tonight": [
+    "Eastern Michigan at Ball State",
+    "The Citadel at Western Carolina",
+    "East Tennessee State at VMI",
+    "Youngstown State at Robert Morris",
+    "Western Michigan at Bowling Green",
+    "Ohio at Central Michigan",
+    "Eastern Washington at Northern Colorado",
+    "USC at Oregon",
+    "Texas A&M-Corpus Christi at Nicholls",
+    "Kent State at Toledo",
+    "East Texas A&M at Stephen F. Austin"
+   ]
+  },
+  {
+   "trend": "Fade small favorites",
+   "market": "Game Spread",
+   "record": "150-118",
+   "pct": "56%",
+   "games": 268,
+   "fits_tonight": [
+    "Youngstown State at Robert Morris",
+    "Western Michigan at Bowling Green",
+    "Omaha at Lindenwood",
+    "Ohio at Central Michigan",
+    "Eastern Washington at Northern Colorado",
+    "Texas A&M-Corpus Christi at Nicholls",
+    "Kent State at Toledo"
+   ]
+  }
+ ],
+ "edge_plays": [],
+ "boxes": {
+  "stat_of_night": {
+   "sport": "ncaab",
+   "number": "91%",
+   "line": "TXST won the 1H · 10-1",
+   "text": "The Texas State won the 1H in 10 of 11 games this season."
+  },
+  "league_trend": {
+   "sport": "ncaab",
+   "number": "79%",
+   "line": "Back opponents of a back-to-back team · 1H ML · 31-8",
+   "text": "Back opponents of a back-to-back team 31-8 this season; tonight it fits Norfolk State at Campbell.",
+   "id": "b2b_opp:1h:ml:back"
+  }
+ }
+}

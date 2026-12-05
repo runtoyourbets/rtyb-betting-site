@@ -12000,6 +12000,114 @@
    ],
    "tier": "B"
   },
+  "nhl|2026020471|1p|btts|lo": {
+   "against": 0,
+   "agree": 7,
+   "align": "Aligned",
+   "away": "TOR",
+   "date": "2026-12-05",
+   "evidence": [
+    "E1",
+    "E1",
+    "E3",
+    "E3",
+    "E4",
+    "E6",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 8,
+   "game": "2026020471",
+   "home": "CAR",
+   "id": "nhl|2026020471|1p|btts|lo",
+   "line": null,
+   "lines": [
+    "CAR 1P btts, season badge 79% (22-6) +3.93u",
+    "TOR 1P btts, leans N 18 of 30",
+    "TOR 1P btts, Last 10 70% (7-3) +0.50u"
+   ],
+   "mkt": "btts",
+   "net": 8,
+   "other": null,
+   "pick": "1P BTTS No",
+   "posted": "2026-12-05T13:10Z",
+   "price": -190,
+   "says": [
+    "CAR has seen a team held scoreless in the 1st period in 22 of 28 this season (79%).",
+    "TOR has seen a team held scoreless in the 1st period in 18 of 30 this season.",
+    "Matchup: both teams lean No in the 1st period (Lockdown).",
+    "TOR has seen a team held scoreless in the 1st period in 7 of its last 10 (70%).",
+    "CAR has seen a team held scoreless in the 1st period in 9 of its last 10 (90%).",
+    "CAR has seen a team held scoreless in 4 straight 1st periods.",
+    "CAR has seen both teams score in the 1st period in just 1 of 13 at home."
+   ],
+   "seg": "1p",
+   "sel": "lo",
+   "sport": "nhl",
+   "start": "2026-12-06T00:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Rider",
+    "Hot",
+    "Home Cooking"
+   ],
+   "tier": "A"
+  },
+  "nhl|2026020471|1p|ml|home": {
+   "against": 1,
+   "agree": 6,
+   "align": "Split",
+   "away": "TOR",
+   "date": "2026-12-05",
+   "evidence": [
+    "E5",
+    "E3",
+    "E3",
+    "E4",
+    "E6",
+    "E9"
+   ],
+   "evidence_against": [
+    "E7"
+   ],
+   "for": 7,
+   "game": "2026020471",
+   "home": "CAR",
+   "id": "nhl|2026020471|1p|ml|home",
+   "line": null,
+   "lines": [
+    "League: Fade big underdogs 76% (29-9) +5.18u",
+    "TOR 1P ml, Last 10 30% (3-7) +2.59u",
+    "CAR 1P ml, Last 10 80% (8-2) +1.99u"
+   ],
+   "mkt": "ml",
+   "net": 6,
+   "other": "Due: league-wide, 1st period road teams have hit 34% over the last 7 days, against 47% on the season.",
+   "pick": "CAR 1P ML",
+   "posted": "2026-12-05T13:10Z",
+   "price": -190,
+   "says": [
+    "League trend: fading big underdogs is 29-9 (76%) this season.",
+    "TOR has won the 1st period in just 3 of its last 10 (30%).",
+    "CAR has won the 1st period in 8 of its last 10 (80%).",
+    "CAR has won 3 straight 1st periods.",
+    "CAR has won the 1st period in 7 of 10 at home.",
+    "With Bobrovsky in goal, TOR is 4-9 in 1st periods."
+   ],
+   "seg": "1p",
+   "sel": "home",
+   "sport": "nhl",
+   "start": "2026-12-06T00:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider",
+    "Hot",
+    "Home Cooking"
+   ],
+   "tier": "A"
+  },
   "nhl|2026020471|game|total|lo": {
    "against": 1,
    "agree": 4,
