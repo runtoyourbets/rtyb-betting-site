@@ -49,6 +49,24 @@
         else mo.remove();
         return;
       }
+      // the team page's season picker (Dec 6): this season is in the page; a
+      // past one loads its own small file (season-{season}.html) once
+      var sb = e.target.closest && e.target.closest('[data-tp-season]');
+      if (sb && !e.defaultPrevented) {
+        var bar = sb.parentNode, now = doc.querySelector('[data-tp-pane="this"]'), past = doc.querySelector('[data-tp-pane="past"]');
+        if (!now || !past) return;
+        bar.querySelectorAll('[data-tp-season]').forEach(function(x) { x.setAttribute('aria-pressed', String(x === sb)); });
+        var file = sb.getAttribute('data-tp-file');
+        if (!file) { now.hidden = false; past.hidden = true; return; }
+        now.hidden = true; past.hidden = false;
+        if (past.getAttribute('data-file') === file) return;
+        past.setAttribute('data-file', file);
+        past.innerHTML = '<p class="mx-none">Loading ' + sb.textContent + '&hellip;</p>';
+        fetch(file).then(function(r) { return r.ok ? r.text() : ''; }).then(function(h) {
+          if (past.getAttribute('data-file') === file) past.innerHTML = h || '<p class="mx-none">Not tracked in ' + sb.textContent + '.</p>';
+        }).catch(function() { past.innerHTML = '<p class="mx-none">Couldn&rsquo;t load ' + sb.textContent + '. Try again.</p>'; });
+        return;
+      }
       var b = e.target.closest && e.target.closest('[data-mx-pills] [data-v]');
       if (!b) return;
       var row = b.parentNode, group = row.getAttribute('data-mx-pills'), v = b.getAttribute('data-v');

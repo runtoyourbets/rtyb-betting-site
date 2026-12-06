@@ -48,6 +48,7 @@ game-card links already point at their final URLs (/nhl/trends/,
 generic team-slug scheme is used consistently: the team's DATA code,
 lowercased (e.g. "TOR" -> "tor").
 """
+import glob
 import html as html_lib
 import json
 import os
@@ -747,7 +748,10 @@ def team_bodies(sport):
            'today': now.astimezone(front.ET).date().isoformat(), 'now': int(now.timestamp() * 1000),
            'dataFile': os.path.join(ROOT, sport['slug'], 'sport.json' if sport['key'] == 'nhl' else 'data.json'),
            'prevLabel': label, 'prevGames': prev, 'off': st['layout'] == 'off', 'seasonLabel': str((doc or {}).get('seasonLabel') or ''),
-           'teams': teams}
+           'teams': teams,
+           # the season picker (Dec 6): each archive's sections, "team@season"
+           'archives': [{'season': a['season'], 'label': a['label'], 'path': os.path.join(ROOT, sport['slug'], a['file'])}
+                        for a in (doc or {}).get('archives') or [] if os.path.exists(os.path.join(ROOT, sport['slug'], a['file']))]}
     out = {}
     if teams:
         with tempfile.TemporaryDirectory() as tmp:
@@ -768,10 +772,34 @@ def team_detail_html(sport, team, teams=None):
     the HTML (team_bodies: scripts/team_render.js). assets/matchup.js only
     drives the pills; no sport.js, nothing fetched."""
     key = team.get('code') if sport['key'] == 'nhl' else team['slug']
-    html = team_bodies(sport).get(key) or ''
+    bodies = team_bodies(sport)
+    html = bodies.get(key) or ''
     if not html:
         html = f'<div class="section-empty">No {esc(sport["label"])} games tracked yet.</div>'
     st, doc = season_info(sport)
+    # Season picker (Chris, Dec 6: three seasons kept): a bar on top; a past
+    # season's sections are their own small file next to the page
+    # (season-{season}.html), loaded by assets/matchup.js when picked
+    team_dir = os.path.join(ROOT, sport['slug'], 'teams', team['slug'])
+    opts = []
+    for a in (doc or {}).get('archives') or []:
+        frag = bodies.get(f"{key}@{a['season']}")
+        name = f"season-{a['season']}.html"
+        if frag:
+            os.makedirs(team_dir, exist_ok=True)
+            with open(os.path.join(team_dir, name), 'w', encoding='utf-8') as f:
+                f.write(frag.replace('__ROOT__/', '../../../'))
+            opts.append((('last' if not opts else f'old{len(opts)}'), a['label'], name))
+    for old in glob.glob(os.path.join(team_dir, 'season-*.html')):
+        if os.path.basename(old) not in {o[2] for o in opts}:
+            os.remove(old)
+    if opts:
+        cur = str((doc or {}).get('seasonLabel') or 'This season')
+        bar = ('<div class="seg-toggle tp-season tp-seasonbar" role="group" aria-label="Season">'
+               + f'<button class="seg-btn" data-tp-season="this" aria-pressed="true">{esc(cur)}</button>'
+               + ''.join(f'<button class="seg-btn" data-tp-season="{k}" data-tp-file="{n}" aria-pressed="false">{esc(lb)}</button>' for k, lb, n in opts)
+               + '</div>')
+        html = f'{bar}<div data-tp-pane="this">{html}</div><div data-tp-pane="past" hidden></div>'
     state = 'off' if st['layout'] == 'off' else 'early' if st['key'] == 'early' else ''
     attrs = (f' data-team="{esc(key)}" data-season="{state}" data-season-year="{esc(str((doc or {}).get("seasonLabel") or ""))}"'
              f' data-opening="{esc(st.get("opening") or "")}"')

@@ -471,5 +471,11 @@
     var parts = [nextLast(ctx, slug), seasonMarkets(ctx, slug), streaksTrends(ctx, slug), starters(ctx, slug), gameLog(ctx, slug), situational(ctx, slug), linesSection(ctx, slug)].filter(Boolean);
     return '<div class="mx-page tp2-page">' + parts.join('') + '</div>';
   }
-  module.exports = { page: page, segs: segs, leaders: leaders };
+  // a past season (Dec 6: the season picker): its season markets, game log,
+  // situational results and lines; no next game, streaks or starters
+  function seasonPage(ctx, slug) {
+    var parts = [seasonMarkets(ctx, slug), gameLog(ctx, slug), situational(ctx, slug), linesSection(ctx, slug)].filter(Boolean);
+    return parts.length ? '<div class="mx-page tp2-page">' + parts.join('') + '</div>' : '';
+  }
+  module.exports = { page: page, seasonPage: seasonPage, segs: segs, leaders: leaders };
 })();

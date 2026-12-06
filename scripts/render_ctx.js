@@ -51,4 +51,14 @@ function sit(ctx, sport) {
     conf: D.conf, rivals: D.rivals, totalCuts: D.totalCuts, tz: D.tz || null, today: ctx.today, ties: sport === 'nhl' || sport === 'mlb',
     comboLocked: function() { return false; }, tonightLocked: function() { return false; }, locked: function() { return false; }, lockHtml: function() { return ''; } });
 }
-module.exports = { load: load, readJson: readJson };
+// a past season's context (Dec 6: the team page's season picker): the same
+// data with that season's games, season-over layout, its own Situational engine
+function archive(ctx, a) {
+  var doc = readJson(a.path, {}) || {};
+  var D = Object.assign({}, ctx.D, { games: doc.games || {}, seasonLabel: a.label });
+  var out = Object.assign({}, ctx, { D: D, prev: {}, prevLabel: '', off: true, seasonLabel: a.label, odds: {}, streaks: null, trends: null, previewDays: [] });
+  Object.keys(out).forEach(function(k) { if (k.charAt(0) === '_') delete out[k]; });   // the renderer's caches (_tf...) are the current season's
+  sit(out, ctx.sport);
+  return out;
+}
+module.exports = { load: load, readJson: readJson, archive: archive };

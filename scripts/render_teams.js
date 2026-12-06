@@ -20,4 +20,12 @@ input.teams.forEach(function(t) {
   try { out[t] = T.page(ctx, t); }
   catch (e) { console.error('render_teams: ' + input.sport + ' ' + t + ': ' + (e && e.stack || e)); process.exitCode = 1; }
 });
+// the archived seasons (Dec 6): "team@season" -> that season's sections
+(input.archives || []).forEach(function(a) {
+  var actx = C.archive(ctx, a);
+  input.teams.forEach(function(t) {
+    try { var h = T.seasonPage(actx, t); if (h) out[t + '@' + a.season] = h; }
+    catch (e) { console.error('render_teams: ' + input.sport + ' ' + t + ' ' + a.season + ': ' + (e && e.stack || e)); process.exitCode = 1; }
+  });
+});
 fs.writeFileSync(process.argv[3], JSON.stringify(out));
