@@ -154,7 +154,7 @@
    },
    {
     "label": "NCAAB · Princeton at Northeastern · 1:00 PM ET",
-    "trends": 4,
+    "trends": 2,
     "value": "ncaab:401920749"
    },
    {
@@ -229,7 +229,7 @@
    },
    {
     "label": "NCAAB · Sacred Heart at Saint Peter's · 2:00 PM ET",
-    "trends": 6,
+    "trends": 8,
     "value": "ncaab:401924878"
    },
    {
@@ -369,7 +369,7 @@
    },
    {
     "label": "NBA · Los Angeles Lakers at Oklahoma City Thunder · 7:00 PM ET",
-    "trends": 13,
+    "trends": 12,
     "value": "nba:401937101"
    },
    {
@@ -404,7 +404,7 @@
    },
    {
     "label": "NBA · Sacramento Kings at Denver Nuggets · 9:00 PM ET",
-    "trends": 14,
+    "trends": 15,
     "value": "nba:401937102"
    }
   ],
@@ -456,12 +456,12 @@
    },
    {
     "label": "Los Angeles Lakers at Oklahoma City Thunder · 7:00 PM ET",
-    "trends": 13,
+    "trends": 12,
     "value": "nba:401937101"
    },
    {
     "label": "Sacramento Kings at Denver Nuggets · 9:00 PM ET",
-    "trends": 14,
+    "trends": 15,
     "value": "nba:401937102"
    }
   ],
@@ -582,7 +582,7 @@
    },
    {
     "label": "Princeton at Northeastern · 1:00 PM ET",
-    "trends": 4,
+    "trends": 2,
     "value": "ncaab:401920749"
    },
    {
@@ -622,7 +622,7 @@
    },
    {
     "label": "Sacred Heart at Saint Peter's · 2:00 PM ET",
-    "trends": 6,
+    "trends": 8,
     "value": "ncaab:401924878"
    },
    {
@@ -712,7 +712,7 @@
    }
   ],
   "lead": "ncaab:401929364",
-  "motd": "ncaab:401926785"
+  "motd": "ncaab:401924878"
  },
  "ncaaf": {
   "codes": [

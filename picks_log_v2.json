@@ -3706,6 +3706,51 @@
    ],
    "tier": "A"
   },
+  "nba|401937102|1q|ats|away": {
+   "against": 0,
+   "agree": 3,
+   "align": "Aligned",
+   "away": "sac",
+   "date": "2026-12-06",
+   "evidence": [
+    "E5",
+    "E3",
+    "E4"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401937102",
+   "home": "den",
+   "id": "nba|401937102|1q|ats|away",
+   "line": 4.5,
+   "lines": [
+    "League: Fade big favorites 60% (99-67) +24.84u",
+    "DEN 1Q ats, Last 10 30% (3-7) +3.46u",
+    "DEN 1Q ats, 3 straight L"
+   ],
+   "mkt": "ats",
+   "net": 4,
+   "other": null,
+   "pick": "SAC 1Q Spread +4.5",
+   "posted": "2026-12-06T15:09Z",
+   "price": -115,
+   "says": [
+    "League trend: fading big favorites is 99-67 (60%) this season.",
+    "DEN has covered the 1st-quarter spread in just 3 of its last 10 (30%).",
+    "DEN has failed to cover 3 straight 1st-quarter spreads."
+   ],
+   "seg": "1q",
+   "sel": "away",
+   "sport": "nba",
+   "start": "2026-12-07T02:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "B"
+  },
   "nba|401937102|game|ats|home": {
    "against": 3,
    "agree": 5,
