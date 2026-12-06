@@ -916,7 +916,7 @@
   // SIDE BY SIDE (Chris, Nov 30): no "who has the edge" highlighting, no wide
   // gap; desktop 4 cards (1Q, 1H, Game, 2H) in one row, 2 rows of 2 when they
   // don't fit; phones one card and a segment toggle. Away record under the
-  // away team, Home record under the home team.
+  // away team, Home record under the home team. No league ranks (Dec 6).
   function sideBySide(ctx, a, b, st) {
     var t = pairOrder(st, a, b), neu = neutral(st.game && st.game.g);
     var A = teamFinals(ctx, t[0]), B = teamFinals(ctx, t[1]);
@@ -930,14 +930,14 @@
       var rows = markets(ctx.sport, k).map(function(m) {
         var xa = agg(ga, t[0], k, m, 'all'), xb = agg(gb, t[1], k, m, 'all');
         if (!xa.gp && !xb.gp) return '';
-        var ra = A.last ? null : leagueRank(ctx, t[0], k, m), rb = B.last ? null : leagueRank(ctx, t[1], k, m);
         var sa = neu ? null : agg(ga, t[0], k, m, 'away'), sb = neu ? null : agg(gb, t[1], k, m, 'home');
         var what = { total: ' · Over %', btts: ' · Yes %', ml3: ' · Tie %', rfi: ' · NRFI %' }[m] || '';
-        var val = function(x, r, sub, word) {
-          return '<div class="mx-sv"><span class="mx-svm">' + recordHtml(x, m, k, ctx) + (r ? ' <span class="mx-rank">(' + ordinal(r) + ')</span>' : '') + '</span>' +
+        // no league rank after the record (Chris, Dec 6: it took up space)
+        var val = function(x, sub, word) {
+          return '<div class="mx-sv"><span class="mx-svm">' + recordHtml(x, m, k, ctx) + '</span>' +
             (sub && sub.gp ? '<span class="mx-svs">' + word + ' ' + recordHtml(sub, m, k, ctx) + '</span>' : '') + '</div>';
         };
-        return '<div class="mx-sbr"><p class="mx-sbl t-label">' + esc(mktName(ctx.sport, k, m) + what) + '</p><div class="mx-sb2">' + val(xa, ra, sa, 'Away') + val(xb, rb, sb, 'Home') + '</div></div>';
+        return '<div class="mx-sbr"><p class="mx-sbl t-label">' + esc(mktName(ctx.sport, k, m) + what) + '</p><div class="mx-sb2">' + val(xa, sa, 'Away') + val(xb, sb, 'Home') + '</div></div>';
       }).join('');
       var head = '<div class="mx-sb2 mx-sbh">' + teamChip(ctx, t[0], 18) + teamChip(ctx, t[1], 18) + '</div>';
       return pane('sbs', k, i === 0, '<div class="mx-card mx-sbc"><h3 class="mx-h3">' + esc(SEG_NAME[k]) + '</h3>' + head + rows + '</div>');
