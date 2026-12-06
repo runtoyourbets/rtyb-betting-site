@@ -39,7 +39,7 @@ class TeamTotalsTest(unittest.TestCase):
             self.assertFalse(any(m == 'tt' for _, m, _ in B.wanted(sp)), sp)   # never backfilled
         self.assertNotIn('ncaab', A.TT)
         self.assertFalse(any('h2' in k for v in A.TT.values() for k in v.values()))
-        self.assertEqual(F.MONTHLY_BUDGET, 200_000)
+        self.assertEqual(F.MONTHLY_BUDGET, 250_000)
 
     def test_backfill_mode(self):
         import tempfile, json

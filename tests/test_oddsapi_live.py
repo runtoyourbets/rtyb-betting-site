@@ -108,7 +108,7 @@ class Live(unittest.TestCase):
             for credits, job in ((6000, 'live'), (90000, None)):   # the backfill's rows don't count
                 f.write(json.dumps({'time': NOW.isoformat(), 'credits': credits, 'job': job}) + '\n')
         self.assertEqual(F.live_usage(NOW), (6000, 6000))
-        self.assertEqual(round(F.daily_share(NOW)), 6667)   # 200,000 over November's 30 days
+        self.assertEqual(round(F.daily_share(NOW)), 8333)   # 250,000 over November's 30 days
 
     def test_break_seen_then_captured_next_morning(self):
         live = {'2026-11-22|bos|mia': dict(GAME, state='in', detail='Halftime')}

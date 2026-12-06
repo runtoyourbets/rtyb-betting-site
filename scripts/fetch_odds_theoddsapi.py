@@ -92,7 +92,7 @@ AHEAD = {k: timedelta(days=n) for k, n in U.AHEAD_DAYS.items()}   # sports that 
 AHEAD_GAP = timedelta(hours=6)          # ...pulling games past LOOKAHEAD this often
 CLOSE_WINDOW = timedelta(minutes=20)   # the closing capture: games starting this soon...
 CLOSE_GAP = timedelta(minutes=15)      # ...not pulled this recently
-MONTHLY_BUDGET = 200_000   # Dec 5: 150,000 + team totals (about 1,000 a day)
+MONTHLY_BUDGET = 250_000   # Dec 5: 150,000, then team totals (about 7,900 a day live with them)
 SAFETY_HOURS = 6                       # DraftKings / FanDuel fallback: games starting this soon
 CAPTURE_HOUR = 6                       # ET: the first run after this does yesterday's break lines
 BREAK_MINUTES = {'nba': 75, 'wnba': 75, 'ncaab': 55, 'nfl': 100, 'ncaaf': 100, 'nhl': 40}
