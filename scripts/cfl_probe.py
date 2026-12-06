@@ -1,0 +1,65 @@
+"""
+CFL scores source probe (Dec 6): which free source has CFL schedules and
+quarter-by-quarter scores for 2024-2026? ESPN's CFL feed stopped after 2023.
+Prints what each source returns (status, games, a sample with its periods);
+never prints a key. Run from Actions (.github/workflows/seasons.yml, cfl-probe).
+"""
+import json
+import os
+import urllib.error
+import urllib.request
+
+UA = {'User-Agent': 'Mozilla/5.0 (rtyb probe)', 'Accept': 'application/json'}
+
+
+def get(url, label):
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30) as r:
+            body = r.read()
+            print(f'{label}: HTTP {r.status}, {len(body):,} bytes')
+            try:
+                return json.loads(body)
+            except ValueError:
+                print(f'  not JSON: {body[:200]!r}')
+                return None
+    except urllib.error.HTTPError as e:
+        print(f'{label}: HTTP {e.code}')
+    except Exception as e:   # noqa: BLE001
+        print(f'{label}: {type(e).__name__}')
+    return None
+
+
+def sgo():
+    key = os.environ.get('SPORTSGAMEODDS_API_KEY')
+    if not key:
+        print('SportsGameOdds: no key in this run')
+        return
+    for start, end in (('2025-08-01', '2025-08-20'), ('2024-08-01', '2024-08-20'), ('2026-08-01', '2026-08-20')):
+        d = get(f'https://api.sportsgameodds.com/v2/events?leagueID=CFL&startsAfter={start}&startsBefore={end}&limit=20&apiKey={key}',
+                f'SportsGameOdds CFL {start}..{end}')
+        ev = (d or {}).get('data') or []
+        print(f'  events: {len(ev)}')
+        for e in ev[:2]:
+            res = e.get('results') or {}
+            print('  sample:', json.dumps({'teams': {s: ((e.get("teams") or {}).get(s) or {}).get('names') for s in ('away', 'home')},
+                                           'status': (e.get('status') or {}).get('finalized'),
+                                           'result_periods': sorted(res)[:12],
+                                           'q1': {k: v.get('points') for k, v in (res.get('1q') or {}).items() if isinstance(v, dict)}})[:600])
+
+
+def main():
+    sgo()
+    get('https://api.cfl.ca/v1/games/2025', 'api.cfl.ca (no key)')
+    for y in (2024, 2025, 2026):
+        d = get(f'https://www.cfl.ca/wp-json/cfl/v1/schedule?season={y}', f'cfl.ca wp-json schedule {y}')
+        if d:
+            print('  ', json.dumps(d)[:400])
+    d = get('https://cflscoreboard.cfl.ca/json/scoreboard/rounds.json', 'cflscoreboard rounds.json')
+    if d:
+        print('  ', json.dumps(d)[:600])
+    d = get('https://site.api.espn.com/apis/site/v2/sports/football/cfl/scoreboard?dates=20250816', 'ESPN CFL 2025-08-16')
+    print('  events:', len((d or {}).get('events') or []))
+
+
+if __name__ == '__main__':
+    main()

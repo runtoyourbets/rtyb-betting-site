@@ -1,0 +1,71 @@
+# Three seasons kept per sport (Chris, Dec 6): the current one and the two
+# before. Manual only. Jobs:
+# - scores: ESPN schedules and line scores for the season each sport was
+#   missing (2024-25 / 2024), and the NHL's 2024-25 archive. No API key.
+# - cfl-probe: which source has CFL quarter scores (scripts/cfl_probe.py).
+name: Seasons (archive scores, CFL probe)
+on:
+  workflow_dispatch:
+    inputs:
+      job:
+        description: "scores or cfl-probe"
+        type: choice
+        options: [scores, cfl-probe]
+        default: scores
+
+permissions:
+  contents: write
+
+jobs:
+  scores:
+    if: github.event.inputs.job == 'scores'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: ESPN scores, the added season per sport
+        run: |
+          python3 scripts/fetch_sport_games.py nba 2024-10-22 2025-06-23
+          python3 scripts/fetch_sport_games.py ncaab 2024-11-04 2025-03-16
+          python3 scripts/fetch_sport_games.py ncaab 2025-03-18 2025-04-08 --ncaa-tournament
+          python3 scripts/fetch_sport_games.py nfl 2024-09-05 2025-02-10
+          python3 scripts/fetch_sport_games.py mlb 2024-03-20 2024-11-01
+          python3 scripts/fetch_sport_games.py wnba 2024-05-14 2024-10-21
+          python3 scripts/fetch_sport_games.py coverage
+      - name: NHL 2024-25 archive
+        run: |
+          python3 scripts/backfill_2025_26.py 2024
+          python3 scripts/enrich_2025_26.py 2024
+      - name: Commit and push
+        run: |
+          git config user.name "rtyb-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data_seed
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Archive seasons: 2024-25 / 2024 scores (ESPN, NHL)"
+          for i in 1 2 3 4 5; do
+            git push -q && exit 0
+            git pull -q --no-rebase -X theirs origin main --no-edit
+            sleep 5
+          done
+          exit 1
+
+  cfl-probe:
+    if: github.event.inputs.job == 'cfl-probe'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Probe
+        env:
+          SPORTSGAMEODDS_API_KEY: ${{ secrets.SPORTSGAMEODDS_API_KEY }}
+        run: python3 scripts/cfl_probe.py

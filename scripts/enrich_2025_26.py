@@ -21,8 +21,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PATH = os.path.join(ROOT, 'data_seed', 'nhl_2025_26_games.json')
 
 
-def main():
-    games = json.load(open(PATH, encoding='utf-8'))
+def main(argv=None):
+    argv = sys.argv[1:] if argv is None else argv
+    path = os.path.join(ROOT, 'data_seed', f'nhl_{int(argv[0])}_{str(int(argv[0]) + 1)[2:]}_games.json') if argv else PATH
+    games = json.load(open(path, encoding='utf-8'))
     by_id = {g['id']: g for g in games}
     dates = sorted({g['date'] for g in games if 'firstGoal' not in g})
 
@@ -53,7 +55,7 @@ def main():
             if g['date'] == d and (g['away'], g['home']) in lines:
                 g['fgMl'] = lines[(g['away'], g['home'])]
     print('moneylines:', sum(1 for g in games if g.get('fgMl')), 'of', len(games))
-    with open(PATH, 'w', encoding='utf-8') as f:
+    with open(path, 'w', encoding='utf-8') as f:
         json.dump(games, f, separators=(',', ':'))
 
 

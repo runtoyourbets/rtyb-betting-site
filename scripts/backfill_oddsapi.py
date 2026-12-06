@@ -92,13 +92,21 @@ def seasons_for(sport):
         year = int(start[:4]) + 1
         out['this'] = (year, this)
         out['last'] = (year - 1, last)
+        # the season before last (Dec 6: three seasons kept), its own archive
+        third = [{'date': g['date'], 'away': g['away'], 'home': g['home'], 'start': g.get('startTimeUTC')}
+                 for g in read_json(os.path.join(A.ROOT, 'data_seed', f'nhl_{year - 3}_{str(year - 2)[2:]}_games.json'), [])
+                 if g.get('awayFinal') is not None]
+        if third:
+            out['third'] = (year - 2, third)
         return out
     d = os.path.join(A.ROOT, 'data_seed', 'games', sport)
     years = sorted(int(n[:4]) for n in os.listdir(d) if n[:4].isdigit() and n.endswith('.json')) if os.path.isdir(d) else []
     league = None
     if sport in sports.COLLEGE:   # games involving a Division I / FBS team
         league = sports.league_slugs(sport, read_json(os.path.join(A.ROOT, 'data_seed', 'teams', sport + '.json'), {}).get('teams') or [])
-    for which, year in (('this', years[-1] if years else None), ('last', years[-2] if len(years) > 1 else None)):
+    # this season, last season and the one before (Dec 6: three seasons kept)
+    for which, year in (('this', years[-1] if years else None), ('last', years[-2] if len(years) > 1 else None),
+                        ('third', years[-3] if len(years) > 2 else None)):
         if year is None:
             continue
         doc = read_json(os.path.join(d, f'{year}.json'), {})
@@ -1097,7 +1105,8 @@ def opens_run(run, sports_, whiches):
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument('--sport', default='all')
-    ap.add_argument('--season', default='this', choices=('this', 'last', 'both'))
+    ap.add_argument('--season', default='this', choices=('this', 'last', 'both', 'third', 'all'),
+                    help='both: this and last; third: the season before last; all: the three kept')
     ap.add_argument('--max-credits', type=int, default=400_000)
     ap.add_argument('--commit', action='store_true', help='commit and push every 30 minutes and at the end')
     ap.add_argument('--clear-game', action='store_true', help='drop the saved full-game lines (no API calls)')
@@ -1124,7 +1133,7 @@ def main(argv=None):
             print(f"{s}: {r['games']} games, {r['lines']} saved lines changed, rows dropped: "
                   + (', '.join(f'{b} {n}' for b, n in sorted(r['rows'].items(), key=lambda x: -x[1])) or 'none'))
         return 0
-    whiches = ['this', 'last'] if args.season == 'both' else [args.season]
+    whiches = {'both': ['this', 'last'], 'all': ['this', 'last', 'third']}.get(args.season, [args.season])
     run = Run(args.max_credits, args.commit)
     tt_sports = TT_ORDER if args.sport == 'all' else args.sport.split(',')
     if args.team_totals and args.tt_opens:
