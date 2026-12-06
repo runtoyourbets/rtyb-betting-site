@@ -216,6 +216,21 @@ class CollegeFootballAhead(unittest.TestCase):
     as the books post them (every 6 hours, every book), not 36 hours out."""
 
     def test_window_is_two_weeks_for_football_only(self):
+        with mock.patch.object(U, 'postseason_ahead', return_value=False):
+            self._two_weeks()
+
+    def test_bowl_season_covers_every_bowl(self):
+        # Chris, Dec 6: once bowls are on the schedule, every one gets odds as books post them
+        with mock.patch.object(U, 'postseason_ahead', side_effect=lambda sp, now=None: sp == 'ncaaf'):
+            self.assertEqual(F.window('ncaaf'), timedelta(days=U.POSTSEASON_DAYS))
+            self.assertEqual(U.ahead_days('ncaaf'), U.POSTSEASON_DAYS)
+            self.assertEqual(F.window('nfl'), timedelta(days=14))
+
+    def test_postseason_only_for_college_football(self):
+        self.assertFalse(U.postseason_ahead('nfl'))
+        self.assertFalse(U.postseason_ahead('nba'))
+
+    def _two_weeks(self):
         for sport in ('ncaaf', 'nfl'):   # Chris, Dec 1: the NFL's Game lines too
             self.assertEqual(F.window(sport), timedelta(days=14))
             self.assertEqual(U.ahead_days(sport), 14)

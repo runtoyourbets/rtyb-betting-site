@@ -177,6 +177,8 @@ def shown_games(sport, now):
 
 
 def window(sport):
+    if U.postseason_ahead(sport):   # college football's bowls and CFP: every one, as soon as books post (Dec 6)
+        return timedelta(days=U.POSTSEASON_DAYS)
     return AHEAD.get(sport, LOOKAHEAD)
 
 

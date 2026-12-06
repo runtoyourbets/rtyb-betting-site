@@ -80,9 +80,31 @@ LOOKAHEAD_DAYS = 7   # games this far out get odds
 # sports that look further ahead (Chris, Nov 30 2026: college football's
 # next two weeks are on the board early); fetch_odds_theoddsapi.AHEAD matches
 AHEAD_DAYS = {'ncaaf': 14, 'nfl': 14}   # football: the week's lines as soon as books post them (Chris, Dec 1: NFL too)
+# college football's postseason (Chris, Dec 6: FanDuel posts every bowl the day the matchups are set):
+# from the first bowl / CFP game on the schedule, every game through the national title
+POSTSEASON_DAYS = 50
 
 
-def ahead_days(sport):
+def postseason_ahead(sport, now=None):
+    """True once college football's postseason (ESPN season type 3) is on the
+    schedule and still to finish: the lookahead then covers every bowl."""
+    if sport != 'ncaaf':
+        return False
+    now = now or datetime.now(timezone.utc)
+    d = os.path.join(ROOT, 'data_seed', 'games', sport)
+    if not os.path.isdir(d):
+        return False
+    for name in sorted(n for n in os.listdir(d) if n[:4].isdigit() and n.endswith('.json'))[-1:]:
+        for g in (read_json(os.path.join(d, name), {}).get('games') or {}).values():
+            start = parse_time(g.get('start'))
+            if str(g.get('season_type')) == '3' and start and start > now:
+                return True
+    return False
+
+
+def ahead_days(sport, now=None):
+    if postseason_ahead(sport, now):
+        return POSTSEASON_DAYS
     return AHEAD_DAYS.get(sport, LOOKAHEAD_DAYS)
 TEAMS_MAX_AGE = timedelta(days=7)
 SOURCES_MAX_AGE = timedelta(days=1)
@@ -246,7 +268,7 @@ def upcoming_games(sport, now):
     for name in seasons:
         for g in (read_json(os.path.join(d, name), {}).get('games') or {}).values():
             start = parse_time(g.get('start'))
-            if start and now < start <= now + timedelta(days=ahead_days(sport)) and g.get('away') and g.get('home'):
+            if start and now < start <= now + timedelta(days=ahead_days(sport, now)) and g.get('away') and g.get('home'):
                 out.append(dict(g, _start=start))
     return out
 
