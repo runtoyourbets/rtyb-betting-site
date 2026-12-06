@@ -1,0 +1,20 @@
+# GitHub Pages (Jekyll) settings. Dec 6, 2026: build files that the site never
+# loads stay out of the published site, so visitors and search engines can't
+# read the setup notes, the build scripts, the tests or the Worker's code.
+# The admin page still needs content/, data_admin/, data_feed/ and data_seed/.
+exclude:
+  - ADMIN_SETUP.md
+  - CLAUDE.md
+  - HANDOFF.md
+  - README.md
+  - refresh.yml
+  - template.html
+  - scripts/
+  - tests/
+  - worker/
+  - supabase/
+  - config/
+  - Gemfile
+  - Gemfile.lock
+  - node_modules/
+  - vendor/
