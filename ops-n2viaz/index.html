@@ -318,7 +318,7 @@
         </div>
         <p class="status" id="mbStatus"></p>
         <div class="mb-scroll"><table id="mbTable"><thead><tr>
-          <th data-sort="name">Member</th><th data-sort="plan">Status</th><th data-sort="renews">Renews</th><th data-sort="joined">Joined</th><th data-sort="seen">Last sign-in</th>
+          <th data-sort="name">Member</th><th data-sort="plan">Status</th><th data-sort="renews">Renews</th><th data-sort="joined">Joined</th><th data-sort="seen">Last active</th>
         </tr></thead><tbody id="mbBody"><tr><td colspan="5" class="empty">Loading&hellip;</td></tr></tbody></table></div>
         <p class="note" id="mbNote"></p>
       </div>
@@ -2740,7 +2740,7 @@
         '<dt>Name</dt><dd>' + e(r.full_name || '-') + '</dd>' +
         '<dt>Email</dt><dd>' + (r.email ? '<a href="mailto:' + e(r.email) + '">' + e(r.email) + '</a>' : '-') + (r.confirmed === false ? ' (not confirmed)' : '') + '</dd>' +
         '<dt>Joined</dt><dd>' + mbFull(r.created_at) + '</dd>' +
-        '<dt>Last sign-in</dt><dd>' + (r.last_sign_in_at ? mbFull(r.last_sign_in_at) : 'Never') + '</dd>' +
+        '<dt>Last active</dt><dd>' + (mbSeen(r) ? mbFull(mbSeen(r)) : 'Never') + '</dd>' +
         '<dt>Member ID</dt><dd><code>' + e(r.id) + '</code></dd>' +
       '</dl></div>' +
       '<div><h3>Billing</h3><dl>' +
@@ -2777,12 +2777,14 @@
   function mbPrem(r) { return r.plan === 'premium'; }
   function mbStatus(r) { return r.subscription_status === 'comp' ? 'comp' : r.plan === 'premium' ? 'premium' : 'free'; }
   function mbPaying(r) { return r.plan === 'premium' && !!r.stripe_customer_id && r.subscription_status !== 'comp' && r.subscription_status !== 'manual'; }
+  // last active (Dec 6): the latest page view while signed in (the device check-ins), else the last sign-in
+  function mbSeen(r) { return r.last_active_at || r.last_sign_in_at || ''; }
   function mbKey(r, k) {
     if (k === 'name') return (r.email || '').toLowerCase();
     if (k === 'state') return (r.state || '').toLowerCase();
     if (k === 'plan') return { premium: '0', comp: '1', free: '2' }[mbStatus(r)] + (r.billing_interval || '');
     if (k === 'renews') return r.current_period_end || '';
-    if (k === 'seen') return r.last_sign_in_at || '';
+    if (k === 'seen') return mbSeen(r);
     return r.created_at || '';
   }
   function mbShown() {
@@ -2834,7 +2836,7 @@
       if (r.confirmed === false) who += '<span class="mb-email">Email not confirmed</span>';
       var open = MB.open === r.id;
       return '<tr class="mb-row' + (open ? ' open' : '') + '" data-row="' + escapeHtml(r.id) + '"><td class="mb-who">' + who + '</td><td>' + plan + '</td><td>' +
-        (mbPaying(r) ? mbDate(r.current_period_end) : '-') + '</td><td>' + mbDate(r.created_at) + '</td><td>' + mbAgo(r.last_sign_in_at) + '</td></tr>' +
+        (mbPaying(r) ? mbDate(r.current_period_end) : '-') + '</td><td>' + mbDate(r.created_at) + '</td><td>' + mbAgo(mbSeen(r)) + '</td></tr>' +
         (open ? mbDetail(r) : '');
     }).join('');
     var st = document.getElementById('mbStatus');
@@ -2852,7 +2854,7 @@
     });
   }
   function mbCsv() {
-    var cols = ['full_name', 'email', 'plan', 'billing_interval', 'subscription_status', 'current_period_end', 'created_at', 'last_sign_in_at'];
+    var cols = ['full_name', 'email', 'plan', 'billing_interval', 'subscription_status', 'current_period_end', 'created_at', 'last_active_at'];
     var q = function(v) { v = v == null ? '' : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
     var text = cols.join(',') + '\n' + mbShown().map(function(r) { return cols.map(function(c) { return q(r[c]); }).join(','); }).join('\n') + '\n';
     var a = document.createElement('a');

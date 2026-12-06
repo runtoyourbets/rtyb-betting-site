@@ -66,7 +66,8 @@
  *                        for a short (max 200 characters) and long definition each; writes nothing
  *
  *   /members/list       body: {} -- every account in Supabase's profiles table (plan, billing, name,
- *                        state, dates) plus last sign-in from Supabase Auth; read-only (the Members tab)
+ *                        state, dates) plus last sign-in from Supabase Auth and last active (the latest device
+ *                        check-in); read-only (the Members tab)
  *   /members/set        body: {id, status: free|premium|comp} -- sets the member's plan by hand (Comp =
  *                        Premium at no charge); never touches Stripe
  *   /members/delete     body: {id, email, cancel_stripe} -- deletes the account for good (Supabase Auth user,
@@ -922,6 +923,20 @@ async function listMembers(env) {
   } catch (e) {
     authNote = "Sign-in details unavailable";
   }
+  // Last active (Dec 6): every signed-in page checks in with its device (device_sessions.last_seen,
+  // every few minutes), so the latest check-in is the last time the member used the site
+  const seen = {};
+  try {
+    for (let from = 0; ; from += 1000) {
+      const r = await fetch(`${SUPABASE_URL}/rest/v1/device_sessions?select=user_id,last_seen`, {
+        headers: { ...headers, "Range-Unit": "items", "Range": `${from}-${from + 999}` },
+      });
+      if (!r.ok) break;
+      const page = await r.json();
+      for (const d of page) if (!seen[d.user_id] || d.last_seen > seen[d.user_id]) seen[d.user_id] = d.last_seen;
+      if (page.length < 1000) break;
+    }
+  } catch (e) { console.log(`members: last active: ${e.message}`); }
   // a paying member saved before the renewal date was stored (Dec 3): read it from Stripe once and keep it (Dec 4)
   if (env.STRIPE_SECRET_KEY) {
     for (const p of rows.filter((x) => x.stripe_subscription_id && !x.current_period_end && ACTIVE.includes(x.subscription_status)).slice(0, 10)) {
@@ -948,6 +963,7 @@ async function listMembers(env) {
       stripe_customer_id: p.stripe_customer_id || null,
       created_at: p.created_at || a.created_at || null,
       last_sign_in_at: a.last_sign_in_at || null,
+      last_active_at: [seen[p.id], a.last_sign_in_at].filter(Boolean).sort((x, y) => Date.parse(x) - Date.parse(y)).pop() || null,
       confirmed: a.confirmed === undefined ? null : a.confirmed,
     };
   });
