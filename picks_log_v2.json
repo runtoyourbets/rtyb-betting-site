@@ -7274,6 +7274,52 @@
    ],
    "tier": "A"
   },
+  "ncaab|401924878|1h|ats|away": {
+   "against": 0,
+   "agree": 4,
+   "align": "Aligned",
+   "away": "sacred-heart-pioneers",
+   "date": "2026-12-06",
+   "evidence": [
+    "E4",
+    "E1",
+    "E1",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401924878",
+   "home": "saint-peters-peacocks",
+   "id": "ncaab|401924878|1h|ats|away",
+   "line": -1.5,
+   "lines": [
+    "SHU 1H ats, 5 straight W",
+    "SHU 1H ats, leans W 5 of 6",
+    "SPU 1H ats, leans L 5 of 8"
+   ],
+   "mkt": "ats",
+   "net": 5,
+   "other": null,
+   "pick": "SHU 1H Spread -1.5",
+   "posted": "2026-12-06T11:42Z",
+   "price": 115,
+   "says": [
+    "SHU has covered 5 straight 1st-half spreads.",
+    "SHU has covered the 1st-half spread in 5 of 6 this season.",
+    "SPU has failed to cover the 1st-half spread in 5 of 8 this season.",
+    "Matchup: SHU usually covers the 1st half and SPU usually doesn't (Mismatch)."
+   ],
+   "seg": "1h",
+   "sel": "away",
+   "sport": "ncaab",
+   "start": "2026-12-06T19:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider"
+   ],
+   "tier": "B"
+  },
   "ncaab|401924956|1h|total|hi": {
    "against": 0,
    "agree": 4,
