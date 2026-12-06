@@ -528,7 +528,7 @@ H1_TOPIC = {'hub': 'Betting', 'picks': 'Picks', 'games': 'Matchups', 'odds': 'Od
             'guide': 'Betting Guide', 'preview': 'Preview'}
 DAILY_TOPICS = {'hub', 'picks', 'games', 'odds', 'trends'}   # "... Today" in the title
 TITLE_MAX = 77   # 65 before the suffix became "Run To Your Bets"
-CROSS_WORDS = 'First Period, Quarter & Half'   # the every-sport pages
+CROSS_WORDS = 'First Period, Quarter, Half & Inning'   # the every-sport pages
 
 
 def seo_name(sport):

@@ -1,6 +1,6 @@
 ---
 path: "/streaks/"
-title: "Betting Streaks: First Period, Quarter & Half Win, Cover and Over Streaks | Run To Your Bets"
+title: "First Period, Quarter, Half & Inning Betting Streaks | Run To Your Bets"
 description: "Every team betting streak still running in the NHL, NBA, NFL, college and MLB: today's top streak, the ones in play tonight and each sport's longest."
 ---
 ## Run To Your Bets Betting Streaks

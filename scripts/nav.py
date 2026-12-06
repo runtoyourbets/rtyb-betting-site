@@ -324,7 +324,7 @@ def footer():
   <div class="sf-inner">
     <div class="sf-top">
       <div class="sf-brand"><a class="sf-logo" href="__ROOT__" aria-label="Run To Your Bets home">__LOGO_SVG__</a>
-        <p class="sf-line"><span class="sf-long">First period, quarter and half betting. Odds, stats and trends for 7 sports, graded every night. Run to yours with the numbers.</span><span class="sf-short">First period, quarter and half betting. Run to yours with the numbers.</span></p></div>
+        <p class="sf-line"><span class="sf-long">First period, quarter, half and inning betting. Odds, stats and trends for 7 sports, graded every night. Run to yours with the numbers.</span><span class="sf-short">First period, quarter, half and inning betting. Run to yours with the numbers.</span></p></div>
       <div class="sf-signup" id="running-tab"><h2>Get the Running Tab</h2><p>Free newsletter: last night&rsquo;s results, tonight&rsquo;s spots.</p><!--signup:footer--></div>
     </div>
     <div class="sf-cols">{cols}</div>

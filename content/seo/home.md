@@ -1,6 +1,6 @@
 ---
 path: "/"
-title: "Run To Your Bets: First Period, Quarter & Half Betting Odds, Stats & Trends"
+title: "Run To Your Bets: First Period, Quarter, Half & Inning Betting Odds, Stats & Trends"
 description: "Early bets settle fast. First period, first quarter, first half and first five odds, stats and trends for the NHL, NBA, MLB, NFL and college."
 ---
 ## Run To Your Bets: first-segment betting

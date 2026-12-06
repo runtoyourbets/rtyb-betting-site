@@ -1,6 +1,6 @@
 ---
 path: "/stats/"
-title: "First Period, Quarter & Half Betting Stats | Run To Your Bets"
+title: "First Period, Quarter, Half & Inning Betting Stats | Run To Your Bets"
 description: "Season records for every first-segment market: home and away, favorites and underdogs, Overs and Unders, with units, across every sport."
 ---
 ## Run To Your Bets Stats

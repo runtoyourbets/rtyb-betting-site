@@ -547,7 +547,7 @@ def best_hero(S, yday, hub=False):
     return yesterdays_best(S, yday, hero=True)
 
 
-HOME_H1 = 'Run to Your Bets: First Period, Quarter & Half Betting'
+HOME_H1 = 'Run to Your Bets: First Period, Quarter, Half & Inning Betting'
 
 
 PRODUCT_LINE = ('Early bets settle fast. Run to yours with the numbers. '
@@ -1735,12 +1735,13 @@ def index_section(sport, inner, more_href, more_text, heading_extra=''):
 
 # the line under each index page's H1 (Chris, Dec 1: like the sport pages')
 IX_SUB = {
-    'matchups': 'Every game today with first period, first quarter and first half odds, scores and results, for every sport in season.',
-    'odds': 'The best first period, first quarter and first half price at every sportsbook today, with the best price outlined.',
-    'trends': 'League Trends and Matchup Trends for every game today, graded as games finish.',
-    'streaks': 'Team streaks still running in every sport, the ones in play today first.',
-    'picks': 'Today’s plays by narrative in every sport, with the records and trends behind each one.',
-    'stats': 'League-wide results, splits and day of week records for every sport, with units.',
+    # the home page's product line, worded for each page (Chris, Dec 6)
+    'matchups': 'Early bets settle fast. Run to yours with every game on the board: first period, quarter, half and inning lines, scores and results in every sport.',
+    'odds': 'Early bets settle fast. Run to yours at the best price: first period, quarter, half and inning odds from every sportsbook we track, the best one outlined.',
+    'trends': 'Early bets settle fast. Run to yours with the trends: first period, quarter, half and inning trends for every game today, graded as games finish.',
+    'streaks': 'Early bets settle fast. Run to yours with the streaks: every first period, quarter, half and inning streak still running, the ones in play today first.',
+    'picks': 'Early bets settle fast. Run to yours with today’s picks: first period, quarter, half and inning plays in every sport, with the records and trends behind each one.',
+    'stats': 'Early bets settle fast. Run to yours with the numbers: first period, quarter, half and inning records, splits and day of week stats in every sport, with units.',
 }
 
 

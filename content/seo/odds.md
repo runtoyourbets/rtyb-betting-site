@@ -1,6 +1,6 @@
 ---
 path: "/odds/"
-title: "First Period, Quarter & Half Odds Today | Run To Your Bets"
+title: "First Period, Quarter, Half & Inning Odds Today | Run To Your Bets"
 description: "The best first period, quarter, half and first five price at every sportsbook we track today, with the best price outlined in green."
 ---
 ## Run To Your Bets Odds

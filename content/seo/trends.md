@@ -1,6 +1,6 @@
 ---
 path: "/trends/"
-title: "First Period, Quarter & Half Betting Trends | Run To Your Bets"
+title: "First Period, Quarter, Half & Inning Betting Trends | Run To Your Bets"
 description: "First period, quarter and half betting trends with a game today: league, streak and matchup trends, graded nightly with the league average."
 ---
 ## Run To Your Bets Trends

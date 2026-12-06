@@ -134,7 +134,7 @@ class HeadingTest(unittest.TestCase):
         # past 65 characters "Today" goes first
         long = sports.sport_title('ncaaf', 'trends')
         self.assertNotIn('This Week', long)
-        self.assertEqual(front.INDEX['odds']['title'], 'First Period, Quarter & Half Odds Today | Run To Your Bets')
+        self.assertEqual(front.INDEX['odds']['title'], 'First Period, Quarter, Half & Inning Odds Today | Run To Your Bets')
 
     def test_hottest_trends_need_55(self):
         self.assertEqual(front.TREND_MIN_RATE, 0.55)

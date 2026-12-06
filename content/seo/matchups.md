@@ -1,6 +1,6 @@
 ---
 path: "/matchups/"
-title: "First Period, Quarter & Half Matchups Today | Run To Your Bets"
+title: "First Period, Quarter, Half & Inning Matchups Today | Run To Your Bets"
 description: "Every game today with first period, first quarter, first half and first five lines, side by side, with scores and results for past days."
 ---
 ## Run To Your Bets Matchups

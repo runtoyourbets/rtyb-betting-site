@@ -667,6 +667,6 @@ def index_html(root=''):
 
 
 def index_meta():
-    return {'title': 'Betting Streaks: First Period, Quarter & Half Win, Cover and Over Streaks | Run To Your Bets',
-            'h1': 'Betting Streaks', 'section': 'streaks',
+    return {'title': sports.page_title(f'{sports.CROSS_WORDS} Betting Streaks'),
+            'h1': f'{sports.CROSS_WORDS} Betting Streaks', 'section': 'streaks',
             'desc': 'Every team streak still running across the NHL, NBA, NFL, college and MLB, the ones that just ended, and the longest of the season.'}
