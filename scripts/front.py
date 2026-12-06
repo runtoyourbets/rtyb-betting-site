@@ -872,10 +872,29 @@ def slate(S, now_utc, root='', hub=False):
     if not hub:
         links = more_link(f'{root}matchups/', 'All matchups', ' data-tab="all"') + links
     cards.sort(key=lambda x: (x[0], x[2].label))
+    # hubs: "7 Games" next to the date (Chris, Dec 6), the shown day's games with a line
+    # (football: the shown game's week); the script flips it with the date
+    day_n = {}
+    if hub:
+        for _, d, sport, g in cards:
+            if sport.weekly:
+                wk = [x for _, x in sport.all_games() if x.get('wk') == g.get('wk') and game_lined(sport, x)
+                      and x.get('state') not in ('postponed', 'canceled')]
+                day_n[d] = len(wk)
+            else:
+                day_n[d] = len(today_lined(sport, d))
+        sp0 = next(iter(S.values()), None)
+        if sp0 and not sp0.weekly and today_lined(sp0, today):
+            day_n[today] = len(today_lined(sp0, today))
+    def n_games(n):
+        return f'{n} Game{"" if n == 1 else "s"}'
+    first = day_n.get(today) or (day_n[min(day_n)] if day_n else 0)
+    count = (f'<span class="sl-count" data-count{" hidden" if not first else ""}>{n_games(first) if first else ""}</span>'
+             if hub else '')
     body = ''.join(slate_card(sport, d, g, today, now, root) for _, d, sport, g in cards)
     head = (f'<div class="sl-headline"><div class="sl-title"><h2>The Slate</h2>'
             f'<span class="sl-next" data-next hidden><i class="sl-dot" aria-hidden="true"></i><span data-next-text></span></span></div>'
-            f'<span class="sl-date">{esc(day_label(today))}</span></div>'
+            f'<span class="sl-when"><span class="sl-date">{esc(day_label(today))}</span>{count}</span></div>'
             + ('' if hub else pills('Sport', opts, counts={k: v for k, v in counts.items() if k == 'all' or k in S})))
     empty = '<p class="fr-empty" data-empty hidden>No more games on the board today.</p>'
     # every game today started: the next game day's cards under this line
@@ -884,7 +903,7 @@ def slate(S, now_utc, root='', hub=False):
     over = (f'<p class="sl-over" data-over hidden><span data-over-text>Tonight&rsquo;s games are underway.</span> Follow them live on {live}</p>')
     tab = next(iter(S)) if hub and S else 'all'
     return (f'<section class="fr-sec sl" id="slate" data-slate data-tab="{tab}" data-today="{today}" data-shown="{SLATE_SHOWN}"'
-            f" data-ends='{esc(json.dumps(ends))}'>{head}{over}"
+            f" data-ends='{esc(json.dumps(ends))}'" + (f" data-counts='{esc(json.dumps(day_n))}'" if day_n else '') + f">{head}{over}"
             f'<div class="sl-cards">{body}</div>{empty}<div class="fr-links">{links}</div></section>')
 
 
@@ -1759,130 +1778,10 @@ def trends_index_body(S, now_utc, root='../'):
 
 
 # ---------------------------------------------------- Yesterday's Results
-def last_week(sport, today):
-    """Football: the latest week whose games are all final ("Week 10")."""
-    done = None
-    for w in sport.doc.get('weeks') or []:
-        games = [g for _, g in sport.all_games() if g.get('wk') == w['key']]
-        if games and w['start'] <= today and all(g.get('state') in ('final', 'post') for g in games):
-            done = w
-    return done
-
-
-WR_ROWS = 3   # Week N Results: best / worst results shown
-WR_STREAKS = 4   # ... and streaks that grew, and that ended
-# a streak that ended, by its market and the result it ran on: "1Q Under · ended at 11"
-STREAK_WORD = {'su': {'W': 'Win', 'L': 'Loss'}, 'ats': {'W': 'ATS Win', 'L': 'ATS Loss'}, 'tot': {'O': 'Over', 'U': 'Under'},
-               'rfi': {'Y': 'YRFI', 'N': 'NRFI'}}
-
-
-def between_weeks(sport, today):
-    """Football: the week just finished when `today` is after its last game
-    (the hub shows its results until the next week's preview is up), else None."""
-    wk = last_week(sport, today)
-    if not wk or wk['end'] >= today:
-        return None
-    # the next week has kicked off (preview approved or not): show it, not last week (Chris, Dec 5)
-    nxt = next((w for w in sport.doc.get('weeks') or [] if w['start'] > wk['end']), None)
-    return None if nxt and nxt['start'] <= today else wk
-
-
-def week_results(sport, wk, now_utc, root=''):
-    """A football hub between weeks: "Week 11 Results", the week's
-    first-segment records (favorite ATS, Overs, home team; the Betting
-    Guides' lastweek numbers), the best and worst results (each linked to
-    its game on the Odds page), the streaks that grew or ended, and when the
-    next week's preview comes. Same card as Yesterday's Best."""
-    import daily_content as dc
-    import guide_stats
-    import preview as pv
-    D = sport.doc
-    games = [(d, g) for d, g in guide_stats.finals(D, sport.key) if g.get('wk') == wk['key']]
-    stats = (('fav_ats', 'Favorites ATS'), ('over', 'Overs'), ('home_ml', 'Home teams'))
-    vals = {}
-    rec = ''
-    for s in sport.segments:
-        rows = [(g, (g.get('res') or {}).get(s['key'])) for _, g in games]
-        rows = [(g, x) for g, x in rows if x and x.get('sc') and not x.get('na')]
-        for stat, word in stats:
-            v = guide_stats.value(stat, rows, s['key'])
-            if v != guide_stats.EMPTY:
-                vals[(stat, s['key'])] = v
-                rec += (f'<li class="yb-row"><span class="yb-sp">{esc(s["tag"])}</span><span class="yb-dot">&middot;</span>'
-                        f'<span class="yb-mk">{word}</span><span class="yb-dot">&middot;</span><span class="yb-rec">{esc(v)}</span></li>')
-    # desktop: the records as a grid (a row per record, a column per segment); phones keep the list
-    segs = [s for s in sport.segments if any((stat, s['key']) in vals for stat, _ in stats)]
-    grid = ''.join(f'<tr><th scope="row">{word}</th>' + ''.join(f'<td class="nw">{esc(vals.get((stat, s["key"]), "-"))}</td>' for s in segs) + '</tr>'
-                   for stat, word in stats if any((stat, s['key']) in vals for s in segs))
-    if grid:
-        grid = ('<table class="wr-grid"><thead><tr><th></th>' + ''.join(f'<th scope="col">{esc(s["tag"])}</th>' for s in segs)
-                + f'</tr></thead><tbody>{grid}</tbody></table>')
-    # every moneyline / spread / total bet of the week, with its game
-    finals = [g for _, g in sport.all_games() if g.get('wk') == wk['key'] and g.get('state') == 'final' and g.get('res')]
-    bets = []
-    for g in finals:
-        for b in dc.results_packet(sport.key, D, [g])[1]:
-            if b.get('units') is not None:
-                bets.append((b, g))
-    best = sorted([x for x in bets if x[0]['units'] > 0], key=lambda x: -x[0]['units'])[:WR_ROWS]
-    # the biggest upsets: the shortest price that lost (every favorite's miss is -1u, so the price ranks them)
-    worst = sorted([x for x in bets if x[0]['units'] < 0 and isinstance(x[0].get('price'), (int, float))],
-                   key=lambda x: x[0]['price'])[:WR_ROWS]
-
-    def game_href(g):
-        return f"{root}{sport.odds_page}?week={g['wk']}#og-{g['away']}-{g['home']}"
-
-    def bet_row(b, g, miss=False):
-        price = f' ({price_txt(b["price"])})' if isinstance(b.get('price'), (int, float)) and not miss else ''
-        tail = f'<span class="yb-rec">{price_txt(b["price"])}</span>' if miss else units_pill(b['units'], True)
-        return (f'<li class="yb-row"><a class="wr-bet" href="{esc(game_href(g))}">{esc(b["bet"])}{price}</a><span class="yb-dot">&middot;</span>'
-                f'<span class="yb-mk">{esc(sport.code(g["away"]))} @ {esc(sport.code(g["home"]))}</span><span class="yb-dot">&middot;</span>'
-                f'{tail}</li>')
-    # streaks the week's game grew or ended (3+ games)
-    played = {dc.team_of(D, g[x])[1] for g in finals for x in ('away', 'home')}
-    changes = dc.streak_changes(dc.seqs_of(D, wk['end']), played, dc.labels_of(D))
-
-    def n_of(c):
-        return int(c['streak'].split()[-2])
-
-    def streak_row(c):
-        n = n_of(c)
-        if c['change'] == 'snapped':   # the gray chip (Run's Over), "SJSU · 1Q Under · ended at 11", then the game that ended it
-            g = next((g for g in reversed(finals) if c['team'] in (dc.team_of(D, g['away'])[1], dc.team_of(D, g['home'])[1])), None)
-            seg, m = c['market'].split(':')
-            tag = next((s['tag'] for s in sport.segments if s['key'] == seg), seg)
-            what = STREAK_WORD.get(m, {}).get(c.get('was'), '').replace('ATS', sports.ats_word(sport.key))
-            game = (f'<span class="yb-dot">&middot;</span><a class="wr-bet" href="{esc(game_href(g))}">'
-                    f'{esc(sport.code(g["away"]))} @ {esc(sport.code(g["home"]))}</a>') if g else ''
-            return (f'<li class="yb-row"><span class="sk-len sk-over">{n}</span><span class="yb-sp">{esc(c["team"])}</span><span class="yb-dot">&middot;</span>'
-                    f'<span class="yb-mk">{sports.line_abbr(esc(" ".join(x for x in ((tag if m != "rfi" else ""), what) if x)))} &middot; ended at {n}</span>{game}</li>')
-        return (f'<li class="yb-row"><span class="sk-len {heat_cls(n)}">{n}</span><span class="yb-sp">{esc(c["team"])}</span>'
-                f'<span class="yb-mk">{esc(re.sub(r" \d+ straight$", "", c["streak"]))}</span></li>')   # the count is the chip (Chris, Nov 29)
-    grew = sorted([c for c in changes if c['change'] == 'extended'], key=lambda c: -n_of(c))[:WR_STREAKS]
-    ended = sorted([c for c in changes if c['change'] == 'snapped'], key=lambda c: -n_of(c))[:WR_STREAKS]
-
-    def part(title, rows):
-        return f'<p class="wr-h">{title}</p><ul class="yb-rows">{rows}</ul>' if rows else ''
-    nxt = next((w for w in D.get('weeks') or [] if w['start'] > wk['end']), None)
-    coming = ''
-    if nxt and pv.weekly(sport):
-        today = now_utc.astimezone(ET).date()
-        start = Date.fromisoformat(nxt["start"])
-        # the Week Preview is drafted on sports.weekly_draft_day() (Tuesday) before the week's first game
-        due = start - timedelta(days=(start.weekday() - sports.weekly_draft_day()) % 7)
-        if due >= today:   # once it's drafted the line goes (it waits in admin, not on the page)
-            coming = f'<p class="wr-next">{esc(nxt["label"])} preview coming {esc(day_label(due.isoformat()))}</p>'
-    def pair(a, b):   # side by side on desktop, stacked on phones
-        return f'<div class="wr-two"><div>{a}</div><div>{b}</div></div>' if a and b else a or b
-    records = part('Records', rec)
-    if records and grid:
-        records = f'<p class="wr-h">Records</p>{grid}<ul class="yb-rows wr-list">{rec}</ul>'
-    inner = (records + pair(part('Best results', ''.join(bet_row(*x) for x in best)),
-                            part('Biggest misses', ''.join(bet_row(*x, miss=True) for x in worst)))
-             + pair(part('Streaks that grew', ''.join(streak_row(c) for c in grew)),
-                    '') + coming)   # no "Streaks that ended" (Chris, Nov 27: no Run's Over anywhere)
-    return (f'<section class="fr-sec yb yb-hero wr" id="week-results"><div class="st-card yb-card">'
-            f'<div class="st-head"><h4>{esc(wk["label"])} Results</h4></div>{inner}</div></section>')
+def result_week(sport, today):
+    """Football's results section: the latest week whose start is on or
+    before `today` (between weeks: the week just finished)."""
+    return next((w for w in reversed(sport.doc.get('weeks') or []) if w['start'] <= today), None)
 
 
 def yesterdays_results(S, yday, root='', hub=False, week=None):
@@ -2199,6 +2098,14 @@ FRONT_JS = '''
     }
     var shown = keep.length ? keep[0].getAttribute('data-day') : today, dl = sec.querySelector('.sl-date');
     if (dl && shown) dl.textContent = dayLabel(shown);
+    // hubs: "7 Games", the shown day's count (football: its week's)
+    var cn = sec.querySelector('[data-count]');
+    if (cn) {
+      var nn = {}; try { nn = JSON.parse(sec.getAttribute('data-counts') || '{}'); } catch (e) {}
+      var k = nn[shown] || 0;
+      cn.hidden = !k;
+      cn.textContent = k ? k + (k === 1 ? ' Game' : ' Games') : '';
+    }
     var empty = sec.querySelector('[data-empty]');
     if (empty) empty.hidden = keep.length > 0 || over;
     sec.querySelectorAll('.fr-links [data-tab]').forEach(function(a) { a.hidden = a.getAttribute('data-tab') !== tab; });
@@ -2443,15 +2350,11 @@ def off_sections(sport, st, now_utc, root):
 
 
 def hub_hero(S, st, pv, now_utc, root=''):
-    """A hub's hero: its Preview; football between weeks, the finished
-    week's results until the next week's preview is up; else (no games
-    today: "Next games: [day]" +) Yesterday's Best."""
+    """A hub's hero: its Preview; else (no games today: "Next games:
+    [day]" +) Yesterday's Best. No "Week N Results" card (Chris, Dec 6):
+    football's finished week is in the results section further down."""
     if pv:
         return pv
-    sport = next(iter(S.values())) if S else None
-    wk = between_weeks(sport, now_utc.astimezone(ET).date().isoformat()) if sport and sport.weekly else None
-    if wk:
-        return week_results(sport, wk, now_utc, root)
     d = best_day(S, now_utc)
     return (next_games(st) if st and st['layout'] == 'no_games' else '') + (best_hero(S, d, True) if d else '')
 
@@ -2472,9 +2375,8 @@ def sections(S, now_utc, root='', hub=False, learn=''):
       no games today   "Next games: [day]" + Yesterday's Best (the next game
                        day's Preview once it shows), the next game day's
                        games, the last game day's results
-      football between weeks  "Week N Results" (week_results) from the day
-                       after the week's last game until the next week's
-                       preview is up
+      football         the results section shows the latest week that has
+                       started: last week until the next week's first game
       between seasons  off_sections"""
     import bignums
     import due_factor
@@ -2501,9 +2403,9 @@ def sections(S, now_utc, root='', hub=False, learn=''):
     res_day = st['last'] if no_games and st.get('last') else yday
     res_week = None
     if hub and S and next(iter(S.values())).weekly:
-        # football: this week's results so far (none yet: no section)
-        sp0, today = next(iter(S.values())), now_utc.astimezone(ET).date().isoformat()
-        res_week = next((w for w in sp0.doc.get('weeks') or [] if w['start'] <= today <= w['end']), None)
+        # football: the latest week that has started (Chris, Dec 6): the finished week stays up until
+        # the next week's first game, then that week's results as they come in
+        res_week = result_week(next(iter(S.values())), now_utc.astimezone(ET).date().isoformat())
 
     def box(cls, html):
         return f'<div class="{cls}">{html}</div>' if html else ''

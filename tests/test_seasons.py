@@ -145,9 +145,8 @@ class HubFollowUpTest(unittest.TestCase):
         week = {'key': 'x', 'label': 'Week 10'}
         sport.doc = {'weeks': [dict(week, start='2026-11-12', end='2026-11-16')],
                      'games': {'2026-11-16': [dict(game(1, 'a', 'b', '2026-11-16T18:00Z', 'final', a=1, h=2), wk='x')]}}
-        self.assertEqual(front.last_week(sport, '2026-11-19'), sport.doc['weeks'][0])
-        sport.doc['games']['2026-11-16'][0]['state'] = 'pre'
-        self.assertIsNone(front.last_week(sport, '2026-11-19'))
+        self.assertEqual(front.result_week(sport, '2026-11-19'), sport.doc['weeks'][0])   # between weeks
+        self.assertIsNone(front.result_week(sport, '2026-11-01'))
 
 
 class StreaksTest(unittest.TestCase):

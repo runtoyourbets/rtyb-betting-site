@@ -288,24 +288,14 @@ class WeekResults(unittest.TestCase):
         S.odds_page = 'nfl/odds/'
         return front.hub_hero({'nfl': S}, {'layout': 'no_games', 'next': '2026-09-20'}, '', now)
 
-    def test_between_weeks(self):
-        html = self.hub(datetime(2026, 9, 15, 16, tzinfo=timezone.utc))   # Tuesday
-        self.assertIn('Week 1 Results', html)
-        self.assertNotIn('Yesterday', html)
-        self.assertIn('1Q</span><span class="yb-dot">&middot;</span><span class="yb-mk">Favorites ATS', html)
-        self.assertIn('75% (9-3)', html)                                      # the guides' fav_ats numbers
-        self.assertIn('href="nfl/odds/?week=2-1#og-', html)                   # each result links to its game
-        self.assertIn('Week 2 preview coming Tue, Sep 15', html)          # drafted Tuesday (sports.weekly_draft_day)
+    def test_no_week_results_card_at_the_top(self):
+        # Chris, Dec 6: the "Week N Results" hero is gone; the results section carries the week
+        self.assertNotIn('Week 1 Results', self.hub(datetime(2026, 9, 15, 16, tzinfo=timezone.utc)))
 
-    def test_no_coming_line_once_the_preview_is_drafted(self):
-        html = self.hub(datetime(2026, 9, 16, 16, tzinfo=timezone.utc))   # Wednesday: drafted, waiting in admin
-        self.assertIn('Week 1 Results', html)
-        self.assertNotIn('preview coming', html)
-
-    def test_next_week_started_drops_last_weeks_results(self):
-        # Week 2 opened Thursday; Saturday shows Week 2, preview approved or not (Chris, Dec 5)
-        html = self.hub(datetime(2026, 9, 19, 16, tzinfo=timezone.utc), wk2='2026-09-17')
-        self.assertNotIn('Week 1 Results', html)
-
-    def test_game_day_of_the_week_is_not_between_weeks(self):
-        self.assertNotIn('Week 1 Results', self.hub(datetime(2026, 9, 13, 23, tzinfo=timezone.utc)))
+    def test_result_week_is_the_latest_started(self):
+        import types
+        S = types.SimpleNamespace(doc={'weeks': [{'key': '2-1', 'start': '2026-09-10', 'end': '2026-09-14'},
+                                                 {'key': '2-2', 'start': '2026-09-17', 'end': '2026-09-21'}]})
+        self.assertEqual(front.result_week(S, '2026-09-15')['key'], '2-1')   # between weeks: last week
+        self.assertEqual(front.result_week(S, '2026-09-17')['key'], '2-2')   # next week kicked off
+        self.assertIsNone(front.result_week(S, '2026-09-01'))
