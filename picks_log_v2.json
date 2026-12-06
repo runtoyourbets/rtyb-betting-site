@@ -4526,13 +4526,14 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-05T22:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Plus",
     "Rider"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 1.0
   },
   "ncaab|401917553|game|total|hi": {
    "against": 0,
@@ -5282,6 +5283,12 @@
    "agree": 4,
    "align": "Aligned",
    "away": "east-texas-aandm-lions",
+   "close": {
+    "line": -6.5,
+    "price": -115
+   },
+   "clv": 0.0,
+   "clv_line": 0.0,
    "date": "2026-12-05",
    "evidence": [
     "E4",
@@ -7120,6 +7127,12 @@
    "agree": 5,
    "align": "Mixed",
    "away": "indiana-hoosiers",
+   "close": {
+    "line": 20.5,
+    "price": -105
+   },
+   "clv": 0.0122,
+   "clv_line": -1.0,
    "date": "2026-12-05",
    "evidence": [
     "E1",
@@ -7161,6 +7174,12 @@
    "agree": 5,
    "align": "Split",
    "away": "indiana-hoosiers",
+   "close": {
+    "line": -14.5,
+    "price": -105
+   },
+   "clv": -0.007,
+   "clv_line": 28.5,
    "date": "2026-12-05",
    "evidence": [
     "E1",
@@ -7537,13 +7556,14 @@
    "sel": "home",
    "sport": "ncaaf",
    "start": "2026-12-05T21:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider",
     "Spot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.9091
   },
   "ncaaf|401869546|1h|ml|home": {
    "against": 3,
@@ -12672,6 +12692,11 @@
    "agree": 6,
    "align": "Split",
    "away": "PHI",
+   "close": {
+    "line": null,
+    "price": -158
+   },
+   "clv": -0.0367,
    "date": "2026-12-05",
    "evidence": [
     "E1",
@@ -12725,6 +12750,11 @@
    "agree": 5,
    "align": "Split",
    "away": "PHI",
+   "close": {
+    "line": null,
+    "price": -189
+   },
+   "clv": -0.0335,
    "date": "2026-12-05",
    "evidence": [
     "E5",

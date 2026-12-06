@@ -8,8 +8,8 @@
   "updated": "2026-12-05T04:13:41Z"
  },
  "ncaab": {
-  "hash": "b4e4410d25793c1fb72c30a24b035d6e11243b31",
-  "updated": "2026-12-06T00:44:08Z"
+  "hash": "9cf05683baaa27880b118d46af49ddfdd53f6cb0",
+  "updated": "2026-12-06T01:03:19Z"
  },
  "ncaaf": {
   "hash": "650fe988d3bd14014eb65380fd0ad1e79783eef7",
@@ -20,37 +20,37 @@
   "updated": "2026-12-04T03:00:45Z"
  },
  "nhl": {
-  "hash": "5da3881f5ea97105858c62ef944ba6514160b04f",
-  "updated": "2026-12-05T21:33:38Z"
+  "hash": "397d603c20c6ecf3a9a916cc4090066a61089a6a",
+  "updated": "2026-12-06T01:03:19Z"
  },
  "pages": {
   "/": {
-   "hash": "d55b6d6ba98955b4bd10049138211902b106fef0",
-   "updated": "2026-12-06T00:44:08Z"
+   "hash": "8fc14f8af2e298e1d86ea04fed7cadedde942424",
+   "updated": "2026-12-06T01:03:19Z"
   },
   "college-basketball/": {
-   "hash": "3c743182225e8e5556fcd03e3d45bcc5655554ae",
-   "updated": "2026-12-06T00:44:08Z"
+   "hash": "c0a84b6021f33a1510f249d652764a0915ca9ef3",
+   "updated": "2026-12-06T01:03:19Z"
   },
   "college-football/": {
-   "hash": "8fd44ae64800f37cf97fd2fdb7d3b96772cd5071",
-   "updated": "2026-12-06T00:44:08Z"
+   "hash": "9247c2e996b8d9dec34876846dd5a364748141aa",
+   "updated": "2026-12-06T01:03:19Z"
   },
   "mlb/": {
    "hash": "d4b330f0d3b5320514e6dcb2ac93c8c5297fba7b",
    "updated": "2026-12-06T00:20:07Z"
   },
   "nba/": {
-   "hash": "f106b0380f3c7be700793c8a20b28a0aa7362376",
-   "updated": "2026-12-06T00:44:08Z"
+   "hash": "7df185a6868d48232845c74747e7242c37592d28",
+   "updated": "2026-12-06T01:03:19Z"
   },
   "nfl/": {
-   "hash": "1bd3dcb251a924caccaedffb6203fae16be32894",
-   "updated": "2026-12-06T00:44:08Z"
+   "hash": "c14657f4282132d43ce1f0baed78c2bfcc4bf9aa",
+   "updated": "2026-12-06T01:03:19Z"
   },
   "nhl/": {
-   "hash": "962d7e4c3979579820dae65bde5a969dd39cbdf6",
-   "updated": "2026-12-06T00:44:08Z"
+   "hash": "717d2a48eed45a3daf1e5f6ec9ca6b699f9f2e71",
+   "updated": "2026-12-06T01:03:19Z"
   },
   "wnba/": {
    "hash": "51d0deb68c0d2bf5e4e31f217864334cfad4a2bd",
