@@ -7320,13 +7320,14 @@
    "sel": "home",
    "sport": "ncaab",
    "start": "2026-12-06T19:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Hot",
     "Road Weary"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "ncaab|401924860|game|total|hi": {
    "against": 1,
@@ -9421,13 +9422,14 @@
    "sel": "away",
    "sport": "nfl",
    "start": "2026-12-06T18:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider",
     "Spot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.8929
   },
   "nfl|401873098|1h|ml|away": {
    "against": 0,
@@ -9477,12 +9479,13 @@
    "sel": "away",
    "sport": "nfl",
    "start": "2026-12-06T18:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.5
   },
   "nfl|401873098|game|ml|away": {
    "against": 0,
@@ -9532,13 +9535,14 @@
    "sel": "away",
    "sport": "nfl",
    "start": "2026-12-06T18:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider",
     "Spot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.4167
   },
   "nfl|401873099|1h|ats|away": {
    "against": 0,
@@ -9580,12 +9584,13 @@
    "sel": "away",
    "sport": "nfl",
    "start": "2026-12-06T18:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Spot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "nfl|401873099|game|ats|away": {
    "against": 0,
@@ -9627,12 +9632,13 @@
    "sel": "away",
    "sport": "nfl",
    "start": "2026-12-06T18:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Spot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.9346
   },
   "nfl|401873099|game|ml|away": {
    "against": 0,
@@ -9676,12 +9682,13 @@
    "sel": "away",
    "sport": "nfl",
    "start": "2026-12-06T18:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.4
   },
   "nfl|401873100|game|ml|home": {
    "against": 2,
@@ -9730,13 +9737,14 @@
    "sel": "home",
    "sport": "nfl",
    "start": "2026-12-06T18:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider",
     "Spot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.5319
   },
   "nfl|401873102|1h|ml|away": {
    "against": 0,
