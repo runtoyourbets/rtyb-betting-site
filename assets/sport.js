@@ -520,6 +520,16 @@
     var hl = m === 'total' || m === 'btts' || m === 'rfi' ? ouCls(res, row) : resultCls(res);
     return '<td class="mc-cell' + (none ? '' : hl) + '"' + (tip ? ' data-tip="' + esc(tip) + '" data-tap title="' + esc(tip) + '"' : '') + '>' + body + '</td>';
   }
+  // a football postseason game's name, the way ESPN lists it (Chris, Dec 6):
+  // "CFP First Round", "CFP Quarterfinal · Vrbo Fiesta Bowl", "CFP National
+  // Championship"; a bowl keeps its full (sponsor) name; the NFL's playoff round
+  function bowlName(g, sport) {
+    if (!g || !g.post || !g.note || (sport !== 'ncaaf' && sport !== 'nfl')) return '';
+    var n = String(g.note).trim(), m = n.match(/^College Football Playoff\s+(.*)$/i);
+    if (!m) return n;
+    var r = m[1].replace(/\s+Presented by .*$/i, '').replace(/\s+Game$/i, ''), at = r.match(/^(.*?)\s+at the\s+(.*)$/i);
+    return at ? 'CFP ' + at[1] + ' · ' + at[2].replace(/\s+Presented by .*$/i, '') : 'CFP ' + r;
+  }
   function gameCard(g, k) {
     var cols = cardCols(k), sc = g.state !== 'pre' ? segScore(g, cardSeg(k)) : null;
     function teamRow(slug, i) {
@@ -530,7 +540,9 @@
     // NHL: a TIE row under the teams, only the 3-way column filled
     var tie = D.sport === 'nhl' && k !== 'game' ? '<tr class="mc-tie"><th scope="row" class="mc-team"><span class="mc-tie-lbl">TIE &middot; 3-WAY</span></th>' +
       cols.map(function(c) { return c[0] === 'ml3' ? cardCell(g, k, 'ml3', 2) : '<td class="mc-cell mc-none"></td>'; }).join('') + '</tr>' : '';
+    var bowl = bowlName(g, D.sport);
     return '<div class="game-card mc" data-game="' + esc(g.id) + '" style="--mc-n:' + cols.length + '">' +
+      (bowl ? '<p class="t-label mc-note">' + esc(bowl) + '</p>' : '') +
       '<table class="mc-grid"><thead><tr><th scope="col" class="mc-st">' + cardStatus(g, k) + '</th>' +
       cols.map(function(c) { return '<th scope="col"><span class="mk-h">' + esc(c[1]) + '</span></th>'; }).join('') + '</tr></thead>' +
       '<tbody>' + teamRow(g.away, 0) + teamRow(g.home, 1) + tie + '</tbody></table>' +   // the game's score is next to each team on the Game pill, no GAME line under the others (Chris, Nov 29)

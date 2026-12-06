@@ -312,6 +312,16 @@
 
   // ------------------------------------------------------------ 2. GAME CARD
   function chip(text, cls) { return '<span class="mx-chip' + (cls ? ' ' + cls : '') + '">' + esc(text) + '</span>'; }
+  // a football postseason game's name, the way ESPN lists it (Chris, Dec 6):
+  // "CFP First Round", "CFP Quarterfinal · Vrbo Fiesta Bowl", "CFP National
+  // Championship"; a bowl keeps its full (sponsor) name; the NFL's playoff round
+  function bowlName(g, sport) {
+    if (!g || !g.post || !g.note || (sport !== 'ncaaf' && sport !== 'nfl')) return '';
+    var n = String(g.note).trim(), m = n.match(/^College Football Playoff\s+(.*)$/i);
+    if (!m) return n;
+    var r = m[1].replace(/\s+Presented by .*$/i, '').replace(/\s+Game$/i, ''), at = r.match(/^(.*?)\s+at the\s+(.*)$/i);
+    return at ? 'CFP ' + at[1] + ' · ' + at[2].replace(/\s+Presented by .*$/i, '') : 'CFP ' + r;
+  }
   function gameCard(ctx, a, b, st) {
     var x = st.game, g = x && x.g, away = g ? g.away : a, home = g ? g.home : b, neu = neutral(g);
     var done = g && g.state === 'final', live = g && g.state === 'in';
@@ -329,7 +339,8 @@
     var c = !g ? chip('No meeting scheduled') : live && SHOW_LIVE ? chip(liveText(g), 'mx-chip-live') : done ? chip('FINAL · ' + mdy(x.d) + (g.ot ? ' · ' + g.ot : '')) : chip(dayChip(g.start, x.d));
     var where = g ? [g.ven ? (neu ? 'at ' : '') + g.ven : '', (g.tv || []).join(', ')].filter(Boolean).join(' · ') : '';
     var mid = '<div class="mx-gc-mid">' + c + '<span class="mx-gc-at">' + (neu ? 'vs' : '@') + '</span>' + (where ? '<span class="mx-sub">' + esc(where) + '</span>' : '') + '</div>';
-    var card = '<div class="mx-card mx-gc">' + side(away, 'away', 0) + mid + side(home, 'home', 1) + '</div>';
+    var bowl = bowlName(g, ctx.sport);
+    var card = (bowl ? '<p class="t-label mc-note mx-bowl">' + esc(bowl) + '</p>' : '') + '<div class="mx-card mx-gc">' + side(away, 'away', 0) + mid + side(home, 'home', 1) + '</div>';
     // the strip under a final: the next meeting, else each team's next matchup
     var strip = '';
     if (st.state === 'final' || st.state === 'series_done') {
