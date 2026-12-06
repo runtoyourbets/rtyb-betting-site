@@ -16,6 +16,9 @@ def get(url, label):
     try:
         with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30) as r:
             body = r.read()
+            if body[:2] == b'\x1f\x8b':
+                import gzip
+                body = gzip.decompress(body)
             print(f'{label}: HTTP {r.status}, {len(body):,} bytes')
             try:
                 return json.loads(body)
@@ -56,7 +59,26 @@ def main():
             print('  ', json.dumps(d)[:400])
     d = get('https://cflscoreboard.cfl.ca/json/scoreboard/rounds.json', 'cflscoreboard rounds.json')
     if d:
-        print('  ', json.dumps(d)[:600])
+        print('  ', json.dumps(d)[:1500])
+        def walk(o, path='', depth=0):
+            if depth > 3:
+                return
+            if isinstance(o, dict):
+                print('   key', path, list(o)[:20])
+                for k, v in list(o.items())[:3]:
+                    walk(v, path + '/' + str(k), depth + 1)
+            elif isinstance(o, list) and o:
+                print('   list', path, len(o))
+                walk(o[0], path + '[0]', depth + 1)
+        walk(d)
+    for u in ('https://cflscoreboard.cfl.ca/json/scoreboard/rounds.json?season=2024',
+              'https://cflscoreboard.cfl.ca/json/scoreboard/2024/rounds.json',
+              'https://cflscoreboard.cfl.ca/json/scoreboard/rounds/2024.json',
+              'https://cflscoreboard.cfl.ca/json/scoreboard/season.json',
+              'https://cflscoreboard.cfl.ca/json/scoreboard/games.json'):
+        x = get(u, u.split('cfl.ca')[1])
+        if x:
+            print('  ', json.dumps(x)[:500])
     d = get('https://site.api.espn.com/apis/site/v2/sports/football/cfl/scoreboard?dates=20250816', 'ESPN CFL 2025-08-16')
     print('  events:', len((d or {}).get('events') or []))
 
