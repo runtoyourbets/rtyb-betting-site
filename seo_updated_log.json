@@ -4,8 +4,8 @@
   "updated": "2026-11-22T23:33:26Z"
  },
  "nba": {
-  "hash": "60abfc4df84bc5940f8430ea6f120fa13010e233",
-  "updated": "2026-12-05T04:13:41Z"
+  "hash": "e825a9e2da28f6d0bf9a7b5faafa6b3f7a6a3017",
+  "updated": "2026-12-06T01:35:54Z"
  },
  "ncaab": {
   "hash": "ba18aa8ea79e35a94a4466fcc1172fd13d0544d8",
@@ -25,36 +25,36 @@
  },
  "pages": {
   "/": {
-   "hash": "4bb780ce0380b1968c8a5960270bb3d3d0868d03",
-   "updated": "2026-12-06T01:18:17Z"
+   "hash": "1a7c48b0ef798523a09c581abda060e8b393c120",
+   "updated": "2026-12-06T01:35:54Z"
   },
   "college-basketball/": {
-   "hash": "d14140e4a86aa0bba0ca19d4c115928299d750c2",
-   "updated": "2026-12-06T01:18:17Z"
+   "hash": "d946c92a34fa40b2625b9b6eefccfc55a1532425",
+   "updated": "2026-12-06T01:35:54Z"
   },
   "college-football/": {
-   "hash": "decb6439d077ce4999a5087240b20e92a990ae59",
-   "updated": "2026-12-06T01:18:17Z"
+   "hash": "237e0fa6b54ec6f92a37c855eb5bfed373cc36a5",
+   "updated": "2026-12-06T01:35:54Z"
   },
   "mlb/": {
-   "hash": "4cbb443132880b8b2962a47e76fcee063bc73819",
-   "updated": "2026-12-06T01:18:17Z"
+   "hash": "96be00f63d9d46c5d3d1bf30c80ed79ac045d5af",
+   "updated": "2026-12-06T01:35:54Z"
   },
   "nba/": {
-   "hash": "4b54e5e4c3a0028c2ed638d6836bb8ee27675b7d",
-   "updated": "2026-12-06T01:18:17Z"
+   "hash": "cbe4ca55abf61bdf3b5cf28bb849165a1ee68600",
+   "updated": "2026-12-06T01:35:54Z"
   },
   "nfl/": {
-   "hash": "5afe875e8570496fd4cd8ee2e96df497c82be9f9",
-   "updated": "2026-12-06T01:18:17Z"
+   "hash": "e5c01d6fd829cec15b1c5e05d65bbba434299557",
+   "updated": "2026-12-06T01:35:54Z"
   },
   "nhl/": {
-   "hash": "d808a80f9d26d844b84ac4e81e19a477ff3d6423",
-   "updated": "2026-12-06T01:18:17Z"
+   "hash": "b9455744459c3c7ad06061b3bf43b64a44b3f44b",
+   "updated": "2026-12-06T01:35:54Z"
   },
   "wnba/": {
-   "hash": "4aa3c225e6951abf3a730c330c2578562664321b",
-   "updated": "2026-12-06T01:18:17Z"
+   "hash": "7b1910e22ba3cfb345896edc67137a1302747b2f",
+   "updated": "2026-12-06T01:35:54Z"
   }
  },
  "wnba": {

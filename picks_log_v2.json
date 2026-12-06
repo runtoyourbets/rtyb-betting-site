@@ -4123,6 +4123,12 @@
    "agree": 2,
    "align": "Aligned",
    "away": "weber-state-wildcats",
+   "close": {
+    "line": 76.5,
+    "price": -105
+   },
+   "clv": -0.0227,
+   "clv_line": -1.0,
    "date": "2026-12-05",
    "evidence": [
     "E1",
