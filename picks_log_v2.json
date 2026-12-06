@@ -228,6 +228,12 @@
    "agree": 6,
    "align": "Aligned",
    "away": "mem",
+   "close": {
+    "line": 57.5,
+    "price": 100
+   },
+   "clv": -0.0305,
+   "clv_line": 1.0,
    "date": "2026-12-05",
    "evidence": [
     "E1",
@@ -280,6 +286,11 @@
    "agree": 5,
    "align": "Mixed",
    "away": "mem",
+   "close": {
+    "line": null,
+    "price": -161
+   },
+   "clv": -0.0058,
    "date": "2026-12-05",
    "evidence": [
     "E5",
@@ -4445,6 +4456,12 @@
    "agree": 6,
    "align": "Aligned",
    "away": "uc-san-diego-tritons",
+   "close": {
+    "line": 152.5,
+    "price": -110
+   },
+   "clv": 0.0,
+   "clv_line": 0.0,
    "date": "2026-12-05",
    "evidence": [
     "E4",
@@ -6547,12 +6564,13 @@
    "sel": "home",
    "sport": "ncaab",
    "start": "2026-12-06T00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.4
   },
   "ncaab|401927343|game|total|lo": {
    "against": 1,
@@ -12143,12 +12161,13 @@
    "sel": "tie",
    "sport": "nhl",
    "start": "2026-12-06T00:00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Plus",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "nhl|2026020469|1p|ml|away": {
    "against": 0,
@@ -12192,12 +12211,13 @@
    "sel": "away",
    "sport": "nhl",
    "start": "2026-12-06T00:00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Plus",
     "Due"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nhl|2026020469|1p|total|hi": {
    "against": 0,
@@ -12242,13 +12262,14 @@
    "sel": "hi",
    "sport": "nhl",
    "start": "2026-12-06T00:00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Over",
     "Fresh",
     "Road Weary"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nhl|2026020470|1p|ml3|tie": {
    "against": 0,
@@ -12291,12 +12312,13 @@
    "sel": "tie",
    "sport": "nhl",
    "start": "2026-12-06T00:00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Plus",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nhl|2026020470|game|ml|away": {
    "against": 2,
@@ -12345,13 +12367,14 @@
    "sel": "away",
    "sport": "nhl",
    "start": "2026-12-06T00:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.7353
   },
   "nhl|2026020471|1p|btts|lo": {
    "against": 0,
@@ -12574,13 +12597,14 @@
    "sel": "hi",
    "sport": "nhl",
    "start": "2026-12-06T00:00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Over",
     "Hot",
     "Home Cooking"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nhl|2026020472|game|ats|away": {
    "against": 0,
@@ -12631,12 +12655,13 @@
    "sel": "away",
    "sport": "nhl",
    "start": "2026-12-06T00:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Plus",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.5495
   },
   "nhl|2026020472|game|total|hi": {
    "against": 0,
@@ -12685,7 +12710,7 @@
    "sel": "hi",
    "sport": "nhl",
    "start": "2026-12-06T00:00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Over",
     "Rider",
@@ -12693,7 +12718,8 @@
     "Due",
     "Home Cooking"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nhl|2026020473|1p|ml|home": {
    "against": 1,
@@ -12813,6 +12839,11 @@
    "agree": 3,
    "align": "Mixed",
    "away": "UTA",
+   "close": {
+    "line": null,
+    "price": 175
+   },
+   "clv": 0.0,
    "date": "2026-12-05",
    "evidence": [
     "E1",
@@ -12856,6 +12887,11 @@
    "agree": 5,
    "align": "Mixed",
    "away": "DAL",
+   "close": {
+    "line": null,
+    "price": 195
+   },
+   "clv": -0.0119,
    "date": "2026-12-05",
    "evidence": [
     "E5",
