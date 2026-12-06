@@ -3677,7 +3677,7 @@
     if (st.mode === 'all') return '<div class="tr-filters">' + mode + '</div>';
     return '<div class="tr-filters">' + mode +
       (segs.length > 1 ? row('seg', segs.map(function(s) { return [s.key, trSegLabel(s)]; }), st.seg, 'Segment') : '') +
-      row('mkt', trMkts(st.seg).map(function(x) { return [x[1], esc(trMktLabel(x))]; }), st.mkt, 'Market') +
+      row('mkt', trMkts(st.seg).filter(function(x) { return sec !== 'mt' || x[1] !== 'tt'; }).map(function(x) { return [x[1], esc(trMktLabel(x))]; }), st.mkt, 'Market') +   // no Team Total on Matchup Trends (Chris, Dec 6)
       (noSide ? '' : row('side', [['all', 'All'], ['home', 'Home'], ['away', 'Away']], st.side, 'Side')) + '</div>';
   }
   function tcode(slug) { var t = team(slug); return t.code || String(t.short || slug).slice(0, 4).toUpperCase(); }
