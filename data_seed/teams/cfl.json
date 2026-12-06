@@ -1,0 +1,115 @@
+{
+ "sport": "cfl",
+ "source": "CFL (api.cfl.ca); colors and divisions set by hand, Dec 6",
+ "fetched": "2026-12-06",
+ "teams": [
+  {
+   "code": "BC",
+   "name": "BC Lions",
+   "short": "Lions",
+   "location": "BC",
+   "nickname": "Lions",
+   "slug": "bc",
+   "color": "f15a24",
+   "conference": "West Division",
+   "division": null,
+   "cfl_abbr": "BC"
+  },
+  {
+   "code": "EDM",
+   "name": "Edmonton Elks",
+   "short": "Elks",
+   "location": "Edmonton",
+   "nickname": "Elks",
+   "slug": "edm",
+   "color": "2b5948",
+   "conference": "West Division",
+   "division": null,
+   "cfl_abbr": "EDM"
+  },
+  {
+   "code": "CGY",
+   "name": "Calgary Stampeders",
+   "short": "Stampeders",
+   "location": "Calgary",
+   "nickname": "Stampeders",
+   "slug": "cgy",
+   "color": "d50a0a",
+   "conference": "West Division",
+   "division": null,
+   "cfl_abbr": "CGY"
+  },
+  {
+   "code": "SSK",
+   "name": "Saskatchewan Roughriders",
+   "short": "Roughriders",
+   "location": "Saskatchewan",
+   "nickname": "Roughriders",
+   "slug": "ssk",
+   "color": "00633e",
+   "conference": "West Division",
+   "division": null,
+   "cfl_abbr": "SSK"
+  },
+  {
+   "code": "WPG",
+   "name": "Winnipeg Blue Bombers",
+   "short": "Blue Bombers",
+   "location": "Winnipeg",
+   "nickname": "Blue Bombers",
+   "slug": "wpg",
+   "color": "041e42",
+   "conference": "West Division",
+   "division": null,
+   "cfl_abbr": "WPG"
+  },
+  {
+   "code": "HAM",
+   "name": "Hamilton Tiger-Cats",
+   "short": "Tiger-Cats",
+   "location": "Hamilton",
+   "nickname": "Tiger-Cats",
+   "slug": "ham",
+   "color": "ffb819",
+   "conference": "East Division",
+   "division": null,
+   "cfl_abbr": "HAM"
+  },
+  {
+   "code": "TOR",
+   "name": "Toronto Argonauts",
+   "short": "Argonauts",
+   "location": "Toronto",
+   "nickname": "Argonauts",
+   "slug": "tor",
+   "color": "002e5d",
+   "conference": "East Division",
+   "division": null,
+   "cfl_abbr": "TOR"
+  },
+  {
+   "code": "OTT",
+   "name": "Ottawa Redblacks",
+   "short": "Redblacks",
+   "location": "Ottawa",
+   "nickname": "Redblacks",
+   "slug": "ott",
+   "color": "e31837",
+   "conference": "East Division",
+   "division": null,
+   "cfl_abbr": "OTT"
+  },
+  {
+   "code": "MTL",
+   "name": "Montreal Alouettes",
+   "short": "Alouettes",
+   "location": "Montreal",
+   "nickname": "Alouettes",
+   "slug": "mtl",
+   "color": "003b79",
+   "conference": "East Division",
+   "division": null,
+   "cfl_abbr": "MTL"
+  }
+ ]
+}
