@@ -41,6 +41,7 @@ Games saved before a field existed are refetched by date in daily runs
 (backfill_fields: up to BACKFILL_DATES dates per sport per run), so new
 fields fill in across the season without a manual reload.
 """
+import glob
 import json
 import os
 import sys
@@ -368,6 +369,23 @@ def _fetch_lines_file(sport, p, cap):
 AHEAD_DAYS = 14
 
 
+def tbd_ahead(sport, today):
+    """Any game still to play with a team ESPN hasn't named (its stand-ins: espn--1, espn--2)."""
+    t = today.isoformat()
+    for path in glob.glob(os.path.join(GAMES_DIR, sport, '[0-9]*.json')):
+        for g in (read_json(path, {}).get('games') or {}).values():
+            if g.get('date', '') >= t and (str(g.get('away', '')).startswith('espn--') or str(g.get('home', '')).startswith('espn--')):
+                return True
+    return False
+
+
+def hours_since(stamp):
+    try:
+        return (datetime.now(timezone.utc) - datetime.fromisoformat(stamp)).total_seconds() / 3600
+    except (TypeError, ValueError):
+        return 99
+
+
 def far_dates(sport, today):
     """The rest of the season past AHEAD_DAYS (through the last day of the
     sport's season_end month), once a day while the sport is in season, so
@@ -376,8 +394,11 @@ def far_dates(sport, today):
     import calendar
     sp = sports.BY_KEY.get(sport)
     marker = os.path.join(GAMES_DIR, sport, 'ahead.json')
-    if not sp or not sports.in_season(sp, today) or read_json(marker, {}).get('day') == today.isoformat():
+    if not sp or not sports.in_season(sp, today):
         return []
+    done = read_json(marker, {})
+    if done.get('day') == today.isoformat() and not (tbd_ahead(sport, today) and hours_since(done.get('at')) >= 1):
+        return []   # once a day; hourly while a postseason game ahead still waits on its teams (bowls, Dec 6)
     m = sp.get('season_end') or sp['season_start']
     y = today.year + (1 if m < today.month else 0)
     end = Date(y, m, calendar.monthrange(y, m)[1])
@@ -395,7 +416,8 @@ def daily():
         if far:
             n, bad = fetch_dates(sport, far, verbose=False)
             if len(bad) < len(far):
-                write_json(os.path.join(GAMES_DIR, sport, 'ahead.json'), {'day': today.isoformat(), 'through': far[-1], 'count': n})
+                write_json(os.path.join(GAMES_DIR, sport, 'ahead.json'), {'day': today.isoformat(), 'through': far[-1], 'count': n,
+                                                                          'at': datetime.now(timezone.utc).isoformat(timespec='seconds')})
             print(f'{sport}: the rest of the season ({far[0]} to {far[-1]}): {n} games' + (f', {len(bad)} dates failed' if bad else ''))
         saved, failed = fetch_dates(sport, sorted(set(dates) | set(fails[-14:]) | set(back)), verbose=False)
         lines = fetch_lines(sport)

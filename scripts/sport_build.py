@@ -136,6 +136,11 @@ def compact(seg_key, sport_type, g):
     return out
 
 
+def fbs_slugs():
+    """Every FBS team's slug (data_seed/teams/ncaaf.json, ESPN's FBS group)."""
+    return {t['slug'] for t in (read_json(os.path.join(ROOT, 'data_seed', 'teams', 'ncaaf.json'), {}) or {}).get('teams') or []}
+
+
 def load_games(sport):
     """{season: [games]} from data_seed/games/{sport}/*.json."""
     d = os.path.join(ROOT, 'data_seed', 'games', sport)
@@ -147,6 +152,12 @@ def load_games(sport):
             continue
         doc = read_json(os.path.join(d, name), {})
         games = [g for g in (doc.get('games') or {}).values() if g.get('season_type') in (2, 3)]
+        if sport == 'ncaaf':
+            # bowls and the Playoff (Chris, Dec 6): FBS against FBS only. An FCS
+            # bowl (the Celebration Bowl) never shows, and a bowl whose teams
+            # aren't named yet (ESPN's TBD stand-ins) shows once both are
+            fbs = fbs_slugs()
+            games = [g for g in games if g.get('season_type') != 3 or (g.get('away') in fbs and g.get('home') in fbs)]
         if games:
             out[int(doc.get('season') or name[:4])] = sorted(games, key=lambda g: (g['start'] or '', g['id']))
     return out
