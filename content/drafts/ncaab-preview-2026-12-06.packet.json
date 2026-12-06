@@ -1,0 +1,1347 @@
+{
+ "sport": "College Basketball",
+ "segments": "1st half",
+ "date": "2026-12-06",
+ "games_on_the_slate": 34,
+ "lead_game": "North Dakota State at Washington State",
+ "matchup_of_the_day": "Louisiana Tech at Jacksonville State",
+ "games": [
+  {
+   "id": "401921881",
+   "matchup": "Maryland at Ohio State",
+   "away": {
+    "code": "MD",
+    "name": "Maryland"
+   },
+   "home": {
+    "code": "OSU",
+    "name": "Ohio State"
+   },
+   "start": "12:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Over: conference games (Game O/U)",
+     "season_record": "47-32",
+     "season_pct": "59%"
+    },
+    {
+     "trend": "Over: conference games (2H O/U)",
+     "season_record": "45-34",
+     "season_pct": "57%"
+    }
+   ],
+   "streaks": [
+    "Maryland have failed to cover the 1st half spread 5 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "MD": {
+       "open": 198,
+       "now": 198,
+       "best_book": "FanDuel"
+      },
+      "OSU": {
+       "open": -230,
+       "now": -240,
+       "best_book": "Caesars"
+      }
+     },
+     "spread": {
+      "MD": {
+       "open": 3.5,
+       "now": 4.5,
+       "price": -120,
+       "best_book": "Caesars"
+      },
+      "OSU": {
+       "open": -3.5,
+       "now": -4.5,
+       "price": 100,
+       "best_book": "Caesars"
+      }
+     },
+     "total": {
+      "open": 73.5,
+      "now": 73.5,
+      "over": -105,
+      "under": -113,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401921822",
+   "matchup": "UT Martin at South Carolina",
+   "away": {
+    "code": "UTM",
+    "name": "UT Martin"
+   },
+   "home": {
+    "code": "SC",
+    "name": "South Carolina"
+   },
+   "start": "12:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [],
+   "streaks": [
+    "UT Martin have covered the 1st half spread 5 straight",
+    "South Carolina have covered the 1st half spread 4 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "UTM": {
+       "open": 350,
+       "now": 360,
+       "best_book": "Caesars"
+      },
+      "SC": {
+       "open": -425,
+       "now": -450,
+       "best_book": "FanDuel"
+      }
+     },
+     "spread": {
+      "UTM": {
+       "open": 7.5,
+       "now": 7.5,
+       "price": -110,
+       "best_book": "Fanatics"
+      },
+      "SC": {
+       "open": -7.5,
+       "now": -7.5,
+       "price": -102,
+       "best_book": "FanDuel"
+      }
+     },
+     "total": {
+      "open": 65.5,
+      "now": 65.5,
+      "over": -110,
+      "under": -110,
+      "best_book_over": "DraftKings"
+     }
+    }
+   }
+  },
+  {
+   "id": "401906776",
+   "matchup": "Vermont at Florida",
+   "away": {
+    "code": "UVM",
+    "name": "Vermont"
+   },
+   "home": {
+    "code": "FLA",
+    "name": "Florida"
+   },
+   "start": "12:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [],
+   "streaks": [
+    "Vermont have failed to cover the 1st half spread 5 straight",
+    "Vermont 1st halves have gone Over 5 straight",
+    "Florida 1st halves have gone Under 3 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "UVM": {
+       "open": 3500,
+       "now": 2500,
+       "best_book": "FanDuel"
+      },
+      "FLA": {
+       "open": -10000,
+       "now": -10000,
+       "best_book": "DraftKings"
+      }
+     },
+     "spread": {
+      "UVM": {
+       "open": 17.5,
+       "now": 18.5,
+       "price": -115,
+       "best_book": "Fanatics"
+      },
+      "FLA": {
+       "open": -17.5,
+       "now": -18.5,
+       "price": -102,
+       "best_book": "FanDuel"
+      }
+     },
+     "total": {
+      "open": 67.5,
+      "now": 67.5,
+      "over": -110,
+      "under": -110,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401924766",
+   "matchup": "Fairfield at Merrimack",
+   "away": {
+    "code": "FAIR",
+    "name": "Fairfield"
+   },
+   "home": {
+    "code": "MRMK",
+    "name": "Merrimack"
+   },
+   "start": "1:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Over: conference games (Game O/U)",
+     "season_record": "47-32",
+     "season_pct": "59%"
+    },
+    {
+     "trend": "Over: conference games (2H O/U)",
+     "season_record": "45-34",
+     "season_pct": "57%"
+    }
+   ],
+   "streaks": [],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "FAIR": {
+       "open": 195,
+       "now": 195,
+       "best_book": "DraftKings"
+      },
+      "MRMK": {
+       "open": -215,
+       "now": -260,
+       "best_book": "DraftKings"
+      }
+     },
+     "spread": {
+      "FAIR": {
+       "open": 3.5,
+       "now": 3.5,
+       "price": 100,
+       "best_book": "Fanatics"
+      },
+      "MRMK": {
+       "open": -3.5,
+       "now": -3.5,
+       "price": -120,
+       "best_book": "Fanatics"
+      }
+     },
+     "total": {
+      "open": 60.5,
+      "now": 60.5,
+      "over": -115,
+      "under": -115,
+      "best_book_over": "DraftKings"
+     }
+    }
+   }
+  },
+  {
+   "id": "401918078",
+   "matchup": "Le Moyne at Clemson",
+   "away": {
+    "code": "LEMO",
+    "name": "Le Moyne"
+   },
+   "home": {
+    "code": "CLEM",
+    "name": "Clemson"
+   },
+   "start": "1:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [],
+   "streaks": [
+    "Clemson have failed to cover the 1st half spread 8 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "LEMO": {
+       "open": 1500,
+       "now": 1500,
+       "best_book": "FanDuel"
+      },
+      "CLEM": {
+       "open": -1400,
+       "now": -2800,
+       "best_book": "DraftKings"
+      }
+     },
+     "spread": {
+      "LEMO": {
+       "open": 14.5,
+       "now": 14.5,
+       "price": -110,
+       "best_book": "Fanatics"
+      },
+      "CLEM": {
+       "open": -14.5,
+       "now": -14.5,
+       "price": -105,
+       "best_book": "Caesars"
+      }
+     },
+     "total": {
+      "open": 69.5,
+      "now": 68.5,
+      "over": -115,
+      "under": -104,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401921194",
+   "matchup": "Marist at Iona",
+   "away": {
+    "code": "MRST",
+    "name": "Marist"
+   },
+   "home": {
+    "code": "IONA",
+    "name": "Iona"
+   },
+   "start": "1:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Over: conference games (Game O/U)",
+     "season_record": "47-32",
+     "season_pct": "59%"
+    },
+    {
+     "trend": "Over: conference games (2H O/U)",
+     "season_record": "45-34",
+     "season_pct": "57%"
+    },
+    {
+     "trend": "IONA has gone Under the 1st half total",
+     "season_record": "6-4",
+     "season_pct": "60%"
+    }
+   ],
+   "streaks": [
+    "Marist 1st halves have gone Under 3 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "MRST": {
+       "open": 158,
+       "now": 158,
+       "best_book": "Caesars"
+      },
+      "IONA": {
+       "open": -180,
+       "now": -190,
+       "best_book": "Caesars"
+      }
+     },
+     "spread": {
+      "MRST": {
+       "open": 2.5,
+       "now": 2.5,
+       "price": -105,
+       "best_book": "Caesars"
+      },
+      "IONA": {
+       "open": -2.5,
+       "now": -2.5,
+       "price": -115,
+       "best_book": "Caesars"
+      }
+     },
+     "total": {
+      "open": 59.5,
+      "now": 59.5,
+      "over": -110,
+      "under": -110,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401920282",
+   "matchup": "Mount St. Mary's at Canisius",
+   "away": {
+    "code": "MSM",
+    "name": "Mount St. Mary's"
+   },
+   "home": {
+    "code": "CANI",
+    "name": "Canisius"
+   },
+   "start": "1:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Over: conference games (Game O/U)",
+     "season_record": "47-32",
+     "season_pct": "59%"
+    },
+    {
+     "trend": "Over: conference games (2H O/U)",
+     "season_record": "45-34",
+     "season_pct": "57%"
+    },
+    {
+     "trend": "Over: home underdog games (1H O/U)",
+     "season_record": "169-148",
+     "season_pct": "53%"
+    }
+   ],
+   "streaks": [
+    "Mount St. Mary's have failed to cover the 1st half spread 3 straight",
+    "Canisius have failed to cover the 1st half spread 3 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "MSM": {
+       "open": -190,
+       "now": -190,
+       "best_book": "Caesars"
+      },
+      "CANI": {
+       "open": 158,
+       "now": 158,
+       "best_book": "Caesars"
+      }
+     },
+     "spread": {
+      "MSM": {
+       "open": -2.5,
+       "now": -2.5,
+       "price": -115,
+       "best_book": "Caesars"
+      },
+      "CANI": {
+       "open": 2.5,
+       "now": 2.5,
+       "price": -105,
+       "best_book": "Caesars"
+      }
+     },
+     "total": {
+      "open": 66.5,
+      "now": 66.5,
+      "over": -110,
+      "under": -110,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401909732",
+   "matchup": "Wake Forest at Massachusetts",
+   "away": {
+    "code": "WAKE",
+    "name": "Wake Forest"
+   },
+   "home": {
+    "code": "MASS",
+    "name": "Massachusetts"
+   },
+   "start": "1:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Over: home underdog games (1H O/U)",
+     "season_record": "169-148",
+     "season_pct": "53%"
+    }
+   ],
+   "streaks": [
+    "Wake Forest 1st halves have gone Under 3 straight",
+    "Massachusetts 1st halves have gone Under 5 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "WAKE": {
+       "open": -285,
+       "now": -320,
+       "best_book": "FanDuel"
+      },
+      "MASS": {
+       "open": 270,
+       "now": 270,
+       "best_book": "Caesars"
+      }
+     },
+     "spread": {
+      "WAKE": {
+       "open": -5.5,
+       "now": -5.5,
+       "price": -105,
+       "best_book": "Caesars"
+      },
+      "MASS": {
+       "open": 5.5,
+       "now": 5.5,
+       "price": -105,
+       "best_book": "Fanatics"
+      }
+     },
+     "total": {
+      "open": 68.5,
+      "now": 68.5,
+      "over": -120,
+      "under": -110,
+      "best_book_over": "DraftKings"
+     }
+    }
+   }
+  },
+  {
+   "id": "401925776",
+   "matchup": "Davidson at Charleston",
+   "away": {
+    "code": "DAV",
+    "name": "Davidson"
+   },
+   "home": {
+    "code": "COFC",
+    "name": "Charleston"
+   },
+   "start": "2:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Back small underdogs (Game Spread)",
+     "season_record": "197-155",
+     "season_pct": "56%"
+    },
+    {
+     "trend": "Fade small favorites (Game Spread)",
+     "season_record": "163-131",
+     "season_pct": "55%"
+    },
+    {
+     "trend": "Over: home underdog games (1H O/U)",
+     "season_record": "169-148",
+     "season_pct": "53%"
+    }
+   ],
+   "streaks": [],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "DAV": {
+       "open": -120,
+       "now": -120,
+       "best_book": "FanDuel"
+      },
+      "COFC": {
+       "open": 100,
+       "now": 100,
+       "best_book": "DraftKings"
+      }
+     },
+     "spread": {
+      "DAV": {
+       "open": -0.5,
+       "now": -0.5,
+       "price": -110,
+       "best_book": "Caesars"
+      },
+      "COFC": {
+       "open": 0.5,
+       "now": 0.5,
+       "price": -110,
+       "best_book": "theScore Bet"
+      }
+     },
+     "total": {
+      "open": 69.5,
+      "now": 69.5,
+      "over": -113,
+      "under": -110,
+      "best_book_over": "FanDuel"
+     }
+    }
+   }
+  },
+  {
+   "id": "401911340",
+   "matchup": "Navy at Air Force",
+   "away": {
+    "code": "NAVY",
+    "name": "Navy"
+   },
+   "home": {
+    "code": "AFA",
+    "name": "Air Force"
+   },
+   "start": "2:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [],
+   "streaks": [
+    "Navy have failed to cover the 1st half spread 6 straight",
+    "Navy 1st halves have gone Under 3 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "NAVY": {
+       "open": 165,
+       "now": 160,
+       "best_book": "Fanatics"
+      },
+      "AFA": {
+       "open": -220,
+       "now": -215,
+       "best_book": "Fanatics"
+      }
+     },
+     "spread": {
+      "NAVY": {
+       "open": 3.5,
+       "now": 3.5,
+       "price": -115,
+       "best_book": "Fanatics"
+      },
+      "AFA": {
+       "open": -3.5,
+       "now": -3.5,
+       "price": -105,
+       "best_book": "Fanatics"
+      }
+     },
+     "total": {
+      "open": 71.5,
+      "now": 70.5,
+      "over": -115,
+      "under": -105,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401924878",
+   "matchup": "Sacred Heart at Saint Peter's",
+   "away": {
+    "code": "SHU",
+    "name": "Sacred Heart"
+   },
+   "home": {
+    "code": "SPU",
+    "name": "Saint Peter's"
+   },
+   "start": "2:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Over: conference games (Game O/U)",
+     "season_record": "47-32",
+     "season_pct": "59%"
+    },
+    {
+     "trend": "Over: conference games (2H O/U)",
+     "season_record": "45-34",
+     "season_pct": "57%"
+    },
+    {
+     "trend": "Over: home underdog games (1H O/U)",
+     "season_record": "169-148",
+     "season_pct": "53%"
+    }
+   ],
+   "streaks": [
+    "Sacred Heart have covered the 1st half spread 5 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "SHU": {
+       "open": -120,
+       "now": -120,
+       "best_book": "DraftKings"
+      },
+      "SPU": {
+       "open": -105,
+       "now": -110,
+       "best_book": "DraftKings"
+      }
+     },
+     "spread": {
+      "SHU": {
+       "open": -0.5,
+       "now": -0.5,
+       "price": -105,
+       "best_book": "DraftKings"
+      },
+      "SPU": {
+       "open": 0.5,
+       "now": 0.5,
+       "price": -120,
+       "best_book": "theScore Bet"
+      }
+     },
+     "total": {
+      "open": 63.5,
+      "now": 63.5,
+      "over": -105,
+      "under": -115,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401924860",
+   "matchup": "Siena at Quinnipiac",
+   "away": {
+    "code": "SIEN",
+    "name": "Siena"
+   },
+   "home": {
+    "code": "QUIN",
+    "name": "Quinnipiac"
+   },
+   "start": "2:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Over: conference games (Game O/U)",
+     "season_record": "47-32",
+     "season_pct": "59%"
+    },
+    {
+     "trend": "Over: conference games (2H O/U)",
+     "season_record": "45-34",
+     "season_pct": "57%"
+    },
+    {
+     "trend": "Over: home underdog games (1H O/U)",
+     "season_record": "169-148",
+     "season_pct": "53%"
+    }
+   ],
+   "streaks": [
+    "Siena have covered the 1st half spread 3 straight",
+    "Quinnipiac have failed to cover the 1st half spread 3 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "SIEN": {
+       "open": -160,
+       "now": -160,
+       "best_book": "DraftKings"
+      },
+      "QUIN": {
+       "open": 124,
+       "now": 124,
+       "best_book": "DraftKings"
+      }
+     },
+     "spread": {
+      "SIEN": {
+       "open": -2.5,
+       "now": -1.5,
+       "price": -115,
+       "best_book": "Fanatics"
+      },
+      "QUIN": {
+       "open": 2.5,
+       "now": 1.5,
+       "price": -105,
+       "best_book": "Fanatics"
+      }
+     },
+     "total": {
+      "open": 77.5,
+      "now": 77.5,
+      "over": -110,
+      "under": -110,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401926785",
+   "matchup": "Louisiana Tech at Jacksonville State",
+   "away": {
+    "code": "LT",
+    "name": "Louisiana Tech"
+   },
+   "home": {
+    "code": "JXST",
+    "name": "Jacksonville State"
+   },
+   "start": "4:00 PM ET",
+   "matchup_of_the_day": true,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Over: conference games (Game O/U)",
+     "season_record": "47-32",
+     "season_pct": "59%"
+    },
+    {
+     "trend": "Over: conference games (2H O/U)",
+     "season_record": "45-34",
+     "season_pct": "57%"
+    },
+    {
+     "trend": "Back small underdogs (Game Spread)",
+     "season_record": "197-155",
+     "season_pct": "56%"
+    },
+    {
+     "trend": "Fade small favorites (Game Spread)",
+     "season_record": "163-131",
+     "season_pct": "55%"
+    }
+   ],
+   "streaks": [
+    "Jacksonville State 1st halves have gone Over 3 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "LT": {
+       "open": 115,
+       "now": 114,
+       "best_book": "DraftKings"
+      },
+      "JXST": {
+       "open": -145,
+       "now": -145,
+       "best_book": "DraftKings"
+      }
+     },
+     "spread": {
+      "LT": {
+       "open": 1.5,
+       "now": 1.5,
+       "price": -115,
+       "best_book": "Fanatics"
+      },
+      "JXST": {
+       "open": -1.5,
+       "now": -1.5,
+       "price": -105,
+       "best_book": "Fanatics"
+      }
+     },
+     "total": {
+      "open": 63.5,
+      "now": 62.5,
+      "over": -110,
+      "under": -110,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401929364",
+   "matchup": "North Dakota State at Washington State",
+   "away": {
+    "code": "NDSU",
+    "name": "North Dakota State"
+   },
+   "home": {
+    "code": "WSU",
+    "name": "Washington State"
+   },
+   "start": "4:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": true,
+   "trends": [
+    {
+     "trend": "NDSU has failed to cover the 1st half spread",
+     "season_record": "4-6",
+     "season_pct": "40%"
+    },
+    {
+     "trend": "NDSU has gone Over the 1st half total",
+     "season_record": "7-3",
+     "season_pct": "70%"
+    }
+   ],
+   "streaks": [
+    "North Dakota State 1st halves have gone Over 4 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "NDSU": {
+       "open": 250,
+       "now": 265,
+       "best_book": "Fanatics"
+      },
+      "WSU": {
+       "open": -310,
+       "now": -345,
+       "best_book": "DraftKings"
+      }
+     },
+     "spread": {
+      "NDSU": {
+       "open": 5.5,
+       "now": 5.5,
+       "price": 100,
+       "best_book": "Fanatics"
+      },
+      "WSU": {
+       "open": -5.5,
+       "now": -5.5,
+       "price": -120,
+       "best_book": "DraftKings"
+      }
+     },
+     "total": {
+      "open": 72.5,
+      "now": 70.5,
+      "over": -110,
+      "under": -110,
+      "best_book_over": "Fanatics"
+     }
+    }
+   },
+   "headline_trend": {
+    "trend": "NDSU has gone Over the 1st half total",
+    "card": "NDSU OVER 1H TOTAL · 7 OF 10"
+   }
+  },
+  {
+   "id": "401918059",
+   "matchup": "Vanderbilt at California",
+   "away": {
+    "code": "VAN",
+    "name": "Vanderbilt"
+   },
+   "home": {
+    "code": "CAL",
+    "name": "California"
+   },
+   "start": "8:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Over: home underdog games (1H O/U)",
+     "season_record": "169-148",
+     "season_pct": "53%"
+    }
+   ],
+   "streaks": [
+    "California 1st halves have gone Over 4 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "VAN": {
+       "open": -310,
+       "now": -310,
+       "best_book": "FanDuel"
+      },
+      "CAL": {
+       "open": 250,
+       "now": 250,
+       "best_book": "DraftKings"
+      }
+     },
+     "spread": {
+      "VAN": {
+       "open": -5.5,
+       "now": -5.5,
+       "price": -106,
+       "best_book": "FanDuel"
+      },
+      "CAL": {
+       "open": 5.5,
+       "now": 5.5,
+       "price": -110,
+       "best_book": "DraftKings"
+      }
+     },
+     "total": {
+      "open": 71.5,
+      "now": 71.5,
+      "over": -110,
+      "under": -110,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  }
+ ],
+ "trends_page": "/college-basketball/trends/",
+ "teams": {
+  "AFA": {
+   "name": "Air Force",
+   "rates": []
+  },
+  "CAL": {
+   "name": "California",
+   "rates": []
+  },
+  "CANI": {
+   "name": "Canisius",
+   "rates": [
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "4-6",
+      "pct": "40%",
+      "games": 10
+     }
+    }
+   ]
+  },
+  "COFC": {
+   "name": "Charleston",
+   "rates": []
+  },
+  "CLEM": {
+   "name": "Clemson",
+   "rates": []
+  },
+  "DAV": {
+   "name": "Davidson",
+   "rates": []
+  },
+  "FAIR": {
+   "name": "Fairfield",
+   "rates": []
+  },
+  "FLA": {
+   "name": "Florida",
+   "rates": []
+  },
+  "IONA": {
+   "name": "Iona",
+   "rates": [
+    {
+     "rate": "covered the 1H spread",
+     "this season": {
+      "record": "5-5",
+      "pct": "50%",
+      "games": 10
+     }
+    },
+    {
+     "rate": "went Over the 1H total",
+     "this season": {
+      "record": "4-6",
+      "pct": "40%",
+      "games": 10
+     }
+    }
+   ]
+  },
+  "JXST": {
+   "name": "Jacksonville State",
+   "rates": [
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "8-2",
+      "pct": "80%",
+      "games": 10
+     }
+    }
+   ]
+  },
+  "LEMO": {
+   "name": "Le Moyne",
+   "rates": [
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "4-6",
+      "pct": "40%",
+      "games": 10
+     }
+    }
+   ]
+  },
+  "LT": {
+   "name": "Louisiana Tech",
+   "rates": []
+  },
+  "MRST": {
+   "name": "Marist",
+   "rates": []
+  },
+  "MD": {
+   "name": "Maryland",
+   "rates": []
+  },
+  "MASS": {
+   "name": "Massachusetts",
+   "rates": []
+  },
+  "MRMK": {
+   "name": "Merrimack",
+   "rates": []
+  },
+  "MSM": {
+   "name": "Mount St. Mary's",
+   "rates": []
+  },
+  "NAVY": {
+   "name": "Navy",
+   "rates": [
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "4-6",
+      "pct": "40%",
+      "games": 10
+     }
+    }
+   ]
+  },
+  "NDSU": {
+   "name": "North Dakota State",
+   "rates": [
+    {
+     "rate": "covered the 1H spread",
+     "this season": {
+      "record": "4-6",
+      "pct": "40%",
+      "games": 10
+     }
+    },
+    {
+     "rate": "went Over the 1H total",
+     "this season": {
+      "record": "7-3",
+      "pct": "70%",
+      "games": 10
+     }
+    },
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "5-6",
+      "pct": "45%",
+      "games": 11
+     }
+    }
+   ]
+  },
+  "OSU": {
+   "name": "Ohio State",
+   "rates": []
+  },
+  "QUIN": {
+   "name": "Quinnipiac",
+   "rates": []
+  },
+  "SHU": {
+   "name": "Sacred Heart",
+   "rates": []
+  },
+  "SPU": {
+   "name": "Saint Peter's",
+   "rates": []
+  },
+  "SIEN": {
+   "name": "Siena",
+   "rates": []
+  },
+  "SC": {
+   "name": "South Carolina",
+   "rates": []
+  },
+  "UTM": {
+   "name": "UT Martin",
+   "rates": [
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "8-2",
+      "pct": "80%",
+      "games": 10
+     }
+    }
+   ]
+  },
+  "VAN": {
+   "name": "Vanderbilt",
+   "rates": []
+  },
+  "UVM": {
+   "name": "Vermont",
+   "rates": [
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "6-5",
+      "pct": "55%",
+      "games": 11
+     }
+    }
+   ]
+  },
+  "WAKE": {
+   "name": "Wake Forest",
+   "rates": []
+  },
+  "WSU": {
+   "name": "Washington State",
+   "rates": [
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "5-5",
+      "pct": "50%",
+      "games": 10
+     }
+    }
+   ]
+  }
+ },
+ "league_trends": [
+  {
+   "trend": "Fade teams off a blowout",
+   "market": "Game ML",
+   "record": "415-260",
+   "pct": "61%",
+   "games": 675,
+   "fits_tonight": [
+    "Vermont at Florida",
+    "Le Moyne at Clemson",
+    "Mount St. Mary's at Canisius",
+    "Davidson at Charleston",
+    "Louisiana Tech at Jacksonville State",
+    "North Dakota State at Washington State"
+   ]
+  },
+  {
+   "trend": "Over: conference games",
+   "market": "Game O/U",
+   "record": "47-32",
+   "pct": "59%",
+   "games": 79,
+   "fits_tonight": [
+    "Maryland at Ohio State",
+    "Mount St. Mary's at Canisius",
+    "Marist at Iona",
+    "Fairfield at Merrimack",
+    "Siena at Quinnipiac",
+    "Sacred Heart at Saint Peter's",
+    "Louisiana Tech at Jacksonville State"
+   ]
+  },
+  {
+   "trend": "Over: conference games",
+   "market": "2H O/U",
+   "record": "45-34",
+   "pct": "57%",
+   "games": 79,
+   "fits_tonight": [
+    "Maryland at Ohio State",
+    "Mount St. Mary's at Canisius",
+    "Marist at Iona",
+    "Fairfield at Merrimack",
+    "Siena at Quinnipiac",
+    "Sacred Heart at Saint Peter's",
+    "Louisiana Tech at Jacksonville State"
+   ]
+  },
+  {
+   "trend": "Fade teams off a loss",
+   "market": "Game ML",
+   "record": "486-360",
+   "pct": "57%",
+   "games": 846,
+   "fits_tonight": [
+    "Marist at Iona",
+    "Fairfield at Merrimack",
+    "Siena at Quinnipiac",
+    "Davidson at Charleston",
+    "Louisiana Tech at Jacksonville State"
+   ]
+  },
+  {
+   "trend": "Back small underdogs",
+   "market": "Game Spread",
+   "record": "197-155",
+   "pct": "56%",
+   "games": 352,
+   "fits_tonight": [
+    "Davidson at Charleston",
+    "Louisiana Tech at Jacksonville State"
+   ]
+  },
+  {
+   "trend": "Fade small favorites",
+   "market": "Game Spread",
+   "record": "163-131",
+   "pct": "55%",
+   "games": 294,
+   "fits_tonight": [
+    "Davidson at Charleston",
+    "Louisiana Tech at Jacksonville State"
+   ]
+  },
+  {
+   "trend": "Over: home underdog games",
+   "market": "1H O/U",
+   "record": "169-148",
+   "pct": "53%",
+   "games": 317,
+   "fits_tonight": [
+    "Wake Forest at Massachusetts",
+    "Mount St. Mary's at Canisius",
+    "Siena at Quinnipiac",
+    "Sacred Heart at Saint Peter's",
+    "Davidson at Charleston",
+    "Vanderbilt at California"
+   ]
+  }
+ ],
+ "edge_plays": [],
+ "boxes": {
+  "stat_of_night": {
+   "sport": "ncaab",
+   "number": "80%",
+   "line": "UTM won the 1H · 8-2",
+   "text": "The UT Martin won the 1H in 8 of 10 games this season."
+  },
+  "league_trend": {
+   "sport": "ncaab",
+   "number": "61%",
+   "line": "Fade teams off a blowout · Game ML · 415-260",
+   "text": "Fade teams off a blowout 415-260 this season; tonight it fits Vermont at Florida and 14 more games.",
+   "id": "off_loss3:game:ml:fade"
+  }
+ }
+}
