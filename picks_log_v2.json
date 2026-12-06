@@ -5348,12 +5348,13 @@
    "sel": "home",
    "sport": "ncaab",
    "start": "2026-12-06T01:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.8696
   },
   "ncaab|401921099|game|ats|home": {
    "against": 1,
@@ -12426,14 +12427,15 @@
    "sel": "lo",
    "sport": "nhl",
    "start": "2026-12-06T00:00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Under",
     "Rider",
     "Hot",
     "Home Cooking"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "nhl|2026020471|1p|ml|home": {
    "against": 1,
@@ -12485,14 +12487,15 @@
    "sel": "home",
    "sport": "nhl",
    "start": "2026-12-06T00:00:00Z",
-   "status": "pending",
+   "status": "P",
    "tags": [
     "Chalk",
     "Rider",
     "Hot",
     "Home Cooking"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.0
   },
   "nhl|2026020471|game|total|lo": {
    "against": 1,
@@ -12541,14 +12544,15 @@
    "sel": "lo",
    "sport": "nhl",
    "start": "2026-12-06T00:00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Under",
     "Plus",
     "Rider",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nhl|2026020472|1p|total|hi": {
    "against": 0,

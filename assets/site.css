@@ -3498,6 +3498,7 @@
   #leagueTable .tl-team { flex-wrap: nowrap; }
   #leagueTable .tl-name { white-space: nowrap; }
   .tl-th2 { display: block; }
+  @media (max-width: 640px) { .tp2-grid .tp2-ttc { display: none; } }   /* team pages: TT leaves the 6-column game grid on phones */
   .tl-table .arrow { margin-left: 4px; }
   .tl-small { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); white-space: nowrap; }
   .tl-nm { display: grid; min-width: 0; }
