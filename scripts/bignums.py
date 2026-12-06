@@ -145,6 +145,30 @@ def total_pick(sport, og, k, at=None):
     return (line, median(overs), got[0], got[1]) if got and overs else None
 
 
+def tt_pick(sport, og, k, at=None):
+    """(line, consensus Over price, best Over price, book, side): the team with
+    the highest consensus team total in the game (NHL 1st period: every line
+    is 0.5, so the dearest Over at 0.5), and the best Over at that line."""
+    rows = books_of(sport, og, k, 'tt')
+    best = None
+    for side in ('away', 'home'):
+        sub = {b: r.get(side) for b, r in rows.items() if isinstance(r.get(side), dict)}
+        lines = [x.get('line') for x in sub.values() if isinstance(x.get('line'), (int, float))]
+        line = at if at is not None else consensus(lines)
+        if line is None:
+            continue
+        sub = {b: x for b, x in sub.items() if x.get('line') == line}
+        overs = [price(x.get('over')) for x in sub.values()]
+        overs = [o for o in overs if o is not None]
+        got = best_at(sub, 'over')
+        if not got or not overs:
+            continue
+        x = (line, median(overs), got[0], got[1], side, {b: price(r.get('over')) for b, r in sub.items() if price(r.get('over')) is not None})
+        if best is None or (x[1] if at is not None else (x[0], x[1])) > (best[1] if at is not None else (best[0], best[1])):
+            best = x
+    return best
+
+
 def segments_of(sport):
     """[(segment key, tag, label)] with a Big Numbers card: NHL 1P; MLB
     1st inning and First 5 (where the markets exist); the rest every segment."""
@@ -157,6 +181,9 @@ def rows_for(sport, k, games):
     nhl = sport.key == 'nhl' and k != 'game'
     period = sport.key in ('nhl', 'mlb')
     rows_def = (PERIOD_GAME_ROWS if period else GAME_ROWS) if k == 'game' else NHL_ROWS if nhl else SPREAD_ROWS
+    import oddsapi
+    if k in (oddsapi.TT.get(sport.key) or {}):   # team totals (Chris, Dec 6)
+        rows_def = rows_def + (('tt', 'Team Total', 'Heaviest TT Over 0.5' if nhl else 'Highest Team Total'),)
     out = []
     for m, label, long in rows_def:
         best = None
@@ -189,6 +216,12 @@ def rows_for(sport, k, games):
                 score = (median(ps), start)
                 row = {'top': front.price_txt(got[0]), 'sub': 'Tie', 'book': got[1], 'fav': None, 'slot': 'top',
                        'px': prices_at(rows, 'draw')}
+            elif m == 'tt':
+                x = tt_pick(sport, og, k, 0.5 if nhl else None)
+                if not x:
+                    continue
+                score = (-x[1], start) if nhl else (-x[0], -x[2], start)   # the highest team total, then the dearer Over
+                row = {'top': 'o' + front.line_txt(x[0]), 'sub': front.price_txt(x[2]), 'book': x[3], 'fav': x[4], 'px': x[5]}
             else:
                 x = total_pick(sport, og, k, 1.5 if nhl else None)
                 if not x:
