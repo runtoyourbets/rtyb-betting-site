@@ -3265,6 +3265,108 @@
    ],
    "tier": "B"
   },
+  "nba|401937097|1h|total|lo": {
+   "against": 0,
+   "agree": 5,
+   "align": "Mixed",
+   "away": "mil",
+   "date": "2026-12-06",
+   "evidence": [
+    "E1",
+    "E6",
+    "E1",
+    "E3",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401937097",
+   "home": "utah",
+   "id": "nba|401937097|1h|total|lo",
+   "line": 111.5,
+   "lines": [
+    "MIL 1H total, leans U 15 of 23",
+    "MIL 1H total, Away 3-7",
+    "UTA 1H total, leans U 15 of 23"
+   ],
+   "mkt": "total",
+   "net": 5,
+   "other": null,
+   "pick": "1H Under 111.5",
+   "posted": "2026-12-06T06:16Z",
+   "price": -106,
+   "says": [
+    "MIL has gone Under in the 1st half in 15 of 23 this season.",
+    "UTA has gone Under in the 1st half in 15 of 23 this season.",
+    "Matchup: both teams lean Under in the 1st half (Lockdown).",
+    "UTA has gone Under in the 1st half in 7 of its last 10 (70%).",
+    "MIL has gone Over in the 1st half in just 3 of 10 on the road."
+   ],
+   "seg": "1h",
+   "sel": "lo",
+   "sport": "nba",
+   "start": "2026-12-06T22:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Hot",
+    "Road Weary"
+   ],
+   "tier": "B"
+  },
+  "nba|401937097|1q|total|lo": {
+   "against": 2,
+   "agree": 6,
+   "align": "Mixed",
+   "away": "mil",
+   "date": "2026-12-06",
+   "evidence": [
+    "E1",
+    "E4",
+    "E6",
+    "E1",
+    "E2",
+    "E8"
+   ],
+   "evidence_against": [
+    "E5"
+   ],
+   "for": 8,
+   "game": "401937097",
+   "home": "utah",
+   "id": "nba|401937097|1q|total|lo",
+   "line": 56.5,
+   "lines": [
+    "MIL 1Q total, season badge 78% (18-5) +11.77u",
+    "UTA 1Q total, 5 straight U",
+    "MIL 1Q total, Away 2-8"
+   ],
+   "mkt": "total",
+   "net": 6,
+   "other": "League trend: non-conference games have gone Over, 43-37 (54%) this season.",
+   "pick": "1Q Under 56.5",
+   "posted": "2026-12-06T06:16Z",
+   "price": -108,
+   "says": [
+    "MIL has gone Under in the 1st quarter in 18 of 23 this season (78%).",
+    "UTA has gone Under in 5 straight 1st quarters.",
+    "UTA has gone Under in the 1st quarter in 16 of 23 this season.",
+    "Matchup: both teams lean Under in the 1st quarter (Lockdown).",
+    "MIL has gone Over in the 1st quarter in just 2 of 10 on the road.",
+    "Season scoring averages project 53.8 in the 1st quarter, against a total of 56.5."
+   ],
+   "seg": "1q",
+   "sel": "lo",
+   "sport": "nba",
+   "start": "2026-12-06T22:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Rider",
+    "Road Weary"
+   ],
+   "tier": "A"
+  },
   "nba|401937098|1h|ml|home": {
    "against": 0,
    "agree": 4,

@@ -149,12 +149,12 @@
    },
    {
     "label": "NCAAB · Mount St. Mary's at Canisius · 1:00 PM ET",
-    "trends": 9,
+    "trends": 7,
     "value": "ncaab:401920282"
    },
    {
     "label": "NCAAB · Princeton at Northeastern · 1:00 PM ET",
-    "trends": 2,
+    "trends": 4,
     "value": "ncaab:401920749"
    },
    {
@@ -229,12 +229,12 @@
    },
    {
     "label": "NCAAB · Sacred Heart at Saint Peter's · 2:00 PM ET",
-    "trends": 9,
+    "trends": 7,
     "value": "ncaab:401924878"
    },
    {
     "label": "NCAAB · Siena at Quinnipiac · 2:00 PM ET",
-    "trends": 8,
+    "trends": 7,
     "value": "ncaab:401924860"
    },
    {
@@ -284,7 +284,7 @@
    },
    {
     "label": "NCAAB · Louisiana Tech at Jacksonville State · 4:00 PM ET",
-    "trends": 7,
+    "trends": 8,
     "value": "ncaab:401926785"
    },
    {
@@ -329,7 +329,7 @@
    },
    {
     "label": "NHL · Nashville Predators at St. Louis Blues · 5:00 PM ET",
-    "trends": 13,
+    "trends": 12,
     "value": "nhl:2026020477"
    },
    {
@@ -577,12 +577,12 @@
    },
    {
     "label": "Mount St. Mary's at Canisius · 1:00 PM ET",
-    "trends": 9,
+    "trends": 7,
     "value": "ncaab:401920282"
    },
    {
     "label": "Princeton at Northeastern · 1:00 PM ET",
-    "trends": 2,
+    "trends": 4,
     "value": "ncaab:401920749"
    },
    {
@@ -622,12 +622,12 @@
    },
    {
     "label": "Sacred Heart at Saint Peter's · 2:00 PM ET",
-    "trends": 9,
+    "trends": 7,
     "value": "ncaab:401924878"
    },
    {
     "label": "Siena at Quinnipiac · 2:00 PM ET",
-    "trends": 8,
+    "trends": 7,
     "value": "ncaab:401924860"
    },
    {
@@ -667,7 +667,7 @@
    },
    {
     "label": "Louisiana Tech at Jacksonville State · 4:00 PM ET",
-    "trends": 7,
+    "trends": 8,
     "value": "ncaab:401926785"
    },
    {
@@ -712,7 +712,7 @@
    }
   ],
   "lead": "ncaab:401929364",
-  "motd": "ncaab:401924878"
+  "motd": "ncaab:401926785"
  },
  "ncaaf": {
   "codes": [
@@ -853,7 +853,7 @@
    },
    {
     "label": "Nashville Predators at St. Louis Blues · 5:00 PM ET",
-    "trends": 13,
+    "trends": 12,
     "value": "nhl:2026020477"
    },
    {
