@@ -3957,6 +3957,12 @@
    "agree": 4,
    "align": "Aligned",
    "away": "vermont-catamounts",
+   "close": {
+    "line": -18.5,
+    "price": -102
+   },
+   "clv": -0.0299,
+   "clv_line": 0.0,
    "date": "2026-12-06",
    "evidence": [
     "E4",
@@ -6705,6 +6711,12 @@
    "agree": 4,
    "align": "Aligned",
    "away": "maryland-terrapins",
+   "close": {
+    "line": -4.5,
+    "price": 100
+   },
+   "clv": -0.0455,
+   "clv_line": 1.0,
    "date": "2026-12-06",
    "evidence": [
     "E1",
