@@ -251,6 +251,9 @@
 "espn-109": {
 "dark": false
 },
+"espn-110411": {
+"dark": false
+},
 "espn-111913": {
 "dark": false
 },
@@ -281,7 +284,13 @@
 "espn-182": {
 "dark": false
 },
+"espn-188": {
+"dark": false
+},
 "espn-190": {
+"dark": false
+},
+"espn-191": {
 "dark": false
 },
 "espn-196": {
@@ -305,6 +314,9 @@
 "espn-2022": {
 "dark": false
 },
+"espn-2023": {
+"dark": false
+},
 "espn-2025": {
 "dark": false
 },
@@ -320,6 +332,9 @@
 "espn-2047": {
 "dark": false
 },
+"espn-205": {
+"dark": true
+},
 "espn-2058": {
 "dark": false
 },
@@ -330,6 +345,9 @@
 "dark": false
 },
 "espn-2071": {
+"dark": false
+},
+"espn-2074": {
 "dark": false
 },
 "espn-2075": {
@@ -356,6 +374,9 @@
 "espn-2121": {
 "dark": false
 },
+"espn-2123": {
+"dark": true
+},
 "espn-2124": {
 "dark": true
 },
@@ -381,6 +402,9 @@
 "dark": false
 },
 "espn-2196": {
+"dark": false
+},
+"espn-2206": {
 "dark": false
 },
 "espn-2207": {
@@ -446,13 +470,22 @@
 "espn-237": {
 "dark": true
 },
+"espn-2373": {
+"dark": false
+},
 "espn-2383": {
+"dark": false
+},
+"espn-2392": {
 "dark": false
 },
 "espn-2398": {
 "dark": false
 },
 "espn-2399": {
+"dark": false
+},
+"espn-2401": {
 "dark": false
 },
 "espn-2403": {
@@ -479,6 +512,9 @@
 "espn-2508": {
 "dark": true
 },
+"espn-2516": {
+"dark": true
+},
 "espn-2519": {
 "dark": false
 },
@@ -500,7 +536,16 @@
 "espn-2568": {
 "dark": false
 },
+"espn-2584": {
+"dark": false
+},
+"espn-2588": {
+"dark": false
+},
 "espn-2591": {
+"dark": false
+},
+"espn-2592": {
 "dark": false
 },
 "espn-2600": {
@@ -566,6 +611,9 @@
 "espn-2744": {
 "dark": false
 },
+"espn-2749": {
+"dark": false
+},
 "espn-2757": {
 "dark": true
 },
@@ -577,6 +625,9 @@
 },
 "espn-2779": {
 "dark": false
+},
+"espn-2781": {
+"dark": true
 },
 "espn-2790": {
 "dark": true
@@ -608,6 +659,12 @@
 "espn-2829": {
 "dark": false
 },
+"espn-2832": {
+"dark": false
+},
+"espn-2834": {
+"dark": false
+},
 "espn-2838": {
 "dark": false
 },
@@ -617,10 +674,16 @@
 "espn-2841": {
 "dark": false
 },
+"espn-2842": {
+"dark": false
+},
 "espn-2845": {
 "dark": false
 },
 "espn-2848": {
+"dark": false
+},
+"espn-2849": {
 "dark": false
 },
 "espn-2850": {
@@ -642,6 +705,9 @@
 "dark": true
 },
 "espn-2886": {
+"dark": false
+},
+"espn-2888": {
 "dark": false
 },
 "espn-2891": {
@@ -689,10 +755,16 @@
 "espn-2980": {
 "dark": false
 },
+"espn-3066": {
+"dark": true
+},
 "espn-3071": {
 "dark": false
 },
 "espn-3081": {
+"dark": false
+},
+"espn-3092": {
 "dark": false
 },
 "espn-3106": {
@@ -713,6 +785,9 @@
 "espn-332": {
 "dark": false
 },
+"espn-340": {
+"dark": false
+},
 "espn-341": {
 "dark": false
 },
@@ -724,6 +799,9 @@
 },
 "espn-366": {
 "dark": true
+},
+"espn-368": {
+"dark": false
 },
 "espn-374": {
 "dark": true
@@ -764,6 +842,9 @@
 "espn-455": {
 "dark": false
 },
+"espn-49": {
+"dark": false
+},
 "espn-509": {
 "dark": false
 },
@@ -787,6 +868,9 @@
 },
 "espn-80": {
 "dark": true
+},
+"espn-81": {
+"dark": false
 },
 "evansville-purple-aces": {
 "dark": false
