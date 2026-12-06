@@ -3997,12 +3997,13 @@
    "sel": "home",
    "sport": "ncaab",
    "start": "2026-12-06T17:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.8696
   },
   "ncaab|401909528|1h|ats|home": {
    "against": 0,
@@ -4670,6 +4671,12 @@
    "agree": 4,
    "align": "Aligned",
    "away": "southeast-missouri-state-redhawks",
+   "close": {
+    "line": 160.5,
+    "price": -110
+   },
+   "clv": -0.0111,
+   "clv_line": -2.0,
    "date": "2026-12-06",
    "evidence": [
     "E4",
@@ -4822,6 +4829,12 @@
    "agree": 2,
    "align": "Aligned",
    "away": "navy-midshipmen",
+   "close": {
+    "line": -8.5,
+    "price": -105
+   },
+   "clv": -0.0116,
+   "clv_line": 1.5,
    "date": "2026-12-06",
    "evidence": [
     "E1",
@@ -7252,6 +7265,12 @@
    "agree": 3,
    "align": "Mixed",
    "away": "rider-broncs",
+   "close": {
+    "line": -5.5,
+    "price": -110
+   },
+   "clv": -0.0111,
+   "clv_line": 0.0,
    "date": "2026-12-06",
    "evidence": [
     "E1",
@@ -7297,6 +7316,12 @@
    "agree": 5,
    "align": "Mixed",
    "away": "siena-saints",
+   "close": {
+    "line": 165.5,
+    "price": -110
+   },
+   "clv": -0.0154,
+   "clv_line": 3.5,
    "date": "2026-12-06",
    "evidence": [
     "E4",
@@ -7347,6 +7372,12 @@
    "agree": 4,
    "align": "Aligned",
    "away": "sacred-heart-pioneers",
+   "close": {
+    "line": 0.5,
+    "price": -120
+   },
+   "clv": 0.0803,
+   "clv_line": -2.0,
    "date": "2026-12-06",
    "evidence": [
     "E4",
