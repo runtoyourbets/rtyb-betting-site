@@ -1,27 +1,29 @@
-# RTYB handoff (Pat -> Chris, 2026-11-24)
+# RTYB handoff
 
-Run To Your Bets is moving from Pat's computer and Claude to Chris's. This file
-is for Chris and for Chris's Claude. Claude: read all of it before the first
-change, and walk Chris through "Set up a new computer" one step at a time,
+How to run and change Run To Your Bets. This file is for the owner and the
+owner's Claude. Claude: read all of it before the first
+change, and walk the owner through "Set up a new computer" one step at a time,
 checking each step before going to the next.
 
 Nothing secret is in this file (no keys, tokens or passwords). This repo is
-public, so it never will be.
+public, so it never will be. Account names, owners, providers and token
+renewal dates are in the owner's private doc "Run To Your Bets: accounts and
+owners (private)", not here (Dec 6).
 
 ## Set up a new computer
 
-Already done: Chris is an owner of the `runtoyourbets` GitHub org and a
-Super Administrator on the Cloudflare account that runs the Worker.
+Needed first: an owner of the `runtoyourbets` GitHub org and an administrator
+on the Cloudflare account that runs the Worker.
 
 1. **Git and GitHub.** Install Git (on a Mac: `xcode-select --install`).
-   Create an SSH key, add it to Chris's GitHub account (Settings > SSH and GPG
+   Create an SSH key, add it to your GitHub account (Settings > SSH and GPG
    keys), then clone:
    `git clone git@github.com:runtoyourbets/rtyb-betting-site.git`
-   Set `git config user.name` and `user.email` to Chris's.
+   Set `git config user.name` and `user.email` to yours.
 2. **Python 3.** The build and tests use only the standard library. Check
    with `python3 --version`, then from the repo folder run
    `python3 -m unittest discover -s tests` (all should pass).
-3. **Claude.** Install the Claude desktop app, sign in with Chris's paid plan,
+3. **Claude.** Install the Claude desktop app, sign in with a paid plan,
    and open the cloned folder in the Code tab. CLAUDE.md (the project rules)
    loads on its own; this file has everything else.
 4. **Node.js and wrangler** (for the Worker). Install Node.js (LTS). Then:
@@ -29,44 +31,38 @@ Super Administrator on the Cloudflare account that runs the Worker.
    Approve in the browser; if asked for an account, pick the one with the
    `rtyb-admin` Worker. Check with `npx wrangler deployments list`.
    wrangler isn't installed globally: always `npx wrangler ...`.
-5. **The Worker's GitHub token** is Chris's (done 2026-11-24): a fine-grained
-   token from cdavid1919-art, resource owner `runtoyourbets`, only the
-   `rtyb-betting-site` repo, Contents: Read and write and Actions: Read and
-   write. **It expires 2026-11-24 + 1 year = 2027-11-24** (calendar reminder
-   for 2027-11-17). To renew: generate a new one the same way, then in
-   Cloudflare open rtyb-admin > Settings > Variables and secrets >
-   GITHUB_TOKEN > edit, paste, Deploy (or `npx wrangler secret put
-   GITHUB_TOKEN`). Chris pastes it himself; Claude never sees or types a token.
-   Check: within 10-20 minutes a new Refresh run "Manually run by
-   cdavid1919-art" appears in the Actions tab, and the admin page still saves.
+5. **The Worker's GitHub token.** A fine-grained token limited to this repo
+   (Contents and Actions: Read and write), saved as the Worker's GITHUB_TOKEN.
+   Who made it and when it expires: the private accounts doc. To renew: make a
+   new one the same way, then in Cloudflare open rtyb-admin > Settings >
+   Variables and secrets > GITHUB_TOKEN > edit, paste, Deploy. The owner pastes
+   it; Claude never sees or types a token. Check: within 10-20 minutes a
+   Refresh run started by workflow_dispatch appears in the Actions tab, and
+   the admin page still saves.
 6. **Optional: the API accounts.** The repo secrets keep working as they are.
    Nobody can read them back, so a replacement key has to come from the
-   account that made it. If Chris wants them in his name, he opens his own
-   account, creates a key and replaces the secret (repo Settings > Secrets
-   and variables > Actions), then deletes the old key there.
+   account that made it: create a new key there, replace the secret (repo
+   Settings > Secrets and variables > Actions), then delete the old key.
 
 ## What runs where
 
-| Piece | Where | Owner today |
-|---|---|---|
-| Code, data, built pages | GitHub `runtoyourbets/rtyb-betting-site`, served by GitHub Pages | org (Chris; Pat removed 2026-12-05) |
-| Refresh (fetch, grade, build, publish) | `.github/workflows/refresh.yml`, every 10 minutes | org |
-| 10-minute timer | Cron Trigger on the Cloudflare Worker `rtyb-admin` (GitHub's own cron skips hours) | Chris's Cloudflare account (moved from Pat's 2026-12-03, the old copy deleted 2026-12-05; deployed from the dashboard, cron set under Settings > Trigger events) |
-| Admin page | `/ops-n2viaz/` on the site (moved off /admin/ Dec 4; unlisted, 3 wrong passwords = 15-min lockout), talks to `https://rtyb-admin.cdavid1919.workers.dev` | same |
-| Preview drafting | `.github/workflows/draft.yml`, started by the admin's Draft buttons | org |
-| Odds API backfill | `.github/workflows/oddsapi.yml`, manual only (Run workflow) | org |
-| Domain runtoyourbets.com | Porkbun | Chris |
-| Contact email info@runtoyourbets.com | Porkbun email forwarding (MX records) | Chris |
-| Newsletter "Running Tab" | Beehiiv (double opt-in; form IDs in `scripts/signup.py` `FORMS`) | Chris |
-| Analytics | Cloudflare Web Analytics, snippet in `content/analytics.html` | Cloudflare account |
+| Piece | Where |
+|---|---|
+| Code, data, built pages | GitHub `runtoyourbets/rtyb-betting-site`, served by GitHub Pages |
+| Refresh (fetch, grade, build, publish) | `.github/workflows/refresh.yml`, every 10 minutes |
+| 10-minute timer | Cron Trigger on the Cloudflare Worker `rtyb-admin` (GitHub's own cron skips hours); cron set under Settings > Trigger events |
+| Admin page | unlisted path on the site (3 wrong passwords = 15-min lockout), talks to the `rtyb-admin` Worker |
+| Preview drafting | `.github/workflows/draft.yml`, started by the admin's Draft buttons |
+| Odds API backfill | `.github/workflows/oddsapi.yml`, manual only (Run workflow) |
+| Domain, contact email, newsletter (Beehiiv; form IDs in `scripts/signup.py` `FORMS`) | owner's accounts: see the private doc |
+| Analytics | Cloudflare Web Analytics, snippet in `content/analytics.html` |
 
-**Secrets.** GitHub Actions: `ODDS_API_KEY` (The Odds API), `UNABATED_API_KEY`
-(Unabated, through Chris's Gambly account), `ANTHROPIC_API_KEY` (Chris's
-Anthropic Console account, $25/month limit). Worker: `GITHUB_TOKEN`, `ADMIN_SECRET` (the
-admin page password), `ANTHROPIC_API_KEY`, `SUPABASE_SECRET_KEY` and `STRIPE_SECRET_KEY`
-(members and Premium, Dec 2026). Never print, log or commit any of
-them, never put a URL with a key in a committed file, and never paste one into
-a Claude chat: set them in the GitHub or Cloudflare screens directly.
+**Secrets.** GitHub Actions: `ODDS_API_KEY`, `UNABATED_API_KEY`,
+`ANTHROPIC_API_KEY`. Worker: `GITHUB_TOKEN`, `ADMIN_SECRET` (the admin page
+password), `ANTHROPIC_API_KEY`, `SUPABASE_SECRET_KEY` and `STRIPE_SECRET_KEY`.
+Which account each comes from: the private doc. Never print, log or commit any
+of them, never put a URL with a key in a committed file, and never paste one
+into a Claude chat: set them in the GitHub or Cloudflare screens directly.
 
 ## How Claude works on this repo
 
@@ -89,7 +85,8 @@ These are the habits that kept the live site from breaking. Keep them.
 - **Test against fresh data.** A change that passes on committed data can
   still crash on tonight's games (it happened: an 18-hour outage). The data
   tests also gate the refresh's publish, so a bad line stops scores.
-- **After changing `worker/`**, redeploy: `cd worker && npx wrangler deploy`.
+- **After changing `worker/`**, redeploy: `cd worker && npx wrangler deploy`
+  (or paste the file into the Cloudflare editor and Deploy).
   Until then new admin routes answer "Unknown endpoint".
 - **Every sport, every time.** CLAUDE.md's sport-family and naming rules apply
   to every change, hidden sports included.
@@ -134,18 +131,14 @@ These are the habits that kept the live site from breaking. Keep them.
   Unabated fetcher, `oddsapi.WHOLE_NAMES`) when the admin lists unmatched
   games.
 - **Sportsbook logos:** books without a logo file show a name tile until
-  Chris sends the files.
+  the owner sends the files.
 
 ## Where things stand (2026-11-25)
 
-- Launch: TBD (after Chris's work list; the domain switch is the go-live
-  step, not before). Every in-season sport is on (NHL, NBA,
+- Launch: done (runtoyourbets.com). Every in-season sport is on (NHL, NBA,
   NCAAB, NFL, NCAAF), driven by `sports.LAUNCHED`; MLB and WNBA are off-season
   and render last season.
 - Still to do before launch:
-  - Point runtoyourbets.com at GitHub Pages: Chris adds the DNS records and
-    removes Porkbun's parking and forwarding records, keeping the email MX
-    records. Then the site-wide audit (Chris's prompt 19).
   - The Cloudflare Web Analytics snippet in `content/analytics.html`.
   - `sports.PICKS_LIVE` is False (Picks pages unlinked and noindexed).
 - Known open items:
