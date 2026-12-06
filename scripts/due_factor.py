@@ -284,7 +284,7 @@ def season_counts(sp, doc, games):
 def build(sp):
     """The due.json document."""
     seasons = []
-    for doc, cur in docs(sp):
+    for doc, cur in docs(sp, every=True):   # every kept season (Dec 6: 2024-25 too)
         games = finals(doc, sp)
         if not games:
             continue
