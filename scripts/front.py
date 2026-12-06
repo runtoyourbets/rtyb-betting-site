@@ -328,8 +328,8 @@ def result_rows(sport, games, k):
     if full:
         pass
     elif sport.key == 'nhl':
-        hm, fv = Row('Home teams', ties=True), Row('Favorites', ties=True)
-        ov, bt = Row('O/U: Over 1.5', no_tie=True), Row('BTTS Yes', no_tie=True)
+        hm, fv = Row('Home (ML)', ties=True), Row('Favorites (ML)', ties=True)
+        ov, bt = Row('O/U 1.5', no_tie=True), Row('BTTS Yes', no_tie=True)
         m3 = Row('Tie · 3-Way (period tied)', no_tie=True, always=True)
         rows = [hm, fv, ov, bt, m3]
         for g in games:
@@ -348,8 +348,8 @@ def result_rows(sport, games, k):
             if r.get('su') and r['su'] != 'NA':
                 m3.add('W' if r['su'] in ('T', 'P') else 'L', u_at(u, 'ml3', 2))
     elif sport.doc.get('sportType') == 'baseball':
-        bh, bf = Row('Home teams (F5 moneyline)', ties=True), Row('Favorites (F5)', ties=True)
-        yr, fo = Row('YRFI', no_tie=True), Row('F5 O/U: Over')
+        bh, bf = Row('Home (F5 ML)', ties=True), Row('Favorites (F5 ML)', ties=True)
+        yr, fo = Row('YRFI', no_tie=True), Row('F5 O/U')
         rows = [bh, bf, yr, fo]
         for g in games:
             r, ri = done(g, 'f5'), done(g, '1i')
@@ -367,10 +367,10 @@ def result_rows(sport, games, k):
     if full or not (sport.key == 'nhl' or sport.doc.get('sportType') == 'baseball'):
         seg = next((s for s in sport.segments if s['key'] == k), {})
         ml = 'ML' in (seg.get('markets') or ['ML']) and sport.key not in sports.COLLEGE   # college: no moneyline here
-        sh = Row('Home teams (moneyline)') if ml else None
-        sf = Row('Favorites (moneyline)') if ml else None
-        spread = {'nhl': 'puck line', 'mlb': 'run line'}.get(sport.key, 'spread')
-        sa, so = Row(f'Favorites ({spread})'), Row('O/U: Over')
+        sh = Row('Home (ML)') if ml else None   # short labels (Chris, Dec 6)
+        sf = Row('Favorites (ML)') if ml else None
+        spread = {'nhl': 'Puck Line', 'mlb': 'Run Line'}.get(sport.key, 'ATS')
+        sa, so = Row(f'Favorites ({spread})'), Row('O/U')
         rows = [x for x in (sh, sf, sa, so) if x]
         for g in games:
             r = done(g, k)

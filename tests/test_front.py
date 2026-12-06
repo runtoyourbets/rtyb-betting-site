@@ -39,7 +39,7 @@ class ResultsTest(unittest.TestCase):
     def test_records_count_only_games_with_a_line(self):
         S = FakeSport('nhl', {})
         games = [nhl_game(1, [0, 1]), nhl_game(2, [0, 2], odds=False), nhl_game(3, [0, 1], odds=False)]
-        home = next(r for r in front.result_rows(S, games, '1p') if r.label == 'Home teams')
+        home = next(r for r in front.result_rows(S, games, '1p') if r.label == 'Home (ML)')
         self.assertEqual((home.w, home.l, home.t, home.n), (1, 0, 0, 1))   # not 3-0-0 with units over 1 game
 
     def test_unlined_game_shows_nowhere(self):

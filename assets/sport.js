@@ -632,7 +632,7 @@
     function done(g, key) { var r = segRes(g, key); return g.state === 'final' && r && r.sc && !r.na ? r : null; }
     function suSide(r, home) { var x = r.su; if (!x || x === 'NA') return null; x = home ? flipRes(x) : x; return x === 'W' || x === 'L' ? x : 'T'; }
     if (D.sport === 'nhl') {
-      var hm = acc('Home teams', { ties: true }), fv = acc('Favorites', { ties: true }), ov = acc('O/U: Over 1.5', { noTie: true }),
+      var hm = acc('Home (ML)', { ties: true }), fv = acc('Favorites (ML)', { ties: true }), ov = acc('O/U 1.5', { noTie: true }),
           bt = acc('BTTS Yes', { noTie: true }), m3 = acc('3-way ML (home team)', { noTie: true, always: true });
       games.forEach(function(g) {
         var r = done(g, '1p'); if (!r) return;
@@ -645,7 +645,7 @@
         if (r.su && r.su !== 'NA') add(m3, r.su === 'L' ? 'W' : 'L', u.ml3 ? u.ml3[1] : null);
       });
     } else if (D.sportType === 'baseball') {
-      var bh = acc('Home teams (F5 moneyline)', { ties: true }), bf = acc('Favorites (F5)', { ties: true }), yr = acc('YRFI', { noTie: true }), fo = acc('F5 O/U: Over', {});
+      var bh = acc('Home (F5 ML)', { ties: true }), bf = acc('Favorites (F5 ML)', { ties: true }), yr = acc('YRFI', { noTie: true }), fo = acc('F5 O/U', {});
       games.forEach(function(g) {
         var r = done(g, 'f5'), ri = done(g, '1i');
         if (ri && (ri.rfi === 'Y' || ri.rfi === 'N')) add(yr, ri.rfi === 'Y' ? 'W' : 'L', ri.u && ri.u.rfi ? ri.u.rfi[0] : null);
@@ -658,8 +658,8 @@
       });
     } else {
       var ml = hasMl(k);
-      var sh = ml ? acc('Home teams (moneyline)', {}) : null, sf = ml ? acc('Favorites (moneyline)', {}) : null,
-          sa = acc('Favorites (spread)', {}), so = acc('O/U: Over', {});
+      var sh = ml ? acc('Home (ML)', {}) : null, sf = ml ? acc('Favorites (ML)', {}) : null,   // short labels (Chris, Dec 6)
+          sa = acc('Favorites (' + ({ nhl: 'Puck Line', mlb: 'Run Line' }[D.sport] || 'ATS') + ')', {}), so = acc('O/U', {});
       games.forEach(function(g) {
         var r = done(g, k); if (!r) return;
         var u = r.u || {}, o = segOdds(g, k) || {};
