@@ -3,6 +3,7 @@ path: "/nfl/"
 title: "NFL First Quarter & First Half Betting Week {{week}} | Run To Your Bets"
 description: "NFL first quarter and first half betting this week: Matchup of the Day, streaks, trends and the best spread, total and moneyline price at every sportsbook."
 description_offseason: "NFL first quarter and first half betting: last season's records, trends and team pages. Next season starts {{season_start}}."
+intro: "Early bets settle fast. Run to yours with the numbers: NFL first quarter and first half odds, stats, trends, streaks and picks for every game, and much more."
 ---
 ## Run To Your Bets NFL First Quarter & First Half Betting
 

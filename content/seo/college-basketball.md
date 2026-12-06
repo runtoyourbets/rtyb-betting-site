@@ -3,6 +3,7 @@ path: "/college-basketball/"
 title: "College Basketball First Half Betting Today | Run To Your Bets"
 description: "College Basketball first half betting today: Matchup of the Day, streaks, trends and the best spread, total and moneyline price at every sportsbook."
 description_offseason: "College Basketball first half betting: last season's records, trends and team pages. Next season starts {{season_start}}."
+intro: "Early bets settle fast. Run to yours with the numbers: College Basketball first half odds, stats, trends, streaks and picks for every game, and much more."
 ---
 ## Run To Your Bets College Basketball First Half Betting
 

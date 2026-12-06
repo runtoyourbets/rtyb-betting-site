@@ -3,6 +3,7 @@ path: "/mlb/"
 title: "MLB First Inning & First Five Betting Today | Run To Your Bets"
 description: "MLB first inning and first five betting today: Matchup of the Day, streaks to watch, trends and the best price at every sportsbook."
 description_offseason: "MLB first inning and first five betting: last season's records, trends and team pages. Next season starts {{season_start}}."
+intro: "Early bets settle fast. Run to yours with the numbers: MLB first inning and first five odds, stats, trends, streaks and picks for every game, and much more."
 ---
 ## Run To Your Bets MLB First Inning & First Five Betting
 

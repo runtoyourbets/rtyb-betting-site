@@ -3,6 +3,7 @@ path: "/nhl/"
 title: "NHL First Period Betting Today | Run To Your Bets"
 description: "NHL first period betting today: Matchup of the Day, streaks, trends and the best moneyline, Over/Under 1.5, BTTS and 3-way price at every sportsbook."
 description_offseason: "NHL first period betting: last season's records, trends and team pages. Next season starts {{season_start}}."
+intro: "Early bets settle fast. Run to yours with the numbers: NHL first period odds, stats, trends, streaks and picks for every game, and much more."
 ---
 ## Run To Your Bets NHL First Period Betting
 

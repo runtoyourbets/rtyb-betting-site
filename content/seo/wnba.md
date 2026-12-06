@@ -3,6 +3,7 @@ path: "/wnba/"
 title: "WNBA First Quarter & First Half Betting Today | Run To Your Bets"
 description: "WNBA first quarter and first half betting today: Matchup of the Day, streaks, trends and the best spread, total and moneyline price at every sportsbook."
 description_offseason: "WNBA first quarter and first half betting: last season's records, trends and team pages. Next season starts {{season_start}}."
+intro: "Early bets settle fast. Run to yours with the numbers: WNBA first quarter and first half odds, stats, trends, streaks and picks for every game, and much more."
 ---
 ## Run To Your Bets WNBA First Quarter & First Half Betting
 
