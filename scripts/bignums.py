@@ -280,6 +280,9 @@ def odds_href(sport, r, k, root):
 
 def teams_html(sport, r, root, big=False):
     g, size = r['game'], 40 if big else 20
+    if r.get('key') == 'tt' and r.get('fav'):   # a team total is one team's number: its logo and code only (Chris, Dec 6)
+        s = r['fav']
+        return f'<span class="bn-teams">{sport.link(g[s], f"{sport.badge(g[s], size, root)}<span>{esc(sport.code(g[s]))}</span>", root, "bn-team bn-fav")}</span>'
     out = []
     for s in ('away', 'home'):
         code = esc(sport.code(g[s]))
