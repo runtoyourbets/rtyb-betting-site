@@ -5799,6 +5799,36 @@
       (list.length ? '<div class="sk-list sk-wgrid">' + rows + '</div>' + (total > list.length ? '<button type="button" class="sk-more" data-sk-step="rn">More</button>' : '')
         : '<p class="tp-none">' + (SKF.sort === 'next' ? 'No streaks for teams waiting on their next game.' : 'No streaks of ' + (SK.min_run || 3) + ' or more for these picks.') + '</p>') + '</div>';
   }
+  // Rollover Tracker (Chris, Dec 6): $10 on the bet that keeps a run going,
+  // every game of it, at the real closing prices (streaks.py rolls). Who's on
+  // a roll tonight (the day's teams first), the season's best rolls, and
+  // where rolls died this week. The Streaks pills filter it like the rest.
+  function skMoney(x) {
+    var r = x >= 100 ? Math.round(x) : Math.round(x * 100) / 100;
+    return '$' + r.toLocaleString('en-US', { minimumFractionDigits: x >= 100 ? 0 : 2, maximumFractionDigits: x >= 100 ? 0 : 2 });
+  }
+  function skRolls() {
+    var R = SK.rolls;
+    if (!R || !(R.running || []).length && !(R.best || []).length) return '';
+    var stake = '$' + (R.stake || 10), today = (SK.tonight || {}).day || SK.today, nxt = SK.next || {}, playing = {};
+    ((SK.tonight || {}).playing || []).forEach(function(t) { playing[t] = 1; });
+    function ok(r) { return skMatch(Object.assign({ v: 'all' }, r)); }
+    var on = (R.running || []).filter(ok), tonight = on.filter(function(r) { return playing[r.t]; });
+    var list = (tonight.length ? tonight : on).slice(0, 10);
+    var body = list.length ? '<div class="sk-list">' + list.map(function(r) {
+      return skLine(r, stake + ' rolled is ' + skMoney(r.amt) + (playing[r.t] || nxt[r.t] ? ' · ' + skNextTxt(r.t, nxt[r.t], today) : ''));
+    }).join('') + '</div>' : '<p class="tp-none">No rolls of 3 or more for these picks.</p>';
+    var best = (R.best || []).filter(ok).slice(0, 5).map(function(r) {
+      return skLine(r, stake + ' rolled to ' + skMoney(r.amt) + ' · ' + skDayLabel(r.a) + ' to ' + skDayLabel(r.b) + (r.alive ? ' · still going' : ''));
+    }).join('');
+    var died = (R.died || []).filter(ok).slice(0, 5).map(function(r) {
+      return skLine(r, 'Died at ' + skMoney(r.amt) + ' · ' + tcode(r.opp) + ', ' + skDayLabel(r.day));
+    }).join('');
+    var note = '<p class="tp-none">' + stake + ' on the bet that keeps the run going, every winning ticket rolled into the next game, at the real closing prices.</p>';
+    return skHead(SK.weekly ? 'Who&rsquo;s on a Roll This Week?' : 'Who&rsquo;s on a Roll Tonight?') + '<div class="st-card sk-card sk-plain">' + body + note + '</div>' +
+      (best ? skHead('Best Rolls This Season') + '<div class="st-card sk-card sk-plain"><div class="sk-list">' + best + '</div></div>' : '') +
+      (died ? skHead('Where Rolls Died') + '<div class="st-card sk-card sk-plain"><div class="sk-list">' + died + '</div></div>' : '');
+  }
   // the seasons with any record (a season with none loses its pill)
   function skSeasons() { return SK.records.filter(function(x) { return Object.keys(x.list || {}).length; }); }
   // Season's Longest (Chris, Nov 30): the season's longest runs, ended or
@@ -5922,7 +5952,7 @@
     var top = SK_MULTI ? '' : skTop();
     var bar = SK.cur && !SK_MULTI ? skBarHtml() : null;
     app.innerHTML = SK.cur ? (bar ? bar.html : '') + head + (top ? skHead('Top Streaks of the ' + (SK.weekly ? 'Week' : 'Day')) + top : '') + (SK_MULTI ? '' : skHead('Streaks to Watch')) + ctrl +
-      skTonight() + skRunning() + skRecords()
+      skTonight() + skRunning() + skRolls() + skRecords()
       : ctrl + skRecords();
     wireConf(app, function() { SKF.more = false; SKF.watchMore = false; drawStreaks(); });
     wireSkBar(bar);

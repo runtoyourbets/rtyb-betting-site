@@ -341,6 +341,74 @@ def season_doc(sp, doc, cur, today, league=None):
     return {'running': running, 'ended': {'label': label, 'list': ended}, 'records': recs, 'seqs': seqs}
 
 
+# ------------------------------------------------------------ rollovers
+# Rollover Tracker (Chris, Dec 6; the Product Road Map's "Now"): $10 on the
+# bet that keeps a team's run going, every game of the run, at the real
+# closing prices (each game's units: a win at -110 pays 0.9091 per unit).
+ROLL_STAKE = 10
+ROLL_MIN = 3        # a run of 3+ games
+ROLL_TOP = 10
+ROLL_DIED_DAYS = 7  # Where rolls died: runs of 4+ that ended this past week
+ROLL_DIED_MIN = 4
+
+
+def roll_units(m, x, side, kd):
+    """The units the run's bet paid on this game (it hit), or None (no price)."""
+    u = x.get('u') or {}
+    i = 1 if side == 'home' else 0
+
+    def at(key, j):
+        v = u.get(key)
+        return v[j] if v and len(v) > j and isinstance(v[j], (int, float)) else None
+    if m == 'su':
+        return at('su', i if kd == 'W' else 1 - i)
+    if m == 'ats':
+        return at('ats', i if kd == 'W' else 1 - i)
+    if m == 'tot':
+        return at('tot', 0 if kd == 'O' else 1)
+    if m == 'tt':
+        return at('tt', 2 * i + (0 if kd == 'O' else 1))
+    if m in ('btts', 'rfi'):
+        return at(m, 0 if kd == 'Y' else 1)
+    if m == 'tie':
+        return at('ml3', 2) if kd == 'Y' else None
+    return None
+
+
+def rolls(sp, seqs, today):
+    """{running, best, died}: every run of ROLL_MIN+ whose every game has a price.
+    Each: {t, k, m, kd, n, amt ($10 rolled), a, b (first / last day), alive};
+    died adds {day, opp, gid} of the game that ended it."""
+    out, cut = [], (date.fromisoformat(today) - timedelta(days=ROLL_DIED_DAYS)).isoformat()
+    died = []
+    for (t, k, m, v), seq in seqs.items():
+        if v != 'all':
+            continue
+        for r in runs(seq):
+            if r['n'] < ROLL_MIN:
+                continue
+            amt, ok = float(ROLL_STAKE), True
+            for val, d, g, side in seq[r['i'] - r['n'] + 1: r['i'] + 1]:
+                x = seg_result(g, k) or {}
+                un = roll_units(m, x, side, val)
+                if un is None:
+                    ok = False
+                    break
+                amt *= 1 + un
+            if not ok:
+                continue
+            row = {'t': t, 'k': k, 'm': m, 'kd': r['kd'], 'n': r['n'], 'amt': round(amt, 2), 'a': r['a'], 'b': r['b'], 'alive': 1 if r['alive'] else 0}
+            out.append(row)
+            nxt = r['i'] + 1
+            if not r['alive'] and nxt < len(seq) and seq[nxt][1] >= cut and r['n'] >= ROLL_DIED_MIN:
+                _, d2, g2, side2 = seq[nxt]
+                died.append(dict(row, day=d2, gid=str(g2.get('id') or ''), opp=g2['home' if side2 == 'away' else 'away']))
+    return {'stake': ROLL_STAKE,
+            'running': sorted([x for x in out if x['alive']], key=lambda x: -x['amt']),
+            'best': sorted(out, key=lambda x: -x['amt'])[:ROLL_TOP],
+            'died': sorted(died, key=lambda x: (x['day'], x['amt']), reverse=True)[:ROLL_TOP]}
+
+
 def tonight(sp, doc, running, today):
     """Tonight's games (football: this week's) with a streak of 3+ (College
     Basketball 5+) on the line, else the next game day with lines ('next');
@@ -400,6 +468,7 @@ def build(sp, today=None):
         s = season_doc(sp, before(doc, upto) if upto else doc, live, today, league=(docs[0][0].get('teams') if docs else None))
         if i == 0:
             out['running'], out['ended'] = s['running'], s['ended']
+            out['rolls'] = rolls(sp, s['seqs'], (upto or today.isoformat()) if live else max((doc.get('games') or {'': 0}).keys()))
             if live:
                 out['tonight'] = tonight(sp, doc, s['running'], upto)
                 teams = {x['t'] for x in s['running']}

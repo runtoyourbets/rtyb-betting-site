@@ -238,3 +238,24 @@ class PhoneWidthTest(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class Rollovers(unittest.TestCase):
+    """Rollover Tracker (Dec 6): $10 rolled through every game of a run at the real prices."""
+
+    def test_a_run_rolls_at_each_games_price(self):
+        import streaks
+        def game(i, ats_u, side='away'):
+            return {'id': i, 'away': 'a' if side == 'away' else 'b', 'home': 'b' if side == 'away' else 'a',
+                    'res': {'1q': {'sc': [10, 8], 'ats': 'W', 'u': {'ats': [ats_u, -1.0]}}}}
+        seq = [('W', f'2026-12-0{i}', game(i, u), 'away') for i, u in ((1, 1.0), (2, 0.5), (3, 0.9091))]
+        r = streaks.rolls({'key': 'nba'}, {('a', '1q', 'ats', 'all'): seq}, '2026-12-04')
+        self.assertEqual(len(r['running']), 1)
+        self.assertAlmostEqual(r['running'][0]['amt'], round(10 * 2.0 * 1.5 * 1.9091, 2))
+
+    def test_a_loss_run_rolls_on_the_opponent(self):
+        import streaks
+        x = {'u': {'ats': [-1.0, 0.8], 'tt': [0.5, -1.0, -1.0, 0.9]}}
+        self.assertEqual(streaks.roll_units('ats', x, 'away', 'L'), 0.8)
+        self.assertEqual(streaks.roll_units('tt', x, 'home', 'U'), 0.9)
+        self.assertIsNone(streaks.roll_units('tie', x, 'away', 'N'))
