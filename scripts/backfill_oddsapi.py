@@ -314,6 +314,7 @@ class Run:
         self.files = {}
         self.report = {}
         self.day_games = {}   # (sport, date): every game of ours that day
+        self.days = {}   # (sport, date): the live feed's day file (history/{sport}/{date}.json), for --tt-opens
         A.BUDGET = max_credits
 
     def out_of_time(self):
@@ -328,9 +329,17 @@ class Run:
     def done(self, sport, season):
         return self.state.setdefault(sport, {}).setdefault(str(season), {})
 
+    def day(self, sport, date):
+        k = (sport, date)
+        if k not in self.days:
+            self.days[k] = read_json(os.path.join(HIST_DIR, sport, f'{date}.json'), {'games': {}})
+        return self.days[k]
+
     def save(self, push=False):
         for (sport, season), doc in self.files.items():
             write_json(os.path.join(HIST_DIR, sport, f'{season}.json'), doc)
+        for (sport, date), doc in self.days.items():
+            write_json(os.path.join(HIST_DIR, sport, f'{date}.json'), doc)
         write_json(STATE, self.state)
         if self.report:
             write_json(REPORT, {'generated': datetime.now(timezone.utc).isoformat(timespec='seconds'),
@@ -953,6 +962,138 @@ def team_totals_run(run, sports_, whiches):
     return 0
 
 
+# ------------------------------------------------------------ team total opens
+# --tt-opens (Chris, Dec 6): the Open column for team totals on past games.
+# The team-totals backfill saved the line 5 minutes before the start; the
+# opening line is the earliest snapshot that has the market. Each game is asked
+# at these hours before its start, earliest first; a segment takes the first
+# snapshot that has it, and only the segments still missing are asked again.
+# NBA / NHL / WNBA / MLB post the day before or the morning of; NFL / college
+# football early in the week. Rows go to the day file's `open` (the same place
+# the live pull's opens go), so the Odds page's Open column and the matchup
+# pages read them with no other change.
+OPEN_AT = {'nba': (30, 12, 4), 'wnba': (30, 12, 4), 'nhl': (30, 12, 4), 'mlb': (30, 12, 4),
+           'nfl': (144, 72, 24, 6), 'ncaaf': (144, 72, 24, 6)}
+
+
+def opens_pending(run, sport, which):
+    """(season, {date: [game]}): finished games with a team total saved in some
+    segment and no team total open in that segment, not tried yet."""
+    seasons = seasons_for(sport)
+    if sport not in A.TT or which not in seasons:
+        return None, {}
+    season, games = seasons[which]
+    today = datetime.now(A.ET).date().isoformat()
+    hist = run.hist(sport, season)['games']
+    done = run.state.setdefault('tt_opens', {}).setdefault(sport, {}).setdefault(str(season), {})
+    days = {}
+    for g in games:
+        key = f"{g['date']}|{g['away']}|{g['home']}"
+        if g['date'] >= today or done.get(key):
+            continue
+        segs = (hist.get(key) or {}).get('segments') or {}
+        day = run.day(sport, g['date'])['games'].get(f"{g['away']}|{g['home']}") or {}
+        live = (day.get('close') or {})
+        want = [x for x in A.TT[sport] if ('tt' in (segs.get(x) or {}) or 'tt' in (live.get(x) or {}))
+                and 'tt' not in ((day.get('open') or {}).get(x) or {})]
+        if want:
+            days.setdefault(g['date'], []).append(dict(g, want=want))
+    return season, days
+
+
+def opens_estimate(days, sport):
+    """Most credits: a day's events, then every rung for every missing segment."""
+    return len(days) + 10 * len(OPEN_AT[sport]) * sum(len(g['want']) for v in days.values() for g in v)
+
+
+def opens_day(run, sport, season, day, games, rep):
+    start = datetime.fromisoformat(day).replace(tzinfo=A.ET)
+    snap = A.historical_events(sport, datetime.fromisoformat(day).replace(hour=14, tzinfo=timezone.utc),
+                               start, start + timedelta(days=1)) or {}
+    pairs, _ = A.match(sport, snap.get('data') or [], games)
+    done = run.state['tt_opens'][sport][str(season)]
+    matched = {f"{g['date']}|{g['away']}|{g['home']}" for _, g, _ in pairs}
+    for g in games:
+        key = f"{g['date']}|{g['away']}|{g['home']}"
+        if key not in matched:
+            rep['unmatched'].append(key)   # not marked: tried again next run
+    doc = run.day(sport, day)
+    for e, g, flipped in pairs:
+        key = f"{g['date']}|{g['away']}|{g['home']}"
+        away_name, home_name = (e['home_team'], e['away_team']) if flipped else (e['away_team'], e['home_team'])
+        t0 = A.parse(e['commence_time'])
+        if sport in INDOOR:
+            ours = A.parse(g.get('start'))
+            if ours and not A.tbd(ours) and ours < t0:
+                t0 = ours
+        want, got = list(g['want']), {}
+        for hours in OPEN_AT[sport]:
+            if not want:
+                break
+            keys = [(seg, 'tt', A.TT[sport][seg]) for seg in want]
+            resp = A.historical_event_odds(sport, e['id'], t0 - timedelta(hours=hours), [k for _, _, k in keys]) or {}
+            if not resp.get('timestamp') or not (A.parse(resp['timestamp']) < t0):
+                continue
+            _, books = closing(sport, (resp.get('data') or {}).get('bookmakers'), keys, away_name, home_name)
+            for seg in list(want):
+                if (books.get(seg) or {}).get('tt'):
+                    got[seg] = (books[seg]['tt'], resp['timestamp'])
+                    want.remove(seg)
+        if not got:
+            done[key] = 'no line'
+            rep['no_line'] += 1
+            continue
+        row = doc['games'].setdefault(f"{g['away']}|{g['home']}", {'away': g['away'], 'home': g['home'], 'start': g.get('start')})
+        for seg, (rows, ts) in got.items():
+            row.setdefault('open', {}).setdefault(seg, {})['tt'] = rows
+            row.setdefault('tt_open_at', {})[seg] = ts
+            rep['filled'][seg] = rep['filled'].get(seg, 0) + 1
+        done[key] = 'filled' if not want else 'partial'
+        rep['saved'] += 1
+
+
+def opens_run(run, sports_, whiches):
+    """--tt-opens: the plan, its estimate before the first paid call, then the run."""
+    plan = [(s, w) for w in whiches for s in TT_ORDER if s in sports_]
+    total = 0
+    for s, w in plan:
+        season, days = opens_pending(run, s, w)
+        est = opens_estimate(days, s) if days else 0
+        total += est
+        print(f"estimate {s} {w} season ({season}) team total opens: {sum(len(v) for v in days.values())} games on "
+              f"{len(days)} days, at most {est:,} credits (usually about a third: most opens come from the first ask)")
+    print(f'estimate total: at most {total:,} credits (this run stops at {A.BUDGET:,})')
+    if total > MAX_ESTIMATE:
+        print(f'stopped: the estimate is over {MAX_ESTIMATE:,}')
+        return 1
+    try:
+        for s, w in plan:
+            season, days = opens_pending(run, s, w)
+            rep = {'sport': s, 'season': season, 'segment': 'tt open', 'games_todo': sum(len(v) for v in days.values()),
+                   'saved': 0, 'no_line': 0, 'unmatched': [], 'filled': {}, 'credits': 0}
+            run.report[(s, w, 'tt_open')] = rep
+            used0 = A.used()
+            for day in sorted(days, reverse=True):
+                if run.out_of_time():
+                    rep['stopped'] = 'time limit (5h30m); the next run resumes'
+                    break
+                opens_day(run, s, season, day, days[day], rep)
+                rep['credits'] = A.used() - used0
+                run.save()
+                run.maybe_commit()
+            print(f"{s} {season} team total opens: {rep['games_todo']} to do, {rep['saved']} saved {rep['filled']}, "
+                  f"{rep['no_line']} no line, {len(rep['unmatched'])} unmatched, {rep['credits']:,} credits"
+                  + (f" ({rep['stopped']})" if rep.get('stopped') else ''))
+            if run.out_of_time():
+                break
+    except (A.BudgetExceeded, A.BelowFloor) as e:
+        print(f'stopped: {e}')
+    finally:
+        run.save(push=True)
+    print(f'backfill: {A.used():,} credits used this run, {A.remaining() if A.remaining() is not None else "?"} remaining')
+    return 0
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument('--sport', default='all')
@@ -970,6 +1111,9 @@ def main(argv=None):
                     help='the 2nd half lines (NHL: the full game after the 1st) of past games, at the typical time to the break')
     ap.add_argument('--team-totals', action='store_true',
                     help='each team\'s total (A.TT segments) of past games, 5 minutes before the start')
+    ap.add_argument('--tt-opens', action='store_true',
+                    help='team total opening lines of past games (the earliest snapshot that has them); '
+                         'with --team-totals, the closing lines first')
     ap.add_argument('--alt-lines', action='store_true',
                     help='drop the saved alternate spread / total rows and pick those lines again (no API calls)')
     args = ap.parse_args(argv)
@@ -982,8 +1126,14 @@ def main(argv=None):
         return 0
     whiches = ['this', 'last'] if args.season == 'both' else [args.season]
     run = Run(args.max_credits, args.commit)
+    tt_sports = TT_ORDER if args.sport == 'all' else args.sport.split(',')
+    if args.team_totals and args.tt_opens:
+        team_totals_run(run, tt_sports, whiches)
+        return opens_run(run, tt_sports, whiches)
+    if args.tt_opens:
+        return opens_run(run, tt_sports, whiches)
     if args.team_totals:
-        return team_totals_run(run, TT_ORDER if args.sport == 'all' else args.sport.split(','), whiches)
+        return team_totals_run(run, tt_sports, whiches)
     if args.second_half:
         return second_half(run, BREAK_ORDER if args.sport == 'all' else [args.sport], whiches)
     if args.regrade:

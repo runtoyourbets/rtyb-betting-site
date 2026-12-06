@@ -103,3 +103,41 @@ class TeamTotalsTest(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class TeamTotalOpens(unittest.TestCase):
+    """--tt-opens (Dec 6): the earliest snapshot with each segment's team total goes to the day file's open."""
+
+    def test_first_snapshot_with_the_market_wins(self):
+        import sys, os, tempfile
+        sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'scripts'))
+        import backfill_oddsapi as B
+        import oddsapi as A
+        run = B.Run(1000, False)
+        run.state = {'tt_opens': {'nba': {'2027': {}}}}
+        run.days[('nba', '2026-12-04')] = {'games': {}}
+        g = {'date': '2026-12-04', 'away': 'phi', 'home': 'atl', 'start': '2026-12-05T00:00Z', 'want': ['1q', 'game']}
+        calls = []
+
+        def odds(sport, eid, at, markets, books=None):
+            calls.append(markets)
+            if len(calls) == 1:   # the earliest ask: only the full game is posted
+                markets = [m for m in markets if m == 'team_totals']
+            return {'timestamp': A.iso(at), 'data': {'bookmakers': [{'key': 'draftkings', 'markets': [
+                {'key': m, 'outcomes': [{'name': s, 'description': t, 'point': 28.5, 'price': -110}
+                                        for t in ('X', 'Y') for s in ('Over', 'Under')]} for m in markets]}]}}
+        saved = (A.historical_events, A.match, A.historical_event_odds)
+        try:
+            A.historical_events = lambda *a, **k: {'data': [{'id': 'E', 'commence_time': g['start'], 'away_team': 'X', 'home_team': 'Y'}]}
+            A.match = lambda sport, ev, gs: ([(ev[0], gs[0], False)], [])
+            A.historical_event_odds = odds
+            rep = {'saved': 0, 'no_line': 0, 'unmatched': [], 'filled': {}}
+            B.opens_day(run, 'nba', 2027, '2026-12-04', [g], rep)
+        finally:
+            A.historical_events, A.match, A.historical_event_odds = saved
+        row = run.days[('nba', '2026-12-04')]['games']['phi|atl']
+        self.assertEqual(calls[1], ['team_totals_q1'])   # only the missing segment is asked again
+        self.assertIn('draftkings', row['open']['game']['tt'])
+        self.assertIn('draftkings', row['open']['1q']['tt'])
+        self.assertLess(row['tt_open_at']['game'], row['tt_open_at']['1q'])
+        self.assertEqual(run.state['tt_opens']['nba']['2027']['2026-12-04|phi|atl'], 'filled')
