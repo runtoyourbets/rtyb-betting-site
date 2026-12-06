@@ -275,14 +275,15 @@
    "sel": "lo",
    "sport": "nba",
    "start": "2026-12-06T03:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Rider",
     "Hot",
     "Home Cooking"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.885
   },
   "nba|401909453|game|ml|home": {
    "against": 1,
@@ -332,14 +333,15 @@
    "sel": "home",
    "sport": "nba",
    "start": "2026-12-06T03:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Rider",
     "Due",
     "Home Cooking"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nba|401910068|1h|ml|home": {
    "against": 0,
@@ -3213,6 +3215,55 @@
    ],
    "tier": "A",
    "units": -1.0
+  },
+  "nba|401937098|game|ats|away": {
+   "against": 1,
+   "agree": 4,
+   "align": "Split",
+   "away": "orl",
+   "date": "2026-12-06",
+   "evidence": [
+    "E5",
+    "E4",
+    "E1",
+    "E6"
+   ],
+   "evidence_against": [
+    "E7"
+   ],
+   "for": 5,
+   "game": "401937098",
+   "home": "cle",
+   "id": "nba|401937098|game|ats|away",
+   "line": 2.5,
+   "lines": [
+    "League: Back road underdogs 55% (108-88) +13.26u",
+    "ORL GAME ats, 3 straight W",
+    "CLE GAME ats, leans L 14 of 22"
+   ],
+   "mkt": "ats",
+   "net": 4,
+   "other": "Due: league-wide, full-game favorites have hit 30% over the last 7 days, against 47% on the season.",
+   "pick": "ORL Game Spread +2.5",
+   "posted": "2026-12-06T05:42Z",
+   "price": -115,
+   "says": [
+    "League trend: backing road underdogs is 108-88 (55%) this season.",
+    "CLE has failed to cover in 14 of 22 this season.",
+    "ORL has covered 3 straight.",
+    "CLE has covered in just 2 of 8 with less rest than the opponent."
+   ],
+   "seg": "game",
+   "sel": "away",
+   "sport": "nba",
+   "start": "2026-12-06T23:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Rider",
+    "Tired"
+   ],
+   "tier": "B"
   },
   "nba|401937101|game|ats|away": {
    "against": 0,

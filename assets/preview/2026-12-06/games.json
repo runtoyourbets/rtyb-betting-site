@@ -364,7 +364,7 @@
    },
    {
     "label": "NBA · LA Clippers at Minnesota Timberwolves · 7:00 PM ET",
-    "trends": 15,
+    "trends": 16,
     "value": "nba:401937100"
    },
    {
@@ -404,7 +404,7 @@
    },
    {
     "label": "NBA · Sacramento Kings at Denver Nuggets · 9:00 PM ET",
-    "trends": 12,
+    "trends": 13,
     "value": "nba:401937102"
    }
   ],
@@ -451,7 +451,7 @@
    },
    {
     "label": "LA Clippers at Minnesota Timberwolves · 7:00 PM ET",
-    "trends": 15,
+    "trends": 16,
     "value": "nba:401937100"
    },
    {
@@ -461,7 +461,7 @@
    },
    {
     "label": "Sacramento Kings at Denver Nuggets · 9:00 PM ET",
-    "trends": 12,
+    "trends": 13,
     "value": "nba:401937102"
    }
   ],
