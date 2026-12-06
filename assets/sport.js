@@ -4537,6 +4537,8 @@
   // the bottom says so). The controls and the header row stay pinned.
   // ?mkt= opens a market (The Big Numbers' rows link to theirs, #og-away-home: the game)
   var MKT_CUR = new URLSearchParams(location.search).get('mkt');
+  // the Team Total pill's Over | Under switch (Chris, Dec 5: one row per team, not four)
+  var TT_OU = new URLSearchParams(location.search).get('ou') === 'under' ? 'under' : 'over';
   // Odds cells clicking through to the book (Gambly links): off for now (Chris, Nov 26)
   var ODDS_LINKS = false;
   var OG_HASH = /^#og-/.test(location.hash) ? location.hash.slice(1) : null;
@@ -4678,8 +4680,8 @@
       // the rows for one market: [side key, label (null = the team on that row)]
       function sides(m, kind) {
         if (kind === 'ml3') return [['away', null], ['draw', 'Tie'], ['home', null]];
-        // team totals: each team's Over, then its Under (four rows a game)
-        if (kind === 'tt') return [['away.over', null, 'away'], ['away.under', null, 'away'], ['home.over', null, 'home'], ['home.under', null, 'home']];
+        // team totals: one row per team, the Over or the Under (the switch)
+        if (kind === 'tt') return [['away.' + TT_OU, null, 'away'], ['home.' + TT_OU, null, 'home']];
         if (kind === 'yn') return [[(YN_SIDES[m] || ['over', 'under'])[0], null, 'away'], [(YN_SIDES[m] || ['over', 'under'])[1], null, 'home']];
         return [['away', null], ['home', null]];
       }
@@ -4788,7 +4790,9 @@
         html += '<div class="ob-stick" id="obStick"><div class="sport-seg-row odds-controls">' + oddsSegBar(k, h2, !one && (weeks ? keys.indexOf(cur) < keys.indexOf(thisWeek) : cur < todayET())) +
           '<div class="seg-toggle" id="oddsMkt">' + ms.map(function(x) {
             return '<button class="seg-btn" data-mkt="' + x[1] + '" aria-pressed="' + (x[1] === MKT_CUR) + '">' + esc(pillLabel(x)) + '</button>';
-          }).join('') + '</div>' + (one ? '' : confSel()) + booksBtn(picker, sources) + '</div></div>';
+          }).join('') + '</div>' + (m === 'tt' ? '<div class="seg-toggle" id="ttOu" role="group" aria-label="Over or Under">' + ['over', 'under'].map(function(x) {
+            return '<button class="seg-btn" data-ou="' + x + '" aria-pressed="' + (x === TT_OU) + '">' + (x === 'over' ? 'Over' : 'Under') + '</button>';
+          }).join('') + '</div>' : '') + (one ? '' : confSel()) + booksBtn(picker, sources) + '</div></div>';
         var first = slate()[0];
         var segWord = k === 'game' ? 'Game' : k === '2h' ? '2nd Half' : seg(k).label;
         if (!games.length && one) html += '<p class="tp-none">No ' + esc(segWord) + ' lines for this game.</p>';
@@ -4816,6 +4820,7 @@
           var ops = box.querySelector('#pageSeg');
           if (ops) ops.onclick = function(e) { var b = e.target.closest('[data-seg]'); if (b) { setSeg(b.getAttribute('data-seg')); show(); } };
           box.querySelector('#oddsMkt').onclick = function(e) { var b = e.target.closest('[data-mkt]'); if (b) { MKT_CUR = b.getAttribute('data-mkt'); show(); } };
+          wireOu(box);
           return;
         }
         wireNoGames(go);
@@ -4835,7 +4840,18 @@
         var ps = document.getElementById('pageSeg');
         if (ps) ps.onclick = function(e) { var b = e.target.closest('[data-seg]'); if (b) { setSeg(b.getAttribute('data-seg')); show(); } };
         document.getElementById('oddsMkt').onclick = function(e) { var b = e.target.closest('[data-mkt]'); if (b) { MKT_CUR = b.getAttribute('data-mkt'); show(); } };
+        wireOu(box);
         wireConf(box, show);
+      }
+      function wireOu(root) {
+        var t = root.querySelector('#ttOu');
+        if (t) t.onclick = function(e) {
+          var b = e.target.closest('[data-ou]');
+          if (!b) return;
+          TT_OU = b.getAttribute('data-ou');
+          if (!one) { var u = new URL(location.href); if (TT_OU === 'under') u.searchParams.set('ou', 'under'); else u.searchParams.delete('ou'); history.replaceState(null, '', u); }
+          show();
+        };
       }
       function show() { load(slate()).then(draw); }
       show();

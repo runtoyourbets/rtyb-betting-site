@@ -75,7 +75,8 @@ class TeamTotalsTest(unittest.TestCase):
         js = open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'assets', 'sport.js'), encoding='utf-8').read()
         self.assertIn("tt: 'TT'", js)                       # the short name
         self.assertIn("['game', 'tt', 'Team Total', 'tt']", js)   # the Game pill's last market
-        self.assertIn("if (kind === 'tt')", js)             # four rows: each team's Over, then Under
+        self.assertIn("if (kind === 'tt') return [['away.' + TT_OU, null, 'away'], ['home.' + TT_OU, null, 'home']]", js)   # one row per team
+        self.assertIn('id="ttOu"', js)                     # the Over | Under switch
 
     def test_live_tt_from_big_books(self):
         src = open(F.__file__, encoding='utf-8').read()
