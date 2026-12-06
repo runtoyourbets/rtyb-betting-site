@@ -5803,6 +5803,7 @@
   // every game of it, at the real closing prices (streaks.py rolls). Who's on
   // a roll tonight (the day's teams first), the season's best rolls, and
   // where rolls died this week. The Streaks pills filter it like the rest.
+  var SK_ROLLS = false;   // hidden while Chris decides what rollovers become (Dec 6); streaks.json still has them
   function skMoney(x) {
     var r = x >= 100 ? Math.round(x) : Math.round(x * 100) / 100;
     return '$' + r.toLocaleString('en-US', { minimumFractionDigits: x >= 100 ? 0 : 2, maximumFractionDigits: x >= 100 ? 0 : 2 });
@@ -5952,7 +5953,7 @@
     var top = SK_MULTI ? '' : skTop();
     var bar = SK.cur && !SK_MULTI ? skBarHtml() : null;
     app.innerHTML = SK.cur ? (bar ? bar.html : '') + head + (top ? skHead('Top Streaks of the ' + (SK.weekly ? 'Week' : 'Day')) + top : '') + (SK_MULTI ? '' : skHead('Streaks to Watch')) + ctrl +
-      skTonight() + skRunning() + skRolls() + skRecords()
+      skTonight() + skRunning() + (SK_ROLLS ? skRolls() : '') + skRecords()
       : ctrl + skRecords();
     wireConf(app, function() { SKF.more = false; SKF.watchMore = false; drawStreaks(); });
     wireSkBar(bar);
