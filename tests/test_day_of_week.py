@@ -31,7 +31,7 @@ class DayOfWeekTest(unittest.TestCase):
 
     def test_the_page_draws_from_the_sport_data(self):
         js = open(os.path.join(ROOT, 'assets', 'sport.js'), encoding='utf-8').read()
-        self.assertIn("else if (SECTION === 'days') renderDays();", js)
+        self.assertIn("else if (SECTION === 'days') { renderDays(); spMount(renderDays); }", js)   # the season picker (Dec 6)
         self.assertIn("'splits', 'days', 'combos', 'edges'", js)   # NHL reads sport.json here too
 
     def test_views_groups_and_no_minimum(self):

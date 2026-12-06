@@ -648,14 +648,17 @@
       }
     },
     "season-premium": {
-      "_about": "Past seasons are Premium (Chris, Dec 2): Last season on team pages and on the early-season Hottest Trends (home and hubs).",
+      "_about": "Past seasons are Premium (Chris, Dec 2): Last season on team pages and on the early-season Hottest Trends (home and hubs). Dec 6: three seasons kept, so every past season on the team page, Stats and Teams season pickers.",
       "need": "premium",
       "pages": [
         "team",
         "home",
-        "hub"
+        "hub",
+        "stats",
+        "splits",
+        "teams"
       ],
-      "selector": "[data-tp-season=\"last\"], [data-season-pills] [data-pick=\"last\"]",
+      "selector": "[data-tp-season=\"last\"], [data-tp-season^=\"old\"], [data-season-pills] [data-pick=\"last\"], [data-sp-season]:not([data-sp-season=\"this\"])",
       "copy": {
         "guest": "seasonGuest",
         "free": "seasonPremium"

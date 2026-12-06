@@ -1300,23 +1300,34 @@
   var TP = { state: app.getAttribute('data-season') || '', year: app.getAttribute('data-season-year') || '', opening: app.getAttribute('data-opening') || '',
              champ: app.getAttribute('data-champ') || '',
              which: 'this', cur: null, prev: null, prevTried: false, log: 5, sitK: null, haCol: 0, spPrev: null };
-  function tpSeasonToggle() {
-    if (TP.state !== 'early') return '';
-    return '<div class="seg-toggle tp-season" role="group" aria-label="Season"><button class="seg-btn" data-tp-season="this" aria-pressed="' + (TP.which === 'this') + '">This season</button>' +
-      '<button class="seg-btn" data-tp-season="last" aria-pressed="' + (TP.which === 'last') + '">Last season</button></div>';
+  // Season picker (Chris, Dec 6: three seasons kept): one bar at the top of
+  // the team page, the current season and each archive (D.archives, newest
+  // first: 'last', then 'old1'...); every section redraws from that season.
+  function tpArchives() {
+    var a = D.archives || (D.history ? [{ season: D.history.season, label: D.history.label, file: D.history.file || 'history.json' }] : []);
+    return a.map(function(x, i) { return { key: i === 0 ? 'last' : 'old' + i, label: x.label, file: x.file || 'history.json' }; });
+  }
+  function tpSeasonToggle() { return ''; }   // per-section toggles gave way to the one bar (tpSeasonBar)
+  function tpSeasonBar() {
+    var arch = tpArchives();
+    if (!arch.length) return '';
+    var opts = [{ key: 'this', label: TP.year || D.seasonLabel || 'This season' }].concat(arch);
+    return '<div class="seg-toggle tp-season tp-seasonbar" role="group" aria-label="Season">' + opts.map(function(o) {
+      return '<button class="seg-btn" data-tp-season="' + o.key + '" aria-pressed="' + (TP.which === o.key) + '">' + esc(o.label) + '</button>';
+    }).join('') + '</div>';
   }
   function tpFinalNote() { return TP.state === 'off' ? '<p class="tp-final">' + esc(TP.year || D.seasonLabel || '') + ' season &middot; final</p>' : ''; }
 
   function renderTeam() {
     // Last season of a moved franchise: the old team (its slug, name and code)
-    var slug = TP.which === 'last' && (D.formerSlugs || {})[TEAM] || TEAM;
+    var slug = TP.which !== 'this' && (D.formerSlugs || {})[TEAM] || TEAM;
     if (!TP.cur) TP.cur = D.games;
     var games = teamGames(slug);
     if (!games.length && TP.which === 'this') return;   // keep the server-rendered empty sections
     var finals = games.filter(function(g) { return g.state === 'final'; });
     var graded = finals.filter(function(g) { return g.res; });
     var off = TP.state === 'off';
-    var next = off || TP.which === 'last' ? null : games.filter(function(g) { return g.state === 'pre' || g.state === 'in'; })[0];
+    var next = off || TP.which !== 'this' ? null : games.filter(function(g) { return g.state === 'pre' || g.state === 'in'; })[0];
     var last = finals[finals.length - 1];
     var all = tmMarkets();
     D.segments.forEach(function(s) { all = withTT(all, s.key); });   // Home / Away, Longest Streaks: TT too
@@ -1912,7 +1923,7 @@
     function wireSeason(root) {
       root.querySelectorAll('[data-tp-season]').forEach(function(b) { b.onclick = function() { tpUse(b.getAttribute('data-tp-season')); }; });
     }
-    app.innerHTML = nextHtml() + lastHtml() + marketsHtml() + startersHtml() + streaksHtml() + '<div id="tmLogBox"></div><div id="tpHABox"></div>' + sitHtml() +
+    app.innerHTML = tpSeasonBar() + nextHtml() + lastHtml() + marketsHtml() + startersHtml() + streaksHtml() + '<div id="tmLogBox"></div><div id="tpHABox"></div>' + sitHtml() +
       '<div class="tp-hists">' + linesHtml() + resultsHtml() + '</div>';
     drawLog();
     drawHA();
@@ -1920,10 +1931,11 @@
     wireSeason(app);
     loadOdds();
   }
-  // early season: every section switches between this season and last
-  // (history.json, the same shape); last season has no Next game
+  // the season picker: every section switches to the picked season (its
+  // archive file, the same shape, loaded once); a past season has no Next game
   function tpUse(which) {
     if (which === TP.which) return;
+    TP.seasons = TP.seasons || {};
     function go(games) {
       TP.which = which;
       D.games = games;
@@ -1931,10 +1943,12 @@
       renderTeam();
     }
     if (which === 'this') { go(TP.cur); return; }
-    if (TP.prev) { go(TP.prev); return; }
-    fetch(dataUrl(SPORT_SLUG + '/history.json')).then(function(r) { return r.ok ? r.json() : {}; }).then(function(h) {
-      if (h && h.games && !Array.isArray(h.games) && Object.keys(h.games).length) { TP.prev = h.games; go(TP.prev); }
-      else document.querySelectorAll('.tp-season').forEach(function(t) { t.insertAdjacentHTML('afterend', '<p class="tp-none">Not tracked last season.</p>'); t.remove(); });
+    if (TP.seasons[which]) { go(TP.seasons[which]); return; }
+    var a = tpArchives().filter(function(x) { return x.key === which; })[0];
+    if (!a) return;
+    fetch(dataUrl(SPORT_SLUG + '/' + a.file)).then(function(r) { return r.ok ? r.json() : {}; }).then(function(h) {
+      if (h && h.games && !Array.isArray(h.games) && Object.keys(h.games).length) { TP.seasons[which] = h.games; go(h.games); }
+      else document.querySelectorAll('.tp-season').forEach(function(t) { t.insertAdjacentHTML('afterend', '<p class="tp-none">Not tracked in ' + esc(a.label) + '.</p>'); t.remove(); });
     }).catch(function() {});
   }
   var tm = { logK: null };
@@ -2767,8 +2781,8 @@
     if (segs.length > 1) out += row('Segment', 'data-ss-seg', segs.map(function(x) { return [x.key, esc(segName(x))]; }), st.k);
     if (parts.range) {
       var weekly = weeklySport();
-      out += '<div class="st-row-range">' + row('Range', 'data-ss-tf', [['all', 'Season'], ['week', 'This week'], ['lastweek', 'Last week']].concat(hasPost() ? [['post', 'Postseason']] : []), st.tf.mode) +
-        (weekly ? '<select class="conf-select tf-week" data-ss="' + id + '" data-ss-wk aria-label="Pick a week"><option value="">Week&hellip;</option>' +
+      out += '<div class="st-row-range">' + row('Range', 'data-ss-tf', [['all', 'Season']].concat(SP.which === 'this' ? [['week', 'This week'], ['lastweek', 'Last week']] : []).concat(hasPost() ? [['post', 'Postseason']] : []), st.tf.mode) +
+        (weekly && SP.which === 'this' ? '<select class="conf-select tf-week" data-ss="' + id + '" data-ss-wk aria-label="Pick a week"><option value="">Week&hellip;</option>' +
           startedWeeks().map(function(w) { return '<option value="' + esc(w.key) + '"' + (st.tf.mode === 'wk' && st.tf.wk === w.key ? ' selected' : '') + '>' + esc(w.label) + '</option>'; }).join('') + '</select>' : '') + '</div>';
     }
     if (parts.view) out += row('Show', 'data-ss-view', [['pct', '%'], ['units', 'Units']], st.view);
@@ -3029,6 +3043,7 @@
     try { u = window.rtybAccount && window.rtybAccount.get ? window.rtybAccount.get() : JSON.parse(localStorage.getItem('rtyb-user') || 'null'); } catch (e) {}
     return !(u && u.premium);
   }
+  var DW_DRAW = null;
   function renderDays() {
     if (!D.season || !allDates().length) { noStats(); return; }
     var picks = dwPicks(), today = todayET(), all = dwAll();
@@ -3051,7 +3066,8 @@
       }
       DW.day = (p0 || picks[0])[0];
     }
-    document.addEventListener('rtyb-access', function() { draw(document.getElementById('dayOfWeek')); });
+    DW_DRAW = function() { draw(document.getElementById('dayOfWeek')); };   // the season picker redraws: one listener, the latest draw
+    if (!window.__dwAccess) { window.__dwAccess = true; document.addEventListener('rtyb-access', function() { if (DW_DRAW) DW_DRAW(); }); }
     function draw(anchor) {
       var back = keepPlace(anchor);
       var pick = dwPick(DW.day) || picks[0], st = ssState('days'), byU = st.view === 'units';
@@ -5953,6 +5969,45 @@
     }).catch(function(e) { app.innerHTML = emptyNote('Couldn&rsquo;t load ' + esc(slug) + ' streaks. Try reloading.'); if (window.console) console.error(e); });
   };
 
+  // ------------------------------------------------ page season picker
+  // Chris, Dec 6: three seasons kept (the current one and two archives).
+  // Stats, Splits, Day of Week, Combos, Edges and the Teams index get one bar
+  // above the page: a past season swaps in its archive (D.archives, loaded
+  // once) and the page redraws from it; ranges are the whole season (and the
+  // postseason), never This week / Last week.
+  var SP = { which: 'this', cur: null, cache: {}, render: null };
+  function spMount(render) {
+    var arch = tpArchives();
+    if (!arch.length || !app) return;
+    SP.render = render;
+    if (!SP.cur) SP.cur = D.games;
+    var box = document.getElementById('spBar');
+    if (!box) { box = document.createElement('div'); box.id = 'spBar'; app.parentNode.insertBefore(box, app); }
+    var opts = [{ key: 'this', label: D.seasonLabel || 'This season' }].concat(arch);
+    box.innerHTML = '<div class="seg-toggle tp-seasonbar" role="group" aria-label="Season">' + opts.map(function(o) {
+      return '<button class="seg-btn" data-sp-season="' + o.key + '" aria-pressed="' + (SP.which === o.key) + '">' + esc(o.label) + '</button>';
+    }).join('') + '</div>';
+    box.querySelectorAll('[data-sp-season]').forEach(function(b) { b.onclick = function() { spUse(b.getAttribute('data-sp-season')); }; });
+  }
+  function spUse(which) {
+    if (which === SP.which) return;
+    function go(games) {
+      SP.which = which;
+      D.games = games; GAME_DAY = {}; GAME_INDEX = null; SIT = null; TEAM_SEQ = {};
+      tf.mode = 'all'; tf.wk = '';
+      Object.keys(SS).forEach(function(id) { SS[id].tf = { mode: 'all', wk: '' }; });
+      spMount(SP.render);
+      SP.render();
+    }
+    if (which === 'this') { go(SP.cur); return; }
+    if (SP.cache[which]) { go(SP.cache[which]); return; }
+    var a = tpArchives().filter(function(x) { return x.key === which; })[0];
+    if (!a) return;
+    fetch(dataUrl(SPORT_SLUG + '/' + a.file)).then(function(r) { return r.ok ? r.json() : {}; }).then(function(h) {
+      if (h && h.games && !Array.isArray(h.games)) { SP.cache[which] = h.games; go(h.games); }
+    }).catch(function() {});
+  }
+
   // ---------------------------------------------------------------- boot
   // NHL's data.json is its own shape; its Matchups, Stats, Trends and Teams pages read the shared shape (nhl/sport.json)
   var DATA_FILE = SPORT_SLUG === 'nhl' && ['games', 'stats', 'splits', 'days', 'combos', 'edges', 'trends', 'teams', 'team', 'h2h', 'streaks'].indexOf(SECTION) !== -1 ? 'sport.json' : 'data.json';
@@ -5970,14 +6025,14 @@
     if (SECTION === 'odds') { renderOdds(); return; }   // works from odds.json alone for NHL
     if (!D.segments || !D.segments.length) return;
     if (SECTION === 'games') renderGames();
-    else if (SECTION === 'stats') renderStats();
-    else if (SECTION === 'splits') renderSplits();
-    else if (SECTION === 'days') renderDays();
-    else if (SECTION === 'combos') renderCombos();
-    else if (SECTION === 'edges') renderEdges();
+    else if (SECTION === 'stats') { renderStats(); spMount(renderStats); }
+    else if (SECTION === 'splits') { renderSplits(); spMount(renderSplits); }
+    else if (SECTION === 'days') { renderDays(); spMount(renderDays); }
+    else if (SECTION === 'combos') { renderCombos(); spMount(renderCombos); }
+    else if (SECTION === 'edges') { renderEdges(); spMount(renderEdges); }
     else if (SECTION === 'trends') renderTrends();
     else if (SECTION === 'team') renderTeam();
-    else if (SECTION === 'teams') renderTeamsIndex();
+    else if (SECTION === 'teams') { renderTeamsIndex(); spMount(renderTeamsIndex); }
     // the matchup pages are built whole (scripts/matchup_render.js); they don't load this file
     else if (SECTION === 'streaks') renderStreaks();
     else if (SECTION === 'odds') renderOdds();

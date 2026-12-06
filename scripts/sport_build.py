@@ -61,6 +61,23 @@ def season_label(sport, season):
     return f'{season - 1}-{str(season)[2:]}' if sport in SPAN_YEARS else str(season)
 
 
+# Archived seasons (Chris, Dec 6): three seasons kept, the current one and
+# the two before. Football archives read as the years they spanned (the NFL's
+# 2025 season is "2025-26"); the current season keeps its own label.
+KEEP_ARCHIVES = 2
+SPAN_ARCHIVE = {'nfl', 'ncaaf'}
+
+
+def archive_label(sport, season):
+    return f'{season}-{str(season + 1)[2:]}' if sport in SPAN_ARCHIVE else season_label(sport, season)
+
+
+def archive_file(i, season):
+    """The first archive keeps history.json (every reader of last season);
+    the older ones history-{season}.json."""
+    return 'history.json' if i == 0 else f'history-{season}.json'
+
+
 def read_json(path, default):
     if os.path.exists(path):
         with open(path, encoding='utf-8') as f:
@@ -1423,8 +1440,28 @@ def build(sp, teams_list, now_utc=None):
             for side in ('away', 'home'):
                 if g[side] not in teams:
                     extra.setdefault(g[side], g[side + '_name'])
-        write_json(hist_path, {'season': prev, 'seasonLabel': season_label(sp['key'], prev), 'games': hist})
-        doc['history'] = {'season': prev, 'label': season_label(sp['key'], prev)}
+        write_json(hist_path, {'season': prev, 'seasonLabel': archive_label(sp['key'], prev), 'games': hist})
+        doc['history'] = {'season': prev, 'label': archive_label(sp['key'], prev)}
+        # the season picker (Dec 6): every kept archive, newest first
+        doc['archives'] = [{'season': prev, 'label': archive_label(sp['key'], prev), 'file': 'history.json'}]
+        older = sorted((y for y in seasons if y < prev), reverse=True)[:KEEP_ARCHIVES - 1]
+        for i, y in enumerate(older, start=1):
+            ogames = seasons[y]
+            grade_all(sp, ogames, odds)
+            if sp['key'] in ('ncaaf', 'ncaab'):
+                apply_ap_ranks(sp['key'], y, ogames)
+            ohist = {}
+            for g in ogames:
+                ohist.setdefault(g['date'], []).append(game_out(g))
+                for side in ('away', 'home'):
+                    if g[side] not in teams:
+                        extra.setdefault(g[side], g[side + '_name'])
+            name = archive_file(i, y)
+            write_json(os.path.join(slug_dir, name), {'season': y, 'seasonLabel': archive_label(sp['key'], y), 'games': ohist})
+            doc['archives'].append({'season': y, 'label': archive_label(sp['key'], y), 'file': name})
+        for old in glob.glob(os.path.join(slug_dir, 'history-[0-9]*.json')):   # a season no longer kept
+            if os.path.basename(old) not in {a['file'] for a in doc['archives']}:
+                os.remove(old)
         # a moved franchise (sports.MOVES): last season's games keep the old
         # team, shown under its own name and code on the new team's page
         for t in teams_list:

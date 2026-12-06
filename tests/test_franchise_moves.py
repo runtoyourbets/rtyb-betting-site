@@ -64,7 +64,7 @@ class Moves(unittest.TestCase):
 
     def test_the_team_page_reads_last_season_as_the_old_team(self):
         js = read(os.path.join(ROOT, 'assets', 'sport.js'))
-        self.assertIn("var slug = TP.which === 'last' && (D.formerSlugs || {})[TEAM] || TEAM;", js)
+        self.assertIn("var slug = TP.which !== 'this' && (D.formerSlugs || {})[TEAM] || TEAM;", js)   # any past season (Dec 6)
         self.assertIn('if ((D.formerTeams || {})[slug]) return D.formerTeams[slug];', js)
 
 

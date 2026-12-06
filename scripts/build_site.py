@@ -1615,6 +1615,17 @@ def main():
                 prev.setdefault(g['date'], []).append(nhl_sport.game(dict(g, state='FINAL'), g['date']))
         sport_build.write_json(os.path.join(nhl_dir, 'history-games.json'), {'season': 2026, 'seasonLabel': '2025-26', 'games': prev})
         nhl_out['history'] = {'season': 2026, 'label': '2025-26', 'file': 'history-games.json'}
+        # the season picker (Dec 6): three seasons kept, so 2024-25 too
+        nhl_out['archives'] = [{'season': 2026, 'label': '2025-26', 'file': 'history-games.json'}]
+        older = load('data_seed/nhl_2024_25_games.json', [])
+        if older:
+            fill_from_oddsapi(older, lambda g: f"{g['date']}|{g['away']}|{g['home']}", odds_backfill)
+            prev2 = {}
+            for g in older:
+                if g.get('awayFinal') is not None and g.get('date'):
+                    prev2.setdefault(g['date'], []).append(nhl_sport.game(dict(g, state='FINAL'), g['date']))
+            sport_build.write_json(os.path.join(nhl_dir, 'history-2025.json'), {'season': 2025, 'seasonLabel': '2024-25', 'games': prev2})
+            nhl_out['archives'].append({'season': 2025, 'label': '2024-25', 'file': 'history-2025.json'})
     sport_build.write_json(os.path.join(nhl_dir, 'sport.json'), nhl_out)
     nhl_doc = json.load(open(os.path.join(nhl_dir, 'sport.json'), encoding='utf-8'))
     nhl_trends = trends.page_doc(nhl, nhl_doc, datetime.now(timezone.utc))

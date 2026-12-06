@@ -67,7 +67,18 @@ def prev_season(sp):
                 continue
             out.setdefault(g['date'], []).append(nhl_sport.game(dict(g, state='FINAL'), g['date']))
         games = out
-    return h.get('seasonLabel') or '', games
+    # the older kept seasons (Dec 6: three seasons, the archives after the
+    # first, in the shared shape): every meeting counts in Head to Head
+    doc = load_doc(sp)
+    label = h.get('seasonLabel') or ''
+    for a in (doc.get('archives') or [])[1:]:
+        older = (read_json(os.path.join(ROOT, sp['slug'], a['file']), {}) or {}).get('games') or {}
+        for d, day in older.items():
+            if d not in games:
+                games[d] = day
+        if older:
+            label = a.get('label') or label   # "since 2024-25": the oldest season counted
+    return label, games
 
 
 def all_games(games):

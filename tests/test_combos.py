@@ -28,7 +28,7 @@ class CombosTest(unittest.TestCase):
         self.assertEqual(sports.h1('nfl', 'combos'), 'NFL First Quarter & First Half Combos')
 
     def test_the_page_draws_from_the_sport_data(self):
-        self.assertIn("else if (SECTION === 'combos') renderCombos();", JS)
+        self.assertIn("else if (SECTION === 'combos') { renderCombos(); spMount(renderCombos); }", JS)   # the season picker (Dec 6)
         self.assertIn("'days', 'combos', 'edges'", JS)   # NHL reads sport.json
         self.assertIn("var want = D.sport === 'nhl' ? ['1p', 'game'] : D.sport === 'mlb' ? ['f5', 'game'] : ['1q', '1h', 'game'];", JS)
 
