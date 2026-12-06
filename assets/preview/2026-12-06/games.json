@@ -259,7 +259,7 @@
    },
    {
     "label": "NBA · Phoenix Suns at Houston Rockets · 3:30 PM ET",
-    "trends": 8,
+    "trends": 10,
     "value": "nba:401937096"
    },
    {
@@ -334,7 +334,7 @@
    },
    {
     "label": "NBA · Milwaukee Bucks at Utah Jazz · 5:00 PM ET",
-    "trends": 18,
+    "trends": 22,
     "value": "nba:401937097"
    },
    {
@@ -344,12 +344,12 @@
    },
    {
     "label": "NBA · Orlando Magic at Cleveland Cavaliers · 6:00 PM ET",
-    "trends": 10,
+    "trends": 14,
     "value": "nba:401937098"
    },
    {
     "label": "NBA · Washington Wizards at New York Knicks · 6:00 PM ET",
-    "trends": 11,
+    "trends": 13,
     "value": "nba:401937099"
    },
    {
@@ -364,12 +364,12 @@
    },
    {
     "label": "NBA · LA Clippers at Minnesota Timberwolves · 7:00 PM ET",
-    "trends": 16,
+    "trends": 18,
     "value": "nba:401937100"
    },
    {
     "label": "NBA · Los Angeles Lakers at Oklahoma City Thunder · 7:00 PM ET",
-    "trends": 10,
+    "trends": 16,
     "value": "nba:401937101"
    },
    {
@@ -409,7 +409,7 @@
    }
   ],
   "lead": "nfl:401873098",
-  "motd": "nhl:2026020479"
+  "motd": "nba:401937097"
  },
  "nba": {
   "codes": [
@@ -431,32 +431,32 @@
   "games": [
    {
     "label": "Phoenix Suns at Houston Rockets · 3:30 PM ET",
-    "trends": 8,
+    "trends": 10,
     "value": "nba:401937096"
    },
    {
     "label": "Milwaukee Bucks at Utah Jazz · 5:00 PM ET",
-    "trends": 18,
+    "trends": 22,
     "value": "nba:401937097"
    },
    {
     "label": "Orlando Magic at Cleveland Cavaliers · 6:00 PM ET",
-    "trends": 10,
+    "trends": 14,
     "value": "nba:401937098"
    },
    {
     "label": "Washington Wizards at New York Knicks · 6:00 PM ET",
-    "trends": 11,
+    "trends": 13,
     "value": "nba:401937099"
    },
    {
     "label": "LA Clippers at Minnesota Timberwolves · 7:00 PM ET",
-    "trends": 16,
+    "trends": 18,
     "value": "nba:401937100"
    },
    {
     "label": "Los Angeles Lakers at Oklahoma City Thunder · 7:00 PM ET",
-    "trends": 10,
+    "trends": 16,
     "value": "nba:401937101"
    },
    {
@@ -466,7 +466,7 @@
    }
   ],
   "lead": "nba:401937097",
-  "motd": null
+  "motd": "nba:401937097"
  },
  "ncaab": {
   "codes": [

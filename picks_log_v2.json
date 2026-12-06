@@ -3216,6 +3216,146 @@
    "tier": "A",
    "units": -1.0
   },
+  "nba|401937097|1h|ml|home": {
+   "against": 1,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "mil",
+   "date": "2026-12-06",
+   "evidence": [
+    "E5",
+    "E1",
+    "E6",
+    "E7"
+   ],
+   "evidence_against": [
+    "E1"
+   ],
+   "for": 5,
+   "game": "401937097",
+   "home": "utah",
+   "id": "nba|401937097|1h|ml|home",
+   "line": null,
+   "lines": [
+    "League: Fade small underdogs 60% (80-53) +3.03u",
+    "MIL 1H ml, leans L 17 of 23",
+    "MIL 1H ml, Away 2-8"
+   ],
+   "mkt": "ml",
+   "net": 4,
+   "other": "UTA has lost the 1st half in 17 of 23 this season.",
+   "pick": "UTA 1H ML",
+   "posted": "2026-12-06T06:02Z",
+   "price": -140,
+   "says": [
+    "League trend: fading small underdogs is 80-53 (60%) this season.",
+    "MIL has lost the 1st half in 17 of 23 this season.",
+    "MIL has won the 1st half in just 2 of 10 on the road.",
+    "Due: league-wide, 1st half favorites have hit 49% over the last 7 days, against 62% on the season."
+   ],
+   "seg": "1h",
+   "sel": "home",
+   "sport": "nba",
+   "start": "2026-12-06T22:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Due",
+    "Road Weary"
+   ],
+   "tier": "B"
+  },
+  "nba|401937098|1h|ml|home": {
+   "against": 0,
+   "agree": 4,
+   "align": "Aligned",
+   "away": "orl",
+   "date": "2026-12-06",
+   "evidence": [
+    "E5",
+    "E1",
+    "E4",
+    "E7"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401937098",
+   "home": "cle",
+   "id": "nba|401937098|1h|ml|home",
+   "line": null,
+   "lines": [
+    "League: Fade small underdogs 60% (80-53) +3.03u",
+    "CLE 1H ml, leans W 14 of 22",
+    "CLE 1H ml, 4 straight W"
+   ],
+   "mkt": "ml",
+   "net": 5,
+   "other": null,
+   "pick": "CLE 1H ML",
+   "posted": "2026-12-06T06:02Z",
+   "price": -130,
+   "says": [
+    "League trend: fading small underdogs is 80-53 (60%) this season.",
+    "CLE has won the 1st half in 14 of 22 this season.",
+    "CLE has won 4 straight 1st halfs.",
+    "Due: league-wide, 1st half favorites have hit 49% over the last 7 days, against 62% on the season."
+   ],
+   "seg": "1h",
+   "sel": "home",
+   "sport": "nba",
+   "start": "2026-12-06T23:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider",
+    "Due"
+   ],
+   "tier": "B"
+  },
+  "nba|401937098|1q|ats|away": {
+   "against": 0,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "orl",
+   "date": "2026-12-06",
+   "evidence": [
+    "E5",
+    "E1",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401937098",
+   "home": "cle",
+   "id": "nba|401937098|1q|ats|away",
+   "line": 0.5,
+   "lines": [
+    "League: Back small underdogs 56% (102-79) +14.71u",
+    "ORL 1Q ats, leans W 12 of 20",
+    "ORL 1Q ats, Last 10 70% (7-3) +3.46u"
+   ],
+   "mkt": "ats",
+   "net": 4,
+   "other": null,
+   "pick": "ORL 1Q Spread +0.5",
+   "posted": "2026-12-06T06:02Z",
+   "price": -106,
+   "says": [
+    "League trend: backing small underdogs is 102-79 (56%) this season.",
+    "ORL has covered the 1st-quarter spread in 12 of 20 this season.",
+    "ORL has covered the 1st-quarter spread in 7 of its last 10 (70%)."
+   ],
+   "seg": "1q",
+   "sel": "away",
+   "sport": "nba",
+   "start": "2026-12-06T23:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Hot"
+   ],
+   "tier": "B"
+  },
   "nba|401937098|game|ats|away": {
    "against": 1,
    "agree": 4,
@@ -3262,6 +3402,153 @@
     "Plus",
     "Rider",
     "Tired"
+   ],
+   "tier": "B"
+  },
+  "nba|401937100|1q|ats|away": {
+   "against": 0,
+   "agree": 5,
+   "align": "Aligned",
+   "away": "lac",
+   "date": "2026-12-06",
+   "evidence": [
+    "E5",
+    "E1",
+    "E4",
+    "E3",
+    "E4"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "401937100",
+   "home": "min",
+   "id": "nba|401937100|1q|ats|away",
+   "line": 2.5,
+   "lines": [
+    "League: Fade big favorites 60% (99-67) +24.84u",
+    "LAC 1Q ats, leans W 13 of 21",
+    "LAC 1Q ats, 3 straight W"
+   ],
+   "mkt": "ats",
+   "net": 6,
+   "other": null,
+   "pick": "LAC 1Q Spread +2.5",
+   "posted": "2026-12-06T06:02Z",
+   "price": -118,
+   "says": [
+    "League trend: fading big favorites is 99-67 (60%) this season.",
+    "LAC has covered the 1st-quarter spread in 13 of 21 this season.",
+    "MIN has covered the 1st-quarter spread in just 3 of its last 10 (30%).",
+    "LAC has covered 3 straight 1st-quarter spreads.",
+    "MIN has failed to cover 4 straight 1st-quarter spreads."
+   ],
+   "seg": "1q",
+   "sel": "away",
+   "sport": "nba",
+   "start": "2026-12-07T00:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "A"
+  },
+  "nba|401937101|1h|ats|away": {
+   "against": 0,
+   "agree": 7,
+   "align": "Aligned",
+   "away": "lal",
+   "date": "2026-12-06",
+   "evidence": [
+    "E5",
+    "E1",
+    "E1",
+    "E3",
+    "E4",
+    "E2",
+    "E7"
+   ],
+   "evidence_against": [],
+   "for": 8,
+   "game": "401937101",
+   "home": "okc",
+   "id": "nba|401937101|1h|ats|away",
+   "line": -0.5,
+   "lines": [
+    "League: Back road favorites 58% (77-56) +14.33u",
+    "LAL 1H ats, leans W 14 of 22",
+    "OKC 1H ats, leans L 14 of 22"
+   ],
+   "mkt": "ats",
+   "net": 8,
+   "other": null,
+   "pick": "LAL 1H Spread -0.5",
+   "posted": "2026-12-06T06:02Z",
+   "price": -112,
+   "says": [
+    "League trend: backing road favorites is 77-56 (58%) this season.",
+    "LAL has covered the 1st-half spread in 14 of 22 this season.",
+    "OKC has failed to cover the 1st-half spread in 14 of 22 this season.",
+    "Matchup: LAL usually covers the 1st half and OKC usually doesn't (Mismatch).",
+    "OKC has covered the 1st-half spread in just 2 of its last 10 (20%).",
+    "OKC has failed to cover 3 straight 1st-half spreads.",
+    "Due: league-wide, 1st half favorites have hit 35% over the last 7 days, against 50% on the season."
+   ],
+   "seg": "1h",
+   "sel": "away",
+   "sport": "nba",
+   "start": "2026-12-07T00:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider",
+    "Hot",
+    "Due"
+   ],
+   "tier": "A"
+  },
+  "nba|401937101|1h|ml|away": {
+   "against": 0,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "lal",
+   "date": "2026-12-06",
+   "evidence": [
+    "E5",
+    "E1",
+    "E7"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401937101",
+   "home": "okc",
+   "id": "nba|401937101|1h|ml|away",
+   "line": null,
+   "lines": [
+    "League: Back road favorites 67% (86-43) +6.30u",
+    "LAL 1H ml, leans W 15 of 22",
+    "Due: league 1H ml fav 49% lately vs 62% season"
+   ],
+   "mkt": "ml",
+   "net": 4,
+   "other": null,
+   "pick": "LAL 1H ML",
+   "posted": "2026-12-06T06:02Z",
+   "price": -122,
+   "says": [
+    "League trend: backing road favorites is 86-43 (67%) this season.",
+    "LAL has won the 1st half in 15 of 22 this season.",
+    "Due: league-wide, 1st half favorites have hit 49% over the last 7 days, against 62% on the season."
+   ],
+   "seg": "1h",
+   "sel": "away",
+   "sport": "nba",
+   "start": "2026-12-07T00:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Due"
    ],
    "tier": "B"
   },
@@ -13653,12 +13940,13 @@
    "sel": "tie",
    "sport": "nhl",
    "start": "2026-12-06T03:00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Plus",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nhl|2026020475|1p|ml3|tie": {
    "against": 0,
@@ -13704,12 +13992,13 @@
    "sel": "tie",
    "sport": "nhl",
    "start": "2026-12-06T03:00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Plus",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "nhl|2026020476|1p|ml|home": {
    "against": 3,
