@@ -99,6 +99,8 @@
     --mkh-bg: rgba(245, 197, 66, 0.10);
     --on-gold: #0B0F15;
     --push-text: var(--gold);
+    --tie-bg: rgba(148, 163, 184, 0.16);
+    --tie-line: rgba(148, 163, 184, 0.55);
     /* gated cards (the gated-cards reference): purple = Free, gold = Premium */
     --free: #A78BFA; --free-text: #C4B5FD; --free-on: #140F2A; --free-glow: rgba(167, 139, 250, 0.20); --free-shadow: rgba(124, 58, 237, 0.35);
     --free-banner-bg: #171B2E; --free-banner-border: #3B3470;
@@ -230,6 +232,8 @@
     --mkh-bg: #F1ECFE;
     --on-gold: #0B0F15;
     --push-text: #A67C00;   /* even units / tie streaks as text on light: a yellow that reads on white (Teams index, Chris Dec 6) */
+    --tie-bg: #EEF1F5;
+    --tie-line: #AEB8C6;
     --premium-bg: #15112A;
     --premium-text: #F1EEFB;
     --premium-muted: #B3A9D6;
@@ -301,6 +305,8 @@
       --mkh-bg: #F1ECFE;
       --on-gold: #0B0F15;
       --push-text: #A67C00;
+      --tie-bg: #EEF1F5;
+      --tie-line: #AEB8C6;
       --premium-bg: #15112A;
       --premium-text: #F1EEFB;
       --premium-muted: #B3A9D6;
@@ -4070,7 +4076,7 @@
   /* room between result cells: a transparent edge on each side, so two colored cells never touch (Chris, Dec 1) */
   .mx-log2 td.mx-lc { border-left: 3px solid transparent; border-right: 3px solid transparent; background-clip: padding-box; }
   @media (max-width: 640px) { .mx-log2 td.mx-lc { border-left-width: 2px; border-right-width: 2px; } }
-  .mx-log2 td.mx-lc.res-win, .mx-log2 td.mx-lc.res-over, .mx-log2 td.mx-lc.res-under { border-bottom-color: transparent; }
+  .mx-log2 td.mx-lc.res-win, .mx-log2 td.mx-lc.res-over, .mx-log2 td.mx-lc.res-under, .mx-log2 td.mx-lc.res-push { border-bottom-color: transparent; }
   .mx-log2 th:not(:first-child):not(:nth-child(2)) { text-align: center; }
   .mx-log2 { border-collapse: separate; border-spacing: 0 4px; }
   .mx-log2 td.mx-lf { text-align: center; color: var(--text); }
@@ -4203,6 +4209,8 @@
   .res-loss { background: var(--loss-bg); box-shadow: inset 0 0 0 1px var(--loss-line); }
   .res-over { background: var(--warm-bg); box-shadow: inset 0 0 0 1px var(--warm-line); }
   .res-under { background: var(--cool-bg); box-shadow: inset 0 0 0 1px var(--cool-line); }
+  /* a push / tie (Chris, Dec 6): a soft slate, apart from win, loss, Over and Under, in both themes */
+  .res-push { background: var(--tie-bg); box-shadow: inset 0 0 0 1px var(--tie-line); }
   .res-none { background: transparent; }
   /* the board's edge cells: the % view colors by the % rule, the Units view by the units rule */
   .sx .pe-win, [data-sxv="pct"] .pe-win, .sx-legend .pe-win { background: var(--win-bg); box-shadow: inset 0 0 0 1px var(--win-line); }

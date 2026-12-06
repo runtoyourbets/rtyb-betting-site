@@ -1020,7 +1020,7 @@
     if (m === 'su') {
       // Score (green when the team won the segment; phones: its price under it), then ML (desktop)
       var mine = home ? r.sc[1] : r.sc[0], theirs = home ? r.sc[0] : r.sc[1], px = priceTxt((o.ml || {})[sd]);
-      var won = mine > theirs ? 'res-win' : '';
+      var won = mine > theirs ? 'res-win' : mine === theirs ? 'res-push' : '';   // a tied segment: the push color (Dec 6)
       var score = '<td class="mx-lc' + (won ? ' ' + won : '') + '"><span class="nw">' + esc(mine + '-' + theirs) + '</span>' +
         (px ? '<span class="mx-px mx-px-m nw">' + esc(px) + '</span>' : '') + '</td>';
       return score + '<td class="mx-lc mx-mlc' + (px && won ? ' res-win' : '') + '"><span class="nw">' + esc(px || '-') + '</span></td>';
@@ -1028,12 +1028,12 @@
     if (m === 'ats') {
       if (!o.ats || !r.ats || r.ats === 'NA') return td('-');
       var row = o.ats[sd] || {}, x = home ? flipRes(r.ats) : r.ats;
-      return td(row.line == null ? '-' : signed(row.line), x === 'W' ? 'res-win' : '', priceTxt(row.price));
+      return td(row.line == null ? '-' : signed(row.line), x === 'W' ? 'res-win' : x === 'P' || x === 'T' ? 'res-push' : '', priceTxt(row.price));
     }
     if (m === 'total') {
       if (!o.total || !r.tot || r.tot === 'NA') return td('-');
       var hit = r.tot === 'O' ? 'over' : r.tot === 'U' ? 'under' : null, tp = hit ? priceTxt(o.total[hit]) : '';
-      return td(String(o.total.line), hit === 'over' ? 'res-over' : hit === 'under' ? 'res-under' : '', tp ? hit.charAt(0) + ' ' + tp : '');
+      return td(String(o.total.line), hit === 'over' ? 'res-over' : hit === 'under' ? 'res-under' : r.tot === 'P' ? 'res-push' : '', tp ? hit.charAt(0) + ' ' + tp : r.tot === 'P' ? 'push' : '');
     }
     if (m === 'btts') {
       if (r.btts !== 'Y' && r.btts !== 'N') return td('-');
@@ -1047,7 +1047,7 @@
       var tq = (o.tt || {})[sd], tx = (r.tt || [])[home ? 1 : 0];
       if (!tq || typeof tq.line !== 'number' || !tx || tx === 'NA') return td('-');
       var th = tx === 'O' ? 'over' : tx === 'U' ? 'under' : null, tpx = th ? priceTxt(tq[th]) : '';
-      return td(num1(tq.line), th === 'over' ? 'res-over' : th === 'under' ? 'res-under' : '', tpx ? th.charAt(0) + ' ' + tpx : '');
+      return td(num1(tq.line), th === 'over' ? 'res-over' : th === 'under' ? 'res-under' : tx === 'P' ? 'res-push' : '', tpx ? th.charAt(0) + ' ' + tpx : tx === 'P' ? 'push' : '');
     }
     return td('-');
   }
