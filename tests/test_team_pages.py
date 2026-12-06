@@ -178,8 +178,11 @@ class TeamsIndexTest(unittest.TestCase):
         self.assertIn('Tie · 3-Way: how often the period ended tied', js)
         self.assertIn('cover % leaves pushes out', js)
 
-    def test_gold_streak_chip_in_light_mode(self):
-        self.assertEqual(read('template.html').count('.tl-streak.flat)'), 2)
+    def test_tie_streak_and_even_units_are_yellow_text(self):
+        # Chris, Dec 6: yellow text on the Teams index, not a gold chip, in both themes
+        t = read('template.html')
+        self.assertIn('#leagueTable .tm-u.mid, .tlm-row .tm-u.mid, .tl-streak.flat { color: var(--push-text); }', t)
+        self.assertEqual(t.count('--push-text: #A67C00'), 2)
 
 
 if __name__ == '__main__':
