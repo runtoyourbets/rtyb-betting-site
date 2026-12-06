@@ -3858,6 +3858,12 @@
    "agree": 4,
    "align": "Aligned",
    "away": "butler-bulldogs",
+   "close": {
+    "line": 156.5,
+    "price": -109
+   },
+   "clv": -0.0023,
+   "clv_line": 1.0,
    "date": "2026-12-06",
    "evidence": [
     "E4",
@@ -14365,6 +14371,11 @@
    "agree": 6,
    "align": "Split",
    "away": "SJ",
+   "close": {
+    "line": null,
+    "price": -125
+   },
+   "clv": -0.0189,
    "date": "2026-12-06",
    "evidence": [
     "E1",
