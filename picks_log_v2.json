@@ -4254,12 +4254,13 @@
    "sel": "lo",
    "sport": "ncaab",
    "start": "2026-12-06T18:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Under",
     "Rider"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "ncaab|401909745|1h|total|hi": {
    "against": 0,
@@ -7104,12 +7105,13 @@
    "sel": "away",
    "sport": "ncaab",
    "start": "2026-12-06T18:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Plus",
     "Rider"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "ncaab|401924780|game|ml|home": {
    "against": 1,
