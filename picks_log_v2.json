@@ -6770,12 +6770,13 @@
    "sel": "home",
    "sport": "ncaab",
    "start": "2026-12-06T17:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.8333
   },
   "ncaab|401922225|1h|total|lo": {
    "against": 0,
