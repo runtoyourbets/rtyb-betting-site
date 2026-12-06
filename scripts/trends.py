@@ -135,6 +135,8 @@ def prepare(sp, doc):
                     if g.get('state') not in ('postponed', 'canceled') and g.get('start')),
                    key=lambda g: (g['start'], str(g['id'])))
     last, out = {}, []
+    tts = sorted(tt_segs(sp))
+    allowed, ttlast, ttmeet, lines = {}, {}, {}, {k: [] for k in tts}   # team totals' running context (Dec 6)
     for g in games:
         if any((g.get('fr') or {}).get(x) or (g.get('fo') or {}).get(x) for x in ('game', '2h')):
             # the full game and the 2nd half ride as more segments (copies: data.json keeps its shape)
@@ -150,6 +152,12 @@ def prepare(sp, doc):
             prev = last.get(g[side])
             rest = (Date.fromisoformat(d) - Date.fromisoformat(prev['date'])).days - 1 if prev else None
             G['sides'][side] = {'side': side, 'slug': g[side], 'rest': rest, 'prev': prev}
+            opp = g[other(side)]
+            # team totals (Dec 6), per segment, before this game: what the opponent
+            # allows on average (5+ games), the team's last team total result, and
+            # its result in the last meeting with this opponent
+            G['sides'][side]['tt'] = {k: {'oppAllow': (allowed[opp][k][0] / allowed[opp][k][1]) if allowed.get(opp, {}).get(k, [0, 0])[1] >= 5 else None,
+                                          'prev': ttlast.get(g[side], {}).get(k), 'meet': ttmeet.get((g[side], opp), {}).get(k)} for k in tts}
         ta, th = teams.get(g['away']) or {}, teams.get(g['home']) or {}
         if not college and sp['key'] != 'wnba' and ta.get('division') and ta.get('division') == th.get('division'):
             G['type'] = 'div'
@@ -157,11 +165,33 @@ def prepare(sp, doc):
             G['type'] = 'conf'
         else:
             G['type'] = 'nonconf'
+        for k in tts:
+            r = (g.get('res') or {}).get(k) or {}
+            o = ((g.get('odds') or {}).get(k) or {}).get('tt') or {}
+            for side in ('away', 'home'):
+                ln = (o.get(side) or {}).get('line')
+                if isinstance(ln, (int, float)):
+                    lines[k].append(ln)
+            if not r.get('sc') or r.get('na'):
+                continue
+            for i, side in enumerate(('away', 'home')):
+                me, opp = g[side], g[other(side)]
+                a = allowed.setdefault(me, {}).setdefault(k, [0, 0])
+                a[0] += r['sc'][1 - i]
+                a[1] += 1
+                t = (r.get('tt') or [None, None])[i]
+                if t in ('O', 'U', 'P'):
+                    ttlast.setdefault(me, {})[k] = t
+                    ttmeet.setdefault((me, opp), {})[k] = t
         if g.get('state') == 'final' and isinstance(g.get('as'), (int, float)) and isinstance(g.get('hs'), (int, float)):
             for side, mine, theirs in (('away', g['as'], g['hs']), ('home', g['hs'], g['as'])):
                 last[g[side]] = {'date': d, 'mine': mine, 'theirs': theirs, 'opp': g[other(side)],
                                  'lost': mine < theirs, 'big': theirs - mine >= big, 'shutout': mine == 0 and theirs > 0}
         out.append(G)
+    # high / low team totals: the season's thirds of each segment's posted team totals
+    cuts = {k: (sorted(v)[len(v) // 3], sorted(v)[2 * len(v) // 3]) for k, v in lines.items() if len(v) >= 30}
+    for G in out:
+        G['ttcuts'] = cuts
     return out
 
 
@@ -338,6 +368,45 @@ def side_angles(sp):
     return A
 
 
+def tt_angles(sp):
+    """Team totals only (Chris, Dec 6): [(id, test(G, c, k))], k the segment."""
+    def line(G, c, k):
+        return ((((G['g'].get('odds') or {}).get(k) or {}).get('tt') or {}).get(c['side']) or {}).get('line')
+
+    def ctx(c, k):
+        return (c.get('tt') or {}).get(k) or {}
+
+    def allows(G, c, k, more):
+        ln, a = line(G, c, k), ctx(c, k).get('oppAllow')
+        return isinstance(ln, (int, float)) and a is not None and (a > ln if more else a < ln)
+
+    def size(G, c, k, high):
+        ln, cut = line(G, c, k), (G.get('ttcuts') or {}).get(k)
+        return isinstance(ln, (int, float)) and cut is not None and (ln >= cut[1] if high else ln <= cut[0])
+    return [
+        ('tt_opp_more', lambda G, c, k: allows(G, c, k, True)),
+        ('tt_opp_less', lambda G, c, k: allows(G, c, k, False)),
+        ('tt_meet_over', lambda G, c, k: ctx(c, k).get('meet') == 'O'),
+        ('tt_meet_under', lambda G, c, k: ctx(c, k).get('meet') == 'U'),
+        ('tt_off_over', lambda G, c, k: ctx(c, k).get('prev') == 'O'),
+        ('tt_off_under', lambda G, c, k: ctx(c, k).get('prev') == 'U'),
+        ('tt_high', lambda G, c, k: size(G, c, k, True)),
+        ('tt_low', lambda G, c, k: size(G, c, k, False)),
+    ]
+
+
+TT_ANGLE_TEXT = {   # the words until the Definitions tool has its own entries
+    'tt_opp_more': ('Teams facing a defense that allows more than their total', "The opponent's average allowed in the {segment} is above the team's total."),
+    'tt_opp_less': ('Teams facing a defense that allows less than their total', "The opponent's average allowed in the {segment} is below the team's total."),
+    'tt_meet_over': ('Teams that went Over their total in the last meeting', 'The team went Over its {segment} team total the last time these two played.'),
+    'tt_meet_under': ('Teams that went Under their total in the last meeting', 'The team went Under its {segment} team total the last time these two played.'),
+    'tt_off_over': ('Teams off a team total Over', 'The team went Over its {segment} team total in its last game.'),
+    'tt_off_under': ('Teams off a team total Under', 'The team went Under its {segment} team total in its last game.'),
+    'tt_high': ('Teams with a high team total', "The team's {segment} total is in the top third of the league's this season."),
+    'tt_low': ('Teams with a low team total', "The team's {segment} total is in the bottom third of the league's this season."),
+}
+
+
 def game_angles(sp):
     """[(id, test(G, fav))]"""
     def rest(G, s):
@@ -366,7 +435,7 @@ def game_angles(sp):
 def angle_text(sp, T, group, aid, k=None):
     """(title, meaning) from the tooltips file, with this sport's segment
     ({segment}) and blowout size ({blowout_margin}: "3 goals", "10 points")."""
-    t = dict(T[group][aid])
+    t = dict(T[group][aid]) if aid in T.get(group, {}) else dict(zip(('title', 'meaning'), TT_ANGLE_TEXT[aid]))
     big, word = BIG_LOSS.get(sp['key'], 10), SCORE_WORD.get(sp['key'], 'points')
     for f in ('title', 'meaning'):
         t[f] = (t.get(f) or '').replace('{segment}', seg_words(sp, k) if k else 'opening segment').replace('{blowout_margin}', f'{big} {word}')
@@ -477,7 +546,8 @@ def generate(sp, doc, G_all, slate, before_date, T, bar=None):
             if kind == 'side':
                 if market not in ('ml3', 'tt'):
                     base = 0.5   # every game has a winner and a loser (team totals: the league's own Over / Under rate)
-                for aid, test in side_angles(sp):
+                angles = side_angles(sp) + ([(aid, (lambda t, k: lambda G, c, f, p: t(G, c, k))(t, k)) for aid, t in tt_angles(sp)] if market == 'tt' else [])
+                for aid, test in angles:
                     def one(G):
                         o = (G['g'].get('odds') or {}).get(k) or {}
                         f = favorite(o)
@@ -499,6 +569,8 @@ def generate(sp, doc, G_all, slate, before_date, T, bar=None):
                                 rec.add(*x, price=ml3_price(G['g'], k, s) if market == 'ml3' else None)
                                 rec.last = (G, c, s)
                     for direction, rec in (('Back', back), ('Fade', fade)):
+                        if direction == 'Fade' and aid.startswith('tt_'):
+                            continue   # the team-total angles are about the team's own number: no opponent card
                         card = bar(rec, base)
                         if not card:
                             continue

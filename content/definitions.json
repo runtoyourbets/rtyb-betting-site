@@ -3288,6 +3288,150 @@
    "long": "",
    "status": "live",
    "edited": "2026-11-27"
+  },
+  "trend:tt_opp_more": {
+   "name": "Teams facing a defense that allows more than their total",
+   "category": "league",
+   "sports": [
+    "nhl",
+    "nba",
+    "wnba",
+    "mlb",
+    "nfl",
+    "ncaaf"
+   ],
+   "short": "The opponent's average allowed in the {segment} is above the team's total.",
+   "long": "",
+   "status": "live",
+   "edited": "2026-12-06",
+   "group": "side_angles",
+   "show_last": false
+  },
+  "trend:tt_opp_less": {
+   "name": "Teams facing a defense that allows less than their total",
+   "category": "league",
+   "sports": [
+    "nhl",
+    "nba",
+    "wnba",
+    "mlb",
+    "nfl",
+    "ncaaf"
+   ],
+   "short": "The opponent's average allowed in the {segment} is below the team's total.",
+   "long": "",
+   "status": "live",
+   "edited": "2026-12-06",
+   "group": "side_angles",
+   "show_last": false
+  },
+  "trend:tt_meet_over": {
+   "name": "Teams that went Over their total in the last meeting",
+   "category": "league",
+   "sports": [
+    "nhl",
+    "nba",
+    "wnba",
+    "mlb",
+    "nfl",
+    "ncaaf"
+   ],
+   "short": "The team went Over its {segment} team total the last time these two played.",
+   "long": "",
+   "status": "live",
+   "edited": "2026-12-06",
+   "group": "side_angles",
+   "show_last": false
+  },
+  "trend:tt_meet_under": {
+   "name": "Teams that went Under their total in the last meeting",
+   "category": "league",
+   "sports": [
+    "nhl",
+    "nba",
+    "wnba",
+    "mlb",
+    "nfl",
+    "ncaaf"
+   ],
+   "short": "The team went Under its {segment} team total the last time these two played.",
+   "long": "",
+   "status": "live",
+   "edited": "2026-12-06",
+   "group": "side_angles",
+   "show_last": false
+  },
+  "trend:tt_off_over": {
+   "name": "Teams off a team total Over",
+   "category": "league",
+   "sports": [
+    "nhl",
+    "nba",
+    "wnba",
+    "mlb",
+    "nfl",
+    "ncaaf"
+   ],
+   "short": "The team went Over its {segment} team total in its last game.",
+   "long": "",
+   "status": "live",
+   "edited": "2026-12-06",
+   "group": "side_angles",
+   "show_last": false
+  },
+  "trend:tt_off_under": {
+   "name": "Teams off a team total Under",
+   "category": "league",
+   "sports": [
+    "nhl",
+    "nba",
+    "wnba",
+    "mlb",
+    "nfl",
+    "ncaaf"
+   ],
+   "short": "The team went Under its {segment} team total in its last game.",
+   "long": "",
+   "status": "live",
+   "edited": "2026-12-06",
+   "group": "side_angles",
+   "show_last": false
+  },
+  "trend:tt_high": {
+   "name": "Teams with a high team total",
+   "category": "league",
+   "sports": [
+    "nhl",
+    "nba",
+    "wnba",
+    "mlb",
+    "nfl",
+    "ncaaf"
+   ],
+   "short": "The team's {segment} total is in the top third of the league's this season.",
+   "long": "",
+   "status": "live",
+   "edited": "2026-12-06",
+   "group": "side_angles",
+   "show_last": false
+  },
+  "trend:tt_low": {
+   "name": "Teams with a low team total",
+   "category": "league",
+   "sports": [
+    "nhl",
+    "nba",
+    "wnba",
+    "mlb",
+    "nfl",
+    "ncaaf"
+   ],
+   "short": "The team's {segment} total is in the bottom third of the league's this season.",
+   "long": "",
+   "status": "live",
+   "edited": "2026-12-06",
+   "group": "side_angles",
+   "show_last": false
   }
  }
 }

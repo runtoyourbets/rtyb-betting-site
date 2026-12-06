@@ -700,7 +700,6 @@
       ctx._trIx = {};
       Object.keys(T.slates).forEach(function(key) {
         (T.slates[key].cards || []).forEach(function(c) {
-          if (c.mk === 'tt') return;   // team totals: the Trends page only for now (Dec 6)
           (c.games || []).forEach(function(r) { (ctx._trIx[String(r.id)] = ctx._trIx[String(r.id)] || []).push({ c: c, r: r }); });
         });
       });
@@ -745,6 +744,7 @@
     if (r.side && c.mk === 'ats') { var a = (o.ats || {})[r.side]; return a && a.line != null ? signed(a.line) : ''; }
     if (r.side && c.mk === 'ml') { var p = (o.ml || {})[r.side]; return typeof p === 'number' ? priceTxt(p) : ''; }
     if (!r.side && c.mk === 'total' && o.total && o.total.line != null) return String(o.total.line);
+    if (r.side && c.mk === 'tt') { var t = (o.tt || {})[r.side]; return (r.bet === 'under' ? 'TT u' : 'TT o') + (t && t.line != null ? t.line : ''); }   // Dec 6
     return '';
   }
   function ltCard(ctx, g, o) {
@@ -771,6 +771,7 @@
     // the sport's market order (NBA Spread · Total · Moneyline; NHL Moneyline · Puck Line · Total · BTTS)
     var order = [], mks = [];
     segs.forEach(function(k) { markets(ctx.sport, k).forEach(function(m) { if (order.indexOf(m) === -1) order.push(m); }); });
+    if (order.indexOf('tt') === -1) order.push('tt');   // Team Total last (Dec 6)
     order.forEach(function(m) { var ss = segs.filter(function(k) { return list.some(function(o) { return o.c.seg === k && o.c.mk === m; }); }); if (ss.length) mks.push([m, ss]); });
     var seg0 = segs[0], mk0 = (mks.filter(function(x) { return x[1].indexOf(seg0) !== -1; })[0] || [])[0];
     var mode = ltRow('mode', [['all', 'All'], ['seg', 'Segment']], 'all', 'Show');
