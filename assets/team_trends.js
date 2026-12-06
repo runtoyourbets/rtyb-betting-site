@@ -383,6 +383,7 @@
   }
 
   // ---- browser: the pills filter the cards in place (every page)
+  var TT_EVERY = 4;   // All view: one team total card in every 4
   function apply(box) {
     function at(f) { return box.getAttribute('data-tt-' + f); }
     var mode = at('mode'), seg = at('seg');
@@ -424,6 +425,18 @@
       var u = (+q.getAttribute('data-u')) - (+p.getAttribute('data-u')), r = (+q.getAttribute('data-r')) - (+p.getAttribute('data-r'));
       return byPct ? r || u : u || r;
     });
+    // All: team totals take at most 1 slot in 4 (Dec 6: they crowded out the sides and totals);
+    // a market picked in Segment shows its own cards in plain order
+    if (mode === 'all') {
+      var main = cards.filter(function(c) { return c.getAttribute('data-mk') !== 'tt'; }),
+          tts = cards.filter(function(c) { return c.getAttribute('data-mk') === 'tt'; }), mixed = [];
+      while (main.length || tts.length) {
+        mixed = mixed.concat(main.splice(0, TT_EVERY - 1));
+        if (tts.length) mixed.push(tts.shift());
+        if (!main.length) { mixed = mixed.concat(tts); tts = []; }
+      }
+      cards = mixed;
+    }
     cards.forEach(function(c) { grid.appendChild(c); });
     var shown = +at('shown') || FIRST, n = 0;
     cards.forEach(function(c) {
