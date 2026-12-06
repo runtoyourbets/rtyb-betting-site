@@ -14,10 +14,10 @@
    {
     "date": "2026-12-06",
     "headline": "Atlanta Falcons Have Gone Over the First-Quarter Total 9 of 11",
-    "live": false,
+    "live": true,
     "page": "ops-n2viaz/preview/all-2026-12-06/",
-    "path": "content/drafts/all-preview-2026-12-06.md",
-    "published": null,
+    "path": "content/published/all-preview-2026-12-06.md",
+    "published": "2026-12-06T14:57:05Z",
     "week": null,
     "written": "2026-12-06T13:11Z"
    },
@@ -86,10 +86,10 @@
    {
     "date": "2026-12-06",
     "headline": "Milwaukee Bucks First Quarters Have Gone Under 78% (18-5)",
-    "live": false,
+    "live": true,
     "page": "ops-n2viaz/preview/nba-2026-12-06/",
-    "path": "content/drafts/nba-preview-2026-12-06.md",
-    "published": null,
+    "path": "content/published/nba-preview-2026-12-06.md",
+    "published": "2026-12-06T14:57:10Z",
     "week": null,
     "written": "2026-12-06T13:08Z"
    },
@@ -158,10 +158,10 @@
    {
     "date": "2026-12-06",
     "headline": "North Dakota State Has Gone Over the First-Half Total 70%",
-    "live": false,
+    "live": true,
     "page": "ops-n2viaz/preview/ncaab-2026-12-06/",
-    "path": "content/drafts/ncaab-preview-2026-12-06.md",
-    "published": null,
+    "path": "content/published/ncaab-preview-2026-12-06.md",
+    "published": "2026-12-06T14:57:18Z",
     "week": null,
     "written": "2026-12-06T13:10Z"
    },
@@ -294,10 +294,10 @@
    {
     "date": "2026-12-06",
     "headline": "Senators Games: Both Teams Fail to Score in 74% of First Periods",
-    "live": false,
+    "live": true,
     "page": "ops-n2viaz/preview/nhl-2026-12-06/",
-    "path": "content/drafts/nhl-preview-2026-12-06.md",
-    "published": null,
+    "path": "content/published/nhl-preview-2026-12-06.md",
+    "published": "2026-12-06T14:57:14Z",
     "week": null,
     "written": "2026-12-06T13:09Z"
    },
