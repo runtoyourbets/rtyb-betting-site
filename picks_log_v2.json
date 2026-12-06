@@ -9977,6 +9977,54 @@
    ],
    "tier": "A"
   },
+  "nfl|401873107|1q|total|hi": {
+   "against": 2,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "hou",
+   "date": "2026-12-06",
+   "evidence": [
+    "E4",
+    "E5",
+    "E1",
+    "E8"
+   ],
+   "evidence_against": [
+    "E5"
+   ],
+   "for": 6,
+   "game": "401873107",
+   "home": "pit",
+   "id": "nfl|401873107|1q|total|hi",
+   "line": 6.5,
+   "lines": [
+    "HOU 1Q total, 5 straight O",
+    "League: Over: conference games 55% (36-30) +5.68u",
+    "HOU 1Q total, leans O 7 of 11"
+   ],
+   "mkt": "total",
+   "net": 4,
+   "other": "League trend: rest edge games have gone Under, 38-28 (58%) this season.",
+   "pick": "1Q Over 6.5",
+   "posted": "2026-12-06T16:35Z",
+   "price": -122,
+   "says": [
+    "HOU has gone Over in 5 straight 1st quarters.",
+    "League trend: conference games have gone Over, 36-30 (55%) this season.",
+    "HOU has gone Over in the 1st quarter in 7 of 11 this season.",
+    "Season scoring averages project 8.8 in the 1st quarter, against a total of 6.5."
+   ],
+   "seg": "1q",
+   "sel": "hi",
+   "sport": "nfl",
+   "start": "2026-12-07T01:20Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Rider"
+   ],
+   "tier": "B"
+  },
   "nfl|401873108|1h|total|lo": {
    "against": 3,
    "agree": 7,
