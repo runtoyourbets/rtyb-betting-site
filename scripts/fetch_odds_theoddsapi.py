@@ -250,11 +250,22 @@ def pull_sport(sport, now, hourly):
                 continue
             away_name, home_name = (e['home_team'], e['away_team']) if flipped else (e['away_team'], e['home_team'])
             use = ahead_books(sport) if ahead(A.parse(g.get('start')) or now, now) else books
-            data = A.event_odds(sport, e['id'], [k for _, _, k in keys], use)
+            main = [x for x in keys if x[1] != 'tt']
+            data = A.event_odds(sport, e['id'], [k for _, _, k in main], use)
             if not data:
                 status['failed'] += 1
                 continue
-            lines, rows = B.closing(sport, data.get('bookmakers'), keys, away_name, home_name, use)
+            lines, rows = B.closing(sport, data.get('bookmakers'), main, away_name, home_name, use)
+            # team totals: Unabated has none, so they come from A.BOOKS (DraftKings, FanDuel,
+            # BetMGM, Caesars, Fanatics...: NHL 1P team totals are DraftKings and FanDuel only)
+            # in their own call, one region like the main one (Dec 5)
+            tt = [x for x in keys if x[1] == 'tt']
+            ttd = A.event_odds(sport, e['id'], [k for _, _, k in tt], A.BOOKS) if tt else None
+            if ttd:
+                tl, tr = B.closing(sport, ttd.get('bookmakers'), tt, away_name, home_name, A.BOOKS)
+                for seg in tl:
+                    lines.setdefault(seg, {}).update(tl[seg])
+                    rows.setdefault(seg, {}).update(tr[seg])
             key = f"{g['date']}|{g['away']}|{g['home']}"
             rec = games_doc.setdefault(key, {'date': g['date'], 'away': g['away'], 'home': g['home'], 'segments': {}})
             rec.update(start=g.get('start'), event=e['id'], pulled=now.isoformat(timespec='seconds'))

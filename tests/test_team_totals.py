@@ -77,6 +77,12 @@ class TeamTotalsTest(unittest.TestCase):
         self.assertIn("['game', 'tt', 'Team Total', 'tt']", js)   # the Game pill's last market
         self.assertIn("if (kind === 'tt')", js)             # four rows: each team's Over, then Under
 
+    def test_live_tt_from_big_books(self):
+        src = open(F.__file__, encoding='utf-8').read()
+        self.assertIn("A.event_odds(sport, e['id'], [k for _, _, k in tt], A.BOOKS)", src)
+        self.assertIn('draftkings', A.BOOKS)
+        self.assertIn('fanduel', A.BOOKS)
+
 
 if __name__ == '__main__':
     unittest.main()
