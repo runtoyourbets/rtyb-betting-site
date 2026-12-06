@@ -84,6 +84,13 @@ class TeamTotalsTest(unittest.TestCase):
         self.assertIn('draftkings', A.BOOKS)
         self.assertIn('fanduel', A.BOOKS)
 
+    def test_weekly_odds_draw(self):
+        # NFL / college football Odds stuck on Loading (Dec 5): draw's own
+        # `var keys` shadowed the week list, so the segment bar read undefined
+        js = open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'assets', 'sport.js'), encoding='utf-8').read()
+        self.assertNotIn('keys.indexOf(cur) < keys.indexOf(thisWeek)', js)
+        self.assertIn('wkIdx(cur) < wkIdx(thisWeek)', js)
+
 
 if __name__ == '__main__':
     unittest.main()

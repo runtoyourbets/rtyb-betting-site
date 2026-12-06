@@ -4653,6 +4653,8 @@
         var want = one ? one.day : urlDate();
         cur = want || defaultDate(dates.filter(function(d) { return O.days[d]; }).length ? dates.filter(function(d) { return O.days[d]; }) : dates);
       }
+      // a week's place in the list (the 2nd Half pill shows on past weeks)
+      function wkIdx(x) { return weeks ? weeks.map(function(w) { return w.key; }).indexOf(x) : -1; }
       function slate() {
         if (!weeks) return O.days[cur] ? [cur] : [];
         var w = weeks.filter(function(x) { return x.key === cur; })[0];
@@ -4787,7 +4789,7 @@
         var lined = mk && games.some(function(g) { if (k === '2h') return h2Line(g, m); var b = ((gsrc(g, k).books || {})[k] || {})[m]; return b && Object.keys(b).length; });
         var cols = games.length ? columns(games, k, m) : [];
         var html = one ? '' : weeks ? weekBar(weeks, cur, thisWeek) : dateBar(cur, dates, true);
-        html += '<div class="ob-stick" id="obStick"><div class="sport-seg-row odds-controls">' + oddsSegBar(k, h2, !one && (weeks ? keys.indexOf(cur) < keys.indexOf(thisWeek) : cur < todayET())) +
+        html += '<div class="ob-stick" id="obStick"><div class="sport-seg-row odds-controls">' + oddsSegBar(k, h2, !one && (weeks ? wkIdx(cur) < wkIdx(thisWeek) : cur < todayET())) +
           '<div class="seg-toggle" id="oddsMkt">' + ms.map(function(x) {
             return '<button class="seg-btn" data-mkt="' + x[1] + '" aria-pressed="' + (x[1] === MKT_CUR) + '">' + esc(pillLabel(x)) + '</button>';
           }).join('') + '</div>' + (m === 'tt' ? '<div class="seg-toggle" id="ttOu" role="group" aria-label="Over or Under">' + ['over', 'under'].map(function(x) {
@@ -4830,10 +4832,10 @@
         // (instant: the page can redraw while a smooth scroll runs; the next second's redraws land there too)
         if (hit) { hit.scrollIntoView({ block: 'center', behavior: 'instant' }); setTimeout(function() { OG_HASH = null; }, 1500); }
         if (weeks) {
-          var keys = weeks.map(function(w) { return w.key; }), i = keys.indexOf(cur);
+          var wks = weeks.map(function(w) { return w.key; }), i = wks.indexOf(cur);
           var p = document.getElementById('weekPrev'), n = document.getElementById('weekNext'), now = document.getElementById('weekNowBtn');
-          if (p) p.onclick = function() { if (i > 0) go(keys[i - 1]); };
-          if (n) n.onclick = function() { if (i < keys.length - 1) go(keys[i + 1]); };
+          if (p) p.onclick = function() { if (i > 0) go(wks[i - 1]); };
+          if (n) n.onclick = function() { if (i < wks.length - 1) go(wks[i + 1]); };
           if (now) now.onclick = function() { go(thisWeek); };
         } else wireDateBar(dates, cur, go);
         document.getElementById('dateCal').onclick = function() { openCalendar({ days: O.days, cur: cur, weeks: weeks, onPick: go }); };
