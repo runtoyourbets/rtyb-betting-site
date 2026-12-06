@@ -43,17 +43,21 @@
     if (sport === 'mlb') return k === '1i' ? ['rfi'] : ['ml', 'ats', 'total'];
     return ['ats', 'total', 'ml'];
   }
+  // Team totals (Dec 5; data.json `tt`: the segments with team totals): each
+  // team's own total, Over = the hit side. hasTT / withTT add its column
+  function hasTT(ctx, k) { return ((ctx.D || {}).tt || []).indexOf(k) !== -1; }
+  function withTT(ctx, k, ms) { return hasTT(ctx, k) && ms.indexOf('tt') === -1 ? ms.concat(['tt']) : ms; }
   function lineWord(sport) { return sport === 'nhl' ? 'Puck Line' : sport === 'mlb' ? 'Run Line' : 'Spread'; }
   // a market's name (the pills' names everywhere on the site)
   function mktName(sport, k, m) {
-    if (k === 'game') return { ml: 'Moneyline', ats: lineWord(sport), total: 'Total' }[m] || m;
-    if (sport === 'mlb') return { rfi: 'NRFI / YRFI', ml: 'F5 Moneyline', ats: 'F5 Run Line', total: 'F5 Total' }[m] || m;
-    return { ats: 'Spread', total: sport === 'nhl' ? 'Total 1.5' : 'Total', ml: 'Moneyline', btts: 'BTTS', ml3: 'Tie · 3-Way', rfi: 'NRFI / YRFI' }[m] || m;
+    if (k === 'game') return { ml: 'Moneyline', ats: lineWord(sport), total: 'Total', tt: 'Team Total' }[m] || m;
+    if (sport === 'mlb') return { rfi: 'NRFI / YRFI', ml: 'F5 Moneyline', ats: 'F5 Run Line', total: 'F5 Total', tt: 'F5 Team Total' }[m] || m;
+    return { ats: 'Spread', total: sport === 'nhl' ? 'Total 1.5' : 'Total', ml: 'Moneyline', btts: 'BTTS', ml3: 'Tie · 3-Way', rfi: 'NRFI / YRFI', tt: 'Team Total' }[m] || m;
   }
   // short heads in tight spots: SPREAD · O/U · ML, NHL ML · O/U · BTTS · TIE
   function mktShort(sport, k, m) {
     var line = sport === 'mlb' ? 'RL' : sport === 'nhl' ? 'PL' : 'Spread';
-    var s = { ml: 'ML', ml3: 'Tie', ats: line, total: 'O/U', btts: 'BTTS', rfi: 'NRFI' }[m] || m;
+    var s = { ml: 'ML', ml3: 'Tie', ats: line, total: 'O/U', btts: 'BTTS', rfi: 'NRFI', tt: 'TT' }[m] || m;
     return sport === 'mlb' && k === 'f5' ? 'F5 ' + s : s;
   }
 
@@ -431,10 +435,21 @@
     return '<td class="mc-cell mx-big"><span class="cell mx-bigc">' + (bk ? '<span class="mx-bigbk">' + bookLogo(ctx, bk, 22) + '</span>' : '') +
       '<span class="mx-bigo">' + (ln ? '<span class="ob-ln">' + esc(ln) + '</span><span class="ob-pr">' + esc(priceTxt(v.price)) + '</span>' : '<span class="ob-ln">' + esc(priceTxt(v.price)) + '</span>') + '</span></span></td>';
   }
+  // a team total's best Over for one team: {line, price}; its book: the same Over at the same line
+  function ttVal(v, side) { var t = (v || {})[side]; return t && typeof t.line === 'number' && t.over != null ? { line: t.line, price: typeof t.over === 'object' ? t.over.price : t.over } : null; }
+  function ttCell(ctx, og, k, side, v) {
+    if (!v) return '<td class="mc-cell mx-big">' + oddsCell('', null) + '</td>';
+    var bk = ogBlock(og, k, 'books').tt || {}, hit = null;
+    Object.keys(bk).forEach(function(b) { var w = ttVal(bk[b], side); if (!hit && w && w.line === v.line && w.price === v.price) hit = b; });
+    return '<td class="mc-cell mx-big"><span class="cell mx-bigc">' + (hit ? '<span class="mx-bigbk">' + bookLogo(ctx, hit, 22) + '</span>' : '') +
+      '<span class="mx-bigo"><span class="ob-ln">o' + esc(num1(v.line)) + '</span><span class="ob-pr">' + esc(priceTxt(v.price)) + '</span></span></span></td>';
+  }
   function oddsPane(ctx, og, x, k) {
-    var g = x.g, ms = markets(ctx.sport, k).filter(function(m) { return m !== 'ml3'; }), best = ogBlock(og, k, 'best');
+    var g = x.g, ms = withTT(ctx, k, markets(ctx.sport, k).filter(function(m) { return m !== 'ml3'; })), best = ogBlock(og, k, 'best');
     var rows = ['away', 'home'].map(function(side, i) {
-      return '<tr><th scope="row" class="mc-team">' + teamCellHtml(ctx, g[side]) + '</th>' + ms.map(function(m) { return bigCell(ctx, og, k, m, SIDES[m][i], sideVal(best[m], m, SIDES[m][i])); }).join('') + '</tr>';
+      return '<tr><th scope="row" class="mc-team">' + teamCellHtml(ctx, g[side]) + '</th>' + ms.map(function(m) {
+        if (m === 'tt') return ttCell(ctx, og, k, side, ttVal(best.tt, side));
+        return bigCell(ctx, og, k, m, SIDES[m][i], sideVal(best[m], m, SIDES[m][i])); }).join('') + '</tr>';
     }).join('');
     var head = '<thead><tr><th scope="col" class="mc-st">' + esc(dayChip(g.start, x.d)) + '</th>' + ms.map(function(m) { return '<th scope="col"><span class="mk-h">' + esc(mktShort(ctx.sport, k, m)) + '</span></th>'; }).join('') + '</tr></thead>';
     var three = '';
@@ -460,12 +475,20 @@
       res = yn(done && done.tot, home ? 'U' : 'O');
     } else if (m === 'btts') { price = o.btts ? o.btts[home ? 'no' : 'yes'] : null; line = home ? 'No' : 'Yes'; res = yn(done && done.btts, home ? 'N' : 'Y'); if (price == null) line = null; }
     else if (m === 'rfi') { price = o.nrfi_yrfi ? o.nrfi_yrfi[home ? 'nrfi' : 'yrfi'] : null; line = home ? 'NRFI' : 'YRFI'; res = yn(done && done.rfi, home ? 'N' : 'Y'); if (price == null) line = null; }
+    else if (m === 'tt') {
+      // the row's team total: its Over line and price; warm Over, cool Under, push yellow
+      var tq = (o.tt || {})[home ? 'home' : 'away'];
+      if (tq && typeof tq.line === 'number') { line = 'o' + num1(tq.line); price = tq.over; }
+      var tx = done && !done.na ? (done.tt || [])[row] : null;
+      var tcls = line == null || !tx || tx === 'NA' ? '' : tx === 'O' ? ' mc-warm' : tx === 'U' ? ' mc-cool' : ' mc-p';
+      return '<td class="mc-cell' + tcls + '">' + oddsCell(line, price) + '</td>';
+    }
     var none = line == null && price == null, ou = m === 'total' || m === 'btts' || m === 'rfi';
     var hl = none || !res ? '' : ou ? (res === 'W' ? (row === 0 ? ' mc-warm' : ' mc-cool') : res === 'P' ? ' mc-p' : '') : res === 'W' ? ' mc-w' : res === 'L' ? ' mc-l' : ' mc-p';
     return '<td class="mc-cell' + hl + '">' + oddsCell(line, price) + '</td>';
   }
   function resultPane(ctx, x, k) {
-    var g = x.g, ms = markets(ctx.sport, k).filter(function(m) { return m !== 'ml3'; }), sc = segScore(ctx, g, k);
+    var g = x.g, ms = withTT(ctx, k, markets(ctx.sport, k).filter(function(m) { return m !== 'ml3'; })), sc = segScore(ctx, g, k);
     var st = segDone(g, k) ? 'FINAL' : g.state === 'in' && SHOW_LIVE ? liveText(g) : '';
     var rows = ['away', 'home'].map(function(side, i) {
       return '<tr><th scope="row" class="mc-team"><div class="mc-tw">' + teamCellHtml(ctx, g[side]) + (sc ? '<b class="mc-sc">' + esc(sc[i]) + '</b>' : '') + '</div></th>' +
@@ -820,6 +843,12 @@
     }
     if (m === 'btts') return r.btts === 'Y' || r.btts === 'N' ? { r: r.btts === 'Y' ? 'W' : 'L', u: u.btts ? u.btts[0] : null } : null;
     if (m === 'rfi') return r.rfi === 'Y' || r.rfi === 'N' ? { r: r.rfi === 'N' ? 'W' : 'L', u: u.rfi ? u.rfi[1] : null } : null;
+    if (m === 'tt') {   // the team's own total: Over = W, units its Over's; only games with its line
+      var tx = (r.tt || [])[i];
+      if (!tx || tx === 'NA' || !(o.tt || {})[home ? 'home' : 'away']) return null;
+      var tr = { O: 'W', U: 'L', P: 'T' }[tx];
+      return { r: tr, u: u.tt && u.tt[i * 2] != null ? u.tt[i * 2] : fbUnits(tr) };
+    }
     return null;
   }
   function agg(games, slug, k, m, side) {
@@ -921,9 +950,9 @@
   // ------------------------------------------------------------ 7. HEAD TO HEAD
   // the columns per segment: the period family's and the spread family's markets (no Tie · 3-Way here)
   function logMarkets(ctx, k) {
-    if (ctx.sport === 'nhl') return k === 'game' ? ['su', 'ats', 'total'] : ['su', 'total', 'btts'];
-    if (ctx.sport === 'mlb') return k === '1i' ? ['su', 'rfi'] : ['su', 'ats', 'total'];
-    return ['su', 'ats', 'total'];
+    var ms = ctx.sport === 'nhl' ? (k === 'game' ? ['su', 'ats', 'total'] : ['su', 'total', 'btts'])
+      : ctx.sport === 'mlb' ? (k === '1i' ? ['su', 'rfi'] : ['su', 'ats', 'total']) : ['su', 'ats', 'total'];
+    return withTT(ctx, k, ms);   // the team total last (the log's team's own)
   }
   // one market's cell for one meeting, from a team's side (log) or the game's (null)
   function marketCell(ctx, g, k, m, slug) {
@@ -1000,6 +1029,12 @@
     if (m === 'rfi') {
       if (r.rfi !== 'Y' && r.rfi !== 'N') return td('-');
       return td(r.rfi === 'Y' ? 'YRFI' : 'NRFI', r.rfi === 'Y' ? 'res-over' : 'res-under', priceTxt((o.nrfi_yrfi || {})[r.rfi === 'Y' ? 'yrfi' : 'nrfi']));
+    }
+    if (m === 'tt') {   // this team's own total: the line, Over warm / Under cool, the hit side's price
+      var tq = (o.tt || {})[sd], tx = (r.tt || [])[home ? 1 : 0];
+      if (!tq || typeof tq.line !== 'number' || !tx || tx === 'NA') return td('-');
+      var th = tx === 'O' ? 'over' : tx === 'U' ? 'under' : null, tpx = th ? priceTxt(tq[th]) : '';
+      return td(num1(tq.line), th === 'over' ? 'res-over' : th === 'under' ? 'res-under' : '', tpx ? th.charAt(0) + ' ' + tpx : '');
     }
     return td('-');
   }
@@ -1406,7 +1441,7 @@
     team: team, code: code, shortName: shortName, nameHtml: nameHtml, teamUrl: teamUrl, badge: badge, teamLink: teamLink,
     allGames: allGames, meetings: meetings, gameState: gameState, segDone: segDone, segRes: segRes, segOdds: segOdds, inWindow: inWindow,
     section: section, pills: pills, pane: pane, segPills: segPills, tag: tag, status: status, heat: heat, mirror: mirror,
-    register: register, page: page, teamSeqs: teamSeqs, leanOf: leanOf, matchupTrends: matchupTrends, leagueTrends: leagueTrends, liveText: liveText, SHOW_LIVE: SHOW_LIVE, segScore: segScore, pairUrl: pairUrl, teamSlug: teamSlug, WINDOW_BACK_DAYS: WINDOW_BACK, WINDOW_AHEAD_DAYS: WINDOW_AHEAD
+    register: register, page: page, hasTT: hasTT, withTT: withTT, ttVal: ttVal, teamSeqs: teamSeqs, leanOf: leanOf, matchupTrends: matchupTrends, leagueTrends: leagueTrends, liveText: liveText, SHOW_LIVE: SHOW_LIVE, segScore: segScore, pairUrl: pairUrl, teamSlug: teamSlug, WINDOW_BACK_DAYS: WINDOW_BACK, WINDOW_AHEAD_DAYS: WINDOW_AHEAD
   };
   // the team pages' renderer (scripts/team_render.js) builds on these: one set of components, no copies
   API.internals = { labelText: labelText, matchupTrends: matchupTrends, ttOf: ttOf, ttHelpers: ttHelpers, lineAbbr: lineAbbr, minEdge: minEdge, bet: bet, agg: agg, teamFinals: teamFinals, recordHtml: recordHtml, unitsHtml: unitsHtml, teamChip: teamChip, pillTeam: pillTeam,

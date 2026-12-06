@@ -29,7 +29,7 @@
     return s;
   }
   // the 2nd Half: results only (no saved lines): the moneyline as a straight-up result
-  function mkts(ctx, k) { return k === '2h' ? ['ats', 'total', 'ml'] : R.markets(ctx.sport, k); }
+  function mkts(ctx, k) { return R.withTT(ctx, k, k === '2h' ? ['ats', 'total', 'ml'] : R.markets(ctx.sport, k)); }
   function segPills(ctx, group, ks) { return pills(group, ks.map(function(k) { return [k, esc(SEG_NAME[k])]; }), ks[0]); }
   // fewer games in a split: the record only, dimmed, no % or color (Chris, Nov 30:
   // 5 for daily sports, 3 for weekly)
@@ -70,7 +70,7 @@
     var rec = a.w + '-' + a.l + (a.t ? '-' + a.t : '');
     if (a.gp < minN(ctx)) return '<div class="mx-heat tp2-thin"><span class="mx-rec nw">' + rec + '</span></div>';
     var units = a.priced ? I.unitsHtml(a.units) : '-';
-    var pair = m === 'total' || m === 'btts' || m === 'rfi', p = a.pct;
+    var pair = m === 'total' || m === 'btts' || m === 'rfi' || m === 'tt', p = a.pct;
     var cls = p == null ? '' : pair ? (p >= 0.6 ? ' res-over' : p <= 0.4 ? ' res-under' : '') : (p >= 0.6 ? ' mx-hot' : p <= 0.4 ? ' mx-cold' : '');
     // % view: "55% (6-5-4)"; Units view: "+1.20u (6-5-4)"; ties stay in the record (no separate tie %)
     return '<div class="mx-heat' + cls + '"><span class="sx-pct"><b class="tp2-p">' + I.pctTxt(p) + '</b></span><span class="sx-u"><b class="tp2-p">' + units + '</b></span> ' +
@@ -79,6 +79,7 @@
   // the headers: O/U (over-under record), BTTS (yes-no), NRFI, the rest by name
   function colHead(ctx, k, m) {
     if (m === 'total') return 'O/U';
+    if (m === 'tt') return 'TT O/U';   // the team's own total, its over-under record
     return R.mktName(ctx.sport, k, m);
   }
   function teamGamesAll(ctx, slug) {
@@ -106,6 +107,13 @@
   // Next Game cells: the best current price for the team's side (totals: the Over; BTTS: Yes; NRFI; the Tie)
   function nextCell(ctx, og, x, k, m, slug) {
     var g = x.g;
+    if (m === 'tt') {   // the team's own total: its best Over (as the Total column shows the Over)
+      var tv = og ? R.ttVal(I.ogBlock(og, k, 'best').tt, sideOf(g, slug)) : null;
+      if (!tv) return '<td class="mc-cell">' + I.oddsCell('', null) + '</td>';
+      var tbk = null, rows = I.ogBlock(og, k, 'books').tt || {};
+      Object.keys(rows).forEach(function(b) { var w = R.ttVal(rows[b], sideOf(g, slug)); if (!tbk && w && w.line === tv.line && w.price === tv.price) tbk = b; });
+      return '<td class="mc-cell">' + I.oddsCell('O ' + I.num1(tv.line), tv.price) + '<span class="tp2-note">' + esc(code(ctx, slug)) + (tbk ? ' ' + I.bookLogo(ctx, tbk, 12) : '') + '</span></td>';
+    }
     var sd = m === 'total' ? 'over' : m === 'btts' ? 'yes' : m === 'rfi' ? 'nrfi' : m === 'ml3' ? 'draw' : sideOf(g, slug);
     var best = og ? I.sideVal(I.ogBlock(og, k, 'best')[m], m, sd) : null;
     if (!best) return '<td class="mc-cell">' + I.oddsCell('', null) + '</td>';
@@ -139,6 +147,14 @@
     if (m === 'rfi' && o.nrfi_yrfi && (r.rfi === 'Y' || r.rfi === 'N')) {
       return cell(r.rfi === 'Y' ? 'YRFI' : 'NRFI', o.nrfi_yrfi[r.rfi === 'Y' ? 'yrfi' : 'nrfi'], r.rfi === 'Y' ? 'mc-o' : 'mc-u');
     }
+    if (m === 'tt') {   // this team's own total: the side that happened, Over warm / Under cool
+      var tq = (o.tt || {})[sd], tx = (r.tt || [])[home ? 1 : 0];
+      if (tq && typeof tq.line === 'number' && tx && tx !== 'NA') {
+        if (tx === 'P') return cell('P ' + I.num1(tq.line), null);
+        return cell((tx === 'O' ? 'O ' : 'U ') + I.num1(tq.line), tq[tx === 'O' ? 'over' : 'under'], tx === 'O' ? 'mc-o' : 'mc-u');
+      }
+      return cell('', null);
+    }
     if (m === 'ml3' && o.ml3 && r.su && r.su !== 'NA') {
       var z = mineRes(r.su);
       return cell(code(ctx, slug), o.ml3[sd], z === 'W' ? 'mc-w' : '');
@@ -153,6 +169,7 @@
     // columns: the first segment's markets (NHL Game's Puck Line joins under Spread's column)
     var cols = mkts(ctx, ks[0]).slice();
     ks.forEach(function(k) { mkts(ctx, k).forEach(function(m) { if (cols.indexOf(m) === -1) cols.push(m); }); });
+    if (cols.indexOf('tt') !== -1) cols = cols.filter(function(m) { return m !== 'tt'; }).concat(['tt']);   // TT last
     var head = '<tr><th scope="col" class="mc-st"></th>' + cols.map(function(m) { return '<th scope="col"><span class="mk-h">' + esc(R.mktShort(ctx.sport, ks[0], m).replace(/^F5 /, '')) + '</span></th>'; }).join('') + '</tr>';
     var rows = ks.map(function(k) {
       var sc = R.segScore(ctx, g, k), label = '<span class="tp2-seg">' + esc(SEG_TAG[k]) + '</span>';
@@ -205,11 +222,13 @@
     mlb: 'Moneyline: W-L-T, the Win % leaves ties out. Run line: pushes stay in the record, not the %. Totals: pushes are left out. Units at the closing price.',
     spread: 'Spread and Moneyline: pushes stay in the record, not the %. Totals: pushes are left out. The 2nd Half: results only (no lines saved). Units at the closing price.'
   };
+  var FOOT_TT = ' TT: the team’s own total (O-U, the Over %); pushes are left out.';
   function seasonMarkets(ctx, slug) {
     var tf = finalsOf(ctx, slug), gs = gamesOf(tf), ks = segs(ctx);
     if (!gs.length) return '';
     var cols = [];
     ks.forEach(function(k) { mkts(ctx, k).forEach(function(m) { if (cols.indexOf(m) === -1) cols.push(m); }); });
+    if (cols.indexOf('tt') !== -1) cols = cols.filter(function(m) { return m !== 'tt'; }).concat(['tt']);   // TT last
     var body = ['all', 'home', 'away'].map(function(side, si) {
       // a column's name from the first segment that has the market (NHL: Game's Puck Line)
       function kOf(m) { return ks.filter(function(k) { return mkts(ctx, k).indexOf(m) !== -1; })[0]; }
@@ -233,7 +252,7 @@
     function kOf2(m) { return ks.filter(function(k) { return mkts(ctx, k).indexOf(m) !== -1; })[0]; }
     var mp = '<div class="mx-spm">' + pills('tsmk', cols.map(function(m) { return [m, esc(colHead(ctx, kOf2(m), m))]; }), cols[0]) + '</div>';
     var lines2h = gs.some(function(g) { var o = segOdds(g, '2h'); return o && Object.keys(o).length; });
-    var note = FOOT[ctx.sport] || FOOT.spread;
+    var note = (FOOT[ctx.sport] || FOOT.spread) + (cols.indexOf('tt') !== -1 ? FOOT_TT : '');
     if (lines2h) note = note.replace(' The 2nd Half: results only (no lines saved).', '');
     var foot = '<p class="mx-sub">' + esc(note) + '</p>';
     var title = tf.last ? (ctx.prevLabel ? ctx.prevLabel + ' Season · Final' : 'Last Season · Final') : ctx.off ? (ctx.seasonLabel || '') + ' Season · Final' : 'Season Markets';
@@ -423,7 +442,7 @@
     return segs(ctx).filter(function(k) { return k !== '2h'; }).map(function(k) {
       // the market cards only (Chris, Dec 2: no streaks box); NHL and MLB in Chris's order:
       // ML, Total, BTTS, Tie (1P); ML, Total, Puck / Run Line (Game); YRFI (MLB's 1st inning)
-      var ORDER = { ml: 0, total: 1, btts: 2, ml3: 3, ats: 4, rfi: 0 };
+      var ORDER = { ml: 0, total: 1, btts: 2, ml3: 3, ats: 4, rfi: 0, tt: 5 };
       var ms = mkts(ctx, k).slice(), tag = SEG_TAG[k] || k;
       if (ctx.sport === 'nhl' || ctx.sport === 'mlb') ms.sort(function(a, b) { return ORDER[a] - ORDER[b]; });
       var out = ms.map(function(m) {
@@ -433,7 +452,7 @@
         function rate(a) { return m === 'btts' ? (a.w + a.l ? a.l / (a.w + a.l) : null) : a.pct; }   // BTTS No
         list = list.filter(function(x) { return byU ? x.a.priced : rate(x.a) != null; });
         list.sort(function(x, y) { return byU ? y.a.units - x.a.units : rate(y.a) - rate(x.a) || y.a.gp - x.a.gp; });
-        var name = { total: ctx.sport === 'nhl' && k !== 'game' ? 'Over 1.5' : 'Over', btts: 'BTTS No', ml3: 'Tie' }[m] || R.mktName(ctx.sport, 'game', m);
+        var name = { total: ctx.sport === 'nhl' && k !== 'game' ? 'Over 1.5' : 'Over', btts: 'BTTS No', ml3: 'Tie', tt: 'Team Total Over' }[m] || R.mktName(ctx.sport, 'game', m);
         if (m === 'rfi') name = 'YRFI';
         return card(tag + ' ' + name, list.slice(0, LEAD_N).map(function(x, i) {
           var rec = m === 'btts' ? x.a.l + '-' + x.a.w : x.a.w + '-' + x.a.l + (x.a.t ? '-' + x.a.t : '');
