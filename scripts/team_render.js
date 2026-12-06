@@ -170,7 +170,9 @@
     var cols = mkts(ctx, ks[0]).slice();
     ks.forEach(function(k) { mkts(ctx, k).forEach(function(m) { if (cols.indexOf(m) === -1) cols.push(m); }); });
     if (cols.indexOf('tt') !== -1) cols = cols.filter(function(m) { return m !== 'tt'; }).concat(['tt']);   // TT last
-    var head = '<tr><th scope="col" class="mc-st"></th>' + cols.map(function(m) { return '<th scope="col"><span class="mk-h">' + esc(R.mktShort(ctx.sport, ks[0], m).replace(/^F5 /, '')) + '</span></th>'; }).join('') + '</tr>';
+    // phones: a 6-column grid (NHL) drops TT, which Season Markets and the Game Log still show (Dec 5)
+    var ttc = function(m) { return m === 'tt' && cols.length >= 6 ? ' class="tp2-ttc"' : ''; };
+    var head = '<tr><th scope="col" class="mc-st"></th>' + cols.map(function(m) { return '<th scope="col"' + ttc(m) + '><span class="mk-h">' + esc(R.mktShort(ctx.sport, ks[0], m).replace(/^F5 /, '')) + '</span></th>'; }).join('') + '</tr>';
     var rows = ks.map(function(k) {
       var sc = R.segScore(ctx, g, k), label = '<span class="tp2-seg">' + esc(SEG_TAG[k]) + '</span>';
       if (which === 'last' && sc) {
@@ -178,8 +180,9 @@
         label += '<span class="tp2-sc">' + (w ? esc(code(ctx, w)) + ' ' : 'Tied ') + hi + '-' + lo + '</span>';
       }
       return '<tr><th scope="row" class="mc-team">' + label + '</th>' + cols.map(function(m) {
-        if (mkts(ctx, k).indexOf(m) === -1) return '<td class="mc-cell mc-none"></td>';
-        return which === 'next' ? nextCell(ctx, og, x, k, m, slug) : lastCell(ctx, g, k, m, slug);
+        if (mkts(ctx, k).indexOf(m) === -1) return '<td class="mc-cell mc-none' + (ttc(m) ? ' tp2-ttc' : '') + '"></td>';
+        var c = which === 'next' ? nextCell(ctx, og, x, k, m, slug) : lastCell(ctx, g, k, m, slug);
+        return ttc(m) ? c.replace('class="mc-cell', 'class="mc-cell tp2-ttc') : c;
       }).join('') + '</tr>';
     }).join('');
     return '<table class="mc-grid tp2-grid" style="--mc-n:' + cols.length + '"><thead>' + head + '</thead><tbody>' + rows + '</tbody></table>';
