@@ -3951,6 +3951,11 @@
    "agree": 3,
    "align": "Aligned",
    "away": "charleston-southern-buccaneers",
+   "close": {
+    "line": null,
+    "price": -120
+   },
+   "clv": -0.029,
    "date": "2026-12-05",
    "evidence": [
     "E4",
@@ -4623,6 +4628,11 @@
    "agree": 3,
    "align": "Aligned",
    "away": "south-dakota-state-jackrabbits",
+   "close": {
+    "line": null,
+    "price": -120
+   },
+   "clv": -0.0344,
    "date": "2026-12-05",
    "evidence": [
     "E4",
@@ -6462,6 +6472,11 @@
    "agree": 3,
    "align": "Mixed",
    "away": "valparaiso-beacons",
+   "close": {
+    "line": null,
+    "price": -215
+   },
+   "clv": -0.0317,
    "date": "2026-12-05",
    "evidence": [
     "E4",
@@ -12038,6 +12053,11 @@
    "agree": 5,
    "align": "Mixed",
    "away": "TB",
+   "close": {
+    "line": null,
+    "price": 165
+   },
+   "clv": -0.0073,
    "date": "2026-12-05",
    "evidence": [
     "E1",
@@ -12085,6 +12105,11 @@
    "agree": 3,
    "align": "Mixed",
    "away": "TB",
+   "close": {
+    "line": null,
+    "price": 120
+   },
+   "clv": -0.0455,
    "date": "2026-12-05",
    "evidence": [
     "E5",
@@ -12129,6 +12154,12 @@
    "agree": 3,
    "align": "Mixed",
    "away": "TB",
+   "close": {
+    "line": 1.5,
+    "price": -110
+   },
+   "clv": -0.0216,
+   "clv_line": 0.0,
    "date": "2026-12-05",
    "evidence": [
     "E1",
@@ -12174,6 +12205,11 @@
    "agree": 3,
    "align": "Mixed",
    "away": "COL",
+   "close": {
+    "line": null,
+    "price": 175
+   },
+   "clv": -0.0137,
    "date": "2026-12-05",
    "evidence": [
     "E5",
@@ -12217,6 +12253,11 @@
    "agree": 4,
    "align": "Split",
    "away": "COL",
+   "close": {
+    "line": null,
+    "price": -150
+   },
+   "clv": 0.0237,
    "date": "2026-12-05",
    "evidence": [
     "E4",
@@ -12267,6 +12308,11 @@
    "agree": 7,
    "align": "Aligned",
    "away": "TOR",
+   "close": {
+    "line": null,
+    "price": -190
+   },
+   "clv": 0.0,
    "date": "2026-12-05",
    "evidence": [
     "E1",
@@ -12321,6 +12367,11 @@
    "agree": 6,
    "align": "Split",
    "away": "TOR",
+   "close": {
+    "line": null,
+    "price": -190
+   },
+   "clv": 0.0,
    "date": "2026-12-05",
    "evidence": [
     "E5",
@@ -12375,6 +12426,12 @@
    "agree": 4,
    "align": "Split",
    "away": "TOR",
+   "close": {
+    "line": 6.5,
+    "price": -108
+   },
+   "clv": 0.0242,
+   "clv_line": 0.0,
    "date": "2026-12-05",
    "evidence": [
     "E4",
@@ -12425,6 +12482,12 @@
    "agree": 5,
    "align": "Mixed",
    "away": "WPG",
+   "close": {
+    "line": 1.5,
+    "price": -145
+   },
+   "clv": 0.0174,
+   "clv_line": 0.0,
    "date": "2026-12-05",
    "evidence": [
     "E3",
@@ -12474,6 +12537,12 @@
    "agree": 6,
    "align": "Mixed",
    "away": "WPG",
+   "close": {
+    "line": 1.5,
+    "price": -175
+   },
+   "clv": -0.009,
+   "clv_line": 0.0,
    "date": "2026-12-05",
    "evidence": [
     "E5",
@@ -12524,6 +12593,12 @@
    "agree": 5,
    "align": "Aligned",
    "away": "WPG",
+   "close": {
+    "line": 6.5,
+    "price": -104
+   },
+   "clv": -0.0024,
+   "clv_line": 0.0,
    "date": "2026-12-05",
    "evidence": [
     "E1",
