@@ -4006,12 +4006,13 @@
    "sel": "away",
    "sport": "ncaab",
    "start": "2026-12-06T00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Rider"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "ncaab|401911820|1h|ats|away": {
    "against": 0,

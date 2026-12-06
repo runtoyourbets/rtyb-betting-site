@@ -1,15 +1,15 @@
 {
  "mlb": {
-  "hash": "5b1f03874b61d21c44b07a0f226866013cbe4fc0",
-  "updated": "2026-11-22T23:33:26Z"
+  "hash": "bc9a05e1a7a18e997283136b113b1f117be03972",
+  "updated": "2026-12-06T02:44:41Z"
  },
  "nba": {
   "hash": "5bd4ed9634aa8f1a823c974f6ef8fe2e072dd694",
   "updated": "2026-12-06T02:11:37Z"
  },
  "ncaab": {
-  "hash": "3119b1183ca3380ff2ed6c5e46ac75ac8bf9d68e",
-  "updated": "2026-12-06T02:28:13Z"
+  "hash": "f453c3a3906347618aa6e7796d621c0ab17cf961",
+  "updated": "2026-12-06T02:44:41Z"
  },
  "ncaaf": {
   "hash": "918e35712d2d3dba72f6f099d18269a0c47292e2",
@@ -25,32 +25,32 @@
  },
  "pages": {
   "/": {
-   "hash": "b2a63f67bb980d1969fde3cec0561a3323996b84",
-   "updated": "2026-12-06T02:28:13Z"
+   "hash": "77072ef08954acdf8f08e652c950e6b8b4741e76",
+   "updated": "2026-12-06T02:44:41Z"
   },
   "college-basketball/": {
    "hash": "0e983a764a8d047c7cf4c2dc07284e9a898b0fb3",
    "updated": "2026-12-06T02:28:13Z"
   },
   "college-football/": {
-   "hash": "b3beb144e6e221dac679ba54446cb73e5ecaf11e",
-   "updated": "2026-12-06T02:11:37Z"
+   "hash": "1ed545187f3ee5b6bf216c643f22bc1732a95c9d",
+   "updated": "2026-12-06T02:44:41Z"
   },
   "mlb/": {
    "hash": "efc86ed6448a708b151a4a817abbcd5a2677ced2",
    "updated": "2026-12-06T02:11:37Z"
   },
   "nba/": {
-   "hash": "6e02bd326dc9a5c73e37d89b91c18f061478bbad",
-   "updated": "2026-12-06T02:11:37Z"
+   "hash": "ee118d39d9292640d28a803925b4d296751594c6",
+   "updated": "2026-12-06T02:44:41Z"
   },
   "nfl/": {
-   "hash": "e3dfb3718645e9fd13c5c562ca7cda229b534614",
-   "updated": "2026-12-06T02:28:13Z"
+   "hash": "d53c29d8de6159589ca198aa761502fd653e40b3",
+   "updated": "2026-12-06T02:44:41Z"
   },
   "nhl/": {
-   "hash": "b5bd2fdbe49cc73133c9a0ccb6a8595db6a8c6af",
-   "updated": "2026-12-06T02:28:13Z"
+   "hash": "4300629a8b31b98435a571d67a6ab9bb5716ed11",
+   "updated": "2026-12-06T02:44:41Z"
   },
   "wnba/": {
    "hash": "875866ce64772f6860fdf5c73007911f575915bf",
@@ -58,7 +58,7 @@
   }
  },
  "wnba": {
-  "hash": "a1637ec553980cebdb47eed149247216f587fee0",
-  "updated": "2026-11-23T14:18:08Z"
+  "hash": "245285b030cec911930f5f68d6222ca074e750bd",
+  "updated": "2026-12-06T02:44:41Z"
  }
 }
