@@ -333,8 +333,11 @@ def ld(graph):
 
 def home_graph():
     base = seo_site()
-    return [{'@type': 'WebSite', 'name': SITE, 'url': base},
-            {'@type': 'Organization', 'name': SITE, 'url': base, 'logo': f'{base}assets/share/home.jpg'}]
+    # the name Google shows on results, the spellings people search, and a square logo (Dec 6)
+    alt = ['RTYB', 'runtoyourbets', 'Run to Your Bets', 'runtoyourbets.com']
+    return [{'@type': 'WebSite', 'name': SITE, 'alternateName': alt, 'url': base},
+            {'@type': 'Organization', 'name': SITE, 'alternateName': alt, 'url': base,
+             'logo': {'@type': 'ImageObject', 'url': f'{base}assets/icons/icon-512.png', 'width': 512, 'height': 512}}]
 
 
 def faq_graph(md):

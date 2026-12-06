@@ -208,6 +208,7 @@ def finish_404(base, snippet):
         out = f.read()
     out = tip_script(nowrap(signup.fill(out.replace('__ROOT__', '/'))))
     tags = (f'<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">'
+            f'<link rel="icon" href="/assets/icons/icon-192.png" type="image/png" sizes="192x192">'
             f'<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">{snippet}')
     if 'rel="icon"' not in out:
         out = out.replace('</head>', tags + '</head>', 1)
@@ -242,6 +243,7 @@ def head_block(rel, page_html, base, snippet):
     # the stopwatch favicon (Dec 4): browser tabs, bookmarks, Google results, phone home screens
     tags = [f'<link rel="icon" href="{base}favicon.ico" sizes="48x48">',
             f'<link rel="icon" href="{base}assets/icons/favicon.svg" type="image/svg+xml">',
+            f'<link rel="icon" href="{base}assets/icons/icon-192.png" type="image/png" sizes="192x192">',   # Google's results icon: a multiple of 48
             f'<link rel="apple-touch-icon" href="{base}assets/icons/apple-touch-icon.png">',
             f'<link rel="manifest" href="{base}site.webmanifest">',
             f'<meta property="og:type" content="website">',
