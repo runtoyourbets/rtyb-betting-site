@@ -97,11 +97,12 @@
     function mktHead(k, m) {
       var t = segTag(k);
       if (m === 'total') return t + (k === 'game' && period ? ' Total' : ' O/U' + (D.sport === 'nhl' ? ' 1.5' : ''));
+      if (m === 'tt') return t + ' Team Total';
       return t + ' ' + ({ ml: 'ML', ats: lineWord(), rfi: 'NRFI', btts: 'BTTS', ml3: 'Tie (3-Way)' }[m] || m);
     }
     function mktName(k, m) {
       if (m === 'total') return k === 'game' && period ? 'Total' : D.sport === 'nhl' ? 'Total 1.5' : 'Total';
-      return { ml: 'Moneyline', ats: lineWord(), rfi: 'NRFI / YRFI', btts: 'BTTS', ml3: 'Tie \u00b7 3-Way' }[m] || m;
+      return { ml: 'Moneyline', ats: lineWord(), rfi: 'NRFI / YRFI', btts: 'BTTS', ml3: 'Tie \u00b7 3-Way', tt: 'Team Total' }[m] || m;
     }
     function segName(k) {
       if (k === 'game') return 'Game';
@@ -110,7 +111,8 @@
     }
     // the markets per segment: spread sports Spread + Total (no Moneyline)
     function mkts(k) {
-      var ok = period ? { ml: 1, ats: 1, total: 1, rfi: 1, btts: 1, ml3: 1 } : { ats: 1, total: 1 }, order = period ? ['ml', 'ats', 'total', 'rfi', 'btts', 'ml3'] : ['ats', 'total'];
+      // team totals (Dec 6): each team's own total, Over = W, every sport that has them
+      var ok = period ? { ml: 1, ats: 1, total: 1, rfi: 1, btts: 1, ml3: 1, tt: 1 } : { ats: 1, total: 1, tt: 1 }, order = period ? ['ml', 'ats', 'total', 'rfi', 'btts', 'ml3', 'tt'] : ['ats', 'total', 'tt'];
       var have = {};
       (markets || []).forEach(function(x) { if (x[0] === k && ok[x[1]]) have[x[1]] = 1; });
       return order.filter(function(m) { return have[m]; });
@@ -147,6 +149,11 @@
       if (m === 'total') {
         if (!r.tot || r.tot === 'NA' || !u.tot) return null;
         return { r: r.tot === 'O' ? 'W' : r.tot === 'U' ? 'L' : null, u: u.tot[0] || 0, uf: u.tot[1] || 0 };
+      }
+      if (m === 'tt') {
+        var tv = (r.tt || [])[i];
+        if (!tv || tv === 'NA' || !u.tt) return null;
+        return { r: tv === 'O' ? 'W' : tv === 'U' ? 'L' : null, u: u.tt[2 * i] || 0, uf: u.tt[2 * i + 1] || 0 };
       }
       if (m === 'rfi') {
         if ((r.rfi !== 'Y' && r.rfi !== 'N') || !u.rfi) return null;
@@ -204,7 +211,7 @@
         if (t.rate <= LO) return { id: 'clean_sheet', units: t.uf, rate: 1 - t.rate, w: t.l, l: t.w };
         return null;
       }
-      var pair = m === 'total' || m === 'rfi';
+      var pair = m === 'total' || m === 'rfi' || m === 'tt';
       if (t.rate >= HI) {
         if (m === 'ml' && !(t.u > 0)) return null;   // a moneyline win trend needs positive units
         return { id: pair ? 'fireworks' : 'steamroller', units: t.u, rate: t.rate, w: t.w, l: t.l };
@@ -274,6 +281,10 @@
         var yes = c.id === 'trading_blows', bp = (o.btts || {})[yes ? 'yes' : 'no'];
         return { side: null, kind: yes ? 'Y' : 'N', word: yes ? 'BTTS Yes' : 'BTTS No', num: typeof bp === 'number' ? price(bp) : '' };
       }
+      if (c.m === 'tt') {   // the team's own total: "Bet BOS TT o28.5"
+        var tov = c.id === 'fireworks', tl = (o.tt || {})[c.side];
+        return { side: c.side, kind: tov ? 'O' : 'U', word: tov ? 'TT Over' : 'TT Under', num: (tov ? 'TT o' : 'TT u') + (tl && tl.line != null ? tl.line : '') };
+      }
       if (c.m === 'ml3') {
         var tp = (o.ml3 || {}).draw;
         return { side: null, kind: 'T', word: 'Tie', num: typeof tp === 'number' ? price(tp) : '' };
@@ -293,10 +304,10 @@
     function result(c) {
       var b = bet(c), r = segRes(c.g, c.k);
       if (c.g.state !== 'final' || !r || !r.sc || r.na) return null;
-      var v = c.m === 'ats' ? r.ats : c.m === 'ml' || c.m === 'ml3' ? r.su : c.m === 'total' ? r.tot : c.m === 'btts' ? r.btts : r.rfi;
+      var v = c.m === 'ats' ? r.ats : c.m === 'ml' || c.m === 'ml3' ? r.su : c.m === 'total' ? r.tot : c.m === 'btts' ? r.btts : c.m === 'tt' ? (r.tt || [])[c.side === 'home' ? 1 : 0] : r.rfi;
       if (c.m === 'ml3') return v === 'T' || v === 'P' ? 'hit' : v && v !== 'NA' ? 'miss' : null;
       if (!v || v === 'NA') return null;
-      if ((c.m === 'ats' || c.m === 'ml') && b.side === 'home') v = flip(v);
+      if ((c.m === 'ats' || c.m === 'ml') && b.side === 'home') v = flip(v);   // tt: already the team's own
       return v === b.kind ? 'hit' : v === 'T' || v === 'P' ? 'push' : 'miss';
     }
     // the i: one plain sentence with the team's name (Chris, Dec 1), e.g. "Vegas Golden

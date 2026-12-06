@@ -187,10 +187,10 @@ def _read(path):
         return {}
 
 
-def docs(sp):
+def docs(sp, every=False):
     """[(doc, current?)]: the season data.json holds (NHL: sport.json), then
     last season's (history.json; NHL: history-games.json), each with games
-    {day: [game]}."""
+    {day: [game]}. every: the older kept seasons too (Dec 6: archives)."""
     d = os.path.join(ROOT, sp['slug'])
     cur = _read(os.path.join(d, 'sport.json' if sp['key'] == 'nhl' else 'data.json'))
     info = cur.get('history') or {}
@@ -198,6 +198,11 @@ def docs(sp):
     out = [(cur, True)] if cur.get('games') else []
     if isinstance(prev.get('games'), dict) and prev['games']:
         out.append((prev, False))
+    if every:
+        for a in (cur.get('archives') or [])[1:]:
+            old = _read(os.path.join(d, a['file']))
+            if isinstance(old.get('games'), dict) and old['games']:
+                out.append((dict(old, seasonLabel=a.get('label') or old.get('seasonLabel')), False))
     return out
 
 

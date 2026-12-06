@@ -385,7 +385,7 @@ def tonight(sp, doc, running, today):
 def build(sp, today=None):
     """The streaks.json document."""
     today = today or datetime.now(sport_build.ET).date()
-    docs = due_factor.docs(sp)
+    docs = due_factor.docs(sp, every=True)   # Records: every kept season (Dec 6)
     cur = sports.in_season(sp, today)
     out = {'sport': sp['key'], 'weekly': sp.get('schedule') == 'week', 'cur': cur, 'today': today.isoformat(),
            'matchups': sports.section_path(sp, 'games').lstrip('/'),
