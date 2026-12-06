@@ -108,6 +108,12 @@ def compact(seg_key, sport_type, g):
         out['tot'] = {'W': 'O', 'L': 'U', 'P': 'P'}.get(g['total']['over']['result'], 'NA')
         if not g.get('no_action'):
             u['tot'] = [g['total']['over']['units'], g['total']['under']['units']]
+    if g.get('tt'):   # team totals: [away, home] O / U / P / NA, units [away over, away under, home over, home under]
+        tt = g['tt']
+        out['tt'] = [{'W': 'O', 'L': 'U', 'P': 'P'}.get((tt.get(s) or {}).get('over', {}).get('result'), 'NA') if tt.get(s) else 'NA'
+                     for s in ('away', 'home')]
+        if not g.get('no_action'):
+            u['tt'] = [(tt.get(s) or {}).get(x, {}).get('units') if tt.get(s) else None for s in ('away', 'home') for x in ('over', 'under')]
     if u:
         out['u'] = u
     return out
@@ -494,8 +500,8 @@ def oddsapi_odds(sport, segs=None):
     live = [{'games': oddsapi_live(sport)}]
     for doc in [read_json(p, {}) for p in oddsapi_seasons(sport)] + live:
         for key, g in (doc.get('games') or {}).items():
-            seg_odds = {seg: {m: {k: v for k, v in line.items() if k != 'books'} for m, line in markets.items() if m != 'tt'}
-                        for seg, markets in (g.get('segments') or {}).items() if (segs is None or seg in segs) and set(markets) - {'tt'}}
+            seg_odds = {seg: {m: {k: v for k, v in line.items() if k != 'books'} for m, line in markets.items()}
+                        for seg, markets in (g.get('segments') or {}).items() if segs is None or seg in segs}
             if seg_odds:
                 was = out.setdefault(key, {'date': g.get('date'), 'away': g.get('away'), 'home': g.get('home'), 'segments': {}})
                 for seg, mk in seg_odds.items():
@@ -1354,6 +1360,8 @@ def build(sp, teams_list, now_utc=None):
         'fullRun': sp['full_run'],
         # the market pills every page uses (sports.py family markets); no 3-way for the spread family
         'markets': page_markets(sp),
+        # team totals' segments (oddsapi.TT, Dec 5): the TT pill on team pages, Teams and Matchups
+        'tt': list(__import__('oddsapi').TT.get(sp['key']) or {}) or None,
         'schedule': sp.get('schedule', 'day'),
         'weeks': week_list(games) if sp.get('schedule') == 'week' else None,
         'season': current, 'seasonLabel': season_label(sp['key'], current) if current else None,

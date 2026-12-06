@@ -54,14 +54,23 @@ class TeamTotalsTest(unittest.TestCase):
         self.assertEqual(B.tt_estimate(days, 'nba'), 1 + 30)
         self.assertEqual(B.tt_pending(run, 'ncaab', 'this'), (None, {}))
 
-    def test_tt_kept_off_grading(self):
-        import sport_build
-        from unittest import mock
-        doc = {'games': {'k': {'date': 'd', 'away': 'a', 'home': 'h', 'segments': {'1q': {'tt': {'away': {}}}, 'game': {'ml': {'away': -110, 'home': -110}, 'tt': {}}}}}}
-        with mock.patch.object(sport_build, 'oddsapi_seasons', return_value=[]), \
-             mock.patch.object(sport_build, 'oddsapi_live', return_value=doc['games']):
-            out = sport_build.oddsapi_odds('nba')
-        self.assertEqual(out['k']['segments'], {'game': {'ml': {'away': -110, 'home': -110}}})
+    def test_graded(self):
+        import grading, sport_build
+        g = grading.grade_spread_segment({'away': 28, 'home': 27}, {'tt': {'away': {'line': 29.5, 'over': 110, 'under': -122},
+                                                                         'home': {'line': 27, 'over': -115, 'under': -105}}})
+        c = sport_build.compact('1q', 'spread', g)
+        self.assertEqual(c['tt'], ['U', 'P'])                 # 28 < 29.5; 27 = 27 pushes
+        self.assertEqual(c['u']['tt'][:2], [-1.0, 0.8197])     # away Over, away Under
+        self.assertEqual(c['u']['tt'][2:], [0.0, 0.0])
+
+    def test_nhl_1p(self):
+        import nhl_sport
+        g = {'id': 1, 'away': 'BOS', 'home': 'TOR', 'state': 'FINAL', 'awayP1': 1, 'homeP1': 0, 'awayFinal': 3, 'homeFinal': 2}
+        tt = {'away': {'line': 0.5, 'over': -150, 'under': 120}, 'home': {'line': 0.5, 'over': -140, 'under': 110}}
+        out = nhl_sport.game(g, '2026-12-01', {'1p': {'tt': tt}})
+        self.assertEqual(out['res']['1p']['tt'], ['O', 'U'])
+        self.assertEqual(out['odds']['1p']['tt'], tt)
+        self.assertNotIn('fo', out)                            # the 1P team totals aren't Full Run lines
 
     def test_best_price(self):
         import sport_build

@@ -50,6 +50,15 @@ def full_run(g, odds):
     return fr
 
 
+def sport_build_compact_tt(g):
+    """(results, units) of a graded team total, as sport_build.compact writes them."""
+    import sport_build
+    if not g:
+        return None
+    c = sport_build.compact('1p', 'period', {'su': {'away': {'result': 'NA', 'units': None}}, 'tt': g})
+    return c.get('tt'), (c.get('u') or {}).get('tt')
+
+
 def goalie(x, status=None):
     """A starting goalie: {id, name, last, status?} ("S. Knight" -> last
     "Knight"); status "confirmed" (the NHL's box score lists him) or
@@ -81,7 +90,10 @@ def expected_goalies(games):
 
 def game(g, date, full_odds=None):
     """One game in the shared shape; full_odds: this game's Full Run lines
-    ({'game': {ml, ats, total}}, from The Odds API)."""
+    ({'game': {ml, ats, total, tt}}, from The Odds API) and its 1st period
+    team totals ({'1p': {'tt': ...}})."""
+    tt1 = ((full_odds or {}).get('1p') or {}).get('tt')
+    full_odds = {k: v for k, v in (full_odds or {}).items() if k != '1p'} or None
     out = {'id': g.get('id'), 'start': g.get('startTimeUTC') or date + 'T23:00:00Z',
            'state': STATE.get(g.get('state'), 'pre'), 'away': g['away'], 'home': g['home'],
            'as': g.get('awayFinal'), 'hs': g.get('homeFinal'), 'ot': g.get('ot') or '',
@@ -118,6 +130,8 @@ def game(g, date, full_odds=None):
         odds['total'] = {'line': 1.5, 'over': po, 'under': pu}
     if py is not None and pn is not None:
         odds['btts'] = {'yes': py, 'no': pn}
+    if tt1:
+        odds['tt'] = tt1
     if odds:
         out['odds'] = {'1p': odds}
     if full_odds:
@@ -139,6 +153,12 @@ def game(g, date, full_odds=None):
     if 'btts' in odds:
         u['btts'] = [bet_units(_won(btts), py), bet_units(_won(not btts), pn)]
     out['res'] = {'1p': {'sc': [a, h], 'su': su, 'tot': 'O' if over else 'U', 'btts': 'Y' if btts else 'N', 'u': u}}
+    if tt1:   # team totals: the shared grader's shape (sport_build.compact)
+        t = sport_build_compact_tt(grading.grade_tt({'away': a, 'home': h}, tt1))
+        if t:
+            out['res']['1p']['tt'] = t[0]
+            if t[1]:
+                u['tt'] = t[1]
     return out
 
 
@@ -160,6 +180,7 @@ def doc(games_by_date, season_start, season_label, summary, divisions, colors, t
         'sport': 'nhl', 'label': 'NHL', 'slug': 'nhl', 'sportType': 'period', 'segments': SEGMENTS,
         'fullRun': sports.BY_KEY['nhl']['full_run'],
         'markets': [list(m) for m in sports.BY_KEY['nhl']['family_markets']],
+        'tt': ['1p', 'game'],   # team totals' segments (oddsapi.TT)
         'schedule': 'day', 'season': int(season_start[:4]) + 1, 'seasonLabel': season_label,
         'generated': generated, 'teams': teams, 'tz': tz,
         'games': games,

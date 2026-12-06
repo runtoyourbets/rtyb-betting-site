@@ -139,9 +139,30 @@ def grade_total(score, total):
     }
 
 
+def grade_tt(score, tt):
+    """Team totals (Dec 5): each team's points in the segment against its
+    own line, {away: {over, under, line, points}, home: ...}; a side with no
+    line is left out, None when neither has one."""
+    if not tt:
+        return None
+    out = {}
+    for s in ('away', 'home'):
+        t = tt.get(s) or {}
+        if num(t.get('line')) is None:
+            continue
+        pts = score[s]
+        over = 'W' if pts > t['line'] else 'L' if pts < t['line'] else 'P'
+        po, pu = t.get('over'), t.get('under')
+        out[s] = {'over': side(over, DEFAULT_PRICE if po is None else po),
+                  'under': side(flip(over), DEFAULT_PRICE if pu is None else pu),
+                  'line': t['line'], 'points': pts}
+    return out or None
+
+
 def grade_spread_segment(score, odds):
     odds = odds or {}
     return {
+        'tt': grade_tt(score, odds.get('tt')),
         'su': grade_su(score, odds.get('ml') or {}),
         'ml3': grade_ml3(score, odds.get('ml3')),
         'ats': grade_ats(score, odds.get('ats')),
@@ -159,6 +180,8 @@ def no_action_spread(odds):
         'ats': {'away': dict(na), 'home': dict(na)} if odds.get('ats') else None,
         'total': ({'over': dict(na), 'under': dict(na), 'line': odds['total'].get('line'), 'points': None}
                   if odds.get('total') else None),
+        'tt': ({s: {'over': dict(na), 'under': dict(na), 'line': (odds['tt'].get(s) or {}).get('line'), 'points': None}
+                for s in ('away', 'home') if odds['tt'].get(s)} if odds.get('tt') else None),
         'score': None,
         'no_action': True,
     }
