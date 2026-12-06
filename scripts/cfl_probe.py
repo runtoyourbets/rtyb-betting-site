@@ -66,15 +66,19 @@ def page(url, label):
     print(f'{label}: {len(t):,} chars')
     urls = sorted(set(re.findall(r'https?://[\w.-]+(?:/[\w./?=&%-]*)?', t)))
     print('  urls:', [u for u in urls if any(w in u for w in ('api', 'json', 'feed', 'stats', 'game'))][:40])
-    for w in ('linescore', 'lineScore', 'quarter', 'Quarter', 'periodScores', '"q1"', 'scoresByPeriod', 'period'):
+    for w in ('linescore', 'lineScore', 'quarter', 'Quarter', 'periodScores', '"q1"', 'Q1', '1st', 'scoresByPeriod', 'period', 'fixture'):
         i = t.find(w)
         if i >= 0:
             print(f'  [{w}]', t[max(0, i - 200):i + 400].replace('\n', ' '))
 
 
 def main():
-    for gid in (6582, 6500, 6400, 6300):
-        page(f'https://www.cfl.ca/games/{gid}/', f'cfl.ca/games/{gid}')
+    for u in ('https://stats.cfl.ca/modules/game-summary?fixture_id=6500', 'https://stats.cfl.ca/modules/boxscore?fixture_id=6500',
+              'https://stats.cfl.ca/modules/scoring-summary?fixture_id=6500', 'https://stats.cfl.ca/modules/linescore?fixture_id=6500',
+              'https://stats.cfl.ca/modules/team-stats?fixture_id=6500', 'https://stats.cfl.ca/modules/two-rosters?fixture_id=6500',
+              'https://stats.cfl.ca/game/6500', 'https://stats.cfl.ca/games/6500', 'https://stats.cfl.ca/fixtures/6500',
+              'https://stats.cfl.ca/schedule?season=2025', 'https://stats.cfl.ca/'):
+        page(u, u.split('cfl.ca')[1])
     sgo()
     get('https://api.cfl.ca/v1/games/2025', 'api.cfl.ca (no key)')
     for y in (2024, 2025, 2026):
