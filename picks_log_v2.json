@@ -3389,6 +3389,11 @@
    "agree": 4,
    "align": "Aligned",
    "away": "orl",
+   "close": {
+    "line": null,
+    "price": -120
+   },
+   "clv": -0.0198,
    "date": "2026-12-06",
    "evidence": [
     "E5",
@@ -3436,6 +3441,12 @@
    "agree": 3,
    "align": "Mixed",
    "away": "orl",
+   "close": {
+    "line": 0.5,
+    "price": -110
+   },
+   "clv": 0.0092,
+   "clv_line": 0.0,
    "date": "2026-12-06",
    "evidence": [
     "E5",
@@ -3480,6 +3491,12 @@
    "agree": 4,
    "align": "Split",
    "away": "orl",
+   "close": {
+    "line": 1.5,
+    "price": -105
+   },
+   "clv": -0.0227,
+   "clv_line": 1.0,
    "date": "2026-12-06",
    "evidence": [
     "E5",
@@ -14496,14 +14513,15 @@
    "sel": "home",
    "sport": "nhl",
    "start": "2026-12-06T20:00:00Z",
-   "status": "pending",
+   "status": "P",
    "tags": [
     "Chalk",
     "Rider",
     "Hot",
     "Road Weary"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.0
   },
   "nhl|2026020477|game|ats|away": {
    "against": 0,
