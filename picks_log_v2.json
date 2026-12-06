@@ -57,6 +57,12 @@
    "agree": 4,
    "align": "Mixed",
    "away": "bos",
+   "close": {
+    "line": -2.5,
+    "price": -115
+   },
+   "clv": 0.0203,
+   "clv_line": 0.0,
    "date": "2026-12-05",
    "evidence": [
     "E1",
@@ -104,6 +110,12 @@
    "agree": 7,
    "align": "Aligned",
    "away": "bos",
+   "close": {
+    "line": 105.5,
+    "price": -108
+   },
+   "clv": -0.0046,
+   "clv_line": 0.0,
    "date": "2026-12-05",
    "evidence": [
     "E1",
@@ -158,6 +170,12 @@
    "agree": 6,
    "align": "Aligned",
    "away": "bos",
+   "close": {
+    "line": 53.5,
+    "price": -112
+   },
+   "clv": -0.0066,
+   "clv_line": 0.0,
    "date": "2026-12-05",
    "evidence": [
     "E1",
@@ -6775,12 +6793,13 @@
    "sel": "home",
    "sport": "ncaab",
    "start": "2026-12-05T21:45Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Rider"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "ncaab|401929374|game|ats|away": {
    "against": 0,
