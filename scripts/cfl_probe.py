@@ -71,14 +71,28 @@ def main():
                 print('   list', path, len(o))
                 walk(o[0], path + '[0]', depth + 1)
         walk(d)
-    for u in ('https://cflscoreboard.cfl.ca/json/scoreboard/rounds.json?season=2024',
+    for u in ('https://cflscoreboard.cfl.ca/json/scoreboard/tournament/13419665.json',
+              'https://cflscoreboard.cfl.ca/json/tournament/13419665.json',
+              'https://cflscoreboard.cfl.ca/json/scoreboard/tournaments/13419665.json',
+              'https://cflscoreboard.cfl.ca/json/scoreboard/game/6582.json',
+              'https://cflscoreboard.cfl.ca/json/game/13419665.json',
+              'https://cflscoreboard.cfl.ca/json/scoreboard/13419665.json',
+              'https://cflscoreboard.cfl.ca/json/scoreboard/rounds.json?season=2025&year=2025',
+              'https://cflscoreboard.cfl.ca/json/scoreboard/rounds-2025.json',
+              'https://www.cfl.ca/games/6582/',
+              'https://cflscoreboard.cfl.ca/json/scoreboard/rounds.json?season=2024',
               'https://cflscoreboard.cfl.ca/json/scoreboard/2024/rounds.json',
               'https://cflscoreboard.cfl.ca/json/scoreboard/rounds/2024.json',
               'https://cflscoreboard.cfl.ca/json/scoreboard/season.json',
               'https://cflscoreboard.cfl.ca/json/scoreboard/games.json'):
         x = get(u, u.split('cfl.ca')[1])
         if x:
-            print('  ', json.dumps(x)[:500])
+            t = json.dumps(x)
+            print('  ', t[:800])
+            for w in ('period', 'quarter', 'linescore', 'Q1', 'scores'):
+                i = t.find(w)
+                if i >= 0:
+                    print(f'   [{w}]', t[max(0, i - 100):i + 300])
     d = get('https://site.api.espn.com/apis/site/v2/sports/football/cfl/scoreboard?dates=20250816', 'ESPN CFL 2025-08-16')
     print('  events:', len((d or {}).get('events') or []))
 
