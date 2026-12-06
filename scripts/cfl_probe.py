@@ -50,7 +50,31 @@ def sgo():
                                            'q1': {k: v.get('points') for k, v in (res.get('1q') or {}).items() if isinstance(v, dict)}})[:600])
 
 
+def page(url, label):
+    """An HTML page: its size, every API-looking URL in it and the text around score words."""
+    import re
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': UA['User-Agent']}), timeout=30) as r:
+            body = r.read()
+    except Exception as e:   # noqa: BLE001
+        print(f'{label}: {type(e).__name__} {getattr(e, "code", "")}')
+        return
+    if body[:2] == b'\x1f\x8b':
+        import gzip
+        body = gzip.decompress(body)
+    t = body.decode('utf-8', 'replace')
+    print(f'{label}: {len(t):,} chars')
+    urls = sorted(set(re.findall(r'https?://[\w.-]+(?:/[\w./?=&%-]*)?', t)))
+    print('  urls:', [u for u in urls if any(w in u for w in ('api', 'json', 'feed', 'stats', 'game'))][:40])
+    for w in ('linescore', 'lineScore', 'quarter', 'Quarter', 'periodScores', '"q1"', 'scoresByPeriod', 'period'):
+        i = t.find(w)
+        if i >= 0:
+            print(f'  [{w}]', t[max(0, i - 200):i + 400].replace('\n', ' '))
+
+
 def main():
+    for gid in (6582, 6500, 6400, 6300):
+        page(f'https://www.cfl.ca/games/{gid}/', f'cfl.ca/games/{gid}')
     sgo()
     get('https://api.cfl.ca/v1/games/2025', 'api.cfl.ca (no key)')
     for y in (2024, 2025, 2026):
