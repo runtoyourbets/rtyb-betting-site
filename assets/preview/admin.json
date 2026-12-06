@@ -12,6 +12,16 @@
  "pieces": {
   "all": [
    {
+    "date": "2026-12-06",
+    "headline": "Atlanta Falcons Have Gone Over the First-Quarter Total 9 of 11",
+    "live": false,
+    "page": "ops-n2viaz/preview/all-2026-12-06/",
+    "path": "content/drafts/all-preview-2026-12-06.md",
+    "published": null,
+    "week": null,
+    "written": "2026-12-06T13:11Z"
+   },
+   {
     "date": "2026-12-05",
     "headline": "Indiana Has Gone Under the First-Half Total 11 of 12 Times",
     "live": false,
@@ -74,6 +84,16 @@
   ],
   "nba": [
    {
+    "date": "2026-12-06",
+    "headline": "Milwaukee Bucks First Quarters Have Gone Under 78% (18-5)",
+    "live": false,
+    "page": "ops-n2viaz/preview/nba-2026-12-06/",
+    "path": "content/drafts/nba-preview-2026-12-06.md",
+    "published": null,
+    "week": null,
+    "written": "2026-12-06T13:08Z"
+   },
+   {
     "date": "2026-12-05",
     "headline": "Trail Blazers First Quarters Have Gone Under 73% (16-6)",
     "live": false,
@@ -135,6 +155,16 @@
    }
   ],
   "ncaab": [
+   {
+    "date": "2026-12-06",
+    "headline": "North Dakota State Has Gone Over the First-Half Total 70%",
+    "live": false,
+    "page": "ops-n2viaz/preview/ncaab-2026-12-06/",
+    "path": "content/drafts/ncaab-preview-2026-12-06.md",
+    "published": null,
+    "week": null,
+    "written": "2026-12-06T13:10Z"
+   },
    {
     "date": "2026-12-05",
     "headline": "Miami Has Gone Over the First-Half Total 70% (7-3)",
@@ -261,6 +291,16 @@
    }
   ],
   "nhl": [
+   {
+    "date": "2026-12-06",
+    "headline": "Senators Games: Both Teams Fail to Score in 74% of First Periods",
+    "live": false,
+    "page": "ops-n2viaz/preview/nhl-2026-12-06/",
+    "path": "content/drafts/nhl-preview-2026-12-06.md",
+    "published": null,
+    "week": null,
+    "written": "2026-12-06T13:09Z"
+   },
    {
     "date": "2026-12-05",
     "headline": "Hurricanes Host Maple Leafs: Both Teams to Score No at 79% (22-6)",
