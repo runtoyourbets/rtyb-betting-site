@@ -5576,6 +5576,12 @@
    "agree": 4,
    "align": "Mixed",
    "away": "pacific-tigers",
+   "close": {
+    "line": 135.5,
+    "price": -105
+   },
+   "clv": -0.0116,
+   "clv_line": -2.0,
    "date": "2026-12-06",
    "evidence": [
     "E1",
@@ -8059,6 +8065,12 @@
    "agree": 4,
    "align": "Mixed",
    "away": "north-dakota-state-bison",
+   "close": {
+    "line": -10.5,
+    "price": -110
+   },
+   "clv": 0.0,
+   "clv_line": -0.5,
    "date": "2026-12-06",
    "evidence": [
     "E1",
@@ -9887,6 +9899,12 @@
    "agree": 3,
    "align": "Aligned",
    "away": "mia",
+   "close": {
+    "line": -9.5,
+    "price": -115
+   },
+   "clv": 0.0157,
+   "clv_line": 1.0,
    "date": "2026-12-06",
    "evidence": [
     "E1",
@@ -9931,6 +9949,12 @@
    "agree": 7,
    "align": "Mixed",
    "away": "mia",
+   "close": {
+    "line": 7.5,
+    "price": -162
+   },
+   "clv": 0.1928,
+   "clv_line": -1.0,
    "date": "2026-12-06",
    "evidence": [
     "E1",
@@ -9985,6 +10009,12 @@
    "agree": 6,
    "align": "Mixed",
    "away": "mia",
+   "close": {
+    "line": -17.0,
+    "price": -110
+   },
+   "clv": 0.0023,
+   "clv_line": 1.5,
    "date": "2026-12-06",
    "evidence": [
     "E1",
