@@ -967,5 +967,61 @@
    "start": "2026-12-06T00:00:00Z",
    "trend": "CAR has gone BTTS No"
   }
+ },
+ "2026-12-06": {
+  "all": {
+   "away": "det",
+   "chip": "ATL OVER 1Q TOTAL · 9 OF 11",
+   "home": "atl",
+   "id": "401873098",
+   "sport": "nfl",
+   "start": "2026-12-06T18:00Z",
+   "trend": "ATL has gone Over the 1st quarter total"
+  },
+  "nba": {
+   "away": "mil",
+   "chip": "MIL UNDER 1Q TOTAL · 18 OF 23",
+   "home": "utah",
+   "id": "401937097",
+   "sport": "nba",
+   "start": "2026-12-06T22:00Z",
+   "trend": "MIL has gone Under the 1st quarter total"
+  },
+  "ncaab": {
+   "away": "north-dakota-state-bison",
+   "chip": "NDSU OVER 1H TOTAL · 7 OF 10",
+   "home": "washington-state-cougars",
+   "id": "401929364",
+   "sport": "ncaab",
+   "start": "2026-12-06T21:00Z",
+   "trend": "NDSU has gone Over the 1st half total"
+  },
+  "ncaaf": {
+   "away": "navy-midshipmen",
+   "chip": "NAVY OVER 1H TOTAL · 8 OF 11",
+   "home": "army-black-knights",
+   "id": "401862844",
+   "sport": "ncaaf",
+   "start": "2026-12-12T20:00Z",
+   "trend": "NAVY has gone Over the 1st half total"
+  },
+  "nfl": {
+   "away": "det",
+   "chip": "ATL OVER 1Q TOTAL · 9 OF 11",
+   "home": "atl",
+   "id": "401873098",
+   "sport": "nfl",
+   "start": "2026-12-06T18:00Z",
+   "trend": "ATL has gone Over the 1st quarter total"
+  },
+  "nhl": {
+   "away": "OTT",
+   "chip": "OTT BTTS NO 1P · 23 OF 31",
+   "home": "MTL",
+   "id": "2026020478",
+   "sport": "nhl",
+   "start": "2026-12-07T00:00:00Z",
+   "trend": "OTT has gone BTTS No"
+  }
  }
 }

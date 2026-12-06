@@ -70,16 +70,6 @@
     "published": null,
     "week": null,
     "written": "2026-11-30T13:15Z"
-   },
-   {
-    "date": "2026-11-29",
-    "headline": "San Francisco 49ers Have Won the First Half in 9 of 10 Games",
-    "live": false,
-    "page": "ops-n2viaz/preview/all-2026-11-29/",
-    "path": "content/drafts/all-preview-2026-11-29.md",
-    "published": null,
-    "week": null,
-    "written": "2026-11-29T13:06Z"
    }
   ],
   "nba": [
@@ -142,16 +132,6 @@
     "published": null,
     "week": null,
     "written": "2026-11-30T13:12Z"
-   },
-   {
-    "date": "2026-11-29",
-    "headline": "Boston Celtics Have Gone Under the First-Quarter Total 74% (14-5)",
-    "live": false,
-    "page": "ops-n2viaz/preview/nba-2026-11-29/",
-    "path": "content/drafts/nba-preview-2026-11-29.md",
-    "published": null,
-    "week": null,
-    "written": "2026-11-29T13:04Z"
    }
   ],
   "ncaab": [
@@ -214,16 +194,6 @@
     "published": null,
     "week": null,
     "written": "2026-11-30T13:14Z"
-   },
-   {
-    "date": "2026-11-29",
-    "headline": "Niagara at Maine: Back-to-Back Games Have Gone Over 62% (64-40)",
-    "live": false,
-    "page": "ops-n2viaz/preview/ncaab-2026-11-29/",
-    "path": "content/drafts/ncaab-preview-2026-11-29.md",
-    "published": null,
-    "week": null,
-    "written": "2026-11-29T13:04Z"
    }
   ],
   "ncaaf": [
@@ -350,16 +320,6 @@
     "published": null,
     "week": null,
     "written": "2026-11-30T13:13Z"
-   },
-   {
-    "date": "2026-11-29",
-    "headline": "Fade Big Underdogs Hits 77% as Wild Visit Blackhawks",
-    "live": false,
-    "page": "ops-n2viaz/preview/nhl-2026-11-29/",
-    "path": "content/drafts/nhl-preview-2026-11-29.md",
-    "published": null,
-    "week": null,
-    "written": "2026-11-29T13:02Z"
    }
   ]
  }
