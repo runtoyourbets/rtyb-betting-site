@@ -61,34 +61,57 @@ def analytics():
 
 PRIVACY = '''
 <h1>Privacy Policy</h1>
-<p class="dp-date">Last updated: December 3, 2026</p>
-<p>This policy explains what RTYB - Run to Your Bets (&ldquo;RTYB&rdquo;, &ldquo;we&rdquo;) collects when you use
-runtoyourbets.com, and what we do with it.</p>
+<p class="dp-date">Last updated: December 6, 2026</p>
+<p>This policy explains what Run To Your Bets (&ldquo;we&rdquo;, &ldquo;us&rdquo;) collects when you use
+runtoyourbets.com, why, who helps us run it, and the choices you have.</p>
 <h2>What we collect</h2>
 <ul>
-<li><b>Usage data.</b> We use Cloudflare Web Analytics to count visits and see which pages are used: pages viewed,
-referring site, device and browser type, and country. It doesn&rsquo;t use cookies or identify you; we only see
-anonymous totals.</li>
-<li><b>Your email address</b>, only if you sign up for the Running Tab, our newsletter. It&rsquo;s stored with Beehiiv,
-our newsletter service, and used to send the emails you asked for. Every email has an unsubscribe link. Beehiiv&rsquo;s
-signup form sets cookies to record which page you signed up from and that you&rsquo;ve already signed up, so it
-doesn&rsquo;t ask you again.</li>
-<li><b>Settings on your device.</b> Your light or dark theme choice is saved in your own browser (local storage).
-It isn&rsquo;t sent to us.</li>
+<li><b>Your account.</b> When you create a free account we store your email address, the name you give us and a
+password (kept only as a secure hash; we can&rsquo;t read it). If you sign in with Google, Google shares your name,
+email address and profile picture with us; we never see your Google password. We also keep your plan (Free,
+Premium or Complimentary) and when you signed up. Accounts are stored with Supabase.</li>
+<li><b>Payments.</b> Premium is paid through Stripe. Stripe collects and stores your card details; we never see or
+store your full card number. Stripe tells us your plan, its price, renewal date, the card&rsquo;s brand and last four
+digits (shown on your account page) and whether a payment went through.</li>
+<li><b>Emails.</b> Account emails (confirming your address, resetting your password, welcome emails) are sent
+through Resend. If you sign up for the Running Tab, our newsletter, your email address is stored with Beehiiv and
+used to send the issues you asked for. Every newsletter has an unsubscribe link. Beehiiv&rsquo;s signup form sets
+cookies to record which page you signed up from and that you&rsquo;ve already signed up.</li>
+<li><b>Usage data.</b> We use Google Analytics to see how the site is used: pages viewed, how you got here, device
+and browser type, and approximate location (country or city, from your IP address). Google Analytics sets cookies to
+tell visits apart. We use it to improve the site, not to advertise to you.</li>
+<li><b>Settings in your browser.</b> Your light or dark theme, the sportsbooks you picked on the Odds pages, your
+sign-in session and a few display choices are saved in your own browser (local storage).</li>
 </ul>
-<p>We don&rsquo;t ask for your name, address, payment details or betting history, and we don&rsquo;t sell personal information.</p>
-<h2>Who we share it with</h2>
-<p>Only the services named above, which process data for us, and anyone the law requires us to share it with.</p>
+<p>We don&rsquo;t ask for your home address or betting history, and we don&rsquo;t sell or rent personal information.</p>
+<h2>Who helps us run the site</h2>
+<p>These services process data for us, each under its own privacy policy: Supabase (accounts and sign-in), Stripe
+(payments), Resend (account emails), Beehiiv (the newsletter), Google (Google sign-in and Google Analytics),
+Cloudflare (the server that checks your plan and runs the site&rsquo;s background jobs) and GitHub (hosting the site).
+We share data with them only so they can do that work, and with anyone the law requires us to share it with.</p>
+<h2>Sportsbook links</h2>
+<p>Our sportsbook links carry a partner code so the sportsbook knows you came from us. What you do on a sportsbook&rsquo;s
+site is covered by its own privacy policy.</p>
 <h2>How long we keep it</h2>
-<p>We keep your email address until you unsubscribe or ask us to delete it. Analytics are anonymous and aggregated,
-so there&rsquo;s nothing in them tied to you.</p>
+<p>We keep your account while it&rsquo;s open and delete it when you ask. Stripe keeps payment records as the law
+requires. Your newsletter email stays until you unsubscribe or ask us to delete it. Analytics are kept in Google
+Analytics&rsquo; standard retention period.</p>
 <h2>Your choices</h2>
-<p>You can unsubscribe from emails at any time, block or clear cookies in your browser, and ask us to see or delete
-the data we hold about you by writing to <a href="mailto:info@runtoyourbets.com">info@runtoyourbets.com</a>.</p>
+<ul>
+<li>Change your name or email address on your account page, and cancel Premium there anytime.</li>
+<li>Unsubscribe from the newsletter from any issue.</li>
+<li>Block or clear cookies and local storage in your browser settings. The site still works; you may be signed out.</li>
+<li>Ask us to see, correct or delete the data we hold about you, or to close your account, by writing to
+<a href="mailto:info@runtoyourbets.com">info@runtoyourbets.com</a>.</li>
+</ul>
+<h2>Security</h2>
+<p>Passwords are hashed, the site and our services use encrypted connections, and card details stay with Stripe. No
+system is perfectly secure, but we only keep what we need to run the site.</p>
 <h2>Age</h2>
-<p>RTYB is for adults 18 and over. We don&rsquo;t knowingly collect information from anyone under 18.</p>
+<p>Run To Your Bets is for adults 21 and over. We don&rsquo;t knowingly collect information from anyone under 21. If you
+think someone under 21 has given us information, write to us and we&rsquo;ll delete it.</p>
 <h2>Changes</h2>
-<p>If this policy changes, we&rsquo;ll update the date above.</p>
+<p>If this policy changes, we&rsquo;ll update the date above. Big changes will be noted on the site or by email.</p>
 <h2>Contact</h2>
 <p><a href="mailto:info@runtoyourbets.com">info@runtoyourbets.com</a></p>
 '''
@@ -96,13 +119,13 @@ the data we hold about you by writing to <a href="mailto:info@runtoyourbets.com"
 TERMS = '''
 <h1>Terms of Use</h1>
 <p class="dp-date">Last updated: December 3, 2026</p>
-<p>These terms cover your use of RTYB - Run to Your Bets (runtoyourbets.com).
+<p>These terms cover your use of Run To Your Bets (runtoyourbets.com).
 By using the site you agree to them.</p>
 <h2>21 and over</h2>
-<p>RTYB is for people 21 and over, and only where sports betting is legal for you. You&rsquo;re responsible for knowing
+<p>Run To Your Bets is for people 21 and over, and only where sports betting is legal for you. You&rsquo;re responsible for knowing
 and following the laws where you are.</p>
 <h2>Information, not advice</h2>
-<p>RTYB shows odds, stats, trends and records for information and entertainment. Nothing here is betting, financial or
+<p>Run To Your Bets shows odds, stats, trends and records for information and entertainment. Nothing here is betting, financial or
 legal advice, and nothing guarantees a result. Past results don&rsquo;t predict future ones. Records and units are for
 tracking only. Odds change quickly and can differ from what a sportsbook shows: always check the price before you bet.
 Any bet you place is your own decision and your own risk.</p>
@@ -110,10 +133,10 @@ Any bet you place is your own decision and your own risk.</p>
 <p>We work to keep the numbers right, but data comes from third-party sources and can be late, incomplete or wrong.
 The site is provided &ldquo;as is&rdquo;, without warranties of any kind.</p>
 <h2>Sportsbooks and other sites</h2>
-<p>RTYB isn&rsquo;t a sportsbook and doesn&rsquo;t take bets. Links to sportsbooks and partners take you to sites we
-don&rsquo;t control; their terms apply there. RTYB isn&rsquo;t affiliated with any league or team.</p>
+<p>Run To Your Bets isn&rsquo;t a sportsbook and doesn&rsquo;t take bets. Links to sportsbooks and partners take you to sites we
+don&rsquo;t control; their terms apply there. Run To Your Bets isn&rsquo;t affiliated with any league or team.</p>
 <h2>Affiliate disclosure</h2>
-<p>Our sportsbook links carry a partner code, and RTYB may earn a commission from sportsbook links when you sign up
+<p>Our sportsbook links carry a partner code, and Run To Your Bets may earn a commission from sportsbook links when you sign up
 or bet through them. That never changes the odds, stats or trends we show.</p>
 <h2>Premium subscriptions</h2>
 <p>Premium is billed in advance, monthly or yearly, and renews automatically until you cancel. You can cancel anytime
@@ -123,7 +146,7 @@ we don&rsquo;t give refunds or credits for partly used periods. Payments are pro
 <p>Don&rsquo;t copy the site&rsquo;s content or data in bulk, scrape it, or use it to build a competing product without
 our written permission.</p>
 <h2>Limit of liability</h2>
-<p>To the extent the law allows, RTYB and the people who run it aren&rsquo;t liable for any losses, including betting losses, that
+<p>To the extent the law allows, Run To Your Bets and the people who run it aren&rsquo;t liable for any losses, including betting losses, that
 come from using the site or relying on its information.</p>
 <h2>Governing law</h2>
 <p>These terms are governed by the laws of the State of Florida.</p>
