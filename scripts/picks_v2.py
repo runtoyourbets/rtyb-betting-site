@@ -839,7 +839,7 @@ def run_node(sp, data_file, markets, dates, with_sit=True):
 
 
 def tt_markets(sp):
-    return [[m[0], m[1]] for m in (read_json(os.path.join(ROOT, sp['slug'], 'trends.json'), {}) or {}).get('markets') or []]
+    return [[m[0], m[1]] for m in (read_json(os.path.join(ROOT, sp['slug'], 'trends.json'), {}) or {}).get('markets') or [] if m[1] != 'tt']
 
 
 class League:
@@ -861,7 +861,7 @@ class League:
         for key in {self.of.get(str(i)) for i in game_ids} - {None}:
             if key not in self.cache:
                 first, gs = self.groups[key]
-                self.cache[key] = TR.generate(self.sp, self.doc, self.G, gs, first, self.T)
+                self.cache[key] = [c for c in TR.generate(self.sp, self.doc, self.G, gs, first, self.T) if c['mk'] != 'tt']   # team totals: not Picks yet (Dec 6)
             out += self.cache[key]
         return out
 

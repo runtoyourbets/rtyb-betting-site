@@ -3706,7 +3706,15 @@
     return (x === 'Y') === (bet === 'yes') ? 'W' : 'L';
   }
   function started(g) { return g.state === 'in' || g.state === 'final' || (g.start && Date.now() >= Date.parse(g.start)); }
-  function betRes(g, c, x) { return x.side ? sideRes(g, c.seg, c.mk, x.side) : gameRes(g, c.seg, c.mk, x.bet); }
+  // a team total bet (Dec 6): that side's own total, over or under
+  function ttRes(g, k, side, bet) {
+    var r = (g.res || {})[k];
+    if (!r || !r.sc || r.na || !r.tt) return null;
+    var x = r.tt[side === 'away' ? 0 : 1];
+    if (!x || x === 'NA') return null;
+    return x === 'P' ? 'P' : (x === 'O') === (bet === 'over') ? 'W' : 'L';
+  }
+  function betRes(g, c, x) { return c.mk === 'tt' ? ttRes(g, c.seg, x.side, x.bet) : x.side ? sideRes(g, c.seg, c.mk, x.side) : gameRes(g, c.seg, c.mk, x.bet); }
   // A row's status, neutral: the start time, LIVE or FINAL
   function rowStatus(g) { return g.state === 'final' ? 'FINAL' : started(g) && SHOW_LIVE ? 'LIVE' : trTime(g.start); }
   function pct0(x) { return Math.round(x * 100) + '%'; }
@@ -3748,6 +3756,7 @@
   // moneyline price (+130), the total's line (Over 55.5); none before lines post
   function trBetNum(g, c, x) {
     var o = segOdds(g, c.seg) || {};
+    if (x.side && c.mk === 'tt') { var t = (o.tt || {})[x.side]; return (x.bet === 'under' ? 'TT u' : 'TT o') + (t && t.line != null ? t.line : ''); }   // "TT o28.5"
     if (x.side && c.mk === 'ats') { var a = (o.ats || {})[x.side]; return a && a.line != null ? signedLine(a.line) : ''; }
     if (x.side && c.mk === 'ml') { var p = (o.ml || {})[x.side]; return typeof p === 'number' ? priceTxt(p) : ''; }
     if (!x.side && c.mk === 'total' && o.total && o.total.line != null) return String(o.total.line);
@@ -5589,7 +5598,7 @@
     if (s.m === 'su') return (tag ? tag + ' ' : '') + (s.kd === 'W' ? 'Win' : 'Loss');
     var w = { ats: { W: atsWord() + ' Win', L: atsWord() + ' Loss' }, tie: { Y: 'Tie Yes', N: 'Tie No' },
       tot: { O: nhl15 ? 'Over 1.5' : 'Over', U: nhl15 ? 'Under 1.5' : 'Under' },
-      btts: { Y: 'BTTS Yes', N: 'BTTS No' }, rfi: { Y: 'YRFI', N: 'NRFI' } }[s.m][s.kd];
+      btts: { Y: 'BTTS Yes', N: 'BTTS No' }, rfi: { Y: 'YRFI', N: 'NRFI' }, tt: { O: 'TT Over', U: 'TT Under' } }[s.m][s.kd];
     return (tag ? tag + ' ' : '') + w;
   }
   function skVenue(s) { return s.v === 'home' ? '<span class="sk-vt">at home</span>' : s.v === 'away' ? '<span class="sk-vt">on the road</span>' : ''; }
@@ -5635,7 +5644,7 @@
   }
   // a team's season record in the streak's market: moneyline / spread its own
   // record ("1H ML 16% (3-16)"); totals, BTTS and NRFI the side it leans to
-  var SK_TM = { su: 'ml', ats: 'ats', tot: 'total', btts: 'btts', tie: 'ml3', rfi: 'rfi' };
+  var SK_TM = { su: 'ml', ats: 'ats', tot: 'total', btts: 'btts', tie: 'ml3', rfi: 'rfi', tt: 'tt' };
   // the games before the day's card (the page is fixed for the day)
   function skGames(slug) {
     var day = (SK.tonight || {}).day || SK.today, out = [];
@@ -5646,20 +5655,20 @@
     var tm = SK_TM[s.m], a = tmAgg(slug, s.k, tm, 'all', skGames(slug));
     if (!a.gp) return '-';
     if (tm === 'ml' || tm === 'ats') return tmPct(a.pct) + ' (' + a.w + '-' + a.l + (a.t ? '-' + a.t : '') + ')';
-    var hitSide = { tot: 'O', btts: 'Y', rfi: 'N', tie: 'Y' }[s.m], mine = s.kd === hitSide;
+    var hitSide = { tot: 'O', btts: 'Y', rfi: 'N', tie: 'Y', tt: 'O' }[s.m], mine = s.kd === hitSide;
     var x = mine ? a.w : a.l, y = mine ? a.l : a.w;
     return tmPct(x + y ? x / (x + y) : null) + ' (' + x + '-' + y + ')';
   }
   function skMktName(s) {
     var tag = s.k === 'game' ? 'Game' : skSeg(s.k).tag || '';
     return tag + ' ' + ({ su: 'ML', ats: 'ATS', tie: 'Tie ' + (s.kd === 'Y' ? 'Yes' : 'No'), btts: 'BTTS ' + (s.kd === 'Y' ? 'Yes' : 'No'), rfi: s.kd === 'N' ? 'NRFI' : 'YRFI',
-      tot: s.kd === 'O' ? 'Over' : 'Under' }[s.m] || '');
+      tot: s.kd === 'O' ? 'Over' : 'Under', tt: s.kd === 'O' ? 'TT Over' : 'TT Under' }[s.m] || '');
   }
   // the price now for the streak's market on the game, from the day's odds file
   function skPrice(s, g) {
     var og = (SK_ODDS[g.day] || {})[g.away + '@' + g.home];
     if (!og) return '';
-    var mk = { su: 'ml', ats: 'ats', tot: 'total', btts: 'btts', ml3: 'ml3', rfi: 'rfi' }[s.m];
+    var mk = { su: 'ml', ats: 'ats', tot: 'total', btts: 'btts', ml3: 'ml3', rfi: 'rfi', tt: 'tt' }[s.m];
     var src = s.k === 'game' ? ((og.full || {}).best || {}).game : (og.best || {})[s.k];
     var o = (src || {})[mk === 'rfi' ? 'rfi' : mk];
     if (!o) return '';
@@ -5670,6 +5679,7 @@
     if (mk === 'btts') return 'Yes ' + px(o.yes) + ' · No ' + px(o.no);
     if (mk === 'ml3') return tcode(g.away) + ' ' + px(o.away) + ' · Tie ' + px(o.draw) + ' · ' + tcode(g.home) + ' ' + px(o.home);
     if (mk === 'rfi') return 'NRFI ' + px(o.nrfi) + ' · YRFI ' + px(o.yrfi);
+    if (mk === 'tt') { var me = g.away === s.t ? 'away' : 'home', t = o[me]; return t && typeof t.line === 'number' ? tcode(s.t) + ' TT o' + t.line + ' ' + px(t.over) + ' · u' + t.line + ' ' + px(t.under) : ''; }
     return '';
   }
   // the Top Streak: the longest on the day's card (never a 2nd half); football:
@@ -5695,6 +5705,7 @@
     if (s.m === 'tot') return { mk: 'total', side: s.kd === 'O' ? 'over' : 'under' };
     if (s.m === 'btts') return { mk: 'btts', side: s.kd === 'Y' ? 'yes' : 'no' };
     if (s.m === 'rfi') return { mk: 'rfi', side: s.kd === 'Y' ? 'yrfi' : 'nrfi' };
+    if (s.m === 'tt') return { mk: 'tt', side: mine, ou: s.kd === 'O' ? 'over' : 'under' };   // the team's own total (Dec 6)
     return null;
   }
   // Best odds: the book with the top price on that side, its logo and the cell
@@ -5703,6 +5714,14 @@
     if (!og || !b) return '';
     var src = s.k === 'game' ? (og.full || {}) : og, kk = s.k === 'game' ? 'game' : s.k;
     var best = (((src.best || {})[kk] || {})[b.mk] || {}), books = (((src.books || {})[kk] || {})[b.mk]) || {};
+    if (b.mk === 'tt') {   // that team's total: its best side, the books' rows by team
+      var tb = best[b.side] || {}, tw = { line: tb.line, price: tb[b.ou] };
+      if (tw.price == null) return '';
+      var tid = Object.keys(books).filter(function(x) { var r = (books[x] || {})[b.side] || {}; return r.line === tw.line && (r[b.ou] || {}).price === tw.price && !((SK_SRC || {})[x] || {}).nb; })[0];
+      var ti = (SK_SRC || {})[tid] || {}, tn = ti.name || '';
+      var tl = ti.logo ? '<img class="sl-book" src="' + ROOT + ti.logo + '" alt="' + esc(tn) + '" title="' + esc(tn) + '" loading="lazy">' : (tn ? '<span class="sl-bname">' + esc(tn) + '</span>' : '');
+      return '<span class="bn-odds sk-bo"><span class="bn-book">' + tl + '</span><span class="bn-cell"><span class="cell"><span class="ob-ln">' + esc((b.ou === 'over' ? 'o' : 'u') + tw.line) + '</span><span class="ob-pr">' + esc(priceTxt(tw.price)) + '</span></span></span></span>';
+    }
     var want = b.mk === 'total' ? { line: best.line, price: best[b.side] } : b.mk === 'ats' ? best[b.side] : { price: best[b.side] };
     if (!want || want.price == null) return '';
     var srcs = SK_SRC || {}, id = Object.keys(books).filter(function(x) {

@@ -700,6 +700,7 @@
       ctx._trIx = {};
       Object.keys(T.slates).forEach(function(key) {
         (T.slates[key].cards || []).forEach(function(c) {
+          if (c.mk === 'tt') return;   // team totals: the Trends page only for now (Dec 6)
           (c.games || []).forEach(function(r) { (ctx._trIx[String(r.id)] = ctx._trIx[String(r.id)] || []).push({ c: c, r: r }); });
         });
       });

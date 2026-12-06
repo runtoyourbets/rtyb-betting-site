@@ -280,7 +280,7 @@ def season_trends(sport, doc):
         return {'w': rec.w, 'l': rec.l, 't': rec.t, 'rate': round(rec.rate, 4), 'base': round(base, 4),
                 'units': round(rec.units, 2), 'n': rec.n, 'priced': rec.priced}
     G = trends.prepare(sport.sp, doc)
-    cards = trends.generate(sport.sp, doc, G, G, '9999-12-31', trends.tips(), bar=bar)
+    cards = [c for c in trends.generate(sport.sp, doc, G, G, '9999-12-31', trends.tips(), bar=bar) if c['mk'] != 'tt']   # team totals: the Trends page only for now (Dec 6)
     priced = any(c['priced'] >= c['n'] for c in cards)
     if priced:
         cards = [c for c in cards if c['priced'] >= c['n'] and c['units'] > 0]

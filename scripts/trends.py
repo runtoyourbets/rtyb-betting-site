@@ -35,6 +35,7 @@ from datetime import date as Date, datetime
 from zoneinfo import ZoneInfo
 
 import definitions
+import oddsapi
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ET = ZoneInfo('America/New_York')
@@ -52,7 +53,7 @@ LOG_VERSION = 2   # 2: cards carry the tooltip's 'last' line (and 'avg' on 3-way
 # A loss by this much or more is a "blowout" (the tooltips say 3+ goals for NHL)
 BIG_LOSS = {'nhl': 3, 'nfl': 14, 'ncaaf': 17, 'nba': 10, 'wnba': 10, 'ncaab': 10, 'mlb': 4}
 SCORE_WORD = {'nhl': 'goals', 'mlb': 'runs'}
-MARKET_TAG = {'ml': 'ML', 'ats': 'Spread', 'total': 'O/U', 'btts': 'BTTS', 'ml3': '3-way', 'rfi': ''}
+MARKET_TAG = {'ml': 'ML', 'ats': 'Spread', 'total': 'O/U', 'btts': 'BTTS', 'ml3': '3-way', 'rfi': '', 'tt': 'TT'}
 SPREAD_WORD = {'mlb': 'run line', 'nhl': 'puck line'}
 DOW = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
 
@@ -171,12 +172,21 @@ def code(doc, slug):
 
 # ----------------------------------------------------------------- bets
 
+def tt_segs(sp):
+    """The segments with team totals (oddsapi.TT, Dec 5)."""
+    return set(oddsapi.TT.get(sp['key']) or {})
+
+
 def bets_for(sp, k):
     """The bets one segment's trends can make: [(market, kind, bet)], kind
-    'side' (back / fade a team) or 'game' (over / under / yes / no / tie)."""
+    'side' (back / fade a team) or 'game' (over / under / yes / no / tie).
+    Team totals (Chris, Dec 6) are side bets with a bet: a side angle bets
+    the team in the spot's total (Back) or its opponent's (Fade); a game
+    angle bets both teams' totals."""
     period = sp['family'] == 'period'
+    tt = [('tt', 'side', 'over'), ('tt', 'side', 'under')] if k in tt_segs(sp) else []
     if k in ('game', '2h'):   # spread, moneyline, total (NHL / MLB: puck / run line)
-        return [('ats', 'side', None), ('ml', 'side', None), ('total', 'game', 'over'), ('total', 'game', 'under')]
+        return [('ats', 'side', None), ('ml', 'side', None), ('total', 'game', 'over'), ('total', 'game', 'under')] + tt
     out = []
     for seg, m, _, _ in sp['family_markets']:
         if seg != k:
@@ -191,16 +201,24 @@ def bets_for(sp, k):
             out += [('btts', 'game', 'yes'), ('btts', 'game', 'no')]
         elif m == 'rfi':
             out += [('rfi', 'game', 'yes'), ('rfi', 'game', 'no')]
-    return out
+    return out + tt
 
 
-def side_result(g, k, market, side):
-    """(W / L / P, units or None) for a bet on one side, or None (no grade)."""
+def side_result(g, k, market, side, bet=None):
+    """(W / L / P, units or None) for a bet on one side, or None (no grade).
+    Team totals: `bet` over / under on that side's own total."""
     r = (g.get('res') or {}).get(k)
     if not r or not r.get('sc') or r.get('na'):
         return None
     u = r.get('u') or {}
     i = 0 if side == 'away' else 1
+    if market == 'tt':
+        t = (r.get('tt') or [None, None])[i]
+        if t in (None, 'NA'):
+            return None
+        x = 'P' if t == 'P' else 'W' if (t == 'O') == (bet == 'over') else 'L'
+        units = (u.get('tt') or [None] * 4)[2 * i + (0 if bet == 'over' else 1)]
+        return x, (units if units is not None else fbu(x))
     if market == 'ml3':
         su = r.get('su')
         if su in (None, 'NA') or not u.get('ml3'):
@@ -393,6 +411,13 @@ def last_line(sp, doc, G, aid, c, k, market, kind, bet, side):
     a, h = g['res'][k]['sc']
     sw = seg_words(sp, k)
     A, H = code(doc, g['away']), code(doc, g['home'])
+    if market == 'tt':   # "Last time: Nov 8, BOS @ DET. BOS scored 28 in the 1st quarter: Over 27.5."
+        me = c['side'] if c else side
+        line = ((((g.get('odds') or {}).get(k) or {}).get('tt') or {}).get(me) or {}).get('line')
+        t = (g['res'][k].get('tt') or [None, None])[0 if me == 'away' else 1]
+        lt = f" {line:g}" if isinstance(line, (int, float)) else ''
+        res = {'O': f'Over{lt}', 'U': f'Under{lt}'}.get(t, f'landed on{lt}')
+        return f"Last time: {day}, {A} @ {H}. {A if me == 'away' else H} scored {a if me == 'away' else h} in the {sw}: {res}."
     if kind == 'side':
         me = c['side'] if c else side
         o = (g.get('odds') or {}).get(k) or {}
@@ -439,7 +464,7 @@ def generate(sp, doc, G_all, slate, before_date, T, bar=None):
             for G in graded:
                 if kind == 'side':
                     for s in ('away', 'home'):
-                        x = side_result(G['g'], k, market, s)
+                        x = side_result(G['g'], k, market, s, bet)
                         if x:
                             lg.add(*x)
                 else:
@@ -450,8 +475,8 @@ def generate(sp, doc, G_all, slate, before_date, T, bar=None):
                 continue
             base = lg.rate
             if kind == 'side':
-                if market != 'ml3':
-                    base = 0.5   # every game has a winner and a loser
+                if market not in ('ml3', 'tt'):
+                    base = 0.5   # every game has a winner and a loser (team totals: the league's own Over / Under rate)
                 for aid, test in side_angles(sp):
                     def one(G):
                         o = (G['g'].get('odds') or {}).get(k) or {}
@@ -469,7 +494,7 @@ def generate(sp, doc, G_all, slate, before_date, T, bar=None):
                         if not c:
                             continue
                         for rec, s in ((back, c['side']), (fade, other(c['side']))):
-                            x = side_result(G['g'], k, market, s)
+                            x = side_result(G['g'], k, market, s, bet)
                             if x:
                                 rec.add(*x, price=ml3_price(G['g'], k, s) if market == 'ml3' else None)
                                 rec.last = (G, c, s)
@@ -479,15 +504,48 @@ def generate(sp, doc, G_all, slate, before_date, T, bar=None):
                             continue
                         title, meaning = angle_text(sp, T, 'side_angles', aid, k)
                         G0, c0, s0 = rec.last
+                        if market == 'tt':   # "Team total Over: teams off a loss" / "Opponent team total Under: ..."
+                            word = 'Over' if bet == 'over' else 'Under'
+                            head = f"Team total {word}{': ' if direction == 'Back' else ' vs '}{title[0].lower()}{title[1:]}"
+                        else:
+                            head = f'{direction} {title[0].lower()}{title[1:]}'
                         card.update({
-                            'id': f'{aid}:{k}:{market}:{direction.lower()}', 'angle': aid, 'seg': k, 'mk': market,
+                            'id': f'{aid}:{k}:{market}:{direction.lower()}' + (f':{bet}' if market == 'tt' else ''), 'angle': aid, 'seg': k, 'mk': market,
                             'tag': tag(sp, k, market), 'dir': direction,
-                            'title': f'{direction} {title[0].lower()}{title[1:]}', 'meaning': meaning,
-                            'last': last_line(sp, doc, G0, aid, c0, k, market, 'side', None, s0),
-                            'games': [{'id': G['g']['id'], 'side': c['side'] if direction == 'Back' else other(c['side'])}
+                            'title': head, 'meaning': meaning,
+                            'last': last_line(sp, doc, G0, aid, c0, k, market, 'side', bet, s0),
+                            'games': [dict({'id': G['g']['id'], 'side': c['side'] if direction == 'Back' else other(c['side'])}, **({'bet': bet} if market == 'tt' else {}))
                                       for G, c in tonight]})
                         if rec.prices:
                             card['avg'] = round(sum(rec.prices) / len(rec.prices))
+                        cards.append(card)
+                if market == 'tt':
+                    # game angles (division, conference, rest...): both teams' totals, each a decision
+                    for aid, test in game_angles(sp):
+                        def gfits(G):
+                            return test(G, favorite((G['g'].get('odds') or {}).get(k)))
+                        tonight = [G for G in slate if gfits(G)]
+                        if not tonight:
+                            continue
+                        rec = Rec()
+                        for G in graded:
+                            if gfits(G):
+                                for s in ('away', 'home'):
+                                    x = side_result(G['g'], k, market, s, bet)
+                                    if x:
+                                        rec.add(*x)
+                                        rec.last = (G, None, s)
+                        card = bar(rec, base)
+                        if not card:
+                            continue
+                        title, meaning = angle_text(sp, T, 'game_angles', aid, k)
+                        G0, _, s0 = rec.last
+                        card.update({
+                            'id': f'{aid}:{k}:tt:{bet}', 'angle': aid, 'seg': k, 'mk': market,
+                            'tag': tag(sp, k, market), 'dir': None,
+                            'title': f"Team totals {'Over' if bet == 'over' else 'Under'}: {title[0].lower()}{title[1:]}", 'meaning': meaning,
+                            'last': last_line(sp, doc, G0, aid, None, k, market, 'side', bet, s0),
+                            'games': [{'id': G['g']['id'], 'side': s, 'bet': bet} for G in tonight for s in ('away', 'home')]})
                         cards.append(card)
             else:
                 for aid, test in game_angles(sp):
@@ -634,7 +692,8 @@ def page_doc(sp, doc, now_utc, log_path=None):
                 [['game', m, label] for m, label in ((('ml', 'Moneyline'), ('ats', 'Spread'), ('total', 'Total')) if sp['family'] == 'period'
                                                      else (('ats', 'Spread'), ('total', 'Total'), ('ml', 'Moneyline')))]
                 if GAME_SEG in seg_list(sp) else []) + (
-                [['2h', m, label] for m, label in (('ats', 'Spread'), ('total', 'Total'), ('ml', 'Moneyline'))] if H2_SEG in seg_list(sp) else []),
+                [['2h', m, label] for m, label in (('ats', 'Spread'), ('total', 'Total'), ('ml', 'Moneyline'))] if H2_SEG in seg_list(sp) else []) + (
+                [[k, 'tt', 'Team Total'] for k in [x['key'] for x in seg_list(sp)] if k in tt_segs(sp)]),
             'segments': {s['key']: seg_words(sp, s['key']) for s in seg_list(sp)},
             'tips': {k: T[k] for k in ('matchup_labels', 'streaks', 'record_line', 'team_trends') if k in T} | {'fade': (T.get('direction') or {}).get('Fade', ''),
                                                                                                  'show_last': show_last_ids(T)}}

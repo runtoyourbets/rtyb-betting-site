@@ -60,7 +60,14 @@ VENUES = ('all', 'home', 'away')
 
 # ------------------------------------------------------------ segments
 def segments(sp):
-    """[(seg key, label, phone label, words tag, Full Run?, [market id])]."""
+    """[(seg key, label, phone label, words tag, Full Run?, [market id])].
+    Team totals ('tt', Dec 6) in every segment that has them (oddsapi.TT)."""
+    import oddsapi
+    tts = set(oddsapi.TT.get(sp['key']) or {})
+    return [(k, lb, ph, tg, fr, ms + (['tt'] if k in tts else [])) for k, lb, ph, tg, fr, ms in _segments(sp)]
+
+
+def _segments(sp):
     key = sp['key']
     if key == 'nhl':
         # no 2nd / 3rd Period, Scored or Over 0.5 (Chris, Nov 27: results-only
@@ -86,12 +93,14 @@ def market_names(sp):
     # the site's pill names (Chris, Nov 28); sport.js names them per segment (NHL 1P 'Total 1.5')
     names = {'rfi': ('NRFI / YRFI', 'NRFI / YRFI'), 'su': ('Moneyline', 'Moneyline'),
              'ats': (spread, spread), 'tot': ('Total', 'Total'),
-             'btts': ('BTTS', 'BTTS'), 'ml3': ('3-way', '3-way'), 'tie': ('Tie · 3-Way', 'Tie'), 'scored': ('Scored', 'Scored'), 'o05': ('O/U 0.5', 'O/U 0.5')}
+             'btts': ('BTTS', 'BTTS'), 'ml3': ('3-way', '3-way'), 'tie': ('Tie · 3-Way', 'Tie'), 'scored': ('Scored', 'Scored'), 'o05': ('O/U 0.5', 'O/U 0.5'),
+             'tt': ('Team Total', 'TT')}
     order = []
     for *_, ms in segments(sp):
         order += [m for m in ms if m not in order]
     if not ml:   # the site's order: Spread · Total · Moneyline
         order = [m for m in ('ats', 'tot', 'su') if m in order] + [m for m in order if m not in ('ats', 'tot', 'su')]
+    order = [m for m in order if m != 'tt'] + (['tt'] if 'tt' in order else [])   # Team Total last (Dec 6)
     return {m: names[m] for m in order}
 
 
@@ -121,6 +130,9 @@ def outcome(m, k, x, side):
         if k in ('2p', '3p'):   # results only: the period's goals against 1.5
             return 'O' if sc[0] + sc[1] > 1.5 else 'U'
         v = x.get('tot')
+        return None if not v or v == 'NA' else v
+    if m == 'tt':   # the team's own total (Dec 6): O / U, a push ends it
+        v = (x.get('tt') or [None, None])[1 if home else 0]
         return None if not v or v == 'NA' else v
     if m == 'o05':
         return 'O' if sc[0] + sc[1] > 0.5 else 'U'
@@ -441,7 +453,8 @@ def what(sp, k, m, kd):
     w = {'ats': {'W': aw + ' Win', 'L': aw + ' Loss'},
          'tot': {'O': 'Over 1.5' if nhl15 else 'Over', 'U': 'Under 1.5' if nhl15 else 'Under'},
          'o05': {'O': 'Over 0.5', 'U': 'Under 0.5'}, 'btts': {'Y': 'BTTS Yes', 'N': 'BTTS No'},
-         'scored': {'Y': 'scored', 'N': 'scoreless'}, 'rfi': {'Y': 'YRFI', 'N': 'NRFI'}, 'tie': {'Y': 'Tie Yes', 'N': 'Tie No'}}[m][kd]
+         'scored': {'Y': 'scored', 'N': 'scoreless'}, 'rfi': {'Y': 'YRFI', 'N': 'NRFI'}, 'tie': {'Y': 'Tie Yes', 'N': 'Tie No'},
+         'tt': {'O': 'TT Over', 'U': 'TT Under'}}[m][kd]
     return f'{tag} {w}'.strip()
 
 

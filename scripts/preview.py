@@ -201,7 +201,7 @@ def trends_on(sport, day):
     if (sport.key, day) in _TRENDS:
         return _TRENDS[(sport.key, day)]
     key, games, before = slate(sport, day)
-    cards = (((sport.trends.get('slates') or {}).get(key) or {}).get('cards')) or []
+    cards = [c for c in ((((sport.trends.get('slates') or {}).get(key) or {}).get('cards')) or []) if c.get('mk') != 'tt']   # team totals: the Trends page only for now (Dec 6)
     seqs = {k: hub.team_seqs(sport.doc, before, k) for k in {x[0] for x in hub.market_keys(sport.doc)}}
     out = {}
     for g in games:
@@ -537,7 +537,7 @@ def league_cards(sport, day, games):
     for c in (((sport.trends.get('slates') or {}).get(key) or {}).get('cards')) or []:
         n = c['w'] + c['l']
         fit = [ids[str(x['id'])] for x in c.get('games') or [] if str(x['id']) in ids]
-        if n >= RATE_MIN and fit and c.get('mk') != 'ml3':
+        if n >= RATE_MIN and fit and c.get('mk') not in ('ml3', 'tt'):
             out.append({'card': c, 'n': n, 'fit': fit})
     return out
 

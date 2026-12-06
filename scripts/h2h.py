@@ -346,7 +346,7 @@ def build_data(sp, doc, trends_doc, slug_dir, now_utc=None):
     end = (date.fromisoformat(today) + timedelta(days=ANGLE_DAYS)).isoformat()
     key, slate_games, before = hub.slate(doc, today) if doc.get('games') else (None, [], today)
     slate_ids = {str(g['id']) for g in slate_games}
-    cards = ((trends_doc.get('slates') or {}).get(key) or {}).get('cards') or [] if key else []
+    cards = [c for c in (((trends_doc.get('slates') or {}).get(key) or {}).get('cards') or [] if key else []) if c.get('mk') != 'tt']   # team totals: the Trends page only for now (Dec 6)
     angle = {}
     seqs = {k: hub.team_seqs(doc, before, k) for k in {x[0] for x in hub.market_keys(doc)}}
     for d, g in all_games(doc.get('games')):

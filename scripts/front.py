@@ -1020,7 +1020,7 @@ def hot_cards(S, now_utc, bar=True, day=None, left=False, by_pct=False):
         cards = (((sport.trends.get('slates') or {}).get(key) or {}).get('cards')) or []
         by_id = {str(g['id']): g for _, g in sport.all_games()}
         for c in cards:
-            if c.get('mk') == 'ml3' or (c.get('mk') == 'ml' and sport.key in sports.COLLEGE) or (c.get('units') or 0) <= 0 or (c.get('rate') or 0) < TREND_MIN_RATE - 1e-9:
+            if c.get('mk') in ('ml3', 'tt') or (c.get('mk') == 'ml' and sport.key in sports.COLLEGE) or (c.get('units') or 0) <= 0 or (c.get('rate') or 0) < TREND_MIN_RATE - 1e-9:
                 continue
             if bar and ((c.get('n') or 0) < TREND_MIN_N or (c.get('rate') or 0) - (c.get('base') or 0) < TREND_MIN_EDGE - 1e-9):
                 continue
