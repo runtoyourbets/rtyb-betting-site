@@ -5662,7 +5662,44 @@
         return c[0] + c[1] ? '<li class="df2-rl-d"><span class="df2-rl-w">' + names[i] + '</span><span class="df2-rl-v"><span class="df-c df2-rl-c ' + dfTint(p, base, m) + '">' + p + '%</span> <span class="tll-sub">(' + c[0] + '-' + c[1] + ')</span></span></li>' : '';
       }).join('') + '</ul></div>';
     }
-    var out = (DUE.weekly ? '' : card('Best day', dayList, 4)) + card('Best week', weeks, 10) + card('Best month', months, 20) + dow;
+    // the lean now (Chris, Dec 7: rail ideas): the current run of days (football: weeks) one side won,
+    // this week against the season, today's games, the hottest 7-day stretch
+    var units = DUE.weekly ? weeks.slice().reverse() : dayList, unit = DUE.weekly ? 'week' : 'day';
+    var run = 0, runSide = null;
+    for (var i = units.length - 1; i >= 0; i--) {
+      var c0 = units[i].c, w = c0[0] > c0[1] ? 'a' : c0[1] > c0[0] ? 'b' : null;
+      if (!w || (runSide && w !== runSide)) break;
+      runSide = w; run++;
+    }
+    var seasonC = dfSum(days, gd), sp = dfRate(seasonC), now = '';
+    if (run >= 2) {
+      now += '<li class="df2-rl-d"><span class="df2-rl-w">' + esc(dfWins(runSide === 'a' ? m.a : m.b)) + ' ' + run + ' ' + unit + 's in a row</span>' +
+        '<span class="df2-rl-v"><span class="sk-len ' + heatCls(run) + '">' + run + '</span></span></li>';
+    } else if (units.length) {
+      now += '<li class="df2-rl-d"><span class="df2-rl-w">No run of 2+ ' + unit + 's right now</span><span class="df2-rl-v">-</span></li>';
+    }
+    var wk = dfWeekly(days, s.weeks).rows[0];
+    if (wk && sp != null) {
+      var wp = dfRate(wk.c), diff = wp == null ? null : wp - sp;
+      now += '<li class="df2-rl-d"><span class="df2-rl-w">' + (s.cur ? 'This week' : 'Last week') + ' (' + esc(wk.label) + ')</span><span class="df2-rl-v">' +
+        (wp == null ? '-' : '<span class="df-c df2-rl-c ' + dfTint(wp, sp, m) + '">' + wp + '%</span> <span class="tll-sub">' + (diff > 0 ? '+' : '') + diff + ' pts</span>') + '</span></li>';
+      now += '<li class="df2-rl-d"><span class="df2-rl-w">Season</span><span class="df2-rl-v">' + sp + '% <span class="tll-sub">(' + dfRec(seasonC) + ')</span></span></li>';
+    }
+    var lean = now ? '<div class="st-card df2-rl"><div class="st-head"><h4>' + esc(m.a) + ' / ' + esc(m.b) + ' right now</h4></div><ul class="df2-rl-list">' + now + '</ul>' +
+      (s.cur ? '<a class="fr-more df2-rl-go" href="' + ROOT + DUE.matchups + '">' + (DUE.weekly ? 'This week&rsquo;s matchups' : 'Today&rsquo;s matchups') + ' &rarr;</a>' : '') + '</div>' : '';
+    // the hottest 7-day stretch for each side (daily sports)
+    var hot = '';
+    if (!DUE.weekly && gd.length) {
+      var wins = [];
+      gd.forEach(function(k) {
+        var end = dfShift(k, 6), c = [0, 0, 0];
+        gd.forEach(function(j) { if (j >= k && j <= end) dfAdd(c, days[j]); });
+        var a0 = dfShort(k), b0 = dfShort(end);
+        wins.push({ label: a0 + '-' + (a0.slice(0, 3) === b0.slice(0, 3) ? b0.slice(4) : b0), c: c });
+      });
+      hot = card('Hottest 7-day stretch', wins, 10);
+    }
+    var out = lean + (DUE.weekly ? '' : card('Best day', dayList, 4)) + card('Best week', weeks, 10) + card('Best month', months, 20) + hot + dow;
     return out ? '<aside class="df2-rail">' + out + '</aside>' : '';
   }
   function dfCalendar(s, seg, m, days, ym, today) {

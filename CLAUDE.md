@@ -104,7 +104,9 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   Home / Away · Fav / Dog pill beside ATS and ML; a Tie (NHL / MLB moneyline)
   or Push column when a row has one; Daily the last 5 game days (guest 1 open,
   free 2, Premium all, the rest blurred), Weekly 5 then More; a right rail on
-  desktop: Best day / week / month for each side and side A % by weekday.
+  desktop: "{A} / {B} right now" (the current run of days, football weeks, one
+  side won; this week vs the season in pts; today's matchups link), Best day /
+  week / month and Hottest 7-day stretch for each side, side A % by weekday.
 - Color rule (tokens in template.html):
   - Best price (Odds only) = soft green tint with a thin green outline
     (`--best-bg` + `--best`).
