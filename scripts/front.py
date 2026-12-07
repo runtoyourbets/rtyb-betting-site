@@ -381,7 +381,7 @@ def result_rows(sport, games, k):
         sh = Row('Home (ML)') if ml else None   # short labels (Chris, Dec 6)
         sf = Row('Favorites (ML)') if ml else None
         spread = {'nhl': 'Puck Line', 'mlb': 'Run Line', 'ncaabase': 'Run Line'}.get(sport.key, 'ATS')
-        sa, so = Row(f'Favorites ({spread})'), Row('O/U')
+        sa, so = Row(f'Favorites ({spread})'), Row('Over/Under')
         rows = [x for x in (sh, sf, sa, so) if x]
         for g in games:
             r = done(g, k)
@@ -748,7 +748,7 @@ def markets_html(sport, d, g, odds=False, root=''):
     return game_rows(sport, d, g, odds, root) or '<p class="sl-soon">Lines soon</p>'
 
 
-def when_txt(sport, d, g, today, now, full=False):
+def when_txt(sport, d, g, today, now, full=False, dated=False):
     """The title bar: the start time, with the day when it isn't today
     (football always: "THU 8:15 PM ET"); LIVE or FINAL once it starts.
     full (the index pages): "LIVE · 4th · TOR 83-80", "FINAL · 1Q TOR 29-23"."""
@@ -765,6 +765,8 @@ def when_txt(sport, d, g, today, now, full=False):
     if not t:
         return 'TBD'
     t = t.astimezone(ET)
+    if dated and t.date().isoformat() != today:   # a conference page's cards, some a month out: "Tue, Dec 15 · 7:00 PM ET"
+        return t.strftime('%a, %b %-d · %-I:%M %p ET')
     day = t.strftime('%a ').upper() if sport.weekly or t.date().isoformat() != today else ''
     return day + t.strftime('%-I:%M %p ET')
 
@@ -794,7 +796,7 @@ def round_txt(g):
     return ' &middot; '.join(esc(x.strip()) for x in note.split(' - ') if x.strip() and 'If Necessary' not in x) if note else ''
 
 
-def slate_card(sport, d, g, today, now, root, odds=False, show_sport=True, full=False):
+def slate_card(sport, d, g, today, now, root, odds=False, show_sport=True, full=False, dated=False):
     def side(slug, sc):
         return (f'<span class="sl-tm">{sport.badge(slug, 22, root)}<span class="sl-code">{esc(sport.code(slug))}</span>'
                 + (f'<span class="sl-sc">{esc(sc)}</span>' if sc is not None else '') + '</span>')
@@ -807,7 +809,7 @@ def slate_card(sport, d, g, today, now, root, odds=False, show_sport=True, full=
     sp_lbl = f'<span class="sl-sport">{icons.sport_icon(sport.sp)}{esc(sport.label)}</span>' if show_sport else ''
     return (f'<a class="st-card sl-card" href="{esc(href)}" data-sport="{sport.key}" data-day="{d}" data-start="{esc(g.get("start") or "")}"'
             f' data-state="{esc(g.get("state") or "pre")}"{" data-weekly" if sport.weekly else ""}>'
-            f'<div class="st-head"><h4><span class="sl-when">{esc(when_txt(sport, d, g, today, now, full))}</span>{sp_lbl}</h4></div>'
+            f'<div class="st-head"><h4><span class="sl-when">{esc(when_txt(sport, d, g, today, now, full, dated))}</span>{sp_lbl}</h4></div>'
             + (f'<p class="sl-round">{round_txt(g)}</p>' if round_txt(g) else '') +
             f'<div class="sl-teams">{side(g["away"], a_sc)}<span class="sl-at">@</span>{side(g["home"], h_sc)}</div>'
             f'{markets_html(sport, d, g, odds, root)}</a>')

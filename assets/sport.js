@@ -671,7 +671,7 @@
     } else {
       var ml = hasMl(k);
       var sh = ml ? acc('Home (ML)', {}) : null, sf = ml ? acc('Favorites (ML)', {}) : null,   // short labels (Chris, Dec 6)
-          sa = acc('Favorites (' + ({ nhl: 'Puck Line', mlb: 'Run Line', ncaabase: 'Run Line' }[D.sport] || 'ATS') + ')', {}), so = acc('O/U', {});
+          sa = acc('Favorites (' + ({ nhl: 'Puck Line', mlb: 'Run Line', ncaabase: 'Run Line' }[D.sport] || 'ATS') + ')', {}), so = acc('Over/Under', {});   // spelled out (Chris, Dec 7)
       games.forEach(function(g) {
         var r = done(g, k); if (!r) return;
         var u = r.u || {}, o = segOdds(g, k) || {};
@@ -1227,7 +1227,7 @@
         return '<th class="' + (key2 === 'name' ? '' : 'num') + '" data-sort="' + key2 + '" aria-sort="' + (on ? (tl.sortDir < 0 ? 'descending' : 'ascending') : 'none') + '">' + label + '<span class="arrow">' + (on ? (tl.sortDir < 0 ? '▼' : '▲') : '') + '</span></th>';
       }
       function sidePill(v, label) { return '<button class="seg-btn" data-tl-side="' + v + '" aria-pressed="' + (tl.side === v) + '">' + label + '</button>'; }
-      var more = college && list.length > shown.length ? '<div class="tl-more"><button class="seg-btn" id="tlMore" type="button">More</button>' +
+      var more = CFP ? '' : college && list.length > shown.length ? '<div class="tl-more"><button class="seg-btn" id="tlMore" type="button">More</button>' +
         '<span class="tl-count">' + shown.length + ' of ' + list.length + '</span></div>' : college && list.length ? '<div class="tl-more"><span class="tl-count">' + list.length + ' of ' + list.length + '</span></div>' : '';
       if (leadK !== tl.seg) { leadK = tl.seg; leadHtml = tlLeaders(byTeam, k, pills); }
       var segRow = segs.length > 1 ? '<div class="seg-toggle" data-tl-segs>' + segs.map(function(x) {
@@ -1245,8 +1245,8 @@
         '</tr></thead><tbody>' + (shown.length ? shown.map(rowHtml).join('') : '<tr><td colspan="5"><div class="empty-state">' + empty + '</div></td></tr>') + '</tbody></table></div>' +
         '<div class="tl-mob"><div class="tl-mob-sort">' + esc(tlHead(p)) + '</div>' +
         (shown.length ? '<ul class="tlm-list">' + shown.map(mobHtml).join('') + '</ul>' : '<div class="empty-state">' + empty + '</div>') + '</div>' + more +
-        '<p class="tl-note">' + esc(anySeg(k).label) + ' &middot; ' + esc((SP.which === 'this' ? D.seasonLabel : (tpArchives().filter(function(a) { return a.key === SP.which; })[0] || {}).label) || D.seasonLabel || '') + ' season &middot; ' + (CFP ? esc({ conf: 'Conference games', all: 'All games', non: 'Non-conference games' }[CF_SCOPE] || '') + ' &middot; ' : '') + esc(tlNote(m)) +
-        ' &middot; Units: 1 unit a game at the closing price, only where prices were saved.</p></div>' +
+        (CFP ? '' : '<p class="tl-note">' + esc(anySeg(k).label) + ' &middot; ' + esc((SP.which === 'this' ? D.seasonLabel : (tpArchives().filter(function(a) { return a.key === SP.which; })[0] || {}).label) || D.seasonLabel || '') + ' season &middot; ' + (CFP ? esc({ conf: 'Conference games', all: 'All games', non: 'Non-conference games' }[CF_SCOPE] || '') + ' &middot; ' : '') + esc(tlNote(m)) +
+        ' &middot; Units: 1 unit a game at the closing price, only where prices were saved.</p>') + '</div>' +
         leadHtml + '</div></div>';
       wireTmControls(app, tl, function() { tl.shown = TL_PAGE; draw(); });
       app.querySelectorAll('[data-tl-seg]').forEach(function(b) { b.onclick = function() {
@@ -6161,7 +6161,8 @@
     SP.render = render;
     if (!SP.cur) SP.cur = D.games;
     var box = document.getElementById('spBar');
-    if (!box) { box = document.createElement('div'); box.id = 'spBar'; app.parentNode.insertBefore(box, app); }
+    // a conference page: the past seasons under the table (Chris, Dec 7)
+    if (!box) { box = document.createElement('div'); box.id = 'spBar'; app.parentNode.insertBefore(box, CFP ? app.nextSibling : app); }
     var opts = [{ key: 'this', label: D.seasonLabel || 'This season' }].concat(arch);
     box.innerHTML = '<div class="seg-toggle tp-seasonbar" role="group" aria-label="Season">' + opts.map(function(o) {
       return '<button class="seg-btn" data-sp-season="' + o.key + '" aria-pressed="' + (SP.which === o.key) + '">' + esc(o.label) + '</button>';

@@ -34,7 +34,11 @@ LAUNCH = {
     'ncaab': [('acc', 'ACC', 'Atlantic Coast Conference'), ('big-ten', 'Big Ten', 'Big Ten Conference'),
               ('big-12', 'Big 12', 'Big 12 Conference'), ('big-east', 'Big East', 'Big East Conference'),
               ('sec', 'SEC', 'Southeastern Conference')],
+    # College Football (Chris, Dec 7): the Power 4; no tournament, so no champion or Postseason block
+    'ncaaf': [('acc', 'ACC', 'Atlantic Coast Conference'), ('big-ten', 'Big Ten', 'Big Ten Conference'),
+              ('big-12', 'Big 12', 'Big 12 Conference'), ('sec', 'SEC', 'Southeastern Conference')],
 }
+NO_TOURNEY = ('ncaaf',)   # conference championship games, not tournaments: no champion, no Postseason
 SPORT_WORD = {'ncaab': 'Basketball', 'ncaaf': 'Football', 'ncaabase': 'Baseball'}
 FLIP = {'W': 'L', 'L': 'W'}
 
@@ -275,7 +279,7 @@ def matchups_block(sp, sport, members, name, slug, today, now, root):
     xs = future_games(sport, members, now)
     conf = [x for x in xs if x[1]['away'] in members and x[1]['home'] in members]
     pick = (conf or xs)[:MATCHUPS]
-    body = (f'<div class="sl-cards cf-two-up">{"".join(front.slate_card(sport, d, g, today, now, root, show_sport=False) for d, g in pick)}</div>'
+    body = (f'<div class="sl-cards cf-two-up">{"".join(front.slate_card(sport, d, g, today, now, root, show_sport=False, dated=True) for d, g in pick)}</div>'
             if pick else empty(f'No {name} games on the schedule yet.'))
     return block('matchups', 'Next Conference Matchups' if conf else 'Next Matchups', body,
                  f'{root}{sport.matchups}?conf={slug}', f'More {name} Matchups')
@@ -283,7 +287,7 @@ def matchups_block(sp, sport, members, name, slug, today, now, root):
 
 def odds_block(sp, sport, members, name, slug, today, now, root):
     xs = [(d, g) for d, g in future_games(sport, members, now) if front.game_lined(sport, g)][:ODDS_N]
-    body = (f'<div class="sl-cards">{"".join(front.slate_card(sport, d, g, today, now, root, odds=True, show_sport=False) for d, g in xs)}</div>'
+    body = (f'<div class="sl-cards">{"".join(front.slate_card(sport, d, g, today, now, root, odds=True, show_sport=False, dated=True) for d, g in xs)}</div>'
             if xs else empty(f'No lines posted for {name} games yet.'))
     return block('odds', 'Odds', body, f'{root}{sport.odds_page}?conf={slug}', f'More {name} Odds')
 
@@ -373,31 +377,38 @@ def fav_side(o, m):
 
 
 def result_cell(S, g, k, m, label):
-    """Spread: 'SJU -4.5' over 'covered'; Total: 'Over 62.5' over '137 scored'; ML: 'SJU -140'
-    over 'won': the favorite's side, colored by the shared result classes."""
+    """The segment's winner, as the game log shows a result (Chris, Dec 7: no words):
+    ML 'SJU -125' (a tied segment: 'Tie'), Spread 'SJU +2' (the team that covered, at
+    its line; 'Push'), O/U 'O 64.5' / 'U 64.5' warm / purple."""
     r = S.seg(g, k) or {}
     o = S.odds(g, k)
-    if m in ('ats', 'ml'):
-        fav = fav_side(o, m)
-        res = side_res(r, 'ats' if m == 'ats' else 'su', fav) if fav else None
-        if res not in ('W', 'L', 'P', 'T'):
+    code = S.sport.code
+    if m == 'tot':
+        t = o.get('total') or {}
+        if not isinstance(t.get('line'), (int, float)) or r.get('tot') not in ('O', 'U', 'P'):
             return f'<td data-label="{label}" class="cf-res-na">-</td>'
-        cls = {'W': 'res-win', 'L': 'res-loss', 'P': 'res-push', 'T': 'res-push'}[res]
-        if m == 'ats':
-            line = o['ats']['away']['line'] if fav == 'away' else -o['ats']['away']['line']
-            top, word = f'{line:+g}', {'W': 'covered', 'L': 'did not cover', 'P': 'push'}[res]
-        else:
-            top, word = front.price_txt(o['ml'][fav]), {'W': 'won', 'L': 'lost', 'P': 'tied', 'T': 'tied'}[res]
-        return (f'<td data-label="{label}" class="cf-res"><span class="cf-chip {cls}"><span class="cf-res-l">{esc(S.sport.code(g[fav]))} {top}</span>'
-                f'<span class="cf-res-s">{word}</span></span></td>')
-    t = o.get('total') or {}
-    if not isinstance(t.get('line'), (int, float)) or r.get('tot') not in ('O', 'U', 'P'):
-        return f'<td data-label="{label}" class="cf-res-na">-</td>'
-    cls = {'O': 'res-over', 'U': 'res-under', 'P': 'res-push'}[r['tot']]
-    word = {'O': 'Over', 'U': 'Under', 'P': 'Push'}[r['tot']]
+        cls = {'O': 'res-over', 'U': 'res-under', 'P': 'res-push'}[r['tot']]
+        word = {'O': 'O', 'U': 'U', 'P': 'Push'}[r['tot']]
+        return f'<td data-label="{label}" class="cf-res"><span class="cf-chip {cls}">{word} {t["line"]:g}</span></td>'
+    if m == 'ats':
+        a = (o.get('ats') or {}).get('away') or {}
+        res = r.get('ats')
+        if not isinstance(a.get('line'), (int, float)) or res not in ('W', 'L', 'P'):
+            return f'<td data-label="{label}" class="cf-res-na">-</td>'
+        if res == 'P':
+            return f'<td data-label="{label}" class="cf-res"><span class="cf-chip res-push">Push</span></td>'
+        side = 'away' if res == 'W' else 'home'
+        line = a['line'] if side == 'away' else -a['line']
+        return f'<td data-label="{label}" class="cf-res"><span class="cf-chip cf-chip-n">{esc(code(g[side]))} {line:+g}</span></td>'
     sc = r.get('sc') or ([g.get('as'), g.get('hs')] if k == 'game' else None)
-    pts = f'<span class="cf-res-s">{sc[0] + sc[1]} scored</span>' if sc and None not in sc[:2] else ''
-    return f'<td data-label="{label}" class="cf-res"><span class="cf-chip {cls}"><span class="cf-res-l">{word} {t["line"]:g}</span>{pts}</span></td>'
+    if not sc or None in sc[:2]:
+        return f'<td data-label="{label}" class="cf-res-na">-</td>'
+    if sc[0] == sc[1]:
+        return f'<td data-label="{label}" class="cf-res"><span class="cf-chip res-push">Tie</span></td>'
+    side = 'away' if sc[0] > sc[1] else 'home'
+    price = (o.get('ml') or {}).get(side)
+    p = f' {front.price_txt(price)}' if isinstance(price, (int, float)) else ''
+    return f'<td data-label="{label}" class="cf-res"><span class="cf-chip cf-chip-n">{esc(code(g[side]))}{p}</span></td>'
 
 
 def side_score(sport, slug, pts, won, root):
@@ -438,31 +449,29 @@ def past_seasons(sp, doc):
     return out
 
 
-def tally(S, xs, k, champ):
-    """The tournament's results in a segment: favorites ATS and ML, Overs, and the champion's run."""
-    fav_ats, fav_ml, over, c_ats, c_ml, c_tot = Rec(), Rec(), Rec(), Rec(), Rec(), Rec()
+def tally(S, xs, k, champ, champ_name):
+    """The tournament in a segment (Chris, Dec 7): Favorites-Underdogs ATS, Favorites-Underdogs
+    ML, Over-Under, then the champion's record."""
+    ats, ml, tot, c = Rec(), Rec(), Rec(), Rec()
     for _, g in xs:
         r, o = S.seg(g, k) or {}, S.odds(g, k)
         f = fav_side(o, 'ats')
         if f:
-            fav_ats.add(side_res(r, 'ats', f))
+            ats.add(side_res(r, 'ats', f))
         f = fav_side(o, 'ml')
         if f:
-            fav_ml.add(side_res(r, 'su', f))
-        over.add(r.get('tot') if (o.get('total') or {}).get('line') is not None else None)
+            ml.add(side_res(r, 'su', f))
+        if (o.get('total') or {}).get('line') is not None:
+            tot.add(r.get('tot') if r.get('tot') != 'NA' else None)
         if champ in (g['away'], g['home']):
             side = 'away' if g['away'] == champ else 'home'
-            c_ats.add(side_res(r, 'ats', side))
-            c_ml.add(side_res(r, 'su', side))
-            c_tot.add(r.get('tot'))
+            c.add(side_res(r, 'su', side))
 
-    def rec(x, push=True):
-        return f'{x.pct}% ({x.rec(push)})' if x.n else '-'
-    rows = [('Favorites covered', rec(fav_ats)), ('Favorites won', rec(fav_ml)), ('Overs', rec(over))]
+    def rec(x):
+        return (f'{x.w}-{x.l}' + (f'-{x.p}' if x.p else '')) if x.n or x.p else '-'
+    rows = [('Favorites-Underdogs ATS', rec(ats)), ('Favorites-Underdogs ML', rec(ml)), ('Over-Under', rec(tot))]
     if champ:
-        rows += [(f'{S.sport.code(champ)} spread', c_ats.rec() if c_ats.n or c_ats.p else '-'),
-                 (f'{S.sport.code(champ)} straight up', c_ml.rec() if c_ml.n or c_ml.p else '-'),
-                 (f'{S.sport.code(champ)} O/U', c_tot.rec() if c_tot.n or c_tot.p else '-')]
+        rows.append((f'{champ_name} record', rec(c)))
     return ''.join(f'<div><dt>{esc(a)}</dt><dd>{esc(b)}</dd></div>' for a, b in rows)
 
 
@@ -479,7 +488,7 @@ def tourney_html(sp, sport, doc, label, games, name, conf, segs, first, root):
         g = final[1]
         win = 'away' if g['as'] > g['hs'] else 'home'
         c, lose = g[win], g['home' if win == 'away' else 'away']
-    tallies = ''.join(f'<dl class="cf-champ-run" data-ps-pane="{k}"{"" if k == first else " hidden"} aria-label="{esc(lbl)} tally">{tally(S, xs, k, c)}</dl>'
+    tallies = ''.join(f'<dl class="cf-champ-run" data-ps-pane="{k}"{"" if k == first else " hidden"} aria-label="{esc(lbl)} tally">{tally(S, xs, k, c, sport.full_name(c) if c else '')}</dl>'
                       for k, lbl in segs)
     champ = ''
     if c:
@@ -504,15 +513,15 @@ def tourney_html(sp, sport, doc, label, games, name, conf, segs, first, root):
                      f'{side_score(sport, g["home"], g["hs"], not aw, root)}</span>{part}')
             fin = ' cf-gl-final' if re.search(r'(Final|Championship)$', g.get('note') or '') else ''
             rows += (f'<tr class="cf-gl-row{fin}"><th scope="row"><span class="cf-gl-d">{esc(when)}</span><span class="cf-gl-r">{esc(rnd)}</span></th>'
-                     f'<td data-label="Score" class="cf-gl-g">{score}</td>{result_cell(S, g, k, "ats", f"{tag} spread")}'
-                     f'{result_cell(S, g, k, "tot", f"{tag} total")}{result_cell(S, g, k, "ml", f"{tag} moneyline")}</tr>')
-        head = (f'<tr><th scope="col">Round</th><th scope="col">Score</th><th scope="col">{tag} spread</th>'
-                f'<th scope="col">{tag} total</th><th scope="col">{tag} moneyline</th></tr>')
+                     f'<td data-label="Score" class="cf-gl-g">{score}</td>{result_cell(S, g, k, "ml", "ML")}'
+                     f'{result_cell(S, g, k, "ats", "Spread")}{result_cell(S, g, k, "tot", "O/U")}</tr>')
+        head = ('<tr><th scope="col">Round</th><th scope="col">Score</th><th scope="col">ML</th>'
+                '<th scope="col">Spread</th><th scope="col">O/U</th></tr>')
         cols = '<colgroup><col class="cf-c-r"><col class="cf-c-g"><col><col><col></colgroup>'
         panes += (f'<div data-ps-pane="{k}"{"" if k == first else " hidden"}><table class="cf-tbl cf-gl">{cols}<thead>{head}</thead><tbody>{rows}</tbody></table></div>')
     return (champ + f'<div class="st-card cf-card"><div class="st-head"><h4>{esc(label)} {esc(name)} Tournament</h4></div>{panes}'
-            '<p class="cf-note">Spread and moneyline: the favorite, green when it covered or won, red when it didn&rsquo;t. '
-            'Total: warm for Over, purple for Under, with the points scored. Closing lines; every game at a neutral site.</p></div>')
+            '<p class="cf-note">Each cell: the team that won the segment (ML, at its price) and covered it (Spread, at its line); '
+            'O/U warm for Over, purple for Under. Closing lines; every game at a neutral site.</p></div>')
 
 
 def postseason_block(sp, sport, doc, name, conf, root):
@@ -522,6 +531,8 @@ def postseason_block(sp, sport, doc, name, conf, root):
     score (winner bright, loser muted), the segment's score, and its spread, total and
     moneyline colored by result. Every game is "vs": the Power 5 tournaments are at neutral
     sites, whatever the feed says."""
+    if sp['key'] in NO_TOURNEY:
+        return ''
     past = past_seasons(sp, doc)
     tag = f'{name} Tournament'
     S0 = Season(sp, doc.get('teams') or {}, {}, conf)
@@ -540,7 +551,7 @@ def postseason_block(sp, sport, doc, name, conf, root):
     seg_row = ('<div class="seg-toggle cf-ps-row" role="group" aria-label="Segment">' + ''.join(
         f'<button class="seg-btn" type="button" data-ps-seg="{k}" aria-pressed="{str(k == first).lower()}">{esc(lbl)}</button>' for k, lbl in segs) + '</div>')
     body = ''.join(f'<div data-ps-in="{esc(lbl)}"{"" if i == 0 else " hidden"}>{h}</div>' for i, (lbl, h) in enumerate(blocks))
-    return block('postseason', 'Postseason', f'<div class="cf-ps-ctrl">{seasons_row}{seg_row}</div>{body}') + PS_JS
+    return block('postseason', 'Postseason', f'<div class="cf-ps-ctrl">{seg_row}{seasons_row}</div>{body}') + PS_JS
 
 
 def conf_logo(slug, name, size, root):
@@ -730,7 +741,7 @@ def index_page(sp, sport, doc, seasons, today, root):
     for slug, name, conf in LAUNCH[sp['key']]:
         members = sorted((t for t, x in teams.items() if x.get('conference') == conf), key=sport.full_name)
         logos = ''.join(f'<span class="cf-ix-m" title="{esc(sport.full_name(t))}">{sport.badge(t, 20, root)}</span>' for t in members)
-        ch = champion(past[0][1], name) if past else None
+        ch = champion(past[0][1], name) if past and sp['key'] not in NO_TOURNEY else None
         champ = ''
         if ch:
             champ = (f'<div class="cf-ix-ch"><span class="cf-ix-chl">Defending champion</span>'
@@ -831,7 +842,9 @@ def write_pages(template, sp, render_page, write_light):
     n = 0
     names = ', '.join(x[1] for x in LAUNCH[sp['key']])
     meta = {'title': f'{word} Conference Betting Trends & Records | Run To Your Bets', 'h1': f'{word} Conferences', 'section': 'teams',
-            'desc': (f'{word} betting by conference: {names}. Defending champions and which conference leads against the spread and on totals, in and out of conference.')}
+            'desc': (f'{word} betting by conference: {names}. '
+                     + ('' if sp['key'] in NO_TOURNEY else 'Defending champions and ')
+                     + ('Which' if sp['key'] in NO_TOURNEY else 'which') + ' conference leads against the spread and on totals, in and out of conference.')}
     html = with_desc(render_page(template, 'sport', '', meta=meta, sport=sp, sport_body=index_page(sp, sport, doc, seasons, today, root)), meta['desc'])
     write_light(html, f"{sp['slug']}/conferences")
     n += 1
@@ -840,7 +853,7 @@ def write_pages(template, sp, render_page, write_light):
         meta = {'title': f'{name} {sw} Betting Trends & Records | Run To Your Bets', 'h1': f'{name} {sw} Betting',
                 'section': 'teams', 'icon': conf_logo(slug, name, 44, root),
                 'desc': (f'{name} {sw.lower()} betting: every team\'s {tag.lower()} and game records in conference play, '
-                         f'the next matchups and odds, streaks, trends and the {name} Tournament.')}
+                         f'the next matchups and odds, streaks and trends' + ('.' if sp['key'] in NO_TOURNEY else f' and the {name} Tournament.'))}
         body = conf_page(sp, sport, doc, seasons, slug, name, conf, today, root)
         write_light(with_desc(render_page(template, 'sport', '', meta=meta, sport=sp, sport_body=body), meta['desc']), f"{sp['slug']}/conferences/{slug}")
         n += 1

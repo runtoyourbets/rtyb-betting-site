@@ -50,6 +50,12 @@ class ConferenceTest(unittest.TestCase):
         confs = {t.get('conference') for t in C.read_json(os.path.join(C.ROOT, 'data_seed', 'teams', 'ncaab.json'), {}).get('teams', [])}
         for _, _, conf in C.LAUNCH['ncaab']:
             self.assertIn(conf, confs)
+        # College Football: the Power 4 (Dec 7), the same slugs and logos
+        self.assertEqual([x[0] for x in C.LAUNCH['ncaaf']], ['acc', 'big-ten', 'big-12', 'sec'])
+        confs = {t.get('conference') for t in C.read_json(os.path.join(C.ROOT, 'data_seed', 'teams', 'ncaaf.json'), {}).get('teams', [])}
+        for slug, _, conf in C.LAUNCH['ncaaf']:
+            self.assertIn(conf, confs)
+            self.assertEqual(C.conf_slug(conf), slug)
 
 
 if __name__ == '__main__':

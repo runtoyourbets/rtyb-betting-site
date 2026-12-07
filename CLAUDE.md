@@ -80,9 +80,14 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   Non-conference pills, Conference once a conference game is graded, else All;
   the season pills under them), then Matchups (2), Odds (3), Streaks (3),
   Trends (3, Matchup and Team), Picks (only when it has some), Postseason (every
-  archived season's conference tournament: season pills and 1st Half | Game |
-  2nd Half tabs; the champion card with that segment's tally, then the game
-  log: winner bright, loser muted, every game "vs", spread / total / ML cells). "Conference"
+  archived season's conference tournament: 1st Half | Game | 2nd Half tabs,
+  then the season pills; the champion card with that segment's tally
+  (Favorites-Underdogs ATS, Favorites-Underdogs ML, Over-Under, the champion's
+  record), then the game log: Round, Score (winner bright, loser muted, every
+  game "vs"), ML / Spread / O/U cells naming the segment's winner, no words).
+  Standings: no note under the table, the past seasons under it. Matchups and
+  Odds cards carry the date ("Tue, Dec 15 · 7:00 PM ET"). College Football:
+  the Power 4, no champion or Postseason (NO_TOURNEY). "Conference"
   games leave out the conference tournament. Every More link opens the index
   page on the conference (?conf=slug; sport.js confSlug = conferences.conf_slug).
   The index (/{sport}/conferences/): simple cards (logo top left, name, the
