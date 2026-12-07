@@ -1877,6 +1877,8 @@
   .df2-rl-v { font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-num); color: var(--text); white-space: nowrap; text-align: right; }
   .df-c.df2-rl-c { display: inline-block; min-width: 52px; padding: 2px 8px; }
   .df2-rl-list li.df2-rl-d { grid-template-columns: minmax(0, 1fr) auto; }
+  .df2-rl-go { display: inline-block; margin-top: 10px; }
+  .df2-rl .sk-len { min-width: 24px; }
   .df2-shut th, .df2-shut td { filter: blur(5px); user-select: none; pointer-events: none; }
   .df2-lock { margin: 4px 0 0; text-align: center; }
   .df2-more-row { display: flex; justify-content: center; margin-top: 8px; }
@@ -2881,7 +2883,9 @@
   /* a conference page (Chris, Dec 7 pm): Standings, then the index pages' cards */
   .cf-sec { padding: 16px 0; }
   .cf-scope { margin: 0 0 10px; }
-  .cf-sec #spBar { margin: 0 0 12px; }
+  .cf-sec #spBar { margin: 20px 0 8px; }
+  .cf-sec .tl-layout { margin-bottom: 4px; }
+  .cf-ps-ctrl:empty { display: none; }
   .cf-plain { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
   .cf-two-up { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
   .st-card.cf-champ { display: grid; gap: 14px; text-align: left; margin-bottom: 12px; }
@@ -2895,7 +2899,7 @@
   .cf-champ-l { margin: 0; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: var(--ls-label); color: var(--text-muted); }
   .cf-champ-n { margin: 2px 0; }
   .cf-champ-s { margin: 0; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
-  .cf-champ-run { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin: 0; }
+  .cf-champ-run { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; margin: 0; }
   .cf-champ-run > div { display: grid; gap: 2px; padding: 6px 12px; background: var(--cell); border-radius: var(--cell-radius); min-width: 88px; }
   .cf-champ-run dt { font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: var(--ls-label); color: var(--text-muted); }
   .cf-champ-run dd { margin: 0; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-num); color: var(--text); }
