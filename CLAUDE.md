@@ -92,7 +92,10 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   2024-25, conferences.TOURNEY_RE).
   Standings: no note under the table, the past seasons under it. Matchups and
   Odds cards carry the date ("Tue, Dec 15 · 7:00 PM ET"). College Football:
-  the Power 4, no champion or Postseason (NO_TOURNEY). "Conference"
+  all 10 FBS conferences (the Power 4 first), no champion or Postseason
+  (NO_TOURNEY). An empty block reads "No SEC streaks available at this time."
+  with More Streaks (the whole page); with cards, More SEC Streaks. Leaders
+  columns: Spread · Over/Under · Moneyline · Favorites / Underdogs spread. "Conference"
   games leave out the conference tournament. Every More link opens the index
   page on the conference (?conf=slug; sport.js confSlug = conferences.conf_slug).
   The index (/{sport}/conferences/): simple cards (logo top left, name, the

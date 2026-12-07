@@ -50,8 +50,8 @@ class ConferenceTest(unittest.TestCase):
         confs = {t.get('conference') for t in C.read_json(os.path.join(C.ROOT, 'data_seed', 'teams', 'ncaab.json'), {}).get('teams', [])}
         for _, _, conf in C.LAUNCH['ncaab']:
             self.assertIn(conf, confs)
-        # College Football: the Power 4 (Dec 7), the same slugs and logos
-        self.assertEqual([x[0] for x in C.LAUNCH['ncaaf']], ['acc', 'big-ten', 'big-12', 'sec'])
+        # College Football: all 10 FBS conferences (Dec 7)
+        self.assertEqual(len(C.LAUNCH['ncaaf']), 10)   # every FBS conference (Dec 7)
         confs = {t.get('conference') for t in C.read_json(os.path.join(C.ROOT, 'data_seed', 'teams', 'ncaaf.json'), {}).get('teams', [])}
         for slug, _, conf in C.LAUNCH['ncaaf']:
             self.assertIn(conf, confs)
@@ -104,3 +104,11 @@ class LeadersTest(unittest.TestCase):
         self.assertEqual(conf['big-ten']['fav'].rec(), '1-0-0')  # a -2.5 at b covered
         self.assertEqual(conf['big-ten']['over'].rec(), '1-0-0')
         self.assertEqual(conf['sec']['over'].n, 0)
+
+
+class ConfLogoListTest(unittest.TestCase):
+    def test_every_conference_page_has_a_logo_to_fetch(self):
+        import fetch_sport_logos as F
+        for key, confs in C.LAUNCH.items():
+            for slug, _, _ in confs:
+                self.assertIn(slug, F.CONF_LOGOS, f'{key} {slug}')

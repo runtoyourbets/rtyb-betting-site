@@ -1014,7 +1014,7 @@
   // a conference page's More links: ?conf=big-ten (conferences.py conf_slug's rule)
   function confSlug(name) {
     var short = String(name).replace(/ Conference$/, '');
-    return { 'Atlantic Coast': 'acc', 'Southeastern': 'sec' }[short] || short.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    return { 'Atlantic Coast': 'acc', 'Southeastern': 'sec', 'Mid-American': 'mac', 'Conference USA': 'cusa' }[short] || short.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   }
   function confCur() {
     if (CONF === null) {

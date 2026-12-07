@@ -167,7 +167,10 @@ def fetch_sport(key):
 # One folder for every sport: the ACC's logo is the ACC's in any sport.
 # slug -> the file name on ESPN's CDN (teamlogos/ncaa_conf/500/{name}.png,
 # as the core API's groups list them: 2 acc, 7 big_ten, 8 big_12, 4 big_east, 23 sec)
-CONF_LOGOS = {'acc': 'acc', 'big-ten': 'big_ten', 'big-12': 'big_12', 'big-east': 'big_east', 'sec': 'sec'}
+CONF_LOGOS = {'acc': 'acc', 'big-ten': 'big_ten', 'big-12': 'big_12', 'big-east': 'big_east', 'sec': 'sec',
+              # College Football's other FBS conferences (core API groups 151, 12, 15, 17, 9, 37)
+              'american': 'american', 'cusa': 'conference_usa', 'mac': 'mid_american', 'mountain-west': 'mountain_west',
+              'pac-12': 'pac_12', 'sun-belt': 'sun_belt'}
 CONF_SIZE = 160
 
 

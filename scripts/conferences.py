@@ -36,8 +36,12 @@ LAUNCH = {
               ('big-12', 'Big 12', 'Big 12 Conference'), ('big-east', 'Big East', 'Big East Conference'),
               ('sec', 'SEC', 'Southeastern Conference')],
     # College Football (Chris, Dec 7): the Power 4; no tournament, so no champion or Postseason block
+    # College Football: all 10 FBS conferences (Chris, Dec 7), the Power 4 first
     'ncaaf': [('acc', 'ACC', 'Atlantic Coast Conference'), ('big-ten', 'Big Ten', 'Big Ten Conference'),
-              ('big-12', 'Big 12', 'Big 12 Conference'), ('sec', 'SEC', 'Southeastern Conference')],
+              ('big-12', 'Big 12', 'Big 12 Conference'), ('sec', 'SEC', 'Southeastern Conference'),
+              ('american', 'American', 'American Conference'), ('cusa', 'C-USA', 'Conference USA'),
+              ('mac', 'MAC', 'Mid-American Conference'), ('mountain-west', 'Mountain West', 'Mountain West Conference'),
+              ('pac-12', 'Pac-12', 'Pac-12 Conference'), ('sun-belt', 'Sun Belt', 'Sun Belt Conference')],
 }
 NO_TOURNEY = ('ncaaf',)   # conference championship games, not tournaments: no champion, no Postseason
 SPORT_WORD = {'ncaab': 'Basketball', 'ncaaf': 'Football', 'ncaabase': 'Baseball'}
@@ -246,7 +250,7 @@ MATCHUPS, ODDS_N, CARDS = 2, 3, 3
 def conf_slug(name):
     """'Big Ten Conference' -> 'big-ten'; assets/sport.js confSlug, the same rule."""
     short = re.sub(r' Conference$', '', name)
-    return {'Atlantic Coast': 'acc', 'Southeastern': 'sec'}.get(short) or re.sub(r'[^a-z0-9]+', '-', short.lower()).strip('-')
+    return {'Atlantic Coast': 'acc', 'Southeastern': 'sec', 'Mid-American': 'mac', 'Conference USA': 'cusa'}.get(short) or re.sub(r'[^a-z0-9]+', '-', short.lower()).strip('-')
 
 
 def block(sec_id, title, body, more_href=None, more_text=''):
@@ -257,6 +261,11 @@ def block(sec_id, title, body, more_href=None, more_text=''):
 
 def empty(text):
     return f'<p class="fr-empty">{esc(text)}</p>'
+
+
+def none_block(sec_id, title, name, what, href, label):
+    """An empty block: 'No SEC streaks available at this time.' and More Streaks (the whole page)."""
+    return block(sec_id, title, empty(f'No {name} {what} available at this time.'), href, f'More {label}')
 
 
 def standings_block(sp, sport, conf, name, members, root):
@@ -281,24 +290,27 @@ def matchups_block(sp, sport, members, name, slug, today, now, root):
     xs = future_games(sport, members, now)
     conf = [x for x in xs if x[1]['away'] in members and x[1]['home'] in members]
     pick = (conf or xs)[:MATCHUPS]
-    body = (f'<div class="sl-cards cf-two-up">{"".join(front.slate_card(sport, d, g, today, now, root, show_sport=False, dated=True) for d, g in pick)}</div>'
-            if pick else empty(f'No {name} games on the schedule yet.'))
+    if not pick:
+        return none_block('matchups', f'{name} Next Matchups', name, 'matchups', f'{root}{sport.matchups}', 'Matchups')
+    body = f'<div class="sl-cards cf-two-up">{"".join(front.slate_card(sport, d, g, today, now, root, show_sport=False, dated=True) for d, g in pick)}</div>'
     return block('matchups', f'{name} Next Conference Matchups' if conf else f'{name} Next Matchups', body,
                  f'{root}{sport.matchups}?conf={slug}', f'More {name} Matchups')
 
 
 def odds_block(sp, sport, members, name, slug, today, now, root):
     xs = [(d, g) for d, g in future_games(sport, members, now) if front.game_lined(sport, g)][:ODDS_N]
-    body = (f'<div class="sl-cards">{"".join(front.slate_card(sport, d, g, today, now, root, odds=True, show_sport=False, dated=True) for d, g in xs)}</div>'
-            if xs else empty(f'No lines posted for {name} games yet.'))
+    if not xs:
+        return none_block('odds', f'{name} Odds', name, 'odds', f'{root}{sport.odds_page}', 'Odds')
+    body = f'<div class="sl-cards">{"".join(front.slate_card(sport, d, g, today, now, root, odds=True, show_sport=False, dated=True) for d, g in xs)}</div>'
     return block('odds', f'{name} Odds', body, f'{root}{sport.odds_page}?conf={slug}', f'More {name} Odds')
 
 
 def streaks_block(sp, sport, members, name, slug, now_utc, root):
     xs = [x for x in front.streaks({sport.key: sport}, now_utc, hub=True, need=front.IX_STREAK_MIN, skip_k=front.IX_STREAK_SKIP, lead=False)
           if x['game'][x['side']] in members][:CARDS]
-    body = (f'<div class="sl-cards">{"".join(front.streak_ix_card(x, now_utc, root) for x in xs)}</div>' if xs
-            else empty(f'No {name} streaks of {front.IX_STREAK_MIN} or more coming up.'))
+    if not xs:
+        return none_block('streaks', f'{name} Streaks', name, 'streaks', f'{root}{sports.section_path(sp, "streaks").lstrip("/")}', 'Streaks')
+    body = f'<div class="sl-cards">{"".join(front.streak_ix_card(x, now_utc, root) for x in xs)}</div>'
     return block('streaks', f'{name} Streaks', body, f'{root}{sports.section_path(sp, "streaks").lstrip("/")}?conf={slug}', f'More {name} Streaks')
 
 
@@ -337,7 +349,9 @@ def trends_block(sp, sport, members, name, slug, now_utc, root):
     """Matchup and Team Trends (the Trends page's cards) for the conference's games."""
     got = conf_hot(sport, now_utc).get(slug) or {}
     picks = {sport.key: {'matchup': got.get('matchup') or [], 'team': got.get('team') or []}}
-    body = front.hot3_pane({sport.key: sport}, picks, now_utc, root, False, league=[]) or empty(f'No {name} trends on the coming slate yet.')
+    body = front.hot3_pane({sport.key: sport}, picks, now_utc, root, False, league=[])
+    if not body:
+        return none_block('trends', f'{name} Trends', name, 'trends', f'{root}{sport.trends_page}', 'Trends')
     return block('trends', f'{name} Trends', body, f'{root}{sport.trends_page}?conf={slug}', f'More {name} Trends')
 
 
@@ -664,8 +678,9 @@ def leader_rows(sp, teams, games, k, scope):
     return out
 
 
-LEAD_COLS = {'non': (('ats', 'Spread'), ('su', 'Straight up'), ('fav', 'As favorites'), ('dog', 'As underdogs'), ('over', 'Over')),
-             'conf': (('fav', 'Favorites cover'), ('home', 'Home teams cover'), ('hsu', 'Home teams win'), ('over', 'Over'))}
+# the site's column order (Chris, Dec 7): Spread · Over/Under · Moneyline, then the Favorites / Underdogs twist
+LEAD_COLS = {'non': (('ats', 'Spread'), ('over', 'Over/Under'), ('su', 'Moneyline'), ('fav', 'Favorites spread'), ('dog', 'Underdogs spread')),
+             'conf': (('home', 'Home spread'), ('over', 'Over/Under'), ('hsu', 'Home moneyline'), ('fav', 'Favorites spread'))}
 
 
 def leaders_table(sp, sport, rows, scope, root):
@@ -725,9 +740,9 @@ def leaders_block(sp, sport, doc, root):
                 on = i == 0 and scope == 'non' and k == segs[0][0]
                 panes += f'<div data-lp="{i}|{scope}|{k}"{"" if on else " hidden"}>{leaders_table(sp, sport, rows, scope, root)}</div>'
     notes = ('<p class="cf-note" data-ln="non">Non-conference: every game its teams played against a team from outside the conference, '
-             'graded at the closing line. Spread and favorites / underdogs: W-L-P; straight up: W-L; Over: O-U. Ranked by spread cover %.</p>'
+             'graded at the closing line. Spread: W-L-P; Over/Under: O-U; Moneyline: W-L. Ranked by spread cover %.</p>'
              '<p class="cf-note" data-ln="conf" hidden>Conference: regular-season games between two of its teams (the tournament left out). '
-             'Ranked by how often the favorite covered.</p>')
+             'Ranked by how often the home team covered.</p>')
     return (f'<section class="fr-sec cf-sec" id="cf-leaders"><div class="fr-head"><h2>Conference Leaders</h2></div>'
             f'<div class="cf-lead-ctrl">{pills}</div><div class="st-card cf-card">{panes}{notes}</div></section>{LEAD_JS}')
 
