@@ -134,13 +134,20 @@ class PagesTest(unittest.TestCase):
     def test_built_pages_indexed_with_breadcrumbs(self):
         sitemap = open(os.path.join(ROOT, 'sitemap.xml'), encoding='utf-8').read()
         self.assertEqual(len(pages()), 18)
+        # a switched-off sport's guide (CLAUDE.md: hidden sports stay noindexed) is
+        # built but kept out of search engines and the sitemap
+        hidden = {sports.guide_path(sp).lstrip('/') for sp in sports.SPORTS if not sports.is_launched(sp['key'])}
         for rel in pages():
             page = open(os.path.join(ROOT, rel, 'index.html'), encoding='utf-8').read()
             with self.subTest(rel):
-                self.assertNotIn('content="noindex"', page)
                 self.assertNotIn(guides.COMING, page)
                 self.assertNotIn('{{', page)
-                self.assertIn(f'{rel}</loc>', sitemap)
+                if rel in hidden:
+                    self.assertIn('content="noindex"', page)
+                    self.assertNotIn(f'{rel}</loc>', sitemap)
+                else:
+                    self.assertNotIn('content="noindex"', page)
+                    self.assertIn(f'{rel}</loc>', sitemap)
                 if rel != 'betting-guides/':
                     self.assertIn('class="gd-crumb"', page)
                     self.assertIn('"BreadcrumbList"', page)
