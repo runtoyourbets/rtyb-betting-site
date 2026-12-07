@@ -171,7 +171,7 @@
   },
   "ballybet": {
    "coverage": {
-    "nba": 89,
+    "nba": 97,
     "ncaab": 0,
     "ncaaf": 40,
     "nfl": 100,
@@ -197,7 +197,7 @@
   },
   "betparx": {
    "coverage": {
-    "nba": 89,
+    "nba": 97,
     "ncaab": 0,
     "ncaaf": 0,
     "nfl": 100,
@@ -210,7 +210,7 @@
   },
   "betrivers": {
    "coverage": {
-    "nba": 95,
+    "nba": 97,
     "ncaab": 82,
     "ncaaf": 40,
     "nfl": 100,
