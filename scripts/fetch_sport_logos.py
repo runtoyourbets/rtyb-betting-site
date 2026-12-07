@@ -162,6 +162,46 @@ def fetch_sport(key):
           + (f'; missing: {", ".join(missing[:8])}' if missing else ''))
 
 
+# Conference logos (Chris, Dec 7): assets/logos/conf/{slug}.png (+ -dark),
+# the same index.json shape, read by icons.team_logo('conf', slug, ...).
+# One folder for every sport: the ACC's logo is the ACC's in any sport.
+# slug -> the file name on ESPN's CDN (teamlogos/ncaa_conf/500/{name}.png,
+# as the core API's groups list them: 2 acc, 7 big_ten, 8 big_12, 4 big_east, 23 sec)
+CONF_LOGOS = {'acc': 'acc', 'big-ten': 'big_ten', 'big-12': 'big_12', 'big-east': 'big_east', 'sec': 'sec'}
+CONF_SIZE = 160
+
+
+def fetch_conferences():
+    out_dir = os.path.join(LOGOS_DIR, 'conf')
+    os.makedirs(out_dir, exist_ok=True)
+    index_path = os.path.join(out_dir, 'index.json')
+    index = json.load(open(index_path, encoding='utf-8')) if os.path.exists(index_path) else {}
+    got = []
+    for slug, name in CONF_LOGOS.items():
+        if slug in index and os.path.exists(os.path.join(out_dir, f'{slug}.png')):
+            continue
+        def url(kind):
+            return RESIZE.format(path=urllib.parse.quote(f'/i/teamlogos/ncaa_conf/{kind}/{name}.png'), size=CONF_SIZE)
+        light_png = get(url('500'))
+        if not light_png:
+            continue
+        dark_png = get(url('500-dark'), tries=1)
+        same = not dark_png or hashlib.sha1(dark_png).digest() == hashlib.sha1(light_png).digest()
+        with open(os.path.join(out_dir, f'{slug}.png'), 'wb') as f:
+            f.write(light_png)
+        if not same:
+            with open(os.path.join(out_dir, f'{slug}-dark.png'), 'wb') as f:
+                f.write(dark_png)
+        index[slug] = {'dark': not same}
+        got.append(slug)
+    with open(index_path, 'w', encoding='utf-8') as f:
+        json.dump(dict(sorted(index.items())), f, indent=0)
+    print(f'conferences: {len(index)} of {len(CONF_LOGOS)} logos' + (f' (new: {", ".join(got)})' if got else ''))
+
+
 if __name__ == '__main__':
-    for key in sys.argv[1:] or list(SOURCES):
-        fetch_sport(key)
+    for key in sys.argv[1:] or list(SOURCES) + ['conf']:
+        if key == 'conf':
+            fetch_conferences()
+        else:
+            fetch_sport(key)

@@ -69,6 +69,11 @@ how to push safely and what's still open: HANDOFF.md (read it first).
 - Every team shows its logo (scripts/fetch_sport_logos.py also fetches the
   non-Division I opponents'). No logo: a small colored badge with the
   abbreviation.
+- Conference logos (Chris, Dec 7): assets/logos/conf/ (fetch_sport_logos.py
+  CONF_LOGOS, ESPN ncaa_conf), on the conference hub cards (with the member
+  logos), the conference page title and the nav pills (conferences.conf_logo).
+  No dark version: a light plate (`--logo-plate`) in dark mode. No logo: the
+  short name on a title-bar chip.
 - Color rule (tokens in template.html):
   - Best price (Odds only) = soft green tint with a thin green outline
     (`--best-bg` + `--best`).

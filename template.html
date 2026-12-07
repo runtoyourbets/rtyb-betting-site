@@ -93,6 +93,7 @@ __THEME_HEAD__
     --accent: #A78BFA;
     --accent-dim: #2E2550;
     --title-bg: rgba(167, 139, 250, 0.14);
+    --logo-plate: #F1F4F8;
     --title-text: #D6CCFF;
     /* the footer (scripts/nav.py) and the phone tab bar (.bb) */
     --foot-bg: #0E131A;
@@ -224,6 +225,7 @@ __THEME_HEAD__
     --accent: #6D4AD4;
     --accent-dim: #EFEAFD;
     --title-bg: #EFEAFE;
+    --logo-plate: transparent;
     --title-text: #4B2FB8;
     --foot-bg: #EEF1F5;
     --bb-bg: #4B2FB8; --bb-line: #4B2FB8; --bb-off: #D9D0FF; --bb-on: #FFFFFF;
@@ -297,6 +299,7 @@ __THEME_HEAD__
       --accent: #6D4AD4;
       --accent-dim: #EFEAFD;
       --title-bg: #EFEAFE;
+      --logo-plate: transparent;
       --title-text: #4B2FB8;
       --foot-bg: #EEF1F5;
       --bb-bg: #4B2FB8; --bb-line: #4B2FB8; --bb-off: #D9D0FF; --bb-on: #FFFFFF;
@@ -2884,7 +2887,18 @@ __THEME_HEAD__
   .cf-ixs { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
   .cf-ix { text-decoration: none; color: var(--text); }
   .cf-ix-n { margin: 0 0 8px; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
-  .cf-ix-dl { margin: 0; display: grid; gap: 6px; }
+  .cf-ix-dl { margin: 0 0 12px; display: grid; gap: 6px; }
+  /* Conference logos (Dec 7): on the hub cards, the conference page's title and the nav pills */
+  .cf-logo { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; border-radius: 8px; }
+  .cf-logo.cf-plate { background: var(--logo-plate); padding: 4px; }
+  .cf-logo-txt { background: var(--title-bg); color: var(--title-text); font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; text-align: center; line-height: 1.1; }
+  .cf-nav .seg-btn { display: inline-flex; align-items: center; gap: 6px; }
+  .cf-nav .cf-logo.cf-plate { padding: 1px; border-radius: 4px; }
+  .cf-ix-top { display: flex; align-items: center; gap: 14px; margin: 2px 0 12px; }
+  .cf-ix-top .cf-ix-n { margin: 2px 0 0; }
+  .cf-ix-name { margin: 0; font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); color: var(--text); }
+  .cf-ix-mems { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 10px; border-top: 1px solid var(--border-soft); }
+  .cf-ix-m { display: inline-flex; }
   .cf-ix-dl > div { display: flex; justify-content: space-between; gap: 10px; }
   .cf-ix-dl dt { font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); color: var(--text-muted); }
   .cf-ix-dl dd { margin: 0; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-num); }

@@ -30,6 +30,7 @@ import re
 from datetime import datetime, timezone
 
 import front
+import icons
 import sports
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -346,9 +347,22 @@ CF_JS = """<script>
 </script>"""
 
 
+def conf_logo(slug, name, size, root):
+    """The conference's logo (assets/logos/conf/, scripts/fetch_sport_logos.py), else
+    its short name on a title-bar chip. A logo with no dark version sits on a light
+    plate in dark mode, so the navy ones (ACC, SEC) still read."""
+    img = icons.team_logo('conf', slug, size, root=root, alt=f'{name} logo')
+    if not img:
+        return f'<span class="cf-logo cf-logo-txt" style="width:{size}px;height:{size}px" aria-hidden="true">{esc(name)}</span>'
+    plate = '' if icons.logo_index('conf').get(slug, {}).get('dark') else ' cf-plate'
+    return f'<span class="cf-logo{plate}">{img}</span>'
+
+
 def conf_nav(sp, cur, root):
+    def mini(s, name):
+        return conf_logo(s, name, 18, root) if icons.team_logo('conf', s, 18, root=root) else ''
     items = ''.join(f'<a class="seg-btn" href="{root}{sp["slug"]}/conferences/{s}/"' + (' aria-current="page" aria-pressed="true"' if s == cur else ' aria-pressed="false"')
-                    + f'>{esc(name)}</a>' for s, name, _ in LAUNCH[sp['key']])
+                    + f'>{mini(s, name)}{esc(name)}</a>' for s, name, _ in LAUNCH[sp['key']])
     return (f'<nav class="cf-nav seg-toggle" aria-label="Conferences"><a class="seg-btn" href="{root}{sp["slug"]}/conferences/"'
             + (' aria-current="page" aria-pressed="true"' if cur is None else ' aria-pressed="false"') + f'>All</a>{items}</nav>')
 
@@ -406,13 +420,16 @@ def index_page(sp, sport, doc, seasons, today, root):
         nxt = S.upcoming(today)
         best = [(r['ats'].pct, r['ats'].u, t) for t, r in S.team_rows().items() if r['gp'] >= MIN_CONF and r['ats'].n]
         top = max(best) if best else None
+        members = ''.join(f'<span class="cf-ix-m" title="{esc(sport.code(t))}">{sport.badge(t, 20, root)}</span>' for t in S.members)
         cards += (f'<a class="st-card cf-ix" href="{root}{sp["slug"]}/conferences/{slug}/"><div class="st-head"><h4>{esc(name)}</h4></div>'
-                  f'<p class="cf-ix-n">{len(S.members)} teams · {len(S.finals)} conference games played</p>'
+                  f'<div class="cf-ix-top">{conf_logo(slug, name, 56, root)}<div><p class="cf-ix-name">{esc(conf)}</p>'
+                  f'<p class="cf-ix-n">{len(S.members)} teams · {len(S.finals)} conference games played</p></div></div>'
                   f'<dl class="cf-ix-dl"><div><dt>Home {esc(tag)} spread</dt><dd>{home.html()}</dd></div>'
                   f'<div><dt>{esc(tag)} Over</dt><dd>{over.html()}</dd></div>'
                   + (f'<div><dt>Best {esc(tag)} cover</dt><dd>{esc(sport.code(top[2]))} {top[0]}%</dd></div>' if top else '')
                   + (f'<div><dt>Next game</dt><dd>{esc(front.day_label(nxt[0][0]))}</dd></div>' if nxt else '')
-                  + last + '</dl></a>')
+                  + last + '</dl>'
+                  + (f'<div class="cf-ix-mems" aria-hidden="true">{members}</div>' if members else '') + '</a>')
     return conf_nav(sp, None, root) + f'<div class="cf-ixs">{cards}</div>'
 
 
@@ -441,7 +458,7 @@ def write_pages(template, sp, render_page, write_light):
     sw = SPORT_WORD.get(sp['key'], sp['label'])
     for slug, name, conf in LAUNCH[sp['key']]:
         meta = {'title': f'{name} {sw} Betting Trends & Records | Run To Your Bets', 'h1': f'{name} {sw} Betting',
-                'section': 'teams',
+                'section': 'teams', 'icon': conf_logo(slug, name, 44, root),
                 'desc': (f'{name} {sw.lower()} betting in conference play: every team\'s {tag.lower()} and game spread and Over records, '
                          f'league trends, streaks and rematches.')}
         body = conf_page(sp, sport, doc, seasons, slug, name, conf, today, root)

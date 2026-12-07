@@ -54,3 +54,15 @@ class ConferenceTest(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class ConfLogoTest(unittest.TestCase):
+    def test_logo_or_chip(self):
+        import icons
+        idx = icons.logo_index('conf')
+        out = C.conf_logo('acc', 'ACC', 56, '__ROOT__/')
+        if 'acc' in idx:
+            self.assertIn('assets/logos/conf/acc.png', out)
+        else:
+            self.assertIn('cf-logo-txt', out)
+            self.assertIn('ACC', out)
