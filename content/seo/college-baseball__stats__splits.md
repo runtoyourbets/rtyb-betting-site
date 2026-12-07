@@ -1,22 +1,22 @@
 ---
 path: "/college-baseball/stats/splits/"
 title: "College Baseball Betting Splits | Run To Your Bets"
-description: "College Baseball first inning and first five records by situation: home and road, favorite and underdog, price, day of the week and after a loss, with units."
-description_offseason: "College Baseball first inning and first five splits: last season's records by situation, with units. Next season starts {{season_start}}."
+description: "College Baseball moneyline, run line and total records by situation: home and road, favorite and underdog, price, day of the week and after a loss, with units."
+description_offseason: "College Baseball moneyline, run line and total splits: last season's records by situation, with units. Next season starts {{season_start}}."
 ---
-## Run To Your Bets College Baseball First Inning & First Five Splits
+## Run To Your Bets College Baseball Splits
 
-Run To Your Bets breaks every College Baseball first inning and first five result down by situation: home and road, favorite and underdog, price, day of the week and after a loss. Find the spot first, then find the game today that fits it.
+Run To Your Bets breaks every College Baseball result down by situation: home and road, favorite and underdog, price, day of the week and after a loss. Find the spot first, then find the game today that fits it.
 
 ### Example
 
-Put the "Sides at -150 or shorter" row next to "Sides priced +100 to +149" and you see whether the big first five favorites are worth the price.
+Put the "Sides at -150 or shorter" row next to "Sides priced +100 to +149" and you see whether the big favorites are worth the price.
 
 ### What I look for
 
-Teams coming off a shutout loss. That row tells you whether a bad night carries over into the next first inning.
+Teams coming off a shutout loss. That row tells you whether a bad night carries over into the next game.
 
-## More College Baseball first inning and first five betting
+## More College Baseball betting
 
 [College Baseball Home](/college-baseball/) · [College Baseball Matchups](/college-baseball/matchups/) · [College Baseball Odds](/college-baseball/odds/) · [College Baseball Trends](/college-baseball/trends/) · [College Baseball Stats](/college-baseball/stats/) · [College Baseball Teams](/college-baseball/teams/) · [College Baseball Preview](/college-baseball/preview/) · [College Baseball Betting Guide](/college-baseball/betting-guide/)
 

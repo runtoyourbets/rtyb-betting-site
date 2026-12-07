@@ -71,7 +71,7 @@ def headline(sp):
     k = sp['segments'][0]['key']
     if sp['key'] == 'nhl':
         return k, 'ml', [('Home', 'side', 'home'), ('Away', 'side', 'away')]
-    if sp['key'] in ('mlb', 'ncaabase'):
+    if sp['key'] == 'mlb':
         return '1i', 'rfi', [('NRFI', 'game', 'no'), ('YRFI', 'game', 'yes')]
     return k, 'ats', [('Home', 'side', 'home'), ('Away', 'side', 'away')]
 

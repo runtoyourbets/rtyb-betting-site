@@ -284,3 +284,21 @@ class FullRunMerge(unittest.TestCase):
         fr = gm['_fr']['game']
         self.assertEqual((fr['sc'], fr['su'], fr['ats'], fr['tot']), ([6, 1], 'W', 'W', 'U'))
         self.assertEqual(sport_build.game_out(dict(gm, id='1', start=None, state='final', detail='', away_name='', home_name=''))['fr']['game']['su'], 'W')
+
+
+class GameOnlyTest(unittest.TestCase):
+    """College Baseball (Dec 7): its one segment is the full game, graded on the final."""
+    ODDS = {'segments': {'game': {'ats': {'away': {'line': 1.5, 'price': -140}, 'home': {'line': -1.5, 'price': 135}},
+                                  'ml': {'away': 120, 'home': -135}, 'total': {'line': 12.5, 'over': -110, 'under': -110}}}}
+
+    def test_final_score(self):
+        game = {'final': True, 'away_score': 7, 'home_score': 6, 'away_ls': [], 'home_ls': [], 'periods_done': 9}
+        r = g.grade_game('ncaabase', 'spread', ['game'], game, self.ODDS)['game']
+        self.assertEqual(r['ats']['away']['result'], 'W')
+        self.assertEqual(r['su']['away']['result'], 'W')
+        self.assertEqual(r['total']['over']['result'], 'W')
+        self.assertEqual(r['score'], {'away': 7, 'home': 6})
+
+    def test_not_final_yet(self):
+        game = {'final': False, 'away_score': 3, 'home_score': 1, 'away_ls': [1, 2], 'home_ls': [1, 0], 'periods_done': 2}
+        self.assertIsNone(g.grade_game('ncaabase', 'spread', ['game'], game, self.ODDS)['game'])

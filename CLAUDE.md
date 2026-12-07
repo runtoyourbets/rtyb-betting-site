@@ -10,7 +10,17 @@ how to push safely and what's still open: HANDOFF.md (read it first).
 - Every page change applies to every sport through the shared config
   (`scripts/sports.py`: `FAMILY`, `FAMILY_MARKETS`, `calendar`) and the shared
   templates, in the same session. Never build a feature for one sport only.
-- Period family: NHL, MLB. Spread family: NBA, WNBA, NCAAB, NFL, NCAAF.
+- Period family: NHL, MLB. Spread family: NBA, WNBA, NCAAB, NFL, NCAAF,
+  College Baseball (Dec 7: game markets only, `sports.GAME_ONLY`: its one
+  segment is the full game, Moneyline · Run Line · Total, graded on the final;
+  the run line is whatever the books post, -1.5, -2.5, -3.5...; no NRFI,
+  YRFI or First 5 anywhere, no Combos page; baseball's words stay: Run Line,
+  runs, `sports.BASEBALL_WORDS`).
+- Odds fallback (Chris, Dec 7): a game still to play with no line in its
+  first segment shows its full-game odds under a GAME chip (Odds, Slate,
+  Matchups cards); no line at all reads "Lines soon", never blank cells. A
+  slate where no game has a first-segment line opens on the Game pill; a
+  mixed slate outlines the Game pill in gold.
 - 3-way ML exists for NHL only (no 3-way tab, record or data anywhere else,
   including MLB's F5).
   Weekly: NFL, NCAAF (date bars, calendars and day records become weeks).

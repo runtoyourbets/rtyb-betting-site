@@ -1,16 +1,16 @@
 ---
 path: "/college-baseball/due-factor/"
 title: "College Baseball Betting Due Factor: Hot and Cold Trends | Run To Your Bets"
-description: "College Baseball first inning & first five Due Factor: which markets are running hot or cold against their season rate, day by day and week by week."
-description_offseason: "College Baseball first inning & first five Due Factor from last season: each market against its season rate. Next season starts {{season_start}}."
+description: "College Baseball Due Factor: which moneyline, run line and total markets are running hot or cold against their season rate, day by day and week by week."
+description_offseason: "College Baseball Due Factor from last season: each moneyline, run line and total market against its season rate. Next season starts {{season_start}}."
 ---
 ## Run To Your Bets College Baseball Due Factor
 
-The Due Factor tracks how every College Baseball market is running against its own season rate: NRFI / YRFI in the 1st inning; the moneyline (home or away, favorite or dog), the run line and the total for the First 5; the same for the full game. Each market counts one side against the other (Over against Under, Home against Away, Favorites against Dogs), and only games with a line for it; a market with no lines counts results and says so.
+The Due Factor tracks how every College Baseball market is running against its own season rate: the moneyline (home or away, favorite or dog), the run line and the total, all on the full game. Each market counts one side against the other (Over against Under, Home against Away, Favorites against Dogs), and only games with a line for it; a market with no lines counts results and says so.
 
 ### How to read it
 
-Pick the view and the season (this one or last), then the segment and the market. The segments run 1st Inning and First 5, then the Full Run: Full Game; the Full Run segments carry a gold dot. One market shows at a time.
+Pick the view and the season (this one or last), then the market. One market shows at a time.
 
 - **Daily:** the last 10 game days, newest first: games played, each side's count and the first side's %, with a Last 10 days total. The summary line compares the last 7 days with the season.
 - **Weekly:** one row per Monday-Sunday week of the season, with a Season total. The summary line compares this week.
@@ -20,13 +20,13 @@ Pick the view and the season (this one or last), then the segment and the market
 
 ### Example
 
-Say NRFI has hit 56% of the time over the last 7 days, against 49% for the season. That is 7 points over, so the summary line ends with +7 pts. Hot means the league is running over its season rate. It is not a sign that a side is about to hit: every game is its own bet.
+Say the Over has hit 56% of the time over the last 7 days, against 49% for the season. That is 7 points over, so the summary line ends with +7 pts. Hot means the league is running over its season rate. It is not a sign that a side is about to hit: every game is its own bet.
 
 ### What I look for
 
 A big gap on a handful of games is noise. I want the gap to hold for a week or more before I read anything into it, and I check the price before I bet any side.
 
-## More College Baseball first inning & first five betting
+## More College Baseball betting
 
 [College Baseball Home](/college-baseball/) · [College Baseball Matchups](/college-baseball/matchups/) · [College Baseball Odds](/college-baseball/odds/) · [College Baseball Trends](/college-baseball/trends/) · [College Baseball Stats](/college-baseball/stats/) · [College Baseball Teams](/college-baseball/teams/) · [College Baseball Betting Guide](/college-baseball/betting-guide/)
 
@@ -38,7 +38,7 @@ A big gap on a handful of games is noise. I want the gap to hold for a week or m
 
 ### What is the College Baseball Due Factor?
 
-A hot and cold tracker. It compares each College Baseball first inning & first five market over the last 7 days with its season rate, postseason included, and shows the gap in points.
+A hot and cold tracker. It compares each College Baseball moneyline, run line and total market over the last 7 days with its season rate, postseason included, and shows the gap in points.
 
 ### Does a cold market mean it is due?
 

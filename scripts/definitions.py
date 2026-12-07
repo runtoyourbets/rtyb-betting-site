@@ -130,7 +130,7 @@ def known():
                     x['sports'].append(sp['key'])
     for m, kinds in (('ml', 'WLT'), ('ats', 'WL'), ('total', 'OU'), ('btts', 'YN'), ('rfi', 'YN')):
         for k in kinds:
-            sp_keys = ['nhl'] if m == 'btts' or (m == 'ml' and k == 'T') else ['mlb', 'ncaabase'] if m == 'rfi' else ALL
+            sp_keys = ['nhl'] if m == 'btts' or (m == 'ml' and k == 'T') else ['mlb'] if m == 'rfi' else ALL
             out[f'team:{m}_{k}'] = {'name': f'{m}_{k}', 'category': 'team', 'sports': sp_keys}
     for rid, r in split_rows().items():
         out['split:' + rid] = {'name': r['name'], 'category': 'splits', 'sports': r['sports'], 'def': r['def'], 'group': r['group']}

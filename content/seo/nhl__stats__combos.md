@@ -22,7 +22,7 @@ A box or a chain that keeps showing up across a full season, not a handful of ga
 
 ## Combos in other sports
 
-[NBA First Quarter & First Half](/nba/stats/combos/) · [NFL First Quarter & First Half](/nfl/stats/combos/) · [College Basketball First Half](/college-basketball/stats/combos/) · [College Football First Quarter & First Half](/college-football/stats/combos/) · [MLB First Inning & First Five](/mlb/stats/combos/) · [College Baseball](/college-baseball/stats/combos/) · [WNBA First Quarter & First Half](/wnba/stats/combos/)
+[NBA First Quarter & First Half](/nba/stats/combos/) · [NFL First Quarter & First Half](/nfl/stats/combos/) · [College Basketball First Half](/college-basketball/stats/combos/) · [College Football First Quarter & First Half](/college-football/stats/combos/) · [MLB First Inning & First Five](/mlb/stats/combos/) · [WNBA First Quarter & First Half](/wnba/stats/combos/)
 
 ## FAQ
 

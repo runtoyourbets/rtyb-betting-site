@@ -74,7 +74,7 @@ def _segments(sp):
         # periods, nothing to bet before the game)
         return [('1p', '1st Period', '1P', '1P', False, ['su', 'tot', 'btts', 'tie']),
                 ('game', 'Full Game', 'Game', 'Game', True, ['su', 'ats', 'tot'])]
-    if key in ('mlb', 'ncaabase'):
+    if key == 'mlb':
         return [('1i', '1st Inning', '1st Inn', '', False, ['rfi']),
                 ('f5', 'First 5', 'F5', 'F5', False, ['su', 'ats', 'tot']),
                 ('game', 'Full Game', 'Game', 'Game', True, ['su', 'ats', 'tot'])]
@@ -82,7 +82,8 @@ def _segments(sp):
     for s, fr in [(s, False) for s in sp['segments']] + [(s, True) for s in sp.get('full_run') or []]:
         tag = 'Game' if s['key'] == 'game' else s['tag']
         # college: no moneyline streaks (Chris, Nov 26-27: too many lopsided games)
-        out.append((s['key'], s['label'], tag, tag, fr, ['ats', 'tot'] if key in sports.COLLEGE else ['su', 'ats', 'tot']))
+        # College Baseball keeps the moneyline: it's baseball's main bet (Chris, Dec 7: ML, Run Line, Total)
+        out.append((s['key'], s['label'], tag, tag, fr, ['ats', 'tot'] if key in sports.COLLEGE_NO_ML else ['su', 'ats', 'tot']))
     return out
 
 

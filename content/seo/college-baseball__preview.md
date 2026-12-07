@@ -1,11 +1,11 @@
 ---
 path: "/college-baseball/preview/"
 title: "College Baseball Betting Preview, {{date}} | Run To Your Bets"
-description: "Today's College Baseball first inning and first five betting preview: {{headline}}."
+description: "Today's College Baseball betting preview: moneyline, run line and total spots from the numbers, graded at the close: {{headline}}."
 ---
-## Run To Your Bets College Baseball First Inning & First Five Betting Preview
+## Run To Your Bets College Baseball Betting Preview
 
-Run To Your Bets writes a College Baseball first inning and first five preview for every slate: the stat of the night, the trends lining up, and the games worth a look. It's written from the same numbers as the rest of the site, every one graded at the closing line.
+Run To Your Bets writes a College Baseball preview for every slate: the stat of the night, the trends lining up, and the games worth a look. It's written from the same numbers as the rest of the site, every one graded at the closing line.
 
 ### What's in it
 
@@ -15,7 +15,7 @@ Run To Your Bets writes a College Baseball first inning and first five preview f
 
 Past previews stay in the archive, so you can see how every one played out.
 
-## More College Baseball first inning and first five betting
+## More College Baseball betting
 
 [College Baseball Home](/college-baseball/) · [College Baseball Matchups](/college-baseball/matchups/) · [College Baseball Odds](/college-baseball/odds/) · [College Baseball Trends](/college-baseball/trends/) · [College Baseball Stats](/college-baseball/stats/) · [College Baseball Splits](/college-baseball/stats/splits/) · [College Baseball Teams](/college-baseball/teams/) · [College Baseball Betting Guide](/college-baseball/betting-guide/)
 

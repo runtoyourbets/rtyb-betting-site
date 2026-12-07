@@ -1,20 +1,20 @@
 ---
 path: "/college-baseball/matchups/"
 title: "College Baseball Betting Matchups: Lines & Results Today | Run To Your Bets"
-description: "Every college baseball game today for the SEC, ACC, Big 12, Big Ten and more: moneyline, run line and total, then first inning, first five and final results."
-description_offseason: "College baseball matchups: every covered game from last season with its lines, first inning and first five results. Next season starts {{season_start}}."
+description: "Every college baseball game today for the SEC, ACC, Big 12, Big Ten and more: moneyline, run line and total, then the final score and how every line settled."
+description_offseason: "College baseball matchups: every covered game from last season with its moneyline, run line, total and final score. Next season starts {{season_start}}."
 ---
 ## Run To Your Bets College Baseball Matchups
 
-Run To Your Bets lists every covered college baseball game today with its full-game lines: the moneyline, run line and total. After the game you see the score, who scored in the 1st inning, who led after five, and how every line settled. Past days stay on the page, so you can go back and check any game.
+Run To Your Bets lists every covered college baseball game today with its full-game lines: the moneyline, run line and total. After the game you see the final score and how every line settled. Past days stay on the page, so you can go back and check any game.
 
 ### Example
 
-LSU @ ARK, 0-0 after the first, 3-3 after five and 7-5 Arkansas at the end. On the card, the 1st inning shows NRFI, the first five shows a tie, and the game shows Arkansas's win and how the run line and total settled.
+FLA @ ARK, 7-6 Florida. On the card, FLA's +120 moneyline and FLA +1.5 light up green, and the Over 12.5 is shaded warm: 13 runs.
 
 ### What I look for
 
-Friday nights. That's when teams start their best arm, and first innings run quieter than on Sunday.
+The run line number. A -2.5 or -3.5 favorite needs a bigger win than the usual -1.5, and the card shows which one each game had.
 
 ## More College Baseball betting
 

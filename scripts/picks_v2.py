@@ -62,7 +62,7 @@ LOG_PATH = os.path.join(ROOT, 'picks_log_v2.json')
 NODE_HELPER = os.path.join(ROOT, 'scripts', 'picks_v2_node.js')
 FULL = ('game', '2h')
 SIT_MARKETS = {'nba': ['ats', 'tot', 'su'], 'wnba': ['ats', 'tot', 'su'], 'ncaab': ['ats', 'tot'],
-               'nhl': ['su', 'tot', 'btts'], 'mlb': ['su', 'ats', 'tot', 'rfi'], 'ncaabase': ['ats', 'tot', 'rfi'], 'nfl': ['su', 'ats', 'tot'], 'ncaaf': ['su', 'ats', 'tot']}
+               'nhl': ['su', 'tot', 'btts'], 'mlb': ['su', 'ats', 'tot', 'rfi'], 'ncaabase': ['su', 'ats', 'tot'], 'nfl': ['su', 'ats', 'tot'], 'ncaaf': ['su', 'ats', 'tot']}
 OPP = {'away': 'home', 'home': 'away', 'hi': 'lo', 'lo': 'hi', 'tie': None}
 # Spot is off for now (Chris, Dec 1): a League Trend still backs a lean, as a reason, with no tag
 ANGLE_TAG = {'E3': 'Hot', 'E4': 'Rider', 'E7': 'Due'}
@@ -966,7 +966,7 @@ def live_sports(R, now):
         sp = sports.BY_KEY.get(key)
         if not sp or not sports.is_launched(key) or not sports.in_season(sp, now.astimezone(ET).date()):
             continue
-        if key in ('mlb', 'ncaabase') and not any(os.path.exists(os.path.join(ROOT, 'data_feed', src, 'mlb.json')) for src in ('unabated', 'oddsapi')):
+        if key in ('mlb', 'ncaabase') and not any(os.path.exists(os.path.join(ROOT, 'data_feed', src, f'{key}.json')) for src in ('unabated', 'oddsapi')):
             continue   # MLB: no picks until its odds feed is live
         out.append(sp)
     return out

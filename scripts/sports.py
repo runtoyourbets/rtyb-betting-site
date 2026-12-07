@@ -246,15 +246,16 @@ SPORTS = [
         'season_start': 3, 'season_end': 10,
     },
     {
-        # College Baseball (Dec 6, 2026): the MLB layout for the Power 4 (SEC, ACC, Big 12,
-        # Big Ten) plus the Sun Belt, American and Big West (CONFERENCES['ncaabase']). Books post
-        # full-game lines only, so 1st inning and F5 are results-only records
-        'key': 'ncaabase', 'label': 'College Baseball', 'slug': 'college-baseball', 'sport_type': 'baseball',
+        # College Baseball (Dec 6, 2026): the Power 4 (SEC, ACC, Big 12, Big Ten) plus the Sun
+        # Belt, American and Big West (CONFERENCES['ncaabase']). Books post full-game lines only
+        # (no NRFI / YRFI, no First 5: data_feed/oddsapi/baseball_books.json), so (Chris, Dec 7)
+        # its one segment is the full game: Moneyline, Run Line (whatever number the books post:
+        # -1.5, -2.5, -3.5...) and Total, in the spread family's pages (FAMILY), graded on the final
+        # score (grading.grade_game). Baseball words stay: Run Line, runs, pitch.
+        'key': 'ncaabase', 'label': 'College Baseball', 'slug': 'college-baseball', 'sport_type': 'spread',
         'launched': True,
         'segments': [
-            {'key': '1i', 'label': '1st Inning', 'tag': 'NRFI', 'markets': ['NRFI/YRFI']},
-            {'key': 'f5', 'label': 'First Five Innings', 'tag': 'F5', 'markets': SPREAD_MARKETS},
-            dict(FULL_GAME, markets=['ML', 'Run Line', 'Total']),
+            {'key': 'game', 'label': 'Full Game', 'tag': 'GAME', 'markets': ['ML', 'Run Line', 'Total']},
         ],
         'season_start': 2, 'season_end': 6,
     },
@@ -315,7 +316,7 @@ def has_ml(seg):
 # label, kind). kind 'yn' = a two-row Over/Yes over Under/No market (top row
 # is always Over / Yes); 'ml3' = 3-way (away, Tie, home); 'side' = away/home.
 # A market only shows where there's data for it.
-FAMILY = {'nhl': 'period', 'mlb': 'period', 'ncaabase': 'period',
+FAMILY = {'nhl': 'period', 'mlb': 'period', 'ncaabase': 'spread',
           'nba': 'spread', 'wnba': 'spread', 'ncaab': 'spread', 'nfl': 'spread', 'ncaaf': 'spread'}
 # 3-way ML is NHL only (CLAUDE.md)
 SPREAD_FAMILY_MARKETS = [('ats', 'Spread', 'side'), ('total', 'Total', 'yn'), ('ml', 'Moneyline', 'side')]
@@ -325,18 +326,18 @@ FAMILY_MARKETS = {
     'mlb': [('1i', 'rfi', 'NRFI/YRFI', 'yn'), ('f5', 'ml', 'F5 Moneyline', 'side'), ('f5', 'ats', 'F5 Run Line', 'side'),
             ('f5', 'total', 'F5 Total', 'yn')],
 }
-FAMILY_MARKETS['ncaabase'] = FAMILY_MARKETS['mlb']
 # Yes/No labels per yn market (top row first)
 YES_NO = {'total': ('Over', 'Under'), 'btts': ('Yes', 'No'), 'rfi': ('YRFI', 'NRFI')}
 # the words each sport uses for its segments
-SEGMENT_WORDS = {'1p': '1st period', '1i': '1st inning', 'f5': 'First 5', '1q': '1st quarter', '1h': '1st half'}
+BASEBALL_WORDS = ('mlb', 'ncaabase')   # the spread is the Run Line (BASEBALL, below, for the rest)
+SEGMENT_WORDS = {'game': 'full game', '1p': '1st period', '1i': '1st inning', 'f5': 'First 5', '1q': '1st quarter', '1h': '1st half'}
 
 for _s in SPORTS:
     _s['family'] = FAMILY[_s['key']]
     _s['calendar'] = 'weekly' if _s.get('schedule') == 'week' else 'daily'
     _s['family_markets'] = FAMILY_MARKETS.get(_s['key']) or [
-        (seg['key'], m, label, kind) for seg in _s['segments'] for m, label, kind in SPREAD_FAMILY_MARKETS
-        if m != 'ml' or has_ml(seg)]
+        (seg['key'], m, 'Run Line' if m == 'ats' and _s['key'] in BASEBALL_WORDS else label, kind)
+        for seg in _s['segments'] for m, label, kind in SPREAD_FAMILY_MARKETS if m != 'ml' or has_ml(seg)]
 
 BY_KEY = {s['key']: s for s in SPORTS}
 
@@ -391,7 +392,11 @@ def sport_names(sps=None):
 # (non-Division I opponents) get one made from the school name, so a badge
 # and the text next to it never disagree.
 COLLEGE = ('ncaab', 'ncaaf', 'ncaabase')
-BASEBALL = ('mlb', 'ncaabase')   # the baseball sports: MLB's pages and grading (sport_type 'baseball')
+# college sports kept off moneyline rows and streaks (too many lopsided prices); College Baseball's moneyline is its main bet
+COLLEGE_NO_ML = ('ncaab', 'ncaaf')
+BASEBALL = ('mlb', 'ncaabase')   # the baseball sports' words (Run Line, runs, pitch); MLB alone has the baseball pages (sport_type 'baseball')
+# a sport whose one segment is the full game (Chris, Dec 7: College Baseball): no separate Game pill or Full Run
+GAME_ONLY = ('ncaabase',)
 CODE_FIX = {'UTAH': 'UTA'}   # pro only: college Utah stays UTAH (UT Arlington is UTA)
 
 

@@ -61,7 +61,7 @@
     a.tiePct = a.gp ? a.t / a.gp : null;
     return a;
   }
-  var TIES = { nhl: 1, mlb: 1, ncaabase: 1, nfl: 1 };   // a tied segment is its own result (W-L-T); else a push (W-L-P)
+  var TIES = { nhl: 1, mlb: 1, nfl: 1 };   // a tied segment is its own result (W-L-T); else a push (W-L-P)
   // a cell: the % or the units (the section's % / Units pills), then the
   // record; ties only when there were some. Win markets: green 60%+, red 40%
   // or less; O/U and BTTS: the Over / Under colors. Under 5 games: the record, dimmed
@@ -223,7 +223,8 @@
   var FOOT = {
     nhl: 'Moneyline: W-L-T, the Win % leaves ties out; T % is how often the period ended tied. Totals 1.5 and BTTS can’t push. Units at the closing price.',
     mlb: 'Moneyline: W-L-T, the Win % leaves ties out. Run line: pushes stay in the record, not the %. Totals: pushes are left out. Units at the closing price.',
-    spread: 'Spread and Moneyline: pushes stay in the record, not the %. Totals: pushes are left out. The 2nd Half: results only (no lines saved). Units at the closing price.'
+    spread: 'Spread and Moneyline: pushes stay in the record, not the %. Totals: pushes are left out. The 2nd Half: results only (no lines saved). Units at the closing price.',
+    ncaabase: 'Run line: pushes stay in the record, not the %. Totals: pushes are left out. Every market is the full game. Units at the closing price.'
   };
   var FOOT_TT = ' TT: the team’s own total (O-U, the Over %); pushes are left out.';
   function seasonMarkets(ctx, slug) {
@@ -356,7 +357,7 @@
 
   // ------------------------------------------------------------ 5. GOALIES / STARTING PITCHERS
   function starters(ctx, slug) {
-    if (ctx.sport !== 'nhl' && (ctx.sport !== 'mlb' && ctx.sport !== 'ncaabase')) return '';
+    if (ctx.sport !== 'nhl' && ctx.sport !== 'mlb') return '';   // College Baseball: no starters feed
     var rows = I.starterRows(ctx, slug).filter(function(r) { return r.games.length >= 1; });
     if (!rows.length) return '';
     var nx = nextOf(ctx, slug), cur = nx ? I.starterOf(ctx, nx.g, sideOf(nx.g, slug)) : null;
@@ -447,7 +448,7 @@
       // ML, Total, BTTS, Tie (1P); ML, Total, Puck / Run Line (Game); YRFI (MLB's 1st inning)
       var ORDER = { ml: 0, total: 1, btts: 2, ml3: 3, ats: 4, rfi: 0, tt: 5 };
       var ms = mkts(ctx, k).slice(), tag = SEG_TAG[k] || k;
-      if (ctx.sport === 'nhl' || (ctx.sport === 'mlb' || ctx.sport === 'ncaabase')) ms.sort(function(a, b) { return ORDER[a] - ORDER[b]; });
+      if (ctx.sport === 'nhl' || ctx.sport === 'mlb') ms.sort(function(a, b) { return ORDER[a] - ORDER[b]; });
       var out = ms.map(function(m) {
         var list = slugs.map(function(s) { return { s: s, a: agg(ctx, games[s], s, k, m, 'all') }; }).filter(function(x) { return x.a.gp >= min; });
         var side = m === 'ml' || m === 'ats';

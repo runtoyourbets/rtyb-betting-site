@@ -47,7 +47,7 @@ WINDOWS = ('season', 'week', 'lastweek')
 STATS = {
     'nhl': {'1p': ('over', 'btts_yes', 'tie', 'home_ml', 'top_score', 'goal_share')},
     'mlb': {'1i': ('nrfi',), 'f5': ('home_ml', 'tie', 'over')},
-    'ncaabase': {'1i': ('nrfi',), 'f5': ('home_ml', 'tie', 'over')},
+    'ncaabase': {'game': ('over', 'fav_ats', 'home_ml')},   # game markets only (Dec 7)
     'nba': {'1q': ('over', 'fav_ats', 'home_ml'), '1h': ('over', 'fav_ats')},
     'wnba': {'1q': ('over', 'fav_ats', 'home_ml'), '1h': ('over', 'fav_ats')},
     'ncaab': {'1h': ('over', 'fav_ats', 'home_ml')},

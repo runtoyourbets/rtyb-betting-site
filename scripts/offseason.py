@@ -72,7 +72,7 @@ def markets(sport):
     Total; NHL 1P Moneyline · Total 1.5 · BTTS · Tie · 3-Way; spread sports
     per segment Spread · Total · Moneyline."""
     key = sport.key
-    if key in ('mlb', 'ncaabase'):
+    if key == 'mlb':
         return [('1i', 'rfi', 'NRFI / YRFI', 'NRFI / YRFI'), ('f5', 'ml', 'F5 Moneyline', 'F5 Moneyline'),
                 ('f5', 'ats', 'F5 Run Line', 'F5 Run Line'), ('f5', 'total', 'F5 Total', 'F5 Total')]
     if key == 'nhl':
@@ -80,11 +80,11 @@ def markets(sport):
                 ('1p', 'btts', '1P BTTS', '1P BTTS'), ('1p', 'ml3', '1P Tie · 3-Way', '1P Tie · 3-Way')]
     out = []
     for seg in sport.segments:
-        tag = seg['tag']
-        for m, word in (('ats', 'Spread'), ('total', 'Total'), ('ml', 'Moneyline')):
+        tag = '' if key in sports.GAME_ONLY else seg['tag']
+        for m, word in (('ats', sports.ats_word(key) if key in sports.BASEBALL_WORDS else 'Spread'), ('total', 'Total'), ('ml', 'Moneyline')):
             if m == 'ml' and not sports.has_ml(seg):
                 continue
-            out.append((seg['key'], m, f'{tag} {word}', f'{tag} {word}'))
+            out.append((seg['key'], m, f'{tag} {word}'.strip(), f'{tag} {word}'.strip()))
     return out
 
 

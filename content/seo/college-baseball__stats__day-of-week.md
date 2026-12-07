@@ -1,22 +1,22 @@
 ---
 path: "/college-baseball/stats/day-of-week/"
 title: "College Baseball Betting Day of Week Stats | Run To Your Bets"
-description: "College Baseball first inning and first five records by day of the week: every team's win, cover and Over rates on each day of the week this season, with units."
-description_offseason: "College Baseball first inning and first five records by day of the week: last season's team rates on each day, with units. Next season starts {{season_start}}."
+description: "College Baseball records by day of the week: every team's moneyline, run line and Over rates on each day of the week this season, with units."
+description_offseason: "College Baseball moneyline, run line and total records by day of the week: last season's team rates on each day, with units. Back {{season_start}}."
 ---
-## Run To Your Bets College Baseball First Inning & First Five Day of Week Stats
+## Run To Your Bets College Baseball Day of Week Stats
 
-Run To Your Bets ranks every College Baseball team by how it has done on each day of the week: pick a day, a segment and a market, and see who has been best and worst on that day this season. Today's teams are marked.
+Run To Your Bets ranks every College Baseball team by how it has done on each day of the week: pick a day and a market, and see who has been best and worst on that day this season. Today's teams are marked.
 
 ### Example
 
-Open Tuesday, pick NRFI, and the teams at the top are the ones that have cashed it most on Tuesdays. If one of them plays today, that is a spot worth a look.
+Open Friday, pick the Under, and the teams at the top are the ones that have cashed it most on Fridays, ace night. If one of them plays today, that is a spot worth a look.
 
 ### What I look for
 
 A team at the top of a day with a real sample behind it, playing today. A few games is noise; a pattern that holds all season is a trend.
 
-## More College Baseball first inning and first five betting
+## More College Baseball betting
 
 [College Baseball Home](/college-baseball/) · [College Baseball Matchups](/college-baseball/matchups/) · [College Baseball Odds](/college-baseball/odds/) · [College Baseball Trends](/college-baseball/trends/) · [College Baseball Stats](/college-baseball/stats/) · [College Baseball Splits](/college-baseball/stats/splits/) · [College Baseball Teams](/college-baseball/teams/) · [College Baseball Betting Guide](/college-baseball/betting-guide/)
 

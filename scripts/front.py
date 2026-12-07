@@ -377,7 +377,7 @@ def result_rows(sport, games, k):
                 fo.add({'O': 'W', 'U': 'L'}.get(r['tot'], 'T'), u_at(u, 'tot', 0))
     if full or not (sport.key == 'nhl' or sport.doc.get('sportType') == 'baseball'):
         seg = next((s for s in sport.segments if s['key'] == k), {})
-        ml = 'ML' in (seg.get('markets') or ['ML']) and sport.key not in sports.COLLEGE   # college: no moneyline here
+        ml = 'ML' in (seg.get('markets') or ['ML']) and sport.key not in sports.COLLEGE_NO_ML   # college: no moneyline here
         sh = Row('Home (ML)') if ml else None   # short labels (Chris, Dec 6)
         sf = Row('Favorites (ML)') if ml else None
         spread = {'nhl': 'Puck Line', 'mlb': 'Run Line', 'ncaabase': 'Run Line'}.get(sport.key, 'ATS')
@@ -474,7 +474,7 @@ def best_rows(sport, games, k):
     seg = 'f5' if base else k
     tag = 'F5' if base else seg_tag(sport, k)
     seg_info = next((s for s in sport.segments if s['key'] == seg), {})
-    has_ml = (nhl or base or 'ML' in (seg_info.get('markets') or ['ML'])) and sport.key not in sports.COLLEGE   # college: no moneyline on the home page
+    has_ml = (nhl or base or 'ML' in (seg_info.get('markets') or ['ML'])) and sport.key not in sports.COLLEGE_NO_ML   # college: no moneyline on the home page
     rows = {}
 
     def add(label, res, u):
@@ -742,7 +742,7 @@ def markets_html(sport, d, g, odds=False, root=''):
     elif sport.doc.get('sportType') == 'baseball':
         out = baseball_rows(sport, d, g, odds, root)
     else:
-        out = spread_rows(sport, d, g, odds, root)
+        out = spread_rows(sport, d, g, odds, root, spread_head='RL' if sport.key in sports.BASEBALL_WORDS else 'Spread')
     if out or g.get('state') == 'final':
         return out
     return game_rows(sport, d, g, odds, root) or '<p class="sl-soon">Lines soon</p>'
@@ -1072,7 +1072,7 @@ def hot_cards(S, now_utc, bar=True, day=None, left=False, by_pct=False):
         cards = (((sport.trends.get('slates') or {}).get(key) or {}).get('cards')) or []
         by_id = {str(g['id']): g for _, g in sport.all_games()}
         for c in cards:
-            if c.get('mk') == 'ml3' or (c.get('mk') == 'ml' and sport.key in sports.COLLEGE) or (c.get('units') or 0) <= 0 or (c.get('rate') or 0) < TREND_MIN_RATE - 1e-9:
+            if c.get('mk') == 'ml3' or (c.get('mk') == 'ml' and sport.key in sports.COLLEGE_NO_ML) or (c.get('units') or 0) <= 0 or (c.get('rate') or 0) < TREND_MIN_RATE - 1e-9:
                 continue
             if bar and ((c.get('n') or 0) < TREND_MIN_N or (c.get('rate') or 0) - (c.get('base') or 0) < TREND_MIN_EDGE - 1e-9):
                 continue

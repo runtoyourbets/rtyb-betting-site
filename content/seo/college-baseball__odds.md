@@ -12,7 +12,7 @@ Run To Your Bets pulls the college baseball price from every sportsbook we track
 
 - **A minus price** is the favorite: -150 means you risk $150 to win $100.
 - **A plus price** is the underdog: +130 means you risk $100 to win $130.
-- **The run line** is usually -1.5 / +1.5: the favorite has to win by 2 or more.
+- **The run line** is often -1.5 / +1.5 (the favorite has to win by 2 or more), but big favorites get -2.5, -3.5 or more.
 - **The total** (like Over 11.5) is runs in the game. College totals run higher than MLB's.
 - **The best price** is outlined in green. When two books tie, both are outlined.
 
@@ -40,4 +40,4 @@ Every book sets its own number and moves it with its own bets. That's why we sho
 
 ### Are there first inning or first five odds for college baseball?
 
-Not from the books we track. They post full-game lines on college games. The first inning and first five show as records on the Stats, Trends and team pages.
+Not from the books we track. They post full-game lines on college games: the moneyline, the run line and the total, and that's what this page shows.

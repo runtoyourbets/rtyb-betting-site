@@ -162,7 +162,7 @@ def segments(sp):
                 ('game', 'Game', True, [M_HOME_ML(), M_FAV_ML(), Market('pl', 'Puck Line', 'Fav', 'Dog', 'win', 'dim', fav_ats),
                                              M_OU(), Market('ot', 'OT / SO', 'OT / SO', 'Regulation', 'win', 'dim', went_ot(key))])]
                 # no 2nd / 3rd Period (Chris, Nov 28: as on Streaks)
-    if key in ('mlb', 'ncaabase'):
+    if key == 'mlb':
         return [('1i', '1st Inning', False, [Market('nrfi', 'NRFI / YRFI', 'NRFI', 'YRFI', 'cool', 'warm', nrfi)]),
                 ('f5', 'First 5', False, [M_HOME_ML(), M_FAV_ML(), Market('rl', 'Run Line', 'Fav', 'Dog', 'win', 'dim', fav_ats),
                                           M_OU()]),
@@ -170,10 +170,11 @@ def segments(sp):
     out = []
     for seg, fr in [(s, False) for s in sp['segments']] + [(s, True) for s in sp.get('full_run') or []]:
         last = seg['key'] == 'game'
-        ms = [Market('home_ats', 'Spread Home / Away', 'Home', 'Away', 'win', 'dim', home_ats),
-              Market('fav_ats', 'Spread Fav / Dog', 'Fav', 'Dog', 'win', 'dim', fav_ats),
+        sw = sports.ats_word(key) if key in sports.BASEBALL_WORDS else 'Spread'   # College Baseball: the Run Line
+        ms = [Market('home_ats', f'{sw} Home / Away', 'Home', 'Away', 'win', 'dim', home_ats),
+              Market('fav_ats', f'{sw} Fav / Dog', 'Fav', 'Dog', 'win', 'dim', fav_ats),
               M_OU(), M_HOME_ML(), M_FAV_ML(),
-              ] + ([Market('ot', 'OT', 'OT', 'Regulation', 'win', 'dim', went_ot(key))] if last else [])
+              ] + ([Market('ot', 'OT', 'OT', 'Regulation', 'win', 'dim', went_ot(key))] if last and key not in sports.GAME_ONLY else [])
         out.append((seg['key'], 'Game' if seg['key'] == 'game' else seg['label'], fr, ms))
     return out
 

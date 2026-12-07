@@ -36,6 +36,7 @@ from zoneinfo import ZoneInfo
 
 import definitions
 import oddsapi
+import sports
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ET = ZoneInfo('America/New_York')
@@ -439,7 +440,7 @@ def angle_text(sp, T, group, aid, k=None):
     big, word = BIG_LOSS.get(sp['key'], 10), SCORE_WORD.get(sp['key'], 'points')
     for f in ('title', 'meaning'):
         t[f] = (t.get(f) or '').replace('{segment}', seg_words(sp, k) if k else 'opening segment').replace('{blowout_margin}', f'{big} {word}')
-    if sp['key'] in ('mlb', 'ncaabase'):
+    if sp['key'] in ('mlb',):
         t['title'] = {'conf': 'League games', 'nonconf': 'Interleague games'}.get(aid, t['title'])
     return t['title'], t['meaning']
 
@@ -450,6 +451,8 @@ def tag(sp, k, market):
         return 'NRFI'
     if market == 'total' and sp['key'] == 'nhl' and k != 'game':
         return f"{seg['tag']} O/U"
+    if sp['key'] in sports.GAME_ONLY:   # one segment, the full game (College Baseball): no segment tag; the spread is the Run Line
+        return 'Run Line' if market == 'ats' else MARKET_TAG[market]
     return f"{seg['tag']} {MARKET_TAG[market]}"
 
 

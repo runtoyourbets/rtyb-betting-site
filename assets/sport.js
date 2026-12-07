@@ -357,7 +357,7 @@
   // NRFI / YRFI · F5 Moneyline · F5 Run Line · F5 Total
   // tight column heads (Matchups cards, game log on phones, hub tables): short and the same everywhere
   function mktShort(k, m) {
-    var line = D.sportType === 'baseball' ? 'RL' : D.sport === 'nhl' ? 'PL' : 'Spread';
+    var line = runWords() ? 'RL' : D.sport === 'nhl' ? 'PL' : 'Spread';
     return { ml: 'ML', ml3: 'Tie', ats: line, total: 'O/U', btts: 'BTTS', rfi: 'NRFI', per: 'Result', tt: 'TT' }[m] || m;
   }
   function segName(s) { return s.key === 'game' ? 'Game' : s.key === 'f5' ? 'First 5' : s.label; }
@@ -465,7 +465,7 @@
     if (k === 'game' && periodFamily()) return [['ml', 'ML'], ['ats', mktShort(k, 'ats').toUpperCase()], ['total', 'O/U']].concat(tt);
     if (D.sport === 'nhl') return [['ml', 'ML'], ['total', 'O/U'], ['btts', 'BTTS'], ['ml3', 'TIE']].concat(tt);
     if (D.sportType === 'baseball') return [['rfi', 'NRFI'], ['ml', 'F5 ML'], ['ats', 'F5 RL'], ['total', 'F5 O/U']].concat(tt);
-    return [['ats', 'SPREAD'], ['total', 'O/U']].concat(hasMl(k) ? [['ml', 'ML']] : []).concat(tt);
+    return [['ats', runWords() ? 'RL' : 'SPREAD'], ['total', 'O/U']].concat(hasMl(k) ? [['ml', 'ML']] : []).concat(tt);
   }
   // one cell: row 0 = away (Over / Yes / YRFI), 1 = home (Under / No / NRFI),
   // 2 = the tie (NHL 3-way only)
@@ -749,7 +749,7 @@
     // the period family's card covers its first segments together (MLB: 1st inning and First 5), then Game,
     // then (spread sports, a past slate) the 2nd Half
     var segs = (periodFamily() ? [{ key: D.segments[0].key, label: D.sportType === 'baseball' ? '1st Inning & First 5' : D.segments[0].label }] : D.segments)
-      .concat(gameSegOn() ? [{ key: 'game', label: 'Game' }] : []).concat(h2 ? [{ key: '2h', label: '2nd Half' }] : []);
+      .concat(gameSegOn() && !gameOnly() ? [{ key: 'game', label: 'Game' }] : []).concat(h2 ? [{ key: '2h', label: '2nd Half' }] : []);
     if (segs.length < 2) return '';
     return '<div class="gm-stick" id="gmStick"><div class="sport-seg-row"><div class="seg-toggle" id="pageSeg"' + (past ? ' data-past' : '') + '>' + segs.map(function(s) {
       // fb: some cards show full-game odds in the segment's place: the Game pill's gold outline (Chris, Dec 7)
@@ -1054,7 +1054,7 @@
   function tlNote(m) {
     return { ml: tieSport() ? 'Moneyline: win % leaves ties out (a tie is in the record, not the %)' : 'Moneyline: win % leaves pushes out (a tied segment is in the record, not the %)',
              ml3: 'Tie · 3-Way: how often the period ended tied (Yes-No); units at the 3-way Tie price',
-             ats: (D.sportType === 'baseball' ? 'Run line' : 'Spread') + ': cover % leaves pushes out (they count in the record)' }[m] ||
+             ats: (runWords() ? 'Run line' : 'Spread') + ': cover % leaves pushes out (they count in the record)' }[m] ||
       (tmNoPush(m) ? 'This market can’t push' : 'Total: Over % leaves pushes out (they count in the record)');
   }
   // "@ TB · 7:30 PM" / "vs WPG · 7:00 PM" (Today on only)
@@ -1283,7 +1283,7 @@
   // what each market's % means (2-way ML leaves ties out; 3-way counts them)
   function tpNote(m) {
     return { ml: tieSport() ? 'ML: win % leaves ties out' : 'ML: win % leaves pushes out',
-             ml3: 'Tie · 3-Way: how often the period ended tied (Yes-No); units at the 3-way Tie price', ats: (D.sportType === 'baseball' ? 'Run line' : D.sport === 'nhl' ? 'Puck line' : 'Spread') + ': pushes count in the record, not the %',
+             ml3: 'Tie · 3-Way: how often the period ended tied (Yes-No); units at the 3-way Tie price', ats: (runWords() ? 'Run line' : D.sport === 'nhl' ? 'Puck line' : 'Spread') + ': pushes count in the record, not the %',
              total: D.sport === 'nhl' ? 'Over 1.5 can’t push' : 'Total: pushes leave the record and the %',
              btts: 'BTTS can’t push', rfi: 'NRFI can’t push', per: '2P / 3P: win % counts ties',
              tt: 'TT: the team’s own total (Over %); pushes leave the record and the %' }[m];
@@ -1395,7 +1395,7 @@
         var ta = tmAgg(slug, p.k, 'tt', 'all', graded), tov = ta.pct == null || ta.pct >= 0.5;
         return { key: tov ? 'over' : 'under', team: side, label: 'TT ' + (tov ? 'Over' : 'Under') + mine };
       }
-      if (p.m === 'ml' || p.m === 'ats') return { key: side, label: { ml: 'ML', ml3: 'Tie · 3-Way', ats: D.sportType === 'baseball' ? 'Run Line' : D.sport === 'nhl' ? 'Puck Line' : 'Spread' }[p.m] + mine };
+      if (p.m === 'ml' || p.m === 'ats') return { key: side, label: { ml: 'ML', ml3: 'Tie · 3-Way', ats: runWords() ? 'Run Line' : D.sport === 'nhl' ? 'Puck Line' : 'Spread' }[p.m] + mine };
       var first = p.k === 'game' ? gameOverLean() : (function(a) { return a.pct == null || a.pct >= 0.5; })(tmAgg(slug, p.k, p.m, 'all', graded));
       if (p.m === 'total') return { key: first ? 'over' : 'under', label: (first ? 'Over' : 'Under') + (D.sport === 'nhl' && p.k !== 'game' ? ' 1.5' : '') };
       if (p.m === 'btts') return { key: first ? 'yes' : 'no', label: 'BTTS ' + (first ? 'Yes' : 'No') };
@@ -2218,10 +2218,14 @@
   // Markets, the rest blurred, and a lock on the Game Log's Full Run pills;
   // Stats: the Full Run segment pills).
   var PREMIUM = { board: false, edge1q: false, edge1h: false, edge1p: false, edgef5: false, edge1i: false, tonightOnly: false, splitCombine: false, edgesPage: false, fullRun: false };
-  function periodFamily() { return D.sport === 'nhl' || (D.sport === 'mlb' || D.sport === 'ncaabase'); }
+  function periodFamily() { return D.sport === 'nhl' || D.sport === 'mlb'; }
+  // baseball's words (Run Line, runs) for MLB and College Baseball; College Baseball's pages are the spread family's (Dec 7)
+  function runWords() { return D.sport === 'mlb' || D.sport === 'ncaabase'; }
+  // a sport whose one segment is the full game (College Baseball): no extra Game pill
+  function gameOnly() { return D.segments.length === 1 && D.segments[0].key === 'game'; }
   // the spread's name in streak labels: Puck Line (NHL), Run Line (MLB), ATS elsewhere;
   // lineAbbr turns the name into PL / RL on phones (Chris, Nov 30)
-  function atsWord() { return D.sportType === 'baseball' ? 'Run Line' : D.sport === 'nhl' ? 'Puck Line' : 'ATS'; }
+  function atsWord() { return runWords() ? 'Run Line' : D.sport === 'nhl' ? 'Puck Line' : 'ATS'; }
   // phones: "Puck Line Win" -> "PL W", "ATS Loss" -> "ATS L"; desktop keeps the words
   function lineAbbr(h) {
     function ab(w) { return w === 'Puck Line' ? 'PL' : w === 'Run Line' ? 'RL' : w; }
@@ -2229,9 +2233,9 @@
       return '<span class="nm-full">' + all + '</span><span class="nm-abbr">' + ab(w) + (r ? (r === ' Win' ? ' W' : ' L') : '') + '</span>';
     });
   }
-  function spreadWord() { return D.sportType === 'baseball' ? 'Run Line' : D.sport === 'nhl' ? 'Puck Line' : 'Spread'; }   // MLB's spreads are run lines, NHL's (the full game) the puck line
+  function spreadWord() { return runWords() ? 'Run Line' : D.sport === 'nhl' ? 'Puck Line' : 'Spread'; }   // MLB's spreads are run lines, NHL's (the full game) the puck line
   function totalWord(k) { return D.sport === 'nhl' && k === '1p' ? 'O/U 1.5' : 'O/U'; }
-  function scoreUnit() { return D.sport === 'nhl' ? 'goals' : D.sportType === 'baseball' ? 'runs' : 'points'; }
+  function scoreUnit() { return D.sport === 'nhl' ? 'goals' : runWords() ? 'runs' : 'points'; }
   function pctOf(n, of) { return of ? Math.round(100 * n / of) : null; }
   function pctCell(n, of) { var p = pctOf(n, of); return p == null ? '-' : p + '%'; }
   function mlFavSide(ml) {
@@ -2568,8 +2572,7 @@
     nhl: { '1p': [1, 2] },
     nba: { '1q': [4, 9], '1h': [6, 12] }, wnba: { '1q': [4, 9], '1h': [6, 12] }, ncaab: { '1h': [6, 14] },
     nfl: { '1q': [3, 7], '1h': [7, 14] }, ncaaf: { '1q': [7, 14], '1h': [7, 16] },
-    mlb: { '1i': [1, 2], 'f5': [1, 3] },
-    ncaabase: { '1i': [1, 2], 'f5': [1, 3] }
+    mlb: { '1i': [1, 2], 'f5': [1, 3] }
   };
   var EDGE_NAME = { '1p': ['Intermission Edge', 'After the 1st period'], '1q': ['Quarter Edge', 'After the 1st quarter'], '1h': ['Halftime Edge', 'At halftime'],
                     'f5': ['F5 Edge', 'After 5 innings'], '1i': ['1st Inning Edge', 'After the 1st inning'] };
@@ -2595,7 +2598,7 @@
   function edgeRows(games, k) {
     var cuts = leadCuts(k);
     var basketball = ['nba', 'wnba', 'ncaab'].indexOf(D.sport) !== -1, football = isFootball(), hockey = D.sport === 'nhl';
-    var unit = hockey ? 'goal' : D.sportType === 'baseball' ? 'run' : 'point';
+    var unit = hockey ? 'goal' : runWords() ? 'run' : 'point';
     function lbl(a, b) { return b === 999 ? a + '+' : a === b ? String(a) : a + '-' + b; }
     var sizes = [[1, cuts[0]], [cuts[0] + 1, cuts[1]], [cuts[1] + 1, 999]];
     var R = {};
@@ -2957,13 +2960,13 @@
   // site grades. Fav / Dog: the closing spread (spread sports), the closing moneyline
   // (NHL, MLB); a pick'em is neither (its own PK count)
   function dwSegs() {
-    var want = D.sport === 'nhl' ? ['1p', 'game'] : (D.sport === 'mlb' || D.sport === 'ncaabase') ? ['1i', 'f5', 'game'] : ['1q', '1h', '2h', 'game'];
+    var want = D.sport === 'nhl' ? ['1p', 'game'] : D.sport === 'mlb' ? ['1i', 'f5', 'game'] : ['1q', '1h', '2h', 'game'];
     return want.filter(function(k) { return !!anySeg(k); });
   }
   function dwCols(k) {
     if (isRfi(k)) return [{ m: 'rfi', label: 'NRFI / YRFI' }];
     if (D.sport === 'nhl') return [{ m: 'ml', label: 'Moneyline' }, { m: 'ats', label: 'Puck Line' }, { m: 'tot', label: 'Total' }, { m: 'btts', label: 'BTTS' }];
-    if ((D.sport === 'mlb' || D.sport === 'ncaabase')) return [{ m: 'ats', label: 'Run Line' }, { m: 'ml', label: 'Moneyline' }, { m: 'tot', label: 'Total' }];
+    if (runWords()) return [{ m: 'ats', label: 'Run Line' }, { m: 'ml', label: 'Moneyline' }, { m: 'tot', label: 'Total' }];
     return [{ m: 'ats', label: 'Spread' }, { m: 'ml', label: 'Moneyline' }, { m: 'tot', label: 'Total' }];
   }
   function dwAllCols() {
@@ -3278,7 +3281,7 @@
   var CB_PAGE = 50;
   var CB = { view: null, who: null, shown: CB_PAGE, q: '' };
   function cbSegs() {
-    var want = D.sport === 'nhl' ? ['1p', 'game'] : (D.sport === 'mlb' || D.sport === 'ncaabase') ? ['f5', 'game'] : ['1q', '1h', 'game'];
+    var want = D.sport === 'nhl' ? ['1p', 'game'] : D.sport === 'mlb' ? ['f5', 'game'] : ['1q', '1h', 'game'];
     return want.filter(function(k) { return !!anySeg(k); });
   }
   function cbMl() { return periodFamily(); }
@@ -3660,7 +3663,7 @@
   var TR_GAME = { key: 'game', tag: 'Game', label: 'Game' };
   var TR_2H = { key: '2h', tag: '2H', label: '2nd Half' };   // spread sports (Chris, Nov 29)
   function trSegs() {
-    return D.segments.concat([TR_GAME, TR_2H]).filter(function(s) { return TR.markets.some(function(x) { return x[0] === s.key; }); });
+    return D.segments.concat(gameOnly() ? [] : [TR_GAME, TR_2H]).filter(function(s) { return TR.markets.some(function(x) { return x[0] === s.key; }); });
   }
   // the segments a pill covers: All = every segment
   function trKeys(k) { return k === 'all' ? trSegs().map(function(s) { return s.key; }) : [k]; }
@@ -4146,7 +4149,7 @@
   var STK_TOP = 5;
   function stkMin() { return 3; }
   function stkCollege() { return D.sport === 'ncaab' || D.sport === 'ncaaf' || D.sport === 'ncaabase'; }
-  var STK_ORDER = { nhl: ['ml', 'total', 'btts', 'ml3'], mlb: ['rfi', 'ml', 'ats', 'total'], ncaabase: ['rfi', 'ml', 'ats', 'total'] };
+  var STK_ORDER = { nhl: ['ml', 'total', 'btts', 'ml3'], mlb: ['rfi', 'ml', 'ats', 'total'] };
   function stkMarkets(k, mkt) {
     var order = STK_ORDER[D.sport] || ['ats', 'ml', 'total'];
     var ms = TR.markets.filter(function(x) { return x[0] === k && (HIT[x[1]] || x[1] === 'ml3'); });
@@ -4736,7 +4739,7 @@
   // fb: some games on the slate show full-game odds in the segment's place (the
   // fallback): the Game pill gets the gold outline, like their GAME chips (Chris, Dec 7)
   function oddsSegBar(k, h2, past, fb) {
-    var segs = D.segments.concat([{ key: 'game', label: 'Game' }]).concat(h2 ? [{ key: '2h', label: '2nd Half' }] : []);
+    var segs = D.segments.concat(gameOnly() ? [] : [{ key: 'game', label: 'Game' }]).concat(h2 ? [{ key: '2h', label: '2nd Half' }] : []);
     return '<div class="seg-toggle" id="pageSeg"' + (past ? ' data-past' : '') + '>' + segs.map(function(s) {
       return '<button class="seg-btn' + (fb && s.key === 'game' ? ' seg-fb' : '') + '" data-seg="' + s.key + '" aria-pressed="' + (s.key === k) + '"' +
         (fb && s.key === 'game' ? ' title="Some games show full-game odds: no ' + esc(segName(seg(k) || { label: '' })) + ' lines yet"' : '') + '>' + esc(segName(s)) + '</button>';

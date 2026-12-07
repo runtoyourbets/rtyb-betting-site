@@ -179,7 +179,7 @@ def rows_for(sport, k, games):
     """[{key, label, long, game, day, top, sub, book, fav}] for one segment,
     in the sport's row order; a market no game has is left out."""
     nhl = sport.key == 'nhl' and k != 'game'
-    period = sport.key in ('nhl', 'mlb', 'ncaabase')
+    period = sport.key in ('nhl', 'mlb')
     rows_def = (PERIOD_GAME_ROWS if period else GAME_ROWS) if k == 'game' else NHL_ROWS if nhl else SPREAD_ROWS
     import oddsapi
     if k in (oddsapi.TT.get(sport.key) or {}):   # team totals (Chris, Dec 6)

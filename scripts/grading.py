@@ -259,7 +259,10 @@ def grade_game(sport_key, sport_type, segments, game, odds_game):
     out = {}
     for seg in segments:
         odds = seg_odds.get(seg)
-        if sport_type == 'baseball':
+        if seg == 'game':   # a game-only sport (sports.GAME_ONLY, College Baseball): the final score
+            fin = final_score(game)
+            out[seg] = grade_spread_segment(fin, odds) if fin else None
+        elif sport_type == 'baseball':
             out[seg] = grade_first_inning(game, odds) if seg == '1i' else grade_first_five(game, odds)
         else:
             periods = SEGMENT_PERIODS.get(sport_key, SEGMENT_PERIODS['default'])[seg]

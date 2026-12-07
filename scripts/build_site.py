@@ -850,7 +850,7 @@ def row_order_line(sp, section):
              else 'O/U: top row is the Over, bottom row the Under.')
     if sp['key'] == 'nhl':
         words += ' BTTS: top is Yes, bottom is No.'
-    if sp['key'] in ('mlb', 'ncaabase'):
+    if sp['key'] == 'mlb':
         words += ' YRFI/NRFI: top is YRFI, bottom is NRFI.'
     return words
 
@@ -861,16 +861,17 @@ def how_to_read_html(sp, section):
                  'Open is the first price we saved. The green box is the best price on that side right now.']
     elif section == 'games':
         # the score next to each team: MLB's cards show First 5
-        segs = ['f5'] if sp['family'] == 'period' and sp['key'] in ('mlb', 'ncaabase') else [s['key'] for s in sp['segments']]
+        segs = ['f5'] if sp['key'] == 'mlb' else [s['key'] for s in sp['segments']]
         seg_words = ' or '.join(sports.SEGMENT_WORDS[k] for k in segs)
         lines = [row_order_line(sp, section),
+                 'Green: the side that won. Yellow: a push. The big number next to each team is the final score.' if sp['key'] in sports.GAME_ONLY else
                  f'Green: the side that won. Yellow: a tie or push. The big number next to each team is the '
                  f'{seg_words} score; the full game is underneath.']
     elif section == 'stats':
         lines = [f"Each row is one side: its record (W-L-T on the moneyline, W-L-P on the {'run line' if sp['key'] in ('mlb', 'ncaabase') else 'spread'} and O/U), its win %, "
                  'then its units at the closing price. Win % leaves ties and pushes out.',
                  'Units: green is a profit, red a loss, yellow within half a unit either way.']
-        if sp['family'] == 'spread' or sp['key'] in ('mlb', 'ncaabase'):
+        if (sp['family'] == 'spread' or sp['key'] == 'mlb') and sp['key'] not in sports.GAME_ONLY:
             lines.append('A tied segment is a tie on the moneyline (0 units), counted in its own Tie row.')
         if sp['key'] == 'nhl':
             lines.append('Tie · 3-Way: the 3-way\'s Tie bet, a Yes when the 1st period ends tied.')
@@ -894,7 +895,7 @@ def how_to_read_html(sp, section):
     elif section == 'combos':
         # Chris, Dec 5: Pairings | Sides | Totals, results only
         ml = sp['key'] in ('nhl', 'mlb', 'ncaabase')
-        chain = {'nhl': 'the 1st period and the game', 'mlb': 'the First 5 and the game', 'ncaabase': 'the First 5 and the game', 'ncaab': 'the 1st half and the game'}.get(sp['key'], 'the 1st quarter, the 1st half and the game')
+        chain = {'nhl': 'the 1st period and the game', 'mlb': 'the First 5 and the game', 'ncaab': 'the 1st half and the game'}.get(sp['key'], 'the 1st quarter, the 1st half and the game')
         lines = ['Pairings: every game lands in one box, the side and the total together: Fav/Over, Fav/Under, Dog/Over or Dog/Under. '
                  + ('Fav means the moneyline favorite won; a segment that ended tied has its own Tied row. ' if ml else 'Fav means the spread favorite covered. ')
                  + 'The most common box is green. Pushes sit out.',
@@ -1016,8 +1017,10 @@ STATS_PAGES = [('stats', '', 'Overview', 'The big picture'), ('splits', 'splits'
 
 def stats_pages(sp):
     """The sport's Stats pages. Day of Week for every sport (Chris, Dec 3): NFL and
-    College Football list every day with a game separately (Chris, Dec 3 pm)."""
-    return list(STATS_PAGES)
+    College Football list every day with a game separately (Chris, Dec 3 pm).
+    A game-only sport (sports.GAME_ONLY) has no Combos: its chains and Wire to
+    Wire follow the early segments to the final, and it has only the final."""
+    return [x for x in STATS_PAGES if not (x[0] == 'combos' and sp['key'] in sports.GAME_ONLY)]
 
 
 # Edges is hidden (Nov 20): no tab or link anywhere, noindexed and out of
@@ -1044,7 +1047,7 @@ def stats_meta(sp, page, season_label):
     segs = sports.segment_summary(sp)
     if page == 'stats':
         markets = ('moneyline, O/U 1.5, BTTS and Tie · 3-Way' if sp['key'] == 'nhl'
-                   else 'moneyline, run line and O/U' if sp['key'] in ('mlb', 'ncaabase')   # MLB's F5 spread is the run line
+                   else 'moneyline, run line and O/U' if sp['key'] in sports.BASEBALL_WORDS   # baseball's spread is the run line
                    else 'moneyline, spread and O/U' if any(sports.has_ml(s) for s in sp['segments']) else 'spread and O/U')
         return {'title': sports.sport_title(sp, 'stats'), 'h1': sports.h1(sp, 'stats'), 'section': 'stats',
                 'desc': f"{sp['label']} {segs} results league-wide: {markets} records with units, scoring and the Money Board."}

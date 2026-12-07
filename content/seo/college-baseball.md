@@ -1,15 +1,15 @@
 ---
 path: "/college-baseball/"
 title: "College Baseball Betting Odds, Trends, Streaks & Picks Today | Run To Your Bets"
-description: "College baseball betting today for the SEC, ACC, Big 12, Big Ten, Sun Belt, American and Big West: game odds, streaks, trends and early-inning records."
-description_offseason: "College baseball betting: last season's game odds, first inning and first five records, trends and teams for 7 conferences. Next season starts {{season_start}}."
-intro: "Early bets settle fast. Run to yours with the numbers: college baseball game odds, first inning and first five records, trends and streaks for the SEC, ACC, Big 12, Big Ten and more."
+description: "College baseball betting today for the SEC, ACC, Big 12, Big Ten, Sun Belt, American and Big West: moneyline, run line and total odds, streaks and trends."
+description_offseason: "College baseball betting: last season's moneyline, run line and total records, trends and teams for 7 conferences. Next season starts {{season_start}}."
+intro: "Run to your bets with the numbers: college baseball moneyline, run line and total odds, records, trends and streaks for the SEC, ACC, Big 12, Big Ten and more."
 ---
 ## Run To Your Bets College Baseball Betting
 
-Run To Your Bets covers college baseball for seven conferences: the SEC, ACC, Big 12 and Big Ten, plus the Sun Belt, American and Big West. Sportsbooks post full-game lines on college games (moneyline, run line and total), so that's what the Odds page shows, with the best price outlined. The first inning and the first five are tracked as records: how often the 1st stays scoreless, who leads after five, and how each team starts.
+Run To Your Bets covers college baseball for seven conferences: the SEC, ACC, Big 12 and Big Ten, plus the Sun Belt, American and Big West. Sportsbooks post full-game lines on college games (moneyline, run line and total), so that's what Run To Your Bets tracks: the best price on the Odds page, and every team's moneyline, run line and Over record, graded at the closing line.
 
-As of {{asof}}, the first inning has stayed scoreless (NRFI) {{ncaabase.1i.nrfi:season}} {{season}}, the first five has gone Over {{ncaabase.f5.over:season}}, and the first five has ended tied {{ncaabase.f5.tie:season}}.
+As of {{asof}}, college baseball totals have gone Over {{ncaabase.game.over:season}} {{season}}, run line favorites have covered {{ncaabase.game.fav_ats:season}}, and home teams have won {{ncaabase.game.home_ml:season}}.
 
 ### What's on this page
 
@@ -22,7 +22,7 @@ Records with a line are graded at the closing line, the last price before the ga
 
 ### Where to start
 
-Check the [trends](/college-baseball/trends/), then get the [best price](/college-baseball/odds/). New to baseball's early bets? The [College Baseball Betting Guide](/college-baseball/betting-guide/) walks through NRFI and YRFI and the first five, with examples.
+Check the [trends](/college-baseball/trends/), then get the [best price](/college-baseball/odds/). New to college baseball betting? The [College Baseball Betting Guide](/college-baseball/betting-guide/) walks through the moneyline, the run line and the total, with examples.
 
 ## More College Baseball betting
 
@@ -38,10 +38,10 @@ Check the [trends](/college-baseball/trends/), then get the [best price](/colleg
 
 The SEC, ACC, Big 12, Big Ten, Sun Belt, American and Big West: about 100 teams, and every game they play. Those are the conferences the sportsbooks post lines on almost every game.
 
-### Why are there no first inning or first five odds?
+### Why only game odds for college baseball?
 
-Sportsbooks post full-game lines on college baseball (moneyline, run line and total), not first inning or first five lines. Run To Your Bets still tracks the first inning and first five as records, so you can see how each team starts.
+Sportsbooks post full-game lines on college baseball: the moneyline, the run line and the total. First inning and first five lines are rare, so Run To Your Bets covers the bets you can actually make.
 
-### What does NRFI mean?
+### Is the college baseball run line always 1.5?
 
-No Run First Inning: neither team scores in the 1st. YRFI (Yes Run First Inning) is the other side: at least one run scores.
+No. Close games get -1.5, but a big favorite can be -2.5, -3.5 or more. Read the number before you bet it.

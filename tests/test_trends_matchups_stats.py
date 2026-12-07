@@ -83,7 +83,7 @@ class TrendsPageTest(unittest.TestCase):
         self.assertNotIn('<p class="ht-avg">League average', js)
         self.assertIn('data-mt-more>More</button>', js)
         self.assertIn("var RES_WORD = { hit: 'Hit', miss: 'Miss', push: 'Push' };", js)
-        self.assertIn("STK_ORDER = { nhl: ['ml', 'total', 'btts', 'ml3'], mlb: ['rfi', 'ml', 'ats', 'total'], ncaabase: ['rfi', 'ml', 'ats', 'total'] }", js)
+        self.assertIn("STK_ORDER = { nhl: ['ml', 'total', 'btts', 'ml3'], mlb: ['rfi', 'ml', 'ats', 'total'] }", js)
         self.assertIn("|| ['ats', 'ml', 'total']", js)
         self.assertIn('All active streaks &rarr;', js)
 

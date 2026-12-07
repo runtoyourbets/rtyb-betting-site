@@ -1068,181 +1068,141 @@
  "ncaabase": [
   {
    "away": {
-    "code": "LSU",
-    "logo": "lsu-tigers"
+    "code": "FLA",
+    "logo": "florida-gators"
    },
    "home": {
     "code": "ARK",
     "logo": "arkansas-razorbacks"
    },
-   "label": "LSU @ ARK · 1st Inning 0-0 · F5 2-2",
+   "label": "FLA @ ARK · Final 7-6",
    "bets": [
     {
-     "heading": "NRFI",
-     "name": "NRFI / YRFI",
-     "cells": [
-      {
-       "text": "NRFI",
-       "price": "-120",
-       "res": "won"
-      },
-      {
-       "text": "YRFI",
-       "price": "+100",
-       "res": "lost"
-      }
-     ],
-     "result": "Nobody scored in the 1st: NRFI wins."
-    },
-    {
-     "heading": "First Five (F5) moneyline",
-     "name": "F5 moneyline",
+     "heading": "run line",
+     "name": "Run Line",
      "cells": [
       {
        "team": "away",
-       "text": "LSU",
-       "price": "+105",
-       "res": "push"
+       "text": "FLA +1.5",
+       "price": "-140",
+       "res": "won"
+      },
+      {
+       "team": "home",
+       "text": "ARK -1.5",
+       "price": "+135",
+       "res": "lost"
+      }
+     ],
+     "result": "FLA won by 1, so FLA +1.5 covers and ARK -1.5 loses."
+    },
+    {
+     "heading": "total",
+     "name": "Total",
+     "cells": [
+      {
+       "text": "Over 12.5",
+       "price": "-110",
+       "res": "won"
+      },
+      {
+       "text": "Under 12.5",
+       "price": "-110",
+       "res": "lost"
+      }
+     ],
+     "result": "13 runs: the Over 12.5 wins by half a run."
+    },
+    {
+     "heading": "moneyline",
+     "name": "Moneyline",
+     "cells": [
+      {
+       "team": "away",
+       "text": "FLA",
+       "price": "+120",
+       "res": "won"
       },
       {
        "team": "home",
        "text": "ARK",
-       "price": "-125",
-       "res": "push"
-      }
-     ],
-     "result": "Tied 2-2 after five: the 2-way F5 moneyline pushes.",
-     "score": "2-2"
-    },
-    {
-     "heading": "F5 run line",
-     "name": "F5 run line",
-     "cells": [
-      {
-       "team": "away",
-       "text": "LSU +0.5",
-       "price": "-130",
-       "res": "won"
-      },
-      {
-       "team": "home",
-       "text": "ARK -0.5",
-       "price": "+110",
+       "price": "-135",
        "res": "lost"
       }
      ],
-     "result": "Tied after five: the underdog at +0.5 wins.",
-     "score": "2-2"
-    },
-    {
-     "heading": "F5 total",
-     "name": "F5 total",
-     "cells": [
-      {
-       "text": "Over 4.5",
-       "price": "-105",
-       "res": "lost"
-      },
-      {
-       "text": "Under 4.5",
-       "price": "-115",
-       "res": "won"
-      }
-     ],
-     "result": "4 runs after five: the Under wins.",
-     "score": "2-2"
+     "result": "FLA won outright at +120: the underdog moneyline wins."
     }
    ],
-   "score": "0-0"
+   "score": "7-6"
   },
   {
    "away": {
-    "code": "TENN",
-    "logo": "tennessee-volunteers"
+    "code": "LSU",
+    "logo": "lsu-tigers"
    },
    "home": {
-    "code": "UF",
-    "logo": "florida-gators"
+    "code": "UGA",
+    "logo": "georgia-bulldogs"
    },
-   "label": "TENN @ UF · 1st Inning 1-0 · F5 5-1",
-   "score": "1-0",
+   "label": "LSU @ UGA · Final 1-12",
    "bets": [
     {
-     "heading": "NRFI",
-     "name": "NRFI / YRFI",
+     "heading": "run line",
+     "name": "Run Line",
      "cells": [
       {
-       "text": "NRFI",
+       "team": "away",
+       "text": "LSU +2.5",
        "price": "-115",
        "res": "lost"
       },
       {
-       "text": "YRFI",
+       "team": "home",
+       "text": "UGA -2.5",
        "price": "-105",
        "res": "won"
       }
      ],
-     "result": "TENN scored in the top of the 1st: YRFI wins."
+     "result": "UGA won by 11: UGA -2.5 covers. A big favorite gets -2.5 or more instead of the usual -1.5."
     },
     {
-     "heading": "First Five (F5) moneyline",
-     "name": "F5 moneyline",
+     "heading": "total",
+     "name": "Total",
+     "cells": [
+      {
+       "text": "Over 15.5",
+       "price": "+100",
+       "res": "lost"
+      },
+      {
+       "text": "Under 15.5",
+       "price": "-111",
+       "res": "won"
+      }
+     ],
+     "result": "13 runs: the Under 15.5 wins."
+    },
+    {
+     "heading": "moneyline",
+     "name": "Moneyline",
      "cells": [
       {
        "team": "away",
-       "text": "TENN",
-       "price": "-130",
-       "res": "won"
+       "text": "LSU",
+       "price": "+210",
+       "res": "lost"
       },
       {
        "team": "home",
-       "text": "UF",
-       "price": "+110",
-       "res": "lost"
-      }
-     ],
-     "result": "TENN led 5-1 after five: the TENN moneyline wins.",
-     "score": "5-1"
-    },
-    {
-     "heading": "F5 run line",
-     "name": "F5 run line",
-     "cells": [
-      {
-       "team": "away",
-       "text": "TENN -0.5",
-       "price": "+105",
+       "text": "UGA",
+       "price": "-210",
        "res": "won"
-      },
-      {
-       "team": "home",
-       "text": "UF +0.5",
-       "price": "-125",
-       "res": "lost"
       }
      ],
-     "result": "TENN led after five: TENN -0.5 covers.",
-     "score": "5-1"
-    },
-    {
-     "heading": "F5 total",
-     "name": "F5 total",
-     "cells": [
-      {
-       "text": "Over 4.5",
-       "price": "-110",
-       "res": "won"
-      },
-      {
-       "text": "Under 4.5",
-       "price": "-110",
-       "res": "lost"
-      }
-     ],
-     "result": "6 runs after five: the Over wins.",
-     "score": "5-1"
+     "result": "UGA won: the UGA moneyline wins at -210."
     }
-   ]
+   ],
+   "score": "1-12"
   }
  ]
 }

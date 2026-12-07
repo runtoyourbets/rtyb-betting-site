@@ -30,7 +30,7 @@
     ncaab: { family: 'spread', segs: ['1h', 'game', '2h'] },
     nhl: { family: 'moneyline', segs: ['1p', 'game'] },
     mlb: { family: 'moneyline', segs: ['1i', 'f5', 'game'] },
-    ncaabase: { family: 'moneyline', segs: ['1i', 'f5', 'game'] }
+    ncaabase: { family: 'spread', segs: ['game'] }   // game markets only (Dec 7)
   };
   var SEG_NAME = { '1q': '1st Quarter', '1h': '1st Half', '1p': '1st Period', '1i': '1st Inning', f5: 'First 5', game: 'Game', '2h': '2nd Half' };
   var SEG_TAG = { '1q': '1Q', '1h': '1H', '1p': '1P', '1i': '1st Inn', f5: 'F5', game: 'Game', '2h': '2H' };
@@ -41,7 +41,7 @@
 
   function markets(sport, k) {
     if (sport === 'nhl') return k === 'game' ? ['ml', 'ats', 'total'] : ['ml', 'total', 'btts', 'ml3'];
-    if ((sport === 'mlb' || sport === 'ncaabase')) return k === '1i' ? ['rfi'] : ['ml', 'ats', 'total'];
+    if (sport === 'mlb') return k === '1i' ? ['rfi'] : ['ml', 'ats', 'total'];
     return ['ats', 'total', 'ml'];
   }
   // Team totals (Dec 5; data.json `tt`: the segments with team totals): each
@@ -52,14 +52,14 @@
   // a market's name (the pills' names everywhere on the site)
   function mktName(sport, k, m) {
     if (k === 'game') return { ml: 'Moneyline', ats: lineWord(sport), total: 'Total', tt: 'Team Total' }[m] || m;
-    if ((sport === 'mlb' || sport === 'ncaabase')) return { rfi: 'NRFI / YRFI', ml: 'F5 Moneyline', ats: 'F5 Run Line', total: 'F5 Total', tt: 'F5 Team Total' }[m] || m;
+    if (sport === 'mlb') return { rfi: 'NRFI / YRFI', ml: 'F5 Moneyline', ats: 'F5 Run Line', total: 'F5 Total', tt: 'F5 Team Total' }[m] || m;
     return { ats: 'Spread', total: sport === 'nhl' ? 'Total 1.5' : 'Total', ml: 'Moneyline', btts: 'BTTS', ml3: 'Tie · 3-Way', rfi: 'NRFI / YRFI', tt: 'Team Total' }[m] || m;
   }
   // short heads in tight spots: SPREAD · O/U · ML, NHL ML · O/U · BTTS · TIE
   function mktShort(sport, k, m) {
     var line = (sport === 'mlb' || sport === 'ncaabase') ? 'RL' : sport === 'nhl' ? 'PL' : 'Spread';
     var s = { ml: 'ML', ml3: 'Tie', ats: line, total: 'O/U', btts: 'BTTS', rfi: 'NRFI', tt: 'TT' }[m] || m;
-    return (sport === 'mlb' || sport === 'ncaabase') && k === 'f5' ? 'F5 ' + s : s;
+    return sport === 'mlb' && k === 'f5' ? 'F5 ' + s : s;
   }
 
   // ------------------------------------------------------------ helpers
@@ -189,8 +189,9 @@
   }
   // the Full Run's segments (Game, 2nd Half) ride in fr / fo; the first segments in res / odds
   var FULL_RUN = { game: 1, '2h': 1 };
-  function segRes(g, k) { return FULL_RUN[k] ? ((g.fr || {})[k] || null) : ((g.res || {})[k] || null); }
-  function segOdds(g, k) { return FULL_RUN[k] ? ((g.fo || {})[k] || null) : ((g.odds || {})[k] || null); }
+  // a game-only sport (College Baseball, Dec 7) grades the full game as its segment: res / odds, not fr / fo
+  function segRes(g, k) { return (FULL_RUN[k] ? (g.fr || {})[k] : null) || (g.res || {})[k] || null; }
+  function segOdds(g, k) { return (FULL_RUN[k] ? (g.fo || {})[k] : null) || (g.odds || {})[k] || null; }
   // the pair gets every section: a meeting from WINDOW_BACK days ago to WINDOW_AHEAD ahead
   function inWindow(ctx, st) {
     var lo = addDays(ctx.today, -WINDOW_BACK), hi = addDays(ctx.today, WINDOW_AHEAD);
@@ -377,7 +378,7 @@
     var f = ctx.odds[x.d];
     return f ? (f.games || []).filter(function(o) { return o.away === x.g.away && o.home === x.g.home; })[0] || null : null;
   }
-  function ogBlock(og, k, what) { return k === 'game' ? (((og.full || {})[what] || {}).game || {}) : ((og[what] || {})[k] || {}); }
+  function ogBlock(og, k, what) { return k === 'game' ? ((((og.full || og)[what]) || {}).game || {}) : ((og[what] || {})[k] || {}); }
   function ogLined(og, k) {
     var bk = ogBlock(og, k, 'books');
     return Object.keys(bk).some(function(m) { return bk[m] && Object.keys(bk[m]).length; });
@@ -965,7 +966,7 @@
   // the columns per segment: the period family's and the spread family's markets (no Tie · 3-Way here)
   function logMarkets(ctx, k) {
     var ms = ctx.sport === 'nhl' ? (k === 'game' ? ['su', 'ats', 'total'] : ['su', 'total', 'btts'])
-      : (ctx.sport === 'mlb' || ctx.sport === 'ncaabase') ? (k === '1i' ? ['su', 'rfi'] : ['su', 'ats', 'total']) : ['su', 'ats', 'total'];
+      : ctx.sport === 'mlb' ? (k === '1i' ? ['su', 'rfi'] : ['su', 'ats', 'total']) : ['su', 'ats', 'total'];
     return withTT(ctx, k, ms);   // the team total last (the log's team's own)
   }
   // one market's cell for one meeting, from a team's side (log) or the game's (null)

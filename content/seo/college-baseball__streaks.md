@@ -1,16 +1,16 @@
 ---
 path: "/college-baseball/streaks/"
 title: "College Baseball Betting Streaks: Win, Cover and Over Streaks | Run To Your Bets"
-description: "College Baseball betting streaks: every team run still going in the first inning & first five and Full Run, the ones in play today and the season's longest."
+description: "College Baseball betting streaks: every team moneyline, run line and Over/Under run still going, the ones in play today and the season's longest."
 description_offseason: "College Baseball betting streaks from last season: the longest runs in every segment and market. Next season starts {{season_start}}."
 ---
 ## Run To Your Bets College Baseball Betting Streaks
 
-Every College Baseball team streak in one place: 1st Inning and First 5, then the Full Run (Full Game). The markets are NRFI and YRFI in the 1st inning; moneyline, run line and O/U in the First 5 and the full game. A streak counts every graded game in a row with the same result; a tie or push ends it. Home and road streaks count a team's home games only, or its road games only.
+Every College Baseball team streak in one place, all on the full game: moneyline, run line and O/U. A streak counts every graded game in a row with the same result; a tie or push ends it. Home and road streaks count a team's home games only, or its road games only.
 
 ### How to read it
 
-Pick the segment and the market (the first of each is picked to start), then All, Home or Away. All shows each team's overall streaks, plus a home or road streak when it's longer than the overall one (tagged "at home" or "on the road").
+Pick the market (the first is picked to start), then All, Home or Away. All shows each team's overall streaks, plus a home or road streak when it's longer than the overall one (tagged "at home" or "on the road").
 
 - **Top Streak of the Day:** the longest streak on the line today, in its own card. It's never a 2nd half or later period streak.
 - **In Play Today:** every streak of 3 or more on the line today, the longest first, with the opponent and start time under each one. A home streak counts only when the team is home, a road streak only on the road. The page is fixed for the day: streaks count the games before it.
@@ -19,13 +19,13 @@ Pick the segment and the market (the first of each is picked to start), then All
 
 ### Example
 
-Say a team has gone NRFI 6 straight on the road, and it is on the road tonight. Its row shows a 6 chip, "NRFI" and "on the road". Under it: the opponent and the start time.
+Say a team has gone Over 6 straight on the road, and it is on the road tonight. Its row shows a 6 chip, "Over" and "on the road". Under it: the opponent and the start time.
 
 ### What I look for
 
 A streak is a fact about the past, not a reason the next game goes the same way. I use them to find games worth a closer look, then I check the price and the matchup before I bet either side.
 
-## More College Baseball first inning & first five betting
+## More College Baseball betting
 
 [College Baseball Home](/college-baseball/) · [College Baseball Matchups](/college-baseball/matchups/) · [College Baseball Odds](/college-baseball/odds/) · [College Baseball Trends](/college-baseball/trends/) · [College Baseball Due Factor](/college-baseball/due-factor/) · [College Baseball Stats](/college-baseball/stats/) · [College Baseball Teams](/college-baseball/teams/) · [College Baseball Betting Guide](/college-baseball/betting-guide/)
 
@@ -37,7 +37,7 @@ A streak is a fact about the past, not a reason the next game goes the same way.
 
 ### What counts as a streak?
 
-The same result in one market, game after game, in the regular season and postseason: wins, covers, Overs, NRFI and so on. A tie or push ends it. Still Running and In Play show streaks of 3 or more.
+The same result in one market, game after game, in the regular season and postseason: wins, covers, Overs and so on. A tie or push ends it. Still Running and In Play show streaks of 3 or more.
 
 ### What are home and road streaks?
 

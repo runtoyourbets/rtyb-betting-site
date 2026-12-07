@@ -1,22 +1,22 @@
 ---
 path: "/college-baseball/stats/"
-title: "College Baseball Betting Stats: First Inning & First Five Records | Run To Your Bets"
-description: "College Baseball first inning and first five season records: home, away, favorites, underdogs, Overs and Unders, with units at the closing price."
-description_offseason: "College Baseball first inning and first five stats: last season's records for every market, with units. Next season starts {{season_start}}."
+title: "College Baseball Betting Stats: Moneyline, Run Line & Total Records | Run To Your Bets"
+description: "College Baseball moneyline, run line and total season records: home, away, favorites, underdogs, Overs and Unders, with units at the closing price."
+description_offseason: "College Baseball moneyline, run line and total stats: last season's records for every market, with units. Next season starts {{season_start}}."
 ---
-## Run To Your Bets College Baseball First Inning & First Five Stats
+## Run To Your Bets College Baseball Stats
 
-Run To Your Bets tracks every College Baseball first inning and first five result {{season}}: home and away, favorites and underdogs, Overs and Unders, with units at the closing price. As of {{asof}}, the first inning has stayed scoreless (NRFI) {{ncaabase.1i.nrfi:season}} {{season}}, the first five has gone Over {{ncaabase.f5.over:season}}, and the first five has ended tied {{ncaabase.f5.tie:season}}.
+Run To Your Bets tracks every College Baseball result {{season}}: home and away, favorites and underdogs, Overs and Unders, with units at the closing price. As of {{asof}}, totals have gone Over {{ncaabase.game.over:season}} {{season}}, run line favorites have covered {{ncaabase.game.fav_ats:season}}, and home teams have won {{ncaabase.game.home_ml:season}}.
 
 ### Example
 
-For example, a row that reads "NRFI 52% (1,262-1,167) +18.4u" means the first inning stayed scoreless 1,262 times and didn't 1,167 times, and betting NRFI every game at the closing price is up 18.4 units.
+For example, a row that reads "Over 52% (1,062-967) +18.4u" means the game went Over 1,062 times and Under 967 times, and betting the Over every game at the closing price is up 18.4 units.
 
 ### What I look for
 
-Look at the tie row on the first five. Ties are common, and they decide whether the moneyline or the +0.5 is the better bet.
+The favorites row on the run line. Run lines move from -1.5 to -2.5 and beyond, so a favorite covering is a different bet from one game to the next.
 
-## More College Baseball first inning and first five betting
+## More College Baseball betting
 
 [College Baseball Home](/college-baseball/) · [College Baseball Matchups](/college-baseball/matchups/) · [College Baseball Odds](/college-baseball/odds/) · [College Baseball Trends](/college-baseball/trends/) · [College Baseball Splits](/college-baseball/stats/splits/) · [College Baseball Teams](/college-baseball/teams/) · [College Baseball Preview](/college-baseball/preview/) · [College Baseball Betting Guide](/college-baseball/betting-guide/)
 
