@@ -10303,12 +10303,13 @@
    "sel": "hi",
    "sport": "nfl",
    "start": "2026-12-07T01:20Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Over",
     "Rider"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nfl|401873108|1h|total|lo": {
    "against": 3,
