@@ -304,11 +304,11 @@
     var C = CFG.copy || {}, body;
     if (slot.kind === 'free-cta') {
       body = headHtml(el, kind) + '<div class="acc-act"><span class="acc-act-l">' + esc(C.freeCard.label) + '</span>' +
-        '<a class="acc-b ' + (slot.emphasis === 'primary' ? 'acc-b-free' : 'acc-b-free-outline') + '" href="' + esc(route('register')) + '">' + esc(C.freeCard.cta) + '</a></div>';
+        '<a class="acc-b ' + (slot.emphasis === 'primary' ? 'acc-b-free' : 'acc-b-free-outline') + '" rel="nofollow" href="' + esc(route('register')) + '">' + esc(C.freeCard.cta) + '</a></div>';
     } else {   // a locked Premium card, guest (prem-ghost) or free (prem-card): one design (Chris, Dec 2)
       var J = C.premJoin || {};
       body = headHtml(el, kind) + '<div class="acc-act"><span class="acc-act-l acc-prem-l">' + LOCK + esc(C.premGhost.label) + '</span>' +
-        '<a class="acc-b acc-b-join" href="' + esc(route(slot.kind === 'prem-ghost' ? 'register' : 'pricing')) + '" aria-label="' + esc(J.aria) + '">' + WATCH + '<span>' + esc(J.cta) + '</span></a></div>';
+        '<a class="acc-b acc-b-join" rel="nofollow" href="' + esc(route(slot.kind === 'prem-ghost' ? 'register' : 'pricing')) + '" aria-label="' + esc(J.aria) + '">' + WATCH + '<span>' + esc(J.cta) + '</span></a></div>';
     }
     return '<div class="acc-face" data-key="' + slot.kind + slot.emphasis + '">' + body + '</div>';
   }
@@ -383,14 +383,14 @@
   function inlineHtml(state, kind, team) {
     var C = CFG.copy || {}, noun = wordOf(kind);
     if (state === 'guest') return '<div class="acc-inline" data-tier="free"><span>' + esc(fill(C.listGuest, noun, team)) + '</span>' +
-      '<a class="acc-b acc-b-free" href="' + esc(route('register')) + '">' + esc(C.freeCard.cta) + '</a></div>';
+      '<a class="acc-b acc-b-free" rel="nofollow" href="' + esc(route('register')) + '">' + esc(C.freeCard.cta) + '</a></div>';
     return '<div class="acc-inline" data-tier="premium"><span>' + LOCK + esc(fill(C.listFree, noun, team)) + '</span>' +
-      '<a class="acc-b acc-b-prem" href="' + esc(route('pricing')) + '">' + esc(C.premCard.cta) + '</a></div>';
+      '<a class="acc-b acc-b-prem" rel="nofollow" href="' + esc(route('pricing')) + '">' + esc(C.premCard.cta) + '</a></div>';
   }
   function stripHtml(kind) {
     var s = (CFG.copy || {}).premStrip || {}, noun = wordOf(kind);
     return '<div class="acc-strip"><div><h3 class="acc-strip-t">' + esc(fill(s.title, noun)) + '</h3><p class="acc-strip-d">' + esc(fill(s.body, noun)) + '</p></div>' +
-      '<a class="acc-b acc-b-prem" href="' + esc(route('pricing')) + '">' + esc(s.cta) + '</a></div>';
+      '<a class="acc-b acc-b-prem" rel="nofollow" href="' + esc(route('pricing')) + '">' + esc(s.cta) + '</a></div>';
   }
   function paywallHtml(rest, kind) {
     var p = (CFG.copy || {}).paywall || {}, noun = wordOf(kind);
@@ -398,8 +398,8 @@
     return '<div class="acc-paywall"><div class="acc-paywall-behind" aria-hidden="true" inert>' + behind + '</div>' +
       '<div class="acc-paywall-front"><div class="acc-panel" data-tier="premium"><h3 class="acc-panel-t">' + esc(fill(p.title, noun)) + '</h3>' +
       '<ul class="acc-perks">' + (p.perks || []).map(function(x) { return '<li>' + CHECK + '<span>' + esc(fill(x, noun)) + '</span></li>'; }).join('') + '</ul>' +
-      '<a class="acc-b acc-b-prem acc-b-lg acc-b-block" href="' + esc(route('pricing')) + '">' + esc(p.cta) + '</a>' +
-      '<a class="acc-panel-link" href="' + esc(route('pricing')) + '">' + esc(p.secondary) + '</a></div></div></div>';
+      '<a class="acc-b acc-b-prem acc-b-lg acc-b-block" rel="nofollow" href="' + esc(route('pricing')) + '">' + esc(p.cta) + '</a>' +
+      '<a class="acc-panel-link" rel="nofollow" href="' + esc(route('pricing')) + '">' + esc(p.secondary) + '</a></div></div></div>';
   }
   // the team a list belongs to, for "See all Nuggets streaks free": a matchup page's streak
   // tab (its team code), or a team page's team (the name the page shows)
@@ -510,10 +510,10 @@
     var panel = need === 'free'
       ? '<div class="acc-panel" data-tier="free"><span class="acc-panel-icon">' + LOCK_LG + '</span><h3 class="acc-panel-t">' + esc(f.title) + '</h3>' +
         '<p class="acc-panel-d">' + esc(f.body) + '</p>' +
-        '<a class="acc-b acc-b-free acc-b-lg acc-b-block" href="' + esc(registerUrl()) + '">' + esc(C.signup) + '</a>' +
-        '<p class="acc-panel-d" data-acc-login>' + esc(C.member) + ' <a class="acc-banner-link" href="' + esc(route('login')) + '">' + esc(C.login) + '</a></p></div>'
+        '<a class="acc-b acc-b-free acc-b-lg acc-b-block" rel="nofollow" href="' + esc(registerUrl()) + '">' + esc(C.signup) + '</a>' +
+        '<p class="acc-panel-d" data-acc-login>' + esc(C.member) + ' <a class="acc-banner-link" rel="nofollow" href="' + esc(route('login')) + '">' + esc(C.login) + '</a></p></div>'
       : '<div class="acc-panel" data-tier="premium"><span class="acc-panel-icon">' + LOCK_LG + '</span><h3 class="acc-panel-t">' + esc(String(P.title || '').replace('{feature}', f.name || '')) + '</h3>' +
-        '<a class="acc-b acc-b-prem acc-b-lg acc-b-block" href="' + esc(route('pricing')) + '">' + esc(P.cta) + '</a></div>';
+        '<a class="acc-b acc-b-prem acc-b-lg acc-b-block" rel="nofollow" href="' + esc(route('pricing')) + '">' + esc(P.cta) + '</a></div>';
     return '<div class="acc-cg" data-for="' + esc(fk) + '"><div class="acc-cg-wrap">' + sk + '<div class="acc-paywall-front">' + panel + '</div></div></div>';
   }
   function gateContent(type) {
@@ -533,7 +533,7 @@
     var s = (CFG.copy || {}).stickyBar || {}, b = document.getElementById('accSticky');
     if (!nouns || !nouns.length) { if (b) b.remove(); return; }
     var noun = nouns.length === 1 ? nouns[0] : nouns.slice(0, -1).join(', ') + ' and ' + nouns[nouns.length - 1];
-    var html = '<div class="acc-sticky" id="accSticky"><span>' + esc(fill(s.text, noun)) + '</span><a class="acc-b acc-b-prem" href="' + esc(route('pricing')) + '">' + esc(s.cta) + '</a></div>';
+    var html = '<div class="acc-sticky" id="accSticky"><span>' + esc(fill(s.text, noun)) + '</span><a class="acc-b acc-b-prem" rel="nofollow" href="' + esc(route('pricing')) + '">' + esc(s.cta) + '</a></div>';
     if (b && b.__h === html) return;
     if (b) b.remove();
     document.body.insertAdjacentHTML('beforeend', html);
@@ -575,8 +575,8 @@
     var lead = state !== 'guest' ? copy.lead : type === 'team' && team && copy.leadTeam ? fill(copy.leadTeam, '', (/\/college-/.test(location.pathname) ? '' : 'the ') + team)
       : type === 'h2h' && copy.leadMatchup ? copy.leadMatchup : copy.lead;
     var end = state === 'guest'
-      ? (document.querySelector('[data-acc-login]') ? '' : '<span>' + esc(C.member) + ' <a class="acc-banner-link" href="' + esc(route('login')) + '">' + esc(C.login) + '</a></span>')
-      : '<a class="acc-b acc-b-prem" href="' + esc(route('pricing')) + '">' + esc(copy.cta) + '</a>';
+      ? (document.querySelector('[data-acc-login]') ? '' : '<span>' + esc(C.member) + ' <a class="acc-banner-link" rel="nofollow" href="' + esc(route('login')) + '">' + esc(C.login) + '</a></span>')
+      : '<a class="acc-b acc-b-prem" rel="nofollow" href="' + esc(route('pricing')) + '">' + esc(copy.cta) + '</a>';
     var html = '<div class="acc-banner" id="accBanner" role="region" aria-label="Account status" data-state="' + state + '" data-tier="' + (state === 'guest' ? 'free' : 'premium') + '">' +
       '<p><strong>' + esc(lead) + '</strong> ' + esc(copy.rest) + '</p>' +
       '<div class="acc-banner-end">' + end + '<button type="button" class="acc-dismiss" data-acc-dismiss aria-label="' + esc(C.dismiss || 'Dismiss') + '">' + X_ICON + '</button></div></div>';
@@ -678,9 +678,9 @@
       '<button type="button" class="acc-dismiss acc-ag-x" data-acc-gate-close aria-label="' + esc(C.dismiss || 'Dismiss') + '">' + X_ICON + '</button>' +
       '<h2 class="acc-ag-t" id="accGateT">' + esc(k.title) + '</h2>' +
       '<p class="acc-panel-d">' + esc(k.body) + '</p>' +
-      (prem ? '<a class="acc-b acc-b-prem acc-b-lg acc-b-block" data-acc-gate-go href="' + esc(route('pricing')) + '">' + esc(k.cta) + '</a>'
-        : '<a class="acc-b acc-b-free acc-b-lg acc-b-block" data-acc-gate-go href="' + esc(intentUrl('register', intent)) + '">' + esc(k.cta || C.signup) + '</a>' +
-          '<p class="acc-panel-d">' + esc(C.member) + ' <a class="acc-banner-link" data-acc-gate-go href="' + esc(intentUrl('login', intent)) + '">' + esc(C.login) + '</a></p>') +
+      (prem ? '<a class="acc-b acc-b-prem acc-b-lg acc-b-block" data-acc-gate-go rel="nofollow" href="' + esc(route('pricing')) + '">' + esc(k.cta) + '</a>'
+        : '<a class="acc-b acc-b-free acc-b-lg acc-b-block" data-acc-gate-go rel="nofollow" href="' + esc(intentUrl('register', intent)) + '">' + esc(k.cta || C.signup) + '</a>' +
+          '<p class="acc-panel-d">' + esc(C.member) + ' <a class="acc-banner-link" data-acc-gate-go rel="nofollow" href="' + esc(intentUrl('login', intent)) + '">' + esc(C.login) + '</a></p>') +
       (phone && k.dismiss ? '<button type="button" class="acc-ag-later" data-acc-gate-close>' + esc(k.dismiss) + '</button>' : '') + '</div>';
     if (phone) document.body.insertAdjacentHTML('beforeend', '<div class="acc-ag-scrim" id="accGateScrim" data-acc-gate-close></div>');
     document.body.insertAdjacentHTML('beforeend', html);
@@ -779,8 +779,8 @@
   // ------------------------------------------------- header + account menu
   function header() {
     var si = document.querySelector('.hn-signin');
-    if (si) si.setAttribute('href', route('register'));
-    document.querySelectorAll('.hn-login, .hm-login').forEach(function(x) { x.setAttribute('href', route('login')); });   // Dec 4: LOG IN + JOIN FREE
+    if (si) { si.setAttribute('href', route('register')); si.setAttribute('rel', 'nofollow'); }   // ?next= pages are noindex: don't send Google there (Search Console, Dec 6)
+    document.querySelectorAll('.hn-login, .hm-login').forEach(function(x) { x.setAttribute('href', route('login')); x.setAttribute('rel', 'nofollow'); });   // Dec 4: LOG IN + JOIN FREE
     var plan = document.getElementById('acctPlan'), s = getState();
     if (plan) { plan.className = 'acct-plan acc-plan acc-plan-' + s; plan.textContent = s === 'premium' ? 'Premium' : 'Free'; }
     var menu = document.getElementById('acctMenu');
