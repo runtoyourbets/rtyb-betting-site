@@ -117387,3 +117387,5 @@
 {"credits": 2, "endpoint": "/sports/icehockey_nhl/events/c45695f1811358f446d3279241687219/odds", "job": "live", "remaining": 3520804, "sport": "nhl", "time": "2026-12-07T17:58:14+00:00"}
 {"credits": 0, "endpoint": "/sports/americanfootball_nfl/events", "job": "live", "remaining": 3520804, "sport": "nfl", "time": "2026-12-07T17:58:15+00:00"}
 {"credits": 0, "endpoint": "/sports/americanfootball_ncaaf/events", "job": "live", "remaining": 3520804, "sport": "ncaaf", "time": "2026-12-07T17:58:15+00:00"}
+{"credits": 0, "endpoint": "/sports/americanfootball_nfl/events", "job": "live", "remaining": 3520804, "sport": "nfl", "time": "2026-12-07T18:26:56+00:00"}
+{"credits": 0, "endpoint": "/sports/americanfootball_ncaaf/events", "job": "live", "remaining": 3520804, "sport": "ncaaf", "time": "2026-12-07T18:26:57+00:00"}
