@@ -56,7 +56,7 @@
    },
    {
     "label": "NHL · Columbus Blue Jackets at Tampa Bay Lightning · 7:00 PM ET",
-    "trends": 16,
+    "trends": 17,
     "value": "nhl:2026020483"
    },
    {
@@ -66,7 +66,7 @@
    },
    {
     "label": "NBA · Miami Heat at Indiana Pacers · 7:00 PM ET",
-    "trends": 10,
+    "trends": 11,
     "value": "nba:401937103"
    },
    {
@@ -86,7 +86,7 @@
    },
    {
     "label": "NCAAB · Houston Christian at SE Louisiana · 7:00 PM ET",
-    "trends": 10,
+    "trends": 12,
     "value": "ncaab:401920821"
    },
    {
@@ -96,7 +96,7 @@
    },
    {
     "label": "NCAAB · Mercyhurst at Coppin State · 7:00 PM ET",
-    "trends": 6,
+    "trends": 8,
     "value": "ncaab:401919832"
    },
    {
@@ -131,17 +131,17 @@
    },
    {
     "label": "NCAAB · Texas A&M-Corpus Christi at LSU New Orleans · 7:30 PM ET",
-    "trends": 8,
+    "trends": 9,
     "value": "ncaab:401925052"
    },
    {
     "label": "NBA · Brooklyn Nets at Chicago Bulls · 8:00 PM ET",
-    "trends": 23,
+    "trends": 24,
     "value": "nba:401937105"
    },
    {
     "label": "NBA · Golden State Warriors at New Orleans Pelicans · 8:00 PM ET",
-    "trends": 14,
+    "trends": 15,
     "value": "nba:401937106"
    },
    {
@@ -182,7 +182,7 @@
   "games": [
    {
     "label": "Miami Heat at Indiana Pacers · 7:00 PM ET",
-    "trends": 10,
+    "trends": 11,
     "value": "nba:401937103"
    },
    {
@@ -192,12 +192,12 @@
    },
    {
     "label": "Brooklyn Nets at Chicago Bulls · 8:00 PM ET",
-    "trends": 23,
+    "trends": 24,
     "value": "nba:401937105"
    },
    {
     "label": "Golden State Warriors at New Orleans Pelicans · 8:00 PM ET",
-    "trends": 14,
+    "trends": 15,
     "value": "nba:401937106"
    }
   ],
@@ -253,7 +253,7 @@
    },
    {
     "label": "Houston Christian at SE Louisiana · 7:00 PM ET",
-    "trends": 10,
+    "trends": 12,
     "value": "ncaab:401920821"
    },
    {
@@ -263,7 +263,7 @@
    },
    {
     "label": "Mercyhurst at Coppin State · 7:00 PM ET",
-    "trends": 6,
+    "trends": 8,
     "value": "ncaab:401919832"
    },
    {
@@ -293,7 +293,7 @@
    },
    {
     "label": "Texas A&M-Corpus Christi at LSU New Orleans · 7:30 PM ET",
-    "trends": 8,
+    "trends": 9,
     "value": "ncaab:401925052"
    },
    {
@@ -361,7 +361,7 @@
    },
    {
     "label": "Columbus Blue Jackets at Tampa Bay Lightning · 7:00 PM ET",
-    "trends": 16,
+    "trends": 17,
     "value": "nhl:2026020483"
    },
    {
