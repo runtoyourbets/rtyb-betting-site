@@ -3774,6 +3774,12 @@
    "agree": 3,
    "align": "Aligned",
    "away": "sac",
+   "close": {
+    "line": 4.5,
+    "price": -102
+   },
+   "clv": -0.0299,
+   "clv_line": 0.0,
    "date": "2026-12-06",
    "evidence": [
     "E5",
@@ -3819,6 +3825,12 @@
    "agree": 5,
    "align": "Split",
    "away": "sac",
+   "close": {
+    "line": -14.5,
+    "price": -110
+   },
+   "clv": 0.0116,
+   "clv_line": 0.0,
    "date": "2026-12-06",
    "evidence": [
     "E1",
@@ -3874,6 +3886,12 @@
    "agree": 4,
    "align": "Aligned",
    "away": "sac",
+   "close": {
+    "line": 230.5,
+    "price": -105
+   },
+   "clv": -0.0116,
+   "clv_line": -2.0,
    "date": "2026-12-06",
    "evidence": [
     "E4",
