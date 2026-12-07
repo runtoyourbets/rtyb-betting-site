@@ -195,8 +195,8 @@ def header(base, status, sport=None, section=None, home_href=None, current=None)
     <a class="hn-picks-pill" href="{index_href(base, 'picks')}">{_tab_svg('picks', 'hpp-ico')}<span class="hpp-free">Free Picks</span><span class="hpp-prem">Picks</span></a>
     <div class="hn-right">
       <button class="hn-theme" type="button" aria-label="Switch to light mode">{SUN}{MOON}</button>
-      <a class="hn-login" href="{base}login/">Log in</a>
-      <a class="hn-signin" href="{premium}">Join free</a>
+      <a class="hn-login" rel="nofollow" href="{base}login/">Log in</a>
+      <a class="hn-signin" rel="nofollow" href="{premium}">Join free</a>
       {account.account_html(base)}
     </div>
   </div>
@@ -208,7 +208,7 @@ def header(base, status, sport=None, section=None, home_href=None, current=None)
     <p class="hm-label">Sports</p>
     {phone}
     <p class="hm-label">More</p>
-    <a class="hm-item hm-login" href="{base}login/">Log in</a>
+    <a class="hm-item hm-login" rel="nofollow" href="{base}login/">Log in</a>
     <a class="hm-item" href="{base}betting-guides/">Betting Guides</a>
     <a class="hm-item" href="{premium}">The Running Tab</a>
   </div>

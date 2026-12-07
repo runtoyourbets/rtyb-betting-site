@@ -3653,14 +3653,15 @@
    "sel": "away",
    "sport": "nba",
    "start": "2026-12-07T00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider",
     "Hot",
     "Due"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.8929
   },
   "nba|401937101|1h|ml|away": {
    "against": 0,
@@ -3704,12 +3705,13 @@
    "sel": "away",
    "sport": "nba",
    "start": "2026-12-07T00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Due"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.8197
   },
   "nba|401937101|game|ats|away": {
    "against": 0,
@@ -3760,14 +3762,15 @@
    "sel": "away",
    "sport": "nba",
    "start": "2026-12-07T00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider",
     "Hot",
     "Due"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.9524
   },
   "nba|401937102|1q|ats|away": {
    "against": 0,
