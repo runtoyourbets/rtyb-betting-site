@@ -10236,6 +10236,12 @@
    "agree": 4,
    "align": "Mixed",
    "away": "hou",
+   "close": {
+    "line": 6.5,
+    "price": -118
+   },
+   "clv": -0.0083,
+   "clv_line": 0.0,
    "date": "2026-12-06",
    "evidence": [
     "E4",
