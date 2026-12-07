@@ -423,10 +423,23 @@ def far_dates(sport, today):
     return date_range(start.isoformat(), end.isoformat()) if start <= end else []
 
 
+# Sports the 10-minute refresh leaves alone out of season (Dec 6: its copy of
+# College Baseball's 2026 file kept overwriting the backfill job's); the
+# seasons job fills them. Months: season start..end.
+REST_MONTHS = {'ncaabase': (2, 6)}
+
+
+def resting(sport, today):
+    a, b = REST_MONTHS.get(sport, (1, 12))
+    return not (a <= today.month <= b)
+
+
 def daily():
     today = datetime.now(ET).date()
     dates = date_range((today - timedelta(days=1)).isoformat(), (today + timedelta(days=AHEAD_DAYS)).isoformat())
     for sport in SOURCES:
+        if resting(sport, today):
+            continue
         fails = sorted(read_json(os.path.join(GAMES_DIR, sport, 'failures.json'), {}))
         back = backfill_dates(sport)
         far = far_dates(sport, today)
