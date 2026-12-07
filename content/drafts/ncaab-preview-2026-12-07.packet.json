@@ -1,0 +1,1263 @@
+{
+ "sport": "College Basketball",
+ "segments": "1st half",
+ "date": "2026-12-07",
+ "games_on_the_slate": 14,
+ "lead_game": "Indiana at Iowa",
+ "matchup_of_the_day": "Houston Christian at SE Louisiana",
+ "games": [
+  {
+   "id": "401906796",
+   "matchup": "Alabama A&M at Mississippi State",
+   "away": {
+    "code": "AAMU",
+    "name": "Alabama A&M"
+   },
+   "home": {
+    "code": "MSST",
+    "name": "Mississippi State"
+   },
+   "start": "7:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [],
+   "streaks": [],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "AAMU": {
+       "open": 1300,
+       "now": 1350,
+       "best_book": "Caesars"
+      },
+      "MSST": {
+       "open": -2800,
+       "now": -2800,
+       "best_book": "DraftKings"
+      }
+     },
+     "spread": {
+      "AAMU": {
+       "open": 14.5,
+       "now": 14.5,
+       "price": -102,
+       "best_book": "FanDuel"
+      },
+      "MSST": {
+       "open": -14.5,
+       "now": -14.5,
+       "price": -115,
+       "best_book": "Caesars"
+      }
+     },
+     "total": {
+      "open": 68.5,
+      "now": 68.5,
+      "over": -115,
+      "under": -105,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401920986",
+   "matchup": "East Texas A&M at Lamar",
+   "away": {
+    "code": "ETAM",
+    "name": "East Texas A&M"
+   },
+   "home": {
+    "code": "LAM",
+    "name": "Lamar"
+   },
+   "start": "7:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Over: conference games (Game O/U)",
+     "season_record": "50-37",
+     "season_pct": "57%"
+    },
+    {
+     "trend": "Over: conference games (2H O/U)",
+     "season_record": "49-38",
+     "season_pct": "56%"
+    }
+   ],
+   "streaks": [
+    "East Texas A&M have failed to cover the 1st half spread 6 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "ETAM": {
+       "open": 310,
+       "now": 310,
+       "best_book": "FanDuel"
+      },
+      "LAM": {
+       "open": -385,
+       "now": -385,
+       "best_book": "Caesars"
+      }
+     },
+     "spread": {
+      "ETAM": {
+       "open": 6.5,
+       "now": 6.5,
+       "price": -110,
+       "best_book": "theScore Bet"
+      },
+      "LAM": {
+       "open": -6.5,
+       "now": -6.5,
+       "price": -105,
+       "best_book": "Caesars"
+      }
+     },
+     "total": {
+      "open": 71.5,
+      "now": 71.5,
+      "over": -120,
+      "under": -106,
+      "best_book_over": "DraftKings"
+     }
+    }
+   }
+  },
+  {
+   "id": "401911205",
+   "matchup": "Fairleigh Dickinson at Fordham",
+   "away": {
+    "code": "FDU",
+    "name": "Fairleigh Dickinson"
+   },
+   "home": {
+    "code": "FORD",
+    "name": "Fordham"
+   },
+   "start": "7:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [],
+   "streaks": [],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "FDU": {
+       "open": 500,
+       "now": 500,
+       "best_book": "Caesars"
+      },
+      "FORD": {
+       "open": -550,
+       "now": -700,
+       "best_book": "Caesars"
+      }
+     },
+     "spread": {
+      "FDU": {
+       "open": 8.5,
+       "now": 8.5,
+       "price": 110,
+       "best_book": "Fanatics"
+      },
+      "FORD": {
+       "open": -8.5,
+       "now": -8.5,
+       "price": -118,
+       "best_book": "FanDuel"
+      }
+     },
+     "total": {
+      "open": 65.5,
+      "now": 65.5,
+      "over": -120,
+      "under": -104,
+      "best_book_over": "FanDuel"
+     }
+    }
+   }
+  },
+  {
+   "id": "401920821",
+   "matchup": "Houston Christian at SE Louisiana",
+   "away": {
+    "code": "HCU",
+    "name": "Houston Christian"
+   },
+   "home": {
+    "code": "SELA",
+    "name": "SE Louisiana"
+   },
+   "start": "7:00 PM ET",
+   "matchup_of_the_day": true,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Over: conference games (Game O/U)",
+     "season_record": "50-37",
+     "season_pct": "57%"
+    },
+    {
+     "trend": "Over: conference games (2H O/U)",
+     "season_record": "49-38",
+     "season_pct": "56%"
+    },
+    {
+     "trend": "Back small underdogs (Game Spread)",
+     "season_record": "200-156",
+     "season_pct": "56%"
+    },
+    {
+     "trend": "Fade small favorites (Game Spread)",
+     "season_record": "166-132",
+     "season_pct": "56%"
+    },
+    {
+     "trend": "Over: home underdog games (1H O/U)",
+     "season_record": "174-153",
+     "season_pct": "53%"
+    }
+   ],
+   "streaks": [
+    "Houston Christian 1st halves have gone Over 6 straight",
+    "SE Louisiana 1st halves have gone Over 3 straight",
+    "Houston Christian have covered the 1st half spread 4 straight",
+    "SE Louisiana have covered the 1st half spread 4 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "HCU": {
+       "open": -120,
+       "now": -135,
+       "best_book": "Caesars"
+      },
+      "SELA": {
+       "open": 110,
+       "now": 118,
+       "best_book": "FanDuel"
+      }
+     },
+     "spread": {
+      "HCU": {
+       "open": -0.5,
+       "now": -1.5,
+       "price": -105,
+       "best_book": "Caesars"
+      },
+      "SELA": {
+       "open": 0.5,
+       "now": 1.5,
+       "price": -114,
+       "best_book": "FanDuel"
+      }
+     },
+     "total": {
+      "open": 65.5,
+      "now": 65.5,
+      "over": -110,
+      "under": -110,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401921882",
+   "matchup": "Indiana at Iowa",
+   "away": {
+    "code": "IU",
+    "name": "Indiana"
+   },
+   "home": {
+    "code": "IOWA",
+    "name": "Iowa"
+   },
+   "start": "7:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": true,
+   "trends": [
+    {
+     "trend": "Over: conference games (Game O/U)",
+     "season_record": "50-37",
+     "season_pct": "57%"
+    },
+    {
+     "trend": "Over: conference games (2H O/U)",
+     "season_record": "49-38",
+     "season_pct": "56%"
+    },
+    {
+     "trend": "Back small underdogs (Game Spread)",
+     "season_record": "200-156",
+     "season_pct": "56%"
+    },
+    {
+     "trend": "Fade small favorites (Game Spread)",
+     "season_record": "166-132",
+     "season_pct": "56%"
+    },
+    {
+     "trend": "IU has covered the 1st half spread",
+     "season_record": "6-4",
+     "season_pct": "60%"
+    }
+   ],
+   "streaks": [
+    "Iowa have failed to cover the 1st half spread 3 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "IU": {
+       "open": 116,
+       "now": 116,
+       "best_book": "FanDuel"
+      },
+      "IOWA": {
+       "open": -135,
+       "now": -135,
+       "best_book": "Caesars"
+      }
+     },
+     "spread": {
+      "IU": {
+       "open": 1.5,
+       "now": 1.5,
+       "price": -115,
+       "best_book": "Caesars"
+      },
+      "IOWA": {
+       "open": -1.5,
+       "now": -1.5,
+       "price": -105,
+       "best_book": "Caesars"
+      }
+     },
+     "total": {
+      "open": 65.5,
+      "now": 65.5,
+      "over": -110,
+      "under": 100,
+      "best_book_over": "DraftKings"
+     }
+    }
+   },
+   "headline_trend": {
+    "trend": "IU has covered the 1st half spread",
+    "card": "IU COVERED 1H SPREAD · 6 OF 10"
+   }
+  },
+  {
+   "id": "401919832",
+   "matchup": "Mercyhurst at Coppin State",
+   "away": {
+    "code": "MERC",
+    "name": "Mercyhurst"
+   },
+   "home": {
+    "code": "COPP",
+    "name": "Coppin State"
+   },
+   "start": "7:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Back small underdogs (Game Spread)",
+     "season_record": "200-156",
+     "season_pct": "56%"
+    },
+    {
+     "trend": "Fade small favorites (Game Spread)",
+     "season_record": "166-132",
+     "season_pct": "56%"
+    },
+    {
+     "trend": "Over: home underdog games (1H O/U)",
+     "season_record": "174-153",
+     "season_pct": "53%"
+    }
+   ],
+   "streaks": [
+    "Coppin State have covered the 1st half spread 3 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "MERC": {
+       "open": -120,
+       "now": -115,
+       "best_book": "Caesars"
+      },
+      "COPP": {
+       "open": 100,
+       "now": -102,
+       "best_book": "FanDuel"
+      }
+     },
+     "spread": {
+      "MERC": {
+       "open": -0.5,
+       "now": -0.5,
+       "price": 100,
+       "best_book": "Caesars"
+      },
+      "COPP": {
+       "open": 0.5,
+       "now": 0.5,
+       "price": -112,
+       "best_book": "FanDuel"
+      }
+     },
+     "total": {
+      "open": 59.5,
+      "now": 59.5,
+      "over": -115,
+      "under": -105,
+      "best_book_over": "DraftKings"
+     }
+    }
+   }
+  },
+  {
+   "id": "401920871",
+   "matchup": "NJIT at Seton Hall",
+   "away": {
+    "code": "NJIT",
+    "name": "NJIT"
+   },
+   "home": {
+    "code": "HALL",
+    "name": "Seton Hall"
+   },
+   "start": "7:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [],
+   "streaks": [],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "NJIT": {
+       "open": 1550,
+       "now": 1700,
+       "best_book": "Fanatics"
+      },
+      "HALL": {
+       "open": -3000,
+       "now": -3500,
+       "best_book": "DraftKings"
+      }
+     },
+     "spread": {
+      "NJIT": {
+       "open": 15.5,
+       "now": 15.5,
+       "price": -118,
+       "best_book": "FanDuel"
+      },
+      "HALL": {
+       "open": -15.5,
+       "now": -15.5,
+       "price": -105,
+       "best_book": "DraftKings"
+      }
+     },
+     "total": {
+      "open": 64.5,
+      "now": 64.5,
+      "over": -110,
+      "under": -110,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401920204",
+   "matchup": "North Carolina Central at VCU",
+   "away": {
+    "code": "NCCU",
+    "name": "North Carolina Central"
+   },
+   "home": {
+    "code": "VCU",
+    "name": "VCU"
+   },
+   "start": "7:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [],
+   "streaks": [
+    "North Carolina Central have failed to cover the 1st half spread 3 straight",
+    "VCU 1st halves have gone Over 5 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "NCCU": {
+       "open": 2500,
+       "now": 2500,
+       "best_book": "FanDuel"
+      },
+      "VCU": {
+       "open": -10000,
+       "now": -10000,
+       "best_book": "FanDuel"
+      }
+     },
+     "spread": {
+      "NCCU": {
+       "open": 17.5,
+       "now": 17.5,
+       "price": -112,
+       "best_book": "FanDuel"
+      },
+      "VCU": {
+       "open": -17.5,
+       "now": -17.5,
+       "price": -112,
+       "best_book": "FanDuel"
+      }
+     },
+     "total": {
+      "open": 66.5,
+      "now": 66.5,
+      "over": -118,
+      "under": -108,
+      "best_book_over": "FanDuel"
+     }
+    }
+   }
+  },
+  {
+   "id": "401921188",
+   "matchup": "Pennsylvania at Lafayette",
+   "away": {
+    "code": "PENN",
+    "name": "Pennsylvania"
+   },
+   "home": {
+    "code": "LAF",
+    "name": "Lafayette"
+   },
+   "start": "7:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Over: home underdog games (1H O/U)",
+     "season_record": "174-153",
+     "season_pct": "53%"
+    }
+   ],
+   "streaks": [
+    "Lafayette 1st halves have gone Over 3 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "PENN": {
+       "open": -145,
+       "now": -160,
+       "best_book": "Caesars"
+      },
+      "LAF": {
+       "open": 140,
+       "now": 136,
+       "best_book": "FanDuel"
+      }
+     },
+     "spread": {
+      "PENN": {
+       "open": -2.5,
+       "now": -2.5,
+       "price": 100,
+       "best_book": "Caesars"
+      },
+      "LAF": {
+       "open": 2.5,
+       "now": 2.5,
+       "price": -120,
+       "best_book": "FanDuel"
+      }
+     },
+     "total": {
+      "open": 70.5,
+      "now": 70.5,
+      "over": -110,
+      "under": -110,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401917562",
+   "matchup": "Florida Gulf Coast at Loyola Marymount",
+   "away": {
+    "code": "FGCU",
+    "name": "Florida Gulf Coast"
+   },
+   "home": {
+    "code": "LMU",
+    "name": "Loyola Marymount"
+   },
+   "start": "7:30 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [],
+   "streaks": [
+    "Florida Gulf Coast have covered the 1st half spread 3 straight",
+    "Loyola Marymount 1st halves have gone Under 3 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "FGCU": {
+       "open": 215,
+       "now": 205,
+       "best_book": "FanDuel"
+      },
+      "LMU": {
+       "open": -250,
+       "now": -240,
+       "best_book": "Caesars"
+      }
+     },
+     "spread": {
+      "FGCU": {
+       "open": 4.5,
+       "now": 4.5,
+       "price": -115,
+       "best_book": "Caesars"
+      },
+      "LMU": {
+       "open": -4.5,
+       "now": -4.5,
+       "price": -105,
+       "best_book": "Caesars"
+      }
+     },
+     "total": {
+      "open": 69.5,
+      "now": 68.5,
+      "over": -110,
+      "under": -110,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401924994",
+   "matchup": "Incarnate Word at McNeese",
+   "away": {
+    "code": "UIW",
+    "name": "Incarnate Word"
+   },
+   "home": {
+    "code": "MCNS",
+    "name": "McNeese"
+   },
+   "start": "7:30 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Over: conference games (Game O/U)",
+     "season_record": "50-37",
+     "season_pct": "57%"
+    },
+    {
+     "trend": "Over: conference games (2H O/U)",
+     "season_record": "49-38",
+     "season_pct": "56%"
+    }
+   ],
+   "streaks": [],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "UIW": {
+       "open": 575,
+       "now": 550,
+       "best_book": "Fanatics"
+      },
+      "MCNS": {
+       "open": -1000,
+       "now": -950,
+       "best_book": "Fanatics"
+      }
+     },
+     "spread": {
+      "UIW": {
+       "open": 11.5,
+       "now": 10.5,
+       "price": -110,
+       "best_book": "Fanatics"
+      },
+      "MCNS": {
+       "open": -11.5,
+       "now": -10.5,
+       "price": -110,
+       "best_book": "Fanatics"
+      }
+     },
+     "total": {
+      "open": 67.5,
+      "now": 67.5,
+      "over": -110,
+      "under": -110,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401925052",
+   "matchup": "Texas A&M-Corpus Christi at LSU New Orleans",
+   "away": {
+    "code": "AMCC",
+    "name": "Texas A&M-Corpus Christi"
+   },
+   "home": {
+    "code": "NOLA",
+    "name": "LSU New Orleans"
+   },
+   "start": "7:30 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Over: conference games (Game O/U)",
+     "season_record": "50-37",
+     "season_pct": "57%"
+    },
+    {
+     "trend": "Over: conference games (2H O/U)",
+     "season_record": "49-38",
+     "season_pct": "56%"
+    },
+    {
+     "trend": "Back small underdogs (Game Spread)",
+     "season_record": "200-156",
+     "season_pct": "56%"
+    },
+    {
+     "trend": "Over: home underdog games (1H O/U)",
+     "season_record": "174-153",
+     "season_pct": "53%"
+    }
+   ],
+   "streaks": [
+    "LSU New Orleans 1st halves have gone Over 3 straight",
+    "Texas A&M-Corpus Christi have covered the 1st half spread 3 straight",
+    "LSU New Orleans have failed to cover the 1st half spread 3 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "AMCC": {
+       "open": -140,
+       "now": -150,
+       "best_book": "FanDuel"
+      },
+      "NOLA": {
+       "open": 124,
+       "now": 124,
+       "best_book": "DraftKings"
+      }
+     },
+     "spread": {
+      "AMCC": {
+       "open": -1.5,
+       "now": -1.5,
+       "price": -112,
+       "best_book": "FanDuel"
+      },
+      "NOLA": {
+       "open": 1.5,
+       "now": 1.5,
+       "price": -105,
+       "best_book": "Fanatics"
+      }
+     },
+     "total": {
+      "open": 68.5,
+      "now": 68.5,
+      "over": -110,
+      "under": -110,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401918458",
+   "matchup": "William & Mary at Ole Miss",
+   "away": {
+    "code": "WM",
+    "name": "William & Mary"
+   },
+   "home": {
+    "code": "MISS",
+    "name": "Ole Miss"
+   },
+   "start": "8:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [],
+   "streaks": [],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "WM": {
+       "open": 980,
+       "now": 1100,
+       "best_book": "Fanatics"
+      },
+      "MISS": {
+       "open": -1400,
+       "now": -1450,
+       "best_book": "DraftKings"
+      }
+     },
+     "spread": {
+      "WM": {
+       "open": 12.5,
+       "now": 12.5,
+       "price": -105,
+       "best_book": "Fanatics"
+      },
+      "MISS": {
+       "open": -12.5,
+       "now": -12.5,
+       "price": -110,
+       "best_book": "FanDuel"
+      }
+     },
+     "total": {
+      "open": 75.5,
+      "now": 74.5,
+      "over": -110,
+      "under": -110,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401906810",
+   "matchup": "Alabama State at Oklahoma",
+   "away": {
+    "code": "ALST",
+    "name": "Alabama State"
+   },
+   "home": {
+    "code": "OU",
+    "name": "Oklahoma"
+   },
+   "start": "9:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [],
+   "streaks": [
+    "Oklahoma have failed to cover the 1st half spread 8 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "ALST": {
+       "open": 1500,
+       "now": 1300,
+       "best_book": "FanDuel"
+      },
+      "OU": {
+       "open": -2500,
+       "now": -2500,
+       "best_book": "DraftKings"
+      }
+     },
+     "spread": {
+      "ALST": {
+       "open": 14.5,
+       "now": 14.5,
+       "price": -110,
+       "best_book": "FanDuel"
+      },
+      "OU": {
+       "open": -14.5,
+       "now": -14.5,
+       "price": -105,
+       "best_book": "Caesars"
+      }
+     },
+     "total": {
+      "open": 67.5,
+      "now": 67.5,
+      "over": -105,
+      "under": -115,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  }
+ ],
+ "trends_page": "/college-basketball/trends/",
+ "teams": {
+  "AAMU": {
+   "name": "Alabama A&M",
+   "rates": []
+  },
+  "ALST": {
+   "name": "Alabama State",
+   "rates": []
+  },
+  "COPP": {
+   "name": "Coppin State",
+   "rates": [
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "4-6",
+      "pct": "40%",
+      "games": 10
+     }
+    }
+   ]
+  },
+  "ETAM": {
+   "name": "East Texas A&M",
+   "rates": []
+  },
+  "FDU": {
+   "name": "Fairleigh Dickinson",
+   "rates": []
+  },
+  "FGCU": {
+   "name": "Florida Gulf Coast",
+   "rates": []
+  },
+  "FORD": {
+   "name": "Fordham",
+   "rates": [
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "7-3",
+      "pct": "70%",
+      "games": 10
+     }
+    }
+   ]
+  },
+  "HCU": {
+   "name": "Houston Christian",
+   "rates": []
+  },
+  "UIW": {
+   "name": "Incarnate Word",
+   "rates": []
+  },
+  "IU": {
+   "name": "Indiana",
+   "rates": [
+    {
+     "rate": "covered the 1H spread",
+     "this season": {
+      "record": "6-4",
+      "pct": "60%",
+      "games": 10
+     },
+     "at home": {
+      "record": "6-4",
+      "pct": "60%",
+      "games": 10
+     },
+     "as favorites": {
+      "record": "6-4",
+      "pct": "60%",
+      "games": 10
+     }
+    },
+    {
+     "rate": "went Over the 1H total",
+     "this season": {
+      "record": "5-5",
+      "pct": "50%",
+      "games": 10
+     },
+     "at home": {
+      "record": "5-5",
+      "pct": "50%",
+      "games": 10
+     },
+     "as favorites": {
+      "record": "5-5",
+      "pct": "50%",
+      "games": 10
+     }
+    }
+   ]
+  },
+  "IOWA": {
+   "name": "Iowa",
+   "rates": []
+  },
+  "LAF": {
+   "name": "Lafayette",
+   "rates": [
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "6-5",
+      "pct": "55%",
+      "games": 11
+     }
+    }
+   ]
+  },
+  "LAM": {
+   "name": "Lamar",
+   "rates": []
+  },
+  "LMU": {
+   "name": "Loyola Marymount",
+   "rates": []
+  },
+  "NOLA": {
+   "name": "LSU New Orleans",
+   "rates": []
+  },
+  "MCNS": {
+   "name": "McNeese",
+   "rates": []
+  },
+  "MERC": {
+   "name": "Mercyhurst",
+   "rates": [
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "3-8",
+      "pct": "27%",
+      "games": 11
+     }
+    }
+   ]
+  },
+  "MSST": {
+   "name": "Mississippi State",
+   "rates": []
+  },
+  "NJIT": {
+   "name": "NJIT",
+   "rates": [
+    {
+     "rate": "covered the 1H spread",
+     "this season": {
+      "record": "5-6",
+      "pct": "45%",
+      "games": 11
+     }
+    },
+    {
+     "rate": "went Over the 1H total",
+     "this season": {
+      "record": "5-6",
+      "pct": "45%",
+      "games": 11
+     }
+    },
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "3-8",
+      "pct": "27%",
+      "games": 11
+     }
+    }
+   ]
+  },
+  "NCCU": {
+   "name": "North Carolina Central",
+   "rates": [
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "3-7",
+      "pct": "30%",
+      "games": 10
+     }
+    }
+   ]
+  },
+  "OU": {
+   "name": "Oklahoma",
+   "rates": []
+  },
+  "MISS": {
+   "name": "Ole Miss",
+   "rates": []
+  },
+  "PENN": {
+   "name": "Pennsylvania",
+   "rates": [
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "7-4",
+      "pct": "64%",
+      "games": 11
+     }
+    }
+   ]
+  },
+  "SELA": {
+   "name": "SE Louisiana",
+   "rates": []
+  },
+  "HALL": {
+   "name": "Seton Hall",
+   "rates": []
+  },
+  "AMCC": {
+   "name": "Texas A&M-Corpus Christi",
+   "rates": []
+  },
+  "VCU": {
+   "name": "VCU",
+   "rates": []
+  },
+  "WM": {
+   "name": "William & Mary",
+   "rates": [
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "7-3",
+      "pct": "70%",
+      "games": 10
+     }
+    }
+   ]
+  }
+ },
+ "league_trends": [
+  {
+   "trend": "Fade teams off a blowout",
+   "market": "Game ML",
+   "record": "430-266",
+   "pct": "62%",
+   "games": 696,
+   "fits_tonight": [
+    "Mercyhurst at Coppin State",
+    "Houston Christian at SE Louisiana"
+   ]
+  },
+  {
+   "trend": "Over: conference games",
+   "market": "Game O/U",
+   "record": "50-37",
+   "pct": "57%",
+   "games": 87,
+   "fits_tonight": [
+    "Houston Christian at SE Louisiana",
+    "East Texas A&M at Lamar",
+    "Indiana at Iowa",
+    "Incarnate Word at McNeese",
+    "Texas A&M-Corpus Christi at LSU New Orleans"
+   ]
+  },
+  {
+   "trend": "Over: conference games",
+   "market": "2H O/U",
+   "record": "49-38",
+   "pct": "56%",
+   "games": 87,
+   "fits_tonight": [
+    "Houston Christian at SE Louisiana",
+    "East Texas A&M at Lamar",
+    "Indiana at Iowa",
+    "Incarnate Word at McNeese",
+    "Texas A&M-Corpus Christi at LSU New Orleans"
+   ]
+  },
+  {
+   "trend": "Fade teams off a loss",
+   "market": "Game ML",
+   "record": "503-368",
+   "pct": "58%",
+   "games": 871,
+   "fits_tonight": [
+    "Mercyhurst at Coppin State",
+    "North Carolina Central at VCU",
+    "Houston Christian at SE Louisiana",
+    "Pennsylvania at Lafayette",
+    "Incarnate Word at McNeese",
+    "Texas A&M-Corpus Christi at LSU New Orleans",
+    "Alabama State at Oklahoma"
+   ]
+  },
+  {
+   "trend": "Back small underdogs",
+   "market": "Game Spread",
+   "record": "200-156",
+   "pct": "56%",
+   "games": 356,
+   "fits_tonight": [
+    "Mercyhurst at Coppin State",
+    "Houston Christian at SE Louisiana",
+    "Indiana at Iowa",
+    "Texas A&M-Corpus Christi at LSU New Orleans"
+   ]
+  },
+  {
+   "trend": "Fade small favorites",
+   "market": "Game Spread",
+   "record": "166-132",
+   "pct": "56%",
+   "games": 298,
+   "fits_tonight": [
+    "Mercyhurst at Coppin State",
+    "Houston Christian at SE Louisiana",
+    "Indiana at Iowa"
+   ]
+  },
+  {
+   "trend": "Over: home underdog games",
+   "market": "1H O/U",
+   "record": "174-153",
+   "pct": "53%",
+   "games": 327,
+   "fits_tonight": [
+    "Mercyhurst at Coppin State",
+    "Houston Christian at SE Louisiana",
+    "Pennsylvania at Lafayette",
+    "Texas A&M-Corpus Christi at LSU New Orleans"
+   ]
+  }
+ ],
+ "edge_plays": [],
+ "boxes": {
+  "stat_of_night": {
+   "sport": "ncaab",
+   "number": "73%",
+   "line": "MERC lost the 1H · 8-3",
+   "text": "The Mercyhurst lost the 1H in 8 of 11 games this season."
+  },
+  "league_trend": {
+   "sport": "ncaab",
+   "number": "62%",
+   "line": "Fade teams off a blowout · Game ML · 430-266",
+   "text": "Fade teams off a blowout 430-266 this season; tonight it fits Mercyhurst at Coppin State and 1 more game.",
+   "id": "off_loss3:game:ml:fade"
+  }
+ }
+}

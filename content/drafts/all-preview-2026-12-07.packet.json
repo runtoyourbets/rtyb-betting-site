@@ -1,0 +1,4885 @@
+{
+ "sport": "NBA, NHL, NFL and NCAAB",
+ "segments": "first period, first quarter and first half",
+ "date": "2026-12-07",
+ "lead_game": "NHL: Washington Capitals at Vancouver Canucks",
+ "matchup_of_the_day": "NFL: Dallas Cowboys at Seattle Seahawks",
+ "sports": {
+  "NBA": {
+   "sport": "NBA",
+   "segments": "1st quarter and 1st half",
+   "date": "2026-12-07",
+   "games_on_the_slate": 4,
+   "games": [
+    {
+     "id": "401937103",
+     "matchup": "Miami Heat at Indiana Pacers",
+     "away": {
+      "code": "MIA",
+      "name": "Miami Heat"
+     },
+     "home": {
+      "code": "IND",
+      "name": "Indiana Pacers"
+     },
+     "start": "7:00 PM ET",
+     "matchup_of_the_day": false,
+     "lead_game": false,
+     "trends": [
+      {
+       "trend": "Back home underdogs (1Q Spread)",
+       "season_record": "76-57",
+       "season_pct": "57%"
+      },
+      {
+       "trend": "Back rested teams (2H ML)",
+       "season_record": "83-63",
+       "season_pct": "57%"
+      },
+      {
+       "trend": "Over: rest edge games (Game O/U)",
+       "season_record": "80-71",
+       "season_pct": "53%"
+      },
+      {
+       "trend": "Back road underdogs (Game Spread)",
+       "season_record": "113-90",
+       "season_pct": "56%"
+      },
+      {
+       "trend": "Back tired teams (1H Spread)",
+       "season_record": "84-67",
+       "season_pct": "56%"
+      },
+      {
+       "trend": "Back road underdogs (1H Spread)",
+       "season_record": "112-91",
+       "season_pct": "55%"
+      },
+      {
+       "trend": "MIA has covered the 1st quarter spread",
+       "season_record": "14-7",
+       "season_pct": "67%"
+      },
+      {
+       "trend": "MIA has won the 1st quarter",
+       "season_record": "15-6",
+       "season_pct": "71%"
+      }
+     ],
+     "streaks": [
+      "Heat have won the 1st quarter 8 straight",
+      "Heat have failed to cover the 1st half spread 3 straight",
+      "Heat 1st halves have gone Under 5 straight"
+     ],
+     "lines": {
+      "1Q": {
+       "moneyline": {
+        "MIA": {
+         "open": -110,
+         "now": -110,
+         "best_book": "BetMGM"
+        },
+        "IND": {
+         "open": -105,
+         "now": -105,
+         "best_book": "Hard Rock Bet"
+        }
+       },
+       "spread": {
+        "MIA": {
+         "open": -0.5,
+         "now": -0.5,
+         "price": 100,
+         "best_book": "BetMGM"
+        },
+        "IND": {
+         "open": 0.5,
+         "now": 0.5,
+         "price": -115,
+         "best_book": "Hard Rock Bet"
+        }
+       },
+       "total": {
+        "open": 61.5,
+        "now": 61.5,
+        "over": -118,
+        "under": 100,
+        "best_book_over": "BetMGM"
+       }
+      },
+      "1H": {
+       "moneyline": {
+        "MIA": {
+         "open": -102,
+         "now": -102,
+         "best_book": "BetMGM"
+        },
+        "IND": {
+         "open": -110,
+         "now": -110,
+         "best_book": "Hard Rock Bet"
+        }
+       },
+       "spread": {
+        "MIA": {
+         "open": 0.5,
+         "now": 0.5,
+         "price": -110,
+         "best_book": "BetMGM"
+        },
+        "IND": {
+         "open": -0.5,
+         "now": -0.5,
+         "price": -108,
+         "best_book": "FanDuel"
+        }
+       },
+       "total": {
+        "open": 122.5,
+        "now": 127.5,
+        "over": 180,
+        "under": -225,
+        "best_book_over": "Bally Bet"
+       }
+      }
+     }
+    },
+    {
+     "id": "401937104",
+     "matchup": "Charlotte Hornets at Toronto Raptors",
+     "away": {
+      "code": "CHA",
+      "name": "Charlotte Hornets"
+     },
+     "home": {
+      "code": "TOR",
+      "name": "Toronto Raptors"
+     },
+     "start": "7:30 PM ET",
+     "matchup_of_the_day": false,
+     "lead_game": false,
+     "trends": [
+      {
+       "trend": "Fade teams off a blowout (Game ML)",
+       "season_record": "78-45",
+       "season_pct": "63%"
+      },
+      {
+       "trend": "Fade teams off a blowout (1H ML)",
+       "season_record": "71-49",
+       "season_pct": "59%"
+      },
+      {
+       "trend": "Fade teams off a blowout (2H ML)",
+       "season_record": "69-48",
+       "season_pct": "59%"
+      },
+      {
+       "trend": "Fade big favorites (1Q Spread)",
+       "season_record": "100-70",
+       "season_pct": "59%"
+      },
+      {
+       "trend": "Back small underdogs (1Q Spread)",
+       "season_record": "103-80",
+       "season_pct": "56%"
+      },
+      {
+       "trend": "CHA has covered the 1st quarter spread",
+       "season_record": "13-7",
+       "season_pct": "65%"
+      },
+      {
+       "trend": "Back road underdogs (Game Spread)",
+       "season_record": "113-90",
+       "season_pct": "56%"
+      },
+      {
+       "trend": "Back road underdogs (1H Spread)",
+       "season_record": "112-91",
+       "season_pct": "55%"
+      },
+      {
+       "trend": "CHA has covered the 1st half spread",
+       "season_record": "12-8",
+       "season_pct": "60%"
+      },
+      {
+       "trend": "CHA has gone Under the 1st quarter total",
+       "season_record": "12-8",
+       "season_pct": "60%"
+      },
+      {
+       "trend": "CHA has won the 1st quarter",
+       "season_record": "12-8",
+       "season_pct": "60%"
+      }
+     ],
+     "streaks": [
+      "Raptors 1st quarters have gone Over 5 straight",
+      "Raptors have covered the 1st half spread 4 straight"
+     ],
+     "lines": {
+      "1Q": {
+       "moneyline": {
+        "CHA": {
+         "open": 135,
+         "now": 140,
+         "best_book": "Hard Rock Bet"
+        },
+        "TOR": {
+         "open": -160,
+         "now": -159,
+         "best_book": "Bally Bet"
+        }
+       },
+       "spread": {
+        "CHA": {
+         "open": 1.5,
+         "now": 1.5,
+         "price": 100,
+         "best_book": "BetMGM"
+        },
+        "TOR": {
+         "open": -1.5,
+         "now": -1.5,
+         "price": -118,
+         "best_book": "BetMGM"
+        }
+       },
+       "total": {
+        "open": 54.5,
+        "now": 55.5,
+        "over": 100,
+        "under": -118,
+        "best_book_over": "BetMGM"
+       }
+      },
+      "1H": {
+       "moneyline": {
+        "CHA": {
+         "open": 155,
+         "now": 155,
+         "best_book": "Hard Rock Bet"
+        },
+        "TOR": {
+         "open": -180,
+         "now": -180,
+         "best_book": "Caesars"
+        }
+       },
+       "spread": {
+        "CHA": {
+         "open": 3.5,
+         "now": 3.5,
+         "price": -112,
+         "best_book": "FanDuel"
+        },
+        "TOR": {
+         "open": -3.5,
+         "now": -3.5,
+         "price": -105,
+         "best_book": "Caesars"
+        }
+       },
+       "total": {
+        "open": 108.5,
+        "now": 108.5,
+        "over": -110,
+        "under": -105,
+        "best_book_over": "Caesars"
+       }
+      }
+     }
+    },
+    {
+     "id": "401937105",
+     "matchup": "Brooklyn Nets at Chicago Bulls",
+     "away": {
+      "code": "BKN",
+      "name": "Brooklyn Nets"
+     },
+     "home": {
+      "code": "CHI",
+      "name": "Chicago Bulls"
+     },
+     "start": "8:00 PM ET",
+     "matchup_of_the_day": false,
+     "lead_game": false,
+     "trends": [
+      {
+       "trend": "Fade teams off a loss (Game ML)",
+       "season_record": "106-46",
+       "season_pct": "70%"
+      },
+      {
+       "trend": "Fade teams off a blowout (Game ML)",
+       "season_record": "78-45",
+       "season_pct": "63%"
+      },
+      {
+       "trend": "Fade teams off a loss (2H ML)",
+       "season_record": "93-53",
+       "season_pct": "64%"
+      },
+      {
+       "trend": "Fade teams off a blowout (2H ML)",
+       "season_record": "69-48",
+       "season_pct": "59%"
+      },
+      {
+       "trend": "Back rested teams (2H ML)",
+       "season_record": "83-63",
+       "season_pct": "57%"
+      },
+      {
+       "trend": "Fade small underdogs (1H ML)",
+       "season_record": "81-55",
+       "season_pct": "60%"
+      },
+      {
+       "trend": "Back small favorites (1H ML)",
+       "season_record": "48-34",
+       "season_pct": "59%"
+      },
+      {
+       "trend": "BKN has lost the 1st half",
+       "season_record": "8-13",
+       "season_pct": "38%"
+      },
+      {
+       "trend": "Fade teams off a blowout (1H ML)",
+       "season_record": "71-49",
+       "season_pct": "59%"
+      },
+      {
+       "trend": "CHI has lost the 1st half",
+       "season_record": "8-13",
+       "season_pct": "38%"
+      },
+      {
+       "trend": "Over: rest edge games (Game O/U)",
+       "season_record": "80-71",
+       "season_pct": "53%"
+      },
+      {
+       "trend": "Back small underdogs (1Q Spread)",
+       "season_record": "103-80",
+       "season_pct": "56%"
+      },
+      {
+       "trend": "Back road underdogs (Game Spread)",
+       "season_record": "113-90",
+       "season_pct": "56%"
+      },
+      {
+       "trend": "Back tired teams (1H Spread)",
+       "season_record": "84-67",
+       "season_pct": "56%"
+      },
+      {
+       "trend": "Fade teams off a loss (2H Spread)",
+       "season_record": "84-68",
+       "season_pct": "55%"
+      },
+      {
+       "trend": "Back road underdogs (1H Spread)",
+       "season_record": "112-91",
+       "season_pct": "55%"
+      },
+      {
+       "trend": "CHI has gone Under the 1st quarter total",
+       "season_record": "13-8",
+       "season_pct": "62%"
+      },
+      {
+       "trend": "CHI has lost the 1st quarter",
+       "season_record": "7-14",
+       "season_pct": "33%"
+      },
+      {
+       "trend": "BKN has gone Over the 1st half total",
+       "season_record": "15-6",
+       "season_pct": "71%"
+      }
+     ],
+     "streaks": [
+      "Nets have won the 1st half 3 straight",
+      "Bulls have lost the 1st half 4 straight",
+      "Nets have covered the 1st half spread 3 straight",
+      "Bulls have failed to cover the 1st half spread 4 straight",
+      "Nets 1st halves have gone Over 4 straight"
+     ],
+     "lines": {
+      "1Q": {
+       "moneyline": {
+        "BKN": {
+         "open": 107,
+         "now": 110,
+         "best_book": "Bally Bet"
+        },
+        "CHI": {
+         "open": -125,
+         "now": -125,
+         "best_book": "Hard Rock Bet"
+        }
+       },
+       "spread": {
+        "BKN": {
+         "open": 0.5,
+         "now": 0.5,
+         "price": -105,
+         "best_book": "Fanatics"
+        },
+        "CHI": {
+         "open": -0.5,
+         "now": -0.5,
+         "price": -115,
+         "best_book": "FanDuel"
+        }
+       },
+       "total": {
+        "open": 59.5,
+        "now": 60.5,
+        "over": -104,
+        "under": -122,
+        "best_book_over": "FanDuel"
+       }
+      },
+      "1H": {
+       "moneyline": {
+        "BKN": {
+         "open": 117,
+         "now": 120,
+         "best_book": "BetRivers"
+        },
+        "CHI": {
+         "open": -140,
+         "now": -135,
+         "best_book": "Hard Rock Bet"
+        }
+       },
+       "spread": {
+        "BKN": {
+         "open": 1.5,
+         "now": 1.5,
+         "price": -108,
+         "best_book": "BetRivers"
+        },
+        "CHI": {
+         "open": -1.5,
+         "now": -1.5,
+         "price": -108,
+         "best_book": "FanDuel"
+        }
+       },
+       "total": {
+        "open": 118.5,
+        "now": 118.5,
+        "over": -110,
+        "under": -110,
+        "best_book_over": "FanDuel"
+       }
+      }
+     }
+    },
+    {
+     "id": "401937106",
+     "matchup": "Golden State Warriors at New Orleans Pelicans",
+     "away": {
+      "code": "GS",
+      "name": "Golden State Warriors"
+     },
+     "home": {
+      "code": "NO",
+      "name": "New Orleans Pelicans"
+     },
+     "start": "8:00 PM ET",
+     "matchup_of_the_day": false,
+     "lead_game": false,
+     "trends": [
+      {
+       "trend": "Back road favorites (Game ML)",
+       "season_record": "91-42",
+       "season_pct": "68%"
+      },
+      {
+       "trend": "Back road favorites (1H ML)",
+       "season_record": "86-43",
+       "season_pct": "67%"
+      },
+      {
+       "trend": "Fade small underdogs (1H ML)",
+       "season_record": "81-55",
+       "season_pct": "60%"
+      },
+      {
+       "trend": "Back small favorites (1H ML)",
+       "season_record": "48-34",
+       "season_pct": "59%"
+      },
+      {
+       "trend": "Back road favorites (1H Spread)",
+       "season_record": "77-56",
+       "season_pct": "58%"
+      },
+      {
+       "trend": "Back home underdogs (1Q Spread)",
+       "season_record": "76-57",
+       "season_pct": "57%"
+      },
+      {
+       "trend": "Back small underdogs (1Q Spread)",
+       "season_record": "103-80",
+       "season_pct": "56%"
+      },
+      {
+       "trend": "Back rested teams (2H ML)",
+       "season_record": "83-63",
+       "season_pct": "57%"
+      },
+      {
+       "trend": "Over: rest edge games (Game O/U)",
+       "season_record": "80-71",
+       "season_pct": "53%"
+      },
+      {
+       "trend": "Back tired teams (1H Spread)",
+       "season_record": "84-67",
+       "season_pct": "56%"
+      },
+      {
+       "trend": "GS has lost the 1st quarter",
+       "season_record": "8-13",
+       "season_pct": "38%"
+      }
+     ],
+     "streaks": [
+      "Pelicans have covered the 1st quarter spread 9 straight",
+      "Pelicans have covered the 1st half spread 4 straight",
+      "Warriors 1st halves have gone Over 4 straight",
+      "Pelicans have won the 1st half 4 straight"
+     ],
+     "lines": {
+      "1Q": {
+       "moneyline": {
+        "GS": {
+         "open": -139,
+         "now": -132,
+         "best_book": "Bally Bet"
+        },
+        "NO": {
+         "open": 120,
+         "now": 120,
+         "best_book": "Hard Rock Bet"
+        }
+       },
+       "spread": {
+        "GS": {
+         "open": -1.5,
+         "now": -1.5,
+         "price": -104,
+         "best_book": "FanDuel"
+        },
+        "NO": {
+         "open": 1.5,
+         "now": 1.5,
+         "price": -122,
+         "best_book": "FanDuel"
+        }
+       },
+       "total": {
+        "open": 56.5,
+        "now": 56.5,
+        "over": -115,
+        "under": -110,
+        "best_book_over": "FanDuel"
+       }
+      },
+      "1H": {
+       "moneyline": {
+        "GS": {
+         "open": -135,
+         "now": -135,
+         "best_book": "Caesars"
+        },
+        "NO": {
+         "open": 126,
+         "now": 125,
+         "best_book": "Hard Rock Bet"
+        }
+       },
+       "spread": {
+        "GS": {
+         "open": -1.5,
+         "now": -1.5,
+         "price": -110,
+         "best_book": "Caesars"
+        },
+        "NO": {
+         "open": 1.5,
+         "now": 1.5,
+         "price": -106,
+         "best_book": "FanDuel"
+        }
+       },
+       "total": {
+        "open": 111.5,
+        "now": 111.5,
+        "over": -110,
+        "under": -106,
+        "best_book_over": "Caesars"
+       }
+      }
+     }
+    }
+   ],
+   "trends_page": "/nba/trends/",
+   "teams": {
+    "BKN": {
+     "name": "Brooklyn Nets",
+     "rates": [
+      {
+       "rate": "covered the 1Q spread",
+       "this season": {
+        "record": "9-12",
+        "pct": "43%",
+        "games": 21
+       },
+       "as underdogs": {
+        "record": "9-11",
+        "pct": "45%",
+        "games": 20
+       },
+       "on the road": {
+        "record": "6-7",
+        "pct": "46%",
+        "games": 13
+       }
+      },
+      {
+       "rate": "went Over the 1Q total",
+       "this season": {
+        "record": "11-10",
+        "pct": "52%",
+        "games": 21
+       },
+       "as underdogs": {
+        "record": "11-9",
+        "pct": "55%",
+        "games": 20
+       },
+       "on the road": {
+        "record": "8-5",
+        "pct": "62%",
+        "games": 13
+       }
+      },
+      {
+       "rate": "won the 1Q",
+       "this season": {
+        "record": "9-12",
+        "pct": "43%",
+        "games": 21
+       },
+       "as underdogs": {
+        "record": "9-11",
+        "pct": "45%",
+        "games": 20
+       },
+       "on the road": {
+        "record": "6-7",
+        "pct": "46%",
+        "games": 13
+       }
+      },
+      {
+       "rate": "covered the 1H spread",
+       "this season": {
+        "record": "10-11",
+        "pct": "48%",
+        "games": 21
+       },
+       "as underdogs": {
+        "record": "10-10",
+        "pct": "50%",
+        "games": 20
+       },
+       "on the road": {
+        "record": "8-5",
+        "pct": "62%",
+        "games": 13
+       }
+      },
+      {
+       "rate": "went Over the 1H total",
+       "this season": {
+        "record": "15-6",
+        "pct": "71%",
+        "games": 21
+       },
+       "as underdogs": {
+        "record": "14-6",
+        "pct": "70%",
+        "games": 20
+       },
+       "on the road": {
+        "record": "9-4",
+        "pct": "69%",
+        "games": 13
+       }
+      },
+      {
+       "rate": "won the 1H",
+       "this season": {
+        "record": "8-13",
+        "pct": "38%",
+        "games": 21
+       },
+       "as underdogs": {
+        "record": "8-12",
+        "pct": "40%",
+        "games": 20
+       },
+       "on the road": {
+        "record": "7-6",
+        "pct": "54%",
+        "games": 13
+       }
+      }
+     ]
+    },
+    "CHA": {
+     "name": "Charlotte Hornets",
+     "rates": [
+      {
+       "rate": "covered the 1Q spread",
+       "this season": {
+        "record": "13-7",
+        "pct": "65%",
+        "games": 20
+       },
+       "at home": {
+        "record": "6-5",
+        "pct": "55%",
+        "games": 11
+       },
+       "as underdogs": {
+        "record": "9-5",
+        "pct": "64%",
+        "games": 14
+       }
+      },
+      {
+       "rate": "went Over the 1Q total",
+       "this season": {
+        "record": "8-12",
+        "pct": "40%",
+        "games": 20
+       },
+       "at home": {
+        "record": "7-4",
+        "pct": "64%",
+        "games": 11
+       },
+       "as underdogs": {
+        "record": "6-8",
+        "pct": "43%",
+        "games": 14
+       }
+      },
+      {
+       "rate": "won the 1Q",
+       "this season": {
+        "record": "12-7",
+        "pct": "63%",
+        "games": 19
+       },
+       "at home": {
+        "record": "5-5",
+        "pct": "50%",
+        "games": 10
+       },
+       "as underdogs": {
+        "record": "8-5",
+        "pct": "62%",
+        "games": 13
+       }
+      },
+      {
+       "rate": "covered the 1H spread",
+       "this season": {
+        "record": "12-8",
+        "pct": "60%",
+        "games": 20
+       },
+       "at home": {
+        "record": "5-6",
+        "pct": "45%",
+        "games": 11
+       },
+       "as underdogs": {
+        "record": "7-7",
+        "pct": "50%",
+        "games": 14
+       }
+      },
+      {
+       "rate": "went Over the 1H total",
+       "this season": {
+        "record": "10-10",
+        "pct": "50%",
+        "games": 20
+       },
+       "at home": {
+        "record": "7-4",
+        "pct": "64%",
+        "games": 11
+       },
+       "as underdogs": {
+        "record": "7-7",
+        "pct": "50%",
+        "games": 14
+       }
+      },
+      {
+       "rate": "won the 1H",
+       "this season": {
+        "record": "11-9",
+        "pct": "55%",
+        "games": 20
+       },
+       "at home": {
+        "record": "5-6",
+        "pct": "45%",
+        "games": 11
+       },
+       "as underdogs": {
+        "record": "6-8",
+        "pct": "43%",
+        "games": 14
+       }
+      }
+     ]
+    },
+    "CHI": {
+     "name": "Chicago Bulls",
+     "rates": [
+      {
+       "rate": "covered the 1Q spread",
+       "this season": {
+        "record": "10-11",
+        "pct": "48%",
+        "games": 21
+       },
+       "on the road": {
+        "record": "3-7",
+        "pct": "30%",
+        "games": 10
+       },
+       "as underdogs": {
+        "record": "9-10",
+        "pct": "47%",
+        "games": 19
+       },
+       "at home": {
+        "record": "7-4",
+        "pct": "64%",
+        "games": 11
+       }
+      },
+      {
+       "rate": "went Over the 1Q total",
+       "this season": {
+        "record": "8-13",
+        "pct": "38%",
+        "games": 21
+       },
+       "on the road": {
+        "record": "3-7",
+        "pct": "30%",
+        "games": 10
+       },
+       "as underdogs": {
+        "record": "8-11",
+        "pct": "42%",
+        "games": 19
+       },
+       "at home": {
+        "record": "5-6",
+        "pct": "45%",
+        "games": 11
+       }
+      },
+      {
+       "rate": "won the 1Q",
+       "this season": {
+        "record": "7-14",
+        "pct": "33%",
+        "games": 21
+       },
+       "on the road": {
+        "record": "3-7",
+        "pct": "30%",
+        "games": 10
+       },
+       "as underdogs": {
+        "record": "6-13",
+        "pct": "32%",
+        "games": 19
+       },
+       "at home": {
+        "record": "4-7",
+        "pct": "36%",
+        "games": 11
+       }
+      },
+      {
+       "rate": "covered the 1H spread",
+       "this season": {
+        "record": "10-11",
+        "pct": "48%",
+        "games": 21
+       },
+       "on the road": {
+        "record": "3-7",
+        "pct": "30%",
+        "games": 10
+       },
+       "as underdogs": {
+        "record": "9-10",
+        "pct": "47%",
+        "games": 19
+       },
+       "at home": {
+        "record": "7-4",
+        "pct": "64%",
+        "games": 11
+       }
+      },
+      {
+       "rate": "went Over the 1H total",
+       "this season": {
+        "record": "11-10",
+        "pct": "52%",
+        "games": 21
+       },
+       "on the road": {
+        "record": "6-4",
+        "pct": "60%",
+        "games": 10
+       },
+       "as underdogs": {
+        "record": "10-9",
+        "pct": "53%",
+        "games": 19
+       },
+       "at home": {
+        "record": "5-6",
+        "pct": "45%",
+        "games": 11
+       }
+      },
+      {
+       "rate": "won the 1H",
+       "this season": {
+        "record": "8-13",
+        "pct": "38%",
+        "games": 21
+       },
+       "on the road": {
+        "record": "2-8",
+        "pct": "20%",
+        "games": 10
+       },
+       "as underdogs": {
+        "record": "7-12",
+        "pct": "37%",
+        "games": 19
+       },
+       "at home": {
+        "record": "6-5",
+        "pct": "55%",
+        "games": 11
+       }
+      }
+     ]
+    },
+    "GS": {
+     "name": "Golden State Warriors",
+     "rates": [
+      {
+       "rate": "covered the 1Q spread",
+       "this season": {
+        "record": "9-12",
+        "pct": "43%",
+        "games": 21
+       },
+       "on the road": {
+        "record": "3-7",
+        "pct": "30%",
+        "games": 10
+       },
+       "as underdogs": {
+        "record": "4-7",
+        "pct": "36%",
+        "games": 11
+       },
+       "at home": {
+        "record": "6-5",
+        "pct": "55%",
+        "games": 11
+       },
+       "as favorites": {
+        "record": "5-5",
+        "pct": "50%",
+        "games": 10
+       }
+      },
+      {
+       "rate": "went Over the 1Q total",
+       "this season": {
+        "record": "9-12",
+        "pct": "43%",
+        "games": 21
+       },
+       "on the road": {
+        "record": "5-5",
+        "pct": "50%",
+        "games": 10
+       },
+       "as underdogs": {
+        "record": "5-6",
+        "pct": "45%",
+        "games": 11
+       },
+       "at home": {
+        "record": "4-7",
+        "pct": "36%",
+        "games": 11
+       },
+       "as favorites": {
+        "record": "4-6",
+        "pct": "40%",
+        "games": 10
+       }
+      },
+      {
+       "rate": "won the 1Q",
+       "this season": {
+        "record": "8-13",
+        "pct": "38%",
+        "games": 21
+       },
+       "on the road": {
+        "record": "2-8",
+        "pct": "20%",
+        "games": 10
+       },
+       "as underdogs": {
+        "record": "3-8",
+        "pct": "27%",
+        "games": 11
+       },
+       "at home": {
+        "record": "6-5",
+        "pct": "55%",
+        "games": 11
+       },
+       "as favorites": {
+        "record": "5-5",
+        "pct": "50%",
+        "games": 10
+       }
+      },
+      {
+       "rate": "covered the 1H spread",
+       "this season": {
+        "record": "10-11",
+        "pct": "48%",
+        "games": 21
+       },
+       "on the road": {
+        "record": "3-7",
+        "pct": "30%",
+        "games": 10
+       },
+       "as underdogs": {
+        "record": "5-6",
+        "pct": "45%",
+        "games": 11
+       },
+       "at home": {
+        "record": "7-4",
+        "pct": "64%",
+        "games": 11
+       },
+       "as favorites": {
+        "record": "5-5",
+        "pct": "50%",
+        "games": 10
+       }
+      },
+      {
+       "rate": "went Over the 1H total",
+       "this season": {
+        "record": "10-11",
+        "pct": "48%",
+        "games": 21
+       },
+       "on the road": {
+        "record": "6-4",
+        "pct": "60%",
+        "games": 10
+       },
+       "as underdogs": {
+        "record": "6-5",
+        "pct": "55%",
+        "games": 11
+       },
+       "at home": {
+        "record": "4-7",
+        "pct": "36%",
+        "games": 11
+       },
+       "as favorites": {
+        "record": "4-6",
+        "pct": "40%",
+        "games": 10
+       }
+      },
+      {
+       "rate": "won the 1H",
+       "this season": {
+        "record": "8-11",
+        "pct": "42%",
+        "games": 19
+       },
+       "on the road": {
+        "record": "2-8",
+        "pct": "20%",
+        "games": 10
+       },
+       "as underdogs": {
+        "record": "3-7",
+        "pct": "30%",
+        "games": 10
+       }
+      }
+     ]
+    },
+    "IND": {
+     "name": "Indiana Pacers",
+     "rates": [
+      {
+       "rate": "covered the 1Q spread",
+       "this season": {
+        "record": "13-9",
+        "pct": "59%",
+        "games": 22
+       },
+       "on the road": {
+        "record": "9-3",
+        "pct": "75%",
+        "games": 12
+       },
+       "at home": {
+        "record": "4-6",
+        "pct": "40%",
+        "games": 10
+       },
+       "as underdogs": {
+        "record": "10-5",
+        "pct": "67%",
+        "games": 15
+       }
+      },
+      {
+       "rate": "went Over the 1Q total",
+       "this season": {
+        "record": "9-13",
+        "pct": "41%",
+        "games": 22
+       },
+       "on the road": {
+        "record": "6-6",
+        "pct": "50%",
+        "games": 12
+       },
+       "at home": {
+        "record": "3-7",
+        "pct": "30%",
+        "games": 10
+       },
+       "as underdogs": {
+        "record": "6-9",
+        "pct": "40%",
+        "games": 15
+       }
+      },
+      {
+       "rate": "won the 1Q",
+       "this season": {
+        "record": "8-10",
+        "pct": "44%",
+        "games": 18
+       },
+       "on the road": {
+        "record": "7-3",
+        "pct": "70%",
+        "games": 10
+       },
+       "as underdogs": {
+        "record": "5-6",
+        "pct": "45%",
+        "games": 11
+       }
+      },
+      {
+       "rate": "covered the 1H spread",
+       "this season": {
+        "record": "11-11",
+        "pct": "50%",
+        "games": 22
+       },
+       "on the road": {
+        "record": "8-4",
+        "pct": "67%",
+        "games": 12
+       },
+       "at home": {
+        "record": "3-7",
+        "pct": "30%",
+        "games": 10
+       },
+       "as underdogs": {
+        "record": "7-8",
+        "pct": "47%",
+        "games": 15
+       }
+      },
+      {
+       "rate": "went Over the 1H total",
+       "this season": {
+        "record": "10-12",
+        "pct": "45%",
+        "games": 22
+       },
+       "on the road": {
+        "record": "9-3",
+        "pct": "75%",
+        "games": 12
+       },
+       "at home": {
+        "record": "1-9",
+        "pct": "10%",
+        "games": 10
+       },
+       "as underdogs": {
+        "record": "8-7",
+        "pct": "53%",
+        "games": 15
+       }
+      },
+      {
+       "rate": "won the 1H",
+       "this season": {
+        "record": "9-13",
+        "pct": "41%",
+        "games": 22
+       },
+       "on the road": {
+        "record": "6-6",
+        "pct": "50%",
+        "games": 12
+       },
+       "at home": {
+        "record": "3-7",
+        "pct": "30%",
+        "games": 10
+       },
+       "as underdogs": {
+        "record": "5-10",
+        "pct": "33%",
+        "games": 15
+       }
+      }
+     ]
+    },
+    "MIA": {
+     "name": "Miami Heat",
+     "rates": [
+      {
+       "rate": "covered the 1Q spread",
+       "this season": {
+        "record": "14-7",
+        "pct": "67%",
+        "games": 21
+       },
+       "at home": {
+        "record": "6-5",
+        "pct": "55%",
+        "games": 11
+       },
+       "as favorites": {
+        "record": "9-4",
+        "pct": "69%",
+        "games": 13
+       },
+       "on the road": {
+        "record": "8-2",
+        "pct": "80%",
+        "games": 10
+       }
+      },
+      {
+       "rate": "went Over the 1Q total",
+       "this season": {
+        "record": "9-12",
+        "pct": "43%",
+        "games": 21
+       },
+       "at home": {
+        "record": "5-6",
+        "pct": "45%",
+        "games": 11
+       },
+       "as favorites": {
+        "record": "5-8",
+        "pct": "38%",
+        "games": 13
+       },
+       "on the road": {
+        "record": "4-6",
+        "pct": "40%",
+        "games": 10
+       }
+      },
+      {
+       "rate": "won the 1Q",
+       "this season": {
+        "record": "15-5",
+        "pct": "75%",
+        "games": 20
+       },
+       "at home": {
+        "record": "7-4",
+        "pct": "64%",
+        "games": 11
+       },
+       "as favorites": {
+        "record": "10-2",
+        "pct": "83%",
+        "games": 12
+       }
+      },
+      {
+       "rate": "covered the 1H spread",
+       "this season": {
+        "record": "10-11",
+        "pct": "48%",
+        "games": 21
+       },
+       "at home": {
+        "record": "5-6",
+        "pct": "45%",
+        "games": 11
+       },
+       "as favorites": {
+        "record": "5-8",
+        "pct": "38%",
+        "games": 13
+       },
+       "on the road": {
+        "record": "5-5",
+        "pct": "50%",
+        "games": 10
+       }
+      },
+      {
+       "rate": "went Over the 1H total",
+       "this season": {
+        "record": "11-10",
+        "pct": "52%",
+        "games": 21
+       },
+       "at home": {
+        "record": "5-6",
+        "pct": "45%",
+        "games": 11
+       },
+       "as favorites": {
+        "record": "8-5",
+        "pct": "62%",
+        "games": 13
+       },
+       "on the road": {
+        "record": "6-4",
+        "pct": "60%",
+        "games": 10
+       }
+      },
+      {
+       "rate": "won the 1H",
+       "this season": {
+        "record": "9-10",
+        "pct": "47%",
+        "games": 19
+       },
+       "at home": {
+        "record": "5-5",
+        "pct": "50%",
+        "games": 10
+       },
+       "as favorites": {
+        "record": "5-7",
+        "pct": "42%",
+        "games": 12
+       }
+      }
+     ]
+    },
+    "NO": {
+     "name": "New Orleans Pelicans",
+     "rates": [
+      {
+       "rate": "covered the 1Q spread",
+       "this season": {
+        "record": "13-10",
+        "pct": "57%",
+        "games": 23
+       },
+       "at home": {
+        "record": "6-7",
+        "pct": "46%",
+        "games": 13
+       },
+       "as underdogs": {
+        "record": "12-6",
+        "pct": "67%",
+        "games": 18
+       },
+       "on the road": {
+        "record": "7-3",
+        "pct": "70%",
+        "games": 10
+       }
+      },
+      {
+       "rate": "went Over the 1Q total",
+       "this season": {
+        "record": "11-12",
+        "pct": "48%",
+        "games": 23
+       },
+       "at home": {
+        "record": "7-6",
+        "pct": "54%",
+        "games": 13
+       },
+       "as underdogs": {
+        "record": "10-8",
+        "pct": "56%",
+        "games": 18
+       },
+       "on the road": {
+        "record": "4-6",
+        "pct": "40%",
+        "games": 10
+       }
+      },
+      {
+       "rate": "won the 1Q",
+       "this season": {
+        "record": "10-10",
+        "pct": "50%",
+        "games": 20
+       },
+       "at home": {
+        "record": "5-6",
+        "pct": "45%",
+        "games": 11
+       },
+       "as underdogs": {
+        "record": "9-8",
+        "pct": "53%",
+        "games": 17
+       }
+      },
+      {
+       "rate": "covered the 1H spread",
+       "this season": {
+        "record": "12-11",
+        "pct": "52%",
+        "games": 23
+       },
+       "at home": {
+        "record": "6-7",
+        "pct": "46%",
+        "games": 13
+       },
+       "as underdogs": {
+        "record": "10-8",
+        "pct": "56%",
+        "games": 18
+       },
+       "on the road": {
+        "record": "6-4",
+        "pct": "60%",
+        "games": 10
+       }
+      },
+      {
+       "rate": "went Over the 1H total",
+       "this season": {
+        "record": "10-13",
+        "pct": "43%",
+        "games": 23
+       },
+       "at home": {
+        "record": "6-7",
+        "pct": "46%",
+        "games": 13
+       },
+       "as underdogs": {
+        "record": "7-11",
+        "pct": "39%",
+        "games": 18
+       },
+       "on the road": {
+        "record": "4-6",
+        "pct": "40%",
+        "games": 10
+       }
+      },
+      {
+       "rate": "won the 1H",
+       "this season": {
+        "record": "11-12",
+        "pct": "48%",
+        "games": 23
+       },
+       "at home": {
+        "record": "6-7",
+        "pct": "46%",
+        "games": 13
+       },
+       "as underdogs": {
+        "record": "8-10",
+        "pct": "44%",
+        "games": 18
+       },
+       "on the road": {
+        "record": "5-5",
+        "pct": "50%",
+        "games": 10
+       }
+      }
+     ]
+    },
+    "TOR": {
+     "name": "Toronto Raptors",
+     "rates": [
+      {
+       "rate": "covered the 1Q spread",
+       "this season": {
+        "record": "12-9",
+        "pct": "57%",
+        "games": 21
+       },
+       "at home": {
+        "record": "7-4",
+        "pct": "64%",
+        "games": 11
+       },
+       "on the road": {
+        "record": "5-5",
+        "pct": "50%",
+        "games": 10
+       },
+       "as underdogs": {
+        "record": "8-4",
+        "pct": "67%",
+        "games": 12
+       }
+      },
+      {
+       "rate": "went Over the 1Q total",
+       "this season": {
+        "record": "12-9",
+        "pct": "57%",
+        "games": 21
+       },
+       "at home": {
+        "record": "6-5",
+        "pct": "55%",
+        "games": 11
+       },
+       "on the road": {
+        "record": "6-4",
+        "pct": "60%",
+        "games": 10
+       },
+       "as underdogs": {
+        "record": "7-5",
+        "pct": "58%",
+        "games": 12
+       }
+      },
+      {
+       "rate": "won the 1Q",
+       "this season": {
+        "record": "12-8",
+        "pct": "60%",
+        "games": 20
+       },
+       "at home": {
+        "record": "7-3",
+        "pct": "70%",
+        "games": 10
+       },
+       "on the road": {
+        "record": "5-5",
+        "pct": "50%",
+        "games": 10
+       },
+       "as underdogs": {
+        "record": "8-4",
+        "pct": "67%",
+        "games": 12
+       }
+      },
+      {
+       "rate": "covered the 1H spread",
+       "this season": {
+        "record": "11-10",
+        "pct": "52%",
+        "games": 21
+       },
+       "at home": {
+        "record": "5-6",
+        "pct": "45%",
+        "games": 11
+       },
+       "as favorites": {
+        "record": "4-6",
+        "pct": "40%",
+        "games": 10
+       },
+       "on the road": {
+        "record": "6-4",
+        "pct": "60%",
+        "games": 10
+       },
+       "as underdogs": {
+        "record": "7-4",
+        "pct": "64%",
+        "games": 11
+       }
+      },
+      {
+       "rate": "went Over the 1H total",
+       "this season": {
+        "record": "9-12",
+        "pct": "43%",
+        "games": 21
+       },
+       "at home": {
+        "record": "4-7",
+        "pct": "36%",
+        "games": 11
+       },
+       "as favorites": {
+        "record": "4-6",
+        "pct": "40%",
+        "games": 10
+       },
+       "on the road": {
+        "record": "5-5",
+        "pct": "50%",
+        "games": 10
+       },
+       "as underdogs": {
+        "record": "5-6",
+        "pct": "45%",
+        "games": 11
+       }
+      },
+      {
+       "rate": "won the 1H",
+       "this season": {
+        "record": "9-10",
+        "pct": "47%",
+        "games": 19
+       },
+       "at home": {
+        "record": "5-5",
+        "pct": "50%",
+        "games": 10
+       },
+       "as favorites": {
+        "record": "5-5",
+        "pct": "50%",
+        "games": 10
+       }
+      }
+     ]
+    }
+   },
+   "league_trends": [
+    {
+     "trend": "Fade teams off a loss",
+     "market": "Game ML",
+     "record": "106-46",
+     "pct": "70%",
+     "games": 152,
+     "fits_tonight": [
+      "Brooklyn Nets at Chicago Bulls"
+     ]
+    },
+    {
+     "trend": "Back road favorites",
+     "market": "Game ML",
+     "record": "91-42",
+     "pct": "68%",
+     "games": 133,
+     "fits_tonight": [
+      "Golden State Warriors at New Orleans Pelicans"
+     ]
+    },
+    {
+     "trend": "Back road favorites",
+     "market": "1H ML",
+     "record": "86-43",
+     "pct": "67%",
+     "games": 129,
+     "fits_tonight": [
+      "Golden State Warriors at New Orleans Pelicans"
+     ]
+    },
+    {
+     "trend": "Fade teams off a loss",
+     "market": "2H ML",
+     "record": "93-53",
+     "pct": "64%",
+     "games": 146,
+     "fits_tonight": [
+      "Brooklyn Nets at Chicago Bulls"
+     ]
+    },
+    {
+     "trend": "Fade teams off a blowout",
+     "market": "Game ML",
+     "record": "78-45",
+     "pct": "63%",
+     "games": 123,
+     "fits_tonight": [
+      "Charlotte Hornets at Toronto Raptors",
+      "Brooklyn Nets at Chicago Bulls"
+     ]
+    },
+    {
+     "trend": "Fade small underdogs",
+     "market": "1H ML",
+     "record": "81-55",
+     "pct": "60%",
+     "games": 136,
+     "fits_tonight": [
+      "Brooklyn Nets at Chicago Bulls",
+      "Golden State Warriors at New Orleans Pelicans"
+     ]
+    },
+    {
+     "trend": "Fade teams off a blowout",
+     "market": "1H ML",
+     "record": "71-49",
+     "pct": "59%",
+     "games": 120,
+     "fits_tonight": [
+      "Charlotte Hornets at Toronto Raptors",
+      "Brooklyn Nets at Chicago Bulls"
+     ]
+    },
+    {
+     "trend": "Fade teams off a blowout",
+     "market": "2H ML",
+     "record": "69-48",
+     "pct": "59%",
+     "games": 117,
+     "fits_tonight": [
+      "Charlotte Hornets at Toronto Raptors",
+      "Brooklyn Nets at Chicago Bulls"
+     ]
+    },
+    {
+     "trend": "Fade big favorites",
+     "market": "1Q Spread",
+     "record": "100-70",
+     "pct": "59%",
+     "games": 170,
+     "fits_tonight": [
+      "Charlotte Hornets at Toronto Raptors"
+     ]
+    },
+    {
+     "trend": "Back small favorites",
+     "market": "1H ML",
+     "record": "48-34",
+     "pct": "59%",
+     "games": 82,
+     "fits_tonight": [
+      "Brooklyn Nets at Chicago Bulls",
+      "Golden State Warriors at New Orleans Pelicans"
+     ]
+    },
+    {
+     "trend": "Back road favorites",
+     "market": "1H Spread",
+     "record": "77-56",
+     "pct": "58%",
+     "games": 133,
+     "fits_tonight": [
+      "Golden State Warriors at New Orleans Pelicans"
+     ]
+    },
+    {
+     "trend": "Back home underdogs",
+     "market": "1Q Spread",
+     "record": "76-57",
+     "pct": "57%",
+     "games": 133,
+     "fits_tonight": [
+      "Miami Heat at Indiana Pacers",
+      "Golden State Warriors at New Orleans Pelicans"
+     ]
+    },
+    {
+     "trend": "Back rested teams",
+     "market": "2H ML",
+     "record": "83-63",
+     "pct": "57%",
+     "games": 146,
+     "fits_tonight": [
+      "Miami Heat at Indiana Pacers",
+      "Brooklyn Nets at Chicago Bulls",
+      "Golden State Warriors at New Orleans Pelicans"
+     ]
+    },
+    {
+     "trend": "Over: rest edge games",
+     "market": "Game O/U",
+     "record": "80-71",
+     "pct": "53%",
+     "games": 151,
+     "fits_tonight": [
+      "Miami Heat at Indiana Pacers",
+      "Brooklyn Nets at Chicago Bulls",
+      "Golden State Warriors at New Orleans Pelicans"
+     ]
+    },
+    {
+     "trend": "Back small underdogs",
+     "market": "1Q Spread",
+     "record": "103-80",
+     "pct": "56%",
+     "games": 183,
+     "fits_tonight": [
+      "Charlotte Hornets at Toronto Raptors",
+      "Brooklyn Nets at Chicago Bulls",
+      "Golden State Warriors at New Orleans Pelicans"
+     ]
+    },
+    {
+     "trend": "Back road underdogs",
+     "market": "Game Spread",
+     "record": "113-90",
+     "pct": "56%",
+     "games": 203,
+     "fits_tonight": [
+      "Miami Heat at Indiana Pacers",
+      "Charlotte Hornets at Toronto Raptors",
+      "Brooklyn Nets at Chicago Bulls"
+     ]
+    },
+    {
+     "trend": "Back tired teams",
+     "market": "1H Spread",
+     "record": "84-67",
+     "pct": "56%",
+     "games": 151,
+     "fits_tonight": [
+      "Miami Heat at Indiana Pacers",
+      "Brooklyn Nets at Chicago Bulls",
+      "Golden State Warriors at New Orleans Pelicans"
+     ]
+    },
+    {
+     "trend": "Fade teams off a loss",
+     "market": "2H Spread",
+     "record": "84-68",
+     "pct": "55%",
+     "games": 152,
+     "fits_tonight": [
+      "Brooklyn Nets at Chicago Bulls"
+     ]
+    },
+    {
+     "trend": "Back road underdogs",
+     "market": "1H Spread",
+     "record": "112-91",
+     "pct": "55%",
+     "games": 203,
+     "fits_tonight": [
+      "Miami Heat at Indiana Pacers",
+      "Charlotte Hornets at Toronto Raptors",
+      "Brooklyn Nets at Chicago Bulls"
+     ]
+    }
+   ],
+   "edge_plays": []
+  },
+  "NHL": {
+   "sport": "NHL",
+   "segments": "1st period",
+   "date": "2026-12-07",
+   "games_on_the_slate": 4,
+   "games": [
+    {
+     "id": "2026020482",
+     "matchup": "Colorado Avalanche at New York Islanders",
+     "away": {
+      "code": "COL",
+      "name": "Colorado Avalanche"
+     },
+     "home": {
+      "code": "NYI",
+      "name": "New York Islanders"
+     },
+     "start": "1:00 PM ET",
+     "matchup_of_the_day": false,
+     "lead_game": false,
+     "trends": [
+      {
+       "trend": "Back small underdogs (Game Spread)",
+       "season_record": "203-91",
+       "season_pct": "69%"
+      },
+      {
+       "trend": "Back big favorites (Game ML)",
+       "season_record": "137-64",
+       "season_pct": "68%"
+      },
+      {
+       "trend": "Back road favorites (Game ML)",
+       "season_record": "114-67",
+       "season_pct": "63%"
+      },
+      {
+       "trend": "Fade small underdogs (Game ML)",
+       "season_record": "172-122",
+       "season_pct": "59%"
+      },
+      {
+       "trend": "COL has gone Over 1.5",
+       "season_record": "18-11",
+       "season_pct": "62%"
+      },
+      {
+       "trend": "COL has gone BTTS No",
+       "season_record": "18-11",
+       "season_pct": "62%"
+      },
+      {
+       "trend": "NYI has gone BTTS No",
+       "season_record": "21-8",
+       "season_pct": "72%"
+      }
+     ],
+     "streaks": [],
+     "lines": {
+      "1P": {
+       "moneyline": {
+        "COL": {
+         "open": -125,
+         "now": -135,
+         "best_book": "DraftKings"
+        },
+        "NYI": {
+         "open": 114,
+         "now": 115,
+         "best_book": "theScore Bet"
+        }
+       },
+       "total": {
+        "open": 1.5,
+        "now": 1.5,
+        "over": -135,
+        "under": 118,
+        "best_book_over": "DraftKings"
+       }
+      }
+     }
+    },
+    {
+     "id": "2026020483",
+     "matchup": "Columbus Blue Jackets at Tampa Bay Lightning",
+     "away": {
+      "code": "CBJ",
+      "name": "Columbus Blue Jackets"
+     },
+     "home": {
+      "code": "TB",
+      "name": "Tampa Bay Lightning"
+     },
+     "start": "7:00 PM ET",
+     "matchup_of_the_day": false,
+     "lead_game": false,
+     "trends": [
+      {
+       "trend": "Back small underdogs (Game Spread)",
+       "season_record": "203-91",
+       "season_pct": "69%"
+      },
+      {
+       "trend": "Fade small favorites (Game Spread)",
+       "season_record": "167-79",
+       "season_pct": "68%"
+      },
+      {
+       "trend": "Back road underdogs (Game Spread)",
+       "season_record": "197-103",
+       "season_pct": "66%"
+      },
+      {
+       "trend": "Fade teams off a blowout (Game Spread)",
+       "season_record": "80-60",
+       "season_pct": "57%"
+      },
+      {
+       "trend": "Fade teams off a shutout (Game Spread)",
+       "season_record": "23-18",
+       "season_pct": "56%"
+      },
+      {
+       "trend": "Fade teams off a shutout (Game ML)",
+       "season_record": "27-14",
+       "season_pct": "66%"
+      },
+      {
+       "trend": "Fade teams off a blowout (Game ML)",
+       "season_record": "81-59",
+       "season_pct": "58%"
+      },
+      {
+       "trend": "BTTS Yes: team off a shutout (1P BTTS)",
+       "season_record": "21-20",
+       "season_pct": "51%"
+      },
+      {
+       "trend": "Back small favorites (Game ML)",
+       "season_record": "146-100",
+       "season_pct": "59%"
+      },
+      {
+       "trend": "Fade small underdogs (Game ML)",
+       "season_record": "172-122",
+       "season_pct": "59%"
+      },
+      {
+       "trend": "Over 1.5: team off a shutout (1P O/U)",
+       "season_record": "27-14",
+       "season_pct": "66%"
+      },
+      {
+       "trend": "TB has gone Over 1.5",
+       "season_record": "19-9",
+       "season_pct": "68%"
+      },
+      {
+       "trend": "Fade teams off a blowout (1P ML)",
+       "season_record": "57-45",
+       "season_pct": "56%"
+      },
+      {
+       "trend": "TB has gone BTTS No",
+       "season_record": "19-9",
+       "season_pct": "68%"
+      }
+     ],
+     "streaks": [
+      "Blue Jackets have lost the 1st period 7 straight",
+      "Lightning 1st periods have gone Under 1.5 3 straight",
+      "Lightning 1st periods have gone BTTS No 5 straight"
+     ],
+     "lines": {
+      "1P": {
+       "moneyline": {
+        "CBJ": {
+         "open": 115,
+         "now": 115,
+         "best_book": "theScore Bet"
+        },
+        "TB": {
+         "open": -140,
+         "now": -140,
+         "best_book": "FanDuel"
+        }
+       },
+       "total": {
+        "open": 1.5,
+        "now": 1.5,
+        "over": -125,
+        "under": 106,
+        "best_book_over": "DraftKings"
+       }
+      }
+     }
+    },
+    {
+     "id": "2026020484",
+     "matchup": "New Jersey Devils at New York Rangers",
+     "away": {
+      "code": "NJ",
+      "name": "New Jersey Devils"
+     },
+     "home": {
+      "code": "NYR",
+      "name": "New York Rangers"
+     },
+     "start": "7:00 PM ET",
+     "matchup_of_the_day": false,
+     "lead_game": false,
+     "trends": [
+      {
+       "trend": "Back small underdogs (Game Spread)",
+       "season_record": "203-91",
+       "season_pct": "69%"
+      },
+      {
+       "trend": "Back big favorites (Game ML)",
+       "season_record": "137-64",
+       "season_pct": "68%"
+      },
+      {
+       "trend": "Back road favorites (Game ML)",
+       "season_record": "114-67",
+       "season_pct": "63%"
+      },
+      {
+       "trend": "Fade small underdogs (Game ML)",
+       "season_record": "172-122",
+       "season_pct": "59%"
+      },
+      {
+       "trend": "NJ has gone Over 1.5",
+       "season_record": "18-12",
+       "season_pct": "60%"
+      },
+      {
+       "trend": "NYR has gone BTTS No",
+       "season_record": "21-8",
+       "season_pct": "72%"
+      }
+     ],
+     "streaks": [
+      "Devils 1st periods have gone Over 1.5 4 straight"
+     ],
+     "lines": {
+      "1P": {
+       "moneyline": {
+        "NJ": {
+         "open": -130,
+         "now": -135,
+         "best_book": "DraftKings"
+        },
+        "NYR": {
+         "open": 115,
+         "now": 115,
+         "best_book": "theScore Bet"
+        }
+       },
+       "total": {
+        "open": 1.5,
+        "now": 1.5,
+        "over": -124,
+        "under": 118,
+        "best_book_over": "Bally Bet"
+       }
+      }
+     }
+    },
+    {
+     "id": "2026020485",
+     "matchup": "Washington Capitals at Vancouver Canucks",
+     "away": {
+      "code": "WSH",
+      "name": "Washington Capitals"
+     },
+     "home": {
+      "code": "VAN",
+      "name": "Vancouver Canucks"
+     },
+     "start": "9:00 PM ET",
+     "matchup_of_the_day": false,
+     "lead_game": true,
+     "trends": [
+      {
+       "trend": "Fade big underdogs (1P ML)",
+       "season_record": "30-9",
+       "season_pct": "77%"
+      },
+      {
+       "trend": "Back big favorites (1P ML)",
+       "season_record": "72-35",
+       "season_pct": "67%"
+      },
+      {
+       "trend": "Fade teams off a blowout (1P ML)",
+       "season_record": "57-45",
+       "season_pct": "56%"
+      },
+      {
+       "trend": "Fade big underdogs (Game ML)",
+       "season_record": "111-42",
+       "season_pct": "73%"
+      },
+      {
+       "trend": "Back big favorites (Game ML)",
+       "season_record": "137-64",
+       "season_pct": "68%"
+      },
+      {
+       "trend": "Back road favorites (Game ML)",
+       "season_record": "114-67",
+       "season_pct": "63%"
+      },
+      {
+       "trend": "Fade teams off a blowout (Game ML)",
+       "season_record": "81-59",
+       "season_pct": "58%"
+      },
+      {
+       "trend": "Fade teams off a blowout (Game Spread)",
+       "season_record": "80-60",
+       "season_pct": "57%"
+      },
+      {
+       "trend": "WSH has gone Over 1.5",
+       "season_record": "19-8",
+       "season_pct": "70%"
+      },
+      {
+       "trend": "VAN has gone Over 1.5",
+       "season_record": "21-11",
+       "season_pct": "66%"
+      }
+     ],
+     "streaks": [],
+     "lines": {
+      "1P": {
+       "moneyline": {
+        "WSH": {
+         "open": -195,
+         "now": -195,
+         "best_book": "DraftKings"
+        },
+        "VAN": {
+         "open": 178,
+         "now": 178,
+         "best_book": "FanDuel"
+        }
+       },
+       "total": {
+        "open": 1.5,
+        "now": 1.5,
+        "over": -160,
+        "under": 142,
+        "best_book_over": "Fanatics"
+       }
+      }
+     },
+     "headline_trend": {
+      "trend": "Fade big underdogs (1P ML)",
+      "card": "FADE BIG UNDERDOGS · 1P ML · 77% (30-9)"
+     }
+    }
+   ],
+   "trends_page": "/nhl/trends/",
+   "teams": {
+    "CBJ": {
+     "name": "Columbus Blue Jackets",
+     "rates": [
+      {
+       "rate": "won the 1P",
+       "this season": {
+        "record": "8-12",
+        "pct": "40%",
+        "games": 20
+       },
+       "as underdogs": {
+        "record": "3-11",
+        "pct": "21%",
+        "games": 14
+       },
+       "on the road": {
+        "record": "3-9",
+        "pct": "25%",
+        "games": 12
+       }
+      },
+      {
+       "rate": "went Over the 1P total",
+       "this season": {
+        "record": "16-11",
+        "pct": "59%",
+        "games": 27
+       },
+       "at home": {
+        "record": "7-7",
+        "pct": "50%",
+        "games": 14
+       },
+       "as underdogs": {
+        "record": "11-7",
+        "pct": "61%",
+        "games": 18
+       },
+       "on the road": {
+        "record": "9-4",
+        "pct": "69%",
+        "games": 13
+       }
+      },
+      {
+       "rate": "had both teams score in the 1P",
+       "this season": {
+        "record": "11-16",
+        "pct": "41%",
+        "games": 27
+       },
+       "at home": {
+        "record": "6-8",
+        "pct": "43%",
+        "games": 14
+       },
+       "as underdogs": {
+        "record": "8-10",
+        "pct": "44%",
+        "games": 18
+       },
+       "on the road": {
+        "record": "5-8",
+        "pct": "38%",
+        "games": 13
+       }
+      }
+     ]
+    },
+    "COL": {
+     "name": "Colorado Avalanche",
+     "rates": [
+      {
+       "rate": "won the 1P",
+       "this season": {
+        "record": "11-8",
+        "pct": "58%",
+        "games": 19
+       },
+       "at home": {
+        "record": "7-3",
+        "pct": "70%",
+        "games": 10
+       },
+       "as favorites": {
+        "record": "9-6",
+        "pct": "60%",
+        "games": 15
+       }
+      },
+      {
+       "rate": "went Over the 1P total",
+       "this season": {
+        "record": "18-11",
+        "pct": "62%",
+        "games": 29
+       },
+       "at home": {
+        "record": "7-6",
+        "pct": "54%",
+        "games": 13
+       },
+       "as favorites": {
+        "record": "14-10",
+        "pct": "58%",
+        "games": 24
+       },
+       "on the road": {
+        "record": "11-5",
+        "pct": "69%",
+        "games": 16
+       }
+      },
+      {
+       "rate": "had both teams score in the 1P",
+       "this season": {
+        "record": "11-18",
+        "pct": "38%",
+        "games": 29
+       },
+       "at home": {
+        "record": "4-9",
+        "pct": "31%",
+        "games": 13
+       },
+       "as favorites": {
+        "record": "11-13",
+        "pct": "46%",
+        "games": 24
+       },
+       "on the road": {
+        "record": "7-9",
+        "pct": "44%",
+        "games": 16
+       }
+      }
+     ]
+    },
+    "NJ": {
+     "name": "New Jersey Devils",
+     "rates": [
+      {
+       "rate": "won the 1P",
+       "this season": {
+        "record": "11-7",
+        "pct": "61%",
+        "games": 18
+       },
+       "at home": {
+        "record": "7-3",
+        "pct": "70%",
+        "games": 10
+       },
+       "as favorites": {
+        "record": "9-7",
+        "pct": "56%",
+        "games": 16
+       }
+      },
+      {
+       "rate": "went Over the 1P total",
+       "this season": {
+        "record": "18-12",
+        "pct": "60%",
+        "games": 30
+       },
+       "at home": {
+        "record": "9-7",
+        "pct": "56%",
+        "games": 16
+       },
+       "as favorites": {
+        "record": "14-10",
+        "pct": "58%",
+        "games": 24
+       },
+       "on the road": {
+        "record": "9-5",
+        "pct": "64%",
+        "games": 14
+       }
+      },
+      {
+       "rate": "had both teams score in the 1P",
+       "this season": {
+        "record": "14-16",
+        "pct": "47%",
+        "games": 30
+       },
+       "at home": {
+        "record": "7-9",
+        "pct": "44%",
+        "games": 16
+       },
+       "as favorites": {
+        "record": "10-14",
+        "pct": "42%",
+        "games": 24
+       },
+       "on the road": {
+        "record": "7-7",
+        "pct": "50%",
+        "games": 14
+       }
+      }
+     ]
+    },
+    "NYI": {
+     "name": "New York Islanders",
+     "rates": [
+      {
+       "rate": "won the 1P",
+       "this season": {
+        "record": "13-9",
+        "pct": "59%",
+        "games": 22
+       },
+       "on the road": {
+        "record": "6-4",
+        "pct": "60%",
+        "games": 10
+       },
+       "as underdogs": {
+        "record": "5-6",
+        "pct": "45%",
+        "games": 11
+       },
+       "at home": {
+        "record": "7-5",
+        "pct": "58%",
+        "games": 12
+       },
+       "as favorites": {
+        "record": "8-3",
+        "pct": "73%",
+        "games": 11
+       }
+      },
+      {
+       "rate": "went Over the 1P total",
+       "this season": {
+        "record": "14-15",
+        "pct": "48%",
+        "games": 29
+       },
+       "on the road": {
+        "record": "7-7",
+        "pct": "50%",
+        "games": 14
+       },
+       "as underdogs": {
+        "record": "10-5",
+        "pct": "67%",
+        "games": 15
+       },
+       "at home": {
+        "record": "7-8",
+        "pct": "47%",
+        "games": 15
+       },
+       "as favorites": {
+        "record": "4-10",
+        "pct": "29%",
+        "games": 14
+       }
+      },
+      {
+       "rate": "had both teams score in the 1P",
+       "this season": {
+        "record": "8-21",
+        "pct": "28%",
+        "games": 29
+       },
+       "on the road": {
+        "record": "5-9",
+        "pct": "36%",
+        "games": 14
+       },
+       "as underdogs": {
+        "record": "6-9",
+        "pct": "40%",
+        "games": 15
+       },
+       "at home": {
+        "record": "3-12",
+        "pct": "20%",
+        "games": 15
+       },
+       "as favorites": {
+        "record": "2-12",
+        "pct": "14%",
+        "games": 14
+       }
+      }
+     ]
+    },
+    "NYR": {
+     "name": "New York Rangers",
+     "rates": [
+      {
+       "rate": "won the 1P",
+       "this season": {
+        "record": "10-10",
+        "pct": "50%",
+        "games": 20
+       },
+       "at home": {
+        "record": "7-4",
+        "pct": "64%",
+        "games": 11
+       },
+       "as underdogs": {
+        "record": "4-6",
+        "pct": "40%",
+        "games": 10
+       },
+       "as favorites": {
+        "record": "6-4",
+        "pct": "60%",
+        "games": 10
+       }
+      },
+      {
+       "rate": "went Over the 1P total",
+       "this season": {
+        "record": "12-17",
+        "pct": "41%",
+        "games": 29
+       },
+       "on the road": {
+        "record": "5-8",
+        "pct": "38%",
+        "games": 13
+       },
+       "as underdogs": {
+        "record": "4-10",
+        "pct": "29%",
+        "games": 14
+       },
+       "at home": {
+        "record": "7-9",
+        "pct": "44%",
+        "games": 16
+       },
+       "as favorites": {
+        "record": "8-7",
+        "pct": "53%",
+        "games": 15
+       }
+      },
+      {
+       "rate": "had both teams score in the 1P",
+       "this season": {
+        "record": "8-21",
+        "pct": "28%",
+        "games": 29
+       },
+       "on the road": {
+        "record": "3-10",
+        "pct": "23%",
+        "games": 13
+       },
+       "as underdogs": {
+        "record": "2-12",
+        "pct": "14%",
+        "games": 14
+       },
+       "at home": {
+        "record": "5-11",
+        "pct": "31%",
+        "games": 16
+       },
+       "as favorites": {
+        "record": "6-9",
+        "pct": "40%",
+        "games": 15
+       }
+      }
+     ]
+    },
+    "TB": {
+     "name": "Tampa Bay Lightning",
+     "rates": [
+      {
+       "rate": "won the 1P",
+       "this season": {
+        "record": "10-7",
+        "pct": "59%",
+        "games": 17
+       },
+       "as favorites": {
+        "record": "8-6",
+        "pct": "57%",
+        "games": 14
+       }
+      },
+      {
+       "rate": "went Over the 1P total",
+       "this season": {
+        "record": "19-9",
+        "pct": "68%",
+        "games": 28
+       },
+       "on the road": {
+        "record": "10-4",
+        "pct": "71%",
+        "games": 14
+       },
+       "as favorites": {
+        "record": "16-5",
+        "pct": "76%",
+        "games": 21
+       },
+       "at home": {
+        "record": "9-5",
+        "pct": "64%",
+        "games": 14
+       }
+      },
+      {
+       "rate": "had both teams score in the 1P",
+       "this season": {
+        "record": "9-19",
+        "pct": "32%",
+        "games": 28
+       },
+       "on the road": {
+        "record": "5-9",
+        "pct": "36%",
+        "games": 14
+       },
+       "as favorites": {
+        "record": "6-15",
+        "pct": "29%",
+        "games": 21
+       },
+       "at home": {
+        "record": "4-10",
+        "pct": "29%",
+        "games": 14
+       }
+      }
+     ]
+    },
+    "VAN": {
+     "name": "Vancouver Canucks",
+     "rates": [
+      {
+       "rate": "won the 1P",
+       "this season": {
+        "record": "6-16",
+        "pct": "27%",
+        "games": 22
+       },
+       "at home": {
+        "record": "2-8",
+        "pct": "20%",
+        "games": 10
+       },
+       "as underdogs": {
+        "record": "6-15",
+        "pct": "29%",
+        "games": 21
+       },
+       "on the road": {
+        "record": "4-8",
+        "pct": "33%",
+        "games": 12
+       }
+      },
+      {
+       "rate": "went Over the 1P total",
+       "this season": {
+        "record": "21-11",
+        "pct": "66%",
+        "games": 32
+       },
+       "on the road": {
+        "record": "12-6",
+        "pct": "67%",
+        "games": 18
+       },
+       "as underdogs": {
+        "record": "21-10",
+        "pct": "68%",
+        "games": 31
+       },
+       "at home": {
+        "record": "9-5",
+        "pct": "64%",
+        "games": 14
+       }
+      },
+      {
+       "rate": "had both teams score in the 1P",
+       "this season": {
+        "record": "14-18",
+        "pct": "44%",
+        "games": 32
+       },
+       "on the road": {
+        "record": "7-11",
+        "pct": "39%",
+        "games": 18
+       },
+       "as underdogs": {
+        "record": "14-17",
+        "pct": "45%",
+        "games": 31
+       },
+       "at home": {
+        "record": "7-7",
+        "pct": "50%",
+        "games": 14
+       }
+      }
+     ]
+    },
+    "WSH": {
+     "name": "Washington Capitals",
+     "rates": [
+      {
+       "rate": "won the 1P",
+       "this season": {
+        "record": "9-8",
+        "pct": "53%",
+        "games": 17
+       },
+       "at home": {
+        "record": "4-6",
+        "pct": "40%",
+        "games": 10
+       }
+      },
+      {
+       "rate": "went Over the 1P total",
+       "this season": {
+        "record": "19-8",
+        "pct": "70%",
+        "games": 27
+       },
+       "on the road": {
+        "record": "8-3",
+        "pct": "73%",
+        "games": 11
+       },
+       "as underdogs": {
+        "record": "7-4",
+        "pct": "64%",
+        "games": 11
+       },
+       "at home": {
+        "record": "11-5",
+        "pct": "69%",
+        "games": 16
+       },
+       "as favorites": {
+        "record": "12-4",
+        "pct": "75%",
+        "games": 16
+       }
+      },
+      {
+       "rate": "had both teams score in the 1P",
+       "this season": {
+        "record": "16-11",
+        "pct": "59%",
+        "games": 27
+       },
+       "on the road": {
+        "record": "6-5",
+        "pct": "55%",
+        "games": 11
+       },
+       "as underdogs": {
+        "record": "4-7",
+        "pct": "36%",
+        "games": 11
+       },
+       "at home": {
+        "record": "10-6",
+        "pct": "62%",
+        "games": 16
+       },
+       "as favorites": {
+        "record": "12-4",
+        "pct": "75%",
+        "games": 16
+       }
+      }
+     ]
+    }
+   },
+   "league_trends": [
+    {
+     "trend": "Fade big underdogs",
+     "market": "1P ML",
+     "record": "30-9",
+     "pct": "77%",
+     "games": 39,
+     "fits_tonight": [
+      "Washington Capitals at Vancouver Canucks"
+     ]
+    },
+    {
+     "trend": "Fade big underdogs",
+     "market": "Game ML",
+     "record": "111-42",
+     "pct": "73%",
+     "games": 153,
+     "fits_tonight": [
+      "Washington Capitals at Vancouver Canucks"
+     ]
+    },
+    {
+     "trend": "Back small underdogs",
+     "market": "Game Spread",
+     "record": "203-91",
+     "pct": "69%",
+     "games": 294,
+     "fits_tonight": [
+      "Colorado Avalanche at New York Islanders",
+      "Columbus Blue Jackets at Tampa Bay Lightning",
+      "New Jersey Devils at New York Rangers"
+     ]
+    },
+    {
+     "trend": "Back big favorites",
+     "market": "Game ML",
+     "record": "137-64",
+     "pct": "68%",
+     "games": 201,
+     "fits_tonight": [
+      "Colorado Avalanche at New York Islanders",
+      "New Jersey Devils at New York Rangers",
+      "Washington Capitals at Vancouver Canucks"
+     ]
+    },
+    {
+     "trend": "Fade small favorites",
+     "market": "Game Spread",
+     "record": "167-79",
+     "pct": "68%",
+     "games": 246,
+     "fits_tonight": [
+      "Columbus Blue Jackets at Tampa Bay Lightning"
+     ]
+    },
+    {
+     "trend": "Back big favorites",
+     "market": "1P ML",
+     "record": "72-35",
+     "pct": "67%",
+     "games": 107,
+     "fits_tonight": [
+      "Washington Capitals at Vancouver Canucks"
+     ]
+    },
+    {
+     "trend": "Fade teams off a shutout",
+     "market": "Game ML",
+     "record": "27-14",
+     "pct": "66%",
+     "games": 41,
+     "fits_tonight": [
+      "Columbus Blue Jackets at Tampa Bay Lightning"
+     ]
+    },
+    {
+     "trend": "Back road underdogs",
+     "market": "Game Spread",
+     "record": "197-103",
+     "pct": "66%",
+     "games": 300,
+     "fits_tonight": [
+      "Columbus Blue Jackets at Tampa Bay Lightning"
+     ]
+    },
+    {
+     "trend": "BTTS Yes: team off a shutout",
+     "market": "1P BTTS",
+     "record": "21-20",
+     "pct": "51%",
+     "games": 41,
+     "fits_tonight": [
+      "Columbus Blue Jackets at Tampa Bay Lightning"
+     ]
+    },
+    {
+     "trend": "Back road favorites",
+     "market": "Game ML",
+     "record": "114-67",
+     "pct": "63%",
+     "games": 181,
+     "fits_tonight": [
+      "Colorado Avalanche at New York Islanders",
+      "New Jersey Devils at New York Rangers",
+      "Washington Capitals at Vancouver Canucks"
+     ]
+    },
+    {
+     "trend": "Back small favorites",
+     "market": "Game ML",
+     "record": "146-100",
+     "pct": "59%",
+     "games": 246,
+     "fits_tonight": [
+      "Columbus Blue Jackets at Tampa Bay Lightning"
+     ]
+    },
+    {
+     "trend": "Fade small underdogs",
+     "market": "Game ML",
+     "record": "172-122",
+     "pct": "58%",
+     "games": 294,
+     "fits_tonight": [
+      "Colorado Avalanche at New York Islanders",
+      "Columbus Blue Jackets at Tampa Bay Lightning",
+      "New Jersey Devils at New York Rangers"
+     ]
+    },
+    {
+     "trend": "Fade teams off a blowout",
+     "market": "Game ML",
+     "record": "81-59",
+     "pct": "58%",
+     "games": 140,
+     "fits_tonight": [
+      "Columbus Blue Jackets at Tampa Bay Lightning",
+      "Washington Capitals at Vancouver Canucks"
+     ]
+    },
+    {
+     "trend": "Over 1.5: team off a shutout",
+     "market": "1P O/U",
+     "record": "27-14",
+     "pct": "66%",
+     "games": 41,
+     "fits_tonight": [
+      "Columbus Blue Jackets at Tampa Bay Lightning"
+     ]
+    },
+    {
+     "trend": "Fade teams off a blowout",
+     "market": "Game Spread",
+     "record": "80-60",
+     "pct": "57%",
+     "games": 140,
+     "fits_tonight": [
+      "Columbus Blue Jackets at Tampa Bay Lightning",
+      "Washington Capitals at Vancouver Canucks"
+     ]
+    },
+    {
+     "trend": "Fade teams off a shutout",
+     "market": "Game Spread",
+     "record": "23-18",
+     "pct": "56%",
+     "games": 41,
+     "fits_tonight": [
+      "Columbus Blue Jackets at Tampa Bay Lightning"
+     ]
+    },
+    {
+     "trend": "Fade teams off a blowout",
+     "market": "1P ML",
+     "record": "57-45",
+     "pct": "56%",
+     "games": 102,
+     "fits_tonight": [
+      "Columbus Blue Jackets at Tampa Bay Lightning",
+      "Washington Capitals at Vancouver Canucks"
+     ]
+    }
+   ],
+   "edge_plays": []
+  },
+  "NFL": {
+   "sport": "NFL",
+   "segments": "1st quarter and 1st half",
+   "date": "2026-12-07",
+   "games_on_the_slate": 1,
+   "games": [
+    {
+     "id": "401873108",
+     "matchup": "Dallas Cowboys at Seattle Seahawks",
+     "away": {
+      "code": "DAL",
+      "name": "Dallas Cowboys"
+     },
+     "home": {
+      "code": "SEA",
+      "name": "Seattle Seahawks"
+     },
+     "start": "Monday 8:15 PM ET",
+     "matchup_of_the_day": true,
+     "lead_game": false,
+     "trends": [
+      {
+       "trend": "Fade big underdogs (1H ML)",
+       "season_record": "64-19",
+       "season_pct": "77%"
+      },
+      {
+       "trend": "Back big favorites (1H ML)",
+       "season_record": "81-30",
+       "season_pct": "73%"
+      },
+      {
+       "trend": "Back home favorites (1H ML)",
+       "season_record": "69-33",
+       "season_pct": "68%"
+      },
+      {
+       "trend": "Back big favorites (Game ML)",
+       "season_record": "99-37",
+       "season_pct": "73%"
+      },
+      {
+       "trend": "Back big favorites (1Q ML)",
+       "season_record": "44-20",
+       "season_pct": "69%"
+      },
+      {
+       "trend": "Back home favorites (1Q ML)",
+       "season_record": "56-29",
+       "season_pct": "66%"
+      },
+      {
+       "trend": "Fade small underdogs (1Q ML)",
+       "season_record": "50-33",
+       "season_pct": "60%"
+      },
+      {
+       "trend": "Back rested teams (2H ML)",
+       "season_record": "42-22",
+       "season_pct": "66%"
+      },
+      {
+       "trend": "Back rested teams (Game ML)",
+       "season_record": "43-24",
+       "season_pct": "64%"
+      },
+      {
+       "trend": "Under: rest edge games (1H O/U)",
+       "season_record": "43-24",
+       "season_pct": "64%"
+      },
+      {
+       "trend": "SEA has gone Under the 1st half total",
+       "season_record": "8-3",
+       "season_pct": "73%"
+      },
+      {
+       "trend": "Back rested teams (2H Spread)",
+       "season_record": "41-26",
+       "season_pct": "61%"
+      },
+      {
+       "trend": "Back rested teams (Game Spread)",
+       "season_record": "38-27",
+       "season_pct": "58%"
+      },
+      {
+       "trend": "Fade big underdogs (1H Spread)",
+       "season_record": "51-38",
+       "season_pct": "57%"
+      },
+      {
+       "trend": "Back big favorites (1H Spread)",
+       "season_record": "67-51",
+       "season_pct": "57%"
+      },
+      {
+       "trend": "Back home favorites (1H Spread)",
+       "season_record": "60-48",
+       "season_pct": "56%"
+      },
+      {
+       "trend": "Over: conference games (1Q O/U)",
+       "season_record": "36-30",
+       "season_pct": "55%"
+      },
+      {
+       "trend": "Over: conference games (1H O/U)",
+       "season_record": "36-31",
+       "season_pct": "54%"
+      },
+      {
+       "trend": "Under: rest edge games (1Q O/U)",
+       "season_record": "38-28",
+       "season_pct": "58%"
+      },
+      {
+       "trend": "SEA has gone Under the 1st quarter total",
+       "season_record": "8-3",
+       "season_pct": "73%"
+      },
+      {
+       "trend": "DAL has covered the 1st quarter spread",
+       "season_record": "8-4",
+       "season_pct": "67%"
+      },
+      {
+       "trend": "SEA has failed to cover the 1st quarter spread",
+       "season_record": "3-8",
+       "season_pct": "27%"
+      },
+      {
+       "trend": "DAL has won the 1st quarter",
+       "season_record": "8-4",
+       "season_pct": "67%"
+      },
+      {
+       "trend": "SEA has failed to cover the 1st half spread",
+       "season_record": "4-7",
+       "season_pct": "36%"
+      }
+     ],
+     "streaks": [
+      "Seahawks 1st halves have gone Under 6 straight",
+      "Cowboys 1st quarters have gone Over 3 straight",
+      "Cowboys 1st halves have gone Over 3 straight",
+      "Cowboys have covered the 1st quarter spread 3 straight",
+      "Seahawks have failed to cover the 1st quarter spread 5 straight",
+      "Cowboys have won the 1st quarter 3 straight",
+      "Cowboys have covered the 1st half spread 6 straight"
+     ],
+     "lines": {
+      "1Q": {
+       "moneyline": {
+        "DAL": {
+         "open": 142,
+         "now": 140,
+         "best_book": "BetMGM"
+        },
+        "SEA": {
+         "open": -165,
+         "now": -159,
+         "best_book": "Bally Bet"
+        }
+       },
+       "spread": {
+        "DAL": {
+         "open": 0.5,
+         "now": 1.5,
+         "price": -130,
+         "best_book": "FanDuel"
+        },
+        "SEA": {
+         "open": -0.5,
+         "now": -1.5,
+         "price": 112,
+         "best_book": "Bally Bet"
+        }
+       },
+       "total": {
+        "open": 9.5,
+        "now": 9.5,
+        "over": -142,
+        "under": 124,
+        "best_book_over": "FanDuel"
+       }
+      },
+      "1H": {
+       "moneyline": {
+        "DAL": {
+         "open": 190,
+         "now": 190,
+         "best_book": "theScore Bet"
+        },
+        "SEA": {
+         "open": -225,
+         "now": -210,
+         "best_book": "BetMGM"
+        }
+       },
+       "spread": {
+        "DAL": {
+         "open": 3.5,
+         "now": 3.5,
+         "price": 100,
+         "best_book": "FanDuel"
+        },
+        "SEA": {
+         "open": -3.5,
+         "now": -3.5,
+         "price": -112,
+         "best_book": "BetMGM"
+        }
+       },
+       "total": {
+        "open": 26.5,
+        "now": 26.5,
+        "over": -105,
+        "under": -112,
+        "best_book_over": "FanDuel"
+       }
+      }
+     },
+     "window": "Monday Night"
+    }
+   ],
+   "trends_page": "/nfl/trends/",
+   "teams": {
+    "DAL": {
+     "name": "Dallas Cowboys",
+     "rates": [
+      {
+       "rate": "covered the 1Q spread",
+       "this season": {
+        "record": "8-4",
+        "pct": "67%",
+        "games": 12
+       }
+      },
+      {
+       "rate": "went Over the 1Q total",
+       "this season": {
+        "record": "7-5",
+        "pct": "58%",
+        "games": 12
+       }
+      },
+      {
+       "rate": "won the 1Q",
+       "this season": {
+        "record": "8-4",
+        "pct": "67%",
+        "games": 12
+       }
+      },
+      {
+       "rate": "covered the 1H spread",
+       "this season": {
+        "record": "7-5",
+        "pct": "58%",
+        "games": 12
+       }
+      },
+      {
+       "rate": "went Over the 1H total",
+       "this season": {
+        "record": "6-6",
+        "pct": "50%",
+        "games": 12
+       }
+      },
+      {
+       "rate": "won the 1H",
+       "this season": {
+        "record": "7-5",
+        "pct": "58%",
+        "games": 12
+       }
+      }
+     ]
+    },
+    "SEA": {
+     "name": "Seattle Seahawks",
+     "rates": [
+      {
+       "rate": "covered the 1Q spread",
+       "this season": {
+        "record": "3-8",
+        "pct": "27%",
+        "games": 11
+       },
+       "as favorites": {
+        "record": "3-8",
+        "pct": "27%",
+        "games": 11
+       }
+      },
+      {
+       "rate": "went Over the 1Q total",
+       "this season": {
+        "record": "3-8",
+        "pct": "27%",
+        "games": 11
+       },
+       "as favorites": {
+        "record": "3-8",
+        "pct": "27%",
+        "games": 11
+       }
+      },
+      {
+       "rate": "covered the 1H spread",
+       "this season": {
+        "record": "4-7",
+        "pct": "36%",
+        "games": 11
+       },
+       "as favorites": {
+        "record": "4-7",
+        "pct": "36%",
+        "games": 11
+       }
+      },
+      {
+       "rate": "went Over the 1H total",
+       "this season": {
+        "record": "3-8",
+        "pct": "27%",
+        "games": 11
+       },
+       "as favorites": {
+        "record": "3-8",
+        "pct": "27%",
+        "games": 11
+       }
+      },
+      {
+       "rate": "won the 1H",
+       "this season": {
+        "record": "4-6",
+        "pct": "40%",
+        "games": 10
+       },
+       "as favorites": {
+        "record": "4-6",
+        "pct": "40%",
+        "games": 10
+       }
+      }
+     ]
+    }
+   },
+   "league_trends": [
+    {
+     "trend": "Fade big underdogs",
+     "market": "1H ML",
+     "record": "64-19",
+     "pct": "77%",
+     "games": 83,
+     "fits_tonight": [
+      "Dallas Cowboys at Seattle Seahawks"
+     ]
+    },
+    {
+     "trend": "Back big favorites",
+     "market": "1H ML",
+     "record": "81-30",
+     "pct": "73%",
+     "games": 111,
+     "fits_tonight": [
+      "Dallas Cowboys at Seattle Seahawks"
+     ]
+    },
+    {
+     "trend": "Back big favorites",
+     "market": "Game ML",
+     "record": "99-37",
+     "pct": "73%",
+     "games": 136,
+     "fits_tonight": [
+      "Dallas Cowboys at Seattle Seahawks"
+     ]
+    },
+    {
+     "trend": "Back big favorites",
+     "market": "1Q ML",
+     "record": "44-20",
+     "pct": "69%",
+     "games": 64,
+     "fits_tonight": [
+      "Dallas Cowboys at Seattle Seahawks"
+     ]
+    },
+    {
+     "trend": "Back home favorites",
+     "market": "1H ML",
+     "record": "69-33",
+     "pct": "68%",
+     "games": 102,
+     "fits_tonight": [
+      "Dallas Cowboys at Seattle Seahawks"
+     ]
+    },
+    {
+     "trend": "Back home favorites",
+     "market": "1Q ML",
+     "record": "56-29",
+     "pct": "66%",
+     "games": 85,
+     "fits_tonight": [
+      "Dallas Cowboys at Seattle Seahawks"
+     ]
+    },
+    {
+     "trend": "Back rested teams",
+     "market": "2H ML",
+     "record": "42-22",
+     "pct": "66%",
+     "games": 64,
+     "fits_tonight": [
+      "Dallas Cowboys at Seattle Seahawks"
+     ]
+    },
+    {
+     "trend": "Back rested teams",
+     "market": "Game ML",
+     "record": "43-24",
+     "pct": "64%",
+     "games": 67,
+     "fits_tonight": [
+      "Dallas Cowboys at Seattle Seahawks"
+     ]
+    },
+    {
+     "trend": "Under: rest edge games",
+     "market": "1H O/U",
+     "record": "43-24",
+     "pct": "64%",
+     "games": 67,
+     "fits_tonight": [
+      "Dallas Cowboys at Seattle Seahawks"
+     ]
+    },
+    {
+     "trend": "Back rested teams",
+     "market": "2H Spread",
+     "record": "41-26",
+     "pct": "61%",
+     "games": 67,
+     "fits_tonight": [
+      "Dallas Cowboys at Seattle Seahawks"
+     ]
+    },
+    {
+     "trend": "Fade small underdogs",
+     "market": "1Q ML",
+     "record": "50-33",
+     "pct": "60%",
+     "games": 83,
+     "fits_tonight": [
+      "Dallas Cowboys at Seattle Seahawks"
+     ]
+    },
+    {
+     "trend": "Back rested teams",
+     "market": "Game Spread",
+     "record": "38-27",
+     "pct": "58%",
+     "games": 65,
+     "fits_tonight": [
+      "Dallas Cowboys at Seattle Seahawks"
+     ]
+    },
+    {
+     "trend": "Fade big underdogs",
+     "market": "1H Spread",
+     "record": "51-38",
+     "pct": "57%",
+     "games": 89,
+     "fits_tonight": [
+      "Dallas Cowboys at Seattle Seahawks"
+     ]
+    },
+    {
+     "trend": "Over: conference games",
+     "market": "1Q O/U",
+     "record": "36-30",
+     "pct": "55%",
+     "games": 66,
+     "fits_tonight": [
+      "Dallas Cowboys at Seattle Seahawks"
+     ]
+    },
+    {
+     "trend": "Back big favorites",
+     "market": "1H Spread",
+     "record": "67-51",
+     "pct": "57%",
+     "games": 118,
+     "fits_tonight": [
+      "Dallas Cowboys at Seattle Seahawks"
+     ]
+    },
+    {
+     "trend": "Over: conference games",
+     "market": "1H O/U",
+     "record": "36-31",
+     "pct": "54%",
+     "games": 67,
+     "fits_tonight": [
+      "Dallas Cowboys at Seattle Seahawks"
+     ]
+    },
+    {
+     "trend": "Back home favorites",
+     "market": "1H Spread",
+     "record": "60-48",
+     "pct": "56%",
+     "games": 108,
+     "fits_tonight": [
+      "Dallas Cowboys at Seattle Seahawks"
+     ]
+    },
+    {
+     "trend": "Under: rest edge games",
+     "market": "1Q O/U",
+     "record": "38-28",
+     "pct": "58%",
+     "games": 66,
+     "fits_tonight": [
+      "Dallas Cowboys at Seattle Seahawks"
+     ]
+    }
+   ],
+   "edge_plays": [],
+   "week": "Week 13",
+   "weekly_preview": "NFL Week 13 Preview"
+  },
+  "College Basketball": {
+   "sport": "College Basketball",
+   "segments": "1st half",
+   "date": "2026-12-07",
+   "games_on_the_slate": 14,
+   "games": [
+    {
+     "id": "401906796",
+     "matchup": "Alabama A&M at Mississippi State",
+     "away": {
+      "code": "AAMU",
+      "name": "Alabama A&M"
+     },
+     "home": {
+      "code": "MSST",
+      "name": "Mississippi State"
+     },
+     "start": "7:00 PM ET",
+     "matchup_of_the_day": false,
+     "lead_game": false,
+     "trends": [],
+     "streaks": [],
+     "lines": {
+      "1H": {
+       "moneyline": {
+        "AAMU": {
+         "open": 1300,
+         "now": 1350,
+         "best_book": "Caesars"
+        },
+        "MSST": {
+         "open": -2800,
+         "now": -2800,
+         "best_book": "DraftKings"
+        }
+       },
+       "spread": {
+        "AAMU": {
+         "open": 14.5,
+         "now": 14.5,
+         "price": -102,
+         "best_book": "FanDuel"
+        },
+        "MSST": {
+         "open": -14.5,
+         "now": -14.5,
+         "price": -115,
+         "best_book": "Caesars"
+        }
+       },
+       "total": {
+        "open": 68.5,
+        "now": 68.5,
+        "over": -115,
+        "under": -105,
+        "best_book_over": "Fanatics"
+       }
+      }
+     }
+    },
+    {
+     "id": "401920986",
+     "matchup": "East Texas A&M at Lamar",
+     "away": {
+      "code": "ETAM",
+      "name": "East Texas A&M"
+     },
+     "home": {
+      "code": "LAM",
+      "name": "Lamar"
+     },
+     "start": "7:00 PM ET",
+     "matchup_of_the_day": false,
+     "lead_game": false,
+     "trends": [
+      {
+       "trend": "Over: conference games (Game O/U)",
+       "season_record": "50-37",
+       "season_pct": "57%"
+      },
+      {
+       "trend": "Over: conference games (2H O/U)",
+       "season_record": "49-38",
+       "season_pct": "56%"
+      }
+     ],
+     "streaks": [
+      "East Texas A&M have failed to cover the 1st half spread 6 straight"
+     ],
+     "lines": {
+      "1H": {
+       "moneyline": {
+        "ETAM": {
+         "open": 310,
+         "now": 310,
+         "best_book": "FanDuel"
+        },
+        "LAM": {
+         "open": -385,
+         "now": -385,
+         "best_book": "Caesars"
+        }
+       },
+       "spread": {
+        "ETAM": {
+         "open": 6.5,
+         "now": 6.5,
+         "price": -110,
+         "best_book": "theScore Bet"
+        },
+        "LAM": {
+         "open": -6.5,
+         "now": -6.5,
+         "price": -105,
+         "best_book": "Caesars"
+        }
+       },
+       "total": {
+        "open": 71.5,
+        "now": 71.5,
+        "over": -120,
+        "under": -106,
+        "best_book_over": "DraftKings"
+       }
+      }
+     }
+    },
+    {
+     "id": "401911205",
+     "matchup": "Fairleigh Dickinson at Fordham",
+     "away": {
+      "code": "FDU",
+      "name": "Fairleigh Dickinson"
+     },
+     "home": {
+      "code": "FORD",
+      "name": "Fordham"
+     },
+     "start": "7:00 PM ET",
+     "matchup_of_the_day": false,
+     "lead_game": false,
+     "trends": [],
+     "streaks": [],
+     "lines": {
+      "1H": {
+       "moneyline": {
+        "FDU": {
+         "open": 500,
+         "now": 500,
+         "best_book": "Caesars"
+        },
+        "FORD": {
+         "open": -550,
+         "now": -700,
+         "best_book": "Caesars"
+        }
+       },
+       "spread": {
+        "FDU": {
+         "open": 8.5,
+         "now": 8.5,
+         "price": 110,
+         "best_book": "Fanatics"
+        },
+        "FORD": {
+         "open": -8.5,
+         "now": -8.5,
+         "price": -118,
+         "best_book": "FanDuel"
+        }
+       },
+       "total": {
+        "open": 65.5,
+        "now": 65.5,
+        "over": -120,
+        "under": -104,
+        "best_book_over": "FanDuel"
+       }
+      }
+     }
+    },
+    {
+     "id": "401920821",
+     "matchup": "Houston Christian at SE Louisiana",
+     "away": {
+      "code": "HCU",
+      "name": "Houston Christian"
+     },
+     "home": {
+      "code": "SELA",
+      "name": "SE Louisiana"
+     },
+     "start": "7:00 PM ET",
+     "matchup_of_the_day": false,
+     "lead_game": false,
+     "trends": [
+      {
+       "trend": "Over: conference games (Game O/U)",
+       "season_record": "50-37",
+       "season_pct": "57%"
+      },
+      {
+       "trend": "Over: conference games (2H O/U)",
+       "season_record": "49-38",
+       "season_pct": "56%"
+      },
+      {
+       "trend": "Back small underdogs (Game Spread)",
+       "season_record": "200-156",
+       "season_pct": "56%"
+      },
+      {
+       "trend": "Fade small favorites (Game Spread)",
+       "season_record": "166-132",
+       "season_pct": "56%"
+      },
+      {
+       "trend": "Over: home underdog games (1H O/U)",
+       "season_record": "174-153",
+       "season_pct": "53%"
+      }
+     ],
+     "streaks": [
+      "Houston Christian 1st halves have gone Over 6 straight",
+      "SE Louisiana 1st halves have gone Over 3 straight",
+      "Houston Christian have covered the 1st half spread 4 straight",
+      "SE Louisiana have covered the 1st half spread 4 straight"
+     ],
+     "lines": {
+      "1H": {
+       "moneyline": {
+        "HCU": {
+         "open": -120,
+         "now": -135,
+         "best_book": "Caesars"
+        },
+        "SELA": {
+         "open": 110,
+         "now": 118,
+         "best_book": "FanDuel"
+        }
+       },
+       "spread": {
+        "HCU": {
+         "open": -0.5,
+         "now": -1.5,
+         "price": -105,
+         "best_book": "Caesars"
+        },
+        "SELA": {
+         "open": 0.5,
+         "now": 1.5,
+         "price": -114,
+         "best_book": "FanDuel"
+        }
+       },
+       "total": {
+        "open": 65.5,
+        "now": 65.5,
+        "over": -110,
+        "under": -110,
+        "best_book_over": "Fanatics"
+       }
+      }
+     }
+    },
+    {
+     "id": "401921882",
+     "matchup": "Indiana at Iowa",
+     "away": {
+      "code": "IU",
+      "name": "Indiana"
+     },
+     "home": {
+      "code": "IOWA",
+      "name": "Iowa"
+     },
+     "start": "7:00 PM ET",
+     "matchup_of_the_day": false,
+     "lead_game": false,
+     "trends": [
+      {
+       "trend": "Over: conference games (Game O/U)",
+       "season_record": "50-37",
+       "season_pct": "57%"
+      },
+      {
+       "trend": "Over: conference games (2H O/U)",
+       "season_record": "49-38",
+       "season_pct": "56%"
+      },
+      {
+       "trend": "Back small underdogs (Game Spread)",
+       "season_record": "200-156",
+       "season_pct": "56%"
+      },
+      {
+       "trend": "Fade small favorites (Game Spread)",
+       "season_record": "166-132",
+       "season_pct": "56%"
+      },
+      {
+       "trend": "IU has covered the 1st half spread",
+       "season_record": "6-4",
+       "season_pct": "60%"
+      }
+     ],
+     "streaks": [
+      "Iowa have failed to cover the 1st half spread 3 straight"
+     ],
+     "lines": {
+      "1H": {
+       "moneyline": {
+        "IU": {
+         "open": 116,
+         "now": 116,
+         "best_book": "FanDuel"
+        },
+        "IOWA": {
+         "open": -135,
+         "now": -135,
+         "best_book": "Caesars"
+        }
+       },
+       "spread": {
+        "IU": {
+         "open": 1.5,
+         "now": 1.5,
+         "price": -115,
+         "best_book": "Caesars"
+        },
+        "IOWA": {
+         "open": -1.5,
+         "now": -1.5,
+         "price": -105,
+         "best_book": "Caesars"
+        }
+       },
+       "total": {
+        "open": 65.5,
+        "now": 65.5,
+        "over": -110,
+        "under": 100,
+        "best_book_over": "DraftKings"
+       }
+      }
+     }
+    },
+    {
+     "id": "401919832",
+     "matchup": "Mercyhurst at Coppin State",
+     "away": {
+      "code": "MERC",
+      "name": "Mercyhurst"
+     },
+     "home": {
+      "code": "COPP",
+      "name": "Coppin State"
+     },
+     "start": "7:00 PM ET",
+     "matchup_of_the_day": false,
+     "lead_game": false,
+     "trends": [
+      {
+       "trend": "Back small underdogs (Game Spread)",
+       "season_record": "200-156",
+       "season_pct": "56%"
+      },
+      {
+       "trend": "Fade small favorites (Game Spread)",
+       "season_record": "166-132",
+       "season_pct": "56%"
+      },
+      {
+       "trend": "Over: home underdog games (1H O/U)",
+       "season_record": "174-153",
+       "season_pct": "53%"
+      }
+     ],
+     "streaks": [
+      "Coppin State have covered the 1st half spread 3 straight"
+     ],
+     "lines": {
+      "1H": {
+       "moneyline": {
+        "MERC": {
+         "open": -120,
+         "now": -115,
+         "best_book": "Caesars"
+        },
+        "COPP": {
+         "open": 100,
+         "now": -102,
+         "best_book": "FanDuel"
+        }
+       },
+       "spread": {
+        "MERC": {
+         "open": -0.5,
+         "now": -0.5,
+         "price": 100,
+         "best_book": "Caesars"
+        },
+        "COPP": {
+         "open": 0.5,
+         "now": 0.5,
+         "price": -112,
+         "best_book": "FanDuel"
+        }
+       },
+       "total": {
+        "open": 59.5,
+        "now": 59.5,
+        "over": -115,
+        "under": -105,
+        "best_book_over": "DraftKings"
+       }
+      }
+     }
+    },
+    {
+     "id": "401920871",
+     "matchup": "NJIT at Seton Hall",
+     "away": {
+      "code": "NJIT",
+      "name": "NJIT"
+     },
+     "home": {
+      "code": "HALL",
+      "name": "Seton Hall"
+     },
+     "start": "7:00 PM ET",
+     "matchup_of_the_day": false,
+     "lead_game": false,
+     "trends": [],
+     "streaks": [],
+     "lines": {
+      "1H": {
+       "moneyline": {
+        "NJIT": {
+         "open": 1550,
+         "now": 1700,
+         "best_book": "Fanatics"
+        },
+        "HALL": {
+         "open": -3000,
+         "now": -3500,
+         "best_book": "DraftKings"
+        }
+       },
+       "spread": {
+        "NJIT": {
+         "open": 15.5,
+         "now": 15.5,
+         "price": -118,
+         "best_book": "FanDuel"
+        },
+        "HALL": {
+         "open": -15.5,
+         "now": -15.5,
+         "price": -105,
+         "best_book": "DraftKings"
+        }
+       },
+       "total": {
+        "open": 64.5,
+        "now": 64.5,
+        "over": -110,
+        "under": -110,
+        "best_book_over": "Fanatics"
+       }
+      }
+     }
+    },
+    {
+     "id": "401920204",
+     "matchup": "North Carolina Central at VCU",
+     "away": {
+      "code": "NCCU",
+      "name": "North Carolina Central"
+     },
+     "home": {
+      "code": "VCU",
+      "name": "VCU"
+     },
+     "start": "7:00 PM ET",
+     "matchup_of_the_day": false,
+     "lead_game": false,
+     "trends": [],
+     "streaks": [
+      "North Carolina Central have failed to cover the 1st half spread 3 straight",
+      "VCU 1st halves have gone Over 5 straight"
+     ],
+     "lines": {
+      "1H": {
+       "moneyline": {
+        "NCCU": {
+         "open": 2500,
+         "now": 2500,
+         "best_book": "FanDuel"
+        },
+        "VCU": {
+         "open": -10000,
+         "now": -10000,
+         "best_book": "FanDuel"
+        }
+       },
+       "spread": {
+        "NCCU": {
+         "open": 17.5,
+         "now": 17.5,
+         "price": -112,
+         "best_book": "FanDuel"
+        },
+        "VCU": {
+         "open": -17.5,
+         "now": -17.5,
+         "price": -112,
+         "best_book": "FanDuel"
+        }
+       },
+       "total": {
+        "open": 66.5,
+        "now": 66.5,
+        "over": -118,
+        "under": -108,
+        "best_book_over": "FanDuel"
+       }
+      }
+     }
+    },
+    {
+     "id": "401921188",
+     "matchup": "Pennsylvania at Lafayette",
+     "away": {
+      "code": "PENN",
+      "name": "Pennsylvania"
+     },
+     "home": {
+      "code": "LAF",
+      "name": "Lafayette"
+     },
+     "start": "7:00 PM ET",
+     "matchup_of_the_day": false,
+     "lead_game": false,
+     "trends": [
+      {
+       "trend": "Over: home underdog games (1H O/U)",
+       "season_record": "174-153",
+       "season_pct": "53%"
+      }
+     ],
+     "streaks": [
+      "Lafayette 1st halves have gone Over 3 straight"
+     ],
+     "lines": {
+      "1H": {
+       "moneyline": {
+        "PENN": {
+         "open": -145,
+         "now": -160,
+         "best_book": "Caesars"
+        },
+        "LAF": {
+         "open": 140,
+         "now": 136,
+         "best_book": "FanDuel"
+        }
+       },
+       "spread": {
+        "PENN": {
+         "open": -2.5,
+         "now": -2.5,
+         "price": 100,
+         "best_book": "Caesars"
+        },
+        "LAF": {
+         "open": 2.5,
+         "now": 2.5,
+         "price": -120,
+         "best_book": "FanDuel"
+        }
+       },
+       "total": {
+        "open": 70.5,
+        "now": 70.5,
+        "over": -110,
+        "under": -110,
+        "best_book_over": "Fanatics"
+       }
+      }
+     }
+    },
+    {
+     "id": "401917562",
+     "matchup": "Florida Gulf Coast at Loyola Marymount",
+     "away": {
+      "code": "FGCU",
+      "name": "Florida Gulf Coast"
+     },
+     "home": {
+      "code": "LMU",
+      "name": "Loyola Marymount"
+     },
+     "start": "7:30 PM ET",
+     "matchup_of_the_day": false,
+     "lead_game": false,
+     "trends": [],
+     "streaks": [
+      "Florida Gulf Coast have covered the 1st half spread 3 straight",
+      "Loyola Marymount 1st halves have gone Under 3 straight"
+     ],
+     "lines": {
+      "1H": {
+       "moneyline": {
+        "FGCU": {
+         "open": 215,
+         "now": 205,
+         "best_book": "FanDuel"
+        },
+        "LMU": {
+         "open": -250,
+         "now": -240,
+         "best_book": "Caesars"
+        }
+       },
+       "spread": {
+        "FGCU": {
+         "open": 4.5,
+         "now": 4.5,
+         "price": -115,
+         "best_book": "Caesars"
+        },
+        "LMU": {
+         "open": -4.5,
+         "now": -4.5,
+         "price": -105,
+         "best_book": "Caesars"
+        }
+       },
+       "total": {
+        "open": 69.5,
+        "now": 68.5,
+        "over": -110,
+        "under": -110,
+        "best_book_over": "Fanatics"
+       }
+      }
+     }
+    },
+    {
+     "id": "401924994",
+     "matchup": "Incarnate Word at McNeese",
+     "away": {
+      "code": "UIW",
+      "name": "Incarnate Word"
+     },
+     "home": {
+      "code": "MCNS",
+      "name": "McNeese"
+     },
+     "start": "7:30 PM ET",
+     "matchup_of_the_day": false,
+     "lead_game": false,
+     "trends": [
+      {
+       "trend": "Over: conference games (Game O/U)",
+       "season_record": "50-37",
+       "season_pct": "57%"
+      },
+      {
+       "trend": "Over: conference games (2H O/U)",
+       "season_record": "49-38",
+       "season_pct": "56%"
+      }
+     ],
+     "streaks": [],
+     "lines": {
+      "1H": {
+       "moneyline": {
+        "UIW": {
+         "open": 575,
+         "now": 550,
+         "best_book": "Fanatics"
+        },
+        "MCNS": {
+         "open": -1000,
+         "now": -950,
+         "best_book": "Fanatics"
+        }
+       },
+       "spread": {
+        "UIW": {
+         "open": 11.5,
+         "now": 10.5,
+         "price": -110,
+         "best_book": "Fanatics"
+        },
+        "MCNS": {
+         "open": -11.5,
+         "now": -10.5,
+         "price": -110,
+         "best_book": "Fanatics"
+        }
+       },
+       "total": {
+        "open": 67.5,
+        "now": 67.5,
+        "over": -110,
+        "under": -110,
+        "best_book_over": "Fanatics"
+       }
+      }
+     }
+    },
+    {
+     "id": "401925052",
+     "matchup": "Texas A&M-Corpus Christi at LSU New Orleans",
+     "away": {
+      "code": "AMCC",
+      "name": "Texas A&M-Corpus Christi"
+     },
+     "home": {
+      "code": "NOLA",
+      "name": "LSU New Orleans"
+     },
+     "start": "7:30 PM ET",
+     "matchup_of_the_day": false,
+     "lead_game": false,
+     "trends": [
+      {
+       "trend": "Over: conference games (Game O/U)",
+       "season_record": "50-37",
+       "season_pct": "57%"
+      },
+      {
+       "trend": "Over: conference games (2H O/U)",
+       "season_record": "49-38",
+       "season_pct": "56%"
+      },
+      {
+       "trend": "Back small underdogs (Game Spread)",
+       "season_record": "200-156",
+       "season_pct": "56%"
+      },
+      {
+       "trend": "Over: home underdog games (1H O/U)",
+       "season_record": "174-153",
+       "season_pct": "53%"
+      }
+     ],
+     "streaks": [
+      "LSU New Orleans 1st halves have gone Over 3 straight",
+      "Texas A&M-Corpus Christi have covered the 1st half spread 3 straight",
+      "LSU New Orleans have failed to cover the 1st half spread 3 straight"
+     ],
+     "lines": {
+      "1H": {
+       "moneyline": {
+        "AMCC": {
+         "open": -140,
+         "now": -150,
+         "best_book": "FanDuel"
+        },
+        "NOLA": {
+         "open": 124,
+         "now": 124,
+         "best_book": "DraftKings"
+        }
+       },
+       "spread": {
+        "AMCC": {
+         "open": -1.5,
+         "now": -1.5,
+         "price": -112,
+         "best_book": "FanDuel"
+        },
+        "NOLA": {
+         "open": 1.5,
+         "now": 1.5,
+         "price": -105,
+         "best_book": "Fanatics"
+        }
+       },
+       "total": {
+        "open": 68.5,
+        "now": 68.5,
+        "over": -110,
+        "under": -110,
+        "best_book_over": "Fanatics"
+       }
+      }
+     }
+    },
+    {
+     "id": "401918458",
+     "matchup": "William & Mary at Ole Miss",
+     "away": {
+      "code": "WM",
+      "name": "William & Mary"
+     },
+     "home": {
+      "code": "MISS",
+      "name": "Ole Miss"
+     },
+     "start": "8:00 PM ET",
+     "matchup_of_the_day": false,
+     "lead_game": false,
+     "trends": [],
+     "streaks": [],
+     "lines": {
+      "1H": {
+       "moneyline": {
+        "WM": {
+         "open": 980,
+         "now": 1100,
+         "best_book": "Fanatics"
+        },
+        "MISS": {
+         "open": -1400,
+         "now": -1450,
+         "best_book": "DraftKings"
+        }
+       },
+       "spread": {
+        "WM": {
+         "open": 12.5,
+         "now": 12.5,
+         "price": -105,
+         "best_book": "Fanatics"
+        },
+        "MISS": {
+         "open": -12.5,
+         "now": -12.5,
+         "price": -110,
+         "best_book": "FanDuel"
+        }
+       },
+       "total": {
+        "open": 75.5,
+        "now": 74.5,
+        "over": -110,
+        "under": -110,
+        "best_book_over": "Fanatics"
+       }
+      }
+     }
+    },
+    {
+     "id": "401906810",
+     "matchup": "Alabama State at Oklahoma",
+     "away": {
+      "code": "ALST",
+      "name": "Alabama State"
+     },
+     "home": {
+      "code": "OU",
+      "name": "Oklahoma"
+     },
+     "start": "9:00 PM ET",
+     "matchup_of_the_day": false,
+     "lead_game": false,
+     "trends": [],
+     "streaks": [
+      "Oklahoma have failed to cover the 1st half spread 8 straight"
+     ],
+     "lines": {
+      "1H": {
+       "moneyline": {
+        "ALST": {
+         "open": 1500,
+         "now": 1300,
+         "best_book": "FanDuel"
+        },
+        "OU": {
+         "open": -2500,
+         "now": -2500,
+         "best_book": "DraftKings"
+        }
+       },
+       "spread": {
+        "ALST": {
+         "open": 14.5,
+         "now": 14.5,
+         "price": -110,
+         "best_book": "FanDuel"
+        },
+        "OU": {
+         "open": -14.5,
+         "now": -14.5,
+         "price": -105,
+         "best_book": "Caesars"
+        }
+       },
+       "total": {
+        "open": 67.5,
+        "now": 67.5,
+        "over": -105,
+        "under": -115,
+        "best_book_over": "Fanatics"
+       }
+      }
+     }
+    }
+   ],
+   "trends_page": "/college-basketball/trends/",
+   "teams": {
+    "AAMU": {
+     "name": "Alabama A&M",
+     "rates": []
+    },
+    "ALST": {
+     "name": "Alabama State",
+     "rates": []
+    },
+    "COPP": {
+     "name": "Coppin State",
+     "rates": [
+      {
+       "rate": "won the 1H",
+       "this season": {
+        "record": "4-6",
+        "pct": "40%",
+        "games": 10
+       }
+      }
+     ]
+    },
+    "ETAM": {
+     "name": "East Texas A&M",
+     "rates": []
+    },
+    "FDU": {
+     "name": "Fairleigh Dickinson",
+     "rates": []
+    },
+    "FGCU": {
+     "name": "Florida Gulf Coast",
+     "rates": []
+    },
+    "FORD": {
+     "name": "Fordham",
+     "rates": [
+      {
+       "rate": "won the 1H",
+       "this season": {
+        "record": "7-3",
+        "pct": "70%",
+        "games": 10
+       }
+      }
+     ]
+    },
+    "HCU": {
+     "name": "Houston Christian",
+     "rates": []
+    },
+    "UIW": {
+     "name": "Incarnate Word",
+     "rates": []
+    },
+    "IU": {
+     "name": "Indiana",
+     "rates": [
+      {
+       "rate": "covered the 1H spread",
+       "this season": {
+        "record": "6-4",
+        "pct": "60%",
+        "games": 10
+       },
+       "at home": {
+        "record": "6-4",
+        "pct": "60%",
+        "games": 10
+       },
+       "as favorites": {
+        "record": "6-4",
+        "pct": "60%",
+        "games": 10
+       }
+      },
+      {
+       "rate": "went Over the 1H total",
+       "this season": {
+        "record": "5-5",
+        "pct": "50%",
+        "games": 10
+       },
+       "at home": {
+        "record": "5-5",
+        "pct": "50%",
+        "games": 10
+       },
+       "as favorites": {
+        "record": "5-5",
+        "pct": "50%",
+        "games": 10
+       }
+      }
+     ]
+    },
+    "IOWA": {
+     "name": "Iowa",
+     "rates": []
+    },
+    "LAF": {
+     "name": "Lafayette",
+     "rates": [
+      {
+       "rate": "won the 1H",
+       "this season": {
+        "record": "6-5",
+        "pct": "55%",
+        "games": 11
+       }
+      }
+     ]
+    },
+    "LAM": {
+     "name": "Lamar",
+     "rates": []
+    },
+    "LMU": {
+     "name": "Loyola Marymount",
+     "rates": []
+    },
+    "NOLA": {
+     "name": "LSU New Orleans",
+     "rates": []
+    },
+    "MCNS": {
+     "name": "McNeese",
+     "rates": []
+    },
+    "MERC": {
+     "name": "Mercyhurst",
+     "rates": [
+      {
+       "rate": "won the 1H",
+       "this season": {
+        "record": "3-8",
+        "pct": "27%",
+        "games": 11
+       }
+      }
+     ]
+    },
+    "MSST": {
+     "name": "Mississippi State",
+     "rates": []
+    },
+    "NJIT": {
+     "name": "NJIT",
+     "rates": [
+      {
+       "rate": "covered the 1H spread",
+       "this season": {
+        "record": "5-6",
+        "pct": "45%",
+        "games": 11
+       }
+      },
+      {
+       "rate": "went Over the 1H total",
+       "this season": {
+        "record": "5-6",
+        "pct": "45%",
+        "games": 11
+       }
+      },
+      {
+       "rate": "won the 1H",
+       "this season": {
+        "record": "3-8",
+        "pct": "27%",
+        "games": 11
+       }
+      }
+     ]
+    },
+    "NCCU": {
+     "name": "North Carolina Central",
+     "rates": [
+      {
+       "rate": "won the 1H",
+       "this season": {
+        "record": "3-7",
+        "pct": "30%",
+        "games": 10
+       }
+      }
+     ]
+    },
+    "OU": {
+     "name": "Oklahoma",
+     "rates": []
+    },
+    "MISS": {
+     "name": "Ole Miss",
+     "rates": []
+    },
+    "PENN": {
+     "name": "Pennsylvania",
+     "rates": [
+      {
+       "rate": "won the 1H",
+       "this season": {
+        "record": "7-4",
+        "pct": "64%",
+        "games": 11
+       }
+      }
+     ]
+    },
+    "SELA": {
+     "name": "SE Louisiana",
+     "rates": []
+    },
+    "HALL": {
+     "name": "Seton Hall",
+     "rates": []
+    },
+    "AMCC": {
+     "name": "Texas A&M-Corpus Christi",
+     "rates": []
+    },
+    "VCU": {
+     "name": "VCU",
+     "rates": []
+    },
+    "WM": {
+     "name": "William & Mary",
+     "rates": [
+      {
+       "rate": "won the 1H",
+       "this season": {
+        "record": "7-3",
+        "pct": "70%",
+        "games": 10
+       }
+      }
+     ]
+    }
+   },
+   "league_trends": [
+    {
+     "trend": "Fade teams off a blowout",
+     "market": "Game ML",
+     "record": "430-266",
+     "pct": "62%",
+     "games": 696,
+     "fits_tonight": [
+      "Mercyhurst at Coppin State",
+      "Houston Christian at SE Louisiana"
+     ]
+    },
+    {
+     "trend": "Over: conference games",
+     "market": "Game O/U",
+     "record": "50-37",
+     "pct": "57%",
+     "games": 87,
+     "fits_tonight": [
+      "Houston Christian at SE Louisiana",
+      "East Texas A&M at Lamar",
+      "Indiana at Iowa",
+      "Incarnate Word at McNeese",
+      "Texas A&M-Corpus Christi at LSU New Orleans"
+     ]
+    },
+    {
+     "trend": "Over: conference games",
+     "market": "2H O/U",
+     "record": "49-38",
+     "pct": "56%",
+     "games": 87,
+     "fits_tonight": [
+      "Houston Christian at SE Louisiana",
+      "East Texas A&M at Lamar",
+      "Indiana at Iowa",
+      "Incarnate Word at McNeese",
+      "Texas A&M-Corpus Christi at LSU New Orleans"
+     ]
+    },
+    {
+     "trend": "Fade teams off a loss",
+     "market": "Game ML",
+     "record": "503-368",
+     "pct": "58%",
+     "games": 871,
+     "fits_tonight": [
+      "Mercyhurst at Coppin State",
+      "North Carolina Central at VCU",
+      "Houston Christian at SE Louisiana",
+      "Pennsylvania at Lafayette",
+      "Incarnate Word at McNeese",
+      "Texas A&M-Corpus Christi at LSU New Orleans",
+      "Alabama State at Oklahoma"
+     ]
+    },
+    {
+     "trend": "Back small underdogs",
+     "market": "Game Spread",
+     "record": "200-156",
+     "pct": "56%",
+     "games": 356,
+     "fits_tonight": [
+      "Mercyhurst at Coppin State",
+      "Houston Christian at SE Louisiana",
+      "Indiana at Iowa",
+      "Texas A&M-Corpus Christi at LSU New Orleans"
+     ]
+    },
+    {
+     "trend": "Fade small favorites",
+     "market": "Game Spread",
+     "record": "166-132",
+     "pct": "56%",
+     "games": 298,
+     "fits_tonight": [
+      "Mercyhurst at Coppin State",
+      "Houston Christian at SE Louisiana",
+      "Indiana at Iowa"
+     ]
+    },
+    {
+     "trend": "Over: home underdog games",
+     "market": "1H O/U",
+     "record": "174-153",
+     "pct": "53%",
+     "games": 327,
+     "fits_tonight": [
+      "Mercyhurst at Coppin State",
+      "Houston Christian at SE Louisiana",
+      "Pennsylvania at Lafayette",
+      "Texas A&M-Corpus Christi at LSU New Orleans"
+     ]
+    }
+   ],
+   "edge_plays": []
+  }
+ },
+ "trends_page": "/trends/",
+ "boxes": {
+  "stat_of_night": {
+   "sport": "nba",
+   "number": "90%",
+   "line": "IND Under the 1H total · 9-1 at home",
+   "text": "The Indiana Pacers went Under the 1H total in 9 of 10 games at home."
+  },
+  "league_trend": {
+   "sport": "nfl",
+   "number": "77%",
+   "line": "Fade big underdogs · 1H ML · 64-19",
+   "text": "Fade big underdogs 64-19 this season; tonight it fits Dallas Cowboys at Seattle Seahawks.",
+   "id": "tier4:1h:ml:fade"
+  }
+ }
+}
