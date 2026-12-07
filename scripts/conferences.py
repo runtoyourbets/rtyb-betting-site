@@ -603,6 +603,169 @@ def seasons_of(sp):
     return doc, out
 
 
+# --------------------------------------------------------------- About
+# Chris, Dec 7: a breakdown of each conference (content/conferences/{sport}/{slug}.md,
+# written once and checked: members, realignment, the last title game, playoff teams;
+# {{count}} and {{states}} filled from the teams file), then the live numbers the build
+# writes (the best teams in the first segment's markets, non-conference play, the last
+# title game, the biggest win), then an FAQ from the same numbers (FAQPage data).
+STATES = os.path.join(ROOT, 'content', 'conferences', 'states.json')
+SEG_NAME = {'1q': '1st Quarter', '1h': '1st Half', '1p': '1st Period', 'game': 'game'}
+
+
+def states_line(members):
+    """'Texas (4), California (2), Utah' : each state with more than one school counted."""
+    st = read_json(STATES, {}) or {}
+    n = {}
+    for t in members:
+        if st.get(t):
+            n[st[t]] = n.get(st[t], 0) + 1
+    return ', '.join(f'{k} ({v})' if v > 1 else k for k, v in sorted(n.items(), key=lambda x: (-x[1], x[0])))
+
+
+def breakdown(sp, slug, members):
+    path = os.path.join(ROOT, 'content', 'conferences', sp['key'], f'{slug}.md')
+    try:
+        with open(path, encoding='utf-8') as f:
+            md = f.read().strip()
+    except OSError:
+        return ''
+    return md.replace('{{count}}', str(len(members))).replace('{{states}}', states_line(members))
+
+
+def team_recs(sp, games, members, k):
+    """{team: {'ats', 'over', 'ml'}: Rec} over every graded game this season, segment k."""
+    S = Season(sp, {}, {}, None)
+    out = {t: {'ats': Rec(), 'over': Rec(), 'ml': Rec()} for t in members}
+    for gs in games.values():
+        for g in gs:
+            if g.get('state') != 'final':
+                continue
+            r, o = S.seg(g, k), S.odds(g, k)
+            if not r:
+                continue
+            for side in ('away', 'home'):
+                t = g[side]
+                if t not in out:
+                    continue
+                out[t]['ats'].add(side_res(r, 'ats', side), side_u(r, 'ats', side))
+                if (o.get('total') or {}).get('line') is not None:
+                    out[t]['over'].add(r.get('tot') if r.get('tot') != 'NA' else None)
+                out[t]['ml'].add(side_res(r, 'su', side), side_u(r, 'su', side))
+    return out
+
+
+def best_of(recs, m, minimum):
+    xs = [(t, r[m]) for t, r in recs.items() if r[m].n >= minimum]
+    return max(xs, key=lambda x: (x[1].w / x[1].n, x[1].n)) if xs else None
+
+
+def title_game(games, members, name, conf):
+    """Football's latest conference title game ("SEC Championship", "Conference USA Championship"): (date, game) or None."""
+    names = {name, conf, re.sub(r' Conference$', '', conf)}
+    xs = [(d, g) for d, gs in games.items() for g in gs
+          if g.get('state') == 'final' and g.get('as') is not None and g['away'] in members and g['home'] in members
+          and re.search(r'Championship$', g.get('note') or '') and any(n in (g.get('note') or '') for n in names)]
+    return max(xs, key=lambda x: x[0]) if xs else None
+
+
+def about_md(sp, sport, doc, slug, name, conf, members):
+    """The About block's Markdown and its FAQ (the FAQ is part of the Markdown)."""
+    word = SPORT_WORD.get(sp['key'], sp['label'])
+    k1 = sp['segments'][0]['key']
+    seg = SEG_NAME.get(k1, sp['segments'][0]['label'])
+    games = doc.get('games') or {}
+    code = sport.full_name
+    minimum = 5 if sp.get('schedule') == 'week' else 8
+    recs = team_recs(sp, games, members, k1)
+    ats, over, ml = best_of(recs, 'ats', minimum), best_of(recs, 'over', minimum), best_of(recs, 'ml', minimum)
+    teams = doc.get('teams') or {}
+    non = leader_rows(sp, teams, games, k1, 'non')
+    conf_rows = leader_rows(sp, teams, games, k1, 'conf')
+    order = sorted(LAUNCH[sp['key']], key=lambda x: -(non[x[0]]['ats'].pct if non[x[0]]['ats'].n else -1))
+    rank = next((i + 1 for i, x in enumerate(order) if x[0] == slug), None)
+    nr, cr = non[slug], conf_rows[slug]
+    tg = title_game(games, members, name, conf) if sp['key'] in NO_TOURNEY else None
+    past = past_seasons(sp, doc) if sp['key'] not in NO_TOURNEY else []
+    ch = champion(past[0][1], name) if past else None   # basketball: last season's conference tournament
+    big = None
+    for d, gs in games.items():
+        for g in gs:
+            if g.get('state') != 'final' or g.get('as') is None:
+                continue
+            for side, opp in (('away', 'home'), ('home', 'away')):
+                if g[side] in members:
+                    m = (g['as'] - g['hs']) * (1 if side == 'away' else -1)
+                    if m > 0 and (big is None or m > big[0]):
+                        big = (m, d, g, side, opp)
+
+    def link(t):
+        return f'[{code(t)}](/{sp["slug"]}/teams/{t}/)'
+    lines = []
+    if ats:
+        lines.append(f'- **Best {seg} spread team:** {link(ats[0])}, {ats[1].pct}% ({ats[1].rec()})')
+    if over:
+        lines.append(f'- **Best {seg} Over team:** {link(over[0])}, Overs {over[1].pct}% of the time ({over[1].rec(False)})')
+    if ml:
+        lines.append(f'- **Wins the {seg} most:** {link(ml[0])}, {ml[1].pct}% ({ml[1].rec(False)})')
+    if nr['ats'].n:
+        lines.append(f'- **Against other conferences:** {nr["ats"].pct}% against the {seg} spread ({nr["ats"].rec()})'
+                     + (f', No. {rank} of the {len(LAUNCH[sp["key"]])} conferences here' if rank else '')
+                     + (f'; Overs {nr["over"].pct}% ({nr["over"].rec(False)})' if nr['over'].n else ''))
+    if tg:
+        d, g = tg
+        w, l = ('away', 'home') if g['as'] > g['hs'] else ('home', 'away')
+        lines.append(f'- **Last title game:** {link(g[w])} beat {link(g[l])} {max(g["as"], g["hs"])}-{min(g["as"], g["hs"])} '
+                     f'({datetime.fromisoformat(d).strftime("%b %-d, %Y")})')
+    if ch:
+        lines.append(f'- **{past[0][0]} {name} Tournament champion:** {link(ch[0])}, {ch[2]} over {code(ch[1])} in the final')
+    if big:
+        m, d, g, side, opp = big
+        lines.append(f'- **Biggest win:** {link(g[side])} {max(g["as"], g["hs"])}-{min(g["as"], g["hs"])} over {code(g[opp])} '
+                     f'({datetime.fromisoformat(d).strftime("%b %-d")})')
+    season = doc.get('seasonLabel') or 'this season'
+    md = f'## About {name} {word} betting\n\n'
+    bd = breakdown(sp, slug, members)
+    if bd:
+        md += bd + '\n\n'
+    if lines:
+        md += f'### {name} by the numbers, {season}\n\n' + '\n'.join(lines) + '\n\n'
+    md += (f'### How to read this page\n\nStandings is the Teams index for all {len(members)} {name} teams: pick a segment, a market and '
+           f'Home or Away, and switch between conference games, all games and non-conference games. Under it: the next {name} matchups, '
+           f'the best prices, current streaks and trends, each with a link to the full page for {name} teams. Records are graded '
+           'at the closing line; pushes count in the record, not the %.\n\n')
+    md += f'## More {word} conferences\n\n' + ' · '.join(f'[{n}](/{sp["slug"]}/conferences/{s}/)' for s, n, _ in LAUNCH[sp['key']] if s != slug) + '\n\n'
+    faq = []
+    if ats:
+        faq.append((f'Which {name} team covers the {seg} spread most?',
+                    f'{code(ats[0])}, at {ats[1].pct}% ({ats[1].rec()}) against the {seg} spread in {season}.'))
+    o = cr['over'] if cr['over'].n else nr['over']
+    if o.n:
+        faq.append((f'Do {name} games go Over the {seg} total?',
+                    f'{name} {"conference" if cr["over"].n else "non-conference"} games have gone Over the {seg} total {o.pct}% of the time ({o.rec(False)}) in {season}.'))
+    if nr['ats'].n:
+        faq.append((f'How does the {name} do against other conferences?',
+                    f'{name} teams are {nr["ats"].rec()} ({nr["ats"].pct}%) against the {seg} spread in non-conference games in {season}'
+                    + (f', No. {rank} of the {len(LAUNCH[sp["key"]])} conferences on Run To Your Bets.' if rank else '.')))
+    if tg:
+        d, g = tg
+        w, l = ('away', 'home') if g['as'] > g['hs'] else ('home', 'away')
+        faq.append((f'Who won the last {name} Championship Game?',
+                    f'{code(g[w])} beat {code(g[l])} {max(g["as"], g["hs"])}-{min(g["as"], g["hs"])} on {datetime.fromisoformat(d).strftime("%B %-d, %Y")}.'))
+    if ch:
+        faq.append((f'Who won the last {name} Tournament?', f'{code(ch[0])} beat {code(ch[1])} {ch[2]} in the {past[0][0]} {name} Tournament final.'))
+    if faq:
+        md += '## FAQ\n\n' + '\n\n'.join(f'### {q}\n\n{a}' for q, a in faq) + '\n'
+    return md
+
+
+def about_block(sp, sport, doc, slug, name, conf, members):
+    import seo_text
+    md = about_md(sp, sport, doc, slug, name, conf, members)
+    root = '../' * (len(sp['slug'].split('/')) + 2)
+    return seo_text.about_html(md, root, {}) + seo_text.ld(seo_text.faq_graph(md))
+
+
 def conf_page(sp, sport, doc, seasons, slug, name, conf, today, root):
     now = datetime.now(timezone.utc)
     members = {s for s, t in (doc.get('teams') or {}).items() if t.get('conference') == conf}
@@ -614,6 +777,7 @@ def conf_page(sp, sport, doc, seasons, slug, name, conf, today, root):
             + trends_block(sp, sport, members, name, slug, now, root)
             + picks_block(sp, sport, members, name, now, root)
             + postseason_block(sp, sport, doc, name, conf, root)
+            + about_block(sp, sport, doc, slug, name, conf, members)
             + front.FRONT_JS)
 
 

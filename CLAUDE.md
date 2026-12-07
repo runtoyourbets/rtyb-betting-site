@@ -103,6 +103,13 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   the conferences ranked per segment (1st Half, Game, 2nd Half...) and season,
   Non-conference (its teams vs everyone else: spread, straight up, as
   favorites / underdogs, Over) | Conference (favorites, home teams, Over).
+  About (Chris, Dec 7; closed, at the page bottom): the breakdown in
+  content/conferences/{sport}/{slug}.md (written once and checked: members,
+  realignment, the last title game, playoff teams; {{count}} and {{states}}
+  filled from the teams file and content/conferences/states.json), "{name} by
+  the numbers" (best segment spread / Over / moneyline team, non-conference
+  record and rank, the last title game or tournament champion, the biggest
+  win), How to read, More conferences pills, FAQ (FAQPage data).
   Linked from (Chris, Dec 7): the arena's Conferences row after Leaders, the
   Teams index (tiles under Leaders; a section under the list on phones), and
   every college team page (a chip next to the team picker, above Last Game:

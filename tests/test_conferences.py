@@ -112,3 +112,17 @@ class ConfLogoListTest(unittest.TestCase):
         for key, confs in C.LAUNCH.items():
             for slug, _, _ in confs:
                 self.assertIn(slug, F.CONF_LOGOS, f'{key} {slug}')
+
+
+class AboutTest(unittest.TestCase):
+    def test_every_football_conference_has_a_breakdown_and_every_school_a_state(self):
+        sp = sports.BY_KEY['ncaaf']
+        st = C.read_json(C.STATES, {})
+        teams = {t['slug']: t for t in C.read_json(os.path.join(C.ROOT, 'data_seed', 'teams', 'ncaaf.json'), {}).get('teams', [])}
+        for slug, _, conf in C.LAUNCH['ncaaf']:
+            members = [s for s, t in teams.items() if t.get('conference') == conf]
+            text = C.breakdown(sp, slug, members)
+            self.assertTrue(text, slug)
+            self.assertNotIn('{{', text)
+            for m in members:
+                self.assertIn(m, st, f'{slug}: {m} has no state in content/conferences/states.json')
