@@ -329,6 +329,33 @@ def match(sport, api_events, games):
     return pairs, missed
 
 
+def moved_match(sport, api_events, games):
+    """Events no game of ours matched on their own day, against our games a
+    day or two either side still without a line (Dec 7: a rainout the API
+    lists on its first date, ESPN on the makeup date; a suspended game
+    finished the next morning). Both names exact, and the only such game
+    between the two in the window, so a series or a doubleheader never pairs
+    a game with another day's line. The snapshot stays before the API's own
+    start, so it's never in-play. Returns ([(event, game, flipped)], [missed])."""
+    aliases = {slug: set(names) for slug, names in U.team_aliases(sport).items()}
+    for g in games:
+        for side in ('away', 'home'):
+            if g.get(side) not in aliases and g.get(side + '_name'):
+                aliases[g[side]] = {U.norm(g[side + '_name'])}
+    pairs, missed, used = [], [], set()
+    for e in api_events or []:
+        an, hn = api_name(sport, e.get('away_team')), api_name(sport, e.get('home_team'))
+        free = [g for g in games if id(g) not in used]
+        g, flipped = same_day_only(an, hn, free, aliases)
+        # unique among every candidate, not just the free ones
+        if g and same_day_only(an, hn, games, aliases)[0] is g:
+            used.add(id(g))
+            pairs.append((e, g, flipped))
+        else:
+            missed.append(e)
+    return pairs, missed
+
+
 def same_day_only(away, home, games, aliases):
     """(game, flipped) for an event over 4 hours from our start on the same
     ET day (a game moved for weather, a tournament slot the API lists at

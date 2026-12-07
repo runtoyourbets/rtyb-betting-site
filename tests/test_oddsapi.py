@@ -476,3 +476,27 @@ class SecondHalfBackfill(unittest.TestCase):
         run, rep, asked = self.run_day('nhl', self.GAME, [])
         self.assertEqual([a.strftime('%H:%M') for a, _ in asked], ['01:10', '01:15', '01:20'])   # start + 40
         self.assertEqual(asked[0][1], ('h2h', 'spreads', 'totals'))
+
+
+class MovedMatchTest(unittest.TestCase):
+    """A rainout: the API keeps the first date, ESPN the makeup date (Dec 7)."""
+    EV = {'id': 'e1', 'away_team': 'South Carolina Gamecocks', 'home_team': 'LSU Tigers', 'commence_time': '2026-05-01T23:00:00Z'}
+
+    def game(self, start):
+        return {'date': start[:10], 'away': 'south-carolina-gamecocks', 'home': 'lsu-tigers', 'start': start}
+
+    def test_one_game_pairs(self):
+        g = self.game('2026-05-02T18:00Z')
+        pairs, missed = A.moved_match('ncaabase', [self.EV], [g])
+        self.assertEqual(len(pairs), 1)
+        self.assertIs(pairs[0][1], g)
+        self.assertEqual(missed, [])
+
+    def test_doubleheader_never_guessed(self):
+        pairs, missed = A.moved_match('ncaabase', [self.EV], [self.game('2026-05-02T18:00Z'), self.game('2026-05-02T23:30Z')])
+        self.assertEqual(pairs, [])
+        self.assertEqual(len(missed), 1)
+
+    def test_other_teams_never(self):
+        g = dict(self.game('2026-05-02T18:00Z'), away='texas-longhorns')
+        self.assertEqual(A.moved_match('ncaabase', [self.EV], [g])[0], [])

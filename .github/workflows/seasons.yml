@@ -8,9 +8,9 @@ on:
   workflow_dispatch:
     inputs:
       job:
-        description: "scores, college-baseball or cfl-probe"
+        description: "scores, college-baseball, college-baseball-gaps or cfl-probe"
         type: choice
-        options: [scores, college-baseball, cfl-probe]
+        options: [scores, college-baseball, college-baseball-gaps, cfl-probe]
         default: scores
 
 permissions:
@@ -48,6 +48,39 @@ jobs:
           git add data_seed
           git diff --cached --quiet && exit 0
           git commit -q -m "Archive seasons: 2024-25 / 2024 scores (ESPN, NHL)"
+          for i in 1 2 3 4 5; do
+            git push -q && exit 0
+            git pull -q --no-rebase -X theirs origin main --no-edit
+            sleep 5
+          done
+          exit 1
+
+  # College Baseball (Dec 7): our teams' games ESPN's scoreboard left off (each
+  # team's schedule, then the game's summary), 2026 and 2025, then their innings
+  college-baseball-gaps:
+    if: github.event.inputs.job == 'college-baseball-gaps'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Missing games, 2026 and 2025
+        run: |
+          python3 scripts/fetch_sport_games.py gaps ncaabase 2026
+          python3 scripts/fetch_sport_games.py gaps ncaabase 2025
+          python3 scripts/fetch_sport_games.py lines ncaabase 20000
+          python3 scripts/fetch_sport_games.py coverage
+      - name: Commit
+        run: |
+          git config user.name "rtyb-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data_seed
+          git diff --cached --quiet && exit 0
+          git commit -q -m "College Baseball: our teams' games the ESPN scoreboard missed (2026, 2025)"
           for i in 1 2 3 4 5; do
             git push -q && exit 0
             git pull -q --no-rebase -X theirs origin main --no-edit

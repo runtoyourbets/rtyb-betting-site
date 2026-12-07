@@ -382,6 +382,59 @@ def _fetch_lines_file(sport, p, cap):
     return done
 
 
+def team_gaps(sport, season):
+    """Games of our teams the scoreboard left off (Dec 7: ESPN's college
+    baseball scoreboard lists about half of some 2025 days): every team's
+    schedule (regular season and postseason), then each game the season file
+    doesn't have, from its summary. Prints what it found. Returns games saved."""
+    path, teams = LINE_SPORTS[sport], load_teams(sport)
+    p = season_path(sport, season)
+    doc = read_json(p, {'sport': sport, 'season': season, 'games': {}})
+    have = set(doc['games'])
+
+    def sched(job):
+        tid, st = job
+        return fetch_json(f'https://site.api.espn.com/apis/site/v2/sports/{path}/teams/{tid}/schedule?season={season}&seasontype={st}')
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        results = list(pool.map(sched, [(t, st) for t in teams for st in (2, 3)]))
+    want = sorted({str(ev.get('id')) for data, _ in results for ev in (data or {}).get('events') or []
+                   if ev.get('id') and str(ev.get('id')) not in have})
+    print(f'{sport} {season}: {sum(1 for d, _ in results if d)} of {len(results)} team schedules, {len(want)} games not in the season file')
+
+    def summ(eid):
+        return eid, fetch_json(f'https://site.api.espn.com/apis/site/v2/sports/{path}/summary?event={eid}')
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        got = list(pool.map(summ, want))
+    saved, other, bad = {}, 0, []
+    for eid, (data, err) in got:
+        h = (data or {}).get('header') or {}
+        comp = next(iter(h.get('competitions') or []), None)
+        if not comp:
+            bad.append(eid)
+            continue
+        for c in comp.get('competitors') or []:   # the summary's innings carry displayValue
+            for x in c.get('linescores') or []:
+                x.setdefault('value', x.get('displayValue'))
+        ev = {'id': eid, 'date': comp.get('date'), 'competitions': [comp], 'season': h.get('season') or {}}
+        try:
+            g = parse_event(sport, ev, teams)
+        except (KeyError, IndexError, TypeError):
+            g = None
+        if not g:
+            bad.append(eid)
+        elif g['season'] != season:
+            other += 1
+        else:
+            saved[eid] = g
+    if saved:
+        doc['games'].update(saved)
+        doc['updated'] = datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+        write_json(p, doc)
+    finals = sum(1 for g in saved.values() if g['final'])
+    print(f'{sport} {season}: saved {len(saved)} ({finals} final), {other} from another season, {len(bad)} unreadable {bad[:5]}')
+    return len(saved)
+
+
 # Matchups lists every scheduled game this far ahead; lines fill in as books post them
 AHEAD_DAYS = 14
 
@@ -491,6 +544,8 @@ def main(argv):
         daily()
     elif argv[0] == 'lines':   # e.g. lines ncaaf 1000
         print(argv[1], fetch_lines(argv[1], int(argv[2]) if len(argv) > 2 else LINES_PER_RUN))
+    elif argv[0] == 'gaps':   # e.g. gaps ncaabase 2025: our teams' games the scoreboard missed
+        team_gaps(argv[1], int(argv[2]))
     elif argv[0] == 'retry':
         for sport in SOURCES:
             fails = sorted(read_json(os.path.join(GAMES_DIR, sport, 'failures.json'), {}))

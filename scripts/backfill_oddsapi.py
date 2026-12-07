@@ -60,7 +60,8 @@ STATE = os.path.join(A.OUT_DIR, 'backfill_state.json')
 REPORT = os.path.join(A.OUT_DIR, 'backfill_report.json')   # the last run's report per sport and season
 ORDER = ['nhl', 'nba', 'ncaab', 'nfl', 'ncaaf', 'mlb', 'wnba', 'ncaabase']
 MAX_ESTIMATE = 1_500_000
-INDOOR = ('nba', 'wnba', 'ncaab', 'nhl')   # no weather delays: the game starts by ESPN's time
+INDOOR = ('nba', 'wnba', 'ncaab', 'nhl')
+MOVED = ('mlb', 'ncaabase')   # rainouts and suspended games: an event can sit a day or two from ours (fill_day)   # no weather delays: the game starts by ESPN's time
 LATE = 15   # minutes after ESPN's start: an indoor game's snapshot this late is in-play
 BIG_ML = ('nba', 'nhl', 'nfl', 'wnba')
 PICKEM = 130   # a full-game ML with both sides plus is a pick'em up to +130 a side   # a full-game ML of 1000+ (or both sides plus) here is flagged
@@ -458,16 +459,30 @@ def fill_day(run, sport, season, day, todo, rep):
     snap = A.historical_events(sport, datetime.fromisoformat(day).replace(hour=14, tzinfo=timezone.utc),
                                start, start + timedelta(days=1)) or {}
     evs = snap.get('data') or []
+    done, hist = run.done(sport, season), run.hist(sport, season)['games']
+    # a game another day's event already filled this run (moved_match) isn't asked again
+    todo = [(g, miss) for g, miss in todo if done.get(f"{g['date']}|{g['away']}|{g['home']}") != 'filled']
     games = [dict(g, _miss=miss) for g, miss in todo]
     pairs, missed = A.match(sport, evs, games)
     # an event that's one of our games an earlier run already did isn't a miss;
     # the rest (no game of ours that day) are listed with the API's names, so
     # missing aliases can be added
     _, missed = A.match(sport, missed, [{k: v for k, v in g.items() if not k.startswith('_')} for g in run.day_games.get((sport, day), [])])
+    if missed and sport in MOVED:   # a rainout or a suspended game: our game a day or two away (oddsapi.moved_match)
+        near = []
+        for dd in (1, -1, 2, -2):
+            for g0 in run.day_games.get((sport, (datetime.fromisoformat(day) + timedelta(days=dd)).date().isoformat()), []):
+                k0 = f"{g0['date']}|{g0['away']}|{g0['home']}"
+                if done.get(k0) not in ('filled', 'empty') and not (hist.get(k0) or {}).get('segments', {}).get('game') and g0.get('start'):
+                    near.append(dict(g0, _miss=[x for x in wanted(sport) if x[0] == 'game']))
+        moved, missed = A.moved_match(sport, missed, near)
+        for e, g, flipped in moved:
+            rep['moved'].append(f"{e.get('commence_time', '')[:10]} event -> {g['date']}|{g['away']}|{g['home']}")
+        pairs += moved
     for e in missed:
         rep['unmatched_events'].append(f"{day} {e.get('away_team')} @ {e.get('home_team')}")
     matched = {f"{g['date']}|{g['away']}|{g['home']}" for _, g, _ in pairs}
-    done, hist = run.done(sport, season), run.hist(sport, season)['games']
+    rep['unmatched'] = [k for k in rep['unmatched'] if k not in matched]
     for g in games:
         key = f"{g['date']}|{g['away']}|{g['home']}"
         if key not in matched:
@@ -542,7 +557,7 @@ def fill_day(run, sport, season, day, todo, rep):
 def run_sport(run, sport, which):
     season, days = pending(run, sport, which)
     rep = {'sport': sport, 'season': season, 'games_todo': sum(len(v) for v in days.values()), 'filled': {},
-           'no_market': {}, 'unmatched': [], 'unmatched_events': [], 'empty': [], 'big_ml': [], 'game_minutes': [],
+           'no_market': {}, 'unmatched': [], 'unmatched_events': [], 'moved': [], 'empty': [], 'big_ml': [], 'game_minutes': [],
            'credits': 0}
     run.report[(sport, which)] = rep
     if season is None:
