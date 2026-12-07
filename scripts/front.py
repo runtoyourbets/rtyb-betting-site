@@ -209,29 +209,40 @@ class Sport:
                 f'font-size:{fs}px" aria-hidden="true">{esc(code)}</span>')
 
     # ---- prices: the Odds page's best, else the saved line
+    def game_src(self, d, g):
+        """The Odds page's full-game block for the game (its `full`, NHL's own books)."""
+        og = self.odds_game(d, g)
+        return og.get('full') or og
+
     def market(self, d, g, k):
-        """{market: best row} for segment k."""
-        best = ((self.odds_game(d, g).get('best') or {}).get(k)) or {}
-        saved = (g.get('odds') or {}).get(k) or {}
+        """{market: best row} for segment k (the full game's from its own block and g['fo'])."""
+        best = (((self.game_src(d, g) if k == 'game' else self.odds_game(d, g)).get('best') or {}).get(k)) or {}
+        saved = ((g.get('fo') if k in ('game', '2h') else g.get('odds')) or {}).get(k) or {}
         return {m: best.get(m) or saved.get(m) for m in set(best) | set(saved) if best.get(m) or saved.get(m)}
 
     def seg_keys(self):
         return [s['key'] for s in self.segments]
 
 
+def has_lines(o):
+    """Any market of a segment's {market: line} with a price in it."""
+    return any(v is not None and (not isinstance(v, dict) or any(y is not None for y in v.values())) for v in (o or {}).values())
+
+
 def game_lined(sport, g, k=None):
     """A saved line for any market of the segment (any segment when k is
-    None); a game without one shows nowhere."""
+    None); a game without one shows nowhere. A game still to play also
+    counts its full-game lines when k is None (Chris, Dec 7: the first
+    segment first, the game's odds when its books haven't posted it yet),
+    so it reaches the Slate; a finished game keeps the first-segment rule."""
     keys = [k] if k else sport.seg_keys()
-    if sport.doc.get('sportType') == 'baseball':
+    if sport.doc.get('sportType') == 'baseball' and not k:
         keys = ['1i', 'f5']
     for x in keys:
         # full game / 2nd half lines live in g['fo'] (Chris, Dec 1: Game trends reach the index)
-        o = ((g.get('fo') if x in ('game', '2h') else g.get('odds')) or {}).get(x) or {}
-        for v in o.values():
-            if v is not None and (not isinstance(v, dict) or any(y is not None for y in v.values())):
-                return True
-    return False
+        if has_lines(((g.get('fo') if x in ('game', '2h') else g.get('odds')) or {}).get(x)):
+            return True
+    return not k and g.get('state') != 'final' and has_lines((g.get('fo') or {}).get('game'))
 
 
 def started(g, now):
@@ -628,11 +639,13 @@ def mk_h(text):
     return f'<span class="mk-h">{esc(text)}</span>'
 
 
-def spread_rows(sport, d, g, odds, root):
-    """ATS · ML · O/U, one row per segment, the favorite only."""
-    og = sport.odds_game(d, g) if odds else {}
+def spread_rows(sport, d, g, odds, root, segs=None, spread_head='Spread'):
+    """ATS · ML · O/U, one row per segment, the favorite only. segs: the
+    segments to draw (default the sport's first ones; the fallback passes
+    the full game's)."""
     rows = ''
-    for s in sport.segments:
+    for s in segs or sport.segments:
+        og = (sport.game_src(d, g) if s['key'] == 'game' else sport.odds_game(d, g)) if odds else {}
         k = s['key']
         mk = sport.market(d, g, k)
         if not mk:
@@ -653,7 +666,7 @@ def spread_rows(sport, d, g, odds, root):
     if not rows:
         return ''
     # the site's order and short heads: SPREAD · O/U · ML (Chris, Nov 28)
-    return (f'<div class="sl-mk"><span></span><span class="sl-ch">{mk_h("Spread")}</span><span class="sl-ch">{mk_h("O/U")}</span>'
+    return (f'<div class="sl-mk"><span></span><span class="sl-ch">{mk_h(spread_head)}</span><span class="sl-ch">{mk_h("O/U")}</span>'
             f'<span class="sl-ch">{mk_h("ML")}</span>{rows}</div>')
 
 
@@ -710,12 +723,29 @@ def nhl_grid(sport, d, g, odds, root):
             box('BTTS', c_btts) + box('TIE', tie_price(m3)) + '</div>')
 
 
+GAME_SEG = {'key': 'game', 'label': 'Game', 'tag': 'GAME'}
+
+
+def game_rows(sport, d, g, odds=False, root=''):
+    """The fallback (Chris, Dec 7): a game with no first-segment line yet
+    shows its full-game Spread (Puck Line / Run Line) · O/U · ML, in the
+    spread table's style under a GAME chip."""
+    head = {'nhl': 'PL', 'mlb': 'RL', 'ncaabase': 'RL'}.get(sport.key, 'Spread')
+    return spread_rows(sport, d, g, odds, root, segs=[GAME_SEG], spread_head=head)
+
+
 def markets_html(sport, d, g, odds=False, root=''):
+    """The card's odds: the first segment(s); none posted yet, the full
+    game's; none of those either, "Lines soon" (never a row of blank cells)."""
     if sport.key == 'nhl':
-        return nhl_grid(sport, d, g, odds, root)
-    if sport.doc.get('sportType') == 'baseball':
-        return baseball_rows(sport, d, g, odds, root)
-    return spread_rows(sport, d, g, odds, root)
+        out = nhl_grid(sport, d, g, odds, root)
+    elif sport.doc.get('sportType') == 'baseball':
+        out = baseball_rows(sport, d, g, odds, root)
+    else:
+        out = spread_rows(sport, d, g, odds, root)
+    if out or g.get('state') == 'final':
+        return out
+    return game_rows(sport, d, g, odds, root) or '<p class="sl-soon">Lines soon</p>'
 
 
 def when_txt(sport, d, g, today, now, full=False):

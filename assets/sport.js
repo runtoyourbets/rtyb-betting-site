@@ -530,19 +530,31 @@
     var r = m[1].replace(/\s+Presented by .*$/i, '').replace(/\s+Game$/i, ''), at = r.match(/^(.*?)\s+at the\s+(.*)$/i);
     return at ? 'CFP ' + at[1] + ' · ' + at[2].replace(/\s+Presented by .*$/i, '') : 'CFP ' + r;
   }
-  function gameCard(g, k) {
-    var cols = cardCols(k), sc = g.state !== 'pre' ? segScore(g, cardSeg(k)) : null;
+  // The fallback (Chris, Dec 7): a game still to play with no line yet in
+  // the first segment shows its full-game odds (a GAME note over the card);
+  // with no line at all, "Lines soon" (never a row of blank cells).
+  // 'game', 'soon' or null (the segment's own card)
+  function cardFallback(g, k) {
+    if (k === 'game' || k === '2h' || g.state === 'final' || lined(g, k)) return null;
+    return segLined(g, 'game') ? 'game' : 'soon';
+  }
+  function gameCard(g, k, from) {
+    var fb = from ? null : cardFallback(g, k);
+    if (fb === 'game') return gameCard(g, 'game', k);
+    var soon = fb === 'soon', cols = cardCols(k).filter(function(c) { return !from || c[0] !== 'tt' || ((segOdds(g, k) || {}).tt); }), sc = g.state !== 'pre' ? segScore(g, cardSeg(k)) : null;
     function teamRow(slug, i) {
       return '<tr><th scope="row" class="mc-team"><div class="mc-tw"><span class="mc-tn">' + teamLink(slug, badge(slug, 22) + nameHtml(slug)) + '</span>' +
         (sc ? '<b class="mc-sc">' + esc(sc[i]) + '</b>' : '') + '</div></th>' +
-        cols.map(function(c) { return cardCell(g, k, c[0], i); }).join('') + '</tr>';
+        (soon ? (i === 0 ? '<td class="mc-cell mc-soon" colspan="' + cols.length + '" rowspan="2">Lines soon</td>' : '')
+          : cols.map(function(c) { return cardCell(g, k, c[0], i); }).join('')) + '</tr>';
     }
     // NHL: a TIE row under the teams, only the 3-way column filled
-    var tie = D.sport === 'nhl' && k !== 'game' ? '<tr class="mc-tie"><th scope="row" class="mc-team"><span class="mc-tie-lbl">TIE &middot; 3-WAY</span></th>' +
+    var tie = D.sport === 'nhl' && k !== 'game' && !soon ? '<tr class="mc-tie"><th scope="row" class="mc-team"><span class="mc-tie-lbl">TIE &middot; 3-WAY</span></th>' +
       cols.map(function(c) { return c[0] === 'ml3' ? cardCell(g, k, 'ml3', 2) : '<td class="mc-cell mc-none"></td>'; }).join('') + '</tr>' : '';
     var bowl = bowlName(g, D.sport);
+    var note = from ? 'Game odds &middot; ' + (D.sportType === 'baseball' ? 'NRFI &amp; F5' : esc(segTag(from))) + ' lines not posted yet' : '';
     return '<div class="game-card mc" data-game="' + esc(g.id) + '" style="--mc-n:' + cols.length + '">' +
-      (bowl ? '<p class="t-label mc-note">' + esc(bowl) + '</p>' : '') +
+      (bowl ? '<p class="t-label mc-note">' + esc(bowl) + '</p>' : '') + (note ? '<p class="t-label mc-note">' + note + '</p>' : '') +
       '<table class="mc-grid"><thead><tr><th scope="col" class="mc-st">' + cardStatus(g, k) + '</th>' +
       cols.map(function(c) { return '<th scope="col"><span class="mk-h">' + esc(c[1]) + '</span></th>'; }).join('') + '</tr></thead>' +
       '<tbody>' + teamRow(g.away, 0) + teamRow(g.home, 1) + tie + '</tbody></table>' +   // the game's score is next to each team on the Game pill, no GAME line under the others (Chris, Nov 29)
@@ -4767,8 +4779,26 @@
       // Team Total (Dec 5): the last pill wherever its lines are saved (odds.json `tt`)
       if ((O.tt || []).indexOf('game') !== -1) GAME_MKTS = GAME_MKTS.concat([['game', 'tt', 'Team Total', 'tt']]);
       function markets(k) { return k === 'game' ? GAME_MKTS : k === '2h' ? H2_MKTS : (O.markets || []).filter(function(x) { return x[0] === k; }); }
-      // a game's odds block for a segment: the Game pill reads the day file's `full` block, 2nd Half its `half`
-      function gsrc(g, k) { return k === 'game' ? (g.full || {}) : k === '2h' ? (g.half || {}) : g; }
+      // a game's odds block for a segment: the Game pill reads the day file's `full` block (NHL: the game's own), 2nd Half its `half`
+      function gsrc(g, k) { return k === 'game' ? (g.full || g) : k === '2h' ? (g.half || {}) : g; }
+      function hasBooks(src, k, m) { var b = ((src.books || {})[k] || {})[m]; return !!b && Object.keys(b).length > 0; }
+      // The fallback (Chris, Dec 7): a game still to play with no line in any
+      // of the segment's markets shows the full game's line for the market
+      // (the whole game, under a GAME chip); one line in the segment and the
+      // missing market stays "-". None for the market either: "Lines soon".
+      // {k, m, src, fb ('game' | 'soon' | null)}
+      var GAME_OF = { ml: 'ml', ats: 'ats', total: 'total', tt: 'tt' };
+      function eff(g, k, m) {
+        var src = gsrc(g, k);
+        if (k === 'game' || k === '2h' || g.state === 'final') return { k: k, m: m, src: src, fb: null };
+        var seg = (src.books || {})[k] || {};
+        if (hasBooks(src, k, m)) return { k: k, m: m, src: src, fb: null };
+        // the segment has other markets posted, not this one: it isn't swapped for the game's
+        if (Object.keys(seg).some(function(x) { return seg[x] && Object.keys(seg[x]).length; })) return { k: k, m: m, src: src, fb: 'soon' };
+        var gm = GAME_OF[m], gs = gsrc(g, 'game');
+        if (gm && hasBooks(gs, 'game', gm)) return { k: 'game', m: gm, src: gs, fb: 'game' };
+        return { k: k, m: m, src: src, fb: 'soon' };
+      }
       // a 2nd Half line saved for a market (each book's halftime price, else the graded line)
       function h2Line(g, m) { var b = ((g.half || {}).best || {})['2h'] || {}; return !!b[m]; }
       function code(x) { return team(x).code || shortName(x); }
@@ -4820,18 +4850,23 @@
       function colgroup(cols) { return '<colgroup><col class="ob-w-team"><col class="ob-w-open">' + cols.map(function() { return '<col class="ob-w-src">'; }).join('') + '</colgroup>'; }
       function columns(games, k, m) {
         var ids = {};
-        games.forEach(function(g) { Object.keys((((gsrc(g, k).books || {})[k] || {})[m]) || {}).forEach(function(b) { ids[b] = 1; }); });
+        games.forEach(function(g) { var e = eff(g, k, m); Object.keys((((e.src.books || {})[e.k] || {})[e.m]) || {}).forEach(function(b) { ids[b] = 1; }); });
         return mbColumns(order, ids, picker, sources);
       }
       function table(games, k, m, kind, cols, lined) {
         var half = k === '2h';
         var body = games.map(function(g) {
-          var books = ((gsrc(g, k).books || {})[k] || {})[m] || {};
+          // the fallback: the full game's line for the market, or "Lines soon"
+          var e = eff(g, k, m), ek = e.k, em = e.m, es = e.src;
+          var books = ((es.books || {})[ek] || {})[em] || {};
           // a game with only closing lines (The Odds API backfill): the column shows the close
           // the best price among the visitor's books (the Books picker)
-          var best = pickedBest(gsrc(g, k), k, m, picker, sources), open = g.close || half ? ((gsrc(g, k).best || {})[k] || {})[m] : ((gsrc(g, k).open || {})[k] || {})[m];
+          var best = pickedBest(es, ek, em, picker, sources), open = g.close || half ? ((es.best || {})[ek] || {})[em] : ((es.open || {})[ek] || {})[em];
           var past = g.state !== 'pre';
-          var rows = sides(m, kind).map(function(sd) {
+          var rows = e.fb === 'soon' ? sides(m, kind).map(function(sd, i) {
+            return '<tr><th scope="row" class="ob-c-team">' + teamCell(g, sd, k) + '</th>' +
+              (i === 0 ? '<td class="ob-soon" colspan="' + (cols.length + 1) + '" rowspan="' + sides(m, kind).length + '">Lines soon</td>' : '') + '</tr>';
+          }).join('') : sides(m, kind).map(function(sd) {
             var s = sd[0], b = top(best, m, s), o = top(open, m, s);
             // a finished game: the side that won green, the loser dimmed, a tie or push yellow
             var rc = '';   // no win / loss fill (Chris, Nov 26): only the best price is outlined
@@ -4850,7 +4885,8 @@
           // the Matchup link: under the second team, bottom left (Chris, Nov 29)
           var pair = one ? null : h2hUrl(g.away, g.home);
           var mu = pair ? '<tr class="ob-mu"><th scope="row" class="ob-c-team"><a class="mu-link" href="' + pair + '">Matchup</a></th><td colspan="' + (cols.length + 1) + '"></td></tr>' : '';
-          return '<tbody class="ob-game" id="og-' + esc(g.away) + '-' + esc(g.home) + '"><tr class="ob-ghead"><th scope="col" class="ob-c-team"><span class="ob-time"><span class="ob-clock">' + esc(day) + (g.start ? esc(timeET(g.start)) : 'TBD') + '</span>' + oddsStatus(g) + '</span>' +
+          return '<tbody class="ob-game" id="og-' + esc(g.away) + '-' + esc(g.home) + '"><tr class="ob-ghead"><th scope="col" class="ob-c-team"><span class="ob-time"><span class="ob-clock">' + esc(day) + (g.start ? esc(timeET(g.start)) : 'TBD') + '</span>' + oddsStatus(g) +
+            (e.fb === 'game' ? ' <span class="mk-h ob-fb" title="Full-game odds: no ' + esc(segName(seg(k))) + ' lines posted yet">Game</span>' : '') + '</span>' +
             '</th>' +
             '<th scope="col" class="ob-c-open">' + (half ? 'Best' : g.close ? 'Close' : 'Open') + '</th>' + cols.map(function(b) { return '<th scope="col" class="ob-src">' + head(b) + '</th>'; }).join('') + '</tr>' + rows + mu + '</tbody>';
         }).join('');
@@ -4874,12 +4910,13 @@
         if (k === 'game' && !games.some(function(g) { return g.full; })) { /* no full-game lines saved for this slate */ }
         if (!ms.some(function(x) { return x[1] === MKT_CUR; })) {
           // start on the first market with lines on this slate
-          var withLines = ms.filter(function(x) { return games.some(function(g) { if (k === '2h') return h2Line(g, x[1]); var b = ((gsrc(g, k).books || {})[k] || {})[x[1]]; return b && Object.keys(b).length; }); });
+          var withLines = ms.filter(function(x) { return games.some(function(g) { if (k === '2h') return h2Line(g, x[1]); var e = eff(g, k, x[1]); return e.fb !== 'soon' && hasBooks(e.src, e.k, e.m); }); });
           MKT_CUR = ((withLines[0] || ms[0]) || [])[1] || null;
         }
         var mk = ms.filter(function(x) { return x[1] === MKT_CUR; })[0];
         var m = mk ? mk[1] : null;
-        var lined = mk && games.some(function(g) { if (k === '2h') return h2Line(g, m); var b = ((gsrc(g, k).books || {})[k] || {})[m]; return b && Object.keys(b).length; });
+        var lined = mk && games.some(function(g) { if (k === '2h') return h2Line(g, m); var e = eff(g, k, m); return e.fb !== 'soon' && hasBooks(e.src, e.k, e.m); });
+        var fbUsed = mk && k !== 'game' && k !== '2h' && games.some(function(g) { return eff(g, k, m).fb === 'game'; });
         var cols = games.length ? columns(games, k, m) : [];
         var html = one ? '' : weeks ? weekBar(weeks, cur, thisWeek) : dateBar(cur, dates, true);
         html += '<div class="ob-stick" id="obStick"><div class="sport-seg-row odds-controls">' + oddsSegBar(k, h2, !one && (weeks ? wkIdx(cur) < wkIdx(thisWeek) : cur < todayET())) +
@@ -4902,6 +4939,7 @@
         }
         else {
           if (!lined) html += '<div class="no-games-note">' + (first && first < todayET() ? 'Lines not available.' : 'No ' + esc(segWord) + ' ' + (mk ? MKT_WORD[m] || esc(mk[2]) : 'lines') + ' posted yet.') + '</div>';
+          else if (fbUsed) html += '<p class="odds-note">A GAME chip marks a game with no ' + esc(segWord) + ' lines posted yet: its row shows the full-game ' + (MKT_WORD[m] || 'line') + '.</p>';
           html += table(games, k, m, mk ? mk[3] : 'side', cols, lined);
         }
         if (m === 'btts') html += '<p class="odds-note">Both teams to score in the 1st period. BTTS isn&rsquo;t on our odds feed, so our team enters ' + (cols[0] && cols[0] !== 'consensus' ? esc(name(cols[0])) + '&rsquo;s price' : 'a consensus price across the books') + '.</p>';

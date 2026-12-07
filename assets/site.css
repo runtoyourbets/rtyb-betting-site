@@ -2844,6 +2844,10 @@
   .sl-ch { text-align: center; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: var(--ls-label); color: var(--text-muted); }
   .sl-rh { font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: var(--ls-label); color: var(--text-muted); }
   .sl-wide { grid-column: span 3; }
+  /* no line of any kind yet (Chris, Dec 7): one short note, never a row of blank cells (Slate, Odds, Matchups) */
+  .sl-soon, .ob-soon, .mc-soon { margin: 0; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
+  .ob-soon, .mc-soon { text-align: center; vertical-align: middle; }
+  .ob-fb { margin-left: 6px; }
   .sl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--cell-gap); }
   .sl-q { display: grid; gap: 4px; }
   .sl-qh { font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: var(--ls-label); color: var(--text-muted); }
