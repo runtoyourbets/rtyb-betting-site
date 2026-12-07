@@ -82,6 +82,7 @@
     --accent: #A78BFA;
     --accent-dim: #2E2550;
     --title-bg: rgba(167, 139, 250, 0.14);
+    --logo-plate: #F1F4F8;
     --title-text: #D6CCFF;
     /* the footer (scripts/nav.py) and the phone tab bar (.bb) */
     --foot-bg: #0E131A;
@@ -213,6 +214,7 @@
     --accent: #6D4AD4;
     --accent-dim: #EFEAFD;
     --title-bg: #EFEAFE;
+    --logo-plate: transparent;
     --title-text: #4B2FB8;
     --foot-bg: #EEF1F5;
     --bb-bg: #4B2FB8; --bb-line: #4B2FB8; --bb-off: #D9D0FF; --bb-on: #FFFFFF;
@@ -286,6 +288,7 @@
       --accent: #6D4AD4;
       --accent-dim: #EFEAFD;
       --title-bg: #EFEAFE;
+      --logo-plate: transparent;
       --title-text: #4B2FB8;
       --foot-bg: #EEF1F5;
       --bb-bg: #4B2FB8; --bb-line: #4B2FB8; --bb-off: #D9D0FF; --bb-on: #FFFFFF;
@@ -2847,38 +2850,51 @@
   /* Conference pages (scripts/conferences.py, Dec 7) */
   .cf-nav { display: flex; width: 100%; margin: 4px 0 12px; flex-wrap: wrap; }
   .cf-nav a.seg-btn { text-decoration: none; }
-  .cf-seasons { margin: 0 0 14px; }
-  .cf-season { display: grid; gap: 16px; }
-  .cf-season[hidden] { display: none; }
-  .cf-count, .cf-note { margin: 0; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
-  .cf-note { margin-top: 10px; }
+  .cf-note { margin: 10px 0 0; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
   .cf-card { overflow: hidden; }
   .cf-tbl { width: 100%; border-collapse: collapse; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); color: var(--text); font-variant-numeric: tabular-nums; }
   .cf-tbl th[scope="col"] { text-align: left; padding: 0 8px 6px 0; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: var(--ls-label); color: var(--text-muted); }
   .cf-tbl td, .cf-tbl th[scope="row"] { padding: 7px 8px 7px 0; border-top: 1px solid var(--border-soft); text-align: left; vertical-align: middle; font-weight: var(--fw-body); }
   .cf-tbl td { font-weight: var(--fw-num); }
   .cf-rec { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
-  .cf-few th[scope="row"], .cf-few td { opacity: 0.55; }
   .cf-team { display: inline-flex; align-items: center; gap: 8px; color: var(--text); text-decoration: none; font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); }
   .cf-team .tn-short { display: none; }
-  .cf-two { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; align-items: start; }
-  .cf-stks, .cf-rms { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-  .cf-stk { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 4px 0; border-top: 1px solid var(--border-soft); }
-  .cf-stk:first-child { border-top: none; }
-  .cf-stk-w, .cf-rm-1, .cf-rm-d { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
-  .cf-rm { display: grid; gap: 4px; padding: 6px 0; border-top: 1px solid var(--border-soft); }
-  .cf-rm:first-child { border-top: none; }
-  .cf-rm-g { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .cf-at { color: var(--text-muted); font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); }
+  /* a conference page (Chris, Dec 7 pm): Standings, then the index pages' cards */
+  .cf-sec { padding: 16px 0; }
+  .cf-scope { margin: 0 0 10px; }
+  .cf-sec #spBar { margin: 0 0 12px; }
+  .cf-plain { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
+  .cf-two-up { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+  .st-card.cf-champ { display: flex; flex-direction: row; text-align: left; justify-content: flex-start; align-items: center; gap: 16px; margin-bottom: 12px; }
+  .cf-champ-l { margin: 0; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: var(--ls-label); color: var(--text-muted); }
+  .cf-champ-n { margin: 2px 0; }
+  .cf-champ-s { margin: 0; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
+  .cf-gl .cf-res { padding-left: 8px; border-radius: 6px; }
+  .cf-gl-d { font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-num); color: var(--text); }
+  .cf-gl-r, .cf-gl-g .cf-at { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
+  .cf-gl-g { white-space: nowrap; }
+  .cf-gl-g .tlogo, .cf-gl-g .team-badge { display: inline-flex; vertical-align: middle; }
+  .tr-conf { margin: 0 0 12px; }
   .cf-ixs { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
   .cf-ix { text-decoration: none; color: var(--text); }
   .cf-ix-n { margin: 0 0 8px; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
-  .cf-ix-dl { margin: 0; display: grid; gap: 6px; }
+  .cf-ix-dl { margin: 0 0 12px; display: grid; gap: 6px; }
+  /* Conference logos (Dec 7): on the hub cards, the conference page's title and the nav pills */
+  .cf-logo { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; border-radius: 8px; }
+  .cf-logo.cf-plate { background: var(--logo-plate); padding: 4px; }
+  .cf-logo-txt { background: var(--title-bg); color: var(--title-text); font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; text-align: center; line-height: 1.1; }
+  .cf-nav .seg-btn { display: inline-flex; align-items: center; gap: 6px; }
+  .cf-nav .cf-logo.cf-plate { padding: 1px; border-radius: 4px; }
+  .cf-ix-top { display: flex; align-items: center; gap: 14px; margin: 2px 0 12px; }
+  .cf-ix-top .cf-ix-n { margin: 2px 0 0; }
+  .cf-ix-name { margin: 0; font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); color: var(--text); }
+  .cf-ix-mems { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 10px; border-top: 1px solid var(--border-soft); }
+  .cf-ix-m { display: inline-flex; }
   .cf-ix-dl > div { display: flex; justify-content: space-between; gap: 10px; }
   .cf-ix-dl dt { font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); color: var(--text-muted); }
   .cf-ix-dl dd { margin: 0; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-num); }
   @media (max-width: 720px) {
-    .cf-two { grid-template-columns: 1fr; }
     .cf-team .tn-full { display: none; }
     .cf-team .tn-short { display: inline; }
     .cf-tbl thead { display: none; }
