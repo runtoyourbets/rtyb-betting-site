@@ -77,6 +77,7 @@ import h2h  # noqa: E402
 import preview  # noqa: E402
 import home  # noqa: E402
 import front  # noqa: E402
+import conferences  # noqa: E402
 import bignums  # noqa: E402
 import hub  # noqa: E402
 import icons  # noqa: E402
@@ -1286,6 +1287,9 @@ def build_other_sports(template):
             meta = sport_team_meta(sp, t, (SPORT_DATA.get(sp['key']) or {}).get('seasonLabel'))
             write_light(render_page(template, 'sport', '', meta=meta, sport=sp, sport_body=team_detail_html(sp, t, teams)),
                         f"{sp['slug']}/teams/{t['slug']}")
+        # conference pages (scripts/conferences.py; College Basketball's Power 5 first, Dec 7)
+        if sport_has_data(sp['key']):
+            conferences.write_pages(template, sp, render_page, write_light)
         info = SPORT_DATA.get(sp['key']) or {}
         written.append(f"{sp['slug']} ({len(teams)} teams, {info.get('graded', 0)} graded games)")
     return ', '.join(written)

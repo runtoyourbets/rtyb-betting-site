@@ -2844,6 +2844,51 @@
   .sl-ch { text-align: center; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: var(--ls-label); color: var(--text-muted); }
   .sl-rh { font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: var(--ls-label); color: var(--text-muted); }
   .sl-wide { grid-column: span 3; }
+  /* Conference pages (scripts/conferences.py, Dec 7) */
+  .cf-nav { display: flex; width: 100%; margin: 4px 0 12px; flex-wrap: wrap; }
+  .cf-nav a.seg-btn { text-decoration: none; }
+  .cf-seasons { margin: 0 0 14px; }
+  .cf-season { display: grid; gap: 16px; }
+  .cf-season[hidden] { display: none; }
+  .cf-count, .cf-note { margin: 0; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
+  .cf-note { margin-top: 10px; }
+  .cf-card { overflow: hidden; }
+  .cf-tbl { width: 100%; border-collapse: collapse; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); color: var(--text); font-variant-numeric: tabular-nums; }
+  .cf-tbl th[scope="col"] { text-align: left; padding: 0 8px 6px 0; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: var(--ls-label); color: var(--text-muted); }
+  .cf-tbl td, .cf-tbl th[scope="row"] { padding: 7px 8px 7px 0; border-top: 1px solid var(--border-soft); text-align: left; vertical-align: middle; font-weight: var(--fw-body); }
+  .cf-tbl td { font-weight: var(--fw-num); }
+  .cf-rec { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
+  .cf-few th[scope="row"], .cf-few td { opacity: 0.55; }
+  .cf-team { display: inline-flex; align-items: center; gap: 8px; color: var(--text); text-decoration: none; font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); }
+  .cf-team .tn-short { display: none; }
+  .cf-two { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; align-items: start; }
+  .cf-stks, .cf-rms { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .cf-stk { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 4px 0; border-top: 1px solid var(--border-soft); }
+  .cf-stk:first-child { border-top: none; }
+  .cf-stk-w, .cf-rm-1, .cf-rm-d { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
+  .cf-rm { display: grid; gap: 4px; padding: 6px 0; border-top: 1px solid var(--border-soft); }
+  .cf-rm:first-child { border-top: none; }
+  .cf-rm-g { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .cf-at { color: var(--text-muted); font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); }
+  .cf-ixs { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+  .cf-ix { text-decoration: none; color: var(--text); }
+  .cf-ix-n { margin: 0 0 8px; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
+  .cf-ix-dl { margin: 0; display: grid; gap: 6px; }
+  .cf-ix-dl > div { display: flex; justify-content: space-between; gap: 10px; }
+  .cf-ix-dl dt { font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); color: var(--text-muted); }
+  .cf-ix-dl dd { margin: 0; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-num); }
+  @media (max-width: 720px) {
+    .cf-two { grid-template-columns: 1fr; }
+    .cf-team .tn-full { display: none; }
+    .cf-team .tn-short { display: inline; }
+    .cf-tbl thead { display: none; }
+    .cf-tbl, .cf-tbl tbody, .cf-tbl tr { display: block; }
+    .cf-tbl tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 10px; padding: 10px 0; border-top: 1px solid var(--border-soft); }
+    .cf-tbl tbody tr:first-child { border-top: none; }
+    .cf-tbl th[scope="row"] { grid-column: 1 / -1; border-top: none; padding: 0; }
+    .cf-tbl td { border-top: none; padding: 0; display: grid; gap: 2px; }
+    .cf-tbl td::before { content: attr(data-label); font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: var(--ls-label); color: var(--text-muted); }
+  }
   /* no line of any kind yet (Chris, Dec 7): one short note, never a row of blank cells (Slate, Odds, Matchups) */
   .sl-soon, .ob-soon, .mc-soon { margin: 0; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
   .ob-soon, .mc-soon { text-align: center; vertical-align: middle; }

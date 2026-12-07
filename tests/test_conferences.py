@@ -1,0 +1,56 @@
+"""Conference pages (scripts/conferences.py, Dec 7): conference games only,
+the team's conference-game count, streaks and rematches."""
+import os
+import sys
+import unittest
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'scripts'))
+import conferences as C  # noqa: E402
+import sports  # noqa: E402
+
+TEAMS = {'a': {'conference': 'Big Ten Conference'}, 'b': {'conference': 'Big Ten Conference'},
+         'c': {'conference': 'Big Ten Conference'}, 'x': {'conference': 'Southeastern Conference'}}
+
+
+def game(away, home, ats, tot, su='W', state='final', start='2026-12-01T00:00Z'):
+    return {'away': away, 'home': home, 'state': state, 'start': start, 'neutral': False,
+            'odds': {'1h': {'ats': {'away': {'line': -2.5}, 'home': {'line': 2.5}}}},
+            'res': {'1h': {'sc': [30, 25], 'su': su, 'ats': ats, 'tot': tot, 'u': {'ats': [0.91, -1.0], 'tot': [0.91, -1.0], 'su': [0.5, -1.0]}}},
+            'fr': {'game': {'sc': [70, 60], 'su': su, 'ats': ats, 'tot': tot, 'u': {'ats': [0.91, -1.0], 'tot': [0.91, -1.0], 'su': [0.5, -1.0]}}}}
+
+
+class ConferenceTest(unittest.TestCase):
+    def season(self):
+        games = {'2026-12-01': [game('a', 'b', 'W', 'O', start='2026-12-01T00:00Z'), game('a', 'x', 'W', 'O')],
+                 '2026-12-03': [game('c', 'a', 'L', 'O', start='2026-12-03T00:00Z')],
+                 '2026-12-05': [game('b', 'a', 'L', 'O', start='2026-12-05T00:00Z')],
+                 '2026-12-20': [game('b', 'a', None, None, state='pre', start='2026-12-20T00:00Z')]}
+        return C.Season(sports.BY_KEY['ncaab'], TEAMS, games, 'Big Ten Conference')
+
+    def test_conference_games_only(self):
+        S = self.season()
+        self.assertEqual(S.members, ['a', 'b', 'c'])
+        self.assertEqual(len(S.finals), 3)   # a @ x (SEC) left out
+        a = S.team_rows()['a']
+        self.assertEqual(a['gp'], 3)
+        # a: covered at b (away W), covered vs c (c lost as away, so home a won), covered vs b (b lost as away)
+        self.assertEqual(a['ats'].rec(), '3-0-0')
+        self.assertEqual(a['tot'].rec(), '3-0-0')
+
+    def test_streaks_and_rematches(self):
+        S = self.season()
+        self.assertIn((3, 'a', '1H covers'), S.streaks())
+        self.assertIn((3, 'a', '1H Overs'), S.streaks())
+        rm = S.rematches('2026-12-07')
+        self.assertEqual(len(rm), 1)
+        self.assertEqual(rm[0][1][0], '2026-12-01')   # the first meeting
+
+    def test_launch_list(self):
+        self.assertEqual([x[0] for x in C.LAUNCH['ncaab']], ['acc', 'big-ten', 'big-12', 'big-east', 'sec'])
+        confs = {t.get('conference') for t in C.read_json(os.path.join(C.ROOT, 'data_seed', 'teams', 'ncaab.json'), {}).get('teams', [])}
+        for _, _, conf in C.LAUNCH['ncaab']:
+            self.assertIn(conf, confs)
+
+
+if __name__ == '__main__':
+    unittest.main()
