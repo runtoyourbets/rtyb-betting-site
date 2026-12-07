@@ -155,23 +155,15 @@
   "key": "ncaabase",
   "label": "College Baseball",
   "slug": "college-baseball",
-  "sport_type": "baseball",
+  "sport_type": "spread",
   "segments": [
    {
-    "key": "1i",
-    "label": "1st Inning",
-    "tag": "NRFI",
+    "key": "game",
+    "label": "Full Game",
+    "tag": "GAME",
     "markets": [
-     "NRFI/YRFI"
-    ]
-   },
-   {
-    "key": "f5",
-    "label": "First Five Innings",
-    "tag": "F5",
-    "markets": [
-     "ATS",
      "ML",
+     "Run Line",
      "Total"
     ]
    }
