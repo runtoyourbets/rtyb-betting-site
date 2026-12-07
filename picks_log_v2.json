@@ -16301,13 +16301,14 @@
    "sel": "lo",
    "sport": "nhl",
    "start": "2026-12-07T18:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Hot",
     "Home Cooking"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.5263
   },
   "nhl|2026020482|game|ml|away": {
    "against": 0,
@@ -16353,13 +16354,14 @@
    "sel": "away",
    "sport": "nhl",
    "start": "2026-12-07T18:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.7576
   },
   "nhl|2026020483|game|ats|away": {
    "against": 0,
