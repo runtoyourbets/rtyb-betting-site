@@ -16258,6 +16258,11 @@
    "agree": 6,
    "align": "Mixed",
    "away": "COL",
+   "close": {
+    "line": null,
+    "price": -190
+   },
+   "clv": 0.0,
    "date": "2026-12-07",
    "evidence": [
     "E1",
@@ -16309,6 +16314,11 @@
    "agree": 4,
    "align": "Aligned",
    "away": "COL",
+   "close": {
+    "line": null,
+    "price": -150
+   },
+   "clv": 0.031,
    "date": "2026-12-07",
    "evidence": [
     "E4",
