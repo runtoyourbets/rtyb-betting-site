@@ -13,7 +13,7 @@
    "color": "9e1b32",
    "conference": "Southeastern Conference",
    "division": null,
-   "espn_id": "333"
+   "espn_id": "148"
   },
   {
    "code": "APP",
@@ -25,7 +25,7 @@
    "color": "000000",
    "conference": "Sun Belt Conference",
    "division": null,
-   "espn_id": "2026"
+   "espn_id": "271"
   },
   {
    "code": "ASU",
@@ -37,7 +37,7 @@
    "color": "ffc627",
    "conference": "Big 12 Conference",
    "division": null,
-   "espn_id": "9"
+   "espn_id": "59"
   },
   {
    "code": "ARIZ",
@@ -49,7 +49,7 @@
    "color": "cc0033",
    "conference": "Big 12 Conference",
    "division": null,
-   "espn_id": "12"
+   "espn_id": "60"
   },
   {
    "code": "ARK",
@@ -61,7 +61,7 @@
    "color": "a32136",
    "conference": "Southeastern Conference",
    "division": null,
-   "espn_id": "8"
+   "espn_id": "58"
   },
   {
    "code": "ARST",
@@ -73,7 +73,7 @@
    "color": "cc092f",
    "conference": "Sun Belt Conference",
    "division": null,
-   "espn_id": "2032"
+   "espn_id": "320"
   },
   {
    "code": "AUB",
@@ -85,7 +85,7 @@
    "color": "002b5c",
    "conference": "Southeastern Conference",
    "division": null,
-   "espn_id": "2"
+   "espn_id": "55"
   },
   {
    "code": "BYU",
@@ -97,7 +97,7 @@
    "color": "0047ba",
    "conference": "Big 12 Conference",
    "division": null,
-   "espn_id": "252"
+   "espn_id": "127"
   },
   {
    "code": "BAY",
@@ -109,7 +109,7 @@
    "color": "154734",
    "conference": "Big 12 Conference",
    "division": null,
-   "espn_id": "239"
+   "espn_id": "121"
   },
   {
    "code": "BC",
@@ -121,7 +121,7 @@
    "color": "8c2232",
    "conference": "Atlantic Coast Conference",
    "division": null,
-   "espn_id": "103"
+   "espn_id": "86"
   },
   {
    "code": "CP",
@@ -133,7 +133,7 @@
    "color": "1E4D2B",
    "conference": "Big West Conference",
    "division": null,
-   "espn_id": "13"
+   "espn_id": "61"
   },
   {
    "code": "CSUB",
@@ -145,7 +145,7 @@
    "color": "003BAB",
    "conference": "Big West Conference",
    "division": null,
-   "espn_id": "2934"
+   "espn_id": "327"
   },
   {
    "code": "CSUF",
@@ -157,7 +157,7 @@
    "color": "003767",
    "conference": "Big West Conference",
    "division": null,
-   "espn_id": "2239"
+   "espn_id": "165"
   },
   {
    "code": "CSUN",
@@ -169,7 +169,7 @@
    "color": "b50000",
    "conference": "Big West Conference",
    "division": null,
-   "espn_id": "2463"
+   "espn_id": "185"
   },
   {
    "code": "CAL",
@@ -181,7 +181,7 @@
    "color": "041e42",
    "conference": "Atlantic Coast Conference",
    "division": null,
-   "espn_id": "25"
+   "espn_id": "65"
   },
   {
    "code": "CLT",
@@ -193,7 +193,7 @@
    "color": "005035",
    "conference": "American Conference",
    "division": null,
-   "espn_id": "2429"
+   "espn_id": "180"
   },
   {
    "code": "CIN",
@@ -205,7 +205,7 @@
    "color": "000000",
    "conference": "Big 12 Conference",
    "division": null,
-   "espn_id": "2132"
+   "espn_id": "161"
   },
   {
    "code": "CLEM",
@@ -217,7 +217,7 @@
    "color": "f56600",
    "conference": "Atlantic Coast Conference",
    "division": null,
-   "espn_id": "228"
+   "espn_id": "117"
   },
   {
    "code": "CCU",
@@ -229,7 +229,7 @@
    "color": "006f71",
    "conference": "Sun Belt Conference",
    "division": null,
-   "espn_id": "324"
+   "espn_id": "146"
   },
   {
    "code": "DUKE",
@@ -241,7 +241,7 @@
    "color": "00539b",
    "conference": "Atlantic Coast Conference",
    "division": null,
-   "espn_id": "150"
+   "espn_id": "93"
   },
   {
    "code": "ECU",
@@ -253,7 +253,7 @@
    "color": "582c83",
    "conference": "American Conference",
    "division": null,
-   "espn_id": "151"
+   "espn_id": "94"
   },
   {
    "code": "FAU",
@@ -265,7 +265,7 @@
    "color": "003366",
    "conference": "American Conference",
    "division": null,
-   "espn_id": "2226"
+   "espn_id": "163"
   },
   {
    "code": "FLA",
@@ -277,7 +277,7 @@
    "color": "0021a5",
    "conference": "Southeastern Conference",
    "division": null,
-   "espn_id": "57"
+   "espn_id": "75"
   },
   {
    "code": "FSU",
@@ -289,7 +289,7 @@
    "color": "782f40",
    "conference": "Atlantic Coast Conference",
    "division": null,
-   "espn_id": "52"
+   "espn_id": "72"
   },
   {
    "code": "UGA",
@@ -301,7 +301,7 @@
    "color": "ba0c2f",
    "conference": "Southeastern Conference",
    "division": null,
-   "espn_id": "61"
+   "espn_id": "78"
   },
   {
    "code": "GASO",
@@ -313,7 +313,7 @@
    "color": "041e42",
    "conference": "Sun Belt Conference",
    "division": null,
-   "espn_id": "290"
+   "espn_id": "138"
   },
   {
    "code": "GAST",
@@ -325,7 +325,7 @@
    "color": "0039a6",
    "conference": "Sun Belt Conference",
    "division": null,
-   "espn_id": "2247"
+   "espn_id": "358"
   },
   {
    "code": "GT",
@@ -337,7 +337,7 @@
    "color": "b3a369",
    "conference": "Atlantic Coast Conference",
    "division": null,
-   "espn_id": "59"
+   "espn_id": "77"
   },
   {
    "code": "HAW",
@@ -349,7 +349,7 @@
    "color": "005737",
    "conference": "Big West Conference",
    "division": null,
-   "espn_id": "62"
+   "espn_id": "79"
   },
   {
    "code": "HOU",
@@ -361,7 +361,7 @@
    "color": "c8102e",
    "conference": "Big 12 Conference",
    "division": null,
-   "espn_id": "248"
+   "espn_id": "124"
   },
   {
    "code": "ILL",
@@ -373,7 +373,7 @@
    "color": "ff5f05",
    "conference": "Big Ten Conference",
    "division": null,
-   "espn_id": "356"
+   "espn_id": "153"
   },
   {
    "code": "IU",
@@ -385,7 +385,7 @@
    "color": "970310",
    "conference": "Big Ten Conference",
    "division": null,
-   "espn_id": "84"
+   "espn_id": "294"
   },
   {
    "code": "IOWA",
@@ -397,7 +397,7 @@
    "color": "231f20",
    "conference": "Big Ten Conference",
    "division": null,
-   "espn_id": "2294"
+   "espn_id": "167"
   },
   {
    "code": "JMU",
@@ -409,7 +409,7 @@
    "color": "450084",
    "conference": "Sun Belt Conference",
    "division": null,
-   "espn_id": "256"
+   "espn_id": "129"
   },
   {
    "code": "KU",
@@ -421,7 +421,7 @@
    "color": "0051ba",
    "conference": "Big 12 Conference",
    "division": null,
-   "espn_id": "2305"
+   "espn_id": "168"
   },
   {
    "code": "KSU",
@@ -433,7 +433,7 @@
    "color": "330a57",
    "conference": "Big 12 Conference",
    "division": null,
-   "espn_id": "2306"
+   "espn_id": "264"
   },
   {
    "code": "UK",
@@ -445,7 +445,7 @@
    "color": "0033a0",
    "conference": "Southeastern Conference",
    "division": null,
-   "espn_id": "96"
+   "espn_id": "82"
   },
   {
    "code": "LSU",
@@ -457,7 +457,7 @@
    "color": "461d76",
    "conference": "Southeastern Conference",
    "division": null,
-   "espn_id": "99"
+   "espn_id": "85"
   },
   {
    "code": "LBSU",
@@ -469,7 +469,7 @@
    "color": "000000",
    "conference": "Big West Conference",
    "division": null,
-   "espn_id": "299"
+   "espn_id": "141"
   },
   {
    "code": "UL",
@@ -481,7 +481,7 @@
    "color": "ce181e",
    "conference": "Sun Belt Conference",
    "division": null,
-   "espn_id": "309"
+   "espn_id": "144"
   },
   {
    "code": "LOU",
@@ -493,7 +493,7 @@
    "color": "c9001f",
    "conference": "Atlantic Coast Conference",
    "division": null,
-   "espn_id": "97"
+   "espn_id": "83"
   },
   {
    "code": "MRSH",
@@ -505,7 +505,7 @@
    "color": "00b140",
    "conference": "Sun Belt Conference",
    "division": null,
-   "espn_id": "276"
+   "espn_id": "384"
   },
   {
    "code": "MD",
@@ -517,7 +517,7 @@
    "color": "ce1126",
    "conference": "Big Ten Conference",
    "division": null,
-   "espn_id": "120"
+   "espn_id": "87"
   },
   {
    "code": "MEM",
@@ -529,7 +529,7 @@
    "color": "004991",
    "conference": "American Conference",
    "division": null,
-   "espn_id": "235"
+   "espn_id": "119"
   },
   {
    "code": "MIA",
@@ -541,7 +541,7 @@
    "color": "f47423",
    "conference": "Atlantic Coast Conference",
    "division": null,
-   "espn_id": "2390"
+   "espn_id": "176"
   },
   {
    "code": "MSU",
@@ -553,7 +553,7 @@
    "color": "173f35",
    "conference": "Big Ten Conference",
    "division": null,
-   "espn_id": "127"
+   "espn_id": "88"
   },
   {
    "code": "MICH",
@@ -565,7 +565,7 @@
    "color": "00274c",
    "conference": "Big Ten Conference",
    "division": null,
-   "espn_id": "130"
+   "espn_id": "89"
   },
   {
    "code": "MINN",
@@ -577,7 +577,7 @@
    "color": "5e0a2f",
    "conference": "Big Ten Conference",
    "division": null,
-   "espn_id": "135"
+   "espn_id": "90"
   },
   {
    "code": "MSST",
@@ -589,7 +589,7 @@
    "color": "5d1725",
    "conference": "Southeastern Conference",
    "division": null,
-   "espn_id": "344"
+   "espn_id": "150"
   },
   {
    "code": "MIZ",
@@ -601,7 +601,7 @@
    "color": "f1b82d",
    "conference": "Southeastern Conference",
    "division": null,
-   "espn_id": "142"
+   "espn_id": "91"
   },
   {
    "code": "NCSU",
@@ -613,7 +613,7 @@
    "color": "cc0000",
    "conference": "Atlantic Coast Conference",
    "division": null,
-   "espn_id": "152"
+   "espn_id": "95"
   },
   {
    "code": "NEB",
@@ -625,7 +625,7 @@
    "color": "e31937",
    "conference": "Big Ten Conference",
    "division": null,
-   "espn_id": "158"
+   "espn_id": "99"
   },
   {
    "code": "UNC",
@@ -637,7 +637,7 @@
    "color": "7bafd4",
    "conference": "Atlantic Coast Conference",
    "division": null,
-   "espn_id": "153"
+   "espn_id": "96"
   },
   {
    "code": "NU",
@@ -649,7 +649,7 @@
    "color": "492f92",
    "conference": "Big Ten Conference",
    "division": null,
-   "espn_id": "77"
+   "espn_id": "411"
   },
   {
    "code": "ND",
@@ -661,7 +661,7 @@
    "color": "062340",
    "conference": "Atlantic Coast Conference",
    "division": null,
-   "espn_id": "87"
+   "espn_id": "81"
   },
   {
    "code": "OSU",
@@ -673,7 +673,7 @@
    "color": "ba0c2f",
    "conference": "Big Ten Conference",
    "division": null,
-   "espn_id": "194"
+   "espn_id": "108"
   },
   {
    "code": "OU",
@@ -685,7 +685,7 @@
    "color": "990000",
    "conference": "Southeastern Conference",
    "division": null,
-   "espn_id": "201"
+   "espn_id": "112"
   },
   {
    "code": "OKST",
@@ -697,7 +697,7 @@
    "color": "fe5c00",
    "conference": "Big 12 Conference",
    "division": null,
-   "espn_id": "197"
+   "espn_id": "110"
   },
   {
    "code": "ODU",
@@ -709,7 +709,7 @@
    "color": "003768",
    "conference": "Sun Belt Conference",
    "division": null,
-   "espn_id": "295"
+   "espn_id": "140"
   },
   {
    "code": "MISS",
@@ -721,7 +721,7 @@
    "color": "13294b",
    "conference": "Southeastern Conference",
    "division": null,
-   "espn_id": "145"
+   "espn_id": "92"
   },
   {
    "code": "ORE",
@@ -733,7 +733,7 @@
    "color": "00934b",
    "conference": "Big Ten Conference",
    "division": null,
-   "espn_id": "2483"
+   "espn_id": "273"
   },
   {
    "code": "PSU",
@@ -745,7 +745,7 @@
    "color": "061440",
    "conference": "Big Ten Conference",
    "division": null,
-   "espn_id": "213"
+   "espn_id": "414"
   },
   {
    "code": "PITT",
@@ -757,7 +757,7 @@
    "color": "003594",
    "conference": "Atlantic Coast Conference",
    "division": null,
-   "espn_id": "221"
+   "espn_id": "115"
   },
   {
    "code": "PUR",
@@ -769,7 +769,7 @@
    "color": "ceb888",
    "conference": "Big Ten Conference",
    "division": null,
-   "espn_id": "2509"
+   "espn_id": "189"
   },
   {
    "code": "RICE",
@@ -781,7 +781,7 @@
    "color": "00205b",
    "conference": "American Conference",
    "division": null,
-   "espn_id": "242"
+   "espn_id": "122"
   },
   {
    "code": "RUTG",
@@ -793,7 +793,7 @@
    "color": "ce0e2d",
    "conference": "Big Ten Conference",
    "division": null,
-   "espn_id": "164"
+   "espn_id": "102"
   },
   {
    "code": "USA",
@@ -805,7 +805,7 @@
    "color": "00205b",
    "conference": "Sun Belt Conference",
    "division": null,
-   "espn_id": "6"
+   "espn_id": "57"
   },
   {
    "code": "SC",
@@ -817,7 +817,7 @@
    "color": "73000a",
    "conference": "Southeastern Conference",
    "division": null,
-   "espn_id": "2579"
+   "espn_id": "193"
   },
   {
    "code": "USF",
@@ -829,7 +829,7 @@
    "color": "006747",
    "conference": "American Conference",
    "division": null,
-   "espn_id": "58"
+   "espn_id": "76"
   },
   {
    "code": "USM",
@@ -841,7 +841,7 @@
    "color": "ffc72c",
    "conference": "Sun Belt Conference",
    "division": null,
-   "espn_id": "2572"
+   "espn_id": "192"
   },
   {
    "code": "STAN",
@@ -853,7 +853,7 @@
    "color": "8c1515",
    "conference": "Atlantic Coast Conference",
    "division": null,
-   "espn_id": "24"
+   "espn_id": "64"
   },
   {
    "code": "TCU",
@@ -865,7 +865,7 @@
    "color": "4d1979",
    "conference": "Big 12 Conference",
    "division": null,
-   "espn_id": "2628"
+   "espn_id": "198"
   },
   {
    "code": "TENN",
@@ -877,7 +877,7 @@
    "color": "ff8200",
    "conference": "Southeastern Conference",
    "division": null,
-   "espn_id": "2633"
+   "espn_id": "199"
   },
   {
    "code": "TA&M",
@@ -889,7 +889,7 @@
    "color": "500000",
    "conference": "Southeastern Conference",
    "division": null,
-   "espn_id": "245"
+   "espn_id": "123"
   },
   {
    "code": "TEX",
@@ -901,7 +901,7 @@
    "color": "af5c37",
    "conference": "Southeastern Conference",
    "division": null,
-   "espn_id": "251"
+   "espn_id": "126"
   },
   {
    "code": "TXST",
@@ -913,7 +913,7 @@
    "color": "501214",
    "conference": "Sun Belt Conference",
    "division": null,
-   "espn_id": "326"
+   "espn_id": "147"
   },
   {
    "code": "TTU",
@@ -925,7 +925,7 @@
    "color": "da291c",
    "conference": "Big 12 Conference",
    "division": null,
-   "espn_id": "2641"
+   "espn_id": "201"
   },
   {
    "code": "TROY",
@@ -937,7 +937,7 @@
    "color": "862633",
    "conference": "Sun Belt Conference",
    "division": null,
-   "espn_id": "2653"
+   "espn_id": "269"
   },
   {
    "code": "TULN",
@@ -949,7 +949,7 @@
    "color": "006747",
    "conference": "American Conference",
    "division": null,
-   "espn_id": "2655"
+   "espn_id": "203"
   },
   {
    "code": "UAB",
@@ -961,7 +961,7 @@
    "color": "1a5632",
    "conference": "American Conference",
    "division": null,
-   "espn_id": "5"
+   "espn_id": "447"
   },
   {
    "code": "UCD",
@@ -973,7 +973,7 @@
    "color": "002855",
    "conference": "Big West Conference",
    "division": null,
-   "espn_id": "302"
+   "espn_id": "448"
   },
   {
    "code": "UCI",
@@ -985,7 +985,7 @@
    "color": "002B5C",
    "conference": "Big West Conference",
    "division": null,
-   "espn_id": "300"
+   "espn_id": "142"
   },
   {
    "code": "UCR",
@@ -997,7 +997,7 @@
    "color": "14234F",
    "conference": "Big West Conference",
    "division": null,
-   "espn_id": "27"
+   "espn_id": "67"
   },
   {
    "code": "UCSD",
@@ -1009,7 +1009,7 @@
    "color": "000000",
    "conference": "Big West Conference",
    "division": null,
-   "espn_id": "28"
+   "espn_id": "1147"
   },
   {
    "code": "UCSB",
@@ -1021,7 +1021,7 @@
    "color": "1e1840",
    "conference": "Big West Conference",
    "division": null,
-   "espn_id": "2540"
+   "espn_id": "290"
   },
   {
    "code": "UCF",
@@ -1033,7 +1033,7 @@
    "color": "000000",
    "conference": "Big 12 Conference",
    "division": null,
-   "espn_id": "2116"
+   "espn_id": "160"
   },
   {
    "code": "UCLA",
@@ -1045,7 +1045,7 @@
    "color": "2774ae",
    "conference": "Big Ten Conference",
    "division": null,
-   "espn_id": "26"
+   "espn_id": "66"
   },
   {
    "code": "ULM",
@@ -1057,7 +1057,7 @@
    "color": "840029",
    "conference": "Sun Belt Conference",
    "division": null,
-   "espn_id": "2433"
+   "espn_id": "272"
   },
   {
    "code": "USC",
@@ -1069,7 +1069,7 @@
    "color": "9d2235",
    "conference": "Big Ten Conference",
    "division": null,
-   "espn_id": "30"
+   "espn_id": "68"
   },
   {
    "code": "UTSA",
@@ -1081,7 +1081,7 @@
    "color": "0c2340",
    "conference": "American Conference",
    "division": null,
-   "espn_id": "2636"
+   "espn_id": "297"
   },
   {
    "code": "UTAH",
@@ -1093,7 +1093,7 @@
    "color": "be0000",
    "conference": "Big 12 Conference",
    "division": null,
-   "espn_id": "254"
+   "espn_id": "128"
   },
   {
    "code": "VAN",
@@ -1105,7 +1105,7 @@
    "color": "000000",
    "conference": "Southeastern Conference",
    "division": null,
-   "espn_id": "238"
+   "espn_id": "120"
   },
   {
    "code": "UVA",
@@ -1117,7 +1117,7 @@
    "color": "232d4b",
    "conference": "Atlantic Coast Conference",
    "division": null,
-   "espn_id": "258"
+   "espn_id": "131"
   },
   {
    "code": "VT",
@@ -1129,7 +1129,7 @@
    "color": "6a2c3e",
    "conference": "Atlantic Coast Conference",
    "division": null,
-   "espn_id": "259"
+   "espn_id": "132"
   },
   {
    "code": "WAKE",
@@ -1141,7 +1141,7 @@
    "color": "ceb888",
    "conference": "Atlantic Coast Conference",
    "division": null,
-   "espn_id": "154"
+   "espn_id": "97"
   },
   {
    "code": "WASH",
@@ -1153,7 +1153,7 @@
    "color": "33006f",
    "conference": "Big Ten Conference",
    "division": null,
-   "espn_id": "264"
+   "espn_id": "133"
   },
   {
    "code": "WVU",
@@ -1165,7 +1165,7 @@
    "color": "eaaa00",
    "conference": "Big 12 Conference",
    "division": null,
-   "espn_id": "277"
+   "espn_id": "136"
   },
   {
    "code": "WICH",
@@ -1177,8 +1177,8 @@
    "color": "ffcd00",
    "conference": "American Conference",
    "division": null,
-   "espn_id": "2724"
+   "espn_id": "206"
   }
  ],
- "note": "College Baseball (Dec 6, 2026): the ncaab list for the 7 covered conferences, less schools without baseball (SMU, Syracuse, Colorado, Iowa State, Wisconsin, North Texas, Temple, Tulsa). Same ESPN ids and codes."
+ "note": "College Baseball (Dec 6, 2026): the ncaab list for the 7 covered conferences, less schools without baseball (SMU, Syracuse, Colorado, Iowa State, Wisconsin, North Texas, Temple, Tulsa). Same ESPN ids and codes. ESPN baseball team ids differ from basketball: espn_id is the baseball id (Dec 6)."
 }
