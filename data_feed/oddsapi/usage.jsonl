@@ -114776,3 +114776,15 @@
 {"credits": 0, "endpoint": "/sports/americanfootball_ncaaf/events", "job": "live", "remaining": 3565707, "sport": "ncaaf", "time": "2026-12-07T02:13:36+00:00"}
 {"credits": 0, "endpoint": "/sports/americanfootball_nfl/events", "job": "live", "remaining": 3565707, "sport": "nfl", "time": "2026-12-07T02:32:39+00:00"}
 {"credits": 0, "endpoint": "/sports/americanfootball_ncaaf/events", "job": "live", "remaining": 3565707, "sport": "ncaaf", "time": "2026-12-07T02:32:40+00:00"}
+{"credits": 0, "endpoint": "/sports/americanfootball_nfl/events", "job": "live", "remaining": 3565707, "sport": "nfl", "time": "2026-12-07T02:50:48+00:00"}
+{"credits": 0, "endpoint": "/sports/americanfootball_ncaaf/events", "job": "live", "remaining": 3565707, "sport": "ncaaf", "time": "2026-12-07T02:50:49+00:00"}
+{"credits": 6, "endpoint": "/sports/americanfootball_ncaaf/events/8e52a80ab735764d2b74aa0eeeac9978/odds", "job": "live", "remaining": 3565701, "sport": "ncaaf", "time": "2026-12-07T02:50:49+00:00"}
+{"credits": 0, "endpoint": "/sports/americanfootball_ncaaf/events/8e52a80ab735764d2b74aa0eeeac9978/odds", "job": "live", "remaining": 3565701, "sport": "ncaaf", "time": "2026-12-07T02:50:49+00:00"}
+{"credits": 6, "endpoint": "/sports/americanfootball_ncaaf/events/3a3e2a092374bb4b00bc443f3feb8abc/odds", "job": "live", "remaining": 3565695, "sport": "ncaaf", "time": "2026-12-07T02:50:49+00:00"}
+{"credits": 0, "endpoint": "/sports/americanfootball_ncaaf/events/3a3e2a092374bb4b00bc443f3feb8abc/odds", "job": "live", "remaining": 3565695, "sport": "ncaaf", "time": "2026-12-07T02:50:49+00:00"}
+{"credits": 6, "endpoint": "/sports/americanfootball_ncaaf/events/d94a023332980f94da087d07618884ff/odds", "job": "live", "remaining": 3565689, "sport": "ncaaf", "time": "2026-12-07T02:50:50+00:00"}
+{"credits": 0, "endpoint": "/sports/americanfootball_ncaaf/events/d94a023332980f94da087d07618884ff/odds", "job": "live", "remaining": 3565689, "sport": "ncaaf", "time": "2026-12-07T02:50:50+00:00"}
+{"credits": 6, "endpoint": "/sports/americanfootball_ncaaf/events/72454370ae4133ce910736bd79a3035c/odds", "job": "live", "remaining": 3565683, "sport": "ncaaf", "time": "2026-12-07T02:50:50+00:00"}
+{"credits": 0, "endpoint": "/sports/americanfootball_ncaaf/events/72454370ae4133ce910736bd79a3035c/odds", "job": "live", "remaining": 3565683, "sport": "ncaaf", "time": "2026-12-07T02:50:50+00:00"}
+{"credits": 6, "endpoint": "/sports/americanfootball_ncaaf/events/caa5491e80a29e45e2c769070ec1c5eb/odds", "job": "live", "remaining": 3565677, "sport": "ncaaf", "time": "2026-12-07T02:50:50+00:00"}
+{"credits": 0, "endpoint": "/sports/americanfootball_ncaaf/events/caa5491e80a29e45e2c769070ec1c5eb/odds", "job": "live", "remaining": 3565677, "sport": "ncaaf", "time": "2026-12-07T02:50:50+00:00"}
