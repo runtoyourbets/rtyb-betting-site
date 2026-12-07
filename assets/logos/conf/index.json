@@ -2,6 +2,9 @@
 "acc": {
 "dark": false
 },
+"american": {
+"dark": false
+},
 "big-12": {
 "dark": false
 },
@@ -11,7 +14,22 @@
 "big-ten": {
 "dark": false
 },
+"cusa": {
+"dark": false
+},
+"mac": {
+"dark": false
+},
+"mountain-west": {
+"dark": false
+},
+"pac-12": {
+"dark": false
+},
 "sec": {
+"dark": false
+},
+"sun-belt": {
 "dark": false
 }
 }
