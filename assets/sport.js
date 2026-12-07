@@ -3746,11 +3746,13 @@
       }).join('') + '</div>';
     }
     var mode = row('mode', [['all', 'All'], ['seg', 'Segment']], st.mode, 'Show');
+    // college: the conference dropdown under Matchup Trends' pills (Chris, Dec 7: where Streaks has it)
+    var conf = sec === 'mt' && confOn() ? '<div class="sk-conf">' + confSel() + '</div>' : '';
     // League Trends: Sort by % | Units (Units first, the default)
     if (sec === 'lt') mode = '<div class="tr-frow2">' + mode + '<span class="tr-sortl t-label">Sort</span>' +
       row('sort', [['pct', '%'], ['units', 'Units']], st.sort || 'pct', 'Sort by') + '</div>';   // % by default (Chris, Dec 1)
-    if (st.mode === 'all') return '<div class="tr-filters">' + mode + '</div>';
-    return '<div class="tr-filters">' + mode +
+    if (st.mode === 'all') return '<div class="tr-filters">' + mode + conf + '</div>';
+    return '<div class="tr-filters">' + mode + conf +
       (segs.length > 1 ? row('seg', segs.map(function(s) { return [s.key, trSegLabel(s)]; }), st.seg, 'Segment') : '') +
       row('mkt', trMkts(st.seg).filter(function(x) { return sec !== 'mt' || x[1] !== 'tt'; }).map(function(x) { return [x[1], esc(trMktLabel(x))]; }), st.mkt, 'Market') +   // no Team Total on Matchup Trends (Chris, Dec 6)
       (noSide ? '' : row('side', [['all', 'All'], ['home', 'Home'], ['away', 'Away']], st.side, 'Side')) + '</div>';
@@ -4325,7 +4327,7 @@
   function trendsSlate(o) {
     var name = { ncaab: 'College Basketball', ncaaf: 'College Football' }[D.sport] || D.label;
     if (confOn()) o.games = o.games.filter(confGame);
-    return (o.bar || '') + (confOn() ? '<div class="tr-conf">' + confSel() + '</div>' : '') + '<h2 class="tr-head">' + esc(name + ' Trends for ' + o.title) + '</h2>' +
+    return (o.bar || '') + '<h2 class="tr-head">' + esc(name + ' Trends for ' + o.title) + '</h2>' +
       '<div id="mtBox">' + mtSection(o) + '</div>' +
       '<div id="ttBox">' + ttSection(o) + '</div>' +   // Team Trends (Chris, Nov 30)
       '<div id="ltBox">' + ltSection(o) + '</div>';
@@ -4356,7 +4358,8 @@
       '<a class="btn-primary" href="#signup-tab">Get the Tab</a></div></div></div>';
   }
   function wireSlate(draw, o) {
-    wireConf(app, draw);
+    // the conference dropdown (under Matchup Trends' pills, as on Streaks): the whole slate redraws
+    app.onchange = function(e) { if (e.target.matches('[data-conf]')) { confSet(e.target.value); draw(); } };
     // a section's filter redraws that section only
     function filters(box, sec, redraw) {
       box.querySelectorAll('[data-trf]').forEach(function(b) {
