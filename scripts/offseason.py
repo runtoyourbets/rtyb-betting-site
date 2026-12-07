@@ -39,10 +39,10 @@ from hub import pct_rec
 esc = front.esc
 ET = front.ET
 BEST_MIN_RATE, BEST_MIN_N = 0.55, 50   # Best Bet and Season in Review: 55%+ over 50+ games
-BEST_MIN_RATE_BY = {'mlb': 0.50}        # MLB: 50%+ (still 50+ games, ranked by units)
+BEST_MIN_RATE_BY = {'mlb': 0.50, 'ncaabase': 0.50}        # MLB: 50%+ (still 50+ games, ranked by units)
 REVIEW_SHOWN = 5
 AWARD_MIN = 20                         # games per team for an award
-TITLE = {'mlb': 'World Series Champions', 'wnba': 'WNBA Champions', 'nba': 'NBA Champions', 'nhl': 'Stanley Cup Champions',
+TITLE = {'mlb': 'World Series Champions', 'ncaabase': 'College World Series Champions', 'wnba': 'WNBA Champions', 'nba': 'NBA Champions', 'nhl': 'Stanley Cup Champions',
          'nfl': 'Super Bowl Champions', 'ncaab': 'National Champions', 'ncaaf': 'National Champions'}
 SPLITS = (('all', 'All'), ('home', 'Home'), ('away', 'Away'), ('fav', 'Favorite'), ('dog', 'Underdog'))
 SIDE_AWARDS = (('best', '\U0001F3C6', 'Best team'), ('worst', '\U0001F9CA', 'Worst team'),
@@ -72,7 +72,7 @@ def markets(sport):
     Total; NHL 1P Moneyline · Total 1.5 · BTTS · Tie · 3-Way; spread sports
     per segment Spread · Total · Moneyline."""
     key = sport.key
-    if key == 'mlb':
+    if key in ('mlb', 'ncaabase'):
         return [('1i', 'rfi', 'NRFI / YRFI', 'NRFI / YRFI'), ('f5', 'ml', 'F5 Moneyline', 'F5 Moneyline'),
                 ('f5', 'ats', 'F5 Run Line', 'F5 Run Line'), ('f5', 'total', 'F5 Total', 'F5 Total')]
     if key == 'nhl':

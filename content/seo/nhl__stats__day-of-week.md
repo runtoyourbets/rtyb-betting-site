@@ -22,7 +22,7 @@ A team at the top of a day with a real sample behind it, playing today. A few ga
 
 ## Day of Week in other sports
 
-[NBA First Quarter & First Half](/nba/stats/day-of-week/) · [WNBA First Quarter & First Half](/wnba/stats/day-of-week/) · [MLB First Inning & First Five](/mlb/stats/day-of-week/) · [College Basketball First Half](/college-basketball/stats/day-of-week/) · [NFL First Quarter & First Half](/nfl/stats/day-of-week/) · [College Football First Quarter & First Half](/college-football/stats/day-of-week/)
+[NBA First Quarter & First Half](/nba/stats/day-of-week/) · [WNBA First Quarter & First Half](/wnba/stats/day-of-week/) · [MLB First Inning & First Five](/mlb/stats/day-of-week/) · [College Baseball](/college-baseball/stats/day-of-week/) · [College Basketball First Half](/college-basketball/stats/day-of-week/) · [NFL First Quarter & First Half](/nfl/stats/day-of-week/) · [College Football First Quarter & First Half](/college-football/stats/day-of-week/)
 
 ## FAQ
 

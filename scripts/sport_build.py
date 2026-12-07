@@ -49,8 +49,8 @@ CONFIG = {
 }
 
 # "Coming off a big loss" by sport (full-game margin).
-BIG_LOSS = {'nfl': 14, 'ncaaf': 17, 'nba': 10, 'wnba': 10, 'ncaab': 10, 'mlb': 4}
-BIG_LOSS_WORD = {'mlb': 'runs'}
+BIG_LOSS = {'nfl': 14, 'ncaaf': 17, 'nba': 10, 'wnba': 10, 'ncaab': 10, 'mlb': 4, 'ncaabase': 5}
+BIG_LOSS_WORD = {'mlb': 'runs', 'ncaabase': 'runs'}
 
 # Season labels: these leagues' seasons span two calendar years and ESPN
 # numbers them by the year they end (2026 = 2025-26).
@@ -820,7 +820,7 @@ def prepare(sp, teams, games):
     """Per game: rest days, previous result and game type for each side."""
     last = {}
     big = BIG_LOSS.get(sp['key'], 10)
-    college = sp['key'] in ('ncaaf', 'ncaab')
+    college = sp['key'] in ('ncaaf', 'ncaab', 'ncaabase')
     out = []
     for g in games:
         G = {'g': g, 'date': g['date'], 'key': g['id'], 'graded': bool(g.get('final')), 'sides': {}}
@@ -852,9 +852,9 @@ def prepare(sp, teams, games):
 
 
 def type_words(sp):
-    if sp['key'] in ('ncaaf', 'ncaab'):
+    if sp['key'] in ('ncaaf', 'ncaab', 'ncaabase'):
         return {'conf': 'Conference games', 'nonconf': 'Non-Conference games'}
-    if sp['key'] == 'mlb':
+    if sp['key'] in ('mlb', 'ncaabase'):
         return {'div': 'Divisional games', 'conf': 'League games', 'nonconf': 'Interleague games'}
     if sp['key'] == 'wnba':
         return {'conf': 'Conference games', 'nonconf': 'Non-Conference games'}
@@ -887,7 +887,7 @@ def side_angles(sp):
         ('off_loss', 'Teams coming off a loss', lambda G, c, f, p: bool(c['prev'] and c['prev']['lost']), None, False),
         ('off_big', f'Teams coming off a loss by {big}+ {unit}', lambda G, c, f, p: bool(c['prev'] and c['prev']['big']), None, False),
     ]
-    if sp['key'] == 'mlb':
+    if sp['key'] in ('mlb', 'ncaabase'):
         A.append(('off_shutout', 'Teams coming off a shutout loss', lambda G, c, f, p: bool(c['prev'] and c['prev']['shutout']), None, False))
     else:
         A += [
@@ -910,7 +910,7 @@ def game_angles(sp):
         ('home_fav_game', 'games with a Home Favorite', lambda G, f: f == 'home', True),
         ('home_dog_game', 'games with a Home Underdog', lambda G, f: f == 'away', True),
     ]
-    if sp['key'] != 'mlb':
+    if sp['key'] not in ('mlb', 'ncaabase'):
         A += [
             ('rest_edge', 'games with a rest edge', lambda G, f: _rest_edge(G), False),
             ('b2b_game', 'games with a team on a back-to-back',
@@ -1339,7 +1339,7 @@ def logo_flag(sport_key, slug):
     return None if info is None else ('d' if info.get('dark') else 'l')
 
 
-COLLEGE = ('ncaab', 'ncaaf')
+COLLEGE = ('ncaab', 'ncaaf', 'ncaabase')
 
 
 def page_markets(sp):
@@ -1354,7 +1354,7 @@ def build(sp, teams_list, now_utc=None):
     {season, games, graded, today}."""
     now_utc = now_utc or datetime.now(timezone.utc)
     seasons = load_games(sp['key'])
-    if sp['key'] == 'mlb':   # starting pitchers (scripts/fetch_starters.py)
+    if sp['key'] in ('mlb', 'ncaabase'):   # starting pitchers (scripts/fetch_starters.py)
         import fetch_starters
         for season, gs in seasons.items():
             got = fetch_starters.load_mlb(season)
@@ -1368,7 +1368,7 @@ def build(sp, teams_list, now_utc=None):
     current = max(seasons) if seasons else None
     games = seasons.get(current, [])
     grade_all(sp, games, odds)
-    if sp['key'] in ('ncaaf', 'ncaab'):
+    if sp['key'] in ('ncaaf', 'ncaab', 'ncaabase'):
         apply_ap_ranks(sp['key'], current, games)
     by_date = {}
     for g in games:
@@ -1442,7 +1442,7 @@ def build(sp, teams_list, now_utc=None):
     if prev is not None:
         pgames = seasons[prev]
         grade_all(sp, pgames, odds)
-        if sp['key'] in ('ncaaf', 'ncaab'):
+        if sp['key'] in ('ncaaf', 'ncaab', 'ncaabase'):
             apply_ap_ranks(sp['key'], prev, pgames)
         hist = {}
         for g in pgames:
@@ -1459,7 +1459,7 @@ def build(sp, teams_list, now_utc=None):
         for i, y in enumerate(older, start=1):
             ogames = seasons[y]
             grade_all(sp, ogames, odds)
-            if sp['key'] in ('ncaaf', 'ncaab'):
+            if sp['key'] in ('ncaaf', 'ncaab', 'ncaabase'):
                 apply_ap_ranks(sp['key'], y, ogames)
             ohist = {}
             for g in ogames:

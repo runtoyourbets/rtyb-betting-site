@@ -37,7 +37,7 @@ Half points matter in the first quarter. -1 and -1.5 are not the same bet, and n
 
 ## Odds in other sports
 
-[NHL First Period](/nhl/odds/) · [WNBA First Quarter & First Half](/wnba/odds/) · [MLB First Inning & First Five](/mlb/odds/) · [College Basketball First Half](/college-basketball/odds/) · [NFL First Quarter & First Half](/nfl/odds/) · [College Football First Quarter & First Half](/college-football/odds/)
+[NHL First Period](/nhl/odds/) · [WNBA First Quarter & First Half](/wnba/odds/) · [MLB First Inning & First Five](/mlb/odds/) · [College Baseball](/college-baseball/odds/) · [College Basketball First Half](/college-basketball/odds/) · [NFL First Quarter & First Half](/nfl/odds/) · [College Football First Quarter & First Half](/college-football/odds/)
 
 ## FAQ
 

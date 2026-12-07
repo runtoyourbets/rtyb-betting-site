@@ -81,7 +81,8 @@ EXAMPLES = os.path.join(CONTENT, 'examples.json')
 RES_CLS = {'won': 'tp-rc-w', 'push': 'tp-rc-p', 'lost': 'tp-rc-n'}
 
 # bet-type guides shown on each sport's pages, after its own guide
-SPORT_BET_GUIDES = {'nhl': ['moneyline', '3-way-moneyline', 'btts'], 'mlb': ['nrfi-yrfi', 'first-five', 'moneyline']}
+SPORT_BET_GUIDES = {'nhl': ['moneyline', '3-way-moneyline', 'btts'], 'mlb': ['nrfi-yrfi', 'first-five', 'moneyline'],
+                    'ncaabase': ['nrfi-yrfi', 'first-five', 'moneyline']}
 SPREAD_BET_GUIDES = ['spread', 'moneyline', 'totals']
 COMING = 'Guide coming this week'
 

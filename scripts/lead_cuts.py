@@ -16,7 +16,7 @@ from sport_build import read_json, write_json
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PATH = os.path.join(ROOT, 'content', 'lead_cuts.json')
-FIXED = {'nhl': {'1p': [1, 2]}, 'mlb': {'1i': [1, 2], 'f5': [1, 3]}}
+FIXED = {'nhl': {'1p': [1, 2]}, 'mlb': {'1i': [1, 2], 'f5': [1, 3]}, 'ncaabase': {'1i': [1, 2], 'f5': [1, 3]}}
 MOVE = 2      # a cutoff changes only when the data moves it this far
 MIN_GAMES = 30
 

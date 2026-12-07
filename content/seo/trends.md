@@ -13,7 +13,7 @@ If home teams have won the first quarter 55% of the time and a trend says "home 
 
 ### Trends by sport
 
-[NHL Trends](/nhl/trends/) · [NBA Trends](/nba/trends/) · [WNBA Trends](/wnba/trends/) · [MLB Trends](/mlb/trends/) · [College Basketball Trends](/college-basketball/trends/) · [NFL Trends](/nfl/trends/) · [College Football Trends](/college-football/trends/)
+[NHL Trends](/nhl/trends/) · [NBA Trends](/nba/trends/) · [WNBA Trends](/wnba/trends/) · [MLB Trends](/mlb/trends/) · [College Baseball Trends](/college-baseball/trends/) · [College Basketball Trends](/college-basketball/trends/) · [NFL Trends](/nfl/trends/) · [College Football Trends](/college-football/trends/)
 
 ## FAQ
 

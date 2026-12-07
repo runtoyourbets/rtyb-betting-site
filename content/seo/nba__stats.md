@@ -22,7 +22,7 @@ Compare the first quarter and the first half. When they tell two different stori
 
 ## Betting stats in other sports
 
-[NHL First Period](/nhl/stats/) · [WNBA First Quarter & First Half](/wnba/stats/) · [MLB First Inning & First Five](/mlb/stats/) · [College Basketball First Half](/college-basketball/stats/) · [NFL First Quarter & First Half](/nfl/stats/) · [College Football First Quarter & First Half](/college-football/stats/)
+[NHL First Period](/nhl/stats/) · [WNBA First Quarter & First Half](/wnba/stats/) · [MLB First Inning & First Five](/mlb/stats/) · [College Baseball](/college-baseball/stats/) · [College Basketball First Half](/college-basketball/stats/) · [NFL First Quarter & First Half](/nfl/stats/) · [College Football First Quarter & First Half](/college-football/stats/)
 
 ## FAQ
 

@@ -126,7 +126,7 @@ ICONS = {'puck': puck, 'football': football, 'pro_football': pro_football, 'bask
 
 # Which ball each league gets.
 SPORT_ICON = {'nhl': 'puck', 'nfl': 'pro_football', 'ncaaf': 'football',
-              'nba': 'basketball', 'wnba': 'wnba_basketball', 'ncaab': 'college_basketball', 'mlb': 'baseball'}
+              'nba': 'basketball', 'wnba': 'wnba_basketball', 'ncaab': 'college_basketball', 'mlb': 'baseball', 'ncaabase': 'baseball'}
 
 
 def sport_icon(sport, cls=''):

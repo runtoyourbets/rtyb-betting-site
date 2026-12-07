@@ -31,7 +31,7 @@ A streak is a fact about the past, not a reason the next game goes the same way.
 
 ## Streaks in other sports
 
-[NHL First Period](/nhl/streaks/) · [NBA First Quarter & First Half](/nba/streaks/) · [NFL First Quarter & First Half](/nfl/streaks/) · [College Football First Quarter & First Half](/college-football/streaks/) · [MLB First Inning & First Five](/mlb/streaks/) · [WNBA First Quarter & First Half](/wnba/streaks/)
+[NHL First Period](/nhl/streaks/) · [NBA First Quarter & First Half](/nba/streaks/) · [NFL First Quarter & First Half](/nfl/streaks/) · [College Football First Quarter & First Half](/college-football/streaks/) · [MLB First Inning & First Five](/mlb/streaks/) · [College Baseball](/college-baseball/streaks/) · [WNBA First Quarter & First Half](/wnba/streaks/)
 
 ## FAQ
 

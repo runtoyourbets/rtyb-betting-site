@@ -26,7 +26,7 @@ Look for the teams that start fast and fade. Up-tempo offenses often front-load 
 
 ## Team records in other sports
 
-[NHL First Period](/nhl/teams/) · [NBA First Quarter & First Half](/nba/teams/) · [WNBA First Quarter & First Half](/wnba/teams/) · [MLB First Inning & First Five](/mlb/teams/) · [College Basketball First Half](/college-basketball/teams/) · [NFL First Quarter & First Half](/nfl/teams/)
+[NHL First Period](/nhl/teams/) · [NBA First Quarter & First Half](/nba/teams/) · [WNBA First Quarter & First Half](/wnba/teams/) · [MLB First Inning & First Five](/mlb/teams/) · [College Baseball](/college-baseball/teams/) · [College Basketball First Half](/college-basketball/teams/) · [NFL First Quarter & First Half](/nfl/teams/)
 
 ## FAQ
 

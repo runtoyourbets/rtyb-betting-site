@@ -37,7 +37,7 @@ With this many games, the books disagree more than in any other sport. Shop ever
 
 ## Odds in other sports
 
-[NHL First Period](/nhl/odds/) · [NBA First Quarter & First Half](/nba/odds/) · [WNBA First Quarter & First Half](/wnba/odds/) · [MLB First Inning & First Five](/mlb/odds/) · [NFL First Quarter & First Half](/nfl/odds/) · [College Football First Quarter & First Half](/college-football/odds/)
+[NHL First Period](/nhl/odds/) · [NBA First Quarter & First Half](/nba/odds/) · [WNBA First Quarter & First Half](/wnba/odds/) · [MLB First Inning & First Five](/mlb/odds/) · [College Baseball](/college-baseball/odds/) · [NFL First Quarter & First Half](/nfl/odds/) · [College Football First Quarter & First Half](/college-football/odds/)
 
 ## FAQ
 

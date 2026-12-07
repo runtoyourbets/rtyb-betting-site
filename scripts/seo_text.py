@@ -191,7 +191,7 @@ def more_pills(out, h1s):
             sp = sport_of(h.lstrip('/'))
             full = h1s.get(h.lstrip('/'), html.unescape(t))
             if h.endswith('preview/'):   # its H1 is the day's headline
-                full = f'{sports.seo_name(sp)} {sports.seg_words(sp)} Betting Preview' if sp else 'First Period, Quarter & Half Betting Preview'
+                full = f'{sports.seo_name(sp)} {sports.head_words(sp)} Betting Preview'.replace('  ', ' ') if sp else 'First Period, Quarter & Half Betting Preview'
             row.append(f'<a class="gd-pill" href="{h}" aria-label="{esc(full)}" title="{esc(full)}">'
                        f'<span>{esc(short_name(html.unescape(t), sp))}</span></a>')
         return m.group(1) + '<div class="gd-pills">' + ''.join(row) + '</div>'
@@ -211,7 +211,7 @@ def other_rows(out):
             if not sp or sp['key'] not in live:
                 continue
             page = PAGE_NAME.get(rel[len(sp['slug']) + 1:], '')
-            sub = f"{sports.seg_words(sp)} {page}".strip()
+            sub = f"{sports.head_words(sp)} {page}".strip()
             full = f'{sports.seo_name(sp)} {sub}'
             items.append(f'<a class="seo-os" href="{h}" aria-label="{esc(full)}"><span class="seo-os-ic" aria-hidden="true">{icons.sport_icon(sp)}</span>'
                          f'<span class="seo-os-n">{esc(sports.seo_name(sp))}</span><span class="seo-os-s">{esc(sub)}</span>'
@@ -426,10 +426,11 @@ def when_for(rel, sp, times):
 FLIP = {'W': 'L', 'L': 'W'}
 
 # per sport: line 1's (segment, market); the description's three markets
-LINE1 = {'nhl': ('1p', 'ml'), 'mlb': ('f5', 'ml'), 'ncaab': ('1h', 'ats')}
+LINE1 = {'nhl': ('1p', 'ml'), 'mlb': ('f5', 'ml'), 'ncaabase': ('f5', 'ml'), 'ncaab': ('1h', 'ats')}
 DESC = {
     'nhl': [('moneyline', '1p', 'ml'), ('Over 1.5', '1p', 'total'), ('BTTS Yes', '1p', 'btts')],
     'mlb': [('F5 moneyline', 'f5', 'ml'), ('NRFI', '1i', 'rfi'), ('F5 Over', 'f5', 'total')],
+    'ncaabase': [('F5 moneyline', 'f5', 'ml'), ('NRFI', '1i', 'rfi'), ('F5 Over', 'f5', 'total')],
     'ncaab': [('1H ATS', '1h', 'ats'), ('1H Over', '1h', 'total'), ('1H moneyline', '1h', 'ml')],
     'ncaaf': [('1Q ATS', '1q', 'ats'), ('1Q Over', '1q', 'total'), ('1H Over', '1h', 'total')],
 }
@@ -569,11 +570,11 @@ def price(p):
 
 
 def streak_text(sp, k, m, kind):
-    tag = ('' if m == 'rfi' else 'F5 ') if sp['key'] == 'mlb' else next(s['tag'] for s in sp['segments'] if s['key'] == k) + ' '
+    tag = ('' if m == 'rfi' else 'F5 ') if sp['key'] in ('mlb', 'ncaabase') else next(s['tag'] for s in sp['segments'] if s['key'] == k) + ' '
     if m == 'ml':
         return tag + ('Win' if kind == 'W' else 'Loss')
     if m == 'ats':
-        return tag + {'nhl': 'Puck Line', 'mlb': 'Run Line'}.get(sp['key'], 'ATS') + ' ' + ('Win' if kind == 'W' else 'Loss')
+        return tag + {'nhl': 'Puck Line', 'mlb': 'Run Line', 'ncaabase': 'Run Line'}.get(sp['key'], 'ATS') + ' ' + ('Win' if kind == 'W' else 'Loss')
     if m == 'total':
         return tag + ('Over' if kind == 'O' else 'Under') + (' 1.5' if sp['key'] == 'nhl' else '')
     if m == 'btts':
@@ -646,16 +647,16 @@ def team_doc(sp, doc, key, ctx, base_url_dirs):
         desc = f'{T} {segs} record {season}: {tail[0].lower()}{tail[1:-1]}, updated every night.'
     if len(desc) < 110:   # one market so far: say how it's graded
         desc += ' Every game graded at the closing line.'
-    meta = {'title': f'{T} {sports.seg_words(sp)} Stats, Record & Trends | {SITE}', 'description': desc,
+    meta = {'title': f'{T} {sports.head_words(sp) or "Betting"} Stats, Record & Trends | {SITE}', 'description': desc,
             'intro': f'{T} {segs} record, odds, streaks, splits and game log {season}.'}
 
     # About
     lines = []
     if ctx.off:
-        verb = {'nhl': f'They won the {seg1}', 'mlb': 'They led after five'}.get(sp['key'], f'They covered the {seg1} spread')
+        verb = {'nhl': f'They won the {seg1}', 'mlb': 'They led after five', 'ncaabase': 'They led after five'}.get(sp['key'], f'They covered the {seg1} spread')
         if sp['key'] == 'nhl':
             tot = (f'their {SEG_PLURAL["1p"]} went Over 1.5', Agg(graded, '1p', 'total', me).rate())
-        elif sp['key'] == 'mlb':
+        elif sp['key'] in ('mlb', 'ncaabase'):
             tot = (f'their {SEG_PLURAL["1i"]} stayed scoreless', Agg(graded, '1i', 'rfi', me).rate())
         else:
             tot = (f'their {SEG_PLURAL[k1]} went Over', Agg(graded, k1, 'total', me).rate())
@@ -671,7 +672,7 @@ def team_doc(sp, doc, key, ctx, base_url_dirs):
             if family == 'spread':
                 s = f" They've covered the {seg1} spread {a1.rate()}" + (f', {u} betting them every game.' if u else '.')
             else:
-                won = "They've led after five" if sp['key'] == 'mlb' else f"They've won the {seg1}"
+                won = "They've led after five" if sp['key'] in ('mlb', 'ncaabase') else f"They've won the {seg1}"
                 s = f' {won} {a1.rate()}' + (f', {u} betting them every game at the closing price.' if u else '.')
         lines.append(f'Run To Your Bets has tracked every {T} {seg1} {season}.{s}')
         if not few:
@@ -679,7 +680,7 @@ def team_doc(sp, doc, key, ctx, base_url_dirs):
                 o, b = Agg(graded, '1p', 'total', me).rate(), Agg(graded, '1p', 'btts', me).rate()
                 if o and b:
                     lines.append(f'Their first periods have gone Over 1.5 {o}, and both teams have scored {b}.')
-            elif sp['key'] == 'mlb':
+            elif sp['key'] in ('mlb', 'ncaabase'):
                 n, o = Agg(graded, '1i', 'rfi', me).rate(), Agg(graded, 'f5', 'total', me).rate()
                 if n and o:
                     lines.append(f'Their first innings have stayed scoreless (NRFI) {n}, and their first fives have gone Over {o}.')
@@ -696,7 +697,7 @@ def team_doc(sp, doc, key, ctx, base_url_dirs):
             lines.append(f"At home they're {hm}; on the road, {rd}.")
         if not few:
             # line 4: the totals market (NHL Over 1.5, MLB NRFI, else the first segment's Over)
-            if sp['key'] == 'mlb':
+            if sp['key'] in ('mlb', 'ncaabase'):
                 kt, mt, lg = '1i', 'rfi', league_pct(doc, '1i', 'rfi')
                 what = 'first innings stay scoreless (NRFI)'
             else:
@@ -753,7 +754,7 @@ def team_doc(sp, doc, key, ctx, base_url_dirs):
             if hm and rd:
                 a += f' At home {hm}, on the road {rd}.'
             qa.append((f'What is {"the " if not college else ""}{T} {seg1} record {season}?', a))
-        if sp['key'] == 'mlb':
+        if sp['key'] in ('mlb', 'ncaabase'):
             o, y = Agg(graded, 'f5', 'total', me), Agg(graded, '1i', 'rfi', me)
             if o.rate() and y.rate():
                 qa.append((f'{do} {the} go Over in the first five?',

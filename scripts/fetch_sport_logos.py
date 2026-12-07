@@ -38,6 +38,7 @@ SOURCES = {
     'nba': ('basketball/nba', 'nba'),
     'wnba': ('basketball/wnba', 'wnba'),
     'mlb': ('baseball/mlb', 'mlb'),
+    'ncaabase': ('baseball/college-baseball', 'ncaa'),
     'ncaaf': ('football/college-football', 'ncaa'),
     'ncaab': ('basketball/mens-college-basketball', 'ncaa'),
 }

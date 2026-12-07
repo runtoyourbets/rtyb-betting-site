@@ -13,7 +13,7 @@ The record, the win % (ties and pushes left out) and the units. Green is a profi
 
 ### Stats by sport
 
-[NHL Stats](/nhl/stats/) · [NBA Stats](/nba/stats/) · [WNBA Stats](/wnba/stats/) · [MLB Stats](/mlb/stats/) · [College Basketball Stats](/college-basketball/stats/) · [NFL Stats](/nfl/stats/) · [College Football Stats](/college-football/stats/)
+[NHL Stats](/nhl/stats/) · [NBA Stats](/nba/stats/) · [WNBA Stats](/wnba/stats/) · [MLB Stats](/mlb/stats/) · [College Baseball Stats](/college-baseball/stats/) · [College Basketball Stats](/college-basketball/stats/) · [NFL Stats](/nfl/stats/) · [College Football Stats](/college-football/stats/)
 
 ## FAQ
 

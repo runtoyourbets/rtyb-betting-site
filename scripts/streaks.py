@@ -74,7 +74,7 @@ def _segments(sp):
         # periods, nothing to bet before the game)
         return [('1p', '1st Period', '1P', '1P', False, ['su', 'tot', 'btts', 'tie']),
                 ('game', 'Full Game', 'Game', 'Game', True, ['su', 'ats', 'tot'])]
-    if key == 'mlb':
+    if key in ('mlb', 'ncaabase'):
         return [('1i', '1st Inning', '1st Inn', '', False, ['rfi']),
                 ('f5', 'First 5', 'F5', 'F5', False, ['su', 'ats', 'tot']),
                 ('game', 'Full Game', 'Game', 'Game', True, ['su', 'ats', 'tot'])]
@@ -88,8 +88,8 @@ def _segments(sp):
 
 def market_names(sp):
     """{id: (label, phone label)} in the Market bar's order."""
-    ml = sp['key'] in ('nhl', 'mlb')
-    spread = {'nhl': 'Puck Line', 'mlb': 'Run Line'}.get(sp['key'], 'Spread')
+    ml = sp['key'] in ('nhl', 'mlb', 'ncaabase')
+    spread = {'nhl': 'Puck Line', 'mlb': 'Run Line', 'ncaabase': 'Run Line'}.get(sp['key'], 'Spread')
     # the site's pill names (Chris, Nov 28); sport.js names them per segment (NHL 1P 'Total 1.5')
     names = {'rfi': ('NRFI / YRFI', 'NRFI / YRFI'), 'su': ('Moneyline', 'Moneyline'),
              'ats': (spread, spread), 'tot': ('Total', 'Total'),

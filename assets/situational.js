@@ -696,6 +696,8 @@
                def: '1 day: 1 day off or fewer since the last game · 2-3 days · 4+ days off.' },
       mlb: { field: 'restDays', cells: [['No off day', between(-1, 0)], ['After an off day', between(1, 999)]],
              def: 'No off day: played the day before (or earlier the same day) · After an off day: 1 or more days off.' },
+      ncaabase: { field: 'restDays', cells: [['No off day', between(-1, 0)], ['After an off day', between(1, 999)]],
+                  def: 'No off day: played the day before (or earlier the same day) · After an off day: 1 or more days off.' },
     }[src.sport] || DAILY_REST;
     var OPP_FIELD = { rest: 'oppRest', restDays: 'oppRestDays' };
     // on team pages the strips replace these rows

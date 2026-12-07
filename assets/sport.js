@@ -212,7 +212,7 @@
   function team(slug) {
     if (D.teams[slug]) return D.teams[slug];
     if ((D.formerTeams || {})[slug]) return D.formerTeams[slug];   // a moved franchise's old team (last season's games)
-    var full = (D.otherTeams || {})[slug] || slug, college = D.sport === 'ncaab' || D.sport === 'ncaaf';
+    var full = (D.otherTeams || {})[slug] || slug, college = D.sport === 'ncaab' || D.sport === 'ncaaf' || D.sport === 'ncaabase';
     // one code for the badge and the text next to it (sport_build: otherCodes)
     return { name: full, short: college ? full.replace(/\s+\S+$/, '') || full : full, code: (D.otherCodes || {})[slug] || '', color: null, logo: (D.otherLogos || {})[slug] || null };
   }
@@ -659,7 +659,7 @@
     } else {
       var ml = hasMl(k);
       var sh = ml ? acc('Home (ML)', {}) : null, sf = ml ? acc('Favorites (ML)', {}) : null,   // short labels (Chris, Dec 6)
-          sa = acc('Favorites (' + ({ nhl: 'Puck Line', mlb: 'Run Line' }[D.sport] || 'ATS') + ')', {}), so = acc('O/U', {});
+          sa = acc('Favorites (' + ({ nhl: 'Puck Line', mlb: 'Run Line', ncaabase: 'Run Line' }[D.sport] || 'ATS') + ')', {}), so = acc('O/U', {});
       games.forEach(function(g) {
         var r = done(g, k); if (!r) return;
         var u = r.u || {}, o = segOdds(g, k) || {};
@@ -962,7 +962,7 @@
   // pro sports each conference, then each division. [{v, label, test}]
   var POWER4 = /^(Southeastern|Big Ten|Big 12|Atlantic Coast) Conference$/;
   var POWER_HOOPS = /^(Southeastern|Big Ten|Big 12|Atlantic Coast|Big East) Conference$/;
-  function tlCollege() { return D.sport === 'ncaab' || D.sport === 'ncaaf'; }
+  function tlCollege() { return D.sport === 'ncaab' || D.sport === 'ncaaf' || D.sport === 'ncaabase'; }
   function tlGroups() {
     function vals(f) { var o = {}; Object.keys(D.teams).forEach(function(s) { var v = D.teams[s][f]; if (v) o[v] = 1; }); return Object.keys(o).sort(); }
     function conf(s) { return D.teams[s].conference || ''; }
@@ -1230,7 +1230,7 @@
     return '<section class="tm-sec"' + (id ? ' id="' + id + '"' : '') + '><div class="tph"><h2 class="team-section-title">' + title + '</h2>' +
       (note || '') + tpSeasonToggle() + '</div>' + body + '</section>';
   }
-  function scoreWord() { return D.sport === 'nhl' ? 'goals' : D.sport === 'mlb' ? 'runs' : 'points'; }
+  function scoreWord() { return D.sport === 'nhl' ? 'goals' : (D.sport === 'mlb' || D.sport === 'ncaabase') ? 'runs' : 'points'; }
   function num1(x) { var r = Math.round(x * 10) / 10; return String(r); }
   function signedLine(x) { var r = Math.round(x * 10) / 10; return (r > 0 ? '+' : '') + r; }
   function priceTxt(p) { return typeof p === 'number' ? (p > 0 ? '+' : '') + Math.round(p) : '-'; }
@@ -2196,7 +2196,7 @@
   // Markets, the rest blurred, and a lock on the Game Log's Full Run pills;
   // Stats: the Full Run segment pills).
   var PREMIUM = { board: false, edge1q: false, edge1h: false, edge1p: false, edgef5: false, edge1i: false, tonightOnly: false, splitCombine: false, edgesPage: false, fullRun: false };
-  function periodFamily() { return D.sport === 'nhl' || D.sport === 'mlb'; }
+  function periodFamily() { return D.sport === 'nhl' || (D.sport === 'mlb' || D.sport === 'ncaabase'); }
   // the spread's name in streak labels: Puck Line (NHL), Run Line (MLB), ATS elsewhere;
   // lineAbbr turns the name into PL / RL on phones (Chris, Nov 30)
   function atsWord() { return D.sportType === 'baseball' ? 'Run Line' : D.sport === 'nhl' ? 'Puck Line' : 'ATS'; }
@@ -2249,7 +2249,7 @@
   }
   // a market's glossary entry (content/definitions.json term:{anchor})
   function termOf(m) {
-    if (m === 'ats' || m === 'spread') return D.sport === 'mlb' ? 'run-line' : 'spread';
+    if (m === 'ats' || m === 'spread') return (D.sport === 'mlb' || D.sport === 'ncaabase') ? 'run-line' : 'spread';
     return { ml: 'moneyline', su: 'moneyline', ml3: '3-way-moneyline', total: 'total', tot: 'total', btts: 'btts', rfi: 'nrfi' }[m] || null;
   }
   function statsUrl(page) { return ROOT + SPORT_SLUG + '/stats/' + (page ? page + '/' : ''); }
@@ -2546,7 +2546,8 @@
     nhl: { '1p': [1, 2] },
     nba: { '1q': [4, 9], '1h': [6, 12] }, wnba: { '1q': [4, 9], '1h': [6, 12] }, ncaab: { '1h': [6, 14] },
     nfl: { '1q': [3, 7], '1h': [7, 14] }, ncaaf: { '1q': [7, 14], '1h': [7, 16] },
-    mlb: { '1i': [1, 2], 'f5': [1, 3] }
+    mlb: { '1i': [1, 2], 'f5': [1, 3] },
+    ncaabase: { '1i': [1, 2], 'f5': [1, 3] }
   };
   var EDGE_NAME = { '1p': ['Intermission Edge', 'After the 1st period'], '1q': ['Quarter Edge', 'After the 1st quarter'], '1h': ['Halftime Edge', 'At halftime'],
                     'f5': ['F5 Edge', 'After 5 innings'], '1i': ['1st Inning Edge', 'After the 1st inning'] };
@@ -2557,7 +2558,7 @@
   function edgeSegs() { return D.segments.filter(function(s) { return leadCuts(s.key); }); }
   function fbu(res) { return res === 'W' ? 0.9091 : res === 'L' ? -1 : 0; }   // spreads and totals at -110
   // "in the NBA", "in MLB", "in college basketball"
-  function leagueIn() { return { ncaab: 'college basketball', ncaaf: 'college football', mlb: 'MLB' }[D.sport] || 'the ' + D.label; }
+  function leagueIn() { return { ncaab: 'college basketball', ncaaf: 'college football', mlb: 'MLB', ncaabase: 'college baseball' }[D.sport] || 'the ' + D.label; }
   function segAdj(k) { return k === 'f5' ? 'F5' : seg(k).label.replace(/^1st /, '1st-').toLowerCase(); }
   function brk(k) { return EDGE_NAME[k][1].toLowerCase(); }
   // the break-even American price for a rate: -(p/(1-p))*100 at 50%+, else
@@ -2934,13 +2935,13 @@
   // site grades. Fav / Dog: the closing spread (spread sports), the closing moneyline
   // (NHL, MLB); a pick'em is neither (its own PK count)
   function dwSegs() {
-    var want = D.sport === 'nhl' ? ['1p', 'game'] : D.sport === 'mlb' ? ['1i', 'f5', 'game'] : ['1q', '1h', '2h', 'game'];
+    var want = D.sport === 'nhl' ? ['1p', 'game'] : (D.sport === 'mlb' || D.sport === 'ncaabase') ? ['1i', 'f5', 'game'] : ['1q', '1h', '2h', 'game'];
     return want.filter(function(k) { return !!anySeg(k); });
   }
   function dwCols(k) {
     if (isRfi(k)) return [{ m: 'rfi', label: 'NRFI / YRFI' }];
     if (D.sport === 'nhl') return [{ m: 'ml', label: 'Moneyline' }, { m: 'ats', label: 'Puck Line' }, { m: 'tot', label: 'Total' }, { m: 'btts', label: 'BTTS' }];
-    if (D.sport === 'mlb') return [{ m: 'ats', label: 'Run Line' }, { m: 'ml', label: 'Moneyline' }, { m: 'tot', label: 'Total' }];
+    if ((D.sport === 'mlb' || D.sport === 'ncaabase')) return [{ m: 'ats', label: 'Run Line' }, { m: 'ml', label: 'Moneyline' }, { m: 'tot', label: 'Total' }];
     return [{ m: 'ats', label: 'Spread' }, { m: 'ml', label: 'Moneyline' }, { m: 'tot', label: 'Total' }];
   }
   function dwAllCols() {
@@ -3255,7 +3256,7 @@
   var CB_PAGE = 50;
   var CB = { view: null, who: null, shown: CB_PAGE, q: '' };
   function cbSegs() {
-    var want = D.sport === 'nhl' ? ['1p', 'game'] : D.sport === 'mlb' ? ['f5', 'game'] : ['1q', '1h', 'game'];
+    var want = D.sport === 'nhl' ? ['1p', 'game'] : (D.sport === 'mlb' || D.sport === 'ncaabase') ? ['f5', 'game'] : ['1q', '1h', 'game'];
     return want.filter(function(k) { return !!anySeg(k); });
   }
   function cbMl() { return periodFamily(); }
@@ -3581,7 +3582,7 @@
   // cards two to a row, then Best closers and Biggest faders
   var edgeConf = '';
   function edgeConfs() {
-    if (D.sport !== 'ncaab' && D.sport !== 'ncaaf') return [];
+    if (D.sport !== 'ncaab' && D.sport !== 'ncaaf' && D.sport !== 'ncaabase') return [];
     var s = {};
     Object.keys(D.teams).forEach(function(t) { var c = D.teams[t].conference; if (c) s[c] = 1; });
     return Object.keys(s).sort();
@@ -3645,7 +3646,7 @@
   // reads Moneyline · Puck Line (Run Line) · Total (Chris, Nov 28)
   var TR_GAME_ORDER = ['ml', 'ats', 'total'];
   function trMkts(k) {
-    var seen = {}, college = D.sport === 'ncaab' || D.sport === 'ncaaf';
+    var seen = {}, college = D.sport === 'ncaab' || D.sport === 'ncaaf' || D.sport === 'ncaabase';
     // college: no Moneyline on Trends (Chris, Nov 28; Stats keeps it)
     var xs = TR.markets.filter(function(x) { return (k === 'all' || x[0] === k) && !(college && x[1] === 'ml') && !seen[x[1]] && (seen[x[1]] = 1); });
     if (k === 'game' && periodFamily()) xs.sort(function(a, b) { return TR_GAME_ORDER.indexOf(a[1]) - TR_GAME_ORDER.indexOf(b[1]); });
@@ -4122,8 +4123,8 @@
   // count Division I (FBS) games only.
   var STK_TOP = 5;
   function stkMin() { return 3; }
-  function stkCollege() { return D.sport === 'ncaab' || D.sport === 'ncaaf'; }
-  var STK_ORDER = { nhl: ['ml', 'total', 'btts', 'ml3'], mlb: ['rfi', 'ml', 'ats', 'total'] };
+  function stkCollege() { return D.sport === 'ncaab' || D.sport === 'ncaaf' || D.sport === 'ncaabase'; }
+  var STK_ORDER = { nhl: ['ml', 'total', 'btts', 'ml3'], mlb: ['rfi', 'ml', 'ats', 'total'], ncaabase: ['rfi', 'ml', 'ats', 'total'] };
   function stkMarkets(k, mkt) {
     var order = STK_ORDER[D.sport] || ['ats', 'ml', 'total'];
     var ms = TR.markets.filter(function(x) { return x[0] === k && (HIT[x[1]] || x[1] === 'ml3'); });
@@ -4214,7 +4215,7 @@
     });
   }
   function trAllCards(slate) {
-    var college = D.sport === 'ncaab' || D.sport === 'ncaaf';
+    var college = D.sport === 'ncaab' || D.sport === 'ncaaf' || D.sport === 'ncaabase';
     return allCards(trSort(slate.cards.filter(function(c) { return !(college && c.mk === 'ml'); })));
   }
   function ltAll(o, st, slate) {

@@ -19,7 +19,7 @@ Example: NRFI at -120 at one book and -105 at another. Risking $100, you win $83
 
 ### Odds by sport
 
-[NHL Odds](/nhl/odds/) · [NBA Odds](/nba/odds/) · [WNBA Odds](/wnba/odds/) · [MLB Odds](/mlb/odds/) · [College Basketball Odds](/college-basketball/odds/) · [NFL Odds](/nfl/odds/) · [College Football Odds](/college-football/odds/)
+[NHL Odds](/nhl/odds/) · [NBA Odds](/nba/odds/) · [WNBA Odds](/wnba/odds/) · [MLB Odds](/mlb/odds/) · [College Baseball Odds](/college-baseball/odds/) · [College Basketball Odds](/college-basketball/odds/) · [NFL Odds](/nfl/odds/) · [College Football Odds](/college-football/odds/)
 
 ## FAQ
 

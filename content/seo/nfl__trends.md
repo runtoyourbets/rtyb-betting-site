@@ -27,7 +27,7 @@ Scripted drives. Some teams are great for 15 plays and then the script runs out.
 
 ## Betting trends in other sports
 
-[NHL First Period](/nhl/trends/) · [NBA First Quarter & First Half](/nba/trends/) · [WNBA First Quarter & First Half](/wnba/trends/) · [MLB First Inning & First Five](/mlb/trends/) · [College Basketball First Half](/college-basketball/trends/) · [College Football First Quarter & First Half](/college-football/trends/)
+[NHL First Period](/nhl/trends/) · [NBA First Quarter & First Half](/nba/trends/) · [WNBA First Quarter & First Half](/wnba/trends/) · [MLB First Inning & First Five](/mlb/trends/) · [College Baseball](/college-baseball/trends/) · [College Basketball First Half](/college-basketball/trends/) · [College Football First Quarter & First Half](/college-football/trends/)
 
 ## FAQ
 

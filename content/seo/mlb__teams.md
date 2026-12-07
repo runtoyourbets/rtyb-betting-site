@@ -26,7 +26,7 @@ The top of the order decides the first inning. Teams that score early do it with
 
 ## Team records in other sports
 
-[NHL First Period](/nhl/teams/) · [NBA First Quarter & First Half](/nba/teams/) · [WNBA First Quarter & First Half](/wnba/teams/) · [College Basketball First Half](/college-basketball/teams/) · [NFL First Quarter & First Half](/nfl/teams/) · [College Football First Quarter & First Half](/college-football/teams/)
+[NHL First Period](/nhl/teams/) · [NBA First Quarter & First Half](/nba/teams/) · [WNBA First Quarter & First Half](/wnba/teams/) · [College Basketball First Half](/college-basketball/teams/) · [NFL First Quarter & First Half](/nfl/teams/) · [College Football First Quarter & First Half](/college-football/teams/) · [College Baseball](/college-baseball/teams/)
 
 ## FAQ
 

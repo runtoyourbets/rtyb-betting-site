@@ -27,7 +27,7 @@ The first quarter is starters. I check the injury report before I trust any firs
 
 ## Betting trends in other sports
 
-[NHL First Period](/nhl/trends/) · [WNBA First Quarter & First Half](/wnba/trends/) · [MLB First Inning & First Five](/mlb/trends/) · [College Basketball First Half](/college-basketball/trends/) · [NFL First Quarter & First Half](/nfl/trends/) · [College Football First Quarter & First Half](/college-football/trends/)
+[NHL First Period](/nhl/trends/) · [WNBA First Quarter & First Half](/wnba/trends/) · [MLB First Inning & First Five](/mlb/trends/) · [College Baseball](/college-baseball/trends/) · [College Basketball First Half](/college-basketball/trends/) · [NFL First Quarter & First Half](/nfl/trends/) · [College Football First Quarter & First Half](/college-football/trends/)
 
 ## FAQ
 

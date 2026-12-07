@@ -22,7 +22,7 @@ Conference games. Teams that know each other play closer early.
 
 ## Splits in other sports
 
-[NHL First Period](/nhl/stats/splits/) · [NBA First Quarter & First Half](/nba/stats/splits/) · [WNBA First Quarter & First Half](/wnba/stats/splits/) · [MLB First Inning & First Five](/mlb/stats/splits/) · [College Basketball First Half](/college-basketball/stats/splits/) · [NFL First Quarter & First Half](/nfl/stats/splits/)
+[NHL First Period](/nhl/stats/splits/) · [NBA First Quarter & First Half](/nba/stats/splits/) · [WNBA First Quarter & First Half](/wnba/stats/splits/) · [MLB First Inning & First Five](/mlb/stats/splits/) · [College Baseball](/college-baseball/stats/splits/) · [College Basketball First Half](/college-basketball/stats/splits/) · [NFL First Quarter & First Half](/nfl/stats/splits/)
 
 ## FAQ
 

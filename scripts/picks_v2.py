@@ -62,7 +62,7 @@ LOG_PATH = os.path.join(ROOT, 'picks_log_v2.json')
 NODE_HELPER = os.path.join(ROOT, 'scripts', 'picks_v2_node.js')
 FULL = ('game', '2h')
 SIT_MARKETS = {'nba': ['ats', 'tot', 'su'], 'wnba': ['ats', 'tot', 'su'], 'ncaab': ['ats', 'tot'],
-               'nhl': ['su', 'tot', 'btts'], 'mlb': ['su', 'ats', 'tot', 'rfi'], 'nfl': ['su', 'ats', 'tot'], 'ncaaf': ['su', 'ats', 'tot']}
+               'nhl': ['su', 'tot', 'btts'], 'mlb': ['su', 'ats', 'tot', 'rfi'], 'ncaabase': ['ats', 'tot', 'rfi'], 'nfl': ['su', 'ats', 'tot'], 'ncaaf': ['su', 'ats', 'tot']}
 OPP = {'away': 'home', 'home': 'away', 'hi': 'lo', 'lo': 'hi', 'tie': None}
 # Spot is off for now (Chris, Dec 1): a League Trend still backs a lean, as a reason, with no tag
 ANGLE_TAG = {'E3': 'Hot', 'E4': 'Rider', 'E7': 'Due'}
@@ -297,7 +297,7 @@ class Season:
         scored = defaultdict(lambda: defaultdict(list))
         starts = defaultdict(lambda: defaultdict(list))
         prev = self.before(d)
-        college = self.key in ('ncaab', 'ncaaf')
+        college = self.key in ('ncaab', 'ncaaf', 'ncaabase')
         for g in prev:
             for side, i in (('away', 0), ('home', 1)):
                 slug, opp = g[side], g['home' if side == 'away' else 'away']
@@ -634,16 +634,16 @@ def evidence(season, g, d, snap, node, cards, due, R):
                 add(items, 'E8', s, P['projection'], None, f"Projection {k.upper()} {proj:.1f} vs {line:g}",
                     f"Season scoring averages project {proj:.1f}{'' if k == 'game' else ' in the ' + seg_word(k)}, against a total of {line:g}.")
         # E9: starters
-        if (key == 'mlb' and m == 'rfi') or (key == 'nhl' and k == '1p' and m == 'ml'):
+        if (key in ('mlb', 'ncaabase') and m == 'rfi') or (key == 'nhl' and k == '1p' and m == 'ml'):
             st = R['starter']
             vals = {}
             for side in ('away', 'home'):
-                p = g.get(('asp' if side == 'away' else 'hsp') if key == 'mlb' else ('ag' if side == 'away' else 'hg'))
+                p = g.get(('asp' if side == 'away' else 'hsp') if key in ('mlb', 'ncaabase') else ('ag' if side == 'away' else 'hg'))
                 gs = snap['starts'].get(g[side], {}).get(str((p or {}).get('id')), [])
                 if not p or len(gs) < st['min_starts']:
                     continue
                 name = p.get('last') or p.get('name')
-                if key == 'mlb':
+                if key in ('mlb', 'ncaabase'):
                     rs = [(seg_res(x, '1i') or {}).get('rfi') for x, _ in gs]
                     rs = [r for r in rs if r in ('Y', 'N')]
                     if len(rs) >= st['min_starts']:
@@ -656,7 +656,7 @@ def evidence(season, g, d, snap, node, cards, due, R):
                         if v >= st['hi'] or v <= st['lo']:
                             add(items, 'E9', side if v >= st['hi'] else OPP[side], P['starter'], side,
                                 f"{code[side]} 1P {w}-{l} with {name} in goal", f"With {name} in goal, {code[side]} is {w}-{l} in 1st periods.")
-            if key == 'mlb' and len(vals) == 2:
+            if key in ('mlb', 'ncaabase') and len(vals) == 2:
                 rates = [v for v, _ in vals.values()]
                 txt = ' and '.join(f"{n} {pct(v)}" for v, n in vals.values())
                 s = 'lo' if min(rates) >= st['hi'] else 'hi' if max(rates) <= st['lo'] else None
@@ -717,7 +717,7 @@ def market_tags(m, sel, line, price):
 
 
 # the spread's name: Puck Line (NHL), Run Line (MLB), Spread everywhere else (Chris, Dec 1)
-LINE_WORD = {'nhl': 'Puck Line', 'mlb': 'Run Line'}
+LINE_WORD = {'nhl': 'Puck Line', 'mlb': 'Run Line', 'ncaabase': 'Run Line'}
 
 
 def line_words(text, key):
@@ -966,7 +966,7 @@ def live_sports(R, now):
         sp = sports.BY_KEY.get(key)
         if not sp or not sports.is_launched(key) or not sports.in_season(sp, now.astimezone(ET).date()):
             continue
-        if key == 'mlb' and not any(os.path.exists(os.path.join(ROOT, 'data_feed', src, 'mlb.json')) for src in ('unabated', 'oddsapi')):
+        if key in ('mlb', 'ncaabase') and not any(os.path.exists(os.path.join(ROOT, 'data_feed', src, 'mlb.json')) for src in ('unabated', 'oddsapi')):
             continue   # MLB: no picks until its odds feed is live
         out.append(sp)
     return out

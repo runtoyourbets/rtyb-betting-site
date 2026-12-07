@@ -30,7 +30,7 @@ Start with the Matchup of the Day, check the [trends](/nhl/trends/), and get the
 
 ## First-segment betting in other sports
 
-[NBA First Quarter & First Half](/nba/) · [WNBA First Quarter & First Half](/wnba/) · [MLB First Inning & First Five](/mlb/) · [College Basketball First Half](/college-basketball/) · [NFL First Quarter & First Half](/nfl/) · [College Football First Quarter & First Half](/college-football/)
+[NBA First Quarter & First Half](/nba/) · [WNBA First Quarter & First Half](/wnba/) · [MLB First Inning & First Five](/mlb/) · [College Baseball](/college-baseball/) · [College Basketball First Half](/college-basketball/) · [NFL First Quarter & First Half](/nfl/) · [College Football First Quarter & First Half](/college-football/)
 
 ## FAQ
 

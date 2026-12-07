@@ -245,7 +245,25 @@ SPORTS = [
         ],
         'season_start': 3, 'season_end': 10,
     },
+    {
+        # College Baseball (Dec 6, 2026): the MLB layout for the Power 4 (SEC, ACC, Big 12,
+        # Big Ten) plus the Sun Belt, American and Big West (CONFERENCES['ncaabase']). Books post
+        # full-game lines only, so 1st inning and F5 are results-only records
+        'key': 'ncaabase', 'label': 'College Baseball', 'slug': 'college-baseball', 'sport_type': 'baseball',
+        'launched': True,
+        'segments': [
+            {'key': '1i', 'label': '1st Inning', 'tag': 'NRFI', 'markets': ['NRFI/YRFI']},
+            {'key': 'f5', 'label': 'First Five Innings', 'tag': 'F5', 'markets': SPREAD_MARKETS},
+            dict(FULL_GAME, markets=['ML', 'Run Line', 'Total']),
+        ],
+        'season_start': 2, 'season_end': 6,
+    },
 ]
+# the conferences a college sport covers when it doesn't take all of Division I
+CONFERENCES = {
+    'ncaabase': ['Southeastern Conference', 'Atlantic Coast Conference', 'Big 12 Conference', 'Big Ten Conference',
+                 'Sun Belt Conference', 'American Conference', 'Big West Conference'],
+}
 
 # 'odds' is the book-by-book comparison page (Unabated feed). The 'games'
 # section is the Matchups page (/{slug}/matchups/; /{slug}/games/ forwards).
@@ -297,7 +315,7 @@ def has_ml(seg):
 # label, kind). kind 'yn' = a two-row Over/Yes over Under/No market (top row
 # is always Over / Yes); 'ml3' = 3-way (away, Tie, home); 'side' = away/home.
 # A market only shows where there's data for it.
-FAMILY = {'nhl': 'period', 'mlb': 'period',
+FAMILY = {'nhl': 'period', 'mlb': 'period', 'ncaabase': 'period',
           'nba': 'spread', 'wnba': 'spread', 'ncaab': 'spread', 'nfl': 'spread', 'ncaaf': 'spread'}
 # 3-way ML is NHL only (CLAUDE.md)
 SPREAD_FAMILY_MARKETS = [('ats', 'Spread', 'side'), ('total', 'Total', 'yn'), ('ml', 'Moneyline', 'side')]
@@ -307,6 +325,7 @@ FAMILY_MARKETS = {
     'mlb': [('1i', 'rfi', 'NRFI/YRFI', 'yn'), ('f5', 'ml', 'F5 Moneyline', 'side'), ('f5', 'ats', 'F5 Run Line', 'side'),
             ('f5', 'total', 'F5 Total', 'yn')],
 }
+FAMILY_MARKETS['ncaabase'] = FAMILY_MARKETS['mlb']
 # Yes/No labels per yn market (top row first)
 YES_NO = {'total': ('Over', 'Under'), 'btts': ('Yes', 'No'), 'rfi': ('YRFI', 'NRFI')}
 # the words each sport uses for its segments
@@ -371,7 +390,8 @@ def sport_names(sps=None):
 # code, 3 characters max; college teams 4 max. Teams outside the league
 # (non-Division I opponents) get one made from the school name, so a badge
 # and the text next to it never disagree.
-COLLEGE = ('ncaab', 'ncaaf')
+COLLEGE = ('ncaab', 'ncaaf', 'ncaabase')
+BASEBALL = ('mlb', 'ncaabase')   # the baseball sports: MLB's pages and grading (sport_type 'baseball')
 CODE_FIX = {'UTAH': 'UTA'}   # pro only: college Utah stays UTAH (UT Arlington is UTA)
 
 
@@ -403,7 +423,7 @@ def college_code(sport_key, slug, code):
                 _COLLEGE_CODES = json.load(f)
         except (OSError, ValueError):
             _COLLEGE_CODES = {}
-    got = (_COLLEGE_CODES.get(sport_key) or {}).get(slug)
+    got = (_COLLEGE_CODES.get(sport_key) or {}).get(slug) or (_COLLEGE_CODES.get('ncaab') or {}).get(slug)   # same schools
     if got:
         return team_code(sport_key, got)
     if (sport_key, slug, code) not in COLLEGE_FALLBACKS:
@@ -537,6 +557,15 @@ def seo_name(sport):
     return SEO_NAME.get(s['key'], s['label'])
 
 
+PLAIN_HEAD = ('ncaabase',)   # headers say "Betting", not the segments (books post full-game lines only)
+
+
+def head_words(sport):
+    """The segments in a page heading: '' for College Baseball (its headers read "College Baseball Betting ...")."""
+    s = BY_KEY[sport] if isinstance(sport, str) else sport
+    return '' if s['key'] in PLAIN_HEAD else seg_words(s)
+
+
 def seg_words(sport):
     """'First Period', 'First Quarter & First Half', 'First Inning & First Five'."""
     s = BY_KEY[sport] if isinstance(sport, str) else sport
@@ -546,6 +575,10 @@ def seg_words(sport):
 def h1(sport, topic):
     """'NHL First Period Odds'. The same text every day: dates, "Today",
     "Week N" and counts go on the line under it."""
+    s = BY_KEY[sport] if isinstance(sport, str) else sport
+    if s['key'] in PLAIN_HEAD:   # "College Baseball Betting Odds / Trends / Picks" (Chris, Dec 6: books post game lines only)
+        t = H1_TOPIC[topic]
+        return f"{seo_name(s)} Betting{'' if t == 'Betting' else ' ' + t.replace('Betting ', '')}"
     return f'{seo_name(sport)} {seg_words(sport)} {H1_TOPIC[topic]}'
 
 
@@ -588,7 +621,7 @@ def matchup_slug(a, b):
 # ---- streak labels (Chris, Nov 30): the spread is the Puck Line (NHL) or the
 # Run Line (MLB), never ATS; on phones PL / RL (line_abbr, on escaped HTML)
 def ats_word(sport_key):
-    return {'nhl': 'Puck Line', 'mlb': 'Run Line'}.get(sport_key, 'ATS')
+    return {'nhl': 'Puck Line', 'mlb': 'Run Line', 'ncaabase': 'Run Line'}.get(sport_key, 'ATS')
 
 
 def line_abbr(html_text):

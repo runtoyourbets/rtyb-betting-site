@@ -452,7 +452,7 @@ def parse(iso):
 # ------------------------------------------- the morning packet: more data
 SPLIT_WORDS = {'season': 'this season', 'home': 'at home', 'road': 'on the road', 'favorite': 'as favorites', 'underdog': 'as underdogs'}
 TIERS = {'A': 0, 'B': 1, 'C': 2}
-START_WORD = {'nhl': 'puck drop', 'mlb': 'pitch', 'nfl': 'kickoff', 'ncaaf': 'kickoff'}   # else "tip"
+START_WORD = {'nhl': 'puck drop', 'mlb': 'pitch', 'ncaabase': 'pitch', 'nfl': 'kickoff', 'ncaaf': 'kickoff'}   # else "tip"
 
 
 def team_bets(sport):
@@ -853,8 +853,8 @@ def label(key, day, week=None):
     if key == ALL:
         return f'Preview &middot; {esc(long_day(day))}'
     if week:
-        return f"{esc(sports.seo_name(key))} Week {week} {esc(sports.seg_words(key))} Betting Preview"
-    return f"{esc(sports.seo_name(key))} {esc(sports.seg_words(key))} Betting Preview &middot; {esc(short_day(day))}"
+        return (f"{esc(sports.seo_name(key))} Week {week} {esc(sports.head_words(key))} Betting Preview").replace('  ', ' ')
+    return (f"{esc(sports.seo_name(key))} {esc(sports.head_words(key))} Betting Preview &middot; {esc(short_day(day))}").replace('  ', ' ')
 
 
 def title(key, headline, day=None, week=None):
@@ -862,9 +862,9 @@ def title(key, headline, day=None, week=None):
     "[Sport] [segment words] Betting Preview · Nov 19 | Run To Your Bets"; weekly: "NFL
     Week 11 First Quarter & First Half Betting Preview | Run To Your Bets"; all-sports:
     "First Period, Quarter & Half Betting Preview · Nov 19 | Run To Your Bets"."""
-    lead = 'First Period, Quarter & Half Betting Preview' if key == ALL else f'{sports.seo_name(key)} {sports.seg_words(key)} Betting Preview'
+    lead = 'First Period, Quarter & Half Betting Preview' if key == ALL else f'{sports.seo_name(key)} {sports.head_words(key)} Betting Preview'.replace('  ', ' ')
     if week:
-        return f'{sports.seo_name(key)} Week {week} {sports.seg_words(key)} Betting Preview | Run To Your Bets'
+        return (f'{sports.seo_name(key)} Week {week} {sports.head_words(key)} Betting Preview | Run To Your Bets').replace('  ', ' ')
     if day:
         d = date.fromisoformat(day)
         return f"{lead} · {d.strftime('%b')} {d.day} | Run To Your Bets"
@@ -1509,7 +1509,7 @@ def file_url(path):
 
 # the card's background per sport (assets/share/bg/); the all-sports Preview: the sportsbook
 CARD_BG = {'nba': 'hardwood', 'wnba': 'hardwood', 'ncaab': 'hardwood', 'nhl': 'ice', 'nfl': 'field', 'ncaaf': 'field',
-           'mlb': 'diamond', ALL: 'sportsbook'}
+           'mlb': 'diamond', 'ncaabase': 'diamond', ALL: 'sportsbook'}
 SEGS_WORD = {'1p': 'first periods', '1q': 'first quarters', '1h': 'first halves', '1i': 'first innings', 'f5': 'first fives'}
 SEG_WORD = {'1p': 'first period', '1q': 'first quarter', '1h': 'first half', '1i': 'first inning', 'f5': 'first five'}
 MARKET_WORD = {'ml': 'moneyline', 'ats': 'spread', 'total': 'total', 'btts': 'BTTS', 'rfi': ''}
@@ -1603,7 +1603,7 @@ def league_market(sp, t):
     if m == 'total':
         return f"{tag} {'Unders' if pick == 'under' else 'Overs'}"
     if m == 'ats':
-        return f"{tag} {'Run Line' if sp.key == 'mlb' else 'ATS'}"
+        return f"{tag} {'Run Line' if sp.key in ('mlb', 'ncaabase') else 'ATS'}"
     if m == 'btts':
         return f"{tag} BTTS {'No' if pick == 'no' else 'Yes'}"
     if m in ('rfi', 'nrfi_yrfi'):
@@ -1626,7 +1626,7 @@ def card_market(sp, g, t):
     code = sp.code(g[side]) if side else ''
     num = lambda x: isinstance(x, (int, float))   # noqa: E731
     if m in ('ml', 'ats'):
-        label = f"{tag} {'ML' if m == 'ml' else 'Run Line' if sp.key == 'mlb' else 'Spread'}".upper()
+        label = f"{tag} {'ML' if m == 'ml' else 'Run Line' if sp.key in ('mlb', 'ncaabase') else 'Spread'}".upper()
         if m == 'ml':
             p = (mk.get('ml') or {}).get(side)
             return label, (f'{code} {price_txt(p)} {tag}' if num(p) and side else '')

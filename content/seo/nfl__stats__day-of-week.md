@@ -22,7 +22,7 @@ A day that plays differently from Sunday across a full season, not a handful of 
 
 ## Day of Week in other sports
 
-[NHL First Period](/nhl/stats/day-of-week/) · [NBA First Quarter & First Half](/nba/stats/day-of-week/) · [WNBA First Quarter & First Half](/wnba/stats/day-of-week/) · [MLB First Inning & First Five](/mlb/stats/day-of-week/) · [College Basketball First Half](/college-basketball/stats/day-of-week/) · [College Football First Quarter & First Half](/college-football/stats/day-of-week/)
+[NHL First Period](/nhl/stats/day-of-week/) · [NBA First Quarter & First Half](/nba/stats/day-of-week/) · [WNBA First Quarter & First Half](/wnba/stats/day-of-week/) · [MLB First Inning & First Five](/mlb/stats/day-of-week/) · [College Baseball](/college-baseball/stats/day-of-week/) · [College Basketball First Half](/college-basketball/stats/day-of-week/) · [College Football First Quarter & First Half](/college-football/stats/day-of-week/)
 
 ## FAQ
 

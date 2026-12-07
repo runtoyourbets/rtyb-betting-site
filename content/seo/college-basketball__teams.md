@@ -26,7 +26,7 @@ Big programs get bet the most. The value is often in the team nobody is talking 
 
 ## Team records in other sports
 
-[NHL First Period](/nhl/teams/) · [NBA First Quarter & First Half](/nba/teams/) · [WNBA First Quarter & First Half](/wnba/teams/) · [MLB First Inning & First Five](/mlb/teams/) · [NFL First Quarter & First Half](/nfl/teams/) · [College Football First Quarter & First Half](/college-football/teams/)
+[NHL First Period](/nhl/teams/) · [NBA First Quarter & First Half](/nba/teams/) · [WNBA First Quarter & First Half](/wnba/teams/) · [MLB First Inning & First Five](/mlb/teams/) · [College Baseball](/college-baseball/teams/) · [NFL First Quarter & First Half](/nfl/teams/) · [College Football First Quarter & First Half](/college-football/teams/)
 
 ## FAQ
 

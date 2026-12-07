@@ -22,7 +22,7 @@ Back-to-backs and long road trips show up early. Look at the rest rows before th
 
 ## Splits in other sports
 
-[NHL First Period](/nhl/stats/splits/) · [WNBA First Quarter & First Half](/wnba/stats/splits/) · [MLB First Inning & First Five](/mlb/stats/splits/) · [College Basketball First Half](/college-basketball/stats/splits/) · [NFL First Quarter & First Half](/nfl/stats/splits/) · [College Football First Quarter & First Half](/college-football/stats/splits/)
+[NHL First Period](/nhl/stats/splits/) · [WNBA First Quarter & First Half](/wnba/stats/splits/) · [MLB First Inning & First Five](/mlb/stats/splits/) · [College Baseball](/college-baseball/stats/splits/) · [College Basketball First Half](/college-basketball/stats/splits/) · [NFL First Quarter & First Half](/nfl/stats/splits/) · [College Football First Quarter & First Half](/college-football/stats/splits/)
 
 ## FAQ
 

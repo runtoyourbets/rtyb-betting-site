@@ -30,7 +30,7 @@ A big gap on a handful of games is noise. I want the gap to hold for a week or m
 
 ## Due Factor in other sports
 
-[NHL First Period](/nhl/due-factor/) · [NBA First Quarter & First Half](/nba/due-factor/) · [NFL First Quarter & First Half](/nfl/due-factor/) · [College Basketball First Half](/college-basketball/due-factor/) · [MLB First Inning & First Five](/mlb/due-factor/) · [WNBA First Quarter & First Half](/wnba/due-factor/)
+[NHL First Period](/nhl/due-factor/) · [NBA First Quarter & First Half](/nba/due-factor/) · [NFL First Quarter & First Half](/nfl/due-factor/) · [College Basketball First Half](/college-basketball/due-factor/) · [MLB First Inning & First Five](/mlb/due-factor/) · [College Baseball](/college-baseball/due-factor/) · [WNBA First Quarter & First Half](/wnba/due-factor/)
 
 ## FAQ
 

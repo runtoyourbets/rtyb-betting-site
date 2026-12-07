@@ -76,7 +76,7 @@
   function price(p) { return (p > 0 ? '+' : '') + Math.round(p); }
 
   function create(D, markets) {
-    var period = D.sport === 'nhl' || D.sport === 'mlb';
+    var period = D.sport === 'nhl' || (D.sport === 'mlb' || D.sport === 'ncaabase');
     var FULL = {};
     (D.fullRun || []).forEach(function(s) { FULL[s.key] = 1; });
     var mins = MIN[D.sport] || MIN.daily;
@@ -93,7 +93,7 @@
       var s = (D.segments || []).filter(function(x) { return x.key === k; })[0];
       return s ? s.tag : k.toUpperCase();
     }
-    function lineWord() { return D.sport === 'mlb' ? 'Run Line' : D.sport === 'nhl' ? 'Puck Line' : 'Spread'; }
+    function lineWord() { return (D.sport === 'mlb' || D.sport === 'ncaabase') ? 'Run Line' : D.sport === 'nhl' ? 'Puck Line' : 'Spread'; }
     function mktHead(k, m) {
       var t = segTag(k);
       if (m === 'total') return t + (k === 'game' && period ? ' Total' : ' O/U' + (D.sport === 'nhl' ? ' 1.5' : ''));

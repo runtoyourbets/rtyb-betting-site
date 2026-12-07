@@ -22,7 +22,7 @@ FBS games only, so the big programs' records aren't padded by the cupcake games.
 
 ## Betting stats in other sports
 
-[NHL First Period](/nhl/stats/) · [NBA First Quarter & First Half](/nba/stats/) · [WNBA First Quarter & First Half](/wnba/stats/) · [MLB First Inning & First Five](/mlb/stats/) · [College Basketball First Half](/college-basketball/stats/) · [NFL First Quarter & First Half](/nfl/stats/)
+[NHL First Period](/nhl/stats/) · [NBA First Quarter & First Half](/nba/stats/) · [WNBA First Quarter & First Half](/wnba/stats/) · [MLB First Inning & First Five](/mlb/stats/) · [College Baseball](/college-baseball/stats/) · [College Basketball First Half](/college-basketball/stats/) · [NFL First Quarter & First Half](/nfl/stats/)
 
 ## FAQ
 

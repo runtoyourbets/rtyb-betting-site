@@ -37,7 +37,7 @@ Key numbers. 3 and 7 in the first half, and the hook on the total. Pay a little 
 
 ## Odds in other sports
 
-[NHL First Period](/nhl/odds/) · [NBA First Quarter & First Half](/nba/odds/) · [WNBA First Quarter & First Half](/wnba/odds/) · [MLB First Inning & First Five](/mlb/odds/) · [College Basketball First Half](/college-basketball/odds/) · [College Football First Quarter & First Half](/college-football/odds/)
+[NHL First Period](/nhl/odds/) · [NBA First Quarter & First Half](/nba/odds/) · [WNBA First Quarter & First Half](/wnba/odds/) · [MLB First Inning & First Five](/mlb/odds/) · [College Baseball](/college-baseball/odds/) · [College Basketball First Half](/college-basketball/odds/) · [College Football First Quarter & First Half](/college-football/odds/)
 
 ## FAQ
 

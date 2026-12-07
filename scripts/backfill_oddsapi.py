@@ -58,7 +58,7 @@ from fetch_odds_unabated import best_of, read_json, write_json  # noqa: E402
 HIST_DIR = os.path.join(A.OUT_DIR, 'history')
 STATE = os.path.join(A.OUT_DIR, 'backfill_state.json')
 REPORT = os.path.join(A.OUT_DIR, 'backfill_report.json')   # the last run's report per sport and season
-ORDER = ['nhl', 'nba', 'ncaab', 'nfl', 'ncaaf', 'mlb', 'wnba']
+ORDER = ['nhl', 'nba', 'ncaab', 'nfl', 'ncaaf', 'mlb', 'wnba', 'ncaabase']
 MAX_ESTIMATE = 1_500_000
 INDOOR = ('nba', 'wnba', 'ncaab', 'nhl')   # no weather delays: the game starts by ESPN's time
 LATE = 15   # minutes after ESPN's start: an indoor game's snapshot this late is in-play
@@ -230,7 +230,7 @@ def main_lines(market, rows, sport=None, seg=None):
     favored by a point or more. MLB's F5 run line is always 0.5 (closing
     keeps only that), so it's left alone; the full game's run line (1.5)
     isn't. {book: row} -> {book: row}."""
-    if market not in ('ats', 'total') or len(rows) < 2 or (sport == 'mlb' and market == 'ats' and seg != 'game'):
+    if market not in ('ats', 'total') or len(rows) < 2 or (sport in ('mlb', 'ncaabase') and market == 'ats' and seg != 'game'):
         return rows
     key = (lambda r: r['away']['line']) if market == 'ats' else (lambda r: r['line'])
     by = {}
@@ -267,7 +267,7 @@ def closing(sport, bookmakers, keys, away_name, home_name, keep=None):
                 continue
             m = next((x for x in b.get('markets') or [] if x.get('key') == api_key), None)
             row = m and book_row(market, api_key, m.get('outcomes'), away_name, home_name)
-            if row and sport == 'mlb' and seg == 'f5' and market == 'ats' and abs(row['away']['line']) != 0.5:
+            if row and sport in ('mlb', 'ncaabase') and seg == 'f5' and market == 'ats' and abs(row['away']['line']) != 0.5:
                 row = None   # RTYB's F5 run line is always 0.5 (as the Unabated feed keeps it)
             if row:
                 rows[b['key']] = row

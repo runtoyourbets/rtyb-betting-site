@@ -61,7 +61,7 @@
     a.tiePct = a.gp ? a.t / a.gp : null;
     return a;
   }
-  var TIES = { nhl: 1, mlb: 1, nfl: 1 };   // a tied segment is its own result (W-L-T); else a push (W-L-P)
+  var TIES = { nhl: 1, mlb: 1, ncaabase: 1, nfl: 1 };   // a tied segment is its own result (W-L-T); else a push (W-L-P)
   // a cell: the % or the units (the section's % / Units pills), then the
   // record; ties only when there were some. Win markets: green 60%+, red 40%
   // or less; O/U and BTTS: the Over / Under colors. Under 5 games: the record, dimmed
@@ -356,12 +356,12 @@
 
   // ------------------------------------------------------------ 5. GOALIES / STARTING PITCHERS
   function starters(ctx, slug) {
-    if (ctx.sport !== 'nhl' && ctx.sport !== 'mlb') return '';
+    if (ctx.sport !== 'nhl' && (ctx.sport !== 'mlb' && ctx.sport !== 'ncaabase')) return '';
     var rows = I.starterRows(ctx, slug).filter(function(r) { return r.games.length >= 1; });
     if (!rows.length) return '';
     var nx = nextOf(ctx, slug), cur = nx ? I.starterOf(ctx, nx.g, sideOf(nx.g, slug)) : null;
     if (cur) rows.sort(function(a, b) { return (String(b.p.id) === String(cur.id)) - (String(a.p.id) === String(cur.id)); });
-    var ks = R.SPORTS[ctx.sport].segs, mlb = ctx.sport === 'mlb';
+    var ks = R.SPORTS[ctx.sport].segs, mlb = (ctx.sport === 'mlb' || ctx.sport === 'ncaabase');
     var panes = ks.map(function(k, ki) {
       var ms = mkts(ctx, k).filter(function(m) { return m !== 'ml3'; });
       var extra = ctx.sport === 'nhl' && k !== 'game';
@@ -447,7 +447,7 @@
       // ML, Total, BTTS, Tie (1P); ML, Total, Puck / Run Line (Game); YRFI (MLB's 1st inning)
       var ORDER = { ml: 0, total: 1, btts: 2, ml3: 3, ats: 4, rfi: 0, tt: 5 };
       var ms = mkts(ctx, k).slice(), tag = SEG_TAG[k] || k;
-      if (ctx.sport === 'nhl' || ctx.sport === 'mlb') ms.sort(function(a, b) { return ORDER[a] - ORDER[b]; });
+      if (ctx.sport === 'nhl' || (ctx.sport === 'mlb' || ctx.sport === 'ncaabase')) ms.sort(function(a, b) { return ORDER[a] - ORDER[b]; });
       var out = ms.map(function(m) {
         var list = slugs.map(function(s) { return { s: s, a: agg(ctx, games[s], s, k, m, 'all') }; }).filter(function(x) { return x.a.gp >= min; });
         var side = m === 'ml' || m === 'ats';
