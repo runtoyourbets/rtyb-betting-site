@@ -1864,6 +1864,24 @@
   .df2-sum { margin: 4px 0 4px; text-align: center; font-family: var(--ff-body); font-size: var(--fs-num); font-weight: var(--fw-num); color: var(--text); }
   .df2-ro { margin: 0 0 4px; text-align: center; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
   .df2-card { margin-top: 12px; }
+  /* Due Factor (Chris, Dec 7): the table and a right rail (best day / week / month, by weekday) */
+  .df2-mrow { display: flex; flex-wrap: wrap; gap: 8px 12px; }
+  .df2-layout { display: grid; gap: 16px; align-items: start; }
+  .df2-layout .df2-card { margin-top: 12px; }
+  @media (min-width: 1100px) { .df2-layout.df2-has-rail { grid-template-columns: minmax(0, 1fr) 320px; } }
+  .df2-rail { display: grid; gap: 12px; margin-top: 12px; align-content: start; }
+  .df2-rl-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .df2-rl-list li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; }
+  .df2-rl-s { font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: var(--ls-label); color: var(--text-muted); min-width: 72px; }
+  .df2-rl-w { font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); color: var(--text); }
+  .df2-rl-v { font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-num); color: var(--text); white-space: nowrap; text-align: right; }
+  .df-c.df2-rl-c { display: inline-block; min-width: 52px; padding: 2px 8px; }
+  .df2-rl-list li.df2-rl-d { grid-template-columns: minmax(0, 1fr) auto; }
+  .df2-shut th, .df2-shut td { filter: blur(5px); user-select: none; pointer-events: none; }
+  .df2-lock { margin: 4px 0 0; text-align: center; }
+  .df2-more-row { display: flex; justify-content: center; margin-top: 8px; }
+  .df2-more-row .df2-more { flex: 0 0 auto; width: auto; }
+  @media (min-width: 1100px) { .df2-table th:first-child { width: 26%; } }
   .df2-card .st-head .fr-tag { display: inline-block; margin-top: 0; }
   .df2-table { table-layout: fixed; min-width: 0; }
   .df2-table td, .df2-table th { padding: 0; border: 0; }
