@@ -11175,6 +11175,50 @@
    ],
    "tier": "B"
   },
+  "nfl|401873115|game|ml|home": {
+   "against": 0,
+   "agree": 3,
+   "align": "Aligned",
+   "away": "no",
+   "date": "2026-12-13",
+   "evidence": [
+    "E5",
+    "E1",
+    "E4"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401873115",
+   "home": "car",
+   "id": "nfl|401873115|game|ml|home",
+   "line": null,
+   "lines": [
+    "League: Back big favorites 72% (106-41) +1.87u",
+    "NO GAME ml, leans L 9 of 12",
+    "NO GAME ml, 4 straight L"
+   ],
+   "mkt": "ml",
+   "net": 4,
+   "other": null,
+   "pick": "CAR Game ML",
+   "posted": "2026-12-07T06:36Z",
+   "price": -248,
+   "says": [
+    "League trend: backing big favorites is 106-41 (72%) this season.",
+    "NO has lost in 9 of 12 this season.",
+    "NO has lost 4 straight games."
+   ],
+   "seg": "game",
+   "sel": "home",
+   "sport": "nfl",
+   "start": "2026-12-13T18:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider"
+   ],
+   "tier": "B"
+  },
   "nfl|401873117|1h|ats|home": {
    "against": 0,
    "agree": 3,
