@@ -14599,12 +14599,13 @@
    "sel": "away",
    "sport": "nhl",
    "start": "2026-12-06T22:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Plus",
     "Due"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.5714
   },
   "nhl|2026020477|game|total|lo": {
    "against": 0,
@@ -14651,14 +14652,15 @@
    "sel": "lo",
    "sport": "nhl",
    "start": "2026-12-06T22:00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Under",
     "Rider",
     "Hot",
     "Road Weary"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nhl|2026020478|1p|ml3|tie": {
    "against": 0,
@@ -14822,6 +14824,11 @@
    "agree": 5,
    "align": "Split",
    "away": "WPG",
+   "close": {
+    "line": null,
+    "price": -130
+   },
+   "clv": -0.0181,
    "date": "2026-12-06",
    "evidence": [
     "E5",
@@ -14874,6 +14881,12 @@
    "agree": 4,
    "align": "Mixed",
    "away": "WPG",
+   "close": {
+    "line": 1.5,
+    "price": -160
+   },
+   "clv": 0.0,
+   "clv_line": 0.0,
    "date": "2026-12-06",
    "evidence": [
     "E1",
@@ -14921,6 +14934,12 @@
    "agree": 5,
    "align": "Mixed",
    "away": "WPG",
+   "close": {
+    "line": 6.5,
+    "price": -125
+   },
+   "clv": -0.0153,
+   "clv_line": 0.0,
    "date": "2026-12-06",
    "evidence": [
     "E4",
@@ -14974,6 +14993,11 @@
    "agree": 4,
    "align": "Split",
    "away": "BUF",
+   "close": {
+    "line": null,
+    "price": -135
+   },
+   "clv": -0.0223,
    "date": "2026-12-06",
    "evidence": [
     "E5",
@@ -15022,6 +15046,12 @@
    "agree": 8,
    "align": "Aligned",
    "away": "BUF",
+   "close": {
+    "line": 1.5,
+    "price": -145
+   },
+   "clv": -0.0049,
+   "clv_line": 0.0,
    "date": "2026-12-06",
    "evidence": [
     "E1",
