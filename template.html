@@ -2863,7 +2863,7 @@ __THEME_HEAD__
   .cf-nav a.seg-btn { text-decoration: none; }
   .cf-note { margin: 10px 0 0; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
   .cf-card { overflow: hidden; }
-  .cf-tbl { width: 100%; border-collapse: collapse; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); color: var(--text); font-variant-numeric: tabular-nums; }
+  .cf-tbl { width: 100%; min-width: 0; border-collapse: collapse; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); color: var(--text); font-variant-numeric: tabular-nums; }
   .cf-tbl th[scope="col"] { text-align: left; padding: 0 8px 6px 0; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: var(--ls-label); color: var(--text-muted); }
   .cf-tbl td, .cf-tbl th[scope="row"] { padding: 7px 8px 7px 0; border-top: 1px solid var(--border-soft); text-align: left; vertical-align: middle; font-weight: var(--fw-body); }
   .cf-tbl td { font-weight: var(--fw-num); }
@@ -2877,14 +2877,41 @@ __THEME_HEAD__
   .cf-sec #spBar { margin: 0 0 12px; }
   .cf-plain { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
   .cf-two-up { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
-  .st-card.cf-champ { display: flex; flex-direction: row; text-align: left; justify-content: flex-start; align-items: center; gap: 16px; margin-bottom: 12px; }
+  .st-card.cf-champ { display: grid; gap: 14px; text-align: left; margin-bottom: 12px; }
+  .cf-champ-top { display: flex; align-items: center; gap: 16px; }
+  .cf-champ-cf { margin-left: auto; }
+  .cf-ps-ctrl { display: flex; flex-wrap: wrap; gap: 8px 12px; margin: 0 0 12px; }
+  [data-ps-in][hidden] { display: none; }
+  .cf-champ-run[hidden], [data-ps-pane][hidden] { display: none; }
+  .cf-gl td.cf-res-na { color: var(--text-muted); padding-left: 10px; }
+  .cf-champ-c { min-width: 0; }
   .cf-champ-l { margin: 0; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: var(--ls-label); color: var(--text-muted); }
   .cf-champ-n { margin: 2px 0; }
   .cf-champ-s { margin: 0; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
-  .cf-gl .cf-res { padding-left: 8px; border-radius: 6px; }
+  .cf-champ-run { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin: 0; }
+  .cf-champ-run > div { display: grid; gap: 2px; padding: 6px 12px; background: var(--cell); border-radius: var(--cell-radius); min-width: 88px; }
+  .cf-champ-run dt { font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: var(--ls-label); color: var(--text-muted); }
+  .cf-champ-run dd { margin: 0; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-num); color: var(--text); }
+  .cf-gl { table-layout: fixed; }
+  .cf-gl .cf-c-r { width: 15%; }
+  .cf-gl .cf-c-g { width: 28%; }
+  .cf-gl th[scope="row"], .cf-gl td { padding: 10px 8px 10px 0; }
+  .cf-gl td.cf-res { padding: 6px var(--cell-gap) 6px 0; }
+  .cf-gl td.cf-res:last-child { padding-right: 0; }
+  .cf-chip { display: grid; gap: 2px; min-height: var(--cell-min-h); align-content: center; padding: var(--cell-pad); padding-left: 10px; border-radius: var(--cell-radius); }
+  .cf-res-l { font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-num); color: var(--text); }
+  .cf-res-s { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
+  .cf-gl-d, .cf-gl-r { display: block; }
   .cf-gl-d { font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-num); color: var(--text); }
-  .cf-gl-r, .cf-gl-g .cf-at { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
-  .cf-gl-g { white-space: nowrap; }
+  .cf-gl-r { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
+  .cf-gl-final .cf-gl-r { display: inline-block; margin-top: 2px; padding: 1px 8px; border-radius: 999px; background: var(--gold); color: var(--on-gold); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: var(--ls-label); }
+  .cf-gl-sc { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .cf-gl-t { display: inline-flex; align-items: center; gap: 5px; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-num); }
+  .cf-gl-w { color: var(--text); }
+  .cf-gl-l { color: var(--text-muted); }
+  .cf-gl-l .tlogo, .cf-gl-l .team-badge { opacity: 0.55; }
+  .cf-gl-g .cf-at { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
+  .cf-gl-h { display: block; margin-top: 2px; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
   .cf-gl-g .tlogo, .cf-gl-g .team-badge { display: inline-flex; vertical-align: middle; }
   .cf-ixs { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
   .cf-ix { text-decoration: none; color: var(--text); }
@@ -2914,6 +2941,13 @@ __THEME_HEAD__
     .cf-tbl th[scope="row"] { grid-column: 1 / -1; border-top: none; padding: 0; }
     .cf-tbl td { border-top: none; padding: 0; display: grid; gap: 2px; }
     .cf-tbl td::before { content: attr(data-label); font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: var(--ls-label); color: var(--text-muted); }
+    .cf-gl tr { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .cf-gl td.cf-gl-g { grid-column: 1 / -1; }
+    .cf-gl colgroup { display: none; }
+    .cf-gl td.cf-res, .cf-gl td.cf-res:last-child { padding: 0; }
+    .cf-gl tr { padding: 14px 0; gap: 8px; }
+    .cf-gl th[scope="row"] .cf-gl-d, .cf-gl th[scope="row"] .cf-gl-r { display: inline-block; margin-right: 8px; }
+    .cf-champ-run { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   /* no line of any kind yet (Chris, Dec 7): one short note, never a row of blank cells (Slate, Odds, Matchups) */
   .sl-soon, .ob-soon, .mc-soon { margin: 0; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }

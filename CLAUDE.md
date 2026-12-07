@@ -79,8 +79,10 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   (the Teams index for its teams, sport.js data-conf: Conference · All ·
   Non-conference pills, Conference once a conference game is graded, else All;
   the season pills under them), then Matchups (2), Odds (3), Streaks (3),
-  Trends (3, Matchup and Team), Picks (only when it has some), Postseason (last
-  season's conference tournament: the champion and a game log). "Conference"
+  Trends (3, Matchup and Team), Picks (only when it has some), Postseason (every
+  archived season's conference tournament: season pills and 1st Half | Game |
+  2nd Half tabs; the champion card with that segment's tally, then the game
+  log: winner bright, loser muted, every game "vs", spread / total / ML cells). "Conference"
   games leave out the conference tournament. Every More link opens the index
   page on the conference (?conf=slug; sport.js confSlug = conferences.conf_slug).
 - Color rule (tokens in template.html):
