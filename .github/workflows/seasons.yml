@@ -84,6 +84,7 @@ jobs:
         run: |
           python3 scripts/fetch_sport_games.py ncaabase 2025-02-14 2025-06-23
           python3 scripts/fetch_sport_games.py ncaabase 2024-02-16 2024-06-25
+          python3 scripts/fetch_sport_games.py lines ncaabase 20000   # innings and closing lines from each game's summary
           python3 scripts/fetch_sport_games.py coverage
       - name: Commit 2025 and 2024
         run: |

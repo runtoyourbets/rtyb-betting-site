@@ -340,9 +340,18 @@ def fetch_lines(sport, cap=LINES_PER_RUN):
     return done
 
 
+def need_ls(sport, g):
+    """College baseball: a final without the innings the segments grade (ESPN's
+    scoreboard leaves most of them off; the game summary has them)."""
+    return sport == 'ncaabase' and min(len(g.get('away_ls') or []), len(g.get('home_ls') or [])) < FULL_PERIODS[sport]
+
+
 def _fetch_lines_file(sport, p, cap):
     doc = read_json(p, {})
-    todo = [g for g in doc.get('games', {}).values() if g.get('final') and 'fg_spread' not in g][:cap]
+    todo = [g for g in doc.get('games', {}).values() if g.get('final') and ('fg_spread' not in g or need_ls(sport, g))]
+    if sport == 'ncaabase':   # only games with a covered team (the rest never show)
+        todo = [g for g in todo if not (str(g['away']).startswith('espn-') and str(g['home']).startswith('espn-'))]
+    todo = todo[:cap]
     if not todo:
         return 0
 
@@ -360,6 +369,13 @@ def _fetch_lines_file(sport, p, cap):
         g['fg_total'] = pc.get('overUnder') if isinstance(pc.get('overUnder'), (int, float)) else None
         ml = {s: (pc.get(f'{s}TeamOdds') or {}).get('moneyLine') for s in ('away', 'home')}
         g['fg_ml'] = ml if all(isinstance(v, (int, float)) for v in ml.values()) else None
+        if need_ls(sport, g):   # the innings from the summary's header
+            comp = next(iter((data.get('header') or {}).get('competitions') or []), {}) or {}
+            for c in comp.get('competitors') or []:
+                ls = [num(x.get('displayValue', x.get('value'))) for x in c.get('linescores') or []]
+                if c.get('homeAway') in ('away', 'home') and ls:
+                    g[c['homeAway'] + '_ls'] = ls
+            g['periods_done'] = max(g.get('periods_done') or 0, min(len(g.get('away_ls') or []), len(g.get('home_ls') or [])))
         done += 1
     if done:
         write_json(p, doc)
