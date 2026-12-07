@@ -100,6 +100,11 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   every college team page (a chip next to the team picker, above Last Game:
   logo, name, conference W-L; a conference without a page shows its name
   only), plus the picker's conference heading.
+- Due Factor (Chris, Dec 7): market pills ATS · ML · O/U · BTTS... with a
+  Home / Away · Fav / Dog pill beside ATS and ML; a Tie (NHL / MLB moneyline)
+  or Push column when a row has one; Daily the last 5 game days (guest 1 open,
+  free 2, Premium all, the rest blurred), Weekly 5 then More; a right rail on
+  desktop: Best day / week / month for each side and side A % by weekday.
 - Color rule (tokens in template.html):
   - Best price (Odds only) = soft green tint with a thin green outline
     (`--best-bg` + `--best`).

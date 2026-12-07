@@ -5497,9 +5497,10 @@
   // /{sport}/due-factor/ from {slug}/due.json (scripts/due_factor.py). A
   // market's counts are [side A, side B, tie / push] per day; every rate is
   // side A's share of A + B. Controls: View, Season, segment, market.
-  var DUE = null, DF = { view: null, s: 0, seg: null, m: null, month: null };
+  var DUE = null, DF = { view: null, s: 0, seg: null, m: null, month: null, wk: 5 };
   var DF_TINT = { win: 'df-win', dim: 'df-dim', warm: 'df-warm', cool: 'df-cool' };
   var DF_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  var DF_DAYS = 5, DF_WEEKS = 5;   // Daily: the last 5 game days (guest 1 open, free 2, Premium all); Weekly: 5, then More (Chris, Dec 7)
   function dfAdd(t, c) { if (c) { t[0] += c[0]; t[1] += c[1]; t[2] += c[2]; } return t; }
   function dfSum(days, keys) { var t = [0, 0, 0]; keys.forEach(function(k) { dfAdd(t, days[k]); }); return t; }
   function dfRate(c) { return c && c[0] + c[1] ? Math.round(100 * c[0] / (c[0] + c[1])) : null; }
@@ -5516,7 +5517,7 @@
   function dfDayTint(c, m) { return !c || c[0] === c[1] ? '' : DF_TINT[c[0] > c[1] ? m.ta : m.tb]; }
   // Daily: the last 10 game days, newest first, and their total
   function dfDaily(days) {
-    var rows = dfGameDays(days).slice(-10).reverse().map(function(k) { return { key: k, label: dfDayLabel(k), s: dfShort(k), c: days[k] }; });
+    var rows = dfGameDays(days).slice(-DF_DAYS).reverse().map(function(k) { return { key: k, label: dfDayLabel(k), s: dfShort(k), c: days[k] }; });
     return { rows: rows, total: rows.reduce(function(t, r) { return dfAdd(t, r.c); }, [0, 0, 0]) };
   }
   // Weekly: football's game weeks, else Mon-Sun ET weeks, newest first, and the season total
@@ -5592,16 +5593,77 @@
     }).join('') + '</div>';
   }
 
-  function dfTable(first, m, data, totalLabel, base) {
+  // the third number: NHL / MLB moneyline ties, else pushes; a column only when some row has one
+  function dfTieWord(m) { return /_ml$/.test(m.id) && (DUE.sport === 'nhl' || DUE.sport === 'mlb') ? 'Tie' : 'Push'; }
+  // the visitor's state (assets/access.js): guest, free or premium
+  function dfState() { try { return window.RTYBAccess && RTYBAccess.getState ? RTYBAccess.getState() : 'premium'; } catch (e) { return 'premium'; } }
+  function dfTable(first, m, data, totalLabel, base, o) {
+    o = o || {};
+    var ties = data.rows.concat([{ c: data.total }]).some(function(r) { return r.c[2]; });
     // phones: the short label ("Nov 25", "Last 10") so nothing is cut off
     function row(label, c, cls, short) {
       var p = dfRate(c);
       return '<tr' + (cls ? ' class="' + cls + '"' : '') + '><th scope="row">' + (short && short !== label ? '<span class="tn-full">' + esc(label) + '</span><span class="tn-short">' + esc(short) + '</span>' : esc(label)) + '</th><td class="df2-n">' + (c[0] + c[1] + c[2]) + '</td>' +
-        '<td class="df2-n">' + c[0] + '</td><td class="df2-n">' + c[1] + '</td>' +
+        '<td class="df2-n">' + c[0] + '</td><td class="df2-n">' + c[1] + '</td>' + (ties ? '<td class="df2-n">' + c[2] + '</td>' : '') +
         '<td><span class="df-c ' + dfTint(p, base, m) + '">' + (p == null ? '-' : p + '%') + '</span></td></tr>';
     }
-    return '<table class="df-table df2-table"><thead><tr><th scope="col">' + first + '</th><th scope="col">GP</th><th scope="col">' + esc(m.a) + '</th><th scope="col">' + esc(m.b) + '</th><th scope="col"><span class="tn-full">' + esc(m.a) + ' %</span><span class="tn-short">%</span></th></tr></thead><tbody>' +
-      data.rows.map(function(r) { return row(r.label, r.c, '', r.s); }).join('') + row(totalLabel, data.total, 'df-total', totalLabel.replace(/ days$/, '')) + '</tbody></table>';
+    var open = o.open == null ? data.rows.length : o.open, shown = o.shown == null ? data.rows.length : o.shown;
+    var rows = data.rows.slice(0, shown), free = rows.slice(0, open), shut = rows.slice(open);
+    var body = free.map(function(r) { return row(r.label, r.c, '', r.s); }).join('') +
+      (shut.length ? shut.map(function(r) { return row(r.label, r.c, 'df2-shut', r.s); }).join('') : '') +
+      (shut.length || o.noTotal ? '' : row(totalLabel, data.total, 'df-total', totalLabel.replace(/ days$/, '')));
+    var head = '<tr><th scope="col">' + first + '</th><th scope="col">GP</th><th scope="col">' + esc(m.a) + '</th><th scope="col">' + esc(m.b) + '</th>' +
+      (ties ? '<th scope="col">' + dfTieWord(m) + '</th>' : '') + '<th scope="col"><span class="tn-full">' + esc(m.a) + ' %</span><span class="tn-short">%</span></th></tr>';
+    var lock = '';
+    if (shut.length) {
+      var guest = o.state === 'guest';
+      lock = '<div class="df2-lock"><a class="pm-unlock" href="' + ROOT + (guest ? 'register/' : 'pricing/') + '">' +
+        (guest ? 'Sign up free to see another day, or go Premium for all ' + DF_DAYS : 'Go Premium for all ' + DF_DAYS + ' days') + '</a></div>';
+    }
+    var more = data.rows.length > shown ? '<div class="df2-more-row"><button type="button" class="seg-btn df2-more" data-df-more>More</button></div>' : '';
+    return '<table class="df-table df2-table' + (ties ? ' df2-ties' : '') + '"><thead>' + head + '</thead><tbody>' + body + '</tbody></table>' + lock + more;
+  }
+  // the right rail (Chris, Dec 7): the season's best day, week and month for each side
+  function dfBest(list, m, min) {
+    var ok = list.filter(function(x) { return x.c[0] + x.c[1] >= min; });
+    if (!ok.length) return null;
+    function rate(x) { return x.c[0] / (x.c[0] + x.c[1]); }
+    var a = ok.slice().sort(function(x, y) { return rate(y) - rate(x) || (y.c[0] - x.c[0]); })[0];
+    var b = ok.slice().sort(function(x, y) { return rate(x) - rate(y) || (y.c[1] - x.c[1]); })[0];
+    return { a: a, b: b };
+  }
+  function dfRail(s, m, days) {
+    var gd = dfGameDays(days);
+    var dayList = gd.map(function(k) { return { label: dfDayLabel(k), c: days[k] }; });
+    var weeks = dfWeekly(days, s.weeks).rows.map(function(r) { return { label: r.label, c: r.c }; });
+    var mon = {};
+    gd.forEach(function(k) { dfAdd(mon[k.slice(0, 7)] = mon[k.slice(0, 7)] || [0, 0, 0], days[k]); });
+    var months = Object.keys(mon).map(function(k) { return { label: DF_MONTHS[+k.slice(5, 7) - 1], c: mon[k] }; });
+    function line(side, x, mine) {
+      if (!x) return '';
+      var c = mine ? [x.c[0], x.c[1]] : [x.c[1], x.c[0]], p = Math.round(100 * c[0] / (c[0] + c[1]));
+      return '<li><span class="df2-rl-s">' + esc(side) + '</span><span class="df2-rl-w">' + esc(x.label) + '</span><span class="df2-rl-v">' + p + '% <span class="tll-sub">(' + c[0] + '-' + c[1] + ')</span></span></li>';
+    }
+    function card(title, list, min) {
+      var b = dfBest(list, m, min);
+      if (!b) return '';
+      return '<div class="st-card df2-rl"><div class="st-head"><h4>' + esc(title) + '</h4></div><ul class="df2-rl-list">' +
+        line(dfWins(m.a), b.a, true) + line(dfWins(m.b), b.b, false) + '</ul></div>';
+    }
+    // by weekday (daily sports): side A's rate each day of the week
+    var dow = '';
+    if (!DUE.weekly) {
+      var by = [[0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]];
+      gd.forEach(function(k) { dfAdd(by[dfDow(k)], days[k]); });
+      var order = [1, 2, 3, 4, 5, 6, 0], names = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+      var base = dfRate(dfSum(days, gd));
+      dow = '<div class="st-card df2-rl"><div class="st-head"><h4>' + esc(m.a) + ' % by weekday</h4></div><ul class="df2-rl-list">' + order.map(function(i) {
+        var c = by[i], p = dfRate(c);
+        return c[0] + c[1] ? '<li class="df2-rl-d"><span class="df2-rl-w">' + names[i] + '</span><span class="df2-rl-v"><span class="df-c df2-rl-c ' + dfTint(p, base, m) + '">' + p + '%</span> <span class="tll-sub">(' + c[0] + '-' + c[1] + ')</span></span></li>' : '';
+      }).join('') + '</ul></div>';
+    }
+    var out = (DUE.weekly ? '' : card('Best day', dayList, 4)) + card('Best week', weeks, 10) + card('Best month', months, 20) + dow;
+    return out ? '<aside class="df2-rail">' + out + '</aside>' : '';
   }
   function dfCalendar(s, seg, m, days, ym, today) {
     var months = dfMonths(s), i = months.indexOf(ym), mu = ROOT + DUE.matchups, post = false;
@@ -5631,6 +5693,17 @@
         (o.s && o.s !== o.label ? '<span class="tn-full">' + esc(o.label) + '</span><span class="tn-short">' + esc(o.s) + '</span>' : esc(o.label)) + '</button>';
     }).join('') + '</div>';
   }
+  // Market pills (Chris, Dec 7: shorter): ATS · ML · O/U · BTTS..., then Home / Away · Fav / Dog for ATS and ML
+  function dfGroup(id) { return id.replace(/^(home|fav)_/, ''); }
+  function dfGroups(seg) {
+    var out = [], seen = {};
+    seg.m.forEach(function(x) {
+      var g = dfGroup(x.id);
+      if (!seen[g]) { seen[g] = { k: g, label: { ats: 'ATS', ml: 'ML', ou: 'O/U' }[g] || x.label, m: [] }; out.push(seen[g]); }
+      seen[g].m.push(x);
+    });
+    return out;
+  }
   function drawDue() {
     var s = DUE.seasons[DF.s], seg = dfSegOf(DF.seg), m = seg.m.filter(function(x) { return x.id === DF.m; })[0] || seg.m[0];
     DF.m = m.id;
@@ -5642,35 +5715,45 @@
     if (s.cur && seasonC[0] + seasonC[1] < 100 && prev) { var pc = prev.c[seg.k] && prev.c[seg.k][m.id]; prevRate = pc ? dfRate(dfSum(pc.d, Object.keys(pc.d))) : null; }
     var base = prevRate != null ? prevRate : dfRate(seasonC);
     var views = dfViews(DUE.weekly);
-    var body = DF.view === 'daily' ? dfTable('Day', m, dfDaily(days), 'Last 10 days', base)
-      : DF.view === 'weekly' ? dfTable('Week', m, dfWeekly(days, s.weeks), 'Season', base)
+    var st = dfState(), open = st === 'guest' ? 1 : st === 'free' ? 2 : DF_DAYS;
+    var body = DF.view === 'daily' ? dfTable('Day', m, dfDaily(days), 'Last ' + DF_DAYS + ' days', base, { open: open, state: st })
+      : DF.view === 'weekly' ? dfTable('Week', m, dfWeekly(days, s.weeks), 'Season', base, { shown: DF.wk })
       : dfCalendar(s, seg, m, days, DF.month, today);
     var title = { daily: 'Day by day', weekly: 'Week by week', monthly: 'Calendar' }[DF.view];
     var card = '<div class="st-card df2-card' + (seg.fr ? ' df2-fr' : '') + '"><div class="st-head"><h4>' + esc(seg.label + ' · ' + m.label + ' · ' + title) +
       '' + '</h4></div>' +
       (seg.fr && premiumLocked('fullRun') ? '<div class="pm-blur" aria-hidden="true">' + body + '</div><a class="pm-unlock" href="' + ROOT + '#premium">Unlock with Premium</a>' : body) + '</div>';
+    var grp = dfGroups(seg), g = grp.filter(function(x) { return x.k === dfGroup(m.id); })[0];
+    var sides = g.m.length > 1 ? dfPills('Side', 'data-df-m', g.m.map(function(x) { return { k: x.id, label: x.a + ' / ' + x.b }; }), m.id) : '';
+    var rail = dfRail(s, m, days);
     app.innerHTML = '<div class="tr-filters df-ctrl">' +
       dfPills('Segment', 'data-df-seg', DUE.segs.map(function(x) { return { k: x.k, label: x.k === 'game' ? 'Game' : x.label, s: DF_SEG_SHORT[x.label] }; }), seg.k) +
-      dfPills('Market', 'data-df-m', seg.m.map(function(x) { return { k: x.id, label: x.label, s: x.s }; }), m.id) +
+      '<div class="df2-mrow">' + dfPills('Market', 'data-df-g', grp.map(function(x) { return { k: x.k, label: x.label }; }), g.k) + sides + '</div>' +
       (views.length > 1 ? dfPills('View', 'data-df-view', views, DF.view) : '') +
       dfPills('Season', 'data-df-season', DUE.seasons.map(function(x, i) { return { k: String(i), label: x.label }; }), String(DF.s)) + '</div>' +
       (seasonC[0] + seasonC[1] + seasonC[2] ? '' : '<p class="df2-sum">No ' + esc(s.label) + ' games with a line for this market</p>') +
-      (cm.ro ? '<p class="df2-ro">Results only: no lines for this market</p>' : '') + card;
+      (cm.ro ? '<p class="df2-ro">Results only: no lines for this market</p>' : '') + '<div class="df2-layout' + (rail ? ' df2-has-rail' : '') + '"><div class="df2-main">' + card + '</div>' + rail + '</div>';
   }
   function renderDue() {
     DF.view = DUE.weekly ? 'weekly' : 'daily';
     DF.seg = DUE.segs[0].k;
     DF.m = DUE.segs[0].m[0].id;
     app.addEventListener('click', function(e) {
-      var b = e.target.closest('[data-df-view],[data-df-season],[data-df-seg],[data-df-m],[data-df-month]');
+      var b = e.target.closest('[data-df-view],[data-df-season],[data-df-seg],[data-df-m],[data-df-g],[data-df-month],[data-df-more]');
       if (!b || b.disabled) return;
-      if (b.hasAttribute('data-df-view')) DF.view = b.getAttribute('data-df-view');
+      if (b.hasAttribute('data-df-more')) DF.wk += DF_WEEKS;
+      else if (b.hasAttribute('data-df-g')) {   // a market group: its first side (Home / Away)
+        var gk = b.getAttribute('data-df-g'), seg0 = dfSegOf(DF.seg);
+        DF.m = (seg0.m.filter(function(x) { return dfGroup(x.id) === gk; })[0] || seg0.m[0]).id;
+      }
+      else if (b.hasAttribute('data-df-view')) { DF.view = b.getAttribute('data-df-view'); DF.wk = DF_WEEKS; }
       else if (b.hasAttribute('data-df-season')) { DF.s = +b.getAttribute('data-df-season'); DF.month = null; }
       else if (b.hasAttribute('data-df-seg')) DF.seg = b.getAttribute('data-df-seg');
       else if (b.hasAttribute('data-df-m')) DF.m = b.getAttribute('data-df-m');
       else DF.month = b.getAttribute('data-df-month');
       drawDue();
     });
+    document.addEventListener('rtyb-access', function() { drawDue(); });
     drawDue();
   }
 

@@ -128,6 +128,7 @@ class ViewTest(unittest.TestCase):
         js = ("var ROOT = '/', IS_PREMIUM = false, PREMIUM = %s, FR_LOCK = '<svg class=\"fr-lock\"></svg>', DUE = %s;\n"
               "var DF_TINT = { win: 'df-win', dim: 'df-dim', warm: 'df-warm', cool: 'df-cool' };\n"
               "var DF_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];\n"
+              "var DF_DAYS = 5, DF_WEEKS = 5;\n"
               % (premium, json.dumps(due)) + '\n'.join(function(SRC, n) for n in self.FUNCS) + '\n' + body)
         with tempfile.NamedTemporaryFile('w', suffix='.js', delete=False) as f:
             f.write(js)
