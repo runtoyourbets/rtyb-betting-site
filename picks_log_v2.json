@@ -3262,13 +3262,14 @@
    "sel": "home",
    "sport": "nba",
    "start": "2026-12-06T22:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Due",
     "Road Weary"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.7143
   },
   "nba|401937097|1h|total|lo": {
    "against": 0,
@@ -3317,13 +3318,14 @@
    "sel": "lo",
    "sport": "nba",
    "start": "2026-12-06T22:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Under",
     "Hot",
     "Road Weary"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nba|401937097|1q|total|lo": {
    "against": 2,
@@ -3376,13 +3378,14 @@
    "sel": "lo",
    "sport": "nba",
    "start": "2026-12-06T22:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Under",
     "Rider",
     "Road Weary"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "nba|401937098|1h|ml|home": {
    "against": 0,
@@ -10174,12 +10177,13 @@
    "sel": "lo",
    "sport": "nfl",
    "start": "2026-12-06T21:25Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Under",
     "Due"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nfl|401873105|game|ats|away": {
    "against": 0,
@@ -10219,12 +10223,13 @@
    "sel": "away",
    "sport": "nfl",
    "start": "2026-12-06T21:25Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Spot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "nfl|401873107|1q|total|hi": {
    "against": 2,
