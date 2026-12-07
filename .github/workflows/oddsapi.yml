@@ -36,7 +36,7 @@ on:
         options: [backfill, second-half, team-totals, tt-opens, archive, probe, books, markets, baseball-books, baseball-teams]
         default: backfill
       sport:
-        description: "backfill: nhl, nba, ncaab, nfl, ncaaf, mlb, wnba or all (team-totals: a list, nba,nhl,nfl,ncaaf)"
+        description: "backfill: nhl, nba, ncaab, nfl, ncaaf, mlb, wnba, ncaabase or all (team-totals: a list, nba,nhl,nfl,ncaaf)"
         default: all
       season:
         description: "backfill: this, last, both (this + last), third (the season before last) or all (the three kept)"
@@ -123,7 +123,7 @@ jobs:
           MAX_CREDITS: ${{ github.event.inputs.max_credits }}
           JOB: ${{ github.event.inputs.job }}
         run: |
-          echo "$SPORT" | grep -Eqx '((nhl|nba|ncaab|nfl|ncaaf|mlb|wnba),)*(nhl|nba|ncaab|nfl|ncaaf|mlb|wnba)|all' || { echo "unknown sport"; exit 1; }
+          echo "$SPORT" | grep -Eqx '((nhl|nba|ncaab|nfl|ncaaf|mlb|wnba|ncaabase),)*(nhl|nba|ncaab|nfl|ncaaf|mlb|wnba|ncaabase)|all' || { echo "unknown sport"; exit 1; }
           echo "$MAX_CREDITS" | grep -Eqx '[0-9]+' || { echo "max_credits must be a number"; exit 1; }
           git config user.name "rtyb-bot"
           git config user.email "actions@users.noreply.github.com"
