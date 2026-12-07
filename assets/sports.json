@@ -152,6 +152,33 @@
   "schedule": "day"
  },
  {
+  "key": "ncaabase",
+  "label": "College Baseball",
+  "slug": "college-baseball",
+  "sport_type": "baseball",
+  "segments": [
+   {
+    "key": "1i",
+    "label": "1st Inning",
+    "tag": "NRFI",
+    "markets": [
+     "NRFI/YRFI"
+    ]
+   },
+   {
+    "key": "f5",
+    "label": "First Five Innings",
+    "tag": "F5",
+    "markets": [
+     "ATS",
+     "ML",
+     "Total"
+    ]
+   }
+  ],
+  "schedule": "day"
+ },
+ {
   "key": "wnba",
   "label": "WNBA",
   "slug": "wnba",

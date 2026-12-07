@@ -1,296 +1,971 @@
 {
- "alabama-crimson-tide": {
-  "dark": true
- },
- "app-state-mountaineers": {
-  "dark": false
- },
- "arizona-state-sun-devils": {
-  "dark": false
- },
- "arizona-wildcats": {
-  "dark": false
- },
- "arkansas-razorbacks": {
-  "dark": false
- },
- "arkansas-state-red-wolves": {
-  "dark": true
- },
- "auburn-tigers": {
-  "dark": true
- },
- "baylor-bears": {
-  "dark": true
- },
- "boston-college-eagles": {
-  "dark": true
- },
- "byu-cougars": {
-  "dark": true
- },
- "cal-poly-mustangs": {
-  "dark": true
- },
- "cal-state-bakersfield-roadrunners": {
-  "dark": false
- },
- "cal-state-fullerton-titans": {
-  "dark": true
- },
- "cal-state-northridge-matadors": {
-  "dark": true
- },
- "california-golden-bears": {
-  "dark": true
- },
- "charlotte-49ers": {
-  "dark": true
- },
- "cincinnati-bearcats": {
-  "dark": true
- },
- "clemson-tigers": {
-  "dark": true
- },
- "coastal-carolina-chanticleers": {
-  "dark": true
- },
- "duke-blue-devils": {
-  "dark": true
- },
- "east-carolina-pirates": {
-  "dark": false
- },
- "florida-atlantic-owls": {
-  "dark": false
- },
- "florida-gators": {
-  "dark": true
- },
- "florida-state-seminoles": {
-  "dark": false
- },
- "georgia-bulldogs": {
-  "dark": false
- },
- "georgia-southern-eagles": {
-  "dark": true
- },
- "georgia-state-panthers": {
-  "dark": true
- },
- "georgia-tech-yellow-jackets": {
-  "dark": true
- },
- "hawaii-rainbow-warriors": {
-  "dark": false
- },
- "houston-cougars": {
-  "dark": false
- },
- "illinois-fighting-illini": {
-  "dark": true
- },
- "indiana-hoosiers": {
-  "dark": true
- },
- "iowa-hawkeyes": {
-  "dark": true
- },
- "james-madison-dukes": {
-  "dark": false
- },
- "kansas-jayhawks": {
-  "dark": true
- },
- "kansas-state-wildcats": {
-  "dark": true
- },
- "kentucky-wildcats": {
-  "dark": true
- },
- "long-beach-state-beach": {
-  "dark": true
- },
- "louisiana-ragin-cajuns": {
-  "dark": false
- },
- "louisville-cardinals": {
-  "dark": false
- },
- "lsu-tigers": {
-  "dark": true
- },
- "marshall-thundering-herd": {
-  "dark": true
- },
- "maryland-terrapins": {
-  "dark": true
- },
- "memphis-tigers": {
-  "dark": false
- },
- "miami-hurricanes": {
-  "dark": false
- },
- "michigan-state-spartans": {
-  "dark": true
- },
- "michigan-wolverines": {
-  "dark": true
- },
- "minnesota-golden-gophers": {
-  "dark": false
- },
- "mississippi-state-bulldogs": {
-  "dark": true
- },
- "missouri-tigers": {
-  "dark": false
- },
- "nc-state-wolfpack": {
-  "dark": false
- },
- "nebraska-cornhuskers": {
-  "dark": false
- },
- "north-carolina-tar-heels": {
-  "dark": true
- },
- "northwestern-wildcats": {
-  "dark": true
- },
- "notre-dame-fighting-irish": {
-  "dark": true
- },
- "ohio-state-buckeyes": {
-  "dark": true
- },
- "oklahoma-sooners": {
-  "dark": true
- },
- "oklahoma-state-cowboys": {
-  "dark": true
- },
- "old-dominion-monarchs": {
-  "dark": true
- },
- "ole-miss-rebels": {
-  "dark": true
- },
- "oregon-ducks": {
-  "dark": true
- },
- "penn-state-nittany-lions": {
-  "dark": true
- },
- "pittsburgh-panthers": {
-  "dark": true
- },
- "purdue-boilermakers": {
-  "dark": true
- },
- "rice-owls": {
-  "dark": true
- },
- "rutgers-scarlet-knights": {
-  "dark": true
- },
- "south-alabama-jaguars": {
-  "dark": false
- },
- "south-carolina-gamecocks": {
-  "dark": true
- },
- "south-florida-bulls": {
-  "dark": false
- },
- "southern-miss-golden-eagles": {
-  "dark": true
- },
- "stanford-cardinal": {
-  "dark": true
- },
- "tcu-horned-frogs": {
-  "dark": true
- },
- "tennessee-volunteers": {
-  "dark": true
- },
- "texas-aandm-aggies": {
-  "dark": true
- },
- "texas-longhorns": {
-  "dark": true
- },
- "texas-state-bobcats": {
-  "dark": false
- },
- "texas-tech-red-raiders": {
-  "dark": true
- },
- "troy-trojans": {
-  "dark": true
- },
- "tulane-green-wave": {
-  "dark": false
- },
- "uab-blazers": {
-  "dark": true
- },
- "uc-davis-aggies": {
-  "dark": true
- },
- "uc-irvine-anteaters": {
-  "dark": false
- },
- "uc-riverside-highlanders": {
-  "dark": true
- },
- "uc-san-diego-tritons": {
-  "dark": false
- },
- "uc-santa-barbara-gauchos": {
-  "dark": false
- },
- "ucf-knights": {
-  "dark": false
- },
- "ucla-bruins": {
-  "dark": true
- },
- "ul-monroe-warhawks": {
-  "dark": true
- },
- "usc-trojans": {
-  "dark": false
- },
- "utah-utes": {
-  "dark": true
- },
- "utsa-roadrunners": {
-  "dark": true
- },
- "vanderbilt-commodores": {
-  "dark": true
- },
- "virginia-cavaliers": {
-  "dark": true
- },
- "virginia-tech-hokies": {
-  "dark": true
- },
- "wake-forest-demon-deacons": {
-  "dark": true
- },
- "washington-huskies": {
-  "dark": false
- },
- "west-virginia-mountaineers": {
-  "dark": true
- },
- "wichita-state-shockers": {
-  "dark": true
- }
+"alabama-crimson-tide": {
+"dark": true
+},
+"app-state-mountaineers": {
+"dark": false
+},
+"arizona-state-sun-devils": {
+"dark": false
+},
+"arizona-wildcats": {
+"dark": false
+},
+"arkansas-razorbacks": {
+"dark": false
+},
+"arkansas-state-red-wolves": {
+"dark": true
+},
+"auburn-tigers": {
+"dark": true
+},
+"baylor-bears": {
+"dark": true
+},
+"boston-college-eagles": {
+"dark": true
+},
+"byu-cougars": {
+"dark": true
+},
+"cal-poly-mustangs": {
+"dark": true
+},
+"cal-state-bakersfield-roadrunners": {
+"dark": false
+},
+"cal-state-fullerton-titans": {
+"dark": true
+},
+"cal-state-northridge-matadors": {
+"dark": true
+},
+"california-golden-bears": {
+"dark": true
+},
+"charlotte-49ers": {
+"dark": true
+},
+"cincinnati-bearcats": {
+"dark": true
+},
+"clemson-tigers": {
+"dark": true
+},
+"coastal-carolina-chanticleers": {
+"dark": true
+},
+"duke-blue-devils": {
+"dark": true
+},
+"east-carolina-pirates": {
+"dark": false
+},
+"espn-100": {
+"dark": false
+},
+"espn-101": {
+"dark": false
+},
+"espn-103": {
+"dark": true
+},
+"espn-104": {
+"dark": false
+},
+"espn-105": {
+"dark": true
+},
+"espn-106": {
+"dark": true
+},
+"espn-107": {
+"dark": true
+},
+"espn-109": {
+"dark": false
+},
+"espn-1103": {
+"dark": false
+},
+"espn-1105": {
+"dark": false
+},
+"espn-111": {
+"dark": true
+},
+"espn-113": {
+"dark": true
+},
+"espn-1143": {
+"dark": false
+},
+"espn-1145": {
+"dark": false
+},
+"espn-1146": {
+"dark": false
+},
+"espn-1148": {
+"dark": false
+},
+"espn-116": {
+"dark": false
+},
+"espn-118": {
+"dark": true
+},
+"espn-1189": {
+"dark": false
+},
+"espn-1190": {
+"dark": false
+},
+"espn-1191": {
+"dark": true
+},
+"espn-1238": {
+"dark": true
+},
+"espn-1245": {
+"dark": false
+},
+"espn-1246": {
+"dark": false
+},
+"espn-125": {
+"dark": false
+},
+"espn-1286": {
+"dark": true
+},
+"espn-1287": {
+"dark": false
+},
+"espn-129698": {
+"dark": false
+},
+"espn-129699": {
+"dark": false
+},
+"espn-129700": {
+"dark": false
+},
+"espn-129701": {
+"dark": false
+},
+"espn-129702": {
+"dark": false
+},
+"espn-129706": {
+"dark": false
+},
+"espn-129756": {
+"dark": false
+},
+"espn-129760": {
+"dark": false
+},
+"espn-129763": {
+"dark": false
+},
+"espn-129773": {
+"dark": false
+},
+"espn-130": {
+"dark": true
+},
+"espn-134": {
+"dark": true
+},
+"espn-135": {
+"dark": true
+},
+"espn-137": {
+"dark": true
+},
+"espn-139": {
+"dark": false
+},
+"espn-143": {
+"dark": false
+},
+"espn-145": {
+"dark": false
+},
+"espn-149": {
+"dark": false
+},
+"espn-151": {
+"dark": false
+},
+"espn-152": {
+"dark": true
+},
+"espn-154": {
+"dark": false
+},
+"espn-155": {
+"dark": true
+},
+"espn-156": {
+"dark": false
+},
+"espn-157": {
+"dark": true
+},
+"espn-158": {
+"dark": false
+},
+"espn-159": {
+"dark": false
+},
+"espn-162": {
+"dark": false
+},
+"espn-164": {
+"dark": true
+},
+"espn-166": {
+"dark": true
+},
+"espn-169": {
+"dark": true
+},
+"espn-170": {
+"dark": false
+},
+"espn-171": {
+"dark": false
+},
+"espn-172": {
+"dark": true
+},
+"espn-173": {
+"dark": true
+},
+"espn-174": {
+"dark": false
+},
+"espn-175": {
+"dark": false
+},
+"espn-177": {
+"dark": true
+},
+"espn-178": {
+"dark": false
+},
+"espn-179": {
+"dark": true
+},
+"espn-181": {
+"dark": false
+},
+"espn-182": {
+"dark": true
+},
+"espn-183": {
+"dark": true
+},
+"espn-184": {
+"dark": false
+},
+"espn-186": {
+"dark": false
+},
+"espn-187": {
+"dark": false
+},
+"espn-188": {
+"dark": false
+},
+"espn-190": {
+"dark": true
+},
+"espn-191": {
+"dark": true
+},
+"espn-194": {
+"dark": false
+},
+"espn-195": {
+"dark": true
+},
+"espn-196": {
+"dark": false
+},
+"espn-197": {
+"dark": true
+},
+"espn-200": {
+"dark": true
+},
+"espn-202": {
+"dark": true
+},
+"espn-204": {
+"dark": false
+},
+"espn-205": {
+"dark": false
+},
+"espn-207": {
+"dark": false
+},
+"espn-208": {
+"dark": false
+},
+"espn-209": {
+"dark": false
+},
+"espn-259": {
+"dark": false
+},
+"espn-260": {
+"dark": false
+},
+"espn-261": {
+"dark": true
+},
+"espn-262": {
+"dark": false
+},
+"espn-263": {
+"dark": false
+},
+"espn-265": {
+"dark": true
+},
+"espn-266": {
+"dark": false
+},
+"espn-267": {
+"dark": true
+},
+"espn-268": {
+"dark": false
+},
+"espn-270": {
+"dark": false
+},
+"espn-274": {
+"dark": false
+},
+"espn-284": {
+"dark": true
+},
+"espn-285": {
+"dark": false
+},
+"espn-287": {
+"dark": true
+},
+"espn-288": {
+"dark": false
+},
+"espn-289": {
+"dark": true
+},
+"espn-291": {
+"dark": false
+},
+"espn-292": {
+"dark": false
+},
+"espn-293": {
+"dark": true
+},
+"espn-295": {
+"dark": true
+},
+"espn-296": {
+"dark": false
+},
+"espn-298": {
+"dark": false
+},
+"espn-299": {
+"dark": false
+},
+"espn-300": {
+"dark": false
+},
+"espn-301": {
+"dark": false
+},
+"espn-302": {
+"dark": false
+},
+"espn-303": {
+"dark": false
+},
+"espn-304": {
+"dark": false
+},
+"espn-305": {
+"dark": true
+},
+"espn-306": {
+"dark": false
+},
+"espn-307": {
+"dark": false
+},
+"espn-308": {
+"dark": false
+},
+"espn-309": {
+"dark": true
+},
+"espn-310": {
+"dark": false
+},
+"espn-311": {
+"dark": false
+},
+"espn-312": {
+"dark": true
+},
+"espn-313": {
+"dark": false
+},
+"espn-314": {
+"dark": false
+},
+"espn-315": {
+"dark": true
+},
+"espn-316": {
+"dark": true
+},
+"espn-317": {
+"dark": true
+},
+"espn-318": {
+"dark": false
+},
+"espn-321": {
+"dark": false
+},
+"espn-324": {
+"dark": false
+},
+"espn-326": {
+"dark": false
+},
+"espn-328": {
+"dark": true
+},
+"espn-329": {
+"dark": false
+},
+"espn-336": {
+"dark": false
+},
+"espn-337": {
+"dark": false
+},
+"espn-338": {
+"dark": false
+},
+"espn-339": {
+"dark": false
+},
+"espn-340": {
+"dark": false
+},
+"espn-347": {
+"dark": false
+},
+"espn-348": {
+"dark": true
+},
+"espn-349": {
+"dark": false
+},
+"espn-351": {
+"dark": false
+},
+"espn-352": {
+"dark": false
+},
+"espn-353": {
+"dark": false
+},
+"espn-354": {
+"dark": true
+},
+"espn-356": {
+"dark": false
+},
+"espn-357": {
+"dark": false
+},
+"espn-359": {
+"dark": true
+},
+"espn-360": {
+"dark": true
+},
+"espn-363": {
+"dark": false
+},
+"espn-364": {
+"dark": true
+},
+"espn-365": {
+"dark": true
+},
+"espn-366": {
+"dark": false
+},
+"espn-367": {
+"dark": false
+},
+"espn-371": {
+"dark": false
+},
+"espn-372": {
+"dark": false
+},
+"espn-374": {
+"dark": true
+},
+"espn-376": {
+"dark": true
+},
+"espn-377": {
+"dark": false
+},
+"espn-378": {
+"dark": false
+},
+"espn-379": {
+"dark": true
+},
+"espn-380": {
+"dark": false
+},
+"espn-385": {
+"dark": false
+},
+"espn-386": {
+"dark": true
+},
+"espn-387": {
+"dark": false
+},
+"espn-388": {
+"dark": true
+},
+"espn-391": {
+"dark": false
+},
+"espn-393": {
+"dark": false
+},
+"espn-394": {
+"dark": false
+},
+"espn-395": {
+"dark": false
+},
+"espn-396": {
+"dark": false
+},
+"espn-398": {
+"dark": false
+},
+"espn-399": {
+"dark": false
+},
+"espn-400": {
+"dark": true
+},
+"espn-401": {
+"dark": false
+},
+"espn-405": {
+"dark": false
+},
+"espn-407": {
+"dark": false
+},
+"espn-408": {
+"dark": false
+},
+"espn-410": {
+"dark": false
+},
+"espn-412": {
+"dark": false
+},
+"espn-413": {
+"dark": true
+},
+"espn-415": {
+"dark": false
+},
+"espn-416": {
+"dark": true
+},
+"espn-418": {
+"dark": false
+},
+"espn-420": {
+"dark": false
+},
+"espn-421": {
+"dark": false
+},
+"espn-422": {
+"dark": false
+},
+"espn-423": {
+"dark": false
+},
+"espn-425": {
+"dark": true
+},
+"espn-426": {
+"dark": true
+},
+"espn-427": {
+"dark": false
+},
+"espn-428": {
+"dark": true
+},
+"espn-429": {
+"dark": true
+},
+"espn-432": {
+"dark": false
+},
+"espn-437": {
+"dark": false
+},
+"espn-438": {
+"dark": false
+},
+"espn-441": {
+"dark": false
+},
+"espn-442": {
+"dark": false
+},
+"espn-443": {
+"dark": true
+},
+"espn-445": {
+"dark": true
+},
+"espn-449": {
+"dark": false
+},
+"espn-450": {
+"dark": false
+},
+"espn-452": {
+"dark": false
+},
+"espn-453": {
+"dark": false
+},
+"espn-455": {
+"dark": false
+},
+"espn-458": {
+"dark": false
+},
+"espn-459": {
+"dark": false
+},
+"espn-460": {
+"dark": false
+},
+"espn-462": {
+"dark": true
+},
+"espn-463": {
+"dark": true
+},
+"espn-466": {
+"dark": false
+},
+"espn-62": {
+"dark": true
+},
+"espn-63": {
+"dark": true
+},
+"espn-69": {
+"dark": false
+},
+"espn-71": {
+"dark": false
+},
+"espn-73": {
+"dark": false
+},
+"espn-74": {
+"dark": false
+},
+"espn-80": {
+"dark": false
+},
+"espn-832": {
+"dark": false
+},
+"espn-84": {
+"dark": true
+},
+"espn-844": {
+"dark": false
+},
+"espn-850": {
+"dark": false
+},
+"espn-926": {
+"dark": false
+},
+"espn-932": {
+"dark": false
+},
+"espn-98": {
+"dark": true
+},
+"florida-atlantic-owls": {
+"dark": false
+},
+"florida-gators": {
+"dark": true
+},
+"florida-state-seminoles": {
+"dark": false
+},
+"georgia-bulldogs": {
+"dark": false
+},
+"georgia-southern-eagles": {
+"dark": true
+},
+"georgia-state-panthers": {
+"dark": true
+},
+"georgia-tech-yellow-jackets": {
+"dark": true
+},
+"hawaii-rainbow-warriors": {
+"dark": false
+},
+"houston-cougars": {
+"dark": false
+},
+"illinois-fighting-illini": {
+"dark": true
+},
+"indiana-hoosiers": {
+"dark": true
+},
+"iowa-hawkeyes": {
+"dark": true
+},
+"james-madison-dukes": {
+"dark": false
+},
+"kansas-jayhawks": {
+"dark": true
+},
+"kansas-state-wildcats": {
+"dark": true
+},
+"kentucky-wildcats": {
+"dark": true
+},
+"long-beach-state-beach": {
+"dark": true
+},
+"louisiana-ragin-cajuns": {
+"dark": false
+},
+"louisville-cardinals": {
+"dark": false
+},
+"lsu-tigers": {
+"dark": true
+},
+"marshall-thundering-herd": {
+"dark": true
+},
+"maryland-terrapins": {
+"dark": true
+},
+"memphis-tigers": {
+"dark": false
+},
+"miami-hurricanes": {
+"dark": false
+},
+"michigan-state-spartans": {
+"dark": true
+},
+"michigan-wolverines": {
+"dark": true
+},
+"minnesota-golden-gophers": {
+"dark": false
+},
+"mississippi-state-bulldogs": {
+"dark": true
+},
+"missouri-tigers": {
+"dark": false
+},
+"nc-state-wolfpack": {
+"dark": false
+},
+"nebraska-cornhuskers": {
+"dark": false
+},
+"north-carolina-tar-heels": {
+"dark": true
+},
+"northwestern-wildcats": {
+"dark": true
+},
+"notre-dame-fighting-irish": {
+"dark": true
+},
+"ohio-state-buckeyes": {
+"dark": true
+},
+"oklahoma-sooners": {
+"dark": true
+},
+"oklahoma-state-cowboys": {
+"dark": true
+},
+"old-dominion-monarchs": {
+"dark": true
+},
+"ole-miss-rebels": {
+"dark": true
+},
+"oregon-ducks": {
+"dark": true
+},
+"penn-state-nittany-lions": {
+"dark": true
+},
+"pittsburgh-panthers": {
+"dark": true
+},
+"purdue-boilermakers": {
+"dark": true
+},
+"rice-owls": {
+"dark": true
+},
+"rutgers-scarlet-knights": {
+"dark": true
+},
+"south-alabama-jaguars": {
+"dark": false
+},
+"south-carolina-gamecocks": {
+"dark": true
+},
+"south-florida-bulls": {
+"dark": false
+},
+"southern-miss-golden-eagles": {
+"dark": true
+},
+"stanford-cardinal": {
+"dark": true
+},
+"tcu-horned-frogs": {
+"dark": true
+},
+"tennessee-volunteers": {
+"dark": true
+},
+"texas-aandm-aggies": {
+"dark": true
+},
+"texas-longhorns": {
+"dark": true
+},
+"texas-state-bobcats": {
+"dark": false
+},
+"texas-tech-red-raiders": {
+"dark": true
+},
+"troy-trojans": {
+"dark": true
+},
+"tulane-green-wave": {
+"dark": false
+},
+"uab-blazers": {
+"dark": true
+},
+"uc-davis-aggies": {
+"dark": true
+},
+"uc-irvine-anteaters": {
+"dark": false
+},
+"uc-riverside-highlanders": {
+"dark": true
+},
+"uc-san-diego-tritons": {
+"dark": false
+},
+"uc-santa-barbara-gauchos": {
+"dark": false
+},
+"ucf-knights": {
+"dark": false
+},
+"ucla-bruins": {
+"dark": true
+},
+"ul-monroe-warhawks": {
+"dark": true
+},
+"usc-trojans": {
+"dark": false
+},
+"utah-utes": {
+"dark": true
+},
+"utsa-roadrunners": {
+"dark": true
+},
+"vanderbilt-commodores": {
+"dark": true
+},
+"virginia-cavaliers": {
+"dark": true
+},
+"virginia-tech-hokies": {
+"dark": true
+},
+"wake-forest-demon-deacons": {
+"dark": true
+},
+"washington-huskies": {
+"dark": false
+},
+"west-virginia-mountaineers": {
+"dark": true
+},
+"wichita-state-shockers": {
+"dark": true
+}
 }
