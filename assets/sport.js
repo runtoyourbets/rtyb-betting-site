@@ -745,14 +745,15 @@
   }
   // past: a slate before today (a week before this week). Matchups gates Game and 2nd Half for a
   // guest on past slates only (Chris, Dec 3): config "actions" games-segment reads data-past.
-  function gmSegBar(k, h2, past) {
+  function gmSegBar(k, h2, past, fb) {
     // the period family's card covers its first segments together (MLB: 1st inning and First 5), then Game,
     // then (spread sports, a past slate) the 2nd Half
     var segs = (periodFamily() ? [{ key: D.segments[0].key, label: D.sportType === 'baseball' ? '1st Inning & First 5' : D.segments[0].label }] : D.segments)
       .concat(gameSegOn() ? [{ key: 'game', label: 'Game' }] : []).concat(h2 ? [{ key: '2h', label: '2nd Half' }] : []);
     if (segs.length < 2) return '';
     return '<div class="gm-stick" id="gmStick"><div class="sport-seg-row"><div class="seg-toggle" id="pageSeg"' + (past ? ' data-past' : '') + '>' + segs.map(function(s) {
-      return '<button class="seg-btn" data-seg="' + s.key + '" aria-pressed="' + (s.key === k) + '">' + esc(segName(s)) + '</button>';
+      // fb: some cards show full-game odds in the segment's place: the Game pill's gold outline (Chris, Dec 7)
+      return '<button class="seg-btn' + (fb && s.key === 'game' ? ' seg-fb' : '') + '" data-seg="' + s.key + '" aria-pressed="' + (s.key === k) + '">' + esc(segName(s)) + '</button>';
     }).join('') + '</div>' + confSel() + '</div></div>';
   }
   function renderGames() {
@@ -780,8 +781,17 @@
       // 2nd Half: the slate's finished games before today with a halftime line
       var h2 = h2SegOn() && games.some(function(g) { return h2Past(g, lined(g, '2h')); });
       if (k === '2h' && !h2) k = 'game';
+      // no card on the slate has a line in the segment yet, but some have the full
+      // game's: the page is the Game pill, so the pill says what the odds are (Chris, Dec 7)
+      var autoGame = null, mine = games.filter(confGame);
+      if (k !== 'game' && k !== '2h' && gameSegOn() && mine.length && !mine.some(function(g) { return lined(g, k); })
+          && mine.some(function(g) { return g.state !== 'final' && segLined(g, 'game'); })) {
+        autoGame = seg(k).label; k = 'game';
+      }
       games = games.filter(function(g) { return (k === '2h' ? h2Past(g, lined(g, '2h')) : g.state === 'pre' || lined(g, k)) && confGame(g); });
-      var html = (weeks ? weekBar(weeks, cur, thisWeek) : dateBar(cur, dates, true)) + gmSegBar(k, h2, weeks ? keys.indexOf(cur) < keys.indexOf(thisWeek) : cur < todayET()) + resultsBox(games, k, title);
+      var fbUsed = k !== 'game' && k !== '2h' && games.some(function(g) { return cardFallback(g, k) === 'game'; });
+      var html = (weeks ? weekBar(weeks, cur, thisWeek) : dateBar(cur, dates, true)) + gmSegBar(k, h2, weeks ? keys.indexOf(cur) < keys.indexOf(thisWeek) : cur < todayET(), fbUsed) +
+        (autoGame ? '<p class="odds-note odds-fb-note">No ' + esc(autoGame) + ' lines posted yet, so these are the full-game odds.</p>' : '') + resultsBox(games, k, title);
       if (!games.length) {
         if (weeks) WEEK_ORDER = keys;
         html += weeks ? noGamesCard(cur, keys.filter(function(x) { return weekGames(x).length; }), function(x) { return weeks[keys.indexOf(x)].label; }, true, weekGames(cur).length > 0)
@@ -4723,10 +4733,13 @@
   // Books picker (onBooks: after a change)
   // past: a slate before today (a week before this week); Odds, like Matchups, gates Game and
   // 2nd Half for a guest on past slates only (Chris, Dec 3; config "actions" games-segment)
-  function oddsSegBar(k, h2, past) {
+  // fb: some games on the slate show full-game odds in the segment's place (the
+  // fallback): the Game pill gets the gold outline, like their GAME chips (Chris, Dec 7)
+  function oddsSegBar(k, h2, past, fb) {
     var segs = D.segments.concat([{ key: 'game', label: 'Game' }]).concat(h2 ? [{ key: '2h', label: '2nd Half' }] : []);
     return '<div class="seg-toggle" id="pageSeg"' + (past ? ' data-past' : '') + '>' + segs.map(function(s) {
-      return '<button class="seg-btn" data-seg="' + s.key + '" aria-pressed="' + (s.key === k) + '">' + esc(segName(s)) + '</button>';
+      return '<button class="seg-btn' + (fb && s.key === 'game' ? ' seg-fb' : '') + '" data-seg="' + s.key + '" aria-pressed="' + (s.key === k) + '"' +
+        (fb && s.key === 'game' ? ' title="Some games show full-game odds: no ' + esc(segName(seg(k) || { label: '' })) + ' lines yet"' : '') + '>' + esc(segName(s)) + '</button>';
     }).join('') + '</div>';
   }
   function renderOdds(one) {
@@ -4901,6 +4914,16 @@
         // fills every future day and week; lines fill in as books post them)
         var h2 = !periodFamily() && games.some(function(g) { return h2Past(g, g.half); });
         if (k === '2h' && !h2) k = 'game', ms = markets(k);
+        // no game on the slate has a line in the segment yet, but some have the
+        // full game's: the page is the Game pill, so the pill says what the odds are (Chris, Dec 7)
+        var autoGame = null;
+        if (k !== 'game' && k !== '2h') {
+          var segBooks = function(g, x) { var b = (gsrc(g, x).books || {})[x] || {}; return Object.keys(b).some(function(m) { return b[m] && Object.keys(b[m]).length; }); };
+          var mine = one ? games.filter(function(g) { return g.away === one.away && g.home === one.home; }) : games;
+          if (mine.length && !mine.some(function(g) { return segBooks(g, k); }) && mine.some(function(g) { return g.state !== 'final' && segBooks(g, 'game'); })) {
+            autoGame = segName(seg(k)); k = 'game'; ms = markets(k);
+          }
+        }
         if (k === '2h') games = games.filter(function(g) { return h2Past(g, g.half); });
         else games = games.filter(function(g) { var s = (gsrc(g, k).books || {})[k] || {}; return g.state === 'pre' || Object.keys(s).some(function(m) { return s[m] && Object.keys(s[m]).length; }); });
         if (one) games = games.filter(function(g) { return g.away === one.away && g.home === one.home; });
@@ -4919,7 +4942,7 @@
         var fbUsed = mk && k !== 'game' && k !== '2h' && games.some(function(g) { return eff(g, k, m).fb === 'game'; });
         var cols = games.length ? columns(games, k, m) : [];
         var html = one ? '' : weeks ? weekBar(weeks, cur, thisWeek) : dateBar(cur, dates, true);
-        html += '<div class="ob-stick" id="obStick"><div class="sport-seg-row odds-controls">' + oddsSegBar(k, h2, !one && (weeks ? wkIdx(cur) < wkIdx(thisWeek) : cur < todayET())) +
+        html += '<div class="ob-stick" id="obStick"><div class="sport-seg-row odds-controls">' + oddsSegBar(k, h2, !one && (weeks ? wkIdx(cur) < wkIdx(thisWeek) : cur < todayET()), fbUsed) +
           '<div class="seg-toggle" id="oddsMkt">' + ms.map(function(x) {
             return '<button class="seg-btn" data-mkt="' + x[1] + '" aria-pressed="' + (x[1] === MKT_CUR) + '">' + esc(pillLabel(x)) + '</button>';
           }).join('') + '</div>' + (m === 'tt' ? '<div class="seg-toggle" id="ttOu" role="group" aria-label="Over or Under">' + ['over', 'under'].map(function(x) {
@@ -4927,6 +4950,7 @@
           }).join('') + '</div>' : '') + (one ? '' : confSel()) + booksBtn(picker, sources) + '</div></div>';
         var first = slate()[0];
         var segWord = k === 'game' ? 'Game' : k === '2h' ? '2nd Half' : seg(k).label;
+        if (autoGame) html += '<p class="odds-note odds-fb-note">No ' + esc(autoGame) + ' lines posted yet' + (one ? ' for this game' : '') + ', so these are the full-game odds.</p>';
         if (!games.length && one) html += '<p class="tp-none">No ' + esc(segWord) + ' lines for this game.</p>';
         else if (!games.length) {
           var days = dates.filter(function(d) { return O.days[d]; }), sched = slate().some(function(d) { return O.days[d]; });
