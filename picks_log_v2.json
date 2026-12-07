@@ -10415,6 +10415,51 @@
    ],
    "tier": "A"
   },
+  "nfl|401873109|1q|total|hi": {
+   "against": 0,
+   "agree": 3,
+   "align": "Aligned",
+   "away": "min",
+   "date": "2026-12-10",
+   "evidence": [
+    "E5",
+    "E4",
+    "E4"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401873109",
+   "home": "ne",
+   "id": "nfl|401873109|1q|total|hi",
+   "line": 7.5,
+   "lines": [
+    "League: Over: home underdog games 54% (40-34) +5.49u",
+    "MIN 1Q total, 4 straight O",
+    "NE 1Q total, 4 straight O"
+   ],
+   "mkt": "total",
+   "net": 4,
+   "other": null,
+   "pick": "1Q Over 7.5",
+   "posted": "2026-12-07T02:23Z",
+   "price": 110,
+   "says": [
+    "League trend: home underdog games have gone Over, 40-34 (54%) this season.",
+    "MIN has gone Over in 4 straight 1st quarters.",
+    "NE has gone Over in 4 straight 1st quarters."
+   ],
+   "seg": "1q",
+   "sel": "hi",
+   "sport": "nfl",
+   "start": "2026-12-11T01:15Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Plus",
+    "Rider"
+   ],
+   "tier": "B"
+  },
   "nhl|2026020436|game|total|lo": {
    "against": 1,
    "agree": 5,
