@@ -3546,6 +3546,12 @@
    "agree": 5,
    "align": "Aligned",
    "away": "lac",
+   "close": {
+    "line": 1.5,
+    "price": -105
+   },
+   "clv": -0.0291,
+   "clv_line": 1.0,
    "date": "2026-12-06",
    "evidence": [
     "E5",
@@ -3595,6 +3601,12 @@
    "agree": 7,
    "align": "Aligned",
    "away": "lal",
+   "close": {
+    "line": 0.5,
+    "price": -106
+   },
+   "clv": -0.0137,
+   "clv_line": -1.0,
    "date": "2026-12-06",
    "evidence": [
     "E5",
@@ -3649,6 +3661,11 @@
    "agree": 3,
    "align": "Mixed",
    "away": "lal",
+   "close": {
+    "line": null,
+    "price": 100
+   },
+   "clv": -0.0495,
    "date": "2026-12-06",
    "evidence": [
     "E5",
@@ -3693,6 +3710,12 @@
    "agree": 6,
    "align": "Aligned",
    "away": "lal",
+   "close": {
+    "line": 1.5,
+    "price": -104
+   },
+   "clv": -0.0024,
+   "clv_line": -4.0,
    "date": "2026-12-06",
    "evidence": [
     "E4",
@@ -14634,6 +14657,11 @@
    "agree": 3,
    "align": "Mixed",
    "away": "OTT",
+   "close": {
+    "line": null,
+    "price": 170
+   },
+   "clv": -0.007,
    "date": "2026-12-06",
    "evidence": [
     "E1",
@@ -14677,6 +14705,12 @@
    "agree": 4,
    "align": "Mixed",
    "away": "OTT",
+   "close": {
+    "line": 1.5,
+    "price": -238
+   },
+   "clv": 0.0026,
+   "clv_line": 0.0,
    "date": "2026-12-06",
    "evidence": [
     "E5",
@@ -14724,6 +14758,11 @@
    "agree": 5,
    "align": "Split",
    "away": "EDM",
+   "close": {
+    "line": null,
+    "price": -206
+   },
+   "clv": 0.0065,
    "date": "2026-12-06",
    "evidence": [
     "E5",
