@@ -85,6 +85,11 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   (Favorites-Underdogs ATS, Favorites-Underdogs ML, Over-Under, the champion's
   record), then the game log: Round, Score (winner bright, loser muted, every
   game "vs"), ML / Spread / O/U cells naming the segment's winner, no words).
+  Every heading carries the conference's name ("Big 12 Odds"); Leaders show
+  whoever leads (no game minimum). Postseason: the season pills on top, the
+  1st Half | Game | 2nd Half pills under the champion card; a tournament
+  game is "{name} Tournament - " or "{name} Championship - " (the Big 12 in
+  2024-25, conferences.TOURNEY_RE).
   Standings: no note under the table, the past seasons under it. Matchups and
   Odds cards carry the date ("Tue, Dec 15 · 7:00 PM ET"). College Football:
   the Power 4, no champion or Postseason (NO_TOURNEY). "Conference"

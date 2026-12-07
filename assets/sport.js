@@ -1146,9 +1146,9 @@
   // teams; the conference tournament is the page's Postseason block), All, or
   // Non-conference. Opens on Conference once a conference game is graded this
   // season, else All.
-  var CFP = app && app.getAttribute('data-conf') || '', CF_NAME = app && app.getAttribute('data-conf-name') || '', CF_MIN = 3, CF_SCOPE = null;
+  var CFP = app && app.getAttribute('data-conf') || '', CF_NAME = app && app.getAttribute('data-conf-name') || '', CF_MIN = 1, CF_SCOPE = null;   // Leaders: whoever leads now (Chris, Dec 7)
   function cfIn(s) { return !!D.teams[s] && D.teams[s].conference === CFP; }
-  function cfConfGame(g) { return cfIn(g.away) && cfIn(g.home) && !g.post && !/Tournament/.test(g.note || ''); }
+  function cfConfGame(g) { return cfIn(g.away) && cfIn(g.home) && !g.post && !/(Tournament|Championship) - /.test(g.note || ''); }
   function cfScopeTest(g) { return CF_SCOPE === 'conf' ? cfConfGame(g) : CF_SCOPE === 'non' ? !cfConfGame(g) : true; }
   function cfScopeBar() {
     var box = document.getElementById('cfScope');

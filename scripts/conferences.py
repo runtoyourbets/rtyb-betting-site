@@ -28,6 +28,7 @@ import icons
 import sports
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+TOURNEY_RE = re.compile(r'(Tournament|Championship) - ')   # a conference tournament game's note ("Big 12 Championship - Final", 2024-25)
 MIN_CONF = 3          # conference games before a team is ranked
 # per sport: (slug, short name, the teams file's conference name)
 LAUNCH = {
@@ -123,7 +124,7 @@ class Season:
         # conference games: two of its teams in the regular season (the conference
         # tournament is the Postseason block's; sport.js cfConfGame, the same rule)
         self.all = sorted(((d, g) for d, gs in games.items() for g in gs if g['away'] in mem and g['home'] in mem
-                           and not g.get('post') and 'Tournament' not in (g.get('note') or '')),
+                           and not g.get('post') and not TOURNEY_RE.search(g.get('note') or '')),
                           key=lambda x: (x[1].get('start') or '', x[0]))
         self.finals = [(d, g) for d, g in self.all if g.get('state') == 'final' and (g.get('res') or g.get('fr'))]
         self.k1 = sp['segments'][0]['key']
@@ -249,6 +250,7 @@ def conf_slug(name):
 
 
 def block(sec_id, title, body, more_href=None, more_text=''):
+    """A section; its heading carries the conference's name ("Big 12 Odds", Chris, Dec 7)."""
     links = f'<div class="fr-links">{front.more_link(more_href, more_text)}</div>' if more_href else ''
     return f'<section class="fr-sec cf-sec" id="{sec_id}"><div class="fr-head"><h2>{esc(title)}</h2></div>{body}{links}</section>'
 
@@ -264,7 +266,7 @@ def standings_block(sp, sport, conf, name, members, root):
     pills = ('<div class="seg-toggle cf-scope" id="cfScope" role="group" aria-label="Games">'
              + ''.join(f'<button class="seg-btn" type="button" data-cf-scope="{v}" aria-pressed="false">{lbl}</button>'
                        for v, lbl in (('conf', 'Conference'), ('all', 'All'), ('non', 'Non-conference'))) + '</div>')
-    return (f'<section class="fr-sec cf-sec" id="standings"><div class="fr-head"><h2>Standings</h2></div>{pills}'
+    return (f'<section class="fr-sec cf-sec" id="standings"><div class="fr-head"><h2>{esc(name)} Standings</h2></div>{pills}'
             f'<div id="sportApp" data-section="teams" data-conf="{esc(conf)}" data-conf-name="{esc(name)}"><ul class="cf-plain">{plain}</ul></div></section>')
 
 
@@ -281,7 +283,7 @@ def matchups_block(sp, sport, members, name, slug, today, now, root):
     pick = (conf or xs)[:MATCHUPS]
     body = (f'<div class="sl-cards cf-two-up">{"".join(front.slate_card(sport, d, g, today, now, root, show_sport=False, dated=True) for d, g in pick)}</div>'
             if pick else empty(f'No {name} games on the schedule yet.'))
-    return block('matchups', 'Next Conference Matchups' if conf else 'Next Matchups', body,
+    return block('matchups', f'{name} Next Conference Matchups' if conf else f'{name} Next Matchups', body,
                  f'{root}{sport.matchups}?conf={slug}', f'More {name} Matchups')
 
 
@@ -289,7 +291,7 @@ def odds_block(sp, sport, members, name, slug, today, now, root):
     xs = [(d, g) for d, g in future_games(sport, members, now) if front.game_lined(sport, g)][:ODDS_N]
     body = (f'<div class="sl-cards">{"".join(front.slate_card(sport, d, g, today, now, root, odds=True, show_sport=False, dated=True) for d, g in xs)}</div>'
             if xs else empty(f'No lines posted for {name} games yet.'))
-    return block('odds', 'Odds', body, f'{root}{sport.odds_page}?conf={slug}', f'More {name} Odds')
+    return block('odds', f'{name} Odds', body, f'{root}{sport.odds_page}?conf={slug}', f'More {name} Odds')
 
 
 def streaks_block(sp, sport, members, name, slug, now_utc, root):
@@ -297,7 +299,7 @@ def streaks_block(sp, sport, members, name, slug, now_utc, root):
           if x['game'][x['side']] in members][:CARDS]
     body = (f'<div class="sl-cards">{"".join(front.streak_ix_card(x, now_utc, root) for x in xs)}</div>' if xs
             else empty(f'No {name} streaks of {front.IX_STREAK_MIN} or more coming up.'))
-    return block('streaks', 'Streaks', body, f'{root}{sports.section_path(sp, "streaks").lstrip("/")}?conf={slug}', f'More {name} Streaks')
+    return block('streaks', f'{name} Streaks', body, f'{root}{sports.section_path(sp, "streaks").lstrip("/")}?conf={slug}', f'More {name} Streaks')
 
 
 _HOT = {}
@@ -336,7 +338,7 @@ def trends_block(sp, sport, members, name, slug, now_utc, root):
     got = conf_hot(sport, now_utc).get(slug) or {}
     picks = {sport.key: {'matchup': got.get('matchup') or [], 'team': got.get('team') or []}}
     body = front.hot3_pane({sport.key: sport}, picks, now_utc, root, False, league=[]) or empty(f'No {name} trends on the coming slate yet.')
-    return block('trends', 'Trends', body, f'{root}{sport.trends_page}?conf={slug}', f'More {name} Trends')
+    return block('trends', f'{name} Trends', body, f'{root}{sport.trends_page}?conf={slug}', f'More {name} Trends')
 
 
 def picks_block(sp, sport, members, name, now_utc, root):
@@ -353,14 +355,14 @@ def picks_block(sp, sport, members, name, now_utc, root):
         return ''
     cards = ''.join(picks_pages.card(sport, p, root, lead=picks_pages.row_lead(t, p)) for t, p in xs)
     picks_pages.save_bodies(picks_pages.ROOT)
-    return (f'<section class="fr-sec cf-sec" id="picks" data-pk-src="{root}picks/cards.json"><div class="fr-head"><h2>Picks</h2></div>'
+    return (f'<section class="fr-sec cf-sec" id="picks" data-pk-src="{root}picks/cards.json"><div class="fr-head"><h2>{esc(name)} Picks</h2></div>'
             f'<div class="tr-cards pk-cards">{cards}</div><div class="fr-links">{front.more_link(root + sports.picks_path(sp).lstrip("/"), f"More {esc(sport.label)} Picks")}</div></section>')
 
 
 def tourney_games(games, name):
     """Last season's conference tournament: the games whose note names it ("Big Ten Tournament - Final")."""
-    tag = f'{name} Tournament'
-    return sorted(((d, g) for d, gs in games.items() for g in gs if tag in (g.get('note') or '')),
+    tag = re.compile(re.escape(name) + r' (Tournament|Championship) - ')
+    return sorted(((d, g) for d, gs in games.items() for g in gs if tag.search(g.get('note') or '')),
                   key=lambda x: (x[1].get('start') or x[0]))
 
 
@@ -421,16 +423,13 @@ PS_JS = """<script>
 (function() {
   var box = document.getElementById('postseason');
   if (!box) return;
-  var cur = { season: null, seg: null };
-  function pick(kind) { var b = box.querySelector('[data-ps-' + kind + '][aria-pressed="true"]'); return b ? b.getAttribute('data-ps-' + kind) : null; }
   box.addEventListener('click', function(e) {
     var b = e.target.closest('[data-ps-seg], [data-ps-season]');
     if (!b) return;
-    var kind = b.hasAttribute('data-ps-seg') ? 'seg' : 'season';
-    box.querySelectorAll('[data-ps-' + kind + ']').forEach(function(x) { x.setAttribute('aria-pressed', String(x === b)); });
-    var season = pick('season'), seg = pick('seg');
-    box.querySelectorAll('[data-ps-in]').forEach(function(x) { x.hidden = x.getAttribute('data-ps-in') !== season; });
-    box.querySelectorAll('[data-ps-pane]').forEach(function(x) { x.hidden = x.getAttribute('data-ps-pane') !== seg; });
+    var kind = b.hasAttribute('data-ps-seg') ? 'seg' : 'season', v = b.getAttribute('data-ps-' + kind);
+    box.querySelectorAll('[data-ps-' + kind + ']').forEach(function(x) { x.setAttribute('aria-pressed', String(x.getAttribute('data-ps-' + kind) === v)); });
+    if (kind === 'season') box.querySelectorAll('[data-ps-in]').forEach(function(x) { x.hidden = x.getAttribute('data-ps-in') !== v; });
+    else box.querySelectorAll('[data-ps-pane]').forEach(function(x) { x.hidden = x.getAttribute('data-ps-pane') !== v; });
   });
 })();
 </script>"""
@@ -503,7 +502,7 @@ def tourney_html(sp, sport, doc, label, games, name, conf, segs, first, root):
         tag = {'1h': '1H', 'game': 'Game', '2h': '2H'}[k]
         rows = ''
         for d, g in reversed(xs):
-            rnd = re.sub(r'^.*Tournament - ', '', g.get('note') or '')
+            rnd = re.sub(r'^.*(Tournament|Championship) - ', '', g.get('note') or '')
             when = datetime.fromisoformat(d).strftime('%b %-d')
             aw = g['as'] > g['hs']
             r = S.seg(g, k) or {}
@@ -519,7 +518,7 @@ def tourney_html(sp, sport, doc, label, games, name, conf, segs, first, root):
                 '<th scope="col">Spread</th><th scope="col">O/U</th></tr>')
         cols = '<colgroup><col class="cf-c-r"><col class="cf-c-g"><col><col><col></colgroup>'
         panes += (f'<div data-ps-pane="{k}"{"" if k == first else " hidden"}><table class="cf-tbl cf-gl">{cols}<thead>{head}</thead><tbody>{rows}</tbody></table></div>')
-    return (champ + f'<div class="st-card cf-card"><div class="st-head"><h4>{esc(label)} {esc(name)} Tournament</h4></div>{panes}'
+    return (champ + '<!--ps-segs-->' + f'<div class="st-card cf-card"><div class="st-head"><h4>{esc(label)} {esc(name)} Tournament</h4></div>{panes}'
             '<p class="cf-note">Each cell: the team that won the segment (ML, at its price) and covered it (Spread, at its line); '
             'O/U warm for Over, purple for Under. Closing lines; every game at a neutral site.</p></div>')
 
@@ -534,10 +533,8 @@ def postseason_block(sp, sport, doc, name, conf, root):
     if sp['key'] in NO_TOURNEY:
         return ''
     past = past_seasons(sp, doc)
-    tag = f'{name} Tournament'
     S0 = Season(sp, doc.get('teams') or {}, {}, conf)
-    segs = [(k, lbl) for k, lbl in PS_SEGS
-            if any(S0.odds(g, k) for _, games in past for gs in games.values() for g in gs if tag in (g.get('note') or ''))]
+    segs = [(k, lbl) for k, lbl in PS_SEGS if any(S0.odds(g, k) for _, games in past for _, g in tourney_games(games, name))]
     if not segs:
         return ''
     first = segs[0][0]
@@ -550,8 +547,11 @@ def postseason_block(sp, sport, doc, name, conf, root):
         for i, (lbl, _) in enumerate(blocks)) + '</div>') if len(blocks) > 1 else ''
     seg_row = ('<div class="seg-toggle cf-ps-row" role="group" aria-label="Segment">' + ''.join(
         f'<button class="seg-btn" type="button" data-ps-seg="{k}" aria-pressed="{str(k == first).lower()}">{esc(lbl)}</button>' for k, lbl in segs) + '</div>')
-    body = ''.join(f'<div data-ps-in="{esc(lbl)}"{"" if i == 0 else " hidden"}>{h}</div>' for i, (lbl, h) in enumerate(blocks))
-    return block('postseason', 'Postseason', f'<div class="cf-ps-ctrl">{seg_row}{seasons_row}</div>{body}') + PS_JS
+    # the season pills on top; the segment pills under the champion card, over the game log (Chris, Dec 7)
+    body = ''.join(f'<div data-ps-in="{esc(lbl)}"{"" if i == 0 else " hidden"}>{h.replace("<!--ps-segs-->", f"<div class=\"cf-ps-ctrl\">{seg_row}</div>")}</div>'
+                   for i, (lbl, h) in enumerate(blocks))
+    top = f'<div class="cf-ps-ctrl">{seasons_row}</div>' if seasons_row else ''
+    return block('postseason', f'{name} Postseason', top + body) + PS_JS
 
 
 def conf_logo(slug, name, size, root):
@@ -632,7 +632,7 @@ def leader_rows(sp, teams, games, k, scope):
     out = {slug: {m: Rec() for m in ('ats', 'su', 'fav', 'dog', 'home', 'hsu', 'over')} for slug, _, _ in LAUNCH[sp['key']]}
     for gs in games.values():
         for g in gs:
-            if g.get('state') != 'final' or g.get('post') or 'Tournament' in (g.get('note') or ''):
+            if g.get('state') != 'final' or g.get('post') or TOURNEY_RE.search(g.get('note') or ''):
                 continue
             r, o = S.seg(g, k), S.odds(g, k)
             if not r:
