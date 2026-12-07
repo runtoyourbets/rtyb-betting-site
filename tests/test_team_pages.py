@@ -40,7 +40,9 @@ class HeaderTest(unittest.TestCase):
         a = {'slug': 'uk', 'code': 'UK', 'name': 'Kentucky Wildcats', 'location': 'Kentucky', 'conference': 'Southeastern Conference'}
         b = {'slug': 'duke', 'code': 'DUKE', 'name': 'Duke Blue Devils', 'location': 'Duke', 'conference': 'Atlantic Coast Conference'}
         body = build_site.team_picker(sp, a, [a, b])
-        self.assertLess(body.index('Southeastern Conference</p>'), body.index('All teams</p>'))
+        self.assertLess(body.index('Southeastern Conference'), body.index('All teams</p>'))
+        # the SEC has a conference page: its heading links there (Chris, Dec 7)
+        self.assertIn('href="__ROOT__/college-basketball/conferences/sec/">Southeastern Conference &rarr;</a></p>', body)
 
     def test_champion_title_only_for_the_title_winner_between_seasons(self):
         sp = sports.BY_KEY['mlb']

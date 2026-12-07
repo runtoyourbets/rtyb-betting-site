@@ -85,6 +85,11 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   log: winner bright, loser muted, every game "vs", spread / total / ML cells). "Conference"
   games leave out the conference tournament. Every More link opens the index
   page on the conference (?conf=slug; sport.js confSlug = conferences.conf_slug).
+  Linked from (Chris, Dec 7): the arena's Conferences row after Leaders, the
+  Teams index (tiles under Leaders; a section under the list on phones), and
+  every college team page (a chip next to the team picker, above Last Game:
+  logo, name, conference W-L; a conference without a page shows its name
+  only), plus the picker's conference heading.
 - Color rule (tokens in template.html):
   - Best price (Odds only) = soft green tint with a thin green outline
     (`--best-bg` + `--best`).

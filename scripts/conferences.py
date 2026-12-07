@@ -116,7 +116,10 @@ class Season:
         self.sp, self.teams, self.conf = sp, teams, conf
         self.members = sorted(s for s, t in teams.items() if t.get('conference') == conf)
         mem = set(self.members)
-        self.all = sorted(((d, g) for d, gs in games.items() for g in gs if g['away'] in mem and g['home'] in mem),
+        # conference games: two of its teams in the regular season (the conference
+        # tournament is the Postseason block's; sport.js cfConfGame, the same rule)
+        self.all = sorted(((d, g) for d, gs in games.items() for g in gs if g['away'] in mem and g['home'] in mem
+                           and not g.get('post') and 'Tournament' not in (g.get('note') or '')),
                           key=lambda x: (x[1].get('start') or '', x[0]))
         self.finals = [(d, g) for d, g in self.all if g.get('state') == 'final' and (g.get('res') or g.get('fr'))]
         self.k1 = sp['segments'][0]['key']
@@ -620,6 +623,78 @@ def index_page(sp, sport, doc, seasons, today, root):
                   + last + '</dl>'
                   + (f'<div class="cf-ix-mems" aria-hidden="true">{members}</div>' if members else '') + '</a>')
     return conf_nav(sp, None, root) + f'<div class="cf-ixs">{cards}</div>'
+
+
+# ------------------------------------------------- links from other pages
+# Chris, Dec 7: the sport's arena (a Conferences row after Leaders), the Teams
+# index (the same tiles under Leaders) and every team page (a chip next to the
+# team picker, above Last Game).
+_DOCS = {}
+
+
+def sport_doc(sp):
+    if sp['key'] not in _DOCS:
+        _DOCS[sp['key']] = read_json(os.path.join(ROOT, sp['slug'], 'data.json'), {}) or {}
+    return _DOCS[sp['key']]
+
+
+def launched(sp, conf):
+    """(slug, short name) when the conference has a page, else None."""
+    return next(((s, n) for s, n, c in LAUNCH.get(sp['key'], []) if c == conf), None)
+
+
+def tiles_html(sp, root, compact=False):
+    """A logo tile per conference page: logo, name and conference games played this season."""
+    if sp['key'] not in LAUNCH:
+        return ''
+    doc = sport_doc(sp)
+    tiles = ''
+    for slug, name, conf in LAUNCH[sp['key']]:
+        n = len(Season(sp, doc.get('teams') or {}, doc.get('games') or {}, conf).finals)
+        tiles += (f'<a class="st-card cf-tile" href="{root}{sp["slug"]}/conferences/{slug}/">{conf_logo(slug, name, 40, root)}'
+                  f'<span class="cf-tile-c"><span class="cf-tile-n">{esc(name)}</span>'
+                  f'<span class="cf-tile-s">{n} conference game{"" if n == 1 else "s"}</span></span></a>')
+    more = front.more_link(f'{root}{sp["slug"]}/conferences/', 'All conferences')
+    return f'<div class="cf-tiles{" cf-tiles-sm" if compact else ""}">{tiles}</div><div class="fr-links">{more}</div>'
+
+
+def hub_section(sp, root):
+    """The arena's Conferences row (after Leaders)."""
+    t = tiles_html(sp, root)
+    return f'<section class="fr-sec" id="conferences"><div class="fr-head"><h2>Conferences</h2></div>{t}</section>' if t else ''
+
+
+def teams_index_extra(sp, root):
+    """The Teams index: the tiles under Leaders on desktop (assets/sport.js tlLeaders takes
+    them from the template), a Conferences section under the list on phones."""
+    t, small = tiles_html(sp, root), tiles_html(sp, root, compact=True)
+    if not t:
+        return ''
+    return (f'<section class="fr-sec cf-tl-mob" id="conferences"><div class="fr-head"><h2>Conferences</h2></div>{t}</section>'
+            f'<template id="cfTilesSrc"><div class="cf-tl-side"><h2 class="tll-h">Conferences</h2>{small}</div></template>')
+
+
+def team_chip(sp, team, root):
+    """Next to a team page's picker: '[logo] Big 12 · 3-1 in conference', linked to the
+    conference page; a conference without a page shows its name alone."""
+    conf = team.get('conference')
+    if sp['key'] not in ('ncaab', 'ncaaf', 'ncaabase') or not conf:
+        return ''
+    hit = launched(sp, conf)
+    short = hit[1] if hit else re.sub(r' Conference$', '', conf)
+    doc = sport_doc(sp)
+    S = Season(sp, doc.get('teams') or {}, doc.get('games') or {}, conf)
+    w = l = 0
+    for _, g in S.finals:
+        if team['slug'] not in (g['away'], g['home']) or g.get('as') is None:
+            continue
+        won = (g['as'] > g['hs']) == (g['away'] == team['slug'])
+        w, l = w + won, l + (not won)
+    rec = f'<span class="cf-chip-r">{w}-{l} in conference</span>' if w + l else ''
+    if not hit:
+        return f'<span class="cf-team-chip">{esc(short)}{rec}</span>'
+    return (f'<a class="cf-team-chip" href="{root}{sp["slug"]}/conferences/{hit[0]}/">{conf_logo(hit[0], short, 20, root)}'
+            f'<span>{esc(short)}</span>{rec}<span aria-hidden="true">&rarr;</span></a>')
 
 
 def with_desc(page, desc):

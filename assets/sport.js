@@ -1135,8 +1135,10 @@
       return row(i, x.s, tlStreak(x.run, x.p.m) + ' <span class="tll-sub">' + esc(tpName(x.p)) + '</span>');
     }));
     if (!out) out = '<p class="tl-small">A team needs ' + LEAD_MIN + ' games to make a Leaders card.</p>';
+    // college Teams index: the conference pages' tiles under Leaders (conferences.teams_index_extra)
+    var cfSrc = !CFP && document.getElementById('cfTilesSrc');
     return '<aside class="tll"><h2 class="tll-h">' + esc(CFP ? CF_NAME || CFP.replace(/ Conference$/, '') : D.label) + ' Leaders</h2>' + out +
-      '<a class="fr-more tll-all" href="' + statsUrl() + '#leaders">All leaders &rarr;</a></aside>';
+      '<a class="fr-more tll-all" href="' + statsUrl() + '#leaders">All leaders &rarr;</a>' + (cfSrc ? cfSrc.innerHTML : '') + '</aside>';
   }
   // Conference pages (scripts/conferences.py, Chris, Dec 7): the Teams index
   // for one conference's teams (#sportApp data-conf), its games picked by the

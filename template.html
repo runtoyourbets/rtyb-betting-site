@@ -2913,6 +2913,25 @@ __THEME_HEAD__
   .cf-gl-g .cf-at { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
   .cf-gl-h { display: block; margin-top: 2px; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
   .cf-gl-g .tlogo, .cf-gl-g .team-badge { display: inline-flex; vertical-align: middle; }
+  /* links to the conference pages (Chris, Dec 7): the arena's row, the Teams index, team pages */
+  .cf-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+  .cf-tiles-sm { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .st-card.cf-tile { display: flex; flex-direction: row; align-items: center; gap: 12px; padding: 12px 14px; text-decoration: none; color: var(--text); }
+  .st-card.cf-tile:hover { border-color: var(--accent); }
+  .cf-tile-c { display: grid; gap: 2px; min-width: 0; }
+  .cf-tile-n { font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); color: var(--text); }
+  .cf-tile-s { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
+  .tp-top { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; }
+  .cf-team-chip { display: inline-flex; align-items: center; gap: 8px; margin: 6px 0 4px; padding: 6px 12px; border: 1px solid var(--card-border); border-radius: 999px; background: var(--panel);
+    font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-team); color: var(--text); text-decoration: none; }
+  a.cf-team-chip:hover { border-color: var(--accent); }
+  .cf-team-chip .cf-logo.cf-plate { padding: 1px; border-radius: 4px; }
+  .cf-chip-r { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
+  .tp-pick-h a { color: inherit; text-decoration: none; }
+  .tp-pick-h a:hover { text-decoration: underline; }
+  .tll .cf-tl-side { grid-column: 1 / -1; display: grid; gap: 8px; }
+  .tll .cf-tl-side .fr-links { margin: 0; }
+  @media (min-width: 1100px) { .cf-tl-mob { display: none; } }
   .cf-ixs { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
   .cf-ix { text-decoration: none; color: var(--text); }
   .cf-ix-n { margin: 0 0 8px; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
@@ -2989,7 +3008,8 @@ __THEME_HEAD__
     .fv-slate { grid-area: slate; } .fv-motd { grid-area: motd; } .fv-pair { grid-area: pair; } .fv-trends { grid-area: trends; }
     .fv-results { grid-area: results; } .fv-learn { grid-area: learn; }
     /* Chris, Nov 29: Slate, Big Numbers, Streaks to Watch, Hottest Trends, Yesterday's Results, Betting Guides */
-    .fv.fv-v2, .fv.fv-v2.fv-home { grid-template-rows: none; grid-template-areas: "slogan slogan" "hero hero" "yb yb" "slate slate" "bn bn" "pair pair" "trends trends" "picks picks" "leaders leaders" "results ad" "learn ad"; }
+    .fv.fv-v2, .fv.fv-v2.fv-home { grid-template-rows: none; grid-template-areas: "slogan slogan" "hero hero" "yb yb" "slate slate" "bn bn" "pair pair" "trends trends" "picks picks" "leaders leaders" "conf conf" "results ad" "learn ad"; }
+    .fv-conf { grid-area: conf; }
     .fv-leaders { grid-area: leaders; }   /* Leaders, above Yesterday's Results (Chris, Dec 2) */
     .fv-leaders .ld-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .fv-picks { grid-area: picks; }   /* Today's Picks, under Hottest Trends (Chris, Dec 2) */
@@ -3004,7 +3024,8 @@ __THEME_HEAD__
   @media (min-width: 900px) {
     .fr-pair { display: block; }
     .fr-pair .fr-line { display: inline; }
-    .fv.fv-v2.fv-home.fv-ybtop { grid-template-areas: "slogan hero" "slate slate" "bn bn" "pair pair" "trends trends" "picks picks" "leaders leaders" "results ad" "learn ad"; }
+    .fv.fv-v2.fv-home.fv-ybtop { grid-template-areas: "slogan hero" "slate slate" "bn bn" "pair pair" "trends trends" "picks picks" "leaders leaders" "conf conf" "results ad" "learn ad"; }
+    .fv-conf { grid-area: conf; }
     .fv-ybtop .fv-hero { align-self: end; }
   }
   .fr-b1 { color: var(--accent); }

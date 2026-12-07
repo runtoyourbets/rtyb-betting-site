@@ -724,7 +724,10 @@ def team_picker(sport, team, teams):
     body = ''
     if college and team.get('conference'):
         conf = [t for t in teams if t.get('conference') == team['conference']]
-        body += f'<p class="tp-pick-h">{esc(team["conference"])}</p>{links(conf)}<p class="tp-pick-h">All teams</p>'
+        hit = conferences.launched(sport, team['conference'])
+        head = (f'<a href="__ROOT__/{sport["slug"]}/conferences/{hit[0]}/">{esc(team["conference"])} &rarr;</a>' if hit
+                else esc(team['conference']))   # a conference page: the heading links to it (Chris, Dec 7)
+        body += f'<p class="tp-pick-h">{head}</p>{links(conf)}<p class="tp-pick-h">All teams</p>'
     body += links(teams)
     return (f'<details class="tp-pick"><summary>{badge_html(team, 24, sport["key"])}{label(team)}<span class="tp-pick-caret" aria-hidden="true">&#9662;</span></summary>'
             f'<div class="tp-pick-menu"><a class="tp-pick-all" href="__ROOT__/{sport["slug"]}/teams/">All {esc(sport["label"])} teams &rarr;</a>{body}</div></details>')
@@ -830,7 +833,10 @@ def team_detail_html(sport, team, teams=None):
     state = 'off' if st['layout'] == 'off' else 'early' if st['key'] == 'early' else ''
     attrs = (f' data-team="{esc(key)}" data-season="{state}" data-season-year="{esc(str((doc or {}).get("seasonLabel") or ""))}"'
              f' data-opening="{esc(st.get("opening") or "")}"')
-    return (team_picker(sport, team, teams or [team]) + f'<div id="tmBody"{attrs}>{html}</div>'
+    # the conference chip next to the picker, above Last Game (Chris, Dec 7)
+    chip = conferences.team_chip(sport, team, '__ROOT__/')
+    top = f'<div class="tp-top">{team_picker(sport, team, teams or [team])}{chip}</div>' if chip else team_picker(sport, team, teams or [team])
+    return (top + f'<div id="tmBody"{attrs}>{html}</div>'
             + f'<script src="__ROOT__/assets/team_trends.js?v={h2h.script_version()}" defer></script>'
             + f'<script src="__ROOT__/assets/matchup.js?v={h2h.script_version()}" defer></script>')
 
@@ -1294,7 +1300,7 @@ def build_other_sports(template):
                 body = teams_index_html(sp, teams)
                 if sport_has_data(sp['key']):
                     # assets/sport.js swaps the plain list for record cards
-                    body = f'<div id="sportApp" data-section="teams">{body}</div>'
+                    body = f'<div id="sportApp" data-section="teams">{body}</div>' + conferences.teams_index_extra(sp, '__ROOT__/')
                 html = render_page(template, 'sport', '', meta=meta, sport=sp, sport_body=body)
             elif section != 'teams' and sport_has_data(sp['key']):
                 meta['desc'] = SECTION_DESC[section].format(

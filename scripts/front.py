@@ -2390,6 +2390,14 @@ def hub_hero(S, st, pv, now_utc, root=''):
     return (next_games(st) if st and st['layout'] == 'no_games' else '') + (best_hero(S, d, True) if d else '')
 
 
+def conf_row(S, root, hub):
+    """A college hub's Conferences row (scripts/conferences.py), after Leaders."""
+    if not hub or not S:
+        return ''
+    import conferences
+    return conferences.hub_section(next(iter(S.values())).sp, root)
+
+
 def sections(S, now_utc, root='', hub=False, learn=''):
     """The front page, home and every hub (a hub: that sport only), six
     slots in this order on phones; desktop places them by grid area
@@ -2453,5 +2461,6 @@ def sections(S, now_utc, root='', hub=False, learn=''):
             + box('fv-trends', hottest_trends(S, now_utc, root, hub, early=bool(st) and st['key'] == 'early'))
             + box('fv-picks', picks_row(S, now_utc, root, hub))   # Today's Picks (Chris, Dec 2)
             + box('fv-leaders', leaders(S, root, hub))   # Leaders, above Yesterday's Results (Chris, Dec 2)
+            + box('fv-conf', conf_row(S, root, hub))   # college: the conference pages (Chris, Dec 7)
             + box('fv-results', yesterdays_results(S, res_day, root, hub, week=res_week)) + box('fv-learn', learn) + (f'<div class="fv-ad">{ad}</div>' if ad else '')
             + f'</div>{FRONT_JS}')
