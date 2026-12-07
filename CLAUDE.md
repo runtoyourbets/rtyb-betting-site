@@ -21,6 +21,12 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   Matchups cards); no line at all reads "Lines soon", never blank cells. A
   slate where no game has a first-segment line opens on the Game pill; a
   mixed slate outlines the Game pill in gold.
+- Team pages (Chris, Dec 7): Game Log has Results | Upcoming (the team's
+  games still to play: its side at the best price once posted, the GAME
+  fallback, "Lines soon"; a muted line for a rematch, a conference game, a
+  back-to-back). The season pills sit under each section's header (Season
+  Markets, Game Log, Situational Results, Lines & Results), each section
+  switching on its own (build_site.season_sections, assets/matchup.js).
 - 3-way ML exists for NHL only (no 3-way tab, record or data anywhere else,
   including MLB's F5).
   Weekly: NFL, NCAAF (date bars, calendars and day records become weeks).

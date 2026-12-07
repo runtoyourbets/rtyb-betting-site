@@ -1460,7 +1460,7 @@
   };
   // the team pages' renderer (scripts/team_render.js) builds on these: one set of components, no copies
   API.internals = { labelText: labelText, matchupTrends: matchupTrends, ttOf: ttOf, ttHelpers: ttHelpers, lineAbbr: lineAbbr, minEdge: minEdge, bet: bet, agg: agg, teamFinals: teamFinals, recordHtml: recordHtml, unitsHtml: unitsHtml, teamChip: teamChip, pillTeam: pillTeam,
-    heatCls: heatCls, stkWhat: stkWhat, oddsGame: oddsGame, ogBlock: ogBlock, sideVal: sideVal, lineTxt: lineTxt, oddsCell: oddsCell, bestBook: bestBook,
+    heatCls: heatCls, stkWhat: stkWhat, oddsGame: oddsGame, ogBlock: ogBlock, ogLined: ogLined, sideVal: sideVal, lineTxt: lineTxt, oddsCell: oddsCell, bestBook: bestBook,
     bookLogo: bookLogo, resultCell: resultCell, marketCell: marketCell, logMarkets: logMarkets, colName: colName, starterRows: starterRows,
     starterOf: starterOf, pctTxt: pctTxt, ordinal: ordinal, leagueRank: leagueRank, scoring: scoring, num1: num1, sgn1: sgn1, signed: signed,
     priceTxt: priceTxt, SIDES: SIDES, neutral: neutral, segPeriods: segPeriods, flipRes: flipRes, mdy: mdy, nextGame: nextGame, COLLEGE: COLLEGE,

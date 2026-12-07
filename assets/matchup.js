@@ -7,6 +7,7 @@
  */
 (function() {
   'use strict';
+  var SEASONS = {};   // a past season's file, fetched once (the team pages' season pills)
   function wire(doc) {
     doc.addEventListener('click', function(e) {
       // a price cell: open (or close) every book on that market, one at a time per pane
@@ -47,6 +48,34 @@
         });
         if (left > 0) mo.textContent = 'More';
         else mo.remove();
+        return;
+      }
+      // the team page's season pills, one row under each section's header (Chris,
+      // Dec 7): this season is in the page; a past one comes from its own small
+      // file (season-{season}.html, fetched once), and only that section's body changes
+      var tb = e.target.closest && e.target.closest('[data-tps-file]');
+      if (tb && !e.defaultPrevented) {
+        var tbar = tb.parentNode, tsec = tbar.closest('.mx-sec'), sid = tbar.getAttribute('data-tps');
+        var tnow = tsec && tsec.querySelector('[data-tps-body="this"]'), tpast = tsec && tsec.querySelector('[data-tps-body="past"]');
+        if (!tnow || !tpast) return;
+        tbar.querySelectorAll('[data-tps-file]').forEach(function(x) { x.setAttribute('aria-pressed', String(x === tb)); });
+        var tfile = tb.getAttribute('data-tps-file'), tlabel = tb.textContent;
+        if (!tfile) { tnow.hidden = false; tpast.hidden = true; return; }
+        tnow.hidden = true; tpast.hidden = false;
+        if (tpast.getAttribute('data-file') === tfile) return;
+        tpast.setAttribute('data-file', tfile);
+        tpast.innerHTML = '<p class="mx-none">Loading ' + tlabel + '&hellip;</p>';
+        SEASONS[tfile] = SEASONS[tfile] || fetch(tfile).then(function(r) { return r.ok ? r.text() : ''; });
+        SEASONS[tfile].then(function(h) {
+          if (tpast.getAttribute('data-file') !== tfile) return;
+          var tmp = doc.createElement('div');
+          tmp.innerHTML = h || '';
+          var src = tmp.querySelector('#' + sid);
+          if (!src) { tpast.innerHTML = '<p class="mx-none">Not tracked in ' + tlabel + '.</p>'; return; }
+          var hd = src.querySelector('.mx-head');
+          if (hd) hd.remove();
+          tpast.innerHTML = src.innerHTML;
+        }).catch(function() { delete SEASONS[tfile]; tpast.removeAttribute('data-file'); tpast.innerHTML = '<p class="mx-none">Couldn&rsquo;t load ' + tlabel + '. Try again.</p>'; });
         return;
       }
       // the team page's season picker (Dec 6): this season is in the page; a

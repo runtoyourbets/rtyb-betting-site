@@ -112,8 +112,8 @@ class TeamTrendsPlacementTest(TeamPageTest):
         streaks = streaks[:streaks.index('</section>')]
         self.assertIn('<h3 class="mx-h3">Team Trends</h3>', streaks)
         self.assertNotIn('Lines &amp; Results', streaks)
-        self.assertGreater(html.index('id="tp-lines"'), html.index('id="mx-sit"') if 'id="mx-sit"' in html else 0)
-        self.assertEqual(html.rindex('</section>'), html.index('id="tp-lines"') + html[html.index('id="tp-lines"'):].index('</section>'))
+        self.assertGreater(html.index('id="mx-lines"'), html.index('id="mx-sit"') if 'id="mx-sit"' in html else 0)
+        self.assertEqual(html.rindex('</section>'), html.index('id="mx-lines"') + html[html.index('id="mx-lines"'):].index('</section>'))
 
 
 @unittest.skipUnless(shutil.which('node'), 'node is not installed')
@@ -129,3 +129,41 @@ class GameLogScoreMlTest(TeamPageTest):
         self.assertIn('<th scope="col">Score</th><th scope="col" class="mx-mlc">ML</th>', log)
         self.assertIn('<td class="mx-lc mx-mlc res-win"><span class="nw">-150</span></td>', log)   # BOS won the 1Q at -150
         self.assertIn('<span class="mx-px mx-px-m nw">-150</span>', log)
+
+
+@unittest.skipUnless(shutil.which('node'), 'node is not installed')
+class UpcomingTest(unittest.TestCase):
+    """Game Log's Upcoming (Chris, Dec 7): games still to play, the rematch, 'Lines soon'."""
+
+    def test_upcoming_toggle_rematch_and_lines_soon(self):
+        res = {'1q': {'sc': [30, 20], 'su': 'W'}}
+        games = {'2026-11-20': [fin('1', '2026-11-20', 'bos', 'sac', res)],
+                 '2026-12-01': [{'id': '2', 'away': 'sac', 'home': 'bos', 'state': 'pre', 'start': '2026-12-02T00:30:00Z'}]}
+        html = run(f'process.stdout.write(JSON.stringify(T.page({json.dumps(ctx(games))}, "bos")));')
+        self.assertIn('data-v="upcoming"', html)
+        self.assertIn('Upcoming (1)', html)
+        self.assertIn('2nd meeting', html)          # the earlier meeting this season
+        self.assertIn('Lines soon', html)           # no odds file for the day
+        self.assertIn('data-mx-pane="tlv:results"', html)
+
+    def test_no_upcoming_no_toggle(self):
+        res = {'1q': {'sc': [30, 20], 'su': 'W'}}
+        html = run(f'process.stdout.write(JSON.stringify(T.page({json.dumps(ctx({"2026-11-20": [fin("1", "2026-11-20", "bos", "sac", res)]}))}, "bos")));')
+        self.assertNotIn('data-v="upcoming"', html)
+
+
+class SeasonPillsTest(unittest.TestCase):
+    """The season pills sit under each section's header (Chris, Dec 7), not one bar on top."""
+
+    def test_each_section_gets_its_own_row(self):
+        import sys
+        sys.path.insert(0, os.path.join(ROOT, 'scripts'))
+        import build_site
+        html = ('<section class="mx-sec" id="mx-markets" data-mx-sec="Markets"><div class="mx-head"><h2 class="mx-title">Season Markets</h2></div><p>m</p></section>'
+                '<section class="mx-sec" id="tp-streaks"><p>s</p></section>'
+                '<section class="mx-sec" id="mx-log" data-mx-sec="Game Log"><div class="mx-head"><h2 class="mx-title">Game Log</h2></div><p>l</p></section>')
+        out = build_site.season_sections(html, '2026-27', [('last', '2025-26', 'season-2026.html')])
+        self.assertEqual(out.count('data-tps="'), 2)                       # Streaks has no past season
+        self.assertIn('</h2></div><div class="seg-toggle mx-pills tp-seasons"', out)
+        self.assertIn('data-tps-file="season-2026.html"', out)
+        self.assertEqual(out.count('<div data-tps-body="past" hidden></div></section>'), 2)

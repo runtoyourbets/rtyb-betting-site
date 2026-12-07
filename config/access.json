@@ -648,7 +648,7 @@
       }
     },
     "season-premium": {
-      "_about": "Past seasons are Premium (Chris, Dec 2): Last season on team pages and on the early-season Hottest Trends (home and hubs). Dec 6: three seasons kept, so every past season on the team page, Stats and Teams season pickers.",
+      "_about": "Past seasons are Premium (Chris, Dec 2): Last season on team pages and on the early-season Hottest Trends (home and hubs). Dec 6: three seasons kept, so every past season on the team page, Stats and Teams season pickers. Dec 7: the team page's season pills sit under each section's header ([data-tps-file]).",
       "need": "premium",
       "pages": [
         "team",
@@ -658,7 +658,7 @@
         "splits",
         "teams"
       ],
-      "selector": "[data-tp-season=\"last\"], [data-tp-season^=\"old\"], [data-season-pills] [data-pick=\"last\"], [data-sp-season]:not([data-sp-season=\"this\"])",
+      "selector": "[data-tp-season=\"last\"], [data-tp-season^=\"old\"], [data-tps-file]:not([data-tps-file=\"\"]), [data-season-pills] [data-pick=\"last\"], [data-sp-season]:not([data-sp-season=\"this\"])",
       "copy": {
         "guest": "seasonGuest",
         "free": "seasonPremium"

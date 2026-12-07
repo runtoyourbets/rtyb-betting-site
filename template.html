@@ -3259,7 +3259,16 @@ __THEME_HEAD__
   .tph .team-section-title { margin: 0; }
   .tph .seg-toggle { margin: 0; }   /* next to the heading: no right-aligned pills anywhere (Chris, Nov 30) */
   .tp-final { margin: 0; flex-basis: 100%; order: 2; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: var(--ls-label); color: var(--text-muted); }
-  .tp-seasonbar { margin: 0 0 16px; }   /* the season picker (Dec 6): team page top, Stats and Teams */
+  .tp-seasonbar { margin: 0 0 16px; }
+  /* the season pills under each team page section's header (Dec 7) */
+  .tp-seasons { margin: 0 0 8px; }
+  .tp-seasons + [data-tps-body] > .mx-pillbar, [data-tps-body] > .mx-pillbar { margin-top: 0; }
+  /* Game Log's Upcoming (Dec 7): time under the date, the context line under the opponent */
+  .tp2-up-t, .tp2-up-ctx { display: block; margin-top: 2px; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
+  .tp2-up-fb { display: inline-block; margin-top: 4px; }
+  .tp2-up .mx-oc, .tp2-up-ctx { white-space: normal; }
+  .tp2-up-soon { text-align: center; vertical-align: middle; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
+  .tp2-up .mc-cell { padding: 3px; }   /* the season picker (Dec 6): team page top, Stats and Teams */
   .tp-none { margin: 0; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); color: var(--text-muted); }
   .tp-small { display: block; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-body); color: var(--text-muted); }
   .st-head.tp-split { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; }

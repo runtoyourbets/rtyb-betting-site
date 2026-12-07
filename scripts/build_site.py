@@ -768,6 +768,34 @@ def team_bodies(sport):
     return out
 
 
+# the team page sections a past season has (scripts/team_render.js seasonPage)
+SEASON_SECTIONS = ('mx-markets', 'mx-log', 'mx-sit', 'mx-lines')
+
+
+def season_sections(html, cur, opts):
+    """Put a season pill row under each SEASON_SECTIONS header and wrap the
+    section's body as this season's: <div data-tps-body="this">, then an empty
+    <div data-tps-body="past" hidden> the picked season's body goes into."""
+    out, pos = [], 0
+    while True:
+        hits = [(html.find(f'id="{sid}"', pos), sid) for sid in SEASON_SECTIONS]
+        hits = [h for h in hits if h[0] >= 0]
+        if not hits:
+            break
+        i, sid = min(hits)
+        start = html.rfind('<section', 0, i)
+        end = html.find('</section>', i)
+        head_end = html.find('</div>', html.find('class="mx-head"', start)) + len('</div>')
+        bar = (f'<div class="seg-toggle mx-pills tp-seasons" role="group" aria-label="Season" data-tps="{sid}">'
+               + f'<button type="button" class="seg-btn" data-tps-file="" aria-pressed="true">{esc(cur)}</button>'
+               + ''.join(f'<button type="button" class="seg-btn" data-tps-file="{n}" aria-pressed="false">{esc(lb)}</button>' for _, lb, n in opts)
+               + '</div>')
+        out.append(html[pos:head_end] + bar + '<div data-tps-body="this">' + html[head_end:end] + '</div><div data-tps-body="past" hidden></div>')
+        pos = end
+    out.append(html[pos:])
+    return ''.join(out)
+
+
 def team_detail_html(sport, team, teams=None):
     """The team page body: the team dropdown, then every section built into
     the HTML (team_bodies: scripts/team_render.js). assets/matchup.js only
@@ -795,12 +823,10 @@ def team_detail_html(sport, team, teams=None):
         if os.path.basename(old) not in {o[2] for o in opts}:
             os.remove(old)
     if opts:
+        # the season pills under each section's header (Chris, Dec 7), not one bar on top:
+        # every section picks its own season (assets/matchup.js swaps that section's body)
         cur = str((doc or {}).get('seasonLabel') or 'This season')
-        bar = ('<div class="seg-toggle tp-season tp-seasonbar" role="group" aria-label="Season">'
-               + f'<button class="seg-btn" data-tp-season="this" aria-pressed="true">{esc(cur)}</button>'
-               + ''.join(f'<button class="seg-btn" data-tp-season="{k}" data-tp-file="{n}" aria-pressed="false">{esc(lb)}</button>' for k, lb, n in opts)
-               + '</div>')
-        html = f'{bar}<div data-tp-pane="this">{html}</div><div data-tp-pane="past" hidden></div>'
+        html = season_sections(html, cur, opts)
     state = 'off' if st['layout'] == 'off' else 'early' if st['key'] == 'early' else ''
     attrs = (f' data-team="{esc(key)}" data-season="{state}" data-season-year="{esc(str((doc or {}).get("seasonLabel") or ""))}"'
              f' data-opening="{esc(st.get("opening") or "")}"')

@@ -332,7 +332,7 @@
       var t6 = tile('Longest ' + SEG_TAG[k] + ' win run', top ? String(top) : '-', top ? esc(mdy(from) + ' - ' + mdy(to)) : 'No wins yet');
       return pane('tlr', k, i === 0, '<div class="tp2-tiles">' + t1 + t2 + t3 + t4 + t5 + t6 + '</div>');
     }).join('');
-    return '<div class="mx-card tp2-gc"><div class="tp2-gh"><h3 class="mx-h3">Lines &amp; Results</h3>' + segPills(ctx, 'tlr', ks) + '</div>' + panes + '</div>';
+    return { pills: segPills(ctx, 'tlr', ks), body: '<div class="mx-card tp2-gc">' + panes + '</div>' };
   }
   // Team Trends for the team's next game (the Trends page's engine and card),
   // next to Streaks on desktop, under it on phones (Chris, Nov 30)
@@ -351,8 +351,9 @@
   }
   // Lines & Results: its own section at the bottom, after Situational Results (Chris, Nov 30)
   function linesSection(ctx, slug) {
+    // a standard section head (Dec 7), so its season pills sit under the header like the others
     var lr = linesResults(ctx, slug);
-    return lr ? '<section class="mx-sec" id="tp-lines" data-mx-sec="Lines &amp; Results">' + lr + '</section>' : '';
+    return lr ? section('lines', 'Lines & Results', lr.body, { pills: lr.pills, nav: 'Lines & Results' }) : '';
   }
 
   // ------------------------------------------------------------ 5. GOALIES / STARTING PITCHERS
@@ -389,13 +390,88 @@
   // Final = the score, this team's first; 5 games, then Show more
   // the whole season: 5 games, then Show 10 more at a time (Chris, Nov 30)
   var LOG_FIRST = 5, LOG_MORE = 10;
+  // ---- Upcoming (Chris, Dec 7): the team's games still to play, in the log's
+  // columns: the team's side at the best price once books post it; a segment
+  // with no line yet shows the full game's under a GAME chip; nothing posted,
+  // "Lines soon". A muted line under the opponent: a rematch (the earlier
+  // meeting this season), a conference game (college), a back-to-back (daily sports).
+  var WEEKLY = { nfl: 1, ncaaf: 1 };
+  function upcomingOf(ctx, slug) {
+    return teamGamesAll(ctx, slug).filter(function(x) { return x.g.state === 'pre' && x.d >= ctx.today; });
+  }
+  function upContext(ctx, slug, x, all) {
+    var g = x.g, opp = g.home === slug ? g.away : g.home, bits = [];
+    var met = finalsOf(ctx, slug).list.filter(function(y) { return y.g.away === opp || y.g.home === opp; });
+    if (met.length && !finalsOf(ctx, slug).last) {
+      var y = met[met.length - 1], yh = y.g.home === slug, mine = yh ? y.g.hs : y.g.as, theirs = yh ? y.g.as : y.g.hs;
+      if (mine != null && theirs != null) bits.push(I.ordinal(met.length + 1) + ' meeting · ' + (mine > theirs ? 'W' : mine < theirs ? 'L' : 'T') + ' ' + mine + '-' + theirs + ' on ' + mdy(y.d).replace(/\/\d+$/, ''));
+    }
+    var T = ctx.D.teams || {};
+    if ({ ncaab: 1, ncaaf: 1, ncaabase: 1 }[ctx.sport] && T[slug] && T[opp] && T[slug].conference && T[slug].conference === T[opp].conference) bits.push('Conference');
+    if (!WEEKLY[ctx.sport]) {
+      var prev = all.filter(function(y) { return y.d < x.d; }).pop();
+      if (prev && R.addDays(prev.d, 1) === x.d) bits.push('Back-to-back');
+    }
+    return bits.length ? '<span class="tp2-up-ctx">' + esc(bits.join(' · ')) + '</span>' : '';
+  }
+  var GAME_OF = { su: 'su', ml: 'su', ats: 'ats', total: 'total', tt: 'tt' };
+  // a segment has a best price posted in any market
+  function hasBest(og, k) { var b = og ? I.ogBlock(og, k, 'best') : {}; return Object.keys(b).some(function(m) { return b[m] && Object.keys(b[m]).length; }); }
+  // an upcoming cell, the log's style: the team's line (totals: the Over; BTTS: Yes; NRFI) and its best price under it
+  function upCell(ctx, og, x, k, m, slug) {
+    function td(txt, px) { return '<td class="mx-lc"><span class="nw">' + esc(txt) + '</span>' + (px ? '<span class="mx-px nw">' + esc(px) + '</span>' : '') + '</td>'; }
+    var g = x.g, sd = sideOf(g, slug);
+    if (m === 'tt') { var tv = R.ttVal(I.ogBlock(og, k, 'best').tt, sd); return tv ? td('O ' + I.num1(tv.line), I.priceTxt(tv.price)) : td('-'); }
+    var s2 = m === 'total' ? 'over' : m === 'btts' ? 'yes' : m === 'rfi' ? 'nrfi' : m === 'ml3' ? 'draw' : sd;
+    var v = I.sideVal(I.ogBlock(og, k, 'best')[m], m, s2);
+    if (!v) return td('-');
+    if (m === 'ml') return td(I.priceTxt(v.price));
+    if (m === 'ats') return td(I.signed(v.line), I.priceTxt(v.price));
+    if (m === 'total') return td('O ' + v.line, I.priceTxt(v.price));
+    return td({ yes: 'Yes', nrfi: 'NRFI', draw: 'Tie' }[s2] || '', I.priceTxt(v.price));
+  }
+  function upTable(ctx, list, slug, k, first, more) {
+    var ms = k === '2h' ? ['su', 'ats', 'total'] : I.logMarkets(ctx, k), all = teamGamesAll(ctx, slug);
+    var head = '<tr><th scope="col">Date</th><th scope="col">Opp</th>' + ms.map(function(m) {
+      return '<th scope="col">' + esc(m === 'su' ? 'ML' : I.colName(ctx, k, m)) + '</th>';
+    }).join('') + '</tr>';
+    var rows = list.map(function(x, i) {
+      var g = x.g, og = I.oddsGame(ctx, x), fb = false, cells = null;
+      // the segment's prices; none at all, the full game's (GAME); none of those either, "Lines soon"
+      function row(kk, map) {
+        if (!og || !hasBest(og, kk)) return null;
+        var any = false, html = ms.map(function(m) {
+          var mm = map ? GAME_OF[m] : m;
+          var c = mm ? upCell(ctx, og, x, kk, mm === 'su' ? 'ml' : mm, slug) : '<td class="mx-lc"><span class="nw">-</span></td>';
+          if (c.indexOf('<span class="nw">-</span>') === -1) any = true;
+          return c;
+        }).join('');
+        return any ? html : null;
+      }
+      if (k !== '2h') cells = row(k, false);
+      if (!cells && k !== 'game') { cells = row('game', true); fb = !!cells; }
+      if (!cells) cells = '<td class="tp2-up-soon" colspan="' + ms.length + '">Lines soon</td>';
+      var dd = mdy(x.d), tm = g.start ? R.timeET(g.start).replace(' ET', '') : '';
+      return '<tr' + (i >= first ? ' class="' + more + '" hidden' : '') + '><td class="mx-d"><span class="nm-full">' + esc(dd) + '</span><span class="nm-abbr">' + esc(dd.replace(/\/\d+$/, '')) + '</span>' +
+        (tm ? '<span class="tp2-up-t">' + esc(tm) + '</span>' : '') + (fb ? '<span class="mk-h tp2-up-fb" title="Full-game odds: no ' + esc(SEG_NAME[k] || k) + ' lines yet">Game</span>' : '') + '</td>' +
+        '<td class="mx-oc"><span class="nw">' + (I.neutral(g) ? 'vs ' : g.home === slug ? 'vs ' : '@ ') + I.teamChip(ctx, g.home === slug ? g.away : g.home, 16) + '</span>' + upContext(ctx, slug, x, all) + '</td>' +
+        cells + '</tr>';
+    }).join('');
+    return '<table class="mx-tbl mx-log2 tp2-up"><thead>' + head + '</thead><tbody>' + rows + '</tbody></table>';
+  }
   function gameLog(ctx, slug) {
-    var tf = finalsOf(ctx, slug), list = tf.list.slice().reverse(), ks = segs(ctx);
-    if (!list.length) return '';
-    var panes = ks.map(function(k, ki) { return pane('tlg', k, ki === 0, I.logTable(ctx, list, slug, k, LOG_FIRST, 'tp2-more')); }).join('');
-    var more = list.length > LOG_FIRST ? '<button type="button" class="tr-more" data-mx-more="tp2-more" data-mx-step="' + LOG_MORE + '">More</button>' : '';
-    return section('log', 'Game Log', '<div class="mx-card">' + panes + more + (tf.last ? '<p class="mx-sub">Last season (no game yet this season).</p>' : '') + '</div>',
-      { pills: segPills(ctx, 'tlg', ks), nav: 'Game Log' });
+    var tf = finalsOf(ctx, slug), list = tf.list.slice().reverse(), ks = segs(ctx), up = upcomingOf(ctx, slug);
+    if (!list.length && !up.length) return '';
+    var res = list.length ? ks.map(function(k, ki) { return pane('tlg', k, ki === 0, I.logTable(ctx, list, slug, k, LOG_FIRST, 'tp2-more')); }).join('') +
+      (list.length > LOG_FIRST ? '<button type="button" class="tr-more" data-mx-more="tp2-more" data-mx-step="' + LOG_MORE + '">More</button>' : '') +
+      (tf.last ? '<p class="mx-sub">Last season (no game yet this season).</p>' : '') : '<p class="mx-none">No games played yet.</p>';
+    if (!up.length) return section('log', 'Game Log', '<div class="mx-card">' + res + '</div>', { pills: segPills(ctx, 'tlg', ks), nav: 'Game Log' });
+    var upc = ks.map(function(k, ki) { return pane('tlg', k, ki === 0, upTable(ctx, up, slug, k, LOG_FIRST, 'tp2-umore')); }).join('') +
+      (up.length > LOG_FIRST ? '<button type="button" class="tr-more" data-mx-more="tp2-umore" data-mx-step="' + LOG_MORE + '">More</button>' : '') +
+      '<p class="mx-sub">The team&rsquo;s side at the best price once books post it. GAME: no ' + esc(ks.filter(function(k) { return k !== 'game' && k !== '2h'; }).map(function(k) { return SEG_NAME[k]; }).join(' or ') || 'segment') + ' line yet, so the full game&rsquo;s.</p>';
+    var view = pills('tlv', [['results', 'Results'], ['upcoming', 'Upcoming (' + up.length + ')']], 'results');
+    return section('log', 'Game Log', '<div class="mx-card">' + pane('tlv', 'results', true, res) + pane('tlv', 'upcoming', false, upc) + '</div>',
+      { pills: view + segPills(ctx, 'tlg', ks), nav: 'Game Log' });
   }
 
   // ------------------------------------------------------------ 7. SITUATIONAL RESULTS
