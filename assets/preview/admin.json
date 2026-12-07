@@ -13,6 +13,16 @@
  "pieces": {
   "all": [
    {
+    "date": "2026-12-07",
+    "headline": "Fading Big Underdogs Hits 77% as the Capitals Visit the Canucks",
+    "live": false,
+    "page": "ops-n2viaz/preview/all-2026-12-07/",
+    "path": "content/drafts/all-preview-2026-12-07.md",
+    "published": null,
+    "week": null,
+    "written": "2026-12-07T13:30Z"
+   },
+   {
     "date": "2026-12-06",
     "headline": "Atlanta Falcons Have Gone Over the First-Quarter Total 9 of 11",
     "live": true,
@@ -75,6 +85,16 @@
   ],
   "nba": [
    {
+    "date": "2026-12-07",
+    "headline": "Heat Have Won the First Quarter 71% (15-6) Heading to Indiana",
+    "live": false,
+    "page": "ops-n2viaz/preview/nba-2026-12-07/",
+    "path": "content/drafts/nba-preview-2026-12-07.md",
+    "published": null,
+    "week": null,
+    "written": "2026-12-07T13:27Z"
+   },
+   {
     "date": "2026-12-06",
     "headline": "Milwaukee Bucks First Quarters Have Gone Under 78% (18-5)",
     "live": true,
@@ -136,6 +156,16 @@
    }
   ],
   "ncaab": [
+   {
+    "date": "2026-12-07",
+    "headline": "Indiana Takes a 60% First-Half Cover Rate Into Iowa",
+    "live": false,
+    "page": "ops-n2viaz/preview/ncaab-2026-12-07/",
+    "path": "content/drafts/ncaab-preview-2026-12-07.md",
+    "published": null,
+    "week": null,
+    "written": "2026-12-07T13:29Z"
+   },
    {
     "date": "2026-12-06",
     "headline": "North Dakota State Has Gone Over the First-Half Total 70%",
@@ -262,6 +292,16 @@
    }
   ],
   "nhl": [
+   {
+    "date": "2026-12-07",
+    "headline": "Capitals at Canucks: Fading Big First-Period Underdogs Hits 77%",
+    "live": false,
+    "page": "ops-n2viaz/preview/nhl-2026-12-07/",
+    "path": "content/drafts/nhl-preview-2026-12-07.md",
+    "published": null,
+    "week": null,
+    "written": "2026-12-07T13:28Z"
+   },
    {
     "date": "2026-12-06",
     "headline": "Senators Games: Both Teams Fail to Score in 74% of First Periods",
