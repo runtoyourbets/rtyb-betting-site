@@ -592,37 +592,153 @@ def conf_page(sp, sport, doc, seasons, slug, name, conf, today, root):
             + front.FRONT_JS)
 
 
+def champion(games, name):
+    """The conference tournament's winner that season: (team, opponent, 'W-L score') or None."""
+    xs = [g for _, g in tourney_games(games, name) if g.get('state') == 'final' and g.get('as') is not None]
+    fin = next((g for g in reversed(xs) if re.search(r'(Final|Championship)$', g.get('note') or '')), None)
+    if not fin:
+        return None
+    win = 'away' if fin['as'] > fin['hs'] else 'home'
+    return fin[win], fin['home' if win == 'away' else 'away'], f'{max(fin["as"], fin["hs"])}-{min(fin["as"], fin["hs"])}'
+
+
+def segs_of(sp):
+    """[(key, label)]: the sport's segments, then the game and (spread sports) the 2nd half."""
+    out = [(s['key'], s['label']) for s in sp['segments']]
+    for s in sp.get('full_run') or []:
+        if s['key'] not in dict(out):
+            out.append((s['key'], 'Game' if s['key'] == 'game' else s['label']))
+    return out
+
+
+def leader_rows(sp, teams, games, k, scope):
+    """{conference slug: {metric: Rec}} for one segment. Non-conference: its teams' games against
+    anyone outside it (spread, straight up, as favorites, as underdogs, Overs). Conference: games
+    between two of its teams (favorites, home teams, Overs, home straight up)."""
+    conf_of = {s: t.get('conference') for s, t in teams.items()}
+    mine = {c: slug for slug, _, c in LAUNCH[sp['key']]}
+    S = Season(sp, teams, {}, None)
+    out = {slug: {m: Rec() for m in ('ats', 'su', 'fav', 'dog', 'home', 'hsu', 'over')} for slug, _, _ in LAUNCH[sp['key']]}
+    for gs in games.values():
+        for g in gs:
+            if g.get('state') != 'final' or g.get('post') or 'Tournament' in (g.get('note') or ''):
+                continue
+            r, o = S.seg(g, k), S.odds(g, k)
+            if not r:
+                continue
+            ca, ch = conf_of.get(g['away']), conf_of.get(g['home'])
+            line = ((o.get('ats') or {}).get('away') or {}).get('line')
+            fav = None if not isinstance(line, (int, float)) or line == 0 else ('away' if line < 0 else 'home')
+            tot = r.get('tot') if (o.get('total') or {}).get('line') is not None and r.get('tot') != 'NA' else None
+            if scope == 'conf':
+                if ca != ch or ca not in mine:
+                    continue
+                R = out[mine[ca]]
+                if fav:
+                    R['fav'].add(side_res(r, 'ats', fav), side_u(r, 'ats', fav))
+                if not g.get('neutral'):
+                    R['home'].add(side_res(r, 'ats', 'home'), side_u(r, 'ats', 'home'))
+                    R['hsu'].add(side_res(r, 'su', 'home'), side_u(r, 'su', 'home'))
+                R['over'].add(tot, side_u(r, 'tot', 'away'))
+                continue
+            for side, c, oc in (('away', ca, ch), ('home', ch, ca)):
+                if c not in mine or oc == c:
+                    continue
+                R = out[mine[c]]
+                R['ats'].add(side_res(r, 'ats', side), side_u(r, 'ats', side))
+                R['su'].add(side_res(r, 'su', side), side_u(r, 'su', side))
+                if fav:
+                    R['fav' if fav == side else 'dog'].add(side_res(r, 'ats', side), side_u(r, 'ats', side))
+                R['over'].add(tot, side_u(r, 'tot', 'away'))
+    return out
+
+
+LEAD_COLS = {'non': (('ats', 'Spread'), ('su', 'Straight up'), ('fav', 'As favorites'), ('dog', 'As underdogs'), ('over', 'Over')),
+             'conf': (('fav', 'Favorites cover'), ('home', 'Home teams cover'), ('hsu', 'Home teams win'), ('over', 'Over'))}
+
+
+def leaders_table(sp, sport, rows, scope, root):
+    cols = LEAD_COLS[scope]
+    first = cols[0][0]
+    order = sorted(LAUNCH[sp['key']], key=lambda x: (-(rows[x[0]][first].pct if rows[x[0]][first].n else -1), -rows[x[0]][first].u))
+    body = ''
+    for i, (slug, name, _) in enumerate(order):
+        R = rows[slug]
+        cells = ''.join(f'<td data-label="{esc(lbl)}">{R[m].html(push=m not in ("su", "hsu", "over"))}'
+                        + (f' {front.units_pill(R[m].u, R[m].priced)}' if R[m].n and m != 'over' else '') + '</td>' for m, lbl in cols)
+        body += (f'<tr><th scope="row"><a class="cf-lead-n" href="{root}{sp["slug"]}/conferences/{slug}/">'
+                 f'<span class="cf-lead-rk">{i + 1}</span>{conf_logo(slug, name, 24, root)}<span>{esc(name)}</span></a></th>{cells}</tr>')
+    head = '<tr><th scope="col">Conference</th>' + ''.join(f'<th scope="col">{esc(lbl)}</th>' for _, lbl in cols) + '</tr>'
+    return f'<table class="cf-tbl cf-lead"><thead>{head}</thead><tbody>{body}</tbody></table>'
+
+
+LEAD_JS = """<script>
+(function() {
+  var box = document.getElementById('cf-leaders');
+  if (!box) return;
+  box.addEventListener('click', function(e) {
+    var b = e.target.closest('[data-lk]');
+    if (!b) return;
+    var kind = b.getAttribute('data-lk');
+    box.querySelectorAll('[data-lk="' + kind + '"]').forEach(function(x) { x.setAttribute('aria-pressed', String(x === b)); });
+    var want = {};
+    box.querySelectorAll('[data-lk][aria-pressed="true"]').forEach(function(x) { want[x.getAttribute('data-lk')] = x.getAttribute('data-lv'); });
+    box.querySelectorAll('[data-lp]').forEach(function(x) { x.hidden = x.getAttribute('data-lp') !== want.season + '|' + want.scope + '|' + want.seg; });
+    var n = box.querySelector('[data-ln="' + want.scope + '"]'), o = box.querySelector('[data-ln]:not([data-ln="' + want.scope + '"])');
+    if (n) n.hidden = false;
+    if (o) o.hidden = true;
+  });
+})();
+</script>"""
+
+
+def leaders_block(sp, sport, doc, root):
+    """Conference Leaders (Chris, Dec 7): the conferences ranked in one segment, in
+    non-conference games (how its teams did against everyone else) or conference games
+    (how its games went), this season or an archived one."""
+    teams = doc.get('teams') or {}
+    seasons = [(doc.get('seasonLabel') or 'This season', doc.get('games') or {})] + past_seasons(sp, doc)
+    segs = segs_of(sp)
+    pills = ''
+    for kind, opts, cur in (('season', [(str(i), lbl) for i, (lbl, _) in enumerate(seasons)], '0'),
+                            ('scope', [('non', 'Non-conference'), ('conf', 'Conference')], 'non'),
+                            ('seg', segs, segs[0][0])):
+        pills += ('<div class="seg-toggle" role="group">' + ''.join(
+            f'<button class="seg-btn" type="button" data-lk="{kind}" data-lv="{v}" aria-pressed="{str(v == cur).lower()}">{esc(lbl)}</button>'
+            for v, lbl in opts) + '</div>')
+    panes = ''
+    for i, (_, games) in enumerate(seasons):
+        for scope in ('non', 'conf'):
+            for k, _ in segs:
+                rows = leader_rows(sp, teams, games, k, scope)
+                on = i == 0 and scope == 'non' and k == segs[0][0]
+                panes += f'<div data-lp="{i}|{scope}|{k}"{"" if on else " hidden"}>{leaders_table(sp, sport, rows, scope, root)}</div>'
+    notes = ('<p class="cf-note" data-ln="non">Non-conference: every game its teams played against a team from outside the conference, '
+             'graded at the closing line. Spread and favorites / underdogs: W-L-P; straight up: W-L; Over: O-U. Ranked by spread cover %.</p>'
+             '<p class="cf-note" data-ln="conf" hidden>Conference: regular-season games between two of its teams (the tournament left out). '
+             'Ranked by how often the favorite covered.</p>')
+    return (f'<section class="fr-sec cf-sec" id="cf-leaders"><div class="fr-head"><h2>Conference Leaders</h2></div>'
+            f'<div class="cf-lead-ctrl">{pills}</div><div class="st-card cf-card">{panes}{notes}</div></section>{LEAD_JS}')
+
+
 def index_page(sp, sport, doc, seasons, today, root):
-    label, games, _ = seasons[0]
+    """Conferences (Chris, Dec 7): a simple card per conference (logo, name, the defending
+    tournament champion, its teams' logos), then Conference Leaders."""
+    teams = doc.get('teams') or {}
+    past = past_seasons(sp, doc)
     cards = ''
     for slug, name, conf in LAUNCH[sp['key']]:
-        S = Season(sp, doc.get('teams') or {}, games, conf)
-        S.sport = sport
-        lg = dict(S.league(S.finals))
-        tag = sp['segments'][0]['tag']
-        home, over = lg[f'Home teams, {tag} spread'], lg[f'{tag} Over']
-        last = ''
-        if len(seasons) > 1:   # last season's conference play, while this season's is young
-            L = Season(sp, doc.get('teams') or {}, seasons[1][1], conf)
-            ll = dict(L.league(L.finals))
-            lh, lo = ll[f'Home teams, {tag} spread'], ll[f'{tag} Over']
-            if lh.n or lo.n:
-                last = (f'<div><dt>{esc(seasons[1][0])}: home {esc(tag)} spread</dt><dd>{lh.html()}</dd></div>'
-                        f'<div><dt>{esc(seasons[1][0])}: {esc(tag)} Over</dt><dd>{lo.html()}</dd></div>')
-        nxt = S.upcoming(today)
-        best = [(r['ats'].pct, r['ats'].u, t) for t, r in S.team_rows().items() if r['gp'] >= MIN_CONF and r['ats'].n]
-        top = max(best) if best else None
-        members = ''.join(f'<span class="cf-ix-m" title="{esc(sport.code(t))}">{sport.badge(t, 20, root)}</span>' for t in S.members)
-        cards += (f'<a class="st-card cf-ix" href="{root}{sp["slug"]}/conferences/{slug}/"><div class="st-head"><h4>{esc(name)}</h4></div>'
-                  f'<div class="cf-ix-top">{conf_logo(slug, name, 56, root)}<div><p class="cf-ix-name">{esc(conf)}</p>'
-                  f'<p class="cf-ix-n">{len(S.members)} teams · {len(S.finals)} conference games played</p></div></div>'
-                  f'<dl class="cf-ix-dl"><div><dt>Home {esc(tag)} spread</dt><dd>{home.html()}</dd></div>'
-                  f'<div><dt>{esc(tag)} Over</dt><dd>{over.html()}</dd></div>'
-                  + (f'<div><dt>Best {esc(tag)} cover</dt><dd>{esc(sport.code(top[2]))} {top[0]}%</dd></div>' if top else '')
-                  + (f'<div><dt>Next game</dt><dd>{esc(front.day_label(nxt[0][0]))}</dd></div>' if nxt else '')
-                  + last + '</dl>'
-                  + (f'<div class="cf-ix-mems" aria-hidden="true">{members}</div>' if members else '') + '</a>')
-    return conf_nav(sp, None, root) + f'<div class="cf-ixs">{cards}</div>'
+        members = sorted((t for t, x in teams.items() if x.get('conference') == conf), key=sport.full_name)
+        logos = ''.join(f'<span class="cf-ix-m" title="{esc(sport.full_name(t))}">{sport.badge(t, 20, root)}</span>' for t in members)
+        ch = champion(past[0][1], name) if past else None
+        champ = ''
+        if ch:
+            champ = (f'<div class="cf-ix-ch"><span class="cf-ix-chl">Defending champion</span>'
+                     f'<span class="cf-ix-cht">{sport.badge(ch[0], 22, root)}<span>{esc(sport.full_name(ch[0]))}</span></span></div>')
+        cards += (f'<a class="st-card cf-ix" href="{root}{sp["slug"]}/conferences/{slug}/">'
+                  f'<div class="cf-ix-top">{conf_logo(slug, name, 48, root)}<p class="cf-ix-name">{esc(conf)}</p></div>{champ}'
+                  f'<div class="cf-ix-mems" aria-hidden="true">{logos}</div></a>')
+    return conf_nav(sp, None, root) + f'<div class="cf-ixs">{cards}</div>' + leaders_block(sp, sport, doc, root)
 
 
 # ------------------------------------------------- links from other pages
@@ -715,7 +831,7 @@ def write_pages(template, sp, render_page, write_light):
     n = 0
     names = ', '.join(x[1] for x in LAUNCH[sp['key']])
     meta = {'title': f'{word} Conference Betting Trends & Records | Run To Your Bets', 'h1': f'{word} Conferences', 'section': 'teams',
-            'desc': (f'{word} betting by conference: {names}. Conference-only records, {tag.lower()} and game spreads, Overs, streaks and rematches.')}
+            'desc': (f'{word} betting by conference: {names}. Defending champions and which conference leads against the spread and on totals, in and out of conference.')}
     html = with_desc(render_page(template, 'sport', '', meta=meta, sport=sp, sport_body=index_page(sp, sport, doc, seasons, today, root)), meta['desc'])
     write_light(html, f"{sp['slug']}/conferences")
     n += 1

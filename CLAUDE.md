@@ -85,6 +85,11 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   log: winner bright, loser muted, every game "vs", spread / total / ML cells). "Conference"
   games leave out the conference tournament. Every More link opens the index
   page on the conference (?conf=slug; sport.js confSlug = conferences.conf_slug).
+  The index (/{sport}/conferences/): simple cards (logo top left, name, the
+  defending tournament champion, the members' logos), then Conference Leaders:
+  the conferences ranked per segment (1st Half, Game, 2nd Half...) and season,
+  Non-conference (its teams vs everyone else: spread, straight up, as
+  favorites / underdogs, Over) | Conference (favorites, home teams, Over).
   Linked from (Chris, Dec 7): the arena's Conferences row after Leaders, the
   Teams index (tiles under Leaders; a section under the list on phones), and
   every college team page (a chip next to the team picker, above Last Game:

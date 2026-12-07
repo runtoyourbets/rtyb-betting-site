@@ -2933,23 +2933,28 @@ __THEME_HEAD__
   .tll .cf-tl-side .fr-links { margin: 0; }
   @media (min-width: 1100px) { .cf-tl-mob { display: none; } }
   .cf-ixs { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
-  .cf-ix { text-decoration: none; color: var(--text); }
-  .cf-ix-n { margin: 0 0 8px; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
-  .cf-ix-dl { margin: 0 0 12px; display: grid; gap: 6px; }
+  .st-card.cf-ix { display: grid; gap: 12px; align-content: start; text-decoration: none; color: var(--text); }
+  .st-card.cf-ix:hover { border-color: var(--accent); }
   /* Conference logos (Dec 7): on the hub cards, the conference page's title and the nav pills */
   .cf-logo { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; border-radius: 8px; }
   .cf-logo.cf-plate { background: var(--logo-plate); padding: 4px; }
   .cf-logo-txt { background: var(--title-bg); color: var(--title-text); font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; text-align: center; line-height: 1.1; }
   .cf-nav .seg-btn { display: inline-flex; align-items: center; gap: 6px; }
   .cf-nav .cf-logo.cf-plate { padding: 1px; border-radius: 4px; }
-  .cf-ix-top { display: flex; align-items: center; gap: 14px; margin: 2px 0 12px; }
-  .cf-ix-top .cf-ix-n { margin: 2px 0 0; }
+  .cf-ix-top { display: flex; align-items: center; gap: 14px; }
   .cf-ix-name { margin: 0; font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); color: var(--text); }
   .cf-ix-mems { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 10px; border-top: 1px solid var(--border-soft); }
   .cf-ix-m { display: inline-flex; }
-  .cf-ix-dl > div { display: flex; justify-content: space-between; gap: 10px; }
-  .cf-ix-dl dt { font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); color: var(--text-muted); }
-  .cf-ix-dl dd { margin: 0; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-num); }
+  .cf-ix-ch { display: grid; gap: 4px; }
+  .cf-ix-chl { font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: var(--ls-label); color: var(--text-muted); }
+  .cf-ix-cht { display: inline-flex; align-items: center; gap: 8px; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-team); color: var(--text); }
+  .cf-lead-ctrl { display: flex; flex-wrap: wrap; gap: 8px 12px; margin: 0 0 12px; }
+  [data-lp][hidden], .cf-note[hidden] { display: none; }
+  .cf-lead-n { display: inline-flex; align-items: center; gap: 8px; color: var(--text); text-decoration: none; font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); }
+  .cf-lead-n:hover { text-decoration: underline; }
+  .cf-lead-rk { min-width: 14px; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
+  .cf-lead td { white-space: nowrap; }
+  .cf-lead td { justify-items: start; }
   @media (max-width: 720px) {
     .cf-team .tn-full { display: none; }
     .cf-team .tn-short { display: inline; }

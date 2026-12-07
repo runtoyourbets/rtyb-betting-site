@@ -81,3 +81,20 @@ class ConfPageTest(unittest.TestCase):
         xs = C.tourney_games(games, 'Big Ten')
         self.assertEqual([g['note'] for _, g in xs], ['Big Ten Tournament - Semifinal', 'Big Ten Tournament - Final'])
         self.assertEqual(len(C.tourney_games(games, 'Big 12')), 0)
+
+
+class LeadersTest(unittest.TestCase):
+    def test_non_conference_and_conference(self):
+        teams = {'a': {'conference': 'Big Ten Conference'}, 'b': {'conference': 'Big Ten Conference'},
+                 'x': {'conference': 'Southeastern Conference'}}
+        games = {'2026-12-01': [game('a', 'b', 'W', 'O'), game('a', 'x', 'W', 'U')]}
+        for g in games['2026-12-01']:
+            g['odds']['1h']['total'] = {'line': 70.5}   # an Over counts only with a total posted
+        sp = sports.BY_KEY['ncaab']
+        non = C.leader_rows(sp, teams, games, '1h', 'non')
+        self.assertEqual(non['big-ten']['ats'].rec(), '1-0-0')   # a covered vs x (SEC)
+        self.assertEqual(non['sec']['ats'].rec(), '0-1-0')
+        conf = C.leader_rows(sp, teams, games, '1h', 'conf')
+        self.assertEqual(conf['big-ten']['fav'].rec(), '1-0-0')  # a -2.5 at b covered
+        self.assertEqual(conf['big-ten']['over'].rec(), '1-0-0')
+        self.assertEqual(conf['sec']['over'].n, 0)
