@@ -67,6 +67,7 @@ SOURCES = {
     'mlb': ('baseball/mlb', ''),
     'ncaaf': ('football/college-football', '&groups=80'),
     'ncaab': ('basketball/mens-college-basketball', '&groups=50'),
+    'ncaabase': ('baseball/college-baseball', ''),   # College Baseball (Dec 6): every D-I game; pages keep the covered conferences
 }
 PRO = {'nfl', 'nba', 'wnba', 'mlb'}
 
@@ -320,7 +321,7 @@ def backfill_dates(sport):
 
 
 LINE_SPORTS = {'nfl': 'football/nfl', 'ncaaf': 'football/college-football', 'nba': 'basketball/nba',
-               'wnba': 'basketball/wnba', 'ncaab': 'basketball/mens-college-basketball'}
+               'wnba': 'basketball/wnba', 'ncaab': 'basketball/mens-college-basketball', 'ncaabase': 'baseball/college-baseball'}
 LINES_PER_RUN = 150
 
 
@@ -426,7 +427,7 @@ def daily():
 
 
 # Periods a final needs for every segment to grade (MLB: 5 innings for F5).
-FULL_PERIODS = {'nfl': 2, 'ncaaf': 2, 'nba': 2, 'wnba': 2, 'ncaab': 1, 'mlb': 5}
+FULL_PERIODS = {'nfl': 2, 'ncaaf': 2, 'nba': 2, 'wnba': 2, 'ncaab': 1, 'mlb': 5, 'ncaabase': 5}
 
 
 def coverage():
