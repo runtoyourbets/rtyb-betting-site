@@ -27,7 +27,7 @@ I look for trends that line up with the starting goalies. A BTTS No trend with t
 
 ## Betting trends in other sports
 
-[NBA First Quarter & First Half](/nba/trends/) · [WNBA First Quarter & First Half](/wnba/trends/) · [MLB First Inning & First Five](/mlb/trends/) · [College Basketball First Half](/college-basketball/trends/) · [NFL First Quarter & First Half](/nfl/trends/) · [College Football First Quarter & First Half](/college-football/trends/)
+[NBA First Quarter & First Half](/nba/trends/) · [WNBA First Quarter & First Half](/wnba/trends/) · [MLB First Inning & First Five](/mlb/trends/) · [College Baseball](/college-baseball/trends/) · [College Basketball First Half](/college-basketball/trends/) · [NFL First Quarter & First Half](/nfl/trends/) · [College Football First Quarter & First Half](/college-football/trends/)
 
 ## FAQ
 

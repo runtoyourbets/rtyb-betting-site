@@ -40,7 +40,8 @@ USAGE = os.path.join(OUT_DIR, 'usage.jsonl')
 ET = ZoneInfo('America/New_York')
 
 SPORT_KEYS = {'nhl': 'icehockey_nhl', 'nba': 'basketball_nba', 'wnba': 'basketball_wnba', 'mlb': 'baseball_mlb',
-              'ncaab': 'basketball_ncaab', 'nfl': 'americanfootball_nfl', 'ncaaf': 'americanfootball_ncaaf'}
+              'ncaab': 'basketball_ncaab', 'nfl': 'americanfootball_nfl', 'ncaaf': 'americanfootball_ncaaf',
+              'ncaabase': 'baseball_ncaa'}
 
 # our segments -> the API's market keys (sports.py segments; ml / ats / total / ml3 / btts / nrfi_yrfi)
 _QH = {'1q': {'ml': 'h2h_q1', 'ats': 'spreads_q1', 'total': 'totals_q1'},
@@ -52,6 +53,9 @@ MARKETS = {
     # NRFI = Under 0.5, YRFI = Over 0.5 of the 1st-inning total
     'mlb': {'1i': {'nrfi_yrfi': 'totals_1st_1_innings'},
             'f5': {'ml': 'h2h_1st_5_innings', 'ats': 'spreads_1st_5_innings', 'total': 'totals_1st_5_innings'}},
+    # College Baseball (Dec 6): books post full-game lines only (baseball_books.json, Feb-May 2026), so no
+    # segment markets are asked for (the history backfill pays per market asked)
+    'ncaabase': {},
 }
 GAME = {'ml': 'h2h', 'ats': 'spreads', 'total': 'totals'}   # the full game (segment "game")
 # Team totals (market "tt"; Chris, Dec 5): each team's Over / Under, pregame,
@@ -82,6 +86,8 @@ LIVE_BOOKS = {
     'ncaaf': ('ballybet', 'fliff', 'betparx', 'rebet', 'betus', 'espnbet', 'betrivers', 'hardrockbet', 'bovada', 'betonlineag'),
     'nhl': ('ballybet', 'fliff', 'betparx', 'rebet', 'betus', 'espnbet', 'betrivers', 'hardrockbet', 'bovada', 'betonlineag'),
     'mlb': ('ballybet', 'fliff', 'betparx', 'rebet', 'betus', 'espnbet', 'betrivers', 'hardrockbet', 'bovada', 'betonlineag'),
+    'ncaabase': ('draftkings', 'fanduel', 'betmgm', 'williamhill_us', 'fanatics', 'espnbet', 'betrivers', 'hardrockbet', 'bovada',
+                 'betonlineag'),   # NCAAB's list: Unabated has no college baseball, so the big five stay
 }
 # added to a sport's live pull when Unabated has no DraftKings or FanDuel
 # price for a game starting soon (fetch_odds_theoddsapi.SAFETY_HOURS)
@@ -248,7 +254,7 @@ def parse(s):
     return U.parse_time(s)
 
 
-COLLEGE = ('ncaab', 'ncaaf')
+COLLEGE = ('ncaab', 'ncaaf', 'ncaabase')
 
 
 def api_name(sport, name):

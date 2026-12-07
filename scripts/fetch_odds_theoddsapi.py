@@ -319,7 +319,7 @@ def note_breaks(now, sps):
     doc = U.read_json(BREAKS, {})
     seen = 0
     for sport in sps:
-        if sport == 'mlb':
+        if sport in ('mlb', 'ncaabase'):
             continue
         for key, g in season_games(sport).items():
             b = at_break(sport, g)
@@ -340,7 +340,7 @@ def capture_breaks(now, sps):
         return None
     breaks, report = U.read_json(BREAKS, {}), {}
     for sport in sps:
-        if sport == 'mlb':
+        if sport in ('mlb', 'ncaabase'):
             continue
         seg, markets = break_markets(sport)
         season = (B.seasons_for(sport).get('this') or (None,))[0]

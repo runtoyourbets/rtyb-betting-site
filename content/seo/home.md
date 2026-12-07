@@ -17,6 +17,7 @@ We do the homework. Odds from every sportsbook we track, with the best price out
 | [NBA](/nba/) | First Quarter & First Half | spread, total and moneyline |
 | [WNBA](/wnba/) | First Quarter & First Half | spread, total and moneyline |
 | [MLB](/mlb/) | First Inning & First Five | NRFI/YRFI, F5 moneyline, F5 run line and F5 total |
+| [College Baseball](/college-baseball/) | Game odds; First Inning & First Five records | Moneyline, run line and total (SEC, ACC, Big 12, Big Ten, Sun Belt, American, Big West) |
 | [College Basketball](/college-basketball/) | First Half | spread, total and moneyline |
 | [NFL](/nfl/) | First Quarter & First Half | spread, total and moneyline |
 | [College Football](/college-football/) | First Quarter & First Half | spread, total and moneyline |

@@ -26,7 +26,7 @@ Find the teams that win the first quarter and lose the half. That's a team with 
 
 ## Team records in other sports
 
-[NHL First Period](/nhl/teams/) · [WNBA First Quarter & First Half](/wnba/teams/) · [MLB First Inning & First Five](/mlb/teams/) · [College Basketball First Half](/college-basketball/teams/) · [NFL First Quarter & First Half](/nfl/teams/) · [College Football First Quarter & First Half](/college-football/teams/)
+[NHL First Period](/nhl/teams/) · [WNBA First Quarter & First Half](/wnba/teams/) · [MLB First Inning & First Five](/mlb/teams/) · [College Baseball](/college-baseball/teams/) · [College Basketball First Half](/college-basketball/teams/) · [NFL First Quarter & First Half](/nfl/teams/) · [College Football First Quarter & First Half](/college-football/teams/)
 
 ## FAQ
 

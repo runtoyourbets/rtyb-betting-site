@@ -118,6 +118,8 @@ console.log(JSON.stringify(out));"""])
         segs = {k: ms for k, *_, ms in streaks.segments(sports.BY_KEY['nhl'])}
         self.assertEqual(list(segs), ['1p', 'game'])   # no 2nd / 3rd Period, Scored or Over 0.5
         for key in sports.COLLEGE:
+            if key in sports.BASEBALL:   # college baseball: the moneyline is the main bet
+                continue
             self.assertTrue(all('su' not in ms for *_, ms in streaks.segments(sports.BY_KEY[key])))
 
     def test_the_index_leaves_them_out(self):

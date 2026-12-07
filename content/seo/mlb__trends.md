@@ -27,7 +27,7 @@ Pitchers first. A team's NRFI trend means a lot less when the ace isn't pitching
 
 ## Betting trends in other sports
 
-[NHL First Period](/nhl/trends/) · [NBA First Quarter & First Half](/nba/trends/) · [WNBA First Quarter & First Half](/wnba/trends/) · [College Basketball First Half](/college-basketball/trends/) · [NFL First Quarter & First Half](/nfl/trends/) · [College Football First Quarter & First Half](/college-football/trends/)
+[NHL First Period](/nhl/trends/) · [NBA First Quarter & First Half](/nba/trends/) · [WNBA First Quarter & First Half](/wnba/trends/) · [College Basketball First Half](/college-basketball/trends/) · [NFL First Quarter & First Half](/nfl/trends/) · [College Football First Quarter & First Half](/college-football/trends/) · [College Baseball](/college-baseball/trends/)
 
 ## FAQ
 

@@ -9,6 +9,6 @@ Run To Your Bets writes a first-segment preview for every slate: the stat of the
 
 ### Previews by sport
 
-[NHL Preview](/nhl/preview/) · [NBA Preview](/nba/preview/) · [WNBA Preview](/wnba/preview/) · [MLB Preview](/mlb/preview/) · [College Basketball Preview](/college-basketball/preview/) · [NFL Preview](/nfl/preview/) · [College Football Preview](/college-football/preview/)
+[NHL Preview](/nhl/preview/) · [NBA Preview](/nba/preview/) · [WNBA Preview](/wnba/preview/) · [MLB Preview](/mlb/preview/) · [College Baseball Preview](/college-baseball/preview/) · [College Basketball Preview](/college-basketball/preview/) · [NFL Preview](/nfl/preview/) · [College Football Preview](/college-football/preview/)
 
 Past previews are in the [archive](/preview/archive/), so you can see how every one played out.

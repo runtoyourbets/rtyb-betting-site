@@ -21,7 +21,7 @@ Past previews stay in the archive, so you can see how every one played out.
 
 ## Betting previews in other sports
 
-[NBA First Quarter & First Half](/nba/preview/) · [WNBA First Quarter & First Half](/wnba/preview/) · [MLB First Inning & First Five](/mlb/preview/) · [College Basketball First Half](/college-basketball/preview/) · [NFL First Quarter & First Half](/nfl/preview/) · [College Football First Quarter & First Half](/college-football/preview/)
+[NBA First Quarter & First Half](/nba/preview/) · [WNBA First Quarter & First Half](/wnba/preview/) · [MLB First Inning & First Five](/mlb/preview/) · [College Baseball](/college-baseball/preview/) · [College Basketball First Half](/college-basketball/preview/) · [NFL First Quarter & First Half](/nfl/preview/) · [College Football First Quarter & First Half](/college-football/preview/)
 
 ## FAQ
 

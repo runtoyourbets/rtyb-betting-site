@@ -19,7 +19,7 @@ EDM @ TB, 0-0 after one. The 2-way moneyline pushes (yellow), the Under 1.5 and 
 
 ### Matchups by sport
 
-[NHL Matchups](/nhl/matchups/) · [NBA Matchups](/nba/matchups/) · [WNBA Matchups](/wnba/matchups/) · [MLB Matchups](/mlb/matchups/) · [College Basketball Matchups](/college-basketball/matchups/) · [NFL Matchups](/nfl/matchups/) · [College Football Matchups](/college-football/matchups/)
+[NHL Matchups](/nhl/matchups/) · [NBA Matchups](/nba/matchups/) · [WNBA Matchups](/wnba/matchups/) · [MLB Matchups](/mlb/matchups/) · [College Baseball Matchups](/college-baseball/matchups/) · [College Basketball Matchups](/college-basketball/matchups/) · [NFL Matchups](/nfl/matchups/) · [College Football Matchups](/college-football/matchups/)
 
 ## FAQ
 

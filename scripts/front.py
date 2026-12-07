@@ -369,7 +369,7 @@ def result_rows(sport, games, k):
         ml = 'ML' in (seg.get('markets') or ['ML']) and sport.key not in sports.COLLEGE   # college: no moneyline here
         sh = Row('Home (ML)') if ml else None   # short labels (Chris, Dec 6)
         sf = Row('Favorites (ML)') if ml else None
-        spread = {'nhl': 'Puck Line', 'mlb': 'Run Line'}.get(sport.key, 'ATS')
+        spread = {'nhl': 'Puck Line', 'mlb': 'Run Line', 'ncaabase': 'Run Line'}.get(sport.key, 'ATS')
         sa, so = Row(f'Favorites ({spread})'), Row('O/U')
         rows = [x for x in (sh, sf, sa, so) if x]
         for g in games:
@@ -1099,7 +1099,7 @@ def trend_compare(c):
 
 def trend_tip(sport, c):
     """The "i" circle, the same as the Trends page's."""
-    term = ('run-line' if sport and sport.key == 'mlb' else 'spread') if c.get('mk') == 'ats' else TERM_OF.get(c.get('mk'), '')
+    term = ('run-line' if sport and sport.key in ('mlb', 'ncaabase') else 'spread') if c.get('mk') == 'ats' else TERM_OF.get(c.get('mk'), '')
     return info_tip(c['title'], tip_body(c['title'], c.get('meaning') or '', trend_compare(c)), term)
 
 
@@ -2307,7 +2307,7 @@ def yesterday(now_utc):
 # game ends (every game final; its end estimated from the start), down at
 # noon ET the next day or an hour before the next day's first game, the
 # earlier one
-GAME_HOURS = {'nba': 2.5, 'wnba': 2, 'nhl': 2.5, 'nfl': 3.25, 'ncaaf': 3.5, 'ncaab': 2, 'mlb': 3}
+GAME_HOURS = {'nba': 2.5, 'wnba': 2, 'nhl': 2.5, 'nfl': 3.25, 'ncaaf': 3.5, 'ncaab': 2, 'mlb': 3, 'ncaabase': 3}
 
 
 def best_day(S, now_utc):

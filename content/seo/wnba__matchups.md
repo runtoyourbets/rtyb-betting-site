@@ -22,7 +22,7 @@ Two strong starting fives push the first quarter total. A team resting a star ch
 
 ## Matchups in other sports
 
-[NHL First Period](/nhl/matchups/) · [NBA First Quarter & First Half](/nba/matchups/) · [MLB First Inning & First Five](/mlb/matchups/) · [College Basketball First Half](/college-basketball/matchups/) · [NFL First Quarter & First Half](/nfl/matchups/) · [College Football First Quarter & First Half](/college-football/matchups/)
+[NHL First Period](/nhl/matchups/) · [NBA First Quarter & First Half](/nba/matchups/) · [MLB First Inning & First Five](/mlb/matchups/) · [College Baseball](/college-baseball/matchups/) · [College Basketball First Half](/college-basketball/matchups/) · [NFL First Quarter & First Half](/nfl/matchups/) · [College Football First Quarter & First Half](/college-football/matchups/)
 
 ## FAQ
 

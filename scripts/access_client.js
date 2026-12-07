@@ -168,7 +168,7 @@
   // SLOT-LOGIC-END
 
   var SPORT_RE = /\b(NBA|NHL|NFL|NCAAB|NCAAF|MLB|WNBA)\b/;
-  var SLUG_SPORT = { nba: 'NBA', nhl: 'NHL', nfl: 'NFL', mlb: 'MLB', wnba: 'WNBA', 'college-basketball': 'NCAAB', 'college-football': 'NCAAF' };
+  var SLUG_SPORT = { nba: 'NBA', nhl: 'NHL', nfl: 'NFL', mlb: 'MLB', wnba: 'WNBA', 'college-basketball': 'NCAAB', 'college-football': 'NCAAF', 'college-baseball': 'College Baseball' };
   var CHECK = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
   var LOCK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
   var BLUR = '<span class="acc-blur-bar" aria-hidden="true"></span>';

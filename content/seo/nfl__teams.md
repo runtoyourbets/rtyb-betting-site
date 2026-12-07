@@ -26,7 +26,7 @@ Look for teams that lead at halftime and blow it. They're a first half bet even 
 
 ## Team records in other sports
 
-[NHL First Period](/nhl/teams/) · [NBA First Quarter & First Half](/nba/teams/) · [WNBA First Quarter & First Half](/wnba/teams/) · [MLB First Inning & First Five](/mlb/teams/) · [College Basketball First Half](/college-basketball/teams/) · [College Football First Quarter & First Half](/college-football/teams/)
+[NHL First Period](/nhl/teams/) · [NBA First Quarter & First Half](/nba/teams/) · [WNBA First Quarter & First Half](/wnba/teams/) · [MLB First Inning & First Five](/mlb/teams/) · [College Baseball](/college-baseball/teams/) · [College Basketball First Half](/college-basketball/teams/) · [College Football First Quarter & First Half](/college-football/teams/)
 
 ## FAQ
 

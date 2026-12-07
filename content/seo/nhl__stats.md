@@ -22,7 +22,7 @@ Start with Over 1.5 and BTTS Yes. Those are the two numbers that tell you what k
 
 ## Betting stats in other sports
 
-[NBA First Quarter & First Half](/nba/stats/) · [WNBA First Quarter & First Half](/wnba/stats/) · [MLB First Inning & First Five](/mlb/stats/) · [College Basketball First Half](/college-basketball/stats/) · [NFL First Quarter & First Half](/nfl/stats/) · [College Football First Quarter & First Half](/college-football/stats/)
+[NBA First Quarter & First Half](/nba/stats/) · [WNBA First Quarter & First Half](/wnba/stats/) · [MLB First Inning & First Five](/mlb/stats/) · [College Baseball](/college-baseball/stats/) · [College Basketball First Half](/college-basketball/stats/) · [NFL First Quarter & First Half](/nfl/stats/) · [College Football First Quarter & First Half](/college-football/stats/)
 
 ## FAQ
 

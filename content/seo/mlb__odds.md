@@ -38,7 +38,7 @@ NRFI and YRFI live around -120 to +100, so the book with the better price is mos
 
 ## Odds in other sports
 
-[NHL First Period](/nhl/odds/) · [NBA First Quarter & First Half](/nba/odds/) · [WNBA First Quarter & First Half](/wnba/odds/) · [College Basketball First Half](/college-basketball/odds/) · [NFL First Quarter & First Half](/nfl/odds/) · [College Football First Quarter & First Half](/college-football/odds/)
+[NHL First Period](/nhl/odds/) · [NBA First Quarter & First Half](/nba/odds/) · [WNBA First Quarter & First Half](/wnba/odds/) · [College Basketball First Half](/college-basketball/odds/) · [NFL First Quarter & First Half](/nfl/odds/) · [College Football First Quarter & First Half](/college-football/odds/) · [College Baseball](/college-baseball/odds/)
 
 ## FAQ
 

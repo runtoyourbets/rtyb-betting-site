@@ -61,6 +61,11 @@
       "status": "on"
     },
     {
+      "key": "ncaabase",
+      "label": "College Baseball",
+      "status": "on"
+    },
+    {
       "key": "wnba",
       "label": "WNBA",
       "status": "on"

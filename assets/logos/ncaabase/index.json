@@ -1,0 +1,296 @@
+{
+ "alabama-crimson-tide": {
+  "dark": true
+ },
+ "app-state-mountaineers": {
+  "dark": false
+ },
+ "arizona-state-sun-devils": {
+  "dark": false
+ },
+ "arizona-wildcats": {
+  "dark": false
+ },
+ "arkansas-razorbacks": {
+  "dark": false
+ },
+ "arkansas-state-red-wolves": {
+  "dark": true
+ },
+ "auburn-tigers": {
+  "dark": true
+ },
+ "baylor-bears": {
+  "dark": true
+ },
+ "boston-college-eagles": {
+  "dark": true
+ },
+ "byu-cougars": {
+  "dark": true
+ },
+ "cal-poly-mustangs": {
+  "dark": true
+ },
+ "cal-state-bakersfield-roadrunners": {
+  "dark": false
+ },
+ "cal-state-fullerton-titans": {
+  "dark": true
+ },
+ "cal-state-northridge-matadors": {
+  "dark": true
+ },
+ "california-golden-bears": {
+  "dark": true
+ },
+ "charlotte-49ers": {
+  "dark": true
+ },
+ "cincinnati-bearcats": {
+  "dark": true
+ },
+ "clemson-tigers": {
+  "dark": true
+ },
+ "coastal-carolina-chanticleers": {
+  "dark": true
+ },
+ "duke-blue-devils": {
+  "dark": true
+ },
+ "east-carolina-pirates": {
+  "dark": false
+ },
+ "florida-atlantic-owls": {
+  "dark": false
+ },
+ "florida-gators": {
+  "dark": true
+ },
+ "florida-state-seminoles": {
+  "dark": false
+ },
+ "georgia-bulldogs": {
+  "dark": false
+ },
+ "georgia-southern-eagles": {
+  "dark": true
+ },
+ "georgia-state-panthers": {
+  "dark": true
+ },
+ "georgia-tech-yellow-jackets": {
+  "dark": true
+ },
+ "hawaii-rainbow-warriors": {
+  "dark": false
+ },
+ "houston-cougars": {
+  "dark": false
+ },
+ "illinois-fighting-illini": {
+  "dark": true
+ },
+ "indiana-hoosiers": {
+  "dark": true
+ },
+ "iowa-hawkeyes": {
+  "dark": true
+ },
+ "james-madison-dukes": {
+  "dark": false
+ },
+ "kansas-jayhawks": {
+  "dark": true
+ },
+ "kansas-state-wildcats": {
+  "dark": true
+ },
+ "kentucky-wildcats": {
+  "dark": true
+ },
+ "long-beach-state-beach": {
+  "dark": true
+ },
+ "louisiana-ragin-cajuns": {
+  "dark": false
+ },
+ "louisville-cardinals": {
+  "dark": false
+ },
+ "lsu-tigers": {
+  "dark": true
+ },
+ "marshall-thundering-herd": {
+  "dark": true
+ },
+ "maryland-terrapins": {
+  "dark": true
+ },
+ "memphis-tigers": {
+  "dark": false
+ },
+ "miami-hurricanes": {
+  "dark": false
+ },
+ "michigan-state-spartans": {
+  "dark": true
+ },
+ "michigan-wolverines": {
+  "dark": true
+ },
+ "minnesota-golden-gophers": {
+  "dark": false
+ },
+ "mississippi-state-bulldogs": {
+  "dark": true
+ },
+ "missouri-tigers": {
+  "dark": false
+ },
+ "nc-state-wolfpack": {
+  "dark": false
+ },
+ "nebraska-cornhuskers": {
+  "dark": false
+ },
+ "north-carolina-tar-heels": {
+  "dark": true
+ },
+ "northwestern-wildcats": {
+  "dark": true
+ },
+ "notre-dame-fighting-irish": {
+  "dark": true
+ },
+ "ohio-state-buckeyes": {
+  "dark": true
+ },
+ "oklahoma-sooners": {
+  "dark": true
+ },
+ "oklahoma-state-cowboys": {
+  "dark": true
+ },
+ "old-dominion-monarchs": {
+  "dark": true
+ },
+ "ole-miss-rebels": {
+  "dark": true
+ },
+ "oregon-ducks": {
+  "dark": true
+ },
+ "penn-state-nittany-lions": {
+  "dark": true
+ },
+ "pittsburgh-panthers": {
+  "dark": true
+ },
+ "purdue-boilermakers": {
+  "dark": true
+ },
+ "rice-owls": {
+  "dark": true
+ },
+ "rutgers-scarlet-knights": {
+  "dark": true
+ },
+ "south-alabama-jaguars": {
+  "dark": false
+ },
+ "south-carolina-gamecocks": {
+  "dark": true
+ },
+ "south-florida-bulls": {
+  "dark": false
+ },
+ "southern-miss-golden-eagles": {
+  "dark": true
+ },
+ "stanford-cardinal": {
+  "dark": true
+ },
+ "tcu-horned-frogs": {
+  "dark": true
+ },
+ "tennessee-volunteers": {
+  "dark": true
+ },
+ "texas-aandm-aggies": {
+  "dark": true
+ },
+ "texas-longhorns": {
+  "dark": true
+ },
+ "texas-state-bobcats": {
+  "dark": false
+ },
+ "texas-tech-red-raiders": {
+  "dark": true
+ },
+ "troy-trojans": {
+  "dark": true
+ },
+ "tulane-green-wave": {
+  "dark": false
+ },
+ "uab-blazers": {
+  "dark": true
+ },
+ "uc-davis-aggies": {
+  "dark": true
+ },
+ "uc-irvine-anteaters": {
+  "dark": false
+ },
+ "uc-riverside-highlanders": {
+  "dark": true
+ },
+ "uc-san-diego-tritons": {
+  "dark": false
+ },
+ "uc-santa-barbara-gauchos": {
+  "dark": false
+ },
+ "ucf-knights": {
+  "dark": false
+ },
+ "ucla-bruins": {
+  "dark": true
+ },
+ "ul-monroe-warhawks": {
+  "dark": true
+ },
+ "usc-trojans": {
+  "dark": false
+ },
+ "utah-utes": {
+  "dark": true
+ },
+ "utsa-roadrunners": {
+  "dark": true
+ },
+ "vanderbilt-commodores": {
+  "dark": true
+ },
+ "virginia-cavaliers": {
+  "dark": true
+ },
+ "virginia-tech-hokies": {
+  "dark": true
+ },
+ "wake-forest-demon-deacons": {
+  "dark": true
+ },
+ "washington-huskies": {
+  "dark": false
+ },
+ "west-virginia-mountaineers": {
+  "dark": true
+ },
+ "wichita-state-shockers": {
+  "dark": true
+ }
+}

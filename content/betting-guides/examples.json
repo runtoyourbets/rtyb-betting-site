@@ -1064,5 +1064,185 @@
    ],
    "note": "ALA led after one quarter. Bully ball takes a quarter to show up."
   }
+ ],
+ "ncaabase": [
+  {
+   "away": {
+    "code": "LSU",
+    "logo": "lsu-tigers"
+   },
+   "home": {
+    "code": "ARK",
+    "logo": "arkansas-razorbacks"
+   },
+   "label": "LSU @ ARK · 1st Inning 0-0 · F5 2-2",
+   "bets": [
+    {
+     "heading": "NRFI",
+     "name": "NRFI / YRFI",
+     "cells": [
+      {
+       "text": "NRFI",
+       "price": "-120",
+       "res": "won"
+      },
+      {
+       "text": "YRFI",
+       "price": "+100",
+       "res": "lost"
+      }
+     ],
+     "result": "Nobody scored in the 1st: NRFI wins."
+    },
+    {
+     "heading": "First Five (F5) moneyline",
+     "name": "F5 moneyline",
+     "cells": [
+      {
+       "team": "away",
+       "text": "LSU",
+       "price": "+105",
+       "res": "push"
+      },
+      {
+       "team": "home",
+       "text": "ARK",
+       "price": "-125",
+       "res": "push"
+      }
+     ],
+     "result": "Tied 2-2 after five: the 2-way F5 moneyline pushes.",
+     "score": "2-2"
+    },
+    {
+     "heading": "F5 run line",
+     "name": "F5 run line",
+     "cells": [
+      {
+       "team": "away",
+       "text": "LSU +0.5",
+       "price": "-130",
+       "res": "won"
+      },
+      {
+       "team": "home",
+       "text": "ARK -0.5",
+       "price": "+110",
+       "res": "lost"
+      }
+     ],
+     "result": "Tied after five: the underdog at +0.5 wins.",
+     "score": "2-2"
+    },
+    {
+     "heading": "F5 total",
+     "name": "F5 total",
+     "cells": [
+      {
+       "text": "Over 4.5",
+       "price": "-105",
+       "res": "lost"
+      },
+      {
+       "text": "Under 4.5",
+       "price": "-115",
+       "res": "won"
+      }
+     ],
+     "result": "4 runs after five: the Under wins.",
+     "score": "2-2"
+    }
+   ],
+   "score": "0-0"
+  },
+  {
+   "away": {
+    "code": "TENN",
+    "logo": "tennessee-volunteers"
+   },
+   "home": {
+    "code": "UF",
+    "logo": "florida-gators"
+   },
+   "label": "TENN @ UF · 1st Inning 1-0 · F5 5-1",
+   "score": "1-0",
+   "bets": [
+    {
+     "heading": "NRFI",
+     "name": "NRFI / YRFI",
+     "cells": [
+      {
+       "text": "NRFI",
+       "price": "-115",
+       "res": "lost"
+      },
+      {
+       "text": "YRFI",
+       "price": "-105",
+       "res": "won"
+      }
+     ],
+     "result": "TENN scored in the top of the 1st: YRFI wins."
+    },
+    {
+     "heading": "First Five (F5) moneyline",
+     "name": "F5 moneyline",
+     "cells": [
+      {
+       "team": "away",
+       "text": "TENN",
+       "price": "-130",
+       "res": "won"
+      },
+      {
+       "team": "home",
+       "text": "UF",
+       "price": "+110",
+       "res": "lost"
+      }
+     ],
+     "result": "TENN led 5-1 after five: the TENN moneyline wins.",
+     "score": "5-1"
+    },
+    {
+     "heading": "F5 run line",
+     "name": "F5 run line",
+     "cells": [
+      {
+       "team": "away",
+       "text": "TENN -0.5",
+       "price": "+105",
+       "res": "won"
+      },
+      {
+       "team": "home",
+       "text": "UF +0.5",
+       "price": "-125",
+       "res": "lost"
+      }
+     ],
+     "result": "TENN led after five: TENN -0.5 covers.",
+     "score": "5-1"
+    },
+    {
+     "heading": "F5 total",
+     "name": "F5 total",
+     "cells": [
+      {
+       "text": "Over 4.5",
+       "price": "-110",
+       "res": "won"
+      },
+      {
+       "text": "Under 4.5",
+       "price": "-110",
+       "res": "lost"
+      }
+     ],
+     "result": "6 runs after five: the Over wins.",
+     "score": "5-1"
+    }
+   ]
+  }
  ]
 }

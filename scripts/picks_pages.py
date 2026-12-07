@@ -39,8 +39,8 @@ def theme_def(t, key):
     line = picks_v2.LINE_WORD.get(key, 'spread').lower()
     return {
         'Stacked': 'Four or more narratives line up behind the play.',
-        'Over': {'nhl': 'Leans to the Over or BTTS Yes.', 'mlb': 'Leans to the Over or YRFI.'}.get(key, 'Leans to the Over.'),
-        'Under': {'nhl': 'Leans to the Under or BTTS No.', 'mlb': 'Leans to the Under or NRFI.'}.get(key, 'Leans to the Under.'),
+        'Over': {'nhl': 'Leans to the Over or BTTS Yes.', 'mlb': 'Leans to the Over or YRFI.', 'ncaabase': 'Leans to the Over or YRFI.'}.get(key, 'Leans to the Over.'),
+        'Under': {'nhl': 'Leans to the Under or BTTS No.', 'mlb': 'Leans to the Under or NRFI.', 'ncaabase': 'Leans to the Under or NRFI.'}.get(key, 'Leans to the Under.'),
         'Chalk': f'Leans to the favorite: a minus price, or laying the {line}.',
         'Plus': f'Leans to the underdog: a plus price, or getting the {line}.',
         'Rider': 'A streak that is still running backs the lean.',

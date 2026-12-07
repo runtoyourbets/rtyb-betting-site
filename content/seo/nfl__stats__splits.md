@@ -22,7 +22,7 @@ Rest. A team on short rest against a rested team can start slow, and the rest ed
 
 ## Splits in other sports
 
-[NHL First Period](/nhl/stats/splits/) · [NBA First Quarter & First Half](/nba/stats/splits/) · [WNBA First Quarter & First Half](/wnba/stats/splits/) · [MLB First Inning & First Five](/mlb/stats/splits/) · [College Basketball First Half](/college-basketball/stats/splits/) · [College Football First Quarter & First Half](/college-football/stats/splits/)
+[NHL First Period](/nhl/stats/splits/) · [NBA First Quarter & First Half](/nba/stats/splits/) · [WNBA First Quarter & First Half](/wnba/stats/splits/) · [MLB First Inning & First Five](/mlb/stats/splits/) · [College Baseball](/college-baseball/stats/splits/) · [College Basketball First Half](/college-basketball/stats/splits/) · [College Football First Quarter & First Half](/college-football/stats/splits/)
 
 ## FAQ
 

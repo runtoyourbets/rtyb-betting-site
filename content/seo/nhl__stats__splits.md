@@ -22,7 +22,7 @@ Back-to-backs. Teams on the second night can start flat, and the first period is
 
 ## Splits in other sports
 
-[NBA First Quarter & First Half](/nba/stats/splits/) · [WNBA First Quarter & First Half](/wnba/stats/splits/) · [MLB First Inning & First Five](/mlb/stats/splits/) · [College Basketball First Half](/college-basketball/stats/splits/) · [NFL First Quarter & First Half](/nfl/stats/splits/) · [College Football First Quarter & First Half](/college-football/stats/splits/)
+[NBA First Quarter & First Half](/nba/stats/splits/) · [WNBA First Quarter & First Half](/wnba/stats/splits/) · [MLB First Inning & First Five](/mlb/stats/splits/) · [College Baseball](/college-baseball/stats/splits/) · [College Basketball First Half](/college-basketball/stats/splits/) · [NFL First Quarter & First Half](/nfl/stats/splits/) · [College Football First Quarter & First Half](/college-football/stats/splits/)
 
 ## FAQ
 

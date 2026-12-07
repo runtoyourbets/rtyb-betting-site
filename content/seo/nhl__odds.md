@@ -38,7 +38,7 @@ The 1.5 total never moves, so the books move the price. When the 1P Over is -160
 
 ## Odds in other sports
 
-[NBA First Quarter & First Half](/nba/odds/) · [WNBA First Quarter & First Half](/wnba/odds/) · [MLB First Inning & First Five](/mlb/odds/) · [College Basketball First Half](/college-basketball/odds/) · [NFL First Quarter & First Half](/nfl/odds/) · [College Football First Quarter & First Half](/college-football/odds/)
+[NBA First Quarter & First Half](/nba/odds/) · [WNBA First Quarter & First Half](/wnba/odds/) · [MLB First Inning & First Five](/mlb/odds/) · [College Baseball](/college-baseball/odds/) · [College Basketball First Half](/college-basketball/odds/) · [NFL First Quarter & First Half](/nfl/odds/) · [College Football First Quarter & First Half](/college-football/odds/)
 
 ## FAQ
 

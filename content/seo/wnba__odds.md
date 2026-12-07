@@ -37,7 +37,7 @@ Small numbers, so shop the half point first and the price second.
 
 ## Odds in other sports
 
-[NHL First Period](/nhl/odds/) · [NBA First Quarter & First Half](/nba/odds/) · [MLB First Inning & First Five](/mlb/odds/) · [College Basketball First Half](/college-basketball/odds/) · [NFL First Quarter & First Half](/nfl/odds/) · [College Football First Quarter & First Half](/college-football/odds/)
+[NHL First Period](/nhl/odds/) · [NBA First Quarter & First Half](/nba/odds/) · [MLB First Inning & First Five](/mlb/odds/) · [College Baseball](/college-baseball/odds/) · [College Basketball First Half](/college-basketball/odds/) · [NFL First Quarter & First Half](/nfl/odds/) · [College Football First Quarter & First Half](/college-football/odds/)
 
 ## FAQ
 

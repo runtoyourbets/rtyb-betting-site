@@ -26,7 +26,7 @@ Sort by units, not win %. A team that wins the first period 60% of the time at -
 
 ## Team records in other sports
 
-[NBA First Quarter & First Half](/nba/teams/) · [WNBA First Quarter & First Half](/wnba/teams/) · [MLB First Inning & First Five](/mlb/teams/) · [College Basketball First Half](/college-basketball/teams/) · [NFL First Quarter & First Half](/nfl/teams/) · [College Football First Quarter & First Half](/college-football/teams/)
+[NBA First Quarter & First Half](/nba/teams/) · [WNBA First Quarter & First Half](/wnba/teams/) · [MLB First Inning & First Five](/mlb/teams/) · [College Baseball](/college-baseball/teams/) · [College Basketball First Half](/college-basketball/teams/) · [NFL First Quarter & First Half](/nfl/teams/) · [College Football First Quarter & First Half](/college-football/teams/)
 
 ## FAQ
 

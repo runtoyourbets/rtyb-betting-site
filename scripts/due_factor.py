@@ -162,7 +162,7 @@ def segments(sp):
                 ('game', 'Game', True, [M_HOME_ML(), M_FAV_ML(), Market('pl', 'Puck Line', 'Fav', 'Dog', 'win', 'dim', fav_ats),
                                              M_OU(), Market('ot', 'OT / SO', 'OT / SO', 'Regulation', 'win', 'dim', went_ot(key))])]
                 # no 2nd / 3rd Period (Chris, Nov 28: as on Streaks)
-    if key == 'mlb':
+    if key in ('mlb', 'ncaabase'):
         return [('1i', '1st Inning', False, [Market('nrfi', 'NRFI / YRFI', 'NRFI', 'YRFI', 'cool', 'warm', nrfi)]),
                 ('f5', 'First 5', False, [M_HOME_ML(), M_FAV_ML(), Market('rl', 'Run Line', 'Fav', 'Dog', 'win', 'dim', fav_ats),
                                           M_OU()]),

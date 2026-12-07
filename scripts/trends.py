@@ -51,10 +51,10 @@ RULES = {
 LOG_VERSION = 2   # 2: cards carry the tooltip's 'last' line (and 'avg' on 3-way cards), no row facts
 
 # A loss by this much or more is a "blowout" (the tooltips say 3+ goals for NHL)
-BIG_LOSS = {'nhl': 3, 'nfl': 14, 'ncaaf': 17, 'nba': 10, 'wnba': 10, 'ncaab': 10, 'mlb': 4}
-SCORE_WORD = {'nhl': 'goals', 'mlb': 'runs'}
+BIG_LOSS = {'nhl': 3, 'nfl': 14, 'ncaaf': 17, 'nba': 10, 'wnba': 10, 'ncaab': 10, 'mlb': 4, 'ncaabase': 5}
+SCORE_WORD = {'nhl': 'goals', 'mlb': 'runs', 'ncaabase': 'runs'}
 MARKET_TAG = {'ml': 'ML', 'ats': 'Spread', 'total': 'O/U', 'btts': 'BTTS', 'ml3': '3-way', 'rfi': '', 'tt': 'TT'}
-SPREAD_WORD = {'mlb': 'run line', 'nhl': 'puck line'}
+SPREAD_WORD = {'mlb': 'run line', 'ncaabase': 'run line', 'nhl': 'puck line'}
 DOW = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
 
 
@@ -130,7 +130,7 @@ def prepare(sp, doc):
     G = {g, date, k-independent context}."""
     teams = doc.get('teams') or {}
     big = BIG_LOSS.get(sp['key'], 10)
-    college = sp['key'] in ('ncaaf', 'ncaab')
+    college = sp['key'] in ('ncaaf', 'ncaab', 'ncaabase')
     games = sorted((g for gs in (doc.get('games') or {}).values() for g in gs
                     if g.get('state') not in ('postponed', 'canceled') and g.get('start')),
                    key=lambda g: (g['start'], str(g['id'])))
@@ -355,12 +355,12 @@ def side_angles(sp):
         ('off_loss3', lambda G, c, f, p: bool(c['prev'] and c['prev']['big'])),
         ('off_shutout', lambda G, c, f, p: bool(c['prev'] and c['prev']['shutout'])),
     ]
-    if sp['key'] not in ('mlb', 'nfl', 'ncaaf'):
+    if sp['key'] not in ('mlb', 'ncaabase', 'nfl', 'ncaaf'):
         A += [
             ('b2b', lambda G, c, f, p: c['rest'] == 0 and G['sides'][other(c['side'])]['rest'] != 0),
             ('b2b_opp', lambda G, c, f, p: c['rest'] != 0 and G['sides'][other(c['side'])]['rest'] == 0),
         ]
-    if sp['key'] != 'mlb':
+    if sp['key'] not in ('mlb', 'ncaabase'):
         A += [
             ('rested', lambda G, c, f, p: rest_edge(G) and c['rest'] > G['sides'][other(c['side'])]['rest']),
             ('tired', lambda G, c, f, p: rest_edge(G) and c['rest'] < G['sides'][other(c['side'])]['rest']),
@@ -411,7 +411,7 @@ def game_angles(sp):
     """[(id, test(G, fav))]"""
     def rest(G, s):
         return G['sides'][s]['rest']
-    types = ['conf', 'nonconf'] if sp['key'] in ('ncaaf', 'ncaab', 'wnba') else ['div', 'conf', 'nonconf']
+    types = ['conf', 'nonconf'] if sp['key'] in ('ncaaf', 'ncaab', 'ncaabase', 'wnba') else ['div', 'conf', 'nonconf']
     A = [(t, (lambda t: lambda G, f: G['type'] == t)(t)) for t in types]
     A += [
         ('off_loss_game', lambda G, f: any(c['prev'] and c['prev']['lost'] for c in G['sides'].values())),
@@ -420,7 +420,7 @@ def game_angles(sp):
         ('home_fav_game', lambda G, f: f == 'home'),
         ('home_dog_game', lambda G, f: f == 'away'),
     ]
-    if sp['key'] != 'mlb':
+    if sp['key'] not in ('mlb', 'ncaabase'):
         A += [
             ('rest_edge', lambda G, f: None not in (rest(G, 'away'), rest(G, 'home')) and rest(G, 'away') != rest(G, 'home')),
             ('even_rest', lambda G, f: None not in (rest(G, 'away'), rest(G, 'home')) and rest(G, 'away') == rest(G, 'home')),
@@ -439,7 +439,7 @@ def angle_text(sp, T, group, aid, k=None):
     big, word = BIG_LOSS.get(sp['key'], 10), SCORE_WORD.get(sp['key'], 'points')
     for f in ('title', 'meaning'):
         t[f] = (t.get(f) or '').replace('{segment}', seg_words(sp, k) if k else 'opening segment').replace('{blowout_margin}', f'{big} {word}')
-    if sp['key'] == 'mlb':
+    if sp['key'] in ('mlb', 'ncaabase'):
         t['title'] = {'conf': 'League games', 'nonconf': 'Interleague games'}.get(aid, t['title'])
     return t['title'], t['meaning']
 

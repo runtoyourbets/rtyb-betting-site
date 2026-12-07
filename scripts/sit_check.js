@@ -22,7 +22,7 @@ function engine(sport, D) {
     vm.runInContext('(function(window) {' + fs.readFileSync(path.join(ROOT, 'assets', 'splits', d + '.js'), 'utf8') + '\n})(window);', sandbox);
   });
   vm.runInContext('(function(window) {' + fs.readFileSync(path.join(ROOT, 'assets', 'situational.js'), 'utf8') + '\n})(window);', sandbox);
-  var segs = (D.segments || []).concat((D.fullRun || []).filter(function(x) { return x.key === 'game' || (x.key === '2h' && sport !== 'nhl' && sport !== 'mlb'); }));
+  var segs = (D.segments || []).concat((D.fullRun || []).filter(function(x) { return x.key === 'game' || (x.key === '2h' && sport !== 'nhl' && (sport !== 'mlb' && sport !== 'ncaabase')); }));
   return { segs: segs, E: sandbox.window.RTYBSit.create({ sport: sport, segments: segs, teams: D.teams || {}, seasons: [{ key: 'current', label: D.seasonLabel, games: D.games || {} }],
     conf: D.conf, rivals: D.rivals, totalCuts: D.totalCuts, tz: D.tz || null, today: '2099-01-01',
     comboLocked: function() { return false; }, tonightLocked: function() { return false; }, locked: function() { return false; }, lockHtml: function() { return ''; } }) };

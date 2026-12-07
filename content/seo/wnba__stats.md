@@ -22,7 +22,7 @@ Ties happen more in short quarters. Look at the Tie row before you lay a price o
 
 ## Betting stats in other sports
 
-[NHL First Period](/nhl/stats/) · [NBA First Quarter & First Half](/nba/stats/) · [MLB First Inning & First Five](/mlb/stats/) · [College Basketball First Half](/college-basketball/stats/) · [NFL First Quarter & First Half](/nfl/stats/) · [College Football First Quarter & First Half](/college-football/stats/)
+[NHL First Period](/nhl/stats/) · [NBA First Quarter & First Half](/nba/stats/) · [MLB First Inning & First Five](/mlb/stats/) · [College Baseball](/college-baseball/stats/) · [College Basketball First Half](/college-basketball/stats/) · [NFL First Quarter & First Half](/nfl/stats/) · [College Football First Quarter & First Half](/college-football/stats/)
 
 ## FAQ
 

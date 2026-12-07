@@ -22,7 +22,7 @@ Starter against starter. Check both pitchers' first-inning numbers before you lo
 
 ## Matchups in other sports
 
-[NHL First Period](/nhl/matchups/) · [NBA First Quarter & First Half](/nba/matchups/) · [WNBA First Quarter & First Half](/wnba/matchups/) · [College Basketball First Half](/college-basketball/matchups/) · [NFL First Quarter & First Half](/nfl/matchups/) · [College Football First Quarter & First Half](/college-football/matchups/)
+[NHL First Period](/nhl/matchups/) · [NBA First Quarter & First Half](/nba/matchups/) · [WNBA First Quarter & First Half](/wnba/matchups/) · [College Basketball First Half](/college-basketball/matchups/) · [NFL First Quarter & First Half](/nfl/matchups/) · [College Football First Quarter & First Half](/college-football/matchups/) · [College Baseball](/college-baseball/matchups/)
 
 ## FAQ
 

@@ -37,7 +37,7 @@ First quarter totals sit at 9.5 or 10.5 most weeks. When one book has 9.5 and an
 
 ## Odds in other sports
 
-[NHL First Period](/nhl/odds/) · [NBA First Quarter & First Half](/nba/odds/) · [WNBA First Quarter & First Half](/wnba/odds/) · [MLB First Inning & First Five](/mlb/odds/) · [College Basketball First Half](/college-basketball/odds/) · [NFL First Quarter & First Half](/nfl/odds/)
+[NHL First Period](/nhl/odds/) · [NBA First Quarter & First Half](/nba/odds/) · [WNBA First Quarter & First Half](/wnba/odds/) · [MLB First Inning & First Five](/mlb/odds/) · [College Baseball](/college-baseball/odds/) · [College Basketball First Half](/college-basketball/odds/) · [NFL First Quarter & First Half](/nfl/odds/)
 
 ## FAQ
 

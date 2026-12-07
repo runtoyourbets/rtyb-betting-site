@@ -30,7 +30,7 @@ class CombosTest(unittest.TestCase):
     def test_the_page_draws_from_the_sport_data(self):
         self.assertIn("else if (SECTION === 'combos') { renderCombos(); spMount(renderCombos); }", JS)   # the season picker (Dec 6)
         self.assertIn("'days', 'combos', 'edges'", JS)   # NHL reads sport.json
-        self.assertIn("var want = D.sport === 'nhl' ? ['1p', 'game'] : D.sport === 'mlb' ? ['f5', 'game'] : ['1q', '1h', 'game'];", JS)
+        self.assertIn("var want = D.sport === 'nhl' ? ['1p', 'game'] : (D.sport === 'mlb' || D.sport === 'ncaabase') ? ['f5', 'game'] : ['1q', '1h', 'game'];", JS)
 
     def test_views_and_names(self):
         self.assertIn("[['pairings', 'Pairings'], ['sides', 'Sides'], ['totals', 'Totals']]", JS)

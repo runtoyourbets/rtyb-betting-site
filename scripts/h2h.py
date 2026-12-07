@@ -37,7 +37,7 @@ import sports
 from sport_build import ET, read_json, write_json
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-COLLEGE = ('ncaab', 'ncaaf')
+COLLEGE = ('ncaab', 'ncaaf', 'ncaabase')
 ANGLE_DAYS = 4     # the angle: games in the next 4 days
 ANGLE_BETS = 4     # bets per game
 ANGLE_ROWS = 4     # trends per bet

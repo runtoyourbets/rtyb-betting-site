@@ -48,7 +48,7 @@ function sit(ctx, sport) {
   var D = ctx.D, Sit = sandbox.window.RTYBSit;
   if (!Sit) return;
   ctx.sit = Sit.create({ sport: sport, segments: D.segments || [], teams: D.teams, seasons: [{ key: 'current', label: D.seasonLabel, games: D.games }],
-    conf: D.conf, rivals: D.rivals, totalCuts: D.totalCuts, tz: D.tz || null, today: ctx.today, ties: sport === 'nhl' || sport === 'mlb',
+    conf: D.conf, rivals: D.rivals, totalCuts: D.totalCuts, tz: D.tz || null, today: ctx.today, ties: sport === 'nhl' || (sport === 'mlb' || sport === 'ncaabase'),
     comboLocked: function() { return false; }, tonightLocked: function() { return false; }, locked: function() { return false; }, lockHtml: function() { return ''; } });
 }
 // a past season's context (Dec 6: the team page's season picker): the same

@@ -22,7 +22,7 @@ Fast team against fast team pushes the first quarter total. Slow against slow si
 
 ## Matchups in other sports
 
-[NHL First Period](/nhl/matchups/) · [WNBA First Quarter & First Half](/wnba/matchups/) · [MLB First Inning & First Five](/mlb/matchups/) · [College Basketball First Half](/college-basketball/matchups/) · [NFL First Quarter & First Half](/nfl/matchups/) · [College Football First Quarter & First Half](/college-football/matchups/)
+[NHL First Period](/nhl/matchups/) · [WNBA First Quarter & First Half](/wnba/matchups/) · [MLB First Inning & First Five](/mlb/matchups/) · [College Baseball](/college-baseball/matchups/) · [College Basketball First Half](/college-basketball/matchups/) · [NFL First Quarter & First Half](/nfl/matchups/) · [College Football First Quarter & First Half](/college-football/matchups/)
 
 ## FAQ
 

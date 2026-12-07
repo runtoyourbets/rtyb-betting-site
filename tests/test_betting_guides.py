@@ -17,7 +17,7 @@ import guides  # noqa: E402
 import sports  # noqa: E402
 
 ROOT = os.path.join(os.path.dirname(__file__), '..')
-FILES = ['index', 'first-segment-betting', 'nhl', 'nba', 'wnba', 'mlb', 'college-basketball', 'nfl',
+FILES = ['index', 'first-segment-betting', 'nhl', 'nba', 'wnba', 'mlb', 'college-basketball', 'college-baseball', 'nfl',
          'college-football', 'moneyline', 'spread', 'totals', '3-way-moneyline', 'btts', 'nrfi-yrfi',
          'first-five', 'units']
 
@@ -133,7 +133,7 @@ class PagesTest(unittest.TestCase):
 
     def test_built_pages_indexed_with_breadcrumbs(self):
         sitemap = open(os.path.join(ROOT, 'sitemap.xml'), encoding='utf-8').read()
-        self.assertEqual(len(pages()), 17)
+        self.assertEqual(len(pages()), 18)
         for rel in pages():
             page = open(os.path.join(ROOT, rel, 'index.html'), encoding='utf-8').read()
             with self.subTest(rel):

@@ -22,7 +22,7 @@ Teams coming off a shutout loss. That row tells you whether a bad night carries 
 
 ## Splits in other sports
 
-[NHL First Period](/nhl/stats/splits/) · [NBA First Quarter & First Half](/nba/stats/splits/) · [WNBA First Quarter & First Half](/wnba/stats/splits/) · [College Basketball First Half](/college-basketball/stats/splits/) · [NFL First Quarter & First Half](/nfl/stats/splits/) · [College Football First Quarter & First Half](/college-football/stats/splits/)
+[NHL First Period](/nhl/stats/splits/) · [NBA First Quarter & First Half](/nba/stats/splits/) · [WNBA First Quarter & First Half](/wnba/stats/splits/) · [College Basketball First Half](/college-basketball/stats/splits/) · [NFL First Quarter & First Half](/nfl/stats/splits/) · [College Football First Quarter & First Half](/college-football/stats/splits/) · [College Baseball](/college-baseball/stats/splits/)
 
 ## FAQ
 

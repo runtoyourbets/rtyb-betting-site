@@ -22,7 +22,7 @@ Tempo against tempo. Two up-tempo offenses push the first quarter total; two gro
 
 ## Matchups in other sports
 
-[NHL First Period](/nhl/matchups/) · [NBA First Quarter & First Half](/nba/matchups/) · [WNBA First Quarter & First Half](/wnba/matchups/) · [MLB First Inning & First Five](/mlb/matchups/) · [College Basketball First Half](/college-basketball/matchups/) · [NFL First Quarter & First Half](/nfl/matchups/)
+[NHL First Period](/nhl/matchups/) · [NBA First Quarter & First Half](/nba/matchups/) · [WNBA First Quarter & First Half](/wnba/matchups/) · [MLB First Inning & First Five](/mlb/matchups/) · [College Baseball](/college-baseball/matchups/) · [College Basketball First Half](/college-basketball/matchups/) · [NFL First Quarter & First Half](/nfl/matchups/)
 
 ## FAQ
 
