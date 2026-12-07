@@ -6511,6 +6511,50 @@
    "tier": "B",
    "units": 0.9091
   },
+  "ncaab|401920204|1h|total|hi": {
+   "against": 0,
+   "agree": 3,
+   "align": "Aligned",
+   "away": "north-carolina-central-eagles",
+   "date": "2026-12-07",
+   "evidence": [
+    "E1",
+    "E4",
+    "E8"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401920204",
+   "home": "vcu-rams",
+   "id": "ncaab|401920204|1h|total|hi",
+   "line": 66.5,
+   "lines": [
+    "VCU 1H total, season badge 75% (6-2) +3.63u",
+    "VCU 1H total, 5 straight O",
+    "Projection 1H 74.2 vs 66.5"
+   ],
+   "mkt": "total",
+   "net": 5,
+   "other": null,
+   "pick": "1H Over 66.5",
+   "posted": "2026-12-07T12:12Z",
+   "price": -118,
+   "says": [
+    "VCU has gone Over in the 1st half in 6 of 8 this season (75%).",
+    "VCU has gone Over in 5 straight 1st halfs.",
+    "Season scoring averages project 74.2 in the 1st half, against a total of 66.5."
+   ],
+   "seg": "1h",
+   "sel": "hi",
+   "sport": "ncaab",
+   "start": "2026-12-08T00:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Rider"
+   ],
+   "tier": "B"
+  },
   "ncaab|401920696|game|ats|away": {
    "against": 2,
    "agree": 4,
