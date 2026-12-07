@@ -10,18 +10,12 @@ the rest of the site, and every team row shows its conference-game count:
 a team needs MIN_CONF (3) to be ranked (Dec 2 spec: 3-4 conference games is
 about 20% of an 18-20 game slate).
 
-One static page per conference, built from {slug}/data.json (this season)
-and the history file (last season), a season pill at the top:
-  Up next      the next conference games (the Slate's cards)
-  Rematches    upcoming games between two teams that already met in
-               conference play this season, with the first meeting
-  Standings    every team's conference record: SU, 1H spread and O/U,
-               game spread and O/U
-  League       the conference's home / road / favorite / dog / Over rates
-               in conference play, next to all of Division I
-  Streaks      current runs of 3+ in conference games
-Pages only for now: the main Picks, Trends and Streaks pages don't filter
-by conference yet.
+One page per conference (Chris, Dec 7 pm): Standings first (the Teams
+index for its teams: Conference · All · Non-conference, then the season
+pills), then a few of each index page's cards for its teams: Matchups,
+Odds, Streaks, Trends, Picks (when there are any), and last season's
+conference tournament (Postseason). Every "More" link opens that index page
+on the conference (?conf=slug, the pages' conference dropdown).
 """
 import html as html_lib
 import json
@@ -35,7 +29,6 @@ import sports
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MIN_CONF = 3          # conference games before a team is ranked
-UP_NEXT = 12          # cards in Up next
 # per sport: (slug, short name, the teams file's conference name)
 LAUNCH = {
     'ncaab': [('acc', 'ACC', 'Atlantic Coast Conference'), ('big-ten', 'Big Ten', 'Big Ten Conference'),
@@ -233,118 +226,194 @@ class Season:
 
 
 # ------------------------------------------------------------ the HTML
-def team_cell(S, slug, root):
-    href = f"{root}{S.sp['slug']}/teams/{slug}/"
-    return (f'<a class="cf-team" href="{href}">{S.sport.badge(slug, 22, root)}'
-            f'<span class="tn-full">{esc(S.sport.team(slug).get("short") or S.sport.full_name(slug))}</span>'
-            f'<span class="tn-short">{esc(S.sport.code(slug))}</span></a>')
+# The page (Chris, Dec 7 pm), top to bottom: Standings (the Teams index for
+# the conference's teams, assets/sport.js data-conf: Conference · All ·
+# Non-conference, then the season pills), Matchups (2), Odds (3), Streaks
+# (3), Trends (3), Picks (when the conference has any), Postseason (last
+# season's conference tournament). Each "More" link opens that index page
+# on the conference (?conf=slug, the dropdown's value).
+MATCHUPS, ODDS_N, CARDS = 2, 3, 3
 
 
-def standings_html(S, root):
-    rows = S.team_rows()
-    ranked = sorted(rows.items(), key=lambda x: (x[1]['gp'] < MIN_CONF, -(x[1]['ats'].pct or -1), -x[1]['ats'].u, -x[1]['gp'], x[0]))
-    tag = S.sp['segments'][0]['tag']
-    heads = [('gp', 'Conf games'), ('su', 'Straight up'), ('ats', f'{tag} spread'), ('tot', f'{tag} Over'), ('gats', 'Game spread'), ('gtot', 'Game Over')]
-    body = ''
-    for slug, r in ranked:
-        few = r['gp'] < MIN_CONF
-        cells = ''.join(
-            f'<td data-label="{esc(lbl)}">' + (str(r['gp']) if key == 'gp' else r[key].html(push=key not in ('su',))) + '</td>'
-            for key, lbl in heads)
-        body += f'<tr{" class=\"cf-few\"" if few else ""}><th scope="row">{team_cell(S, slug, root)}</th>{cells}</tr>'
-    head = '<tr><th scope="col">Team</th>' + ''.join(f'<th scope="col">{esc(lbl)}</th>' for _, lbl in heads) + '</tr>'
-    note = (f'<p class="cf-note">Conference games only, graded at the closing line. Ranked by {esc(tag)} cover %, '
-            f'teams with {MIN_CONF}+ conference games first; the rest are muted until they get there. '
-            'Spreads and totals: W-L-P (O-U-P).</p>')
-    return f'<div class="st-card cf-card"><div class="st-head"><h4>Conference standings, betting</h4></div><table class="cf-tbl"><thead>{head}</thead><tbody>{body}</tbody></table>{note}</div>'
+def conf_slug(name):
+    """'Big Ten Conference' -> 'big-ten'; assets/sport.js confSlug, the same rule."""
+    short = re.sub(r' Conference$', '', name)
+    return {'Atlantic Coast': 'acc', 'Southeastern': 'sec'}.get(short) or re.sub(r'[^a-z0-9]+', '-', short.lower()).strip('-')
 
 
-def league_html(S, d1):
-    mine, all_ = S.league(S.finals), S.league(d1)
-    rows = ''
-    for (label, r), (_, a) in zip(mine, all_):
-        rows += (f'<tr><th scope="row">{esc(label)}</th><td data-label="Conference">{r.html()}</td>'
-                 f'<td data-label="Units">{front.units_pill(r.u, r.priced) if r.n else "-"}</td>'
-                 f'<td data-label="All D-I">{(str(a.pct) + "%") if a.n else "-"}</td></tr>')
-    head = '<tr><th scope="col">In conference play</th><th scope="col">Conference</th><th scope="col">Units</th><th scope="col">All D-I</th></tr>'
-    return (f'<div class="st-card cf-card"><div class="st-head"><h4>League trends, conference play</h4></div>'
-            f'<table class="cf-tbl cf-lg"><thead>{head}</thead><tbody>{rows}</tbody></table>'
-            '<p class="cf-note">All D-I: the same bet in every Division I game that season, for comparison.</p></div>')
+def block(sec_id, title, body, more_href=None, more_text=''):
+    links = f'<div class="fr-links">{front.more_link(more_href, more_text)}</div>' if more_href else ''
+    return f'<section class="fr-sec cf-sec" id="{sec_id}"><div class="fr-head"><h2>{esc(title)}</h2></div>{body}{links}</section>'
 
 
-def streaks_html(S, root):
-    xs = S.streaks()
-    if not xs:
-        return '<div class="st-card cf-card"><div class="st-head"><h4>Streaks in conference play</h4></div><p class="cf-note">No current runs of 3 or more yet.</p></div>'
-    items = ''.join(f'<li class="cf-stk"><span class="sk-len {front.heat_cls(n)}">{n}</span>{team_cell(S, t, root)}<span class="cf-stk-w">{esc(w)} in a row</span></li>'
-                    for n, t, w in xs[:20])
-    return f'<div class="st-card cf-card"><div class="st-head"><h4>Streaks in conference play</h4></div><ul class="cf-stks">{items}</ul></div>'
+def empty(text):
+    return f'<p class="fr-empty">{esc(text)}</p>'
 
 
-def first_meeting(S, d, g):
-    """'Dec 3: PUR 78-70 @ IU · 1H PUR -2.5 covered, Over 68.5'."""
-    sc = f"{S.sport.code(g['away'])} {g.get('as')} @ {S.sport.code(g['home'])} {g.get('hs')}" if g.get('as') is not None else ''
-    bits = [datetime.fromisoformat(d).strftime('%b %-d'), sc]
-    r1, o1, tag = (g.get('res') or {}).get(S.k1) or {}, (g.get('odds') or {}).get(S.k1) or {}, S.sp['segments'][0]['tag']
-    a = (o1.get('ats') or {}).get('away') or {}
-    if isinstance(a.get('line'), (int, float)) and r1.get('ats') in ('W', 'L', 'P'):
-        fav = 'away' if a['line'] < 0 else 'home'
-        line = a['line'] if fav == 'away' else -a['line']
-        res = side_res(r1, 'ats', fav)
-        bits.append(f"{tag} {S.sport.code(g[fav])} {line:+g} {'covered' if res == 'W' else 'push' if res == 'P' else 'did not cover'}")
-    t = o1.get('total') or {}
-    if isinstance(t.get('line'), (int, float)) and r1.get('tot') in ('O', 'U', 'P'):
-        bits.append(f"{tag} {'Over' if r1['tot'] == 'O' else 'Under' if r1['tot'] == 'U' else 'push'} {t['line']:g}")
-    return ' · '.join(esc(b) for b in bits if b)
+def standings_block(sp, sport, conf, name, members, root):
+    """The Teams index's table and Leaders for these teams (drawn by assets/sport.js);
+    a plain list of the teams until it loads."""
+    plain = ''.join(f'<li>{sport.link(t, sport.badge(t, 22, root) + " " + esc(sport.full_name(t)), root, "cf-team")}</li>' for t in members)
+    pills = ('<div class="seg-toggle cf-scope" id="cfScope" role="group" aria-label="Games">'
+             + ''.join(f'<button class="seg-btn" type="button" data-cf-scope="{v}" aria-pressed="false">{lbl}</button>'
+                       for v, lbl in (('conf', 'Conference'), ('all', 'All'), ('non', 'Non-conference'))) + '</div>')
+    return (f'<section class="fr-sec cf-sec" id="standings"><div class="fr-head"><h2>Standings</h2></div>{pills}'
+            f'<div id="sportApp" data-section="teams" data-conf="{esc(conf)}" data-conf-name="{esc(name)}"><ul class="cf-plain">{plain}</ul></div></section>')
 
 
-def rematches_html(S, today, root):
-    xs = S.rematches(today)
+def future_games(sport, members, now):
+    """[(date, game)] not started yet with one of the conference's teams, in start order."""
+    out = [(d, g) for d, g in sport.all_games() if (g['away'] in members or g['home'] in members)
+           and g.get('state') not in ('final', 'postponed', 'canceled') and not front.started(g, now)]
+    return sorted(out, key=lambda x: (x[1].get('start') or x[0], x[1]['away']))
+
+
+def matchups_block(sp, sport, members, name, slug, today, now, root):
+    xs = future_games(sport, members, now)
+    conf = [x for x in xs if x[1]['away'] in members and x[1]['home'] in members]
+    pick = (conf or xs)[:MATCHUPS]
+    body = (f'<div class="sl-cards cf-two-up">{"".join(front.slate_card(sport, d, g, today, now, root, show_sport=False) for d, g in pick)}</div>'
+            if pick else empty(f'No {name} games on the schedule yet.'))
+    return block('matchups', 'Next Conference Matchups' if conf else 'Next Matchups', body,
+                 f'{root}{sport.matchups}?conf={slug}', f'More {name} Matchups')
+
+
+def odds_block(sp, sport, members, name, slug, today, now, root):
+    xs = [(d, g) for d, g in future_games(sport, members, now) if front.game_lined(sport, g)][:ODDS_N]
+    body = (f'<div class="sl-cards">{"".join(front.slate_card(sport, d, g, today, now, root, odds=True, show_sport=False) for d, g in xs)}</div>'
+            if xs else empty(f'No lines posted for {name} games yet.'))
+    return block('odds', 'Odds', body, f'{root}{sport.odds_page}?conf={slug}', f'More {name} Odds')
+
+
+def streaks_block(sp, sport, members, name, slug, now_utc, root):
+    xs = [x for x in front.streaks({sport.key: sport}, now_utc, hub=True, need=front.IX_STREAK_MIN, skip_k=front.IX_STREAK_SKIP, lead=False)
+          if x['game'][x['side']] in members][:CARDS]
+    body = (f'<div class="sl-cards">{"".join(front.streak_ix_card(x, now_utc, root) for x in xs)}</div>' if xs
+            else empty(f'No {name} streaks of {front.IX_STREAK_MIN} or more coming up.'))
+    return block('streaks', 'Streaks', body, f'{root}{sports.section_path(sp, "streaks").lstrip("/")}?conf={slug}', f'More {name} Streaks')
+
+
+_HOT = {}
+
+
+def conf_hot(sport, now_utc):
+    """{conference slug: {matchup, team}}: scripts/hot_trends.js's Matchup and Team Trends
+    for each LAUNCH conference's teams (one Node run a sport); {} if Node fails."""
+    if sport.key in _HOT:
+        return _HOT[sport.key]
+    import subprocess
+    import tempfile
+    teams = sport.doc.get('teams') or {}
+    groups = {slug: [t for t, x in teams.items() if x.get('conference') == conf] for slug, _, conf in LAUNCH.get(sport.key, [])}
+    inp = {'sports': [{'sport': sport.key, 'slug': sport.sp['slug'], 'label': sport.label, 'weekly': sport.weekly,
+                       'today': now_utc.astimezone(front.ET).date().isoformat(), 'now': int(now_utc.timestamp() * 1000),
+                       'dataFile': os.path.join(ROOT, sport.sp['slug'], 'data.json'), 'groups': groups}]}
+    got = {}
+    try:
+        with tempfile.TemporaryDirectory() as tmp:
+            src, dst = os.path.join(tmp, 'in.json'), os.path.join(tmp, 'out.json')
+            with open(src, 'w', encoding='utf-8') as f:
+                json.dump(inp, f)
+            run = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'hot_trends.js'), src, dst], capture_output=True, text=True)
+            if run.returncode:
+                print(f'conference trends: {run.stderr[-500:]}')
+            got = ((read_json(dst, {}) or {}).get(sport.key) or {}).get('groups') or {}
+    except Exception as e:   # the block says there are none
+        print(f'conference trends skipped: {e}')
+    _HOT[sport.key] = got
+    return got
+
+
+def trends_block(sp, sport, members, name, slug, now_utc, root):
+    """Matchup and Team Trends (the Trends page's cards) for the conference's games."""
+    got = conf_hot(sport, now_utc).get(slug) or {}
+    picks = {sport.key: {'matchup': got.get('matchup') or [], 'team': got.get('team') or []}}
+    body = front.hot3_pane({sport.key: sport}, picks, now_utc, root, False, league=[]) or empty(f'No {name} trends on the coming slate yet.')
+    return block('trends', 'Trends', body, f'{root}{sport.trends_page}?conf={slug}', f'More {name} Trends')
+
+
+def picks_block(sp, sport, members, name, now_utc, root):
+    """Today's Picks for the conference's games; no picks, no block."""
+    if not sports.PICKS_LIVE:
+        return ''
+    import picks_pages
+    import picks_v2
+    log = read_json(picks_v2.LOG_PATH, {}) or {}
+    leans = [p for p in picks_pages.todays(log, now_utc, {sport.key: sport}).get(sport.key) or []
+             if p.get('away') in members or p.get('home') in members]
+    xs = picks_pages.index_leans(leans, now_utc)[:CARDS]
     if not xs:
         return ''
-    items = ''.join(
-        f'<li class="cf-rm"><span class="cf-rm-g">{team_cell(S, g["away"], root)}<span class="cf-at">@</span>{team_cell(S, g["home"], root)}'
-        f'<span class="cf-rm-d">{esc(front.when_txt(S.sport, d, g, today, datetime.now(timezone.utc)))}</span></span>'
-        f'<span class="cf-rm-1">First meeting: {first_meeting(S, d0, g0)}</span></li>'
-        for (d, g), (d0, g0) in xs[:12])
-    return (f'<div class="st-card cf-card"><div class="st-head"><h4>Rematches</h4></div><ul class="cf-rms">{items}</ul>'
-            '<p class="cf-note">Upcoming games between two teams that already met in conference play this season.</p></div>')
+    cards = ''.join(picks_pages.card(sport, p, root, lead=picks_pages.row_lead(t, p)) for t, p in xs)
+    picks_pages.save_bodies(picks_pages.ROOT)
+    return (f'<section class="fr-sec cf-sec" id="picks" data-pk-src="{root}picks/cards.json"><div class="fr-head"><h2>Picks</h2></div>'
+            f'<div class="tr-cards pk-cards">{cards}</div><div class="fr-links">{front.more_link(root + sports.picks_path(sp).lstrip("/"), f"More {esc(sport.label)} Picks")}</div></section>')
 
 
-def up_next_html(S, today, root):
-    xs = S.upcoming(today)[:UP_NEXT]
+def tourney_games(games, name):
+    """Last season's conference tournament: the games whose note names it ("Big Ten Tournament - Final")."""
+    tag = f'{name} Tournament'
+    return sorted(((d, g) for d, gs in games.items() for g in gs if tag in (g.get('note') or '')),
+                  key=lambda x: (x[1].get('start') or x[0]))
+
+
+def result_cell(S, g, k, m):
+    """'IU -2.5 covered' / 'Over 140.5', colored by the shared result classes."""
+    r = S.seg(g, k) or {}
+    o = S.odds(g, k)
+    if m == 'ats':
+        a = (o.get('ats') or {}).get('away') or {}
+        if not isinstance(a.get('line'), (int, float)) or r.get('ats') not in ('W', 'L', 'P'):
+            return '<td data-label="Spread">-</td>'
+        fav = 'away' if a['line'] <= 0 else 'home'
+        line = a['line'] if fav == 'away' else -a['line']
+        res = side_res(r, 'ats', fav)
+        cls = {'W': 'res-win', 'L': 'res-loss', 'P': 'res-push'}[res]
+        return f'<td data-label="Spread" class="cf-res {cls}">{esc(S.sport.code(g[fav]))} {line:+g}</td>'
+    t = o.get('total') or {}
+    if not isinstance(t.get('line'), (int, float)) or r.get('tot') not in ('O', 'U', 'P'):
+        return '<td data-label="Total">-</td>'
+    cls = {'O': 'res-over', 'U': 'res-under', 'P': 'res-push'}[r['tot']]
+    word = {'O': 'Over', 'U': 'Under', 'P': 'Push'}[r['tot']]
+    return f'<td data-label="Total" class="cf-res {cls}">{word} {t["line"]:g}</td>'
+
+
+def postseason_block(sp, sport, doc, seasons, name, conf, root):
+    """Last season's conference tournament: the champion, then every game with its 1H and game spread and total."""
+    if len(seasons) < 2:
+        return ''
+    label, games, _ = seasons[1]
+    xs = [(d, g) for d, g in tourney_games(games, name) if g.get('state') == 'final' and g.get('as') is not None]
     if not xs:
-        return '<p class="cf-note">No conference games on the schedule yet.</p>'
-    now = datetime.now(timezone.utc)
-    return f'<div class="sl-cards">{"".join(front.slate_card(S.sport, d, g, today, now, root, show_sport=False) for d, g in xs)}</div>'
-
-
-def season_block(S, d1, today, root, label, this):
-    n = len(S.finals)
-    parts = []
-    if this:
-        parts.append(f'<div class="fr-head"><h2>Up next</h2></div>{up_next_html(S, today, root)}')
-        rm = rematches_html(S, today, root)
-        if rm:
-            parts.append(rm)
-    parts.append(f'<p class="cf-count">{n} conference game{"" if n == 1 else "s"} played{" so far" if this else ""} in {esc(label)}.</p>')
-    parts.append(standings_html(S, root))
-    parts.append(f'<div class="cf-two">{league_html(S, d1)}{streaks_html(S, root)}</div>')
-    return ''.join(parts)
-
-
-CF_JS = """<script>
-(function() {
-  var bar = document.getElementById('cfSeason');
-  if (!bar) return;
-  bar.addEventListener('click', function(e) {
-    var b = e.target.closest('[data-cfs]');
-    if (!b) return;
-    bar.querySelectorAll('[data-cfs]').forEach(function(x) { x.setAttribute('aria-pressed', String(x === b)); });
-    document.querySelectorAll('[data-cf-season]').forEach(function(x) { x.hidden = x.getAttribute('data-cf-season') !== b.getAttribute('data-cfs'); });
-  });
-})();
-</script>"""
+        return ''
+    S = Season(sp, doc.get('teams') or {}, games, conf)
+    S.sport = sport
+    final = next(((d, g) for d, g in reversed(xs) if re.search(r'(Final|Championship)$', g.get('note') or '')), None)
+    champ = ''
+    if final:
+        g = final[1]
+        win = 'away' if g['as'] > g['hs'] else 'home'
+        lose = 'home' if win == 'away' else 'away'
+        champ = (f'<div class="st-card cf-champ">{sport.link(g[win], sport.badge(g[win], 56, root), root, "cf-champ-logo")}'
+                 f'<div><p class="cf-champ-l">{esc(label)} {esc(name)} Tournament champion</p>'
+                 f'<p class="cf-champ-n">{sport.link(g[win], esc(sport.full_name(g[win])), root, "cf-team")}</p>'
+                 f'<p class="cf-champ-s">Beat {esc(sport.full_name(g[lose]))} {max(g["as"], g["hs"])}-{min(g["as"], g["hs"])} in the final</p></div></div>')
+    k1, tag = S.k1, sp['segments'][0]['tag']
+    rows = ''
+    for d, g in reversed(xs):
+        rnd = re.sub(r'^.*Tournament - ', '', g.get('note') or '')
+        when = datetime.fromisoformat(d).strftime('%b %-d')
+        score = (f'{sport.badge(g["away"], 18, root)} {esc(sport.code(g["away"]))} {g["as"]} '
+                 f'<span class="cf-at">{"vs" if g.get("neutral") else "@"}</span> {sport.badge(g["home"], 18, root)} {esc(sport.code(g["home"]))} {g["hs"]}')
+        rows += (f'<tr><th scope="row"><span class="cf-gl-d">{esc(when)}</span> <span class="cf-gl-r">{esc(rnd)}</span></th>'
+                 f'<td data-label="Final" class="cf-gl-g">{score}</td>{result_cell(S, g, k1, "ats")}{result_cell(S, g, k1, "tot")}'
+                 f'{result_cell(S, g, "game", "ats")}{result_cell(S, g, "game", "tot")}</tr>')
+    head = (f'<tr><th scope="col">Round</th><th scope="col">Final</th><th scope="col">{esc(tag)} spread</th><th scope="col">{esc(tag)} total</th>'
+            '<th scope="col">Game spread</th><th scope="col">Game total</th></tr>')
+    log = (f'<div class="st-card cf-card"><div class="st-head"><h4>{esc(label)} {esc(name)} Tournament</h4></div>'
+           f'<table class="cf-tbl cf-gl"><thead>{head}</thead><tbody>{rows.replace("<tr><th", "<tr><th", 1)}</tbody></table>'
+           '<p class="cf-note">Spread: the favorite and its line, green when it covered. Lines at the close.</p></div>')
+    return block('postseason', 'Postseason', champ + log)
 
 
 def conf_logo(slug, name, size, root):
@@ -383,21 +452,17 @@ def seasons_of(sp):
 
 
 def conf_page(sp, sport, doc, seasons, slug, name, conf, today, root):
-    blocks, pills, default = [], [], None
-    for i, (label, games, this) in enumerate(seasons):
-        S = Season(sp, doc.get('teams') or {}, games, conf)
-        S.sport = sport
-        d1 = [(d, g) for d, gs in games.items() for g in gs]
-        # this season until it has a few conference games, then it opens on it (Dec 7)
-        if default is None and (not this or len(S.finals) >= MIN_CONF * 2 or len(seasons) == 1):
-            default = i
-        blocks.append((i, season_block(S, d1, today, root, label, this)))
-        pills.append((i, label + (' (this season)' if this else '')))
-    default = 0 if default is None else default
-    bar = ('<div class="seg-toggle cf-seasons" id="cfSeason" role="group" aria-label="Season">' + ''.join(
-        f'<button class="seg-btn" type="button" data-cfs="{i}" aria-pressed="{str(i == default).lower()}">{esc(lbl)}</button>' for i, lbl in pills) + '</div>')
-    body = ''.join(f'<section class="cf-season" data-cf-season="{i}"{"" if i == default else " hidden"}>{b}</section>' for i, b in blocks)
-    return conf_nav(sp, slug, root) + bar + body + CF_JS
+    now = datetime.now(timezone.utc)
+    members = {s for s, t in (doc.get('teams') or {}).items() if t.get('conference') == conf}
+    return (conf_nav(sp, slug, root)
+            + standings_block(sp, sport, conf, name, sorted(members, key=sport.full_name), root)
+            + matchups_block(sp, sport, members, name, slug, today, now, root)
+            + odds_block(sp, sport, members, name, slug, today, now, root)
+            + streaks_block(sp, sport, members, name, slug, now, root)
+            + trends_block(sp, sport, members, name, slug, now, root)
+            + picks_block(sp, sport, members, name, now, root)
+            + postseason_block(sp, sport, doc, seasons, name, conf, root)
+            + front.FRONT_JS)
 
 
 def index_page(sp, sport, doc, seasons, today, root):
@@ -459,8 +524,8 @@ def write_pages(template, sp, render_page, write_light):
     for slug, name, conf in LAUNCH[sp['key']]:
         meta = {'title': f'{name} {sw} Betting Trends & Records | Run To Your Bets', 'h1': f'{name} {sw} Betting',
                 'section': 'teams', 'icon': conf_logo(slug, name, 44, root),
-                'desc': (f'{name} {sw.lower()} betting in conference play: every team\'s {tag.lower()} and game spread and Over records, '
-                         f'league trends, streaks and rematches.')}
+                'desc': (f'{name} {sw.lower()} betting: every team\'s {tag.lower()} and game records in conference play, '
+                         f'the next matchups and odds, streaks, trends and the {name} Tournament.')}
         body = conf_page(sp, sport, doc, seasons, slug, name, conf, today, root)
         write_light(with_desc(render_page(template, 'sport', '', meta=meta, sport=sp, sport_body=body), meta['desc']), f"{sp['slug']}/conferences/{slug}")
         n += 1

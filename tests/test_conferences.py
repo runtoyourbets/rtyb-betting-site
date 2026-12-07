@@ -66,3 +66,18 @@ class ConfLogoTest(unittest.TestCase):
         else:
             self.assertIn('cf-logo-txt', out)
             self.assertIn('ACC', out)
+
+
+class ConfPageTest(unittest.TestCase):
+    def test_slug_rule_matches_the_pages(self):
+        # assets/sport.js confSlug uses the same rule: a More link's ?conf= picks the dropdown
+        for slug, _, conf in C.LAUNCH['ncaab']:
+            self.assertEqual(C.conf_slug(conf), slug)
+
+    def test_tourney_games(self):
+        games = {'2026-03-10': [{'note': 'Big Ten Tournament - Final', 'start': '2026-03-10T20:00Z'},
+                                {'note': 'Big East Tournament - Final', 'start': '2026-03-10T20:00Z'}],
+                 '2026-03-08': [{'note': 'Big Ten Tournament - Semifinal', 'start': '2026-03-08T20:00Z'}]}
+        xs = C.tourney_games(games, 'Big Ten')
+        self.assertEqual([g['note'] for _, g in xs], ['Big Ten Tournament - Semifinal', 'Big Ten Tournament - Final'])
+        self.assertEqual(len(C.tourney_games(games, 'Big 12')), 0)

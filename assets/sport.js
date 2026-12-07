@@ -1011,8 +1011,21 @@
   // team is in the group. Remembered per sport in this browser.
   var CONF = null;
   function confOn() { return tlCollege() && !!(D && D.teams); }
+  // a conference page's More links: ?conf=big-ten (conferences.py conf_slug's rule)
+  function confSlug(name) {
+    var short = String(name).replace(/ Conference$/, '');
+    return { 'Atlantic Coast': 'acc', 'Southeastern': 'sec' }[short] || short.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  }
   function confCur() {
-    if (CONF === null) { CONF = ''; try { CONF = localStorage.getItem('rtyb-conf-' + D.sport) || ''; } catch (e) {} }
+    if (CONF === null) {
+      CONF = '';
+      try { CONF = localStorage.getItem('rtyb-conf-' + D.sport) || ''; } catch (e) {}
+      var want = new URLSearchParams(location.search).get('conf');
+      if (want && confOn()) {
+        var hit = tlGroups().filter(function(o) { return o.v.indexOf('c:') === 0 && confSlug(o.v.slice(2)) === want; })[0];
+        if (hit) confSet(hit.v);
+      }
+    }
     return CONF;
   }
   function confSet(v) { CONF = v || ''; try { localStorage.setItem('rtyb-conf-' + D.sport, CONF); } catch (e) {} }
@@ -1070,7 +1083,7 @@
       var order = { ml: 0, ats: 1, rfi: 2, total: 3 };
       cards = cards.slice().sort(function(a, b) { return order[a.m] - order[b.m]; });
     }
-    var slugs = Object.keys(D.teams), AGG = {};
+    var slugs = Object.keys(byTeam).filter(function(s) { return D.teams[s]; }), AGG = {}, LEAD_MIN = CFP ? CF_MIN : TL_LEAD_MIN;
     function agg(s, p) { var id = s + '|' + p.k + '|' + p.m; return AGG[id] || (AGG[id] = tmAgg(s, p.k, p.m, 'all', byTeam[s])); }
     function row(i, s, val) {
       return '<li><a class="tll-row" href="' + teamUrl(s) + '"><span class="tll-rank">' + (i + 1) + '</span>' + badge(s, 20) +
@@ -1081,7 +1094,7 @@
       return '<div class="st-card tll-card"><div class="st-head"><h4>' + esc(title) + '</h4></div><ol class="tll-list">' + rows.join('') + '</ol></div>';
     }
     var out = cards.map(function(p) {
-      var list = slugs.map(function(s) { return { s: s, a: agg(s, p) }; }).filter(function(x) { return x.a.gp >= TL_LEAD_MIN; });
+      var list = slugs.map(function(s) { return { s: s, a: agg(s, p) }; }).filter(function(x) { return x.a.gp >= LEAD_MIN; });
       var side = p.m === 'ml' || p.m === 'ats';
       // by units where most teams have prices (MLB / WNBA saved a handful: by win %)
       var byU = side && list.filter(function(x) { return x.a.priced; }).length * 2 > list.length;
@@ -1100,7 +1113,7 @@
     // Hottest / Coldest Last 10, in the first market
     var p0 = cards[0];
     var l10 = slugs.map(function(s) { var a = agg(s, p0); return { s: s, x: tlL10(a.seq), gp: a.gp }; })
-      .filter(function(x) { return x.gp >= TL_LEAD_MIN && x.x.v != null; });
+      .filter(function(x) { return x.gp >= LEAD_MIN && x.x.v != null; });
     var hot = l10.slice().sort(function(a, b) { return (b.x.w - b.x.l) - (a.x.w - a.x.l); }).slice(0, TL_TOP);
     var cold = l10.slice().sort(function(a, b) { return (a.x.w - a.x.l) - (b.x.w - b.x.l); }).slice(0, TL_TOP);
     var l10Name = tpName(p0);
@@ -1112,7 +1125,7 @@
       var best = null;
       tmMarkets().forEach(function(p) {
         var a = agg(s, p);
-        if (a.gp < TL_LEAD_MIN || !a.run || a.run.r === 'T') return;
+        if (a.gp < LEAD_MIN || !a.run || a.run.r === 'T') return;
         if (!best || a.run.n > best.run.n) best = { s: s, run: a.run, p: p };
       });
       if (best) runs.push(best);
@@ -1121,14 +1134,38 @@
     out += card('Longest Active Streaks', runs.slice(0, TL_TOP).map(function(x, i) {
       return row(i, x.s, tlStreak(x.run, x.p.m) + ' <span class="tll-sub">' + esc(tpName(x.p)) + '</span>');
     }));
-    if (!out) out = '<p class="tl-small">A team needs ' + TL_LEAD_MIN + ' games to make a Leaders card.</p>';
-    return '<aside class="tll"><h2 class="tll-h">' + esc(D.label) + ' Leaders</h2>' + out +
+    if (!out) out = '<p class="tl-small">A team needs ' + LEAD_MIN + ' games to make a Leaders card.</p>';
+    return '<aside class="tll"><h2 class="tll-h">' + esc(CFP ? CF_NAME || CFP.replace(/ Conference$/, '') : D.label) + ' Leaders</h2>' + out +
       '<a class="fr-more tll-all" href="' + statsUrl() + '#leaders">All leaders &rarr;</a></aside>';
+  }
+  // Conference pages (scripts/conferences.py, Chris, Dec 7): the Teams index
+  // for one conference's teams (#sportApp data-conf), its games picked by the
+  // #cfScope pills: Conference (regular-season games between two of its
+  // teams; the conference tournament is the page's Postseason block), All, or
+  // Non-conference. Opens on Conference once a conference game is graded this
+  // season, else All.
+  var CFP = app && app.getAttribute('data-conf') || '', CF_NAME = app && app.getAttribute('data-conf-name') || '', CF_MIN = 3, CF_SCOPE = null;
+  function cfIn(s) { return !!D.teams[s] && D.teams[s].conference === CFP; }
+  function cfConfGame(g) { return cfIn(g.away) && cfIn(g.home) && !g.post && !/Tournament/.test(g.note || ''); }
+  function cfScopeTest(g) { return CF_SCOPE === 'conf' ? cfConfGame(g) : CF_SCOPE === 'non' ? !cfConfGame(g) : true; }
+  function cfScopeBar() {
+    var box = document.getElementById('cfScope');
+    if (!box) return;
+    if (CF_SCOPE === null) {
+      var played = false;
+      allDates().forEach(function(d) { D.games[d].forEach(function(g) { if (g.state === 'final' && g.res && cfConfGame(g)) played = true; }); });
+      CF_SCOPE = played ? 'conf' : 'all';
+    }
+    box.querySelectorAll('[data-cf-scope]').forEach(function(b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-cf-scope') === CF_SCOPE));
+      b.onclick = function() { CF_SCOPE = b.getAttribute('data-cf-scope'); tl.shown = TL_PAGE; cfScopeBar(); renderTeamsIndex(); };
+    });
   }
   function renderTeamsIndex() {
     if (!D.season) return;   // keep the plain list
     var byTeam = {};
-    Object.keys(D.teams).forEach(function(s) { byTeam[s] = teamGames(s); });
+    if (CFP) cfScopeBar();
+    Object.keys(D.teams).forEach(function(s) { if (!CFP || cfIn(s)) byTeam[s] = CFP ? teamGames(s).filter(cfScopeTest) : teamGames(s); });
     var playing = {};
     tmSlate().forEach(function(g) {
       if (g.state === 'postponed' || g.state === 'canceled') return;
@@ -1148,10 +1185,10 @@
       var p = tmPick(tl, pills), k = p.k, m = p.m;
       var grp = groups.filter(function(x) { return x.v === tl.grp; })[0];
       // filters and sorting run on every team; only the display is cut to TL_PAGE (college)
-      var list = Object.keys(D.teams).filter(function(s) {
+      var list = Object.keys(byTeam).filter(function(s) {
         var t = D.teams[s];
         if (tl.today && !playing[s]) return false;
-        if (!grp.test(s)) return false;
+        if (!CFP && !grp.test(s)) return false;
         return !tl.q || (t.name + ' ' + (t.code || '') + ' ' + (t.short || '')).toLowerCase().indexOf(tl.q) !== -1;
       }).map(function(s) {
         var a = tmAgg(s, k, m, tl.side, byTeam[s]);
@@ -1182,7 +1219,7 @@
           '<span class="tlm-sub">' + (r.l10.n ? 'L10 ' + tlL10Txt(r.l10, m) + (r.run ? ' &middot; ' : '') : '') + (r.run ? tlStreak(r.run, m) : '') + '</span></span>' +
           '<span class="tlm-r"><span class="tlm-rec">' + tlRecTxt(r, m) + '</span>' + tmUnits(r) + '</span></a></li>';
       }
-      var empty = tl.q ? 'No teams match &ldquo;' + esc(tl.q) + '&rdquo;.' : tl.today ? 'No teams playing today.' : 'No teams in ' + esc(grp.label) + '.';
+      var empty = tl.q ? 'No teams match &ldquo;' + esc(tl.q) + '&rdquo;.' : tl.today ? 'No teams playing today.' : 'No teams in ' + esc(CFP || grp.label) + '.';
       function th(key2, label) {
         var on = tl.sortKey === key2;
         return '<th class="' + (key2 === 'name' ? '' : 'num') + '" data-sort="' + key2 + '" aria-sort="' + (on ? (tl.sortDir < 0 ? 'descending' : 'ascending') : 'none') + '">' + label + '<span class="arrow">' + (on ? (tl.sortDir < 0 ? '▼' : '▲') : '') + '</span></th>';
@@ -1197,16 +1234,16 @@
         return '<button class="seg-btn" data-tm-pill="' + x.k + '|' + x.m + '" aria-pressed="' + (x.k === k && x.m === m) + '">' + esc(x.label) + '</button>'; }).join('') + '</div>' +
         '<div class="seg-toggle">' + sidePill('all', 'All') + sidePill('home', 'Home') + sidePill('away', 'Away') +
         (anyPlaying ? '<button class="seg-btn" id="tlToday" aria-pressed="' + tl.today + '">Today</button>' : '') + '</div>' +
-        (groups.length > 1 ? '<select class="tm-filter" id="tlGroup" aria-label="Filter teams">' + groups.map(function(x) {
+        (groups.length > 1 && !CFP ? '<select class="tm-filter" id="tlGroup" aria-label="Filter teams">' + groups.map(function(x) {
           return '<option value="' + esc(x.v) + '"' + (x.v === tl.grp ? ' selected' : '') + '>' + esc(x.label) + '</option>'; }).join('') + '</select>' : '') +
-        (college ? '<input class="search-box" id="tlSearch" type="search" placeholder="Search ' + nTeams + ' teams" aria-label="Search teams" value="' + esc(tl.q) + '">' : '') + '</div>' +
+        (college && !CFP ? '<input class="search-box" id="tlSearch" type="search" placeholder="Search ' + nTeams + ' teams" aria-label="Search teams" value="' + esc(tl.q) + '">' : '') + '</div>' +
         '<div class="tl-layout"><div class="tl-main">' +
         '<div class="st-card tl-card tl-desk"><table id="leagueTable" class="tl-table"><thead><tr>' +
         th('name', 'Team') + th('pct', esc(tlHead(p)).replace(/ (\([^)]*\))$/, '<span class="tl-th2">$1</span>')) + th('l10', 'Last 10') + th('streak', 'Streak') + th('units', 'Units') +
         '</tr></thead><tbody>' + (shown.length ? shown.map(rowHtml).join('') : '<tr><td colspan="5"><div class="empty-state">' + empty + '</div></td></tr>') + '</tbody></table></div>' +
         '<div class="tl-mob"><div class="tl-mob-sort">' + esc(tlHead(p)) + '</div>' +
         (shown.length ? '<ul class="tlm-list">' + shown.map(mobHtml).join('') + '</ul>' : '<div class="empty-state">' + empty + '</div>') + '</div>' + more +
-        '<p class="tl-note">' + esc(anySeg(k).label) + ' &middot; ' + esc(D.seasonLabel || '') + ' season &middot; ' + esc(tlNote(m)) +
+        '<p class="tl-note">' + esc(anySeg(k).label) + ' &middot; ' + esc((SP.which === 'this' ? D.seasonLabel : (tpArchives().filter(function(a) { return a.key === SP.which; })[0] || {}).label) || D.seasonLabel || '') + ' season &middot; ' + (CFP ? esc({ conf: 'Conference games', all: 'All games', non: 'Non-conference games' }[CF_SCOPE] || '') + ' &middot; ' : '') + esc(tlNote(m)) +
         ' &middot; Units: 1 unit a game at the closing price, only where prices were saved.</p></div>' +
         leadHtml + '</div></div>';
       wireTmControls(app, tl, function() { tl.shown = TL_PAGE; draw(); });
@@ -4261,6 +4298,13 @@
   }
   function ltSection(o) {
     var st = trState('lt'), k = st.seg, slate = (TR.slates || {})[o.key] || { cards: [] };
+    if (confOn() && confCur()) {   // the conference dropdown: only its games' rows (a card with none drops)
+      var ids = {};
+      o.games.forEach(function(g) { ids[String(g.id)] = 1; });
+      slate = Object.assign({}, slate, { cards: slate.cards.map(function(c) {
+        return Object.assign({}, c, { games: (c.games || []).filter(function(x) { return ids[String(x.id)]; }) });
+      }).filter(function(c) { return c.games.length; }) });
+    }
     if (st.mode === 'all') return ltAll(o, st, slate);
     var cards = slate.cards.filter(function(c) { return (k === 'all' || c.seg === k) && (st.mkt === 'all' || c.mk === st.mkt); });
     if (st.side !== 'all') cards = cards.map(function(c) {
@@ -4280,7 +4324,8 @@
   // (Chris, Nov 28)
   function trendsSlate(o) {
     var name = { ncaab: 'College Basketball', ncaaf: 'College Football' }[D.sport] || D.label;
-    return (o.bar || '') + '<h2 class="tr-head">' + esc(name + ' Trends for ' + o.title) + '</h2>' +
+    if (confOn()) o.games = o.games.filter(confGame);
+    return (o.bar || '') + (confOn() ? '<div class="tr-conf">' + confSel() + '</div>' : '') + '<h2 class="tr-head">' + esc(name + ' Trends for ' + o.title) + '</h2>' +
       '<div id="mtBox">' + mtSection(o) + '</div>' +
       '<div id="ttBox">' + ttSection(o) + '</div>' +   // Team Trends (Chris, Nov 30)
       '<div id="ltBox">' + ltSection(o) + '</div>';
@@ -4311,6 +4356,7 @@
       '<a class="btn-primary" href="#signup-tab">Get the Tab</a></div></div></div>';
   }
   function wireSlate(draw, o) {
+    wireConf(app, draw);
     // a section's filter redraws that section only
     function filters(box, sec, redraw) {
       box.querySelectorAll('[data-trf]').forEach(function(b) {

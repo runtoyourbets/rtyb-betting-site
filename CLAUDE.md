@@ -74,6 +74,15 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   logos), the conference page title and the nav pills (conferences.conf_logo).
   No dark version: a light plate (`--logo-plate`) in dark mode. No logo: the
   short name on a title-bar chip.
+- Conference pages (Chris, Dec 7 pm; scripts/conferences.py, College
+  Basketball's Power 5 first, the same 5 blocks for every conference): Standings
+  (the Teams index for its teams, sport.js data-conf: Conference · All ·
+  Non-conference pills, Conference once a conference game is graded, else All;
+  the season pills under them), then Matchups (2), Odds (3), Streaks (3),
+  Trends (3, Matchup and Team), Picks (only when it has some), Postseason (last
+  season's conference tournament: the champion and a game log). "Conference"
+  games leave out the conference tournament. Every More link opens the index
+  page on the conference (?conf=slug; sport.js confSlug = conferences.conf_slug).
 - Color rule (tokens in template.html):
   - Best price (Odds only) = soft green tint with a thin green outline
     (`--best-bg` + `--best`).

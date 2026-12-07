@@ -67,6 +67,18 @@ var out = {};
     });
     tt.sort(byOrd);
     out[sp.sport] = { matchup: mt.slice(0, BUFFER), team: tt.slice(0, BUFFER) };
+    // conference pages (scripts/conferences.py): the same lists for each group's teams
+    if (sp.groups) {
+      out[sp.sport].groups = {};
+      Object.keys(sp.groups).forEach(function(name) {
+        var mem = {};
+        sp.groups[name].forEach(function(t) { mem[t] = 1; });
+        var ids = {};
+        slate.forEach(function(x) { if (mem[x.g.away] || mem[x.g.home]) ids[x.g.id] = 1; });
+        out[sp.sport].groups[name] = { matchup: mt.filter(function(p) { return ids[p.id]; }).slice(0, BUFFER),
+          team: tt.filter(function(p) { return mem[p.slug]; }).slice(0, BUFFER) };
+      });
+    }
   } catch (e) {
     console.error('hot_trends: ' + sp.sport + ': ' + (e && e.stack || e));
     process.exitCode = 1;
