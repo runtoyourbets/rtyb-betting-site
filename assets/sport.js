@@ -1241,7 +1241,13 @@
       function sidePill(v, label) { return '<button class="seg-btn" data-tl-side="' + v + '" aria-pressed="' + (tl.side === v) + '">' + label + '</button>'; }
       var more = CFP ? '' : college && list.length > shown.length ? '<div class="tl-more"><button class="seg-btn" id="tlMore" type="button">More</button>' +
         '<span class="tl-count">' + shown.length + ' of ' + list.length + '</span></div>' : college && list.length ? '<div class="tl-more"><span class="tl-count">' + list.length + ' of ' + list.length + '</span></div>' : '';
-      if (leadK !== tl.seg) { leadK = tl.seg; leadHtml = tlLeaders(byTeam, k, pills); }
+      // Leaders follow the group picked (College Baseball opens on the Power 4)
+      if (leadK !== tl.seg + '|' + tl.grp) {
+        leadK = tl.seg + '|' + tl.grp;
+        var lb = {};
+        Object.keys(byTeam).forEach(function(s) { if (CFP || !grp || grp.test(s)) lb[s] = byTeam[s]; });
+        leadHtml = tlLeaders(lb, k, pills);
+      }
       var segRow = segs.length > 1 ? '<div class="seg-toggle" data-tl-segs>' + segs.map(function(x) {
         return '<button class="seg-btn" data-tl-seg="' + x.key + '" aria-pressed="' + (x.key === tl.seg) + '">' + esc(x.label) + '</button>'; }).join('') + '</div>' : '';
       app.innerHTML = '<div id="teamView"><div class="controls tm-controls">' + segRow + '<div class="seg-toggle" id="tlPills">' + pills.map(function(x) {
