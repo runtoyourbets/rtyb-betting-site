@@ -4642,12 +4642,13 @@
    "sel": "away",
    "sport": "ncaab",
    "start": "2026-12-08T02:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Plus",
     "Rider"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "ncaab|401909528|1h|ats|home": {
    "against": 0,
@@ -11019,14 +11020,15 @@
    "sel": "lo",
    "sport": "nfl",
    "start": "2026-12-08T01:15Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Under",
     "Due",
     "Rider",
     "Spot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "nfl|401873108|1q|ats|away": {
    "against": 2,
@@ -11080,13 +11082,14 @@
    "sel": "away",
    "sport": "nfl",
    "start": "2026-12-08T01:15Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Plus",
     "Rider",
     "Spot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "nfl|401873109|1q|total|hi": {
    "against": 0,
