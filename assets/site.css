@@ -2877,6 +2877,8 @@
   .cf-tbl td, .cf-tbl th[scope="row"] { padding: 7px 8px 7px 0; border-top: 1px solid var(--border-soft); text-align: left; vertical-align: middle; font-weight: var(--fw-body); }
   .cf-tbl td { font-weight: var(--fw-num); }
   .cf-rec { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
+  .cf-pct { font-family: var(--ff-body); font-size: var(--fs-num); font-weight: var(--fw-num); }
+  .cf-pct.pos { color: var(--good); } .cf-pct.neg { color: var(--bad); } .cf-pct.mid { color: var(--push-text); }
   .cf-team { display: inline-flex; align-items: center; gap: 8px; color: var(--text); text-decoration: none; font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); }
   .cf-team .tn-short { display: none; }
   .cf-at { color: var(--text-muted); font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); }
