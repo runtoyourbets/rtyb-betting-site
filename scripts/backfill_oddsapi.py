@@ -61,7 +61,8 @@ REPORT = os.path.join(A.OUT_DIR, 'backfill_report.json')   # the last run's repo
 ORDER = ['nhl', 'nba', 'ncaab', 'nfl', 'ncaaf', 'mlb', 'wnba', 'ncaabase']
 MAX_ESTIMATE = 1_500_000
 INDOOR = ('nba', 'wnba', 'ncaab', 'nhl')
-EVENT_HOURS = {'ncaabase': (14, 17, 20, 23)}   # the snapshots (UTC) whose events fill_day joins
+EVENT_HOURS = {'ncaabase': (14, 17, 20, 23)}
+ODDS_HOURS = {'ncaabase': (14, 19, 23)}   # moneyline snapshots whose events fill_day joins too   # the snapshots (UTC) whose events fill_day joins
 MOVED = ('mlb', 'ncaabase')   # rainouts and suspended games: an event can sit a day or two from ours (fill_day)   # no weather delays: the game starts by ESPN's time
 LATE = 15   # minutes after ESPN's start: an indoor game's snapshot this late is in-play
 BIG_ML = ('nba', 'nhl', 'nfl', 'wnba')
@@ -411,7 +412,7 @@ def estimate(days, sport):
     """Most credits the days can cost: events, a bulk snapshot per start time, event odds."""
     total = 0
     for gs in days.values():
-        total += len(EVENT_HOURS.get(sport, (14,)))
+        total += len(EVENT_HOURS.get(sport, (14,))) + 20 * len(ODDS_HOURS.get(sport, ()))
         total += 10 * len(A.GAME) * len({g['start'] for g, miss in gs if any(s == 'game' for s, _, _ in miss)})
         total += sum(10 * sum(1 for s, _, _ in miss if s != 'game') for _, miss in gs)
     return total
@@ -468,6 +469,17 @@ def fill_day(run, sport, season, day, todo, rep):
             if e.get('id') not in seen_ids:
                 seen_ids.add(e.get('id'))
                 evs.append(e)
+    # the events list still skips most 2026 games; the moneyline snapshots list them
+    # (oddsapi_baseball_teams found ~60 a team): their events too (20 credits each)
+    for hr in ODDS_HOURS.get(sport, ()):
+        snap = A.call(f'/historical/sports/{A.SPORT_KEYS[sport]}/odds',
+                      {'date': A.iso(datetime.fromisoformat(day).replace(hour=hr, tzinfo=timezone.utc)), 'regions': 'us,us2', 'markets': 'h2h'},
+                      sport, 20) or {}
+        for e in snap.get('data') or []:
+            t = A.parse(e.get('commence_time'))
+            if e.get('id') not in seen_ids and t and start <= t < start + timedelta(days=1):
+                seen_ids.add(e.get('id'))
+                evs.append({k: e.get(k) for k in ('id', 'sport_key', 'commence_time', 'home_team', 'away_team')})
     done, hist = run.done(sport, season), run.hist(sport, season)['games']
     # a game another day's event already filled this run (moved_match) isn't asked again
     todo = [(g, miss) for g, miss in todo if done.get(f"{g['date']}|{g['away']}|{g['home']}") != 'filled']
