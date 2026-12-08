@@ -6326,10 +6326,16 @@
     if (!SP.cur) SP.cur = D.games;
     if (!SP.raw) SP.raw = D.games;
     var box = document.getElementById('spBar');
-    // a conference page: the past seasons under the table (Chris, Dec 7)
+    // a conference page: the past seasons under the table (Chris, Dec 7), the
+    // All Games · Regular Season · Postseason pills above it (Chris, Dec 8)
     if (!box) { box = document.createElement('div'); box.id = 'spBar'; app.parentNode.insertBefore(box, CFP ? app.nextSibling : app); }
+    var pbox = box;
+    if (CFP) {
+      pbox = document.getElementById('spPhase');
+      if (!pbox) { pbox = document.createElement('div'); pbox.id = 'spPhase'; app.parentNode.insertBefore(pbox, app); }
+    }
     var opts = [{ key: 'this', label: D.seasonLabel || 'This season' }].concat(arch);
-    box.innerHTML = (arch.length ? '<div class="seg-toggle tp-seasonbar" role="group" aria-label="Season">' + opts.map(function(o) {
+    var seasonsHtml = (arch.length ? '<div class="seg-toggle tp-seasonbar" role="group" aria-label="Season">' + opts.map(function(o) {
       return '<button class="seg-btn" data-sp-season="' + o.key + '" aria-pressed="' + (SP.which === o.key) + '">' + esc(o.label) + '</button>';
     }).join('') + '</div>' : '') +
       (phaseOn() ? '<div class="seg-toggle tp-seasonbar" role="group" aria-label="Regular season or postseason">' + [['all', 'All Games'], ['reg', 'Regular Season'], ['post', 'Postseason']].map(function(o) {
@@ -6341,14 +6347,19 @@
         [['all', 'All']].concat(spRounds()).map(function(o) {
         return '<button class="seg-btn" data-sp-rnd="' + o[0] + '" aria-pressed="' + ((SP.rnd || 'all') === o[0]) + '">' + esc(o[1]) + '</button>';
       }).join('') + '</div>' : '');
+    if (CFP) {
+      var cut = seasonsHtml.indexOf('<div class="seg-toggle tp-seasonbar" role="group" aria-label="Regular season');
+      box.innerHTML = cut === -1 ? seasonsHtml : seasonsHtml.slice(0, cut);
+      pbox.innerHTML = cut === -1 ? '' : seasonsHtml.slice(cut);
+    } else box.innerHTML = seasonsHtml;
     box.querySelectorAll('[data-sp-season]').forEach(function(b) { b.onclick = function() { spUse(b.getAttribute('data-sp-season')); }; });
-    box.querySelectorAll('[data-sp-rnd]').forEach(function(b) { b.onclick = function() {
+    pbox.querySelectorAll('[data-sp-rnd]').forEach(function(b) { b.onclick = function() {
       SP.rnd = b.getAttribute('data-sp-rnd');
       D.games = phaseGames(SP.raw); GAME_DAY = {}; GAME_INDEX = null; SIT = null; TEAM_SEQ = {};
       spMount(SP.render);
       SP.render();
     }; });
-    box.querySelectorAll('[data-sp-phase]').forEach(function(b) { b.onclick = function() {
+    pbox.querySelectorAll('[data-sp-phase]').forEach(function(b) { b.onclick = function() {
       SP.phase = b.getAttribute('data-sp-phase'); SP.rnd = 'all';
       D.games = phaseGames(SP.raw); GAME_DAY = {}; GAME_INDEX = null; SIT = null; TEAM_SEQ = {};
       spMount(SP.render);

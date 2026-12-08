@@ -782,14 +782,19 @@ def about_block(sp, sport, doc, slug, name, conf, members):
 def conf_page(sp, sport, doc, seasons, slug, name, conf, today, root):
     now = datetime.now(timezone.utc)
     members = {s for s, t in (doc.get('teams') or {}).items() if t.get('conference') == conf}
+    live = [matchups_block(sp, sport, members, name, slug, today, now, root),
+            odds_block(sp, sport, members, name, slug, today, now, root),
+            streaks_block(sp, sport, members, name, slug, now, root),
+            trends_block(sp, sport, members, name, slug, now, root),
+            picks_block(sp, sport, members, name, now, root)]
+    # an empty block ("No SEC odds available at this time.") goes under Postseason (Chris, Dec 8)
+    full = [b for b in live if 'class="fr-empty"' not in b]
+    none = [b for b in live if 'class="fr-empty"' in b]
     return (conf_nav(sp, slug, root)
             + standings_block(sp, sport, conf, name, sorted(members, key=sport.full_name), root)
-            + matchups_block(sp, sport, members, name, slug, today, now, root)
-            + odds_block(sp, sport, members, name, slug, today, now, root)
-            + streaks_block(sp, sport, members, name, slug, now, root)
-            + trends_block(sp, sport, members, name, slug, now, root)
-            + picks_block(sp, sport, members, name, now, root)
+            + ''.join(full)
             + postseason_block(sp, sport, doc, name, conf, root)
+            + ''.join(none)
             + about_block(sp, sport, doc, slug, name, conf, members)
             + front.FRONT_JS)
 

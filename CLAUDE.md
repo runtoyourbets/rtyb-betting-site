@@ -116,7 +116,9 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   1st Half | Game | 2nd Half pills under the champion card; a tournament
   game is "{name} Tournament - " or "{name} Championship - " (the Big 12 in
   2024-25, conferences.TOURNEY_RE).
-  Standings: no note under the table, the past seasons under it. Matchups and
+  Standings: no note under the table, the past seasons under it; College Baseball's
+  All Games · Regular Season · Postseason pills above it (Chris, Dec 8). An empty
+  block (Matchups, Odds, Streaks, Trends, Picks) goes under Postseason (Chris, Dec 8). Matchups and
   Odds cards carry the date ("Tue, Dec 15 · 7:00 PM ET"). College Football:
   all 10 FBS conferences (the Power 4 first), no champion or Postseason
   (NO_TOURNEY). An empty block reads "No SEC streaks available at this time."
