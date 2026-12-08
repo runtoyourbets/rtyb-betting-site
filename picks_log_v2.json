@@ -4318,14 +4318,15 @@
    "sel": "home",
    "sport": "nba",
    "start": "2026-12-08T01:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Plus",
     "Rider",
     "Hot",
     "Road Weary"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "nba|401937106|game|ats|home": {
    "against": 1,
@@ -4376,14 +4377,15 @@
    "sel": "home",
    "sport": "nba",
    "start": "2026-12-08T01:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Plus",
     "Rider",
     "Hot",
     "Road Weary"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.9346
   },
   "ncaab|401902284|game|total|lo": {
    "against": 0,
