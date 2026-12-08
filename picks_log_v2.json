@@ -8482,6 +8482,53 @@
    ],
    "tier": "B"
   },
+  "ncaab|401922265|1h|total|hi": {
+   "against": 0,
+   "agree": 4,
+   "align": "Aligned",
+   "away": "north-dakota-state-bison",
+   "date": "2026-12-08",
+   "evidence": [
+    "E1",
+    "E4",
+    "E3",
+    "E8"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "401922265",
+   "home": "idaho-vandals",
+   "id": "ncaab|401922265|1h|total|hi",
+   "line": 69.5,
+   "lines": [
+    "NDSU 1H total, season badge 73% (8-3) +4.22u",
+    "NDSU 1H total, 5 straight O",
+    "NDSU 1H total, Last 10 70% (7-3) +3.22u"
+   ],
+   "mkt": "total",
+   "net": 6,
+   "other": null,
+   "pick": "1H Over 69.5",
+   "posted": "2026-12-08T12:35Z",
+   "price": -125,
+   "says": [
+    "NDSU has gone Over in the 1st half in 8 of 11 this season (73%).",
+    "NDSU has gone Over in 5 straight 1st halfs.",
+    "NDSU has gone Over in the 1st half in 7 of its last 10 (70%).",
+    "Season scoring averages project 73.3 in the 1st half, against a total of 69.5."
+   ],
+   "seg": "1h",
+   "sel": "hi",
+   "sport": "ncaab",
+   "start": "2026-12-09T02:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "A"
+  },
   "ncaab|401922265|game|total|hi": {
    "against": 1,
    "agree": 4,
