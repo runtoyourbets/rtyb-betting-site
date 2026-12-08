@@ -97,7 +97,12 @@ class Rec:
         """'60% (6-4-0)'; no games, '-'."""
         if not self.n:
             return '-'
-        return f'{self.pct}% <span class="cf-rec">({self.rec(push)})</span>'
+        return f'<span class="cf-pct {pct_tone(self.pct)}">{self.pct}%</span> <span class="cf-rec">({self.rec(push)})</span>'
+
+
+def pct_tone(pct):
+    """Rates colored like units (Chris, Dec 7): green above 52%, red below 48%, gold from 48 to 52 (near the 50% line)."""
+    return 'pos' if pct > 52 else 'neg' if pct < 48 else 'mid'
 
 
 def side_res(res, m, side):

@@ -151,7 +151,8 @@ how to push safely and what's still open: HANDOFF.md (read it first).
     reads on white). Fills belong to result cells only (odds, matchups, game logs).
     Guests never see units (config/access.json hide_for_guests.units).
   - Conference Leaders: % | Units pills (Units ranks by the first column's units,
-    the record muted beside them; the Units pill is hidden for guests).
+    the record muted beside them; the Units pill is hidden for guests; the % view's rates green above 52%, red below 48%, gold
+    from 48 to 52, conferences.pct_tone).
   - Never blue for results or units.
   - Streak counts (Streak Trends, Streaks to Watch, team-page Current
     streaks) are heat chips: `--heat-1..4` for 3-4, 5-6, 7-8, 9+.
