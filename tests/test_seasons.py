@@ -125,9 +125,10 @@ class HubFollowUpTest(unittest.TestCase):
         html = offseason.awards(sport, doc, '../')
         if not html:
             self.skipTest('no MLB season data')
-        for pill in ('NRFI / YRFI', 'F5 Moneyline', 'F5 Run Line', 'F5 Total'):
+        for pill in ('NRFI / YRFI', 'F5 Moneyline', 'F5 Run Line', 'F5 Total', 'Game Moneyline', 'Game Run Line', 'Game Total'):
             self.assertIn(pill, html)
-        self.assertEqual(html.count('class="st-card aw-card'), 4 + 4 + 2 + 2)
+        # NRFI 2, F5 ML 4, F5 RL 4, F5 Total 2, then the full game (Chris, Dec 7): ML 4, RL 4, Total 2
+        self.assertEqual(html.count('class="st-card aw-card'), 2 + 4 + 4 + 2 + 4 + 4 + 2)
 
     def test_champion_cell_under_20_games(self):
         t = offseason.Tally()
