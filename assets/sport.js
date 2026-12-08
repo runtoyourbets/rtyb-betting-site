@@ -1248,7 +1248,9 @@
       var more = CFP ? '' : college && list.length > shown.length ? '<div class="tl-more"><button class="seg-btn" id="tlMore" type="button">More</button>' +
         '<span class="tl-count">' + shown.length + ' of ' + list.length + '</span></div>' : college && list.length ? '<div class="tl-more"><span class="tl-count">' + list.length + ' of ' + list.length + '</span></div>' : '';
       // Leaders follow the group picked (College Baseball opens on the Power 4)
-      if (leadK !== tl.seg + '|' + tl.grp) {
+      // no Leaders on the Postseason view (College Baseball, Chris Dec 8: too few games a team)
+      if (SP.phase === 'post') { leadK = null; leadHtml = ''; }
+      else if (leadK !== tl.seg + '|' + tl.grp) {
         leadK = tl.seg + '|' + tl.grp;
         var lb = {};
         Object.keys(byTeam).forEach(function(s) { if (CFP || !grp || grp.test(s)) lb[s] = byTeam[s]; });
@@ -1264,7 +1266,7 @@
           return '<option value="' + esc(x.v) + '"' + (x.v === tl.grp ? ' selected' : '') + '>' + esc(x.label) + '</option>'; }).join('') + '</select>' : '') +
         (college && !CFP ? '<input class="search-box" id="tlSearch" type="search" placeholder="Search ' + nTeams + ' teams" aria-label="Search teams" value="' + esc(tl.q) + '">' : '') + '</div>' +
         (CFP ? '' : p4Note(tl.grp)) +
-        '<div class="tl-layout"><div class="tl-main">' +
+        '<div class="tl-layout' + (leadHtml ? '' : ' tl-solo') + '"><div class="tl-main">' +
         '<div class="st-card tl-card tl-desk"><table id="leagueTable" class="tl-table"><thead><tr>' +
         th('name', 'Team') + th('pct', esc(tlHead(p)).replace(/ (\([^)]*\))$/, '<span class="tl-th2">$1</span>')) + th('l10', 'Last 10') + th('streak', 'Streak') + th('units', 'Units') +
         '</tr></thead><tbody>' + (shown.length ? shown.map(rowHtml).join('') : '<tr><td colspan="5"><div class="empty-state">' + empty + '</div></td></tr>') + '</tbody></table></div>' +

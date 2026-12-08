@@ -3679,6 +3679,7 @@ __THEME_HEAD__
   /* Teams index (Nov 19 spec): desktop table + Leaders, phones two-line rows */
   .tl-layout { display: grid; gap: 24px; margin-top: 12px; }
   @media (min-width: 1100px) { .tl-layout { grid-template-columns: minmax(0, 1fr) 330px; align-items: start; } }
+  @media (min-width: 1100px) { .tl-layout.tl-solo { grid-template-columns: minmax(0, 1fr); } }   /* no Leaders (College Baseball's Postseason) */
   .tl-card { padding: 4px var(--card-pad-x); }
   #leagueTable.tl-table { table-layout: auto; width: 100%; min-width: 0; border-collapse: collapse; }
   .tl-table th { padding: 10px 8px; text-align: left; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: var(--ls-label); color: var(--text-muted); white-space: nowrap; cursor: pointer; user-select: none; }
