@@ -4156,6 +4156,12 @@
    "agree": 4,
    "align": "Aligned",
    "away": "bkn",
+   "close": {
+    "line": 116.5,
+    "price": -105
+   },
+   "clv": -0.0116,
+   "clv_line": -2.0,
    "date": "2026-12-07",
    "evidence": [
     "E1",
@@ -4204,6 +4210,12 @@
    "agree": 5,
    "align": "Mixed",
    "away": "bkn",
+   "close": {
+    "line": 226.5,
+    "price": -105
+   },
+   "clv": -0.0116,
+   "clv_line": 1.0,
    "date": "2026-12-07",
    "evidence": [
     "E5",
@@ -4256,6 +4268,12 @@
    "agree": 5,
    "align": "Split",
    "away": "gs",
+   "close": {
+    "line": 0.5,
+    "price": 100
+   },
+   "clv": -0.0556,
+   "clv_line": 1.0,
    "date": "2026-12-07",
    "evidence": [
     "E4",
@@ -4308,6 +4326,12 @@
    "agree": 5,
    "align": "Split",
    "away": "gs",
+   "close": {
+    "line": 2.5,
+    "price": -109
+   },
+   "clv": 0.0046,
+   "clv_line": 1.0,
    "date": "2026-12-07",
    "evidence": [
     "E3",
