@@ -653,7 +653,7 @@ GROUP_JS = """<script>
     });
   }
   sel.addEventListener('change', apply);
-  apply();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply); else apply();   // the cards and Leaders come after this script
 })();
 </script>"""
 
