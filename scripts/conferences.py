@@ -644,9 +644,33 @@ GROUP_JS = """<script>
 (function() {
   var sel = document.getElementById('cfGroup');
   if (!sel) return;
+  var shown = 0;
+  // The conferences cards (Chris, Dec 8): two rows, then More for two more; phones 10 at a time
+  function page() {
+    var grid = document.querySelector('.cf-ixs');
+    if (!grid) return;
+    var cards = [].slice.call(grid.querySelectorAll('.cf-ix')).filter(function(c) { return !c.hasAttribute('data-out'); });
+    var cols = (getComputedStyle(grid).gridTemplateColumns || '').split(' ').filter(Boolean).length || 1;
+    var step = window.matchMedia('(max-width: 640px)').matches ? 10 : cols * 2;
+    if (!shown) shown = step;
+    cards.forEach(function(c, i) { c.hidden = i >= shown; });
+    var more = document.getElementById('cfIxMore');
+    if (!more) {
+      more = document.createElement('div'); more.className = 'fr-links'; more.id = 'cfIxMore';
+      more.innerHTML = '<button type="button" class="seg-btn">More conferences</button>';
+      grid.parentNode.insertBefore(more, grid.nextSibling);
+      more.querySelector('button').onclick = function() { shown += step; page(); };
+    }
+    more.hidden = cards.length <= shown;
+  }
   function apply() {
     var v = sel.value;
-    document.querySelectorAll('[data-cfg]').forEach(function(x) { x.hidden = !!v && x.getAttribute('data-cfg') !== v; });
+    document.querySelectorAll('[data-cfg]').forEach(function(x) {
+      var out = !!v && x.getAttribute('data-cfg') !== v;
+      if (x.classList.contains('cf-ix')) { if (out) x.setAttribute('data-out', ''); else x.removeAttribute('data-out'); }
+      x.hidden = out;
+    });
+    shown = 0; page();
     document.querySelectorAll('.cf-lead tbody').forEach(function(tb) {   // the ranks count the rows shown
       var i = 0;
       tb.querySelectorAll('tr').forEach(function(tr) { if (!tr.hidden) { var rk = tr.querySelector('.cf-lead-rk'); if (rk) rk.textContent = ++i; } });
@@ -659,11 +683,12 @@ GROUP_JS = """<script>
 
 
 def group_pick(sp):
-    """The index page's group dropdown (Chris, Dec 8): Power 5 · Mid-Majors · All conferences
-    (football Power 4 · Group of 6, baseball Power 4 · Mid-Majors), the power group first."""
+    """The index page's group dropdown (Chris, Dec 8): All conferences (the power group's cards
+    first, two rows then More) · Power 5 · Mid-Majors (football Power 4 · Group of 6, baseball
+    Power 4 · Mid-Majors)."""
     a, b = GROUPS[sp['key']]
     return (f'<div class="cf-nav cf-grp"><select class="conf-select" id="cfGroup" aria-label="Conference group">'
-            f'<option value="power" selected>{esc(a)}</option><option value="mid">{esc(b)}</option><option value="">All conferences</option>'
+            f'<option value="">All conferences</option><option value="power">{esc(a)}</option><option value="mid">{esc(b)}</option>'
             f'</select></div>' + GROUP_JS)
 
 
@@ -724,6 +749,92 @@ def breakdown(sp, slug, members):
     return md.replace('{{count}}', str(len(members))).replace('{{states}}', states_line(members))
 
 
+FULL_CONF = {'Metro Conference': 'Metro Atlantic Athletic Conference'}   # display name for basketball's MAAC label
+
+
+def ncaa_games(sp, games, members):
+    """The NCAA tournament games its teams played that season: [(date, game)]."""
+    tag = re.compile(r"NCAA|College World Series")
+    return sorted(((d, g) for d, gs in games.items() for g in gs
+                   if g.get('state') == 'final' and g.get('as') is not None and tag.search(g.get('note') or '')
+                   and (g['away'] in members or g['home'] in members)), key=lambda x: x[0])
+
+
+def auto_breakdown(sp, sport, doc, slug, name, conf, members, past, nr, rank):
+    """A written breakdown for a conference with no content file (Chris, Dec 8: 200+ words on every
+    College Basketball and College Baseball conference page), all from the data: the members,
+    last season's conference play and tournament, the NCAA run, and how to bet the league."""
+    word = SPORT_WORD.get(sp['key'], sp['label']).lower()
+    full = FULL_CONF.get(conf, conf)
+    short = lambda t: sport.full_name(t)
+    mem = sorted(members, key=short)
+    baseball = sp['key'] in sports.BASEBALL_WORDS
+    k1 = sp['segments'][0]['key']
+    seg = 'game' if k1 == 'game' else SEG_NAME.get(k1, sp['segments'][0]['label'])
+    line_word = 'run line' if baseball else 'spread'
+    out = []
+    names = ', '.join(short(t) for t in mem[:-1]) + (f' and {short(mem[-1])}' if len(mem) > 1 else short(mem[0]) if mem else '')
+    st = states_line(members)
+    out.append(f'The {full}{"" if full.startswith("The ") else ""} ({name}) has {len(mem)} {word} programs on Run To Your Bets: {names}.'
+               + (f' Its schools are in {st}.' if st else '')
+               + f' Every {name} game is tracked with its closing line, so each team\'s record against the {line_word}, on the moneyline and on the total'
+               + ('' if baseball else f' in the {seg} and the full game') + ' is graded the same way.')
+    # last completed season: conference play
+    if past:
+        lbl, pg = past[0]
+        teams = doc.get('teams') or {}
+        cr = leader_rows(sp, teams, pg, k1, 'conf').get(slug) or {}
+        bits = []
+        if cr.get('hsu') and cr['hsu'].n:
+            bits.append(f'home teams won {cr["hsu"].pct}% of {name} conference games ({cr["hsu"].rec(False)})')
+        if cr.get('fav') and cr['fav'].n:
+            bits.append(f'favorites covered the {seg + " " if not baseball else ""}{line_word} {cr["fav"].pct}% of the time ({cr["fav"].rec()})')
+        if cr.get('over') and cr['over'].n:
+            bits.append(f'the {seg + " " if not baseball else ""}total went Over {cr["over"].pct}% ({cr["over"].rec(False)})')
+        if bits:
+            out.append(f'In {lbl} conference play, ' + ', '.join(bits[:-1]) + (', and ' if len(bits) > 1 else '') + bits[-1] + '.')
+        ch = champion(pg, name)
+        xs = [(d, g) for d, g in tourney_games(pg, name) if g.get('state') == 'final']
+        if ch:
+            out.append(f'{short(ch[0])} won the {lbl} {name} Tournament, beating {short(ch[1])} {ch[2]} in the final'
+                       + (f', in a {len(xs)}-game bracket' if len(xs) > 2 else '') + '.')
+        nc = ncaa_games(sp, pg, members)
+        if nc:
+            rec = {}
+            for _, g in nc:
+                for side in ('away', 'home'):
+                    t = g[side]
+                    if t in members:
+                        won = (g['as'] > g['hs']) == (side == 'away')
+                        rec.setdefault(t, [0, 0])[0 if won else 1] += 1
+            w, l = sum(v[0] for v in rec.values()), sum(v[1] for v in rec.values())
+            best = max(rec.items(), key=lambda x: (x[1][0], -x[1][1]))
+            tourney = 'NCAA Tournament' if not baseball else 'NCAA tournament (regionals, super regionals and the College World Series)'
+            if len(rec) == 1:
+                out.append(f'{short(best[0])} was the {name}\'s only team in the {lbl} {tourney} and went {best[1][0]}-{best[1][1]}.')
+            else:
+                out.append(f'{len(rec)} {name} teams played in the {lbl} {tourney}, going {w}-{l} together; '
+                           f'{short(best[0])} went furthest at {best[1][0]}-{best[1][1]}.')
+    # this season against other conferences
+    if nr.get('ats') and nr['ats'].n:
+        out.append(f'In {doc.get("seasonLabel") or "this season"}, {name} teams are {nr["su"].rec(False)} straight up and {nr["ats"].rec()} against the {seg + " " if not baseball else ""}{line_word} '
+                   f'in non-conference games' + (f', No. {rank} of {len(LAUNCH[sp["key"]])} conferences on Run To Your Bets' if rank else '') + '.')
+    # how to bet the league
+    if baseball:
+        lined = sum(1 for gs in (doc.get('games') or {}).values() for g in gs
+                    if (g['away'] in members or g['home'] in members) and ((g.get('odds') or {}).get('game') or {}).get('ml'))
+        alln = sum(1 for gs in (doc.get('games') or {}).values() for g in gs if g['away'] in members or g['home'] in members)
+        out.append(f'{name} baseball runs on weekend series: three games against one opponent, usually Friday to Sunday, plus a midweek '
+                   f'non-conference game. Sportsbooks post the moneyline, run line and total for most weekend conference games'
+                   + (f'; {round(100 * lined / alln)}% of {name} games this season had a line' if alln else '')
+                   + '. The run line is often -1.5, but it moves to -2.5 or more when the gap between the teams is big, so check the number before you compare records.')
+    else:
+        out.append(f'Conference play tightens {name} lines: teams know each other, and home court matters more than it does in November. '
+                   f'Run To Your Bets tracks the {seg} spread, total and moneyline next to the full game for every {name} game, '
+                   f'so you can see which teams start fast and which close, and whether the {seg} or the game is the better bet.')
+    return '\n\n'.join(out)
+
+
 def team_recs(sp, games, members, k):
     """{team: {'ats', 'over', 'ml'}: Rec} over every graded game this season, segment k."""
     S = Season(sp, {}, {}, None)
@@ -767,6 +878,11 @@ def about_md(sp, sport, doc, slug, name, conf, members):
     seg = SEG_NAME.get(k1, sp['segments'][0]['label'])
     games = doc.get('games') or {}
     code = sport.full_name
+    # College Baseball (game markets only): "the run line", "Over", "wins most", never "the game spread"
+    gm = sp['key'] in sports.GAME_ONLY
+    sprd = 'run line' if sp['key'] in sports.BASEBALL_WORDS else f'{seg} spread'
+    tot_w = 'Over' if gm else f'{seg} Over'
+    win_w = 'Wins most' if gm else f'Wins the {seg} most'
     minimum = 5 if sp.get('schedule') == 'week' else 8
     recs = team_recs(sp, games, members, k1)
     ats, over, ml = best_of(recs, 'ats', minimum), best_of(recs, 'over', minimum), best_of(recs, 'ml', minimum)
@@ -785,7 +901,7 @@ def about_md(sp, sport, doc, slug, name, conf, members):
             if g.get('state') != 'final' or g.get('as') is None:
                 continue
             for side, opp in (('away', 'home'), ('home', 'away')):
-                if g[side] in members:
+                if g[side] in members and g[opp] in teams:   # a Division I opponent (not a 131-47 exhibition)
                     m = (g['as'] - g['hs']) * (1 if side == 'away' else -1)
                     if m > 0 and (big is None or m > big[0]):
                         big = (m, d, g, side, opp)
@@ -794,13 +910,13 @@ def about_md(sp, sport, doc, slug, name, conf, members):
         return f'[{code(t)}](/{sp["slug"]}/teams/{t}/)'
     lines = []
     if ats:
-        lines.append(f'- **Best {seg} spread team:** {link(ats[0])}, {ats[1].pct}% ({ats[1].rec()})')
+        lines.append(f'- **Best {sprd} team:** {link(ats[0])}, {ats[1].pct}% ({ats[1].rec()})')
     if over:
-        lines.append(f'- **Best {seg} Over team:** {link(over[0])}, Overs {over[1].pct}% of the time ({over[1].rec(False)})')
+        lines.append(f'- **Best {tot_w} team:** {link(over[0])}, Overs {over[1].pct}% of the time ({over[1].rec(False)})')
     if ml:
-        lines.append(f'- **Wins the {seg} most:** {link(ml[0])}, {ml[1].pct}% ({ml[1].rec(False)})')
+        lines.append(f'- **{win_w}:** {link(ml[0])}, {ml[1].pct}% ({ml[1].rec(False)})')
     if nr['ats'].n:
-        lines.append(f'- **Against other conferences:** {nr["ats"].pct}% against the {seg} spread ({nr["ats"].rec()})'
+        lines.append(f'- **Against other conferences:** {nr["ats"].pct}% against the {sprd} ({nr["ats"].rec()})'
                      + (f', No. {rank} of the {len(LAUNCH[sp["key"]])} conferences here' if rank else '')
                      + (f'; Overs {nr["over"].pct}% ({nr["over"].rec(False)})' if nr['over'].n else ''))
     if tg:
@@ -816,7 +932,8 @@ def about_md(sp, sport, doc, slug, name, conf, members):
                      f'({datetime.fromisoformat(d).strftime("%b %-d")})')
     season = doc.get('seasonLabel') or 'this season'
     md = f'## About {name} {word} betting\n\n'
-    bd = breakdown(sp, slug, members)
+    bd = breakdown(sp, slug, members) or (auto_breakdown(sp, sport, doc, slug, name, conf, members, past_seasons(sp, doc, done=True), nr, rank)
+                                           if sp['key'] not in NO_TOURNEY else '')
     if bd:
         md += bd + '\n\n'
     if lines:
@@ -828,15 +945,15 @@ def about_md(sp, sport, doc, slug, name, conf, members):
     md += f'## More {word} conferences\n\n' + ' · '.join(f'[{n}](/{sp["slug"]}/conferences/{s}/)' for s, n, _ in LAUNCH[sp['key']] if s != slug) + '\n\n'
     faq = []
     if ats:
-        faq.append((f'Which {name} team covers the {seg} spread most?',
-                    f'{code(ats[0])}, at {ats[1].pct}% ({ats[1].rec()}) against the {seg} spread in {season}.'))
+        faq.append((f'Which {name} team covers the {sprd} most?',
+                    f'{code(ats[0])}, at {ats[1].pct}% ({ats[1].rec()}) against the {sprd} in {season}.'))
     o = cr['over'] if cr['over'].n else nr['over']
     if o.n:
-        faq.append((f'Do {name} games go Over the {seg} total?',
-                    f'{name} {"conference" if cr["over"].n else "non-conference"} games have gone Over the {seg} total {o.pct}% of the time ({o.rec(False)}) in {season}.'))
+        faq.append((f'Do {name} games go Over the {"" if gm else seg + " "}total?',
+                    f'{name} {"conference" if cr["over"].n else "non-conference"} games have gone Over the {"" if gm else seg + " "}total {o.pct}% of the time ({o.rec(False)}) in {season}.'))
     if nr['ats'].n:
         faq.append((f'How does the {name} do against other conferences?',
-                    f'{name} teams are {nr["ats"].rec()} ({nr["ats"].pct}%) against the {seg} spread in non-conference games in {season}'
+                    f'{name} teams are {nr["ats"].rec()} ({nr["ats"].pct}%) against the {sprd} in non-conference games in {season}'
                     + (f', No. {rank} of the {len(LAUNCH[sp["key"]])} conferences on Run To Your Bets.' if rank else '.')))
     if tg:
         d, g = tg
@@ -1201,6 +1318,34 @@ def with_desc(page, desc):
     return re.sub(r'(<meta name="description" content=")[^"]*(")', lambda m: m.group(1) + esc(desc) + m.group(2), page, count=1)
 
 
+def page_title(sp, name, conf, sw):
+    """'Missouri Valley (MVC) Basketball Betting: Odds, Records & Trends | Run To Your Bets' (Chris, Dec 8: better SEO)."""
+    full = re.sub(r' Conference$', '', FULL_CONF.get(conf, conf))
+    head = name if full == name else f'{full} ({name})'
+    t = f'{head} {sw} Betting: Odds, Records & Trends | Run To Your Bets'
+    return t if len(t) <= 95 else f'{name} {sw} Betting: Odds, Records & Trends | Run To Your Bets'
+
+
+def page_desc(sp, sport, name, sw, tag, season, past):
+    """110-165 characters, from the conference's own numbers: last season's tournament champion."""
+    mk = 'moneyline, run line and total' if sp['key'] in sports.GAME_ONLY else f'{tag.lower()} and full game betting'
+    ch = champion(past[0][1], name) if past else None
+    base = f'{name} {sw.lower()} betting{" " + season if season else ""}: every team\'s {mk} record, the next {name} odds, streaks and trends'
+    if ch:
+        d = base + f', and the {past[0][0]} {name} Tournament won by {sport.full_name(ch[0])}.'
+        if len(d) <= 165:
+            return d
+        mk2 = 'moneyline, run line and total' if sp['key'] in sports.GAME_ONLY else f'{tag.lower()} and the full game'
+        d = (f'{name} {sw.lower()} betting{" " + season if season else ""}: team records in the {mk2}, the next odds, streaks, '
+             f'trends and the {past[0][0]} {name} champion, {sport.full_name(ch[0])}.')
+        if len(d) <= 165:
+            return d
+    d = base + '.'
+    if len(d) > 165:
+        d = f'{name} {sw.lower()} betting: every team\'s {mk} record, the next {name} odds, streaks and trends.'
+    return d if len(d) >= 110 else d[:-1] + f', graded at the closing line on Run To Your Bets.'
+
+
 def write_pages(template, sp, render_page, write_light):
     """/{slug}/conferences/ and each LAUNCH conference's page. Returns the pages written."""
     if sp['key'] not in LAUNCH:
@@ -1212,20 +1357,22 @@ def write_pages(template, sp, render_page, write_light):
     word = sports.seo_name(sp)
     tag = sp['segments'][0]['label']
     n = 0
-    names = ', '.join(x[1] for x in LAUNCH[sp['key']])
+    pw, mid = GROUPS[sp['key']]
+    names = f'all {len(LAUNCH[sp["key"]])} conferences, from the {pw} to the {mid}'   # Chris, Dec 8: every conference has a page
     meta = {'title': f'{word} Conference Betting Trends & Records | Run To Your Bets', 'h1': f'{word} Conferences', 'section': 'conferences',
-            'desc': (f'{word} betting by conference: {names}. '
+            'desc': (f'{word} betting by conference, {names}. '
                      + ('' if sp['key'] in NO_TOURNEY else 'Defending champions and ')
                      + ('Which' if sp['key'] in NO_TOURNEY else 'which') + ' conference leads against the spread and on totals, in and out of conference.')}
     html = with_desc(render_page(template, 'sport', '', meta=meta, sport=sp, sport_body=index_page(sp, sport, doc, seasons, today, root)), meta['desc'])
     write_light(html, f"{sp['slug']}/conferences")
     n += 1
     sw = SPORT_WORD.get(sp['key'], sp['label'])
+    past = past_seasons(sp, doc, done=True) if sp['key'] not in NO_TOURNEY else []
+    season = doc.get('seasonLabel') or ''
     for slug, name, conf in LAUNCH[sp['key']]:
-        meta = {'title': f'{name} {sw} Betting Trends & Records | Run To Your Bets', 'h1': f'{name} {sw} Betting',
+        meta = {'title': page_title(sp, name, conf, sw), 'h1': f'{name} {sw} Betting',
                 'section': 'conferences', 'icon': conf_logo(slug, name, 44, root),
-                'desc': (f'{name} {sw.lower()} betting: every team\'s {tag.lower()} and game records in conference play, '
-                         f'the next matchups and odds, streaks and trends' + ('.' if sp['key'] in NO_TOURNEY else f' and the {name} Tournament.'))}
+                'desc': page_desc(sp, sport, name, sw, tag, season, past)}
         body = conf_page(sp, sport, doc, seasons, slug, name, conf, today, root)
         write_light(with_desc(render_page(template, 'sport', '', meta=meta, sport=sp, sport_body=body), meta['desc']), f"{sp['slug']}/conferences/{slug}")
         n += 1

@@ -1,13 +1,13 @@
 ---
 path: "/wnba/picks/"
-title: "WNBA First Quarter & First Half Picks Today: Leans Backed by Streaks & Trends | Run To Your Bets"
-description: "Today's WNBA first quarter and first half picks: spread, moneyline and total leans, each backed by the streaks, recent form and home or road records in our data."
-description_offseason: "WNBA first quarter and first half picks return with the season on {{season_start}}: leans backed by streaks, recent form and home or road records."
-intro: "Today's WNBA first quarter and first half picks, grouped by the narrative behind each lean: streaks, recent form, home and road records and league trends."
+title: "WNBA First Quarter, First Half & Full Game Picks Today | Run To Your Bets"
+description: "Today's WNBA picks for the first quarter, first half and full game: spread, moneyline and total leans backed by streaks, recent form and home or road records."
+description_offseason: "WNBA picks for the first quarter, first half and full game return on {{season_start}}: leans backed by streaks, recent form and home or road records."
+intro: "Today's WNBA picks for the first quarter, first half and full game, grouped by the narrative behind each lean: streaks, recent form, home and road records and league trends."
 ---
 ## Run To Your Bets WNBA First Quarter & First Half Picks
 
-Each pick is a lean the site's own data backs today: a side whose streaks, recent form, home or road record and league trends point the same way. Every pick is a first quarter and first half bet (spread, moneyline and total). The picks are posted for games still to start, with the best price we found when the page was built.
+Each pick is a lean the site's own data backs today: a side whose streaks, recent form, home or road record and league trends point the same way. Picks cover every market we track. They lead with the first quarter and first half (spread, moneyline and total) and run through the full game's spread, moneyline and total. The picks are posted for games still to start, with the best price we found when the page was built.
 
 ### How the picks work
 
@@ -56,7 +56,7 @@ Four or more narratives back the same play: for example a streak still running, 
 
 ### Which bets do the picks cover?
 
-Every pick is a first quarter and first half bet (spread, moneyline and total).
+Picks cover every market we track. They lead with the first quarter and first half (spread, moneyline and total) and run through the full game's spread, moneyline and total.
 
 ### Are these picks guaranteed winners?
 

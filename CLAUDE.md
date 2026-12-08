@@ -108,6 +108,12 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   (baseball): the index page's dropdown (group_pick, the power group by default, then
   All conferences), the picker's optgroups; the arena and Teams index tiles show the power
   group. Tournament names in ESPN's notes per conference: CONF_INFO ("T. Rowe Price ACC").
+  SEO (Chris, Dec 8): titles from the full name (page_title: "Missouri Valley (MVC) Basketball
+  Betting: Odds, Records & Trends"), descriptions with last season's champion (page_desc), and
+  a 200+ word written breakdown built from the data where no content file exists
+  (auto_breakdown: members, conference play, tournament, NCAA run, how to bet the league).
+  The index's cards: All conferences first, two rows then More (phones 10 at a time).
+  College Baseball switched on (Dec 8, content/site_settings.json).
   The blocks: Standings
   (the Teams index for its teams, sport.js data-conf: Conference · All ·
   Non-conference pills, Conference once a conference game is graded, else All;

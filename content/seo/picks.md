@@ -1,12 +1,12 @@
 ---
 path: "/picks/"
-title: "First Period, Quarter, Half & Inning Picks Today: Leans Backed by Data | Run To Your Bets"
-description: "Today's first period, quarter, half and inning picks for the NHL, NBA, NFL, college and MLB: leans backed by streaks, recent form and home or road records."
+title: "First Period, Quarter, Half, Inning & Full Game Picks Today | Run To Your Bets"
+description: "Today's picks for every market: first period, quarter, half and inning, then the full game, across the NHL, NBA, NFL, college and MLB, backed by our data."
 intro: "Today's picks across every sport in season, each lean backed by the streaks, recent form and records in our data."
 ---
 ## Run To Your Bets Picks
 
-Every sport in season on one page: a few of today's picks per sport, then More for each sport's full page. Each pick is a lean the site's own data backs: a side whose streaks, recent form, home or road record and league trends point the same way. Picks are early-segment bets wherever the books post them (the NHL first period, the NBA, WNBA and football first quarter and first half, the college basketball first half, the MLB first inning and first five) and the full game in college baseball.
+Every sport in season on one page: a few of today's picks per sport, then More for each sport's full page. Each pick is a lean the site's own data backs: a side whose streaks, recent form, home or road record and league trends point the same way. Picks cover every market we track in every sport. They lead with the early segments, where Run To Your Bets started: the NHL first period, the NBA, WNBA and football first quarter and first half, the college basketball first half, and the MLB first inning (NRFI and YRFI) and first five. Then they run through the full game: the spread (puck line or run line), the moneyline and the total. College baseball picks are full-game bets, since books post only game lines there.
 
 ### How to read a pick
 

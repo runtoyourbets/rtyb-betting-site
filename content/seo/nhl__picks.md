@@ -1,13 +1,13 @@
 ---
 path: "/nhl/picks/"
-title: "NHL First Period Picks Today: Leans Backed by Streaks & Trends | Run To Your Bets"
-description: "Today's NHL first period picks: leans backed by the streaks, recent form and home or road records in our data, with the price."
-description_offseason: "NHL first period picks return with the season on {{season_start}}: leans backed by streaks, recent form and home or road records."
-intro: "Today's NHL first period picks, grouped by the narrative behind each lean: streaks, recent form, home and road records and league trends."
+title: "NHL First Period & Full Game Picks Today | Run To Your Bets"
+description: "Today's NHL picks for the first period and full game: moneyline, three-way, total, BTTS and puck line leans backed by streaks, recent form and home or road records."
+description_offseason: "NHL picks for the first period and full game return on {{season_start}}: leans backed by streaks, recent form and home or road records."
+intro: "Today's NHL picks for the first period and full game, grouped by the narrative behind each lean: streaks, recent form, home and road records and league trends."
 ---
 ## Run To Your Bets NHL First Period Picks
 
-Each pick is a lean the site's own data backs today: a side whose streaks, recent form, home or road record and league trends point the same way. Every pick is a first period bet (moneyline, puck line, total and both teams to score). The picks are posted for games still to start, with the best price we found when the page was built.
+Each pick is a lean the site's own data backs today: a side whose streaks, recent form, home or road record and league trends point the same way. Picks cover every market we track. They lead with the first period (the two-way and three-way moneyline, the total and both teams to score) and run through the full game's moneyline, puck line and total. The picks are posted for games still to start, with the best price we found when the page was built.
 
 ### How the picks work
 
@@ -56,7 +56,7 @@ Four or more narratives back the same play: for example a streak still running, 
 
 ### Which bets do the picks cover?
 
-Every pick is a first period bet (moneyline, puck line, total and both teams to score).
+Picks cover every market we track. They lead with the first period (the two-way and three-way moneyline, the total and both teams to score) and run through the full game's moneyline, puck line and total.
 
 ### Are these picks guaranteed winners?
 

@@ -7,7 +7,7 @@ intro: "Today's College Baseball picks, grouped by the narrative behind each lea
 ---
 ## Run To Your Bets College Baseball Betting Picks
 
-Each pick is a lean the site's own data backs today: a side whose streaks, recent form, home or road record and league trends point the same way. Every pick is a full-game bet: the moneyline, run line and total. Books don't post first-inning or first-five lines for college baseball, so the game is the only segment. The picks are posted for games still to start, with the best price we found when the page was built.
+Each pick is a lean the site's own data backs today: a side whose streaks, recent form, home or road record and league trends point the same way. Every pick is a full-game bet: the moneyline, run line and total. Books don't post first-inning or first-five lines for college baseball, so the game is the only segment, and every market in it gets picks.
 
 ### How the picks work
 
@@ -56,7 +56,7 @@ Four or more narratives back the same play: for example a streak still running, 
 
 ### Which bets do the picks cover?
 
-Every pick is a full-game bet: the moneyline, run line and total. Books don't post first-inning or first-five lines for college baseball, so the game is the only segment.
+Every pick is a full-game bet: the moneyline, run line and total. Books don't post first-inning or first-five lines for college baseball, so the game is the only segment, and every market in it gets picks.
 
 ### Are these picks guaranteed winners?
 
