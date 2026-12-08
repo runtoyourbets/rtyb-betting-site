@@ -8,9 +8,9 @@ on:
   workflow_dispatch:
     inputs:
       job:
-        description: "scores, college-baseball, college-baseball-gaps or cfl-probe"
+        description: "scores, college-baseball, college-baseball-gaps, college-baseball-postseason or cfl-probe"
         type: choice
-        options: [scores, college-baseball, college-baseball-gaps, cfl-probe]
+        options: [scores, college-baseball, college-baseball-gaps, college-baseball-postseason, cfl-probe]
         default: scores
 
 permissions:
@@ -81,6 +81,39 @@ jobs:
           git add data_seed
           git diff --cached --quiet && exit 0
           git commit -q -m "College Baseball: our teams' games the ESPN scoreboard missed (2026, 2025)"
+          for i in 1 2 3 4 5; do
+            git push -q && exit 0
+            git pull -q --no-rebase -X theirs origin main --no-edit
+            sleep 5
+          done
+          exit 1
+
+  # College Baseball (Chris, Dec 7): the regionals, super regionals and the College
+  # World Series (the 2026 file stopped at June 1; 2025's at a few June days)
+  college-baseball-postseason:
+    if: github.event.inputs.job == 'college-baseball-postseason'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: ESPN college baseball postseason, 2026 and 2025
+        run: |
+          python3 scripts/fetch_sport_games.py ncaabase 2026-05-27 2026-06-24
+          python3 scripts/fetch_sport_games.py ncaabase 2025-05-27 2025-06-24
+          python3 scripts/fetch_sport_games.py lines ncaabase 20000
+          python3 scripts/fetch_sport_games.py coverage
+      - name: Commit
+        run: |
+          git config user.name "rtyb-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data_seed
+          git diff --cached --quiet && exit 0
+          git commit -q -m "College Baseball: the 2026 and 2025 postseason (regionals, super regionals, College World Series)"
           for i in 1 2 3 4 5; do
             git push -q && exit 0
             git pull -q --no-rebase -X theirs origin main --no-edit
