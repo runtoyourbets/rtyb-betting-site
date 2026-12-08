@@ -13,6 +13,16 @@
  "pieces": {
   "all": [
    {
+    "date": "2026-12-08",
+    "headline": "Oilers First Periods Have Gone BTTS No 27 of 32 Times",
+    "live": false,
+    "page": "ops-n2viaz/preview/all-2026-12-08/",
+    "path": "content/drafts/all-preview-2026-12-08.md",
+    "published": null,
+    "week": null,
+    "written": "2026-12-08T13:16Z"
+   },
+   {
     "date": "2026-12-07",
     "headline": "Fading Big Underdogs Hits 77% as the Capitals Visit the Canucks",
     "live": false,
@@ -74,6 +84,16 @@
    }
   ],
   "nba": [
+   {
+    "date": "2026-12-08",
+    "headline": "Celtics First Quarters Have Gone Under 78% (18-5) Heading Into Atlanta",
+    "live": false,
+    "page": "ops-n2viaz/preview/nba-2026-12-08/",
+    "path": "content/drafts/nba-preview-2026-12-08.md",
+    "published": null,
+    "week": null,
+    "written": "2026-12-08T13:12Z"
+   },
    {
     "date": "2026-12-07",
     "headline": "Heat Have Won the First Quarter 71% (15-6) Heading to Indiana",
@@ -137,6 +157,16 @@
   ],
   "ncaab": [
    {
+    "date": "2026-12-08",
+    "headline": "Long Island University's First Halves Stay Under: 80% Heading Into Notre Dame",
+    "live": false,
+    "page": "ops-n2viaz/preview/ncaab-2026-12-08/",
+    "path": "content/drafts/ncaab-preview-2026-12-08.md",
+    "published": null,
+    "week": null,
+    "written": "2026-12-08T13:14Z"
+   },
+   {
     "date": "2026-12-07",
     "headline": "Indiana Takes a 60% First-Half Cover Rate Into Iowa",
     "live": false,
@@ -199,6 +229,16 @@
   ],
   "ncaaf": [
    {
+    "date": "2026-12-08",
+    "headline": "Navy's First-Half Over Is 8-3 Heading Into Army",
+    "live": false,
+    "page": "ops-n2viaz/preview/ncaaf-2026-12-08/",
+    "path": "content/drafts/ncaaf-preview-2026-12-08.md",
+    "published": null,
+    "week": 15,
+    "written": "2026-12-08T13:15Z"
+   },
+   {
     "date": "2026-12-01",
     "headline": "Indiana's First Halves Have Stayed Under 92% (11-1) Heading Into UCLA",
     "live": true,
@@ -231,6 +271,16 @@
   ],
   "nfl": [
    {
+    "date": "2026-12-08",
+    "headline": "49ers Have Won the First Half 10 of 12 Before the Rams",
+    "live": false,
+    "page": "ops-n2viaz/preview/nfl-2026-12-08/",
+    "path": "content/drafts/nfl-preview-2026-12-08.md",
+    "published": null,
+    "week": 14,
+    "written": "2026-12-08T13:13Z"
+   },
+   {
     "date": "2026-12-01",
     "headline": "The Falcons Have Gone Over the First Quarter Total 82% (9-2)",
     "live": true,
@@ -262,6 +312,16 @@
    }
   ],
   "nhl": [
+   {
+    "date": "2026-12-08",
+    "headline": "Oilers at Wild: One Team Blanked in Edmonton First Periods, 84% (27-5)",
+    "live": false,
+    "page": "ops-n2viaz/preview/nhl-2026-12-08/",
+    "path": "content/drafts/nhl-preview-2026-12-08.md",
+    "published": null,
+    "week": null,
+    "written": "2026-12-08T13:12Z"
+   },
    {
     "date": "2026-12-07",
     "headline": "Capitals at Canucks: Fading Big First-Period Underdogs Hits 77%",

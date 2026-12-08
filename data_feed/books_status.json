@@ -3,7 +3,7 @@
   "1": {
    "coverage": {
     "nba": 100,
-    "ncaab": 93,
+    "ncaab": 96,
     "ncaaf": 100,
     "nfl": 100,
     "nhl": 100
@@ -68,7 +68,7 @@
   "2": {
    "coverage": {
     "nba": 100,
-    "ncaab": 56,
+    "ncaab": 57,
     "ncaaf": 100,
     "nfl": 100,
     "nhl": 100
@@ -80,8 +80,8 @@
   },
   "20": {
    "coverage": {
-    "nba": 97,
-    "ncaab": 85,
+    "nba": 100,
+    "ncaab": 86,
     "ncaaf": 100,
     "nfl": 100,
     "nhl": 90
@@ -94,7 +94,7 @@
   "36": {
    "coverage": {
     "nba": 100,
-    "ncaab": 86,
+    "ncaab": 88,
     "ncaaf": 100,
     "nfl": 100,
     "nhl": 100
@@ -106,14 +106,14 @@
   },
   "4": {
    "coverage": {
-    "nba": 94,
-    "ncaab": 81,
+    "nba": 100,
+    "ncaab": 82,
     "ncaaf": 100,
     "nfl": 100,
     "nhl": 80
    },
    "group": "Sportsbook",
-   "last_seen": "2026-12-07",
+   "last_seen": "2026-12-08",
    "name": "BetMGM",
    "source": "Unabated + The Odds API"
   },
@@ -133,7 +133,7 @@
   "66": {
    "coverage": {
     "nba": 100,
-    "ncaab": 87,
+    "ncaab": 90,
     "ncaaf": 100,
     "nfl": 100,
     "nhl": 0
