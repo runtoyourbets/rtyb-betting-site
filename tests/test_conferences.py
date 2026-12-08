@@ -126,3 +126,12 @@ class AboutTest(unittest.TestCase):
             self.assertNotIn('{{', text)
             for m in members:
                 self.assertIn(m, st, f'{slug}: {m} has no state in content/conferences/states.json')
+
+
+class NavTest(unittest.TestCase):
+    def test_conferences_next_to_teams_for_every_sport_with_pages(self):
+        self.assertEqual(set(sports.CONF_SPORTS), set(C.LAUNCH))
+        for key in C.LAUNCH:
+            secs = [x[0] for x in sports.page_links(key)]
+            self.assertEqual(secs[secs.index('teams') + 1], 'conferences')
+        self.assertNotIn('conferences', [x[0] for x in sports.page_links('nba')])

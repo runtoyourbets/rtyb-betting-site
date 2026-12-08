@@ -98,8 +98,13 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   columns: Spread · Over/Under · Moneyline · Favorites / Underdogs spread. "Conference"
   games leave out the conference tournament. Every More link opens the index
   page on the conference (?conf=slug; sport.js confSlug = conferences.conf_slug).
-  The index (/{sport}/conferences/): simple cards (logo top left, name, the
-  defending tournament champion, the members' logos), then Conference Leaders:
+  The index (/{sport}/conferences/): Conference Leaders first, then "The
+  conferences" cards (logo top left, name, the defending tournament champion,
+  the members' logos), then an About (FBS: teams in conferences plus the
+  independents, each conference with its teams and last champion, How to read
+  Leaders, FAQ). A dropdown at the top of every conference page picks the
+  conference (no logo pills). The sport row has Conferences next to Teams
+  (sports.CONF_SPORTS; "Confs" on phones). Leaders:
   the conferences ranked per segment (1st Half, Game, 2nd Half...) and season,
   Non-conference (its teams vs everyone else: spread, straight up, as
   favorites / underdogs, Over) | Conference (favorites, home teams, Over).

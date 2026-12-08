@@ -41,7 +41,7 @@ import sports
 
 # a sport page's section -> the main-menu item it lights up
 SECTION_TAB = {'games': 'matchups', 'odds': 'odds', 'trends': 'trends', 'due': 'trends', 'streaks': 'streaks', 'stats': 'stats', 'picks': 'picks', 'preview': None,
-               'hub': 'sports', 'teams': 'sports', 'guide': 'sports'}
+               'hub': 'sports', 'teams': 'sports', 'conferences': 'sports', 'guide': 'sports'}
 # the sport page each index page's sports row opens
 INDEX_SECTION = {'matchups': 'games', 'odds': 'odds', 'trends': 'trends', 'streaks': 'streaks', 'stats': 'stats', 'picks': 'picks', 'preview': 'preview'}
 
@@ -144,7 +144,7 @@ def index_row(base, key, sps):
             f'<nav class="hr2-links hr2-sports{" hr2-many" if n > 5 else ""}" aria-label="Sports">{links}</nav></div></div>')
 
 
-PHONE_PAGE_NAMES = {}   # the sport row on phones: a shorter name for a page, when one needs it
+PHONE_PAGE_NAMES = {'conferences': 'Confs'}   # the sport row on phones: a shorter name for a page, when one needs it
 
 
 def _page_name(sec, label):

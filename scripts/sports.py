@@ -512,6 +512,10 @@ def section_path(sport, section):
     return f"/{s['slug']}/{s['sections'][section]}/"
 
 
+# college sports with conference pages (scripts/conferences.py LAUNCH's keys)
+CONF_SPORTS = ('ncaab', 'ncaaf')
+
+
 def page_links(sport):
     """[(section, label, root-relative path)] for the sport's pages in the
     settings' order and labels (sport_pages): Picks · Matchups · Odds ·
@@ -525,6 +529,8 @@ def page_links(sport):
             out.append(('picks', x.get('label') or 'Picks', picks_path(s)))
         elif sec in s['sections']:
             out.append((sec, x.get('label') or SECTION_LABELS[sec], section_path(s, sec)))
+            if sec == 'teams' and s['key'] in CONF_SPORTS:   # Conferences next to Teams (Chris, Dec 7)
+                out.append(('conferences', 'Conferences', f"/{s['slug']}/conferences/"))
     return out
 
 

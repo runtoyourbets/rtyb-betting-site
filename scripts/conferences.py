@@ -580,12 +580,12 @@ def conf_logo(slug, name, size, root):
 
 
 def conf_nav(sp, cur, root):
-    def mini(s, name):
-        return conf_logo(s, name, 18, root) if icons.team_logo('conf', s, 18, root=root) else ''
-    items = ''.join(f'<a class="seg-btn" href="{root}{sp["slug"]}/conferences/{s}/"' + (' aria-current="page" aria-pressed="true"' if s == cur else ' aria-pressed="false"')
-                    + f'>{mini(s, name)}{esc(name)}</a>' for s, name, _ in LAUNCH[sp['key']])
-    return (f'<nav class="cf-nav seg-toggle" aria-label="Conferences"><a class="seg-btn" href="{root}{sp["slug"]}/conferences/"'
-            + (' aria-current="page" aria-pressed="true"' if cur is None else ' aria-pressed="false"') + f'>All</a>{items}</nav>')
+    """The conference picker at the top (Chris, Dec 7: a dropdown, not the logo pills): All
+    conferences, then each conference page; picking one opens it."""
+    opts = f'<option value="{root}{sp["slug"]}/conferences/"{" selected" if cur is None else ""}>All conferences</option>' + ''.join(
+        f'<option value="{root}{sp["slug"]}/conferences/{s}/"{" selected" if s == cur else ""}>{esc(name)}</option>' for s, name, _ in LAUNCH[sp['key']])
+    return (f'<div class="cf-nav"><select class="conf-select cf-pick" aria-label="Conference" '
+            f'onchange="if (this.value) location.href = this.value">{opts}</select></div>')
 
 
 def seasons_of(sp):
@@ -911,6 +911,67 @@ def leaders_block(sp, sport, doc, root):
             f'<div class="cf-lead-ctrl">{pills}</div><div class="st-card cf-card">{panes}{notes}</div></section>{LEAD_JS}')
 
 
+def index_about(sp, sport, doc, root):
+    """The conferences index's About (Chris, Dec 7): how the division is laid out, each
+    conference with its teams and last champion, how Leaders ranks them, an FAQ."""
+    import seo_text
+    teams = doc.get('teams') or {}
+    word = SPORT_WORD.get(sp['key'], sp['label'])
+    k1 = sp['segments'][0]['key']
+    seg = SEG_NAME.get(k1, sp['segments'][0]['label'])
+    games = doc.get('games') or {}
+    season = doc.get('seasonLabel') or 'this season'
+    past = past_seasons(sp, doc)
+    rows = []
+    for slug, name, conf in LAUNCH[sp['key']]:
+        mem = [t for t, x in teams.items() if x.get('conference') == conf]
+        last = ''
+        if sp['key'] in NO_TOURNEY:
+            tg = title_game(games, set(mem), name, conf)
+            if tg:
+                g = tg[1]
+                w, l = ('away', 'home') if g['as'] > g['hs'] else ('home', 'away')
+                last = f'; {season} champion {sport.full_name(g[w])} ({max(g["as"], g["hs"])}-{min(g["as"], g["hs"])} over {sport.full_name(g[l])})'
+        else:
+            ch = champion(past[0][1], name) if past else None
+            last = f'; {past[0][0]} tournament champion {sport.full_name(ch[0])}' if ch else ''
+        rows.append(f'- [{conf}](/{sp["slug"]}/conferences/{slug}/): {len(mem)} teams{last}')
+    if sp['key'] == 'ncaaf':
+        conf_n = sum(1 for t in teams.values() if t.get('conference') and 'Independent' not in t['conference'])
+        ind = sorted(sport.full_name(t) for t, x in teams.items() if 'Independent' in (x.get('conference') or ''))
+        count = (f'Division I FBS football has {conf_n + len(ind)} teams: {conf_n} in {len(LAUNCH[sp["key"]])} conferences, plus '
+                 f'{len(ind)} independent{"" if len(ind) == 1 else "s"} ({", ".join(ind)}).')
+        intro = (count + ' The Power 4, the ACC, Big Ten, Big 12 and SEC, played their last conference title games in 2026: '
+                 'the College Football Playoff grows to 24 teams in 2027. The Group of Six conferences keep theirs.')
+    else:
+        count = ''
+        intro = (f'Run To Your Bets covers {len(LAUNCH[sp["key"]])} {word.lower()} conferences in depth: '
+                 + ', '.join(n for _, n, _ in LAUNCH[sp['key']]) + '. Each has its own page with standings, the next games, odds, '
+                 'streaks, trends and its conference tournament.')
+    non = leader_rows(sp, teams, games, k1, 'non')
+    ranked = sorted([(s, n) for s, n, _ in LAUNCH[sp['key']] if non[s]['ats'].n], key=lambda x: -non[x[0]]['ats'].pct)
+    overs = sorted([(s, n) for s, n, _ in LAUNCH[sp['key']] if non[s]['over'].n], key=lambda x: -non[x[0]]['over'].pct)
+    md = (f'## About {word} conferences on Run To Your Bets\n\n{intro}\n\n### The conferences\n\n' + '\n'.join(rows) + '\n\n'
+          '### How to read Conference Leaders\n\nPick a season, Non-conference or Conference, and a segment. Non-conference ranks the '
+          'conferences by how their teams did against everyone else: spread, Over/Under, moneyline, and the spread as favorites and as '
+          'underdogs. Conference looks inside each league: how often the home team covered and won, the Over, and the favorite\'s spread. '
+          'Every record is graded at the closing line; pushes count in the record, not the %.\n\n')
+    faq = []
+    if count:
+        faq.append(('How many conferences are in FBS?', count))
+    if ranked:
+        s0, n0 = ranked[0]
+        faq.append((f'Which conference covers the {seg} spread most against other conferences?',
+                    f'The {n0}: its teams are {non[s0]["ats"].rec()} ({non[s0]["ats"].pct}%) against the {seg} spread in non-conference games in {season}.'))
+    if overs:
+        s0, n0 = overs[0]
+        faq.append((f'Which conference goes Over the {seg} total most?',
+                    f'The {n0}: its non-conference games have gone Over the {seg} total {non[s0]["over"].pct}% of the time ({non[s0]["over"].rec(False)}) in {season}.'))
+    if faq:
+        md += '## FAQ\n\n' + '\n\n'.join(f'### {q}\n\n{a}' for q, a in faq) + '\n'
+    return seo_text.about_html(md, '../' * (len(sp['slug'].split('/')) + 1), {}) + seo_text.ld(seo_text.faq_graph(md))
+
+
 def index_page(sp, sport, doc, seasons, today, root):
     """Conferences (Chris, Dec 7): a simple card per conference (logo, name, the defending
     tournament champion, its teams' logos), then Conference Leaders."""
@@ -928,7 +989,9 @@ def index_page(sp, sport, doc, seasons, today, root):
         cards += (f'<a class="st-card cf-ix" href="{root}{sp["slug"]}/conferences/{slug}/">'
                   f'<div class="cf-ix-top">{conf_logo(slug, name, 48, root)}<p class="cf-ix-name">{esc(conf)}</p></div>{champ}'
                   f'<div class="cf-ix-mems" aria-hidden="true">{logos}</div></a>')
-    return conf_nav(sp, None, root) + f'<div class="cf-ixs">{cards}</div>' + leaders_block(sp, sport, doc, root)
+    return (conf_nav(sp, None, root) + leaders_block(sp, sport, doc, root)
+            + f'<section class="fr-sec cf-sec" id="conferences"><div class="fr-head"><h2>The conferences</h2></div><div class="cf-ixs">{cards}</div></section>'
+            + index_about(sp, sport, doc, root))
 
 
 # ------------------------------------------------- links from other pages
@@ -1020,7 +1083,7 @@ def write_pages(template, sp, render_page, write_light):
     tag = sp['segments'][0]['label']
     n = 0
     names = ', '.join(x[1] for x in LAUNCH[sp['key']])
-    meta = {'title': f'{word} Conference Betting Trends & Records | Run To Your Bets', 'h1': f'{word} Conferences', 'section': 'teams',
+    meta = {'title': f'{word} Conference Betting Trends & Records | Run To Your Bets', 'h1': f'{word} Conferences', 'section': 'conferences',
             'desc': (f'{word} betting by conference: {names}. '
                      + ('' if sp['key'] in NO_TOURNEY else 'Defending champions and ')
                      + ('Which' if sp['key'] in NO_TOURNEY else 'which') + ' conference leads against the spread and on totals, in and out of conference.')}
@@ -1030,7 +1093,7 @@ def write_pages(template, sp, render_page, write_light):
     sw = SPORT_WORD.get(sp['key'], sp['label'])
     for slug, name, conf in LAUNCH[sp['key']]:
         meta = {'title': f'{name} {sw} Betting Trends & Records | Run To Your Bets', 'h1': f'{name} {sw} Betting',
-                'section': 'teams', 'icon': conf_logo(slug, name, 44, root),
+                'section': 'conferences', 'icon': conf_logo(slug, name, 44, root),
                 'desc': (f'{name} {sw.lower()} betting: every team\'s {tag.lower()} and game records in conference play, '
                          f'the next matchups and odds, streaks and trends' + ('.' if sp['key'] in NO_TOURNEY else f' and the {name} Tournament.'))}
         body = conf_page(sp, sport, doc, seasons, slug, name, conf, today, root)
