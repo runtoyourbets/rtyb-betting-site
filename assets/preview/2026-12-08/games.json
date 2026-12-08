@@ -249,7 +249,7 @@
    },
    {
     "label": "NCAAB · Binghamton at Delaware State · 7:30 PM ET",
-    "trends": 7,
+    "trends": 6,
     "value": "ncaab:401911283"
    },
    {
@@ -605,7 +605,7 @@
    },
    {
     "label": "Binghamton at Delaware State · 7:30 PM ET",
-    "trends": 7,
+    "trends": 6,
     "value": "ncaab:401911283"
    },
    {
@@ -789,7 +789,7 @@
    },
    {
     "label": "Denver Broncos at New York Jets · 1:00 PM ET",
-    "trends": 22,
+    "trends": 20,
     "value": "nfl:401873112"
    },
    {
