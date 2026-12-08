@@ -1,0 +1,322 @@
+{
+ "sport": "College Football",
+ "segments": "1st quarter and 1st half",
+ "date": "2026-12-08",
+ "games_on_the_slate": 1,
+ "lead_game": "Navy at Army",
+ "matchup_of_the_day": "Navy at Army",
+ "games": [
+  {
+   "id": "401862844",
+   "matchup": "Navy at Army",
+   "away": {
+    "code": "NAVY",
+    "name": "Navy"
+   },
+   "home": {
+    "code": "ARMY",
+    "name": "Army"
+   },
+   "start": "Saturday 3:00 PM ET",
+   "matchup_of_the_day": true,
+   "lead_game": true,
+   "trends": [
+    {
+     "trend": "Fade small favorites (1Q Spread)",
+     "season_record": "136-97",
+     "season_pct": "58%"
+    },
+    {
+     "trend": "Back small underdogs (1Q Spread)",
+     "season_record": "169-129",
+     "season_pct": "57%"
+    },
+    {
+     "trend": "ARMY has gone Over the 1st quarter total",
+     "season_record": "7-4",
+     "season_pct": "64%"
+    },
+    {
+     "trend": "NAVY has failed to cover the 1st half spread",
+     "season_record": "4-7",
+     "season_pct": "36%"
+    },
+    {
+     "trend": "NAVY has gone Over the 1st half total",
+     "season_record": "8-3",
+     "season_pct": "73%"
+    }
+   ],
+   "streaks": [],
+   "lines": {
+    "1Q": {
+     "moneyline": {
+      "NAVY": {
+       "open": -108,
+       "now": -116,
+       "best_book": "FanDuel"
+      },
+      "ARMY": {
+       "open": -108,
+       "now": 100,
+       "best_book": "FanDuel"
+      }
+     },
+     "spread": {
+      "NAVY": {
+       "open": -0.5,
+       "now": -0.5,
+       "price": 140,
+       "best_book": "Fanatics"
+      },
+      "ARMY": {
+       "open": 0.5,
+       "now": 0.5,
+       "price": -195,
+       "best_book": "Fanatics"
+      }
+     },
+     "total": {
+      "open": 7.5,
+      "now": 7.5,
+      "over": 150,
+      "under": -210,
+      "best_book_over": "Fanatics"
+     }
+    },
+    "1H": {
+     "moneyline": {
+      "NAVY": {
+       "open": -109,
+       "now": -121,
+       "best_book": "Caesars"
+      },
+      "ARMY": {
+       "open": -112,
+       "now": 100,
+       "best_book": "FanDuel"
+      }
+     },
+     "spread": {
+      "NAVY": {
+       "open": -0.5,
+       "now": -0.5,
+       "price": 100,
+       "best_book": "Fanatics"
+      },
+      "ARMY": {
+       "open": 0.5,
+       "now": 0.5,
+       "price": -135,
+       "best_book": "Fanatics"
+      }
+     },
+     "total": {
+      "open": 17.5,
+      "now": 17.5,
+      "over": 106,
+      "under": -120,
+      "best_book_over": "FanDuel"
+     }
+    }
+   },
+   "window": "Saturday",
+   "headline_trend": {
+    "trend": "NAVY has gone Over the 1st half total",
+    "card": "NAVY OVER 1H TOTAL · 8 OF 11"
+   }
+  }
+ ],
+ "trends_page": "/college-football/trends/",
+ "teams": {
+  "ARMY": {
+   "name": "Army",
+   "rates": [
+    {
+     "rate": "covered the 1Q spread",
+     "this season": {
+      "record": "5-6",
+      "pct": "45%",
+      "games": 11
+     }
+    },
+    {
+     "rate": "went Over the 1Q total",
+     "this season": {
+      "record": "7-4",
+      "pct": "64%",
+      "games": 11
+     }
+    },
+    {
+     "rate": "covered the 1H spread",
+     "this season": {
+      "record": "6-5",
+      "pct": "55%",
+      "games": 11
+     }
+    },
+    {
+     "rate": "went Over the 1H total",
+     "this season": {
+      "record": "6-5",
+      "pct": "55%",
+      "games": 11
+     }
+    },
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "7-3",
+      "pct": "70%",
+      "games": 10
+     }
+    }
+   ]
+  },
+  "NAVY": {
+   "name": "Navy",
+   "rates": [
+    {
+     "rate": "covered the 1Q spread",
+     "this season": {
+      "record": "6-5",
+      "pct": "55%",
+      "games": 11
+     }
+    },
+    {
+     "rate": "went Over the 1Q total",
+     "this season": {
+      "record": "5-6",
+      "pct": "45%",
+      "games": 11
+     }
+    },
+    {
+     "rate": "covered the 1H spread",
+     "this season": {
+      "record": "4-7",
+      "pct": "36%",
+      "games": 11
+     }
+    },
+    {
+     "rate": "went Over the 1H total",
+     "this season": {
+      "record": "8-3",
+      "pct": "73%",
+      "games": 11
+     }
+    },
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "3-8",
+      "pct": "27%",
+      "games": 11
+     }
+    }
+   ]
+  }
+ },
+ "league_trends": [
+  {
+   "trend": "Back road favorites",
+   "market": "Game ML",
+   "record": "202-83",
+   "pct": "71%",
+   "games": 285,
+   "fits_tonight": [
+    "Navy at Army"
+   ]
+  },
+  {
+   "trend": "Back road favorites",
+   "market": "1Q ML",
+   "record": "148-75",
+   "pct": "66%",
+   "games": 223,
+   "fits_tonight": [
+    "Navy at Army"
+   ]
+  },
+  {
+   "trend": "Back small favorites",
+   "market": "1H ML",
+   "record": "94-61",
+   "pct": "61%",
+   "games": 155,
+   "fits_tonight": [
+    "Navy at Army"
+   ]
+  },
+  {
+   "trend": "Back small favorites",
+   "market": "Game ML",
+   "record": "85-57",
+   "pct": "60%",
+   "games": 142,
+   "fits_tonight": [
+    "Navy at Army"
+   ]
+  },
+  {
+   "trend": "Fade small underdogs",
+   "market": "Game ML",
+   "record": "101-68",
+   "pct": "60%",
+   "games": 169,
+   "fits_tonight": [
+    "Navy at Army"
+   ]
+  },
+  {
+   "trend": "Fade small underdogs",
+   "market": "1H ML",
+   "record": "121-82",
+   "pct": "60%",
+   "games": 203,
+   "fits_tonight": [
+    "Navy at Army"
+   ]
+  },
+  {
+   "trend": "Fade small favorites",
+   "market": "1Q Spread",
+   "record": "136-97",
+   "pct": "58%",
+   "games": 233,
+   "fits_tonight": [
+    "Navy at Army"
+   ]
+  },
+  {
+   "trend": "Back small underdogs",
+   "market": "1Q Spread",
+   "record": "169-129",
+   "pct": "57%",
+   "games": 298,
+   "fits_tonight": [
+    "Navy at Army"
+   ]
+  }
+ ],
+ "edge_plays": [],
+ "boxes": {
+  "stat_of_night": {
+   "sport": "ncaaf",
+   "number": "73%",
+   "line": "NAVY Over the 1H total · 8-3",
+   "text": "The Navy went Over the 1H total in 8 of 11 games this season."
+  },
+  "league_trend": {
+   "sport": "ncaaf",
+   "number": "71%",
+   "line": "Back road favorites · Game ML · 202-83",
+   "text": "Back road favorites 202-83 this season; tonight it fits Navy at Army.",
+   "id": "road_fav:game:ml:back"
+  }
+ },
+ "week": "Week 15"
+}

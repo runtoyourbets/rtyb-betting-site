@@ -1,0 +1,1434 @@
+{
+ "sport": "College Basketball",
+ "segments": "1st half",
+ "date": "2026-12-08",
+ "games_on_the_slate": 43,
+ "lead_game": "Long Island University at Notre Dame",
+ "matchup_of_the_day": "Green Bay at Bradley",
+ "games": [
+  {
+   "id": "401921012",
+   "matchup": "Denver at Kansas City",
+   "away": {
+    "code": "DEN",
+    "name": "Denver"
+   },
+   "home": {
+    "code": "KC",
+    "name": "Kansas City"
+   },
+   "start": "6:30 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Over: conference games (2H O/U)",
+     "season_record": "54-38",
+     "season_pct": "59%"
+    },
+    {
+     "trend": "Over: conference games (Game O/U)",
+     "season_record": "54-38",
+     "season_pct": "59%"
+    },
+    {
+     "trend": "Back small underdogs (Game Spread)",
+     "season_record": "201-157",
+     "season_pct": "56%"
+    },
+    {
+     "trend": "Fade small favorites (Game Spread)",
+     "season_record": "167-133",
+     "season_pct": "56%"
+    }
+   ],
+   "streaks": [],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "DEN": {
+       "open": 115,
+       "now": 115,
+       "best_book": "Caesars"
+      },
+      "KC": {
+       "open": -125,
+       "now": -135,
+       "best_book": "Caesars"
+      }
+     },
+     "spread": {
+      "DEN": {
+       "open": 1.5,
+       "now": 1.5,
+       "price": -120,
+       "best_book": "Caesars"
+      },
+      "KC": {
+       "open": -1.5,
+       "now": -1.5,
+       "price": 100,
+       "best_book": "Caesars"
+      }
+     },
+     "total": {
+      "open": 67.5,
+      "now": 67.5,
+      "over": -110,
+      "under": -110,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401927371",
+   "matchup": "Evansville at Ball State",
+   "away": {
+    "code": "EVAN",
+    "name": "Evansville"
+   },
+   "home": {
+    "code": "BALL",
+    "name": "Ball State"
+   },
+   "start": "7:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Back small underdogs (Game Spread)",
+     "season_record": "201-157",
+     "season_pct": "56%"
+    },
+    {
+     "trend": "Fade small favorites (Game Spread)",
+     "season_record": "167-133",
+     "season_pct": "56%"
+    }
+   ],
+   "streaks": [
+    "Evansville have covered the 1st half spread 5 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "EVAN": {
+       "open": 130,
+       "now": 130,
+       "best_book": "Caesars"
+      },
+      "BALL": {
+       "open": -130,
+       "now": -155,
+       "best_book": "Caesars"
+      }
+     },
+     "spread": {
+      "EVAN": {
+       "open": 1.5,
+       "now": 1.5,
+       "price": -110,
+       "best_book": "Caesars"
+      },
+      "BALL": {
+       "open": -1.5,
+       "now": -1.5,
+       "price": -110,
+       "best_book": "Caesars"
+      }
+     },
+     "total": {
+      "open": 64.5,
+      "now": 65.5,
+      "over": 105,
+      "under": -115,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401921883",
+   "matchup": "Illinois at Minnesota",
+   "away": {
+    "code": "ILL",
+    "name": "Illinois"
+   },
+   "home": {
+    "code": "MINN",
+    "name": "Minnesota"
+   },
+   "start": "7:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Over: conference games (2H O/U)",
+     "season_record": "54-38",
+     "season_pct": "59%"
+    },
+    {
+     "trend": "Over: conference games (Game O/U)",
+     "season_record": "54-38",
+     "season_pct": "59%"
+    },
+    {
+     "trend": "Over: home underdog games (1H O/U)",
+     "season_record": "177-154",
+     "season_pct": "53%"
+    }
+   ],
+   "streaks": [
+    "Illinois 1st halves have gone Over 4 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "ILL": {
+       "open": -305,
+       "now": -305,
+       "best_book": "Caesars"
+      },
+      "MINN": {
+       "open": 270,
+       "now": 270,
+       "best_book": "FanDuel"
+      }
+     },
+     "spread": {
+      "ILL": {
+       "open": -5.5,
+       "now": -6.5,
+       "price": -105,
+       "best_book": "theScore Bet"
+      },
+      "MINN": {
+       "open": 5.5,
+       "now": 6.5,
+       "price": -110,
+       "best_book": "Caesars"
+      }
+     },
+     "total": {
+      "open": 75.5,
+      "now": 75.5,
+      "over": -110,
+      "under": -110,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401925815",
+   "matchup": "La Salle at Monmouth",
+   "away": {
+    "code": "LAS",
+    "name": "La Salle"
+   },
+   "home": {
+    "code": "MONM",
+    "name": "Monmouth"
+   },
+   "start": "7:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Back small underdogs (Game Spread)",
+     "season_record": "201-157",
+     "season_pct": "56%"
+    },
+    {
+     "trend": "Fade small favorites (Game Spread)",
+     "season_record": "167-133",
+     "season_pct": "56%"
+    },
+    {
+     "trend": "Over: home underdog games (1H O/U)",
+     "season_record": "177-154",
+     "season_pct": "53%"
+    }
+   ],
+   "streaks": [
+    "La Salle have covered the 1st half spread 3 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "LAS": {
+       "open": -110,
+       "now": -115,
+       "best_book": "DraftKings"
+      },
+      "MONM": {
+       "open": 110,
+       "now": 110,
+       "best_book": "FanDuel"
+      }
+     },
+     "spread": {
+      "LAS": {
+       "open": -0.5,
+       "now": -0.5,
+       "price": -110,
+       "best_book": "theScore Bet"
+      },
+      "MONM": {
+       "open": 0.5,
+       "now": 0.5,
+       "price": -102,
+       "best_book": "FanDuel"
+      }
+     },
+     "total": {
+      "open": 68.5,
+      "now": 69.5,
+      "over": -105,
+      "under": -115,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401919812",
+   "matchup": "Long Island University at Notre Dame",
+   "away": {
+    "code": "LIU",
+    "name": "Long Island University"
+   },
+   "home": {
+    "code": "ND",
+    "name": "Notre Dame"
+   },
+   "start": "7:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": true,
+   "trends": [
+    {
+     "trend": "ND has failed to cover the 1st half spread",
+     "season_record": "4-6",
+     "season_pct": "40%"
+    },
+    {
+     "trend": "LIU has gone Under the 1st half total",
+     "season_record": "8-2",
+     "season_pct": "80%"
+    },
+    {
+     "trend": "ND has gone Over the 1st half total",
+     "season_record": "7-4",
+     "season_pct": "64%"
+    }
+   ],
+   "streaks": [
+    "Notre Dame have failed to cover the 1st half spread 4 straight",
+    "Long Island University 1st halves have gone Under 3 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "LIU": {
+       "open": 1120,
+       "now": 1500,
+       "best_book": "Fanatics"
+      },
+      "ND": {
+       "open": -2200,
+       "now": -3000,
+       "best_book": "FanDuel"
+      }
+     },
+     "spread": {
+      "LIU": {
+       "open": 13.5,
+       "now": 14.5,
+       "price": 100,
+       "best_book": "Fanatics"
+      },
+      "ND": {
+       "open": -13.5,
+       "now": -14.5,
+       "price": -120,
+       "best_book": "Fanatics"
+      }
+     },
+     "total": {
+      "open": 70.5,
+      "now": 70.5,
+      "over": -110,
+      "under": -110,
+      "best_book_over": "Fanatics"
+     }
+    }
+   },
+   "headline_trend": {
+    "trend": "LIU has gone Under the 1st half total",
+    "card": "LIU UNDER 1H TOTAL · 8 OF 10"
+   }
+  },
+  {
+   "id": "401920688",
+   "matchup": "Mississippi Valley State at UConn",
+   "away": {
+    "code": "MVSU",
+    "name": "Mississippi Valley State"
+   },
+   "home": {
+    "code": "CONN",
+    "name": "UConn"
+   },
+   "start": "7:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [],
+   "streaks": [
+    "Mississippi Valley State have covered the 1st half spread 5 straight",
+    "Mississippi Valley State 1st halves have gone Over 3 straight",
+    "UConn 1st halves have gone Over 4 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "MVSU": {
+       "open": 6000,
+       "now": 6000,
+       "best_book": "Fanatics"
+      },
+      "CONN": {
+       "open": -50000,
+       "now": -50000,
+       "best_book": "Fanatics"
+      }
+     },
+     "spread": {
+      "MVSU": {
+       "open": 25.5,
+       "now": 25.5,
+       "price": -110,
+       "best_book": "Fanatics"
+      },
+      "CONN": {
+       "open": -25.5,
+       "now": -25.5,
+       "price": -110,
+       "best_book": "Fanatics"
+      }
+     },
+     "total": {
+      "open": 66.5,
+      "now": 66.5,
+      "over": -110,
+      "under": -110,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401926108",
+   "matchup": "Presbyterian at East Tennessee State",
+   "away": {
+    "code": "PRES",
+    "name": "Presbyterian"
+   },
+   "home": {
+    "code": "ETSU",
+    "name": "East Tennessee State"
+   },
+   "start": "7:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [],
+   "streaks": [
+    "East Tennessee State have failed to cover the 1st half spread 6 straight",
+    "Presbyterian 1st halves have gone Under 3 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "PRES": {
+       "open": 165,
+       "now": 155,
+       "best_book": "Fanatics"
+      },
+      "ETSU": {
+       "open": -220,
+       "now": -205,
+       "best_book": "Fanatics"
+      }
+     },
+     "spread": {
+      "PRES": {
+       "open": 2.5,
+       "now": 3.5,
+       "price": -115,
+       "best_book": "Fanatics"
+      },
+      "ETSU": {
+       "open": -2.5,
+       "now": -3.5,
+       "price": -105,
+       "best_book": "Fanatics"
+      }
+     },
+     "total": {
+      "open": 65.5,
+      "now": 65.5,
+      "over": -115,
+      "under": -105,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401911283",
+   "matchup": "Binghamton at Delaware State",
+   "away": {
+    "code": "BING",
+    "name": "Binghamton"
+   },
+   "home": {
+    "code": "DSU",
+    "name": "Delaware State"
+   },
+   "start": "7:30 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Back small underdogs (Game Spread)",
+     "season_record": "201-157",
+     "season_pct": "56%"
+    },
+    {
+     "trend": "Fade small favorites (Game Spread)",
+     "season_record": "167-133",
+     "season_pct": "56%"
+    },
+    {
+     "trend": "Over: home underdog games (1H O/U)",
+     "season_record": "177-154",
+     "season_pct": "53%"
+    }
+   ],
+   "streaks": [
+    "Binghamton have covered the 1st half spread 4 straight",
+    "Delaware State 1st halves have gone Under 4 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "BING": {
+       "open": -120,
+       "now": -120,
+       "best_book": "Fanatics"
+      },
+      "DSU": {
+       "open": -110,
+       "now": -110,
+       "best_book": "Fanatics"
+      }
+     },
+     "total": {
+      "open": 64.5,
+      "now": 64.5,
+      "over": -110,
+      "under": -110,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401919052",
+   "matchup": "Alabama State at TCU",
+   "away": {
+    "code": "ALST",
+    "name": "Alabama State"
+   },
+   "home": {
+    "code": "TCU",
+    "name": "TCU"
+   },
+   "start": "8:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Over: back-to-back games (Game O/U)",
+     "season_record": "73-45",
+     "season_pct": "62%"
+    },
+    {
+     "trend": "Over: back-to-back games (1H O/U)",
+     "season_record": "69-49",
+     "season_pct": "58%"
+    },
+    {
+     "trend": "Back opponents of a back-to-back team (2H Spread)",
+     "season_record": "17-12",
+     "season_pct": "59%"
+    },
+    {
+     "trend": "Back opponents of a back-to-back team (Game Spread)",
+     "season_record": "16-13",
+     "season_pct": "55%"
+    }
+   ],
+   "streaks": [
+    "Alabama State have failed to cover the 1st half spread 3 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "ALST": {
+       "open": 2500,
+       "now": 2500,
+       "best_book": "FanDuel"
+      },
+      "TCU": {
+       "open": -5000,
+       "now": -4000,
+       "best_book": "Fanatics"
+      }
+     },
+     "spread": {
+      "ALST": {
+       "open": 17.5,
+       "now": 17.5,
+       "price": -112,
+       "best_book": "FanDuel"
+      },
+      "TCU": {
+       "open": -17.5,
+       "now": -17.5,
+       "price": -112,
+       "best_book": "FanDuel"
+      }
+     },
+     "total": {
+      "open": 71.5,
+      "now": 71.5,
+      "over": 100,
+      "under": -120,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401927359",
+   "matchup": "Green Bay at Bradley",
+   "away": {
+    "code": "GB",
+    "name": "Green Bay"
+   },
+   "home": {
+    "code": "BRAD",
+    "name": "Bradley"
+   },
+   "start": "8:00 PM ET",
+   "matchup_of_the_day": true,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Back small underdogs (Game Spread)",
+     "season_record": "201-157",
+     "season_pct": "56%"
+    },
+    {
+     "trend": "Fade small favorites (Game Spread)",
+     "season_record": "167-133",
+     "season_pct": "56%"
+    }
+   ],
+   "streaks": [
+    "Bradley have failed to cover the 1st half spread 4 straight",
+    "Green Bay 1st halves have gone Over 3 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "GB": {
+       "open": 110,
+       "now": 110,
+       "best_book": "FanDuel"
+      },
+      "BRAD": {
+       "open": -115,
+       "now": -125,
+       "best_book": "Caesars"
+      }
+     },
+     "spread": {
+      "GB": {
+       "open": 0.5,
+       "now": 0.5,
+       "price": -102,
+       "best_book": "FanDuel"
+      },
+      "BRAD": {
+       "open": -0.5,
+       "now": -0.5,
+       "price": -115,
+       "best_book": "Caesars"
+      }
+     },
+     "total": {
+      "open": 62.5,
+      "now": 62.5,
+      "over": -110,
+      "under": -110,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401921884",
+   "matchup": "Nebraska at Penn State",
+   "away": {
+    "code": "NEB",
+    "name": "Nebraska"
+   },
+   "home": {
+    "code": "PSU",
+    "name": "Penn State"
+   },
+   "start": "8:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Over: conference games (2H O/U)",
+     "season_record": "54-38",
+     "season_pct": "59%"
+    },
+    {
+     "trend": "Over: conference games (Game O/U)",
+     "season_record": "54-38",
+     "season_pct": "59%"
+    },
+    {
+     "trend": "Over: home underdog games (1H O/U)",
+     "season_record": "177-154",
+     "season_pct": "53%"
+    }
+   ],
+   "streaks": [
+    "Penn State have failed to cover the 1st half spread 4 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "NEB": {
+       "open": -235,
+       "now": -250,
+       "best_book": "FanDuel"
+      },
+      "PSU": {
+       "open": 210,
+       "now": 210,
+       "best_book": "Caesars"
+      }
+     },
+     "spread": {
+      "NEB": {
+       "open": -4.5,
+       "now": -4.5,
+       "price": -105,
+       "best_book": "Caesars"
+      },
+      "PSU": {
+       "open": 4.5,
+       "now": 4.5,
+       "price": -110,
+       "best_book": "Fanatics"
+      }
+     },
+     "total": {
+      "open": 72.5,
+      "now": 71.5,
+      "over": -115,
+      "under": -110,
+      "best_book_over": "FanDuel"
+     }
+    }
+   }
+  },
+  {
+   "id": "401906786",
+   "matchup": "Georgia at Duke",
+   "away": {
+    "code": "UGA",
+    "name": "Georgia"
+   },
+   "home": {
+    "code": "DUKE",
+    "name": "Duke"
+   },
+   "start": "9:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [],
+   "streaks": [
+    "Georgia have failed to cover the 1st half spread 3 straight",
+    "Duke have failed to cover the 1st half spread 6 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "UGA": {
+       "open": 290,
+       "now": 285,
+       "best_book": "Caesars"
+      },
+      "DUKE": {
+       "open": -355,
+       "now": -355,
+       "best_book": "FanDuel"
+      }
+     },
+     "spread": {
+      "UGA": {
+       "open": 6.5,
+       "now": 6.5,
+       "price": -115,
+       "best_book": "Caesars"
+      },
+      "DUKE": {
+       "open": -6.5,
+       "now": -6.5,
+       "price": -102,
+       "best_book": "FanDuel"
+      }
+     },
+     "total": {
+      "open": 74.5,
+      "now": 74.5,
+      "over": -110,
+      "under": -110,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401911351",
+   "matchup": "Northwestern State at Grand Canyon",
+   "away": {
+    "code": "NWST",
+    "name": "Northwestern State"
+   },
+   "home": {
+    "code": "GCU",
+    "name": "Grand Canyon"
+   },
+   "start": "9:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [],
+   "streaks": [
+    "Northwestern State have covered the 1st half spread 5 straight",
+    "Northwestern State 1st halves have gone Under 3 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "NWST": {
+       "open": 1100,
+       "now": 1200,
+       "best_book": "Fanatics"
+      },
+      "GCU": {
+       "open": -2500,
+       "now": -2800,
+       "best_book": "Fanatics"
+      }
+     },
+     "spread": {
+      "NWST": {
+       "open": 13.5,
+       "now": 13.5,
+       "price": 100,
+       "best_book": "Fanatics"
+      },
+      "GCU": {
+       "open": -13.5,
+       "now": -13.5,
+       "price": -120,
+       "best_book": "Fanatics"
+      }
+     },
+     "total": {
+      "open": 69.5,
+      "now": 69.5,
+      "over": 100,
+      "under": -120,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401921885",
+   "matchup": "Purdue at Wisconsin",
+   "away": {
+    "code": "PUR",
+    "name": "Purdue"
+   },
+   "home": {
+    "code": "WIS",
+    "name": "Wisconsin"
+   },
+   "start": "9:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Over: conference games (2H O/U)",
+     "season_record": "54-38",
+     "season_pct": "59%"
+    },
+    {
+     "trend": "Over: conference games (Game O/U)",
+     "season_record": "54-38",
+     "season_pct": "59%"
+    },
+    {
+     "trend": "Back small underdogs (Game Spread)",
+     "season_record": "201-157",
+     "season_pct": "56%"
+    },
+    {
+     "trend": "Fade small favorites (Game Spread)",
+     "season_record": "167-133",
+     "season_pct": "56%"
+    },
+    {
+     "trend": "PUR has gone Under the 1st half total",
+     "season_record": "6-4",
+     "season_pct": "60%"
+    }
+   ],
+   "streaks": [],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "PUR": {
+       "open": 120,
+       "now": 120,
+       "best_book": "DraftKings"
+      },
+      "WIS": {
+       "open": -125,
+       "now": -140,
+       "best_book": "FanDuel"
+      }
+     },
+     "spread": {
+      "PUR": {
+       "open": 1.5,
+       "now": 1.5,
+       "price": -118,
+       "best_book": "FanDuel"
+      },
+      "WIS": {
+       "open": -1.5,
+       "now": -1.5,
+       "price": -106,
+       "best_book": "FanDuel"
+      }
+     },
+     "total": {
+      "open": 65.5,
+      "now": 65.5,
+      "over": -111,
+      "under": 100,
+      "best_book_over": "FanDuel"
+     }
+    }
+   }
+  },
+  {
+   "id": "401925924",
+   "matchup": "Southern Utah at Washington",
+   "away": {
+    "code": "SUU",
+    "name": "Southern Utah"
+   },
+   "home": {
+    "code": "WASH",
+    "name": "Washington"
+   },
+   "start": "10:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [],
+   "streaks": [
+    "Southern Utah have failed to cover the 1st half spread 3 straight",
+    "Washington 1st halves have gone Under 3 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "SUU": {
+       "open": 730,
+       "now": 730,
+       "best_book": "FanDuel"
+      },
+      "WASH": {
+       "open": -1000,
+       "now": -1150,
+       "best_book": "DraftKings"
+      }
+     },
+     "spread": {
+      "SUU": {
+       "open": 11.5,
+       "now": 11.5,
+       "price": -110,
+       "best_book": "Fanatics"
+      },
+      "WASH": {
+       "open": -11.5,
+       "now": -11.5,
+       "price": -110,
+       "best_book": "theScore Bet"
+      }
+     },
+     "total": {
+      "open": 71.5,
+      "now": 71.5,
+      "over": 100,
+      "under": -111,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  }
+ ],
+ "trends_page": "/college-basketball/trends/",
+ "teams": {
+  "ALST": {
+   "name": "Alabama State",
+   "rates": []
+  },
+  "BALL": {
+   "name": "Ball State",
+   "rates": []
+  },
+  "BING": {
+   "name": "Binghamton",
+   "rates": []
+  },
+  "BRAD": {
+   "name": "Bradley",
+   "rates": [
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "2-8",
+      "pct": "20%",
+      "games": 10
+     }
+    }
+   ]
+  },
+  "DSU": {
+   "name": "Delaware State",
+   "rates": []
+  },
+  "DEN": {
+   "name": "Denver",
+   "rates": []
+  },
+  "DUKE": {
+   "name": "Duke",
+   "rates": []
+  },
+  "ETSU": {
+   "name": "East Tennessee State",
+   "rates": []
+  },
+  "EVAN": {
+   "name": "Evansville",
+   "rates": []
+  },
+  "UGA": {
+   "name": "Georgia",
+   "rates": []
+  },
+  "GCU": {
+   "name": "Grand Canyon",
+   "rates": []
+  },
+  "GB": {
+   "name": "Green Bay",
+   "rates": [
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "5-5",
+      "pct": "50%",
+      "games": 10
+     }
+    }
+   ]
+  },
+  "ILL": {
+   "name": "Illinois",
+   "rates": []
+  },
+  "KC": {
+   "name": "Kansas City",
+   "rates": [
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "7-4",
+      "pct": "64%",
+      "games": 11
+     }
+    }
+   ]
+  },
+  "LAS": {
+   "name": "La Salle",
+   "rates": [
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "6-4",
+      "pct": "60%",
+      "games": 10
+     }
+    }
+   ]
+  },
+  "LIU": {
+   "name": "Long Island University",
+   "rates": [
+    {
+     "rate": "covered the 1H spread",
+     "this season": {
+      "record": "5-5",
+      "pct": "50%",
+      "games": 10
+     }
+    },
+    {
+     "rate": "went Over the 1H total",
+     "this season": {
+      "record": "2-8",
+      "pct": "20%",
+      "games": 10
+     }
+    },
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "3-7",
+      "pct": "30%",
+      "games": 10
+     }
+    }
+   ]
+  },
+  "MINN": {
+   "name": "Minnesota",
+   "rates": []
+  },
+  "MVSU": {
+   "name": "Mississippi Valley State",
+   "rates": []
+  },
+  "MONM": {
+   "name": "Monmouth",
+   "rates": []
+  },
+  "NEB": {
+   "name": "Nebraska",
+   "rates": []
+  },
+  "NWST": {
+   "name": "Northwestern State",
+   "rates": []
+  },
+  "ND": {
+   "name": "Notre Dame",
+   "rates": [
+    {
+     "rate": "covered the 1H spread",
+     "this season": {
+      "record": "4-6",
+      "pct": "40%",
+      "games": 10
+     }
+    },
+    {
+     "rate": "went Over the 1H total",
+     "this season": {
+      "record": "7-4",
+      "pct": "64%",
+      "games": 11
+     }
+    },
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "7-4",
+      "pct": "64%",
+      "games": 11
+     }
+    }
+   ]
+  },
+  "PSU": {
+   "name": "Penn State",
+   "rates": []
+  },
+  "PRES": {
+   "name": "Presbyterian",
+   "rates": []
+  },
+  "PUR": {
+   "name": "Purdue",
+   "rates": [
+    {
+     "rate": "covered the 1H spread",
+     "this season": {
+      "record": "5-5",
+      "pct": "50%",
+      "games": 10
+     }
+    },
+    {
+     "rate": "went Over the 1H total",
+     "this season": {
+      "record": "4-6",
+      "pct": "40%",
+      "games": 10
+     }
+    },
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "8-2",
+      "pct": "80%",
+      "games": 10
+     }
+    }
+   ]
+  },
+  "SUU": {
+   "name": "Southern Utah",
+   "rates": [
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "4-7",
+      "pct": "36%",
+      "games": 11
+     }
+    }
+   ]
+  },
+  "TCU": {
+   "name": "TCU",
+   "rates": []
+  },
+  "CONN": {
+   "name": "UConn",
+   "rates": []
+  },
+  "WASH": {
+   "name": "Washington",
+   "rates": [
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "8-2",
+      "pct": "80%",
+      "games": 10
+     }
+    }
+   ]
+  },
+  "WIS": {
+   "name": "Wisconsin",
+   "rates": []
+  }
+ },
+ "league_trends": [
+  {
+   "trend": "Back opponents of a back-to-back team",
+   "market": "1H ML",
+   "record": "32-8",
+   "pct": "80%",
+   "games": 40,
+   "fits_tonight": [
+    "Alabama State at TCU"
+   ]
+  },
+  {
+   "trend": "Over: back-to-back games",
+   "market": "Game O/U",
+   "record": "73-45",
+   "pct": "62%",
+   "games": 118,
+   "fits_tonight": [
+    "Alabama State at TCU"
+   ]
+  },
+  {
+   "trend": "Fade teams off a blowout",
+   "market": "Game ML",
+   "record": "434-266",
+   "pct": "62%",
+   "games": 700,
+   "fits_tonight": [
+    "Long Island University at Notre Dame",
+    "Mississippi Valley State at UConn",
+    "Illinois at Minnesota",
+    "Alabama State at TCU",
+    "Green Bay at Bradley"
+   ]
+  },
+  {
+   "trend": "Over: back-to-back games",
+   "market": "1H O/U",
+   "record": "69-49",
+   "pct": "58%",
+   "games": 118,
+   "fits_tonight": [
+    "Alabama State at TCU"
+   ]
+  },
+  {
+   "trend": "Over: conference games",
+   "market": "2H O/U",
+   "record": "54-38",
+   "pct": "59%",
+   "games": 92,
+   "fits_tonight": [
+    "Denver at Kansas City",
+    "Illinois at Minnesota",
+    "Nebraska at Penn State",
+    "Purdue at Wisconsin"
+   ]
+  },
+  {
+   "trend": "Over: conference games",
+   "market": "Game O/U",
+   "record": "54-38",
+   "pct": "59%",
+   "games": 92,
+   "fits_tonight": [
+    "Denver at Kansas City",
+    "Illinois at Minnesota",
+    "Nebraska at Penn State",
+    "Purdue at Wisconsin"
+   ]
+  },
+  {
+   "trend": "Back opponents of a back-to-back team",
+   "market": "2H Spread",
+   "record": "17-12",
+   "pct": "59%",
+   "games": 29,
+   "fits_tonight": [
+    "Alabama State at TCU"
+   ]
+  },
+  {
+   "trend": "Fade teams off a loss",
+   "market": "Game ML",
+   "record": "510-370",
+   "pct": "58%",
+   "games": 880,
+   "fits_tonight": [
+    "Denver at Kansas City",
+    "Illinois at Minnesota",
+    "La Salle at Monmouth",
+    "Presbyterian at East Tennessee State",
+    "Binghamton at Delaware State",
+    "Alabama State at TCU",
+    "Green Bay at Bradley"
+   ]
+  },
+  {
+   "trend": "Back small underdogs",
+   "market": "Game Spread",
+   "record": "201-157",
+   "pct": "56%",
+   "games": 358,
+   "fits_tonight": [
+    "Denver at Kansas City",
+    "La Salle at Monmouth",
+    "Evansville at Ball State",
+    "Binghamton at Delaware State",
+    "Green Bay at Bradley",
+    "Purdue at Wisconsin"
+   ]
+  },
+  {
+   "trend": "Fade small favorites",
+   "market": "Game Spread",
+   "record": "167-133",
+   "pct": "56%",
+   "games": 300,
+   "fits_tonight": [
+    "Denver at Kansas City",
+    "La Salle at Monmouth",
+    "Evansville at Ball State",
+    "Binghamton at Delaware State",
+    "Green Bay at Bradley",
+    "Purdue at Wisconsin"
+   ]
+  },
+  {
+   "trend": "Over: home underdog games",
+   "market": "1H O/U",
+   "record": "177-154",
+   "pct": "53%",
+   "games": 331,
+   "fits_tonight": [
+    "Illinois at Minnesota",
+    "La Salle at Monmouth",
+    "Binghamton at Delaware State",
+    "Nebraska at Penn State"
+   ]
+  },
+  {
+   "trend": "Back opponents of a back-to-back team",
+   "market": "Game Spread",
+   "record": "16-13",
+   "pct": "55%",
+   "games": 29,
+   "fits_tonight": [
+    "Alabama State at TCU"
+   ]
+  }
+ ],
+ "edge_plays": [],
+ "boxes": {
+  "stat_of_night": {
+   "sport": "ncaab",
+   "number": "90%",
+   "line": "HOU won the 1H · 9-1",
+   "text": "The Houston won the 1H in 9 of 10 games this season."
+  },
+  "league_trend": {
+   "sport": "ncaab",
+   "number": "80%",
+   "line": "Back opponents of a back-to-back team · 1H ML · 32-8",
+   "text": "Back opponents of a back-to-back team 32-8 this season; tonight it fits Alabama State at TCU.",
+   "id": "b2b_opp:1h:ml:back"
+  }
+ }
+}
