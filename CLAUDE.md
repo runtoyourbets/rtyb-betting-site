@@ -100,8 +100,15 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   logos), the conference page title and the nav pills (conferences.conf_logo).
   No dark version: a light plate (`--logo-plate`) in dark mode. No logo: the
   short name on a title-bar chip.
-- Conference pages (Chris, Dec 7 pm; scripts/conferences.py, College
-  Basketball's Power 5 first, the same 5 blocks for every conference): Standings
+- Conference pages (Chris, Dec 7 pm; scripts/conferences.py, the same blocks for
+  every conference). Every conference has a page (Chris, Dec 8; conferences.LAUNCH built
+  from the teams files, 5+ schools): College Basketball 31, College Football 10, College
+  Baseball 29; the power group first (POWER), then the rest by name. Groups (GROUPS):
+  Power 5 / Mid-Majors (basketball), Power 4 / Group of 6 (football), Power 4 / Mid-Majors
+  (baseball): the index page's dropdown (group_pick, the power group by default, then
+  All conferences), the picker's optgroups; the arena and Teams index tiles show the power
+  group. Tournament names in ESPN's notes per conference: CONF_INFO ("T. Rowe Price ACC").
+  The blocks: Standings
   (the Teams index for its teams, sport.js data-conf: Conference · All ·
   Non-conference pills, Conference once a conference game is graded, else All;
   the season pills under them), then Matchups (2), Odds (3), Streaks (3),

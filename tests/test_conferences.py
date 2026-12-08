@@ -46,7 +46,12 @@ class ConferenceTest(unittest.TestCase):
         self.assertEqual(rm[0][1][0], '2026-12-01')   # the first meeting
 
     def test_launch_list(self):
-        self.assertEqual([x[0] for x in C.LAUNCH['ncaab']], ['acc', 'big-ten', 'big-12', 'big-east', 'sec'])
+        # every conference has a page (Chris, Dec 8): the Power 5 first, then the rest
+        self.assertEqual([x[0] for x in C.LAUNCH['ncaab']][:5], ['acc', 'big-ten', 'big-12', 'big-east', 'sec'])
+        self.assertEqual(len(C.LAUNCH['ncaab']), 31)
+        self.assertEqual(len({x[0] for x in C.LAUNCH['ncaab']}), 31)   # no two share a slug
+        self.assertEqual([x[0] for x in C.LAUNCH['ncaabase']][:4], ['acc', 'big-ten', 'big-12', 'sec'])
+        self.assertEqual([C.group_of({'key': 'ncaaf'}, c) for c in ('Big Ten Conference', 'Pac-12 Conference')], ['power', 'mid'])
         confs = {t.get('conference') for t in C.read_json(os.path.join(C.ROOT, 'data_seed', 'teams', 'ncaab.json'), {}).get('teams', [])}
         for _, _, conf in C.LAUNCH['ncaab']:
             self.assertIn(conf, confs)

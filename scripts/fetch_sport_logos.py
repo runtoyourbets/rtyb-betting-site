@@ -170,7 +170,16 @@ def fetch_sport(key):
 CONF_LOGOS = {'acc': 'acc', 'big-ten': 'big_ten', 'big-12': 'big_12', 'big-east': 'big_east', 'sec': 'sec',
               # College Football's other FBS conferences (core API groups 151, 12, 15, 17, 9, 37)
               'american': 'american', 'cusa': 'conference_usa', 'mac': 'mid_american', 'mountain-west': 'mountain_west',
-              'pac-12': 'pac_12', 'sun-belt': 'sun_belt'}
+              'pac-12': 'pac_12', 'sun-belt': 'sun_belt',
+              # every conference page (Chris, Dec 8): ESPN's names, best guesses; one that
+              # isn't there keeps the short name on a chip (conferences.conf_logo)
+              'america-east': 'america_east', 'atlantic-10': 'atlantic_10', 'atlantic-sun': 'atlantic_sun',
+              'big-sky': 'big_sky', 'big-south': 'big_south', 'big-west': 'big_west', 'coastal-athletic-association': 'colonial',
+              'horizon-league': 'horizon', 'ivy-league': 'ivy', 'metro': 'maac', 'metro-atlantic-athletic': 'maac',
+              'mid-eastern-athletic': 'meac', 'missouri-valley': 'missouri_valley', 'northeast': 'northeast',
+              'ohio-valley': 'ohio_valley', 'patriot-league': 'patriot', 'southern': 'southern', 'southland': 'southland',
+              'southwestern-athletic': 'swac', 'summit-league': 'summit', 'united-athletic': 'united_athletic',
+              'west-coast': 'wcc', 'western-athletic': 'wac'}
 CONF_SIZE = 160
 
 

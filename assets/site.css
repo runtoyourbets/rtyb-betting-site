@@ -2871,6 +2871,7 @@
   .sl-wide { grid-column: span 3; }
   /* Conference pages (scripts/conferences.py, Dec 7) */
   .cf-nav { display: flex; width: 100%; margin: 4px 0 12px; flex-wrap: wrap; }
+  [data-cfg][hidden] { display: none !important; }   /* the conferences index's group dropdown (Chris, Dec 8) */
   .cf-pick { min-width: 220px; }
   .cf-nav a.seg-btn { text-decoration: none; }
   .cf-note { margin: 10px 0 0; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }

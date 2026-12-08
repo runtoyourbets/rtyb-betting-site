@@ -31,21 +31,66 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TOURNEY_RE = re.compile(r'(Tournament|Championship) - ')   # a conference tournament game's note ("Big 12 Championship - Final", 2024-25)
 MIN_CONF = 3          # conference games before a team is ranked
 # per sport: (slug, short name, the teams file's conference name)
-LAUNCH = {
-    'ncaab': [('acc', 'ACC', 'Atlantic Coast Conference'), ('big-ten', 'Big Ten', 'Big Ten Conference'),
-              ('big-12', 'Big 12', 'Big 12 Conference'), ('big-east', 'Big East', 'Big East Conference'),
-              ('sec', 'SEC', 'Southeastern Conference')],
-    # College Football (Chris, Dec 7): the Power 4; no tournament, so no champion or Postseason block
-    # College Football: all 10 FBS conferences (Chris, Dec 7), the Power 4 first
-    'ncaaf': [('acc', 'ACC', 'Atlantic Coast Conference'), ('big-ten', 'Big Ten', 'Big Ten Conference'),
-              ('big-12', 'Big 12', 'Big 12 Conference'), ('sec', 'SEC', 'Southeastern Conference'),
-              ('american', 'American', 'American Conference'), ('cusa', 'C-USA', 'Conference USA'),
-              ('mac', 'MAC', 'Mid-American Conference'), ('mountain-west', 'Mountain West', 'Mountain West Conference'),
-              ('pac-12', 'Pac-12', 'Pac-12 Conference'), ('sun-belt', 'Sun Belt', 'Sun Belt Conference')],
-    # College Baseball (Chris, Dec 8): the Power 4, with their conference tournaments
-    'ncaabase': [('acc', 'ACC', 'Atlantic Coast Conference'), ('big-ten', 'Big Ten', 'Big Ten Conference'),
-                 ('big-12', 'Big 12', 'Big 12 Conference'), ('sec', 'SEC', 'Southeastern Conference')],
+# Every conference gets a page (Chris, Dec 8): College Basketball's 31, College Football's 10
+# FBS, College Baseball's (from the teams file, the conference each school plays baseball in).
+# The power group first in its fixed order, then the rest by name. Groups on the index page
+# and in the picker: Power 5 / Mid-Majors (basketball), Power 4 / Group of 6 (football),
+# Power 4 / Mid-Majors (baseball).
+# conference -> (short name, the names ESPN's notes give its tournament: "T. Rowe Price ACC
+# Tournament", "Barbasol Horizon League Tournament", "Missouri Valley Tournament"...)
+CONF_INFO = {
+    'Atlantic Coast Conference': ('ACC', ('ACC',)), 'Big Ten Conference': ('Big Ten', ('Big Ten',)),
+    'Big 12 Conference': ('Big 12', ('Big 12',)), 'Big East Conference': ('Big East', ('Big East',)),
+    'Southeastern Conference': ('SEC', ('SEC',)), 'American Conference': ('American', ('American Conference', 'American')),
+    'Conference USA': ('C-USA', ('CUSA', 'Conference USA')), 'Mid-American Conference': ('MAC', ('MAC',)),
+    'Mountain West Conference': ('Mountain West', ('Mountain West',)), 'Pac-12 Conference': ('Pac-12', ('Pac-12',)),
+    'Sun Belt Conference': ('Sun Belt', ('Sun Belt',)), 'Atlantic 10 Conference': ('Atlantic 10', ('Atlantic 10',)),
+    'Coastal Athletic Association': ('CAA', ('CAA',)), 'Metro Conference': ('MAAC', ('MAAC',)),
+    'Metro Atlantic Athletic Conference': ('MAAC', ('MAAC',)), 'Southwestern Athletic Conference': ('SWAC', ('SWAC',)),
+    'Atlantic Sun Conference': ('ASUN', ('ASUN',)), 'Southland Conference': ('Southland', ('Southland',)),
+    'West Coast Conference': ('WCC', ('West Coast Conference', 'WCC')),
+    'Missouri Valley Conference': ('MVC', ('MVC', 'Missouri Valley')), 'Big West Conference': ('Big West', ('Big West',)),
+    'Horizon League': ('Horizon', ('Horizon League',)), 'Ohio Valley Conference': ('OVC', ('OVC', 'Ohio Valley')),
+    'Patriot League': ('Patriot', ('Patriot League',)), 'Northeast Conference': ('NEC', ('Northeast Conference', 'NEC')),
+    'Southern Conference': ('SoCon', ('SoCon',)), 'Big Sky Conference': ('Big Sky', ('Big Sky',)),
+    'America East Conference': ('America East', ('America East',)), 'Big South Conference': ('Big South', ('Big South',)),
+    'Summit League': ('Summit', ('Summit League',)), 'Ivy League': ('Ivy League', ('Ivy League',)),
+    'Mid-Eastern Athletic Conference': ('MEAC', ('MEAC',)), 'United Athletic Conference': ('UAC', ('UAC', 'WAC')),
+    'Western Athletic Conference': ('WAC', ('WAC',)),
 }
+POWER = {'ncaab': ['Atlantic Coast Conference', 'Big Ten Conference', 'Big 12 Conference', 'Big East Conference', 'Southeastern Conference'],
+         'ncaaf': ['Atlantic Coast Conference', 'Big Ten Conference', 'Big 12 Conference', 'Southeastern Conference'],
+         'ncaabase': ['Atlantic Coast Conference', 'Big Ten Conference', 'Big 12 Conference', 'Southeastern Conference']}
+GROUPS = {'ncaab': ('Power 5', 'Mid-Majors'), 'ncaaf': ('Power 4', 'Group of 6'), 'ncaabase': ('Power 4', 'Mid-Majors')}
+
+
+MIN_TEAMS = 5
+
+
+def _launch(key):
+    teams = (read_json(os.path.join(ROOT, 'data_seed', 'teams', f'{key}.json'), {}) or {}).get('teams') or []
+    n = {}
+    for t in teams:
+        if t.get('conference'):
+            n[t['conference']] = n.get(t['conference'], 0) + 1
+    have = {c for c, k in n.items() if k >= MIN_TEAMS or c in POWER[key]}   # baseball's stray labels (1-4 schools) get no page
+    rest = sorted((c for c in have if c not in POWER[key] and 'Independent' not in c),
+                  key=lambda c: CONF_INFO.get(c, (re.sub(r' Conference$', '', c),))[0].lower())
+    return [(conf_slug(c), CONF_INFO.get(c, (re.sub(r' Conference$', '', c),))[0], c) for c in POWER[key] + rest if c in have]
+
+
+def group_of(sp, conf):
+    """'power' or 'mid'."""
+    return 'power' if conf in POWER.get(sp['key'], ()) else 'mid'
+
+
+def tourney_names(name, conf=None):
+    """The names a conference's tournament goes by in ESPN's notes."""
+    if conf and conf in CONF_INFO:
+        return CONF_INFO[conf][1]
+    return next((v[1] for v in CONF_INFO.values() if v[0] == name), (name,))
+
+
 NO_TOURNEY = ('ncaaf',)   # conference championship games, not tournaments: no champion, no Postseason
 SPORT_WORD = {'ncaab': 'Basketball', 'ncaaf': 'Football', 'ncaabase': 'Baseball'}
 FLIP = {'W': 'L', 'L': 'W'}
@@ -262,6 +307,9 @@ def conf_slug(name):
     return {'Atlantic Coast': 'acc', 'Southeastern': 'sec', 'Mid-American': 'mac', 'Conference USA': 'cusa'}.get(short) or re.sub(r'[^a-z0-9]+', '-', short.lower()).strip('-')
 
 
+LAUNCH = {k: _launch(k) for k in POWER}
+
+
 def block(sec_id, title, body, more_href=None, more_text=''):
     """A section; its heading carries the conference's name ("Big 12 Odds", Chris, Dec 7)."""
     links = f'<div class="fr-links">{front.more_link(more_href, more_text)}</div>' if more_href else ''
@@ -384,7 +432,7 @@ def picks_block(sp, sport, members, name, now_utc, root):
 
 def tourney_games(games, name):
     """Last season's conference tournament: the games whose note names it ("Big Ten Tournament - Final")."""
-    tag = re.compile(re.escape(name) + r' (Tournament|Championship)( - |$)')   # baseball's double elimination: often no round
+    tag = re.compile('(' + '|'.join(re.escape(n) for n in tourney_names(name)) + r') (Tournament|Championship)( - |$)')   # baseball's double elimination: often no round
     return sorted(((d, g) for d, gs in games.items() for g in gs if tag.search(g.get('note') or '')),
                   key=lambda x: (x[1].get('start') or x[0]))
 
@@ -592,11 +640,41 @@ def conf_logo(slug, name, size, root):
     return f'<span class="cf-logo{plate}">{img}</span>'
 
 
+GROUP_JS = """<script>
+(function() {
+  var sel = document.getElementById('cfGroup');
+  if (!sel) return;
+  function apply() {
+    var v = sel.value;
+    document.querySelectorAll('[data-cfg]').forEach(function(x) { x.hidden = !!v && x.getAttribute('data-cfg') !== v; });
+    document.querySelectorAll('.cf-lead tbody').forEach(function(tb) {   // the ranks count the rows shown
+      var i = 0;
+      tb.querySelectorAll('tr').forEach(function(tr) { if (!tr.hidden) { var rk = tr.querySelector('.cf-lead-rk'); if (rk) rk.textContent = ++i; } });
+    });
+  }
+  sel.addEventListener('change', apply);
+  apply();
+})();
+</script>"""
+
+
+def group_pick(sp):
+    """The index page's group dropdown (Chris, Dec 8): Power 5 · Mid-Majors · All conferences
+    (football Power 4 · Group of 6, baseball Power 4 · Mid-Majors), the power group first."""
+    a, b = GROUPS[sp['key']]
+    return (f'<div class="cf-nav cf-grp"><select class="conf-select" id="cfGroup" aria-label="Conference group">'
+            f'<option value="power" selected>{esc(a)}</option><option value="mid">{esc(b)}</option><option value="">All conferences</option>'
+            f'</select></div>' + GROUP_JS)
+
+
 def conf_nav(sp, cur, root):
     """The conference picker at the top (Chris, Dec 7: a dropdown, not the logo pills): All
     conferences, then each conference page; picking one opens it."""
-    opts = f'<option value="{root}{sp["slug"]}/conferences/"{" selected" if cur is None else ""}>All conferences</option>' + ''.join(
-        f'<option value="{root}{sp["slug"]}/conferences/{s}/"{" selected" if s == cur else ""}>{esc(name)}</option>' for s, name, _ in LAUNCH[sp['key']])
+    opts = f'<option value="{root}{sp["slug"]}/conferences/"{" selected" if cur is None else ""}>All conferences</option>'
+    for g, label in zip(('power', 'mid'), GROUPS[sp['key']]):   # Power 5 / Mid-Majors... (Chris, Dec 8)
+        opts += f'<optgroup label="{esc(label)}">' + ''.join(
+            f'<option value="{root}{sp["slug"]}/conferences/{s}/"{" selected" if s == cur else ""}>{esc(name)}</option>'
+            for s, name, c in LAUNCH[sp['key']] if group_of(sp, c) == g) + '</optgroup>'
     return (f'<div class="cf-nav"><select class="conf-select cf-pick" aria-label="Conference" '
             f'onchange="if (this.value) location.href = this.value">{opts}</select></div>')
 
@@ -895,7 +973,7 @@ def leaders_table(sp, sport, rows, scope, root, view='pct'):
         key = lambda x: (-(rows[x[0]][first].pct if rows[x[0]][first].n else -1), -rows[x[0]][first].u)
     order = sorted(LAUNCH[sp['key']], key=key)
     body = ''
-    for i, (slug, name, _) in enumerate(order):
+    for i, (slug, name, _) in enumerate(order):   # _ : the conference (its group on the row)
         R = rows[slug]
 
         def cell(m):
@@ -904,7 +982,7 @@ def leaders_table(sp, sport, rows, scope, root, view='pct'):
                 return '-'
             return r.html(push) if view == 'pct' else f'{u_txt(r)} <span class="cf-rec">({r.rec(push)})</span>'
         cells = ''.join(f'<td data-label="{esc(lbl)}" data-short="{esc(LEAD_SHORT.get(lbl, lbl))}">{cell(m)}</td>' for m, lbl in cols)
-        body += (f'<tr><th scope="row"><a class="cf-lead-n" href="{root}{sp["slug"]}/conferences/{slug}/">'
+        body += (f'<tr data-cfg="{group_of(sp, _)}"><th scope="row"><a class="cf-lead-n" href="{root}{sp["slug"]}/conferences/{slug}/">'
                  f'<span class="cf-lead-rk">{i + 1}</span>{conf_logo(slug, name, 24, root)}<span>{esc(name)}</span></a></th>{cells}</tr>')
     head = '<tr><th scope="col">Conference</th>' + ''.join(f'<th scope="col">{esc(lbl)}</th>' for _, lbl in cols) + '</tr>'
     return f'<table class="cf-tbl cf-lead"><thead>{head}</thead><tbody>{body}</tbody></table>'
@@ -1041,10 +1119,10 @@ def index_page(sp, sport, doc, seasons, today, root):
         if ch:
             champ = (f'<div class="cf-ix-ch"><span class="cf-ix-chl">Defending champion</span>'
                      f'<span class="cf-ix-cht">{sport.badge(ch[0], 22, root)}<span>{esc(sport.full_name(ch[0]))}</span></span></div>')
-        cards += (f'<a class="st-card cf-ix" href="{root}{sp["slug"]}/conferences/{slug}/">'
+        cards += (f'<a class="st-card cf-ix" data-cfg="{group_of(sp, conf)}" href="{root}{sp["slug"]}/conferences/{slug}/">'
                   f'<div class="cf-ix-top">{conf_logo(slug, name, 48, root)}<p class="cf-ix-name">{esc(conf)}</p></div>{champ}'
                   f'<div class="cf-ix-mems" aria-hidden="true">{logos}</div></a>')
-    return (conf_nav(sp, None, root) + leaders_block(sp, sport, doc, root)
+    return (conf_nav(sp, None, root) + group_pick(sp) + leaders_block(sp, sport, doc, root)
             + f'<section class="fr-sec cf-sec" id="conferences"><div class="fr-head"><h2>The conferences</h2></div><div class="cf-ixs">{cards}</div></section>'
             + index_about(sp, sport, doc, root))
 
@@ -1072,7 +1150,7 @@ def tiles_html(sp, root, compact=False):
     if sp['key'] not in LAUNCH:
         return ''
     tiles = ''
-    for slug, name, conf in LAUNCH[sp['key']]:   # logo and name only (Chris, Dec 7: no game counts)
+    for slug, name, conf in [x for x in LAUNCH[sp['key']] if group_of(sp, x[2]) == 'power']:   # logo and name only (Chris, Dec 7: no game counts); the power group (Dec 8: every conference has a page, All conferences for the rest)
         tiles += (f'<a class="st-card cf-tile" href="{root}{sp["slug"]}/conferences/{slug}/">{conf_logo(slug, name, 28, root)}'
                   f'<span class="cf-tile-n">{esc(name)}</span></a>')
     more = front.more_link(f'{root}{sp["slug"]}/conferences/', 'All conferences')
