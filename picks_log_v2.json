@@ -3946,6 +3946,12 @@
    "agree": 4,
    "align": "Aligned",
    "away": "mia",
+   "close": {
+    "line": 119.5,
+    "price": -105
+   },
+   "clv": -0.0227,
+   "clv_line": 3.0,
    "date": "2026-12-07",
    "evidence": [
     "E4",
@@ -3994,6 +4000,11 @@
    "agree": 3,
    "align": "Aligned",
    "away": "mia",
+   "close": {
+    "line": null,
+    "price": 112
+   },
+   "clv": -0.0521,
    "date": "2026-12-07",
    "evidence": [
     "E4",
@@ -4039,6 +4050,12 @@
    "agree": 4,
    "align": "Mixed",
    "away": "mia",
+   "close": {
+    "line": 60.5,
+    "price": -107
+   },
+   "clv": 0.0071,
+   "clv_line": 1.0,
    "date": "2026-12-07",
    "evidence": [
     "E3",
@@ -4171,6 +4188,58 @@
    "tags": [
     "Over",
     "Rider",
+    "Hot",
+    "Fresh"
+   ],
+   "tier": "B"
+  },
+  "nba|401937105|game|total|hi": {
+   "against": 2,
+   "agree": 5,
+   "align": "Mixed",
+   "away": "bkn",
+   "date": "2026-12-07",
+   "evidence": [
+    "E5",
+    "E1",
+    "E3",
+    "E6",
+    "E8"
+   ],
+   "evidence_against": [
+    "E1",
+    "E3"
+   ],
+   "for": 6,
+   "game": "401937105",
+   "home": "chi",
+   "id": "nba|401937105|game|total|hi",
+   "line": 225.5,
+   "lines": [
+    "League: Over: rest edge games 53% (80-71) +3.55u",
+    "BKN GAME total, leans O 14 of 21",
+    "BKN GAME total, Last 10 80% (8-2) +5.39u"
+   ],
+   "mkt": "total",
+   "net": 4,
+   "other": "CHI has gone Under in 13 of 21 this season.",
+   "pick": "Game Over 225.5",
+   "posted": "2026-12-08T00:13Z",
+   "price": -110,
+   "says": [
+    "League trend: rest edge games have gone Over, 80-71 (53%) this season.",
+    "BKN has gone Over in 14 of 21 this season.",
+    "BKN has gone Over in 8 of its last 10 (80%).",
+    "BKN has gone Over in 7 of 8 with a rest advantage.",
+    "Season scoring averages project 232.8, against a total of 225.5."
+   ],
+   "seg": "game",
+   "sel": "hi",
+   "sport": "nba",
+   "start": "2026-12-08T01:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
     "Hot",
     "Fresh"
    ],
@@ -4444,6 +4513,12 @@
    "agree": 3,
    "align": "Aligned",
    "away": "alabama-aandm-bulldogs",
+   "close": {
+    "line": 145.5,
+    "price": -105
+   },
+   "clv": -0.0116,
+   "clv_line": 1.0,
    "date": "2026-12-07",
    "evidence": [
     "E4",
@@ -6516,6 +6591,12 @@
    "agree": 3,
    "align": "Aligned",
    "away": "north-carolina-central-eagles",
+   "close": {
+    "line": 67.5,
+    "price": 107
+   },
+   "clv": -0.0582,
+   "clv_line": 1.0,
    "date": "2026-12-07",
    "evidence": [
     "E1",
@@ -6720,6 +6801,12 @@
    "agree": 4,
    "align": "Aligned",
    "away": "houston-christian-huskies",
+   "close": {
+    "line": 64.5,
+    "price": -110
+   },
+   "clv": 0.0,
+   "clv_line": -1.0,
    "date": "2026-12-07",
    "evidence": [
     "E4",
@@ -16368,6 +16455,12 @@
    "agree": 3,
    "align": "Aligned",
    "away": "CBJ",
+   "close": {
+    "line": 1.5,
+    "price": -220
+   },
+   "clv": 0.0208,
+   "clv_line": 0.0,
    "date": "2026-12-07",
    "evidence": [
     "E5",
@@ -16413,6 +16506,11 @@
    "agree": 3,
    "align": "Mixed",
    "away": "NJ",
+   "close": {
+    "line": null,
+    "price": 165
+   },
+   "clv": 0.0137,
    "date": "2026-12-07",
    "evidence": [
     "E1",
@@ -16456,6 +16554,11 @@
    "agree": 4,
    "align": "Aligned",
    "away": "NJ",
+   "close": {
+    "line": null,
+    "price": -140
+   },
+   "clv": 0.0,
    "date": "2026-12-07",
    "evidence": [
     "E1",
