@@ -24,6 +24,7 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   (sport.js spMount / phaseGames: Teams index, Stats), the team pages' Season
   Markets rows and Game Log pills (team_render.js). ESPN's super regionals and
   College World Series (season types 4 and 5) are postseason (fetch_sport_games).
+  Seasons kept: 2026 and 2025 only (sport_build.KEEP_ARCHIVES_BY; 2024 has no odds).
 - Odds fallback (Chris, Dec 7): a game still to play with no line in its
   first segment shows its full-game odds under a GAME chip (Odds, Slate,
   Matchups cards); no line at all: "-" in every cell (Chris, Dec 7). A
@@ -74,6 +75,8 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   Games still to play always show on Matchups and Odds: the schedule is
   fetched through the end of the season (NFL through the Super Bowl), and
   lines fill in as books post them.
+- A team's name or logo link never underlines on hover or click (Chris, Dec 7):
+  the color changes (template.html a.gm-team rule).
 - A team with no team page (outside the league) shows its full name on hover
   (title on the span: sport.js / matchup_render.js teamLink, front.Sport.link).
 - Every team shows its logo (scripts/fetch_sport_logos.py also fetches the

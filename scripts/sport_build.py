@@ -65,6 +65,7 @@ def season_label(sport, season):
 # the two before. Football archives read as the years they spanned (the NFL's
 # 2025 season is "2025-26"); the current season keeps its own label.
 KEEP_ARCHIVES = 2
+KEEP_ARCHIVES_BY = {'ncaabase': 1}   # College Baseball (Chris, Dec 7): 2026 and 2025 only (2024 has no betting odds)
 SPAN_ARCHIVE = {'nfl', 'ncaaf'}
 
 
@@ -1481,7 +1482,7 @@ def build(sp, teams_list, now_utc=None):
         doc['history'] = {'season': prev, 'label': archive_label(sp['key'], prev)}
         # the season picker (Dec 6): every kept archive, newest first
         doc['archives'] = [{'season': prev, 'label': archive_label(sp['key'], prev), 'file': 'history.json'}]
-        older = sorted((y for y in seasons if y < prev), reverse=True)[:KEEP_ARCHIVES - 1]
+        older = sorted((y for y in seasons if y < prev), reverse=True)[:KEEP_ARCHIVES_BY.get(sp['key'], KEEP_ARCHIVES) - 1]
         for i, y in enumerate(older, start=1):
             ogames = seasons[y]
             grade_all(sp, ogames, odds)
