@@ -290,6 +290,8 @@ from their own numbers (content/seo/_team-pages.md is the spec). "Updated
 1:05 PM ET" under the intro: seo_updated_log.json (Odds and Matchups: the
 last odds pull). tests/test_seo_text.py: unique titles and descriptions,
 110-165 characters, no "RTYB".
+Picks pages (Chris, Dec 8): content/seo/picks.md and {sport}__picks.md, written to
+content/seo/_picks-guide.md (files starting with "_" are specs, never pages).
 
 ## Footer
 

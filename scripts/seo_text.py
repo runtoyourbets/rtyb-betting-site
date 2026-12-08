@@ -79,7 +79,7 @@ def files():
     if not os.path.isdir(DIR):
         return out
     for name in sorted(os.listdir(DIR)):
-        if not name.endswith('.md') or name == TEAM_SPEC:
+        if not name.endswith('.md') or name == TEAM_SPEC or name.startswith('_'):   # _: specs and guidelines (_picks-guide.md)
             continue
         with open(os.path.join(DIR, name), encoding='utf-8') as f:
             meta, body = daily.parse(f.read())
