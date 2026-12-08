@@ -10955,6 +10955,12 @@
    "agree": 7,
    "align": "Split",
    "away": "dal",
+   "close": {
+    "line": 25.5,
+    "price": -105
+   },
+   "clv": -0.0116,
+   "clv_line": 1.0,
    "date": "2026-12-07",
    "evidence": [
     "E1",
@@ -11010,6 +11016,12 @@
    "agree": 7,
    "align": "Split",
    "away": "dal",
+   "close": {
+    "line": 0.5,
+    "price": -120
+   },
+   "clv": 0.0106,
+   "clv_line": 0.0,
    "date": "2026-12-07",
    "evidence": [
     "E1",
