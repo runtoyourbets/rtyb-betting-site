@@ -3,7 +3,7 @@
   "1": {
    "coverage": {
     "nba": 94,
-    "ncaab": 86,
+    "ncaab": 87,
     "ncaaf": 100,
     "nfl": 100,
     "nhl": 100
@@ -159,7 +159,7 @@
   "89": {
    "coverage": {
     "nba": 100,
-    "ncaab": 78,
+    "ncaab": 79,
     "ncaaf": 100,
     "nfl": 100,
     "nhl": 0
