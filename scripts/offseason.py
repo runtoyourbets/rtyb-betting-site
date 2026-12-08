@@ -356,7 +356,9 @@ def ranked(cands, priced, worst=False):
 
 def award_cards(sport, doc, k, m, root):
     """Every card of the market; one no team has 20+ games for says so."""
-    tal = team_tallies(sport, doc, k, m)
+    league = (doc.get('teams') or (getattr(sport, 'doc', None) or {}).get('teams') or {})
+    # only the league's teams win (College Baseball: the covered conferences, not their opponents)
+    tal = {t: x for t, x in team_tallies(sport, doc, k, m).items() if not league or t in league}
     out = ''
     if m in ('ml', 'ats', 'ml3'):
         for kind, emoji, label in SIDE_AWARDS:
@@ -374,11 +376,30 @@ def award_cards(sport, doc, k, m, root):
     return out
 
 
+def award_markets(sport):
+    """The Awards' markets (Chris, Dec 7: all of them): the first segments', then the
+    full game's (the Full Run's lines and results, data.json fo / fr)."""
+    out = markets(sport)
+    if 'game' in [s['key'] for s in sport.sp.get('full_run') or []] and sport.key not in sports.GAME_ONLY:
+        line = sports.ats_word(sport.key) if sport.key in ('nhl',) + sports.BASEBALL_WORDS else 'Spread'
+        order = (('ml', 'Moneyline'), ('ats', line), ('total', 'Total')) if sport.key in ('nhl', 'mlb') else (('ats', line), ('total', 'Total'), ('ml', 'Moneyline'))
+        out = out + [('game', m, f'Game {w}', f'Game {w}') for m, w in order]
+    return out
+
+
+def with_full_run(doc):
+    """The doc with each game's Full Run lines and results beside its first segments'."""
+    games = {d: [dict(g, odds=dict(g.get('odds') or {}, **(g.get('fo') or {})), res=dict(g.get('res') or {}, **(g.get('fr') or {})))
+                 for g in gs] for d, gs in (doc.get('games') or {}).items()}
+    return dict(doc, games=games)
+
+
 def awards(sport, doc, root):
     """Every market's pill, even one without a team at 20+ games."""
     if not any(g.get('state') in ('final', 'post') for gs in (doc.get('games') or {}).values() for g in gs):
         return ''
-    panes = [(f'{k}-{m}', pill, award_cards(sport, doc, k, m, root)) for k, m, pill, _ in markets(sport)]
+    full = with_full_run(doc)
+    panes = [(f'{k}-{m}', pill, award_cards(sport, full, k, m, root)) for k, m, pill, _ in award_markets(sport)]
     first = next((v for v, _, h in panes if 'aw-team' in h), panes[0][0])   # open on a market with a winner
     body = ''.join(f'<div class="aw-cards" data-pane="{v}"{"" if v == first else " hidden"}>{h}</div>' for v, _, h in panes)
     link = front.more_link(f'{root}{sport.sp["slug"]}/{sport.sp["sections"]["stats"]}/', f'Full {esc(season_label(doc))} {esc(sport.label)} stats')

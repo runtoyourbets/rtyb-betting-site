@@ -136,6 +136,10 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   stand-ins) comes from data.json `tbd` (sport_build.tbd_games): team pages
   only (Next Game, Upcoming), the opponent "TBD". Season over: the final record
   straight up from the scores.
+- The Run To Your Bets Awards (off-season hub, scripts/offseason.py; Chris, Dec 7):
+  every market's pill, the first segments' then the full game's (Game Spread /
+  Total / Moneyline; NHL and MLB Game Moneyline / Puck or Run Line / Total, from
+  the Full Run's fo / fr); only the league's teams win.
 - Today's / This Week's Picks, football (Chris, Dec 7): this week's games from
   today's game day on (Monday shows Monday night, never Sunday's finished games).
 - Streaks index (/streaks/) and the conference pages' Streaks (Chris, Dec 7,
