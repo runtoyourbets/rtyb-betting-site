@@ -348,7 +348,8 @@ def fetch_lines(sport, cap=LINES_PER_RUN):
 def need_ls(sport, g):
     """College baseball: a final without the innings the segments grade (ESPN's
     scoreboard leaves most of them off; the game summary has them)."""
-    return sport == 'ncaabase' and min(len(g.get('away_ls') or []), len(g.get('home_ls') or [])) < FULL_PERIODS[sport]
+    # off (Chris, Dec 8): College Baseball grades the full game only, so the innings aren't needed
+    return False and sport == 'ncaabase' and min(len(g.get('away_ls') or []), len(g.get('home_ls') or [])) < FULL_PERIODS[sport]
 
 
 def _fetch_lines_file(sport, p, cap):

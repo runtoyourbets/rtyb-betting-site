@@ -399,6 +399,26 @@ COLLEGE_NO_ML = ('ncaab', 'ncaaf')
 BASEBALL = ('mlb', 'ncaabase')   # the baseball sports' words (Run Line, runs, pitch); MLB alone has the baseball pages (sport_type 'baseball')
 # a sport whose one segment is the full game (Chris, Dec 7: College Baseball): no separate Game pill or Full Run
 GAME_ONLY = ('ncaabase',)
+
+# College Baseball's postseason rounds (Chris, Dec 8): the pills under Postseason
+# (All · Conf Tournaments · Regionals · Super Regionals · CWS), from ESPN's game note.
+# The conference tournaments count as postseason here (ESPN files them as regular season).
+POST_ROUNDS = {'ncaabase': [('conf', 'Conf Tournaments'), ('reg', 'Regionals'), ('super', 'Super Regionals'), ('cws', 'CWS')]}
+
+
+def post_round(sport, note):
+    """The postseason round of a game ('conf', 'reg', 'super', 'cws'), else None."""
+    if sport not in POST_ROUNDS or not note:
+        return None
+    if 'College World Series' in note:
+        return 'cws'
+    if 'NCAA' in note and 'Super Regional' in note:
+        return 'super'
+    if 'NCAA' in note and 'Regional' in note:
+        return 'reg'
+    if re.search(r'(Tournament|Championship)( - |$)', note) and 'NCAA' not in note:
+        return 'conf'
+    return None
 CODE_FIX = {'UTAH': 'UTA'}   # pro only: college Utah stays UTAH (UT Arlington is UTA)
 
 
@@ -515,7 +535,7 @@ def section_path(sport, section):
 
 
 # college sports with conference pages (scripts/conferences.py LAUNCH's keys)
-CONF_SPORTS = ('ncaab', 'ncaaf')
+CONF_SPORTS = ('ncaab', 'ncaaf', 'ncaabase')
 
 
 def page_links(sport):

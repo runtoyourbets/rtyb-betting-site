@@ -66,6 +66,9 @@ def season_label(sport, season):
 # 2025 season is "2025-26"); the current season keeps its own label.
 KEEP_ARCHIVES = 2
 KEEP_ARCHIVES_BY = {'ncaabase': 1}   # College Baseball (Chris, Dec 7): 2026 and 2025 only (2024 has no betting odds)
+# the first season shown (Chris, Dec 8): College Baseball from 2026 (2025's data stays in
+# data_seed, hidden: its schedule is incomplete outside the Power 4)
+FIRST_SEASON = {'ncaabase': 2026}
 SPAN_ARCHIVE = {'nfl', 'ncaaf'}
 
 
@@ -153,13 +156,17 @@ def load_games(sport):
             continue
         doc = read_json(os.path.join(d, name), {})
         games = [g for g in (doc.get('games') or {}).values() if g.get('season_type') in (2, 3)]
+        for g in games:   # College Baseball: the conference tournaments are postseason (sports.POST_ROUNDS)
+            g['_rnd'] = sports.post_round(sport, g.get('note'))
+            if g.get('season_type') == 2 and g['_rnd'] == 'conf':
+                g['season_type'] = 3
         if sport == 'ncaaf':
             # bowls and the Playoff (Chris, Dec 6): FBS against FBS only. An FCS
             # bowl (the Celebration Bowl) never shows, and a bowl whose teams
             # aren't named yet (ESPN's TBD stand-ins) shows once both are
             fbs = fbs_slugs()
             games = [g for g in games if g.get('season_type') != 3 or (g.get('away') in fbs and g.get('home') in fbs)]
-        if games:
+        if games and int(doc.get('season') or name[:4]) >= FIRST_SEASON.get(sport, 0):
             out[int(doc.get('season') or name[:4])] = sorted(games, key=lambda g: (g['start'] or '', g['id']))
     return out
 
@@ -1258,7 +1265,7 @@ def game_out(g):
         'id': g['id'], 'start': g['start'], 'state': g['state'], 'detail': g['detail'],
         'away': g['away'], 'home': g['home'], 'awayName': g['away_name'], 'homeName': g['home_name'],
         'as': g['away_score'], 'hs': g['home_score'], 'als': g['away_ls'], 'hls': g['home_ls'],
-        'note': g.get('note'), 'post': g.get('season_type') == 3, 'neutral': g.get('neutral') or False,
+        'note': g.get('note'), 'post': g.get('season_type') == 3, **({'rnd': g['_rnd']} if g.get('_rnd') else {}), 'neutral': g.get('neutral') or False,
         'odds': g['_odds'] or None, 'res': {k: v for k, v in g['_res'].items() if v} or None,
         # the Full Run (Premium): 2nd Half and Full Game lines and results
         'fo': g.get('_fro') or None, 'fr': {k: v for k, v in (g.get('_fr') or {}).items() if v} or None,
@@ -1446,6 +1453,8 @@ def build(sp, teams_list, now_utc=None):
         doc['rivals'] = (read_json(os.path.join(ROOT, 'data_seed', 'rivalries', 'ncaaf.json'), {}) or {}).get('pairs') or []
     if sp['key'] == 'ncaab':
         doc['conf'] = season_file('conferences', 'ncaab', current)
+    if sports.POST_ROUNDS.get(sp['key']):   # the Postseason round pills (sport.js spRounds)
+        doc['postRounds'] = [list(x) for x in sports.POST_ROUNDS[sp['key']]]
     # Situational Results: arena time zones (time zones crossed; MLB local start times)
     tz = (read_json(os.path.join(ROOT, 'data_seed', 'conferences', f"{sp['key']}_timezones.json"), {}) or {}).get('zones')
     if tz:

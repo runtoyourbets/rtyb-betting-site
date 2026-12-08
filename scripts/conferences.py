@@ -42,6 +42,9 @@ LAUNCH = {
               ('american', 'American', 'American Conference'), ('cusa', 'C-USA', 'Conference USA'),
               ('mac', 'MAC', 'Mid-American Conference'), ('mountain-west', 'Mountain West', 'Mountain West Conference'),
               ('pac-12', 'Pac-12', 'Pac-12 Conference'), ('sun-belt', 'Sun Belt', 'Sun Belt Conference')],
+    # College Baseball (Chris, Dec 8): the Power 4, with their conference tournaments
+    'ncaabase': [('acc', 'ACC', 'Atlantic Coast Conference'), ('big-ten', 'Big Ten', 'Big Ten Conference'),
+                 ('big-12', 'Big 12', 'Big 12 Conference'), ('sec', 'SEC', 'Southeastern Conference')],
 }
 NO_TOURNEY = ('ncaaf',)   # conference championship games, not tournaments: no champion, no Postseason
 SPORT_WORD = {'ncaab': 'Basketball', 'ncaaf': 'Football', 'ncaabase': 'Baseball'}
@@ -144,7 +147,8 @@ class Season:
         return ((g.get('fr') or {}).get(k) if k in ('game', '2h') else None) or (g.get('res') or {}).get(k)
 
     def odds(self, g, k):
-        return ((g.get('fo') if k in ('game', '2h') else g.get('odds')) or {}).get(k) or {}
+        # the game and 2nd half from the Full Run block (fo); a game-only sport's (College Baseball) game line is in odds
+        return ((g.get('fo') if k in ('game', '2h') else g.get('odds')) or {}).get(k) or (g.get('odds') or {}).get(k) or {}
 
     def team_rows(self):
         """{team: {gp, su, ats, tot, gats, gtot}} over conference finals."""
@@ -380,7 +384,7 @@ def picks_block(sp, sport, members, name, now_utc, root):
 
 def tourney_games(games, name):
     """Last season's conference tournament: the games whose note names it ("Big Ten Tournament - Final")."""
-    tag = re.compile(re.escape(name) + r' (Tournament|Championship) - ')
+    tag = re.compile(re.escape(name) + r' (Tournament|Championship)( - |$)')   # baseball's double elimination: often no round
     return sorted(((d, g) for d, gs in games.items() for g in gs if tag.search(g.get('note') or '')),
                   key=lambda x: (x[1].get('start') or x[0]))
 
@@ -454,9 +458,13 @@ PS_JS = """<script>
 </script>"""
 
 
-def past_seasons(sp, doc):
-    """[(label, games)]: every archived season (history files), newest first."""
+def past_seasons(sp, doc, done=False):
+    """[(label, games)]: every archived season (history files), newest first. done:
+    the current season first when it's over (off-season; College Baseball, Chris Dec 8,
+    shows 2026 only, so its conference tournaments come from this season's data)."""
     out = []
+    if done and not sports.in_season(sp) and doc.get('games'):
+        out.append((doc.get('seasonLabel') or str(doc.get('season')), doc['games']))
     for a in sorted(doc.get('archives') or [], key=lambda x: -(x.get('season') or 0)):
         if a.get('season') == doc.get('season'):
             continue
@@ -487,7 +495,7 @@ def tally(S, xs, k, champ, champ_name):
 
     def rec(x):
         return (f'{x.w}-{x.l}' + (f'-{x.p}' if x.p else '')) if x.n or x.p else '-'
-    rows = [('Favorites-Underdogs ATS', rec(ats)), ('Favorites-Underdogs ML', rec(ml)), ('Over-Under', rec(tot))]
+    rows = [('Favorites-Underdogs ' + ('RL' if S.sp['key'] in sports.BASEBALL_WORDS else 'ATS'), rec(ats)), ('Favorites-Underdogs ML', rec(ml)), ('Over-Under', rec(tot))]
     if champ:
         rows.append((f'{champ_name} record', rec(c)))
     return ''.join(f'<div><dt>{esc(a)}</dt><dd>{esc(b)}</dd></div>' for a, b in rows)
@@ -521,7 +529,7 @@ def tourney_html(sp, sport, doc, label, games, name, conf, segs, first, root):
         tag = {'1h': '1H', 'game': 'Game', '2h': '2H'}[k]
         rows = ''
         for d, g in reversed(xs):
-            rnd = re.sub(r'^.*(Tournament|Championship) - ', '', g.get('note') or '')
+            rnd = re.sub(r'^.*?(Tournament|Championship)( - |$)', '', g.get('note') or '') or 'Game'
             when = datetime.fromisoformat(d).strftime('%b %-d')
             aw = g['as'] > g['hs']
             r = S.seg(g, k) or {}
@@ -532,13 +540,13 @@ def tourney_html(sp, sport, doc, label, games, name, conf, segs, first, root):
             fin = ' cf-gl-final' if re.search(r'(Final|Championship)$', g.get('note') or '') else ''
             rows += (f'<tr class="cf-gl-row{fin}"><th scope="row"><span class="cf-gl-d">{esc(when)}</span><span class="cf-gl-r">{esc(rnd)}</span></th>'
                      f'<td data-label="Score" class="cf-gl-g">{score}</td>{result_cell(S, g, k, "ml", "ML")}'
-                     f'{result_cell(S, g, k, "ats", "Spread")}{result_cell(S, g, k, "tot", "O/U")}</tr>')
+                     f'{result_cell(S, g, k, "ats", ("Run Line" if sp["key"] in sports.BASEBALL_WORDS else "Spread"))}{result_cell(S, g, k, "tot", "O/U")}</tr>')
         head = ('<tr><th scope="col">Round</th><th scope="col">Score</th><th scope="col">ML</th>'
-                '<th scope="col">Spread</th><th scope="col">O/U</th></tr>')
+                f'<th scope="col">{esc(("Run Line" if sp["key"] in sports.BASEBALL_WORDS else "Spread"))}</th><th scope="col">O/U</th></tr>')
         cols = '<colgroup><col class="cf-c-r"><col class="cf-c-g"><col><col><col></colgroup>'
         panes += (f'<div data-ps-pane="{k}"{"" if k == first else " hidden"}><table class="cf-tbl cf-gl">{cols}<thead>{head}</thead><tbody>{rows}</tbody></table></div>')
     return (champ + '<!--ps-segs-->' + f'<div class="st-card cf-card"><div class="st-head"><h4>{esc(label)} {esc(name)} Tournament</h4></div>{panes}'
-            '<p class="cf-note">Each cell: the team that won the segment (ML, at its price) and covered it (Spread, at its line); '
+            f'<p class="cf-note">Each cell: the team that won the segment (ML, at its price) and covered it ({"Run Line" if sp["key"] in sports.BASEBALL_WORDS else "Spread"}, at its line); '
             'O/U warm for Over, purple for Under. Closing lines; every game at a neutral site.</p></div>')
 
 
@@ -551,7 +559,7 @@ def postseason_block(sp, sport, doc, name, conf, root):
     sites, whatever the feed says."""
     if sp['key'] in NO_TOURNEY:
         return ''
-    past = past_seasons(sp, doc)
+    past = past_seasons(sp, doc, done=True)
     S0 = Season(sp, doc.get('teams') or {}, {}, conf)
     segs = [(k, lbl) for k, lbl in PS_SEGS if any(S0.odds(g, k) for _, games in past for _, g in tourney_games(games, name))]
     if not segs:
@@ -691,7 +699,7 @@ def about_md(sp, sport, doc, slug, name, conf, members):
     rank = next((i + 1 for i, x in enumerate(order) if x[0] == slug), None)
     nr, cr = non[slug], conf_rows[slug]
     tg = title_game(games, members, name, conf) if sp['key'] in NO_TOURNEY else None
-    past = past_seasons(sp, doc) if sp['key'] not in NO_TOURNEY else []
+    past = past_seasons(sp, doc, done=True) if sp['key'] not in NO_TOURNEY else []
     ch = champion(past[0][1], name) if past else None   # basketball: last season's conference tournament
     big = None
     for d, gs in games.items():
@@ -852,6 +860,16 @@ def leader_rows(sp, teams, games, k, scope):
 LEAD_SHORT = {'Over/Under': 'O/U', 'Moneyline': 'ML', 'Favorites spread': 'Fav spread', 'Underdogs spread': 'Dog spread', 'Home moneyline': 'Home ML'}
 LEAD_COLS = {'non': (('ats', 'Spread'), ('over', 'Over/Under'), ('su', 'Moneyline'), ('fav', 'Favorites spread'), ('dog', 'Underdogs spread')),
              'conf': (('home', 'Home spread'), ('over', 'Over/Under'), ('hsu', 'Home moneyline'), ('fav', 'Favorites spread'))}
+LEAD_SHORT.update({'Run Line': 'RL', 'Favorites run line': 'Fav RL', 'Underdogs run line': 'Dog RL', 'Home run line': 'Home RL'})
+
+
+def lead_cols(sp, scope):
+    """The Leaders columns; baseball (College Baseball, Chris Dec 7): Moneyline · Over/Under · Run Line first."""
+    cols = LEAD_COLS[scope]
+    if sp['key'] not in sports.BASEBALL_WORDS:
+        return cols
+    cols = tuple((m, l.replace('Spread', 'Run Line').replace('spread', 'run line')) for m, l in cols)
+    return (cols[2], cols[1], cols[0]) + cols[3:]
 
 
 def u_txt(r):
@@ -864,7 +882,7 @@ def u_txt(r):
 
 def leaders_table(sp, sport, rows, scope, root, view='pct'):
     """% view: the rate and record; Units view: the units, the record muted beside them; ranked by the first column."""
-    cols = LEAD_COLS[scope]
+    cols = lead_cols(sp, scope)
     first = cols[0][0]
     if view == 'units':
         key = lambda x: (not rows[x[0]][first].priced, -rows[x[0]][first].u)
@@ -929,10 +947,16 @@ def leaders_block(sp, sport, doc, root):
                 for view in ('pct', 'units'):
                     on = i == 0 and scope == 'non' and k == segs[0][0] and view == 'pct'
                     panes += f'<div data-lp="{i}|{scope}|{k}|{view}"{"" if on else " hidden"}>{leaders_table(sp, sport, rows, scope, root, view)}</div>'
-    notes = ('<p class="cf-note" data-ln="non">Non-conference: every game its teams played against a team from outside the conference, '
-             'graded at the closing line. Spread: W-L-P; Over/Under: O-U; Moneyline: W-L. Ranked by spread cover % (Units: by spread units; 1 unit a game at the closing price).</p>'
-             '<p class="cf-note" data-ln="conf" hidden>Conference: regular-season games between two of its teams (the tournament left out). '
-             'Ranked by how often the home team covered.</p>')
+    if sp['key'] in sports.BASEBALL_WORDS:   # baseball: ranked by the moneyline (its first column)
+        notes = ('<p class="cf-note" data-ln="non">Non-conference: every game its teams played against a team from outside the conference, '
+                 'graded at the closing line. Moneyline: W-L; Over/Under: O-U; Run Line: W-L-P. Ranked by moneyline win % (Units: by moneyline units; 1 unit a game at the closing price).</p>'
+                 '<p class="cf-note" data-ln="conf" hidden>Conference: regular-season games between two of its teams (the tournament left out). '
+                 'Ranked by how often the home team won.</p>')
+    else:
+        notes = ('<p class="cf-note" data-ln="non">Non-conference: every game its teams played against a team from outside the conference, '
+                 'graded at the closing line. Spread: W-L-P; Over/Under: O-U; Moneyline: W-L. Ranked by spread cover % (Units: by spread units; 1 unit a game at the closing price).</p>'
+                 '<p class="cf-note" data-ln="conf" hidden>Conference: regular-season games between two of its teams (the tournament left out). '
+                 'Ranked by how often the home team covered.</p>')
     return (f'<section class="fr-sec cf-sec" id="cf-leaders"><div class="fr-head"><h2>Conference Leaders</h2></div>'
             f'<div class="cf-lead-ctrl">{pills}</div><div class="st-card cf-card">{panes}{notes}</div></section>{LEAD_JS}')
 
@@ -947,7 +971,7 @@ def index_about(sp, sport, doc, root):
     seg = SEG_NAME.get(k1, sp['segments'][0]['label'])
     games = doc.get('games') or {}
     season = doc.get('seasonLabel') or 'this season'
-    past = past_seasons(sp, doc)
+    past = past_seasons(sp, doc, done=True)
     rows = []
     for slug, name, conf in LAUNCH[sp['key']]:
         mem = [t for t, x in teams.items() if x.get('conference') == conf]
@@ -1002,7 +1026,7 @@ def index_page(sp, sport, doc, seasons, today, root):
     """Conferences (Chris, Dec 7): a simple card per conference (logo, name, the defending
     tournament champion, its teams' logos), then Conference Leaders."""
     teams = doc.get('teams') or {}
-    past = past_seasons(sp, doc)
+    past = past_seasons(sp, doc, done=True)
     cards = ''
     for slug, name, conf in LAUNCH[sp['key']]:
         members = sorted((t for t, x in teams.items() if x.get('conference') == conf), key=sport.full_name)

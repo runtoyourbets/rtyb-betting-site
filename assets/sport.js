@@ -6289,12 +6289,18 @@
   function phaseOn() { return D.sport === 'ncaabase'; }
   function phaseGames(games) {
     if (!phaseOn() || !SP.phase || SP.phase === 'all') return games;
-    var want = SP.phase === 'post', out = {};
+    var want = SP.phase === 'post', rnd = want && SP.rnd && SP.rnd !== 'all' ? SP.rnd : '', out = {};
     Object.keys(games || {}).forEach(function(d) {
-      var xs = games[d].filter(function(g) { return !!g.post === want; });
+      var xs = games[d].filter(function(g) { return !!g.post === want && (!rnd || g.rnd === rnd); });
       if (xs.length) out[d] = xs;
     });
     return out;
+  }
+  // the rounds the season being shown has: [[key, label]]
+  function spRounds() {
+    var have = {};
+    Object.keys(SP.raw || {}).forEach(function(d) { SP.raw[d].forEach(function(g) { if (g.post && g.rnd) have[g.rnd] = 1; }); });
+    return (D.postRounds || []).filter(function(o) { return have[o[0]]; });
   }
   function spMount(render) {
     var arch = tpArchives();
@@ -6311,10 +6317,22 @@
     }).join('') + '</div>' : '') +
       (phaseOn() ? '<div class="seg-toggle tp-seasonbar" role="group" aria-label="Regular season or postseason">' + [['all', 'All Games'], ['reg', 'Regular Season'], ['post', 'Postseason']].map(function(o) {
         return '<button class="seg-btn" data-sp-phase="' + o[0] + '" aria-pressed="' + ((SP.phase || 'all') === o[0]) + '">' + o[1] + '</button>';
+      }).join('') + '</div>' : '') +
+      // the postseason rounds (Chris, Dec 8: All · Conf Tournaments · Regionals · Super Regionals · CWS),
+      // the ones this season has (data.json postRounds, sports.POST_ROUNDS)
+      (phaseOn() && SP.phase === 'post' && spRounds().length ? '<div class="seg-toggle tp-seasonbar" role="group" aria-label="Postseason round">' +
+        [['all', 'All']].concat(spRounds()).map(function(o) {
+        return '<button class="seg-btn" data-sp-rnd="' + o[0] + '" aria-pressed="' + ((SP.rnd || 'all') === o[0]) + '">' + esc(o[1]) + '</button>';
       }).join('') + '</div>' : '');
     box.querySelectorAll('[data-sp-season]').forEach(function(b) { b.onclick = function() { spUse(b.getAttribute('data-sp-season')); }; });
+    box.querySelectorAll('[data-sp-rnd]').forEach(function(b) { b.onclick = function() {
+      SP.rnd = b.getAttribute('data-sp-rnd');
+      D.games = phaseGames(SP.raw); GAME_DAY = {}; GAME_INDEX = null; SIT = null; TEAM_SEQ = {};
+      spMount(SP.render);
+      SP.render();
+    }; });
     box.querySelectorAll('[data-sp-phase]').forEach(function(b) { b.onclick = function() {
-      SP.phase = b.getAttribute('data-sp-phase');
+      SP.phase = b.getAttribute('data-sp-phase'); SP.rnd = 'all';
       D.games = phaseGames(SP.raw); GAME_DAY = {}; GAME_INDEX = null; SIT = null; TEAM_SEQ = {};
       spMount(SP.render);
       SP.render();
