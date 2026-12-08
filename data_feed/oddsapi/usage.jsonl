@@ -122914,3 +122914,5 @@
 {"credits": 30, "endpoint": "/historical/sports/baseball_ncaa/odds", "remaining": 3459910, "sport": "ncaabase", "time": "2026-12-08T17:17:20+00:00"}
 {"credits": 0, "endpoint": "/sports/americanfootball_nfl/events", "job": "live", "remaining": 3463944, "sport": "nfl", "time": "2026-12-08T17:16:20+00:00"}
 {"credits": 0, "endpoint": "/sports/americanfootball_ncaaf/events", "job": "live", "remaining": 3463824, "sport": "ncaaf", "time": "2026-12-08T17:16:21+00:00"}
+{"credits": 0, "endpoint": "/sports/americanfootball_nfl/events", "job": "live", "remaining": 3459910, "sport": "nfl", "time": "2026-12-08T17:36:44+00:00"}
+{"credits": 0, "endpoint": "/sports/americanfootball_ncaaf/events", "job": "live", "remaining": 3459910, "sport": "ncaaf", "time": "2026-12-08T17:36:45+00:00"}
