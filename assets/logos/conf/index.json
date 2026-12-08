@@ -2,7 +2,16 @@
 "acc": {
 "dark": false
 },
+"america-east": {
+"dark": false
+},
 "american": {
+"dark": false
+},
+"atlantic-10": {
+"dark": false
+},
+"atlantic-sun": {
 "dark": false
 },
 "big-12": {
@@ -11,25 +20,79 @@
 "big-east": {
 "dark": false
 },
+"big-sky": {
+"dark": false
+},
+"big-south": {
+"dark": false
+},
 "big-ten": {
+"dark": false
+},
+"big-west": {
+"dark": false
+},
+"coastal-athletic-association": {
 "dark": false
 },
 "cusa": {
 "dark": false
 },
+"horizon-league": {
+"dark": false
+},
+"ivy-league": {
+"dark": false
+},
 "mac": {
+"dark": false
+},
+"metro": {
+"dark": false
+},
+"metro-atlantic-athletic": {
+"dark": false
+},
+"mid-eastern-athletic": {
+"dark": false
+},
+"missouri-valley": {
 "dark": false
 },
 "mountain-west": {
 "dark": false
 },
+"northeast": {
+"dark": false
+},
+"ohio-valley": {
+"dark": false
+},
 "pac-12": {
+"dark": false
+},
+"patriot-league": {
 "dark": false
 },
 "sec": {
 "dark": false
 },
+"southern": {
+"dark": true
+},
+"southland": {
+"dark": true
+},
+"southwestern-athletic": {
+"dark": false
+},
+"summit-league": {
+"dark": false
+},
 "sun-belt": {
+"dark": false
+},
+"western-athletic": {
 "dark": false
 }
 }
