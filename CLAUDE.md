@@ -139,7 +139,10 @@ how to push safely and what's still open: HANDOFF.md (read it first).
 - The Run To Your Bets Awards (off-season hub, scripts/offseason.py; Chris, Dec 7):
   every market's pill, the first segments' then the full game's (Game Spread /
   Total / Moneyline; NHL and MLB Game Moneyline / Puck or Run Line / Total, from
-  the Full Run's fo / fr); only the league's teams win.
+  the Full Run's fo / fr); only the league's teams win; shown only once the
+  season is completely done (no game still to play on or after today).
+- Baseball's spread is the Run Line everywhere, the guide cards too
+  (guides.guide_name: the spread guide's card reads "Run Line").
 - Today's / This Week's Picks, football (Chris, Dec 7): this week's games from
   today's game day on (Monday shows Monday night, never Sunday's finished games).
 - Streaks index (/streaks/) and the conference pages' Streaks (Chris, Dec 7,

@@ -396,7 +396,13 @@ def with_full_run(doc):
 
 def awards(sport, doc, root):
     """Every market's pill, even one without a team at 20+ games."""
-    if not any(g.get('state') in ('final', 'post') for gs in (doc.get('games') or {}).values() for g in gs):
+    games = [(d, g) for d, gs in (doc.get('games') or {}).items() for g in gs]
+    if not any(g.get('state') in ('final', 'post') for _, g in games):
+        return ''
+    # only once the season is completely done (Chris, Dec 7): no game still to play
+    # (an "if necessary" playoff game that never happened stays 'pre' on a past date)
+    today = datetime.now(ET).date().isoformat()
+    if any(g.get('state') in ('pre', 'in') and d >= today for d, g in games):
         return ''
     full = with_full_run(doc)
     panes = [(f'{k}-{m}', pill, award_cards(sport, full, k, m, root)) for k, m, pill, _ in award_markets(sport)]

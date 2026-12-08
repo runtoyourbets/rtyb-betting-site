@@ -82,7 +82,7 @@ RES_CLS = {'won': 'tp-rc-w', 'push': 'tp-rc-p', 'lost': 'tp-rc-n'}
 
 # bet-type guides shown on each sport's pages, after its own guide
 SPORT_BET_GUIDES = {'nhl': ['moneyline', '3-way-moneyline', 'btts'], 'mlb': ['nrfi-yrfi', 'first-five', 'moneyline'],
-                    'ncaabase': ['moneyline', 'spread', 'totals']}   # game markets only (Dec 7): the spread guide covers the run line
+                    'ncaabase': ['moneyline', 'totals', 'spread']}   # game markets only (Dec 7): the spread guide covers the run line
 SPREAD_BET_GUIDES = ['spread', 'moneyline', 'totals']
 COMING = 'Guide coming this week'
 
@@ -103,6 +103,14 @@ def sport_title(sp):
 
 def bet_guides(sp):
     return SPORT_BET_GUIDES.get(sp['key'], SPREAD_BET_GUIDES)
+
+
+def guide_name(sp, slug):
+    """(title, line) for a bet guide on a sport's pages: baseball's spread guide is the Run Line (Chris, Dec 7)."""
+    _, title, line = GENERAL_BY[slug]
+    if slug == 'spread' and sp['key'] in sports.BASEBALL_WORDS:
+        return 'Run Line', 'Covering the run line, pushes and the price.'
+    return title, line
 
 
 _VALUES = {}
@@ -405,7 +413,7 @@ def index_body(root):
 def guide_cards(sp, root):
     """The sport's guide, then its bet guides, as the home page's cards."""
     cards = card(root + sports.guide_path(sp).lstrip('/'), sport_title(sp), f"{sp['label']} {sports.segment_summary(sp)} bets.")
-    return cards + ''.join(card(f'{root}{INDEX_DIR}/{slug}/', GENERAL_BY[slug][1], GENERAL_BY[slug][2]) for slug in bet_guides(sp))
+    return cards + ''.join(card(f'{root}{INDEX_DIR}/{slug}/', *guide_name(sp, slug)) for slug in bet_guides(sp))
 
 
 def sport_block(sp, root):
@@ -465,7 +473,7 @@ def sport_page(sp):
         body = (f'<p class="dp-date">Updated {daily.nice_date(when)}</p><div class="dp-body">{guide_html(md, "__ROOT__/", sp)}</div>'
                 + ld_json(rel, name, h1, desc, md, when))
         noindex = False
-    more = ''.join(f'<a class="gd-link" href="__ROOT__/{INDEX_DIR}/{slug}/">{esc(GENERAL_BY[slug][1])} &rarr;</a>' for slug in bet_guides(sp))
+    more = ''.join(f'<a class="gd-link" href="__ROOT__/{INDEX_DIR}/{slug}/">{esc(guide_name(sp, slug)[0])} &rarr;</a>' for slug in bet_guides(sp))
     body = (f'<article class="gd-page gd-sport">{body}</article>'
             f'<section class="gd-block" aria-label="More guides"><h2 class="t-label">More guides</h2><div class="gd-links">{more}'
             f'<a class="gd-link" href="__ROOT__/{INDEX_DIR}/">All Betting Guides &rarr;</a></div></section>')
