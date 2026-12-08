@@ -318,6 +318,31 @@ def build_sport_data():
             SPORT_DATA[sp['key']] = sport_build.build(sp, load_teams(sp))
 
 
+# Off-season sports rebuild their pages once a day (Chris, Dec 8: the refresh had grown to
+# 40+ minutes with College Baseball's 309 teams and every conference page). Their data
+# (data.json) is still built every run; their pages (Stats, Matchups, Odds, Trends, Teams,
+# team pages, conferences, hub, Due Factor, Streaks, head to head) are rewritten the first
+# run of each ET day, on a push of code or template (FULL_BUILD=1, refresh.yml), and on a
+# local build. data_feed/offseason_build.json keeps each sport's last full build date.
+OFFSEASON_LOG = os.path.join(ROOT, 'data_feed', 'offseason_build.json')
+_REBUILD = {}
+
+
+def pages_due(sp):
+    """Whether this run writes the sport's pages: in season, else once a day."""
+    if sp['key'] not in _REBUILD:
+        today = datetime.now(timezone.utc).astimezone(front.ET).date().isoformat()
+        log = load('data_feed/offseason_build.json', {}) or {}
+        due = (sports.in_season(sp) or os.environ.get('FULL_BUILD') == '1' or not os.environ.get('GITHUB_ACTIONS')
+               or log.get(sp['key']) != today)
+        _REBUILD[sp['key']] = due
+        if due and not sports.in_season(sp) and os.environ.get('GITHUB_ACTIONS'):
+            log[sp['key']] = today
+            with open(OFFSEASON_LOG, 'w', encoding='utf-8') as f:
+                json.dump(dict(sorted(log.items())), f, indent=1)
+    return _REBUILD[sp['key']]
+
+
 # Filled in main() once NHL's data is merged, before any page renders:
 # home.sport_statuses(), so every Sports menu matches the home page.
 SPORT_STATUS = {}
@@ -1015,6 +1040,8 @@ def write_due_pages(template):
     now = datetime.now(timezone.utc)
     today = now.astimezone(front.ET).date()
     for sp in sports.SPORTS:
+        if not pages_due(sp):   # off-season: once a day
+            continue
         html = render_page(template, 'sport', '', meta=due_factor.page_meta(sp), sport=sp,
                            sport_body=trends_tabs_html(sp, 'due') + due_factor.page_body(sp, today, now))
         write_light(html, f"{sp['slug']}/{sp['sections']['due']}")
@@ -1025,6 +1052,8 @@ def write_streaks_pages(template):
     by assets/sport.js (renderStreaks) from {slug}/streaks.json."""
     today = datetime.now(timezone.utc).astimezone(sport_build.ET).date()
     for sp in sports.SPORTS:
+        if not pages_due(sp):   # off-season: once a day
+            continue
         meta = streaks.page_meta(sp)
         html = render_page(template, 'sport', '', meta=meta, sport=sp,   # the line under the title, as Trends (Chris, Dec 1)
                            sport_body=streaks.page_body(sp, today, trends_tabs_html(sp, 'streaks')))
@@ -1035,6 +1064,8 @@ def write_h2h_pages(template):
     """/{slug}/matchups/{a}-vs-{b}/ for every pair (scripts/h2h.py): one
     shell per sport, rendered once, hidden and off-season sports included."""
     for sp in sports.SPORTS:
+        if not pages_due(sp):   # off-season: once a day
+            continue
         folder = sports.section_path(sp, 'games').strip('/')
         meta = {'title': h2h.TOKENS[0], 'h1': h2h.TOKENS[1], 'desc': '', 'section': 'games'}
         shell = lighten(render_page(template, 'sport', '', meta=meta, sport=sp, sport_body=h2h.TOKENS[2]), f'{folder}/pair')
@@ -1289,6 +1320,9 @@ def build_other_sports(template):
         if sp['key'] == 'nhl':
             continue
         teams = load_teams(sp)
+        if not pages_due(sp):   # off-season: pages once a day (pages_due)
+            written.append(f"{sp['slug']} (off-season, pages kept from today's first build)")
+            continue
         write_stats_pages(template, sp, '', (SPORT_DATA.get(sp['key']) or {}).get('seasonLabel'), sport_has_data(sp['key']))
         for section in ('games', 'trends', 'odds', 'teams'):
             h1 = sports.h1(sp, section)

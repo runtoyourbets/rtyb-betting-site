@@ -116,6 +116,10 @@ jobs:
         run: python3 -m unittest tests.test_unabated
 
       - name: Build site
+        # a push (code, template, admin saves) rebuilds every sport's pages; the timer's runs
+        # rebuild off-season sports once a day (build_site.pages_due)
+        env:
+          FULL_BUILD: ${{ github.event_name == 'push' && '1' || '0' }}
         run: python3 scripts/build_site.py
 
       - name: Preview drafts (from 8 AM ET; the recap is switched off)

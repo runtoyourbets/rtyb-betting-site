@@ -2,7 +2,9 @@
 
 Static site on GitHub Pages, built by `scripts/build_site.py` and rebuilt by the
 refresh job (`.github/workflows/refresh.yml`) every 10 minutes. Tests:
-`python3 -m unittest discover -s tests`. New computer, accounts, secrets,
+`python3 -m unittest discover -s tests`. Off-season sports' pages rebuild once a day
+(Chris, Dec 8; build_site.pages_due, data_feed/offseason_build.json; a push, FULL_BUILD=1,
+and local builds rebuild everything). New computer, accounts, secrets,
 how to push safely and what's still open: HANDOFF.md (read it first).
 
 ## Sport families
