@@ -1272,6 +1272,30 @@ def game_out(g):
     }
 
 
+def tbd_games(sp, season, teams, today):
+    """Postseason games still to play with one team named and the other still to be
+    decided (ESPN's stand-ins espn--1 / espn--2: a Playoff team with a bye, Chris Dec 7),
+    for the team pages' Next Game and Upcoming: the stand-in becomes 'tbd'."""
+    if season is None:
+        return []
+    doc = read_json(os.path.join(ROOT, 'data_seed', 'games', sp['key'], f'{season}.json'), {}) or {}
+    out = []
+    for g in (doc.get('games') or {}).values():
+        if g.get('season_type') != 3 or g.get('state') not in ('pre', None) or (g.get('date') or '') < today:
+            continue
+        sides = [str(g.get('away') or ''), str(g.get('home') or '')]
+        tbd = [x.startswith('espn--') for x in sides]
+        if sum(tbd) != 1 or sides[tbd.index(False)] not in teams:
+            continue
+        side = 'away' if tbd[0] else 'home'
+        out.append({'d': g['date'], 'g': {
+            'id': g['id'], 'start': g.get('start'), 'state': 'pre', 'detail': g.get('detail'),
+            'away': 'tbd' if side == 'away' else g['away'], 'home': 'tbd' if side == 'home' else g['home'],
+            'note': g.get('note'), 'post': True, 'neutral': g.get('neutral') or False, 'tbd': True,
+            'odds': None, 'res': None, 'ven': g.get('venue'), 'tv': g.get('tv_any') or None, 'wk': week_key(g)}})
+    return sorted(out, key=lambda x: (x['g']['start'] or '', x['g']['id']))
+
+
 def season_file(kind, sport, season):
     """data_seed/{kind}/{sport}/{season}.json, else the latest earlier
     season's file (membership carries over until a new file is added)."""
@@ -1406,6 +1430,8 @@ def build(sp, teams_list, now_utc=None):
         # logos for the opponents outside the league (non-Division I schools)
         'otherLogos': {slug: f for slug, f in ((slug, logo_flag(sp['key'], slug)) for slug in extra) if f},
         'games': by_date,
+        # one team named, the other still to be decided (team pages only)
+        'tbd': tbd_games(sp, current, teams, now_utc.astimezone(ET).date().isoformat()),
         'stats': stats,
         'streaks': team_streaks(sp, games),
         'trendRules': trend_rules.for_page(),

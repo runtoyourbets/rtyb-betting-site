@@ -120,6 +120,12 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   every college team page (a chip next to the team picker, above Last Game:
   logo, name, conference W-L; a conference without a page shows its name
   only), plus the picker's conference heading.
+- Next Game on team pages (Chris, Dec 7): every team with a game still to play
+  shows it (the note, e.g. the bowl, and venue / TV; the odds grid once posted).
+  A Playoff game whose opponent is still to be decided (ESPN's espn--1/--2
+  stand-ins) comes from data.json `tbd` (sport_build.tbd_games): team pages
+  only (Next Game, Upcoming), the opponent "TBD". Season over: the final record
+  straight up from the scores.
 - Today's / This Week's Picks, football (Chris, Dec 7): this week's games from
   today's game day on (Monday shows Monday night, never Sunday's finished games).
 - Streaks index (/streaks/) and the conference pages' Streaks (Chris, Dec 7,

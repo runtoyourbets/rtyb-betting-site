@@ -83,7 +83,10 @@
     return R.mktName(ctx.sport, k, m);
   }
   function teamGamesAll(ctx, slug) {
-    return R.allGames(ctx.D.games).filter(function(x) { return x.g.away === slug || x.g.home === slug; });
+    // plus the postseason games whose opponent is still to be decided (data.json tbd; Chris, Dec 7)
+    var tbd = (ctx.D.tbd || []).filter(function(x) { return x.g.away === slug || x.g.home === slug; });
+    return R.allGames(ctx.D.games).filter(function(x) { return x.g.away === slug || x.g.home === slug; }).concat(tbd)
+      .sort(function(a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : String(a.g.start || '') < String(b.g.start || '') ? -1 : 1; });
   }
   function nextOf(ctx, slug) {
     return teamGamesAll(ctx, slug).filter(function(x) { return (x.g.state === 'pre' || x.g.state === 'in') && x.d >= R.addDays(ctx.today, -1); })[0] || null;
@@ -194,18 +197,24 @@
   }
   function nextLast(ctx, slug) {
     var nx = nextOf(ctx, slug), ls = lastOf(ctx, slug), cards = [];
-    // Next Game only once its odds are posted (Chris, Nov 30); until then the Last Game alone
-    if (nx && !nextPriced(ctx, nx)) {
-      // nothing
-    } else if (nx) {
+    // Next Game: every team with a game still to play (Chris, Dec 7), the grid once its odds are posted
+    if (nx) {
       var g = nx.g, chip = g.state === 'in' && R.SHOW_LIVE ? R.liveText(g) : R.dayChip(g.start, nx.d);
       var where = [g.ven, (g.tv || []).join(', ')].filter(Boolean).join(' · ');
-      var u = R.pairUrl(ctx, g.away, g.home);
+      var u = g.tbd ? null : R.pairUrl(ctx, g.away, g.home);
       cards.push('<div class="mx-card tp2-gc"><div class="tp2-gh"><h3 class="mx-h3">Next Game</h3><span class="mx-chip">' + esc(chip) + '</span></div>' + matchupLine(ctx, g) +
-        (where ? '<p class="mx-sub">' + esc(where) + '</p>' : '') + gameGrid(ctx, nx, slug, 'next') +
+        (g.note ? '<p class="mx-sub">' + esc(g.note) + '</p>' : '') +
+        (where ? '<p class="mx-sub">' + esc(where) + '</p>' : '') + (nextPriced(ctx, nx) ? gameGrid(ctx, nx, slug, 'next') : '') +
         (u ? '<p class="mx-link"><a class="mu-link" href="' + u + '">Matchup</a></p>' : '') + '</div>');
     } else {
-      var tf = finalsOf(ctx, slug), a = agg(ctx, gamesOf(tf), slug, 'game', 'ml', 'all');
+      // the final record straight up, from the scores (every final, lined or not)
+      var tf = finalsOf(ctx, slug), a = { gp: 0, w: 0, l: 0, t: 0 };
+      teamGamesAll(ctx, slug).forEach(function(x) {
+        var g = x.g, h = g.home === slug;
+        if ((g.state !== 'final' && g.state !== 'post') || g.as == null || g.hs == null) return;
+        var me = h ? g.hs : g.as, op = h ? g.as : g.hs;
+        a.gp++; if (me > op) a.w++; else if (me < op) a.l++; else a.t++;
+      });
       cards.push('<div class="mx-card tp2-gc"><div class="tp2-gh"><h3 class="mx-h3">Next Game</h3><span class="mx-chip">Season over</span></div>' +
         '<p class="mx-none">' + (a.gp ? 'Final record ' + a.w + '-' + a.l + (a.t ? '-' + a.t : '') + '. ' : '') + 'The next season&rsquo;s opener shows here once it&rsquo;s scheduled.</p></div>');
     }

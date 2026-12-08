@@ -90,6 +90,7 @@
   //        streaks, trends, splits, previewDays}
   function team(ctx, slug) {
     var D = ctx.D;
+    if (slug === 'tbd') return { name: 'TBD', short: 'TBD', code: 'TBD', color: null, logo: null };   // a Playoff opponent still to be decided
     if (D.teams[slug]) return D.teams[slug];
     if ((D.formerTeams || {})[slug]) return D.formerTeams[slug];
     var full = (D.otherTeams || {})[slug] || slug, college = ctx.sport === 'ncaab' || ctx.sport === 'ncaaf' || ctx.sport === 'ncaabase';
