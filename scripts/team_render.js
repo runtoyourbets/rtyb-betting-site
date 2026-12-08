@@ -251,7 +251,7 @@
           if (mkts(ctx, k).indexOf(m) === -1) return '<td></td>';
           var a = agg(ctx, gs, slug, k, m, side);
           var rk = side === 'all' && !tf.last && a.gp >= minN(ctx) ? I.leagueRank(ctx, slug, k, m) : null;
-          return '<td>' + cellHtml(ctx, a, m, k).replace('</div>', rk && rk <= 5 ? '<span class="tp2-top" title="Top 5 in the league">Top 5</span></div>' : '</div>') + '</td>';
+          return '<td>' + cellHtml(ctx, a, m, k) + '</td>';   // no Top 5 chip in the cells (Chris, Dec 7)
         }).join('') + '</tr>';
       }).join('');
       // phones: one market at a time (the market pills), a line per segment
@@ -402,7 +402,7 @@
   // ---- Upcoming (Chris, Dec 7): the team's games still to play, in the log's
   // columns: the team's side at the best price once books post it; a segment
   // with no line yet shows the full game's under a GAME chip; nothing posted,
-  // "Lines soon". A muted line under the opponent: a rematch (the earlier
+  // "-". A muted line under the opponent: a rematch (the earlier
   // meeting this season), a conference game (college), a back-to-back (daily sports).
   var WEEKLY = { nfl: 1, ncaaf: 1 };
   function upcomingOf(ctx, slug) {
@@ -446,7 +446,7 @@
     }).join('') + '</tr>';
     var rows = list.map(function(x, i) {
       var g = x.g, og = I.oddsGame(ctx, x), fb = false, cells = null;
-      // the segment's prices; none at all, the full game's (GAME); none of those either, "Lines soon"
+      // the segment's prices; none at all, the full game's (GAME); none of those either, "-"
       function row(kk, map) {
         if (!og || !hasBest(og, kk)) return null;
         var any = false, html = ms.map(function(m) {
@@ -459,7 +459,7 @@
       }
       if (k !== '2h') cells = row(k, false);
       if (!cells && k !== 'game') { cells = row('game', true); fb = !!cells; }
-      if (!cells) cells = '<td class="tp2-up-soon" colspan="' + ms.length + '">Lines soon</td>';
+      if (!cells) cells = ms.map(function() { return '<td class="mx-lc"><span class="nw">-</span></td>'; }).join('');   // no line yet: "-" (Chris, Dec 7)
       var dd = mdy(x.d), tm = g.start ? R.timeET(g.start).replace(' ET', '') : '';
       return '<tr' + (i >= first ? ' class="' + more + '" hidden' : '') + '><td class="mx-d"><span class="nm-full">' + esc(dd) + '</span><span class="nm-abbr">' + esc(dd.replace(/\/\d+$/, '')) + '</span>' +
         (tm ? '<span class="tp2-up-t">' + esc(tm) + '</span>' : '') + (fb ? '<span class="mk-h tp2-up-fb" title="Full-game odds: no ' + esc(SEG_NAME[k] || k) + ' lines yet">Game</span>' : '') + '</td>' +

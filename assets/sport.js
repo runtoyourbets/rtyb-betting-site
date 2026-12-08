@@ -532,7 +532,7 @@
   }
   // The fallback (Chris, Dec 7): a game still to play with no line yet in
   // the first segment shows its full-game odds (a GAME note over the card);
-  // with no line at all, "Lines soon" (never a row of blank cells).
+  // with no line at all, "-" in every cell (Chris, Dec 7).
   // 'game', 'soon' or null (the segment's own card)
   function cardFallback(g, k) {
     if (k === 'game' || k === '2h' || g.state === 'final' || lined(g, k)) return null;
@@ -545,7 +545,7 @@
     function teamRow(slug, i) {
       return '<tr><th scope="row" class="mc-team"><div class="mc-tw"><span class="mc-tn">' + teamLink(slug, badge(slug, 22) + nameHtml(slug)) + '</span>' +
         (sc ? '<b class="mc-sc">' + esc(sc[i]) + '</b>' : '') + '</div></th>' +
-        (soon ? (i === 0 ? '<td class="mc-cell mc-soon" colspan="' + cols.length + '" rowspan="2">Lines soon</td>' : '')
+        (soon ? cols.map(function() { return '<td class="mc-cell"><span class="cell"><span class="mc-dash">-</span></span></td>'; }).join('')   // no line yet: "-" (Chris, Dec 7)
           : cols.map(function(c) { return cardCell(g, k, c[0], i); }).join('')) + '</tr>';
     }
     // NHL: a TIE row under the teams, only the 3-way column filled
@@ -4852,7 +4852,7 @@
       // The fallback (Chris, Dec 7): a game still to play with no line in any
       // of the segment's markets shows the full game's line for the market
       // (the whole game, under a GAME chip); one line in the segment and the
-      // missing market stays "-". None for the market either: "Lines soon".
+      // missing market stays "-". None for the market either: "-" cells.
       // {k, m, src, fb ('game' | 'soon' | null)}
       var GAME_OF = { ml: 'ml', ats: 'ats', total: 'total', tt: 'tt' };
       function eff(g, k, m) {
@@ -4923,7 +4923,7 @@
       function table(games, k, m, kind, cols, lined) {
         var half = k === '2h';
         var body = games.map(function(g) {
-          // the fallback: the full game's line for the market, or "Lines soon"
+          // the fallback: the full game's line for the market, or "-" cells
           var e = eff(g, k, m), ek = e.k, em = e.m, es = e.src;
           var books = ((es.books || {})[ek] || {})[em] || {};
           // a game with only closing lines (The Odds API backfill): the column shows the close
@@ -4932,7 +4932,7 @@
           var past = g.state !== 'pre';
           var rows = e.fb === 'soon' ? sides(m, kind).map(function(sd, i) {
             return '<tr><th scope="row" class="ob-c-team">' + teamCell(g, sd, k) + '</th>' +
-              (i === 0 ? '<td class="ob-soon" colspan="' + (cols.length + 1) + '" rowspan="' + sides(m, kind).length + '">Lines soon</td>' : '') + '</tr>';
+              '<td class="ob-c-open">-</td>' + new Array(cols.length + 1).join('<td class="ob-na">-</td>') + '</tr>';   // no line yet: "-" cells (Chris, Dec 7)
           }).join('') : sides(m, kind).map(function(sd) {
             var s = sd[0], b = top(best, m, s), o = top(open, m, s);
             // a finished game: the side that won green, the loser dimmed, a tie or push yellow

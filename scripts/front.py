@@ -736,7 +736,7 @@ def game_rows(sport, d, g, odds=False, root=''):
 
 def markets_html(sport, d, g, odds=False, root=''):
     """The card's odds: the first segment(s); none posted yet, the full
-    game's; none of those either, "Lines soon" (never a row of blank cells)."""
+    game's; none of those either, a row of "-" cells."""
     if sport.key == 'nhl':
         out = nhl_grid(sport, d, g, odds, root)
     elif sport.doc.get('sportType') == 'baseball':
@@ -745,7 +745,13 @@ def markets_html(sport, d, g, odds=False, root=''):
         out = spread_rows(sport, d, g, odds, root, spread_head='RL' if sport.key in sports.BASEBALL_WORDS else 'Spread')
     if out or g.get('state') == 'final':
         return out
-    return game_rows(sport, d, g, odds, root) or '<p class="sl-soon">Lines soon</p>'
+    if sport.key in sports.GAME_ONLY:
+        return out
+    # no line at all: the full game's row of "-" cells (Chris, Dec 7: no "Lines soon")
+    head = {'nhl': 'PL', 'mlb': 'RL', 'ncaabase': 'RL'}.get(sport.key, 'Spread')
+    return game_rows(sport, d, g, odds, root) or (
+        f'<div class="sl-mk"><span></span><span class="sl-ch">{mk_h(head)}</span><span class="sl-ch">{mk_h("O/U")}</span>'
+        f'<span class="sl-ch">{mk_h("ML")}</span><span class="sl-rh">{mk_h("GAME")}</span>{dash()}{dash()}{dash()}</div>')
 
 
 def when_txt(sport, d, g, today, now, full=False, dated=False):

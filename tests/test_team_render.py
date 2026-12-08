@@ -133,7 +133,7 @@ class GameLogScoreMlTest(TeamPageTest):
 
 @unittest.skipUnless(shutil.which('node'), 'node is not installed')
 class UpcomingTest(unittest.TestCase):
-    """Game Log's Upcoming (Chris, Dec 7): games still to play, the rematch, 'Lines soon'."""
+    """Game Log's Upcoming (Chris, Dec 7): games still to play, the rematch, "-" cells with no line."""
 
     def test_upcoming_toggle_rematch_and_lines_soon(self):
         res = {'1q': {'sc': [30, 20], 'su': 'W'}}
@@ -143,7 +143,7 @@ class UpcomingTest(unittest.TestCase):
         self.assertIn('data-v="upcoming"', html)
         self.assertIn('Upcoming (1)', html)
         self.assertIn('2nd meeting', html)          # the earlier meeting this season
-        self.assertIn('Lines soon', html)           # no odds file for the day
+        self.assertNotIn('Lines soon', html)        # no odds file for the day: "-" cells
         self.assertIn('data-mx-pane="tlv:results"', html)
 
     def test_no_upcoming_no_toggle(self):
