@@ -9761,6 +9761,52 @@
    "tier": "B",
    "units": 0.4
   },
+  "ncaab|401926870|1h|ml|home": {
+   "against": 0,
+   "agree": 4,
+   "align": "Aligned",
+   "away": "milwaukee-panthers",
+   "date": "2026-12-08",
+   "evidence": [
+    "E4",
+    "E1",
+    "E1",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401926870",
+   "home": "south-dakota-state-jackrabbits",
+   "id": "ncaab|401926870|1h|ml|home",
+   "line": null,
+   "lines": [
+    "MILW 1H ml, 6 straight L",
+    "MILW 1H ml, leans L 8 of 10",
+    "SDST 1H ml, leans W 6 of 10"
+   ],
+   "mkt": "ml",
+   "net": 5,
+   "other": null,
+   "pick": "SDST 1H ML",
+   "posted": "2026-12-08T14:37Z",
+   "price": -180,
+   "says": [
+    "MILW has lost 6 straight 1st halfs.",
+    "MILW has lost the 1st half in 8 of 10 this season.",
+    "SDST has won the 1st half in 6 of 10 this season.",
+    "Matchup: SDST usually wins the 1st half and MILW usually doesn't (Mismatch)."
+   ],
+   "seg": "1h",
+   "sel": "home",
+   "sport": "ncaab",
+   "start": "2026-12-09T01:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider"
+   ],
+   "tier": "B"
+  },
   "ncaab|401926870|game|ml|home": {
    "against": 0,
    "agree": 5,

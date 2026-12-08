@@ -24,7 +24,15 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   (sport.js spMount / phaseGames: Teams index, Stats), the team pages' Season
   Markets rows and Game Log pills (team_render.js). ESPN's super regionals and
   College World Series (season types 4, 5 and the finals' 6) are postseason (fetch_sport_games).
-  Seasons kept: 2026 and 2025 only (sport_build.KEEP_ARCHIVES_BY; 2024 has no odds).
+  Seasons shown (Chris, Dec 8): 2026 on (sport_build.FIRST_SEASON; 2025's data stays
+  in data_seed, hidden). The innings aren't fetched (fetch_sport_games.need_ls: the
+  full game only). The conference tournaments are postseason (ESPN files them as
+  regular season), and Postseason gets round pills: All · Conf Tournaments ·
+  Regionals · Super Regionals · CWS (sports.POST_ROUNDS / post_round from the note,
+  data.json postRounds, sport.js spRounds). Conference pages: the Power 4
+  (conferences.LAUNCH['ncaabase']), their tournament from this season's data once
+  the season is over (past_seasons done=True); Leaders and tallies in baseball's
+  words and order (lead_cols: Moneyline · Over/Under · Run Line).
 - Odds fallback (Chris, Dec 7): a game still to play with no line in its
   first segment shows its full-game odds under a GAME chip (Odds, Slate,
   Matchups cards); no line at all: "-" in every cell (Chris, Dec 7). A
