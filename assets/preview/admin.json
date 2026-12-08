@@ -71,16 +71,6 @@
     "published": null,
     "week": null,
     "written": "2026-12-02T13:15Z"
-   },
-   {
-    "date": "2026-12-01",
-    "headline": "Dallas Stars at Seattle Kraken: One Team Blanked Early 77% (20-6)",
-    "live": false,
-    "page": "ops-n2viaz/preview/all-2026-12-01/",
-    "path": "content/drafts/all-preview-2026-12-01.md",
-    "published": null,
-    "week": null,
-    "written": "2026-12-01T13:19Z"
    }
   ],
   "nba": [
@@ -143,16 +133,6 @@
     "published": null,
     "week": null,
     "written": "2026-12-02T13:13Z"
-   },
-   {
-    "date": "2026-12-01",
-    "headline": "Toronto Raptors at Houston Rockets: Rockets Won 15 of 21 First Halves",
-    "live": false,
-    "page": "ops-n2viaz/preview/nba-2026-12-01/",
-    "path": "content/drafts/nba-preview-2026-12-01.md",
-    "published": null,
-    "week": null,
-    "written": "2026-12-01T13:14Z"
    }
   ],
   "ncaab": [
@@ -215,16 +195,6 @@
     "published": null,
     "week": null,
     "written": "2026-12-02T13:15Z"
-   },
-   {
-    "date": "2026-12-01",
-    "headline": "Home Dog North Carolina Fits a 56% First-Half Over Trend",
-    "live": false,
-    "page": "ops-n2viaz/preview/ncaab-2026-12-01/",
-    "path": "content/drafts/ncaab-preview-2026-12-01.md",
-    "published": null,
-    "week": null,
-    "written": "2026-12-01T13:17Z"
    }
   ],
   "ncaaf": [
@@ -351,16 +321,6 @@
     "published": null,
     "week": null,
     "written": "2026-12-02T13:14Z"
-   },
-   {
-    "date": "2026-12-01",
-    "headline": "Dallas Stars Have Gone BTTS No 77% (20-6) in First Periods",
-    "live": false,
-    "page": "ops-n2viaz/preview/nhl-2026-12-01/",
-    "path": "content/drafts/nhl-preview-2026-12-01.md",
-    "published": null,
-    "week": null,
-    "written": "2026-12-01T13:15Z"
    }
   ]
  }
