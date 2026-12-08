@@ -107,6 +107,7 @@
     return ctx.D.teams[slug] ? ctx.root + ctx.slug + '/teams/' + (ctx.sport === 'nhl' ? slug.toLowerCase() : slug) + '/' : null;
   }
   function badge(ctx, slug, size) {
+    if (slug === 'tbd') return '';   // an opponent still to be decided: the name "TBD" alone
     var t = team(ctx, slug), R = ctx.root;
     size = size || 26;
     var st = ' style="width:' + size + 'px;height:' + size + 'px"';
