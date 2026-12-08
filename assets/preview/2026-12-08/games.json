@@ -124,7 +124,7 @@
    },
    {
     "label": "NCAAB · Denver at Kansas City · 6:30 PM ET",
-    "trends": 7,
+    "trends": 6,
     "value": "ncaab:401921012"
    },
    {
@@ -159,7 +159,7 @@
    },
    {
     "label": "NBA · Boston Celtics at Atlanta Hawks · 7:00 PM ET",
-    "trends": 18,
+    "trends": 17,
     "value": "nba:401937079"
    },
    {
@@ -184,7 +184,7 @@
    },
    {
     "label": "NCAAB · Evansville at Ball State · 7:00 PM ET",
-    "trends": 6,
+    "trends": 5,
     "value": "ncaab:401927371"
    },
    {
@@ -264,7 +264,7 @@
    },
    {
     "label": "NHL · Colorado Avalanche at St. Louis Blues · 8:00 PM ET",
-    "trends": 12,
+    "trends": 8,
     "value": "nhl:2026020491"
    },
    {
@@ -329,7 +329,7 @@
    },
    {
     "label": "NCAAB · North Dakota State at Idaho · 9:00 PM ET",
-    "trends": 4,
+    "trends": 6,
     "value": "ncaab:401922265"
    },
    {
@@ -344,7 +344,7 @@
    },
    {
     "label": "NCAAB · Purdue at Wisconsin · 9:00 PM ET",
-    "trends": 6,
+    "trends": 5,
     "value": "ncaab:401921885"
    },
    {
@@ -389,7 +389,7 @@
    }
   ],
   "lead": "nhl:2026020494",
-  "motd": "nba:401937079"
+  "motd": "nba:401937080"
  },
  "nba": {
   "codes": [
@@ -401,7 +401,7 @@
   "games": [
    {
     "label": "Boston Celtics at Atlanta Hawks · 7:00 PM ET",
-    "trends": 18,
+    "trends": 17,
     "value": "nba:401937079"
    },
    {
@@ -411,7 +411,7 @@
    }
   ],
   "lead": "nba:401937079",
-  "motd": "nba:401937079"
+  "motd": "nba:401937080"
  },
  "ncaab": {
   "codes": [
@@ -515,7 +515,7 @@
    },
    {
     "label": "Denver at Kansas City · 6:30 PM ET",
-    "trends": 7,
+    "trends": 6,
     "value": "ncaab:401921012"
    },
    {
@@ -545,7 +545,7 @@
    },
    {
     "label": "Evansville at Ball State · 7:00 PM ET",
-    "trends": 6,
+    "trends": 5,
     "value": "ncaab:401927371"
    },
    {
@@ -670,7 +670,7 @@
    },
    {
     "label": "North Dakota State at Idaho · 9:00 PM ET",
-    "trends": 4,
+    "trends": 6,
     "value": "ncaab:401922265"
    },
    {
@@ -685,7 +685,7 @@
    },
    {
     "label": "Purdue at Wisconsin · 9:00 PM ET",
-    "trends": 6,
+    "trends": 5,
     "value": "ncaab:401921885"
    },
    {
@@ -908,7 +908,7 @@
    },
    {
     "label": "Colorado Avalanche at St. Louis Blues · 8:00 PM ET",
-    "trends": 12,
+    "trends": 8,
     "value": "nhl:2026020491"
    },
    {

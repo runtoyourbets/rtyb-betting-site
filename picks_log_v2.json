@@ -8741,6 +8741,47 @@
    "tier": "B",
    "units": -1.0
   },
+  "ncaab|401923318|1h|ats|home": {
+   "against": 0,
+   "agree": 2,
+   "align": "Aligned",
+   "away": "ualbany-great-danes",
+   "date": "2026-12-08",
+   "evidence": [
+    "E1",
+    "E4"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401923318",
+   "home": "cornell-big-red",
+   "id": "ncaab|401923318|1h|ats|home",
+   "line": -6.5,
+   "lines": [
+    "CORN 1H ats, season badge 75% (6-2) +3.60u",
+    "CORN 1H ats, 5 straight W"
+   ],
+   "mkt": "ats",
+   "net": 4,
+   "other": null,
+   "pick": "CORN 1H Spread -6.5",
+   "posted": "2026-12-08T21:17Z",
+   "price": -110,
+   "says": [
+    "CORN has covered the 1st-half spread in 6 of 8 this season (75%).",
+    "CORN has covered 5 straight 1st-half spreads."
+   ],
+   "seg": "1h",
+   "sel": "home",
+   "sport": "ncaab",
+   "start": "2026-12-09T00:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider"
+   ],
+   "tier": "B"
+  },
   "ncaab|401923318|game|ats|home": {
    "against": 0,
    "agree": 4,
