@@ -71,7 +71,6 @@ jobs:
       - name: Missing games, 2026 and 2025
         run: |
           python3 scripts/fetch_sport_games.py gaps ncaabase 2026
-          python3 scripts/fetch_sport_games.py gaps ncaabase 2025
           python3 scripts/fetch_sport_games.py lines ncaabase 20000
           python3 scripts/fetch_sport_games.py coverage
       - name: Commit

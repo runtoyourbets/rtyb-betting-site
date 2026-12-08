@@ -33,6 +33,11 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   (conferences.LAUNCH['ncaabase']), their tournament from this season's data once
   the season is over (past_seasons done=True); Leaders and tallies in baseball's
   words and order (lead_cols: Moneyline · Over/Under · Run Line).
+  Every Division I team (Chris, Dec 8; scripts/ncaabase_teams.py, 309 teams, the
+  baseball conference from the tournament played in): the Power 4 are the default
+  everywhere a conference filter exists (sport.js p4Default: Teams index, Matchups,
+  Odds, Streaks; Power 4 · Other conferences in the dropdown) with a footnote
+  (p4Note); All conferences shows every team.
 - Odds fallback (Chris, Dec 7): a game still to play with no line in its
   first segment shows its full-game odds under a GAME chip (Odds, Slate,
   Matchups cards); no line at all: "-" in every cell (Chris, Dec 7). A

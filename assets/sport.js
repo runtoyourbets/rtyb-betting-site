@@ -995,6 +995,10 @@
       out.push({ v: 'p4', label: 'Power 4', test: function(s) { return POWER4.test(conf(s)); } },
                { v: 'g5', label: 'Group of 5', test: function(s) { return !POWER4.test(conf(s)) && !/Independent/.test(conf(s)); } },
                { v: 'ind', label: 'Independents', test: function(s) { return /Independent/.test(conf(s)); } });
+    } else if (D.sport === 'ncaabase') {
+      // College Baseball (Chris, Dec 8): every Division I team, the Power 4 by default (P4_DEFAULT)
+      out.push({ v: 'p4', label: 'Power 4', test: function(s) { return POWER4.test(conf(s)); } },
+               { v: 'other', label: 'Other conferences', test: function(s) { return !POWER4.test(conf(s)); } });
     } else if (D.sport === 'ncaab') {
       out.push({ v: 'power', label: 'Power conferences', test: function(s) { return POWER_HOOPS.test(conf(s)); } },
                { v: 'mid', label: 'Mid-majors', test: function(s) { return !POWER_HOOPS.test(conf(s)); } });
@@ -1012,6 +1016,11 @@
   // Nov 26: college only): '' = every game / team; a game shows when either
   // team is in the group. Remembered per sport in this browser.
   var CONF = null;
+  // College Baseball opens on the Power 4 (Chris, Dec 8: books post few lines elsewhere), with a footnote
+  function p4Default() { return D && D.sport === 'ncaabase' ? 'p4' : ''; }
+  function p4Note(v) {
+    return p4Default() && v === 'p4' ? '<p class="tl-note p4-note">Showing the Power 4: SEC, ACC, Big 12 and Big Ten. Sportsbooks post few lines for other conferences; pick All conferences for every Division I team.</p>' : '';
+  }
   function confOn() { return tlCollege() && !!(D && D.teams); }
   // a conference page's More links: ?conf=big-ten (conferences.py conf_slug's rule)
   function confSlug(name) {
@@ -1020,8 +1029,8 @@
   }
   function confCur() {
     if (CONF === null) {
-      CONF = '';
-      try { CONF = localStorage.getItem('rtyb-conf-' + D.sport) || ''; } catch (e) {}
+      CONF = p4Default();
+      try { var saved = localStorage.getItem('rtyb-conf-' + D.sport); if (saved !== null) CONF = saved; } catch (e) {}
       var want = new URLSearchParams(location.search).get('conf');
       if (want && confOn()) {
         var hit = tlGroups().filter(function(o) { return o.v.indexOf('c:') === 0 && confSlug(o.v.slice(2)) === want; })[0];
@@ -1036,7 +1045,7 @@
     var cur = confCur();
     return '<select class="conf-select' + (extra || '') + '" data-conf aria-label="Conference">' + tlGroups().map(function(o) {
       return '<option value="' + esc(o.v) + '"' + (o.v === cur ? ' selected' : '') + '>' + esc(o.label) + '</option>';
-    }).join('') + '</select>';
+    }).join('') + '</select>' + p4Note(cur);
   }
   function confTeam(t) {
     if (!confOn() || !confCur()) return true;
@@ -1178,6 +1187,7 @@
     });
     var anyPlaying = Object.keys(playing).some(function(s) { return D.teams[s]; });
     var groups = tlGroups(), college = tlCollege(), nTeams = Object.keys(D.teams).length;
+    if (tl.grp === '' && !tl.grpSet) { tl.grp = p4Default(); tl.grpSet = true; }
     if (!groups.some(function(x) { return x.v === tl.grp; })) tl.grp = '';
     var segs = tlSegs();
     if (!tl.seg) tl.seg = periodFamily() ? 'first' : getSeg();
@@ -1241,6 +1251,7 @@
         (groups.length > 1 && !CFP ? '<select class="tm-filter" id="tlGroup" aria-label="Filter teams">' + groups.map(function(x) {
           return '<option value="' + esc(x.v) + '"' + (x.v === tl.grp ? ' selected' : '') + '>' + esc(x.label) + '</option>'; }).join('') + '</select>' : '') +
         (college && !CFP ? '<input class="search-box" id="tlSearch" type="search" placeholder="Search ' + nTeams + ' teams" aria-label="Search teams" value="' + esc(tl.q) + '">' : '') + '</div>' +
+        (CFP ? '' : p4Note(tl.grp)) +
         '<div class="tl-layout"><div class="tl-main">' +
         '<div class="st-card tl-card tl-desk"><table id="leagueTable" class="tl-table"><thead><tr>' +
         th('name', 'Team') + th('pct', esc(tlHead(p)).replace(/ (\([^)]*\))$/, '<span class="tl-th2">$1</span>')) + th('l10', 'Last 10') + th('streak', 'Streak') + th('units', 'Units') +

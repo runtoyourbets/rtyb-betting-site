@@ -402,7 +402,7 @@ def team_gaps(sport, season):
         tid, st = job
         return fetch_json(f'https://site.api.espn.com/apis/site/v2/sports/{path}/teams/{tid}/schedule?season={season}&seasontype={st}')
     with ThreadPoolExecutor(max_workers=6) as pool:
-        results = list(pool.map(sched, [(t, st) for t in teams for st in (2, 3)]))
+        results = list(pool.map(sched, [(t, st) for t in teams for st in ((2, 3, 4, 5, 6) if sport == 'ncaabase' else (2, 3))]))   # baseball: super regionals, CWS, its finals
     want = sorted({str(ev.get('id')) for data, _ in results for ev in (data or {}).get('events') or []
                    if ev.get('id') and str(ev.get('id')) not in have})
     print(f'{sport} {season}: {sum(1 for d, _ in results if d)} of {len(results)} team schedules, {len(want)} games not in the season file')
