@@ -306,8 +306,8 @@ def odds_block(sp, sport, members, name, slug, today, now, root):
 
 
 def streaks_block(sp, sport, members, name, slug, now_utc, root):
-    xs = [x for x in front.streaks({sport.key: sport}, now_utc, hub=True, need=front.IX_STREAK_MIN, skip_k=front.IX_STREAK_SKIP, lead=False)
-          if x['game'][x['side']] in members][:CARDS]
+    # the Streaks index's rule (front.streaks_ahead): the coming slate, then every market, then the games after it
+    xs = front.streaks_ahead(sport, now_utc, keep=lambda x: x['game'][x['side']] in members, n=CARDS)
     if not xs:
         return none_block('streaks', f'{name} Streaks', name, 'streaks', f'{root}{sports.section_path(sp, "streaks").lstrip("/")}', 'Streaks')
     body = f'<div class="sl-cards">{"".join(front.streak_ix_card(x, now_utc, root) for x in xs)}</div>'

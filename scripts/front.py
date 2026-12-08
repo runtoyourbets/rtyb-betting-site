@@ -1576,7 +1576,7 @@ def streak_next_day(sport, now_utc, hub=False):
     return []
 
 
-def streaks(S, now_utc, hub=False, nxt=False, need=None, skip_k=(), lead=True):
+def streaks(S, now_utc, hub=False, nxt=False, need=None, skip_k=(), lead=True, games_of=None):
     """[{sport, game, day, side, m, k, st, rate}]: every team on the
     displayed day with a current run of STREAK_MIN+ (football 4+), its
     longest only; longest first, then the earlier start, then the higher
@@ -1590,7 +1590,7 @@ def streaks(S, now_utc, hub=False, nxt=False, need=None, skip_k=(), lead=True):
     skip = preview_lead_teams(next(iter(S)) if hub and S else 'all', now_utc) if lead else set()
     need_in = need
     out = []
-    pick = {k: [(d, g) for d, g in (streak_next_day if nxt else streak_day)(sp, now_utc, hub) if hub or game_lined(sp, g)] for k, sp in S.items()}
+    pick = games_of or {k: [(d, g) for d, g in (streak_next_day if nxt else streak_day)(sp, now_utc, hub) if hub or game_lined(sp, g)] for k, sp in S.items()}
     if nxt and not (hub and next(iter(S.values())).weekly):
         first = min((gs[0][0] for gs in pick.values() if gs), default=None)
         pick = {k: [(d, g) for d, g in gs if d == first] for k, gs in pick.items()}
@@ -2040,13 +2040,47 @@ def picks_row(S, now_utc, root='', hub=False):
     return out
 
 
+AHEAD_DAYS = 60   # how far ahead the cards look when the coming slate has no streak
+
+
+def streaks_ahead(sport, now_utc, keep=lambda x: True, n=INDEX_CARDS):
+    """The Streaks index cards (Chris, Dec 7): the coming slate's runs of IX_STREAK_MIN+ in
+    the first segments; none there, every market (2nd half and later periods too); still
+    none, the games after it, day by day (football: week by week), every market, until n
+    cards are found or AHEAD_DAYS run out. keep: a filter (a conference's teams)."""
+    xs = [x for x in streaks({sport.key: sport}, now_utc, hub=True, need=IX_STREAK_MIN, skip_k=IX_STREAK_SKIP, lead=False) if keep(x)]
+    if not xs:
+        xs = [x for x in streaks({sport.key: sport}, now_utc, hub=True, need=IX_STREAK_MIN, lead=False) if keep(x)]
+    if len(xs) >= n:
+        return xs[:n]
+    # fewer than n on the coming slate: the next games fill in
+    out, seen = list(xs), {x['game'][x['side']] for x in xs}
+    shown = {str(x['game'].get('id')) for x in xs}
+    today = now_utc.astimezone(ET).date()
+    last = (today + timedelta(days=AHEAD_DAYS)).isoformat()
+    gone = ('postponed', 'canceled', 'final', 'post', 'in')
+    future = [(d, g) for d, g in sport.all_games() if today.isoformat() <= d <= last and g.get('state') not in gone and not started(g, now_utc)]
+    groups = {}
+    for d, g in future:
+        groups.setdefault(g.get('wk') if sport.weekly and g.get('wk') else d, []).append((d, g))
+    for key in sorted(groups, key=lambda k: min(d for d, _ in groups[k])):
+        for x in streaks({sport.key: sport}, now_utc, hub=True, need=IX_STREAK_MIN, lead=False, games_of={sport.key: groups[key]}):
+            team = x['game'][x['side']]
+            if keep(x) and team not in seen and str(x['game'].get('id')) not in shown:   # a team's next game only
+                seen.add(team)
+                out.append(x)
+        if len(out) >= n:
+            break
+    return out[:n]
+
+
 def streaks_index_body(S, now_utc, h1, root='../'):
     day = index_day(now_utc)
     out = ''
     for sport in S.values():
-        xs = streaks({sport.key: sport}, now_utc, hub=True, need=IX_STREAK_MIN, skip_k=IX_STREAK_SKIP, lead=False)[:INDEX_CARDS]
+        xs = streaks_ahead(sport, now_utc)
         inner = (f'<div class="sl-cards">{"".join(streak_ix_card(x, now_utc, root) for x in xs)}</div>' if xs
-                 else f'<p class="fr-empty">No {esc(sport.label)} streaks of {IX_STREAK_MIN} or more coming up.</p>')
+                 else f'<p class="fr-empty">No {esc(sport.label)} streaks available at this time.</p>')
         wk = week_label([(x['day'], x['game']) for x in xs]) if sport.weekly else ''
         out += index_section(sport, inner, f'{root}{sports.section_path(sport.sp, "streaks").lstrip("/")}', f'More {esc(sport.label)} Streaks', wk)
     return (f'<div class="ix" id="ix-top"><div class="ix-head"><h1>{esc(h1)}</h1><span class="sl-date">{esc(day_label(day))}</span>{ix_sub("streaks")}</div>'

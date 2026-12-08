@@ -120,6 +120,12 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   every college team page (a chip next to the team picker, above Last Game:
   logo, name, conference W-L; a conference without a page shows its name
   only), plus the picker's conference heading.
+- Streaks index (/streaks/) and the conference pages' Streaks (Chris, Dec 7,
+  front.streaks_ahead): the coming slate's runs of 3+ in the first segments;
+  none there, every market; fewer than 3, the next games fill in, day by day
+  (football: week by week, up to 60 days), every market, a team's next game
+  only. Empty: "No NCAAF streaks available at this time." A locked card keeps
+  the game's date ("Tue, Dec 22 · 5:00 PM ET", access_client.js whenLine).
 - Due Factor (Chris, Dec 7): market pills ATS · ML · O/U · BTTS... with a
   Home / Away · Fav / Dog pill beside ATS and ML; a Tie (NHL / MLB moneyline)
   or Push column when a row has one; Daily the last 5 game days (guest 1 open,

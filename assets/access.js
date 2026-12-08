@@ -237,7 +237,8 @@
       sport = SLUG_SPORT[slug] || (group && group.querySelector('.ix-sport') ? LONG[group.querySelector('.ix-sport').textContent.trim()] || group.querySelector('.ix-sport').textContent.trim() : '');
     }
     var codes = t.match(/\b([A-Z][A-Z0-9&]{1,4})\s*@\s*([A-Z][A-Z0-9&]{1,4})\b/);
-    var when = (t.match(/((?:Today|Tonight|Tomorrow|Mon|Tue|Wed|Thu|Fri|Sat|Sun)[^\n\d]{0,6})?\d{1,2}:\d{2}\s?[AP]M(?: ET)?/) || [''])[0].replace(/^[\s·]+|[\s·]+$/g, '');
+    // "Tue, Dec 22 · 5:00 PM ET" keeps its date (a game days or weeks out, Chris, Dec 7)
+    var when = (t.match(/((?:Today|Tonight|Tomorrow|Mon|Tue|Wed|Thu|Fri|Sat|Sun)(?:, [A-Z][a-z]{2} \d{1,2})?[^\n\d]{0,6})?\d{1,2}:\d{2}\s?[AP]M(?: ET)?/) || [''])[0].replace(/^[\s·]+|[\s·]+$/g, '');
     if (!when && /\bFINAL\b/.test(t)) when = 'Final';
     return (el.__acc = { sport: sport || '', logos: codes ? logoLine(codes[1], codes[2]) : '', plain: codes ? codes[1] + ' @ ' + codes[2] : (sport || ''), when: when, market: marketOf(el, t), team: trendTeam(el) });
   }
@@ -266,7 +267,8 @@
     w = String(w || '').trim();
     var t = (w.match(/\d{1,2}:\d{2}\s?[AP]M/) || [])[0];
     if (!t) return w;
-    var day = (w.match(/\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun)\b/) || [])[1] || dayOf(/Tomorrow/.test(w) ? 1 : 0);
+    var dated = w.match(/\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun), ([A-Z][a-z]{2} \d{1,2})\b/);
+    var day = dated ? dated[1] + ', ' + dated[2] : (w.match(/\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun)\b/) || [])[1] || dayOf(/Tomorrow/.test(w) ? 1 : 0);
     return day + ' · ' + t.replace(/\s?([AP]M)/, ' $1') + ' ET';
   }
   // the market chip: the segment and the bet type in words ("1H SPREAD", "TOTAL", "MONEYLINE")
