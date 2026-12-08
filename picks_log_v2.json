@@ -12628,6 +12628,47 @@
    ],
    "tier": "A"
   },
+  "nfl|401873112|1h|ats|home": {
+   "against": 0,
+   "agree": 2,
+   "align": "Aligned",
+   "away": "den",
+   "date": "2026-12-13",
+   "evidence": [
+    "E1",
+    "E4"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401873112",
+   "home": "nyj",
+   "id": "nfl|401873112|1h|ats|home",
+   "line": 1.5,
+   "lines": [
+    "NYJ 1H ats, season badge 75% (9-3) +5.23u",
+    "NYJ 1H ats, 5 straight W"
+   ],
+   "mkt": "ats",
+   "net": 4,
+   "other": null,
+   "pick": "NYJ 1H Spread +1.5",
+   "posted": "2026-12-08T15:25Z",
+   "price": -110,
+   "says": [
+    "NYJ has covered the 1st-half spread in 9 of 12 this season (75%).",
+    "NYJ has covered 5 straight 1st-half spreads."
+   ],
+   "seg": "1h",
+   "sel": "home",
+   "sport": "nfl",
+   "start": "2026-12-13T18:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Rider"
+   ],
+   "tier": "B"
+  },
   "nfl|401873113|1h|total|lo": {
    "against": 2,
    "agree": 4,
