@@ -4581,18 +4581,25 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-08T00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Rider"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.9091
   },
   "ncaab|401906810|1h|ats|away": {
    "against": 0,
    "agree": 4,
    "align": "Aligned",
    "away": "alabama-state-hornets",
+   "close": {
+    "line": 14.5,
+    "price": -120
+   },
+   "clv": 0.0455,
+   "clv_line": 0.0,
    "date": "2026-12-07",
    "evidence": [
     "E1",
@@ -6659,12 +6666,13 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-08T00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Rider"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.8475
   },
   "ncaab|401920696|game|ats|away": {
    "against": 2,
@@ -6871,12 +6879,13 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-08T00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Rider"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.9091
   },
   "ncaab|401920851|game|total|hi": {
    "against": 0,
@@ -16648,6 +16657,11 @@
    "agree": 4,
    "align": "Split",
    "away": "WSH",
+   "close": {
+    "line": null,
+    "price": -195
+   },
+   "clv": 0.0119,
    "date": "2026-12-07",
    "evidence": [
     "E1",
@@ -16696,6 +16710,12 @@
    "agree": 8,
    "align": "Aligned",
    "away": "WSH",
+   "close": {
+    "line": 1.5,
+    "price": -165
+   },
+   "clv": -0.0215,
+   "clv_line": 0.0,
    "date": "2026-12-07",
    "evidence": [
     "E1",
@@ -16752,6 +16772,11 @@
    "agree": 4,
    "align": "Aligned",
    "away": "WSH",
+   "close": {
+    "line": null,
+    "price": -280
+   },
+   "clv": 0.0226,
    "date": "2026-12-07",
    "evidence": [
     "E1",
