@@ -1159,7 +1159,13 @@
   // season, else All.
   var CFP = app && app.getAttribute('data-conf') || '', CF_NAME = app && app.getAttribute('data-conf-name') || '', CF_MIN = 1, CF_SCOPE = null;   // Leaders: whoever leads now (Chris, Dec 7)
   function cfIn(s) { return !!D.teams[s] && D.teams[s].conference === CFP; }
-  function cfConfGame(g) { return cfIn(g.away) && cfIn(g.home) && !g.post && !/(Tournament|Championship) - /.test(g.note || ''); }
+  // Conference: regular-season games between two of its teams; with Postseason picked (College
+  // Baseball, Chris Dec 8) its postseason games between two of its teams (the conference tournament)
+  function cfConfGame(g) {
+    if (!cfIn(g.away) || !cfIn(g.home)) return false;
+    if (SP.phase === 'post') return !!g.post;
+    return !g.post && !/(Tournament|Championship) - /.test(g.note || '');
+  }
   function cfScopeTest(g) { return CF_SCOPE === 'conf' ? cfConfGame(g) : CF_SCOPE === 'non' ? !cfConfGame(g) : true; }
   function cfScopeBar() {
     var box = document.getElementById('cfScope');
@@ -6343,7 +6349,7 @@
       }).join('') + '</div>' : '') +
       // the postseason rounds (Chris, Dec 8: All · Conf Tournaments · Regionals · Super Regionals · CWS),
       // the ones this season has (data.json postRounds, sports.POST_ROUNDS)
-      (phaseOn() && SP.phase === 'post' && spRounds().length ? '<div class="seg-toggle tp-seasonbar" role="group" aria-label="Postseason round">' +
+      (phaseOn() && SP.phase === 'post' && spRounds().length ? '<div class="seg-toggle tp-seasonbar tp-rounds" role="group" aria-label="Postseason round">' +
         [['all', 'All']].concat(spRounds()).map(function(o) {
         return '<button class="seg-btn" data-sp-rnd="' + o[0] + '" aria-pressed="' + ((SP.rnd || 'all') === o[0]) + '">' + esc(o[1]) + '</button>';
       }).join('') + '</div>' : '');

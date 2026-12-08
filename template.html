@@ -3359,6 +3359,10 @@ __THEME_HEAD__
   .tp-final { margin: 0; flex-basis: 100%; order: 2; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: var(--ls-label); color: var(--text-muted); }
   .tp-seasonbar { margin: 0 0 16px; }
   #spBar:has(> .tp-seasonbar + .tp-seasonbar) { display: flex; flex-wrap: wrap; column-gap: 12px; }   /* the seasons, then All Games · Regular Season · Postseason (College Baseball) */
+  /* the postseason rounds (All · Conf Tournaments · Regionals...): their own line under Postseason (Chris, Dec 8) */
+  #spBar > .tp-rounds { flex-basis: 100%; }
+  #spPhase > .tp-seasonbar { display: flex; flex-wrap: wrap; width: fit-content; }
+  .tp-seasonbar.tp-rounds { margin-top: -8px; }
   /* the season pills under each team page section's header (Dec 7) */
   .tp-seasons { margin: 0 0 8px; }
   .tp-seasons + [data-tps-body] > .mx-pillbar, [data-tps-body] > .mx-pillbar { margin-top: 0; }
