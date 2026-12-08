@@ -3986,14 +3986,15 @@
    "sel": "lo",
    "sport": "nba",
    "start": "2026-12-08T00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Under",
     "Rider",
     "Hot",
     "Home Cooking"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nba|401937103|1q|ml|away": {
    "against": 0,
@@ -4037,13 +4038,14 @@
    "sel": "away",
    "sport": "nba",
    "start": "2026-12-08T00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider",
     "Due"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.9091
   },
   "nba|401937103|1q|total|lo": {
    "against": 0,
@@ -4090,13 +4092,14 @@
    "sel": "lo",
    "sport": "nba",
    "start": "2026-12-08T00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Under",
     "Hot",
     "Home Cooking"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nba|401937104|1q|ats|away": {
    "against": 0,
@@ -16593,12 +16596,13 @@
    "sel": "tie",
    "sport": "nhl",
    "start": "2026-12-08T00:00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Plus",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nhl|2026020484|game|ml|away": {
    "against": 0,
@@ -16644,13 +16648,14 @@
    "sel": "away",
    "sport": "nhl",
    "start": "2026-12-08T00:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.7143
   },
   "nhl|2026020485|1p|ml|away": {
    "against": 1,

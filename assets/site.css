@@ -3344,6 +3344,7 @@
   .tph .seg-toggle { margin: 0; }   /* next to the heading: no right-aligned pills anywhere (Chris, Nov 30) */
   .tp-final { margin: 0; flex-basis: 100%; order: 2; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: var(--ls-label); color: var(--text-muted); }
   .tp-seasonbar { margin: 0 0 16px; }
+  #spBar:has(> .tp-seasonbar + .tp-seasonbar) { display: flex; flex-wrap: wrap; column-gap: 12px; }   /* the seasons, then All Games · Regular Season · Postseason (College Baseball) */
   /* the season pills under each team page section's header (Dec 7) */
   .tp-seasons { margin: 0 0 8px; }
   .tp-seasons + [data-tps-body] > .mx-pillbar, [data-tps-body] > .mx-pillbar { margin-top: 0; }
