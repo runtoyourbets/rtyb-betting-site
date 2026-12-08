@@ -16547,13 +16547,14 @@
    "sel": "away",
    "sport": "nhl",
    "start": "2026-12-08T00:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Plus",
     "Rider",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.5
   },
   "nhl|2026020484|1p|ml3|tie": {
    "against": 0,
