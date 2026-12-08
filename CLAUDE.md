@@ -19,6 +19,11 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   Total · Run Line in that order everywhere (FAMILY_MARKETS['ncaabase'], cards,
   pills, Awards, Due Factor ML · O/U · RL); no team totals (the Odds API has none
   for college baseball).
+  Regular Season / Postseason (Chris, Dec 7): All Games · Regular Season ·
+  Postseason pills after the season pills on every page with the season bar
+  (sport.js spMount / phaseGames: Teams index, Stats), the team pages' Season
+  Markets rows and Game Log pills (team_render.js). ESPN's super regionals and
+  College World Series (season types 4 and 5) are postseason (fetch_sport_games).
 - Odds fallback (Chris, Dec 7): a game still to play with no line in its
   first segment shows its full-game odds under a GAME chip (Odds, Slate,
   Matchups cards); no line at all: "-" in every cell (Chris, Dec 7). A

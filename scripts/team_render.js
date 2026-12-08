@@ -242,22 +242,28 @@
     var cols = [];
     ks.forEach(function(k) { mkts(ctx, k).forEach(function(m) { if (cols.indexOf(m) === -1) cols.push(m); }); });
     if (cols.indexOf('tt') !== -1) cols = cols.filter(function(m) { return m !== 'tt'; }).concat(['tt']);   // TT last
+    // the rows: one per segment; College Baseball (Chris, Dec 7) All Games · Regular Season · Postseason
+    var rowSpec = ks.map(function(k) { return { k: k, name: SEG_NAME[k], gs: gs }; });
+    if (ctx.sport === 'ncaabase') {
+      var post = gs.filter(function(g) { return g.post; });
+      rowSpec = [{ k: 'game', name: 'All Games', gs: gs }, { k: 'game', name: 'Regular Season', gs: gs.filter(function(g) { return !g.post; }) }]
+        .concat(post.length ? [{ k: 'game', name: 'Postseason', gs: post }] : []);
+    }
     var body = ['all', 'home', 'away'].map(function(side, si) {
       // a column's name from the first segment that has the market (NHL: Game's Puck Line)
       function kOf(m) { return ks.filter(function(k) { return mkts(ctx, k).indexOf(m) !== -1; })[0]; }
-      var head = '<tr><th scope="col">Segment</th>' + cols.map(function(m) { return '<th scope="col">' + esc(colHead(ctx, kOf(m), m)) + '</th>'; }).join('') + '</tr>';
-      var rows = ks.map(function(k) {
-        return '<tr><th scope="row" class="tp2-rs">' + esc(SEG_NAME[k]) + '</th>' + cols.map(function(m) {
+      var head = '<tr><th scope="col">' + (ctx.sport === 'ncaabase' ? 'Games' : 'Segment') + '</th>' + cols.map(function(m) { return '<th scope="col">' + esc(colHead(ctx, kOf(m), m)) + '</th>'; }).join('') + '</tr>';
+      var rows = rowSpec.map(function(r) {
+        var k = r.k;
+        return '<tr><th scope="row" class="tp2-rs">' + esc(r.name) + '</th>' + cols.map(function(m) {
           if (mkts(ctx, k).indexOf(m) === -1) return '<td></td>';
-          var a = agg(ctx, gs, slug, k, m, side);
-          var rk = side === 'all' && !tf.last && a.gp >= minN(ctx) ? I.leagueRank(ctx, slug, k, m) : null;
-          return '<td>' + cellHtml(ctx, a, m, k) + '</td>';   // no Top 5 chip in the cells (Chris, Dec 7)
+          return '<td>' + cellHtml(ctx, agg(ctx, r.gs, slug, k, m, side), m, k) + '</td>';   // no Top 5 chip in the cells (Chris, Dec 7)
         }).join('') + '</tr>';
       }).join('');
       // phones: one market at a time (the market pills), a line per segment
       var phone = cols.map(function(m, mi) {
-        return pane('tsmk', m, mi === 0, ks.filter(function(k) { return mkts(ctx, k).indexOf(m) !== -1; }).map(function(k) {
-          return '<div class="mx-prow"><span class="mx-pname">' + esc(SEG_NAME[k]) + '</span>' + cellHtml(ctx, agg(ctx, gs, slug, k, m, side), m, k) + '</div>';
+        return pane('tsmk', m, mi === 0, rowSpec.filter(function(r) { return mkts(ctx, r.k).indexOf(m) !== -1; }).map(function(r) {
+          return '<div class="mx-prow"><span class="mx-pname">' + esc(r.name) + '</span>' + cellHtml(ctx, agg(ctx, r.gs, slug, r.k, m, side), m, r.k) + '</div>';
         }).join(''));
       }).join('');
       return pane('tsm', side, si === 0, '<table class="mx-tbl tp2-mk"><thead>' + head + '</thead><tbody>' + rows + '</tbody></table><div class="mx-spots-p">' + phone + '</div>');
@@ -471,16 +477,22 @@
   function gameLog(ctx, slug) {
     var tf = finalsOf(ctx, slug), list = tf.list.slice().reverse(), ks = segs(ctx), up = upcomingOf(ctx, slug);
     if (!list.length && !up.length) return '';
-    var res = list.length ? ks.map(function(k, ki) { return pane('tlg', k, ki === 0, I.logTable(ctx, list, slug, k, LOG_FIRST, 'tp2-more')); }).join('') +
+    // College Baseball (Chris, Dec 7): All Games · Regular Season · Postseason in place of the segments
+    var phases = ctx.sport === 'ncaabase' ? [['all', 'All Games', list], ['reg', 'Regular Season', list.filter(function(x) { return !x.g.post; })],
+      ['post', 'Postseason', list.filter(function(x) { return x.g.post; })]].filter(function(p) { return p[0] !== 'post' || p[2].length; }) : null;
+    var res = list.length ? (phases ? phases.map(function(p, pi) { return pane('tlg', p[0], pi === 0, I.logTable(ctx, p[2], slug, 'game', LOG_FIRST, 'tp2-more')); }).join('')
+      : ks.map(function(k, ki) { return pane('tlg', k, ki === 0, I.logTable(ctx, list, slug, k, LOG_FIRST, 'tp2-more')); }).join('')) +
       (list.length > LOG_FIRST ? '<button type="button" class="tr-more" data-mx-more="tp2-more" data-mx-step="' + LOG_MORE + '">More</button>' : '') +
       (tf.last ? '<p class="mx-sub">Last season (no game yet this season).</p>' : '') : '<p class="mx-none">No games played yet.</p>';
-    if (!up.length) return section('log', 'Game Log', '<div class="mx-card">' + res + '</div>', { pills: segPills(ctx, 'tlg', ks), nav: 'Game Log' });
-    var upc = ks.map(function(k, ki) { return pane('tlg', k, ki === 0, upTable(ctx, up, slug, k, LOG_FIRST, 'tp2-umore')); }).join('') +
+    var logPills = phases ? pills('tlg', phases.map(function(p) { return [p[0], p[1]]; }), 'all') : segPills(ctx, 'tlg', ks);
+    if (!up.length) return section('log', 'Game Log', '<div class="mx-card">' + res + '</div>', { pills: logPills, nav: 'Game Log' });
+    var upc = (phases ? phases.map(function(p, pi) { return pane('tlg', p[0], pi === 0, upTable(ctx, up, slug, 'game', LOG_FIRST, 'tp2-umore')); }).join('')
+      : ks.map(function(k, ki) { return pane('tlg', k, ki === 0, upTable(ctx, up, slug, k, LOG_FIRST, 'tp2-umore')); }).join('')) +
       (up.length > LOG_FIRST ? '<button type="button" class="tr-more" data-mx-more="tp2-umore" data-mx-step="' + LOG_MORE + '">More</button>' : '') +
       '<p class="mx-sub">The team&rsquo;s side at the best price once books post it. GAME: no ' + esc(ks.filter(function(k) { return k !== 'game' && k !== '2h'; }).map(function(k) { return SEG_NAME[k]; }).join(' or ') || 'segment') + ' line yet, so the full game&rsquo;s.</p>';
     var view = pills('tlv', [['results', 'Results'], ['upcoming', 'Upcoming (' + up.length + ')']], 'results');
     return section('log', 'Game Log', '<div class="mx-card">' + pane('tlv', 'results', true, res) + pane('tlv', 'upcoming', false, upc) + '</div>',
-      { pills: view + segPills(ctx, 'tlg', ks), nav: 'Game Log' });
+      { pills: view + logPills, nav: 'Game Log' });
   }
 
   // ------------------------------------------------------------ 7. SITUATIONAL RESULTS

@@ -6284,25 +6284,48 @@
   // once) and the page redraws from it; ranges are the whole season (and the
   // postseason), never This week / Last week.
   var SP = { which: 'this', cur: null, cache: {}, render: null };
+  // College Baseball (Chris, Dec 7): All · Regular Season · Postseason under the season
+  // pills on every results page that has them; the season's games filtered by g.post
+  function phaseOn() { return D.sport === 'ncaabase'; }
+  function phaseGames(games) {
+    if (!phaseOn() || !SP.phase || SP.phase === 'all') return games;
+    var want = SP.phase === 'post', out = {};
+    Object.keys(games || {}).forEach(function(d) {
+      var xs = games[d].filter(function(g) { return !!g.post === want; });
+      if (xs.length) out[d] = xs;
+    });
+    return out;
+  }
   function spMount(render) {
     var arch = tpArchives();
-    if (!arch.length || !app) return;
+    if ((!arch.length && !phaseOn()) || !app) return;
     SP.render = render;
     if (!SP.cur) SP.cur = D.games;
+    if (!SP.raw) SP.raw = D.games;
     var box = document.getElementById('spBar');
     // a conference page: the past seasons under the table (Chris, Dec 7)
     if (!box) { box = document.createElement('div'); box.id = 'spBar'; app.parentNode.insertBefore(box, CFP ? app.nextSibling : app); }
     var opts = [{ key: 'this', label: D.seasonLabel || 'This season' }].concat(arch);
-    box.innerHTML = '<div class="seg-toggle tp-seasonbar" role="group" aria-label="Season">' + opts.map(function(o) {
+    box.innerHTML = (arch.length ? '<div class="seg-toggle tp-seasonbar" role="group" aria-label="Season">' + opts.map(function(o) {
       return '<button class="seg-btn" data-sp-season="' + o.key + '" aria-pressed="' + (SP.which === o.key) + '">' + esc(o.label) + '</button>';
-    }).join('') + '</div>';
+    }).join('') + '</div>' : '') +
+      (phaseOn() ? '<div class="seg-toggle tp-seasonbar" role="group" aria-label="Regular season or postseason">' + [['all', 'All Games'], ['reg', 'Regular Season'], ['post', 'Postseason']].map(function(o) {
+        return '<button class="seg-btn" data-sp-phase="' + o[0] + '" aria-pressed="' + ((SP.phase || 'all') === o[0]) + '">' + o[1] + '</button>';
+      }).join('') + '</div>' : '');
     box.querySelectorAll('[data-sp-season]').forEach(function(b) { b.onclick = function() { spUse(b.getAttribute('data-sp-season')); }; });
+    box.querySelectorAll('[data-sp-phase]').forEach(function(b) { b.onclick = function() {
+      SP.phase = b.getAttribute('data-sp-phase');
+      D.games = phaseGames(SP.raw); GAME_DAY = {}; GAME_INDEX = null; SIT = null; TEAM_SEQ = {};
+      spMount(SP.render);
+      SP.render();
+    }; });
   }
   function spUse(which) {
     if (which === SP.which) return;
     function go(games) {
       SP.which = which;
-      D.games = games; GAME_DAY = {}; GAME_INDEX = null; SIT = null; TEAM_SEQ = {};
+      SP.raw = games;
+      D.games = phaseGames(games); GAME_DAY = {}; GAME_INDEX = null; SIT = null; TEAM_SEQ = {};
       tf.mode = 'all'; tf.wk = '';
       Object.keys(SS).forEach(function(id) { SS[id].tf = { mode: 'all', wk: '' }; });
       spMount(SP.render);
