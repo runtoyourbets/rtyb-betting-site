@@ -105,6 +105,7 @@ jobs:
         run: |
           python3 scripts/fetch_sport_games.py ncaabase 2026-05-27 2026-06-24
           python3 scripts/fetch_sport_games.py ncaabase 2025-05-27 2025-06-24
+          python3 scripts/fetch_sport_games.py ncaabase 2024-05-29 2024-06-26
           python3 scripts/fetch_sport_games.py lines ncaabase 20000
           python3 scripts/fetch_sport_games.py coverage
       - name: Commit
@@ -113,7 +114,7 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add data_seed
           git diff --cached --quiet && exit 0
-          git commit -q -m "College Baseball: the 2026 and 2025 postseason (regionals, super regionals, College World Series)"
+          git commit -q -m "College Baseball: the 2026, 2025 and 2024 postseason (regionals, super regionals, College World Series)"
           for i in 1 2 3 4 5; do
             git push -q && exit 0
             git pull -q --no-rebase -X theirs origin main --no-edit
