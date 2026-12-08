@@ -15,7 +15,10 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   segment is the full game, Moneyline · Run Line · Total, graded on the final;
   the run line is whatever the books post, -1.5, -2.5, -3.5...; no NRFI,
   YRFI or First 5 anywhere, no Combos page; baseball's words stay: Run Line,
-  runs, `sports.BASEBALL_WORDS`).
+  runs, `sports.BASEBALL_WORDS`). Tracked like MLB (Chris, Dec 7): Moneyline ·
+  Total · Run Line in that order everywhere (FAMILY_MARKETS['ncaabase'], cards,
+  pills, Awards, Due Factor ML · O/U · RL); no team totals (the Odds API has none
+  for college baseball).
 - Odds fallback (Chris, Dec 7): a game still to play with no line in its
   first segment shows its full-game odds under a GAME chip (Odds, Slate,
   Matchups cards); no line at all: "-" in every cell (Chris, Dec 7). A
@@ -66,6 +69,8 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   Games still to play always show on Matchups and Odds: the schedule is
   fetched through the end of the season (NFL through the Super Bowl), and
   lines fill in as books post them.
+- A team with no team page (outside the league) shows its full name on hover
+  (title on the span: sport.js / matchup_render.js teamLink, front.Sport.link).
 - Every team shows its logo (scripts/fetch_sport_logos.py also fetches the
   non-Division I opponents'). No logo: a small colored badge with the
   abbreviation.

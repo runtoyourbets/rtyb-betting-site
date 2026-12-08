@@ -81,7 +81,10 @@ def markets(sport):
     out = []
     for seg in sport.segments:
         tag = '' if key in sports.GAME_ONLY else seg['tag']
-        for m, word in (('ats', sports.ats_word(key) if key in sports.BASEBALL_WORDS else 'Spread'), ('total', 'Total'), ('ml', 'Moneyline')):
+        order = (('ats', sports.ats_word(key) if key in sports.BASEBALL_WORDS else 'Spread'), ('total', 'Total'), ('ml', 'Moneyline'))
+        if key == 'ncaabase':   # Moneyline · Total · Run Line (Chris, Dec 7)
+            order = (order[2], order[1], order[0])
+        for m, word in order:
             if m == 'ml' and not sports.has_ml(seg):
                 continue
             out.append((seg['key'], m, f'{tag} {word}'.strip(), f'{tag} {word}'.strip()))

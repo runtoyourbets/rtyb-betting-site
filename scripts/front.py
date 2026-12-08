@@ -178,7 +178,11 @@ class Sport:
     def link(self, slug, inner, root, cls='gm-team'):
         """inner linked to the team's page (a span when it has none)."""
         href = self.team_href(slug, root)
-        return f'<a class="{cls}" href="{esc(href)}">{inner}</a>' if href else f'<span class="{cls}">{inner}</span>'
+        if href:
+            return f'<a class="{cls}" href="{esc(href)}">{inner}</a>'
+        # no team page (outside the league): the school's name on hover (Chris, Dec 7)
+        name = self.team(slug).get('name') or (self.doc.get('otherTeams') or {}).get(slug) or slug
+        return f'<span class="{cls}" title="{esc(name)}">{inner}</span>'
 
     def team_href(self, slug, root):
         """The team's page, or None when it has none (non-league opponents)."""
@@ -662,12 +666,13 @@ def spread_rows(sport, d, g, odds, root, segs=None, spread_head='Spread'):
         if tot.get('line') is not None:
             c_tot = cell(esc(line_txt(tot['line'])), ('o' + price_txt(tot.get('over'))) if odds and tot.get('over') is not None else '',
                          book_html(sport, book_of(sport, og, k, 'total', 'over', tot.get('over'), tot['line']), root) if odds else '')
-        rows += f'<span class="sl-rh">{mk_h(s["tag"])}</span>{c_ats}{c_tot}{c_ml}'
+        ml_first = sport.key == 'ncaabase'   # College Baseball: ML · O/U · RL (Chris, Dec 7)
+        rows += f'<span class="sl-rh">{mk_h(s["tag"])}</span>' + (f'{c_ml}{c_tot}{c_ats}' if ml_first else f'{c_ats}{c_tot}{c_ml}')
     if not rows:
         return ''
     # the site's order and short heads: SPREAD · O/U · ML (Chris, Nov 28)
-    return (f'<div class="sl-mk"><span></span><span class="sl-ch">{mk_h(spread_head)}</span><span class="sl-ch">{mk_h("O/U")}</span>'
-            f'<span class="sl-ch">{mk_h("ML")}</span>{rows}</div>')
+    heads = ('ML', 'O/U', spread_head) if sport.key == 'ncaabase' else (spread_head, 'O/U', 'ML')
+    return ('<div class="sl-mk"><span></span>' + ''.join(f'<span class="sl-ch">{mk_h(h)}</span>' for h in heads) + f'{rows}</div>')
 
 
 def baseball_rows(sport, d, g, odds, root):
@@ -745,13 +750,12 @@ def markets_html(sport, d, g, odds=False, root=''):
         out = spread_rows(sport, d, g, odds, root, spread_head='RL' if sport.key in sports.BASEBALL_WORDS else 'Spread')
     if out or g.get('state') == 'final':
         return out
-    if sport.key in sports.GAME_ONLY:
-        return out
     # no line at all: the full game's row of "-" cells (Chris, Dec 7: no "Lines soon")
     head = {'nhl': 'PL', 'mlb': 'RL', 'ncaabase': 'RL'}.get(sport.key, 'Spread')
-    return game_rows(sport, d, g, odds, root) or (
-        f'<div class="sl-mk"><span></span><span class="sl-ch">{mk_h(head)}</span><span class="sl-ch">{mk_h("O/U")}</span>'
-        f'<span class="sl-ch">{mk_h("ML")}</span><span class="sl-rh">{mk_h("GAME")}</span>{dash()}{dash()}{dash()}</div>')
+    heads = ('ML', 'O/U', head) if sport.key == 'ncaabase' else (head, 'O/U', 'ML')
+    return (None if sport.key in sports.GAME_ONLY else game_rows(sport, d, g, odds, root)) or (
+        '<div class="sl-mk"><span></span>' + ''.join(f'<span class="sl-ch">{mk_h(h)}</span>' for h in heads)
+        + f'<span class="sl-rh">{mk_h("GAME")}</span>{dash()}{dash()}{dash()}</div>')
 
 
 def when_txt(sport, d, g, today, now, full=False, dated=False):

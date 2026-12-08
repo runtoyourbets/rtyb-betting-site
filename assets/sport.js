@@ -242,7 +242,8 @@
   }
   function teamLink(slug, text) {
     var u = teamUrl(slug);
-    return u ? '<a class="gm-team" href="' + u + '">' + text + '</a>' : '<span class="gm-team">' + text + '</span>';
+    // no team page (outside the league): the school's name on hover (Chris, Dec 7)
+    return u ? '<a class="gm-team" href="' + u + '">' + text + '</a>' : '<span class="gm-team" title="' + esc(team(slug).name || slug) + '">' + text + '</span>';
   }
   function shortName(slug) { var t = team(slug); return t.short || t.name; }
   function segs() { return D.segments; }
@@ -464,6 +465,7 @@
     // short heads, the same everywhere (Chris, Nov 28); the period family's Game: ML · PL (RL) · O/U
     if (k === 'game' && periodFamily()) return [['ml', 'ML'], ['ats', mktShort(k, 'ats').toUpperCase()], ['total', 'O/U']].concat(tt);
     if (D.sport === 'nhl') return [['ml', 'ML'], ['total', 'O/U'], ['btts', 'BTTS'], ['ml3', 'TIE']].concat(tt);
+    if (D.sport === 'ncaabase') return [['ml', 'ML'], ['total', 'O/U'], ['ats', 'RL']].concat(tt);   // Moneyline · Total · Run Line (Chris, Dec 7)
     if (D.sportType === 'baseball') return [['rfi', 'NRFI'], ['ml', 'F5 ML'], ['ats', 'F5 RL'], ['total', 'F5 O/U']].concat(tt);
     return [['ats', runWords() ? 'RL' : 'SPREAD'], ['total', 'O/U']].concat(hasMl(k) ? [['ml', 'ML']] : []).concat(tt);
   }
@@ -856,7 +858,7 @@
   var FR_LOCK = '<svg class="fr-lock" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-label="Premium"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>';
   function frMarkets(k) {
     if (k === '2p' || k === '3p') return [{ k: k, m: 'per' }, { k: k, m: 'gpg' }];
-    var ms = periodFamily() ? ['ml', 'ats', 'total'] : ['ats', 'total', 'ml'];
+    var ms = D.sport === 'ncaabase' ? ['ml', 'total', 'ats'] : periodFamily() ? ['ml', 'ats', 'total'] : ['ats', 'total', 'ml'];   // College Baseball: ML · Total · Run Line (Chris, Dec 7)
     return ms.map(function(m) { return { k: k, m: m }; });
   }
   // the hit / miss / tie letters for runs, records and the game log
@@ -2555,7 +2557,7 @@
     canAts = canAts && list.some(function(g) { var r = g.res[k]; return r.ats && r.ats !== 'NA'; });
     if (!canMl && !canAts) return '';
     // the first pill by default: Spread (the period family: Moneyline)
-    var want = boardState.market || (periodFamily() ? 'ml' : 'ats');
+    var want = boardState.market || (periodFamily() || D.sport === 'ncaabase' ? 'ml' : 'ats');
     var mk = want === 'ats' && canAts ? 'ats' : canMl ? 'ml' : 'ats';
     var cards = [];
     if (mk === 'ml') {
@@ -2599,7 +2601,7 @@
     // the site's market order: Spread · Moneyline (the period family: Moneyline first)
     var mlBtn = '<button class="seg-btn" data-board-mk="ml" aria-pressed="' + (mk === 'ml') + '">Moneyline</button>',
         atsBtn = '<button class="seg-btn" data-board-mk="ats" aria-pressed="' + (mk === 'ats') + '">' + spreadWord() + '</button>';
-    var pills = (boardState.rows || '') + (canMl && canAts ? '<div class="seg-toggle" role="group" aria-label="Market">' + (periodFamily() ? mlBtn + atsBtn : atsBtn + mlBtn) + '</div>' : '');
+    var pills = (boardState.rows || '') + (canMl && canAts ? '<div class="seg-toggle" role="group" aria-label="Market">' + (periodFamily() || D.sport === 'ncaabase' ? mlBtn + atsBtn : atsBtn + mlBtn) + '</div>' : '');
     return stSectionRows('statsBoard', 'Money Board', pills, '<p class="st-sec-sub">' + esc(s.tag) + ' ' + (mk === 'ml' ? 'Moneyline' : spreadWord()) + ' at closing prices</p>' +
       '<div class="st-grid st-grid-2">' + cards.join('') + '</div>');
   }
@@ -4839,7 +4841,8 @@
         show();
       }
       // the Game pill: the full game's markets (NHL ML / puck line / total, MLB ML / run line / total)
-      var GAME_MKTS = periodFamily() ? [['game', 'ml', 'Moneyline', 'side'], ['game', 'ats', spreadWord(), 'side'], ['game', 'total', 'Total', 'yn']]
+      var GAME_MKTS = D.sport === 'ncaabase' ? [['game', 'ml', 'Moneyline', 'side'], ['game', 'total', 'Total', 'yn'], ['game', 'ats', spreadWord(), 'side']]
+        : periodFamily() ? [['game', 'ml', 'Moneyline', 'side'], ['game', 'ats', spreadWord(), 'side'], ['game', 'total', 'Total', 'yn']]
         : [['game', 'ats', 'Spread', 'side'], ['game', 'total', 'Total', 'yn'], ['game', 'ml', 'Moneyline', 'side']];
       // the 2nd Half pill (spread sports, past days): Spread · Total · Moneyline at halftime
       var H2_MKTS = [['2h', 'ats', 'Spread', 'side'], ['2h', 'total', 'Total', 'yn'], ['2h', 'ml', 'Moneyline', 'side']];
@@ -5731,14 +5734,20 @@
     }).join('') + '</div>';
   }
   // Market pills (Chris, Dec 7: shorter): ATS · ML · O/U · BTTS..., then Home / Away · Fav / Dog for ATS and ML
+  // the Due Factor page has due.json (DUE), not always data.json (D)
+  function dfSport() { return (D && D.sport) || (DUE && DUE.sport) || (document.body.getAttribute('data-sport-slug') === 'college-baseball' ? 'ncaabase' : ''); }
   function dfGroup(id) { return id.replace(/^(home|fav)_/, ''); }
   function dfGroups(seg) {
     var out = [], seen = {};
     seg.m.forEach(function(x) {
       var g = dfGroup(x.id);
-      if (!seen[g]) { seen[g] = { k: g, label: { ats: 'ATS', ml: 'ML', ou: 'O/U' }[g] || x.label, m: [] }; out.push(seen[g]); }
+      if (!seen[g]) { seen[g] = { k: g, label: { ats: dfSport() === 'mlb' || dfSport() === 'ncaabase' ? 'RL' : 'ATS', ml: 'ML', ou: 'O/U' }[g] || x.label, m: [] }; out.push(seen[g]); }
       seen[g].m.push(x);
     });
+    if (dfSport() === 'ncaabase') {   // ML · O/U · RL (Chris, Dec 7)
+      var rank = { ml: 0, ou: 1, ats: 2 };
+      out.sort(function(a, b) { return (rank[a.k] == null ? 9 : rank[a.k]) - (rank[b.k] == null ? 9 : rank[b.k]); });
+    }
     return out;
   }
   function drawDue() {

@@ -42,6 +42,7 @@
   function markets(sport, k) {
     if (sport === 'nhl') return k === 'game' ? ['ml', 'ats', 'total'] : ['ml', 'total', 'btts', 'ml3'];
     if (sport === 'mlb') return k === '1i' ? ['rfi'] : ['ml', 'ats', 'total'];
+    if (sport === 'ncaabase') return ['ml', 'total', 'ats'];   // Moneyline · Total · Run Line (Chris, Dec 7)
     return ['ats', 'total', 'ml'];
   }
   // Team totals (Dec 5; data.json `tt`: the segments with team totals): each
@@ -135,7 +136,8 @@
   }
   function teamLink(ctx, slug, inner) {
     var u = teamUrl(ctx, slug);
-    return u ? '<a class="gm-team" href="' + u + '">' + inner + '</a>' : '<span class="gm-team">' + inner + '</span>';
+    // no team page (outside the league): the school's name on hover (Chris, Dec 7)
+    return u ? '<a class="gm-team" href="' + u + '">' + inner + '</a>' : '<span class="gm-team" title="' + esc(team(ctx, slug).name || slug) + '">' + inner + '</span>';
   }
 
   // ------------------------------------------------------------ the games
@@ -967,7 +969,7 @@
   // the columns per segment: the period family's and the spread family's markets (no Tie · 3-Way here)
   function logMarkets(ctx, k) {
     var ms = ctx.sport === 'nhl' ? (k === 'game' ? ['su', 'ats', 'total'] : ['su', 'total', 'btts'])
-      : ctx.sport === 'mlb' ? (k === '1i' ? ['su', 'rfi'] : ['su', 'ats', 'total']) : ['su', 'ats', 'total'];
+      : ctx.sport === 'mlb' ? (k === '1i' ? ['su', 'rfi'] : ['su', 'ats', 'total']) : ctx.sport === 'ncaabase' ? ['su', 'total', 'ats'] : ['su', 'ats', 'total'];
     return withTT(ctx, k, ms);   // the team total last (the log's team's own)
   }
   // one market's cell for one meeting, from a team's side (log) or the game's (null)

@@ -113,6 +113,7 @@
     function mkts(k) {
       // team totals (Dec 6): each team's own total, Over = W, every sport that has them
       var ok = period ? { ml: 1, ats: 1, total: 1, rfi: 1, btts: 1, ml3: 1, tt: 1 } : { ats: 1, total: 1, tt: 1 }, order = period ? ['ml', 'ats', 'total', 'rfi', 'btts', 'ml3', 'tt'] : ['ats', 'total', 'tt'];
+      if (D.sport === 'ncaabase') { ok = { ml: 1, total: 1, ats: 1, tt: 1 }; order = ['ml', 'total', 'ats', 'tt']; }   // College Baseball like MLB: ML · Total · Run Line (Chris, Dec 7)
       var have = {};
       (markets || []).forEach(function(x) { if (x[0] === k && ok[x[1]]) have[x[1]] = 1; });
       return order.filter(function(m) { return have[m]; });

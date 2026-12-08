@@ -255,7 +255,7 @@ SPORTS = [
         'key': 'ncaabase', 'label': 'College Baseball', 'slug': 'college-baseball', 'sport_type': 'spread',
         'launched': True,
         'segments': [
-            {'key': 'game', 'label': 'Full Game', 'tag': 'GAME', 'markets': ['ML', 'Run Line', 'Total']},
+            {'key': 'game', 'label': 'Full Game', 'tag': 'GAME', 'markets': ['ML', 'Total', 'Run Line']},
         ],
         'season_start': 2, 'season_end': 6,
     },
@@ -323,6 +323,8 @@ SPREAD_FAMILY_MARKETS = [('ats', 'Spread', 'side'), ('total', 'Total', 'yn'), ('
 FAMILY_MARKETS = {
     'nhl': [('1p', 'ml', 'Moneyline', 'side'), ('1p', 'total', 'Total 1.5', 'yn'), ('1p', 'btts', 'BTTS', 'yn'),
             ('1p', 'ml3', 'Tie · 3-Way', 'ml3')],
+    # College Baseball (Chris, Dec 7): tracked like MLB, Moneyline · Total · Run Line, the full game only
+    'ncaabase': [('game', 'ml', 'Moneyline', 'side'), ('game', 'total', 'Total', 'yn'), ('game', 'ats', 'Run Line', 'side')],
     'mlb': [('1i', 'rfi', 'NRFI/YRFI', 'yn'), ('f5', 'ml', 'F5 Moneyline', 'side'), ('f5', 'ats', 'F5 Run Line', 'side'),
             ('f5', 'total', 'F5 Total', 'yn')],
 }
