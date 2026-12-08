@@ -113,5 +113,16 @@
  "drop_evidence": [],
  "_drop_evidence": "Evidence left out of every pick. E6 (Situational Results spots) is back as the Fresh / Tired / Home Cooking / Road Weary narratives (Chris, Dec 1).",
  "per_theme": 6,
- "_per_theme": "Leans shown per narrative per sport on a sport Picks page (Chris, Dec 1)."
+ "_per_theme": "Leans shown per narrative per sport on a sport Picks page (Chris, Dec 1).",
+ "tonight": {
+  "mode": "veto",
+  "markets": [
+   "ats"
+  ],
+  "window": 10,
+  "min_games": 6,
+  "rate": 0.7,
+  "rider_hold": 0.5,
+  "_about": "Tonight's number (Chris, Dec 8): on spreads, each team's last 10 in the segment is recounted at tonight's line (E10). A pick is dropped when that recount points the other way (70%+ over 6+ decided), and a Rider (E4) counts only if half its streak still covers tonight's line. Backtest, both seasons: spreads up in every sport (NFL +8.2u, NCAAF +6.5u, NBA +5.9u, NHL +0.9u, NCAAB +16.9u), totals left alone (as a point or a veto they lost units)."
+ }
 }

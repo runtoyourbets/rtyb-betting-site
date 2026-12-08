@@ -25,6 +25,11 @@ the market counts against it; net = for - against):
      line (1)
   E9 Starter: MLB NRFI / YRFI from both probable starters' team NRFI %;
      NHL 1P from the goalie's team 1P record in his starts, 5+ starts (1)
+  E10 Tonight's number (Chris, Dec 8), spreads (config tonight.markets): each
+     team's last 10 in this segment recounted at its spread tonight, 70%+ one way
+     over 6+ decided. mode 'veto' (live): no points; a pick is dropped when a team's
+     recount points the other way. A Rider (E4) counts only if half its streak
+     still covers tonight's line. (As a point, or on totals, it lost units in the backtest.)
 Angle tags: Rider (E4), Hot (E3), Due (E7), Spot (E5, E6); a pick needs one.
 Market tags: Over, Under, Chalk, Plus.
 Kills: no price or started; Chalk worse than -200 (segments) / -250 (full
@@ -499,6 +504,26 @@ def league_say(c):
     return f"League trend: {({'Back': 'backing', 'Fade': 'fading'}.get(first, first.lower()))} {rest} is {rec}."
 
 
+def at_line(rows, m, line):
+    """A team's segment scores [(for, against)] recounted at tonight's line:
+    letters W / L / P (its spread, line from its side) or O / U / P (the total)."""
+    out = []
+    for f, a in rows:
+        v = (f - a + line) if m == 'ats' else (f + a - line)
+        out.append('P' if v == 0 else ({'ats': 'W', 'total': 'O'}[m] if v > 0 else {'ats': 'L', 'total': 'U'}[m]))
+    return out
+
+
+def tonight_line(g, k, m, side):
+    """Tonight's line for the team's side (spread) or the game's total, or None."""
+    o = seg_odds(g, k)
+    if m == 'ats':
+        return num(((o.get('ats') or {}).get(side) or {}).get('line'))
+    if m == 'total':
+        return num((o.get('total') or {}).get('line'))
+    return None
+
+
 def evidence(season, g, d, snap, node, cards, due, R):
     """{(k, m): [item]} for one game; item = {e, sel, pts, team, text, say}:
     say is the plain-English line the Picks page shows."""
@@ -551,11 +576,36 @@ def evidence(season, g, d, snap, node, cards, due, R):
             # E4: the streak
             x, n = streak(seq)
             mn = R['rider']['min_by_sport'].get(key, R['rider']['min'])
+            TN = R.get('tonight') or {}
+            tl = tonight_line(g, k, m, side) if TN and m in TN.get('markets', ('ats', 'total')) else None
+            rows = snap['scored'].get(g[side], {}).get(k, [])
+            if n >= mn and tl is not None and len(rows) >= n:
+                # the streak at tonight's number: at least half of it must still clear
+                held = at_line(rows[-n:], m, tl).count(x)
+                if held < n * TN.get('rider_hold', 0.5):
+                    n = 0
             if n >= mn:
                 add(items, 'E4', sel_of(m, side, x), P['rider_long'] if n >= R['rider']['long'] else P['rider'], side,
                     f"{T} {k.upper()} {m}, {n} straight {x}", f"{T} has {run_word(m, x, k, n)}.")
                 if items and items[-1]['e'] == 'E4':
                     items[-1]['n'] = n   # the streak's length (Picks Edge buckets)
+            # E10: the last 10 recounted at tonight's number (Chris, Dec 8)
+            if tl is not None and TN:
+                last = at_line(rows[-TN['window']:], m, tl)
+                hit = 'W' if m == 'ats' else 'O'
+                miss = 'L' if m == 'ats' else 'U'
+                a, b = last.count(hit), last.count(miss)
+                if a + b >= TN['min_games']:
+                    r = a / (a + b)
+                    x10 = hit if r >= TN['rate'] else miss if r <= 1 - TN['rate'] else None
+                    if x10:
+                        c10 = a if x10 == hit else b
+                        lw = f"{'+' if tl > 0 else ''}{tl:g}" if m == 'ats' else f"{tl:g}"
+                        say = (f"At tonight's {lw}, {T} would have {did(m, x10, k)} in {c10} of its last {a + b}."
+                               if m == 'ats' else
+                               f"At tonight's total of {lw}, {T}'s last {a + b}{'' if k == 'game' else ' ' + seg_words(k)} went {'Over' if x10 == 'O' else 'Under'} {c10} times.")
+                        add(items, 'E10', sel_of(m, side, x10), P.get('tonight', 0), side,
+                            f"{T} {k.upper()} {m}, last {a + b} at tonight's {lw}: {c10} {x10}", say)
             # E6: the Situational Results spots today's game fits, as the Fresh / Tired /
             # Home Cooking / Road Weary narratives (Chris, Dec 1)
             for c in sit:
@@ -695,6 +745,10 @@ def score(items, sel, R):
             if e6 >= R['points']['team_split_max']:
                 continue
             e6 += x['pts']
+        if x['e'] == 'E10':   # one per team
+            if ('E10', x['team']) in seen:
+                continue
+            seen.add(('E10', x['team']))
         if x['e'] in ('E1',):   # one per team
             if ('E1', x['team']) in seen:
                 continue
@@ -770,8 +824,17 @@ def evaluate(season, games, d, snap, node, cards, R, now=None, live=False, every
                     fire = any(x['e'] == 'E2' and x['sel'] == 'hi' for x in ev.get((k, 'total'), []))
                     if not (stale or knot) or fire:
                         continue
-                pf, keep = score(items, sel, R)
-                pa, against = score(items, OPP.get(sel), R) if OPP.get(sel) else (0, [])
+                TN = R.get('tonight') or {}
+                if TN.get('mode') == 'veto':
+                    # tonight's number as a check, not a point (Chris, Dec 8): a pick whose
+                    # team recount at tonight's line points the other way is dropped
+                    if any(x['e'] == 'E10' and x['sel'] == OPP.get(sel) for x in items):
+                        continue
+                    scored_items = [x for x in items if x['e'] != 'E10']
+                else:
+                    scored_items = items
+                pf, keep = score(scored_items, sel, R)
+                pa, against = score(scored_items, OPP.get(sel), R) if OPP.get(sel) else (0, [])
                 net = pf - pa
                 angles = sorted({x.get('tag') or ANGLE_TAG[x['e']] for x in keep if x.get('tag') or x['e'] in ANGLE_TAG},
                                 key=TAGS.index)
