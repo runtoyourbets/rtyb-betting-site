@@ -849,15 +849,33 @@ LEAD_COLS = {'non': (('ats', 'Spread'), ('over', 'Over/Under'), ('su', 'Moneylin
              'conf': (('home', 'Home spread'), ('over', 'Over/Under'), ('hsu', 'Home moneyline'), ('fav', 'Favorites spread'))}
 
 
-def leaders_table(sp, sport, rows, scope, root):
+def u_txt(r):
+    """Units as colored text (Chris, Dec 7: no fills): green above +0.5u, red below -0.5u, gold between."""
+    if not r.priced:
+        return '<span class="tm-u">-</span>'
+    u = round(r.u, 2)
+    return f'<span class="tm-u {"pos" if u > 0.5 else "neg" if u < -0.5 else "mid"}">{front.fmt_units(u)}</span>'
+
+
+def leaders_table(sp, sport, rows, scope, root, view='pct'):
+    """% view: the rate and record; Units view: the units, the record muted beside them; ranked by the first column."""
     cols = LEAD_COLS[scope]
     first = cols[0][0]
-    order = sorted(LAUNCH[sp['key']], key=lambda x: (-(rows[x[0]][first].pct if rows[x[0]][first].n else -1), -rows[x[0]][first].u))
+    if view == 'units':
+        key = lambda x: (not rows[x[0]][first].priced, -rows[x[0]][first].u)
+    else:
+        key = lambda x: (-(rows[x[0]][first].pct if rows[x[0]][first].n else -1), -rows[x[0]][first].u)
+    order = sorted(LAUNCH[sp['key']], key=key)
     body = ''
     for i, (slug, name, _) in enumerate(order):
         R = rows[slug]
-        cells = ''.join(f'<td data-label="{esc(lbl)}" data-short="{esc(LEAD_SHORT.get(lbl, lbl))}">{R[m].html(push=m not in ("su", "hsu", "over"))}'
-                        + (f' {front.units_pill(R[m].u, R[m].priced)}' if R[m].n and m != 'over' else '') + '</td>' for m, lbl in cols)
+
+        def cell(m):
+            r, push = R[m], m not in ('su', 'hsu', 'over')
+            if not r.n:
+                return '-'
+            return r.html(push) if view == 'pct' else f'{u_txt(r)} <span class="cf-rec">({r.rec(push)})</span>'
+        cells = ''.join(f'<td data-label="{esc(lbl)}" data-short="{esc(LEAD_SHORT.get(lbl, lbl))}">{cell(m)}</td>' for m, lbl in cols)
         body += (f'<tr><th scope="row"><a class="cf-lead-n" href="{root}{sp["slug"]}/conferences/{slug}/">'
                  f'<span class="cf-lead-rk">{i + 1}</span>{conf_logo(slug, name, 24, root)}<span>{esc(name)}</span></a></th>{cells}</tr>')
     head = '<tr><th scope="col">Conference</th>' + ''.join(f'<th scope="col">{esc(lbl)}</th>' for _, lbl in cols) + '</tr>'
@@ -875,7 +893,7 @@ LEAD_JS = """<script>
     box.querySelectorAll('[data-lk="' + kind + '"]').forEach(function(x) { x.setAttribute('aria-pressed', String(x === b)); });
     var want = {};
     box.querySelectorAll('[data-lk][aria-pressed="true"]').forEach(function(x) { want[x.getAttribute('data-lk')] = x.getAttribute('data-lv'); });
-    box.querySelectorAll('[data-lp]').forEach(function(x) { x.hidden = x.getAttribute('data-lp') !== want.season + '|' + want.scope + '|' + want.seg; });
+    box.querySelectorAll('[data-lp]').forEach(function(x) { x.hidden = x.getAttribute('data-lp') !== want.season + '|' + want.scope + '|' + want.seg + '|' + want.view; });
     var n = box.querySelector('[data-ln="' + want.scope + '"]'), o = box.querySelector('[data-ln]:not([data-ln="' + want.scope + '"])');
     if (n) n.hidden = false;
     if (o) o.hidden = true;
@@ -894,19 +912,20 @@ def leaders_block(sp, sport, doc, root):
     pills = ''
     for kind, opts, cur in (('season', [(str(i), lbl) for i, (lbl, _) in enumerate(seasons)], '0'),
                             ('scope', [('non', 'Non-conference'), ('conf', 'Conference')], 'non'),
-                            ('seg', segs, segs[0][0])):
+                            ('seg', segs, segs[0][0]), ('view', [('pct', '%'), ('units', 'Units')], 'pct')):
         pills += ('<div class="seg-toggle" role="group">' + ''.join(
-            f'<button class="seg-btn" type="button" data-lk="{kind}" data-lv="{v}" aria-pressed="{str(v == cur).lower()}">{esc(lbl)}</button>'
+            f'<button class="seg-btn{" cf-units-pill" if v == "units" else ""}" type="button" data-lk="{kind}" data-lv="{v}" aria-pressed="{str(v == cur).lower()}">{esc(lbl)}</button>'
             for v, lbl in opts) + '</div>')
     panes = ''
     for i, (_, games) in enumerate(seasons):
         for scope in ('non', 'conf'):
             for k, _ in segs:
                 rows = leader_rows(sp, teams, games, k, scope)
-                on = i == 0 and scope == 'non' and k == segs[0][0]
-                panes += f'<div data-lp="{i}|{scope}|{k}"{"" if on else " hidden"}>{leaders_table(sp, sport, rows, scope, root)}</div>'
+                for view in ('pct', 'units'):
+                    on = i == 0 and scope == 'non' and k == segs[0][0] and view == 'pct'
+                    panes += f'<div data-lp="{i}|{scope}|{k}|{view}"{"" if on else " hidden"}>{leaders_table(sp, sport, rows, scope, root, view)}</div>'
     notes = ('<p class="cf-note" data-ln="non">Non-conference: every game its teams played against a team from outside the conference, '
-             'graded at the closing line. Spread: W-L-P; Over/Under: O-U; Moneyline: W-L. Ranked by spread cover %.</p>'
+             'graded at the closing line. Spread: W-L-P; Over/Under: O-U; Moneyline: W-L. Ranked by spread cover % (Units: by spread units; 1 unit a game at the closing price).</p>'
              '<p class="cf-note" data-ln="conf" hidden>Conference: regular-season games between two of its teams (the tournament left out). '
              'Ranked by how often the home team covered.</p>')
     return (f'<section class="fr-sec cf-sec" id="cf-leaders"><div class="fr-head"><h2>Conference Leaders</h2></div>'

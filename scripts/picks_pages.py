@@ -77,7 +77,7 @@ def slug(t):
 def todays(log, now_utc, S=None):
     """{sport: [lean]}: today's leans, strongest first, kept all day (Chris, Dec 1: a game
     that starts stays, at the bottom). Daily sports: the index day (6 AM to 6 AM ET);
-    football: this week's games (S, front.load). Without S, only games still to start."""
+    football: this week's games from today's game day on (S, front.load). Without S, only games still to start."""
     import hub
     out, day = {}, front.index_day(now_utc)
     stamp = now_utc.strftime('%Y-%m-%dT%H:%M')
@@ -85,7 +85,8 @@ def todays(log, now_utc, S=None):
     for sport in (S or {}).values():
         if sport.weekly:
             w = hub.current_week(sport.doc)
-            week[sport.key] = {str(g['id']) for _, g in hub.all_games(sport.doc) if w and g.get('wk') == w['key']}
+            # from today's game day on (Chris, Dec 7: Monday shows Monday night, not Sunday's games)
+            week[sport.key] = {str(g['id']) for d, g in hub.all_games(sport.doc) if w and g.get('wk') == w['key'] and d >= day}
     for p in (log or {}).get('picks', {}).values():
         if not p.get('says') or p.get('status') == 'NA':
             continue

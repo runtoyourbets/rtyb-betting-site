@@ -120,6 +120,8 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   every college team page (a chip next to the team picker, above Last Game:
   logo, name, conference W-L; a conference without a page shows its name
   only), plus the picker's conference heading.
+- Today's / This Week's Picks, football (Chris, Dec 7): this week's games from
+  today's game day on (Monday shows Monday night, never Sunday's finished games).
 - Streaks index (/streaks/) and the conference pages' Streaks (Chris, Dec 7,
   front.streaks_ahead): the coming slate's runs of 3+ in the first segments;
   none there, every market; fewer than 3, the next games fill in, day by day
@@ -143,8 +145,13 @@ how to push safely and what's still open: HANDOFF.md (read it first).
     Under = cool (`.res-over`, `.res-under`); didn't happen = transparent;
     tie/push = soft yellow fill (`--push-dim`). Game logs color the cell
     (the number stays in it), never W / L / O / U pills.
-  - Units: green above +0.5u (`--good`), red below -0.5u (`--bad`), yellow in
-    between (`--push`).
+  - Units: colored text only, never a fill or chip (Chris, Dec 7; `.u-pill`,
+    `.tm-u` and the rest): green above +0.5u (`--good`), red below -0.5u
+    (`--bad`), gold in between (`--push-text`: #F5C542 dark, #A67C00 light so it
+    reads on white). Fills belong to result cells only (odds, matchups, game logs).
+    Guests never see units (config/access.json hide_for_guests.units).
+  - Conference Leaders: % | Units pills (Units ranks by the first column's units,
+    the record muted beside them; the Units pill is hidden for guests).
   - Never blue for results or units.
   - Streak counts (Streak Trends, Streaks to Watch, team-page Current
     streaks) are heat chips: `--heat-1..4` for 3-4, 5-6, 7-8, 9+.

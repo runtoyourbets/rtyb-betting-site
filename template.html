@@ -808,7 +808,7 @@ __THEME_HEAD__
     font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: var(--ls-label); color: var(--text-muted);
   }
   .ds-row.ds-head + .ds-row { border-top: 1px solid var(--border-soft); }
-  .ys-item .u-pill { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); padding: 1px 6px; }
+  .ys-item .u-pill { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); }
 
   .games-list { display: flex; flex-direction: column; gap: 12px; }
   .game-card { background: var(--panel); border: 1px solid var(--card-border); border-radius: var(--card-radius); padding: var(--card-pad); }
@@ -1200,7 +1200,7 @@ __THEME_HEAD__
   .tm-u { font-weight: var(--fw-num); color: var(--text-muted); }
   .tm-u.pos { color: var(--good); }
   .tm-u.neg { color: var(--bad); }
-  .tm-u.mid { color: var(--push); }
+  .tm-u.mid { color: var(--push-text); }
   /* the pills, the filter and the search box: one height, one font */
   .tm-controls .seg-btn, .tm-controls .search-box, .tm-filter { height: 30px; box-sizing: border-box; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); }
   .tm-controls .search-box { padding: 0 10px; font-weight: var(--fw-body); }
@@ -1357,18 +1357,17 @@ __THEME_HEAD__
   .btts-badge.tie { background: var(--push-dim); color: var(--push); }
 
   /* ---------- Units (1u = $100 flat risk) ---------- */
-  /* 5-step shading: >= +3u strong green, >0 light green, 0 gray,
-     <0 light red, <= -3u strong red. Muted tints, same-hue text. */
+  /* Chris, Dec 7: units are colored text everywhere, never a fill or chip: green above
+     +0.5u, red below -0.5u, gold (--push-text: a gold that reads on white in light
+     mode) between. Fills stay on result cells only (odds, matchups, game logs). */
   .u-pill {
-    display: inline-block; font-family: var(--ff-body); font-size: var(--fs-num); font-weight: var(--fw-num); padding: 2px 7px; border-radius: 5px; white-space: nowrap;
+    display: inline-block; font-family: var(--ff-body); font-size: var(--fs-num); font-weight: var(--fw-num); padding: 0; white-space: nowrap;
     font-variant-numeric: tabular-nums;
   }
-  .u-pos2 { background: color-mix(in srgb, var(--good) 34%, transparent); color: var(--good); }
-  .u-pos1 { background: color-mix(in srgb, var(--good) 16%, transparent); color: var(--good); }
-  .u-zero { background: var(--neutral-chip); color: var(--text-muted); }
-  .u-mid { background: color-mix(in srgb, var(--push) 16%, transparent); color: var(--push); }
-  .u-neg1 { background: color-mix(in srgb, var(--bad) 16%, transparent); color: var(--bad); }
-  .u-neg2 { background: color-mix(in srgb, var(--bad) 34%, transparent); color: var(--bad); }
+  .u-pos2, .u-pos1 { color: var(--good); }
+  .u-zero { color: var(--text-muted); }
+  .u-mid { color: var(--push-text); }
+  .u-neg1, .u-neg2 { color: var(--bad); }
   .u-none { color: var(--text-muted); }
 
   /* Circled-i: every one opens the same box (#tipBox, built by the script
@@ -1589,7 +1588,7 @@ __THEME_HEAD__
   .st-u { font-family: var(--ff-body); font-size: var(--fs-num); font-weight: var(--fw-num); }
   .st-u.pos { color: var(--good); }
   .st-u.neg { color: var(--bad); }
-  .st-u.mid { color: var(--push); }
+  .st-u.mid { color: var(--push-text); }
   .st-u.st-none { color: var(--text-muted); }
   .st-mark { color: var(--text-muted); margin-left: 1px; }
   .st-foot { margin-top: 8px; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
@@ -1785,7 +1784,7 @@ __THEME_HEAD__
   .tr-rec b { color: var(--text); }
   .tr-rec .pos { color: var(--good); font-weight: var(--fw-num); }
   .tr-rec .neg { color: var(--bad); font-weight: var(--fw-num); }
-  .tr-rec .mid { color: var(--push); font-weight: var(--fw-num); }
+  .tr-rec .mid { color: var(--push-text); font-weight: var(--fw-num); }
   .tr-rows { display: flex; flex-direction: column; }
   .tr-row {
     display: grid; grid-template-columns: 82px minmax(0, 1fr) auto; gap: 6px; align-items: center;
@@ -2780,7 +2779,7 @@ __THEME_HEAD__
   .ln-u { font-family: var(--ff-body); font-size: var(--fs-num); font-weight: var(--fw-num); color: var(--text-muted); }
   .ln-u.pos { color: var(--good); }
   .ln-u.neg { color: var(--bad); }
-  .ln-u.mid { color: var(--push); }
+  .ln-u.mid { color: var(--push-text); }
   .ln-foot { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); padding-top: 9px; border-top: 1px solid var(--border-soft); }
   .ln-foot a { color: var(--accent); }
   .ln-best { display: grid; gap: 2px; margin: 4px 0 10px; padding: 12px 14px; border-radius: 10px; background: var(--good-dim); border: 1px solid var(--good); }
@@ -2788,7 +2787,7 @@ __THEME_HEAD__
   .ln-best-rec { font-family: var(--ff-body); font-size: var(--fs-num); font-weight: var(--fw-num); color: var(--good); line-height: 1.15; }
   .ln-best-u { font-family: var(--ff-body); font-size: var(--fs-num); font-weight: var(--fw-num); color: var(--good); }
   .ln-best-u.neg { color: var(--bad); }
-  .ln-best-u.mid { color: var(--push); }
+  .ln-best-u.mid { color: var(--push-text); }
   .hh-copy .hh-note { margin: 12px 0 0; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
 
   .hp-sec { padding: 22px 0; }
@@ -3089,15 +3088,11 @@ __THEME_HEAD__
   /* Hottest Trends: units green / red / yellow (CLAUDE.md color rule); the date under the title */
   .ht-rec .pos { color: var(--good); }
   .ht-rec .neg { color: var(--bad); }
-  .ht-rec .mid { color: var(--push); }
+  .ht-rec .mid { color: var(--push-text); }
   .fr-stack { display: grid; gap: 2px; }
   .ht-card[hidden], .tr-row[hidden], [data-hot][hidden] { display: none; }
-  /* Yesterday's Results: solid unit pills, labels in the main text color */
+  /* Yesterday's Results: units as colored text like everywhere else (Chris, Dec 7); labels in the main text color */
   .fr-res .ds-label { color: var(--text); }
-  .fr-res .u-pill { color: var(--pill-ink); }
-  .fr-res .u-pos1, .fr-res .u-pos2 { background: var(--pill-good); }
-  .fr-res .u-neg1, .fr-res .u-neg2 { background: var(--pill-bad); }
-  .fr-res .u-mid, .fr-res .u-zero { background: var(--pill-push); }
   .fr-res .u-none { background: none; color: var(--text-muted); }
   .tw-copy { min-width: 0; }
   .rt-card h2 { margin: 0 0 6px; }
@@ -3320,7 +3315,7 @@ __THEME_HEAD__
   .os-rec, .os-u { font-family: var(--ff-body); font-size: var(--fs-num); font-weight: var(--fw-num); color: var(--text); }
   .os-u { margin-left: 8px; color: var(--text-muted); }
   .os-cell .os-u { margin-left: 0; }
-  .os-u.pos { color: var(--good); } .os-u.neg { color: var(--bad); } .os-u.mid { color: var(--push); }
+  .os-u.pos { color: var(--good); } .os-u.neg { color: var(--bad); } .os-u.mid { color: var(--push-text); }
   .os-small { display: block; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
   .ht-rec .os-small { display: inline; margin-left: 6px; }
   /* Champions cells + Awards cards: the big %, the record under it, the units under that */
@@ -3627,7 +3622,7 @@ __THEME_HEAD__
   .ts-pct { font-weight: var(--fw-num); }
   .ts-rec { color: var(--text-muted); }
   .ts-u { font-size: var(--fs-price); }
-  .ts-u.pos { color: var(--good); } .ts-u.neg { color: var(--bad); } .ts-u.mid { color: var(--text-muted); }
+  .ts-u.pos { color: var(--good); } .ts-u.neg { color: var(--bad); } .ts-u.mid { color: var(--push-text); }
   .ts-dash { color: var(--text-muted); }
   .ts-none { margin: 0 0 10px; color: var(--text-muted); font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); }
   .ts-mob .ts-gl { margin: 14px 0 6px; }
@@ -3733,20 +3728,18 @@ __THEME_HEAD__
   /* One gold, light mode: never gold text on a light background. Labels,
      chips and units show dark ink on a gold chip; links and headings dark
      text with a gold underline or left bar. */
-  :root[data-theme="light"] :is(.tm-u.mid, .st-u.mid, .tr-rec .mid, .ln-u.mid, .ln-best-u.mid, .ht-rec .mid, .pk-u.zero, .pk-u.mid, .os-u.mid,
-    .hd-kicker, .hpp-kicker, .pv-label, .pv .pv-side-h, .pk-kick.gold, .pk-tierbox.tA .pk-tb-k, .pk-streak-n, .pv-box-stat .pv-box-h, .pv-box-stat .pv-box-num, .acct-tag, .gi-txt .gi-seg, .tl-streak.flat) {
+  :root[data-theme="light"] :is(.hd-kicker, .hpp-kicker, .pv-label, .pv .pv-side-h, .pk-kick.gold, .pk-tierbox.tA .pk-tb-k, .pk-streak-n, .pv-box-stat .pv-box-h, .pv-box-stat .pv-box-num, .acct-tag, .gi-txt .gi-seg, .tl-streak.flat) {
     width: fit-content; padding: 0 5px; border-radius: 4px; border-color: var(--gold); background: var(--gold); color: var(--on-gold); }
-  :root[data-theme="light"] :is(.u-mid, .btts-badge.tie) { background: var(--gold); color: var(--on-gold); }
+  :root[data-theme="light"] .btts-badge.tie { background: var(--gold); color: var(--on-gold); }
   :root[data-theme="light"] :is(.hr2-label, a.hr2-label:hover) { color: var(--text); text-decoration: underline 3px var(--gold); text-underline-offset: 5px; }
   :root[data-theme="light"] .pv .pv-body h3 { color: var(--text); border-left: 3px solid var(--gold); padding-left: 8px; }
   /* desktop PICKS in light mode (Chris, Dec 3): yellow like dark mode, as a gold chip with dark ink (the phone pill's look) */
   :root[data-theme="light"] .hn-link.hn-gold { align-self: center; min-height: 38px; margin-left: 6px; padding: 0 14px; border-bottom: 0; border-radius: 8px; background: var(--gold); color: var(--on-gold); }
   @media (prefers-color-scheme: light) {
     :root:not([data-theme="dark"]) .hn-link.hn-gold { align-self: center; min-height: 38px; margin-left: 6px; padding: 0 14px; border-bottom: 0; border-radius: 8px; background: var(--gold); color: var(--on-gold); }
-    :root:not([data-theme="dark"]) :is(.tm-u.mid, .st-u.mid, .tr-rec .mid, .ln-u.mid, .ln-best-u.mid, .ht-rec .mid, .pk-u.zero, .pk-u.mid, .os-u.mid,
-      .hd-kicker, .hpp-kicker, .pv-label, .pv .pv-side-h, .pk-kick.gold, .pk-tierbox.tA .pk-tb-k, .pk-streak-n, .pv-box-stat .pv-box-h, .pv-box-stat .pv-box-num, .acct-tag, .gi-txt .gi-seg, .tl-streak.flat) {
+    :root:not([data-theme="dark"]) :is(.hd-kicker, .hpp-kicker, .pv-label, .pv .pv-side-h, .pk-kick.gold, .pk-tierbox.tA .pk-tb-k, .pk-streak-n, .pv-box-stat .pv-box-h, .pv-box-stat .pv-box-num, .acct-tag, .gi-txt .gi-seg, .tl-streak.flat) {
       width: fit-content; padding: 0 5px; border-radius: 4px; border-color: var(--gold); background: var(--gold); color: var(--on-gold); }
-    :root:not([data-theme="dark"]) :is(.u-mid, .btts-badge.tie) { background: var(--gold); color: var(--on-gold); }
+    :root:not([data-theme="dark"]) .btts-badge.tie { background: var(--gold); color: var(--on-gold); }
     :root:not([data-theme="dark"]) :is(.hr2-label, a.hr2-label:hover) { color: var(--text); text-decoration: underline 3px var(--gold); text-underline-offset: 5px; }
     :root:not([data-theme="dark"]) .pv .pv-body h3 { color: var(--text); border-left: 3px solid var(--gold); padding-left: 8px; }
   }
@@ -4049,7 +4042,7 @@ __THEME_HEAD__
   .pk-tierbox.tB .pk-tb-k { color: var(--accent); }
   .pk-tierbox b { font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); }
   .pk-u { font-family: var(--ff-body); font-size: var(--fs-num); font-weight: var(--fw-num); }
-  .pk-u.pos { color: var(--good); } .pk-u.neg { color: var(--bad); } .pk-u.zero, .pk-u.mid { color: var(--push); }
+  .pk-u.pos { color: var(--good); } .pk-u.neg { color: var(--bad); } .pk-u.zero, .pk-u.mid { color: var(--push-text); }
   .pk-features { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px; }
   .pk-feature { background: var(--panel); border: 1px solid var(--accent); border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; }
   .pk-feature.streak { border-color: var(--gold); }
