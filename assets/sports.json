@@ -163,8 +163,8 @@
     "tag": "GAME",
     "markets": [
      "ML",
-     "Run Line",
-     "Total"
+     "Total",
+     "Run Line"
     ]
    }
   ],
