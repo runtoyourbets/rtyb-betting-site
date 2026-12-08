@@ -165,9 +165,10 @@ def parse_event(sport, ev, team_slugs, labels=None):
     if sport in PRO and not (side['away']['known'] and side['home']['known']):
         return None
     season = dict(ev.get('season') or {})
-    if sport == 'ncaabase' and season.get('type') in (4, 5):
-        # College Baseball (Chris, Dec 7): ESPN files the super regionals (4) and the
-        # College World Series (5, "world-series") as their own season types; all postseason
+    if sport == 'ncaabase' and season.get('type') in (4, 5, 6):
+        # College Baseball (Chris, Dec 7): ESPN files the super regionals (4), the
+        # College World Series (5, "world-series") and its finals (6, "championship-series")
+        # as their own season types; all postseason
         season['type'] = 3
     if season.get('type') not in (2, 3):  # regular season and postseason only
         return None

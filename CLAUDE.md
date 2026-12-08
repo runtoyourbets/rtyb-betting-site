@@ -23,7 +23,7 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   Postseason pills after the season pills on every page with the season bar
   (sport.js spMount / phaseGames: Teams index, Stats), the team pages' Season
   Markets rows and Game Log pills (team_render.js). ESPN's super regionals and
-  College World Series (season types 4 and 5) are postseason (fetch_sport_games).
+  College World Series (season types 4, 5 and the finals' 6) are postseason (fetch_sport_games).
   Seasons kept: 2026 and 2025 only (sport_build.KEEP_ARCHIVES_BY; 2024 has no odds).
 - Odds fallback (Chris, Dec 7): a game still to play with no line in its
   first segment shows its full-game odds under a GAME chip (Odds, Slate,
