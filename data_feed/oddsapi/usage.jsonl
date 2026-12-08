@@ -117714,3 +117714,12 @@
 {"credits": 6, "endpoint": "/sports/basketball_ncaab/events/6bba72706477961301f1266ebd9b93ec/odds", "job": "live", "remaining": 3519507, "sport": "ncaab", "time": "2026-12-08T00:23:16+00:00"}
 {"credits": 6, "endpoint": "/sports/basketball_ncaab/events/4fb2738f150f4323a6a79052ddacebed/odds", "job": "live", "remaining": 3519501, "sport": "ncaab", "time": "2026-12-08T00:23:16+00:00"}
 {"credits": 0, "endpoint": "/sports/americanfootball_ncaaf/events", "job": "live", "remaining": 3519501, "sport": "ncaaf", "time": "2026-12-08T00:23:17+00:00"}
+{"credits": 0, "endpoint": "/sports/basketball_nba/events", "job": "live", "remaining": 3519501, "sport": "nba", "time": "2026-12-08T00:42:28+00:00"}
+{"credits": 9, "endpoint": "/sports/basketball_nba/events/47d21aa0e127c074ea66dd811163731b/odds", "job": "live", "remaining": 3519492, "sport": "nba", "time": "2026-12-08T00:42:28+00:00"}
+{"credits": 3, "endpoint": "/sports/basketball_nba/events/47d21aa0e127c074ea66dd811163731b/odds", "job": "live", "remaining": 3519489, "sport": "nba", "time": "2026-12-08T00:42:28+00:00"}
+{"credits": 9, "endpoint": "/sports/basketball_nba/events/a7a7abf6dcc5b365e26e34e4205f08db/odds", "job": "live", "remaining": 3519480, "sport": "nba", "time": "2026-12-08T00:42:28+00:00"}
+{"credits": 3, "endpoint": "/sports/basketball_nba/events/a7a7abf6dcc5b365e26e34e4205f08db/odds", "job": "live", "remaining": 3519477, "sport": "nba", "time": "2026-12-08T00:42:28+00:00"}
+{"credits": 0, "endpoint": "/sports/americanfootball_nfl/events", "job": "live", "remaining": 3519477, "sport": "nfl", "time": "2026-12-08T00:42:28+00:00"}
+{"credits": 0, "endpoint": "/sports/basketball_ncaab/events", "job": "live", "remaining": 3519477, "sport": "ncaab", "time": "2026-12-08T00:42:28+00:00"}
+{"credits": 6, "endpoint": "/sports/basketball_ncaab/events/f7ec0efcf5d69952991e0e2c88c604d5/odds", "job": "live", "remaining": 3519471, "sport": "ncaab", "time": "2026-12-08T00:42:28+00:00"}
+{"credits": 0, "endpoint": "/sports/americanfootball_ncaaf/events", "job": "live", "remaining": 3519471, "sport": "ncaaf", "time": "2026-12-08T00:42:29+00:00"}
