@@ -314,7 +314,7 @@
         <div class="mb-totals" id="mbTotals"></div>
         <div class="mb-filters">
           <div class="seg-tabs" id="mbPlan" style="margin-top:0"><button type="button" data-plan="" aria-pressed="true">All</button><button type="button" data-plan="premium" aria-pressed="false">Premium</button><button type="button" data-plan="free" aria-pressed="false">Free</button><button type="button" data-plan="comp" aria-pressed="false">Comp</button></div>
-          <input type="text" id="mbSearch" placeholder="Search name or email" aria-label="Search members">
+          <input type="search" id="mbSearch" name="mb-filter" placeholder="Search name or email" aria-label="Search members" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other">
         </div>
         <p class="status" id="mbStatus"></p>
         <div class="mb-scroll"><table id="mbTable"><thead><tr>
@@ -2916,6 +2916,13 @@
   document.getElementById('mbReload').addEventListener('click', mbLoad);
   document.getElementById('mbCsv').addEventListener('click', mbCsv);
   document.getElementById('mbSearch').addEventListener('input', function(e) { MB.q = e.target.value.trim(); mbRender(); });
+  // the browser's saved login fills this box with the admin's email (Chris, Dec 7): start it empty
+  (function() {
+    var box = document.getElementById('mbSearch');
+    function clear() { if (!box.dataset.typed && box.value) { box.value = ''; MB.q = ''; mbRender(); } }
+    box.addEventListener('keydown', function() { box.dataset.typed = '1'; });
+    [0, 300, 1000, 2500].forEach(function(ms) { setTimeout(clear, ms); });
+  })();
   document.getElementById('mbPlan').addEventListener('click', function(e) {
     var b = e.target.closest('[data-plan]'); if (!b) return;
     MB.plan = b.getAttribute('data-plan');

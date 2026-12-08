@@ -843,6 +843,8 @@ def leader_rows(sp, teams, games, k, scope):
 
 
 # the site's column order (Chris, Dec 7): Spread · Over/Under · Moneyline, then the Favorites / Underdogs twist
+# phones: shorter column labels so two never run together
+LEAD_SHORT = {'Over/Under': 'O/U', 'Moneyline': 'ML', 'Favorites spread': 'Fav spread', 'Underdogs spread': 'Dog spread', 'Home moneyline': 'Home ML'}
 LEAD_COLS = {'non': (('ats', 'Spread'), ('over', 'Over/Under'), ('su', 'Moneyline'), ('fav', 'Favorites spread'), ('dog', 'Underdogs spread')),
              'conf': (('home', 'Home spread'), ('over', 'Over/Under'), ('hsu', 'Home moneyline'), ('fav', 'Favorites spread'))}
 
@@ -854,7 +856,7 @@ def leaders_table(sp, sport, rows, scope, root):
     body = ''
     for i, (slug, name, _) in enumerate(order):
         R = rows[slug]
-        cells = ''.join(f'<td data-label="{esc(lbl)}">{R[m].html(push=m not in ("su", "hsu", "over"))}'
+        cells = ''.join(f'<td data-label="{esc(lbl)}" data-short="{esc(LEAD_SHORT.get(lbl, lbl))}">{R[m].html(push=m not in ("su", "hsu", "over"))}'
                         + (f' {front.units_pill(R[m].u, R[m].priced)}' if R[m].n and m != 'over' else '') + '</td>' for m, lbl in cols)
         body += (f'<tr><th scope="row"><a class="cf-lead-n" href="{root}{sp["slug"]}/conferences/{slug}/">'
                  f'<span class="cf-lead-rk">{i + 1}</span>{conf_logo(slug, name, 24, root)}<span>{esc(name)}</span></a></th>{cells}</tr>')
@@ -1013,16 +1015,13 @@ def launched(sp, conf):
 
 
 def tiles_html(sp, root, compact=False):
-    """A logo tile per conference page: logo, name and conference games played this season."""
+    """A small tile per conference page: its logo and name."""
     if sp['key'] not in LAUNCH:
         return ''
-    doc = sport_doc(sp)
     tiles = ''
-    for slug, name, conf in LAUNCH[sp['key']]:
-        n = len(Season(sp, doc.get('teams') or {}, doc.get('games') or {}, conf).finals)
-        tiles += (f'<a class="st-card cf-tile" href="{root}{sp["slug"]}/conferences/{slug}/">{conf_logo(slug, name, 40, root)}'
-                  f'<span class="cf-tile-c"><span class="cf-tile-n">{esc(name)}</span>'
-                  f'<span class="cf-tile-s">{n} conference game{"" if n == 1 else "s"}</span></span></a>')
+    for slug, name, conf in LAUNCH[sp['key']]:   # logo and name only (Chris, Dec 7: no game counts)
+        tiles += (f'<a class="st-card cf-tile" href="{root}{sp["slug"]}/conferences/{slug}/">{conf_logo(slug, name, 28, root)}'
+                  f'<span class="cf-tile-n">{esc(name)}</span></a>')
     more = front.more_link(f'{root}{sp["slug"]}/conferences/', 'All conferences')
     return f'<div class="cf-tiles{" cf-tiles-sm" if compact else ""}">{tiles}</div><div class="fr-links">{more}</div>'
 

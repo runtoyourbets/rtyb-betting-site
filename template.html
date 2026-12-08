@@ -2938,13 +2938,11 @@ __THEME_HEAD__
   .cf-gl-h { display: block; margin-top: 2px; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
   .cf-gl-g .tlogo, .cf-gl-g .team-badge { display: inline-flex; vertical-align: middle; }
   /* links to the conference pages (Chris, Dec 7): the arena's row, the Teams index, team pages */
-  .cf-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+  .cf-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
   .cf-tiles-sm { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .st-card.cf-tile { display: flex; flex-direction: row; align-items: center; gap: 12px; padding: 12px 14px; text-decoration: none; color: var(--text); }
+  .st-card.cf-tile { display: flex; flex-direction: row; align-items: center; gap: 10px; padding: 8px 12px; text-decoration: none; color: var(--text); }
   .st-card.cf-tile:hover { border-color: var(--accent); }
-  .cf-tile-c { display: grid; gap: 2px; min-width: 0; }
   .cf-tile-n { font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); color: var(--text); }
-  .cf-tile-s { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
   .tp-top { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; }
   .cf-team-chip { display: inline-flex; align-items: center; gap: 8px; margin: 6px 0 4px; padding: 6px 12px; border: 1px solid var(--card-border); border-radius: 999px; background: var(--panel);
     font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-team); color: var(--text); text-decoration: none; }
@@ -2992,6 +2990,7 @@ __THEME_HEAD__
     .cf-gl tr { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .cf-gl td.cf-gl-g { grid-column: 1 / -1; }
     .cf-gl colgroup { display: none; }
+    .cf-lead td::before { content: attr(data-short); }
     .cf-gl td.cf-res, .cf-gl td.cf-res:last-child { padding: 0; }
     .cf-gl tr { padding: 14px 0; gap: 8px; }
     .cf-gl th[scope="row"] .cf-gl-d, .cf-gl th[scope="row"] .cf-gl-r { display: inline-block; margin-right: 8px; }
