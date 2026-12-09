@@ -12,6 +12,7 @@ import os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONFIG = os.path.join(ROOT, 'config', 'access.json')
 SOURCE = os.path.join(ROOT, 'scripts', 'access_client.js')
+LINECHECK = os.path.join(ROOT, 'scripts', 'linecheck_client.js')   # the Line Check badge (scripts/linecheck.py), on every page
 
 
 def config():
@@ -23,6 +24,8 @@ def script():
     """assets/access.js: the helper with the config in it."""
     with open(SOURCE, encoding='utf-8') as f:
         src = f.read()
+    with open(LINECHECK, encoding='utf-8') as f:
+        src += '\n' + f.read()
     return src.replace('__ACCESS_CONFIG__', json.dumps(config(), ensure_ascii=False, separators=(',', ':')))
 
 

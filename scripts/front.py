@@ -978,6 +978,26 @@ def bet_num(c, x, g):
     return ''
 
 
+def lc_pick(m, side=None, bet=None):
+    """The Line Check pick for a bet (scripts/linecheck_client.js): home / away (spread,
+    moneyline), over / under (total), side-over / side-under (team total); '' for other markets."""
+    if m in ('ats', 'ml') and side in ('home', 'away'):
+        return side
+    if m == 'total' and bet in ('over', 'under'):
+        return bet
+    if m == 'tt' and side in ('home', 'away') and bet in ('over', 'under'):
+        return f'{side}-{bet}'
+    return ''
+
+
+def lc_attr(sport, gid, seg, m, side=None, bet=None):
+    """data-lc for the Line Check badge, or '' (nothing to check)."""
+    pick = lc_pick(m, side, bet)
+    if not pick or gid is None or not seg:
+        return ''
+    return f' data-lc="{esc(sport.sp["slug"])}|{esc(gid)}|{esc(seg)}|{esc(m)}|{esc(pick)}"'
+
+
 def trend_tag(sport, c):
     """The card's market tag; the NHL / MLB spread is the Puck Line / Run Line."""
     t = c['tag'].replace(' ATS', ' Spread')
@@ -1005,7 +1025,7 @@ def trend_row(sport, c, x, g, root, now, last=''):
             f'{opens}>'
             f'<span class="tr-time">{esc(when)}</span><span class="tr-match">{sport.link(g["away"], esc(sport.code(g["away"])), root)} @ '
             f'{sport.link(g["home"], esc(sport.code(g["home"])), root)}</span>'
-            f'<span class="tr-bet">{bet}</span>{caret}</div>'
+            f'<span class="tr-bet"{lc_attr(sport, g.get("id"), c.get("seg"), c.get("mk"), x.get("side"), x.get("bet"))}>{bet}</span>{caret}</div>'
             + (f'<p class="tr-last">{esc(last)}</p>' if last else ''))
 
 
@@ -1270,6 +1290,8 @@ def hot_kind_head(sport, kind, show_sport, right=''):
 
 def hot_matchup_card(sport, p, g, root, now, show_sport):
     c, x = {'seg': p['k'], 'mk': p['m']}, {'label': p.get('bet') or ''}
+    if p.get('m') == 'total' and (p.get('bet') or '').lower() in ('over', 'under'):
+        x['bet'] = p['bet'].lower()   # Line Check: the total's side
     lines = ''.join(f'<p class="ht-line">{sport.link(l["t"], sport.badge(l["t"], 18, root) + " " + esc(sport.code(l["t"])), root)}'
                     f'<span class="ht-lw">{esc(l["word"])}</span><span class="ht-lp">{esc(l["pct"])} <span class="mx-rec nw">({esc(l["rec"])})</span></span></p>'
                     for l in p['lines'])
@@ -1284,6 +1306,8 @@ def hot_team_card(sport, p, g, root, now, show_sport):
     icon, name = TT_BADGE.get(p['badge'], ('', p['badge']))
     c = {'seg': p['k'], 'mk': p['m']}
     x = {'side': p['side']} if p.get('side') else {'label': (p.get('word') or '') + (f" {p['num']}" if p.get('m') in ('btts', 'ml3') and p.get('num') else '')}
+    if p.get('side') and p.get('m') == 'tt' and (p.get('word') or '').lower() in ('over', 'under'):
+        x['bet'] = p['word'].lower()   # Line Check: the team total's side
     pr = f'{round(p["rate"] * 100)}% ({p["w"]}-{p["l"]})'
     tip = info_tip(name, tip_body(f'{name} · {p["split"]}', p.get('tip') or ''))
     return (f'<div class="st-card tr-card ht-card ht3" data-kind="team">{hot_kind_head(sport, "Team", show_sport, esc(icon + " " + name) + tip)}'
@@ -1523,6 +1547,18 @@ def streak_line(sport, m, st, k):
     return f"{w} · {st['n']} straight"
 
 
+def lc_streak(x):
+    """data-lc for a streak (the streak keeps going): a cover / win run backs the team,
+    a loss run its opponent, an Over / Under run that side of the game total."""
+    sport, g, side, m, kind = x['sport'], x['game'], x['side'], x['m'], (x.get('st') or {}).get('kind')
+    other = 'home' if side == 'away' else 'away'
+    if m in ('ats', 'ml') and kind in ('W', 'L'):
+        return lc_attr(sport, g.get('id'), x['k'], m, side if kind == 'W' else other)
+    if m == 'total' and kind in ('O', 'U'):
+        return lc_attr(sport, g.get('id'), x['k'], 'total', bet='over' if kind == 'O' else 'under')
+    return ''
+
+
 def preview_lead_teams(key, now_utc):
     """The teams of today's published Preview's lead game (key: 'all' or a
     sport), so Streak to Watch doesn't repeat it."""
@@ -1672,14 +1708,14 @@ def streak_item(x, i, now_utc, root, hub, phone_more):
     head = f'<div class="st-head"><h4>{sp_tag}</h4></div>' if sp_tag else ''
     big = (f'<div class="sw-big">{head}'
            f'<div class="tw-main">{sport.link(slug, sport.badge(slug, 84, root), root, "tw-logo")}<div class="tw-copy">'
-           f'{sport.link(slug, esc(sport.full_name(slug)), root, "tw-name")}<p class="tw-line">{line}</p></div></div>'
+           f'{sport.link(slug, esc(sport.full_name(slug)), root, "tw-name")}<p class="tw-line"{lc_streak(x)}>{line}</p></div></div>'
            f'<div class="tw-next"><p class="tw-next-l">Next matchup</p><p class="tw-next-g">{sport.link(opp, sport.badge(opp, 24, root), root, "tw-opp")}'
            f'<span>{next_txt(sport, x, now_utc)}</span></p></div></div>')
     # two lines: the heat chip · icon (home) · logo · code · the full streak, then opponent + time;
     # the first row under the top block carries the MORE STREAKS TO WATCH divider
     row = (f'<p class="sw-div">More streaks to watch</p>'
            f'<div class="sw-row"><span class="sw-l1"><span class="sk-len {heat_cls(x["st"]["n"])}">{x["st"]["n"]}</span>{"" if hub else icons.sport_icon(sport.sp)}{sport.link(slug, sport.badge(slug, 22, root), root, "sw-logo")}'
-           f'<span class="sw-code">{esc(sport.code(slug))}</span><span class="sw-line">{line}</span></span>'
+           f'<span class="sw-code">{esc(sport.code(slug))}</span><span class="sw-line"{lc_streak(x)}>{line}</span></span>'
            f'<span class="sw-next">{next_txt(sport, x, now_utc, short=True)}</span></div>')
     cls = 'sw-item' + (' sw-top' if i == 0 else '') + (' sw-first' if i == 1 else '') + (' sw-more' if i > STREAK_PHONE else '')
     lead = ' data-lead' if x.get('lead') else ''
@@ -1957,7 +1993,7 @@ def streak_ix_card(x, now_utc, root, tag=False):
     what = streak_line(sport, x['m'], x['st'], x['k']).split(' · ')[0]
     sp_tag = f'<span class="sl-sport ixs-sport">{icons.sport_icon(sport.sp)}{esc(sport.label)}</span>' if tag else ''
     return (f'<div class="st-card tw-card ixs-card">{sp_tag}<div class="tw-main">{sport.link(slug, sport.badge(slug, 56, root), root, "tw-logo")}<div class="tw-copy">'
-            f'{sport.link(slug, esc(sport.full_name(slug)), root, "tw-name")}<p class="tw-line"><span class="sk-len {heat_cls(x["st"]["n"])}">{x["st"]["n"]}</span>{sports.line_abbr(esc(what))}</p></div></div>'
+            f'{sport.link(slug, esc(sport.full_name(slug)), root, "tw-name")}<p class="tw-line"{lc_streak(x)}><span class="sk-len {heat_cls(x["st"]["n"])}">{x["st"]["n"]}</span>{sports.line_abbr(esc(what))}</p></div></div>'
             f'<div class="tw-next"><p class="tw-next-l">Next matchup</p><p class="tw-next-g">{sport.link(opp, sport.badge(opp, 24, root), root, "tw-opp")}'
             f'<span>{vs} {esc(sport.full_name(opp))} &middot; {ix_when(g, now_utc)}</span></p></div></div>')
 

@@ -1794,6 +1794,8 @@ def main():
     # Last: share tags, analytics and footer links on every page; sitemap.xml, robots.txt
     # off-season sports' pages kept from today's first build are already finished: leave them as they are
     seo.KEEP = {sp['slug'] for sp in sports.SPORTS if sp['key'] in _REBUILD and not _REBUILD[sp['key']]}
+    import linecheck
+    print('Line Check:', linecheck.write_all())   # {slug}/linecheck.json: every game's open, now and move (the badge)
     sitemap_urls = seo.finish()
     print('content/seo: {title} titles, {description} descriptions, {about} About blocks'.format(**seo.COUNTS))
     dashed = hyphens.plain_files()   # plain hyphens in everything written, content/ included

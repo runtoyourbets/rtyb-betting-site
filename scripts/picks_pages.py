@@ -325,7 +325,10 @@ def card(sport, p, root, lead=None, hidden=False):
     # the ids say nothing about the pick (a pick's own id names its side and market)
     pid = hashlib.sha1(p['id'].encode('utf-8')).hexdigest()[:12]
     key = hashlib.sha1(f"{p['id']}|{body_lead}".encode('utf-8')).hexdigest()[:12]
-    BODIES[key] = (f'<p class="pk-pick">{esc(picks_v2.line_words(p["pick"], sport.key))} <span class="pk-price">{esc(price_txt(p["price"]))}</span></p>'
+    # Line Check (Chris, Dec 9): in the unlocked body only, so a locked card never shows its side
+    lc = front.lc_attr(sport, p.get('game'), p.get('seg'), p.get('mkt'), side=p.get('sel'),
+                       bet={'hi': 'over', 'lo': 'under'}.get(p.get('sel')) if p.get('mkt') == 'total' else None)
+    BODIES[key] = (f'<p class="pk-pick"{lc}>{esc(picks_v2.line_words(p["pick"], sport.key))} <span class="pk-price">{esc(price_txt(p["price"]))}</span></p>'
                    f'{stat_block(sport, p, body_lead)}')
     badges = (f'<div class="pk-nar" aria-label="Narratives">{nar}</div>' if lead == 'Stacked'
               else f'<div class="pk-nar pk-nar-lock" aria-label="Narratives">{nar}</div>')

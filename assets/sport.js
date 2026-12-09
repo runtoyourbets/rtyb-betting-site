@@ -3915,6 +3915,21 @@
     var t = String(c.tag || '');
     return c.mk === 'ats' && atsWord() !== 'ATS' ? t.replace(/\b(Spread|ATS)$/, atsWord()) : t;
   }
+  // Line Check (Chris, Dec 9; scripts/linecheck_client.js draws the badge): data-lc for a bet
+  function lcAttr(id, seg, m, side, bet) {
+    var pick = (m === 'ats' || m === 'ml') && (side === 'home' || side === 'away') ? side
+      : m === 'total' && (bet === 'over' || bet === 'under') ? bet
+      : m === 'tt' && (side === 'home' || side === 'away') && (bet === 'over' || bet === 'under') ? side + '-' + bet : '';
+    return pick && id != null && seg ? ' data-lc="' + esc(SPORT_SLUG + '|' + id + '|' + seg + '|' + m + '|' + pick) + '"' : '';
+  }
+  // a streak keeps going: a win / cover run backs the team, a loss run its opponent, an Over / Under run that side
+  function lcStreak(s, g) {
+    if (!g) return '';
+    var side = g.home === s.t ? 'home' : 'away', other = side === 'home' ? 'away' : 'home', m = { su: 'ml', ats: 'ats', tot: 'total' }[s.m];
+    if ((m === 'ml' || m === 'ats') && (s.kd === 'W' || s.kd === 'L')) return lcAttr(g.id, s.k, m, s.kd === 'W' ? side : other);
+    if (m === 'total' && (s.kd === 'O' || s.kd === 'U')) return lcAttr(g.id, s.k, 'total', null, s.kd === 'O' ? 'over' : 'under');
+    return '';
+  }
   // a Bet row's number (Chris, Nov 30): the team's spread line (-1.5), its
   // moneyline price (+130), the total's line (Over 55.5); none before lines post
   function trBetNum(g, c, x) {
@@ -3945,7 +3960,7 @@
       // the trend's "Last time" line under the row: hover or click (desktop), tap (phones, ▾)
       return '<div class="tr-row' + (last ? ' tr-has-last' : '') + '"' + (i >= TR_ROWS ? ' hidden data-extra' : '') + (last ? ' tabindex="0" aria-expanded="false"' : '') + '><span class="tr-time">' + esc(rowStatus(g)) + '</span>' +
         '<span class="tr-match">' + codeLink(g.away) + ' @ ' + codeLink(g.home) + '</span>' +
-        '<span class="tr-bet">' + bet + '</span>' + (last ? '<i class="tr-caret" aria-hidden="true">&#9662;</i></div><p class="tr-last">' + esc(last) + '</p>' : '</div>');
+        '<span class="tr-bet"' + lcAttr(g.id, c.seg, c.mk, x.side, x.bet || (c.mk === 'total' && /^(over|under)/i.test(String(x.label || '')) ? String(x.label).split(' ')[0].toLowerCase() : null)) + '>' + bet + '</span>' + (last ? '<i class="tr-caret" aria-hidden="true">&#9662;</i></div><p class="tr-last">' + esc(last) + '</p>' : '</div>');
     }).join('');
     var more = list.length > TR_ROWS ? '<button type="button" class="tr-more tr-all">More</button>' : '';
     var rec = c.mk === 'ml3' && c.avg != null
@@ -5965,10 +5980,10 @@
   }
   // chip · logo + code (no underline) + streak, the next game under it
   // the name, never cut off: pro teams the nickname (Bruins), college the school; it wraps when it must
-  function skLine(s, sub) {
+  function skLine(s, sub, g) {
     return '<div class="stk-row sk-line"><span class="sk-len ' + heatCls(s.n) + '">' + s.n + '</span>' +
       '<span class="stk-l1">' + teamLink(s.t, badge(s.t, 20) + '<span class="sk-nm">' + esc(shortName(s.t)) + '</span>') +
-      '<span class="stk-run">' + lineAbbr(esc(skWhat(s))) + '</span></span>' +
+      '<span class="stk-run"' + lcStreak(s, g) + '>' + lineAbbr(esc(skWhat(s))) + '</span></span>' +
       (sub ? '<span class="stk-l2">' + esc(sub) + '</span>' : '') + '</div>';
   }
   function skWatchList() {
@@ -6096,7 +6111,7 @@
     var s = x.s, g = x.g, opp = g.away === s.t ? g.home : g.away, tu = teamUrl(s.t), ou = teamUrl(opp);
     function a(u, cls, html) { return u ? '<a class="' + cls + '" href="' + u + '">' + html + '</a>' : '<span class="' + cls + '">' + html + '</span>'; }
     return '<div class="st-card tw-card ixs-card"><div class="tw-main">' + a(tu, 'tw-logo', badge(s.t, 56)) + '<div class="tw-copy">' +
-      a(tu, 'tw-name', esc(skFull(s.t))) + '<p class="tw-line"><span class="sk-len ' + heatCls(s.n) + '">' + s.n + '</span>' + lineAbbr(esc(skWhat(s))) + '</p></div></div>' +
+      a(tu, 'tw-name', esc(skFull(s.t))) + '<p class="tw-line"' + lcStreak(s, g) + '><span class="sk-len ' + heatCls(s.n) + '">' + s.n + '</span>' + lineAbbr(esc(skWhat(s))) + '</p></div></div>' +
       '<div class="tw-next"><p class="tw-next-l">Next matchup</p><p class="tw-next-g">' + a(ou, 'tw-opp', badge(opp, 24)) +
       '<span>' + (g.away === s.t ? '@ ' : 'vs ') + esc(skFull(opp)) + ' &middot; ' + esc(skWhenTxt(g)) + '</span></p></div></div>';
   }
@@ -6118,7 +6133,7 @@
     list.sort(SKF.wsort === 'next' ? function(a, b) { return (a.g.start || '').localeCompare(b.g.start || '') || b.s.n - a.s.n; } : function(a, b) { return b.s.n - a.s.n || (a.g.start || '').localeCompare(b.g.start || ''); });
     var shown = list.slice(0, SKF.wn);
     var more = list.length > shown.length ? '<button type="button" class="sk-more" data-sk-step="wn">More</button>' : '';
-    var body = list.length ? '<div class="sk-wgrid">' + skRows(shown, function(x) { return skLine(x.s, x.sub); }) + '</div>' + more
+    var body = list.length ? '<div class="sk-wgrid">' + skRows(shown, function(x) { return skLine(x.s, x.sub, x.g); }) + '</div>' + more
       : '<p class="tp-none">No streaks of ' + (SK.min_tonight || 3) + ' or more on the line for these picks.</p>';
     return skHead('In Play ' + (SK.weekly ? (SK_DATE ? t.label : 'This Week') : t.mode === 'next' || SK_DATE ? skDayLabel(t.day) : 'Today'), skSorts('data-sk-wsort', SKF.wsort)) + '<div class="st-card sk-card sk-plain">' + body + '</div>';
   }
