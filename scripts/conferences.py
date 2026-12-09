@@ -345,7 +345,8 @@ def future_games(sport, members, now):
 
 
 def matchups_block(sp, sport, members, name, slug, today, now, root):
-    xs = future_games(sport, members, now)
+    need = sports.MIN_BOOKS.get(sport.key)
+    xs = [x for x in future_games(sport, members, now) if not need or x[1].get('nb', need) >= need]   # 2+ books (Chris, Dec 9)
     conf = [x for x in xs if x[1]['away'] in members and x[1]['home'] in members]
     pick = (conf or xs)[:MATCHUPS]
     if not pick:

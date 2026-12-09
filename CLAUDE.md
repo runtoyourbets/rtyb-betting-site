@@ -57,6 +57,21 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   back-to-back). The season pills sit under each section's header (Season
   Markets, Game Log, Situational Results, Lines & Results), each section
   switching on its own (build_site.season_sections, assets/matchup.js).
+- Line Check (Chris, Dec 9): a badge on every Trends, Streaks and Picks bet, every sport: Line Check ·
+  Agree (the line moved the same way as the bet) / Disagree (the other way) / Steady (no real move).
+  A move: half a point or more on a spread or total, or 2%+ in no-vig price on the same number;
+  moneyline 2%+ in no-vig win chance; a Puck Line / Run Line 1.5 flip is no move. Every build writes
+  {slug}/linecheck.json (scripts/linecheck.py: open, now, move per game, segment and market); cards
+  tag their bet with data-lc="slug|id|seg|market|pick" (front.lc_attr / lc_streak, sport.js lcAttr /
+  lcStreak; a pick's badge sits in its unlocked body only); scripts/linecheck_client.js (part of
+  assets/access.js) draws the chip (tight rows: the dot and the word), the hover line and the popover
+  (phones: a sheet): open, now, the move, "Moves like this" from data_feed/linecheck_records.json
+  (30+ bets, units hidden for guests). Glossary: Line Check (term:line-check). Next: Picks unit sizes,
+  Matchups / Odds arrows, then Edge Plays after the 3-season backtest.
+- College sports' games need books (Chris, Dec 9; sports.MIN_BOOKS): a College Basketball, Football or
+  Baseball game shows on Odds, Matchups, the slates and the conference blocks only once 2+ books
+  post a line for it (data.json `nb`, sport_build.book_count; sport.js enoughBooks; front.game_lined).
+  Lower-division games never get lines; Game Logs and team pages keep every game.
 - 3-way ML exists for NHL only (no 3-way tab, record or data anywhere else,
   including MLB's F5).
   Weekly: NFL, NCAAF (date bars, calendars and day records become weeks).

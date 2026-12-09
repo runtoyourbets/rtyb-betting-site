@@ -438,6 +438,19 @@
     if (g.state === 'in') return liveHtml(g);
     return g.start ? esc(timeET(g.start)) : 'TBD';
   }
+  // College sports (Chris, Dec 9; sports.MIN_BOOKS): a game shows on Odds and Matchups only once
+  // 2+ books post a line for it (lower-division games never get one); Game Logs keep every game
+  var MIN_BOOKS = { ncaab: 2, ncaaf: 2, ncaabase: 2 };
+  function enoughBooks(n) { var need = MIN_BOOKS[D.sport]; return !need || (n || 0) >= need; }
+  function oddsBookCount(og) {
+    var seen = {};
+    [og.books || {}, (og.full || {}).books || {}].forEach(function(bs) {
+      Object.keys(bs).forEach(function(k) { var mk = bs[k] || {}; Object.keys(mk).forEach(function(m) {
+        var by = mk[m] || {}; Object.keys(by).forEach(function(b) { if (by[b]) seen[b] = 1; });
+      }); });
+    });
+    return Object.keys(seen).length;
+  }
   // A game with no saved line for any market of the segment shows nowhere
   // (Matchups, Odds, Trends rows, hub); MLB's card covers the 1st inning and F5
   function lined(g, k) {
@@ -810,6 +823,7 @@
         autoGame = seg(k).label; k = 'game';
       }
       games = games.filter(function(g) { return (k === '2h' ? h2Past(g, lined(g, '2h')) : g.state === 'pre' || lined(g, k)) && confGame(g); });
+      games = games.filter(function(g) { return enoughBooks(g.nb); });
       var fbUsed = k !== 'game' && k !== '2h' && games.some(function(g) { return cardFallback(g, k) === 'game'; });
       var html = (weeks ? weekBar(weeks, cur, thisWeek) : dateBar(cur, dates, true)) + gmSegBar(k, h2, weeks ? keys.indexOf(cur) < keys.indexOf(thisWeek) : cur < todayET(), fbUsed) +
         (autoGame ? '<p class="odds-note odds-fb-note">No ' + esc(autoGame) + ' lines posted yet, so these are the full-game odds.</p>' : '') + resultsBox(games, k, title);
@@ -5082,6 +5096,7 @@
         else games = games.filter(function(g) { var s = (gsrc(g, k).books || {})[k] || {}; return g.state === 'pre' || Object.keys(s).some(function(m) { return s[m] && Object.keys(s[m]).length; }); });
         if (one) games = games.filter(function(g) { return g.away === one.away && g.home === one.home; });
         else games = games.filter(confGame);
+        if (!one) games = games.filter(function(g) { return enoughBooks(oddsBookCount(g)); });
         // football weeks: finished games drop to the bottom, in start order
         if (weeks) games = games.filter(function(g) { return g.state !== 'final'; }).concat(games.filter(function(g) { return g.state === 'final'; }));
         if (k === 'game' && !games.some(function(g) { return g.full; })) { /* no full-game lines saved for this slate */ }

@@ -239,6 +239,9 @@ def game_lined(sport, g, k=None):
     counts its full-game lines when k is None (Chris, Dec 7: the first
     segment first, the game's odds when its books haven't posted it yet),
     so it reaches the Slate; a finished game keeps the first-segment rule."""
+    need = sports.MIN_BOOKS.get(sport.key)
+    if need and g.get('nb', need) < need:
+        return False   # college (Chris, Dec 9): fewer than 2 books post a line, so it shows nowhere
     keys = [k] if k else sport.seg_keys()
     if sport.doc.get('sportType') == 'baseball' and not k:
         keys = ['1i', 'f5']

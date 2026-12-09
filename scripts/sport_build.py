@@ -290,6 +290,20 @@ def best_price(market, books):
         return None
 
 
+# books with a line for a game, any segment or market: {(sport key, date, away, home): n}
+BOOK_COUNT = {}
+
+
+def book_count(row):
+    """How many books post a line for an odds-file game (its segments and its full game)."""
+    seen = set()
+    for books in (row.get('books') or {}, ((row.get('full') or {}).get('books')) or {}):
+        for mk in books.values():
+            for by in (mk or {}).values():
+                seen.update(b for b, v in (by or {}).items() if v)
+    return len(seen)
+
+
 def write_odds_page(sp, slug_dir, now_utc, schedule, meta=None, extra=None, weeks=None):
     """The Odds page's data (assets/sport.js), for every scheduled game:
 
@@ -456,6 +470,8 @@ def write_odds_page(sp, slug_dir, now_utc, schedule, meta=None, extra=None, week
                         used.update(by)
             rows.append(game)
         days[d] = len(rows)
+        for r in rows:   # college sports show a game on Odds / Matchups only with 2+ books (Chris, Dec 9)
+            BOOK_COUNT[(sp['key'], d, r['away'], r['home'])] = book_count(r)
         books_cfg.note(sp['key'], d, rows)
         if any(g['books'] for g in rows):
             line_days.append(d)
@@ -1547,6 +1563,13 @@ def build(sp, teams_list, now_utc=None):
                           'h2': ((g.get('fo') or {}).get('2h') if sp['family'] != 'period' and g.get('state') in ('final', 'post') else None)} for g in day]
                      for d, day in odds_days.items()}
     write_odds_page(sp, slug_dir, now_utc, odds_schedule, weeks=odds_weeks)
+    if sports.MIN_BOOKS.get(sp['key']):
+        # College sports (Chris, Dec 9): each game's book count (assets/sport.js shows a game on
+        # Matchups only with sports.MIN_BOOKS books; lower-division games never get lines)
+        for d, day in doc['games'].items():
+            for g in day:
+                g['nb'] = BOOK_COUNT.get((sp['key'], d, g['away'], g['home']), 0)
+        write_json(os.path.join(slug_dir, 'data.json'), doc)
     import hub   # the Arena hub (/{slug}/): Matchup of the Day, after the odds files it prices from
     hub.build(sp, doc, trends_doc, slug_dir, now_utc)
     import h2h   # the head to head pages' angle ({slug}/h2h.json)

@@ -48,3 +48,20 @@ class PickTest(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class CollegeBooksTest(unittest.TestCase):
+    """College games need 2+ books to show (Chris, Dec 9; sports.MIN_BOOKS)."""
+    def test_game_lined_needs_two_books(self):
+        import sports
+        sp = next(s for s in sports.SPORTS if s['key'] == 'ncaab')
+        sport = front.Sport(sp)
+        g = {'state': 'pre', 'odds': {'1h': {'total': {'line': 70.5, 'over': -110, 'under': -110}}}}
+        self.assertTrue(front.game_lined(sport, dict(g, nb=3)))
+        self.assertFalse(front.game_lined(sport, dict(g, nb=1)))
+        self.assertFalse(front.game_lined(sport, dict(g, nb=0)))
+
+    def test_book_count(self):
+        import sport_build
+        row = {'books': {'1h': {'ats': {'dk': {'home': {}}, 'fd': {'home': {}}}}}, 'full': {'books': {'game': {'ml': {'dk': {'home': -110}, 'mgm': {'home': -105}}}}}}
+        self.assertEqual(sport_build.book_count(row), 3)
