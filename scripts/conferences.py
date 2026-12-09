@@ -1099,10 +1099,15 @@ def leaders_table(sp, sport, rows, scope, root, view='pct'):
             if not r.n:
                 return '-'
             return r.html(push) if view == 'pct' else f'{u_txt(r)} <span class="cf-rec">({r.rec(push)})</span>'
-        cells = ''.join(f'<td data-label="{esc(lbl)}" data-short="{esc(LEAD_SHORT.get(lbl, lbl))}">{cell(m)}</td>' for m, lbl in cols)
+        def sv(m):   # sort values (the sortable columns, Chris Dec 9): the rate and the units; no games, none
+            r = R[m]
+            return (f' data-v="{r.pct}" data-u="{round(r.u, 2) if r.priced else -999}"') if r.n else ''
+        cells = ''.join(f'<td data-m="{m}"{sv(m)} data-label="{esc(lbl)}" data-short="{esc(LEAD_SHORT.get(lbl, lbl))}">{cell(m)}</td>' for m, lbl in cols)
         body += (f'<tr data-cfg="{group_of(sp, _)}"><th scope="row"><a class="cf-lead-n" href="{root}{sp["slug"]}/conferences/{slug}/">'
                  f'<span class="cf-lead-rk">{i + 1}</span>{conf_logo(slug, name, 24, root)}<span>{esc(name)}</span></a></th>{cells}</tr>')
-    head = '<tr><th scope="col">Conference</th>' + ''.join(f'<th scope="col">{esc(lbl)}</th>' for _, lbl in cols) + '</tr>'
+    head = '<tr><th scope="col">Conference</th>' + ''.join(
+        f'<th scope="col" class="cf-sort" data-m="{m}" aria-sort="{"descending" if m == first else "none"}" tabindex="0">{esc(lbl)}<span class="arrow">{"&#9660;" if m == first else ""}</span></th>'
+        for m, lbl in cols) + '</tr>'
     return f'<table class="cf-tbl cf-lead"><thead>{head}</thead><tbody>{body}</tbody></table>'
 
 
@@ -1122,6 +1127,46 @@ LEAD_JS = """<script>
     if (n) n.hidden = false;
     if (o) o.hidden = true;
   });
+  // sorting (Chris, Dec 9): the market pills on top (Spread · Total · Moneyline; baseball Moneyline ·
+  // Total · Run Line) or a column header; the same column in every season, segment and view
+  var EQ = [['ats', 'home'], ['su', 'hsu'], ['over'], ['fav'], ['dog']];
+  var first = box.querySelector('table.cf-lead th[data-m]');
+  var S = { m: first ? first.getAttribute('data-m') : 'ats', dir: -1 };
+  function same(m) { for (var i = 0; i < EQ.length; i++) if (EQ[i].indexOf(m) !== -1) return EQ[i]; return [m]; }
+  function num(td, a) { var v = td && td.getAttribute(a); return v === null || v === '' ? null : +v; }
+  function sortAll() {
+    box.querySelectorAll('[data-lp]').forEach(function(pane) {
+      var t = pane.querySelector('table.cf-lead'); if (!t) return;
+      var units = pane.getAttribute('data-lp').slice(-6) === '|units';
+      var ths = [].slice.call(t.querySelectorAll('thead th[data-m]')), ms = ths.map(function(x) { return x.getAttribute('data-m'); });
+      var m = ms.indexOf(S.m) !== -1 ? S.m : (same(S.m).filter(function(x) { return ms.indexOf(x) !== -1; })[0] || ms[0]);
+      var a = units ? 'data-u' : 'data-v', b = units ? 'data-v' : 'data-u';
+      var tb = t.tBodies[0], rows = [].slice.call(tb.rows);
+      rows.sort(function(x, y) {
+        var cx = x.querySelector('td[data-m="' + m + '"]'), cy = y.querySelector('td[data-m="' + m + '"]');
+        var vx = num(cx, a), vy = num(cy, a);
+        if (vx === null || vx === -999) return (vy === null || vy === -999) ? 0 : 1;
+        if (vy === null || vy === -999) return -1;
+        return (vx - vy) * S.dir || ((num(cx, b) || 0) - (num(cy, b) || 0)) * S.dir;
+      });
+      rows.forEach(function(r, i) { tb.appendChild(r); var k = r.querySelector('.cf-lead-rk'); if (k) k.textContent = i + 1; });
+      ths.forEach(function(th) {
+        var on = th.getAttribute('data-m') === m;
+        th.setAttribute('aria-sort', on ? (S.dir < 0 ? 'descending' : 'ascending') : 'none');
+        th.querySelector('.arrow').textContent = on ? (S.dir < 0 ? '\u25BC' : '\u25B2') : '';
+      });
+    });
+    box.querySelectorAll('[data-ls]').forEach(function(x) { x.setAttribute('aria-pressed', String(same(S.m).indexOf(x.getAttribute('data-ls')) !== -1)); });
+  }
+  function pick(m) { S.dir = S.m === m ? -S.dir : -1; S.m = m; sortAll(); }
+  box.addEventListener('click', function(e) {
+    var b = e.target.closest('[data-ls], th[data-m]');
+    if (b) pick(b.getAttribute(b.hasAttribute('data-ls') ? 'data-ls' : 'data-m'));
+  });
+  box.addEventListener('keydown', function(e) {
+    var th = e.target.closest && e.target.closest('th[data-m]');
+    if (th && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pick(th.getAttribute('data-m')); }
+  });
 })();
 </script>"""
 
@@ -1136,7 +1181,15 @@ def leaders_block(sp, sport, doc, root):
     pills = ''
     for kind, opts, cur in (('season', [(str(i), lbl) for i, (lbl, _) in enumerate(seasons)], '0'),
                             ('scope', [('non', 'Non-conference'), ('conf', 'Conference')], 'non'),
-                            ('seg', segs, segs[0][0]), ('view', [('pct', '%'), ('units', 'Units')], 'pct')):
+                            ('seg', segs, segs[0][0]), ('mkt', None, None), ('view', [('pct', '%'), ('units', 'Units')], 'pct')):
+        if kind == 'mkt':   # the market pills sort the table (Chris, Dec 9): spread sports open on Spread, baseball on Moneyline
+            mk = [('ats', 'Spread'), ('over', 'Total'), ('su', 'Moneyline')]
+            if sp['key'] in sports.BASEBALL_WORDS:
+                mk = [('su', 'Moneyline'), ('over', 'Total'), ('ats', 'Run Line')]
+            pills += ('<div class="seg-toggle" role="group" aria-label="Sort by">' + ''.join(
+                f'<button class="seg-btn" type="button" data-ls="{v}" aria-pressed="{str(i == 0).lower()}">{esc(lbl)}</button>'
+                for i, (v, lbl) in enumerate(mk)) + '</div>')
+            continue
         pills += ('<div class="seg-toggle" role="group">' + ''.join(
             f'<button class="seg-btn{" cf-units-pill" if v == "units" else ""}" type="button" data-lk="{kind}" data-lv="{v}" aria-pressed="{str(v == cur).lower()}">{esc(lbl)}</button>'
             for v, lbl in opts) + '</div>')
@@ -1150,12 +1203,12 @@ def leaders_block(sp, sport, doc, root):
                     panes += f'<div data-lp="{i}|{scope}|{k}|{view}"{"" if on else " hidden"}>{leaders_table(sp, sport, rows, scope, root, view)}</div>'
     if sp['key'] in sports.BASEBALL_WORDS:   # baseball: ranked by the moneyline (its first column)
         notes = ('<p class="cf-note" data-ln="non">Non-conference: every game its teams played against a team from outside the conference, '
-                 'graded at the closing line. Moneyline: W-L; Over/Under: O-U; Run Line: W-L-P. Ranked by moneyline win % (Units: by moneyline units; 1 unit a game at the closing price).</p>'
+                 'graded at the closing line. Moneyline: W-L; Over/Under: O-U; Run Line: W-L-P. Ranked by moneyline win % (Units: by moneyline units; 1 unit a game at the closing price); tap a market or a column to re-rank.</p>'
                  '<p class="cf-note" data-ln="conf" hidden>Conference: regular-season games between two of its teams (the tournament left out). '
                  'Ranked by how often the home team won.</p>')
     else:
         notes = ('<p class="cf-note" data-ln="non">Non-conference: every game its teams played against a team from outside the conference, '
-                 'graded at the closing line. Spread: W-L-P; Over/Under: O-U; Moneyline: W-L. Ranked by spread cover % (Units: by spread units; 1 unit a game at the closing price).</p>'
+                 'graded at the closing line. Spread: W-L-P; Over/Under: O-U; Moneyline: W-L. Ranked by spread cover % (Units: by spread units; 1 unit a game at the closing price); tap a market or a column to re-rank.</p>'
                  '<p class="cf-note" data-ln="conf" hidden>Conference: regular-season games between two of its teams (the tournament left out). '
                  'Ranked by how often the home team covered.</p>')
     return (f'<section class="fr-sec cf-sec" id="cf-leaders"><div class="fr-head"><h2>Conference Leaders</h2></div>'

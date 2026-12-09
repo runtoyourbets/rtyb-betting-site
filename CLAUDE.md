@@ -119,8 +119,10 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   The blocks: Standings
   (the Teams index for its teams, sport.js data-conf: Conference · All ·
   Non-conference pills, Conference once a conference game is graded, else All;
-  the season pills under them), then Matchups (2), Odds (3), Streaks (3),
-  Trends (3, Matchup and Team), Picks (only when it has some), Postseason (every
+  the season pills under them), then Matchups, Odds, Streaks,
+  Trends (Matchup and Team), Picks (only when it has some), 2 cards each (Chris, Dec 9;
+  on desktop as many as fit sit under the Standings table beside Leaders, sport.js
+  cfFeatPlace, the rest full width), Postseason (one line a game on desktop) (every
   archived season's conference tournament: 1st Half | Game | 2nd Half tabs,
   then the season pills; the champion card with that segment's tally
   (Favorites-Underdogs ATS, Favorites-Underdogs ML, Over-Under, the champion's
@@ -206,6 +208,9 @@ how to push safely and what's still open: HANDOFF.md (read it first).
     (`--bad`), gold in between (`--push-text`: #F5C542 dark, #A67C00 light so it
     reads on white). Fills belong to result cells only (odds, matchups, game logs).
     Guests never see units (config/access.json hide_for_guests.units).
+  - Conference Leaders (Chris, Dec 9): market pills sort the table (Spread · Total · Moneyline,
+    baseball Moneyline · Total · Run Line; opens on the first), and every column header sorts
+    (again: the other way), kept across season, scope, segment and view (LEAD_JS).
   - Conference Leaders: % | Units pills (Units ranks by the first column's units,
     the record muted beside them; the Units pill is hidden for guests; the % view's rates green above 52%, red below 48%, gold
     from 48 to 52, conferences.pct_tone).
