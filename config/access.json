@@ -264,12 +264,12 @@
       "past-odds": {
         "name": "Past Odds",
         "title": "See past odds free",
-        "body": "Past odds are free with an account."
+        "body": "Odds older than 2 days are free with an account."
       },
       "past-matchups": {
         "name": "Past Matchups",
         "title": "See past matchups free",
-        "body": "Past matchups are free with an account."
+        "body": "Matchups older than 2 days are free with an account."
       },
       "next-game": {
         "name": "Next Game",
@@ -372,7 +372,13 @@
     "signup": "Sign up free",
     "login": "Log in",
     "member": "Already a member?",
-    "dismiss": "Dismiss"
+    "dismiss": "Dismiss",
+    "secondHalfGuest": {
+      "title": "See the 2nd Half free",
+      "body": "2nd Half odds, results and records are free with an account.",
+      "cta": "Sign up free",
+      "dismiss": "Not now"
+    }
   },
   "pools": {
     "_about": "A cap across several lists on a page, counted in page order over the cards in view; past it, Premium. (The 5-trend cap on sport Trends pages is gone: Chris, Dec 2, the budget below.)"
@@ -579,6 +585,15 @@
   "games_guest_days": 2,
   "h2h_guest_meetings": 3,
   "actions": {
+    "second-half": {
+      "_about": "The 2nd Half (Chris, Dec 9): free with an account everywhere but the Odds page (today and the last 2 days stay open to guests there; older days are locked whole). A guest's click on any 2nd Half pill or tab opens Sign up free; team pages hide their 2nd Half rows from guests (hide_for_guests.second_half).",
+      "need": "free",
+      "not_pages": [
+        "odds"
+      ],
+      "selector": "[data-seg=\"2h\"], [data-ss-seg=\"2h\"], [data-tl-seg=\"2h\"], [data-sx-seg=\"2h\"], [data-sit-seg=\"2h\"], [data-lg-seg=\"2h\"], [data-h2-seg=\"2h\"], [data-sk-seg=\"2h\"], [data-ts-seg=\"2h\"], [data-tm-seg=\"2h\"], [data-ps-seg=\"2h\"], [data-log-seg=\"2h\"], [data-cb-seg=\"2h\"], [data-skr-seg=\"2h\"], [data-bn-seg=\"2h\"], [data-tt-seg=\"2h\"], [data-pk-seg=\"2h\"], [data-lt-seg=\"2h\"], [data-pick=\"2h\"]",
+      "copy": "secondHalfGuest"
+    },
     "_about": "Actions that need an account (gated content v2, Phase 5): {intent: {feature, CSS of the control, copy key}}. A guest's click opens a popover by the control (a bottom sheet on phones) with Sign up free; once signed up, the action runs. Odds saves your books as you pick them, so the gate sits on the Settings gear that opens them.",
     "save-odds": {
       "feature": "odds_settings",
@@ -608,11 +623,10 @@
       "copy": "segGuest2h"
     },
     "games-segment": {
-      "_about": "Matchups and Odds (Chris, Dec 3): every segment and market is open to every state on today's and upcoming slates (2nd Half only shows on past slates); on a past date (a past week for NFL / NCAAF) Game and 2nd Half ask a guest to sign up free (sport.js marks #pageSeg data-past). Odds Settings has its own gate (save-odds). Free and Premium see everything.",
+      "_about": "Matchups (Chris, Dec 3; Dec 9): every segment and market is open on today's and upcoming slates; on a past date (a past week for NFL / NCAAF) Game asks a guest to sign up free (sport.js marks #pageSeg data-past). The 2nd Half is free-account everywhere but Odds (second-half). Odds: today and the last 2 days open to guests, every segment; older days locked whole (sport.js lockPast). Free and Premium see everything.",
       "need": "free",
       "pages": [
-        "games",
-        "odds"
+        "games"
       ],
       "selector": "#pageSeg[data-past] [data-seg=\"game\"], #pageSeg[data-past] [data-seg=\"2h\"]",
       "copy": "segGuest"
@@ -717,6 +731,8 @@
   "hide_for_guests": {
     "_about": "Columns guests don't see (CSS selectors); the row's W-L record stays.",
     "units": ".tm-u, .st-u, th[data-sort=\"units\"], .dw-u, .tll-val .tm-u, .cf-units-pill",
-    "stats_recent": "th[data-sort=\"l10\"], td.tl-l10, .h2h-l5h"
-  }
+    "stats_recent": "th[data-sort=\"l10\"], td.tl-l10, .h2h-l5h",
+    "second_half": "[data-seg-row=\"2h\"]"
+  },
+  "_games_guest_days": "Chris, Dec 9: guests see Matchups and Odds for today and the last 2 days (football: this week and last); an older day shows a sign-up card (sport.js guestPastLocked / lockPast)."
 }

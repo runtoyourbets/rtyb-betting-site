@@ -438,6 +438,26 @@
     if (g.state === 'in') return liveHtml(g);
     return g.start ? esc(timeET(g.start)) : 'TBD';
   }
+  // Guests (Chris, Dec 9): Matchups and Odds open today and the last 2 days (football: this week and
+  // last); an older day shows a "sign up free" card under the date bar (config/access.json games_guest_days)
+  function isGuest() { try { return !!window.RTYBAccess && RTYBAccess.getState() === 'guest'; } catch (e) { return false; } }
+  function daysBack(n) { var c = new Date(todayET() + 'T12:00:00Z'); c.setUTCDate(c.getUTCDate() - n); return c.toISOString().slice(0, 10); }
+  function guestPastLocked(cur, weeks) {
+    if (!isGuest()) return false;
+    var n = ((window.RTYBAccess || {}).guestDays) || 2;
+    if (weeks) { var w = weeks.filter(function(x) { return x.key === cur; })[0]; return !!(w && w.end && w.end < daysBack(7 + n)); }
+    return cur < daysBack(n);
+  }
+  function lockPast(root, kind) {
+    var bar = root.querySelector('.date-bar');
+    if (!bar || root.querySelector('.acc-past')) return;
+    for (var el = bar.nextElementSibling; el; el = el.nextElementSibling) el.style.display = 'none';
+    var c = ((((window.RTYBAccess || {}).copy) || {}).feature || {})[kind] || {}, next = encodeURIComponent(location.pathname + location.search);
+    bar.insertAdjacentHTML('afterend', '<div class="st-card acc-past"><p class="acc-past-t">' + esc(c.title || 'See past days free') + '</p>' +
+      '<p class="acc-past-b">' + esc((c.body || 'Past days are free with an account.') + ' Today and the last 2 days are open to everyone.') + '</p>' +
+      '<a class="acc-b acc-b-free acc-b-lg" rel="nofollow" href="' + ROOT + 'register/?next=' + next + '">Sign up free</a>' +
+      '<p class="acc-past-b">Already a member? <a rel="nofollow" href="' + ROOT + 'login/?next=' + next + '">Log in</a></p></div>');
+  }
   // College sports (Chris, Dec 9; sports.MIN_BOOKS): a game shows on Odds and Matchups only once
   // 2+ books post a line for it (lower-division games never get one); Game Logs keep every game
   var MIN_BOOKS = { ncaab: 2, ncaaf: 2, ncaabase: 2 };
@@ -836,6 +856,7 @@
       app.innerHTML = html;
       wireTips(app);
       wireNoGames(go);
+      if (guestPastLocked(cur, weeks)) lockPast(app, 'past-matchups');
       stickBelowNav(document.getElementById('gmStick'));
       if (weeks) {
         var i = keys.indexOf(cur), p = document.getElementById('weekPrev'), n = document.getElementById('weekNext'), t = document.getElementById('weekNowBtn');
@@ -5137,6 +5158,7 @@
         }
         if (m === 'btts') html += '<p class="odds-note">Both teams to score in the 1st period. BTTS isn&rsquo;t on our odds feed, so our team enters ' + (cols[0] && cols[0] !== 'consensus' ? esc(name(cols[0])) + '&rsquo;s price' : 'a consensus price across the books') + '.</p>';
         box.innerHTML = html;
+        if (!one && guestPastLocked(cur, weeks)) lockPast(box, 'past-odds');
         var bn = !one && document.getElementById('big-numbers');
         if (bn) bn.hidden = (bn.getAttribute('data-bn-day') || '') !== (weeks ? cur : first || cur);
         var mbb = box.querySelector('#mbBtn');

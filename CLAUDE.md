@@ -74,6 +74,11 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   (phones: a sheet): open, now, the move, "Moves like this" from data_feed/linecheck_records.json
   (30+ bets, units hidden for guests). Glossary: Line Check (term:line-check). Next: Picks unit sizes,
   Matchups / Odds arrows, then Edge Plays after the 3-season backtest.
+- Guests (Chris, Dec 9; config/access.json): Matchups and Odds open today and the last 2 days (football:
+  this week and last); an older day shows a "See past matchups / odds free" card under the date bar
+  (sport.js guestPastLocked / lockPast). The 2nd Half is free-account everywhere but Odds (actions
+  second-half: any [data-*seg="2h"] pill or tab opens Sign up free; team pages hide [data-seg-row="2h"]
+  rows from guests); on Odds every segment of an open day is open.
 - College sports' games need books (Chris, Dec 9; sports.MIN_BOOKS): a College Basketball, Football or
   Baseball game shows on Odds, Matchups, the slates and the conference blocks only once 2+ books
   post a line for it (data.json `nb`, sport_build.book_count; sport.js enoughBooks; front.game_lined).

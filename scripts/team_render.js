@@ -182,7 +182,7 @@
         var w = sc[0] > sc[1] ? g.away : sc[1] > sc[0] ? g.home : null, hi = Math.max(sc[0], sc[1]), lo = Math.min(sc[0], sc[1]);
         label += '<span class="tp2-sc">' + (w ? esc(code(ctx, w)) + ' ' : 'Tied ') + hi + '-' + lo + '</span>';
       }
-      return '<tr><th scope="row" class="mc-team">' + label + '</th>' + cols.map(function(m) {
+      return '<tr data-seg-row="' + k + '"><th scope="row" class="mc-team">' + label + '</th>' + cols.map(function(m) {
         if (mkts(ctx, k).indexOf(m) === -1) return '<td class="mc-cell mc-none' + (ttc(m) ? ' tp2-ttc' : '') + '"></td>';
         var c = which === 'next' ? nextCell(ctx, og, x, k, m, slug) : lastCell(ctx, g, k, m, slug);
         return ttc(m) ? c.replace('class="mc-cell', 'class="mc-cell tp2-ttc') : c;
@@ -255,7 +255,7 @@
       var head = '<tr><th scope="col">' + (ctx.sport === 'ncaabase' ? 'Games' : 'Segment') + '</th>' + cols.map(function(m) { return '<th scope="col">' + esc(colHead(ctx, kOf(m), m)) + '</th>'; }).join('') + '</tr>';
       var rows = rowSpec.map(function(r) {
         var k = r.k;
-        return '<tr><th scope="row" class="tp2-rs">' + esc(r.name) + '</th>' + cols.map(function(m) {
+        return '<tr data-seg-row="' + k + '"><th scope="row" class="tp2-rs">' + esc(r.name) + '</th>' + cols.map(function(m) {
           if (mkts(ctx, k).indexOf(m) === -1) return '<td></td>';
           return '<td>' + cellHtml(ctx, agg(ctx, r.gs, slug, k, m, side), m, k) + '</td>';   // no Top 5 chip in the cells (Chris, Dec 7)
         }).join('') + '</tr>';
@@ -263,7 +263,7 @@
       // phones: one market at a time (the market pills), a line per segment
       var phone = cols.map(function(m, mi) {
         return pane('tsmk', m, mi === 0, rowSpec.filter(function(r) { return mkts(ctx, r.k).indexOf(m) !== -1; }).map(function(r) {
-          return '<div class="mx-prow"><span class="mx-pname">' + esc(r.name) + '</span>' + cellHtml(ctx, agg(ctx, r.gs, slug, r.k, m, side), m, r.k) + '</div>';
+          return '<div class="mx-prow" data-seg-row="' + r.k + '"><span class="mx-pname">' + esc(r.name) + '</span>' + cellHtml(ctx, agg(ctx, r.gs, slug, r.k, m, side), m, r.k) + '</div>';
         }).join(''));
       }).join('');
       return pane('tsm', side, si === 0, '<table class="mx-tbl tp2-mk"><thead>' + head + '</thead><tbody>' + rows + '</tbody></table><div class="mx-spots-p">' + phone + '</div>');

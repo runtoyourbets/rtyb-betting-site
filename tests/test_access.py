@@ -314,7 +314,11 @@ class ContentGateTest(unittest.TestCase):
         self.assertEqual((rh['need'], sorted(rh['pages']), rh['copy']), ('free', ['home', 'hub'], 'segGuest2h'))
         self.assertIn('[data-pick="2h"]', rh['selector'])
         gs = c['actions']['games-segment']   # Matchups and Odds (Chris, Dec 3): all open today; past dates ask a guest for Game and 2nd Half
-        self.assertEqual((gs['need'], sorted(gs['pages']), gs['copy']), ('free', ['games', 'odds'], 'segGuest'))
+        # Dec 9: past-date pills only on Matchups; Odds keeps every segment of its open days (older days locked whole)
+        self.assertEqual((gs['need'], sorted(gs['pages']), gs['copy']), ('free', ['games'], 'segGuest'))
+        sh = c['actions']['second-half']   # the 2nd Half: free account everywhere but Odds (Chris, Dec 9)
+        self.assertEqual((sh['need'], sh['not_pages']), ('free', ['odds']))
+        self.assertIn('[data-seg="2h"]', sh['selector'])
         self.assertIn('#pageSeg[data-past] [data-seg="game"]', gs['selector'])
         self.assertIn('#pageSeg[data-past] [data-seg="2h"]', gs['selector'])
         with open(os.path.join(access.ROOT, 'assets', 'sport.js'), encoding='utf-8') as f:

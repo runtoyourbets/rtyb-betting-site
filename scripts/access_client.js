@@ -648,6 +648,7 @@
     for (var k in A) {
       if (k.charAt(0) === '_' || !A[k].selector || !el.closest) continue;
       if (A[k].pages && A[k].pages.indexOf(pageType()) === -1) continue;
+      if (A[k].not_pages && A[k].not_pages.indexOf(pageType()) !== -1) continue;
       if (el.closest(A[k].selector)) return k;
     }
     return null;
@@ -885,7 +886,7 @@
     return null;
   }
 
-  window.RTYBAccess = { root: ROOT, getState: getState, getTier: getState, routes: CFG.routes, copy: CFG.copy, setState: setState, canSee: canSee, limit: limit, apply: apply, open: openModal };
+  window.RTYBAccess = { guestDays: CFG.games_guest_days, root: ROOT, getState: getState, getTier: getState, routes: CFG.routes, copy: CFG.copy, setState: setState, canSee: canSee, limit: limit, apply: apply, open: openModal };
   function init() {
     hideCss();
     // any account change (the avatar menu's Sign out too) re-gates the page
