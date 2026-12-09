@@ -288,7 +288,8 @@ def stat_row(x, key):
     if m:   # Due
         span = f'last {m.group(3)} days' if m.group(3) else 'last week'
         return f'League {m.group(1)}, {span}', f'{m.group(2)}% vs {m.group(4)}% season'
-    m = re.match(r'^Season scoring averages project ([\d.]+)(?: in the (.+?))?, against a total of ([\d.]+)', x)
+    # numbers only, never the sentence's last period ("58.5." showed "vs 58.5.", Chris Dec 9)
+    m = re.match(r'^Season scoring averages project (\d+(?:\.\d+)?)(?: in the (.+?))?, against a total of (\d+(?:\.\d+)?)', x)
     if m:   # the projection
         return f'Projected {seg_of(x) + " " if seg_of(x) else ""}total', f'{m.group(1)} vs {m.group(3)}'
     m = re.match(r'^With (.+?) in goal, (\S+) is (\d+)-(\d+) in (.+)\.$', x)

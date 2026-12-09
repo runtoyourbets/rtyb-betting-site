@@ -65,3 +65,11 @@ class CollegeBooksTest(unittest.TestCase):
         import sport_build
         row = {'books': {'1h': {'ats': {'dk': {'home': {}}, 'fd': {'home': {}}}}}, 'full': {'books': {'game': {'ml': {'dk': {'home': -110}, 'mgm': {'home': -105}}}}}}
         self.assertEqual(sport_build.book_count(row), 3)
+
+
+class ProjectedTotalTest(unittest.TestCase):
+    """Picks' Projected total row: the numbers, never the sentence's last period (Chris, Dec 9)."""
+    def test_no_trailing_period(self):
+        import picks_pages
+        row = picks_pages.stat_row('Season scoring averages project 149.5 in the 1st half, against a total of 142.5.', 'total')
+        self.assertEqual(row[1], '149.5 vs 142.5')
