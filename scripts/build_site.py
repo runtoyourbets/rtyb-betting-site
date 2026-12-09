@@ -1451,6 +1451,7 @@ def fill_from_oddsapi(games, key_of, oddsapi):
 
 
 def main():
+    seo.STARTED = __import__('time').time()   # pages older than this weren't rewritten this run
     build_sport_data()
     if sports.COLLEGE_FALLBACKS:   # teams missing from data_seed/college_codes.json keep their ESPN code
         print('college codes not in the curated list: ' + ', '.join(f'{sp}/{slug} ({code})' for sp, slug, code in sports.COLLEGE_FALLBACKS))
@@ -1791,6 +1792,8 @@ def main():
                            set(sport_build.ODDSAPI_BOOKS.values()), sport_build.unabated_ids())
     write_previews(template, now_utc)
     # Last: share tags, analytics and footer links on every page; sitemap.xml, robots.txt
+    # off-season sports' pages kept from today's first build are already finished: leave them as they are
+    seo.KEEP = {sp['slug'] for sp in sports.SPORTS if sp['key'] in _REBUILD and not _REBUILD[sp['key']]}
     sitemap_urls = seo.finish()
     print('content/seo: {title} titles, {description} descriptions, {about} About blocks'.format(**seo.COUNTS))
     dashed = hyphens.plain_files()   # plain hyphens in everything written, content/ included

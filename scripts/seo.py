@@ -364,6 +364,9 @@ def nowrap(page_html):
 COUNTS = {}   # pages that got a content/seo title, description and About block (the build prints it)
 
 
+# set by build_site: the folders of off-season sports whose pages weren't rewritten this run, and the run's start
+KEEP, STARTED = set(), 0.0
+
 def finish():
     """Share tags, canonical and analytics on every page; footer links;
     sitemap.xml and robots.txt. Returns the sitemap's URL count."""
@@ -390,6 +393,11 @@ def finish():
         with open(path, encoding='utf-8') as f:
             page_html = f.read()
         if 'http-equiv="refresh"' in page_html:   # redirect stubs
+            continue
+        if KEEP and rel.split('/')[0] in KEEP and os.path.getmtime(path) < STARTED:
+            # an off-season sport's page not rewritten this run (build_site.pages_due): already finished
+            if rel.split('/')[0] in SITEMAP_TOP and 'content="noindex"' not in page_html:
+                urls.append((base + rel, lastmod.get(rel.strip('/'))))
             continue
         out = tip_script(nowrap(signup.fill(text.apply(rel, page_html.replace('__ROOT__', '../' * rel.count('/'))))))
         block = head_block(rel, out, base, snippet)
