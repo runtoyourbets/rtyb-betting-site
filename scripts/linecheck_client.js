@@ -14,8 +14,8 @@
   var LINE_WORD = { nhl: 'Puck Line', mlb: 'Run Line', 'college-baseball': 'Run Line' };
   var VERDICT = { agree: 'Agree', disagree: 'Disagree', steady: 'Steady' };
   var cache = {}, pop = null, openChip = null;
-  // icons (Chris, Dec 9): a moving line for Line Check, a check (Agree) or an X (Disagree); words only where there's room
-  var IC_LINE = '<svg class="lc-ic lc-ic-line" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 12l4-4 3 3 5-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.5 5H14v3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  // icons (Chris, Dec 9): up and down arrows for Line Check, a check (Agree) or an X (Disagree); words only where there's room
+  var IC_LINE = '<svg class="lc-ic lc-ic-line" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 13V3M2.5 5.5L5 3l2.5 2.5M11 3v10M8.5 10.5L11 13l2.5-2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var IC_MARK = {
     agree: '<svg class="lc-ic lc-mark" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5 8.2l2 2 4-4.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     disagree: '<svg class="lc-ic lc-mark" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.6 5.6l4.8 4.8M10.4 5.6l-4.8 4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'
