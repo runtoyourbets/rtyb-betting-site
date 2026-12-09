@@ -1,8 +1,8 @@
 
 /* Line Check (Chris, Dec 9): part of assets/access.js (scripts/access.py adds it).
  * Any element with data-lc="slug|gameId|seg|market|pick" gets the badge:
- * Line Check · Agree (the line moved the same way as the bet), Disagree (the
- * other way) or Steady (no real move yet), from {slug}/linecheck.json
+ * Line Check · Agree (the line moved the same way as the bet) or Disagree (the
+ * other way), from {slug}/linecheck.json; no real move, no badge (Chris, Dec 9)
  * (scripts/linecheck.py). pick: home | away (spread, moneyline), over | under
  * (total), home-over / away-under... (team total). Hover: one line. Click or
  * tap: the popover (phones: a sheet from the bottom). Pages that draw cards
@@ -82,6 +82,7 @@
     if (a.length < 5) return;
     var slug = a[0], id = a[1], seg = a[2], m = a[3], e = find(doc, id, seg, m, a[4]);
     if (!e) return;
+    if (!e.x.d) return;   // no real move: no badge (Chris, Dec 9: no Steady)
     var v = verdict(m, e.pick, e.x.d), what = (SEG[seg] || seg) + ' ' + market(slug, m), mv = moveText(m, e);
     var b = document.createElement('button');
     b.type = 'button';
@@ -137,7 +138,7 @@
       '<div class="lc-body">' +
       '<p class="lc-verdict"><span class="lc-chip lc-' + c.v + ' lc-static"><span class="lc-dot" aria-hidden="true"></span><span class="lc-name">Line Check</span><span class="lc-v">' + VERDICT[c.v] + '</span></span>' +
       '<span class="lc-what">' + esc(c.what) + '</span></p>' +
-      '<p class="lc-def">Line Check compares the line now with where it opened. Agree: the same way as this bet. Disagree: the other way. Steady: no real move yet.</p>' +
+      '<p class="lc-def">Line Check compares the line now with where it opened. Agree: it moved the same way as this bet. Disagree: the other way. No real move, no badge.</p>' +
       '<div class="lc-row"><span>Open</span><span class="nw">' + esc(ln[0]) + '</span></div>' +
       '<div class="lc-row"><span>Now</span><span class="nw">' + esc(ln[1]) + '</span></div>' +
       '<div class="lc-row"><span>Move</span><span class="lc-mv lc-mv-' + c.v + '">' + esc(c.mv) + '</span></div>' +

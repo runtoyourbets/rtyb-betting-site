@@ -58,7 +58,8 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   Markets, Game Log, Situational Results, Lines & Results), each section
   switching on its own (build_site.season_sections, assets/matchup.js).
 - Line Check (Chris, Dec 9): a badge on every Trends, Streaks and Picks bet, every sport: Line Check ·
-  Agree (the line moved the same way as the bet) / Disagree (the other way) / Steady (no real move).
+  Agree (the line moved the same way as the bet) / Disagree (the other way); no real move, no badge
+  (Chris, Dec 9: no Steady).
   A move: half a point or more on a spread or total, or 2%+ in no-vig price on the same number;
   moneyline 2%+ in no-vig win chance; a Puck Line / Run Line 1.5 flip is no move. Every build writes
   {slug}/linecheck.json (scripts/linecheck.py: open, now, move per game, segment and market); cards

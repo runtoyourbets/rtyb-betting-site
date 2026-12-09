@@ -1,6 +1,6 @@
 """
 Line Check (Chris, Dec 9): did tonight's line move the same way as the card's
-bet (Agree), the other way (Disagree), or not at all (Steady)?
+bet (Agree) or the other way (Disagree)? No real move, no badge (Chris, Dec 9).
 
 Every refresh writes {slug}/linecheck.json: for each game from yesterday to a
 week ahead, each segment and market, the opening line (the odds files' `open`),
@@ -13,7 +13,7 @@ A move (the same rules as the line-move study, data_feed/linecheck_records.json)
       number, the no-vig price moved 2% or more
   moneyline: the no-vig win chance moved 2% or more
 Direction: +1 = toward the home team (spread, moneyline) or up / to the Over
-(total, team total); -1 the other way; 0 Steady.
+(total, team total); -1 the other way; 0 no move (no badge).
 """
 import json
 import os

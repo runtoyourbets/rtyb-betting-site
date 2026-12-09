@@ -3446,7 +3446,7 @@
     "ncaaf",
     "ncaabase"
    ],
-   "short": "A Run To Your Bets badge that compares the line now with where it opened. Agree: it moved the same way as the trend, streak or pick. Disagree: the other way. Steady: no real move yet.",
+   "short": "A Run To Your Bets badge that compares the line now with where it opened. Agree: it moved the same way as the trend, streak or pick. Disagree: it moved the other way. No real move, no badge.",
    "long": "A move is half a point or more on a spread or total, or 2% or more in price on the same number (the win chance with the books' cut taken out). Basketball and football mostly move in points; hockey and baseball mostly move in price, so Over 1.5 going from -110 to -135 is a real move. A move isn't a guarantee: records show only once a kind of move has 30 or more bets.",
    "status": "live",
    "edited": "2026-12-09"
@@ -3464,7 +3464,7 @@
     "ncaaf",
     "ncaabase"
    ],
-   "short": "Did tonight's line move with this bet (Agree), against it (Disagree), or not at all (Steady)? Tap the badge for the open, the line now and how moves like it have done.",
+   "short": "Did tonight's line move with this bet (Agree) or against it (Disagree)? Tap the badge for the open, the line now and how moves like it have done. No real move, no badge.",
    "long": "",
    "status": "live",
    "edited": "2026-12-09",
