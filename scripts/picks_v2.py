@@ -25,6 +25,8 @@ the market counts against it; net = for - against):
      line (1)
   E9 Starter: MLB NRFI / YRFI from both probable starters' team NRFI %;
      NHL 1P from the goalie's team 1P record in his starts, 5+ starts (1)
+  Collide (config collide, off: Chris, Dec 8): drop a pick a team-level trend of
+     either team points against; backtested flat (same win %, fewer picks).
   E10 Tonight's number (Chris, Dec 8), spreads (config tonight.markets): each
      team's last 10 in this segment recounted at its spread tonight, 70%+ one way
      over 6+ decided. mode 'veto' (live): no points; a pick is dropped when a team's
@@ -835,6 +837,10 @@ def evaluate(season, games, d, snap, node, cards, R, now=None, live=False, every
                     scored_items = items
                 pf, keep = score(scored_items, sel, R)
                 pa, against = score(scored_items, OPP.get(sel), R) if OPP.get(sel) else (0, [])
+                CL = R.get('collide') or {}
+                if m in CL.get('markets', []) and any(x.get('team') and x['e'] in CL.get('evidence', []) for x in against):
+                    # trends collide (Chris, Dec 8): a team's own trend points the other way
+                    continue
                 net = pf - pa
                 angles = sorted({x.get('tag') or ANGLE_TAG[x['e']] for x in keep if x.get('tag') or x['e'] in ANGLE_TAG},
                                 key=TAGS.index)
