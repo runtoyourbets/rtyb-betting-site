@@ -25,6 +25,10 @@ name: The Odds API
 # - tt-opens: any team totals still missing (as team-totals), then past games'
 #   team total opening lines (the earliest snapshot that has them) for the
 #   Open column. Resumable.
+# - opens: past games' morning lines (10 AM ET on game day; football two days
+#   before), every sport, segment and market, then 3 hours before the start
+#   for what was missing (scripts/backfill_oddsapi.py --opens). sport may be a
+#   list. Resumable; max_credits per run.
 # - archive: the season before last for every sport (all markets, then its
 #   2nd halves), then team totals for last season and that one. Resumable.
 on:
@@ -33,7 +37,7 @@ on:
       job:
         description: "backfill, second-half, team-totals, tt-opens, probe, books, markets, baseball-books or baseball-teams"
         type: choice
-        options: [backfill, second-half, team-totals, tt-opens, archive, probe, books, markets, baseball-books, baseball-teams]
+        options: [backfill, second-half, team-totals, tt-opens, opens, archive, probe, books, markets, baseball-books, baseball-teams]
         default: backfill
       sport:
         description: "backfill: nhl, nba, ncaab, nfl, ncaaf, mlb, wnba, ncaabase or all (team-totals: a list, nba,nhl,nfl,ncaaf)"
@@ -101,7 +105,7 @@ jobs:
           exit 1
 
   oddsapi-backfill:
-    if: github.event.inputs.job == 'backfill' || github.event.inputs.job == 'second-half' || github.event.inputs.job == 'team-totals' || github.event.inputs.job == 'tt-opens' || github.event.inputs.job == 'archive'
+    if: github.event.inputs.job == 'backfill' || github.event.inputs.job == 'second-half' || github.event.inputs.job == 'team-totals' || github.event.inputs.job == 'tt-opens' || github.event.inputs.job == 'opens' || github.event.inputs.job == 'archive'
     runs-on: ubuntu-latest
     timeout-minutes: 360
     steps:
@@ -131,6 +135,7 @@ jobs:
           if [ "$JOB" = "second-half" ]; then EXTRA="--second-half"; fi
           if [ "$JOB" = "team-totals" ]; then EXTRA="--team-totals"; fi
           if [ "$JOB" = "tt-opens" ]; then EXTRA="--team-totals --tt-opens"; fi
+          if [ "$JOB" = "opens" ]; then EXTRA="--opens"; fi
           if [ "$JOB" = "archive" ]; then
             # the season before last, every sport and market (Dec 6: three seasons
             # kept), then its 2nd halves, then team totals for both past seasons
