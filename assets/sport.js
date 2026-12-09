@@ -645,7 +645,9 @@
     }
     function done(g, key) { var r = segRes(g, key); return g.state === 'final' && r && r.sc && !r.na ? r : null; }
     function suSide(r, home) { var x = r.su; if (!x || x === 'NA') return null; x = home ? flipRes(x) : x; return x === 'W' || x === 'L' ? x : 'T'; }
-    if (D.sport === 'nhl') {
+    // NHL's 1st Period and MLB's 1st Inning / First 5 have their own rows; their Game pill uses the
+    // full game's: Home (ML), Favorites (ML), Favorites (Puck / Run Line), Over/Under (Chris, Dec 9)
+    if (D.sport === 'nhl' && k !== 'game') {
       var hm = acc('Home (ML)', { ties: true }), fv = acc('Favorites (ML)', { ties: true }), ov = acc('O/U 1.5', { noTie: true }),
           bt = acc('BTTS Yes', { noTie: true }), m3 = acc('3-way ML (home team)', { noTie: true, always: true });
       games.forEach(function(g) {
@@ -658,7 +660,7 @@
         if (r.btts === 'Y' || r.btts === 'N') add(bt, r.btts === 'Y' ? 'W' : 'L', u.btts ? u.btts[0] : null);
         if (r.su && r.su !== 'NA') add(m3, r.su === 'L' ? 'W' : 'L', u.ml3 ? u.ml3[1] : null);
       });
-    } else if (D.sportType === 'baseball') {
+    } else if (D.sportType === 'baseball' && k !== 'game') {
       var bh = acc('Home (F5 ML)', { ties: true }), bf = acc('Favorites (F5 ML)', { ties: true }), yr = acc('YRFI', { noTie: true }), fo = acc('F5 O/U', {});
       games.forEach(function(g) {
         var r = done(g, 'f5'), ri = done(g, '1i');
