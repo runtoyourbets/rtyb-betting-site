@@ -2905,6 +2905,30 @@ __THEME_HEAD__
   .cf-ps-ctrl:empty { display: none; }
   .cf-plain { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
   .cf-two-up { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+  /* Matchups, Odds, Streaks, Trends, Picks: 2 cards each, under the Standings table beside Leaders on desktop (Chris, Dec 9) */
+  @media (min-width: 700px) { .cf-feat .sl-cards, .cf-feat .tr-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .cf-feat-side { margin-top: 8px; }
+  .cf-feat-side > .cf-sec { padding: 12px 0; }
+  /* Postseason, squeezed (Chris, Dec 9): one-line game-log rows, smaller cells; the champion's tally beside the champion */
+  @media (min-width: 721px) {
+    #postseason .cf-gl th[scope="row"], #postseason .cf-gl td { padding: 4px 8px 4px 0; }
+    #postseason .cf-gl td.cf-res { padding: 3px var(--cell-gap) 3px 0; }
+    #postseason .cf-gl .cf-chip { display: flex; align-items: center; min-height: 30px; padding: 2px 10px; }
+    #postseason .cf-gl-d, #postseason .cf-gl-r { display: inline; }
+    #postseason .cf-gl-r::before { content: " \00b7 "; }
+    #postseason .cf-gl .cf-c-r { width: 20%; }
+    #postseason .cf-gl .cf-c-g { width: 32%; }
+    #postseason .cf-gl-g { white-space: nowrap; }
+    #postseason .cf-gl-g .cf-gl-sc { display: inline-flex; vertical-align: middle; }
+    #postseason .cf-gl-h { display: inline-block; vertical-align: middle; }
+    #postseason .cf-gl-h { margin: 0 0 0 10px; }
+    #postseason .cf-champ-run { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+    #postseason .cf-champ-run[hidden] { display: none; }
+    #postseason .cf-champ-run > div { padding: 4px 10px; min-width: 0; }
+  }
+  @media (min-width: 1100px) {
+    #postseason .st-card.cf-champ { grid-template-columns: minmax(300px, 0.8fr) minmax(0, 1.2fr); align-items: center; gap: 16px; padding-top: 12px; padding-bottom: 12px; }
+  }
   .st-card.cf-champ { display: grid; gap: 14px; text-align: left; margin-bottom: 12px; }
   .cf-champ-top { display: flex; align-items: center; gap: 16px; }
   .cf-champ-cf { margin-left: auto; }

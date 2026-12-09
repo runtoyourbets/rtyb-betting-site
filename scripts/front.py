@@ -1292,7 +1292,7 @@ def hot_team_card(sport, p, g, root, now, show_sport):
             f'<div class="tr-rows">{trend_row(sport, c, x, g, root, now)}</div></div>')
 
 
-def hot3_pane(S, picks, now_utc, root, show_sport, league=None):
+def hot3_pane(S, picks, now_utc, root, show_sport, league=None, n=3):
     """One pane: the Matchup, Team and League candidates in that order, best
     first, each with its game's start; FRONT_JS (hot3) shows the first of
     each kind whose game hasn't started."""
@@ -1327,13 +1327,15 @@ def hot3_pane(S, picks, now_utc, root, show_sport, league=None):
     for kind in ('matchup', 'team', 'league'):
         if kind in kinds:
             show.add(kinds.index(kind))
-    for i in range(len(cards)):   # fewer than 3 kinds: the next best of the others
-        if len(show) >= 3:
+    show = set(sorted(show)[:n])
+    for i in range(len(cards)):   # fewer than n kinds: the next best of the others
+        if len(show) >= n:
             break
         show.add(i)
     out = [h if i in show else h.replace('<div class="st-card tr-card ht-card ht3"', '<div hidden class="st-card tr-card ht-card ht3"', 1)
            for i, h in enumerate(cards)]
-    return f'<div class="ht-pane" data-hot3 data-rows="{HOT_ROWS}"><div class="tr-cards ht-cards">{"".join(out)}</div></div>'
+    cap = '' if n == 3 else f' data-n="{n}"'
+    return f'<div class="ht-pane" data-hot3 data-rows="{HOT_ROWS}"{cap}><div class="tr-cards ht-cards">{"".join(out)}</div></div>'
 
 
 def hot_block(S, now_utc, root='', hub=False, early=False, pane=False, href=None, more='More trends'):
@@ -2287,7 +2289,7 @@ FRONT_JS = '''
   // Hottest Trends (Chris, Nov 30): one Matchup, one Team, one League card,
   // each the first whose game hasn't started; started rows hide
   function hot3(p) {
-    var r = +p.getAttribute('data-rows') || 3;
+    var r = +p.getAttribute('data-rows') || 3, n = +p.getAttribute('data-n') || 3;
     var all = [].slice.call(p.querySelectorAll('.ht3')), alive = [], shown = [];
     all.forEach(function(c) {
       var rows = [].slice.call(c.querySelectorAll('.fr-trow')), left = rows.filter(function(x) { return !isOn(x); }).slice(0, r);
@@ -2296,10 +2298,10 @@ FRONT_JS = '''
     });
     ['matchup', 'team', 'league'].forEach(function(kind) {
       var c = alive.filter(function(x) { return x.getAttribute('data-kind') === kind; })[0];
-      if (c) shown.push(c);
+      if (c && shown.length < n) shown.push(c);
     });
     // a kind with none left: the next best of the others fills in (Chris, Dec 1)
-    alive.forEach(function(c) { if (shown.length < 3 && shown.indexOf(c) === -1) shown.push(c); });
+    alive.forEach(function(c) { if (shown.length < n && shown.indexOf(c) === -1) shown.push(c); });
     all.forEach(function(c) { c.hidden = shown.indexOf(c) === -1; });
     p.classList.toggle('ht-empty', !p.querySelector('.ht3:not([hidden])'));
   }

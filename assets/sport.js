@@ -1158,6 +1158,42 @@
   // Non-conference. Opens on Conference once a conference game is graded this
   // season, else All.
   var CFP = app && app.getAttribute('data-conf') || '', CF_NAME = app && app.getAttribute('data-conf-name') || '', CF_MIN = 1, CF_SCOPE = null;   // Leaders: whoever leads now (Chris, Dec 7)
+  // the conference page's Matchups, Odds, Streaks, Trends and Picks (#cfFeat) sit under the
+  // Standings table, beside Leaders, on desktop (Chris, Dec 9: no empty space under the table);
+  // parked back in #cfFeatHome before each redraw, and on phones / no Leaders
+  var CF_WIDE = window.matchMedia ? window.matchMedia('(min-width: 1100px)') : null;
+  function cfFeatPark() {
+    var f = document.getElementById('cfFeat'), side = document.getElementById('cfFeatSide'), bar = document.getElementById('spBar');
+    if (f && side) { var first = f.firstChild; [].slice.call(side.children).forEach(function(x) { f.insertBefore(x, first); }); }   // back in order
+    if (side && side.parentNode) side.parentNode.removeChild(side);
+    if (bar && app && bar.parentNode !== app.parentNode) app.parentNode.insertBefore(bar, app.nextSibling);
+  }
+  // as many blocks as fit beside Leaders move under the table, in order; the rest stay full width
+  function cfFeatPlace() {
+    cfFeatPark();
+    var f = document.getElementById('cfFeat');
+    if (!f || !app || !CF_WIDE || !CF_WIDE.matches) return;
+    var main = app.querySelector('.tl-layout:not(.tl-solo) > .tl-main'), rail = app.querySelector('.tl-layout > .tll');
+    if (!main || !rail) return;
+    var bar = document.getElementById('spBar');
+    if (bar) main.appendChild(bar);
+    var side = document.createElement('div');
+    side.id = 'cfFeatSide'; side.className = 'cf-feat cf-feat-side';
+    main.appendChild(side);
+    var room = rail.getBoundingClientRect().height + 60;
+    [].slice.call(f.children).some(function(x) {
+      side.appendChild(x);
+      if (main.getBoundingClientRect().height > room) { f.insertBefore(x, f.firstChild); return true; }
+      return false;
+    });
+    if (!side.children.length) side.parentNode.removeChild(side);
+  }
+  if (CFP && CF_WIDE) {
+    var cfT = null, cfw = function() { clearTimeout(cfT); cfT = setTimeout(cfFeatPlace, 150); };
+    if (CF_WIDE.addEventListener) CF_WIDE.addEventListener('change', cfw); else if (CF_WIDE.addListener) CF_WIDE.addListener(cfw);
+    window.addEventListener('resize', cfw);
+    window.addEventListener('load', cfw);
+  }
   function cfIn(s) { return !!D.teams[s] && D.teams[s].conference === CFP; }
   // Conference: regular-season games between two of its teams; with Postseason picked (College
   // Baseball, Chris Dec 8) its postseason games between two of its teams (the conference tournament)
@@ -1258,6 +1294,7 @@
       }
       var segRow = segs.length > 1 ? '<div class="seg-toggle" data-tl-segs>' + segs.map(function(x) {
         return '<button class="seg-btn" data-tl-seg="' + x.key + '" aria-pressed="' + (x.key === tl.seg) + '">' + esc(x.label) + '</button>'; }).join('') + '</div>' : '';
+      if (CFP) cfFeatPark();
       app.innerHTML = '<div id="teamView"><div class="controls tm-controls">' + segRow + '<div class="seg-toggle" id="tlPills">' + pills.map(function(x) {
         return '<button class="seg-btn" data-tm-pill="' + x.k + '|' + x.m + '" aria-pressed="' + (x.k === k && x.m === m) + '">' + esc(x.label) + '</button>'; }).join('') + '</div>' +
         '<div class="seg-toggle">' + sidePill('all', 'All') + sidePill('home', 'Home') + sidePill('away', 'Away') +
@@ -1276,6 +1313,7 @@
         ' &middot; Units: 1 unit a game at the closing price, only where prices were saved.</p>') + '</div>' +
         leadHtml + '</div></div>';
       wireTmControls(app, tl, function() { tl.shown = TL_PAGE; draw(); });
+      if (CFP) cfFeatPlace();
       app.querySelectorAll('[data-tl-seg]').forEach(function(b) { b.onclick = function() {
         tl.seg = b.getAttribute('data-tl-seg'); if (seg(tl.seg)) setSeg(tl.seg); tl.shown = TL_PAGE; draw(); }; });
       app.querySelectorAll('[data-tl-side]').forEach(function(b) { b.onclick = function() { tl.side = b.getAttribute('data-tl-side'); tl.shown = TL_PAGE; draw(); }; });
@@ -6336,7 +6374,7 @@
     var box = document.getElementById('spBar');
     // a conference page: the past seasons under the table (Chris, Dec 7), the
     // All Games · Regular Season · Postseason pills above it (Chris, Dec 8)
-    if (!box) { box = document.createElement('div'); box.id = 'spBar'; app.parentNode.insertBefore(box, CFP ? app.nextSibling : app); }
+    if (!box) { box = document.createElement('div'); box.id = 'spBar'; app.parentNode.insertBefore(box, CFP ? app.nextSibling : app); if (CFP) setTimeout(cfFeatPlace, 0); }
     var pbox = box;
     if (CFP) {
       pbox = document.getElementById('spPhase');

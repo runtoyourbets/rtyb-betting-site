@@ -294,11 +294,12 @@ class Season:
 # ------------------------------------------------------------ the HTML
 # The page (Chris, Dec 7 pm), top to bottom: Standings (the Teams index for
 # the conference's teams, assets/sport.js data-conf: Conference · All ·
-# Non-conference, then the season pills), Matchups (2), Odds (3), Streaks
-# (3), Trends (3), Picks (when the conference has any), Postseason (last
-# season's conference tournament). Each "More" link opens that index page
-# on the conference (?conf=slug, the dropdown's value).
-MATCHUPS, ODDS_N, CARDS = 2, 3, 3
+# Non-conference, then the season pills), Matchups, Odds, Streaks, Trends,
+# Picks (2 cards each, Chris Dec 9; Picks only when the conference has any; on
+# desktop they sit under the Standings table beside Leaders, sport.js
+# cfFeatPlace), Postseason (last season's conference tournament). Each "More"
+# link opens that index page on the conference (?conf=slug, the dropdown's value).
+MATCHUPS, ODDS_N, CARDS = 2, 2, 2
 
 
 def conf_slug(name):
@@ -406,7 +407,7 @@ def trends_block(sp, sport, members, name, slug, now_utc, root):
     """Matchup and Team Trends (the Trends page's cards) for the conference's games."""
     got = conf_hot(sport, now_utc).get(slug) or {}
     picks = {sport.key: {'matchup': got.get('matchup') or [], 'team': got.get('team') or []}}
-    body = front.hot3_pane({sport.key: sport}, picks, now_utc, root, False, league=[])
+    body = front.hot3_pane({sport.key: sport}, picks, now_utc, root, False, league=[], n=CARDS)
     if not body:
         return none_block('trends', f'{name} Trends', name, 'trends', f'{root}{sport.trends_page}', 'Trends')
     return block('trends', f'{name} Trends', body, f'{root}{sport.trends_page}?conf={slug}', f'More {name} Trends')
@@ -987,7 +988,7 @@ def conf_page(sp, sport, doc, seasons, slug, name, conf, today, root):
     none = [b for b in live if 'class="fr-empty"' in b]
     return (conf_nav(sp, slug, root)
             + standings_block(sp, sport, conf, name, sorted(members, key=sport.full_name), root)
-            + ''.join(full)
+            + (f'<div id="cfFeatHome"><div class="cf-feat" id="cfFeat">{"".join(full)}</div></div>' if full else '')
             + postseason_block(sp, sport, doc, name, conf, root)
             + ''.join(none)
             + about_block(sp, sport, doc, slug, name, conf, members)
