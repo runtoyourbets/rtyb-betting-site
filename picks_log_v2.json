@@ -5033,6 +5033,12 @@
    "agree": 3,
    "align": "Mixed",
    "away": "rider-broncs",
+   "close": {
+    "line": -15.5,
+    "price": -105
+   },
+   "clv": -0.053,
+   "clv_line": 0.0,
    "date": "2026-12-09",
    "evidence": [
     "E1",
@@ -5078,6 +5084,12 @@
    "agree": 4,
    "align": "Mixed",
    "away": "rider-broncs",
+   "close": {
+    "line": 68.5,
+    "price": -105
+   },
+   "clv": -0.0116,
+   "clv_line": 3.0,
    "date": "2026-12-09",
    "evidence": [
     "E1",
@@ -8597,6 +8609,12 @@
    "agree": 4,
    "align": "Mixed",
    "away": "eastern-illinois-panthers",
+   "close": {
+    "line": -5.5,
+    "price": -105
+   },
+   "clv": -0.0333,
+   "clv_line": 0.0,
    "date": "2026-12-09",
    "evidence": [
     "E1",
@@ -8643,6 +8661,12 @@
    "agree": 6,
    "align": "Mixed",
    "away": "eastern-illinois-panthers",
+   "close": {
+    "line": 139.5,
+    "price": -105
+   },
+   "clv": 0.0,
+   "clv_line": -3.0,
    "date": "2026-12-09",
    "evidence": [
     "E1",
