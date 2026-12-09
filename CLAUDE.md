@@ -45,6 +45,12 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   Matchups cards); no line at all: "-" in every cell (Chris, Dec 7). A
   slate where no game has a first-segment line opens on the Game pill; a
   mixed slate outlines the Game pill in gold.
+- Matchups Results box (Chris, Dec 9; sport.js resultRows): follows the pill, and every segment
+  shows every market it has: Home (ML), Favorites (ML), Favorites (ATS / Puck Line / Run Line),
+  Over/Under, Team Total (Over: both teams, each at its own price); NHL's 1st Period O/U 1.5,
+  BTTS Yes, 3-way ML (home team), Tie (3-way); MLB's 1st Inning & First 5 YRFI and the F5 rows.
+  A market with no graded game that day has no row (no team totals saved: College Basketball,
+  College Baseball, any 2nd Half).
 - Team pages (Chris, Dec 7): Game Log has Results | Upcoming (the team's
   games still to play: its side at the best price once posted, the GAME
   fallback, "-" cells; a muted line for a rematch, a conference game, a

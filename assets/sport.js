@@ -645,11 +645,17 @@
     }
     function done(g, key) { var r = segRes(g, key); return g.state === 'final' && r && r.sc && !r.na ? r : null; }
     function suSide(r, home) { var x = r.su; if (!x || x === 'NA') return null; x = home ? flipRes(x) : x; return x === 'W' || x === 'L' ? x : 'T'; }
+    // Team Total (Chris, Dec 9: every market in every segment): both teams' Overs, at their own price
+    function addTT(x, r, u) {
+      if (!x || !r.tt || !u.tt) return;
+      [0, 1].forEach(function(i) { var t = r.tt[i]; if (t === 'O' || t === 'U' || t === 'P') add(x, { O: 'W', U: 'L', P: 'T' }[t], u.tt[i * 2]); });
+    }
     // NHL's 1st Period and MLB's 1st Inning / First 5 have their own rows; their Game pill uses the
     // full game's: Home (ML), Favorites (ML), Favorites (Puck / Run Line), Over/Under (Chris, Dec 9)
     if (D.sport === 'nhl' && k !== 'game') {
       var hm = acc('Home (ML)', { ties: true }), fv = acc('Favorites (ML)', { ties: true }), ov = acc('O/U 1.5', { noTie: true }),
-          bt = acc('BTTS Yes', { noTie: true }), m3 = acc('3-way ML (home team)', { noTie: true, always: true });
+          bt = acc('BTTS Yes', { noTie: true }), m3 = acc('3-way ML (home team)', { noTie: true, always: true }),
+          ti = acc('Tie (3-way)', { noTie: true }), nt = acc('Team Total (Over)', {});
       games.forEach(function(g) {
         var r = done(g, '1p'); if (!r) return;
         var u = r.u || {};
@@ -659,9 +665,12 @@
         if (r.tot === 'O' || r.tot === 'U') add(ov, r.tot === 'O' ? 'W' : 'L', u.tot ? u.tot[0] : null);
         if (r.btts === 'Y' || r.btts === 'N') add(bt, r.btts === 'Y' ? 'W' : 'L', u.btts ? u.btts[0] : null);
         if (r.su && r.su !== 'NA') add(m3, r.su === 'L' ? 'W' : 'L', u.ml3 ? u.ml3[1] : null);
+        if (r.su && r.su !== 'NA') add(ti, r.su === 'T' || r.su === 'P' ? 'W' : 'L', u.ml3 ? u.ml3[2] : null);
+        addTT(nt, r, u);
       });
     } else if (D.sportType === 'baseball' && k !== 'game') {
-      var bh = acc('Home (F5 ML)', { ties: true }), bf = acc('Favorites (F5 ML)', { ties: true }), yr = acc('YRFI', { noTie: true }), fo = acc('F5 O/U', {});
+      var bh = acc('Home (F5 ML)', { ties: true }), bf = acc('Favorites (F5 ML)', { ties: true }), br = acc('Favorites (F5 Run Line)', {}),
+          yr = acc('YRFI', { noTie: true }), fo = acc('F5 O/U', {}), bt2 = acc('F5 Team Total (Over)', {});
       games.forEach(function(g) {
         var r = done(g, 'f5'), ri = done(g, '1i');
         if (ri && (ri.rfi === 'Y' || ri.rfi === 'N')) add(yr, ri.rfi === 'Y' ? 'W' : 'L', ri.u && ri.u.rfi ? ri.u.rfi[0] : null);
@@ -670,12 +679,19 @@
         add(bh, suSide(r, true), u.su ? u.su[1] : null);
         var f = segFavSide(g, 'f5');
         if (f) add(bf, suSide(r, f === 'home'), u.su ? u.su[f === 'away' ? 0 : 1] : null);
+        var fl = (((segOdds(g, 'f5') || {}).ats || {}).away || {}).line;
+        if (r.ats && r.ats !== 'NA' && typeof fl === 'number' && fl !== 0) {
+          var fside = fl < 0 ? 'away' : 'home', fx = fside === 'home' ? flipRes(r.ats) : r.ats;
+          add(br, fx === 'W' || fx === 'L' ? fx : 'T', u.ats ? u.ats[fside === 'away' ? 0 : 1] : null);
+        }
         if (r.tot && r.tot !== 'NA') add(fo, { O: 'W', U: 'L' }[r.tot] || 'T', u.tot ? u.tot[0] : null);
+        addTT(bt2, r, u);
       });
     } else {
       var ml = hasMl(k);
       var sh = ml ? acc('Home (ML)', {}) : null, sf = ml ? acc('Favorites (ML)', {}) : null,   // short labels (Chris, Dec 6)
-          sa = acc('Favorites (' + ({ nhl: 'Puck Line', mlb: 'Run Line', ncaabase: 'Run Line' }[D.sport] || 'ATS') + ')', {}), so = acc('Over/Under', {});   // spelled out (Chris, Dec 7)
+          sa = acc('Favorites (' + ({ nhl: 'Puck Line', mlb: 'Run Line', ncaabase: 'Run Line' }[D.sport] || 'ATS') + ')', {}), so = acc('Over/Under', {}),   // spelled out (Chris, Dec 7)
+          st = acc('Team Total (Over)', {});
       games.forEach(function(g) {
         var r = done(g, k); if (!r) return;
         var u = r.u || {}, o = segOdds(g, k) || {};
@@ -690,6 +706,7 @@
           add(sa, x === 'W' || x === 'L' ? x : 'T', u.ats ? u.ats[fs === 'away' ? 0 : 1] : null);
         }
         if (r.tot && r.tot !== 'NA') add(so, { O: 'W', U: 'L' }[r.tot] || 'T', u.tot ? u.tot[0] : null);
+        addTT(st, r, u);
       });
     }
     rows.forEach(function(x) { var d = x.w + x.l; x.pct = d ? x.w / d : null; x.gp = x.w + x.l + x.t; });
