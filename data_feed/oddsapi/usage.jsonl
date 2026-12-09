@@ -123692,3 +123692,4 @@
 {"credits": 3, "endpoint": "/sports/basketball_ncaab/events/c4ebb2782202add7687eefa0e6a3effb/odds", "job": "live", "remaining": 3456793, "sport": "ncaab", "time": "2026-12-09T09:07:25+00:00"}
 {"credits": 0, "endpoint": "/sports/americanfootball_ncaaf/events", "job": "live", "remaining": 3456793, "sport": "ncaaf", "time": "2026-12-09T09:07:26+00:00"}
 {"credits": 0, "endpoint": "/sports/americanfootball_ncaaf/events", "job": "live", "remaining": 3456793, "sport": "ncaaf", "time": "2026-12-09T09:27:08+00:00"}
+{"credits": 0, "endpoint": "/sports/americanfootball_ncaaf/events", "job": "live", "remaining": 3456793, "sport": "ncaaf", "time": "2026-12-09T09:47:05+00:00"}
