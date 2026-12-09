@@ -45,6 +45,10 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   Matchups cards); no line at all: "-" in every cell (Chris, Dec 7). A
   slate where no game has a first-segment line opens on the Game pill; a
   mixed slate outlines the Game pill in gold.
+- The Slate (Chris, Dec 9; front.complete_markets): a game shows only when every cell of its odds
+  row is filled: the first segment's row, else the full game's (GAME); neither complete, the game stays
+  off, and the pills, counts and "7 Games" count only complete games. A sport with none doesn't show on
+  Home; 1 or 2 complete games show 1 or 2 cards.
 - Matchups Results box (Chris, Dec 9; sport.js resultRows): follows the pill, and every segment
   shows every market it has: Home (ML), Favorites (ML), Favorites (ATS / Puck Line / Run Line),
   Over/Under, Team Total (Over: both teams, each at its own price); NHL's 1st Period O/U 1.5,

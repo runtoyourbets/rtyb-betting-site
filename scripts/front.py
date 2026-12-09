@@ -742,16 +742,30 @@ def game_rows(sport, d, g, odds=False, root=''):
     return spread_rows(sport, d, g, odds, root, segs=[GAME_SEG], spread_head=head)
 
 
-def markets_html(sport, d, g, odds=False, root=''):
+def complete_markets(sport, d, g, odds=False, root=''):
+    """The Slate (Chris, Dec 9): the card's odds only when every cell is filled: the first
+    segment's row(s), else the full game's; '' when neither is complete (the game stays off
+    the Slate)."""
+    first = markets_html(sport, d, g, odds, root, fallback=False)
+    if first and 'mc-dash' not in first:
+        return first
+    if sport.key in sports.GAME_ONLY:
+        return ''
+    full = game_rows(sport, d, g, odds, root)
+    return full if full and 'mc-dash' not in full else ''
+
+
+def markets_html(sport, d, g, odds=False, root='', fallback=True):
     """The card's odds: the first segment(s); none posted yet, the full
-    game's; none of those either, a row of "-" cells."""
+    game's; none of those either, a row of "-" cells. fallback=False: the
+    first segment(s) only ('' when none)."""
     if sport.key == 'nhl':
         out = nhl_grid(sport, d, g, odds, root)
     elif sport.doc.get('sportType') == 'baseball':
         out = baseball_rows(sport, d, g, odds, root)
     else:
         out = spread_rows(sport, d, g, odds, root, spread_head='RL' if sport.key in sports.BASEBALL_WORDS else 'Spread')
-    if out or g.get('state') == 'final':
+    if out or g.get('state') == 'final' or not fallback:
         return out
     # no line at all: the full game's row of "-" cells (Chris, Dec 7: no "Lines soon")
     head = {'nhl': 'PL', 'mlb': 'RL', 'ncaabase': 'RL'}.get(sport.key, 'Spread')
@@ -809,7 +823,7 @@ def round_txt(g):
     return ' &middot; '.join(esc(x.strip()) for x in note.split(' - ') if x.strip() and 'If Necessary' not in x) if note else ''
 
 
-def slate_card(sport, d, g, today, now, root, odds=False, show_sport=True, full=False, dated=False):
+def slate_card(sport, d, g, today, now, root, odds=False, show_sport=True, full=False, dated=False, mk=None):
     def side(slug, sc):
         return (f'<span class="sl-tm">{sport.badge(slug, 22, root)}<span class="sl-code">{esc(sport.code(slug))}</span>'
                 + (f'<span class="sl-sc">{esc(sc)}</span>' if sc is not None else '') + '</span>')
@@ -825,7 +839,7 @@ def slate_card(sport, d, g, today, now, root, odds=False, show_sport=True, full=
             f'<div class="st-head"><h4><span class="sl-when">{esc(when_txt(sport, d, g, today, now, full, dated))}</span>{sp_lbl}</h4></div>'
             + (f'<p class="sl-round">{round_txt(g)}</p>' if round_txt(g) else '') +
             f'<div class="sl-teams">{side(g["away"], a_sc)}<span class="sl-at">@</span>{side(g["home"], h_sc)}</div>'
-            f'{markets_html(sport, d, g, odds, root)}</a>')
+            f'{markets_html(sport, d, g, odds, root) if mk is None else mk}</a>')
 
 
 def week_key(sport, today):
@@ -893,16 +907,27 @@ def slate(S, now_utc, root='', hub=False):
     now = now_utc
     today = now.astimezone(ET).date().isoformat()
     sday = slate_day(S, now_utc)
-    counts = {k: len(today_lined(sp, sday)) for k, sp in S.items()}
+    # every cell filled or the game stays off (Chris, Dec 9): the counts, pills and cards
+    full = {}
+    def ok(sport, d, g):
+        key = (sport.key, d, g['id'])
+        if key not in full:
+            full[key] = complete_markets(sport, d, g, False, root)
+        return bool(full[key])
+    counts = {k: len([g for g in today_lined(sp, sday) if ok(sp, sday, g)]) for k, sp in S.items()}
     if hub:
         # a sport page: no Slate without games today, unless football's next
         # matchups already have odds (Chris, Nov 29)
         sport = next(iter(S.values()), None)
-        if not sport or not (counts[sport.key] or (sport.weekly and upcoming(sport, today, now))):
+        if not sport or not (counts[sport.key] or (sport.weekly and [1 for d, g in upcoming(sport, today, now) if ok(sport, d, g)])):
             return ''
-    elif any(counts.values()):
-        # home: only the sports with games to bet today, each pill with its count (Chris, Nov 29)
-        S = {k: sp for k, sp in S.items() if counts[k]}
+    else:
+        # home: only the sports with games to bet today, each pill with its count (Chris, Nov 29);
+        # a sport with no complete game anywhere on its slate doesn't show (Chris, Dec 9)
+        if any(counts.values()):
+            S = {k: sp for k, sp in S.items() if counts[k]}
+        else:
+            S = {k: sp for k, sp in S.items() if any(ok(sp, d, g) for d, g in upcoming(sp, today, now)[:SLATE_BUFFER * 3])}
         counts['all'] = sum(counts[k] for k in S)
     cards, links, opts, ends = [], '', [('all', 'All')] if not hub else [], {}
     for sport in S.values():
@@ -911,7 +936,7 @@ def slate(S, now_utc, root='', hub=False):
         starts = [g['start'] for g in sport.games(today) if game_lined(sport, g) and g.get('start')]
         if starts:
             ends[sport.key] = max(starts)
-        for d, g in upcoming(sport, today, now)[:SLATE_BUFFER]:
+        for d, g in [x for x in upcoming(sport, today, now) if ok(sport, *x)][:SLATE_BUFFER]:
             cards.append((g.get('start') or '', d, sport, g))
         links += more_link(f'{root}{sport.matchups}', f'{esc(sport.label)} Matchups', f' data-tab="{sport.key}"')
     if not hub:
@@ -923,20 +948,21 @@ def slate(S, now_utc, root='', hub=False):
     if hub:
         for _, d, sport, g in cards:
             if sport.weekly:
-                wk = [x for _, x in sport.all_games() if x.get('wk') == g.get('wk') and game_lined(sport, x)
-                      and x.get('state') not in ('postponed', 'canceled')]
+                wk = [x for dx, x in sport.all_games() if x.get('wk') == g.get('wk') and game_lined(sport, x)
+                      and x.get('state') not in ('postponed', 'canceled') and ok(sport, dx, x)]
                 day_n[d] = len(wk)
             else:
-                day_n[d] = len(today_lined(sport, d))
+                day_n[d] = len([x for x in today_lined(sport, d) if ok(sport, d, x)])
         sp0 = next(iter(S.values()), None)
-        if sp0 and not sp0.weekly and today_lined(sp0, today):
-            day_n[today] = len(today_lined(sp0, today))
+        n0 = len([x for x in today_lined(sp0, today) if ok(sp0, today, x)]) if sp0 and not sp0.weekly else 0
+        if n0:
+            day_n[today] = n0
     def n_games(n):
         return f'{n} Game{"" if n == 1 else "s"}'
     first = day_n.get(today) or (day_n[min(day_n)] if day_n else 0)
     count = (f'<span class="sl-count" data-count{" hidden" if not first else ""}>{n_games(first) if first else ""}</span>'
              if hub else '')
-    body = ''.join(slate_card(sport, d, g, today, now, root) for _, d, sport, g in cards)
+    body = ''.join(slate_card(sport, d, g, today, now, root, mk=full[(sport.key, d, g['id'])]) for _, d, sport, g in cards)
     head = (f'<div class="sl-headline"><div class="sl-title"><h2>The Slate</h2>'
             f'<span class="sl-next" data-next hidden><i class="sl-dot" aria-hidden="true"></i><span data-next-text></span></span></div>'
             f'<span class="sl-when"><span class="sl-date">{esc(day_label(today))}</span>{count}</span></div>'
