@@ -10846,6 +10846,12 @@
    "agree": 3,
    "align": "Mixed",
    "away": "washington-state-cougars",
+   "close": {
+    "line": 75.5,
+    "price": -113
+   },
+   "clv": 0.0183,
+   "clv_line": -1.0,
    "date": "2026-12-09",
    "evidence": [
     "E1",
