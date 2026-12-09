@@ -301,6 +301,14 @@ last odds pull). tests/test_seo_text.py: unique titles and descriptions,
 Picks pages (Chris, Dec 8): content/seo/picks.md and {sport}__picks.md, written to
 content/seo/_picks-guide.md (files starting with "_" are specs, never pages).
 
+## About page
+
+/about/ "Why Run To Your Bets" (Chris, Dec 8; project "About RTYB"): Chris's own story in his
+words, content/about.md (front matter title / description / lead), scripts/about_page.py in the
+Betting Guides' article style. Linked from the footer (Run To Your Bets column, first) and the
+avatar menu. Next: a how-to for each feature under "How to use each feature"; the welcome
+emails link to it.
+
 ## Footer
 
 One footer on every page (scripts/nav.py footer(); sports.FOOTER is

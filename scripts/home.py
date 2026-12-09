@@ -324,6 +324,8 @@ def build(template, nhl_data, logo_svg, now_utc=None):
     guides.write(page, status, logo_svg)
     daily.write_pages(page, status, logo_svg, pieces)   # columns (previews: build_site.write_previews)
     seo.write_legal(page, status, logo_svg)
+    import about_page
+    about_page.write(page, status, logo_svg)   # /about/: Why Run To Your Bets (Chris, Dec 8)
     seo.write_404(page, status, logo_svg)   # 404.html (Chris, Dec 4)
     import plans_pages
     plans_pages.write(page, status, logo_svg)   # /register/ and /pricing/ (Chris, Dec 2)

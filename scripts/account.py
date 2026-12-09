@@ -40,6 +40,7 @@ def account_html(root):
           <p class="acct-label">Account</p>
           <a class="acct-item" href="{root}account/">Profile</a>
           <a class="acct-item" href="{root}account/#billing">Plan &amp; billing</a>
+          <a class="acct-item" href="{root}about/">Why Run To Your Bets</a>
           <p class="acct-label">Settings</p>
           <button class="acct-item acct-dark" id="themeToggle" type="button" role="switch" aria-checked="false">Dark mode <span class="acct-switch" aria-hidden="true"></span></button>
           <a class="acct-item" id="acctNews" href="{href}">Newsletter settings</a>
