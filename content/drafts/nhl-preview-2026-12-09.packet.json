@@ -1,0 +1,837 @@
+{
+ "sport": "NHL",
+ "segments": "1st period",
+ "date": "2026-12-09",
+ "games_on_the_slate": 3,
+ "lead_game": "Detroit Red Wings at New Jersey Devils",
+ "matchup_of_the_day": "Toronto Maple Leafs at Dallas Stars",
+ "games": [
+  {
+   "id": "2026020496",
+   "matchup": "Detroit Red Wings at New Jersey Devils",
+   "away": {
+    "code": "DET",
+    "name": "Detroit Red Wings"
+   },
+   "home": {
+    "code": "NJ",
+    "name": "New Jersey Devils"
+   },
+   "start": "7:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": true,
+   "trends": [
+    {
+     "trend": "Fade big underdogs (1P ML)",
+     "season_record": "31-9",
+     "season_pct": "78%"
+    },
+    {
+     "trend": "Back big favorites (1P ML)",
+     "season_record": "75-35",
+     "season_pct": "68%"
+    },
+    {
+     "trend": "Fade teams off a blowout (1P ML)",
+     "season_record": "59-46",
+     "season_pct": "56%"
+    },
+    {
+     "trend": "Fade teams off a loss (1P ML)",
+     "season_record": "92-73",
+     "season_pct": "56%"
+    },
+    {
+     "trend": "Fade big underdogs (Game ML)",
+     "season_record": "115-42",
+     "season_pct": "73%"
+    },
+    {
+     "trend": "Back big favorites (Game ML)",
+     "season_record": "142-65",
+     "season_pct": "69%"
+    },
+    {
+     "trend": "Fade teams off a blowout (Game ML)",
+     "season_record": "84-60",
+     "season_pct": "58%"
+    },
+    {
+     "trend": "Back road underdogs (Game Spread)",
+     "season_record": "201-107",
+     "season_pct": "65%"
+    },
+    {
+     "trend": "Fade teams off a blowout (Game Spread)",
+     "season_record": "83-61",
+     "season_pct": "58%"
+    },
+    {
+     "trend": "DET has gone BTTS No",
+     "season_record": "19-10",
+     "season_pct": "66%"
+    }
+   ],
+   "streaks": [
+    "Red Wings have lost the 1st period 4 straight"
+   ],
+   "lines": {
+    "1P": {
+     "moneyline": {
+      "DET": {
+       "open": 146,
+       "now": 150,
+       "best_book": "theScore Bet"
+      },
+      "NJ": {
+       "open": -170,
+       "now": -175,
+       "best_book": "DraftKings"
+      }
+     },
+     "total": {
+      "open": 1.5,
+      "now": 1.5,
+      "over": -130,
+      "under": 108,
+      "best_book_over": "DraftKings"
+     }
+    }
+   },
+   "headline_trend": {
+    "trend": "Fade big underdogs (1P ML)",
+    "card": "FADE BIG UNDERDOGS · 1P ML · 78% (31-9)"
+   }
+  },
+  {
+   "id": "2026020497",
+   "matchup": "Toronto Maple Leafs at Dallas Stars",
+   "away": {
+    "code": "TOR",
+    "name": "Toronto Maple Leafs"
+   },
+   "home": {
+    "code": "DAL",
+    "name": "Dallas Stars"
+   },
+   "start": "7:30 PM ET",
+   "matchup_of_the_day": true,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Fade big underdogs (Game ML)",
+     "season_record": "115-42",
+     "season_pct": "73%"
+    },
+    {
+     "trend": "Back big favorites (Game ML)",
+     "season_record": "142-65",
+     "season_pct": "69%"
+    },
+    {
+     "trend": "Back big favorites (1P ML)",
+     "season_record": "75-35",
+     "season_pct": "68%"
+    },
+    {
+     "trend": "Fade teams off a loss (1P ML)",
+     "season_record": "92-73",
+     "season_pct": "56%"
+    },
+    {
+     "trend": "Back road underdogs (Game Spread)",
+     "season_record": "201-107",
+     "season_pct": "65%"
+    },
+    {
+     "trend": "DAL has gone BTTS No",
+     "season_record": "22-7",
+     "season_pct": "76%"
+    }
+   ],
+   "streaks": [
+    "Stars 1st periods have gone Over 1.5 5 straight"
+   ],
+   "lines": {
+    "1P": {
+     "moneyline": {
+      "TOR": {
+       "open": 140,
+       "now": 135,
+       "best_book": "theScore Bet"
+      },
+      "DAL": {
+       "open": -160,
+       "now": -160,
+       "best_book": "DraftKings"
+      }
+     },
+     "total": {
+      "open": 1.5,
+      "now": 1.5,
+      "over": -120,
+      "under": 105,
+      "best_book_over": "DraftKings"
+     }
+    }
+   }
+  },
+  {
+   "id": "2026020498",
+   "matchup": "San Jose Sharks at Los Angeles Kings",
+   "away": {
+    "code": "SJ",
+    "name": "San Jose Sharks"
+   },
+   "home": {
+    "code": "LA",
+    "name": "Los Angeles Kings"
+   },
+   "start": "9:30 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Fade big underdogs (Game ML)",
+     "season_record": "115-42",
+     "season_pct": "73%"
+    },
+    {
+     "trend": "Back big favorites (Game ML)",
+     "season_record": "142-65",
+     "season_pct": "69%"
+    },
+    {
+     "trend": "Back opponents of a back-to-back team (Game ML)",
+     "season_record": "49-33",
+     "season_pct": "60%"
+    },
+    {
+     "trend": "Back big favorites (1P ML)",
+     "season_record": "75-35",
+     "season_pct": "68%"
+    },
+    {
+     "trend": "Back road underdogs (Game Spread)",
+     "season_record": "201-107",
+     "season_pct": "65%"
+    },
+    {
+     "trend": "LA has gone BTTS No",
+     "season_record": "20-7",
+     "season_pct": "74%"
+    }
+   ],
+   "streaks": [
+    "Kings 1st periods have gone BTTS No 3 straight"
+   ],
+   "lines": {
+    "1P": {
+     "moneyline": {
+      "SJ": {
+       "open": 142,
+       "now": 143,
+       "best_book": "Bally Bet"
+      },
+      "LA": {
+       "open": -170,
+       "now": -165,
+       "best_book": "DraftKings"
+      }
+     },
+     "total": {
+      "open": 1.5,
+      "now": 1.5,
+      "over": -118,
+      "under": 112,
+      "best_book_over": "BetMGM"
+     }
+    }
+   }
+  }
+ ],
+ "trends_page": "/nhl/trends/",
+ "teams": {
+  "DAL": {
+   "name": "Dallas Stars",
+   "rates": [
+    {
+     "rate": "won the 1P",
+     "this season": {
+      "record": "10-8",
+      "pct": "56%",
+      "games": 18
+     },
+     "at home": {
+      "record": "5-5",
+      "pct": "50%",
+      "games": 10
+     },
+     "as favorites": {
+      "record": "9-8",
+      "pct": "53%",
+      "games": 17
+     }
+    },
+    {
+     "rate": "went Over the 1P total",
+     "this season": {
+      "record": "13-16",
+      "pct": "45%",
+      "games": 29
+     },
+     "at home": {
+      "record": "7-9",
+      "pct": "44%",
+      "games": 16
+     },
+     "as favorites": {
+      "record": "11-14",
+      "pct": "44%",
+      "games": 25
+     },
+     "on the road": {
+      "record": "6-7",
+      "pct": "46%",
+      "games": 13
+     }
+    },
+    {
+     "rate": "had both teams score in the 1P",
+     "this season": {
+      "record": "7-22",
+      "pct": "24%",
+      "games": 29
+     },
+     "at home": {
+      "record": "5-11",
+      "pct": "31%",
+      "games": 16
+     },
+     "as favorites": {
+      "record": "6-19",
+      "pct": "24%",
+      "games": 25
+     },
+     "on the road": {
+      "record": "2-11",
+      "pct": "15%",
+      "games": 13
+     }
+    }
+   ]
+  },
+  "DET": {
+   "name": "Detroit Red Wings",
+   "rates": [
+    {
+     "rate": "won the 1P",
+     "this season": {
+      "record": "8-12",
+      "pct": "40%",
+      "games": 20
+     },
+     "at home": {
+      "record": "4-7",
+      "pct": "36%",
+      "games": 11
+     },
+     "as favorites": {
+      "record": "4-6",
+      "pct": "40%",
+      "games": 10
+     },
+     "as underdogs": {
+      "record": "4-6",
+      "pct": "40%",
+      "games": 10
+     }
+    },
+    {
+     "rate": "went Over the 1P total",
+     "this season": {
+      "record": "14-15",
+      "pct": "48%",
+      "games": 29
+     },
+     "at home": {
+      "record": "9-7",
+      "pct": "56%",
+      "games": 16
+     },
+     "as favorites": {
+      "record": "7-5",
+      "pct": "58%",
+      "games": 12
+     },
+     "on the road": {
+      "record": "5-8",
+      "pct": "38%",
+      "games": 13
+     },
+     "as underdogs": {
+      "record": "7-10",
+      "pct": "41%",
+      "games": 17
+     }
+    },
+    {
+     "rate": "had both teams score in the 1P",
+     "this season": {
+      "record": "10-19",
+      "pct": "34%",
+      "games": 29
+     },
+     "at home": {
+      "record": "6-10",
+      "pct": "38%",
+      "games": 16
+     },
+     "as favorites": {
+      "record": "5-7",
+      "pct": "42%",
+      "games": 12
+     },
+     "on the road": {
+      "record": "4-9",
+      "pct": "31%",
+      "games": 13
+     },
+     "as underdogs": {
+      "record": "5-12",
+      "pct": "29%",
+      "games": 17
+     }
+    }
+   ]
+  },
+  "LA": {
+   "name": "Los Angeles Kings",
+   "rates": [
+    {
+     "rate": "won the 1P",
+     "this season": {
+      "record": "11-10",
+      "pct": "52%",
+      "games": 21
+     },
+     "on the road": {
+      "record": "7-3",
+      "pct": "70%",
+      "games": 10
+     },
+     "as underdogs": {
+      "record": "7-6",
+      "pct": "54%",
+      "games": 13
+     },
+     "at home": {
+      "record": "4-7",
+      "pct": "36%",
+      "games": 11
+     }
+    },
+    {
+     "rate": "went Over the 1P total",
+     "this season": {
+      "record": "13-14",
+      "pct": "48%",
+      "games": 27
+     },
+     "on the road": {
+      "record": "6-7",
+      "pct": "46%",
+      "games": 13
+     },
+     "as underdogs": {
+      "record": "7-10",
+      "pct": "41%",
+      "games": 17
+     },
+     "at home": {
+      "record": "7-7",
+      "pct": "50%",
+      "games": 14
+     }
+    },
+    {
+     "rate": "had both teams score in the 1P",
+     "this season": {
+      "record": "7-20",
+      "pct": "26%",
+      "games": 27
+     },
+     "on the road": {
+      "record": "3-10",
+      "pct": "23%",
+      "games": 13
+     },
+     "as underdogs": {
+      "record": "4-13",
+      "pct": "24%",
+      "games": 17
+     },
+     "at home": {
+      "record": "4-10",
+      "pct": "29%",
+      "games": 14
+     }
+    }
+   ]
+  },
+  "NJ": {
+   "name": "New Jersey Devils",
+   "rates": [
+    {
+     "rate": "won the 1P",
+     "this season": {
+      "record": "12-7",
+      "pct": "63%",
+      "games": 19
+     },
+     "at home": {
+      "record": "7-3",
+      "pct": "70%",
+      "games": 10
+     },
+     "as favorites": {
+      "record": "10-7",
+      "pct": "59%",
+      "games": 17
+     }
+    },
+    {
+     "rate": "went Over the 1P total",
+     "this season": {
+      "record": "18-13",
+      "pct": "58%",
+      "games": 31
+     },
+     "at home": {
+      "record": "9-7",
+      "pct": "56%",
+      "games": 16
+     },
+     "as favorites": {
+      "record": "14-11",
+      "pct": "56%",
+      "games": 25
+     },
+     "on the road": {
+      "record": "9-6",
+      "pct": "60%",
+      "games": 15
+     }
+    },
+    {
+     "rate": "had both teams score in the 1P",
+     "this season": {
+      "record": "14-17",
+      "pct": "45%",
+      "games": 31
+     },
+     "at home": {
+      "record": "7-9",
+      "pct": "44%",
+      "games": 16
+     },
+     "as favorites": {
+      "record": "10-15",
+      "pct": "40%",
+      "games": 25
+     },
+     "on the road": {
+      "record": "7-8",
+      "pct": "47%",
+      "games": 15
+     }
+    }
+   ]
+  },
+  "SJ": {
+   "name": "San Jose Sharks",
+   "rates": [
+    {
+     "rate": "won the 1P",
+     "this season": {
+      "record": "5-19",
+      "pct": "21%",
+      "games": 24
+     },
+     "at home": {
+      "record": "3-8",
+      "pct": "27%",
+      "games": 11
+     },
+     "as underdogs": {
+      "record": "4-13",
+      "pct": "24%",
+      "games": 17
+     },
+     "on the road": {
+      "record": "2-11",
+      "pct": "15%",
+      "games": 13
+     }
+    },
+    {
+     "rate": "went Over the 1P total",
+     "this season": {
+      "record": "20-14",
+      "pct": "59%",
+      "games": 34
+     },
+     "at home": {
+      "record": "8-8",
+      "pct": "50%",
+      "games": 16
+     },
+     "as underdogs": {
+      "record": "16-11",
+      "pct": "59%",
+      "games": 27
+     },
+     "on the road": {
+      "record": "12-6",
+      "pct": "67%",
+      "games": 18
+     }
+    },
+    {
+     "rate": "had both teams score in the 1P",
+     "this season": {
+      "record": "16-18",
+      "pct": "47%",
+      "games": 34
+     },
+     "at home": {
+      "record": "7-9",
+      "pct": "44%",
+      "games": 16
+     },
+     "as underdogs": {
+      "record": "12-15",
+      "pct": "44%",
+      "games": 27
+     },
+     "on the road": {
+      "record": "9-9",
+      "pct": "50%",
+      "games": 18
+     }
+    }
+   ]
+  },
+  "TOR": {
+   "name": "Toronto Maple Leafs",
+   "rates": [
+    {
+     "rate": "won the 1P",
+     "this season": {
+      "record": "8-14",
+      "pct": "36%",
+      "games": 22
+     },
+     "at home": {
+      "record": "5-9",
+      "pct": "36%",
+      "games": 14
+     },
+     "as favorites": {
+      "record": "5-6",
+      "pct": "45%",
+      "games": 11
+     },
+     "as underdogs": {
+      "record": "3-8",
+      "pct": "27%",
+      "games": 11
+     }
+    },
+    {
+     "rate": "went Over the 1P total",
+     "this season": {
+      "record": "18-13",
+      "pct": "58%",
+      "games": 31
+     },
+     "at home": {
+      "record": "10-8",
+      "pct": "56%",
+      "games": 18
+     },
+     "as underdogs": {
+      "record": "10-8",
+      "pct": "56%",
+      "games": 18
+     },
+     "as favorites": {
+      "record": "8-5",
+      "pct": "62%",
+      "games": 13
+     },
+     "on the road": {
+      "record": "8-5",
+      "pct": "62%",
+      "games": 13
+     }
+    },
+    {
+     "rate": "had both teams score in the 1P",
+     "this season": {
+      "record": "13-18",
+      "pct": "42%",
+      "games": 31
+     },
+     "at home": {
+      "record": "6-12",
+      "pct": "33%",
+      "games": 18
+     },
+     "as underdogs": {
+      "record": "9-9",
+      "pct": "50%",
+      "games": 18
+     },
+     "as favorites": {
+      "record": "4-9",
+      "pct": "31%",
+      "games": 13
+     },
+     "on the road": {
+      "record": "7-6",
+      "pct": "54%",
+      "games": 13
+     }
+    }
+   ]
+  }
+ },
+ "league_trends": [
+  {
+   "trend": "Fade big underdogs",
+   "market": "1P ML",
+   "record": "31-9",
+   "pct": "78%",
+   "games": 40,
+   "fits_tonight": [
+    "Detroit Red Wings at New Jersey Devils"
+   ]
+  },
+  {
+   "trend": "Fade big underdogs",
+   "market": "Game ML",
+   "record": "115-42",
+   "pct": "73%",
+   "games": 157,
+   "fits_tonight": [
+    "Detroit Red Wings at New Jersey Devils",
+    "Toronto Maple Leafs at Dallas Stars",
+    "San Jose Sharks at Los Angeles Kings"
+   ]
+  },
+  {
+   "trend": "Back big favorites",
+   "market": "Game ML",
+   "record": "142-65",
+   "pct": "69%",
+   "games": 207,
+   "fits_tonight": [
+    "Detroit Red Wings at New Jersey Devils",
+    "Toronto Maple Leafs at Dallas Stars",
+    "San Jose Sharks at Los Angeles Kings"
+   ]
+  },
+  {
+   "trend": "Back big favorites",
+   "market": "1P ML",
+   "record": "75-35",
+   "pct": "68%",
+   "games": 110,
+   "fits_tonight": [
+    "Detroit Red Wings at New Jersey Devils",
+    "Toronto Maple Leafs at Dallas Stars",
+    "San Jose Sharks at Los Angeles Kings"
+   ]
+  },
+  {
+   "trend": "Back road underdogs",
+   "market": "Game Spread",
+   "record": "201-107",
+   "pct": "65%",
+   "games": 308,
+   "fits_tonight": [
+    "Detroit Red Wings at New Jersey Devils",
+    "Toronto Maple Leafs at Dallas Stars",
+    "San Jose Sharks at Los Angeles Kings"
+   ]
+  },
+  {
+   "trend": "Back opponents of a back-to-back team",
+   "market": "Game ML",
+   "record": "49-33",
+   "pct": "60%",
+   "games": 82,
+   "fits_tonight": [
+    "San Jose Sharks at Los Angeles Kings"
+   ]
+  },
+  {
+   "trend": "Fade teams off a blowout",
+   "market": "Game ML",
+   "record": "84-60",
+   "pct": "58%",
+   "games": 144,
+   "fits_tonight": [
+    "Detroit Red Wings at New Jersey Devils"
+   ]
+  },
+  {
+   "trend": "Fade teams off a blowout",
+   "market": "Game Spread",
+   "record": "83-61",
+   "pct": "58%",
+   "games": 144,
+   "fits_tonight": [
+    "Detroit Red Wings at New Jersey Devils"
+   ]
+  },
+  {
+   "trend": "Fade teams off a blowout",
+   "market": "1P ML",
+   "record": "59-46",
+   "pct": "56%",
+   "games": 105,
+   "fits_tonight": [
+    "Detroit Red Wings at New Jersey Devils"
+   ]
+  },
+  {
+   "trend": "Fade teams off a loss",
+   "market": "1P ML",
+   "record": "92-73",
+   "pct": "56%",
+   "games": 165,
+   "fits_tonight": [
+    "Detroit Red Wings at New Jersey Devils",
+    "Toronto Maple Leafs at Dallas Stars"
+   ]
+  }
+ ],
+ "edge_plays": [],
+ "boxes": {
+  "stat_of_night": {
+   "sport": "nhl",
+   "number": "85%",
+   "line": "SJ lost the 1P · 11-2 on the road",
+   "text": "The San Jose Sharks lost the 1P in 11 of 13 games on the road."
+  },
+  "league_trend": {
+   "sport": "nhl",
+   "number": "78%",
+   "line": "Fade big underdogs · 1P ML · 31-9",
+   "text": "Fade big underdogs 31-9 this season; tonight it fits Detroit Red Wings at New Jersey Devils.",
+   "id": "tier4:1p:ml:fade"
+  }
+ }
+}

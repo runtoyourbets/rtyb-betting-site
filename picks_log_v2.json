@@ -6256,6 +6256,52 @@
    "tier": "A",
    "units": 0.8696
   },
+  "ncaab|401911266|1h|total|hi": {
+   "against": 1,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "st-bonaventure-bonnies",
+   "date": "2026-12-09",
+   "evidence": [
+    "E1",
+    "E5",
+    "E3"
+   ],
+   "evidence_against": [
+    "E1"
+   ],
+   "for": 5,
+   "game": "401911266",
+   "home": "siena-saints",
+   "id": "ncaab|401911266|1h|total|hi",
+   "line": 75.5,
+   "lines": [
+    "SIEN 1H total, season badge 80% (8-2) +5.37u",
+    "League: Over: home underdog games 53% (179-156) +8.02u",
+    "SIEN 1H total, Last 10 80% (8-2) +5.37u"
+   ],
+   "mkt": "total",
+   "net": 4,
+   "other": "SBU has gone Under in the 1st half in 6 of 9 this season.",
+   "pick": "1H Over 75.5",
+   "posted": "2026-12-09T13:15Z",
+   "price": -113,
+   "says": [
+    "SIEN has gone Over in the 1st half in 8 of 10 this season (80%).",
+    "League trend: home underdog games have gone Over, 179-156 (53%) this season.",
+    "SIEN has gone Over in the 1st half in 8 of its last 10 (80%)."
+   ],
+   "seg": "1h",
+   "sel": "hi",
+   "sport": "ncaab",
+   "start": "2026-12-10T00:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Hot"
+   ],
+   "tier": "B"
+  },
   "ncaab|401911314|game|ats|home": {
    "against": 2,
    "agree": 4,
