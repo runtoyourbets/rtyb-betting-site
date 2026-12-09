@@ -380,7 +380,7 @@
   // Hottest Trends (Chris, Nov 30): one Matchup, one Team, one League card,
   // each the first whose game hasn't started; started rows hide
   function hot3(p) {
-    var r = +p.getAttribute('data-rows') || 3;
+    var r = +p.getAttribute('data-rows') || 3, n = +p.getAttribute('data-n') || 3;
     var all = [].slice.call(p.querySelectorAll('.ht3')), alive = [], shown = [];
     all.forEach(function(c) {
       var rows = [].slice.call(c.querySelectorAll('.fr-trow')), left = rows.filter(function(x) { return !isOn(x); }).slice(0, r);
@@ -389,10 +389,10 @@
     });
     ['matchup', 'team', 'league'].forEach(function(kind) {
       var c = alive.filter(function(x) { return x.getAttribute('data-kind') === kind; })[0];
-      if (c) shown.push(c);
+      if (c && shown.length < n) shown.push(c);
     });
     // a kind with none left: the next best of the others fills in (Chris, Dec 1)
-    alive.forEach(function(c) { if (shown.length < 3 && shown.indexOf(c) === -1) shown.push(c); });
+    alive.forEach(function(c) { if (shown.length < n && shown.indexOf(c) === -1) shown.push(c); });
     all.forEach(function(c) { c.hidden = shown.indexOf(c) === -1; });
     p.classList.toggle('ht-empty', !p.querySelector('.ht3:not([hidden])'));
   }
@@ -486,7 +486,7 @@ window.rtybBnPick();
 
   
   
-<p class="seo-upd">Updated 8:15 AM ET</p>
+<p class="seo-upd">Updated 8:39 AM ET</p>
   <details class="how-to-read seo-about"><summary><h2>Run To Your Bets NBA First Quarter &amp; First Half Betting</h2><i class="htr-caret" aria-hidden="true">&#9662;</i></summary><div class="gd-page"><div class="dp-body"><p>Run To Your Bets is built for NBA first quarters and first halves. NBA first quarter and first half bets are all about doing the math, then adding a bucket. Books start with the full game line and cut it up. Once you know how they cut it, you know what you&#x27;re looking at. Bets settle in about 30 to 35 minutes for the quarter and about an hour for the half.</p>
 <p>As of Wednesday, Dec 9, favorites have covered the first quarter spread 45% (<span class="nw">155-187</span>) this season, the first quarter has gone Over 43% (<span class="nw">147-194</span>), and the first half has gone Over 46% (<span class="nw">156-186</span>).</p>
 <h3>What&#x27;s on this page</h3>
@@ -674,8 +674,8 @@ window.rtybBnPick();
 <script src="../assets/splits/nba.js"></script>
 <script src="../assets/splits/sections.js"></script>
 <script src="../assets/situational.js"></script>
-<script src="../assets/team_trends.js?v=2d0d7c49d3"></script>
-<script src="../assets/sport.js?v=2d0d7c49d3"></script>
+<script src="../assets/team_trends.js?v=dc60841e76"></script>
+<script src="../assets/sport.js?v=dc60841e76"></script>
 
 </body>
 </html>

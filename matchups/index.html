@@ -267,7 +267,7 @@
   // Hottest Trends (Chris, Nov 30): one Matchup, one Team, one League card,
   // each the first whose game hasn't started; started rows hide
   function hot3(p) {
-    var r = +p.getAttribute('data-rows') || 3;
+    var r = +p.getAttribute('data-rows') || 3, n = +p.getAttribute('data-n') || 3;
     var all = [].slice.call(p.querySelectorAll('.ht3')), alive = [], shown = [];
     all.forEach(function(c) {
       var rows = [].slice.call(c.querySelectorAll('.fr-trow')), left = rows.filter(function(x) { return !isOn(x); }).slice(0, r);
@@ -276,10 +276,10 @@
     });
     ['matchup', 'team', 'league'].forEach(function(kind) {
       var c = alive.filter(function(x) { return x.getAttribute('data-kind') === kind; })[0];
-      if (c) shown.push(c);
+      if (c && shown.length < n) shown.push(c);
     });
     // a kind with none left: the next best of the others fills in (Chris, Dec 1)
-    alive.forEach(function(c) { if (shown.length < 3 && shown.indexOf(c) === -1) shown.push(c); });
+    alive.forEach(function(c) { if (shown.length < n && shown.indexOf(c) === -1) shown.push(c); });
     all.forEach(function(c) { c.hidden = shown.indexOf(c) === -1; });
     p.classList.toggle('ht-empty', !p.querySelector('.ht3:not([hidden])'));
   }
@@ -368,7 +368,7 @@ window.rtybBnPick = function(mb) {
   });
 };
 window.rtybBnPick();
-</script><p class="seo-upd">Updated 8:06 AM ET</p>
+</script><p class="seo-upd">Updated 8:29 AM ET</p>
   <details class="how-to-read seo-about"><summary><h2>Run To Your Bets Matchups</h2><i class="htr-caret" aria-hidden="true">&#9662;</i></summary><div class="gd-page"><div class="dp-body"><p>Run To Your Bets puts every game on today&#x27;s board in one place, with its first-segment lines: the first period in the NHL, the first quarter and first half in basketball and football, NRFI and the first five in baseball. Before the game you see the line and the price. After it, you see the score and how every bet settled.</p>
 <h3>How to read a card</h3>
 <ul><li>The big number next to each team is the first-segment score. The full game is underneath.</li><li>Green is the side that won, yellow a tie or push, and the losing side dims.</li><li>Tap any game for its odds at every book, its trends and both teams&#x27; records.</li></ul>
