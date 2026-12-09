@@ -298,11 +298,6 @@
     "value": "ncaab:401926870"
    },
    {
-    "label": "NCAAB · Nebraska at Penn State · 8:00 PM ET",
-    "trends": 6,
-    "value": "ncaab:401921884"
-   },
-   {
     "label": "NCAAB · UT Rio Grande Valley at Texas State · 8:00 PM ET",
     "trends": 4,
     "value": "ncaab:401925110"
@@ -311,6 +306,11 @@
     "label": "NCAAB · UTSA at SMU · 8:00 PM ET",
     "trends": 1,
     "value": "ncaab:401918974"
+   },
+   {
+    "label": "NCAAB · Nebraska at Penn State · 8:09 PM ET",
+    "trends": 6,
+    "value": "ncaab:401921884"
    },
    {
     "label": "NCAAB · Georgia at Duke · 9:00 PM ET",
@@ -639,11 +639,6 @@
     "value": "ncaab:401926870"
    },
    {
-    "label": "Nebraska at Penn State · 8:00 PM ET",
-    "trends": 6,
-    "value": "ncaab:401921884"
-   },
-   {
     "label": "UT Rio Grande Valley at Texas State · 8:00 PM ET",
     "trends": 4,
     "value": "ncaab:401925110"
@@ -652,6 +647,11 @@
     "label": "UTSA at SMU · 8:00 PM ET",
     "trends": 1,
     "value": "ncaab:401918974"
+   },
+   {
+    "label": "Nebraska at Penn State · 8:09 PM ET",
+    "trends": 6,
+    "value": "ncaab:401921884"
    },
    {
     "label": "Georgia at Duke · 9:00 PM ET",
@@ -824,7 +824,7 @@
    },
    {
     "label": "Los Angeles Chargers at Las Vegas Raiders · 4:05 PM ET",
-    "trends": 20,
+    "trends": 22,
     "value": "nfl:401873118"
    },
    {
