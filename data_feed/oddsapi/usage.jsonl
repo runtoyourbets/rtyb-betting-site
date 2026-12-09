@@ -126353,3 +126353,4 @@
 {"credits": 40, "endpoint": "/historical/sports/baseball_mlb/events/d30d8cd5fc6b55f7548118280dd2b37f/odds", "remaining": 3376069, "sport": "mlb", "time": "2026-12-09T17:39:49+00:00"}
 {"credits": 40, "endpoint": "/historical/sports/baseball_mlb/events/345a79a77604407117e7bd66c12244a0/odds", "remaining": 3376029, "sport": "mlb", "time": "2026-12-09T17:39:49+00:00"}
 {"credits": 40, "endpoint": "/historical/sports/baseball_mlb/events/89750de1ac29c31e5d404f2f05763ca9/odds", "remaining": 3375989, "sport": "mlb", "time": "2026-12-09T17:39:50+00:00"}
+{"credits": 0, "endpoint": "/sports/americanfootball_ncaaf/events", "job": "live", "remaining": 3364729, "sport": "ncaaf", "time": "2026-12-09T17:47:06+00:00"}
