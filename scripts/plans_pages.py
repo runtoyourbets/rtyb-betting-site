@@ -344,7 +344,7 @@ SUPABASE_JS = '<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2
 def plans_js():
     P = plans()
     data = {k: {'name': f'{P["premium"]["name"]} {P[k]["name"]}', 'amt': money(P[k]['price']), 'per': '/' + P[k]['per'],
-                'url': P[k].get('checkout', ''), 'renew': P[k].get('renew', '')}
+                'url': P[k].get('checkout', ''), 'renew': P[k].get('renew', ''), 'price': P[k]['price']}
             for k in ('monthly', 'yearly')}
     import json
     return SUPABASE_JS + '''<script>
@@ -357,6 +357,12 @@ def plans_js():
   var PLANS = ''' + json.dumps(data) + ''', kind = page.getAttribute('data-plans-page'), ROOT = A.root || '/';
   var sb = window.supabase ? window.supabase.createClient(''' + json.dumps(SUPABASE_URL) + ', ' + json.dumps(SUPABASE_KEY) + ''') : null;
   function param(k) { var m = new RegExp('[?&]' + k + '=([^&#]*)').exec(location.search); try { return m ? decodeURIComponent(m[1]) : ''; } catch (e) { return ''; } }
+  // Google Analytics events (content/analytics.html defines window.rtybTrack; nothing happens without it)
+  function track(name, params) { try { if (window.rtybTrack) window.rtybTrack(name, params); } catch (e) {} }
+  function item(k) {
+    var pl = PLANS[k] || {};
+    return { currency: 'USD', value: pl.price || 0, items: [{ item_id: 'premium_' + k, item_name: pl.name || k, price: pl.price || 0, quantity: 1 }] };
+  }
   // where to send the visitor afterwards: a path on this site only
   function safe(p) { return /^\\/(?!\\/)/.test(p || '') && p.indexOf('\\\\') === -1 ? p : ''; }
   function next() { return safe(param('next')); }
@@ -628,6 +634,8 @@ def plans_js():
           if (kind === 'login' && /not confirmed/i.test(r.error.message || '')) { say(''); openMail(email); return; }
           say(errText(r.error)); return;
         }
+        var newAcct = kind === 'register' && !(r.data && r.data.user && Array.isArray(r.data.user.identities) && !r.data.user.identities.length);
+        if (newAcct) track('sign_up', { method: 'email' });   // Google Analytics (content/analytics.html)
         if (r.data && r.data.session) { say(''); signedIn(r.data.session, true); return; }
         // an email that already has an account: Supabase answers like a new sign-up (no error, for
         // privacy) but with no identities; say so, and point to Sign in, Google and the reset link
@@ -700,6 +708,7 @@ def plans_js():
         }
         // the plan's Stripe Payment Link with the member's email and id; Stripe tells the Worker, then sends them back with ?paid=
         try { if (n) sessionStorage.setItem('rtyb-paid-next', n); } catch (err) {}
+        track('begin_checkout', item(want));
         location.href = PLANS[want].url + '?prefilled_email=' + encodeURIComponent(member.user.email) +
           '&client_reference_id=' + encodeURIComponent(member.user.id);
       }, function() { go2.disabled = false; });
@@ -726,6 +735,14 @@ def plans_js():
       (function check() {
         sync(s).then(function(p) {
           if (p === 'premium') {
+            // Google Analytics purchase, once per member, plan and day (GA also drops a repeated transaction_id)
+            var tid = s.user.id + '-' + paid + '-' + new Date().toISOString().slice(0, 10), seen = '';
+            try { seen = localStorage.getItem('rtyb-ga-purchase') || ''; } catch (err) {}
+            if (seen !== tid) {
+              var ev = item(paid); ev.transaction_id = tid;
+              track('purchase', ev);
+              try { localStorage.setItem('rtyb-ga-purchase', tid); } catch (err) {}
+            }
             var to = '';
             try { to = safe(sessionStorage.getItem('rtyb-paid-next') || ''); sessionStorage.removeItem('rtyb-paid-next'); } catch (err) {}
             status('You\\'re Premium', 'Everything is unlocked. Taking you back...');
