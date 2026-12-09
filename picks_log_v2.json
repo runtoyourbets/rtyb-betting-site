@@ -4793,12 +4793,13 @@
    "sel": "home",
    "sport": "ncaab",
    "start": "2026-12-08T23:30Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Rider"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "ncaab|401906764|game|total|hi": {
    "against": 0,
@@ -4845,12 +4846,13 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-08T23:30Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.9524
   },
   "ncaab|401906776|1h|ats|home": {
    "against": 0,
@@ -5148,12 +5150,13 @@
    "sel": "lo",
    "sport": "ncaab",
    "start": "2026-12-09T00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Under",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "ncaab|401909710|game|ats|away": {
    "against": 0,
@@ -5935,6 +5938,12 @@
    "agree": 4,
    "align": "Aligned",
    "away": "northwestern-state-demons",
+   "close": {
+    "line": 12.5,
+    "price": -105
+   },
+   "clv": 0.0122,
+   "clv_line": 1.0,
    "date": "2026-12-08",
    "evidence": [
     "E4",
@@ -7330,12 +7339,13 @@
    "sel": "away",
    "sport": "ncaab",
    "start": "2026-12-09T00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Plus",
     "Rider"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "ncaab|401920688|1h|total|hi": {
    "against": 0,
@@ -7384,13 +7394,14 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-09T00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Over",
     "Plus",
     "Road Weary"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "ncaab|401920696|game|ats|away": {
    "against": 2,
@@ -8305,6 +8316,12 @@
    "agree": 5,
    "align": "Mixed",
    "away": "purdue-boilermakers",
+   "close": {
+    "line": 139.5,
+    "price": -105
+   },
+   "clv": -0.0116,
+   "clv_line": 1.0,
    "date": "2026-12-08",
    "evidence": [
     "E1",
@@ -8356,6 +8373,12 @@
    "agree": 5,
    "align": "Aligned",
    "away": "south-dakota-coyotes",
+   "close": {
+    "line": 64.5,
+    "price": -110
+   },
+   "clv": -0.0111,
+   "clv_line": 5.0,
    "date": "2026-12-08",
    "evidence": [
     "E1",
@@ -8405,6 +8428,12 @@
    "agree": 4,
    "align": "Mixed",
    "away": "south-dakota-coyotes",
+   "close": {
+    "line": 140.5,
+    "price": -110
+   },
+   "clv": 0.0116,
+   "clv_line": 5.0,
    "date": "2026-12-08",
    "evidence": [
     "E1",
@@ -8506,6 +8535,12 @@
    "agree": 4,
    "align": "Mixed",
    "away": "queens-university-royals",
+   "close": {
+    "line": 166.5,
+    "price": -105
+   },
+   "clv": -0.0093,
+   "clv_line": 2.0,
    "date": "2026-12-08",
    "evidence": [
     "E1",
@@ -8552,6 +8587,12 @@
    "agree": 4,
    "align": "Aligned",
    "away": "north-dakota-state-bison",
+   "close": {
+    "line": 71.5,
+    "price": -110
+   },
+   "clv": -0.0317,
+   "clv_line": 2.0,
    "date": "2026-12-08",
    "evidence": [
     "E1",
@@ -8599,6 +8640,12 @@
    "agree": 4,
    "align": "Mixed",
    "away": "north-dakota-state-bison",
+   "close": {
+    "line": 150.5,
+    "price": -109
+   },
+   "clv": -0.0023,
+   "clv_line": 1.0,
    "date": "2026-12-08",
    "evidence": [
     "E1",
@@ -8846,12 +8893,13 @@
    "sel": "home",
    "sport": "ncaab",
    "start": "2026-12-09T00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.9091
   },
   "ncaab|401923318|game|ats|home": {
    "against": 0,
@@ -8898,12 +8946,13 @@
    "sel": "home",
    "sport": "ncaab",
    "start": "2026-12-09T00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.9615
   },
   "ncaab|401924706|1h|total|lo": {
    "against": 2,
