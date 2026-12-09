@@ -16,7 +16,7 @@
   "105": {
    "coverage": {
     "nba": 100,
-    "ncaab": 18,
+    "ncaab": 19,
     "ncaaf": 100,
     "nfl": 0,
     "nhl": 100
@@ -68,13 +68,13 @@
   "2": {
    "coverage": {
     "nba": 100,
-    "ncaab": 46,
+    "ncaab": 47,
     "ncaaf": 100,
     "nfl": 100,
     "nhl": 94
    },
    "group": "Sportsbook",
-   "last_seen": "2026-12-08",
+   "last_seen": "2026-12-09",
    "name": "FanDuel",
    "source": "Unabated + The Odds API"
   },
