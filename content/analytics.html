@@ -5,6 +5,7 @@
   Internal traffic (Chris, Dec 9): a browser that opened the admin, or any page with
   ?rtyb_internal=1, is tagged traffic_type=internal (GA4 Admin > Data filters >
   Internal Traffic leaves it out); ?rtyb_internal=0 clears the tag.
+  A visit arriving from stripe.com (back from checkout) ignores that referrer.
   Events (Dec 9): sign_up, begin_checkout and purchase come from the account pages
   (scripts/plans_pages.py) through window.rtybTrack.
 -->
@@ -20,6 +21,8 @@
       if (m) { if (m[1] === '1') localStorage.setItem(k, '1'); else localStorage.removeItem(k); }
       if (localStorage.getItem(k) === '1') cfg.traffic_type = 'internal';
     } catch (e) {}
+    // back from paying: Stripe is not where the buyer came from (GA4's unwanted referrals, in code)
+    if (/(^|\.)stripe\.com$/i.test((document.referrer.split('/')[2] || ''))) cfg.ignore_referrer = 'true';
     gtag('config', 'G-RNCMC2241C', cfg);
   })();
   window.rtybTrack = function (name, params) { try { gtag('event', name, params || {}); } catch (e) {} };
