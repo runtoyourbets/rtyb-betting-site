@@ -1175,12 +1175,12 @@
   },
   "nhl": {
    "away": "DET",
-   "chip": "FADE BIG UNDERDOGS · 1P ML · 78% (31-9)",
+   "chip": "FADE BIG UNDERDOGS · GAME ML · 73% (115-42)",
    "home": "NJ",
    "id": "2026020496",
    "sport": "nhl",
    "start": "2026-12-10T00:00:00Z",
-   "trend": "Fade big underdogs (1P ML)"
+   "trend": "Fade big underdogs (Game ML)"
   }
  }
 }
