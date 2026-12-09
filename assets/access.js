@@ -1007,8 +1007,8 @@
 
 /* Line Check (Chris, Dec 9): part of assets/access.js (scripts/access.py adds it).
  * Any element with data-lc="slug|gameId|seg|market|pick" gets the badge:
- * Line Check · Agree (the line moved the same way as the bet), Disagree (the
- * other way) or Steady (no real move yet), from {slug}/linecheck.json
+ * Line Check · Agree (the line moved the same way as the bet) or Disagree (the
+ * other way), from {slug}/linecheck.json; no real move, no badge (Chris, Dec 9)
  * (scripts/linecheck.py). pick: home | away (spread, moneyline), over | under
  * (total), home-over / away-under... (team total). Hover: one line. Click or
  * tap: the popover (phones: a sheet from the bottom). Pages that draw cards
@@ -1020,6 +1020,13 @@
   var LINE_WORD = { nhl: 'Puck Line', mlb: 'Run Line', 'college-baseball': 'Run Line' };
   var VERDICT = { agree: 'Agree', disagree: 'Disagree', steady: 'Steady' };
   var cache = {}, pop = null, openChip = null;
+  // icons (Chris, Dec 9): up and down arrows for Line Check, a check (Agree) or an X (Disagree); words only where there's room
+  var IC_LINE = '<svg class="lc-ic lc-ic-line" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 13V3M2.5 5.5L5 3l2.5 2.5M11 3v10M8.5 10.5L11 13l2.5-2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var IC_MARK = {
+    agree: '<svg class="lc-ic lc-mark" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5 8.2l2 2 4-4.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    disagree: '<svg class="lc-ic lc-mark" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.6 5.6l4.8 4.8M10.4 5.6l-4.8 4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'
+  };
+  function chipInner(v) { return IC_LINE + (IC_MARK[v] || '') + '<span class="lc-v">' + VERDICT[v] + '</span>'; }
 
   function root() { return (window.RTYBAccess && window.RTYBAccess.root) || '/'; }
   function guest() { try { return window.RTYBAccess && window.RTYBAccess.getState() === 'guest'; } catch (e) { return false; } }
@@ -1088,6 +1095,7 @@
     if (a.length < 5) return;
     var slug = a[0], id = a[1], seg = a[2], m = a[3], e = find(doc, id, seg, m, a[4]);
     if (!e) return;
+    if (!e.x.d) return;   // no real move: no badge (Chris, Dec 9: no Steady)
     var v = verdict(m, e.pick, e.x.d), what = (SEG[seg] || seg) + ' ' + market(slug, m), mv = moveText(m, e);
     var b = document.createElement('button');
     b.type = 'button';
@@ -1095,7 +1103,8 @@
     b.setAttribute('aria-haspopup', 'dialog');
     b.setAttribute('aria-expanded', 'false');
     b.title = oneLine(v, what, mv);
-    b.innerHTML = '<span class="lc-dot" aria-hidden="true"></span><span class="lc-name">Line Check</span><span class="lc-v">' + VERDICT[v] + '</span>';
+    b.setAttribute('aria-label', 'Line Check: ' + VERDICT[v] + '. ' + b.title);
+    b.innerHTML = chipInner(v);
     b._lc = { slug: slug, seg: seg, m: m, e: e, v: v, what: what, mv: mv };
     el.appendChild(b);
   }
@@ -1141,9 +1150,9 @@
       '<div class="lc-head"><span>Line Check &middot; ' + esc(c.e.g.a + ' @ ' + c.e.g.h) + '</span>' +
       '<button type="button" class="lc-x" data-lc-x aria-label="Close">&times;</button></div>' +
       '<div class="lc-body">' +
-      '<p class="lc-verdict"><span class="lc-chip lc-' + c.v + ' lc-static"><span class="lc-dot" aria-hidden="true"></span><span class="lc-name">Line Check</span><span class="lc-v">' + VERDICT[c.v] + '</span></span>' +
+      '<p class="lc-verdict"><span class="lc-chip lc-' + c.v + ' lc-static">' + chipInner(c.v) + '</span>' +
       '<span class="lc-what">' + esc(c.what) + '</span></p>' +
-      '<p class="lc-def">Line Check compares the line now with where it opened. Agree: the same way as this bet. Disagree: the other way. Steady: no real move yet.</p>' +
+      '<p class="lc-def">Line Check compares the line now with where it opened. Agree: it moved the same way as this bet. Disagree: the other way. No real move, no badge.</p>' +
       '<div class="lc-row"><span>Open</span><span class="nw">' + esc(ln[0]) + '</span></div>' +
       '<div class="lc-row"><span>Now</span><span class="nw">' + esc(ln[1]) + '</span></div>' +
       '<div class="lc-row"><span>Move</span><span class="lc-mv lc-mv-' + c.v + '">' + esc(c.mv) + '</span></div>' +
