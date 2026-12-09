@@ -7904,12 +7904,13 @@
    "sel": "lo",
    "sport": "ncaab",
    "start": "2026-12-09T00:30Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Rider"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.8696
   },
   "ncaab|401921143|1h|ml|away": {
    "against": 0,
@@ -18565,14 +18566,15 @@
    "sel": "hi",
    "sport": "nhl",
    "start": "2026-12-09T00:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Rider",
     "Hot",
     "Home Cooking"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.8333
   },
   "nhl|2026020488|game|ats|away": {
    "against": 1,
@@ -18623,12 +18625,13 @@
    "sel": "away",
    "sport": "nhl",
    "start": "2026-12-09T00:00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Plus",
     "Due"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nhl|2026020489|1p|btts|lo": {
    "against": 0,
@@ -18784,12 +18787,13 @@
    "sel": "tie",
    "sport": "nhl",
    "start": "2026-12-09T00:00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Plus",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "nhl|2026020491|1p|btts|lo": {
    "against": 0,
@@ -19012,6 +19016,11 @@
    "agree": 4,
    "align": "Mixed",
    "away": "SEA",
+   "close": {
+    "line": null,
+    "price": 110
+   },
+   "clv": -0.014,
    "date": "2026-12-08",
    "evidence": [
     "E1",
@@ -19059,6 +19068,12 @@
    "agree": 6,
    "align": "Aligned",
    "away": "SEA",
+   "close": {
+    "line": 1.5,
+    "price": -155
+   },
+   "clv": 0.0298,
+   "clv_line": 0.0,
    "date": "2026-12-08",
    "evidence": [
     "E1",
@@ -19111,6 +19126,12 @@
    "agree": 3,
    "align": "Mixed",
    "away": "SEA",
+   "close": {
+    "line": 1.5,
+    "price": -190
+   },
+   "clv": -0.0323,
+   "clv_line": 0.0,
    "date": "2026-12-08",
    "evidence": [
     "E5",
