@@ -5513,6 +5513,12 @@
    "agree": 4,
    "align": "Mixed",
    "away": "west-virginia-mountaineers",
+   "close": {
+    "line": 64.5,
+    "price": 100
+   },
+   "clv": -0.0122,
+   "clv_line": -1.0,
    "date": "2026-12-09",
    "evidence": [
     "E1",
