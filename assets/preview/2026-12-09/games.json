@@ -87,7 +87,7 @@
   "games": [
    {
     "label": "NCAAB · UMass Lowell at Sacred Heart · 11:00 AM ET",
-    "trends": 5,
+    "trends": 4,
     "value": "ncaab:401923326"
    },
    {
@@ -376,7 +376,7 @@
   "games": [
    {
     "label": "UMass Lowell at Sacred Heart · 11:00 AM ET",
-    "trends": 5,
+    "trends": 4,
     "value": "ncaab:401923326"
    },
    {
@@ -576,7 +576,7 @@
   "games": [
    {
     "label": "Navy at Army · 3:00 PM ET",
-    "trends": 5,
+    "trends": 3,
     "value": "ncaaf:401862844"
    }
   ],
