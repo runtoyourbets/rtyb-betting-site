@@ -32,6 +32,8 @@ def account_html(root):
     """The avatar and its menu; `root` prefixes the links ('/' on sport
     pages, the relative depth on the home-style pages)."""
     href = f'{root}#premium'
+    import about_page
+    about = f'<a class="acct-item" href="{root}about/">Why Run To Your Bets</a>\n' if about_page.live() else ''
     return f'''<div class="acct" id="acctM">
       <div class="acct-user" hidden>
         <button class="acct-avatar" id="acctAvatar" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="acctMenu" aria-label="Account menu"><span class="acct-face" id="acctFace"></span></button>
@@ -40,8 +42,7 @@ def account_html(root):
           <p class="acct-label">Account</p>
           <a class="acct-item" href="{root}account/">Profile</a>
           <a class="acct-item" href="{root}account/#billing">Plan &amp; billing</a>
-          <a class="acct-item" href="{root}about/">Why Run To Your Bets</a>
-          <p class="acct-label">Settings</p>
+          {about}          <p class="acct-label">Settings</p>
           <button class="acct-item acct-dark" id="themeToggle" type="button" role="switch" aria-checked="false">Dark mode <span class="acct-switch" aria-hidden="true"></span></button>
           <a class="acct-item" id="acctNews" href="{href}">Newsletter settings</a>
           <button class="acct-item acct-out" id="acctSignOut" type="button">Sign out</button>

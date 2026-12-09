@@ -1,4 +1,5 @@
 ---
+status: hidden
 title: Why Run To Your Bets
 description: Why Chris built Run To Your Bets - first quarters, first halves, first periods and first innings, built on stats, trends and streaks for bets that cash sooner.
 lead: Bets that cash sooner. Built on stats, for the first segments nobody else covers.

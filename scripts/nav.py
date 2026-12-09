@@ -301,7 +301,8 @@ def footer_columns():
     for sec, word in (('odds', 'Odds'), ('trends', 'Trends'), ('stats', 'Stats')):
         cols.append((word, [(f"{sports.seo_name(sp)}{'' if sp['key'] in sports.COLLEGE else ' ' + seg_short(sp)} {word}", f"/{sp['slug']}/{sec}/") for sp in live]))
     cols.append(('Learn', [(t, f'/betting-guides/{p}') for t, p in LEARN]))
-    rtyb = [('About', '/about/'), ('Preview', '/preview/'), ('Matchups', '/matchups/')]
+    import about_page
+    rtyb = ([('About', '/about/')] if about_page.live() else []) + [('Preview', '/preview/'), ('Matchups', '/matchups/')]
     if sports.PICKS_LIVE:
         rtyb.append(('Picks', '/picks/'))
     rtyb += [('The Running Tab', '#running-tab'), ('Contact', 'mailto:info@runtoyourbets.com'),
