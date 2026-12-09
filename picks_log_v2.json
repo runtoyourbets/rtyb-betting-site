@@ -3385,6 +3385,12 @@
    "agree": 3,
    "align": "Mixed",
    "away": "sa",
+   "close": {
+    "line": 2.5,
+    "price": 100
+   },
+   "clv": -0.0146,
+   "clv_line": 0.0,
    "date": "2026-12-08",
    "evidence": [
     "E5",
@@ -3430,6 +3436,12 @@
    "agree": 5,
    "align": "Split",
    "away": "sa",
+   "close": {
+    "line": 9.5,
+    "price": -110
+   },
+   "clv": 0.0,
+   "clv_line": -1.0,
    "date": "2026-12-08",
    "evidence": [
     "E1",
@@ -6738,6 +6750,12 @@
    "agree": 4,
    "align": "Aligned",
    "away": "usc-trojans",
+   "close": {
+    "line": 148.5,
+    "price": -110
+   },
+   "clv": 0.0,
+   "clv_line": 1.0,
    "date": "2026-12-08",
    "evidence": [
     "E4",
@@ -7240,12 +7258,13 @@
    "sel": "away",
    "sport": "ncaab",
    "start": "2026-12-09T00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Plus",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.9091
   },
   "ncaab|401920431|game|total|hi": {
    "against": 0,
@@ -7292,12 +7311,13 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-09T00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Over",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "ncaab|401920688|1h|ats|away": {
    "against": 0,
@@ -9730,12 +9750,13 @@
    "sel": "away",
    "sport": "ncaab",
    "start": "2026-12-09T00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.8696
   },
   "ncaab|401925815|game|ml|away": {
    "against": 0,
@@ -9783,12 +9804,13 @@
    "sel": "away",
    "sport": "ncaab",
    "start": "2026-12-09T00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.9434
   },
   "ncaab|401926759|game|ml|home": {
    "against": 0,
