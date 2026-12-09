@@ -22,13 +22,30 @@
   Analytics snippet for every page of the site: the build adds it to the <head> of
   every page. Google Analytics 4 (Dec 4, 2026): account "Run To Your Bets", web stream
   runtoyourbets.com, Measurement ID G-RNCMC2241C.
+  Internal traffic (Chris, Dec 9): a browser that opened the admin, or any page with
+  ?rtyb_internal=1, is tagged traffic_type=internal (GA4 Admin > Data filters >
+  Internal Traffic leaves it out); ?rtyb_internal=0 clears the tag.
+  A visit arriving from stripe.com (back from checkout) ignores that referrer.
+  Events (Dec 9): sign_up, begin_checkout and purchase come from the account pages
+  (scripts/plans_pages.py) through window.rtybTrack.
 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RNCMC2241C"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-RNCMC2241C');
+  (function () {
+    var cfg = {}, k = 'rtyb-internal';
+    try {
+      var m = /[?&]rtyb_internal=([01])/.exec(location.search);
+      if (m) { if (m[1] === '1') localStorage.setItem(k, '1'); else localStorage.removeItem(k); }
+      if (localStorage.getItem(k) === '1') cfg.traffic_type = 'internal';
+    } catch (e) {}
+    // back from paying: Stripe is not where the buyer came from (GA4's unwanted referrals, in code)
+    if (/(^|\.)stripe\.com$/i.test((document.referrer.split('/')[2] || ''))) cfg.ignore_referrer = 'true';
+    gtag('config', 'G-RNCMC2241C', cfg);
+  })();
+  window.rtybTrack = function (name, params) { try { gtag('event', name, params || {}); } catch (e) {} };
 </script><!--/seo--></head><body class="home">
 <header class="hn">
   <div class="hn-inner">
@@ -159,9 +176,15 @@
   function start() {
   var A = window.RTYBAccess, page = document.querySelector('[data-plans-page]');
   if (!A || !page) return;
-  var PLANS = {"monthly": {"name": "Premium Monthly", "amt": "$9.99", "per": "/month", "url": "https://buy.stripe.com/4gM7sN3OHa8X37C06E77O00", "renew": "Renews automatically every month at $9.99 until you cancel. Cancel anytime from your account."}, "yearly": {"name": "Premium Yearly", "amt": "$99.99", "per": "/year", "url": "https://buy.stripe.com/bJe28tbh994T9w08Da77O01", "renew": "Renews automatically every year at $99.99 until you cancel. Cancel anytime from your account."}}, kind = page.getAttribute('data-plans-page'), ROOT = A.root || '/';
+  var PLANS = {"monthly": {"name": "Premium Monthly", "amt": "$9.99", "per": "/month", "url": "https://buy.stripe.com/4gM7sN3OHa8X37C06E77O00", "renew": "Renews automatically every month at $9.99 until you cancel. Cancel anytime from your account.", "price": 9.99}, "yearly": {"name": "Premium Yearly", "amt": "$99.99", "per": "/year", "url": "https://buy.stripe.com/bJe28tbh994T9w08Da77O01", "renew": "Renews automatically every year at $99.99 until you cancel. Cancel anytime from your account.", "price": 99.99}}, kind = page.getAttribute('data-plans-page'), ROOT = A.root || '/';
   var sb = window.supabase ? window.supabase.createClient("https://hctywjnsetqknxnysfpk.supabase.co", "sb_publishable_DjQxzM3l5Niikxe6EUY9tA_5I1DvsAs") : null;
   function param(k) { var m = new RegExp('[?&]' + k + '=([^&#]*)').exec(location.search); try { return m ? decodeURIComponent(m[1]) : ''; } catch (e) { return ''; } }
+  // Google Analytics events (content/analytics.html defines window.rtybTrack; nothing happens without it)
+  function track(name, params) { try { if (window.rtybTrack) window.rtybTrack(name, params); } catch (e) {} }
+  function item(k) {
+    var pl = PLANS[k] || {};
+    return { currency: 'USD', value: pl.price || 0, items: [{ item_id: 'premium_' + k, item_name: pl.name || k, price: pl.price || 0, quantity: 1 }] };
+  }
   // where to send the visitor afterwards: a path on this site only
   function safe(p) { return /^\/(?!\/)/.test(p || '') && p.indexOf('\\') === -1 ? p : ''; }
   function next() { return safe(param('next')); }
@@ -433,6 +456,8 @@
           if (kind === 'login' && /not confirmed/i.test(r.error.message || '')) { say(''); openMail(email); return; }
           say(errText(r.error)); return;
         }
+        var newAcct = kind === 'register' && !(r.data && r.data.user && Array.isArray(r.data.user.identities) && !r.data.user.identities.length);
+        if (newAcct) track('sign_up', { method: 'email' });   // Google Analytics (content/analytics.html)
         if (r.data && r.data.session) { say(''); signedIn(r.data.session, true); return; }
         // an email that already has an account: Supabase answers like a new sign-up (no error, for
         // privacy) but with no identities; say so, and point to Sign in, Google and the reset link
@@ -505,6 +530,7 @@
         }
         // the plan's Stripe Payment Link with the member's email and id; Stripe tells the Worker, then sends them back with ?paid=
         try { if (n) sessionStorage.setItem('rtyb-paid-next', n); } catch (err) {}
+        track('begin_checkout', item(want));
         location.href = PLANS[want].url + '?prefilled_email=' + encodeURIComponent(member.user.email) +
           '&client_reference_id=' + encodeURIComponent(member.user.id);
       }, function() { go2.disabled = false; });
@@ -531,6 +557,14 @@
       (function check() {
         sync(s).then(function(p) {
           if (p === 'premium') {
+            // Google Analytics purchase, once per member, plan and day (GA also drops a repeated transaction_id)
+            var tid = s.user.id + '-' + paid + '-' + new Date().toISOString().slice(0, 10), seen = '';
+            try { seen = localStorage.getItem('rtyb-ga-purchase') || ''; } catch (err) {}
+            if (seen !== tid) {
+              var ev = item(paid); ev.transaction_id = tid;
+              track('purchase', ev);
+              try { localStorage.setItem('rtyb-ga-purchase', tid); } catch (err) {}
+            }
             var to = '';
             try { to = safe(sessionStorage.getItem('rtyb-paid-next') || ''); sessionStorage.removeItem('rtyb-paid-next'); } catch (err) {}
             status('You\'re Premium', 'Everything is unlocked. Taking you back...');
