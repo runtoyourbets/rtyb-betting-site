@@ -63,6 +63,19 @@ class Opens(unittest.TestCase):
         self.assertLess(row['open_at']['1q']['ml'], row['open_at']['1h']['ml'])
         self.assertEqual(self.run.state['opens']['nba']['2026']['2026-01-10|phi|atl'], 'filled')
 
+    def test_morning_mode_keeps_the_live_open(self):
+        self.run.state['opens_am'] = {'nba': {'2026': {}}}
+        self.run.days[('nba', '2026-01-10')] = {'games': {'phi|atl': {'away': 'phi', 'home': 'atl', 'open': {'1q': {'ml': {'x': 1}}}}}}
+        A.historical_odds = lambda sport, at, keys, books_=None: {'timestamp': A.iso(at), 'data': [{'id': 'E', 'bookmakers': books(keys)}]}
+        A.historical_event_odds = lambda sport, eid, at, keys, books_=None: {'timestamp': A.iso(at), 'data': {'bookmakers': books(keys)}}
+        rep = {'saved': 0, 'no_line': 0, 'unmatched': [], 'filled': {}}
+        B.all_opens_day(self.run, 'nba', 2026, '2026-01-10', [self.g], rep, morning=True)
+        row = self.run.days[('nba', '2026-01-10')]['games']['phi|atl']
+        self.assertEqual(row['open'], {'1q': {'ml': {'x': 1}}})   # the live open is untouched
+        self.assertIn('draftkings', row['open_am']['1q']['ml'])
+        self.assertIn('ml', row['open_am_at']['game'])
+        self.assertEqual(self.run.state['opens_am']['nba']['2026']['2026-01-10|phi|atl'], 'filled')
+
     def test_never_a_snapshot_after_the_start(self):
         A.historical_odds = lambda *a, **k: {'timestamp': '2026-01-11T00:05:00Z', 'data': [{'id': 'E', 'bookmakers': books(['h2h'])}]}
         A.historical_event_odds = lambda sport, eid, at, keys, books_=None: {'timestamp': '2026-01-11T00:05:00Z', 'data': {'bookmakers': books(keys)}}

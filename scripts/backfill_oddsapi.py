@@ -1151,6 +1151,10 @@ def opens_run(run, sports_, whiches):
 # A snapshot at or after the start is never taken. Rows go to the day file's `open`
 # (as the live pull's and --tt-opens' do), with `open_at` {seg: {market: snapshot}}.
 OPENS_LATE = {'nfl': 6, 'ncaaf': 6}   # hours before the start for the second ask (else 3)
+# --opens --morning (Chris, Dec 9): the same 10 AM morning line for games that already have the
+# live pull's first-seen open, so every season compares on one kind of open (the three-season
+# backtest). Kept apart in `open_am` / `open_am_at`, so the site's Open column doesn't change.
+FIELDS = {False: ('open', 'open_at', 'opens'), True: ('open_am', 'open_am_at', 'opens_am')}
 OPENS_EARLY_DAYS = {'nfl': 2, 'ncaaf': 2}   # the morning ask, days before the game's date (else 0)
 
 
@@ -1176,9 +1180,11 @@ def _site_open(sport, day, away, home):
     return {}
 
 
-def all_opens_pending(run, sport, which):
+def all_opens_pending(run, sport, which, morning=False):
     """(season, {date: [game + want]}): finished games with a closing line in some
-    market and no open in it, not tried yet. want: [(seg, market, api key)]."""
+    market and no open in it, not tried yet. want: [(seg, market, api key)].
+    morning: games with no morning line (open_am) yet, whatever open the live pull saved."""
+    okey, _, skey = FIELDS[morning]
     seasons = seasons_for(sport)
     if which not in seasons:
         return None, {}
@@ -1186,7 +1192,7 @@ def all_opens_pending(run, sport, which):
     today = datetime.now(A.ET).date().isoformat()
     hist = run.hist(sport, season)['games']
     shown = have(sport)
-    done = run.state.setdefault('opens', {}).setdefault(sport, {}).setdefault(str(season), {})
+    done = run.state.setdefault(skey, {}).setdefault(sport, {}).setdefault(str(season), {})
     keys = wanted(sport)
     days = {}
     for g in games:
@@ -1195,14 +1201,30 @@ def all_opens_pending(run, sport, which):
             continue
         segs = (hist.get(key) or {}).get('segments') or {}
         day = run.day(sport, g['date'])['games'].get(f"{g['away']}|{g['home']}") or {}
-        live, opened = day.get('close') or {}, day.get('open') or {}
-        site = _site_open(sport, g['date'], g['away'], g['home']) if which == 'this' else {}
+        live, opened = day.get('close') or {}, day.get(okey) or {}
+        site = _site_open(sport, g['date'], g['away'], g['home']) if which == 'this' and not morning else {}
+        if morning and not site_or_open(sport, g, day):
+            continue   # no live open: --opens (not --morning) fills its morning line as its open
+        if morning:
+            have_am = day.get('open_at') or {}   # a backfilled open already is the morning line
+            opened = {sg: dict(ms, **{m: 1 for m in (have_am.get(sg) or {})}) for sg, ms in opened.items()} or \
+                     {sg: {m: 1 for m in ms} for sg, ms in have_am.items()}
         want = [(seg, m, k) for seg, m, k in keys
                 if (m in (segs.get(seg) or {}) or m in (live.get(seg) or {}) or m in (shown.get(key, {}).get(seg) or ()))
                 and m not in (opened.get(seg) or {}) and m not in site.get(seg, set())]
         if want:
             days.setdefault(g['date'], []).append(dict(g, want=want))
     return season, days
+
+
+def site_or_open(sport, g, day):
+    """Whether the live pull saved an open for this game: the site's odds file has one, or the day
+    file has an open market the backfill didn't write (the backfill's carry open_at)."""
+    if _site_open(sport, g['date'], g['away'], g['home']):
+        return True
+    back = day.get('open_at') or {}
+    return any(m != 'tt' and m not in (back.get(sg) or {})
+               for sg, ms in (day.get('open') or {}).items() for m in (ms or {}))
 
 
 def all_opens_estimate(days, sport):
@@ -1212,12 +1234,13 @@ def all_opens_estimate(days, sport):
     return len(days) * (1 + 10 * len(A.GAME)) + 10 * 2 * seg + 10 * len(A.GAME) * game
 
 
-def all_opens_day(run, sport, season, day, games, rep):
+def all_opens_day(run, sport, season, day, games, rep, morning=False):
+    okey, akey, skey = FIELDS[morning]
     start = datetime.fromisoformat(day).replace(tzinfo=A.ET)
     snap = A.historical_events(sport, datetime.fromisoformat(day).replace(hour=14, tzinfo=timezone.utc),
                                start, start + timedelta(days=1)) or {}
     pairs, _ = A.match(sport, snap.get('data') or [], games)
-    done = run.state['opens'][sport][str(season)]
+    done = run.state[skey][sport][str(season)]
     matched = {f"{g['date']}|{g['away']}|{g['home']}" for _, g, _ in pairs}
     for g in games:
         key = f"{g['date']}|{g['away']}|{g['home']}"
@@ -1274,19 +1297,19 @@ def all_opens_day(run, sport, season, day, games, rep):
             continue
         row = doc['games'].setdefault(f"{g['away']}|{g['home']}", {'away': g['away'], 'home': g['home'], 'start': g.get('start')})
         for (seg, m), (rows, ts) in got.items():
-            row.setdefault('open', {}).setdefault(seg, {})[m] = rows
-            row.setdefault('open_at', {}).setdefault(seg, {})[m] = ts
+            row.setdefault(okey, {}).setdefault(seg, {})[m] = rows
+            row.setdefault(akey, {}).setdefault(seg, {})[m] = ts
             rep['filled'][f'{seg} {m}'] = rep['filled'].get(f'{seg} {m}', 0) + 1
         done[key] = 'filled' if not want else 'partial'
         rep['saved'] += 1
 
 
-def all_opens_run(run, sports_, whiches):
+def all_opens_run(run, sports_, whiches, morning=False):
     """--opens: the plan and its estimate before the first paid call, then the run."""
     plan = [(s, w) for w in whiches for s in ORDER if s in sports_]
     total = 0
     for s, w in plan:
-        season, days = all_opens_pending(run, s, w)
+        season, days = all_opens_pending(run, s, w, morning)
         est = all_opens_estimate(days, s) if days else 0
         total += est
         print(f"estimate {s} {w} season ({season}) opens: {sum(len(v) for v in days.values())} games on "
@@ -1296,16 +1319,16 @@ def all_opens_run(run, sports_, whiches):
         print(f'note: the estimate is over {MAX_ESTIMATE:,}; this run spends at most {A.BUDGET:,} and the next resumes')
     try:
         for s, w in plan:
-            season, days = all_opens_pending(run, s, w)
-            rep = {'sport': s, 'season': season, 'segment': 'open', 'games_todo': sum(len(v) for v in days.values()),
+            season, days = all_opens_pending(run, s, w, morning)
+            rep = {'sport': s, 'season': season, 'segment': 'open_am' if morning else 'open', 'games_todo': sum(len(v) for v in days.values()),
                    'saved': 0, 'no_line': 0, 'unmatched': [], 'filled': {}, 'credits': 0}
-            run.report[(s, w, 'open')] = rep
+            run.report[(s, w, 'open_am' if morning else 'open')] = rep
             used0 = A.used()
             for day in sorted(days, reverse=True):
                 if run.out_of_time():
                     rep['stopped'] = 'time limit (5h30m); the next run resumes'
                     break
-                all_opens_day(run, s, season, day, days[day], rep)
+                all_opens_day(run, s, season, day, days[day], rep, morning)
                 rep['credits'] = A.used() - used0
                 run.save()
                 run.maybe_commit()
@@ -1345,6 +1368,8 @@ def main(argv=None):
                          'with --team-totals, the closing lines first')
     ap.add_argument('--alt-lines', action='store_true',
                     help='drop the saved alternate spread / total rows and pick those lines again (no API calls)')
+    ap.add_argument('--morning', action='store_true',
+                    help='with --opens: the 10 AM morning line for games that already have the live open (kept as open_am)')
     ap.add_argument('--opens', action='store_true',
                     help='opening (morning) lines of past games, every market and segment (The Tell)')
     args = ap.parse_args(argv)
@@ -1359,7 +1384,7 @@ def main(argv=None):
     run = Run(args.max_credits, args.commit)
     tt_sports = TT_ORDER if args.sport == 'all' else args.sport.split(',')
     if args.opens:
-        return all_opens_run(run, todo_sports if args.sport == 'all' else args.sport.split(','), whiches)
+        return all_opens_run(run, todo_sports if args.sport == 'all' else args.sport.split(','), whiches, args.morning)
     if args.team_totals and args.tt_opens:
         team_totals_run(run, tt_sports, whiches)
         return opens_run(run, tt_sports, whiches)
