@@ -575,17 +575,20 @@ def tourney_html(sp, sport, doc, label, games, name, conf, segs, first, root):
                  f'<span class="cf-champ-cf">{conf_logo(conf_slug(conf), name, 48, root)}</span></div>{tallies}</div>')
     panes = ''
     for k, lbl in segs:
-        tag = {'1h': '1H', 'game': 'Game', '2h': '2H'}[k]
         rows = ''
         for d, g in reversed(xs):
             rnd = re.sub(r'^.*?(Tournament|Championship)( - |$)', '', g.get('note') or '') or 'Game'
             when = datetime.fromisoformat(d).strftime('%b %-d')
-            aw = g['as'] > g['hs']
+            # the Score column is the pane's own score (Chris, Dec 9): 1st Half the 1st-half score,
+            # Game the final, 2nd Half the 2nd-half score; the segment's winner bright, a tie both bright
             r = S.seg(g, k) or {}
-            part = (f'<span class="cf-gl-h">{tag} {r["sc"][0]}-{r["sc"][1]}</span>'
-                    if k != 'game' and (r.get('sc') or [None])[0] is not None else '')
-            score = (f'<span class="cf-gl-sc">{side_score(sport, g["away"], g["as"], aw, root)}<span class="cf-at">vs</span>'
-                     f'{side_score(sport, g["home"], g["hs"], not aw, root)}</span>{part}')
+            sc = [g['as'], g['hs']] if k == 'game' else (r.get('sc') or [None, None])[:2]
+            if None in sc:
+                score = '<span class="cf-gl-sc cf-at">-</span>'
+            else:
+                aw, hw = sc[0] >= sc[1], sc[1] >= sc[0]
+                score = (f'<span class="cf-gl-sc">{side_score(sport, g["away"], sc[0], aw, root)}<span class="cf-at">vs</span>'
+                         f'{side_score(sport, g["home"], sc[1], hw, root)}</span>')
             fin = ' cf-gl-final' if re.search(r'(Final|Championship)$', g.get('note') or '') else ''
             rows += (f'<tr class="cf-gl-row{fin}"><th scope="row"><span class="cf-gl-d">{esc(when)}</span><span class="cf-gl-r">{esc(rnd)}</span></th>'
                      f'<td data-label="Score" class="cf-gl-g">{score}</td>{result_cell(S, g, k, "ml", "ML")}'

@@ -126,7 +126,8 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   archived season's conference tournament: 1st Half | Game | 2nd Half tabs,
   then the season pills; the champion card with that segment's tally
   (Favorites-Underdogs ATS, Favorites-Underdogs ML, Over-Under, the champion's
-  record), then the game log: Round, Score (winner bright, loser muted, every
+  record), then the game log: Round, Score (the tab's own score, Chris Dec 9: 1st Half the
+  1st-half score, Game the final, 2nd Half the 2nd-half score; winner bright, loser muted, every
   game "vs"), ML / Spread / O/U cells naming the segment's winner, no words).
   Every heading carries the conference's name ("Big 12 Odds"); Leaders show
   whoever leads (no game minimum). Postseason: the season pills on top, the
