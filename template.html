@@ -4921,22 +4921,21 @@ __THEME_HEAD__
 
   /* ---- Line Check (Chris, Dec 9; scripts/linecheck.py, scripts/linecheck_client.js): the badge on
      Trends, Streaks and Picks cards and its popover (phones: a sheet from the bottom) */
-  .lc-chip { display: inline-flex; align-items: center; gap: 6px; margin-left: 6px; padding: 2px 8px; border-radius: 999px;
+  .lc-chip { display: inline-flex; align-items: center; gap: 4px; margin-left: 6px; padding: 2px 8px 2px 6px; border-radius: 999px;
     border: 1px solid var(--card-border); background: var(--cell); color: var(--text); font-family: var(--ff-body);
     font-size: var(--fs-label); font-weight: var(--fw-label); letter-spacing: var(--ls-label); text-transform: uppercase;
     line-height: 1.5; white-space: nowrap; vertical-align: middle; cursor: pointer; }
   .lc-chip:hover, .lc-chip:focus-visible { border-color: var(--text-muted); }
-  .lc-name { color: var(--mkh-text); font-family: var(--ff-display); font-size: var(--fs-price); font-weight: var(--fw-title); }
+  .lc-ic { width: 14px; height: 14px; flex: none; }
+  .lc-ic-line { color: var(--mkh-text); }
   .lc-agree { background: var(--win-bg); border-color: var(--win-line); }
+  .lc-agree .lc-mark { color: var(--good); }
   .lc-disagree { background: var(--loss-bg); border-color: var(--loss-line); }
-  .lc-steady .lc-v { color: var(--text-muted); }
-  .lc-dot { display: none; width: 8px; height: 8px; border-radius: 50%; background: var(--text-muted); }
-  .lc-agree .lc-dot { background: var(--good); }
-  .lc-disagree .lc-dot { background: var(--bad); }
+  .lc-disagree .lc-mark { color: var(--bad); }
   .lc-static { margin-left: 0; cursor: default; }
-  /* tight rows (trend rows, Streaks to Watch rows): the dot and the word; the name is in the hover line and the popover */
-  .tr-row .lc-chip .lc-name, .sw-row .lc-chip .lc-name, .stk-row .lc-chip .lc-name { display: none; }
-  .tr-row .lc-chip .lc-dot, .sw-row .lc-chip .lc-dot, .stk-row .lc-chip .lc-dot { display: inline-block; }
+  /* tight rows (trend rows, Streaks to Watch rows) and phones: the two icons only; the words are in the hover line and the popover */
+  .tr-row .lc-chip .lc-v, .sw-row .lc-chip .lc-v, .stk-row .lc-chip .lc-v { display: none; }
+  .tr-row .lc-chip, .sw-row .lc-chip, .stk-row .lc-chip { padding: 2px 6px; }
   .lc-pop { position: absolute; z-index: 1000; width: 320px; max-width: calc(100vw - 16px); background: var(--panel);
     border: 1px solid var(--card-border); border-radius: var(--card-radius); box-shadow: 0 12px 32px var(--shadow); overflow: hidden; }
   .lc-pop[hidden] { display: none; }
@@ -4959,8 +4958,8 @@ __THEME_HEAD__
   .lc-u.mid { color: var(--push-text); }
   .lc-more { font-size: var(--fs-price); font-weight: var(--fw-label); }
   @media (max-width: 720px) {
-    .lc-chip:not(.lc-static) .lc-name { display: none; }
-    .lc-chip:not(.lc-static) .lc-dot { display: inline-block; }
+    .lc-chip:not(.lc-static) .lc-v { display: none; }
+    .lc-chip:not(.lc-static) { padding: 2px 6px; }
     .lc-pop.lc-sheet { position: fixed; left: 0; right: 0; bottom: 0; top: auto; width: auto; max-width: none;
       border-radius: var(--card-radius) var(--card-radius) 0 0; border-bottom: 0; }
     .lc-pop.lc-sheet .lc-body { padding-bottom: 28px; }

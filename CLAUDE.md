@@ -65,7 +65,8 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   {slug}/linecheck.json (scripts/linecheck.py: open, now, move per game, segment and market); cards
   tag their bet with data-lc="slug|id|seg|market|pick" (front.lc_attr / lc_streak, sport.js lcAttr /
   lcStreak; a pick's badge sits in its unlocked body only); scripts/linecheck_client.js (part of
-  assets/access.js) draws the chip (tight rows: the dot and the word), the hover line and the popover
+  assets/access.js) draws the chip (icons, Chris Dec 9: a moving line, then a check for Agree or an X
+  for Disagree, the word beside them on cards; tight rows and phones: the icons only), the hover line and the popover
   (phones: a sheet): open, now, the move, "Moves like this" from data_feed/linecheck_records.json
   (30+ bets, units hidden for guests). Glossary: Line Check (term:line-check). Next: Picks unit sizes,
   Matchups / Odds arrows, then Edge Plays after the 3-season backtest.

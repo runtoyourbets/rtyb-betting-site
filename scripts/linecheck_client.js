@@ -14,6 +14,13 @@
   var LINE_WORD = { nhl: 'Puck Line', mlb: 'Run Line', 'college-baseball': 'Run Line' };
   var VERDICT = { agree: 'Agree', disagree: 'Disagree', steady: 'Steady' };
   var cache = {}, pop = null, openChip = null;
+  // icons (Chris, Dec 9): a moving line for Line Check, a check (Agree) or an X (Disagree); words only where there's room
+  var IC_LINE = '<svg class="lc-ic lc-ic-line" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 12l4-4 3 3 5-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.5 5H14v3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var IC_MARK = {
+    agree: '<svg class="lc-ic lc-mark" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5 8.2l2 2 4-4.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    disagree: '<svg class="lc-ic lc-mark" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.6 5.6l4.8 4.8M10.4 5.6l-4.8 4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'
+  };
+  function chipInner(v) { return IC_LINE + (IC_MARK[v] || '') + '<span class="lc-v">' + VERDICT[v] + '</span>'; }
 
   function root() { return (window.RTYBAccess && window.RTYBAccess.root) || '/'; }
   function guest() { try { return window.RTYBAccess && window.RTYBAccess.getState() === 'guest'; } catch (e) { return false; } }
@@ -90,7 +97,8 @@
     b.setAttribute('aria-haspopup', 'dialog');
     b.setAttribute('aria-expanded', 'false');
     b.title = oneLine(v, what, mv);
-    b.innerHTML = '<span class="lc-dot" aria-hidden="true"></span><span class="lc-name">Line Check</span><span class="lc-v">' + VERDICT[v] + '</span>';
+    b.setAttribute('aria-label', 'Line Check: ' + VERDICT[v] + '. ' + b.title);
+    b.innerHTML = chipInner(v);
     b._lc = { slug: slug, seg: seg, m: m, e: e, v: v, what: what, mv: mv };
     el.appendChild(b);
   }
@@ -136,7 +144,7 @@
       '<div class="lc-head"><span>Line Check &middot; ' + esc(c.e.g.a + ' @ ' + c.e.g.h) + '</span>' +
       '<button type="button" class="lc-x" data-lc-x aria-label="Close">&times;</button></div>' +
       '<div class="lc-body">' +
-      '<p class="lc-verdict"><span class="lc-chip lc-' + c.v + ' lc-static"><span class="lc-dot" aria-hidden="true"></span><span class="lc-name">Line Check</span><span class="lc-v">' + VERDICT[c.v] + '</span></span>' +
+      '<p class="lc-verdict"><span class="lc-chip lc-' + c.v + ' lc-static">' + chipInner(c.v) + '</span>' +
       '<span class="lc-what">' + esc(c.what) + '</span></p>' +
       '<p class="lc-def">Line Check compares the line now with where it opened. Agree: it moved the same way as this bet. Disagree: the other way. No real move, no badge.</p>' +
       '<div class="lc-row"><span>Open</span><span class="nw">' + esc(ln[0]) + '</span></div>' +
