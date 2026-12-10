@@ -153,6 +153,14 @@
     {
      "text": "A pick is where the numbers lean, not a lock.",
      "sports": []
+    },
+    {
+     "text": "All picks should be played according to your behavior.",
+     "sports": []
+    },
+    {
+     "text": "There is nothing wrong with betting the opposite side of a pick.",
+     "sports": []
     }
    ],
    "live": {
@@ -184,8 +192,7 @@
      }
     ]
    },
-   "saved": "2026-12-10T20:29Z",
-   "published": "2026-12-10T20:29Z"
+   "saved": "2026-12-10T20:30Z"
   },
   "trends": {
    "label": "Trends",
