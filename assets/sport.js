@@ -1175,6 +1175,9 @@
         return row(i, x.s, byU ? tmUnits(x.a) : tmPct(rate(x.a)) + ' <span class="tll-sub">(' + (p.m === 'btts' ? x.a.l + '-' + x.a.w : tpRec(x.a, p.m)) + ')</span>');
       }));
     }).join('');
+    // Hottest / Coldest Last 10 and Longest Active Streaks: the Teams index only; a conference page
+    // has them in its Standings table (Chris, Dec 10)
+    if (!CFP) {
     // Hottest / Coldest Last 10, in the first market
     var p0 = cards[0];
     var l10 = slugs.map(function(s) { var a = agg(s, p0); return { s: s, x: tlL10(a.seq), gp: a.gp }; })
@@ -1199,6 +1202,7 @@
     out += card('Longest Active Streaks', runs.slice(0, TL_TOP).map(function(x, i) {
       return row(i, x.s, tlStreak(x.run, x.p.m) + ' <span class="tll-sub">' + esc(tpName(x.p)) + '</span>');
     }));
+    }
     if (!out) out = '<p class="tl-small">A team needs ' + LEAD_MIN + ' games to make a Leaders card.</p>';
     // college Teams index: the conference pages' tiles under Leaders (conferences.teams_index_extra)
     var cfSrc = !CFP && document.getElementById('cfTilesSrc');
@@ -1233,11 +1237,15 @@
     if (bar) main.appendChild(bar);
     var side = document.createElement('div');
     side.id = 'cfFeatSide'; side.className = 'cf-feat cf-feat-side';
-    main.appendChild(side);
-    var room = rail.getBoundingClientRect().height + 60;
+    // the shorter column takes the blocks (Chris, Dec 10: a conference page's Leaders rail lost its
+    // Hottest / Coldest / Streaks cards, so the rail is often the shorter one now)
+    var railShort = rail.getBoundingClientRect().height < main.getBoundingClientRect().height;
+    var host = railShort ? rail : main, other = railShort ? main : rail;
+    host.appendChild(side);
+    var room = other.getBoundingClientRect().height + 60;
     [].slice.call(f.children).some(function(x) {
       side.appendChild(x);
-      if (main.getBoundingClientRect().height > room) { f.insertBefore(x, f.firstChild); return true; }
+      if (host.getBoundingClientRect().height > room) { f.insertBefore(x, f.firstChild); return true; }
       return false;
     });
     if (!side.children.length) side.parentNode.removeChild(side);
