@@ -762,8 +762,39 @@
      "text": "Every conference tournament game, segment by segment."
     }
    ],
-   "tips": [],
-   "live": null
+   "tips": [
+    {
+     "text": "If you're looking for in-depth data, the toggle between conference and non-conference action and comparisons can be rewarding.",
+     "sports": []
+    }
+   ],
+   "live": {
+    "show": true,
+    "new": true,
+    "title": "Conference page",
+    "steps": [
+     {
+      "title": "Standings and Leaders",
+      "text": "Conference play first, then every game."
+     },
+     {
+      "title": "Today's games",
+      "text": "The conference's matchups, odds, streaks and trends."
+     },
+     {
+      "title": "Postseason",
+      "text": "Every conference tournament game, segment by segment."
+     }
+    ],
+    "tips": [
+     {
+      "text": "If you're looking for in-depth data, the toggle between conference and non-conference action and comparisons can be rewarding.",
+      "sports": []
+     }
+    ]
+   },
+   "saved": "2026-12-10T20:40Z",
+   "published": "2026-12-10T20:40Z"
   }
  }
 }
