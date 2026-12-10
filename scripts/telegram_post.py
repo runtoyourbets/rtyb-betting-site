@@ -63,9 +63,22 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--text')
     ap.add_argument('--test', action='store_true')
+    ap.add_argument('--updates', action='store_true', help="print the chats that messaged the bot (Chris's chat id for review_chat)")
     a = ap.parse_args()
     me = api('getMe', {})
     print(f"bot: @{me.get('username')}")
+    if a.updates:
+        seen = {}
+        for u in api('getUpdates', {}):
+            m = u.get('message') or u.get('my_chat_member') or {}
+            c = m.get('chat') or {}
+            if c.get('id'):
+                seen[c['id']] = (c.get('type'), c.get('first_name') or c.get('title'), c.get('username'))
+        for cid, info in seen.items():
+            print(f'chat {cid}: {info}')
+        if not seen:
+            print('no chats yet: send /start to the bot first')
+        return
     if a.test:
         msg = post('✅ Test post from the Run To Your Bets bot. This one gets deleted.', kind='test')
     elif a.text:

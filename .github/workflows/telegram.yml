@@ -2,14 +2,19 @@ name: Telegram post
 
 # Posts to t.me/RunToYourBets through the bot (scripts/telegram_post.py; Chris, Dec 9).
 # Run by hand for now: Actions > Telegram post > Run workflow.
+# The morning card (scripts/telegram_card.py): drafted at 10:30 AM ET (15:30 UTC; 11:30 AM
+# once daylight time starts) and sent privately to Chris; it reaches the channel only when he
+# runs this workflow with "publish" (Chris, Dec 9: approve first).
 on:
+  schedule:
+    - cron: '30 15 * * *'
   workflow_dispatch:
     inputs:
       kind:
-        description: "test: a test post; text: post the text below"
+        description: "publish: post today's morning card; draft: make it again; test; text; updates: list chats"
         type: choice
-        options: [test, text]
-        default: test
+        options: [publish, draft, test, text, updates]
+        default: publish
       text:
         description: "The post (text kind only; Telegram HTML: <b>, <i>, <a href>)"
         default: ""
@@ -30,14 +35,20 @@ jobs:
       - name: Post
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          KIND: ${{ github.event.inputs.kind }}
+          KIND: ${{ github.event.inputs.kind || 'draft' }}
           TEXT: ${{ github.event.inputs.text }}
         run: |
-          if [ "$KIND" = "test" ]; then python3 scripts/telegram_post.py --test; else python3 scripts/telegram_post.py --text "$TEXT"; fi
+          case "$KIND" in
+            test) python3 scripts/telegram_post.py --test ;;
+            updates) python3 scripts/telegram_post.py --updates ;;
+            draft) python3 scripts/telegram_card.py --draft ;;
+            publish) python3 scripts/telegram_card.py --publish ;;
+            *) python3 scripts/telegram_post.py --text "$TEXT" ;;
+          esac
       - name: Save the post log
         run: |
           git config user.name "rtyb-bot"
           git config user.email "rtyb-bot@users.noreply.github.com"
-          git add data_feed/telegram_log.json
+          git add data_feed/telegram_log.json data_feed/telegram_drafts 2>/dev/null || true
           git commit -m "Telegram post log" || exit 0
           for i in 1 2 3; do git pull --rebase -q && git push -q && exit 0; sleep 5; done

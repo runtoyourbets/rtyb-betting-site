@@ -1,0 +1,226 @@
+"""
+Telegram's morning card (Chris, Dec 9): today's slate, 1 free pick, the 3 hottest
+trends, the 3 longest streaks and the biggest line moves, from the same data and
+functions as the home page (front.py), so the card never says more than the site
+shows a guest.
+
+Approve first (Chris, Dec 9: "I'll approve when I join in the morning"):
+  --draft    build today's card, save it to data_feed/telegram_drafts/{date}-morning.json
+             and send it privately to Chris (config/telegram.json review_chat) with
+             "Approve: Actions > Telegram post > publish"
+  --publish  post today's saved draft to the channel, once (telegram_log.json)
+  --print    build and print it, nothing sent
+"""
+import argparse
+import html
+import json
+import os
+import sys
+from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import front  # noqa: E402
+import picks_pages  # noqa: E402
+import telegram_post  # noqa: E402
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ET = ZoneInfo('America/New_York')
+DRAFTS = os.path.join(ROOT, 'data_feed', 'telegram_drafts')
+CONFIG = os.path.join(ROOT, 'config', 'telegram.json')
+SITE = 'https://runtoyourbets.com/'
+ICON = {'nba': '🏀', 'ncaab': '🏀', 'wnba': '🏀', 'nfl': '🏈', 'ncaaf': '🏈', 'nhl': '🏒', 'mlb': '⚾', 'ncaabase': '⚾'}
+
+
+def e(s):
+    return html.escape(str(s), quote=False)
+
+
+def started(g, now):
+    return front.started(g, now)
+
+
+def when(start, now):
+    """'7:00 PM ET', another day 'Sun 1:00 PM ET'."""
+    t = front.parse(start) if start else None
+    if not t:
+        return ''
+    t = t.astimezone(ET)
+    return (t.strftime('%a ') if t.date() != now.astimezone(ET).date() else '') + t.strftime('%-I:%M %p') + ' ET'
+
+
+def slate_line(S, now):
+    today = now.astimezone(ET).date().isoformat()
+    parts = []
+    for sp in S.values():
+        n = len([g for g in front.today_lined(sp, today) if not started(g, now)])
+        if n:
+            parts.append(f'{sp.label} {n}')
+    return ' · '.join(parts)
+
+
+def free_pick(S, now):
+    """The strongest pick still to start: what a guest sees open on the site."""
+    try:
+        with open(os.path.join(ROOT, 'picks_log_v2.json'), encoding='utf-8') as f:
+            log = json.load(f)
+    except (OSError, ValueError):
+        return ''
+    stamp = now.strftime('%Y-%m-%dT%H:%M')
+    cands = [p for xs in picks_pages.todays(log, now, S).values() for p in xs
+             if (p.get('start') or '')[:16] > stamp and p.get('status') in ('pending', None)]
+    if not cands:
+        return ''
+    today = now.astimezone(ET).date().isoformat()
+    todays = [p for p in cands if front.parse(p['start']) and front.parse(p['start']).astimezone(ET).date().isoformat() == today]
+    p = max(todays or cands, key=lambda p: (p.get('net') or 0, p.get('agree') or 0))   # today's games first
+    sp = S.get(p['sport'])
+    if not sp:
+        return ''
+    t = when(p.get('start'), now)
+    why = (p.get('says') or [''])[0]
+    return (f"{ICON.get(sp.key, '')} {e(sp.label)} · {e(sp.code(p['away']))} @ {e(sp.code(p['home']))} · {e(t)}\n"
+            f"<b>{e(picks_pages.picks_v2.line_words(p['pick'], sp.key))} {e(picks_pages.price_txt(p['price']))}</b>"
+            + (f"\n<i>{e(why)}</i>" if why else ''))
+
+
+def trends(S, now, n=3):
+    out = []
+    for sp, c, by_id, xs in front.hot_cards(S, now, left=True)[:n]:
+        x = xs[0]
+        g = by_id[str(x['id'])]
+        num = front.bet_num(c, x, g)
+        bet = (f"{sp.code(g[x['side']])} {num}".strip() if x.get('side') else (x.get('label') or '').split(' · ')[0])
+        out.append(f"{ICON.get(sp.key, '')} {e(c['title'])}: <b>{round(c['rate'] * 100)}%</b> ({c['w']}-{c['l']})\n"
+                   f"    → {e(sp.code(g['away']))} @ {e(sp.code(g['home']))}: {e(bet)}")
+    return out
+
+
+def streaks(S, now, n=3):
+    out = []
+    for x in front.streaks(S, now)[:n * 2]:
+        sp, g, side = x['sport'], x['game'], x['side']
+        if started(g, now):
+            continue
+        opp = g['home' if side == 'away' else 'away']
+        line = front.streak_line(sp, x['m'], x['st'], x['k'])
+        out.append(f"{ICON.get(sp.key, '')} <b>{e(sp.code(g[side]))}</b> {e(line)} · {'@' if side == 'away' else 'vs'} {e(sp.code(opp))} {e(when(g.get('start'), now))}")
+        if len(out) == n:
+            break
+    return out
+
+
+def line_moves(S, now, n=2):
+    """The biggest moves since the open on today's games still to start (Line Check)."""
+    today = now.astimezone(ET).date().isoformat()
+    seg_name = {'1q': '1Q', '1h': '1H', '1p': '1P', '1i': '1st inning', 'f5': 'F5', 'game': 'Game'}
+    found = []
+    for sp in S.values():
+        try:
+            with open(os.path.join(ROOT, sp.sp['slug'], 'linecheck.json'), encoding='utf-8') as f:
+                lc = json.load(f)
+        except (OSError, ValueError):
+            continue
+        games = {str(g['id']): g for g in sp.games(today) if not started(g, now)}
+        for gid, gm in (lc.get('games') or {}).items():
+            g = games.get(gid)
+            if not g:
+                continue
+            for seg, row in gm['m'].items():
+                for m in ('ats', 'total'):
+                    x = row.get(m)
+                    if not x or not x.get('d') or x.get('kind') != 'line':
+                        continue
+                    if m == 'ats':
+                        team = gm['h'] if x['d'] > 0 else gm['a']
+                        what = f"{seg_name.get(seg, seg)} spread: {x['pts']:g} pts toward {team}"
+                        detail = f"home {x['o'][0]:+g} → {x['n'][0]:+g}"
+                    else:
+                        what = f"{seg_name.get(seg, seg)} total {'up' if x['d'] > 0 else 'down'} {x['pts']:g}"
+                        detail = f"{x['o'][0]:g} → {x['n'][0]:g}"
+                    found.append((x['pts'], f"{ICON.get(sp.key, '')} {e(gm['a'])} @ {e(gm['h'])} {e(what)} ({e(detail)})"))
+    found.sort(key=lambda f: -f[0])
+    return [t for _, t in found[:n]]
+
+
+def build(now=None):
+    now = now or datetime.now(timezone.utc)
+    S = front.load(now)
+    day = now.astimezone(ET)
+    parts = [f"☀️ <b>Run To Your Bets · {day.strftime('%a, %b')} {day.day}</b>"]
+    sl = slate_line(S, now)
+    if sl:
+        parts.append(f"📅 Today: {e(sl)}")
+    fp = free_pick(S, now)
+    if fp:
+        parts.append(f"🎯 <b>Free pick</b>\n{fp}")
+    tr = trends(S, now)
+    if tr:
+        parts.append('🔥 <b>Hottest trends</b>\n' + '\n'.join(tr))
+    st = streaks(S, now)
+    if st:
+        parts.append('📈 <b>Streaks on the line</b>\n' + '\n'.join(st))
+    lm = line_moves(S, now)
+    if lm:
+        parts.append('↕️ <b>Line Check: biggest moves</b>\n' + '\n'.join(lm))
+    parts.append(f'More picks, trends and streaks free at <a href="{SITE}">runtoyourbets.com</a>')
+    return '\n\n'.join(parts).replace('–', '-').replace('—', '-').replace('−', '-')
+
+
+def config():
+    try:
+        with open(CONFIG, encoding='utf-8') as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
+
+
+def draft_path(now):
+    return os.path.join(DRAFTS, f"{now.astimezone(ET).date().isoformat()}-morning.json")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--draft', action='store_true')
+    ap.add_argument('--publish', action='store_true')
+    ap.add_argument('--print', action='store_true')
+    a = ap.parse_args()
+    now = datetime.now(timezone.utc)
+    if a.print:
+        print(build(now))
+        return
+    if a.draft:
+        text = build(now)
+        os.makedirs(DRAFTS, exist_ok=True)
+        with open(draft_path(now), 'w', encoding='utf-8') as f:
+            json.dump({'made': now.strftime('%Y-%m-%dT%H:%MZ'), 'text': text, 'posted': None}, f, indent=1, ensure_ascii=False)
+        review = config().get('review_chat')
+        if review:
+            telegram_post.api('sendMessage', {'chat_id': review, 'text': '📝 Draft for the channel. To post it: GitHub > Actions > Telegram post > Run workflow > publish.\n\n' + text,
+                                              'parse_mode': 'HTML', 'disable_web_page_preview': 'true'})
+            print('draft sent for review')
+        else:
+            print('no review_chat in config/telegram.json: draft saved only')
+        print(text)
+        return
+    if a.publish:
+        p = draft_path(now)
+        try:
+            with open(p, encoding='utf-8') as f:
+                d = json.load(f)
+        except (OSError, ValueError):
+            sys.exit('no draft for today: run --draft first')
+        if d.get('posted'):
+            sys.exit(f"already posted at {d['posted']}")
+        msg = telegram_post.post(d['text'], kind='morning')
+        d['posted'] = now.strftime('%Y-%m-%dT%H:%MZ')
+        d['message_id'] = msg.get('message_id')
+        with open(p, 'w', encoding='utf-8') as f:
+            json.dump(d, f, indent=1, ensure_ascii=False)
+        print(f"posted message {msg.get('message_id')}")
+        return
+    ap.print_help()
+
+
+if __name__ == '__main__':
+    main()
