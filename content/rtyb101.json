@@ -709,8 +709,39 @@
      "text": "Everything that points at this game."
     }
    ],
-   "tips": [],
-   "live": null
+   "tips": [
+    {
+     "text": "The Side by Side section provides a quick snapshot of both teams.",
+     "sports": []
+    }
+   ],
+   "live": {
+    "show": true,
+    "new": true,
+    "title": "Matchup page",
+    "steps": [
+     {
+      "title": "Tonight's game",
+      "text": "The lines at every book."
+     },
+     {
+      "title": "Head to Head",
+      "text": "How these two teams have played each other, segment by segment."
+     },
+     {
+      "title": "Trends and streaks",
+      "text": "Everything that points at this game."
+     }
+    ],
+    "tips": [
+     {
+      "text": "The Side by Side section provides a quick snapshot of both teams.",
+      "sports": []
+     }
+    ]
+   },
+   "saved": "2026-12-10T20:39Z",
+   "published": "2026-12-10T20:39Z"
   },
   "conferences": {
    "label": "Conference pages",
