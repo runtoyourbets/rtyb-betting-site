@@ -544,8 +544,47 @@
      "text": "Every team's combos, sortable, and the top 5 on each."
     }
    ],
-   "tips": [],
-   "live": null
+   "tips": [
+    {
+     "text": "Before playing SGPs, find out the tendencies for every team available.",
+     "sports": []
+    },
+    {
+     "text": "When playing totals, pressing quarters and halves could help add rewards.",
+     "sports": []
+    }
+   ],
+   "live": {
+    "show": true,
+    "new": true,
+    "title": "Combos",
+    "steps": [
+     {
+      "title": "Pairings",
+      "text": "Every game lands in one box: the side and the total together."
+     },
+     {
+      "title": "Sides and Totals",
+      "text": "Follow a team through each segment to the final, up to the Trifecta."
+     },
+     {
+      "title": "Teams and Leaders",
+      "text": "Every team's combos, sortable, and the top 5 on each."
+     }
+    ],
+    "tips": [
+     {
+      "text": "Before playing SGPs, find out the tendencies for every team available.",
+      "sports": []
+     },
+     {
+      "text": "When playing totals, pressing quarters and halves could help add rewards.",
+      "sports": []
+     }
+    ]
+   },
+   "saved": "2026-12-10T20:37Z",
+   "published": "2026-12-10T20:37Z"
   },
   "teams": {
    "label": "Teams index",
