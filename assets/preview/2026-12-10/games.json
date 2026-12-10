@@ -280,7 +280,7 @@
    }
   ],
   "lead": "nhl:2026020499",
-  "motd": "nba:401937116"
+  "motd": null
  },
  "nba": {
   "codes": [
@@ -379,7 +379,7 @@
    }
   ],
   "lead": "nba:401937112",
-  "motd": "nba:401937116"
+  "motd": null
  },
  "ncaab": {
   "codes": [
@@ -492,7 +492,7 @@
    }
   ],
   "lead": "ncaab:401924269",
-  "motd": "ncaab:401918459"
+  "motd": null
  },
  "ncaaf": {
   "codes": [
@@ -507,7 +507,7 @@
    }
   ],
   "lead": "ncaaf:401862844",
-  "motd": "ncaaf:401862844",
+  "motd": null,
   "week": 15
  },
  "nfl": {
@@ -621,7 +621,7 @@
    }
   ],
   "lead": "nfl:401873120",
-  "motd": "nfl:401873111",
+  "motd": null,
   "week": 14
  },
  "nhl": {
@@ -707,6 +707,6 @@
    }
   ],
   "lead": "nhl:2026020499",
-  "motd": "nhl:2026020502"
+  "motd": null
  }
 }
