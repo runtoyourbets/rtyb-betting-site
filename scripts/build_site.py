@@ -954,14 +954,25 @@ def how_to_read_html(sp, section):
         # Chris, Dec 5: Pairings | Sides | Totals, results only
         ml = sp['key'] in ('nhl', 'mlb', 'ncaabase')
         chain = {'nhl': 'the 1st period and the game', 'mlb': 'the First 5 and the game', 'ncaab': 'the 1st half and the game'}.get(sp['key'], 'the 1st quarter, the 1st half and the game')
-        lines = ['Pairings: every game lands in one box, the side and the total together: Fav/Over, Fav/Under, Dog/Over or Dog/Under. '
-                 + ('Fav means the moneyline favorite won; a segment that ended tied has its own Tied row. ' if ml else 'Fav means the spread favorite covered. ')
-                 + 'The most common box is green. Pushes sit out.',
-                 f'Sides and Totals follow {chain}. Wire to Wire: when the early result came in, how often the final matched it (Held) or turned (Flipped). '
-                 + ('Boat Racers won every one of them; Getting Run lost every one. ' if ml else 'Boat Racers covered every one of them; Getting Run lost every one against the spread. ')
-                 + 'Fast Lane went Over in every one; Slow Lane stayed Under in every one.',
-                 'All Games is the whole league; Teams lists every team.'
-                 + (' College: 50 teams at a time (More shows the next 50), a conference filter and a team search.' if sp['key'] in ('ncaab', 'ncaaf', 'ncaabase') else '')]
+        if sp['key'] in sports.GAME_ONLY:   # College Baseball (Chris, Dec 10): the game's Pairings, Moneyline | Run Line
+            lines = ['Pairings: every game lands in one box, the side and the total together: Fav/Over, Fav/Under, Dog/Over or Dog/Under. '
+                     'Moneyline: Fav means the moneyline favorite won. Run Line: Fav means the run line favorite covered. The most common box is green. Pushes sit out.',
+                     'All Games is the whole league; Teams lists every team (GP first, then Won-Over, Won-Under, Lost-Over and Lost-Under). '
+                     'Click a column to sort (phones: Sort by). College: 50 teams at a time (More shows the next 50), a conference filter and a team search.']
+        else:
+          trio = sp['key'] not in ('nhl', 'mlb', 'ncaab')
+          lines = ['Pairings: every game lands in one box, the side and the total together: Fav/Over, Fav/Under, Dog/Over or Dog/Under. '
+                   + ('Fav means the moneyline favorite won; a segment that ended tied has its own Tied row. ' if ml else 'Fav means the spread favorite covered. ')
+                   + 'The most common box is green. Pushes sit out.',
+                   f'Sides and Totals follow {chain}. Wire to Wire: when the early result came in, how often the final matched it (Held) or turned (Flipped).',
+                   'Teams: every team, GP first, then each combo as a count and the share of its games. Pairings: Won-Over, Won-Under, Lost-Over, Lost-Under'
+                   + ('' if ml else ' (Won = covered the spread)') + '. Sides (Won | Lost) and Totals (Over | Under): each segment, '
+                   + ('then the 1st half and the game together (1H Over-Game Over), then the Trifecta: the 1st quarter, the 1st half and the game. '
+                      'Boat Race: won all three; Getting Run: lost all three. ' if trio else
+                      'then both together (' + ('1P Over-Game Over' if sp['key'] == 'nhl' else 'F5 Over-Game Over' if sp['key'] == 'mlb' else '1H Over-Game Over') + '). ')
+                   + 'Click a column to sort (phones: Sort by).',
+                   'Leaders: the top 5 teams on each combo (Boat Racers, Getting Run, Fast Lane, Slow Lane' + (' and the 1st half with the game' if trio else '') + '), and the team that does it least.'
+                   + (' College: 50 teams at a time (More shows the next 50), a conference filter and a team search.' if sp['key'] in ('ncaab', 'ncaaf', 'ncaabase') else '')]
     elif section == 'edges':
         lines = ['How often: the share of finished games where the row came true.',
                  'Worth it at: the break-even price for that rate. A live price better than it (a bigger plus number, or a '
@@ -1082,9 +1093,9 @@ STATS_PAGES = [('stats', '', 'Overview', 'The big picture'), ('splits', 'splits'
 def stats_pages(sp):
     """The sport's Stats pages. Day of Week for every sport (Chris, Dec 3): NFL and
     College Football list every day with a game separately (Chris, Dec 3 pm).
-    A game-only sport (sports.GAME_ONLY) has no Combos: its chains and Wire to
-    Wire follow the early segments to the final, and it has only the final."""
-    return [x for x in STATS_PAGES if not (x[0] == 'combos' and sp['key'] in sports.GAME_ONLY)]
+    A game-only sport (sports.GAME_ONLY, College Baseball) gets Combos too (Chris, Dec 10):
+    the game's Pairings only, Moneyline | Run Line (no chain to follow)."""
+    return list(STATS_PAGES)
 
 
 # Edges is hidden (Nov 20): no tab or link anywhere, noindexed and out of
@@ -1119,6 +1130,10 @@ def stats_meta(sp, page, season_label):
         return {'title': sports.sport_title(sp, 'days'), 'h1': sports.h1(sp, 'days'), 'section': 'stats',
                 'desc': (f"{sp['label']} {segs} records on {'each day they play, Thursday to Monday' if sp['key'] == 'nfl' else 'each day they play, Saturdays and weeknights' if sp['key'] == 'ncaaf' else 'each day of the week'}: "
                          f"the league's favorites, underdogs, Overs and Unders, and every team's win, cover and Over rates, with units.")}
+    if page == 'combos' and sp['key'] in sports.GAME_ONLY:
+        return {'title': sports.sport_title(sp, 'combos'), 'h1': sports.h1(sp, 'combos'), 'section': 'stats',
+                'desc': f"{sp['label']} combos: how the moneyline or the run line and the total landed together, "
+                        f"league-wide and for every team, with the most common pairing."}
     if page == 'combos':
         side = 'moneyline' if sp['key'] in ('nhl', 'mlb', 'ncaabase') else 'spread'
         return {'title': sports.sport_title(sp, 'combos'), 'h1': sports.h1(sp, 'combos'), 'section': 'stats',

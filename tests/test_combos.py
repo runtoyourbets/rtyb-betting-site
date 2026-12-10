@@ -20,10 +20,6 @@ class CombosTest(unittest.TestCase):
     def test_every_sport_has_the_page_and_a_tab(self):
         for sp in sports.SPORTS:
             with self.subTest(sp['key']):
-                if sp['key'] in sports.GAME_ONLY:   # College Baseball (Dec 7): one segment, no combos
-                    self.assertNotIn('combos', [x[0] for x in build_site.stats_pages(sp)])
-                    self.assertFalse(os.path.exists(os.path.join(ROOT, 'content', 'seo', f'{sp["slug"]}__stats__combos.md')))
-                    continue
                 self.assertIn('combos', [x[0] for x in build_site.stats_pages(sp)])
                 self.assertIn(f'href="/{sp["slug"]}/stats/combos/"', build_site.stats_tabs_html(sp, 'stats'))
                 self.assertTrue(os.path.exists(os.path.join(ROOT, 'content', 'seo', f'{sp["slug"]}__stats__combos.md')))
@@ -35,10 +31,12 @@ class CombosTest(unittest.TestCase):
         self.assertIn("else if (SECTION === 'combos') { renderCombos(); spMount(renderCombos); }", JS)   # the season picker (Dec 6)
         self.assertIn("'days', 'combos', 'edges'", JS)   # NHL reads sport.json
         self.assertIn("var want = D.sport === 'nhl' ? ['1p', 'game'] : D.sport === 'mlb' ? ['f5', 'game'] : ['1q', '1h', 'game'];", JS)
+        self.assertIn("if (gameOnly()) return ['game'];", JS)   # College Baseball (Chris, Dec 10): the game's Pairings
 
     def test_views_and_names(self):
         self.assertIn("[['pairings', 'Pairings'], ['sides', 'Sides'], ['totals', 'Totals']]", JS)
-        self.assertIn("[['all', 'All Games'], ['teams', 'Teams']]", JS)
+        self.assertIn("[['all', 'All Games'], ['teams', 'Teams']].concat(chainView ? [['leaders', 'Leaders']] : [])", JS)
+        self.assertIn("[['ml', 'Moneyline'], ['ats', spreadWord()]]", JS)   # College Baseball's side pill
         for name in ('Boat Racers', 'Getting Run', 'Fast Lane', 'Slow Lane', 'Wire to Wire'):
             self.assertIn(name, JS)
         self.assertIn("rows: tied ? ['Fav', 'Dog', 'Tied'] : ['Fav', 'Dog']", JS)   # moneyline ties
@@ -62,7 +60,7 @@ class CombosPhoneTest(unittest.TestCase):
         css = open(os.path.join(ROOT, 'template.html'), encoding='utf-8').read()
         self.assertIn('Teams on phones (Chris, Dec 5: never scroll sideways)', css)
         self.assertIn('.cb-ttable tbody tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));', css)
-        self.assertIn('function cbShort(h)', JS)
+        self.assertIn("short: a2[0] + '-' + a2[1]", JS)   # W-O, W-U... on phones (Chris, Dec 10)
 
 
 class CombosHelpTest(unittest.TestCase):
@@ -72,3 +70,14 @@ class CombosHelpTest(unittest.TestCase):
         self.assertIn('Did the early total hold?', JS)
         # the last 4 weeks read the whole season, whatever the range pill says
         self.assertIn('cbWeeks(leagueOnly(finalGames()))', JS)
+
+
+class CombosSortTest(unittest.TestCase):
+    """Chris, Dec 10: every Teams table sorts, GP first; Won-Over...; 1H Over-Game Over and the Trifecta."""
+    def test_sorting_and_columns(self):
+        self.assertIn('data-cb-sort', JS)
+        self.assertIn('id="cbSortSel"', JS)
+        self.assertIn("function cbGp(get) { return { id: 'gp', h: 'GP'", JS)
+        self.assertIn("' Trifecta'", JS)
+        self.assertIn("'-Game ' + w", JS)
+        self.assertIn("(p === 'w' ? 'Boat Race' : 'Getting Run')", JS)

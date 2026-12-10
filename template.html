@@ -1488,12 +1488,21 @@ __THEME_HEAD__
   .cb-boards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
   .cb-lead { margin: 0; padding: 0 var(--card-pad-x); font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
   .cb-tscroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  /* Combos team tables sort (Chris, Dec 10): the headers on a computer, Sort by on phones */
+  .cb-tools .cb-sortsel { display: none; }
+  .cb-sortsel select { min-height: 44px; padding: 0 12px; border: 1px solid var(--card-border); border-radius: 10px; background: var(--panel); color: var(--text);
+    font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); }
+  .cb-ttable td.dw-on { background: var(--cell); }
+  .cb-least { padding-top: 8px; padding-bottom: 12px; border-top: 1px solid var(--border-soft); }
+  .cb-least a { color: var(--text); text-decoration: none; }
   .cb-ttable { width: 100%; min-width: 560px; border-collapse: collapse; }
   @media (max-width: 640px) {
     .cb-boards { grid-template-columns: minmax(0, 1fr); }
     .cb-bar { width: 64px; }
     /* Teams on phones (Chris, Dec 5: never scroll sideways): each team a block, its numbers
        three to a row under the name, each with its own label */
+    .cb-tools .cb-sortsel { display: block; flex: 1 1 100%; }
+    .cb-sortsel select { width: 100%; }
     .cb-tscroll { overflow: visible; }
     .cb-ttable { min-width: 0; }
     .cb-ttable thead { display: none; }

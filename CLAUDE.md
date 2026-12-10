@@ -16,8 +16,9 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   College Baseball (Dec 7: game markets only, `sports.GAME_ONLY`: its one
   segment is the full game, Moneyline · Run Line · Total, graded on the final;
   the run line is whatever the books post, -1.5, -2.5, -3.5...; no NRFI,
-  YRFI or First 5 anywhere, no Combos page; baseball's words stay: Run Line,
-  runs, `sports.BASEBALL_WORDS`). Tracked like MLB (Chris, Dec 7): Moneyline ·
+  YRFI or First 5 anywhere; baseball's words stay: Run Line,
+  runs, `sports.BASEBALL_WORDS`; Combos (Chris, Dec 10): the game's Pairings only, a Moneyline | Run Line
+  pill, no Sides / Totals chain). Tracked like MLB (Chris, Dec 7): Moneyline ·
   Total · Run Line in that order everywhere (FAMILY_MARKETS['ncaabase'], cards,
   pills, Awards, Due Factor ML · O/U · RL); no team totals (the Odds API has none
   for college baseball).
@@ -74,6 +75,13 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   (phones: a sheet): open, now, the move, "Moves like this" from data_feed/linecheck_records.json
   (30+ bets, units hidden for guests). Glossary: Line Check (term:line-check). Next: Picks unit sizes,
   Matchups / Odds arrows, then Edge Plays after the 3-season backtest.
+- Combos (Chris, Dec 10; sport.js renderCombos): every Teams table sorts (the headers on a computer, Sort by on
+  phones; a column high to low, again low to high), GP first. Pairings: Won-Over · Won-Under · Lost-Over ·
+  Lost-Under (+ Tied-Over / Tied-Under on a segment that can tie; phones W-O, W-U...; spread sports: Won = covered).
+  Sides (Won | Lost) and Totals (Over | Under) Teams: each chain segment, then the last two together (1H Over-Game
+  Over), then every one: Boat Race / Getting Run, the Over / Under Trifecta (1Q, 1H and the game); two-segment
+  chains (NHL 1P, MLB F5, NCAAB 1H) have only "1P Over-Game Over". Show: All Games (Wire to Wire) · Teams · Leaders
+  (top 5 per combo, then the team that does it least).
 - Cards | List (Chris, Dec 9; scripts/listview_client.js, part of assets/access.js; template.html .lv-*): on a
   sport's own Picks, Streaks and Trends pages only (never Home, the arenas, the index or conference pages), every
   card grid (.tr-cards, .sl-cards with .ixs-card, Matchup Trends' .mt-grid) gets a Cards | List switch at the
