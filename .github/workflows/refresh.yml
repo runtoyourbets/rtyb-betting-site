@@ -122,6 +122,13 @@ jobs:
           FULL_BUILD: ${{ github.event_name == 'push' && '1' || '0' }}
         run: python3 scripts/build_site.py
 
+      - name: Telegram morning draft (from 10:30 AM ET, once a day; sent to Chris to approve)
+        # Chris, Dec 10: GitHub skipped the Telegram workflow's 10:30 schedule, so the refresh
+        # (every 10 minutes) makes the draft once it's due; it never posts to the channel, and a
+        # failure never stops the refresh.
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: python3 scripts/telegram_card.py --draft --if-due || echo "telegram draft failed; will retry next run"
       - name: Preview drafts (from 8 AM ET; the recap is switched off)
         # Claude writes each sport's Preview (and the all-sports one for the home page) once a day, as a draft
         # in content/drafts/ for someone to approve; nothing is published

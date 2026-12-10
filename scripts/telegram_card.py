@@ -184,11 +184,18 @@ def main():
     ap.add_argument('--draft', action='store_true')
     ap.add_argument('--publish', action='store_true')
     ap.add_argument('--print', action='store_true')
+    ap.add_argument('--if-due', action='store_true',
+                    help="the refresh's daily draft (Chris, Dec 10): only from 10:30 AM ET, and only if today has none yet")
     a = ap.parse_args()
     now = datetime.now(timezone.utc)
     if a.print:
         print(build(now))
         return
+    if a.draft and a.if_due:
+        et = now.astimezone(ET)
+        if (et.hour, et.minute) < (10, 30) or os.path.exists(draft_path(now)):
+            print('morning draft not due (before 10:30 AM ET, or already made)')
+            return
     if a.draft:
         text = build(now)
         os.makedirs(DRAFTS, exist_ok=True)

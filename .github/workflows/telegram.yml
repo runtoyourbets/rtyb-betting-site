@@ -2,12 +2,11 @@ name: Telegram post
 
 # Posts to t.me/RunToYourBets through the bot (scripts/telegram_post.py; Chris, Dec 9).
 # Run by hand for now: Actions > Telegram post > Run workflow.
-# The morning card (scripts/telegram_card.py): drafted at 10:30 AM ET (15:30 UTC; 11:30 AM
-# once daylight time starts) and sent privately to Chris; it reaches the channel only when he
+# The morning card (scripts/telegram_card.py): drafted by the refresh job from 10:30 AM ET (Dec 10;
+# this schedule was skipped) and sent privately to Chris; it reaches the channel only when he
 # runs this workflow with "publish" (Chris, Dec 9: approve first).
 on:
-  schedule:
-    - cron: '30 15 * * *'
+  # the daily draft comes from the refresh job (Chris, Dec 10: GitHub skipped this schedule)
   workflow_dispatch:
     inputs:
       kind:
@@ -42,7 +41,7 @@ jobs:
             test) python3 scripts/telegram_post.py --test ;;
             updates) python3 scripts/telegram_post.py --updates ;;
             draft) python3 scripts/telegram_card.py --draft ;;
-            publish) python3 scripts/telegram_card.py --publish ;;
+            publish) git pull -q --rebase origin main; python3 scripts/telegram_card.py --publish ;;   # the newest draft (Dec 10: a run started from main before the draft was saved)
             *) python3 scripts/telegram_post.py --text "$TEXT" ;;
           esac
       - name: Save the post log
@@ -52,3 +51,4 @@ jobs:
           git add data_feed/telegram_log.json data_feed/telegram_drafts 2>/dev/null || true
           git commit -m "Telegram post log" || exit 0
           for i in 1 2 3; do git pull --rebase -q && git push -q && exit 0; sleep 5; done
+          echo "could not save the post log"; exit 1
