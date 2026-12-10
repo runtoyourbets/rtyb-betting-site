@@ -36,7 +36,7 @@ DONE = 'You&rsquo;re on the Running Tab list. New signup? Check your inbox to co
 
 SIGNUP_JS = '''<script>
 (function() {
-  var KEY = 'rtyb-tab', COOKIE = 'bhv_%s_subscribed=';
+  var KEY = 'rtyb-tab', COOKIE = 'bhv_%s_subscribed=', TALL = 140;
   function signedUp() {
     try { if (localStorage.getItem(KEY)) return true; } catch (e) {}
     return document.cookie.indexOf(COOKIE) >= 0;
@@ -46,10 +46,19 @@ SIGNUP_JS = '''<script>
     document.querySelectorAll('.ht-blur').forEach(function(el) { el.removeAttribute('aria-hidden'); });
   }
   window.addEventListener('message', function(e) {
-    if (e.origin !== 'https://subscribe-forms.beehiiv.com' || !e.data || e.data.type !== 'beehiiv:submitted') return;
-    try { localStorage.setItem(KEY, '1'); } catch (x) {}
+    if (e.origin !== 'https://subscribe-forms.beehiiv.com' || !e.data) return;
+    // Beehiiv hides its form for a reader already on the list but can leave the frame tall and
+    // empty (Chris, Dec 10): a form taller than one row means that, so show the "on the list" note
+    var big = e.data.type === 'beehiiv:styles' && parseFloat((e.data.payload || {}).height) > TALL;
+    if (e.data.type !== 'beehiiv:submitted' && !big) return;
+    if (!big) { try { localStorage.setItem(KEY, '1'); } catch (x) {} }   // remembered only after a real signup
     apply();
   });
+  // no word from Beehiiv but a tall, empty frame: the same
+  setTimeout(function() {
+    var f = document.querySelector('.rt-form iframe');
+    if (f && f.getBoundingClientRect().height > TALL) apply();
+  }, 8000);
   if (signedUp()) {
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply); else apply();
   }

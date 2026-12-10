@@ -2451,6 +2451,7 @@
   /* the iframe's color scheme matches Beehiiv's light document, so it stays
      see-through on the dark theme (a mismatch paints white behind its corners) */
   .rt-form iframe { color-scheme: normal; background: transparent; }
+  .rt-form { max-height: 140px; overflow: hidden; }   /* one row (phones: two); never a tall empty frame (Chris, Dec 10) */
   .rt-done { display: none; margin: 8px 0 0; font-weight: var(--fw-team); color: var(--text); }
   .rt-subbed .rt-form { display: none; }
   .rt-subbed .rt-done { display: block; }
