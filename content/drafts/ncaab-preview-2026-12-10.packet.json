@@ -1,0 +1,1435 @@
+{
+ "sport": "College Basketball",
+ "segments": "1st half",
+ "date": "2026-12-10",
+ "games_on_the_slate": 15,
+ "lead_game": "Long Beach State at Illinois State",
+ "matchup_of_the_day": "William & Mary at Delaware",
+ "games": [
+  {
+   "id": "401917565",
+   "matchup": "Lamar at Portland",
+   "away": {
+    "code": "LAM",
+    "name": "Lamar"
+   },
+   "home": {
+    "code": "PORT",
+    "name": "Portland"
+   },
+   "start": "4:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Back small underdogs (Game Spread)",
+     "season_record": "206-165",
+     "season_pct": "56%"
+    },
+    {
+     "trend": "Over: home underdog games (1H O/U)",
+     "season_record": "182-164",
+     "season_pct": "53%"
+    }
+   ],
+   "streaks": [],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "LAM": {
+       "open": 110,
+       "now": -125,
+       "best_book": "Caesars"
+      },
+      "PORT": {
+       "open": -115,
+       "now": 105,
+       "best_book": "Caesars"
+      }
+     },
+     "spread": {
+      "LAM": {
+       "open": 0.5,
+       "now": -0.5,
+       "price": -115,
+       "best_book": "Caesars"
+      },
+      "PORT": {
+       "open": -0.5,
+       "now": 0.5,
+       "price": -105,
+       "best_book": "Caesars"
+      }
+     },
+     "total": {
+      "open": 76.5,
+      "now": 77.5,
+      "over": -105,
+      "under": -115,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401911206",
+   "matchup": "Bryant at Fordham",
+   "away": {
+    "code": "BRY",
+    "name": "Bryant"
+   },
+   "home": {
+    "code": "FORD",
+    "name": "Fordham"
+   },
+   "start": "7:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "FORD has gone Over the 1st half total",
+     "season_record": "6-4",
+     "season_pct": "60%"
+    }
+   ],
+   "streaks": [
+    "Bryant have failed to cover the 1st half spread 3 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "BRY": {
+       "open": 320,
+       "now": 340,
+       "best_book": "Fanatics"
+      },
+      "FORD": {
+       "open": -420,
+       "now": -420,
+       "best_book": "FanDuel"
+      }
+     },
+     "spread": {
+      "BRY": {
+       "open": 6.5,
+       "now": 6.5,
+       "price": 100,
+       "best_book": "Fanatics"
+      },
+      "FORD": {
+       "open": -6.5,
+       "now": -6.5,
+       "price": -112,
+       "best_book": "FanDuel"
+      }
+     },
+     "total": {
+      "open": 65.5,
+      "now": 65.5,
+      "over": -110,
+      "under": -110,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401909778",
+   "matchup": "Iowa State at Iowa",
+   "away": {
+    "code": "ISU",
+    "name": "Iowa State"
+   },
+   "home": {
+    "code": "IOWA",
+    "name": "Iowa"
+   },
+   "start": "7:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Back small underdogs (Game Spread)",
+     "season_record": "206-165",
+     "season_pct": "56%"
+    },
+    {
+     "trend": "Over: home underdog games (1H O/U)",
+     "season_record": "182-164",
+     "season_pct": "53%"
+    }
+   ],
+   "streaks": [
+    "Iowa State have covered the 1st half spread 3 straight",
+    "Iowa have failed to cover the 1st half spread 4 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "ISU": {
+       "open": -130,
+       "now": -130,
+       "best_book": "Caesars"
+      },
+      "IOWA": {
+       "open": 115,
+       "now": 110,
+       "best_book": "DraftKings"
+      }
+     },
+     "spread": {
+      "ISU": {
+       "open": -1.5,
+       "now": -0.5,
+       "price": -115,
+       "best_book": "Caesars"
+      },
+      "IOWA": {
+       "open": 1.5,
+       "now": 0.5,
+       "price": -102,
+       "best_book": "FanDuel"
+      }
+     },
+     "total": {
+      "open": 62.5,
+      "now": 62.5,
+      "over": -105,
+      "under": -110,
+      "best_book_over": "DraftKings"
+     }
+    }
+   }
+  },
+  {
+   "id": "401924269",
+   "matchup": "Long Beach State at Illinois State",
+   "away": {
+    "code": "LBSU",
+    "name": "Long Beach State"
+   },
+   "home": {
+    "code": "ILST",
+    "name": "Illinois State"
+   },
+   "start": "7:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": true,
+   "trends": [
+    {
+     "trend": "LBSU has covered the 1st half spread",
+     "season_record": "6-4",
+     "season_pct": "60%"
+    },
+    {
+     "trend": "LBSU has gone Over the 1st half total",
+     "season_record": "8-2",
+     "season_pct": "80%"
+    }
+   ],
+   "streaks": [
+    "Long Beach State 1st halves have gone Over 3 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "LBSU": {
+       "open": 400,
+       "now": 400,
+       "best_book": "Caesars"
+      },
+      "ILST": {
+       "open": -500,
+       "now": -520,
+       "best_book": "FanDuel"
+      }
+     },
+     "spread": {
+      "LBSU": {
+       "open": 7.5,
+       "now": 7.5,
+       "price": 105,
+       "best_book": "Fanatics"
+      },
+      "ILST": {
+       "open": -7.5,
+       "now": -7.5,
+       "price": -112,
+       "best_book": "FanDuel"
+      }
+     },
+     "total": {
+      "open": 66.5,
+      "now": 66.5,
+      "over": -110,
+      "under": -110,
+      "best_book_over": "Fanatics"
+     }
+    }
+   },
+   "headline_trend": {
+    "trend": "LBSU has gone Over the 1st half total",
+    "card": "LBSU OVER 1H TOTAL · 8 OF 10"
+   }
+  },
+  {
+   "id": "401920385",
+   "matchup": "Maryland Eastern Shore at Virginia Tech",
+   "away": {
+    "code": "UMES",
+    "name": "Maryland Eastern Shore"
+   },
+   "home": {
+    "code": "VT",
+    "name": "Virginia Tech"
+   },
+   "start": "7:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "VT has covered the 1st half spread",
+     "season_record": "6-4",
+     "season_pct": "60%"
+    },
+    {
+     "trend": "VT has gone Under the 1st half total",
+     "season_record": "6-4",
+     "season_pct": "60%"
+    }
+   ],
+   "streaks": [
+    "Maryland Eastern Shore 1st halves have gone Under 4 straight",
+    "Virginia Tech 1st halves have gone Under 3 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "UMES": {
+       "open": 3000,
+       "now": 3500,
+       "best_book": "Fanatics"
+      },
+      "VT": {
+       "open": -12000,
+       "now": -15000,
+       "best_book": "Fanatics"
+      }
+     },
+     "spread": {
+      "UMES": {
+       "open": 20.5,
+       "now": 20.5,
+       "price": -115,
+       "best_book": "Fanatics"
+      },
+      "VT": {
+       "open": -20.5,
+       "now": -20.5,
+       "price": -102,
+       "best_book": "FanDuel"
+      }
+     },
+     "total": {
+      "open": 62.5,
+      "now": 62.5,
+      "over": -110,
+      "under": -110,
+      "best_book_over": "DraftKings"
+     }
+    }
+   }
+  },
+  {
+   "id": "401920926",
+   "matchup": "Mount St. Mary's at Coppin State",
+   "away": {
+    "code": "MSM",
+    "name": "Mount St. Mary's"
+   },
+   "home": {
+    "code": "COPP",
+    "name": "Coppin State"
+   },
+   "start": "7:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Back small underdogs (Game Spread)",
+     "season_record": "206-165",
+     "season_pct": "56%"
+    },
+    {
+     "trend": "Over: home underdog games (1H O/U)",
+     "season_record": "182-164",
+     "season_pct": "53%"
+    }
+   ],
+   "streaks": [
+    "Coppin State have covered the 1st half spread 4 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "MSM": {
+       "open": -120,
+       "now": -120,
+       "best_book": "Caesars"
+      },
+      "COPP": {
+       "open": 106,
+       "now": 108,
+       "best_book": "FanDuel"
+      }
+     },
+     "spread": {
+      "MSM": {
+       "open": -0.5,
+       "now": -0.5,
+       "price": -115,
+       "best_book": "Caesars"
+      },
+      "COPP": {
+       "open": 0.5,
+       "now": 0.5,
+       "price": -104,
+       "best_book": "FanDuel"
+      }
+     },
+     "total": {
+      "open": 62.5,
+      "now": 62.5,
+      "over": -105,
+      "under": -110,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401920697",
+   "matchup": "Vermont at Merrimack",
+   "away": {
+    "code": "UVM",
+    "name": "Vermont"
+   },
+   "home": {
+    "code": "MRMK",
+    "name": "Merrimack"
+   },
+   "start": "7:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [],
+   "streaks": [
+    "Vermont have failed to cover the 1st half spread 6 straight",
+    "Merrimack 1st halves have gone Under 3 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "UVM": {
+       "open": 135,
+       "now": 140,
+       "best_book": "Caesars"
+      },
+      "MRMK": {
+       "open": -160,
+       "now": -164,
+       "best_book": "FanDuel"
+      }
+     },
+     "spread": {
+      "UVM": {
+       "open": 2.5,
+       "now": 2.5,
+       "price": -120,
+       "best_book": "Caesars"
+      },
+      "MRMK": {
+       "open": -2.5,
+       "now": -2.5,
+       "price": 100,
+       "best_book": "Caesars"
+      }
+     },
+     "total": {
+      "open": 59.5,
+      "now": 59.5,
+      "over": -113,
+      "under": -105,
+      "best_book_over": "FanDuel"
+     }
+    }
+   }
+  },
+  {
+   "id": "401918459",
+   "matchup": "William & Mary at Delaware",
+   "away": {
+    "code": "WM",
+    "name": "William & Mary"
+   },
+   "home": {
+    "code": "DEL",
+    "name": "Delaware"
+   },
+   "start": "7:00 PM ET",
+   "matchup_of_the_day": true,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Back small underdogs (Game Spread)",
+     "season_record": "206-165",
+     "season_pct": "56%"
+    },
+    {
+     "trend": "Over: home underdog games (1H O/U)",
+     "season_record": "182-164",
+     "season_pct": "53%"
+    }
+   ],
+   "streaks": [
+    "William & Mary 1st halves have gone Over 3 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "WM": {
+       "open": -115,
+       "now": -134,
+       "best_book": "FanDuel"
+      },
+      "DEL": {
+       "open": 115,
+       "now": 115,
+       "best_book": "Caesars"
+      }
+     },
+     "spread": {
+      "WM": {
+       "open": -0.5,
+       "now": -1.5,
+       "price": 100,
+       "best_book": "Caesars"
+      },
+      "DEL": {
+       "open": 0.5,
+       "now": 1.5,
+       "price": -120,
+       "best_book": "Caesars"
+      }
+     },
+     "total": {
+      "open": 73.5,
+      "now": 73.5,
+      "over": -110,
+      "under": -110,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401925034",
+   "matchup": "Southern Miss at McNeese",
+   "away": {
+    "code": "USM",
+    "name": "Southern Miss"
+   },
+   "home": {
+    "code": "MCNS",
+    "name": "McNeese"
+   },
+   "start": "7:30 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "USM has failed to cover the 1st half spread",
+     "season_record": "3-7",
+     "season_pct": "30%"
+    },
+    {
+     "trend": "USM has gone Over the 1st half total",
+     "season_record": "8-2",
+     "season_pct": "80%"
+    }
+   ],
+   "streaks": [],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "USM": {
+       "open": 375,
+       "now": 290,
+       "best_book": "DraftKings"
+      },
+      "MCNS": {
+       "open": -355,
+       "now": -355,
+       "best_book": "FanDuel"
+      }
+     },
+     "spread": {
+      "USM": {
+       "open": 6.5,
+       "now": 6.5,
+       "price": -110,
+       "best_book": "Fanatics"
+      },
+      "MCNS": {
+       "open": -6.5,
+       "now": -6.5,
+       "price": -102,
+       "best_book": "FanDuel"
+      }
+     },
+     "total": {
+      "open": 72.5,
+      "now": 72.5,
+      "over": -115,
+      "under": -105,
+      "best_book_over": "FanDuel"
+     }
+    }
+   }
+  },
+  {
+   "id": "401911341",
+   "matchup": "Air Force at Austin Peay",
+   "away": {
+    "code": "AFA",
+    "name": "Air Force"
+   },
+   "home": {
+    "code": "APSU",
+    "name": "Austin Peay"
+   },
+   "start": "8:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [],
+   "streaks": [
+    "Air Force 1st halves have gone Over 3 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "AFA": {
+       "open": 185,
+       "now": 185,
+       "best_book": "DraftKings"
+      },
+      "APSU": {
+       "open": -205,
+       "now": -220,
+       "best_book": "FanDuel"
+      }
+     },
+     "spread": {
+      "AFA": {
+       "open": 3.5,
+       "now": 3.5,
+       "price": 100,
+       "best_book": "Fanatics"
+      },
+      "APSU": {
+       "open": -3.5,
+       "now": -3.5,
+       "price": -112,
+       "best_book": "FanDuel"
+      }
+     },
+     "total": {
+      "open": 78.5,
+      "now": 78.5,
+      "over": -115,
+      "under": -110,
+      "best_book_over": "FanDuel"
+     }
+    }
+   }
+  },
+  {
+   "id": "401927394",
+   "matchup": "Loyola Chicago at Howard",
+   "away": {
+    "code": "LUC",
+    "name": "Loyola Chicago"
+   },
+   "home": {
+    "code": "HOW",
+    "name": "Howard"
+   },
+   "start": "8:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Back small underdogs (Game Spread)",
+     "season_record": "206-165",
+     "season_pct": "56%"
+    },
+    {
+     "trend": "Over: home underdog games (1H O/U)",
+     "season_record": "182-164",
+     "season_pct": "53%"
+    }
+   ],
+   "streaks": [
+    "Howard 1st halves have gone Under 5 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "LUC": {
+       "open": -125,
+       "now": -135,
+       "best_book": "Caesars"
+      },
+      "HOW": {
+       "open": 118,
+       "now": 118,
+       "best_book": "FanDuel"
+      }
+     },
+     "spread": {
+      "LUC": {
+       "open": -1.5,
+       "now": -1.5,
+       "price": 100,
+       "best_book": "Caesars"
+      },
+      "HOW": {
+       "open": 1.5,
+       "now": 1.5,
+       "price": -112,
+       "best_book": "FanDuel"
+      }
+     },
+     "total": {
+      "open": 68.5,
+      "now": 68.5,
+      "over": -110,
+      "under": -110,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401921100",
+   "matchup": "Nicholls at Rice",
+   "away": {
+    "code": "NICH",
+    "name": "Nicholls"
+   },
+   "home": {
+    "code": "RICE",
+    "name": "Rice"
+   },
+   "start": "8:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [],
+   "streaks": [
+    "Nicholls have failed to cover the 1st half spread 3 straight",
+    "Rice have covered the 1st half spread 7 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "NICH": {
+       "open": 285,
+       "now": 285,
+       "best_book": "FanDuel"
+      },
+      "RICE": {
+       "open": -345,
+       "now": -365,
+       "best_book": "Caesars"
+      }
+     },
+     "spread": {
+      "NICH": {
+       "open": 6.5,
+       "now": 6.5,
+       "price": -115,
+       "best_book": "Caesars"
+      },
+      "RICE": {
+       "open": -6.5,
+       "now": -6.5,
+       "price": -102,
+       "best_book": "FanDuel"
+      }
+     },
+     "total": {
+      "open": 69.5,
+      "now": 70.5,
+      "over": -105,
+      "under": -115,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401920852",
+   "matchup": "UNC Asheville at St. Thomas",
+   "away": {
+    "code": "UNCA",
+    "name": "UNC Asheville"
+   },
+   "home": {
+    "code": "STMN",
+    "name": "St. Thomas"
+   },
+   "start": "8:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "STMN has covered the 1st half spread",
+     "season_record": "6-4",
+     "season_pct": "60%"
+    }
+   ],
+   "streaks": [],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "UNCA": {
+       "open": 270,
+       "now": 270,
+       "best_book": "FanDuel"
+      },
+      "STMN": {
+       "open": -355,
+       "now": -355,
+       "best_book": "FanDuel"
+      }
+     },
+     "spread": {
+      "UNCA": {
+       "open": 6.5,
+       "now": 6.5,
+       "price": -122,
+       "best_book": "FanDuel"
+      },
+      "STMN": {
+       "open": -6.5,
+       "now": -6.5,
+       "price": -102,
+       "best_book": "FanDuel"
+      }
+     },
+     "total": {
+      "open": 71.5,
+      "now": 71.5,
+      "over": -113,
+      "under": -110,
+      "best_book_over": "FanDuel"
+     }
+    }
+   }
+  },
+  {
+   "id": "401920161",
+   "matchup": "Cal State Fullerton at Idaho State",
+   "away": {
+    "code": "CSUF",
+    "name": "Cal State Fullerton"
+   },
+   "home": {
+    "code": "IDST",
+    "name": "Idaho State"
+   },
+   "start": "9:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Back small underdogs (Game Spread)",
+     "season_record": "206-165",
+     "season_pct": "56%"
+    },
+    {
+     "trend": "Over: home underdog games (1H O/U)",
+     "season_record": "182-164",
+     "season_pct": "53%"
+    }
+   ],
+   "streaks": [
+    "Idaho State 1st halves have gone Over 6 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "CSUF": {
+       "open": -125,
+       "now": -125,
+       "best_book": "DraftKings"
+      },
+      "IDST": {
+       "open": 105,
+       "now": -105,
+       "best_book": "DraftKings"
+      }
+     },
+     "spread": {
+      "CSUF": {
+       "open": -0.5,
+       "now": -0.5,
+       "price": -115,
+       "best_book": "DraftKings"
+      },
+      "IDST": {
+       "open": 0.5,
+       "now": 0.5,
+       "price": -115,
+       "best_book": "DraftKings"
+      }
+     },
+     "total": {
+      "open": 79.5,
+      "now": 79.5,
+      "over": 100,
+      "under": -120,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401918060",
+   "matchup": "SE Louisiana at California",
+   "away": {
+    "code": "SELA",
+    "name": "SE Louisiana"
+   },
+   "home": {
+    "code": "CAL",
+    "name": "California"
+   },
+   "start": "10:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "SELA has covered the 1st half spread",
+     "season_record": "7-3",
+     "season_pct": "70%"
+    },
+    {
+     "trend": "SELA has gone Over the 1st half total",
+     "season_record": "6-4",
+     "season_pct": "60%"
+    }
+   ],
+   "streaks": [
+    "SE Louisiana have covered the 1st half spread 5 straight",
+    "SE Louisiana 1st halves have gone Over 4 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "SELA": {
+       "open": 800,
+       "now": 900,
+       "best_book": "Fanatics"
+      },
+      "CAL": {
+       "open": -1000,
+       "now": -1250,
+       "best_book": "FanDuel"
+      }
+     },
+     "spread": {
+      "SELA": {
+       "open": 10.5,
+       "now": 11.5,
+       "price": -110,
+       "best_book": "DraftKings"
+      },
+      "CAL": {
+       "open": -10.5,
+       "now": -11.5,
+       "price": -110,
+       "best_book": "Caesars"
+      }
+     },
+     "total": {
+      "open": 68.5,
+      "now": 68.5,
+      "over": -110,
+      "under": -110,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  }
+ ],
+ "trends_page": "/college-basketball/trends/",
+ "teams": {
+  "AFA": {
+   "name": "Air Force",
+   "rates": []
+  },
+  "APSU": {
+   "name": "Austin Peay",
+   "rates": []
+  },
+  "BRY": {
+   "name": "Bryant",
+   "rates": [
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "4-8",
+      "pct": "33%",
+      "games": 12
+     }
+    }
+   ]
+  },
+  "CSUF": {
+   "name": "Cal State Fullerton",
+   "rates": []
+  },
+  "CAL": {
+   "name": "California",
+   "rates": [
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "5-5",
+      "pct": "50%",
+      "games": 10
+     }
+    }
+   ]
+  },
+  "COPP": {
+   "name": "Coppin State",
+   "rates": [
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "5-6",
+      "pct": "45%",
+      "games": 11
+     }
+    }
+   ]
+  },
+  "DEL": {
+   "name": "Delaware",
+   "rates": [
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "5-5",
+      "pct": "50%",
+      "games": 10
+     }
+    }
+   ]
+  },
+  "FORD": {
+   "name": "Fordham",
+   "rates": [
+    {
+     "rate": "covered the 1H spread",
+     "this season": {
+      "record": "5-5",
+      "pct": "50%",
+      "games": 10
+     }
+    },
+    {
+     "rate": "went Over the 1H total",
+     "this season": {
+      "record": "6-4",
+      "pct": "60%",
+      "games": 10
+     }
+    },
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "8-3",
+      "pct": "73%",
+      "games": 11
+     }
+    }
+   ]
+  },
+  "HOW": {
+   "name": "Howard",
+   "rates": []
+  },
+  "IDST": {
+   "name": "Idaho State",
+   "rates": []
+  },
+  "ILST": {
+   "name": "Illinois State",
+   "rates": []
+  },
+  "IOWA": {
+   "name": "Iowa",
+   "rates": []
+  },
+  "ISU": {
+   "name": "Iowa State",
+   "rates": []
+  },
+  "LAM": {
+   "name": "Lamar",
+   "rates": []
+  },
+  "LBSU": {
+   "name": "Long Beach State",
+   "rates": [
+    {
+     "rate": "covered the 1H spread",
+     "this season": {
+      "record": "6-4",
+      "pct": "60%",
+      "games": 10
+     }
+    },
+    {
+     "rate": "went Over the 1H total",
+     "this season": {
+      "record": "8-2",
+      "pct": "80%",
+      "games": 10
+     }
+    },
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "4-6",
+      "pct": "40%",
+      "games": 10
+     }
+    }
+   ]
+  },
+  "LUC": {
+   "name": "Loyola Chicago",
+   "rates": []
+  },
+  "UMES": {
+   "name": "Maryland Eastern Shore",
+   "rates": [
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "2-10",
+      "pct": "17%",
+      "games": 12
+     }
+    }
+   ]
+  },
+  "MCNS": {
+   "name": "McNeese",
+   "rates": []
+  },
+  "MRMK": {
+   "name": "Merrimack",
+   "rates": [
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "4-6",
+      "pct": "40%",
+      "games": 10
+     }
+    }
+   ]
+  },
+  "MSM": {
+   "name": "Mount St. Mary's",
+   "rates": []
+  },
+  "NICH": {
+   "name": "Nicholls",
+   "rates": [
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "3-7",
+      "pct": "30%",
+      "games": 10
+     }
+    }
+   ]
+  },
+  "PORT": {
+   "name": "Portland",
+   "rates": [
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "6-4",
+      "pct": "60%",
+      "games": 10
+     }
+    }
+   ]
+  },
+  "RICE": {
+   "name": "Rice",
+   "rates": [
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "7-3",
+      "pct": "70%",
+      "games": 10
+     }
+    }
+   ]
+  },
+  "SELA": {
+   "name": "SE Louisiana",
+   "rates": [
+    {
+     "rate": "covered the 1H spread",
+     "this season": {
+      "record": "7-3",
+      "pct": "70%",
+      "games": 10
+     }
+    },
+    {
+     "rate": "went Over the 1H total",
+     "this season": {
+      "record": "6-4",
+      "pct": "60%",
+      "games": 10
+     }
+    },
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "5-5",
+      "pct": "50%",
+      "games": 10
+     }
+    }
+   ]
+  },
+  "USM": {
+   "name": "Southern Miss",
+   "rates": [
+    {
+     "rate": "covered the 1H spread",
+     "this season": {
+      "record": "3-7",
+      "pct": "30%",
+      "games": 10
+     }
+    },
+    {
+     "rate": "went Over the 1H total",
+     "this season": {
+      "record": "8-2",
+      "pct": "80%",
+      "games": 10
+     }
+    },
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "3-7",
+      "pct": "30%",
+      "games": 10
+     }
+    }
+   ]
+  },
+  "STMN": {
+   "name": "St. Thomas",
+   "rates": [
+    {
+     "rate": "covered the 1H spread",
+     "this season": {
+      "record": "6-4",
+      "pct": "60%",
+      "games": 10
+     }
+    },
+    {
+     "rate": "went Over the 1H total",
+     "this season": {
+      "record": "5-5",
+      "pct": "50%",
+      "games": 10
+     }
+    },
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "8-4",
+      "pct": "67%",
+      "games": 12
+     }
+    }
+   ]
+  },
+  "UNCA": {
+   "name": "UNC Asheville",
+   "rates": [
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "5-6",
+      "pct": "45%",
+      "games": 11
+     }
+    }
+   ]
+  },
+  "UVM": {
+   "name": "Vermont",
+   "rates": [
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "6-6",
+      "pct": "50%",
+      "games": 12
+     }
+    }
+   ]
+  },
+  "VT": {
+   "name": "Virginia Tech",
+   "rates": [
+    {
+     "rate": "covered the 1H spread",
+     "this season": {
+      "record": "6-4",
+      "pct": "60%",
+      "games": 10
+     }
+    },
+    {
+     "rate": "went Over the 1H total",
+     "this season": {
+      "record": "4-6",
+      "pct": "40%",
+      "games": 10
+     }
+    }
+   ]
+  },
+  "WM": {
+   "name": "William & Mary",
+   "rates": [
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "7-4",
+      "pct": "64%",
+      "games": 11
+     }
+    }
+   ]
+  }
+ },
+ "league_trends": [
+  {
+   "trend": "Fade teams off a blowout",
+   "market": "Game ML",
+   "record": "464-283",
+   "pct": "62%",
+   "games": 747,
+   "fits_tonight": [
+    "Iowa State at Iowa",
+    "Bryant at Fordham",
+    "William & Mary at Delaware",
+    "Maryland Eastern Shore at Virginia Tech",
+    "Vermont at Merrimack",
+    "Southern Miss at McNeese",
+    "Air Force at Austin Peay",
+    "UNC Asheville at St. Thomas",
+    "Nicholls at Rice",
+    "Cal State Fullerton at Idaho State",
+    "SE Louisiana at California"
+   ]
+  },
+  {
+   "trend": "Fade teams off a loss",
+   "market": "Game ML",
+   "record": "540-390",
+   "pct": "58%",
+   "games": 930,
+   "fits_tonight": [
+    "Iowa State at Iowa",
+    "Bryant at Fordham",
+    "William & Mary at Delaware",
+    "Vermont at Merrimack",
+    "Mount St. Mary's at Coppin State",
+    "Southern Miss at McNeese",
+    "Air Force at Austin Peay",
+    "UNC Asheville at St. Thomas",
+    "Nicholls at Rice",
+    "SE Louisiana at California"
+   ]
+  },
+  {
+   "trend": "Back small underdogs",
+   "market": "Game Spread",
+   "record": "206-165",
+   "pct": "56%",
+   "games": 371,
+   "fits_tonight": [
+    "Lamar at Portland",
+    "Iowa State at Iowa",
+    "William & Mary at Delaware",
+    "Mount St. Mary's at Coppin State",
+    "Loyola Chicago at Howard",
+    "Cal State Fullerton at Idaho State"
+   ]
+  },
+  {
+   "trend": "Over: home underdog games",
+   "market": "1H O/U",
+   "record": "182-164",
+   "pct": "53%",
+   "games": 346,
+   "fits_tonight": [
+    "Lamar at Portland",
+    "Iowa State at Iowa",
+    "William & Mary at Delaware",
+    "Mount St. Mary's at Coppin State",
+    "Loyola Chicago at Howard",
+    "Cal State Fullerton at Idaho State"
+   ]
+  }
+ ],
+ "edge_plays": [],
+ "boxes": {
+  "stat_of_night": {
+   "sport": "ncaab",
+   "number": "83%",
+   "line": "UMES lost the 1H · 10-2",
+   "text": "The Maryland Eastern Shore lost the 1H in 10 of 12 games this season."
+  },
+  "league_trend": {
+   "sport": "ncaab",
+   "number": "62%",
+   "line": "Fade teams off a blowout · Game ML · 464-283",
+   "text": "Fade teams off a blowout 464-283 this season; tonight it fits Iowa State at Iowa and 10 more games.",
+   "id": "off_loss3:game:ml:fade"
+  }
+ }
+}
