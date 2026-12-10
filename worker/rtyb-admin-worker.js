@@ -240,7 +240,7 @@ const R101_SPORTS = ["nba", "nhl", "nfl", "ncaab", "ncaaf", "mlb", "wnba", "ncaa
 
 // RTYB 101 (Chris, Dec 10): one page's how-to, cut to the limits scripts/rtyb101.py uses
 function cleanR101(p) {
-  const txt = (x, n) => String(x == null ? "" : x).replace(/[\u2012-\u2015\u2212]/g, "-").trim().slice(0, n);
+  const txt = (x, n) => String(x == null ? "" : x).replace(/[\u2012-\u2015-]/g, "-").trim().slice(0, n);
   if (!p || typeof p !== "object") return null;
   const steps = (Array.isArray(p.steps) ? p.steps : []).slice(0, 6)
     .map((x) => ({ title: txt(x && x.title, 80), text: txt(x && x.text, 240) })).filter((x) => x.title || x.text);
