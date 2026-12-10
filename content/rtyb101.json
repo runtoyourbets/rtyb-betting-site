@@ -605,8 +605,39 @@
      "text": "Tap a team for its full page."
     }
    ],
-   "tips": [],
-   "live": null
+   "tips": [
+    {
+     "text": "The Today feature allows you to find actionable data to wager on.",
+     "sports": []
+    }
+   ],
+   "live": {
+    "show": true,
+    "new": true,
+    "title": "Team records",
+    "steps": [
+     {
+      "title": "Pick segment, market and side",
+      "text": "Every team's record, win % and units."
+     },
+     {
+      "title": "Sort the list",
+      "text": "Tap a column to rank the teams."
+     },
+     {
+      "title": "Open a team",
+      "text": "Tap a team for its full page."
+     }
+    ],
+    "tips": [
+     {
+      "text": "The Today feature allows you to find actionable data to wager on.",
+      "sports": []
+     }
+    ]
+   },
+   "saved": "2026-12-10T20:38Z",
+   "published": "2026-12-10T20:38Z"
   },
   "team": {
    "label": "Team pages",
