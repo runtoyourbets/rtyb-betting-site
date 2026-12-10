@@ -145994,3 +145994,4 @@
 {"credits": 6, "endpoint": "/sports/americanfootball_nfl/events/b2759105c27a25289ea1938f290c50fd/odds", "job": "live", "remaining": 2676107, "sport": "nfl", "time": "2026-12-10T03:56:20+00:00"}
 {"credits": 0, "endpoint": "/sports/americanfootball_nfl/events/b2759105c27a25289ea1938f290c50fd/odds", "job": "live", "remaining": 2676107, "sport": "nfl", "time": "2026-12-10T03:56:20+00:00"}
 {"credits": 0, "endpoint": "/sports/americanfootball_ncaaf/events", "job": "live", "remaining": 2676107, "sport": "ncaaf", "time": "2026-12-10T03:56:21+00:00"}
+{"credits": 0, "endpoint": "/sports/americanfootball_ncaaf/events", "job": "live", "remaining": 2627828, "sport": "ncaaf", "time": "2026-12-10T04:17:08+00:00"}
