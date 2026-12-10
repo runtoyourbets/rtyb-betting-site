@@ -85,12 +85,12 @@
    },
    {
     "label": "NHL · Anaheim Ducks at Montreal Canadiens · 7:00 PM ET",
-    "trends": 9,
+    "trends": 8,
     "value": "nhl:2026020500"
    },
    {
     "label": "NHL · Boston Bruins at Tampa Bay Lightning · 7:00 PM ET",
-    "trends": 16,
+    "trends": 15,
     "value": "nhl:2026020502"
    },
    {
@@ -255,7 +255,7 @@
    },
    {
     "label": "NBA · Denver Nuggets at Golden State Warriors · 10:00 PM ET",
-    "trends": 7,
+    "trends": 8,
     "value": "nba:401937114"
    },
    {
@@ -359,7 +359,7 @@
    },
    {
     "label": "Denver Nuggets at Golden State Warriors · 10:00 PM ET",
-    "trends": 7,
+    "trends": 8,
     "value": "nba:401937114"
    },
    {
@@ -652,12 +652,12 @@
   "games": [
    {
     "label": "Anaheim Ducks at Montreal Canadiens · 7:00 PM ET",
-    "trends": 9,
+    "trends": 8,
     "value": "nhl:2026020500"
    },
    {
     "label": "Boston Bruins at Tampa Bay Lightning · 7:00 PM ET",
-    "trends": 16,
+    "trends": 15,
     "value": "nhl:2026020502"
    },
    {
