@@ -372,8 +372,9 @@ content/seo/_picks-guide.md (files starting with "_" are specs, never pages).
 /about/ "Why Run To Your Bets" (Chris, Dec 8; project "About RTYB"): Chris's own story in his
 words, content/about.md (front matter title / description / lead), scripts/about_page.py in the
 Betting Guides' article style. Linked from the footer (Run To Your Bets column, first) and the
-avatar menu. Hidden (Dec 8, Chris: until his edited version): `status: hidden` in the front
-matter noindexes it and drops both links (about_page.live). Next: a how-to for each feature under "How to use each feature"; the welcome
+avatar menu. Live (Chris, Dec 10): his "About Run To Your Bets" (lead "Simplicity is underrated. So is getting paid by
+the 2nd quarter."), every feature and guide linked inline, "## Where to go next" pills (Betting Guides, Glossary,
+The Running Tab, Trends, Pricing); `status: hidden` in the front matter hides it again. Next: a how-to for each feature under "How to use each feature"; the welcome
 emails link to it.
 
 ## Footer
