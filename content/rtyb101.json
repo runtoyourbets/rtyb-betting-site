@@ -663,7 +663,32 @@
     }
    ],
    "tips": [],
-   "live": null
+   "live": {
+    "show": true,
+    "new": true,
+    "title": "Team page",
+    "steps": [
+     {
+      "title": "Next and last game",
+      "text": "The next game with its odds, and how the last one settled."
+     },
+     {
+      "title": "Season Markets",
+      "text": "The team's record in every segment and market."
+     },
+     {
+      "title": "Game Log",
+      "text": "Every game, colored by result, and the games still to play."
+     },
+     {
+      "title": "Situational Results",
+      "text": "How the team does at home, on rest, as a favorite and more."
+     }
+    ],
+    "tips": []
+   },
+   "saved": "2026-12-10T20:38Z",
+   "published": "2026-12-10T20:38Z"
   },
   "matchup": {
    "label": "Matchup pages",
