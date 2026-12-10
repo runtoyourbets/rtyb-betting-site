@@ -166,7 +166,7 @@ def where(i, e):
     sp = e.get('sports') or []
     pages = ', '.join(s.upper() for s in sp) if sp and len(sp) < len(ALL) else 'every sport'
     return {
-        'label': [f'Trends › Matchup Trends ({pages})', 'Sport hubs › Matchup of the Day', 'Home › Matchup of the Day'],
+        'label': [f'Trends › Matchup Trends ({pages})', 'Previews'],
         'trend': [f'Trends › League Trends ({pages})', 'Sport hubs and Home › Hottest Trends', 'Previews'],
         'team': [f'Trends › Matchup Trends and Streak Trends ({pages})', 'Team pages › Streaks'],
         'split': [f'Stats › Splits ({pages})', 'Team pages › Situational Results', 'How to read › Glossary'],

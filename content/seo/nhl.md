@@ -1,7 +1,7 @@
 ---
 path: "/nhl/"
 title: "NHL First Period Betting Today | Run To Your Bets"
-description: "NHL first period betting today: Matchup of the Day, streaks, trends and the best moneyline, Over/Under 1.5, BTTS and 3-way price at every sportsbook."
+description: "NHL first period betting today: the Big Numbers, Top Moves, streaks, trends and the best moneyline, Over/Under 1.5, BTTS and 3-way price at every sportsbook."
 description_offseason: "NHL first period betting: last season's records, trends and team pages. Next season starts {{season_start}}."
 intro: "Early bets settle fast. Run to yours with the numbers: NHL first period odds, stats, trends, streaks and picks for every game, and much more."
 ---
@@ -13,7 +13,7 @@ As of {{asof}}, the first period has gone Over 1.5 {{nhl.1p.over:season}} {{seas
 
 ### What's on this page
 
-- **Matchup of the Day:** the game with the most trends lining up today, and the price to play it.
+- **The Big Numbers and Line Check: Top Moves:** the biggest lines on the board today, and the lines that moved most since they opened.
 - **Streaks to Watch:** teams on a run of 3 or more in a row, with a game today.
 - **The Big Numbers:** the heaviest first period favorite and the most expensive Over on the board.
 - **The Slate:** every NHL game today with its first period lines, then the scores as they go final.
@@ -22,7 +22,7 @@ Every record on Run To Your Bets is graded at the closing line, the last price b
 
 ### Where to start
 
-Start with the Matchup of the Day, check the [trends](/nhl/trends/), and get the [best price](/nhl/odds/). New to first period bets? The [NHL First Period Betting Guide](/nhl/betting-guide/) walks through the moneyline, the 1.5 total, Both Teams to Score (BTTS) and the 3-way moneyline, with examples.
+Start with the [streaks](/nhl/streaks/) and the [Top Moves](/nhl/odds/), check the [trends](/nhl/trends/), and get the [best price](/nhl/odds/). New to first period bets? The [NHL First Period Betting Guide](/nhl/betting-guide/) walks through the moneyline, the 1.5 total, Both Teams to Score (BTTS) and the 3-way moneyline, with examples.
 
 ## More NHL first period betting
 

@@ -8,7 +8,6 @@ model: claude-opus-5-5
 check: ["headline isn't the card's trend (EDM BTTS NO 1P \u00b7 27 OF 33)"]
 sports: ["nba", "nhl", "nfl", "ncaab"]
 lead: nhl:2026020499
-motd: nba:401937116
 stat_of_night: {"sport": "nba", "number": "92%", "line": "SAC failed to cover the 1H spread · 12-1 at home", "text": "The Sacramento Kings have failed to cover the first-half spread 92% (12-1) at home, and the Minnesota Timberwolves come to town tonight."}
 league_trend: {"sport": "nhl", "number": "78%", "line": "Fade big underdogs · 1P ML · 31-9", "text": "Fading big first-period underdogs is 78% (31-9); tonight it backs the Winnipeg Jets over the Chicago Blackhawks and the Nashville Predators over the Vancouver Canucks.", "id": "tier4:1p:ml:fade"}
 ---
@@ -17,7 +16,7 @@ league_trend: {"sport": "nhl", "number": "78%", "line": "Fade big underdogs · 1
 
 The Edmonton Oilers bring the cleanest first-period number on the board into Buffalo. Their first periods have gone BTTS No 82% (27-6). On the road it's even tighter: 94% (16-1). The Oilers are a small first-period favorite at -117 against the Buffalo Sabres.
 
-The rest of the night is busy. The NBA has 13 games, and the Minnesota Timberwolves at the Sacramento Kings is the Matchup of the Day. The NHL runs 11 deep. The Minnesota Vikings visit the New England Patriots on Thursday night, and college basketball fills in with 15 games.
+The rest of the night is busy. The NBA has 13 games, and the Minnesota Timberwolves at the Sacramento Kings is the one to watch. The NHL runs 11 deep. The Minnesota Vikings visit the New England Patriots on Thursday night, and college basketball fills in with 15 games.
 
 ## NBA
 

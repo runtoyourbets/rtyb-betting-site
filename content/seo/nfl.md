@@ -1,7 +1,7 @@
 ---
 path: "/nfl/"
 title: "NFL First Quarter & First Half Betting Week {{week}} | Run To Your Bets"
-description: "NFL first quarter and first half betting this week: Matchup of the Day, streaks, trends and the best spread, total and moneyline price at every sportsbook."
+description: "NFL first quarter and first half betting this week: the Big Numbers, Top Moves, streaks, trends and the best spread, total and moneyline price at every sportsbook."
 description_offseason: "NFL first quarter and first half betting: last season's records, trends and team pages. Next season starts {{season_start}}."
 intro: "Early bets settle fast. Run to yours with the numbers: NFL first quarter and first half odds, stats, trends, streaks and picks for every game, and much more."
 ---
@@ -13,7 +13,7 @@ As of {{asof}}, favorites have covered the first half spread {{nfl.1h.fav_ats:se
 
 ### What's on this page
 
-- **Matchup of the Day:** the game with the most trends lining up this week, and the price to play it.
+- **The Big Numbers and Line Check: Top Moves:** the biggest lines on the board this week, and the lines that moved most since they opened.
 - **Streaks to Watch:** teams on a run of 3 or more in a row, with a game this week.
 - **The Big Numbers:** the largest spread, the heaviest favorite and the highest total on the board.
 - **The Slate:** every NFL game this week with its first quarter and first half lines, then the scores as they go final.
@@ -22,7 +22,7 @@ Every record on Run To Your Bets is graded at the closing line, the last price b
 
 ### Where to start
 
-Start with the Matchup of the Day, check the [trends](/nfl/trends/), and get the [best price](/nfl/odds/). New to first quarter and first half bets? The [NFL First Quarter & First Half Betting Guide](/nfl/betting-guide/) walks through the spread, the total and the moneyline, with examples.
+Start with the [streaks](/nfl/streaks/) and the [Top Moves](/nfl/odds/), check the [trends](/nfl/trends/), and get the [best price](/nfl/odds/). New to first quarter and first half bets? The [NFL First Quarter & First Half Betting Guide](/nfl/betting-guide/) walks through the spread, the total and the moneyline, with examples.
 
 ## More NFL first quarter and first half betting
 

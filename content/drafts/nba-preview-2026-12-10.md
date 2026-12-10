@@ -7,7 +7,6 @@ written: 2026-12-10T13:07Z
 model: claude-opus-5-5
 check: ["86"]
 lead: nba:401937112
-motd: nba:401937116
 stat_of_night: {"sport": "nba", "number": "92%", "line": "SAC failed to cover the 1H spread · 12-1 at home", "text": "The Sacramento Kings have failed to cover the first half spread 92% (12-1) at home, and the Minnesota Timberwolves visit tonight."}
 league_trend: {"sport": "nba", "number": "70%", "line": "Fade teams off a loss · Game ML · 107-46", "text": "Fading teams off a loss is 70% (107-46) on the moneyline, fitting Chicago Bulls at Orlando Magic, Toronto Raptors at Milwaukee Bucks and 3 more.", "id": "off_loss:game:ml:fade"}
 ---
@@ -18,7 +17,7 @@ EDGE:
 
 The Milwaukee Bucks have gone Under the first quarter total 75% (18-6). The Toronto Raptors come to town with that total at 51.5. The market leans the other way. The Over sits at -245, the Under at +175, and the Bucks' last three first quarters went Over.
 
-Late on the slate, the Sacramento Kings host the Minnesota Timberwolves in the Matchup of the Day. The Miami Heat also bring a hot opening-quarter run into their game with the Cleveland Cavaliers.
+Late on the slate, the Sacramento Kings host the Minnesota Timberwolves. The Miami Heat also bring a hot opening-quarter run into their game with the Cleveland Cavaliers.
 
 ### Bulls at Magic · 7:00 PM ET
 
@@ -40,7 +39,7 @@ The Portland Trail Blazers have gone Under the first quarter total 74% (17-6). T
 
 The Milwaukee Bucks have lost the first half 75% (18-6). They've gone Under the first half total 62% (15-9). The Toronto Raptors have covered the first half spread 5 straight. Milwaukee has kept its first halves low and has often trailed at the break.
 
-### Timberwolves at Kings · 10:00 PM ET · Matchup of the Day
+### Timberwolves at Kings · 10:00 PM ET
 
 The Sacramento Kings have lost the first half 86% (19-3). That's seven straight. The Minnesota Timberwolves have won the first half 67% (16-8). Sacramento's first halves have gone wrong almost every night, and Minnesota comes in as the better first-half team.
 

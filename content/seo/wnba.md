@@ -1,7 +1,7 @@
 ---
 path: "/wnba/"
 title: "WNBA First Quarter & First Half Betting Today | Run To Your Bets"
-description: "WNBA first quarter and first half betting today: Matchup of the Day, streaks, trends and the best spread, total and moneyline price at every sportsbook."
+description: "WNBA first quarter and first half betting today: the Big Numbers, Top Moves, streaks, trends and the best spread, total and moneyline price at every sportsbook."
 description_offseason: "WNBA first quarter and first half betting: last season's records, trends and team pages. Next season starts {{season_start}}."
 intro: "Early bets settle fast. Run to yours with the numbers: WNBA first quarter and first half odds, stats, trends, streaks and picks for every game, and much more."
 ---
@@ -13,7 +13,7 @@ As of {{asof}}, favorites have covered the first quarter spread {{wnba.1q.fav_at
 
 ### What's on this page
 
-- **Matchup of the Day:** the game with the most trends lining up today, and the price to play it.
+- **The Big Numbers and Line Check: Top Moves:** the biggest lines on the board today, and the lines that moved most since they opened.
 - **Streaks to Watch:** teams on a run of 3 or more in a row, with a game today.
 - **The Big Numbers:** the largest spread, the heaviest favorite and the highest total on the board.
 - **The Slate:** every WNBA game today with its first quarter and first half lines, then the scores as they go final.
@@ -22,7 +22,7 @@ Every record on Run To Your Bets is graded at the closing line, the last price b
 
 ### Where to start
 
-Start with the Matchup of the Day, check the [trends](/wnba/trends/), and get the [best price](/wnba/odds/). New to first quarter and first half bets? The [WNBA First Quarter & First Half Betting Guide](/wnba/betting-guide/) walks through the spread, the total and the moneyline, with examples.
+Start with the [streaks](/wnba/streaks/) and the [Top Moves](/wnba/odds/), check the [trends](/wnba/trends/), and get the [best price](/wnba/odds/). New to first quarter and first half bets? The [WNBA First Quarter & First Half Betting Guide](/wnba/betting-guide/) walks through the spread, the total and the moneyline, with examples.
 
 ## More WNBA first quarter and first half betting
 

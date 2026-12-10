@@ -7,7 +7,6 @@ written: 2026-12-10T13:08Z
 model: claude-opus-5-5
 check: ["94", "headline isn't the card's trend (EDM BTTS NO 1P \u00b7 27 OF 33)"]
 lead: nhl:2026020499
-motd: nhl:2026020502
 stat_of_night: {"sport": "nhl", "number": "86%", "line": "SEA Over the 1P total · 19-3 as underdogs", "text": "The Seattle Kraken have gone Over the first-period total 86% (19-3) as underdogs, and they're +130 underdogs against the Washington Capitals tonight."}
 league_trend: {"sport": "nhl", "number": "78%", "line": "Fade big underdogs · 1P ML · 31-9", "text": "Big first-period underdogs have lost 78% (31-9); tonight's fits are the Winnipeg Jets over Chicago Blackhawks and Nashville Predators over the Vancouver Canucks.", "id": "tier4:1p:ml:fade"}
 ---
@@ -19,7 +18,7 @@ The Edmonton Oilers are the cleanest number on the board. Both teams to score (B
 
 Eleven games, eight of them at 7:00 PM ET. The goalie-friendly profiles stack up early. The Over teams show up late, out West.
 
-### Bruins at Lightning · 7:00 PM ET · Matchup of the Day
+### Bruins at Lightning · 7:00 PM ET
 
 The Boston Bruins have gone Over 1.5 in seven straight first periods. The Tampa Bay Lightning have gone BTTS No six straight. As favorites, the Lightning have gone BTTS No 73% (16-6), and they're -135 tonight. The Bruins bring the goals and the Lightning keep one side quiet, so a lopsided first period fits both profiles.
 

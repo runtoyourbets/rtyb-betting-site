@@ -222,9 +222,11 @@ def strongest(items):
 
 # ---------------------------------------------------- Matchup of the Day
 def motd_of(key, day):
-    """(sport key, game id) of the Matchup of the Day for that day: a
+    """Retired (Chris, Dec 10: the Matchup of the Day is gone from the site): always None, so
+    previews never name or mark one. Was: (sport key, game id) of the Matchup of the Day for that day: a
     sport's own (matchup_of_the_day_log.json); 'all': the site's, the
     sports' pick with the most trends (front.motd_pick's rule, hub.rank_key)."""
+    return None
     log = read_json(hub.LOG_PATH, {}) or {}
     keys = [k for k in log if k in sports.BY_KEY] if key == ALL else [key]
     best = None

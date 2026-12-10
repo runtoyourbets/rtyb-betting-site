@@ -1,7 +1,7 @@
 ---
 path: "/mlb/"
 title: "MLB First Inning & First Five Betting Today | Run To Your Bets"
-description: "MLB first inning and first five betting today: Matchup of the Day, streaks to watch, trends and the best price at every sportsbook."
+description: "MLB first inning and first five betting today: the Big Numbers, Top Moves, streaks to watch, trends and the best price at every sportsbook."
 description_offseason: "MLB first inning and first five betting: last season's records, trends and team pages. Next season starts {{season_start}}."
 intro: "Early bets settle fast. Run to yours with the numbers: MLB first inning and first five odds, stats, trends, streaks and picks for every game, and much more."
 ---
@@ -13,7 +13,7 @@ As of {{asof}}, the first inning has stayed scoreless (NRFI) {{mlb.1i.nrfi:seaso
 
 ### What's on this page
 
-- **Matchup of the Day:** the game with the most trends lining up today, and the price to play it.
+- **The Big Numbers and Line Check: Top Moves:** the biggest lines on the board today, and the lines that moved most since they opened.
 - **Streaks to Watch:** teams on a run of 3 or more in a row, with a game today.
 - **The Big Numbers:** the heaviest first five favorite, the highest F5 total and the priciest NRFI on the board.
 - **The Slate:** every MLB game today with its first inning and first five lines, then the scores as they go final.
@@ -22,7 +22,7 @@ Every record on Run To Your Bets is graded at the closing line, the last price b
 
 ### Where to start
 
-Start with the Matchup of the Day, check the [trends](/mlb/trends/), and get the [best price](/mlb/odds/). New to first inning and first five bets? The [MLB First Inning & First Five Betting Guide](/mlb/betting-guide/) walks through NRFI and YRFI, and the first five (F5) moneyline, run line and total, with examples.
+Start with the [streaks](/mlb/streaks/) and the [Top Moves](/mlb/odds/), check the [trends](/mlb/trends/), and get the [best price](/mlb/odds/). New to first inning and first five bets? The [MLB First Inning & First Five Betting Guide](/mlb/betting-guide/) walks through NRFI and YRFI, and the first five (F5) moneyline, run line and total, with examples.
 
 ## More MLB first inning and first five betting
 

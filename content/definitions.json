@@ -241,24 +241,6 @@
    "edited": "2026-11-19",
    "where": "Preview › League Trend box"
   },
-  "feature:matchup-of-the-day": {
-   "name": "Matchup of the Day / Week",
-   "category": "features",
-   "sports": [
-    "nhl",
-    "nba",
-    "wnba",
-    "mlb",
-    "ncaab",
-    "nfl",
-    "ncaaf"
-   ],
-   "short": "The game we'd watch first: the one where the numbers line up the most.",
-   "long": "",
-   "status": "live",
-   "edited": "2026-11-19",
-   "where": "Home and sport hubs › Matchup of the Day (Matchup of the Week in football)"
-  },
   "feature:stat-of-the-night": {
    "name": "Stat of the Night",
    "category": "features",

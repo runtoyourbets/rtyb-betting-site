@@ -95,8 +95,7 @@ After the three lines:
 
 The headline is about the lead game (`lead_game: true`), 12 words at most, and
 is built on its `headline_trend`: the share card prints that trend (`card`), so
-the headline uses that trend and its number, never another one. The
-Matchup of the Day (`matchup_of_the_day: true`) is never the lead. The dek is one
+the headline uses that trend and its number, never another one. The dek is one
 full sentence of 150 characters at most, spaces included: the share card
 prints it whole, and a longer one gets cut.
 
@@ -108,8 +107,7 @@ Then the body, short paragraphs, no bullet lists, no tables.
    game.
 2. The games, one subhead each, in start-time order:
    `### Bucks at Heat · 7:00 PM ET` (team nicknames; college: school names; the
-   packet's start time). The Matchup of the Day's subhead ends with
-   " · Matchup of the Day": `### Knicks at Timberwolves · 8:00 PM ET · Matchup of the Day`.
+   packet's start time). Never write "Matchup of the Day" (the feature is retired).
    Under each, one short paragraph: at most 3 numbers, the strongest ones.
    End each game section with one sentence on the angle, in your own words
    (e.g. "Both teams' first halves have stayed low, and so has this

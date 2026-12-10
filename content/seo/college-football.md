@@ -1,7 +1,7 @@
 ---
 path: "/college-football/"
 title: "College Football First Quarter & First Half Betting Week {{week}} | Run To Your Bets"
-description: "College Football first quarter and first half betting this week: Matchup of the Day, streaks to watch, trends and the best price at every sportsbook."
+description: "College Football first quarter and first half betting this week: the Big Numbers, Top Moves, streaks to watch, trends and the best price at every sportsbook."
 description_offseason: "College Football first quarter and first half betting: last season's records, trends and team pages. Next season starts {{season_start}}."
 intro: "Early bets settle fast. Run to yours with the numbers: College Football first quarter and first half odds, stats, trends, streaks and picks for every game, and much more."
 ---
@@ -13,7 +13,7 @@ As of {{asof}}, the first quarter has gone Over {{ncaaf.1q.over:season}} {{seaso
 
 ### What's on this page
 
-- **Matchup of the Day:** the game with the most trends lining up this week, and the price to play it.
+- **The Big Numbers and Line Check: Top Moves:** the biggest lines on the board this week, and the lines that moved most since they opened.
 - **Streaks to Watch:** teams on a run of 3 or more in a row, with a game this week.
 - **The Big Numbers:** the largest spread, the heaviest favorite and the highest total on the board.
 - **The Slate:** every College Football game this week with its first quarter and first half lines, then the scores as they go final.
@@ -22,7 +22,7 @@ Every record on Run To Your Bets is graded at the closing line, the last price b
 
 ### Where to start
 
-Start with the Matchup of the Day, check the [trends](/college-football/trends/), and get the [best price](/college-football/odds/). New to first quarter and first half bets? The [College Football First Quarter & First Half Betting Guide](/college-football/betting-guide/) walks through the spread, the total and the moneyline, with examples.
+Start with the [streaks](/college-football/streaks/) and the [Top Moves](/college-football/odds/), check the [trends](/college-football/trends/), and get the [best price](/college-football/odds/). New to first quarter and first half bets? The [College Football First Quarter & First Half Betting Guide](/college-football/betting-guide/) walks through the spread, the total and the moneyline, with examples.
 
 ## More College Football first quarter and first half betting
 

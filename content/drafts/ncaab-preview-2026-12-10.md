@@ -7,7 +7,6 @@ written: 2026-12-10T13:09Z
 model: claude-opus-5-5
 check: []
 lead: ncaab:401924269
-motd: ncaab:401918459
 stat_of_night: {"sport": "ncaab", "number": "83%", "line": "UMES lost the 1H · 10-2", "text": "Maryland Eastern Shore has lost the first half 83% (10-2) this season and visits Virginia Tech as a 20.5-point first-half underdog."}
 league_trend: {"sport": "ncaab", "number": "62%", "line": "Fade teams off a blowout · Game ML · 464-283", "text": "Fading teams off a blowout on the game moneyline is 62% (464-283); it fits Iowa State at Iowa, Bryant at Fordham and 9 more.", "id": "off_loss3:game:ml:fade"}
 ---
@@ -16,7 +15,7 @@ league_trend: {"sport": "ncaab", "number": "62%", "line": "Fade teams off a blow
 
 Long Beach State has gone Over the first-half total 80% (8-2). Tonight it walks into Illinois State with a first-half total of 66.5.
 
-There are 15 games on the slate. William & Mary at Delaware is the Matchup of the Day. Southern Miss and SE Louisiana bring some of the loudest first-half numbers on the board.
+There are 15 games on the slate. William & Mary at Delaware is the one to watch. Southern Miss and SE Louisiana bring some of the loudest first-half numbers on the board.
 
 ### Bryant at Fordham · 7:00 PM ET
 
@@ -42,7 +41,7 @@ Virginia Tech has gone Under the first-half total 60% (6-4). Its first halves ha
 
 Both teams bring slow first halves into a game with a huge spread.
 
-### William & Mary at Delaware · 7:00 PM ET · Matchup of the Day
+### William & Mary at Delaware · 7:00 PM ET
 
 William & Mary has won the first half 64% (7-4). Its first halves have gone Over 3 straight. The small underdog and home underdog Over trends both fit, with William & Mary a small first-half favorite at -1.5, up from -0.5 at the open.
 
