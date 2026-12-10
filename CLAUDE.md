@@ -82,6 +82,16 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   Over), then every one: Boat Race / Getting Run, the Over / Under Trifecta (1Q, 1H and the game); two-segment
   chains (NHL 1P, MLB F5, NCAAB 1H) have only "1P Over-Game Over". Show: All Games (Wire to Wire) · Teams · Leaders
   (top 5 per combo, then the team that does it least).
+- RTYB 101 (Chris, Dec 10; scripts/rtyb101.py, scripts/rtyb101_client.js in assets/access.js, template.html .r101-*):
+  the site's learning mark. A teal pill (--learn tokens: teal is for learning only, never a selling button or a
+  result) with the logo's stopwatch in a graduation cap, "RTYB 101" + "How this page works" (+ NEW until opened),
+  sits beside the page title (wraps under it on phones) and opens a window (phones: a bottom sheet): "RTYB 101"
+  + the title, up to 6 steps, up to 4 tips (each optionally for some sports), Got it, and "Read the full guide"
+  (opens the page's About block). Words: content/rtyb101.json, written in admin's RTYB 101 tab (worker
+  /rtyb101/save): each page's draft plus `live`; the build writes assets/rtyb101.json; the site shows live only
+  (?rtyb101=draft previews the draft). {sport} / {seg} / {line} fill in per sport. Pages: hub, odds, matchups,
+  picks, trends, streaks, due, stats, splits, days, combos, teams, team, matchup, conferences (index pages use
+  their section's). Next: the RTYB 101 mark on Betting Guides and the About page's how-to section.
 - Cards | List (Chris, Dec 9; scripts/listview_client.js, part of assets/access.js; template.html .lv-*): on a
   sport's own Picks, Streaks and Trends pages only (never Home, the arenas, the index or conference pages), every
   card grid (.tr-cards, .sl-cards with .ixs-card, Matchup Trends' .mt-grid) gets a Cards | List switch at the

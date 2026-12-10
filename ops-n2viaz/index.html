@@ -264,6 +264,32 @@
   /* Definitions tab (content/definitions.json, scripts/definitions.py) */
   .df-filters { display: flex; gap: 8px; flex-wrap: wrap; margin: -4px 0 14px; }
   .df-filters input { flex: 1 1 220px; width: auto; font-family: inherit; }
+  /* RTYB 101 tab (Chris, Dec 10; content/rtyb101.json, worker /rtyb101/save) */
+  #r101View { --learn: #0F766E; }   /* the light admin: the darker teal, so text on white reads */
+  .r1-cols { grid-template-columns: 240px minmax(0, 1fr); }
+  .r1-list { display: flex; flex-direction: column; gap: 4px; border-right: 1px solid var(--border-soft); padding-right: 10px; }
+  .r1-list button { display: flex; justify-content: space-between; align-items: center; background: none; border: 0; color: var(--text); text-align: left; padding: 8px 10px; border-radius: 8px; font-weight: 600; }
+  .r1-list button[aria-pressed="true"] { background: var(--panel-3); }
+  .r1-tag { font-size: 0.7rem; font-weight: 700; letter-spacing: .05em; }
+  .r1-tag.live { color: var(--learn); } .r1-tag.draft { color: #F5C542; } .r1-tag.off { color: var(--text-muted); }
+  .r1-sec { border: 1px solid var(--border-soft); border-radius: 10px; padding: 12px 14px; margin-top: 14px; }
+  .r1-sec h3 { margin: 0 0 8px; font-size: 0.78rem; letter-spacing: .06em; color: var(--learn); }
+  .r1-sec.tips h3 { color: #F5C542; }
+  .r1-row { display: grid; grid-template-columns: 28px 220px minmax(0, 1fr) auto; gap: 8px; align-items: center; margin-bottom: 8px; }
+  .r1-tip { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: start; margin-bottom: 10px; }
+  .r1-n { width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--learn); color: var(--learn); display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.8rem; }
+  .r1-btns { display: flex; gap: 4px; } .r1-btns button { padding: 6px 9px; background: var(--panel-3); border: 1px solid var(--border); color: var(--text); }
+  .r1-add { background: none; border: 1.5px dashed var(--learn); color: var(--learn); padding: 7px 12px; }
+  .r1-sec.tips .r1-add { border-color: #F5C542; color: #F5C542; }
+  .r1-sports { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 6px; font-size: 0.8rem; color: var(--text-muted); text-transform: none; letter-spacing: 0; }
+  .r1-sports label { text-transform: none; letter-spacing: 0; display: inline-flex; gap: 4px; align-items: center; }
+  .r1-bar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 16px; }
+  .r1-bar .publish { background: var(--learn); color: #FFFFFF; }
+  .r1-prev { margin-top: 16px; border: 1.5px solid var(--learn); border-radius: 14px; padding: 16px 18px; max-width: 560px; }
+  .r1-prev h4 { margin: 0 0 10px; font-size: 1.05rem; } .r1-prev h4 b { color: var(--learn); }
+  .r1-prev ol { margin: 0; padding-left: 20px; } .r1-prev li { margin-bottom: 6px; } .r1-prev .sx { color: var(--text-muted); }
+  .r1-prev .tp { margin-top: 10px; color: var(--text-muted); font-size: 0.88rem; }
+  @media (max-width: 900px) { .r1-list { border-right: 0; padding-right: 0; } .r1-row { grid-template-columns: 28px minmax(0, 1fr); } .r1-row .r1-btns { grid-column: 2; } }
   .df-cols { grid-template-columns: 320px minmax(0, 1fr); }
   .df-list { max-height: 72vh; overflow-y: auto; border-right: 1px solid var(--border-soft); padding-right: 10px; }
   .df-row { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; background: none; border: 0; border-radius: 8px; padding: 8px 10px; color: var(--text); font-weight: 400; text-transform: none; letter-spacing: 0; }
@@ -304,6 +330,7 @@
       <button type="button" data-view="drafts" aria-pressed="false">Preview</button>
       <button type="button" data-view="books" aria-pressed="false">Books</button>
       <button type="button" data-view="defs" aria-pressed="false">Definitions</button>
+      <button type="button" data-view="r101" aria-pressed="false">RTYB 101</button>
       <button type="button" data-view="site" aria-pressed="false">Site settings</button>
       <button type="button" data-view="tools" aria-pressed="false" hidden>Odds &amp; results</button><!-- Dec 4 (Chris): hidden; the odds feeds fill everything now -->
     </div>
@@ -345,6 +372,12 @@
         <div class="actions"><button class="save" id="siteReload" type="button">Reload</button><button class="publish" id="siteSave" type="button">Save</button></div>
         <p class="status" id="siteStatus"></p>
       </div>
+    </div>
+
+    <div id="r101View" hidden>
+      <div class="pv-top"><h2>RTYB 101</h2><span class="pv-topb"><button class="save" id="r1Reload" type="button">Reload</button></span></div>
+      <p class="sub" style="margin-top:0">The teal RTYB 101 pill next to a page's title opens these steps. Save draft keeps your changes; Publish puts them on the site (live after the next rebuild, about 10 minutes). {sport}, {seg} and {line} fill in per sport (NBA, 1st Quarter, spread).</p>
+      <div class="card"><div class="pv-cols r1-cols"><div class="r1-list" id="r1List"><p class="empty">Loading&hellip;</p></div><div id="r1Edit"><p class="empty">Pick a page.</p></div></div></div>
     </div>
 
     <div id="defsView" hidden>
@@ -2509,6 +2542,102 @@
     callWorker('/books/save', readBooks(), document.getElementById('booksStatus'), document.getElementById('booksSave'), 'Saving',
       'Saved. The site rebuilds with it on the next refresh, within about 10 minutes.').catch(function() {});
   });
+  // ---- RTYB 101 (Chris, Dec 10; content/rtyb101.json, scripts/rtyb101.py, worker /rtyb101/save) ----
+  var r1Loaded = false, r1Doc = { pages: {} }, r1Key = 'streaks';
+  var R1_PAGES = [['hub', 'Sport home', 'nba/'], ['odds', 'Odds', 'nba/odds/'], ['matchups', 'Matchups', 'nba/matchups/'], ['picks', 'Picks', 'nba/picks/'],
+    ['trends', 'Trends', 'nba/trends/'], ['streaks', 'Streaks', 'nba/streaks/'], ['due', 'Due Factor', 'nba/due-factor/'], ['stats', 'Stats: Overview', 'nba/stats/'],
+    ['splits', 'Stats: Splits', 'nba/stats/splits/'], ['days', 'Stats: Day of Week', 'nba/stats/day-of-week/'], ['combos', 'Stats: Combos', 'nba/stats/combos/'],
+    ['teams', 'Teams index', 'nba/teams/'], ['team', 'Team pages', 'nba/teams/bos/'], ['matchup', 'Matchup pages', 'nba/matchups/bucks-vs-celtics/'],
+    ['conferences', 'Conference pages', 'college-basketball/conferences/sec/']];
+  var R1_SPORTS = [['nba', 'NBA'], ['nhl', 'NHL'], ['nfl', 'NFL'], ['ncaab', 'NCAAB'], ['ncaaf', 'NCAAF'], ['mlb', 'MLB'], ['wnba', 'WNBA'], ['ncaabase', 'College Baseball']];
+  function r1Esc(x) { return String(x == null ? '' : x).replace(/[&<>"]/g, function(c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function r1Page(key) {
+    var p = r1Doc.pages[key];
+    if (!p) p = r1Doc.pages[key] = { show: true, new: true, title: '', steps: [], tips: [], live: null };
+    p.steps = p.steps || []; p.tips = p.tips || [];
+    return p;
+  }
+  function r1Strip(p) { return JSON.stringify({ show: p.show !== false, new: p.new !== false, title: p.title || '', steps: p.steps || [], tips: p.tips || [] }); }
+  function r1State(p) {
+    if (!p || !p.live || p.live.show === false) return p && p.live ? ['off', 'OFF'] : ['draft', 'DRAFT'];
+    return r1Strip(p) === r1Strip(p.live) ? ['live', 'LIVE'] : ['draft', 'EDITED'];
+  }
+  function r1Load() {
+    fetchJson('../content/rtyb101.json?' + Date.now(), { pages: {} }).then(function(d) { r1Doc = d && d.pages ? d : { pages: {} }; r1List(); r1Edit(r1Key); });
+  }
+  function r1List() {
+    document.getElementById('r1List').innerHTML = R1_PAGES.map(function(x) {
+      var st = r1State(r1Doc.pages[x[0]]);
+      return '<button type="button" data-r1="' + x[0] + '" aria-pressed="' + (x[0] === r1Key) + '">' + r1Esc(x[1]) + '<span class="r1-tag ' + st[0] + '">' + st[1] + '</span></button>';
+    }).join('');
+    document.querySelectorAll('#r1List [data-r1]').forEach(function(b) { b.onclick = function() { r1Key = b.getAttribute('data-r1'); r1List(); r1Edit(r1Key); }; });
+  }
+  function r1Edit(key) {
+    var p = r1Page(key), meta = R1_PAGES.filter(function(x) { return x[0] === key; })[0];
+    var steps = p.steps.map(function(s, i) {
+      return '<div class="r1-row"><span class="r1-n">' + (i + 1) + '</span><input type="text" data-st="' + i + '" data-f="title" maxlength="80" placeholder="Step title" value="' + r1Esc(s.title) + '">' +
+        '<input type="text" data-st="' + i + '" data-f="text" maxlength="240" placeholder="One line" value="' + r1Esc(s.text) + '">' +
+        '<span class="r1-btns"><button type="button" data-mv="' + i + '" data-d="-1" aria-label="Move up">&uarr;</button><button type="button" data-mv="' + i + '" data-d="1" aria-label="Move down">&darr;</button><button type="button" data-rm="' + i + '" aria-label="Remove step">&times;</button></span></div>';
+    }).join('');
+    var tips = p.tips.map(function(t, i) {
+      var sp = t.sports || [];
+      return '<div class="r1-tip"><div><input type="text" data-tp="' + i + '" maxlength="240" placeholder="A tip" value="' + r1Esc(t.text) + '">' +
+        '<div class="r1-sports">Only on: ' + R1_SPORTS.map(function(x) { return '<label><input type="checkbox" data-tps="' + i + '" value="' + x[0] + '"' + (sp.indexOf(x[0]) !== -1 ? ' checked' : '') + '> ' + x[1] + '</label>'; }).join('') + ' <span>(none ticked: every sport)</span></div></div>' +
+        '<span class="r1-btns"><button type="button" data-trm="' + i + '" aria-label="Remove tip">&times;</button></span></div>';
+    }).join('');
+    var ed = document.getElementById('r1Edit');
+    ed.innerHTML = '<div class="row" style="justify-content:space-between"><h3 style="margin:0">' + r1Esc(meta[1]) + '</h3>' +
+      '<span class="row"><label><input type="checkbox" id="r1Show"' + (p.show !== false ? ' checked' : '') + '> Show the pill</label><label><input type="checkbox" id="r1New"' + (p.new !== false ? ' checked' : '') + '> NEW tag</label></span></div>' +
+      '<div style="margin-top:12px"><label for="r1Title">Window title (after RTYB 101)</label><input type="text" id="r1Title" maxlength="80" value="' + r1Esc(p.title) + '"></div>' +
+      '<div class="r1-sec"><h3>STEPS (UP TO 6)</h3>' + (steps || '<p class="empty">No steps yet.</p>') + (p.steps.length < 6 ? '<button type="button" class="r1-add" id="r1AddStep">+ Add step</button>' : '') + '</div>' +
+      '<div class="r1-sec tips"><h3>TIPS AND HINTS (OPTIONAL, UP TO 4)</h3>' + (tips || '<p class="empty">No tips.</p>') + (p.tips.length < 4 ? '<button type="button" class="r1-add" id="r1AddTip">+ Add tip</button>' : '') + '</div>' +
+      '<div class="r1-bar"><a href="../' + meta[2] + '?rtyb101=draft" target="_blank" rel="noopener">Preview on the site</a><span style="flex:1"></span>' +
+      '<button type="button" class="save" id="r1Save">Save draft</button><button type="button" class="publish" id="r1Pub">Publish</button></div>' +
+      '<p class="status" id="r1Status">' + (p.published ? 'Published ' + r1Esc(p.published) : 'Not published yet') + (p.saved ? ' · draft saved ' + r1Esc(p.saved) : '') + '</p>' +
+      '<div class="r1-prev" id="r1Prev"></div>';
+    function prev() {
+      var html = '<h4><b>RTYB 101</b> ' + r1Esc((p.title || '').replace(/\{sport\}/g, 'NBA')) + '</h4><ol>' + p.steps.map(function(s) {
+        return '<li><b>' + r1Esc(s.title) + '</b><div class="sx">' + r1Esc((s.text || '').replace(/\{sport\}/g, 'NBA').replace(/\{seg\}/g, '1st Quarter').replace(/\{line\}/g, 'spread')) + '</div></li>';
+      }).join('') + '</ol>' + (p.tips.length ? '<div class="tp">Tips: ' + p.tips.map(function(t) { return r1Esc(t.text); }).join(' · ') + '</div>' : '');
+      document.getElementById('r1Prev').innerHTML = html;
+    }
+    prev();
+    function changed() { prev(); r1List(); }
+    document.getElementById('r1Show').onchange = function(e) { p.show = e.target.checked; changed(); };
+    document.getElementById('r1New').onchange = function(e) { p.new = e.target.checked; changed(); };
+    document.getElementById('r1Title').oninput = function(e) { p.title = e.target.value; changed(); };
+    ed.querySelectorAll('[data-st]').forEach(function(inp) { inp.oninput = function() { p.steps[+inp.getAttribute('data-st')][inp.getAttribute('data-f')] = inp.value; changed(); }; });
+    ed.querySelectorAll('[data-tp]').forEach(function(inp) { inp.oninput = function() { p.tips[+inp.getAttribute('data-tp')].text = inp.value; changed(); }; });
+    ed.querySelectorAll('[data-tps]').forEach(function(cb) { cb.onchange = function() {
+      var t = p.tips[+cb.getAttribute('data-tps')], v = cb.value;
+      t.sports = (t.sports || []).filter(function(x) { return x !== v; }).concat(cb.checked ? [v] : []); changed();
+    }; });
+    ed.querySelectorAll('[data-mv]').forEach(function(b) { b.onclick = function() {
+      var i = +b.getAttribute('data-mv'), j = i + +b.getAttribute('data-d');
+      if (j < 0 || j >= p.steps.length) return;
+      var t = p.steps[i]; p.steps[i] = p.steps[j]; p.steps[j] = t; r1Edit(key); r1List();
+    }; });
+    ed.querySelectorAll('[data-rm]').forEach(function(b) { b.onclick = function() { p.steps.splice(+b.getAttribute('data-rm'), 1); r1Edit(key); r1List(); }; });
+    ed.querySelectorAll('[data-trm]').forEach(function(b) { b.onclick = function() { p.tips.splice(+b.getAttribute('data-trm'), 1); r1Edit(key); r1List(); }; });
+    var as = document.getElementById('r1AddStep'); if (as) as.onclick = function() { p.steps.push({ title: '', text: '' }); r1Edit(key); };
+    var at = document.getElementById('r1AddTip'); if (at) at.onclick = function() { p.tips.push({ text: '', sports: [] }); r1Edit(key); };
+    function send(publish, btn) {
+      var page = JSON.parse(r1Strip(p));
+      var stEl = document.getElementById('r1Status');
+      callWorker('/rtyb101/save', { key: key, page: page, publish: publish }, stEl, btn, publish ? 'Publishing' : 'Saving',
+        publish ? 'Published. It shows on the site after the next rebuild (about 10 minutes).' : 'Draft saved. Preview it on the site after the next rebuild.').then(function(res) {
+        if (!res || !res.ok) return;
+        var now = new Date().toISOString().slice(0, 16) + 'Z';
+        p.saved = now;
+        if (publish) { p.live = page; p.published = now; }
+        r1List();
+      }).catch(function() {});
+    }
+    document.getElementById('r1Save').onclick = function() { send(false, this); };
+    document.getElementById('r1Pub').onclick = function() { send(true, this); };
+  }
+  document.getElementById('r1Reload').onclick = function() { r1Load(); };
+
   // ---- Definitions (content/definitions.json; the build's assets/definitions_meta.json) ----
   var DF = { doc: null, meta: {}, cats: [], sports: [], max: 200, cat: 'labels', id: null, form: null, dirty: false };
   var DF_ST = { needs: ['needs', 'Needs definition'], draft: ['ddraft', 'Draft'], live: ['live', 'Live'] };
@@ -2945,17 +3074,19 @@
     document.getElementById('toolsView').hidden = v !== 'tools';
     document.getElementById('draftsView').hidden = v !== 'drafts';
     document.getElementById('defsView').hidden = v !== 'defs';
+    document.getElementById('r101View').hidden = v !== 'r101';
     document.querySelector('.wrap').classList.toggle('wide', v === 'drafts' || v === 'defs');
     document.getElementById('siteView').hidden = v !== 'site';
     document.getElementById('booksView').hidden = v !== 'books';
     document.getElementById('membersView').hidden = v !== 'members';
     if (v === 'members' && !mbLoaded) { mbLoaded = true; mbLoad(); }
     if (v === 'tools' && !toolsLoaded) { toolsLoaded = true; loadAll(); loadSports(); }   // Dec 4: the hidden tab's big files load only when it opens
-    document.querySelector('.wrap').classList.toggle('wide', v === 'drafts' || v === 'defs' || v === 'books');
+    document.querySelector('.wrap').classList.toggle('wide', v === 'drafts' || v === 'defs' || v === 'books' || v === 'r101');
     if (v === 'books' && !booksLoaded) { booksLoaded = true; loadBooks(); }
     if (v === 'drafts' && !draftsLoaded) { draftsLoaded = true; loadDrafts(); }
     if (v === 'site' && !siteLoaded) { siteLoaded = true; loadSite(); }
     if (v === 'defs' && !dfLoaded) { dfLoaded = true; dfLoad(); }
+    if (v === 'r101' && !r1Loaded) { r1Loaded = true; r1Load(); }
   });
 
   function showGate(msg) {

@@ -62,6 +62,9 @@
  *                         data_admin/books.json (the admin's Books tab); the next refresh rebuilds
  *   /definitions/save   body: {entries: {id: {name, category, sports, short, long, status, show_last}}}
  *                        -- merges into content/definitions.json (the admin's Definitions tab)
+ *   /rtyb101/get        body: {} -- content/rtyb101.json (RTYB 101, the how-to pill's words; the How to use tab)
+ *   /rtyb101/save       body: {key, page: {show, new, title, steps: [{title, text}], tips: [{text, sports}]}, publish}
+ *                        -- saves that page's draft; publish: true also copies it to `live`, the copy the site shows
  *   /definitions/draft  body: {items: [{id, name, category, sports, calc, short}]} (up to 25) -- asks Claude
  *                        for a short (max 200 characters) and long definition each; writes nothing
  *
@@ -229,6 +232,38 @@ function validateDefinitions(body) {
     if (!Array.isArray(e.sports || []) || (e.sports || []).some((x) => !/^[a-z]{2,6}$/.test(x))) return `${id}: bad sports list`;
   }
   return null;
+}
+
+const RTYB101 = "content/rtyb101.json";
+const R101_PAGES = ["hub", "odds", "matchups", "picks", "trends", "streaks", "due", "stats", "splits", "days", "combos", "teams", "team", "matchup", "conferences"];
+const R101_SPORTS = ["nba", "nhl", "nfl", "ncaab", "ncaaf", "mlb", "wnba", "ncaabase"];
+
+// RTYB 101 (Chris, Dec 10): one page's how-to, cut to the limits scripts/rtyb101.py uses
+function cleanR101(p) {
+  const txt = (x, n) => String(x == null ? "" : x).replace(/[\u2012-\u2015\u2212]/g, "-").trim().slice(0, n);
+  if (!p || typeof p !== "object") return null;
+  const steps = (Array.isArray(p.steps) ? p.steps : []).slice(0, 6)
+    .map((x) => ({ title: txt(x && x.title, 80), text: txt(x && x.text, 240) })).filter((x) => x.title || x.text);
+  const tips = (Array.isArray(p.tips) ? p.tips : []).slice(0, 4)
+    .map((x) => ({ text: txt(x && x.text, 240), sports: (Array.isArray(x && x.sports) ? x.sports : []).filter((k) => R101_SPORTS.includes(k)) }))
+    .filter((x) => x.text);
+  return { show: p.show !== false, new: p.new !== false, title: txt(p.title, 80), steps, tips };
+}
+
+async function saveRtyb101(env, body) {
+  if (!body || !R101_PAGES.includes(body.key)) return { ok: false, status: 400, detail: "unknown page" };
+  const page = cleanR101(body.page);
+  if (!page) return { ok: false, status: 400, detail: "page is missing" };
+  const cur = await getFile(env, RTYB101);
+  let doc = { pages: {} };
+  if (cur.ok) { try { doc = JSON.parse(cur.text); } catch { return { ok: false, status: 500, detail: "rtyb101.json isn't valid JSON" }; } }
+  doc.pages = doc.pages || {};
+  const prev = doc.pages[body.key] || {};
+  const next = { label: prev.label || body.key, ...page, live: prev.live || null };
+  next.saved = new Date().toISOString().slice(0, 16) + "Z";
+  if (body.publish) { next.live = { ...page }; next.published = next.saved; }
+  doc.pages[body.key] = next;
+  return putText(env, RTYB101, `RTYB 101: ${body.key} ${body.publish ? "published" : "draft"} (admin)`, JSON.stringify(doc, null, 1) + "\n");
 }
 
 async function saveDefinitions(env, body) {
@@ -1598,6 +1633,15 @@ export default {
         const err = validateContent(body);
         if (err) return json({ ok: false, error: err }, 400);
         result = await publishContent(env, body);
+        break;
+      }
+      case "/rtyb101/get": {
+        const got = await getFile(env, RTYB101);
+        if (!got.ok) return json({ ok: true, doc: { pages: {} } });
+        try { return json({ ok: true, doc: JSON.parse(got.text) }); } catch { return json({ ok: false, error: "rtyb101.json isn't valid JSON" }, 500); }
+      }
+      case "/rtyb101/save": {
+        result = await saveRtyb101(env, body);
         break;
       }
       case "/definitions/save": {
