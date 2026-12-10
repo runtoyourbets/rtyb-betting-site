@@ -317,7 +317,7 @@ def rooted(href):
 
 # the social accounts under the footer's logo (sports.SOCIALS; Chris, Dec 9): icon and name
 SOCIAL_ICONS = {
-    'Telegram': '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.4 4.3 2.9 11.4c-1 .4-1 1.6 0 1.9l4.7 1.5 1.8 5.6c.2.7 1.1.9 1.6.4l2.6-2.5 4.9 3.6c.6.4 1.4.1 1.6-.6l3.2-15.2c.2-.9-.7-1.6-1.9-1.8ZM9.9 14.6l-.4 3.7-1.4-4.4 9.6-6.2-7.8 6.9Z"/></svg>',
+    'Telegram': '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M21.4 4.3 2.9 11.4c-1 .4-1 1.6 0 1.9l4.7 1.5 1.8 5.6c.2.7 1.1.9 1.6.4l2.6-2.5 4.9 3.6c.6.4 1.4.1 1.6-.6l3.2-15.2c.2-.9-.7-1.6-1.9-1.8ZM9.9 14.6l-.4 3.7-1.4-4.4 9.6-6.2-7.8 6.9Z"/></svg>',
 }
 
 
