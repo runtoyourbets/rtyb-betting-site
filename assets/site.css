@@ -3256,6 +3256,46 @@
     .bn-dcard .bn-team { gap: 6px; }   /* the logo, the code beside it */
     .bn-time { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
   }
+  /* Line Check: Top Moves (Chris, Dec 10; sport.js topMoves): beside the Big Numbers on the Odds page,
+     one row of small cards, the same pill for both; phones: under the Big Numbers, 2 at a time */
+  .tm-h { display: none; }
+  .tm-col { margin-top: 16px; }
+  .tm-head { display: flex; align-items: center; gap: 8px; min-height: 36px; margin-bottom: 10px; }
+  .tm-ic { color: var(--accent-purple-text); flex: none; }
+  .tm-title { margin: 0; font-family: var(--ff-display); font-weight: var(--fw-title); font-size: var(--fs-section); text-transform: uppercase; letter-spacing: .3px; color: var(--text); }
+  .tm-pg { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; }
+  .tm-count { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
+  .tm-btn { width: 36px; height: 36px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--cell); color: var(--text); font-family: var(--ff-body); font-size: var(--fs-team); cursor: pointer; }
+  .tm-btn:disabled { color: var(--text-muted); opacity: .5; cursor: default; }
+  .tm-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .tm-cards > .st-card { margin: 0; }
+  .tm-card { display: grid; justify-items: center; align-content: center; align-self: stretch; gap: 6px; padding: 10px 8px; text-align: center; min-width: 0; }
+  .tm-who { display: inline-flex; align-items: center; gap: 5px; font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); color: var(--text); white-space: nowrap; }
+  .tm-mv { display: inline-flex; align-items: center; gap: 4px; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); white-space: nowrap; }
+  .tm-from { color: var(--text-muted); }
+  .tm-to { color: var(--text); }
+  .tm-ar { color: var(--text-muted); flex: none; }
+  .tm-ar.tm-over { color: var(--heat-3); }
+  .tm-ar.tm-under { color: var(--accent-purple-text); }
+  @media (max-width: 640px) { .tm-btn { width: 44px; height: 44px; } .tm-head { flex-wrap: wrap; } .tm-pg { width: 100%; justify-content: flex-end; } }
+  @media (min-width: 900px) {
+    .tm-split.tm-on { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: stretch; }
+    .tm-split.tm-on .tm-col { display: flex; flex-direction: column; }
+    .tm-split.tm-on .tm-cards { flex: 1; }
+    .tm-split.tm-on .tm-h { display: flex; align-items: center; min-height: 36px; margin: 0 0 10px; font-family: var(--ff-display); font-weight: var(--fw-title); font-size: var(--fs-section); text-transform: uppercase; letter-spacing: .3px; color: var(--text); }
+    .bn-odds-top:has([data-pane]:not([hidden]) > .tm-split.tm-on) > .fr-head h2 { display: none; }
+    .tm-split.tm-on .bn-dcards { display: flex; gap: 8px; }
+    .tm-split.tm-on .bn-dcard { flex: 1 1 0; min-width: 0; padding: 10px 8px; gap: 6px; }
+    .tm-split.tm-on .bn-dcard .tlogo, .tm-split.tm-on .bn-dcard .team-badge { width: 18px !important; height: 18px !important; }
+    .tm-split.tm-on .bn-dcard .bn-teams { gap: 4px; font-size: var(--fs-price); }
+    .tm-split.tm-on .bn-dcard .bn-team { gap: 3px; }
+    .tm-split.tm-on .bn-dcard .bn-book { display: none; }   /* the small card: the odds cell only (its book in the table below) */
+    .tm-split.tm-on .bn-dcard .bn-time { display: none; }
+    .tm-split.tm-on:has(.bn-dcard:nth-child(5)) { grid-template-columns: minmax(0, 5fr) minmax(0, 4fr); }   /* NHL's 5 cards */
+    .tm-split.tm-on:has(.bn-dcard:nth-child(5)) .bn-at { display: none; }
+    .tm-split.tm-on .tm-col { margin-top: 0; }
+    .tm-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
   /* Hottest Trends: % (record) · units, then the league average */
   .ht-card .ht-rec { margin: 0; color: var(--text); }
   .ht-avg { margin: 2px 0 8px; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }

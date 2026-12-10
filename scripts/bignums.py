@@ -306,10 +306,23 @@ def row_html(sport, r, k, today, root, odds_page=False):
             f'{odds_html(sport, r, root)}</div>')
 
 
+# the Odds page's small cards beside Top Moves (Chris, Dec 10): short labels
+SHORT = {'Largest Spread': 'Largest ATS', 'Heaviest Favorite': 'Heaviest Fav', 'Highest Total': 'Highest O/U',
+         'Highest Team Total': 'Highest TT', 'Heaviest Over 1.5': 'Heaviest O1.5', 'Heaviest 3-Way Favorite': 'Heaviest 3-Way',
+         'Shortest Tie Price': 'Shortest Tie', 'Heaviest TT Over 0.5': 'Heaviest TT O0.5'}
+
+
+def short_label(sport, r):
+    if r.get('key') == 'ats' and sport.key in ('mlb', 'ncaabase'):
+        return 'Largest RL'
+    return SHORT.get(r['long'], r['long'])
+
+
 def card_html(sport, r, k, today, root, odds_page=False):
     """A desktop card (Odds pages, home, hubs): the long label, large logos, the book
-    and the odds cell, the time."""
-    return (f'<div class="st-card bn-dcard"><span class="bn-label">{esc(r["long"])}</span>'
+    and the odds cell, the time. The Odds page (odds_page): the short label."""
+    lab = short_label(sport, r) if odds_page else r["long"]
+    return (f'<div class="st-card bn-dcard"><span class="bn-label">{esc(lab)}</span>'
             f'{teams_html(sport, r, root, big=True)}{odds_html(sport, r, root)}'
             f'<span class="bn-time">{esc(when(sport, r["game"], today, odds_page))}</span></div>')
 
@@ -334,6 +347,9 @@ def seg_panes(sport, games, today, root, odds_page=False, on_odds=False):
         if odds_page:
             inner = (f'<div class="bn-rows">{inner}</div>'
                      f'<div class="bn-dcards">{"".join(card_html(sport, r, k, today, root, on_odds) for r in rows)}</div>')
+            if on_odds:   # Line Check: Top Moves beside the Big Numbers, one pill for both (Chris, Dec 10; sport.js topMoves)
+                inner = (f'<div class="tm-split"><div class="tm-bn"><p class="tm-h" aria-hidden="true">The Big Numbers</p>{inner}</div>'
+                         f'<div class="tm-col" data-tm-seg="{k}" hidden></div></div>')
         panes += f'<div data-pane="{k}"{"" if i == 0 else " hidden"}>{inner}</div>'
     toggle = front.pills(f'{sport.label} segment', [(k, front.seg_name(sport, k)) for k, _, _, _ in segs], segs[0][0]) if len(segs) > 1 else ''
     return toggle + panes, segs

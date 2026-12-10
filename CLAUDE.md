@@ -75,6 +75,16 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   (phones: a sheet): open, now, the move, "Moves like this" from data_feed/linecheck_records.json
   (30+ bets, units hidden for guests). Glossary: Line Check (term:line-check). Next: Picks unit sizes,
   Matchups / Odds arrows, then Edge Plays after the 3-season backtest.
+- Line Check: Top Moves (Chris, Dec 10; sport.js topMoves, bignums.seg_panes .tm-split, template.html .tm-*): on every
+  Odds page, one row beside the Big Numbers (desktop: Big Numbers' 4 small cards with short labels, bignums.SHORT:
+  Largest ATS · Heaviest Fav · Highest O/U · Highest TT; then 4 move cards, arrows, "1-4 of 10"); phones: under the Big
+  Numbers, 2 at a time. The Big Numbers pill drives both. From {slug}/linecheck.json (linecheck.sport_file adds
+  as / hs / st / day / nb): the biggest move per game since the open, games still to start only (gone at the start,
+  the next slides up), today's games then the next day's (football: the week's), 10 at most, ranked by size
+  (points x2 for spreads and totals, no-vig % / 2 for moneylines and price-only moves), the earlier start on a tie;
+  no move, no card; none, no Top Moves. A card: segment + ATS / PL / RL / ML / O/U, the team the line moved
+  toward (totals: both codes, warm up arrow Over, purple down arrow Under), open -> now. Next: Home (top 5 across
+  sports, ranked against each market's usual move) and the sport hubs (top 5).
 - Combos (Chris, Dec 10; sport.js renderCombos): every Teams table sorts (the headers on a computer, Sort by on
   phones; a column high to low, again low to high), GP first. Pairings: Won-Over · Won-Under · Lost-Over ·
   Lost-Under (+ Tied-Over / Tied-Under on a segment that can tie; phones W-O, W-U...; spread sports: Won = covered).

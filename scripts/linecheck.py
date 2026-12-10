@@ -195,7 +195,8 @@ def sport_file(sp, now_utc, recs, root=ROOT):
             mv = game_moves(og, sp['key'], recs)
             if mv:
                 games[str(g['id'])] = {'a': codes.get(g['away']) or g['away'].upper()[:4], 'h': codes.get(g['home']) or g['home'].upper()[:4],
-                                       'm': mv}
+                                       'as': g['away'], 'hs': g['home'], 'st': g.get('start'), 'day': d, 'nb': g.get('nb'),
+                                       'm': mv}   # as / hs / st / day / nb: Top Moves (Chris, Dec 10; sport.js topMoves)
     return {'generated': now_utc.strftime('%Y-%m-%dT%H:%MZ'), 'sport': sp['key'], 'games': games}
 
 
