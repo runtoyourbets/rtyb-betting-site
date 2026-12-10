@@ -74,6 +74,14 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   (phones: a sheet): open, now, the move, "Moves like this" from data_feed/linecheck_records.json
   (30+ bets, units hidden for guests). Glossary: Line Check (term:line-check). Next: Picks unit sizes,
   Matchups / Odds arrows, then Edge Plays after the 3-season backtest.
+- Cards | List (Chris, Dec 9; scripts/listview_client.js, part of assets/access.js; template.html .lv-*): every
+  grid of Picks, Trends or Streaks cards (.tr-cards with .tr-card / .pk-card, .sl-cards with .ixs-card) gets a
+  Cards | List switch at the right of its section header (index pages: the page head; a sport's Picks: its filters),
+  every page and sport. One site-wide choice in localStorage rtyb-view, Cards by default. List draws the same cards
+  as rows (locks, Line Check and links unchanged): trends show the first game and "+N more" (click opens the rest),
+  picks the game, the pick and its first reason, streaks the team, the run and the next game; a locked card is a
+  row with its button (free purple / Premium gold edge). The sport chip shows only where a grid mixes sports
+  (pick cards carry data-sp). All pills stay as they are.
 - Guests (Chris, Dec 9; config/access.json): Matchups and Odds open today and the last 2 days (football:
   this week and last); an older day shows a "See past matchups / odds free" card under the date bar
   (sport.js guestPastLocked / lockPast). The 2nd Half is free-account everywhere but Odds (actions

@@ -333,7 +333,7 @@ def card(sport, p, root, lead=None, hidden=False):
                    f'{stat_block(sport, p, body_lead)}')
     badges = (f'<div class="pk-nar" aria-label="Narratives">{nar}</div>' if lead == 'Stacked'
               else f'<div class="pk-nar pk-nar-lock" aria-label="Narratives">{nar}</div>')
-    return (f'<div class="st-card pk-card"{" hidden" if hidden else ""} data-pk-id="{pid}" data-seg="{esc(p.get("seg") or "")}" data-mk="{esc(p.get("mkt") or "")}">'
+    return (f'<div class="st-card pk-card"{" hidden" if hidden else ""} data-pk-id="{pid}" data-sp="{esc(getattr(sport, "label", "") or "")}" data-seg="{esc(p.get("seg") or "")}" data-mk="{esc(p.get("mkt") or "")}">'
             f'<div class="pk-top"><span class="pk-game">{team("away")}<span class="pk-at">@</span>{team("home")}</span>'
             f'<span class="pk-time">{esc(when(p, sport.weekly))}</span></div>'
             f'{badges}<div class="pk-slot" data-pk-slot data-pk-key="{esc(key)}"></div>'

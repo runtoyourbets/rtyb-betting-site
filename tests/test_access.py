@@ -391,3 +391,12 @@ class PagerTest(unittest.TestCase):
             self.assertIn(bit, js)
         css = open(os.path.join(ROOT, 'template.html'), encoding='utf-8').read()
         self.assertIn('[data-pg-off] { display: none !important; }', css)
+
+
+class ListViewTest(unittest.TestCase):
+    """Cards | List (Chris, Dec 9): the switch ships in assets/access.js on every page."""
+    def test_bundled(self):
+        import access
+        src = access.script()
+        self.assertIn('RTYBListView', src)
+        self.assertIn("'rtyb-view'", src)
