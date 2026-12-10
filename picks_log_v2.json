@@ -5231,6 +5231,12 @@
    "agree": 4,
    "align": "Mixed",
    "away": "new-hampshire-wildcats",
+   "close": {
+    "line": 33.5,
+    "price": -105
+   },
+   "clv": -0.0116,
+   "clv_line": -2.0,
    "date": "2026-12-09",
    "evidence": [
     "E1",
@@ -5277,6 +5283,12 @@
    "agree": 6,
    "align": "Mixed",
    "away": "new-hampshire-wildcats",
+   "close": {
+    "line": 136.0,
+    "price": -110
+   },
+   "clv": 0.0116,
+   "clv_line": -2.5,
    "date": "2026-12-09",
    "evidence": [
     "E1",
@@ -5977,6 +5989,11 @@
    "agree": 4,
    "align": "Aligned",
    "away": "kent-state-golden-flashes",
+   "close": {
+    "line": null,
+    "price": -175
+   },
+   "clv": -0.009,
    "date": "2026-12-09",
    "evidence": [
     "E4",
@@ -6023,6 +6040,12 @@
    "agree": 3,
    "align": "Aligned",
    "away": "kent-state-golden-flashes",
+   "close": {
+    "line": 149.5,
+    "price": -105
+   },
+   "clv": 0.0,
+   "clv_line": -3.0,
    "date": "2026-12-09",
    "evidence": [
     "E1",
@@ -6279,6 +6302,12 @@
    "agree": 3,
    "align": "Mixed",
    "away": "st-bonaventure-bonnies",
+   "close": {
+    "line": 76.5,
+    "price": -110
+   },
+   "clv": -0.0067,
+   "clv_line": 1.0,
    "date": "2026-12-09",
    "evidence": [
     "E1",
@@ -7841,6 +7870,12 @@
    "agree": 4,
    "align": "Mixed",
    "away": "the-citadel-bulldogs",
+   "close": {
+    "line": 8.5,
+    "price": -120
+   },
+   "clv": 0.0216,
+   "clv_line": 0.0,
    "date": "2026-12-09",
    "evidence": [
     "E1",
@@ -8152,6 +8187,12 @@
    "agree": 3,
    "align": "Mixed",
    "away": "campbell-fighting-camels",
+   "close": {
+    "line": -12.5,
+    "price": -105
+   },
+   "clv": -0.0116,
+   "clv_line": 1.0,
    "date": "2026-12-09",
    "evidence": [
     "E1",
@@ -8469,6 +8510,12 @@
    "agree": 2,
    "align": "Aligned",
    "away": "njit-highlanders",
+   "close": {
+    "line": 62.5,
+    "price": -110
+   },
+   "clv": 0.0,
+   "clv_line": 0.0,
    "date": "2026-12-09",
    "evidence": [
     "E1",
@@ -9038,6 +9085,11 @@
    "agree": 3,
    "align": "Mixed",
    "away": "james-madison-dukes",
+   "close": {
+    "line": null,
+    "price": 165
+   },
+   "clv": 0.0265,
    "date": "2026-12-09",
    "evidence": [
     "E4",
@@ -10929,6 +10981,12 @@
    "agree": 3,
    "align": "Aligned",
    "away": "north-dakota-fighting-hawks",
+   "close": {
+    "line": 3.5,
+    "price": -115
+   },
+   "clv": 0.0227,
+   "clv_line": -1.0,
    "date": "2026-12-09",
    "evidence": [
     "E1",
@@ -10973,6 +11031,12 @@
    "agree": 2,
    "align": "Aligned",
    "away": "ut-martin-skyhawks",
+   "close": {
+    "line": -4.5,
+    "price": -110
+   },
+   "clv": 0.0238,
+   "clv_line": 0.0,
    "date": "2026-12-09",
    "evidence": [
     "E1",
@@ -20515,6 +20579,11 @@
    "agree": 4,
    "align": "Split",
    "away": "DET",
+   "close": {
+    "line": null,
+    "price": -155
+   },
+   "clv": -0.035,
    "date": "2026-12-09",
    "evidence": [
     "E5",
@@ -20564,6 +20633,11 @@
    "agree": 9,
    "align": "Split",
    "away": "DET",
+   "close": {
+    "line": null,
+    "price": -178
+   },
+   "clv": -0.0371,
    "date": "2026-12-09",
    "evidence": [
     "E1",
@@ -20624,6 +20698,11 @@
    "agree": 4,
    "align": "Mixed",
    "away": "TOR",
+   "close": {
+    "line": null,
+    "price": 170
+   },
+   "clv": -0.0142,
    "date": "2026-12-09",
    "evidence": [
     "E3",
@@ -20668,6 +20747,11 @@
    "agree": 4,
    "align": "Split",
    "away": "TOR",
+   "close": {
+    "line": null,
+    "price": -150
+   },
+   "clv": -0.0226,
    "date": "2026-12-09",
    "evidence": [
     "E5",
@@ -20716,6 +20800,11 @@
    "agree": 6,
    "align": "Split",
    "away": "TOR",
+   "close": {
+    "line": null,
+    "price": -181
+   },
+   "clv": 0.0013,
    "date": "2026-12-09",
    "evidence": [
     "E5",
