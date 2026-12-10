@@ -1484,7 +1484,6 @@
   .cb-ttable td.dw-on { background: var(--cell); }
   .cb-least { padding-top: 8px; padding-bottom: 12px; border-top: 1px solid var(--border-soft); }
   .cb-least a { color: var(--text); text-decoration: none; }
-  .cb-least .tn-short { display: none; }
   .cb-ttable { width: 100%; min-width: 560px; border-collapse: collapse; }
   @media (max-width: 640px) {
     .cb-boards { grid-template-columns: minmax(0, 1fr); }
