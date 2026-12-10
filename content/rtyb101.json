@@ -348,8 +348,43 @@
      "text": "A cold market is not a guarantee. Check today's matchups before you bet."
     }
    ],
-   "tips": [],
-   "live": null
+   "tips": [
+    {
+     "text": "This feature is very beneficial for bettors who believe in balance.",
+     "sports": []
+    }
+   ],
+   "live": {
+    "show": true,
+    "new": true,
+    "title": "Due Factor",
+    "steps": [
+     {
+      "title": "Pick the market",
+      "text": "Spread, moneyline or total, then Home / Away or Favorite / Dog."
+     },
+     {
+      "title": "Read the recent run",
+      "text": "Each day or week shows its record next to the season rate."
+     },
+     {
+      "title": "Spot hot and cold",
+      "text": "The right rail shows the current run and the hottest stretches."
+     },
+     {
+      "title": "Then check today",
+      "text": "A cold market is not a guarantee. Check today's matchups before you bet."
+     }
+    ],
+    "tips": [
+     {
+      "text": "This feature is very beneficial for bettors who believe in balance.",
+      "sports": []
+     }
+    ]
+   },
+   "saved": "2026-12-10T20:35Z",
+   "published": "2026-12-10T20:35Z"
   },
   "stats": {
    "label": "Stats: Overview",
