@@ -155,7 +155,37 @@
      "sports": []
     }
    ],
-   "live": null
+   "live": {
+    "show": true,
+    "new": true,
+    "title": "Picks",
+    "steps": [
+     {
+      "title": "Start with Stacked",
+      "text": "Picks with four or more reasons behind them come first."
+     },
+     {
+      "title": "Pick a narrative",
+      "text": "Over, Under, Chalk, Plus, Rider, Hot, Due and more: each groups picks by the story behind them."
+     },
+     {
+      "title": "Read the reasons",
+      "text": "Under each pick, the records that back it, like 78% (18-5) at home."
+     },
+     {
+      "title": "Check the price",
+      "text": "If the line has moved past the posted number, the edge may be gone."
+     }
+    ],
+    "tips": [
+     {
+      "text": "A pick is where the numbers lean, not a lock.",
+      "sports": []
+     }
+    ]
+   },
+   "saved": "2026-12-10T20:29Z",
+   "published": "2026-12-10T20:29Z"
   },
   "trends": {
    "label": "Trends",
