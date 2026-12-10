@@ -4990,16 +4990,15 @@
 
   /* RTYB 101 (Chris, Dec 10; scripts/rtyb101_client.js): the learning pill next to the page title and its
      window (a sheet from the bottom on phones). Teal (--learn) is for learning only. */
-  .r101-head { display: flex; align-items: center; gap: 12px 16px; flex-wrap: wrap; }
-  .r101-head > h1 { margin-right: 0; }
-  .r101-pill { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px 0 8px; border-radius: 999px;
-    border: 1.5px solid var(--learn); background: var(--learn-bg); color: var(--learn); box-shadow: 0 0 0 4px var(--learn-glow); cursor: pointer;
-    font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-team); }
+  .r101-row { margin: 10px 0 2px; }
+  .r101-pill { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 12px 0 6px; border-radius: 999px;
+    border: 1px solid var(--learn); background: var(--learn-bg); color: var(--learn); cursor: pointer;
+    font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-team); }
   .r101-pill:hover { background: var(--learn-glow); }
   .r101-pill:focus-visible { outline: 2px solid var(--learn); outline-offset: 3px; }
-  .r101-ic { display: inline-flex; width: 26px; height: 26px; flex: none; }
+  .r101-ic { display: inline-flex; width: 20px; height: 20px; flex: none; }
   .r101-ic svg { width: 100%; height: 100%; }
-  .r101-brand { font-family: var(--ff-display); font-weight: 800; font-size: var(--fs-section); letter-spacing: .6px; }
+  .r101-brand { font-family: var(--ff-display); font-weight: 800; font-size: var(--fs-team); letter-spacing: .6px; }
   .r101-sub { color: var(--text-muted); }
   .r101-new { font-size: var(--fs-label); font-weight: var(--fw-team); letter-spacing: .6px; background: var(--learn); color: var(--on-learn); border-radius: 6px; padding: 1px 6px; }
   .r101-dlg { padding: 0; border: 1.5px solid var(--learn); border-radius: 16px; background: var(--panel); color: var(--text); width: min(600px, calc(100vw - 32px)); max-height: calc(100vh - 48px); }

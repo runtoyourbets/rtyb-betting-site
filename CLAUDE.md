@@ -85,7 +85,7 @@ how to push safely and what's still open: HANDOFF.md (read it first).
 - RTYB 101 (Chris, Dec 10; scripts/rtyb101.py, scripts/rtyb101_client.js in assets/access.js, template.html .r101-*):
   the site's learning mark. A teal pill (--learn tokens: teal is for learning only, never a selling button or a
   result) with the logo's stopwatch in a graduation cap, "RTYB 101" + "How this page works" (+ NEW until opened),
-  sits beside the page title (wraps under it on phones) and opens a window (phones: a bottom sheet): "RTYB 101"
+  sits under the page title and its description (Chris, Dec 10: smaller, 34px) and opens a window (phones: a bottom sheet): "RTYB 101"
   + the title, up to 6 steps, up to 4 tips (each optionally for some sports), Got it, and "Read the full guide"
   (opens the page's About block). Words: content/rtyb101.json, written in admin's RTYB 101 tab (worker
   /rtyb101/save): each page's draft plus `live`; the build writes assets/rtyb101.json; the site shows live only

@@ -115,9 +115,13 @@
   function mount(key, P) {
     var h1 = document.querySelector('h1.page-title') || document.querySelector('main h1, h1');
     if (!h1 || document.querySelector('.r101-pill')) return;
-    var row = el('div', 'r101-head');
-    h1.parentNode.insertBefore(row, h1);
-    row.appendChild(h1);
+    // Under the title and its description (Chris, Dec 10): title, the line under it, then the pill.
+    var at = h1, sib = h1.nextElementSibling;
+    for (var i = 0; sib && i < 3; i++, sib = sib.nextElementSibling) {
+      if (sib.tagName === 'P') { at = sib; break; }
+    }
+    var row = el('div', 'r101-row');
+    at.parentNode.insertBefore(row, at.nextSibling);
     var b = el('button', 'r101-pill');
     b.type = 'button';
     b.setAttribute('aria-haspopup', 'dialog');
