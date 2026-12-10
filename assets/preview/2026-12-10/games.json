@@ -195,7 +195,7 @@
    },
    {
     "label": "NBA · Portland Trail Blazers at Dallas Mavericks · 8:00 PM ET",
-    "trends": 16,
+    "trends": 14,
     "value": "nba:401938765"
    },
    {
@@ -344,7 +344,7 @@
    },
    {
     "label": "Portland Trail Blazers at Dallas Mavericks · 8:00 PM ET",
-    "trends": 16,
+    "trends": 14,
     "value": "nba:401938765"
    },
    {
@@ -502,7 +502,7 @@
   "games": [
    {
     "label": "Navy at Army · 3:00 PM ET",
-    "trends": 3,
+    "trends": 5,
     "value": "ncaaf:401862844"
    }
   ],
