@@ -4979,7 +4979,7 @@
   .lv-bar { display: flex; justify-content: flex-end; margin-top: 8px; }
   .lv-sp { display: none; }
   .tr-rows[data-lv-n]::after { display: none; }
-  .lv-list [data-lv-kind] { display: flex !important; flex-direction: column; gap: 0; background: var(--panel); border: 1px solid var(--card-border); border-radius: var(--card-radius); overflow: hidden; }
+  .lv-list [data-lv-kind] { display: flex !important; flex-direction: column; align-items: stretch !important; gap: 0; background: var(--panel); border: 1px solid var(--card-border); border-radius: var(--card-radius); overflow: hidden; }
   .lv-list [data-lv-kind] > * { margin: 0 !important; padding: 10px 16px !important; min-height: 0 !important; border: 0 !important; border-top: 1px solid var(--border-soft) !important; border-radius: 0 !important; box-shadow: none !important; }
   .lv-list [data-lv-kind] > :not(.acc-card) { background: transparent; }
   .lv-list [data-lv-kind] > :first-child { border-top: 0 !important; }
@@ -5018,16 +5018,13 @@
   .lv-list [data-lv-kind="streaks"] .tw-card .tw-line { margin: 0; font-size: var(--fs-section); }
   .lv-list [data-lv-kind="streaks"] .tw-next { flex: 0 0 42%; margin: 0; padding: 0; border: 0; }
   .lv-list [data-lv-kind="streaks"] .tw-next-l { display: none; }
-  /* matchup trends: the game, then its labeled markets */
-  .lv-list [data-lv-kind="matchups"] > .mt-game:not(.acc-card):not([data-pg-off]):not([hidden]) { display: flex !important; flex-direction: row; align-items: center; gap: 16px; }
-  .lv-list [data-lv-kind="matchups"] .mt-game > .mt-head { flex: 0 0 300px; margin: 0; }
-  .lv-list [data-lv-kind="matchups"] .mt-game > .mt-head { font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); }
-  .lv-list [data-lv-kind="matchups"] .mt-game > .mt-group { flex: 1 1 0; width: 100%; min-width: 0; margin: 0; }
-  .lv-list [data-lv-kind="matchups"] .mt-group .mt-line:first-of-type { border-top: 0; }
-  .lv-list [data-lv-kind="matchups"] .mt-line { padding: 2px 0; }
-  @media (max-width: 1000px) {
-    .lv-list [data-lv-kind="matchups"] > .mt-game:not(.acc-card):not([data-pg-off]):not([hidden]) { flex-wrap: wrap; gap: 4px 16px; }
-    .lv-list [data-lv-kind="matchups"] .mt-game > .mt-head { flex: 1 1 100%; }
+  /* matchup trends: the game on top, its labeled markets in even columns under it (they wrap) */
+  .lv-list [data-lv-kind="matchups"] > .mt-game:not(.acc-card):not([data-pg-off]):not([hidden]) { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 4px 28px; align-items: start; }
+  .lv-list [data-lv-kind="matchups"] .mt-game > .mt-head { grid-column: 1 / -1; margin: 0; font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); }
+  .lv-list [data-lv-kind="matchups"] .mt-game > .mt-group { min-width: 0; margin: 0; }
+  .lv-list [data-lv-kind="matchups"] .mt-line { padding: 3px 0; }
+  @media (max-width: 640px) {
+    .lv-list [data-lv-kind="matchups"] > .mt-game:not(.acc-card):not([data-pg-off]):not([hidden]) { grid-template-columns: minmax(0, 1fr); }
   }
   /* a locked card is a locked row: what it shows, then its button; the tier's color down the left edge */
   .lv-list [data-lv-kind] > .acc-card { flex-direction: row; }
