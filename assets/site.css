@@ -4958,3 +4958,10 @@
   .acc-past { margin: 16px 0; padding: var(--card-pad-y) var(--card-pad-x); display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
   .acc-past-t { margin: 0; font-family: var(--ff-display); font-size: var(--fs-section); font-weight: var(--fw-section); }
   .acc-past-b { margin: 0; color: var(--text-muted); font-size: var(--fs-body); }
+
+  /* the footer's social links under the logo (nav.socials; Chris, Dec 9) */
+  .sf-socials { margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .sf-soc { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid var(--card-border);
+    border-radius: 999px; color: var(--text); font-size: var(--fs-price); font-weight: var(--fw-label); text-decoration: none; }
+  .sf-soc:hover, .sf-soc:focus-visible { border-color: var(--accent-purple-text); color: var(--accent-purple-text); }
+  .sf-soc svg { width: 16px; height: 16px; flex: none; }
