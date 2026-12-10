@@ -1,0 +1,6 @@
+{
+  "_about": "Telegram (Chris, Dec 9): the channel the bot posts to, and the private chat the morning draft goes to for approval (Chris's business account, which sent /start to @RunToYourBetsBot). Not secret: a chat id only lets the bot write to it.",
+  "channel": "@RunToYourBets",
+  "bot": "@RunToYourBetsBot",
+  "review_chat": 9103550977
+}
