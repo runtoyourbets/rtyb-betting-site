@@ -6049,12 +6049,13 @@
    "sel": "away",
    "sport": "ncaab",
    "start": "2026-12-10T00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.5495
   },
   "ncaab|401911047|game|total|hi": {
    "against": 0,
@@ -6099,12 +6100,13 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-10T00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Rider"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.9524
   },
   "ncaab|401911243|game|total|hi": {
    "against": 0,
@@ -6363,12 +6365,13 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-10T00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.885
   },
   "ncaab|401911314|game|ats|home": {
    "against": 2,
@@ -8578,12 +8581,13 @@
    "sel": "lo",
    "sport": "ncaab",
    "start": "2026-12-10T00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Rider"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.9091
   },
   "ncaab|401920956|game|total|hi": {
    "against": 0,
@@ -9165,12 +9169,13 @@
    "sel": "home",
    "sport": "ncaab",
    "start": "2026-12-10T00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Plus",
     "Rider"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "ncaab|401921724|1h|total|hi": {
    "against": 0,
@@ -11072,12 +11077,13 @@
    "sel": "away",
    "sport": "ncaab",
    "start": "2026-12-10T00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Plus",
     "Rider"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "ncaab|401926736|game|ats|away": {
    "against": 0,
@@ -20916,6 +20922,11 @@
    "agree": 5,
    "align": "Mixed",
    "away": "SJ",
+   "close": {
+    "line": null,
+    "price": -185
+   },
+   "clv": -0.006,
    "date": "2026-12-09",
    "evidence": [
     "E1",
@@ -20969,6 +20980,11 @@
    "agree": 6,
    "align": "Split",
    "away": "SJ",
+   "close": {
+    "line": null,
+    "price": -140
+   },
+   "clv": -0.0463,
    "date": "2026-12-09",
    "evidence": [
     "E1",
@@ -21023,6 +21039,11 @@
    "agree": 4,
    "align": "Split",
    "away": "SJ",
+   "close": {
+    "line": null,
+    "price": -179
+   },
+   "clv": -0.0251,
    "date": "2026-12-09",
    "evidence": [
     "E5",
