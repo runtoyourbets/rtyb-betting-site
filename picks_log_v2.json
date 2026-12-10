@@ -4664,6 +4664,555 @@
    "tier": "B",
    "units": 0.9346
   },
+  "nba|401937107|1q|ats|home": {
+   "against": 0,
+   "agree": 5,
+   "align": "Mixed",
+   "away": "ny",
+   "date": "2026-12-10",
+   "evidence": [
+    "E5",
+    "E1",
+    "E3",
+    "E1",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "401937107",
+   "home": "cha",
+   "id": "nba|401937107|1q|ats|home",
+   "line": 1.5,
+   "lines": [
+    "League: Fade big favorites 58% (100-72) +20.82u",
+    "NY 1Q ats, leans L 14 of 23",
+    "NY 1Q ats, Last 10 30% (3-7) +3.50u"
+   ],
+   "mkt": "ats",
+   "net": 6,
+   "other": null,
+   "pick": "CHA 1Q Spread +1.5",
+   "posted": "2026-12-10T05:05Z",
+   "price": -115,
+   "says": [
+    "League trend: fading big favorites is 100-72 (58%) this season.",
+    "NY has failed to cover the 1st-quarter spread in 14 of 23 this season.",
+    "CHA has covered the 1st-quarter spread in 13 of 21 this season.",
+    "Matchup: CHA usually covers the 1st quarter and NY usually doesn't (Mismatch).",
+    "NY has covered the 1st-quarter spread in just 3 of its last 10 (30%)."
+   ],
+   "seg": "1q",
+   "sel": "home",
+   "sport": "nba",
+   "start": "2026-12-11T00:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Hot"
+   ],
+   "tier": "A"
+  },
+  "nba|401937108|1q|total|lo": {
+   "against": 1,
+   "agree": 5,
+   "align": "Split",
+   "away": "chi",
+   "date": "2026-12-10",
+   "evidence": [
+    "E4",
+    "E3",
+    "E6",
+    "E1",
+    "E3"
+   ],
+   "evidence_against": [
+    "E7"
+   ],
+   "for": 6,
+   "game": "401937108",
+   "home": "orl",
+   "id": "nba|401937108|1q|total|lo",
+   "line": 54.5,
+   "lines": [
+    "ORL 1Q total, 5 straight U",
+    "CHI 1Q total, Last 10 70% (7-3) +3.44u",
+    "CHI 1Q total, Away 3-7"
+   ],
+   "mkt": "total",
+   "net": 5,
+   "other": "Due: league-wide, 1st quarter Overs have hit 25% over the last 7 days, against 43% on the season.",
+   "pick": "1Q Under 54.5",
+   "posted": "2026-12-10T05:05Z",
+   "price": -120,
+   "says": [
+    "ORL has gone Under in 5 straight 1st quarters.",
+    "ORL has gone Under in the 1st quarter in 12 of 21 this season.",
+    "CHI has gone Under in the 1st quarter in 7 of its last 10 (70%).",
+    "ORL has gone Under in the 1st quarter in 7 of its last 10 (70%).",
+    "CHI has gone Over in the 1st quarter in just 3 of 10 on the road."
+   ],
+   "seg": "1q",
+   "sel": "lo",
+   "sport": "nba",
+   "start": "2026-12-11T00:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Rider",
+    "Hot",
+    "Road Weary"
+   ],
+   "tier": "B"
+  },
+  "nba|401937113|1h|total|hi": {
+   "against": 0,
+   "agree": 4,
+   "align": "Aligned",
+   "away": "okc",
+   "date": "2026-12-10",
+   "evidence": [
+    "E3",
+    "E4",
+    "E7",
+    "E8"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401937113",
+   "home": "phx",
+   "id": "nba|401937113|1h|total|hi",
+   "line": 107.5,
+   "lines": [
+    "OKC 1H total, Last 10 70% (7-3) +3.64u",
+    "OKC 1H total, 4 straight O",
+    "Due: league 1H total hi 30% lately vs 46% season"
+   ],
+   "mkt": "total",
+   "net": 4,
+   "other": null,
+   "pick": "1H Over 107.5",
+   "posted": "2026-12-10T05:05Z",
+   "price": -110,
+   "says": [
+    "OKC has gone Over in the 1st half in 7 of its last 10 (70%).",
+    "OKC has gone Over in 4 straight 1st halfs.",
+    "Due: league-wide, 1st half Overs have hit 30% over the last 7 days, against 46% on the season.",
+    "Season scoring averages project 112.0 in the 1st half, against a total of 107.5."
+   ],
+   "seg": "1h",
+   "sel": "hi",
+   "sport": "nba",
+   "start": "2026-12-11T02:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Rider",
+    "Hot",
+    "Due"
+   ],
+   "tier": "B"
+  },
+  "nba|401937113|game|ats|home": {
+   "against": 1,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "okc",
+   "date": "2026-12-10",
+   "evidence": [
+    "E4",
+    "E1",
+    "E3",
+    "E7"
+   ],
+   "evidence_against": [
+    "E1"
+   ],
+   "for": 5,
+   "game": "401937113",
+   "home": "phx",
+   "id": "nba|401937113|game|ats|home",
+   "line": 3.5,
+   "lines": [
+    "OKC GAME ats, 9 straight L",
+    "OKC GAME ats, leans L 15 of 23",
+    "OKC GAME ats, Last 10 10% (1-9) +7.26u"
+   ],
+   "mkt": "ats",
+   "net": 4,
+   "other": "PHX has failed to cover in 14 of 22 this season.",
+   "pick": "PHX Game Spread +3.5",
+   "posted": "2026-12-10T05:05Z",
+   "price": -110,
+   "says": [
+    "OKC has failed to cover 9 straight.",
+    "OKC has failed to cover in 15 of 23 this season.",
+    "OKC has covered in just 1 of its last 10 (10%).",
+    "Due: league-wide, full-game home teams have hit 35% over the last 7 days, against 46% on the season."
+   ],
+   "seg": "game",
+   "sel": "home",
+   "sport": "nba",
+   "start": "2026-12-11T02:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Rider",
+    "Hot",
+    "Due"
+   ],
+   "tier": "B"
+  },
+  "nba|401937114|game|ats|home": {
+   "against": 2,
+   "agree": 5,
+   "align": "Split",
+   "away": "den",
+   "date": "2026-12-10",
+   "evidence": [
+    "E5",
+    "E1",
+    "E3",
+    "E4",
+    "E7"
+   ],
+   "evidence_against": [
+    "E3",
+    "E4"
+   ],
+   "for": 6,
+   "game": "401937114",
+   "home": "gs",
+   "id": "nba|401937114|game|ats|home",
+   "line": 1.5,
+   "lines": [
+    "League: Fade small favorites 55% (46-37) +6.03u",
+    "DEN GAME ats, leans L 13 of 21",
+    "DEN GAME ats, Last 10 30% (3-7) +3.58u"
+   ],
+   "mkt": "ats",
+   "net": 4,
+   "other": "GS has covered in just 2 of its last 10 (20%).",
+   "pick": "GS Game Spread +1.5",
+   "posted": "2026-12-10T05:05Z",
+   "price": -110,
+   "says": [
+    "League trend: fading small favorites is 46-37 (55%) this season.",
+    "DEN has failed to cover in 13 of 21 this season.",
+    "DEN has covered in just 3 of its last 10 (30%).",
+    "DEN has failed to cover 4 straight.",
+    "Due: league-wide, full-game home teams have hit 35% over the last 7 days, against 46% on the season."
+   ],
+   "seg": "game",
+   "sel": "home",
+   "sport": "nba",
+   "start": "2026-12-11T03:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Rider",
+    "Hot",
+    "Due"
+   ],
+   "tier": "B"
+  },
+  "nba|401937114|game|total|lo": {
+   "against": 2,
+   "agree": 6,
+   "align": "Mixed",
+   "away": "den",
+   "date": "2026-12-10",
+   "evidence": [
+    "E4",
+    "E1",
+    "E3",
+    "E6",
+    "E3",
+    "E7"
+   ],
+   "evidence_against": [
+    "E5"
+   ],
+   "for": 7,
+   "game": "401937114",
+   "home": "gs",
+   "id": "nba|401937114|game|total|lo",
+   "line": 230.5,
+   "lines": [
+    "DEN GAME total, 6 straight U",
+    "DEN GAME total, leans U 14 of 21",
+    "DEN GAME total, Last 10 80% (8-2) +5.44u"
+   ],
+   "mkt": "total",
+   "net": 5,
+   "other": "League trend: rest edge games have gone Over, 82-74 (53%) this season.",
+   "pick": "Game Under 230.5",
+   "posted": "2026-12-10T05:05Z",
+   "price": -106,
+   "says": [
+    "DEN has gone Under in 6 straight games.",
+    "DEN has gone Under in 14 of 21 this season.",
+    "DEN has gone Under in 8 of its last 10 (80%).",
+    "GS has gone Under in 7 of its last 10 (70%).",
+    "DEN has gone Over in just 3 of 12 on the road.",
+    "Due: league-wide, full-game Unders have hit 40% over the last 7 days, against 53% on the season."
+   ],
+   "seg": "game",
+   "sel": "lo",
+   "sport": "nba",
+   "start": "2026-12-11T03:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Rider",
+    "Hot",
+    "Due",
+    "Road Weary"
+   ],
+   "tier": "B"
+  },
+  "nba|401937115|1h|ml|home": {
+   "against": 0,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "utah",
+   "date": "2026-12-10",
+   "evidence": [
+    "E1",
+    "E6",
+    "E1",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401937115",
+   "home": "lal",
+   "id": "nba|401937115|1h|ml|home",
+   "line": null,
+   "lines": [
+    "UTA 1H ml, leans L 17 of 24",
+    "UTA 1H ml, Away 1-9-1",
+    "LAL 1H ml, leans W 16 of 23"
+   ],
+   "mkt": "ml",
+   "net": 4,
+   "other": null,
+   "pick": "LAL 1H ML",
+   "posted": "2026-12-10T05:05Z",
+   "price": -188,
+   "says": [
+    "UTA has lost the 1st half in 17 of 24 this season.",
+    "LAL has won the 1st half in 16 of 23 this season.",
+    "Matchup: LAL usually wins the 1st half and UTA usually doesn't (Mismatch).",
+    "UTA has won the 1st half in just 1 of 10 on the road."
+   ],
+   "seg": "1h",
+   "sel": "home",
+   "sport": "nba",
+   "start": "2026-12-11T03:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Road Weary"
+   ],
+   "tier": "B"
+  },
+  "nba|401937115|game|ml|home": {
+   "against": 0,
+   "agree": 5,
+   "align": "Mixed",
+   "away": "utah",
+   "date": "2026-12-10",
+   "evidence": [
+    "E1",
+    "E6",
+    "E1",
+    "E6",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401937115",
+   "home": "lal",
+   "id": "nba|401937115|game|ml|home",
+   "line": null,
+   "lines": [
+    "UTA GAME ml, leans L 18 of 24",
+    "UTA GAME ml, Away 3-8",
+    "LAL GAME ml, leans W 18 of 23"
+   ],
+   "mkt": "ml",
+   "net": 5,
+   "other": null,
+   "pick": "LAL Game ML",
+   "posted": "2026-12-10T05:05Z",
+   "price": -230,
+   "says": [
+    "UTA has lost in 18 of 24 this season.",
+    "LAL has won in 18 of 23 this season.",
+    "Matchup: LAL usually wins and UTA usually doesn't (Mismatch).",
+    "UTA has won in just 3 of 11 on the road.",
+    "LAL has won in 8 of 10 at home."
+   ],
+   "seg": "game",
+   "sel": "home",
+   "sport": "nba",
+   "start": "2026-12-11T03:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Home Cooking",
+    "Road Weary"
+   ],
+   "tier": "B"
+  },
+  "nba|401937116|1h|ats|away": {
+   "against": 0,
+   "agree": 6,
+   "align": "Aligned",
+   "away": "min",
+   "date": "2026-12-10",
+   "evidence": [
+    "E1",
+    "E4",
+    "E5",
+    "E1",
+    "E3",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 9,
+   "game": "401937116",
+   "home": "sac",
+   "id": "nba|401937116|1h|ats|away",
+   "line": -5.5,
+   "lines": [
+    "SAC 1H ats, season badge 18% (4-18) +12.49u",
+    "SAC 1H ats, 7 straight L",
+    "League: Back road favorites 59% (80-56) +17.11u"
+   ],
+   "mkt": "ats",
+   "net": 9,
+   "other": null,
+   "pick": "MIN 1H Spread -5.5",
+   "posted": "2026-12-10T05:05Z",
+   "price": -106,
+   "says": [
+    "SAC has covered the 1st-half spread in just 4 of 22 this season (18%).",
+    "SAC has failed to cover 7 straight 1st-half spreads.",
+    "League trend: backing road favorites is 80-56 (59%) this season.",
+    "MIN has covered the 1st-half spread in 15 of 24 this season.",
+    "Matchup: MIN usually covers the 1st half and SAC usually doesn't (Mismatch).",
+    "SAC has covered the 1st-half spread in just 1 of its last 10 (10%)."
+   ],
+   "seg": "1h",
+   "sel": "away",
+   "sport": "nba",
+   "start": "2026-12-11T03:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "A"
+  },
+  "nba|401937116|game|ats|away": {
+   "against": 1,
+   "agree": 4,
+   "align": "Split",
+   "away": "min",
+   "date": "2026-12-10",
+   "evidence": [
+    "E1",
+    "E1",
+    "E3",
+    "E2"
+   ],
+   "evidence_against": [
+    "E7"
+   ],
+   "for": 5,
+   "game": "401937116",
+   "home": "sac",
+   "id": "nba|401937116|game|ats|away",
+   "line": -9.5,
+   "lines": [
+    "MIN GAME ats, season badge 71% (17-7) +8.62u",
+    "SAC GAME ats, leans L 15 of 22",
+    "SAC GAME ats, Last 10 30% (3-7) +3.58u"
+   ],
+   "mkt": "ats",
+   "net": 4,
+   "other": "Due: league-wide, full-game home teams have hit 35% over the last 7 days, against 46% on the season.",
+   "pick": "MIN Game Spread -9.5",
+   "posted": "2026-12-10T05:05Z",
+   "price": -110,
+   "says": [
+    "MIN has covered in 17 of 24 this season (71%).",
+    "SAC has failed to cover in 15 of 22 this season.",
+    "Matchup: MIN usually covers and SAC usually doesn't (Mismatch).",
+    "SAC has covered in just 3 of its last 10 (30%)."
+   ],
+   "seg": "game",
+   "sel": "away",
+   "sport": "nba",
+   "start": "2026-12-11T03:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "nba|401938765|1q|total|lo": {
+   "against": 1,
+   "agree": 4,
+   "align": "Split",
+   "away": "por",
+   "date": "2026-12-10",
+   "evidence": [
+    "E1",
+    "E4",
+    "E3",
+    "E8"
+   ],
+   "evidence_against": [
+    "E7"
+   ],
+   "for": 6,
+   "game": "401938765",
+   "home": "dal",
+   "id": "nba|401938765|1q|total|lo",
+   "line": 58.5,
+   "lines": [
+    "POR 1Q total, season badge 74% (17-6) +9.71u",
+    "POR 1Q total, 5 straight U",
+    "POR 1Q total, Last 10 70% (7-3) +3.43u"
+   ],
+   "mkt": "total",
+   "net": 5,
+   "other": "Due: league-wide, 1st quarter Overs have hit 25% over the last 7 days, against 43% on the season.",
+   "pick": "1Q Under 58.5",
+   "posted": "2026-12-10T05:05Z",
+   "price": -102,
+   "says": [
+    "POR has gone Under in the 1st quarter in 17 of 23 this season (74%).",
+    "POR has gone Under in 5 straight 1st quarters.",
+    "POR has gone Under in the 1st quarter in 7 of its last 10 (70%).",
+    "Season scoring averages project 54.7 in the 1st quarter, against a total of 58.5."
+   ],
+   "seg": "1q",
+   "sel": "lo",
+   "sport": "nba",
+   "start": "2026-12-11T01:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "B"
+  },
   "ncaab|401902284|game|total|lo": {
    "against": 0,
    "agree": 4,
@@ -7436,6 +7985,51 @@
    "tier": "B",
    "units": -1.0
   },
+  "ncaab|401918060|1h|ats|away": {
+   "against": 0,
+   "agree": 3,
+   "align": "Aligned",
+   "away": "se-louisiana-lions",
+   "date": "2026-12-10",
+   "evidence": [
+    "E1",
+    "E4",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401918060",
+   "home": "california-golden-bears",
+   "id": "ncaab|401918060|1h|ats|away",
+   "line": 11.5,
+   "lines": [
+    "SELA 1H ats, season badge 70% (7-3) +3.49u",
+    "SELA 1H ats, 5 straight W",
+    "SELA 1H ats, Last 10 70% (7-3) +3.49u"
+   ],
+   "mkt": "ats",
+   "net": 5,
+   "other": null,
+   "pick": "SELA 1H Spread +11.5",
+   "posted": "2026-12-10T05:05Z",
+   "price": 100,
+   "says": [
+    "SELA has covered the 1st-half spread in 7 of 10 this season (70%).",
+    "SELA has covered 5 straight 1st-half spreads.",
+    "SELA has covered the 1st-half spread in 7 of its last 10 (70%)."
+   ],
+   "seg": "1h",
+   "sel": "away",
+   "sport": "ncaab",
+   "start": "2026-12-11T03:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "B"
+  },
   "ncaab|401918077|1h|total|hi": {
    "against": 0,
    "agree": 5,
@@ -7750,6 +8344,54 @@
    ],
    "tier": "B",
    "units": 0.9091
+  },
+  "ncaab|401920161|1h|total|hi": {
+   "against": 0,
+   "agree": 5,
+   "align": "Aligned",
+   "away": "cal-state-fullerton-titans",
+   "date": "2026-12-10",
+   "evidence": [
+    "E1",
+    "E4",
+    "E5",
+    "E1",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 8,
+   "game": "401920161",
+   "home": "idaho-state-bengals",
+   "id": "ncaab|401920161|1h|total|hi",
+   "line": 80.5,
+   "lines": [
+    "IDST 1H total, season badge 75% (6-2) +3.46u",
+    "IDST 1H total, 6 straight O",
+    "League: Over: home underdog games 53% (182-164) +2.84u"
+   ],
+   "mkt": "total",
+   "net": 8,
+   "other": null,
+   "pick": "1H Over 80.5",
+   "posted": "2026-12-10T05:05Z",
+   "price": -110,
+   "says": [
+    "IDST has gone Over in the 1st half in 6 of 8 this season (75%).",
+    "IDST has gone Over in 6 straight 1st halfs.",
+    "League trend: home underdog games have gone Over, 182-164 (53%) this season.",
+    "CSUF has gone Over in the 1st half in 5 of 7 this season.",
+    "Matchup: both teams lean Over in the 1st half (Fireworks)."
+   ],
+   "seg": "1h",
+   "sel": "hi",
+   "sport": "ncaab",
+   "start": "2026-12-11T02:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Rider"
+   ],
+   "tier": "A"
   },
   "ncaab|401920204|1h|total|hi": {
    "against": 0,
@@ -8226,6 +8868,147 @@
    "tier": "B",
    "units": 0.9524
   },
+  "ncaab|401920697|1h|ats|home": {
+   "against": 0,
+   "agree": 4,
+   "align": "Aligned",
+   "away": "vermont-catamounts",
+   "date": "2026-12-10",
+   "evidence": [
+    "E4",
+    "E1",
+    "E1",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401920697",
+   "home": "merrimack-warriors",
+   "id": "ncaab|401920697|1h|ats|home",
+   "line": -1.5,
+   "lines": [
+    "UVM 1H ats, 6 straight L",
+    "UVM 1H ats, leans L 6 of 9",
+    "MRMK 1H ats, leans W 4 of 6"
+   ],
+   "mkt": "ats",
+   "net": 5,
+   "other": null,
+   "pick": "MRMK 1H Spread -1.5",
+   "posted": "2026-12-10T05:05Z",
+   "price": -120,
+   "says": [
+    "UVM has failed to cover 6 straight 1st-half spreads.",
+    "UVM has failed to cover the 1st-half spread in 6 of 9 this season.",
+    "MRMK has covered the 1st-half spread in 4 of 6 this season.",
+    "Matchup: MRMK usually covers the 1st half and UVM usually doesn't (Mismatch)."
+   ],
+   "seg": "1h",
+   "sel": "home",
+   "sport": "ncaab",
+   "start": "2026-12-11T00:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider"
+   ],
+   "tier": "B"
+  },
+  "ncaab|401920697|game|ats|home": {
+   "against": 0,
+   "agree": 5,
+   "align": "Aligned",
+   "away": "vermont-catamounts",
+   "date": "2026-12-10",
+   "evidence": [
+    "E1",
+    "E4",
+    "E3",
+    "E1",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 7,
+   "game": "401920697",
+   "home": "merrimack-warriors",
+   "id": "ncaab|401920697|game|ats|home",
+   "line": -4.5,
+   "lines": [
+    "UVM GAME ats, season badge 30% (3-7) +3.58u",
+    "UVM GAME ats, 5 straight L",
+    "UVM GAME ats, Last 10 30% (3-7) +3.58u"
+   ],
+   "mkt": "ats",
+   "net": 7,
+   "other": null,
+   "pick": "MRMK Game Spread -4.5",
+   "posted": "2026-12-10T05:05Z",
+   "price": -105,
+   "says": [
+    "UVM has covered in just 3 of 10 this season (30%).",
+    "UVM has failed to cover 5 straight.",
+    "MRMK has covered in 5 of 8 this season.",
+    "Matchup: MRMK usually covers and UVM usually doesn't (Mismatch).",
+    "UVM has covered in just 3 of its last 10 (30%)."
+   ],
+   "seg": "game",
+   "sel": "home",
+   "sport": "ncaab",
+   "start": "2026-12-11T00:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "A"
+  },
+  "ncaab|401920697|game|ml|home": {
+   "against": 1,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "vermont-catamounts",
+   "date": "2026-12-10",
+   "evidence": [
+    "E4",
+    "E5",
+    "E1"
+   ],
+   "evidence_against": [
+    "E1"
+   ],
+   "for": 5,
+   "game": "401920697",
+   "home": "merrimack-warriors",
+   "id": "ncaab|401920697|game|ml|home",
+   "line": null,
+   "lines": [
+    "UVM GAME ml, 6 straight L",
+    "League: Fade teams off a blowout 62% (464-282) +4.05u",
+    "UVM GAME ml, leans L 9 of 12"
+   ],
+   "mkt": "ml",
+   "net": 4,
+   "other": "MRMK has lost in 6 of 10 this season.",
+   "pick": "MRMK Game ML",
+   "posted": "2026-12-10T05:05Z",
+   "price": -177,
+   "says": [
+    "UVM has lost 6 straight games.",
+    "League trend: fading teams off a blowout is 464-282 (62%) this season.",
+    "UVM has lost in 9 of 12 this season."
+   ],
+   "seg": "game",
+   "sel": "home",
+   "sport": "ncaab",
+   "start": "2026-12-11T00:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider"
+   ],
+   "tier": "B"
+  },
   "ncaab|401920745|game|ats|home": {
    "against": 1,
    "agree": 3,
@@ -8495,6 +9278,53 @@
    ],
    "tier": "A",
    "units": 0.9259
+  },
+  "ncaab|401920852|game|total|hi": {
+   "against": 0,
+   "agree": 4,
+   "align": "Aligned",
+   "away": "unc-asheville-bulldogs",
+   "date": "2026-12-10",
+   "evidence": [
+    "E1",
+    "E4",
+    "E3",
+    "E8"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "401920852",
+   "home": "st-thomas-tommies",
+   "id": "ncaab|401920852|game|total|hi",
+   "line": 151.5,
+   "lines": [
+    "STMN GAME total, season badge 80% (8-2) +5.39u",
+    "STMN GAME total, 7 straight O",
+    "STMN GAME total, Last 10 80% (8-2) +5.39u"
+   ],
+   "mkt": "total",
+   "net": 6,
+   "other": null,
+   "pick": "Game Over 151.5",
+   "posted": "2026-12-10T05:05Z",
+   "price": -105,
+   "says": [
+    "STMN has gone Over in 8 of 10 this season (80%).",
+    "STMN has gone Over in 7 straight games.",
+    "STMN has gone Over in 8 of its last 10 (80%).",
+    "Season scoring averages project 158.6, against a total of 151.5."
+   ],
+   "seg": "game",
+   "sel": "hi",
+   "sport": "ncaab",
+   "start": "2026-12-11T01:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "A"
   },
   "ncaab|401920870|game|ml|away": {
    "against": 0,
@@ -8866,6 +9696,146 @@
    ],
    "tier": "B",
    "units": 0.9091
+  },
+  "ncaab|401921100|1h|ats|home": {
+   "against": 0,
+   "agree": 4,
+   "align": "Aligned",
+   "away": "nicholls-colonels",
+   "date": "2026-12-10",
+   "evidence": [
+    "E1",
+    "E4",
+    "E1",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "401921100",
+   "home": "rice-owls",
+   "id": "ncaab|401921100|1h|ats|home",
+   "line": -5.5,
+   "lines": [
+    "RICE 1H ats, season badge 78% (7-2) +4.49u",
+    "RICE 1H ats, 7 straight W",
+    "NICH 1H ats, leans L 6 of 9"
+   ],
+   "mkt": "ats",
+   "net": 6,
+   "other": null,
+   "pick": "RICE 1H Spread -5.5",
+   "posted": "2026-12-10T05:05Z",
+   "price": -120,
+   "says": [
+    "RICE has covered the 1st-half spread in 7 of 9 this season (78%).",
+    "RICE has covered 7 straight 1st-half spreads.",
+    "NICH has failed to cover the 1st-half spread in 6 of 9 this season.",
+    "Matchup: RICE usually covers the 1st half and NICH usually doesn't (Mismatch)."
+   ],
+   "seg": "1h",
+   "sel": "home",
+   "sport": "ncaab",
+   "start": "2026-12-11T01:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider"
+   ],
+   "tier": "A"
+  },
+  "ncaab|401921100|game|ats|home": {
+   "against": 0,
+   "agree": 4,
+   "align": "Aligned",
+   "away": "nicholls-colonels",
+   "date": "2026-12-10",
+   "evidence": [
+    "E1",
+    "E4",
+    "E1",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "401921100",
+   "home": "rice-owls",
+   "id": "ncaab|401921100|game|ats|home",
+   "line": -11.5,
+   "lines": [
+    "RICE GAME ats, season badge 89% (8-1) +6.31u",
+    "RICE GAME ats, 8 straight W",
+    "NICH GAME ats, leans L 6 of 9"
+   ],
+   "mkt": "ats",
+   "net": 6,
+   "other": null,
+   "pick": "RICE Game Spread -11.5",
+   "posted": "2026-12-10T05:05Z",
+   "price": -108,
+   "says": [
+    "RICE has covered in 8 of 9 this season (89%).",
+    "RICE has covered 8 straight.",
+    "NICH has failed to cover in 6 of 9 this season.",
+    "Matchup: RICE usually covers and NICH usually doesn't (Mismatch)."
+   ],
+   "seg": "game",
+   "sel": "home",
+   "sport": "ncaab",
+   "start": "2026-12-11T01:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider"
+   ],
+   "tier": "A"
+  },
+  "ncaab|401921100|game|total|hi": {
+   "against": 0,
+   "agree": 5,
+   "align": "Aligned",
+   "away": "nicholls-colonels",
+   "date": "2026-12-10",
+   "evidence": [
+    "E4",
+    "E1",
+    "E1",
+    "E2",
+    "E8"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "401921100",
+   "home": "rice-owls",
+   "id": "ncaab|401921100|game|total|hi",
+   "line": 147.5,
+   "lines": [
+    "NICH GAME total, 5 straight O",
+    "NICH GAME total, leans O 6 of 9",
+    "RICE GAME total, leans O 6 of 9"
+   ],
+   "mkt": "total",
+   "net": 6,
+   "other": null,
+   "pick": "Game Over 147.5",
+   "posted": "2026-12-10T05:05Z",
+   "price": -110,
+   "says": [
+    "NICH has gone Over in 5 straight games.",
+    "NICH has gone Over in 6 of 9 this season.",
+    "RICE has gone Over in 6 of 9 this season.",
+    "Matchup: both teams lean Over (Fireworks).",
+    "Season scoring averages project 152.9, against a total of 147.5."
+   ],
+   "seg": "game",
+   "sel": "hi",
+   "sport": "ncaab",
+   "start": "2026-12-11T01:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Rider"
+   ],
+   "tier": "A"
   },
   "ncaab|401921135|1h|total|lo": {
    "against": 0,
@@ -10633,6 +11603,100 @@
    ],
    "tier": "A",
    "units": 0.9524
+  },
+  "ncaab|401925034|1h|total|hi": {
+   "against": 0,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "southern-miss-golden-eagles",
+   "date": "2026-12-10",
+   "evidence": [
+    "E1",
+    "E3",
+    "E1",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401925034",
+   "home": "mcneese-cowboys",
+   "id": "ncaab|401925034|1h|total|hi",
+   "line": 73.5,
+   "lines": [
+    "USM 1H total, season badge 80% (8-2) +5.01u",
+    "USM 1H total, Last 10 80% (8-2) +5.01u",
+    "MCNS 1H total, leans O 4 of 6"
+   ],
+   "mkt": "total",
+   "net": 5,
+   "other": null,
+   "pick": "1H Over 73.5",
+   "posted": "2026-12-10T05:05Z",
+   "price": -110,
+   "says": [
+    "USM has gone Over in the 1st half in 8 of 10 this season (80%).",
+    "MCNS has gone Over in the 1st half in 4 of 6 this season.",
+    "Matchup: both teams lean Over in the 1st half (Fireworks).",
+    "USM has gone Over in the 1st half in 8 of its last 10 (80%)."
+   ],
+   "seg": "1h",
+   "sel": "hi",
+   "sport": "ncaab",
+   "start": "2026-12-11T00:30Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "ncaab|401925034|game|total|hi": {
+   "against": 0,
+   "agree": 5,
+   "align": "Mixed",
+   "away": "southern-miss-golden-eagles",
+   "date": "2026-12-10",
+   "evidence": [
+    "E1",
+    "E3",
+    "E1",
+    "E2",
+    "E8"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "401925034",
+   "home": "mcneese-cowboys",
+   "id": "ncaab|401925034|game|total|hi",
+   "line": 152.5,
+   "lines": [
+    "USM GAME total, season badge 80% (8-2) +5.46u",
+    "USM GAME total, Last 10 80% (8-2) +5.46u",
+    "MCNS GAME total, leans O 4 of 6"
+   ],
+   "mkt": "total",
+   "net": 6,
+   "other": null,
+   "pick": "Game Over 152.5",
+   "posted": "2026-12-10T05:05Z",
+   "price": -110,
+   "says": [
+    "USM has gone Over in 8 of 10 this season (80%).",
+    "MCNS has gone Over in 4 of 6 this season.",
+    "Matchup: both teams lean Over (Fireworks).",
+    "USM has gone Over in 8 of its last 10 (80%).",
+    "Season scoring averages project 158.5, against a total of 152.5."
+   ],
+   "seg": "game",
+   "sel": "hi",
+   "sport": "ncaab",
+   "start": "2026-12-11T00:30Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Hot"
+   ],
+   "tier": "A"
   },
   "ncaab|401925069|game|ml|away": {
    "against": 1,
@@ -12878,6 +13942,142 @@
    "status": "pending",
    "tags": [
     "Chalk",
+    "Rider"
+   ],
+   "tier": "B"
+  },
+  "ncaaf|401932016|1h|ats|away": {
+   "against": 0,
+   "agree": 4,
+   "align": "Aligned",
+   "away": "south-alabama-jaguars",
+   "date": "2026-12-16",
+   "evidence": [
+    "E1",
+    "E1",
+    "E4",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401932016",
+   "home": "fresno-state-bulldogs",
+   "id": "ncaaf|401932016|1h|ats|away",
+   "line": 3.5,
+   "lines": [
+    "USA 1H ats, season badge 73% (8-3) +4.45u",
+    "FRES 1H ats, leans L 8 of 12",
+    "FRES 1H ats, 4 straight L"
+   ],
+   "mkt": "ats",
+   "net": 5,
+   "other": null,
+   "pick": "USA 1H Spread +3.5",
+   "posted": "2026-12-10T05:05Z",
+   "price": -125,
+   "says": [
+    "USA has covered the 1st-half spread in 8 of 11 this season (73%).",
+    "FRES has failed to cover the 1st-half spread in 8 of 12 this season.",
+    "Matchup: USA usually covers the 1st half and FRES usually doesn't (Mismatch).",
+    "FRES has failed to cover 4 straight 1st-half spreads."
+   ],
+   "seg": "1h",
+   "sel": "away",
+   "sport": "ncaaf",
+   "start": "2026-12-17T00:30Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Rider"
+   ],
+   "tier": "B"
+  },
+  "ncaaf|401932016|1q|ats|away": {
+   "against": 0,
+   "agree": 4,
+   "align": "Aligned",
+   "away": "south-alabama-jaguars",
+   "date": "2026-12-16",
+   "evidence": [
+    "E1",
+    "E4",
+    "E1",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 7,
+   "game": "401932016",
+   "home": "fresno-state-bulldogs",
+   "id": "ncaaf|401932016|1q|ats|away",
+   "line": 0.5,
+   "lines": [
+    "USA 1Q ats, season badge 91% (10-1) +8.65u",
+    "USA 1Q ats, 8 straight W",
+    "FRES 1Q ats, season badge 17% (2-10) +7.11u"
+   ],
+   "mkt": "ats",
+   "net": 7,
+   "other": null,
+   "pick": "USA 1Q Spread +0.5",
+   "posted": "2026-12-10T05:05Z",
+   "price": -140,
+   "says": [
+    "USA has covered the 1st-quarter spread in 10 of 11 this season (91%).",
+    "FRES has covered the 1st-quarter spread in just 2 of 12 this season (17%).",
+    "USA has covered 8 straight 1st-quarter spreads.",
+    "Matchup: USA usually covers the 1st quarter and FRES usually doesn't (Mismatch)."
+   ],
+   "seg": "1q",
+   "sel": "away",
+   "sport": "ncaaf",
+   "start": "2026-12-17T00:30Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Rider"
+   ],
+   "tier": "A"
+  },
+  "ncaaf|401932016|1q|total|hi": {
+   "against": 0,
+   "agree": 3,
+   "align": "Aligned",
+   "away": "south-alabama-jaguars",
+   "date": "2026-12-16",
+   "evidence": [
+    "E1",
+    "E4",
+    "E8"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401932016",
+   "home": "fresno-state-bulldogs",
+   "id": "ncaaf|401932016|1q|total|hi",
+   "line": 10.5,
+   "lines": [
+    "USA 1Q total, season badge 73% (8-3) +4.13u",
+    "FRES 1Q total, 3 straight O",
+    "Projection 1Q 13.9 vs 10.5"
+   ],
+   "mkt": "total",
+   "net": 4,
+   "other": null,
+   "pick": "1Q Over 10.5",
+   "posted": "2026-12-10T05:05Z",
+   "price": -110,
+   "says": [
+    "USA has gone Over in the 1st quarter in 8 of 11 this season (73%).",
+    "FRES has gone Over in 3 straight 1st quarters.",
+    "Season scoring averages project 13.9 in the 1st quarter, against a total of 10.5."
+   ],
+   "seg": "1q",
+   "sel": "hi",
+   "sport": "ncaaf",
+   "start": "2026-12-17T00:30Z",
+   "status": "pending",
+   "tags": [
+    "Over",
     "Rider"
    ],
    "tier": "B"
@@ -21105,6 +22305,912 @@
     "Hot"
    ],
    "tier": "B"
+  },
+  "nhl|2026020499|1p|btts|lo": {
+   "against": 0,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "EDM",
+   "date": "2026-12-10",
+   "evidence": [
+    "E1",
+    "E3",
+    "E6"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "2026020499",
+   "home": "BUF",
+   "id": "nhl|2026020499|1p|btts|lo",
+   "line": null,
+   "lines": [
+    "EDM 1P btts, season badge 82% (27-6) +7.34u",
+    "EDM 1P btts, Last 10 90% (9-1) +3.47u",
+    "EDM 1P btts, Away 1-16"
+   ],
+   "mkt": "btts",
+   "net": 4,
+   "other": null,
+   "pick": "1P BTTS No",
+   "posted": "2026-12-10T05:05Z",
+   "price": -190,
+   "says": [
+    "EDM has seen a team held scoreless in the 1st period in 27 of 33 this season (82%).",
+    "EDM has seen a team held scoreless in the 1st period in 9 of its last 10 (90%).",
+    "EDM has seen both teams score in the 1st period in just 1 of 17 on the road."
+   ],
+   "seg": "1p",
+   "sel": "lo",
+   "sport": "nhl",
+   "start": "2026-12-11T00:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Hot",
+    "Road Weary"
+   ],
+   "tier": "B"
+  },
+  "nhl|2026020499|1p|ml3|tie": {
+   "against": 0,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "EDM",
+   "date": "2026-12-10",
+   "evidence": [
+    "E1",
+    "E3",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "2026020499",
+   "home": "BUF",
+   "id": "nhl|2026020499|1p|ml3|tie",
+   "line": null,
+   "lines": [
+    "BUF 1P ml3, season badge 40% (12-18) +4.04u",
+    "BUF 1P ml3, Last 10 40% (4-6) +1.15u",
+    "BUF 1P ml3, Last 10 40% (4-6) +1.15u"
+   ],
+   "mkt": "ml3",
+   "net": 4,
+   "other": null,
+   "pick": "1P Tie (3-Way)",
+   "posted": "2026-12-10T05:05Z",
+   "price": 170,
+   "says": [
+    "BUF has been tied after the 1st period in 12 of 30 this season (40%).",
+    "BUF has been tied after the 1st period in 4 of its last 10 (40%)."
+   ],
+   "seg": "1p",
+   "sel": "tie",
+   "sport": "nhl",
+   "start": "2026-12-11T00:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "nhl|2026020499|game|ml|away": {
+   "against": 1,
+   "agree": 3,
+   "align": "Split",
+   "away": "EDM",
+   "date": "2026-12-10",
+   "evidence": [
+    "E4",
+    "E5",
+    "E1"
+   ],
+   "evidence_against": [
+    "E7"
+   ],
+   "for": 5,
+   "game": "2026020499",
+   "home": "BUF",
+   "id": "nhl|2026020499|game|ml|away",
+   "line": null,
+   "lines": [
+    "EDM GAME ml, 5 straight W",
+    "League: Back road favorites 63% (118-69) +15.10u",
+    "EDM GAME ml, leans W 22 of 33"
+   ],
+   "mkt": "ml",
+   "net": 4,
+   "other": "Due: league-wide, full-game underdogs have hit 24% over the last 7 days, against 38% on the season.",
+   "pick": "EDM Game ML",
+   "posted": "2026-12-10T05:05Z",
+   "price": -113,
+   "says": [
+    "EDM has won 5 straight games.",
+    "League trend: backing road favorites is 118-69 (63%) this season.",
+    "EDM has won in 22 of 33 this season."
+   ],
+   "seg": "game",
+   "sel": "away",
+   "sport": "nhl",
+   "start": "2026-12-11T00:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider"
+   ],
+   "tier": "B"
+  },
+  "nhl|2026020500|1p|ml3|tie": {
+   "against": 0,
+   "agree": 5,
+   "align": "Mixed",
+   "away": "ANH",
+   "date": "2026-12-10",
+   "evidence": [
+    "E1",
+    "E3",
+    "E3",
+    "E3",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "2026020500",
+   "home": "MTL",
+   "id": "nhl|2026020500|1p|ml3|tie",
+   "line": null,
+   "lines": [
+    "MTL 1P ml3, season badge 66% (21-11) +27.30u",
+    "ANH 1P ml3, Last 10 40% (4-6) +1.30u",
+    "MTL 1P ml3, Last 10 60% (6-4) +6.35u"
+   ],
+   "mkt": "ml3",
+   "net": 6,
+   "other": null,
+   "pick": "1P Tie (3-Way)",
+   "posted": "2026-12-10T05:05Z",
+   "price": 185,
+   "says": [
+    "MTL has been tied after the 1st period in 21 of 32 this season (66%).",
+    "ANH has been tied after the 1st period in 4 of its last 10 (40%).",
+    "MTL has been tied after the 1st period in 6 of its last 10 (60%)."
+   ],
+   "seg": "1p",
+   "sel": "tie",
+   "sport": "nhl",
+   "start": "2026-12-11T00:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Hot"
+   ],
+   "tier": "A"
+  },
+  "nhl|2026020500|game|total|hi": {
+   "against": 0,
+   "agree": 3,
+   "align": "Aligned",
+   "away": "ANH",
+   "date": "2026-12-10",
+   "evidence": [
+    "E4",
+    "E1",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "2026020500",
+   "home": "MTL",
+   "id": "nhl|2026020500|game|total|hi",
+   "line": 6.5,
+   "lines": [
+    "ANH GAME total, 7 straight O",
+    "ANH GAME total, leans O 21 of 32",
+    "ANH GAME total, Last 10 70% (7-3) +3.34u"
+   ],
+   "mkt": "total",
+   "net": 4,
+   "other": null,
+   "pick": "Game Over 6.5",
+   "posted": "2026-12-10T05:05Z",
+   "price": -124,
+   "says": [
+    "ANH has gone Over in 7 straight games.",
+    "ANH has gone Over in 21 of 32 this season.",
+    "ANH has gone Over in 7 of its last 10 (70%)."
+   ],
+   "seg": "game",
+   "sel": "hi",
+   "sport": "nhl",
+   "start": "2026-12-11T00:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "nhl|2026020501|1p|ml3|tie": {
+   "against": 0,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "VGK",
+   "date": "2026-12-10",
+   "evidence": [
+    "E1",
+    "E3",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "2026020501",
+   "home": "OTT",
+   "id": "nhl|2026020501|1p|ml3|tie",
+   "line": null,
+   "lines": [
+    "VGK 1P ml3, season badge 44% (14-18) +7.19u",
+    "VGK 1P ml3, Last 10 50% (5-5) +3.75u",
+    "VGK 1P ml3, Last 10 50% (5-5) +3.75u"
+   ],
+   "mkt": "ml3",
+   "net": 4,
+   "other": null,
+   "pick": "1P Tie (3-Way)",
+   "posted": "2026-12-10T05:05Z",
+   "price": 160,
+   "says": [
+    "VGK has been tied after the 1st period in 14 of 32 this season (44%).",
+    "VGK has been tied after the 1st period in 5 of its last 10 (50%)."
+   ],
+   "seg": "1p",
+   "sel": "tie",
+   "sport": "nhl",
+   "start": "2026-12-11T00:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "nhl|2026020502|1p|total|hi": {
+   "against": 2,
+   "agree": 6,
+   "align": "Split",
+   "away": "BOS",
+   "date": "2026-12-10",
+   "evidence": [
+    "E4",
+    "E1",
+    "E3",
+    "E1",
+    "E6",
+    "E2"
+   ],
+   "evidence_against": [
+    "E3",
+    "E4"
+   ],
+   "for": 7,
+   "game": "2026020502",
+   "home": "TB",
+   "id": "nhl|2026020502|1p|total|hi",
+   "line": 1.5,
+   "lines": [
+    "BOS 1P total, 7 straight O",
+    "BOS 1P total, leans O 20 of 29",
+    "BOS 1P total, Last 10 70% (7-3) +2.12u"
+   ],
+   "mkt": "total",
+   "net": 5,
+   "other": "TB has gone Under in the 1st period in 7 of its last 10 (70%).",
+   "pick": "1P Over 1.5",
+   "posted": "2026-12-10T05:05Z",
+   "price": -125,
+   "says": [
+    "BOS has gone Over in 7 straight 1st periods.",
+    "BOS has gone Over in the 1st period in 20 of 29 this season.",
+    "TB has gone Over in the 1st period in 19 of 29 this season.",
+    "Matchup: both teams lean Over in the 1st period (Fireworks).",
+    "BOS has gone Over in the 1st period in 7 of its last 10 (70%).",
+    "TB has gone Over in the 1st period in 8 of 10 with more rest than the opponent."
+   ],
+   "seg": "1p",
+   "sel": "hi",
+   "sport": "nhl",
+   "start": "2026-12-11T00:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Rider",
+    "Hot",
+    "Fresh"
+   ],
+   "tier": "B"
+  },
+  "nhl|2026020503|1p|ml3|tie": {
+   "against": 0,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "PIT",
+   "date": "2026-12-10",
+   "evidence": [
+    "E3",
+    "E3",
+    "E3",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "2026020503",
+   "home": "FLA",
+   "id": "nhl|2026020503|1p|ml3|tie",
+   "line": null,
+   "lines": [
+    "PIT 1P ml3, Last 10 40% (4-6) +1.35u",
+    "FLA 1P ml3, Last 10 50% (5-5) +3.40u",
+    "PIT 1P ml3, Last 10 40% (4-6) +1.35u"
+   ],
+   "mkt": "ml3",
+   "net": 4,
+   "other": null,
+   "pick": "1P Tie (3-Way)",
+   "posted": "2026-12-10T05:05Z",
+   "price": 180,
+   "says": [
+    "PIT has been tied after the 1st period in 4 of its last 10 (40%).",
+    "FLA has been tied after the 1st period in 5 of its last 10 (50%)."
+   ],
+   "seg": "1p",
+   "sel": "tie",
+   "sport": "nhl",
+   "start": "2026-12-11T00:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "nhl|2026020503|1p|total|hi": {
+   "against": 0,
+   "agree": 7,
+   "align": "Aligned",
+   "away": "PIT",
+   "date": "2026-12-10",
+   "evidence": [
+    "E4",
+    "E3",
+    "E6",
+    "E1",
+    "E4",
+    "E6",
+    "E8"
+   ],
+   "evidence_against": [],
+   "for": 8,
+   "game": "2026020503",
+   "home": "FLA",
+   "id": "nhl|2026020503|1p|total|hi",
+   "line": 1.5,
+   "lines": [
+    "PIT 1P total, 5 straight O",
+    "PIT 1P total, Last 10 70% (7-3) +1.79u",
+    "PIT 1P total, Away 11-4"
+   ],
+   "mkt": "total",
+   "net": 8,
+   "other": null,
+   "pick": "1P Over 1.5",
+   "posted": "2026-12-10T05:05Z",
+   "price": -135,
+   "says": [
+    "PIT has gone Over in 5 straight 1st periods.",
+    "FLA has gone Over in the 1st period in 20 of 31 this season.",
+    "PIT has gone Over in the 1st period in 7 of its last 10 (70%).",
+    "FLA has gone Over in 4 straight 1st periods.",
+    "PIT has gone Over in the 1st period in 11 of 15 on the road.",
+    "FLA has gone Over in the 1st period in 9 of 12 at home.",
+    "Season scoring averages project 2.0 in the 1st period, against a total of 1.5."
+   ],
+   "seg": "1p",
+   "sel": "hi",
+   "sport": "nhl",
+   "start": "2026-12-11T00:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Rider",
+    "Hot",
+    "Home Cooking",
+    "Road Weary"
+   ],
+   "tier": "A"
+  },
+  "nhl|2026020504|game|ats|away": {
+   "against": 0,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "CGY",
+   "date": "2026-12-10",
+   "evidence": [
+    "E5",
+    "E3",
+    "E7"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "2026020504",
+   "home": "NYI",
+   "id": "nhl|2026020504|game|ats|away",
+   "line": 1.5,
+   "lines": [
+    "League: Back road underdogs 65% (201-109) +5.96u",
+    "NYI GAME ats, Last 10 30% (3-7) +1.94u",
+    "Due: league GAME ats dog 46% lately vs 62% season"
+   ],
+   "mkt": "ats",
+   "net": 4,
+   "other": null,
+   "pick": "CGY Game Puck Line +1.5",
+   "posted": "2026-12-10T05:05Z",
+   "price": -175,
+   "says": [
+    "League trend: backing road underdogs is 201-109 (65%) this season.",
+    "NYI has covered in just 3 of its last 10 (30%).",
+    "Due: league-wide, full-game underdogs have hit 46% over the last 7 days, against 62% on the season."
+   ],
+   "seg": "game",
+   "sel": "away",
+   "sport": "nhl",
+   "start": "2026-12-11T00:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Hot",
+    "Due"
+   ],
+   "tier": "B"
+  },
+  "nhl|2026020506|game|ml|home": {
+   "against": 1,
+   "agree": 4,
+   "align": "Split",
+   "away": "CHI",
+   "date": "2026-12-10",
+   "evidence": [
+    "E5",
+    "E1",
+    "E4",
+    "E6"
+   ],
+   "evidence_against": [
+    "E7"
+   ],
+   "for": 5,
+   "game": "2026020506",
+   "home": "WPG",
+   "id": "nhl|2026020506|game|ml|home",
+   "line": null,
+   "lines": [
+    "League: Fade big underdogs 74% (117-42) +13.53u",
+    "CHI GAME ml, leans L 20 of 32",
+    "CHI GAME ml, 4 straight L"
+   ],
+   "mkt": "ml",
+   "net": 4,
+   "other": "Due: league-wide, full-game underdogs have hit 24% over the last 7 days, against 38% on the season.",
+   "pick": "WPG Game ML",
+   "posted": "2026-12-10T05:05Z",
+   "price": -215,
+   "says": [
+    "League trend: fading big underdogs is 117-42 (74%) this season.",
+    "CHI has lost in 20 of 32 this season.",
+    "CHI has lost 4 straight games.",
+    "CHI has won in just 4 of 16 on the road."
+   ],
+   "seg": "game",
+   "sel": "home",
+   "sport": "nhl",
+   "start": "2026-12-11T00:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider",
+    "Road Weary"
+   ],
+   "tier": "B"
+  },
+  "nhl|2026020507|1p|ml3|tie": {
+   "against": 0,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "STL",
+   "date": "2026-12-10",
+   "evidence": [
+    "E1",
+    "E3",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "2026020507",
+   "home": "UTA",
+   "id": "nhl|2026020507|1p|ml3|tie",
+   "line": null,
+   "lines": [
+    "UTA 1P ml3, season badge 44% (14-18) +7.51u",
+    "UTA 1P ml3, Last 10 50% (5-5) +3.95u",
+    "UTA 1P ml3, Last 10 50% (5-5) +3.95u"
+   ],
+   "mkt": "ml3",
+   "net": 4,
+   "other": null,
+   "pick": "1P Tie (3-Way)",
+   "posted": "2026-12-10T05:05Z",
+   "price": 170,
+   "says": [
+    "UTA has been tied after the 1st period in 14 of 32 this season (44%).",
+    "UTA has been tied after the 1st period in 5 of its last 10 (50%)."
+   ],
+   "seg": "1p",
+   "sel": "tie",
+   "sport": "nhl",
+   "start": "2026-12-11T02:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "nhl|2026020507|1p|ml|away": {
+   "against": 0,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "STL",
+   "date": "2026-12-10",
+   "evidence": [
+    "E5",
+    "E7",
+    "E9"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "2026020507",
+   "home": "UTA",
+   "id": "nhl|2026020507|1p|ml|away",
+   "line": null,
+   "lines": [
+    "League: Fade teams off a blowout 57% (60-46) +1.38u",
+    "Due: league 1P ml dog 32% lately vs 43% season",
+    "STL 1P 9-5 with Hofer in goal"
+   ],
+   "mkt": "ml",
+   "net": 4,
+   "other": null,
+   "pick": "STL 1P ML",
+   "posted": "2026-12-10T05:05Z",
+   "price": 105,
+   "says": [
+    "League trend: fading teams off a blowout is 60-46 (57%) this season.",
+    "Due: league-wide, 1st period underdogs have hit 32% over the last 7 days, against 43% on the season.",
+    "With Hofer in goal, STL is 9-5 in 1st periods."
+   ],
+   "seg": "1p",
+   "sel": "away",
+   "sport": "nhl",
+   "start": "2026-12-11T02:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Due"
+   ],
+   "tier": "B"
+  },
+  "nhl|2026020507|game|ats|away": {
+   "against": 0,
+   "agree": 5,
+   "align": "Aligned",
+   "away": "STL",
+   "date": "2026-12-10",
+   "evidence": [
+    "E1",
+    "E5",
+    "E3",
+    "E4",
+    "E7"
+   ],
+   "evidence_against": [],
+   "for": 7,
+   "game": "2026020507",
+   "home": "UTA",
+   "id": "nhl|2026020507|game|ats|away",
+   "line": 1.5,
+   "lines": [
+    "UTA GAME ats, season badge 28% (9-23) +10.49u",
+    "League: Back small underdogs 69% (209-93) +10.13u",
+    "UTA GAME ats, Last 10 30% (3-7) +4.36u"
+   ],
+   "mkt": "ats",
+   "net": 7,
+   "other": null,
+   "pick": "STL Game Puck Line +1.5",
+   "posted": "2026-12-10T05:05Z",
+   "price": -230,
+   "says": [
+    "UTA has covered in just 9 of 32 this season (28%).",
+    "League trend: backing small underdogs is 209-93 (69%) this season.",
+    "UTA has covered in just 3 of its last 10 (30%).",
+    "UTA has failed to cover 3 straight.",
+    "Due: league-wide, full-game underdogs have hit 46% over the last 7 days, against 62% on the season."
+   ],
+   "seg": "game",
+   "sel": "away",
+   "sport": "nhl",
+   "start": "2026-12-11T02:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Rider",
+    "Hot",
+    "Due"
+   ],
+   "tier": "A"
+  },
+  "nhl|2026020508|1p|ml|away": {
+   "against": 1,
+   "agree": 4,
+   "align": "Split",
+   "away": "NSH",
+   "date": "2026-12-10",
+   "evidence": [
+    "E1",
+    "E5",
+    "E3",
+    "E9"
+   ],
+   "evidence_against": [
+    "E7"
+   ],
+   "for": 6,
+   "game": "2026020508",
+   "home": "VAN",
+   "id": "nhl|2026020508|1p|ml|away",
+   "line": null,
+   "lines": [
+    "VAN 1P ml, season badge 27% (6-16) +3.78u",
+    "League: Back big favorites 68% (76-35) +7.67u",
+    "VAN 1P ml, Last 10 20% (2-8) +3.02u"
+   ],
+   "mkt": "ml",
+   "net": 5,
+   "other": "Due: league-wide, 1st period underdogs have hit 32% over the last 7 days, against 43% on the season.",
+   "pick": "NSH 1P ML",
+   "posted": "2026-12-10T05:05Z",
+   "price": -182,
+   "says": [
+    "VAN has won the 1st period in just 6 of 22 this season (27%).",
+    "League trend: backing big favorites is 76-35 (68%) this season.",
+    "VAN has won the 1st period in just 2 of its last 10 (20%).",
+    "With Meril\u00e4inen in goal, VAN is 4-10 in 1st periods."
+   ],
+   "seg": "1p",
+   "sel": "away",
+   "sport": "nhl",
+   "start": "2026-12-11T02:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "nhl|2026020508|1p|total|hi": {
+   "against": 0,
+   "agree": 6,
+   "align": "Mixed",
+   "away": "NSH",
+   "date": "2026-12-10",
+   "evidence": [
+    "E1",
+    "E3",
+    "E6",
+    "E1",
+    "E2",
+    "E8"
+   ],
+   "evidence_against": [],
+   "for": 7,
+   "game": "2026020508",
+   "home": "VAN",
+   "id": "nhl|2026020508|1p|total|hi",
+   "line": 1.5,
+   "lines": [
+    "NSH 1P total, season badge 74% (23-8) +9.19u",
+    "NSH 1P total, Last 10 70% (7-3) +2.22u",
+    "NSH 1P total, Away 11-4"
+   ],
+   "mkt": "total",
+   "net": 7,
+   "other": null,
+   "pick": "1P Over 1.5",
+   "posted": "2026-12-10T05:05Z",
+   "price": -141,
+   "says": [
+    "NSH has gone Over in the 1st period in 23 of 31 this season (74%).",
+    "VAN has gone Over in the 1st period in 20 of 31 this season.",
+    "Matchup: both teams lean Over in the 1st period (Fireworks).",
+    "NSH has gone Over in the 1st period in 7 of its last 10 (70%).",
+    "NSH has gone Over in the 1st period in 11 of 15 on the road.",
+    "Season scoring averages project 2.1 in the 1st period, against a total of 1.5."
+   ],
+   "seg": "1p",
+   "sel": "hi",
+   "sport": "nhl",
+   "start": "2026-12-11T02:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Hot",
+    "Road Weary"
+   ],
+   "tier": "A"
+  },
+  "nhl|2026020508|game|ml|away": {
+   "against": 2,
+   "agree": 4,
+   "align": "Split",
+   "away": "NSH",
+   "date": "2026-12-10",
+   "evidence": [
+    "E1",
+    "E4",
+    "E5",
+    "E3"
+   ],
+   "evidence_against": [
+    "E4",
+    "E7"
+   ],
+   "for": 7,
+   "game": "2026020508",
+   "home": "VAN",
+   "id": "nhl|2026020508|game|ml|away",
+   "line": null,
+   "lines": [
+    "VAN GAME ml, season badge 18% (6-27) +6.54u",
+    "VAN GAME ml, 8 straight L",
+    "League: Fade big underdogs 74% (117-42) +13.53u"
+   ],
+   "mkt": "ml",
+   "net": 5,
+   "other": "NSH has lost 3 straight games.",
+   "pick": "NSH Game ML",
+   "posted": "2026-12-10T05:05Z",
+   "price": -210,
+   "says": [
+    "VAN has won in just 6 of 33 this season (18%).",
+    "VAN has lost 8 straight games.",
+    "League trend: fading big underdogs is 117-42 (74%) this season.",
+    "VAN has won in just 1 of its last 10 (10%)."
+   ],
+   "seg": "game",
+   "sel": "away",
+   "sport": "nhl",
+   "start": "2026-12-11T02:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "nhl|2026020509|1p|total|hi": {
+   "against": 0,
+   "agree": 8,
+   "align": "Aligned",
+   "away": "WSH",
+   "date": "2026-12-10",
+   "evidence": [
+    "E1",
+    "E1",
+    "E4",
+    "E3",
+    "E3",
+    "E6",
+    "E2",
+    "E8"
+   ],
+   "evidence_against": [],
+   "for": 11,
+   "game": "2026020509",
+   "home": "SEA",
+   "id": "nhl|2026020509|1p|total|hi",
+   "line": 1.5,
+   "lines": [
+    "WSH 1P total, season badge 70% (19-8) +5.42u",
+    "SEA 1P total, season badge 76% (22-7) +8.69u",
+    "SEA 1P total, 6 straight O"
+   ],
+   "mkt": "total",
+   "net": 11,
+   "other": null,
+   "pick": "1P Over 1.5",
+   "posted": "2026-12-10T05:05Z",
+   "price": -150,
+   "says": [
+    "WSH has gone Over in the 1st period in 19 of 27 this season (70%).",
+    "SEA has gone Over in the 1st period in 22 of 29 this season (76%).",
+    "SEA has gone Over in 6 straight 1st periods.",
+    "Matchup: both teams lean Over in the 1st period (Fireworks).",
+    "WSH has gone Over in the 1st period in 7 of its last 10 (70%).",
+    "SEA has gone Over in the 1st period in 7 of its last 10 (70%).",
+    "SEA has gone Over in the 1st period in 12 of 16 at home.",
+    "Season scoring averages project 2.3 in the 1st period, against a total of 1.5."
+   ],
+   "seg": "1p",
+   "sel": "hi",
+   "sport": "nhl",
+   "start": "2026-12-11T02:30:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Rider",
+    "Hot",
+    "Home Cooking"
+   ],
+   "tier": "A"
+  },
+  "nhl|2026020509|game|total|hi": {
+   "against": 0,
+   "agree": 5,
+   "align": "Aligned",
+   "away": "WSH",
+   "date": "2026-12-10",
+   "evidence": [
+    "E4",
+    "E1",
+    "E1",
+    "E2",
+    "E8"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "2026020509",
+   "home": "SEA",
+   "id": "nhl|2026020509|game|total|hi",
+   "line": 6.5,
+   "lines": [
+    "SEA GAME total, 5 straight O",
+    "WSH GAME total, leans O 17 of 28",
+    "SEA GAME total, leans O 18 of 29"
+   ],
+   "mkt": "total",
+   "net": 6,
+   "other": null,
+   "pick": "Game Over 6.5",
+   "posted": "2026-12-10T05:05Z",
+   "price": -114,
+   "says": [
+    "SEA has gone Over in 5 straight games.",
+    "WSH has gone Over in 17 of 28 this season.",
+    "SEA has gone Over in 18 of 29 this season.",
+    "Matchup: both teams lean Over (Fireworks).",
+    "Season scoring averages project 7.1, against a total of 6.5."
+   ],
+   "seg": "game",
+   "sel": "hi",
+   "sport": "nhl",
+   "start": "2026-12-11T02:30:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Rider"
+   ],
+   "tier": "A"
   }
  },
  "v": 2

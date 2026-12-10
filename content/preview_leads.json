@@ -1182,5 +1182,61 @@
    "start": "2026-12-10T00:00:00Z",
    "trend": "Fade big underdogs (Game ML)"
   }
+ },
+ "2026-12-10": {
+  "all": {
+   "away": "EDM",
+   "chip": "EDM BTTS NO 1P · 27 OF 33",
+   "home": "BUF",
+   "id": "2026020499",
+   "sport": "nhl",
+   "start": "2026-12-11T00:00:00Z",
+   "trend": "EDM has gone BTTS No"
+  },
+  "nba": {
+   "away": "tor",
+   "chip": "MIL UNDER 1Q TOTAL · 18 OF 24",
+   "home": "mil",
+   "id": "401937112",
+   "sport": "nba",
+   "start": "2026-12-11T01:00Z",
+   "trend": "MIL has gone Under the 1st quarter total"
+  },
+  "ncaab": {
+   "away": "long-beach-state-beach",
+   "chip": "LBSU OVER 1H TOTAL · 8 OF 10",
+   "home": "illinois-state-redbirds",
+   "id": "401924269",
+   "sport": "ncaab",
+   "start": "2026-12-11T00:00Z",
+   "trend": "LBSU has gone Over the 1st half total"
+  },
+  "ncaaf": {
+   "away": "navy-midshipmen",
+   "chip": "NAVY OVER 1H TOTAL · 8 OF 11",
+   "home": "army-black-knights",
+   "id": "401862844",
+   "sport": "ncaaf",
+   "start": "2026-12-12T20:00Z",
+   "trend": "NAVY has gone Over the 1st half total"
+  },
+  "nfl": {
+   "away": "lar",
+   "chip": "SF WON 1H · 10 OF 12",
+   "home": "sf",
+   "id": "401873120",
+   "sport": "nfl",
+   "start": "2026-12-13T21:25Z",
+   "trend": "SF has won the 1st half"
+  },
+  "nhl": {
+   "away": "EDM",
+   "chip": "EDM BTTS NO 1P · 27 OF 33",
+   "home": "BUF",
+   "id": "2026020499",
+   "sport": "nhl",
+   "start": "2026-12-11T00:00:00Z",
+   "trend": "EDM has gone BTTS No"
+  }
  }
 }
