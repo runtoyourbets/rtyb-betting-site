@@ -5071,13 +5071,14 @@
    "sel": "home",
    "sport": "ncaab",
    "start": "2026-12-09T23:30Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Hot",
     "Road Weary"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.7692
   },
   "ncaab|401909519|1h|total|lo": {
    "against": 0,
@@ -5124,13 +5125,14 @@
    "sel": "lo",
    "sport": "ncaab",
    "start": "2026-12-09T23:30Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Under",
     "Hot",
     "Road Weary"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "ncaab|401909528|1h|ats|home": {
    "against": 0,
@@ -5577,12 +5579,13 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-09T23:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Over",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "ncaab|401909732|1h|total|lo": {
    "against": 2,
@@ -9422,6 +9425,12 @@
    "agree": 3,
    "align": "Mixed",
    "away": "michigan-state-spartans",
+   "close": {
+    "line": -2.5,
+    "price": -110
+   },
+   "clv": 0.0116,
+   "clv_line": 0.0,
    "date": "2026-12-09",
    "evidence": [
     "E1",
@@ -9469,6 +9478,12 @@
    "agree": 4,
    "align": "Mixed",
    "away": "michigan-state-spartans",
+   "close": {
+    "line": 66.5,
+    "price": -111
+   },
+   "clv": -0.0194,
+   "clv_line": -2.0,
    "date": "2026-12-09",
    "evidence": [
     "E1",
