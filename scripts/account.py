@@ -9,9 +9,9 @@ scripts/nav.py; this script switches them by state (classes on <html>):
 
 The avatar is their initials (no photo uploads), purple for Free, gold for
 Premium. The menu (layout B, Chris, Dec 3): initials, name and plan, then
-ACCOUNT (Profile · Plan & billing), SETTINGS (Dark mode, the switch
-#themeToggle that each page's own script wires · Daily card email, added by
-access.js · Newsletter settings), the gold Go Premium box for free members,
+ACCOUNT (Profile · Plan & billing · About Run To Your Bets), SETTINGS (Dark mode,
+the switch #themeToggle that each page's own script wires; Daily card email and
+Newsletter settings out for now, Chris Dec 10), the gold Go Premium box for free members,
 then Sign out. Alerts is left out for now. Profile and Plan & billing open
 /account/ (scripts/plans_pages.py; Dec 3).
 
@@ -31,7 +31,6 @@ Every tap target is at least 44x44. CSS lives in template.html (site.css).
 def account_html(root):
     """The avatar and its menu; `root` prefixes the links ('/' on sport
     pages, the relative depth on the home-style pages)."""
-    href = f'{root}#premium'
     import about_page
     about = f'<a class="acct-item" href="{root}about/">About Run To Your Bets</a>\n' if about_page.live() else ''
     return f'''<div class="acct" id="acctM">
@@ -44,7 +43,6 @@ def account_html(root):
           <a class="acct-item" href="{root}account/#billing">Plan &amp; billing</a>
           {about}          <p class="acct-label">Settings</p>
           <button class="acct-item acct-dark" id="themeToggle" type="button" role="switch" aria-checked="false">Dark mode <span class="acct-switch" aria-hidden="true"></span></button>
-          <a class="acct-item" id="acctNews" href="{href}">Newsletter settings</a>
           <button class="acct-item acct-out" id="acctSignOut" type="button">Sign out</button>
         </div>
       </div>

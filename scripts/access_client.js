@@ -791,9 +791,7 @@
     var menu = document.getElementById('acctMenu');
     if (menu && !menu.querySelector('[data-acc-go]')) {
       var out = menu.querySelector('#acctSignOut');
-      // menu layout B (Chris, Dec 3): Daily card email under Settings, Go Premium just above Sign out
-      var news = menu.querySelector('#acctNews') || out;
-      news.insertAdjacentHTML('beforebegin', '<button type="button" class="acct-item" data-daily-card role="switch" aria-checked="false">Daily card email <span class="acct-switch" aria-hidden="true"></span></button>');
+      // Go Premium just above Sign out (Chris, Dec 10: no Daily card email or Newsletter settings for now)
       out.insertAdjacentHTML('beforebegin', '<button type="button" class="acct-item acc-go" data-acc-go data-acc-open="premium">Go Premium</button>');
     }
     var go = menu && menu.querySelector('[data-acc-go]');
