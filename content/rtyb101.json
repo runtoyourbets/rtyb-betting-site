@@ -210,10 +210,6 @@
    "title": "Trends",
    "steps": [
     {
-     "title": "League Trends",
-     "text": "Situations across the league this season, with today's games that fit them."
-    },
-    {
      "title": "Matchup Trends",
      "text": "Today's games grouped by type: Fireworks, Lockdown, Mismatch and more."
     },
@@ -222,12 +218,22 @@
      "text": "Team badges by season, last 10, home or road."
     },
     {
+     "title": "League Trends",
+     "text": "Situations across the league this season, with today's games that fit them."
+    },
+    {
      "title": "Compare to the league",
      "text": "Each trend shows the league average beside it, so you can tell what is real."
     }
    ],
-   "tips": [],
-   "live": null
+   "tips": [
+    {
+     "text": "Trends are based on what's happened, not what's going to happen.",
+     "sports": []
+    }
+   ],
+   "live": null,
+   "saved": "2026-12-10T20:32Z"
   },
   "streaks": {
    "label": "Streaks",
