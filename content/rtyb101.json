@@ -406,7 +406,28 @@
     }
    ],
    "tips": [],
-   "live": null
+   "live": {
+    "show": true,
+    "new": true,
+    "title": "Stats",
+    "steps": [
+     {
+      "title": "Pick the segment",
+      "text": "Every market for the whole league, {seg} first."
+     },
+     {
+      "title": "Read a row",
+      "text": "Record, win % (pushes out) and units at the closing price."
+     },
+     {
+      "title": "Narrow it down",
+      "text": "Splits, Day of Week and Combos cut the same numbers other ways."
+     }
+    ],
+    "tips": []
+   },
+   "saved": "2026-12-10T20:35Z",
+   "published": "2026-12-10T20:35Z"
   },
   "splits": {
    "label": "Stats: Splits",
