@@ -1,0 +1,79 @@
+"""
+Telegram (Chris, Dec 9): posts to the Run To Your Bets channel through the bot.
+
+The bot (made in @BotFather, admin of the channel with Post messages only) posts
+with its token, the TELEGRAM_BOT_TOKEN secret on GitHub; the token never sits in
+the repo. Run from .github/workflows/telegram.yml.
+
+  python3 scripts/telegram_post.py --text "..."      a plain post
+  python3 scripts/telegram_post.py --test            a test post (Chris deletes it after)
+
+Every post goes to data_feed/telegram_log.json (when, kind, message id), so a
+re-run of a daily post can check it hasn't gone out already.
+"""
+import argparse
+import json
+import os
+import sys
+import urllib.error
+import urllib.parse
+import urllib.request
+from datetime import datetime, timezone
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CHANNEL = '@RunToYourBets'
+LOG = os.path.join(ROOT, 'data_feed', 'telegram_log.json')
+
+
+def api(method, params, token=None):
+    token = token or os.environ.get('TELEGRAM_BOT_TOKEN', '').strip()
+    if not token:
+        sys.exit('TELEGRAM_BOT_TOKEN is not set')
+    data = urllib.parse.urlencode(params).encode('utf-8')
+    req = urllib.request.Request(f'https://api.telegram.org/bot{token}/{method}', data=data)
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            out = json.load(r)
+    except urllib.error.HTTPError as e:   # Telegram explains the problem in the body
+        out = json.loads(e.read().decode('utf-8') or '{}')
+    if not out.get('ok'):
+        sys.exit(f"Telegram {method} failed: {out.get('description')}")
+    return out['result']
+
+
+def log_post(kind, msg):
+    try:
+        with open(LOG, encoding='utf-8') as f:
+            log = json.load(f)
+    except (OSError, ValueError):
+        log = []
+    log.append({'at': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%MZ'), 'kind': kind, 'id': msg.get('message_id')})
+    with open(LOG, 'w', encoding='utf-8') as f:
+        json.dump(log[-500:], f, indent=1)
+
+
+def post(text, kind='post', chat=CHANNEL):
+    """Send text (Telegram's HTML: <b>, <i>, <a href>) to the channel; returns the message."""
+    msg = api('sendMessage', {'chat_id': chat, 'text': text, 'parse_mode': 'HTML', 'disable_web_page_preview': 'true'})
+    log_post(kind, msg)
+    return msg
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--text')
+    ap.add_argument('--test', action='store_true')
+    a = ap.parse_args()
+    me = api('getMe', {})
+    print(f"bot: @{me.get('username')}")
+    if a.test:
+        msg = post('✅ Test post from the Run To Your Bets bot. This one gets deleted.', kind='test')
+    elif a.text:
+        msg = post(a.text)
+    else:
+        sys.exit('nothing to post: --text or --test')
+    print(f"posted message {msg.get('message_id')} to {CHANNEL}")
+
+
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,43 @@
+name: Telegram post
+
+# Posts to t.me/RunToYourBets through the bot (scripts/telegram_post.py; Chris, Dec 9).
+# Run by hand for now: Actions > Telegram post > Run workflow.
+on:
+  workflow_dispatch:
+    inputs:
+      kind:
+        description: "test: a test post; text: post the text below"
+        type: choice
+        options: [test, text]
+        default: test
+      text:
+        description: "The post (text kind only; Telegram HTML: <b>, <i>, <a href>)"
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rtyb-telegram
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v4
+      - name: Post
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          KIND: ${{ github.event.inputs.kind }}
+          TEXT: ${{ github.event.inputs.text }}
+        run: |
+          if [ "$KIND" = "test" ]; then python3 scripts/telegram_post.py --test; else python3 scripts/telegram_post.py --text "$TEXT"; fi
+      - name: Save the post log
+        run: |
+          git config user.name "rtyb-bot"
+          git config user.email "rtyb-bot@users.noreply.github.com"
+          git add data_feed/telegram_log.json
+          git commit -m "Telegram post log" || exit 0
+          for i in 1 2 3; do git pull --rebase -q && git push -q && exit 0; sleep 5; done
