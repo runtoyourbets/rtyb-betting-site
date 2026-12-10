@@ -7,7 +7,7 @@
 <meta name="description" content="NCAAB Omaha vs Jacksonville State on 11/27/26: Omaha won 78-69. 1st half closing lines and results, trends and head to head. 1 meeting since 2024-25.">
 <script type="application/ld+json" data-seo-text>{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://runtoyourbets.com/"}, {"@type": "ListItem", "position": 2, "name": "College Basketball", "item": "https://runtoyourbets.com/college-basketball/"}, {"@type": "ListItem", "position": 3, "name": "Matchups", "item": "https://runtoyourbets.com/college-basketball/matchups/"}, {"@type": "ListItem", "position": 4, "name": "Jacksonville State vs Omaha", "item": "https://runtoyourbets.com/college-basketball/matchups/jacksonville-state-vs-omaha/"}]}]}</script><!--seo--><link rel="icon" href="https://runtoyourbets.com/favicon.ico" sizes="48x48"><link rel="icon" href="https://runtoyourbets.com/assets/icons/favicon.svg" type="image/svg+xml"><link rel="icon" href="https://runtoyourbets.com/assets/icons/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="https://runtoyourbets.com/assets/icons/apple-touch-icon.png"><link rel="manifest" href="https://runtoyourbets.com/site.webmanifest"><meta property="og:type" content="website"><meta property="og:site_name" content="Run To Your Bets"><meta property="og:title" content="Omaha vs Jacksonville State Head to Head: First Half Results &amp; Trends | Run To Your Bets"><meta property="og:description" content="NCAAB Omaha vs Jacksonville State on 11/27/26: Omaha won 78-69. 1st half closing lines and results, trends and head to head. 1 meeting since 2024-25."><meta property="og:url" content="https://runtoyourbets.com/college-basketball/matchups/jacksonville-state-vs-omaha/"><meta property="og:image" content="https://runtoyourbets.com/assets/share/home.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://runtoyourbets.com/assets/share/home.jpg"><link rel="canonical" href="https://runtoyourbets.com/college-basketball/matchups/jacksonville-state-vs-omaha/"><script type="text/javascript" async src="https://subscribe-forms.beehiiv.com/attribution.js"></script><script>
 (function() {
-  var KEY = 'rtyb-tab', COOKIE = 'bhv_472a073a-28e9-4b25-9c4e-ff1a9bfe239d_subscribed=';
+  var KEY = 'rtyb-tab', COOKIE = 'bhv_472a073a-28e9-4b25-9c4e-ff1a9bfe239d_subscribed=', TALL = 140;
   function signedUp() {
     try { if (localStorage.getItem(KEY)) return true; } catch (e) {}
     return document.cookie.indexOf(COOKIE) >= 0;
@@ -17,10 +17,19 @@
     document.querySelectorAll('.ht-blur').forEach(function(el) { el.removeAttribute('aria-hidden'); });
   }
   window.addEventListener('message', function(e) {
-    if (e.origin !== 'https://subscribe-forms.beehiiv.com' || !e.data || e.data.type !== 'beehiiv:submitted') return;
-    try { localStorage.setItem(KEY, '1'); } catch (x) {}
+    if (e.origin !== 'https://subscribe-forms.beehiiv.com' || !e.data) return;
+    // Beehiiv hides its form for a reader already on the list but can leave the frame tall and
+    // empty (Chris, Dec 10): a form taller than one row means that, so show the "on the list" note
+    var big = e.data.type === 'beehiiv:styles' && parseFloat((e.data.payload || {}).height) > TALL;
+    if (e.data.type !== 'beehiiv:submitted' && !big) return;
+    if (!big) { try { localStorage.setItem(KEY, '1'); } catch (x) {} }   // remembered only after a real signup
     apply();
   });
+  // no word from Beehiiv but a tall, empty frame: the same
+  setTimeout(function() {
+    var f = document.querySelector('.rt-form iframe');
+    if (f && f.getBoundingClientRect().height > TALL) apply();
+  }, 8000);
   if (signedUp()) {
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply); else apply();
   }
