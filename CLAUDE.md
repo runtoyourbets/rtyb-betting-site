@@ -74,10 +74,11 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   (phones: a sheet): open, now, the move, "Moves like this" from data_feed/linecheck_records.json
   (30+ bets, units hidden for guests). Glossary: Line Check (term:line-check). Next: Picks unit sizes,
   Matchups / Odds arrows, then Edge Plays after the 3-season backtest.
-- Cards | List (Chris, Dec 9; scripts/listview_client.js, part of assets/access.js; template.html .lv-*): every
-  grid of Picks, Trends or Streaks cards (.tr-cards with .tr-card / .pk-card, .sl-cards with .ixs-card) gets a
-  Cards | List switch at the right of its section header (index pages: the page head; a sport's Picks: its filters),
-  every page and sport. One site-wide choice in localStorage rtyb-view, Cards by default. List draws the same cards
+- Cards | List (Chris, Dec 9; scripts/listview_client.js, part of assets/access.js; template.html .lv-*): on a
+  sport's own Picks, Streaks and Trends pages only (never Home, the arenas, the index or conference pages), every
+  card grid (.tr-cards, .sl-cards with .ixs-card, Matchup Trends' .mt-grid) gets a Cards | List switch at the
+  right of its section header (Picks: its filters), every sport. The pager (config pager) shows 3 at a time in
+  Cards, 5 in List (list_first / list_step), More then Less. One site-wide choice in localStorage rtyb-view, Cards by default. List draws the same cards
   as rows (locks, Line Check and links unchanged): trends show the first game and "+N more" (click opens the rest),
   picks the game, the pick and its first reason, streaks the team, the run and the next game; a locked card is a
   row with its button (free purple / Premium gold edge). The sport chip shows only where a grid mixes sports

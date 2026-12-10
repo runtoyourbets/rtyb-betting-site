@@ -556,7 +556,10 @@
       "#sportApp .sk-wgrid",
       "#skRecords .sk-list",
       ".pk-theme .pk-cards"
-    ]
+    ],
+    "list_first": 5,
+    "list_step": 5,
+    "_list": "Cards | List (Chris, Dec 9): the List view shows 5 at a time, More for the next 5, Less back to 5."
   },
   "features": {
     "due": "free",

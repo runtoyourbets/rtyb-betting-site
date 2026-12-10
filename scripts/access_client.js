@@ -95,7 +95,8 @@
   // when that changes. Gating then sees only the cards in view.
   var PG_ID = 0;
   function pageLists() {
-    var P = CFG.pager || {}, first = P.first || 3, step = P.step || 3;
+    var P = CFG.pager || {}, lv = document.documentElement.classList.contains('lv-list');
+    var first = (lv && P.list_first) || P.first || 3, step = (lv && P.list_step) || P.step || 3;   // List view: 5 at a time (Chris, Dec 9)
     (P.lists || []).forEach(function(sel) {
       document.querySelectorAll(sel).forEach(function(list) {
         var items = Array.prototype.filter.call(list.children, function(c) {
@@ -103,7 +104,7 @@
         });
         var sig = items.map(function(c) { return c.__pgi || (c.__pgi = ++PG_ID); }).join(',');
         var st = list.__pg || (list.__pg = { n: first, sig: sig });
-        if (st.sig !== sig) { st.sig = sig; st.n = first; }   // a new filter or sort: back to 3
+        if (st.sig !== sig || st.lv !== lv) { st.sig = sig; st.lv = lv; st.n = first; }   // a new filter, sort or view: back to the first page
         items.forEach(function(c, i) {
           var off = i >= st.n;
           if (off !== c.hasAttribute('data-pg-off')) { if (off) c.setAttribute('data-pg-off', ''); else c.removeAttribute('data-pg-off'); }
@@ -130,9 +131,10 @@
     if (!b) return;
     var bar = b.parentNode, list = bar.__list, P = CFG.pager || {};
     if (!list || !list.__pg) return;
-    if (b.getAttribute('data-pg') === 'more') list.__pg.n += P.step || 3;
+    var lv = document.documentElement.classList.contains('lv-list');
+    if (b.getAttribute('data-pg') === 'more') list.__pg.n += (lv && P.list_step) || P.step || 3;
     else {
-      list.__pg.n = P.first || 3;
+      list.__pg.n = (lv && P.list_first) || P.first || 3;
       var top = list.getBoundingClientRect().top;
       if (top < 0) window.scrollBy(0, top - 90);   // back to the top of the list when it folds
     }

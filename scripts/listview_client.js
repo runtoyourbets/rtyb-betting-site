@@ -1,28 +1,38 @@
 /* Cards | List (Chris, Dec 9): part of assets/access.js (scripts/access.py adds it).
- * Every grid of Picks, Trends or Streaks cards gets a Cards | List switch at the
- * right of its section's header (index pages: one in the page head). The choice is
+ * On a sport's own Picks, Streaks and Trends pages only (Chris, Dec 9: never Home, the arenas,
+ * the index or conference pages), every card grid gets a Cards | List switch at the right of
+ * its section's header (Picks: its filters). The choice is
  * one site-wide setting, remembered in this browser (localStorage rtyb-view), Cards
  * by default. List is the same cards drawn as rows by template.html's .lv-list rules,
  * so every lock (assets/access.js), Line Check badge and link works the same in both.
  * A trend row shows its first game and "+2 more"; a click on the row opens the rest.
- * The sport chip shows only where a grid mixes sports (the All pills). */
+ * The sport chip shows only where a grid mixes sports (the All pills). List pages 5 at a time
+ * (config pager list_first / list_step), Cards 3. Matchup Trends (.mt-grid) too. */
 (function () {
   if (window.RTYBListView) return;
   var KEY = 'rtyb-view', html = document.documentElement;
   var IC_CARDS = '<svg viewBox="0 0 14 14" aria-hidden="true"><rect x="1" y="1" width="5" height="5" rx="1" fill="currentColor"/><rect x="8" y="1" width="5" height="5" rx="1" fill="currentColor"/><rect x="1" y="8" width="5" height="5" rx="1" fill="currentColor"/><rect x="8" y="8" width="5" height="5" rx="1" fill="currentColor"/></svg>';
   var IC_LIST = '<svg viewBox="0 0 14 14" aria-hidden="true"><rect x="1" y="2" width="12" height="2" rx="1" fill="currentColor"/><rect x="1" y="6" width="12" height="2" rx="1" fill="currentColor"/><rect x="1" y="10" width="12" height="2" rx="1" fill="currentColor"/></svg>';
   function get() { try { return localStorage.getItem(KEY) === 'list' ? 'list' : 'cards'; } catch (e) { return 'cards'; } }
+  // only a sport's own Picks, Streaks and Trends pages (Chris, Dec 9): never Home, the arenas,
+  // the index pages or the conference pages, which keep their cards
+  function allowed() {
+    return !!document.querySelector('#sportApp[data-section="trends"], #sportApp[data-section="streaks"], .pk[data-pk-src]');
+  }
   function apply(v) {
-    html.classList.toggle('lv-list', v === 'list');
+    html.classList.toggle('lv-list', v === 'list' && allowed());
     document.querySelectorAll('.lv-sw [data-lv]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-lv') === v)); });
   }
-  function set(v) { try { localStorage.setItem(KEY, v); } catch (e) {} apply(v); }
-  apply(get());
-
+  function set(v) {
+    try { localStorage.setItem(KEY, v); } catch (e) {}
+    apply(v);
+    if (window.RTYBAccess && window.RTYBAccess.apply) window.RTYBAccess.apply();   // the pager: 5 at a time in List, 3 in Cards
+  }
   function kind(g) {
     if (g.querySelector(':scope > .pk-card')) return 'picks';
     if (g.querySelector(':scope > .tr-card')) return 'trends';
     if (g.querySelector(':scope > .ixs-card')) return 'streaks';
+    if (g.querySelector(':scope > .mt-game')) return 'matchups';
     return '';
   }
   function sw() {
@@ -55,7 +65,8 @@
     return l ? l.getAttribute('data-lc').split('|')[0] : '';
   }
   function scan() {
-    document.querySelectorAll('.tr-cards, .sl-cards').forEach(function (g) {
+    if (!allowed()) return;
+    document.querySelectorAll('.tr-cards, .sl-cards, .mt-grid').forEach(function (g) {
       var k = kind(g);
       if (!k) return;
       g.setAttribute('data-lv-kind', k);
@@ -86,6 +97,8 @@
   var t = null;
   function soon() { if (!t) t = setTimeout(function () { t = null; scan(); }, 60); }
   function start() {
+    apply(get());
+    if (window.RTYBAccess && window.RTYBAccess.apply && html.classList.contains('lv-list')) window.RTYBAccess.apply();
     scan();
     if (window.MutationObserver) new MutationObserver(soon).observe(document.body, { childList: true, subtree: true });
   }
