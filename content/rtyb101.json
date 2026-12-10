@@ -491,8 +491,39 @@
      "text": "Teams playing today are marked."
     }
    ],
-   "tips": [],
-   "live": null
+   "tips": [
+    {
+     "text": "Choosing Teams is a quick and easy way to see trends for days.",
+     "sports": []
+    }
+   ],
+   "live": {
+    "show": true,
+    "new": true,
+    "title": "Day of Week",
+    "steps": [
+     {
+      "title": "Pick a day",
+      "text": "Today opens first."
+     },
+     {
+      "title": "Pick segment and market",
+      "text": "Teams are ranked by how they have done on that day."
+     },
+     {
+      "title": "Look for today's teams",
+      "text": "Teams playing today are marked."
+     }
+    ],
+    "tips": [
+     {
+      "text": "Choosing Teams is a quick and easy way to see trends for days.",
+      "sports": []
+     }
+    ]
+   },
+   "saved": "2026-12-10T20:36Z",
+   "published": "2026-12-10T20:36Z"
   },
   "combos": {
    "label": "Stats: Combos",
