@@ -5699,6 +5699,12 @@
    "agree": 3,
    "align": "Mixed",
    "away": "queens-university-royals",
+   "close": {
+    "line": 80.5,
+    "price": -110
+   },
+   "clv": 0.0,
+   "clv_line": 1.0,
    "date": "2026-12-09",
    "evidence": [
     "E1",
@@ -5743,6 +5749,12 @@
    "agree": 4,
    "align": "Mixed",
    "away": "queens-university-royals",
+   "close": {
+    "line": 166.5,
+    "price": -105
+   },
+   "clv": -0.0116,
+   "clv_line": 2.0,
    "date": "2026-12-09",
    "evidence": [
     "E1",
@@ -8557,6 +8569,12 @@
    "agree": 4,
    "align": "Aligned",
    "away": "southeast-missouri-state-redhawks",
+   "close": {
+    "line": 155.5,
+    "price": -105
+   },
+   "clv": 0.0,
+   "clv_line": -1.0,
    "date": "2026-12-09",
    "evidence": [
     "E1",
@@ -11402,6 +11420,12 @@
    "agree": 5,
    "align": "Mixed",
    "away": "arkansas-pine-bluff-golden-lions",
+   "close": {
+    "line": -46.5,
+    "price": 100
+   },
+   "clv": -0.0238,
+   "clv_line": 2.0,
    "date": "2026-12-09",
    "evidence": [
     "E1",
