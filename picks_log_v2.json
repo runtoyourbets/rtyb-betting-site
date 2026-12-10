@@ -5395,6 +5395,12 @@
    "agree": 3,
    "align": "Mixed",
    "away": "northeastern-huskies",
+   "close": {
+    "line": 66.5,
+    "price": -111
+   },
+   "clv": -0.0194,
+   "clv_line": 2.0,
    "date": "2026-12-09",
    "evidence": [
     "E1",
@@ -7793,6 +7799,12 @@
    "agree": 4,
    "align": "Aligned",
    "away": "cal-state-northridge-matadors",
+   "close": {
+    "line": 78.5,
+    "price": -105
+   },
+   "clv": -0.0116,
+   "clv_line": 0.0,
    "date": "2026-12-09",
    "evidence": [
     "E4",
@@ -7839,6 +7851,12 @@
    "agree": 4,
    "align": "Aligned",
    "away": "cal-state-northridge-matadors",
+   "close": {
+    "line": 167.0,
+    "price": -110
+   },
+   "clv": 0.0046,
+   "clv_line": 2.5,
    "date": "2026-12-09",
    "evidence": [
     "E1",
@@ -8717,12 +8735,13 @@
    "sel": "home",
    "sport": "ncaab",
    "start": "2026-12-09T23:30Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.8333
   },
   "ncaab|401921013|game|total|hi": {
    "against": 0,
@@ -8773,12 +8792,13 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-09T23:30Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.9524
   },
   "ncaab|401921099|game|ats|home": {
    "against": 1,
