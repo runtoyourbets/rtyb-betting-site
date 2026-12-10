@@ -165,7 +165,7 @@
    },
    {
     "label": "NCAAB · Mount St. Mary's at Coppin State · 7:00 PM ET",
-    "trends": 4,
+    "trends": 3,
     "value": "ncaab:401920926"
    },
    {
@@ -185,7 +185,7 @@
    },
    {
     "label": "NBA · New Orleans Pelicans at Brooklyn Nets · 7:30 PM ET",
-    "trends": 10,
+    "trends": 11,
     "value": "nba:401937110"
    },
    {
@@ -195,7 +195,7 @@
    },
    {
     "label": "NBA · Portland Trail Blazers at Dallas Mavericks · 8:00 PM ET",
-    "trends": 14,
+    "trends": 16,
     "value": "nba:401938765"
    },
    {
@@ -255,7 +255,7 @@
    },
    {
     "label": "NBA · Denver Nuggets at Golden State Warriors · 10:00 PM ET",
-    "trends": 8,
+    "trends": 7,
     "value": "nba:401937114"
    },
    {
@@ -339,12 +339,12 @@
    },
    {
     "label": "New Orleans Pelicans at Brooklyn Nets · 7:30 PM ET",
-    "trends": 10,
+    "trends": 11,
     "value": "nba:401937110"
    },
    {
     "label": "Portland Trail Blazers at Dallas Mavericks · 8:00 PM ET",
-    "trends": 14,
+    "trends": 16,
     "value": "nba:401938765"
    },
    {
@@ -359,7 +359,7 @@
    },
    {
     "label": "Denver Nuggets at Golden State Warriors · 10:00 PM ET",
-    "trends": 8,
+    "trends": 7,
     "value": "nba:401937114"
    },
    {
@@ -442,7 +442,7 @@
    },
    {
     "label": "Mount St. Mary's at Coppin State · 7:00 PM ET",
-    "trends": 4,
+    "trends": 3,
     "value": "ncaab:401920926"
    },
    {
