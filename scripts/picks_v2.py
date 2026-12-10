@@ -47,6 +47,7 @@ segment is final, with the closing price and CLV saved.
   python3 scripts/picks_v2.py dry [YYYY-MM-DD]     today's picks, printed, nothing saved
   python3 scripts/picks_v2.py backtest [sport ...]  both seasons, as-of-date evidence, graded at the close
 """
+import glob
 import json
 import os
 import re
@@ -152,7 +153,11 @@ def load_doc(sp, which='current'):
     cur = read_json(data_path(sp), {}) or {}
     if which == 'current':
         return cur
-    hist = read_json(os.path.join(ROOT, sp['slug'], 'history-games.json' if sp['key'] == 'nhl' else 'history.json'), {}) or {}
+    if which == 'prev2':   # the season before last (history-{season}.json; the systems backtest, Dec 10)
+        older = sorted(glob.glob(os.path.join(ROOT, sp['slug'], 'history-20*.json')))
+        hist = read_json(older[-1], {}) or {} if older else {}
+    else:
+        hist = read_json(os.path.join(ROOT, sp['slug'], 'history-games.json' if sp['key'] == 'nhl' else 'history.json'), {}) or {}
     doc = dict(cur)
     doc['games'] = hist.get('games') or {}
     doc['season'], doc['seasonLabel'] = hist.get('season'), hist.get('seasonLabel')
@@ -974,13 +979,14 @@ def backtest(keys, out_path=None):
     return report
 
 
-def backtest_all(keys, out_path=None):
-    """Picks Edge (Dec 4): every candidate on every final game of both seasons, graded at the saved price."""
+def backtest_all(keys, out_path=None, seasons=('prev', 'current')):
+    """Picks Edge (Dec 4): every candidate on every final game of both seasons, graded at the saved price.
+    seasons=('prev2', 'prev', 'current'): three seasons (the systems backtest, Dec 10)."""
     R = rules()
     out = []
     for key in keys:
         sp = sports.BY_KEY[key]
-        for which in ('prev', 'current'):
+        for which in seasons:
             doc = load_doc(sp, which)
             season = Season(sp, doc)
             lg = League(sp, doc)
@@ -1004,6 +1010,7 @@ def backtest_all(keys, out_path=None):
                     for k in ('says', 'other', 'lines'):
                         p.pop(k, None)
                     p['season'], p['status'], p['units'] = which, r, units(r, p['price'])
+                    p['sc'] = (seg_res(g, p['seg']) or {}).get('sc')   # [away, home]: for grading at another line
                     out.append(p)
             print(f"{key} {which}: {len(days)} days, {sum(1 for p in out if p['sport'] == key and p['season'] == which)} candidates", flush=True)
     if out_path:
