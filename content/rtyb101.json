@@ -99,7 +99,32 @@
     }
    ],
    "tips": [],
-   "live": null
+   "live": {
+    "show": true,
+    "new": true,
+    "title": "Matchups",
+    "steps": [
+     {
+      "title": "Pick the day and segment",
+      "text": "Today opens first. Use the date bar or calendar for any past day."
+     },
+     {
+      "title": "Read a card",
+      "text": "The {line}, total and moneyline for each game, with the best price."
+     },
+     {
+      "title": "After the game",
+      "text": "Every bet turns green or red, with the segment score and the final underneath."
+     },
+     {
+      "title": "Open a game",
+      "text": "Tap the teams for the matchup page: odds, head to head, trends and streaks."
+     }
+    ],
+    "tips": []
+   },
+   "saved": "2026-12-10T20:28Z",
+   "published": "2026-12-10T20:28Z"
   },
   "picks": {
    "label": "Picks",
