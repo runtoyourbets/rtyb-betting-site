@@ -51,12 +51,7 @@
      "text": "The Open column is where the line started, so you can see how far it has moved."
     }
    ],
-   "tips": [
-    {
-     "text": "Half a point can be the difference between a loss and a push.",
-     "sports": []
-    }
-   ],
+   "tips": [],
    "live": {
     "show": true,
     "new": true,
@@ -82,7 +77,7 @@
      }
     ]
    },
-   "saved": "2026-12-10T20:24Z"
+   "saved": "2026-12-10T20:25Z"
   },
   "matchups": {
    "label": "Matchups",
