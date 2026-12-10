@@ -289,11 +289,41 @@
    ],
    "tips": [
     {
-     "text": "Home and road streaks only count when the team is home, or on the road.",
+     "text": "Learning when to ride or fade a streak is your own decision.",
      "sports": []
     }
    ],
-   "live": null
+   "live": {
+    "show": true,
+    "new": true,
+    "title": "Streaks",
+    "steps": [
+     {
+      "title": "Pick a segment and market",
+      "text": "Start with the {seg}, or tap All for every market."
+     },
+     {
+      "title": "Read the chip",
+      "text": "The number is how many in a row. The hotter the color, the longer the run."
+     },
+     {
+      "title": "Check tonight's game",
+      "text": "The opponent and start time sit under each streak."
+     },
+     {
+      "title": "Look at Line Check",
+      "text": "The arrow shows if the line moved with the streak or against it."
+     }
+    ],
+    "tips": [
+     {
+      "text": "Learning when to ride or fade a streak is your own decision.",
+      "sports": []
+     }
+    ]
+   },
+   "saved": "2026-12-10T20:34Z",
+   "published": "2026-12-10T20:34Z"
   },
   "due": {
    "label": "Due Factor",
