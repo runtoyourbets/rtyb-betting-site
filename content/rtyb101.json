@@ -449,7 +449,28 @@
     }
    ],
    "tips": [],
-   "live": null
+   "live": {
+    "show": true,
+    "new": true,
+    "title": "Splits",
+    "steps": [
+     {
+      "title": "Find the spot",
+      "text": "Rest, travel, favorite size, the posted total, after a win or loss."
+     },
+     {
+      "title": "Compare the rows",
+      "text": "Put a spot next to its opposite, like a back-to-back against fresh legs."
+     },
+     {
+      "title": "Find today's game",
+      "text": "Then look for tonight's games that fit the spot."
+     }
+    ],
+    "tips": []
+   },
+   "saved": "2026-12-10T20:35Z",
+   "published": "2026-12-10T20:35Z"
   },
   "days": {
    "label": "Stats: Day of Week",
