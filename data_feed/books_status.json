@@ -41,7 +41,7 @@
   },
   "111": {
    "coverage": {
-    "nba": 100,
+    "nba": 57,
     "ncaab": 0,
     "ncaaf": 0,
     "nfl": 100,
@@ -223,7 +223,7 @@
   },
   "betus": {
    "coverage": {
-    "nba": 100,
+    "nba": 97,
     "ncaab": 0,
     "ncaaf": 100,
     "nfl": 100,
