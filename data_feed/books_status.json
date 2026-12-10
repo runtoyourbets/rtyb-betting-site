@@ -2,8 +2,8 @@
  "books": {
   "1": {
    "coverage": {
-    "nba": 57,
-    "ncaab": 92,
+    "nba": 100,
+    "ncaab": 95,
     "ncaaf": 100,
     "nfl": 100,
     "nhl": 100
@@ -44,7 +44,7 @@
     "nba": 73,
     "ncaab": 0,
     "ncaaf": 0,
-    "nfl": 100,
+    "nfl": 93,
     "nhl": 0
    },
    "group": "Exchange",
@@ -68,7 +68,7 @@
   "2": {
    "coverage": {
     "nba": 100,
-    "ncaab": 55,
+    "ncaab": 58,
     "ncaaf": 100,
     "nfl": 100,
     "nhl": 100
@@ -81,7 +81,7 @@
   "20": {
    "coverage": {
     "nba": 57,
-    "ncaab": 85,
+    "ncaab": 87,
     "ncaaf": 100,
     "nfl": 100,
     "nhl": 90
@@ -94,7 +94,7 @@
   "36": {
    "coverage": {
     "nba": 100,
-    "ncaab": 83,
+    "ncaab": 87,
     "ncaaf": 100,
     "nfl": 100,
     "nhl": 100
@@ -133,7 +133,7 @@
   "66": {
    "coverage": {
     "nba": 100,
-    "ncaab": 87,
+    "ncaab": 90,
     "ncaaf": 100,
     "nfl": 100,
     "nhl": 0
@@ -159,7 +159,7 @@
   "89": {
    "coverage": {
     "nba": 100,
-    "ncaab": 85,
+    "ncaab": 88,
     "ncaaf": 100,
     "nfl": 100,
     "nhl": 0
@@ -171,7 +171,7 @@
   },
   "ballybet": {
    "coverage": {
-    "nba": 57,
+    "nba": 73,
     "ncaab": 0,
     "ncaaf": 40,
     "nfl": 100,
@@ -197,7 +197,7 @@
   },
   "betparx": {
    "coverage": {
-    "nba": 57,
+    "nba": 73,
     "ncaab": 0,
     "ncaaf": 0,
     "nfl": 100,
@@ -210,7 +210,7 @@
   },
   "betrivers": {
    "coverage": {
-    "nba": 80,
+    "nba": 97,
     "ncaab": 78,
     "ncaaf": 40,
     "nfl": 100,
@@ -237,7 +237,7 @@
   "bovada": {
    "coverage": {
     "nba": 57,
-    "ncaab": 94,
+    "ncaab": 96,
     "ncaaf": 100,
     "nfl": 100,
     "nhl": 100
@@ -249,7 +249,7 @@
   },
   "fliff": {
    "coverage": {
-    "nba": 57,
+    "nba": 100,
     "ncaab": 0,
     "ncaaf": 100,
     "nfl": 100,
@@ -262,7 +262,7 @@
   },
   "hardrockbet": {
    "coverage": {
-    "nba": 57,
+    "nba": 100,
     "ncaab": 89,
     "ncaaf": 100,
     "nfl": 100,
@@ -275,7 +275,7 @@
   },
   "rebet": {
    "coverage": {
-    "nba": 3,
+    "nba": 0,
     "ncaab": 0,
     "ncaaf": 0,
     "nfl": 0,

@@ -80,7 +80,7 @@
   "games": [
    {
     "label": "NCAAB · Lamar at Portland · 4:00 PM ET",
-    "trends": 2,
+    "trends": 3,
     "value": "ncaab:401917565"
    },
    {
@@ -95,7 +95,7 @@
    },
    {
     "label": "NHL · Calgary Flames at New York Islanders · 7:00 PM ET",
-    "trends": 10,
+    "trends": 9,
     "value": "nhl:2026020504"
    },
    {
@@ -105,7 +105,7 @@
    },
    {
     "label": "NHL · Edmonton Oilers at Buffalo Sabres · 7:00 PM ET",
-    "trends": 4,
+    "trends": 8,
     "value": "nhl:2026020499"
    },
    {
@@ -115,7 +115,7 @@
    },
    {
     "label": "NHL · Pittsburgh Penguins at Florida Panthers · 7:00 PM ET",
-    "trends": 11,
+    "trends": 9,
     "value": "nhl:2026020503"
    },
    {
@@ -230,7 +230,7 @@
    },
    {
     "label": "NHL · Nashville Predators at Vancouver Canucks · 9:00 PM ET",
-    "trends": 8,
+    "trends": 9,
     "value": "nhl:2026020508"
    },
    {
@@ -417,7 +417,7 @@
   "games": [
    {
     "label": "Lamar at Portland · 4:00 PM ET",
-    "trends": 2,
+    "trends": 3,
     "value": "ncaab:401917565"
    },
    {
@@ -662,7 +662,7 @@
    },
    {
     "label": "Calgary Flames at New York Islanders · 7:00 PM ET",
-    "trends": 10,
+    "trends": 9,
     "value": "nhl:2026020504"
    },
    {
@@ -672,7 +672,7 @@
    },
    {
     "label": "Edmonton Oilers at Buffalo Sabres · 7:00 PM ET",
-    "trends": 4,
+    "trends": 8,
     "value": "nhl:2026020499"
    },
    {
@@ -682,7 +682,7 @@
    },
    {
     "label": "Pittsburgh Penguins at Florida Panthers · 7:00 PM ET",
-    "trends": 11,
+    "trends": 9,
     "value": "nhl:2026020503"
    },
    {
@@ -692,7 +692,7 @@
    },
    {
     "label": "Nashville Predators at Vancouver Canucks · 9:00 PM ET",
-    "trends": 8,
+    "trends": 9,
     "value": "nhl:2026020508"
    },
    {
