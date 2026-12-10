@@ -305,7 +305,7 @@ def footer_columns():
     rtyb = ([('About', '/about/')] if about_page.live() else []) + [('Preview', '/preview/'), ('Matchups', '/matchups/')]
     if sports.PICKS_LIVE:
         rtyb.append(('Picks', '/picks/'))
-    rtyb += [('The Running Tab', '#running-tab'), ('Contact', 'mailto:info@runtoyourbets.com'),
+    rtyb += [('The Running Tab', '#running-tab')] + list(sports.SOCIALS) + [('Contact', 'mailto:info@runtoyourbets.com'),
              ('Privacy', '/privacy/'), ('Terms', '/terms/')]
     cols.append(('Run To Your Bets', rtyb))
     return cols
@@ -313,6 +313,18 @@ def footer_columns():
 
 def rooted(href):
     return '__ROOT__' + href[1:] if href.startswith('/') else href
+
+
+# the social accounts under the footer's logo (sports.SOCIALS; Chris, Dec 9): icon and name
+SOCIAL_ICONS = {
+    'Telegram': '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.4 4.3 2.9 11.4c-1 .4-1 1.6 0 1.9l4.7 1.5 1.8 5.6c.2.7 1.1.9 1.6.4l2.6-2.5 4.9 3.6c.6.4 1.4.1 1.6-.6l3.2-15.2c.2-.9-.7-1.6-1.9-1.8ZM9.9 14.6l-.4 3.7-1.4-4.4 9.6-6.2-7.8 6.9Z"/></svg>',
+}
+
+
+def socials():
+    links = ''.join(f'<a class="sf-soc" href="{esc(h)}" target="_blank" rel="noopener" aria-label="Run To Your Bets on {esc(t)}">'
+                    f'{SOCIAL_ICONS.get(t, "")}<span>{esc(t)}</span></a>' for t, h in sports.SOCIALS)
+    return f'<p class="sf-socials">{links}</p>' if links else ''
 
 
 def footer():
@@ -325,7 +337,7 @@ def footer():
   <div class="sf-inner">
     <div class="sf-top">
       <div class="sf-brand"><a class="sf-logo" href="__ROOT__" aria-label="Run To Your Bets home">__LOGO_SVG__</a>
-        <p class="sf-line"><span class="sf-long">First period, quarter, half and inning betting. Odds, stats and trends for 7 sports, graded every night. Run to yours with the numbers.</span><span class="sf-short">First period, quarter, half and inning betting. Run to yours with the numbers.</span></p></div>
+        <p class="sf-line"><span class="sf-long">First period, quarter, half and inning betting. Odds, stats and trends for 7 sports, graded every night. Run to yours with the numbers.</span><span class="sf-short">First period, quarter, half and inning betting. Run to yours with the numbers.</span></p>{socials()}</div>
       <div class="sf-signup" id="running-tab"><h2>Get the Running Tab</h2><p>Free newsletter: last night&rsquo;s results, tonight&rsquo;s spots.</p><!--signup:footer--></div>
     </div>
     <div class="sf-cols">{cols}</div>

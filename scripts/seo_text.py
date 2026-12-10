@@ -337,7 +337,8 @@ def home_graph():
     alt = ['RTYB', 'runtoyourbets', 'Run to Your Bets', 'runtoyourbets.com']
     return [{'@type': 'WebSite', 'name': SITE, 'alternateName': alt, 'url': base},
             {'@type': 'Organization', 'name': SITE, 'alternateName': alt, 'url': base,
-             'logo': {'@type': 'ImageObject', 'url': f'{base}assets/icons/icon-512.png', 'width': 512, 'height': 512}}]
+             'logo': {'@type': 'ImageObject', 'url': f'{base}assets/icons/icon-512.png', 'width': 512, 'height': 512},
+             'sameAs': [h for _, h in sports.SOCIALS]}]   # the social accounts (Dec 9)
 
 
 def faq_graph(md):

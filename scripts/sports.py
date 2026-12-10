@@ -536,6 +536,9 @@ def section_path(sport, section):
 
 # college sports with conference pages (scripts/conferences.py LAUNCH's keys)
 CONF_SPORTS = ('ncaab', 'ncaaf', 'ncaabase')
+# Run To Your Bets' social accounts (Chris, Dec 9): the footer's links and the home page's
+# Organization sameAs (seo_text); add X, Instagram... here as they open
+SOCIALS = [('Telegram', 'https://t.me/RunToYourBets')]
 # College sports (Chris, Dec 9): a game shows on Odds and Matchups (and the slate cards built from
 # them) only once this many books post a line for it; lower-division games never get lines. Game
 # Logs and team pages still show every game. assets/sport.js MIN_BOOKS mirrors it.
