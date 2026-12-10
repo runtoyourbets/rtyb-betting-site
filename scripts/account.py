@@ -33,7 +33,7 @@ def account_html(root):
     pages, the relative depth on the home-style pages)."""
     href = f'{root}#premium'
     import about_page
-    about = f'<a class="acct-item" href="{root}about/">Why Run To Your Bets</a>\n' if about_page.live() else ''
+    about = f'<a class="acct-item" href="{root}about/">About Run To Your Bets</a>\n' if about_page.live() else ''
     return f'''<div class="acct" id="acctM">
       <div class="acct-user" hidden>
         <button class="acct-avatar" id="acctAvatar" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="acctMenu" aria-label="Account menu"><span class="acct-face" id="acctFace"></span></button>

@@ -1,88 +1,60 @@
 ---
-status: hidden
-title: Why Run To Your Bets
-description: Why Chris built Run To Your Bets - first quarters, first halves, first periods and first innings, built on stats, trends and streaks for bets that cash sooner.
-lead: Bets that cash sooner. Built on stats, for the first segments nobody else covers.
+title: About Run To Your Bets
+description: Why Chris built Run To Your Bets: clean stats, trends and streaks for first quarters, first halves, first periods and first innings, the bets that cash sooner.
+lead: Simplicity is underrated. So is getting paid by the 2nd quarter.
 ---
 
 ## Why I built it
 
-Run To Your Bets is pretty much the way I bet these days. It's not that I don't have the time. I just don't want to spend it sitting around watching games for hours, because that's what I used to do: 12 hours on a Sunday for the NFL, 5 hours on an NBA or NHL night. Maybe I just got older. Maybe I just got tired of it.
+We live in a world of convenience, where almost any information is at your fingertips. In sports betting, most of the data out there is accurate. The problem is how you find it and how you see it: cluttered, clunky and a pain to piece together.
 
-I've always joked that betting on football is like playing blackjack. You might win, you might lose, but either way you're sitting there doing the same thing for hours, and you wind up getting drunk afterward. Now that I appreciate my time more, I focus on bets that cash sooner.
+I've always been a bit of a data nerd, constantly asking questions I couldn't find quick answers to. So I built Run To Your Bets for myself. I wanted a clean, crisp site where I could pull up the exact numbers I needed in seconds, focused on the markets that rarely get covered the right way anywhere else: [first periods, first quarters, first halves](/betting-guides/first-segment-betting/), second halves and [first innings](/betting-guides/nrfi-yrfi/).
 
-I still play full games from time to time, which is why the site covers the game markets well. But most of my plays are first periods, first quarters, first halves, second halves, first innings and the first 5 innings. Everywhere I looked online, you could find some data and some stats, but it was hard to piece them together. There was a hole in the industry for these markets. They just weren't being covered. That's where Run To Your Bets came from.
+It also comes down to how my betting has changed. I used to sit and watch games for hours: 12 hours on a college football Saturday or an NFL Sunday, five hours on an NBA or NHL night. Don't get me started on the first two days of March Madness. If you're reading this, you've probably been there. Maybe you still are. No judgment here.
 
-## Where the name comes from
+Now that I value my time more, I focus on bets that cash sooner. A first-quarter bet is settled in about 30 minutes, and it can lead to the next bet, and maybe the one after that. I want to get down, sweat my action and move on: win cash, press, or go do something else. Run To Your Bets covers full games just as extensively, but [first-segment betting](/betting-guides/first-segment-betting/) is where this site was born.
 
-It's a play on running to your death, the way players charge in full speed in military video games. You go in hard and the outcome comes fast. Quick wins, quick losses. I enjoy them.
+## Built for convenience, not homework
 
-## It starts with stats
+I've been around this industry a long time, and I know most bettors lose over time. That's the reality of it. At the end of the day, betting is entertainment, like anything else.
 
-Stats are the foundation of all handicapping. It is what it is: it starts with stats. Here's how I look at the site:
+I also know not everybody is a do-it-yourself handicapper. Putting together winning NFL Sundays from scratch is practically a full-time job, and not everyone wants to put in those hours. Anybody can learn to cook, yet people still eat out and order delivery. It always comes back to convenience.
 
-- **Stats and data build trends.** A trend is something that keeps happening over a stretch of time: a season, a few weeks, a few days, however you want to measure it.
-- **Streaks live inside trends.** Trends are more general. Streaks are spot on. In my opinion, a streak always starts at 3.
-- **Every segment, every market.** For any trend or streak, I want to know the 1st quarter, the 1st half, the game and the 2nd half, for the spread, the total and the moneyline. In hockey, the moneyline, the puck line and both teams to score.
+My goal isn't to lecture you on bankroll management or turn you into a spreadsheet grinder. If you want to nerd out and build your own models, have at it. If you just want clean information served up fast so you can back up your instincts and make a play you feel good about, it's here. Use it, or don't.
 
-When does a trend start to mean something? It depends on the sport:
+## How the data works
 
-- **NHL and NBA:** about 10 games in. By the quarter pole you start to see some eye-opening stuff.
-- **MLB:** after the first month of action, once April is done.
-- **WNBA:** break the season into quarters and look after the first quarter of it.
-- **NFL and college football:** weekly sports are tough, college football most of all. I break the college season into three parts: 3 or 4 non-conference games, then 8 or 9 conference games, then the postseason. Something can pop in there, by league or by team, and with this many markets, that's where you say "I'm riding this" or "I'm not."
+Data is the foundation of all handicapping, and on Run To Your Bets everything builds from the ground up:
 
-## Due Factor
+- **Stats and Splits:** every league, [conference](/college-basketball/conferences/) and [team page](/nba/teams/) tracks records, game logs and situational [splits](/nba/stats/splits/): how a team performs as an underdog, on the road, in afternoon games or on [specific days of the week](/nba/stats/day-of-week/). I only keep a couple of seasons of data, because what's happening this season matters more than what happened years ago. Start with the [Stats](/stats/) pages.
+- **Trends and Streaks:** a [trend](/trends/) is what keeps happening over a stretch of time; a [streak](/streaks/) is what's happening right now, starting at 3 in a row. I generally wait until 10% to 20% of a season is played before trusting the numbers. Early on, the oddsmakers' lines and the eye test carry more weight.
+- **Due Factor:** over a season, most markets balance out near 50-50. When a market is hitting at 60% or 70% lately, the [Due Factor](/nba/due-factor/) flags that it may be due to swing back, and helps you check whether a hot run was sharp handicapping or just favorites cashing.
+- **Combos and Conferences:** see which parlay legs actually hit together in [Combos](/nba/stats/combos/) (like a team winning and the game going Over), or dive into the college conference pages for [basketball](/college-basketball/conferences/), [football](/college-football/conferences/) and [baseball](/college-baseball/conferences/) to see how teams shift once league play begins.
+- **Line Check and Picks:** every trend, streak and data-backed [Pick](/picks/) carries a Line Check showing whether the market has moved toward or away from that angle since the open, alongside the opening and current [odds](/odds/) across 20+ books. Odds refresh every 10 minutes, so if you're a heavy live line shopper, a dedicated odds screen is worth paying for, and I'm glad to share my reviews of the best ones. Past games and results, 2nd halves included, are all on [Matchups](/matchups/).
 
-Some people don't like to play the Due Factor. My personality is that I believe things balance out. Not every time, but more often than not, results land around 52-48. To win on a spread at -110 you need to hit about 52.4%, so it's pretty much a coin flip. When I see a market running at 60% or 70%, or well above the league's normal rate, I start thinking it's due to swing back.
+## Your bets, your rules
 
-It happened in the NHL this week. On Monday, every 1st period on the board went Under, 0-4. Tuesday's 10-game slate went 7-2 to the Over through the first 9. Does that happen every night? No. But it's something I look at.
+I don't have a problem with parlays, and like most bettors, I'm a fan of chasing a good jackpot when the spot is right. Run To Your Bets simply gives you clean numbers so you can run with your own narratives and stack your angle against the market. You look at the data and decide: this fits, or it doesn't. If they win, you win. If they lose, that's gambling. That's why they call it gambling and not winning.
 
-## Stats: find your spot
-
-You have to stay on top of the stats, especially the situational ones. That's where you find your spot on a team. How does a team do as an underdog or a favorite? On each day of the week? We're all human: some people treat the weekend like time off and some don't. How does a team do at night, in the afternoon, on the road? I want to know all of that, and the Stats pages have it.
-
-You can nerd out as much as you want. If there's something you don't see, ask me: "Hey CD, can you put this together?" The site itself is simple, and the stats are free. I wanted to give you that information in a clean, crisp way you can get to fast.
-
-## Combos
-
-For people who like same-game parlays and parlays, Combos shows what happens together. When a team is the favorite, does the game go Over or Under? As an underdog? And what does the whole league do? It's a cool thing to be able to measure.
-
-## Conferences
-
-College sports have conference pages. Does a conference lean to Overs? Is it top heavy, with favorites running the table? Should you just fade some teams? Who was the best team in non-conference play? Run To Your Bets has all of that, and it's there for you.
-
-## Matchups and Odds
-
-You can go back and look at past odds and results, 2nd halves included. A lot of people like to play and track the 2nd half, and the site shows 2nd half records too. If you're bunkering down for a full night of live betting, you can check how a team does after halftime, in this spot or that one. All the data is there, and you can toggle through it any way you want.
-
-The Odds page lets you pick from more than 20 sportsbooks and see them your way. It shows the opening line and the current odds, and lines refresh through the day. This isn't an odds screen. If you're a serious bettor, a good screen is worth paying for. Run To Your Bets is a data site, with Premium content built on that data.
-
-## The Running Tab
-
-The Running Tab is my newsletter. That's where I put my own spin on things: I'll sum up what the data is saying, tell you what I see and how I'm handicapping it. It may not be for you, but it's how I bet.
+If you want to see how I personally handicap the board each week, [subscribe free to The Running Tab](/about/#running-tab), my newsletter, where a bit more of my personality comes out. And if you're ever confused on a page, click the teal RTYB 101 button next to the title for a quick walkthrough. The [Betting Guides](/betting-guides/) and the [Glossary](/betting-guides/glossary/) explain every bet and every term.
 
 ## Free and Premium
 
-- **Free:** the stats, matchups and odds, in a clean presentation, for everyone.
-- **Premium:** the trends, the streaks and the picks built from them.
+- **Free:** the core data, matchups and odds in a clean layout for everyone, plus a free account unlocks a few trends, streaks and picks every day. [Create a free account](/login/)
+- **Premium:** full access to every trend, every streak and every pick built from them. [See the plans](/pricing/)
 
-[See the plans](/pricing/)
+Looking for an angle or dataset you don't see on the site? Want me to cover another sport? Email me at cd@runtoyourbets.com and let me know.
 
-## How to use each feature
+Thanks for joining!
 
-Step-by-step guides for every feature are coming here soon. Until then, jump in:
+CD
 
-- [Matchups](/matchups/)
-- [Odds](/odds/)
-- [Trends](/trends/)
-- [Streaks](/streaks/)
-- [Picks](/picks/)
-- [Stats](/stats/)
+*Bet what you can afford to lose. 21+. Gambling problem? Call 1-800-GAMBLER.*
+
+## Where to go next
+
 - [Betting Guides](/betting-guides/)
-
-## Ask me
-
-Something you want to see on the site? Email me at [info@runtoyourbets.com](mailto:info@runtoyourbets.com).
-
-- CD
+- [Sports Betting Glossary](/betting-guides/glossary/)
+- [The Running Tab newsletter](/about/#running-tab)
+- [Today's Trends](/trends/)
+- [Free vs. Premium plans](/pricing/)
