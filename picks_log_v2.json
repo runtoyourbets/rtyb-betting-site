@@ -8465,12 +8465,13 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-11T02:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Over",
     "Rider"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "ncaab|401920204|1h|total|hi": {
    "against": 0,
