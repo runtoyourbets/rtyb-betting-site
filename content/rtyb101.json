@@ -817,8 +817,7 @@
   }
  },
  "on_index": [
-  "picks",
-  "streaks"
+  "picks"
  ],
  "howto_live": true,
  "advanced": {},
