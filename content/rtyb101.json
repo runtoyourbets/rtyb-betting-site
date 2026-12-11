@@ -97,8 +97,8 @@
   },
   "matchups": {
    "label": "Matchups",
-   "show": true,
-   "new": true,
+   "show": false,
+   "new": false,
    "title": "Matchups",
    "steps": [
     {
@@ -143,8 +143,7 @@
     ],
     "tips": []
    },
-   "saved": "2026-12-10T20:28Z",
-   "published": "2026-12-10T20:28Z"
+   "saved": "2026-12-11T02:45Z"
   },
   "picks": {
    "label": "Picks",
