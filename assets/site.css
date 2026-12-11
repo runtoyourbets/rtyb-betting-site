@@ -3079,7 +3079,7 @@
     .fv-slate { grid-area: slate; } .fv-motd { grid-area: motd; } .fv-pair { grid-area: pair; } .fv-trends { grid-area: trends; }
     .fv-results { grid-area: results; } .fv-learn { grid-area: learn; }
     /* Chris, Nov 29: Slate, Big Numbers, Streaks to Watch, Hottest Trends, Yesterday's Results, Betting Guides */
-    .fv.fv-v2, .fv.fv-v2.fv-home { grid-template-rows: none; grid-template-areas: "slogan slogan" "hero hero" "yb yb" "slate slate" "bn bn" "pair pair" "trends trends" "picks picks" "leaders leaders" "conf conf" "results ad" "learn ad"; }
+    .fv.fv-v2, .fv.fv-v2.fv-home { grid-template-rows: none; grid-template-areas: "slogan slogan" "hero hero" "yb yb" "slate slate" "bn bn" "tm tm" "pair pair" "trends trends" "picks picks" "leaders leaders" "conf conf" "results ad" "learn ad"; }
     .fv-conf { grid-area: conf; }
     .fv-leaders { grid-area: leaders; }   /* Leaders, above Yesterday's Results (Chris, Dec 2) */
     .fv-leaders .ld-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -3095,7 +3095,7 @@
   @media (min-width: 900px) {
     .fr-pair { display: block; }
     .fr-pair .fr-line { display: inline; }
-    .fv.fv-v2.fv-home.fv-ybtop { grid-template-areas: "slogan hero" "slate slate" "bn bn" "pair pair" "trends trends" "picks picks" "leaders leaders" "conf conf" "results ad" "learn ad"; }
+    .fv.fv-v2.fv-home.fv-ybtop { grid-template-areas: "slogan hero" "slate slate" "bn bn" "tm tm" "pair pair" "trends trends" "picks picks" "leaders leaders" "conf conf" "results ad" "learn ad"; }
     .fv-conf { grid-area: conf; }
     .fv-ybtop .fv-hero { align-self: end; }
   }
