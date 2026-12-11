@@ -565,6 +565,25 @@ def best_hero(S, yday, hub=False):
     return yesterdays_best(S, yday, hero=True)
 
 
+def rtyb101_intro(root=''):
+    """Chris, Dec 11: a first-visit RTYB 101 card under the home page's product line, pointing at
+    /how-to-use/; shown until the visitor opens it or closes it (localStorage rtyb101-intro), and only
+    once the How to use page is live (content/rtyb101.json howto_live)."""
+    import howto_page
+    if not howto_page.is_live():
+        return ''
+    cap = howto_page.svg('cap', 20)
+    return (f'<div class="r101-intro" id="r101Intro" hidden><span class="r101-intro-ic" aria-hidden="true">{cap}</span>'
+            f'<p><b>New here?</b> RTYB 101 walks you through the site in a couple of minutes.</p>'
+            f'<a class="r101-intro-go" href="{root}how-to-use/">How to use Run To Your Bets</a>'
+            f'<button type="button" class="r101-intro-x" aria-label="Close">&times;</button></div>'
+            '<script>(function(){var k="rtyb101-intro",e=document.getElementById("r101Intro");if(!e)return;'
+            'try{if(localStorage.getItem(k))return;}catch(x){return;}e.hidden=false;'
+            'function done(){try{localStorage.setItem(k,"1");}catch(x){}}'
+            'e.querySelector(".r101-intro-go").addEventListener("click",done);'
+            'e.querySelector(".r101-intro-x").addEventListener("click",function(){done();e.hidden=true;});})();</script>')
+
+
 HOME_H1 = 'Run to Your Bets: First Period, Quarter, Half & Inning Betting'
 
 
@@ -584,7 +603,7 @@ def slogan(S, hub=False):
     if not hub:
         one = [f'<span class="fr-line">The First <span class="{c}">{w.title()}.</span></span>' for w, c in HOME_LINES]
         lines = ''.join(f'<span class="fr-pair">{" ".join(one[i:i + 2])}</span>' for i in range(0, len(one), 2))
-        return f'<h1 class="fr-big">{lines}</h1><p class="fr-lede">{esc(PRODUCT_LINE)}</p>'
+        return f'<h1 class="fr-big">{lines}</h1><p class="fr-lede">{esc(PRODUCT_LINE)}</p>{rtyb101_intro()}'
     sp = next(iter(S.values()))
     words = ['The ' + x['label'].replace('1st ', 'first ').lower() for x in sp.segments]
     return f'<p class="fr-slogan">{" &middot; ".join(words)}</p>'

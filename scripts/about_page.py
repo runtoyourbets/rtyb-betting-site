@@ -123,10 +123,20 @@ def plans(items):
     return f'<div class="ab-plans">{"".join(out)}</div>'
 
 
+def howto_box(root):
+    """The RTYB 101 box (Chris, Dec 11), once /how-to-use/ is live."""
+    import howto_page
+    if not howto_page.is_live():
+        return ''
+    return (f'<div class="ab-box ab-learn"><div class="ab-box-h"><span class="ab-cic" aria-hidden="true">{howto_page.svg("cap", 22)}</span>New here? RTYB 101</div>'
+            f'<p>Every page in a few quick steps, plus my tips.</p><a class="ab-learn-go" href="{root}how-to-use/">How to use Run To Your Bets</a></div>')
+
+
 def rail(jump, root, nxt_html):
     j = ''.join(f'<li><a href="#{sid}"><span class="ab-ric" aria-hidden="true">{svg(k, 18)}</span>{t}</a></li>' for sid, t, k in jump)
     return (f'<aside class="ab-rail" aria-label="On this page">'
             f'<div class="ab-box ab-jump"><div class="ab-box-k">Jump to</div><ul>{j}</ul></div>'
+            f'{howto_box(root)}'
             f'<div class="ab-box ab-prem"><div class="ab-box-h"><span class="ab-cic" aria-hidden="true">{svg("plans", 22)}</span>Free or Premium</div>'
             f'<p>Free: the core data, matchups and odds, plus a few trends, streaks and picks a day. Premium: every trend, streak and pick.</p>'
             f'<a class="btn-ghost" href="{root}login/">Create a free account</a><a class="btn-gold" href="{root}pricing/">See the plans</a></div>'

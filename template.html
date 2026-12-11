@@ -4138,6 +4138,18 @@ __THEME_HEAD__
     :root:not([data-theme="dark"]) .ab-quote blockquote { text-decoration: underline 4px var(--gold); text-underline-offset: 8px; }
   }
 
+  /* RTYB 101 first-visit card on the home page (Chris, Dec 11; front.rtyb101_intro) and the About rail's box: teal, learning only */
+  .r101-intro { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px; max-width: 720px; margin: 16px 0 4px; padding: 12px 14px; border: 1px solid var(--learn); border-radius: var(--card-radius); background: var(--learn-bg); }
+  .r101-intro[hidden] { display: none; }
+  .r101-intro-ic { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 10px; background: var(--learn-glow); color: var(--learn); }
+  .r101-intro p { flex: 1 1 220px; margin: 0; font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-body); color: var(--text); }
+  .r101-intro b { font-weight: var(--fw-team); }
+  .r101-intro-go, .ab-learn-go { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; border-radius: 10px; background: var(--learn); color: var(--bg); text-decoration: none;
+    font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); }
+  .r101-intro-x { flex: none; width: 44px; height: 44px; border: 0; background: none; color: var(--text-muted); cursor: pointer; font-family: var(--ff-body); font-size: var(--fs-ab-card); font-weight: var(--fw-body); }
+  .ab-learn { border-color: var(--learn); }
+  .ab-learn .ab-cic { background: var(--learn-bg); color: var(--learn); }
+
   /* ---- How to use (Chris, Dec 11; scripts/howto_page.py, /how-to-use/): RTYB 101 on one page ---- */
   .ht-page h1 { margin: 10px 0 0; }
   .ht-page .lead { max-width: 720px; }

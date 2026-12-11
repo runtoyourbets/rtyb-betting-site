@@ -421,7 +421,7 @@ out spans the row. Groups: Start here (3 tiles), Every day, Find an angle, Dig d
 1100px (sticky): On this page, CD's Tips (every page's tips), Learn the bets, Free account, The Running Tab; under 1100px
 the tips are a swipe row under Start here and the rail hides. Advanced (free): content/rtyb101.json `advanced` {sport:
 [{title, text, live}]}, a sport's section only with a live angle. `howto_live: false` keeps it noindexed and out of the
-sitemap while Chris reviews it. ItemList of HowTo data. Next: admin editing for Advanced, the About rail and home intro links.
+sitemap while Chris reviews it. ItemList of HowTo data. Once live, the same flag turns on the About rail's teal "New here? RTYB 101" box (about_page.howto_box) and the home page's first-visit card under the product line (front.rtyb101_intro: shown until opened or closed, localStorage rtyb101-intro). Next: admin editing for Advanced.
 
 ## Footer
 
