@@ -598,11 +598,28 @@ def merge_odds(admin, feed, oddsapi=None):
     return out
 
 
+def swapped_odds(o):
+    """A game's lines saved under the other team as home (Dec 11: ESPN relabels a neutral-site game's
+    home team after the odds were pulled; 17 College Basketball games, Duke-UConn among them, had
+    lines saved the other way round and showed nowhere): every away / home pair swapped."""
+    if not o:
+        return None
+
+    def sw(x):
+        if isinstance(x, dict):
+            y = {k: sw(v) for k, v in x.items()}
+            if 'away' in y and 'home' in y:
+                y['away'], y['home'] = y['home'], y['away']
+            return y
+        return x
+    return dict(o, away=o.get('home'), home=o.get('away'), segments=sw(o.get('segments') or {}))
+
+
 def grade_all(sp, games, odds):
     segs = [s['key'] for s in sp['segments']]
     fr = [s['key'] for s in sp.get('full_run') or []]
     for g in games:
-        o = odds.get(f"{g['date']}|{g['away']}|{g['home']}")
+        o = odds.get(f"{g['date']}|{g['away']}|{g['home']}") or swapped_odds(odds.get(f"{g['date']}|{g['home']}|{g['away']}"))
         so = (o or {}).get('segments') or {}
         # the Full Run's lines and results ride apart from the first
         # segments' (fo / fr in data.json), so every first-segment page,
