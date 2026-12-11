@@ -81,7 +81,7 @@
   "20": {
    "coverage": {
     "nba": 100,
-    "ncaab": 89,
+    "ncaab": 90,
     "ncaaf": 100,
     "nfl": 100,
     "nhl": 90
@@ -107,10 +107,10 @@
   "4": {
    "coverage": {
     "nba": 100,
-    "ncaab": 92,
+    "ncaab": 93,
     "ncaaf": 100,
     "nfl": 100,
-    "nhl": 92
+    "nhl": 96
    },
    "group": "Sportsbook",
    "last_seen": "2026-12-11",
@@ -184,8 +184,8 @@
   },
   "betonlineag": {
    "coverage": {
-    "nba": 97,
-    "ncaab": 62,
+    "nba": 100,
+    "ncaab": 65,
     "ncaaf": 100,
     "nfl": 100,
     "nhl": 100
@@ -211,7 +211,7 @@
   "betrivers": {
    "coverage": {
     "nba": 100,
-    "ncaab": 78,
+    "ncaab": 83,
     "ncaaf": 40,
     "nfl": 100,
     "nhl": 96
@@ -223,21 +223,21 @@
   },
   "betus": {
    "coverage": {
-    "nba": 97,
+    "nba": 100,
     "ncaab": 0,
     "ncaaf": 100,
     "nfl": 100,
-    "nhl": 92
+    "nhl": 100
    },
    "group": "Offshore",
-   "last_seen": "2026-12-10",
+   "last_seen": "2026-12-11",
    "name": "BetUS",
    "source": "The Odds API"
   },
   "bovada": {
    "coverage": {
     "nba": 100,
-    "ncaab": 94,
+    "ncaab": 99,
     "ncaaf": 100,
     "nfl": 100,
     "nhl": 100
@@ -263,7 +263,7 @@
   "hardrockbet": {
    "coverage": {
     "nba": 100,
-    "ncaab": 89,
+    "ncaab": 93,
     "ncaaf": 100,
     "nfl": 100,
     "nhl": 100
