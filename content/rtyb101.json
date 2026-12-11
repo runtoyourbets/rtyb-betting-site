@@ -120,8 +120,8 @@
    ],
    "tips": [],
    "live": {
-    "show": true,
-    "new": true,
+    "show": false,
+    "new": false,
     "title": "Matchups",
     "steps": [
      {
@@ -143,7 +143,8 @@
     ],
     "tips": []
    },
-   "saved": "2026-12-11T02:45Z"
+   "saved": "2026-12-11T02:45Z",
+   "published": "2026-12-11T02:45Z"
   },
   "picks": {
    "label": "Picks",
