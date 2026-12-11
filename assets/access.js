@@ -1478,7 +1478,7 @@
 /* Line Check: Top Moves (Chris, Dec 10): part of assets/access.js (scripts/access.py adds it).
  * Draws into any <section data-top-moves data-tm-sports='[[slug, label], ...]'>: the biggest line moves
  * since the open, one per game (its biggest), games still to start only (a game drops off at its start,
- * the next slides up), the soonest day with a move to come (football: the week's), 10 at most, ranked
+ * the next slides up), the soonest day with a move to come (football: the week's), 5 at most (phones 3, no arrows; Chris Dec 10), ranked
  * by size (spreads and totals: points x2; moneylines and price-only moves: no-vig % / 2), the earlier
  * start on a tie. Pills: the sports (Home, when 2+ have moves), then All + each segment with a move.
  * 5 at a time on a computer, 3 on phones, arrows for the rest. data-tm-link: an "All {sport} moves"
@@ -1561,7 +1561,7 @@
         list = list.filter(function (r) { return (r.g.day || '') === first; });
       }
       list.sort(function (a, b) { return b.size - a.size || ((a.g.st || '') < (b.g.st || '') ? -1 : 1); });
-      return list.slice(0, 10);
+      return list.slice(0, 5);
     }
     var out = { all: trim(all) };
     Object.keys(bySeg).forEach(function (s) { out[s] = trim(bySeg[s]); });
@@ -1620,31 +1620,27 @@
       });
       if (!have.length) return;
       var chip = document.querySelector('a[data-tm-chip]');
-      if (chip) { chip.hidden = false; var c = chip.querySelector('[data-tm-count]'); if (c) c.textContent = String(have[0].mv.all.length); }
-      var S = have[0], seg = 'all', page = 0;
+      if (chip) chip.hidden = false;
+      var S = have[0], seg = 'all';
       function per() { return window.matchMedia('(min-width: 900px)').matches ? 5 : 3; }
       function draw() {
         var segs = SEG_ORDER.filter(function (k) { return (S.mv[k] || []).length; });
         if (seg !== 'all' && segs.indexOf(seg) === -1) seg = 'all';
-        var list = S.mv[seg] || [], n = per(), pages = Math.max(1, Math.ceil(list.length / n));
-        if (page >= pages) page = pages - 1;
-        var a = page * n, b = Math.min(list.length, a + n);
+        var list = (S.mv[seg] || []).slice(0, per());
+        var cn = chip && chip.querySelector('[data-tm-count]');
+        if (cn) cn.textContent = String(Math.min(have[0].mv.all.length, per()));
         var head = (have.length > 1 ? pills('Sport', have.map(function (h) { return [h.slug, h.label]; }), S.slug, 'data-tm-sport') : '') +
           (segs.length > 1 ? pills('Segment', [['all', 'All']].concat(segs.map(function (k) { return [k, SEG_NAME[k] || k]; })), seg, 'data-tm-seg') : '');
-        var pager = list.length > n ? '<span class="tm-pg"><span class="tm-count">' + (a + 1) + '-' + b + ' of ' + list.length + '</span>' +
-          '<button type="button" class="tm-btn" data-tm-go="-1" aria-label="Previous moves"' + (page ? '' : ' disabled') + '>&lsaquo;</button>' +
-          '<button type="button" class="tm-btn" data-tm-go="1" aria-label="Next moves"' + (page < pages - 1 ? '' : ' disabled') + '>&rsaquo;</button></span>' : '';
         var more = link ? '<div class="fr-links"><a class="fr-more" href="' + root() + S.slug + '/odds/#top-moves">All ' + esc(S.label) + ' moves &rarr;</a></div>' : '';
-        body.innerHTML = '<div class="tm-bar">' + head + pager + '</div>' +
-          '<div class="tm-cards">' + list.slice(a, b).map(function (r) { return card(S.L, r); }).join('') + '</div>' +
+        body.innerHTML = '<div class="tm-bar">' + head + '</div>' +
+          '<div class="tm-cards">' + list.map(function (r) { return card(S.L, r); }).join('') + '</div>' +
           '<p class="tm-note">The biggest line moves since the open, one per game. A game drops off when it starts.</p>' + more;
       }
       body.onclick = function (e) {
-        var t = e.target.closest('[data-tm-go],[data-tm-seg],[data-tm-sport]');
+        var t = e.target.closest('[data-tm-seg],[data-tm-sport]');
         if (!t || t.disabled) return;
-        if (t.hasAttribute('data-tm-go')) page += +t.getAttribute('data-tm-go');
-        else if (t.hasAttribute('data-tm-seg')) { seg = t.getAttribute('data-tm-seg'); page = 0; }
-        else { S = have.filter(function (h) { return h.slug === t.getAttribute('data-tm-sport'); })[0] || S; seg = 'all'; page = 0; }
+        if (t.hasAttribute('data-tm-seg')) seg = t.getAttribute('data-tm-seg');
+        else { S = have.filter(function (h) { return h.slug === t.getAttribute('data-tm-sport'); })[0] || S; seg = 'all'; }
         draw();
       };
       draw();

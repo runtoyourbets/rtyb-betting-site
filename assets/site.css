@@ -3276,10 +3276,6 @@
   .tm-ic { color: var(--accent-purple-text); flex: none; }
   .tm-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 12px; }
   .tm-bar .fr-pills { margin: 0; }
-  .tm-pg { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; }
-  .tm-count { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
-  .tm-btn { width: 40px; height: 40px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--cell); color: var(--text); font-family: var(--ff-body); font-size: var(--fs-team); cursor: pointer; }
-  .tm-btn:disabled { color: var(--text-muted); opacity: .5; cursor: default; }
   .tm-cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .tm-cards > .st-card { margin: 0; }
   .tm-card { display: grid; gap: 8px; padding: 12px 14px; min-width: 0; }
@@ -3298,7 +3294,6 @@
   .tm-say { margin-left: auto; font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
   .tm-note { margin: 10px 0 0; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
   .fv-tm:has(> section[hidden]) { display: none; }
-  @media (max-width: 640px) { .tm-btn { width: 44px; height: 44px; } }
   @media (min-width: 900px) {
     .tm-cards { grid-template-columns: repeat(5, minmax(0, 1fr)); }
     .tm-card { justify-items: start; }

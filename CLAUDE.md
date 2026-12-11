@@ -80,7 +80,7 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   Line Check: Top Moves N ↓, solid gold, --gold / --on-gold), then the odds table, then The Big Numbers and
   Top Moves stacked under it. Home and every hub: after The Big Numbers (Home: sport pills), "All {sport} moves →" to
   the Odds page's #top-moves. Pills: All + each segment with a move. 5 cards a row on a computer, 3 stacked on phones,
-  arrows for the rest, 10 at most. From {slug}/linecheck.json (linecheck.sport_file adds as / hs / st / day / nb and
+  never more (Chris Dec 10: no arrows, no 10). From {slug}/linecheck.json (linecheck.sport_file adds as / hs / st / day / nb and
   logos {slug: [svg | d | l | '', color]}): each game's biggest move since the open, games still to start only (gone
   at the start, the next slides up), the soonest day with a move (football: the week's), ranked by size (points x2
   for spreads and totals, no-vig % / 2 for moneylines and price-only moves), the earlier start on a tie; college: 2+
