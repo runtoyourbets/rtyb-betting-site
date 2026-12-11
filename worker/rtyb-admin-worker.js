@@ -63,7 +63,7 @@
  *   /definitions/save   body: {entries: {id: {name, category, sports, short, long, status, show_last}}}
  *                        -- merges into content/definitions.json (the admin's Definitions tab)
  *   /rtyb101/get        body: {} -- content/rtyb101.json (RTYB 101, the how-to pill's words; the How to use tab)
- *   /rtyb101/save       body: {key, page: {show, new, title, steps: [{title, text}], tips: [{text, sports}]}, publish}
+ *   /rtyb101/save       body: {key, page: {show, new, title, steps: [{title, text}], tips: [{text, sports}]}, publish, on_index: [keys]}
  *                        -- saves that page's draft; publish: true also copies it to `live`, the copy the site shows
  *   /definitions/draft  body: {items: [{id, name, category, sports, calc, short}]} (up to 25) -- asks Claude
  *                        for a short (max 200 characters) and long definition each; writes nothing
@@ -236,6 +236,7 @@ function validateDefinitions(body) {
 
 const RTYB101 = "content/rtyb101.json";
 const R101_PAGES = ["hub", "odds", "matchups", "picks", "trends", "streaks", "due", "stats", "splits", "days", "combos", "teams", "team", "matchup", "conferences"];
+const R101_INDEX = ["picks", "trends", "streaks", "matchups", "odds", "stats"];   // all-sports index pages (Chris, Dec 11)
 const R101_SPORTS = ["nba", "nhl", "nfl", "ncaab", "ncaaf", "mlb", "wnba", "ncaabase"];
 
 // RTYB 101 (Chris, Dec 10): one page's how-to, cut to the limits scripts/rtyb101.py uses
@@ -263,6 +264,8 @@ async function saveRtyb101(env, body) {
   next.saved = new Date().toISOString().slice(0, 16) + "Z";
   if (body.publish) { next.live = { ...page }; next.published = next.saved; }
   doc.pages[body.key] = next;
+  // on_index (Chris, Dec 11): which all-sports index pages carry the pill; sent with every save, saved at once
+  if (Array.isArray(body.on_index)) doc.on_index = body.on_index.filter((k) => R101_INDEX.includes(k));
   return putText(env, RTYB101, `RTYB 101: ${body.key} ${body.publish ? "published" : "draft"} (admin)`, JSON.stringify(doc, null, 1) + "\n");
 }
 

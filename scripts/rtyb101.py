@@ -22,6 +22,8 @@ PAGES = ('hub', 'odds', 'matchups', 'picks', 'trends', 'streaks', 'due', 'stats'
          'teams', 'team', 'matchup', 'conferences')
 MAX_STEPS, MAX_TIPS, MAX_TITLE, MAX_TEXT = 6, 4, 80, 240
 FIELDS = ('show', 'new', 'title', 'steps', 'tips')
+# the all-sports index pages that can carry the pill (Chris, Dec 11): on only when listed in on_index
+INDEX_PAGES = ('picks', 'trends', 'streaks', 'matchups', 'odds', 'stats')
 
 
 def load(path=CONTENT):
@@ -53,6 +55,7 @@ def asset(doc=None):
             continue
         live = p.get('live')
         out[key] = {'live': clean_page(live) if isinstance(live, dict) else None, 'draft': clean_page(p)}
+    out['_on_index'] = [k for k in (doc.get('on_index') or []) if k in INDEX_PAGES]
     return out
 
 

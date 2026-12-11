@@ -2549,6 +2549,8 @@
     ['splits', 'Stats: Splits', 'nba/stats/splits/'], ['days', 'Stats: Day of Week', 'nba/stats/day-of-week/'], ['combos', 'Stats: Combos', 'nba/stats/combos/'],
     ['teams', 'Teams index', 'nba/teams/'], ['team', 'Team pages', 'nba/teams/bos/'], ['matchup', 'Matchup pages', 'nba/matchups/bucks-vs-celtics/'],
     ['conferences', 'Conference pages', 'college-basketball/conferences/sec/']];
+  // the all-sports index pages that can carry the pill (Chris, Dec 11); content/rtyb101.json on_index
+  var R1_INDEX = { picks: '/picks/', trends: '/trends/', streaks: '/streaks/', matchups: '/matchups/', odds: '/odds/', stats: '/stats/' };
   var R1_SPORTS = [['nba', 'NBA'], ['nhl', 'NHL'], ['nfl', 'NFL'], ['ncaab', 'NCAAB'], ['ncaaf', 'NCAAF'], ['mlb', 'MLB'], ['wnba', 'WNBA'], ['ncaabase', 'College Baseball']];
   function r1Esc(x) { return String(x == null ? '' : x).replace(/[&<>"]/g, function(c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function r1Page(key) {
@@ -2587,7 +2589,8 @@
     }).join('');
     var ed = document.getElementById('r1Edit');
     ed.innerHTML = '<div class="row" style="justify-content:space-between"><h3 style="margin:0">' + r1Esc(meta[1]) + '</h3>' +
-      '<span class="row"><label><input type="checkbox" id="r1Show"' + (p.show !== false ? ' checked' : '') + '> Show the pill</label><label><input type="checkbox" id="r1New"' + (p.new !== false ? ' checked' : '') + '> NEW tag</label></span></div>' +
+      '<span class="row"><label><input type="checkbox" id="r1Show"' + (p.show !== false ? ' checked' : '') + '> On every sport\'s page</label>' +
+      (R1_INDEX[key] ? '<label><input type="checkbox" id="r1Ix"' + ((r1Doc.on_index || []).indexOf(key) !== -1 ? ' checked' : '') + '> On the all-sports page (' + R1_INDEX[key] + ')</label>' : '') + '<label><input type="checkbox" id="r1New"' + (p.new !== false ? ' checked' : '') + '> NEW tag</label></span></div>' +
       '<div style="margin-top:12px"><label for="r1Title">Window title (after RTYB 101)</label><input type="text" id="r1Title" maxlength="80" value="' + r1Esc(p.title) + '"></div>' +
       '<div class="r1-sec"><h3>STEPS (UP TO 6)</h3>' + (steps || '<p class="empty">No steps yet.</p>') + (p.steps.length < 6 ? '<button type="button" class="r1-add" id="r1AddStep">+ Add step</button>' : '') + '</div>' +
       '<div class="r1-sec tips"><h3>TIPS AND HINTS (OPTIONAL, UP TO 4)</h3>' + (tips || '<p class="empty">No tips.</p>') + (p.tips.length < 4 ? '<button type="button" class="r1-add" id="r1AddTip">+ Add tip</button>' : '') + '</div>' +
@@ -2604,6 +2607,12 @@
     prev();
     function changed() { prev(); r1List(); }
     document.getElementById('r1Show').onchange = function(e) { p.show = e.target.checked; changed(); };
+    var ixb = document.getElementById('r1Ix');
+    if (ixb) ixb.onchange = function(e) {
+      var l = (r1Doc.on_index || []).filter(function(k) { return k !== key; });
+      if (e.target.checked) l.push(key);
+      r1Doc.on_index = l; changed();
+    };
     document.getElementById('r1New').onchange = function(e) { p.new = e.target.checked; changed(); };
     document.getElementById('r1Title').oninput = function(e) { p.title = e.target.value; changed(); };
     ed.querySelectorAll('[data-st]').forEach(function(inp) { inp.oninput = function() { p.steps[+inp.getAttribute('data-st')][inp.getAttribute('data-f')] = inp.value; changed(); }; });
@@ -2624,7 +2633,7 @@
     function send(publish, btn) {
       var page = JSON.parse(r1Strip(p));
       var stEl = document.getElementById('r1Status');
-      callWorker('/rtyb101/save', { key: key, page: page, publish: publish }, stEl, btn, publish ? 'Publishing' : 'Saving',
+      callWorker('/rtyb101/save', { key: key, page: page, publish: publish, on_index: r1Doc.on_index || [] }, stEl, btn, publish ? 'Publishing' : 'Saving',
         publish ? 'Published. It shows on the site after the next rebuild (about 10 minutes).' : 'Draft saved. Preview it on the site after the next rebuild.').then(function(res) {
         if (!res || !res.ok) return;
         var now = new Date().toISOString().slice(0, 16) + 'Z';

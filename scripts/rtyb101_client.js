@@ -4,7 +4,8 @@
  * the bottom on phones): the title, up to 6 steps, tips, Got it, and a link down to the page's
  * own About block. The words come from assets/rtyb101.json (scripts/rtyb101.py, written in admin):
  * the published copy only, or the draft with ?rtyb101=draft. {sport}, {seg} and {line} fill in
- * per sport. NEW shows until the visitor has opened that page's RTYB 101 once (localStorage).
+ * per sport. A sport's own pages follow `show`; the all-sports index pages show the pill only when
+ * listed in on_index (Chris, Dec 11: Picks yes; Trends, Streaks, Matchups, Odds, Stats no). NEW shows until the visitor has opened that page's RTYB 101 once (localStorage).
  * Styles: template.html .r101-* with the --learn tokens (teal: learning only). */
 (function () {
   if (window.RTYB101) return;
@@ -19,6 +20,7 @@
 
   function root() { return (window.RTYBAccess && window.RTYBAccess.root) || '/'; }
   function sport() { return (document.body && document.body.getAttribute('data-sport')) || ''; }
+  var onIndex = false;   // an all-sports index page (/picks/, /trends/...): shows only when listed in on_index (Chris, Dec 11)
   function pageKey() {
     if (document.querySelector('[data-plans-page]')) return '';
     var path = location.pathname;
@@ -30,6 +32,7 @@
     if (app) return SECTION[app.getAttribute('data-section')] || '';
     if (document.querySelector('.ix')) {
       var ix = (path.match(/\/(picks|trends|streaks|matchups|odds|stats)\/(?:index\.html)?$/) || [])[1];
+      onIndex = !!ix;
       return ix || '';
     }
     return '';
@@ -151,6 +154,7 @@
     fetch(root() + 'assets/rtyb101.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (all) {
       var p = (all || {})[key];
       if (!p) return;
+      if (onIndex && (all._on_index || []).indexOf(key) === -1) return;
       var P = draft ? p.draft : p.live;
       if (!P || !P.show || !(P.steps || []).length) return;
       mount(key, P);

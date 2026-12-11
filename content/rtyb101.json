@@ -1,5 +1,5 @@
 {
- "_about": "RTYB 101 (Chris, Dec 10): the teal \"RTYB 101\" pill next to a page's title opens a short how-to: a title, up to 6 steps and optional tips. Written in admin (How to use tab, worker /rtyb101/save). Each page keeps a draft (the fields at its top level) and the published copy in `live`; the site shows only `live` (draft with ?rtyb101=draft). Words in braces fill in per sport: {sport} NBA, {seg} the first segment (1st Quarter, 1st Period...), {line} spread / puck line / run line. A tip's `sports` lists the sport keys it shows on (empty: every sport).",
+ "_about": "RTYB 101 (Chris, Dec 10): the teal \"RTYB 101\" pill next to a page's title opens a short how-to: a title, up to 6 steps and optional tips. Written in admin (How to use tab, worker /rtyb101/save). Each page keeps a draft (the fields at its top level) and the published copy in `live`; the site shows only `live` (draft with ?rtyb101=draft). Words in braces fill in per sport: {sport} NBA, {seg} the first segment (1st Quarter, 1st Period...), {line} spread / puck line / run line. A tip's `sports` lists the sport keys it shows on (empty: every sport). `on_index` (Chris, Dec 11): the all-sports index pages (/picks/, /trends/, /streaks/, /matchups/, /odds/, /stats/) that show the pill; `show` is each sport's own page.",
  "pages": {
   "hub": {
    "label": "Sport home",
@@ -54,7 +54,7 @@
   },
   "odds": {
    "label": "Odds",
-   "show": false,
+   "show": true,
    "new": false,
    "title": "Odds",
    "steps": [
@@ -73,7 +73,7 @@
    ],
    "tips": [],
    "live": {
-    "show": false,
+    "show": true,
     "new": false,
     "title": "Odds",
     "steps": [
@@ -97,7 +97,7 @@
   },
   "matchups": {
    "label": "Matchups",
-   "show": false,
+   "show": true,
    "new": false,
    "title": "Matchups",
    "steps": [
@@ -120,7 +120,7 @@
    ],
    "tips": [],
    "live": {
-    "show": false,
+    "show": true,
     "new": false,
     "title": "Matchups",
     "steps": [
@@ -148,7 +148,7 @@
   },
   "picks": {
    "label": "Picks",
-   "show": false,
+   "show": true,
    "new": false,
    "title": "Picks",
    "steps": [
@@ -184,7 +184,7 @@
     }
    ],
    "live": {
-    "show": false,
+    "show": true,
     "new": false,
     "title": "Picks",
     "steps": [
@@ -225,7 +225,7 @@
   },
   "trends": {
    "label": "Trends",
-   "show": false,
+   "show": true,
    "new": false,
    "title": "Trends",
    "steps": [
@@ -253,7 +253,7 @@
     }
    ],
    "live": {
-    "show": false,
+    "show": true,
     "new": false,
     "title": "Trends",
     "steps": [
@@ -286,7 +286,7 @@
   },
   "streaks": {
    "label": "Streaks",
-   "show": false,
+   "show": true,
    "new": false,
    "title": "Streaks",
    "steps": [
@@ -314,7 +314,7 @@
     }
    ],
    "live": {
-    "show": false,
+    "show": true,
     "new": false,
     "title": "Streaks",
     "steps": [
@@ -816,5 +816,8 @@
    "saved": "2026-12-10T20:42Z",
    "published": "2026-12-10T20:42Z"
   }
- }
+ },
+ "on_index": [
+  "picks"
+ ]
 }
