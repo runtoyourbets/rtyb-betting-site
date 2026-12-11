@@ -250,6 +250,12 @@ def head_block(rel, page_html, base, snippet):
             f'<link rel="icon" href="{base}assets/icons/icon-192.png" type="image/png" sizes="192x192">',   # Google's results icon: a multiple of 48
             f'<link rel="apple-touch-icon" href="{base}assets/icons/apple-touch-icon.png">',
             f'<link rel="manifest" href="{base}site.webmanifest">',
+            # the home-screen app (Chris, Dec 11): full screen from the icon, the RTYB name under it
+            '<meta name="theme-color" content="#0B0F15">',
+            '<meta name="mobile-web-app-capable" content="yes">',
+            '<meta name="apple-mobile-web-app-capable" content="yes">',
+            '<meta name="apple-mobile-web-app-status-bar-style" content="black">',
+            '<meta name="apple-mobile-web-app-title" content="RTYB">',
             f'<meta property="og:type" content="website">',
             f'<meta property="og:site_name" content="Run To Your Bets">',
             f'<meta property="og:title" content="{e(title)}">',

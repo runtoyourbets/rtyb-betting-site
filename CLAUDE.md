@@ -425,6 +425,16 @@ out spans the row. Groups by how you bet (Chris, Dec 11): Start here (Pick your 
 the tips are a swipe row under Start here and the rail hides. Advanced (free): content/rtyb101.json `advanced` {sport:
 [{title, text, live}]}, a sport's section only with a live angle. `howto_live` (true since Dec 11, Chris: live) indexes it and puts it in the sitemap; false hides it again. ItemList of HowTo data. Once live, the same flag turns on the About rail's teal "New here? RTYB 101" box (about_page.howto_box) the phone menu's teal RTYB 101 item under Betting Guides (nav._howto_item), and the home page's first-visit card under the product line (front.rtyb101_intro: shown until opened or closed, localStorage rtyb101-intro). Next: admin editing for Advanced.
 
+## Home screen app
+
+Add RTYB to your home screen (Chris, Dec 11): site.webmanifest (display standalone: full screen from the icon, no
+address bar; Android long-press shortcuts Picks, Odds, Trends; start_url ?source=homescreen) and the iOS meta tags in
+seo.py (apple-mobile-web-app-capable, title RTYB, theme-color). scripts/homescreen_client.js (part of assets/access.js,
+template.html .hs-*): phones only, never inside the app; counts visits (one per browser session, localStorage
+rtyb-hs-visits) and from the 3rd shows a card above the bottom bar (iPhone: Share, then Add to Home Screen; Android
+Chrome: an "Add to home screen" button opening the browser's own prompt; other browsers: the menu steps) until added or
+closed (rtyb-hs-done); never on a page view where the RTYB 101 first-visit card shows.
+
 ## Footer
 
 One footer on every page (scripts/nav.py footer(); sports.FOOTER is

@@ -4144,6 +4144,21 @@
   .ab-learn { border-color: var(--learn); }
   .ab-learn .ab-cic { background: var(--learn-bg); color: var(--learn); }
 
+  /* Add RTYB to your home screen (Chris, Dec 11; scripts/homescreen_client.js): phones, above the bottom bar */
+  .hs-card { position: fixed; left: 12px; right: 12px; bottom: calc(72px + env(safe-area-inset-bottom)); z-index: 49; display: flex; align-items: flex-start; gap: 12px;
+    padding: 14px 14px 14px 14px; background: var(--panel); border: 1px solid var(--gold); border-radius: var(--card-radius); box-shadow: var(--bb-shadow); }
+  .hs-icon { flex: none; width: 44px; height: 44px; border-radius: 10px; }
+  .hs-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+  .hs-title { margin: 0; font-family: var(--ff-display); font-size: var(--fs-ab-card); font-weight: var(--fw-title); color: var(--text); text-transform: uppercase; }
+  .hs-how { margin: 0; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); line-height: 1.45; color: var(--text-muted); }
+  .hs-how b { color: var(--text); font-weight: var(--fw-team); }
+  .hs-share { display: inline-flex; vertical-align: -3px; color: var(--text); }
+  .hs-add { align-self: flex-start; margin-top: 4px; }
+  .hs-add[hidden] { display: none; }
+  .hs-x { flex: none; width: 44px; height: 44px; margin: -10px -8px 0 0; border: 0; background: none; color: var(--text-muted); cursor: pointer;
+    font-family: var(--ff-body); font-size: var(--fs-ab-card); font-weight: var(--fw-body); }
+  body:has(.acc-sticky) .hs-card { bottom: calc(136px + env(safe-area-inset-bottom)); }
+
   /* ---- How to use (Chris, Dec 11; scripts/howto_page.py, /how-to-use/): RTYB 101 on one page ---- */
   .ht-page h1 { margin: 10px 0 0; }
   .ht-page .lead { max-width: 720px; }

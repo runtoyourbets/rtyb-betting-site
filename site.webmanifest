@@ -1,12 +1,61 @@
 {
+  "id": "/",
   "name": "Run To Your Bets",
   "short_name": "RTYB",
-  "start_url": "/",
-  "display": "browser",
+  "description": "First period, quarter, half and inning odds, stats, trends and picks for every game.",
+  "start_url": "/?source=homescreen",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#0B0F15",
   "theme_color": "#0B0F15",
   "icons": [
-    {"src": "/assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
-    {"src": "/assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png"}
+    {
+      "src": "/assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Picks",
+      "short_name": "Picks",
+      "url": "/picks/?source=homescreen",
+      "icons": [
+        {
+          "src": "/assets/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Odds",
+      "short_name": "Odds",
+      "url": "/odds/?source=homescreen",
+      "icons": [
+        {
+          "src": "/assets/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Trends",
+      "short_name": "Trends",
+      "url": "/trends/?source=homescreen",
+      "icons": [
+        {
+          "src": "/assets/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
   ]
 }
