@@ -160,3 +160,12 @@ These are the habits that kept the live site from breaking. Keep them.
   `scripts/seo_text.py`: the pages their names say.
 - `content/`: the words (SEO text, guides, definitions, previews, settings).
 - `ADMIN_SETUP.md`: the original admin and Worker setup.
+
+## Refresh safety net (Dec 11)
+
+- The link check runs with `--repair`: a page with a broken link goes back to its last published version
+  (a new page is left out) instead of failing the run; Chris gets a private Telegram message
+  (scripts/alert.py, @RunToYourBetsBot to config/telegram.json review_chat) naming the pages held back.
+  It fails only when holding pages back can't fix it. Dec 11 a single broken link (nba/conferences/) froze
+  the live site from 9:26 to 11:29 AM.
+- Any failed refresh sends Chris a Telegram message with the run's link (refresh.yml's last step, `if: failure()`).

@@ -155,6 +155,8 @@ jobs:
         run: python3 scripts/indexnow.py diff
 
       - name: Commit and push if anything changed
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
         run: |
           git config user.name "rtyb-bot"
           git config user.email "actions@users.noreply.github.com"
@@ -168,7 +170,10 @@ jobs:
           # Every internal link on every committed page must point to a
           # committed page; a broken one fails the run before anything is
           # published (the broken links are printed above).
-          python3 scripts/check_links.py --staged
+          # Dec 11: a page with a broken link goes back to its last published version (a new one is
+          # left out) instead of failing the run, and Chris gets a Telegram message saying which
+          python3 scripts/check_links.py --staged --repair --report /tmp/linkfix.txt
+          python3 scripts/alert.py --file /tmp/linkfix.txt
           if git diff --cached --quiet; then
             echo "No changes, skipping commit."
             exit 0
@@ -207,3 +212,10 @@ jobs:
       - name: IndexNow (tell Bing and the others which pages changed; never fails the run)
         if: success()
         run: python3 scripts/indexnow.py send
+      - name: Tell Chris when a refresh fails (Dec 11; Telegram, private)
+        if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          python3 scripts/alert.py "Run To Your Bets - a refresh failed, so the live site did not update this run. $RUN_URL"
