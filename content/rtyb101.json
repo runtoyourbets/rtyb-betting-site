@@ -54,8 +54,8 @@
   },
   "odds": {
    "label": "Odds",
-   "show": true,
-   "new": true,
+   "show": false,
+   "new": false,
    "title": "Odds",
    "steps": [
     {
@@ -73,8 +73,8 @@
    ],
    "tips": [],
    "live": {
-    "show": true,
-    "new": true,
+    "show": false,
+    "new": false,
     "title": "Odds",
     "steps": [
      {
@@ -92,8 +92,8 @@
     ],
     "tips": []
    },
-   "saved": "2026-12-10T20:28Z",
-   "published": "2026-12-10T20:28Z"
+   "saved": "2026-12-11T02:45Z",
+   "published": "2026-12-11T02:45Z"
   },
   "matchups": {
    "label": "Matchups",
