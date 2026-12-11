@@ -24234,6 +24234,50 @@
    ],
    "tier": "B"
   },
+  "nhl|2026020511|1p|ml|away": {
+   "against": 0,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "CGY",
+   "date": "2026-12-11",
+   "evidence": [
+    "E5",
+    "E3",
+    "E9"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "2026020511",
+   "home": "PHI",
+   "id": "nhl|2026020511|1p|ml|away",
+   "line": null,
+   "lines": [
+    "League: Fade teams off a loss 56% (96-75) +4.81u",
+    "PHI 1P ml, Last 10 30% (3-7) +2.19u",
+    "CGY 1P 7-4 with Cooley in goal"
+   ],
+   "mkt": "ml",
+   "net": 4,
+   "other": null,
+   "pick": "CGY 1P ML",
+   "posted": "2026-12-11T22:59Z",
+   "price": 138,
+   "says": [
+    "League trend: fading teams off a loss is 96-75 (56%) this season.",
+    "PHI has won the 1st period in just 3 of its last 10 (30%).",
+    "With Cooley in goal, CGY is 7-4 in 1st periods."
+   ],
+   "seg": "1p",
+   "sel": "away",
+   "sport": "nhl",
+   "start": "2026-12-12T00:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Hot"
+   ],
+   "tier": "B"
+  },
   "nhl|2026020512|1p|ml3|tie": {
    "against": 0,
    "agree": 3,
