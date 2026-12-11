@@ -233,6 +233,10 @@ def meta(page_html, name):
     return html.unescape(m.group(1)) if m else ''
 
 
+# verification tags on the home page only: [name, content]; keep them, or the owner check fails
+SITE_VERIFY = [('business-profile-verification', 'hHRtX9mVkCMql1tDFmX_3QC1CULgXsQ5twa_CVc0Dk8')]   # ChatGPT Business Hub (Dec 10)
+
+
 def head_block(rel, page_html, base, snippet):
     title = re.search(r'<title>(.*?)</title>', page_html, re.S)
     title = html.unescape(title.group(1).strip()) if title else 'Run To Your Bets'
@@ -255,6 +259,8 @@ def head_block(rel, page_html, base, snippet):
             '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">',
             '<meta name="twitter:card" content="summary_large_image">',
             f'<meta name="twitter:image" content="{e(img)}">']
+    if rel == '':   # the home page: site ownership tags (ChatGPT Business Hub, Chris Dec 10)
+        tags.extend(f'<meta name="{n}" content="{c}">' for n, c in SITE_VERIFY)
     if 'rel="canonical"' not in re.sub(r'<!--seo-->.*?<!--/seo-->', '', page_html, flags=re.S):
         tags.append(f'<link rel="canonical" href="{e(base + rel)}">')
     if sports.PRELAUNCH_NOINDEX:   # before launch: search engines stay out (sports.py)
