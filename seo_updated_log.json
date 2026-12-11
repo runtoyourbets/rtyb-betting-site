@@ -8,12 +8,12 @@
   "updated": "2026-12-11T05:07:29Z"
  },
  "ncaab": {
-  "hash": "23df5c8c1e79630e310a57221af1f9aefd45cf7a",
-  "updated": "2026-12-11T18:15:24Z"
+  "hash": "c1692301055ae11a5615b5ee7a1ad1e7433723ed",
+  "updated": "2026-12-11T22:09:32Z"
  },
  "ncaabase": {
-  "hash": "ff711238e1e983c675e6d37512d89fe6cbb65c6a",
-  "updated": "2026-12-08T17:43:22Z"
+  "hash": "581654529239b00b2aba2b63602a8dd492890eb9",
+  "updated": "2026-12-11T22:09:32Z"
  },
  "ncaaf": {
   "hash": "bc7b2c50ad27d30670b62c3470d925c4f75c3755",
@@ -29,16 +29,16 @@
  },
  "pages": {
   "/": {
-   "hash": "2114cb4c82142ae5dfde70be8c9663771d0feb11",
-   "updated": "2026-12-11T21:50:15Z"
+   "hash": "d747559e5821e6b9d18539565d785bf72abc4dba",
+   "updated": "2026-12-11T22:09:32Z"
   },
   "college-baseball/": {
-   "hash": "114cfca5cf8c9cb18c068a09170a7ee7eb607a4b",
-   "updated": "2026-12-11T21:15:43Z"
+   "hash": "a0c83ace4c9be1b175c5b046e8f4414f79751045",
+   "updated": "2026-12-11T22:09:32Z"
   },
   "college-basketball/": {
-   "hash": "b781a99a433f95c3dfeb26ab55fa54d4d4b2bf49",
-   "updated": "2026-12-11T21:50:15Z"
+   "hash": "107c85a7b3dcb18586cf06be732d1c7456f03b24",
+   "updated": "2026-12-11T22:09:32Z"
   },
   "college-football/": {
    "hash": "33ee704754864910d37313d45bb46f9a5d6acfef",
@@ -49,16 +49,16 @@
    "updated": "2026-12-11T21:15:43Z"
   },
   "nba/": {
-   "hash": "d0a94d08d95f822449a9120b1c1f758faa1ee4ac",
-   "updated": "2026-12-11T21:50:15Z"
+   "hash": "d2e785c8f6444a3af60e25819d90132c5b16ff23",
+   "updated": "2026-12-11T22:09:32Z"
   },
   "nfl/": {
-   "hash": "059492176097e401b8fca90b3a7f73a3a746352f",
-   "updated": "2026-12-11T21:50:15Z"
+   "hash": "3a36b9bf4bc2f213ddfb19f6995068e14309e1aa",
+   "updated": "2026-12-11T22:09:32Z"
   },
   "nhl/": {
-   "hash": "582d7ab33d52a36da5760b27c40e636a7fb686d3",
-   "updated": "2026-12-11T21:50:15Z"
+   "hash": "6ca4f9fb337aa4ec13532bc34ce1d808fabbc2ad",
+   "updated": "2026-12-11T22:09:32Z"
   },
   "wnba/": {
    "hash": "44d11d5db55df869ebf637728e4222789fdec12e",
