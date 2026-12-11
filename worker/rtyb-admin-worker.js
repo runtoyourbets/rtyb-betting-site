@@ -1025,6 +1025,40 @@ async function memberFromToken(env, request) {
   return u && UUID_RE.test(u.id || "") ? u : null;
 }
 
+// --- Premium lockdown (Chris, Dec 11): a matchup page's Premium cards, for Premium and Comp only ---
+// POST /premium/h2h {path: "nhl/matchups/rangers-vs-red-wings"} with the member's Supabase sign-in.
+// The cards live in the private repo runtoyourbets/rtyb-premium (h2h/{path}.json, written by the
+// refresh), read with PREMIUM_TOKEN; each file is cached here for a minute.
+const PREMIUM_REPO = "runtoyourbets/rtyb-premium";
+const H2H_PATH_RE = /^[a-z0-9-]+\/matchups\/[a-z0-9-]+-vs-[a-z0-9-]+$/;
+
+async function premiumH2h(request, env) {
+  let body = {};
+  try { body = await request.json(); } catch { body = {}; }
+  const path = String(body.path || "");
+  if (!H2H_PATH_RE.test(path)) return json({ ok: false, error: "Bad path" }, 400);
+  const user = await memberFromToken(env, request);
+  if (!user) return json({ ok: false, error: "Sign in again" }, 401);
+  const p = await profileOf(env, user.id);
+  if (!p || p.plan !== "premium") return json({ ok: false, error: "Premium only" }, 403);
+  if (!env.PREMIUM_TOKEN) return json({ ok: false, error: "Not set up" }, 503);
+  const url = `https://api.github.com/repos/${PREMIUM_REPO}/contents/h2h/${path}.json?ref=main`;
+  const cache = caches.default, key = new Request(`https://premium.cache/h2h/${path}`);
+  let r = await cache.match(key);
+  if (!r) {
+    const g = await fetch(url, { headers: {
+      "Authorization": `Bearer ${String(env.PREMIUM_TOKEN).replace(/\s+/g, "")}`,
+      "Accept": "application/vnd.github.raw+json", "User-Agent": "rtyb-admin-worker",
+      "X-GitHub-Api-Version": "2022-11-28" } });
+    if (g.status === 404) return json({ ok: true, items: {} });
+    if (!g.ok) throw new Error(`GitHub ${g.status}`);
+    r = new Response(await g.text(), { headers: { "Content-Type": "application/json", "Cache-Control": "max-age=60" } });
+    await cache.put(key, r.clone());
+  }
+  const doc = await r.json();
+  return json({ ok: true, items: doc.items || {} });
+}
+
 async function profileOf(env, id) {
   const r = await fetch(`${SUPABASE_URL}/rest/v1/profiles?select=*&id=eq.${id}`, { headers: { "apikey": sbKey(env) } });
   if (!r.ok) throw new Error(`Supabase ${r.status}`);
@@ -1515,6 +1549,10 @@ export default {
           const r = await deviceCheckIn(env, user, body);
           return r.ok ? json(r) : json({ ok: false, error: r.detail }, r.status);
         } catch (e) { console.log(`devices: ${e.message}`); return json({ ok: false, error: "Unavailable" }, 502); }
+      }
+      if (path === "/premium/h2h") {
+        try { return await premiumH2h(request, env); }
+        catch (e) { console.log(`premium: ${e.message}`); return json({ ok: false, error: "Unavailable" }, 502); }
       }
       if (path === "/account/summary" || path === "/account/portal") {
         try { return await accountRoute(request, env, path); }
