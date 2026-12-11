@@ -13,6 +13,16 @@
  "pieces": {
   "all": [
    {
+    "date": "2026-12-11",
+    "headline": "Denver Unders Hit 80% in First Halves as UTSA Awaits",
+    "live": false,
+    "page": "ops-n2viaz/preview/all-2026-12-11/",
+    "path": "content/drafts/all-preview-2026-12-11.md",
+    "published": null,
+    "week": null,
+    "written": "2026-12-11T13:10Z"
+   },
+   {
     "date": "2026-12-10",
     "headline": "Oilers at Sabres: BTTS No Has Hit 82% in Edmonton First Periods",
     "live": false,
@@ -75,6 +85,16 @@
   ],
   "nba": [
    {
+    "date": "2026-12-11",
+    "headline": "Celtics First Quarters Have Gone Under in 19 of 24 Games",
+    "live": false,
+    "page": "ops-n2viaz/preview/nba-2026-12-11/",
+    "path": "content/drafts/nba-preview-2026-12-11.md",
+    "published": null,
+    "week": null,
+    "written": "2026-12-11T13:08Z"
+   },
+   {
     "date": "2026-12-10",
     "headline": "Bucks First Quarters Have Gone Under 75% (18-6) Ahead of Raptors",
     "live": false,
@@ -126,6 +146,16 @@
    }
   ],
   "ncaab": [
+   {
+    "date": "2026-12-11",
+    "headline": "Denver Has Gone Under in 8 of 10 First Halves",
+    "live": false,
+    "page": "ops-n2viaz/preview/ncaab-2026-12-11/",
+    "path": "content/drafts/ncaab-preview-2026-12-11.md",
+    "published": null,
+    "week": null,
+    "written": "2026-12-11T13:10Z"
+   },
    {
     "date": "2026-12-10",
     "headline": "Long Beach State Has Gone Over the First-Half Total 80% (8-2)",
@@ -272,6 +302,16 @@
    }
   ],
   "nhl": [
+   {
+    "date": "2026-12-11",
+    "headline": "Carolina Hurricanes First Periods: One Team Held Scoreless 77% (23-7)",
+    "live": false,
+    "page": "ops-n2viaz/preview/nhl-2026-12-11/",
+    "path": "content/drafts/nhl-preview-2026-12-11.md",
+    "published": null,
+    "week": null,
+    "written": "2026-12-11T13:09Z"
+   },
    {
     "date": "2026-12-10",
     "headline": "Oilers First Periods: Both Teams to Score (BTTS) No at 82%",
