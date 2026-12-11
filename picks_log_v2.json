@@ -4781,6 +4781,12 @@
    "agree": 4,
    "align": "Aligned",
    "away": "okc",
+   "close": {
+    "line": 108.5,
+    "price": -110
+   },
+   "clv": 0.0,
+   "clv_line": 1.0,
    "date": "2026-12-10",
    "evidence": [
     "E3",
@@ -4829,6 +4835,12 @@
    "agree": 4,
    "align": "Mixed",
    "away": "okc",
+   "close": {
+    "line": 3.5,
+    "price": -105
+   },
+   "clv": -0.0116,
+   "clv_line": 0.0,
    "date": "2026-12-10",
    "evidence": [
     "E4",
@@ -8368,6 +8380,12 @@
    "agree": 5,
    "align": "Aligned",
    "away": "cal-state-fullerton-titans",
+   "close": {
+    "line": 78.5,
+    "price": -113
+   },
+   "clv": 0.0067,
+   "clv_line": -2.0,
    "date": "2026-12-10",
    "evidence": [
     "E1",
@@ -8931,12 +8949,13 @@
    "sel": "home",
    "sport": "ncaab",
    "start": "2026-12-11T00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Rider"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "ncaab|401920697|game|ats|home": {
    "against": 0,
@@ -8985,13 +9004,14 @@
    "sel": "home",
    "sport": "ncaab",
    "start": "2026-12-11T00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Rider",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "ncaab|401920697|game|ml|home": {
    "against": 1,
@@ -9037,12 +9057,13 @@
    "sel": "home",
    "sport": "ncaab",
    "start": "2026-12-11T00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Rider"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "ncaab|401920745|game|ats|home": {
    "against": 1,
@@ -22966,6 +22987,11 @@
    "agree": 3,
    "align": "Mixed",
    "away": "STL",
+   "close": {
+    "line": null,
+    "price": 175
+   },
+   "clv": -0.0067,
    "date": "2026-12-10",
    "evidence": [
     "E1",
@@ -23009,6 +23035,11 @@
    "agree": 3,
    "align": "Mixed",
    "away": "STL",
+   "close": {
+    "line": null,
+    "price": 115
+   },
+   "clv": -0.0227,
    "date": "2026-12-10",
    "evidence": [
     "E5",
@@ -23053,6 +23084,12 @@
    "agree": 5,
    "align": "Aligned",
    "away": "STL",
+   "close": {
+    "line": 1.5,
+    "price": -184
+   },
+   "clv": -0.0491,
+   "clv_line": 0.0,
    "date": "2026-12-10",
    "evidence": [
     "E1",
@@ -23103,6 +23140,11 @@
    "agree": 4,
    "align": "Split",
    "away": "NSH",
+   "close": {
+    "line": null,
+    "price": -185
+   },
+   "clv": 0.0037,
    "date": "2026-12-10",
    "evidence": [
     "E1",
@@ -23151,6 +23193,12 @@
    "agree": 6,
    "align": "Mixed",
    "away": "NSH",
+   "close": {
+    "line": 1.5,
+    "price": -140
+   },
+   "clv": -0.0017,
+   "clv_line": 0.0,
    "date": "2026-12-10",
    "evidence": [
     "E1",
@@ -23202,6 +23250,11 @@
    "agree": 4,
    "align": "Split",
    "away": "NSH",
+   "close": {
+    "line": null,
+    "price": -240
+   },
+   "clv": 0.0285,
    "date": "2026-12-10",
    "evidence": [
     "E1",
