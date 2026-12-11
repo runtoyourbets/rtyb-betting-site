@@ -308,6 +308,14 @@
   .df-over { color: var(--bad); }
   .df-hint { color: var(--text-muted); font-size: 0.8rem; text-transform: none; letter-spacing: 0; font-weight: 400; }
   @media (max-width: 900px) { .df-list { max-height: 40vh; border-right: 0; padding-right: 0; } }
+  /* Goalies tab (Dec 11) */
+  .gl-day { margin: 18px 0 6px; font-size: 14px; color: var(--text-muted); }
+  .gl-row { display: grid; grid-template-columns: 110px 1fr 20px 1fr; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border-soft, #1F2731); }
+  .gl-side { display: flex; gap: 8px; align-items: center; }
+  .gl-side b { min-width: 36px; }
+  .gl-side select { flex: 1; min-width: 0; }
+  .gl-at, .gl-when { color: var(--text-muted); }
+  @media (max-width: 640px) { .gl-row { grid-template-columns: 1fr; } .gl-at { display: none; } }
 </style>
 </head>
 <body>
@@ -329,6 +337,7 @@
       <button type="button" data-view="members" aria-pressed="true">Members</button>
       <button type="button" data-view="drafts" aria-pressed="false">Preview</button>
       <button type="button" data-view="books" aria-pressed="false">Books</button>
+      <button type="button" data-view="goalies" aria-pressed="false">Goalies</button>
       <button type="button" data-view="defs" aria-pressed="false">Definitions</button>
       <button type="button" data-view="r101" aria-pressed="false">RTYB 101</button>
       <button type="button" data-view="site" aria-pressed="false">Site settings</button>
@@ -361,6 +370,16 @@
         <div id="booksForm"><p class="empty">Loading&hellip;</p></div>
         <div class="actions"><button class="save" id="booksReload" type="button">Reload</button><button class="publish" id="booksSave" type="button">Save</button></div>
         <p class="status" id="booksStatus"></p>
+      </div>
+    </div>
+
+    <div id="goaliesView" hidden>
+      <div class="card">
+        <h2>NHL starting goalies</h2>
+        <p class="sub" style="margin-bottom:0">Tonight&rsquo;s and tomorrow&rsquo;s games. Pick a team&rsquo;s starter once the beat reports confirm him (RotoWire, Daily Faceoff), then Save: the site shows him as confirmed on the next refresh, within about 10 minutes (Matchups cards, Goalie Trends, matchup pages, Picks). Left on &ldquo;Not confirmed&rdquo;, the site shows the team&rsquo;s last starter. When the league posts its own starters at puck drop, theirs win.</p>
+        <div id="glForm"><p class="empty">Loading&hellip;</p></div>
+        <div class="actions"><button class="save" id="glReload" type="button">Reload</button><button class="publish" id="glSave" type="button">Save</button></div>
+        <p class="status" id="glStatus"></p>
       </div>
     </div>
 
@@ -2542,6 +2561,59 @@
     callWorker('/books/save', readBooks(), document.getElementById('booksStatus'), document.getElementById('booksSave'), 'Saving',
       'Saved. The site rebuilds with it on the next refresh, within about 10 minutes.').catch(function() {});
   });
+  // ---- Goalies (Chris, Dec 11; data_feed/goalie_slate.json from the build, data_admin/goalies.json, worker /goalies/save) ----
+  var GL = { games: null, picks: {} }, glLoaded = false;
+  function glWhen(g) {
+    try { return new Date(g.start).toLocaleString('en-US', { timeZone: 'America/New_York', weekday: 'short', hour: 'numeric', minute: '2-digit' }) + ' ET'; } catch (e) { return g.date; }
+  }
+  function glSelect(g, side) {
+    var cur = side === 'away' ? g.ag : g.hg, pick = (GL.picks[g.id] || {})[side];
+    var sel = pick ? pick.id : (cur && cur.status === 'confirmed' ? cur.id : '');
+    var last = cur && cur.status !== 'confirmed' ? cur.name : '';
+    var opts = (g[side + 'Opts'] || []).slice();
+    if (sel && !opts.some(function(o) { return o.id === sel; })) opts.unshift(pick || cur);
+    return '<select data-game="' + g.id + '" data-side="' + side + '" aria-label="' + escHtml(g[side]) + ' starter">' +
+      '<option value="">Not confirmed' + (last ? ' (last start: ' + escHtml(last) + ')' : '') + '</option>' +
+      opts.map(function(o) { return '<option value="' + o.id + '"' + (o.id === sel ? ' selected' : '') + '>' + escHtml(o.name) + '</option>'; }).join('') + '</select>';
+  }
+  function renderGoalies() {
+    var f = document.getElementById('glForm');
+    if (!GL.games.length) { f.innerHTML = '<p class="empty">No NHL games tonight or tomorrow.</p>'; return; }
+    var day = '';
+    f.innerHTML = '<div class="gl-list">' + GL.games.map(function(g) {
+      var head = g.date !== day ? '<h3 class="gl-day">' + escHtml(new Date(g.date + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' })) + '</h3>' : '';
+      day = g.date;
+      return head + '<div class="gl-row"><span class="gl-when">' + escHtml(glWhen(g)) + '</span>' +
+        '<label class="gl-side"><b>' + escHtml(g.away) + '</b>' + glSelect(g, 'away') + '</label><span class="gl-at">@</span>' +
+        '<label class="gl-side"><b>' + escHtml(g.home) + '</b>' + glSelect(g, 'home') + '</label></div>';
+    }).join('') + '</div>';
+  }
+  function readGoalies() {
+    var out = {};
+    document.querySelectorAll('#glForm select').forEach(function(s) {
+      if (!s.value) return;
+      var id = s.getAttribute('data-game'), side = s.getAttribute('data-side');
+      (out[id] = out[id] || {})[side] = { id: +s.value, name: s.options[s.selectedIndex].text };
+    });
+    return { games: out };
+  }
+  function loadGoalies() {
+    var t = '?t=' + Date.now();
+    Promise.all([fetchJson('../data_feed/goalie_slate.json' + t, {}), fetchJson('../data_admin/goalies.json' + t, {})]).then(function(x) {
+      GL.games = (x[0] && x[0].games) || [];
+      GL.picks = (x[1] && x[1].games) || {};
+      renderGoalies();
+      var st = document.getElementById('glStatus');
+      st.className = 'status';
+      st.textContent = x[0] && x[0].generated ? 'Games and rosters as of the last build (' + x[0].generated.replace('T', ' ').replace('Z', ' UTC') + ').' : '';
+    });
+  }
+  document.getElementById('glReload').addEventListener('click', loadGoalies);
+  document.getElementById('glSave').addEventListener('click', function() {
+    if (!GL.games) return;
+    callWorker('/goalies/save', readGoalies(), document.getElementById('glStatus'), document.getElementById('glSave'), 'Saving',
+      'Saved. The site shows these starters as confirmed on the next refresh, within about 10 minutes.').catch(function() {});
+  });
   // ---- RTYB 101 (Chris, Dec 10; content/rtyb101.json, scripts/rtyb101.py, worker /rtyb101/save) ----
   var r1Loaded = false, r1Doc = { pages: {} }, r1Key = 'streaks';
   var R1_PAGES = [['hub', 'Sport home', 'nba/'], ['odds', 'Odds', 'nba/odds/'], ['matchups', 'Matchups', 'nba/matchups/'], ['picks', 'Picks', 'nba/picks/'],
@@ -3087,6 +3159,8 @@
     document.querySelector('.wrap').classList.toggle('wide', v === 'drafts' || v === 'defs');
     document.getElementById('siteView').hidden = v !== 'site';
     document.getElementById('booksView').hidden = v !== 'books';
+    document.getElementById('goaliesView').hidden = v !== 'goalies';
+    if (v === 'goalies' && !glLoaded) { glLoaded = true; loadGoalies(); }
     document.getElementById('membersView').hidden = v !== 'members';
     if (v === 'members' && !mbLoaded) { mbLoaded = true; mbLoad(); }
     if (v === 'tools' && !toolsLoaded) { toolsLoaded = true; loadAll(); loadSports(); }   // Dec 4: the hidden tab's big files load only when it opens

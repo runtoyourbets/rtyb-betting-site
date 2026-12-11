@@ -14,6 +14,9 @@ which counts OT goals and the shootout winner, the way books grade it.
 The same rules as nhlSitGame in template.html: a tied 1st period is a push
 on the moneyline (0 units), a loss for both teams on the 3-way.
 """
+import json
+import os
+
 import grading
 import sports
 from grading import bet_units, flip, num
@@ -72,9 +75,25 @@ def goalie(x, status=None):
     return out
 
 
-def expected_goalies(games):
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ADMIN_GOALIES = os.path.join(ROOT, 'data_admin', 'goalies.json')
+
+
+def admin_goalies():
+    """The admin's Goalies tab (Chris, Dec 11): {game id: {away: {id, name}, home: ...}} for the
+    starters Chris picks from the beat reports, hours before the league's box score lists them."""
+    try:
+        with open(ADMIN_GOALIES, encoding='utf-8') as f:
+            return (json.load(f) or {}).get('games') or {}
+    except (OSError, ValueError):
+        return {}
+
+
+def expected_goalies(games, picks=None):
     """Games still to finish (date order) get each team's last starter as
-    "expected", unless the box score already confirmed one."""
+    "expected", unless the box score already confirmed one; a starter picked
+    in admin is "confirmed" until the box score's own replaces it."""
+    picks = admin_goalies() if picks is None else picks
     last = {}
     for g in sorted(games, key=lambda g: g.get('start') or ''):
         if g.get('state') == 'final':
@@ -82,10 +101,54 @@ def expected_goalies(games):
                 if g.get(k):
                     last[g[side]] = {x: g[k][x] for x in ('id', 'name', 'last')}
         else:
+            pick = picks.get(str(g.get('id'))) or {}
             for side, k in (('away', 'ag'), ('home', 'hg')):
                 if (g.get(k) or {}).get('status') == 'confirmed':
                     continue
+                if (pick.get(side) or {}).get('id'):
+                    g[k] = goalie(pick[side], 'confirmed')
+                    continue
                 g[k] = dict(last[g[side]], status='expected') if g[side] in last else None
+
+
+def goalie_slate(doc, now_utc=None, days=2):
+    """data_feed/goalie_slate.json for the admin's Goalies tab: the next `days` ET days' games
+    still to start, each side's goalie now (and its status) and the choices: the team's roster
+    goalies (fetch_starters.nhl_rosters), then anyone who started for it this season."""
+    from datetime import datetime, timedelta, timezone
+    from zoneinfo import ZoneInfo
+    et = ZoneInfo('America/New_York')
+    now_utc = now_utc or datetime.now(timezone.utc)
+    today = now_utc.astimezone(et).date()
+    end = (today + timedelta(days=days - 1)).isoformat()
+    try:
+        with open(os.path.join(ROOT, 'data_feed', 'starters', 'nhl_goalies.json'), encoding='utf-8') as f:
+            roster = (json.load(f) or {}).get('teams') or {}
+    except (OSError, ValueError):
+        roster = {}
+    seen = {}
+    for d in sorted(doc.get('games') or {}):
+        for g in doc['games'][d]:
+            if g.get('state') == 'final':
+                for side, k in (('away', 'ag'), ('home', 'hg')):
+                    if (g.get(k) or {}).get('id'):
+                        seen.setdefault(g[side], {})[g[k]['id']] = g[k]['name']
+    out = []
+    for d in sorted(doc.get('games') or {}):
+        if d < today.isoformat() or d > end:
+            continue
+        for g in doc['games'][d]:
+            if g.get('state') != 'pre':
+                continue
+            row = {'id': g['id'], 'date': d, 'start': g.get('start'), 'away': g['away'], 'home': g['home']}
+            for side, k in (('away', 'ag'), ('home', 'hg')):
+                opts = [dict(x) for x in roster.get(g[side]) or []]
+                ids = {x['id'] for x in opts}
+                opts += [{'id': i, 'name': n} for i, n in seen.get(g[side], {}).items() if i not in ids]
+                row[side + 'Opts'] = opts
+                row[k] = g.get(k)
+            out.append(row)
+    return {'generated': now_utc.strftime('%Y-%m-%dT%H:%M:%SZ'), 'games': out}
 
 
 def game(g, date, full_odds=None):

@@ -88,6 +88,11 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   3,620 NHL starts): no goalie trend beats the price on its own, so no home page or stand-alone Picks from it;
   Game Over after a goalie Over run (+3.6%) is the one candidate extra for a stacked pick. Matchups cards' goalie
   box: "Last start" (not "Expected") until the league confirms. Next: the MLB pitcher backtest.
+  Goalies tab in admin (Chris, Dec 11): the league's box score lists starters only at puck drop, hours after
+  RotoWire / Daily Faceoff confirm them, so Chris picks each team's starter from a dropdown (data_feed/goalie_slate.json:
+  tonight's and tomorrow's games, the roster goalies from fetch_starters.nhl_rosters, once a day, plus this season's
+  starters); worker /goalies/save writes data_admin/goalies.json; nhl_sport.expected_goalies shows a pick as
+  "confirmed" until the league's own replaces it (tests/test_goalie_picks.py).
 - The Big Numbers keep up with the clock (Chris, Dec 10; bignums.ALTS / live_attr, front.BN_PICK_JS rtybBnLive):
   each market's card carries its game's start and the next 4 games in line (hidden); on load and every minute the
   page shows each market's first game still to start, so a card never waits for a rebuild. A segment or sport with

@@ -226,9 +226,43 @@ def nhl_tonight(now=None, fetch=nhl_box_goalies):
     return n
 
 
+def nhl_rosters(now=None):
+    """Each NHL team's goalies on its current roster (api-web.nhle.com/v1/roster/{team}/current),
+    once a day, for the admin's Goalies tab (Chris, Dec 11): data_feed/starters/nhl_goalies.json
+    {date, teams: {code: [{id, name}]}}, names as the box scores write them ("J. Korpisalo")."""
+    today = (now or datetime.now(ET)).date().isoformat() if not isinstance(now, str) else now
+    path = os.path.join(OUT, 'nhl_goalies.json')
+    old = read_json(path, {}) or {}
+    if old.get('date') == today:
+        return old
+    data = read_json(os.path.join(ROOT, 'schedule_data.json'), {}) or {}
+    codes = sorted({g[k] for gs in (data.get('games') or {}).values() for g in gs for k in ('away', 'home') if g.get(k)})
+
+    def one(code):
+        r = fetch_json(f'https://api-web.nhle.com/v1/roster/{code}/current') or {}
+        out = []
+        for x in r.get('goalies') or []:
+            first, last = (x.get('firstName') or {}).get('default') or '', (x.get('lastName') or {}).get('default') or ''
+            if x.get('id') and last:
+                out.append({'id': x['id'], 'name': (first[:1] + '. ' if first else '') + last})
+        return code, out
+    with ThreadPoolExecutor(WORKERS) as pool:
+        teams = {c: gs for c, gs in pool.map(one, codes) if gs}
+    if len(teams) < len(codes) // 2:   # the API was down: keep yesterday's
+        return old
+    doc = {'date': today, 'teams': teams}
+    write_json(path, doc)
+    print(f'starters nhl: goalie rosters for {len(teams)} teams')
+    return doc
+
+
 def main(argv):
     full = '--backfill' in argv
     nhl_tonight()
+    try:
+        nhl_rosters()
+    except Exception as e:   # never stops the refresh
+        print(f'starters nhl: rosters failed ({e})')
     stamp = os.path.join(OUT, 'mlb', 'last_run.txt')
     today = datetime.now(ET).date().isoformat()
     last = open(stamp).read().strip() if os.path.exists(stamp) else ''

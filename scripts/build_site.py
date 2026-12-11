@@ -1729,6 +1729,8 @@ def main():
         merged_games, SEASON_START, full_data['seasonLabel'], full_data.get('summary', {}), full_data['divisions'],
         team_colors, full_data.get('tz'), datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
         sport_build.oddsapi_odds('nhl', {'game', '1p'}))   # 1p: its team totals only (nhl_sport.game)
+    # the admin's Goalies tab (Chris, Dec 11): tonight's and tomorrow's games, each side's choices
+    sport_build.write_json(os.path.join(ROOT, 'data_feed', 'goalie_slate.json'), nhl_sport.goalie_slate(nhl_out))
     # 2025-26 in the shared shape (nhl/history-games.json, history.json is its
     # own shape): the team page's By Starting Goalie rows for last season
     # the archive seasons' full-game lines and team totals too (Dec 6: they showed "-"), from the backfill

@@ -57,6 +57,8 @@
  *   /site/get           body: {} -- content/site_settings.json (menus, sports, switches)
  *   /site/save          body: the whole settings object -- checked (validateSite), then
  *                         written to content/site_settings.json; the next refresh rebuilds
+ *   /goalies/save       body: {games: {id: {away: {id, name}, home: {id, name}}}} -- the NHL starters Chris
+ *                         picked (the admin's Goalies tab), written to data_admin/goalies.json
  *   /books/save         body: {books: [{id, name, group, show, best, link (affiliate URL or "")}]} in column order --
  *                         checked (validateBooks; offshore never links), written to
  *                         data_admin/books.json (the admin's Books tab); the next refresh rebuilds
@@ -328,6 +330,30 @@ const SITE_KEYS = {
 };
 // the settings object, cleaned, or a string saying what's wrong
 const BOOK_GROUPS = ["Sportsbook", "Offshore", "Exchange"];
+// The Goalies tab (Chris, Dec 11): {games: {nhl game id: {away: {id, name}, home: {id, name}}}}, a side
+// only when Chris picked its starter; the build marks those "confirmed" (nhl_sport.expected_goalies)
+function validateGoalies(b) {
+  const games = b && b.games;
+  if (!games || typeof games !== "object" || Array.isArray(games)) return "games must be an object";
+  const ids = Object.keys(games);
+  if (ids.length > 40) return "40 games at most";
+  const out = {};
+  for (const id of ids) {
+    if (!/^\d{6,12}$/.test(id)) return `bad game id: ${id.slice(0, 20)}`;
+    const g = games[id] || {}, row = {};
+    for (const side of ["away", "home"]) {
+      const x = g[side];
+      if (!x) continue;
+      const pid = Number(x.id), name = typeof x.name === "string" ? x.name.trim().replace(/[\u2012-\u2015]/g, "-") : "";
+      if (!Number.isInteger(pid) || pid <= 0) return `game ${id}: bad ${side} goalie id`;
+      if (!name || name.length > 40) return `game ${id}: the ${side} goalie's name must be 1-40 characters`;
+      row[side] = { id: pid, name };
+    }
+    if (Object.keys(row).length) out[id] = row;
+  }
+  return { games: out };
+}
+
 function validateBooks(b) {
   const list = b && b.books;
   if (!Array.isArray(list) || !list.length || list.length > 200) return "books must be a list of 1-200 rows";
@@ -1645,6 +1671,12 @@ export default {
         const clean = validateSite(body);
         if (typeof clean === "string") return json({ ok: false, error: clean }, 400);
         result = await putText(env, SITE_SETTINGS, "Admin: site settings", JSON.stringify(clean, null, 2) + "\n");
+        break;
+      }
+      case "/goalies/save": {
+        const clean = validateGoalies(body);
+        if (typeof clean === "string") return json({ ok: false, error: clean }, 400);
+        result = await putText(env, "data_admin/goalies.json", "Admin: NHL starting goalies", JSON.stringify(clean, null, 2) + "\n");
         break;
       }
       case "/books/save": {
