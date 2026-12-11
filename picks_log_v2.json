@@ -23305,6 +23305,12 @@
    "agree": 8,
    "align": "Aligned",
    "away": "WSH",
+   "close": {
+    "line": 1.5,
+    "price": -150
+   },
+   "clv": 0.0,
+   "clv_line": 0.0,
    "date": "2026-12-10",
    "evidence": [
     "E1",
@@ -23361,6 +23367,12 @@
    "agree": 5,
    "align": "Aligned",
    "away": "WSH",
+   "close": {
+    "line": 6.5,
+    "price": -125
+   },
+   "clv": 0.0228,
+   "clv_line": 0.0,
    "date": "2026-12-10",
    "evidence": [
     "E4",
