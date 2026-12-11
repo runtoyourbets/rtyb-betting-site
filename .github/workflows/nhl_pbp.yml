@@ -1,0 +1,43 @@
+# NHL shot data for the RTYB Edge xG model (Chris, Dec 11; scripts/nhl_pbp.py): the NHL's free
+# play-by-play, every shot attempt of the last three seasons and this one. Runs when the script
+# changes, by hand, and every morning (this season's new games).
+name: NHL shot data (xG)
+on:
+  push:
+    branches: [main]
+    paths: ['scripts/nhl_pbp.py', '.github/workflows/nhl_pbp.yml']
+  workflow_dispatch: {}
+  schedule:
+    - cron: '17 10 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nhl-pbp
+  cancel-in-progress: false
+
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Play-by-play shots
+        run: python3 scripts/nhl_pbp.py
+      - name: Commit
+        run: |
+          git config user.name "rtyb-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data_feed/nhl_shots
+          if git diff --cached --quiet; then echo "No new games."; exit 0; fi
+          git commit -q -m "NHL shot data (xG) $(date -u +'%Y-%m-%d')"
+          for i in 1 2 3 4 5; do
+            git pull -q --rebase origin main && git push -q && exit 0
+            sleep 5
+          done
