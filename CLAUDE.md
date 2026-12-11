@@ -56,6 +56,9 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   BTTS Yes, 3-way ML (home team), Tie (3-way); MLB's 1st Inning & First 5 YRFI and the F5 rows.
   A market with no graded game that day has no row (no team totals saved: College Basketball,
   College Baseball, any 2nd Half).
+- Odds on matchup (H2H) pages and team pages' Next Game (Chris, Dec 11): the Matchups page's card cells (best line
+  and price, no sportsbook logos, no "best price" note), segment pills, both teams (matchup_render oddsPane; team_render
+  nextOdds). Team pages' Last Game cells: the number on top, the team code under it (it ran past the cell on phones).
 - Team pages (Chris, Dec 7): Game Log has Results | Upcoming (the team's
   games still to play: its side at the best price once posted, the GAME
   fallback, "-" cells; a muted line for a rematch, a conference game, a

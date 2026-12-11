@@ -113,20 +113,22 @@ class OddsCardTest(unittest.TestCase):
     def body(self, c):
         return run(f'console.log(JSON.stringify(R.page({json.dumps(c)}, "bos", "sac").html))')
 
-    def test_odds_mode_large_cells_with_the_book(self):
-        # Chris, Nov 30: large cells, the best price's sportsbook logo in the cell; no cells that open every book
+    def test_odds_mode_matchups_card_cells(self):
+        # Chris, Dec 11: the Matchups page's card cells (best line and price), no sportsbook logos; no cells that open every book
         c = ctx({'2026-11-29': [g(3, 'sac', 'bos', 'pre', '2026-11-29T18:00:00Z')]})
         c['odds'] = {'2026-11-29': odds_file('sac', 'bos')}
         html = self.body(c)
         self.assertIn('<h2 class="mx-title">Odds</h2>', html)
-        self.assertIn('class="mc-cell mx-big"', html)
-        self.assertIn('alt="ReBet"', html)      # the best +275 is ReBet's: its logo in the cell
+        self.assertIn('<span class="ob-ln">+275</span>', html)
+        self.assertNotIn('mx-big', html)
+        self.assertNotIn('alt="ReBet"', html)
+        self.assertNotIn('Best price across', html)
         self.assertNotIn('data-mx-open', html)
         self.assertNotIn('every book', html)
         self.assertNotIn('2nd Half', html)
 
-    def test_total_cells_carry_their_book(self):
-        # Chris, Nov 30: the O/U cells had no sportsbook. A book's total row is
+    def test_total_cells_show_the_best_price(self):
+        # the best O/U line and price in each cell (Chris, Dec 11: no sportsbook logos). A book's total row is
         # {line, over: {price, link}}, the best row {line, over: -105}
         c = ctx({'2026-11-29': [g(3, 'sac', 'bos', 'pre', '2026-11-29T18:00:00Z')]})
         f = odds_file('sac', 'bos')
@@ -136,10 +138,9 @@ class OddsCardTest(unittest.TestCase):
             'rebet': {'line': 55.5, 'over': {'price': -105, 'link': 'x'}, 'under': {'price': -115}}}
         c['odds'] = {'2026-11-29': f}
         html = self.body(c)
-        over = html[html.index('O 55.5') - 400:html.index('O 55.5')]
-        under = html[html.index('U 55.5') - 400:html.index('U 55.5')]
-        self.assertIn('alt="ReBet"', over[over.rindex('<td'):])
-        self.assertIn('alt="Fliff"', under[under.rindex('<td'):])
+        self.assertIn('<span class="ob-ln">O 55.5</span><span class="ob-pr">-105</span>', html)
+        self.assertIn('<span class="ob-ln">U 55.5</span><span class="ob-pr">-104</span>', html)
+        self.assertNotIn('alt="ReBet"', html)
 
     def test_last_meeting_mode_before_lines(self):
         last = g(1, 'bos', 'sac', 'final', '2026-11-02T00:00:00Z', **{'as': 110, 'hs': 99},

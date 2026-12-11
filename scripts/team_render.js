@@ -129,16 +129,16 @@
   // transparent otherwise; totals: the Over or Under color, as on Matchups
   function lastCell(ctx, g, k, m, slug) {
     var r = segRes(g, k), o = segOdds(g, k) || {}, sd = sideOf(g, slug), home = sd === 'home';
-    function cell(line, price, cls) { return '<td class="mc-cell' + (cls ? ' ' + cls : '') + '">' + I.oddsCell(line, price) + '</td>'; }
+    function cell(line, price, cls, who) { return '<td class="mc-cell' + (cls ? ' ' + cls : '') + '">' + I.oddsCell(line, price) + (who ? '<span class="tp2-note">' + esc(who) + '</span>' : '') + '</td>'; }
     if (!r || !r.sc || r.na) return cell('', null);
     function mineRes(x) { return home ? I.flipRes(x) : x; }
     if (m === 'ml' && o.ml && r.su && r.su !== 'NA') {
       var x = mineRes(r.su);
-      return cell(code(ctx, slug), o.ml[sd], x === 'W' ? 'mc-w' : '');
+      return cell(I.priceTxt(o.ml[sd]), null, x === 'W' ? 'mc-w' : '', code(ctx, slug));
     }
     if (m === 'ats' && o.ats && r.ats && r.ats !== 'NA') {
       var a = o.ats[sd] || {}, y = mineRes(r.ats);
-      return cell(code(ctx, slug) + ' ' + I.signed(a.line), a.price, y === 'W' ? 'mc-w' : '');
+      return cell(I.signed(a.line), a.price, y === 'W' ? 'mc-w' : '', code(ctx, slug));
     }
     if (m === 'total' && o.total && r.tot && r.tot !== 'NA') {
       if (r.tot === 'P') return cell('P ' + o.total.line, null);
@@ -160,7 +160,7 @@
     }
     if (m === 'ml3' && o.ml3 && r.su && r.su !== 'NA') {
       var z = mineRes(r.su);
-      return cell(code(ctx, slug), o.ml3[sd], z === 'W' ? 'mc-w' : '');
+      return cell(I.priceTxt(o.ml3[sd]), null, z === 'W' ? 'mc-w' : '', code(ctx, slug));
     }
     return cell('', null);
   }
@@ -190,6 +190,14 @@
     }).join('');
     return '<table class="mc-grid tp2-grid" style="--mc-n:' + cols.length + '"><thead>' + head + '</thead><tbody>' + rows + '</tbody></table>';
   }
+  // Next Game's odds (Chris, Dec 11): the matchup page's layout: segment pills, both teams, no sportsbook logos
+  function nextOdds(ctx, nx) {
+    var og = I.oddsGame(ctx, nx);
+    if (!og || !nextPriced(ctx, nx)) return '';
+    var ks = segs(ctx).filter(function(k) { return k !== '2h' && I.ogLined(og, k); });
+    if (!ks.length) return '';
+    return R.segPills(ctx, 'tnext', ks) + ks.map(function(k, i) { return R.pane('tnext', k, i === 0, I.oddsPane(ctx, og, nx, k)); }).join('');
+  }
   // the next game's odds are posted (any segment has a best price)
   function nextPriced(ctx, nx) {
     var og = I.oddsGame(ctx, nx);
@@ -204,7 +212,7 @@
       var u = g.tbd ? null : R.pairUrl(ctx, g.away, g.home);
       cards.push('<div class="mx-card tp2-gc"><div class="tp2-gh"><h3 class="mx-h3">Next Game</h3><span class="mx-chip">' + esc(chip) + '</span></div>' + matchupLine(ctx, g) +
         (g.note ? '<p class="mx-sub">' + esc(g.note) + '</p>' : '') +
-        (where ? '<p class="mx-sub">' + esc(where) + '</p>' : '') + (nextPriced(ctx, nx) ? gameGrid(ctx, nx, slug, 'next') : '') +
+        (where ? '<p class="mx-sub">' + esc(where) + '</p>' : '') + nextOdds(ctx, nx) +
         (u ? '<p class="mx-link"><a class="mu-link" href="' + u + '">Matchup</a></p>' : '') + '</div>');
     } else {
       // the final record straight up, from the scores (every final, lined or not)

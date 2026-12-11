@@ -442,24 +442,16 @@
       sds.map(function(sd) { return '<th scope="col">' + esc(sideLabel(ctx, g, m, sd)) + '</th>'; }).join('') + '</tr></thead><tbody>' +
       (open ? row('Open', '', open) : '') + names.map(function(b) { return row(bookName(ctx, b), bookLogo(ctx, b, 16), bk[b]); }).join('') + '</tbody></table></div>';
   }
-  // ODDS (Chris, Nov 30): large cells like the Odds page's Big Numbers: the
-  // best price's sportsbook logo and the odds in the cell. No small cells
-  // that open every book (not ready for that yet).
+  // ODDS (Chris, Dec 11): the Matchups page's card cells: the best line and price, no sportsbook logos
   function bigCell(ctx, og, k, m, sd, v) {
-    if (!v) return '<td class="mc-cell mx-big">' + oddsCell('', null) + '</td>';
-    var bk = bestBook(og, k, m, sd, v);
-    var ln = lineTxt(m, sd, v);
-    return '<td class="mc-cell mx-big"><span class="cell mx-bigc">' + (bk ? '<span class="mx-bigbk">' + bookLogo(ctx, bk, 22) + '</span>' : '') +
-      '<span class="mx-bigo">' + (ln ? '<span class="ob-ln">' + esc(ln) + '</span><span class="ob-pr">' + esc(priceTxt(v.price)) + '</span>' : '<span class="ob-ln">' + esc(priceTxt(v.price)) + '</span>') + '</span></span></td>';
+    if (!v) return '<td class="mc-cell">' + oddsCell('', null) + '</td>';
+    return '<td class="mc-cell">' + oddsCell(lineTxt(m, sd, v), v.price) + '</td>';
   }
-  // a team total's best Over for one team: {line, price}; its book: the same Over at the same line
+  // a team total's best Over for one team: {line, price}
   function ttVal(v, side) { var t = (v || {})[side]; return t && typeof t.line === 'number' && t.over != null ? { line: t.line, price: typeof t.over === 'object' ? t.over.price : t.over } : null; }
   function ttCell(ctx, og, k, side, v) {
-    if (!v) return '<td class="mc-cell mx-big">' + oddsCell('', null) + '</td>';
-    var bk = ogBlock(og, k, 'books').tt || {}, hit = null;
-    Object.keys(bk).forEach(function(b) { var w = ttVal(bk[b], side); if (!hit && w && w.line === v.line && w.price === v.price) hit = b; });
-    return '<td class="mc-cell mx-big"><span class="cell mx-bigc">' + (hit ? '<span class="mx-bigbk">' + bookLogo(ctx, hit, 22) + '</span>' : '') +
-      '<span class="mx-bigo"><span class="ob-ln">o' + esc(num1(v.line)) + '</span><span class="ob-pr">' + esc(priceTxt(v.price)) + '</span></span></span></td>';
+    if (!v) return '<td class="mc-cell">' + oddsCell('', null) + '</td>';
+    return '<td class="mc-cell">' + oddsCell('o' + num1(v.line), v.price) + '</td>';
   }
   function oddsPane(ctx, og, x, k) {
     var g = x.g, ms = withTT(ctx, k, markets(ctx.sport, k).filter(function(m) { return m !== 'ml3'; })), best = ogBlock(og, k, 'best');
@@ -471,11 +463,10 @@
     var head = '<thead><tr><th scope="col" class="mc-st">' + esc(dayChip(g.start, x.d)) + '</th>' + ms.map(function(m) { return '<th scope="col"><span class="mk-h">' + esc(mktShort(ctx.sport, k, m)) + '</span></th>'; }).join('') + '</tr></thead>';
     var three = '';
     if (markets(ctx.sport, k).indexOf('ml3') !== -1 && best.ml3) {
-      three = '<table class="mc-grid mx-ogrid mx-bigtbl" style="--mc-n:3"><thead><tr><th scope="col" class="mc-st">Tie · 3-Way</th>' + SIDES.ml3.map(function(sd) { return '<th scope="col"><span class="mk-h">' + esc(sideLabel(ctx, g, 'ml3', sd)) + '</span></th>'; }).join('') +
+      three = '<table class="mc-grid mx-ogrid mx-3tbl" style="--mc-n:3"><thead><tr><th scope="col" class="mc-st">Tie · 3-Way</th>' + SIDES.ml3.map(function(sd) { return '<th scope="col"><span class="mk-h">' + esc(sideLabel(ctx, g, 'ml3', sd)) + '</span></th>'; }).join('') +
         '</tr></thead><tbody><tr><th scope="row" class="mc-team"></th>' + SIDES.ml3.map(function(sd) { return bigCell(ctx, og, k, 'ml3', sd, sideVal(best.ml3, 'ml3', sd)); }).join('') + '</tr></tbody></table>';
     }
-    return '<table class="mc-grid mx-ogrid mx-bigtbl" style="--mc-n:' + ms.length + '">' + head + '<tbody>' + rows + '</tbody></table>' + three +
-      '<p class="mx-sub">Best price across the books we track, with its sportsbook.</p>';
+    return '<table class="mc-grid mx-ogrid" style="--mc-n:' + ms.length + '">' + head + '<tbody>' + rows + '</tbody></table>' + three;
   }
   function teamCellHtml(ctx, slug) { return '<span class="mx-tc">' + teamChip(ctx, slug, 22) + '</span>'; }
   // CLOSING LINES & RESULT: the segment score, the closing line in each
@@ -1480,6 +1471,6 @@
     bookLogo: bookLogo, resultCell: resultCell, marketCell: marketCell, logMarkets: logMarkets, colName: colName, starterRows: starterRows,
     starterOf: starterOf, pctTxt: pctTxt, ordinal: ordinal, leagueRank: leagueRank, scoring: scoring, num1: num1, sgn1: sgn1, signed: signed,
     priceTxt: priceTxt, SIDES: SIDES, neutral: neutral, segPeriods: segPeriods, flipRes: flipRes, mdy: mdy, nextGame: nextGame, COLLEGE: COLLEGE,
-    SEGW: SEGW, scoreWord: scoreWord, pct0: pct0, logCell: logCell, logTable: logTable };
+    SEGW: SEGW, scoreWord: scoreWord, pct0: pct0, logCell: logCell, logTable: logTable, oddsPane: oddsPane };
   module.exports = API;
 })(this);
