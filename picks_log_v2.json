@@ -5271,13 +5271,14 @@
    "sel": "lo",
    "sport": "nba",
    "start": "2026-12-11T01:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Under",
     "Rider",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "ncaab|401902284|game|total|lo": {
    "against": 0,
