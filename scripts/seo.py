@@ -34,7 +34,7 @@ ANALYTICS_FILE = os.path.join(ROOT, 'content', 'analytics.html')
 ADMIN_DIR = 'ops-n2viaz'
 SKIP_DIRS = {'.git', ADMIN_DIR, 'admin', 'worker', 'tests', 'content', 'scripts', 'data_admin', 'data_feed', 'data_seed', 'trends_log', '__pycache__'}
 # first path segment: the home-style pages, the index pages and every sport on the site
-SITEMAP_TOP = ('', 'about', 'preview', 'column', 'betting-guides', 'matchups', 'odds', 'trends', 'stats', 'picks') + tuple(sp['slug'] for sp in sports.LAUNCHED)
+SITEMAP_TOP = ('', 'about', 'how-to-use', 'preview', 'column', 'betting-guides', 'matchups', 'odds', 'trends', 'stats', 'picks') + tuple(sp['slug'] for sp in sports.LAUNCHED)
 SHARE = {'nhl': 'nhl', 'nba': 'nba'}                          # first segment -> image
 
 

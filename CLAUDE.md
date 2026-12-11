@@ -411,6 +411,18 @@ the 2nd quarter."), every feature and guide linked inline, "## Where to go next"
 The Running Tab, Trends, Pricing); `status: hidden` in the front matter hides it again. Dec 11 (Chris): his edited text, a gold icon tile on each section heading, "How the data works" as 6 cards (a bullet's bold name is the title; text starts with a capital), one pull quote after "Your bets, your rules" (about_page.QUOTE, no name under it), Free and Premium as plan cards, and a sticky right rail from 1100px (Jump to, Free or Premium, The Running Tab, Where to go next; the story's own Where to go next hides there); under 1100px no rail. Tokens --fs-ab-h / --fs-ab-quote / --fs-ab-card; light mode: gold tiles with dark ink, the quote dark with a gold underline. Next: a how-to for each feature under "How to use each feature"; the welcome
 emails link to it.
 
+## How to use (RTYB 101 page)
+
+/how-to-use/ "How to Use Run To Your Bets" (Chris, Dec 11; scripts/howto_page.py, template.html .ht-*): every page's
+published RTYB 101 walkthrough on one page, the same words as the pills (content/rtyb101.json). Sport pills (All sports +
+sports.LAUNCHED; #slug in the URL) fill {sport} / {seg} / {line}, point each card's Open link at that sport's page (All:
+the index page, else the first launched sport), filter the tips and hide Conference pages for pro sports; an odd card
+out spans the row. Groups: Start here (3 tiles), Every day, Find an angle, Dig deeper, Teams and games. Desktop rail from
+1100px (sticky): On this page, CD's Tips (every page's tips), Learn the bets, Free account, The Running Tab; under 1100px
+the tips are a swipe row under Start here and the rail hides. Advanced (free): content/rtyb101.json `advanced` {sport:
+[{title, text, live}]}, a sport's section only with a live angle. `howto_live: false` keeps it noindexed and out of the
+sitemap while Chris reviews it. ItemList of HowTo data. Next: admin editing for Advanced, the About rail and home intro links.
+
 ## Footer
 
 One footer on every page (scripts/nav.py footer(); sports.FOOTER is

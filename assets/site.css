@@ -4127,6 +4127,78 @@
     :root:not([data-theme="dark"]) .ab-quote blockquote { text-decoration: underline 4px var(--gold); text-underline-offset: 8px; }
   }
 
+  /* ---- How to use (Chris, Dec 11; scripts/howto_page.py, /how-to-use/): RTYB 101 on one page ---- */
+  .ht-page h1 { margin: 10px 0 0; }
+  .ht-page .lead { max-width: 720px; }
+  .ht-badge { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 0 12px 0 5px; border-radius: 999px; background: var(--learn-bg); color: var(--learn);
+    font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-team); }
+  .ht-badge-ic { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 999px; background: var(--learn-glow); }
+  .ht-sps { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 8px; }
+  .ht-sp { min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--card-border); background: var(--cell); color: var(--text); cursor: pointer;
+    font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); }
+  .ht-sp[aria-pressed="true"] { background: var(--learn); border-color: var(--learn); color: var(--bg); }
+  @media (max-width: 700px) { .ht-sps { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -16px; padding-right: 16px; } .ht-sp { flex: none; } }
+  .ht-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  @media (min-width: 1100px) { .ht-grid { grid-template-columns: minmax(0, 1fr) 320px; gap: 48px; align-items: start; } }
+  .ht-group { scroll-margin-top: 90px; }
+  .ht-h { display: flex; align-items: center; gap: 12px; margin: 32px 0 4px; font-family: var(--ff-display); font-size: var(--fs-ab-h); font-weight: var(--fw-title); color: var(--text); text-transform: uppercase; }
+  .ht-hic { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 14px; background: var(--push-dim); border: 1px solid var(--gold); color: var(--gold); }
+  .ht-sub { margin: 0 0 14px 60px; font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-body); color: var(--text-muted); }
+  .ht-start { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  @media (min-width: 760px) { .ht-start { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .ht-start-t { display: flex; gap: 14px; align-items: flex-start; padding: var(--card-pad-y) var(--card-pad-x); background: var(--panel); border: 1px solid var(--card-border); border-top: 3px solid var(--learn); border-radius: var(--card-radius); }
+  .ht-start-n { font-family: var(--ff-display); font-size: var(--fs-ab-quote); font-weight: var(--fw-title); line-height: 0.9; color: var(--learn); }
+  .ht-start-t h3, .ht-card h3 { margin: 0; font-family: var(--ff-display); font-size: var(--fs-ab-card); font-weight: var(--fw-title); color: var(--text); text-transform: uppercase; }
+  .ht-start-t p, .ht-adv-card p { margin: 6px 0 0; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); line-height: 1.5; color: var(--text-muted); }
+  .ht-cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  @media (min-width: 760px) { .ht-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .ht-card { display: flex; flex-direction: column; gap: 12px; padding: var(--card-pad-y) var(--card-pad-x); background: var(--panel); border: 1px solid var(--card-border); border-radius: var(--card-radius); }
+  .ht-card[hidden] { display: none; }
+  .ht-card-h { display: flex; align-items: center; gap: 12px; }
+  .ht-ic { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 12px; background: var(--learn-bg); color: var(--learn); }
+  .ht-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
+  .ht-steps li { display: flex; gap: 10px; align-items: flex-start; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); line-height: 1.45; color: var(--text); }
+  .ht-steps b { font-weight: var(--fw-team); }
+  .ht-sx { color: var(--text-muted); }
+  .ht-n { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin-top: 1px; border-radius: 999px; background: var(--learn-bg); color: var(--learn);
+    font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); }
+  .ht-open { margin-top: auto; padding-top: 4px; color: var(--learn); text-decoration: none; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-team); }
+  .ht-open:hover { text-decoration: underline; }
+  .ht-adv[hidden] { display: none; }
+  .ht-rail { display: flex; flex-direction: column; gap: 14px; }
+  @media (min-width: 1100px) { .ht-rail { position: sticky; top: 84px; margin-top: 32px; } }
+  .ht-box { display: flex; flex-direction: column; gap: 10px; padding: var(--card-pad-y) var(--card-pad-x); background: var(--panel); border: 1px solid var(--card-border); border-radius: var(--card-radius); }
+  .ht-box p { margin: 0; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); line-height: 1.5; color: var(--text-muted); }
+  .ht-box-k { font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: var(--ls-label); color: var(--text-muted); }
+  .ht-box-h { display: flex; align-items: center; gap: 10px; font-family: var(--ff-display); font-size: var(--fs-ab-card); font-weight: var(--fw-title); text-transform: uppercase; color: var(--text); }
+  .ht-bic { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 10px; background: var(--title-bg); color: var(--accent-purple-text); }
+  .ht-bic.gold { background: var(--push-dim); color: var(--gold); }
+  .ht-jump { list-style: none; margin: 0; padding: 0; }
+  .ht-jump li { border-top: 1px solid var(--border-soft); }
+  .ht-jump a { display: flex; align-items: center; gap: 10px; min-height: 40px; color: var(--text); text-decoration: none; font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); }
+  .ht-jump a:hover { color: var(--learn); }
+  .ht-ric { display: inline-flex; color: var(--learn); }
+  .ht-link { display: inline-flex; align-items: center; min-height: 32px; color: var(--accent-purple-text); text-decoration: none; font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); }
+  .ht-tips { display: flex; flex-direction: column; gap: 10px; }
+  .ht-tip { padding: 12px 14px; border-radius: 12px; background: var(--cell); }
+  .ht-tip[hidden] { display: none; }
+  .ht-tip-k { display: flex; align-items: center; gap: 6px; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: var(--ls-label); color: var(--text-muted); }
+  .ht-tic { display: inline-flex; color: var(--gold); }
+  .ht-tip p { margin: 6px 0 0; color: var(--text); }
+  .ht-tips-row { display: none; }
+  @media (max-width: 1099px) {
+    .ht-rail { display: none; }
+    .ht-tips-row { display: flex; flex-direction: column; gap: 12px; margin-top: 28px; }
+    .ht-tips-row .ht-tips { flex-direction: row; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-right: -16px; padding-right: 16px; }
+    .ht-tips-row .ht-tip { flex: none; width: 260px; scroll-snap-align: start; background: var(--panel); border: 1px solid var(--card-border); }
+  }
+  :root[data-theme="light"] :is(.ht-hic, .ht-bic.gold) { background: var(--gold); border-color: var(--gold); color: var(--on-gold); }
+  :root[data-theme="light"] .ht-tic { color: var(--text); }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) :is(.ht-hic, .ht-bic.gold) { background: var(--gold); border-color: var(--gold); color: var(--on-gold); }
+    :root:not([data-theme="dark"]) .ht-tic { color: var(--text); }
+  }
+
   /* ---- index pages (front.index_page), Betting Guides (guides.py) ---- */
   .ix-group { scroll-margin-top: 120px; }
   .ix-week { color: var(--text-muted); }

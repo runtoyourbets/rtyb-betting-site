@@ -1,5 +1,5 @@
 {
- "_about": "RTYB 101 (Chris, Dec 10): the teal \"RTYB 101\" pill next to a page's title opens a short how-to: a title, up to 6 steps and optional tips. Written in admin (How to use tab, worker /rtyb101/save). Each page keeps a draft (the fields at its top level) and the published copy in `live`; the site shows only `live` (draft with ?rtyb101=draft). Words in braces fill in per sport: {sport} NBA, {seg} the first segment (1st Quarter, 1st Period...), {line} spread / puck line / run line. A tip's `sports` lists the sport keys it shows on (empty: every sport). `on_index` (Chris, Dec 11): the all-sports index pages (/picks/, /trends/, /streaks/, /matchups/, /odds/, /stats/) that show the pill; `show` is each sport's own page.",
+ "_about": "RTYB 101 (Chris, Dec 10): the teal \"RTYB 101\" pill next to a page's title opens a short how-to: a title, up to 6 steps and optional tips. Written in admin (How to use tab, worker /rtyb101/save). Each page keeps a draft (the fields at its top level) and the published copy in `live`; the site shows only `live` (draft with ?rtyb101=draft). Words in braces fill in per sport: {sport} NBA, {seg} the first segment (1st Quarter, 1st Period...), {line} spread / puck line / run line. A tip's `sports` lists the sport keys it shows on (empty: every sport). `on_index` (Chris, Dec 11): the all-sports index pages (/picks/, /trends/, /streaks/, /matchups/, /odds/, /stats/) that show the pill; `show` is each sport's own page. `howto_live` (Dec 11): false keeps /how-to-use/ noindexed while Chris looks it over. `advanced` {sport: [{title, text, live}]}: each sport's Advanced angles on /how-to-use/ (free; a sport shows only with a live angle).",
  "pages": {
   "hub": {
    "label": "Sport home",
@@ -819,5 +819,7 @@
  },
  "on_index": [
   "picks"
- ]
+ ],
+ "howto_live": false,
+ "advanced": {}
 }
