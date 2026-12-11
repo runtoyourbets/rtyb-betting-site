@@ -12124,6 +12124,54 @@
    ],
    "tier": "B"
   },
+  "ncaab|401925016|game|total|hi": {
+   "against": 0,
+   "agree": 5,
+   "align": "Mixed",
+   "away": "lamar-cardinals",
+   "date": "2026-12-11",
+   "evidence": [
+    "E1",
+    "E5",
+    "E1",
+    "E3",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 7,
+   "game": "401925016",
+   "home": "oregon-state-beavers",
+   "id": "ncaab|401925016|game|total|hi",
+   "line": 165.5,
+   "lines": [
+    "ORST GAME total, season badge 70% (7-3) +3.58u",
+    "League: Over: back-to-back games 61% (74-48) +20.88u",
+    "LAM GAME total, leans O 5 of 8"
+   ],
+   "mkt": "total",
+   "net": 7,
+   "other": null,
+   "pick": "Game Over 165.5",
+   "posted": "2026-12-11T09:17Z",
+   "price": -110,
+   "says": [
+    "ORST has gone Over in 7 of 10 this season (70%).",
+    "League trend: back-to-back games have gone Over, 74-48 (61%) this season.",
+    "LAM has gone Over in 5 of 8 this season.",
+    "Matchup: both teams lean Over (Fireworks).",
+    "ORST has gone Over in 7 of its last 10 (70%)."
+   ],
+   "seg": "game",
+   "sel": "hi",
+   "sport": "ncaab",
+   "start": "2026-12-12T02:30Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Hot"
+   ],
+   "tier": "A"
+  },
   "ncaab|401925034|1h|total|hi": {
    "against": 0,
    "agree": 4,
