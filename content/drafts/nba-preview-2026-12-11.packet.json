@@ -1,0 +1,556 @@
+{
+ "sport": "NBA",
+ "segments": "1st quarter and 1st half",
+ "date": "2026-12-11",
+ "games_on_the_slate": 1,
+ "lead_game": "San Antonio Spurs at Boston Celtics",
+ "matchup_of_the_day": null,
+ "games": [
+  {
+   "id": "401909456",
+   "matchup": "San Antonio Spurs at Boston Celtics",
+   "away": {
+    "code": "SA",
+    "name": "San Antonio Spurs"
+   },
+   "home": {
+    "code": "BOS",
+    "name": "Boston Celtics"
+   },
+   "start": "8:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": true,
+   "trends": [
+    {
+     "trend": "Back road favorites (Game ML)",
+     "season_record": "98-46",
+     "season_pct": "68%"
+    },
+    {
+     "trend": "Back road favorites (1H ML)",
+     "season_record": "93-45",
+     "season_pct": "67%"
+    },
+    {
+     "trend": "Fade small underdogs (1H ML)",
+     "season_record": "87-59",
+     "season_pct": "60%"
+    },
+    {
+     "trend": "Back small favorites (1H ML)",
+     "season_record": "53-37",
+     "season_pct": "59%"
+    },
+    {
+     "trend": "SA has won the 1st half",
+     "season_record": "16-9",
+     "season_pct": "64%"
+    },
+    {
+     "trend": "Over: non-conference games (1Q O/U)",
+     "season_record": "44-38",
+     "season_pct": "54%"
+    },
+    {
+     "trend": "Over: non-conference games (Game O/U)",
+     "season_record": "45-36",
+     "season_pct": "56%"
+    },
+    {
+     "trend": "Back road favorites (1H Spread)",
+     "season_record": "84-60",
+     "season_pct": "58%"
+    },
+    {
+     "trend": "Back home underdogs (1Q Spread)",
+     "season_record": "79-64",
+     "season_pct": "55%"
+    },
+    {
+     "trend": "Fade small favorites (Game Spread)",
+     "season_record": "48-39",
+     "season_pct": "55%"
+    },
+    {
+     "trend": "BOS has gone Under the 1st quarter total",
+     "season_record": "19-5",
+     "season_pct": "79%"
+    },
+    {
+     "trend": "SA has won the 1st quarter",
+     "season_record": "15-10",
+     "season_pct": "60%"
+    },
+    {
+     "trend": "BOS has won the 1st quarter",
+     "season_record": "15-9",
+     "season_pct": "62%"
+    },
+    {
+     "trend": "BOS has covered the 1st half spread",
+     "season_record": "17-7",
+     "season_pct": "71%"
+    },
+    {
+     "trend": "BOS has gone Under the 1st half total",
+     "season_record": "15-9",
+     "season_pct": "62%"
+    },
+    {
+     "trend": "BOS has won the 1st half",
+     "season_record": "17-7",
+     "season_pct": "71%"
+    }
+   ],
+   "streaks": [
+    "Spurs have won the 1st half 3 straight",
+    "Celtics 1st quarters have gone Under 6 straight",
+    "Spurs have won the 1st quarter 3 straight",
+    "Spurs 1st halves have gone Under 3 straight"
+   ],
+   "lines": {
+    "1Q": {
+     "moneyline": {
+      "SA": {
+       "open": -122,
+       "now": -122,
+       "best_book": "DraftKings"
+      },
+      "BOS": {
+       "open": 115,
+       "now": 106,
+       "best_book": "FanDuel"
+      }
+     },
+     "spread": {
+      "SA": {
+       "open": -0.5,
+       "now": -0.5,
+       "price": -110,
+       "best_book": "Hard Rock Bet"
+      },
+      "BOS": {
+       "open": 0.5,
+       "now": 0.5,
+       "price": -108,
+       "best_book": "DraftKings"
+      }
+     },
+     "total": {
+      "open": 55.5,
+      "now": 55.5,
+      "over": -103,
+      "under": -108,
+      "best_book_over": "Caesars"
+     }
+    },
+    "1H": {
+     "moneyline": {
+      "SA": {
+       "open": -120,
+       "now": -118,
+       "best_book": "Caesars"
+      },
+      "BOS": {
+       "open": 115,
+       "now": 104,
+       "best_book": "BetRivers"
+      }
+     },
+     "spread": {
+      "SA": {
+       "open": -1.5,
+       "now": -0.5,
+       "price": -114,
+       "best_book": "FanDuel"
+      },
+      "BOS": {
+       "open": 1.5,
+       "now": 0.5,
+       "price": -105,
+       "best_book": "DraftKings"
+      }
+     },
+     "total": {
+      "open": 108.5,
+      "now": 109.5,
+      "over": -108,
+      "under": -104,
+      "best_book_over": "DraftKings"
+     }
+    }
+   },
+   "headline_trend": {
+    "trend": "BOS has gone Under the 1st quarter total",
+    "card": "BOS UNDER 1Q TOTAL · 19 OF 24"
+   }
+  }
+ ],
+ "trends_page": "/nba/trends/",
+ "teams": {
+  "BOS": {
+   "name": "Boston Celtics",
+   "rates": [
+    {
+     "rate": "covered the 1Q spread",
+     "this season": {
+      "record": "14-10",
+      "pct": "58%",
+      "games": 24
+     },
+     "on the road": {
+      "record": "9-6",
+      "pct": "60%",
+      "games": 15
+     },
+     "as favorites": {
+      "record": "12-10",
+      "pct": "55%",
+      "games": 22
+     }
+    },
+    {
+     "rate": "went Over the 1Q total",
+     "this season": {
+      "record": "5-19",
+      "pct": "21%",
+      "games": 24
+     },
+     "on the road": {
+      "record": "4-11",
+      "pct": "27%",
+      "games": 15
+     },
+     "as favorites": {
+      "record": "4-18",
+      "pct": "18%",
+      "games": 22
+     }
+    },
+    {
+     "rate": "won the 1Q",
+     "this season": {
+      "record": "15-8",
+      "pct": "65%",
+      "games": 23
+     },
+     "on the road": {
+      "record": "10-4",
+      "pct": "71%",
+      "games": 14
+     },
+     "as favorites": {
+      "record": "14-8",
+      "pct": "64%",
+      "games": 22
+     }
+    },
+    {
+     "rate": "covered the 1H spread",
+     "this season": {
+      "record": "17-7",
+      "pct": "71%",
+      "games": 24
+     },
+     "on the road": {
+      "record": "11-4",
+      "pct": "73%",
+      "games": 15
+     },
+     "as favorites": {
+      "record": "16-6",
+      "pct": "73%",
+      "games": 22
+     }
+    },
+    {
+     "rate": "went Over the 1H total",
+     "this season": {
+      "record": "9-15",
+      "pct": "38%",
+      "games": 24
+     },
+     "on the road": {
+      "record": "6-9",
+      "pct": "40%",
+      "games": 15
+     },
+     "as favorites": {
+      "record": "8-14",
+      "pct": "36%",
+      "games": 22
+     }
+    },
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "17-7",
+      "pct": "71%",
+      "games": 24
+     },
+     "on the road": {
+      "record": "10-5",
+      "pct": "67%",
+      "games": 15
+     },
+     "as favorites": {
+      "record": "17-5",
+      "pct": "77%",
+      "games": 22
+     }
+    }
+   ]
+  },
+  "SA": {
+   "name": "San Antonio Spurs",
+   "rates": [
+    {
+     "rate": "covered the 1Q spread",
+     "this season": {
+      "record": "11-14",
+      "pct": "44%",
+      "games": 25
+     },
+     "at home": {
+      "record": "7-6",
+      "pct": "54%",
+      "games": 13
+     },
+     "as favorites": {
+      "record": "11-14",
+      "pct": "44%",
+      "games": 25
+     },
+     "on the road": {
+      "record": "4-8",
+      "pct": "33%",
+      "games": 12
+     }
+    },
+    {
+     "rate": "went Over the 1Q total",
+     "this season": {
+      "record": "14-11",
+      "pct": "56%",
+      "games": 25
+     },
+     "at home": {
+      "record": "7-6",
+      "pct": "54%",
+      "games": 13
+     },
+     "as favorites": {
+      "record": "14-11",
+      "pct": "56%",
+      "games": 25
+     },
+     "on the road": {
+      "record": "7-5",
+      "pct": "58%",
+      "games": 12
+     }
+    },
+    {
+     "rate": "won the 1Q",
+     "this season": {
+      "record": "15-10",
+      "pct": "60%",
+      "games": 25
+     },
+     "at home": {
+      "record": "9-4",
+      "pct": "69%",
+      "games": 13
+     },
+     "as favorites": {
+      "record": "15-10",
+      "pct": "60%",
+      "games": 25
+     },
+     "on the road": {
+      "record": "6-6",
+      "pct": "50%",
+      "games": 12
+     }
+    },
+    {
+     "rate": "covered the 1H spread",
+     "this season": {
+      "record": "12-13",
+      "pct": "48%",
+      "games": 25
+     },
+     "at home": {
+      "record": "5-8",
+      "pct": "38%",
+      "games": 13
+     },
+     "as favorites": {
+      "record": "12-13",
+      "pct": "48%",
+      "games": 25
+     },
+     "on the road": {
+      "record": "7-5",
+      "pct": "58%",
+      "games": 12
+     }
+    },
+    {
+     "rate": "went Over the 1H total",
+     "this season": {
+      "record": "11-14",
+      "pct": "44%",
+      "games": 25
+     },
+     "at home": {
+      "record": "6-7",
+      "pct": "46%",
+      "games": 13
+     },
+     "as favorites": {
+      "record": "11-14",
+      "pct": "44%",
+      "games": 25
+     },
+     "on the road": {
+      "record": "5-7",
+      "pct": "42%",
+      "games": 12
+     }
+    },
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "16-9",
+      "pct": "64%",
+      "games": 25
+     },
+     "at home": {
+      "record": "8-5",
+      "pct": "62%",
+      "games": 13
+     },
+     "as favorites": {
+      "record": "16-9",
+      "pct": "64%",
+      "games": 25
+     },
+     "on the road": {
+      "record": "8-4",
+      "pct": "67%",
+      "games": 12
+     }
+    }
+   ]
+  }
+ },
+ "league_trends": [
+  {
+   "trend": "Back road favorites",
+   "market": "Game ML",
+   "record": "98-46",
+   "pct": "68%",
+   "games": 144,
+   "fits_tonight": [
+    "San Antonio Spurs at Boston Celtics"
+   ]
+  },
+  {
+   "trend": "Back road favorites",
+   "market": "1H ML",
+   "record": "93-45",
+   "pct": "67%",
+   "games": 138,
+   "fits_tonight": [
+    "San Antonio Spurs at Boston Celtics"
+   ]
+  },
+  {
+   "trend": "Over: non-conference games",
+   "market": "1Q O/U",
+   "record": "44-38",
+   "pct": "54%",
+   "games": 82,
+   "fits_tonight": [
+    "San Antonio Spurs at Boston Celtics"
+   ]
+  },
+  {
+   "trend": "Fade small underdogs",
+   "market": "1H ML",
+   "record": "87-59",
+   "pct": "60%",
+   "games": 146,
+   "fits_tonight": [
+    "San Antonio Spurs at Boston Celtics"
+   ]
+  },
+  {
+   "trend": "Back small favorites",
+   "market": "1H ML",
+   "record": "53-37",
+   "pct": "59%",
+   "games": 90,
+   "fits_tonight": [
+    "San Antonio Spurs at Boston Celtics"
+   ]
+  },
+  {
+   "trend": "Over: non-conference games",
+   "market": "Game O/U",
+   "record": "45-36",
+   "pct": "56%",
+   "games": 81,
+   "fits_tonight": [
+    "San Antonio Spurs at Boston Celtics"
+   ]
+  },
+  {
+   "trend": "Back road favorites",
+   "market": "1H Spread",
+   "record": "84-60",
+   "pct": "58%",
+   "games": 144,
+   "fits_tonight": [
+    "San Antonio Spurs at Boston Celtics"
+   ]
+  },
+  {
+   "trend": "Back home underdogs",
+   "market": "1Q Spread",
+   "record": "79-64",
+   "pct": "55%",
+   "games": 143,
+   "fits_tonight": [
+    "San Antonio Spurs at Boston Celtics"
+   ]
+  },
+  {
+   "trend": "Fade small favorites",
+   "market": "Game Spread",
+   "record": "48-39",
+   "pct": "55%",
+   "games": 87,
+   "fits_tonight": [
+    "San Antonio Spurs at Boston Celtics"
+   ]
+  }
+ ],
+ "edge_plays": [],
+ "boxes": {
+  "stat_of_night": {
+   "sport": "nba",
+   "number": "79%",
+   "line": "BOS Under the 1Q total · 19-5",
+   "text": "The Boston Celtics went Under the 1Q total in 19 of 24 games this season."
+  },
+  "league_trend": {
+   "sport": "nba",
+   "number": "68%",
+   "line": "Back road favorites · Game ML · 98-46",
+   "text": "Back road favorites 98-46 this season; tonight it fits San Antonio Spurs at Boston Celtics.",
+   "id": "road_fav:game:ml:back"
+  }
+ }
+}
