@@ -303,7 +303,9 @@ def write_pages(sp, shell, now_utc=None):
         last = log.get(key)
         # a window page: redrawn at most once an hour unless its game's state changed
         idx = indexed(sp, cur)
-        state = f"{ver}|p{premium.VERSION}|{r.get('state')}|{(r.get('game') or {}).get('state')}|{int(idx)}"
+        hg = head[1] if head and head[2] == 'next' else {}
+        goalies = '-'.join(str((hg.get(k) or {}).get('id') or '') + (hg.get(k) or {}).get('status', '')[:1] for k in ('ag', 'hg'))   # a newly confirmed starter redraws the page (Dec 11)
+        state = f"{ver}|p{premium.VERSION}|{r.get('state')}|{(r.get('game') or {}).get('state')}|{int(idx)}|{goalies}"
         if r.get('full') and last and last[1] == state and now - last[0] < FULL_EVERY and os.path.exists(dest) \
                 and premium_kept(folder, slug, dest):
             want.update((slug, f'{team_part(doc, b)}-vs-{team_part(doc, a)}'))

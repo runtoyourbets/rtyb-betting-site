@@ -1532,8 +1532,10 @@ async function memberEmails(env) {
 // --- the 10-minute timer: start a refresh unless one is already queued or running ---
 const REFRESH_WORKFLOW = "refresh.yml";
 
-async function startRefresh(env) {
-  for (const status of ["in_progress", "queued"]) {
+async function startRefresh(env, behind) {
+  // behind: an admin save (the Goalies tab) queues a refresh even while one runs, so it waits and
+  // builds with the save instead of the next timer's (only one waits at a time)
+  for (const status of behind ? ["queued"] : ["in_progress", "queued"]) {
     const r = await ghRequest(env, `actions/workflows/${REFRESH_WORKFLOW}/runs?status=${status}&per_page=1`);
     if (r.ok && (await r.json()).total_count > 0) {
       console.log(`refresh already ${status}; skipping`);
@@ -1677,6 +1679,7 @@ export default {
         const clean = validateGoalies(body);
         if (typeof clean === "string") return json({ ok: false, error: clean }, 400);
         result = await putText(env, "data_admin/goalies.json", "Admin: NHL starting goalies", JSON.stringify(clean, null, 2) + "\n");
+        if (result && result.ok !== false) await startRefresh(env, true).catch((e) => console.log(`goalies refresh: ${e.message}`));   // live in ~10 minutes, not the next timer's
         break;
       }
       case "/books/save": {
