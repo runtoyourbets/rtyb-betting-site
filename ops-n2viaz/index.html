@@ -308,6 +308,15 @@
   .df-over { color: var(--bad); }
   .df-hint { color: var(--text-muted); font-size: 0.8rem; text-transform: none; letter-spacing: 0; font-weight: 400; }
   @media (max-width: 900px) { .df-list { max-height: 40vh; border-right: 0; padding-right: 0; } }
+  /* Edge tab (Dec 11) */
+  .eg-sys { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 14px 0; }
+  .eg-sy { border: 1px solid var(--border-soft, #1F2731); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; }
+  .eg-sy span { color: var(--text-muted); }
+  .eg-rec { font-size: 13px; }
+  .eg-row { border-bottom: 1px solid var(--border-soft, #1F2731); padding: 10px 0; display: flex; flex-direction: column; gap: 4px; }
+  .eg-top { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .eg-name { text-transform: uppercase; letter-spacing: 0.6px; font-size: 12px; color: var(--text-muted); }
+  .eg-when, .eg-meta { color: var(--text-muted); font-size: 13px; }
   /* Goalies tab (Dec 11) */
   .gl-day { margin: 18px 0 6px; font-size: 14px; color: var(--text-muted); }
   .gl-row { display: grid; grid-template-columns: 110px 1fr 20px 1fr; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border-soft, #1F2731); }
@@ -338,6 +347,7 @@
       <button type="button" data-view="drafts" aria-pressed="false">Preview</button>
       <button type="button" data-view="books" aria-pressed="false">Books</button>
       <button type="button" data-view="goalies" aria-pressed="false">Goalies</button>
+      <button type="button" data-view="edge" aria-pressed="false">Edge</button>
       <button type="button" data-view="defs" aria-pressed="false">Definitions</button>
       <button type="button" data-view="r101" aria-pressed="false">RTYB 101</button>
       <button type="button" data-view="site" aria-pressed="false">Site settings</button>
@@ -380,6 +390,17 @@
         <div id="glForm"><p class="empty">Loading&hellip;</p></div>
         <div class="actions"><button class="save" id="glReload" type="button">Reload</button><button class="publish" id="glSave" type="button">Save</button></div>
         <p class="status" id="glStatus"></p>
+      </div>
+    </div>
+
+    <div id="edgeView" hidden>
+      <div class="card">
+        <h2>RTYB Edge: NHL</h2>
+        <p class="sub" style="margin-bottom:0">Tonight&rsquo;s and tomorrow&rsquo;s spots from the xG systems that held up in every season of the backtests, graded at the saved prices. Only you see this page; nothing here is on the site. Pick the ones you like and write them up. Lines and goalies as of the last refresh; a system shows up once the books post its line.</p>
+        <div id="edgeSystems"></div>
+        <div id="edgeList"><p class="empty">Loading&hellip;</p></div>
+        <div class="actions"><button class="save" id="edgeReload" type="button">Reload</button></div>
+        <p class="status" id="edgeStatus"></p>
       </div>
     </div>
 
@@ -2614,6 +2635,36 @@
     callWorker('/goalies/save', readGoalies(), document.getElementById('glStatus'), document.getElementById('glSave'), 'Saving',
       'Saved. The site shows these starters as confirmed on the next refresh, within about 10 minutes.').catch(function() {});
   });
+  // ---- RTYB Edge (Chris, Dec 11; scripts/nhl_edge_today.py -> the private repo's edge/nhl.json, worker /edge/get) ----
+  var edgeLoaded = false;
+  function edgePrice(p) { return p == null ? '' : (p > 0 ? '+' + p : String(p)); }
+  function renderEdge(doc) {
+    var sys = doc.systems || {}, spots = doc.spots || [];
+    document.getElementById('edgeSystems').innerHTML = '<div class="eg-sys">' + Object.keys(sys).map(function(k) {
+      var x = sys[k];
+      return '<div class="eg-sy"><b>' + escHtml(x.name) + '</b><span>' + escHtml(x.rule) + '</span><span class="eg-rec">' + escHtml(x.record) + '</span></div>';
+    }).join('') + '</div>';
+    if (!spots.length) { document.getElementById('edgeList').innerHTML = '<p class="empty">No spots tonight or tomorrow yet.</p>'; return; }
+    var day = '';
+    document.getElementById('edgeList').innerHTML = spots.map(function(x) {
+      var head = x.date !== day ? '<h3 class="gl-day">' + escHtml(new Date(x.date + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' })) + '</h3>' : '';
+      day = x.date;
+      var when = ''; try { when = new Date(x.start).toLocaleString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' }) + ' ET'; } catch (e) {}
+      var gl = x.goalies || {};
+      return head + '<div class="eg-row"><div class="eg-top"><span class="eg-name">' + escHtml(x.name) + '</span><span class="eg-when">' + escHtml(x.away + ' @ ' + x.home + ' · ' + when) + '</span></div>' +
+        '<div class="eg-bet">' + escHtml(x.bet) + ' <b>' + escHtml(edgePrice(x.price)) + '</b></div>' +
+        '<div class="eg-story">' + escHtml(x.story) + '</div>' +
+        '<div class="eg-meta">Goalies: ' + escHtml((gl.away || '?') + ' vs ' + (gl.home || '?')) + (gl.confirmed ? ' (confirmed)' : ' (not all confirmed)') + ' · System: ' + escHtml(x.record) + '</div></div>';
+    }).join('');
+  }
+  function loadEdge() {
+    var st = document.getElementById('edgeStatus'), b = document.getElementById('edgeReload');
+    callWorker('/edge/get', {}, st, b, 'Loading', '').then(function(res) {
+      renderEdge(res.body || {});
+      st.textContent = res.body && res.body.generated ? 'As of the last refresh (' + res.body.generated.replace('T', ' ').replace('Z', ' UTC') + ').' : '';
+    }).catch(function() {});
+  }
+  document.getElementById('edgeReload').addEventListener('click', loadEdge);
   // ---- RTYB 101 (Chris, Dec 10; content/rtyb101.json, scripts/rtyb101.py, worker /rtyb101/save) ----
   var r1Loaded = false, r1Doc = { pages: {} }, r1Key = 'streaks';
   var R1_PAGES = [['hub', 'Sport home', 'nba/'], ['odds', 'Odds', 'nba/odds/'], ['matchups', 'Matchups', 'nba/matchups/'], ['picks', 'Picks', 'nba/picks/'],
@@ -3160,6 +3211,8 @@
     document.getElementById('siteView').hidden = v !== 'site';
     document.getElementById('booksView').hidden = v !== 'books';
     document.getElementById('goaliesView').hidden = v !== 'goalies';
+    document.getElementById('edgeView').hidden = v !== 'edge';
+    if (v === 'edge' && !edgeLoaded) { edgeLoaded = true; loadEdge(); }
     if (v === 'goalies' && !glLoaded) { glLoaded = true; loadGoalies(); }
     document.getElementById('membersView').hidden = v !== 'members';
     if (v === 'members' && !mbLoaded) { mbLoaded = true; mbLoad(); }

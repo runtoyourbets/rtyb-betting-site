@@ -93,6 +93,13 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   tonight's and tomorrow's games, the roster goalies from fetch_starters.nhl_rosters, once a day, plus this season's
   starters); worker /goalies/save writes data_admin/goalies.json; nhl_sport.expected_goalies shows a pick as
   "confirmed" until the league's own replaces it (tests/test_goalie_picks.py).
+  RTYB Edge, NHL (Chris, Dec 11; admin only): our own xG on the NHL play-by-play (scripts/nhl_pbp.py, a morning
+  GitHub job; scripts/nhl_xg.py, AUC 0.755 on a season it never saw); scripts/nhl_edge.py backtests the pregame
+  model against every saved line; scripts/nhl_edge_today.py (every build) writes tonight's spots from the three
+  systems that held in every season (shutout loss on 2.0+ xG -> 1P team total Over 0.5; scored above its xG 3+
+  straight -> 1P team total Under, 5+ -> team total Under; the model's 2-way 1P moneyline 5+ points better than
+  the market) to premium/edge/nhl.json (private repo); admin's Edge tab reads it (worker /edge/get). Season-long
+  xG matchups lost: the market prices them. Next: Chris posts picks to a Premium Edge section, graded in public.
 - The Big Numbers keep up with the clock (Chris, Dec 10; bignums.ALTS / live_attr, front.BN_PICK_JS rtybBnLive):
   each market's card carries its game's start and the next 4 games in line (hidden); on load and every minute the
   page shows each market's first game still to start, so a card never waits for a rebuild. A segment or sport with

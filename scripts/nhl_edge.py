@@ -174,7 +174,7 @@ def bets(model, seg_lines, game_lines):
     return out
 
 
-def run():
+def run(want_model=False):
     with open(XG) as f:
         XGG = json.load(f)
     starts = goalie_starts()
@@ -251,7 +251,32 @@ def run():
                 v = gsax[gl]
                 v[0] += faced.get('xg', 0) - faced.get('g', 0)
                 v[1] += 1
-    return rows
+    if not want_model:
+        return rows
+    # tonight: the same model on everything played so far (nhl_edge_today.py)
+    s = cur_season
+    L = league[s] if league[s][3] >= 200 else [3.0, 3.1, 0.9, 1]
+    lx, scale, s1 = L[1] / L[3], L[0] / L[1], L[2] / L[0]
+
+    def rate_now(t):
+        h, v = hist[(s, t)], seas[(s, t)]
+        if v[2] >= MIN_SEASON and h:
+            return (0.5 * sum(x[0] for x in h) / len(h) + 0.5 * v[0] / v[2],
+                    0.5 * sum(x[1] for x in h) / len(h) + 0.5 * v[1] / v[2])
+        pr = prev_rate.get(t)
+        return ((pr[0] + lx) / 2, (pr[1] + lx) / 2) if pr else (lx, lx)
+
+    def gadj_now(gl):
+        v = gsax.get(gl)
+        return (v[0] / v[1]) * v[1] / (v[1] + SHRINK_G) if v and v[1] else 0.0
+
+    def model(away, home, away_goalie=None, home_goalie=None):
+        fa, aa = rate_now(away)
+        fh, ah = rate_now(home)
+        la = max(0.3, fa * ah / lx * scale / math.sqrt(HOME) - gadj_now(home_goalie))
+        lh = max(0.3, fh * aa / lx * scale * math.sqrt(HOME) - gadj_now(away_goalie))
+        return prices(la, lh, s1), la, lh
+    return rows, model
 
 
 def market_group(label):

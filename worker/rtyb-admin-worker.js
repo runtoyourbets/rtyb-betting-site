@@ -59,6 +59,7 @@
  *                         written to content/site_settings.json; the next refresh rebuilds
  *   /goalies/save       body: {games: {id: {away: {id, name}, home: {id, name}}}} -- the NHL starters Chris
  *                         picked (the admin's Goalies tab), written to data_admin/goalies.json
+ *   /edge/get           body: {} -- RTYB Edge: tonight's NHL system spots (premium repo edge/nhl.json)
  *   /books/save         body: {books: [{id, name, group, show, best, link (affiliate URL or "")}]} in column order --
  *                         checked (validateBooks; offshore never links), written to
  *                         data_admin/books.json (the admin's Books tab); the next refresh rebuilds
@@ -1681,6 +1682,14 @@ export default {
         result = await putText(env, "data_admin/goalies.json", "Admin: NHL starting goalies", JSON.stringify(clean, null, 2) + "\n");
         if (result && result.ok !== false) await startRefresh(env, true).catch((e) => console.log(`goalies refresh: ${e.message}`));   // live in ~10 minutes, not the next timer's
         break;
+      }
+      case "/edge/get": {   // RTYB Edge (Chris, Dec 11): tonight's NHL system spots, from the private repo
+        const g = await fetch(`https://api.github.com/repos/${PREMIUM_REPO}/contents/edge/nhl.json?ref=main`, { headers: {
+          "Authorization": `Bearer ${String(env.PREMIUM_TOKEN || "").replace(/\s+/g, "")}`,
+          "Accept": "application/vnd.github.raw+json", "User-Agent": "rtyb-admin-worker", "X-GitHub-Api-Version": "2022-11-28" } });
+        if (g.status === 404) return json({ ok: true, spots: [] });
+        if (!g.ok) return json({ ok: false, error: `GitHub ${g.status}` }, 502);
+        return json({ ok: true, ...(await g.json()) });
       }
       case "/books/save": {
         const clean = validateBooks(body);

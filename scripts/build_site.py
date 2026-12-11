@@ -1731,6 +1731,11 @@ def main():
         sport_build.oddsapi_odds('nhl', {'game', '1p'}))   # 1p: its team totals only (nhl_sport.game)
     # the admin's Goalies tab (Chris, Dec 11): tonight's and tomorrow's games, each side's choices
     sport_build.write_json(os.path.join(ROOT, 'data_feed', 'goalie_slate.json'), nhl_sport.goalie_slate(nhl_out))
+    try:   # RTYB Edge (Chris, Dec 11): tonight's system spots for the admin's Edge tab, private repo only
+        import nhl_edge_today
+        nhl_edge_today.build()
+    except Exception as e:   # never stops the build
+        print(f'RTYB Edge: skipped ({e})')
     # 2025-26 in the shared shape (nhl/history-games.json, history.json is its
     # own shape): the team page's By Starting Goalie rows for last season
     # the archive seasons' full-game lines and team totals too (Dec 6: they showed "-"), from the backfill
