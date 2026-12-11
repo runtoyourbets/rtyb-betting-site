@@ -8,7 +8,7 @@ Search and sharing, run last in the build (build_site.py):
     (finish), plus Beehiiv's attribution script and the signup handler
     (signup.py), whose boxes finish also fills in. The block sits between <!--seo--> markers, so re-running
     replaces it.
-  - sitemap.xml (home, /matchups/, /odds/, /trends/, every sport in season (its Betting Guide
+  - sitemap.xml, an index of sitemap-core.xml and sitemap-matchups.xml (home, /matchups/, /odds/, /trends/, every sport in season (its Betting Guide
     included), Preview and the Betting Guides pages that aren't noindex) and robots.txt.
 
 SITE_URL comes from the CNAME file once the domain is set up (Prompt 17),
@@ -367,6 +367,33 @@ COUNTS = {}   # pages that got a content/seo title, description and About block 
 # set by build_site: the folders of off-season sports whose pages weren't rewritten this run, and the run's start
 KEEP, STARTED = set(), 0.0
 
+# Two sitemaps under one index (Chris, Dec 10): sitemap-core.xml (sports, teams, conferences, guides,
+# every page but the matchups) and sitemap-matchups.xml, so Search Console shows each group's
+# indexing on its own. sitemap.xml (the one submitted) is the index; robots.txt points to it.
+SITEMAP_FILES = ('sitemap-core.xml', 'sitemap-matchups.xml')
+MATCHUP_RE = re.compile(r'/matchups/[^/]+-vs-[^/]+/$')
+
+
+def write_sitemaps(base, urls):
+    from datetime import date as _date
+    groups = {SITEMAP_FILES[0]: [], SITEMAP_FILES[1]: []}
+    for u, t in urls:
+        groups[SITEMAP_FILES[1] if MATCHUP_RE.search(u) else SITEMAP_FILES[0]].append((u, t))
+    today = _date.today().isoformat()
+    index = []
+    for name, rows in groups.items():
+        with open(os.path.join(ROOT, name), 'w', encoding='utf-8') as f:
+            f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
+            f.writelines(f'  <url><loc>{html.escape(u)}</loc>' + (f'<lastmod>{t}</lastmod>' if t else '') + '</url>\n' for u, t in rows)
+            f.write('</urlset>\n')
+        newest = max((t for _, t in rows if t), default=today)
+        index.append(f'  <sitemap><loc>{html.escape(base + name)}</loc><lastmod>{newest}</lastmod></sitemap>\n')
+    with open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8') as f:
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
+        f.writelines(index)
+        f.write('</sitemapindex>\n')
+
+
 def finish():
     """Share tags, canonical and analytics on every page; footer links;
     sitemap.xml and robots.txt. Returns the sitemap's URL count."""
@@ -410,10 +437,7 @@ def finish():
                 f.write(out)
         if rel.split('/')[0] in SITEMAP_TOP and 'content="noindex"' not in out:
             urls.append((base + rel, lastmod.get(rel.strip('/'))))
-    with open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8') as f:
-        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
-        f.writelines(f'  <url><loc>{html.escape(u)}</loc>' + (f'<lastmod>{t}</lastmod>' if t else '') + '</url>\n' for u, t in urls)
-        f.write('</urlset>\n')
+    write_sitemaps(base, urls)
     with open(os.path.join(ROOT, 'robots.txt'), 'w', encoding='utf-8') as f:
         f.write(f'User-agent: *\nAllow: /\n\nSitemap: {base}sitemap.xml\n')
     finish_404(base, snippet)

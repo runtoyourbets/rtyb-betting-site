@@ -132,7 +132,7 @@ class PagesTest(unittest.TestCase):
         self.assertFalse(os.path.exists(os.path.join(guides.CONTENT, 'glossary.md')))
 
     def test_built_pages_indexed_with_breadcrumbs(self):
-        sitemap = open(os.path.join(ROOT, 'sitemap.xml'), encoding='utf-8').read()
+        sitemap = open(os.path.join(ROOT, 'sitemap-core.xml'), encoding='utf-8').read()   # the guides live in the core sitemap (seo.write_sitemaps)
         self.assertEqual(len(pages()), 18)
         # a switched-off sport's guide (CLAUDE.md: hidden sports stay noindexed) is
         # built but kept out of search engines and the sitemap

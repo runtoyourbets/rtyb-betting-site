@@ -48,13 +48,22 @@ def changed(old, new):
     return urls[:MAX_URLS]
 
 
+# every page URL lives in the index's child sitemaps (seo.SITEMAP_FILES); sitemap.xml itself was one
+# list before Dec 10, so the old side reads it too (an index has no <url> entries, so it adds nothing)
+FILES = ('sitemap.xml', 'sitemap-core.xml', 'sitemap-matchups.xml')
+
+
 def diff():
-    new = open(os.path.join(ROOT, 'sitemap.xml'), encoding='utf-8').read()
-    try:
-        old = subprocess.run(['git', 'show', 'HEAD:sitemap.xml'], cwd=ROOT, capture_output=True,
-                             text=True, check=True).stdout
-    except (subprocess.CalledProcessError, OSError):
-        old = ''
+    new, old = '', ''
+    for name in FILES:
+        p = os.path.join(ROOT, name)
+        if os.path.exists(p):
+            new += open(p, encoding='utf-8').read()
+        try:
+            old += subprocess.run(['git', 'show', 'HEAD:' + name], cwd=ROOT, capture_output=True,
+                                  text=True, check=True).stdout
+        except (subprocess.CalledProcessError, OSError):
+            pass
     urls = changed(lastmods(old), lastmods(new))
     with open(LIST, 'w') as f:
         f.write('\n'.join(urls))

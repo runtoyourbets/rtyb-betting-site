@@ -395,6 +395,9 @@ sitemap only when the pair meets this season (a game with 2+ books, or one still
 just played). The rest stay on the site with noindex (about 4,900 of 14,300: old pairings). Search Console, Dec 10:
 the sitemap's 14,293 pages read, but Google had judged only 886 (479 indexed), so the sitemap points it at the
 pages worth ranking. A scheduled rematch brings a page back on its own.
+Sitemaps (Chris, Dec 10; seo.write_sitemaps): sitemap.xml (the one submitted to Search Console) is an index of
+sitemap-core.xml (every page but the matchups) and sitemap-matchups.xml, so Search Console shows each group's
+indexing on its own; indexnow.py diffs both.
 Picks pages (Chris, Dec 8): content/seo/picks.md and {sport}__picks.md, written to
 content/seo/_picks-guide.md (files starting with "_" are specs, never pages).
 
