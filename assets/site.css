@@ -167,6 +167,7 @@
     --good-dim: rgba(34, 197, 94, 0.16);
     --push: var(--gold);
     --push-dim: rgba(245, 197, 66, 0.14);
+    --chip-gold-bg: rgba(245, 197, 66, 0.14); --chip-gold-line: rgba(245, 197, 66, 0.55); --chip-gold-text: var(--gold); --chip-gold-n: rgba(245, 197, 66, 0.25); --chip-gold-n-text: var(--gold);   /* soft gold chips (Odds' jump chips, Chris Dec 10) */
     --bad: #F87171;
     --bad-dim: rgba(248, 113, 113, 0.13);
     --neutral-chip: #2A3542;
@@ -256,6 +257,7 @@
     --good-dim: #DFF3E6;
     --push: var(--gold);   /* fills only: light units text is a gold chip */
     --push-dim: #FBF3D6;
+    --chip-gold-bg: #FBF3D6; --chip-gold-line: #E6C25A; --chip-gold-text: var(--text); --chip-gold-n: var(--gold); --chip-gold-n-text: var(--on-gold);
     --bad: #B91C1C;
     --bad-dim: #FCE7EA;
     --win-bg: #DFF3E6;
@@ -334,6 +336,7 @@
       --good-dim: #DFF3E6;
       --push: var(--gold);   /* fills only: light units text is a gold chip */
       --push-dim: #FBF3D6;
+      --chip-gold-bg: #FBF3D6; --chip-gold-line: #E6C25A; --chip-gold-text: var(--text); --chip-gold-n: var(--gold); --chip-gold-n-text: var(--on-gold);
       --bad: #B91C1C;
       --bad-dim: #FCE7EA;
       --win-bg: #DFF3E6;
@@ -3264,8 +3267,9 @@
      Home and the hubs after The Big Numbers. 5 cards a row on a computer, 3 stacked on phones. */
   .ot-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 16px; }
   .ot-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 999px;
-    background: var(--gold); color: var(--on-gold); font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-team); text-decoration: none; }
-  .ot-chip:hover { filter: brightness(1.08); }
+    background: var(--chip-gold-bg); border: 1px solid var(--chip-gold-line); color: var(--chip-gold-text); font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-team); text-decoration: none; }
+  .ot-chip:hover { border-color: var(--gold); }
+  .ot-chip .ot-n { padding: 1px 7px; border-radius: 999px; background: var(--chip-gold-n); color: var(--chip-gold-n-text); font-size: var(--fs-price); }
   .ot-chip[hidden] { display: none; }
   .ot-n { font-weight: var(--fw-body); }
   .ot-n:empty { display: none; }

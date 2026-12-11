@@ -77,7 +77,7 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   Matchups / Odds arrows, then Edge Plays after the 3-season backtest.
 - Line Check: Top Moves (Chris, Dec 10, evening; scripts/topmoves_client.js in assets/access.js, bignums.top_moves /
   odds_chips, template.html .tm-* / .ot-chip): its own section. Odds pages: two chips on top (The Big Numbers ↓,
-  Line Check: Top Moves N ↓, solid gold, --gold / --on-gold), then the odds table, then The Big Numbers and
+  Line Check: Top Moves N ↓; soft gold, Chris Dec 10: --chip-gold-bg / -line / -text, the count in a gold badge), then the odds table, then The Big Numbers and
   Top Moves stacked under it. Home and every hub: after The Big Numbers (Home: sport pills), "All {sport} moves →" to
   the Odds page's #top-moves. Pills: All + each segment with a move. 5 cards a row on a computer, 3 stacked on phones,
   never more (Chris Dec 10: no arrows, no 10). From {slug}/linecheck.json (linecheck.sport_file adds as / hs / st / day / nb and
