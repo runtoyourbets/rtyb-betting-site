@@ -22,7 +22,10 @@
     // empty (Chris, Dec 10): a form taller than one row means that, so show the "on the list" note
     var big = e.data.type === 'beehiiv:styles' && parseFloat((e.data.payload || {}).height) > TALL;
     if (e.data.type !== 'beehiiv:submitted' && !big) return;
-    if (!big) { try { localStorage.setItem(KEY, '1'); } catch (x) {} }   // remembered only after a real signup
+    if (!big) {   // a real signup: remembered, and counted in Google Analytics (a key event, Chris Dec 10)
+      try { localStorage.setItem(KEY, '1'); } catch (x) {}
+      try { if (window.rtybTrack) window.rtybTrack('newsletter_signup', { method: 'running_tab', page: location.pathname }); } catch (x) {}
+    }
     apply();
   });
   // no word from Beehiiv but a tall, empty frame: the same
@@ -43,7 +46,8 @@
   Internal Traffic leaves it out); ?rtyb_internal=0 clears the tag.
   A visit arriving from stripe.com (back from checkout) ignores that referrer.
   Events (Dec 9): sign_up, begin_checkout and purchase come from the account pages
-  (scripts/plans_pages.py) through window.rtybTrack.
+  (scripts/plans_pages.py) through window.rtybTrack; newsletter_signup (Dec 10) from a Running Tab
+  signup (scripts/signup.py). Key events in GA4: sign_up, purchase, newsletter_signup.
 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RNCMC2241C"></script>
 <script>
@@ -65,7 +69,7 @@
 </script><!--/seo--></head>
 <body data-sport-slug="college-basketball" data-team-code="" data-sport="ncaab">
 <title>Southern (SoCon) Basketball Betting: Odds, Records & Trends | Run To Your Bets</title>
-<link rel="stylesheet" href="../../../assets/site.css?v=57543f5e54">
+<link rel="stylesheet" href="../../../assets/site.css?v=e14f5dbefe">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Source+Sans+3:wght@400;500;600&display=swap">
@@ -237,7 +241,7 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
-</script><script src="../../../assets/access.js?v=a83f607a02"></script>
+</script><script src="../../../assets/access.js?v=fcb4205211"></script>
 
 <main>
   <div class="page-head">
@@ -276,10 +280,10 @@
 <p>In 2025-26 conference play, home teams won 54% of SoCon conference games (<span class="nw">45-39</span>), favorites covered the 1st Half spread 50% of the time (<span class="nw">45-45-0</span>), and the 1st Half total went Over 53% (<span class="nw">48-42</span>).</p>
 <p>Furman won the 2025-26 SoCon Tournament, beating East Tennessee State <span class="nw">76-61</span> in the final, in a 9-game bracket.</p>
 <p>Furman was the SoCon&#x27;s only team in the 2025-26 NCAA Tournament and went <span class="nw">0-1</span>.</p>
-<p>In 2026-27, SoCon teams are <span class="nw">59-41</span> straight up and <span class="nw">39-36-0</span> against the 1st Half spread in non-conference games, No. 14 of 31 conferences on Run To Your Bets.</p>
+<p>In 2026-27, SoCon teams are <span class="nw">59-41</span> straight up and <span class="nw">39-36-0</span> against the 1st Half spread in non-conference games, No. 13 of 31 conferences on Run To Your Bets.</p>
 <p>Conference play tightens SoCon lines: teams know each other, and home court matters more than it does in November. Run To Your Bets tracks the 1st Half spread, total and moneyline next to the full game for every SoCon game, so you can see which teams start fast and which close, and whether the 1st Half or the game is the better bet.</p>
 <h3>SoCon by the numbers, 2026-27</h3>
-<ul><li><strong>Best 1st Half spread team:</strong> <a href="../../../college-basketball/teams/furman-paladins/">Furman</a>, 67% (<span class="nw">6-3-0</span>)</li><li><strong>Best 1st Half Over team:</strong> <a href="../../../college-basketball/teams/chattanooga-mocs/">Chattanooga</a>, Overs 62% of the time (<span class="nw">5-3</span>)</li><li><strong>Wins the 1st Half most:</strong> <a href="../../../college-basketball/teams/samford-bulldogs/">Samford</a>, 78% (<span class="nw">7-2</span>)</li><li><strong>Against other conferences:</strong> 52% against the 1st Half spread (<span class="nw">39-36-0</span>), No. 14 of the 31 conferences here; Overs 45% (<span class="nw">34-41</span>)</li><li><strong>2025-26 SoCon Tournament champion:</strong> <a href="../../../college-basketball/teams/furman-paladins/">Furman</a>, <span class="nw">76-61</span> over East Tennessee State in the final</li><li><strong>Biggest win:</strong> <a href="../../../college-basketball/teams/furman-paladins/">Furman</a> <span class="nw">82-60</span> over Elon (Nov 24)</li></ul>
+<ul><li><strong>Best 1st Half spread team:</strong> <a href="../../../college-basketball/teams/furman-paladins/">Furman</a>, 67% (<span class="nw">6-3-0</span>)</li><li><strong>Best 1st Half Over team:</strong> <a href="../../../college-basketball/teams/chattanooga-mocs/">Chattanooga</a>, Overs 62% of the time (<span class="nw">5-3</span>)</li><li><strong>Wins the 1st Half most:</strong> <a href="../../../college-basketball/teams/samford-bulldogs/">Samford</a>, 78% (<span class="nw">7-2</span>)</li><li><strong>Against other conferences:</strong> 52% against the 1st Half spread (<span class="nw">39-36-0</span>), No. 13 of the 31 conferences here; Overs 45% (<span class="nw">34-41</span>)</li><li><strong>2025-26 SoCon Tournament champion:</strong> <a href="../../../college-basketball/teams/furman-paladins/">Furman</a>, <span class="nw">76-61</span> over East Tennessee State in the final</li><li><strong>Biggest win:</strong> <a href="../../../college-basketball/teams/furman-paladins/">Furman</a> <span class="nw">82-60</span> over Elon (Nov 24)</li></ul>
 <h3>How to read this page</h3>
 <p>Standings is the Teams index for all 10 SoCon teams: pick a segment, a market and Home or Away, and switch between conference games, all games and non-conference games. Under it: the next SoCon matchups, the best prices, current streaks and trends, each with a link to the full page for SoCon teams. Records are graded at the closing line; pushes count in the record, not the %.</p>
 <h2 class="gd-sh">More Basketball conferences</h2>
@@ -290,9 +294,9 @@
 <h3>Do SoCon games go Over the 1st Half total?</h3>
 <p>SoCon conference games have gone Over the 1st Half total 20% of the time (<span class="nw">1-4</span>) in 2026-27.</p>
 <h3>How does the SoCon do against other conferences?</h3>
-<p>SoCon teams are <span class="nw">39-36-0</span> (52%) against the 1st Half spread in non-conference games in 2026-27, No. 14 of the 31 conferences on Run To Your Bets.</p>
+<p>SoCon teams are <span class="nw">39-36-0</span> (52%) against the 1st Half spread in non-conference games in 2026-27, No. 13 of the 31 conferences on Run To Your Bets.</p>
 <h3>Who won the last SoCon Tournament?</h3>
-<p>Furman beat East Tennessee State <span class="nw">76-61</span> in the 2025-26 SoCon Tournament final.</p></div></div></details><script type="application/ld+json" data-seo-text>{"@context": "https://schema.org", "@graph": [{"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which SoCon team covers the 1st Half spread most?", "acceptedAnswer": {"@type": "Answer", "text": "Furman, at 67% (6-3-0) against the 1st Half spread in 2026-27."}}, {"@type": "Question", "name": "Do SoCon games go Over the 1st Half total?", "acceptedAnswer": {"@type": "Answer", "text": "SoCon conference games have gone Over the 1st Half total 20% of the time (1-4) in 2026-27."}}, {"@type": "Question", "name": "How does the SoCon do against other conferences?", "acceptedAnswer": {"@type": "Answer", "text": "SoCon teams are 39-36-0 (52%) against the 1st Half spread in non-conference games in 2026-27, No. 14 of the 31 conferences on Run To Your Bets."}}, {"@type": "Question", "name": "Who won the last SoCon Tournament?", "acceptedAnswer": {"@type": "Answer", "text": "Furman beat East Tennessee State 76-61 in the 2025-26 SoCon Tournament final."}}]}]}</script>
+<p>Furman beat East Tennessee State <span class="nw">76-61</span> in the 2025-26 SoCon Tournament final.</p></div></div></details><script type="application/ld+json" data-seo-text>{"@context": "https://schema.org", "@graph": [{"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which SoCon team covers the 1st Half spread most?", "acceptedAnswer": {"@type": "Answer", "text": "Furman, at 67% (6-3-0) against the 1st Half spread in 2026-27."}}, {"@type": "Question", "name": "Do SoCon games go Over the 1st Half total?", "acceptedAnswer": {"@type": "Answer", "text": "SoCon conference games have gone Over the 1st Half total 20% of the time (1-4) in 2026-27."}}, {"@type": "Question", "name": "How does the SoCon do against other conferences?", "acceptedAnswer": {"@type": "Answer", "text": "SoCon teams are 39-36-0 (52%) against the 1st Half spread in non-conference games in 2026-27, No. 13 of the 31 conferences on Run To Your Bets."}}, {"@type": "Question", "name": "Who won the last SoCon Tournament?", "acceptedAnswer": {"@type": "Answer", "text": "Furman beat East Tennessee State 76-61 in the 2025-26 SoCon Tournament final."}}]}]}</script>
 <script>
 (function() {
   'use strict';
@@ -746,8 +750,8 @@ setInterval(window.rtybBnLive, 60000);
 <script src="../../../assets/splits/ncaab.js"></script>
 <script src="../../../assets/splits/sections.js"></script>
 <script src="../../../assets/situational.js"></script>
-<script src="../../../assets/team_trends.js?v=8e0b4c126c"></script>
-<script src="../../../assets/sport.js?v=8e0b4c126c"></script>
+<script src="../../../assets/team_trends.js?v=c4efbf457d"></script>
+<script src="../../../assets/sport.js?v=c4efbf457d"></script>
 
 </body>
 </html>

@@ -22,7 +22,10 @@
     // empty (Chris, Dec 10): a form taller than one row means that, so show the "on the list" note
     var big = e.data.type === 'beehiiv:styles' && parseFloat((e.data.payload || {}).height) > TALL;
     if (e.data.type !== 'beehiiv:submitted' && !big) return;
-    if (!big) { try { localStorage.setItem(KEY, '1'); } catch (x) {} }   // remembered only after a real signup
+    if (!big) {   // a real signup: remembered, and counted in Google Analytics (a key event, Chris Dec 10)
+      try { localStorage.setItem(KEY, '1'); } catch (x) {}
+      try { if (window.rtybTrack) window.rtybTrack('newsletter_signup', { method: 'running_tab', page: location.pathname }); } catch (x) {}
+    }
     apply();
   });
   // no word from Beehiiv but a tall, empty frame: the same
@@ -43,7 +46,8 @@
   Internal Traffic leaves it out); ?rtyb_internal=0 clears the tag.
   A visit arriving from stripe.com (back from checkout) ignores that referrer.
   Events (Dec 9): sign_up, begin_checkout and purchase come from the account pages
-  (scripts/plans_pages.py) through window.rtybTrack.
+  (scripts/plans_pages.py) through window.rtybTrack; newsletter_signup (Dec 10) from a Running Tab
+  signup (scripts/signup.py). Key events in GA4: sign_up, purchase, newsletter_signup.
 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RNCMC2241C"></script>
 <script>
@@ -65,7 +69,7 @@
 </script><!--/seo--></head>
 <body data-team-code="" data-sport="nhl">
 <title>NHL First Period Betting Guide | Run To Your Bets</title>
-<link rel="stylesheet" href="../../assets/site.css?v=57543f5e54">
+<link rel="stylesheet" href="../../assets/site.css?v=e14f5dbefe">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Source+Sans+3:wght@400;500;600&display=swap">
@@ -237,7 +241,7 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
-</script><script src="../../assets/access.js?v=a83f607a02"></script>
+</script><script src="../../assets/access.js?v=fcb4205211"></script>
 
 <main>
   <nav class="gd-crumb" aria-label="Breadcrumb"><a href="../../betting-guides/">Betting Guides</a><span aria-hidden="true">›</span><span aria-current="page">NHL</span></nav><div class="page-head">
@@ -260,7 +264,7 @@
 
   
   <article class="gd-page gd-sport"><p class="dp-date">Updated Thursday, December 10, 2026</p><div class="dp-body"><p>NHL first period betting is one of my favorite bets, and I keep it simple: Overs and Both Teams to Score. The first period is 20 minutes, it settles in about 35 to 40 minutes, and you&#x27;re not sweating an empty-net goal in the third.</p>
-<p>As of Thursday, Dec 10, according to Run To Your Bets Trends, the first period has gone Over 1.5 58% (<span class="nw">297-211</span>) this season. Both teams have scored 37% (<span class="nw">190-318</span>), and the period has ended tied 33% (169 of 508).</p>
+<p>As of Thursday, Dec 10, according to Run To Your Bets Trends, the first period has gone Over 1.5 59% (<span class="nw">298-211</span>) this season. Both teams have scored 38% (<span class="nw">191-318</span>), and the period has ended tied 33% (170 of 509).</p>
 <h2 class="gd-sh">The bets</h2>
 <h3>Moneyline (2-way)</h3>
 <p>Pick who&#x27;s winning after 20 minutes. If it&#x27;s tied, it&#x27;s a push and you get your money back. That&#x27;s the advantage: you can&#x27;t lose on a tie.</p>
@@ -272,7 +276,7 @@
 <p><a href="../../nhl/odds/">Today&#x27;s first period totals →</a></p>
 <div class="st-card gd-ex"><div class="gd-ex-row"><p class="gd-ex-h">EDM @ TB &middot; <span class="nw">0-0</span></p><div class="gd-ex-cells gd-ex-2"><div class="cell tp-rc-n"><span class="ob-ln">Over 1.5</span><span class="ob-pr">-140</span></div><div class="cell tp-rc-w"><span class="ob-ln">Under 1.5</span><span class="ob-pr">+115</span></div></div><p class="gd-ex-r">No goals in the period: the Under wins.</p></div><div class="gd-ex-row"><p class="gd-ex-h">COL @ DAL &middot; <span class="nw">2-1</span></p><div class="gd-ex-cells gd-ex-2"><div class="cell tp-rc-w"><span class="ob-ln">Over 1.5</span><span class="ob-pr">-135</span></div><div class="cell tp-rc-n"><span class="ob-ln">Under 1.5</span><span class="ob-pr">+110</span></div></div><p class="gd-ex-r">Three goals in the period: the Over wins.</p></div></div>
 <h3>Both Teams to Score (BTTS)</h3>
-<p>Yes means both teams score in the period; No means at least one gets shut out. It&#x27;s harder than the Over. This season BTTS Yes has hit 37% (<span class="nw">190-318</span>), which is why it pays plus money.</p>
+<p>Yes means both teams score in the period; No means at least one gets shut out. It&#x27;s harder than the Over. This season BTTS Yes has hit 38% (<span class="nw">191-318</span>), which is why it pays plus money.</p>
 <p>When I play it: a good offensive team on the road, and a home team I trust to show up and get at least one. Or a decent underdog walking into a home team that can score.</p>
 <p><a href="../../betting-guides/btts/">More on BTTS →</a></p>
 <div class="st-card gd-ex"><div class="gd-ex-row"><p class="gd-ex-h">EDM @ TB &middot; <span class="nw">0-0</span></p><div class="gd-ex-cells gd-ex-2"><div class="cell tp-rc-n"><span class="ob-ln">Yes</span><span class="ob-pr">+160</span></div><div class="cell tp-rc-w"><span class="ob-ln">No</span><span class="ob-pr">-210</span></div></div><p class="gd-ex-r">Neither team scored: BTTS No wins.</p></div><div class="gd-ex-row"><p class="gd-ex-h">COL @ DAL &middot; <span class="nw">2-1</span></p><div class="gd-ex-cells gd-ex-2"><div class="cell tp-rc-w"><span class="ob-ln">Yes</span><span class="ob-pr">+150</span></div><div class="cell tp-rc-n"><span class="ob-ln">No</span><span class="ob-pr">-190</span></div></div><p class="gd-ex-r">Both teams scored: BTTS Yes wins.</p></div></div>
@@ -286,7 +290,7 @@
 <ul><li>Only the first 20 minutes count. What happens after that doesn&#x27;t matter.</li><li>A tied first period is a push on the 2-way moneyline and a winner only for the tie on the 3-way.</li><li>The 1.5 total can&#x27;t push: there&#x27;s no such thing as one and a half goals.</li><li>If the game is postponed, first-period bets are void. Once the period is played, the bet stands, whatever happens later.</li></ul>
 <h2 class="gd-sh">By the numbers</h2>
 <p>This season, according to Run To Your Bets Trends (as of Thursday, Dec 10):</p>
-<ul><li>Over 1.5: 58% (<span class="nw">297-211</span>); this week 59% (<span class="nw">16-11</span>); last week 54% (<span class="nw">28-24</span>).</li><li>BTTS Yes: 37% (<span class="nw">190-318</span>).</li><li>Home teams winning the period: 53% (<span class="nw">179-160</span>).</li><li>Tied after one: 33% (169 of 508).</li><li>The most common first-period score: <span class="nw">1-0</span> (27%).</li><li>Share of all goals scored in the first period: 30%.</li></ul>
+<ul><li>Over 1.5: 59% (<span class="nw">298-211</span>); this week 61% (<span class="nw">17-11</span>); last week 54% (<span class="nw">28-24</span>).</li><li>BTTS Yes: 38% (<span class="nw">191-318</span>).</li><li>Home teams winning the period: 53% (<span class="nw">179-160</span>).</li><li>Tied after one: 33% (170 of 509).</li><li>The most common first-period score: <span class="nw">1-0</span> (27%).</li><li>Share of all goals scored in the first period: 30%.</li></ul>
 <p>Every team&#x27;s first-period record is on the <a href="../../nhl/teams/">NHL Teams page</a>, and every situation (home, road, favorite, back-to-back, after a loss) is on <a href="../../nhl/stats/splits/">NHL Splits</a>.</p>
 <h2 class="gd-sh">Why the first period is different</h2>
 <p>More goals come later in the game. The first period has only about 30% of all goals.</p>

@@ -22,7 +22,10 @@
     // empty (Chris, Dec 10): a form taller than one row means that, so show the "on the list" note
     var big = e.data.type === 'beehiiv:styles' && parseFloat((e.data.payload || {}).height) > TALL;
     if (e.data.type !== 'beehiiv:submitted' && !big) return;
-    if (!big) { try { localStorage.setItem(KEY, '1'); } catch (x) {} }   // remembered only after a real signup
+    if (!big) {   // a real signup: remembered, and counted in Google Analytics (a key event, Chris Dec 10)
+      try { localStorage.setItem(KEY, '1'); } catch (x) {}
+      try { if (window.rtybTrack) window.rtybTrack('newsletter_signup', { method: 'running_tab', page: location.pathname }); } catch (x) {}
+    }
     apply();
   });
   // no word from Beehiiv but a tall, empty frame: the same
@@ -43,7 +46,8 @@
   Internal Traffic leaves it out); ?rtyb_internal=0 clears the tag.
   A visit arriving from stripe.com (back from checkout) ignores that referrer.
   Events (Dec 9): sign_up, begin_checkout and purchase come from the account pages
-  (scripts/plans_pages.py) through window.rtybTrack.
+  (scripts/plans_pages.py) through window.rtybTrack; newsletter_signup (Dec 10) from a Running Tab
+  signup (scripts/signup.py). Key events in GA4: sign_up, purchase, newsletter_signup.
 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RNCMC2241C"></script>
 <script>
@@ -65,7 +69,7 @@
 </script><!--/seo--></head>
 <body data-team-code="" data-sport="nba">
 <title>NBA First Quarter & First Half Betting Guide | Run To Your Bets</title>
-<link rel="stylesheet" href="../../assets/site.css?v=57543f5e54">
+<link rel="stylesheet" href="../../assets/site.css?v=e14f5dbefe">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Source+Sans+3:wght@400;500;600&display=swap">
@@ -237,7 +241,7 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
-</script><script src="../../assets/access.js?v=a83f607a02"></script>
+</script><script src="../../assets/access.js?v=fcb4205211"></script>
 
 <main>
   <nav class="gd-crumb" aria-label="Breadcrumb"><a href="../../betting-guides/">Betting Guides</a><span aria-hidden="true">›</span><span aria-current="page">NBA</span></nav><div class="page-head">
@@ -280,7 +284,7 @@
 <p>Some teams come out swinging and fade. In mid-November the Bucks were <span class="nw">6-9</span> in first quarters, <span class="nw">3-12</span> at the half and <span class="nw">1-14</span> by the final buzzer. They could hang early; they didn&#x27;t have the depth to finish. That&#x27;s exactly the kind of team where the first quarter and the full game tell two different stories.</p>
 <h2 class="gd-sh">By the numbers</h2>
 <p>According to Run To Your Bets Trends (as of Thursday, Dec 10):</p>
-<ul><li>Favorites covering the 1Q spread: 46% (<span class="nw">160-191</span>); this week 60% (<span class="nw">9-6</span>); last week 50% (<span class="nw">20-20</span>).</li><li>1Q Over: 43% (<span class="nw">150-200</span>).</li><li>Home teams winning the 1Q: 49% (<span class="nw">164-168</span>).</li><li>Favorites covering the 1H spread: 51% (<span class="nw">177-173</span>).</li><li>1H Over: 45% (<span class="nw">159-191</span>).</li></ul>
+<ul><li>Favorites covering the 1Q spread: 46% (<span class="nw">160-191</span>); this week 60% (<span class="nw">9-6</span>); last week 50% (<span class="nw">20-20</span>).</li><li>1Q Over: 43% (<span class="nw">150-200</span>).</li><li>Home teams winning the 1Q: 49% (<span class="nw">164-168</span>).</li><li>Favorites covering the 1H spread: 51% (<span class="nw">178-173</span>).</li><li>1H Over: 46% (<span class="nw">160-191</span>).</li></ul>
 <p>Every team&#x27;s first quarter and first half record is on the <a href="../../nba/teams/">NBA Teams page</a>, and every situation is on <a href="../../nba/stats/splits/">NBA Splits</a>.</p>
 <h2 class="gd-sh">What moves the first quarter and first half</h2>
 <ul><li><strong>Starters.</strong> The first quarter is mostly starters. Check who&#x27;s in and who&#x27;s out before you bet.</li><li><strong>Depth.</strong> The first half brings in the bench. A team with a thin bench can win the first quarter and lose the half.</li><li><strong>Rest.</strong> Back-to-backs and long road trips show up early. Rest is on every team page, by days off.</li><li><strong>Pace.</strong> Fast teams push first quarter totals; slow teams sit on them.</li><li><strong>Home court.</strong> It helps. Home teams are favored most nights for a reason.</li></ul>

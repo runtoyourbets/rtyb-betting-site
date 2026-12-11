@@ -22,7 +22,10 @@
     // empty (Chris, Dec 10): a form taller than one row means that, so show the "on the list" note
     var big = e.data.type === 'beehiiv:styles' && parseFloat((e.data.payload || {}).height) > TALL;
     if (e.data.type !== 'beehiiv:submitted' && !big) return;
-    if (!big) { try { localStorage.setItem(KEY, '1'); } catch (x) {} }   // remembered only after a real signup
+    if (!big) {   // a real signup: remembered, and counted in Google Analytics (a key event, Chris Dec 10)
+      try { localStorage.setItem(KEY, '1'); } catch (x) {}
+      try { if (window.rtybTrack) window.rtybTrack('newsletter_signup', { method: 'running_tab', page: location.pathname }); } catch (x) {}
+    }
     apply();
   });
   // no word from Beehiiv but a tall, empty frame: the same
@@ -43,7 +46,8 @@
   Internal Traffic leaves it out); ?rtyb_internal=0 clears the tag.
   A visit arriving from stripe.com (back from checkout) ignores that referrer.
   Events (Dec 9): sign_up, begin_checkout and purchase come from the account pages
-  (scripts/plans_pages.py) through window.rtybTrack.
+  (scripts/plans_pages.py) through window.rtybTrack; newsletter_signup (Dec 10) from a Running Tab
+  signup (scripts/signup.py). Key events in GA4: sign_up, purchase, newsletter_signup.
 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RNCMC2241C"></script>
 <script>
@@ -65,7 +69,7 @@
 </script><!--/seo--></head>
 <body data-sport-slug="college-football" data-team-code="" data-sport="ncaaf">
 <title>Sun Belt Football Betting: Odds, Records & Trends | Run To Your Bets</title>
-<link rel="stylesheet" href="../../../assets/site.css?v=57543f5e54">
+<link rel="stylesheet" href="../../../assets/site.css?v=e14f5dbefe">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Source+Sans+3:wght@400;500;600&display=swap">
@@ -237,7 +241,7 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
-</script><script src="../../../assets/access.js?v=a83f607a02"></script>
+</script><script src="../../../assets/access.js?v=fcb4205211"></script>
 
 <main>
   <div class="page-head">
@@ -264,7 +268,7 @@
 <p>No Sun Belt team made the 2026 playoff.</p>
 <p>Where the schools are: Louisiana (3), Alabama (2), Georgia (2), Virginia (2), Arkansas, Mississippi, North Carolina, South Carolina, West Virginia.</p>
 <h3>Sun Belt by the numbers, 2026</h3>
-<ul><li><strong>Best 1st Quarter spread team:</strong> <a href="../../../college-football/teams/south-alabama-jaguars/">South Alabama</a>, 92% (<span class="nw">11-1-0</span>)</li><li><strong>Best 1st Quarter Over team:</strong> <a href="../../../college-football/teams/south-alabama-jaguars/">South Alabama</a>, Overs 75% of the time (<span class="nw">9-3</span>)</li><li><strong>Wins the 1st Quarter most:</strong> <a href="../../../college-football/teams/south-alabama-jaguars/">South Alabama</a>, 91% (<span class="nw">10-1</span>)</li><li><strong>Against other conferences:</strong> 48% against the 1st Quarter spread (<span class="nw">27-29-0</span>), No. 5 of the 10 conferences here; Overs 54% (<span class="nw">30-26</span>)</li><li><strong>Last title game:</strong> <a href="../../../college-football/teams/georgia-southern-eagles/">Georgia Southern</a> beat <a href="../../../college-football/teams/louisiana-tech-bulldogs/">Louisiana Tech</a> <span class="nw">41-17</span> (Dec 4, 2026)</li><li><strong>Biggest win:</strong> <a href="../../../college-football/teams/james-madison-dukes/">James Madison</a> <span class="nw">66-10</span> over Coastal Carolina (Nov 28)</li></ul>
+<ul><li><strong>Best 1st Quarter spread team:</strong> <a href="../../../college-football/teams/south-alabama-jaguars/">South Alabama</a>, 92% (<span class="nw">11-1-0</span>)</li><li><strong>Best 1st Quarter Over team:</strong> <a href="../../../college-football/teams/georgia-state-panthers/">Georgia State</a>, Overs 75% of the time (<span class="nw">9-3</span>)</li><li><strong>Wins the 1st Quarter most:</strong> <a href="../../../college-football/teams/south-alabama-jaguars/">South Alabama</a>, 91% (<span class="nw">10-1</span>)</li><li><strong>Against other conferences:</strong> 48% against the 1st Quarter spread (<span class="nw">27-29-0</span>), No. 5 of the 10 conferences here; Overs 54% (<span class="nw">30-26</span>)</li><li><strong>Last title game:</strong> <a href="../../../college-football/teams/georgia-southern-eagles/">Georgia Southern</a> beat <a href="../../../college-football/teams/louisiana-tech-bulldogs/">Louisiana Tech</a> <span class="nw">41-17</span> (Dec 4, 2026)</li><li><strong>Biggest win:</strong> <a href="../../../college-football/teams/james-madison-dukes/">James Madison</a> <span class="nw">66-10</span> over Coastal Carolina (Nov 28)</li></ul>
 <h3>How to read this page</h3>
 <p>Standings is the Teams index for all 14 Sun Belt teams: pick a segment, a market and Home or Away, and switch between conference games, all games and non-conference games. Under it: the next Sun Belt matchups, the best prices, current streaks and trends, each with a link to the full page for Sun Belt teams. Records are graded at the closing line; pushes count in the record, not the %.</p>
 <h2 class="gd-sh">More Football conferences</h2>
@@ -731,8 +735,8 @@ setInterval(window.rtybBnLive, 60000);
 <script src="../../../assets/splits/ncaaf.js"></script>
 <script src="../../../assets/splits/sections.js"></script>
 <script src="../../../assets/situational.js"></script>
-<script src="../../../assets/team_trends.js?v=8e0b4c126c"></script>
-<script src="../../../assets/sport.js?v=8e0b4c126c"></script>
+<script src="../../../assets/team_trends.js?v=c4efbf457d"></script>
+<script src="../../../assets/sport.js?v=c4efbf457d"></script>
 
 </body>
 </html>

@@ -22,7 +22,10 @@
     // empty (Chris, Dec 10): a form taller than one row means that, so show the "on the list" note
     var big = e.data.type === 'beehiiv:styles' && parseFloat((e.data.payload || {}).height) > TALL;
     if (e.data.type !== 'beehiiv:submitted' && !big) return;
-    if (!big) { try { localStorage.setItem(KEY, '1'); } catch (x) {} }   // remembered only after a real signup
+    if (!big) {   // a real signup: remembered, and counted in Google Analytics (a key event, Chris Dec 10)
+      try { localStorage.setItem(KEY, '1'); } catch (x) {}
+      try { if (window.rtybTrack) window.rtybTrack('newsletter_signup', { method: 'running_tab', page: location.pathname }); } catch (x) {}
+    }
     apply();
   });
   // no word from Beehiiv but a tall, empty frame: the same
@@ -43,7 +46,8 @@
   Internal Traffic leaves it out); ?rtyb_internal=0 clears the tag.
   A visit arriving from stripe.com (back from checkout) ignores that referrer.
   Events (Dec 9): sign_up, begin_checkout and purchase come from the account pages
-  (scripts/plans_pages.py) through window.rtybTrack.
+  (scripts/plans_pages.py) through window.rtybTrack; newsletter_signup (Dec 10) from a Running Tab
+  signup (scripts/signup.py). Key events in GA4: sign_up, purchase, newsletter_signup.
 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RNCMC2241C"></script>
 <script>
@@ -65,7 +69,7 @@
 </script><!--/seo--></head>
 <body data-team-code="" data-sport="nba">
 <title>NBA First Quarter, First Half &amp; Full Game Picks Today | Run To Your Bets</title>
-<link rel="stylesheet" href="../../assets/site.css?v=57543f5e54">
+<link rel="stylesheet" href="../../assets/site.css?v=e14f5dbefe">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Source+Sans+3:wght@400;500;600&display=swap">
@@ -237,7 +241,7 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
-</script><script src="../../assets/access.js?v=a83f607a02"></script>
+</script><script src="../../assets/access.js?v=fcb4205211"></script>
 
 <main>
   <div class="page-head">
@@ -283,7 +287,7 @@ apply();})();</script>
 
   
   
-<p class="seo-upd">Updated 10:03 PM ET</p>
+<p class="seo-upd">Updated 10:48 PM ET</p>
   <details class="how-to-read seo-about"><summary><h2>Run To Your Bets NBA First Quarter &amp; First Half Picks</h2><i class="htr-caret" aria-hidden="true">&#9662;</i></summary><div class="gd-page"><div class="dp-body"><p>Each pick is a lean the site&#x27;s own data backs today: a side whose streaks, recent form, home or road record and league trends point the same way. Picks cover every market we track. They lead with the first quarter and first half (spread, moneyline and total) and run through the full game&#x27;s spread, moneyline and total. The picks are posted for games still to start, with the best price we found when the page was built.</p>
 <h3>How the picks work</h3>
 <p>Every lean carries one or more narratives, the reason it made the list. The page groups the picks by narrative, three to a section, then More. A lean with four or more narratives behind it is Stacked and goes first. Under each pick you&#x27;ll see the numbers behind it: the team&#x27;s record in that market this season, a streak still running, or its record at home or on the road.</p>
