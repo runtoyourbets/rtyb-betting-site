@@ -24,13 +24,33 @@
      "text": "Use the row under the sport's name for Odds, Matchups, Trends, Streaks, Stats and Teams."
     }
    ],
-   "tips": [
-    {
-     "text": "Every number is graded at the closing line and updated every 10 minutes.",
-     "sports": []
-    }
-   ],
-   "live": null
+   "tips": [],
+   "live": {
+    "show": true,
+    "new": true,
+    "title": "The {sport} home page",
+    "steps": [
+     {
+      "title": "Start with The Slate",
+      "text": "Today's games with their {seg} lines. Tap a game for its matchup page."
+     },
+     {
+      "title": "Scan The Big Numbers",
+      "text": "The largest spread, the heaviest favorite and the highest total on today's board."
+     },
+     {
+      "title": "Open the cards",
+      "text": "Top streaks, hottest trends and today's picks. The first card is open; a free account opens more."
+     },
+     {
+      "title": "Go deeper",
+      "text": "Use the row under the sport's name for Odds, Matchups, Trends, Streaks, Stats and Teams."
+     }
+    ],
+    "tips": []
+   },
+   "saved": "2026-12-11T02:09Z",
+   "published": "2026-12-11T02:09Z"
   },
   "odds": {
    "label": "Odds",
