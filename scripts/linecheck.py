@@ -201,13 +201,26 @@ def sport_file(sp, now_utc, recs, root=ROOT):
     # without the sport's data file: each team's logo kind (svg: NHL; d: light + dark png;
     # l: one png; none: a badge in its color)
     teams, other = doc.get('teams') or {}, doc.get('otherLogos') or {}
-    logos = {}
+    logos, names = {}, {}
     for g in games.values():
         for slug in (g['as'], g['hs']):
             t = teams.get(slug) or {}
             kind = 'svg' if t.get('svg') else (t.get('logo') or other.get(slug) or '')
             logos[slug] = [kind, t.get('color') or '']
-    return {'generated': now_utc.strftime('%Y-%m-%dT%H:%MZ'), 'sport': sp['key'], 'slug': sp['slug'], 'games': games, 'logos': logos}
+            nick = nickname(t)
+            if nick:
+                names[slug] = nick   # every team's nickname, college too (Top Moves; Chris, Dec 10)
+    return {'generated': now_utc.strftime('%Y-%m-%dT%H:%MZ'), 'sport': sp['key'], 'slug': sp['slug'], 'games': games, 'logos': logos,
+            'names': names}
+
+
+def nickname(t):
+    """A team's nickname: pro teams' short name (Bruins); college: the full name less the school
+    (Idaho State Bengals -> Bengals). None when there's nothing to go on."""
+    name, short = (t.get('name') or '').strip(), (t.get('short') or '').strip()
+    if short and name.startswith(short) and len(name) > len(short):
+        return name[len(short):].strip()
+    return short or None
 
 
 def write_all(now_utc=None, root=ROOT):

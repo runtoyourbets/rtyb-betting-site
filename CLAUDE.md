@@ -85,7 +85,8 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   at the start, the next slides up), the soonest day with a move (football: the week's), ranked by size (points x2
   for spreads and totals, no-vig % / 2 for moneylines and price-only moves), the earlier start on a tie; college: 2+
   books. A card: segment + ATS / PL / RL / ML / O/U and the time, the logo and code the line moved toward (totals:
-  both, warm up arrow Over, purple down arrow Under), open -> now. No move: no section, no chip.
+  both), then open -> now and the side in words (Chris, Dec 10): sides the team's nickname, college too (+1.5 -> -3
+  Midshipmen; linecheck.json names, linecheck.nickname), totals a warm up arrow + Over or a purple down arrow + Under. No move: no section, no chip.
 - Combos (Chris, Dec 10; sport.js renderCombos): every Teams table sorts (the headers on a computer, Sort by on
   phones; a column high to low, again low to high), GP first. Pairings: Won-Over · Won-Under · Lost-Over ·
   Lost-Under (+ Tied-Over / Tied-Under on a segment that can tie; phones W-O, W-U...; spread sports: Won = covered).

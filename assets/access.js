@@ -1577,7 +1577,7 @@
       from = x.kind === 'line' ? String(x.o[0]) : x.o[0] + ' ' + price(x.o[up ? 1 : 2]);
       to = x.kind === 'line' ? String(x.n[0]) : x.n[0] + ' ' + price(x.n[up ? 1 : 2]);
       tone = up ? ' tm-over' : ' tm-under';
-      say = 'to the ' + (up ? 'Over' : 'Under');
+      say = up ? 'Over' : 'Under';   // the arrow + the word (Chris, Dec 10)
     } else {
       var home = x.d > 0, slug = home ? g.hs : g.as, code = home ? g.h : g.a, opp = home ? g.a : g.h;
       who = '<span class="tm-logos">' + logo(L, slug, code, 24) + '</span><span class="tm-who">' + esc(code) + '</span><span class="tm-opp">' + (home ? 'vs ' : '@ ') + esc(opp) + '</span>';
@@ -1587,16 +1587,19 @@
         from = sgn(s * x.o[0]); to = sgn(s * x.n[0]);
         if (x.kind !== 'line') { from += ' ' + price(x.o[1]); to += ' ' + price(x.n[1]); }
       }
-      say = 'toward ' + code;
+      say = nm(L, slug, code);   // +1.5 -> -3 Midshipmen: the nickname of the side it moved to (Chris, Dec 10)
     }
     var arrow = m === 'total' ? '<svg class="tm-ar' + tone + '" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">' +
       (up ? '<path d="M12 19V5M6 11l6-6 6 6"/>' : '<path d="M12 5v14M6 13l6 6 6-6"/>') + '</svg>' : '';
-    var tip = 'Moved ' + say + ' since the open';
+    var tip = m === 'total' ? 'Moved to the ' + say + ' since the open' : 'Moved toward ' + nm(L, slug, code) + ' since the open';
     return '<div class="st-card tm-card" role="group" aria-label="' + esc(tip) + '" title="' + esc(tip) + '">' +
       '<span class="tm-top"><span class="bn-label">' + (SEG[r.seg] || esc(r.seg.toUpperCase())) + ' ' + word + '</span><span class="tm-when">' + esc(when(g.st)) + '</span></span>' +
       '<span class="tm-team">' + who + '</span>' +
-      '<span class="tm-mv"><span class="tm-from">' + esc(from) + '</span><span class="tm-to">&rarr; ' + esc(to) + '</span>' + arrow + '<span class="tm-say' + tone + '">' + esc(say) + '</span></span></div>';
+      '<span class="tm-mv"><span class="tm-from">' + esc(from) + '</span><span class="tm-to">&rarr; ' + esc(to) + '</span>' + arrow + (say ? '<span class="tm-say' + tone + '">' + esc(say) + '</span>' : '') + '</span></div>';
   }
+
+  // every team's nickname, college too (linecheck.json names; Chris, Dec 10: the code sits by the logo on top)
+  function nm(L, slug, code) { return (L.names && L.names[slug]) || code; }
 
   function pills(name, items, cur, attr) {
     return '<div class="fr-pills tm-pills" role="group" aria-label="' + esc(name) + '">' + items.map(function (it) {
