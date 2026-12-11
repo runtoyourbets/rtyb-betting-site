@@ -31,6 +31,7 @@
   function kind(g) {
     if (g.querySelector(':scope > .pk-card')) return 'picks';
     if (g.querySelector(':scope > .tr-card')) return 'trends';
+    if (g.querySelector(':scope > .gt-card')) return 'goalies';   // Goalie / Pitcher Trends (Chris, Dec 10)
     if (g.querySelector(':scope > .ixs-card')) return 'streaks';
     if (g.querySelector(':scope > .mt-game')) return 'matchups';
     return '';

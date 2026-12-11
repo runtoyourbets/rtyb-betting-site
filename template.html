@@ -1881,7 +1881,6 @@ __THEME_HEAD__
   .tr-dots i.on { background: var(--accent); border-color: var(--accent); }
   .tr-dots i.mid { background: var(--push); border-color: var(--push); }
   /* Goalie / Pitcher Trends (Chris, Dec 10; sport.js gtSection): the team's mask or cap, the starter, his trend and streak */
-  .gt-card { --gear-wood: #C9A26B; --gear-tape: #E8EDF3; --gear-ball: #F4F1E8; --gear-line: #0B0F15; }   /* the stick's shaft and tape, the ball, the outline (both themes) */
   .tr-cards .st-card.gt-card { display: flex; flex-direction: row; gap: 14px; align-items: flex-start; align-self: start; }
   .gt-mask { display: grid; justify-items: center; gap: 2px; flex-shrink: 0; color: var(--text); }
   .gt-art { display: block; }
@@ -1890,10 +1889,12 @@ __THEME_HEAD__
   .gt-who { display: grid; gap: 2px; }
   .gt-name { font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); color: var(--text); }
   .gt-game { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
-  .gt-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
-  .gt-line .t-label { min-width: 52px; }
+  .gt-line { display: grid; grid-template-columns: 56px minmax(0, 1fr); align-items: start; gap: 4px 8px; }
+  .gt-line > .t-label { padding-top: 3px; }
+  .gt-line .gt-res { grid-column: 2; justify-self: start; }
   .gt-cards { align-items: start; }
-  .gt-txt { font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); color: var(--text); display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .gt-txt { font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); color: var(--text); display: block; }
+  .gt-txt .sk-len { display: inline-block; min-width: 26px; padding: 1px 6px; margin-right: 6px; }
   .gt-pct { color: var(--text-muted); }
   .gt-res { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-team); color: var(--text); padding: 1px 8px; border-radius: 999px; border: 1px solid transparent; }
   .gt-res.res-win { background: var(--win-bg); border-color: var(--win-line); }
@@ -5130,6 +5131,17 @@ __THEME_HEAD__
   .lv-list [data-lv-kind] > [hidden], .lv-list [data-lv-kind] > [data-pg-off] { display: none !important; }
   .lv-list [data-lv-kind] > .acc-card:not([data-pg-off]):not([hidden]) { display: flex !important; }
   .lv-list .lv-mixed .lv-sp { display: inline-block; flex: none; padding: 1px 6px; border: 1px solid var(--card-border); border-radius: 5px; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: var(--ls-label); color: var(--text); }
+  /* Goalie / Pitcher Trends as rows: the logo, the starter and game, then his trend and streak on one line */
+  .lv-list [data-lv-kind="goalies"] > .gt-card:not([data-pg-off]):not([hidden]) { display: flex !important; flex-direction: row; align-items: center; gap: 14px; align-self: stretch; width: 100%; }
+  .lv-list [data-lv-kind="goalies"] .gt-line { grid-template-columns: 56px auto auto; justify-content: start; }
+  .lv-list [data-lv-kind="goalies"] .gt-line .gt-res { grid-column: auto; }
+  .lv-list [data-lv-kind="goalies"] .gt-mask { flex-direction: row; }
+  .lv-list [data-lv-kind="goalies"] .gt-code { display: none; }
+  .lv-list [data-lv-kind="goalies"] .gt-body { grid-template-columns: minmax(150px, 220px) minmax(0, 1fr); align-items: center; gap: 4px 16px; }
+  .lv-list [data-lv-kind="goalies"] .gt-who { grid-row: span 2; }
+  @media (max-width: 640px) { .lv-list [data-lv-kind="goalies"] .gt-body { grid-template-columns: minmax(0, 1fr); } .lv-list [data-lv-kind="goalies"] .gt-who { grid-row: auto; }
+    .lv-list [data-lv-kind="goalies"] .gt-line { grid-template-columns: 56px minmax(0, 1fr); } .lv-list [data-lv-kind="goalies"] .gt-line .gt-res { grid-column: 2; }
+    .lv-list [data-lv-kind="goalies"] > .gt-card:not([data-pg-off]):not([hidden]) { align-items: flex-start; } }
   .lv-list [data-lv-kind] .st-head { margin: 0; padding: 0; background: none; border: 0; }
   .lv-list [data-lv-kind] .sl-sport { margin: 0; }
   /* trends: the head, the trend and its record, then its first game (+N more; a click opens the rest) */
