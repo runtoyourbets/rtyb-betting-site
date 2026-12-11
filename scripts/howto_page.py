@@ -1,7 +1,8 @@
 """
 /how-to-use/: "How to Use Run To Your Bets" (Chris, Dec 11; the RTYB 101 page). Every page's RTYB 101
 walkthrough on one page, from the published copies in content/rtyb101.json (the same words as the
-pills), grouped: Start here, Every day, Find an angle, Dig deeper, Teams and games. Sport pills on top
+pills), grouped by how you bet (Chris, Dec 11): Start here, Before you bet, Find a play, Do your homework,
+Teams and conferences. Sport pills on top
 (All sports + every launched sport) fill {sport} / {seg} / {line}, point the Open links at that sport's
 pages and filter the tips. A right rail on desktop: On this page, RTYB Tips (every page's tips; on
 phones a swipe row under Start here), Learn the bets (Betting Guides), a free account and The Running Tab.
@@ -55,13 +56,13 @@ PATHS = {'hub': '', 'odds': 'odds/', 'matchups': 'matchups/', 'picks': 'picks/',
          'due': 'due-factor/', 'stats': 'stats/', 'splits': 'stats/splits/', 'days': 'stats/day-of-week/', 'combos': 'stats/combos/',
          'teams': 'teams/', 'team': 'teams/', 'matchup': 'matchups/', 'conferences': 'conferences/'}
 INDEX = ('picks', 'trends', 'streaks', 'matchups', 'odds', 'stats')   # the all-sports pages
-GROUPS = [('every-day', 'Every day', 'Where most nights start', ['hub', 'odds', 'matchups', 'picks']),
-          ('find-an-angle', 'Find an angle', "What keeps happening, and what's due", ['trends', 'streaks', 'due']),
-          ('dig-deeper', 'Dig deeper', 'The numbers every other way', ['stats', 'splits', 'days', 'combos']),
-          ('teams-and-games', 'Teams and games', 'One team, one game, one conference', ['teams', 'team', 'matchup', 'conferences'])]
-START = [('Check the Slate', "Open your sport. Today's games, The Big Numbers and the top cards are on one page.", 'hub'),
-         ('Shop the price', 'Odds outlines the best price in green. Same bet, more money back.', 'odds'),
-         ('Find your angle', 'Trends, Streaks and Picks show what keeps hitting, and Line Check shows if the market agrees.', 'picks')]
+GROUPS = [('before-you-bet', 'Before you bet', 'The board, the games and the best number', ['hub', 'odds', 'matchups']),   # Chris, Dec 11: by how you bet
+          ('find-a-play', 'Find a play', "What keeps hitting, and what's due", ['picks', 'trends', 'streaks', 'due']),
+          ('do-your-homework', 'Do your homework', 'The numbers every other way', ['stats', 'splits', 'days', 'combos']),
+          ('teams-and-conferences', 'Teams and conferences', 'One team, one game, one conference', ['teams', 'team', 'matchup', 'conferences'])]
+START = [('Pick your sport', "Open your sport. Today's games, The Big Numbers and the top cards are on one page.", 'hub'),
+         ('Find a play', 'Picks, Trends and Streaks show what keeps hitting tonight.', 'picks'),
+         ('Get the best price', 'Odds outlines the best price in green, and Line Check shows if the market agrees.', 'odds')]
 # what {sport} / {seg} / {line} read for All sports (the pill's client fills the rest)
 ALL_FILL = {'sport': 'every sport', 'seg': 'first segment', 'line': 'spread'}
 SEG = {'nba': '1st Quarter', 'wnba': '1st Quarter', 'nfl': '1st Quarter', 'ncaaf': '1st Quarter', 'ncaab': '1st Half',

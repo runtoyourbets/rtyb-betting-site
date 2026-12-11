@@ -417,7 +417,7 @@ emails link to it.
 published RTYB 101 walkthrough on one page, the same words as the pills (content/rtyb101.json). Sport pills (hidden until needed, Chris Dec 11: content/rtyb101.json howto_sport_pills; All sports +
 sports.LAUNCHED; #slug in the URL) fill {sport} / {seg} / {line}, point each card's Open link at that sport's page (All:
 the index page, else the first launched sport), filter the tips and hide Conference pages for pro sports; an odd card
-out spans the row. Groups: Start here (3 tiles), Every day, Find an angle, Dig deeper, Teams and games. Desktop rail from
+out spans the row. Groups by how you bet (Chris, Dec 11): Start here (Pick your sport, Find a play, Get the best price), Before you bet (Sport home, Odds, Matchups), Find a play (Picks, Trends, Streaks, Due Factor), Do your homework (Stats, Splits, Day of Week, Combos), Teams and conferences. Desktop rail from
 1100px (sticky): On this page, RTYB Tips (every page's tips; Chris Dec 11: not CD's Tips), Learn the bets, Free account, The Running Tab; under 1100px
 the tips are a swipe row under Start here and the rail hides. Advanced (free): content/rtyb101.json `advanced` {sport:
 [{title, text, live}]}, a sport's section only with a live angle. `howto_live: false` keeps it noindexed and out of the
