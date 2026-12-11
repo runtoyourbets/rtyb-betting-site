@@ -28,6 +28,9 @@ __THEME_HEAD__
     --fs-read: 18px;    --lh-read: 1.65;
     --fs-dek: 20px;
     --fs-lede: 17px;    /* the home page's product line under the H1 */
+    --fs-ab-h: 30px;    /* About (Chris, Dec 11): section headings next to the big icon tile */
+    --fs-ab-quote: 36px; /* About: the pull quote (Barlow Condensed) */
+    --fs-ab-card: 20px; /* About: card and plan titles (Barlow Condensed) */
     --fs-row-label: 16px;   /* the sport row's label above its links (Barlow Condensed) */
     /* the 1200x630 image card (drawn at 600x315 CSS px): brand purple (the
        plain card when a sport has no background), the purple over a sport's
@@ -64,7 +67,7 @@ __THEME_HEAD__
     --book-tile-w: 72px;   /* a book's logo tile beside its odds cell: the cell's size */
     --book-tile-sq: 56px;  /* the square logo tile + odds cell (Matchup of the Day, The Big Numbers) */
   }
-  @media (max-width: 640px) { :root { --nav-gap: 16px; --fs-big: 22px; --fs-title: 26px; --fs-section: 18px; --fs-hero: 30px; --fs-read: 17px; --fs-dek: 18px; --fs-lede: 16px; } }
+  @media (max-width: 640px) { :root { --nav-gap: 16px; --fs-big: 22px; --fs-title: 26px; --fs-section: 18px; --fs-hero: 30px; --fs-read: 17px; --fs-dek: 18px; --fs-lede: 16px; --fs-ab-h: 24px; --fs-ab-quote: 27px; --fs-ab-card: 19px; } }
   .t-title { font-family: var(--ff-display); font-size: var(--fs-title); font-weight: var(--fw-title); }
   .t-section { font-family: var(--ff-display); font-size: var(--fs-section); font-weight: var(--fw-section); }
   .t-team { font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); }
@@ -4087,6 +4090,53 @@ __THEME_HEAD__
   .pc-mk { font-family: var(--ff-display); font-size: var(--fs-pc-mk); font-weight: var(--fw-title); text-transform: uppercase; letter-spacing: 0.04em; color: var(--pc-muted); }
   .pc-line { margin-top: 6px; padding: 3px 10px; border-radius: 6px; background: var(--gold); color: var(--on-gold); font-family: var(--ff-display); font-size: var(--fs-pc-mk); font-weight: var(--fw-title); white-space: nowrap; }
   .pc-url { position: absolute; right: 28px; bottom: 16px; font-family: var(--ff-display); font-size: var(--fs-pc-url); font-weight: var(--fw-title); letter-spacing: 0.04em; color: var(--pc-muted); }
+
+  /* ---- About (Chris, Dec 11; scripts/about_page.py): icon headings, data cards, the pull quote, plan cards, a right rail ---- */
+  .ab-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  @media (min-width: 1100px) { .ab-grid { grid-template-columns: minmax(0, 760px) 320px; gap: 56px; align-items: start; }
+    .ab-page .ab-next { display: none; } }
+  .ab-page .dp-body h2.gd-sh.ab-h { display: flex; align-items: center; gap: 14px; margin: 44px 0 16px; color: var(--text); font-size: var(--fs-ab-h); scroll-margin-top: 80px; }
+  .ab-page .dp-body .ab-sec:first-child h2.ab-h { margin-top: 20px; }
+  .ab-page .dp-body h2.ab-h > span:last-child { padding-bottom: 6px; border-bottom: 3px solid var(--gold); }
+  .ab-ic { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 16px;
+    background: var(--push-dim); border: 1px solid var(--gold); color: var(--gold); }
+  .ab-page.gd-page .dp-body > .ab-sec { max-width: none; }
+  .ab-sec > :not(.ab-cards):not(.ab-plans):not(.ab-quote) { max-width: 720px; }
+  .ab-cards, .ab-plans { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin: 18px 0 8px; }
+  @media (min-width: 700px) { .ab-cards, .ab-plans { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .ab-card, .ab-plan { display: flex; flex-direction: column; gap: 10px; padding: var(--card-pad-y) var(--card-pad-x); background: var(--panel); border: 1px solid var(--card-border); border-radius: var(--card-radius); }
+  .ab-plan.prem { border-color: var(--gold); }
+  .ab-card-h { display: flex; align-items: center; gap: 12px; }
+  .ab-page .dp-body .ab-card-h h3 { margin: 0; font-family: var(--ff-display); font-size: var(--fs-ab-card); font-weight: var(--fw-title); color: var(--text); text-transform: uppercase; letter-spacing: 0.02em; }
+  .ab-cic { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 12px; background: var(--learn-bg); color: var(--learn); }
+  .ab-plan.prem .ab-cic, .ab-box-h .ab-cic { background: var(--push-dim); color: var(--gold); }
+  .ab-page .dp-body .ab-card p, .ab-page .dp-body .ab-plan p { margin: 0; font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-body); line-height: 1.55; color: var(--text-muted); }
+  .ab-plan-btn { margin-top: auto; }
+  .ab-plans { margin-bottom: 22px; }
+  .ab-quote { margin: 30px 0 8px; padding: 26px 8px; border-top: 1px solid var(--card-border); border-bottom: 1px solid var(--card-border); text-align: center; }
+  .ab-quote blockquote { margin: 0; font-family: var(--ff-display); font-size: var(--fs-ab-quote); font-weight: var(--fw-title); line-height: 1.1; color: var(--gold); }
+  .ab-rail { display: flex; flex-direction: column; gap: 14px; }
+  @media (min-width: 1100px) { .ab-rail { position: sticky; top: 84px; margin-top: 20px; } }
+  @media (max-width: 1099px) { .ab-rail { display: none; } }   /* phones and tablets: the story's own Where to go next and the footer's Running Tab */
+  .ab-box { display: flex; flex-direction: column; gap: 10px; padding: var(--card-pad-y) var(--card-pad-x); background: var(--panel); border: 1px solid var(--card-border); border-radius: var(--card-radius); }
+  .ab-box p { margin: 0; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); line-height: 1.5; color: var(--text-muted); }
+  .ab-box-k { font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: var(--ls-label); color: var(--text-muted); }
+  .ab-box-h { display: flex; align-items: center; gap: 10px; font-family: var(--ff-display); font-size: var(--fs-ab-card); font-weight: var(--fw-title); text-transform: uppercase; color: var(--text); }
+  .ab-box-h .ab-cic { width: 38px; height: 38px; border-radius: 10px; }
+  .ab-jump ul { list-style: none; margin: 0; padding: 0; }
+  .ab-jump li { border-top: 1px solid var(--border-soft); }
+  .ab-jump a { display: flex; align-items: center; gap: 10px; min-height: 40px; color: var(--text); text-decoration: none; font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); }
+  .ab-jump a:hover { color: var(--accent); }
+  .ab-ric { display: inline-flex; color: var(--gold); }
+  .ab-rnext .gd-pills { display: flex; flex-direction: column; gap: 8px; }
+  :root[data-theme="light"] :is(.ab-quote blockquote, .ab-ic, .ab-ric, .ab-plan.prem .ab-cic, .ab-box-h .ab-cic) { color: var(--text); }
+  :root[data-theme="light"] .ab-ic { background: var(--gold); border-color: var(--gold); color: var(--on-gold); }
+  :root[data-theme="light"] .ab-quote blockquote { text-decoration: underline 4px var(--gold); text-underline-offset: 8px; }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) :is(.ab-quote blockquote, .ab-ic, .ab-ric, .ab-plan.prem .ab-cic, .ab-box-h .ab-cic) { color: var(--text); }
+    :root:not([data-theme="dark"]) .ab-ic { background: var(--gold); border-color: var(--gold); color: var(--on-gold); }
+    :root:not([data-theme="dark"]) .ab-quote blockquote { text-decoration: underline 4px var(--gold); text-underline-offset: 8px; }
+  }
 
   /* ---- index pages (front.index_page), Betting Guides (guides.py) ---- */
   .ix-group { scroll-margin-top: 120px; }

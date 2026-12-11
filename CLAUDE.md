@@ -408,7 +408,7 @@ words, content/about.md (front matter title / description / lead), scripts/about
 Betting Guides' article style. Linked from the footer (Run To Your Bets column, first) and the
 avatar menu. Live (Chris, Dec 10): his "About Run To Your Bets" (lead "Simplicity is underrated. So is getting paid by
 the 2nd quarter."), every feature and guide linked inline, "## Where to go next" pills (Betting Guides, Glossary,
-The Running Tab, Trends, Pricing); `status: hidden` in the front matter hides it again. Next: a how-to for each feature under "How to use each feature"; the welcome
+The Running Tab, Trends, Pricing); `status: hidden` in the front matter hides it again. Dec 11 (Chris): his edited text, a gold icon tile on each section heading, "How the data works" as 6 cards (a bullet's bold name is the title; text starts with a capital), one pull quote after "Your bets, your rules" (about_page.QUOTE, no name under it), Free and Premium as plan cards, and a sticky right rail from 1100px (Jump to, Free or Premium, The Running Tab, Where to go next; the story's own Where to go next hides there); under 1100px no rail. Tokens --fs-ab-h / --fs-ab-quote / --fs-ab-card; light mode: gold tiles with dark ink, the quote dark with a gold underline. Next: a how-to for each feature under "How to use each feature"; the welcome
 emails link to it.
 
 ## Footer
