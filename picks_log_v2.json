@@ -12743,6 +12743,101 @@
    "tier": "A",
    "units": -1.0
   },
+  "ncaab|401926231|1h|ats|away": {
+   "against": 0,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "denver-pioneers",
+   "date": "2026-12-11",
+   "evidence": [
+    "E1",
+    "E3",
+    "E1",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401926231",
+   "home": "utsa-roadrunners",
+   "id": "ncaab|401926231|1h|ats|away",
+   "line": 1.5,
+   "lines": [
+    "DEN 1H ats, season badge 70% (7-3) +3.57u",
+    "DEN 1H ats, Last 10 70% (7-3) +3.57u",
+    "UTSA 1H ats, leans L 6 of 10"
+   ],
+   "mkt": "ats",
+   "net": 5,
+   "other": null,
+   "pick": "DEN 1H Spread +1.5",
+   "posted": "2026-12-11T12:14Z",
+   "price": -122,
+   "says": [
+    "DEN has covered the 1st-half spread in 7 of 10 this season (70%).",
+    "UTSA has failed to cover the 1st-half spread in 6 of 10 this season.",
+    "Matchup: DEN usually covers the 1st half and UTSA usually doesn't (Mismatch).",
+    "DEN has covered the 1st-half spread in 7 of its last 10 (70%)."
+   ],
+   "seg": "1h",
+   "sel": "away",
+   "sport": "ncaab",
+   "start": "2026-12-11T17:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "ncaab|401926231|1h|total|lo": {
+   "against": 0,
+   "agree": 5,
+   "align": "Mixed",
+   "away": "denver-pioneers",
+   "date": "2026-12-11",
+   "evidence": [
+    "E1",
+    "E3",
+    "E6",
+    "E1",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "401926231",
+   "home": "utsa-roadrunners",
+   "id": "ncaab|401926231|1h|total|lo",
+   "line": 68.5,
+   "lines": [
+    "DEN 1H total, season badge 80% (8-2) +5.42u",
+    "DEN 1H total, Last 10 80% (8-2) +5.42u",
+    "DEN 1H total, Away 2-6"
+   ],
+   "mkt": "total",
+   "net": 6,
+   "other": null,
+   "pick": "1H Under 68.5",
+   "posted": "2026-12-11T12:14Z",
+   "price": -110,
+   "says": [
+    "DEN has gone Under in the 1st half in 8 of 10 this season (80%).",
+    "UTSA has gone Under in the 1st half in 6 of 10 this season.",
+    "Matchup: both teams lean Under in the 1st half (Lockdown).",
+    "DEN has gone Under in the 1st half in 8 of its last 10 (80%).",
+    "DEN has gone Over in the 1st half in just 2 of 8 on the road."
+   ],
+   "seg": "1h",
+   "sel": "lo",
+   "sport": "ncaab",
+   "start": "2026-12-11T17:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Hot",
+    "Road Weary"
+   ],
+   "tier": "A"
+  },
   "ncaab|401926231|game|total|lo": {
    "against": 0,
    "agree": 5,
