@@ -115,6 +115,16 @@ jobs:
         # has ?utm_campaign=rtyb -- stop before committing if one doesn't.
         run: python3 -m unittest tests.test_unabated
 
+      - name: Check out the Premium data (private repo, Dec 11 lockdown)
+        # premium/ (gitignored here): the matchup pages' Premium cards, which the Worker hands to
+        # Premium members only. A page whose cards are missing there is written again with them.
+        uses: actions/checkout@v5
+        continue-on-error: true
+        with:
+          repository: runtoyourbets/rtyb-premium
+          token: ${{ secrets.PREMIUM_TOKEN }}
+          path: premium
+
       - name: Build site
         # a push (code, template, admin saves) rebuilds every sport's pages; the timer's runs
         # rebuild off-season sports once a day (build_site.pages_due)
@@ -150,6 +160,28 @@ jobs:
         run: |
           python3 scripts/hyphens.py
           python3 -m unittest tests.test_plain_hyphen
+
+      - name: Save the Premium data to the private repo (before the pages go out; never stops the refresh)
+        # One commit, no history (the files change every hour); a failed push tells Chris and the
+        # next run writes the missing cards again.
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: |
+          if [ ! -d premium/.git ]; then
+            echo "::warning::No Premium checkout (PREMIUM_TOKEN?); the Premium cards were not saved."
+            python3 scripts/alert.py "Run To Your Bets refresh: the Premium data repo could not be opened (PREMIUM_TOKEN). Premium members see locked matchup cards until it's fixed."
+            exit 0
+          fi
+          cd premium
+          git config user.name "rtyb-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "Premium data unchanged."; exit 0; fi
+          git checkout -q --orphan fresh
+          git commit -q -m "Premium data $(date -u +'%Y-%m-%d %H:%M UTC')"
+          if ! git push -q -f origin fresh:main; then
+            python3 ../scripts/alert.py "Run To Your Bets refresh: saving the Premium data failed; the next run tries again."
+          fi
 
       - name: IndexNow list (pages whose sitemap date changed this run)
         run: python3 scripts/indexnow.py diff

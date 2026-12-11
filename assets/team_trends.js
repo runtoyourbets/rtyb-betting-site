@@ -410,7 +410,16 @@
     });
     // the badges with cards here only; the picked one, else the first
     var b = at('b');
-    if (!counts[b]) { b = BADGES.concat(SPLITS).filter(function(id) { return counts[id]; })[0] || ''; box.setAttribute('data-tt-b', b); }
+    if (!counts[b]) {
+      // the first badge with cards here; one with a card that's in the page first (Dec 11 lockdown:
+      // a Premium card is a stand-in, [data-pv], until a Premium member's cards come in)
+      var ids = BADGES.concat(SPLITS).filter(function(id) { return counts[id]; });
+      var real = ids.filter(function(id) {
+        return Array.prototype.some.call(cards, function(c) { return inView(c) && hasBadge(c, id) && !c.hasAttribute('data-pv'); });
+      });
+      b = real[0] || ids[0] || '';
+      box.setAttribute('data-tt-b', b);
+    }
     box.querySelectorAll('[data-ttf="b"] [data-v]').forEach(function(x) {
       var id = x.getAttribute('data-v');
       x.hidden = !counts[id];
@@ -468,6 +477,7 @@
       apply(box);
     });
     var init = function() { doc.querySelectorAll('.tt-box').forEach(apply); };
+    doc.addEventListener('rtyb-premium-filled', init);   // a Premium member's cards came in (Dec 11 lockdown)
     if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init); else init();
   }
   var API = { create: create, apply: apply, wire: wire, BADGES: BADGES, SPLITS: SPLITS };

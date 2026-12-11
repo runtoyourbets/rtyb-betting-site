@@ -116,6 +116,7 @@
   // League Trends boxes start sorted by % (the default; Chris, Dec 1)
   function ltInit() { document.querySelectorAll('.mx-ltbox').forEach(ltApply); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ltInit); else ltInit();
+  document.addEventListener('rtyb-premium-filled', ltInit);   // a Premium member's cards came in (Dec 11 lockdown)
   function ltApply(box) {
     function at(f) { return box.getAttribute('data-lt-' + f); }
     var mode = at('mode'), seg = at('seg'), side = at('side'), byPct = at('sort') === 'pct';

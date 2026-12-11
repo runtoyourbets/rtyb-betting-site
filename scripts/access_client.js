@@ -475,6 +475,7 @@
             if ((pooled[pn] || 0) >= cap) tier = 'premium';
             else pooled[pn] = (pooled[pn] || 0) + 1;
           }
+          if (el.hasAttribute('data-pv')) tier = 'premium';   // a Premium card's stand-in (Dec 11 lockdown): never open without Premium
           var slot = slotFor(state, tier, seen);
           if (slot.kind === 'open') { unlockItem(el, slot); return; }
           if (nouns.indexOf(wordOf(kind)) === -1) nouns.push(wordOf(kind));
@@ -628,6 +629,7 @@
     busy = true;
     try {
       var type = pageType();
+      premiumFill();
       gateColumns();
       pageLists();
       gateContent(type);
@@ -871,7 +873,7 @@
   function hideCss() {
     var css = Object.keys(CFG.hide_for_guests).filter(function(k) { return k.charAt(0) !== '_'; }).map(function(k) {
       return 'html[data-access="guest"] ' + CFG.hide_for_guests[k].split(',').join(', html[data-access="guest"] ') + ' { display: none !important; }';
-    }).join('\n');
+    }).join('\n') + '\nhtml[data-access="premium"] [data-pv] { display: none !important; }';
     var st = document.createElement('style');
     st.id = 'accHide';
     st.textContent = css;
@@ -915,12 +917,43 @@
   // themselves, so this skips them). No session: not signed in, so a leftover account is signed out.
   var SB_URL = 'https://hctywjnsetqknxnysfpk.supabase.co', SB_KEY = 'sb_publishable_DjQxzM3l5Niikxe6EUY9tA_5I1DvsAs';
   var SB_TOKEN = 'sb-hctywjnsetqknxnysfpk-auth-token';
+  // ------------------------------------------- Premium lockdown (Chris, Dec 11)
+  // A matchup page ships its Premium cards as stand-ins ([data-pv]: the filters' attributes and
+  // public facts only). A Premium or Comp member's browser asks the Worker for the real cards
+  // (its sign-in token; the Worker checks the plan) and puts them in place; nobody else gets them.
+  var SESS = null, PV_STATE = 0;   // 0: not asked, 1: asking, 2: done
+  function readSess() { try { return JSON.parse(localStorage.getItem(SB_TOKEN) || 'null'); } catch (e) { return null; } }
+  function premiumFill() {
+    if (PV_STATE || getState() !== 'premium' || !window.fetch || !document.querySelector('[data-pv]')) return;
+    var m = location.pathname.match(/([a-z0-9-]+\/matchups\/[a-z0-9-]+-vs-[a-z0-9-]+)\/?(?:index\.html)?$/);
+    if (!m) return;
+    var st = readSess();
+    if (!SESS && (!st || !st.expires_at || st.expires_at * 1000 < Date.now() + 60000)) return;   // syncPlan refreshes the sign-in first, then calls again
+    PV_STATE = 1;
+    Promise.resolve(SESS).then(function(s) {
+      s = s || readSess();
+      if (!s || !s.access_token) throw new Error('no session');
+      return fetch(WORKER + '/premium/h2h', {
+        method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + s.access_token },
+        body: JSON.stringify({ path: m[1] })
+      });
+    }).then(function(r) { return r.ok ? r.json() : null; }).then(function(j) {
+      PV_STATE = 2;
+      if (!j || !j.ok || !j.items) return;
+      document.querySelectorAll('[data-pv]').forEach(function(el) {
+        var h = j.items[el.getAttribute('data-pv')];
+        if (h) el.outerHTML = h;
+      });
+      try { document.dispatchEvent(new CustomEvent('rtyb-premium-filled')); } catch (e) {}   // the lists sort and count again
+      apply();
+    })['catch'](function() { PV_STATE = 2; });
+  }
   function syncPlan() {
     if (document.querySelector('[data-plans-page]') || devOn() || !window.fetch) return;
     var sess = null;
     try { sess = JSON.parse(localStorage.getItem(SB_TOKEN) || 'null'); } catch (e) {}
     if (!sess || !sess.access_token || !sess.user) { if (getState() !== 'guest') setState('guest'); return; }
-    var fresh = sess.expires_at && sess.expires_at * 1000 > Date.now() + 60000
+    var fresh = SESS = sess.expires_at && sess.expires_at * 1000 > Date.now() + 60000
       ? Promise.resolve(sess)
       : fetch(SB_URL + '/auth/v1/token?grant_type=refresh_token', {
           method: 'POST', headers: { apikey: SB_KEY, 'Content-Type': 'application/json' },
@@ -940,6 +973,7 @@
         });
     fresh.then(function(s) {
       if (!s) return;
+      premiumFill();
       return checkDevice(s).then(function(bumped) {
         if (bumped) return null;   // signed out here: no plan to show
         return fetch(SB_URL + '/rest/v1/profiles?select=plan&id=eq.' + encodeURIComponent(s.user.id), {

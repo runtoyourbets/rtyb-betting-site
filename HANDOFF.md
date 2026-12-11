@@ -85,7 +85,12 @@ These are the habits that kept the live site from breaking. Keep them.
 - **Test against fresh data.** A change that passes on committed data can
   still crash on tonight's games (it happened: an 18-hour outage). The data
   tests also gate the refresh's publish, so a bad line stops scores.
-- **After changing `worker/`**, redeploy: `cd worker && npx wrangler deploy`
+- **After changing `worker/`**, redeploy: `cd worker && npx wrangler deploy` (or paste the file in the
+  Cloudflare editor and Deploy)
+- **Premium cards (Dec 11):** matchup pages' Premium cards live in the private repo
+  runtoyourbets/rtyb-premium, saved by the refresh with the PREMIUM_TOKEN secret (a fine-grained token,
+  Contents read and write on that repo only, 1 year). The Worker reads it with its own PREMIUM_TOKEN
+  secret (the same token). When the token expires: make a new one, save it in both places.
   (or paste the file into the Cloudflare editor and Deploy).
   Until then new admin routes answer "Unknown endpoint".
 - **Every sport, every time.** CLAUDE.md's sport-family and naming rules apply

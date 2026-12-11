@@ -33,6 +33,7 @@ import time
 from datetime import date, datetime, timedelta, timezone
 from itertools import combinations
 
+import premium
 import sports
 from sport_build import ET, read_json, write_json
 
@@ -302,16 +303,20 @@ def write_pages(sp, shell, now_utc=None):
         last = log.get(key)
         # a window page: redrawn at most once an hour unless its game's state changed
         idx = indexed(sp, cur)
-        state = f"{ver}|{r.get('state')}|{(r.get('game') or {}).get('state')}|{int(idx)}"
-        if r.get('full') and last and last[1] == state and now - last[0] < FULL_EVERY and os.path.exists(dest):
+        state = f"{ver}|p{premium.VERSION}|{r.get('state')}|{(r.get('game') or {}).get('state')}|{int(idx)}"
+        if r.get('full') and last and last[1] == state and now - last[0] < FULL_EVERY and os.path.exists(dest) \
+                and premium_kept(folder, slug, dest):
             want.update((slug, f'{team_part(doc, b)}-vs-{team_part(doc, a)}'))
             continue
+        # Premium lockdown (Dec 11): the Premium cards leave the page for the private bundle
+        body, items = premium.split_h2h(r.get('html') or '')
+        premium.write_bundle(folder, slug, items)
         page = shell.replace(TOKENS[0], esc(m['title'])).replace(TOKENS[1], esc(m['h1']))
         page = re.sub(r'<meta name="description" content="[^"]*">', lambda x: f'<meta name="description" content="{esc(m["desc"])}">', page, count=1)
         if not idx:   # on the site, out of Google's index and the sitemap (seo.finish skips noindex pages)
             page = page.replace('<meta name="description"', '<meta name="robots" content="noindex"><meta name="description"', 1)
         page = page.replace('<div class="page-head">', crumb(sp, f'{name(doc, a)} vs {name(doc, b)}', root) + '<div class="page-head">', 1)
-        page = page.replace(TOKENS[2], f'<div id="mxBody">{r.get("html") or ""}</div>{script}')
+        page = page.replace(TOKENS[2], f'<div id="mxBody">{body}</div>{script}')
         if write(dest, page) or not last or last[1] != state:
             log[key] = [int(now), state]
         other = f'{team_part(doc, b)}-vs-{team_part(doc, a)}'
@@ -323,6 +328,19 @@ def write_pages(sp, shell, now_utc=None):
     log = {k: v for k, v in log.items() if not k.startswith(folder + '/') or k.split('/')[-1] in want}
     write_json(RENDER_LOG, log)
     return len(want) // 2
+
+
+def premium_kept(folder, slug, dest):
+    """A page kept as it is needs its Premium bundle to match it (a missing or older bundle:
+    the page and its bundle are written again)."""
+    with open(dest, encoding='utf-8') as f:
+        text = f.read()
+    a = text.find('<div id="mxBody">')
+    b = text.find('</div><script src=', a)
+    if a < 0 or b < 0:
+        return False
+    body = text[a + len('<div id="mxBody">'):b]
+    return premium.bundle_ok(folder, slug, body)
 
 
 def lined(g):

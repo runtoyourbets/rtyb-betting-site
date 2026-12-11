@@ -130,6 +130,16 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   picks the game, the pick and its first reason, streaks the team, the run and the next game; a locked card is a
   row with its button (free purple / Premium gold edge). The sport chip shows only where a grid mixes sports
   (pick cards carry data-sp). All pills stay as they are.
+- Premium lockdown, stage 1 (Chris, Dec 11; scripts/premium.py, tests/test_premium.py): a matchup page ships only
+  each list's free cards (Streaks, Matchup, Team and League Trends: the first N of the kind on the page, config
+  access.json lists' Free count; Chris's Dec 4 "A", fixed free cards). Every other card is a stand-in ([data-pv]: the
+  filter attributes and public facts only: team chip, market label, start time; no rate, record, units or bet). The
+  real cards go to premium/h2h/{folder}/{slug}.json (gitignored), which the refresh force-pushes (one commit, no history)
+  to the private repo runtoyourbets/rtyb-premium (secret PREMIUM_TOKEN) before the pages go out. The Worker's
+  /premium/h2h (Worker secret PREMIUM_TOKEN) hands them to a signed-in Premium or Comp member only; access_client.js
+  premiumFill puts them back. A page kept between rewrites needs its bundle (h2h.premium_kept), else both are written
+  again. Next: stage 2, the Picks, Trends and Streaks lists (home, hubs, sport pages); stage 3, the Premium segments'
+  data (data.json), team pages' Premium lists, h2h.json's angle.
 - Guests (Chris, Dec 9; config/access.json): Matchups and Odds open today and the last 2 days (football:
   this week and last); an older day shows a "See past matchups / odds free" card under the date bar
   (sport.js guestPastLocked / lockPast). The 2nd Half is free-account everywhere but Odds (actions
