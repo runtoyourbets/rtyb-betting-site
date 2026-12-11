@@ -70,6 +70,8 @@ def slug(t):
 
 def dress(content):
     """The guide HTML -> sections with icon headings, cards, the quote and plan cards; also the Jump to list."""
+    # [name@site](mailto:...) links (the guides' Markdown only links site paths): Chris's email (Dec 11)
+    content = re.sub(r'\[([^\]\s]+@[^\]\s]+)\]\(mailto:([^)\s]+)\)', r'<a class="ab-mail" href="mailto:\2">\1</a>', content)
     parts = re.split(r'(<h2 class="gd-sh">.*?</h2>)', content)
     out, jump, n = [parts[0]], [], 0
     for i in range(1, len(parts), 2):

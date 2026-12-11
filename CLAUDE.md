@@ -406,9 +406,9 @@ content/seo/_picks-guide.md (files starting with "_" are specs, never pages).
 /about/ "Why Run To Your Bets" (Chris, Dec 8; project "About RTYB"): Chris's own story in his
 words, content/about.md (front matter title / description / lead), scripts/about_page.py in the
 Betting Guides' article style. Linked from the footer (Run To Your Bets column, first) and the
-avatar menu. Live (Chris, Dec 10): his "About Run To Your Bets" (lead "Simplicity is underrated. So is getting paid by
+avatar menu ("About RTYB", Chris Dec 11). Live (Chris, Dec 10): his "About Run To Your Bets" (lead "Simplicity is underrated. So is getting paid by
 the 2nd quarter."), every feature and guide linked inline, "## Where to go next" pills (Betting Guides, Glossary,
-The Running Tab, Trends, Pricing); `status: hidden` in the front matter hides it again. Dec 11 (Chris): his edited text, a gold icon tile on each section heading, "How the data works" as 6 cards (a bullet's bold name is the title; text starts with a capital), one pull quote after "Your bets, your rules" (about_page.QUOTE, no name under it), Free and Premium as plan cards, and a sticky right rail from 1100px (Jump to, Free or Premium, The Running Tab, Where to go next; the story's own Where to go next hides there); under 1100px no rail. Tokens --fs-ab-h / --fs-ab-quote / --fs-ab-card; light mode: gold tiles with dark ink, the quote dark with a gold underline. Next: a how-to for each feature under "How to use each feature"; the welcome
+The Running Tab, Trends, Pricing); `status: hidden` in the front matter hides it again. Dec 11 (Chris): his edited text, a gold icon tile on each section heading, "How the data works" as 6 cards (a bullet's bold name is the title; text starts with a capital), one pull quote after "Your bets, your rules" (about_page.QUOTE, no name under it; a card with a gold border, light mode a thick gold left bar and dark ink, never an underline, Chris Dec 11), Chris's email as a mailto link (gold, light mode purple), Free and Premium as plan cards, and a sticky right rail from 1100px (Jump to, Free or Premium, The Running Tab, Where to go next; the story's own Where to go next hides there); under 1100px no rail. Tokens --fs-ab-h / --fs-ab-quote / --fs-ab-card; light mode: gold tiles with dark ink, the quote dark with a gold underline. Next: a how-to for each feature under "How to use each feature"; the welcome
 emails link to it.
 
 ## How to use (RTYB 101 page)
@@ -421,7 +421,7 @@ out spans the row. Groups: Start here (3 tiles), Every day, Find an angle, Dig d
 1100px (sticky): On this page, CD's Tips (every page's tips), Learn the bets, Free account, The Running Tab; under 1100px
 the tips are a swipe row under Start here and the rail hides. Advanced (free): content/rtyb101.json `advanced` {sport:
 [{title, text, live}]}, a sport's section only with a live angle. `howto_live: false` keeps it noindexed and out of the
-sitemap while Chris reviews it. ItemList of HowTo data. Once live, the same flag turns on the About rail's teal "New here? RTYB 101" box (about_page.howto_box) and the home page's first-visit card under the product line (front.rtyb101_intro: shown until opened or closed, localStorage rtyb101-intro). Next: admin editing for Advanced.
+sitemap while Chris reviews it. ItemList of HowTo data. Once live, the same flag turns on the About rail's teal "New here? RTYB 101" box (about_page.howto_box) the phone menu's RTYB 101 item under Betting Guides (nav._howto_item), and the home page's first-visit card under the product line (front.rtyb101_intro: shown until opened or closed, localStorage rtyb101-intro). Next: admin editing for Advanced.
 
 ## Footer
 

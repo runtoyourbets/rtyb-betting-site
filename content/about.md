@@ -44,7 +44,7 @@ If you want to see how I handicap the board each week, [subscribe free to The Ru
 - **Free:** The core data, matchups and odds in a clean layout for everyone, plus a free account unlocks a few trends, streaks and picks every day. [Create a free account](/login/)
 - **Premium:** Full access to every trend, every streak and every pick built from them. [See the plans](/pricing/)
 
-Looking for an angle or dataset you don't see on the site? Want me to cover another sport? Email me at cd@runtoyourbets.com and let me know.
+Looking for an angle or dataset you don't see on the site? Want me to cover another sport? Email me at [cd@runtoyourbets.com](mailto:cd@runtoyourbets.com) and let me know.
 
 Thanks for joining!
 

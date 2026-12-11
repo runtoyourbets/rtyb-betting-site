@@ -9,7 +9,7 @@ scripts/nav.py; this script switches them by state (classes on <html>):
 
 The avatar is their initials (no photo uploads), purple for Free, gold for
 Premium. The menu (layout B, Chris, Dec 3): initials, name and plan, then
-ACCOUNT (Profile · Plan & billing · About Run To Your Bets), SETTINGS (Dark mode,
+ACCOUNT (Profile · Plan & billing · About RTYB, Chris Dec 11), SETTINGS (Dark mode,
 the switch #themeToggle that each page's own script wires; Daily card email and
 Newsletter settings out for now, Chris Dec 10), the gold Go Premium box for free members,
 then Sign out. Alerts is left out for now. Profile and Plan & billing open
@@ -32,7 +32,7 @@ def account_html(root):
     """The avatar and its menu; `root` prefixes the links ('/' on sport
     pages, the relative depth on the home-style pages)."""
     import about_page
-    about = f'<a class="acct-item" href="{root}about/">About Run To Your Bets</a>\n' if about_page.live() else ''
+    about = f'<a class="acct-item" href="{root}about/">About RTYB</a>\n' if about_page.live() else ''
     return f'''<div class="acct" id="acctM">
       <div class="acct-user" hidden>
         <button class="acct-avatar" id="acctAvatar" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="acctMenu" aria-label="Account menu"><span class="acct-face" id="acctFace"></span></button>

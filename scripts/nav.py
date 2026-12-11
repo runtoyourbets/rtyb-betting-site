@@ -23,7 +23,7 @@ on desktop (the index sports row keeps only the sports in season), a fixed
 bottom bar (sports.BOTTOM_BAR) and the ☰ menu: ALL SPORTS (the index pages
 as one row of five buttons, Picks gold), SPORTS (icon + name; tapping a row
 opens "[SPORT] Home →" and its pages as pills, two rows of three, all white, one sport
-at a time) and MORE (Betting Guides, The Running Tab). While sports.PICKS_LIVE is False every Picks link opens the
+at a time) and MORE (Betting Guides, RTYB 101 once /how-to-use/ is live, The Running Tab). While sports.PICKS_LIVE is False every Picks link opens the
 Preview pages (/preview/, /{sport}/preview/), which light up Picks.
 The avatar menu is scripts/account.py.
 
@@ -123,6 +123,12 @@ def _tab_svg(key, cls=''):
     return f'<svg class="{cls}" viewBox="0 0 24 24" aria-hidden="true">{ic}</svg>' if ic else ''
 
 
+def _howto_item(base):
+    """RTYB 101 under Betting Guides in the phone menu (Chris, Dec 11), once /how-to-use/ is live."""
+    import howto_page
+    return f'<a class="hm-item" href="{base}how-to-use/">RTYB 101</a>' if howto_page.is_live() else ''
+
+
 def bottom_bar(base, current=None):
     tabs = ''.join(
         f'<a class="bb-tab" href="{index_href(base, key)}"{CUR if key == current else ""}>'
@@ -210,6 +216,7 @@ def header(base, status, sport=None, section=None, home_href=None, current=None)
     <p class="hm-label">More</p>
     <a class="hm-item hm-login" rel="nofollow" href="{base}login/">Log in</a>
     <a class="hm-item" href="{base}betting-guides/">Betting Guides</a>
+    {_howto_item(base)}
     <a class="hm-item" href="{premium}">The Running Tab</a>
   </div>
 </div>
