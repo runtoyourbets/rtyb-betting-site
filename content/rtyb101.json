@@ -225,8 +225,8 @@
   },
   "trends": {
    "label": "Trends",
-   "show": true,
-   "new": true,
+   "show": false,
+   "new": false,
    "title": "Trends",
    "steps": [
     {
@@ -253,8 +253,8 @@
     }
    ],
    "live": {
-    "show": true,
-    "new": true,
+    "show": false,
+    "new": false,
     "title": "Trends",
     "steps": [
      {
@@ -281,8 +281,8 @@
      }
     ]
    },
-   "saved": "2026-12-10T20:32Z",
-   "published": "2026-12-10T20:32Z"
+   "saved": "2026-12-11T02:46Z",
+   "published": "2026-12-11T02:46Z"
   },
   "streaks": {
    "label": "Streaks",
