@@ -5155,12 +5155,13 @@
    "sel": "home",
    "sport": "nba",
    "start": "2026-12-11T03:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Road Weary"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nba|401937115|game|ml|home": {
    "against": 0,
@@ -5208,13 +5209,14 @@
    "sel": "home",
    "sport": "nba",
    "start": "2026-12-11T03:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Home Cooking",
     "Road Weary"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nba|401937116|1h|ats|away": {
    "against": 0,
@@ -5265,13 +5267,14 @@
    "sel": "away",
    "sport": "nba",
    "start": "2026-12-11T03:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Rider",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "nba|401937116|game|ats|away": {
    "against": 1,
@@ -5320,12 +5323,13 @@
    "sel": "away",
    "sport": "nba",
    "start": "2026-12-11T03:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nba|401938765|1q|total|lo": {
    "against": 1,
