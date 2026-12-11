@@ -108,11 +108,15 @@ def is_live(doc=None):
 def card(key, live, root, sp0):
     steps = ''.join(f'<li><span class="ht-n" aria-hidden="true">{i + 1}</span><span><b>{filled(s["title"])}.</b> '
                     f'<span class="ht-sx">{filled(s["text"])}</span></span></li>' for i, s in enumerate(live['steps']))
+    if key == 'conferences':   # college only: the first launched college sport (never a pro sport's missing page)
+        sp0 = next((x['slug'] for x in sports.LAUNCHED if x['key'] in sports.CONF_SPORTS), None)
+        if not sp0:
+            return ''
     href = f'{root}{PATHS[key]}' if key in INDEX else f'{root}{sp0}/{PATHS[key]}'
     only = ' data-only="college"' if key == 'conferences' else ''
     return (f'<div class="ht-card" data-key="{key}"{only}><div class="ht-card-h"><span class="ht-ic">{svg(key, 24)}</span>'
             f'<h3>{esc(NAMES[key])}</h3></div><ol class="ht-steps">{steps}</ol>'
-            f'<a class="ht-open" data-path="{PATHS[key]}"{" data-ix" if key in INDEX else ""} href="{href}">Open {esc(NAMES[key])} &rarr;</a></div>')
+            f'<a class="ht-open" data-path="{PATHS[key]}"{" data-ix" if key in INDEX else ""}{f' data-keep="{href}"' if key == 'conferences' else ""} href="{href}">Open {esc(NAMES[key])} &rarr;</a></div>')
 
 
 def tips(pages):
@@ -210,6 +214,7 @@ JS = '''<script>
     });
     page.querySelectorAll('.ht-open').forEach(function (a) {
       var p = a.getAttribute('data-path');
+      if (a.hasAttribute('data-keep') && !sp) { a.href = a.getAttribute('data-keep'); return; }
       a.href = sp ? root + slug + '/' + p : (a.hasAttribute('data-ix') ? root + p : root + sp0 + '/' + p);
     });
     page.querySelectorAll('[data-only="college"]').forEach(function (c) { c.hidden = !!sp && COLLEGE.indexOf(sp) === -1; });

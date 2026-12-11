@@ -22,6 +22,18 @@ class HowTo(unittest.TestCase):
         self.assertEqual(sorted(keys), sorted(rtyb101.PAGES))
         self.assertEqual(set(howto_page.PATHS), set(rtyb101.PAGES))
 
+    def test_links_resolve(self):
+        # Dec 11: a link to a page that doesn't exist (nba/conferences/) failed every refresh's link check
+        import re
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        import sports
+        b = howto_page.body(howto_page.config(), '../')
+        for h in set(re.findall(r'href="(\.\./[^"#]+)"', b)):
+            first = h[3:].split('/')[0]
+            if first in [x['slug'] for x in sports.LAUNCHED] or first in howto_page.INDEX:
+                self.assertTrue(os.path.exists(os.path.join(root, h[3:], 'index.html')), h)
+        self.assertNotIn('nba/conferences/', b)
+
     def test_advanced_shows_live_only(self):
         doc = {'pages': {}, 'advanced': {'nhl': [{'title': 'A', 'text': 'B', 'live': True}, {'title': 'C', 'text': 'D'}],
                                          'nba': [{'title': 'E', 'text': 'F'}]}}
