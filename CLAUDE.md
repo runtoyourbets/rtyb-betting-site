@@ -75,6 +75,10 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   (phones: a sheet): open, now, the move, "Moves like this" from data_feed/linecheck_records.json
   (30+ bets, units hidden for guests). Glossary: Line Check (term:line-check). Next: Picks unit sizes,
   Matchups / Odds arrows, then Edge Plays after the 3-season backtest.
+- The Big Numbers keep up with the clock (Chris, Dec 10; bignums.ALTS / live_attr, front.BN_PICK_JS rtybBnLive):
+  each market's card carries its game's start and the next 4 games in line (hidden); on load and every minute the
+  page shows each market's first game still to start, so a card never waits for a rebuild. A segment or sport with
+  none left loses its pill (the next opens); every game underway: the section hides. Home, hubs and Odds pages.
 - Line Check: Top Moves (Chris, Dec 10, evening; scripts/topmoves_client.js in assets/access.js, bignums.top_moves /
   odds_chips, template.html .tm-* / .ot-chip): its own section. Odds pages: two chips on top (The Big Numbers ↓,
   Line Check: Top Moves N ↓; soft gold, Chris Dec 10: --chip-gold-bg / -line / -text, the count in a gold badge), then the odds table, then The Big Numbers and

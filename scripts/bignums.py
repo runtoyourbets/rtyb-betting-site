@@ -175,6 +175,9 @@ def segments_of(sport):
     return [(s['key'], s['tag'], s['label']) for s in sport.segments] + [('game', 'Game', 'Game')]
 
 
+ALTS = 4   # runners-up kept per market (BN_PICK_JS rtybBnLive)
+
+
 def rows_for(sport, k, games):
     """[{key, label, long, game, day, top, sub, book, fav}] for one segment,
     in the sport's row order; a market no game has is left out."""
@@ -187,6 +190,7 @@ def rows_for(sport, k, games):
     out = []
     for m, label, long in rows_def:
         best = None
+        cands = []   # every game's row for this market, ranked (the page skips the ones that have started)
         for d, g in games:
             og = sport.odds_game(d, g)
             if k == 'game':   # the full game: the Odds day file's `full` block
@@ -230,12 +234,16 @@ def rows_for(sport, k, games):
                 score = (x[1], start) if nhl else (-x[0], -x[2], start)
                 row = {'top': 'o' + front.line_txt(x[0]), 'sub': front.price_txt(x[2]), 'book': x[3], 'fav': None,
                        'px': prices_at(books_of(sport, og, k, 'total'), 'over', x[0], lambda r, s: r.get('line'))}
+            cands.append((score, dict(row, game=g, day=d)))
             if best is None or score < best[0]:
                 best = (score, dict(row, game=g, day=d))
         if best:
             if m == 'ats' and sport.key in ('mlb', 'ncaabase'):   # MLB's spread is the Run Line
                 label = 'Run Line'
-            out.append(dict(best[1], key=m, label=label, long=long))
+            # the next ones in line (Chris, Dec 10): when a game starts before the next rebuild, the
+            # page shows the next game still to start (BN_PICK_JS rtybBnLive) instead of a game underway
+            alts = [dict(c[1], key=m, label=label, long=long) for c in sorted(cands, key=lambda c: c[0])[:1 + ALTS]]
+            out.append(dict(best[1], key=m, label=label, long=long, alts=alts[1:]))
     return out
 
 
@@ -298,18 +306,24 @@ def odds_html(sport, r, root):
             f'<span class="bn-cell">{front.cell(r["top"], r["sub"])}</span></span>')
 
 
-def row_html(sport, r, k, today, root, odds_page=False):
+def live_attr(r, alt=False):
+    """data-bn-key (the market) and data-st (the start): rtybBnLive shows each market's first
+    game still to start; a runner-up starts hidden."""
+    return f' data-bn-key="{esc(r["key"])}" data-st="{esc(r["game"].get("start") or "")}"' + (' hidden' if alt else '')
+
+
+def row_html(sport, r, k, today, root, odds_page=False, alt=False):
     """A phone row: the yellow market label and time, both teams (the
     favorite bold); the book's logo and the odds cell on the right."""
-    return (f'<div class="bn-row"><span class="bn-left">'
+    return (f'<div class="bn-row"{live_attr(r, alt)}><span class="bn-left">'
             f'<span class="bn-label">{esc(r["label"])} &middot; {esc(when(sport, r["game"], today, odds_page))}</span>{teams_html(sport, r, root)}</span>'
             f'{odds_html(sport, r, root)}</div>')
 
 
-def card_html(sport, r, k, today, root, odds_page=False):
+def card_html(sport, r, k, today, root, odds_page=False, alt=False):
     """A desktop card (Odds pages, home, hubs): the long label, large logos, the book
     and the odds cell, the time."""
-    return (f'<div class="st-card bn-dcard"><span class="bn-label">{esc(r["long"])}</span>'
+    return (f'<div class="st-card bn-dcard"{live_attr(r, alt)}><span class="bn-label">{esc(r["long"])}</span>'
             f'{teams_html(sport, r, root, big=True)}{odds_html(sport, r, root)}'
             f'<span class="bn-time">{esc(when(sport, r["game"], today, odds_page))}</span></div>')
 
@@ -317,7 +331,7 @@ def card_html(sport, r, k, today, root, odds_page=False):
 def books_attr(sport, segs, root):
     """data-bn-books: {book: [logo html, on by default]} for the cells' books."""
     cfg = books_cfg.settings()
-    ids = sorted({b for x in segs for r in x[3] for b in (r.get('px') or {})})
+    ids = sorted({b for x in segs for r in x[3] for y in [r] + r.get('alts', []) for b in (y.get('px') or {})})
     data = {b: [front.book_html(sport, b, root), cfg.row(b)['group'] == 'Sportsbook'] for b in ids}
     return f" data-bn-books='{esc(json.dumps(data, separators=(',', ':')))}'"
 
@@ -330,10 +344,11 @@ def seg_panes(sport, games, today, root, odds_page=False, on_odds=False):
         return '', []
     panes = ''
     for i, (k, tag, label, rows) in enumerate(segs):
-        inner = ''.join(row_html(sport, r, k, today, root, on_odds) for r in rows)
+        def each(fn):   # each market's pick, then its runners-up (hidden until the pick starts)
+            return ''.join(fn(sport, x, k, today, root, on_odds, alt=j > 0) for r in rows for j, x in enumerate([r] + r.get('alts', [])))
+        inner = each(row_html)
         if odds_page:
-            inner = (f'<div class="bn-rows">{inner}</div>'
-                     f'<div class="bn-dcards">{"".join(card_html(sport, r, k, today, root, on_odds) for r in rows)}</div>')
+            inner = f'<div class="bn-rows">{inner}</div><div class="bn-dcards">{each(card_html)}</div>'
         panes += f'<div data-pane="{k}"{"" if i == 0 else " hidden"}>{inner}</div>'
     toggle = front.pills(f'{sport.label} segment', [(k, front.seg_name(sport, k)) for k, _, _, _ in segs], segs[0][0]) if len(segs) > 1 else ''
     return toggle + panes, segs

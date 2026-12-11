@@ -2206,6 +2206,38 @@ window.rtybBnPick = function(mb) {
   });
 };
 window.rtybBnPick();
+// a market's game that has started gives way to the next one still to start (Chris, Dec 10):
+// each market's cards carry data-bn-key + data-st, in rank order; none left, the market's card goes
+window.rtybBnLive = function() {
+  var now = Date.now();
+  document.querySelectorAll('.bn-rows, .bn-dcards, .bn-body [data-pane]').forEach(function(box) {
+    var seen = {};
+    [].forEach.call(box.children, function(el) {
+      var k = el.getAttribute('data-bn-key'); if (!k) return;
+      var st = Date.parse(el.getAttribute('data-st') || '');
+      var up = !st || st > now;
+      el.hidden = !(up && !seen[k]);
+      if (up) seen[k] = true;
+    });
+  });
+  // a segment or sport with nothing left: its pill goes (the next one opens); nothing anywhere: the section goes
+  document.querySelectorAll('[data-pills]').forEach(function(g) {
+    var panes = [].filter.call(g.parentNode.children, function(el) { return el.hasAttribute('data-pane') && el.querySelector('[data-bn-key]'); });
+    if (!panes.length) return;
+    var live = panes.filter(function(el) { return el.querySelector('[data-bn-key]:not([hidden])'); });
+    panes.forEach(function(el) {
+      var btn = g.querySelector('[data-pick="' + el.getAttribute('data-pane') + '"]');
+      if (btn) btn.hidden = live.indexOf(el) === -1;
+    });
+    var cur = g.querySelector('[aria-pressed="true"]');
+    if (cur && cur.hidden && live.length) { var nx = g.querySelector('[data-pick="' + live[0].getAttribute('data-pane') + '"]'); if (nx) nx.click(); }
+  });
+  document.querySelectorAll('section.bn').forEach(function(sec) {
+    if (sec.querySelector('[data-bn-key]')) sec.hidden = !sec.querySelector('[data-bn-key]:not([hidden])');
+  });
+};
+window.rtybBnLive();
+setInterval(window.rtybBnLive, 60000);
 </script>'''
 
 FRONT_JS = '''

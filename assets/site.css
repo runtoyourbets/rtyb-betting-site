@@ -3240,6 +3240,9 @@
   .bn .fr-pills { margin-bottom: 12px; }
   .bn-card .st-head .sport-icon { width: 16px; height: 16px; }
   .bn-body .fr-pills { margin: 0 0 4px; }
+  .bn-row[hidden], .bn-dcard[hidden] { display: none; }   /* a market's runner-up or a game underway (rtybBnLive) */
+  section.bn[hidden], [data-pills] [data-pick][hidden] { display: none; }   /* every game underway; a sport or segment with none left */
+  .fv-bn:has(> section[hidden]) { display: none; }
   .bn-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--border-soft); color: inherit; text-decoration: none; }
   .bn-body [data-pane] > .bn-row:first-child, .bn-rows > .bn-row:first-child { border-top: 0; }
   .bn-left { display: grid; gap: 6px; min-width: 0; }
