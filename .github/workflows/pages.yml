@@ -1,7 +1,8 @@
 # Publish the site to GitHub Pages (Dec 11). Replaces GitHub's built-in "pages build and deployment",
 # whose deploy step gives up after a fixed 10 minutes: about a third of the runs on Dec 11 timed out
 # while GitHub was "syncing files" (the site is ~345 MB zipped), so those updates never went live.
-# Same Jekyll build and _config.yml excludes; the deploy waits up to 30 minutes instead of 10.
+# Same Jekyll build and _config.yml excludes. deploy-pages caps its wait at 10 minutes (a longer timeout
+# is cut to 600000), so a deploy that times out tries once more with the same files.
 # Needs Settings > Pages > Source: "GitHub Actions".
 #
 # Pushes made with the workflows' own token (refresh, drafts, odds backfill, Telegram, seasons) don't
@@ -47,10 +48,17 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.retry.outputs.page_url }}
     steps:
-      - name: Deploy (waits up to 30 minutes while GitHub syncs the files)
+      - name: Deploy (waits up to 10 minutes while GitHub syncs the files)
         id: deployment
+        continue-on-error: true
         uses: actions/deploy-pages@v4
         with:
-          timeout: 1800000
+          timeout: 600000
+      - name: Deploy again if the first try timed out
+        id: retry
+        if: steps.deployment.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+        with:
+          timeout: 600000
