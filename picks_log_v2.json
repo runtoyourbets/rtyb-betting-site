@@ -11638,6 +11638,12 @@
    "agree": 4,
    "align": "Mixed",
    "away": "southern-miss-golden-eagles",
+   "close": {
+    "line": 69.5,
+    "price": -115
+   },
+   "clv": 0.0111,
+   "clv_line": -4.0,
    "date": "2026-12-10",
    "evidence": [
     "E1",
@@ -11684,6 +11690,12 @@
    "agree": 5,
    "align": "Mixed",
    "away": "southern-miss-golden-eagles",
+   "close": {
+    "line": 149.5,
+    "price": -105
+   },
+   "clv": -0.0116,
+   "clv_line": -3.0,
    "date": "2026-12-10",
    "evidence": [
     "E1",
