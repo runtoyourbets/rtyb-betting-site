@@ -2570,6 +2570,7 @@ def sections(S, now_utc, root='', hub=False, learn=''):
     ybtop = not hub and bool(hero) and not p
     return (f'<div class="fv fv-v2{"" if hub else " fv-home"}{" fv-ybtop" if ybtop else ""}">' + ('' if hub else box('fv-slogan', slogan(S))) + box('fv-hero', hero) + box('fv-yb', best)
             + box('fv-slate', slate(S, now_utc, root, hub)) + box('fv-bn', bignums.section(S, now_utc, root, hub))
+            + box('fv-tm', bignums.top_moves(list(S.values()), root, link=True))   # Line Check: Top Moves (Chris, Dec 10)
             + box('fv-pair', pair)
             + box('fv-trends', hottest_trends(S, now_utc, root, hub, early=bool(st) and st['key'] == 'early'))
             + box('fv-picks', picks_row(S, now_utc, root, hub))   # Today's Picks (Chris, Dec 2)

@@ -306,23 +306,10 @@ def row_html(sport, r, k, today, root, odds_page=False):
             f'{odds_html(sport, r, root)}</div>')
 
 
-# the Odds page's small cards beside Top Moves (Chris, Dec 10): short labels
-SHORT = {'Largest Spread': 'Largest ATS', 'Heaviest Favorite': 'Heaviest Fav', 'Highest Total': 'Highest O/U',
-         'Highest Team Total': 'Highest TT', 'Heaviest Over 1.5': 'Heaviest O1.5', 'Heaviest 3-Way Favorite': 'Heaviest 3-Way',
-         'Shortest Tie Price': 'Shortest Tie', 'Heaviest TT Over 0.5': 'Heaviest TT O0.5'}
-
-
-def short_label(sport, r):
-    if r.get('key') == 'ats' and sport.key in ('mlb', 'ncaabase'):
-        return 'Largest RL'
-    return SHORT.get(r['long'], r['long'])
-
-
 def card_html(sport, r, k, today, root, odds_page=False):
     """A desktop card (Odds pages, home, hubs): the long label, large logos, the book
-    and the odds cell, the time. The Odds page (odds_page): the short label."""
-    lab = short_label(sport, r) if odds_page else r["long"]
-    return (f'<div class="st-card bn-dcard"><span class="bn-label">{esc(lab)}</span>'
+    and the odds cell, the time."""
+    return (f'<div class="st-card bn-dcard"><span class="bn-label">{esc(r["long"])}</span>'
             f'{teams_html(sport, r, root, big=True)}{odds_html(sport, r, root)}'
             f'<span class="bn-time">{esc(when(sport, r["game"], today, odds_page))}</span></div>')
 
@@ -347,9 +334,6 @@ def seg_panes(sport, games, today, root, odds_page=False, on_odds=False):
         if odds_page:
             inner = (f'<div class="bn-rows">{inner}</div>'
                      f'<div class="bn-dcards">{"".join(card_html(sport, r, k, today, root, on_odds) for r in rows)}</div>')
-            if on_odds:   # Line Check: Top Moves beside the Big Numbers, one pill for both (Chris, Dec 10; sport.js topMoves)
-                inner = (f'<div class="tm-split"><div class="tm-bn"><p class="tm-h" aria-hidden="true">The Big Numbers</p>{inner}</div>'
-                         f'<div class="tm-col" data-tm-seg="{k}" hidden></div></div>')
         panes += f'<div data-pane="{k}"{"" if i == 0 else " hidden"}>{inner}</div>'
     toggle = front.pills(f'{sport.label} segment', [(k, front.seg_name(sport, k)) for k, _, _, _ in segs], segs[0][0]) if len(segs) > 1 else ''
     return toggle + panes, segs
@@ -427,3 +411,26 @@ document.querySelectorAll('#big-numbers [data-pills]').forEach(function(g) {
   });
 });
 </script>''' + front.BN_PICK_JS
+
+
+def top_moves(sps, root, link=False, title='Line Check: Top Moves'):
+    """Line Check: Top Moves (Chris, Dec 10): an empty section scripts/topmoves_client.js
+    (assets/access.js) fills from each sport's linecheck.json and shows once it has a move.
+    sps: the sports (Home: every one with games, with sport pills; a hub or Odds page: its own).
+    link: an "All {sport} moves" link to the Odds page's #top-moves (Home, hubs)."""
+    if not sps:
+        return ''
+    data = json.dumps([[sp['slug'] if isinstance(sp, dict) else sp.sp['slug'], sp['label'] if isinstance(sp, dict) else sp.label] for sp in sps])
+    ic = ('<svg class="tm-ic" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" '
+          'stroke-linecap="round" stroke-linejoin="round"><path d="M7 17V7M4 10l3-3 3 3"/><path d="M17 7v10M14 14l3 3 3-3"/></svg>')
+    return (f'<section class="fr-sec tm-sec" id="top-moves" data-top-moves data-tm-sports=\'{esc(data)}\'{" data-tm-link" if link else ""} hidden>'
+            f'<div class="fr-head"><h2>{ic}{esc(title)}</h2></div><div class="tm-body"></div></section>')
+
+
+def odds_chips(has_bn=True):
+    """The top of every Odds page (Chris, Dec 10): two chips that jump to The Big Numbers and
+    Line Check: Top Moves, both under the odds table now. Top Moves' chip shows once it has a move."""
+    return ('<nav class="ot-chips" aria-label="On this page">'
+            + ('<a class="ot-chip" href="#big-numbers" data-bn-chip>The Big Numbers <span aria-hidden="true">&darr;</span></a>' if has_bn else '') +
+            '<a class="ot-chip" href="#top-moves" data-tm-chip hidden>Line Check: Top Moves <span class="ot-n" data-tm-count></span> '
+            '<span aria-hidden="true">&darr;</span></a></nav>')

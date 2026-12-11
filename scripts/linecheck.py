@@ -197,7 +197,17 @@ def sport_file(sp, now_utc, recs, root=ROOT):
                 games[str(g['id'])] = {'a': codes.get(g['away']) or g['away'].upper()[:4], 'h': codes.get(g['home']) or g['home'].upper()[:4],
                                        'as': g['away'], 'hs': g['home'], 'st': g.get('start'), 'day': d, 'nb': g.get('nb'),
                                        'm': mv}   # as / hs / st / day / nb: Top Moves (Chris, Dec 10; sport.js topMoves)
-    return {'generated': now_utc.strftime('%Y-%m-%dT%H:%MZ'), 'sport': sp['key'], 'games': games}
+    # Top Moves (Chris, Dec 10; scripts/topmoves_client.js) draws logos on Home and the hubs
+    # without the sport's data file: each team's logo kind (svg: NHL; d: light + dark png;
+    # l: one png; none: a badge in its color)
+    teams, other = doc.get('teams') or {}, doc.get('otherLogos') or {}
+    logos = {}
+    for g in games.values():
+        for slug in (g['as'], g['hs']):
+            t = teams.get(slug) or {}
+            kind = 'svg' if t.get('svg') else (t.get('logo') or other.get(slug) or '')
+            logos[slug] = [kind, t.get('color') or '']
+    return {'generated': now_utc.strftime('%Y-%m-%dT%H:%MZ'), 'sport': sp['key'], 'slug': sp['slug'], 'games': games, 'logos': logos}
 
 
 def write_all(now_utc=None, root=ROOT):

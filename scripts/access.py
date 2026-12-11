@@ -15,6 +15,7 @@ SOURCE = os.path.join(ROOT, 'scripts', 'access_client.js')
 LINECHECK = os.path.join(ROOT, 'scripts', 'linecheck_client.js')   # the Line Check badge (scripts/linecheck.py), on every page
 LISTVIEW = os.path.join(ROOT, 'scripts', 'listview_client.js')   # Cards | List (Chris, Dec 9), on every page
 RTYB101 = os.path.join(ROOT, 'scripts', 'rtyb101_client.js')   # RTYB 101 (Chris, Dec 10), the learning pill
+TOPMOVES = os.path.join(ROOT, 'scripts', 'topmoves_client.js')   # Line Check: Top Moves (Chris, Dec 10): Odds, Home, hubs
 
 
 def config():
@@ -26,7 +27,7 @@ def script():
     """assets/access.js: the helper with the config in it."""
     with open(SOURCE, encoding='utf-8') as f:
         src = f.read()
-    for extra in (LINECHECK, LISTVIEW, RTYB101):
+    for extra in (LINECHECK, LISTVIEW, RTYB101, TOPMOVES):
         with open(extra, encoding='utf-8') as f:
             src += '\n' + f.read()
     return src.replace('__ACCESS_CONFIG__', json.dumps(config(), ensure_ascii=False, separators=(',', ':')))

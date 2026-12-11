@@ -1022,9 +1022,13 @@ def sport_app_body(sp, section):
     """A section page's body: the app assets/sport.js draws into, then the
     How to read box where the page type has one. The Odds page opens with
     The Big Numbers (scripts/bignums.py), under the H1."""
-    top = bignums.odds_top(sp, datetime.now(timezone.utc), '__ROOT__/') if section == 'odds' else ''
-    return (top + (bignums.ODDS_JS if top else '') + (trends_tabs_html(sp, 'trends') if section == 'trends' else '') + f'<div id="sportApp" data-section="{section}"><div class="no-games-note">Loading&hellip;</div>'
-            f'<noscript>This page needs JavaScript.</noscript></div>' + how_to_read_html(sp, section)
+    # the Odds page (Chris, Dec 10): two chips on top, the odds table, then The Big Numbers and
+    # Line Check: Top Moves stacked under it
+    bn = bignums.odds_top(sp, datetime.now(timezone.utc), '__ROOT__/') if section == 'odds' else ''
+    chips = bignums.odds_chips(bool(bn)) if section == 'odds' else ''
+    under = (bn + (bignums.ODDS_JS if bn else '') + bignums.top_moves([sp], '__ROOT__/')) if section == 'odds' else ''
+    return (chips + (trends_tabs_html(sp, 'trends') if section == 'trends' else '') + f'<div id="sportApp" data-section="{section}"><div class="no-games-note">Loading&hellip;</div>'
+            f'<noscript>This page needs JavaScript.</noscript></div>' + under + how_to_read_html(sp, section)
             + (front.running_tab() if section == 'trends' else ''))   # the Get the Tab lock's signup box
 
 

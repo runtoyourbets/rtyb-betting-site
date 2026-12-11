@@ -5036,93 +5036,6 @@
     }).join('') + '</div>';
   }
 
-  // ---------------------------------------------------- Line Check: Top Moves
-  // (Chris, Dec 10) Beside the Big Numbers on every Odds page, the same pill for both: the biggest
-  // line moves since the open, one per game, games still to start only (a game drops off at its
-  // start, the next slides up), today's games, then the next day's once today's have all started
-  // (football: the week's). Ranked by size: spreads and totals by points moved, moneylines and
-  // price-only moves by no-vig chance (2% = half a point), the earlier start on a tie. 10 at most,
-  // 4 at a time on a computer, 2 on phones; no move, no card; none at all, no Top Moves.
-  var TM_SEG = { '1q': '1Q', '1h': '1H', '2h': '2H', '1p': '1P', '1i': '1ST INN', 'f5': 'F5', 'game': 'GAME' };
-  function tmLine(x) { return x === 0 ? 'PK' : signedLine(x); }
-  function tmMoves(L, seg) {
-    var now = Date.now(), out = [];
-    Object.keys((L && L.games) || {}).forEach(function(id) {
-      var g = L.games[id], ms = (g.m || {})[seg];
-      if (!ms || (g.st && Date.parse(g.st) <= now) || !enoughBooks(g.nb == null ? 99 : g.nb)) return;
-      var best = null;
-      ['ats', 'ml', 'total'].forEach(function(m) {
-        var x = ms[m];
-        if (!x || !x.d) return;
-        var size = x.kind === 'line' ? x.pts * 2 : (x.pct || 0) / 2;
-        if (!best || size > best.size) best = { size: size, m: m, x: x };
-      });
-      if (best) out.push({ id: id, g: g, size: best.size, m: best.m, x: best.x });
-    });
-    if (!out.length) return out;
-    if (D.sport !== 'nfl' && D.sport !== 'ncaaf') {   // the board's day: the soonest day with a move to come
-      var first = out.map(function(r) { return r.g.day || ''; }).sort()[0];
-      out = out.filter(function(r) { return (r.g.day || '') === first; });
-    }
-    out.sort(function(a, b) { return b.size - a.size || ((a.g.st || '') < (b.g.st || '') ? -1 : 1); });
-    return out.slice(0, 10);
-  }
-  function tmCard(r, seg) {
-    var g = r.g, x = r.x, m = r.m, word = m === 'ml' ? 'ML' : m === 'total' ? 'O/U' : (D.sport === 'nhl' ? 'PL' : (D.sport === 'mlb' || D.sport === 'ncaabase') ? 'RL' : 'ATS');
-    var who, from, to, tone = '', tip, up = x.d > 0;
-    if (m === 'total') {
-      who = '<span class="tm-who">' + esc(g.a) + ' / ' + esc(g.h) + '</span>';
-      from = x.kind === 'line' ? String(x.o[0]) : x.o[0] + ' ' + priceTxt(x.o[up ? 1 : 2]);
-      to = x.kind === 'line' ? String(x.n[0]) : x.n[0] + ' ' + priceTxt(x.n[up ? 1 : 2]);
-      tone = up ? ' tm-over' : ' tm-under';
-      tip = 'Moved to the ' + (up ? 'Over' : 'Under') + ' since the open';
-    } else {
-      var home = x.d > 0, slug = home ? g.hs : g.as, code = home ? g.h : g.a;
-      who = '<span class="tm-who">' + badge(slug, 18) + '<span>' + esc(code) + '</span></span>';
-      if (m === 'ml') { from = priceTxt(x.o[home ? 1 : 0]); to = priceTxt(x.n[home ? 1 : 0]); }
-      else {
-        var s = home ? 1 : -1;
-        from = tmLine(s * x.o[0]); to = tmLine(s * x.n[0]);
-        if (x.kind !== 'line') { from += ' ' + priceTxt(x.o[1]); to += ' ' + priceTxt(x.n[1]); }
-      }
-      tip = 'Moved toward ' + code + ' since the open';
-    }
-    var arrow = '<svg class="tm-ar' + tone + '" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">' +
-      (up ? '<path d="M12 19V5M6 11l6-6 6 6"/>' : '<path d="M12 5v14M6 13l6 6 6-6"/>') + '</svg>';
-    if (m !== 'total') arrow = '';   // a side's move: the line itself says it
-    return '<div class="st-card tm-card" title="' + esc(tip) + '" aria-label="' + esc(tip) + '" role="group"><span class="bn-label">' + (TM_SEG[seg] || esc(seg.toUpperCase())) + ' ' + word + '</span>' + who +
-      '<span class="tm-mv"><span class="tm-from">' + esc(from) + '</span><span class="tm-to" aria-label="now">&rarr; ' + esc(to) + '</span>' + arrow + '</span>' +
-      '</div>';
-  }
-  function topMoves(bn) {
-    if (bn.getAttribute('data-tm')) return;
-    bn.setAttribute('data-tm', '1');
-    fetch(ROOT + SPORT_SLUG + '/linecheck.json', { cache: 'no-cache' }).then(function(r) { return r.ok ? r.json() : null; }).then(function(L) {
-      if (!L) return;
-      bn.querySelectorAll('.tm-col[data-tm-seg]').forEach(function(col) {
-        var seg = col.getAttribute('data-tm-seg'), list = tmMoves(L, seg);
-        if (!list.length) return;
-        var page = 0;
-        function per() { return window.matchMedia('(min-width: 900px)').matches ? 4 : 2; }
-        function draw() {
-          var n = per(), pages = Math.ceil(list.length / n);
-          if (page >= pages) page = pages - 1;
-          var a = page * n, b = Math.min(list.length, a + n);
-          var pager = list.length > n ? '<span class="tm-pg"><span class="tm-count">' + (a + 1) + '-' + b + ' of ' + list.length + '</span>' +
-            '<button type="button" class="tm-btn" data-tm-go="-1" aria-label="Previous moves"' + (page ? '' : ' disabled') + '>&lsaquo;</button>' +
-            '<button type="button" class="tm-btn" data-tm-go="1" aria-label="Next moves"' + (page < pages - 1 ? '' : ' disabled') + '>&rsaquo;</button></span>' : '';
-          col.innerHTML = '<div class="tm-head"><svg class="tm-ic" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17V7M4 10l3-3 3 3"/><path d="M17 7v10M14 14l3 3 3-3"/></svg>' +
-            '<h3 class="tm-title">Line Check: Top Moves</h3>' + pager + '</div>' +
-            '<div class="tm-cards">' + list.slice(a, b).map(function(r) { return tmCard(r, seg); }).join('') + '</div>';
-        }
-        col.onclick = function(e) { var b = e.target.closest('[data-tm-go]'); if (b && !b.disabled) { page += +b.getAttribute('data-tm-go'); draw(); } };
-        draw();
-        col.hidden = false;
-        col.parentNode.classList.add('tm-on');
-        window.matchMedia('(min-width: 900px)').addEventListener('change', draw);
-      });
-    }).catch(function() {});
-  }
   function renderOdds(one) {
     var box = one ? one.box : app;
     fetch(dataUrl(SPORT_SLUG + '/odds.json')).then(function(r) { return r.ok ? r.json() : null; }).then(function(O) {
@@ -5354,7 +5267,6 @@
         if (!one && guestPastLocked(cur, weeks)) lockPast(box, 'past-odds');
         var bn = !one && document.getElementById('big-numbers');
         if (bn) bn.hidden = (bn.getAttribute('data-bn-day') || '') !== (weeks ? cur : first || cur);
-        if (bn && D) topMoves(bn);
         var mbb = box.querySelector('#mbBtn');
         if (mbb) mbb.onclick = function() { openBooks(picker, sources, function() { show(); if (one && one.onBooks) one.onBooks(); if (window.rtybBnPick) window.rtybBnPick(MB); }); };
         if (one) {
