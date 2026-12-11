@@ -9422,13 +9422,14 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-11T01:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Rider",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.9524
   },
   "ncaab|401920870|game|ml|away": {
    "against": 0,
@@ -9846,12 +9847,13 @@
    "sel": "home",
    "sport": "ncaab",
    "start": "2026-12-11T01:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.8333
   },
   "ncaab|401921100|game|ats|home": {
    "against": 0,
@@ -9898,12 +9900,13 @@
    "sel": "home",
    "sport": "ncaab",
    "start": "2026-12-11T01:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.9259
   },
   "ncaab|401921100|game|total|hi": {
    "against": 0,
@@ -9952,12 +9955,13 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-11T01:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Rider"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.9091
   },
   "ncaab|401921135|1h|total|lo": {
    "against": 0,
@@ -22808,14 +22812,15 @@
    "sel": "hi",
    "sport": "nhl",
    "start": "2026-12-11T00:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Rider",
     "Hot",
     "Fresh"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.8
   },
   "nhl|2026020503|1p|ml3|tie": {
    "against": 0,
@@ -22859,12 +22864,13 @@
    "sel": "tie",
    "sport": "nhl",
    "start": "2026-12-11T00:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Plus",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 1.8
   },
   "nhl|2026020503|1p|total|hi": {
    "against": 0,
@@ -22917,7 +22923,7 @@
    "sel": "hi",
    "sport": "nhl",
    "start": "2026-12-11T00:00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Over",
     "Rider",
@@ -22925,7 +22931,8 @@
     "Home Cooking",
     "Road Weary"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "nhl|2026020504|game|ats|away": {
    "against": 0,
@@ -22970,13 +22977,14 @@
    "sel": "away",
    "sport": "nhl",
    "start": "2026-12-11T00:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Plus",
     "Hot",
     "Due"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.5714
   },
   "nhl|2026020506|game|ml|home": {
    "against": 1,
