@@ -2484,6 +2484,8 @@ __THEME_HEAD__
   .hn-link:hover, .hn-link[aria-current] { color: var(--text); }
   /* Dec 4: LOG IN + JOIN FREE need room on small laptops: tighter links from 1024 to 1279 */
   @media (min-width: 1024px) and (max-width: 1279px) { .hn-link { padding: 0 8px; } .hn-inner { gap: 8px; padding: 0 14px; } .hn-signin { padding: 0 12px; } .hn-login { padding: 0 4px; } }
+  /* 1024-1139: the full menu fits only with tighter links (Chris, Dec 10: the Sign in button ran past the edge at 1024-1080) */
+  @media (min-width: 1024px) and (max-width: 1139px) { .hn-link { padding: 0 5px; } .hn-inner { gap: 6px; padding: 0 10px; } .hn-signin { padding: 0 10px; } }
   /* Chris, Dec 3: option A, the current page in purple with a purple bar */
   .hn-link[aria-current] { color: var(--accent-purple-text); border-bottom-color: var(--accent); }
   .hn-link.hn-gold { color: var(--gold); }

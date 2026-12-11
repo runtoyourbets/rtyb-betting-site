@@ -207,10 +207,25 @@ PAGE_JS = '''
 </script>'''
 
 
+_CSS_VERSION = []
+
+
+def css_version():
+    """A short hash of the stylesheet (template.html's <style>, written out as assets/site.css):
+    every page links site.css?v=..., so a deploy never leaves a browser on a cached old stylesheet
+    (Chris, Dec 10: Home kept the broken grid after the fix was live). It changes only when the CSS does."""
+    if not _CSS_VERSION:
+        import hashlib
+        with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'template.html'), encoding='utf-8') as f:
+            m = re.search(r'<style>\n(.*?)\n</style>', f.read(), re.S)
+        _CSS_VERSION.append(hashlib.sha1(m.group(1).encode('utf-8')).hexdigest()[:10])
+    return _CSS_VERSION[0]
+
+
 def page(title, desc, body, status, depth='', noindex=False, is_home=False, current=None):
     """noindex: reachable by URL but kept out of search (Picks, unwritten guides).
     The footer follows sports.FOOTER (the home page passes is_home)."""
-    css = f'<link rel="stylesheet" href="{depth}assets/site.css">'
+    css = f'<link rel="stylesheet" href="{depth}assets/site.css?v={css_version()}">'
     robots = '<meta name="robots" content="noindex">' if noindex else ''
     footer = nav.footer() if sports.footer_on(is_home) else ''   # scripts/nav.py: one footer on every page
     return (f'<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8">{nav.THEME_HEAD}'

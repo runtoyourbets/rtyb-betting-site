@@ -514,7 +514,7 @@ def lighten(html, page_dir):
     for SHELL_JS. page_dir is the page's folder relative to the site root."""
     prefix = '../' * len([p for p in page_dir.split('/') if p])
     html = html.replace('<div class="no-games-note" id="rtybLoadNote">Loading data&hellip;</div>', '', 1)
-    html = STYLE_RE.sub(lambda m: f'<link rel="stylesheet" href="{prefix}assets/site.css">', html, count=1)
+    html = STYLE_RE.sub(lambda m: f'<link rel="stylesheet" href="{prefix}assets/site.css?v={home.css_version()}">', html, count=1)
     shell = SHELL_JS.replace('__SPORT_SLUGS_JSON__', json.dumps([sp['slug'] for sp in sports.SPORTS]))
     if 'id="sportApp"' in html:
         # the sport's Situational Results registry (assets/splits/), if it has one
