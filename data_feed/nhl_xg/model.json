@@ -1,0 +1,39 @@
+{
+ "features": "dist, log dist, angle, angle^2/100, rebound, rush, moved/10, PP, SH, empty net, OT, dist*rebound, angle*rebound/10, shot types snap, slap, backhand, tip-in, deflected, wrap-around, poke, bat, between-legs, cradle",
+ "coef": [
+  -0.02467,
+  -0.7527,
+  -0.00207,
+  -0.02266,
+  -0.55253,
+  -0.22177,
+  -0.03927,
+  0.2452,
+  0.30899,
+  4.88324,
+  0.41897,
+  0.00161,
+  0.09712,
+  0.34681,
+  0.3421,
+  -0.45629,
+  -0.88333,
+  -0.63969,
+  -0.92269,
+  -0.50313,
+  -0.35222,
+  -0.30892,
+  0.03371
+ ],
+ "intercept": 0.85376,
+ "check": {
+  "season": "20252026",
+  "shots": 112091,
+  "goals": 8086,
+  "xg": 8610.0,
+  "log_loss": 0.2297,
+  "base_log_loss": 0.2592,
+  "auc": 0.7554
+ },
+ "high_danger": 0.15
+}
