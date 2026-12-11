@@ -4505,7 +4505,7 @@
   // Goalie Trends / Pitcher Trends (Chris, Dec 10): NHL and MLB only, between Team and League
   // Trends. Each starter on the slate: his trend (5+ starts, 70%+ in one market; Chris: 5 for goalies,
   // 3 for pitchers) and his streak (3+ straight starts), the strongest of each, in his team's
-  // mask (NHL) or cap (MLB) instead of the logo. Today: confirmed starters only (NHL: the league's
+  // color on a goalie stick (NHL) or a baseball (MLB) instead of the logo. Today: confirmed starters only (NHL: the league's
   // game sheet; MLB: the probables); a past day: who started, and whether it hit.
   var GT_RATE = 0.7, GT_EDGE = 0.12;   // 70%+ and 12+ points over the league's rate in that market (Chris, Dec 10: tight)
   function gtOn() { return hasStarters(); }
@@ -4592,11 +4592,16 @@
   // a generic goalie mask (NHL) or ball cap (MLB) in the team's color, the code under it
   function gtArt(slug) {
     var c = '#' + String((team(slug) || {}).color || '6b7280').replace('#', '');
+    // NHL: a goalie stick, the paddle and blade in the team's color, white tape (Chris, Dec 10: A);
+    // MLB: a baseball with the team's color in the stitches (A). Gear colors: --gear-* tokens
     var svg = D.sportType === 'baseball'
-      ? '<svg class="gt-art" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><path d="M8 30c0-11 7-19 16-19s16 8 16 19z" fill="' + c + '"/><path d="M6 30h38c2 0 2 4 0 4H10c-3 0-5-4-4-4z" fill="' + c + '" opacity=".75"/><circle cx="24" cy="11" r="2" fill="' + c + '"/><path d="M24 12v18" stroke="currentColor" stroke-opacity=".25" stroke-width="1.2"/></svg>'
-      : '<svg class="gt-art" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><path d="M24 4c-10 0-16 7-16 17 0 9 4 16 9 20 2 2 4 3 7 3s5-1 7-3c5-4 9-11 9-20 0-10-6-17-16-17z" fill="' + c + '"/>' +
-        '<path d="M15 22h18M15 27h18M16 32h16M19 21v16M24 21v18M29 21v16" stroke="currentColor" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round" fill="none"/>' +
-        '<path d="M14 20c0-6 4-10 10-10s10 4 10 10" stroke="currentColor" stroke-opacity=".3" stroke-width="1.4" fill="none"/></svg>';
+      ? '<svg class="gt-art" viewBox="0 0 48 56" width="44" height="52" aria-hidden="true"><circle cx="24" cy="28" r="18" fill="var(--gear-ball)" stroke="var(--gear-line)" stroke-width="1.4"/>' +
+        '<path d="M12 15c5 4 7 8 7 13s-2 9-7 13M36 15c-5 4-7 8-7 13s2 9 7 13" stroke="' + c + '" stroke-width="2" fill="none"/>' +
+        '<g stroke="' + c + '" stroke-width="1.6" stroke-linecap="round"><path d="M13 19l3-1M15 23l3-.5M16 28h3M15 33l3 .5M13 37l3 1M35 19l-3-1M33 23l-3-.5M32 28h-3M33 33l-3 .5M35 37l-3 1"/></g></svg>'
+      : '<svg class="gt-art" viewBox="0 0 48 56" width="44" height="52" aria-hidden="true"><path d="M31 3l5 2-9 27-5-2z" fill="var(--gear-wood)" stroke="var(--gear-line)" stroke-width="1.2"/>' +
+        '<path d="M33 3.6l3 1.2-1.6 4.8-3-1.2z" fill="var(--gear-tape)"/><path d="M22 30l5 2-3 9-5-2z" fill="' + c + '" stroke="var(--gear-line)" stroke-width="1.2"/>' +
+        '<path d="M19 39l5 2-1 3H7c-2 0-3-1-3-3s1-3 3-3z" fill="' + c + '" stroke="var(--gear-line)" stroke-width="1.2"/>' +
+        '<path d="M8 40h12M8 42.5h13" stroke="var(--gear-tape)" stroke-width="1.4" stroke-linecap="round"/></svg>';
     return '<span class="gt-mask" title="' + esc(team(slug).name || '') + '">' + svg + '<span class="gt-code">' + esc(tcode(slug)) + '</span></span>';
   }
   // a past start's result for a line: hit / miss in the shared colors (totals warm / cool)

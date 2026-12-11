@@ -79,7 +79,7 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   only, after Team Trends and before League Trends. Each starter on the slate: his best trend (goalies 5+ starts,
   pitchers 3+; 70%+ and 12+ points over the league's rate in that market, GT_RATE / GT_EDGE) and his longest streak
   (3+ straight starts), one card each, the segment pills on top; markets: the team's moneyline, the total, BTTS /
-  NRFI and goals / runs allowed. A generic goalie mask (NHL) or ball cap (MLB) in the team's color with its code,
+  NRFI and goals / runs allowed. A goalie stick (NHL: the paddle and blade in the team color, white tape) or a baseball (MLB: team-color stitches; Chris Dec 10), --gear-* tokens, with its code,
   instead of the logo. Today: confirmed starters only (NHL: the league's game sheet; MLB: the probables); a past
   day: who started, each line marked Hit / Missed (shared result colors, totals warm / cool). Backtest (Dec 10,
   3,620 NHL starts): no goalie trend beats the price on its own, so no home page or stand-alone Picks from it;
