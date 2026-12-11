@@ -205,9 +205,8 @@ jobs:
             fi
             sleep 3
           done
-          # Pages is set to "Deploy from a branch" (main / root) in repo
-          # settings -- see README -- so pushing index.html here is what
-          # actually publishes it. No separate deploy step needed.
+          # Dec 11: Pages publishes from .github/workflows/pages.yml (Source: GitHub Actions),
+          # which runs when this workflow finishes.
 
       - name: IndexNow (tell Bing and the others which pages changed; never fails the run)
         if: success()

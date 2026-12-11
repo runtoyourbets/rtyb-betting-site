@@ -1,0 +1,56 @@
+# Publish the site to GitHub Pages (Dec 11). Replaces GitHub's built-in "pages build and deployment",
+# whose deploy step gives up after a fixed 10 minutes: about a third of the runs on Dec 11 timed out
+# while GitHub was "syncing files" (the site is ~345 MB zipped), so those updates never went live.
+# Same Jekyll build and _config.yml excludes; the deploy waits up to 30 minutes instead of 10.
+# Needs Settings > Pages > Source: "GitHub Actions".
+#
+# Pushes made with the workflows' own token (refresh, drafts, odds backfill, Telegram, seasons) don't
+# start other workflows, so this one also runs when any of them finishes.
+name: Publish site
+
+on:
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: ["Refresh RTYB data and publish", "Draft a Preview (admin Redraft / Draft now)", "The Odds API", "Telegram post", "Seasons (archive scores, CFL probe)"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# one deploy at a time; a newer one waits and replaces any older one still waiting, never cancels one mid-deploy
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the newest main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/configure-pages@v5
+      - name: Build with Jekyll (same as before, with _config.yml's excludes)
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+      - uses: actions/upload-pages-artifact@v3
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy (waits up to 30 minutes while GitHub syncs the files)
+        id: deployment
+        uses: actions/deploy-pages@v4
+        with:
+          timeout: 1800000

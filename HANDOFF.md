@@ -169,3 +169,8 @@ These are the habits that kept the live site from breaking. Keep them.
   It fails only when holding pages back can't fix it. Dec 11 a single broken link (nba/conferences/) froze
   the live site from 9:26 to 11:29 AM.
 - Any failed refresh sends Chris a Telegram message with the run's link (refresh.yml's last step, `if: failure()`).
+- Publishing (Dec 11): Settings > Pages > Source is "GitHub Actions"; .github/workflows/pages.yml (Publish site)
+  builds with Jekyll and deploys with a 30-minute wait (GitHub's built-in publisher gave up at 10 minutes while
+  syncing the ~345 MB site, about a third of the runs). It runs on every push and when the refresh, draft, odds,
+  Telegram or seasons workflows finish (their own pushes don't start other workflows). To go back: Source
+  "Deploy from a branch", main / root.
