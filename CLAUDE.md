@@ -390,6 +390,11 @@ from their own numbers (content/seo/_team-pages.md is the spec). "Updated
 1:05 PM ET" under the intro: seo_updated_log.json (Odds and Matchups: the
 last odds pull). tests/test_seo_text.py: unique titles and descriptions,
 110-165 characters, no "RTYB".
+College matchup pages in Google (Chris, Dec 10; h2h.indexed, tests/test_matchup_index.py): indexed and in the
+sitemap only when the pair meets this season (a game with 2+ books, or one still to play; off-season: the season
+just played). The rest stay on the site with noindex (about 4,900 of 14,300: old pairings). Search Console, Dec 10:
+the sitemap's 14,293 pages read, but Google had judged only 886 (479 indexed), so the sitemap points it at the
+pages worth ranking. A scheduled rematch brings a page back on its own.
 Picks pages (Chris, Dec 8): content/seo/picks.md and {sport}__picks.md, written to
 content/seo/_picks-guide.md (files starting with "_" are specs, never pages).
 

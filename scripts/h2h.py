@@ -301,12 +301,15 @@ def write_pages(sp, shell, now_utc=None):
         dest = os.path.join(base, slug, 'index.html')
         last = log.get(key)
         # a window page: redrawn at most once an hour unless its game's state changed
-        state = f"{ver}|{r.get('state')}|{(r.get('game') or {}).get('state')}"
+        idx = indexed(sp, cur)
+        state = f"{ver}|{r.get('state')}|{(r.get('game') or {}).get('state')}|{int(idx)}"
         if r.get('full') and last and last[1] == state and now - last[0] < FULL_EVERY and os.path.exists(dest):
             want.update((slug, f'{team_part(doc, b)}-vs-{team_part(doc, a)}'))
             continue
         page = shell.replace(TOKENS[0], esc(m['title'])).replace(TOKENS[1], esc(m['h1']))
         page = re.sub(r'<meta name="description" content="[^"]*">', lambda x: f'<meta name="description" content="{esc(m["desc"])}">', page, count=1)
+        if not idx:   # on the site, out of Google's index and the sitemap (seo.finish skips noindex pages)
+            page = page.replace('<meta name="description"', '<meta name="robots" content="noindex"><meta name="description"', 1)
         page = page.replace('<div class="page-head">', crumb(sp, f'{name(doc, a)} vs {name(doc, b)}', root) + '<div class="page-head">', 1)
         page = page.replace(TOKENS[2], f'<div id="mxBody">{r.get("html") or ""}</div>{script}')
         if write(dest, page) or not last or last[1] != state:
@@ -320,6 +323,23 @@ def write_pages(sp, shell, now_utc=None):
     log = {k: v for k, v in log.items() if not k.startswith(folder + '/') or k.split('/')[-1] in want}
     write_json(RENDER_LOG, log)
     return len(want) // 2
+
+
+def lined(g):
+    """A game with a line: 2+ books where the count is saved (sports.MIN_BOOKS), else any saved odds."""
+    if g.get('nb') is not None:
+        return g['nb'] >= 2
+    return bool(g.get('odds')) or bool((g.get('fo') or {}).get('game'))
+
+
+def indexed(sp, cur):
+    """Search (Chris, Dec 10): a college matchup page stays in Google's index and the sitemap only
+    when the pair meets this season (the data's season; off-season: the one just played), a game
+    with a line or one still to play. The rest stay on the site, noindex, out of the sitemap;
+    a rematch on the schedule brings the page back. Pro pages are always indexed."""
+    if sp['key'] not in COLLEGE:
+        return True
+    return any(lined(g) or g.get('state') == 'pre' for _, g in cur)
 
 
 def write(p, text):
