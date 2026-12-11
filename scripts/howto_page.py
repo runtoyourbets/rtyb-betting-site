@@ -3,7 +3,7 @@
 walkthrough on one page, from the published copies in content/rtyb101.json (the same words as the
 pills), grouped: Start here, Every day, Find an angle, Dig deeper, Teams and games. Sport pills on top
 (All sports + every launched sport) fill {sport} / {seg} / {line}, point the Open links at that sport's
-pages and filter the tips. A right rail on desktop: On this page, CD's Tips (every page's tips; on
+pages and filter the tips. A right rail on desktop: On this page, RTYB Tips (every page's tips; on
 phones a swipe row under Start here), Learn the bets (Betting Guides), a free account and The Running Tab.
 
 Advanced (Chris, Dec 11): each sport's deeper angles, content/rtyb101.json `advanced` {sport: [{title,
@@ -143,6 +143,8 @@ def body(doc, root='../'):
     pills = ['<button type="button" class="ht-sp" data-sp="" aria-pressed="true">All sports</button>'] + [
         f'<button type="button" class="ht-sp" data-sp="{s["key"]}" data-slug="{s["slug"]}" aria-pressed="false">{esc(s.get("menu_label") or s["label"])}</button>'
         for s in launched]
+    # the sport pills (Chris, Dec 11): hidden until needed; content/rtyb101.json howto_sport_pills: true shows them
+    sps = f'<div class="ht-sps" role="group" aria-label="Sport">{"".join(pills)}</div>' if doc.get('howto_sport_pills') else ''
     start = ''.join(f'<div class="ht-start-t"><span class="ht-start-n" aria-hidden="true">{i + 1}</span><div><h3>{esc(a)}</h3>'
                     f'<p>{esc(b)}</p></div></div>' for i, (a, b, _) in enumerate(START))
     groups, jump = [], [('start-here', 'Start here', 'cap')]
@@ -167,7 +169,7 @@ def body(doc, root='../'):
     jl = ''.join(f'<li><a href="#{gid}"><span class="ht-ric">{svg(k, 18)}</span>{esc(n)}</a></li>' for gid, n, k in jump)
     rail = (f'<aside class="ht-rail" aria-label="On this page">'
             f'<div class="ht-box"><div class="ht-box-k">On this page</div><ul class="ht-jump">{jl}</ul></div>'
-            f'<div class="ht-box ht-tips-box"><div class="ht-box-h"><span class="ht-bic gold">{svg("tip", 22)}</span>CD\'s Tips</div>'
+            f'<div class="ht-box ht-tips-box"><div class="ht-box-h"><span class="ht-bic gold">{svg("tip", 22)}</span>RTYB Tips</div>'
             f'<div class="ht-tips">{tip_cards}</div></div>'
             f'<div class="ht-box"><div class="ht-box-h"><span class="ht-bic">{svg("book", 22)}</span>Learn the bets</div>'
             f'<p>RTYB 101 is how to use the site. Betting Guides explain the bets.</p>'
@@ -189,13 +191,13 @@ def body(doc, root='../'):
                          for i, k in enumerate(k for _, _, _, ks in GROUPS for k in ks if k in pages)]},
                      'publisher': {'@type': 'Organization', 'name': 'Run To Your Bets'}})
     return (f'<article class="hp-sec ht-page" data-sp0="{sp0}">{pill}<h1>{TITLE}</h1>'
-            f'<p class="lead">Every page in a few quick steps, plus my tips. Pick a sport to see it in that sport\'s words. '
+            f'<p class="lead">Every page in a few quick steps, plus my tips. '
             f'The teal RTYB 101 button next to a page title opens the same walkthrough.</p>'
-            f'<div class="ht-sps" role="group" aria-label="Sport">{"".join(pills)}</div>'
+            f'{sps}'
             f'<div class="ht-grid"><div class="ht-main">'
             f'<section class="ht-group" id="start-here"><h2 class="ht-h"><span class="ht-hic">{svg("cap", 24)}</span><span>Start here</span></h2>'
             f'<p class="ht-sub">Three steps, every night</p><div class="ht-start">{start}</div></section>'
-            f'<div class="ht-tips-row" aria-label="CD\'s Tips"><div class="ht-box-h"><span class="ht-bic gold">{svg("tip", 20)}</span>CD\'s Tips</div>'
+            f'<div class="ht-tips-row" aria-label="RTYB Tips"><div class="ht-box-h"><span class="ht-bic gold">{svg("tip", 20)}</span>RTYB Tips</div>'
             f'<div class="ht-tips">{tip_cards}</div></div>'
             f'{"".join(groups)}{"".join(adv)}</div>{rail}</div>'
             f'<script type="application/ld+json">{ld}</script>{JS}</article>')

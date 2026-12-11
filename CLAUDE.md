@@ -414,11 +414,11 @@ emails link to it.
 ## How to use (RTYB 101 page)
 
 /how-to-use/ "How to Use Run To Your Bets" (Chris, Dec 11; scripts/howto_page.py, template.html .ht-*): every page's
-published RTYB 101 walkthrough on one page, the same words as the pills (content/rtyb101.json). Sport pills (All sports +
+published RTYB 101 walkthrough on one page, the same words as the pills (content/rtyb101.json). Sport pills (hidden until needed, Chris Dec 11: content/rtyb101.json howto_sport_pills; All sports +
 sports.LAUNCHED; #slug in the URL) fill {sport} / {seg} / {line}, point each card's Open link at that sport's page (All:
 the index page, else the first launched sport), filter the tips and hide Conference pages for pro sports; an odd card
 out spans the row. Groups: Start here (3 tiles), Every day, Find an angle, Dig deeper, Teams and games. Desktop rail from
-1100px (sticky): On this page, CD's Tips (every page's tips), Learn the bets, Free account, The Running Tab; under 1100px
+1100px (sticky): On this page, RTYB Tips (every page's tips; Chris Dec 11: not CD's Tips), Learn the bets, Free account, The Running Tab; under 1100px
 the tips are a swipe row under Start here and the rail hides. Advanced (free): content/rtyb101.json `advanced` {sport:
 [{title, text, live}]}, a sport's section only with a live angle. `howto_live: false` keeps it noindexed and out of the
 sitemap while Chris reviews it. ItemList of HowTo data. Once live, the same flag turns on the About rail's teal "New here? RTYB 101" box (about_page.howto_box) the phone menu's RTYB 101 item under Betting Guides (nav._howto_item), and the home page's first-visit card under the product line (front.rtyb101_intro: shown until opened or closed, localStorage rtyb101-intro). Next: admin editing for Advanced.
