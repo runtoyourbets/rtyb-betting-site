@@ -18,3 +18,8 @@ exclude:
   - Gemfile.lock
   - node_modules/
   - vendor/
+  # Dec 10: build-time data the pages never load (the admin reads data_feed/oddsapi/status.json and
+  # data_seed/teams/ only): faster publishing
+  - data_feed/oddsapi/history/
+  - data_seed/games/
+  - trends_log/
