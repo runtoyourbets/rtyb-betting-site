@@ -51,7 +51,10 @@ SIGNUP_JS = '''<script>
     // empty (Chris, Dec 10): a form taller than one row means that, so show the "on the list" note
     var big = e.data.type === 'beehiiv:styles' && parseFloat((e.data.payload || {}).height) > TALL;
     if (e.data.type !== 'beehiiv:submitted' && !big) return;
-    if (!big) { try { localStorage.setItem(KEY, '1'); } catch (x) {} }   // remembered only after a real signup
+    if (!big) {   // a real signup: remembered, and counted in Google Analytics (a key event, Chris Dec 10)
+      try { localStorage.setItem(KEY, '1'); } catch (x) {}
+      try { if (window.rtybTrack) window.rtybTrack('newsletter_signup', { method: 'running_tab', page: location.pathname }); } catch (x) {}
+    }
     apply();
   });
   // no word from Beehiiv but a tall, empty frame: the same
