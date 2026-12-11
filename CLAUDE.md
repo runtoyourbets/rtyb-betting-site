@@ -75,6 +75,16 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   (phones: a sheet): open, now, the move, "Moves like this" from data_feed/linecheck_records.json
   (30+ bets, units hidden for guests). Glossary: Line Check (term:line-check). Next: Picks unit sizes,
   Matchups / Odds arrows, then Edge Plays after the 3-season backtest.
+- Goalie Trends / Pitcher Trends (Chris, Dec 10; sport.js gtSection, template.html .gt-*): NHL and MLB Trends pages
+  only, after Team Trends and before League Trends. Each starter on the slate: his best trend (goalies 5+ starts,
+  pitchers 3+; 70%+ and 12+ points over the league's rate in that market, GT_RATE / GT_EDGE) and his longest streak
+  (3+ straight starts), one card each, the segment pills on top; markets: the team's moneyline, the total, BTTS /
+  NRFI and goals / runs allowed. A generic goalie mask (NHL) or ball cap (MLB) in the team's color with its code,
+  instead of the logo. Today: confirmed starters only (NHL: the league's game sheet; MLB: the probables); a past
+  day: who started, each line marked Hit / Missed (shared result colors, totals warm / cool). Backtest (Dec 10,
+  3,620 NHL starts): no goalie trend beats the price on its own, so no home page or stand-alone Picks from it;
+  Game Over after a goalie Over run (+3.6%) is the one candidate extra for a stacked pick. Matchups cards' goalie
+  box: "Last start" (not "Expected") until the league confirms. Next: the MLB pitcher backtest.
 - The Big Numbers keep up with the clock (Chris, Dec 10; bignums.ALTS / live_attr, front.BN_PICK_JS rtybBnLive):
   each market's card carries its game's start and the next 4 games in line (hidden); on load and every minute the
   page shows each market's first game still to start, so a card never waits for a rebuild. A segment or sport with

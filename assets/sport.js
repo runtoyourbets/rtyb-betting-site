@@ -318,9 +318,9 @@
     var nhl = D.sport === 'nhl', pre = g.state === 'pre';
     function unsure(p) { return !p || (nhl ? p.status !== 'confirmed' : true); }
     var allUnsure = pre && ps.every(function(x) { return unsure(x.p); });
-    var head = (nhl ? 'Goalies' : 'Pitchers') + (allUnsure ? ' &middot; ' + (nhl ? 'Expected' : 'Probable') : '');
+    var head = (nhl ? 'Goalies' : 'Pitchers') + (allUnsure ? ' &middot; ' + (nhl ? 'Last start' : 'Probable') : '');   // NHL: not confirmed = his team's last starter (Chris, Dec 10)
     var rows = ps.map(function(x) {
-      var tag = pre && !allUnsure && nhl && unsure(x.p) ? '<span class="sp-tag">expected</span>' : '';
+      var tag = pre && !allUnsure && nhl && unsure(x.p) ? '<span class="sp-tag">last start</span>' : '';
       return '<div class="sp-row">' + badge(g[x.side], 18) + '<span class="sp-code">' + esc(tcode(g[x.side])) + '</span>' +
         '<span class="sp-name">' + (x.p ? esc(starterLast(x.p)) : 'TBD') + '</span>' + tag + '</div>';
     }).join('');
@@ -4502,6 +4502,152 @@
       (all ? '' : '<button type="button" class="tr-link" data-all-streaks>All active streaks &rarr;</button>') + '</section>';
   }
 
+  // Goalie Trends / Pitcher Trends (Chris, Dec 10): NHL and MLB only, between Team and League
+  // Trends. Each starter on the slate: his trend (5+ starts, 70%+ in one market; Chris: 5 for goalies,
+  // 3 for pitchers) and his streak (3+ straight starts), the strongest of each, in his team's
+  // mask (NHL) or cap (MLB) instead of the logo. Today: confirmed starters only (NHL: the league's
+  // game sheet; MLB: the probables); a past day: who started, and whether it hit.
+  var GT_RATE = 0.7, GT_EDGE = 0.12;   // 70%+ and 12+ points over the league's rate in that market (Chris, Dec 10: tight)
+  function gtOn() { return hasStarters(); }
+  function gtMin() { return D.sportType === 'baseball' ? 3 : 5; }
+  function gtSure(g, p) { return p && p.id != null && (g.state !== 'pre' || D.sportType === 'baseball' || p.status === 'confirmed'); }
+  // the markets: per segment, the team's moneyline, the total, BTTS / NRFI, and runs or goals allowed
+  function gtMarkets(k) {
+    var ms = TR.markets.filter(function(x) { return x[0] === k; }).map(function(x) { return x[1]; });
+    var out = [];
+    ['ml', 'total', 'btts', 'rfi'].forEach(function(m) { if (ms.indexOf(m) !== -1) out.push(m); });
+    if (ms.indexOf('tt') !== -1 && k !== 'game') out.push('ga');
+    return out;
+  }
+  // one start's result in a market, from the starter's side: ml W / L / T, total O / U, btts / rfi Y / N,
+  // ga O (the other team scored) / U (held scoreless)
+  function gtRes(g, side, k, m) {
+    var r = segRes(g, k);
+    if (!r || !r.sc || r.na) return null;
+    if (m === 'ml') return r.su && r.su !== 'NA' ? (side === 'away' ? r.su : flipR(r.su)) : null;
+    if (m === 'total') return r.tot === 'O' || r.tot === 'U' ? r.tot : null;
+    if (m === 'btts') return r.btts === 'Y' || r.btts === 'N' ? r.btts : null;
+    if (m === 'rfi') return r.rfi === 'Y' || r.rfi === 'N' ? r.rfi : null;
+    if (m === 'ga') { var t = (r.tt || [])[side === 'away' ? 1 : 0]; return t === 'O' || t === 'U' ? t : null; }
+    return null;
+  }
+  var GT_HIT = { ml: 'W', total: 'O', btts: 'Y', rfi: 'Y', ga: 'O' }, GT_MISS = { ml: 'L', total: 'U', btts: 'N', rfi: 'N', ga: 'U' };
+  function gtWord(m, kind, k) {
+    var t = segTag(k);
+    if (m === 'ga') return t + ': ' + (kind === 'O' ? 'opponent scored' : 'opponent held scoreless');
+    return stkWord(m, kind, k);
+  }
+  // every start before the day, by starter id: [{g, side}] oldest first
+  var GT_STARTS = {};
+  function gtStarts(before) {
+    if (GT_STARTS[before]) return GT_STARTS[before];
+    var out = {};
+    allDates().forEach(function(d) {
+      if (d >= before) return;
+      D.games[d].forEach(function(g) {
+        if (g.state !== 'final') return;
+        ['away', 'home'].forEach(function(side) {
+          var p = starterOf(g, side);
+          if (p && p.id != null) (out[p.id] = out[p.id] || []).push({ g: g, side: side });
+        });
+      });
+    });
+    return (GT_STARTS[before] = out);
+  }
+  // the league's rate per market and side before the day: {m|kind: rate}
+  var GT_BASE = {};
+  function gtBase(before, k) {
+    var key = before + '|' + k;
+    if (GT_BASE[key]) return GT_BASE[key];
+    var all = gtStarts(before), n = {}, hit = {};
+    Object.keys(all).forEach(function(id) { all[id].forEach(function(x) {
+      gtMarkets(k).forEach(function(m) {
+        var v = gtRes(x.g, x.side, k, m);
+        if (!v || (m !== 'ml' && v !== GT_HIT[m] && v !== GT_MISS[m])) return;
+        n[m] = (n[m] || 0) + 1; hit[m + '|' + v] = (hit[m + '|' + v] || 0) + 1;
+      });
+    }); });
+    var out = {};
+    Object.keys(hit).forEach(function(mk) { out[mk] = hit[mk] / n[mk.split('|')[0]]; });
+    return (GT_BASE[key] = out);
+  }
+  // a starter's best trend and longest streak in the segment
+  function gtFind(starts, k, base) {
+    var best = null, run = null;
+    gtMarkets(k).forEach(function(m) {
+      var seq = starts.map(function(x) { return gtRes(x.g, x.side, k, m); }).filter(Boolean);
+      var a = 0, b = 0;
+      seq.forEach(function(v) { if (v === GT_HIT[m]) a++; else if (v === GT_MISS[m]) b++; });
+      var y = m === 'ml' ? seq.length : a + b;
+      if (y >= gtMin()) {
+        var kind = a >= b ? GT_HIT[m] : GT_MISS[m], x = Math.max(a, b), rate = x / y;
+        var edge = rate - (base[m + '|' + kind] || 0.5);
+        if (rate >= GT_RATE && edge >= GT_EDGE && (!best || edge > best.edge || (edge === best.edge && y > best.y))) best = { m: m, kind: kind, x: x, y: y, rate: rate, edge: edge };
+      }
+      var st = streakOf(seq);
+      if (st && st.n >= 3 && (!run || st.n > run.n)) run = { m: m, kind: st.kind, n: st.n };
+    });
+    return { trend: best, streak: run };
+  }
+  // a generic goalie mask (NHL) or ball cap (MLB) in the team's color, the code under it
+  function gtArt(slug) {
+    var c = '#' + String((team(slug) || {}).color || '6b7280').replace('#', '');
+    var svg = D.sportType === 'baseball'
+      ? '<svg class="gt-art" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><path d="M8 30c0-11 7-19 16-19s16 8 16 19z" fill="' + c + '"/><path d="M6 30h38c2 0 2 4 0 4H10c-3 0-5-4-4-4z" fill="' + c + '" opacity=".75"/><circle cx="24" cy="11" r="2" fill="' + c + '"/><path d="M24 12v18" stroke="currentColor" stroke-opacity=".25" stroke-width="1.2"/></svg>'
+      : '<svg class="gt-art" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><path d="M24 4c-10 0-16 7-16 17 0 9 4 16 9 20 2 2 4 3 7 3s5-1 7-3c5-4 9-11 9-20 0-10-6-17-16-17z" fill="' + c + '"/>' +
+        '<path d="M15 22h18M15 27h18M16 32h16M19 21v16M24 21v18M29 21v16" stroke="currentColor" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round" fill="none"/>' +
+        '<path d="M14 20c0-6 4-10 10-10s10 4 10 10" stroke="currentColor" stroke-opacity=".3" stroke-width="1.4" fill="none"/></svg>';
+    return '<span class="gt-mask" title="' + esc(team(slug).name || '') + '">' + svg + '<span class="gt-code">' + esc(tcode(slug)) + '</span></span>';
+  }
+  // a past start's result for a line: hit / miss in the shared colors (totals warm / cool)
+  function gtOutcome(g, side, k, x) {
+    if (g.state !== 'final') return '';
+    var v = gtRes(g, side, k, x.m);
+    if (!v) return '';
+    var hit = v === x.kind, warm = x.m !== 'ml';
+    var cls = warm ? (v === GT_HIT[x.m] ? 'res-over' : 'res-under') : (hit ? 'res-win' : 'res-loss');
+    return '<span class="gt-res ' + cls + '">' + (hit ? 'Hit' : 'Missed') + '</span>';
+  }
+  function gtSection(o) {
+    if (!gtOn()) return '';
+    var segs = trSegs().filter(function(s) { return gtMarkets(s.key).length; });
+    if (!segs.length) return '';
+    var st = TRF.gt || (TRF.gt = { seg: segs[0].key });
+    if (!segs.some(function(s) { return s.key === st.seg; })) st.seg = segs[0].key;
+    var k = st.seg, starts = gtStarts(o.before), base = gtBase(o.before, k), mlb = D.sportType === 'baseball', who = mlb ? 'pitcher' : 'goalie';
+    var cards = [], waiting = 0;
+    o.games.slice().sort(function(a, b) { return (a.start || '') < (b.start || '') ? -1 : 1; }).forEach(function(g) {
+      ['away', 'home'].forEach(function(side) {
+        var p = starterOf(g, side);
+        if (!gtSure(g, p)) { if (g.state === 'pre') waiting++; return; }
+        var f = gtFind(starts[p.id] || [], k, base);
+        if (!f.trend && !f.streak) return;
+        cards.push({ g: g, side: side, p: p, f: f, score: (f.trend ? f.trend.edge * 40 : 0) + (f.streak ? f.streak.n : 0) });
+      });
+    });
+    cards.sort(function(a, b) { return b.score - a.score; });
+    function card(c) {
+      var g = c.g, slug = g[c.side], opp = g[c.side === 'home' ? 'away' : 'home'], t = c.f.trend, sk = c.f.streak;
+      var status = g.state === 'pre' ? (mlb ? 'Probable' : 'Confirmed') + ' &middot; ' + esc(trTime(g.start)) : esc(rowStatus(g));
+      var lines = '';
+      if (t) lines += '<div class="gt-line"><span class="t-label">Trend</span><span class="gt-txt">' + esc(gtWord(t.m, t.kind, k)) + ' in ' + t.x + ' of ' + t.y + ' starts <span class="gt-pct">(' + Math.round(t.rate * 100) + '%)</span></span>' + gtOutcome(g, c.side, k, t) + '</div>';
+      if (sk) lines += '<div class="gt-line"><span class="t-label">Streak</span><span class="gt-txt"><span class="sk-len ' + heatCls(sk.n) + '">' + sk.n + '</span> ' + esc(gtWord(sk.m, sk.kind, k)) + ' in his last ' + sk.n + ' starts</span>' + gtOutcome(g, c.side, k, sk) + '</div>';
+      return '<div class="st-card gt-card">' + gtArt(slug) + '<div class="gt-body"><div class="gt-who"><span class="gt-name">' + esc(c.p.name || starterLast(c.p)) + '</span>' +
+        '<span class="gt-game">' + esc(tcode(slug) + (c.side === 'home' ? ' vs ' : ' @ ') + tcode(opp)) + ' &middot; ' + status + '</span></div>' + lines + '</div></div>';
+    }
+    var name = mlb ? 'Pitcher Trends' : 'Goalie Trends';
+    var pills = segs.length > 1 ? '<div class="seg-toggle tr-frow" role="group" aria-label="Segment">' + segs.map(function(s) {
+      return '<button class="seg-btn" data-gt-seg="' + s.key + '" aria-pressed="' + (s.key === k) + '">' + trSegLabel(s) + '</button>';
+    }).join('') + '</div>' : '';
+    var none = !o.games.length ? 'No games ' + esc(o.none) + '.'
+      : o.today && waiting && !cards.length ? (mlb ? 'Pitcher trends show once the probable starters are posted.' : 'Goalie trends show once the starters are confirmed, usually about an hour before puck drop.')
+      : 'No ' + who + ' trends or streaks ' + esc(o.none) + '.';
+    var sub = 'Starting ' + who + 's on a run: a trend is ' + gtMin() + '+ starts at ' + Math.round(GT_RATE * 100) + '% or better and well above the league, a streak 3+ straight starts.' +
+      (o.today && !mlb ? ' Only confirmed starters.' : '');
+    return '<section class="trends-page-section" id="' + who + '-trends"><div class="tph"><div><h2>' + name + '</h2><p class="tp-sub">' + esc(sub) + '</p></div></div>' + pills +
+      (cards.length ? '<div class="tr-cards gt-cards">' + cards.map(card).join('') + '</div>' : '<div class="no-games-note">' + none + '</div>') + '</section>';
+  }
+
   // League Trends: the slate's cards in the section's segment and market.
   // Home / Away: the trends about that side (the rows that bet the home /
   // the away team); trends not about a side (totals, BTTS, NRFI) show under
@@ -4570,6 +4716,7 @@
     return (o.bar || '') + '<h2 class="tr-head">' + esc(name + ' Trends for ' + o.title) + '</h2>' +
       '<div id="mtBox">' + mtSection(o) + '</div>' +
       '<div id="ttBox">' + ttSection(o) + '</div>' +   // Team Trends (Chris, Nov 30)
+      (gtOn() ? '<div id="gtBox">' + gtSection(o) + '</div>' : '') +   // Goalie / Pitcher Trends (Chris, Dec 10)
       '<div id="ltBox">' + ltSection(o) + '</div>';
   }
   var TR_OPEN = 6, TR_PHONE = 3, MT_GAMES = 1000;   // all drawn: the shared pager (assets/access.js) shows 3, then More / Less (Chris, Dec 2)
@@ -4658,9 +4805,17 @@
       var box = document.querySelector('#ttBox .tt-box');
       if (box && window.RTYBTeamTrends) window.RTYBTeamTrends.apply(box);
     }
+    function gtWire() {
+      var box = document.getElementById('gtBox');
+      if (!box) return;
+      box.querySelectorAll('[data-gt-seg]').forEach(function(btn) {
+        btn.onclick = function() { TRF.gt = { seg: btn.getAttribute('data-gt-seg') }; box.innerHTML = gtSection(o); gtWire(); };
+      });
+    }
     ltWire();
     ttWire();
     mtWire();
+    gtWire();
   }
   function dayCounts() { var o = {}; allDates().forEach(function(d) { o[d] = D.games[d].length; }); return o; }
   function longDay(d) { return new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric', timeZone: 'UTC' }); }

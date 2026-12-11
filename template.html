@@ -1880,6 +1880,25 @@ __THEME_HEAD__
   .tr-dots i { width: 8px; height: 8px; border-radius: 50%; border: 1px solid var(--text-faint); }
   .tr-dots i.on { background: var(--accent); border-color: var(--accent); }
   .tr-dots i.mid { background: var(--push); border-color: var(--push); }
+  /* Goalie / Pitcher Trends (Chris, Dec 10; sport.js gtSection): the team's mask or cap, the starter, his trend and streak */
+  .tr-cards .st-card.gt-card { display: flex; flex-direction: row; gap: 14px; align-items: flex-start; align-self: start; }
+  .gt-mask { display: grid; justify-items: center; gap: 2px; flex-shrink: 0; color: var(--text); }
+  .gt-art { display: block; }
+  .gt-code { font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); letter-spacing: 0.6px; color: var(--text-muted); }
+  .gt-body { display: grid; gap: 8px; min-width: 0; flex: 1; }
+  .gt-who { display: grid; gap: 2px; }
+  .gt-name { font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); color: var(--text); }
+  .gt-game { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
+  .gt-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+  .gt-line .t-label { min-width: 52px; }
+  .gt-cards { align-items: start; }
+  .gt-txt { font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); color: var(--text); display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .gt-pct { color: var(--text-muted); }
+  .gt-res { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-team); color: var(--text); padding: 1px 8px; border-radius: 999px; border: 1px solid transparent; }
+  .gt-res.res-win { background: var(--win-bg); border-color: var(--win-line); }
+  .gt-res.res-loss { background: var(--loss-bg); border-color: var(--loss-line); }
+  .gt-res.res-over { background: var(--warm-bg); border-color: var(--warm-line); }
+  .gt-res.res-under { background: var(--cool-bg); border-color: var(--cool-line); }
   .sk-len { flex-shrink: 0; min-width: 30px; text-align: center; border-radius: 6px; padding: 3px 6px; font-family: var(--ff-body); font-size: var(--fs-num); font-weight: var(--fw-num); }
   /* streak heat chips (Streak Trends, Streaks to Watch, team pages) */
   /* Due Factor (/{sport}/due-factor/, assets/sport.js renderDue): the
