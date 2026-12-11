@@ -191,7 +191,7 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   Non-conference pills, Conference once a conference game is graded, else All;
   the season pills under them), then Matchups, Odds, Streaks,
   Trends (Matchup and Team), Picks (only when it has some), 2 cards each (Chris, Dec 9;
-  on desktop as many as fit sit in the shorter column, under the Standings table or under Leaders,
+  on desktop as many as fit sit under the Standings table (never the Leaders rail: too narrow for odds cards, Chris Dec 10),
   sport.js cfFeatPlace, the rest full width; Leaders there has no Hottest / Coldest Last 10 or Longest
   Active Streaks cards, Chris Dec 10: the Standings table has them), Postseason (one line a game on desktop) (every
   archived season's conference tournament: 1st Half | Game | 2nd Half tabs,

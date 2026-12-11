@@ -1237,10 +1237,9 @@
     if (bar) main.appendChild(bar);
     var side = document.createElement('div');
     side.id = 'cfFeatSide'; side.className = 'cf-feat cf-feat-side';
-    // the shorter column takes the blocks (Chris, Dec 10: a conference page's Leaders rail lost its
-    // Hottest / Coldest / Streaks cards, so the rail is often the shorter one now)
-    var railShort = rail.getBoundingClientRect().height < main.getBoundingClientRect().height;
-    var host = railShort ? rail : main, other = railShort ? main : rail;
+    // only under the Standings table (Chris, Dec 10: the Leaders rail is too narrow for the odds
+    // cards); Standings taller than the rail, every block stays full width, in order
+    var host = main, other = rail;
     host.appendChild(side);
     var room = other.getBoundingClientRect().height + 60;
     [].slice.call(f.children).some(function(x) {
