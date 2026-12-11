@@ -4711,12 +4711,13 @@
    "sel": "home",
    "sport": "nba",
    "start": "2026-12-11T00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Plus",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.8696
   },
   "nba|401937108|1q|total|lo": {
    "against": 1,
@@ -4767,14 +4768,15 @@
    "sel": "lo",
    "sport": "nba",
    "start": "2026-12-11T00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Rider",
     "Hot",
     "Road Weary"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.8333
   },
   "nba|401937113|1h|total|hi": {
    "against": 0,
@@ -4891,6 +4893,12 @@
    "agree": 5,
    "align": "Split",
    "away": "den",
+   "close": {
+    "line": 1.5,
+    "price": -105
+   },
+   "clv": -0.0116,
+   "clv_line": 0.0,
    "date": "2026-12-10",
    "evidence": [
     "E5",
@@ -4944,6 +4952,12 @@
    "agree": 6,
    "align": "Mixed",
    "away": "den",
+   "close": {
+    "line": 234.5,
+    "price": -110
+   },
+   "clv": 0.0092,
+   "clv_line": -4.0,
    "date": "2026-12-10",
    "evidence": [
     "E4",
@@ -4999,6 +5013,11 @@
    "agree": 4,
    "align": "Mixed",
    "away": "utah",
+   "close": {
+    "line": null,
+    "price": -184
+   },
+   "clv": -0.0049,
    "date": "2026-12-10",
    "evidence": [
     "E1",
@@ -5045,6 +5064,11 @@
    "agree": 5,
    "align": "Mixed",
    "away": "utah",
+   "close": {
+    "line": null,
+    "price": -230
+   },
+   "clv": 0.0,
    "date": "2026-12-10",
    "evidence": [
     "E1",
@@ -5094,6 +5118,12 @@
    "agree": 6,
    "align": "Aligned",
    "away": "min",
+   "close": {
+    "line": -5.5,
+    "price": -110
+   },
+   "clv": 0.0092,
+   "clv_line": 0.0,
    "date": "2026-12-10",
    "evidence": [
     "E1",
@@ -5145,6 +5175,12 @@
    "agree": 4,
    "align": "Split",
    "away": "min",
+   "close": {
+    "line": -10.5,
+    "price": -109
+   },
+   "clv": -0.0023,
+   "clv_line": 1.0,
    "date": "2026-12-10",
    "evidence": [
     "E1",
@@ -8020,6 +8056,12 @@
    "agree": 3,
    "align": "Aligned",
    "away": "se-louisiana-lions",
+   "close": {
+    "line": 10.5,
+    "price": -105
+   },
+   "clv": 0.0122,
+   "clv_line": 1.0,
    "date": "2026-12-10",
    "evidence": [
     "E1",
@@ -11729,12 +11771,13 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-11T00:30Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.9091
   },
   "ncaab|401925034|game|total|hi": {
    "against": 0,
@@ -11783,12 +11826,13 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-11T00:30Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.9091
   },
   "ncaab|401925069|game|ml|away": {
    "against": 1,
@@ -22449,13 +22493,14 @@
    "sel": "lo",
    "sport": "nhl",
    "start": "2026-12-11T00:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Hot",
     "Road Weary"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.5263
   },
   "nhl|2026020499|1p|ml3|tie": {
    "against": 0,
@@ -22498,12 +22543,13 @@
    "sel": "tie",
    "sport": "nhl",
    "start": "2026-12-11T00:00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Plus",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nhl|2026020499|game|ml|away": {
    "against": 1,
@@ -22549,12 +22595,13 @@
    "sel": "away",
    "sport": "nhl",
    "start": "2026-12-11T00:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.885
   },
   "nhl|2026020500|1p|ml3|tie": {
    "against": 0,
@@ -22600,12 +22647,13 @@
    "sel": "tie",
    "sport": "nhl",
    "start": "2026-12-11T00:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Plus",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 1.85
   },
   "nhl|2026020500|game|total|hi": {
    "against": 0,
@@ -22650,13 +22698,14 @@
    "sel": "hi",
    "sport": "nhl",
    "start": "2026-12-11T00:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Rider",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.8065
   },
   "nhl|2026020501|1p|ml3|tie": {
    "against": 0,
@@ -22699,12 +22748,13 @@
    "sel": "tie",
    "sport": "nhl",
    "start": "2026-12-11T00:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Plus",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 1.6
   },
   "nhl|2026020502|1p|total|hi": {
    "against": 2,
@@ -22974,13 +23024,14 @@
    "sel": "home",
    "sport": "nhl",
    "start": "2026-12-11T00:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider",
     "Road Weary"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.4651
   },
   "nhl|2026020507|1p|ml3|tie": {
    "against": 0,
