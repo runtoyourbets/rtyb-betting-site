@@ -12834,12 +12834,13 @@
    "sel": "away",
    "sport": "ncaab",
    "start": "2026-12-11T17:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Plus",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.8197
   },
   "ncaab|401926231|1h|total|lo": {
    "against": 0,
@@ -12888,13 +12889,14 @@
    "sel": "lo",
    "sport": "ncaab",
    "start": "2026-12-11T17:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Under",
     "Hot",
     "Road Weary"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "ncaab|401926231|game|total|lo": {
    "against": 0,
@@ -12943,13 +12945,14 @@
    "sel": "lo",
    "sport": "ncaab",
    "start": "2026-12-11T17:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Under",
     "Hot",
     "Road Weary"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "ncaab|401926736|game|ats|away": {
    "against": 0,
