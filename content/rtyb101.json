@@ -286,8 +286,8 @@
   },
   "streaks": {
    "label": "Streaks",
-   "show": true,
-   "new": true,
+   "show": false,
+   "new": false,
    "title": "Streaks",
    "steps": [
     {
@@ -314,8 +314,8 @@
     }
    ],
    "live": {
-    "show": true,
-    "new": true,
+    "show": false,
+    "new": false,
     "title": "Streaks",
     "steps": [
      {
@@ -342,8 +342,8 @@
      }
     ]
    },
-   "saved": "2026-12-10T20:34Z",
-   "published": "2026-12-10T20:34Z"
+   "saved": "2026-12-11T02:46Z",
+   "published": "2026-12-11T02:46Z"
   },
   "due": {
    "label": "Due Factor",
