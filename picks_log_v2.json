@@ -5181,6 +5181,12 @@
    "agree": 4,
    "align": "Split",
    "away": "por",
+   "close": {
+    "line": 58.5,
+    "price": 100
+   },
+   "clv": -0.005,
+   "clv_line": 0.0,
    "date": "2026-12-10",
    "evidence": [
     "E1",
@@ -9313,6 +9319,12 @@
    "agree": 4,
    "align": "Aligned",
    "away": "unc-asheville-bulldogs",
+   "close": {
+    "line": 152.5,
+    "price": -107
+   },
+   "clv": 0.0047,
+   "clv_line": 1.0,
    "date": "2026-12-10",
    "evidence": [
     "E1",
@@ -9731,6 +9743,12 @@
    "agree": 4,
    "align": "Aligned",
    "away": "nicholls-colonels",
+   "close": {
+    "line": -6.5,
+    "price": -105
+   },
+   "clv": -0.0333,
+   "clv_line": 1.0,
    "date": "2026-12-10",
    "evidence": [
     "E1",
@@ -9777,6 +9795,12 @@
    "agree": 4,
    "align": "Aligned",
    "away": "nicholls-colonels",
+   "close": {
+    "line": -12.5,
+    "price": -107
+   },
+   "clv": -0.0023,
+   "clv_line": 1.0,
    "date": "2026-12-10",
    "evidence": [
     "E1",
@@ -9823,6 +9847,12 @@
    "agree": 5,
    "align": "Aligned",
    "away": "nicholls-colonels",
+   "close": {
+    "line": 146.5,
+    "price": -105
+   },
+   "clv": -0.0116,
+   "clv_line": -1.0,
    "date": "2026-12-10",
    "evidence": [
     "E4",
@@ -15342,6 +15372,12 @@
    "agree": 3,
    "align": "Aligned",
    "away": "min",
+   "close": {
+    "line": 7.5,
+    "price": 126
+   },
+   "clv": -0.0337,
+   "clv_line": 0.0,
    "date": "2026-12-10",
    "evidence": [
     "E5",
