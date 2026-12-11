@@ -1427,6 +1427,18 @@
       eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
       awayTeam: { '@type': 'SportsTeam', name: team(ctx, g.away).name }, homeTeam: { '@type': 'SportsTeam', name: team(ctx, g.home).name } };
     if (g.ven) ev.location = { '@type': 'Place', name: g.ven.split(',')[0], address: g.ven.split(',').slice(1).join(',').trim() || g.ven };
+    // the fields Search Console asks for (Chris, Dec 10: its Events report): the teams as performers, an
+    // estimated end, the sport's share image, the league as organizer, a description
+    var LEAGUE = { nfl: ['National Football League', 'https://www.nfl.com', 3.25], ncaaf: ['NCAA', 'https://www.ncaa.com', 3.5],
+      nba: ['National Basketball Association', 'https://www.nba.com', 2.5], wnba: ["Women's National Basketball Association", 'https://www.wnba.com', 2],
+      ncaab: ['NCAA', 'https://www.ncaa.com', 2], nhl: ['National Hockey League', 'https://www.nhl.com', 2.5],
+      mlb: ['Major League Baseball', 'https://www.mlb.com', 3], ncaabase: ['NCAA', 'https://www.ncaa.com', 3] }[ctx.sport] || ['', '', 3];
+    ev.performer = [ev.awayTeam, ev.homeTeam];
+    var t0 = Date.parse(g.start);
+    if (!isNaN(t0)) ev.endDate = new Date(t0 + LEAGUE[2] * 3600000).toISOString().replace(/\.000Z$/, 'Z');
+    ev.image = ['https://runtoyourbets.com/assets/share/' + (ctx.sport === 'nhl' || ctx.sport === 'nba' ? ctx.sport : 'home') + '.jpg'];
+    if (LEAGUE[0]) ev.organizer = { '@type': 'Organization', name: LEAGUE[0], url: LEAGUE[1] };
+    ev.description = ev.name + ': odds, betting trends and records for every market, from Run To Your Bets.';
     return '<script type="application/ld+json">' + JSON.stringify(ev).replace(/</g, '\\u003c') + '</script>';
   }
 
