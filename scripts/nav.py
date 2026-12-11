@@ -126,7 +126,10 @@ def _tab_svg(key, cls=''):
 def _howto_item(base):
     """RTYB 101 under Betting Guides in the phone menu (Chris, Dec 11), once /how-to-use/ is live."""
     import howto_page
-    return f'<a class="hm-item" href="{base}how-to-use/">RTYB 101</a>' if howto_page.is_live() else ''
+    if not howto_page.is_live():
+        return ''
+    return (f'<a class="hm-item hm-learn" href="{base}how-to-use/"><span class="hm-learn-ic" aria-hidden="true">'
+            f'{howto_page.svg("cap", 18)}</span>RTYB 101</a>')   # teal: the learning color (Chris, Dec 11)
 
 
 def bottom_bar(base, current=None):

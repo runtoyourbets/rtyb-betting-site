@@ -420,8 +420,7 @@ the index page, else the first launched sport), filter the tips and hide Confere
 out spans the row. Groups by how you bet (Chris, Dec 11): Start here (Pick your sport, Find a play, Get the best price), Before you bet (Sport home, Odds, Matchups), Find a play (Picks, Trends, Streaks, Due Factor), Do your homework (Stats, Splits, Day of Week, Combos), Teams and conferences. Desktop rail from
 1100px (sticky): On this page, RTYB Tips (every page's tips; Chris Dec 11: not CD's Tips), Learn the bets, Free account, The Running Tab; under 1100px
 the tips are a swipe row under Start here and the rail hides. Advanced (free): content/rtyb101.json `advanced` {sport:
-[{title, text, live}]}, a sport's section only with a live angle. `howto_live: false` keeps it noindexed and out of the
-sitemap while Chris reviews it. ItemList of HowTo data. Once live, the same flag turns on the About rail's teal "New here? RTYB 101" box (about_page.howto_box) the phone menu's RTYB 101 item under Betting Guides (nav._howto_item), and the home page's first-visit card under the product line (front.rtyb101_intro: shown until opened or closed, localStorage rtyb101-intro). Next: admin editing for Advanced.
+[{title, text, live}]}, a sport's section only with a live angle. `howto_live` (true since Dec 11, Chris: live) indexes it and puts it in the sitemap; false hides it again. ItemList of HowTo data. Once live, the same flag turns on the About rail's teal "New here? RTYB 101" box (about_page.howto_box) the phone menu's teal RTYB 101 item under Betting Guides (nav._howto_item), and the home page's first-visit card under the product line (front.rtyb101_intro: shown until opened or closed, localStorage rtyb101-intro). Next: admin editing for Advanced.
 
 ## Footer
 

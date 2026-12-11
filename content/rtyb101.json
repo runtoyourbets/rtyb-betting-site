@@ -820,7 +820,7 @@
  "on_index": [
   "picks"
  ],
- "howto_live": false,
+ "howto_live": true,
  "advanced": {},
  "howto_sport_pills": false
 }
