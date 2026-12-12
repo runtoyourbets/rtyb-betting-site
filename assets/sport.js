@@ -6762,7 +6762,12 @@
   // NHL's data.json is its own shape; its Matchups, Stats, Trends and Teams pages read the shared shape (nhl/sport.json)
   var DATA_FILE = SPORT_SLUG === 'nhl' && ['games', 'stats', 'splits', 'days', 'combos', 'edges', 'trends', 'teams', 'team', 'h2h', 'streaks'].indexOf(SECTION) !== -1 ? 'sport.json' : 'data.json';
   // the hub (/{sport}/) is all static HTML (scripts/front.py sections)
-  if (SECTION === 'due') fetch(dataUrl(SPORT_SLUG + '/due.json')).then(function(r) { return r.json(); }).then(function(data) {
+  // Premium lockdown, stage 3 (Dec 11): the public due.json has the first segment's numbers only; a
+  // Premium member's comes whole from the Worker (the public one if that fails)
+  var duePub = function() { return fetch(dataUrl(SPORT_SLUG + '/due.json')).then(function(r) { return r.json(); }); };
+  var RA = window.RTYBAccess;
+  if (SECTION === 'due') (RA && RA.premiumFile && RA.getState && RA.getState() === 'premium'
+      ? RA.premiumFile(SPORT_SLUG + '/due.json').then(function(d) { return d || duePub(); }) : duePub()).then(function(data) {
     DUE = data;
     if (DUE.seasons && DUE.seasons.length) renderDue();
     else app.innerHTML = emptyNote('No graded games yet.');

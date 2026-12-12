@@ -150,8 +150,14 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   to the private repo runtoyourbets/rtyb-premium (secret PREMIUM_TOKEN) before the pages go out. The Worker's
   /premium/h2h (Worker secret PREMIUM_TOKEN) hands them to a signed-in Premium or Comp member only; access_client.js
   premiumFill puts them back. A page kept between rewrites needs its bundle (h2h.premium_kept), else both are written
-  again. Next: stage 2, the Picks, Trends and Streaks lists (home, hubs, sport pages); stage 3, the Premium segments'
-  data (data.json), team pages' Premium lists, h2h.json's angle.
+  again. Stage 2, Picks (Dec 11): the public picks/cards.json keeps each sport's 4 free picks' bodies (picks_pages.free_ids);
+  every card's are the private repo's picks/cards.json (Worker /premium/file; data-pk-prem cards are Premium); the full
+  log is premium/picks_log_v2.json, the public picks_log_v2.json only picks whose game started (picks_v2.public_log).
+  Stage 3 (Dec 11): team pages' Premium streaks and Team Trends (premium.split_team, bundle premium/h2h/{sport}/teams/
+  {slug}.json) and their past seasons (premium/h2h/.../{slug}/season-{year}.json, assets/matchup.js asks the Worker);
+  Due Factor's segments after the first (due_factor.public_doc; the full file in the private repo, sport.js asks the
+  Worker). Still public: Team / Matchup Trends and Day of Week are computed in the browser from data.json (the free
+  pages' data); League Trends (trends.json) and Streaks (streaks.json) could be split like Picks.
 - Guests (Chris, Dec 9; config/access.json): Matchups and Odds open today and the last 2 days (football:
   this week and last); an older day shows a "See past matchups / odds free" card under the date bar
   (sport.js guestPastLocked / lockPast). The 2nd Half is free-account everywhere but Odds (actions

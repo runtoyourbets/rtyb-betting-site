@@ -65,7 +65,12 @@
         if (tpast.getAttribute('data-file') === tfile) return;
         tpast.setAttribute('data-file', tfile);
         tpast.innerHTML = '<p class="mx-none">Loading ' + tlabel + '&hellip;</p>';
-        SEASONS[tfile] = SEASONS[tfile] || fetch(tfile).then(function(r) { return r.ok ? r.text() : ''; });
+        // Premium lockdown, stage 3 (Dec 11): a past season's sections come from the Worker for a
+        // Premium member (the private repo); the public file is gone
+        var tm = location.pathname.match(/([a-z0-9-]+\/teams\/[a-z0-9-]+)\/?(?:index\.html)?$/), ty = (tfile.match(/season-(\d{4})\.html/) || [])[1];
+        SEASONS[tfile] = SEASONS[tfile] || (tm && ty && window.RTYBAccess && window.RTYBAccess.premiumBundle
+          ? window.RTYBAccess.premiumBundle(tm[1] + '/season-' + ty).then(function(j) { return (j && j.ok && j.html) || ''; })
+          : fetch(tfile).then(function(r) { return r.ok ? r.text() : ''; }));
         SEASONS[tfile].then(function(h) {
           if (tpast.getAttribute('data-file') !== tfile) return;
           var tmp = doc.createElement('div');

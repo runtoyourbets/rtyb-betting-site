@@ -85,3 +85,16 @@ class SplitTest(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class TeamSplitTest(unittest.TestCase):
+    """Stage 3 (Dec 11): a team page's Premium streaks and Team Trends leave the page too."""
+    def test_team_lists(self):
+        page = ('<section class="mx-sec" id="tp-streaks"><div class="mx-card"><ul class="mx-list">'
+                + ''.join(stk(i) for i in range(5)) + '</ul></div><div class="tt-box"><div class="tr-cards tt-cards">'
+                + ''.join(tt(i) for i in range(5)) + '</div></div></section>')
+        pub, items = premium.split_team(page)
+        self.assertEqual(len(items), 2 + 2)
+        self.assertNotIn('SECRETSTK4 ', pub)
+        self.assertNotIn('SECRET4%', pub)
+        self.assertIn('SECRET2%', pub)

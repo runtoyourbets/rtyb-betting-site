@@ -75,6 +75,7 @@ import daily  # noqa: E402
 import due_factor  # noqa: E402
 import streaks  # noqa: E402
 import h2h  # noqa: E402
+import premium  # noqa: E402
 import preview  # noqa: E402
 import home  # noqa: E402
 import front  # noqa: E402
@@ -840,17 +841,20 @@ def team_detail_html(sport, team, teams=None):
     # (season-{season}.html), loaded by assets/matchup.js when picked
     team_dir = os.path.join(ROOT, sport['slug'], 'teams', team['slug'])
     opts = []
+    folder = f"{sport['slug']}/teams"
     for a in (doc or {}).get('archives') or []:
         frag = bodies.get(f"{key}@{a['season']}")
         name = f"season-{a['season']}.html"
         if frag:
-            os.makedirs(team_dir, exist_ok=True)
-            with open(os.path.join(team_dir, name), 'w', encoding='utf-8') as f:
-                f.write(frag.replace('__ROOT__/', '../../../'))
+            # Premium lockdown, stage 3 (Dec 11): past seasons are Premium, so their sections go to
+            # the private repo only; a Premium member's browser gets them from the Worker
+            premium.write_fragment(folder, team['slug'], a['season'], frag.replace('__ROOT__/', '../../../'))
             opts.append((('last' if not opts else f'old{len(opts)}'), a['label'], name))
     for old in glob.glob(os.path.join(team_dir, 'season-*.html')):
-        if os.path.basename(old) not in {o[2] for o in opts}:
-            os.remove(old)
+        os.remove(old)   # the public copies (before Dec 11)
+    # this season's Premium streaks and Team Trends leave the page (stage 3; the matchup pages' way)
+    html, items = premium.split_team(html)
+    premium.write_bundle(folder, team['slug'], items)
     if opts:
         # the season pills under each section's header (Chris, Dec 7), not one bar on top:
         # every section picks its own season (assets/matchup.js swaps that section's body)

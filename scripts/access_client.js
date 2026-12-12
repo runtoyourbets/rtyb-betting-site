@@ -892,7 +892,7 @@
     return null;
   }
 
-  window.RTYBAccess = { guestDays: CFG.games_guest_days, root: ROOT, getState: getState, getTier: getState, routes: CFG.routes, copy: CFG.copy, setState: setState, canSee: canSee, limit: limit, apply: apply, open: openModal };
+  window.RTYBAccess = { premiumBundle: function(p) { return premiumBundle(p); }, premiumFile: function(p) { return premiumFile(p); }, guestDays: CFG.games_guest_days, root: ROOT, getState: getState, getTier: getState, routes: CFG.routes, copy: CFG.copy, setState: setState, canSee: canSee, limit: limit, apply: apply, open: openModal };
   function init() {
     hideCss();
     // any account change (the avatar menu's Sign out too) re-gates the page
@@ -938,9 +938,21 @@
       }).then(function(r) { return r.ok ? r.json() : null; }).then(function(j) { return j && j.ok ? j.data : null; });
     })['catch'](function() { return null; });
   }
+  // a private bundle for a Premium member (Worker /premium/h2h): a team page's past season, {html}
+  function premiumBundle(path) {
+    if (!window.fetch || getState() !== 'premium') return Promise.resolve(null);
+    return Promise.resolve(SESS).then(function(s) {
+      s = s || readSess();
+      if (!s || !s.access_token) return null;
+      return fetch(WORKER + '/premium/h2h', {
+        method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + s.access_token },
+        body: JSON.stringify({ path: path })
+      }).then(function(r) { return r.ok ? r.json() : null; });
+    })['catch'](function() { return null; });
+  }
   function premiumFill() {
     if (PV_STATE || getState() !== 'premium' || !window.fetch || !document.querySelector('[data-pv]')) return;
-    var m = location.pathname.match(/([a-z0-9-]+\/matchups\/[a-z0-9-]+-vs-[a-z0-9-]+)\/?(?:index\.html)?$/);
+    var m = location.pathname.match(/([a-z0-9-]+\/(?:matchups\/[a-z0-9-]+-vs-[a-z0-9-]+|teams\/[a-z0-9-]+))\/?(?:index\.html)?$/);   // matchup and team pages (stage 3)
     if (!m) return;
     var st = readSess();
     if (!SESS && (!st || !st.expires_at || st.expires_at * 1000 < Date.now() + 60000)) return;   // syncPlan refreshes the sign-in first, then calls again

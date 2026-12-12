@@ -301,9 +301,24 @@ def build(sp):
             'seasons': seasons}
 
 
+def public_doc(doc):
+    """Premium lockdown, stage 3 (Dec 11): Due Factor's first segment is free, every other segment is
+    Premium (config/access.json due-segment), so the public due.json keeps the first segment's
+    numbers only; the others' markets stay as empty shells (the page's pills still list them). The
+    full file is the private repo's {slug}/due.json, which the Worker hands to Premium (/premium/file)."""
+    first = (doc.get('segs') or [{}])[0].get('k')
+    out = dict(doc, seasons=[])
+    for s in doc.get('seasons') or []:
+        c = {k: (v if k == first else {m: {'ro': 0, 'd': {}} for m in v}) for k, v in (s.get('c') or {}).items()}
+        out['seasons'].append(dict(s, c=c))
+    return out
+
+
 def write_data(sp):
     doc = build(sp)
-    sport_build.write_json(os.path.join(ROOT, sp['slug'], 'due.json'), doc)
+    if os.path.isdir(os.path.join(ROOT, 'premium')):
+        sport_build.write_json(os.path.join(ROOT, 'premium', sp['slug'], 'due.json'), doc)
+    sport_build.write_json(os.path.join(ROOT, sp['slug'], 'due.json'), public_doc(doc))
     return doc
 
 
@@ -370,7 +385,7 @@ def _sum(days, keys):
 def strip_item(sp, today):
     if not sports.in_season(sp, today):
         return None
-    doc = _read(os.path.join(ROOT, sp['slug'], 'due.json')) or build(sp)
+    doc = _read(os.path.join(ROOT, 'premium', sp['slug'], 'due.json')) or _read(os.path.join(ROOT, sp['slug'], 'due.json')) or build(sp)
     s = next((x for x in doc.get('seasons') or [] if x.get('cur')), None)
     if not s:
         return None

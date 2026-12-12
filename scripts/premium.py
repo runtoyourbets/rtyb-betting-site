@@ -108,11 +108,22 @@ def stub(item, pv):
     return f'<{tag}{keep} data-pv="{pv}">{inner}</{tag}>'
 
 
-def split_h2h(html):
+TEAM_LISTS = (   # team pages (stage 3, Dec 11): Current Streaks and Team Trends sit in #tp-streaks
+    ('team.streaks', re.compile(r'<ul class="mx-list">'), 'tp-streaks'),
+    ('team.trends', re.compile(r'<div class="tr-cards tt-cards">'), 'tp-streaks'),
+)
+
+
+def split_team(html):
+    """(public html, {pv: real card html}) for one team page body."""
+    return split_h2h(html, TEAM_LISTS)
+
+
+def split_h2h(html, lists=H2H_LISTS):
     """(public html, {pv: real card html}) for one matchup page body."""
     items = {}
     cuts = []   # (a, b, replacement)
-    for kind, opener, sid in H2H_LISTS:
+    for kind, opener, sid in lists:
         sec = _section(html, sid)
         if not sec:
             continue
@@ -158,3 +169,11 @@ def write_bundle(folder, slug, items):
     os.makedirs(os.path.dirname(p), exist_ok=True)
     with open(p, 'w', encoding='utf-8') as f:
         json.dump({'items': items}, f, ensure_ascii=False, separators=(',', ':'))
+
+
+def write_fragment(folder, slug, season, html):
+    """A past season's team page sections (Premium, stage 3): premium/h2h/{folder}/{slug}/season-{season}.json."""
+    p = os.path.join(OUT, 'h2h', folder, slug, f'season-{season}.json')
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p, 'w', encoding='utf-8') as f:
+        json.dump({'html': html}, f, ensure_ascii=False, separators=(',', ':'))
