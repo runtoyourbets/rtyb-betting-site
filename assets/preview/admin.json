@@ -13,6 +13,16 @@
  "pieces": {
   "all": [
    {
+    "date": "2026-12-12",
+    "headline": "No Both Teams to Score in 82% (28-6) of Oilers First Periods",
+    "live": false,
+    "page": "ops-n2viaz/preview/all-2026-12-12/",
+    "path": "content/drafts/all-preview-2026-12-12.md",
+    "published": null,
+    "week": null,
+    "written": "2026-12-12T13:07Z"
+   },
+   {
     "date": "2026-12-11",
     "headline": "Denver Unders Hit 80% in First Halves as UTSA Awaits",
     "live": false,
@@ -75,6 +85,16 @@
   ],
   "nba": [
    {
+    "date": "2026-12-12",
+    "headline": "Milwaukee Bucks First Quarters Have Gone Under 76% (19-6)",
+    "live": false,
+    "page": "ops-n2viaz/preview/nba-2026-12-12/",
+    "path": "content/drafts/nba-preview-2026-12-12.md",
+    "published": null,
+    "week": null,
+    "written": "2026-12-12T13:04Z"
+   },
+   {
     "date": "2026-12-11",
     "headline": "Celtics First Quarters Have Gone Under in 19 of 24 Games",
     "live": false,
@@ -126,6 +146,16 @@
    }
   ],
   "ncaab": [
+   {
+    "date": "2026-12-12",
+    "headline": "Long Island University First Halves Keep Going Under: 9 of 11",
+    "live": false,
+    "page": "ops-n2viaz/preview/ncaab-2026-12-12/",
+    "path": "content/drafts/ncaab-preview-2026-12-12.md",
+    "published": null,
+    "week": null,
+    "written": "2026-12-12T13:06Z"
+   },
    {
     "date": "2026-12-11",
     "headline": "Denver Has Gone Under in 8 of 10 First Halves",
@@ -272,6 +302,16 @@
    }
   ],
   "nhl": [
+   {
+    "date": "2026-12-12",
+    "headline": "Oilers First Periods: Both Teams Fail to Score 82% (28-6)",
+    "live": false,
+    "page": "ops-n2viaz/preview/nhl-2026-12-12/",
+    "path": "content/drafts/nhl-preview-2026-12-12.md",
+    "published": null,
+    "week": null,
+    "written": "2026-12-12T13:05Z"
+   },
    {
     "date": "2026-12-11",
     "headline": "Carolina Hurricanes First Periods: One Team Held Scoreless 77% (23-7)",
