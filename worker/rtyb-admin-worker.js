@@ -1059,6 +1059,33 @@ async function memberFromToken(env, request) {
 const PREMIUM_REPO = "runtoyourbets/rtyb-premium";
 const H2H_PATH_RE = /^[a-z0-9-]+\/matchups\/[a-z0-9-]+-vs-[a-z0-9-]+$/;
 
+// POST /premium/file {path}: a private file for a Premium or Comp member (stage 2, Dec 11): the picks' bodies
+// (picks/cards.json), each sport's Trends and Streaks files. Only these paths; cached a minute.
+const PREMIUM_FILE_RE = /^(picks\/cards\.json|[a-z-]+\/(trends|streaks)\.json)$/;
+
+async function premiumFile(request, env) {
+  let body = {};
+  try { body = await request.json(); } catch { body = {}; }
+  const path = String(body.path || "");
+  if (!PREMIUM_FILE_RE.test(path)) return json({ ok: false, error: "Bad path" }, 400);
+  const user = await memberFromToken(env, request);
+  if (!user) return json({ ok: false, error: "Sign in again" }, 401);
+  const p = await profileOf(env, user.id);
+  if (!p || p.plan !== "premium") return json({ ok: false, error: "Premium only" }, 403);
+  const cache = caches.default, key = new Request(`https://premium.cache/file/${path}`);
+  let r = await cache.match(key);
+  if (!r) {
+    const g = await fetch(`https://api.github.com/repos/${PREMIUM_REPO}/contents/${path}?ref=main`, { headers: {
+      "Authorization": `Bearer ${String(env.PREMIUM_TOKEN || "").replace(/\s+/g, "")}`,
+      "Accept": "application/vnd.github.raw+json", "User-Agent": "rtyb-admin-worker", "X-GitHub-Api-Version": "2022-11-28" } });
+    if (g.status === 404) return json({ ok: false, error: "Not found" }, 404);
+    if (!g.ok) throw new Error(`GitHub ${g.status}`);
+    r = new Response(await g.text(), { headers: { "Content-Type": "application/json", "Cache-Control": "max-age=60" } });
+    await cache.put(key, r.clone());
+  }
+  return new Response(JSON.stringify({ ok: true, data: await r.json() }), { headers: { "Content-Type": "application/json", ...CORS_HEADERS } });
+}
+
 async function premiumH2h(request, env) {
   let body = {};
   try { body = await request.json(); } catch { body = {}; }
@@ -1578,6 +1605,10 @@ export default {
           const r = await deviceCheckIn(env, user, body);
           return r.ok ? json(r) : json({ ok: false, error: r.detail }, r.status);
         } catch (e) { console.log(`devices: ${e.message}`); return json({ ok: false, error: "Unavailable" }, 502); }
+      }
+      if (path === "/premium/file") {
+        try { return await premiumFile(request, env); }
+        catch (e) { console.log(`premium file: ${e.message}`); return json({ ok: false, error: "Unavailable" }, 502); }
       }
       if (path === "/premium/h2h") {
         try { return await premiumH2h(request, env); }
