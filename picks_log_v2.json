@@ -386,13 +386,14 @@
    "sel": "home",
    "sport": "nba",
    "start": "2026-12-12T01:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Plus",
     "Hot",
     "Due"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.9259
   },
   "nba|401909456|1q|total|lo": {
    "against": 3,
@@ -444,7 +445,7 @@
    "sel": "lo",
    "sport": "nba",
    "start": "2026-12-12T01:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Rider",
@@ -452,7 +453,8 @@
     "Fresh",
     "Home Cooking"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.8696
   },
   "nba|401910068|1h|ml|home": {
    "against": 0,
@@ -6795,12 +6797,13 @@
    "sel": "away",
    "sport": "ncaab",
    "start": "2026-12-12T01:30Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Rider"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "ncaab|401911040|game|ml|away": {
    "against": 0,
