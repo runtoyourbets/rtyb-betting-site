@@ -5810,13 +5810,14 @@
    "sel": "lo",
    "sport": "ncaab",
    "start": "2026-12-12T01:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Under",
     "Rider",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "ncaab|401909519|1h|ats|home": {
    "against": 0,
@@ -23391,13 +23392,14 @@
    "sel": "lo",
    "sport": "nhl",
    "start": "2026-12-12T00:00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Under",
     "Hot",
     "Road Weary"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nhl|2026020511|1p|ml|away": {
    "against": 0,
@@ -23441,12 +23443,13 @@
    "sel": "away",
    "sport": "nhl",
    "start": "2026-12-12T00:00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Plus",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nhl|2026020512|1p|ml3|tie": {
    "against": 0,
@@ -23489,12 +23492,13 @@
    "sel": "tie",
    "sport": "nhl",
    "start": "2026-12-12T00:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Plus",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 1.9
   },
   "nhl|2026020512|game|total|lo": {
    "against": 0,
@@ -23541,10 +23545,171 @@
    "sel": "lo",
    "sport": "nhl",
    "start": "2026-12-12T00:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Rider",
+    "Hot"
+   ],
+   "tier": "B",
+   "units": 0.8197
+  },
+  "nhl|2026020513|1p|ml|away": {
+   "against": 0,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "LA",
+   "close": {
+    "line": null,
+    "price": -125
+   },
+   "clv": -0.0097,
+   "date": "2026-12-11",
+   "evidence": [
+    "E1",
+    "E5",
+    "E3",
+    "E9"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "2026020513",
+   "home": "SJ",
+   "id": "nhl|2026020513|1p|ml|away",
+   "line": null,
+   "lines": [
+    "SJ 1P ml, season badge 20% (5-20) +10.32u",
+    "League: Fade teams off a loss 56% (96-75) +4.81u",
+    "SJ 1P ml, Last 10 20% (2-8) +4.18u"
+   ],
+   "mkt": "ml",
+   "net": 6,
+   "other": null,
+   "pick": "LA 1P ML",
+   "posted": "2026-12-11T05:07Z",
+   "price": -130,
+   "says": [
+    "SJ has won the 1st period in just 5 of 25 this season (20%).",
+    "League trend: fading teams off a loss is 96-75 (56%) this season.",
+    "SJ has won the 1st period in just 2 of its last 10 (20%).",
+    "With Askarov in goal, SJ is 2-15 in 1st periods."
+   ],
+   "seg": "1p",
+   "sel": "away",
+   "sport": "nhl",
+   "start": "2026-12-12T03:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Hot"
+   ],
+   "tier": "A"
+  },
+  "nhl|2026020513|1p|total|hi": {
+   "against": 0,
+   "agree": 5,
+   "align": "Aligned",
+   "away": "LA",
+   "close": {
+    "line": 1.5,
+    "price": -140
+   },
+   "clv": 0.0089,
+   "clv_line": 0.0,
+   "date": "2026-12-11",
+   "evidence": [
+    "E1",
+    "E3",
+    "E4",
+    "E6",
+    "E8"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "2026020513",
+   "home": "SJ",
+   "id": "nhl|2026020513|1p|total|hi",
+   "line": 1.5,
+   "lines": [
+    "SJ 1P total, leans O 21 of 35",
+    "SJ 1P total, Last 10 80% (8-2) +3.34u",
+    "SJ 1P total, 3 straight O"
+   ],
+   "mkt": "total",
+   "net": 5,
+   "other": null,
+   "pick": "1P Over 1.5",
+   "posted": "2026-12-11T05:07Z",
+   "price": -135,
+   "says": [
+    "SJ has gone Over in the 1st period in 21 of 35 this season.",
+    "SJ has gone Over in the 1st period in 8 of its last 10 (80%).",
+    "SJ has gone Over in 3 straight 1st periods.",
+    "SJ has gone Over in the 1st period in 8 of 9 in a 3rd game in 4 nights.",
+    "Season scoring averages project 2.0 in the 1st period, against a total of 1.5."
+   ],
+   "seg": "1p",
+   "sel": "hi",
+   "sport": "nhl",
+   "start": "2026-12-12T03:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Rider",
+    "Hot",
+    "Tired"
+   ],
+   "tier": "B"
+  },
+  "nhl|2026020513|game|ml|away": {
+   "against": 1,
+   "agree": 4,
+   "align": "Split",
+   "away": "LA",
+   "close": {
+    "line": null,
+    "price": -133
+   },
+   "clv": 0.0172,
+   "date": "2026-12-11",
+   "evidence": [
+    "E5",
+    "E3",
+    "E1",
+    "E3"
+   ],
+   "evidence_against": [
+    "E7"
+   ],
+   "for": 5,
+   "game": "2026020513",
+   "home": "SJ",
+   "id": "nhl|2026020513|game|ml|away",
+   "line": null,
+   "lines": [
+    "League: Back road favorites 63% (120-70) +15.30u",
+    "LA GAME ml, Last 10 80% (8-2) +6.17u",
+    "SJ GAME ml, leans L 21 of 35"
+   ],
+   "mkt": "ml",
+   "net": 4,
+   "other": "Due: league-wide, full-game underdogs have hit 27% over the last 7 days, against 38% on the season.",
+   "pick": "LA Game ML",
+   "posted": "2026-12-11T05:07Z",
+   "price": -124,
+   "says": [
+    "League trend: backing road favorites is 120-70 (63%) this season.",
+    "SJ has lost in 21 of 35 this season.",
+    "LA has won in 8 of its last 10 (80%).",
+    "SJ has won in just 3 of its last 10 (30%)."
+   ],
+   "seg": "game",
+   "sel": "away",
+   "sport": "nhl",
+   "start": "2026-12-12T03:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
     "Hot"
    ],
    "tier": "B"
