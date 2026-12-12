@@ -1828,6 +1828,11 @@ def main():
     seo.KEEP = {sp['slug'] for sp in sports.SPORTS if sp['key'] in _REBUILD and not _REBUILD[sp['key']]}
     import linecheck
     print('Line Check:', linecheck.write_all())   # {slug}/linecheck.json: every game's open, now and move (the badge)
+    try:   # RTYB Edge beyond the NHL (Chris, Dec 12): College Basketball 1H spots, after Line Check, private repo only
+        import edge_more
+        print('RTYB Edge (more):', edge_more.build())
+    except Exception as e:   # never stops the build
+        print(f'RTYB Edge (more): skipped ({e})')
     sitemap_urls = seo.finish()
     print('content/seo: {title} titles, {description} descriptions, {about} About blocks'.format(**seo.COUNTS))
     dashed = hyphens.plain_files()   # plain hyphens in everything written, content/ included

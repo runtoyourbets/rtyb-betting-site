@@ -396,7 +396,7 @@
 
     <div id="edgeView" hidden>
       <div class="card">
-        <h2>RTYB Edge: NHL</h2>
+        <h2>RTYB Edge</h2>
         <p class="sub" style="margin-bottom:0">Tonight&rsquo;s and tomorrow&rsquo;s spots from the xG systems that held up in every season of the backtests, graded at the saved prices. Only you see this page; nothing here is on the site. Pick the ones you like and write them up. Lines and goalies as of the last refresh; a system shows up once the books post its line.</p>
         <div id="edgeSystems"></div>
         <div id="edgeList"><p class="empty">Loading&hellip;</p></div>
@@ -2639,11 +2639,12 @@
   // ---- RTYB Edge (Chris, Dec 11; scripts/nhl_edge_today.py -> the private repo's edge/nhl.json, worker /edge/get) ----
   var edgeLoaded = false;
   function edgePrice(p) { return p == null ? '' : (p > 0 ? '+' + p : String(p)); }
+  var EG_SPORT = { nhl: 'NHL', ncaab: 'College Basketball', nfl: 'NFL', nba: 'NBA', ncaaf: 'College Football' };
   function renderEdge(doc) {
     var sys = doc.systems || {}, spots = doc.spots || [];
     document.getElementById('edgeSystems').innerHTML = '<div class="eg-sys">' + Object.keys(sys).map(function(k) {
       var x = sys[k];
-      return '<div class="eg-sy"><b>' + escHtml(x.name) + '</b><span>' + escHtml(x.rule) + '</span><span class="eg-rec">' + escHtml(x.record) + '</span></div>';
+      return '<div class="eg-sy"><b>' + escHtml((EG_SPORT[x.sport || 'nhl'] || '') + ' · ' + x.name) + '</b><span>' + escHtml(x.rule) + '</span><span class="eg-rec">' + escHtml(x.record) + '</span></div>';
     }).join('') + '</div>';
     if (!spots.length) { document.getElementById('edgeList').innerHTML = '<p class="empty">No spots tonight or tomorrow yet.</p>'; return; }
     var day = '';
@@ -2652,11 +2653,11 @@
       day = x.date;
       var when = ''; try { when = new Date(x.start).toLocaleString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' }) + ' ET'; } catch (e) {}
       var gl = x.goalies || {};
-      return head + '<div class="eg-row"><div class="eg-top"><span class="eg-name">' + escHtml(x.name) + '</span><span class="eg-when">' + escHtml(x.away + ' @ ' + x.home + ' · ' + when) + '</span></div>' +
+      return head + '<div class="eg-row"><div class="eg-top"><span class="eg-name">' + escHtml(EG_SPORT[x.sport || 'nhl'] || '') + ' · ' + escHtml(x.name) + '</span><span class="eg-when">' + escHtml(x.away + ' @ ' + x.home + ' · ' + when) + '</span></div>' +
         '<div class="eg-bet">' + escHtml(x.bet) + ' <b>' + escHtml(edgePrice(x.price)) + '</b></div>' +
         '<div class="eg-story">' + escHtml(x.story) + '</div>' +
         ((x.conflict || []).length ? '<div class="eg-warn">Pulls the other way from: ' + escHtml(x.conflict.join(' · ')) + '. Pick one side or skip this game.</div>' : '') +
-        '<div class="eg-meta">Goalies: ' + escHtml((gl.away || '?') + ' vs ' + (gl.home || '?')) + (gl.confirmed ? ' (confirmed)' : ' (not all confirmed)') + ' · System: ' + escHtml(x.record) + '</div></div>';
+        '<div class="eg-meta">' + ((x.sport || 'nhl') === 'nhl' ? 'Goalies: ' + escHtml((gl.away || '?') + ' vs ' + (gl.home || '?')) + (gl.confirmed ? ' (confirmed)' : ' (not all confirmed)') + ' · ' : '') + 'System: ' + escHtml(x.record) + '</div></div>';
     }).join('');
   }
   function loadEdge() {

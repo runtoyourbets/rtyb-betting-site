@@ -100,6 +100,12 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   straight -> 1P team total Under, 5+ -> team total Under; the model's 2-way 1P moneyline 5+ points better than
   the market) to premium/edge/nhl.json (private repo); admin's Edge tab reads it (worker /edge/get). Season-long
   xG matchups lost: the market prices them. Next: Chris posts picks to a Premium Edge section, graded in public.
+  RTYB Edge, more sports (Chris, Dec 12; scripts/edge_more.py, after Line Check in build_site): College Basketball 1H
+  spots from our luck-adjusted efficiency model (3P% / FT% at the league's; prior ratings data_feed/edge/ncaab_prior.json,
+  this season's ESPN team box scores from the SportsDataverse release replayed each run; non-D1 visitors never move a
+  rating): 3+ pts off the 1H spread, Nov-Dec only, Line Check not Disagree (backtest +8.5% / +17.5% / +7.4%). Appended
+  to premium/edge/nhl.json with sport (no Worker change); the Edge tab shows the sport and the goalie line for NHL only.
+  The research (all sports, what passed and what the books price): the "Edge Plays research" doc, Dec 12.
 - The Big Numbers keep up with the clock (Chris, Dec 10; bignums.ALTS / live_attr, front.BN_PICK_JS rtybBnLive):
   each market's card carries its game's start and the next 4 games in line (hidden); on load and every minute the
   page shows each market's first game still to start, so a card never waits for a rebuild. A segment or sport with
