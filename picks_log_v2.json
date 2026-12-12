@@ -7009,6 +7009,165 @@
    "tier": "A",
    "units": 0.9524
   },
+  "ncaab|401911049|game|ml|home": {
+   "against": 0,
+   "agree": 4,
+   "align": "Aligned",
+   "away": "central-michigan-chippewas",
+   "close": {
+    "line": null,
+    "price": -240
+   },
+   "clv": 0.0,
+   "date": "2026-12-12",
+   "evidence": [
+    "E4",
+    "E1",
+    "E1",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401911049",
+   "home": "eastern-michigan-eagles",
+   "id": "ncaab|401911049|game|ml|home",
+   "line": null,
+   "lines": [
+    "CMU GAME ml, 6 straight L",
+    "CMU GAME ml, leans L 6 of 10",
+    "EMU GAME ml, leans W 6 of 10"
+   ],
+   "mkt": "ml",
+   "net": 5,
+   "other": null,
+   "pick": "EMU Game ML",
+   "posted": "2026-12-12T05:19Z",
+   "price": -240,
+   "says": [
+    "CMU has lost 6 straight games.",
+    "CMU has lost in 6 of 10 this season.",
+    "EMU has won in 6 of 10 this season.",
+    "Matchup: EMU usually wins and CMU usually doesn't (Mismatch)."
+   ],
+   "seg": "game",
+   "sel": "home",
+   "sport": "ncaab",
+   "start": "2026-12-12T19:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider"
+   ],
+   "tier": "B"
+  },
+  "ncaab|401911049|game|total|hi": {
+   "against": 1,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "central-michigan-chippewas",
+   "close": {
+    "line": 142.5,
+    "price": -105
+   },
+   "clv": 0.0,
+   "clv_line": -2.0,
+   "date": "2026-12-12",
+   "evidence": [
+    "E1",
+    "E4",
+    "E5",
+    "E8"
+   ],
+   "evidence_against": [
+    "E1"
+   ],
+   "for": 7,
+   "game": "401911049",
+   "home": "eastern-michigan-eagles",
+   "id": "ncaab|401911049|game|total|hi",
+   "line": 144.5,
+   "lines": [
+    "CMU GAME total, season badge 89% (8-1) +6.53u",
+    "CMU GAME total, 6 straight O",
+    "League: Over: conference games 59% (61-42) +14.86u"
+   ],
+   "mkt": "total",
+   "net": 6,
+   "other": "EMU has gone Under in 6 of 9 this season.",
+   "pick": "Game Over 144.5",
+   "posted": "2026-12-12T05:19Z",
+   "price": -105,
+   "says": [
+    "CMU has gone Over in 8 of 9 this season (89%).",
+    "CMU has gone Over in 6 straight games.",
+    "League trend: conference games have gone Over, 61-42 (59%) this season.",
+    "Season scoring averages project 150.3, against a total of 144.5."
+   ],
+   "seg": "game",
+   "sel": "hi",
+   "sport": "ncaab",
+   "start": "2026-12-12T19:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Rider"
+   ],
+   "tier": "A"
+  },
+  "ncaab|401911050|1h|total|lo": {
+   "against": 0,
+   "agree": 5,
+   "align": "Mixed",
+   "away": "toledo-rockets",
+   "close": {
+    "line": 70.5,
+    "price": -115
+   },
+   "clv": -0.0303,
+   "clv_line": 2.0,
+   "date": "2026-12-12",
+   "evidence": [
+    "E1",
+    "E1",
+    "E3",
+    "E2",
+    "E8"
+   ],
+   "evidence_against": [],
+   "for": 7,
+   "game": "401911050",
+   "home": "western-michigan-broncos",
+   "id": "ncaab|401911050|1h|total|lo",
+   "line": 72.5,
+   "lines": [
+    "TOL 1H total, season badge 80% (8-2) +5.24u",
+    "WMU 1H total, season badge 75% (6-2) +3.46u",
+    "TOL 1H total, Last 10 80% (8-2) +5.24u"
+   ],
+   "mkt": "total",
+   "net": 7,
+   "other": null,
+   "pick": "1H Under 72.5",
+   "posted": "2026-12-12T05:19Z",
+   "price": -130,
+   "says": [
+    "TOL has gone Under in the 1st half in 8 of 10 this season (80%).",
+    "WMU has gone Under in the 1st half in 6 of 8 this season (75%).",
+    "Matchup: both teams lean Under in the 1st half (Lockdown).",
+    "TOL has gone Under in the 1st half in 8 of its last 10 (80%).",
+    "Season scoring averages project 66.0 in the 1st half, against a total of 72.5."
+   ],
+   "seg": "1h",
+   "sel": "lo",
+   "sport": "ncaab",
+   "start": "2026-12-12T19:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Hot"
+   ],
+   "tier": "A"
+  },
   "ncaab|401911243|game|total|hi": {
    "against": 0,
    "agree": 6,
@@ -8448,6 +8607,58 @@
    "tier": "A",
    "units": -1.0
   },
+  "ncaab|401917908|game|ats|home": {
+   "against": 0,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "west-georgia-wolves",
+   "close": {
+    "line": -40.5,
+    "price": -105
+   },
+   "clv": 0.0,
+   "clv_line": -2.0,
+   "date": "2026-12-12",
+   "evidence": [
+    "E1",
+    "E1",
+    "E3",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401917908",
+   "home": "vanderbilt-commodores",
+   "id": "ncaab|401917908|game|ats|home",
+   "line": -42.5,
+   "lines": [
+    "VAN GAME ats, season badge 80% (8-2) +5.47u",
+    "WGA GAME ats, leans L 5 of 7",
+    "VAN GAME ats, Last 10 80% (8-2) +5.47u"
+   ],
+   "mkt": "ats",
+   "net": 5,
+   "other": null,
+   "pick": "VAN Game Spread -42.5",
+   "posted": "2026-12-12T05:19Z",
+   "price": -105,
+   "says": [
+    "VAN has covered in 8 of 10 this season (80%).",
+    "WGA has failed to cover in 5 of 7 this season.",
+    "Matchup: VAN usually covers and WGA usually doesn't (Mismatch).",
+    "VAN has covered in 8 of its last 10 (80%)."
+   ],
+   "seg": "game",
+   "sel": "home",
+   "sport": "ncaab",
+   "start": "2026-12-12T19:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Hot"
+   ],
+   "tier": "B"
+  },
   "ncaab|401917970|game|ml|home": {
    "against": 0,
    "agree": 3,
@@ -8497,6 +8708,58 @@
    ],
    "tier": "B",
    "units": -1.0
+  },
+  "ncaab|401917986|game|ats|home": {
+   "against": 0,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "ul-monroe-warhawks",
+   "close": {
+    "line": -31.0,
+    "price": -105
+   },
+   "clv": -0.0116,
+   "clv_line": 0.5,
+   "date": "2026-12-12",
+   "evidence": [
+    "E1",
+    "E1",
+    "E3",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "401917986",
+   "home": "ole-miss-rebels",
+   "id": "ncaab|401917986|game|ats|home",
+   "line": -30.5,
+   "lines": [
+    "ULM GAME ats, season badge 30% (3-7) +3.59u",
+    "MISS GAME ats, season badge 78% (7-2) +4.62u",
+    "ULM GAME ats, Last 10 30% (3-7) +3.59u"
+   ],
+   "mkt": "ats",
+   "net": 6,
+   "other": null,
+   "pick": "MISS Game Spread -30.5",
+   "posted": "2026-12-12T05:19Z",
+   "price": -110,
+   "says": [
+    "ULM has covered in just 3 of 10 this season (30%).",
+    "MISS has covered in 7 of 9 this season (78%).",
+    "Matchup: MISS usually covers and ULM usually doesn't (Mismatch).",
+    "ULM has covered in just 3 of its last 10 (30%)."
+   ],
+   "seg": "game",
+   "sel": "home",
+   "sport": "ncaab",
+   "start": "2026-12-12T19:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Hot"
+   ],
+   "tier": "A"
   },
   "ncaab|401918060|1h|ats|away": {
    "against": 0,
@@ -11487,6 +11750,116 @@
    "tier": "A",
    "units": -1.0
   },
+  "ncaab|401921888|1h|ats|home": {
+   "against": 0,
+   "agree": 5,
+   "align": "Aligned",
+   "away": "penn-state-nittany-lions",
+   "close": {
+    "line": -16.5,
+    "price": -104
+   },
+   "clv": -0.0357,
+   "clv_line": 0.0,
+   "date": "2026-12-12",
+   "evidence": [
+    "E1",
+    "E4",
+    "E3",
+    "E1",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 7,
+   "game": "401921888",
+   "home": "illinois-fighting-illini",
+   "id": "ncaab|401921888|1h|ats|home",
+   "line": -16.5,
+   "lines": [
+    "PSU 1H ats, season badge 30% (3-7) +3.45u",
+    "PSU 1H ats, 5 straight L",
+    "PSU 1H ats, Last 10 30% (3-7) +3.45u"
+   ],
+   "mkt": "ats",
+   "net": 7,
+   "other": null,
+   "pick": "ILL 1H Spread -16.5",
+   "posted": "2026-12-12T05:19Z",
+   "price": -120,
+   "says": [
+    "PSU has covered the 1st-half spread in just 3 of 10 this season (30%).",
+    "PSU has failed to cover 5 straight 1st-half spreads.",
+    "ILL has covered the 1st-half spread in 6 of 10 this season.",
+    "Matchup: ILL usually covers the 1st half and PSU usually doesn't (Mismatch).",
+    "PSU has covered the 1st-half spread in just 3 of its last 10 (30%)."
+   ],
+   "seg": "1h",
+   "sel": "home",
+   "sport": "ncaab",
+   "start": "2026-12-12T19:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "A"
+  },
+  "ncaab|401921888|1h|total|hi": {
+   "against": 0,
+   "agree": 5,
+   "align": "Aligned",
+   "away": "penn-state-nittany-lions",
+   "close": {
+    "line": 85.5,
+    "price": -110
+   },
+   "clv": 0.0116,
+   "clv_line": 1.0,
+   "date": "2026-12-12",
+   "evidence": [
+    "E1",
+    "E4",
+    "E1",
+    "E3",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 7,
+   "game": "401921888",
+   "home": "illinois-fighting-illini",
+   "id": "ncaab|401921888|1h|total|hi",
+   "line": 84.5,
+   "lines": [
+    "ILL 1H total, season badge 80% (8-2) +5.18u",
+    "ILL 1H total, 5 straight O",
+    "PSU 1H total, leans O 6 of 10"
+   ],
+   "mkt": "total",
+   "net": 7,
+   "other": null,
+   "pick": "1H Over 84.5",
+   "posted": "2026-12-12T05:19Z",
+   "price": -105,
+   "says": [
+    "ILL has gone Over in the 1st half in 8 of 10 this season (80%).",
+    "ILL has gone Over in 5 straight 1st halfs.",
+    "PSU has gone Over in the 1st half in 6 of 10 this season.",
+    "Matchup: both teams lean Over in the 1st half (Fireworks).",
+    "ILL has gone Over in the 1st half in 8 of its last 10 (80%)."
+   ],
+   "seg": "1h",
+   "sel": "hi",
+   "sport": "ncaab",
+   "start": "2026-12-12T19:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "A"
+  },
   "ncaab|401922034|1h|total|lo": {
    "against": 0,
    "agree": 5,
@@ -11650,6 +12023,63 @@
    ],
    "tier": "A",
    "units": 0.9524
+  },
+  "ncaab|401922227|1h|total|lo": {
+   "against": 0,
+   "agree": 6,
+   "align": "Aligned",
+   "away": "north-florida-ospreys",
+   "close": {
+    "line": 74.5,
+    "price": -105
+   },
+   "clv": -0.0333,
+   "clv_line": 1.0,
+   "date": "2026-12-12",
+   "evidence": [
+    "E1",
+    "E1",
+    "E4",
+    "E3",
+    "E2",
+    "E8"
+   ],
+   "evidence_against": [],
+   "for": 9,
+   "game": "401922227",
+   "home": "south-dakota-coyotes",
+   "id": "ncaab|401922227|1h|total|lo",
+   "line": 75.5,
+   "lines": [
+    "UNF 1H total, season badge 75% (6-2) +3.59u",
+    "SDAK 1H total, season badge 73% (8-3) +4.33u",
+    "SDAK 1H total, 8 straight U"
+   ],
+   "mkt": "total",
+   "net": 9,
+   "other": null,
+   "pick": "1H Under 75.5",
+   "posted": "2026-12-12T05:19Z",
+   "price": -120,
+   "says": [
+    "UNF has gone Under in the 1st half in 6 of 8 this season (75%).",
+    "SDAK has gone Under in the 1st half in 8 of 11 this season (73%).",
+    "SDAK has gone Under in 8 straight 1st halfs.",
+    "Matchup: both teams lean Under in the 1st half (Lockdown).",
+    "SDAK has gone Under in the 1st half in 8 of its last 10 (80%).",
+    "Season scoring averages project 71.8 in the 1st half, against a total of 75.5."
+   ],
+   "seg": "1h",
+   "sel": "lo",
+   "sport": "ncaab",
+   "start": "2026-12-12T19:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "A"
   },
   "ncaab|401922234|game|total|hi": {
    "against": 0,
