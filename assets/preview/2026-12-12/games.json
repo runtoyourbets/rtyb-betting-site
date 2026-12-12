@@ -635,7 +635,7 @@
    },
    {
     "label": "NBA · Charlotte Hornets at Washington Wizards · 7:00 PM ET",
-    "trends": 17,
+    "trends": 15,
     "value": "nba:401910091"
    },
    {
@@ -685,7 +685,7 @@
    },
    {
     "label": "NHL · St. Louis Blues at Dallas Stars · 8:00 PM ET",
-    "trends": 8,
+    "trends": 9,
     "value": "nhl:2026020523"
    },
    {
@@ -819,7 +819,7 @@
    },
    {
     "label": "Charlotte Hornets at Washington Wizards · 7:00 PM ET",
-    "trends": 17,
+    "trends": 15,
     "value": "nba:401910091"
    },
    {
@@ -1701,7 +1701,7 @@
    },
    {
     "label": "St. Louis Blues at Dallas Stars · 8:00 PM ET",
-    "trends": 8,
+    "trends": 9,
     "value": "nhl:2026020523"
    },
    {
