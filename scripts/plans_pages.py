@@ -372,7 +372,8 @@ def plans_js():
   // links that pass next along (Sign up free, Sign in, See plans)
   document.querySelectorAll('[data-pl-next]').forEach(function(a) { a.href = withNext(a.getAttribute('href').split('?')[0], n); });
   var msg = document.getElementById('plMsg');
-  function say(t) { if (msg) { msg.textContent = t; msg.hidden = !t; } }
+  var ERR = false;   // the next message is an error (errText): it shows as a callout (Chris, Dec 11)
+  function say(t) { if (msg) { msg.textContent = t; msg.hidden = !t; msg.classList.toggle('pl-err', ERR && !!t); msg.setAttribute('role', ERR ? 'alert' : 'status'); } ERR = false; }
 
   // the signed-in member, or null
   function session() {
@@ -398,6 +399,7 @@ def plans_js():
     });
   }
   function errText(e) {
+    ERR = true;
     var m = (e && e.message) || '';
     if (/already registered|already exists/i.test(m)) return 'That email already has an account. Sign in instead.';
     if (/invalid login|invalid credentials/i.test(m)) return 'That email and password don\\'t match.';

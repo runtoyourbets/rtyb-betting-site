@@ -5037,6 +5037,12 @@ __THEME_HEAD__
   .pl-in:focus { outline: none; border-color: var(--free); box-shadow: 0 0 0 3px var(--free-glow); }
   .pl-form .pl-btn { margin-top: 6px; min-height: 48px; }
   .pl-small { margin: 16px 0 0; color: var(--text-muted); font-family: var(--ff-body); font-size: var(--fs-price); line-height: 1.5; }
+  /* a sign-in / sign-up error (Chris, Dec 11: it was easy to miss): a callout, bigger on a computer */
+  .pl-small.pl-err { display: flex; gap: 10px; align-items: flex-start; margin-top: 14px; padding: 12px 14px; border: 1px solid var(--loss-line);
+    border-left-width: 4px; border-radius: var(--cell-radius); color: var(--text); font-size: var(--fs-body); font-weight: var(--fw-team); }
+  .pl-small.pl-err::before { content: "!"; flex: none; width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid var(--loss-line);
+    display: grid; place-items: center; font-size: var(--fs-price); line-height: 1; color: var(--text); }
+  @media (min-width: 641px) { .pl-small.pl-err { font-size: var(--fs-team); padding: 14px 16px; } }
   .pl-alt { margin: 16px 0 0; text-align: center; color: var(--text-muted); font-family: var(--ff-body); font-size: var(--fs-body); }
   .pl-alt a { display: inline-flex; align-items: center; min-height: 44px; font-weight: var(--fw-team); }
   .pl-up { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 56px; margin-top: 16px; padding: 10px 22px; box-sizing: border-box; border: 1px solid var(--prem-tint-border); border-radius: 14px; background: var(--prem-tint); color: var(--text); font-family: var(--ff-body); font-size: var(--fs-team); text-decoration: none; }
