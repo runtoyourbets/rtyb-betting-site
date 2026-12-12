@@ -36,10 +36,11 @@ jobs:
         run: |
           git config user.name "rtyb-bot"
           git config user.email "actions@users.noreply.github.com"
+          git checkout -- data_feed/oddsapi/usage.jsonl 2>/dev/null || true   # the run's credit log: the refresh owns that file
           git add data_feed/oddsapi/alt
           if git diff --cached --quiet; then echo "Nothing new."; exit 0; fi
           git commit -q -m "Alternate lines (NHL) for the RTYB Edge parlay backtest"
-          for i in 1 2 3 4 5; do
-            git pull -q --rebase origin main && git push -q && exit 0
+          for i in 1 2 3 4 5; do   # Dec 11: the first run's push failed here (unstaged changes) and its data was lost
+            git pull -q --rebase --autostash origin main && git push -q && exit 0
             sleep 5
           done
