@@ -295,7 +295,7 @@
    },
    {
     "label": "NCAAB · UMBC at Wagner · 1:00 PM ET",
-    "trends": 4,
+    "trends": 6,
     "value": "ncaab:401921091"
    },
    {
@@ -370,7 +370,7 @@
    },
    {
     "label": "NCAAB · Toledo at Western Michigan · 2:00 PM ET",
-    "trends": 8,
+    "trends": 7,
     "value": "ncaab:401911050"
    },
    {
@@ -385,7 +385,7 @@
    },
    {
     "label": "NCAAB · Ohio State at Notre Dame · 2:30 PM ET",
-    "trends": 2,
+    "trends": 4,
     "value": "ncaab:401916321"
    },
    {
@@ -635,7 +635,7 @@
    },
    {
     "label": "NBA · Charlotte Hornets at Washington Wizards · 7:00 PM ET",
-    "trends": 16,
+    "trends": 17,
     "value": "nba:401910091"
    },
    {
@@ -675,7 +675,7 @@
    },
    {
     "label": "NBA · Orlando Magic at Philadelphia 76ers · 7:30 PM ET",
-    "trends": 16,
+    "trends": 17,
     "value": "nba:401910092"
    },
    {
@@ -780,7 +780,7 @@
    },
    {
     "label": "NCAAB · Santa Clara at Murray State · 11:59 PM ET",
-    "trends": 3,
+    "trends": 4,
     "value": "ncaab:401917570"
    },
    {
@@ -819,12 +819,12 @@
    },
    {
     "label": "Charlotte Hornets at Washington Wizards · 7:00 PM ET",
-    "trends": 16,
+    "trends": 17,
     "value": "nba:401910091"
    },
    {
     "label": "Orlando Magic at Philadelphia 76ers · 7:30 PM ET",
-    "trends": 16,
+    "trends": 17,
     "value": "nba:401910092"
    },
    {
@@ -1104,7 +1104,7 @@
    },
    {
     "label": "UMBC at Wagner · 1:00 PM ET",
-    "trends": 4,
+    "trends": 6,
     "value": "ncaab:401921091"
    },
    {
@@ -1179,7 +1179,7 @@
    },
    {
     "label": "Toledo at Western Michigan · 2:00 PM ET",
-    "trends": 8,
+    "trends": 7,
     "value": "ncaab:401911050"
    },
    {
@@ -1194,7 +1194,7 @@
    },
    {
     "label": "Ohio State at Notre Dame · 2:30 PM ET",
-    "trends": 2,
+    "trends": 4,
     "value": "ncaab:401916321"
    },
    {
@@ -1489,7 +1489,7 @@
    },
    {
     "label": "Santa Clara at Murray State · 11:59 PM ET",
-    "trends": 3,
+    "trends": 4,
     "value": "ncaab:401917570"
    },
    {
