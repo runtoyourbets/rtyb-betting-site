@@ -29,16 +29,16 @@
  },
  "pages": {
   "/": {
-   "hash": "80cf602841d9df176dadd4f6b5c82eb57758cd42",
-   "updated": "2026-12-12T09:44:52Z"
+   "hash": "58e44de245cddf19d786eb270e831c53f8a1dd97",
+   "updated": "2026-12-12T10:07:13Z"
   },
   "college-baseball/": {
    "hash": "fefdcfc3837b86ebb2f80e1ab71d7c5a917f61ea",
    "updated": "2026-12-12T02:38:49Z"
   },
   "college-basketball/": {
-   "hash": "f15fd016dcdd49b2ba8f825fe5296cb69fb2a314",
-   "updated": "2026-12-12T09:44:52Z"
+   "hash": "e060d74aaccf3f43de179e9cdb0cbd86bd80d454",
+   "updated": "2026-12-12T10:07:13Z"
   },
   "college-football/": {
    "hash": "757360e2d6086dc105803c45a11332dbc3db4ef5",
@@ -57,8 +57,8 @@
    "updated": "2026-12-12T09:44:52Z"
   },
   "nhl/": {
-   "hash": "94dccd9d0624095666bbf43d1de5543a006e7675",
-   "updated": "2026-12-12T09:44:52Z"
+   "hash": "8342971a8b7800262b10adc79c83aee4446b2c50",
+   "updated": "2026-12-12T10:07:13Z"
   },
   "wnba/": {
    "hash": "40ccaa4f2831a9671120cf2e0a1a2d8f595e974a",
