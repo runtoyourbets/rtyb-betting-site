@@ -105,6 +105,8 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   this season's ESPN team box scores from the SportsDataverse release replayed each run; non-D1 visitors never move a
   rating): 3+ pts off the 1H spread, Nov-Dec only, Line Check not Disagree (backtest +8.5% / +17.5% / +7.4%). Appended
   to premium/edge/nhl.json with sport (no Worker change); the Edge tab shows the sport and the goalie line for NHL only.
+  NFL game totals (watch list): pace + EPA per play, opponent-adjusted (data_feed/edge/nfl_prior.json; this season's
+  nflverse play-by-play replayed every 12 hours, premium/edge/nfl_ratings.json), 3+ pts off the total, next 7 days.
   The research (all sports, what passed and what the books price): the "Edge Plays research" doc, Dec 12.
 - The Big Numbers keep up with the clock (Chris, Dec 10; bignums.ALTS / live_attr, front.BN_PICK_JS rtybBnLive):
   each market's card carries its game's start and the next 4 games in line (hidden); on load and every minute the

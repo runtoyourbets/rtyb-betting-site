@@ -13,6 +13,11 @@ ESPN team box scores, python3 scripts/edge_more.py --prior <dir with mbb_box_202
 replays this season's box scores (SportsDataverse's ESPN release, updated nightly) on top of it. Games against
 non-Division I teams (few box scores that season) never move a rating.
 
+NFL game total (nfltot): pace (run and pass plays per game) + EPA per play (garbage time out), both opponent-adjusted,
+predict the total; 3+ points off the posted total. Backtest: 2024 59-44 +10.5%, 2025 46-35 +9.8%, this season 37-30
++6.8%, but flat at 3.5+ this season: a watch list until it holds. Ratings: data_feed/edge/nfl_prior.json (end of the
+2025 season, from nflverse play-by-play), this season's play-by-play replayed once a day (premium/edge/nfl_ratings.json).
+
 The spots are appended to premium/edge/nhl.json (the file the Worker's /edge/get already serves, so no Worker
 deploy is needed); each spot carries sport, and the admin shows the goalie line for NHL spots only.
 """
@@ -39,10 +44,18 @@ MIN_N = 6
 CAL_A, CAL_B = -0.12, 0.699          # 1H margin = a + b * full-game model margin (fit on 2024-25)
 GAP = 3.0
 MONTHS = (11, 12)
+NFL_PRIOR = os.path.join(ROOT, 'data_feed', 'edge', 'nfl_prior.json')
+NFL_CACHE = os.path.join(ROOT, 'premium', 'edge', 'nfl_ratings.json')
+NFL_PBP = 'https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_{season}.csv.gz'
+NFL_W = (20.771, 0.096, 19.109)      # total = a + b * pace environment + c * EPA environment (fit on 2024)
+NFL_GAP = 3.0
 SYSTEMS = {
     'ncaab1h': {'name': 'College Basketball 1H: luck-adjusted efficiency', 'sport': 'ncaab',
                 'rule': 'Model 3+ pts off the 1H spread, Nov-Dec, line not moving against it',
                 'record': '2024-25 152-118 +8.5% · 2025-26 86-54 +17.5% · this season 61-47 +7.4%'},
+    'nfltot': {'name': 'NFL game total: pace + EPA (watch list)', 'sport': 'nfl',
+               'rule': 'Model 3+ pts off the posted game total; check weather and QBs',
+               'record': '2024 59-44 +10.5% · 2025 46-35 +9.8% · this season 37-30 +6.8% (flat at 3.5+)'},
 }
 
 
@@ -246,6 +259,162 @@ def ncaab_spots(now):
     return out, f'{len(out)} spots'
 
 
+# ------------------------------------------------------------------------------------------------ NFL totals
+class FR:
+    """Opponent-adjusted EW rating of a per-game stat, for and against (the football study's)."""
+
+    def __init__(self, state=None, k_min=0.12, prior=3):
+        state = state or {}
+        self.r, self.lg, self.k_min, self.prior = state.get('r') or {}, state.get('lg'), k_min, prior
+
+    def get(self, t):
+        return self.r.get(t) or {'f': self.lg or 0, 'a': self.lg or 0, 'n': 0}
+
+    def new_season(self):
+        for x in self.r.values():
+            x['f'] = self.lg + (x['f'] - self.lg) * 0.6
+            x['a'] = self.lg + (x['a'] - self.lg) * 0.6
+            x['n'] = 0
+
+    def env(self, h, a):
+        H, A = self.get(h), self.get(a)
+        return (H['f'] + A['a']) + (A['f'] + H['a']), min(H['n'], A['n'])
+
+    def update(self, h, a, hv, av):
+        if self.lg is None:
+            self.lg = (hv + av) / 2
+        H, A = self.get(h), self.get(a)
+        for t, me, op, mine, theirs in ((h, H, A, hv, av), (a, A, H, av, hv)):
+            k = max(1 / (me['n'] + self.prior), self.k_min)
+            me = dict(me)
+            me['f'] += k * ((mine - (op['a'] - self.lg)) - me['f'])
+            me['a'] += k * ((theirs - (op['f'] - self.lg)) - me['a'])
+            me['n'] += 1
+            self.r[t] = me
+        self.lg += 0.02 * ((hv + av) / 2 - self.lg)
+
+
+def nfl_games(lines):
+    """Per game, per offense: plays and clean EPA, from nflverse play-by-play CSV lines; oldest first."""
+    G, meta = defaultdict(lambda: defaultdict(float)), {}
+    for r in csv.DictReader(lines):
+        gid, off = r.get('game_id'), r.get('posteam')
+        if not gid or not off or r.get('play_type') not in ('run', 'pass'):
+            continue
+        if r.get('qb_kneel') == '1' or r.get('qb_spike') == '1':
+            continue
+        meta.setdefault(gid, (r.get('game_date') or '', r.get('home_team'), r.get('away_team')))
+        k = G[(gid, off)]
+        k['n'] += 1
+        try:
+            q, wp, epa = float(r.get('qtr') or 0), r.get('wp'), float(r.get('epa') or 0)
+        except ValueError:
+            continue
+        try:
+            wpv = float(wp)
+        except (TypeError, ValueError):
+            wpv = None
+        if q <= 2 or (wpv is not None and 0.1 <= wpv <= 0.9):
+            k['cn'] += 1
+            k['cepa'] += epa
+    out = []
+    for gid, (d, h, a) in meta.items():
+        H, A = G.get((gid, h)), G.get((gid, a))
+        if H and A and H['cn'] and A['cn']:
+            out.append((d, gid, h, a, H, A))
+    return sorted(out)
+
+
+def nfl_replay(pace, epa, games):
+    for _, _, h, a, H, A in games:
+        pace.update(h, a, H['n'], A['n'])
+        epa.update(h, a, H['cepa'] / H['cn'], A['cepa'] / A['cn'])
+
+
+def nfl_build_prior(src):
+    import gzip
+    pace, epa = FR(), FR()
+    for i, y in enumerate(('2024', '2025')):
+        if i:
+            pace.new_season(); epa.new_season()
+        with gzip.open(os.path.join(src, f'pbp_{y}.csv.gz'), 'rt') as f:
+            nfl_replay(pace, epa, nfl_games(f))
+    with open(NFL_PRIOR, 'w') as f:
+        json.dump({'season_end': '2025', 'pace': {'r': pace.r, 'lg': pace.lg}, 'epa': {'r': epa.r, 'lg': epa.lg}},
+                  f, separators=(',', ':'))
+    print('nfl prior:', len(pace.r), 'teams')
+
+
+def nfl_ratings(now):
+    """This season's ratings, recomputed from nflverse once every 12 hours (cached in the private repo)."""
+    try:
+        with open(NFL_CACHE) as f:
+            c = json.load(f)
+        if (now - datetime.fromisoformat(c['at'])).total_seconds() < 12 * 3600:
+            return FR(c['pace']), FR(c['epa'])
+    except (OSError, ValueError, KeyError):
+        pass
+    import gzip
+    with open(NFL_PRIOR) as f:
+        p = json.load(f)
+    pace, epa = FR(p['pace']), FR(p['epa'])
+    pace.new_season(); epa.new_season()
+    d = now.astimezone(ET).date()
+    season = d.year if d.month >= 8 else d.year - 1
+    with urllib.request.urlopen(NFL_PBP.format(season=season), timeout=120) as resp:
+        raw = gzip.decompress(resp.read()).decode('utf-8')
+    nfl_replay(pace, epa, nfl_games(io.StringIO(raw)))
+    os.makedirs(os.path.dirname(NFL_CACHE), exist_ok=True)
+    with open(NFL_CACHE, 'w') as f:
+        json.dump({'at': now.isoformat(), 'pace': {'r': pace.r, 'lg': pace.lg}, 'epa': {'r': epa.r, 'lg': epa.lg}}, f)
+    return pace, epa
+
+
+NFL_CODE = {'ari': 'ARI', 'atl': 'ATL', 'bal': 'BAL', 'buf': 'BUF', 'car': 'CAR', 'chi': 'CHI', 'cin': 'CIN',
+            'cle': 'CLE', 'dal': 'DAL', 'den': 'DEN', 'det': 'DET', 'gb': 'GB', 'hou': 'HOU', 'ind': 'IND',
+            'jax': 'JAX', 'kc': 'KC', 'lv': 'LV', 'lac': 'LAC', 'lar': 'LA', 'mia': 'MIA', 'min': 'MIN',
+            'ne': 'NE', 'no': 'NO', 'nyg': 'NYG', 'nyj': 'NYJ', 'phi': 'PHI', 'pit': 'PIT', 'sf': 'SF',
+            'sea': 'SEA', 'tb': 'TB', 'ten': 'TEN', 'wsh': 'WAS'}
+
+
+def nfl_spots(now):
+    import picks_v2 as P
+    import sports
+    if not os.path.exists(NFL_PRIOR):
+        return [], 'no prior ratings file'
+    sp = sports.BY_KEY['nfl']
+    if not sports.in_season(sp, now.astimezone(ET).date()):
+        return [], 'off-season'
+    pace, epa = nfl_ratings(now)
+    S = P.Season(sp, P.load_doc(sp))
+    out = []
+    horizon = now.timestamp() + 7 * 86400
+    for g in S.games:
+        if P.started(g, now) or not g.get('start'):
+            continue
+        if datetime.fromisoformat(g['start'].replace('Z', '+00:00')).timestamp() > horizon:
+            continue
+        h, a = NFL_CODE.get(g['home'], str(g['home']).upper()), NFL_CODE.get(g['away'], str(g['away']).upper())
+        pe, n1 = pace.env(h, a)
+        ee, n2 = epa.env(h, a)
+        if min(n1, n2) < 3:
+            continue
+        t = (P.seg_odds(g, 'game') or {}).get('total') or {}
+        if not (P.num(t.get('line')) and P.num(t.get('over')) and P.num(t.get('under'))):
+            continue
+        model = NFL_W[0] + NFL_W[1] * pe + NFL_W[2] * ee
+        gap = model - t['line']
+        if abs(gap) < NFL_GAP:
+            continue
+        side = 'Over' if gap > 0 else 'Under'
+        out.append(dict(SYSTEMS['nfltot'], system='nfltot', date=g['_d'], start=g['start'], game=str(g['id']),
+                        away=a, home=h, team=None, bet=f"{a} @ {h} {side} {t['line']:g}", line=t['line'],
+                        price=t['over'] if gap > 0 else t['under'], gap=round(abs(gap), 1),
+                        story=f"Model total {model:.1f} vs {t['line']:g} ({gap:+.1f}). Pace and EPA, opponent-adjusted."))
+    out.sort(key=lambda x: (x['start'], -x['gap']))
+    return out, f'{len(out)} spots'
+
+
 def build(now=None):
     now = now or datetime.now(timezone.utc)
     if not os.path.exists(OUT):
@@ -257,6 +426,11 @@ def build(now=None):
         spots, notes['ncaab'] = ncaab_spots(now)
     except Exception as e:   # never stops the build
         spots, notes['ncaab'] = [], f'skipped ({e})'
+    try:
+        more, notes['nfl'] = nfl_spots(now)
+        spots += more
+    except Exception as e:
+        notes['nfl'] = f'skipped ({e})'
     for x in doc.get('spots') or []:
         x.setdefault('sport', 'nhl')
     doc['spots'] = [x for x in doc.get('spots') or [] if x.get('sport') == 'nhl'] + spots
@@ -272,6 +446,7 @@ def build(now=None):
 if __name__ == '__main__':
     if len(sys.argv) > 2 and sys.argv[1] == '--prior':
         build_prior(sys.argv[2])
+        nfl_build_prior(sys.argv[2])
     else:
         r = build()
         print(r)
