@@ -384,11 +384,6 @@
     "value": "ncaab:401917908"
    },
    {
-    "label": "NCAAB · Florida Atlantic at VCU · 2:30 PM ET",
-    "trends": 5,
-    "value": "ncaab:401920205"
-   },
-   {
     "label": "NCAAB · Ohio State at Notre Dame · 2:30 PM ET",
     "trends": 4,
     "value": "ncaab:401916321"
@@ -407,6 +402,11 @@
     "label": "NCAAB · Texas A&M-Corpus Christi at Boise State · 2:30 PM ET",
     "trends": 1,
     "value": "ncaab:401925101"
+   },
+   {
+    "label": "NCAAB · VCU at Florida Atlantic · 2:30 PM ET",
+    "trends": 5,
+    "value": "ncaab:401920205"
    },
    {
     "label": "NCAAB · Arkansas-Pine Bluff at Eastern Illinois · 3:00 PM ET",
@@ -439,11 +439,6 @@
     "value": "ncaab:401929401"
    },
    {
-    "label": "NCAAB · Texas Southern at Georgia State · 3:00 PM ET",
-    "trends": 6,
-    "value": "ncaab:401929415"
-   },
-   {
     "label": "NCAAB · UC Riverside at California · 3:00 PM ET",
     "trends": 3,
     "value": "ncaab:401918061"
@@ -457,6 +452,11 @@
     "label": "NCAAF · Navy at Army · 3:00 PM ET",
     "trends": 5,
     "value": "ncaaf:401862844"
+   },
+   {
+    "label": "NCAAB · Texas Southern at Georgia State · 3:25 PM ET",
+    "trends": 6,
+    "value": "ncaab:401929415"
    },
    {
     "label": "NHL · Pittsburgh Penguins at Tampa Bay Lightning · 3:30 PM ET",
@@ -1193,11 +1193,6 @@
     "value": "ncaab:401917908"
    },
    {
-    "label": "Florida Atlantic at VCU · 2:30 PM ET",
-    "trends": 5,
-    "value": "ncaab:401920205"
-   },
-   {
     "label": "Ohio State at Notre Dame · 2:30 PM ET",
     "trends": 4,
     "value": "ncaab:401916321"
@@ -1216,6 +1211,11 @@
     "label": "Texas A&M-Corpus Christi at Boise State · 2:30 PM ET",
     "trends": 1,
     "value": "ncaab:401925101"
+   },
+   {
+    "label": "VCU at Florida Atlantic · 2:30 PM ET",
+    "trends": 5,
+    "value": "ncaab:401920205"
    },
    {
     "label": "Arkansas-Pine Bluff at Eastern Illinois · 3:00 PM ET",
@@ -1248,11 +1248,6 @@
     "value": "ncaab:401929401"
    },
    {
-    "label": "Texas Southern at Georgia State · 3:00 PM ET",
-    "trends": 6,
-    "value": "ncaab:401929415"
-   },
-   {
     "label": "UC Riverside at California · 3:00 PM ET",
     "trends": 3,
     "value": "ncaab:401918061"
@@ -1261,6 +1256,11 @@
     "label": "UIC at Milwaukee · 3:00 PM ET",
     "trends": 3,
     "value": "ncaab:401926871"
+   },
+   {
+    "label": "Texas Southern at Georgia State · 3:25 PM ET",
+    "trends": 6,
+    "value": "ncaab:401929415"
    },
    {
     "label": "St. John's at Alabama · 3:30 PM ET",

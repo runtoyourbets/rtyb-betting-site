@@ -5608,6 +5608,60 @@
    "tier": "B",
    "units": 0.9524
   },
+  "ncaab|401906765|game|ats|away": {
+   "against": 0,
+   "agree": 5,
+   "align": "Mixed",
+   "away": "st-johns-red-storm",
+   "close": {
+    "line": -3.5,
+    "price": -103
+   },
+   "clv": -0.0231,
+   "clv_line": 0.0,
+   "date": "2026-12-12",
+   "evidence": [
+    "E1",
+    "E1",
+    "E3",
+    "E3",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "401906765",
+   "home": "alabama-crimson-tide",
+   "id": "ncaab|401906765|game|ats|away",
+   "line": -3.5,
+   "lines": [
+    "ALA GAME ats, season badge 20% (2-8) +5.69u",
+    "SJU GAME ats, leans W 7 of 11",
+    "SJU GAME ats, Last 10 70% (7-3) +3.57u"
+   ],
+   "mkt": "ats",
+   "net": 6,
+   "other": null,
+   "pick": "SJU Game Spread -3.5",
+   "posted": "2026-12-12T05:19Z",
+   "price": -113,
+   "says": [
+    "ALA has covered in just 2 of 10 this season (20%).",
+    "SJU has covered in 7 of 11 this season.",
+    "Matchup: SJU usually covers and ALA usually doesn't (Mismatch).",
+    "SJU has covered in 7 of its last 10 (70%).",
+    "ALA has covered in just 2 of its last 10 (20%)."
+   ],
+   "seg": "game",
+   "sel": "away",
+   "sport": "ncaab",
+   "start": "2026-12-12T20:30Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Hot"
+   ],
+   "tier": "A"
+  },
   "ncaab|401906776|1h|ats|home": {
    "against": 0,
    "agree": 4,
@@ -9343,12 +9397,13 @@
    "sel": "lo",
    "sport": "ncaab",
    "start": "2026-12-12T18:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Under",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "ncaab|401919813|game|ats|away": {
    "against": 0,
@@ -9397,12 +9452,13 @@
    "sel": "away",
    "sport": "ncaab",
    "start": "2026-12-12T18:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "ncaab|401920161|1h|total|hi": {
    "against": 0,
@@ -25196,6 +25252,214 @@
     "Due"
    ],
    "tier": "B"
+  },
+  "nhl|2026020516|1p|ml3|tie": {
+   "against": 0,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "PIT",
+   "close": {
+    "line": null,
+    "price": 170
+   },
+   "clv": 0.0067,
+   "date": "2026-12-12",
+   "evidence": [
+    "E3",
+    "E3",
+    "E3",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "2026020516",
+   "home": "TB",
+   "id": "nhl|2026020516|1p|ml3|tie",
+   "line": null,
+   "lines": [
+    "PIT 1P ml3, Last 10 50% (5-5) +4.15u",
+    "TB 1P ml3, Last 10 40% (4-6) +1.05u",
+    "PIT 1P ml3, Last 10 50% (5-5) +4.15u"
+   ],
+   "mkt": "ml3",
+   "net": 4,
+   "other": null,
+   "pick": "1P Tie (3-Way)",
+   "posted": "2026-12-12T05:19Z",
+   "price": 175,
+   "says": [
+    "PIT has been tied after the 1st period in 5 of its last 10 (50%).",
+    "TB has been tied after the 1st period in 4 of its last 10 (40%)."
+   ],
+   "seg": "1p",
+   "sel": "tie",
+   "sport": "nhl",
+   "start": "2026-12-12T20:30:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "nhl|2026020516|1p|ml|away": {
+   "against": 0,
+   "agree": 3,
+   "align": "Aligned",
+   "away": "PIT",
+   "close": {
+    "line": null,
+    "price": 112
+   },
+   "clv": 0.0109,
+   "date": "2026-12-12",
+   "evidence": [
+    "E5",
+    "E3",
+    "E4"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "2026020516",
+   "home": "TB",
+   "id": "nhl|2026020516|1p|ml|away",
+   "line": null,
+   "lines": [
+    "League: Fade teams off a blowout 56% (61-48) +0.53u",
+    "PIT 1P ml, Last 10 80% (8-2) +4.94u",
+    "TB 1P ml, 3 straight L"
+   ],
+   "mkt": "ml",
+   "net": 4,
+   "other": null,
+   "pick": "PIT 1P ML",
+   "posted": "2026-12-12T05:19Z",
+   "price": 117,
+   "says": [
+    "League trend: fading teams off a blowout is 61-48 (56%) this season.",
+    "PIT has won the 1st period in 8 of its last 10 (80%).",
+    "TB has lost 3 straight 1st periods."
+   ],
+   "seg": "1p",
+   "sel": "away",
+   "sport": "nhl",
+   "start": "2026-12-12T20:30:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "nhl|2026020517|1p|btts|lo": {
+   "against": 0,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "WPG",
+   "close": {
+    "line": null,
+    "price": -210
+   },
+   "clv": 0.0222,
+   "date": "2026-12-12",
+   "evidence": [
+    "E1",
+    "E6",
+    "E1",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "2026020517",
+   "home": "MIN",
+   "id": "nhl|2026020517|1p|btts|lo",
+   "line": null,
+   "lines": [
+    "WPG 1P btts, leans N 22 of 34",
+    "WPG 1P btts, Away 5-12",
+    "MIN 1P btts, leans N 23 of 34"
+   ],
+   "mkt": "btts",
+   "net": 4,
+   "other": null,
+   "pick": "1P BTTS No",
+   "posted": "2026-12-12T11:16Z",
+   "price": -190,
+   "says": [
+    "WPG has seen a team held scoreless in the 1st period in 22 of 34 this season.",
+    "MIN has seen a team held scoreless in the 1st period in 23 of 34 this season.",
+    "Matchup: both teams lean No in the 1st period (Lockdown).",
+    "WPG has seen both teams score in the 1st period in just 5 of 17 on the road."
+   ],
+   "seg": "1p",
+   "sel": "lo",
+   "sport": "nhl",
+   "start": "2026-12-12T20:30:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Road Weary"
+   ],
+   "tier": "B"
+  },
+  "nhl|2026020517|game|ats|away": {
+   "against": 0,
+   "agree": 6,
+   "align": "Aligned",
+   "away": "WPG",
+   "close": {
+    "line": 1.5,
+    "price": -150
+   },
+   "clv": 0.0082,
+   "clv_line": 0.0,
+   "date": "2026-12-12",
+   "evidence": [
+    "E5",
+    "E1",
+    "E3",
+    "E3",
+    "E4",
+    "E7"
+   ],
+   "evidence_against": [],
+   "for": 7,
+   "game": "2026020517",
+   "home": "MIN",
+   "id": "nhl|2026020517|game|ats|away",
+   "line": 1.5,
+   "lines": [
+    "League: Back road underdogs 64% (206-115) +3.69u",
+    "WPG GAME ats, leans W 22 of 34",
+    "WPG GAME ats, Last 10 80% (8-2) +2.90u"
+   ],
+   "mkt": "ats",
+   "net": 7,
+   "other": null,
+   "pick": "WPG Game Puck Line +1.5",
+   "posted": "2026-12-12T05:19Z",
+   "price": -145,
+   "says": [
+    "League trend: backing road underdogs is 206-115 (64%) this season.",
+    "WPG has covered in 22 of 34 this season.",
+    "WPG has covered in 8 of its last 10 (80%).",
+    "MIN has covered in just 2 of its last 10 (20%).",
+    "MIN has failed to cover 3 straight.",
+    "Due: league-wide, full-game underdogs have hit 49% over the last 7 days, against 62% on the season."
+   ],
+   "seg": "game",
+   "sel": "away",
+   "sport": "nhl",
+   "start": "2026-12-12T20:30:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Rider",
+    "Hot",
+    "Due"
+   ],
+   "tier": "A"
   }
  },
  "v": 2
