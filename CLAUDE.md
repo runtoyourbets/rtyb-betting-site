@@ -156,8 +156,14 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   Stage 3 (Dec 11): team pages' Premium streaks and Team Trends (premium.split_team, bundle premium/h2h/{sport}/teams/
   {slug}.json) and their past seasons (premium/h2h/.../{slug}/season-{year}.json, assets/matchup.js asks the Worker);
   Due Factor's segments after the first (due_factor.public_doc; the full file in the private repo, sport.js asks the
-  Worker). Still public: Team / Matchup Trends and Day of Week are computed in the browser from data.json (the free
-  pages' data); League Trends (trends.json) and Streaks (streaks.json) could be split like Picks.
+  Worker). Stage 4 (Dec 11, night): League Trends (trends.public_doc: each slate's first 3 cards of the default view whole,
+  the rest stand-ins {pv, seg, mk, tag, games}; the frozen log moved to premium/trends_log/cards/) and Streaks
+  (streaks.public_doc: Top Streaks, In Play, Still Running and each season's Season's Longest keep their free
+  ones, the rest {pv, k, m, v, n: 0}; past days' snapshots too, SNAP_V 3); the whole files are premium/{slug}/
+  trends.json, streaks.json and streaks/{day}.json (Worker /premium/file). A stand-in never spends the free
+  budget (access_client gateLists). Still public: Team / Matchup Trends and Day of Week are computed in the
+  browser from data.json (the free pages' data); data.json's legacy 'trends' and 'streaks' keys (unused by
+  the pages) and the old trends_log/{sport}.json the preview drafter reads.
 - Guests (Chris, Dec 9; config/access.json): Matchups and Odds open today and the last 2 days (football:
   this week and last); an older day shows a "See past matchups / odds free" card under the date bar
   (sport.js guestPastLocked / lockPast). The 2nd Half is free-account everywhere but Odds (actions

@@ -134,7 +134,7 @@ class Sport:
         self.sp, self.key, self.label = sp, sp['key'], sp['label']
         self.dir = os.path.join(ROOT, sp['slug'])
         self.doc = read_json(os.path.join(self.dir, 'sport.json' if sp['key'] == 'nhl' else 'data.json'), {}) or {}
-        self.trends = read_json(os.path.join(self.dir, 'trends.json'), {}) or {}
+        self.trends = __import__('trends').read_doc(self.dir) or {}   # the whole file (Premium lockdown)
         self.hub = read_json(os.path.join(self.dir, 'hub.json'), {}) or {}
         self.sources = (read_json(os.path.join(self.dir, 'odds.json'), {}) or {}).get('sources') or {}
         self.segments = self.doc.get('segments') or sp['segments']

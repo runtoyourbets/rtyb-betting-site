@@ -478,12 +478,89 @@ def build(sp, today=None):
     return out
 
 
-SNAP_V = 2   # bump to rewrite every day's snapshot (a change to what build() writes)
+SNAP_V = 3   # 3: Premium lockdown (Dec 11); bump to rewrite every day's snapshot (a change to what build() writes)
+
+
+# ---------------------------------------------------------------- Premium lockdown (Dec 11)
+# The public {slug}/streaks.json (and each past day's snapshot) keeps the streaks the page opens free
+# in its default view (All, longest first): Top Streaks (the 3 longest, one a team), In Play and Still
+# Running's first ones, each season's first Season's Longest (config/access.json sport.streaks.* Free
+# counts); every other streak is a stand-in {pv, k, m, v, n: 0} (no team, result or length). The whole
+# file goes to premium/{slug}/streaks.json (premium/{slug}/streaks/{day}.json); a Premium member's
+# browser gets it from the Worker (/premium/file).
+TOP_SKIP = ('2h', '2p', '3p')   # sport.js SK_TOP_SKIP
+TOP_N = 3                       # sport.js SK_TOP_N
+
+
+def _stub(x, i):
+    return {'k': x.get('k'), 'm': x.get('m'), 'v': x.get('v'), 'n': 0, 'pv': i + 1}
+
+
+def public_doc(doc, free=None):
+    import premium
+    free = free or {k: premium.free_count('sport.streaks.' + k) for k in ('inplay', 'running', 'longest')}
+    out = dict(doc)
+    keep = set()
+    t = doc.get('tonight')
+    if t:
+        watch = [(s, g) for g in t.get('games') or [] for s in g.get('s') or []]
+        top, seen = [], set()
+        for s, g in sorted([w for w in watch if w[0].get('k') not in TOP_SKIP and w[0].get('v') == 'all'],
+                           key=lambda w: (-w[0].get('n', 0), w[1].get('start') or '')):
+            if s.get('t') not in seen:
+                seen.add(s.get('t'))
+                top.append(s)
+        keep |= {id(s) for s in top[:TOP_N]}
+        inplay = sorted([w for w in watch if w[0].get('v') == 'all'], key=lambda w: (-w[0].get('n', 0), w[1].get('start') or ''))
+        keep |= {id(w[0]) for w in inplay[:free['inplay']]}
+        n = [0]
+
+        def game(g):
+            ss = []
+            for s in g.get('s') or []:
+                n[0] += 1
+                ss.append(s if id(s) in keep else _stub(s, n[0]))
+            return dict(g, s=ss)
+        out['tonight'] = dict(t, games=[game(g) for g in t.get('games') or []])
+    run = doc.get('running') or []
+    first = sorted([s for s in run if s.get('v') == 'all'], key=lambda s: -s.get('n', 0))[:free['running']]
+    open_ids = {id(s) for s in first}
+    out['running'] = [s if id(s) in open_ids else _stub(s, i) for i, s in enumerate(run)]
+    open_teams = {s.get('t') for s in first} | {s.get('t') for s in (doc.get('running') or []) if id(s) in keep}
+    open_teams |= {s.get('t') for g in ((out.get('tonight') or {}).get('games') or []) for s in g.get('s') or [] if not s.get('pv')}
+    out['next'] = {k: v for k, v in (doc.get('next') or {}).items() if k in open_teams}
+    recs = []
+    for season in doc.get('records') or []:
+        rows = []
+        for key, lst in (season.get('list') or {}).items():
+            if key.split('|')[2] == 'all':
+                rows += lst
+        rows = sorted(rows, key=lambda r: (-r.get('n', 0), _neg(r.get('b') or '')))[:free['longest']]
+        ok = {id(r) for r in rows}
+        lists = {key: [r if id(r) in ok else {'n': 0, 'b': '', 'pv': i + 1} for i, r in enumerate(lst)]
+                 for key, lst in (season.get('list') or {}).items()}
+        recs.append(dict(season, list=lists))
+    out['records'] = recs
+    out['ended'] = {'label': (doc.get('ended') or {}).get('label', ''), 'list': []}   # not on the page (Run's Over is off)
+    out.pop('rolls', None)   # the Rollover Tracker is off (sport.js SK_ROLLS)
+    return out
+
+
+def _neg(day):
+    """Most recent first, as a sort key: a later day sorts lower."""
+    return tuple(-ord(ch) for ch in day)
+
+
+def write_doc(path, doc):
+    """The whole file to premium/{slug}/..., the public one at path."""
+    rel = os.path.relpath(path, ROOT)
+    sport_build.write_json(os.path.join(ROOT, 'premium', rel), doc)
+    sport_build.write_json(path, public_doc(doc))
 
 
 def write_data(sp, today=None):
     doc = build(sp, today)
-    sport_build.write_json(os.path.join(ROOT, sp['slug'], 'streaks.json'), doc)
+    write_doc(os.path.join(ROOT, sp['slug'], 'streaks.json'), doc)
     write_days(sp, today or datetime.now(sport_build.ET).date())
     return doc
 
@@ -503,11 +580,12 @@ def write_days(sp, today):
     d = datetime.strptime(days[0], '%Y-%m-%d').date()
     while d < today:
         path = os.path.join(folder, f'{d.isoformat()}.json')
+        priv = os.path.join(ROOT, 'premium', os.path.relpath(path, ROOT))
         old = front.read_json(path, None) if os.path.exists(path) else None
-        if not old or old.get('v') != SNAP_V:
+        if not old or old.get('v') != SNAP_V or not os.path.exists(priv):
             snap = build(sp, d)
             snap['v'] = SNAP_V
-            sport_build.write_json(path, snap)
+            write_doc(path, snap)
         d += timedelta(days=1)
 
 

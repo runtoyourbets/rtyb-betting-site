@@ -1560,7 +1560,7 @@ def build(sp, teams_list, now_utc=None):
     prior = trend_cards.last_season(sp, read_json(hist_path, None))   # "See last season's trends"
     if prior and prior['cards']:
         trends_doc['lastSeason'] = prior
-    write_json(os.path.join(slug_dir, 'trends.json'), trends_doc)
+    trend_cards.write_doc(sp, slug_dir, trends_doc, write_json)   # Premium lockdown: the whole file stays private
     # the Odds page: this season, and last season's days too while the sport
     # is in season (off-season, this season is the one that just ended)
     odds_days, odds_weeks = dict(by_date), doc.get('weeks')

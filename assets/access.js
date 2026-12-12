@@ -470,7 +470,8 @@
         items.forEach(function(el, i) {
           var pi = (page[kind] = (page[kind] || 0) + 1) - 1;
           // the item's tier: open to everyone, Free, or Premium (a pool caps a free account across lists)
-          var tier = budget ? budgetTier(kind, el, i) : within(limit(kind, 'guest'), i, pi) ? 'guest' : within(limit(kind, 'free'), i, pi) ? 'free' : 'premium';
+          var pv = el.hasAttribute('data-pv') || el.hasAttribute('data-pk-prem');   // a stand-in never spends the free budget
+          var tier = pv ? 'premium' : budget ? budgetTier(kind, el, i) : within(limit(kind, 'guest'), i, pi) ? 'guest' : within(limit(kind, 'free'), i, pi) ? 'free' : 'premium';
           var pn = poolOf(kind), cap = pn ? CFG.pools[pn].free : null;
           if (tier !== 'premium' && cap !== null && cap !== undefined && !el.hidden && !el.hasAttribute('data-pg-off') && (el.classList.contains('acc-rest') || el.getClientRects().length)) {
             if ((pooled[pn] || 0) >= cap) tier = 'premium';

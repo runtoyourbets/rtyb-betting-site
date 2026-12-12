@@ -1769,7 +1769,7 @@ def main():
     sport_build.write_json(os.path.join(nhl_dir, 'sport.json'), nhl_out)
     nhl_doc = json.load(open(os.path.join(nhl_dir, 'sport.json'), encoding='utf-8'))
     nhl_trends = trends.page_doc(nhl, nhl_doc, datetime.now(timezone.utc))
-    sport_build.write_json(os.path.join(nhl_dir, 'trends.json'), nhl_trends)
+    trends.write_doc(nhl, nhl_dir, nhl_trends, sport_build.write_json)   # Premium lockdown: the whole file stays private
     hub.build(nhl, nhl_doc, nhl_trends, nhl_dir)   # /nhl/'s Matchup of the Day (nhl/hub.json)
     h2h.build_data(nhl, nhl_doc, nhl_trends, nhl_dir)   # the head to head pages' angle (nhl/h2h.json)
     trends_meta = {'title': section_title(nhl, 'trends'), 'h1': sports.h1(nhl, 'trends'), 'section': 'trends',

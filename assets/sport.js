@@ -4086,6 +4086,8 @@
   }
   function showLast(c) { return c.last && ((TR.tips || {}).show_last || []).indexOf(c.angle) !== -1 ? c.last : ''; }
   function trendCard(c) {
+    // a Premium stand-in (Dec 11): the market tag only; assets/access.js locks it (data-pv)
+    if (c.pv) return '<div class="tr-card" data-pv="' + c.pv + '"><div class="tr-top"><span class="lt-tag">' + esc(trTag(c)) + '</span></div></div>';
     var last = showLast(c);
     var list = c.games.map(function(x) { return { x: x, g: findGame(x.id) }; })
       .filter(function(o) { return o.g && lined(o.g, c.seg); })
@@ -4816,7 +4818,11 @@
   function longDay(d) { return new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric', timeZone: 'UTC' }); }
 
   function renderTrends() {
-    fetch(dataUrl(SPORT_SLUG + '/trends.json')).then(function(r) { return r.json(); }).then(function(tr) {
+    // Premium lockdown (Dec 11): the public file has each slate's free cards, the rest stand-ins
+    // ({pv}); a Premium member's comes whole from the Worker (the public one if that fails)
+    var RA = window.RTYBAccess, pub = function() { return fetch(dataUrl(SPORT_SLUG + '/trends.json')).then(function(r) { return r.json(); }); };
+    (RA && RA.premiumFile && RA.getState && RA.getState() === 'premium'
+      ? RA.premiumFile(SPORT_SLUG + '/trends.json').then(function(d) { return d || pub(); }) : pub()).then(function(tr) {
       TR = tr;
       if (D.schedule === 'week') renderTrendsByWeek(); else renderTrendsByDay();
       // the hub's "See the full matchup" link: #mt-<game id>
@@ -6273,6 +6279,8 @@
   // chip · logo + code (no underline) + streak, the next game under it
   // the name, never cut off: pro teams the nickname (Bruins), college the school; it wraps when it must
   function skLine(s, sub, g) {
+    // a Premium stand-in (Dec 11): the segment and market only; assets/access.js locks it (data-pv)
+    if (s.pv) return '<div class="stk-row sk-line" data-pv="' + s.pv + '"><span class="stk-l1"><span class="stk-run">' + esc(((skSeg(s.k).tag || '') + ' ' + skPillName(s.k, s.m)).trim()) + '</span></span></div>';
     return '<div class="stk-row sk-line"><span class="sk-len ' + heatCls(s.n) + '">' + s.n + '</span>' +
       '<span class="stk-l1">' + teamLink(s.t, badge(s.t, 20) + '<span class="sk-nm">' + esc(shortName(s.t)) + '</span>') +
       '<span class="stk-run"' + lcStreak(s, g) + '>' + lineAbbr(esc(skWhat(s))) + '</span></span>' +
@@ -6284,7 +6292,7 @@
     t.games.forEach(function(g) {
       g.s.forEach(function(s) {
         var opp = g.away === s.t ? g.home : g.away;
-        out.push({ s: s, g: g, sub: (g.away === s.t ? '@ ' : 'vs ') + tcode(opp) + (g.start ? ' · ' + timeET(g.start) : '') });
+        out.push({ s: s, g: g, sub: s.pv ? '' : (g.away === s.t ? '@ ' : 'vs ') + tcode(opp) + (g.start ? ' · ' + timeET(g.start) : '') });
       });
     });
     return out;
@@ -6332,7 +6340,7 @@
   // the Top Streak: the longest on the day's card (never a 2nd half); football:
   // from the next game still to play (that game's longest)
   function skTopPick() {
-    var list = skWatchList().filter(function(x) { return !SK_TOP_SKIP[x.s.k] && x.s.v === 'all' && confTeam(x.s.t); });
+    var list = skWatchList().filter(function(x) { return !x.s.pv && !SK_TOP_SKIP[x.s.k] && x.s.v === 'all' && confTeam(x.s.t); });
     if (SK.weekly) {
       var now = Date.now(), up = list.filter(function(x) { return !x.g.start || Date.parse(x.g.start) > now; });
       if (up.length) {
@@ -6393,7 +6401,7 @@
   function skTopList() {
     var now = Date.now(), seen = {};
     var list = skWatchList().filter(function(x) {
-      if (SK_TOP_SKIP[x.s.k] || x.s.v !== 'all' || !confTeam(x.s.t)) return false;
+      if (x.s.pv || SK_TOP_SKIP[x.s.k] || x.s.v !== 'all' || !confTeam(x.s.t)) return false;
       return !SK.weekly || !x.g.start || Date.parse(x.g.start) > now;
     });
     list.sort(function(p, q) { return q.s.n - p.s.n || (p.g.start || '').localeCompare(q.g.start || ''); });
@@ -6484,6 +6492,7 @@
   // (2026-27 | 2025-26) in one row on the left; Segment opens Segment ·
   // Market · Home / Away. All: every segment and market, longest first.
   function skRecRow(r, s) {
+    if (r.pv) return '<li class="sk-rrow" data-pv="' + r.pv + '"><span class="sk-rbody"><span class="sk-rwhat">' + esc(((skSeg(s.k).tag || '') + ' ' + skPillName(s.k, s.m)).trim()) + '</span></span></li>';
     return '<li class="sk-rrow"><span class="sk-len ' + heatCls(r.n) + '">' + r.n + '</span><span class="sk-rbody"><span class="sk-who">' + teamLink(r.t, badge(r.t, 22) + '<span>' + esc(skFull(r.t)) + '</span>') + '</span>' +
       '<span class="sk-rwhat">' + lineAbbr(esc(skWhat(s))) + ' <span class="sk-dates nw">' + esc(dfShort(r.a)) + ' - ' + esc(dfShort(r.b)) + '</span>' +
       (r.alive ? ' <span class="sk-alive">Running</span>' : '') + '</span></span></li>';
@@ -6620,9 +6629,16 @@
   }
   var SK_WIRED = false;
   function renderStreaks() {
-    var live = function() { return fetch(dataUrl(SPORT_SLUG + '/streaks.json')).then(function(r) { return r.json(); }); };
+    // Premium lockdown (Dec 11): the public files keep the free streaks, the rest are stand-ins ({pv});
+    // a Premium member's come whole from the Worker (the public ones if that fails)
+    var RA = window.RTYBAccess, prem = RA && RA.premiumFile && RA.getState && RA.getState() === 'premium';
+    function get(path, fallback) {
+      var pub = function() { return fetch(dataUrl(path)).then(function(r) { return r.ok ? r.json() : fallback(); }); };
+      return prem ? RA.premiumFile(path).then(function(d) { return d || pub(); }) : pub();
+    }
+    var live = function() { return get(SPORT_SLUG + '/streaks.json', function() { throw new Error('streaks'); }); };
     // a past day's snapshot (none for that day, e.g. before the season: the live page)
-    (SK_DATE ? fetch(dataUrl(SPORT_SLUG + '/streaks/' + SK_DATE + '.json')).then(function(r) { return r.ok ? r.json() : live(); }).catch(live) : live()).then(function(x) {
+    (SK_DATE ? get(SPORT_SLUG + '/streaks/' + SK_DATE + '.json', live).catch(live) : live()).then(function(x) {
       SK = x;
       if (!SK_WIRED) {
         SK_WIRED = true;

@@ -98,3 +98,53 @@ class TeamSplitTest(unittest.TestCase):
         self.assertNotIn('SECRETSTK4 ', pub)
         self.assertNotIn('SECRET4%', pub)
         self.assertIn('SECRET2%', pub)
+
+
+class TrendsJsonTest(unittest.TestCase):
+    """League Trends (Dec 11): the public trends.json keeps each slate's free cards whole."""
+
+    def test_free_cards_whole_rest_stubbed(self):
+        import trends
+        cards = [{'id': f'a{i}', 'seg': '1q', 'mk': 'ats', 'tag': '1Q Spread', 'title': f'T{i}', 'w': 30 + i, 'l': 20,
+                  'rate': 0.55 + i / 100, 'units': i, 'games': [{'id': 1, 'side': 'home', 'label': 'x'}]} for i in range(6)]
+        pub = trends.public_doc({'slates': {'2026-12-11': {'cards': cards}}}, False, free=3)
+        out = pub['slates']['2026-12-11']['cards']
+        whole = [c for c in out if not c.get('pv')]
+        self.assertEqual(sorted(c['id'] for c in whole), ['a3', 'a4', 'a5'])   # the 3 best rates
+        for c in out:
+            if c.get('pv'):
+                self.assertNotIn('title', c)
+                self.assertNotIn('rate', c)
+                self.assertNotIn('id', c)
+                self.assertEqual(c['games'], [{'id': 1, 'side': 'home'}])
+
+    def test_college_skips_moneyline(self):
+        import trends
+        cards = [{'id': 'ml', 'mk': 'ml', 'rate': 0.9}, {'id': 'ats', 'mk': 'ats', 'rate': 0.6}]
+        out = trends.public_doc({'slates': {'k': {'cards': cards}}}, True, free=1)['slates']['k']['cards']
+        self.assertTrue(out[0].get('pv'))
+        self.assertEqual(out[1]['id'], 'ats')
+
+
+class StreaksJsonTest(unittest.TestCase):
+    """Streaks (Dec 11): the public streaks.json keeps what the page opens free."""
+
+    def test_split(self):
+        import streaks
+        S = lambda t, n, v='all', k='1q': {'t': t, 'k': k, 'm': 'tot', 'kd': 'O', 'n': n, 'v': v}
+        doc = {'tonight': {'games': [{'id': 'g', 'start': 'x', 's': [S('A', 9), S('B', 8), S('C', 7), S('D', 6), S('E', 5)]}]},
+               'running': [S('A', 9), S('B', 8), S('C', 7), S('D', 6), S('F', 3, 'home')],
+               'next': {'A': {}, 'F': {}},
+               'records': [{'label': '2026-27', 'list': {'1q|tot|all': [{'t': 'A', 'n': 9, 'b': '2026-12-01'}, {'t': 'B', 'n': 8, 'b': '2026-12-01'},
+                                                                       {'t': 'C', 'n': 7, 'b': '2026-12-01'}, {'t': 'D', 'n': 6, 'b': '2026-12-01'}]}}],
+               'ended': {'label': 'x', 'list': [S('Z', 5)]}, 'rolls': {'running': []}}
+        pub = streaks.public_doc(doc, free={'inplay': 3, 'running': 3, 'longest': 3})
+        tn = pub['tonight']['games'][0]['s']
+        self.assertEqual([s.get('t') for s in tn], ['A', 'B', 'C', None, None])
+        self.assertNotIn('kd', tn[3])
+        self.assertEqual([s.get('t') for s in pub['running']], ['A', 'B', 'C', None, None])
+        self.assertEqual(set(pub['next']), {'A'})
+        self.assertEqual([r.get('t') for r in pub['records'][0]['list']['1q|tot|all']], ['A', 'B', 'C', None])
+        self.assertEqual(pub['ended']['list'], [])
+        self.assertNotIn('rolls', pub)
+        self.assertEqual(doc['running'][3]['t'], 'D')   # the whole doc is untouched

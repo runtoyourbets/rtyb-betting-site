@@ -41,6 +41,10 @@ import sports
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ET = ZoneInfo('America/New_York')
 LOG_DIR = os.path.join(ROOT, 'trends_log', 'cards')
+# Premium lockdown (Dec 11): the frozen log holds every card, so it lives in the private repo
+# (premium/, the refresh's checkout of runtoyourbets/rtyb-premium); the public copy is read once and removed
+PRIVATE_LOG_DIR = os.path.join(ROOT, 'premium', 'trends_log', 'cards')
+PREMIUM_DIR = os.path.join(ROOT, 'premium')
 
 # Tune here.
 RULES = {
@@ -697,9 +701,13 @@ def slates(sp, G_all):
 def update(sp, doc, now_utc, log_path=None):
     """{slate key: {cards, frozen}} for the page; open slates regenerate,
     and a slate freezes once its first game starts."""
-    log_path = log_path or os.path.join(LOG_DIR, f"{sp['key']}.json")
+    old_public = None
+    if not log_path:
+        log_path = os.path.join(PRIVATE_LOG_DIR, f"{sp['key']}.json")
+        old_public = os.path.join(LOG_DIR, f"{sp['key']}.json")
+    read_from = log_path if os.path.exists(log_path) or not old_public else old_public
     try:
-        with open(log_path, encoding='utf-8') as f:
+        with open(read_from, encoding='utf-8') as f:
             log = json.load(f)
     except (OSError, ValueError):
         log = {}
@@ -736,6 +744,8 @@ def update(sp, doc, now_utc, log_path=None):
     os.makedirs(os.path.dirname(log_path), exist_ok=True)
     with open(log_path, 'w', encoding='utf-8') as f:
         json.dump(log, f, separators=(',', ':'))
+    if old_public and os.path.exists(old_public):
+        os.remove(old_public)   # the public copy (before Dec 11)
     return keep
 
 
@@ -772,3 +782,64 @@ def page_doc(sp, doc, now_utc, log_path=None):
             'segments': {s['key']: seg_words(sp, s['key']) for s in seg_list(sp)},
             'tips': {k: T[k] for k in ('matchup_labels', 'streaks', 'record_line', 'team_trends') if k in T} | {'fade': (T.get('direction') or {}).get('Fade', ''),
                                                                                                  'show_last': show_last_ids(T)}}
+
+
+# ---------------------------------------------------------------- Premium lockdown (Dec 11)
+# The public {slug}/trends.json keeps each slate's free League Trends whole (the first cards of the
+# page's default view: All, sorted by %; config/access.json sport.trends.league's Free count) and turns
+# every other card into a stand-in ({pv, seg, mk, tag, games: [{id, side}]}: no angle, record, units
+# or bet). The whole file goes to premium/{slug}/trends.json; a Premium member's browser gets it from
+# the Worker (/premium/file). The build itself reads the whole file (read_doc).
+STUB_KEEP = ('seg', 'mk', 'tag')
+ALL_NO_ML3 = 8   # sport.js allCards: a 3-way card never in the first 8
+
+
+def default_order(cards, college):
+    """The cards in the Trends page's default view, in order (sport.js trAllCards: % then units)."""
+    xs = [c for c in cards if not (college and c.get('mk') == 'ml')]
+    xs = sorted(xs, key=lambda c: (-(c.get('rate') or 0), -(c.get('units') or 0)))
+    rest = [c for c in xs if c.get('mk') != 'ml3']
+    one = next((c for c in xs if c.get('mk') == 'ml3' and c.get('dir')), None)
+    if one and len(rest) >= ALL_NO_ML3:
+        rank = len([c for c in xs[:xs.index(one)] if c.get('mk') != 'ml3'])
+        rest.insert(max(ALL_NO_ML3, rank), one)
+    return rest
+
+
+def stub_card(c, i):
+    out = {k: c[k] for k in STUB_KEEP if k in c}
+    out['pv'] = i + 1
+    out['games'] = [{'id': x.get('id'), 'side': x.get('side')} for x in c.get('games') or []]
+    return out
+
+
+def public_doc(doc, college, free=None):
+    if free is None:
+        import premium
+        free = premium.free_count('sport.trends.league')
+    out = dict(doc)
+    slates_out = {}
+    for key, slate in (doc.get('slates') or {}).items():
+        cards = slate.get('cards') or []
+        keep = {id(c) for c in default_order(cards, college)[:free]}
+        slates_out[key] = dict(slate, cards=[c if id(c) in keep else stub_card(c, i) for i, c in enumerate(cards)])
+    out['slates'] = slates_out
+    return out
+
+
+def write_doc(sp, slug_dir, doc, write_json):
+    """The whole trends.json to premium/{slug}/, the public one next to the pages."""
+    write_json(os.path.join(PREMIUM_DIR, sp['slug'], 'trends.json'), doc)
+    write_json(os.path.join(slug_dir, 'trends.json'), public_doc(doc, sp['key'] in ('ncaab', 'ncaaf', 'ncaabase')))
+
+
+def read_doc(slug_dir):
+    """The whole trends.json for the build: the private copy when there is one."""
+    slug = os.path.basename(os.path.normpath(slug_dir))
+    for p in (os.path.join(PREMIUM_DIR, slug, 'trends.json'), os.path.join(slug_dir, 'trends.json')):
+        try:
+            with open(p, encoding='utf-8') as f:
+                return json.load(f)
+        except (OSError, ValueError):
+            continue
+    return {}
