@@ -295,7 +295,7 @@
    },
    {
     "label": "NCAAB · UMBC at Wagner · 1:00 PM ET",
-    "trends": 6,
+    "trends": 4,
     "value": "ncaab:401921091"
    },
    {
@@ -370,7 +370,7 @@
    },
    {
     "label": "NCAAB · Toledo at Western Michigan · 2:00 PM ET",
-    "trends": 7,
+    "trends": 8,
     "value": "ncaab:401911050"
    },
    {
@@ -635,7 +635,7 @@
    },
    {
     "label": "NBA · Charlotte Hornets at Washington Wizards · 7:00 PM ET",
-    "trends": 17,
+    "trends": 16,
     "value": "nba:401910091"
    },
    {
@@ -675,7 +675,7 @@
    },
    {
     "label": "NBA · Orlando Magic at Philadelphia 76ers · 7:30 PM ET",
-    "trends": 17,
+    "trends": 16,
     "value": "nba:401910092"
    },
    {
@@ -685,7 +685,7 @@
    },
    {
     "label": "NHL · St. Louis Blues at Dallas Stars · 8:00 PM ET",
-    "trends": 9,
+    "trends": 8,
     "value": "nhl:2026020523"
    },
    {
@@ -780,7 +780,7 @@
    },
    {
     "label": "NCAAB · Santa Clara at Murray State · 11:59 PM ET",
-    "trends": 4,
+    "trends": 3,
     "value": "ncaab:401917570"
    },
    {
@@ -819,12 +819,12 @@
    },
    {
     "label": "Charlotte Hornets at Washington Wizards · 7:00 PM ET",
-    "trends": 17,
+    "trends": 16,
     "value": "nba:401910091"
    },
    {
     "label": "Orlando Magic at Philadelphia 76ers · 7:30 PM ET",
-    "trends": 17,
+    "trends": 16,
     "value": "nba:401910092"
    },
    {
@@ -1104,7 +1104,7 @@
    },
    {
     "label": "UMBC at Wagner · 1:00 PM ET",
-    "trends": 6,
+    "trends": 4,
     "value": "ncaab:401921091"
    },
    {
@@ -1179,7 +1179,7 @@
    },
    {
     "label": "Toledo at Western Michigan · 2:00 PM ET",
-    "trends": 7,
+    "trends": 8,
     "value": "ncaab:401911050"
    },
    {
@@ -1489,7 +1489,7 @@
    },
    {
     "label": "Santa Clara at Murray State · 11:59 PM ET",
-    "trends": 4,
+    "trends": 3,
     "value": "ncaab:401917570"
    },
    {
@@ -1701,7 +1701,7 @@
    },
    {
     "label": "St. Louis Blues at Dallas Stars · 8:00 PM ET",
-    "trends": 9,
+    "trends": 8,
     "value": "nhl:2026020523"
    },
    {
