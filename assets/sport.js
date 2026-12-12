@@ -71,6 +71,26 @@
   }
   function signed(n) { return n == null ? '' : (n > 0 ? '+' : '') + n; }
 
+  // ------------------------------------------------------------ the member's picks (Chris, Dec 12)
+  // Set up your Run To Your Bets (scripts/prefs_client.js): a signed-in member's sports, teams and
+  // books, cached as localStorage rtyb-prefs. Their teams get a star and go first on Matchups and
+  // Odds; their books go first on Odds (the rest after), and the best price is the best at their books.
+  var PF = (function() {
+    try {
+      var s = JSON.parse(localStorage.getItem('sb-hctywjnsetqknxnysfpk-auth-token') || 'null');
+      if (!s || !s.user) return null;
+      return JSON.parse(localStorage.getItem('rtyb-prefs') || 'null');
+    } catch (e) { return null; }
+  })();
+  var PB = PF && PF.books && PF.books.length ? PF.books : null;
+  function favTeam(slug) { return !!(PF && PF.teams && D && (PF.teams[D.sport] || []).indexOf(slug) !== -1); }
+  function favGame(g) { return favTeam(g.away) || favTeam(g.home); }
+  // their teams' games first, the rest in the page's order
+  function favFirst(games) {
+    if (!PF || !PF.teams || !games.some(favGame)) return games;
+    return games.filter(favGame).concat(games.filter(function(g) { return !favGame(g); }));
+  }
+  function favStar(slug) { return favTeam(slug) ? '<span class="pf-star" title="Your team" aria-label="Your team">&#9733;</span>' : ''; }
   // ------------------------------------------------------------ My books
   // The Books picker (Odds pages, the matchup page's odds table): the books
   // the admin shows ({slug}/odds.json `picker`: the Books tab's groups and
@@ -99,9 +119,12 @@
     var s = (sources || {})[b] || {};
     return !s.x && !s.off;
   }
-  function mbPicked(b, picker, sources) { return mbOn(b, mbDefault(b, picker, sources)); }
-  // the Odds table's columns: the source order, picked books only
+  function mbPicked(b, picker, sources) { return PB ? PB.indexOf(b) !== -1 : mbOn(b, mbDefault(b, picker, sources)); }
+  // the Odds table's columns: the source order, picked books only; a member's books first, in their
+  // order, then the rest of the default books (Chris, Dec 12: every book still shows)
   function mbColumns(order, ids, picker, sources) {
+    if (PB) return PB.filter(function(b) { return ids[b] && order.indexOf(b) !== -1; })
+      .concat(order.filter(function(b) { return ids[b] && PB.indexOf(b) === -1 && mbDefault(b, picker, sources); }));
     return order.filter(function(b) { return ids[b] && mbPicked(b, picker, sources); });
   }
   function mbImplied(p) { return p > 0 ? 100 / (p + 100) : -p / (-p + 100); }
@@ -185,7 +208,7 @@
   // the build's until the visitor picks books (BTTS: the admin's one price)
   function pickedBest(g, k, m, picker, sources) {
     var b = (((g || {}).best || {})[k] || {})[m];
-    if (!MB || m === 'btts' || !g) return b || null;
+    if ((!MB && !PB) || m === 'btts' || !g) return b || null;
     return mbBest(m, ((g.books || {})[k] || {})[m], picker, sources);
   }
   function fmtUnits(u) { var r = Math.round(u * 100) / 100; return (r > 0 ? '+' : '') + r.toFixed(2) + 'u'; }
@@ -578,7 +601,7 @@
     if (fb === 'game') return gameCard(g, 'game', k);
     var soon = fb === 'soon', cols = cardCols(k).filter(function(c) { return !from || c[0] !== 'tt' || ((segOdds(g, k) || {}).tt); }), sc = g.state !== 'pre' ? segScore(g, cardSeg(k)) : null;
     function teamRow(slug, i) {
-      return '<tr><th scope="row" class="mc-team"><div class="mc-tw"><span class="mc-tn">' + teamLink(slug, badge(slug, 22) + nameHtml(slug)) + '</span>' +
+      return '<tr><th scope="row" class="mc-team"><div class="mc-tw"><span class="mc-tn">' + favStar(slug) + teamLink(slug, badge(slug, 22) + nameHtml(slug)) + '</span>' +
         (sc ? '<b class="mc-sc">' + esc(sc[i]) + '</b>' : '') + '</div></th>' +
         (soon ? cols.map(function() { return '<td class="mc-cell"><span class="cell"><span class="mc-dash">-</span></span></td>'; }).join('')   // no line yet: "-" (Chris, Dec 7)
           : cols.map(function(c) { return cardCell(g, k, c[0], i); }).join('')) + '</tr>';
@@ -844,6 +867,7 @@
       }
       games = games.filter(function(g) { return (k === '2h' ? h2Past(g, lined(g, '2h')) : g.state === 'pre' || lined(g, k)) && confGame(g); });
       games = games.filter(function(g) { return enoughBooks(g.nb); });
+      games = favFirst(games);
       var fbUsed = k !== 'game' && k !== '2h' && games.some(function(g) { return cardFallback(g, k) === 'game'; });
       var html = (weeks ? weekBar(weeks, cur, thisWeek) : dateBar(cur, dates, true)) + gmSegBar(k, h2, weeks ? keys.indexOf(cur) < keys.indexOf(thisWeek) : cur < todayET(), fbUsed) +
         (autoGame ? '<p class="odds-note odds-fb-note">No ' + esc(autoGame) + ' lines posted yet, so these are the full-game odds.</p>' : '') + resultsBox(games, k, title);
@@ -4990,7 +5014,7 @@
                 ' aria-label="' + esc(b.name) + '">' + tile(b) + '</label>';
             }).join('') + '</div></div>';
         }).join('') +
-        '<p class="mb-note">Save your books on every device: free account (coming soon)</p></div>';
+        (PB ? '<p class="mb-note">Saved to your account: your books show first on every device.</p>' : '<p class="mb-note">Save your books on every device: <a href="' + ROOT + 'register/">free account</a></p>') + '</div>';
     }
     // set: {book: on}; the other sports' books the visitor already set stay
     function save(set) {
@@ -5002,6 +5026,11 @@
         if (MB.on.indexOf(b) !== -1) on.push(b);
       });
       mbSave(on, known);
+      if (PB && window.RTYBPrefs) {   // a member: the gear edits their books on the account (Chris, Dec 12)
+        PB = picker.map(function(b) { return b.id; }).filter(function(b) { return on.indexOf(b) !== -1; })
+          .sort(function(a, c) { var x = PB.indexOf(a), y = PB.indexOf(c); return (x === -1 ? 999 : x) - (y === -1 ? 999 : y); });
+        var pf = window.RTYBPrefs.get(); if (pf) { pf.books = PB; window.RTYBPrefs.save(pf); }
+      }
       onChange();
     }
     wrap.addEventListener('click', function(e) {
@@ -5300,13 +5329,14 @@
       // a book's logo (its name on hover, or on a long press on phones)
       function head(b) {
         var s = sources[b] || {};
-        return s.logo ? '<img class="ob-logo" src="' + ROOT + s.logo + '" alt="' + esc(name(b)) + '" title="' + esc(name(b)) + '" data-tip="' + esc(name(b)) + '" loading="lazy">' : '<span class="ob-bname" title="' + esc(name(b)) + '" data-tip="' + esc(name(b)) + '">' + esc(name(b)) + '</span>';
+        var mine = PB && PB.indexOf(b) !== -1 ? ' pf-mine' : '';
+        return s.logo ? '<img class="ob-logo' + mine + '" src="' + ROOT + s.logo + '" alt="' + esc(name(b)) + '" title="' + esc(name(b)) + '" data-tip="' + esc(name(b)) + '" loading="lazy">' : '<span class="ob-bname' + mine + '" title="' + esc(name(b)) + '" data-tip="' + esc(name(b)) + '">' + esc(name(b)) + '</span>';
       }
       // the team (and, once the game starts, its score in the segment)
       function teamCell(g, sd, k) {
         if (sd[1]) return '<span class="ob-team"><span class="ob-tie">' + esc(sd[1]) + '</span></span>';
         var side = sd[2] || sd[0], slug = g[side], sc = g.state !== 'pre' && g.score && g.score[k];
-        return '<span class="ob-team">' + teamLink(slug, badge(slug, 20) + '<span class="tn-full">' + esc(shortName(slug)) + '</span><span class="tn-short">' + esc(code(slug)) + '</span>') +
+        return '<span class="ob-team">' + favStar(slug) + teamLink(slug, badge(slug, 20) + '<span class="tn-full">' + esc(shortName(slug)) + '</span><span class="tn-short">' + esc(code(slug)) + '</span>') +
           (sc ? '<span class="ob-sc mono">' + esc(sc[side === 'away' ? 0 : 1]) + '</span>' : '') + '</span>';
       }
       // Team, Open and one column per source
@@ -5379,6 +5409,7 @@
         if (one) games = games.filter(function(g) { return g.away === one.away && g.home === one.home; });
         else games = games.filter(confGame);
         if (!one) games = games.filter(function(g) { return enoughBooks(oddsBookCount(g)); });
+        if (!one) games = favFirst(games);
         // football weeks: finished games drop to the bottom, in start order
         if (weeks) games = games.filter(function(g) { return g.state !== 'final'; }).concat(games.filter(function(g) { return g.state === 'final'; }));
         if (k === 'game' && !games.some(function(g) { return g.full; })) { /* no full-game lines saved for this slate */ }

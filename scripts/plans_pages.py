@@ -239,6 +239,8 @@ def account_body():
       </div>
       <p class="ac-msg" id="acMailMsg" role="status" aria-live="polite" hidden></p>
     </form>
+    <div class="ac-item"><span class="ac-k">Sports, teams &amp; books</span><span class="ac-v" id="acPrefV">-</span>
+      <button type="button" class="ac-act" id="acPrefEdit">Edit</button></div>
     <div class="ac-item"><span class="ac-k">Member since</span><span class="ac-v" id="acSince">-</span></div>
     <form class="ac-item" id="acPass" data-id="password">
       <span class="ac-k">Password</span>

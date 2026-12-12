@@ -40,13 +40,24 @@ def tot(line, o, u):
 @unittest.skipUnless(NODE, 'node is not installed')
 class PickerTest(unittest.TestCase):
     def run_js(self, body, storage='{}'):
-        js = ('var localStorage = ' + storage + ';\nvar MB_KEY = "rtyb-mybooks", MB = null;\n' + '\n'.join(
+        js = ('var localStorage = ' + storage + ';\nvar MB_KEY = "rtyb-mybooks", MB = null, PB = null;\n' + '\n'.join(
             function(SRC, n) for n in ('mbLoad', 'mbSave', 'mbOn', 'mbDefault', 'mbPicked', 'mbColumns', 'mbImplied',
                                        'mbDropOutliers', 'mbBest', 'pickedBest')) +
               '\nvar PICKER = %s, SOURCES = %s;\n' % (json.dumps(PICKER), json.dumps(SOURCES)) + body)
         out = subprocess.run([NODE, '-e', js], capture_output=True, text=True)
         self.assertEqual(out.returncode, 0, out.stderr)
         return json.loads(out.stdout)
+
+    def test_member_books_first_then_the_rest(self):
+        # Chris, Dec 12: a member's books (rtyb-prefs) lead, in their order; the other default books follow;
+        # best price only at the member's books
+        got = self.run_js("""PB = ['4', '2'];
+var cols = mbColumns(['1', '2', '4', 'bovada', '105'], {'1': 1, '2': 1, '4': 1, 'bovada': 1, '105': 1}, PICKER, SOURCES);
+var g = {books: {game: {ml: {'1': ml(+150, -170), '2': ml(+130, -150), '4': ml(+125, -140)}}}, best: {game: {ml: {away: 150, home: -140}}}};
+console.log(JSON.stringify([cols, pickedBest(g, 'game', 'ml', PICKER, SOURCES)]));
+function ml(a, h) { return {away: {price: a}, home: {price: h}}; }""")
+        self.assertEqual(got[0], ['4', '2', '1'])
+        self.assertEqual(got[1], {'away': 130, 'home': -140})
 
     def test_defaults_follow_the_groups(self):
         got = self.run_js('MB = mbLoad(); console.log(JSON.stringify(PICKER.map(function(b) { return mbPicked(b.id, PICKER, SOURCES); })));')

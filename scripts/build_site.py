@@ -1337,6 +1337,8 @@ def build_other_sports(template):
         f.write(site_css(template))
     access.write_asset()   # Guest / Free / Premium (config/access.json baked in)
     rtyb101.write_asset()   # RTYB 101 (Chris, Dec 10): the how-to pill's words, assets/rtyb101.json
+    import prefs   # Set up your Run To Your Bets (Chris, Dec 12): the setup steps' sports, teams and books
+    prefs.write_asset()
     # The Admin page reads the registry from here (sport menu, segments).
     with open(os.path.join(ROOT, 'assets', 'sports.json'), 'w', encoding='utf-8') as f:
         json.dump([{k: sp[k] for k in ('key', 'label', 'slug', 'sport_type', 'segments', 'schedule')} for sp in sports.SPORTS], f, indent=1)

@@ -4141,6 +4141,40 @@
   .r101-intro-go, .ab-learn-go { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; border-radius: 10px; background: var(--learn); color: var(--bg); text-decoration: none;
     font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); }
   .r101-intro-x { flex: none; width: 44px; height: 44px; border: 0; background: none; color: var(--text-muted); cursor: pointer; font-family: var(--ff-body); font-size: var(--fs-ab-card); font-weight: var(--fw-body); }
+  /* Set up your Run To Your Bets (Chris, Dec 12; scripts/prefs_client.js): the setup steps, the home card, stars */
+  .pf-sheet { width: min(560px, calc(100vw - 32px)); max-height: 88vh; display: flex; flex-direction: column; }
+  .pf-body { overflow-y: auto; min-height: 0; flex: 1 1 auto; padding: 2px 2px 8px; }
+  .pf-steps { display: flex; gap: 14px; list-style: none; margin: 4px 0 12px; padding: 0; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); letter-spacing: 0.6px; text-transform: uppercase; color: var(--text-muted); }
+  .pf-steps li { display: inline-flex; align-items: center; gap: 6px; }
+  .pf-steps li span { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--card-border); }
+  .pf-steps li[aria-current] { color: var(--text); }
+  .pf-steps li[aria-current] span, .pf-steps li.pf-done span { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .pf-lead { margin: 0 0 12px; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); color: var(--text-muted); }
+  .pf-lead b { font-weight: var(--fw-team); color: var(--text); }
+  .pf-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .pf-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border: 1px solid var(--card-border); border-radius: 999px; background: var(--cell); cursor: pointer;
+    font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-team); color: var(--text); }
+  .pf-chip[aria-pressed="true"] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, transparent); }
+  .pf-n { display: inline-flex; align-items: center; justify-content: center; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px; background: var(--accent); color: var(--on-accent);
+    font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); }
+  .mb-book .pf-n { margin-left: auto; }
+  .pf-off { font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: 0.6px; color: var(--text-muted); }
+  .pf-q { width: 100%; margin: 0 0 10px; }
+  .pf-teams { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: var(--cell-gap); }
+  .pf-team { flex-wrap: wrap; }
+  .pf-conf { flex-basis: 100%; padding-left: 22px; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-body); color: var(--text-muted); }
+  .pf-foot { display: flex; justify-content: space-between; gap: 10px; padding-top: 12px; border-top: 1px solid var(--border-soft); }
+  .pf-foot .pl-btn { min-width: 120px; }
+  .pf-card { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px; max-width: 720px; margin: 12px 0 4px; padding: 12px 14px; border: 1px solid var(--accent); border-radius: var(--card-radius); background: var(--panel); }
+  .pf-card p { flex: 1 1 220px; margin: 0; font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-body); color: var(--text); }
+  .pf-card b { font-weight: var(--fw-team); }
+  .pf-card-go { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border: 0; border-radius: 10px; background: var(--accent); color: var(--on-accent); cursor: pointer;
+    font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-team); }
+  .pf-card-x { flex: none; width: 44px; height: 44px; border: 0; background: none; color: var(--text-muted); cursor: pointer; font-family: var(--ff-body); font-size: var(--fs-ab-card); font-weight: var(--fw-body); }
+  .pf-star { flex: none; margin-right: 4px; color: var(--gold); font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); }
+  .ob-logo.pf-mine { box-shadow: 0 0 0 2px var(--gold); }
+  .ob-bname.pf-mine { color: var(--text); box-shadow: inset 0 -2px 0 var(--gold); }
+  @media (max-width: 640px) { .pf-sheet { width: 100%; max-height: 92vh; } .pf-teams { grid-template-columns: 1fr 1fr; } }
   .ab-learn { border-color: var(--learn); }
   .ab-learn .ab-cic { background: var(--learn-bg); color: var(--learn); }
 

@@ -467,6 +467,21 @@ out spans the row. Groups by how you bet (Chris, Dec 11): Start here (Pick your 
 the tips are a swipe row under Start here and the rail hides. Advanced (free): content/rtyb101.json `advanced` {sport:
 [{title, text, live}]}, a sport's section only with a live angle. `howto_live` (true since Dec 11, Chris: live) indexes it and puts it in the sitemap; false hides it again. ItemList of HowTo data. Once live, the same flag turns on the About rail's teal "New here? RTYB 101" box (about_page.howto_box) the phone menu's teal RTYB 101 item under Betting Guides (nav._howto_item), and the home page's first-visit card under the product line (front.rtyb101_intro: shown until opened or closed, localStorage rtyb101-intro). Next: admin editing for Advanced.
 
+## Set up your Run To Your Bets (member picks)
+
+Chris, Dec 12 (scripts/prefs.py, scripts/prefs_client.js in assets/access.js, template.html .pf-*): a free or Premium
+member picks their sports, teams and sportsbooks once. Saved on the account (Supabase user metadata `rtyb_prefs`
+{sports, teams: {sport: [slug]}, books, done, skipped, dismissed, at}, written with the member's own sign-in, PUT
+/auth/v1/user; no table change), cached as localStorage rtyb-prefs (removed when signed out: guests get nothing).
+Choices: assets/prefs.json (every build: sports.LAUNCHED, each sport's teams, the Books tab's picker). The steps
+(Sports, Teams, Books; .cal-modal sheet): open once per visit for a member who signed up in the last 14 days and
+hasn't finished or skipped; "Finish your setup" card on Home until done (x hides it); Account's "Sports, teams &
+books" row edits them; ?setup opens them. Sports first: every row of sport pills ([data-pick]) and sport links
+(Sports menu, footer) puts theirs first, in their order. assets/sport.js (PF / PB): their teams starred and first on
+Matchups and Odds; their books first on Odds in their order (pf-mine), then the rest of the default books (Chris: every
+book still shows), and the best price is the best at their books; the Odds gear (My books) saves to the account for
+members. Next: the email drip (thanks, finish setup, RTYB 101, your teams this week, Premium) reads `rtyb_prefs`.
+
 ## Home screen app
 
 Add RTYB to your home screen (Chris, Dec 11): site.webmanifest (display standalone: full screen from the icon, no
