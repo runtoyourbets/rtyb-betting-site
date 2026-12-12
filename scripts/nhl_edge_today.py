@@ -53,6 +53,31 @@ def team_games(xg, team):
     return sorted(out)
 
 
+def leans(x):
+    """Which way a spot leans on each team of its game: +1 for the team, -1 against it."""
+    t = x['team']
+    other = x['home'] if t == x['away'] else x['away']
+    if x['system'] == 'ml1p':
+        return {t: 1, other: -1}
+    if x['system'] == 'shutout':  # an Over on the team's own total
+        return {t: 1}
+    return {t: -1}  # hot3 / hot5: an Under on the team's own total
+
+
+def mark_conflicts(spots):
+    """Chris, Dec 12: flag two spots in the same game that pull opposite ways on a team (NJ 1P Under 0.5
+    with NJ 1P moneyline). Each gets conflict: the other bets' text, so the Edge tab can warn."""
+    for x in spots:
+        lx, against = leans(x), []
+        for y in spots:
+            if y is x or y['game'] != x['game']:
+                continue
+            ly = leans(y)
+            if any(lx[t] * ly[t] < 0 for t in lx if t in ly):
+                against.append(y['bet'])
+        x['conflict'] = against
+
+
 def build(now=None):
     now = now or datetime.now(timezone.utc)
     today = now.astimezone(ET).date()
@@ -87,7 +112,7 @@ def build(now=None):
                 ttg = (og.get('tt') or {}).get(side) or {}
                 if me.get('g', 0) == 0 and me.get('xg', 0) >= 2.0 and tt1.get('line') == 0.5 and tt1.get('over'):
                     add('shutout', team, f'{team} 1P team total Over 0.5', 0.5, tt1['over'],
-                        f"Shut out {op.get('g', 0)}-0 by {opp} on {last_d} despite {me['xg']:.1f} xG "
+                        f"Shut out {int(op.get('g', 0))}-0 by {opp} on {last_d} despite {me['xg']:.1f} xG "
                         f"({me.get('hd', 0):.0f} high-danger chances).")
                 run_n = 0
                 for _, m_, _, _ in reversed(past):
@@ -98,7 +123,7 @@ def build(now=None):
                 if run_n >= 3:
                     last = past[-run_n:]
                     gl, xl = sum(x[1].get('g', 0) for x in last), sum(x[1].get('xg', 0) for x in last)
-                    story = f'{run_n} straight games scoring above its xG: {gl} goals on {xl:.1f} xG.'
+                    story = f'{run_n} straight games scoring above its xG: {int(gl)} goals on {xl:.1f} xG.'
                     if tt1.get('under') and tt1.get('line') is not None:
                         add('hot3', team, f"{team} 1P team total Under {tt1['line']:g}", tt1['line'], tt1['under'], story)
                     if run_n >= 5 and ttg.get('under') and ttg.get('line') is not None:
@@ -114,6 +139,7 @@ def build(now=None):
                             f"Model {pm:.0%} vs market {mk:.0%}. Expected 1st-period goals "
                             f"{g['away']} {p[('1p', 'tt', 'away')]:.2f} - {g['home']} {p[('1p', 'tt', 'home')]:.2f}.",
                             pm, mk)
+    mark_conflicts(spots)
     out = {'generated': now.strftime('%Y-%m-%dT%H:%M:%SZ'), 'systems': SYSTEMS, 'spots': spots}
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, 'w') as f:
