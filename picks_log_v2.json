@@ -7511,6 +7511,12 @@
    "agree": 5,
    "align": "Mixed",
    "away": "army-black-knights",
+   "close": {
+    "line": 65.5,
+    "price": -106
+   },
+   "clv": 0.0146,
+   "clv_line": -1.0,
    "date": "2026-12-11",
    "evidence": [
     "E1",
@@ -8503,6 +8509,12 @@
    "agree": 4,
    "align": "Mixed",
    "away": "unc-greensboro-spartans",
+   "close": {
+    "line": 69.5,
+    "price": 100
+   },
+   "clv": -0.0238,
+   "clv_line": 3.0,
    "date": "2026-12-11",
    "evidence": [
     "E1",
@@ -24192,6 +24204,12 @@
    "agree": 4,
    "align": "Mixed",
    "away": "NYR",
+   "close": {
+    "line": 6.5,
+    "price": -130
+   },
+   "clv": 0.0,
+   "clv_line": 0.0,
    "date": "2026-12-11",
    "evidence": [
     "E6",
@@ -24239,6 +24257,11 @@
    "agree": 3,
    "align": "Mixed",
    "away": "CGY",
+   "close": {
+    "line": null,
+    "price": 140
+   },
+   "clv": -0.0035,
    "date": "2026-12-11",
    "evidence": [
     "E5",
@@ -24283,6 +24306,11 @@
    "agree": 3,
    "align": "Mixed",
    "away": "NYI",
+   "close": {
+    "line": null,
+    "price": 200
+   },
+   "clv": -0.0115,
    "date": "2026-12-11",
    "evidence": [
     "E1",
@@ -24326,6 +24354,12 @@
    "agree": 4,
    "align": "Aligned",
    "away": "NYI",
+   "close": {
+    "line": 6.5,
+    "price": -108
+   },
+   "clv": -0.0303,
+   "clv_line": 0.0,
    "date": "2026-12-11",
    "evidence": [
     "E3",
