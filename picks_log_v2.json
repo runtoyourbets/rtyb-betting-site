@@ -5823,12 +5823,13 @@
    "sel": "away",
    "sport": "ncaab",
    "start": "2026-12-12T20:30Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "ncaab|401906776|1h|ats|home": {
    "against": 0,
