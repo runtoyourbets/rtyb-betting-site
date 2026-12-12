@@ -384,6 +384,11 @@
     "value": "ncaab:401917908"
    },
    {
+    "label": "NCAAB · Florida Atlantic at VCU · 2:30 PM ET",
+    "trends": 5,
+    "value": "ncaab:401920205"
+   },
+   {
     "label": "NCAAB · Ohio State at Notre Dame · 2:30 PM ET",
     "trends": 4,
     "value": "ncaab:401916321"
@@ -402,11 +407,6 @@
     "label": "NCAAB · Texas A&M-Corpus Christi at Boise State · 2:30 PM ET",
     "trends": 1,
     "value": "ncaab:401925101"
-   },
-   {
-    "label": "NCAAB · VCU at Florida Atlantic · 2:30 PM ET",
-    "trends": 5,
-    "value": "ncaab:401920205"
    },
    {
     "label": "NCAAB · Arkansas-Pine Bluff at Eastern Illinois · 3:00 PM ET",
@@ -635,7 +635,7 @@
    },
    {
     "label": "NBA · Charlotte Hornets at Washington Wizards · 7:00 PM ET",
-    "trends": 17,
+    "trends": 18,
     "value": "nba:401910091"
    },
    {
@@ -725,7 +725,7 @@
    },
    {
     "label": "NBA · Minnesota Timberwolves at Phoenix Suns · 9:00 PM ET",
-    "trends": 13,
+    "trends": 12,
     "value": "nba:401910095"
    },
    {
@@ -819,7 +819,7 @@
    },
    {
     "label": "Charlotte Hornets at Washington Wizards · 7:00 PM ET",
-    "trends": 17,
+    "trends": 18,
     "value": "nba:401910091"
    },
    {
@@ -839,7 +839,7 @@
    },
    {
     "label": "Minnesota Timberwolves at Phoenix Suns · 9:00 PM ET",
-    "trends": 13,
+    "trends": 12,
     "value": "nba:401910095"
    },
    {
@@ -1193,6 +1193,11 @@
     "value": "ncaab:401917908"
    },
    {
+    "label": "Florida Atlantic at VCU · 2:30 PM ET",
+    "trends": 5,
+    "value": "ncaab:401920205"
+   },
+   {
     "label": "Ohio State at Notre Dame · 2:30 PM ET",
     "trends": 4,
     "value": "ncaab:401916321"
@@ -1211,11 +1216,6 @@
     "label": "Texas A&M-Corpus Christi at Boise State · 2:30 PM ET",
     "trends": 1,
     "value": "ncaab:401925101"
-   },
-   {
-    "label": "VCU at Florida Atlantic · 2:30 PM ET",
-    "trends": 5,
-    "value": "ncaab:401920205"
    },
    {
     "label": "Arkansas-Pine Bluff at Eastern Illinois · 3:00 PM ET",
