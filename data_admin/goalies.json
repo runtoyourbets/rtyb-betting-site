@@ -1,43 +1,15 @@
 {
   "games": {
-    "2026020510": {
+    "2026020515": {
       "away": {
-        "id": 8476914,
-        "name": "J. Korpisalo"
-      },
-      "home": {
-        "id": 8480193,
-        "name": "D. Tarasov"
+        "id": 8482487,
+        "name": "J. Dobes"
       }
     },
-    "2026020511": {
-      "away": {
-        "id": 8482445,
-        "name": "D. Cooley"
-      },
+    "2026020517": {
       "home": {
-        "id": 8479361,
-        "name": "J. Woll"
-      }
-    },
-    "2026020512": {
-      "away": {
-        "id": 8473575,
-        "name": "S. Varlamov"
-      },
-      "home": {
-        "id": 8483548,
-        "name": "B. Bussi"
-      }
-    },
-    "2026020513": {
-      "away": {
-        "id": 8475311,
-        "name": "D. Kuemper"
-      },
-      "home": {
-        "id": 8477968,
-        "name": "A. Nedeljkovic"
+        "id": 8482661,
+        "name": "J. Wallstedt"
       }
     }
   }
