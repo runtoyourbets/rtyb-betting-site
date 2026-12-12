@@ -1,0 +1,26 @@
+# Pings to Chris from Claude (Dec 11): the Claude app's phone notifications weren't arriving, so
+# "ready for you" messages go to Chris's private Telegram chat with @RunToYourBetsBot (the refresh
+# failure alerts' chat). Claude commits the text to notify/message.txt; this sends it.
+name: Ping Chris (Telegram)
+on:
+  push:
+    branches: [main]
+    paths: ['notify/message.txt']
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Send
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: python3 scripts/alert.py --file notify/message.txt
