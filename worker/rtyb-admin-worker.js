@@ -1062,7 +1062,7 @@ const H2H_PATH_RE = /^[a-z0-9-]+\/(matchups\/[a-z0-9-]+-vs-[a-z0-9-]+|teams\/[a-
 
 // POST /premium/file {path}: a private file for a Premium or Comp member (stage 2, Dec 11): the picks' bodies
 // (picks/cards.json), each sport's Trends and Streaks files. Only these paths; cached a minute.
-const PREMIUM_FILE_RE = /^(picks\/cards\.json|[a-z-]+\/(trends|streaks)\.json)$/;
+const PREMIUM_FILE_RE = /^(picks\/cards\.json|[a-z-]+\/(trends|streaks|due)\.json)$/;
 
 async function premiumFile(request, env) {
   let body = {};
