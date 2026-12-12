@@ -6617,13 +6617,14 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-12T20:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Rider",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.9091
   },
   "ncaab|401909710|game|ats|away": {
    "against": 0,

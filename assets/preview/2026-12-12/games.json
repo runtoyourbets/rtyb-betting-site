@@ -574,14 +574,14 @@
     "value": "ncaab:401922266"
    },
    {
-    "label": "NCAAB · Miami at Texas · 5:30 PM ET",
-    "trends": 6,
-    "value": "ncaab:401906872"
-   },
-   {
     "label": "NCAAB · Montana at Cal Poly · 5:30 PM ET",
     "trends": 2,
     "value": "ncaab:401920126"
+   },
+   {
+    "label": "NCAAB · Miami at Texas · 5:50 PM ET",
+    "trends": 6,
+    "value": "ncaab:401906872"
    },
    {
     "label": "NCAAB · Elon at Richmond · 6:00 PM ET",
@@ -1363,14 +1363,14 @@
     "value": "ncaab:401922266"
    },
    {
-    "label": "Miami at Texas · 5:30 PM ET",
-    "trends": 6,
-    "value": "ncaab:401906872"
-   },
-   {
     "label": "Montana at Cal Poly · 5:30 PM ET",
     "trends": 2,
     "value": "ncaab:401920126"
+   },
+   {
+    "label": "Miami at Texas · 5:50 PM ET",
+    "trends": 6,
+    "value": "ncaab:401906872"
    },
    {
     "label": "Elon at Richmond · 6:00 PM ET",
