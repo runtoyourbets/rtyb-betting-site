@@ -11,6 +11,10 @@
       }
     },
     "2026020518": {
+      "away": {
+        "id": 8478024,
+        "name": "V. Husso"
+      },
       "home": {
         "id": 8480045,
         "name": "U. Luukkonen"
@@ -36,9 +40,17 @@
       "away": {
         "id": 8474593,
         "name": "J. Markstrom"
+      },
+      "home": {
+        "id": 8480193,
+        "name": "D. Tarasov"
       }
     },
     "2026020522": {
+      "away": {
+        "id": 8478872,
+        "name": "K. Vejmelka"
+      },
       "home": {
         "id": 8481519,
         "name": "S. Knight"
