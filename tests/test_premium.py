@@ -148,3 +148,12 @@ class StreaksJsonTest(unittest.TestCase):
         self.assertEqual(pub['ended']['list'], [])
         self.assertNotIn('rolls', pub)
         self.assertEqual(doc['running'][3]['t'], 'D')   # the whole doc is untouched
+
+
+class RenderCtxTest(unittest.TestCase):
+    """The build-time renderers read the whole trends / streaks files, never the public stand-ins (Dec 11)."""
+
+    def test_reads_premium_first(self):
+        src = open(os.path.join(premium.ROOT, 'scripts', 'render_ctx.js'), encoding='utf-8').read()
+        for f in ('streaks.json', 'trends.json'):
+            self.assertIn(f"path.join(ROOT, 'premium', input.slug, '{f}')", src)

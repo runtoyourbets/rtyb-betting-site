@@ -19,7 +19,7 @@ import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'premium')
-VERSION = '1'   # in the matchup pages' render state: a change rewrites every page and bundle
+VERSION = '2'   # 2: render_ctx reads the whole trends / streaks files (Dec 11); in the matchup pages' render state: a change rewrites every page and bundle
 
 # kind -> (CSS-ish test on the list's opening tag, the section it sits in)
 H2H_LISTS = (

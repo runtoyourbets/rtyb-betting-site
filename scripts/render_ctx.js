@@ -18,8 +18,9 @@ function load(input) {
     D: readJson(input.dataFile, {}), prev: input.prevGames || {}, prevLabel: input.prevLabel || '',
     off: !!input.off, seasonLabel: input.seasonLabel || '',
     sources: (readJson(path.join(dir, 'odds.json'), {}) || {}).sources || {},
-    streaks: readJson(path.join(dir, 'streaks.json'), null),
-    trends: readJson(path.join(dir, 'trends.json'), null),
+    // Premium lockdown (Dec 11): the whole files (premium/, the private repo's checkout); the public ones hold stand-ins
+    streaks: readJson(path.join(ROOT, 'premium', input.slug, 'streaks.json'), null) || readJson(path.join(dir, 'streaks.json'), null),
+    trends: readJson(path.join(ROOT, 'premium', input.slug, 'trends.json'), null) || readJson(path.join(dir, 'trends.json'), null),
     previewDays: (readJson(path.join(dir, 'h2h.json'), {}) || {}).previewDays || [],
     odds: {}
   };
