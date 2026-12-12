@@ -2,7 +2,7 @@ name: Telegram post
 
 # Posts to t.me/RunToYourBets through the bot (scripts/telegram_post.py; Chris, Dec 9).
 # Run by hand for now: Actions > Telegram post > Run workflow.
-# The morning card (scripts/telegram_card.py): drafted by the refresh job from 10:30 AM ET (Dec 10;
+# The morning card (scripts/telegram_card.py): drafted by the refresh job from 8:00 AM ET (Chris, Dec 12; was 10:30 from Dec 10;
 # this schedule was skipped) and sent privately to Chris; it reaches the channel only when he
 # runs this workflow with "publish" (Chris, Dec 9: approve first).
 on:

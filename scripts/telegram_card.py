@@ -185,7 +185,7 @@ def main():
     ap.add_argument('--publish', action='store_true')
     ap.add_argument('--print', action='store_true')
     ap.add_argument('--if-due', action='store_true',
-                    help="the refresh's daily draft (Chris, Dec 10): only from 10:30 AM ET, and only if today has none yet")
+                    help="the refresh's daily draft (Chris, Dec 10): only from 8:00 AM ET (Chris, Dec 12; was 10:30), and only if today has none yet")
     a = ap.parse_args()
     now = datetime.now(timezone.utc)
     if a.print:
@@ -193,8 +193,8 @@ def main():
         return
     if a.draft and a.if_due:
         et = now.astimezone(ET)
-        if (et.hour, et.minute) < (10, 30) or os.path.exists(draft_path(now)):
-            print('morning draft not due (before 10:30 AM ET, or already made)')
+        if (et.hour, et.minute) < (8, 0) or os.path.exists(draft_path(now)):
+            print('morning draft not due (before 8:00 AM ET, or already made)')
             return
     if a.draft:
         text = build(now)

@@ -132,7 +132,7 @@ jobs:
           FULL_BUILD: ${{ github.event_name == 'push' && '1' || '0' }}
         run: python3 scripts/build_site.py
 
-      - name: Telegram morning draft (from 10:30 AM ET, once a day; sent to Chris to approve)
+      - name: Telegram morning draft (from 8:00 AM ET, Chris Dec 12; once a day; sent to Chris to approve)
         # Chris, Dec 10: GitHub skipped the Telegram workflow's 10:30 schedule, so the refresh
         # (every 10 minutes) makes the draft once it's due; it never posts to the channel, and a
         # failure never stops the refresh.
