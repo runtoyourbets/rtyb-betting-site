@@ -389,7 +389,7 @@ def write_picks(template, nhl_data, logo_svg, body, now_utc=None):
     else:   # the day's leans, a few per sport (scripts/picks_pages.py, Chris, Dec 1)
         import picks_pages
         import picks_v2
-        log = json.load(open(picks_v2.LOG_PATH, encoding='utf-8')) if os.path.exists(picks_v2.LOG_PATH) else {}
+        log = json.load(open(picks_v2.log_path(), encoding='utf-8')) if os.path.exists(picks_v2.log_path()) else {}
         S = front.load(now_utc)
         body = picks_pages.index_body(S, picks_pages.todays(log, now_utc, S), now_utc)
         picks_pages.save_bodies(ROOT)   # the cards' picks, for assets/access.js

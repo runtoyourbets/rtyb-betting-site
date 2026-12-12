@@ -1300,7 +1300,7 @@ def write_picks_pages(bare, now_utc=None):
     S = leans = None
     if sports.PICKS_LIVE:
         S = front.load(now_utc)
-        leans = picks_pages.todays(sport_build.read_json(picks_v2.LOG_PATH, {}), now_utc, S)
+        leans = picks_pages.todays(sport_build.read_json(picks_v2.log_path(), {}), now_utc, S)
     for sp in sports.SPORTS:
         h = sports.h1(sp, 'picks')
         meta = {'title': html_lib.escape(sports.page_title(h, daily=True, weekly=sp.get('schedule') == 'week')), 'h1': html_lib.escape(h),

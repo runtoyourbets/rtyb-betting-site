@@ -66,7 +66,22 @@ from grading import win_units  # noqa: E402
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ET = ZoneInfo('America/New_York')
 RULES_PATH = os.path.join(ROOT, 'config', 'picks_rules.json')
-LOG_PATH = os.path.join(ROOT, 'picks_log_v2.json')
+LOG_PATH = os.path.join(ROOT, 'picks_log_v2.json')            # the public record: picks whose game has started
+PRIVATE_LOG = os.path.join(ROOT, 'premium', 'picks_log_v2.json')   # every pick (Premium lockdown, Dec 11; private repo)
+
+
+def log_path():
+    """The log to read: the private one (every pick, today's too) when the build has it, else the public record."""
+    return PRIVATE_LOG if os.path.exists(PRIVATE_LOG) else LOG_PATH
+
+
+def public_log(log, now):
+    """The public record (Dec 11): today's picks leave it until their game starts, so the repo and the site
+    never show a pick before puck drop / tip-off; each one joins it with its posted time, line and price."""
+    stamp = now.strftime('%Y-%m-%dT%H:%M')
+    keep = {k: p for k, p in (log.get('picks') or {}).items()
+            if p.get('status') not in ('pending', None) or p.get('close') or (p.get('start') or '9999')[:16] <= stamp}
+    return dict(log, picks=keep)
 NODE_HELPER = os.path.join(ROOT, 'scripts', 'picks_v2_node.js')
 FULL = ('game', '2h')
 SIT_MARKETS = {'nba': ['ats', 'tot', 'su'], 'wnba': ['ats', 'tot', 'su'], 'ncaab': ['ats', 'tot'],
@@ -1078,7 +1093,7 @@ def update(now=None):
     closing line and CLV once a game starts, grade finished ones."""
     now = now or datetime.now(timezone.utc)
     R = rules()
-    log = read_json(LOG_PATH, None) or {'v': 2, 'picks': {}}
+    log = read_json(log_path(), None) or {'v': 2, 'picks': {}}
     taken = list(log['picks'].values())
     today = todays_picks(now, R)
     # a pick posted before its story was written (Dec 1) gets its reasons once, the pick unchanged
@@ -1114,8 +1129,11 @@ def update(now=None):
                 p['status'], p['units'] = r, units(r, p['price'])
             elif g.get('state') in ('postponed', 'canceled'):
                 p['status'], p['units'] = 'NA', 0.0
+    if os.path.isdir(os.path.dirname(PRIVATE_LOG)):   # the refresh checks out the private repo here
+        with open(PRIVATE_LOG, 'w', encoding='utf-8') as f:
+            json.dump(log, f, indent=1, sort_keys=True)
     with open(LOG_PATH, 'w', encoding='utf-8') as f:
-        json.dump(log, f, indent=1, sort_keys=True)
+        json.dump(public_log(log, now), f, indent=1, sort_keys=True)
     return log, fresh
 
 

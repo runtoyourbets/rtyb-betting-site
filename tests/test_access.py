@@ -103,7 +103,30 @@ class PicksCardTest(unittest.TestCase):
         for leak in ('Over 1.5', '-125', '73%', 'total', '|hi'):
             self.assertNotIn(leak, html)
         key = html.split('data-pk-key="')[1].split('"')[0]
-        self.assertIn('1P Over 1.5', picks_pages.BODIES[key])
+        self.assertIn('1P Over 1.5', picks_pages.PREMIUM_BODIES[key])
+
+    def test_premium_pick_body_stays_private(self):
+        # Premium lockdown (Dec 11): only the fixed free picks' bodies go in the public picks/cards.json
+        class S:
+            key, weekly = 'nhl', False
+            badge = staticmethod(lambda slug, size, root: '')
+            code = staticmethod(lambda slug: slug.upper())
+        old = picks_pages._FREE
+        try:
+            picks_pages._FREE = {'nhl|2|1p|total|hi'}
+            base = {'away': 'tb', 'home': 'mtl', 'start': None, 'price': -125, 'net': 6, 'tags': ['Over'],
+                    'says': ['TB has gone Over in 19 of 26.']}
+            free = picks_pages.card(S, dict(base, id='nhl|2|1p|total|hi', pick='1P Over 1.5'), '', lead='Over')
+            prem = picks_pages.card(S, dict(base, id='nhl|3|1p|total|lo', pick='1P Under 1.5'), '', lead='Over')
+            kf = free.split('data-pk-key="')[1].split('"')[0]
+            kp = prem.split('data-pk-key="')[1].split('"')[0]
+            self.assertIn(kf, picks_pages.BODIES)
+            self.assertNotIn(kp, picks_pages.BODIES)
+            self.assertIn(kp, picks_pages.PREMIUM_BODIES)
+            self.assertNotIn('data-pk-prem', free)
+            self.assertIn('data-pk-prem', prem)
+        finally:
+            picks_pages._FREE = old
 
 
 if __name__ == '__main__':

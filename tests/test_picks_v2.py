@@ -264,3 +264,15 @@ class AllDayTest(unittest.TestCase):
         import picks_pages
         p = self.lean('1', None, 'a', 'b', ('Under', 'Hot', 'Rider', 'Spot'))
         self.assertEqual(picks_pages.narratives(p), ['Under', 'Hot', 'Rider'])   # Spot dropped; 3, so not Stacked
+
+
+class PublicLogTest(__import__('unittest').TestCase):
+    """Premium lockdown (Dec 11): a pick joins the public record once its game starts."""
+    def test_unstarted_picks_stay_private(self):
+        import picks_v2
+        from datetime import datetime, timezone
+        log = {'v': 2, 'picks': {'a': {'status': 'pending', 'start': '2026-12-12T00:00Z'},
+                                 'b': {'status': 'W', 'start': '2026-12-10T00:00Z'},
+                                 'c': {'status': 'pending', 'start': '2026-12-11T20:00Z'}}}
+        out = picks_v2.public_log(log, datetime(2026, 12, 11, 23, tzinfo=timezone.utc))
+        self.assertEqual(sorted(out['picks']), ['b', 'c'])

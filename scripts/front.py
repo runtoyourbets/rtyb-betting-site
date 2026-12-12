@@ -2092,7 +2092,7 @@ def picks_row(S, now_utc, root='', hub=False):
     import picks_pages
     import picks_v2
     try:
-        with open(picks_v2.LOG_PATH, encoding='utf-8') as f:
+        with open(picks_v2.log_path(), encoding='utf-8') as f:
             log = json.load(f)
     except (OSError, ValueError):
         log = {}

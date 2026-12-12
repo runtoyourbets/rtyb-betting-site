@@ -12,6 +12,7 @@ Leans come from picks_log_v2.json (the picks posted today, for games still
 to start); a lean with no narrative (logged before Dec 1's themes) is left out.
 """
 import hashlib
+import json
 import os
 import re
 from datetime import datetime, timezone
@@ -329,11 +330,15 @@ def card(sport, p, root, lead=None, hidden=False):
     # Line Check (Chris, Dec 9): in the unlocked body only, so a locked card never shows its side
     lc = front.lc_attr(sport, p.get('game'), p.get('seg'), p.get('mkt'), side=p.get('sel'),
                        bet={'hi': 'over', 'lo': 'under'}.get(p.get('sel')) if p.get('mkt') == 'total' else None)
-    BODIES[key] = (f'<p class="pk-pick"{lc}>{esc(picks_v2.line_words(p["pick"], sport.key))} <span class="pk-price">{esc(price_txt(p["price"]))}</span></p>'
-                   f'{stat_block(sport, p, body_lead)}')
+    body = (f'<p class="pk-pick"{lc}>{esc(picks_v2.line_words(p["pick"], sport.key))} <span class="pk-price">{esc(price_txt(p["price"]))}</span></p>'
+            f'{stat_block(sport, p, body_lead)}')
+    PREMIUM_BODIES[key] = body
+    prem = p['id'] not in free_ids()
+    if not prem:
+        BODIES[key] = body
     badges = (f'<div class="pk-nar" aria-label="Narratives">{nar}</div>' if lead == 'Stacked'
               else f'<div class="pk-nar pk-nar-lock" aria-label="Narratives">{nar}</div>')
-    return (f'<div class="st-card pk-card"{" hidden" if hidden else ""} data-pk-id="{pid}" data-sp="{esc(getattr(sport, "label", "") or "")}" data-seg="{esc(p.get("seg") or "")}" data-mk="{esc(p.get("mkt") or "")}">'
+    return (f'<div class="st-card pk-card"{" hidden" if hidden else ""}{" data-pk-prem" if prem else ""} data-pk-id="{pid}" data-sp="{esc(getattr(sport, "label", "") or "")}" data-seg="{esc(p.get("seg") or "")}" data-mk="{esc(p.get("mkt") or "")}">'
             f'<div class="pk-top"><span class="pk-game">{team("away")}<span class="pk-at">@</span>{team("home")}</span>'
             f'<span class="pk-time">{esc(when(p, sport.weekly))}</span></div>'
             f'{badges}<div class="pk-slot" data-pk-slot data-pk-key="{esc(key)}"></div>'
@@ -341,6 +346,24 @@ def card(sport, p, root, lead=None, hidden=False):
 
 
 BODIES = {}   # card key -> the card's pick, price and stats (picks/cards.json)
+PREMIUM_BODIES = {}   # every card's (the private repo's picks/cards.json: Premium lockdown, Dec 11)
+FREE_PER_SPORT = 4    # config/access.json sport.picks Free count: these picks' bodies stay public
+_FREE = None
+
+
+def free_ids():
+    """The picks whose bodies stay public (Chris's Dec 4 "A": fixed free cards): each sport's first
+    FREE_PER_SPORT of today's leans, strongest first (todays' order). Every other card is Premium:
+    its body comes only from the Worker, for a Premium or Comp member."""
+    global _FREE
+    if _FREE is None:
+        try:
+            with open(picks_v2.log_path(), encoding='utf-8') as f:
+                log = json.load(f)
+        except (OSError, ValueError):
+            log = {}
+        _FREE = {p['id'] for xs in todays(log, datetime.now(timezone.utc)).values() for p in xs[:FREE_PER_SPORT]}
+    return _FREE
 
 
 def save_bodies(root):
@@ -352,6 +375,11 @@ def save_bodies(root):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, 'w', encoding='utf-8', newline='\n') as f:
         json.dump(BODIES, f, ensure_ascii=False, separators=(',', ':'), sort_keys=True)
+    private = os.path.join(root, 'premium', 'picks', 'cards.json')   # every card's, for the Worker (Dec 11)
+    if os.path.isdir(os.path.join(root, 'premium')):
+        os.makedirs(os.path.dirname(private), exist_ok=True)
+        with open(private, 'w', encoding='utf-8', newline='\n') as f:
+            json.dump(PREMIUM_BODIES, f, ensure_ascii=False, separators=(',', ':'), sort_keys=True)
 
 
 def sport_body(sport, leans, root='../../', now_utc=None):

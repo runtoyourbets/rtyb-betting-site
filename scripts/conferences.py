@@ -420,7 +420,7 @@ def picks_block(sp, sport, members, name, now_utc, root):
         return ''
     import picks_pages
     import picks_v2
-    log = read_json(picks_v2.LOG_PATH, {}) or {}
+    log = read_json(picks_v2.log_path(), {}) or {}
     leans = [p for p in picks_pages.todays(log, now_utc, {sport.key: sport}).get(sport.key) or []
              if p.get('away') in members or p.get('home') in members]
     xs = picks_pages.index_leans(leans, now_utc)[:CARDS]

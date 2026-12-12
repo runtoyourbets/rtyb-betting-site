@@ -43,6 +43,7 @@
   }
   function setState(s, email) {
     if (!RANK.hasOwnProperty(s)) return;
+    if (s !== getState()) { BODIES = null; loading = null; BODIES_SRC = null; }   // another plan: the picks' bodies again (Dec 11)
     var u = readUser();
     if (s === 'guest') writeUser(null);
     else {
@@ -475,7 +476,7 @@
             if ((pooled[pn] || 0) >= cap) tier = 'premium';
             else pooled[pn] = (pooled[pn] || 0) + 1;
           }
-          if (el.hasAttribute('data-pv')) tier = 'premium';   // a Premium card's stand-in (Dec 11 lockdown): never open without Premium
+          if (el.hasAttribute('data-pv') || el.hasAttribute('data-pk-prem')) tier = 'premium';   // Premium lockdown (Dec 11): a stand-in, or a pick whose body only Premium gets
           var slot = slotFor(state, tier, seen);
           if (slot.kind === 'open') { unlockItem(el, slot); return; }
           if (nouns.indexOf(wordOf(kind)) === -1) nouns.push(wordOf(kind));
@@ -599,13 +600,16 @@
   }
   // whole views a free account unlocks (Due Factor, Day of Week)
   // picks: a card's pick, line, price and stats come in only for unlocked cards
-  var BODIES = null, loading = null;
+  var BODIES = null, loading = null, BODIES_SRC = null;
   function fillPicks() {
     var cards = document.querySelectorAll('[data-pk-id]');
     if (!cards.length) return;
     var src = (document.querySelector('[data-pk-src]') || {}).getAttribute && document.querySelector('[data-pk-src]').getAttribute('data-pk-src');
     if (!BODIES && src && !loading) {
-      loading = fetch(src, { cache: 'no-store' }).then(function(r) { return r.ok ? r.json() : {}; }).catch(function() { return {}; })
+      var pub = function() { return fetch(src, { cache: 'no-store' }).then(function(r) { return r.ok ? r.json() : {}; }).catch(function() { return {}; }); };
+      // Premium lockdown (Dec 11): the public file has the free cards' picks only; a Premium or Comp
+      // member's come from the Worker (every card's), the public file if that fails
+      loading = (getState() === 'premium' ? premiumFile('picks/cards.json').then(function(d) { if (d) BODIES_SRC = 'premium'; return d || pub(); }) : pub())
         .then(function(d) { BODIES = d || {}; apply(); });
       return;
     }
@@ -923,6 +927,17 @@
   // (its sign-in token; the Worker checks the plan) and puts them in place; nobody else gets them.
   var SESS = null, PV_STATE = 0;   // 0: not asked, 1: asking, 2: done
   function readSess() { try { return JSON.parse(localStorage.getItem(SB_TOKEN) || 'null'); } catch (e) { return null; } }
+  function premiumFile(path) {   // a private file's contents for a Premium member (Worker /premium/file), else null
+    if (!window.fetch) return Promise.resolve(null);
+    return Promise.resolve(SESS).then(function(s) {
+      s = s || readSess();
+      if (!s || !s.access_token) return null;
+      return fetch(WORKER + '/premium/file', {
+        method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + s.access_token },
+        body: JSON.stringify({ path: path })
+      }).then(function(r) { return r.ok ? r.json() : null; }).then(function(j) { return j && j.ok ? j.data : null; });
+    })['catch'](function() { return null; });
+  }
   function premiumFill() {
     if (PV_STATE || getState() !== 'premium' || !window.fetch || !document.querySelector('[data-pv]')) return;
     var m = location.pathname.match(/([a-z0-9-]+\/matchups\/[a-z0-9-]+-vs-[a-z0-9-]+)\/?(?:index\.html)?$/);
@@ -974,6 +989,7 @@
     fresh.then(function(s) {
       if (!s) return;
       premiumFill();
+      if (getState() === 'premium' && BODIES && BODIES_SRC !== 'premium') { BODIES = null; loading = null; apply(); }   // the sign-in is fresh now: Premium's picks
       return checkDevice(s).then(function(bumped) {
         if (bumped) return null;   // signed out here: no plan to show
         return fetch(SB_URL + '/rest/v1/profiles?select=plan&id=eq.' + encodeURIComponent(s.user.id), {
