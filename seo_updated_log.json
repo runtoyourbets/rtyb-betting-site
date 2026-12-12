@@ -8,16 +8,16 @@
   "updated": "2026-12-12T02:38:49Z"
  },
  "ncaab": {
-  "hash": "c93b2c1850bab854842b58350be2fa918908986c",
-  "updated": "2026-12-12T21:46:44Z"
+  "hash": "af7a44821180e6616fd22c179853500cad0e57af",
+  "updated": "2026-12-12T22:08:32Z"
  },
  "ncaabase": {
   "hash": "581654529239b00b2aba2b63602a8dd492890eb9",
   "updated": "2026-12-11T22:09:32Z"
  },
  "ncaaf": {
-  "hash": "06de70ac81d57158fd0382b6705ff527f7bd9a20",
-  "updated": "2026-12-12T20:59:56Z"
+  "hash": "088f3ff7d3938cf7983c014f7892742997777fde",
+  "updated": "2026-12-12T22:08:32Z"
  },
  "nfl": {
   "hash": "b1397be213ef40fcad2c9236927723d36b43a4b5",
@@ -29,32 +29,32 @@
  },
  "pages": {
   "/": {
-   "hash": "8c6b0e53127bf360ae2e260d3cee00f533dc85dd",
-   "updated": "2026-12-12T21:46:44Z"
+   "hash": "48fc397b5e55ee25e90abcb0f6e85ab7078c07d8",
+   "updated": "2026-12-12T22:08:32Z"
   },
   "college-baseball/": {
    "hash": "7e398648a0ade3ba8a6eadb7ae6a2204680cf3b0",
    "updated": "2026-12-12T21:46:44Z"
   },
   "college-basketball/": {
-   "hash": "17fb14b8a6b557e773c215eaac9fad3a6f9f399c",
-   "updated": "2026-12-12T21:46:44Z"
+   "hash": "2444779c02efb88a5058e0ab2002ec9d5a1a4060",
+   "updated": "2026-12-12T22:08:32Z"
   },
   "college-football/": {
-   "hash": "9fe80e9ffee034e223f3baab64af0b8b2ca9c690",
-   "updated": "2026-12-12T21:46:44Z"
+   "hash": "58ed8d9d729a86d44e3a2e18d56d758dee5808b7",
+   "updated": "2026-12-12T22:08:32Z"
   },
   "mlb/": {
    "hash": "0548f180a146c11d5ec61d14415987bf805f6d15",
    "updated": "2026-12-12T21:46:44Z"
   },
   "nba/": {
-   "hash": "2176a85e3b5280e4c0485807f3176485ceace3ea",
-   "updated": "2026-12-12T21:46:44Z"
+   "hash": "5cb2502e3b121e50d271b90ebccfce7d8bdc6976",
+   "updated": "2026-12-12T22:08:32Z"
   },
   "nfl/": {
-   "hash": "84a6b1c62a4a04f422ce86a92d3a4b38d0cccea7",
-   "updated": "2026-12-12T21:46:44Z"
+   "hash": "e2829ca0be2ec1a1f28ebac1ad92e62846542151",
+   "updated": "2026-12-12T22:08:32Z"
   },
   "nhl/": {
    "hash": "5e458b2f766fc219259ac88981f96601bf88cdcd",
