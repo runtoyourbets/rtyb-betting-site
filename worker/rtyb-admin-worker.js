@@ -1057,7 +1057,8 @@ async function memberFromToken(env, request) {
 // The cards live in the private repo runtoyourbets/rtyb-premium (h2h/{path}.json, written by the
 // refresh), read with PREMIUM_TOKEN; each file is cached here for a minute.
 const PREMIUM_REPO = "runtoyourbets/rtyb-premium";
-const H2H_PATH_RE = /^[a-z0-9-]+\/matchups\/[a-z0-9-]+-vs-[a-z0-9-]+$/;
+// matchup pages, team pages (stage 3) and a team page's past season (season-{year})
+const H2H_PATH_RE = /^[a-z0-9-]+\/(matchups\/[a-z0-9-]+-vs-[a-z0-9-]+|teams\/[a-z0-9-]+(\/season-\d{4})?)$/;
 
 // POST /premium/file {path}: a private file for a Premium or Comp member (stage 2, Dec 11): the picks' bodies
 // (picks/cards.json), each sport's Trends and Streaks files. Only these paths; cached a minute.
@@ -1110,7 +1111,7 @@ async function premiumH2h(request, env) {
     await cache.put(key, r.clone());
   }
   const doc = await r.json();
-  return json({ ok: true, items: doc.items || {} });
+  return json({ ok: true, items: doc.items || {}, html: doc.html || null });
 }
 
 async function profileOf(env, id) {
