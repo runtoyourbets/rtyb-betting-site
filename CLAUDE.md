@@ -480,7 +480,7 @@ books" row edits them; ?setup opens them. Sports first: every row of sport pills
 (Sports menu, footer) puts theirs first, in their order. assets/sport.js (PF / PB): their teams starred and first on
 Matchups and Odds; their books first on Odds in their order (pf-mine), then the rest of the default books (Chris: every
 book still shows), and the best price is the best at their books; the Odds gear (My books) saves to the account for
-members. Next: the email drip (thanks, finish setup, RTYB 101, your teams this week, Premium) reads `rtyb_prefs`.
+members. Dec 12, later (Chris): each step has a headline and a how-to (Which sports do you bet? / Star your teams / Pick and order your books) and a "Your order" list with arrows and x (sports and books); the avatar menu has "Sports, teams & books" and, until setup is done, a "Complete your profile" box (+ a dot on the avatar); a "make it yours" box (prefs.hint_html, guests: Join free) on the RTYB 101 page under Start here and on the Odds index, where a member's books redo every cell (front.ob_tag data-ob; the page's line first, else the nearest, then the best price; none of their books: gray). Next: the email drip (thanks, finish setup, RTYB 101, your teams this week, Premium) reads `rtyb_prefs`.
 
 ## Home screen app
 

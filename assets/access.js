@@ -1840,6 +1840,7 @@
     syncBooks(p);
     try { document.dispatchEvent(new CustomEvent('rtyb-prefs', { detail: p })); } catch (e) {}
     order();
+    if (DATA) { hints(); oddsIndex(); }
   }
   // save on the account (Supabase PUT /auth/v1/user, the member's own sign-in), then here
   function save(p) {
@@ -1918,7 +1919,7 @@
       return d;
     });
   }
-  var STEPS = ['Sports', 'Teams', 'Books'];
+  var STEPS = ['Your sports', 'Your teams', 'Your books'];
   function open(startStep) {
     if (!sess() || document.querySelector('.pf-modal')) return;
     data().then(function(D) {
@@ -1932,9 +1933,23 @@
       function onKey(e) { if (e.key === 'Escape') { skip(); } }
       function toggle(list, x) { var i = list.indexOf(x); if (i === -1) list.push(x); else list.splice(i, 1); }
       function sportName(k) { var s = D.sports.filter(function(x) { return x.key === k; })[0]; return s ? s.name : k; }
+      // the picked list in order, with arrows to move each one and an x to drop it (Chris, Dec 12: "order your books")
+      function orderList(kind, list, name) {
+        if (!list.length) return '';
+        return '<p class="pf-order-h">Your order</p><ol class="pf-order">' + list.map(function(k, i) {
+          return '<li><span class="pf-n">' + (i + 1) + '</span><span class="pf-nm">' + esc(name(k)) + '</span>' +
+            '<button type="button" class="pf-mv" data-mv="' + kind + '|' + i + '|-1" aria-label="Move ' + esc(name(k)) + ' up"' + (i ? '' : ' disabled') + '>&#9650;</button>' +
+            '<button type="button" class="pf-mv" data-mv="' + kind + '|' + i + '|1" aria-label="Move ' + esc(name(k)) + ' down"' + (i < list.length - 1 ? '' : ' disabled') + '>&#9660;</button>' +
+            '<button type="button" class="pf-mv" data-rm="' + kind + '|' + i + '" aria-label="Remove ' + esc(name(k)) + '">&times;</button></li>';
+        }).join('') + '</ol>';
+      }
+      function bookName(id) { var b = D.books.filter(function(x) { return x.id === id; })[0]; return b ? b.name : id; }
       function body() {
         if (step === 0) {
-          return '<p class="pf-lead">Pick the sports you bet. They show first across the site, in the order you pick them.</p>' +
+          var first = pick.sports.length ? sportName(pick.sports[0]) : 'NBA';
+          return '<h3 class="pf-h">Which sports do you bet?</h3>' +
+            '<p class="pf-how"><b>Tap your sports in the order you want them.</b> Want ' + esc(first) + ' first? Tap it first. Your sports lead the home page, the menus and every row of sport pills; the rest follow. Use the arrows to change the order.</p>' +
+            orderList('sports', pick.sports, sportName) +
             '<div class="pf-chips">' + D.sports.map(function(s) {
               var n = pick.sports.indexOf(s.key);
               return '<button type="button" class="pf-chip" data-sp="' + esc(s.key) + '" aria-pressed="' + (n !== -1) + '">' +
@@ -1947,7 +1962,8 @@
           var all = D.teams[tSport] || [], mine = pick.teams[tSport] || [];
           var shown = all.filter(function(t) { return !q || (t[1] + ' ' + t[2] + ' ' + t[3]).toLowerCase().indexOf(q.toLowerCase()) !== -1; });
           var chosen = Object.keys(pick.teams).reduce(function(n, k) { return n + (pick.teams[k] || []).length; }, 0);
-          return '<p class="pf-lead">Optional: star your teams. Their games go to the top of Matchups and Odds.' + (chosen ? ' <b>' + chosen + ' starred.</b>' : '') + '</p>' +
+          return '<h3 class="pf-h">Star your teams</h3>' +
+            '<p class="pf-how"><b>Pick a sport, then tap your teams.</b> Their games go to the top of Matchups and Odds with a gold star, so you see them first. Optional: skip it with Next.' + (chosen ? ' <b>' + chosen + ' starred.</b>' : '') + '</p>' +
             '<div class="pf-chips pf-tabs" role="tablist">' + sps.map(function(k) {
               var c = (pick.teams[k] || []).length;
               return '<button type="button" class="pf-chip" role="tab" data-ts="' + esc(k) + '" aria-selected="' + (k === tSport) + '" aria-pressed="' + (k === tSport) + '">' + esc(sportName(k)) + (c ? '<span class="pf-n">' + c + '</span>' : '') + '</button>';
@@ -1960,7 +1976,9 @@
             }).join('') : '<p class="pf-lead">No teams match.</p>') + '</div>';
         }
         var groups = [['Sportsbook', 'Sportsbooks'], ['Offshore', 'Offshore'], ['Exchange', 'Exchanges & prediction markets']];
-        return '<p class="pf-lead">Pick the books you use. They go first on Odds, and the best price is the best at your books.</p>' +
+        return '<h3 class="pf-h">Pick and order your books</h3>' +
+          '<p class="pf-how"><b>Tap the sportsbooks you have accounts at.</b> They show first on Odds in this order, the rest after them, and the best price is the best at your books. The first one you tap is first; use the arrows to change it.</p>' +
+          orderList('books', pick.books, bookName) +
           groups.map(function(g) {
             var bs = D.books.filter(function(b) { return b.g === g[0]; });
             if (!bs.length) return '';
@@ -2001,6 +2019,11 @@
         if (t.closest('[data-skip]')) { skip(); return; }
         if (t.closest('[data-back]')) { step = Math.max(0, step - 1); draw(); return; }
         if (t.closest('[data-next]')) { if (step < 2) { step++; q = ''; draw(); } else finish(); return; }
+        var mv = t.closest('[data-mv]');
+        if (mv) { var a = mv.getAttribute('data-mv').split('|'), L = pick[a[0]], i = +a[1], j = i + (+a[2]);
+          if (j >= 0 && j < L.length) { var x = L[i]; L[i] = L[j]; L[j] = x; } draw(); return; }
+        var rm = t.closest('[data-rm]');
+        if (rm) { var r = rm.getAttribute('data-rm').split('|'); pick[r[0]].splice(+r[1], 1); draw(); return; }
         var sp = t.closest('[data-sp]'); if (sp) { toggle(pick.sports, sp.getAttribute('data-sp')); draw(); return; }
         var ts = t.closest('[data-ts]'); if (ts) { tSport = ts.getAttribute('data-ts'); q = ''; draw(); return; }
       });
@@ -2042,6 +2065,10 @@
         }
       }
     } else if (card) card.remove();
+    var todo = !!(p && !p.done), box = document.getElementById('acctSetup'), tag = document.getElementById('acctPrefsTag'), av = document.getElementById('acctAvatar');
+    if (box) box.hidden = !todo;
+    if (tag) tag.hidden = !todo;
+    if (av) av.classList.toggle('pf-todo', todo);
     var row = document.getElementById('acPrefV');
     if (row) {
       data().then(function() { row.textContent = summary(get()); });
@@ -2058,10 +2085,106 @@
     setTimeout(function() { open(0); }, 900);
   }
 
+  // ------------------------------------------------------------------ make it yours (Chris, Dec 12)
+  // .pf-hint boxes (prefs.hint_html: the RTYB 101 page, the Odds index) ship the guest's "Join free";
+  // a member gets "set it up" or their picks with Edit.
+  function bookOf(id) { return DATA ? DATA.books.filter(function(b) { return b.id === id; })[0] || null : null; }
+  function hints() {
+    var p = get();
+    document.querySelectorAll('[data-pf-hint]').forEach(function(h) {
+      if (!p) return;
+      var kind = h.getAttribute('data-pf-hint'), t, x, btn, step = kind === 'odds' ? 2 : 0;
+      if (kind === 'odds') {
+        if (p.books.length) {
+          t = 'The best price at your books';
+          x = 'Every cell below shows the best line and price at your books, with its logo. A cell in gray: none of your books has that line yet.';
+          btn = 'Change books';
+        } else { t = 'Want to see your books?'; x = 'Pick the sportsbooks you use, and this page shows the best price at your books. Every sport\'s Odds page puts them first.'; btn = 'Pick your books'; }
+      } else if (p.done) {
+        t = 'Your Run To Your Bets'; x = summary(p) + '. Change your sports, teams or books any time.'; btn = 'Edit';
+      } else { t = 'Make Run To Your Bets yours'; x = 'Pick your sports, star your teams and choose your books: three quick steps.'; btn = 'Set it up'; }
+      var logos = kind === 'odds' && p.books.length ? '<span class="pf-hint-books">' + p.books.map(function(id) {
+        var b = bookOf(id); return b && b.logo ? '<img src="' + root() + esc(b.logo) + '" alt="' + esc(b.name) + '" title="' + esc(b.name) + '">' : '';
+      }).join('') + '</span>' : '';
+      h.innerHTML = '<div class="pf-hint-t"><b>' + esc(t) + '</b><span>' + esc(x) + '</span>' + logos + '</div>' +
+        '<button type="button" class="pf-card-go" data-pf-step="' + step + '">' + esc(btn) + '</button>';
+    });
+  }
+  document.addEventListener('click', function(e) {
+    var b = e.target.closest && e.target.closest('[data-pf-step]');
+    if (b) { e.preventDefault(); open(+b.getAttribute('data-pf-step')); }
+  });
+
+  // ------------------------------------------------------------------ the Odds index at your books
+  // Its cells carry data-ob (front.ob_tag): the odds file, game, segment, market, side and how it's
+  // written. A member with books gets each cell redone with the best line and price at their books.
+  function better(a, b) { return a > b; }   // American prices: higher is better for the bettor
+  function priceTxt(p) { return typeof p !== 'number' || Math.abs(p) > 2000 ? '-' : (p > 0 ? '+' : '') + Math.round(p); }
+  function signed(n) { return (n > 0 ? '+' : '') + n; }
+  // the market's line (the page's own best) first; a member's books without it: the nearest line
+  // (alternate lines never win on points), then the best price
+  function bestAt(rows, books, m, side, main) {
+    var best = null;
+    books.forEach(function(id) {
+      var r = rows[id]; if (!r) return;
+      var line = null, price = null;
+      if (m === 'total') { line = r.line; price = (r[side] || {}).price; }
+      else if (m === 'ats') { line = (r[side] || {}).line; price = (r[side] || {}).price; }
+      else price = (r[side] || {}).price;
+      if (typeof price !== 'number' || (m !== 'ml' && typeof line !== 'number')) return;
+      var c = { id: id, line: line, price: price, off: m === 'ml' || typeof main !== 'number' ? 0 : Math.abs(line - main) };
+      if (!best || c.off < best.off || (c.off === best.off && better(price, best.price))) best = c;
+    });
+    return best;
+  }
+  function oddsIndex() {
+    var p = get(), cells = document.querySelectorAll('.cell[data-ob]');
+    if (!p || !p.books.length || !cells.length || !window.fetch) return;
+    var files = {};
+    cells.forEach(function(c) { var f = c.getAttribute('data-ob').split('|')[0]; (files[f] = files[f] || []).push(c); });
+    Object.keys(files).forEach(function(f) {
+      fetch(root() + f).then(function(r) { return r.ok ? r.json() : null; }).then(function(doc) {
+        if (!doc) return;
+        var games = {};
+        (doc.games || []).forEach(function(g) { games[g.away + '|' + g.home] = g; });
+        files[f].forEach(function(c) {
+          var a = c.getAttribute('data-ob').split('|'), g = games[a[1] + '|' + a[2]], k = a[3], m = a[4], side = a[5], fmt = a[6], code = a[7];
+          if (!g) return;
+          var src = (k === 'game' && g.full) ? g.full : g;
+          var bm = ((src.best || {})[k] || {})[m] || {}, main = m === 'total' ? bm.line : (bm[side] || {}).line;
+          var b = bestAt(((src.books || {})[k] || {})[m] || {}, p.books, m, side, main);
+          var ln = c.querySelector('.ob-ln'), pr = c.querySelector('.ob-pr'), at = c.querySelector('.sl-src');
+          if (!b) { c.classList.add('pf-nobook'); if (at) at.style.visibility = 'hidden'; return; }
+          c.classList.remove('pf-nobook'); c.setAttribute('data-pf', '1');
+          if (fmt === 'ats') { ln.textContent = code + ' ' + signed(b.line); if (pr) pr.textContent = priceTxt(b.price); }
+          else if (fmt === 'tot') { ln.textContent = String(b.line); if (pr) pr.textContent = 'o' + priceTxt(b.price); }
+          else if (fmt === 'toti') ln.textContent = b.line + ' o' + priceTxt(b.price);
+          else if (fmt === 'mlc') ln.textContent = code + ' ' + priceTxt(b.price);
+          else ln.textContent = priceTxt(b.price);
+          var bk = bookOf(b.id);
+          if (!at) { at = document.createElement('span'); at.className = 'sl-src'; c.appendChild(at); }
+          at.style.visibility = '';
+          at.innerHTML = bk && bk.logo ? '<img class="sl-book" src="' + root() + esc(bk.logo) + '" alt="' + esc(bk.name) + '" title="' + esc(bk.name) + '">' : '<span class="sl-bname">' + esc(bk ? bk.name : b.id) + '</span>';
+        });
+      })['catch'](function() {});
+    });
+  }
+
+  // the account menu's Complete your profile box and its Sports, teams & books item open the steps
+  document.addEventListener('click', function(e) {
+    var b = e.target.closest && e.target.closest('[data-pf-open]');
+    if (!b) return;
+    e.preventDefault();
+    var m = document.getElementById('acctMenu'), a = document.getElementById('acctAvatar');
+    if (m) m.hidden = true;
+    if (a) a.setAttribute('aria-expanded', 'false');
+    open(0);
+  });
+
   window.RTYBPrefs = { get: get, save: save, open: open };
   function init() {
     data().then(function() {
-      pull().then(function() { order(); cards(); maybeOpen(); });
+      pull().then(function() { order(); cards(); hints(); oddsIndex(); maybeOpen(); });
       order();
     })['catch'](function() {});
     if (/[?&#]setup\b/.test(location.search + location.hash) && sess()) open(0);

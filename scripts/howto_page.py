@@ -15,6 +15,7 @@ looks it over; true indexes it (the About page's rail and the home page intro li
 """
 import html
 import json
+import prefs
 import os
 
 import rtyb101
@@ -197,7 +198,7 @@ def body(doc, root='../'):
             f'{sps}'
             f'<div class="ht-grid"><div class="ht-main">'
             f'<section class="ht-group" id="start-here"><h2 class="ht-h"><span class="ht-hic">{svg("cap", 24)}</span><span>Start here</span></h2>'
-            f'<p class="ht-sub">Three steps, every night</p><div class="ht-start">{start}</div></section>'
+            f'<p class="ht-sub">Three steps, every night</p><div class="ht-start">{start}</div>{prefs.hint_html("howto", root)}</section>'
             f'<div class="ht-tips-row" aria-label="RTYB Tips"><div class="ht-box-h"><span class="ht-bic gold">{svg("tip", 20)}</span>RTYB Tips</div>'
             f'<div class="ht-tips">{tip_cards}</div></div>'
             f'{"".join(groups)}{"".join(adv)}</div>{rail}</div>'

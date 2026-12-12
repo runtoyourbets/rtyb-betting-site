@@ -4175,6 +4175,37 @@
   .ob-logo.pf-mine { box-shadow: 0 0 0 2px var(--gold); }
   .ob-bname.pf-mine { color: var(--text); box-shadow: inset 0 -2px 0 var(--gold); }
   @media (max-width: 640px) { .pf-sheet { width: 100%; max-height: 92vh; } .pf-teams { grid-template-columns: 1fr 1fr; } }
+  /* each step's headline and how-to (Chris, Dec 12), the order list with arrows */
+  .pf-h { margin: 0 0 4px; font-family: var(--ff-display); font-size: var(--fs-section); font-weight: var(--fw-section); color: var(--text); }
+  .pf-how { margin: 0 0 12px; padding: 10px 12px; border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; background: var(--cell); font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-body); color: var(--text-muted); }
+  .pf-how b { font-weight: var(--fw-team); color: var(--text); }
+  .pf-order { margin: 0 0 14px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .pf-order-h { margin: 4px 0 6px; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: 0.6px; color: var(--text-muted); }
+  .pf-order li { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 4px 0 10px; border: 1px solid var(--card-border); border-radius: 10px; background: var(--panel);
+    font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-team); color: var(--text); }
+  .pf-order li .pf-nm { flex: 1 1 auto; min-width: 0; }
+  .pf-mv { width: 40px; height: 40px; border: 0; border-radius: 8px; background: none; color: var(--text-muted); cursor: pointer; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); }
+  .pf-mv:hover:not(:disabled) { background: var(--cell); color: var(--text); }
+  .pf-mv:disabled { opacity: 0.35; cursor: default; }
+  /* make it yours (Chris, Dec 12; prefs.hint_html): the RTYB 101 page and the Odds index */
+  .pf-hint { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 16px; margin: 14px 0; padding: 14px 16px; border: 1px solid var(--accent); border-radius: var(--card-radius); background: var(--panel); }
+  .pf-hint-t { flex: 1 1 260px; display: flex; flex-direction: column; gap: 4px; }
+  .pf-hint-t b { font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); color: var(--text); }
+  .pf-hint-t span { font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); color: var(--text-muted); }
+  .pf-hint-books { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .pf-hint-books img { width: 24px; height: 24px; border-radius: 6px; }
+  .pf-hint .pf-card-go { text-decoration: none; }
+  .cell[data-pf] .sl-book { box-shadow: 0 0 0 2px var(--gold); }
+  .cell.pf-nobook .ob-ln, .cell.pf-nobook .ob-pr { color: var(--text-muted); }
+  /* the account menu: Complete your profile until setup is done, and a dot on the avatar */
+  .acct-setup { display: flex; flex-direction: column; gap: 4px; margin: 8px 6px 4px; padding: 10px 12px; border: 1px solid var(--accent); border-radius: 10px; background: color-mix(in srgb, var(--accent) 10%, transparent); }
+  .acct-setup[hidden] { display: none; }
+  .acct-setup b { font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); color: var(--text); }
+  .acct-setup span { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-body); color: var(--text-muted); }
+  .acct-setup-go { align-self: flex-start; min-height: 40px; margin-top: 4px; padding: 0 14px; border: 0; border-radius: 8px; background: var(--accent); color: var(--on-accent); cursor: pointer;
+    font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-team); }
+  .acct-avatar { position: relative; }
+  .acct-avatar.pf-todo::after { content: ''; position: absolute; top: 4px; right: 4px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px var(--bg); }
   .ab-learn { border-color: var(--learn); }
   .ab-learn .ab-cic { background: var(--learn-bg); color: var(--learn); }
 

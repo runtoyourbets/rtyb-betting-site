@@ -9,7 +9,8 @@ scripts/nav.py; this script switches them by state (classes on <html>):
 
 The avatar is their initials (no photo uploads), purple for Free, gold for
 Premium. The menu (layout B, Chris, Dec 3): initials, name and plan, then
-ACCOUNT (Profile · Plan & billing · About RTYB, Chris Dec 11), SETTINGS (Dark mode,
+ACCOUNT (Profile · Sports, teams & books, Chris Dec 12 · Plan & billing · About RTYB, Chris Dec 11;
+"Complete your profile" box on top until setup is done, scripts/prefs_client.js), SETTINGS (Dark mode,
 the switch #themeToggle that each page's own script wires; Daily card email and
 Newsletter settings out for now, Chris Dec 10), the gold Go Premium box for free members,
 then Sign out. Alerts is left out for now. Profile and Plan & billing open
@@ -38,8 +39,10 @@ def account_html(root):
         <button class="acct-avatar" id="acctAvatar" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="acctMenu" aria-label="Account menu"><span class="acct-face" id="acctFace"></span></button>
         <div class="acct-menu" id="acctMenu" hidden>
           <div class="acct-head"><span class="acct-face acct-face-lg" id="acctFaceL" aria-hidden="true"></span><span class="acct-who"><span class="acct-name" id="acctName"></span><span class="acct-plan" id="acctPlan"></span></span></div>
+          <div class="acct-setup" id="acctSetup" hidden><b>Complete your profile</b><span>Pick your sports, teams and books, and the site puts them first.</span><button class="acct-setup-go" type="button" data-pf-open>Finish setup</button></div>
           <p class="acct-label">Account</p>
           <a class="acct-item" href="{root}account/">Profile</a>
+          <button class="acct-item" id="acctPrefs" type="button" data-pf-open>Sports, teams &amp; books <span class="acct-tag" id="acctPrefsTag" hidden>Finish</span></button>
           <a class="acct-item" href="{root}account/#billing">Plan &amp; billing</a>
           {about}          <p class="acct-label">Settings</p>
           <button class="acct-item acct-dark" id="themeToggle" type="button" role="switch" aria-checked="false">Dark mode <span class="acct-switch" aria-hidden="true"></span></button>

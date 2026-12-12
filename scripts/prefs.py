@@ -76,3 +76,21 @@ def write_asset():
 
 if __name__ == '__main__':
     print(write_asset())
+
+
+# the "make it yours" box (Chris, Dec 12): the RTYB 101 page and the Odds index. The page ships the
+# guest's version (join free); prefs_client.js swaps in a member's (set up / your picks, edit).
+HINTS = {
+    'howto': ('Make Run To Your Bets yours',
+              'Pick your sports, star your teams and choose your books. Your sports lead every menu and row '
+              'of pills, your teams\' games sit on top of Matchups and Odds, and Odds shows your books first.'),
+    'odds': ('Want to see your books?',
+             'Pick the sportsbooks you use, and this page shows the best price at your books, with their logos. '
+             'Every sport\'s Odds page puts them first.'),
+}
+
+
+def hint_html(kind, root):
+    title, text = HINTS[kind]
+    return (f'<div class="pf-hint" data-pf-hint="{kind}"><div class="pf-hint-t"><b>{title}</b><span>{text}</span></div>'
+            f'<a class="pf-card-go" rel="nofollow" href="{root}register/">Join free</a></div>')

@@ -650,9 +650,18 @@ def book_html(sport, b, root):
     return f'<span class="sl-bname">{esc(name)}</span>'
 
 
-def cell(top, sub='', book=''):
+def ob_tag(sport, d, g, k, m, side, fmt, code=''):
+    """/odds/ cells for a member's books (Chris, Dec 12; scripts/prefs_client.js): which
+    odds file, game, segment, market and side the cell is, and how it's written (ats:
+    "CODE -2.5" over the price; tot: the line over "o-110"; ml: the price; mlc: "CODE -150";
+    toti: "5.5 o-110"), so the browser can redo it with the best price at the member's books."""
+    return '|'.join([f"{sport.sp['slug']}/odds/{d}.json", g['away'], g['home'], k, m, side, fmt, code])
+
+
+def cell(top, sub='', book='', ob=''):
     """One market cell: the line (or price) on top, the price under it on /odds/."""
-    return (f'<span class="cell"><span class="ob-ln">{top}</span>'
+    tag = f' data-ob="{esc(ob)}"' if ob else ''
+    return (f'<span class="cell"{tag}><span class="ob-ln">{top}</span>'
             + (f'<span class="ob-pr">{sub}</span>' if sub else '') + (f'<span class="sl-src">{book}</span>' if book else '') + '</span>')
 
 
@@ -682,12 +691,15 @@ def spread_rows(sport, d, g, odds, root, segs=None, spread_head='Spread'):
         if f and (ats.get(f) or {}).get('line') is not None:
             a = ats[f]
             c_ats = cell(f"{esc(sport.code(g[f]))} {esc(signed(a['line']))}", price_txt(a.get('price')) if odds else '',
-                         book_html(sport, book_of(sport, og, k, 'ats', f, a.get('price'), a['line']), root) if odds else '')
+                         book_html(sport, book_of(sport, og, k, 'ats', f, a.get('price'), a['line']), root) if odds else '',
+                         ob_tag(sport, d, g, k, 'ats', f, 'ats', sport.code(g[f])) if odds else '')
         if f and isinstance(ml.get(f), (int, float)):
-            c_ml = cell(price_txt(ml[f]), '', book_html(sport, book_of(sport, og, k, 'ml', f, ml[f]), root) if odds and abs(ml[f]) <= ML_CAP else '')
+            c_ml = cell(price_txt(ml[f]), '', book_html(sport, book_of(sport, og, k, 'ml', f, ml[f]), root) if odds and abs(ml[f]) <= ML_CAP else '',
+                        ob_tag(sport, d, g, k, 'ml', f, 'ml') if odds else '')
         if tot.get('line') is not None:
             c_tot = cell(esc(line_txt(tot['line'])), ('o' + price_txt(tot.get('over'))) if odds and tot.get('over') is not None else '',
-                         book_html(sport, book_of(sport, og, k, 'total', 'over', tot.get('over'), tot['line']), root) if odds else '')
+                         book_html(sport, book_of(sport, og, k, 'total', 'over', tot.get('over'), tot['line']), root) if odds else '',
+                         ob_tag(sport, d, g, k, 'total', 'over', 'tot') if odds else '')
         ml_first = sport.key == 'ncaabase'   # College Baseball: ML · O/U · RL (Chris, Dec 7)
         rows += f'<span class="sl-rh">{mk_h(s["tag"])}</span>' + (f'{c_ml}{c_tot}{c_ats}' if ml_first else f'{c_ats}{c_tot}{c_ml}')
     if not rows:
@@ -731,7 +743,8 @@ def nhl_grid(sport, d, g, odds, root):
             return dash()
         s = min(sides, key=lambda x: (-implied(row[x]), x))
         return cell(f'{esc(sport.code(g[s]))} {price_txt(row[s])}', '',
-                    book_html(sport, book_of(sport, og, '1p', m, s, row[s]), root) if odds and abs(row[s]) <= ML_CAP else '')
+                    book_html(sport, book_of(sport, og, '1p', m, s, row[s]), root) if odds and abs(row[s]) <= ML_CAP else '',
+                    ob_tag(sport, d, g, '1p', m, s, 'mlc', sport.code(g[s])) if odds and m == 'ml' else '')
     def tie_price(row):   # Tie · 3-Way: the Tie price
         v = row.get('draw')
         if not isinstance(v, (int, float)):
@@ -740,7 +753,8 @@ def nhl_grid(sport, d, g, odds, root):
     c_tot = dash()
     if tot.get('line') is not None and isinstance(tot.get('over'), (int, float)):
         c_tot = cell(f"{esc(line_txt(tot['line']))} o{price_txt(tot['over'])}", '',
-                     book_html(sport, book_of(sport, og, '1p', 'total', 'over', tot['over'], tot['line']), root) if odds else '')
+                     book_html(sport, book_of(sport, og, '1p', 'total', 'over', tot['over'], tot['line']), root) if odds else '',
+                     ob_tag(sport, d, g, '1p', 'total', 'over', 'toti') if odds else '')
     c_btts = dash()
     if isinstance(btts.get('yes'), (int, float)) or isinstance(btts.get('no'), (int, float)):
         opts = [(s, btts[s]) for s in ('yes', 'no') if isinstance(btts.get(s), (int, float))]
@@ -1878,8 +1892,10 @@ def ix_sub(kind):
 
 
 def index_page(kind, day, sections_html, S):
+    import prefs
+    hint = prefs.hint_html('odds', '../') if kind == 'odds' else ''   # the Odds index: your books (Chris, Dec 12)
     return (f'<div class="ix" id="ix-top"><div class="ix-head"><h1>{esc(INDEX[kind]["h1"])}</h1><span class="sl-date">{esc(day_label(day))}</span>{ix_sub(kind)}</div>'
-            f'{sections_html}</div>')
+            f'{hint}{sections_html}</div>')
 
 
 def trends_index_body(S, now_utc, root='../'):
