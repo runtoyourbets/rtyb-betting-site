@@ -1,0 +1,1821 @@
+{
+ "sport": "College Basketball",
+ "segments": "1st half",
+ "date": "2026-12-12",
+ "games_on_the_slate": 91,
+ "lead_game": "Princeton at Long Island University",
+ "matchup_of_the_day": null,
+ "games": [
+  {
+   "id": "401909559",
+   "matchup": "George Washington at Boston College",
+   "away": {
+    "code": "GW",
+    "name": "George Washington"
+   },
+   "home": {
+    "code": "BC",
+    "name": "Boston College"
+   },
+   "start": "12:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Back small underdogs (Game Spread)",
+     "season_record": "216-169",
+     "season_pct": "56%"
+    },
+    {
+     "trend": "GW has covered the 1st half spread",
+     "season_record": "6-4",
+     "season_pct": "60%"
+    },
+    {
+     "trend": "BC has covered the 1st half spread",
+     "season_record": "8-3",
+     "season_pct": "73%"
+    },
+    {
+     "trend": "BC has gone Under the 1st half total",
+     "season_record": "8-3",
+     "season_pct": "73%"
+    }
+   ],
+   "streaks": [
+    "Boston College have covered the 1st half spread 5 straight",
+    "Boston College 1st halves have gone Under 5 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "GW": {
+       "open": 124,
+       "now": 124,
+       "best_book": "DraftKings"
+      },
+      "BC": {
+       "open": -130,
+       "now": -145,
+       "best_book": "Caesars"
+      }
+     },
+     "spread": {
+      "GW": {
+       "open": 1.5,
+       "now": 1.5,
+       "price": -112,
+       "best_book": "FanDuel"
+      },
+      "BC": {
+       "open": -1.5,
+       "now": -1.5,
+       "price": 100,
+       "best_book": "Caesars"
+      }
+     },
+     "total": {
+      "open": 65.5,
+      "now": 64.5,
+      "over": -105,
+      "under": -115,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401919813",
+   "matchup": "Princeton at Long Island University",
+   "away": {
+    "code": "PRIN",
+    "name": "Princeton"
+   },
+   "home": {
+    "code": "LIU",
+    "name": "Long Island University"
+   },
+   "start": "1:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": true,
+   "trends": [
+    {
+     "trend": "PRIN has failed to cover the 1st half spread",
+     "season_record": "4-6",
+     "season_pct": "40%"
+    },
+    {
+     "trend": "PRIN has gone Under the 1st half total",
+     "season_record": "6-4",
+     "season_pct": "60%"
+    },
+    {
+     "trend": "LIU has gone Under the 1st half total",
+     "season_record": "9-2",
+     "season_pct": "82%"
+    }
+   ],
+   "streaks": [
+    "Long Island University have failed to cover the 1st half spread 3 straight",
+    "Long Island University 1st halves have gone Under 4 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "PRIN": {
+       "open": -190,
+       "now": -190,
+       "best_book": "Fanatics"
+      },
+      "LIU": {
+       "open": 145,
+       "now": 145,
+       "best_book": "Fanatics"
+      }
+     },
+     "spread": {
+      "PRIN": {
+       "open": -3.5,
+       "now": -2.5,
+       "price": -115,
+       "best_book": "Fanatics"
+      },
+      "LIU": {
+       "open": 3.5,
+       "now": 2.5,
+       "price": -105,
+       "best_book": "Fanatics"
+      }
+     },
+     "total": {
+      "open": 69.5,
+      "now": 68.5,
+      "over": -115,
+      "under": -105,
+      "best_book_over": "Fanatics"
+     }
+    }
+   },
+   "headline_trend": {
+    "trend": "LIU has gone Under the 1st half total",
+    "card": "LIU UNDER 1H TOTAL · 9 OF 11"
+   }
+  },
+  {
+   "id": "401921091",
+   "matchup": "UMBC at Wagner",
+   "away": {
+    "code": "UMBC",
+    "name": "UMBC"
+   },
+   "home": {
+    "code": "WAGN",
+    "name": "Wagner"
+   },
+   "start": "1:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Back small underdogs (Game Spread)",
+     "season_record": "216-169",
+     "season_pct": "56%"
+    },
+    {
+     "trend": "Fade small favorites (Game Spread)",
+     "season_record": "179-144",
+     "season_pct": "55%"
+    },
+    {
+     "trend": "UMBC has gone Under the 1st half total",
+     "season_record": "8-3",
+     "season_pct": "73%"
+    }
+   ],
+   "streaks": [
+    "UMBC 1st halves have gone Under 5 straight"
+   ],
+   "lines": {}
+  },
+  {
+   "id": "401916309",
+   "matchup": "Minnesota at SMU",
+   "away": {
+    "code": "MINN",
+    "name": "Minnesota"
+   },
+   "home": {
+    "code": "SMU",
+    "name": "SMU"
+   },
+   "start": "1:30 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Back small underdogs (Game Spread)",
+     "season_record": "216-169",
+     "season_pct": "56%"
+    },
+    {
+     "trend": "Fade small favorites (Game Spread)",
+     "season_record": "179-144",
+     "season_pct": "55%"
+    },
+    {
+     "trend": "MINN has covered the 1st half spread",
+     "season_record": "7-3",
+     "season_pct": "70%"
+    },
+    {
+     "trend": "SMU has covered the 1st half spread",
+     "season_record": "6-4",
+     "season_pct": "60%"
+    },
+    {
+     "trend": "MINN has gone Over the 1st half total",
+     "season_record": "6-4",
+     "season_pct": "60%"
+    },
+    {
+     "trend": "SMU has gone Under the 1st half total",
+     "season_record": "7-3",
+     "season_pct": "70%"
+    }
+   ],
+   "streaks": [
+    "Minnesota 1st halves have gone Over 3 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "MINN": {
+       "open": -130,
+       "now": -130,
+       "best_book": "DraftKings"
+      },
+      "SMU": {
+       "open": 105,
+       "now": 100,
+       "best_book": "DraftKings"
+      }
+     },
+     "spread": {
+      "MINN": {
+       "open": -1.5,
+       "now": -1.5,
+       "price": 105,
+       "best_book": "Fanatics"
+      },
+      "SMU": {
+       "open": 1.5,
+       "now": 1.5,
+       "price": -130,
+       "best_book": "Fanatics"
+      }
+     },
+     "total": {
+      "open": 69.5,
+      "now": 69.5,
+      "over": 100,
+      "under": -120,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401911049",
+   "matchup": "Central Michigan at Eastern Michigan",
+   "away": {
+    "code": "CMU",
+    "name": "Central Michigan"
+   },
+   "home": {
+    "code": "EMU",
+    "name": "Eastern Michigan"
+   },
+   "start": "2:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Over: conference games (2H O/U)",
+     "season_record": "61-42",
+     "season_pct": "59%"
+    },
+    {
+     "trend": "Over: conference games (Game O/U)",
+     "season_record": "61-42",
+     "season_pct": "59%"
+    }
+   ],
+   "streaks": [
+    "Central Michigan have failed to cover the 1st half spread 3 straight",
+    "Eastern Michigan have failed to cover the 1st half spread 4 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "CMU": {
+       "open": 175,
+       "now": 185,
+       "best_book": "Fanatics"
+      },
+      "EMU": {
+       "open": -185,
+       "now": -210,
+       "best_book": "Caesars"
+      }
+     },
+     "spread": {
+      "CMU": {
+       "open": 2.5,
+       "now": 3.5,
+       "price": -110,
+       "best_book": "Fanatics"
+      },
+      "EMU": {
+       "open": -2.5,
+       "now": -3.5,
+       "price": -110,
+       "best_book": "Fanatics"
+      }
+     },
+     "total": {
+      "open": 67.5,
+      "now": 67.5,
+      "over": -110,
+      "under": -110,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401924861",
+   "matchup": "Hofstra at Quinnipiac",
+   "away": {
+    "code": "HOF",
+    "name": "Hofstra"
+   },
+   "home": {
+    "code": "QUIN",
+    "name": "Quinnipiac"
+   },
+   "start": "2:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Back small underdogs (Game Spread)",
+     "season_record": "216-169",
+     "season_pct": "56%"
+    },
+    {
+     "trend": "Fade small favorites (Game Spread)",
+     "season_record": "179-144",
+     "season_pct": "55%"
+    },
+    {
+     "trend": "HOF has failed to cover the 1st half spread",
+     "season_record": "4-6",
+     "season_pct": "40%"
+    },
+    {
+     "trend": "HOF has gone Over the 1st half total",
+     "season_record": "6-4",
+     "season_pct": "60%"
+    }
+   ],
+   "streaks": [
+    "Quinnipiac have failed to cover the 1st half spread 4 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "HOF": {
+       "open": -140,
+       "now": -154,
+       "best_book": "DraftKings"
+      },
+      "QUIN": {
+       "open": 120,
+       "now": 120,
+       "best_book": "DraftKings"
+      }
+     },
+     "spread": {
+      "HOF": {
+       "open": -1.5,
+       "now": -1.5,
+       "price": -110,
+       "best_book": "Fanatics"
+      },
+      "QUIN": {
+       "open": 1.5,
+       "now": 1.5,
+       "price": -110,
+       "best_book": "Fanatics"
+      }
+     },
+     "total": {
+      "open": 63.5,
+      "now": 63.5,
+      "over": 100,
+      "under": -120,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401925816",
+   "matchup": "La Salle at Stony Brook",
+   "away": {
+    "code": "LAS",
+    "name": "La Salle"
+   },
+   "home": {
+    "code": "STBK",
+    "name": "Stony Brook"
+   },
+   "start": "2:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Back small underdogs (Game Spread)",
+     "season_record": "216-169",
+     "season_pct": "56%"
+    },
+    {
+     "trend": "LAS has covered the 1st half spread",
+     "season_record": "6-4",
+     "season_pct": "60%"
+    }
+   ],
+   "streaks": [
+    "La Salle have covered the 1st half spread 4 straight",
+    "Stony Brook 1st halves have gone Under 6 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "LAS": {
+       "open": 120,
+       "now": 120,
+       "best_book": "DraftKings"
+      },
+      "STBK": {
+       "open": -140,
+       "now": -140,
+       "best_book": "Caesars"
+      }
+     },
+     "spread": {
+      "LAS": {
+       "open": 1.5,
+       "now": 1.5,
+       "price": -105,
+       "best_book": "Fanatics"
+      },
+      "STBK": {
+       "open": -1.5,
+       "now": -1.5,
+       "price": -115,
+       "best_book": "Fanatics"
+      }
+     },
+     "total": {
+      "open": 66.5,
+      "now": 66.5,
+      "over": -110,
+      "under": -110,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401922227",
+   "matchup": "North Florida at South Dakota",
+   "away": {
+    "code": "UNF",
+    "name": "North Florida"
+   },
+   "home": {
+    "code": "SDAK",
+    "name": "South Dakota"
+   },
+   "start": "2:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "SDAK has covered the 1st half spread",
+     "season_record": "7-4",
+     "season_pct": "64%"
+    },
+    {
+     "trend": "SDAK has gone Under the 1st half total",
+     "season_record": "8-3",
+     "season_pct": "73%"
+    }
+   ],
+   "streaks": [
+    "South Dakota have covered the 1st half spread 3 straight",
+    "South Dakota 1st halves have gone Under 8 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "UNF": {
+       "open": 200,
+       "now": 210,
+       "best_book": "Fanatics"
+      },
+      "SDAK": {
+       "open": -275,
+       "now": -285,
+       "best_book": "Fanatics"
+      }
+     },
+     "spread": {
+      "UNF": {
+       "open": 3.5,
+       "now": 4.5,
+       "price": -110,
+       "best_book": "Fanatics"
+      },
+      "SDAK": {
+       "open": -3.5,
+       "now": -4.5,
+       "price": -110,
+       "best_book": "Fanatics"
+      }
+     },
+     "total": {
+      "open": 75.5,
+      "now": 75.5,
+      "over": 100,
+      "under": -120,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401921888",
+   "matchup": "Penn State at Illinois",
+   "away": {
+    "code": "PSU",
+    "name": "Penn State"
+   },
+   "home": {
+    "code": "ILL",
+    "name": "Illinois"
+   },
+   "start": "2:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Over: conference games (2H O/U)",
+     "season_record": "61-42",
+     "season_pct": "59%"
+    },
+    {
+     "trend": "Over: conference games (Game O/U)",
+     "season_record": "61-42",
+     "season_pct": "59%"
+    },
+    {
+     "trend": "PSU has failed to cover the 1st half spread",
+     "season_record": "3-7",
+     "season_pct": "30%"
+    },
+    {
+     "trend": "ILL has covered the 1st half spread",
+     "season_record": "6-4",
+     "season_pct": "60%"
+    },
+    {
+     "trend": "PSU has gone Over the 1st half total",
+     "season_record": "6-4",
+     "season_pct": "60%"
+    },
+    {
+     "trend": "ILL has gone Over the 1st half total",
+     "season_record": "8-2",
+     "season_pct": "80%"
+    }
+   ],
+   "streaks": [
+    "Penn State have failed to cover the 1st half spread 5 straight",
+    "Illinois 1st halves have gone Over 5 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "PSU": {
+       "open": 1500,
+       "now": 1500,
+       "best_book": "DraftKings"
+      },
+      "ILL": {
+       "open": -4000,
+       "now": -4000,
+       "best_book": "DraftKings"
+      }
+     },
+     "spread": {
+      "PSU": {
+       "open": 15.5,
+       "now": 17.5,
+       "price": -115,
+       "best_book": "Fanatics"
+      },
+      "ILL": {
+       "open": -15.5,
+       "now": -17.5,
+       "price": -105,
+       "best_book": "Fanatics"
+      }
+     },
+     "total": {
+      "open": 84.5,
+      "now": 83.5,
+      "over": -110,
+      "under": -110,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401925860",
+   "matchup": "St. Bonaventure at Temple",
+   "away": {
+    "code": "SBU",
+    "name": "St. Bonaventure"
+   },
+   "home": {
+    "code": "TEM",
+    "name": "Temple"
+   },
+   "start": "2:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Back small underdogs (Game Spread)",
+     "season_record": "216-169",
+     "season_pct": "56%"
+    },
+    {
+     "trend": "Fade small favorites (Game Spread)",
+     "season_record": "179-144",
+     "season_pct": "55%"
+    },
+    {
+     "trend": "SBU has covered the 1st half spread",
+     "season_record": "6-4",
+     "season_pct": "60%"
+    },
+    {
+     "trend": "SBU has gone Under the 1st half total",
+     "season_record": "6-4",
+     "season_pct": "60%"
+    }
+   ],
+   "streaks": [
+    "St. Bonaventure 1st halves have gone Over 3 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "SBU": {
+       "open": -140,
+       "now": -145,
+       "best_book": "Fanatics"
+      },
+      "TEM": {
+       "open": 105,
+       "now": 110,
+       "best_book": "Fanatics"
+      }
+     },
+     "spread": {
+      "SBU": {
+       "open": -1.5,
+       "now": -1.5,
+       "price": -110,
+       "best_book": "Fanatics"
+      },
+      "TEM": {
+       "open": 1.5,
+       "now": 1.5,
+       "price": -110,
+       "best_book": "Fanatics"
+      }
+     },
+     "total": {
+      "open": 68.5,
+      "now": 68.5,
+      "over": -105,
+      "under": -115,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401911050",
+   "matchup": "Toledo at Western Michigan",
+   "away": {
+    "code": "TOL",
+    "name": "Toledo"
+   },
+   "home": {
+    "code": "WMU",
+    "name": "Western Michigan"
+   },
+   "start": "2:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Over: conference games (2H O/U)",
+     "season_record": "61-42",
+     "season_pct": "59%"
+    },
+    {
+     "trend": "Over: conference games (Game O/U)",
+     "season_record": "61-42",
+     "season_pct": "59%"
+    },
+    {
+     "trend": "Back small underdogs (Game Spread)",
+     "season_record": "216-169",
+     "season_pct": "56%"
+    },
+    {
+     "trend": "TOL has failed to cover the 1st half spread",
+     "season_record": "4-6",
+     "season_pct": "40%"
+    },
+    {
+     "trend": "TOL has gone Under the 1st half total",
+     "season_record": "8-2",
+     "season_pct": "80%"
+    }
+   ],
+   "streaks": [
+    "Western Michigan 1st halves have gone Under 4 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "TOL": {
+       "open": 126,
+       "now": 130,
+       "best_book": "Fanatics"
+      },
+      "WMU": {
+       "open": -150,
+       "now": -150,
+       "best_book": "Caesars"
+      }
+     },
+     "spread": {
+      "TOL": {
+       "open": 1.5,
+       "now": 1.5,
+       "price": -110,
+       "best_book": "Fanatics"
+      },
+      "WMU": {
+       "open": -1.5,
+       "now": -1.5,
+       "price": -110,
+       "best_book": "Fanatics"
+      }
+     },
+     "total": {
+      "open": 70.5,
+      "now": 70.5,
+      "over": -110,
+      "under": -110,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401906811",
+   "matchup": "Oklahoma State at Oklahoma",
+   "away": {
+    "code": "OKST",
+    "name": "Oklahoma State"
+   },
+   "home": {
+    "code": "OU",
+    "name": "Oklahoma"
+   },
+   "start": "2:30 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [],
+   "streaks": [
+    "Oklahoma State have covered the 1st half spread 3 straight",
+    "Oklahoma State 1st halves have gone Under 4 straight",
+    "Oklahoma 1st halves have gone Under 3 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "OKST": {
+       "open": -230,
+       "now": -245,
+       "best_book": "DraftKings"
+      },
+      "OU": {
+       "open": 185,
+       "now": 185,
+       "best_book": "DraftKings"
+      }
+     },
+     "spread": {
+      "OKST": {
+       "open": -3.5,
+       "now": -3.5,
+       "price": -110,
+       "best_book": "Fanatics"
+      },
+      "OU": {
+       "open": 3.5,
+       "now": 3.5,
+       "price": -110,
+       "best_book": "Fanatics"
+      }
+     },
+     "total": {
+      "open": 71.5,
+      "now": 70.5,
+      "over": -110,
+      "under": -110,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401929415",
+   "matchup": "Texas Southern at Georgia State",
+   "away": {
+    "code": "TXSO",
+    "name": "Texas Southern"
+   },
+   "home": {
+    "code": "GAST",
+    "name": "Georgia State"
+   },
+   "start": "3:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "GAST has covered the 1st half spread",
+     "season_record": "8-2",
+     "season_pct": "80%"
+    }
+   ],
+   "streaks": [
+    "Texas Southern have failed to cover the 1st half spread 4 straight",
+    "Georgia State have covered the 1st half spread 3 straight",
+    "Texas Southern 1st halves have gone Under 3 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "TXSO": {
+       "open": 290,
+       "now": 340,
+       "best_book": "Fanatics"
+      },
+      "GAST": {
+       "open": -425,
+       "now": -500,
+       "best_book": "Fanatics"
+      }
+     },
+     "spread": {
+      "TXSO": {
+       "open": 6.5,
+       "now": 8.5,
+       "price": -120,
+       "best_book": "Fanatics"
+      },
+      "GAST": {
+       "open": -6.5,
+       "now": -8.5,
+       "price": 100,
+       "best_book": "Fanatics"
+      }
+     },
+     "total": {
+      "open": 72.5,
+      "now": 72.5,
+      "over": -110,
+      "under": -110,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401925091",
+   "matchup": "Stephen F. Austin at Louisiana Tech",
+   "away": {
+    "code": "SFA",
+    "name": "Stephen F. Austin"
+   },
+   "home": {
+    "code": "LT",
+    "name": "Louisiana Tech"
+   },
+   "start": "4:00 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Back small underdogs (Game Spread)",
+     "season_record": "216-169",
+     "season_pct": "56%"
+    },
+    {
+     "trend": "Fade small favorites (Game Spread)",
+     "season_record": "179-144",
+     "season_pct": "55%"
+    }
+   ],
+   "streaks": [
+    "Stephen F. Austin have covered the 1st half spread 5 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "SFA": {
+       "open": 110,
+       "now": 105,
+       "best_book": "Caesars"
+      },
+      "LT": {
+       "open": -130,
+       "now": -125,
+       "best_book": "Caesars"
+      }
+     },
+     "spread": {
+      "SFA": {
+       "open": 1.5,
+       "now": 1.5,
+       "price": -125,
+       "best_book": "Caesars"
+      },
+      "LT": {
+       "open": -1.5,
+       "now": -1.5,
+       "price": 105,
+       "best_book": "Caesars"
+      }
+     },
+     "total": {
+      "open": 66.5,
+      "now": 66.5,
+      "over": 100,
+      "under": -115,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  },
+  {
+   "id": "401909510",
+   "matchup": "DePaul at Saint Louis",
+   "away": {
+    "code": "DEP",
+    "name": "DePaul"
+   },
+   "home": {
+    "code": "SLU",
+    "name": "Saint Louis"
+   },
+   "start": "6:30 PM ET",
+   "matchup_of_the_day": false,
+   "lead_game": false,
+   "trends": [
+    {
+     "trend": "Back small underdogs (Game Spread)",
+     "season_record": "216-169",
+     "season_pct": "56%"
+    },
+    {
+     "trend": "Fade small favorites (Game Spread)",
+     "season_record": "179-144",
+     "season_pct": "55%"
+    },
+    {
+     "trend": "DEP has failed to cover the 1st half spread",
+     "season_record": "4-6",
+     "season_pct": "40%"
+    },
+    {
+     "trend": "DEP has gone Under the 1st half total",
+     "season_record": "6-4",
+     "season_pct": "60%"
+    }
+   ],
+   "streaks": [
+    "DePaul have failed to cover the 1st half spread 4 straight",
+    "Saint Louis 1st halves have gone Over 3 straight"
+   ],
+   "lines": {
+    "1H": {
+     "moneyline": {
+      "DEP": {
+       "open": 120,
+       "now": 120,
+       "best_book": "DraftKings"
+      },
+      "SLU": {
+       "open": -130,
+       "now": -154,
+       "best_book": "DraftKings"
+      }
+     },
+     "total": {
+      "open": 69.5,
+      "now": 69.5,
+      "over": 100,
+      "under": -120,
+      "best_book_over": "Fanatics"
+     }
+    }
+   }
+  }
+ ],
+ "trends_page": "/college-basketball/trends/",
+ "teams": {
+  "BC": {
+   "name": "Boston College",
+   "rates": [
+    {
+     "rate": "covered the 1H spread",
+     "this season": {
+      "record": "8-3",
+      "pct": "73%",
+      "games": 11
+     }
+    },
+    {
+     "rate": "went Over the 1H total",
+     "this season": {
+      "record": "3-8",
+      "pct": "27%",
+      "games": 11
+     }
+    },
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "11-0",
+      "pct": "100%",
+      "games": 11
+     }
+    }
+   ]
+  },
+  "CMU": {
+   "name": "Central Michigan",
+   "rates": [
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "2-8",
+      "pct": "20%",
+      "games": 10
+     }
+    }
+   ]
+  },
+  "DEP": {
+   "name": "DePaul",
+   "rates": [
+    {
+     "rate": "covered the 1H spread",
+     "this season": {
+      "record": "4-6",
+      "pct": "40%",
+      "games": 10
+     }
+    },
+    {
+     "rate": "went Over the 1H total",
+     "this season": {
+      "record": "4-6",
+      "pct": "40%",
+      "games": 10
+     }
+    },
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "5-5",
+      "pct": "50%",
+      "games": 10
+     }
+    }
+   ]
+  },
+  "EMU": {
+   "name": "Eastern Michigan",
+   "rates": [
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "3-7",
+      "pct": "30%",
+      "games": 10
+     }
+    }
+   ]
+  },
+  "GW": {
+   "name": "George Washington",
+   "rates": [
+    {
+     "rate": "covered the 1H spread",
+     "this season": {
+      "record": "6-4",
+      "pct": "60%",
+      "games": 10
+     },
+     "as favorites": {
+      "record": "6-4",
+      "pct": "60%",
+      "games": 10
+     }
+    },
+    {
+     "rate": "went Over the 1H total",
+     "this season": {
+      "record": "5-5",
+      "pct": "50%",
+      "games": 10
+     },
+     "as favorites": {
+      "record": "5-5",
+      "pct": "50%",
+      "games": 10
+     }
+    },
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "9-2",
+      "pct": "82%",
+      "games": 11
+     },
+     "at home": {
+      "record": "9-1",
+      "pct": "90%",
+      "games": 10
+     },
+     "as favorites": {
+      "record": "8-2",
+      "pct": "80%",
+      "games": 10
+     }
+    }
+   ]
+  },
+  "GAST": {
+   "name": "Georgia State",
+   "rates": [
+    {
+     "rate": "covered the 1H spread",
+     "this season": {
+      "record": "8-2",
+      "pct": "80%",
+      "games": 10
+     }
+    },
+    {
+     "rate": "went Over the 1H total",
+     "this season": {
+      "record": "5-5",
+      "pct": "50%",
+      "games": 10
+     }
+    },
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "7-3",
+      "pct": "70%",
+      "games": 10
+     }
+    }
+   ]
+  },
+  "HOF": {
+   "name": "Hofstra",
+   "rates": [
+    {
+     "rate": "covered the 1H spread",
+     "this season": {
+      "record": "4-6",
+      "pct": "40%",
+      "games": 10
+     }
+    },
+    {
+     "rate": "went Over the 1H total",
+     "this season": {
+      "record": "6-4",
+      "pct": "60%",
+      "games": 10
+     }
+    },
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "4-7",
+      "pct": "36%",
+      "games": 11
+     }
+    }
+   ]
+  },
+  "ILL": {
+   "name": "Illinois",
+   "rates": [
+    {
+     "rate": "covered the 1H spread",
+     "this season": {
+      "record": "6-4",
+      "pct": "60%",
+      "games": 10
+     }
+    },
+    {
+     "rate": "went Over the 1H total",
+     "this season": {
+      "record": "8-2",
+      "pct": "80%",
+      "games": 10
+     }
+    },
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "9-1",
+      "pct": "90%",
+      "games": 10
+     }
+    }
+   ]
+  },
+  "LAS": {
+   "name": "La Salle",
+   "rates": [
+    {
+     "rate": "covered the 1H spread",
+     "this season": {
+      "record": "6-4",
+      "pct": "60%",
+      "games": 10
+     }
+    },
+    {
+     "rate": "went Over the 1H total",
+     "this season": {
+      "record": "5-5",
+      "pct": "50%",
+      "games": 10
+     }
+    },
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "7-4",
+      "pct": "64%",
+      "games": 11
+     }
+    }
+   ]
+  },
+  "LIU": {
+   "name": "Long Island University",
+   "rates": [
+    {
+     "rate": "covered the 1H spread",
+     "this season": {
+      "record": "5-6",
+      "pct": "45%",
+      "games": 11
+     },
+     "as underdogs": {
+      "record": "4-6",
+      "pct": "40%",
+      "games": 10
+     }
+    },
+    {
+     "rate": "went Over the 1H total",
+     "this season": {
+      "record": "2-9",
+      "pct": "18%",
+      "games": 11
+     },
+     "as underdogs": {
+      "record": "2-8",
+      "pct": "20%",
+      "games": 10
+     }
+    },
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "3-8",
+      "pct": "27%",
+      "games": 11
+     },
+     "as underdogs": {
+      "record": "2-8",
+      "pct": "20%",
+      "games": 10
+     }
+    }
+   ]
+  },
+  "LT": {
+   "name": "Louisiana Tech",
+   "rates": [
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "8-3",
+      "pct": "73%",
+      "games": 11
+     }
+    }
+   ]
+  },
+  "MINN": {
+   "name": "Minnesota",
+   "rates": [
+    {
+     "rate": "covered the 1H spread",
+     "this season": {
+      "record": "7-3",
+      "pct": "70%",
+      "games": 10
+     }
+    },
+    {
+     "rate": "went Over the 1H total",
+     "this season": {
+      "record": "6-4",
+      "pct": "60%",
+      "games": 10
+     }
+    }
+   ]
+  },
+  "UNF": {
+   "name": "North Florida",
+   "rates": [
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "7-4",
+      "pct": "64%",
+      "games": 11
+     }
+    }
+   ]
+  },
+  "OU": {
+   "name": "Oklahoma",
+   "rates": []
+  },
+  "OKST": {
+   "name": "Oklahoma State",
+   "rates": []
+  },
+  "PSU": {
+   "name": "Penn State",
+   "rates": [
+    {
+     "rate": "covered the 1H spread",
+     "this season": {
+      "record": "3-7",
+      "pct": "30%",
+      "games": 10
+     }
+    },
+    {
+     "rate": "went Over the 1H total",
+     "this season": {
+      "record": "6-4",
+      "pct": "60%",
+      "games": 10
+     }
+    },
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "5-5",
+      "pct": "50%",
+      "games": 10
+     }
+    }
+   ]
+  },
+  "PRIN": {
+   "name": "Princeton",
+   "rates": [
+    {
+     "rate": "covered the 1H spread",
+     "this season": {
+      "record": "4-6",
+      "pct": "40%",
+      "games": 10
+     }
+    },
+    {
+     "rate": "went Over the 1H total",
+     "this season": {
+      "record": "4-6",
+      "pct": "40%",
+      "games": 10
+     }
+    },
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "5-7",
+      "pct": "42%",
+      "games": 12
+     }
+    }
+   ]
+  },
+  "QUIN": {
+   "name": "Quinnipiac",
+   "rates": [
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "4-6",
+      "pct": "40%",
+      "games": 10
+     }
+    }
+   ]
+  },
+  "SLU": {
+   "name": "Saint Louis",
+   "rates": [
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "8-2",
+      "pct": "80%",
+      "games": 10
+     }
+    }
+   ]
+  },
+  "SMU": {
+   "name": "SMU",
+   "rates": [
+    {
+     "rate": "covered the 1H spread",
+     "this season": {
+      "record": "6-4",
+      "pct": "60%",
+      "games": 10
+     }
+    },
+    {
+     "rate": "went Over the 1H total",
+     "this season": {
+      "record": "3-7",
+      "pct": "30%",
+      "games": 10
+     }
+    },
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "9-2",
+      "pct": "82%",
+      "games": 11
+     }
+    }
+   ]
+  },
+  "SDAK": {
+   "name": "South Dakota",
+   "rates": [
+    {
+     "rate": "covered the 1H spread",
+     "this season": {
+      "record": "7-4",
+      "pct": "64%",
+      "games": 11
+     }
+    },
+    {
+     "rate": "went Over the 1H total",
+     "this season": {
+      "record": "3-8",
+      "pct": "27%",
+      "games": 11
+     }
+    },
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "7-7",
+      "pct": "50%",
+      "games": 14
+     }
+    }
+   ]
+  },
+  "SBU": {
+   "name": "St. Bonaventure",
+   "rates": [
+    {
+     "rate": "covered the 1H spread",
+     "this season": {
+      "record": "6-4",
+      "pct": "60%",
+      "games": 10
+     },
+     "as favorites": {
+      "record": "6-4",
+      "pct": "60%",
+      "games": 10
+     }
+    },
+    {
+     "rate": "went Over the 1H total",
+     "this season": {
+      "record": "4-6",
+      "pct": "40%",
+      "games": 10
+     },
+     "as favorites": {
+      "record": "4-6",
+      "pct": "40%",
+      "games": 10
+     }
+    },
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "8-2",
+      "pct": "80%",
+      "games": 10
+     },
+     "as favorites": {
+      "record": "8-2",
+      "pct": "80%",
+      "games": 10
+     }
+    }
+   ]
+  },
+  "SFA": {
+   "name": "Stephen F. Austin",
+   "rates": []
+  },
+  "STBK": {
+   "name": "Stony Brook",
+   "rates": [
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "8-2",
+      "pct": "80%",
+      "games": 10
+     }
+    }
+   ]
+  },
+  "TEM": {
+   "name": "Temple",
+   "rates": [
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "5-5",
+      "pct": "50%",
+      "games": 10
+     }
+    }
+   ]
+  },
+  "TXSO": {
+   "name": "Texas Southern",
+   "rates": []
+  },
+  "TOL": {
+   "name": "Toledo",
+   "rates": [
+    {
+     "rate": "covered the 1H spread",
+     "this season": {
+      "record": "4-6",
+      "pct": "40%",
+      "games": 10
+     }
+    },
+    {
+     "rate": "went Over the 1H total",
+     "this season": {
+      "record": "2-8",
+      "pct": "20%",
+      "games": 10
+     }
+    }
+   ]
+  },
+  "UMBC": {
+   "name": "UMBC",
+   "rates": [
+    {
+     "rate": "covered the 1H spread",
+     "this season": {
+      "record": "5-6",
+      "pct": "45%",
+      "games": 11
+     }
+    },
+    {
+     "rate": "went Over the 1H total",
+     "this season": {
+      "record": "3-8",
+      "pct": "27%",
+      "games": 11
+     }
+    },
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "6-7",
+      "pct": "46%",
+      "games": 13
+     }
+    }
+   ]
+  },
+  "WAGN": {
+   "name": "Wagner",
+   "rates": [
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "2-8",
+      "pct": "20%",
+      "games": 10
+     }
+    }
+   ]
+  },
+  "WMU": {
+   "name": "Western Michigan",
+   "rates": [
+    {
+     "rate": "won the 1H",
+     "this season": {
+      "record": "7-3",
+      "pct": "70%",
+      "games": 10
+     }
+    }
+   ]
+  }
+ },
+ "league_trends": [
+  {
+   "trend": "Fade teams off a blowout",
+   "market": "Game ML",
+   "record": "476-289",
+   "pct": "62%",
+   "games": 765,
+   "fits_tonight": [
+    "Princeton at Long Island University",
+    "UMBC at Wagner",
+    "Minnesota at SMU",
+    "Penn State at Illinois",
+    "Hofstra at Quinnipiac",
+    "Texas Southern at Georgia State"
+   ]
+  },
+  {
+   "trend": "Over: conference games",
+   "market": "2H O/U",
+   "record": "61-42",
+   "pct": "59%",
+   "games": 103,
+   "fits_tonight": [
+    "Central Michigan at Eastern Michigan",
+    "Toledo at Western Michigan",
+    "Penn State at Illinois"
+   ]
+  },
+  {
+   "trend": "Over: conference games",
+   "market": "Game O/U",
+   "record": "61-42",
+   "pct": "59%",
+   "games": 103,
+   "fits_tonight": [
+    "Central Michigan at Eastern Michigan",
+    "Toledo at Western Michigan",
+    "Penn State at Illinois"
+   ]
+  },
+  {
+   "trend": "Fade teams off a loss",
+   "market": "Game ML",
+   "record": "553-397",
+   "pct": "58%",
+   "games": 950,
+   "fits_tonight": [
+    "Princeton at Long Island University",
+    "Minnesota at SMU",
+    "Toledo at Western Michigan",
+    "Penn State at Illinois",
+    "Hofstra at Quinnipiac",
+    "St. Bonaventure at Temple"
+   ]
+  },
+  {
+   "trend": "Back small underdogs",
+   "market": "Game Spread",
+   "record": "216-169",
+   "pct": "56%",
+   "games": 385,
+   "fits_tonight": [
+    "George Washington at Boston College",
+    "UMBC at Wagner",
+    "Minnesota at SMU",
+    "Toledo at Western Michigan",
+    "Hofstra at Quinnipiac",
+    "La Salle at Stony Brook",
+    "St. Bonaventure at Temple",
+    "Stephen F. Austin at Louisiana Tech",
+    "DePaul at Saint Louis"
+   ]
+  },
+  {
+   "trend": "Fade small favorites",
+   "market": "Game Spread",
+   "record": "179-144",
+   "pct": "55%",
+   "games": 323,
+   "fits_tonight": [
+    "UMBC at Wagner",
+    "Minnesota at SMU",
+    "Hofstra at Quinnipiac",
+    "St. Bonaventure at Temple",
+    "Stephen F. Austin at Louisiana Tech",
+    "DePaul at Saint Louis"
+   ]
+  }
+ ],
+ "edge_plays": [],
+ "boxes": {
+  "stat_of_night": {
+   "sport": "ncaab",
+   "number": "100%",
+   "line": "BC won the 1H · 11-0",
+   "text": "The Boston College won the 1H in 11 of 11 games this season."
+  },
+  "league_trend": {
+   "sport": "ncaab",
+   "number": "62%",
+   "line": "Fade teams off a blowout · Game ML · 476-289",
+   "text": "Fade teams off a blowout 476-289 this season; tonight it fits Princeton at Long Island University and 31 more games.",
+   "id": "off_loss3:game:ml:fade"
+  }
+ }
+}
