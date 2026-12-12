@@ -8283,6 +8283,114 @@
    "tier": "B",
    "units": 0.9091
   },
+  "ncaab|401917566|1h|ats|home": {
+   "against": 0,
+   "agree": 3,
+   "align": "Aligned",
+   "away": "prairie-view-aandm-panthers",
+   "close": {
+    "line": -10.5,
+    "price": -105
+   },
+   "clv": -0.0116,
+   "clv_line": 0.0,
+   "date": "2026-12-11",
+   "evidence": [
+    "E1",
+    "E4",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401917566",
+   "home": "san-diego-toreros",
+   "id": "ncaab|401917566|1h|ats|home",
+   "line": -10.5,
+   "lines": [
+    "USD 1H ats, season badge 80% (8-2) +5.39u",
+    "USD 1H ats, 5 straight W",
+    "USD 1H ats, Last 10 80% (8-2) +5.39u"
+   ],
+   "mkt": "ats",
+   "net": 5,
+   "other": null,
+   "pick": "USD 1H Spread -10.5",
+   "posted": "2026-12-11T05:07Z",
+   "price": -110,
+   "says": [
+    "USD has covered the 1st-half spread in 8 of 10 this season (80%).",
+    "USD has covered 5 straight 1st-half spreads.",
+    "USD has covered the 1st-half spread in 8 of its last 10 (80%)."
+   ],
+   "seg": "1h",
+   "sel": "home",
+   "sport": "ncaab",
+   "start": "2026-12-12T02:30Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "ncaab|401917566|game|total|lo": {
+   "against": 0,
+   "agree": 6,
+   "align": "Aligned",
+   "away": "prairie-view-aandm-panthers",
+   "close": {
+    "line": 136.5,
+    "price": -110
+   },
+   "clv": 0.0,
+   "clv_line": 5.0,
+   "date": "2026-12-11",
+   "evidence": [
+    "E4",
+    "E1",
+    "E4",
+    "E1",
+    "E3",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 9,
+   "game": "401917566",
+   "home": "san-diego-toreros",
+   "id": "ncaab|401917566|game|total|lo",
+   "line": 141.5,
+   "lines": [
+    "PV GAME total, 5 straight U",
+    "USD GAME total, season badge 70% (7-3) +3.51u",
+    "USD GAME total, 7 straight U"
+   ],
+   "mkt": "total",
+   "net": 9,
+   "other": null,
+   "pick": "Game Under 141.5",
+   "posted": "2026-12-11T05:07Z",
+   "price": -110,
+   "says": [
+    "USD has gone Under in 7 of 10 this season (70%).",
+    "PV has gone Under in 5 straight games.",
+    "USD has gone Under in 7 straight games.",
+    "PV has gone Under in 6 of 7 this season.",
+    "Matchup: both teams lean Under (Lockdown).",
+    "USD has gone Under in 7 of its last 10 (70%)."
+   ],
+   "seg": "game",
+   "sel": "lo",
+   "sport": "ncaab",
+   "start": "2026-12-12T02:30Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "A"
+  },
   "ncaab|401917970|game|ml|home": {
    "against": 0,
    "agree": 3,
@@ -12066,6 +12174,110 @@
    ],
    "tier": "A",
    "units": 0.9524
+  },
+  "ncaab|401925016|1h|total|hi": {
+   "against": 0,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "lamar-cardinals",
+   "close": {
+    "line": 80.5,
+    "price": -110
+   },
+   "clv": 0.0,
+   "clv_line": 0.0,
+   "date": "2026-12-11",
+   "evidence": [
+    "E1",
+    "E5",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401925016",
+   "home": "oregon-state-beavers",
+   "id": "ncaab|401925016|1h|total|hi",
+   "line": 80.5,
+   "lines": [
+    "ORST 1H total, season badge 70% (7-3) +3.45u",
+    "League: Over: back-to-back games 58% (71-51) +13.85u",
+    "ORST 1H total, Last 10 70% (7-3) +3.45u"
+   ],
+   "mkt": "total",
+   "net": 5,
+   "other": null,
+   "pick": "1H Over 80.5",
+   "posted": "2026-12-11T05:07Z",
+   "price": -110,
+   "says": [
+    "ORST has gone Over in the 1st half in 7 of 10 this season (70%).",
+    "League trend: back-to-back games have gone Over, 71-51 (58%) this season.",
+    "ORST has gone Over in the 1st half in 7 of its last 10 (70%)."
+   ],
+   "seg": "1h",
+   "sel": "hi",
+   "sport": "ncaab",
+   "start": "2026-12-12T02:30Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "ncaab|401925016|game|total|hi": {
+   "against": 0,
+   "agree": 5,
+   "align": "Mixed",
+   "away": "lamar-cardinals",
+   "close": {
+    "line": 169.5,
+    "price": -110
+   },
+   "clv": 0.0,
+   "clv_line": 4.0,
+   "date": "2026-12-11",
+   "evidence": [
+    "E1",
+    "E5",
+    "E1",
+    "E3",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 7,
+   "game": "401925016",
+   "home": "oregon-state-beavers",
+   "id": "ncaab|401925016|game|total|hi",
+   "line": 165.5,
+   "lines": [
+    "ORST GAME total, season badge 70% (7-3) +3.58u",
+    "League: Over: back-to-back games 61% (74-48) +20.88u",
+    "LAM GAME total, leans O 5 of 8"
+   ],
+   "mkt": "total",
+   "net": 7,
+   "other": null,
+   "pick": "Game Over 165.5",
+   "posted": "2026-12-11T09:17Z",
+   "price": -110,
+   "says": [
+    "ORST has gone Over in 7 of 10 this season (70%).",
+    "League trend: back-to-back games have gone Over, 74-48 (61%) this season.",
+    "LAM has gone Over in 5 of 8 this season.",
+    "Matchup: both teams lean Over (Fireworks).",
+    "ORST has gone Over in 7 of its last 10 (70%)."
+   ],
+   "seg": "game",
+   "sel": "hi",
+   "sport": "ncaab",
+   "start": "2026-12-12T02:30Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Hot"
+   ],
+   "tier": "A"
   },
   "ncaab|401925034|1h|total|hi": {
    "against": 0,
