@@ -5765,6 +5765,61 @@
    "tier": "A",
    "units": -1.0
   },
+  "ncaab|401906811|game|total|lo": {
+   "against": 0,
+   "agree": 5,
+   "align": "Aligned",
+   "away": "oklahoma-state-cowboys",
+   "close": {
+    "line": 147.5,
+    "price": -105
+   },
+   "clv": -0.0116,
+   "clv_line": 2.0,
+   "date": "2026-12-12",
+   "evidence": [
+    "E1",
+    "E4",
+    "E1",
+    "E3",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 7,
+   "game": "401906811",
+   "home": "oklahoma-sooners",
+   "id": "ncaab|401906811|game|total|lo",
+   "line": 149.5,
+   "lines": [
+    "OU GAME total, season badge 80% (8-2) +5.45u",
+    "OU GAME total, 5 straight U",
+    "OKST GAME total, leans U 6 of 10"
+   ],
+   "mkt": "total",
+   "net": 7,
+   "other": null,
+   "pick": "Game Under 149.5",
+   "posted": "2026-12-12T05:19Z",
+   "price": -110,
+   "says": [
+    "OU has gone Under in 8 of 10 this season (80%).",
+    "OU has gone Under in 5 straight games.",
+    "OKST has gone Under in 6 of 10 this season.",
+    "Matchup: both teams lean Under (Lockdown).",
+    "OU has gone Under in 8 of its last 10 (80%)."
+   ],
+   "seg": "game",
+   "sel": "lo",
+   "sport": "ncaab",
+   "start": "2026-12-12T19:30Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "A"
+  },
   "ncaab|401906856|game|total|lo": {
    "against": 0,
    "agree": 5,
@@ -6279,13 +6334,14 @@
    "sel": "lo",
    "sport": "ncaab",
    "start": "2026-12-12T17:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Under",
     "Rider",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "ncaab|401909710|game|ats|away": {
    "against": 0,
@@ -10507,13 +10563,14 @@
    "sel": "lo",
    "sport": "ncaab",
    "start": "2026-12-12T17:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Plus",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 1.0
   },
   "ncaab|401920897|game|total|lo": {
    "against": 0,
@@ -10560,12 +10617,13 @@
    "sel": "lo",
    "sport": "ncaab",
    "start": "2026-12-12T17:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.9091
   },
   "ncaab|401920956|game|total|hi": {
    "against": 0,
@@ -13254,6 +13312,58 @@
    ],
    "tier": "B",
    "units": 0.8696
+  },
+  "ncaab|401925101|game|total|hi": {
+   "against": 0,
+   "agree": 4,
+   "align": "Aligned",
+   "away": "texas-aandm-corpus-christi-islanders",
+   "close": {
+    "line": 157.5,
+    "price": -110
+   },
+   "clv": -0.0111,
+   "clv_line": 1.0,
+   "date": "2026-12-12",
+   "evidence": [
+    "E4",
+    "E1",
+    "E1",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "401925101",
+   "home": "boise-state-broncos",
+   "id": "ncaab|401925101|game|total|hi",
+   "line": 156.5,
+   "lines": [
+    "AMCC GAME total, 5 straight O",
+    "BOIS GAME total, season badge 78% (7-2) +4.38u",
+    "AMCC GAME total, leans O 5 of 8"
+   ],
+   "mkt": "total",
+   "net": 6,
+   "other": null,
+   "pick": "Game Over 156.5",
+   "posted": "2026-12-12T05:19Z",
+   "price": -115,
+   "says": [
+    "BOIS has gone Over in 7 of 9 this season (78%).",
+    "AMCC has gone Over in 5 straight games.",
+    "AMCC has gone Over in 5 of 8 this season.",
+    "Matchup: both teams lean Over (Fireworks)."
+   ],
+   "seg": "game",
+   "sel": "hi",
+   "sport": "ncaab",
+   "start": "2026-12-12T19:30Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Rider"
+   ],
+   "tier": "A"
   },
   "ncaab|401925110|1h|total|hi": {
    "against": 0,
