@@ -1,1 +1,12 @@
-Run To Your Bets: Picks lockdown is live. Test it: 1) as a guest/Free, open nba/picks/ - top picks open, the rest locked; 2) signed in as Premium, every pick shows its bet, line and price. (8:17 PM ET)
+Run To Your Bets: Premium lockdown is live and the refresh is green again.
+
+Checked on the published site at 11:07 PM:
+- Matchup pages: no more "undefined" cards on any of them.
+- Trends: tonight's NHL slate has 3 free cards in the public file, the other 33 are locked stand-ins.
+- Streaks: NBA Still Running has 3 free in the public file, 318 locked.
+- Team pages: Premium streaks and Team Trends come from the Worker; the old public past-season files are gone.
+- The private repo save ran clean.
+
+Morning test, as Guest, Free and Premium: one team page, Due Factor, Trends, Streaks and an NHL matchup page. Premium should see every card; Guest and Free should see locked cards with no records or bets in them.
+
+No more code changes overnight.
