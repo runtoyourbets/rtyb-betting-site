@@ -6750,6 +6750,57 @@
    "tier": "A",
    "units": -1.0
   },
+  "ncaab|401909803|game|ml|away": {
+   "against": 0,
+   "agree": 4,
+   "align": "Aligned",
+   "away": "wichita-state-shockers",
+   "close": {
+    "line": null,
+    "price": -260
+   },
+   "clv": 0.0079,
+   "date": "2026-12-11",
+   "evidence": [
+    "E4",
+    "E1",
+    "E1",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401909803",
+   "home": "kansas-state-wildcats",
+   "id": "ncaab|401909803|game|ml|away",
+   "line": null,
+   "lines": [
+    "WICH GAME ml, 8 straight W",
+    "WICH GAME ml, leans W 9 of 10",
+    "KSU GAME ml, leans L 6 of 10"
+   ],
+   "mkt": "ml",
+   "net": 5,
+   "other": null,
+   "pick": "WICH Game ML",
+   "posted": "2026-12-11T17:16Z",
+   "price": -250,
+   "says": [
+    "WICH has won 8 straight games.",
+    "WICH has won in 9 of 10 this season.",
+    "KSU has lost in 6 of 10 this season.",
+    "Matchup: WICH usually wins and KSU usually doesn't (Mismatch)."
+   ],
+   "seg": "game",
+   "sel": "away",
+   "sport": "ncaab",
+   "start": "2026-12-12T01:30Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider"
+   ],
+   "tier": "B"
+  },
   "ncaab|401911040|game|ml|away": {
    "against": 0,
    "agree": 3,
