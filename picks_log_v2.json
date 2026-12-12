@@ -6343,6 +6343,65 @@
    "tier": "B",
    "units": -1.0
   },
+  "ncaab|401909701|1h|total|hi": {
+   "against": 1,
+   "agree": 6,
+   "align": "Mixed",
+   "away": "florida-state-seminoles",
+   "close": {
+    "line": 81.5,
+    "price": -111
+   },
+   "clv": 0.0023,
+   "clv_line": -1.0,
+   "date": "2026-12-12",
+   "evidence": [
+    "E1",
+    "E4",
+    "E1",
+    "E3",
+    "E3",
+    "E2"
+   ],
+   "evidence_against": [
+    "E8"
+   ],
+   "for": 9,
+   "game": "401909701",
+   "home": "texas-aandm-aggies",
+   "id": "ncaab|401909701|1h|total|hi",
+   "line": 82.5,
+   "lines": [
+    "FSU 1H total, season badge 70% (7-3) +4.13u",
+    "FSU 1H total, 6 straight O",
+    "TAMU 1H total, season badge 70% (7-3) +3.33u"
+   ],
+   "mkt": "total",
+   "net": 8,
+   "other": "Season scoring averages project 79.2 in the 1st half, against a total of 82.5.",
+   "pick": "1H Over 82.5",
+   "posted": "2026-12-12T05:19Z",
+   "price": -110,
+   "says": [
+    "FSU has gone Over in the 1st half in 7 of 10 this season (70%).",
+    "TAMU has gone Over in the 1st half in 7 of 10 this season (70%).",
+    "FSU has gone Over in 6 straight 1st halfs.",
+    "Matchup: both teams lean Over in the 1st half (Fireworks).",
+    "FSU has gone Over in the 1st half in 7 of its last 10 (70%).",
+    "TAMU has gone Over in the 1st half in 7 of its last 10 (70%)."
+   ],
+   "seg": "1h",
+   "sel": "hi",
+   "sport": "ncaab",
+   "start": "2026-12-12T20:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "A"
+  },
   "ncaab|401909710|game|ats|away": {
    "against": 0,
    "agree": 4,
@@ -9657,12 +9716,13 @@
    "sel": "home",
    "sport": "ncaab",
    "start": "2026-12-12T17:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "ncaab|401920431|game|ats|away": {
    "against": 0,
@@ -10890,14 +10950,15 @@
    "sel": "lo",
    "sport": "ncaab",
    "start": "2026-12-12T18:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Rider",
     "Hot",
     "Road Weary"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.9091
   },
   "ncaab|401921099|game|ats|home": {
    "against": 1,
@@ -13672,6 +13733,58 @@
    "tier": "A",
    "units": 0.9434
   },
+  "ncaab|401925869|1h|ats|home": {
+   "against": 0,
+   "agree": 4,
+   "align": "Aligned",
+   "away": "florida-aandm-rattlers",
+   "close": {
+    "line": -18.5,
+    "price": -110
+   },
+   "clv": 0.0,
+   "clv_line": 0.0,
+   "date": "2026-12-12",
+   "evidence": [
+    "E1",
+    "E4",
+    "E1",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "401925869",
+   "home": "tulsa-golden-hurricane",
+   "id": "ncaab|401925869|1h|ats|home",
+   "line": -18.5,
+   "lines": [
+    "FAMU 1H ats, season badge 0% (0-9) +8.49u",
+    "FAMU 1H ats, 9 straight L",
+    "TLSA 1H ats, leans W 5 of 8"
+   ],
+   "mkt": "ats",
+   "net": 6,
+   "other": null,
+   "pick": "TLSA 1H Spread -18.5",
+   "posted": "2026-12-12T05:19Z",
+   "price": -110,
+   "says": [
+    "FAMU has covered the 1st-half spread in just 0 of 9 this season (0%).",
+    "FAMU has failed to cover 9 straight 1st-half spreads.",
+    "TLSA has covered the 1st-half spread in 5 of 8 this season.",
+    "Matchup: TLSA usually covers the 1st half and FAMU usually doesn't (Mismatch)."
+   ],
+   "seg": "1h",
+   "sel": "home",
+   "sport": "ncaab",
+   "start": "2026-12-12T20:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider"
+   ],
+   "tier": "A"
+  },
   "ncaab|401925951|1h|total|hi": {
    "against": 1,
    "agree": 3,
@@ -14255,6 +14368,59 @@
    "tier": "A",
    "units": 0.4255
   },
+  "ncaab|401926871|game|ml|away": {
+   "against": 0,
+   "agree": 5,
+   "align": "Aligned",
+   "away": "uic-flames",
+   "close": {
+    "line": null,
+    "price": -240
+   },
+   "clv": 0.0126,
+   "date": "2026-12-12",
+   "evidence": [
+    "E4",
+    "E5",
+    "E1",
+    "E1",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 7,
+   "game": "401926871",
+   "home": "milwaukee-panthers",
+   "id": "ncaab|401926871|game|ml|away",
+   "line": null,
+   "lines": [
+    "MILW GAME ml, 7 straight L",
+    "League: Fade teams off a loss 58% (553-397) +11.87u",
+    "UIC GAME ml, leans W 7 of 10"
+   ],
+   "mkt": "ml",
+   "net": 7,
+   "other": null,
+   "pick": "UIC Game ML",
+   "posted": "2026-12-12T05:19Z",
+   "price": -226,
+   "says": [
+    "MILW has lost 7 straight games.",
+    "League trend: fading teams off a loss is 553-397 (58%) this season.",
+    "UIC has won in 7 of 10 this season.",
+    "MILW has lost in 9 of 11 this season.",
+    "Matchup: UIC usually wins and MILW usually doesn't (Mismatch)."
+   ],
+   "seg": "game",
+   "sel": "away",
+   "sport": "ncaab",
+   "start": "2026-12-12T20:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider"
+   ],
+   "tier": "A"
+  },
   "ncaab|401927343|game|total|lo": {
    "against": 1,
    "agree": 6,
@@ -14777,6 +14943,60 @@
    ],
    "tier": "A",
    "units": 0.6897
+  },
+  "ncaaf|401862844|game|total|hi": {
+   "against": 0,
+   "agree": 5,
+   "align": "Aligned",
+   "away": "navy-midshipmen",
+   "close": {
+    "line": 40.5,
+    "price": -105
+   },
+   "clv": 0.0,
+   "clv_line": 2.0,
+   "date": "2026-12-12",
+   "evidence": [
+    "E1",
+    "E1",
+    "E4",
+    "E2",
+    "E8"
+   ],
+   "evidence_against": [],
+   "for": 7,
+   "game": "401862844",
+   "home": "army-black-knights",
+   "id": "ncaaf|401862844|game|total|hi",
+   "line": 38.5,
+   "lines": [
+    "NAVY GAME total, season badge 70% (7-3) +3.54u",
+    "ARMY GAME total, season badge 70% (7-3) +3.63u",
+    "NAVY GAME total, 3 straight O"
+   ],
+   "mkt": "total",
+   "net": 7,
+   "other": null,
+   "pick": "Game Over 38.5",
+   "posted": "2026-12-06T05:05Z",
+   "price": -105,
+   "says": [
+    "NAVY has gone Over in 7 of 10 this season (70%).",
+    "ARMY has gone Over in 7 of 10 this season (70%).",
+    "Matchup: both teams lean Over (Fireworks).",
+    "NAVY has gone Over in 3 straight games.",
+    "Season scoring averages project 56.8, against a total of 38.5."
+   ],
+   "seg": "game",
+   "sel": "hi",
+   "sport": "ncaaf",
+   "start": "2026-12-12T20:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Rider"
+   ],
+   "tier": "A"
   },
   "ncaaf|401869533|1h|ats|home": {
    "against": 0,
