@@ -1,9 +1,19 @@
 {
   "games": {
     "2026020517": {
+      "away": {
+        "id": 8482076,
+        "name": "N. Daws"
+      },
       "home": {
         "id": 8482661,
         "name": "J. Wallstedt"
+      }
+    },
+    "2026020518": {
+      "home": {
+        "id": 8480045,
+        "name": "U. Luukkonen"
       }
     },
     "2026020519": {
@@ -48,6 +58,22 @@
       "home": {
         "id": 8484996,
         "name": "I. Nabokov"
+      }
+    },
+    "2026020525": {
+      "away": {
+        "id": 8480947,
+        "name": "K. Lankinen"
+      }
+    },
+    "2026020526": {
+      "away": {
+        "id": 8477424,
+        "name": "J. Saros"
+      },
+      "home": {
+        "id": 8475831,
+        "name": "P. Grubauer"
       }
     }
   }
