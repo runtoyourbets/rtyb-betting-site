@@ -11,6 +11,17 @@ var R = require('./matchup_render.js');
 var ROOT = path.join(__dirname, '..');
 function readJson(p, fb) { try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch (e) { return fb; } }
 
+// only the public file to hand: its Premium stand-ins ({pv}) are no cards or streaks
+function dropStubs(doc) {
+  if (!doc) return doc;
+  var real = function(x) { return !(x && x.pv); };
+  if (doc.slates) Object.keys(doc.slates).forEach(function(k) { doc.slates[k].cards = (doc.slates[k].cards || []).filter(real); });
+  if (doc.running) doc.running = doc.running.filter(real);
+  if (doc.tonight && doc.tonight.games) doc.tonight.games.forEach(function(g) { g.s = (g.s || []).filter(real); });
+  (doc.records || []).forEach(function(r) { Object.keys(r.list || {}).forEach(function(k) { r.list[k] = r.list[k].filter(real); }); });
+  return doc;
+}
+
 function load(input) {
   var dir = path.join(ROOT, input.slug);
   var ctx = {
@@ -19,8 +30,8 @@ function load(input) {
     off: !!input.off, seasonLabel: input.seasonLabel || '',
     sources: (readJson(path.join(dir, 'odds.json'), {}) || {}).sources || {},
     // Premium lockdown (Dec 11): the whole files (premium/, the private repo's checkout); the public ones hold stand-ins
-    streaks: readJson(path.join(ROOT, 'premium', input.slug, 'streaks.json'), null) || readJson(path.join(dir, 'streaks.json'), null),
-    trends: readJson(path.join(ROOT, 'premium', input.slug, 'trends.json'), null) || readJson(path.join(dir, 'trends.json'), null),
+    streaks: readJson(path.join(ROOT, 'premium', input.slug, 'streaks.json'), null) || dropStubs(readJson(path.join(dir, 'streaks.json'), null)),
+    trends: readJson(path.join(ROOT, 'premium', input.slug, 'trends.json'), null) || dropStubs(readJson(path.join(dir, 'trends.json'), null)),
     previewDays: (readJson(path.join(dir, 'h2h.json'), {}) || {}).previewDays || [],
     odds: {}
   };

@@ -157,3 +157,12 @@ class RenderCtxTest(unittest.TestCase):
         src = open(os.path.join(premium.ROOT, 'scripts', 'render_ctx.js'), encoding='utf-8').read()
         for f in ('streaks.json', 'trends.json'):
             self.assertIn(f"path.join(ROOT, 'premium', input.slug, '{f}')", src)
+
+
+class PublicFallbackTest(unittest.TestCase):
+    """With only the public trends.json (no private checkout), the build sees no stand-ins (Dec 11)."""
+
+    def test_drop_stubs(self):
+        import trends
+        doc = {'slates': {'d': {'cards': [{'id': 'a', 'title': 'T'}, {'pv': 2, 'seg': '1p'}]}}}
+        self.assertEqual(trends.drop_stubs(doc)['slates']['d']['cards'], [{'id': 'a', 'title': 'T'}])

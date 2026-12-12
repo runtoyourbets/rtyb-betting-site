@@ -839,7 +839,16 @@ def read_doc(slug_dir):
     for p in (os.path.join(PREMIUM_DIR, slug, 'trends.json'), os.path.join(slug_dir, 'trends.json')):
         try:
             with open(p, encoding='utf-8') as f:
-                return json.load(f)
+                return drop_stubs(json.load(f))
         except (OSError, ValueError):
             continue
     return {}
+
+
+def drop_stubs(doc):
+    """Only the public file to hand (no private checkout: the grading tests, a local build): its stand-ins
+    are no cards, so they go, and the build works on the free cards alone."""
+    if not isinstance(doc, dict) or not doc.get('slates'):
+        return doc
+    return dict(doc, slates={k: dict(v, cards=[c for c in v.get('cards') or [] if not c.get('pv')])
+                             for k, v in doc['slates'].items()})
