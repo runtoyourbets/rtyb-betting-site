@@ -1,24 +1,25 @@
 ---
 path: "/wnba/best-bets/"
-title: "WNBA Best Bets Today: 1st Quarter & 1st Half Picks | Run To Your Bets"
-description: "Today's WNBA Best Bets from CD: first quarter and first half picks with the price, the trends and the case to bet or fade each side. Free, graded after every game."
-description_offseason: "WNBA Best Bets return on {{season_start}}: CD's first quarter and first half picks with the price, the trends and the case to bet or fade each side."
-intro: "CD's WNBA picks for today's games, with the numbers behind every one."
+title: "WNBA Best Bets Today: 1st Quarter & 1st Half Picks & Predictions | Run To Your Bets"
+description: "WNBA best bets, picks and predictions for today: our Betting Staff breaks down every first quarter and first half angle into a quick summary, the story and our lean."
+description_offseason: "WNBA best bets, picks and predictions return on {{season_start}}: the first quarter and first half angles, the story behind each game and our lean."
+intro: "Our WNBA best bets for today's games: the quick summary, the story and our lean."
 ---
-## WNBA Best Bets from Run To Your Bets
+## WNBA Best Bets, Picks and Predictions
 
-Every WNBA Best Bet is CD's own pick for one game, posted before it starts at the price he took. Each article leads with a first quarter bet, because that's where our numbers are strongest, then any full-game plays.
+The Run To Your Bets Betting Staff runs every WNBA game through our database, our systems and the matchup's story, then simplifies it into one article per game. Each one leads with the first quarter, where our numbers are strongest, then any full-game plays.
 
 ### What's in each article
 
-- **CD's Take:** why he likes the bet, in his words.
-- **The Best Bets:** up to three plays with the line and price, free for everyone.
-- **Bet it or fade it:** the case for and against each team and the total, every line linked to the page its number comes from.
-- **Odds, numbers and trends:** the same data as the matchup page, kept current until the game starts.
+- **Quick Summary:** the spot, the key number, how the game should unfold and our lean, in a few lines.
+- **Our Best Bets:** up to three plays with the line and price, free for everyone.
+- **Beyond the Numbers:** the script and the story behind the game, not just a stat line.
+- **The Numbers Behind Our Lean:** the records, rates and line moves that back it.
+- **Bet it or fade it:** the case for and against each team and the total, every line linked to where its number lives.
 
 ### How the record works
 
-Every bet is graded after the final at the price posted, wins and losses alike. The running record and units are on CD's page. Odds are subject to change, so check your book before you bet.
+Every bet is graded after the final at the price posted, wins and losses alike. Odds are subject to change, so check your book before you bet.
 
 ## More WNBA betting
 
@@ -30,10 +31,14 @@ Every bet is graded after the final at the price posted, wins and losses alike. 
 
 ## FAQ
 
-### When are the WNBA Best Bets posted?
+### When are the WNBA best bets posted?
 
 On game day, usually by the morning, and a day or two ahead for the biggest games. Each one stays on the home page until its game starts.
 
-### Are the Best Bets free?
+### Who makes the picks?
 
-Yes. The picks and CD's Take are free. Premium members also see every line of Bet it or fade it and every trend for the game.
+The Run To Your Bets Betting Staff, led by CD, the founder. Every pick comes from our numbers and our read of the matchup, and CD signs off before it goes up.
+
+### Are the best bets free?
+
+Yes. The picks, the summary and the story are free. Premium members also see every line of Bet it or fade it and every trend for the game.

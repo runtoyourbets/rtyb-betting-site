@@ -1,24 +1,25 @@
 ---
 path: "/mlb/best-bets/"
-title: "MLB Best Bets Today: 1st Inning & First 5 Picks | Run To Your Bets"
-description: "Today's MLB Best Bets from CD: first inning and first five picks with the price, the trends and the case to bet or fade each side. Free, graded after every game."
-description_offseason: "MLB Best Bets return on {{season_start}}: CD's first inning and first five picks with the price, the trends and the case to bet or fade each side."
-intro: "CD's MLB picks for today's games, with the numbers behind every one."
+title: "MLB Best Bets Today: 1st Inning & First 5 Picks & Predictions | Run To Your Bets"
+description: "MLB best bets, picks and predictions for today: our Betting Staff breaks down every first inning and first five angle into a quick summary, the story and our lean."
+description_offseason: "MLB best bets, picks and predictions return on {{season_start}}: the first inning and first five angles, the story behind each game and our lean."
+intro: "Our MLB best bets for today's games: the quick summary, the story and our lean."
 ---
-## MLB Best Bets from Run To Your Bets
+## MLB Best Bets, Picks and Predictions
 
-Every MLB Best Bet is CD's own pick for one game, posted before it starts at the price he took. Each article leads with a first inning bet, because that's where our numbers are strongest, then any full-game plays.
+The Run To Your Bets Betting Staff runs every MLB game through our database, our systems and the matchup's story, then simplifies it into one article per game. Each one leads with the first inning, where our numbers are strongest, then any full-game plays.
 
 ### What's in each article
 
-- **CD's Take:** why he likes the bet, in his words.
-- **The Best Bets:** up to three plays with the line and price, free for everyone.
-- **Bet it or fade it:** the case for and against each team and the total, every line linked to the page its number comes from.
-- **Odds, numbers and trends:** the same data as the matchup page, kept current until the game starts.
+- **Quick Summary:** the spot, the key number, how the game should unfold and our lean, in a few lines.
+- **Our Best Bets:** up to three plays with the line and price, free for everyone.
+- **Beyond the Numbers:** the script and the story behind the game, not just a stat line.
+- **The Numbers Behind Our Lean:** the records, rates and line moves that back it.
+- **Bet it or fade it:** the case for and against each team and the total, every line linked to where its number lives.
 
 ### How the record works
 
-Every bet is graded after the final at the price posted, wins and losses alike. The running record and units are on CD's page. Odds are subject to change, so check your book before you bet.
+Every bet is graded after the final at the price posted, wins and losses alike. Odds are subject to change, so check your book before you bet.
 
 ## More MLB betting
 
@@ -30,10 +31,14 @@ Every bet is graded after the final at the price posted, wins and losses alike. 
 
 ## FAQ
 
-### When are the MLB Best Bets posted?
+### When are the MLB best bets posted?
 
 On game day, usually by the morning, and a day or two ahead for the biggest games. Each one stays on the home page until its game starts.
 
-### Are the Best Bets free?
+### Who makes the picks?
 
-Yes. The picks and CD's Take are free. Premium members also see every line of Bet it or fade it and every trend for the game.
+The Run To Your Bets Betting Staff, led by CD, the founder. Every pick comes from our numbers and our read of the matchup, and CD signs off before it goes up.
+
+### Are the best bets free?
+
+Yes. The picks, the summary and the story are free. Premium members also see every line of Bet it or fade it and every trend for the game.

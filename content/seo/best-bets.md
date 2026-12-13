@@ -1,21 +1,21 @@
 ---
 path: "/best-bets/"
-title: "Best Bets Today: Free First Quarter, Half & Period Picks | Run To Your Bets"
-description: "Today's Best Bets from CD across every sport: first quarter, first half and first period picks with the price, the trends and the case for each side."
-intro: "CD's picks for today's games, with the numbers behind every one."
+title: "Best Bets Today: Expert Picks & Predictions | Run To Your Bets"
+description: "Today's best bets, picks and predictions from the Run To Your Bets Betting Staff: first quarter, half and period angles, the story and our lean."
+intro: "Our best bets for today's games: the quick summary, the story and our lean."
 ---
 ## Run To Your Bets Best Bets
 
-Best Bets are CD's own picks, one article per game, posted before it starts at the price he took. Each one leads with a first-segment bet (first quarter, first half, first period or first inning) and adds full-game plays when the numbers line up.
+The Run To Your Bets Betting Staff has analyzed all the numbers and simplified them for you: one article per game, with a quick summary, our best bets, the story behind the matchup and the numbers behind our lean. Each one leads with a first-segment bet (first quarter, first half, first period or first inning) and adds full-game plays when the numbers line up.
 
 ### What's in each article
 
-- **CD's Take:** why he likes the bet, in his words.
-- **The Best Bets:** up to three plays with the line and price, free for everyone.
-- **Bet it or fade it:** the case for and against each team and the total, every line linked to where its number lives.
-- **Odds, numbers and trends:** the same data as the matchup page.
+- **Quick Summary:** the spot, the key number and our lean in a few lines.
+- **Our Best Bets:** up to three plays with the line and price, free for everyone.
+- **Beyond the Numbers:** the script and the story, our own read of the game.
+- **The Numbers Behind Our Lean** and **Bet it or fade it:** the records, rates and line moves, each linked to where it lives on the site.
 
-Every bet is graded after the final at the posted price, and the running record is on CD's page. Odds are subject to change.
+Every bet is graded after the final at the posted price. Odds are subject to change.
 
 ### Best Bets by sport
 
@@ -23,9 +23,9 @@ Every bet is graded after the final at the posted price, and the running record 
 
 ## FAQ
 
-### Who writes the Best Bets?
+### Who makes the Best Bets?
 
-CD, the founder of Run To Your Bets, picks every bet and writes the Take. The Run To Your Bets Betting Desk drafts the angle with AI from our own database, and CD checks it before anything is published.
+The Run To Your Bets Betting Staff, led by CD, the founder. We build each one from our database, our systems and the matchup's story; some sections are drafted with AI from our numbers and edited by our staff, and CD signs off before anything goes up.
 
 ### Are the Best Bets free?
 

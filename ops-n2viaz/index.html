@@ -514,13 +514,13 @@
         <div class="card">
           <div class="bb-top"><h2>Best Bets</h2><span class="bb-cap" id="bbCap"></span>
             <span class="bb-acts"><button class="save" type="button" id="bbReload">Reload</button><button class="publish" type="button" id="bbNew">+ Write one for any game</button></span></div>
-          <p class="sub" style="margin-bottom:0">One article per game: your Take and bets, the Betting Desk&rsquo;s angle, the numbers pulled from the site. Every morning the drafter ranks the next days&rsquo; games (trends, Line Check moves, bowls) and drafts the best ones up to the daily cap. Nothing goes live until you Publish.</p>
+          <p class="sub" style="margin-bottom:0">One article per game from the Run To Your Bets Betting Staff, by CD: the Quick Summary, our bets, Beyond the Numbers (the story) and the numbers behind our lean. Every morning the drafter ranks the next days&rsquo; games (trends, Line Check moves, bowls) and drafts the best ones up to the daily cap. Nothing goes live until you Publish.</p>
           <div class="seg-tabs" id="bbFilter"><button type="button" data-f="today" aria-pressed="true">Today</button><button type="button" data-f="tomorrow" aria-pressed="false">Tomorrow</button><button type="button" data-f="week" aria-pressed="false">Next 7 days</button><button type="button" data-f="sched" aria-pressed="false">Scheduled</button><button type="button" data-f="live" aria-pressed="false">Live</button><button type="button" data-f="past" aria-pressed="false">Graded</button></div>
           <p class="status" id="bbStatus"></p>
           <table class="bb-q"><thead><tr><th>Sport</th><th>Game</th><th>Kickoff ET</th><th>Status</th><th>Why it&rsquo;s suggested</th><th></th></tr></thead><tbody id="bbBody"><tr><td colspan="6" class="empty">Loading&hellip;</td></tr></tbody></table>
         </div>
         <div class="bb-help">
-          <div class="card"><b>How the queue fills.</b> Each morning from the draft time the drafter writes the headline, summary and The Angle for the top games, up to the daily cap per day (bowls 2 days out). Write one for any other game from + Write one.</div>
+          <div class="card"><b>How the queue fills.</b> Each morning from the draft time the Betting Staff drafter writes the headline, Quick Summary, Beyond the Numbers and the numbers for the top games, up to the daily cap per day (bowls 2 days out). Write one for any other game from + Write one.</div>
           <div class="card"><b>Home and sport pages.</b> Pinned first, then soonest kickoff, 3 at a time. Each one leaves Home at its kickoff and stays on the hubs and its own page, graded after the final at the price you posted.</div>
           <div class="card" id="bbSettings"><b>Settings</b></div>
         </div>
@@ -3504,7 +3504,7 @@
       if (a.start && new Date(a.start) <= now) return ['Live · started', 's-live'];
       return [a.show === 'none' ? 'Live · not on Home' : 'Live · on Home until ' + (a.show && a.show !== 'kickoff' ? whenET(a.show) : 'kickoff'), 's-live'];
     }
-    if (!(a.take || '').trim()) return ['Needs CD’s Take', 's-take'];
+    if (!(a.take || '').trim()) return ['Needs Beyond the Numbers', 's-take'];
     return [(a.drafted ? 'Drafted' : 'Draft') + ((r.g && r.g.bowl) ? ' · bowl' : ''), 's-draft'];
   }
   function dateOf(r) { return (r.a && r.a.date) || (r.g && r.g.date) || ''; }
@@ -3535,7 +3535,7 @@
       var name = g ? g.away.name + ' @ ' + g.home.name : (a.headline || a.id).split(' Best Bets')[0].replace(' vs ', ' @ ');
       var st = stateOf(r, now);
       var key = a ? a.id : g.aid;
-      var acts = a ? '<button class="bb-link" data-open="' + esc(key) + '">' + (st[1] === 's-take' ? 'Write Take' : 'Edit') + '</button>' +
+      var acts = a ? '<button class="bb-link" data-open="' + esc(key) + '">' + (st[1] === 's-take' ? 'Write it' : 'Edit') + '</button>' +
         (a.status === 'live' ? ' <a class="bb-link" target="_blank" href="../' + esc(pageOf(a)) + '">View</a>' : '')
         : '<button class="bb-link" data-write="' + esc(g.aid) + '">Write one</button> <button class="bb-link" data-ai="' + esc(g.aid) + '">Draft with AI</button>';
       return '<tr><td><span class="bb-sp">' + esc(lab) + '</span></td><td><b>' + esc(name) + '</b></td><td>' + esc(whenET(startOf(r))) + '</td>' +
@@ -3552,7 +3552,7 @@
     var s = D.settings || {};
     $('bbSettings').innerHTML = '<b>Settings</b>' +
       '<label class="bb-tg">Daily cap <input type="number" id="bbCapIn" min="1" max="12" value="' + esc(s.cap || 6) + '" style="width:64px"></label>' +
-      '<label class="bb-tg"><input type="checkbox" id="bbTakeIn"' + (s.take_required !== false ? ' checked' : '') + '> CD’s Take required to publish</label>' +
+      '<label class="bb-tg"><input type="checkbox" id="bbTakeIn"' + (s.take_required !== false ? ' checked' : '') + '> Beyond the Numbers required to publish</label>' +
       '<label class="bb-tg">Draft days ahead <input type="number" id="bbDaysIn" min="0" max="7" value="' + esc(s.draft_days == null ? 2 : s.draft_days) + '" style="width:64px"></label>' +
       '<label class="bb-tg">Draft from (ET) <input type="text" id="bbTimeIn" value="' + esc(s.draft_time || '08:00') + '" style="width:80px"></label>' +
       '<button class="save" type="button" id="bbSetSave">Save settings</button><p class="status" id="bbSetStatus"></p>';
@@ -3563,8 +3563,8 @@
     var sp = (D.sports || {})[g.sport] || {}, segs = (sp.segs || []).filter(function(s) { return s.key !== 'game'; }).map(function(s) { return s.label; }).slice(0, 2);
     var d = new Date(g.date + 'T12:00:00Z'), mon = d.toLocaleString('en-US', { month: 'short', timeZone: 'UTC' });
     return { id: g.aid, sport: g.sport, game: g.id, date: g.date, away: g.away.slug, home: g.home.slug, start: g.start, status: 'draft',
-      headline: g.away.name + ' vs ' + g.home.name + ' Best Bets: ' + (g.sport === 'ncaabase' ? 'Run Line & Total' : segs.join(' & ')) + ' Picks (' + mon + ' ' + d.getUTCDate() + ')',
-      dek: '', take: '', angle: '', bets: [], bf_off: [], image: null, go_live: null, show: 'kickoff', pin: false, team_pages: true, published: null };
+      headline: g.away.name + ' vs ' + g.home.name + ' Best Bets, Picks & Predictions: ' + (g.sport === 'ncaabase' ? 'Run Line & Total' : segs.join(' & ')) + ' (' + mon + ' ' + d.getUTCDate() + ')',
+      dek: '', summary: [], take: '', angle: '', bets: [], bf_off: [], image: null, go_live: null, show: 'kickoff', pin: false, team_pages: true, published: null };
   }
   function gameOf(a) { return (D.games || []).filter(function(g) { return g.aid === a.id; })[0] || null; }
 
@@ -3622,7 +3622,7 @@
   function checks() {
     var take = (D.settings || {}).take_required !== false;
     return [['Headline', !!(ED.headline || '').trim()], ['At least 1 bet', (ED.bets || []).length > 0],
-      ['CD’s Take' + (take ? '' : ' (optional)'), !take || !!(ED.take || '').trim()], ['Image (or the auto card)', true]];
+      ['Beyond the Numbers' + (take ? '' : ' (optional)'), !take || !!(ED.take || '').trim()], ['Image (or the auto card)', true]];
   }
   function drawEditor(bfGames) {
     var g = gameOf(ED), sp = (D.sports || {})[ED.sport] || {};
@@ -3640,10 +3640,11 @@
       '<div class="bb-drop" id="bbDrop">Drop your photo here or <b>tap to choose</b><br><span class="note">JPG or PNG (HEIC on iPhone Safari), 1600+ px wide, landscape. Cut to 1200x630 and saved as WebP 400 / 800 / 1200, about 60-150 KB each.</span><input type="file" id="bbFile" accept="image/*" hidden></div>' +
       '<div id="bbCropWrap"></div>' +
       '<div class="bb-f" style="margin-top:10px"><label>Alt text</label><input type="text" id="bbAlt" value="' + esc((ED.image && ED.image.alt) || (g ? g.away.name + ' vs ' + g.home.name + ' Best Bets' : '')) + '"></div></div>' +
-      '<div class="card bb-take-card"><h2>CD’s Take</h2><textarea id="bbTake" rows="7" placeholder="Write your take…">' + esc(ED.take) + '</textarea><span class="note" id="bbWords"></span></div>' +
-      '<div class="card"><h2>The Best Bets</h2><p class="note">Up to 3, free on the page; first-segment markets first. Line and price fill in with the best price now; graded after the final at what you post. The page adds “Odds are subject to change.”</p><div id="bbBets">' + betRows(g) + '</div></div>' +
+      '<div class="card"><h2>Quick Summary</h2><p class="note">One line each (3 is right). The page adds “Our lean” from your first bet.</p><textarea id="bbSum" rows="4">' + esc((ED.summary || []).join('\n')) + '</textarea></div>' +
+      '<div class="card bb-take-card"><h2>Beyond the Numbers</h2><p class="note">The story: the script, the spot, our own read. The Betting Staff drafts it; make it yours.</p><textarea id="bbTake" rows="8" placeholder="The story behind this game…">' + esc(ED.take) + '</textarea><span class="note" id="bbWords"></span></div>' +
+      '<div class="card"><h2>Our Best Bets</h2><p class="note">Up to 3, free on the page; first-segment markets first. Line and price fill in with the best price now; graded after the final at what you post. The page adds “Odds are subject to change.”</p><div id="bbBets">' + betRows(g) + '</div></div>' +
       '<div class="card"><h2>Bet it or fade it</h2><p class="note">Built from our numbers every refresh; uncheck a line to leave it off this article. The first 2 per box are free.</p>' + bfHtml(bfGames) + '</div>' +
-      '<div class="card"><div class="bb-top"><h2>The Angle</h2><span class="bb-acts"><button class="save" type="button" id="bbRedraft">' + (ED.drafted ? 'Redraft with AI' : 'Draft with AI') + '</button></span></div><p class="note">The Betting Desk’s part: written from the numbers, edit freely.</p><textarea id="bbAngle" rows="10">' + esc(ED.angle) + '</textarea></div>' +
+      '<div class="card"><div class="bb-top"><h2>The Numbers Behind Our Lean</h2><span class="bb-acts"><button class="save" type="button" id="bbRedraft">' + (ED.drafted ? 'Redraft with AI' : 'Draft with AI') + '</button></span></div><p class="note">The Betting Staff’s draft from our numbers; Redraft rewrites the summary, the dek and this (your bets and Beyond the Numbers stay).</p><textarea id="bbAngle" rows="10">' + esc(ED.angle) + '</textarea></div>' +
       '</div><div class="bb-pub"><div class="card"><h2>Publish</h2>' +
       checks().map(function(c) { return '<div class="bb-chk"><span class="' + (c[1] ? 'ok' : 'no') + '">' + (c[1] ? '✓' : '✗') + '</span>' + esc(c[0]) + '</div>'; }).join('') +
       '<div class="seg-tabs" id="bbWhen"><button type="button" data-w="now" aria-pressed="' + !sched + '">Publish now</button><button type="button" data-w="sched" aria-pressed="' + sched + '">Schedule</button></div>' +
@@ -3674,7 +3675,7 @@
   function words() { var t = ($('bbTake') || {}).value || ''; var n = t.trim() ? t.trim().split(/\s+/).length : 0; if ($('bbWords')) $('bbWords').textContent = n + ' words' + ((D.settings || {}).take_required !== false ? ' · required to publish' : ''); }
 
   function collect() {   // the form into ED
-    ED.headline = $('bbHead').value.trim(); ED.dek = $('bbDek').value.trim(); ED.take = $('bbTake').value; ED.angle = $('bbAngle').value;
+    ED.headline = $('bbHead').value.trim(); ED.dek = $('bbDek').value.trim(); ED.summary = $('bbSum').value.split('\n').map(function(x) { return x.trim(); }).filter(Boolean).slice(0, 4); ED.take = $('bbTake').value; ED.angle = $('bbAngle').value;
     if (ED.image) ED.image.alt = $('bbAlt').value.trim();
     ED.pin = $('bbPin').checked; ED.team_pages = $('bbTeams').checked;
     var sm = $('bbShow').value;
@@ -3801,7 +3802,7 @@
       var g3 = gameOf(ED) || { sport: ED.sport, id: ED.game, date: ED.date };
       save(ED.status === 'live' ? 'live' : 'draft', null, 'Saved.').then(function() {
         return call('/bestbets/draft', { sport: ED.sport, game: String(ED.game), date: ED.date });
-      }).then(function() { status($('bbEdStatus'), 'The Betting Desk is writing the summary and The Angle: back in 1-2 minutes. Your Take and bets are kept. Reload the queue, then open this game again.', 'ok'); })
+      }).then(function() { status($('bbEdStatus'), 'The Betting Staff is rewriting the summary and the numbers: back in 1-2 minutes. Your bets and Beyond the Numbers are kept. Reload the queue, then open this game again.', 'ok'); })
         .catch(function(x) { status($('bbEdStatus'), 'Failed: ' + x.message, 'err'); });
       return;
     }

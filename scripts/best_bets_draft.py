@@ -1,10 +1,12 @@
 """
 Best Bets drafts (Chris, Dec 13; scripts/best_bets.py): the Betting Desk's
 part of each article, written by Claude from the game's numbers and nothing
-else: the summary under the headline (dek) and The Angle. The headline is
-made here (no model): "{Away} vs {Home} Best Bets: {first segments} Picks
-({Mon D})". CD writes the Take and picks the bets in the admin's Best Bets
-tab; nothing publishes without him.
+else, in the Run To Your Bets Betting Staff's voice (Chris, Dec 13 evening:
+content first, the story and the script, not just data): the dek, the Quick
+Summary lines, Beyond the Numbers (the story) and The Numbers Behind Our Lean.
+The headline is made here (no model): "{Away} vs {Home} Best Bets, Picks &
+Predictions: {first segments} ({Mon D})". The bets are picked in the admin's
+Best Bets tab, and nothing publishes until CD signs off.
 
 Scheduled (the refresh, every 10 minutes, from settings draft_time ET): for
 today and the next draft_days days, the best games by the queue's score
@@ -31,14 +33,18 @@ MODEL = 'claude-opus-5-5'
 DRAFTS_PER_RUN = 2
 GUIDE = os.path.join(bb.ROOT, 'content', 'best_bets_writing_guide.md')
 
-SYSTEM = """You are the Run To Your Bets Betting Desk. You write the data part of a Best Bets
-article for one game: a one-sentence summary (the dek) and The Angle. CD, the founder,
-writes his own Take and picks the bets; you never pick a side or recommend a bet.
+SYSTEM = """You are the Run To Your Bets Betting Staff. You write a Best Bets article for one game:
+the story of the matchup and the numbers behind it, simplified for bettors. The staff picks the bets
+in the admin after you write; you never name a bet or a side to play.
 
 {guide}
 
-Answer with JSON only: {{"dek": "...", "angle": "..."}}. The angle is Markdown: 3 to 5 short
-paragraphs, optionally with one or two "### " subheads. Use only numbers from the packet."""
+Answer with JSON only:
+{{"dek": "one sentence, 140-160 characters, for under the headline and Google's description",
+  "summary": ["3 short lines: the spot, the key number, how the game should unfold"],
+  "beyond": "Beyond the Numbers, Markdown: 3 to 4 short paragraphs on the script and the story",
+  "angle": "The Numbers Behind Our Lean, Markdown: 3 to 5 short paragraphs, one or two ### subheads"}}
+Use only facts and numbers from the packet."""
 
 
 def seg_phrase(sp):
@@ -51,7 +57,7 @@ def seg_phrase(sp):
 
 def headline(sp, g, day):
     d = datetime.fromisoformat(day)
-    return f"{bb.nick(sp, g['away'])} vs {bb.nick(sp, g['home'])} Best Bets: {seg_phrase(sp)} Picks ({d.strftime('%b')} {d.day})"
+    return f"{bb.nick(sp, g['away'])} vs {bb.nick(sp, g['home'])} Best Bets, Picks & Predictions: {seg_phrase(sp)} ({d.strftime('%b')} {d.day})"
 
 
 def packet(sp, day, g):
@@ -84,7 +90,7 @@ def write(sp, day, g, pk):
     resp = client.beta.messages.create(
         model=MODEL, max_tokens=8000, betas=['server-side-fallback-2026-07-01'], fallbacks='default',
         output_config={'effort': 'medium'}, system=SYSTEM.format(guide=guide),
-        messages=[{'role': 'user', 'content': 'Write the dek and The Angle for this game.\n\n<packet>\n' + json.dumps(pk, indent=1, ensure_ascii=False) + '\n</packet>'}])
+        messages=[{'role': 'user', 'content': 'Write the staff sections of the Best Bets article for this game.\n\n<packet>\n' + json.dumps(pk, indent=1, ensure_ascii=False) + '\n</packet>'}])
     if resp.stop_reason == 'refusal':
         raise RuntimeError('the model declined')
     text = ''.join(b.text for b in resp.content if b.type == 'text').strip()
@@ -92,14 +98,18 @@ def write(sp, day, g, pk):
     if not m:
         raise RuntimeError('no JSON in the answer')
     out = json.loads(m.group(0))
-    return hyphens.plain(str(out.get('dek') or '')).strip(), hyphens.plain(str(out.get('angle') or '')).strip(), resp.model
+    clean = lambda x: hyphens.plain(str(x or '')).strip()
+    return {'dek': clean(out.get('dek')), 'summary': [clean(x) for x in (out.get('summary') or [])][:4],
+            'take': clean(out.get('beyond')), 'angle': clean(out.get('angle'))}, resp.model
 
 
-def article_for(sp, day, g, dek='', angle='', model=None):
+def article_for(sp, day, g, parts=None, model=None):
     now = datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+    parts = parts or {}
     return {'id': bb.article_id(sp, day, g['away'], g['home']), 'sport': sp.key, 'game': str(g['id']), 'date': day,
             'away': g['away'], 'home': g['home'], 'start': g.get('start'), 'status': 'draft',
-            'headline': headline(sp, g, day), 'dek': dek, 'take': '', 'angle': angle, 'bets': [], 'bf_off': [],
+            'headline': headline(sp, g, day), 'dek': parts.get('dek', ''), 'summary': parts.get('summary', []),
+            'take': parts.get('take', ''), 'angle': parts.get('angle', ''), 'bets': [], 'bf_off': [],
             'image': None, 'go_live': None, 'show': 'kickoff', 'pin': False, 'team_pages': True,
             'published': None, 'updated': now, 'drafted': {'model': model, 'at': now} if model else None}
 
@@ -121,10 +131,11 @@ def draft_game(key, gid, force=False):
     if '--dry-run' in sys.argv:
         print(json.dumps(pk, indent=1, ensure_ascii=False))
         return
-    dek, angle, model = write(sp, day, g, pk)
-    a = article_for(sp, day, g, dek, angle, model)
-    if cur:   # keep CD's work: only the Desk's parts are replaced
-        a = dict(cur, dek=dek, angle=angle, drafted=a['drafted'], updated=a['updated'])
+    parts, model = write(sp, day, g, pk)
+    a = article_for(sp, day, g, parts, model)
+    if cur:   # keep the edits: the bets, the image and a Beyond the Numbers already written stay
+        a = dict(cur, dek=parts['dek'], summary=parts['summary'], angle=parts['angle'], drafted=a['drafted'], updated=a['updated'],
+                 take=cur.get('take') if (cur.get('take') or '').strip() else parts['take'])
     bb.write_json(path_of(aid), a, pretty=True)
     print(f'drafted {aid}')
 
@@ -152,11 +163,11 @@ def scheduled(now=None):
         sp = bb.sport_of(c['sport'])
         day, g = bb.find_game(sp, c['id'])
         try:
-            dek, angle, model = write(sp, day, g, packet(sp, day, g))
+            parts, model = write(sp, day, g, packet(sp, day, g))
         except Exception as e:   # one failed draft never stops the refresh; the next run retries
             print(f"{c['aid']} failed: {e}")
             continue
-        bb.write_json(path_of(c['aid']), article_for(sp, day, g, dek, angle, model), pretty=True)
+        bb.write_json(path_of(c['aid']), article_for(sp, day, g, parts, model), pretty=True)
         have.setdefault(c['date'], set()).add(c['aid'])
         done += 1
         print(f"drafted {c['aid']}")

@@ -561,6 +561,7 @@ function bbClean(a) {
   if (!["draft", "live", "down"].includes(a.status)) return "status must be draft, live or down";
   const str = (k, max) => (typeof (a[k] ?? "") === "string" && String(a[k] ?? "").length <= max);
   if (!str("headline", 200) || !str("dek", 400) || !str("take", 8000) || !str("angle", 12000)) return "text too long";
+  if (!Array.isArray(a.summary || []) || (a.summary || []).length > 4 || (a.summary || []).some((x) => typeof x !== "string" || x.length > 300)) return "Quick Summary: up to 4 lines";
   if (!Array.isArray(a.bets || []) || (a.bets || []).length > 3) return "up to 3 bets";
   for (const b of a.bets || []) {
     if (!b || typeof b.seg !== "string" || !/^[a-z0-9]{1,6}$/.test(b.seg)) return "a bet needs a segment";
@@ -584,7 +585,7 @@ async function bbSave(env, body) {
     const st = await getFile(env, BB_SETTINGS);
     let take = true;
     try { if (st.ok) take = JSON.parse(st.text).take_required !== false; } catch { /* default */ }
-    if (take && !String(a.take || "").trim()) return { ok: false, status: 400, detail: "CD's Take is required to publish" };
+    if (take && !String(a.take || "").trim()) return { ok: false, status: 400, detail: "Beyond the Numbers is required to publish" };
   }
   const now = new Date().toISOString().slice(0, 19) + "Z";
   a.updated = now;

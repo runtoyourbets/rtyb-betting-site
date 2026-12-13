@@ -1,12 +1,14 @@
 """
-Best Bets (Chris, Dec 13): one article per game, CD's picks with the numbers
-behind them. Replaces Preview.
+Best Bets (Chris, Dec 13): one article per game, the Run To Your Bets Betting
+Staff's best bets with the story and the numbers behind them; CD is the
+author (Chris, Dec 13 evening: content first, less CD). Replaces Preview.
 
 Storage: content/best-bets/{id}.json, one file per article, written by the
 admin's Best Bets tab (Worker /bestbets/save) or the drafter
 (scripts/best_bets_draft.py). id = {sport}-{date}-{away mu}-vs-{home mu}.
   {id, sport, game, date, away, home, start, status: draft | live | down,
-   headline, dek, take, angle (Markdown), bets: [{seg, mk, side, line, price, u}],
+   headline, dek, summary [quick-summary lines], take (Beyond the Numbers: the
+   story, Markdown), angle (The Numbers Behind Our Lean, Markdown), bets: [{seg, mk, side, line, price, u}],
    bf_off: [item ids left out of Bet it or fade it], image: {v, focus, alt} | null,
    go_live: ISO | null, show: kickoff | none | ISO (on Home until), pin, team_pages,
    published, updated, drafted: {model, at}}
@@ -50,6 +52,7 @@ IMG_DIR = 'assets/best-bets'
 HUB = 'best-bets/'
 AUTHOR_DIR = 'best-bets/cd/'
 AUTHOR = 'CD from RTYB'
+STAFF = 'Run To Your Bets Betting Staff'
 FREE = 2                 # Bet it or fade it: lines per box everyone sees
 BOX_MAX = 5              # lines per box in all
 RATE_MIN = 10            # a rate counts with 10+ games
@@ -540,7 +543,7 @@ def card_html(a, root, now_utc, result=False, compact=False):
     sp = sport_of(a['sport'])
     title = f"{nick(sp, a['away'])} vs {nick(sp, a['home'])} Best Bets"
     lb = lead_bet(a)
-    lead = f'<span class="bb-c-lead">Lead bet: <b>{esc(bet_label(sp, with_team(a, lb)))}</b>{(" " + esc(price_txt(lb.get("price")))) if lb.get("price") is not None else ""}</span>' if lb else ''
+    lead = f'<span class="bb-c-lead">Our lean: <b>{esc(bet_label(sp, with_team(a, lb)))}</b>{(" " + esc(price_txt(lb.get("price")))) if lb.get("price") is not None else ""}</span>' if lb else ''
     res = ''
     if result:
         g = graded(a)
@@ -554,7 +557,7 @@ def card_html(a, root, now_utc, result=False, compact=False):
     pic = '' if compact else img_html(a, root, cls='bb-c-img', sizes='(max-width: 760px) 100vw, 400px')
     return (f'<a class="bb-card st-card{" bb-compact" if compact else ""}" href="{root}{page_dir(a)}" data-sp="{esc(a["sport"])}">{pic}'
             f'<span class="bb-c-body"><span class="bb-c-meta">{esc(sports.BY_KEY[a["sport"]]["label"])} &middot; {esc(when_txt(a.get("start")))}</span>'
-            f'<span class="bb-c-title">{esc(title)}</span>{lead}{res}<span class="bb-c-by">By {AUTHOR}</span></span></a>')
+            f'<span class="bb-c-title">{esc(title)}</span>{lead}{res}<span class="bb-c-by">{STAFF}</span></span></a>')
 
 
 def pills(keys, root, current=None, hub=True):
@@ -637,17 +640,28 @@ def bets_block(a, root, now_utc):
                     f'<span class="bb-b-what">{esc(seg)} &middot; {esc(MK_WORD.get(b.get("mk"), "") if b.get("mk") != "ats" else spread_word(sp))} &middot; <span data-units>{num(b.get("u") or 1)}u</span></span>{res}</li>')
     if not rows:
         return ''
-    return (f'<section class="bb-sec bb-bets"><div class="bb-h-row"><h2>The Best Bets</h2><span class="bb-free">Free</span></div>'
+    return (f'<section class="bb-sec bb-bets"><div class="bb-h-row"><h2>Our Best Bets</h2><span class="bb-free">Free</span></div>'
             f'<ol class="bb-bl">{"".join(rows)}</ol><p class="bb-note">Odds are subject to change.</p></section>')
 
 
+def summary_block(a):
+    """Quick Summary: the staff's lines on the matchup, then our lean (from the first bet)."""
+    sp = sport_of(a['sport'])
+    lines = [x.strip() for x in (a.get('summary') or []) if str(x).strip()]
+    lb = lead_bet(a)
+    if lb:
+        lines.append(f"Our lean: {bet_label(sp, with_team(a, lb))}" + (f" ({price_txt(lb.get('price'))})" if lb.get('price') is not None else ''))
+    if not lines:
+        return ''
+    return ('<section class="bb-take bb-sum"><div class="bb-take-h"><span class="bb-take-name">Quick Summary</span></div>'
+            '<ul class="bb-sum-ul">' + ''.join(f'<li>{esc(x)}</li>' for x in lines) + '</ul></section>')
+
+
 def take_block(a):
+    """Beyond the Numbers: the script, the story, our own read (was CD's Take)."""
     if not (a.get('take') or '').strip():
         return ''
-    sp = sport_of(a['sport'])
-    lb = lead_bet(a)
-    chip = f'<span class="bb-take-chip">{esc(bet_label(sp, with_team(a, lb)))} &middot; <span data-units>{num(lb.get("u") or 1)} unit{"s" if (lb.get("u") or 1) != 1 else ""}</span></span>' if lb else ''
-    return f'<section class="bb-take"><div class="bb-take-h"><span class="bb-take-name">CD&rsquo;s Take</span>{chip}</div><div class="bb-take-body">{daily.to_html(a["take"])}</div></section>'
+    return (f'<section class="bb-sec pv-body bb-beyond"><h2>Beyond the Numbers</h2>{daily.to_html(a["take"])}</section>')
 
 
 def byline(a, root):
@@ -657,9 +671,7 @@ def byline(a, root):
     if upd and pub and (upd - pub).total_seconds() > 600:
         stamp += f' &middot; Updated {upd.astimezone(ET).strftime("%-I:%M %p ET")}'
     return (f'<div class="bb-by"><a class="bb-by-cd" href="{root}{AUTHOR_DIR}"><span class="bb-av" aria-hidden="true">CD</span>'
-            f'<span><span class="bb-by-name">By {AUTHOR}</span><span class="bb-by-sub">The pick and the take</span></span></a>'
-            f'<span class="bb-by-desk"><span class="bb-av bb-av-desk" aria-hidden="true">RTYB</span>'
-            f'<span><span class="bb-by-name">Numbers by the Run To Your Bets Betting Desk</span><span class="bb-by-sub">Odds, records, trends and the angle</span></span></span>'
+            f'<span><span class="bb-by-name">By CD</span><span class="bb-by-sub">With the {STAFF}</span></span></a>'
             f'<span class="bb-by-when">{stamp}</span></div>')
 
 
@@ -693,10 +705,11 @@ def article_html(a, root, now_utc, arts):
     body = (f'<p class="pv-label">{esc(lab)} &middot; Best Bets{wk}</p><h1 class="pv-h1">{esc(a.get("headline") or "")}</h1>'
             + (f'<p class="pv-dek">{esc(a["dek"])}</p>' if a.get('dek') else '') + byline(a, root)
             + img_html(a, root, eager=True)
-            + '<p class="bb-how">How this was made: the Betting Desk sections are drafted with AI from our database and checked by CD before publishing. CD&rsquo;s Take and the Best Bets are his own.</p>'
-            + take_block(a) + bets_block(a, root, now_utc) + bf_html(a['sport'], a.get('game'), root, set(a.get('bf_off') or []))
+            + summary_block(a) + bets_block(a, root, now_utc) + take_block(a)
+            + (f'<section class="bb-sec pv-body bb-angle"><h2>The Numbers Behind Our Lean</h2>{daily.to_html(a["angle"])}</section>' if (a.get('angle') or '').strip() else '')
+            + bf_html(a['sport'], a.get('game'), root, set(a.get('bf_off') or []))
             + odds_snapshot(a, root) + trends_block(a, root)
-            + (f'<section class="bb-sec pv-body bb-angle"><h2>The angle</h2>{daily.to_html(a["angle"])}</section>' if (a.get('angle') or '').strip() else '')
+            + f'<p class="bb-how">How we build Best Bets: the {STAFF} runs every game through our database, our systems and the matchup&rsquo;s story, and CD signs off before it goes up. Some sections are drafted with AI from our numbers and edited by our staff.</p>'
             + links_block(a, root) + daily.FOOT)
     rec = record(arts, now_utc)
     more = [x for x in arts if x is not a and x['sport'] == a['sport'] and is_live(x, now_utc)][:3]
@@ -711,14 +724,14 @@ def article_html(a, root, now_utc, arts):
     side = (f'<section class="pv-side-card bb-game"><p class="bb-k">{when}</p><div class="bb-game-teams">'
             f'{sp.badge(a["away"], 30, root)}<span>{esc(sp.code(a["away"]))}</span><span class="bb-at">@</span><span>{esc(sp.code(a["home"]))}</span>{sp.badge(a["home"], 30, root)}</div>'
             + (f'<a class="bb-go" href="{root}{mu.lstrip("/")}">Full matchup page &rarr;</a>' if mu else '') + '</section>'
-            f'<section class="pv-side-card"><h2 class="pv-side-h">{AUTHOR}</h2><p class="bb-rec">{rec_txt(rec)} {units_html(rec["u"])}</p>'
-            f'<p class="bb-note">Every Best Bet graded at its posted price.</p><a class="bb-go" href="{root}{AUTHOR_DIR}">CD&rsquo;s page &rarr;</a></section>'
+            f'<section class="pv-side-card"><h2 class="pv-side-h">Best Bets record</h2><p class="bb-rec">{rec_txt(rec)} {units_html(rec["u"])}</p>'
+            f'<p class="bb-note">Every Best Bet graded at its posted price.</p><a class="bb-go" href="{root}{HUB}">All Best Bets &rarr;</a></section>'
             + ((f'<section class="pv-side-card"><h2 class="pv-side-h">More {esc(lab)} Best Bets</h2>' + ''.join(
                 f'<a class="bb-side-link" href="{root}{page_dir(x)}">{esc(nick(sport_of(x["sport"]), x["away"]))} vs {esc(nick(sport_of(x["sport"]), x["home"]))}</a>' for x in more) + '</section>') if more else '')
             + '<section class="pv-side-card pv-tab"><h2 class="pv-side-h">The Running Tab</h2><p>Free picks and the day&rsquo;s best numbers in your inbox.</p><!--signup:tab--></section>')
     ld = json.dumps({'@context': 'https://schema.org', '@type': 'NewsArticle', 'headline': (a.get('headline') or '')[:110],
                      'datePublished': a.get('published'), 'dateModified': a.get('updated') or a.get('published'),
-                     'author': {'@type': 'Person', 'name': AUTHOR, 'url': seo_url() + AUTHOR_DIR},
+                     'author': [{'@type': 'Person', 'name': 'CD', 'url': seo_url() + AUTHOR_DIR}, {'@type': 'Organization', 'name': STAFF}],
                      'publisher': {'@type': 'Organization', 'name': 'Run To Your Bets'},
                      'image': [seo_url() + f"{IMG_DIR}/{a['id']}/1200.jpg"] if (a.get('image') or {}).get('v') else [],
                      'mainEntityOfPage': seo_url() + page_dir(a)}, ensure_ascii=False).replace('</', '<\\/')
@@ -746,15 +759,16 @@ def hub_html(arts, root, now_utc, key=None):
             keys.append(a['sport'])
     keys = [sp['key'] for sp in sports.SPORTS if sp['key'] in keys]
     head = (picks_tabs(root, key) + f'<h1 class="pv-h1 bb-hub-h1">{esc(lab + " " if lab else "")}Best Bets Today</h1>'
-            f'<p class="pv-dek">CD&rsquo;s picks for {"today&rsquo;s " + esc(lab) if lab else "today&rsquo;s"} games, with the numbers behind them. Free, and graded after every game.</p>'
+            f'<p class="pv-dek">The {STAFF} analyzed all the numbers and simplified {"today&rsquo;s " + esc(lab) + " slate" if lab else "today&rsquo;s slate"} into a quick summary: our best bets, the story behind each one and our lean. Free, and graded after every game.</p>'
             + ('' if key else pills(keys, root)))
     if upcoming:
         top = upcoming[0]
         feat = (f'<a class="bb-feat st-card" href="{root}{page_dir(top)}">{img_html(top, root, cls="bb-feat-img", eager=True)}'
                 f'<span class="bb-feat-body"><span class="pv-label">Newest &middot; {esc(sports.BY_KEY[top["sport"]]["label"])} &middot; {esc(when_txt(top.get("start")))}</span>'
                 f'<span class="bb-feat-title">{esc(top.get("headline") or "")}</span>'
-                + (f'<span class="bb-c-lead">Lead bet: <b>{esc(bet_label(sport_of(top["sport"]), with_team(top, lead_bet(top))))}</b></span>' if lead_bet(top) else '')
-                + f'<span class="bb-c-by">By {AUTHOR}</span><span class="btn-gold bb-btn">Read the Best Bets</span></span></a>')
+                + (f'<span class="bb-c-lead">Our lean: <b>{esc(bet_label(sport_of(top["sport"]), with_team(top, lead_bet(top))))}</b></span>' if lead_bet(top) else '')
+                + (f'<span class="bb-c-dek">{esc(top.get("dek"))}</span>' if top.get('dek') else '')
+                + f'<span class="bb-c-by">By CD &middot; {STAFF}</span><span class="btn-gold bb-btn">Read the Best Bets</span></span></a>')
         rest = ''.join(card_html(a, root, now_utc) for a in upcoming[1:])
         today = feat + (f'<h2 class="bb-h2">Today &middot; {len(upcoming) - 1} more</h2><div class="bb-grid">{rest}</div>' if rest else '')
     else:
@@ -766,7 +780,7 @@ def hub_html(arts, root, now_utc, key=None):
                  + (f'<a class="gd-pill" href="{root}{HUB}">All Best Bets</a>' if key else '') + '</div></section>')
     rec = record(arts, now_utc, key)
     pastb = (f'<div class="bb-h-row"><h2 class="bb-h2">{"Last " + esc(lab) + " Best Bets" if not upcoming and key else "Past Best Bets"}</h2>'
-             f'<span class="bb-rec-line">{AUTHOR}: {rec_txt(rec)} {units_html(rec["u"])}</span></div>'
+             f'<span class="bb-rec-line">Best Bets record: {rec_txt(rec)} {units_html(rec["u"])}</span></div>'
              f'<div class="bb-grid">{"".join(card_html(a, root, now_utc, result=True) for a in past)}</div>') if past else ''
     return f'<div class="bb-hub">{head}{today}{pastb}</div>'
 
@@ -789,7 +803,7 @@ def author_html(arts, root, now_utc):
             f'<div><h1 class="pv-h1">{AUTHOR}</h1><p class="pv-dek">Founder of Run To Your Bets. First quarters, first halves, first periods.</p></div></div>'
             f'<div class="bb-tiles">{tiles}</div>'
             '<section class="bb-sec pv-body"><h2>About CD</h2><p>CD built Run To Your Bets around one idea: the first segment of a game is its own bet, '
-            'with its own numbers. Every Best Bet here is his, posted before the game at the price he took and graded after the final, wins and losses alike.</p>'
+            'with its own numbers. Every Best Bet is built by the Run To Your Bets Betting Staff and signed off by CD, posted before the game at the price we took and graded after the final, wins and losses alike.</p>'
             f'<p>The numbers under each pick come from the same database as the rest of the site. <a href="{root}about/">Read the story behind Run To Your Bets</a>.</p></section>'
             + (f'<h2 class="bb-h2">Latest Best Bets</h2><div class="bb-grid">{"".join(card_html(a, root, now_utc, result=True) for a in latest)}</div>' if latest else '')
             + f'{daily.FOOT}</article><aside class="pv-side">'
@@ -827,12 +841,12 @@ def pages(now_utc):
         d = (a.get('dek') or a.get('headline') or '')[:300]
         img = f"{IMG_DIR}/{a['id']}/1200.jpg" if (a.get('image') or {}).get('v') else None
         out.append((a['sport'], page_dir(a), t, d, (lambda root, a=a: article_html(a, root, now_utc, live)), img, False, 'article'))
-    out.append((None, HUB, 'Best Bets Today: Free Picks by CD | Run To Your Bets', '', (lambda root: hub_html(live, root, now_utc)), None, False, 'hub'))
+    out.append((None, HUB, 'Best Bets Today: Expert Picks & Predictions | Run To Your Bets', '', (lambda root: hub_html(live, root, now_utc)), None, False, 'hub'))
     for spd in sports.SPORTS:
         k = spd['key']
-        out.append((k, hub_dir(k), f"{spd['label']} Best Bets Today | Run To Your Bets", '', (lambda root, k=k: hub_html(live, root, now_utc, k)), None, False, 'hub'))
+        out.append((k, hub_dir(k), f"{spd['label']} Best Bets Today: Picks & Predictions | Run To Your Bets", '', (lambda root, k=k: hub_html(live, root, now_utc, k)), None, False, 'hub'))
     out.append((None, AUTHOR_DIR, f'{AUTHOR}: Best Bets Record and Picks | Run To Your Bets',
-                'CD from Run To Your Bets: every Best Bet he has posted, graded at the posted price, with his record by sport and market.',
+                'CD, founder of Run To Your Bets: every Best Bet he has signed off on, graded at the posted price, with the record by sport and market.',
                 (lambda root: author_html(live, root, now_utc)), None, False, 'author'))
     return out
 

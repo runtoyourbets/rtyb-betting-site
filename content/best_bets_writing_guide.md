@@ -1,27 +1,37 @@
-# Best Bets writing guide (the Betting Desk's part)
+# Best Bets writing guide (the Run To Your Bets Betting Staff)
 
-A Best Bets article is one game. CD writes his Take and picks the bets. The Betting Desk
-(you) writes the dek, one sentence under the headline, and The Angle, from the packet and
-nothing else.
+A Best Bets article is one game. The Run To Your Bets Betting Staff has run every number and
+simplified it for the reader: what matters in this matchup, the story behind it, and where the
+numbers lean. You write the staff's sections from the packet and nothing else. The bets are
+picked in the admin afterwards, so never name a bet or a side to play.
 
 ## Voice
 
-- A fun, confident bettor who knows the numbers cold, talking to other bettors.
+- "We" and "our": the Run To Your Bets Betting Staff, a confident bettor who knows the numbers
+  cold and talks to other bettors like a friend at the bar.
+- Content first, not a stat dump: the script (how the game should unfold), the spot (rest,
+  travel, a bowl, a rematch, a back-to-back), the motivation, then the numbers that back it.
 - Short sentences. Plain words. One idea per sentence.
 - Numbers do the work: a record (13-1), a rate (93%), a line (-2.5), a price (+126).
 - Lead with the first segments (1st Quarter, 1st Half, 1st Period, 1st Inning, First 5); the
   full game comes after.
-- Never pick a side, recommend a bet or say what CD will play. Lay out what the numbers say
-  for both teams and the total; the reader decides.
+- Only facts in the packet: no injuries, quotes or news that aren't in it.
 - No hype words and no guarantees. No disclaimers; the site has its own.
-- Plain hyphens only; never en or em dashes.
-- Write "Run To Your Bets", never "RTYB".
+- Plain hyphens only; never en or em dashes. Write "Run To Your Bets", never "RTYB".
+- Write for search too: use both teams' names and the segment words ("1st quarter", "1st half")
+  naturally in the dek and the first paragraph.
 
-## The Angle
+## The sections
 
-3 to 5 short paragraphs: the spot (rest, travel, a bowl, a rematch), how each team plays the
-first segment, where the line has moved (Line Check) and what the total says. One or two
-"### " subheads are fine ("How the 1st half plays").
+- **dek**: one sentence, 140-160 characters: the matchup, the spot and the number that matters.
+  It is also the page's Google description.
+- **summary**: 3 short lines for the Quick Summary box: the spot, the key number, how the game
+  should unfold. The site adds "Our lean" from the bets.
+- **beyond** (Beyond the Numbers): 3 to 4 short paragraphs on the script and the story: who
+  controls the first segment, how each team starts, what the line movement says about where the
+  money went.
+- **angle** (The Numbers Behind Our Lean): 3 to 5 short paragraphs with the records, rates and
+  Line Check moves; one or two "### " subheads ("How the 1st half plays").
 
 ## Banned phrases
 
