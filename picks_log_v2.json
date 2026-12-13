@@ -3816,6 +3816,119 @@
    ],
    "tier": "B"
   },
+  "nba|401910096|game|ats|home": {
+   "against": 0,
+   "agree": 5,
+   "align": "Aligned",
+   "away": "den",
+   "close": {
+    "line": 5.5,
+    "price": -105
+   },
+   "clv": 0.0,
+   "clv_line": 0.0,
+   "date": "2026-12-12",
+   "evidence": [
+    "E4",
+    "E4",
+    "E1",
+    "E3",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 7,
+   "game": "401910096",
+   "home": "utah",
+   "id": "nba|401910096|game|ats|home",
+   "line": 5.5,
+   "lines": [
+    "DEN GAME ats, 5 straight L",
+    "UTA GAME ats, 5 straight W",
+    "DEN GAME ats, leans L 14 of 22"
+   ],
+   "mkt": "ats",
+   "net": 7,
+   "other": null,
+   "pick": "UTA Game Spread +5.5",
+   "posted": "2026-12-12T05:19Z",
+   "price": -105,
+   "says": [
+    "DEN has failed to cover 5 straight.",
+    "UTA has covered 5 straight.",
+    "DEN has failed to cover in 14 of 22 this season.",
+    "DEN has covered in just 3 of its last 10 (30%).",
+    "UTA has covered in 7 of its last 10 (70%)."
+   ],
+   "seg": "game",
+   "sel": "home",
+   "sport": "nba",
+   "start": "2026-12-13T02:30Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "A"
+  },
+  "nba|401910096|game|total|lo": {
+   "against": 1,
+   "agree": 6,
+   "align": "Split",
+   "away": "den",
+   "close": {
+    "line": 236.5,
+    "price": -110
+   },
+   "clv": 0.0,
+   "clv_line": -1.0,
+   "date": "2026-12-12",
+   "evidence": [
+    "E5",
+    "E1",
+    "E3",
+    "E1",
+    "E2",
+    "E8"
+   ],
+   "evidence_against": [
+    "E4"
+   ],
+   "for": 7,
+   "game": "401910096",
+   "home": "utah",
+   "id": "nba|401910096|game|total|lo",
+   "line": 235.5,
+   "lines": [
+    "League: Under: divisional games 62% (47-29) +14.86u",
+    "DEN GAME total, leans U 14 of 22",
+    "DEN GAME total, Last 10 70% (7-3) +3.54u"
+   ],
+   "mkt": "total",
+   "net": 6,
+   "other": "UTA has gone Over in 4 straight games.",
+   "pick": "Game Under 235.5",
+   "posted": "2026-12-12T05:19Z",
+   "price": -110,
+   "says": [
+    "League trend: divisional games have gone Under, 47-29 (62%) this season.",
+    "DEN has gone Under in 14 of 22 this season.",
+    "UTA has gone Under in 15 of 25 this season.",
+    "Matchup: both teams lean Under (Lockdown).",
+    "DEN has gone Under in 7 of its last 10 (70%).",
+    "Season scoring averages project 227.5, against a total of 235.5."
+   ],
+   "seg": "game",
+   "sel": "lo",
+   "sport": "nba",
+   "start": "2026-12-13T02:30Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Hot"
+   ],
+   "tier": "A"
+  },
   "nba|401937079|1h|ats|away": {
    "against": 0,
    "agree": 3,
