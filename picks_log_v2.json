@@ -3767,6 +3767,55 @@
    ],
    "tier": "A"
   },
+  "nba|401910095|game|ml|away": {
+   "against": 0,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "min",
+   "close": {
+    "line": null,
+    "price": -121
+   },
+   "clv": -0.008,
+   "date": "2026-12-12",
+   "evidence": [
+    "E5",
+    "E1",
+    "E7"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401910095",
+   "home": "phx",
+   "id": "nba|401910095|game|ml|away",
+   "line": null,
+   "lines": [
+    "League: Fade teams off a blowout 63% (82-49) +5.80u",
+    "MIN GAME ml, leans W 18 of 25",
+    "Due: league GAME ml fav 55% lately vs 65% season"
+   ],
+   "mkt": "ml",
+   "net": 4,
+   "other": null,
+   "pick": "MIN Game ML",
+   "posted": "2026-12-12T05:19Z",
+   "price": -125,
+   "says": [
+    "League trend: fading teams off a blowout is 82-49 (63%) this season.",
+    "MIN has won in 18 of 25 this season.",
+    "Due: league-wide, full-game favorites have hit 55% over the last 7 days, against 65% on the season."
+   ],
+   "seg": "game",
+   "sel": "away",
+   "sport": "nba",
+   "start": "2026-12-13T02:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Due"
+   ],
+   "tier": "B"
+  },
   "nba|401937079|1h|ats|away": {
    "against": 0,
    "agree": 3,
@@ -26792,6 +26841,60 @@
     "Fresh"
    ],
    "tier": "B"
+  },
+  "nhl|2026020524|1p|total|hi": {
+   "against": 0,
+   "agree": 5,
+   "align": "Mixed",
+   "away": "WSH",
+   "close": {
+    "line": 1.5,
+    "price": -150
+   },
+   "clv": -0.0364,
+   "clv_line": 0.0,
+   "date": "2026-12-12",
+   "evidence": [
+    "E1",
+    "E3",
+    "E1",
+    "E2",
+    "E8"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "2026020524",
+   "home": "COL",
+   "id": "nhl|2026020524|1p|total|hi",
+   "line": 1.5,
+   "lines": [
+    "WSH 1P total, season badge 71% (20-8) +6.09u",
+    "WSH 1P total, Last 10 70% (7-3) +1.62u",
+    "COL 1P total, leans O 19 of 31"
+   ],
+   "mkt": "total",
+   "net": 6,
+   "other": null,
+   "pick": "1P Over 1.5",
+   "posted": "2026-12-12T05:19Z",
+   "price": -175,
+   "says": [
+    "WSH has gone Over in the 1st period in 20 of 28 this season (71%).",
+    "COL has gone Over in the 1st period in 19 of 31 this season.",
+    "Matchup: both teams lean Over in the 1st period (Fireworks).",
+    "WSH has gone Over in the 1st period in 7 of its last 10 (70%).",
+    "Season scoring averages project 2.1 in the 1st period, against a total of 1.5."
+   ],
+   "seg": "1p",
+   "sel": "hi",
+   "sport": "nhl",
+   "start": "2026-12-13T02:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Hot"
+   ],
+   "tier": "A"
   }
  },
  "v": 2
