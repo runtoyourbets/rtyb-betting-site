@@ -10887,6 +10887,58 @@
    "tier": "B",
    "units": -1.0
   },
+  "ncaab|401920432|1h|total|lo": {
+   "against": 0,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "western-carolina-catamounts",
+   "close": {
+    "line": 70.5,
+    "price": -105
+   },
+   "clv": -0.053,
+   "clv_line": 2.0,
+   "date": "2026-12-13",
+   "evidence": [
+    "E1",
+    "E1",
+    "E3",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401920432",
+   "home": "virginia-cavaliers",
+   "id": "ncaab|401920432|1h|total|lo",
+   "line": 72.5,
+   "lines": [
+    "WCU 1H total, leans U 5 of 6",
+    "UVA 1H total, leans U 7 of 11",
+    "UVA 1H total, Last 10 70% (7-3) +3.44u"
+   ],
+   "mkt": "total",
+   "net": 4,
+   "other": null,
+   "pick": "1H Under 72.5",
+   "posted": "2026-12-13T05:29Z",
+   "price": -130,
+   "says": [
+    "WCU has gone Under in the 1st half in 5 of 6 this season.",
+    "UVA has gone Under in the 1st half in 7 of 11 this season.",
+    "Matchup: both teams lean Under in the 1st half (Lockdown).",
+    "UVA has gone Under in the 1st half in 7 of its last 10 (70%)."
+   ],
+   "seg": "1h",
+   "sel": "lo",
+   "sport": "ncaab",
+   "start": "2026-12-13T17:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Hot"
+   ],
+   "tier": "B"
+  },
   "ncaab|401920688|1h|ats|away": {
    "against": 0,
    "agree": 2,
@@ -13262,6 +13314,61 @@
    ],
    "tier": "B",
    "units": 0.9524
+  },
+  "ncaab|401922214|game|ats|home": {
+   "against": 0,
+   "agree": 5,
+   "align": "Mixed",
+   "away": "alcorn-state-braves",
+   "close": {
+    "line": -18.5,
+    "price": -112
+   },
+   "clv": 0.0283,
+   "clv_line": -2.0,
+   "date": "2026-12-13",
+   "evidence": [
+    "E1",
+    "E3",
+    "E6",
+    "E1",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "401922214",
+   "home": "florida-gulf-coast-eagles",
+   "id": "ncaab|401922214|game|ats|home",
+   "line": -20.5,
+   "lines": [
+    "ALCN GAME ats, season badge 30% (3-7) +3.69u",
+    "ALCN GAME ats, Last 10 30% (3-7) +3.69u",
+    "ALCN GAME ats, Away 2-6"
+   ],
+   "mkt": "ats",
+   "net": 6,
+   "other": null,
+   "pick": "FGCU Game Spread -20.5",
+   "posted": "2026-12-13T10:16Z",
+   "price": 100,
+   "says": [
+    "ALCN has covered in just 3 of 10 this season (30%).",
+    "FGCU has covered in 6 of 9 this season.",
+    "Matchup: FGCU usually covers and ALCN usually doesn't (Mismatch).",
+    "ALCN has covered in just 3 of its last 10 (30%).",
+    "ALCN has covered in just 2 of 8 on the road."
+   ],
+   "seg": "game",
+   "sel": "home",
+   "sport": "ncaab",
+   "start": "2026-12-13T17:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Hot",
+    "Road Weary"
+   ],
+   "tier": "A"
   },
   "ncaab|401922225|1h|total|lo": {
    "against": 0,
