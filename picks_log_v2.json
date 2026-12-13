@@ -4045,6 +4045,118 @@
    "tier": "B",
    "units": 1.0
   },
+  "nba|401910098|1h|ats|away": {
+   "against": 0,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "bos",
+   "close": {
+    "line": -4.5,
+    "price": -102
+   },
+   "clv": -0.0049,
+   "clv_line": -1.0,
+   "date": "2026-12-13",
+   "evidence": [
+    "E1",
+    "E5",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401910098",
+   "home": "bkn",
+   "id": "nba|401910098|1h|ats|away",
+   "line": -5.5,
+   "lines": [
+    "BOS 1H ats, season badge 72% (18-7) +9.25u",
+    "League: Back road favorites 58% (86-62) +16.60u",
+    "BOS 1H ats, Last 10 70% (7-3) +3.34u"
+   ],
+   "mkt": "ats",
+   "net": 5,
+   "other": null,
+   "pick": "BOS 1H Spread -5.5",
+   "posted": "2026-12-13T05:29Z",
+   "price": -104,
+   "says": [
+    "BOS has covered the 1st-half spread in 18 of 25 this season (72%).",
+    "League trend: backing road favorites is 86-62 (58%) this season.",
+    "BOS has covered the 1st-half spread in 7 of its last 10 (70%)."
+   ],
+   "seg": "1h",
+   "sel": "away",
+   "sport": "nba",
+   "start": "2026-12-13T20:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "nba|401910098|1q|total|lo": {
+   "against": 2,
+   "agree": 6,
+   "align": "Mixed",
+   "away": "bos",
+   "close": {
+    "line": 55.5,
+    "price": -106
+   },
+   "clv": -0.041,
+   "clv_line": 0.0,
+   "date": "2026-12-13",
+   "evidence": [
+    "E1",
+    "E4",
+    "E5",
+    "E3",
+    "E6",
+    "E6"
+   ],
+   "evidence_against": [
+    "E6",
+    "E6"
+   ],
+   "for": 9,
+   "game": "401910098",
+   "home": "bkn",
+   "id": "nba|401910098|1q|total|lo",
+   "line": 55.5,
+   "lines": [
+    "BOS 1Q total, season badge 80% (20-5) +13.36u",
+    "BOS 1Q total, 7 straight U",
+    "League: Under: divisional games 65% (50-27) +19.08u"
+   ],
+   "mkt": "total",
+   "net": 7,
+   "other": "BKN has gone Over in the 1st quarter in 7 of 9 with a rest advantage.",
+   "pick": "1Q Under 55.5",
+   "posted": "2026-12-13T05:29Z",
+   "price": -125,
+   "says": [
+    "BOS has gone Under in the 1st quarter in 20 of 25 this season (80%).",
+    "BOS has gone Under in 7 straight 1st quarters.",
+    "League trend: divisional games have gone Under, 50-27 (65%) this season.",
+    "BOS has gone Under in the 1st quarter in 9 of its last 10 (90%).",
+    "BOS has gone Over in the 1st quarter in just 4 of 15 on the road.",
+    "BOS has gone Over in the 1st quarter in just 2 of 8 with less rest than the opponent."
+   ],
+   "seg": "1q",
+   "sel": "lo",
+   "sport": "nba",
+   "start": "2026-12-13T20:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Rider",
+    "Hot",
+    "Tired",
+    "Road Weary"
+   ],
+   "tier": "A"
+  },
   "nba|401937079|1h|ats|away": {
    "against": 0,
    "agree": 3,
@@ -10177,12 +10289,13 @@
    "sel": "home",
    "sport": "ncaab",
    "start": "2026-12-13T18:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.8333
   },
   "ncaab|401918983|game|ats|home": {
    "against": 0,
@@ -10229,12 +10342,13 @@
    "sel": "home",
    "sport": "ncaab",
    "start": "2026-12-13T18:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.9709
   },
   "ncaab|401919051|1h|total|hi": {
    "against": 0,
@@ -13023,13 +13137,14 @@
    "sel": "home",
    "sport": "ncaab",
    "start": "2026-12-13T18:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.9524
   },
   "ncaab|401921246|game|ats|home": {
    "against": 0,
@@ -13074,13 +13189,14 @@
    "sel": "home",
    "sport": "ncaab",
    "start": "2026-12-13T18:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Rider",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "ncaab|401921724|1h|total|hi": {
    "against": 0,
@@ -14968,6 +15084,105 @@
    ],
    "tier": "A",
    "units": 0.9091
+  },
+  "ncaab|401925053|game|ml|home": {
+   "against": 0,
+   "agree": 3,
+   "align": "Aligned",
+   "away": "lsu-new-orleans-privateers",
+   "close": {
+    "line": null,
+    "price": -190
+   },
+   "clv": -0.017,
+   "date": "2026-12-13",
+   "evidence": [
+    "E4",
+    "E5",
+    "E1"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401925053",
+   "home": "grambling-tigers",
+   "id": "ncaab|401925053|game|ml|home",
+   "line": null,
+   "lines": [
+    "NOLA GAME ml, 5 straight L",
+    "League: Fade teams off a loss 59% (584-412) +10.90u",
+    "NOLA GAME ml, leans L 7 of 10"
+   ],
+   "mkt": "ml",
+   "net": 5,
+   "other": null,
+   "pick": "GRAM Game ML",
+   "posted": "2026-12-13T10:16Z",
+   "price": -205,
+   "says": [
+    "NOLA has lost 5 straight games.",
+    "League trend: fading teams off a loss is 584-412 (59%) this season.",
+    "NOLA has lost in 7 of 10 this season."
+   ],
+   "seg": "game",
+   "sel": "home",
+   "sport": "ncaab",
+   "start": "2026-12-13T20:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider"
+   ],
+   "tier": "B"
+  },
+  "ncaab|401925053|game|total|hi": {
+   "against": 0,
+   "agree": 3,
+   "align": "Aligned",
+   "away": "lsu-new-orleans-privateers",
+   "close": {
+    "line": 146.5,
+    "price": -105
+   },
+   "clv": -0.0116,
+   "clv_line": -1.0,
+   "date": "2026-12-13",
+   "evidence": [
+    "E4",
+    "E1",
+    "E8"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401925053",
+   "home": "grambling-tigers",
+   "id": "ncaab|401925053|game|total|hi",
+   "line": 147.5,
+   "lines": [
+    "NOLA GAME total, 5 straight O",
+    "NOLA GAME total, leans O 5 of 8",
+    "Projection GAME 156.1 vs 147.5"
+   ],
+   "mkt": "total",
+   "net": 4,
+   "other": null,
+   "pick": "Game Over 147.5",
+   "posted": "2026-12-13T10:16Z",
+   "price": -110,
+   "says": [
+    "NOLA has gone Over in 5 straight games.",
+    "NOLA has gone Over in 5 of 8 this season.",
+    "Season scoring averages project 156.1, against a total of 147.5."
+   ],
+   "seg": "game",
+   "sel": "hi",
+   "sport": "ncaab",
+   "start": "2026-12-13T20:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Rider"
+   ],
+   "tier": "B"
   },
   "ncaab|401925069|game|ml|away": {
    "against": 1,
