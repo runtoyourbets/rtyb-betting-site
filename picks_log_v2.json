@@ -3497,6 +3497,167 @@
    ],
    "tier": "B"
   },
+  "nba|401910091|1q|total|lo": {
+   "against": 0,
+   "agree": 3,
+   "align": "Aligned",
+   "away": "cha",
+   "close": {
+    "line": 55.5,
+    "price": -110
+   },
+   "clv": 0.0092,
+   "clv_line": 1.0,
+   "date": "2026-12-12",
+   "evidence": [
+    "E5",
+    "E6",
+    "E4"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401910091",
+   "home": "wsh",
+   "id": "nba|401910091|1q|total|lo",
+   "line": 56.5,
+   "lines": [
+    "League: Under: divisional games 65% (49-26) +19.17u",
+    "CHA 1Q total, Away 1-9",
+    "WSH 1Q total, 3 straight U"
+   ],
+   "mkt": "total",
+   "net": 4,
+   "other": null,
+   "pick": "1Q Under 56.5",
+   "posted": "2026-12-12T05:19Z",
+   "price": -106,
+   "says": [
+    "League trend: divisional games have gone Under, 49-26 (65%) this season.",
+    "WSH has gone Under in 3 straight 1st quarters.",
+    "CHA has gone Over in the 1st quarter in just 1 of 10 on the road."
+   ],
+   "seg": "1q",
+   "sel": "lo",
+   "sport": "nba",
+   "start": "2026-12-13T00:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Rider",
+    "Road Weary"
+   ],
+   "tier": "B"
+  },
+  "nba|401910091|game|ats|home": {
+   "against": 0,
+   "agree": 4,
+   "align": "Aligned",
+   "away": "cha",
+   "close": {
+    "line": 1.5,
+    "price": -105
+   },
+   "clv": -0.0116,
+   "clv_line": 0.0,
+   "date": "2026-12-12",
+   "evidence": [
+    "E5",
+    "E1",
+    "E3",
+    "E4"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401910091",
+   "home": "wsh",
+   "id": "nba|401910091|game|ats|home",
+   "line": 1.5,
+   "lines": [
+    "League: Fade small favorites 56% (49-39) +6.93u",
+    "CHA GAME ats, leans L 14 of 22",
+    "CHA GAME ats, Last 10 30% (3-7) +3.66u"
+   ],
+   "mkt": "ats",
+   "net": 5,
+   "other": null,
+   "pick": "WSH Game Spread +1.5",
+   "posted": "2026-12-12T23:17Z",
+   "price": -110,
+   "says": [
+    "League trend: fading small favorites is 49-39 (56%) this season.",
+    "CHA has failed to cover in 14 of 22 this season.",
+    "CHA has covered in just 3 of its last 10 (30%).",
+    "WSH has covered 3 straight."
+   ],
+   "seg": "game",
+   "sel": "home",
+   "sport": "nba",
+   "start": "2026-12-13T00:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "nba|401910091|game|ml|home": {
+   "against": 1,
+   "agree": 5,
+   "align": "Mixed",
+   "away": "cha",
+   "close": {
+    "line": null,
+    "price": 110
+   },
+   "clv": -0.0476,
+   "date": "2026-12-12",
+   "evidence": [
+    "E5",
+    "E1",
+    "E4",
+    "E6",
+    "E7"
+   ],
+   "evidence_against": [
+    "E1"
+   ],
+   "for": 6,
+   "game": "401910091",
+   "home": "wsh",
+   "id": "nba|401910091|game|ml|home",
+   "line": null,
+   "lines": [
+    "League: Fade teams off a loss 70% (110-48) +21.47u",
+    "CHA GAME ml, leans L 17 of 22",
+    "CHA GAME ml, 3 straight L"
+   ],
+   "mkt": "ml",
+   "net": 5,
+   "other": "WSH has lost in 15 of 24 this season.",
+   "pick": "WSH Game ML",
+   "posted": "2026-12-12T05:19Z",
+   "price": -110,
+   "says": [
+    "League trend: fading teams off a loss is 110-48 (70%) this season.",
+    "CHA has lost in 17 of 22 this season.",
+    "CHA has lost 3 straight games.",
+    "CHA has won in just 1 of 10 on the road.",
+    "Due: league-wide, full-game favorites have hit 55% over the last 7 days, against 65% on the season."
+   ],
+   "seg": "game",
+   "sel": "home",
+   "sport": "nba",
+   "start": "2026-12-13T00:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider",
+    "Due",
+    "Road Weary"
+   ],
+   "tier": "B"
+  },
   "nba|401937079|1h|ats|away": {
    "against": 0,
    "agree": 3,
@@ -9307,13 +9468,14 @@
    "sel": "home",
    "sport": "ncaab",
    "start": "2026-12-12T21:30Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Rider",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "ncaab|401918079|1h|total|hi": {
    "against": 0,
@@ -9362,12 +9524,13 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-12T21:30Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Over",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "ncaab|401918079|game|ats|home": {
    "against": 0,
@@ -9416,13 +9579,14 @@
    "sel": "home",
    "sport": "ncaab",
    "start": "2026-12-12T21:30Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.9091
   },
   "ncaab|401918963|1h|total|lo": {
    "against": 0,
@@ -11401,13 +11565,14 @@
    "sel": "away",
    "sport": "ncaab",
    "start": "2026-12-12T21:30Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Plus",
     "Rider",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.9524
   },
   "ncaab|401921014|game|total|hi": {
    "against": 0,
@@ -11458,13 +11623,14 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-12T21:30Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Over",
     "Rider",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "ncaab|401921091|game|total|lo": {
    "against": 0,
@@ -25986,6 +26152,434 @@
    ],
    "tier": "A",
    "units": -1.0
+  },
+  "nhl|2026020518|1p|total|hi": {
+   "against": 0,
+   "agree": 5,
+   "align": "Mixed",
+   "away": "ANH",
+   "close": {
+    "line": 1.5,
+    "price": -165
+   },
+   "clv": -0.0137,
+   "clv_line": 0.0,
+   "date": "2026-12-12",
+   "evidence": [
+    "E1",
+    "E3",
+    "E1",
+    "E2",
+    "E8"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "2026020518",
+   "home": "BUF",
+   "id": "nhl|2026020518|1p|total|hi",
+   "line": 1.5,
+   "lines": [
+    "ANH 1P total, leans O 23 of 33",
+    "ANH 1P total, Last 10 70% (7-3) +1.58u",
+    "BUF 1P total, leans O 19 of 31"
+   ],
+   "mkt": "total",
+   "net": 5,
+   "other": null,
+   "pick": "1P Over 1.5",
+   "posted": "2026-12-12T05:19Z",
+   "price": -175,
+   "says": [
+    "ANH has gone Over in the 1st period in 23 of 33 this season.",
+    "BUF has gone Over in the 1st period in 19 of 31 this season.",
+    "Matchup: both teams lean Over in the 1st period (Fireworks).",
+    "ANH has gone Over in the 1st period in 7 of its last 10 (70%).",
+    "Season scoring averages project 2.1 in the 1st period, against a total of 1.5."
+   ],
+   "seg": "1p",
+   "sel": "hi",
+   "sport": "nhl",
+   "start": "2026-12-13T00:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "nhl|2026020518|game|total|hi": {
+   "against": 0,
+   "agree": 4,
+   "align": "Aligned",
+   "away": "ANH",
+   "close": {
+    "line": 6.5,
+    "price": -155
+   },
+   "clv": 0.0228,
+   "clv_line": 0.0,
+   "date": "2026-12-12",
+   "evidence": [
+    "E4",
+    "E1",
+    "E3",
+    "E8"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "2026020518",
+   "home": "BUF",
+   "id": "nhl|2026020518|game|total|hi",
+   "line": 6.5,
+   "lines": [
+    "ANH GAME total, 8 straight O",
+    "ANH GAME total, leans O 22 of 33",
+    "ANH GAME total, Last 10 80% (8-2) +5.03u"
+   ],
+   "mkt": "total",
+   "net": 5,
+   "other": null,
+   "pick": "Game Over 6.5",
+   "posted": "2026-12-12T05:19Z",
+   "price": -141,
+   "says": [
+    "ANH has gone Over in 8 straight games.",
+    "ANH has gone Over in 22 of 33 this season.",
+    "ANH has gone Over in 8 of its last 10 (80%).",
+    "Season scoring averages project 7.0, against a total of 6.5."
+   ],
+   "seg": "game",
+   "sel": "hi",
+   "sport": "nhl",
+   "start": "2026-12-13T00:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "nhl|2026020519|1p|ml3|tie": {
+   "against": 0,
+   "agree": 5,
+   "align": "Mixed",
+   "away": "VGK",
+   "close": {
+    "line": null,
+    "price": 175
+   },
+   "clv": 0.0,
+   "date": "2026-12-12",
+   "evidence": [
+    "E1",
+    "E3",
+    "E3",
+    "E3",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "2026020519",
+   "home": "TOR",
+   "id": "nhl|2026020519|1p|ml3|tie",
+   "line": null,
+   "lines": [
+    "VGK 1P ml3, season badge 45% (15-18) +8.84u",
+    "VGK 1P ml3, Last 10 50% (5-5) +3.75u",
+    "TOR 1P ml3, Last 10 40% (4-6) +1.15u"
+   ],
+   "mkt": "ml3",
+   "net": 6,
+   "other": null,
+   "pick": "1P Tie (3-Way)",
+   "posted": "2026-12-12T05:19Z",
+   "price": 175,
+   "says": [
+    "VGK has been tied after the 1st period in 15 of 33 this season (45%).",
+    "VGK has been tied after the 1st period in 5 of its last 10 (50%).",
+    "TOR has been tied after the 1st period in 4 of its last 10 (40%)."
+   ],
+   "seg": "1p",
+   "sel": "tie",
+   "sport": "nhl",
+   "start": "2026-12-13T00:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Hot"
+   ],
+   "tier": "A"
+  },
+  "nhl|2026020519|game|ml|away": {
+   "against": 1,
+   "agree": 4,
+   "align": "Split",
+   "away": "VGK",
+   "close": {
+    "line": null,
+    "price": -127
+   },
+   "clv": -0.0324,
+   "date": "2026-12-12",
+   "evidence": [
+    "E5",
+    "E1",
+    "E3",
+    "E4"
+   ],
+   "evidence_against": [
+    "E7"
+   ],
+   "for": 5,
+   "game": "2026020519",
+   "home": "TOR",
+   "id": "nhl|2026020519|game|ml|away",
+   "line": null,
+   "lines": [
+    "League: Fade teams off a shutout 65% (28-15) +9.92u",
+    "TOR GAME ml, leans L 21 of 32",
+    "TOR GAME ml, Last 10 30% (3-7) +3.04u"
+   ],
+   "mkt": "ml",
+   "net": 4,
+   "other": "Due: league-wide, full-game underdogs have hit 27% over the last 7 days, against 38% on the season.",
+   "pick": "VGK Game ML",
+   "posted": "2026-12-12T05:19Z",
+   "price": -145,
+   "says": [
+    "League trend: fading teams off a shutout is 28-15 (65%) this season.",
+    "TOR has lost in 21 of 32 this season.",
+    "TOR has won in just 3 of its last 10 (30%).",
+    "TOR has lost 3 straight games."
+   ],
+   "seg": "game",
+   "sel": "away",
+   "sport": "nhl",
+   "start": "2026-12-13T00:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "nhl|2026020521|1p|ml|away": {
+   "against": 0,
+   "agree": 3,
+   "align": "Aligned",
+   "away": "FLA",
+   "close": {
+    "line": null,
+    "price": -145
+   },
+   "clv": -0.0336,
+   "date": "2026-12-12",
+   "evidence": [
+    "E4",
+    "E5",
+    "E9"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "2026020521",
+   "home": "DET",
+   "id": "nhl|2026020521|1p|ml|away",
+   "line": null,
+   "lines": [
+    "DET 1P ml, 6 straight L",
+    "League: Back big favorites 68% (77-36) +7.21u",
+    "DET 1P 2-6 with Tarasov in goal"
+   ],
+   "mkt": "ml",
+   "net": 5,
+   "other": null,
+   "pick": "FLA 1P ML",
+   "posted": "2026-12-12T05:19Z",
+   "price": -167,
+   "says": [
+    "DET has lost 6 straight 1st periods.",
+    "League trend: backing big favorites is 77-36 (68%) this season.",
+    "With Tarasov in goal, DET is 2-6 in 1st periods."
+   ],
+   "seg": "1p",
+   "sel": "away",
+   "sport": "nhl",
+   "start": "2026-12-13T00:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider"
+   ],
+   "tier": "B"
+  },
+  "nhl|2026020521|game|ml|away": {
+   "against": 1,
+   "agree": 5,
+   "align": "Split",
+   "away": "FLA",
+   "close": {
+    "line": null,
+    "price": -165
+   },
+   "clv": -0.0202,
+   "date": "2026-12-12",
+   "evidence": [
+    "E4",
+    "E5",
+    "E3",
+    "E1",
+    "E3"
+   ],
+   "evidence_against": [
+    "E7"
+   ],
+   "for": 7,
+   "game": "2026020521",
+   "home": "DET",
+   "id": "nhl|2026020521|game|ml|away",
+   "line": null,
+   "lines": [
+    "DET GAME ml, 6 straight L",
+    "League: Fade big underdogs 74% (124-44) +14.81u",
+    "FLA GAME ml, Last 10 70% (7-3) +2.23u"
+   ],
+   "mkt": "ml",
+   "net": 6,
+   "other": "Due: league-wide, full-game underdogs have hit 27% over the last 7 days, against 38% on the season.",
+   "pick": "FLA Game ML",
+   "posted": "2026-12-12T05:19Z",
+   "price": -180,
+   "says": [
+    "DET has lost 6 straight games.",
+    "League trend: fading big underdogs is 124-44 (74%) this season.",
+    "DET has lost in 21 of 31 this season.",
+    "FLA has won in 7 of its last 10 (70%).",
+    "DET has won in just 2 of its last 10 (20%)."
+   ],
+   "seg": "game",
+   "sel": "away",
+   "sport": "nhl",
+   "start": "2026-12-13T00:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "A"
+  },
+  "nhl|2026020522|1p|total|hi": {
+   "against": 0,
+   "agree": 7,
+   "align": "Aligned",
+   "away": "UTA",
+   "close": {
+    "line": 1.5,
+    "price": -140
+   },
+   "clv": 0.0089,
+   "clv_line": 0.0,
+   "date": "2026-12-12",
+   "evidence": [
+    "E1",
+    "E3",
+    "E4",
+    "E6",
+    "E1",
+    "E2",
+    "E8"
+   ],
+   "evidence_against": [],
+   "for": 7,
+   "game": "2026020522",
+   "home": "CHI",
+   "id": "nhl|2026020522|1p|total|hi",
+   "line": 1.5,
+   "lines": [
+    "UTA 1P total, leans O 23 of 33",
+    "UTA 1P total, Last 10 80% (8-2) +3.77u",
+    "UTA 1P total, 4 straight O"
+   ],
+   "mkt": "total",
+   "net": 7,
+   "other": null,
+   "pick": "1P Over 1.5",
+   "posted": "2026-12-12T05:19Z",
+   "price": -135,
+   "says": [
+    "UTA has gone Over in the 1st period in 23 of 33 this season.",
+    "CHI has gone Over in the 1st period in 21 of 33 this season.",
+    "Matchup: both teams lean Over in the 1st period (Fireworks).",
+    "UTA has gone Over in the 1st period in 8 of its last 10 (80%).",
+    "UTA has gone Over in 4 straight 1st periods.",
+    "UTA has gone Over in the 1st period in 15 of 19 on the road.",
+    "Season scoring averages project 2.2 in the 1st period, against a total of 1.5."
+   ],
+   "seg": "1p",
+   "sel": "hi",
+   "sport": "nhl",
+   "start": "2026-12-13T00:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Rider",
+    "Hot",
+    "Road Weary"
+   ],
+   "tier": "A"
+  },
+  "nhl|2026020522|game|ml|away": {
+   "against": 1,
+   "agree": 3,
+   "align": "Split",
+   "away": "UTA",
+   "close": {
+    "line": null,
+    "price": -200
+   },
+   "clv": 0.0115,
+   "date": "2026-12-12",
+   "evidence": [
+    "E4",
+    "E5",
+    "E1"
+   ],
+   "evidence_against": [
+    "E7"
+   ],
+   "for": 5,
+   "game": "2026020522",
+   "home": "CHI",
+   "id": "nhl|2026020522|game|ml|away",
+   "line": null,
+   "lines": [
+    "CHI GAME ml, 5 straight L",
+    "League: Fade big underdogs 74% (124-44) +14.81u",
+    "CHI GAME ml, leans L 21 of 33"
+   ],
+   "mkt": "ml",
+   "net": 4,
+   "other": "Due: league-wide, full-game underdogs have hit 27% over the last 7 days, against 38% on the season.",
+   "pick": "UTA Game ML",
+   "posted": "2026-12-12T05:19Z",
+   "price": -190,
+   "says": [
+    "CHI has lost 5 straight games.",
+    "League trend: fading big underdogs is 124-44 (74%) this season.",
+    "CHI has lost in 21 of 33 this season."
+   ],
+   "seg": "game",
+   "sel": "away",
+   "sport": "nhl",
+   "start": "2026-12-13T00:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider"
+   ],
+   "tier": "B"
   }
  },
  "v": 2
