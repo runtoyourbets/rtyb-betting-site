@@ -9010,12 +9010,13 @@
    "sel": "away",
    "sport": "ncaab",
    "start": "2026-12-13T19:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.9091
   },
   "ncaab|401912236|1h|total|lo": {
    "against": 0,
@@ -13039,12 +13040,13 @@
    "sel": "lo",
    "sport": "ncaab",
    "start": "2026-12-13T19:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Under",
     "Rider"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "ncaab|401921136|game|total|lo": {
    "against": 0,
@@ -13091,12 +13093,13 @@
    "sel": "lo",
    "sport": "ncaab",
    "start": "2026-12-13T19:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.9524
   },
   "ncaab|401921143|1h|ml|away": {
    "against": 0,
@@ -19415,12 +19418,13 @@
    "sel": "home",
    "sport": "nfl",
    "start": "2026-12-13T18:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.5747
   },
   "nfl|401873110|game|ats|home": {
    "against": 0,
@@ -19469,12 +19473,13 @@
    "sel": "home",
    "sport": "nfl",
    "start": "2026-12-13T18:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.9091
   },
   "nfl|401873110|game|ml|home": {
    "against": 0,
@@ -19518,12 +19523,13 @@
    "sel": "home",
    "sport": "nfl",
    "start": "2026-12-13T18:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.5376
   },
   "nfl|401873111|game|ats|away": {
    "against": 0,
@@ -19673,12 +19679,13 @@
    "sel": "lo",
    "sport": "nfl",
    "start": "2026-12-13T18:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Rider"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.9091
   },
   "nfl|401873115|game|ml|home": {
    "against": 0,
@@ -19772,12 +19779,13 @@
    "sel": "home",
    "sport": "nfl",
    "start": "2026-12-13T18:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.9009
   },
   "nfl|401873118|1h|ml|home": {
    "against": 0,
@@ -19926,6 +19934,108 @@
     "Rider"
    ],
    "tier": "B"
+  },
+  "nfl|401873120|game|ats|home": {
+   "against": 2,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "lar",
+   "close": {
+    "line": -5.5,
+    "price": -105
+   },
+   "clv": 0.0024,
+   "clv_line": 1.0,
+   "date": "2026-12-13",
+   "evidence": [
+    "E1",
+    "E4",
+    "E5"
+   ],
+   "evidence_against": [
+    "E5"
+   ],
+   "for": 6,
+   "game": "401873120",
+   "home": "sf",
+   "id": "nfl|401873120|game|ats|home",
+   "line": -4.5,
+   "lines": [
+    "SF GAME ats, season badge 75% (9-3) +5.48u",
+    "SF GAME ats, 5 straight W",
+    "League: Back big favorites 55% (77-63) +9.95u"
+   ],
+   "mkt": "ats",
+   "net": 4,
+   "other": "League trend: backing rested teams is 44-31 (59%) this season.",
+   "pick": "SF Game Spread -4.5",
+   "posted": "2026-12-07T05:07Z",
+   "price": -104,
+   "says": [
+    "SF has covered in 9 of 12 this season (75%).",
+    "SF has covered 5 straight.",
+    "League trend: backing big favorites is 77-63 (55%) this season."
+   ],
+   "seg": "game",
+   "sel": "home",
+   "sport": "nfl",
+   "start": "2026-12-13T21:25Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider"
+   ],
+   "tier": "B"
+  },
+  "nfl|401873121|1q|ats|away": {
+   "against": 0,
+   "agree": 3,
+   "align": "Aligned",
+   "away": "nyg",
+   "close": {
+    "line": 2.5,
+    "price": 102
+   },
+   "clv": -0.0171,
+   "clv_line": -2.0,
+   "date": "2026-12-13",
+   "evidence": [
+    "E1",
+    "E4",
+    "E5"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "401873121",
+   "home": "sea",
+   "id": "nfl|401873121|1q|ats|away",
+   "line": 0.5,
+   "lines": [
+    "SEA 1Q ats, season badge 27% (3-8) +4.57u",
+    "SEA 1Q ats, 5 straight L",
+    "League: Back big underdogs 57% (39-30) +5.88u"
+   ],
+   "mkt": "ats",
+   "net": 6,
+   "other": null,
+   "pick": "NYG 1Q Spread +0.5",
+   "posted": "2026-12-07T05:07Z",
+   "price": -105,
+   "says": [
+    "SEA has covered the 1st-quarter spread in just 3 of 11 this season (27%).",
+    "SEA has failed to cover 5 straight 1st-quarter spreads.",
+    "League trend: backing big underdogs is 39-30 (57%) this season."
+   ],
+   "seg": "1q",
+   "sel": "away",
+   "sport": "nfl",
+   "start": "2026-12-13T21:25Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Rider"
+   ],
+   "tier": "A"
   },
   "nhl|2026020436|game|total|lo": {
    "against": 1,
