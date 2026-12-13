@@ -15913,13 +15913,14 @@
    "sel": "away",
    "sport": "ncaab",
    "start": "2026-12-13T04:59Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Plus",
     "Rider",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "ncaab|401929041|1h|total|lo": {
    "against": 0,
