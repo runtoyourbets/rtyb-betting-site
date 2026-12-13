@@ -18,7 +18,7 @@ The favorites row on the run line. Run lines move from -1.5 to -2.5 and beyond, 
 
 ## More College Baseball betting
 
-[College Baseball Home](/college-baseball/) · [College Baseball Matchups](/college-baseball/matchups/) · [College Baseball Odds](/college-baseball/odds/) · [College Baseball Trends](/college-baseball/trends/) · [College Baseball Splits](/college-baseball/stats/splits/) · [College Baseball Teams](/college-baseball/teams/) · [College Baseball Preview](/college-baseball/preview/) · [College Baseball Betting Guide](/college-baseball/betting-guide/)
+[College Baseball Home](/college-baseball/) · [College Baseball Matchups](/college-baseball/matchups/) · [College Baseball Odds](/college-baseball/odds/) · [College Baseball Trends](/college-baseball/trends/) · [College Baseball Splits](/college-baseball/stats/splits/) · [College Baseball Teams](/college-baseball/teams/) · [College Baseball Best Bets](/college-baseball/best-bets/) · [College Baseball Betting Guide](/college-baseball/betting-guide/)
 
 ## Betting stats in other sports
 

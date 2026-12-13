@@ -26,7 +26,7 @@ Start with the [streaks](/mlb/streaks/) and the [Top Moves](/mlb/odds/), check t
 
 ## More MLB first inning and first five betting
 
-[MLB Matchups](/mlb/matchups/) · [MLB Odds](/mlb/odds/) · [MLB Trends](/mlb/trends/) · [MLB Stats](/mlb/stats/) · [MLB Splits](/mlb/stats/splits/) · [MLB Teams](/mlb/teams/) · [MLB Preview](/mlb/preview/) · [MLB Betting Guide](/mlb/betting-guide/)
+[MLB Matchups](/mlb/matchups/) · [MLB Odds](/mlb/odds/) · [MLB Trends](/mlb/trends/) · [MLB Stats](/mlb/stats/) · [MLB Splits](/mlb/stats/splits/) · [MLB Teams](/mlb/teams/) · [MLB Best Bets](/mlb/best-bets/) · [MLB Betting Guide](/mlb/betting-guide/)
 
 ## First-segment betting in other sports
 

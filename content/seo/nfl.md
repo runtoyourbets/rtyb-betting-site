@@ -26,7 +26,7 @@ Start with the [streaks](/nfl/streaks/) and the [Top Moves](/nfl/odds/), check t
 
 ## More NFL first quarter and first half betting
 
-[NFL Matchups](/nfl/matchups/) · [NFL Odds](/nfl/odds/) · [NFL Trends](/nfl/trends/) · [NFL Stats](/nfl/stats/) · [NFL Splits](/nfl/stats/splits/) · [NFL Teams](/nfl/teams/) · [NFL Preview](/nfl/preview/) · [NFL Betting Guide](/nfl/betting-guide/)
+[NFL Matchups](/nfl/matchups/) · [NFL Odds](/nfl/odds/) · [NFL Trends](/nfl/trends/) · [NFL Stats](/nfl/stats/) · [NFL Splits](/nfl/stats/splits/) · [NFL Teams](/nfl/teams/) · [NFL Best Bets](/nfl/best-bets/) · [NFL Betting Guide](/nfl/betting-guide/)
 
 ## First-segment betting in other sports
 

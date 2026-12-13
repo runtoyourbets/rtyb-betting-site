@@ -18,7 +18,7 @@ Tempo. A fast team against a slow team, check whose pace wins in the first half.
 
 ## More College Basketball first half betting
 
-[College Basketball Home](/college-basketball/) · [College Basketball Odds](/college-basketball/odds/) · [College Basketball Trends](/college-basketball/trends/) · [College Basketball Stats](/college-basketball/stats/) · [College Basketball Splits](/college-basketball/stats/splits/) · [College Basketball Teams](/college-basketball/teams/) · [College Basketball Preview](/college-basketball/preview/) · [College Basketball Betting Guide](/college-basketball/betting-guide/)
+[College Basketball Home](/college-basketball/) · [College Basketball Odds](/college-basketball/odds/) · [College Basketball Trends](/college-basketball/trends/) · [College Basketball Stats](/college-basketball/stats/) · [College Basketball Splits](/college-basketball/stats/splits/) · [College Basketball Teams](/college-basketball/teams/) · [College Basketball Best Bets](/college-basketball/best-bets/) · [College Basketball Betting Guide](/college-basketball/betting-guide/)
 
 ## Matchups in other sports
 

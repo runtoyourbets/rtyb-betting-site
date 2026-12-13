@@ -23,7 +23,7 @@ Home court is real in college. I trust a home team's first half trend more than 
 
 ## More College Basketball first half betting
 
-[College Basketball Home](/college-basketball/) · [College Basketball Matchups](/college-basketball/matchups/) · [College Basketball Odds](/college-basketball/odds/) · [College Basketball Stats](/college-basketball/stats/) · [College Basketball Splits](/college-basketball/stats/splits/) · [College Basketball Teams](/college-basketball/teams/) · [College Basketball Preview](/college-basketball/preview/) · [College Basketball Betting Guide](/college-basketball/betting-guide/)
+[College Basketball Home](/college-basketball/) · [College Basketball Matchups](/college-basketball/matchups/) · [College Basketball Odds](/college-basketball/odds/) · [College Basketball Stats](/college-basketball/stats/) · [College Basketball Splits](/college-basketball/stats/splits/) · [College Basketball Teams](/college-basketball/teams/) · [College Basketball Best Bets](/college-basketball/best-bets/) · [College Basketball Betting Guide](/college-basketball/betting-guide/)
 
 ## Betting trends in other sports
 

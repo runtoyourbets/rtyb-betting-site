@@ -1632,6 +1632,15 @@ def preview_lead_teams(key, now_utc):
     return {(lead['sport'], lead['away']), (lead['sport'], lead['home'])} if lead else set()
 
 
+def best_bets_row(S, now_utc, root, hub):
+    try:
+        import best_bets
+        return best_bets.row_html(S, now_utc, root, hub)
+    except Exception as e:   # never stops the page
+        print(f'Best Bets row skipped: {e!r}')
+        return ''
+
+
 STREAK_MIN = 5          # Streaks to Watch: a run this long (football: STREAK_MIN_WEEKLY)
 STREAK_MIN_WEEKLY = 4
 STREAK_ROWS = 10        # rows under the top streak (desktop; FRONT_JS trims them to the
@@ -2637,6 +2646,7 @@ def sections(S, now_utc, root='', hub=False, learn=''):
     ybtop = not hub and bool(hero) and not p
     return (f'<div class="fv fv-v2{"" if hub else " fv-home"}{" fv-ybtop" if ybtop else ""}">' + ('' if hub else box('fv-slogan', slogan(S))) + box('fv-hero', hero) + box('fv-yb', best)
             + box('fv-slate', slate(S, now_utc, root, hub)) + box('fv-bn', bignums.section(S, now_utc, root, hub))
+            + box('fv-bb', best_bets_row(S, now_utc, root, hub))   # Today's Best Bets (Chris, Dec 13)
             + box('fv-tm', bignums.top_moves(list(S.values()), root, link=True))   # Line Check: Top Moves (Chris, Dec 10)
             + box('fv-pair', pair)
             + box('fv-trends', hottest_trends(S, now_utc, root, hub, early=bool(st) and st['key'] == 'early'))

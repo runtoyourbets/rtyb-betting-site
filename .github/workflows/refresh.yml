@@ -149,6 +149,7 @@ jobs:
         run: |
           if [ -n "$ANTHROPIC_API_KEY" ]; then
             pip install --quiet anthropic && python3 scripts/daily_content.py || echo "daily drafts failed; will retry next run"
+            python3 scripts/best_bets_draft.py || echo "Best Bets drafts failed; will retry next run"
           else
             echo "ANTHROPIC_API_KEY not set; skipping daily drafts"
           fi

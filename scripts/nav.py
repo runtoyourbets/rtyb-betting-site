@@ -40,7 +40,7 @@ import icons
 import sports
 
 # a sport page's section -> the main-menu item it lights up
-SECTION_TAB = {'games': 'matchups', 'odds': 'odds', 'trends': 'trends', 'due': 'trends', 'streaks': 'streaks', 'stats': 'stats', 'picks': 'picks', 'preview': None,
+SECTION_TAB = {'games': 'matchups', 'odds': 'odds', 'trends': 'trends', 'due': 'trends', 'streaks': 'streaks', 'stats': 'stats', 'picks': 'picks', 'preview': None, 'bestbets': 'picks',
                'hub': 'sports', 'teams': 'sports', 'conferences': 'sports', 'guide': 'sports'}
 # the sport page each index page's sports row opens
 INDEX_SECTION = {'matchups': 'games', 'odds': 'odds', 'trends': 'trends', 'streaks': 'streaks', 'stats': 'stats', 'picks': 'picks', 'preview': 'preview'}
@@ -312,7 +312,7 @@ def footer_columns():
         cols.append((word, [(f"{sports.seo_name(sp)}{'' if sp['key'] in sports.COLLEGE else ' ' + seg_short(sp)} {word}", f"/{sp['slug']}/{sec}/") for sp in live]))
     cols.append(('Learn', [(t, f'/betting-guides/{p}') for t, p in LEARN]))
     import about_page
-    rtyb = ([('About', '/about/')] if about_page.live() else []) + [('Preview', '/preview/'), ('Matchups', '/matchups/')]
+    rtyb = ([('About', '/about/')] if about_page.live() else []) + [('Best Bets', '/best-bets/'), ('Matchups', '/matchups/')]
     if sports.PICKS_LIVE:
         rtyb.append(('Picks', '/picks/'))
     rtyb += [('The Running Tab', '#running-tab')] + list(sports.SOCIALS) + [('Contact', 'mailto:info@runtoyourbets.com'),

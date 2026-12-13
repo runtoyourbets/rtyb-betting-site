@@ -22,7 +22,7 @@ Look for the teams that start fast at home. Home starts are the steadiest thing 
 
 ## More WNBA first quarter and first half betting
 
-[WNBA Home](/wnba/) · [WNBA Matchups](/wnba/matchups/) · [WNBA Odds](/wnba/odds/) · [WNBA Trends](/wnba/trends/) · [WNBA Stats](/wnba/stats/) · [WNBA Splits](/wnba/stats/splits/) · [WNBA Preview](/wnba/preview/) · [WNBA Betting Guide](/wnba/betting-guide/)
+[WNBA Home](/wnba/) · [WNBA Matchups](/wnba/matchups/) · [WNBA Odds](/wnba/odds/) · [WNBA Trends](/wnba/trends/) · [WNBA Stats](/wnba/stats/) · [WNBA Splits](/wnba/stats/splits/) · [WNBA Best Bets](/wnba/best-bets/) · [WNBA Betting Guide](/wnba/betting-guide/)
 
 ## Team records in other sports
 

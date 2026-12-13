@@ -18,7 +18,7 @@ Ties happen more in short quarters. Look at the Tie row before you lay a price o
 
 ## More WNBA first quarter and first half betting
 
-[WNBA Home](/wnba/) · [WNBA Matchups](/wnba/matchups/) · [WNBA Odds](/wnba/odds/) · [WNBA Trends](/wnba/trends/) · [WNBA Splits](/wnba/stats/splits/) · [WNBA Teams](/wnba/teams/) · [WNBA Preview](/wnba/preview/) · [WNBA Betting Guide](/wnba/betting-guide/)
+[WNBA Home](/wnba/) · [WNBA Matchups](/wnba/matchups/) · [WNBA Odds](/wnba/odds/) · [WNBA Trends](/wnba/trends/) · [WNBA Splits](/wnba/stats/splits/) · [WNBA Teams](/wnba/teams/) · [WNBA Best Bets](/wnba/best-bets/) · [WNBA Betting Guide](/wnba/betting-guide/)
 
 ## Betting stats in other sports
 

@@ -23,7 +23,7 @@ Pitchers first. A team's NRFI trend means a lot less when the ace isn't pitching
 
 ## More MLB first inning and first five betting
 
-[MLB Home](/mlb/) · [MLB Matchups](/mlb/matchups/) · [MLB Odds](/mlb/odds/) · [MLB Stats](/mlb/stats/) · [MLB Splits](/mlb/stats/splits/) · [MLB Teams](/mlb/teams/) · [MLB Preview](/mlb/preview/) · [MLB Betting Guide](/mlb/betting-guide/)
+[MLB Home](/mlb/) · [MLB Matchups](/mlb/matchups/) · [MLB Odds](/mlb/odds/) · [MLB Stats](/mlb/stats/) · [MLB Splits](/mlb/stats/splits/) · [MLB Teams](/mlb/teams/) · [MLB Best Bets](/mlb/best-bets/) · [MLB Betting Guide](/mlb/betting-guide/)
 
 ## Betting trends in other sports
 

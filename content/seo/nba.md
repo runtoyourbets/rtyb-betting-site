@@ -26,7 +26,7 @@ Start with the [streaks](/nba/streaks/) and the [Top Moves](/nba/odds/), check t
 
 ## More NBA first quarter and first half betting
 
-[NBA Matchups](/nba/matchups/) · [NBA Odds](/nba/odds/) · [NBA Trends](/nba/trends/) · [NBA Stats](/nba/stats/) · [NBA Splits](/nba/stats/splits/) · [NBA Teams](/nba/teams/) · [NBA Preview](/nba/preview/) · [NBA Betting Guide](/nba/betting-guide/)
+[NBA Matchups](/nba/matchups/) · [NBA Odds](/nba/odds/) · [NBA Trends](/nba/trends/) · [NBA Stats](/nba/stats/) · [NBA Splits](/nba/stats/splits/) · [NBA Teams](/nba/teams/) · [NBA Best Bets](/nba/best-bets/) · [NBA Betting Guide](/nba/betting-guide/)
 
 ## First-segment betting in other sports
 

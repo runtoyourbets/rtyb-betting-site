@@ -18,7 +18,7 @@ Compare the first quarter and the first half. When they tell two different stori
 
 ## More NBA first quarter and first half betting
 
-[NBA Home](/nba/) · [NBA Matchups](/nba/matchups/) · [NBA Odds](/nba/odds/) · [NBA Trends](/nba/trends/) · [NBA Splits](/nba/stats/splits/) · [NBA Teams](/nba/teams/) · [NBA Preview](/nba/preview/) · [NBA Betting Guide](/nba/betting-guide/)
+[NBA Home](/nba/) · [NBA Matchups](/nba/matchups/) · [NBA Odds](/nba/odds/) · [NBA Trends](/nba/trends/) · [NBA Splits](/nba/stats/splits/) · [NBA Teams](/nba/teams/) · [NBA Best Bets](/nba/best-bets/) · [NBA Betting Guide](/nba/betting-guide/)
 
 ## Betting stats in other sports
 

@@ -18,7 +18,7 @@ Rest. A team on short rest against a rested team can start slow, and the rest ed
 
 ## More NFL first quarter and first half betting
 
-[NFL Home](/nfl/) · [NFL Matchups](/nfl/matchups/) · [NFL Odds](/nfl/odds/) · [NFL Trends](/nfl/trends/) · [NFL Stats](/nfl/stats/) · [NFL Teams](/nfl/teams/) · [NFL Preview](/nfl/preview/) · [NFL Betting Guide](/nfl/betting-guide/)
+[NFL Home](/nfl/) · [NFL Matchups](/nfl/matchups/) · [NFL Odds](/nfl/odds/) · [NFL Trends](/nfl/trends/) · [NFL Stats](/nfl/stats/) · [NFL Teams](/nfl/teams/) · [NFL Best Bets](/nfl/best-bets/) · [NFL Betting Guide](/nfl/betting-guide/)
 
 ## Splits in other sports
 

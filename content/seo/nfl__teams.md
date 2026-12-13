@@ -22,7 +22,7 @@ Look for teams that lead at halftime and blow it. They're a first half bet even 
 
 ## More NFL first quarter and first half betting
 
-[NFL Home](/nfl/) · [NFL Matchups](/nfl/matchups/) · [NFL Odds](/nfl/odds/) · [NFL Trends](/nfl/trends/) · [NFL Stats](/nfl/stats/) · [NFL Splits](/nfl/stats/splits/) · [NFL Preview](/nfl/preview/) · [NFL Betting Guide](/nfl/betting-guide/)
+[NFL Home](/nfl/) · [NFL Matchups](/nfl/matchups/) · [NFL Odds](/nfl/odds/) · [NFL Trends](/nfl/trends/) · [NFL Stats](/nfl/stats/) · [NFL Splits](/nfl/stats/splits/) · [NFL Best Bets](/nfl/best-bets/) · [NFL Betting Guide](/nfl/betting-guide/)
 
 ## Team records in other sports
 

@@ -34,7 +34,7 @@ NRFI and YRFI live around -120 to +100, so the book with the better price is mos
 
 ## More MLB first inning and first five betting
 
-[MLB Home](/mlb/) · [MLB Matchups](/mlb/matchups/) · [MLB Trends](/mlb/trends/) · [MLB Stats](/mlb/stats/) · [MLB Splits](/mlb/stats/splits/) · [MLB Teams](/mlb/teams/) · [MLB Preview](/mlb/preview/) · [MLB Betting Guide](/mlb/betting-guide/)
+[MLB Home](/mlb/) · [MLB Matchups](/mlb/matchups/) · [MLB Trends](/mlb/trends/) · [MLB Stats](/mlb/stats/) · [MLB Splits](/mlb/stats/splits/) · [MLB Teams](/mlb/teams/) · [MLB Best Bets](/mlb/best-bets/) · [MLB Betting Guide](/mlb/betting-guide/)
 
 ## Odds in other sports
 

@@ -18,7 +18,7 @@ Ties in the first quarter are common, so look at the Tie row before you lay a pr
 
 ## More NFL first quarter and first half betting
 
-[NFL Home](/nfl/) · [NFL Matchups](/nfl/matchups/) · [NFL Odds](/nfl/odds/) · [NFL Trends](/nfl/trends/) · [NFL Splits](/nfl/stats/splits/) · [NFL Teams](/nfl/teams/) · [NFL Preview](/nfl/preview/) · [NFL Betting Guide](/nfl/betting-guide/)
+[NFL Home](/nfl/) · [NFL Matchups](/nfl/matchups/) · [NFL Odds](/nfl/odds/) · [NFL Trends](/nfl/trends/) · [NFL Splits](/nfl/stats/splits/) · [NFL Teams](/nfl/teams/) · [NFL Best Bets](/nfl/best-bets/) · [NFL Betting Guide](/nfl/betting-guide/)
 
 ## Betting stats in other sports
 

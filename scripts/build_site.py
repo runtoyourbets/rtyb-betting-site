@@ -540,7 +540,7 @@ def render_page(template, page_key, teams_menu_html, meta=None, team_code='', sp
     if (meta or {}).get('icon') is not None:   # team pages: the team's logo, not the sport icon
         out = out.replace('__PAGE_ICON__', meta['icon'], 1)
     section = PAGE_SECTION.get(page_key) or (meta or {}).get('section')
-    if (meta or {}).get('desc') and section in ('preview', 'guide'):   # their own description, not the sport's
+    if (meta or {}).get('desc') and section in ('preview', 'guide', 'bestbets'):   # their own description, not the sport's
         out = out.replace('__META_DESC__', re.sub(r'<[^>]+>', '', meta['desc']), 1)
     out = apply_sport(out, sport, section)
     out = out.replace('__EMPTY_HTML__', empty_html)
@@ -1231,7 +1231,7 @@ def write_sport_extras(template):
 
 
 # old addresses -> where they live now (a stub that forwards, with a canonical)
-MOVED = {'daily': 'preview/', 'on-tap': 'preview/', 'learn': 'betting-guides/'}
+MOVED = {'daily': 'best-bets/', 'on-tap': 'best-bets/', 'learn': 'betting-guides/'}
 
 
 # team pages whose code changed: old folder -> new (Montreal: MON -> MTL, 2026-11-18)
@@ -1267,11 +1267,72 @@ def write_stub(old_dir, new_dir):
         f.write(redirect_page_html(up + new_dir, keep_query=True, canonical=seo.site_url() + new_dir))
 
 
+def retire_previews():
+    """Preview is retired (Chris, Dec 13: Best Bets replaces it): every
+    Preview page forwards to the Best Bets hub of its sport (or all sports)."""
+    n = 0
+    tops = [('preview', 'best-bets/')] + [(f"{sp['slug']}/preview", f"{sp['slug']}/best-bets/") for sp in sports.SPORTS]
+    for top, target in tops:
+        base = os.path.join(ROOT, top)
+        dirs = [top + '/']
+        if os.path.isdir(base):
+            for d, subs, files in os.walk(base):
+                rel = os.path.relpath(d, ROOT).replace(os.sep, '/') + '/'
+                if rel not in dirs:
+                    dirs.append(rel)
+        for d in dirs:
+            write_stub(d, target)
+            n += 1
+    for key, day, _ in preview.dated_keys():   # the old On Tap addresses
+        write_stub(f'on-tap/{day}/' + ('' if key == daily.ALL else sports.BY_KEY[key]['slug'] + '/'),
+                   'best-bets/' if key == daily.ALL else f"{sports.BY_KEY[key]['slug']}/best-bets/")
+    for sp in sports.SPORTS:
+        write_stub(f"{sp['slug']}/on-tap/", f"{sp['slug']}/best-bets/")
+    return n
+
+
+def write_best_bets(template, now_utc):
+    """Best Bets (scripts/best_bets.py): Bet it or fade it for the coming
+    games, every live article, the hubs, CD's page, forwards for articles
+    taken down, and the admin's queue (ops-n2viaz/bestbets.json)."""
+    import best_bets
+    bf = best_bets.betfade_all(now_utc)
+    bare = template.replace('__GUIDES_BLOCK__', '')
+
+    def render_sport(sp, title, desc, body, page_dir):
+        meta = {'title': html_lib.escape(title), 'h1': '', 'section': 'bestbets', 'desc': html_lib.escape(desc)}
+        out = render_page(bare, 'sport', '', meta=meta, sport=sp, sport_body=body)
+        out = re.sub(r'\s*<div class="page-head">.*?</div>\n', '\n', out, count=1, flags=re.S)   # the page has its own H1
+        return lighten(out, page_dir)
+    status = [(sp, '', True, '') for sp in sports.LAUNCHED]
+    n = 0
+    for key, d, t, desc, build, img, noindex, kind in best_bets.pages(now_utc):
+        if key is None:
+            depth = '../' * d.count('/')
+            out = home.page(t, desc[:300], build(depth), status, depth=depth, noindex=noindex, current='picks').replace('__LOGO_SVG__', LOGO_SVG)
+        else:
+            out = render_sport(sports.BY_KEY[key], t, desc[:300], build('__ROOT__/'), d)
+        if img:
+            out = out.replace('</title>', '</title>' + preview.share_meta(img), 1)
+        os.makedirs(os.path.join(ROOT, d), exist_ok=True)
+        with open(os.path.join(ROOT, d, 'index.html'), 'w', encoding='utf-8') as f:
+            f.write(out)
+        n += 1
+    for old, hub in best_bets.taken_down(now_utc):
+        write_stub(old, hub)
+    best_bets.write_admin(now_utc)
+    return {'pages': n, 'betfade': bf}
+
+
 def write_previews(template, now_utc):
     """Preview's pages (scripts/preview.py), the old On Tap addresses
     forwarding to them, and, while sports.PICKS_LIVE is False, the Picks
-    pages forwarding to them too."""
+    pages forwarding to them too. Retired (Dec 13): forwards to Best Bets."""
     bare = template.replace('__GUIDES_BLOCK__', '')
+    if not sports.PREVIEW_LIVE:
+        retire_previews()
+        write_picks_pages(bare, now_utc)
+        return
 
     def render_sport(sp, title, desc, body, page_dir, noindex):
         meta = {'title': html_lib.escape(title), 'h1': '', 'section': 'preview', 'desc': html_lib.escape(desc)}
@@ -1312,6 +1373,8 @@ def write_picks_pages(bare, now_utc=None):
         body = f'<div class="pk-none"><p class="fr-empty">{PICKS_NONE}</p></div>'
         if sports.PICKS_LIVE and S and sp['key'] in S:
             body = picks_pages.sport_body(S[sp['key']], leans.get(sp['key']) or [], now_utc=now_utc)
+        import best_bets
+        body = best_bets.picks_tabs('__ROOT__/', sp['key'], on='picks') + body   # Picks | Best Bets (Chris, Dec 13)
         out = render_page(bare, 'sport', '', meta=meta, sport=sp, sport_body=body)
         if not sports.PICKS_LIVE and 'name="robots"' not in out:
             out = out.replace('</title>', '</title>\n' + NOINDEX, 1)
@@ -1835,6 +1898,12 @@ def main():
         print('RTYB Edge (more):', edge_more.build())
     except Exception as e:   # never stops the build
         print(f'RTYB Edge (more): skipped ({e})')
+    try:   # Best Bets (Chris, Dec 13): Bet it or fade it, the articles, hubs and author page, the admin's queue
+        print('Best Bets:', write_best_bets(template, now_utc))
+    except Exception as e:   # never stops the build
+        import traceback
+        traceback.print_exc()
+        print(f'Best Bets: skipped ({e!r})')
     sitemap_urls = seo.finish()
     print('content/seo: {title} titles, {description} descriptions, {about} About blocks'.format(**seo.COUNTS))
     dashed = hyphens.plain_files()   # plain hyphens in everything written, content/ included

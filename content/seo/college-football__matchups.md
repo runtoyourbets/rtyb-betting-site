@@ -18,7 +18,7 @@ Tempo against tempo. Two up-tempo offenses push the first quarter total; two gro
 
 ## More College Football first quarter and first half betting
 
-[College Football Home](/college-football/) · [College Football Odds](/college-football/odds/) · [College Football Trends](/college-football/trends/) · [College Football Stats](/college-football/stats/) · [College Football Splits](/college-football/stats/splits/) · [College Football Teams](/college-football/teams/) · [College Football Preview](/college-football/preview/) · [College Football Betting Guide](/college-football/betting-guide/)
+[College Football Home](/college-football/) · [College Football Odds](/college-football/odds/) · [College Football Trends](/college-football/trends/) · [College Football Stats](/college-football/stats/) · [College Football Splits](/college-football/stats/splits/) · [College Football Teams](/college-football/teams/) · [College Football Best Bets](/college-football/best-bets/) · [College Football Betting Guide](/college-football/betting-guide/)
 
 ## Matchups in other sports
 

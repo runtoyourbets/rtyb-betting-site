@@ -26,7 +26,7 @@ Check the [trends](/college-baseball/trends/), then get the [best price](/colleg
 
 ## More College Baseball betting
 
-[College Baseball Home](/college-baseball/) · [College Baseball Matchups](/college-baseball/matchups/) · [College Baseball Odds](/college-baseball/odds/) · [College Baseball Trends](/college-baseball/trends/) · [College Baseball Stats](/college-baseball/stats/) · [College Baseball Splits](/college-baseball/stats/splits/) · [College Baseball Teams](/college-baseball/teams/) · [College Baseball Preview](/college-baseball/preview/) · [College Baseball Betting Guide](/college-baseball/betting-guide/)
+[College Baseball Home](/college-baseball/) · [College Baseball Matchups](/college-baseball/matchups/) · [College Baseball Odds](/college-baseball/odds/) · [College Baseball Trends](/college-baseball/trends/) · [College Baseball Stats](/college-baseball/stats/) · [College Baseball Splits](/college-baseball/stats/splits/) · [College Baseball Teams](/college-baseball/teams/) · [College Baseball Best Bets](/college-baseball/best-bets/) · [College Baseball Betting Guide](/college-baseball/betting-guide/)
 
 ## First-segment betting in other sports
 

@@ -23,7 +23,7 @@ Starters carry the first quarter. Check who's in before you trust a trend. And I
 
 ## More WNBA first quarter and first half betting
 
-[WNBA Home](/wnba/) · [WNBA Matchups](/wnba/matchups/) · [WNBA Odds](/wnba/odds/) · [WNBA Stats](/wnba/stats/) · [WNBA Splits](/wnba/stats/splits/) · [WNBA Teams](/wnba/teams/) · [WNBA Preview](/wnba/preview/) · [WNBA Betting Guide](/wnba/betting-guide/)
+[WNBA Home](/wnba/) · [WNBA Matchups](/wnba/matchups/) · [WNBA Odds](/wnba/odds/) · [WNBA Stats](/wnba/stats/) · [WNBA Splits](/wnba/stats/splits/) · [WNBA Teams](/wnba/teams/) · [WNBA Best Bets](/wnba/best-bets/) · [WNBA Betting Guide](/wnba/betting-guide/)
 
 ## Betting trends in other sports
 

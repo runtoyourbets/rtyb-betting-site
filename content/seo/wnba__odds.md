@@ -33,7 +33,7 @@ Small numbers, so shop the half point first and the price second.
 
 ## More WNBA first quarter and first half betting
 
-[WNBA Home](/wnba/) · [WNBA Matchups](/wnba/matchups/) · [WNBA Trends](/wnba/trends/) · [WNBA Stats](/wnba/stats/) · [WNBA Splits](/wnba/stats/splits/) · [WNBA Teams](/wnba/teams/) · [WNBA Preview](/wnba/preview/) · [WNBA Betting Guide](/wnba/betting-guide/)
+[WNBA Home](/wnba/) · [WNBA Matchups](/wnba/matchups/) · [WNBA Trends](/wnba/trends/) · [WNBA Stats](/wnba/stats/) · [WNBA Splits](/wnba/stats/splits/) · [WNBA Teams](/wnba/teams/) · [WNBA Best Bets](/wnba/best-bets/) · [WNBA Betting Guide](/wnba/betting-guide/)
 
 ## Odds in other sports
 

@@ -18,7 +18,7 @@ Teams coming off a shutout loss. That row tells you whether a bad night carries 
 
 ## More MLB first inning and first five betting
 
-[MLB Home](/mlb/) · [MLB Matchups](/mlb/matchups/) · [MLB Odds](/mlb/odds/) · [MLB Trends](/mlb/trends/) · [MLB Stats](/mlb/stats/) · [MLB Teams](/mlb/teams/) · [MLB Preview](/mlb/preview/) · [MLB Betting Guide](/mlb/betting-guide/)
+[MLB Home](/mlb/) · [MLB Matchups](/mlb/matchups/) · [MLB Odds](/mlb/odds/) · [MLB Trends](/mlb/trends/) · [MLB Stats](/mlb/stats/) · [MLB Teams](/mlb/teams/) · [MLB Best Bets](/mlb/best-bets/) · [MLB Betting Guide](/mlb/betting-guide/)
 
 ## Splits in other sports
 

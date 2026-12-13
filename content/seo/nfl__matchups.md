@@ -18,7 +18,7 @@ Weather and wind sit on first quarter totals. Check them before kickoff.
 
 ## More NFL first quarter and first half betting
 
-[NFL Home](/nfl/) · [NFL Odds](/nfl/odds/) · [NFL Trends](/nfl/trends/) · [NFL Stats](/nfl/stats/) · [NFL Splits](/nfl/stats/splits/) · [NFL Teams](/nfl/teams/) · [NFL Preview](/nfl/preview/) · [NFL Betting Guide](/nfl/betting-guide/)
+[NFL Home](/nfl/) · [NFL Odds](/nfl/odds/) · [NFL Trends](/nfl/trends/) · [NFL Stats](/nfl/stats/) · [NFL Splits](/nfl/stats/splits/) · [NFL Teams](/nfl/teams/) · [NFL Best Bets](/nfl/best-bets/) · [NFL Betting Guide](/nfl/betting-guide/)
 
 ## Matchups in other sports
 

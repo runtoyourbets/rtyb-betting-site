@@ -26,7 +26,7 @@ Start with the [streaks](/nhl/streaks/) and the [Top Moves](/nhl/odds/), check t
 
 ## More NHL first period betting
 
-[NHL Matchups](/nhl/matchups/) · [NHL Odds](/nhl/odds/) · [NHL Trends](/nhl/trends/) · [NHL Stats](/nhl/stats/) · [NHL Splits](/nhl/stats/splits/) · [NHL Teams](/nhl/teams/) · [NHL Preview](/nhl/preview/) · [NHL Betting Guide](/nhl/betting-guide/)
+[NHL Matchups](/nhl/matchups/) · [NHL Odds](/nhl/odds/) · [NHL Trends](/nhl/trends/) · [NHL Stats](/nhl/stats/) · [NHL Splits](/nhl/stats/splits/) · [NHL Teams](/nhl/teams/) · [NHL Best Bets](/nhl/best-bets/) · [NHL Betting Guide](/nhl/betting-guide/)
 
 ## First-segment betting in other sports
 

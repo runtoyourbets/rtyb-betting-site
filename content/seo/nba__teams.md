@@ -22,7 +22,7 @@ Find the teams that win the first quarter and lose the half. That's a team with 
 
 ## More NBA first quarter and first half betting
 
-[NBA Home](/nba/) · [NBA Matchups](/nba/matchups/) · [NBA Odds](/nba/odds/) · [NBA Trends](/nba/trends/) · [NBA Stats](/nba/stats/) · [NBA Splits](/nba/stats/splits/) · [NBA Preview](/nba/preview/) · [NBA Betting Guide](/nba/betting-guide/)
+[NBA Home](/nba/) · [NBA Matchups](/nba/matchups/) · [NBA Odds](/nba/odds/) · [NBA Trends](/nba/trends/) · [NBA Stats](/nba/stats/) · [NBA Splits](/nba/stats/splits/) · [NBA Best Bets](/nba/best-bets/) · [NBA Betting Guide](/nba/betting-guide/)
 
 ## Team records in other sports
 

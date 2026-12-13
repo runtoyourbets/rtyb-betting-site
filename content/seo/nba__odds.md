@@ -33,7 +33,7 @@ Half points matter in the first quarter. -1 and -1.5 are not the same bet, and n
 
 ## More NBA first quarter and first half betting
 
-[NBA Home](/nba/) · [NBA Matchups](/nba/matchups/) · [NBA Trends](/nba/trends/) · [NBA Stats](/nba/stats/) · [NBA Splits](/nba/stats/splits/) · [NBA Teams](/nba/teams/) · [NBA Preview](/nba/preview/) · [NBA Betting Guide](/nba/betting-guide/)
+[NBA Home](/nba/) · [NBA Matchups](/nba/matchups/) · [NBA Trends](/nba/trends/) · [NBA Stats](/nba/stats/) · [NBA Splits](/nba/stats/splits/) · [NBA Teams](/nba/teams/) · [NBA Best Bets](/nba/best-bets/) · [NBA Betting Guide](/nba/betting-guide/)
 
 ## Odds in other sports
 

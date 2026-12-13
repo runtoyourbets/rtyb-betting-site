@@ -331,6 +331,77 @@
   .gl-side select { flex: 1; min-width: 0; }
   .gl-at, .gl-when { color: var(--text-muted); }
   @media (max-width: 640px) { .gl-row { grid-template-columns: 1fr; } .gl-at { display: none; } }
+  /* ---- theme (Chris, Dec 13): Auto follows the device, Dark / Light pin it (localStorage rtyb-admin-theme) ---- */
+  :root[data-theme="dark"] {
+    --bg: #0B0F14; --panel: #121820; --panel-2: #1A222C; --panel-3: #212B37;
+    --border: #263140; --border-soft: #1D2733; --text: #EAEEF3;
+    --text-muted: #8B96A5; --text-faint: #5C6B7A; --accent: #A78BFA; --on-accent: #0B0F14;
+    --good: #33D17A; --good-dim: #17462C; --bad: #FF4D6A; --bad-dim: #4A1620;
+    --gold-text: var(--gold); --gold-chip: color-mix(in srgb, var(--gold) 14%, transparent);
+    color-scheme: dark;
+  }
+  :root[data-theme="light"] {
+    --bg: #F3F5F8; --panel: #FFFFFF; --panel-2: #F7F9FB; --panel-3: #EDF1F5;
+    --border: #DCE2E9; --border-soft: #E7EBEF; --text: #12181F;
+    --text-muted: #5B6674; --text-faint: #8891A0; --accent: #6D4AD4; --on-accent: #FFFFFF;
+    --good: #158A4B; --good-dim: #E3F6EB; --bad: #D42B49; --bad-dim: #FCE7EA;
+    --gold-text: var(--text); --gold-chip: var(--gold);
+    color-scheme: light;
+  }
+  .theme-pick { display: inline-flex; gap: 2px; margin-left: 12px; padding: 2px; border: 1px solid var(--border); border-radius: 8px; vertical-align: middle; }
+  .theme-pick button { padding: 3px 9px; font-size: 0.72rem; background: none; color: var(--text-muted); border-radius: 6px; }
+  .theme-pick button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+  /* ---- Best Bets tab (Chris, Dec 13) ---- */
+  .bb-top { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .bb-top h2 { margin: 0; }
+  .bb-cap { color: var(--text-muted); font-size: 0.88rem; }
+  .bb-cap b { color: var(--text); }
+  .bb-acts { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+  .bb-q { width: 100%; border-collapse: collapse; margin-top: 12px; }
+  .bb-q td { vertical-align: middle; }
+  .bb-sp { display: inline-block; padding: 2px 7px; border-radius: 5px; background: var(--gold); color: #0B0F14; font-size: 0.7rem; font-weight: 700; }
+  .bb-st { display: inline-block; padding: 2px 9px; border-radius: 999px; border: 1px solid currentColor; font-size: 0.72rem; font-weight: 700; white-space: nowrap; }
+  .bb-st.s-live { color: var(--good); } .bb-st.s-sched { color: var(--accent); } .bb-st.s-take { color: var(--gold-text); border-color: var(--gold); }
+  .bb-st.s-draft { color: var(--text); } .bb-st.s-sug, .bb-st.s-down { color: var(--text-muted); }
+  .bb-why { color: var(--text-muted); font-size: 0.82rem; }
+  .bb-link { background: none; border: 0; padding: 2px 4px; color: var(--accent); font-family: inherit; text-transform: none; font-size: 0.85rem; font-weight: 600; letter-spacing: 0; cursor: pointer; }
+  .bb-help { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+  .bb-help .card { margin: 0; padding: 14px 16px; font-size: 0.85rem; color: var(--text-muted); }
+  .bb-ed { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 20px; align-items: start; }
+  .bb-ed .card h2 { margin-bottom: 10px; }
+  .bb-f { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+  .bb-f input[type=text], .bb-f textarea, .bb-ed input[type=text], .bb-ed textarea { font-family: 'Source Sans 3', sans-serif; font-size: 0.95rem; }
+  .bb-take-card { border-color: var(--gold); }
+  .bb-take-card h2 { color: var(--gold-text); }
+  .bb-drop { border: 2px dashed var(--accent); border-radius: 12px; padding: 18px; text-align: center; color: var(--text-muted); cursor: pointer; }
+  .bb-drop.over { background: var(--panel-2); }
+  .bb-crop { position: relative; margin-top: 10px; cursor: crosshair; }
+  .bb-crop canvas { display: block; width: 100%; height: auto; border-radius: 8px; }
+  .bb-dot { position: absolute; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; border: 2px solid var(--gold); background: color-mix(in srgb, var(--gold) 30%, transparent); pointer-events: none; }
+  .bb-cur { display: block; width: 100%; max-width: 420px; aspect-ratio: 1200 / 630; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); }
+  .bb-bet { display: grid; grid-template-columns: 1.1fr 1fr 1.4fr 0.7fr 0.7fr 0.6fr 32px; gap: 6px; align-items: center; margin-bottom: 6px; }
+  .bb-bet select, .bb-bet input { width: 100%; }
+  .bb-bet-h { color: var(--text-muted); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.04em; }
+  .bb-x { background: none; color: var(--text-muted); padding: 4px; font-size: 1rem; }
+  .bb-bf { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .bb-bf > div { background: var(--panel-2); border-radius: 10px; padding: 10px 12px; font-size: 0.82rem; }
+  .bb-bf b { display: block; margin-bottom: 6px; font-size: 0.85rem; }
+  .bb-bf label { display: flex; gap: 6px; align-items: flex-start; text-transform: none; letter-spacing: 0; font-size: 0.82rem; color: var(--text); margin-bottom: 4px; }
+  .bb-chk { display: flex; gap: 8px; align-items: center; font-size: 0.88rem; margin-bottom: 4px; }
+  .bb-chk .ok { color: var(--good); font-weight: 700; } .bb-chk .no { color: var(--bad); font-weight: 700; }
+  .bb-tg { display: flex; align-items: center; gap: 8px; font-size: 0.88rem; text-transform: none; letter-spacing: 0; color: var(--text); margin: 6px 0; }
+  .bb-pub { position: sticky; top: 12px; }
+  .bb-pub .publish { background: var(--gold); color: #0B0F14; }
+  .bb-card-prev { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--panel-2); font-size: 0.85rem; }
+  .bb-card-prev img { display: block; width: 100%; aspect-ratio: 1200 / 630; object-fit: cover; }
+  .bb-card-prev div { padding: 8px 10px; }
+  .bb-danger { background: none; border: 1px solid var(--bad); color: var(--bad); }
+  @media (max-width: 900px) { .bb-ed { grid-template-columns: 1fr; } .bb-pub { position: static; } .bb-help, .bb-bf { grid-template-columns: 1fr; } }
+  @media (max-width: 640px) {
+    .bb-bet { grid-template-columns: 1fr 1fr; } .bb-bet-head { display: none; }
+    .bb-q thead { display: none; } .bb-q tr { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; padding: 10px 0; border-bottom: 1px solid var(--border-soft); }
+    .bb-q td { border: 0; padding: 2px 0; } .bb-q td.bb-why-td { grid-column: 1 / -1; }
+  }
 </style>
 </head>
 <body>
@@ -347,10 +418,12 @@
 
   <div id="main" hidden>
     <h1>RTYB - Admin</h1>
-    <p class="sub">Members, Matchups Tool, Results Tool, Preview&rsquo;s drafts, Definitions, the sportsbooks and the site settings. <a href="#" id="signOut" style="color:var(--text-muted)">Sign out</a></p>
+    <p class="sub">Members, Best Bets, the sportsbooks, goalies, Edge, Definitions, RTYB 101 and the site settings. <a href="#" id="signOut" style="color:var(--text-muted)">Sign out</a>
+      <span class="theme-pick" role="group" aria-label="Theme"><button type="button" data-theme-pick="auto">Auto</button><button type="button" data-theme-pick="dark">Dark</button><button type="button" data-theme-pick="light">Light</button></span></p>
     <div class="seg-tabs" id="viewTabs" style="margin-bottom:14px">
       <button type="button" data-view="members" aria-pressed="true">Members</button>
-      <button type="button" data-view="drafts" aria-pressed="false">Preview</button>
+      <button type="button" data-view="bestbets" aria-pressed="false">Best Bets</button>
+      <button type="button" data-view="drafts" aria-pressed="false" hidden>Preview</button><!-- Dec 13 (Chris): Best Bets replaces Preview -->
       <button type="button" data-view="books" aria-pressed="false">Books</button>
       <button type="button" data-view="goalies" aria-pressed="false">Goalies</button>
       <button type="button" data-view="edge" aria-pressed="false">Edge</button>
@@ -434,6 +507,25 @@
       <div class="df-filters"><select id="dfSport" aria-label="Sport"></select><select id="dfState" aria-label="Status"><option value="">All</option><option value="needs">Needs definition</option><option value="draft">Draft</option><option value="live">Live</option></select><input type="text" id="dfSearch" placeholder="Search names and text" aria-label="Search"></div>
       <div class="pv-warn" id="dfWarn" hidden></div>
       <div class="card"><div class="pv-cols df-cols"><div class="df-list" id="dfList"><p class="empty">Loading&hellip;</p></div><div id="dfEdit"><p class="empty">Pick an entry.</p></div></div></div>
+    </div>
+
+    <div id="bbView" hidden>
+      <div id="bbQueue">
+        <div class="card">
+          <div class="bb-top"><h2>Best Bets</h2><span class="bb-cap" id="bbCap"></span>
+            <span class="bb-acts"><button class="save" type="button" id="bbReload">Reload</button><button class="publish" type="button" id="bbNew">+ Write one for any game</button></span></div>
+          <p class="sub" style="margin-bottom:0">One article per game: your Take and bets, the Betting Desk&rsquo;s angle, the numbers pulled from the site. Every morning the drafter ranks the next days&rsquo; games (trends, Line Check moves, bowls) and drafts the best ones up to the daily cap. Nothing goes live until you Publish.</p>
+          <div class="seg-tabs" id="bbFilter"><button type="button" data-f="today" aria-pressed="true">Today</button><button type="button" data-f="tomorrow" aria-pressed="false">Tomorrow</button><button type="button" data-f="week" aria-pressed="false">Next 7 days</button><button type="button" data-f="sched" aria-pressed="false">Scheduled</button><button type="button" data-f="live" aria-pressed="false">Live</button><button type="button" data-f="past" aria-pressed="false">Graded</button></div>
+          <p class="status" id="bbStatus"></p>
+          <table class="bb-q"><thead><tr><th>Sport</th><th>Game</th><th>Kickoff ET</th><th>Status</th><th>Why it&rsquo;s suggested</th><th></th></tr></thead><tbody id="bbBody"><tr><td colspan="6" class="empty">Loading&hellip;</td></tr></tbody></table>
+        </div>
+        <div class="bb-help">
+          <div class="card"><b>How the queue fills.</b> Each morning from the draft time the drafter writes the headline, summary and The Angle for the top games, up to the daily cap per day (bowls 2 days out). Write one for any other game from + Write one.</div>
+          <div class="card"><b>Home and sport pages.</b> Pinned first, then soonest kickoff, 3 at a time. Each one leaves Home at its kickoff and stays on the hubs and its own page, graded after the final at the price you posted.</div>
+          <div class="card" id="bbSettings"><b>Settings</b></div>
+        </div>
+      </div>
+      <div id="bbEditor" hidden></div>
     </div>
 
     <div id="draftsView" hidden>
@@ -595,6 +687,7 @@
   var WORKER_URL = "https://rtyb-admin.cdavid1919.workers.dev";
 
   var SECRET_KEY = 'rtybAdminSecret';
+  window.RTYBAdmin = { worker: function() { return WORKER_URL; }, secret: function() { return getSecret(); }, gate: function(m) { clearSecret(); showGate(m); } };
 
   // Games before this date don't show up in the date dropdown at all --
   // there's nothing to manage for them any more.
@@ -3233,12 +3326,14 @@
     document.getElementById('booksView').hidden = v !== 'books';
     document.getElementById('goaliesView').hidden = v !== 'goalies';
     document.getElementById('edgeView').hidden = v !== 'edge';
+    document.getElementById('bbView').hidden = v !== 'bestbets';
+    if (v === 'bestbets' && window.bbOpen) window.bbOpen();
     if (v === 'edge' && !edgeLoaded) { edgeLoaded = true; loadEdge(); }
     if (v === 'goalies' && !glLoaded) { glLoaded = true; loadGoalies(); }
     document.getElementById('membersView').hidden = v !== 'members';
     if (v === 'members' && !mbLoaded) { mbLoaded = true; mbLoad(); }
     if (v === 'tools' && !toolsLoaded) { toolsLoaded = true; loadAll(); loadSports(); }   // Dec 4: the hidden tab's big files load only when it opens
-    document.querySelector('.wrap').classList.toggle('wide', v === 'drafts' || v === 'defs' || v === 'books' || v === 'r101');
+    document.querySelector('.wrap').classList.toggle('wide', v === 'drafts' || v === 'defs' || v === 'books' || v === 'r101' || v === 'bestbets');
     if (v === 'books' && !booksLoaded) { booksLoaded = true; loadBooks(); }
     if (v === 'drafts' && !draftsLoaded) { draftsLoaded = true; loadDrafts(); }
     if (v === 'site' && !siteLoaded) { siteLoaded = true; loadSite(); }
@@ -3305,6 +3400,445 @@
   } else {
     showGate('');
   }
+})();
+</script>
+<script>
+/* Best Bets tab (Chris, Dec 13; scripts/best_bets.py): the queue (ops-n2viaz/bestbets.json, built every
+   refresh, plus the articles read live through the Worker's /bestbets/list) and one editor per game.
+   Saves go to /bestbets/save (content/best-bets/{id}.json); images are cut here to 1200x630 and sent as
+   WebP 400 / 800 / 1200 + a 1200 JPEG (/bestbets/image); Draft with AI starts draft.yml (/bestbets/draft). */
+(function() {
+  'use strict';
+  // ---- theme: Auto | Dark | Light
+  var THEME_KEY = 'rtyb-admin-theme';
+  function applyTheme(t) {
+    if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t); else document.documentElement.removeAttribute('data-theme');
+    document.querySelectorAll('[data-theme-pick]').forEach(function(b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-theme-pick') === (t || 'auto'))); });
+  }
+  var saved = 'auto';
+  try { saved = localStorage.getItem(THEME_KEY) || 'auto'; } catch (e) {}
+  applyTheme(saved);
+  document.addEventListener('click', function(e) {
+    var b = e.target.closest && e.target.closest('[data-theme-pick]');
+    if (!b) return;
+    var t = b.getAttribute('data-theme-pick');
+    try { localStorage.setItem(THEME_KEY, t); } catch (x) {}
+    applyTheme(t);
+  });
+
+  var A = window.RTYBAdmin;
+  var D = null;            // bestbets.json
+  var ARTS = {};           // id -> article (the Worker's copy wins)
+  var BF = {};             // sport slug -> betfade.json games
+  var FILTER = 'today';
+  var ED = null;           // the article being edited
+  var IMG = null;          // {img, focus: [x, y]} a new upload not yet sent
+  var $ = function(id) { return document.getElementById(id); };
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function(c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function todayET(offset) {
+    var d = new Date(Date.now() + (offset || 0) * 86400000);
+    var p = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(d), o = {};
+    p.forEach(function(x) { o[x.type] = x.value; });
+    return o.year + '-' + o.month + '-' + o.day;
+  }
+  function whenET(iso) {
+    if (!iso) return '';
+    try { return new Date(iso).toLocaleString('en-US', { timeZone: 'America/New_York', weekday: 'short', hour: 'numeric', minute: '2-digit' }); } catch (e) { return iso; }
+  }
+  function etOffset(d) {   // "-05:00" / "-04:00" for that moment in New York
+    try {
+      var s = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', timeZoneName: 'shortOffset' }).formatToParts(d).filter(function(p) { return p.type === 'timeZoneName'; })[0].value;
+      var m = s.match(/GMT([+-])(\d+)/); return m ? m[1] + ('0' + m[2]).slice(-2) + ':00' : '-05:00';
+    } catch (e) { return '-05:00'; }
+  }
+  function localToIso(v) {   // a datetime-local value read as New York time -> ISO UTC
+    if (!v) return null;
+    var guess = new Date(v + ':00' + etOffset(new Date(v + ':00Z')));
+    return guess.toISOString().slice(0, 19) + 'Z';
+  }
+  function isoToLocal(iso) {
+    if (!iso) return '';
+    var d = new Date(iso), p = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(d), o = {};
+    p.forEach(function(x) { o[x.type] = x.value; });
+    return o.year + '-' + o.month + '-' + o.day + 'T' + (o.hour === '24' ? '00' : o.hour) + ':' + o.minute;
+  }
+  function signed(x) { if (x == null || x === '') return ''; var n = Number(x); return n > 0 ? '+' + n : String(n); }
+
+  function call(path, body) {
+    return fetch(A.worker() + path, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Admin-Secret': A.secret() }, body: JSON.stringify(body || {}) })
+      .then(function(r) {
+        if (r.status === 401) { A.gate('Session expired -- enter the password again.'); throw new Error('unauthorized'); }
+        return r.json().then(function(j) { if (!r.ok || !j.ok) throw new Error(j.error || ('HTTP ' + r.status)); return j; });
+      });
+  }
+  function status(el, msg, kind) { el.className = 'status' + (kind ? ' ' + kind : ''); el.textContent = msg || ''; }
+
+  function load() {
+    status($('bbStatus'), 'Loading…');
+    var built = fetch('bestbets.json?t=' + Date.now(), { cache: 'no-store' }).then(function(r) { return r.ok ? r.json() : null; }).catch(function() { return null; });
+    var live = call('/bestbets/list').then(function(j) { return j.articles; }).catch(function(e) { return { error: e.message }; });
+    return Promise.all([built, live]).then(function(x) {
+      D = x[0] || { sports: {}, games: [], articles: [], settings: {}, urls: {} };
+      ARTS = {};
+      (D.articles || []).forEach(function(a) { ARTS[a.id] = a; });
+      if (Array.isArray(x[1])) x[1].forEach(function(a) { ARTS[a.id] = a; });
+      status($('bbStatus'), x[1] && x[1].error ? 'Couldn’t read the latest saves (' + x[1].error + '); showing the last build’s. If it says Unknown endpoint, the Worker needs a redeploy.' : '', x[1] && x[1].error ? 'err' : '');
+      renderSettings();
+      render();
+    });
+  }
+
+  function games() {   // queue rows: every candidate game, plus articles whose game isn't in the queue
+    var rows = [], seen = {};
+    (D.games || []).forEach(function(g) { seen[g.aid] = 1; rows.push({ g: g, a: ARTS[g.aid] || null }); });
+    Object.keys(ARTS).forEach(function(id) { if (!seen[id]) rows.push({ g: null, a: ARTS[id] }); });
+    return rows;
+  }
+  function stateOf(r, now) {
+    var a = r.a;
+    if (!a) return ['Suggested', 's-sug'];
+    if (a.status === 'down') return ['Taken down', 's-down'];
+    if (a.status === 'live') {
+      if (a.go_live && new Date(a.go_live) > now) return ['Scheduled ' + whenET(a.go_live), 's-sched'];
+      if (a.start && new Date(a.start) <= now) return ['Live · started', 's-live'];
+      return [a.show === 'none' ? 'Live · not on Home' : 'Live · on Home until ' + (a.show && a.show !== 'kickoff' ? whenET(a.show) : 'kickoff'), 's-live'];
+    }
+    if (!(a.take || '').trim()) return ['Needs CD’s Take', 's-take'];
+    return [(a.drafted ? 'Drafted' : 'Draft') + ((r.g && r.g.bowl) ? ' · bowl' : ''), 's-draft'];
+  }
+  function dateOf(r) { return (r.a && r.a.date) || (r.g && r.g.date) || ''; }
+  function startOf(r) { return (r.a && r.a.start) || (r.g && r.g.start) || ''; }
+
+  function render() {
+    var now = new Date(), t0 = todayET(0), t1 = todayET(1), t7 = todayET(7);
+    var rows = games().filter(function(r) {
+      var d = dateOf(r), a = r.a, st = startOf(r);
+      if (FILTER === 'today') return d === t0;
+      if (FILTER === 'tomorrow') return d === t1;
+      if (FILTER === 'week') return d >= t0 && d <= t7;
+      if (FILTER === 'sched') return a && a.status === 'live' && a.go_live && new Date(a.go_live) > now;
+      if (FILTER === 'live') return a && a.status === 'live' && (!st || new Date(st) > now);
+      if (FILTER === 'past') return a && a.status === 'live' && st && new Date(st) <= now;
+      return true;
+    });
+    rows.sort(function(x, y) {
+      var ax = x.a ? 0 : 1, ay = y.a ? 0 : 1;
+      if (FILTER === 'past') return startOf(y) < startOf(x) ? -1 : 1;
+      return ax - ay || (startOf(x) < startOf(y) ? -1 : 1);
+    });
+    var capN = (D.settings || {}).cap || 6;
+    var today = Object.keys(ARTS).filter(function(id) { var a = ARTS[id]; return a.date === t0 && a.status === 'live'; }).length;
+    $('bbCap').innerHTML = 'Today: <b>' + today + ' of ' + capN + '</b> live or scheduled';
+    $('bbBody').innerHTML = rows.length ? rows.map(function(r) {
+      var g = r.g, a = r.a, sp = (a && a.sport) || g.sport, lab = ((D.sports || {})[sp] || {}).label || sp.toUpperCase();
+      var name = g ? g.away.name + ' @ ' + g.home.name : (a.headline || a.id).split(' Best Bets')[0].replace(' vs ', ' @ ');
+      var st = stateOf(r, now);
+      var key = a ? a.id : g.aid;
+      var acts = a ? '<button class="bb-link" data-open="' + esc(key) + '">' + (st[1] === 's-take' ? 'Write Take' : 'Edit') + '</button>' +
+        (a.status === 'live' ? ' <a class="bb-link" target="_blank" href="../' + esc(pageOf(a)) + '">View</a>' : '')
+        : '<button class="bb-link" data-write="' + esc(g.aid) + '">Write one</button> <button class="bb-link" data-ai="' + esc(g.aid) + '">Draft with AI</button>';
+      return '<tr><td><span class="bb-sp">' + esc(lab) + '</span></td><td><b>' + esc(name) + '</b></td><td>' + esc(whenET(startOf(r))) + '</td>' +
+        '<td><span class="bb-st ' + st[1] + '">' + esc(st[0]) + '</span></td><td class="bb-why-td"><span class="bb-why">' + esc(g ? (g.why || []).join(' · ') : '') + '</span></td><td>' + acts + '</td></tr>';
+    }).join('') : '<tr><td colspan="6" class="empty">Nothing here. ' + (FILTER === 'today' ? 'No games with lines today, or the refresh hasn’t built the queue yet.' : '') + '</td></tr>';
+  }
+  function pageOf(a) {
+    if ((D.urls || {})[a.id]) return D.urls[a.id];
+    var sp = (D.sports || {})[a.sport] || {}, m = a.id.match(/^[a-z0-9]+-(\d{4}-\d{2}-\d{2})-(.+)$/);
+    return (sp.slug || a.sport) + '/best-bets/' + (m ? m[2] + '-' + m[1] : a.id) + '/';
+  }
+
+  function renderSettings() {
+    var s = D.settings || {};
+    $('bbSettings').innerHTML = '<b>Settings</b>' +
+      '<label class="bb-tg">Daily cap <input type="number" id="bbCapIn" min="1" max="12" value="' + esc(s.cap || 6) + '" style="width:64px"></label>' +
+      '<label class="bb-tg"><input type="checkbox" id="bbTakeIn"' + (s.take_required !== false ? ' checked' : '') + '> CD’s Take required to publish</label>' +
+      '<label class="bb-tg">Draft days ahead <input type="number" id="bbDaysIn" min="0" max="7" value="' + esc(s.draft_days == null ? 2 : s.draft_days) + '" style="width:64px"></label>' +
+      '<label class="bb-tg">Draft from (ET) <input type="text" id="bbTimeIn" value="' + esc(s.draft_time || '08:00') + '" style="width:80px"></label>' +
+      '<button class="save" type="button" id="bbSetSave">Save settings</button><p class="status" id="bbSetStatus"></p>';
+  }
+
+  // ---- the editor
+  function newArticle(g) {
+    var sp = (D.sports || {})[g.sport] || {}, segs = (sp.segs || []).filter(function(s) { return s.key !== 'game'; }).map(function(s) { return s.label; }).slice(0, 2);
+    var d = new Date(g.date + 'T12:00:00Z'), mon = d.toLocaleString('en-US', { month: 'short', timeZone: 'UTC' });
+    return { id: g.aid, sport: g.sport, game: g.id, date: g.date, away: g.away.slug, home: g.home.slug, start: g.start, status: 'draft',
+      headline: g.away.name + ' vs ' + g.home.name + ' Best Bets: ' + (g.sport === 'ncaabase' ? 'Run Line & Total' : segs.join(' & ')) + ' Picks (' + mon + ' ' + d.getUTCDate() + ')',
+      dek: '', take: '', angle: '', bets: [], bf_off: [], image: null, go_live: null, show: 'kickoff', pin: false, team_pages: true, published: null };
+  }
+  function gameOf(a) { return (D.games || []).filter(function(g) { return g.aid === a.id; })[0] || null; }
+
+  function open(a) {
+    ED = JSON.parse(JSON.stringify(a)); IMG = null;
+    $('bbQueue').hidden = true; $('bbEditor').hidden = false;
+    var sp = (D.sports || {})[ED.sport] || {};
+    var bfLoad = BF[sp.slug] ? Promise.resolve(BF[sp.slug]) : fetch('../' + sp.slug + '/betfade.json?t=' + Date.now(), { cache: 'no-store' }).then(function(r) { return r.ok ? r.json() : {}; }).then(function(j) { BF[sp.slug] = j.games || {}; return BF[sp.slug]; }).catch(function() { return {}; });
+    bfLoad.then(drawEditor);
+    window.scrollTo(0, 0);
+  }
+
+  function segOpts(g, cur) {
+    var sp = (D.sports || {})[ED.sport] || {}, mk = (g && g.markets) || {};
+    return (sp.segs || []).filter(function(s) { return mk[s.key] || s.key === cur; }).map(function(s) {
+      return '<option value="' + s.key + '"' + (s.key === cur ? ' selected' : '') + '>' + esc(s.label) + '</option>'; }).join('');
+  }
+  function sideOpts(g, mk, cur) {
+    var opts = mk === 'total' ? [['over', 'Over'], ['under', 'Under']] : [['away', g ? g.away.name : 'Away'], ['home', g ? g.home.name : 'Home']];
+    return opts.map(function(o) { return '<option value="' + o[0] + '"' + (o[0] === cur ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('');
+  }
+  function fill(b, g) {   // the best line and price now
+    var row = (((g && g.markets) || {})[b.seg] || {})[b.mk] || {}, x = row[b.side];
+    if (x) { b.line = b.mk === 'ml' ? null : x[0]; b.price = x[1]; }
+  }
+  function betRows(g) {
+    var sp = (D.sports || {})[ED.sport] || {};
+    return '<div class="bb-bet bb-bet-head"><span class="bb-bet-h">Segment</span><span class="bb-bet-h">Market</span><span class="bb-bet-h">Side</span><span class="bb-bet-h">Line</span><span class="bb-bet-h">Price</span><span class="bb-bet-h">Units</span><span></span></div>' +
+      (ED.bets || []).map(function(b, i) {
+        return '<div class="bb-bet" data-bet="' + i + '"><select data-k="seg">' + segOpts(g, b.seg) + '</select>' +
+          '<select data-k="mk"><option value="ats"' + (b.mk === 'ats' ? ' selected' : '') + '>' + esc(sp.spread || 'Spread') + '</option><option value="ml"' + (b.mk === 'ml' ? ' selected' : '') + '>Moneyline</option><option value="total"' + (b.mk === 'total' ? ' selected' : '') + '>Total</option></select>' +
+          '<select data-k="side">' + sideOpts(g, b.mk, b.side) + '</select>' +
+          '<input type="text" data-k="line" value="' + esc(b.mk === 'ml' ? '' : (b.mk === 'total' ? (b.line == null ? '' : b.line) : signed(b.line))) + '"' + (b.mk === 'ml' ? ' disabled placeholder="ML"' : '') + '>' +
+          '<input type="text" data-k="price" value="' + esc(signed(b.price)) + '">' +
+          '<select data-k="u">' + [0.5, 1, 1.5, 2, 3, 4, 5].map(function(u) { return '<option value="' + u + '"' + (Number(b.u) === u ? ' selected' : '') + '>' + u + 'u</option>'; }).join('') + '</select>' +
+          '<button type="button" class="bb-x" data-del="' + i + '" aria-label="Remove">×</button></div>';
+      }).join('') + ((ED.bets || []).length < 3 ? '<button class="bb-link" type="button" id="bbAddBet">+ Add a bet</button>' : '');
+  }
+  function bfHtml(games) {
+    var g = (games || {})[String(ED.game)], off = {};
+    (ED.bf_off || []).forEach(function(x) { off[x] = 1; });
+    if (!g) return '<p class="empty">No Bet it or fade it lines for this game yet (they build for the next days’ games with enough history).</p>';
+    var T = { bet_a: 'Why bet the ' + g.an, fade_a: 'Why fade the ' + g.an, bet_h: 'Why bet the ' + g.hn, fade_h: 'Why fade the ' + g.hn, over: 'Why the Over', under: 'Why the Under' };
+    return '<div class="bb-bf">' + ['bet_a', 'fade_a', 'bet_h', 'fade_h', 'over', 'under'].map(function(k) {
+      var b = g.boxes[k] || { free: [], more: 0 };
+      return '<div><b>' + esc(T[k]) + '</b>' + (b.free.length ? b.free.map(function(it) {
+        return '<label><input type="checkbox" data-bf="' + esc(it.id) + '"' + (off[it.id] ? '' : ' checked') + '> ' + esc(it.t) + '</label>'; }).join('') : '<span class="empty">Nothing yet</span>') +
+        (b.more ? '<span class="note">+' + b.more + ' Premium lines</span>' : '') + '</div>';
+    }).join('') + '</div>';
+  }
+  function imgSrc() {
+    if (!ED.image || !ED.image.v) return '';
+    return '../assets/best-bets/' + ED.id + '/1200.jpg?v=' + ED.image.v;
+  }
+  function checks() {
+    var take = (D.settings || {}).take_required !== false;
+    return [['Headline', !!(ED.headline || '').trim()], ['At least 1 bet', (ED.bets || []).length > 0],
+      ['CD’s Take' + (take ? '' : ' (optional)'), !take || !!(ED.take || '').trim()], ['Image (or the auto card)', true]];
+  }
+  function drawEditor(bfGames) {
+    var g = gameOf(ED), sp = (D.sports || {})[ED.sport] || {};
+    var ok = checks().every(function(c) { return c[1]; });
+    var sched = !!ED.go_live && new Date(ED.go_live) > new Date();
+    var showMode = ED.show === 'none' ? 'none' : (ED.show && ED.show !== 'kickoff' ? 'until' : 'kickoff');
+    $('bbEditor').innerHTML =
+      '<p><button class="bb-link" type="button" id="bbBack">&larr; Queue</button></p>' +
+      '<div class="bb-ed"><div>' +
+      '<div class="card"><div class="bb-top"><h2>' + esc((g ? g.away.name + ' @ ' + g.home.name : ED.id)) + ' · ' + esc(whenET(ED.start)) + '</h2><span class="bb-st ' + (ED.status === 'live' ? 's-live' : ED.status === 'down' ? 's-down' : 's-draft') + '">' + esc(ED.status) + '</span></div>' +
+      '<div class="bb-f" style="margin-top:12px"><label>Headline (editable)</label><input type="text" id="bbHead" value="' + esc(ED.headline) + '"></div>' +
+      '<div class="bb-f"><label>Summary under the headline</label><input type="text" id="bbDek" value="' + esc(ED.dek) + '"></div>' +
+      '<div class="bb-f"><label>URL</label><input type="text" value="/' + esc(pageOf(ED)) + '" disabled><span class="note">Made from the game; it never changes.</span></div></div>' +
+      '<div class="card"><h2>Image</h2>' + (imgSrc() ? '<img class="bb-cur" src="' + imgSrc() + '" alt=""><p class="note">Current image. Upload a new one to replace it.</p>' : '<p class="note">No image yet: the page shows both logos until you add one.</p>') +
+      '<div class="bb-drop" id="bbDrop">Drop your photo here or <b>tap to choose</b><br><span class="note">JPG or PNG (HEIC on iPhone Safari), 1600+ px wide, landscape. Cut to 1200x630 and saved as WebP 400 / 800 / 1200, about 60-150 KB each.</span><input type="file" id="bbFile" accept="image/*" hidden></div>' +
+      '<div id="bbCropWrap"></div>' +
+      '<div class="bb-f" style="margin-top:10px"><label>Alt text</label><input type="text" id="bbAlt" value="' + esc((ED.image && ED.image.alt) || (g ? g.away.name + ' vs ' + g.home.name + ' Best Bets' : '')) + '"></div></div>' +
+      '<div class="card bb-take-card"><h2>CD’s Take</h2><textarea id="bbTake" rows="7" placeholder="Write your take…">' + esc(ED.take) + '</textarea><span class="note" id="bbWords"></span></div>' +
+      '<div class="card"><h2>The Best Bets</h2><p class="note">Up to 3, free on the page; first-segment markets first. Line and price fill in with the best price now; graded after the final at what you post. The page adds “Odds are subject to change.”</p><div id="bbBets">' + betRows(g) + '</div></div>' +
+      '<div class="card"><h2>Bet it or fade it</h2><p class="note">Built from our numbers every refresh; uncheck a line to leave it off this article. The first 2 per box are free.</p>' + bfHtml(bfGames) + '</div>' +
+      '<div class="card"><div class="bb-top"><h2>The Angle</h2><span class="bb-acts"><button class="save" type="button" id="bbRedraft">' + (ED.drafted ? 'Redraft with AI' : 'Draft with AI') + '</button></span></div><p class="note">The Betting Desk’s part: written from the numbers, edit freely.</p><textarea id="bbAngle" rows="10">' + esc(ED.angle) + '</textarea></div>' +
+      '</div><div class="bb-pub"><div class="card"><h2>Publish</h2>' +
+      checks().map(function(c) { return '<div class="bb-chk"><span class="' + (c[1] ? 'ok' : 'no') + '">' + (c[1] ? '✓' : '✗') + '</span>' + esc(c[0]) + '</div>'; }).join('') +
+      '<div class="seg-tabs" id="bbWhen"><button type="button" data-w="now" aria-pressed="' + !sched + '">Publish now</button><button type="button" data-w="sched" aria-pressed="' + sched + '">Schedule</button></div>' +
+      '<div class="bb-f" style="margin-top:10px"' + (sched ? '' : ' hidden') + ' id="bbGoWrap"><label>Go live (ET)</label><input type="datetime-local" id="bbGo" value="' + esc(isoToLocal(ED.go_live)) + '"></div>' +
+      '<div class="bb-f"><label>On Home and the ' + esc(sp.label || '') + ' page</label><select id="bbShow"><option value="kickoff"' + (showMode === 'kickoff' ? ' selected' : '') + '>From going live until kickoff</option><option value="until"' + (showMode === 'until' ? ' selected' : '') + '>Until a time I pick</option><option value="none"' + (showMode === 'none' ? ' selected' : '') + '>Not on Home (hubs only)</option></select>' +
+      '<input type="datetime-local" id="bbUntil" value="' + esc(showMode === 'until' ? isoToLocal(ED.show) : '') + '"' + (showMode === 'until' ? '' : ' hidden') + '></div>' +
+      '<label class="bb-tg"><input type="checkbox" id="bbPin"' + (ED.pin ? ' checked' : '') + '> Pin first on Home</label>' +
+      '<label class="bb-tg"><input type="checkbox" id="bbTeams"' + (ED.team_pages !== false ? ' checked' : '') + '> Link it from both team pages and the matchup page</label>' +
+      '<div class="actions" style="flex-wrap:wrap"><button class="save" type="button" id="bbSave">Save draft</button>' +
+      '<button class="publish" type="button" id="bbPublish">' + (ED.status === 'live' ? 'Update' : 'Publish') + '</button></div>' +
+      '<p class="note">' + (ok ? 'Live on the next refresh, within about 10 minutes.' : 'Publish turns on once every box is checked.') + '</p>' +
+      '<p class="status" id="bbEdStatus"></p></div>' +
+      '<div class="card"><h2>Card preview</h2><div class="bb-card-prev">' + (imgSrc() ? '<img src="' + imgSrc() + '" alt="">' : '') + '<div><span class="note">' + esc((sp.label || '') + ' · ' + whenET(ED.start)) + '</span><br><b>' + esc((ED.headline || '').split(':')[0]) + '</b>' +
+      ((ED.bets || [])[0] ? '<br><span class="note">Lead bet: ' + esc(leadTxt(g)) + '</span>' : '') + '</div></div></div>' +
+      (ED.status !== 'draft' ? '<div class="card"><h2>After it’s live</h2><p class="note">Edit any time; the page shows the Updated time. The bets lock at kickoff.</p><div class="actions" style="flex-wrap:wrap">' +
+        (ED.status === 'live' ? '<a class="save" style="padding:9px 14px;border-radius:8px;text-decoration:none;font-size:0.85rem" target="_blank" href="../' + esc(pageOf(ED)) + '">View page</a><button class="save" type="button" id="bbHide">' + (ED.show === 'none' ? 'Show on Home' : 'Hide from Home') + '</button><button class="bb-danger" type="button" id="bbDown">Take down</button>' : '<button class="save" type="button" id="bbUp">Put back up</button>') +
+        '</div></div>' : '') +
+      '<div class="card"><h2>Analytics</h2><p class="note">Google Analytics tags every page. Articles also send best_bets_view, best_bets_click (which bet or link), and best_bets_card / best_bets_from (cards and team or matchup links that lead here).</p></div>' +
+      '</div></div>';
+    words();
+  }
+  function leadTxt(g) {
+    var b = ED.bets[0], seg = ((D.sports[ED.sport] || {}).segs || []).filter(function(s) { return s.key === b.seg; })[0], tag = b.seg === 'game' ? '' : ((seg && seg.tag) || b.seg) + ' ';
+    if (b.mk === 'total') return tag + (b.side === 'over' ? 'Over ' : 'Under ') + b.line;
+    var who = g ? (b.side === 'away' ? g.away.name : g.home.name) : b.side;
+    return who + ' ' + tag + (b.mk === 'ml' ? 'ML' : signed(b.line));
+  }
+  function words() { var t = ($('bbTake') || {}).value || ''; var n = t.trim() ? t.trim().split(/\s+/).length : 0; if ($('bbWords')) $('bbWords').textContent = n + ' words' + ((D.settings || {}).take_required !== false ? ' · required to publish' : ''); }
+
+  function collect() {   // the form into ED
+    ED.headline = $('bbHead').value.trim(); ED.dek = $('bbDek').value.trim(); ED.take = $('bbTake').value; ED.angle = $('bbAngle').value;
+    if (ED.image) ED.image.alt = $('bbAlt').value.trim();
+    ED.pin = $('bbPin').checked; ED.team_pages = $('bbTeams').checked;
+    var sm = $('bbShow').value;
+    ED.show = sm === 'until' ? (localToIso($('bbUntil').value) || 'kickoff') : sm;
+    var sched = $('bbWhen').querySelector('[aria-pressed="true"]').getAttribute('data-w') === 'sched';
+    ED.go_live = sched ? localToIso($('bbGo').value) : null;
+    ED.bf_off = [];
+    document.querySelectorAll('#bbEditor [data-bf]').forEach(function(c) { if (!c.checked) ED.bf_off.push(c.getAttribute('data-bf')); });
+    document.querySelectorAll('#bbBets [data-bet]').forEach(function(row) {
+      var b = ED.bets[Number(row.getAttribute('data-bet'))];
+      var line = row.querySelector('[data-k="line"]').value.trim(), price = row.querySelector('[data-k="price"]').value.trim();
+      b.line = b.mk === 'ml' ? null : (line === '' ? null : Number(line));
+      b.price = price === '' ? null : Number(price);
+      b.u = Number(row.querySelector('[data-k="u"]').value);
+    });
+  }
+  function save(st, btn, done) {
+    collect();
+    var a = JSON.parse(JSON.stringify(ED));
+    if (st) a.status = st;
+    var el = $('bbEdStatus');
+    var go = function() {
+      status(el, 'Saving…'); btn && (btn.disabled = true);
+      return call('/bestbets/save', { article: a }).then(function(j) {
+        ED = j.article || a; ARTS[ED.id] = ED;
+        status(el, done || 'Saved.', 'ok'); btn && (btn.disabled = false);
+        open(ED); setTimeout(function() { status($('bbEdStatus'), done || 'Saved.', 'ok'); }, 50);
+      }).catch(function(e) { btn && (btn.disabled = false); if (e.message !== 'unauthorized') status(el, 'Failed: ' + e.message, 'err'); });
+    };
+    return IMG ? sendImage(el).then(function(ok) { if (ok) { a.image = JSON.parse(JSON.stringify(ED.image)); return go(); } }) : go();
+  }
+
+  // ---- images: cut to 1200x630 around the focus point, then WebP 400 / 800 / 1200 + a 1200 JPEG
+  function cut(img, focus, w, type, q) {
+    var h = Math.round(w * 630 / 1200), c = document.createElement('canvas'); c.width = w; c.height = h;
+    var ar = 1200 / 630, sw = img.naturalWidth, sh = img.naturalHeight, cw, ch;
+    if (sw / sh > ar) { ch = sh; cw = sh * ar; } else { cw = sw; ch = sw / ar; }
+    var sx = Math.min(Math.max(focus[0] * sw - cw / 2, 0), sw - cw), sy = Math.min(Math.max(focus[1] * sh - ch / 2, 0), sh - ch);
+    var ctx = c.getContext('2d'); ctx.imageSmoothingQuality = 'high'; ctx.drawImage(img, sx, sy, cw, ch, 0, 0, w, h);
+    return new Promise(function(res) { c.toBlob(function(b) { res(b); }, type, q); });
+  }
+  function b64(blob) { return new Promise(function(res) { var r = new FileReader(); r.onload = function() { res(String(r.result).split(',')[1]); }; r.readAsDataURL(blob); }); }
+  function sendImage(el) {
+    status(el, 'Cutting the image…');
+    var f = IMG.focus, img = IMG.img;
+    return Promise.all([cut(img, f, 400, 'image/webp', 0.8), cut(img, f, 800, 'image/webp', 0.8), cut(img, f, 1200, 'image/webp', 0.8), cut(img, f, 1200, 'image/jpeg', 0.82)])
+      .then(function(blobs) {
+        if (blobs.some(function(b) { return !b; })) throw new Error('this browser can’t save WebP; try Chrome or Safari');
+        if (blobs[1].type !== 'image/webp') throw new Error('this browser can’t save WebP; try Chrome or Safari');
+        return Promise.all(blobs.map(b64));
+      }).then(function(parts) {
+        status(el, 'Uploading the image…');
+        return call('/bestbets/image', { id: ED.id, files: { '400.webp': parts[0], '800.webp': parts[1], '1200.webp': parts[2], '1200.jpg': parts[3] } });
+      }).then(function(j) {
+        ED.image = { v: j.v, focus: [Math.round(f[0] * 100) / 100, Math.round(f[1] * 100) / 100], alt: $('bbAlt').value.trim() };
+        IMG = null; return true;
+      }).catch(function(e) { status(el, 'Image failed: ' + e.message, 'err'); return false; });
+  }
+  function drawCrop() {
+    var wrap = $('bbCropWrap'); if (!IMG) { wrap.innerHTML = ''; return; }
+    wrap.innerHTML = '<div class="bb-crop" id="bbCrop"><canvas id="bbCropC"></canvas><span class="bb-dot" id="bbDot"></span></div><p class="note">Tap the spot to keep in frame. The 1200x630 cut:</p><canvas id="bbCut" style="width:100%;max-width:420px;border-radius:8px"></canvas><p class="note">Saved with Save draft or Publish.</p>';
+    var c = $('bbCropC'), img = IMG.img, w = Math.min(img.naturalWidth, 900), h = Math.round(w * img.naturalHeight / img.naturalWidth);
+    c.width = w; c.height = h; c.getContext('2d').drawImage(img, 0, 0, w, h);
+    var dot = $('bbDot'); dot.style.left = (IMG.focus[0] * 100) + '%'; dot.style.top = (IMG.focus[1] * 100) + '%';
+    cut(img, IMG.focus, 600, 'image/jpeg', 0.8).then(function(b) { var u = URL.createObjectURL(b), im = new Image(); im.onload = function() { var k = $('bbCut'); if (!k) return; k.width = 600; k.height = 315; k.getContext('2d').drawImage(im, 0, 0); URL.revokeObjectURL(u); }; im.src = u; });
+  }
+  function takeFile(file) {
+    if (!file || !/^image\//.test(file.type || 'image/')) return;
+    var u = URL.createObjectURL(file), img = new Image();
+    img.onload = function() {
+      if (img.naturalWidth < 1200) status($('bbEdStatus'), 'That photo is ' + img.naturalWidth + ' px wide; 1600+ looks sharper.', 'err');
+      IMG = { img: img, focus: [0.5, 0.45] }; drawCrop();
+    };
+    img.onerror = function() { status($('bbEdStatus'), 'This browser can’t open that file. Try a JPG or PNG.', 'err'); };
+    img.src = u;
+  }
+
+  // ---- events
+  document.addEventListener('click', function(e) {
+    var t = e.target, v = $('bbView');
+    if (!v || v.hidden || !t.closest) return;
+    var f = t.closest('#bbFilter [data-f]');
+    if (f) { FILTER = f.getAttribute('data-f'); document.querySelectorAll('#bbFilter [data-f]').forEach(function(x) { x.setAttribute('aria-pressed', String(x === f)); }); render(); return; }
+    if (t.closest('#bbReload')) { load(); return; }
+    var o = t.closest('[data-open]'); if (o) { open(ARTS[o.getAttribute('data-open')]); return; }
+    var w = t.closest('[data-write]'); if (w) { var g = (D.games || []).filter(function(x) { return x.aid === w.getAttribute('data-write'); })[0]; if (g) open(ARTS[g.aid] || newArticle(g)); return; }
+    var ai = t.closest('[data-ai]');
+    if (ai) {
+      var g2 = (D.games || []).filter(function(x) { return x.aid === ai.getAttribute('data-ai'); })[0];
+      if (g2) call('/bestbets/draft', { sport: g2.sport, game: g2.id, date: g2.date }).then(function() { status($('bbStatus'), 'Drafting ' + g2.away.name + ' @ ' + g2.home.name + ': it shows here in 1-2 minutes (Reload).', 'ok'); }).catch(function(x) { status($('bbStatus'), 'Failed: ' + x.message, 'err'); });
+      return;
+    }
+    if (t.closest('#bbNew')) { FILTER = 'week'; document.querySelectorAll('#bbFilter [data-f]').forEach(function(x) { x.setAttribute('aria-pressed', String(x.getAttribute('data-f') === 'week')); }); render(); status($('bbStatus'), 'Every game with lines in the next 7 days is listed: pick Write one (blank) or Draft with AI.', 'ok'); return; }
+    if (t.closest('#bbSetSave')) {
+      var body = { cap: Number($('bbCapIn').value), take_required: $('bbTakeIn').checked, draft_days: Number($('bbDaysIn').value), draft_time: $('bbTimeIn').value.trim() };
+      call('/bestbets/settings', body).then(function() { D.settings = body; status($('bbSetStatus'), 'Saved.', 'ok'); render(); }).catch(function(x) { status($('bbSetStatus'), 'Failed: ' + x.message, 'err'); });
+      return;
+    }
+    if (!ED) return;
+    if (t.closest('#bbBack')) { ED = null; IMG = null; $('bbEditor').hidden = true; $('bbQueue').hidden = false; render(); return; }
+    if (t.closest('#bbDrop')) { $('bbFile').click(); return; }
+    if (t.closest('#bbCrop')) { var r = $('bbCropC').getBoundingClientRect(); IMG.focus = [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; drawCrop(); return; }
+    if (t.closest('#bbAddBet')) {
+      collect();
+      var gg = gameOf(ED), segs = Object.keys((gg && gg.markets) || {}), first = ((D.sports[ED.sport] || {}).segs || []).filter(function(s) { return segs.indexOf(s.key) >= 0; })[0];
+      var b = { seg: first ? first.key : 'game', mk: 'ats', side: 'away', line: null, price: null, u: 1 }; fill(b, gg);
+      ED.bets.push(b); $('bbBets').innerHTML = betRows(gg); return;
+    }
+    var del = t.closest('[data-del]'); if (del) { collect(); ED.bets.splice(Number(del.getAttribute('data-del')), 1); $('bbBets').innerHTML = betRows(gameOf(ED)); return; }
+    var wb = t.closest('#bbWhen [data-w]'); if (wb) { document.querySelectorAll('#bbWhen [data-w]').forEach(function(x) { x.setAttribute('aria-pressed', String(x === wb)); }); $('bbGoWrap').hidden = wb.getAttribute('data-w') !== 'sched'; return; }
+    if (t.closest('#bbSave')) { save(ED.status === 'live' ? 'live' : (ED.status === 'down' ? 'down' : 'draft'), t.closest('button'), 'Saved.'); return; }
+    if (t.closest('#bbPublish')) {
+      collect();
+      var miss = checks().filter(function(c) { return !c[1]; }).map(function(c) { return c[0]; });
+      if (miss.length) { status($('bbEdStatus'), 'Still needed: ' + miss.join(', ') + '.', 'err'); return; }
+      save('live', t.closest('button'), ED.status === 'live' ? 'Updated: live on the next refresh (about 10 minutes).' : 'Published: live on the next refresh (about 10 minutes).');
+      return;
+    }
+    if (t.closest('#bbHide')) { collect(); $('bbShow').value = ED.show === 'none' ? 'kickoff' : 'none'; save('live', t.closest('button'), 'Saved.'); return; }
+    if (t.closest('#bbDown')) { if (confirmDown()) save('down', t.closest('button'), 'Taken down: the page forwards to the hub on the next refresh.'); return; }
+    if (t.closest('#bbUp')) { save('draft', t.closest('button'), 'Back to draft.'); return; }
+    if (t.closest('#bbRedraft')) {
+      collect();
+      var g3 = gameOf(ED) || { sport: ED.sport, id: ED.game, date: ED.date };
+      save(ED.status === 'live' ? 'live' : 'draft', null, 'Saved.').then(function() {
+        return call('/bestbets/draft', { sport: ED.sport, game: String(ED.game), date: ED.date });
+      }).then(function() { status($('bbEdStatus'), 'The Betting Desk is writing the summary and The Angle: back in 1-2 minutes. Your Take and bets are kept. Reload the queue, then open this game again.', 'ok'); })
+        .catch(function(x) { status($('bbEdStatus'), 'Failed: ' + x.message, 'err'); });
+      return;
+    }
+  });
+  function confirmDown() {
+    var el = $('bbEdStatus');
+    if (el.getAttribute('data-sure') === '1') { el.removeAttribute('data-sure'); return true; }
+    el.setAttribute('data-sure', '1'); status(el, 'Click Take down again to confirm: the page comes down and forwards to the hub.', 'err');
+    return false;
+  }
+  document.addEventListener('change', function(e) {
+    if (!ED) return;
+    var t = e.target;
+    if (t.id === 'bbFile') { takeFile(t.files && t.files[0]); return; }
+    if (t.id === 'bbShow') { $('bbUntil').hidden = t.value !== 'until'; return; }
+    var row = t.closest && t.closest('[data-bet]');
+    if (row) {
+      collect();
+      var b = ED.bets[Number(row.getAttribute('data-bet'))], k = t.getAttribute('data-k'), g = gameOf(ED);
+      if (k === 'seg' || k === 'mk' || k === 'side') {
+        b[k] = t.value;
+        if (k === 'mk') b.side = b.mk === 'total' ? 'over' : 'away';
+        fill(b, g); $('bbBets').innerHTML = betRows(g);
+      }
+    }
+  });
+  document.addEventListener('input', function(e) { if (e.target && e.target.id === 'bbTake') words(); });
+  ['dragover', 'dragleave', 'drop'].forEach(function(ev) {
+    document.addEventListener(ev, function(e) {
+      var d = e.target.closest && e.target.closest('#bbDrop'); if (!d) return;
+      e.preventDefault(); d.classList.toggle('over', ev === 'dragover');
+      if (ev === 'drop') takeFile(e.dataTransfer.files && e.dataTransfer.files[0]);
+    });
+  });
+
+  var loaded = false;
+  window.bbOpen = function() { if (!loaded) { loaded = true; load(); } };
 })();
 </script>
 </body>

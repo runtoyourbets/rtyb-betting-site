@@ -43,7 +43,7 @@ class NavTest(unittest.TestCase):
         self.assertEqual(sorted(k for k, _ in sports.MAIN_MENU), sorted(['sports', 'matchups', 'odds', 'trends', 'streaks', 'stats', 'picks']))
 
     def test_no_on_tap(self):
-        self.assertTrue(sports.PREVIEW_LIVE)
+        self.assertFalse(sports.PREVIEW_LIVE)   # Preview retired for Best Bets (Chris, Dec 13)
         html = nav.header('', status(), current='matchups')
         self.assertNotIn('on-tap', html)
         self.assertNotIn('On Tap', re.sub(r'<script\b.*?</script>', '', html, flags=re.S))

@@ -467,6 +467,50 @@ out spans the row. Groups by how you bet (Chris, Dec 11): Start here (Pick your 
 the tips are a swipe row under Start here and the rail hides. Advanced (free): content/rtyb101.json `advanced` {sport:
 [{title, text, live}]}, a sport's section only with a live angle. `howto_live` (true since Dec 11, Chris: live) indexes it and puts it in the sitemap; false hides it again. ItemList of HowTo data. Once live, the same flag turns on the About rail's teal "New here? RTYB 101" box (about_page.howto_box) the phone menu's teal RTYB 101 item under Betting Guides (nav._howto_item), and the home page's first-visit card under the product line (front.rtyb101_intro: shown until opened or closed, localStorage rtyb101-intro). Next: admin editing for Advanced.
 
+## Best Bets (replaces Preview)
+
+Chris, Dec 13 (scripts/best_bets.py, scripts/best_bets_draft.py, scripts/betfade_client.js in assets/access.js,
+template.html .bb-* / .bf-*, tests/test_best_bets.py): one article per game, CD's picks with the numbers behind them.
+Preview is retired (site_settings PREVIEW_LIVE false): every /preview/ and /{sport}/preview/ page, /on-tap/ and
+/daily/ forward to the Best Bets hubs (build_site.retire_previews); the admin's Preview tab is hidden.
+- Files: content/best-bets/{id}.json, id {sport}-{date}-{away mu}-vs-{home mu} (status draft | live | down; headline,
+  dek, take, angle, bets [{seg, mk ats | ml | total, side away | home | over | under, line, price, u}], bf_off, image
+  {v, focus, alt}, go_live, show kickoff | none | ISO, pin, team_pages). Settings content/best_bets_settings.json
+  (cap 6 a day, take_required, draft_days 2, draft_time 08:00). Images assets/best-bets/{id}/400, 800, 1200.webp and
+  1200.jpg (the share image), cut to 1200x630 around CD's focus point in the admin.
+- Pages: /{sport}/best-bets/{away}-vs-{home}-{date}/ (the article, indexed, NewsArticle data, author CD from RTYB),
+  /{sport}/best-bets/ and /best-bets/ (Picks | Best Bets tabs, sport pills, the newest featured, today's, past with
+  results; empty: "No {sport} Best Bets available at this time." + Picks / Trends links), /best-bets/cd/ (CD's page:
+  record, units, win rate, record by market). Picks pages carry the same Picks | Best Bets tabs. SEO files
+  content/seo/best-bets.md and {sport}__best-bets.md. Footer: Best Bets in the Run To Your Bets column.
+- The article: label, H1, dek, two bylines (By CD from RTYB, linked to /best-bets/cd/; Numbers by the Run To Your Bets
+  Betting Desk), CD's image (else both logos), the "How this was made" line, CD's Take, The Best Bets (free; "Odds are
+  subject to change."), Bet it or fade it, Odds right now, Trends & Streaks (one free, the rest a Premium card to the
+  matchup page), The Angle, Keep going pills, the 21+ line; rail: the game, CD's record, more of the sport's, The
+  Running Tab. Bets are graded after the final at the posted line and price (best_bets.grade_bet / units).
+- Home and every sport hub: Today's Best Bets (front.best_bets_row, .fv-bb under The Big Numbers): live articles
+  from go_live until kickoff (or show's time; show none: hubs only), pinned first, then soonest start, 3 cards
+  (phones: the first with its image), "All N Best Bets".
+- Bet it or fade it: why bet / fade each team and why the Over / Under from the teams' season, home / road and
+  favorite / underdog rates (10+ games, 58%+ or 42% and under) and Line Check moves. {slug}/betfade.json: the first 2
+  lines a box + the count of the rest; premium/{slug}/betfade.json: up to 5 (Worker /premium/file). The article
+  writes it into the page; team pages (after Games) and matchup pages (after Odds, Team | Team | Total pills) draw it
+  in the browser, with a link to CD's article when there is one.
+- Admin, Best Bets tab (ops-n2viaz/bestbets.json every build + Worker /bestbets/list): the queue (Today, Tomorrow,
+  Next 7 days, Scheduled, Live, Graded; Suggested / Drafted / Needs CD's Take / Scheduled / Live), Write one (blank) or
+  Draft with AI (draft.yml with a game), the editor (headline, summary, image upload with focus point and alt text,
+  CD's Take, up to 3 bets with the best line and price filled in, Bet it or fade it checkboxes, The Angle + Redraft,
+  Publish now / Schedule, on Home until kickoff / a time / not at all, Pin, Hide from Home, Take down), settings.
+  Publish needs a headline, a bet and (take_required) CD's Take; the Worker checks it too. Admin theme: Auto | Dark |
+  Light (localStorage rtyb-admin-theme). Worker: /bestbets/list, /save, /image, /draft, /settings (redeploy after
+  changes: cd worker && npx wrangler deploy).
+- Drafts: the refresh runs best_bets_draft.py after the build (from draft_time ET): today and the next draft_days
+  days' best games by the queue's score (trends, Line Check moves, bowls), up to cap per day, 2 a run; the headline is
+  made in code ("{Away} vs {Home} Best Bets: 1st Quarter & 1st Half Picks (Dec 13)"), Claude writes the dek and The
+  Angle (content/best_bets_writing_guide.md); a redraft keeps CD's Take and bets.
+- Analytics: GA on every page; articles send best_bets_view and best_bets_click, cards best_bets_card, team and
+  matchup links best_bets_from.
+
 ## Set up your Run To Your Bets (member picks)
 
 Chris, Dec 12 (scripts/prefs.py, scripts/prefs_client.js in assets/access.js, template.html .pf-*): a free or Premium

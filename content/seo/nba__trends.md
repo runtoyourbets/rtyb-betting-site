@@ -23,7 +23,7 @@ The first quarter is starters. I check the injury report before I trust any firs
 
 ## More NBA first quarter and first half betting
 
-[NBA Home](/nba/) · [NBA Matchups](/nba/matchups/) · [NBA Odds](/nba/odds/) · [NBA Stats](/nba/stats/) · [NBA Splits](/nba/stats/splits/) · [NBA Teams](/nba/teams/) · [NBA Preview](/nba/preview/) · [NBA Betting Guide](/nba/betting-guide/)
+[NBA Home](/nba/) · [NBA Matchups](/nba/matchups/) · [NBA Odds](/nba/odds/) · [NBA Stats](/nba/stats/) · [NBA Splits](/nba/stats/splits/) · [NBA Teams](/nba/teams/) · [NBA Best Bets](/nba/best-bets/) · [NBA Betting Guide](/nba/betting-guide/)
 
 ## Betting trends in other sports
 

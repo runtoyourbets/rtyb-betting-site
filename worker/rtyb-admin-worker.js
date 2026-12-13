@@ -518,6 +518,118 @@ async function publishContent(env, body) {
   return { ok: true };
 }
 
+// --- Best Bets (Chris, Dec 13; scripts/best_bets.py): content/best-bets/{id}.json, one per game;
+// images at assets/best-bets/{id}/{400,800,1200}.webp + 1200.jpg, made in the admin from CD's upload.
+const BB_DIR = "content/best-bets";
+const BB_ID = /^(nhl|nba|wnba|mlb|ncaab|ncaaf|ncaabase|nfl)-(\d{4}-\d{2}-\d{2})-[a-z0-9-]{1,100}$/;
+const BB_SETTINGS = "content/best_bets_settings.json";
+const BB_IMG = ["400.webp", "800.webp", "1200.webp", "1200.jpg"];
+const BB_MK = ["ats", "ml", "total"];
+const BB_SIDES = ["away", "home", "over", "under"];
+
+async function putBase64(env, filePath, message, b64) {
+  const cur = await getFile(env, filePath);
+  const resp = await ghRequest(env, `contents/${filePath}`, {
+    method: "PUT",
+    body: JSON.stringify({ message, content: b64, branch: BRANCH, ...(cur.ok ? { sha: cur.sha } : {}) }),
+  });
+  if (resp.status === 200 || resp.status === 201) return { ok: true };
+  return { ok: false, status: resp.status, detail: `PUT ${filePath}: ${(await resp.text()).slice(0, 300)}` };
+}
+
+// every article from 10 days ago on: {ok, articles: [...]}
+async function bbList(env) {
+  const resp = await ghRequest(env, `contents/${BB_DIR}?ref=${BRANCH}`, { method: "GET" });
+  if (resp.status === 404) return { ok: true, articles: [] };
+  if (resp.status !== 200) return { ok: false, status: resp.status, detail: `GET ${BB_DIR}: ${(await resp.text()).slice(0, 300)}` };
+  const since = new Date(Date.now() - 10 * 86400000).toISOString().slice(0, 10);
+  const out = [];
+  for (const f of await resp.json()) {
+    const id = f.type === "file" && f.name.endsWith(".json") ? f.name.slice(0, -5) : "";
+    const m = BB_ID.exec(id);
+    if (!m || m[2] < since) continue;
+    const got = await getFile(env, f.path);
+    if (got.ok) { try { out.push(JSON.parse(got.text)); } catch { /* a broken file is skipped */ } }
+  }
+  return { ok: true, articles: out };
+}
+
+function bbClean(a) {
+  if (!a || typeof a !== "object") return "article required";
+  if (!BB_ID.test(String(a.id || ""))) return "bad id";
+  if (!String(a.id).startsWith(String(a.sport) + "-")) return "id and sport disagree";
+  if (!["draft", "live", "down"].includes(a.status)) return "status must be draft, live or down";
+  const str = (k, max) => (typeof (a[k] ?? "") === "string" && String(a[k] ?? "").length <= max);
+  if (!str("headline", 200) || !str("dek", 400) || !str("take", 8000) || !str("angle", 12000)) return "text too long";
+  if (!Array.isArray(a.bets || []) || (a.bets || []).length > 3) return "up to 3 bets";
+  for (const b of a.bets || []) {
+    if (!b || typeof b.seg !== "string" || !/^[a-z0-9]{1,6}$/.test(b.seg)) return "a bet needs a segment";
+    if (!BB_MK.includes(b.mk) || !BB_SIDES.includes(b.side)) return "a bet needs a market and side";
+    if (b.mk === "total" ? !["over", "under"].includes(b.side) : !["away", "home"].includes(b.side)) return "side doesn't fit the market";
+    if (b.mk !== "ml" && typeof b.line !== "number") return "a spread or total needs its line";
+    if (b.price != null && (typeof b.price !== "number" || Math.abs(b.price) < 100 || Math.abs(b.price) > 5000)) return "bad price";
+    if (typeof b.u !== "number" || b.u <= 0 || b.u > 10) return "units 0.5 to 10";
+  }
+  if (a.status === "live" && !(a.bets || []).length) return "add at least one bet before publishing";
+  if (a.show != null && a.show !== "kickoff" && a.show !== "none" && isNaN(Date.parse(a.show))) return "bad show time";
+  if (a.go_live != null && isNaN(Date.parse(a.go_live))) return "bad go-live time";
+  return null;
+}
+
+async function bbSave(env, body) {
+  const a = body && body.article;
+  const err = bbClean(a);
+  if (err) return { ok: false, status: 400, detail: err };
+  if (a.status === "live") {
+    const st = await getFile(env, BB_SETTINGS);
+    let take = true;
+    try { if (st.ok) take = JSON.parse(st.text).take_required !== false; } catch { /* default */ }
+    if (take && !String(a.take || "").trim()) return { ok: false, status: 400, detail: "CD's Take is required to publish" };
+  }
+  const now = new Date().toISOString().slice(0, 19) + "Z";
+  a.updated = now;
+  if (a.status === "live" && !a.published) a.published = a.go_live || now;
+  const put = await putText(env, `${BB_DIR}/${a.id}.json`, `Best Bets: ${a.status} ${a.id} (admin)`, JSON.stringify(a, null, 1) + "\n");
+  if (put.ok && a.status !== "draft") await startRefresh(env, true).catch((e) => console.log(`bb refresh: ${e.message}`));
+  return put.ok ? { ok: true, article: a } : put;
+}
+
+async function bbImage(env, body) {
+  const id = String(body && body.id || "");
+  if (!BB_ID.test(id)) return { ok: false, status: 400, detail: "bad id" };
+  const files = body.files || {};
+  for (const name of BB_IMG) {
+    const b64 = files[name];
+    if (typeof b64 !== "string" || !b64 || b64.length > 1400000 || !/^[A-Za-z0-9+/=]+$/.test(b64)) return { ok: false, status: 400, detail: `${name} missing or too big` };
+  }
+  for (const name of BB_IMG) {
+    const r = await putBase64(env, `assets/best-bets/${id}/${name}`, `Best Bets image ${id}/${name} (admin)`, files[name]);
+    if (!r.ok) return r;
+  }
+  return { ok: true, v: Date.now().toString(36) };
+}
+
+async function bbDraft(env, body) {
+  const sport = String(body && body.sport || ""), game = String(body && body.game || ""), day = String(body && body.date || "");
+  if (!/^(nhl|nba|wnba|mlb|ncaab|ncaaf|ncaabase|nfl)$/.test(sport) || !/^[0-9A-Za-z_-]{1,40}$/.test(game) || !ISO_DAY.test(day)) {
+    return { ok: false, status: 400, detail: "sport, game and date required" };
+  }
+  const r = await ghRequest(env, `actions/workflows/${DRAFT_WORKFLOW}/dispatches`, {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ ref: BRANCH, inputs: { sport, date: day, game } }),
+  });
+  if (r.status !== 204) return { ok: false, status: r.status, detail: `Couldn't start the draft: ${(await r.text()).slice(0, 300)}` };
+  return { ok: true };
+}
+
+function bbSettings(body) {
+  const cap = Number(body && body.cap), days = Number(body && body.draft_days);
+  if (!(cap >= 1 && cap <= 12) || !(days >= 0 && days <= 7)) return "cap 1-12, draft days 0-7";
+  const t = String(body.draft_time || "08:00");
+  if (!/^\d{2}:\d{2}$/.test(t)) return "draft time HH:MM";
+  return { cap, take_required: body.take_required !== false, draft_days: days, draft_time: t };
+}
+
 function matchupKey(date, away, home) {
   return `${date}|${away}|${home}`;
 }
@@ -1062,7 +1174,7 @@ const H2H_PATH_RE = /^[a-z0-9-]+\/(matchups\/[a-z0-9-]+-vs-[a-z0-9-]+|teams\/[a-
 
 // POST /premium/file {path}: a private file for a Premium or Comp member (stage 2, Dec 11): the picks' bodies
 // (picks/cards.json), each sport's Trends and Streaks files. Only these paths; cached a minute.
-const PREMIUM_FILE_RE = /^(picks\/cards\.json|[a-z-]+\/(trends|streaks|due)\.json|[a-z-]+\/streaks\/\d{4}-\d{2}-\d{2}\.json)$/;   // + past days' Streaks (Dec 11)
+const PREMIUM_FILE_RE = /^(picks\/cards\.json|[a-z-]+\/(trends|streaks|due|betfade)\.json|[a-z-]+\/streaks\/\d{4}-\d{2}-\d{2}\.json)$/;   // + past days' Streaks (Dec 11)
 
 async function premiumFile(request, env) {
   let body = {};
@@ -1722,6 +1834,37 @@ export default {
         if (g.status === 404) return json({ ok: true, spots: [] });
         if (!g.ok) return json({ ok: false, error: `GitHub ${g.status}` }, 502);
         return json({ ok: true, ...(await g.json()) });
+      }
+      case "/bestbets/list": {
+        const r = await bbList(env);
+        if (r.ok) return json({ ok: true, articles: r.articles });
+        result = r;
+        break;
+      }
+      case "/bestbets/save": {
+        const r = await bbSave(env, body);
+        if (r.ok) return json({ ok: true, article: r.article });
+        if (r.status === 400) return json({ ok: false, error: r.detail }, 400);
+        result = r;
+        break;
+      }
+      case "/bestbets/image": {
+        const r = await bbImage(env, body);
+        if (r.ok) return json({ ok: true, v: r.v });
+        if (r.status === 400) return json({ ok: false, error: r.detail }, 400);
+        result = r;
+        break;
+      }
+      case "/bestbets/draft": {
+        result = await bbDraft(env, body);
+        if (!result.ok && result.status === 400) return json({ ok: false, error: result.detail }, 400);
+        break;
+      }
+      case "/bestbets/settings": {
+        const clean = bbSettings(body);
+        if (typeof clean === "string") return json({ ok: false, error: clean }, 400);
+        result = await putText(env, BB_SETTINGS, "Admin: Best Bets settings", JSON.stringify(clean, null, 2) + "\n");
+        break;
       }
       case "/books/save": {
         const clean = validateBooks(body);

@@ -18,7 +18,7 @@ Look at the tie row on the first five. Ties are common, and they decide whether 
 
 ## More MLB first inning and first five betting
 
-[MLB Home](/mlb/) · [MLB Matchups](/mlb/matchups/) · [MLB Odds](/mlb/odds/) · [MLB Trends](/mlb/trends/) · [MLB Splits](/mlb/stats/splits/) · [MLB Teams](/mlb/teams/) · [MLB Preview](/mlb/preview/) · [MLB Betting Guide](/mlb/betting-guide/)
+[MLB Home](/mlb/) · [MLB Matchups](/mlb/matchups/) · [MLB Odds](/mlb/odds/) · [MLB Trends](/mlb/trends/) · [MLB Splits](/mlb/stats/splits/) · [MLB Teams](/mlb/teams/) · [MLB Best Bets](/mlb/best-bets/) · [MLB Betting Guide](/mlb/betting-guide/)
 
 ## Betting stats in other sports
 

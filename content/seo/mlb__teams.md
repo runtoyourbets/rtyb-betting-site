@@ -22,7 +22,7 @@ The top of the order decides the first inning. Teams that score early do it with
 
 ## More MLB first inning and first five betting
 
-[MLB Home](/mlb/) · [MLB Matchups](/mlb/matchups/) · [MLB Odds](/mlb/odds/) · [MLB Trends](/mlb/trends/) · [MLB Stats](/mlb/stats/) · [MLB Splits](/mlb/stats/splits/) · [MLB Preview](/mlb/preview/) · [MLB Betting Guide](/mlb/betting-guide/)
+[MLB Home](/mlb/) · [MLB Matchups](/mlb/matchups/) · [MLB Odds](/mlb/odds/) · [MLB Trends](/mlb/trends/) · [MLB Stats](/mlb/stats/) · [MLB Splits](/mlb/stats/splits/) · [MLB Best Bets](/mlb/best-bets/) · [MLB Betting Guide](/mlb/betting-guide/)
 
 ## Team records in other sports
 

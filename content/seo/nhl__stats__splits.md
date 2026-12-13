@@ -18,7 +18,7 @@ Back-to-backs. Teams on the second night can start flat, and the first period is
 
 ## More NHL first period betting
 
-[NHL Home](/nhl/) · [NHL Matchups](/nhl/matchups/) · [NHL Odds](/nhl/odds/) · [NHL Trends](/nhl/trends/) · [NHL Stats](/nhl/stats/) · [NHL Teams](/nhl/teams/) · [NHL Preview](/nhl/preview/) · [NHL Betting Guide](/nhl/betting-guide/)
+[NHL Home](/nhl/) · [NHL Matchups](/nhl/matchups/) · [NHL Odds](/nhl/odds/) · [NHL Trends](/nhl/trends/) · [NHL Stats](/nhl/stats/) · [NHL Teams](/nhl/teams/) · [NHL Best Bets](/nhl/best-bets/) · [NHL Betting Guide](/nhl/betting-guide/)
 
 ## Splits in other sports
 

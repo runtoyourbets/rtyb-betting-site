@@ -23,7 +23,7 @@ Scripted drives. Some teams are great for 15 plays and then the script runs out.
 
 ## More NFL first quarter and first half betting
 
-[NFL Home](/nfl/) · [NFL Matchups](/nfl/matchups/) · [NFL Odds](/nfl/odds/) · [NFL Stats](/nfl/stats/) · [NFL Splits](/nfl/stats/splits/) · [NFL Teams](/nfl/teams/) · [NFL Preview](/nfl/preview/) · [NFL Betting Guide](/nfl/betting-guide/)
+[NFL Home](/nfl/) · [NFL Matchups](/nfl/matchups/) · [NFL Odds](/nfl/odds/) · [NFL Stats](/nfl/stats/) · [NFL Splits](/nfl/stats/splits/) · [NFL Teams](/nfl/teams/) · [NFL Best Bets](/nfl/best-bets/) · [NFL Betting Guide](/nfl/betting-guide/)
 
 ## Betting trends in other sports
 
