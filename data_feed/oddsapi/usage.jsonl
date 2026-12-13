@@ -170534,3 +170534,12 @@
 {"credits": 0, "endpoint": "/sports/americanfootball_ncaaf/events", "job": "live", "remaining": 1839282, "sport": "ncaaf", "time": "2026-12-13T18:56:50+00:00"}
 {"credits": 0, "endpoint": "/sports/americanfootball_nfl/events", "job": "live", "remaining": 1839282, "sport": "nfl", "time": "2026-12-13T19:26:29+00:00"}
 {"credits": 0, "endpoint": "/sports/americanfootball_ncaaf/events", "job": "live", "remaining": 1839282, "sport": "ncaaf", "time": "2026-12-13T19:26:30+00:00"}
+{"credits": 0, "endpoint": "/sports/basketball_nba/events", "job": "live", "remaining": 1839282, "sport": "nba", "time": "2026-12-13T19:47:19+00:00"}
+{"credits": 9, "endpoint": "/sports/basketball_nba/events/e7d2881a1bd0c61f732933569147c0e1/odds", "job": "live", "remaining": 1839273, "sport": "nba", "time": "2026-12-13T19:47:19+00:00"}
+{"credits": 3, "endpoint": "/sports/basketball_nba/events/e7d2881a1bd0c61f732933569147c0e1/odds", "job": "live", "remaining": 1839270, "sport": "nba", "time": "2026-12-13T19:47:19+00:00"}
+{"credits": 0, "endpoint": "/sports/americanfootball_nfl/events", "job": "live", "remaining": 1839270, "sport": "nfl", "time": "2026-12-13T19:47:20+00:00"}
+{"credits": 0, "endpoint": "/sports/basketball_ncaab/events", "job": "live", "remaining": 1839270, "sport": "ncaab", "time": "2026-12-13T19:47:20+00:00"}
+{"credits": 6, "endpoint": "/sports/basketball_ncaab/events/09437bdc010c1a9fc30b43c4529ecfa3/odds", "job": "live", "remaining": 1839264, "sport": "ncaab", "time": "2026-12-13T19:47:20+00:00"}
+{"credits": 5, "endpoint": "/sports/basketball_ncaab/events/ca17eab887577e9a72fef49efa359014/odds", "job": "live", "remaining": 1839259, "sport": "ncaab", "time": "2026-12-13T19:47:20+00:00"}
+{"credits": 3, "endpoint": "/sports/basketball_ncaab/events/86d214305dd2ba949fea2c91f52e8455/odds", "job": "live", "remaining": 1839256, "sport": "ncaab", "time": "2026-12-13T19:47:20+00:00"}
+{"credits": 0, "endpoint": "/sports/americanfootball_ncaaf/events", "job": "live", "remaining": 1839256, "sport": "ncaaf", "time": "2026-12-13T19:47:21+00:00"}
