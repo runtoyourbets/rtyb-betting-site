@@ -223,7 +223,7 @@
    },
    {
     "label": "NCAAB · Eastern Washington at Portland · 4:00 PM ET",
-    "trends": 7,
+    "trends": 6,
     "value": "ncaab:401917572"
    },
    {
@@ -278,7 +278,7 @@
    },
    {
     "label": "NCAAB · Pepperdine at Sacramento State · 5:00 PM ET",
-    "trends": 4,
+    "trends": 5,
     "value": "ncaab:401920352"
    },
    {
@@ -525,7 +525,7 @@
    },
    {
     "label": "Eastern Washington at Portland · 4:00 PM ET",
-    "trends": 7,
+    "trends": 6,
     "value": "ncaab:401917572"
    },
    {
@@ -560,7 +560,7 @@
    },
    {
     "label": "Pepperdine at Sacramento State · 5:00 PM ET",
-    "trends": 4,
+    "trends": 5,
     "value": "ncaab:401920352"
    },
    {
@@ -678,7 +678,7 @@
   "games": [
    {
     "label": "Kennesaw State at Tulsa · 5:30 PM ET",
-    "trends": 7,
+    "trends": 6,
     "value": "ncaaf:401874403"
    },
    {
