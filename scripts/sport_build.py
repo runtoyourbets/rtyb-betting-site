@@ -414,14 +414,19 @@ def write_odds_page(sp, slug_dir, now_utc, schedule, meta=None, extra=None, week
             # game card): live before the start; after it the closing lines (The
             # Odds API's history, else its season backfill), so past days and
             # weeks show the Game pill too. Open: The Odds API's opening line.
+            # Unabated's full game (gbooks: DraftKings, FanDuel, BetMGM, Caesars, Fanatics...,
+            # Chris Dec 13) first, The Odds API's books beside it
             if state == 'pre':
-                full = under(clean(lg.get('books'), {'game'}), clean(oddsapi_rows(ol.get('books')), {'game'}))
-                fopen = clean(oddsapi_rows(ol.get('opens')), {'game'})
+                full = under(under(clean(lg.get('gbooks'), {'game'}), clean(lg.get('books'), {'game'})),
+                             clean(oddsapi_rows(ol.get('books')), {'game'}))
+                fopen = under(clean(_unlinked(lg.get('gopens')), {'game'}), clean(oddsapi_rows(ol.get('opens')), {'game'}))
             else:
-                full = under(under(clean(lg.get('books') if state == 'live' else None, {'game'}),
+                full = under(under(under(clean(h.get('gclose') or (_unlinked(lg.get('gbooks')) if state == 'live' else None), {'game'}),
+                                         clean(lg.get('books') if state == 'live' else None, {'game'})),
                                    clean(oddsapi_rows(oh.get('close') or ol.get('books')), {'game'})),
                              clean((backfill.get('|'.join(key)) or {}).get('books'), {'game'}))
-                fopen = clean(oddsapi_rows(oh.get('open') or ol.get('opens')), {'game'})
+                fopen = under(clean(h.get('gopen') or _unlinked(lg.get('gopens')), {'game'}),
+                              clean(oddsapi_rows(oh.get('open') or ol.get('opens')), {'game'}))
             full = dict({'books': full, 'best': bests(full)}, **({'open': bests(fopen)} if fopen.get('game') else {})) if full.get('game') else None
             if state != 'pre':
                 bf = backfill.get('|'.join(key)) or {}

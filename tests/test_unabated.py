@@ -128,5 +128,34 @@ class Merge(unittest.TestCase):
         self.assertEqual(segs['1q']['ml'], {'away': 120, 'home': -140})
 
 
+class FullGame(unittest.TestCase):
+    """Chris, Dec 13: the big five's full-game lines come from Unabated (period 1)."""
+
+    def board(self, pid):
+        grp = {'eventId': 7, 'eventStart': '2026-12-13T18:00:00Z', 'betTypeId': F.BT_ML,
+               'eventTeams': {'0': {'sideIndex': 0, 'teamId': 1}, '1': {'sideIndex': 1, 'teamId': 2}},
+               'sides': {'0': side(0, line(-150)), '1': side(1, line(130))}}
+        return {'odds': {'lg': {'periodTypes': {'p': {'periodTypeId': pid, 'pregame': {'g': grp}}}}}}
+
+    def test_period_one_is_the_game(self):
+        self.assertEqual([g['seg'] for g in F.read_board(self.board(F.GAME_PERIOD), 'spread')], ['game'])
+        self.assertEqual([g['seg'] for g in F.read_board(self.board(4), 'spread')], ['1q'])
+        self.assertEqual(F.read_board(self.board(99), 'spread'), [])
+
+    def test_archive_keeps_game_books_apart(self):
+        import tempfile
+        now = datetime(2026, 12, 13, 19, tzinfo=timezone.utc)
+        doc = {'k': {'date': '2026-12-13', 'away': 'a', 'home': 'h', 'start': '2026-12-13T18:00:00Z',
+                     'gbooks': {'game': {'ml': {'1': {'away': {'price': -150, 'link': 'x'}}}}},
+                     'gopens': {'game': {'ml': {'1': {'away': {'price': -140}}}}}}}
+        with tempfile.TemporaryDirectory() as d:
+            self.assertEqual(F.archive_started('nfl', doc, now, d), 1)
+            row = json.load(open(os.path.join(d, 'nfl', '2026-12-13.json')))['games']['a|h']
+        self.assertEqual(row['gclose'], {'game': {'ml': {'1': {'away': {'price': -150}}}}})
+        self.assertEqual(row['gopen']['game']['ml']['1']['away']['price'], -140)
+        self.assertNotIn('close', row)
+        self.assertNotIn('gbooks', doc['k'])
+
+
 if __name__ == '__main__':
     unittest.main()

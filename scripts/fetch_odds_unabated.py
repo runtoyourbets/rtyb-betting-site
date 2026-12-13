@@ -115,8 +115,15 @@ LEAGUE = {'nhl': 'nhl', 'nfl': 'nfl', 'nba': 'nba', 'wnba': 'wnba', 'mlb': 'mlb'
 BT_ML, BT_SPREAD, BT_TOTAL, BT_ML3 = 1, 2, 3, 98
 # Unabated period type id -> RTYB segment, per sport type
 PERIOD_SEG = {'period': {8: '1p'}, 'spread': {4: '1q', 2: '1h'}, 'baseball': {20: 'f5'}}
-# NHL's 1st period: 2-way and 3-way moneyline and the total (no spread)
-NHL_BETS = (BT_ML, BT_ML3, BT_TOTAL)
+# The full game (Chris, Dec 13): period type 1, every sport. Its books go to the
+# game's `gbooks` / `gopens` (not `books` / `segments`), so grading, the backfill's
+# coverage check and the first segments' cells stay as they were; sport_build puts
+# them on the Odds page's Game pill (the big five never come from The Odds API's
+# live pull, oddsapi.LIVE_BOOKS).
+GAME_PERIOD = 1
+# NHL's 1st period: 2-way and 3-way moneyline and the total (no spread); the
+# spread is for the full game's puck line
+NHL_BETS = (BT_ML, BT_ML3, BT_SPREAD, BT_TOTAL)
 # Sportsbooks that set the best price (matched against /sources names)
 SPORTSBOOKS = ('draftkings', 'fanduel', 'mgm', 'caesars', 'thescore', 'fanatics')
 # Their ids, for when /sources fails (DraftKings, FanDuel, BetMGM, Caesars,
@@ -355,7 +362,8 @@ def read_board(data, sport_type):
     seg_of = PERIOD_SEG.get(sport_type, {})
     for league in ((data or {}).get('odds') or {}).values():
         for period in (league.get('periodTypes') or {}).values():
-            seg = seg_of.get(period.get('periodTypeId'))
+            pid = period.get('periodTypeId')
+            seg = seg_of.get(pid) or ('game' if pid == GAME_PERIOD else None)
             if not seg:
                 continue
             for group in (period.get('pregame') or {}).values():
@@ -610,7 +618,7 @@ def archive_started(sport, games_doc, now, history_dir=None):
     by_date = {}
     for key, g in games_doc.items():
         start = parse_time(g.get('start'))
-        if not (start and start <= now) or not (g.get('books') or g.get('opens')):
+        if not (start and start <= now) or not (g.get('books') or g.get('opens') or g.get('gbooks')):
             continue
         by_date.setdefault(g['date'], []).append(g)
     for day, games in by_date.items():
@@ -623,12 +631,16 @@ def archive_started(sport, games_doc, now, history_dir=None):
                 row['open'] = g['opens']
             if g.get('books'):
                 row['close'] = unlinked(g['books'])
+            if g.get('gopens'):
+                row['gopen'] = g['gopens']
+            if g.get('gbooks'):
+                row['gclose'] = unlinked(g['gbooks'])
         write_json(path, doc)
     moved = 0
     for games in by_date.values():
         for g in games:
-            g.pop('books', None)
-            g.pop('opens', None)
+            for k in ('books', 'opens', 'gbooks', 'gopens'):
+                g.pop(k, None)
             moved += 1
     return moved
 
@@ -668,7 +680,9 @@ def run_sport(sport, sport_type, segments, has_ml, now):
             continue
         market = MARKET[bet]
         for grp in read_board(data, sport_type):
-            if grp['bet'] != bet or grp['seg'] not in segments or not grp['start']:
+            if grp['bet'] != bet or (grp['seg'] not in segments and grp['seg'] != 'game') or not grp['start']:
+                continue
+            if sport == 'nhl' and bet == BT_SPREAD and grp['seg'] != 'game':   # no 1st-period puck line
                 continue
             an, hn = teams.get(grp['teams'].get(0)), teams.get(grp['teams'].get(1))
             g, flipped = match_event(an, hn, grp['start'], upcoming, aliases)
@@ -678,7 +692,7 @@ def run_sport(sport, sport_type, segments, has_ml, now):
                     unmatched.add(f'{an} @ {hn}')
                 continue
             books = books_for(bet, grp['sides'], flipped)
-            if sport_type == 'baseball' and market == 'ats':   # RTYB's F5 run line is always 0.5
+            if sport_type == 'baseball' and market == 'ats' and grp['seg'] == 'f5':   # RTYB's F5 run line is always 0.5
                 books = {b: v for b, v in books.items() if abs(v['away']['line']) == 0.5}
             best = best_of(market, books, sharp)
             if not best:
@@ -686,6 +700,13 @@ def run_sport(sport, sport_type, segments, has_ml, now):
             key = f"{g['date']}|{g['away']}|{g['home']}"
             rec = games_doc.setdefault(key, {'date': g['date'], 'away': g['away'], 'home': g['home'], 'segments': {}})
             rec['start'] = g.get('start')
+            if grp['seg'] == 'game':
+                rec.setdefault('gbooks', {}).setdefault('game', {})[market] = books
+                go = rec.setdefault('gopens', {}).setdefault('game', {}).setdefault(market, {})
+                for b, row in books.items():
+                    go.setdefault(b, unlinked(row))
+                filled += 1
+                continue
             rec.setdefault('segments', {}).setdefault(grp['seg'], {})[market] = best
             rec.setdefault('books', {}).setdefault(grp['seg'], {})[market] = books
             note_opens(rec, grp['seg'], market, books)

@@ -125,7 +125,10 @@
   function mbColumns(order, ids, picker, sources) {
     if (PB) return PB.filter(function(b) { return ids[b] && order.indexOf(b) !== -1; })
       .concat(order.filter(function(b) { return ids[b] && PB.indexOf(b) === -1 && mbDefault(b, picker, sources); }));
-    return order.filter(function(b) { return ids[b] && mbPicked(b, picker, sources); });
+    var cols = order.filter(function(b) { return ids[b] && mbPicked(b, picker, sources); });
+    // a guest's books in their order (the gear's Your order), books they never set after them
+    if (MB) cols.sort(function(a, c) { var x = MB.on.indexOf(a), y = MB.on.indexOf(c); return (x === -1 ? 999 : x) - (y === -1 ? 999 : y); });
+    return cols;
   }
   function mbImplied(p) { return p > 0 ? 100 / (p + 100) : -p / (-p + 100); }
   // fetch_odds_unabated.drop_outliers: a book this far (implied probability)
@@ -4986,40 +4989,63 @@
     return '<button type="button" class="mb-btn mb-gear" id="mbBtn" aria-haspopup="dialog" aria-label="Settings: my books" title="Settings">' +
       '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1.08-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1.08 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>' + '</button>';
   }
-  // the Books picker: a modal (a bottom sheet on phones) with a block per
-  // Books tab group, a checkbox per book (its logo, else its name) and
-  // All / None; every change saves and redraws (onChange)
+  // the Books picker (Chris, Dec 13: the setup's books step, not a grid of outlined tiles): a modal (a bottom
+  // sheet on phones), "Pick and order your books", the picked books in order with arrows and x (Your order),
+  // then a block per Books tab group with a checkbox per book, its place number and All / None; every change
+  // saves and redraws the table (onChange). Members save to the account (RTYBPrefs), guests in this browser.
   function openBooks(picker, sources, onChange) {
     var wrap = document.createElement('div');
     wrap.className = 'cal-modal';
     wrap.setAttribute('role', 'dialog');
     wrap.setAttribute('aria-modal', 'true');
     wrap.setAttribute('aria-label', 'My books');
+    var ids = picker.map(function(b) { return b.id; });
+    // the picked books, in the visitor's order
+    function current() {
+      if (PB) return PB.filter(function(b) { return ids.indexOf(b) !== -1; });
+      var on = ids.filter(function(b) { return mbPicked(b, picker, sources); });
+      return MB ? on.sort(function(a, c) { return MB.on.indexOf(a) - MB.on.indexOf(c); }) : on;
+    }
+    var list = current();
     // (a change redraws the table, button too: focus goes back to the new one)
     function close() { document.removeEventListener('keydown', onKey); wrap.remove(); var o = document.getElementById('mbBtn'); if (o) o.focus(); }
     function onKey(e) { if (e.key === 'Escape') close(); }
-    function tile(b) {
-      return (b.logo ? '<img class="mb-logo" src="' + ROOT + esc(b.logo) + '" alt="" loading="lazy">' : '') + '<span class="mb-bname">' + esc(b.name) + '</span>';
+    function bookName(id) { var b = picker.filter(function(x) { return x.id === id; })[0]; return b ? b.name : id; }
+    function orderList() {
+      if (!list.length) return '';
+      return '<p class="pf-order-h">Your order</p><ol class="pf-order">' + list.map(function(k, i) {
+        var nm = bookName(k);
+        return '<li><span class="pf-n">' + (i + 1) + '</span><span class="pf-nm">' + esc(nm) + '</span>' +
+          '<button type="button" class="pf-mv" data-mv="' + i + '|-1" aria-label="Move ' + esc(nm) + ' up"' + (i ? '' : ' disabled') + '>&#9650;</button>' +
+          '<button type="button" class="pf-mv" data-mv="' + i + '|1" aria-label="Move ' + esc(nm) + ' down"' + (i < list.length - 1 ? '' : ' disabled') + '>&#9660;</button>' +
+          '<button type="button" class="pf-mv" data-rm="' + i + '" aria-label="Remove ' + esc(nm) + '">&times;</button></li>';
+      }).join('') + '</ol>';
     }
     function draw() {
       wrap.innerHTML = '<div class="cal-back" data-close></div><div class="cal-sheet mb-sheet">' +
         '<div class="cal-head"><b>Settings &middot; My books</b><button type="button" class="cal-x" data-close aria-label="Close">&times;</button></div>' +
+        '<h3 class="pf-h">Pick and order your books</h3>' +
+        '<p class="pf-how"><b>Tap the sportsbooks you have accounts at.</b> They show first on Odds in this order' +
+        (PB ? ', the rest after them, and the best price is the best at your books.' : '.') +
+        ' The first one you tap is first; use the arrows to change it.</p>' +
+        orderList() +
         MB_GROUPS.map(function(gr) {
           var bs = picker.filter(function(b) { return b.g === gr[0]; });
           if (!bs.length) return '';
           return '<div class="mb-group" role="group" aria-label="' + esc(gr[1]) + '"><div class="mb-gh"><span class="t-label">' + esc(gr[1]) + '</span>' +
             '<span class="mb-all"><button type="button" class="adv-link" data-all="' + gr[0] + '">All</button> / <button type="button" class="adv-link" data-none="' + gr[0] + '">None</button></span></div>' +
             '<div class="mb-list">' + bs.map(function(b) {
-              return '<label class="mb-book" title="' + esc(b.name) + '"><input type="checkbox" data-b="' + esc(b.id) + '"' + (mbPicked(b.id, picker, sources) ? ' checked' : '') +
-                ' aria-label="' + esc(b.name) + '">' + tile(b) + '</label>';
+              var n = list.indexOf(b.id);
+              return '<label class="mb-book" title="' + esc(b.name) + '"><input type="checkbox" data-b="' + esc(b.id) + '"' + (n !== -1 ? ' checked' : '') +
+                ' aria-label="' + esc(b.name) + '">' + (b.logo ? '<img class="mb-logo" src="' + ROOT + esc(b.logo) + '" alt="" loading="lazy">' : '') +
+                '<span class="mb-bname">' + esc(b.name) + '</span>' + (n !== -1 ? '<span class="pf-n">' + (n + 1) + '</span>' : '') + '</label>';
             }).join('') + '</div></div>';
         }).join('') +
         (PB ? '<p class="mb-note">Saved to your account: your books show first on every device.</p>' : '<p class="mb-note">Save your books on every device: <a href="' + ROOT + 'register/">free account</a></p>') + '</div>';
     }
-    // set: {book: on}; the other sports' books the visitor already set stay
-    function save(set) {
-      var known = picker.map(function(b) { return b.id; });
-      var on = known.filter(function(b) { return b in set ? set[b] : mbPicked(b, picker, sources); });
+    // saves `list` (the order too); the other sports' books the visitor already set stay
+    function save() {
+      var known = ids.slice(), on = list.slice();
       (MB ? MB.known : []).forEach(function(b) {
         if (known.indexOf(b) !== -1) return;
         known.push(b);
@@ -5027,28 +5053,47 @@
       });
       mbSave(on, known);
       if (PB && window.RTYBPrefs) {   // a member: the gear edits their books on the account (Chris, Dec 12)
-        PB = picker.map(function(b) { return b.id; }).filter(function(b) { return on.indexOf(b) !== -1; })
-          .sort(function(a, c) { var x = PB.indexOf(a), y = PB.indexOf(c); return (x === -1 ? 999 : x) - (y === -1 ? 999 : y); });
+        PB = list.slice();
         var pf = window.RTYBPrefs.get(); if (pf) { pf.books = PB; window.RTYBPrefs.save(pf); }
       }
       onChange();
     }
+    function redraw(sel) {
+      var sc = (wrap.querySelector('.mb-sheet') || {}).scrollTop || 0;
+      draw();
+      var sh = wrap.querySelector('.mb-sheet'); if (sh) sh.scrollTop = sc;
+      var f = sel && wrap.querySelector(sel); if (f) f.focus();
+    }
     wrap.addEventListener('click', function(e) {
       if (e.target.closest('[data-close]')) { close(); return; }
+      var mv = e.target.closest('[data-mv]');
+      if (mv) {
+        var m = mv.getAttribute('data-mv').split('|'), i = +m[0], j = i + (+m[1]);
+        if (j >= 0 && j < list.length) { var x = list[i]; list[i] = list[j]; list[j] = x; }
+        save(); redraw('[data-mv="' + j + '|' + m[1] + '"]:not(:disabled)'); return;
+      }
+      var rm = e.target.closest('[data-rm]');
+      if (rm) { list.splice(+rm.getAttribute('data-rm'), 1); save(); redraw(); return; }
       var a = e.target.closest('[data-all], [data-none]');
       if (!a) return;
-      var all = a.hasAttribute('data-all'), gr = a.getAttribute(all ? 'data-all' : 'data-none'), set = {};
-      picker.forEach(function(b) { if (b.g === gr) set[b.id] = all; });
-      save(set);
-      draw();
-      var again = wrap.querySelector('[data-' + (all ? 'all' : 'none') + '="' + gr + '"]');
-      if (again) again.focus();
+      var all = a.hasAttribute('data-all'), gr = a.getAttribute(all ? 'data-all' : 'data-none');
+      picker.forEach(function(b) {
+        if (b.g !== gr) return;
+        var k = list.indexOf(b.id);
+        if (all && k === -1) list.push(b.id);
+        if (!all && k !== -1) list.splice(k, 1);
+      });
+      save();
+      redraw('[data-' + (all ? 'all' : 'none') + '="' + gr + '"]');
     });
     wrap.addEventListener('change', function(e) {
-      var c = e.target.closest('[data-b]'), set = {};
+      var c = e.target.closest('[data-b]');
       if (!c) return;
-      set[c.getAttribute('data-b')] = c.checked;
-      save(set);
+      var id = c.getAttribute('data-b'), k = list.indexOf(id);
+      if (c.checked && k === -1) list.push(id);
+      if (!c.checked && k !== -1) list.splice(k, 1);
+      save();
+      redraw('[data-b="' + id + '"]');
     });
     document.addEventListener('keydown', onKey);
     draw();
