@@ -6988,13 +6988,14 @@
    "sel": "home",
    "sport": "ncaab",
    "start": "2026-12-12T22:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Hot",
     "Road Weary"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.9091
   },
   "ncaab|401909732|1h|total|lo": {
    "against": 2,
