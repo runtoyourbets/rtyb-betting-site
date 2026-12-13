@@ -4320,6 +4320,165 @@
    ],
    "tier": "B"
   },
+  "nba|401910100|1h|total|lo": {
+   "against": 0,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "det",
+   "close": {
+    "line": 111.5,
+    "price": -114
+   },
+   "clv": 0.0089,
+   "clv_line": 1.0,
+   "date": "2026-12-13",
+   "evidence": [
+    "E1",
+    "E3",
+    "E6"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401910100",
+   "home": "ind",
+   "id": "nba|401910100|1h|total|lo",
+   "line": 112.5,
+   "lines": [
+    "DET 1H total, season badge 74% (17-6) +9.62u",
+    "DET 1H total, Last 10 80% (8-2) +5.41u",
+    "IND 1H total, Home 2-9"
+   ],
+   "mkt": "total",
+   "net": 4,
+   "other": null,
+   "pick": "1H Under 112.5",
+   "posted": "2026-12-13T05:29Z",
+   "price": -110,
+   "says": [
+    "DET has gone Under in the 1st half in 17 of 23 this season (74%).",
+    "DET has gone Under in the 1st half in 8 of its last 10 (80%).",
+    "IND has gone Over in the 1st half in just 2 of 11 at home."
+   ],
+   "seg": "1h",
+   "sel": "lo",
+   "sport": "nba",
+   "start": "2026-12-13T22:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Hot",
+    "Home Cooking"
+   ],
+   "tier": "B"
+  },
+  "nba|401910100|1q|total|lo": {
+   "against": 0,
+   "agree": 5,
+   "align": "Aligned",
+   "away": "det",
+   "close": {
+    "line": 56.5,
+    "price": -117
+   },
+   "clv": 0.0294,
+   "clv_line": 0.0,
+   "date": "2026-12-13",
+   "evidence": [
+    "E5",
+    "E1",
+    "E3",
+    "E4",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "401910100",
+   "home": "ind",
+   "id": "nba|401910100|1q|total|lo",
+   "line": 56.5,
+   "lines": [
+    "League: Under: divisional games 65% (50-27) +19.08u",
+    "DET 1Q total, leans U 15 of 23",
+    "DET 1Q total, Last 10 80% (8-2) +5.41u"
+   ],
+   "mkt": "total",
+   "net": 6,
+   "other": null,
+   "pick": "1Q Under 56.5",
+   "posted": "2026-12-13T05:29Z",
+   "price": -104,
+   "says": [
+    "League trend: divisional games have gone Under, 50-27 (65%) this season.",
+    "DET has gone Under in the 1st quarter in 15 of 23 this season.",
+    "DET has gone Under in the 1st quarter in 8 of its last 10 (80%).",
+    "IND has gone Under in the 1st quarter in 7 of its last 10 (70%).",
+    "DET has gone Under in 3 straight 1st quarters."
+   ],
+   "seg": "1q",
+   "sel": "lo",
+   "sport": "nba",
+   "start": "2026-12-13T22:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "A"
+  },
+  "nba|401910100|game|ml|away": {
+   "against": 0,
+   "agree": 5,
+   "align": "Mixed",
+   "away": "det",
+   "close": {
+    "line": null,
+    "price": 114
+   },
+   "clv": -0.0327,
+   "date": "2026-12-13",
+   "evidence": [
+    "E5",
+    "E1",
+    "E6",
+    "E1",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "401910100",
+   "home": "ind",
+   "id": "nba|401910100|game|ml|away",
+   "line": null,
+   "lines": [
+    "League: Fade teams off a loss 69% (111-50) +20.73u",
+    "DET GAME ml, leans W 15 of 23",
+    "DET GAME ml, 2+ days rest 6-2"
+   ],
+   "mkt": "ml",
+   "net": 6,
+   "other": null,
+   "pick": "DET Game ML",
+   "posted": "2026-12-13T10:16Z",
+   "price": 100,
+   "says": [
+    "League trend: fading teams off a loss is 111-50 (69%) this season.",
+    "DET has won in 15 of 23 this season.",
+    "IND has lost in 15 of 24 this season.",
+    "Matchup: DET usually wins and IND usually doesn't (Mismatch).",
+    "DET has won in 6 of 8 on 2+ days of rest."
+   ],
+   "seg": "game",
+   "sel": "away",
+   "sport": "nba",
+   "start": "2026-12-13T22:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Fresh"
+   ],
+   "tier": "A"
+  },
   "nba|401937079|1h|ats|away": {
    "against": 0,
    "agree": 3,
@@ -15449,12 +15608,13 @@
    "sel": "home",
    "sport": "ncaab",
    "start": "2026-12-13T20:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.4878
   },
   "ncaab|401925053|game|total|hi": {
    "against": 0,
@@ -15499,12 +15659,13 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-13T20:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Rider"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.9091
   },
   "ncaab|401925069|game|ml|away": {
    "against": 1,
@@ -16718,6 +16879,117 @@
    ],
    "tier": "A",
    "units": -1.0
+  },
+  "ncaab|401927376|1h|total|hi": {
+   "against": 1,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "north-dakota-state-bison",
+   "close": {
+    "line": 69.5,
+    "price": -105
+   },
+   "clv": 0.0122,
+   "clv_line": -1.0,
+   "date": "2026-12-13",
+   "evidence": [
+    "E1",
+    "E4",
+    "E3",
+    "E8"
+   ],
+   "evidence_against": [
+    "E1"
+   ],
+   "for": 6,
+   "game": "401927376",
+   "home": "illinois-state-redbirds",
+   "id": "ncaab|401927376|1h|total|hi",
+   "line": 70.5,
+   "lines": [
+    "NDSU 1H total, season badge 75% (9-3) +5.13u",
+    "NDSU 1H total, 6 straight O",
+    "NDSU 1H total, Last 10 70% (7-3) +3.26u"
+   ],
+   "mkt": "total",
+   "net": 5,
+   "other": "ILST has gone Under in the 1st half in 5 of 8 this season.",
+   "pick": "1H Over 70.5",
+   "posted": "2026-12-13T05:29Z",
+   "price": 100,
+   "says": [
+    "NDSU has gone Over in the 1st half in 9 of 12 this season (75%).",
+    "NDSU has gone Over in 6 straight 1st halfs.",
+    "NDSU has gone Over in the 1st half in 7 of its last 10 (70%).",
+    "Season scoring averages project 73.9 in the 1st half, against a total of 70.5."
+   ],
+   "seg": "1h",
+   "sel": "hi",
+   "sport": "ncaab",
+   "start": "2026-12-13T22:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Plus",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "ncaab|401927376|game|total|hi": {
+   "against": 1,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "north-dakota-state-bison",
+   "close": {
+    "line": 147.5,
+    "price": -105
+   },
+   "clv": -0.0116,
+   "clv_line": 1.0,
+   "date": "2026-12-13",
+   "evidence": [
+    "E1",
+    "E4",
+    "E3",
+    "E8"
+   ],
+   "evidence_against": [
+    "E1"
+   ],
+   "for": 6,
+   "game": "401927376",
+   "home": "illinois-state-redbirds",
+   "id": "ncaab|401927376|game|total|hi",
+   "line": 146.5,
+   "lines": [
+    "NDSU GAME total, season badge 83% (10-2) +7.32u",
+    "NDSU GAME total, 6 straight O",
+    "NDSU GAME total, Last 10 80% (8-2) +5.42u"
+   ],
+   "mkt": "total",
+   "net": 5,
+   "other": "ILST has gone Under in 5 of 8 this season.",
+   "pick": "Game Over 146.5",
+   "posted": "2026-12-13T05:29Z",
+   "price": -110,
+   "says": [
+    "NDSU has gone Over in 10 of 12 this season (83%).",
+    "NDSU has gone Over in 6 straight games.",
+    "NDSU has gone Over in 8 of its last 10 (80%).",
+    "Season scoring averages project 154.6, against a total of 146.5."
+   ],
+   "seg": "game",
+   "sel": "hi",
+   "sport": "ncaab",
+   "start": "2026-12-13T22:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "B"
   },
   "ncaab|401927384|game|ats|home": {
    "against": 0,
