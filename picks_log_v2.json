@@ -3869,13 +3869,14 @@
    "sel": "home",
    "sport": "nba",
    "start": "2026-12-13T02:30Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Plus",
     "Rider",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "nba|401910096|game|total|lo": {
    "against": 1,
@@ -3928,12 +3929,13 @@
    "sel": "lo",
    "sport": "nba",
    "start": "2026-12-13T02:30Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Under",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "nba|401910097|1q|total|lo": {
    "against": 2,
@@ -10660,13 +10662,14 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-13T03:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Over",
     "Plus",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "ncaab|401920312|1h|ats|away": {
    "against": 0,
@@ -14797,12 +14800,13 @@
    "sel": "home",
    "sport": "ncaab",
    "start": "2026-12-13T03:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.9091
   },
   "ncaab|401925734|1h|ats|away": {
    "against": 0,
@@ -15859,6 +15863,61 @@
    ],
    "tier": "B",
    "units": -1.0
+  },
+  "ncaab|401929007|1h|ats|away": {
+   "against": 0,
+   "agree": 5,
+   "align": "Aligned",
+   "away": "se-louisiana-lions",
+   "close": {
+    "line": 6.5,
+    "price": -112
+   },
+   "clv": 0.0405,
+   "clv_line": -1.0,
+   "date": "2026-12-12",
+   "evidence": [
+    "E1",
+    "E4",
+    "E3",
+    "E1",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 7,
+   "game": "401929007",
+   "home": "hawaii-rainbow-warriors",
+   "id": "ncaab|401929007|1h|ats|away",
+   "line": 5.5,
+   "lines": [
+    "SELA 1H ats, season badge 73% (8-3) +4.44u",
+    "SELA 1H ats, 6 straight W",
+    "SELA 1H ats, Last 10 80% (8-2) +5.44u"
+   ],
+   "mkt": "ats",
+   "net": 7,
+   "other": null,
+   "pick": "SELA 1H Spread +5.5",
+   "posted": "2026-12-12T05:19Z",
+   "price": 105,
+   "says": [
+    "SELA has covered the 1st-half spread in 8 of 11 this season (73%).",
+    "SELA has covered 6 straight 1st-half spreads.",
+    "HAW has failed to cover the 1st-half spread in 5 of 7 this season.",
+    "Matchup: SELA usually covers the 1st half and HAW usually doesn't (Mismatch).",
+    "SELA has covered the 1st-half spread in 8 of its last 10 (80%)."
+   ],
+   "seg": "1h",
+   "sel": "away",
+   "sport": "ncaab",
+   "start": "2026-12-13T04:59Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "A"
   },
   "ncaab|401929041|1h|total|lo": {
    "against": 0,

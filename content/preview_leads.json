@@ -1350,5 +1350,61 @@
    "start": "2026-12-13T00:00:00Z",
    "trend": "EDM has gone BTTS No"
   }
+ },
+ "2026-12-13": {
+  "all": {
+   "away": "lar",
+   "chip": "SF WON 1H · 10 OF 12",
+   "home": "sf",
+   "id": "401873120",
+   "sport": "nfl",
+   "start": "2026-12-13T21:25Z",
+   "trend": "SF has won the 1st half"
+  },
+  "nba": {
+   "away": "bos",
+   "chip": "BOS UNDER 1Q TOTAL · 20 OF 25",
+   "home": "bkn",
+   "id": "401910098",
+   "sport": "nba",
+   "start": "2026-12-13T20:00Z",
+   "trend": "BOS has gone Under the 1st quarter total"
+  },
+  "ncaab": {
+   "away": "north-dakota-state-bison",
+   "chip": "NDSU OVER 1H TOTAL · 9 OF 12",
+   "home": "illinois-state-redbirds",
+   "id": "401927376",
+   "sport": "ncaab",
+   "start": "2026-12-13T22:00Z",
+   "trend": "NDSU has gone Over the 1st half total"
+  },
+  "ncaaf": {
+   "away": "toledo-rockets",
+   "chip": "GASO COVERED 1H SPREAD · 12 OF 13",
+   "home": "georgia-southern-eagles",
+   "id": "401874410",
+   "sport": "ncaaf",
+   "start": "2026-12-22T22:00Z",
+   "trend": "GASO has covered the 1st half spread"
+  },
+  "nfl": {
+   "away": "lar",
+   "chip": "SF WON 1H · 10 OF 12",
+   "home": "sf",
+   "id": "401873120",
+   "sport": "nfl",
+   "start": "2026-12-13T21:25Z",
+   "trend": "SF has won the 1st half"
+  },
+  "nhl": {
+   "away": "CBJ",
+   "chip": "NYR BTTS NO 1P · 24 OF 32",
+   "home": "NYR",
+   "id": "2026020528",
+   "sport": "nhl",
+   "start": "2026-12-13T23:00:00Z",
+   "trend": "NYR has gone BTTS No"
+  }
  }
 }
