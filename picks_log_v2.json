@@ -8690,6 +8690,58 @@
    "tier": "B",
    "units": -1.0
   },
+  "ncaab|401912218|1h|ats|away": {
+   "against": 0,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "american-university-eagles",
+   "close": {
+    "line": -6.5,
+    "price": -115
+   },
+   "clv": 0.0111,
+   "clv_line": -1.0,
+   "date": "2026-12-13",
+   "evidence": [
+    "E1",
+    "E3",
+    "E1",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401912218",
+   "home": "maryland-eastern-shore-hawks",
+   "id": "ncaab|401912218|1h|ats|away",
+   "line": -7.5,
+   "lines": [
+    "AMER 1H ats, season badge 73% (8-3) +4.28u",
+    "AMER 1H ats, Last 10 70% (7-3) +3.39u",
+    "UMES 1H ats, leans L 6 of 9"
+   ],
+   "mkt": "ats",
+   "net": 5,
+   "other": null,
+   "pick": "AMER 1H Spread -7.5",
+   "posted": "2026-12-13T05:29Z",
+   "price": -110,
+   "says": [
+    "AMER has covered the 1st-half spread in 8 of 11 this season (73%).",
+    "UMES has failed to cover the 1st-half spread in 6 of 9 this season.",
+    "Matchup: AMER usually covers the 1st half and UMES usually doesn't (Mismatch).",
+    "AMER has covered the 1st-half spread in 7 of its last 10 (70%)."
+   ],
+   "seg": "1h",
+   "sel": "away",
+   "sport": "ncaab",
+   "start": "2026-12-13T19:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Hot"
+   ],
+   "tier": "B"
+  },
   "ncaab|401912236|1h|total|lo": {
    "against": 0,
    "agree": 5,
@@ -12557,6 +12609,110 @@
    ],
    "tier": "A",
    "units": 0.8696
+  },
+  "ncaab|401921136|1h|total|lo": {
+   "against": 0,
+   "agree": 4,
+   "align": "Aligned",
+   "away": "usc-trojans",
+   "close": {
+    "line": 67.5,
+    "price": -105
+   },
+   "clv": -0.0116,
+   "clv_line": 1.0,
+   "date": "2026-12-13",
+   "evidence": [
+    "E1",
+    "E4",
+    "E1",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "401921136",
+   "home": "texas-tech-red-raiders",
+   "id": "ncaab|401921136|1h|total|lo",
+   "line": 68.5,
+   "lines": [
+    "TTU 1H total, season badge 89% (8-1) +6.24u",
+    "TTU 1H total, 6 straight U",
+    "USC 1H total, leans U 7 of 11"
+   ],
+   "mkt": "total",
+   "net": 6,
+   "other": null,
+   "pick": "1H Under 68.5",
+   "posted": "2026-12-13T05:29Z",
+   "price": -110,
+   "says": [
+    "TTU has gone Under in the 1st half in 8 of 9 this season (89%).",
+    "TTU has gone Under in 6 straight 1st halfs.",
+    "USC has gone Under in the 1st half in 7 of 11 this season.",
+    "Matchup: both teams lean Under in the 1st half (Lockdown)."
+   ],
+   "seg": "1h",
+   "sel": "lo",
+   "sport": "ncaab",
+   "start": "2026-12-13T19:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Rider"
+   ],
+   "tier": "A"
+  },
+  "ncaab|401921136|game|total|lo": {
+   "against": 0,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "usc-trojans",
+   "close": {
+    "line": 144.5,
+    "price": -105
+   },
+   "clv": 0.0,
+   "clv_line": 1.0,
+   "date": "2026-12-13",
+   "evidence": [
+    "E1",
+    "E1",
+    "E3",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "401921136",
+   "home": "texas-tech-red-raiders",
+   "id": "ncaab|401921136|game|total|lo",
+   "line": 145.5,
+   "lines": [
+    "USC GAME total, season badge 73% (8-3) +4.45u",
+    "TTU GAME total, season badge 89% (8-1) +6.39u",
+    "USC GAME total, Last 10 70% (7-3) +3.49u"
+   ],
+   "mkt": "total",
+   "net": 6,
+   "other": null,
+   "pick": "Game Under 145.5",
+   "posted": "2026-12-13T05:29Z",
+   "price": -105,
+   "says": [
+    "USC has gone Under in 8 of 11 this season (73%).",
+    "TTU has gone Under in 8 of 9 this season (89%).",
+    "Matchup: both teams lean Under (Lockdown).",
+    "USC has gone Under in 7 of its last 10 (70%)."
+   ],
+   "seg": "game",
+   "sel": "lo",
+   "sport": "ncaab",
+   "start": "2026-12-13T19:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Hot"
+   ],
+   "tier": "A"
   },
   "ncaab|401921143|1h|ml|away": {
    "against": 0,
