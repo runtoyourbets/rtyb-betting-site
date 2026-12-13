@@ -4059,9 +4059,12 @@ __THEME_HEAD__
   }
 
   /* ---- Best Bets (scripts/best_bets.py, Chris Dec 13): articles, hubs, CD's page, the Home row; Bet it or fade it (bf-*) ---- */
-  .bb-tabs { display: inline-flex; gap: 4px; padding: 4px; margin: 0 0 14px; border: 1px solid var(--card-border); border-radius: 999px; background: var(--panel); }
-  .bb-tab { padding: 6px 16px; border-radius: 999px; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-team); color: var(--text-muted); text-decoration: none; }
-  .bb-tab.on { background: var(--title-bg); color: var(--title-text); }
+  .bb-tabs { display: flex; gap: 8px; margin: 0 0 14px; }
+  .bb-tab { padding: 6px 16px; border: 1px solid var(--card-border); border-radius: 999px; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-team); color: var(--text-muted); text-decoration: none; }
+  .bb-tab:hover { color: var(--text); border-color: var(--text-muted); }
+  .bb-tab.on { border-color: var(--gold); background: var(--push-dim); color: var(--gold); }
+  :root[data-theme="light"] .bb-tab.on { color: var(--text); }
+  @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .bb-tab.on { color: var(--text); } }
   .bb-pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
   .bb-pill { padding: 6px 14px; border: 1px solid var(--card-border); border-radius: 999px; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-team); color: var(--text-muted); text-decoration: none; }
   .bb-pill.on { border-color: var(--accent); background: var(--title-bg); color: var(--text); }

@@ -569,11 +569,12 @@ def pills(keys, root, current=None, hub=True):
 
 
 def picks_tabs(root, key=None, on='bestbets'):
-    """Picks | Best Bets (Best Bets lives under Picks)."""
+    """Picks | Best Bets as two pills (Chris, Dec 13: option C, the gold outline on the page you're on)."""
     picks = f"{root}{sports.picks_path(key).lstrip('/')}" if key else f"{root}picks/"
     bb = f"{root}{hub_dir(key)}"
-    return (f'<nav class="bb-tabs" aria-label="Picks"><a class="bb-tab{" on" if on == "picks" else ""}" href="{picks}">Picks</a>'
-            f'<a class="bb-tab{" on" if on == "bestbets" else ""}" href="{bb}">Best Bets</a></nav>')
+    cur = ' aria-current="page"'
+    return (f'<nav class="bb-tabs" aria-label="Picks and Best Bets"><a class="bb-tab{" on" if on == "picks" else ""}" href="{picks}"{cur if on == "picks" else ""}>Picks</a>'
+            f'<a class="bb-tab{" on" if on == "bestbets" else ""}" href="{bb}"{cur if on == "bestbets" else ""}>Best Bets</a></nav>')
 
 
 def odds_snapshot(a, root):
