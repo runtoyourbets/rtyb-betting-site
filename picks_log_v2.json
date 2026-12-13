@@ -11693,6 +11693,112 @@
    "tier": "B",
    "units": -1.0
   },
+  "ncaab|401920698|game|ats|away": {
+   "against": 0,
+   "agree": 5,
+   "align": "Mixed",
+   "away": "northeastern-huskies",
+   "close": {
+    "line": 3.5,
+    "price": -105
+   },
+   "clv": -0.0116,
+   "clv_line": 0.0,
+   "date": "2026-12-13",
+   "evidence": [
+    "E1",
+    "E3",
+    "E1",
+    "E3",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401920698",
+   "home": "vermont-catamounts",
+   "id": "ncaab|401920698|game|ats|away",
+   "line": 3.5,
+   "lines": [
+    "NEU GAME ats, leans W 7 of 11",
+    "NEU GAME ats, Last 10 70% (7-3) +3.52u",
+    "UVM GAME ats, leans L 8 of 12"
+   ],
+   "mkt": "ats",
+   "net": 5,
+   "other": null,
+   "pick": "NEU Game Spread +3.5",
+   "posted": "2026-12-13T10:16Z",
+   "price": -110,
+   "says": [
+    "NEU has covered in 7 of 11 this season.",
+    "UVM has failed to cover in 8 of 12 this season.",
+    "Matchup: NEU usually covers and UVM usually doesn't (Mismatch).",
+    "NEU has covered in 7 of its last 10 (70%).",
+    "UVM has covered in just 3 of its last 10 (30%)."
+   ],
+   "seg": "game",
+   "sel": "away",
+   "sport": "ncaab",
+   "start": "2026-12-13T21:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "ncaab|401920712|game|total|hi": {
+   "against": 1,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "lipscomb-bisons",
+   "close": {
+    "line": 159.5,
+    "price": -110
+   },
+   "clv": 0.0,
+   "clv_line": 3.0,
+   "date": "2026-12-13",
+   "evidence": [
+    "E1",
+    "E5",
+    "E3"
+   ],
+   "evidence_against": [
+    "E1"
+   ],
+   "for": 5,
+   "game": "401920712",
+   "home": "eastern-kentucky-colonels",
+   "id": "ncaab|401920712|game|total|hi",
+   "line": 156.5,
+   "lines": [
+    "LIPS GAME total, season badge 70% (7-3) +3.38u",
+    "League: Over: conference games 59% (64-45) +14.61u",
+    "LIPS GAME total, Last 10 70% (7-3) +3.38u"
+   ],
+   "mkt": "total",
+   "net": 4,
+   "other": "EKU has gone Under in 5 of 7 this season.",
+   "pick": "Game Over 156.5",
+   "posted": "2026-12-13T10:16Z",
+   "price": -110,
+   "says": [
+    "LIPS has gone Over in 7 of 10 this season (70%).",
+    "League trend: conference games have gone Over, 64-45 (59%) this season.",
+    "LIPS has gone Over in 7 of its last 10 (70%)."
+   ],
+   "seg": "game",
+   "sel": "hi",
+   "sport": "ncaab",
+   "start": "2026-12-13T21:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Hot"
+   ],
+   "tier": "B"
+  },
   "ncaab|401920745|game|ats|home": {
    "against": 1,
    "agree": 3,
@@ -19666,6 +19772,154 @@
    "sel": "home",
    "sport": "nfl",
    "start": "2026-12-13T18:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider"
+   ],
+   "tier": "B"
+  },
+  "nfl|401873118|1h|ml|home": {
+   "against": 0,
+   "agree": 3,
+   "align": "Aligned",
+   "away": "lac",
+   "close": {
+    "line": null,
+    "price": -150
+   },
+   "clv": -0.0364,
+   "date": "2026-12-13",
+   "evidence": [
+    "E5",
+    "E1",
+    "E4"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401873118",
+   "home": "lv",
+   "id": "nfl|401873118|1h|ml|home",
+   "line": null,
+   "lines": [
+    "League: Back big favorites 72% (87-33) +6.04u",
+    "LAC 1H ml, leans L 10 of 12",
+    "LAC 1H ml, 3 straight L"
+   ],
+   "mkt": "ml",
+   "net": 4,
+   "other": null,
+   "pick": "LV 1H ML",
+   "posted": "2026-12-07T05:07Z",
+   "price": -175,
+   "says": [
+    "League trend: backing big favorites is 87-33 (72%) this season.",
+    "LAC has lost the 1st half in 10 of 12 this season.",
+    "LAC has lost 3 straight 1st halfs."
+   ],
+   "seg": "1h",
+   "sel": "home",
+   "sport": "nfl",
+   "start": "2026-12-13T21:05Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider"
+   ],
+   "tier": "B"
+  },
+  "nfl|401873118|game|ats|home": {
+   "against": 0,
+   "agree": 3,
+   "align": "Aligned",
+   "away": "lac",
+   "close": {
+    "line": -3.0,
+    "price": -108
+   },
+   "clv": 0.007,
+   "clv_line": -0.5,
+   "date": "2026-12-13",
+   "evidence": [
+    "E1",
+    "E5",
+    "E4"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401873118",
+   "home": "lv",
+   "id": "nfl|401873118|game|ats|home",
+   "line": -3.5,
+   "lines": [
+    "LAC GAME ats, season badge 9% (1-10) +8.64u",
+    "League: Back rested teams 59% (44-31) +10.48u",
+    "LAC GAME ats, 3 straight L"
+   ],
+   "mkt": "ats",
+   "net": 5,
+   "other": null,
+   "pick": "LV Game Spread -3.5",
+   "posted": "2026-12-07T05:07Z",
+   "price": -105,
+   "says": [
+    "LAC has covered in just 1 of 11 this season (9%).",
+    "League trend: backing rested teams is 44-31 (59%) this season.",
+    "LAC has failed to cover 3 straight."
+   ],
+   "seg": "game",
+   "sel": "home",
+   "sport": "nfl",
+   "start": "2026-12-13T21:05Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider"
+   ],
+   "tier": "B"
+  },
+  "nfl|401873118|game|ml|home": {
+   "against": 0,
+   "agree": 3,
+   "align": "Aligned",
+   "away": "lac",
+   "close": {
+    "line": null,
+    "price": -155
+   },
+   "clv": -0.0473,
+   "date": "2026-12-13",
+   "evidence": [
+    "E5",
+    "E1",
+    "E4"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401873118",
+   "home": "lv",
+   "id": "nfl|401873118|game|ml|home",
+   "line": null,
+   "lines": [
+    "League: Back big favorites 72% (106-41) +1.87u",
+    "LAC GAME ml, leans L 11 of 12",
+    "LAC GAME ml, 3 straight L"
+   ],
+   "mkt": "ml",
+   "net": 4,
+   "other": null,
+   "pick": "LV Game ML",
+   "posted": "2026-12-07T05:07Z",
+   "price": -190,
+   "says": [
+    "League trend: backing big favorites is 106-41 (72%) this season.",
+    "LAC has lost in 11 of 12 this season.",
+    "LAC has lost 3 straight games."
+   ],
+   "seg": "game",
+   "sel": "home",
+   "sport": "nfl",
+   "start": "2026-12-13T21:05Z",
    "status": "pending",
    "tags": [
     "Chalk",
@@ -28936,12 +29190,13 @@
    "sel": "tie",
    "sport": "nhl",
    "start": "2026-12-13T18:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Plus",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 1.85
   },
   "nhl|2026020527|1p|total|hi": {
    "against": 0,
@@ -28988,13 +29243,14 @@
    "sel": "hi",
    "sport": "nhl",
    "start": "2026-12-13T18:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Rider",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.7692
   }
  },
  "v": 2
