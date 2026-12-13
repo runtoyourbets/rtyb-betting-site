@@ -183,7 +183,7 @@
    },
    {
     "label": "NBA · Boston Celtics at Brooklyn Nets · 3:00 PM ET",
-    "trends": 15,
+    "trends": 16,
     "value": "nba:401910098"
    },
    {
@@ -203,7 +203,7 @@
    },
    {
     "label": "NBA · Toronto Raptors at Oklahoma City Thunder · 3:30 PM ET",
-    "trends": 10,
+    "trends": 11,
     "value": "nba:401910099"
    },
    {
@@ -228,7 +228,7 @@
    },
    {
     "label": "NCAAB · Lipscomb at Eastern Kentucky · 4:00 PM ET",
-    "trends": 7,
+    "trends": 9,
     "value": "ncaab:401920712"
    },
    {
@@ -253,17 +253,17 @@
    },
    {
     "label": "NCAAB · Texas State at North Texas · 4:30 PM ET",
-    "trends": 4,
+    "trends": 2,
     "value": "ncaab:401921421"
    },
    {
     "label": "NBA · Detroit Pistons at Indiana Pacers · 5:00 PM ET",
-    "trends": 9,
+    "trends": 11,
     "value": "nba:401910100"
    },
    {
     "label": "NCAAB · Central Connecticut at Loyola Maryland · 5:00 PM ET",
-    "trends": 5,
+    "trends": 7,
     "value": "ncaab:401921270"
    },
    {
@@ -293,7 +293,7 @@
    },
    {
     "label": "NBA · Houston Rockets at Chicago Bulls · 6:00 PM ET",
-    "trends": 12,
+    "trends": 13,
     "value": "nba:401910101"
    },
    {
@@ -313,7 +313,7 @@
    },
    {
     "label": "NBA · LA Clippers at San Antonio Spurs · 7:00 PM ET",
-    "trends": 5,
+    "trends": 6,
     "value": "nba:401910102"
    },
    {
@@ -338,7 +338,7 @@
    },
    {
     "label": "NBA · New Orleans Pelicans at Sacramento Kings · 9:00 PM ET",
-    "trends": 14,
+    "trends": 15,
     "value": "nba:401910103"
    }
   ],
@@ -363,32 +363,32 @@
   "games": [
    {
     "label": "Boston Celtics at Brooklyn Nets · 3:00 PM ET",
-    "trends": 15,
+    "trends": 16,
     "value": "nba:401910098"
    },
    {
     "label": "Toronto Raptors at Oklahoma City Thunder · 3:30 PM ET",
-    "trends": 10,
+    "trends": 11,
     "value": "nba:401910099"
    },
    {
     "label": "Detroit Pistons at Indiana Pacers · 5:00 PM ET",
-    "trends": 9,
+    "trends": 11,
     "value": "nba:401910100"
    },
    {
     "label": "Houston Rockets at Chicago Bulls · 6:00 PM ET",
-    "trends": 12,
+    "trends": 13,
     "value": "nba:401910101"
    },
    {
     "label": "LA Clippers at San Antonio Spurs · 7:00 PM ET",
-    "trends": 5,
+    "trends": 6,
     "value": "nba:401910102"
    },
    {
     "label": "New Orleans Pelicans at Sacramento Kings · 9:00 PM ET",
-    "trends": 14,
+    "trends": 15,
     "value": "nba:401910103"
    }
   ],
@@ -530,7 +530,7 @@
    },
    {
     "label": "Lipscomb at Eastern Kentucky · 4:00 PM ET",
-    "trends": 7,
+    "trends": 9,
     "value": "ncaab:401920712"
    },
    {
@@ -540,12 +540,12 @@
    },
    {
     "label": "Texas State at North Texas · 4:30 PM ET",
-    "trends": 4,
+    "trends": 2,
     "value": "ncaab:401921421"
    },
    {
     "label": "Central Connecticut at Loyola Maryland · 5:00 PM ET",
-    "trends": 5,
+    "trends": 7,
     "value": "ncaab:401921270"
    },
    {
