@@ -3988,13 +3988,14 @@
    "sel": "lo",
    "sport": "nba",
    "start": "2026-12-13T03:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Under",
     "Hot",
     "Home Cooking"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nba|401910097|game|ats|away": {
    "against": 0,
@@ -4036,12 +4037,13 @@
    "sel": "away",
    "sport": "nba",
    "start": "2026-12-13T03:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Plus",
     "Rider"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 1.0
   },
   "nba|401937079|1h|ats|away": {
    "against": 0,
@@ -27341,13 +27343,14 @@
    "sel": "hi",
    "sport": "nhl",
    "start": "2026-12-13T03:00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Over",
     "Hot",
     "Fresh"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nhl|2026020525|game|ats|home": {
    "against": 3,
@@ -27399,13 +27402,14 @@
    "sel": "home",
    "sport": "nhl",
    "start": "2026-12-13T03:00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Rider",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nhl|2026020525|game|ml|home": {
    "against": 1,
@@ -27457,14 +27461,15 @@
    "sel": "home",
    "sport": "nhl",
    "start": "2026-12-13T03:00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Rider",
     "Hot",
     "Road Weary"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "nhl|2026020526|1p|ml|away": {
    "against": 0,
@@ -27508,12 +27513,13 @@
    "sel": "away",
    "sport": "nhl",
    "start": "2026-12-13T03:00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nhl|2026020526|1p|total|hi": {
    "against": 0,
@@ -27572,7 +27578,7 @@
    "sel": "hi",
    "sport": "nhl",
    "start": "2026-12-13T03:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Rider",
@@ -27580,7 +27586,8 @@
     "Home Cooking",
     "Road Weary"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.6757
   }
  },
  "v": 2
