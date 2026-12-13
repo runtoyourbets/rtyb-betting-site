@@ -569,12 +569,16 @@ def pills(keys, root, current=None, hub=True):
 
 
 def picks_tabs(root, key=None, on='bestbets'):
-    """Picks | Best Bets as two pills (Chris, Dec 13: option C, the gold outline on the page you're on)."""
+    """Picks | Best Bets as two pills with icons (Chris, Dec 13: option C4, a ticket and a star; the page you're on gold-outlined)."""
     picks = f"{root}{sports.picks_path(key).lstrip('/')}" if key else f"{root}picks/"
     bb = f"{root}{hub_dir(key)}"
+    import nav
     cur = ' aria-current="page"'
-    return (f'<nav class="bb-tabs" aria-label="Picks and Best Bets"><a class="bb-tab{" on" if on == "picks" else ""}" href="{picks}"{cur if on == "picks" else ""}>Picks</a>'
-            f'<a class="bb-tab{" on" if on == "bestbets" else ""}" href="{bb}"{cur if on == "bestbets" else ""}>Best Bets</a></nav>')
+    star = ('<svg class="bbs-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.8'
+            'l-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/></svg>')
+    return (f'<nav class="bbs-pills" aria-label="Picks and Best Bets"><a class="bbs-pill{" on" if on == "picks" else ""}" href="{picks}"{cur if on == "picks" else ""}>'
+            f'{nav._tab_svg("picks", "bbs-ico")}Picks</a>'
+            f'<a class="bbs-pill{" on" if on == "bestbets" else ""}" href="{bb}"{cur if on == "bestbets" else ""}>{star}Best Bets</a></nav>')
 
 
 def odds_snapshot(a, root):
@@ -725,7 +729,7 @@ def article_html(a, root, now_utc, arts):
     side = (f'<section class="pv-side-card bb-game"><p class="bb-k">{when}</p><div class="bb-game-teams">'
             f'{sp.badge(a["away"], 30, root)}<span>{esc(sp.code(a["away"]))}</span><span class="bb-at">@</span><span>{esc(sp.code(a["home"]))}</span>{sp.badge(a["home"], 30, root)}</div>'
             + (f'<a class="bb-go" href="{root}{mu.lstrip("/")}">Full matchup page &rarr;</a>' if mu else '') + '</section>'
-            f'<section class="pv-side-card"><h2 class="pv-side-h">Best Bets record</h2><p class="bb-rec">{rec_txt(rec)} {units_html(rec["u"])}</p>'
+            f'<section class="pv-side-card"><h2 class="pv-side-h">Best Bets record</h2><p class="bbs-rec">{rec_txt(rec)} {units_html(rec["u"])}</p>'
             f'<p class="bb-note">Every Best Bet graded at its posted price.</p><a class="bb-go" href="{root}{HUB}">All Best Bets &rarr;</a></section>'
             + ((f'<section class="pv-side-card"><h2 class="pv-side-h">More {esc(lab)} Best Bets</h2>' + ''.join(
                 f'<a class="bb-side-link" href="{root}{page_dir(x)}">{esc(nick(sport_of(x["sport"]), x["away"]))} vs {esc(nick(sport_of(x["sport"]), x["home"]))}</a>' for x in more) + '</section>') if more else '')

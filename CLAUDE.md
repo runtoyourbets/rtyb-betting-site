@@ -486,8 +486,8 @@ Preview is retired (site_settings PREVIEW_LIVE false): every /preview/ and /{spo
 - Pages: /{sport}/best-bets/{away}-vs-{home}-{date}/ (the article, indexed, NewsArticle data, author CD from RTYB),
   /{sport}/best-bets/ and /best-bets/ (Picks | Best Bets tabs, sport pills, the newest featured, today's, past with
   results; empty: "No {sport} Best Bets available at this time." + Picks / Trends links), /best-bets/cd/ (CD's page:
-  record, units, win rate, record by market). Picks pages carry the same Picks | Best Bets pills (Chris, Dec 13: option C,
-  two pills, the page you're on gold-outlined on a soft gold fill; light mode dark text). SEO files
+  record, units, win rate, record by market). Picks pages carry the same Picks | Best Bets pills (Chris, Dec 13: option C4,
+  two pills with icons, a ticket and a star, the page you're on gold-outlined on a soft gold fill; light mode dark text). SEO files
   content/seo/best-bets.md and {sport}__best-bets.md. Footer: Best Bets in the Run To Your Bets column.
 - The article: label, H1, dek, the byline (By CD, linked to /best-bets/cd/, with the Betting Staff), CD's image (else
   both logos), Quick Summary, Our Best Bets (free; "Odds are subject to change."), Beyond the Numbers, The Numbers
