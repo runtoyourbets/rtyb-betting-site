@@ -258,7 +258,7 @@
    },
    {
     "label": "NBA · Detroit Pistons at Indiana Pacers · 5:00 PM ET",
-    "trends": 11,
+    "trends": 10,
     "value": "nba:401910100"
    },
    {
@@ -338,7 +338,7 @@
    },
    {
     "label": "NBA · New Orleans Pelicans at Sacramento Kings · 9:00 PM ET",
-    "trends": 15,
+    "trends": 14,
     "value": "nba:401910103"
    }
   ],
@@ -373,7 +373,7 @@
    },
    {
     "label": "Detroit Pistons at Indiana Pacers · 5:00 PM ET",
-    "trends": 11,
+    "trends": 10,
     "value": "nba:401910100"
    },
    {
@@ -388,7 +388,7 @@
    },
    {
     "label": "New Orleans Pelicans at Sacramento Kings · 9:00 PM ET",
-    "trends": 15,
+    "trends": 14,
     "value": "nba:401910103"
    }
   ],
