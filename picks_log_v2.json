@@ -11902,12 +11902,13 @@
    "sel": "away",
    "sport": "ncaab",
    "start": "2026-12-13T21:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Plus",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.9091
   },
   "ncaab|401920712|game|total|hi": {
    "against": 1,
@@ -11957,6 +11958,59 @@
    "status": "pending",
    "tags": [
     "Over",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "ncaab|401920729|1h|ats|away": {
+   "against": 1,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "western-illinois-leathernecks",
+   "close": {
+    "line": 16.5,
+    "price": -102
+   },
+   "clv": -0.0405,
+   "clv_line": 0.0,
+   "date": "2026-12-13",
+   "evidence": [
+    "E1",
+    "E4",
+    "E3"
+   ],
+   "evidence_against": [
+    "E1"
+   ],
+   "for": 5,
+   "game": "401920729",
+   "home": "iowa-hawkeyes",
+   "id": "ncaab|401920729|1h|ats|away",
+   "line": 16.5,
+   "lines": [
+    "IOWA 1H ats, season badge 20% (2-8) +5.20u",
+    "IOWA 1H ats, 5 straight L",
+    "IOWA 1H ats, Last 10 20% (2-8) +5.20u"
+   ],
+   "mkt": "ats",
+   "net": 4,
+   "other": "WIU has failed to cover the 1st-half spread in 6 of 10 this season.",
+   "pick": "WIU 1H Spread +16.5",
+   "posted": "2026-12-13T05:29Z",
+   "price": -120,
+   "says": [
+    "IOWA has covered the 1st-half spread in just 2 of 10 this season (20%).",
+    "IOWA has failed to cover 5 straight 1st-half spreads.",
+    "IOWA has covered the 1st-half spread in just 2 of its last 10 (20%)."
+   ],
+   "seg": "1h",
+   "sel": "away",
+   "sport": "ncaab",
+   "start": "2026-12-13T23:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Rider",
     "Hot"
    ],
    "tier": "B"
@@ -13674,12 +13728,13 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-13T20:30Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Over",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "ncaab|401921724|1h|total|hi": {
    "against": 0,
