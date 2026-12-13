@@ -59,16 +59,21 @@ def slate_line(S, now):
     return ' · '.join(parts)
 
 
-def free_pick(S, now):
-    """The strongest pick still to start: what a guest sees open on the site."""
+def free_pick(S, now, prefer=None):
+    """The strongest pick still to start that a guest sees open on the site (picks_pages.free_ids; Dec 13:
+    read from the private log the build has, since the public one drops today's picks until they start);
+    prefer: that sport's free pick when it has one (NFL game days)."""
     try:
-        with open(os.path.join(ROOT, 'picks_log_v2.json'), encoding='utf-8') as f:
+        with open(picks_pages.picks_v2.log_path(), encoding='utf-8') as f:
             log = json.load(f)
     except (OSError, ValueError):
         return ''
     stamp = now.strftime('%Y-%m-%dT%H:%M')
+    free = picks_pages.free_ids()
     cands = [p for xs in picks_pages.todays(log, now, S).values() for p in xs
-             if (p.get('start') or '')[:16] > stamp and p.get('status') in ('pending', None)]
+             if p.get('id') in free and (p.get('start') or '')[:16] > stamp and p.get('status') in ('pending', None)]
+    if prefer and any(p.get('sport') == prefer for p in cands):
+        cands = [p for p in cands if p.get('sport') == prefer]
     if not cands:
         return ''
     today = now.astimezone(ET).date().isoformat()
@@ -133,7 +138,7 @@ def line_moves(S, now, n=2):
                         continue
                     if m == 'ats':
                         team = gm['h'] if x['d'] > 0 else gm['a']
-                        what = f"{seg_name.get(seg, seg)} spread: {x['pts']:g} pts toward {team}"
+                        what = f"{seg_name.get(seg, seg)} spread: {x['pts']:g} pt{'' if x['pts'] == 1 else 's'} toward {team}"
                         detail = f"home {x['o'][0]:+g} → {x['n'][0]:+g}"
                     else:
                         what = f"{seg_name.get(seg, seg)} total {'up' if x['d'] > 0 else 'down'} {x['pts']:g}"
@@ -151,9 +156,17 @@ def build(now=None):
     sl = slate_line(S, now)
     if sl:
         parts.append(f"📅 Today: {e(sl)}")
-    fp = free_pick(S, now)
+    fp = free_pick(S, now, prefer='nfl')
     if fp:
         parts.append(f"🎯 <b>Free pick</b>\n{fp}")
+    # NFL game days (Chris, Dec 13: "push more NFL"): its own block first (2 trends, 3 streaks, 2 line
+    # moves), and the rest of the card from the other sports, so nothing shows twice
+    nfl = {k: v for k, v in S.items() if k == 'nfl'}
+    if nfl and any(not started(g, now) for g in front.today_lined(nfl['nfl'], day.date().isoformat())):
+        block = trends(nfl, now, 2) + streaks(nfl, now, 3) + line_moves(nfl, now, 2)
+        if block:
+            parts.append(f"🏈 <b>NFL {day.strftime('%A')}</b>\n" + '\n'.join(block))
+            S = {k: v for k, v in S.items() if k != 'nfl'}
     tr = trends(S, now)
     if tr:
         parts.append('🔥 <b>Hottest trends</b>\n' + '\n'.join(tr))
