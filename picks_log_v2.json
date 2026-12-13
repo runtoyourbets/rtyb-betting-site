@@ -3376,13 +3376,14 @@
    "sel": "lo",
    "sport": "nba",
    "start": "2026-12-12T22:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Rider",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.9091
   },
   "nba|401910090|1q|ats|away": {
    "against": 0,
@@ -3433,13 +3434,14 @@
    "sel": "away",
    "sport": "nba",
    "start": "2026-12-12T22:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Plus",
     "Hot",
     "Due"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "nba|401910090|1q|total|lo": {
    "against": 2,
@@ -3488,14 +3490,15 @@
    "sel": "lo",
    "sport": "nba",
    "start": "2026-12-12T22:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Rider",
     "Tired",
     "Road Weary"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.885
   },
   "nba|401910091|1q|total|lo": {
    "against": 0,
@@ -3657,6 +3660,112 @@
     "Road Weary"
    ],
    "tier": "B"
+  },
+  "nba|401910092|1h|total|lo": {
+   "against": 0,
+   "agree": 3,
+   "align": "Aligned",
+   "away": "orl",
+   "close": {
+    "line": 109.5,
+    "price": -106
+   },
+   "clv": 0.0024,
+   "clv_line": 1.0,
+   "date": "2026-12-12",
+   "evidence": [
+    "E4",
+    "E1",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401910092",
+   "home": "phi",
+   "id": "nba|401910092|1h|total|lo",
+   "line": 110.5,
+   "lines": [
+    "ORL 1H total, 6 straight U",
+    "ORL 1H total, leans U 14 of 22",
+    "ORL 1H total, Last 10 70% (7-3) +3.46u"
+   ],
+   "mkt": "total",
+   "net": 4,
+   "other": null,
+   "pick": "1H Under 110.5",
+   "posted": "2026-12-12T05:19Z",
+   "price": -105,
+   "says": [
+    "ORL has gone Under in 6 straight 1st halfs.",
+    "ORL has gone Under in the 1st half in 14 of 22 this season.",
+    "ORL has gone Under in the 1st half in 7 of its last 10 (70%)."
+   ],
+   "seg": "1h",
+   "sel": "lo",
+   "sport": "nba",
+   "start": "2026-12-13T00:30Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "nba|401910092|1q|total|lo": {
+   "against": 0,
+   "agree": 5,
+   "align": "Aligned",
+   "away": "orl",
+   "close": {
+    "line": 55.5,
+    "price": -113
+   },
+   "clv": -0.0149,
+   "clv_line": 1.0,
+   "date": "2026-12-12",
+   "evidence": [
+    "E4",
+    "E1",
+    "E3",
+    "E1",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "401910092",
+   "home": "phi",
+   "id": "nba|401910092|1q|total|lo",
+   "line": 56.5,
+   "lines": [
+    "ORL 1Q total, 6 straight U",
+    "ORL 1Q total, leans U 13 of 22",
+    "ORL 1Q total, Last 10 70% (7-3) +3.48u"
+   ],
+   "mkt": "total",
+   "net": 6,
+   "other": null,
+   "pick": "1Q Under 56.5",
+   "posted": "2026-12-12T05:19Z",
+   "price": -120,
+   "says": [
+    "ORL has gone Under in 6 straight 1st quarters.",
+    "ORL has gone Under in the 1st quarter in 13 of 22 this season.",
+    "PHI has gone Under in the 1st quarter in 15 of 25 this season.",
+    "Matchup: both teams lean Under in the 1st quarter (Lockdown).",
+    "ORL has gone Under in the 1st quarter in 7 of its last 10 (70%)."
+   ],
+   "seg": "1q",
+   "sel": "lo",
+   "sport": "nba",
+   "start": "2026-12-13T00:30Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "A"
   },
   "nba|401937079|1h|ats|away": {
    "against": 0,
@@ -26579,6 +26688,108 @@
    "tags": [
     "Chalk",
     "Rider"
+   ],
+   "tier": "B"
+  },
+  "nhl|2026020523|1p|ml3|tie": {
+   "against": 0,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "STL",
+   "close": {
+    "line": null,
+    "price": 170
+   },
+   "clv": -0.0142,
+   "date": "2026-12-12",
+   "evidence": [
+    "E1",
+    "E3",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "2026020523",
+   "home": "DAL",
+   "id": "nhl|2026020523|1p|ml3|tie",
+   "line": null,
+   "lines": [
+    "DAL 1P ml3, season badge 40% (12-18) +2.98u",
+    "DAL 1P ml3, Last 10 40% (4-6) +0.85u",
+    "DAL 1P ml3, Last 10 40% (4-6) +0.85u"
+   ],
+   "mkt": "ml3",
+   "net": 4,
+   "other": null,
+   "pick": "1P Tie (3-Way)",
+   "posted": "2026-12-12T05:19Z",
+   "price": 160,
+   "says": [
+    "DAL has been tied after the 1st period in 12 of 30 this season (40%).",
+    "DAL has been tied after the 1st period in 4 of its last 10 (40%)."
+   ],
+   "seg": "1p",
+   "sel": "tie",
+   "sport": "nhl",
+   "start": "2026-12-13T01:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "nhl|2026020523|game|ml|home": {
+   "against": 1,
+   "agree": 4,
+   "align": "Split",
+   "away": "STL",
+   "close": {
+    "line": null,
+    "price": -180
+   },
+   "clv": 0.0132,
+   "date": "2026-12-12",
+   "evidence": [
+    "E5",
+    "E1",
+    "E3",
+    "E6"
+   ],
+   "evidence_against": [
+    "E7"
+   ],
+   "for": 5,
+   "game": "2026020523",
+   "home": "DAL",
+   "id": "nhl|2026020523|game|ml|home",
+   "line": null,
+   "lines": [
+    "League: Fade big underdogs 74% (124-44) +14.81u",
+    "DAL GAME ml, leans W 19 of 30",
+    "DAL GAME ml, Last 10 70% (7-3) +1.73u"
+   ],
+   "mkt": "ml",
+   "net": 4,
+   "other": "Due: league-wide, full-game underdogs have hit 27% over the last 7 days, against 38% on the season.",
+   "pick": "DAL Game ML",
+   "posted": "2026-12-12T05:19Z",
+   "price": -170,
+   "says": [
+    "League trend: fading big underdogs is 124-44 (74%) this season.",
+    "DAL has won in 19 of 30 this season.",
+    "DAL has won in 7 of its last 10 (70%).",
+    "DAL has won in 6 of 8 with more rest than the opponent."
+   ],
+   "seg": "game",
+   "sel": "home",
+   "sport": "nhl",
+   "start": "2026-12-13T01:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Hot",
+    "Fresh"
    ],
    "tier": "B"
   }
