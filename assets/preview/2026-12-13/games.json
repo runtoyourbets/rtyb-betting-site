@@ -183,7 +183,7 @@
    },
    {
     "label": "NBA · Boston Celtics at Brooklyn Nets · 3:00 PM ET",
-    "trends": 14,
+    "trends": 15,
     "value": "nba:401910098"
    },
    {
@@ -203,7 +203,7 @@
    },
    {
     "label": "NBA · Toronto Raptors at Oklahoma City Thunder · 3:30 PM ET",
-    "trends": 9,
+    "trends": 10,
     "value": "nba:401910099"
    },
    {
@@ -293,7 +293,7 @@
    },
    {
     "label": "NBA · Houston Rockets at Chicago Bulls · 6:00 PM ET",
-    "trends": 11,
+    "trends": 12,
     "value": "nba:401910101"
    },
    {
@@ -313,7 +313,7 @@
    },
    {
     "label": "NBA · LA Clippers at San Antonio Spurs · 7:00 PM ET",
-    "trends": 4,
+    "trends": 5,
     "value": "nba:401910102"
    },
    {
@@ -338,7 +338,7 @@
    },
    {
     "label": "NBA · New Orleans Pelicans at Sacramento Kings · 9:00 PM ET",
-    "trends": 13,
+    "trends": 14,
     "value": "nba:401910103"
    }
   ],
@@ -363,12 +363,12 @@
   "games": [
    {
     "label": "Boston Celtics at Brooklyn Nets · 3:00 PM ET",
-    "trends": 14,
+    "trends": 15,
     "value": "nba:401910098"
    },
    {
     "label": "Toronto Raptors at Oklahoma City Thunder · 3:30 PM ET",
-    "trends": 9,
+    "trends": 10,
     "value": "nba:401910099"
    },
    {
@@ -378,17 +378,17 @@
    },
    {
     "label": "Houston Rockets at Chicago Bulls · 6:00 PM ET",
-    "trends": 11,
+    "trends": 12,
     "value": "nba:401910101"
    },
    {
     "label": "LA Clippers at San Antonio Spurs · 7:00 PM ET",
-    "trends": 4,
+    "trends": 5,
     "value": "nba:401910102"
    },
    {
     "label": "New Orleans Pelicans at Sacramento Kings · 9:00 PM ET",
-    "trends": 13,
+    "trends": 14,
     "value": "nba:401910103"
    }
   ],
