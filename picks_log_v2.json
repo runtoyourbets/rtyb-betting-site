@@ -3543,13 +3543,14 @@
    "sel": "lo",
    "sport": "nba",
    "start": "2026-12-13T00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Rider",
     "Road Weary"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.9434
   },
   "nba|401910091|game|ats|home": {
    "against": 0,
@@ -3596,13 +3597,14 @@
    "sel": "home",
    "sport": "nba",
    "start": "2026-12-13T00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Plus",
     "Rider",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nba|401910091|game|ml|home": {
    "against": 1,
@@ -3652,14 +3654,15 @@
    "sel": "home",
    "sport": "nba",
    "start": "2026-12-13T00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Rider",
     "Due",
     "Road Weary"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nba|401910092|1h|total|lo": {
    "against": 0,
@@ -26472,12 +26475,13 @@
    "sel": "hi",
    "sport": "nhl",
    "start": "2026-12-13T00:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.5714
   },
   "nhl|2026020518|game|total|hi": {
    "against": 0,
@@ -26524,13 +26528,14 @@
    "sel": "hi",
    "sport": "nhl",
    "start": "2026-12-13T00:00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Over",
     "Rider",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nhl|2026020519|1p|ml3|tie": {
    "against": 0,
@@ -26793,14 +26798,15 @@
    "sel": "hi",
    "sport": "nhl",
    "start": "2026-12-13T00:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Rider",
     "Hot",
     "Road Weary"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.7407
   },
   "nhl|2026020522|game|ml|away": {
    "against": 1,
@@ -26846,12 +26852,13 @@
    "sel": "away",
    "sport": "nhl",
    "start": "2026-12-13T00:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.5263
   },
   "nhl|2026020523|1p|ml3|tie": {
    "against": 0,
