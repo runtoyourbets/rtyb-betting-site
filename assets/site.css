@@ -4048,9 +4048,13 @@
   }
 
   /* ---- Best Bets (scripts/best_bets.py, Chris Dec 13): articles, hubs, CD's page, the Home row; Bet it or fade it (bf-*) ---- */
-  .bb-tabs { display: inline-flex; gap: 4px; padding: 4px; margin: 0 0 14px; border: 1px solid var(--card-border); border-radius: 999px; background: var(--panel); }
-  .bb-tab { padding: 6px 16px; border-radius: 999px; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-team); color: var(--text-muted); text-decoration: none; }
-  .bb-tab.on { background: var(--title-bg); color: var(--title-text); }
+  .bbs-pills { display: flex; gap: 8px; margin: 0 0 14px; }
+  .bbs-pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 16px; border: 1px solid var(--card-border); border-radius: 999px; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-team); color: var(--text-muted); text-decoration: none; }
+  .bbs-pill:hover { color: var(--text); border-color: var(--text-muted); }
+  .bbs-ico { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .bbs-pill.on { border-color: var(--gold); background: var(--push-dim); color: var(--gold); }
+  :root[data-theme="light"] .bbs-pill.on { color: var(--text); }
+  @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .bbs-pill.on { color: var(--text); } }
   .bb-pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
   .bb-pill { padding: 6px 14px; border: 1px solid var(--card-border); border-radius: 999px; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-team); color: var(--text-muted); text-decoration: none; }
   .bb-pill.on { border-color: var(--accent); background: var(--title-bg); color: var(--text); }
@@ -4110,6 +4114,9 @@
   .bb-take-chip { margin-left: auto; padding: 4px 10px; border-radius: 8px; background: var(--gold); color: var(--on-gold); font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-team); }
   .bb-take-body { font-family: var(--ff-read); font-size: var(--fs-read); font-weight: var(--fw-body); line-height: var(--lh-read); color: var(--text); }
   .bb-take-body p { margin: 0 0 0.9em; } .bb-take-body p:last-child { margin: 0; }
+  .bb-sum-ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-family: var(--ff-read); font-size: var(--fs-read); font-weight: var(--fw-body); line-height: 1.5; color: var(--text); }
+  .bb-sum-ul li:last-child { font-weight: var(--fw-team); }
+  .bb-c-dek { font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); line-height: 1.45; color: var(--text-muted); }
   .bb-bets { padding: var(--card-pad); border: 1px solid var(--card-border); border-radius: var(--card-radius); background: var(--panel); }
   .bb-bets .bb-h-row h2 { margin: 0; }
   .bb-free { padding: 2px 9px; border: 1px solid var(--win-line); border-radius: 999px; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); letter-spacing: var(--ls-label); color: var(--good); }
@@ -4134,8 +4141,8 @@
   .bb-tr-lock .bb-tr-t { font-weight: var(--fw-body); color: var(--text-muted); }
   .bb-game-teams { display: flex; align-items: center; gap: 8px; font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); }
   .bb-at { color: var(--text-muted); }
-  .bb-rec { font-family: var(--ff-body); font-size: var(--fs-section); font-weight: var(--fw-num); color: var(--text); }
-  .pv-side-card .bb-rec { margin: 0 0 4px; color: var(--text); }
+  .bbs-rec { font-family: var(--ff-body); font-size: var(--fs-section); font-weight: var(--fw-num); color: var(--text); }
+  .pv-side-card .bbs-rec { margin: 0 0 4px; color: var(--text); }
   .bb-side-link { display: block; padding: 8px 0; border-top: 1px solid var(--border-soft); font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); color: var(--text); text-decoration: none; }
   .bb-side-link:hover { color: var(--accent); }
   /* CD's page */
