@@ -868,10 +868,11 @@ def author_html(arts, root, now_utc):
     return (f'<div class="pv bb-author"><article class="pv-main"><div class="bb-au-head"><span class="bb-av bb-av-big" aria-hidden="true">CD</span>'
             f'<div><h1 class="pv-h1">{AUTHOR}</h1><p class="pv-dek">Founder of Run To Your Bets. First quarters, first halves, first periods.</p></div></div>'
             f'<div class="bb-tiles">{tiles}</div>'
-            '<section class="bb-sec pv-body"><h2>About CD</h2><p>CD built Run To Your Bets around one idea: the first segment of a game is its own bet, '
+            + (f'<h2 class="bb-h2">Latest Best Bets</h2><div class="bb-grid">{"".join(card_html(a, root, now_utc, result=True) for a in latest)}</div>' if latest else '')
+            # the articles first, About CD at the bottom (Chris, Dec 14)
+            + '<section class="bb-sec pv-body"><h2>About CD</h2><p>CD built Run To Your Bets around one idea: the first segment of a game is its own bet, '
             'with its own numbers. Every Best Bet is built by the Run To Your Bets Betting Staff and signed off by CD, posted before the game at the price we took and graded after the final, wins and losses alike.</p>'
             f'<p>The numbers under each pick come from the same database as the rest of the site. <a href="{root}about/">Read the story behind Run To Your Bets</a>.</p></section>'
-            + (f'<h2 class="bb-h2">Latest Best Bets</h2><div class="bb-grid">{"".join(card_html(a, root, now_utc, result=True) for a in latest)}</div>' if latest else '')
             + f'{daily.FOOT}</article><aside class="pv-side">'
             + (f'<section class="pv-side-card"><h2 class="pv-side-h">Record by market</h2><ul class="bb-by-mk">{rows}</ul></section>' if rows else '')
             + f'<section class="pv-side-card"><h2 class="pv-side-h">Why Run To Your Bets</h2><p>The story behind the site.</p><a class="bb-go" href="{root}about/">About &rarr;</a></section>'
