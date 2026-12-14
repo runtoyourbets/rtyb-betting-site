@@ -393,8 +393,6 @@
   a { color: var(--accent); }
   /* a team's name or logo never underlines on hover or click (Chris, Dec 7): the color changes instead */
   a.gm-team, a.gm-team:hover, a.gm-team:focus, a.gm-team:active, a.tl-name, a.tl-name:hover, a.aw-name, a.aw-logo, a.cf-lead-n, a.cf-lead-n:hover { text-decoration: none; }
-  .cf-lead tr.cf-lead-me th, .cf-lead tr.cf-lead-me td { background: var(--title-bg); }
-  .cf-lead tr.cf-lead-me .cf-lead-n { color: var(--title-text); }
   a.gm-team:hover, a.tl-name:hover, a.aw-name:hover, a.cf-lead-n:hover { color: var(--accent); }
   button, input, select, textarea { font: inherit; }
 
@@ -1178,6 +1176,15 @@
   .sit .edge-pos .pct-num { color: var(--good); }
   .sit .edge-neg .pct-num { color: var(--bad); }
   .pm-blur { filter: blur(5px); user-select: none; pointer-events: none; }
+  /* Top 5, then Premium (Chris, Dec 14; scripts/toplock_client.js): the bar after the 5th row, blurred rows under it */
+  .pm-lockrow > * { filter: blur(5px); user-select: none; pointer-events: none; }
+  .pm-bar-row > td { padding: 6px 0 !important; background: none !important; border: 0 !important; }
+  li.pm-bar-row, div.pm-bar-row { list-style: none; padding: 6px 0; }
+  .pm-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; padding: 10px 14px; border-radius: var(--cell-radius); background: var(--chip-gold-bg); border: 1px solid var(--chip-gold-line); white-space: normal; text-align: left; }
+  .pm-bar-tag { padding: 2px 8px; border-radius: 999px; background: var(--gold); color: var(--on-gold); font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: var(--ls-label); }
+  .pm-bar-txt { flex: 1 1 220px; color: var(--text); font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); }
+  .pm-bar-go { margin-left: auto; padding: 6px 12px; border-radius: 999px; background: var(--gold); color: var(--on-gold); font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-team); text-decoration: none; white-space: nowrap; }
+  .pm-bar-go:hover { filter: brightness(1.05); }
   .pm-unlock { display: inline-block; margin-top: 6px; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: var(--ls-label); color: var(--accent); }
   .sit-gsec { margin-top: 12px; background: var(--panel); border: 1px solid var(--card-border); border-radius: var(--card-radius); padding: var(--card-pad); }
   .sit-combo { margin: 0 0 8px; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
@@ -1439,6 +1446,7 @@
   /* ---------- Stats pages (Overview, Splits, Edges): the card style ---------- */
   /* Overview / Splits / Edges: three tab cards under the heading */
   /* Stats · Day of Week (Chris, Dec 1): today's teams marked */
+  .dw-dot { display: inline-block; width: 8px; height: 8px; margin-left: 6px; border-radius: 50%; background: var(--gold); vertical-align: middle; }   /* plays today (Chris, Dec 14) */
   .dw-tag { margin-left: 6px; font-size: var(--fs-label); font-weight: var(--fw-label); letter-spacing: 0.6px; text-transform: uppercase; color: var(--on-gold); background: var(--gold); border-radius: 4px; padding: 1px 5px; vertical-align: middle; }
   .dw-u { margin-left: 6px; }
   /* Day of Week cleanup (Chris, Dec 3): All Games table, team search */
@@ -4337,7 +4345,6 @@
   .pf-hint-books { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
   .pf-hint-books img { width: 24px; height: 24px; border-radius: 6px; }
   .pf-hint .pf-card-go { text-decoration: none; }
-  .cell[data-pf] .sl-book { box-shadow: 0 0 0 2px var(--gold); }
   .cell.pf-nobook .ob-ln, .cell.pf-nobook .ob-pr { color: var(--text-muted); }
   /* the account menu: Complete your profile until setup is done, and a dot on the avatar */
   .acct-setup { display: flex; flex-direction: column; gap: 4px; margin: 8px 6px 4px; padding: 10px 12px; border: 1px solid var(--accent); border-radius: 10px; background: color-mix(in srgb, var(--accent) 10%, transparent); }
