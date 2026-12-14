@@ -3651,14 +3651,53 @@
     if (n >= 3) cols.push({ id: 'pair', h: pairH, short: cbShortSeg(segs[n - 2]) + '-G ' + w.charAt(0), n: function(a) { return a['pair_' + p]; } });
     var allH = n === 2 ? pairH
       : sides ? (p === 'w' ? 'Boat Race' : 'Getting Run') : w + ' Trifecta';
-    cols.push({ id: 'all', h: allH, short: n === 2 ? cbShortSeg(segs[0]) + '-G ' + w.charAt(0) : sides ? (p === 'w' ? 'Boat' : 'Run') : w.charAt(0) + ' Trifecta', n: function(a) { return a['all_' + p]; }, all: 1 });
+    cols.push({ id: 'all', h: allH, short: n === 2 ? cbShortSeg(segs[0]) + '-G ' + w.charAt(0) : sides ? (p === 'w' ? 'Boat Race' : 'Getting Run') : w + ' Trifecta', n: function(a) { return a['all_' + p]; }, all: 1 });
     return cols;
   }
   // a column cell: the count, its share of GP muted beside it; sorts by the share, then the count
-  function cbRate(col) {
+  // colors (Chris, Dec 13: the six cells blended): 10+ points above the league's rate for that column
+  // (5+ games) in the result colors, 10+ below the other way: Sides green / red, Totals warm / cool
+  var CB_TONE = 0.10, CB_TONE_MIN = 5;
+  function cbRate(col, base, kind) {
     col.v = function(a) { var x = col.n(a); return a.games ? x / a.games + x / 1e6 : -1; };
-    col.html = function(a) { var x = col.n(a); return a.games ? x + ' <span class="tll-sub">' + cbPct(x, a.games) + '</span>' : '<span class="dw-dim">-</span>'; };
+    col.html = function(a) {
+      var x = col.n(a);
+      if (!a.games) return '<span class="dw-dim">-</span>';
+      var r = x / a.games, up = base != null && a.games >= CB_TONE_MIN && r >= base + CB_TONE, dn = base != null && a.games >= CB_TONE_MIN && r <= base - CB_TONE;
+      var hi = { side: 'res-win', o: 'res-over', u: 'res-under' }[kind], lo = { side: 'res-loss', o: 'res-under', u: 'res-over' }[kind];
+      return '<span class="cb-cell' + (up ? ' ' + hi : dn ? ' ' + lo : '') + '">' + x + ' <span class="tll-sub">' + cbPct(x, a.games) + '</span></span>';
+    };
     return col;
+  }
+  // what each column means, above the table (Chris, Dec 13: "where does it say Boat Race, Getting Run?")
+  function cbKey(p) {
+    var segs = cbSegs(), n = segs.length, sides = p === 'w' || p === 'l', ml = cbMl();
+    var did = sides ? (p === 'w' ? (ml ? 'won' : 'covered') : (ml ? 'lost' : 'didn&rsquo;t cover')) : 'went ' + cbWordOf(p);
+    var chain = segs.map(function(x) { return x === 'game' ? 'the game' : cbSegName(x); }).join(', ').replace(/, ([^,]*)$/, ' and $1');
+    var items = cbChainCols(p).map(function(c, i) {
+      var what = c.id === 'all' ? 'the team ' + did + ' ' + chain + (n === 2 ? '' : ', all of them')
+        : c.id === 'pair' ? 'the team ' + did + ' the ' + cbSegName(segs[n - 2]) + ' and the game'
+        : 'the team ' + did + ' the ' + (segs[i] === 'game' ? 'game' : cbSegName(segs[i]));
+      return '<li><b>' + esc(c.h) + '</b>' + (c.short && c.short !== c.h ? ' (' + esc(c.short) + ')' : '') + ': ' + what + '.</li>';
+    });
+    return '<ul class="cb-key">' + items.join('') + '<li><b>Colors</b>: 10+ points ' + (sides ? 'above the league&rsquo;s rate in green, 10+ below in red' : 'above the league&rsquo;s rate ' + (p === 'o' ? 'warm, 10+ below purple' : 'purple, 10+ below warm')) + ' (5+ games).</li></ul>';
+  }
+  // All Games (Chris, Dec 13): how many games went the same way in every segment this season
+  function cbEvery(chains, sides) {
+    var segs = cbSegs(), n = segs.length, ml = cbMl(), N = chains.length;
+    if (!N) return '';
+    var chain = segs.map(function(x) { return x === 'game' ? 'the game' : cbSegName(x); }).join(', ').replace(/, ([^,]*)$/, ' and $1');
+    function count(f) { return chains.filter(function(c) { return c.xs.every(f); }).length; }
+    var rows = sides
+      ? [['Favorite ' + (ml ? 'won' : 'covered') + ' all ' + n, count(function(x) { return cbFavRes(x) === 'W'; })],
+         ['Underdog ' + (ml ? 'won' : 'covered') + ' all ' + n, count(function(x) { return cbFavRes(x) === 'L'; })]]
+      : [['Over in all ' + n + (n >= 3 ? ' (Over Trifecta)' : ''), count(function(x) { return x.tot === 'O'; })],
+         ['Under in all ' + n + (n >= 3 ? ' (Under Trifecta)' : ''), count(function(x) { return x.tot === 'U'; })]];
+    var cls = sides ? ['res-win', 'res-loss'] : ['res-over', 'res-under'];
+    return '<h3 class="dw-h3">Every segment, the same way</h3><p class="cb-help">' + esc(chain.charAt(0).toUpperCase() + chain.slice(1)) + ': how many of this range&rsquo;s ' + N + ' games went the same way in all ' + n + '.' + (sides && !ml ? ' Favorite = the favorite in each segment&rsquo;s line.' : '') + '</p>' +
+      '<div class="cb-every">' + rows.map(function(r, i) {
+        return '<div class="cb-box ' + cls[i] + '"><span class="cb-sub">' + esc(r[0]) + '</span><span class="cb-big">' + r[1] + '</span><span class="cb-sub">' + cbPct(r[1], N) + ' of ' + N + ' games</span></div>';
+      }).join('') + '</div>';
   }
   function cbGp(get) { return { id: 'gp', h: 'GP', short: 'GP', v: get, html: function(a) { return '<span class="dw-dim">' + get(a) + '</span>'; } }; }
   function cbBoard(list, col, title, sub, least) {
@@ -3777,11 +3816,7 @@
       if (CB.view === 'pairings') {
         if (CB.who === 'all') {
           body += cbGrid(cbPairings(games, st.k), st.k) +
-            (single ? '' : cbBoxTable('By segment', segs.map(function(k) { return { label: cbSegName(k), P: cbPairings(games, k) }; }), 'pct')) +
-            (function() {   // the last 4 weeks; none graded (the off-season): no table
-              var wk = cbWeeks(leagueOnly(finalGames())).map(function(w) { return { label: w.label, P: cbPairings(w.games, st.k) }; });
-              return wk.some(function(w) { return w.P.n; }) ? cbBoxTable((weeklySport() ? 'The last 4 weeks' : 'The last 4 weeks (Mon - Sun)') + ' · ' + cbSegName(st.k), wk, 'n') : '';
-            })();
+            (single ? '' : cbBoxTable('By segment', segs.map(function(k) { return { label: cbSegName(k), P: cbPairings(games, k) }; }), 'pct'));   // no last 4 weeks (Chris, Dec 13)
         } else {
           var tied = cbMl() && st.k !== 'game';
           var keys = ['W/O', 'W/U', 'L/O', 'L/U'].concat(tied ? ['T/O', 'T/U'] : []);
@@ -3813,11 +3848,13 @@
         var did = cbMl() ? 'won' : 'covered';
         var all = Object.keys(D.teams).filter(confTeam).map(function(s) { return tlist.filter(function(a) { return a.s === s; })[0] || cbBlank(s); });
         if (CB.who === 'all') {
-          body += '<p class="dw-sample">' + chains.length + ' games graded in the ' + esc(chainWord) + '</p>' + cbHeld(chains, sides ? 'side' : 'tot');
+          body += '<p class="dw-sample">' + chains.length + ' games graded in the ' + esc(chainWord) + '</p>' + cbEvery(chains, sides) + cbHeld(chains, sides ? 'side' : 'tot');
         } else if (CB.who === 'teams') {
           var p = CB.pick[CB.view];
-          var cols2 = [cbGp(function(a) { return a.games; })].concat(cbChainCols(p).map(cbRate));
-          body += cbTeamTable((sides ? 'Sides' : 'Totals') + ' · ' + cbWordOf(p) + ' · ' + chainWord, cols2, all, 'GP: games graded in the ' + esc(chainWord) + '.' + (sides ? covNote : ''));
+          var base = {};   // the league's rate for each column, for the colors
+          cbChainCols(p).forEach(function(c) { var x = 0, y = 0; all.forEach(function(a) { x += c.n(a); y += a.games; }); base[c.id] = y ? x / y : 0; });
+          var cols2 = [cbGp(function(a) { return a.games; })].concat(cbChainCols(p).map(function(c) { return cbRate(c, base[c.id], sides ? 'side' : p); }));
+          body += cbKey(p) + cbTeamTable((sides ? 'Sides' : 'Totals') + ' · ' + cbWordOf(p) + ' · ' + chainWord, cols2, all, 'GP: games graded in the ' + esc(chainWord) + '.' + (sides ? covNote : ''));
         } else {
           // Leaders (Chris, Dec 10): who does each combo most, and who least
           var n = segs.length, pr = n >= 3 ? cbShortSeg(segs[n - 2]) : '';

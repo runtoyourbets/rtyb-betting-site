@@ -991,6 +991,7 @@ def conf_page(sp, sport, doc, seasons, slug, name, conf, today, root):
     full = [b for b in live if 'class="fr-empty"' not in b]
     none = [b for b in live if 'class="fr-empty"' in b]
     return (conf_nav(sp, slug, root)
+            + leaders_here(sp, sport, doc, slug, root)   # Conference Leaders first, then the teams (Chris, Dec 13)
             + standings_block(sp, sport, conf, name, sorted(members, key=sport.full_name), root)
             + (f'<div id="cfFeatHome"><div class="cf-feat" id="cfFeat">{"".join(full)}</div></div>' if full else '')
             + postseason_block(sp, sport, doc, name, conf, root)
@@ -1175,7 +1176,19 @@ LEAD_JS = """<script>
 </script>"""
 
 
-def leaders_block(sp, sport, doc, root):
+_FULL = {}
+
+
+def leaders_block(sp, sport, doc, root, first_only=False):
+    if not first_only:   # built once per sport and root (the index and leaders.json)
+        k = (sp['key'], root, id(doc))
+        if k not in _FULL:
+            _FULL[k] = _leaders_block(sp, sport, doc, root)
+        return _FULL[k]
+    return _leaders_block(sp, sport, doc, root, True)
+
+
+def _leaders_block(sp, sport, doc, root, first_only=False):
     """Conference Leaders (Chris, Dec 7): the conferences ranked in one segment, in
     non-conference games (how its teams did against everyone else) or conference games
     (how its games went), this season or an archived one."""
@@ -1201,9 +1214,13 @@ def leaders_block(sp, sport, doc, root):
     for i, (_, games) in enumerate(seasons):
         for scope in ('non', 'conf'):
             for k, _ in segs:
+                if first_only and (i or scope != 'non' or k != segs[0][0]):
+                    continue
                 rows = leader_rows(sp, teams, games, k, scope)
                 for view in ('pct', 'units'):
                     on = i == 0 and scope == 'non' and k == segs[0][0] and view == 'pct'
+                    if first_only and not on:
+                        continue
                     panes += f'<div data-lp="{i}|{scope}|{k}|{view}"{"" if on else " hidden"}>{leaders_table(sp, sport, rows, scope, root, view)}</div>'
     if sp['key'] in sports.BASEBALL_WORDS:   # baseball: ranked by the moneyline (its first column)
         notes = ('<p class="cf-note" data-ln="non">Non-conference: every game its teams played against a team from outside the conference, '
@@ -1217,6 +1234,58 @@ def leaders_block(sp, sport, doc, root):
                  'Ranked by how often the home team covered.</p>')
     return (f'<section class="fr-sec cf-sec" id="cf-leaders"><div class="fr-head"><h2>Conference Leaders</h2></div>'
             f'<div class="cf-lead-ctrl">{pills}</div><div class="st-card cf-card">{panes}{notes}</div></section>{LEAD_JS}')
+
+
+_LEADERS = {}
+
+
+def leaders_here(sp, sport, doc, slug, root):
+    """Conference Leaders on a conference page (Chris, Dec 13: on top, then the teams): the index's
+    table, built once per sport, with this conference's row marked (.cf-lead-me)."""
+    key = (sp['key'], root)
+    if key not in _LEADERS:   # the opening view only; the rest loads on the first tap (leaders.json, LEAD_LAZY)
+        _LEADERS[key] = leaders_block(sp, sport, doc, root, first_only=True).replace(
+            '<section class="fr-sec cf-sec" id="cf-leaders">',
+            f'<section class="fr-sec cf-sec" id="cf-leaders" data-lazy="{root}{sp["slug"]}/conferences/leaders.json">', 1)
+    href = re.escape(f'href="{root}{sp["slug"]}/conferences/{slug}/"')
+    html = re.sub(r'<tr (data-cfg="[^"]*")><th scope="row"><a class="cf-lead-n" ' + href,
+                  lambda m: m.group(0).replace('<tr ', '<tr class="cf-lead-me" ', 1), _LEADERS[key])
+    return html.replace(LEAD_JS, LEAD_LAZY + LEAD_JS)
+
+
+# a conference page's Conference Leaders (Chris, Dec 13): the first tap on a pill or a column fetches
+# every season, segment and view (leaders.json), marks this conference's rows, then replays the tap
+LEAD_LAZY = """<script>
+(function() {
+  var box = document.getElementById('cf-leaders');
+  if (!box || !box.getAttribute('data-lazy')) return;
+  var me = box.querySelector('tr.cf-lead-me a.cf-lead-n'), meHref = me && me.getAttribute('href');
+  var busy = false;
+  box.addEventListener('click', function(e) {
+    var b = e.target.closest('[data-lk], [data-ls], th[data-m]');
+    if (!b || !box.getAttribute('data-lazy')) return;
+    e.stopPropagation(); e.preventDefault();
+    if (busy) return;
+    busy = true;
+    var sel = b.hasAttribute('data-lk') ? '[data-lk="' + b.getAttribute('data-lk') + '"][data-lv="' + b.getAttribute('data-lv') + '"]'
+      : b.hasAttribute('data-ls') ? '[data-ls="' + b.getAttribute('data-ls') + '"]' : 'th[data-m="' + b.getAttribute('data-m') + '"]';
+    var pressed = [].map.call(box.querySelectorAll('[data-lk][aria-pressed="true"]'), function(x) { return x.getAttribute('data-lk') + '=' + x.getAttribute('data-lv'); });
+    fetch(box.getAttribute('data-lazy')).then(function(r) { return r.json(); }).then(function(d) {
+      var root = meHref ? meHref.slice(0, meHref.indexOf(d.sport + '/conferences/')) : '/';
+      var t = document.createElement('div');
+      t.innerHTML = d.html.split('__ROOT__/').join(root);
+      var sec = t.querySelector('#cf-leaders');
+      if (!sec) throw 0;
+      box.innerHTML = sec.innerHTML;
+      box.removeAttribute('data-lazy');
+      if (meHref) box.querySelectorAll('a.cf-lead-n[href="' + meHref + '"]').forEach(function(a) { a.closest('tr').classList.add('cf-lead-me'); });
+      pressed.forEach(function(p) { var kv = p.split('='), x = box.querySelector('[data-lk="' + kv[0] + '"][data-lv="' + kv[1] + '"]'); if (x) x.click(); });
+      var again = box.querySelector(sel);
+      if (again) again.click();
+    }).catch(function() {}).then(function() { busy = false; });
+  }, true);
+})();
+</script>"""
 
 
 def index_about(sp, sport, doc, root):
@@ -1423,6 +1492,10 @@ def write_pages(template, sp, render_page, write_light):
                      + ('Which' if sp['key'] in NO_TOURNEY else 'which') + ' conference leads against the spread and on totals, in and out of conference.')}
     html = with_desc(render_page(template, 'sport', '', meta=meta, sport=sp, sport_body=index_page(sp, sport, doc, seasons, today, root)), meta['desc'])
     write_light(html, f"{sp['slug']}/conferences")
+    # every season, segment and view of Conference Leaders, for the conference pages (Chris, Dec 13; LEAD_LAZY)
+    os.makedirs(os.path.join(ROOT, sp['slug'], 'conferences'), exist_ok=True)
+    with open(os.path.join(ROOT, sp['slug'], 'conferences', 'leaders.json'), 'w') as f:
+        json.dump({'sport': sp['slug'], 'html': leaders_block(sp, sport, doc, root).replace(LEAD_JS, '')}, f, separators=(',', ':'))
     n += 1
     sw = SPORT_WORD.get(sp['key'], sp['label'])
     past = past_seasons(sp, doc, done=True) if sp['key'] not in NO_TOURNEY else []

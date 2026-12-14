@@ -68,8 +68,12 @@ class CombosHelpTest(unittest.TestCase):
         self.assertIn('function cbHelp(k, P)', JS)
         self.assertIn('Every game lands in one box.', JS)
         self.assertIn('Did the early total hold?', JS)
-        # the last 4 weeks read the whole season, whatever the range pill says
-        self.assertIn('cbWeeks(leagueOnly(finalGames()))', JS)
+        # Chris, Dec 13: no last 4 weeks; every-segment counts, a key for the Teams columns, colored cells
+        self.assertNotIn('The last 4 weeks', JS)
+        self.assertIn('function cbEvery(chains, sides)', JS)
+        self.assertIn('Boat Race', JS)
+        self.assertIn('function cbKey(p)', JS)
+        self.assertIn('var CB_TONE = 0.10', JS)
 
 
 class CombosSortTest(unittest.TestCase):

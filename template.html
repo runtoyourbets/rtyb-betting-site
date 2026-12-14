@@ -404,6 +404,8 @@ __THEME_HEAD__
   a { color: var(--accent); }
   /* a team's name or logo never underlines on hover or click (Chris, Dec 7): the color changes instead */
   a.gm-team, a.gm-team:hover, a.gm-team:focus, a.gm-team:active, a.tl-name, a.tl-name:hover, a.aw-name, a.aw-logo, a.cf-lead-n, a.cf-lead-n:hover { text-decoration: none; }
+  .cf-lead tr.cf-lead-me th, .cf-lead tr.cf-lead-me td { background: var(--title-bg); }
+  .cf-lead tr.cf-lead-me .cf-lead-n { color: var(--title-text); }
   a.gm-team:hover, a.tl-name:hover, a.aw-name:hover, a.cf-lead-n:hover { color: var(--accent); }
   button, input, select, textarea { font: inherit; }
 
@@ -1502,6 +1504,18 @@ __THEME_HEAD__
   .cb-big { font-family: var(--ff-body); font-size: var(--fs-section); font-weight: var(--fw-num); color: var(--text); }
   .cb-sub { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
   .cb-cell { display: inline-block; min-width: 34px; padding: 2px 8px; border-radius: var(--cell-radius); text-align: center; }
+  .cb-cell.res-win, .cb-cell.res-loss, .cb-cell.res-over, .cb-cell.res-under { border: 1px solid transparent; }
+  .cb-cell.res-win { background: var(--win-bg); border-color: var(--win-line); }
+  .cb-cell.res-loss { background: var(--loss-bg); border-color: var(--loss-line); }
+  .cb-cell.res-over { background: var(--warm-bg); border-color: var(--warm-line); }
+  .cb-cell.res-under { background: var(--cool-bg); border-color: var(--cool-line); }
+  .cb-key { margin: 0 0 14px; padding-left: 18px; max-width: 760px; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); line-height: 1.5; color: var(--text-muted); }
+  .cb-key b { color: var(--text); font-weight: var(--fw-team); }
+  .cb-every { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--cell-gap); max-width: 520px; margin-bottom: 18px; }
+  .cb-every .cb-box.res-win { background: var(--win-bg); border: 1px solid var(--win-line); }
+  .cb-every .cb-box.res-loss { background: var(--loss-bg); border: 1px solid var(--loss-line); }
+  .cb-every .cb-box.res-over { background: var(--warm-bg); border: 1px solid var(--warm-line); }
+  .cb-every .cb-box.res-under { background: var(--cool-bg); border: 1px solid var(--cool-line); }
   .cb-bar { display: inline-block; width: 120px; height: 8px; margin-right: 8px; border-radius: 99px; background: var(--cell); overflow: hidden; vertical-align: middle; }
   .cb-bar > span { display: block; height: 100%; background: var(--win-line); border-radius: 99px; }
   .cb-boards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }

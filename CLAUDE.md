@@ -137,7 +137,11 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   Sides (Won | Lost) and Totals (Over | Under) Teams: each chain segment, then the last two together (1H Over-Game
   Over), then every one: Boat Race / Getting Run, the Over / Under Trifecta (1Q, 1H and the game); two-segment
   chains (NHL 1P, MLB F5, NCAAB 1H) have only "1P Over-Game Over". Show: All Games (Wire to Wire) · Teams · Leaders
-  (top 5 per combo, then the team that does it least).
+  (top 5 per combo, then the team that does it least). Dec 13 (Chris): no "last 4 weeks" table; Sides / Totals All Games open
+  with "Every segment, the same way" (games Over / Under in all of them, the favorite / underdog winning all of them;
+  sport.js cbEvery); Teams have a key above the table (cbKey: what each column means, Boat Race / Getting Run spelled out,
+  the phones' labels too) and colored cells: 10+ points above the league's rate for that column (5+ games) green, 10+
+  below red (Totals: warm / purple, the Over or Under side).
 - RTYB 101 (Chris, Dec 10; scripts/rtyb101.py, scripts/rtyb101_client.js in assets/access.js, template.html .r101-*):
   the site's learning mark. A teal pill (--learn tokens: teal is for learning only, never a selling button or a
   result) with the logo's stopwatch in a graduation cap, "RTYB 101" + "How this page works" (+ NEW until opened),
@@ -282,6 +286,9 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   columns: Spread · Over/Under · Moneyline · Favorites / Underdogs spread. "Conference"
   games leave out the conference tournament. Every More link opens the index
   page on the conference (?conf=slug; sport.js confSlug = conferences.conf_slug).
+  Every conference page opens with Conference Leaders (Chris, Dec 13; conferences.leaders_here): the opening
+  view in the page, this conference's row marked (.cf-lead-me), the rest of the seasons, segments and views from
+  {slug}/conferences/leaders.json on the first tap (LEAD_LAZY); then Standings.
   The index (/{sport}/conferences/): Conference Leaders first, then "The
   conferences" cards (logo top left, name, the defending tournament champion,
   the members' logos), then an About (FBS: teams in conferences plus the
