@@ -364,6 +364,9 @@
   .bb-st.s-live { color: var(--good); } .bb-st.s-sched { color: var(--accent); } .bb-st.s-take { color: var(--gold-text); border-color: var(--gold); }
   .bb-st.s-draft { color: var(--text); } .bb-st.s-sug, .bb-st.s-down { color: var(--text-muted); }
   .bb-why { color: var(--text-muted); font-size: 0.82rem; }
+  .bb-sports { margin-top: 8px; flex-wrap: wrap; }
+  .bb-n { margin-left: 4px; color: var(--text-muted); font-size: 0.75rem; }
+  .bb-sports [aria-pressed="true"] .bb-n { color: inherit; }
   .bb-link { background: none; border: 0; padding: 2px 4px; color: var(--accent); font-family: inherit; text-transform: none; font-size: 0.85rem; font-weight: 600; letter-spacing: 0; cursor: pointer; }
   .bb-help { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
   .bb-help .card { margin: 0; padding: 14px 16px; font-size: 0.85rem; color: var(--text-muted); }
@@ -512,6 +515,7 @@
             <span class="bb-acts"><button class="save" type="button" id="bbReload">Reload</button><button class="publish" type="button" id="bbNew">+ Write one for any game</button></span></div>
           <p class="sub" style="margin-bottom:0">One article per game from the Run To Your Bets Betting Staff, by CD: the Quick Summary, our bets, Beyond the Numbers (the story) and the numbers behind our lean. Every morning the drafter ranks the next days&rsquo; games (trends, Line Check moves, bowls) and drafts the best ones up to the daily cap. Nothing goes live until you Publish.</p>
           <div class="seg-tabs" id="bbFilter"><button type="button" data-f="today" aria-pressed="true">Today</button><button type="button" data-f="tomorrow" aria-pressed="false">Tomorrow</button><button type="button" data-f="week" aria-pressed="false">Next 7 days</button><button type="button" data-f="sched" aria-pressed="false">Scheduled</button><button type="button" data-f="live" aria-pressed="false">Live</button><button type="button" data-f="past" aria-pressed="false">Graded</button></div>
+          <div class="seg-tabs bb-sports" id="bbSports"></div>
           <p class="status" id="bbStatus"></p>
           <table class="bb-q"><thead><tr><th>Sport</th><th>Game</th><th>Kickoff ET</th><th>Status</th><th>Why it&rsquo;s suggested</th><th></th></tr></thead><tbody id="bbBody"><tr><td colspan="6" class="empty">Loading&hellip;</td></tr></tbody></table>
         </div>
@@ -3426,6 +3430,7 @@
   var D = null;            // bestbets.json
   var ARTS = {};           // id -> article (the Worker's copy wins)
   var FILTER = 'today';
+  var SPORT = 'all';       // the sport pills (Chris, Dec 13): All + each sport with a game or article
   var ED = null;           // the article being edited
   var IMG = null;          // {img, focus: [x, y]} a new upload not yet sent
   var $ = function(id) { return document.getElementById(id); };
@@ -3505,9 +3510,10 @@
   function dateOf(r) { return (r.a && r.a.date) || (r.g && r.g.date) || ''; }
   function startOf(r) { return (r.a && r.a.start) || (r.g && r.g.start) || ''; }
 
+  function sportOf(r) { return (r.a && r.a.sport) || (r.g && r.g.sport) || ''; }
   function render() {
     var now = new Date(), t0 = todayET(0), t1 = todayET(1), t7 = todayET(7);
-    var rows = games().filter(function(r) {
+    var byDay = games().filter(function(r) {
       var d = dateOf(r), a = r.a, st = startOf(r);
       if (FILTER === 'today') return d === t0;
       if (FILTER === 'tomorrow') return d === t1;
@@ -3517,6 +3523,14 @@
       if (FILTER === 'past') return a && a.status === 'live' && st && new Date(st) <= now;
       return true;
     });
+    // sport pills: All + each sport in the current day filter, with its count; a sport with nothing falls back to All
+    var counts = {};
+    byDay.forEach(function(r) { var k = sportOf(r); counts[k] = (counts[k] || 0) + 1; });
+    var order = Object.keys(D.sports || {}).filter(function(k) { return counts[k]; });
+    if (SPORT !== 'all' && !counts[SPORT]) SPORT = 'all';
+    $('bbSports').innerHTML = '<button type="button" data-sp="all" aria-pressed="' + (SPORT === 'all') + '">All <span class="bb-n">' + byDay.length + '</span></button>' +
+      order.map(function(k) { return '<button type="button" data-sp="' + esc(k) + '" aria-pressed="' + (SPORT === k) + '">' + esc((D.sports[k] || {}).label || k) + ' <span class="bb-n">' + counts[k] + '</span></button>'; }).join('');
+    var rows = byDay.filter(function(r) { return SPORT === 'all' || sportOf(r) === SPORT; });
     rows.sort(function(x, y) {
       var ax = x.a ? 0 : 1, ay = y.a ? 0 : 1;
       if (FILTER === 'past') return startOf(y) < startOf(x) ? -1 : 1;
@@ -3736,6 +3750,8 @@
   document.addEventListener('click', function(e) {
     var t = e.target, v = $('bbView');
     if (!v || v.hidden || !t.closest) return;
+    var spb = t.closest('#bbSports [data-sp]');
+    if (spb) { SPORT = spb.getAttribute('data-sp'); render(); return; }
     var f = t.closest('#bbFilter [data-f]');
     if (f) { FILTER = f.getAttribute('data-f'); document.querySelectorAll('#bbFilter [data-f]').forEach(function(x) { x.setAttribute('aria-pressed', String(x === f)); }); render(); return; }
     if (t.closest('#bbReload')) { load(); return; }

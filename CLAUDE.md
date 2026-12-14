@@ -500,7 +500,7 @@ Preview is retired (site_settings PREVIEW_LIVE false): every /preview/ and /{spo
   "wasn't what I was thinking"): no section on articles, team or matchup pages, no {slug}/betfade.json, no admin
   checkboxes. best_bets.bf_items stays only as part of the drafter's packet (the teams' strong and weak rates).
 - Admin, Best Bets tab (ops-n2viaz/bestbets.json every build + Worker /bestbets/list): the queue (Today, Tomorrow,
-  Next 7 days, Scheduled, Live, Graded; Suggested / Drafted / Needs Beyond the Numbers / Scheduled / Live), Write one (blank) or
+  Next 7 days, Scheduled, Live, Graded; sport pills under them, All + each sport with its count, Chris Dec 13; Suggested / Drafted / Needs Beyond the Numbers / Scheduled / Live), Write one (blank) or
   Draft with AI (draft.yml with a game), the editor (headline, summary, image upload with focus point and alt text,
   Quick Summary, Beyond the Numbers, up to 3 bets with the best line and price filled in, The Numbers Behind Our Lean + Redraft,
   Publish now / Schedule, on Home until kickoff / a time / not at all, Pin, Hide from Home, Take down), settings.
