@@ -64,7 +64,7 @@
    },
    {
     "label": "NHL · Buffalo Sabres at Ottawa Senators · 2:00 PM ET",
-    "trends": 8,
+    "trends": 9,
     "value": "nhl:2026020531"
    },
    {
@@ -104,7 +104,7 @@
    },
    {
     "label": "NHL · Edmonton Oilers at Montreal Canadiens · 7:30 PM ET",
-    "trends": 3,
+    "trends": 7,
     "value": "nhl:2026020533"
    },
    {
@@ -692,7 +692,7 @@
   "games": [
    {
     "label": "Buffalo Sabres at Ottawa Senators · 2:00 PM ET",
-    "trends": 8,
+    "trends": 9,
     "value": "nhl:2026020531"
    },
    {
@@ -702,7 +702,7 @@
    },
    {
     "label": "Edmonton Oilers at Montreal Canadiens · 7:30 PM ET",
-    "trends": 3,
+    "trends": 7,
     "value": "nhl:2026020533"
    },
    {

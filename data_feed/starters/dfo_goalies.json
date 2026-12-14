@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-14T16:36Z",
+ "fetched": "2026-12-14T17:03Z",
  "days": {
   "2026-12-14": [
    {
@@ -42,9 +42,9 @@
     "start": "2026-12-15T00:30:00.000Z",
     "ag": {
      "name": "Devon Levi",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Levi will start in Montreal on Monday.",
+     "src": "Jason Gregor"
     },
     "hg": {
      "name": "Jakub Dobes",
