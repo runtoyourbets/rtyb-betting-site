@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-14T18:13Z",
+ "fetched": "2026-12-14T18:42Z",
  "days": {
   "2026-12-14": [
    {
@@ -8,9 +8,9 @@
     "start": "2026-12-14T19:00:00.000Z",
     "ag": {
      "name": "Colten Ellis",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Ellis will start in Ottawa on Monday.",
+     "src": "Paul Hamilton"
     },
     "hg": {
      "name": "Samuel Ersson",
@@ -65,9 +65,9 @@
     },
     "hg": {
      "name": "Scott Wedgewood",
-     "status": "likely",
-     "news": "Wedgewood is in the starters crease at Colorado's morning skate on Monday.",
-     "src": "Evan Rawal"
+     "status": "confirmed",
+     "news": "Wedgewood will start vs. Utah on Monday.",
+     "src": "Bailey Curtis"
     }
    },
    {

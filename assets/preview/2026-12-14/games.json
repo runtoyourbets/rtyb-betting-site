@@ -64,7 +64,7 @@
    },
    {
     "label": "NHL · Buffalo Sabres at Ottawa Senators · 2:00 PM ET",
-    "trends": 9,
+    "trends": 10,
     "value": "nhl:2026020531"
    },
    {
@@ -472,7 +472,7 @@
    },
    {
     "label": "UConn at Florida Atlantic · 11:00 AM ET",
-    "trends": 6,
+    "trends": 8,
     "value": "ncaaf:401874405"
    },
    {
@@ -692,7 +692,7 @@
   "games": [
    {
     "label": "Buffalo Sabres at Ottawa Senators · 2:00 PM ET",
-    "trends": 9,
+    "trends": 10,
     "value": "nhl:2026020531"
    },
    {
