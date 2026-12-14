@@ -1120,7 +1120,7 @@ def leaders_table(sp, sport, rows, scope, root, view='pct', only=None):
         f'<th scope="col" class="cf-sort" data-m="{m}" aria-sort="{"descending" if m == first else "none"}" tabindex="0">{esc(lbl)}<span class="arrow">{"&#9660;" if m == first else ""}</span></th>'
         for m, lbl in cols) + '</tr>'
     # the top 5, then Premium (Chris, Dec 14; scripts/toplock_client.js)
-    return f'<table class="cf-tbl cf-lead"><thead>{head}</thead><tbody data-pm-top="5" data-pm-what="every conference, ranked">{body}</tbody></table>'
+    return f'<table class="cf-tbl cf-lead"><thead>{head}</thead><tbody data-pm-top="5" data-pm-what="Every conference, every segment, sorted your way.">{body}</tbody></table>'
 
 
 LEAD_JS = """<script>

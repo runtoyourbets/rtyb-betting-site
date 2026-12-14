@@ -185,7 +185,7 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   the pages) and the old trends_log/{sport}.json the preview drafter reads.
 - Top 5, then Premium (Chris, Dec 14; scripts/toplock_client.js in assets/access.js, template.html .pm-bar*):
   the ranked boards show Guest and Free the first 5 rows of whatever sort, filter or search is on, then a gold
-  Premium bar ("The top 5 are free. Premium unlocks ..."; guests Join free, Free Go Premium) and 6 blurred rows,
+  Premium bar (Chris, Dec 14, option 7: "Every team, every segment, sorted your way." per board; guests Join free, Free Go Premium) and 6 blurred rows,
   the rest hidden. Mark the row holder (tbody / ul / ol) data-pm-top="5" data-pm-what="..."; a MutationObserver
   re-gates after every sort or redraw. On: the Teams index (and so each conference page's Standings), Conference
   Leaders on the conferences index, Day of Week Teams, Combos Teams. Team pages stay fully open. A display lock:
