@@ -2232,8 +2232,7 @@
  * filter is on, then a gold Premium bar and a few blurred rows; the rest stay off the page. Premium and
  * Comp see everything. The team pages keep every number open.
  *
- * Mark a list's row holder (a <tbody> or a <ul>) with data-pm-top="5" and data-pm-what="every team's
- * Day of Week record" (the bar's words). This script watches for them, and again after every sort, filter
+ * Mark a list's row holder (a <tbody> or a <ul>) with data-pm-top="5" and data-pm-what="Every team, every day, sorted your way." (the bar's whole line). This script watches for them, and again after every sort, filter
  * or redraw (a MutationObserver), so the page code never has to count rows itself.
  * A display lock: the numbers come from the free data.json, like the team pages.
  */
@@ -2255,10 +2254,10 @@
   function esc(s) { return String(s).replace(/[&<>"]/g, function(c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
   function bar(box, st) {
-    var guest = st === 'guest', what = box.getAttribute('data-pm-what') || 'the full list';
+    var guest = st === 'guest', what = box.getAttribute('data-pm-what') || 'Every row, sorted your way.';
     var href = root() + (guest ? 'register/' : 'pricing/') + '?next=' + encodeURIComponent(location.pathname);
     var html = '<div class="pm-bar"><span class="pm-bar-tag">Premium</span>' +
-      '<span class="pm-bar-txt">The top 5 are free. Premium unlocks ' + esc(what) + '.</span>' +
+      '<span class="pm-bar-txt">' + esc(what) + '</span>'   // the whole line (Chris, Dec 14: option 7, "Every team, every segment, sorted your way.") +
       '<a class="pm-bar-go" href="' + href + '">' + (guest ? 'Join free' : 'Go Premium') + ' &rarr;</a></div>';
     if (box.tagName === 'TBODY') {
       var t = box.closest('table'), n = 0;
@@ -2301,7 +2300,7 @@
     finally { if (OBS) OBS.takeRecords(); busy = false; }   // our own changes never queue another pass
   }
   var queued = false;
-  function soon() { if (queued || busy) return; queued = true; requestAnimationFrame(function() { queued = false; run(); }); }
+  function soon() { if (queued || busy) return; queued = true; setTimeout(function() { queued = false; run(); }, 0); }   // not requestAnimationFrame: it never fires in a background tab
 
   function start() {
     run();

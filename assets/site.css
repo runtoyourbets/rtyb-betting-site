@@ -5278,7 +5278,9 @@
   .pl-tbl { width: 100%; min-width: 0; border-collapse: collapse; font-family: var(--ff-body); font-size: var(--fs-body); }
   .pl-tbl th, .pl-tbl td { padding: 12px 18px; border-top: 1px solid var(--border-soft); text-align: left; color: var(--text); font-weight: var(--fw-body); }
   .pl-tbl thead th { border-top: 0; padding-top: 16px; padding-bottom: 16px; color: var(--text-muted); font-size: var(--fs-label); font-weight: var(--fw-label); letter-spacing: 0.14em; text-transform: uppercase; }
-  .pl-tbl .pl-c-free, .pl-tbl .pl-c-prem { width: 120px; text-align: center; }
+  .pl-tbl .pl-c-free, .pl-tbl .pl-c-prem { width: 150px; text-align: center; }
+  .pl-tbl td.pl-c-txt { font-size: var(--fs-price); color: var(--text-muted); line-height: 1.3; }
+  .pl-tbl td.pl-c-prem.pl-c-txt { color: var(--text); }
   .pl-tbl thead .pl-c-free, .pl-tbl thead .pl-c-prem { font-family: var(--ff-display); font-size: var(--fs-section); font-weight: var(--fw-title); letter-spacing: 0.04em; }
   .pl-tbl thead .pl-c-free { color: var(--free-text); }
   .pl-tbl thead .pl-c-prem { color: var(--premium-ink); }
@@ -5346,6 +5348,7 @@
     .pl-up { padding: 10px 16px; }
     .pl-tbl th, .pl-tbl td { padding: 11px 12px; }
     .pl-tbl .pl-c-free, .pl-tbl .pl-c-prem { width: 76px; }
+    .pl-tbl td.pl-c-txt { width: 96px; padding: 10px 8px; }
     .pl-close { padding: 28px 18px; }
   }
   @media (prefers-reduced-motion: reduce) { .pl-btn { transition: none; } }
