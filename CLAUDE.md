@@ -552,6 +552,7 @@ Preview is retired (site_settings PREVIEW_LIVE false): every /preview/ and /{spo
 - Bet it or fade it (why bet / fade each team, Over / Under) was built and taken down the same night (Chris, Dec 13:
   "wasn't what I was thinking"): no section on articles, team or matchup pages, no {slug}/betfade.json, no admin
   checkboxes. best_bets.bf_items stays only as part of the drafter's packet (the teams' strong and weak rates).
+- Admin opens on an Admin pill (Chris, Dec 14): a blank Dashboard for now; the other tabs follow and wrap to a second row.
 - Admin, Best Bets tab (ops-n2viaz/bestbets.json every build + Worker /bestbets/list): the queue (Today, Tomorrow,
   Next 7 days, Scheduled, Live, Graded; sport pills under them, All + each sport with its count, Chris Dec 13; Suggested / Drafted / Needs Beyond the Numbers / Scheduled / Live), Write one (blank) or
   Draft with AI (draft.yml with a game), the editor (headline, summary, image upload with focus point and alt text,

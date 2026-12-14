@@ -417,10 +417,11 @@
 
   <div id="main" hidden>
     <h1>RTYB - Admin</h1>
-    <p class="sub">Members, Best Bets, the sportsbooks, goalies, Edge, Definitions, RTYB 101 and the site settings. <a href="#" id="signOut" style="color:var(--text-muted)">Sign out</a>
+    <p class="sub">The dashboard, members, Best Bets, the sportsbooks, goalies, Edge, Definitions, RTYB 101 and the site settings. <a href="#" id="signOut" style="color:var(--text-muted)">Sign out</a>
       <span class="theme-pick" role="group" aria-label="Theme"><button type="button" data-theme-pick="auto">Auto</button><button type="button" data-theme-pick="dark">Dark</button><button type="button" data-theme-pick="light">Light</button></span></p>
     <div class="seg-tabs" id="viewTabs" style="margin-bottom:14px">
-      <button type="button" data-view="members" aria-pressed="true">Members</button>
+      <button type="button" data-view="admin" aria-pressed="true">Admin</button><!-- Dec 14 (Chris): opens first, a blank dashboard for now -->
+      <button type="button" data-view="members" aria-pressed="false">Members</button>
       <button type="button" data-view="bestbets" aria-pressed="false">Best Bets</button>
       <button type="button" data-view="drafts" aria-pressed="false" hidden>Preview</button><!-- Dec 13 (Chris): Best Bets replaces Preview -->
       <button type="button" data-view="books" aria-pressed="false">Books</button>
@@ -430,6 +431,13 @@
       <button type="button" data-view="r101" aria-pressed="false">RTYB 101</button>
       <button type="button" data-view="site" aria-pressed="false">Site settings</button>
       <button type="button" data-view="tools" aria-pressed="false" hidden>Odds &amp; results</button><!-- Dec 4 (Chris): hidden; the odds feeds fill everything now -->
+    </div>
+
+    <div id="adminView" hidden>
+      <div class="card">
+        <h2>Dashboard</h2>
+        <p class="sub" style="margin-bottom:0">Nothing here yet.</p>
+      </div>
     </div>
 
     <div id="membersView" hidden>
@@ -3330,6 +3338,7 @@
     if (v === 'bestbets' && window.bbOpen) window.bbOpen();
     if (v === 'edge' && !edgeLoaded) { edgeLoaded = true; loadEdge(); }
     if (v === 'goalies' && !glLoaded) { glLoaded = true; loadGoalies(); }
+    document.getElementById('adminView').hidden = v !== 'admin';
     document.getElementById('membersView').hidden = v !== 'members';
     if (v === 'members' && !mbLoaded) { mbLoaded = true; mbLoad(); }
     if (v === 'tools' && !toolsLoaded) { toolsLoaded = true; loadAll(); loadSports(); }   // Dec 4: the hidden tab's big files load only when it opens
@@ -3353,7 +3362,7 @@
   function showMain() {
     document.getElementById('gate').hidden = true;
     document.getElementById('main').hidden = false;
-    document.querySelector('#viewTabs [data-view="members"]').click();   // Members opens first (Odds & results is hidden)
+    document.querySelector('#viewTabs [data-view="admin"]').click();   // Admin (the dashboard) opens first (Chris, Dec 14)
   }
 
   // The password is checked with the Worker before anything opens (Dec 4: it used to unlock on
