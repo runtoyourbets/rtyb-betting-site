@@ -423,7 +423,8 @@
     if (new URL(to, location.href).pathname === location.pathname) return;
     history.pushState({ segPage: k }, '', to);
     SEG_PATH = location.pathname;
-    if (!map[k]) { swapSeg(null); return; }
+    // a segment with no page of its own (Game, Team Total) goes back to the main Odds page: its title, H1 and intro too
+    // (Chris, Dec 14: the header stayed on the last segment)
     fetch(to).then(function(r) { return r.ok ? r.text() : null; }).then(function(html) {
       if (!html) return;
       swapSeg(new DOMParser().parseFromString(html, 'text/html'));
