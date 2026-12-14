@@ -1545,8 +1545,9 @@
 
 /* Line Check: Top Moves (Chris, Dec 10): part of assets/access.js (scripts/access.py adds it).
  * Draws into any <section data-top-moves data-tm-sports='[[slug, label], ...]'>: the biggest line moves
- * since the open, one per game (its biggest), games still to start only (a game drops off at its start,
- * the next slides up), the soonest day with a move to come (football: the week's), 5 at most (phones 3, no arrows; Chris Dec 10), ranked
+ * since the open, one per game (its biggest), games still to start first (a game drops off at its start,
+ * the next slides up; fewer than 5 to come: the most recent started games fill the row, marked Started,
+ * Chris Dec 13), the soonest day with a move to come (football: the week's), 5 at most (phones 3, no arrows; Chris Dec 10), ranked
  * by size (spreads and totals: points x2; moneylines and price-only moves: no-vig % / 2), the earlier
  * start on a tie. Pills: the sports (Home, when 2+ have moves), then All + each segment with a move.
  * 5 at a time on a computer, 3 on phones, arrows for the rest. data-tm-link: an "All {sport} moves"
@@ -1601,10 +1602,9 @@
 
   // every game's biggest move per segment, still to start; {seg: [rows]} plus 'all'
   function moves(L) {
-    var now = Date.now(), bySeg = {}, all = [];
+    var now = Date.now(), bySeg = {}, all = [], pastSeg = {}, pastAll = [];
     Object.keys(L.games || {}).forEach(function (id) {
-      var g = L.games[id];
-      if (g.st && Date.parse(g.st) <= now) return;
+      var g = L.games[id], past = !!(g.st && Date.parse(g.st) <= now);
       if (NEED_BOOKS[L.sport] && g.nb != null && g.nb < NEED_BOOKS[L.sport]) return;
       var bestAll = null;
       Object.keys(g.m || {}).forEach(function (seg) {
@@ -1613,26 +1613,33 @@
           var x = ms[m];
           if (!x || !x.d) return;
           var size = x.kind === 'line' ? x.pts * 2 : (x.pct || 0) / 2;
-          if (!best || size > best.size) best = { id: id, g: g, seg: seg, m: m, x: x, size: size };
+          if (!best || size > best.size) best = { id: id, g: g, seg: seg, m: m, x: x, size: size, past: past };
         });
         if (best) {
-          (bySeg[seg] = bySeg[seg] || []).push(best);
+          var bs = past ? pastSeg : bySeg;
+          (bs[seg] = bs[seg] || []).push(best);
           if (!bestAll || best.size > bestAll.size) bestAll = best;
         }
       });
-      if (bestAll) all.push(bestAll);
+      if (bestAll) (past ? pastAll : all).push(bestAll);
     });
-    function trim(list) {
-      if (!list.length) return list;
-      if (!WEEKLY[L.sport]) {   // the soonest day with a move to come
+    // games still to start first; fewer than 5: the most recent games that already started fill the row
+    // (Chris, Dec 13: keep it filled), the latest day first, biggest move first
+    function trim(list, past) {
+      if (list.length && !WEEKLY[L.sport]) {   // the soonest day with a move to come
         var first = list.map(function (r) { return r.g.day || ''; }).sort()[0];
         list = list.filter(function (r) { return (r.g.day || '') === first; });
       }
       list.sort(function (a, b) { return b.size - a.size || ((a.g.st || '') < (b.g.st || '') ? -1 : 1); });
-      return list.slice(0, 5);
+      list = list.slice(0, 5);
+      if (list.length < 5 && past && past.length) {
+        past = past.slice().sort(function (a, b) { return (b.g.day || '') < (a.g.day || '') ? -1 : (b.g.day || '') > (a.g.day || '') ? 1 : b.size - a.size; });
+        list = list.concat(past.slice(0, 5 - list.length));
+      }
+      return list;
     }
-    var out = { all: trim(all) };
-    Object.keys(bySeg).forEach(function (s) { out[s] = trim(bySeg[s]); });
+    var out = { all: trim(all, pastAll) };
+    Object.keys(bySeg).concat(Object.keys(pastSeg)).forEach(function (s) { if (!out[s]) out[s] = trim(bySeg[s] || [], pastSeg[s]); });
     return out;
   }
 
@@ -1661,7 +1668,7 @@
       (up ? '<path d="M12 19V5M6 11l6-6 6 6"/>' : '<path d="M12 5v14M6 13l6 6 6-6"/>') + '</svg>' : '';
     var tip = m === 'total' ? 'Moved to the ' + say + ' since the open' : 'Moved toward ' + nm(L, slug, code) + ' since the open';
     return '<div class="st-card tm-card" role="group" aria-label="' + esc(tip) + '" title="' + esc(tip) + '">' +
-      '<span class="tm-top"><span class="bn-label">' + (SEG[r.seg] || esc(r.seg.toUpperCase())) + ' ' + word + '</span><span class="tm-when">' + esc(when(g.st)) + '</span></span>' +
+      '<span class="tm-top"><span class="bn-label">' + (SEG[r.seg] || esc(r.seg.toUpperCase())) + ' ' + word + '</span><span class="tm-when">' + esc(r.past ? 'Started' : when(g.st)) + '</span></span>' +
       '<span class="tm-team">' + who + '</span>' +
       '<span class="tm-mv"><span class="tm-from">' + esc(from) + '</span><span class="tm-to">&rarr; ' + esc(to) + '</span>' + arrow + (say ? '<span class="tm-say' + tone + '">' + esc(say) + '</span>' : '') + '</span></div>';
   }
@@ -1698,14 +1705,12 @@
         var segs = SEG_ORDER.filter(function (k) { return (S.mv[k] || []).length; });
         if (seg !== 'all' && segs.indexOf(seg) === -1) seg = 'all';
         var list = (S.mv[seg] || []).slice(0, per());
-        var cn = chip && chip.querySelector('[data-tm-count]');
-        if (cn) cn.textContent = String(Math.min(have[0].mv.all.length, per()));
         var head = (have.length > 1 ? pills('Sport', have.map(function (h) { return [h.slug, h.label]; }), S.slug, 'data-tm-sport') : '') +
           (segs.length > 1 ? pills('Segment', [['all', 'All']].concat(segs.map(function (k) { return [k, SEG_NAME[k] || k]; })), seg, 'data-tm-seg') : '');
         var more = link ? '<div class="fr-links"><a class="fr-more" href="' + root() + S.slug + '/odds/#top-moves">All ' + esc(S.label) + ' moves &rarr;</a></div>' : '';
         body.innerHTML = '<div class="tm-bar">' + head + '</div>' +
           '<div class="tm-cards">' + list.map(function (r) { return card(S.L, r); }).join('') + '</div>' +
-          '<p class="tm-note">The biggest line moves since the open, one per game. A game drops off when it starts.</p>' + more;
+          '<p class="tm-note">The biggest line moves since the open, one per game. Games still to come first; when there are fewer than 5, earlier games fill in, marked Started.</p>' + more;
       }
       body.onclick = function (e) {
         var t = e.target.closest('[data-tm-seg],[data-tm-sport]');

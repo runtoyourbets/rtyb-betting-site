@@ -4594,6 +4594,164 @@
    ],
    "tier": "A"
   },
+  "nba|401910103|1h|ats|away": {
+   "against": 0,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "no",
+   "close": {
+    "line": -2.5,
+    "price": -105
+   },
+   "clv": -0.0227,
+   "clv_line": 1.0,
+   "date": "2026-12-13",
+   "evidence": [
+    "E1",
+    "E5",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401910103",
+   "home": "sac",
+   "id": "nba|401910103|1h|ats|away",
+   "line": -1.5,
+   "lines": [
+    "SAC 1H ats, season badge 22% (5-18) +11.49u",
+    "League: Back road favorites 58% (86-62) +16.60u",
+    "SAC 1H ats, Last 10 20% (2-8) +5.39u"
+   ],
+   "mkt": "ats",
+   "net": 5,
+   "other": null,
+   "pick": "NO 1H Spread -1.5",
+   "posted": "2026-12-13T05:29Z",
+   "price": -115,
+   "says": [
+    "SAC has covered the 1st-half spread in just 5 of 23 this season (22%).",
+    "League trend: backing road favorites is 86-62 (58%) this season.",
+    "SAC has covered the 1st-half spread in just 2 of its last 10 (20%)."
+   ],
+   "seg": "1h",
+   "sel": "away",
+   "sport": "nba",
+   "start": "2026-12-14T02:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "nba|401910103|1h|total|lo": {
+   "against": 0,
+   "agree": 5,
+   "align": "Aligned",
+   "away": "no",
+   "close": {
+    "line": 118.5,
+    "price": -110
+   },
+   "clv": 0.0092,
+   "clv_line": 0.0,
+   "date": "2026-12-13",
+   "evidence": [
+    "E1",
+    "E3",
+    "E3",
+    "E4",
+    "E8"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401910103",
+   "home": "sac",
+   "id": "nba|401910103|1h|total|lo",
+   "line": 118.5,
+   "lines": [
+    "NO 1H total, leans U 15 of 25",
+    "NO 1H total, Last 10 70% (7-3) +3.58u",
+    "SAC 1H total, Last 10 70% (7-3) +3.52u"
+   ],
+   "mkt": "total",
+   "net": 5,
+   "other": null,
+   "pick": "1H Under 118.5",
+   "posted": "2026-12-13T05:29Z",
+   "price": -106,
+   "says": [
+    "NO has gone Under in the 1st half in 15 of 25 this season.",
+    "NO has gone Under in the 1st half in 7 of its last 10 (70%).",
+    "SAC has gone Under in the 1st half in 7 of its last 10 (70%).",
+    "SAC has gone Under in 4 straight 1st halfs.",
+    "Season scoring averages project 114.5 in the 1st half, against a total of 118.5."
+   ],
+   "seg": "1h",
+   "sel": "lo",
+   "sport": "nba",
+   "start": "2026-12-14T02:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "nba|401910103|1q|total|lo": {
+   "against": 0,
+   "agree": 4,
+   "align": "Aligned",
+   "away": "no",
+   "close": {
+    "line": 59.5,
+    "price": -106
+   },
+   "clv": -0.035,
+   "clv_line": 1.0,
+   "date": "2026-12-13",
+   "evidence": [
+    "E4",
+    "E1",
+    "E3",
+    "E8"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401910103",
+   "home": "sac",
+   "id": "nba|401910103|1q|total|lo",
+   "line": 60.5,
+   "lines": [
+    "SAC 1Q total, 5 straight U",
+    "SAC 1Q total, leans U 15 of 23",
+    "SAC 1Q total, Last 10 80% (8-2) +5.40u"
+   ],
+   "mkt": "total",
+   "net": 5,
+   "other": null,
+   "pick": "1Q Under 60.5",
+   "posted": "2026-12-13T05:29Z",
+   "price": -122,
+   "says": [
+    "SAC has gone Under in 5 straight 1st quarters.",
+    "SAC has gone Under in the 1st quarter in 15 of 23 this season.",
+    "SAC has gone Under in the 1st quarter in 8 of its last 10 (80%).",
+    "Season scoring averages project 56.8 in the 1st quarter, against a total of 60.5."
+   ],
+   "seg": "1q",
+   "sel": "lo",
+   "sport": "nba",
+   "start": "2026-12-14T02:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "B"
+  },
   "nba|401937079|1h|ats|away": {
    "against": 0,
    "agree": 3,
