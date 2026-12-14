@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-14T17:53Z",
+ "fetched": "2026-12-14T18:13Z",
  "days": {
   "2026-12-14": [
    {
@@ -237,9 +237,9 @@
     },
     "hg": {
      "name": "Jesper Wallstedt",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Wallstedt will start vs. Toronto on Tuesday.",
+     "src": "Michael Russo"
     }
    },
    {
