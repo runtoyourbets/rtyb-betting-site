@@ -99,12 +99,12 @@
    },
    {
     "label": "NCAAB · Towson at Howard · 7:00 PM ET",
-    "trends": 6,
+    "trends": 8,
     "value": "ncaab:401926860"
    },
    {
     "label": "NHL · Edmonton Oilers at Montreal Canadiens · 7:30 PM ET",
-    "trends": 7,
+    "trends": 3,
     "value": "nhl:2026020533"
    },
    {
@@ -114,7 +114,7 @@
    },
    {
     "label": "NCAAB · Charleston at Belmont · 7:30 PM ET",
-    "trends": 4,
+    "trends": 6,
     "value": "ncaab:401920764"
    },
    {
@@ -159,7 +159,7 @@
    },
    {
     "label": "NBA · Minnesota Timberwolves at Utah Jazz · 9:00 PM ET",
-    "trends": 16,
+    "trends": 17,
     "value": "nba:401910113"
    },
    {
@@ -274,7 +274,7 @@
    },
    {
     "label": "Minnesota Timberwolves at Utah Jazz · 9:00 PM ET",
-    "trends": 16,
+    "trends": 17,
     "value": "nba:401910113"
    },
    {
@@ -329,12 +329,12 @@
    },
    {
     "label": "Towson at Howard · 7:00 PM ET",
-    "trends": 6,
+    "trends": 8,
     "value": "ncaab:401926860"
    },
    {
     "label": "Charleston at Belmont · 7:30 PM ET",
-    "trends": 4,
+    "trends": 6,
     "value": "ncaab:401920764"
    },
    {
@@ -702,7 +702,7 @@
    },
    {
     "label": "Edmonton Oilers at Montreal Canadiens · 7:30 PM ET",
-    "trends": 7,
+    "trends": 3,
     "value": "nhl:2026020533"
    },
    {
