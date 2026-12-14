@@ -71,7 +71,7 @@
     "ncaab": 63,
     "ncaaf": 100,
     "nfl": 100,
-    "nhl": 90
+    "nhl": 100
    },
    "group": "Sportsbook",
    "last_seen": "2026-12-14",
@@ -132,7 +132,7 @@
   },
   "66": {
    "coverage": {
-    "nba": 73,
+    "nba": 93,
     "ncaab": 87,
     "ncaaf": 100,
     "nfl": 100,
@@ -249,7 +249,7 @@
   },
   "fliff": {
    "coverage": {
-    "nba": 93,
+    "nba": 100,
     "ncaab": 0,
     "ncaaf": 100,
     "nfl": 100,
