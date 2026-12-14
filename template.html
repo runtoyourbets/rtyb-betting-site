@@ -1630,7 +1630,7 @@ __THEME_HEAD__
   /* segment Odds pages (Chris, Dec 14; scripts/seg_pages.py): Right now tiles, Tonight's read, one RTYB 101 card */
   .sg-blocks { display: flex; flex-direction: column; gap: 22px; margin: 24px 0; }
   .sg-blocks:empty { display: none; }
-  .sg-blocks:not(:empty) + .how-to-read { display: none; }   /* its lines live in the card's Read the odds step */
+  .sg-blocks:not(:empty) ~ .how-to-read { display: none; }   /* its lines live in the card's Read the odds step */
   .sg-blocks h2 { margin: 0; font-family: var(--ff-display); font-size: var(--fs-section); font-weight: var(--fw-section); text-transform: uppercase; letter-spacing: 0.4px; color: var(--text); }
   .sg-blocks p { margin: 0; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); line-height: 1.55; color: var(--text); }
   .sg-blocks p b { font-weight: var(--fw-team); }
@@ -1705,7 +1705,7 @@ __THEME_HEAD__
   .sg-tbl { width: 100%; min-width: 0; border-collapse: collapse; font-family: var(--ff-body); font-size: var(--fs-body); font-variant-numeric: tabular-nums; }
   .sg-tbl th, .sg-tbl td { padding: 7px 8px; border-top: 1px solid var(--border-soft); text-align: left; color: var(--text); font-weight: var(--fw-num); }
   .sg-tbl thead th { border-top: 0; font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: var(--ls-label); color: var(--text-muted); }
-  .sg-tbl tbody th { font-weight: var(--fw-team); }
+  .sg-tbl tbody th { font-weight: var(--fw-team); white-space: nowrap; }
   .sg-bet, .sg-more { display: flex; flex-direction: column; gap: 10px; margin: 0 22px; padding: 20px 0; border-top: 1px solid var(--border-soft); }
   .sg-by { color: var(--text-muted) !important; font-size: var(--fs-price) !important; }
   .sg-tips { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 26px; counter-reset: tip; }
@@ -1726,7 +1726,8 @@ __THEME_HEAD__
     .sg-cells { grid-template-columns: minmax(0, 1fr); }
     .sg-minis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .sg-minis-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .sg-eq { gap: 6px; } .sg-eqt { padding: 8px 10px; }
+    .sg-eq { gap: 6px; flex-wrap: nowrap; } .sg-eqt { padding: 8px 10px; flex: 1 1 0; min-width: 0; } .sg-eq > i { font-size: var(--fs-section); }
+    .sg-mvt { font-size: var(--fs-price); white-space: nowrap; } .sg-tile .sg-at { display: none; }
     .sg-hist thead { display: none; }
     .sg-hist tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px 8px; padding: 8px 0; border-top: 1px solid var(--border-soft); }
     .sg-hist th, .sg-hist td { border: 0; padding: 2px 0; }

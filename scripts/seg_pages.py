@@ -31,6 +31,9 @@ LAUNCH = {'nba': ['1q', '1h', '2h'], 'nfl': ['1q', '1h', '2h'], 'ncaaf': ['1q', 
           'nhl': ['1p']}   # Chris, Dec 14: NBA first, then the other 9 the same day; MLB and WNBA when their seasons start
 
 
+ABBR = {'1q': '1Q', '1h': '1H', '2h': '2H', '1p': '1P', '1i': '1st Inn', 'f5': 'F5'}
+
+
 LONG = {'NCAAB': 'College Basketball', 'NCAAF': 'College Football'}
 
 
@@ -373,7 +376,7 @@ def tile(sp, it, T):
         nhl = sp['key'] == 'nhl'
         la = logo(sp, ca if nhl else a, T.get(ca if nhl else a), 32)
         lh = logo(sp, ch if nhl else h, T.get(ch if nhl else h), 32)
-        head = f'<span class="sg-team">{la}<span class="sg-at">@</span>{lh}<span>{esc(ca or "")} @ {esc(ch or "")}</span></span>'
+        head = f'<span class="sg-team">{la}<span class="sg-at">@</span>{lh}<span class="sg-mvt">{esc(ca or "")} @ {esc(ch or "")}</span></span>'
     if kind == 'streak':
         heat = 4 if it['n'] >= 9 else 3 if it['n'] >= 7 else 2 if it['n'] >= 5 else 1
         num = (f'<div class="sg-streak"><span class="sg-heat heat-{heat}">{it["big"]}</span>'
@@ -470,9 +473,9 @@ def seg_steps(sp, k, R):
     tiles = ''.join(f'<div class="sg-mini{" sg-on" if g == base else ""}"><span>Game {g}</span><b>{half5(a + b * g)}</b></div>'
                     for g in (base - 20, base - 10, base, base + 10))
     s1 = step(1, 'Start from the game total',
-              f'<div class="sg-eq"><div class="sg-eqt"><span>Game total</span><b>{base}</b></div><i>&times;</i>'
-              f'<div class="sg-eqt sg-eq-learn"><span>{seg} share</span><b>{round(100 * tr)}%</b></div><i>&asymp;</i>'
-              f'<div class="sg-eqt sg-eq-gold"><span>{seg} total</span><b>{ex}</b></div></div>'
+              f'<div class="sg-eq"><div class="sg-eqt"><span><span class="sg-nm-d">Game total</span><span class="sg-nm-m">Game</span></span><b>{base}</b></div><i>&times;</i>'
+              f'<div class="sg-eqt sg-eq-learn"><span><span class="sg-nm-d">{seg} share</span><span class="sg-nm-m">Share</span></span><b>{round(100 * tr)}%</b></div><i>&asymp;</i>'
+              f'<div class="sg-eqt sg-eq-gold"><span><span class="sg-nm-d">{seg} total</span><span class="sg-nm-m">{ABBR[k]} total</span></span><b>{ex}</b></div></div>'
               f'<p>That&rsquo;s the starting number. Then the books move it for pace, rest and the matchup. '
               f'The {seg} total they post for each game total this season:</p><div class="sg-minis">{tiles}</div>')
     S = [r for r in R if r['s'] is not None and r['gs'] is not None and abs(r['gs']) >= 3]
@@ -507,9 +510,9 @@ def halftime_steps(sp, R):
     minis = ''.join(f'<div class="sg-mini"><span>{w}: {p} at the half</span><b>{half5(c[0] + c[1] * g / 2 + c[2] * (p - g / 2))}</b>'
                     f'<span>{g - p} left on the game total</span></div>' for g, p, w in ex)
     s1 = step(1, 'The total starts at half the game total',
-              f'<div class="sg-eq"><div class="sg-eqt"><span>Game total</span><b>{G}</b></div><i>&divide;</i>'
+              f'<div class="sg-eq"><div class="sg-eqt"><span><span class="sg-nm-d">Game total</span><span class="sg-nm-m">Game</span></span><b>{G}</b></div><i>&divide;</i>'
               f'<div class="sg-eqt sg-eq-learn"><span>Halves</span><b>2</b></div><i>&asymp;</i>'
-              f'<div class="sg-eqt sg-eq-gold"><span>2nd Half total</span><b>{half5(c[0] + c[1] * G / 2)}</b></div></div>'
+              f'<div class="sg-eqt sg-eq-gold"><span><span class="sg-nm-d">2nd Half total</span><span class="sg-nm-m">2H total</span></span><b>{half5(c[0] + c[1] * G / 2)}</b></div></div>'
               f'<p>It&rsquo;s <b>not</b> the game total minus the 1st Half. The halftime score barely moves it. '
               f'With a {G} game total, the 2nd Half total the books post:</p><div class="sg-minis sg-minis-3">{minis}</div>')
     s2 = ''
