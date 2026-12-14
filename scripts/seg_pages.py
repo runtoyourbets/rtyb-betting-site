@@ -22,7 +22,6 @@ import re
 from datetime import datetime, timedelta, timezone
 from html import escape as esc
 
-import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -127,14 +126,29 @@ def season_line(R):
     ov = wl([r['pts'] - r['t'] for r in R if r['t'] is not None])
     fav = wl([(r['m'] + r['s']) * (1 if r['s'] < 0 else -1) for r in R if r['s'] not in (None, 0)])
     home = wl([r['m'] + r['s'] for r in R if r['s'] is not None])
-    avg = np.mean([r['t'] for r in R if r['t'] is not None]) if any(r['t'] is not None for r in R) else None
+    avg = mean([r['t'] for r in R if r['t'] is not None]) if any(r['t'] is not None for r in R) else None
     return {'n': len(R), 'over': ov, 'fav': fav, 'home': home, 'avg': avg}
 
 
+def mean(xs):
+    xs = list(xs)
+    return sum(xs) / len(xs) if xs else 0.0
+
+
 def fit(xs, ys):
-    """Least squares y = a + b x (+ c z...): xs is a list of columns."""
-    X = np.c_[np.ones(len(ys)), np.array(xs).T]
-    return np.linalg.lstsq(X, np.array(ys, float), rcond=None)[0]
+    """Least squares y = a + b x (+ c z...): xs is a list of columns. Plain Python (the refresh's test step
+    has no numpy): the normal equations, solved by Gaussian elimination."""
+    rows_ = [[1.0] + [float(c[i]) for c in xs] for i in range(len(ys))]
+    k = len(rows_[0])
+    A = [[sum(r[i] * r[j] for r in rows_) for j in range(k)] + [sum(r[i] * y for r, y in zip(rows_, ys))] for i in range(k)]
+    for c in range(k):
+        p = max(range(c, k), key=lambda r: abs(A[r][c]))
+        A[c], A[p] = A[p], A[c]
+        for r in range(k):
+            if r != c and A[c][c]:
+                f = A[r][c] / A[c][c]
+                A[r] = [a - f * b for a, b in zip(A[r], A[c])]
+    return [A[i][k] / A[i][i] if A[i][i] else 0.0 for i in range(k)]
 
 
 def half5(v):
@@ -155,13 +169,13 @@ def how_set(sp, k, R):
         return ''
     if k == '2h':
         return halftime(sp, R)
-    tr = np.mean([r['t'] / r['gt'] for r in T])
+    tr = mean([r['t'] / r['gt'] for r in T])
     a, b = fit([[r['gt'] for r in T]], [r['t'] for r in T])
-    avg_gt = np.mean([r['gt'] for r in T])
+    avg_gt = mean([r['gt'] for r in T])
     base = int(round(avg_gt / 10.0) * 10)
     tbl = ''.join(f'<tr><td>{g}</td><td>{half5(a + b * g)}</td></tr>' for g in (base - 20, base - 10, base, base + 10))
     S = [r for r in R if r['s'] is not None and r['gs'] is not None and abs(r['gs']) >= 3]
-    sr = np.mean([r['s'] / r['gs'] for r in S]) if len(S) >= 30 else None
+    sr = mean([r['s'] / r['gs'] for r in S]) if len(S) >= 30 else None
     share = sum(r['pts'] for r in T) / sum(r['gpts'] for r in T)
     ow, ol = wl([r['pts'] - r['t'] for r in T])
     body = (f'<p class="sg-lead">The {seg} total is about <b>{round(100 * tr)}% of the game total</b>. Take the game total, '
@@ -187,7 +201,7 @@ def halftime(sp, R):
     if len(T) < 30:
         return ''
     c = fit([[r['gt'] / 2 for r in T], [r['h1'] - r['gt'] / 2 for r in T]], [r['t'] for r in T])
-    avg_gt = np.mean([r['gt'] for r in T])
+    avg_gt = mean([r['gt'] for r in T])
     G = int(round(avg_gt / 10.0) * 10)
     ex = [(G, G // 2 + 20), (G, G // 2 - 10), (G, G // 2)]
     ex_t = ''.join(f'<tr><td>{g}</td><td>{p}</td><td>{g - p}</td><td>{half5(c[0] + c[1] * g / 2 + c[2] * (p - g / 2))}</td></tr>' for g, p in ex)
