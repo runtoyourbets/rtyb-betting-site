@@ -4506,12 +4506,12 @@
   @media (min-width: 760px) { .ht-start { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   .ht-start-t { display: flex; gap: 14px; align-items: flex-start; padding: var(--card-pad-y) var(--card-pad-x); background: var(--panel); border: 1px solid var(--card-border); border-top: 3px solid var(--learn); border-radius: var(--card-radius); }
   .ht-start-n { font-family: var(--ff-display); font-size: var(--fs-ab-quote); font-weight: var(--fw-title); line-height: 0.9; color: var(--learn); }
-  .ht-start-t h3, .ht-card h3 { margin: 0; font-family: var(--ff-display); font-size: var(--fs-ab-card); font-weight: var(--fw-title); color: var(--text); text-transform: uppercase; }
+  .ht-start-t h3, .ht-main .ht-card h3 { margin: 0; font-family: var(--ff-display); font-size: var(--fs-ab-card); font-weight: var(--fw-title); color: var(--text); text-transform: uppercase; }
   .ht-start-t p, .ht-adv-card p { margin: 6px 0 0; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); line-height: 1.5; color: var(--text-muted); }
-  .ht-cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
-  @media (min-width: 760px) { .ht-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ht-card.ht-wide { grid-column: 1 / -1; } }
-  .ht-card { display: flex; flex-direction: column; gap: 12px; padding: var(--card-pad-y) var(--card-pad-x); background: var(--panel); border: 1px solid var(--card-border); border-radius: var(--card-radius); }
-  .ht-card[hidden] { display: none; }
+  .ht-main .ht-cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  @media (min-width: 760px) { .ht-main .ht-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ht-main .ht-card.ht-wide { grid-column: 1 / -1; } }
+  .ht-main .ht-card { display: flex; flex-direction: column; gap: 12px; padding: var(--card-pad-y) var(--card-pad-x); background: var(--panel); border: 1px solid var(--card-border); border-radius: var(--card-radius); }
+  .ht-main .ht-card[hidden] { display: none; }
   .ht-card-h { display: flex; align-items: center; gap: 12px; }
   .ht-ic { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 12px; background: var(--learn-bg); color: var(--learn); }
   .ht-seg { margin: 4px 0 0; font-family: var(--ff-body); font-size: var(--fs-price); line-height: 1.6; color: var(--text-muted); }
