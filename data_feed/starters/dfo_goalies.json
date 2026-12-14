@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-14T14:42Z",
+ "fetched": "2026-12-14T15:13Z",
  "days": {
   "2026-12-14": [
    {
@@ -117,7 +117,7 @@
      "src": null
     },
     "hg": {
-     "name": "Michael DiPietro",
+     "name": "Jeremy Swayman",
      "status": "projected",
      "news": null,
      "src": null
@@ -128,7 +128,7 @@
     "home": "PIT",
     "start": "2026-12-16T00:00:00.000Z",
     "ag": {
-     "name": "Dennis Hildeby",
+     "name": "Andrei Vasilevskiy",
      "status": "projected",
      "news": null,
      "src": null
@@ -202,7 +202,7 @@
      "src": null
     },
     "hg": {
-     "name": "Jordan Binnington",
+     "name": "Joel Hofer",
      "status": "projected",
      "news": null,
      "src": null
@@ -213,7 +213,7 @@
     "home": "MIN",
     "start": "2026-12-16T01:00:00.000Z",
     "ag": {
-     "name": "Sergei Bobrovsky",
+     "name": "Anthony Stolarz",
      "status": "projected",
      "news": null,
      "src": null
