@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-14T17:23Z",
+ "fetched": "2026-12-14T17:53Z",
  "days": {
   "2026-12-14": [
    {
@@ -25,9 +25,9 @@
     "start": "2026-12-15T00:00:00.000Z",
     "ag": {
      "name": "Akira Schmid",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Schmid will start in Philadelphia on Monday.",
+     "src": "Rob Darragh"
     },
     "hg": {
      "name": "Joseph Woll",
@@ -64,10 +64,10 @@
      "src": null
     },
     "hg": {
-     "name": "Ilya Nabokov",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "name": "Scott Wedgewood",
+     "status": "likely",
+     "news": "Wedgewood is in the starters crease at Colorado's morning skate on Monday.",
+     "src": "Evan Rawal"
     }
    },
    {
@@ -192,6 +192,23 @@
     }
    },
    {
+    "away": "SEA",
+    "home": "NSH",
+    "start": "2026-12-16T01:00:00.000Z",
+    "ag": {
+     "name": "Philipp Grubauer",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Juuse Saros",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
     "away": "WPG",
     "home": "STL",
     "start": "2026-12-16T01:00:00.000Z",
@@ -220,23 +237,6 @@
     },
     "hg": {
      "name": "Jesper Wallstedt",
-     "status": "projected",
-     "news": null,
-     "src": null
-    }
-   },
-   {
-    "away": "SEA",
-    "home": "NSH",
-    "start": "2026-12-16T01:00:00.000Z",
-    "ag": {
-     "name": "Philipp Grubauer",
-     "status": "projected",
-     "news": null,
-     "src": null
-    },
-    "hg": {
-     "name": "Juuse Saros",
      "status": "projected",
      "news": null,
      "src": null
