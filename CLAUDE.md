@@ -183,6 +183,14 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   budget (access_client gateLists). Still public: Team / Matchup Trends and Day of Week are computed in the
   browser from data.json (the free pages' data); data.json's legacy 'trends' and 'streaks' keys (unused by
   the pages) and the old trends_log/{sport}.json the preview drafter reads.
+- Top 5, then Premium (Chris, Dec 14; scripts/toplock_client.js in assets/access.js, template.html .pm-bar*):
+  the ranked boards show Guest and Free the first 5 rows of whatever sort, filter or search is on, then a gold
+  Premium bar ("The top 5 are free. Premium unlocks ..."; guests Join free, Free Go Premium) and 6 blurred rows,
+  the rest hidden. Mark the row holder (tbody / ul / ol) data-pm-top="5" data-pm-what="..."; a MutationObserver
+  re-gates after every sort or redraw. On: the Teams index (and so each conference page's Standings), Conference
+  Leaders on the conferences index, Day of Week Teams, Combos Teams. Team pages stay fully open. A display lock:
+  the numbers are in the free data.json. Day of Week All Games: the first segment open, the same bar (sport.js
+  pmBar) above the blurred segments (Chris: "blurred but doesn't say why"). Next maybe: the league Splits board.
 - Guests (Chris, Dec 9; config/access.json): Matchups and Odds open today and the last 2 days (football:
   this week and last); an older day shows a "See past matchups / odds free" card under the date bar
   (sport.js guestPastLocked / lockPast). The 2nd Half is free-account everywhere but Odds (actions
@@ -286,9 +294,9 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   columns: Spread · Over/Under · Moneyline · Favorites / Underdogs spread. "Conference"
   games leave out the conference tournament. Every More link opens the index
   page on the conference (?conf=slug; sport.js confSlug = conferences.conf_slug).
-  Every conference page opens with Conference Leaders (Chris, Dec 13; conferences.leaders_here): the opening
-  view in the page, this conference's row marked (.cf-lead-me), the rest of the seasons, segments and views from
-  {slug}/conferences/leaders.json on the first tap (LEAD_LAZY); then Standings.
+  Every conference page opens with "{name} Betting Overview" (Chris, Dec 14, replacing Dec 13's whole Conference
+  Leaders table; conferences.leaders_here): this conference's own row only, no rank and no sorting, every season,
+  scope, segment and % / Units pill; then Standings.
   The index (/{sport}/conferences/): Conference Leaders first, then "The
   conferences" cards (logo top left, name, the defending tournament champion,
   the members' logos), then an About (FBS: teams in conferences plus the
@@ -541,7 +549,7 @@ books" row edits them; ?setup opens them. Sports first: every row of sport pills
 (Sports menu, footer) puts theirs first, in their order. assets/sport.js (PF / PB): their teams starred and first on
 Matchups and Odds; their books first on Odds in their order (pf-mine), then the rest of the default books (Chris: every
 book still shows), and the best price is the best at their books; the Odds gear (My books) saves to the account for
-members. Dec 13 (Chris): their books' column heads carry no gold ring (pf-mine has no style), and the gear is the
+members. Dec 13 (Chris): their books' column heads carry no gold ring (pf-mine has no style); Dec 14: no gold ring on their books' logos in Slate / Matchups cells either ([data-pf] has no style), and the gear is the
 setup's books step (sport.js openBooks): "Pick and order your books", Your order with arrows and x, the groups' checkboxes
 with each book's place number, All / None; guests' order is kept in rtyb-mybooks `on` (mbColumns sorts by it).
 Full-game odds (Chris, Dec 13): Unabated's period 1 (fetch_odds_unabated.GAME_PERIOD) goes to each game's gbooks / gopens

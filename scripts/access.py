@@ -18,6 +18,7 @@ RTYB101 = os.path.join(ROOT, 'scripts', 'rtyb101_client.js')   # RTYB 101 (Chris
 TOPMOVES = os.path.join(ROOT, 'scripts', 'topmoves_client.js')   # Line Check: Top Moves (Chris, Dec 10): Odds, Home, hubs
 HOMESCREEN = os.path.join(ROOT, 'scripts', 'homescreen_client.js')
 BETFADE = os.path.join(ROOT, 'scripts', 'betfade_client.js')   # Best Bets analytics (Chris, Dec 13; Bet it or fade it taken down)
+TOPLOCK = os.path.join(ROOT, 'scripts', 'toplock_client.js')   # Top 5, then Premium (Chris, Dec 14): the ranked boards
 PREFS = os.path.join(ROOT, 'scripts', 'prefs_client.js')   # Set up your Run To Your Bets (Chris, Dec 12): sports, teams, books   # Add RTYB to your home screen (Chris, Dec 11), phones
 
 
@@ -30,7 +31,7 @@ def script():
     """assets/access.js: the helper with the config in it."""
     with open(SOURCE, encoding='utf-8') as f:
         src = f.read()
-    for extra in (LINECHECK, LISTVIEW, RTYB101, TOPMOVES, HOMESCREEN, PREFS, BETFADE):
+    for extra in (LINECHECK, LISTVIEW, RTYB101, TOPMOVES, HOMESCREEN, PREFS, BETFADE, TOPLOCK):
         with open(extra, encoding='utf-8') as f:
             src += '\n' + f.read()
     return src.replace('__ACCESS_CONFIG__', json.dumps(config(), ensure_ascii=False, separators=(',', ':')))

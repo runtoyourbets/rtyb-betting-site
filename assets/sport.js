@@ -1399,9 +1399,9 @@
         '<div class="tl-layout' + (leadHtml ? '' : ' tl-solo') + '"><div class="tl-main">' +
         '<div class="st-card tl-card tl-desk"><table id="leagueTable" class="tl-table"><thead><tr>' +
         th('name', 'Team') + th('pct', esc(tlHead(p)).replace(/ (\([^)]*\))$/, '<span class="tl-th2">$1</span>')) + th('l10', 'Last 10') + th('streak', 'Streak') + th('units', 'Units') +
-        '</tr></thead><tbody>' + (shown.length ? shown.map(rowHtml).join('') : '<tr><td colspan="5"><div class="empty-state">' + empty + '</div></td></tr>') + '</tbody></table></div>' +
+        '</tr></thead><tbody data-pm-top="5" data-pm-what="every team, ranked">' + (shown.length ? shown.map(rowHtml).join('') : '<tr><td colspan="5"><div class="empty-state">' + empty + '</div></td></tr>') + '</tbody></table></div>' +
         '<div class="tl-mob"><div class="tl-mob-sort">' + esc(tlHead(p)) + '</div>' +
-        (shown.length ? '<ul class="tlm-list">' + shown.map(mobHtml).join('') + '</ul>' : '<div class="empty-state">' + empty + '</div>') + '</div>' + more +
+        (shown.length ? '<ul class="tlm-list" data-pm-top="5" data-pm-what="every team, ranked">' + shown.map(mobHtml).join('') + '</ul>' : '<div class="empty-state">' + empty + '</div>') + '</div>' + more +
         (CFP ? '' : '<p class="tl-note">' + esc(anySeg(k).label) + ' &middot; ' + esc((SP.which === 'this' ? D.seasonLabel : (tpArchives().filter(function(a) { return a.key === SP.which; })[0] || {}).label) || D.seasonLabel || '') + ' season &middot; ' + (CFP ? esc({ conf: 'Conference games', all: 'All games', non: 'Non-conference games' }[CF_SCOPE] || '') + ' &middot; ' : '') + esc(tlNote(m)) +
         ' &middot; Units: 1 unit a game at the closing price, only where prices were saved.</p>') + '</div>' +
         leadHtml + '</div></div>';
@@ -3262,11 +3262,18 @@
   }
   // the table: a row per segment, a column per market. rowsLocked: the segments past the
   // first are Premium (access.json days-segment), blurred with an unlock button
+  // the gold Premium bar (Chris, Dec 14: "blurred but doesn't say why"; scripts/toplock_client.js draws the same one)
+  function pmBar(txt) {
+    var st = window.RTYBAccess && window.RTYBAccess.getState ? window.RTYBAccess.getState() : 'guest', guest = st === 'guest';
+    return '<div class="pm-bar"><span class="pm-bar-tag">Premium</span><span class="pm-bar-txt">' + txt + '</span>' +
+      '<a class="pm-bar-go" href="' + ROOT + (guest ? 'register/' : 'pricing/') + '?next=' + encodeURIComponent(location.pathname) + '">' + (guest ? 'Join free' : 'Go Premium') + ' &rarr;</a></div>';
+  }
   function dwTable(cols, rows, byU, cellFn, locked) {
     var head = '<tr><th scope="col">Segment</th>' + cols.map(function(c) { return '<th scope="col">' + esc(c.label) + '</th>'; }).join('') + '</tr>';
     var body = rows.map(function(k, i) {
       var lock = locked && i > 0;
-      return '<tr' + (lock ? ' class="dw-lock" aria-hidden="true"' : '') + '><th scope="row">' + esc(segName(anySeg(k) || { key: k })) + '</th>' +
+      return (lock && i === 1 ? '<tr class="pm-bar-row"><td colspan="' + (cols.length + 1) + '">' + pmBar('The ' + esc(segName(anySeg(rows[0]) || { key: rows[0] })) + ' is free. Premium unlocks Day of Week for every segment.') + '</td></tr>' : '') +
+        '<tr' + (lock ? ' class="dw-lock" aria-hidden="true"' : '') + '><th scope="row">' + esc(segName(anySeg(k) || { key: k })) + '</th>' +
         cols.map(function(c) { var h = cellFn(k, c, lock); return '<td data-label="' + esc(c.label) + '"' + (h.indexOf('<span class="dw-na">') === 0 ? ' class="dw-td-na"' : '') + '>' + h + '</td>'; }).join('') + '</tr>';
     }).join('');
     return '<div class="dw-scroll"><table class="dw-table">' + '<thead>' + head + '</thead><tbody>' + body + '</tbody></table></div>';
@@ -3350,7 +3357,7 @@
         if (pkN) notes.push("PK: pick'ems, left out of Fav / Dog.");
         notes.push('Ties and pushes are in the record (the last number) and left out of the %. Units at the closing price; a push is 0u.');
         body = sample +
-          (n ? table + (locked ? '<button type="button" class="pm-unlock dw-unlock" data-dw-unlock>Unlock every segment</button>' : '') +
+          (n ? table +
             '<h3 class="dw-h3">Home / Away</h3>' + ha +
             '<p class="st-foot">' + (neutral ? 'Neutral: ' + neutral + ' game' + (neutral === 1 ? '' : 's') + ' at a neutral site, left out of Home / Away. ' : '') + notes.join(' ') + '</p>'
             : emptyNote('No graded games on ' + esc(word.toLowerCase()) + ' yet this season.'));
@@ -3430,12 +3437,12 @@
               esc(y.label) + '<span class="arrow">' + (on ? '▼' : '') + '</span></button></th>';
           }).join('') + '</tr>';
           var desk = '<div class="st-card dw-desk"><div class="st-head"><h4>' + esc(pick[2].charAt(0).toUpperCase() + pick[2].slice(1) + ' · ' + segName(anySeg(k) || { key: k }) + ' · ' + (byU ? 'Units' : '%')) + tonightTag + '</h4></div>' +
-            '<table class="tl-table dw-ttable"><thead>' + thead + '</thead><tbody>' + (trs || '<tr><td colspan="' + (ps.length + 2) + '" class="dw-empty">No teams in this conference.</td></tr>') + '</tbody></table></div>';
+            '<table class="tl-table dw-ttable"><thead>' + thead + '</thead><tbody data-pm-top="5" data-pm-what="every team&rsquo;s Day of Week record">' + (trs || '<tr><td colspan="' + (ps.length + 2) + '" class="dw-empty">No teams in this conference.</td></tr>') + '</tbody></table></div>';
           var search = tlCollege() ? '<div class="dw-search"><input type="search" id="dwSearch" placeholder="Find a team" aria-label="Find a team" value="' + esc(DW.q) + '" autocomplete="off">' + confSel(' dw-conf') + '</div>' : '';
           var more = paged && list.length ? '<div class="tl-more dw-more"' + (q ? ' hidden' : '') + '>' + (list.length > DW.shown ? '<button class="seg-btn" type="button" data-dw-more>More</button>' : '') +
             '<span class="tl-count">' + Math.min(DW.shown, list.length) + ' of ' + list.length + '</span></div>' : '';
           body = search + desk + '<div class="st-card tll-card dw-card dw-mob"><div class="st-head"><h4>' + esc(pick[2].charAt(0).toUpperCase() + pick[2].slice(1) + ' · ' + segName(anySeg(k) || { key: k }) + ' · ' + p.label + ' · ' + what) + tonightTag + '</h4></div>' +
-            '<ol class="tll-list">' + (lis || '<li class="dw-empty">No teams in this conference.</li>') + '</ol></div>' + more;
+            '<ol class="tll-list" data-pm-top="5" data-pm-what="every team&rsquo;s Day of Week record">' + (lis || '<li class="dw-empty">No teams in this conference.</li>') + '</ol></div>' + more;
         }
       }
       app.innerHTML = stSectionRows('dayOfWeek', 'Day of Week', rows, body, DW.view === 'all' ? 'dw-all' : '');
@@ -3736,7 +3743,7 @@
     var more = paged && list.length ? '<div class="tl-more cb-more"' + (q ? ' hidden' : '') + '>' + (list.length > CB.shown ? '<button class="seg-btn" type="button" data-cb-more>More</button>' : '') +
       '<span class="tl-count">' + Math.min(CB.shown, list.length) + ' of ' + list.length + '</span></div>' : '';
     return search + '<div class="st-card cb-tcard"><div class="st-head"><h4>' + esc(title) + '</h4></div><div class="cb-tscroll"><table class="tl-table cb-ttable"><thead><tr>' + th('team', 'Team') +
-      cols.map(function(c) { return th(c.id, c.h, 1); }).join('') + '</tr></thead><tbody>' +
+      cols.map(function(c) { return th(c.id, c.h, 1); }).join('') + '</tr></thead><tbody data-pm-top="5" data-pm-what="every team&rsquo;s Combos record">' +
       (trs || '<tr><td colspan="' + (cols.length + 1) + '" class="dw-empty">No teams in this conference.</td></tr>') + '</tbody></table></div></div>' + more + (foot ? '<p class="st-foot">' + foot + '</p>' : '');
   }
   function cbHi(vals) { var mx = Math.max.apply(null, vals); return vals.map(function(v) { return '<span class="cb-cell' + (v && v === mx ? ' res-win' : '') + '">' + v + '</span>'; }); }
