@@ -49,16 +49,18 @@ class PlansPagesTest(unittest.TestCase):
     def test_table_rows_and_marks(self):
         h = P.pricing_body()
         self.assertEqual(h.count('<tr><th scope="row">'), 11)
-        self.assertEqual(h.count('class="pl-no"'), 5)
+        self.assertEqual(h.count('class="pl-no"'), 1)   # Dec 14: only Past seasons is a dash; text cells say what each plan gets
+        self.assertIn('Picks &amp; Parlays', h)
+        self.assertEqual(h.count('pl-c-txt'), 10)
         self.assertIn('class="pl-tbl-wrap"', h)
         self.assertEqual(len(re.findall(r'<details class="pl-q"', h)), 5)
         self.assertEqual(len(re.findall(r'<details class="pl-q" open>', h)), 1)
 
     def test_names_and_hyphens(self):
         # the page bodies say RTYB (Chris, Dec 2)
-        self.assertIn('The RTYB Newsletter', visible(P.register_body()))
+        self.assertIn('The Running Tab newsletter', visible(P.register_body()))
         pr = visible(P.pricing_body())
-        for s in ('RTYB Premium', 'RTYB Newsletter', 'Does RTYB take bets?', 'No. RTYB is information only.'):
+        for s in ('RTYB Premium', 'The Running Tab newsletter', 'Does RTYB take bets?', 'No. RTYB is information only.'):
             self.assertIn(s, pr)
         self.assertNotIn('Run To Your Bets', pr)
         for title, desc, _, _ in P.PAGES.values():

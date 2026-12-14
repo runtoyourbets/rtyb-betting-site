@@ -51,17 +51,25 @@ WATCH = ('<svg class="pl-watch" width="22" height="22" viewBox="3 19 54 58" fill
          '<circle cx="30" cy="52" r="22" stroke-width="4.5"/><path d="M30 52 L30 36 A16 16 0 0 1 43.9 44.0 Z" fill="currentColor" stroke="none" opacity=".4"/>'
          '<line x1="30" y1="52" x2="40.8" y2="43" stroke-width="4" stroke-linecap="round"/><circle cx="30" cy="52" r="3.5" fill="currentColor" stroke="none"/></svg>')
 
-FREE_PERKS = ['Free Picks, Trends and Streaks', 'Full Game &amp; 2nd Half Lines', 'Units, ROI &amp; Recent Form',
-              'Head-to-Head History &amp; Team Stats', 'The RTYB Newsletter']
+FREE_PERKS = ['Odds, Matchups &amp; Line Check', 'Best Bets articles', 'Free Picks, Trends and Streaks',
+              'The top 5 of every ranking', 'The Running Tab newsletter']
 
-# (feature, in Free) - Premium has every row
-INCLUDED = [('Free Picks, Trends &amp; Streaks', True), ('Full Game &amp; 2nd Half Lines', True),
-            ('Units, ROI &amp; Recent Form', True), ('Head-to-Head History', True), ('Team Stats &amp; Splits', True),
-            ('RTYB Newsletter', True), ('Premium Picks &amp; Parlays', False),
-            ('Premium Streaks &amp; Trends', False), ('Due Factor &amp; Day Stats', False),
-            ('Season Archives', False), ('Everything Unlocked', False)]
+# (feature, Free, Premium): True = a check, None = a dash, text = what that plan gets (Chris, Dec 14: the page brought
+# up to date: Best Bets, Line Check, the top 5 rankings; Picks & Parlays, parlays coming)
+INCLUDED = [('Odds, Matchups &amp; Line Check', True, True),
+            ('Best Bets articles', True, True),
+            ('1st Quarter, 1st Half, 2nd Half &amp; Full Game lines', True, True),
+            ('Team pages: game logs, splits &amp; head-to-head', True, True),
+            ('Picks &amp; Parlays', '4 a day per sport', 'Every pick &amp; parlay'),
+            ('Trends &amp; Streaks', 'The first cards on each slate', 'Every card'),
+            ('Rankings: Teams, Conferences &amp; Combos', 'Top 5', 'Every team, sorted your way'),
+            ('Day of Week', 'First segment, top 5 teams', 'Every segment &amp; team'),
+            ('Due Factor', 'First segment', 'Every segment'),
+            ('Past seasons', None, True),
+            ('The Running Tab newsletter', True, True)]
 
-UNLOCKS = 'Premium adds Premium Picks, Trends, Streaks and Parlays, Due Factor &amp; Day Stats, and Season Archives.'
+UNLOCKS = ('Every pick and parlay, every trend and streak, every row of every ranking, Day of Week and Due Factor '
+           'for every segment, and past seasons, across every sport.')
 
 
 def plans():
@@ -280,16 +288,20 @@ def pricing_body():
     order = sorted(('monthly', 'yearly'), key=lambda k: bool(P[k].get('highlight')))   # the highlighted plan on the right
     cards = ''.join(plan_card(k, P[k]) for k in order)
     hi = next((k for k in order if P[k].get('highlight')), order[-1])
-    rows = ''.join(f'<tr><th scope="row">{name}</th>'
-                   f'<td class="pl-c-free">{CHECK if free else DASH}<span class="pl-sr">{"Included" if free else "Not included"}</span></td>'
-                   f'<td class="pl-c-prem">{CHECK}<span class="pl-sr">Included</span></td></tr>' for name, free in INCLUDED)
+    def cell(v, cls):
+        if v is True:
+            return f'<td class="{cls}">{CHECK}<span class="pl-sr">Included</span></td>'
+        if v is None:
+            return f'<td class="{cls}">{DASH}<span class="pl-sr">Not included</span></td>'
+        return f'<td class="{cls} pl-c-txt">{v}</td>'
+    rows = ''.join(f'<tr><th scope="row">{name}</th>{cell(free, "pl-c-free")}{cell(prem, "pl-c-prem")}</tr>' for name, free, prem in INCLUDED)
     qs = ''.join(f'<details class="pl-q"{" open" if i == 0 else ""}><summary><span>{esc(q)}</span><span class="pl-q-i" aria-hidden="true"></span></summary>'
                  f'<p>{a}</p></details>' for i, (q, a) in enumerate(faq()))
     return f'''<div class="pl pl-pri" data-plans-page="pricing">
   <header class="pl-hero">
     <p class="pl-eyebrow pl-eyebrow-lg pl-eyebrow-prem">{WATCH}<span>RTYB {esc(P['premium']['name'])}</span></p>
     <h1 class="pl-h1">Every pick. Every list.<br><span class="pl-gold">Every sport.</span></h1>
-    <p class="pl-lede">Free gets you Free Picks, Trends and Streaks. Premium adds Premium Picks, Trends, Streaks and Parlays, plus Due Factor &amp; Day Stats and Season Archives.</p>
+    <p class="pl-lede">Free gets you the odds, Best Bets, Line Check and the top of every list. Premium unlocks every pick, every trend, every streak and every board, sorted your way.</p>
   </header>
   <div class="pl-plans" data-pl-up>{cards}</div>
   <p class="pl-under" data-pl-up>Both plans unlock everything below.<span data-pl-guest> <a href="../register/" data-pl-next>Not ready? Sign up free &rarr;</a></span></p>
