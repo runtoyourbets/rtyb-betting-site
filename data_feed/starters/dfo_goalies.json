@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-14T17:03Z",
+ "fetched": "2026-12-14T17:23Z",
  "days": {
   "2026-12-14": [
    {
@@ -13,10 +13,10 @@
      "src": null
     },
     "hg": {
-     "name": "Linus Ullmark",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "name": "Samuel Ersson",
+     "status": "confirmed",
+     "news": "Ersson will start Monday vs. Buffalo.",
+     "src": "Bruce Garrioch"
     }
    },
    {
