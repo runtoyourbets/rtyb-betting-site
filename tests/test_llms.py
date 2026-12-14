@@ -16,8 +16,8 @@ class LlmsTest(unittest.TestCase):
         self.assertNotRegex(t, '[–—−]')
         self.assertNotIn('RTYB', t)
         for u in re.findall(r'\]\(https://runtoyourbets\.com/([^)]*)\)', t):
-            if u.startswith('best-bets/') and u.count('/') > 2:
-                continue   # an article written by this build
+            if 'best-bets/' in u and not u.endswith(('best-bets/', 'best-bets/cd/')):
+                continue   # an article: this build writes it (the tests run before the build)
             self.assertTrue(os.path.exists(os.path.join(ROOT, u, 'index.html')) or os.path.exists(os.path.join(ROOT, u)), u)
 
     def test_written_by_the_build(self):
