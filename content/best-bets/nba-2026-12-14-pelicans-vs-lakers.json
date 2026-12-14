@@ -10,21 +10,37 @@
  "headline": "Pelicans vs Lakers Best Bets, Picks & Predictions: 1st Quarter & 1st Half (Dec 14)",
  "dek": "Pelicans vs Lakers 1st quarter and 1st half preview: Los Angeles has won 73% of its first halves, and the 1H total has dropped from 117.5 to 115.5.",
  "summary": [
-  "The Lakers host the Pelicans on Monday at 10:00 PM ET on NBA TV, laying -2.5 in the 1st quarter and -3.5 in the 1st half.",
-  "Los Angeles has won the 1st quarter 71% of the time (15-6) and the 1st half 73% of the time (16-6).",
-  "The market expects the Lakers to start fast in a slower game: every total from the 1st quarter to the full game has dropped."
+  "Pelicans at Lakers, Monday at 10:00 PM ET.",
+  "New Orleans is 8-4 against the 1st Half spread on the road and has covered 5 straight road 1st Halves.",
+  "Luka Doncic is out again for the Lakers, who are only 5-6 against the 1st Half spread at home."
  ],
- "take": "This is a fast-start spot for the Los Angeles Lakers. They have won the 1st quarter in 15 of 21 decisions this season and the 1st half in 16 of 22. The New Orleans Pelicans are a coin flip early. They won the 1st quarter 11-11 and the 1st half 12-13.\n\nThe Pelicans travel better than they play at home. On the road they won the 1st quarter 6-4 and covered the 1st quarter spread 8-4. As underdogs they covered the 1Q number 13-7. So the Pelicans don't need to win the opening 12 minutes to stay inside a short line.\n\nThe money has gone one way on the side. The full-game spread moved from Lakers -6.5 to -7.5. The 1st half moneyline went from -185 to -200 on Los Angeles, with New Orleans drifting from +160 to +180. The 1st quarter price ticked from -170 to -175. The short spreads held at -2.5 and -3.5, so the movement shows up in the prices.\n\nThe totals are the other story. The full game dropped from 228.5 to 225.5. The 1st half fell from 117.5 to 115.5 and the 1st quarter from 59.5 to 58.5. The market sees a slower game than the openers suggested.",
+ "take": "No Luka, no problem? The Lakers are 18-6, but they're 5-6 against the 1st Half number at home and just dropped one to Utah, 120-119. Austin Reaves runs the show again tonight with Luka still out.\n\nNew Orleans is playing its best ball. The Pelicans are 7-3 against the spread in their last 10, with 5 straight road 1st Half covers. They won in Sacramento last night, and our back-to-back trend on the 1st Half spread is 41-31. Zion, Jalen Green and Michael Porter give them enough scoring to hang early.\n\nGive me the Pelicans and the points in the 1st Half. If you want a second one, the books dropped this total 3 points for a reason. The 1st Quarter Under fits a Pelicans team that's gone Under the 1Q total five straight on the road.",
  "angle": "### How the 1st quarter plays\n\nThe Lakers have won the 1st quarter 71% of the time this season (15-6). That holds at home at 70% (7-3) and as favorites at 71% (12-5). They covered the 1Q spread 14-10 overall, though only 10-9 as favorites. The Pelicans counter with a 13-7 cover record as 1Q underdogs and 8-4 on the road. The line sits at -2.5, unmoved since it opened.\n\nThe 1Q total is split. Los Angeles went Over the 1st quarter total 8-3 at home. New Orleans went Under 8-4 on the road. The market sided with the slower start, moving the number from 59.5 to 58.5.\n\n### How the 1st half plays\n\nThe Lakers won the 1st half 73% of the time this season (16-6) and covered the 1H spread 15-9. Those numbers are softer at home. They won the 1st half 5-5 there and covered 5-6. The Pelicans covered the 1H spread 8-4 on the road. The 1H moneyline is where the money landed: Los Angeles moved from -185 to -200.\n\nThe 1H total dropped two points to 115.5. The Pelicans went Under the 1st half total in 12 of 19 games as underdogs and 15 of 26 overall. The Lakers lean the other way at home, going Over 7-4. With every total down at the books, the Line Check points toward a lower-scoring first half.",
- "bets": [],
+ "bets": [
+  {
+   "seg": "1h",
+   "mk": "ats",
+   "side": "away",
+   "line": 3.5,
+   "price": -102,
+   "u": 1
+  }
+ ],
  "bf_off": [],
- "image": null,
+ "image": {
+  "v": "mxnxazss",
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "alt": "Zion Williamson and the Pelicans continue their road trip on Monday when they visit the Lakers."
+ },
  "go_live": null,
  "show": "kickoff",
  "pin": false,
  "team_pages": true,
  "published": null,
- "updated": "2026-12-14T23:42:59Z",
+ "updated": "2026-12-14T23:48:09Z",
  "drafted": {
   "model": "claude-opus-5-5",
   "at": "2026-12-14T23:42:59Z"
