@@ -45,9 +45,16 @@ class RulesTest(unittest.TestCase):
         self.assertEqual(pts, 4)   # 2 team splits + one League Trend
 
     def test_caps_per_game(self):
-        mk = lambda i, net: {'id': str(i), 'sport': 'nba', 'game': '1', 'date': 'd', 'start': 's', 'seg': str(i), 'mkt': 'ml', 'net': net}
-        out = P.cap([mk(1, 4), mk(2, 7), mk(3, 5), mk(4, 6)], R)
+        mk = lambda i, net, sel: {'id': str(i), 'sport': 'nba', 'game': '1', 'date': 'd', 'start': 's', 'seg': str(i), 'mkt': 'total' if sel in ('hi', 'lo') else 'ml', 'sel': sel, 'net': net}
+        out = P.cap([mk(1, 4, 'lo'), mk(2, 7, 'away'), mk(3, 5, 'home'), mk(4, 6, 'hi')], R)
         self.assertEqual([p['id'] for p in out], ['2', '4', '3'])   # up to 3 a game (Chris, Dec 1: more cards)
+
+    def test_one_pick_per_side(self):
+        # Chris, Dec 14: Merrimack got the 1H spread, the game spread and the game ML; only the strongest stays
+        mk = lambda i, seg, mkt, sel, net: {'id': str(i), 'sport': 'ncaab', 'game': '9', 'date': 'd', 'start': 's', 'seg': seg, 'mkt': mkt, 'sel': sel, 'net': net}
+        out = P.cap([mk(1, '1h', 'ats', 'home', 5), mk(2, 'game', 'ats', 'home', 4), mk(3, 'game', 'ml', 'home', 6),
+                     mk(4, '1h', 'total', 'hi', 3), mk(5, 'game', 'total', 'hi', 2)], R)
+        self.assertEqual([p['id'] for p in out], ['3', '4'])
 
 
 class GradeTest(unittest.TestCase):

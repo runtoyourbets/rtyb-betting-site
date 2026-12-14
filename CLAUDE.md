@@ -353,6 +353,9 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   (guides.guide_name: the spread guide's card reads "Run Line").
 - Today's / This Week's Picks, football (Chris, Dec 7): this week's games from
   today's game day on (Monday shows Monday night, never Sunday's finished games).
+- Picks: one pick per game per side (Chris, Dec 14; config picks_rules.json one_per_side, picks_v2.side_key / cap): the
+  strongest pick on each team across every segment and market, and each total side once (Merrimack had 1H spread,
+  game spread and game ML, all lost). On the graded log (557 picks) it keeps 465: 51.2%, -27.0u vs 51.6%, -29.8u.
 - Streaks index (/streaks/) and the conference pages' Streaks (Chris, Dec 7,
   front.streaks_ahead): the coming slate's runs of 3+ in the first segments;
   none there, every market; fewer than 3, the next games fill in, day by day

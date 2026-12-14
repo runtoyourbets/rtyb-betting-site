@@ -108,6 +108,8 @@
   "B": 4
  },
  "per_game": 3,
+ "one_per_side": true,
+ "one_per_side_note": "Chris, Dec 14: one pick per game per side (a team across every market and segment; each total side once).",
  "per_sport_day": 30,
  "free": 3,
  "drop_evidence": [],

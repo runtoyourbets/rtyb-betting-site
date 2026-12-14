@@ -893,6 +893,11 @@ def evaluate(season, games, d, snap, node, cards, R, now=None, live=False, every
     return out
 
 
+def side_key(p):
+    """The side a pick backs: a team (away / home, any market) or a market's side (total Over, BTTS Yes, the tie)."""
+    return p['sel'] if p['sel'] in ('away', 'home') else f"{p['mkt']}-{p['sel']}"
+
+
 def cap(picks, R, taken=None):
     """At most per_game picks a game and per_sport_day a sport a day (highest net, then the earliest start)."""
     taken = taken or []
@@ -906,6 +911,10 @@ def cap(picks, R, taken=None):
             continue
         # one side per market per game
         if any(q['game'] == p['game'] and q['seg'] == p['seg'] and q['mkt'] == p['mkt'] for q in out + taken if q['sport'] == p['sport']):
+            continue
+        # one pick per game per side (Chris, Dec 14: Merrimack got 1H spread, game spread and game ML, all lost):
+        # the strongest pick on each team and on each total side, across segments and markets
+        if R.get('one_per_side') and any(q['game'] == p['game'] and side_key(q) == side_key(p) for q in out + taken if q['sport'] == p['sport']):
             continue
         per_game[(p['sport'], p['game'])] += 1
         per_day[(p['sport'], p['date'])] += 1
