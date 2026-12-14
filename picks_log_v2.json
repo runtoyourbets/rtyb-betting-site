@@ -30181,6 +30181,58 @@
    ],
    "tier": "B",
    "units": 0.4545
+  },
+  "nhl|2026020531|1p|ml3|tie": {
+   "against": 0,
+   "agree": 5,
+   "align": "Mixed",
+   "away": "BUF",
+   "close": {
+    "line": null,
+    "price": 175
+   },
+   "clv": -0.0067,
+   "date": "2026-12-14",
+   "evidence": [
+    "E1",
+    "E1",
+    "E3",
+    "E2",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 7,
+   "game": "2026020531",
+   "home": "OTT",
+   "id": "nhl|2026020531|1p|ml3|tie",
+   "line": null,
+   "lines": [
+    "BUF 1P ml3, season badge 41% (13-19) +4.99u",
+    "OTT 1P ml3, season badge 40% (14-21) +3.68u",
+    "BUF 1P ml3, Last 10 50% (5-5) +4.10u"
+   ],
+   "mkt": "ml3",
+   "net": 7,
+   "other": null,
+   "pick": "1P Tie (3-Way)",
+   "posted": "2026-12-14T05:19Z",
+   "price": 170,
+   "says": [
+    "BUF has been tied after the 1st period in 13 of 32 this season (41%).",
+    "OTT has been tied after the 1st period in 14 of 35 this season (40%).",
+    "Matchup: both teams' 1st periods end tied 40%+ of the time (Stalemate).",
+    "BUF has been tied after the 1st period in 5 of its last 10 (50%)."
+   ],
+   "seg": "1p",
+   "sel": "tie",
+   "sport": "nhl",
+   "start": "2026-12-14T19:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Hot"
+   ],
+   "tier": "A"
   }
  },
  "v": 2
