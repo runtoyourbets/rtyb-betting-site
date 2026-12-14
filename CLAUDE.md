@@ -141,7 +141,7 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   with "Every segment, the same way" (games Over / Under in all of them, the favorite / underdog winning all of them;
   sport.js cbEvery); Teams have a key above the table (cbKey: what each column means, Boat Race / Getting Run spelled out,
   the phones' labels too) and colored cells: 10+ points above the league's rate for that column (5+ games) green, 10+
-  below red (Totals: warm / purple, the Over or Under side).
+  below red (Totals: warm / purple, the Over or Under side). Dec 14 (Chris): cells read "15 (60%)".
 - RTYB 101 (Chris, Dec 10; scripts/rtyb101.py, scripts/rtyb101_client.js in assets/access.js, template.html .r101-*):
   the site's learning mark. A teal pill (--learn tokens: teal is for learning only, never a selling button or a
   result) with the logo's stopwatch in a graduation cap, "RTYB 101" + "How this page works" (+ NEW until opened),

@@ -3325,7 +3325,7 @@
       var unitPills = '<div class="seg-toggle st-row-pills" role="group" aria-label="Show">' + [['pct', '%'], ['units', 'Units']].map(function(o) {
         return '<button class="seg-btn" data-ss="days" data-ss-view="' + o[0] + '" aria-pressed="' + (o[0] === st.view) + '">' + o[1] + '</button>';
       }).join('') + '</div>';
-      var tonightTag = isToday && slate ? ' <span class="dw-tag"><span class="dw-w">Tonight</span></span>' : '';
+      var tonightTag = isToday && slate ? ' <span class="dw-tag"><span class="dw-w">Today</span></span>' : '';   // Chris, Dec 14: Today, not Tonight
       var body, rows;
       if (DW.view === 'all') {
         rows = viewPills + dayPills + unitPills;
@@ -3412,7 +3412,7 @@
             var hide = q ? (shortName(x.s) + ' ' + (team(x.s).name || '') + ' ' + tcode(x.s)).toLowerCase().indexOf(q) === -1 : paged && i >= DW.shown;
             return '<li data-i="' + i + '"' + (hide ? ' hidden' : '') + '><a class="tll-row sl-row' + (tonight[x.s] ? ' dw-today' : '') + (ranked ? '' : ' dw-none') + '" href="' + teamUrl(x.s) + '">' +
               '<span class="tll-rank">' + (ranked ? rank : '-') + '</span>' + badge(x.s, 20) +
-              '<span class="tll-name">' + nameHtml(x.s) + (tonight[x.s] ? ' <span class="dw-tag"><span class="dw-w">Today</span></span>' : '') + '</span>' +
+              '<span class="tll-name">' + nameHtml(x.s) + (tonight[x.s] ? ' <span class="dw-dot" title="Plays today" aria-label="Plays today"></span>' : '') + '</span>' +   // a gold dot, not Today on every row (Chris, Dec 14)
               '<span class="tll-val">' + (ranked ? (byU ? tmUnits(a) : tmPct(a.pct)) + ' <span class="tll-sub">(' + tpRec(a, p.m) + ')</span>' + (byU ? '' : ' <span class="dw-u">' + tmUnits(a) + '</span>') : '-') + '</span></a></li>';
           }).join('');
           // desktop: a row per team, a column per market; click a column to rank by it
@@ -3428,7 +3428,7 @@
             var hide = q ? (shortName(x.s) + ' ' + (team(x.s).name || '') + ' ' + tcode(x.s)).toLowerCase().indexOf(q) === -1 : paged && i >= DW.shown;
             return '<tr data-i="' + i + '"' + (hide ? ' hidden' : '') + (tonight[x.s] ? ' class="dw-today"' : '') + '><td class="dw-rk">' + (ranked ? rank : '-') + '</td>' +
               '<td class="team-cell"><a class="tl-team dw-tn" href="' + teamUrl(x.s) + '">' + badge(x.s, 20) + '<span>' + esc(tlName(x.s)) + '</span>' +
-              (tonight[x.s] ? ' <span class="dw-tag"><span class="dw-w">Today</span></span>' : '') + '</a></td>' +
+              (tonight[x.s] ? ' <span class="dw-dot" title="Plays today" aria-label="Plays today"></span>' : '') + '</a></td>' +
               ps.map(function(y) { var key = y.k + '|' + y.m; return '<td class="num' + (y === p ? ' dw-on' : '') + '">' + cellTxt(x.all[key], y.m) + '</td>'; }).join('') + '</tr>';
           }).join('');
           var thead = '<tr><th class="dw-rk" scope="col">#</th><th scope="col">Team</th>' + ps.map(function(y) {
@@ -3672,7 +3672,7 @@
       if (!a.games) return '<span class="dw-dim">-</span>';
       var r = x / a.games, up = base != null && a.games >= CB_TONE_MIN && r >= base + CB_TONE, dn = base != null && a.games >= CB_TONE_MIN && r <= base - CB_TONE;
       var hi = { side: 'res-win', o: 'res-over', u: 'res-under' }[kind], lo = { side: 'res-loss', o: 'res-under', u: 'res-over' }[kind];
-      return '<span class="cb-cell' + (up ? ' ' + hi : dn ? ' ' + lo : '') + '">' + x + ' <span class="tll-sub">' + cbPct(x, a.games) + '</span></span>';
+      return '<span class="cb-cell' + (up ? ' ' + hi : dn ? ' ' + lo : '') + '">' + x + ' <span class="tll-sub">(' + cbPct(x, a.games) + ')</span></span>';   // 15 (60%) (Chris, Dec 14)
     };
     return col;
   }
@@ -3713,7 +3713,7 @@
     var low = ok.slice().sort(function(x, y) { return (col.n(x) / x.games) - (col.n(y) / y.games) || y.games - x.games; })[0];
     return '<div class="st-card cb-board"><div class="st-head"><h4>' + esc(title) + '</h4></div><p class="cb-lead">' + esc(sub) + '</p><ol class="tll-list">' + rows.map(function(a, i) {
       return '<li><a class="tll-row sl-row" href="' + teamUrl(a.s) + '"><span class="tll-rank">' + (i + 1) + '</span>' + badge(a.s, 20) + '<span class="tll-name">' + nameHtml(a.s) + '</span>' +
-        '<span class="tll-val">' + col.n(a) + ' of ' + a.games + ' <span class="tll-sub">' + cbPct(col.n(a), a.games) + '</span></span></a></li>';
+        '<span class="tll-val">' + col.n(a) + ' of ' + a.games + ' <span class="tll-sub">(' + cbPct(col.n(a), a.games) + ')</span></span></a></li>';
     }).join('') + '</ol>' + (low && rows.length ? '<p class="cb-lead cb-least">' + esc(least) + ': <a href="' + teamUrl(low.s) + '">' + esc(shortName(low.s)) + '</a> ' + col.n(low) + ' of ' + low.games + ' (' + cbPct(col.n(low), low.games) + ')</p>' : '') + '</div>';
   }
   // a team table (Teams view, Chris Dec 10): GP first, every column sorts (desktop: the header;
