@@ -81,5 +81,18 @@ class BetFadeTest(unittest.TestCase):
         self.assertIn('23.5 to 22.5', boxes['under'][0]['t'])
 
 
+class AllMarketsTest(unittest.TestCase):
+    """Chris, Dec 14: every market in the bet builder: team totals, BTTS, 3-way, the full game."""
+    def test_grades(self):
+        import best_bets as B
+        g = {'state': 'final', 'as': 24, 'hs': 31, 'res': {'1p': {'sc': [1, 1]}, '1h': {'sc': [10, 17]}}}
+        self.assertEqual(B.grade_bet({'seg': 'game', 'mk': 'ats', 'side': 'away', 'line': 11.5}, g), 'W')
+        self.assertEqual(B.grade_bet({'seg': '1h', 'mk': 'tt', 'side': 'home', 'ou': 'over', 'line': 16.5}, g), 'W')
+        self.assertEqual(B.grade_bet({'seg': '1h', 'mk': 'tt', 'side': 'away', 'ou': 'under', 'line': 10}, g), 'P')
+        self.assertEqual(B.grade_bet({'seg': '1p', 'mk': 'btts', 'side': 'yes'}, g), 'W')
+        self.assertEqual(B.grade_bet({'seg': '1p', 'mk': 'ml3', 'side': 'draw'}, g), 'W')
+        self.assertEqual(B.grade_bet({'seg': '1p', 'mk': 'ml3', 'side': 'home'}, g), 'L')
+
+
 if __name__ == '__main__':
     unittest.main()

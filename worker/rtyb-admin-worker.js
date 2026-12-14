@@ -524,8 +524,9 @@ const BB_DIR = "content/best-bets";
 const BB_ID = /^(nhl|nba|wnba|mlb|ncaab|ncaaf|ncaabase|nfl)-(\d{4}-\d{2}-\d{2})-[a-z0-9-]{1,100}$/;
 const BB_SETTINGS = "content/best_bets_settings.json";
 const BB_IMG = ["400.webp", "800.webp", "1200.webp", "1200.jpg"];
-const BB_MK = ["ats", "ml", "total"];
-const BB_SIDES = ["away", "home", "over", "under"];
+const BB_MK = ["ats", "ml", "total", "tt", "btts", "ml3"];   // Chris, Dec 14: every market
+const BB_SIDES = ["away", "home", "over", "under", "yes", "no", "draw"];
+const BB_SIDE_OF = { ats: ["away", "home"], ml: ["away", "home"], total: ["over", "under"], tt: ["away", "home"], btts: ["yes", "no"], ml3: ["away", "draw", "home"] };
 
 async function putBase64(env, filePath, message, b64) {
   const cur = await getFile(env, filePath);
@@ -566,8 +567,9 @@ function bbClean(a) {
   for (const b of a.bets || []) {
     if (!b || typeof b.seg !== "string" || !/^[a-z0-9]{1,6}$/.test(b.seg)) return "a bet needs a segment";
     if (!BB_MK.includes(b.mk) || !BB_SIDES.includes(b.side)) return "a bet needs a market and side";
-    if (b.mk === "total" ? !["over", "under"].includes(b.side) : !["away", "home"].includes(b.side)) return "side doesn't fit the market";
-    if (b.mk !== "ml" && typeof b.line !== "number") return "a spread or total needs its line";
+    if (!BB_SIDE_OF[b.mk].includes(b.side)) return "side doesn't fit the market";
+    if (b.mk === "tt" && !["over", "under"].includes(b.ou)) return "a team total needs Over or Under";
+    if (!["ml", "btts", "ml3"].includes(b.mk) && typeof b.line !== "number") return "a spread or total needs its line";
     if (b.price != null && (typeof b.price !== "number" || Math.abs(b.price) < 100 || Math.abs(b.price) > 5000)) return "bad price";
     if (typeof b.u !== "number" || b.u <= 0 || b.u > 10) return "units 0.5 to 10";
   }

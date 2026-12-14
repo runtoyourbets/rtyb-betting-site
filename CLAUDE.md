@@ -560,6 +560,9 @@ Preview is retired (site_settings PREVIEW_LIVE false): every /preview/ and /{spo
   Publish needs a headline, a bet and (take_required) Beyond the Numbers; the Worker checks it too. Admin theme: Auto | Dark |
   Light (localStorage rtyb-admin-theme). Worker: /bestbets/list, /save, /image, /draft, /settings (redeploy after
   changes: cd worker && npx wrangler deploy).
+- Every market in the bet builder (Chris, Dec 14): each segment's spread, moneyline, total, team total (side away / home + ou),
+  BTTS (yes / no) and 3-way (away / draw / home), and the Full Game from every book (best_bets.full_game_row: the line most
+  books post, the best price at it). Graded by best_bets.grade_bet; the Worker's bbClean checks the same (redeploy it).
 - Drafts: the refresh runs best_bets_draft.py after the build (from draft_time ET): today and the next draft_days
   days' best games by the queue's score (trends, Line Check moves, bowls), up to cap per day, 2 a run; the headline is
   made in code, Claude writes the dek, the Quick Summary, Beyond the Numbers and The Numbers Behind Our Lean in the

@@ -56,7 +56,8 @@ ROW = 3                  # cards on Home and a sport's page
 HUB_PAST = 12            # past articles on a hub
 DEFAULTS = {'cap': 6, 'take_required': True, 'draft_days': 2, 'draft_time': '08:00'}
 ID_RE = re.compile(r'^[a-z0-9][a-z0-9-]{4,140}$')
-MK_WORD = {'ats': 'Spread', 'ml': 'Moneyline', 'total': 'Total'}
+MK_WORD = {'ats': 'Spread', 'ml': 'Moneyline', 'total': 'Total', 'tt': 'Team Total', 'btts': 'Both Teams to Score', 'ml3': '3-Way Moneyline'}
+MARKETS = ('ats', 'ml', 'total', 'tt', 'btts', 'ml3')   # Chris, Dec 14: every market the books post, every sport
 
 
 def esc(s):
@@ -248,6 +249,21 @@ def grade_bet(b, g):
         return None
     a, h = sc
     side, mk, line = b.get('side'), b.get('mk'), b.get('line')
+    if mk == 'tt':   # a team's own points (side away / home, ou over / under)
+        if line is None:
+            return None
+        pts = a if side == 'away' else h
+        if pts == line:
+            return 'P'
+        return ('W' if pts > line else 'L') if b.get('ou') == 'over' else ('W' if pts < line else 'L')
+    if mk == 'btts':
+        both = a > 0 and h > 0
+        return 'W' if both == (side == 'yes') else 'L'
+    if mk == 'ml3':   # a tie is its own bet: the draw wins it, a team loses it
+        if side == 'draw':
+            return 'W' if a == h else 'L'
+        mine, theirs = (a, h) if side == 'away' else (h, a)
+        return 'W' if mine > theirs else 'L'
     if mk == 'total':
         if line is None:
             return None
@@ -322,8 +338,16 @@ def bet_label(sp, b, short=False):
     side, mk = b.get('side'), b.get('mk')
     if mk == 'total':
         return f"{tag}{'Over' if side == 'over' else 'Under'} {num(b.get('line'))}".strip()
+    if mk == 'btts':
+        return f"{tag}BTTS {'Yes' if side == 'yes' else 'No'}".strip()
+    if mk == 'ml3' and side == 'draw':
+        return f"{tag}Tie (3-Way)".strip()
     g_side = b.get('team') or ''
     who = sp.code(g_side) if short else nick(sp, g_side)
+    if mk == 'tt':
+        return f"{who} {tag}Team Total {'Over' if b.get('ou') == 'over' else 'Under'} {num(b.get('line'))}".replace('  ', ' ')
+    if mk == 'ml3':
+        return f"{who} {tag}ML (3-Way)".replace('  ', ' ')
     if mk == 'ml':
         return f"{who} {tag}ML".replace('  ', ' ')
     return f"{who} {tag}{signed(b.get('line'))}".replace('  ', ' ')
@@ -811,12 +835,26 @@ def market_rows(sp, og):
         t = b.get('total') or {}
         if t.get('line') is not None:
             row['total'] = {'over': [t['line'], t.get('over')], 'under': [t['line'], t.get('under')]}
+        for side in ('away', 'home'):   # team totals: away_over, away_under, home_over, home_under
+            x = (b.get('tt') or {}).get(side) or {}
+            if x.get('line') is not None:
+                for ou in ('over', 'under'):
+                    if isinstance(x.get(ou), (int, float)):
+                        row.setdefault('tt', {})[f'{side}_{ou}'] = [x['line'], x[ou]]
+        bt = b.get('btts') or {}
+        for side in ('yes', 'no'):
+            if isinstance(bt.get(side), (int, float)):
+                row.setdefault('btts', {})[side] = [None, bt[side]]
+        m3 = b.get('ml3') or {}
+        for side in ('away', 'draw', 'home'):
+            if isinstance(m3.get(side), (int, float)):
+                row.setdefault('ml3', {})[side] = [None, m3[side]]
         if row:
             out[k] = row
-    if not {'ats', 'ml', 'total'} & set(out.get('game') or {}):
-        row = full_game_row(og)
-        if row:
-            out['game'] = row
+    full = full_game_row(og)
+    for mk, v in full.items():   # the full game: from every book (its best only carries team totals)
+        if mk not in (out.get('game') or {}):
+            out.setdefault('game', {})[mk] = v
     return out
 
 
@@ -845,6 +883,11 @@ def full_game_row(og):
         x = pick([(b.get('line'), (b.get(side) or {}).get('price')) for b in (bk.get('total') or {}).values()])
         if x and x[0] is not None:
             row.setdefault('total', {})[side] = x
+    for team in ('away', 'home'):
+        for ou in ('over', 'under'):
+            x = pick([((b.get(team) or {}).get('line'), ((b.get(team) or {}).get(ou) or {}).get('price')) for b in (bk.get('tt') or {}).values()])
+            if x and x[0] is not None:
+                row.setdefault('tt', {})[f'{team}_{ou}'] = x
     return row
 
 

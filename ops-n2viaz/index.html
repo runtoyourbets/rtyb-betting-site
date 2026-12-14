@@ -3590,22 +3590,38 @@
     return (sp.segs || []).filter(function(s) { return mk[s.key] || s.key === cur; }).map(function(s) {
       return '<option value="' + s.key + '"' + (s.key === cur ? ' selected' : '') + '>' + esc(s.label) + '</option>'; }).join('');
   }
+  // every market the books post (Chris, Dec 14): spread, moneyline, total, team total, BTTS, 3-way
+  var BB_MKS = ['ats', 'ml', 'total', 'tt', 'btts', 'ml3'];
+  function noLine(mk) { return mk === 'ml' || mk === 'btts' || mk === 'ml3'; }
+  function sideKey(b) { return b.mk === 'tt' ? b.side + '_' + (b.ou || 'over') : b.side; }
+  function firstSide(mk) { return mk === 'total' ? 'over' : mk === 'btts' ? 'yes' : 'away'; }
+  function mkOpts(g, seg, cur) {
+    var sp = (D.sports || {})[ED.sport] || {}, have = (((g && g.markets) || {})[seg]) || {};
+    var lab = { ats: sp.spread || 'Spread', ml: 'Moneyline', total: 'Total', tt: 'Team Total', btts: 'Both Teams to Score', ml3: '3-Way Moneyline' };
+    return BB_MKS.filter(function(m) { return have[m] || m === cur; }).map(function(m) {
+      return '<option value="' + m + '"' + (m === cur ? ' selected' : '') + '>' + esc(lab[m]) + '</option>'; }).join('');
+  }
   function sideOpts(g, mk, cur) {
-    var opts = mk === 'total' ? [['over', 'Over'], ['under', 'Under']] : [['away', g ? g.away.name : 'Away'], ['home', g ? g.home.name : 'Home']];
+    var a = g ? g.away.name : 'Away', h = g ? g.home.name : 'Home';
+    var opts = mk === 'total' ? [['over', 'Over'], ['under', 'Under']]
+      : mk === 'tt' ? [['away_over', a + ' Over'], ['away_under', a + ' Under'], ['home_over', h + ' Over'], ['home_under', h + ' Under']]
+      : mk === 'btts' ? [['yes', 'Yes'], ['no', 'No']]
+      : mk === 'ml3' ? [['away', a], ['draw', 'Tie'], ['home', h]]
+      : [['away', a], ['home', h]];
     return opts.map(function(o) { return '<option value="' + o[0] + '"' + (o[0] === cur ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('');
   }
   function fill(b, g) {   // the best line and price now
-    var row = (((g && g.markets) || {})[b.seg] || {})[b.mk] || {}, x = row[b.side];
-    if (x) { b.line = b.mk === 'ml' ? null : x[0]; b.price = x[1]; }
+    var row = (((g && g.markets) || {})[b.seg] || {})[b.mk] || {}, x = row[sideKey(b)];
+    if (x) { b.line = noLine(b.mk) ? null : x[0]; b.price = x[1]; }
   }
   function betRows(g) {
     var sp = (D.sports || {})[ED.sport] || {};
     return '<div class="bb-bet bb-bet-head"><span class="bb-bet-h">Segment</span><span class="bb-bet-h">Market</span><span class="bb-bet-h">Side</span><span class="bb-bet-h">Line</span><span class="bb-bet-h">Price</span><span class="bb-bet-h">Units</span><span></span></div>' +
       (ED.bets || []).map(function(b, i) {
         return '<div class="bb-bet" data-bet="' + i + '"><select data-k="seg">' + segOpts(g, b.seg) + '</select>' +
-          '<select data-k="mk"><option value="ats"' + (b.mk === 'ats' ? ' selected' : '') + '>' + esc(sp.spread || 'Spread') + '</option><option value="ml"' + (b.mk === 'ml' ? ' selected' : '') + '>Moneyline</option><option value="total"' + (b.mk === 'total' ? ' selected' : '') + '>Total</option></select>' +
-          '<select data-k="side">' + sideOpts(g, b.mk, b.side) + '</select>' +
-          '<input type="text" data-k="line" value="' + esc(b.mk === 'ml' ? '' : (b.mk === 'total' ? (b.line == null ? '' : b.line) : signed(b.line))) + '"' + (b.mk === 'ml' ? ' disabled placeholder="ML"' : '') + '>' +
+          '<select data-k="mk">' + mkOpts(g, b.seg, b.mk) + '</select>' +
+          '<select data-k="side">' + sideOpts(g, b.mk, sideKey(b)) + '</select>' +
+          '<input type="text" data-k="line" value="' + esc(noLine(b.mk) ? '' : ((b.mk === 'total' || b.mk === 'tt') ? (b.line == null ? '' : b.line) : signed(b.line))) + '"' + (noLine(b.mk) ? ' disabled placeholder="-"' : '') + '>' +
           '<input type="text" data-k="price" value="' + esc(signed(b.price)) + '">' +
           '<select data-k="u">' + [0.5, 1, 1.5, 2, 3, 4, 5].map(function(u) { return '<option value="' + u + '"' + (Number(b.u) === u ? ' selected' : '') + '>' + u + 'u</option>'; }).join('') + '</select>' +
           '<button type="button" class="bb-x" data-del="' + i + '" aria-label="Remove">×</button></div>';
@@ -3664,7 +3680,11 @@
   function leadTxt(g) {
     var b = ED.bets[0], seg = ((D.sports[ED.sport] || {}).segs || []).filter(function(s) { return s.key === b.seg; })[0], tag = b.seg === 'game' ? '' : ((seg && seg.tag) || b.seg) + ' ';
     if (b.mk === 'total') return tag + (b.side === 'over' ? 'Over ' : 'Under ') + b.line;
+    if (b.mk === 'btts') return tag + 'BTTS ' + (b.side === 'yes' ? 'Yes' : 'No');
+    if (b.mk === 'ml3' && b.side === 'draw') return tag + 'Tie (3-Way)';
     var who = g ? (b.side === 'away' ? g.away.name : g.home.name) : b.side;
+    if (b.mk === 'tt') return who + ' ' + tag + 'Team Total ' + (b.ou === 'under' ? 'Under ' : 'Over ') + b.line;
+    if (b.mk === 'ml3') return who + ' ' + tag + 'ML (3-Way)';
     return who + ' ' + tag + (b.mk === 'ml' ? 'ML' : signed(b.line));
   }
   function words() { var t = ($('bbTake') || {}).value || ''; var n = t.trim() ? t.trim().split(/\s+/).length : 0; if ($('bbWords')) $('bbWords').textContent = n + ' words' + ((D.settings || {}).take_required !== false ? ' · required to publish' : ''); }
@@ -3680,7 +3700,7 @@
     document.querySelectorAll('#bbBets [data-bet]').forEach(function(row) {
       var b = ED.bets[Number(row.getAttribute('data-bet'))];
       var line = row.querySelector('[data-k="line"]').value.trim(), price = row.querySelector('[data-k="price"]').value.trim();
-      b.line = b.mk === 'ml' ? null : (line === '' ? null : Number(line));
+      b.line = noLine(b.mk) ? null : (line === '' ? null : Number(line));
       b.price = price === '' ? null : Number(price);
       b.u = Number(row.querySelector('[data-k="u"]').value);
     });
@@ -3818,8 +3838,14 @@
       collect();
       var b = ED.bets[Number(row.getAttribute('data-bet'))], k = t.getAttribute('data-k'), g = gameOf(ED);
       if (k === 'seg' || k === 'mk' || k === 'side') {
-        b[k] = t.value;
-        if (k === 'mk') b.side = b.mk === 'total' ? 'over' : 'away';
+        if (k === 'side' && b.mk === 'tt') { var p = t.value.split('_'); b.side = p[0]; b.ou = p[1]; }
+        else b[k] = t.value;
+        if (k === 'seg') {   // the market isn't posted in this segment: its first one
+          var have = (((g && g.markets) || {})[b.seg]) || {};
+          if (!have[b.mk]) { b.mk = BB_MKS.filter(function(m) { return have[m]; })[0] || 'ats'; b.side = firstSide(b.mk); }
+        }
+        if (k === 'mk') { b.side = firstSide(b.mk); if (b.mk === 'tt') b.ou = 'over'; }
+        if (b.mk !== 'tt') delete b.ou;
         fill(b, g); $('bbBets').innerHTML = betRows(g);
       }
     }
