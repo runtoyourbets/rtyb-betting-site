@@ -568,7 +568,7 @@ Preview is retired (site_settings PREVIEW_LIVE false): every /preview/ and /{spo
   moneyline) and Over; college adds conference / non-conference records and a card per conference linking its page. A bowl's
   label is its name, never ESPN's postseason "Week 1".
 - Redraft (Chris, Dec 14: "the numbers behind our lean never worked"): the packet carries the posted bets (best_bets_draft.bets_of, `our_bets`) and The Numbers Behind Our Lean is written as the case for them; a live article can be redrafted (only the angle changes). Admin polls /bestbets/list until the redraft lands and fills it in; Save and Publish wait until then (a save in between used to wipe it).
-- QA pass (Chris, Dec 14 evening): cards have no "Our lean" line; the byline is "By CD" over "Run To Your Bets Betting Staff" (no CD circle);
+- QA pass (Chris, Dec 14 evening): cards have no "Our lean" line; the byline is "By CD" over "RTYB Staff" (no CD circle; Chris, Dec 14: "if I tell you, this trumps the rule");
   "The Best Bet(s)" (no Free pill, no odds note): the team's logo and full name, the price right after the bet; Tale of the Tape's note
   without "Percentages leave pushes out"; Odds right now in the Matchups card's cells (one mc-grid per segment, best line and price);
   Trends & Streaks as list rows (best_bets.ts_items: the best trend, the best streak, in turn; 6 rows; config access.json bb.trends:

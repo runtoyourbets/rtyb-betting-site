@@ -789,7 +789,7 @@ def byline(a, root):
     if upd and pub and (upd - pub).total_seconds() > 600:
         stamp += f' &middot; Updated {upd.astimezone(ET).strftime("%-I:%M %p ET")}'
     return (f'<div class="bb-by"><a class="bb-by-cd" href="{root}{AUTHOR_DIR}">'   # no CD circle (Chris, Dec 14)
-            f'<span><span class="bb-by-name">By CD</span><span class="bb-by-sub">{STAFF}</span></span></a>'
+            f'<span><span class="bb-by-name">By CD</span><span class="bb-by-sub">RTYB Staff</span></span></a>'
             f'<span class="bb-by-when">{stamp}</span></div>')
 
 
