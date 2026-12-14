@@ -4256,6 +4256,28 @@ __THEME_HEAD__
   .bb-c-img.bb-auto { gap: 16px; }
   .bb-how { margin: 10px 0 0; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
   .bb-sec { margin-top: 26px; }
+  /* Best Bets: Tale of the Tape (Chris, Dec 14): both teams side by side, then each team's conference with its page */
+  .bb-tape-t { margin-top: 10px; border: 1px solid var(--card-border); border-radius: var(--card-radius); background: var(--panel); overflow: hidden; }
+  .bb-tape-h, .bb-tape-r { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr); gap: 10px; align-items: center; padding: 9px 16px; }
+  .bb-tape-h { background: var(--title-bg); }
+  .bb-tape-r { border-top: 1px solid var(--border-soft); font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-num); color: var(--text); font-variant-numeric: tabular-nums; }
+  .bb-tape-r:nth-child(even) { background: var(--cell); }
+  .bb-tape-team { display: inline-flex; align-items: center; gap: 8px; font-family: var(--ff-body); font-size: var(--fs-team); color: var(--title-text); }
+  .bb-tape-team b { font-weight: var(--fw-team); }
+  .bb-tape-k { font-family: var(--ff-body); font-size: var(--fs-price); color: var(--text-muted); }
+  .bb-tape-p { margin-left: 4px; font-size: var(--fs-price); color: var(--text-muted); }
+  .bb-confs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 12px; }
+  .bb-conf { display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; border: 1px solid var(--card-border); border-radius: var(--card-radius); background: var(--panel); }
+  .bb-conf > div { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .bb-conf b { font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); color: var(--text); }
+  .bb-conf-a { color: var(--text); text-decoration: none; }
+  .bb-conf-a:hover { color: var(--accent-purple-text); }
+  .bb-conf-l { font-family: var(--ff-body); font-size: var(--fs-price); color: var(--text-muted); }
+  .bb-conf .bb-go { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-team); color: var(--accent-purple-text); text-decoration: none; }
+  @media (max-width: 640px) {
+    .bb-tape-h, .bb-tape-r { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 6px; padding: 8px 10px; }
+    .bb-tape-p { display: block; margin-left: 0; }
+  }
   .bb-sec h2 { margin: 0 0 10px; font-family: var(--ff-display); font-size: var(--fs-section); font-weight: var(--fw-section); color: var(--text); }
   .bb-take { margin-top: 22px; padding: var(--card-pad); border: 1px solid var(--gold); border-radius: var(--card-radius); background: var(--push-dim); }
   .bb-take-h { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }

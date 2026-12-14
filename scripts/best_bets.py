@@ -494,7 +494,7 @@ def card_html(a, root, now_utc, result=False, compact=False):
     pic = '' if compact else img_html(a, root, cls='bb-c-img', sizes='(max-width: 760px) 100vw, 400px')
     return (f'<a class="bb-card st-card{" bb-compact" if compact else ""}" href="{root}{page_dir(a)}" data-sp="{esc(a["sport"])}">{pic}'
             f'<span class="bb-c-body"><span class="bb-c-meta">{esc(sports.BY_KEY[a["sport"]]["label"])} &middot; {esc(when_txt(a.get("start")))}</span>'
-            f'<span class="bb-c-title">{esc(title)}</span>{lead}{res}<span class="bb-c-by">{STAFF}</span></span></a>')
+            f'<span class="bb-c-title">{esc(title)}</span>{lead}{res}</span></a>')   # no staff line on cards (Chris, Dec 14)
 
 
 def pills(keys, root, current=None, hub=True):
@@ -606,6 +606,115 @@ def take_block(a):
     return (f'<section class="bb-sec pv-body bb-beyond"><h2>Beyond the Numbers</h2>{daily.to_html(a["take"])}</section>')
 
 
+# ------------------------------------------------------------------ Tale of the Tape (Chris, Dec 14)
+# Both teams side by side between Beyond the Numbers and The Numbers Behind Our Lean: straight up, against the
+# spread (the game and the first segments), the Over, and in college each team's conference with a link to its
+# page (conference and non-conference records). Every number from saved lines and final scores this season.
+def _tape_rows(sp, slug, before):
+    """{key: [w, l]} for one team this season, games that finished before the article's game."""
+    import conferences
+    T = sp.doc.get('teams') or {}
+    conf = (T.get(slug) or {}).get('conference')
+    keys = [s['key'] for s in sp.segments if s['key'] != 'game'][:2]
+    out = {}
+
+    def add(k, v):
+        if v is None or v == 0:
+            return
+        r = out.setdefault(k, [0, 0])
+        r[0 if v > 0 else 1] += 1
+    for d, g in sp.all_games():
+        if g.get('state') not in ('final', 'post') or slug not in (g.get('away'), g.get('home')):
+            continue
+        if before and (g.get('start') or '') >= before:
+            continue
+        a, h = g.get('as'), g.get('hs')
+        if not isinstance(a, (int, float)) or not isinstance(h, (int, float)):
+            continue
+        side = 'home' if g['home'] == slug else 'away'
+        opp = g['away'] if side == 'home' else g['home']
+        mine, theirs = (h, a) if side == 'home' else (a, h)
+        nc = conf and (T.get(opp) or {}).get('conference') != conf
+        add('su', mine - theirs)
+        add('nc_su' if nc else 'cf_su', mine - theirs)
+        fo = (g.get('fo') or {}).get('game') or {}
+        ln = ((fo.get('ats') or {}).get(side) or {}).get('line')
+        if ln is not None:
+            add('ats', mine + ln - theirs)
+            if nc:
+                add('nc_ats', mine + ln - theirs)
+        tl = (fo.get('total') or {}).get('line')
+        if tl is not None:
+            add('over', a + h - tl)
+        for k in keys:
+            od = (g.get('odds') or {}).get(k) or {}
+            sc = ((g.get('res') or {}).get(k) or {}).get('sc')
+            if not sc:
+                continue
+            sa, sh = sc
+            m1, t1 = (sh, sa) if side == 'home' else (sa, sh)
+            l1 = ((od.get('ats') or {}).get(side) or {}).get('line')
+            if l1 is not None:
+                add(k + '_ats', m1 + l1 - t1)
+            elif isinstance((od.get('ml') or {}).get(side), (int, float)):
+                add(k + '_su', m1 - t1)
+            t1l = (od.get('total') or {}).get('line')
+            if t1l is not None:
+                add(k + '_over', sa + sh - t1l)
+    return out, conf, keys
+
+
+def _rec(r):
+    if not r or not sum(r):
+        return '-'
+    return f'{r[0]}-{r[1]} <span class="bb-tape-p">{round(100 * r[0] / sum(r))}%</span>'
+
+
+def tape_block(a, root):
+    sp = sport_of(a['sport'])
+    try:
+        import conferences
+        ra, ca, keys = _tape_rows(sp, a['away'], a.get('start'))
+        rh, ch, _ = _tape_rows(sp, a['home'], a.get('start'))
+    except Exception:
+        return ''
+    if not ra.get('su') and not rh.get('su'):
+        return ''
+    sw = spread_word(sp)
+    rows = [('Record', 'su'), (f'Against the {sw.lower()}', 'ats'), ('Game Over', 'over')]
+    for k in keys:
+        lab = seg_info(sp, k)['label']
+        rows.append((f'{lab} {sw.lower() if (ra.get(k + "_ats") or rh.get(k + "_ats")) else "moneyline"}', k + ('_ats' if (ra.get(k + '_ats') or rh.get(k + '_ats')) else '_su')))
+        rows.append((f'{lab} Over', k + '_over'))
+    college = sp.key in ('ncaab', 'ncaaf', 'ncaabase') and (ca or ch)
+    if college:
+        rows += [('Conference games', 'cf_su'), ('Non-conference', 'nc_su'), (f'Non-conference {sw.lower()}', 'nc_ats')]
+    rows = [(lab, k) for lab, k in rows if ra.get(k) or rh.get(k)]
+    head = (f'<div class="bb-tape-h"><span></span>'
+            f'<span class="bb-tape-team">{sp.badge(a["away"], 28, root)}<b>{esc(sp.code(a["away"]))}</b></span>'
+            f'<span class="bb-tape-team">{sp.badge(a["home"], 28, root)}<b>{esc(sp.code(a["home"]))}</b></span></div>')
+    body = ''.join(f'<div class="bb-tape-r"><span class="bb-tape-k">{esc(lab)}</span><span>{_rec(ra.get(k))}</span><span>{_rec(rh.get(k))}</span></div>'
+                   for lab, k in rows)
+    snap = ''
+    if college:
+        cards = []
+        for slug, conf, r in ((a['away'], ca, ra), (a['home'], ch, rh)):
+            if not conf:
+                continue
+            pg = conferences.launched(sp.sp, conf)
+            short = pg[1] if pg else conf.replace(' Conference', '')
+            logo = conferences.conf_logo(pg[0], short, 32, root) if pg else ''
+            name = (f'<a class="bb-conf-a" href="{root}{sp.sp["slug"]}/conferences/{pg[0]}/">{esc(short)}</a>' if pg else esc(short))
+            more = (f'<a class="bb-go" href="{root}{sp.sp["slug"]}/conferences/{pg[0]}/">{esc(short)} odds, trends &amp; standings &rarr;</a>' if pg else '')
+            cards.append(f'<div class="bb-conf">{logo}<div><span class="bb-k">{esc(nick(sp, slug))}</span><b>{name}</b>'
+                         f'<span class="bb-conf-l">In conference {_rec(r.get("cf_su"))} &middot; Non-conference {_rec(r.get("nc_su"))}</span>{more}</div></div>')
+        if ca and ch and ca == ch and len(cards) == 2:
+            cards = cards[:1]
+        snap = f'<div class="bb-confs">{"".join(cards)}</div>' if cards else ''
+    return (f'<section class="bb-sec bb-tape"><h2>Tale of the Tape</h2><p class="bb-note">This season, before this game. '
+            f'Percentages leave pushes out.</p><div class="bb-tape-t">{head}{body}</div>{snap}</section>')
+
+
 def byline(a, root):
     pub = parse(a.get('published'))
     upd = parse(a.get('updated'))
@@ -642,12 +751,15 @@ def article_html(a, root, now_utc, arts):
     lab = sports.BY_KEY[a['sport']]['label']
     wk = ''
     _, g = find_game(sp, a.get('game'))
-    if sp.weekly and g and g.get('wk'):
+    note = (g or {}).get('note') or ''
+    if sp.key == 'ncaaf' and re.search(r'bowl|classic|playoff|championship', note, re.I):
+        wk = f" &middot; {esc(note.split(' - ')[0])}"   # a bowl: its name, never ESPN's postseason Week 1
+    elif sp.weekly and g and g.get('wk'):
         wk = f" &middot; Week {esc(str(g['wk']).split('-')[-1])}" if str(g['wk']).split('-')[-1].isdigit() else ''
     body = (f'<p class="pv-label">{esc(lab)} &middot; Best Bets{wk}</p><h1 class="pv-h1">{esc(a.get("headline") or "")}</h1>'
             + (f'<p class="pv-dek">{esc(a["dek"])}</p>' if a.get('dek') else '') + byline(a, root)
             + img_html(a, root, eager=True)
-            + summary_block(a) + bets_block(a, root, now_utc) + take_block(a)
+            + summary_block(a) + bets_block(a, root, now_utc) + take_block(a) + tape_block(a, root)
             + (f'<section class="bb-sec pv-body bb-angle"><h2>The Numbers Behind Our Lean</h2>{daily.to_html(a["angle"])}</section>' if (a.get('angle') or '').strip() else '')
             + odds_snapshot(a, root) + trends_block(a, root)
             + f'<p class="bb-how">How we build Best Bets: the {STAFF} runs every game through our database, our systems and the matchup&rsquo;s story, and CD signs off before it goes up. Some sections are drafted with AI from our numbers and edited by our staff.</p>'
@@ -720,16 +832,9 @@ def hub_html(arts, root, now_utc, key=None):
     head = (picks_tabs(root, key) + f'<h1 class="pv-h1 bb-hub-h1">{esc(lab + " " if lab else "")}Best Bets Today</h1>'
             f'<p class="pv-dek">The {STAFF} analyzed all the numbers and simplified {"today&rsquo;s " + esc(lab) + " slate" if lab else "today&rsquo;s slate"} into a quick summary: our best bets, the story behind each one and our lean. Free, and graded after every game.</p>'
             + ('' if key else pills(keys, root)))
-    if upcoming:
-        top = upcoming[0]
-        feat = (f'<a class="bb-feat st-card" href="{root}{page_dir(top)}">{img_html(top, root, cls="bb-feat-img", eager=True)}'
-                f'<span class="bb-feat-body"><span class="pv-label">Newest &middot; {esc(sports.BY_KEY[top["sport"]]["label"])} &middot; {esc(when_txt(top.get("start")))}</span>'
-                f'<span class="bb-feat-title">{esc(top.get("headline") or "")}</span>'
-                + (f'<span class="bb-c-lead">Our lean: <b>{esc(bet_label(sport_of(top["sport"]), with_team(top, lead_bet(top))))}</b></span>' if lead_bet(top) else '')
-                + (f'<span class="bb-c-dek">{esc(top.get("dek"))}</span>' if top.get('dek') else '')
-                + f'<span class="bb-c-by">By CD &middot; {STAFF}</span><span class="btn-gold bb-btn">Read the Best Bets</span></span></a>')
-        rest = ''.join(card_html(a, root, now_utc) for a in upcoming[1:])
-        today = feat + (f'<h2 class="bb-h2">Today &middot; {len(upcoming) - 1} more</h2><div class="bb-grid">{rest}</div>' if rest else '')
+    if upcoming:   # the same card grid as Home (Chris, Dec 14: no big feature on top)
+        today = (f'<h2 class="bb-h2">Today &middot; {len(upcoming)} Best Bet{"s" if len(upcoming) != 1 else ""}</h2>'
+                 f'<div class="bb-grid bb-grid-3">{"".join(card_html(a, root, now_utc) for a in upcoming)}</div>')
     else:
         what = f'{lab} ' if lab else ''
         today = (f'<section class="st-card bb-empty"><p class="bb-empty-h">No {esc(what)}Best Bets available at this time.</p>'

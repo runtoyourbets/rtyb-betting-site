@@ -563,6 +563,10 @@ Preview is retired (site_settings PREVIEW_LIVE false): every /preview/ and /{spo
 - Every market in the bet builder (Chris, Dec 14): each segment's spread, moneyline, total, team total (side away / home + ou),
   BTTS (yes / no) and 3-way (away / draw / home), and the Full Game from every book (best_bets.full_game_row: the line most
   books post, the best price at it). Graded by best_bets.grade_bet; the Worker's bbClean checks the same (redeploy it).
+- Tale of the Tape (Chris, Dec 14; best_bets.tape_block, template.html .bb-tape-* / .bb-conf*): after Beyond the Numbers, both
+  teams side by side this season before the game: record, the game's spread and Over, each first segment's spread (NHL:
+  moneyline) and Over; college adds conference / non-conference records and a card per conference linking its page. A bowl's
+  label is its name, never ESPN's postseason "Week 1".
 - Drafts: the refresh runs best_bets_draft.py after the build (from draft_time ET): today and the next draft_days
   days' best games by the queue's score (trends, Line Check moves, bowls), up to cap per day, 2 a run; the headline is
   made in code, Claude writes the dek, the Quick Summary, Beyond the Numbers and The Numbers Behind Our Lean in the
