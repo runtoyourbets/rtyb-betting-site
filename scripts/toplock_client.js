@@ -72,7 +72,7 @@
     finally { if (OBS) OBS.takeRecords(); busy = false; }   // our own changes never queue another pass
   }
   var queued = false;
-  function soon() { if (queued || busy) return; queued = true; requestAnimationFrame(function() { queued = false; run(); }); }
+  function soon() { if (queued || busy) return; queued = true; setTimeout(function() { queued = false; run(); }, 0); }   // not requestAnimationFrame: it never fires in a background tab
 
   function start() {
     run();
