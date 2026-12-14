@@ -26,7 +26,9 @@
   // scripts/sports.py, 1st Quarter first -- and nothing is remembered
   // between visits, so a new sport gets the right default automatically.
   // A ?seg= in the URL (a game card's trend link) picks it for this load.
-  var SEG_CUR = new URLSearchParams(location.search).get('seg');
+  var SEG_CUR = new URLSearchParams(location.search).get('seg') || (function() {   // a segment Odds page opens on its segment (scripts/seg_pages.py)
+    var a = document.getElementById('sportApp'); return a && a.getAttribute('data-seg-page');
+  })();
 
   // ---------------------------------------------------------------- utils
   // the definition line: the threshold ("70% or more", "60%+") in the text color (Chris, Dec 1)
@@ -409,7 +411,36 @@
     SEG_CUR = k;
     var u = new URL(location.href);
     if (u.searchParams.has('seg')) { u.searchParams.set('seg', k); history.replaceState(null, '', u); }
+    segPage(k);
   }
+  // the segment Odds pages (Chris, Dec 14; scripts/seg_pages.py): a pill moves the address to that segment's page
+  // (/nba/odds/first-half/) and brings in its title, H1, intro and blocks, no reload; Back reloads the page it lands on
+  function segPage(k) {
+    var app = document.getElementById('sportApp');
+    if (SECTION !== 'odds' || !app || !app.getAttribute('data-seg-pages')) return;
+    var map; try { map = JSON.parse(app.getAttribute('data-seg-pages')); } catch (e) { return; }
+    var to = ROOT + (map[k] || map._base);
+    if (new URL(to, location.href).pathname === location.pathname) return;
+    history.pushState({ segPage: k }, '', to);
+    SEG_PATH = location.pathname;
+    if (!map[k]) { swapSeg(null); return; }
+    fetch(to).then(function(r) { return r.ok ? r.text() : null; }).then(function(html) {
+      if (!html) return;
+      swapSeg(new DOMParser().parseFromString(html, 'text/html'));
+    }).catch(function() {});
+  }
+  function swapSeg(doc) {
+    var mine = document.getElementById('segBlocks'), theirs = doc && doc.getElementById('segBlocks');
+    if (mine) mine.innerHTML = theirs ? theirs.innerHTML : '';
+    if (!doc) return;
+    document.title = doc.title;
+    var h1 = document.querySelector('h1'), h1b = doc.querySelector('h1');
+    if (h1 && h1b) h1.innerHTML = h1b.innerHTML;
+    var p = h1 && h1.parentNode.querySelector('h1 ~ p'), pb = h1b && h1b.parentNode.querySelector('h1 ~ p');
+    if (p && pb) p.innerHTML = pb.innerHTML;
+  }
+  var SEG_PATH = location.pathname;   // a hash link (#top-moves) also fires popstate: reload only when the page changed
+  window.addEventListener('popstate', function() { if (SECTION === 'odds' && document.getElementById('segBlocks') && location.pathname !== SEG_PATH) location.reload(); });
   function segToggle(id, cur, attr) {
     if (D.segments.length < 2) return '';
     return '<div class="seg-toggle" id="' + id + '">' + D.segments.map(function(s) {

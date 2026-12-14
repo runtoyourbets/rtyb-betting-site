@@ -1022,6 +1022,15 @@ def write_moved_stubs(sp):
             f.write(redirect_page_html(f'../{new}/', keep_query=True))
 
 
+def write_seg_pages(template, sp):
+    """The segment Odds pages (scripts/seg_pages.py): the board opened on the segment, its own blocks under it."""
+    import seg_pages
+    for k in seg_pages.pages(sp):
+        meta = seg_pages.meta(sp, k)
+        html = render_page(template, 'sport', '', meta=meta, sport=sp, sport_body=seg_pages.body(sp, k, sport_app_body(sp, 'odds')))
+        write_light(html, seg_pages.rel(sp, k))
+
+
 def sport_app_body(sp, section):
     """A section page's body: the app assets/sport.js draws into, then the
     How to read box where the page type has one. The Odds page opens with
@@ -1430,10 +1439,16 @@ def build_other_sports(template):
                     markets='moneyline, spread and totals' if any(sports.has_ml(s) for s in sp['segments']) else 'spread and totals')
                 if section == 'games':
                     meta = matchups_meta(sp)
-                html = render_page(template, 'sport', '', meta=meta, sport=sp, sport_body=sport_app_body(sp, section))
+                body = sport_app_body(sp, section)
+                if section == 'odds':
+                    import seg_pages
+                    body = seg_pages.base_body(sp, body)   # the pills move to /odds/first-half/... (Chris, Dec 14)
+                html = render_page(template, 'sport', '', meta=meta, sport=sp, sport_body=body)
             else:
                 html = render_page(template, 'empty', '', meta=meta, sport=sp, empty_html=empty_state_html(sp, section))
             write_light(html, f"{sp['slug']}/{sp['sections'][section]}")
+            if section == 'odds' and sport_has_data(sp['key']):
+                write_seg_pages(template, sp)   # /{sport}/odds/first-half/ ... (Chris, Dec 14; scripts/seg_pages.py)
         write_hub(template, sp)
         write_moved_stubs(sp)
         # one page per team

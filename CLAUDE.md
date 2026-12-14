@@ -183,6 +183,15 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   budget (access_client gateLists). Still public: Team / Matchup Trends and Day of Week are computed in the
   browser from data.json (the free pages' data); data.json's legacy 'trends' and 'streaks' keys (unused by
   the pages) and the old trends_log/{sport}.json the preview drafter reads.
+- Segment Odds pages (Chris, Dec 14; scripts/seg_pages.py, tests/test_seg_pages.py): /{sport}/odds/first-quarter/,
+  /first-half/, /second-half/ (also first-period, first-inning, first-five), the Odds board opened on the segment
+  (#sportApp data-seg-page) plus blocks under it (#segBlocks): {sport} {seg} right now (the best free trend tonight,
+  the best cover and Over teams, the longest active streak, the biggest line move today, each linked with ?seg=),
+  How the line is set (the segment's share of the game total and spread, a table of game totals, what really happens;
+  the 2nd Half: the halftime rules of thumb fit on this season's halftime lines, fo['2h']) and three seasons of
+  history. Text and FAQ: content/seo/{slug}__odds__{page}.md. The pills move between the pages without a reload
+  (sport.js segPage: pushState, then the page's title, H1, intro and blocks swap in; Back reloads). LAUNCH: NBA's
+  1Q, 1H, 2H first (Chris: review, then the other 9). Education only; the halftime model is its own project.
 - Top 5, then Premium (Chris, Dec 14; scripts/toplock_client.js in assets/access.js, template.html .pm-bar*):
   the ranked boards show Guest and Free the first 5 rows of whatever sort, filter or search is on, then a gold
   Premium bar (Chris, Dec 14, option 7: "Every team, every segment, sorted your way." per board; guests Join free, Free Go Premium) and 6 blurred rows,

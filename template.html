@@ -1622,6 +1622,32 @@ __THEME_HEAD__
   .st-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   @media (max-width: 1000px) { .st-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 640px) { .st-grid, .st-grid-2 { grid-template-columns: minmax(0, 1fr); } }
+  /* segment Odds pages (Chris, Dec 14; scripts/seg_pages.py): the blocks under the board */
+  .sg-blocks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 20px 0; }
+  .sg-blocks:empty { display: none; }
+  .sg-card.sg-wide { grid-column: 1 / -1; }
+  .sg-card p { margin: 0 0 10px; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); line-height: 1.55; color: var(--text); }
+  .sg-card p b { font-weight: var(--fw-team); }
+  .sg-card .sg-lead { font-size: var(--fs-team); }
+  .sg-card .sg-note { margin-top: auto; font-size: var(--fs-price); color: var(--text-muted); }
+  .sg-tbl { width: 100%; border-collapse: collapse; margin: 4px 0 12px; font-family: var(--ff-body); font-size: var(--fs-body); font-variant-numeric: tabular-nums; }
+  .sg-tbl th, .sg-tbl td { padding: 7px 8px; border-top: 1px solid var(--border-soft); text-align: left; color: var(--text); font-weight: var(--fw-num); }
+  .sg-tbl thead th { border-top: 0; font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: var(--ls-label); color: var(--text-muted); }
+  .sg-tbl tbody th { font-weight: var(--fw-team); }
+  .sg-tonight { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  .sg-item { display: flex; flex-direction: column; gap: 6px; padding: 12px; border-radius: var(--cell-radius); background: var(--cell); }
+  .sg-item p { margin: 0; flex: 1; }
+  .sg-k { font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: var(--ls-label); color: var(--text-muted); }
+  .sg-go { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-team); color: var(--accent-purple-text); text-decoration: none; }
+  .sg-go:hover { text-decoration: underline; }
+  @media (max-width: 760px) {
+    .sg-blocks { grid-template-columns: minmax(0, 1fr); }
+    .sg-hist thead { display: none; }
+    .sg-hist tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px 8px; padding: 8px 0; border-top: 1px solid var(--border-soft); }
+    .sg-hist th, .sg-hist td { border: 0; padding: 2px 0; }
+    .sg-hist tbody th { grid-column: 1 / -1; }
+    .sg-hist td::before { content: attr(data-l); display: block; font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: var(--ls-label); color: var(--text-muted); }
+  }
   .st-card { background: var(--panel); border: 1px solid var(--card-border); border-radius: var(--card-radius); padding: var(--card-pad); min-width: 0; display: flex; flex-direction: column; }
   .st-card.st-wide { margin-bottom: 12px; }
   /* the card's title bar: a soft purple band across the top (--title-bg / --title-text) */
