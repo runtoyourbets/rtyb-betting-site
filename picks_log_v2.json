@@ -4484,6 +4484,113 @@
    ],
    "tier": "A"
   },
+  "nba|401910102|1q|ats|away": {
+   "against": 0,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "lac",
+   "close": {
+    "line": 2.5,
+    "price": 100
+   },
+   "clv": -0.0098,
+   "clv_line": -1.0,
+   "date": "2026-12-13",
+   "evidence": [
+    "E5",
+    "E3",
+    "E7"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401910102",
+   "home": "sa",
+   "id": "nba|401910102|1q|ats|away",
+   "line": 1.5,
+   "lines": [
+    "League: Fade big favorites 57% (102-76) +18.70u",
+    "SA 1Q ats, Last 10 20% (2-8) +5.38u",
+    "Due: league 1Q ats dog 34% lately vs 54% season"
+   ],
+   "mkt": "ats",
+   "net": 4,
+   "other": null,
+   "pick": "LAC 1Q Spread +1.5",
+   "posted": "2026-12-13T06:26Z",
+   "price": -104,
+   "says": [
+    "League trend: fading big favorites is 102-76 (57%) this season.",
+    "SA has covered the 1st-quarter spread in just 2 of its last 10 (20%).",
+    "Due: league-wide, 1st quarter underdogs have hit 34% over the last 7 days, against 54% on the season."
+   ],
+   "seg": "1q",
+   "sel": "away",
+   "sport": "nba",
+   "start": "2026-12-14T00:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Hot",
+    "Due"
+   ],
+   "tier": "B"
+  },
+  "nba|401910102|game|ml|home": {
+   "against": 0,
+   "agree": 6,
+   "align": "Aligned",
+   "away": "lac",
+   "close": {
+    "line": null,
+    "price": -410
+   },
+   "clv": 0.107,
+   "date": "2026-12-13",
+   "evidence": [
+    "E1",
+    "E4",
+    "E6",
+    "E6",
+    "E1",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "401910102",
+   "home": "sa",
+   "id": "nba|401910102|game|ml|home",
+   "line": null,
+   "lines": [
+    "LAC GAME ml, leans L 18 of 23",
+    "LAC GAME ml, 3 straight L",
+    "LAC GAME ml, Away 1-11"
+   ],
+   "mkt": "ml",
+   "net": 6,
+   "other": null,
+   "pick": "SA Game ML",
+   "posted": "2026-12-13T10:16Z",
+   "price": -230,
+   "says": [
+    "LAC has lost in 18 of 23 this season.",
+    "SA has won in 20 of 26 this season.",
+    "Matchup: SA usually wins and LAC usually doesn't (Mismatch).",
+    "LAC has lost 3 straight games.",
+    "LAC has won in just 1 of 12 on the road.",
+    "LAC has won in just 0 of 8 after crossing 2+ time zones."
+   ],
+   "seg": "game",
+   "sel": "home",
+   "sport": "nba",
+   "start": "2026-12-14T00:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider",
+    "Road Weary"
+   ],
+   "tier": "A"
+  },
   "nba|401937079|1h|ats|away": {
    "against": 0,
    "agree": 3,
@@ -10046,6 +10153,55 @@
    "tier": "A",
    "units": -1.0
   },
+  "ncaab|401917571|game|ml|home": {
+   "against": 0,
+   "agree": 3,
+   "align": "Aligned",
+   "away": "loyola-marymount-lions",
+   "close": {
+    "line": null,
+    "price": 160
+   },
+   "clv": -0.1934,
+   "date": "2026-12-13",
+   "evidence": [
+    "E4",
+    "E5",
+    "E1"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401917571",
+   "home": "mcneese-cowboys",
+   "id": "ncaab|401917571|game|ml|home",
+   "line": null,
+   "lines": [
+    "MCNS GAME ml, 5 straight W",
+    "League: Fade teams off a blowout 63% (503-300) +4.86u",
+    "MCNS GAME ml, leans W 7 of 9"
+   ],
+   "mkt": "ml",
+   "net": 5,
+   "other": null,
+   "pick": "MCNS Game ML",
+   "posted": "2026-12-13T05:29Z",
+   "price": -137,
+   "says": [
+    "MCNS has won 5 straight games.",
+    "League trend: fading teams off a blowout is 503-300 (63%) this season.",
+    "MCNS has won in 7 of 9 this season."
+   ],
+   "seg": "game",
+   "sel": "home",
+   "sport": "ncaab",
+   "start": "2026-12-14T00:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider"
+   ],
+   "tier": "B"
+  },
   "ncaab|401917908|game|ats|home": {
    "against": 0,
    "agree": 4,
@@ -11958,12 +12114,13 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-13T21:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.9091
   },
   "ncaab|401920729|1h|ats|away": {
    "against": 1,
@@ -16987,14 +17144,15 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-13T22:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Over",
     "Plus",
     "Rider",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "ncaab|401927376|game|total|hi": {
    "against": 1,
@@ -17043,13 +17201,14 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-13T22:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Rider",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.9091
   },
   "ncaab|401927384|game|ats|home": {
    "against": 0,
@@ -29696,6 +29855,156 @@
    ],
    "tier": "A",
    "units": 0.7692
+  },
+  "nhl|2026020529|1p|ml3|tie": {
+   "against": 0,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "ANH",
+   "close": {
+    "line": null,
+    "price": 190
+   },
+   "clv": 0.0,
+   "date": "2026-12-13",
+   "evidence": [
+    "E3",
+    "E3",
+    "E3",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "2026020529",
+   "home": "TOR",
+   "id": "nhl|2026020529|1p|ml3|tie",
+   "line": null,
+   "lines": [
+    "ANH 1P ml3, Last 10 40% (4-6) +1.40u",
+    "TOR 1P ml3, Last 10 50% (5-5) +3.90u",
+    "ANH 1P ml3, Last 10 40% (4-6) +1.40u"
+   ],
+   "mkt": "ml3",
+   "net": 4,
+   "other": null,
+   "pick": "1P Tie (3-Way)",
+   "posted": "2026-12-13T05:29Z",
+   "price": 190,
+   "says": [
+    "ANH has been tied after the 1st period in 4 of its last 10 (40%).",
+    "TOR has been tied after the 1st period in 5 of its last 10 (50%)."
+   ],
+   "seg": "1p",
+   "sel": "tie",
+   "sport": "nhl",
+   "start": "2026-12-14T00:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "nhl|2026020529|1p|total|hi": {
+   "against": 0,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "ANH",
+   "close": {
+    "line": 1.5,
+    "price": -155
+   },
+   "clv": -0.0075,
+   "clv_line": 0.0,
+   "date": "2026-12-13",
+   "evidence": [
+    "E1",
+    "E3",
+    "E8"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "2026020529",
+   "home": "TOR",
+   "id": "nhl|2026020529|1p|total|hi",
+   "line": 1.5,
+   "lines": [
+    "ANH 1P total, season badge 71% (24-10) +6.14u",
+    "ANH 1P total, Last 10 70% (7-3) +1.61u",
+    "Projection 1P 1.9 vs 1.5"
+   ],
+   "mkt": "total",
+   "net": 4,
+   "other": null,
+   "pick": "1P Over 1.5",
+   "posted": "2026-12-13T05:29Z",
+   "price": -160,
+   "says": [
+    "ANH has gone Over in the 1st period in 24 of 34 this season (71%).",
+    "ANH has gone Over in the 1st period in 7 of its last 10 (70%).",
+    "Season scoring averages project 1.9 in the 1st period, against a total of 1.5."
+   ],
+   "seg": "1p",
+   "sel": "hi",
+   "sport": "nhl",
+   "start": "2026-12-14T00:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "nhl|2026020529|game|ats|away": {
+   "against": 0,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "ANH",
+   "close": {
+    "line": 1.5,
+    "price": -200
+   },
+   "clv": -0.0208,
+   "clv_line": 0.0,
+   "date": "2026-12-13",
+   "evidence": [
+    "E5",
+    "E3",
+    "E7"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "2026020529",
+   "home": "TOR",
+   "id": "nhl|2026020529|game|ats|away",
+   "line": 1.5,
+   "lines": [
+    "League: Back small underdogs 69% (218-98) +9.54u",
+    "ANH GAME ats, Last 10 70% (7-3) +2.68u",
+    "Due: league GAME ats dog 51% lately vs 61% season"
+   ],
+   "mkt": "ats",
+   "net": 4,
+   "other": null,
+   "pick": "ANH Game Puck Line +1.5",
+   "posted": "2026-12-13T05:29Z",
+   "price": -220,
+   "says": [
+    "League trend: backing small underdogs is 218-98 (69%) this season.",
+    "ANH has covered in 7 of its last 10 (70%).",
+    "Due: league-wide, full-game underdogs have hit 51% over the last 7 days, against 61% on the season."
+   ],
+   "seg": "game",
+   "sel": "away",
+   "sport": "nhl",
+   "start": "2026-12-14T00:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Hot",
+    "Due"
+   ],
+   "tier": "B"
   }
  },
  "v": 2

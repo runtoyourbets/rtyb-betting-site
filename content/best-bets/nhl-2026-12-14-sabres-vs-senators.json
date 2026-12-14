@@ -1,0 +1,32 @@
+{
+ "id": "nhl-2026-12-14-sabres-vs-senators",
+ "sport": "nhl",
+ "game": "2026020531",
+ "date": "2026-12-14",
+ "away": "BUF",
+ "home": "OTT",
+ "start": "2026-12-14T19:00:00Z",
+ "status": "draft",
+ "headline": "Sabres vs Senators Best Bets, Picks & Predictions: 1st Period (Dec 14)",
+ "dek": "Buffalo Sabres at Ottawa Senators 1st period preview: Ottawa is -155 at home, Buffalo's 1P Over hits 67% on the road and the Senators' BTTS rate sits at 26%.",
+ "summary": [
+  "The Buffalo Sabres visit the Ottawa Senators in a Monday 2:00 PM ET matinee on NHLN.",
+  "Ottawa has moved from -150 to -155 on the 1st period moneyline, and the 1P total sits at 1.5 with the Over at -120.",
+  "Buffalo's starts run hot on the road, while Ottawa games rarely see both teams score in the 1st period."
+ ],
+ "take": "This Buffalo Sabres vs Ottawa Senators matchup comes down to the 1st period. It is an afternoon puck drop on a Monday, and the market has Ottawa as the side to control the opening 20 minutes. The Senators are -155 in the 1st period, while the Sabres sit at +123.\n\nThe two teams start games in very different ways. Buffalo's 1st periods are open. The Sabres have gone Over the 1P total in 20 of 32 games, and both teams have scored in the 1st period in 11 of their 18 road games. Ottawa's 1st periods are tighter. Both teams have scored in the 1st period in only 9 of the Senators' 35 games.\n\nSo the script splits two ways. If Buffalo's road form shows up, the first 20 minutes get busy early. If Ottawa sets the pace at home, one team tends to own the period while the other stays quiet.\n\nThe money has gone to Ottawa. The Senators' 1P price ticked from -150 to -155, while Buffalo stayed put at +123. The 1P total has held at 1.5, but the Over is already juiced to -120. On the full game, the total dropped from 6.5 to 5.5, so the market expects less scoring overall.",
+ "angle": "### How the 1st period plays\n\nNeither team wins the 1st period often. Buffalo is 9-10 (47%) in 1P results this season, and Ottawa is 10-11 (48%). The splits matter more here. Ottawa is 6-5 (55%) at home and 8-6 (57%) as a favorite in the 1st period. Buffalo is 6-5 (55%) on the road, so the gap is narrower than the -155 price suggests.\n\nOn the total, Buffalo carries most of the numbers. The Sabres have gone Over the 1P total 62% of the time (20-12) this season, 67% (12-6) on the road and 64% (9-5) as underdogs. Ottawa is a coin flip at 17-18 (49%) overall. At home, though, the Senators are 10-8 (56%) to the 1P Over.\n\n### Both teams to score\n\nThis is where the numbers clash. Buffalo has had both teams score in the 1st period in 61% (11-7) of road games. Ottawa has gone BTTS No in 26 of 35 games, and both teams have scored in only 33% (6-12) of its home 1st periods. As a favorite, Ottawa's BTTS rate is just 29% (7-17).\n\nThe Line Check adds one more input. The full game total fell a full goal, from 6.5 to 5.5, which points to a lower-scoring game overall. Meanwhile the 1P Over at -120 shows that 1st-period goals are still priced as the likelier result.",
+ "bets": [],
+ "bf_off": [],
+ "image": null,
+ "go_live": null,
+ "show": "kickoff",
+ "pin": false,
+ "team_pages": true,
+ "published": null,
+ "updated": "2026-12-14T00:09:25Z",
+ "drafted": {
+  "model": "claude-opus-5-5",
+  "at": "2026-12-14T00:09:25Z"
+ }
+}
