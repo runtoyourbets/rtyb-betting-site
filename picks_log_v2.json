@@ -20323,12 +20323,13 @@
    "sel": "home",
    "sport": "nfl",
    "start": "2026-12-13T21:05Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Rider"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nfl|401873118|game|ats|home": {
    "against": 0,
@@ -20373,12 +20374,13 @@
    "sel": "home",
    "sport": "nfl",
    "start": "2026-12-13T21:05Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Rider"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nfl|401873118|game|ml|home": {
    "against": 0,
@@ -20422,12 +20424,13 @@
    "sel": "home",
    "sport": "nfl",
    "start": "2026-12-13T21:05Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Rider"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nfl|401873120|game|ats|home": {
    "against": 2,
@@ -20474,12 +20477,13 @@
    "sel": "home",
    "sport": "nfl",
    "start": "2026-12-13T21:25Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.9615
   },
   "nfl|401873121|1q|ats|away": {
    "against": 0,
