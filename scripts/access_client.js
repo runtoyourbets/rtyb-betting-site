@@ -77,6 +77,7 @@
   function pageType() {
     if (document.querySelector('[data-plans-page]')) return 'plans';   // Register and Pricing: nothing gated
     if (document.getElementById('mx-trends') || document.getElementById('mx-streaks')) return 'h2h';
+    if (document.querySelector('.bb-art .bb-tsl')) return 'bestbets';   // Best Bets articles' Trends & Streaks (Dec 14)
     if (document.querySelector('.pk[data-pk-step]')) return 'picks';
     if (/\/teams\/[^\/]+\/$/.test(location.pathname)) return 'team';
     var app = document.getElementById('sportApp');

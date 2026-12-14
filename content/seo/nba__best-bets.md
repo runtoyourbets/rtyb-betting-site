@@ -12,7 +12,8 @@ The Run To Your Bets Betting Staff runs every NBA game through our database, our
 ### What's in each article
 
 - **Quick Summary:** the spot, the key number, how the game should unfold and our lean, in a few lines.
-- **Our Best Bets:** up to three plays with the line and price, free for everyone.
+- **The Best Bet:** up to three plays with the line and price we took, free for everyone.
+- **Tale of the Tape:** both teams side by side this season, before the game.
 - **Beyond the Numbers:** the script and the story behind the game, not just a stat line.
 - **The Numbers Behind Our Lean:** the records, rates and line moves that back it.
 

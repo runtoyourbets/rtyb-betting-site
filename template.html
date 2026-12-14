@@ -4294,12 +4294,32 @@ __THEME_HEAD__
   .bb-bets .bb-h-row h2 { margin: 0; }
   .bb-free { padding: 2px 9px; border: 1px solid var(--win-line); border-radius: 999px; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); letter-spacing: var(--ls-label); color: var(--good); }
   .bb-bl { list-style: none; margin: 8px 0 0; padding: 0; }
-  .bb-b { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 14px; align-items: center; padding: 12px 0; border-top: 1px solid var(--border-soft); }
+  .bb-b { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; padding: 12px 0; border-top: 1px solid var(--border-soft); }
+  .bb-b-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .bb-b-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }   /* the price right after the bet (Chris, Dec 14) */
+  .bb-bets h2 { margin-bottom: 4px; }
   .bb-b-name { font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); color: var(--text); }
   .bb-b-price { font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-num); color: var(--gold); }
   .bb-b-what { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
   .bb-b-res { justify-self: end; }
-  .bb-odds { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+  .bb-odds { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px 28px; }
+  .bb-og { min-width: 0; }   /* the Matchups card's cells (Chris, Dec 14) */
+  .bb-tsl { list-style: none; margin: 0 0 10px; padding: 0; background: var(--panel); border: 1px solid var(--card-border); border-radius: var(--card-radius); overflow: hidden; }
+  .bb-ts { position: relative; display: grid; grid-template-columns: 64px 72px minmax(0, 1fr) auto; align-items: center; gap: 6px 12px; padding: 10px 16px; border-top: 1px solid var(--border-soft); min-height: 44px; }
+  .bb-ts:first-child { border-top: 0; }
+  .bb-ts .mk-h { justify-self: start; }
+  .bb-ts-tm { display: inline-flex; align-items: center; gap: 6px; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-team); color: var(--text); }
+  .bb-ts-t { font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); color: var(--text); }
+  .bb-ts-rec { font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-num); color: var(--text); white-space: nowrap; }
+  .bb-side-art { display: flex; flex-direction: column; gap: 4px; }
+  .bb-side-art .bb-c-teams { margin: 0; }
+  .bb-side-t { font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-team); color: var(--text); }
+  .bb-side-art:hover .bb-side-t { color: var(--accent); }
+  .bb-past-more { margin: 14px 0 0; }
+  .bb-hub .bbs-pills { margin: 4px 0 14px; }
+  .bb-rec { margin-top: 28px; }
+  .bb-rec .bb-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .bb-rec .bb-by-mk { margin-top: 10px; }
   .bb-o-seg { display: flex; flex-direction: column; gap: 6px; }
   .bb-o-seg .mk-h { align-self: flex-start; }
   .bb-o-cells { display: grid; grid-template-columns: repeat(auto-fit, minmax(70px, 1fr)); gap: var(--cell-gap); }
@@ -4340,6 +4360,9 @@ __THEME_HEAD__
   }
   @media (max-width: 640px) {
     .bb-trs { grid-template-columns: minmax(0, 1fr); }
+    .bb-ts { grid-template-columns: auto minmax(0, 1fr) auto; }
+    .bb-ts .bb-ts-t { grid-column: 1 / -1; }
+    .bb-odds { grid-template-columns: minmax(0, 1fr); }
     .bb-by-when { margin-left: 0; }
     .bb-grid-3 .bb-card:not(:first-child) .bb-c-img { display: none; }
     .bb-feat-title { font-size: var(--fs-section); }

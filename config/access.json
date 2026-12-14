@@ -150,6 +150,12 @@
       "free": null,
       "premium": null,
       "_about": "the full head-to-head history is a free feature: guests see the last 3 meetings"
+    },
+    "bb.trends": {
+      "guest": 1,
+      "free": 2,
+      "premium": null,
+      "_about": "Best Bets articles (Chris, Dec 14): Trends & Streaks rows, 1 open to guests, 2 with a free account, the rest Premium."
     }
   },
   "phone_cards": 2,
@@ -526,6 +532,12 @@
       [
         "h2h.trends.league",
         "#mx-trends .mx-ltgrid"
+      ]
+    ],
+    "bestbets": [
+      [
+        "bb.trends",
+        ".bb-art .bb-tsl"
       ]
     ]
   },

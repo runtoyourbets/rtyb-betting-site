@@ -331,7 +331,7 @@ def units_html(u):
 
 
 # ------------------------------------------------------------------ bet words
-def bet_label(sp, b, short=False):
+def bet_label(sp, b, short=False, full=False):
     """'Rams 1H +3.5', 'Rams ML', '1H Over 20.5' (game segment: no tag)."""
     seg = b.get('seg')
     tag = '' if seg == 'game' else seg_info(sp, seg)['tag'] + ' '
@@ -343,7 +343,7 @@ def bet_label(sp, b, short=False):
     if mk == 'ml3' and side == 'draw':
         return f"{tag}Tie (3-Way)".strip()
     g_side = b.get('team') or ''
-    who = sp.code(g_side) if short else nick(sp, g_side)
+    who = sp.code(g_side) if short else (sp.full_name(g_side) if full else nick(sp, g_side))
     if mk == 'tt':
         return f"{who} {tag}Team Total {'Over' if b.get('ou') == 'over' else 'Under'} {num(b.get('line'))}".replace('  ', ' ')
     if mk == 'ml3':
@@ -480,7 +480,7 @@ def card_html(a, root, now_utc, result=False, compact=False):
     sp = sport_of(a['sport'])
     title = f"{nick(sp, a['away'])} vs {nick(sp, a['home'])} Best Bets"
     lb = lead_bet(a)
-    lead = f'<span class="bb-c-lead">Our lean: <b>{esc(bet_label(sp, with_team(a, lb)))}</b>{(" " + esc(price_txt(lb.get("price")))) if lb.get("price") is not None else ""}</span>' if lb else ''
+    lead = ''   # no "Our lean" on cards (Chris, Dec 14)
     res = ''
     if result:
         g = graded(a)
@@ -521,56 +521,118 @@ def picks_tabs(root, key=None, on='bestbets'):
 
 
 def odds_snapshot(a, root):
+    """Odds right now (Chris, Dec 14): the Matchups card's cells, one grid per segment: each team's row with its
+    spread, moneyline and the total (Over on the away row, Under on the home row), the best line and price."""
     sp = sport_of(a['sport'])
     og = sp.odds_game(a['date'], {'away': a['away'], 'home': a['home']})
-    best = og.get('best') or {}
-    cols = []
-    keys = [s['key'] for s in sp.segments] + (['game'] if 'game' in best else [])
+    rows = market_rows(sp, og) or {}
+    keys = [s['key'] for s in sp.segments if s['key'] in rows] + (['game'] if 'game' in rows else [])
+    spread = spread_word(sp)
+    cols = [('ats', spread), ('ml', 'ML'), ('total', 'O/U')]
+
+    def cell(v, line_txt=None):
+        if not v or (v[0] is None and v[1] is None):
+            return '<td class="mc-cell"><span class="cell"><span class="mc-dash">-</span></span></td>'
+        ln = line_txt if line_txt is not None else (signed(v[0]) if v[0] is not None else '')
+        pr = price_txt(v[1]) if v[1] is not None else ''
+        if not ln:
+            return f'<td class="mc-cell"><span class="cell"><span class="ob-ln">{esc(pr)}</span></span></td>'
+        return f'<td class="mc-cell"><span class="cell"><span class="ob-ln">{esc(ln)}</span>' + (f'<span class="ob-pr">{esc(pr)}</span>' if pr else '') + '</span></td>'
+    grids = []
     for k in keys:
-        b = best.get(k) or {}
-        cells = []
+        m = rows[k]
+        ms = [(c, lab) for c, lab in cols if m.get(c)]
+        if not ms:
+            continue
+        label = 'Full Game' if k == 'game' else seg_info(sp, k)['label']
+        head = (f'<thead><tr><th scope="col" class="mc-st">{esc(label)}</th>'
+                + ''.join(f'<th scope="col"><span class="mk-h">{esc(lab)}</span></th>' for _, lab in ms) + '</tr></thead>')
+        body = ''
         for side in ('away', 'home'):
-            at = (b.get('ats') or {}).get(side) or {}
-            if at.get('line') is not None:
-                cells.append(f'<span class="bb-o-cell"><span class="bb-o-team">{esc(sp.code(a[side]))}</span><span class="bb-o-line">{esc(signed(at["line"]))}</span><span class="bb-o-price">{esc(price_txt(at.get("price")))}</span></span>')
-        t = b.get('total') or {}
-        if t.get('line') is not None:
-            cells.append(f'<span class="bb-o-cell"><span class="bb-o-team">O/U</span><span class="bb-o-line">{esc(num(t["line"]))}</span><span class="bb-o-price">{esc(price_txt(t.get("over")))} / {esc(price_txt(t.get("under")))}</span></span>')
-        if cells:
-            cols.append(f'<div class="bb-o-seg"><span class="mk-h">{esc(seg_info(sp, k)["tag"] if k != "game" else "GAME")}</span><div class="bb-o-cells">{"".join(cells)}</div></div>')
-    if not cols:
+            tds = ''
+            for c, _ in ms:
+                if c == 'total':
+                    ou = 'over' if side == 'away' else 'under'
+                    v = (m['total'] or {}).get(ou)
+                    tds += cell(v, (('O ' if ou == 'over' else 'U ') + num(v[0])) if v and v[0] is not None else None)
+                else:
+                    tds += cell((m[c] or {}).get(side))
+            body += (f'<tr><th scope="row" class="mc-team"><span class="mx-tc"><span class="mx-tm">{sp.badge(a[side], 22, root)}'
+                     f'<span class="mx-tcode">{esc(sp.code(a[side]))}</span></span></span></th>{tds}</tr>')
+        grids.append(f'<div class="bb-og"><table class="mc-grid mx-ogrid" style="--mc-n:{len(ms)}">{head}<tbody>{body}</tbody></table></div>')
+    if not grids:
         return ''
-    return (f'<section class="bb-sec"><h2>Odds right now</h2><div class="bb-odds">{"".join(cols)}</div>'
-            f'<p class="bb-note">Odds are subject to change. <a href="{root}{sp.odds_page}">All {esc(sports.seo_name(sp.sp))} odds &rarr;</a></p></section>')
+    return (f'<section class="bb-sec"><h2>Odds right now</h2><div class="bb-odds">{"".join(grids)}</div>'
+            f'<p class="bb-note">The best line and price across the books. <a href="{root}{sp.odds_page}">All {esc(sports.seo_name(sp.sp))} odds &rarr;</a></p></section>')
 
 
-def trends_block(a, root):
+TS_ROWS = 6   # Trends & Streaks rows on an article: 1 open to guests, 2 with a free account, the rest Premium
+
+
+def ts_items(a):
+    """The game's streaks (each team's longest run, 3+) then its trends (strongest first): [{chip, team, text, rec}]."""
     import preview
+    import front
     sp = sport_of(a['sport'])
+    day, g = find_game(sp, a.get('game'))
+    out = []
+    if g:
+        try:
+            for x in front.streaks({sp.key: sp}, datetime.now(timezone.utc), hub=True, need=3, lead=False, games_of={sp.key: [(day, g)]}):
+                st = x['st']
+                line = front.streak_line(sp, x['m'], st, x['k'])
+                out.append({'chip': 'Streak', 'team': g[x['side']], 'text': line.replace(' · ', ' &middot; '), 'rec': '', 'heat': st['n']})
+        except Exception:
+            pass
     try:
         items = preview.trends_on(sp, a['date']).get(str(a.get('game'))) or []
     except Exception:
         items = []
-    items = [t for t in items if t.get('text')]
+    items = sorted([t for t in items if t.get('text')], key=lambda t: (-(t.get('pct') or 0), -(t.get('n') or 0)))
+    tr = []
+    for t in items:
+        team = a[t['pick']] if t.get('pick') in ('away', 'home') else None
+        tr.append({'chip': 'Trend', 'team': team, 'text': esc(t['text']),
+                   'rec': t.get('rec') or (f"{round(t['pct'] * 100)}% ({t['w']}-{t['l']})" if t.get('pct') is not None else '')})
+    mixed = []   # the best trend, then the best streak, then the rest in turn
+    while out or tr:
+        if tr:
+            mixed.append(tr.pop(0))
+        if out:
+            mixed.append(out.pop(0))
+    return mixed
+
+
+def trends_block(a, root):
+    """Trends & Streaks (Chris, Dec 14): rows like the List view; the first open to guests, the second with a free
+    account, the rest Premium (config/access.json bb.trends). Only the first two ship; the rest are stand-ins."""
+    sp = sport_of(a['sport'])
+    items = ts_items(a)
     if not items:
         return ''
-    first = items[0]
-    rate = f" {round(first['pct'] * 100)}% ({first['w']}-{first['l']})" if first.get('pct') is not None and first.get('n', 0) >= RATE_MIN else ''
-    more = len(items) - 1
     mu = None
     try:
         import h2h
         mu = h2h.path(sp.sp, sp.doc, a['away'], a['home'])
     except Exception:
         mu = None
-    lock = (f'<div class="bb-tr bb-tr-lock"><span class="bb-k">{more} more trend{"s" if more != 1 else ""} &middot; Premium</span>'
-            f'<span class="bb-tr-t">Records and the bet behind each one, on the matchup page.</span>'
-            f'<a class="btn-gold bb-btn" href="{root}{(mu or sp.matchups).lstrip("/")}">See them all</a></div>') if more else ''
-    return (f'<section class="bb-sec"><h2>Trends &amp; Streaks</h2><div class="bb-trs"><div class="bb-tr"><span class="bb-k">Free</span>'
-            f'<span class="bb-tr-t">{esc(first["text"])}{esc(rate)}</span></div>{lock}</div></section>')
+    href = f"{root}{(mu or sp.matchups).lstrip('/')}"
+    rows = []
+    for i, x in enumerate(items[:TS_ROWS]):
+        if i < 2:
+            who = (f'<span class="bb-ts-tm">{sp.badge(x["team"], 20, root)}<span>{esc(sp.code(x["team"]))}</span></span>' if x.get('team') else '<span class="bb-ts-tm"></span>')
+            rec = f'<span class="bb-ts-rec">{esc(x["rec"])}</span>' if x.get('rec') else ''
+            rows.append(f'<li class="bb-ts"><span class="mk-h">{x["chip"]}</span>{who}<span class="bb-ts-t">{x["text"]}</span>{rec}</li>')
+        else:   # a stand-in: no team, no record, no bet (Premium lockdown)
+            rows.append(f'<li class="bb-ts" data-pv="1"><span class="mk-h">{x["chip"]}</span><span class="bb-ts-tm"></span>'
+                        f'<span class="bb-ts-t"><a href="{href}">On the matchup page &rarr;</a></span></li>')
+    n = len(items)
+    more = f'<a class="bb-go" href="{href}">All {n} trends &amp; streaks on the matchup page &rarr;</a>' if n > 2 else ''
+    return (f'<section class="bb-sec bb-ts-sec"><h2>Trends &amp; Streaks</h2><ul class="bb-tsl">{"".join(rows)}</ul>{more}</section>')
 
 
 def bets_block(a, root, now_utc):
+    """The Best Bet(s) (Chris, Dec 14): the team's logo and full name, the price right after the bet, no Free pill or odds note."""
     sp = sport_of(a['sport'])
     rows = []
     for b, r, u in graded(a):
@@ -580,12 +642,15 @@ def bets_block(a, root, now_utc):
             cls = {'W': 'res-win', 'L': 'res-loss', 'P': 'res-push'}[r]
             res = f'<span class="bb-b-res {cls}">{ {"W": "Won", "L": "Lost", "P": "Push"}[r]} <span data-units>{"+" if u > 0 else ""}{u:.1f}u</span></span>'
         seg = 'Full game' if b.get('seg') == 'game' else seg_info(sp, b.get('seg'))['label']
-        rows.append(f'<li class="bb-b"><span class="bb-b-name">{esc(bet_label(sp, bt))}</span><span class="bb-b-price">{esc(price_txt(b.get("price")))}</span>'
-                    f'<span class="bb-b-what">{esc(seg)} &middot; {esc(MK_WORD.get(b.get("mk"), "") if b.get("mk") != "ats" else spread_word(sp))} &middot; <span data-units>{num(b.get("u") or 1)}u</span></span>{res}</li>')
+        logo = sp.badge(bt['team'], 28, root) if bt.get('team') else ''
+        pr = price_txt(b.get('price')) if b.get('price') is not None else ''
+        rows.append(f'<li class="bb-b">{logo}<span class="bb-b-main"><span class="bb-b-top"><span class="bb-b-name">{esc(bet_label(sp, bt, full=True))}</span>'
+                    + (f'<span class="bb-b-price">{esc(pr)}</span>' if pr else '')
+                    + f'</span><span class="bb-b-what">{esc(seg)} &middot; {esc(MK_WORD.get(b.get("mk"), "") if b.get("mk") != "ats" else spread_word(sp))} &middot; <span data-units>{num(b.get("u") or 1)}u</span></span></span>{res}</li>')
     if not rows:
         return ''
-    return (f'<section class="bb-sec bb-bets"><div class="bb-h-row"><h2>Our Best Bets</h2><span class="bb-free">Free</span></div>'
-            f'<ol class="bb-bl">{"".join(rows)}</ol><p class="bb-note">Odds are subject to change.</p></section>')
+    return (f'<section class="bb-sec bb-bets"><h2>The Best Bet{"s" if len(rows) > 1 else ""}</h2>'
+            f'<ol class="bb-bl">{"".join(rows)}</ol></section>')
 
 
 def summary_block(a):
@@ -713,8 +778,8 @@ def tape_block(a, root):
         if ca and ch and ca == ch and len(cards) == 2:
             cards = cards[:1]
         snap = f'<div class="bb-confs">{"".join(cards)}</div>' if cards else ''
-    return (f'<section class="bb-sec bb-tape"><h2>Tale of the Tape</h2><p class="bb-note">This season, before this game. '
-            f'Percentages leave pushes out.</p><div class="bb-tape-t">{head}{body}</div>{snap}</section>')
+    return (f'<section class="bb-sec bb-tape"><h2>Tale of the Tape</h2><p class="bb-note">This season, before this game.</p>'
+            f'<div class="bb-tape-t">{head}{body}</div>{snap}</section>')
 
 
 def byline(a, root):
@@ -723,8 +788,8 @@ def byline(a, root):
     stamp = f'Published {when_txt(a.get("published"))}' if pub else ''
     if upd and pub and (upd - pub).total_seconds() > 600:
         stamp += f' &middot; Updated {upd.astimezone(ET).strftime("%-I:%M %p ET")}'
-    return (f'<div class="bb-by"><a class="bb-by-cd" href="{root}{AUTHOR_DIR}"><span class="bb-av" aria-hidden="true">CD</span>'
-            f'<span><span class="bb-by-name">By CD</span><span class="bb-by-sub">With the {STAFF}</span></span></a>'
+    return (f'<div class="bb-by"><a class="bb-by-cd" href="{root}{AUTHOR_DIR}">'   # no CD circle (Chris, Dec 14)
+            f'<span><span class="bb-by-name">By CD</span><span class="bb-by-sub">{STAFF}</span></span></a>'
             f'<span class="bb-by-when">{stamp}</span></div>')
 
 
@@ -767,7 +832,7 @@ def article_html(a, root, now_utc, arts):
             + f'<p class="bb-how">How we build Best Bets: the {STAFF} runs every game through our database, our systems and the matchup&rsquo;s story, and CD signs off before it goes up. Some sections are drafted with AI from our numbers and edited by our staff.</p>'
             + links_block(a, root) + daily.FOOT)
     rec = record(arts, now_utc)
-    more = [x for x in arts if x is not a and x['sport'] == a['sport'] and is_live(x, now_utc)][:3]
+    more = sorted([x for x in arts if x['id'] != a['id'] and is_live(x, now_utc)], key=lambda x: x.get('published') or '', reverse=True)[:3]
     tv = (g or {}).get('tv')
     tv = ', '.join(tv) if isinstance(tv, list) else tv
     when = f'{esc(when_txt(a.get("start")))}' + (f' &middot; {esc(tv)}' if tv else '')
@@ -779,10 +844,12 @@ def article_html(a, root, now_utc, arts):
     side = (f'<section class="pv-side-card bb-game"><p class="bb-k">{when}</p><div class="bb-game-teams">'
             f'{sp.badge(a["away"], 30, root)}<span>{esc(sp.code(a["away"]))}</span><span class="bb-at">@</span><span>{esc(sp.code(a["home"]))}</span>{sp.badge(a["home"], 30, root)}</div>'
             + (f'<a class="bb-go" href="{root}{mu.lstrip("/")}">Full matchup page &rarr;</a>' if mu else '') + '</section>'
-            f'<section class="pv-side-card"><h2 class="pv-side-h">Best Bets record</h2><p class="bbs-rec">{rec_txt(rec)} {units_html(rec["u"])}</p>'
-            f'<p class="bb-note">Every Best Bet graded at its posted price.</p><a class="bb-go" href="{root}{HUB}">All Best Bets &rarr;</a></section>'
-            + ((f'<section class="pv-side-card"><h2 class="pv-side-h">More {esc(lab)} Best Bets</h2>' + ''.join(
-                f'<a class="bb-side-link" href="{root}{page_dir(x)}">{esc(nick(sport_of(x["sport"]), x["away"]))} vs {esc(nick(sport_of(x["sport"]), x["home"]))}</a>' for x in more) + '</section>') if more else '')
+            # no record card here (Chris, Dec 14: it's on the Best Bets pages); the 3 latest stories instead
+            + ((f'<section class="pv-side-card"><h2 class="pv-side-h">Latest Best Bets</h2>' + ''.join(
+                f'<a class="bb-side-link bb-side-art" href="{root}{page_dir(x)}"><span class="bb-c-meta">{esc(sports.BY_KEY[x["sport"]]["label"])} &middot; {esc(when_txt(x.get("start")))}</span>'
+                f'<span class="bb-c-teams">{sport_of(x["sport"]).badge(x["away"], 22, root)}<span>{esc(sport_of(x["sport"]).code(x["away"]))}</span><span class="bb-c-at">@</span>'
+                f'{sport_of(x["sport"]).badge(x["home"], 22, root)}<span>{esc(sport_of(x["sport"]).code(x["home"]))}</span></span>'
+                f'<span class="bb-side-t">{esc(x.get("headline") or "")}</span></a>' for x in more) + f'<a class="bb-go" href="{root}{HUB}">All Best Bets &rarr;</a></section>') if more else '')
             + '<section class="pv-side-card pv-tab"><h2 class="pv-side-h">The Running Tab</h2><p>Free picks and the day&rsquo;s best numbers in your inbox.</p><!--signup:tab--></section>')
     ld = json.dumps({'@context': 'https://schema.org', '@type': 'NewsArticle', 'headline': (a.get('headline') or '')[:110],
                      'datePublished': a.get('published'), 'dateModified': a.get('updated') or a.get('published'),
@@ -820,19 +887,42 @@ def seo_url():
         return 'https://runtoyourbets.com/'
 
 
+PAST_FIRST = 6   # past articles shown on a Best Bets page before More (all of them stay on the page)
+
+
+def record_block(arts, now_utc, key=None):
+    """The Best Bets record (Chris, Dec 14: on the Best Bets pages, not each story): record, units, win rate and each
+    market's record; it sits at the bottom of the page, above the Updated line and the About."""
+    rec = record(arts, now_utc, key)
+    n = rec['w'] + rec['l']
+    none = not n and not rec.get('p')
+    pct = f"{round(100 * rec['w'] / n)}%" if n else '-'
+    tiles = ''.join(f'<div class="bb-tile"><span class="bb-k">{k}</span><span class="bb-tile-v">{v}</span></div>' for k, v in (
+        ('Record', '-' if none else rec_txt(rec)), ('Units', '-' if none else units_html(rec['u'])), ('Win rate', pct)))
+    rows = ''.join(f'<li><span>{esc(k)}</span><span>{v[0]}-{v[1]} {units_html(round(v[2], 2))}</span></li>' for k, v in rec['by'].items())
+    lab = (sports.BY_KEY[key]['label'] + ' ') if key else ''
+    return (f'<section class="bb-sec bb-rec"><h2 class="bb-h2">{esc(lab)}Best Bets record</h2><div class="bb-tiles">{tiles}</div>'
+            + (f'<ul class="bb-by-mk">{rows}</ul>' if rows else '')
+            + (f'<p class="bb-note">The first results post after tonight&rsquo;s finals. ' if none else '<p class="bb-note">')
+            + f'Every Best Bet is graded after the final at the line and price we posted, wins and losses alike. '
+            f'<a href="{{root}}{AUTHOR_DIR}">CD&rsquo;s page &rarr;</a></p></section>')
+
+
 def hub_html(arts, root, now_utc, key=None):
-    """The hub: Picks | Best Bets, pills, the newest article, today's, then past."""
+    """A Best Bets page: the title and a short line, Picks | Best Bets under them, sport pills, today's cards,
+    every past article (6, then More), then the record."""
     lab = sports.BY_KEY[key]['label'] if key else ''
     mine = [a for a in arts if is_live(a, now_utc) and (not key or a['sport'] == key)]
     upcoming = front_order([a for a in mine if not started(a, now_utc)])
-    past = [a for a in mine if started(a, now_utc)][:HUB_PAST]
+    past = [a for a in mine if started(a, now_utc)]
     keys = []
     for a in [x for x in arts if is_live(x, now_utc)]:
         if a['sport'] not in keys:
             keys.append(a['sport'])
     keys = [sp['key'] for sp in sports.SPORTS if sp['key'] in keys]
-    head = (picks_tabs(root, key) + f'<h1 class="pv-h1 bb-hub-h1">{esc(lab + " " if lab else "")}Best Bets Today</h1>'
-            f'<p class="pv-dek">The {STAFF} analyzed all the numbers and simplified {"today&rsquo;s " + esc(lab) + " slate" if lab else "today&rsquo;s slate"} into a quick summary: our best bets, the story behind each one and our lean. Free, and graded after every game.</p>'
+    head = (f'<h1 class="pv-h1 bb-hub-h1">{esc(lab + " " if lab else "")}Best Bets Today</h1>'
+            f'<p class="pv-dek">One article a game: our best bet, the story behind it and the numbers. Free, and graded after every game.</p>'
+            + picks_tabs(root, key)   # under the title and its line, like the Picks pages (Chris, Dec 14)
             + ('' if key else pills(keys, root)))
     if upcoming:   # the same card grid as Home (Chris, Dec 14: no big feature on top)
         today = (f'<h2 class="bb-h2">Today &middot; {len(upcoming)} Best Bet{"s" if len(upcoming) != 1 else ""}</h2>'
@@ -844,11 +934,15 @@ def hub_html(arts, root, now_utc, key=None):
                  f'<a class="gd-pill" href="{root}{(sports.picks_path(key) if key else "/picks/").lstrip("/")}">{esc(what)}Picks</a>'
                  f'<a class="gd-pill" href="{root}{(sports.section_path(key, "trends") if key else "/trends/").lstrip("/")}">{esc(what)}Trends</a>'
                  + (f'<a class="gd-pill" href="{root}{HUB}">All Best Bets</a>' if key else '') + '</div></section>')
-    rec = record(arts, now_utc, key)
-    pastb = (f'<div class="bb-h-row"><h2 class="bb-h2">{"Last " + esc(lab) + " Best Bets" if not upcoming and key else "Past Best Bets"}</h2>'
-             f'<span class="bb-rec-line">Best Bets record: {rec_txt(rec)} {units_html(rec["u"])}</span></div>'
-             f'<div class="bb-grid">{"".join(card_html(a, root, now_utc, result=True) for a in past)}</div>') if past else ''
-    return f'<div class="bb-hub">{head}{today}{pastb}</div>'
+    pastb = ''
+    if past:   # every Best Bet ever published stays (Chris, Dec 14): 6, then More
+        cards = ''.join(card_html(a, root, now_utc, result=True).replace('<a class="bb-card', '<a hidden class="bb-card', 1) if i >= PAST_FIRST
+                        else card_html(a, root, now_utc, result=True) for i, a in enumerate(past))
+        btn = (f'<button type="button" class="seg-btn bb-past-more" onclick="var h=this.previousElementSibling.querySelectorAll(\'.bb-card[hidden]\');'
+               f'for(var i=0;i<h.length&&i<{PAST_FIRST};i++)h[i].hidden=false;if(h.length<={PAST_FIRST})this.remove()">More</button>') if len(past) > PAST_FIRST else ''
+        pastb = (f'<h2 class="bb-h2">{"Last " + esc(lab) + " Best Bets" if not upcoming and key else "Past Best Bets"}</h2>'
+                 f'<div class="bb-grid">{cards}</div>{btn}')
+    return f'<div class="bb-hub">{head}{today}{pastb}{record_block(arts, now_utc, key).replace("{root}", root)}</div>'
 
 
 def author_html(arts, root, now_utc):
