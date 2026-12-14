@@ -644,6 +644,9 @@ def book_html(sport, b, root):
     if not b:
         return ''
     s = sport.sources.get(b) or {}
+    if not s.get('logo'):   # a book missing from the sport's list (ReBet on The Big Numbers, Chris Dec 13): its saved logo
+        import sport_build
+        s = dict(s, name=s.get('name') or sport_build.BOOK_NAMES.get(b) or b, **({'logo': sport_build.book_logo(b)} if sport_build.book_logo(b) else {}))
     name = s.get('name') or b
     if s.get('logo'):
         return f'<img class="sl-book" src="{root}{esc(s["logo"])}" alt="{esc(name)}" title="{esc(name)}" loading="lazy">'

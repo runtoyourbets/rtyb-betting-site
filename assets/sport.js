@@ -4628,14 +4628,13 @@
   function gtArt(slug) {
     return '<span class="gt-mask">' + teamLink(slug, badge(slug, 36)) + '<span class="gt-code">' + esc(tcode(slug)) + '</span></span>';
   }
-  // a past start's result for a line: hit / miss in the shared colors (totals warm / cool)
+  // a past start's result for a line: Hit green / Miss red / Push, the same chip as Team and Matchup Trends (Chris, Dec 13)
   function gtOutcome(g, side, k, x) {
     if (g.state !== 'final') return '';
     var v = gtRes(g, side, k, x.m);
     if (!v) return '';
-    var hit = v === x.kind, warm = x.m !== 'ml';
-    var cls = warm ? (v === GT_HIT[x.m] ? 'res-over' : 'res-under') : (hit ? 'res-win' : 'res-loss');
-    return '<span class="gt-res ' + cls + '">' + (hit ? 'Hit' : 'Missed') + '</span>';
+    var res = v === x.kind ? 'hit' : v === 'T' || v === 'P' ? 'push' : 'miss';
+    return '<span class="mt-res mt-r-' + res + '">' + RES_WORD[res] + '</span>';
   }
   function gtSection(o) {
     if (!gtOn()) return '';

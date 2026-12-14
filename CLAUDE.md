@@ -84,7 +84,7 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   (3+ straight starts), one card each, the segment pills on top; markets: the team's moneyline, the total, BTTS /
   NRFI and goals / runs allowed. The team logo and code (Chris, Dec 10: logos, not the stick or baseball), a Cards | List switch (listview kind goalies),
   instead of the logo. Today: confirmed starters only (NHL: the league's game sheet; MLB: the probables); a past
-  day: who started, each line marked Hit / Missed (shared result colors, totals warm / cool). Backtest (Dec 10,
+  day: who started, each line marked Hit / Miss / Push (the Team Trends chip: green, red, gold; Chris Dec 13). Backtest (Dec 10,
   3,620 NHL starts): no goalie trend beats the price on its own, so no home page or stand-alone Picks from it;
   Game Over after a goalie Over run (+3.6%) is the one candidate extra for a stacked pick. Matchups cards' goalie
   box: Likely / Projected (Daily Faceoff) or "Last start" until confirmed. Next: the MLB pitcher backtest.

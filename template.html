@@ -1894,7 +1894,7 @@ __THEME_HEAD__
   .gt-game { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
   .gt-line { display: grid; grid-template-columns: 56px minmax(0, 1fr); align-items: start; gap: 4px 8px; }
   .gt-line > .t-label { padding-top: 3px; }
-  .gt-line .gt-res { grid-column: 2; justify-self: start; }
+  .gt-line .mt-res { grid-column: 2; justify-self: start; }
   .gt-cards { align-items: start; }
   .gt-txt { font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); color: var(--text); display: block; }
   .gt-txt .sk-len { display: inline-block; min-width: 26px; padding: 1px 6px; margin-right: 6px; }
@@ -2415,6 +2415,10 @@ __THEME_HEAD__
     .ob-time { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); }
     .ob-team .tn-full { display: none; }
     .ob-team .tn-short { display: inline; }
+    /* your team's star sits on the logo's corner on phones, so the code always shows in full (Chris, Dec 13) */
+    .ob-team, .mc-tn { position: relative; }
+    .ob-team .pf-star, .mc-tn .pf-star { position: absolute; left: 0; top: 0; margin: 0; z-index: 1; font-size: var(--fs-label); line-height: 1; text-shadow: 0 0 2px var(--panel), 0 0 2px var(--panel); }
+    .ob-team .tn-short { flex: none; }
     .ob-tie { padding-left: 0; }
     .cal-modal { align-items: flex-end; }
     .cal-sheet { width: 100%; border-radius: 16px 16px 0 0; padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
@@ -5483,13 +5487,13 @@ __THEME_HEAD__
   /* Goalie / Pitcher Trends as rows: the logo, the starter and game, then his trend and streak on one line */
   .lv-list [data-lv-kind="goalies"] > .gt-card:not([data-pg-off]):not([hidden]) { display: flex !important; flex-direction: row; align-items: center; gap: 14px; align-self: stretch; width: 100%; }
   .lv-list [data-lv-kind="goalies"] .gt-line { grid-template-columns: 56px auto auto; justify-content: start; }
-  .lv-list [data-lv-kind="goalies"] .gt-line .gt-res { grid-column: auto; }
+  .lv-list [data-lv-kind="goalies"] .gt-line .mt-res { grid-column: auto; }
   .lv-list [data-lv-kind="goalies"] .gt-mask { flex-direction: row; }
   .lv-list [data-lv-kind="goalies"] .gt-code { display: none; }
   .lv-list [data-lv-kind="goalies"] .gt-body { grid-template-columns: minmax(150px, 220px) minmax(0, 1fr); align-items: center; gap: 4px 16px; }
   .lv-list [data-lv-kind="goalies"] .gt-who { grid-row: span 2; }
   @media (max-width: 640px) { .lv-list [data-lv-kind="goalies"] .gt-body { grid-template-columns: minmax(0, 1fr); } .lv-list [data-lv-kind="goalies"] .gt-who { grid-row: auto; }
-    .lv-list [data-lv-kind="goalies"] .gt-line { grid-template-columns: 56px minmax(0, 1fr); } .lv-list [data-lv-kind="goalies"] .gt-line .gt-res { grid-column: 2; }
+    .lv-list [data-lv-kind="goalies"] .gt-line { grid-template-columns: 56px minmax(0, 1fr); } .lv-list [data-lv-kind="goalies"] .gt-line .mt-res { grid-column: 2; }
     .lv-list [data-lv-kind="goalies"] > .gt-card:not([data-pg-off]):not([hidden]) { align-items: flex-start; } }
   .lv-list [data-lv-kind] .st-head { margin: 0; padding: 0; background: none; border: 0; }
   .lv-list [data-lv-kind] .sl-sport { margin: 0; }
