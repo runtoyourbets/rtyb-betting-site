@@ -488,6 +488,14 @@ indexing on its own; indexnow.py diffs both.
 Picks pages (Chris, Dec 8): content/seo/picks.md and {sport}__picks.md, written to
 content/seo/_picks-guide.md (files starting with "_" are specs, never pages).
 
+## AI search
+
+llms.txt (Chris, Dec 14; scripts/llms.py, written by seo.finish next to robots.txt every build): a plain-language
+map for ChatGPT, Claude and the rest (llmstxt.org format): the summary and key facts, each launched sport's hub, odds,
+segment Odds pages, trends, streaks, teams, picks and conferences, Best Bets and the 20 newest live articles, the guides,
+About and Pricing. Best Bets articles' NewsArticle data carries `about`: a SportsEvent (teams, start, venue, the bowl's
+name; best_bets.sports_event). AI crawlers don't run JavaScript: only what's in the built page counts.
+
 ## About page
 
 /about/ "Why Run To Your Bets" (Chris, Dec 8; project "About RTYB"): Chris's own story in his

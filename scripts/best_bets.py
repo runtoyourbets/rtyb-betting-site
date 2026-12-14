@@ -651,9 +651,27 @@ def article_html(a, root, now_utc, arts):
                      'author': [{'@type': 'Person', 'name': 'CD', 'url': seo_url() + AUTHOR_DIR}, {'@type': 'Organization', 'name': STAFF}],
                      'publisher': {'@type': 'Organization', 'name': 'Run To Your Bets'},
                      'image': [seo_url() + f"{IMG_DIR}/{a['id']}/1200.jpg"] if (a.get('image') or {}).get('v') else [],
-                     'mainEntityOfPage': seo_url() + page_dir(a)}, ensure_ascii=False).replace('</', '<\\/')
+                     'mainEntityOfPage': seo_url() + page_dir(a), 'about': sports_event(sp, a, g)}, ensure_ascii=False).replace('</', '<\\/')
     return (f'<div class="pv bb-art" data-bb="{esc(a["id"])}"><article class="pv-main">{body}</article><aside class="pv-side">{side}</aside></div>'
             f'<script type="application/ld+json">{ld}</script>')
+
+
+def sports_event(sp, a, g):
+    """The game as schema.org SportsEvent (AI search and Google: who, when, where)."""
+    team = lambda s: {'@type': 'SportsTeam', 'name': (sp.team(s).get('name') or nick(sp, s))}
+    ev = {'@type': 'SportsEvent', 'name': f'{nick(sp, a["away"])} vs {nick(sp, a["home"])}',
+          'sport': {'NCAAB': 'College Basketball', 'NCAAF': 'College Football'}.get(sports.BY_KEY[a['sport']]['label'], sports.BY_KEY[a['sport']]['label']), 'startDate': a.get('start'),
+          'awayTeam': team(a['away']), 'homeTeam': team(a['home'])}
+    venue = (g or {}).get('ven') or (g or {}).get('venue')
+    if isinstance(venue, dict):
+        venue = venue.get('name') or venue.get('n')
+    if isinstance(venue, list):
+        venue = ', '.join(str(v) for v in venue if v)
+    if venue:
+        ev['location'] = {'@type': 'Place', 'name': str(venue)}
+    if (g or {}).get('note'):
+        ev['description'] = str(g['note'])
+    return ev
 
 
 def seo_url():

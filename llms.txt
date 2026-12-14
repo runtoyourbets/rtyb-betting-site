@@ -1,0 +1,115 @@
+# Run To Your Bets
+
+> Run To Your Bets is a sports betting data site built around first-segment bets: the 1st period (NHL), the 1st quarter and 1st half (NBA, WNBA, NFL, college football and college basketball), the 1st inning and first five innings (MLB). It shows today's odds at every major U.S. sportsbook with the best price outlined, and trends, streaks, team records and picks for each segment, graded every night from saved lines and final scores.
+
+Key facts:
+
+- Records and units are graded at the closing line and price we saved; pushes are left out of win rates.
+- The 1st Quarter / 1st Half moneyline is measured 2-way (a tied segment is a push). The NHL also has a 3-way 1st Period line.
+- Overtime never counts in a 1st Quarter, 1st Half or 1st Period bet.
+- Free accounts get 4 picks a day per sport; Premium unlocks every pick, parlay, trend and ranking.
+- 21+ only. Run To Your Bets is information, not a sportsbook: it takes no bets.
+
+## Sports
+
+- [NBA betting](https://runtoyourbets.com/nba/): today's NBA games, The Big Numbers, line moves and the top trends
+- [NBA odds](https://runtoyourbets.com/nba/odds/): every sportsbook, every segment, the best price outlined
+- [NBA 1st Quarter odds](https://runtoyourbets.com/nba/odds/first-quarter/): today's 1st Quarter lines, how the 1st Quarter line is set and past seasons
+- [NBA 1st Half odds](https://runtoyourbets.com/nba/odds/first-half/): today's 1st Half lines, how the 1st Half line is set and past seasons
+- [NBA 2nd Half odds](https://runtoyourbets.com/nba/odds/second-half/): today's 2nd Half lines, how the 2nd Half line is set and past seasons
+- [NBA trends](https://runtoyourbets.com/nba/trends/): betting trends on today's games, graded every night
+- [NBA streaks](https://runtoyourbets.com/nba/streaks/): teams on runs of covers, Overs and Unders
+- [NBA teams](https://runtoyourbets.com/nba/teams/): every team's record against the spread, the total and the moneyline by segment
+- [NBA picks](https://runtoyourbets.com/nba/picks/): today's picks with their reasons and a public record
+- [NHL betting](https://runtoyourbets.com/nhl/): today's NHL games, The Big Numbers, line moves and the top trends
+- [NHL odds](https://runtoyourbets.com/nhl/odds/): every sportsbook, every segment, the best price outlined
+- [NHL 1st Period odds](https://runtoyourbets.com/nhl/odds/first-period/): today's 1st Period lines, how the 1st Period line is set and past seasons
+- [NHL trends](https://runtoyourbets.com/nhl/trends/): betting trends on today's games, graded every night
+- [NHL streaks](https://runtoyourbets.com/nhl/streaks/): teams on runs of covers, Overs and Unders
+- [NHL teams](https://runtoyourbets.com/nhl/teams/): every team's record against the spread, the total and the moneyline by segment
+- [NHL picks](https://runtoyourbets.com/nhl/picks/): today's picks with their reasons and a public record
+- [NFL betting](https://runtoyourbets.com/nfl/): today's NFL games, The Big Numbers, line moves and the top trends
+- [NFL odds](https://runtoyourbets.com/nfl/odds/): every sportsbook, every segment, the best price outlined
+- [NFL 1st Quarter odds](https://runtoyourbets.com/nfl/odds/first-quarter/): today's 1st Quarter lines, how the 1st Quarter line is set and past seasons
+- [NFL 1st Half odds](https://runtoyourbets.com/nfl/odds/first-half/): today's 1st Half lines, how the 1st Half line is set and past seasons
+- [NFL 2nd Half odds](https://runtoyourbets.com/nfl/odds/second-half/): today's 2nd Half lines, how the 2nd Half line is set and past seasons
+- [NFL trends](https://runtoyourbets.com/nfl/trends/): betting trends on today's games, graded every night
+- [NFL streaks](https://runtoyourbets.com/nfl/streaks/): teams on runs of covers, Overs and Unders
+- [NFL teams](https://runtoyourbets.com/nfl/teams/): every team's record against the spread, the total and the moneyline by segment
+- [NFL picks](https://runtoyourbets.com/nfl/picks/): today's picks with their reasons and a public record
+- [College Basketball betting](https://runtoyourbets.com/college-basketball/): today's College Basketball games, The Big Numbers, line moves and the top trends
+- [College Basketball odds](https://runtoyourbets.com/college-basketball/odds/): every sportsbook, every segment, the best price outlined
+- [College Basketball 1st Half odds](https://runtoyourbets.com/college-basketball/odds/first-half/): today's 1st Half lines, how the 1st Half line is set and past seasons
+- [College Basketball 2nd Half odds](https://runtoyourbets.com/college-basketball/odds/second-half/): today's 2nd Half lines, how the 2nd Half line is set and past seasons
+- [College Basketball trends](https://runtoyourbets.com/college-basketball/trends/): betting trends on today's games, graded every night
+- [College Basketball streaks](https://runtoyourbets.com/college-basketball/streaks/): teams on runs of covers, Overs and Unders
+- [College Basketball teams](https://runtoyourbets.com/college-basketball/teams/): every team's record against the spread, the total and the moneyline by segment
+- [College Basketball picks](https://runtoyourbets.com/college-basketball/picks/): today's picks with their reasons and a public record
+- [College Basketball conferences](https://runtoyourbets.com/college-basketball/conferences/): conference betting records and every conference's page
+- [College Football betting](https://runtoyourbets.com/college-football/): today's College Football games, The Big Numbers, line moves and the top trends
+- [College Football odds](https://runtoyourbets.com/college-football/odds/): every sportsbook, every segment, the best price outlined
+- [College Football 1st Quarter odds](https://runtoyourbets.com/college-football/odds/first-quarter/): today's 1st Quarter lines, how the 1st Quarter line is set and past seasons
+- [College Football 1st Half odds](https://runtoyourbets.com/college-football/odds/first-half/): today's 1st Half lines, how the 1st Half line is set and past seasons
+- [College Football 2nd Half odds](https://runtoyourbets.com/college-football/odds/second-half/): today's 2nd Half lines, how the 2nd Half line is set and past seasons
+- [College Football trends](https://runtoyourbets.com/college-football/trends/): betting trends on today's games, graded every night
+- [College Football streaks](https://runtoyourbets.com/college-football/streaks/): teams on runs of covers, Overs and Unders
+- [College Football teams](https://runtoyourbets.com/college-football/teams/): every team's record against the spread, the total and the moneyline by segment
+- [College Football picks](https://runtoyourbets.com/college-football/picks/): today's picks with their reasons and a public record
+- [College Football conferences](https://runtoyourbets.com/college-football/conferences/): conference betting records and every conference's page
+- [MLB betting](https://runtoyourbets.com/mlb/): today's MLB games, The Big Numbers, line moves and the top trends
+- [MLB odds](https://runtoyourbets.com/mlb/odds/): every sportsbook, every segment, the best price outlined
+- [MLB trends](https://runtoyourbets.com/mlb/trends/): betting trends on today's games, graded every night
+- [MLB streaks](https://runtoyourbets.com/mlb/streaks/): teams on runs of covers, Overs and Unders
+- [MLB teams](https://runtoyourbets.com/mlb/teams/): every team's record against the spread, the total and the moneyline by segment
+- [MLB picks](https://runtoyourbets.com/mlb/picks/): today's picks with their reasons and a public record
+- [College Baseball betting](https://runtoyourbets.com/college-baseball/): today's College Baseball games, The Big Numbers, line moves and the top trends
+- [College Baseball odds](https://runtoyourbets.com/college-baseball/odds/): every sportsbook, every segment, the best price outlined
+- [College Baseball trends](https://runtoyourbets.com/college-baseball/trends/): betting trends on today's games, graded every night
+- [College Baseball streaks](https://runtoyourbets.com/college-baseball/streaks/): teams on runs of covers, Overs and Unders
+- [College Baseball teams](https://runtoyourbets.com/college-baseball/teams/): every team's record against the spread, the total and the moneyline by segment
+- [College Baseball picks](https://runtoyourbets.com/college-baseball/picks/): today's picks with their reasons and a public record
+- [College Baseball conferences](https://runtoyourbets.com/college-baseball/conferences/): conference betting records and every conference's page
+- [WNBA betting](https://runtoyourbets.com/wnba/): today's WNBA games, The Big Numbers, line moves and the top trends
+- [WNBA odds](https://runtoyourbets.com/wnba/odds/): every sportsbook, every segment, the best price outlined
+- [WNBA trends](https://runtoyourbets.com/wnba/trends/): betting trends on today's games, graded every night
+- [WNBA streaks](https://runtoyourbets.com/wnba/streaks/): teams on runs of covers, Overs and Unders
+- [WNBA teams](https://runtoyourbets.com/wnba/teams/): every team's record against the spread, the total and the moneyline by segment
+- [WNBA picks](https://runtoyourbets.com/wnba/picks/): today's picks with their reasons and a public record
+
+## Best Bets
+
+- [Best Bets](https://runtoyourbets.com/best-bets/): one article per game: our bets, the story and the numbers behind them, graded at the posted price
+- [CD](https://runtoyourbets.com/best-bets/cd/): the author of Best Bets and his record
+
+## Learn
+
+- [How to use Run To Your Bets](https://runtoyourbets.com/how-to-use/): every page explained, step by step
+- [Betting guides](https://runtoyourbets.com/betting-guides/): how each bet works, with real examples
+- [First-Segment Betting](https://runtoyourbets.com/betting-guides/first-segment-betting/): Why bet the 1st period, quarter, half, inning or first five.
+- [1Q, 1H & 2H](https://runtoyourbets.com/betting-guides/quarters-halves/): What the tags mean, how the lines are set and when overtime counts.
+- [Moneyline](https://runtoyourbets.com/betting-guides/moneyline/): Picking the winner, and what the price means.
+- [Spread](https://runtoyourbets.com/betting-guides/spread/): Covering, pushes and the -110 price.
+- [Totals](https://runtoyourbets.com/betting-guides/totals/): Overs, unders and whole-number pushes.
+- [Both Teams to Score (BTTS)](https://runtoyourbets.com/betting-guides/btts/): Will both score?
+- [3-Way Moneyline](https://runtoyourbets.com/betting-guides/3-way-moneyline/): Home, away or tie, with the tie as its own bet.
+- [NRFI / YRFI](https://runtoyourbets.com/betting-guides/nrfi-yrfi/): A run in the 1st inning, or not.
+- [First Five](https://runtoyourbets.com/betting-guides/first-five/): Baseball’s first five innings, before the bullpens.
+- [Units](https://runtoyourbets.com/betting-guides/units/): How Run To Your Bets counts profit and loss.
+- [Betting glossary](https://runtoyourbets.com/betting-guides/glossary/): every term on the site, A to Z
+- [NBA betting guide](https://runtoyourbets.com/nba/betting-guide/): the NBA first-segment bets explained
+- [NHL betting guide](https://runtoyourbets.com/nhl/betting-guide/): the NHL first-segment bets explained
+- [NFL betting guide](https://runtoyourbets.com/nfl/betting-guide/): the NFL first-segment bets explained
+- [College Basketball betting guide](https://runtoyourbets.com/college-basketball/betting-guide/): the College Basketball first-segment bets explained
+- [College Football betting guide](https://runtoyourbets.com/college-football/betting-guide/): the College Football first-segment bets explained
+- [MLB betting guide](https://runtoyourbets.com/mlb/betting-guide/): the MLB first-segment bets explained
+- [College Baseball betting guide](https://runtoyourbets.com/college-baseball/betting-guide/): the College Baseball first-segment bets explained
+- [WNBA betting guide](https://runtoyourbets.com/wnba/betting-guide/): the WNBA first-segment bets explained
+
+## About
+
+- [About Run To Your Bets](https://runtoyourbets.com/about/): why it was built and how the data works
+- [Pricing](https://runtoyourbets.com/pricing/): Free and Premium
+
+## Optional
+
+- [Sitemap](https://runtoyourbets.com/sitemap.xml): every page, including each team and matchup page

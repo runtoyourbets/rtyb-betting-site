@@ -452,6 +452,8 @@ def finish():
     write_sitemaps(base, urls)
     with open(os.path.join(ROOT, 'robots.txt'), 'w', encoding='utf-8') as f:
         f.write(f'User-agent: *\nAllow: /\n\nSitemap: {base}sitemap.xml\n')
+    import llms   # llms.txt: the site map for AI search tools (Chris, Dec 14)
+    llms.write(base)
     finish_404(base, snippet)
     COUNTS.update(text.counts)
     return len(urls)
