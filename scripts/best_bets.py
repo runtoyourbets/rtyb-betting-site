@@ -813,7 +813,39 @@ def market_rows(sp, og):
             row['total'] = {'over': [t['line'], t.get('over')], 'under': [t['line'], t.get('under')]}
         if row:
             out[k] = row
+    if not {'ats', 'ml', 'total'} & set(out.get('game') or {}):
+        row = full_game_row(og)
+        if row:
+            out['game'] = row
     return out
+
+
+def full_game_row(og):
+    """The full game's bet builder row from every book (Chris, Dec 14: the Game market was missing for bowls):
+    the line most books post, then the best price at that line."""
+    from collections import Counter
+    bk = ((og.get('full') or {}).get('books') or {}).get('game') or {}
+    row = {}
+
+    def pick(cands):   # [(line, price)] -> the common line's best price
+        cands = [(l, p) for l, p in cands if isinstance(p, (int, float))]
+        if not cands:
+            return None
+        common = Counter(l for l, _ in cands).most_common(1)[0][0]
+        return [common, max(p for l, p in cands if l == common)]
+    for side in ('away', 'home'):
+        x = pick([((b.get(side) or {}).get('line'), (b.get(side) or {}).get('price')) for b in (bk.get('ats') or {}).values()])
+        if x and x[0] is not None:
+            row.setdefault('ats', {})[side] = x
+        prices = [(b.get(side) or {}).get('price') for b in (bk.get('ml') or {}).values()]
+        prices = [p for p in prices if isinstance(p, (int, float))]
+        if prices:
+            row.setdefault('ml', {})[side] = [None, max(prices)]
+    for side in ('over', 'under'):
+        x = pick([(b.get('line'), (b.get(side) or {}).get('price')) for b in (bk.get('total') or {}).values()])
+        if x and x[0] is not None:
+            row.setdefault('total', {})[side] = x
+    return row
 
 
 def candidates(now_utc, days=None):
@@ -854,7 +886,7 @@ def candidates(now_utc, days=None):
                     if isinstance(x, dict) and x.get('d') and x.get('kind'):
                         big = max(big, (x.get('pts') or 0) * 2 if x['kind'] == 'line' else (x.get('pct') or 0) / 2)
             note = g.get('note') or ''
-            bowl = sp.key == 'ncaaf' and bool(re.search(r'bowl|playoff|championship', note, re.I))
+            bowl = sp.key == 'ncaaf' and bool(re.search(r'bowl|playoff|championship|classic', note, re.I))
             why = []
             if tr_items:
                 why.append(f"{len(tr_items)} trend{'s' if len(tr_items) != 1 else ''}")
