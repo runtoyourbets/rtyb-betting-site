@@ -7,16 +7,25 @@
  "home": "north-texas-mean-green",
  "start": "2026-12-16T02:00Z",
  "status": "draft",
- "headline": "Buffalo vs North Texas Best Bets, Picks & Predictions: 1st Quarter & 1st Half (Dec 15)",
- "dek": "Buffalo meets North Texas in the Frisco Football Classic, and Buffalo is 2-11 against the 1st quarter spread with North Texas laying 2.5 early.",
+ "headline": "Frisco Football Classic Best Bets: Buffalo vs North Texas Picks & Predictions (Dec 15)",
+ "dek": "Buffalo can't start but it can finish: the Bulls covered the 2nd Half spread 11 of 13 and the full game 5 straight heading into Tuesday's Frisco Football Classic.",
  "summary": [
-  "Buffalo and North Texas meet in the Frisco Football Classic, Tuesday at 9:00 PM ET on ESPN.",
-  "Buffalo won just 1 of 10 decided 1st quarters this season and covered the 1Q spread only 2-11.",
-  "North Texas has started fast, while Buffalo's 1st halves have run hotter on the scoreboard than North Texas's."
+  "Buffalo vs North Texas, Tuesday at 9:00 PM ET on ESPN in the Frisco Football Classic.",
+  "Buffalo is the slowest starter on the board (2-11 against the 1st Quarter spread) and the best finisher (11-2 against the 2nd Half spread, 5 straight full-game covers).",
+  "North Texas's QB spot is a question, with Tayven Jackson coming back from a broken collarbone."
  ],
- "take": "This is a tale of two starts. North Texas won the 1st quarter in 8 of 12 decided games this season. Buffalo won the 1st quarter once in 10 tries. That gap is the story of this Frisco Football Classic.\n\nThe books see it too. North Texas is -2.5 in the 1st quarter and -6.5 in the 1st half. The 1Q moneyline opened North Texas -235 and sits at -215, with Buffalo moving from +205 to +200. So a little money found Buffalo early. The full game went the other way, with the spread moving from North Texas -11.5 to -12.\n\nBuffalo does get better as the game settles in. The 1st half split is 5-5 on wins after that rough 1-9 in 1st quarters. Its 1st half covers are still only 3-10, though. North Texas sits at 6-4 in 1st half wins.\n\nThe script on totals is split. Buffalo's 1st halves went Over 8-5. North Texas's went Under 8-5. The full-game total dropped from 58.5 to 57.5. That tells us the market expects a little less scoring than it did at open.",
+ "take": "Buffalo is the slowest starter you'll find. The Bulls won 1 of 10 decided 1st Quarters and covered the 1st Quarter spread just 2 of 13 times. So why am I on them? Because nobody finishes better. Buffalo covered the 2nd Half spread 11 of 13 and has covered the full game five straight.\n\nNorth Texas has the talent and the crowd, a half hour from campus, but the quarterback spot is a question. Tayven Jackson is coming off a broken collarbone, and if he can't go, it's a converted wide receiver under center. Laying double digits with that much uncertainty is a lot.\n\nDon't touch Buffalo early. Let North Texas have the 1st Quarter if it wants it. The play is the full game: Buffalo is a gritty team that grinds out drives and keeps it close. The total has already dropped a point too, and that fits a game that stays tight.",
  "angle": "### How the 1st quarter plays\n\nBuffalo covered the 1st quarter spread in 2 of 13 games, a 15% rate. It lost the 1st quarter 9-1 in decided games. North Texas covered the 1Q spread 7-6 and won the opening quarter 67% of the time (8-4). The 1Q line holds at North Texas -2.5, with Buffalo +2.5 at -105 at Hard Rock Bet.\n\nThe 1Q total is 13.5 and has not moved. Buffalo went Over it 7-6. North Texas went Over 6-7. That is close to a coin flip on both sides, with the Over priced at -116 and the Under at -106.\n\n### How the 1st half plays\n\nBuffalo failed to cover the 1st half spread 10 times in 13 games. North Texas covered 6-7 at a 46% rate. The 1H spread is steady at North Texas -6.5. The Buffalo 1H moneyline moved from +260 to +245, while North Texas stayed at -300.\n\nThe 1H total is 29.5, unchanged from open. Buffalo's 62% Over rate (8-5) runs right into North Texas's 62% Under rate (8-5). The Line Check on the full game total, 58.5 down to 57.5, nudges toward the lower side of that fight.",
- "bets": [],
+ "bets": [
+  {
+   "seg": "1q",
+   "mk": "ats",
+   "side": "away",
+   "line": 2.5,
+   "price": -105,
+   "u": 1
+  }
+ ],
  "bf_off": [],
  "image": null,
  "go_live": null,
@@ -24,7 +33,7 @@
  "pin": false,
  "team_pages": true,
  "published": null,
- "updated": "2026-12-14T01:10:33Z",
+ "updated": "2026-12-14T20:33:30Z",
  "drafted": {
   "model": "claude-opus-5-5",
   "at": "2026-12-14T01:10:33Z"
