@@ -60,7 +60,9 @@ jobs:
         run: python3 scripts/fetch_sport_games.py daily || echo "other sports fetch failed; keeping saved games"
 
       - name: Starting pitchers (MLB, once a day) and tonight's confirmed NHL goalies
-        run: python3 scripts/fetch_starters.py || echo "starters fetch failed; keeping saved starters"
+        run: |
+          python3 scripts/fetch_starters.py || echo "starters fetch failed; keeping saved starters"
+          python3 scripts/fetch_goalies_dfo.py || echo "Daily Faceoff goalies failed; keeping the last ones"
 
       - name: College AP polls by week (for the rank at game time)
         run: |

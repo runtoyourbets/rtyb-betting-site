@@ -87,12 +87,19 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   day: who started, each line marked Hit / Missed (shared result colors, totals warm / cool). Backtest (Dec 10,
   3,620 NHL starts): no goalie trend beats the price on its own, so no home page or stand-alone Picks from it;
   Game Over after a goalie Over run (+3.6%) is the one candidate extra for a stacked pick. Matchups cards' goalie
-  box: "Last start" (not "Expected") until the league confirms. Next: the MLB pitcher backtest.
+  box: Likely / Projected (Daily Faceoff) or "Last start" until confirmed. Next: the MLB pitcher backtest.
   Goalies tab in admin (Chris, Dec 11): the league's box score lists starters only at puck drop, hours after
   RotoWire / Daily Faceoff confirm them, so Chris picks each team's starter from a dropdown (data_feed/goalie_slate.json:
   tonight's and tomorrow's games, the roster goalies from fetch_starters.nhl_rosters, once a day, plus this season's
   starters); worker /goalies/save writes data_admin/goalies.json; nhl_sport.expected_goalies shows a pick as
   "confirmed" until the league's own replaces it (tests/test_goalie_picks.py).
+  Daily Faceoff (Chris, Dec 13; scripts/fetch_goalies_dfo.py, every refresh after fetch_starters): today's and
+  tomorrow's starters from dailyfaceoff.com/starting-goalies/{date} (__NEXT_DATA__), data_feed/starters/dfo_goalies.json,
+  their codes mapped to ours (ANA ANH, TBL TB, SJS SJ, LAK LA, NJD NJ), status confirmed / likely / projected. The
+  order in expected_goalies: the league's box score, the admin's pick, Daily Faceoff (matched to the goalie's id by
+  first initial and last name), then the team's last starter ("expected"). Matchups cards' goalie box reads
+  Confirmed, Likely, Projected or Last start (sport.js startersBox). Goalie Trends show Daily Faceoff's Confirmed
+  starters before puck drop.
   RTYB Edge, NHL (Chris, Dec 11; admin only): our own xG on the NHL play-by-play (scripts/nhl_pbp.py, a morning
   GitHub job; scripts/nhl_xg.py, AUC 0.755 on a season it never saw); scripts/nhl_edge.py backtests the pregame
   model against every saved line; scripts/nhl_edge_today.py (every build) writes tonight's spots from the three

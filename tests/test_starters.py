@@ -45,7 +45,7 @@ class NhlStatusTest(unittest.TestCase):
 
     def test_expected_is_the_last_starter(self):
         gs = self.games()
-        nhl_sport.expected_goalies(gs)
+        nhl_sport.expected_goalies(gs, picks={}, dfo={})
         self.assertEqual(gs[1]['ag'], {'id': 37, 'name': 'C. Hellebuyck', 'last': 'Hellebuyck', 'status': 'expected'})
         self.assertEqual(gs[1]['hg']['status'], 'expected')
         self.assertNotIn('status', gs[0]['ag'])   # a final's starter has no status
@@ -62,7 +62,7 @@ class NhlStatusTest(unittest.TestCase):
         g = data['games']['2026-11-23'][0]
         self.assertEqual(g['awayGoalie'], {'id': 33, 'name': 'E. Comrie', 'status': 'confirmed'})
         out = nhl_sport.game(g, '2026-11-23')
-        nhl_sport.expected_goalies(self.games()[:1] + [out])
+        nhl_sport.expected_goalies(self.games()[:1] + [out], picks={}, dfo={})
         self.assertEqual((out['ag']['last'], out['ag']['status'], out['hg']['status']), ('Comrie', 'confirmed', 'confirmed'))
 
 

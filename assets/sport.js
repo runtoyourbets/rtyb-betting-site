@@ -335,8 +335,8 @@
     return '<p class="tp-sps"><span class="t-label">' + label + '</span> ' + parts.join(' vs ') + '</p>';
   }
   // Matchups cards: the starters as a box, one line per team (logo, code,
-  // name). Before the game, NHL "GOALIES · EXPECTED" until both are confirmed
-  // (one confirmed: only the other is tagged "expected"); MLB "PITCHERS ·
+  // name). Before the game, NHL "GOALIES · LIKELY / PROJECTED / LAST START" until both are confirmed
+  // (Daily Faceoff's word, else his team's last starter; one confirmed: only the other is tagged); MLB "PITCHERS ·
   // PROBABLE". Played or live: who started, no tags.
   function startersBox(g) {
     var ps = ['away', 'home'].map(function(side) { return { side: side, p: starterOf(g, side) }; });
@@ -344,9 +344,14 @@
     var nhl = D.sport === 'nhl', pre = g.state === 'pre';
     function unsure(p) { return !p || (nhl ? p.status !== 'confirmed' : true); }
     var allUnsure = pre && ps.every(function(x) { return unsure(x.p); });
-    var head = (nhl ? 'Goalies' : 'Pitchers') + (allUnsure ? ' &middot; ' + (nhl ? 'Last start' : 'Probable') : '');   // NHL: not confirmed = his team's last starter (Chris, Dec 10)
+    // NHL words (Chris, Dec 13): Daily Faceoff's "likely" / "projected", else the team's last starter
+    function word(p) { var st = p && p.status; return st === 'likely' ? 'likely' : st === 'projected' ? 'projected' : 'last start'; }
+    var words = ps.filter(function(x) { return unsure(x.p); }).map(function(x) { return word(x.p); });
+    var same = words.length && words.every(function(w) { return w === words[0]; });
+    var headWord = !nhl ? 'Probable' : (same ? words[0].charAt(0).toUpperCase() + words[0].slice(1) : '');
+    var head = (nhl ? 'Goalies' : 'Pitchers') + (allUnsure && headWord ? ' &middot; ' + headWord : '');
     var rows = ps.map(function(x) {
-      var tag = pre && !allUnsure && nhl && unsure(x.p) ? '<span class="sp-tag">last start</span>' : '';
+      var tag = pre && nhl && unsure(x.p) && !(allUnsure && same) ? '<span class="sp-tag">' + word(x.p) + '</span>' : '';
       return '<div class="sp-row">' + badge(g[x.side], 18) + '<span class="sp-code">' + esc(tcode(g[x.side])) + '</span>' +
         '<span class="sp-name">' + (x.p ? esc(starterLast(x.p)) : 'TBD') + '</span>' + tag + '</div>';
     }).join('');

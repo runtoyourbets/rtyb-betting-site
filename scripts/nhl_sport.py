@@ -89,11 +89,64 @@ def admin_goalies():
         return {}
 
 
-def expected_goalies(games, picks=None):
-    """Games still to finish (date order) get each team's last starter as
-    "expected", unless the box score already confirmed one; a starter picked
-    in admin is "confirmed" until the box score's own replaces it."""
+DFO_GOALIES = os.path.join(ROOT, 'data_feed', 'starters', 'dfo_goalies.json')
+ROSTER = os.path.join(ROOT, 'data_feed', 'starters', 'nhl_goalies.json')
+DFO_CODES = {'ANA': 'ANH', 'TBL': 'TB', 'SJS': 'SJ', 'LAK': 'LA', 'NJD': 'NJ'}   # the league's / Daily Faceoff's -> ours
+
+
+def dfo_goalies():
+    """Daily Faceoff's starters (scripts/fetch_goalies_dfo.py): {(ET date, away, home): row}."""
+    try:
+        with open(DFO_GOALIES, encoding='utf-8') as f:
+            days = (json.load(f) or {}).get('days') or {}
+    except (OSError, ValueError):
+        return {}
+    return {(d, g.get('away'), g.get('home')): g for d, rows in days.items() for g in rows or []}
+
+
+def _name_key(name):
+    """'Ville Husso' / 'V. Husso' -> ('v', 'husso')."""
+    import unicodedata
+    n = unicodedata.normalize('NFKD', name or '').encode('ascii', 'ignore').decode().lower().replace('.', ' ').split()
+    return (n[0][:1], n[-1]) if n else ('', '')
+
+
+def _goalie_ids(games):
+    """{team: {(initial, last): {id, name}}} from the roster file and this season's starters."""
+    out = {}
+    try:
+        with open(ROSTER, encoding='utf-8') as f:
+            teams = (json.load(f) or {}).get('teams') or {}
+    except (OSError, ValueError):
+        teams = {}
+    for t, xs in teams.items():
+        for x in xs or []:
+            if x.get('id'):
+                out.setdefault(DFO_CODES.get(t, t), {})[_name_key(x.get('name'))] = {'id': x['id'], 'name': x.get('name')}
+    for g in games:
+        for side, k in (('away', 'ag'), ('home', 'hg')):
+            x = g.get(k) or {}
+            if x.get('id'):
+                out.setdefault(g[side], {}).setdefault(_name_key(x.get('name')), {'id': x['id'], 'name': x.get('name')})
+    return out
+
+
+def _et_day(iso):
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    try:
+        return datetime.fromisoformat(str(iso).replace('Z', '+00:00')).astimezone(ZoneInfo('America/New_York')).date().isoformat()
+    except (TypeError, ValueError):
+        return None
+
+
+def expected_goalies(games, picks=None, dfo=None):
+    """Games still to finish (date order) get each side's starter, best source first (Chris, Dec 13):
+    the league's box score ("confirmed"), the admin's Goalies tab ("confirmed"), Daily Faceoff
+    ("confirmed", "likely" or "projected"), else the team's last starter ("expected")."""
     picks = admin_goalies() if picks is None else picks
+    dfo = dfo_goalies() if dfo is None else dfo
+    ids = _goalie_ids(games) if dfo else {}
     last = {}
     for g in sorted(games, key=lambda g: g.get('start') or ''):
         if g.get('state') == 'final':
@@ -102,11 +155,20 @@ def expected_goalies(games, picks=None):
                     last[g[side]] = {x: g[k][x] for x in ('id', 'name', 'last')}
         else:
             pick = picks.get(str(g.get('id'))) or {}
+            row = dfo.get((_et_day(g.get('start')), g.get('away'), g.get('home'))) or {}
             for side, k in (('away', 'ag'), ('home', 'hg')):
                 if (g.get(k) or {}).get('status') == 'confirmed':
                     continue
                 if (pick.get(side) or {}).get('id'):
                     g[k] = goalie(pick[side], 'confirmed')
+                    continue
+                d = row.get(k) or {}
+                if d.get('name'):
+                    hit = (ids.get(g[side]) or {}).get(_name_key(d['name']))
+                    first, _, rest = d['name'].partition(' ')
+                    short = f"{first[:1]}. {rest}" if rest else first
+                    g[k] = goalie({'id': (hit or {}).get('id') or 'dfo-' + _name_key(d['name'])[1], 'name': (hit or {}).get('name') or short},
+                                  d.get('status') or 'projected')
                     continue
                 g[k] = dict(last[g[side]], status='expected') if g[side] in last else None
 
