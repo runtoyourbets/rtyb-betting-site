@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-14T15:51Z",
+ "fetched": "2026-12-14T16:13Z",
  "days": {
   "2026-12-14": [
    {
@@ -47,10 +47,10 @@
      "src": null
     },
     "hg": {
-     "name": "Jacob Fowler",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "name": "Jakub Dobes",
+     "status": "confirmed",
+     "news": "Dobes will start vs. Edmonton on Monday.",
+     "src": "Renaud Lavoie"
     }
    },
    {
