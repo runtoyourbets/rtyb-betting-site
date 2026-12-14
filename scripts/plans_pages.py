@@ -405,6 +405,14 @@ def plans_js():
   // signed in: a new free member goes where they were headed (the plans if nowhere); landing on
   // Register while already signed in sends a free member to the plans, Premium home
   function signedIn(s, justNow) {
+    // a new account made with Google (Chris, Dec 14): sign_up once, when it lands back here within 15 minutes of being made
+    try {
+      var us = s && s.user, prov = us && us.app_metadata && us.app_metadata.provider;
+      if (prov && prov !== 'email' && us.created_at && Date.now() - new Date(us.created_at).getTime() < 9e5 && !localStorage.getItem('rtyb-su-' + us.id)) {
+        localStorage.setItem('rtyb-su-' + us.id, '1');
+        track('sign_up', { method: prov });
+      }
+    } catch (e) {}
     return sync(s).then(function(plan) {
       if (kind === 'login') go(n);
       else if (justNow) go(n || (plan === 'premium' ? ROOT : ROOT + 'pricing/'));

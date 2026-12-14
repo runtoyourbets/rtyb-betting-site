@@ -191,6 +191,12 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   Leaders on the conferences index, Day of Week Teams, Combos Teams. Team pages stay fully open. A display lock:
   the numbers are in the free data.json. Day of Week All Games: the first segment open, the same bar (sport.js
   pmBar) above the blurred segments (Chris: "blurred but doesn't say why"). Next maybe: the league Splits board.
+- Google Analytics (content/analytics.html, Chris Dec 14: "double-triple counting me and Matt"): a browser that opened
+  admin, used ?rtyb_internal=1, or is signed in as Chris's or Matt's account (INTERNAL: hashed emails, never the address)
+  sends GA nothing (no config, gtag a no-op), remembered per browser; ?rtyb_internal=0 clears it. Referrers stripe.com and
+  accounts.google.com are ignored. Events: sign_up (email, and Google once within 15 minutes of the account being made:
+  plans_pages signedIn), begin_checkout, purchase, newsletter_signup, premium_bar_click (toplock_client: page, board,
+  state), best_bets_*.
 - Guests (Chris, Dec 9; config/access.json): Matchups and Odds open today and the last 2 days (football:
   this week and last); an older day shows a "See past matchups / odds free" card under the date bar
   (sport.js guestPastLocked / lockPast). The 2nd Half is free-account everywhere but Odds (actions
