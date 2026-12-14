@@ -88,6 +88,7 @@ No. First half bets settle at halftime.
 
 ## Where to go next
 
+- [College Football first quarter odds](/college-football/odds/first-quarter/) · [College Football first half odds](/college-football/odds/first-half/) · [College Football second half odds](/college-football/odds/second-half/), how each line is set
 - [This week's college football first quarter and first half odds](/college-football/odds/)
 - [College Football trends](/college-football/trends/), graded every week
 - [College Football Teams](/college-football/teams/): every FBS team's record

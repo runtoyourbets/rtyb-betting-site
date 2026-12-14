@@ -5,10 +5,6 @@ description: "College football first half lines and odds at every sportsbook, ho
 description_offseason: "College football first half lines and odds: how the 1st half total and spread are set, with two seasons of history. Bowls and next season start soon."
 intro: "Every college football first half spread, total and moneyline this week, the best price outlined in green. Under the board: how the books set the 1st half line, the best 1st half spots and the history."
 ---
-## College football first half lines, explained
-
-The college football first half total is about half the game total, a touch more. The 1st half spread is about 60% of the game spread, because favorites usually do their damage before the starters sit.
-
 ## FAQ
 
 ### How is the college football first half total set?

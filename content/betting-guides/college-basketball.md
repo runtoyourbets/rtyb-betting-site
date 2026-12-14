@@ -70,6 +70,7 @@ No. First half bets settle at halftime.
 
 ## Where to go next
 
+- [College Basketball first half odds](/college-basketball/odds/first-half/) · [College Basketball second half odds](/college-basketball/odds/second-half/), how each line is set
 - [Today's college basketball first half odds](/college-basketball/odds/)
 - [College Basketball trends](/college-basketball/trends/), graded every night
 - [College Basketball Teams](/college-basketball/teams/): every Division I team's first half record

@@ -107,6 +107,16 @@ def is_live(doc=None):
     return bool((doc if doc is not None else config()).get('howto_live'))
 
 
+def seg_links(root):
+    """The Odds card: each sport's quarter, half and period pages (scripts/seg_pages.py, Chris Dec 14)."""
+    import seg_pages
+    out = []
+    for sp in sports.LAUNCHED:
+        for k in seg_pages.pages(sp):
+            out.append(f'<a href="{root}{seg_pages.rel(sp, k)}/">{esc(seg_pages.lab(sp))} {seg_pages.NAME[k]}</a>')
+    return (f'<p class="ht-seg"><b>Every quarter, half and period has its own odds page:</b> ' + ' &middot; '.join(out) + '</p>') if out else ''
+
+
 def card(key, live, root, sp0):
     steps = ''.join(f'<li><span class="ht-n" aria-hidden="true">{i + 1}</span><span><b>{filled(s["title"])}.</b> '
                     f'<span class="ht-sx">{filled(s["text"])}</span></span></li>' for i, s in enumerate(live['steps']))
@@ -117,7 +127,7 @@ def card(key, live, root, sp0):
     href = f'{root}{PATHS[key]}' if key in INDEX else f'{root}{sp0}/{PATHS[key]}'
     only = ' data-only="college"' if key == 'conferences' else ''
     return (f'<div class="ht-card" data-key="{key}"{only}><div class="ht-card-h"><span class="ht-ic">{svg(key, 24)}</span>'
-            f'<h3>{esc(NAMES[key])}</h3></div><ol class="ht-steps">{steps}</ol>'
+            f'<h3>{esc(NAMES[key])}</h3></div><ol class="ht-steps">{steps}</ol>{seg_links(root) if key == "odds" else ""}'
             f'<a class="ht-open" data-path="{PATHS[key]}"{" data-ix" if key in INDEX else ""}{f' data-keep="{href}"' if key == 'conferences' else ""} href="{href}">Open {esc(NAMES[key])} &rarr;</a></div>')
 
 

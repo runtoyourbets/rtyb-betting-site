@@ -174,39 +174,6 @@ def half5(v):
     return f'{round(v * 2) / 2:g}'
 
 
-# ------------------------------------------------------------------ the blocks
-def card(title, body, cls=''):
-    return (f'<section class="st-card sg-card{(" " + cls) if cls else ""}"><div class="st-head"><h4>{esc(title)}</h4></div>'
-            f'{body}</section>')
-
-
-def how_set(sp, k, R):
-    """How the books set the segment's line from the game's, and what really happens."""
-    seg = NAME[k]
-    T = [r for r in R if r['t'] and r['gt']]
-    if len(T) < 30:
-        return ''
-    if k == '2h':
-        return halftime(sp, R)
-    if k == '1p':
-        return period(sp, R)
-    tr = mean([r['t'] / r['gt'] for r in T])
-    a, b = fit([[r['gt'] for r in T]], [r['t'] for r in T])
-    avg_gt = mean([r['gt'] for r in T])
-    base = int(round(avg_gt / 10.0) * 10)
-    tbl = ''.join(f'<tr><td>{g}</td><td>{half5(a + b * g)}</td></tr>' for g in (base - 20, base - 10, base, base + 10))
-    S = [r for r in R if r['s'] is not None and r['gs'] is not None and abs(r['gs']) >= 3]
-    sr = mean([r['s'] / r['gs'] for r in S]) if len(S) >= 30 else None
-    share = sum(r['pts'] for r in T) / sum(r['gpts'] for r in T)
-    ow, ol = wl([r['pts'] - r['t'] for r in T])
-    body = (f'<p class="sg-lead">{seg} total &asymp; <b>{round(100 * tr)}% of the game total</b>. Start there, then adjust.</p>'
-            f'<table class="sg-tbl"><thead><tr><th scope="col">Game total</th><th scope="col">{seg} total the books post</th></tr></thead>'
-            f'<tbody>{tbl}</tbody></table>'
-            + (f'<p>Spread &asymp; <b>{round(100 * sr)}% of the game spread</b>: a 10-point favorite is about -{half5(10 * sr)}.</p>' if sr else '')
-            + f'<p><b>This season:</b> the {seg} scores {round(100 * share, 1):g}% of the points; the Over is {rate(ow, ol)}.</p>'
-            f'<p class="sg-note">{len(T)} games this season.</p>')
-    return card(f'How the {seg} line is set', body)
-
 
 def novig(o, u):
     """The no-vig chance of the Over from its two prices."""
@@ -224,143 +191,85 @@ def american(pr):
     return f'{-round(100 * pr / (1 - pr))}' if pr >= 0.5 else f'+{round(100 * (1 - pr) / pr)}'
 
 
-def period(sp, R):
-    """NHL's 1st Period: the total is almost always 1.5 goals, so the lesson is its price and the game total."""
-    T = [r for r in R if r['t'] == 1.5 and r['gt'] and novig(r['op'], r['up']) is not None]
-    if len(T) < 30:
-        return ''
-    by = {}
-    for r in T:
-        by.setdefault(r['gt'], []).append(r)
-    rows_ = ''
-    for gt in sorted(by):
-        xs = by[gt]
-        if len(xs) < 15:
-            continue
-        pr = mean(novig(r['op'], r['up']) for r in xs)
-        w, l = wl([r['pts'] - 1.5 for r in xs])
-        rows_ += f'<tr><td>{gt:g}</td><td>{american(pr)} ({round(100 * pr)}%)</td><td>{rate(w, l)}</td></tr>'
-    ow, ol = wl([r['pts'] - 1.5 for r in T])
-    ties = sum(1 for r in T if r['sc'][0] == r['sc'][1])
-    pr_all = mean(novig(r['op'], r['up']) for r in T)
-    body = (f'<p class="sg-lead">The 1st Period total is <b>1.5 goals almost every night</b>. What moves is the price: '
-            f'the higher the game total, the more the Over 1.5 costs.</p>'
-            f'<table class="sg-tbl"><thead><tr><th scope="col">Game total</th><th scope="col">1P Over 1.5, no-vig price</th>'
-            f'<th scope="col">Over 1.5 hit</th></tr></thead><tbody>{rows_}</tbody></table>'
-            f'<p><b>This season:</b> the books price the Over 1.5 at {round(100 * pr_all)}% on average; it has hit {rate(ow, ol)}. '
-            f'{round(100 * ties / len(T))}% of 1st Periods end tied, which is why the 2-way moneyline pushes so often.</p>'
-            f'<p class="sg-note">{len(T)} games this season.</p>')
-    return card('How the 1st Period line is set', body)
+# ------------------------------------------------------------------ the blocks
+# Chris, Dec 14 (afternoon; design canvas "NBA 1st Quarter page"): one flow under The Big Numbers and Top Moves.
+#   1. {Sport} {seg} right now: a tile each (logo, one big number, a color per kind: green cover, warm Over,
+#      purple Under / trends, gold line move), then Tonight's read (2-4 sentences written from the same data).
+#   2. One teal RTYB 101 card, "How {sport} {seg} lines work", numbered steps: how the line is set, the spread,
+#      reading the odds (what the page's How to read said, so that block hides on these pages), what really
+#      happens, three seasons. Then How I bet it (Chris's answers, content/seg_tips.json) and Keep learning
+#      (the guides, the glossary, the RTYB 101 page). The FAQ stays in the page's About (content/seo/).
+TIPS = os.path.join(ROOT, 'content', 'seg_tips.json')
+BB = '__ROOT__/'
 
 
-def halftime(sp, R):
-    """The 2nd Half page: the halftime rules of thumb from this season's halftime lines."""
-    T = [r for r in R if r['t'] and r['gt'] and r['h1'] is not None]
-    S = [r for r in R if r['s'] is not None and r['gs'] is not None and r['m1'] is not None]
-    if len(T) < 30:
-        return ''
-    c = fit([[r['gt'] / 2 for r in T], [r['h1'] - r['gt'] / 2 for r in T]], [r['t'] for r in T])
-    avg_gt = mean([r['gt'] for r in T])
-    G = int(round(avg_gt / (10.0 if avg_gt > 100 else 1.0)) * (10 if avg_gt > 100 else 1))
-    d1 = max(3, int(round(G * 0.1)))
-    ex = [(G, G // 2 + d1), (G, G // 2 - d1), (G, G // 2)]
-    ex_t = ''.join(f'<tr><td>{g}</td><td>{p}</td><td>{g - p}</td><td>{half5(c[0] + c[1] * g / 2 + c[2] * (p - g / 2))}</td></tr>' for g, p in ex)
-    ow, ol = wl([r['pts'] - r['t'] for r in T])
-    body = (f'<p class="sg-lead">It&rsquo;s not the game total minus the 1st Half. <b>Books start at about half the game total</b>, '
-            f'and the halftime score barely moves it.</p>'
-            f'<table class="sg-tbl"><thead><tr><th scope="col">Game total</th><th scope="col">1st Half points</th>'
-            f'<th scope="col">What&rsquo;s left</th><th scope="col">2nd Half total the books post</th></tr></thead><tbody>{ex_t}</tbody></table>')
-    if len(S) >= 30:
-        d = fit([[r['gs'] for r in S], [r['m1'] for r in S]], [r['s'] for r in S])
-        share, part = d[1], d[2]
-        fav = -10
-        cases = [(0, 'tied at the half'), (-10, 'down 10 at the half'), (10, 'up 10 at the half')]
-        rows_ = ''.join(f'<tr><td>Home -10, {w}</td><td>Home {half5(d[0] + share * fav + part * mm)}</td></tr>' for mm, w in cases)
-        frac = {2: 'half', 3: 'a third', 4: 'a quarter', 5: 'a fifth', 6: 'a sixth', 7: 'a seventh', 8: 'an eighth'}.get(int(round(1 / part)) if part > 0.05 else 0, f'{round(100 * part)}%')
-        tr = [r for r in S if r['gs'] <= -6 and r['m1'] < 0]
-        cw, cl = wl([r['m'] + r['s'] for r in tr])
-        if part >= 0.08:
-            body += (f'<p><b>Spread:</b> &asymp; <b>{round(100 * share)}% of the game spread</b>, plus about {frac} of the halftime '
-                     f'margin to the team that&rsquo;s behind.</p>')
-        else:
-            body += f'<p><b>Spread:</b> &asymp; <b>{round(100 * share)}% of the game spread</b>, and the halftime score barely moves it.</p>'
-        body += (f'<table class="sg-tbl"><thead><tr><th scope="col">Pregame line and halftime score</th><th scope="col">2nd Half line</th></tr></thead>'
-                 f'<tbody>{rows_}</tbody></table>'
-                 + (f'<p>Home favorites of 6+ trailing at the half: {rate(cw, cl)} 2nd Half covers.</p>' if cw + cl >= 10 else ''))
-    body += (f'<p><b>This season:</b> the 2nd Half Over is {rate(ow, ol)}.</p>'
-             f'<p class="sg-note">{len(T)} games this season. Rules of thumb, not picks.</p>')
-    return card('How the 2nd Half line is set', body)
-
-
-def history(sp, k, S):
-    """This season and the 2 before: Over, favorites, home teams, the average line."""
-    seg = NAME[k]
-    if k == '1p':
-        return period_history(sp, S)
-    lines = [(lab, season_line(rows(gs, k))) for lab, gs in S]
-    lines = [(lab, x) for lab, x in lines if x['n'] >= 20]
-    if not lines:
-        return ''
-    tr = ''.join(f'<tr><th scope="row">{esc(lab)}</th><td data-l="Games">{x["n"]}</td><td data-l="Avg total">{half5(x["avg"]) if x["avg"] else "-"}</td>'
-                 f'<td data-l="Over">{rate(*x["over"])}</td><td data-l="Favorites">{rate(*x["fav"])}</td><td data-l="Home">{rate(*x["home"])}</td></tr>' for lab, x in lines)
-    return card(f'{lab(sp)} {seg} history', f'<table class="sg-tbl sg-hist"><thead><tr><th scope="col">Season</th><th scope="col">Games</th>'
-                f'<th scope="col">Avg total</th><th scope="col">Over</th><th scope="col">Favorites cover</th><th scope="col">Home cover</th></tr></thead>'
-                f'<tbody>{tr}</tbody></table><p class="sg-note">Pushes left out.</p>')
-
-
-def period_history(sp, S):
-    out = ''
-    for lab, gs in S:
-        R = [r for r in rows(gs, '1p') if r['t'] == 1.5]
-        if len(R) < 20:
-            continue
-        ow, ol = wl([r['pts'] - 1.5 for r in R])
-        ties = sum(1 for r in R if r['sc'][0] == r['sc'][1])
-        hw, hl = wl([r['sc'][1] - r['sc'][0] for r in R])
-        both = sum(1 for r in R if r['sc'][0] and r['sc'][1])
-        out += (f'<tr><th scope="row">{esc(lab)}</th><td data-l="Games">{len(R)}</td><td data-l="Over 1.5">{rate(ow, ol)}</td>'
-                f'<td data-l="Tied">{round(100 * ties / len(R))}%</td><td data-l="Home wins">{rate(hw, hl)}</td>'
-                f'<td data-l="Both score">{round(100 * both / len(R))}%</td></tr>')
-    if not out:
-        return ''
-    return card('NHL 1st Period history', f'<table class="sg-tbl sg-hist"><thead><tr><th scope="col">Season</th><th scope="col">Games</th>'
-                f'<th scope="col">Over 1.5</th><th scope="col">Tied</th><th scope="col">Home wins (2-way)</th><th scope="col">Both score</th></tr></thead>'
-                f'<tbody>{out}</tbody></table><p class="sg-note">Home wins leave ties out.</p>')
+def go(href, txt):
+    return f'<a class="sg-go" href="{href}">{txt} &rarr;</a>'
 
 
 def teams_of(sp):
+    """{team id: team} as the rows name them (NHL: sport.json by code; the rest data.json by slug)."""
     try:
-        with open(os.path.join(ROOT, sp['slug'], 'data.json'), encoding='utf-8') as f:
+        with open(os.path.join(ROOT, sp['slug'], 'sport.json' if sp['key'] == 'nhl' else 'data.json'), encoding='utf-8') as f:
             return json.load(f).get('teams') or {}
     except (OSError, ValueError):
         return {}
 
 
+def logo(sp, tid, team, size):
+    """The team's logo (the site's own files), else nothing: the code next to it says who it is."""
+    import icons
+    if sp['key'] == 'nhl':
+        code = (team or {}).get('code') or str(tid)
+        if not (team or {}).get('svg', 1):
+            return ''
+        return icons.logo_html(f'{BB}assets/logos/{code}_light.svg', f'{BB}assets/logos/{code}_dark.svg', size)
+    return icons.team_logo(sp['key'], tid, size)
+
+
+def names(sp, tid, T):
+    """(desktop name, phone code): the nickname for pro teams, the school for college (CLAUDE.md naming rule)."""
+    t = T.get(tid) or {}
+    code = t.get('code') or str(tid).upper()
+    return (t.get('short') or t.get('name') or code), code
+
+
+def team_html(sp, tid, T, size=40):
+    d, m = names(sp, tid, T)
+    return (f'<span class="sg-team">{logo(sp, tid, T.get(tid), size)}<span class="sg-nm-d">{esc(d)}</span>'
+            f'<span class="sg-nm-m">{esc(m)}</span></span>')
+
+
+def tone(w, l):
+    """Over rate's side: warm 52%+, purple 48% and under, else none."""
+    if not w + l:
+        return ''
+    p = w / (w + l)
+    return ' sg-over' if p >= 0.52 else ' sg-under' if p <= 0.48 else ''
+
+
 def tonight(sp, k, R, now):
-    """The best free trend, the best teams, the longest active streak and the biggest line move today."""
-    seg, slug, root = NAME[k], sp['slug'], '__ROOT__/'
+    """[tile]: tonight's trends, the best cover and Over teams, the longest active streak, the biggest move today."""
+    seg, slug = NAME[k], sp['slug']
     T = teams_of(sp)
     college = sp['label'] in LONG
-    nm = lambda s: (T.get(s) or {}).get('short' if college else 'name') or (T.get(s) or {}).get('name') or str(s).upper()
-    link = lambda sec, txt: f'<a class="sg-go" href="{root}{slug}/{sp["sections"][sec]}/?seg={k}">{txt} &rarr;</a>'
+    sec = lambda s: f'{BB}{slug}/{sp["sections"][s]}/?seg={k}'
     items = []
-    # the best free trend on today's slate (trends.json keeps the free cards whole, the rest stand-ins)
+    # tonight's trends in the segment (trends.json: the free cards whole, the rest stand-ins)
     try:
         with open(os.path.join(ROOT, slug, 'trends.json'), encoding='utf-8') as f:
             tj = json.load(f)
         day = (now - timedelta(hours=5)).strftime('%Y-%m-%d')
-        cards = ((tj.get('slates') or {}).get(day) or {}).get('cards') or []
-        mine = [c for c in cards if c.get('seg') == k]
+        mine = [c for c in (((tj.get('slates') or {}).get(day) or {}).get('cards') or []) if c.get('seg') == k]
         free = [c for c in mine if not c.get('pv') and c.get('w') is not None]
-        if free:
-            c = max(free, key=lambda c: c.get('rate') or 0)
-            items.append((f'Tonight&rsquo;s best {seg} trend', f'<b>{esc(c.get("title") or "")}</b>: {rate(c["w"], c["l"])}, '
-                          f'{len(c.get("games") or [])} game{"s" if len(c.get("games") or []) != 1 else ""} tonight.', link('trends', f'All {seg} trends')))
-        elif mine:
-            items.append((f'{seg} trends tonight', f'{len(mine)} {seg} trend{"s" if len(mine) != 1 else ""} on tonight&rsquo;s games.', link('trends', f'See the {seg} trends')))
+        if mine:
+            best = max(free, key=lambda c: c.get('rate') or 0) if free else None
+            items.append({'kind': 'trend', 'label': f'{seg} trends tonight', 'big': str(len(mine)),
+                          'sub': (f'Best free one: {esc(best.get("title") or "")}, {rate(best["w"], best["l"])}' if best
+                                  else f'{seg} trend{"s" if len(mine) != 1 else ""} on tonight&rsquo;s games'),
+                          'link': go(sec('trends'), 'See them'), 'n': len(mine)})
     except (OSError, ValueError):
         pass
-    # the best teams this season: cover % and Over % in the segment (8+ games)
     by = {}
     for r in R:
         for side, sign in ((r['home'], 1), (r['away'], -1)):
@@ -369,15 +278,16 @@ def tonight(sp, k, R, now):
                 b['c'].append(sign * (r['m'] + r['s']))
             if r['t'] is not None:
                 b['o'].append(r['pts'] - r['t'])
+
     def best(key):
         rs = [(s, wl(v[key])) for s, v in by.items() if s in T and sum(wl(v[key])) >= (10 if college else 8)]
         return max(rs, key=lambda x: (x[1][0] / sum(x[1]), x[1][0])) if rs else None
-    b = best('c')
-    if b:
-        items.append((f'Best {seg} cover team', f'<b>{esc(nm(b[0]))}</b>: {rate(*b[1])} against the {seg} spread this season.', link('teams', f'Every team in the {seg}')))
-    b = best('o')
-    if b:
-        items.append((f'Best {seg} Over team', f'<b>{esc(nm(b[0]))}</b>: {seg} Over {rate(*b[1])} this season.', link('teams', f'Every team in the {seg}')))
+    for key, kind, what, unit in (('c', 'cover', f'Best {seg} cover team', 'ATS'), ('o', 'over', f'Best {seg} Over team', 'Over')):
+        b = best(key)
+        if b:
+            w, l = b[1]
+            items.append({'kind': kind, 'label': what, 'team': b[0], 'big': f'{round(100 * w / (w + l))}%',
+                          'sub': f'{w}-{l} {unit}', 'pct': round(100 * w / (w + l)), 'link': go(f'{BB}{slug}/{sp["sections"]["teams"]}/?seg={k}', 'Every team')})
     # the longest active streak: covers or Overs in a row, to the latest game
     seq = {}
     for r in sorted(R, key=lambda r: r['start'] or ''):
@@ -389,25 +299,25 @@ def tonight(sp, k, R, now):
                 s['c'] = s.get('c', []) + [sign * (r['m'] + r['s']) > 0]
             if r['t'] is not None and r['pts'] != r['t']:
                 s['o'] = s.get('o', []) + [r['pts'] > r['t']]
+
     def run(xs):
-        if not xs:
-            return 0, None
         n = 0
         for v in reversed(xs):
             if v != xs[-1]:
                 break
             n += 1
-        return n, xs[-1]
+        return n, (xs[-1] if xs else None)
     cand = []
     for side, s in seq.items():
         n, v = run(s.get('c', []))
-        cand.append((n, side, f'{n} straight {seg} {"covers" if v else "non-covers"}'))
+        cand.append((n, side, 'covers' if v else 'non-covers', 'cover' if v else 'loss'))
         n, v = run(s.get('o', []))
-        cand.append((n, side, f'{n} straight {seg} {"Overs" if v else "Unders"}'))
+        cand.append((n, side, 'Overs' if v else 'Unders', 'over' if v else 'under'))
     if cand:
-        n, side, what = max(cand)
+        n, side, what, kind = max(cand)
         if n >= 4:
-            items.append((f'Longest active {seg} streak', f'<b>{esc(nm(side))}</b>: {what}.', link('streaks', f'All {seg} streaks')))
+            items.append({'kind': 'streak', 'tone': kind, 'label': f'Longest {seg} streak', 'team': side, 'big': str(n),
+                          'sub': f'straight {seg} {what}', 'what': what, 'n': n, 'link': go(sec('streaks'), 'All streaks')})
     # the biggest line move today (Line Check), games still to start
     try:
         with open(os.path.join(ROOT, slug, 'linecheck.json'), encoding='utf-8') as f:
@@ -417,24 +327,337 @@ def tonight(sp, k, R, now):
             if not g.get('st') or g['st'] < now.strftime('%Y-%m-%dT%H:%MZ'):
                 continue
             for mk, v in ((g.get('m') or {}).get(k) or {}).items():
-                if mk == 'tt' or not isinstance(v, dict) or not v.get('d'):
+                if mk not in ('ats', 'total', 'ml') or not isinstance(v, dict) or not v.get('d'):
                     continue
                 size = (v.get('pts') or 0) * 2 if v.get('kind') == 'line' else (v.get('pct') or 0) / 2
                 if not best_mv or size > best_mv[0]:
                     best_mv = (size, g, mk, v)
         if best_mv:
             _, g, mk, v = best_mv
-            word = {'ats': 'spread', 'total': 'total', 'ml': 'moneyline'}.get(mk, mk)
             o, n_ = v.get('o') or [], v.get('n') or []
-            moved = f'{o[0]:g} &rarr; {n_[0]:g}' if o and n_ and mk != 'ml' else 'the price moved'
-            items.append((f'Biggest {seg} line move today', f'<b>{esc(g.get("a", ""))} @ {esc(g.get("h", ""))}</b> {seg} {word}: {moved}.',
-                          f'<a class="sg-go" href="#top-moves">Line Check: Top Moves &rarr;</a>'))
-    except (OSError, ValueError):
+            d = v['d']
+            P = lambda x: f'{int(round(x)):+d}'
+            if mk == 'total':
+                side = 'Over' if d > 0 else 'Under'
+                big = f'{o[0]:g} &rarr; {n_[0]:g}' if v.get('kind') == 'line' else f'O {o[0]:g} {P(o[1])} &rarr; {P(n_[1])}'
+                word, toward = f'{seg} O/U', f'Moved toward the {side}'
+            elif mk == 'ats':
+                fav = g.get('h') if d > 0 else g.get('a')
+                hl = lambda x: x if d > 0 else -x
+                big = (f'{hl(o[0]):+g} &rarr; {hl(n_[0]):+g}' if v.get('kind') == 'line' else f'{P(o[1])} &rarr; {P(n_[1])}')
+                word, toward, side = f'{seg} spread, {esc(fav or "")}', f'Moved toward {esc(fav or "")}', None
+            else:
+                i = 1 if d > 0 else 0
+                fav = g.get('h') if d > 0 else g.get('a')
+                big = f'{P(o[i])} &rarr; {P(n_[i])}'
+                word, toward, side = f'{seg} moneyline, {esc(fav or "")}', f'Moved toward {esc(fav or "")}', None
+            items.append({'kind': 'move', 'label': f'Biggest {seg} line move', 'game': (g.get('as') or g.get('a'), g.get('hs') or g.get('h')),
+                          'codes': (g.get('a'), g.get('h')), 'big': big, 'sub': word, 'mk': mk, 'fav': None if mk == 'total' else fav, 'toward': toward, 'side': side,
+                          'link': '<a class="sg-go" href="#top-moves">Top Moves &uarr;</a>'})
+    except (OSError, ValueError, TypeError, IndexError):
         pass
+    return items, T
+
+
+def tile(sp, it, T):
+    kind = it['kind']
+    tcls = {'trend': 'sg-t-purple', 'cover': 'sg-t-win', 'over': 'sg-t-warm', 'move': 'sg-t-gold'}.get(kind, '')
+    if kind == 'streak':
+        tcls = {'cover': 'sg-t-win', 'over': 'sg-t-warm', 'under': 'sg-t-purple', 'loss': 'sg-t-loss'}[it['tone']]
+    head = ''
+    if it.get('team'):
+        head = team_html(sp, it['team'], T)
+    elif kind == 'move':
+        a, h = it['game']
+        ca, ch = it['codes']
+        nhl = sp['key'] == 'nhl'
+        la = logo(sp, ca if nhl else a, T.get(ca if nhl else a), 32)
+        lh = logo(sp, ch if nhl else h, T.get(ch if nhl else h), 32)
+        head = f'<span class="sg-team">{la}<span class="sg-at">@</span>{lh}<span>{esc(ca or "")} @ {esc(ch or "")}</span></span>'
+    if kind == 'streak':
+        heat = 4 if it['n'] >= 9 else 3 if it['n'] >= 7 else 2 if it['n'] >= 5 else 1
+        num = (f'<div class="sg-streak"><span class="sg-heat heat-{heat}">{it["big"]}</span>'
+               f'<span>{esc(it["sub"])}</span></div>')
+    elif kind == 'move':
+        num = f'<div class="sg-mv"><span class="sg-k2">{it["sub"]}</span><span class="sg-big sg-big-s">{it["big"]}</span></div><span class="sg-sub">{it["toward"]}</span>'
+    else:
+        num = f'<div class="sg-num"><span class="sg-big">{it["big"]}</span><span class="sg-sub">{it["sub"]}</span></div>'
+    bar = f'<div class="sg-bar"><i style="width:{it["pct"]}%"></i></div>' if it.get('pct') else ''
+    return f'<div class="sg-tile {tcls}"><span class="sg-k">{esc(it["label"])}</span>{head}{num}{bar}{it["link"]}</div>'
+
+
+def read_text(sp, k, R, items, T):
+    """Tonight's read: 2-4 sentences from the same numbers, so the page says something new every day."""
+    seg = NAME[k]
+    out = []
+    line = 1.5 if k == '1p' else None
+    ow, ol = wl([r['pts'] - (line if line else r['t']) for r in R if (r['t'] == 1.5 if line else r['t'] is not None)])
+    if ow + ol >= 30:
+        p = ow / (ow + ol)
+        what = 'Over 1.5' if line else 'Over'
+        lean = (', so the Under has been the better side' if p <= 0.48 else ', so the Over has been the better side' if p >= 0.52
+                else ', about a coin flip')
+        out.append(f'This season the {seg} {what} is {rate(ow, ol)}{lean}.')
+    by = {it['kind']: it for it in items}
+    if 'streak' in by:
+        s = by['streak']
+        out.append(f'The {esc(names(sp, s["team"], T)[0])} have the longest active run: {s["n"]} straight {seg} {s["what"]}.' if sp['label'] not in LONG
+                   else f'{esc(names(sp, s["team"], T)[0])} has the longest active run: {s["n"]} straight {seg} {s["what"]}.')
+    if 'move' in by:
+        m = by['move']
+        a, h = m['codes']
+        what = {'total': 'total', 'ats': 'spread', 'ml': 'moneyline'}[m['mk']]
+        who = f'{esc(m["fav"] or "")}&rsquo;s ' if m.get('fav') else 'the '
+        mv = m['big'].replace(' &rarr; ', ' to ')
+        if mv.startswith('O '):   # a price-only total move: the Over's price
+            ln, rest = mv[2:].split(' ', 1)
+            what, mv = f'Over {ln} price', rest
+        out.append(f'The biggest move today is {esc(a or "")} @ {esc(h or "")}: {who}{seg} {what} went from {mv}'
+                   + (f', toward the {m["side"]}.' if m.get('side') else '.'))
+    if 'trend' in by:
+        n = by['trend']['n']
+        out.append(f'Tonight&rsquo;s games have {n} {seg} trend{"s" if n != 1 else ""}.')
+    return (f'<div class="sg-read"><span class="sg-k">Tonight&rsquo;s read</span><p>{" ".join(out)}</p></div>') if out else ''
+
+
+def right_now(sp, k, R, now):
+    items, T = tonight(sp, k, R, now)
     if not items:
         return ''
-    body = '<div class="sg-tonight">' + ''.join(f'<div class="sg-item"><span class="sg-k">{t}</span><p>{b}</p>{l}</div>' for t, b, l in items) + '</div>'
-    return card(f'{lab(sp)} {seg} right now', body, 'sg-wide')
+    day = (now - timedelta(hours=5)).strftime('%a, %b %-d')
+    return (f'<section class="sg-now"><div class="sg-h"><h2>{esc(lab(sp))} {NAME[k]} right now</h2><span class="sg-date">{day}</span></div>'
+            f'<div class="sg-tiles">{"".join(tile(sp, it, T) for it in items)}</div>{read_text(sp, k, R, items, T)}</section>')
+
+
+# ---- the RTYB 101 card's steps
+def step(n, title, body):
+    return f'<div class="sg-step"><span class="sg-sn">{n} &middot; {title}</span>{body}</div>'
+
+
+def bar(w, l, over='Over', under='Under'):
+    if not w + l:
+        return ''
+    p = round(100 * w / (w + l))
+    return (f'<div class="sg-ou"><div class="sg-ou-l"><span class="sg-o">{over} {p}% &middot; {w}</span>'
+            f'<span class="sg-u">{l} &middot; {under} {100 - p}%</span></div>'
+            f'<div class="sg-ou-bar"><i class="sg-ou-o" style="width:{p}%"></i><i class="sg-ou-u" style="width:{100 - p}%"></i></div></div>')
+
+
+def odds_step(n, sp, k):
+    g = f'{BB}betting-guides/glossary/'
+    tie = ('A tied period is a push on the 2-way moneyline. ' if k == '1p' else
+           'A tied segment is a push: Run To Your Bets measures the 2-way moneyline. ')
+    return step(n, 'Read the odds',
+                '<div class="sg-cells">'
+                '<div class="sg-cell"><b>-130</b> favorite: risk $130 to win $100</div>'
+                '<div class="sg-cell"><b>+113</b> underdog: risk $100 to win $113</div>'
+                '<div class="sg-cell sg-best">Green outline: the <b>best price</b> right now</div></div>'
+                f'<p>Open is the first price we saved. {tie}Terms: <a href="{g}#spread">spread</a>, <a href="{g}#total">total</a>, '
+                f'<a href="{g}#moneyline">moneyline</a>, <a href="{g}#push">push</a>, <a href="{g}#line-move">line move</a>.</p>')
+
+
+def seg_steps(sp, k, R):
+    """The 1st Quarter / 1st Half: the share of the game total and spread, then what really happens."""
+    seg = NAME[k]
+    T = [r for r in R if r['t'] and r['gt']]
+    if len(T) < 30:
+        return [], None
+    tr = mean([r['t'] / r['gt'] for r in T])
+    a, b = fit([[r['gt'] for r in T]], [r['t'] for r in T])
+    avg_gt = mean([r['gt'] for r in T])
+    base = int(round(avg_gt / 10.0) * 10)
+    ex = half5(a + b * base)
+    tiles = ''.join(f'<div class="sg-mini{" sg-on" if g == base else ""}"><span>Game {g}</span><b>{half5(a + b * g)}</b></div>'
+                    for g in (base - 20, base - 10, base, base + 10))
+    s1 = step(1, 'Start from the game total',
+              f'<div class="sg-eq"><div class="sg-eqt"><span>Game total</span><b>{base}</b></div><i>&times;</i>'
+              f'<div class="sg-eqt sg-eq-learn"><span>{seg} share</span><b>{round(100 * tr)}%</b></div><i>&asymp;</i>'
+              f'<div class="sg-eqt sg-eq-gold"><span>{seg} total</span><b>{ex}</b></div></div>'
+              f'<p>That&rsquo;s the starting number. Then the books move it for pace, rest and the matchup. '
+              f'The {seg} total they post for each game total this season:</p><div class="sg-minis">{tiles}</div>')
+    S = [r for r in R if r['s'] is not None and r['gs'] is not None and abs(r['gs']) >= 3]
+    sr = mean([r['s'] / r['gs'] for r in S]) if len(S) >= 30 else None
+    s2 = step(2, f'The spread runs {"a little bigger" if sr and sr > tr + 0.01 else "about the same"}' if sr else 'The spread',
+              f'<p>The {seg} spread is about <b>{round(100 * sr)}% of the game spread</b>. A 10-point favorite is about '
+              f'<b class="sg-hi">-{half5(10 * sr)}</b> in the {seg}.</p>') if sr else ''
+    share = sum(r['pts'] for r in T) / sum(r['gpts'] for r in T)
+    ow, ol = wl([r['pts'] - r['t'] for r in T])
+    p = ow / (ow + ol) if ow + ol else 0.5
+    side = 'Under' if p < 0.5 else 'Over'
+    s4 = step(4, 'What really happens',
+              f'<div class="sg-pair"><div class="sg-eqt"><span>Books price the {seg} at</span><b>{round(100 * tr, 1):g}%</b><span>of the game total</span></div>'
+              f'<div class="sg-eqt"><span>The {seg} actually scores</span><b>{round(100 * share, 1):g}%</b><span>of the points</span></div></div>'
+              + bar(ow, ol) +
+              f'<p>{"The books set it a little high, so the Under" if share < tr - 0.002 and side == "Under" else "The books set it a little low, so the Over" if share > tr + 0.002 and side == "Over" else f"The {side}"} '
+              f'has had the edge this season ({len(T)} games).</p>')
+    return [s1, s2, s4], (ow, ol)
+
+
+def halftime_steps(sp, R):
+    """The 2nd Half: the halftime rules of thumb from this season's halftime lines."""
+    T = [r for r in R if r['t'] and r['gt'] and r['h1'] is not None]
+    S = [r for r in R if r['s'] is not None and r['gs'] is not None and r['m1'] is not None]
+    if len(T) < 30:
+        return [], None
+    c = fit([[r['gt'] / 2 for r in T], [r['h1'] - r['gt'] / 2 for r in T]], [r['t'] for r in T])
+    avg_gt = mean([r['gt'] for r in T])
+    G = int(round(avg_gt / (10.0 if avg_gt > 100 else 1.0)) * (10 if avg_gt > 100 else 1))
+    d1 = max(3, int(round(G * 0.1)))
+    ex = [(G, G // 2 + d1, 'fast 1st Half'), (G, G // 2, 'on pace'), (G, G // 2 - d1, 'slow 1st Half')]
+    minis = ''.join(f'<div class="sg-mini"><span>{w}: {p} at the half</span><b>{half5(c[0] + c[1] * g / 2 + c[2] * (p - g / 2))}</b>'
+                    f'<span>{g - p} left on the game total</span></div>' for g, p, w in ex)
+    s1 = step(1, 'The total starts at half the game total',
+              f'<div class="sg-eq"><div class="sg-eqt"><span>Game total</span><b>{G}</b></div><i>&divide;</i>'
+              f'<div class="sg-eqt sg-eq-learn"><span>Halves</span><b>2</b></div><i>&asymp;</i>'
+              f'<div class="sg-eqt sg-eq-gold"><span>2nd Half total</span><b>{half5(c[0] + c[1] * G / 2)}</b></div></div>'
+              f'<p>It&rsquo;s <b>not</b> the game total minus the 1st Half. The halftime score barely moves it. '
+              f'With a {G} game total, the 2nd Half total the books post:</p><div class="sg-minis sg-minis-3">{minis}</div>')
+    s2 = ''
+    if len(S) >= 30:
+        d = fit([[r['gs'] for r in S], [r['m1'] for r in S]], [r['s'] for r in S])
+        share, part = d[1], d[2]
+        frac = {2: 'half', 3: 'a third', 4: 'a quarter', 5: 'a fifth', 6: 'a sixth', 7: 'a seventh', 8: 'an eighth'}.get(int(round(1 / part)) if part > 0.05 else 0, f'{round(100 * part)}%')
+        cases = [(10, 'Up 10 at the half'), (0, 'Tied at the half'), (-10, 'Down 10 at the half')]
+        minis = ''.join(f'<div class="sg-mini"><span>{w}</span><b>{half5(d[0] + share * -10 + part * mm)}</b><span>2nd Half line</span></div>' for mm, w in cases)
+        tr = [r for r in S if r['gs'] <= -6 and r['m1'] < 0]
+        cw, cl = wl([r['m'] + r['s'] for r in tr])
+        rule = (f'about <b>{round(100 * share)}% of the game spread</b>, plus about {frac} of the halftime margin to the team that&rsquo;s behind'
+                if part >= 0.08 else f'about <b>{round(100 * share)}% of the game spread</b>, and the halftime score barely moves it')
+        s2 = step(2, 'The spread', f'<p>The 2nd Half spread is {rule}. A home team that was -10 before the game:</p><div class="sg-minis sg-minis-3">{minis}</div>'
+                  + (f'<p>Home favorites of 6+ trailing at the half: {rate(cw, cl)} 2nd Half covers this season.</p>' if cw + cl >= 10 else ''))
+    ow, ol = wl([r['pts'] - r['t'] for r in T])
+    s4 = step(4, 'What really happens', bar(ow, ol) + f'<p>The 2nd Half total this season, {len(T)} games. Rules of thumb, not picks.</p>')
+    return [s1, s2, s4], (ow, ol)
+
+
+def period_steps(sp, R):
+    """NHL's 1st Period: the total is almost always 1.5 goals, so the lesson is its price and the game total."""
+    T = [r for r in R if r['t'] == 1.5 and r['gt'] and novig(r['op'], r['up']) is not None]
+    if len(T) < 30:
+        return [], None
+    by = {}
+    for r in T:
+        by.setdefault(r['gt'], []).append(r)
+    minis = ''
+    for gt in sorted(by):
+        xs = by[gt]
+        if len(xs) < 15:
+            continue
+        pr = mean(novig(r['op'], r['up']) for r in xs)
+        w, l = wl([r['pts'] - 1.5 for r in xs])
+        minis += (f'<div class="sg-mini"><span>Game {gt:g}</span><b>{american(pr)}</b><span>Over 1.5 hit {round(100 * w / (w + l)) if w + l else 0}%</span></div>')
+    ow, ol = wl([r['pts'] - 1.5 for r in T])
+    ties = sum(1 for r in T if r['sc'][0] == r['sc'][1])
+    pr_all = mean(novig(r['op'], r['up']) for r in T)
+    s1 = step(1, 'The 1.5 stays, the price moves',
+              f'<p>The 1st Period total is <b>1.5 goals almost every night</b>. What moves is the price: the higher the game total, '
+              f'the more the Over 1.5 costs. The no-vig Over 1.5 price by game total this season:</p><div class="sg-minis">{minis}</div>')
+    s2 = step(2, 'Ties are common', f'<p><b>{round(100 * ties / len(T))}%</b> of 1st Periods end tied. That&rsquo;s a push on the 2-way moneyline '
+              f'and a loss on the 3-way, unless you bet the tie.</p>')
+    s4 = step(4, 'What really happens',
+              f'<div class="sg-pair"><div class="sg-eqt"><span>Books price the Over 1.5 at</span><b>{round(100 * pr_all)}%</b><span>on average</span></div>'
+              f'<div class="sg-eqt"><span>It has hit</span><b>{round(100 * ow / (ow + ol)) if ow + ol else 0}%</b><span>{len(T)} games</span></div></div>'
+              + bar(ow, ol, 'Over 1.5', 'Under 1.5'))
+    return [s1, s2, s4], (ow, ol)
+
+
+NUM = {2: 'two', 3: 'three'}
+
+
+def seasons_step(n, sp, k, S):
+    seg, slug = NAME[k], sp['slug']
+    if k == '1p':
+        out, overs = '', []
+        for lb, gs in S:
+            R = [r for r in rows(gs, '1p') if r['t'] == 1.5]
+            if len(R) < 20:
+                continue
+            ow, ol = wl([r['pts'] - 1.5 for r in R])
+            overs.append((lb, ow / (ow + ol) if ow + ol else 0))
+            ties = sum(1 for r in R if r['sc'][0] == r['sc'][1])
+            hw, hl = wl([r['sc'][1] - r['sc'][0] for r in R])
+            both = sum(1 for r in R if r['sc'][0] and r['sc'][1])
+            out += (f'<tr><th scope="row">{esc(lb)}</th><td data-l="Over 1.5"><span class="sg-chip{tone(ow, ol)}">{rate(ow, ol)}</span></td>'
+                    f'<td data-l="Tied">{round(100 * ties / len(R))}%</td><td data-l="Home wins">{rate(hw, hl)}</td>'
+                    f'<td data-l="Both score">{round(100 * both / len(R))}%</td></tr>')
+        head = '<th scope="col">Season</th><th scope="col">Over 1.5</th><th scope="col">Tied</th><th scope="col">Home wins (2-way)</th><th scope="col">Both score</th>'
+    else:
+        out, overs = '', []
+        for lb, gs in S:
+            x = season_line(rows(gs, k))
+            if x['n'] < 20:
+                continue
+            w, l = x['over']
+            overs.append((lb, w / (w + l) if w + l else 0))
+            out += (f'<tr><th scope="row">{esc(lb)}</th><td data-l="Games">{x["n"]}</td><td data-l="Avg total">{half5(x["avg"]) if x["avg"] else "-"}</td>'
+                    f'<td data-l="Over"><span class="sg-chip{tone(w, l)}">{rate(w, l)}</span></td><td data-l="Favorites">{rate(*x["fav"])}</td>'
+                    f'<td data-l="Home">{rate(*x["home"])}</td></tr>')
+        head = ('<th scope="col">Season</th><th scope="col">Games</th><th scope="col">Avg total</th><th scope="col">Over</th>'
+                '<th scope="col">Favorites cover</th><th scope="col">Home cover</th>')
+    if not out:
+        return ''
+    note = ''
+    if len(overs) >= 2:
+        now_p = overs[0][1]
+        if now_p == min(p for _, p in overs):
+            note = f'This season&rsquo;s {round(100 * now_p)}% Over is the lowest of the {NUM.get(len(overs), len(overs))}.'
+            href = f'{BB}{slug}/{sp["sections"]["trends"]}/?seg={k}'
+            note = f'<p class="sg-call">{note} <a href="{href}">See the {seg} trends &rarr;</a></p>'
+        elif now_p == max(p for _, p in overs):
+            note = f'This season&rsquo;s {round(100 * now_p)}% Over is the highest of the {NUM.get(len(overs), len(overs))}.'
+            href = f'{BB}{slug}/{sp["sections"]["trends"]}/?seg={k}'
+            note = f'<p class="sg-call">{note} <a href="{href}">See the {seg} trends &rarr;</a></p>'
+    return step(n, {1: 'This season', 2: 'Two seasons', 3: 'Three seasons'}.get(len(overs), f'{len(overs)} seasons'),
+                f'<table class="sg-tbl sg-hist"><thead><tr>{head}</tr></thead><tbody>{out}</tbody></table>{note}')
+
+
+def how_i_bet(sp, k):
+    try:
+        with open(TIPS, encoding='utf-8') as f:
+            tips = json.load(f).get(k) or []
+    except (OSError, ValueError):
+        return ''
+    tips = [t for t in tips if not t.get('sports') or sp['key'] in t['sports']]
+    if not tips:
+        return ''
+    li = ''
+    for t in tips:
+        lk = t.get('link')
+        more = f' <a class="sg-go" href="{BB}{lk[1].replace("{slug}", sp["slug"])}">{esc(lk[0])} &rarr;</a>' if lk else ''
+        li += f'<li><b>{esc(t["title"])}</b><p>{esc(t["text"])}{more}</p></li>'
+    return (f'<div class="sg-bet"><span class="sg-sn">How I bet the {esc(lab(sp))} {NAME[k]}</span>'
+            f'<p class="sg-by">From the founder of Run To Your Bets. <a href="{BB}about/">Why I built it &rarr;</a></p><ol class="sg-tips">{li}</ol></div>')
+
+
+def keep_learning(sp, k):
+    g = f'{BB}betting-guides/'
+    seg = NAME[k]
+    anchor = {'1q': '1st-quarter', '1h': '1st-half', '2h': '1st-half', '1p': '1st-period'}[k]
+    pills = []
+    if k != '1p':
+        pills.append((f'{g}quarters-halves/', 'What 1Q, 1H and 2H mean'))
+    pills.append((f'{g}first-segment-betting/', 'How quarter and half bets work' if k != '1p' else 'How 1st Period bets work'))
+    if k == '1p':
+        pills.append((f'{g}3-way-moneyline/', '3-way moneyline'))
+    pills += [(f'{BB}{sp["slug"]}/betting-guide/', f'{lab(sp)} betting guide'), (f'{g}units/', 'Units'),
+              (f'{g}glossary/#{anchor}', f'Glossary: {seg}'), (f'{BB}how-to-use/', 'How to use Run To Your Bets')]
+    return ('<div class="sg-more"><span class="sg-sn">Keep learning</span><div class="sg-pills">'
+            + ''.join(f'<a class="gd-pill" href="{h}">{t}</a>' for h, t in pills) + '</div></div>')
+
+
+def learn(sp, k, R, S):
+    seg = NAME[k]
+    steps, ou = (halftime_steps(sp, R) if k == '2h' else period_steps(sp, R) if k == '1p' else seg_steps(sp, k, R))
+    if not steps:
+        return ''
+    s1, s2, s4 = steps
+    parts = [s1, s2, odds_step(3, sp, k), s4, seasons_step(5, sp, k, S)]
+    left = ''.join(p for p in parts[:3] if p)
+    right = ''.join(p for p in parts[3:] if p)
+    return (f'<section class="st-card sg-learn"><div class="sg-lh"><span class="sg-101">RTYB 101</span>'
+            f'<h2>How {esc(lab(sp))} {seg} lines work</h2></div>'
+            f'<div class="sg-cols"><div class="sg-col">{left}</div><div class="sg-col">{right}</div></div>'
+            f'{how_i_bet(sp, k)}{keep_learning(sp, k)}</section>')
 
 
 def blocks(sp, k, now=None):
@@ -444,8 +667,7 @@ def blocks(sp, k, now=None):
     if not S:
         return ''
     R = rows(S[0][1], k)
-    parts = [tonight(sp, k, R, now), how_set(sp, k, R), history(sp, k, S)]
-    inner = ''.join(p for p in parts if p)
+    inner = right_now(sp, k, R, now) + learn(sp, k, R, S)
     return f'<div class="sg-blocks" id="segBlocks" data-seg="{k}">{inner}</div>' if inner else ''
 
 

@@ -85,6 +85,7 @@ No. It's usually a little more than half, about 60% of the full game number this
 
 ## Where to go next
 
+- [NFL first quarter odds](/nfl/odds/first-quarter/) · [NFL first half odds](/nfl/odds/first-half/) · [NFL second half odds](/nfl/odds/second-half/), how each line is set
 - [This week's NFL first quarter and first half odds](/nfl/odds/)
 - [NFL trends](/nfl/trends/), graded every week
 - [NFL Teams](/nfl/teams/): every team's first quarter and first half record

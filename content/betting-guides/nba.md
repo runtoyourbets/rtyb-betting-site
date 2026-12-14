@@ -82,6 +82,7 @@ Close. It's usually about half the full game spread, rounded to a half point.
 
 ## Where to go next
 
+- [NBA first quarter odds](/nba/odds/first-quarter/) · [NBA first half odds](/nba/odds/first-half/) · [NBA second half odds](/nba/odds/second-half/), how each line is set
 - [Today's NBA first quarter and first half odds](/nba/odds/)
 - [NBA trends](/nba/trends/), graded every night
 - [NBA Teams](/nba/teams/): every team's first quarter and first half record

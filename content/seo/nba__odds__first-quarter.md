@@ -5,10 +5,6 @@ description: "NBA first quarter lines and odds at every sportsbook today, how th
 description_offseason: "NBA first quarter lines and odds: how the 1st quarter total and spread are set, with three seasons of history. Next season starts {{season_start}}."
 intro: "Every NBA first quarter spread, total and moneyline today, the best price outlined in green. Under the board: how the books set the 1st quarter line, tonight's best 1st quarter spots and three seasons of history."
 ---
-## NBA first quarter lines, explained
-
-The NBA first quarter total is about a quarter of the game total, and the 1st quarter spread is a little more than a quarter of the game spread. The table on this page shows the 1st quarter total the books post for each game total, from this season's lines.
-
 ## FAQ
 
 ### How is the NBA first quarter total set?

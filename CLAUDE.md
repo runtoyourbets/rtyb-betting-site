@@ -193,7 +193,7 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   (sport.js segPage: pushState, then the page's title, H1, intro and blocks swap in; Back reloads). LAUNCH (Dec 14):
   NBA, NFL, College Football 1Q / 1H / 2H, College Basketball 1H / 2H, NHL 1P (its lesson: the 1.5 is fixed, the
   price moves with the game total; nhl/sport.json + the old-format history files, seg_pages._nhl_old); MLB and WNBA
-  when their seasons start. The blocks sit under The Big Numbers and Top Moves (sport_app_body's `after`). A sport
+  when their seasons start. The blocks sit under The Big Numbers and Top Moves (sport_app_body's `after`). Dec 14, afternoon (Chris; canvas "NBA 1st Quarter page"): Right now tiles (logos, one big number, green cover / warm Over / purple Under / gold line move) + Tonight's read (sentences from the same data), then one teal RTYB 101 card "How {sport} {seg} lines work" (the line, the spread, Read the odds, what really happens, three seasons), How I bet the {seg} (Chris's answers, content/seg_tips.json, `sports` per tip) and Keep learning pills (guides, glossary, /how-to-use/); How to read hides on these pages, the md files keep the FAQ only. Linked back from quarters-halves and first-segment-betting, each sport guide's Where to go next, the glossary's 1st Quarter / Half / Period (guides.seg_odds) and the RTYB 101 page's Odds card (howto_page.seg_links). A sport
   whose 2H spread barely follows the halftime margin (College Football) says so. Education only; the halftime model
   is its own project. No numpy (the refresh's test step has none): seg_pages.fit is plain Python.
 - Top 5, then Premium (Chris, Dec 14; scripts/toplock_client.js in assets/access.js, template.html .pm-bar*):

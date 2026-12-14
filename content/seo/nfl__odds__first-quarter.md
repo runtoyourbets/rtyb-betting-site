@@ -5,10 +5,6 @@ description: "NFL first quarter lines and odds at every sportsbook this week, ho
 description_offseason: "NFL first quarter lines and odds: how the 1st quarter total and spread are set, with two seasons of history. Next season starts {{season_start}}."
 intro: "Every NFL first quarter spread, total and moneyline this week, the best price outlined in green. Under the board: how the books set the 1st quarter line, this week's best 1st quarter spots and the history."
 ---
-## NFL first quarter lines, explained
-
-The NFL first quarter total is small, under a fifth of the game total, because offenses start slow and scripted. The 1st quarter spread is about a fifth of the game spread, and 0 and -0.5 come up a lot.
-
 ## FAQ
 
 ### How is the NFL first quarter total set?

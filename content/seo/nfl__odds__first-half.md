@@ -5,10 +5,6 @@ description: "NFL first half lines and odds at every sportsbook this week, how t
 description_offseason: "NFL first half lines and odds: how the 1st half total and spread are set, with two seasons of history. Next season starts {{season_start}}."
 intro: "Every NFL first half spread, total and moneyline this week, the best price outlined in green. Under the board: how the books set the 1st half line, this week's best 1st half spots and the history."
 ---
-## NFL first half lines, explained
-
-The NFL first half total is about half the game total. The 1st half spread runs a little more than half the game spread, about 60%, because favorites tend to build their lead early.
-
 ## FAQ
 
 ### How is the NFL first half total set?

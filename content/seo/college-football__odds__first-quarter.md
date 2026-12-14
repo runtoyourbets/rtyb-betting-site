@@ -5,10 +5,6 @@ description: "College football first quarter lines and odds at every sportsbook,
 description_offseason: "College football first quarter lines and odds: how the 1st quarter total and spread are set, with two seasons of history. Bowls and next season start soon."
 intro: "Every college football first quarter spread, total and moneyline this week, the best price outlined in green. Under the board: how the books set the 1st quarter line, the best 1st quarter spots and the history."
 ---
-## College football first quarter lines, explained
-
-The college football first quarter total is about a fifth of the game total, and the 1st quarter spread about a quarter of the game spread. Big favorites lay real numbers early.
-
 ## FAQ
 
 ### How is the college football first quarter total set?

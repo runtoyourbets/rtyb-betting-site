@@ -197,6 +197,16 @@ def ld_json(rel, page, headline, desc, md, when):
 GLOSSARY_IDS = {}
 
 
+def seg_odds(slug):
+    """Under 1st Quarter / 1st Half / 1st Period: each sport's odds page for it (scripts/seg_pages.py, Chris Dec 14)."""
+    import seg_pages
+    ks = {'1st-quarter': ['1q'], '1st-half': ['1h', '2h'], '1st-period': ['1p']}.get(slug)
+    if not ks:
+        return ''
+    out = [f'[{seg_pages.lab(sp)} {seg_pages.NAME[k]}](/{seg_pages.rel(sp, k)}/)' for sp in sports.LAUNCHED for k in seg_pages.pages(sp) if k in ks]
+    return ('\n\nToday\'s odds: ' + ' · '.join(out)) if out else ''
+
+
 def glossary_doc():
     """The glossary from the Live Markets & terms entries in the admin's
     Definitions tab (content/definitions.json), A to Z, one ## per term with its
@@ -207,7 +217,7 @@ def glossary_doc():
     GLOSSARY_IDS.update({name: slug for slug, name, _, _ in terms})   # #btts, #units: the "i" boxes link here
     if not terms:
         return None
-    body = 'Every betting term on Run To Your Bets, A to Z.\n\n' + '\n\n'.join(f'## {name}\n\n{long or short}' for _, name, short, long in terms)
+    body = 'Every betting term on Run To Your Bets, A to Z.\n\n' + '\n\n'.join(f'## {name}\n\n{long or short}{seg_odds(slug)}' for slug, name, short, long in terms)
     return ({'title': GLOSSARY[1], 'description': 'Every betting term on Run To Your Bets, A to Z: ' + ', '.join(t[1] for t in terms[:6]) + '…'}, body)
 
 

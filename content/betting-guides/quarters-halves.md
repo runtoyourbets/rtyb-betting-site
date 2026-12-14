@@ -26,6 +26,16 @@ Books start from the full game line and cut it down. From our own saved lines:
 
 Each sport's segment page shows the table for this season: [NBA 1st Quarter](/nba/odds/first-quarter/), [NBA 1st Half](/nba/odds/first-half/), [NBA 2nd Half](/nba/odds/second-half/), [College Basketball 1st Half](/college-basketball/odds/first-half/), [NFL 1st Half](/nfl/odds/first-half/) and [NHL 1st Period](/nhl/odds/first-period/).
 
+## Today's lines by quarter and half
+
+Every segment has its own page: today's odds at every book, how the line is set and three seasons of history.
+
+- NBA: [1st Quarter](/nba/odds/first-quarter/) · [1st Half](/nba/odds/first-half/) · [2nd Half](/nba/odds/second-half/)
+- NFL: [1st Quarter](/nfl/odds/first-quarter/) · [1st Half](/nfl/odds/first-half/) · [2nd Half](/nfl/odds/second-half/)
+- College Football: [1st Quarter](/college-football/odds/first-quarter/) · [1st Half](/college-football/odds/first-half/) · [2nd Half](/college-football/odds/second-half/)
+- College Basketball: [1st Half](/college-basketball/odds/first-half/) · [2nd Half](/college-basketball/odds/second-half/)
+- NHL: [1st Period](/nhl/odds/first-period/)
+
 ## FAQ
 
 ### What does 1H mean in betting?

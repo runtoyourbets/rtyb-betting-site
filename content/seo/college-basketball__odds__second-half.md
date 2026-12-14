@@ -5,10 +5,6 @@ description: "College basketball second half lines and odds, and how halftime li
 description_offseason: "College basketball second half lines: how halftime lines are set, from our own saved lines, with three seasons of history. Next season starts {{season_start}}."
 intro: "College basketball second half spreads and totals, and how the books set a halftime line. Under the board: the rules of thumb from our halftime lines, tonight's best 2nd half spots and three seasons of history."
 ---
-## College basketball second half lines, explained
-
-Second half lines go up at halftime. The 2nd half total starts a little over half the game total, and the halftime score barely moves it. The 2nd half spread is about 55% of the game spread, plus about a sixth of the halftime margin to the team that's behind.
-
 ## FAQ
 
 ### How is the college basketball second half total set?

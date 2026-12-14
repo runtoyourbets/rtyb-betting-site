@@ -5,10 +5,6 @@ description: "College basketball first half lines and odds at every sportsbook t
 description_offseason: "College basketball first half lines and odds: how the 1st half total and spread are set, with three seasons of history. Next season starts {{season_start}}."
 intro: "Every college basketball first half spread and total today, the best price outlined in green. Under the board: how the books set the 1st half line, tonight's best 1st half spots and three seasons of history."
 ---
-## College basketball first half lines, explained
-
-The college basketball first half total is a little under half the game total, about 47%, because the 2nd half has more free throws and fouling. The 1st half spread is a little over half the game spread.
-
 ## FAQ
 
 ### How is the college basketball first half total set?

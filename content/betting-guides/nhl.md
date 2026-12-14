@@ -98,6 +98,7 @@ This season, {{nhl.1p.top_score:season}}.
 
 ## Where to go next
 
+- [NHL first period odds](/nhl/odds/first-period/), how each line is set
 - [Today's NHL first period odds](/nhl/odds/), best price outlined in green
 - [NHL first period trends](/nhl/trends/), graded every night
 - [NHL Teams](/nhl/teams/): every team's first-period record

@@ -53,6 +53,16 @@ Almost every sportsbook counts overtime in 2nd half and full-game bets. That's b
 
 First segments end tied a lot. In the spread sports (basketball and football), the 1st quarter and 1st half moneyline is 2-way: a tie is a push and you get your money back, and a pick'em spread pushes too. NHL also has a 3-way moneyline where the tie is its own bet, because first periods have ended tied {{nhl.1p.tie:season}} of the time this season. Run To Your Bets grades the 2-way. Always know your book's overtime and tie rules before you lock in a segment bet.
 
+## Today's lines by quarter and half
+
+Every segment has its own page: today's odds at every book, how the line is set and three seasons of history.
+
+- NBA: [1st Quarter](/nba/odds/first-quarter/) · [1st Half](/nba/odds/first-half/) · [2nd Half](/nba/odds/second-half/)
+- NFL: [1st Quarter](/nfl/odds/first-quarter/) · [1st Half](/nfl/odds/first-half/) · [2nd Half](/nfl/odds/second-half/)
+- College Football: [1st Quarter](/college-football/odds/first-quarter/) · [1st Half](/college-football/odds/first-half/) · [2nd Half](/college-football/odds/second-half/)
+- College Basketball: [1st Half](/college-basketball/odds/first-half/) · [2nd Half](/college-basketball/odds/second-half/)
+- NHL: [1st Period](/nhl/odds/first-period/)
+
 ## FAQ
 
 ### What is a first half bet?

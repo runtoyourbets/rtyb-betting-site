@@ -27,7 +27,9 @@ class SegPagesTest(unittest.TestCase):
                 continue   # no saved data in this checkout
             with self.subTest(k):
                 self.assertIn('id="segBlocks"', h)
-                self.assertIn(f'How the {seg_pages.NAME[k]} line is set', h)
+                self.assertIn(f'lines work</h2>', h)
+                self.assertIn('How I bet the NBA', h)
+                self.assertIn('betting-guides/quarters-halves/', h)
                 self.assertNotRegex(h, '[–—−]')
                 self.assertNotIn('nan', re.sub(r'<[^>]+>', ' ', h))
 
@@ -41,6 +43,24 @@ class SegPagesTest(unittest.TestCase):
         # the blocks sit under The Big Numbers and Top Moves (Chris, Dec 14): sport_app_body's `after`
         src = open(os.path.join(os.path.dirname(seg_pages.__file__), 'build_site.py'), encoding='utf-8').read()
         self.assertIn("+ under + after + how_to_read_html", src)
+
+
+    def test_tips_are_clean(self):
+        # How I bet it (Chris, Dec 14): content/seg_tips.json, plain hyphens, real sports, links that resolve
+        import json
+        doc = json.load(open(seg_pages.TIPS, encoding='utf-8'))
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        for k, tips in doc.items():
+            if k.startswith('_'):
+                continue
+            self.assertIn(k, seg_pages.NAME)
+            for t in tips:
+                self.assertNotRegex(t['title'] + t['text'], '[–—−]')
+                for s in t.get('sports') or []:
+                    self.assertIn(s, sports.BY_KEY)
+                if t.get('link'):
+                    path = t['link'][1].replace('{slug}', 'nba')
+                    self.assertTrue(os.path.exists(os.path.join(root, path, 'index.html')), path)
 
 
 if __name__ == '__main__':

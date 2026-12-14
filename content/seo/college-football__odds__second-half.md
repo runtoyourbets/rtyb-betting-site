@@ -5,10 +5,6 @@ description: "College football second half lines and odds, and how the 2nd half 
 description_offseason: "College football second half lines: how the 2nd half total and spread are set, from our own saved lines, with two seasons of history."
 intro: "College football second half spreads and totals, and how the books set them. Under the board: the rules of thumb from our saved lines, the best 2nd half spots and the history."
 ---
-## College football second half lines, explained
-
-The 2nd half total starts a little under half the game total, and the 2nd half spread is a little under half the game spread. Backups and a team sitting on a lead change the 2nd half a lot.
-
 ## FAQ
 
 ### How is the college football second half total set?

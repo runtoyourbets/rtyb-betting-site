@@ -5,10 +5,6 @@ description: "NFL second half lines and odds, and how halftime lines are really 
 description_offseason: "NFL second half lines: how halftime lines are set, from our own saved lines, with two seasons of history. Next season starts {{season_start}}."
 intro: "NFL second half spreads and totals, and how the books set a halftime line. Under the board: the rules of thumb from our halftime lines, this week's best 2nd half spots and the history."
 ---
-## NFL second half lines, explained
-
-Second half lines go up at halftime. The 2nd half total starts near half the game total, and the halftime score moves it only a little. The 2nd half spread is about 60% of the game spread, with a small part of the halftime margin given back to the team that's behind.
-
 ## FAQ
 
 ### How is the NFL second half total set?

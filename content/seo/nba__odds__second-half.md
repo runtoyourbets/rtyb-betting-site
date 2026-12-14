@@ -5,10 +5,6 @@ description: "NBA second half lines and odds, and how halftime lines are really 
 description_offseason: "NBA second half lines: how halftime lines are set, from our own saved lines, with three seasons of history. Next season starts {{season_start}}."
 intro: "NBA second half spreads and totals, and how the books set a halftime line. Under the board: the rules of thumb from this season's halftime lines, tonight's best 2nd half spots and three seasons of history."
 ---
-## NBA second half lines, explained
-
-Second half lines are posted at halftime. Most bettors take the game total and subtract the 1st half points. The books don't: the 2nd half total starts at about half the game total, and the halftime score barely moves it. The 2nd half spread is about 60% of the game spread, with part of the halftime margin given back to the team that's behind.
-
 ## FAQ
 
 ### How is the NBA second half total set?
