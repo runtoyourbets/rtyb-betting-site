@@ -15,7 +15,6 @@ The Run To Your Bets Betting Staff runs every MLB game through our database, our
 - **Our Best Bets:** up to three plays with the line and price, free for everyone.
 - **Beyond the Numbers:** the script and the story behind the game, not just a stat line.
 - **The Numbers Behind Our Lean:** the records, rates and line moves that back it.
-- **Bet it or fade it:** the case for and against each team and the total, every line linked to where its number lives.
 
 ### How the record works
 
@@ -41,4 +40,4 @@ The Run To Your Bets Betting Staff, led by CD, the founder. Every pick comes fro
 
 ### Are the best bets free?
 
-Yes. The picks, the summary and the story are free. Premium members also see every line of Bet it or fade it and every trend for the game.
+Yes. The picks, the summary and the story are free. Premium members also see every trend for the game.

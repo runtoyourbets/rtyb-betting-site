@@ -383,10 +383,6 @@
   .bb-bet select, .bb-bet input { width: 100%; }
   .bb-bet-h { color: var(--text-muted); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.04em; }
   .bb-x { background: none; color: var(--text-muted); padding: 4px; font-size: 1rem; }
-  .bb-bf { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-  .bb-bf > div { background: var(--panel-2); border-radius: 10px; padding: 10px 12px; font-size: 0.82rem; }
-  .bb-bf b { display: block; margin-bottom: 6px; font-size: 0.85rem; }
-  .bb-bf label { display: flex; gap: 6px; align-items: flex-start; text-transform: none; letter-spacing: 0; font-size: 0.82rem; color: var(--text); margin-bottom: 4px; }
   .bb-chk { display: flex; gap: 8px; align-items: center; font-size: 0.88rem; margin-bottom: 4px; }
   .bb-chk .ok { color: var(--good); font-weight: 700; } .bb-chk .no { color: var(--bad); font-weight: 700; }
   .bb-tg { display: flex; align-items: center; gap: 8px; font-size: 0.88rem; text-transform: none; letter-spacing: 0; color: var(--text); margin: 6px 0; }
@@ -396,7 +392,7 @@
   .bb-card-prev img { display: block; width: 100%; aspect-ratio: 1200 / 630; object-fit: cover; }
   .bb-card-prev div { padding: 8px 10px; }
   .bb-danger { background: none; border: 1px solid var(--bad); color: var(--bad); }
-  @media (max-width: 900px) { .bb-ed { grid-template-columns: 1fr; } .bb-pub { position: static; } .bb-help, .bb-bf { grid-template-columns: 1fr; } }
+  @media (max-width: 900px) { .bb-ed { grid-template-columns: 1fr; } .bb-pub { position: static; } .bb-help { grid-template-columns: 1fr; } }
   @media (max-width: 640px) {
     .bb-bet { grid-template-columns: 1fr 1fr; } .bb-bet-head { display: none; }
     .bb-q thead { display: none; } .bb-q tr { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; padding: 10px 0; border-bottom: 1px solid var(--border-soft); }
@@ -3429,7 +3425,6 @@
   var A = window.RTYBAdmin;
   var D = null;            // bestbets.json
   var ARTS = {};           // id -> article (the Worker's copy wins)
-  var BF = {};             // sport slug -> betfade.json games
   var FILTER = 'today';
   var ED = null;           // the article being edited
   var IMG = null;          // {img, focus: [x, y]} a new upload not yet sent
@@ -3572,8 +3567,7 @@
     ED = JSON.parse(JSON.stringify(a)); IMG = null;
     $('bbQueue').hidden = true; $('bbEditor').hidden = false;
     var sp = (D.sports || {})[ED.sport] || {};
-    var bfLoad = BF[sp.slug] ? Promise.resolve(BF[sp.slug]) : fetch('../' + sp.slug + '/betfade.json?t=' + Date.now(), { cache: 'no-store' }).then(function(r) { return r.ok ? r.json() : {}; }).then(function(j) { BF[sp.slug] = j.games || {}; return BF[sp.slug]; }).catch(function() { return {}; });
-    bfLoad.then(drawEditor);
+    drawEditor();
     window.scrollTo(0, 0);
   }
 
@@ -3603,18 +3597,6 @@
           '<button type="button" class="bb-x" data-del="' + i + '" aria-label="Remove">×</button></div>';
       }).join('') + ((ED.bets || []).length < 3 ? '<button class="bb-link" type="button" id="bbAddBet">+ Add a bet</button>' : '');
   }
-  function bfHtml(games) {
-    var g = (games || {})[String(ED.game)], off = {};
-    (ED.bf_off || []).forEach(function(x) { off[x] = 1; });
-    if (!g) return '<p class="empty">No Bet it or fade it lines for this game yet (they build for the next days’ games with enough history).</p>';
-    var T = { bet_a: 'Why bet the ' + g.an, fade_a: 'Why fade the ' + g.an, bet_h: 'Why bet the ' + g.hn, fade_h: 'Why fade the ' + g.hn, over: 'Why the Over', under: 'Why the Under' };
-    return '<div class="bb-bf">' + ['bet_a', 'fade_a', 'bet_h', 'fade_h', 'over', 'under'].map(function(k) {
-      var b = g.boxes[k] || { free: [], more: 0 };
-      return '<div><b>' + esc(T[k]) + '</b>' + (b.free.length ? b.free.map(function(it) {
-        return '<label><input type="checkbox" data-bf="' + esc(it.id) + '"' + (off[it.id] ? '' : ' checked') + '> ' + esc(it.t) + '</label>'; }).join('') : '<span class="empty">Nothing yet</span>') +
-        (b.more ? '<span class="note">+' + b.more + ' Premium lines</span>' : '') + '</div>';
-    }).join('') + '</div>';
-  }
   function imgSrc() {
     if (!ED.image || !ED.image.v) return '';
     return '../assets/best-bets/' + ED.id + '/1200.jpg?v=' + ED.image.v;
@@ -3624,7 +3606,7 @@
     return [['Headline', !!(ED.headline || '').trim()], ['At least 1 bet', (ED.bets || []).length > 0],
       ['Beyond the Numbers' + (take ? '' : ' (optional)'), !take || !!(ED.take || '').trim()], ['Image (or the auto card)', true]];
   }
-  function drawEditor(bfGames) {
+  function drawEditor() {
     var g = gameOf(ED), sp = (D.sports || {})[ED.sport] || {};
     var ok = checks().every(function(c) { return c[1]; });
     var sched = !!ED.go_live && new Date(ED.go_live) > new Date();
@@ -3643,7 +3625,6 @@
       '<div class="card"><h2>Quick Summary</h2><p class="note">One line each (3 is right). The page adds “Our lean” from your first bet.</p><textarea id="bbSum" rows="4">' + esc((ED.summary || []).join('\n')) + '</textarea></div>' +
       '<div class="card bb-take-card"><h2>Beyond the Numbers</h2><p class="note">The story: the script, the spot, our own read. The Betting Staff drafts it; make it yours.</p><textarea id="bbTake" rows="8" placeholder="The story behind this game…">' + esc(ED.take) + '</textarea><span class="note" id="bbWords"></span></div>' +
       '<div class="card"><h2>Our Best Bets</h2><p class="note">Up to 3, free on the page; first-segment markets first. Line and price fill in with the best price now; graded after the final at what you post. The page adds “Odds are subject to change.”</p><div id="bbBets">' + betRows(g) + '</div></div>' +
-      '<div class="card"><h2>Bet it or fade it</h2><p class="note">Built from our numbers every refresh; uncheck a line to leave it off this article. The first 2 per box are free.</p>' + bfHtml(bfGames) + '</div>' +
       '<div class="card"><div class="bb-top"><h2>The Numbers Behind Our Lean</h2><span class="bb-acts"><button class="save" type="button" id="bbRedraft">' + (ED.drafted ? 'Redraft with AI' : 'Draft with AI') + '</button></span></div><p class="note">The Betting Staff’s draft from our numbers; Redraft rewrites the summary, the dek and this (your bets and Beyond the Numbers stay).</p><textarea id="bbAngle" rows="10">' + esc(ED.angle) + '</textarea></div>' +
       '</div><div class="bb-pub"><div class="card"><h2>Publish</h2>' +
       checks().map(function(c) { return '<div class="bb-chk"><span class="' + (c[1] ? 'ok' : 'no') + '">' + (c[1] ? '✓' : '✗') + '</span>' + esc(c[0]) + '</div>'; }).join('') +
@@ -3682,8 +3663,6 @@
     ED.show = sm === 'until' ? (localToIso($('bbUntil').value) || 'kickoff') : sm;
     var sched = $('bbWhen').querySelector('[aria-pressed="true"]').getAttribute('data-w') === 'sched';
     ED.go_live = sched ? localToIso($('bbGo').value) : null;
-    ED.bf_off = [];
-    document.querySelectorAll('#bbEditor [data-bf]').forEach(function(c) { if (!c.checked) ED.bf_off.push(c.getAttribute('data-bf')); });
     document.querySelectorAll('#bbBets [data-bet]').forEach(function(row) {
       var b = ED.bets[Number(row.getAttribute('data-bet'))];
       var line = row.querySelector('[data-k="line"]').value.trim(), price = row.querySelector('[data-k="price"]').value.trim();

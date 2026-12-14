@@ -25,12 +25,8 @@ A live article shows on Home and its sport's page from go_live until kickoff
 it stays on the hubs and its own page, graded after the final at the posted
 price. status down: the page forwards to the sport's hub.
 
-Bet it or fade it: for every game in the next days, why bet / fade each team
-and why the Over / Under, from the teams' own season rates (10+ games) and
-Line Check. {slug}/betfade.json holds the first FREE lines of each box and
-the count of the rest; premium/{slug}/betfade.json (private repo) all of them.
-Team and matchup pages draw it in the browser (scripts/betfade_client.js); the
-article writes it into the page.
+Bet it or fade it was taken down (Chris, Dec 13 evening); bf_items only feeds
+the drafter's packet: each team's strong and weak rates and the Line Check moves.
 """
 import html
 import json
@@ -53,7 +49,6 @@ HUB = 'best-bets/'
 AUTHOR_DIR = 'best-bets/cd/'
 AUTHOR = 'CD from RTYB'
 STAFF = 'Run To Your Bets Betting Staff'
-FREE = 2                 # Bet it or fade it: lines per box everyone sees
 BOX_MAX = 5              # lines per box in all
 RATE_MIN = 10            # a rate counts with 10+ games
 LEAN = 0.58              # 58%+ (or 42% and under) is worth a line
@@ -341,7 +336,7 @@ def with_team(a, b):
     return b
 
 
-# ------------------------------------------------------------------ Bet it or fade it
+# ------------------------------------------------------------------ strong / weak rates (the drafter's packet)
 SPLIT_WORDS = {'season': 'this season', 'home': 'at home', 'road': 'on the road', 'favorite': 'as favorites', 'underdog': 'as underdogs'}
 
 
@@ -434,88 +429,6 @@ def bf_titles(sp, g):
     a, h = nick(sp, g['away']), nick(sp, g['home'])
     return {'bet_a': f'Why bet the {a}?', 'fade_a': f'Why fade the {a}?', 'bet_h': f'Why bet the {h}?',
             'fade_h': f'Why fade the {h}?', 'over': 'Why bet the Over?', 'under': 'Why bet the Under?'}
-
-
-def bf_window(sp, today):
-    return 7 if sp.weekly else 2
-
-
-def betfade_all(now_utc, root='/'):
-    """Writes {slug}/betfade.json (free lines) and premium/{slug}/betfade.json
-    (all) for every launched sport's games in the next days. {key: count}."""
-    import preview
-    today = now_utc.astimezone(ET).date()
-    arts = {(a['sport'], str(a.get('game'))): page_dir(a) for a in load() if is_live(a, now_utc)}
-    out = {}
-    for spd in sports.LAUNCHED:
-        sp = sport_of(spd['key'])
-        days = bf_window(sp, today)
-        games = []
-        for d, g in sp.all_games():
-            if not (today.isoformat() <= d <= (today + timedelta(days=days)).isoformat()):
-                continue
-            if g.get('state') not in (None, 'pre') or not preview.in_league(sp, g):
-                continue
-            games.append((d, g))
-        if not games:
-            write_json(os.path.join(ROOT, spd['slug'], 'betfade.json'), {'games': {}})
-            out[spd['key']] = 0
-            continue
-        slugs = {g[s] for _, g in games for s in ('away', 'home')}
-        rates = preview.team_rates(sp, today.isoformat(), slugs)
-        lc = (read_json(os.path.join(sp.dir, 'linecheck.json'), {}) or {}).get('games') or {}
-        pub, full = {}, {}
-        for d, g in games:
-            boxes, mu = bf_items(sp, g, rates, (lc.get(str(g['id'])) or {}).get('m'), '/')
-            if not any(boxes.values()):
-                continue
-            head = {'date': d, 'start': g.get('start'), 'away': g['away'], 'home': g['home'],
-                    'an': nick(sp, g['away']), 'hn': nick(sp, g['home']), 'ac': sp.code(g['away']), 'hc': sp.code(g['home']),
-                    'at': (sp.team_href(g['away'], '/') or ''), 'ht': (sp.team_href(g['home'], '/') or ''), 'mu': mu or '',
-                    'art': ('/' + arts[(sp.key, str(g['id']))]) if (sp.key, str(g['id'])) in arts else ''}
-            full[str(g['id'])] = dict(head, boxes=boxes)
-            pub[str(g['id'])] = dict(head, boxes={b: {'free': v[:FREE], 'more': max(0, len(v) - FREE)} for b, v in boxes.items()})
-        write_json(os.path.join(ROOT, spd['slug'], 'betfade.json'), {'generated': now_utc.strftime('%Y-%m-%dT%H:%MZ'), 'games': pub})
-        write_json(os.path.join(ROOT, 'premium', spd['slug'], 'betfade.json'), {'generated': now_utc.strftime('%Y-%m-%dT%H:%MZ'), 'games': full})
-        out[spd['key']] = len(pub)
-    return out
-
-
-def bf_game(key, gid):
-    """(public, full) Bet it or fade it for one game from the files just written."""
-    sp = sports.BY_KEY[key]
-    pub = ((read_json(os.path.join(ROOT, sp['slug'], 'betfade.json'), {}) or {}).get('games') or {}).get(str(gid))
-    full = ((read_json(os.path.join(ROOT, 'premium', sp['slug'], 'betfade.json'), {}) or {}).get('games') or {}).get(str(gid))
-    return pub, full
-
-
-BF_ORDER = (('bet_a', 'fade_a'), ('bet_h', 'fade_h'), ('over', 'under'))
-BF_MARK = {'up': '+', 'down': '-', 'over': 'O', 'under': 'U'}
-
-
-def bf_box_html(title, items, more, root, off=()):
-    rows = ''.join(f'<li class="bf-li"><span class="bf-mk bf-{esc(it["k"])}" aria-hidden="true">{BF_MARK.get(it["k"], "+")}</span>'
-                   f'<span class="bf-t">{esc(it["t"])}' + (f' <a class="bf-go" href="{esc(root + it["href"].lstrip("/"))}">{esc(it["link"])} &rarr;</a>' if it.get('href') else '') +
-                   '</span></li>' for it in items if it['id'] not in off)
-    if not rows:
-        rows = '<li class="bf-li bf-none">Nothing in the numbers for this one yet.</li>'
-    lock = (f'<p class="bf-lock" data-bf-more><b>+{more} more</b> for Premium members</p>' if more else '')
-    return f'<div class="bf-box"><h3 class="bf-h">{esc(title)}</h3><ul class="bf-ul">{rows}</ul>{lock}</div>'
-
-
-def bf_html(key, gid, root, off=(), title='Bet it or fade it'):
-    """The whole section (static, free lines) for an article."""
-    sp = sport_of(key)
-    pub, _ = bf_game(key, gid)
-    if not pub:
-        return ''
-    titles = {'bet_a': f"Why bet the {pub['an']}?", 'fade_a': f"Why fade the {pub['an']}?", 'bet_h': f"Why bet the {pub['hn']}?",
-              'fade_h': f"Why fade the {pub['hn']}?", 'over': 'Why bet the Over?', 'under': 'Why bet the Under?'}
-    rows = ''.join('<div class="bf-row">' + ''.join(bf_box_html(titles[b], pub['boxes'][b]['free'], pub['boxes'][b]['more'], root, off) for b in pair) + '</div>'
-                   for pair in BF_ORDER)
-    return (f'<section class="bf" data-betfade="{esc(sp.sp["slug"])}|{esc(gid)}" data-bf-static><h2 class="bf-title">{esc(title)}</h2>'
-            '<p class="bf-sub">The case for and against each side and the total, from our numbers. Every line links to where the number lives.</p>'
-            f'{rows}</section>')
 
 
 # ------------------------------------------------------------------ HTML
@@ -712,7 +625,6 @@ def article_html(a, root, now_utc, arts):
             + img_html(a, root, eager=True)
             + summary_block(a) + bets_block(a, root, now_utc) + take_block(a)
             + (f'<section class="bb-sec pv-body bb-angle"><h2>The Numbers Behind Our Lean</h2>{daily.to_html(a["angle"])}</section>' if (a.get('angle') or '').strip() else '')
-            + bf_html(a['sport'], a.get('game'), root, set(a.get('bf_off') or []))
             + odds_snapshot(a, root) + trends_block(a, root)
             + f'<p class="bb-how">How we build Best Bets: the {STAFF} runs every game through our database, our systems and the matchup&rsquo;s story, and CD signs off before it goes up. Some sections are drafted with AI from our numbers and edited by our staff.</p>'
             + links_block(a, root) + daily.FOOT)

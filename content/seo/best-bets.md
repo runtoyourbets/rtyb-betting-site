@@ -13,7 +13,7 @@ The Run To Your Bets Betting Staff has analyzed all the numbers and simplified t
 - **Quick Summary:** the spot, the key number and our lean in a few lines.
 - **Our Best Bets:** up to three plays with the line and price, free for everyone.
 - **Beyond the Numbers:** the script and the story, our own read of the game.
-- **The Numbers Behind Our Lean** and **Bet it or fade it:** the records, rates and line moves, each linked to where it lives on the site.
+- **The Numbers Behind Our Lean:** the records, rates and line moves, each linked to where it lives on the site.
 
 Every bet is graded after the final at the posted price. Odds are subject to change.
 
@@ -29,4 +29,4 @@ The Run To Your Bets Betting Staff, led by CD, the founder. We build each one fr
 
 ### Are the Best Bets free?
 
-Yes. Premium members also see every line of Bet it or fade it and every trend behind the game.
+Yes. Premium members also see every trend behind the game.

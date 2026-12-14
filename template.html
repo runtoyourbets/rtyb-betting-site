@@ -4058,7 +4058,7 @@ __THEME_HEAD__
     .pv-side { display: none; }
   }
 
-  /* ---- Best Bets (scripts/best_bets.py, Chris Dec 13): articles, hubs, CD's page, the Home row; Bet it or fade it (bf-*) ---- */
+  /* ---- Best Bets (scripts/best_bets.py, Chris Dec 13): articles, hubs, CD's page, the Home row ---- */
   .bbs-pills { display: flex; gap: 8px; margin: 0 0 14px; }
   .bbs-pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 16px; border: 1px solid var(--card-border); border-radius: 999px; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-team); color: var(--text-muted); text-decoration: none; }
   .bbs-pill:hover { color: var(--text); border-color: var(--text-muted); }
@@ -4118,7 +4118,7 @@ __THEME_HEAD__
   .bb-c-img.bb-auto { gap: 16px; }
   .bb-how { margin: 10px 0 0; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
   .bb-sec { margin-top: 26px; }
-  .bb-sec h2, .bf-title { margin: 0 0 10px; font-family: var(--ff-display); font-size: var(--fs-section); font-weight: var(--fw-section); color: var(--text); }
+  .bb-sec h2 { margin: 0 0 10px; font-family: var(--ff-display); font-size: var(--fs-section); font-weight: var(--fw-section); color: var(--text); }
   .bb-take { margin-top: 22px; padding: var(--card-pad); border: 1px solid var(--gold); border-radius: var(--card-radius); background: var(--push-dim); }
   .bb-take-h { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
   .bb-take-name { font-family: var(--ff-display); font-size: var(--fs-section); font-weight: var(--fw-title); text-transform: uppercase; color: var(--gold); }
@@ -4164,31 +4164,10 @@ __THEME_HEAD__
   .bb-tile-v { font-family: var(--ff-body); font-size: var(--fs-section); font-weight: var(--fw-num); color: var(--text); }
   .bb-by-mk { list-style: none; margin: 0; padding: 0; }
   .bb-by-mk li { display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; border-top: 1px solid var(--border-soft); font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); color: var(--text); }
-  /* Bet it or fade it: articles (static), team and matchup pages (betfade_client.js) */
-  .bf { margin-top: 26px; padding: var(--card-pad); border: 1px solid var(--card-border); border-radius: var(--card-radius); background: var(--panel); }
-  .bf-sub { margin: 0 0 12px; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
-  .bf-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
-  .bf-box { display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; border-radius: var(--card-radius); background: var(--cell); }
-  .bf .bf-h { margin: 0; font-family: var(--ff-display); font-size: var(--fs-section); font-weight: var(--fw-section); text-transform: none; letter-spacing: 0; color: var(--text); }
-  .bf-ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-  .bf-li { display: flex; gap: 10px; align-items: flex-start; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); line-height: 1.45; color: var(--text); }
-  .bf-none { color: var(--text-muted); }
-  .bf-mk { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; flex: none; border-radius: 6px; border: 1px solid transparent; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-team); color: var(--text); }
-  .bf-up { background: var(--win-bg); border-color: var(--win-line); }
-  .bf-down { background: var(--loss-bg); border-color: var(--loss-line); }
-  .bf-over { background: var(--warm-bg); border-color: var(--warm-line); }
-  .bf-under { background: var(--cool-bg); border-color: var(--cool-line); }
-  .bf-go { color: var(--accent); text-decoration: none; white-space: nowrap; }
-  .bf-lock { margin: 0; padding-top: 8px; border-top: 1px dashed var(--card-border); font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
-  .bf-lock b { font-weight: var(--fw-team); color: var(--gold); }
-  .bf-pills { display: flex; gap: 8px; flex-wrap: wrap; }
-  .bf-pills button { padding: 6px 14px; border: 1px solid var(--card-border); border-radius: 999px; background: none; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-team); color: var(--text-muted); cursor: pointer; }
-  .bf-pills button[aria-pressed="true"] { border-color: var(--accent); background: var(--title-bg); color: var(--text); }
-  .bf-link { display: inline-block; margin-top: 10px; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-team); color: var(--accent); text-decoration: none; }
-  :root[data-theme="light"] :is(.bb-c-lead b, .bb-b-price, .bf-lock b) { color: var(--text); text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; }
+  :root[data-theme="light"] :is(.bb-c-lead b, .bb-b-price) { color: var(--text); text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; }
   :root[data-theme="light"] .bb-take-name { color: var(--text); border-bottom: 3px solid var(--gold); }
   @media (prefers-color-scheme: light) {
-    :root:not([data-theme="dark"]) :is(.bb-c-lead b, .bb-b-price, .bf-lock b) { color: var(--text); text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; }
+    :root:not([data-theme="dark"]) :is(.bb-c-lead b, .bb-b-price) { color: var(--text); text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; }
     :root:not([data-theme="dark"]) .bb-take-name { color: var(--text); border-bottom: 3px solid var(--gold); }
   }
   @media (max-width: 899px) {
@@ -4198,7 +4177,7 @@ __THEME_HEAD__
     .bb-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 640px) {
-    .bf-row, .bb-trs { grid-template-columns: minmax(0, 1fr); }
+    .bb-trs { grid-template-columns: minmax(0, 1fr); }
     .bb-by-when { margin-left: 0; }
     .bb-grid-3 .bb-card:not(:first-child) .bb-c-img { display: none; }
     .bb-feat-title { font-size: var(--fs-section); }

@@ -75,7 +75,7 @@ def packet(sp, day, g):
                  'note': g.get('note') or None, 'venue': g.get('venue') or None, 'tv': g.get('tv') or None},
         'lines': pv.lines_of(sp, day, g),
         'team_rates': {sp.full_name(s): pv.public(rates.get(s) or []) for s in (g['away'], g['home'])},
-        'bet_it_or_fade_it': {titles[k]: [x['t'] for x in v] for k, v in boxes.items()},
+        'for_and_against': {titles[k]: [x['t'] for x in v] for k, v in boxes.items()},
         'trends': [{'trend': t['text'], 'season_record': f"{t['w']}-{t['l']}"} for t in trends if t.get('text') and t.get('w') is not None],
     }
 

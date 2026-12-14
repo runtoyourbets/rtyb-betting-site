@@ -1292,11 +1292,9 @@ def retire_previews():
 
 
 def write_best_bets(template, now_utc):
-    """Best Bets (scripts/best_bets.py): Bet it or fade it for the coming
-    games, every live article, the hubs, CD's page, forwards for articles
+    """Best Bets (scripts/best_bets.py): every live article, the hubs, CD's page, forwards for articles
     taken down, and the admin's queue (ops-n2viaz/bestbets.json)."""
     import best_bets
-    bf = best_bets.betfade_all(now_utc)
     bare = template.replace('__GUIDES_BLOCK__', '')
 
     def render_sport(sp, title, desc, body, page_dir):
@@ -1321,7 +1319,7 @@ def write_best_bets(template, now_utc):
     for old, hub in best_bets.taken_down(now_utc):
         write_stub(old, hub)
     best_bets.write_admin(now_utc)
-    return {'pages': n, 'betfade': bf}
+    return {'pages': n}
 
 
 def write_previews(template, now_utc):

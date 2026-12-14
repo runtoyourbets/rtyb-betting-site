@@ -17,7 +17,7 @@ LISTVIEW = os.path.join(ROOT, 'scripts', 'listview_client.js')   # Cards | List 
 RTYB101 = os.path.join(ROOT, 'scripts', 'rtyb101_client.js')   # RTYB 101 (Chris, Dec 10), the learning pill
 TOPMOVES = os.path.join(ROOT, 'scripts', 'topmoves_client.js')   # Line Check: Top Moves (Chris, Dec 10): Odds, Home, hubs
 HOMESCREEN = os.path.join(ROOT, 'scripts', 'homescreen_client.js')
-BETFADE = os.path.join(ROOT, 'scripts', 'betfade_client.js')   # Bet it or fade it (Chris, Dec 13): team, matchup and Best Bets pages
+BETFADE = os.path.join(ROOT, 'scripts', 'betfade_client.js')   # Best Bets analytics (Chris, Dec 13; Bet it or fade it taken down)
 PREFS = os.path.join(ROOT, 'scripts', 'prefs_client.js')   # Set up your Run To Your Bets (Chris, Dec 12): sports, teams, books   # Add RTYB to your home screen (Chris, Dec 11), phones
 
 
