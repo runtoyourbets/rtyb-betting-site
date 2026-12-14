@@ -3655,7 +3655,7 @@
       '<div class="card"><h2>Quick Summary</h2><p class="note">One line each (3 is right). The page adds “Our lean” from your first bet.</p><textarea id="bbSum" rows="4">' + esc((ED.summary || []).join('\n')) + '</textarea></div>' +
       '<div class="card bb-take-card"><h2>Beyond the Numbers</h2><p class="note">The story: the script, the spot, our own read. The Betting Staff drafts it; make it yours.</p><textarea id="bbTake" rows="8" placeholder="The story behind this game…">' + esc(ED.take) + '</textarea><span class="note" id="bbWords"></span></div>' +
       '<div class="card"><h2>Our Best Bets</h2><p class="note">Up to 3, free on the page; first-segment markets first. Line and price fill in with the best price now; graded after the final at what you post. The page adds “Odds are subject to change.”</p><div id="bbBets">' + betRows(g) + '</div></div>' +
-      '<div class="card"><div class="bb-top"><h2>The Numbers Behind Our Lean</h2><span class="bb-acts"><button class="save" type="button" id="bbRedraft">' + (ED.drafted ? 'Redraft with AI' : 'Draft with AI') + '</button></span></div><p class="note">The Betting Staff’s draft from our numbers; Redraft rewrites the summary, the dek and this (your bets and Beyond the Numbers stay).</p><textarea id="bbAngle" rows="10">' + esc(ED.angle) + '</textarea></div>' +
+      '<div class="card"><div class="bb-top"><h2>The Numbers Behind Our Lean</h2><span class="bb-acts"><button class="save" type="button" id="bbRedraft">' + (ED.drafted ? 'Redraft with AI' : 'Draft with AI') + '</button></span></div><p class="note">The Betting Staff’s draft from our numbers; Redraft writes this around your bets (add them first); on a draft it also rewrites the summary and the dek. Your bets and Beyond the Numbers stay. Live: only this section changes.</p><textarea id="bbAngle" rows="10">' + esc(ED.angle) + '</textarea></div>' +
       '</div><div class="bb-pub"><div class="card"><h2>Publish</h2>' +
       checks().map(function(c) { return '<div class="bb-chk"><span class="' + (c[1] ? 'ok' : 'no') + '">' + (c[1] ? '✓' : '✗') + '</span>' + esc(c[0]) + '</div>'; }).join('') +
       '<div class="seg-tabs" id="bbWhen"><button type="button" data-w="now" aria-pressed="' + !sched + '">Publish now</button><button type="button" data-w="sched" aria-pressed="' + sched + '">Schedule</button></div>' +
@@ -3705,7 +3705,30 @@
       b.u = Number(row.querySelector('[data-k="u"]').value);
     });
   }
+  // a Redraft runs on GitHub for 1-2 minutes: poll the saved article until its drafted time changes, then
+  // put the new dek, summary and numbers into the editor (a save before then would wipe them: Dec 14)
+  var BB_WAIT = {};
+  function waitDraft(id, was, n) {
+    if (!BB_WAIT[id]) return;
+    if (n > 24) { delete BB_WAIT[id]; if (ED && ED.id === id) status($('bbEdStatus'), 'The redraft is taking long: Reload the queue in a minute and open this game again.', 'err'); return; }
+    setTimeout(function() {
+      call('/bestbets/list').then(function(j) {
+        var a = (j.articles || []).filter(function(x) { return x.id === id; })[0];
+        var at = a && a.drafted && a.drafted.at;
+        if (!a || !at || at === was) return waitDraft(id, was, n + 1);
+        delete BB_WAIT[id];
+        ARTS[id] = a;
+        if (!ED || ED.id !== id) return;
+        collect();
+        ED.angle = a.angle; ED.drafted = a.drafted; ED.updated = a.updated;
+        if (a.status !== 'live') { ED.dek = a.dek; ED.summary = a.summary; if (!(ED.take || '').trim()) ED.take = a.take; }
+        drawEditor();
+        status($('bbEdStatus'), 'The redraft is in: check The Numbers Behind Our Lean, then Save' + (a.status === 'live' ? ' (it’s live: Save updates the page on the next refresh).' : ' or Publish.'), 'ok');
+      }).catch(function() { waitDraft(id, was, n + 1); });
+    }, 10000);
+  }
   function save(st, btn, done) {
+    if (ED && BB_WAIT[ED.id]) { status($('bbEdStatus'), 'The redraft is still writing (about 2 minutes): Save and Publish wait for it, so it isn’t wiped.', 'err'); return Promise.resolve(); }
     collect();
     var a = JSON.parse(JSON.stringify(ED));
     if (st) a.status = st;
@@ -3815,10 +3838,14 @@
     if (t.closest('#bbRedraft')) {
       collect();
       var g3 = gameOf(ED) || { sport: ED.sport, id: ED.game, date: ED.date };
-      save(ED.status === 'live' ? 'live' : 'draft', null, 'Saved.').then(function() {
+      var rid = ED.id, was = (ED.drafted && ED.drafted.at) || '', isLive = ED.status === 'live';
+      save(isLive ? 'live' : 'draft', null, 'Saved.').then(function() {
         return call('/bestbets/draft', { sport: ED.sport, game: String(ED.game), date: ED.date });
-      }).then(function() { status($('bbEdStatus'), 'The Betting Staff is rewriting the summary and the numbers: back in 1-2 minutes. Your bets and Beyond the Numbers are kept. Reload the queue, then open this game again.', 'ok'); })
-        .catch(function(x) { status($('bbEdStatus'), 'Failed: ' + x.message, 'err'); });
+      }).then(function() {
+        BB_WAIT[rid] = Date.now();
+        status($('bbEdStatus'), (isLive ? 'The Betting Staff is rewriting The Numbers Behind Our Lean around your bets' : 'The Betting Staff is rewriting the summary and the numbers around your bets') + ': about 2 minutes. It fills in here on its own; Save and Publish wait until it does.', 'ok');
+        waitDraft(rid, was, 0);
+      }).catch(function(x) { status($('bbEdStatus'), 'Failed: ' + x.message, 'err'); });
       return;
     }
   });

@@ -567,6 +567,7 @@ Preview is retired (site_settings PREVIEW_LIVE false): every /preview/ and /{spo
   teams side by side this season before the game: record, the game's spread and Over, each first segment's spread (NHL:
   moneyline) and Over; college adds conference / non-conference records and a card per conference linking its page. A bowl's
   label is its name, never ESPN's postseason "Week 1".
+- Redraft (Chris, Dec 14: "the numbers behind our lean never worked"): the packet carries the posted bets (best_bets_draft.bets_of, `our_bets`) and The Numbers Behind Our Lean is written as the case for them; a live article can be redrafted (only the angle changes). Admin polls /bestbets/list until the redraft lands and fills it in; Save and Publish wait until then (a save in between used to wipe it).
 - Drafts: the refresh runs best_bets_draft.py after the build (from draft_time ET): today and the next draft_days
   days' best games by the queue's score (trends, Line Check moves, bowls), up to cap per day, 2 a run; the headline is
   made in code, Claude writes the dek, the Quick Summary, Beyond the Numbers and The Numbers Behind Our Lean in the

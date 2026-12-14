@@ -96,3 +96,16 @@ class AllMarketsTest(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class RedraftAroundBetsTest(unittest.TestCase):
+    """Dec 14: a redraft writes The Numbers Behind Our Lean around the posted bets."""
+
+    def test_bets_in_words(self):
+        import best_bets_draft as d
+        sp = bb.sport_of('nba')
+        g = {'away': 'mil', 'home': 'dal'}
+        out = d.bets_of(sp, g, {'bets': [{'seg': '1q', 'mk': 'ats', 'side': 'away', 'line': 1.5, 'price': 100, 'u': 1}]})
+        self.assertEqual(len(out), 1)
+        self.assertIn('+1.5', out[0])
+        self.assertEqual(d.bets_of(sp, g, None), [])

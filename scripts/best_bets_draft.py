@@ -44,7 +44,10 @@ Answer with JSON only:
   "summary": ["3 short lines: the spot, the key number, how the game should unfold"],
   "beyond": "Beyond the Numbers, Markdown: 3 to 4 short paragraphs on the script and the story",
   "angle": "The Numbers Behind Our Lean, Markdown: 3 to 5 short paragraphs, one or two ### subheads"}}
-Use only facts and numbers from the packet."""
+Use only facts and numbers from the packet.
+When the packet has "our_bets", the staff has already picked them: The Numbers Behind Our Lean is the
+case for those bets. Lead with the numbers that back them (the bet's own segment and market first),
+name the bet once, and never argue for the other side of a bet. The summary's key number backs the bet too."""
 
 
 def seg_phrase(sp):
@@ -78,6 +81,20 @@ def packet(sp, day, g):
         'for_and_against': {titles[k]: [x['t'] for x in v] for k, v in boxes.items()},
         'trends': [{'trend': t['text'], 'season_record': f"{t['w']}-{t['l']}"} for t in trends if t.get('text') and t.get('w') is not None],
     }
+
+
+def bets_of(sp, g, cur):
+    """The staff's bets in words, for the packet (a redraft writes around them)."""
+    out = []
+    for b in (cur or {}).get('bets') or []:
+        try:
+            team = g['away'] if b.get('side') == 'away' else g['home'] if b.get('side') == 'home' else ''
+            lab = bb.bet_label(sp, dict(b, team=team))
+            seg = 'Full Game' if b.get('seg') == 'game' else bb.seg_info(sp, b.get('seg'))['label']
+            out.append(f"{lab} ({seg}, {bb.MK_WORD.get(b.get('mk'), b.get('mk'))}, {b.get('price')}, {b.get('u')}u)")
+        except Exception:
+            out.append(json.dumps(b))
+    return out
 
 
 def write(sp, day, g, pk):
@@ -125,15 +142,19 @@ def draft_game(key, gid, force=False):
         sys.exit(f'{key} {gid}: no such game')
     aid = bb.article_id(sp, day, g['away'], g['home'])
     cur = bb.read_json(path_of(aid))
-    if cur and cur.get('status') == 'live' and not force:
-        sys.exit(f'{aid} is live; take it down before redrafting')
+    live = bool(cur and cur.get('status') == 'live')
     pk = packet(sp, day, g)
+    ours = bets_of(sp, g, cur)
+    if ours:
+        pk['our_bets'] = ours
     if '--dry-run' in sys.argv:
         print(json.dumps(pk, indent=1, ensure_ascii=False))
         return
     parts, model = write(sp, day, g, pk)
     a = article_for(sp, day, g, parts, model)
-    if cur:   # keep the edits: the bets, the image and a Beyond the Numbers already written stay
+    if cur and live:   # a live article: only The Numbers Behind Our Lean is rewritten
+        a = dict(cur, angle=parts['angle'], drafted=a['drafted'], updated=a['updated'])
+    elif cur:   # keep the edits: the bets, the image and a Beyond the Numbers already written stay
         a = dict(cur, dek=parts['dek'], summary=parts['summary'], angle=parts['angle'], drafted=a['drafted'], updated=a['updated'],
                  take=cur.get('take') if (cur.get('take') or '').strip() else parts['take'])
     bb.write_json(path_of(aid), a, pretty=True)
