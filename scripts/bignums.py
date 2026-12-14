@@ -447,5 +447,5 @@ def odds_chips(has_bn=True):
     Line Check: Top Moves, both under the odds table now. Top Moves' chip shows once it has a move."""
     return ('<nav class="ot-chips" aria-label="On this page">'
             + ('<a class="ot-chip" href="#big-numbers" data-bn-chip>The Big Numbers <span aria-hidden="true">&darr;</span></a>' if has_bn else '') +
-            '<a class="ot-chip" href="#top-moves" data-tm-chip hidden>Line Check: Top Moves <span class="ot-n" data-tm-count></span> '
+            '<a class="ot-chip" href="#top-moves" data-tm-chip hidden>Line Check: Top Moves '
             '<span aria-hidden="true">&darr;</span></a></nav>')

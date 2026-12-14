@@ -114,12 +114,12 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   none left loses its pill (the next opens); every game underway: the section hides. Home, hubs and Odds pages.
 - Line Check: Top Moves (Chris, Dec 10, evening; scripts/topmoves_client.js in assets/access.js, bignums.top_moves /
   odds_chips, template.html .tm-* / .ot-chip): its own section. Odds pages: two chips on top (The Big Numbers ↓,
-  Line Check: Top Moves N ↓; soft gold, Chris Dec 10: --chip-gold-bg / -line / -text, the count in a gold badge), then the odds table, then The Big Numbers and
+  Line Check: Top Moves ↓; soft gold, Chris Dec 10: --chip-gold-bg / -line / -text; no count, Chris Dec 13), then the odds table, then The Big Numbers and
   Top Moves stacked under it. Home and every hub: after The Big Numbers (Home: sport pills), "All {sport} moves →" to
   the Odds page's #top-moves. Pills: All + each segment with a move. 5 cards a row on a computer, 3 stacked on phones,
   never more (Chris Dec 10: no arrows, no 10). From {slug}/linecheck.json (linecheck.sport_file adds as / hs / st / day / nb and
-  logos {slug: [svg | d | l | '', color]}): each game's biggest move since the open, games still to start only (gone
-  at the start, the next slides up), the soonest day with a move (football: the week's), ranked by size (points x2
+  logos {slug: [svg | d | l | '', color]}): each game's biggest move since the open, games still to start first (gone
+  at the start, the next slides up; fewer than 5: the latest started games fill the row, marked Started, Chris Dec 13), the soonest day with a move (football: the week's), ranked by size (points x2
   for spreads and totals, no-vig % / 2 for moneylines and price-only moves), the earlier start on a tie; college: 2+
   books. A card: segment + ATS / PL / RL / ML / O/U and the time, the logo and code the line moved toward (totals:
   both), then open -> now and the side in words (Chris, Dec 10): sides the team's nickname, college too (+1.5 -> -3
