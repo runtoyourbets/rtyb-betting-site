@@ -921,7 +921,7 @@ def hub_html(arts, root, now_utc, key=None):
             keys.append(a['sport'])
     keys = [sp['key'] for sp in sports.SPORTS if sp['key'] in keys]
     head = (f'<h1 class="pv-h1 bb-hub-h1">{esc(lab + " " if lab else "")}Best Bets Today</h1>'
-            f'<p class="pv-dek">One article a game: our best bet, the story behind it and the numbers. Free, and graded after every game.</p>'
+            f'<p class="ix-sub bb-hub-sub">Want a human take? These are our staff&rsquo;s picks: the games we&rsquo;d bet ourselves, and why.</p>'   # Chris, Dec 14: option 1, the index pages' size
             + picks_tabs(root, key)   # under the title and its line, like the Picks pages (Chris, Dec 14)
             + ('' if key else pills(keys, root)))
     if upcoming:   # the same card grid as Home (Chris, Dec 14: no big feature on top)

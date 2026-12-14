@@ -4306,6 +4306,7 @@
   .bb-side-art:hover .bb-side-t { color: var(--accent); }
   .bb-past-more { margin: 14px 0 0; }
   .bb-hub .bbs-pills { margin: 4px 0 14px; }
+  .bb-hub-sub { margin: 2px 0 12px; max-width: 62ch; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); color: var(--text-muted); }   /* the index pages' intro size (Chris, Dec 14) */
   .bb-rec { margin-top: 28px; }
   .bb-rec .bb-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .bb-rec .bb-by-mk { margin-top: 10px; }
