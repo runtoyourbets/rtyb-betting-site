@@ -494,7 +494,9 @@ def card_html(a, root, now_utc, result=False, compact=False):
     pic = '' if compact else img_html(a, root, cls='bb-c-img', sizes='(max-width: 760px) 100vw, 400px')
     return (f'<a class="bb-card st-card{" bb-compact" if compact else ""}" href="{root}{page_dir(a)}" data-sp="{esc(a["sport"])}">{pic}'
             f'<span class="bb-c-body"><span class="bb-c-meta">{esc(sports.BY_KEY[a["sport"]]["label"])} &middot; {esc(when_txt(a.get("start")))}</span>'
-            f'<span class="bb-c-title">{esc(title)}</span>{lead}{res}</span></a>')   # no staff line on cards (Chris, Dec 14)
+            f'<span class="bb-c-teams">{sp.badge(a["away"], 26, root)}<span>{esc(sp.code(a["away"]))}</span><span class="bb-c-at">@</span>'
+            f'{sp.badge(a["home"], 26, root)}<span>{esc(sp.code(a["home"]))}</span></span>'
+            f'<span class="bb-c-title">{esc(title)}</span>{lead}{res}</span></a>')   # logos, no staff line (Chris, Dec 14)
 
 
 def pills(keys, root, current=None, hub=True):
