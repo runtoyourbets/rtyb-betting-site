@@ -34,7 +34,7 @@ The 1.5 total never moves, so the books move the price. When the 1P Over is -160
 
 ## More NHL first period betting
 
-[NHL Home](/nhl/) · [NHL Matchups](/nhl/matchups/) · [NHL Trends](/nhl/trends/) · [NHL Stats](/nhl/stats/) · [NHL Splits](/nhl/stats/splits/) · [NHL Teams](/nhl/teams/) · [NHL Best Bets](/nhl/best-bets/) · [NHL Betting Guide](/nhl/betting-guide/)
+[NHL First Period Odds](/nhl/odds/first-period/) · [NHL Home](/nhl/) · [NHL Matchups](/nhl/matchups/) · [NHL Trends](/nhl/trends/) · [NHL Stats](/nhl/stats/) · [NHL Splits](/nhl/stats/splits/) · [NHL Teams](/nhl/teams/) · [NHL Best Bets](/nhl/best-bets/) · [NHL Betting Guide](/nhl/betting-guide/)
 
 ## Odds in other sports
 

@@ -33,7 +33,7 @@ First quarter totals sit at 9.5 or 10.5 most weeks. When one book has 9.5 and an
 
 ## More College Football first quarter and first half betting
 
-[College Football Home](/college-football/) · [College Football Matchups](/college-football/matchups/) · [College Football Trends](/college-football/trends/) · [College Football Stats](/college-football/stats/) · [College Football Splits](/college-football/stats/splits/) · [College Football Teams](/college-football/teams/) · [College Football Best Bets](/college-football/best-bets/) · [College Football Betting Guide](/college-football/betting-guide/)
+[College Football First Quarter Odds](/college-football/odds/first-quarter/) · [College Football First Half Odds](/college-football/odds/first-half/) · [College Football Second Half Odds](/college-football/odds/second-half/) · [College Football Home](/college-football/) · [College Football Matchups](/college-football/matchups/) · [College Football Trends](/college-football/trends/) · [College Football Stats](/college-football/stats/) · [College Football Splits](/college-football/stats/splits/) · [College Football Teams](/college-football/teams/) · [College Football Best Bets](/college-football/best-bets/) · [College Football Betting Guide](/college-football/betting-guide/)
 
 ## Odds in other sports
 

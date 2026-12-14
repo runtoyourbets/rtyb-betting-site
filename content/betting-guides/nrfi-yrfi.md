@@ -1,5 +1,5 @@
 ---
-title: "NRFI and YRFI Explained: No Run First Inning Bets"
+title: "What Does NRFI Mean? NRFI and YRFI Explained"
 description: "What NRFI and YRFI mean, how to bet a run in the first inning, what matters (starters, top of the lineup, ballparks), and how often the first inning stays scoreless."
 updated: 2026-11-19
 ---
@@ -24,12 +24,18 @@ The first inning stayed scoreless {{mlb.1i.nrfi:season}} of the time. When the b
 
 Every ballpark is different. In 2026, the first inning stayed scoreless just 28% of the time at Coors Field in Colorado, and 63% in Baltimore. Texas (40%) and the Athletics (42%) were on the YRFI side; San Diego and Detroit (60%) on the NRFI side.
 
-## What to check
+## How I bet them
 
-- Both starters: ERA, WHIP, strikeouts, recent form.
-- The top five hitters in each lineup, against the starter's throwing hand.
-- The ballpark and the weather: wind blowing out, heat, humidity.
+NRFI and YRFI are a staple for me, and I lean NRFI when the price makes sense. Public bettors love rooting for runs and action, which often pushes up the YRFI price and leaves quiet value on six clean outs.
+
+## What I look at first
+
+- **The top five hitters, and how they hit with runners in scoring position.** Not just the top three. If the first two get on, it comes down to the 3, 4 and 5 hitters to drive them in. The second someone reaches second base, RISP is the biggest stat on the board.
+- **The starter's WHIP and walk rate, especially in the 1st inning.** You can't score if you don't get on base. Free passes kill NRFIs faster than anything.
+- **The ballpark and the weather.** Everybody knows the hitter-friendly parks to stay away from. Summer heat and humidity make the ball carry, so check the temperature and the wind before you lock anything in.
 - Day or night, and who's resting.
+
+MLB is in the off-season, so the numbers on this page are from the 2026 season until Opening Day.
 
 ## FAQ
 

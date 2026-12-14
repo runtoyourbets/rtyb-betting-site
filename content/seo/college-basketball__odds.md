@@ -33,7 +33,7 @@ With this many games, the books disagree more than in any other sport. Shop ever
 
 ## More College Basketball first half betting
 
-[College Basketball Home](/college-basketball/) · [College Basketball Matchups](/college-basketball/matchups/) · [College Basketball Trends](/college-basketball/trends/) · [College Basketball Stats](/college-basketball/stats/) · [College Basketball Splits](/college-basketball/stats/splits/) · [College Basketball Teams](/college-basketball/teams/) · [College Basketball Best Bets](/college-basketball/best-bets/) · [College Basketball Betting Guide](/college-basketball/betting-guide/)
+[College Basketball First Half Odds](/college-basketball/odds/first-half/) · [College Basketball Second Half Odds](/college-basketball/odds/second-half/) · [College Basketball Home](/college-basketball/) · [College Basketball Matchups](/college-basketball/matchups/) · [College Basketball Trends](/college-basketball/trends/) · [College Basketball Stats](/college-basketball/stats/) · [College Basketball Splits](/college-basketball/stats/splits/) · [College Basketball Teams](/college-basketball/teams/) · [College Basketball Best Bets](/college-basketball/best-bets/) · [College Basketball Betting Guide](/college-basketball/betting-guide/)
 
 ## Odds in other sports
 

@@ -1,5 +1,5 @@
 ---
-title: "What Is First-Segment Betting? First Period, Quarter, Half & Inning"
+title: "How Quarter and Half Bets Work: First-Segment Betting Explained"
 description: "First-segment betting explained: bets on just the start of the game, the first period, quarter, half, inning or five innings, in every sport, and why they settle fast."
 updated: 2026-11-19
 ---
@@ -13,6 +13,12 @@ That's what Run To Your Bets is built around.
 - **The starters play.** The first quarter is starters. The first inning and first five are the starting pitchers. You're betting the matchup you actually looked at, not the bench or the bullpen.
 - **No garbage time.** No late fouling, no empty-net goals, no backdoor covers.
 - **The lines are different.** Books cut the full game line to price the first segment, and they don't always cut it the way the games actually play out. That's where the numbers come in.
+
+## Why I bet the first segments
+
+Game script is everything. In the NBA, the starters log 7 to 8 minutes of a 12-minute 1st quarter, so you get their best punch right out of the gate. In football, teams often take their foot off the gas once a blowout gets out of hand. Early segments catch teams at full speed, before halftime adjustments, garbage time or late fouling ruin a good read.
+
+Plus, there's nothing better than getting paid by the 2nd quarter and enjoying the rest of the game stress-free. That's the heart of Run To Your Bets. Plenty can still go wrong early, like quick foul trouble or an injury. Anything can happen, but you're betting the cleanest part of the game.
 
 ## The first segment, sport by sport
 
@@ -39,9 +45,13 @@ Settle times are rough and depend on the game.
 - [First Five](/betting-guides/first-five/): the first five innings (MLB).
 - [Units](/betting-guides/units/): how Run To Your Bets counts profit and loss.
 
+## Overtime: the rule that always burns people
+
+Almost every sportsbook counts overtime in 2nd half and full-game bets. That's brutal when you have a 2nd half Under and a meaningless late shot sends the game to overtime. 1st quarter and 1st half bets never include overtime.
+
 ## The tie
 
-The big difference from full game betting: first segments end tied a lot. Think soccer: Team A, Team B or the draw. Something has to win. NHL first periods have ended tied {{nhl.1p.tie:season}} of the time this season. On a 2-way moneyline a tie is a push and you get your money back. On a 3-way, the tie is its own bet. Know which one you're on.
+First segments end tied a lot. In the spread sports (basketball and football), the 1st quarter and 1st half moneyline is 2-way: a tie is a push and you get your money back, and a pick'em spread pushes too. NHL also has a 3-way moneyline where the tie is its own bet, because first periods have ended tied {{nhl.1p.tie:season}} of the time this season. Run To Your Bets grades the 2-way. Always know your book's overtime and tie rules before you lock in a segment bet.
 
 ## FAQ
 

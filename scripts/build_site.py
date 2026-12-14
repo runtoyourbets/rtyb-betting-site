@@ -1803,8 +1803,10 @@ def main():
                   for code, info in full_data.get('summary', {}).items()}})
     odds_meta = {'title': section_title(nhl, 'odds'), 'h1': sports.h1(nhl, 'odds'), 'section': 'odds',
                  'desc': SECTION_DESC['odds'].format(label='NHL', segs='1st Period')}
+    import seg_pages
     write_light(render_page(template, 'sport', teams_menu_html, meta=odds_meta, sport=nhl,
-                            sport_body=sport_app_body(nhl, 'odds')), 'nhl/odds')
+                            sport_body=seg_pages.base_body(nhl, sport_app_body(nhl, 'odds', '<div class="sg-blocks" id="segBlocks"></div>' if seg_pages.pages(nhl) else ''))), 'nhl/odds')
+    write_seg_pages(template, nhl)   # /nhl/odds/first-period/ (Chris, Dec 14)
 
     # /nhl/stats/: the Stats page, drawn by assets/sport.js like every
     # sport's, from NHL's games in the shared shape (scripts/nhl_sport.py)

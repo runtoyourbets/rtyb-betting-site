@@ -19,7 +19,7 @@ import sports  # noqa: E402
 ROOT = os.path.join(os.path.dirname(__file__), '..')
 FILES = ['index', 'first-segment-betting', 'nhl', 'nba', 'wnba', 'mlb', 'college-basketball', 'college-baseball', 'nfl',
          'college-football', 'moneyline', 'spread', 'totals', '3-way-moneyline', 'btts', 'nrfi-yrfi',
-         'first-five', 'units']
+         'first-five', 'units', 'quarters-halves']   # + 1Q, 1H & 2H (Chris, Dec 14)
 
 
 def pages():
@@ -133,7 +133,7 @@ class PagesTest(unittest.TestCase):
 
     def test_built_pages_indexed_with_breadcrumbs(self):
         sitemap = open(os.path.join(ROOT, 'sitemap-core.xml'), encoding='utf-8').read()   # the guides live in the core sitemap (seo.write_sitemaps)
-        self.assertEqual(len(pages()), 18)
+        self.assertEqual(len(pages()), 19)
         # a switched-off sport's guide (CLAUDE.md: hidden sports stay noindexed) is
         # built but kept out of search engines and the sitemap
         hidden = {sports.guide_path(sp).lstrip('/') for sp in sports.SPORTS if not sports.is_launched(sp['key'])}

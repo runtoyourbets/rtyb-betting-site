@@ -190,8 +190,12 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   How the line is set (the segment's share of the game total and spread, a table of game totals, what really happens;
   the 2nd Half: the halftime rules of thumb fit on this season's halftime lines, fo['2h']) and three seasons of
   history. Text and FAQ: content/seo/{slug}__odds__{page}.md. The pills move between the pages without a reload
-  (sport.js segPage: pushState, then the page's title, H1, intro and blocks swap in; Back reloads). LAUNCH: NBA's
-  1Q, 1H, 2H first (Chris: review, then the other 9). Education only; the halftime model is its own project.
+  (sport.js segPage: pushState, then the page's title, H1, intro and blocks swap in; Back reloads). LAUNCH (Dec 14):
+  NBA, NFL, College Football 1Q / 1H / 2H, College Basketball 1H / 2H, NHL 1P (its lesson: the 1.5 is fixed, the
+  price moves with the game total; nhl/sport.json + the old-format history files, seg_pages._nhl_old); MLB and WNBA
+  when their seasons start. The blocks sit under The Big Numbers and Top Moves (sport_app_body's `after`). A sport
+  whose 2H spread barely follows the halftime margin (College Football) says so. Education only; the halftime model
+  is its own project. No numpy (the refresh's test step has none): seg_pages.fit is plain Python.
 - Top 5, then Premium (Chris, Dec 14; scripts/toplock_client.js in assets/access.js, template.html .pm-bar*):
   the ranked boards show Guest and Free the first 5 rows of whatever sort, filter or search is on, then a gold
   Premium bar (Chris, Dec 14, option 7: "Every team, every segment, sorted your way." per board; guests Join free, Free Go Premium) and 6 blurred rows,
@@ -405,8 +409,9 @@ how to push safely and what's still open: HANDOFF.md (read it first).
 
 ## Betting Guides
 
-Content is Markdown in content/betting-guides/ (17 files: index.md, the
-general guides and one per sport); the Glossary comes from the Definitions
+Content is Markdown in content/betting-guides/ (18 files: index.md, the
+general guides and one per sport; quarters-halves.md "What Do 1Q, 1H and 2H Mean" added Dec 14, and Chris's own
+words in units.md, nrfi-yrfi.md and first-segment-betting.md); the Glossary comes from the Definitions
 tool (content/definitions.json), never a glossary.md. Guide text says
 "Run To Your Bets" (not RTYB). Pipe tables render as the standard table; a
 "## FAQ" ("### question" + answer) becomes FAQPage data; every guide page

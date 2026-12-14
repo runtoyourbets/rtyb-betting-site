@@ -1,0 +1,51 @@
+---
+title: "What Do 1Q, 1H and 2H Mean in Betting?"
+description: "1Q, 1H and 2H explained: the first quarter, first half and second half bets, how their lines come from the game line, and when overtime counts."
+updated: 2026-12-14
+---
+1Q, 1H and 2H are the short tags sportsbooks use for parts of a game. **1Q** is the 1st quarter, **1H** the 1st half and **2H** the 2nd half. Hockey uses **1P** for the 1st period, and baseball uses **1I** for the 1st inning and **F5** for the first five innings. Each one is its own bet, with its own spread, total and moneyline, graded only on that part of the game.
+
+## The tags
+
+| Tag | Means | Sports | Overtime counts? |
+| --- | --- | --- | --- |
+| 1Q | 1st quarter | NBA, WNBA, NFL, College Football | No |
+| 1H | 1st half | NBA, WNBA, NFL, College Football, College Basketball | No |
+| 2H | 2nd half | NBA, WNBA, NFL, College Football, College Basketball | Yes, at almost every book |
+| 1P | 1st period | NHL | No |
+| 1I / F5 | 1st inning / first five innings | MLB | No |
+
+## How the lines come from the game line
+
+Books start from the full game line and cut it down. From our own saved lines:
+
+- **NBA:** the 1Q total is about 25% of the game total and the 1H about 50%. A 10-point favorite is about -3 in the 1Q and -5.5 in the 1H.
+- **College Basketball:** the 1H total is about 47% of the game total, because the 2nd half has more free throws.
+- **NFL:** the 1Q total is under a fifth of the game total, and the 1H spread runs about 60% of the game spread.
+- **2nd half lines go up at halftime.** The 2nd half total starts near half the pregame total, and the halftime score barely moves it.
+
+Each sport's segment page shows the table for this season: [NBA 1st Quarter](/nba/odds/first-quarter/), [NBA 1st Half](/nba/odds/first-half/), [NBA 2nd Half](/nba/odds/second-half/), [College Basketball 1st Half](/college-basketball/odds/first-half/), [NFL 1st Half](/nfl/odds/first-half/) and [NHL 1st Period](/nhl/odds/first-period/).
+
+## FAQ
+
+### What does 1H mean in betting?
+The 1st half. A 1H bet is graded on the first half only and settles at halftime. Overtime never counts.
+
+### What does 2H mean in betting?
+The 2nd half. It includes overtime at almost every sportsbook, so a late tie can send your 2H bet to extra time.
+
+### What does 1Q mean in betting?
+The 1st quarter, in basketball and football. Only the first 12 minutes (NBA) or 15 minutes (football) count.
+
+### What does H1 mean in college basketball?
+The same as 1H: the 1st half. College basketball plays two 20-minute halves, so there's no 1st quarter bet.
+
+### What happens if the 1st quarter or 1st half ends tied?
+The 2-way moneyline pushes and you get your money back, and a pick'em spread pushes too.
+
+## Where to go next
+
+- [How quarter and half bets work](/betting-guides/first-segment-betting/)
+- [Spread](/betting-guides/spread/)
+- [Totals](/betting-guides/totals/)
+- [Units](/betting-guides/units/)

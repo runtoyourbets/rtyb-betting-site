@@ -62,6 +62,7 @@ LOG = os.path.join(ROOT, 'betting_guides_log.json')
 # (slug, default title, one line for the cards)
 GENERAL = [
     ('first-segment-betting', 'First-Segment Betting', 'Why bet the 1st period, quarter, half, inning or first five.'),
+    ('quarters-halves', '1Q, 1H & 2H', 'What the tags mean, how the lines are set and when overtime counts.'),   # Chris, Dec 14
     ('moneyline', 'Moneyline', 'Picking the winner, and what the price means.'),
     ('spread', 'Spread', 'Covering, pushes and the -110 price.'),
     ('totals', 'Totals', 'Overs, unders and whole-number pushes.'),
@@ -74,7 +75,7 @@ GENERAL = [
 GENERAL_BY = {g[0]: g for g in GENERAL}
 GLOSSARY = ('glossary', 'Betting Glossary', 'Every term on the site, A to Z.')
 # each guide's badge: its section headers' icon tile and its card on the index
-BADGE = {'first-segment-betting': '1st', 'moneyline': 'ML', 'spread': '±', 'totals': 'O/U', 'btts': 'BT',
+BADGE = {'first-segment-betting': '1st', 'quarters-halves': '1H', 'moneyline': 'ML', 'spread': '±', 'totals': 'O/U', 'btts': 'BT',
          '3-way-moneyline': '3W', 'nrfi-yrfi': 'NR', 'first-five': 'F5', 'units': 'u', 'glossary': 'A-Z'}
 # one fixed example game per sport, shown under each bet in its guide
 EXAMPLES = os.path.join(CONTENT, 'examples.json')

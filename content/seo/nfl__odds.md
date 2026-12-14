@@ -33,7 +33,7 @@ Key numbers. 3 and 7 in the first half, and the hook on the total. Pay a little 
 
 ## More NFL first quarter and first half betting
 
-[NFL Home](/nfl/) · [NFL Matchups](/nfl/matchups/) · [NFL Trends](/nfl/trends/) · [NFL Stats](/nfl/stats/) · [NFL Splits](/nfl/stats/splits/) · [NFL Teams](/nfl/teams/) · [NFL Best Bets](/nfl/best-bets/) · [NFL Betting Guide](/nfl/betting-guide/)
+[NFL First Quarter Odds](/nfl/odds/first-quarter/) · [NFL First Half Odds](/nfl/odds/first-half/) · [NFL Second Half Odds](/nfl/odds/second-half/) · [NFL Home](/nfl/) · [NFL Matchups](/nfl/matchups/) · [NFL Trends](/nfl/trends/) · [NFL Stats](/nfl/stats/) · [NFL Splits](/nfl/stats/splits/) · [NFL Teams](/nfl/teams/) · [NFL Best Bets](/nfl/best-bets/) · [NFL Betting Guide](/nfl/betting-guide/)
 
 ## Odds in other sports
 
