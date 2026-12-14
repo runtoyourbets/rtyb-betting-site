@@ -4,8 +4,8 @@
   "updated": "2026-12-06T02:44:41Z"
  },
  "nba": {
-  "hash": "97824be96fccae8bf8c468d34679e76e70d9dc03",
-  "updated": "2026-12-14T01:37:48Z"
+  "hash": "fbd9dd90e6e24b219f23ef1fde964b8f5cbb763f",
+  "updated": "2026-12-14T03:21:13Z"
  },
  "ncaab": {
   "hash": "9b5e3e44e5dc3ac3db10481e4c1f2b73fec61911",
@@ -20,8 +20,8 @@
   "updated": "2026-12-12T22:08:32Z"
  },
  "nfl": {
-  "hash": "025f6a016e1f97ef26ef51c4295ad281b81640a3",
-  "updated": "2026-12-14T02:26:27Z"
+  "hash": "5c7e677a26129f16964b5091a7fe9b062d157d2b",
+  "updated": "2026-12-14T03:21:13Z"
  },
  "nhl": {
   "hash": "70cc6cb968a48dbeeed25e1074d3c538d46e891f",
@@ -29,16 +29,16 @@
  },
  "pages": {
   "/": {
-   "hash": "47762808a400d761e9b069f8a03f9916dca7cb4f",
-   "updated": "2026-12-14T02:53:58Z"
+   "hash": "10b72c49dc3cd9603b38122d76dcd0759f604734",
+   "updated": "2026-12-14T03:21:13Z"
   },
   "college-baseball/": {
    "hash": "66dddb5d6069671f8a2d6d9205cb1484165d8ec4",
    "updated": "2026-12-14T02:53:58Z"
   },
   "college-basketball/": {
-   "hash": "b24add1d5d90cd94f698deac6b6111e34c93f1a9",
-   "updated": "2026-12-14T02:53:58Z"
+   "hash": "4f257c0890d70e1c129803b944d8bfe4519cc1c1",
+   "updated": "2026-12-14T03:21:13Z"
   },
   "college-football/": {
    "hash": "d7ed9e9609dd6c0513c424f6c765faab9ffbffdf",
@@ -49,16 +49,16 @@
    "updated": "2026-12-14T02:53:58Z"
   },
   "nba/": {
-   "hash": "38d9fd1e051bb986803f96414bde6471858b07d0",
-   "updated": "2026-12-14T02:53:58Z"
+   "hash": "5db10b6fabd04b6a7ec9ad91eaf2f2a689bf449a",
+   "updated": "2026-12-14T03:21:13Z"
   },
   "nfl/": {
-   "hash": "cbd366c5ccdfee9b58ce978eb1978683dfb4ef9a",
-   "updated": "2026-12-14T02:53:58Z"
+   "hash": "126f8144b07e11e311bd0adcbb80058e37426be2",
+   "updated": "2026-12-14T03:21:13Z"
   },
   "nhl/": {
-   "hash": "99a3eff6ad0bda1b760eb218fbeaf2c5636ad023",
-   "updated": "2026-12-14T02:53:58Z"
+   "hash": "826554a1b3419f15018bd1601f40fd4ceba0eeb5",
+   "updated": "2026-12-14T03:21:13Z"
   },
   "wnba/": {
    "hash": "274ef46b0ce6f25bf7ac81d6e872e7ef71938262",
