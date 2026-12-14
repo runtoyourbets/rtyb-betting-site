@@ -1406,5 +1406,61 @@
    "start": "2026-12-13T23:00:00Z",
    "trend": "NYR has gone BTTS No"
   }
+ },
+ "2026-12-14": {
+  "all": {
+   "away": "EDM",
+   "chip": "EDM BTTS NO 1P · 29 OF 35",
+   "home": "MTL",
+   "id": "2026020533",
+   "sport": "nhl",
+   "start": "2026-12-15T00:30:00Z",
+   "trend": "EDM has gone BTTS No"
+  },
+  "nba": {
+   "away": "wsh",
+   "chip": "BOS UNDER 1Q TOTAL · 21 OF 26",
+   "home": "bos",
+   "id": "401910107",
+   "sport": "nba",
+   "start": "2026-12-15T00:30Z",
+   "trend": "BOS has gone Under the 1st quarter total"
+  },
+  "ncaab": {
+   "away": "towson-tigers",
+   "chip": "HOW UNDER 1H TOTAL · 8 OF 10",
+   "home": "howard-bison",
+   "id": "401926860",
+   "sport": "ncaab",
+   "start": "2026-12-15T00:00Z",
+   "trend": "HOW has gone Under the 1st half total"
+  },
+  "ncaaf": {
+   "away": "toledo-rockets",
+   "chip": "GASO COVERED 1H SPREAD · 12 OF 13",
+   "home": "georgia-southern-eagles",
+   "id": "401874410",
+   "sport": "ncaaf",
+   "start": "2026-12-22T22:00Z",
+   "trend": "GASO has covered the 1st half spread"
+  },
+  "nfl": {
+   "away": "pit",
+   "chip": "FADE BIG UNDERDOGS · 1H ML · 77% (71-21)",
+   "home": "jax",
+   "id": "401873123",
+   "sport": "nfl",
+   "start": "2026-12-15T01:15Z",
+   "trend": "Fade big underdogs (1H ML)"
+  },
+  "nhl": {
+   "away": "EDM",
+   "chip": "EDM BTTS NO 1P · 29 OF 35",
+   "home": "MTL",
+   "id": "2026020533",
+   "sport": "nhl",
+   "start": "2026-12-15T00:30:00Z",
+   "trend": "EDM has gone BTTS No"
+  }
  }
 }
