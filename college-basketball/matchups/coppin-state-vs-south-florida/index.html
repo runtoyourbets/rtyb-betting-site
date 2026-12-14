@@ -41,10 +41,12 @@
   Analytics snippet for every page of the site: the build adds it to the <head> of
   every page. Google Analytics 4 (Dec 4, 2026): account "Run To Your Bets", web stream
   runtoyourbets.com, Measurement ID G-RNCMC2241C.
-  Internal traffic (Chris, Dec 9): a browser that opened the admin, or any page with
-  ?rtyb_internal=1, is tagged traffic_type=internal (GA4 Admin > Data filters >
-  Internal Traffic leaves it out); ?rtyb_internal=0 clears the tag.
-  A visit arriving from stripe.com (back from checkout) ignores that referrer.
+  Internal traffic (Chris, Dec 9; stricter Dec 14: "it's double-triple counting me and Matt"): a browser
+  that opened the admin, any page with ?rtyb_internal=1, or a browser signed in as one of INTERNAL's
+  accounts (Chris's, Matt's; hashed, never the address) sends Google Analytics nothing at all: no page views, no events. It is
+  remembered in that browser (localStorage rtyb-internal); ?rtyb_internal=0 clears it.
+  A visit arriving from stripe.com (back from checkout) or accounts.google.com (back from Google
+  sign-in) ignores that referrer.
   Events (Dec 9): sign_up, begin_checkout and purchase come from the account pages
   (scripts/plans_pages.py) through window.rtybTrack; newsletter_signup (Dec 10) from a Running Tab
   signup (scripts/signup.py). Key events in GA4: sign_up, purchase, newsletter_signup.
@@ -55,17 +57,31 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   (function () {
-    var cfg = {}, k = 'rtyb-internal';
+    var cfg = {}, k = 'rtyb-internal', off = false, u = null;
+    // Chris's and Matt's accounts, as the first 16 hex of SHA-256 of the email (any +tag dropped): no addresses on the page
+    var INTERNAL = ['97123e62a1717a63', 'cc2ab6b6ff204cfb', '098fda353b2ca1aa'];
     try {
       var m = /[?&]rtyb_internal=([01])/.exec(location.search);
       if (m) { if (m[1] === '1') localStorage.setItem(k, '1'); else localStorage.removeItem(k); }
-      if (localStorage.getItem(k) === '1') cfg.traffic_type = 'internal';
+      u = JSON.parse(localStorage.getItem('rtyb-user') || 'null');
+      off = localStorage.getItem(k) === '1';
     } catch (e) {}
-    // back from paying: Stripe is not where the buyer came from (GA4's unwanted referrals, in code)
-    if (/(^|\.)stripe\.com$/i.test((document.referrer.split('/')[2] || ''))) cfg.ignore_referrer = 'true';
-    gtag('config', 'G-RNCMC2241C', cfg);
+    window.rtybInternal = off;
+    if (off) { window.gtag = function () {}; return; }   // the owner's browsers: nothing reaches Google Analytics
+    // back from paying or from Google sign-in: not where the visitor came from (GA4's unwanted referrals, in code)
+    if (/(^|\.)(stripe\.com|accounts\.google\.com)$/i.test((document.referrer.split('/')[2] || ''))) cfg.ignore_referrer = 'true';
+    var go = function () { gtag('config', 'G-RNCMC2241C', cfg); };
+    var em = u && u.email && String(u.email).toLowerCase().replace(/\+[^@]*@/, '@');
+    if (!em || !(window.crypto && crypto.subtle && window.TextEncoder)) { go(); return; }
+    crypto.subtle.digest('SHA-256', new TextEncoder().encode(em)).then(function (b) {
+      var h = Array.prototype.map.call(new Uint8Array(b), function (x) { return ('0' + x.toString(16)).slice(-2); }).join('').slice(0, 16);
+      if (INTERNAL.indexOf(h) >= 0) {
+        try { localStorage.setItem(k, '1'); } catch (e) {}
+        window.rtybInternal = true; window.gtag = function () {};
+      } else go();
+    }, go);
   })();
-  window.rtybTrack = function (name, params) { try { gtag('event', name, params || {}); } catch (e) {} };
+  window.rtybTrack = function (name, params) { if (window.rtybInternal) return; try { gtag('event', name, params || {}); } catch (e) {} };
 </script><!--/seo--></head>
 <body data-team-code="" data-sport="ncaab">
 <title>Coppin State vs South Florida Head to Head: First Half Results &amp; Trends | Run To Your Bets</title>
@@ -244,7 +260,7 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
-</script><script src="../../../assets/access.js?v=481abd8547"></script>
+</script><script src="../../../assets/access.js?v=b437f520a8"></script>
 
 <main>
   <nav class="gd-crumb" aria-label="Breadcrumb"><a href="../../../college-basketball/">College Basketball</a><span aria-hidden="true">›</span><a href="../../../college-basketball/matchups/">Matchups</a><span aria-hidden="true">›</span><span aria-current="page">Coppin State vs South Florida</span></nav><div class="page-head">

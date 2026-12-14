@@ -2316,6 +2316,13 @@
       new MutationObserver(soon).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
     }
     document.addEventListener('rtyb-access', soon);
+    // Google Analytics (Chris, Dec 14): which board's Premium bar gets the click (content/analytics.html rtybTrack)
+    document.addEventListener('click', function(e) {
+      var a = e.target.closest && e.target.closest('.pm-bar-go');
+      if (!a || !window.rtybTrack) return;
+      var box = a.closest('[data-pm-top]');
+      window.rtybTrack('premium_bar_click', { page: location.pathname, board: (box && box.getAttribute('data-pm-what')) || 'Day of Week segments', state: state() });
+    });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

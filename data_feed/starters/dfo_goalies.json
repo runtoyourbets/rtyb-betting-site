@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-14T15:32Z",
+ "fetched": "2026-12-14T15:51Z",
  "days": {
   "2026-12-14": [
    {
@@ -31,9 +31,9 @@
     },
     "hg": {
      "name": "Joseph Woll",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Woll will start vs. Florida on Monday.",
+     "src": "Philadelphia Flyers"
     }
    },
    {

@@ -41,10 +41,12 @@
   Analytics snippet for every page of the site: the build adds it to the <head> of
   every page. Google Analytics 4 (Dec 4, 2026): account "Run To Your Bets", web stream
   runtoyourbets.com, Measurement ID G-RNCMC2241C.
-  Internal traffic (Chris, Dec 9): a browser that opened the admin, or any page with
-  ?rtyb_internal=1, is tagged traffic_type=internal (GA4 Admin > Data filters >
-  Internal Traffic leaves it out); ?rtyb_internal=0 clears the tag.
-  A visit arriving from stripe.com (back from checkout) ignores that referrer.
+  Internal traffic (Chris, Dec 9; stricter Dec 14: "it's double-triple counting me and Matt"): a browser
+  that opened the admin, any page with ?rtyb_internal=1, or a browser signed in as one of INTERNAL's
+  accounts (Chris's, Matt's; hashed, never the address) sends Google Analytics nothing at all: no page views, no events. It is
+  remembered in that browser (localStorage rtyb-internal); ?rtyb_internal=0 clears it.
+  A visit arriving from stripe.com (back from checkout) or accounts.google.com (back from Google
+  sign-in) ignores that referrer.
   Events (Dec 9): sign_up, begin_checkout and purchase come from the account pages
   (scripts/plans_pages.py) through window.rtybTrack; newsletter_signup (Dec 10) from a Running Tab
   signup (scripts/signup.py). Key events in GA4: sign_up, purchase, newsletter_signup.
@@ -55,17 +57,31 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   (function () {
-    var cfg = {}, k = 'rtyb-internal';
+    var cfg = {}, k = 'rtyb-internal', off = false, u = null;
+    // Chris's and Matt's accounts, as the first 16 hex of SHA-256 of the email (any +tag dropped): no addresses on the page
+    var INTERNAL = ['97123e62a1717a63', 'cc2ab6b6ff204cfb', '098fda353b2ca1aa'];
     try {
       var m = /[?&]rtyb_internal=([01])/.exec(location.search);
       if (m) { if (m[1] === '1') localStorage.setItem(k, '1'); else localStorage.removeItem(k); }
-      if (localStorage.getItem(k) === '1') cfg.traffic_type = 'internal';
+      u = JSON.parse(localStorage.getItem('rtyb-user') || 'null');
+      off = localStorage.getItem(k) === '1';
     } catch (e) {}
-    // back from paying: Stripe is not where the buyer came from (GA4's unwanted referrals, in code)
-    if (/(^|\.)stripe\.com$/i.test((document.referrer.split('/')[2] || ''))) cfg.ignore_referrer = 'true';
-    gtag('config', 'G-RNCMC2241C', cfg);
+    window.rtybInternal = off;
+    if (off) { window.gtag = function () {}; return; }   // the owner's browsers: nothing reaches Google Analytics
+    // back from paying or from Google sign-in: not where the visitor came from (GA4's unwanted referrals, in code)
+    if (/(^|\.)(stripe\.com|accounts\.google\.com)$/i.test((document.referrer.split('/')[2] || ''))) cfg.ignore_referrer = 'true';
+    var go = function () { gtag('config', 'G-RNCMC2241C', cfg); };
+    var em = u && u.email && String(u.email).toLowerCase().replace(/\+[^@]*@/, '@');
+    if (!em || !(window.crypto && crypto.subtle && window.TextEncoder)) { go(); return; }
+    crypto.subtle.digest('SHA-256', new TextEncoder().encode(em)).then(function (b) {
+      var h = Array.prototype.map.call(new Uint8Array(b), function (x) { return ('0' + x.toString(16)).slice(-2); }).join('').slice(0, 16);
+      if (INTERNAL.indexOf(h) >= 0) {
+        try { localStorage.setItem(k, '1'); } catch (e) {}
+        window.rtybInternal = true; window.gtag = function () {};
+      } else go();
+    }, go);
   })();
-  window.rtybTrack = function (name, params) { try { gtag('event', name, params || {}); } catch (e) {} };
+  window.rtybTrack = function (name, params) { if (window.rtybInternal) return; try { gtag('event', name, params || {}); } catch (e) {} };
 </script><!--/seo--></head>
 <body data-sport-slug="college-basketball" data-team-code="" data-sport="ncaab">
 <title>Northeast (NEC) Basketball Betting: Odds, Records & Trends | Run To Your Bets</title>
@@ -244,7 +260,7 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
-</script><script src="../../../assets/access.js?v=481abd8547"></script>
+</script><script src="../../../assets/access.js?v=b437f520a8"></script>
 
 <main>
   <div class="page-head">
@@ -343,20 +359,20 @@
 <p>In 2026-27, NEC teams are <span class="nw">36-66</span> straight up and <span class="nw">39-51-0</span> against the 1st Half spread in non-conference games, No. 31 of 31 conferences on Run To Your Bets.</p>
 <p>Conference play tightens NEC lines: teams know each other, and home court matters more than it does in November. Run To Your Bets tracks the 1st Half spread, total and moneyline next to the full game for every NEC game, so you can see which teams start fast and which close, and whether the 1st Half or the game is the better bet.</p>
 <h3>NEC by the numbers, 2026-27</h3>
-<ul><li><strong>Best 1st Half spread team:</strong> <a href="../../../college-basketball/teams/fairleigh-dickinson-knights/">Fairleigh Dickinson</a>, 67% (<span class="nw">6-3-0</span>)</li><li><strong>Best 1st Half Over team:</strong> <a href="../../../college-basketball/teams/fairleigh-dickinson-knights/">Fairleigh Dickinson</a>, Overs 78% of the time (<span class="nw">7-2</span>)</li><li><strong>Wins the 1st Half most:</strong> <a href="../../../college-basketball/teams/new-haven-chargers/">New Haven</a>, 45% (<span class="nw">5-6</span>)</li><li><strong>Against other conferences:</strong> 43% against the 1st Half spread (<span class="nw">39-51-0</span>), No. 31 of the 31 conferences here; Overs 40% (<span class="nw">36-54</span>)</li><li><strong>2025-26 NEC Tournament champion:</strong> <a href="../../../college-basketball/teams/long-island-university-sharks/">Long Island University</a>, <span class="nw">79-70</span> over Mercyhurst in the final</li><li><strong>Biggest win:</strong> <a href="../../../college-basketball/teams/chicago-state-cougars/">Chicago State</a> <span class="nw">81-62</span> over California Baptist (Nov 11)</li></ul>
+<ul><li><strong>Best 1st Half spread team:</strong> <a href="../../../college-basketball/teams/stonehill-skyhawks/">Stonehill</a>, 67% (<span class="nw">6-3-0</span>)</li><li><strong>Best 1st Half Over team:</strong> <a href="../../../college-basketball/teams/fairleigh-dickinson-knights/">Fairleigh Dickinson</a>, Overs 78% of the time (<span class="nw">7-2</span>)</li><li><strong>Wins the 1st Half most:</strong> <a href="../../../college-basketball/teams/central-connecticut-blue-devils/">Central Connecticut</a>, 45% (<span class="nw">5-6</span>)</li><li><strong>Against other conferences:</strong> 43% against the 1st Half spread (<span class="nw">39-51-0</span>), No. 31 of the 31 conferences here; Overs 40% (<span class="nw">36-54</span>)</li><li><strong>2025-26 NEC Tournament champion:</strong> <a href="../../../college-basketball/teams/long-island-university-sharks/">Long Island University</a>, <span class="nw">79-70</span> over Mercyhurst in the final</li><li><strong>Biggest win:</strong> <a href="../../../college-basketball/teams/chicago-state-cougars/">Chicago State</a> <span class="nw">81-62</span> over California Baptist (Nov 11)</li></ul>
 <h3>How to read this page</h3>
 <p>Standings is the Teams index for all 10 NEC teams: pick a segment, a market and Home or Away, and switch between conference games, all games and non-conference games. Under it: the next NEC matchups, the best prices, current streaks and trends, each with a link to the full page for NEC teams. Records are graded at the closing line; pushes count in the record, not the %.</p>
 <h2 class="gd-sh">More Basketball conferences</h2>
 <div class="gd-pills"><a class="gd-pill" href="../../../college-basketball/conferences/acc/" aria-label="ACC" title="ACC"><span>ACC</span></a><a class="gd-pill" href="../../../college-basketball/conferences/big-ten/" aria-label="Big Ten" title="Big Ten"><span>Big Ten</span></a><a class="gd-pill" href="../../../college-basketball/conferences/big-12/" aria-label="Big 12" title="Big 12"><span>Big 12</span></a><a class="gd-pill" href="../../../college-basketball/conferences/big-east/" aria-label="Big East" title="Big East"><span>Big East</span></a><a class="gd-pill" href="../../../college-basketball/conferences/sec/" aria-label="SEC" title="SEC"><span>SEC</span></a><a class="gd-pill" href="../../../college-basketball/conferences/america-east/" aria-label="America East" title="America East"><span>America East</span></a><a class="gd-pill" href="../../../college-basketball/conferences/american/" aria-label="American" title="American"><span>American</span></a><a class="gd-pill" href="../../../college-basketball/conferences/atlantic-sun/" aria-label="ASUN" title="ASUN"><span>ASUN</span></a><a class="gd-pill" href="../../../college-basketball/conferences/atlantic-10/" aria-label="Atlantic 10" title="Atlantic 10"><span>Atlantic 10</span></a><a class="gd-pill" href="../../../college-basketball/conferences/big-sky/" aria-label="Big Sky" title="Big Sky"><span>Big Sky</span></a><a class="gd-pill" href="../../../college-basketball/conferences/big-south/" aria-label="Big South" title="Big South"><span>Big South</span></a><a class="gd-pill" href="../../../college-basketball/conferences/big-west/" aria-label="Big West" title="Big West"><span>Big West</span></a><a class="gd-pill" href="../../../college-basketball/conferences/cusa/" aria-label="C-USA" title="C-USA"><span>C-USA</span></a><a class="gd-pill" href="../../../college-basketball/conferences/coastal-athletic-association/" aria-label="CAA" title="CAA"><span>CAA</span></a><a class="gd-pill" href="../../../college-basketball/conferences/horizon-league/" aria-label="Horizon" title="Horizon"><span>Horizon</span></a><a class="gd-pill" href="../../../college-basketball/conferences/ivy-league/" aria-label="Ivy League" title="Ivy League"><span>Ivy League</span></a><a class="gd-pill" href="../../../college-basketball/conferences/metro/" aria-label="MAAC" title="MAAC"><span>MAAC</span></a><a class="gd-pill" href="../../../college-basketball/conferences/mac/" aria-label="MAC" title="MAC"><span>MAC</span></a><a class="gd-pill" href="../../../college-basketball/conferences/mid-eastern-athletic/" aria-label="MEAC" title="MEAC"><span>MEAC</span></a><a class="gd-pill" href="../../../college-basketball/conferences/mountain-west/" aria-label="Mountain West" title="Mountain West"><span>Mountain West</span></a><a class="gd-pill" href="../../../college-basketball/conferences/missouri-valley/" aria-label="MVC" title="MVC"><span>MVC</span></a><a class="gd-pill" href="../../../college-basketball/conferences/ohio-valley/" aria-label="OVC" title="OVC"><span>OVC</span></a><a class="gd-pill" href="../../../college-basketball/conferences/patriot-league/" aria-label="Patriot" title="Patriot"><span>Patriot</span></a><a class="gd-pill" href="../../../college-basketball/conferences/southern/" aria-label="SoCon" title="SoCon"><span>SoCon</span></a><a class="gd-pill" href="../../../college-basketball/conferences/southland/" aria-label="Southland" title="Southland"><span>Southland</span></a><a class="gd-pill" href="../../../college-basketball/conferences/summit-league/" aria-label="Summit" title="Summit"><span>Summit</span></a><a class="gd-pill" href="../../../college-basketball/conferences/sun-belt/" aria-label="Sun Belt" title="Sun Belt"><span>Sun Belt</span></a><a class="gd-pill" href="../../../college-basketball/conferences/southwestern-athletic/" aria-label="SWAC" title="SWAC"><span>SWAC</span></a><a class="gd-pill" href="../../../college-basketball/conferences/united-athletic/" aria-label="UAC" title="UAC"><span>UAC</span></a><a class="gd-pill" href="../../../college-basketball/conferences/west-coast/" aria-label="WCC" title="WCC"><span>WCC</span></a></div>
 <h2 class="gd-sh">FAQ</h2>
 <h3>Which NEC team covers the 1st Half spread most?</h3>
-<p>Fairleigh Dickinson, at 67% (<span class="nw">6-3-0</span>) against the 1st Half spread in 2026-27.</p>
+<p>Stonehill, at 67% (<span class="nw">6-3-0</span>) against the 1st Half spread in 2026-27.</p>
 <h3>Do NEC games go Over the 1st Half total?</h3>
 <p>NEC non-conference games have gone Over the 1st Half total 40% of the time (<span class="nw">36-54</span>) in 2026-27.</p>
 <h3>How does the NEC do against other conferences?</h3>
 <p>NEC teams are <span class="nw">39-51-0</span> (43%) against the 1st Half spread in non-conference games in 2026-27, No. 31 of the 31 conferences on Run To Your Bets.</p>
 <h3>Who won the last NEC Tournament?</h3>
-<p>Long Island University beat Mercyhurst <span class="nw">79-70</span> in the 2025-26 NEC Tournament final.</p></div></div></details><script type="application/ld+json" data-seo-text>{"@context": "https://schema.org", "@graph": [{"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which NEC team covers the 1st Half spread most?", "acceptedAnswer": {"@type": "Answer", "text": "Fairleigh Dickinson, at 67% (6-3-0) against the 1st Half spread in 2026-27."}}, {"@type": "Question", "name": "Do NEC games go Over the 1st Half total?", "acceptedAnswer": {"@type": "Answer", "text": "NEC non-conference games have gone Over the 1st Half total 40% of the time (36-54) in 2026-27."}}, {"@type": "Question", "name": "How does the NEC do against other conferences?", "acceptedAnswer": {"@type": "Answer", "text": "NEC teams are 39-51-0 (43%) against the 1st Half spread in non-conference games in 2026-27, No. 31 of the 31 conferences on Run To Your Bets."}}, {"@type": "Question", "name": "Who won the last NEC Tournament?", "acceptedAnswer": {"@type": "Answer", "text": "Long Island University beat Mercyhurst 79-70 in the 2025-26 NEC Tournament final."}}]}]}</script>
+<p>Long Island University beat Mercyhurst <span class="nw">79-70</span> in the 2025-26 NEC Tournament final.</p></div></div></details><script type="application/ld+json" data-seo-text>{"@context": "https://schema.org", "@graph": [{"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which NEC team covers the 1st Half spread most?", "acceptedAnswer": {"@type": "Answer", "text": "Stonehill, at 67% (6-3-0) against the 1st Half spread in 2026-27."}}, {"@type": "Question", "name": "Do NEC games go Over the 1st Half total?", "acceptedAnswer": {"@type": "Answer", "text": "NEC non-conference games have gone Over the 1st Half total 40% of the time (36-54) in 2026-27."}}, {"@type": "Question", "name": "How does the NEC do against other conferences?", "acceptedAnswer": {"@type": "Answer", "text": "NEC teams are 39-51-0 (43%) against the 1st Half spread in non-conference games in 2026-27, No. 31 of the 31 conferences on Run To Your Bets."}}, {"@type": "Question", "name": "Who won the last NEC Tournament?", "acceptedAnswer": {"@type": "Answer", "text": "Long Island University beat Mercyhurst 79-70 in the 2025-26 NEC Tournament final."}}]}]}</script>
 <script>
 (function() {
   'use strict';
