@@ -1027,11 +1027,12 @@ def write_seg_pages(template, sp):
     import seg_pages
     for k in seg_pages.pages(sp):
         meta = seg_pages.meta(sp, k)
-        html = render_page(template, 'sport', '', meta=meta, sport=sp, sport_body=seg_pages.body(sp, k, sport_app_body(sp, 'odds')))
+        # the segment's blocks under The Big Numbers and Top Moves (Chris, Dec 14)
+        html = render_page(template, 'sport', '', meta=meta, sport=sp, sport_body=seg_pages.body(sp, k, sport_app_body(sp, 'odds', seg_pages.blocks(sp, k))))
         write_light(html, seg_pages.rel(sp, k))
 
 
-def sport_app_body(sp, section):
+def sport_app_body(sp, section, after=''):
     """A section page's body: the app assets/sport.js draws into, then the
     How to read box where the page type has one. The Odds page opens with
     The Big Numbers (scripts/bignums.py), under the H1."""
@@ -1041,7 +1042,7 @@ def sport_app_body(sp, section):
     chips = bignums.odds_chips(bool(bn)) if section == 'odds' else ''
     under = (bn + (bignums.ODDS_JS if bn else '') + bignums.top_moves([sp], '__ROOT__/')) if section == 'odds' else ''
     return (chips + (trends_tabs_html(sp, 'trends') if section == 'trends' else '') + f'<div id="sportApp" data-section="{section}"><div class="no-games-note">Loading&hellip;</div>'
-            f'<noscript>This page needs JavaScript.</noscript></div>' + under + how_to_read_html(sp, section)
+            f'<noscript>This page needs JavaScript.</noscript></div>' + under + after + how_to_read_html(sp, section)
             + (front.running_tab() if section == 'trends' else ''))   # the Get the Tab lock's signup box
 
 
@@ -1442,7 +1443,7 @@ def build_other_sports(template):
                 body = sport_app_body(sp, section)
                 if section == 'odds':
                     import seg_pages
-                    body = seg_pages.base_body(sp, body)   # the pills move to /odds/first-half/... (Chris, Dec 14)
+                    body = seg_pages.base_body(sp, sport_app_body(sp, section, '<div class="sg-blocks" id="segBlocks"></div>' if seg_pages.pages(sp) else ''))
                 html = render_page(template, 'sport', '', meta=meta, sport=sp, sport_body=body)
             else:
                 html = render_page(template, 'empty', '', meta=meta, sport=sp, empty_html=empty_state_html(sp, section))

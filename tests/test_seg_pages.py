@@ -37,7 +37,10 @@ class SegPagesTest(unittest.TestCase):
         self.assertIn('data-seg-page="1h"', out)
         self.assertIn('data-seg-pages=', out)
         out = seg_pages.base_body(self.sp, base)
-        self.assertIn('<div class="sg-blocks" id="segBlocks"></div>', out)
+        self.assertIn('data-seg-pages=', out)
+        # the blocks sit under The Big Numbers and Top Moves (Chris, Dec 14): sport_app_body's `after`
+        src = open(os.path.join(os.path.dirname(seg_pages.__file__), 'build_site.py'), encoding='utf-8').read()
+        self.assertIn("+ under + after + how_to_read_html", src)
 
 
 if __name__ == '__main__':

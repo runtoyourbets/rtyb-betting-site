@@ -178,19 +178,12 @@ def how_set(sp, k, R):
     sr = mean([r['s'] / r['gs'] for r in S]) if len(S) >= 30 else None
     share = sum(r['pts'] for r in T) / sum(r['gpts'] for r in T)
     ow, ol = wl([r['pts'] - r['t'] for r in T])
-    body = (f'<p class="sg-lead">The {seg} total is about <b>{round(100 * tr)}% of the game total</b>. Take the game total, '
-            f'work out that share, and that&rsquo;s your starting number. Then move up or down from there.</p>'
+    body = (f'<p class="sg-lead">{seg} total &asymp; <b>{round(100 * tr)}% of the game total</b>. Start there, then adjust.</p>'
             f'<table class="sg-tbl"><thead><tr><th scope="col">Game total</th><th scope="col">{seg} total the books post</th></tr></thead>'
             f'<tbody>{tbl}</tbody></table>'
-            + (f'<p>Spreads scale differently: the {seg} spread is about <b>{round(100 * sr)}% of the game spread</b>, so a '
-               f'10-point favorite is about {half5(10 * sr)} in the {seg}.'
-               + (' Favorites are priced a little stronger early than a straight share of the game.' if sr > tr + 0.01 else '')
-               + '</p>' if sr else '')
-            + f'<p><b>What really happens:</b> the {seg} has produced {round(100 * share, 1):g}% of the points this season, '
-              f'and the {seg} Over has hit {rate(ow, ol)}.'
-            + (' The books price it a little high, so the Under has the edge so far.' if ow < ol and share < tr else
-               ' The Over has had the better of it so far.' if ow > ol else '') + '</p>'
-            f'<p class="sg-note">From {len(T)} {sp["label"]} games this season with both lines saved. Updated every build.</p>')
+            + (f'<p>Spread &asymp; <b>{round(100 * sr)}% of the game spread</b>: a 10-point favorite is about -{half5(10 * sr)}.</p>' if sr else '')
+            + f'<p><b>This season:</b> the {seg} scores {round(100 * share, 1):g}% of the points; the Over is {rate(ow, ol)}.</p>'
+            f'<p class="sg-note">{len(T)} games this season.</p>')
     return card(f'How the {seg} line is set', body)
 
 
@@ -206,9 +199,8 @@ def halftime(sp, R):
     ex = [(G, G // 2 + 20), (G, G // 2 - 10), (G, G // 2)]
     ex_t = ''.join(f'<tr><td>{g}</td><td>{p}</td><td>{g - p}</td><td>{half5(c[0] + c[1] * g / 2 + c[2] * (p - g / 2))}</td></tr>' for g, p in ex)
     ow, ol = wl([r['pts'] - r['t'] for r in T])
-    body = (f'<p class="sg-lead">Most people take the game total, subtract the 1st Half points and call that the 2nd Half '
-            f'total. <b>The books don&rsquo;t.</b> They start the 2nd Half at about half the game total, and a hot or cold '
-            f'1st Half barely moves it.</p>'
+    body = (f'<p class="sg-lead">It&rsquo;s not the game total minus the 1st Half. <b>Books start at about half the game total</b>, '
+            f'and the halftime score barely moves it.</p>'
             f'<table class="sg-tbl"><thead><tr><th scope="col">Game total</th><th scope="col">1st Half points</th>'
             f'<th scope="col">What&rsquo;s left</th><th scope="col">2nd Half total the books post</th></tr></thead><tbody>{ex_t}</tbody></table>')
     if len(S) >= 30:
@@ -220,15 +212,13 @@ def halftime(sp, R):
         frac = {2: 'half', 3: 'a third', 4: 'a quarter', 5: 'a fifth', 6: 'a sixth', 7: 'a seventh', 8: 'an eighth'}.get(int(round(1 / part)) if part > 0.05 else 0, f'{round(100 * part)}%')
         tr = [r for r in S if r['gs'] <= -6 and r['m1'] < 0]
         cw, cl = wl([r['m'] + r['s'] for r in tr])
-        body += (f'<p><b>The spread:</b> the 2nd Half spread is about <b>{round(100 * share)}% of the game spread</b>, then '
-                 f'about <b>{frac} of the halftime margin</b> goes to the team that&rsquo;s behind. The books expect the better '
-                 f'team to bounce back, but only part of the way.</p>'
+        body += (f'<p><b>Spread:</b> &asymp; <b>{round(100 * share)}% of the game spread</b>, plus about {frac} of the halftime '
+                 f'margin to the team that&rsquo;s behind.</p>'
                  f'<table class="sg-tbl"><thead><tr><th scope="col">Pregame line and halftime score</th><th scope="col">2nd Half line</th></tr></thead>'
                  f'<tbody>{rows_}</tbody></table>'
-                 + (f'<p>Home favorites of 6 or more who were behind at the half covered the 2nd Half {rate(cw, cl)} this season.</p>' if cw + cl >= 10 else ''))
-    body += (f'<p><b>What really happens:</b> the 2nd Half Over has hit {rate(ow, ol)} this season.</p>'
-             f'<p class="sg-note">From {len(T)} {sp["label"]} games this season with the halftime lines saved. Updated every build. '
-             f'These are rules of thumb to read a halftime line, not picks.</p>')
+                 + (f'<p>Home favorites of 6+ trailing at the half: {rate(cw, cl)} 2nd Half covers.</p>' if cw + cl >= 10 else ''))
+    body += (f'<p><b>This season:</b> the 2nd Half Over is {rate(ow, ol)}.</p>'
+             f'<p class="sg-note">{len(T)} games this season. Rules of thumb, not picks.</p>')
     return card('How the 2nd Half line is set', body)
 
 
@@ -243,7 +233,7 @@ def history(sp, k, S):
                  f'<td data-l="Over">{rate(*x["over"])}</td><td data-l="Favorites">{rate(*x["fav"])}</td><td data-l="Home">{rate(*x["home"])}</td></tr>' for lab, x in lines)
     return card(f'{sp["label"]} {seg} history', f'<table class="sg-tbl sg-hist"><thead><tr><th scope="col">Season</th><th scope="col">Games</th>'
                 f'<th scope="col">Avg total</th><th scope="col">Over</th><th scope="col">Favorites cover</th><th scope="col">Home cover</th></tr></thead>'
-                f'<tbody>{tr}</tbody></table><p class="sg-note">Games with a saved {seg} line. Pushes left out.</p>')
+                f'<tbody>{tr}</tbody></table><p class="sg-note">Pushes left out.</p>')
 
 
 def teams_of(sp):
@@ -370,28 +360,18 @@ SEG_JS_NOTE = 'assets/sport.js segPage: the pills move between these pages witho
 
 
 def body(sp, k, base_body):
-    """The Odds page's body (build_site.sport_app_body) opened on segment k, with its blocks under the board."""
+    """The Odds page's body (build_site.sport_app_body, the blocks already under Top Moves) opened on segment k."""
     m = json.dumps(page_map(sp), separators=(',', ':'))
-    out = base_body.replace('<div id="sportApp" data-section="odds">',
-                            f'<div id="sportApp" data-section="odds" data-seg-page="{k}" data-seg-pages=\'{m}\'>', 1)
-    i = out.find('</noscript></div>')
-    if i >= 0:
-        i += len('</noscript></div>')
-        out = out[:i] + blocks(sp, k) + out[i:]
-    return out
+    return base_body.replace('<div id="sportApp" data-section="odds">',
+                             f'<div id="sportApp" data-section="odds" data-seg-page="{k}" data-seg-pages=\'{m}\'>', 1)
 
 
 def base_body(sp, base):
-    """The main Odds page: the same page map, and an empty spot the segment pages' blocks swap into."""
+    """The main Odds page: the same page map (its empty #segBlocks comes from sport_app_body)."""
     if not pages(sp):
         return base
     m = json.dumps(page_map(sp), separators=(',', ':'))
-    out = base.replace('<div id="sportApp" data-section="odds">', f'<div id="sportApp" data-section="odds" data-seg-pages=\'{m}\'>', 1)
-    i = out.find('</noscript></div>')
-    if i >= 0:
-        i += len('</noscript></div>')
-        out = out[:i] + '<div class="sg-blocks" id="segBlocks"></div>' + out[i:]
-    return out
+    return base.replace('<div id="sportApp" data-section="odds">', f'<div id="sportApp" data-section="odds" data-seg-pages=\'{m}\'>', 1)
 
 
 def meta(sp, k):
