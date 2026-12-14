@@ -8,15 +8,24 @@
  "start": "2026-12-15T03:00:00Z",
  "status": "draft",
  "headline": "Canucks vs Sharks Best Bets, Picks & Predictions: 1st Period (Dec 14)",
- "dek": "Vancouver Canucks at San Jose Sharks in the 1st period: two slow starters, a 1.5 total at -154 and a Sharks 1P line that slid from -175 to -165.",
+ "dek": "Vancouver is 1-9 in its last 10 and has scored first once in that stretch, and the Sharks get Lankinen in net tonight at SAP Center.",
  "summary": [
-  "Canucks visit the Sharks on Monday at 10:00 PM ET, and both teams rarely win the 1st period.",
-  "The 1st period total sits at 1.5, with the Over at -154 and the Under at +120.",
-  "Expect a sloppy opening 20 minutes in which goals show up more often than a clean winner."
+  "Canucks at Sharks, Monday at 10:00 PM ET on NBCSCA.",
+  "Vancouver is 7-28 this season, 1-9 in its last 10 and 2-8 on the puck line in that stretch.",
+  "Kevin Lankinen starts for Vancouver: 2 wins in 11 starts, about 5 goals allowed a game."
  ],
- "take": "The Vancouver Canucks and San Jose Sharks meet Monday night at 10:00 PM ET on NBCSCA. The 1st period is the whole story here. Neither team has a habit of winning it.\n\nThe Sharks have won the 1st period just 5 times in 25 decided games (20%). At home it is 3-8. The Canucks are not much better at 7-17 (29%), though they are 5-8 on the road. That is two clubs that tend to fall behind early. Somebody has to win the opening frame on Monday, and the records say neither one does it often.\n\nThe goals still come, though. Both teams have cleared a 1.5 1st period total in more than 60% of their games. Vancouver is 22-13 to the Over. San Jose is 22-14. The early scoring is there even when the early wins are not.\n\nThe market made the Sharks the 1st period favorite at -175. That has come down to -165, while the Canucks have held at +140 the whole way. The total has not moved off 1.5. The Over is priced at -154, so the books expect goals too.",
+ "take": "Vancouver's a fade until it proves otherwise. The Canucks are 1-9 in their last 10, and they've scored first once in that stretch. Saturday's 3-2 win in LA came against a tired Kings team. Don't let it fool you.\n\nKevin Lankinen gets the start, and that's a problem for Vancouver. He has 2 wins in 11 starts and has given up 54 goals. Yaroslav Askarov has been the steadier goalie, allowing about 3.6 a game.\n\nSan Jose isn't good early. The Sharks are 5-20-11 in 1st Periods and have allowed a 1st Period goal in 30 of 36 games, so I'm not touching them before the 2nd. But over 60 minutes, give me the Sharks on the puck line at plus money and let Vancouver be Vancouver.",
  "angle": "### How the 1st period plays\n\nStart with who wins the opening frame. The Sharks are 5-20 (20%) in the 1st period this season. They are 3-8 (27%) at home. The Canucks are 7-17 (29%) overall and 7-16 (30%) as underdogs. On the road they climb to 5-8 (38%).\n\nThe line does not match the records. San Jose opened -175 in the 1st period and now sits at -165. Vancouver has stayed at +140. That 10-cent drop on the Sharks is the only move on this board. Across the league this season, big 1st period favorites are 80-37, which is the backdrop for that price.\n\n### The 1.5 total\n\nThe Over numbers are the strongest in this packet. Vancouver has gone Over 1.5 in the 1st period 22-13 (63%), and 22-12 (65%) as an underdog. San Jose is 22-14 (61%) overall and 13-6 (68%) on the road. At home the Sharks drop to 9-8 (53%). The Over costs -154 at its best price, and the Under is +120.\n\nBoth teams scoring is a different question. Vancouver has seen both teams score in the 1st period only 14 of 35 times (40%), and 7-12 on the road. San Jose sits at 18-18 (50%) and 8-9 at home. So when these games go Over early, it is often one team doing the scoring.",
- "bets": [],
+ "bets": [
+  {
+   "seg": "game",
+   "mk": "ats",
+   "side": "home",
+   "line": -1.5,
+   "price": 120,
+   "u": 1
+  }
+ ],
  "bf_off": [],
  "image": null,
  "go_live": null,
@@ -24,7 +33,7 @@
  "pin": false,
  "team_pages": true,
  "published": null,
- "updated": "2026-12-14T00:41:12Z",
+ "updated": "2026-12-14T23:43:22Z",
  "drafted": {
   "model": "claude-opus-5-5",
   "at": "2026-12-14T00:41:12Z"
