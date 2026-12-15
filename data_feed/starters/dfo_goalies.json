@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-15T17:03Z",
+ "fetched": "2026-12-15T17:23Z",
  "days": {
   "2026-12-15": [
    {
@@ -59,9 +59,9 @@
     "start": "2026-12-16T00:00:00.000Z",
     "ag": {
      "name": "Joonas Korpisalo",
-     "status": "likely",
-     "news": "Korpisalo was the first goalie off the ice at New York's morning skate.",
-     "src": "Peter Baugh"
+     "status": "confirmed",
+     "news": "Korpisalo will start in New Jersey on Tuesday.",
+     "src": "Andrew Crane"
     },
     "hg": {
      "name": "Connor Hellebuyck",
@@ -184,9 +184,9 @@
     },
     "hg": {
      "name": "Jake Oettinger",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "likely",
+     "news": "Oettinger was the first goalie off the ice at Dallas' morning skate.",
+     "src": "Bruce LeVine"
     }
    }
   ],

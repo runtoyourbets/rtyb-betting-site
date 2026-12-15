@@ -4371,6 +4371,44 @@
   .fu-r-p { font-family: var(--ff-body); font-size: var(--fs-num); font-weight: var(--fw-num); color: var(--text); }
   /* the written part at the bottom */
   .fu-hubbox { max-width: 520px; }
+  /* Run It Back (Chris, Dec 15; scripts/run_it_back.py): last night's games, every sport */
+  .rb-page { max-width: 860px; }
+  .rb-kick { margin: 30px 0 6px; font-family: var(--ff-display); font-size: var(--fs-section); font-weight: var(--fw-section); color: var(--chip-gold-text); }
+  .rb-label { display: block; margin-bottom: 4px; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--text-muted); }
+  .rb-dek { margin: 6px 0 8px; font-family: var(--ff-body); font-size: var(--fs-lede); font-weight: var(--fw-body); line-height: 1.5; color: var(--text); }
+  .rb-by { margin: 0 0 14px; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); font-style: italic; color: var(--text-muted); }
+  .rb-pills { margin: 0 0 8px; }
+  .rb-sec { margin-top: 30px; padding-top: 18px; border-top: 1px solid var(--border-soft); }
+  .rb-h { display: flex; align-items: center; gap: 10px; margin: 0 0 4px; font-family: var(--ff-display); font-size: var(--fs-section); font-weight: var(--fw-section); color: var(--text); text-transform: uppercase; }
+  .rb-h .sport-icon { width: 24px; height: 24px; flex: none; }
+  .rb-h2 { margin: 30px 0 10px; font-family: var(--ff-display); font-size: var(--fs-section); font-weight: var(--fw-section); color: var(--text); text-transform: uppercase; }
+  .rb-sum { margin: 0 0 10px; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
+  .rb-sec > p:not(.rb-sum):not(.rb-lead) { margin: 0 0 10px; font-family: var(--ff-read); font-size: var(--fs-read); font-weight: var(--fw-body); line-height: var(--lh-read); color: var(--text); }
+  .rb-lead { margin: 0 0 12px; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); color: var(--text-muted); }
+  .rb-lead b { font-weight: var(--fw-team); color: var(--text); }
+  .rb-boxes { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; margin: 8px 0 10px; }
+  .rb-box { padding: 12px 14px 4px; border: 1px solid var(--card-border); border-radius: var(--card-radius); background: var(--panel); }
+  .rb-bh { margin: 0 0 4px; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--text-muted); }
+  .rb-rows { list-style: none; margin: 0; padding: 0; }
+  .rb-row { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-top: 1px solid var(--border-soft); }
+  .rb-row:first-child { border-top: 0; }
+  .rb-logos { display: inline-flex; gap: 2px; flex: none; }
+  .rb-t { display: flex; flex-direction: column; min-width: 0; flex: 1; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); color: var(--text); }
+  .rb-t b { font-weight: var(--fw-team); }
+  .rb-mu { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
+  .rb-pill { flex: none; padding: 2px 9px; border-radius: 999px; white-space: nowrap; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-team); color: var(--text); }
+  .rb-win { background: var(--win-bg); border: 1px solid var(--win-line); }
+  .rb-loss { background: var(--loss-bg); border: 1px solid var(--loss-line); }
+  .rb-over { background: var(--warm-bg); border: 1px solid var(--warm-line); }
+  .rb-under { background: var(--cool-bg); border: 1px solid var(--cool-line); }
+  .rb-hot { margin-top: 10px; }
+  .rb-hot .hh { max-width: 420px; }
+  .rb-picks { margin: 10px 0 0; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); color: var(--text); }
+  .rb-arch { list-style: none; margin: 12px 0 0; padding: 0; }
+  .rb-arch li a { display: flex; flex-direction: column; gap: 2px; padding: 12px 0; border-top: 1px solid var(--border-soft); text-decoration: none; color: var(--text); font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); }
+  .rb-ad { font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--text-muted); }
+  .rb-yb { display: inline-flex; align-items: center; margin: 8px 14px 12px; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--gold); background: var(--chip-gold-bg); color: var(--text); text-decoration: none; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-team); }
+  @media (max-width: 640px) { .rb-boxes { grid-template-columns: minmax(0, 1fr); } .rb-row { flex-wrap: wrap; } .rb-pill { margin-left: 34px; } }
   /* Hot right now (Chris, Dec 15; scripts/hot_hand.py): the hottest angle lately, one a sport */
   .hh-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; margin: 12px 0 18px; }
   .hh-row:not(.hh-row-ix) { grid-template-columns: minmax(0, 420px); }

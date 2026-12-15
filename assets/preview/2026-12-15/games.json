@@ -292,11 +292,6 @@
     "value": "ncaab:401920375"
    },
    {
-    "label": "NCAAB · Pacific at New Mexico State · 8:30 PM ET",
-    "trends": 6,
-    "value": "ncaab:401917575"
-   },
-   {
     "label": "NCAAB · Sam Houston at Omaha · 8:45 PM ET",
     "trends": 2,
     "value": "ncaab:401928798"
@@ -325,6 +320,11 @@
     "label": "NCAAB · Mercer at New Mexico · 9:00 PM ET",
     "trends": 3,
     "value": "ncaab:401924900"
+   },
+   {
+    "label": "NCAAB · Pacific at New Mexico State · 9:00 PM ET",
+    "trends": 6,
+    "value": "ncaab:401917575"
    },
    {
     "label": "NCAAB · Weber State at BYU · 9:00 PM ET",
@@ -587,11 +587,6 @@
     "value": "ncaab:401920375"
    },
    {
-    "label": "Pacific at New Mexico State · 8:30 PM ET",
-    "trends": 6,
-    "value": "ncaab:401917575"
-   },
-   {
     "label": "Sam Houston at Omaha · 8:45 PM ET",
     "trends": 2,
     "value": "ncaab:401928798"
@@ -615,6 +610,11 @@
     "label": "Mercer at New Mexico · 9:00 PM ET",
     "trends": 3,
     "value": "ncaab:401924900"
+   },
+   {
+    "label": "Pacific at New Mexico State · 9:00 PM ET",
+    "trends": 6,
+    "value": "ncaab:401917575"
    },
    {
     "label": "Weber State at BYU · 9:00 PM ET",
