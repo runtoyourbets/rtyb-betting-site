@@ -4472,11 +4472,11 @@
   .pk-pic { display: inline-flex; width: 14px; height: 14px; margin-right: 5px; vertical-align: -2px; color: var(--chip-gold-text); }
   .pk-pic svg { width: 14px; height: 14px; }
   [data-pkf="theme"] .seg-btn { flex-wrap: nowrap; }
-  [data-pkf="theme"] .seg-btn[data-stk] { border: 1px solid var(--accent-purple-text); background: linear-gradient(90deg, var(--title-bg), var(--chip-gold-bg)); color: var(--text); }
   [data-pkf="theme"] .seg-btn[data-stk] .pk-pic { color: var(--accent-purple-text); }
   [data-pkf="theme"] .seg-btn.pk-off { opacity: 0.4; cursor: default; }
   .pk-per { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
-  .pk-pt { display: inline-flex; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--chip-gold-line); background: var(--chip-gold-bg); color: var(--chip-gold-text); font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); }
+  .pk-pt { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; border: 1px solid var(--chip-gold-line); background: var(--chip-gold-bg); color: var(--chip-gold-text); }
+  .pk-pt .pk-pic { margin: 0; }
   .pk-stk { display: flex; align-items: center; gap: 8px; margin: calc(-1 * var(--card-pad-y)) calc(-1 * var(--card-pad-x)) 8px; padding: 6px var(--card-pad-x); border-radius: calc(var(--card-radius) - 1px) calc(var(--card-radius) - 1px) 0 0; background: linear-gradient(90deg, var(--title-bg), var(--chip-gold-bg)); }
   .pk-stk-t { font-family: var(--ff-display); font-size: var(--fs-team); font-weight: var(--fw-section); text-transform: uppercase; letter-spacing: 0.5px; color: var(--text); }
   .pk-stk-s { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
