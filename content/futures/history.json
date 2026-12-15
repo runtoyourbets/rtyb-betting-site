@@ -1,0 +1,362 @@
+{
+ "ncaaf": {
+  "label": "College Football Playoff",
+  "rows": [
+   [
+    2026,
+    "Indiana Hoosiers"
+   ],
+   [
+    2025,
+    "Ohio State Buckeyes"
+   ],
+   [
+    2024,
+    "Michigan Wolverines"
+   ],
+   [
+    2023,
+    "Georgia Bulldogs"
+   ],
+   [
+    2022,
+    "Georgia Bulldogs"
+   ],
+   [
+    2021,
+    "Alabama Crimson Tide"
+   ],
+   [
+    2020,
+    "LSU Tigers"
+   ],
+   [
+    2019,
+    "Clemson Tigers"
+   ],
+   [
+    2018,
+    "Alabama Crimson Tide"
+   ],
+   [
+    2017,
+    "Clemson Tigers"
+   ]
+  ]
+ },
+ "ncaab": {
+  "label": "Men's national championship",
+  "rows": [
+   [
+    2026,
+    "Michigan Wolverines"
+   ],
+   [
+    2025,
+    "Florida Gators"
+   ],
+   [
+    2024,
+    "UConn Huskies"
+   ],
+   [
+    2023,
+    "UConn Huskies"
+   ],
+   [
+    2022,
+    "Kansas Jayhawks"
+   ],
+   [
+    2021,
+    "Baylor Bears"
+   ],
+   [
+    2020,
+    "Canceled (COVID-19)"
+   ],
+   [
+    2019,
+    "Virginia Cavaliers"
+   ],
+   [
+    2018,
+    "Villanova Wildcats"
+   ],
+   [
+    2017,
+    "North Carolina Tar Heels"
+   ]
+  ]
+ },
+ "ncaabase": {
+  "label": "Men's College World Series",
+  "rows": [
+   [
+    2026,
+    "Oklahoma Sooners"
+   ],
+   [
+    2025,
+    "LSU Tigers"
+   ],
+   [
+    2024,
+    "Tennessee Volunteers"
+   ],
+   [
+    2023,
+    "LSU Tigers"
+   ],
+   [
+    2022,
+    "Ole Miss Rebels"
+   ],
+   [
+    2021,
+    "Mississippi State Bulldogs"
+   ],
+   [
+    2020,
+    "Canceled (COVID-19)"
+   ],
+   [
+    2019,
+    "Vanderbilt Commodores"
+   ],
+   [
+    2018,
+    "Oregon State Beavers"
+   ],
+   [
+    2017,
+    "Florida Gators"
+   ]
+  ]
+ },
+ "nfl": {
+  "label": "Super Bowl",
+  "rows": [
+   [
+    2026,
+    "Seattle Seahawks"
+   ],
+   [
+    2025,
+    "Philadelphia Eagles"
+   ],
+   [
+    2024,
+    "Kansas City Chiefs"
+   ],
+   [
+    2023,
+    "Kansas City Chiefs"
+   ],
+   [
+    2022,
+    "Los Angeles Rams"
+   ],
+   [
+    2021,
+    "Tampa Bay Buccaneers"
+   ],
+   [
+    2020,
+    "Kansas City Chiefs"
+   ],
+   [
+    2019,
+    "New England Patriots"
+   ],
+   [
+    2018,
+    "Philadelphia Eagles"
+   ],
+   [
+    2017,
+    "New England Patriots"
+   ]
+  ]
+ },
+ "nba": {
+  "label": "NBA Finals",
+  "rows": [
+   [
+    2026,
+    "New York Knicks"
+   ],
+   [
+    2025,
+    "Oklahoma City Thunder"
+   ],
+   [
+    2024,
+    "Boston Celtics"
+   ],
+   [
+    2023,
+    "Denver Nuggets"
+   ],
+   [
+    2022,
+    "Golden State Warriors"
+   ],
+   [
+    2021,
+    "Milwaukee Bucks"
+   ],
+   [
+    2020,
+    "Los Angeles Lakers"
+   ],
+   [
+    2019,
+    "Toronto Raptors"
+   ],
+   [
+    2018,
+    "Golden State Warriors"
+   ],
+   [
+    2017,
+    "Golden State Warriors"
+   ]
+  ]
+ },
+ "nhl": {
+  "label": "Stanley Cup",
+  "rows": [
+   [
+    2026,
+    "Carolina Hurricanes"
+   ],
+   [
+    2025,
+    "Florida Panthers"
+   ],
+   [
+    2024,
+    "Florida Panthers"
+   ],
+   [
+    2023,
+    "Vegas Golden Knights"
+   ],
+   [
+    2022,
+    "Colorado Avalanche"
+   ],
+   [
+    2021,
+    "Tampa Bay Lightning"
+   ],
+   [
+    2020,
+    "Tampa Bay Lightning"
+   ],
+   [
+    2019,
+    "St. Louis Blues"
+   ],
+   [
+    2018,
+    "Washington Capitals"
+   ],
+   [
+    2017,
+    "Pittsburgh Penguins"
+   ]
+  ]
+ },
+ "mlb": {
+  "label": "World Series",
+  "rows": [
+   [
+    2026,
+    "Milwaukee Brewers"
+   ],
+   [
+    2025,
+    "Los Angeles Dodgers"
+   ],
+   [
+    2024,
+    "Los Angeles Dodgers"
+   ],
+   [
+    2023,
+    "Texas Rangers"
+   ],
+   [
+    2022,
+    "Houston Astros"
+   ],
+   [
+    2021,
+    "Atlanta Braves"
+   ],
+   [
+    2020,
+    "Los Angeles Dodgers"
+   ],
+   [
+    2019,
+    "Washington Nationals"
+   ],
+   [
+    2018,
+    "Boston Red Sox"
+   ],
+   [
+    2017,
+    "Houston Astros"
+   ]
+  ]
+ },
+ "wnba": {
+  "label": "WNBA Finals",
+  "rows": [
+   [
+    2026,
+    "Golden State Valkyries"
+   ],
+   [
+    2025,
+    "Las Vegas Aces"
+   ],
+   [
+    2024,
+    "New York Liberty"
+   ],
+   [
+    2023,
+    "Las Vegas Aces"
+   ],
+   [
+    2022,
+    "Las Vegas Aces"
+   ],
+   [
+    2021,
+    "Chicago Sky"
+   ],
+   [
+    2020,
+    "Seattle Storm"
+   ],
+   [
+    2019,
+    "Washington Mystics"
+   ],
+   [
+    2018,
+    "Seattle Storm"
+   ],
+   [
+    2017,
+    "Minnesota Lynx"
+   ]
+  ]
+ }
+}

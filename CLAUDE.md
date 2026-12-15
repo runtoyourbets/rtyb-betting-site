@@ -535,7 +535,13 @@ FAQ (+ which book, do odds change after I bet). Dec 15, later: intros in Chris's
 {event} takes place {date}, at {venue} in {city}, and listed below are the futures odds on which ... will be this year's
 champion"; date and venue only where they're set: CFP Jan 25 2027 Allegiant Stadium, Super Bowl LXI Feb 14 2027 SoFi, Final
 Four Apr 3 and 5 2027 Ford Field, MCWS from Jun 18 2027 Charles Schwab Field; NBA, NHL, MLB, WNBA without), Movers (once a
-week of saved prices), When to bet futures. Update the dates each season. Still to come: each
+week of saved prices), When to bet futures. Update the dates each season. Dec 15, evening (Chris): the team column stops at 260px
+and the book cells take the rest (no gap before Chance); intros for NBA / NHL (June), WNBA (expected October), MLB (October)
+in his words; the written part follows VegasInsider's sections in our voice: who's favored (team names linked), How the
+{event} works (ABOUT), {event} champions (content/futures/history.json: the last 10, the defending champion first, logos and
+links; Chris gave the college lists, the pro 2026 champions checked: Seahawks, Knicks, Hurricanes, Brewers, Valkyries),
+Movers, How to read, Why the best price matters, How futures odds move during the year (SEASON), When to bet futures,
+Fast facts (FACTS), Keep going, FAQ (+ What is a futures bet, Who won last year). Add each new champion to history.json. Still to come: each
 sport's history (past champions); the WNBA's Houston Comets logo.
 
 ## About page

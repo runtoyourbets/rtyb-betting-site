@@ -1,1 +1,1 @@
-The 2026-27 NHL season ends with the Stanley Cup Final, and listed below are the futures odds on which NHL team will lift this year's Stanley Cup.
+The Stanley Cup Final takes place in June, where two teams meet in a best-of-seven series with the winner lifting the 2026-27 Stanley Cup, and listed below are the futures odds on which NHL team will be this year's champion.

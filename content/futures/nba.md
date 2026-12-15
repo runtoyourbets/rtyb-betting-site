@@ -1,1 +1,1 @@
-The 2026-27 NBA season ends with the NBA Finals, and listed below are the futures odds on which NBA team will be this year's champion.
+The NBA Finals take place in June, where two teams meet in a best-of-seven series with the winner capturing the 2026-27 NBA Championship, and listed below are the futures odds on which NBA team will be this year's champion.

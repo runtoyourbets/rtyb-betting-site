@@ -1,1 +1,1 @@
-The 2027 MLB season ends with the World Series, and listed below are the futures odds on which MLB team will be this year's champion.
+The World Series takes place in October, where the American League and National League champions meet in a best-of-seven series for the 2027 title, and listed below are the futures odds on which MLB team will be this year's champion.

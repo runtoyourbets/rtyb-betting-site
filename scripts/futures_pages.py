@@ -311,6 +311,77 @@ ABOUT = {
 }
 
 
+# How each market's prices move through the year (Chris, Dec 15: VegasInsider's sections, in our voice)
+SEASON = {
+    'ncaaf': ('Books open next season\'s prices the week after the title game. They move with the transfer portal and spring '
+              'practice, again with the preseason polls, and most of all from late October, when the committee\'s weekly rankings '
+              'start. Once the 12-team field is set in December, every price is a bracket price.'),
+    'nfl': ('Super Bowl prices open the night the last one ends. Free agency in March and the draft in April move them first, then '
+            'quarterback injuries and the trade deadline during the season. Seeding and byes in the last weeks decide who has the '
+            'easiest road.'),
+    'nba': ('Prices open after the Finals and move most in free agency and trades over the summer. In season, the trade deadline '
+            'and injuries to stars matter more than the standings, since 16 of 30 teams make the playoff.'),
+    'nhl': ('Prices open after the Cup is handed out and move with free agency on July 1, goaltending news and the trade deadline '
+            'in March. Hockey\'s playoff is the most random of the big four, so longer prices hold more value here.'),
+    'mlb': ('Books post World Series prices once free agency is underway in the winter. They move with signings and trades, '
+            'spring training injuries and the July trade deadline, then reset in October, when the short series make favorites shakier.'),
+    'ncaab': ('Prices open after the national title game and move with the transfer portal and the preseason polls, then with '
+              'conference play. Selection Sunday sets the bracket, and the draw can move a team\'s price more than a big win.'),
+    'wnba': ('Prices open in the winter and move most with free agency, the draft in April and injuries during the season.'),
+    'ncaabase': ('Prices move with the preseason polls, conference play and, most of all, the 16 regional hosts and the 8 national '
+                 'seeds announced at selection time.'),
+}
+# Fast facts: how the league is built
+FACTS = {
+    'ncaaf': 'FBS teams play in 10 conferences plus a few independents, Notre Dame the best known. The playoff field is 12 teams.',
+    'nfl': '32 teams in two conferences, the AFC and NFC, each with four divisions. A 17-game regular season; 14 teams make the playoff.',
+    'nba': '30 teams in the East and West. An 82-game season; the top six in each conference are in, and seeds 7 to 10 play in for the last two spots.',
+    'nhl': '32 teams in the East and West. An 82-game season; 16 teams make the playoff, eight from each conference.',
+    'mlb': '30 teams in the American and National Leagues. A 162-game season; 12 teams make the playoff, six from each league.',
+    'ncaab': 'More than 360 Division I teams. The 2027 tournament is the first with 76 teams, up from 68.',
+    'wnba': 'Eight teams make the playoff: best-of-three first round, best-of-five semifinals and a best-of-seven Finals.',
+    'ncaabase': '64 teams in 16 regionals, then 8 super regionals, then eight teams in Omaha: double elimination, then a best-of-three final.',
+}
+_HIST = None
+
+
+def history(key):
+    global _HIST
+    if _HIST is None:
+        p = os.path.join(CONTENT, 'history.json')
+        _HIST = json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {}
+    return _HIST.get(key) or {}
+
+
+def team_link(sp, idx, name, root, label=None):
+    """A team's name linked to its page (Chris, Dec 15: "interlink teams")."""
+    slug = match(sp, idx, name)
+    href = sp.team_href(slug, root) if slug else None
+    return f'<a href="{href}">{esc(label or name)}</a>' if href else esc(label or name)
+
+
+def history_block(key, root):
+    h = history(key)
+    rows = h.get('rows') or []
+    if not rows:
+        return ''
+    sp = sport(key)
+    idx = team_index(sp)
+    champ = next((r for r in rows if not str(r[1]).startswith('Canceled')), None)
+    lead = (f'<p>The {team_link(sp, idx, champ[1], root)} are the defending {esc(h.get("label") or WORDS[key][0])} champions. '
+            f'Here are the last {len(rows)} champions.</p>') if champ else ''
+    trs = ''
+    for y, t in rows:
+        if str(t).startswith('Canceled'):
+            trs += f'<tr><td>{y}</td><td class="fu-h-none">{esc(t)}</td></tr>'
+            continue
+        slug = match(sp, idx, t)
+        logo = sp.badge(slug, 22, root) if slug else ''
+        trs += f'<tr><td>{y}</td><td><span class="fu-h-team">{logo}{team_link(sp, idx, t, root)}</span></td></tr>'
+    return (f'<h2>{esc(h.get("label") or WORDS[key][0])} champions</h2>{lead}'
+            f'<table class="fu-hist"><thead><tr><th>Year</th><th>Champion</th></tr></thead><tbody>{trs}</tbody></table>')
+
+
 def seo_block(key, rows, doc, root, Y, md):
     """Written from the day's prices: the favorites, what the price means, why shopping books matters (the widest gap
     between books on one team), which book had the best price most often, and the book's margin."""
@@ -318,11 +389,13 @@ def seo_block(key, rows, doc, root, Y, md):
     prize, _t, h1, verb = WORDS[key]
     nm = lambda r: short(sp, r[0], r[1])
     top = rows[:3]
-    favs = ', '.join(f'{nm(r)} ({price_txt(r[2])}, {pct(implied(r[2]))})' for r in top)
+    lk = lambda r: (f'<a href="{sp.team_href(r[1], root)}">{esc(nm(r))}</a>' if r[1] and sp.team_href(r[1], root) else esc(nm(r)))
+    favs = ', '.join(f'{lk(r)} ({price_txt(r[2])}, {pct(implied(r[2]))})' for r in top)
     paras = [f'<h2>{esc(h1.format(Y=Y))}: who&rsquo;s favored</h2>',
-             f'<p>As of {esc(md)}, the favorites to {esc(verb)} are {esc(favs)}. Each price is the best one we found across the books, and the chance next to it is what that price implies.</p>']
+             f'<p>As of {esc(md)}, the favorites to {esc(verb)} are {favs}. Each price is the best one we found across the books, and the chance next to it is what that price implies.</p>']
     if ABOUT.get(key):
-        paras.append(f'<p>{esc(ABOUT[key])}</p>')
+        paras += [f'<h2>How the {esc(PILL.get(key, prize))} works</h2>', f'<p>{esc(ABOUT[key])}</p>']
+    paras.append(history_block(key, root))
     f = rows[0]
     if f[2] > 0:
         ex = f'{nm(f)} at {price_txt(f[2])} pays ${f[2]} profit on a $100 bet if they {verb.replace("win ", "win ", 1)}.'
@@ -369,11 +442,13 @@ def seo_block(key, rows, doc, root, Y, md):
             when = since.strftime('%b ') + str(since.day)
             bits = [f'{nm(r)} {"shortened" if d > 0 else "drifted"} from {price_txt(r[4])} to {price_txt(r[2])}' for d, r in mv[:3]]
             paras += ['<h2>Movers</h2>', f'<p>Since we started tracking on {esc(when)}: {esc("; ".join(bits))}. A shorter price means the books think the team&rsquo;s chances went up.</p>']
-    paras += ['<h2>When to bet futures</h2>',
-              '<p>Books post next season&rsquo;s prices right after the last champion is crowned, and they move most after big '
-              'results, injuries and once the playoff field is set. A long shot that keeps winning gets shorter every week, so the '
-              'value is usually early; a favorite rarely gets cheaper. Some books only list the contenders: a dash means that book '
-              'has no price on the team.</p>']
+    paras += ['<h2>How futures odds move during the year</h2>', f'<p>{esc(SEASON.get(key, ""))}</p>',
+              '<h2>When to bet futures</h2>',
+              '<p>A long shot that keeps winning gets shorter every week, so the value is usually early; a favorite rarely gets '
+              'cheaper. Your price is locked the day you bet, so shop every book first. Some books only list the contenders: a dash '
+              'means that book has no price on the team.</p>']
+    if FACTS.get(key):
+        paras += ['<h2>Fast facts</h2>', f'<p>{esc(FACTS[key])}</p>']
     slug = sports.BY_KEY[key]['slug']
     nm_s = sports.BY_KEY[key].get('menu_label') or sports.BY_KEY[key]['label']
     links = [(f'{root}{slug}/odds/', f'{nm_s} odds'), (f'{root}{slug}/teams/', f'{nm_s} teams'),
@@ -440,7 +515,12 @@ def pages(now_utc=None):
             bestb[r[3]] = bestb.get(r[3], 0) + 1
         bb = max(bestb, key=bestb.get)
         faq += [(f'Which sportsbook has the best {prize} odds?', f'It changes team by team. As of {md}, {book_name(doc, bb)} had the best price on the most teams; the table shows every book side by side, with the best price for each team outlined in green.'),
+                ('What is a futures bet?', f'A bet on something decided later in the season, here who will {verb}. It stays open until the champion is crowned, and it pays at the price you took.'),
                 ('Do futures odds change after I bet?', 'The odds keep moving all season, but your bet is locked at the price you took. That is why getting the best price on the day you bet matters.')]
+        hh = (history(k).get('rows') or [])
+        last = next((r for r in hh if not str(r[1]).startswith('Canceled')), None)
+        if last:
+            faq.append((f'Who won the {history(k).get("label") or prize} last year?', f'The {last[1]}, in {last[0]}.'))
         body = (lambda root, k=k, rows=rows, doc=doc, h1=h1, Y=Y, faq=faq, slug=slug:
                 f'<div class="bb-hub tv-page fu-page"><header class="fu-top"><h1 class="pv-h1 bb-hub-h1">{esc(h1.format(Y=Y))}</h1>'
                 f'<p class="ix-sub bb-hub-sub">Every team&rsquo;s odds to {esc(WORDS[k][3])}, every book side by side. {"" if doc.get("manual") else "Updated "}{esc(updated_txt(doc))}.</p>'

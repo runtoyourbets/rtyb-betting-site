@@ -1,1 +1,1 @@
-The 2027 WNBA season ends with the WNBA Finals, and listed below are the futures odds on which WNBA team will be this year's champion.
+The WNBA Finals are expected to begin in October, where two teams meet in a best-of-seven series with the winner capturing the 2027 WNBA Championship, and listed below are the futures odds on which WNBA team will be this year's champion.
