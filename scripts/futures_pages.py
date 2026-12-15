@@ -104,12 +104,31 @@ def rows_of(key):
     """[(name, slug or None, best price, book key, open price)] by the shortest price first, or []."""
     doc = F.load(key) or {}
     prices = doc.get('prices') or {}
-    if not prices:   # the feed has none: the prices Chris typed in, if any (the feed takes over once it has some)
-        mp = os.path.join(MANUAL, key + '.json')
-        if os.path.exists(mp):
-            with open(mp, encoding='utf-8') as f:
-                doc = dict(json.load(f), manual=True)
-            prices = doc.get('prices') or {}
+    mp = os.path.join(MANUAL, key + '.json')
+    man = None
+    if os.path.exists(mp):
+        with open(mp, encoding='utf-8') as f:
+            man = json.load(f)
+    if not prices and man:   # the feed has none: the prices Chris typed in (the feed takes over once it has some)
+        doc = dict(man, manual=True)
+        prices = doc.get('prices') or {}
+    elif prices and man and doc.get('source') == 'espn' and manual_age(man, datetime.now(front.ET).date()) <= STALE_DAYS:
+        # ESPN has one book (DraftKings): add Chris's other books while they're fresh (Chris, Dec 14: "only 1 book?")
+        sp0 = sport(key)
+        idx0 = team_index(sp0)
+        by_slug = {match(sp0, idx0, n): n for n in prices}
+        prices = {n: dict(v) for n, v in prices.items()}
+        books = dict(doc.get('books') or {})
+        extra = {}
+        for n, v in (man.get('prices') or {}).items():
+            tgt = by_slug.get(match(sp0, idx0, n)) or n
+            for bk, pr in v.items():
+                if bk in books:
+                    continue   # the feed's own price for that book is newer
+                prices.setdefault(tgt, {})[bk] = pr
+                extra[bk] = (man.get('books') or {}).get(bk, bk)
+        books.update(extra)
+        doc = dict(doc, prices=prices, books=books, also=extra and {'books': extra, 'as_of': man.get('as_of')})
     if not prices:
         return [], doc
     sp = sport(key)
@@ -169,9 +188,16 @@ def updated_txt(doc):
         return f'{books} odds as of {when}' + (' (may be out of date)' if old else '')
     try:
         t = datetime.fromisoformat(doc['updated'].replace('Z', '+00:00')).astimezone(front.ET)
-        return t.strftime('%a, %b %-d, %-I:%M ') + ('a.m.' if t.hour < 12 else 'p.m.') + ' ET'
+        txt = t.strftime('%a, %b %-d, %-I:%M ') + ('a.m.' if t.hour < 12 else 'p.m.') + ' ET'
     except Exception:
         return ''
+    if doc.get('also'):   # ESPN's DraftKings plus Chris's books
+        try:
+            d = datetime.strptime(doc['also']['as_of'], '%Y-%m-%d')
+            txt += '; ' + ' and '.join(doc['also']['books'].values()) + ' as of ' + d.strftime('%b ') + str(d.day)
+        except Exception:
+            pass
+    return txt
 
 
 def table(key, rows, doc, root, limit=None):
