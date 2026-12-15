@@ -1846,6 +1846,7 @@
     try { document.dispatchEvent(new CustomEvent('rtyb-prefs', { detail: p })); } catch (e) {}
     order();
     if (DATA) { hints(); oddsIndex(); }
+    futures();
   }
   // save on the account (Supabase PUT /auth/v1/user, the member's own sign-in), then here
   function save(p) {
@@ -2098,8 +2099,14 @@
     var p = get();
     document.querySelectorAll('[data-pf-hint]').forEach(function(h) {
       if (!p) return;
-      var kind = h.getAttribute('data-pf-hint'), t, x, btn, step = kind === 'odds' ? 2 : 0;
-      if (kind === 'odds') {
+      var kind = h.getAttribute('data-pf-hint'), t, x, btn, step = kind === 'odds' || kind === 'futures' ? 2 : 0;
+      if (kind === 'futures') {   // the futures pages (Chris, Dec 15)
+        if (p.books.length) {
+          t = 'Your books first';
+          x = 'Your sportsbooks lead the table, in your order, and the best price among them is outlined in green.';
+          btn = 'Change books';
+        } else { t = 'Want to see your books?'; x = 'Pick the sportsbooks you use, and futures put your books first, with the best price among them outlined.'; btn = 'Pick your books'; }
+      } else if (kind === 'odds') {
         if (p.books.length) {
           t = 'The best price at your books';
           x = 'Every cell below shows the best line and price at your books, with its logo. A cell in gray: none of your books has that line yet.';
@@ -2108,7 +2115,7 @@
       } else if (p.done) {
         t = 'Your Run To Your Bets'; x = summary(p) + '. Change your sports, teams or books any time.'; btn = 'Edit';
       } else { t = 'Make Run To Your Bets yours'; x = 'Pick your sports, star your teams and choose your books: three quick steps.'; btn = 'Set it up'; }
-      var logos = kind === 'odds' && p.books.length ? '<span class="pf-hint-books">' + p.books.map(function(id) {
+      var logos = (kind === 'odds' || kind === 'futures') && p.books.length ? '<span class="pf-hint-books">' + p.books.map(function(id) {
         var b = bookOf(id); return b && b.logo ? '<img src="' + root() + esc(b.logo) + '" alt="' + esc(b.name) + '" title="' + esc(b.name) + '">' : '';
       }).join('') + '</span>' : '';
       h.innerHTML = '<div class="pf-hint-t"><b>' + esc(t) + '</b><span>' + esc(x) + '</span>' + logos + '</div>' +
@@ -2186,10 +2193,38 @@
     open(0);
   });
 
+  // ------------------------------------------------------------------ futures at your books (Chris, Dec 15)
+  // The futures tables (futures_pages.table: .fu-card, a .fu-bk cell per book with data-bid, the source id):
+  // a member's books move first, in their order, and the green outline goes to the best price among them.
+  // Every book still shows; data-k is renumbered so the screen-width limits drop the books after theirs.
+  function futures() {
+    var p = get(), mine = p && p.books.length ? p.books : null;
+    document.querySelectorAll('.fu-card').forEach(function(card) {
+      var rows = card.querySelectorAll('.fu-head, .fu-row');
+      if (!rows.length) return;
+      var ids = Array.prototype.map.call(rows[0].querySelectorAll('.fu-bk'), function(c) { return c.getAttribute('data-bid'); });
+      if (!card.__fuOrig) card.__fuOrig = ids.slice();
+      var base = card.__fuOrig, order = base.slice();
+      if (mine) order = mine.filter(function(b) { return base.indexOf(b) !== -1; }).concat(base.filter(function(b) { return mine.indexOf(b) === -1; }));
+      rows.forEach(function(row) {
+        var cells = {};
+        row.querySelectorAll('.fu-bk').forEach(function(c) { cells[c.getAttribute('data-bid')] = c; });
+        order.forEach(function(b, i) { var c = cells[b]; if (!c) return; c.setAttribute('data-k', i + 1); row.appendChild(c); });
+        if (!row.classList.contains('fu-row')) return;
+        var pick = mine && mine.some(function(b) { return cells[b] && /\d/.test(cells[b].textContent); }) ? mine : base, best = null;
+        pick.forEach(function(b) { var c = cells[b]; if (!c) return; var v = parseInt(c.textContent.replace('+', ''), 10); if (!isNaN(v) && (best === null || v > best)) best = v; });
+        Object.keys(cells).forEach(function(b) {
+          var c = cells[b], v = parseInt(c.textContent.replace('+', ''), 10);
+          c.classList.toggle('fu-best', best !== null && pick.indexOf(b) !== -1 && v === best);
+        });
+      });
+    });
+  }
+
   window.RTYBPrefs = { get: get, save: save, open: open };
   function init() {
     data().then(function() {
-      pull().then(function() { order(); cards(); hints(); oddsIndex(); maybeOpen(); });
+      pull().then(function() { order(); cards(); hints(); oddsIndex(); futures(); maybeOpen(); });
       order();
     })['catch'](function() {});
     if (/[?&#]setup\b/.test(location.search + location.hash) && sess()) open(0);
