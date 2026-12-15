@@ -66,7 +66,7 @@
  *   /definitions/save   body: {entries: {id: {name, category, sports, short, long, status, show_last}}}
  *                        -- merges into content/definitions.json (the admin's Definitions tab)
  *   /rtyb101/get        body: {} -- content/rtyb101.json (RTYB 101, the how-to pill's words; the How to use tab)
- *   /rtyb101/save       body: {key, page: {show, new, title, steps: [{title, text}], tips: [{text, sports}]}, publish, on_index: [keys]}
+ *   /rtyb101/save       body: {key, page: {show, new, title, steps: [{title, text, sports}], tips: [{text, sports}]}, publish, on_index: [keys]}
  *                        -- saves that page's draft; publish: true also copies it to `live`, the copy the site shows
  *   /definitions/draft  body: {items: [{id, name, category, sports, calc, short}]} (up to 25) -- asks Claude
  *                        for a short (max 200 characters) and long definition each; writes nothing
@@ -247,7 +247,7 @@ function cleanR101(p) {
   const txt = (x, n) => String(x == null ? "" : x).replace(/[\u2012-\u2015-]/g, "-").trim().slice(0, n);
   if (!p || typeof p !== "object") return null;
   const steps = (Array.isArray(p.steps) ? p.steps : []).slice(0, 6)
-    .map((x) => ({ title: txt(x && x.title, 80), text: txt(x && x.text, 240) })).filter((x) => x.title || x.text);
+    .map((x) => ({ title: txt(x && x.title, 80), text: txt(x && x.text, 240), sports: (Array.isArray(x && x.sports) ? x.sports : []).filter((k) => R101_SPORTS.includes(k)) })).filter((x) => x.title || x.text);
   const tips = (Array.isArray(p.tips) ? p.tips : []).slice(0, 4)
     .map((x) => ({ text: txt(x && x.text, 240), sports: (Array.isArray(x && x.sports) ? x.sports : []).filter((k) => R101_SPORTS.includes(k)) }))
     .filter((x) => x.text);

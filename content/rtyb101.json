@@ -778,7 +778,18 @@
     },
     {
      "title": "Postseason",
-     "text": "Every conference tournament game, segment by segment."
+     "text": "Every conference tournament game, segment by segment.",
+     "sports": [
+      "ncaab",
+      "ncaabase"
+     ]
+    },
+    {
+     "title": "Bowl season",
+     "text": "No conference tournament in football. The conference's bowl games show up in its Matchups and Odds like any other game.",
+     "sports": [
+      "ncaaf"
+     ]
     }
    ],
    "tips": [
@@ -802,7 +813,18 @@
      },
      {
       "title": "Postseason",
-      "text": "Every conference tournament game, segment by segment."
+      "text": "Every conference tournament game, segment by segment.",
+      "sports": [
+       "ncaab",
+       "ncaabase"
+      ]
+     },
+     {
+      "title": "Bowl season",
+      "text": "No conference tournament in football. The conference's bowl games show up in its Matchups and Odds like any other game.",
+      "sports": [
+       "ncaaf"
+      ]
      }
     ],
     "tips": [

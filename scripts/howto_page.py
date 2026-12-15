@@ -120,7 +120,7 @@ def seg_links(root):
 
 
 def card(key, live, root, sp0):
-    steps = ''.join(f'<li><span class="ht-n" aria-hidden="true">{i + 1}</span><span><b>{filled(s["title"])}.</b> '
+    steps = ''.join(f'<li class="ht-step" data-sports="{" ".join(s.get("sports") or [])}"><span class="ht-n" aria-hidden="true">{i + 1}</span><span><b>{filled(s["title"])}.</b> '
                     f'<span class="ht-sx">{filled(s["text"])}</span></span></li>' for i, s in enumerate(live['steps']))
     if key == 'conferences':   # college only: the first launched college sport (never a pro sport's missing page)
         sp0 = next((x['slug'] for x in sports.LAUNCHED if x['key'] in sports.CONF_SPORTS), None)
@@ -234,7 +234,7 @@ JS = '''<script>
       a.href = sp ? root + slug + '/' + p : (a.hasAttribute('data-ix') ? root + p : root + sp0 + '/' + p);
     });
     page.querySelectorAll('[data-only="college"]').forEach(function (c) { c.hidden = !!sp && COLLEGE.indexOf(sp) === -1; });
-    page.querySelectorAll('.ht-tip').forEach(function (t) {
+    page.querySelectorAll('.ht-tip, .ht-step').forEach(function (t) {
       var s = (t.getAttribute('data-sports') || '').split(' ').filter(Boolean);
       t.hidden = !!sp && s.length > 0 && s.indexOf(sp) === -1;
     });

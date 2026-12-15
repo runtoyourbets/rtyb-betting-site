@@ -70,7 +70,8 @@
     hd.appendChild(ic); hd.appendChild(h); hd.appendChild(x);
     box.appendChild(hd);
     var ol = el('ol', 'r101-steps');
-    (P.steps || []).forEach(function (s, i) {
+    var sp0 = sport();   // a step can be for some sports only (Chris, Dec 15: no conference tournaments in football)
+    (P.steps || []).filter(function (s) { return !s.sports || !s.sports.length || s.sports.indexOf(sp0) !== -1; }).forEach(function (s, i) {
       var li = el('li');
       li.appendChild(el('span', 'r101-n', String(i + 1)));
       var d = el('div');

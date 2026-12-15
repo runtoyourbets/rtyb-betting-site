@@ -38,7 +38,8 @@ def clean_page(p):
     """One page's content cut to the limits (what the worker also enforces)."""
     def txt(x, n):
         return str(x or '').strip()[:n]
-    steps = [{'title': txt(s.get('title'), MAX_TITLE), 'text': txt(s.get('text'), MAX_TEXT)}
+    steps = [{'title': txt(s.get('title'), MAX_TITLE), 'text': txt(s.get('text'), MAX_TEXT),
+              'sports': [str(x) for x in (s.get('sports') or []) if isinstance(x, str)][:8]}
              for s in (p.get('steps') or [])[:MAX_STEPS] if isinstance(s, dict) and (s.get('title') or s.get('text'))]
     tips = [{'text': txt(t.get('text'), MAX_TEXT), 'sports': [str(x) for x in (t.get('sports') or []) if isinstance(x, str)][:8]}
             for t in (p.get('tips') or [])[:MAX_TIPS] if isinstance(t, dict) and t.get('text')]

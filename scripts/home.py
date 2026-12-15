@@ -397,6 +397,9 @@ def write_picks(template, nhl_data, logo_svg, body, now_utc=None):
         if hot:
             i = body.find('</div>', body.find('class="ix-head"'))
             body = body[:i + 6] + hot + body[i + 6:] if i > 0 else hot + body
+        import bettor_types   # What Kind of Bettor Are You? (Chris, Dec 15): the bottom of the page
+        tl = picks_pages.todays(log, now_utc, S)
+        body += bettor_types.section(log, list(S), [p for xs in tl.values() for p in xs], '../', '#ix-top', now_utc=now_utc)
         picks_pages.save_bodies(ROOT)   # the cards' picks, for assets/access.js
     import best_bets
     body = best_bets.picks_tabs('../', None, on='picks') + body   # Picks | Best Bets (Chris, Dec 13)

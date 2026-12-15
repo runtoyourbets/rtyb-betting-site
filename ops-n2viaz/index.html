@@ -2828,6 +2828,7 @@
     var steps = p.steps.map(function(s, i) {
       return '<div class="r1-row"><span class="r1-n">' + (i + 1) + '</span><input type="text" data-st="' + i + '" data-f="title" maxlength="80" placeholder="Step title" value="' + r1Esc(s.title) + '">' +
         '<input type="text" data-st="' + i + '" data-f="text" maxlength="240" placeholder="One line" value="' + r1Esc(s.text) + '">' +
+        '<div class="r1-sports" style="grid-column:2/-1">Only on: ' + R1_SPORTS.map(function(x) { return '<label><input type="checkbox" data-sts="' + i + '" value="' + x[0] + '"' + ((s.sports || []).indexOf(x[0]) !== -1 ? ' checked' : '') + '> ' + x[1] + '</label>'; }).join('') + ' <span>(none ticked: every sport)</span></div>' +
         '<span class="r1-btns"><button type="button" data-mv="' + i + '" data-d="-1" aria-label="Move up">&uarr;</button><button type="button" data-mv="' + i + '" data-d="1" aria-label="Move down">&darr;</button><button type="button" data-rm="' + i + '" aria-label="Remove step">&times;</button></span></div>';
     }).join('');
     var tips = p.tips.map(function(t, i) {
@@ -2866,6 +2867,10 @@
     document.getElementById('r1Title').oninput = function(e) { p.title = e.target.value; changed(); };
     ed.querySelectorAll('[data-st]').forEach(function(inp) { inp.oninput = function() { p.steps[+inp.getAttribute('data-st')][inp.getAttribute('data-f')] = inp.value; changed(); }; });
     ed.querySelectorAll('[data-tp]').forEach(function(inp) { inp.oninput = function() { p.tips[+inp.getAttribute('data-tp')].text = inp.value; changed(); }; });
+    ed.querySelectorAll('[data-sts]').forEach(function(cb) { cb.onchange = function() {
+      var t = p.steps[+cb.getAttribute('data-sts')], v = cb.value;
+      t.sports = (t.sports || []).filter(function(x) { return x !== v; }).concat(cb.checked ? [v] : []); changed();
+    }; });
     ed.querySelectorAll('[data-tps]').forEach(function(cb) { cb.onchange = function() {
       var t = p.tips[+cb.getAttribute('data-tps')], v = cb.value;
       t.sports = (t.sports || []).filter(function(x) { return x !== v; }).concat(cb.checked ? [v] : []); changed();
@@ -2877,7 +2882,7 @@
     }; });
     ed.querySelectorAll('[data-rm]').forEach(function(b) { b.onclick = function() { p.steps.splice(+b.getAttribute('data-rm'), 1); r1Edit(key); r1List(); }; });
     ed.querySelectorAll('[data-trm]').forEach(function(b) { b.onclick = function() { p.tips.splice(+b.getAttribute('data-trm'), 1); r1Edit(key); r1List(); }; });
-    var as = document.getElementById('r1AddStep'); if (as) as.onclick = function() { p.steps.push({ title: '', text: '' }); r1Edit(key); };
+    var as = document.getElementById('r1AddStep'); if (as) as.onclick = function() { p.steps.push({ title: '', text: '', sports: [] }); r1Edit(key); };
     var at = document.getElementById('r1AddTip'); if (at) at.onclick = function() { p.tips.push({ text: '', sports: [] }); r1Edit(key); };
     function send(publish, btn) {
       var page = JSON.parse(r1Strip(p));

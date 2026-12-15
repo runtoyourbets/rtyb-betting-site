@@ -149,7 +149,7 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   + the title, up to 6 steps, up to 4 tips (each optionally for some sports), Got it, and "Read the full guide"
   (opens the page's About block). Words: content/rtyb101.json, written in admin's RTYB 101 tab (worker
   /rtyb101/save): each page's draft plus `live`; the build writes assets/rtyb101.json; the site shows live only
-  (?rtyb101=draft previews the draft). {sport} / {seg} / {line} fill in per sport. Pages: hub, odds, matchups,
+  (?rtyb101=draft previews the draft). {sport} / {seg} / {line} fill in per sport. A step can be for some sports only, like a tip (`sports`; Chris, Dec 15: the conference page's Postseason step is basketball and baseball, football gets Bowl season instead). Pages: hub, odds, matchups,
   picks, trends, streaks, due, stats, splits, days, combos, teams, team, matchup, conferences (index pages use
   their section's). Next: the RTYB 101 mark on Betting Guides and the About page's how-to section.
 - Cards | List (Chris, Dec 9; scripts/listview_client.js, part of assets/access.js; template.html .lv-*): on a
@@ -360,6 +360,16 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   ("Last 3 days"), the sport icon and the angle's name, the record, units (.tm-u: guests don't see them), the %, and
   "View Picks for Today" (never "tonight"; no full-record link). One card on each sport's Picks page; the Picks index up
   to 3, one a sport, the shortest window first. Not on Home, hubs, Trends or Streaks unless Chris asks.
+- What Kind of Bettor Are You? (Chris, Dec 15; scripts/bettor_types.py, tests/test_bettor_types.py, template.html .bt-*;
+  canvas "What Kind of Bettor Are You?"): the bottom of every Picks page (the index: every sport; a sport's: its own). Seven
+  personas, every graded pick in each one its evidence points to (records overlap): Momentum (Rider, Hot), Contrarian (Due),
+  Situational (Spot, Home Cooking, Road Weary, Tired, Fresh), Matchup (E2), Analytical (E8 Projection, E9 Starter), Market
+  (Line Check Agree: the pick's market moved its way from the odds file's open to its last best; a pick's own `lc` wins),
+  Season (the Season badge line, not the lean). Pills: Yesterday (the latest game day; football the latest week) · Last 7
+  Days (football Last 4 Weeks) · Season. The top persona by units (3+ decided picks, never a 1-0) is the Top Bettor of
+  the Day / Week / Season, one full-width card (icon, name, short line, record, units .tm-u, %, who carried it: the
+  biggest wins, the badges, "Today's {name} plays (N)"); the rest under it, smaller, by units. "How this works" (teal,
+  closed): Chris's story, each persona's intro, the closing line. Next: Picks Cards from the personas.
 - Picks: one pick per game per side (Chris, Dec 14; config picks_rules.json one_per_side, picks_v2.side_key / cap): the
   strongest pick on each team across every segment and market, and each total side once (Merrimack had 1H spread,
   game spread and game ML, all lost). On the graded log (557 picks) it keeps 465: 51.2%, -27.0u vs 51.6%, -29.8u.
