@@ -148,17 +148,20 @@ def line_html(sp, g, root, with_sport=False, with_day=False):
     chs = channels(sp.key, g.get('tv'))
     ch = ' <span class="tv-sep">|</span> '.join(f'<span class="tv-ch{" tv-nat" if c in NATIONAL else ""}">{esc(c)}</span>' for c in chs) \
         or '<span class="tv-ch tv-none">No TV listed</span>'
-    game = f"{esc(name(sp, g['away']))} at {esc(name(sp, g['home']))}"
+    def side(slug):
+        return f'<span class="tv-tm">{sp.badge(slug, 20, root)}<span>{esc(name(sp, slug))}</span></span>'
+    game = f'{side(g["away"])}<span class="tv-at">at</span>{side(g["home"])}'
     href = matchup_href(sp, g, root)
     game = f'<a class="tv-game" href="{href}">{game}</a>' if href else f'<span class="tv-game">{game}</span>'
-    when = time_txt(g['start'])
-    if with_day:
-        when = datetime.fromisoformat(g['start'].replace('Z', '+00:00')).astimezone(ET).strftime('%a, %b %-d') + ', ' + when
+    when = f'<span class="tv-hr">{esc(time_txt(g["start"]))}</span>'
+    if with_day:   # bowl and multi-day lists: the day on its own line above the time
+        day = datetime.fromisoformat(g['start'].replace('Z', '+00:00')).astimezone(ET).strftime('%a, %b %-d')
+        when = f'<span class="tv-day">{esc(day)}</span>' + when
     bowl = bowl_of(sp, g)
     extra = f'<span class="tv-note">{esc(bowl)}</span>' if bowl else ''
     tag = f'<span class="tv-sp">{esc(SPORT_WORD.get(sp.key, sp.key))}</span>' if with_sport else ''
-    return (f'<li class="tv-row"><span class="tv-t">{esc(when)}</span><span class="tv-d" aria-hidden="true">-</span>'
-            f'<span class="tv-g">{tag}{game}{extra}</span><span class="tv-d" aria-hidden="true">-</span><span class="tv-c">{ch}</span></li>')
+    return (f'<li class="tv-row{" tv-row2" if with_day else ""}"><span class="tv-t">{when}</span>'
+            f'<span class="tv-g">{tag}{game}{extra}</span><span class="tv-c">{ch}</span></li>')
 
 
 def event_ld(sp, g, base):

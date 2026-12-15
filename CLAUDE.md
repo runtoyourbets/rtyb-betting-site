@@ -503,7 +503,7 @@ name; best_bets.sports_event). AI crawlers don't run JavaScript: only what's in 
 
 Chris, Dec 14 (scripts/tv_pages.py, tests/test_tv_pages.py, template.html .tv-*): /tv/ (tonight, every sport with a game in
 the next 10 days), /tv/{sport}/, /tv/tomorrow/, /tv/bowl-games/ (every bowl still to play). One line a game, no odds (Chris:
-"real simple"): "7:00 p.m. ET - Raptors at Hornets - YES Network | NBA League Pass"; at most 2 ways to watch (tv_pages.channels:
+"real simple"): "7:00 p.m. ET - Raptors at Hornets - YES Network | NBA League Pass" (each team's logo; Chris Dec 14 night: the day over the time on multi-day lists, the bowl name under the game, phones stacked); at most 2 ways to watch (tv_pages.channels:
 ESPN's listing cleaned up (CLEAN), national first (NATIONAL, gold), then local, then the league's stream (STREAM: NBA League Pass,
 ESPN+ for the NHL, NFL+, MLB.TV)); each game links to its matchup page. Titles carry the date; ItemList of SportsEvent (channel in
 the description) and FAQPage from the day's data. Linked from the footer (Run To Your Bets column: Games on TV), each Slate's
