@@ -1,93 +1,6 @@
 {
- "fetched": "2026-12-15T04:53Z",
+ "fetched": "2026-12-15T05:13Z",
  "days": {
-  "2026-12-14": [
-   {
-    "away": "BUF",
-    "home": "OTT",
-    "start": "2026-12-14T19:00:00.000Z",
-    "ag": {
-     "name": "Colten Ellis",
-     "status": "confirmed",
-     "news": "Ellis will start in Ottawa on Monday.",
-     "src": "Paul Hamilton"
-    },
-    "hg": {
-     "name": "Samuel Ersson",
-     "status": "confirmed",
-     "news": "Ersson will start Monday vs. Buffalo.",
-     "src": "Bruce Garrioch"
-    }
-   },
-   {
-    "away": "FLA",
-    "home": "PHI",
-    "start": "2026-12-15T00:00:00.000Z",
-    "ag": {
-     "name": "Akira Schmid",
-     "status": "confirmed",
-     "news": "Schmid will start in Philadelphia on Monday.",
-     "src": "Rob Darragh"
-    },
-    "hg": {
-     "name": "Joseph Woll",
-     "status": "confirmed",
-     "news": "Woll will start vs. Florida on Monday.",
-     "src": "Philadelphia Flyers"
-    }
-   },
-   {
-    "away": "EDM",
-    "home": "MTL",
-    "start": "2026-12-15T00:30:00.000Z",
-    "ag": {
-     "name": "Devon Levi",
-     "status": "confirmed",
-     "news": "Levi will start in Montreal on Monday.",
-     "src": "Jason Gregor"
-    },
-    "hg": {
-     "name": "Jakub Dobes",
-     "status": "confirmed",
-     "news": "Dobes will start vs. Edmonton on Monday.",
-     "src": "Renaud Lavoie"
-    }
-   },
-   {
-    "away": "UTA",
-    "home": "COL",
-    "start": "2026-12-15T02:00:00.000Z",
-    "ag": {
-     "name": "Karel Vejmelka",
-     "status": "confirmed",
-     "news": "Vejmelka led the Mammoth onto the ice for warmups.",
-     "src": "Catherine Bogart"
-    },
-    "hg": {
-     "name": "Scott Wedgewood",
-     "status": "confirmed",
-     "news": "Wedgewood will start vs. Utah on Monday.",
-     "src": "Bailey Curtis"
-    }
-   },
-   {
-    "away": "VAN",
-    "home": "SJ",
-    "start": "2026-12-15T03:00:00.000Z",
-    "ag": {
-     "name": "Kevin Lankinen",
-     "status": "confirmed",
-     "news": "Lankinen led the Canucks onto the ice for warmups.",
-     "src": "Max Miller"
-    },
-    "hg": {
-     "name": "Yaroslav Askarov",
-     "status": "confirmed",
-     "news": "Askarov led the Sharks onto the ice for warmups.",
-     "src": "Max Miller"
-    }
-   }
-  ],
   "2026-12-15": [
    {
     "away": "CAR",
@@ -271,6 +184,76 @@
     },
     "hg": {
      "name": "Jake Oettinger",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   }
+  ],
+  "2026-12-16": [
+   {
+    "away": "NYR",
+    "home": "PHI",
+    "start": "2026-12-17T00:30:00.000Z",
+    "ag": {
+     "name": "Dylan Garand",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Joseph Woll",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
+    "away": "VAN",
+    "home": "ANH",
+    "start": "2026-12-17T02:00:00.000Z",
+    "ag": {
+     "name": "Kevin Lankinen",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Ville Husso",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
+    "away": "NYI",
+    "home": "COL",
+    "start": "2026-12-17T02:00:00.000Z",
+    "ag": {
+     "name": "Ilya Sorokin",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Scott Wedgewood",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
+    "away": "SJ",
+    "home": "VGK",
+    "start": "2026-12-17T03:00:00.000Z",
+    "ag": {
+     "name": "Yaroslav Askarov",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Carter Hart",
      "status": "projected",
      "news": null,
      "src": null
