@@ -536,9 +536,9 @@ def pages(now_utc=None):
             for k in keys:
                 rows, doc = data[k]
                 Y = year(k, today)
-                cards += (f'<section class="fu-sec"><div class="bb-h-row"><h2 class="bb-h2">{esc(WORDS[k][2].format(Y=Y))}</h2>'
-                          f'<a class="fr-more" href="{root}{sports.BY_KEY[k]["slug"]}/futures/">All teams &rarr;</a></div>'
-                          f'{table(k, rows, doc, root, limit=5)}</section>')
+                cards += (f'<section class="fu-sec"><div class="bb-h-row"><h2 class="bb-h2">{esc(WORDS[k][2].format(Y=Y))}</h2></div>'
+                          f'{table(k, rows, doc, root, limit=5)}'
+                          f'<a class="fr-more fu-sec-more" href="{root}{sports.BY_KEY[k]["slug"]}/futures/">All {esc(PILL.get(k, WORDS[k][0]))} odds &rarr;</a></section>')
             return (f'<div class="bb-hub tv-page fu-page"><header class="fu-top"><h1 class="pv-h1 bb-hub-h1">Futures Odds</h1>'
                     f'<p class="ix-sub bb-hub-sub">Odds to win it all in every sport we cover: the Super Bowl, the NBA title, the Stanley Cup, March Madness and the College Football Playoff. Every book side by side, updated every 6 hours.</p>'
                     f'{intro("futures")}{pills(root, None, keys)}</header>{cards}<p class="tv-foot fu-foot">Odds are subject to change.</p></div>')
