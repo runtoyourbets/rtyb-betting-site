@@ -129,7 +129,8 @@
   // transparent otherwise; totals: the Over or Under color, as on Matchups
   function lastCell(ctx, g, k, m, slug) {
     var r = segRes(g, k), o = segOdds(g, k) || {}, sd = sideOf(g, slug), home = sd === 'home';
-    function cell(line, price, cls, who) { return '<td class="mc-cell' + (cls ? ' ' + cls : '') + '">' + I.oddsCell(line, price) + (who ? '<span class="tp2-note">' + esc(who) + '</span>' : '') + '</td>'; }
+    // every cell keeps the team-code line (empty when none), so the boxes line up across the row (Chris, Dec 14)
+    function cell(line, price, cls, who) { return '<td class="mc-cell' + (cls ? ' ' + cls : '') + '">' + I.oddsCell(line, price) + '<span class="tp2-note">' + (who ? esc(who) : '&nbsp;') + '</span></td>'; }
     if (!r || !r.sc || r.na) return cell('', null);
     function mineRes(x) { return home ? I.flipRes(x) : x; }
     if (m === 'ml' && o.ml && r.su && r.su !== 'NA') {
@@ -183,7 +184,7 @@
         label += '<span class="tp2-sc">' + (w ? esc(code(ctx, w)) + ' ' : 'Tied ') + hi + '-' + lo + '</span>';
       }
       return '<tr data-seg-row="' + k + '"><th scope="row" class="mc-team">' + label + '</th>' + cols.map(function(m) {
-        if (mkts(ctx, k).indexOf(m) === -1) return '<td class="mc-cell mc-none' + (ttc(m) ? ' tp2-ttc' : '') + '"></td>';
+        if (mkts(ctx, k).indexOf(m) === -1) return '<td class="mc-cell mc-none' + (ttc(m) ? ' tp2-ttc' : '') + '"></td>';   // an empty slot (no box)
         var c = which === 'next' ? nextCell(ctx, og, x, k, m, slug) : lastCell(ctx, g, k, m, slug);
         return ttc(m) ? c.replace('class="mc-cell', 'class="mc-cell tp2-ttc') : c;
       }).join('') + '</tr>';
@@ -229,7 +230,7 @@
     if (ls) {
       var lg = ls.g, lu = R.pairUrl(ctx, lg.away, lg.home);
       cards.push('<div class="mx-card tp2-gc"><div class="tp2-gh"><h3 class="mx-h3">Last Game</h3><span class="mx-chip">FINAL · ' + esc(mdy(ls.d)) + '</span></div>' + matchupLine(ctx, lg) +
-        '<p class="mx-sub">Closing lines' + (lg.as != null ? ' · Final ' + esc(code(ctx, lg.away)) + ' ' + lg.as + '-' + lg.hs + ' ' + esc(code(ctx, lg.home)) : '') + '</p>' +
+        (lg.as != null ? '<p class="mx-sub">Final ' + esc(code(ctx, lg.away)) + ' ' + lg.as + '-' + lg.hs + ' ' + esc(code(ctx, lg.home)) + '</p>' : '') +   // no "Closing lines" (Chris, Dec 14)
         gameGrid(ctx, ls, slug, 'last') + (lu ? '<p class="mx-link"><a href="' + lu + '">Recap &rarr;</a></p>' : '') + '</div>');
     }
     if (!cards.length) return '';
