@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-15T01:14Z",
+ "fetched": "2026-12-15T01:34Z",
  "days": {
   "2026-12-14": [
    {
@@ -59,9 +59,9 @@
     "start": "2026-12-15T02:00:00.000Z",
     "ag": {
      "name": "Karel Vejmelka",
-     "status": "likely",
-     "news": "Vejmelka is expected to start vs. Colorado on Monday.",
-     "src": "Utah Mammoth"
+     "status": "confirmed",
+     "news": "Vejmelka led the Mammoth onto the ice for warmups.",
+     "src": "Catherine Bogart"
     },
     "hg": {
      "name": "Scott Wedgewood",
