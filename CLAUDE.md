@@ -409,6 +409,8 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   converts on save, the drafter as it writes, the build and the refresh's
   last step in everything written (scripts/hyphens.py); the check runs on
   the finished pages (tests/test_plain_hyphen.py).
+- No wasted space on desktop (Chris, Dec 15): a wide card fills its row (content side by side, not a short
+  column with an empty half); check every new block at 1440px.
 - Phones never scroll sideways (Chris, Dec 5: every page, every table). At phone
   width a wide table becomes stacked blocks: the row's name on top, its values
   in a 2- or 3-up grid under it, each with its own label (short labels on
