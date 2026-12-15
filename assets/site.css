@@ -4371,6 +4371,22 @@
   .fu-r-p { font-family: var(--ff-body); font-size: var(--fs-num); font-weight: var(--fw-num); color: var(--text); }
   /* the written part at the bottom */
   .fu-hubbox { max-width: 520px; }
+  /* Hot right now (Chris, Dec 15; scripts/hot_hand.py): the hottest angle lately, one a sport */
+  .hh-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; margin: 12px 0 18px; }
+  .hh-row:not(.hh-row-ix) { grid-template-columns: minmax(0, 420px); }
+  .hh { display: flex; flex-direction: column; align-items: stretch; text-align: left; gap: 10px; padding: var(--card-pad-y) var(--card-pad-x); border: 1px solid var(--warm-line); border-radius: var(--card-radius); background: var(--panel); }
+  .hh-top, .hh-title, .hh-nums { justify-content: flex-start; }
+  .hh-top { display: flex; align-items: center; gap: 8px; }
+  .hh-chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--warm-line); background: var(--warm-bg); font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--text); }
+  .hh-flame { width: 13px; height: 13px; flex: none; }
+  .hh-when { margin-left: auto; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--text-muted); }
+  .hh-title { display: flex; align-items: center; gap: 10px; font-family: var(--ff-display); font-size: var(--fs-section); font-weight: var(--fw-section); color: var(--text); text-transform: uppercase; }
+  .hh-title .sport-icon { width: 24px; height: 24px; flex: none; }
+  .hh-nums { display: flex; align-items: baseline; gap: 14px; font-family: var(--ff-body); font-size: var(--fs-section); font-weight: var(--fw-num); color: var(--text); }
+  .hh-u { font-size: var(--fs-section); }
+  .hh-pct { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
+  .hh-go { margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 10px; background: var(--gold); color: var(--on-gold); font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-team); text-decoration: none; }
+  @media (max-width: 640px) { .hh-go { align-self: stretch; justify-content: center; } }
   .fu-hb-th { display: flex; justify-content: space-between; padding: 2px 0 8px; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--text-muted); }
   .fu-hb-m { display: none; }
   @media (max-width: 640px) { .fu-hb-d { display: none; } .fu-hb-m { display: inline; } }
