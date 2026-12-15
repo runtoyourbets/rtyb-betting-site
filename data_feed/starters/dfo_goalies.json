@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-15T18:01Z",
+ "fetched": "2026-12-15T18:23Z",
  "days": {
   "2026-12-15": [
    {
@@ -144,9 +144,9 @@
     "start": "2026-12-16T01:00:00.000Z",
     "ag": {
      "name": "Anthony Stolarz",
-     "status": "likely",
-     "news": "Stolarz is in the starter's crease at Toronto's morning skate.",
-     "src": "David Alter"
+     "status": "confirmed",
+     "news": "Stolarz will start in Minnesota on Tuesday.",
+     "src": "Anan Dua"
     },
     "hg": {
      "name": "Jesper Wallstedt",
