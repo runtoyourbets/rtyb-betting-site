@@ -4800,12 +4800,13 @@
    "sel": "away",
    "sport": "nba",
    "start": "2026-12-15T00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nba|401910104|game|total|hi": {
    "against": 0,
@@ -4852,13 +4853,14 @@
    "sel": "hi",
    "sport": "nba",
    "start": "2026-12-15T00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Over",
     "Rider",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "nba|401910105|1h|total|lo": {
    "against": 1,
@@ -4907,14 +4909,15 @@
    "sel": "lo",
    "sport": "nba",
    "start": "2026-12-15T00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Rider",
     "Hot",
     "Home Cooking"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.8772
   },
   "nba|401910105|1q|total|lo": {
    "against": 0,
@@ -4961,14 +4964,15 @@
    "sel": "lo",
    "sport": "nba",
    "start": "2026-12-15T00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Rider",
     "Hot",
     "Home Cooking"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.8475
   },
   "nba|401910105|game|total|hi": {
    "against": 1,
@@ -5017,12 +5021,13 @@
    "sel": "hi",
    "sport": "nba",
    "start": "2026-12-15T00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.8929
   },
   "nba|401910106|1q|ats|home": {
    "against": 0,
@@ -5791,6 +5796,154 @@
     "Rider"
    ],
    "tier": "A"
+  },
+  "nba|401910114|1h|ml|home": {
+   "against": 0,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "no",
+   "close": {
+    "line": null,
+    "price": -200
+   },
+   "clv": 0.0139,
+   "date": "2026-12-14",
+   "evidence": [
+    "E5",
+    "E6",
+    "E1"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401910114",
+   "home": "lal",
+   "id": "nba|401910114|1h|ml|home",
+   "line": null,
+   "lines": [
+    "League: Back opponents of a back-to-back team 55% (38-31) +3.99u",
+    "NO 1H ml, Rest disadvantage 3-7",
+    "LAL 1H ml, leans W 16 of 24"
+   ],
+   "mkt": "ml",
+   "net": 4,
+   "other": null,
+   "pick": "LAL 1H ML",
+   "posted": "2026-12-14T07:50Z",
+   "price": -188,
+   "says": [
+    "League trend: backing opponents of a back-to-back team is 38-31 (55%) this season.",
+    "LAL has won the 1st half in 16 of 24 this season.",
+    "NO has won the 1st half in just 3 of 10 with less rest than the opponent."
+   ],
+   "seg": "1h",
+   "sel": "home",
+   "sport": "nba",
+   "start": "2026-12-15T03:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Tired"
+   ],
+   "tier": "B"
+  },
+  "nba|401910114|1q|ml|home": {
+   "against": 0,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "no",
+   "close": {
+    "line": null,
+    "price": -175
+   },
+   "clv": -0.0115,
+   "date": "2026-12-14",
+   "evidence": [
+    "E5",
+    "E1",
+    "E6"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401910114",
+   "home": "lal",
+   "id": "nba|401910114|1q|ml|home",
+   "line": null,
+   "lines": [
+    "League: Back opponents of a back-to-back team 58% (38-28) +6.60u",
+    "LAL 1Q ml, leans W 15 of 24",
+    "LAL 1Q ml, Home 7-3-1"
+   ],
+   "mkt": "ml",
+   "net": 4,
+   "other": null,
+   "pick": "LAL 1Q ML",
+   "posted": "2026-12-14T07:50Z",
+   "price": -184,
+   "says": [
+    "League trend: backing opponents of a back-to-back team is 38-28 (58%) this season.",
+    "LAL has won the 1st quarter in 15 of 24 this season.",
+    "LAL has won the 1st quarter in 7 of 10 at home."
+   ],
+   "seg": "1q",
+   "sel": "home",
+   "sport": "nba",
+   "start": "2026-12-15T03:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Home Cooking"
+   ],
+   "tier": "B"
+  },
+  "nba|401910114|game|total|hi": {
+   "against": 0,
+   "agree": 3,
+   "align": "Aligned",
+   "away": "no",
+   "close": {
+    "line": 225.5,
+    "price": -110
+   },
+   "clv": 0.0,
+   "clv_line": -3.0,
+   "date": "2026-12-14",
+   "evidence": [
+    "E5",
+    "E4",
+    "E4"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401910114",
+   "home": "lal",
+   "id": "nba|401910114|game|total|hi",
+   "line": 228.5,
+   "lines": [
+    "League: Over: back-to-back games 53% (49-43) +2.43u",
+    "NO GAME total, 4 straight O",
+    "LAL GAME total, 3 straight O"
+   ],
+   "mkt": "total",
+   "net": 4,
+   "other": null,
+   "pick": "Game Over 228.5",
+   "posted": "2026-12-14T05:19Z",
+   "price": -110,
+   "says": [
+    "League trend: back-to-back games have gone Over, 49-43 (53%) this season.",
+    "NO has gone Over in 4 straight games.",
+    "LAL has gone Over in 3 straight games."
+   ],
+   "seg": "game",
+   "sel": "hi",
+   "sport": "nba",
+   "start": "2026-12-15T03:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Rider"
+   ],
+   "tier": "B"
   },
   "nba|401937079|1h|ats|away": {
    "against": 0,
@@ -15416,6 +15569,109 @@
    ],
    "tier": "B",
    "units": 0.9524
+  },
+  "ncaab|401921730|game|total|lo": {
+   "against": 0,
+   "agree": 4,
+   "align": "Aligned",
+   "away": "northern-colorado-bears",
+   "close": {
+    "line": 145.5,
+    "price": -105
+   },
+   "clv": 0.0,
+   "clv_line": -5.0,
+   "date": "2026-12-14",
+   "evidence": [
+    "E1",
+    "E4",
+    "E1",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "401921730",
+   "home": "stanford-cardinal",
+   "id": "ncaab|401921730|game|total|lo",
+   "line": 140.5,
+   "lines": [
+    "STAN GAME total, season badge 89% (8-1) +6.52u",
+    "STAN GAME total, 6 straight U",
+    "UNCO GAME total, leans U 5 of 8"
+   ],
+   "mkt": "total",
+   "net": 6,
+   "other": null,
+   "pick": "Game Under 140.5",
+   "posted": "2026-12-14T05:19Z",
+   "price": -105,
+   "says": [
+    "STAN has gone Under in 8 of 9 this season (89%).",
+    "STAN has gone Under in 6 straight games.",
+    "UNCO has gone Under in 5 of 8 this season.",
+    "Matchup: both teams lean Under (Lockdown)."
+   ],
+   "seg": "game",
+   "sel": "lo",
+   "sport": "ncaab",
+   "start": "2026-12-15T03:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Rider"
+   ],
+   "tier": "A"
+  },
+  "ncaab|401921737|game|total|hi": {
+   "against": 0,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "arizona-state-sun-devils",
+   "close": {
+    "line": 157.5,
+    "price": -110
+   },
+   "clv": 0.0,
+   "clv_line": 3.5,
+   "date": "2026-12-14",
+   "evidence": [
+    "E1",
+    "E3",
+    "E6"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401921737",
+   "home": "oregon-state-beavers",
+   "id": "ncaab|401921737|game|total|hi",
+   "line": 154.0,
+   "lines": [
+    "ORST GAME total, season badge 73% (8-3) +4.49u",
+    "ORST GAME total, Last 10 70% (7-3) +3.54u",
+    "ORST GAME total, Home 7-1"
+   ],
+   "mkt": "total",
+   "net": 4,
+   "other": null,
+   "pick": "Game Over 154",
+   "posted": "2026-12-14T05:19Z",
+   "price": -110,
+   "says": [
+    "ORST has gone Over in 8 of 11 this season (73%).",
+    "ORST has gone Over in 7 of its last 10 (70%).",
+    "ORST has gone Over in 7 of 8 at home."
+   ],
+   "seg": "game",
+   "sel": "hi",
+   "sport": "ncaab",
+   "start": "2026-12-15T03:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Hot",
+    "Home Cooking"
+   ],
+   "tier": "B"
   },
   "ncaab|401921874|game|ats|away": {
    "against": 0,
@@ -32113,6 +32369,118 @@
     "Over",
     "Rider",
     "Hot",
+    "Road Weary"
+   ],
+   "tier": "A"
+  },
+  "nhl|2026020535|1p|total|hi": {
+   "against": 0,
+   "agree": 6,
+   "align": "Aligned",
+   "away": "VAN",
+   "close": {
+    "line": 1.5,
+    "price": -160
+   },
+   "clv": 0.0154,
+   "clv_line": 0.0,
+   "date": "2026-12-14",
+   "evidence": [
+    "E1",
+    "E1",
+    "E3",
+    "E4",
+    "E2",
+    "E8"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "2026020535",
+   "home": "SJ",
+   "id": "nhl|2026020535|1p|total|hi",
+   "line": 1.5,
+   "lines": [
+    "VAN 1P total, leans O 21 of 33",
+    "SJ 1P total, leans O 22 of 36",
+    "SJ 1P total, Last 10 80% (8-2) +3.32u"
+   ],
+   "mkt": "total",
+   "net": 6,
+   "other": null,
+   "pick": "1P Over 1.5",
+   "posted": "2026-12-14T05:19Z",
+   "price": -150,
+   "says": [
+    "VAN has gone Over in the 1st period in 21 of 33 this season.",
+    "SJ has gone Over in the 1st period in 22 of 36 this season.",
+    "Matchup: both teams lean Over in the 1st period (Fireworks).",
+    "SJ has gone Over in the 1st period in 8 of its last 10 (80%).",
+    "SJ has gone Over in 4 straight 1st periods.",
+    "Season scoring averages project 2.1 in the 1st period, against a total of 1.5."
+   ],
+   "seg": "1p",
+   "sel": "hi",
+   "sport": "nhl",
+   "start": "2026-12-15T03:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "A"
+  },
+  "nhl|2026020535|game|ml|home": {
+   "against": 0,
+   "agree": 5,
+   "align": "Mixed",
+   "away": "VAN",
+   "close": {
+    "line": null,
+    "price": -200
+   },
+   "clv": 0.0,
+   "date": "2026-12-14",
+   "evidence": [
+    "E1",
+    "E5",
+    "E3",
+    "E6",
+    "E6"
+   ],
+   "evidence_against": [],
+   "for": 7,
+   "game": "2026020535",
+   "home": "SJ",
+   "id": "nhl|2026020535|game|ml|home",
+   "line": null,
+   "lines": [
+    "VAN GAME ml, season badge 20% (7-28) +5.96u",
+    "League: Fade big underdogs 74% (130-45) +16.84u",
+    "VAN GAME ml, Last 10 10% (1-9) +3.02u"
+   ],
+   "mkt": "ml",
+   "net": 7,
+   "other": null,
+   "pick": "SJ Game ML",
+   "posted": "2026-12-14T05:19Z",
+   "price": -200,
+   "says": [
+    "VAN has won in just 7 of 35 this season (20%).",
+    "League trend: fading big underdogs is 130-45 (74%) this season.",
+    "VAN has won in just 1 of its last 10 (10%).",
+    "VAN has won in just 5 of 19 on the road.",
+    "VAN has won in just 2 of 11 with less rest than the opponent."
+   ],
+   "seg": "game",
+   "sel": "home",
+   "sport": "nhl",
+   "start": "2026-12-15T03:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Hot",
+    "Tired",
     "Road Weary"
    ],
    "tier": "A"
