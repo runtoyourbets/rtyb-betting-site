@@ -57,6 +57,23 @@ class Stories(unittest.TestCase):
         self.assertIn('late_winner_flip', x['tags'])
 
 
+class Walkthrough(unittest.TestCase):   # Chris's Dec 15 rules
+    def test_boat_race_and_came_up_short(self):
+        n = night()
+        n.S.segments = [{'key': '1q', 'label': '1st Quarter'}, {'key': '1h', 'label': '1st Half'}]
+        g = game('wsh', 'bos', 103, 134, 7.5, 212.5, 240, -265)
+        g['res'] = {'1q': {'sc': [22, 40]}, '1h': {'sc': [47, 71]}}
+        g['fr'] = {'2h': {'sc': [56, 63]}}
+        h = game('mia', 'chi', 125, 120, -8.5, 233.5, -330, 285)
+        h['res'] = {'1q': {'sc': [27, 33]}, '1h': {'sc': [74, 57]}}
+        h['fr'] = {'2h': {'sc': [51, 63]}}
+        xs = [n.game(g), n.game(h)]
+        st = n.segment_stories(xs)
+        self.assertEqual(st['boat_races'], ['Bos'])
+        self.assertEqual(st['came_up_short'][0]['team'], 'Mia')
+        self.assertEqual(n.pairings(xs), {'Favorite + Over': ['Bos'], 'Dog + Over': ['Chi']})
+
+
 class Pages(unittest.TestCase):
     def test_only_live_nights_get_pages(self):
         docs = [{'night': '2026-12-14', 'status': 'draft', 'headline': 'x', 'facts': {}},

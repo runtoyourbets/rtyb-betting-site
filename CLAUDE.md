@@ -662,7 +662,16 @@ night is final (refresh's drafts step, ANTHROPIC_API_KEY); nothing goes live unt
 Back tab (Worker /rib/list, /rib/save: redeploy the Worker); Redraft rewrites the words on the next refresh. Pages:
 /run-it-back/{night}/ (live only) and /run-it-back/ (archive); Home's Yesterday's Best card gets a "Run It Back →" pill
 once that night is live (front.rib_pill). Dec 14 was drafted in session for review (not approved); the first live one
-is Dec 15's (Chris). College Baseball has no clock (no late plays); MLB when its season starts.
+is Dec 15's (Chris). College Baseball has no clock (no late plays); MLB when its season starts. Dec 15, afternoon (Chris walked NHL, NBA and college hoops game by game; content/run_it_back_writing_guide.md is his
+voice and rules): each sport opens with the Results box (front.result_rows, frozen in facts.results, segment pills), then
+1-3 paragraphs in his voice, then quick lists (Pairings: Favorite / Dog + Over / Under by name; Boat races: won every
+segment; Day of Week: a team's straight-up record on that weekday, 4+ games at 80%+, and its next game that weekday), then
+only Bad beats, Dogs that barked and Late drama as cards, then Results / Combos / Day of Week / Due Factor links. Facts
+also carry the day before's summary, came up short (led the half by the spread, didn't cover), 2nd-half collapses and
+surges (COLLAPSE / SURGE_*), the first-segment winner that lost; NHL: teams that scored in the 1st, the matinee (before 5
+PM ET), comebacks from 2+ down, held on, road wins, shootouts; college: Power vs the rest, conferences with a side at 75%+
+over 3+ games, ranked teams that lost or didn't cover, Big Monday / Super Tuesday from January. Football is weekly: one-offs
+for a single game or bowls, the big recaps on Sunday (college) and Monday (NFL); MLB, College Baseball and WNBA daily.
 
 ## Set up your Run To Your Bets (member picks)
 

@@ -3995,7 +3995,7 @@
         boxes += '<div class="rib-box"><b>' + esc(b[1]) + '</b><ul>' + rows.map(function(r) { return '<li>' + esc(r.text) + ' <span class="muted">(' + esc(r.matchup) + ') ' + esc(r.pill[1]) + '</span></li>'; }).join('') + '</ul></div>';
       });
       return '<div class="card rib-sport" data-k="' + esc(k) + '"><label class="bb-tg"><input type="checkbox" data-on' + (s.on !== false ? ' checked' : '') + '> <b>' + esc(f.label) + '</b> <span class="muted">' + esc((f.summary || {}).games) + ' games</span></label>' +
-        '<textarea data-lines rows="4" style="width:100%">' + esc((s.lines || []).join('\n')) + '</textarea><p class="muted">One line per sentence, up to 3.</p>' + boxes + '</div>';
+        '<textarea data-lines rows="8" style="width:100%">' + esc((s.lines || []).join('\n\n')) + '</textarea><p class="muted">Up to 3 paragraphs, a blank line between them. The Results box and lists come from the data.</p>' + boxes + '</div>';
     }).join('');
     var h = n.hot ? '<div class="card"><b>Hot right now</b> (the closing card): ' + esc(n.hot.name) + ' ' + esc(n.hot.w + '-' + n.hot.l) + ' &middot; ' + esc(n.hot.label) + '</div>' : '';
     $('ribEdit').innerHTML =
@@ -4008,7 +4008,7 @@
   function gather(st) {
     var out = { night: CUR.night, status: st, headline: $('ribHead').value, dek: $('ribDek').value, sports: {} };
     document.querySelectorAll('#ribEdit .rib-sport').forEach(function(c) {
-      out.sports[c.getAttribute('data-k')] = { on: c.querySelector('[data-on]').checked, lines: c.querySelector('[data-lines]').value.split('\n').map(function(x) { return x.trim(); }).filter(Boolean).slice(0, 3) };
+      out.sports[c.getAttribute('data-k')] = { on: c.querySelector('[data-on]').checked, lines: c.querySelector('[data-lines]').value.split(/\n\s*\n/).map(function(x) { return x.replace(/\s*\n\s*/g, ' ').trim(); }).filter(Boolean).slice(0, 3) };
     });
     return out;
   }

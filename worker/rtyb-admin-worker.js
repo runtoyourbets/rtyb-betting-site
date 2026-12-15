@@ -659,8 +659,8 @@ async function ribSave(env, body) {
   for (const k of Object.keys(doc.sports || {})) {
     const x = sportsIn[k];
     if (!x) continue;
-    if (!Array.isArray(x.lines || []) || (x.lines || []).length > 3 || (x.lines || []).some((l) => typeof l !== "string" || l.length > 600)) {
-      return { ok: false, status: 400, detail: `${k}: up to 3 lines` };
+    if (!Array.isArray(x.lines || []) || (x.lines || []).length > 3 || (x.lines || []).some((l) => typeof l !== "string" || l.length > 1500)) {
+      return { ok: false, status: 400, detail: `${k}: up to 3 paragraphs` };
     }
     doc.sports[k] = { on: x.on !== false, lines: (x.lines || []).map((l) => l.trim()).filter(Boolean) };
   }

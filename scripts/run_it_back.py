@@ -44,6 +44,16 @@ BIG_TOTAL = {'nba': 18, 'wnba': 14, 'ncaab': 18, 'nfl': 13, 'ncaaf': 17, 'nhl': 
 COMEBACK = {'nba': 10, 'wnba': 8, 'ncaab': 8, 'nfl': 10, 'ncaaf': 10}
 CLOSE = 1.0          # a bad beat: missed by this or less
 BOX_N = 3
+# Chris's walkthrough, Dec 15
+COLLAPSE = {'nba': 15, 'wnba': 12, 'ncaab': 12, 'nfl': 10, 'ncaaf': 14}     # led at the half, outscored by this after
+SURGE_PTS = {'nba': 70, 'wnba': 55, 'ncaab': 50, 'nfl': 21, 'ncaaf': 28}   # a 2nd half this big
+SURGE_BY = {'nba': 12, 'wnba': 10, 'ncaab': 12, 'nfl': 14, 'ncaaf': 17}    # or won the 2nd half by this much
+GLARING = 0.75       # a conference side at 75%+ ...
+GLARING_N = 3        # ... over 3+ games
+DOW_MIN = 4          # Day of Week: 4+ games on that weekday to mention
+MATINEE_ET = 17      # a game starting before 5 PM ET
+NAMED_NIGHTS = {('ncaab', 0): 'Big Monday', ('ncaab', 1): 'Super Tuesday'}   # January to March only
+NAMED_MONTHS = (1, 2, 3)
 
 
 def et_now(now_utc=None):
@@ -90,7 +100,8 @@ class Night:
         self.key, self.night = key, night
         self.sp = sports.BY_KEY[key]
         self.S = front.Sport(self.sp)
-        self.games = [g for g in self.S.games(night) if g.get('state') == 'final' and ((g.get('fo') or {}).get('game'))]
+        self.night_games = self.S.games(night)
+        self.games = [g for g in self.night_games if g.get('state') == 'final' and ((g.get('fo') or {}).get('game'))]
         self.first = (self.S.segments or self.sp['segments'])[0]
         self.pbp = self._pbp()
         self.nhl = self._nhl() if key == 'nhl' else {}
@@ -123,7 +134,9 @@ class Night:
         fo = (g.get('fo') or {}).get('game') or {}
         a, h, sa, sh = g['away'], g['home'], g.get('as'), g.get('hs')
         out = {'id': str(g.get('id')), 'away': a, 'home': h, 'an': self.name(a), 'hn': self.name(h), 'as': sa, 'hs': sh,
-               'note': (g.get('note') or '').split(' - ')[0].strip() or None, 'tags': []}
+               'note': (g.get('note') or '').split(' - ')[0].strip() or None, 'tags': [], 'start': g.get('start'),
+               'ranks': [g.get('ar'), g.get('hr')], 'res': g.get('res') or {}, 'als': g.get('als'), 'hls': g.get('hls'),
+               'conf': [self.S.team(a).get('conference'), self.S.team(h).get('conference')]}
         if sa is None or sh is None:
             return out
         al = ((fo.get('ats') or {}).get('away') or {}).get('line')
@@ -229,6 +242,213 @@ class Night:
                     x['tags'].append('late_over')
             if ml and ml.get('winner') and a2 != h2 and ((a2 > h2) != (ml['winner'] == 'away')):
                 x['tags'].append('late_winner_flip')
+
+    # ---- Chris's walkthrough (Dec 15): the Results box, then the angles he reads every night
+    def results(self):
+        """The Matchups / Home Results box, every segment, frozen with the draft."""
+        import front
+        out = []
+        for k in front.result_segments(self.S):
+            try:
+                rows = front.result_rows(self.S, self.night_games, k)
+            except Exception:   # noqa: BLE001
+                rows = []
+            if rows:
+                out.append({'k': k, 'name': front.seg_name(self.S, k),
+                            'rows': [{'label': x.label, 'rec': x.rec(), 'pct': x.pct, 'u': round(x.u, 2), 'n': x.n} for x in rows]})
+        return out
+
+    def won(self, sc, side):
+        return sc[0] > sc[1] if side == 'away' else sc[1] > sc[0]
+
+    def pairings(self, xs):
+        """Favorite + Over, Favorite + Under, Dog + Over, Dog + Under (the game's spread and total; NHL the puck line)."""
+        out = {'Favorite + Over': [], 'Favorite + Under': [], 'Dog + Over': [], 'Dog + Under': []}
+        for x in xs:
+            sp, tot = x.get('spread'), x.get('total')
+            if not sp or not tot or sp['covered'] == 'push' or not tot['diff']:
+                continue
+            fav = sp['fav']
+            who = (x['an'] if fav == 'away' else x['hn']) if sp['covered'] == fav else (x['hn'] if fav == 'away' else x['an'])
+            key = ('Favorite' if sp['covered'] == fav else 'Dog') + (' + Over' if tot['diff'] > 0 else ' + Under')
+            out[key].append(who)
+        return {k: v for k, v in out.items() if v}
+
+    def segment_stories(self, xs):
+        """Boat races (won every segment), came up short, 2nd-half collapses and surges."""
+        k = self.key
+        segs = [s['key'] for s in (self.S.segments or self.sp['segments']) if s['key'] not in ('game', '2h')]
+        boat, short, collapse, surge, flip1 = [], [], [], [], []
+        for x in xs:
+            res, h2 = x.get('res') or {}, (x.get('halves') or [None, None])[1]
+            scs = [(res.get(sk) or {}).get('sc') for sk in segs]
+            final = [x['as'], x['hs']]
+            for side in ('away', 'home'):
+                name = x['an'] if side == 'away' else x['hn']
+                if scs and all(scs) and all(self.won(sc, side) for sc in scs) and self.won(final, side) and (h2 is None or self.won(h2, side)):
+                    boat.append(name)
+            h1 = (res.get('1h') or {}).get('sc')
+            if h1 and h2:
+                for side, i in (('away', 0), ('home', 1)):
+                    o = 1 - i
+                    name = x['an'] if side == 'away' else x['hn']
+                    lead = h1[i] - h1[o]
+                    after = h2[i] - h2[o]
+                    if lead > 0 and -after >= COLLAPSE.get(k, 99):
+                        collapse.append({'team': name, 'led_half_by': lead, 'second_half': f'{h2[i]}-{h2[o]}', 'won': self.won(final, side)})
+                    if h2[i] >= SURGE_PTS.get(k, 999) or after >= SURGE_BY.get(k, 999):
+                        surge.append({'team': name, 'second_half_pts': h2[i], 'outscored_by': after})
+                sp = x.get('spread')
+                if sp and sp['covered'] != 'push':
+                    fav = sp['fav']
+                    i = 0 if fav == 'away' else 1
+                    need = abs(sp['away_line'])
+                    if h1[i] - h1[1 - i] >= need and sp['covered'] != fav:
+                        short.append({'team': x['an'] if fav == 'away' else x['hn'], 'led_half_by': h1[i] - h1[1 - i],
+                                      'line': -need, 'won_by': final[i] - final[1 - i]})
+            r1 = (res.get(self.first['key']) or {}).get('sc')
+            if r1 and r1[0] != r1[1] and final[0] != final[1] and (r1[0] > r1[1]) != (final[0] > final[1]):
+                w1 = x['an'] if r1[0] > r1[1] else x['hn']
+                flip1.append({'won_first': w1, 'first': f'{max(r1)}-{min(r1)}', 'lost_game': True})
+        return {'boat_races': boat, 'came_up_short': short, 'collapses': collapse, 'surges': surge, 'first_segment_winner_lost': flip1}
+
+    def nhl_stories(self, xs):
+        import front
+        out = {'first_period_scorers': None, 'matinee': None, 'comebacks': [], 'held_on': [], 'road_wins': [], 'shootouts': []}
+        scored = teams = 0
+        for x in xs:
+            r1 = x['res'].get('1p') or {}
+            for v in r1.get('tt') or []:
+                teams += 1
+                scored += v == 'O'
+            try:
+                st = datetime.fromisoformat(str(x.get('start')).replace('Z', '+00:00')).astimezone(front.ET)
+                if st.hour < MATINEE_ET and r1.get('sc'):
+                    out['matinee'] = {'game': f"{x['an']} at {x['hn']}", 'start': st.strftime('%-I:%M %p ET'), 'first_period': r1['sc']}
+            except (TypeError, ValueError):
+                pass
+            w = 'away' if x['as'] > x['hs'] else 'home'
+            wn = x['an'] if w == 'away' else x['hn']
+            if w == 'away':
+                out['road_wins'].append({'team': wn, 'ot': any(gl['per'] >= 4 for gl in x.get('goals') or [])})
+            deficit = 0
+            for gl in x.get('goals') or []:
+                a, h = gl['score']
+                deficit = max(deficit, (h - a) if w == 'away' else (a - h))
+            if deficit >= 2:
+                out['comebacks'].append({'team': wn, 'was_down': deficit, 'final': f"{max(x['as'], x['hs'])}-{min(x['as'], x['hs'])}"})
+            p1 = x.get('p1') or [None, None]
+            if None not in p1 and p1[0] != p1[1] and ((p1[0] > p1[1]) == (w == 'away')):
+                out['held_on'].append({'team': wn, 'first_period': f'{max(p1)}-{min(p1)}'})
+            goals = x.get('goals') or []
+            if goals and abs(x['as'] - x['hs']) == 1 and len(goals) < x['as'] + x['hs']:
+                out['shootouts'].append({'team': wn, 'game': f"{x['an']} at {x['hn']}"})
+        if teams:
+            out['first_period_scorers'] = f'{scored} of {teams} teams scored in the 1st Period'
+        return out
+
+    def conferences(self, xs):
+        """College: Power vs the rest, then any conference where one side went 75%+ over 3+ games; ranked teams."""
+        try:
+            import conferences
+            power = set(conferences.POWER.get(self.key, []))
+            groups = conferences.GROUPS.get(self.key, ('Power', 'Others'))
+        except Exception:   # noqa: BLE001
+            return {}
+        short = lambda c: (c or '').replace(' Conference', '')
+
+        def rec(games, f):
+            w = sum(1 for x in games if f(x) is True)
+            l = sum(1 for x in games if f(x) is False)
+            return f'{w}-{l}' if w + l else None
+        out = {'groups': {}, 'glaring': [], 'ranked': []}
+        for name, test in ((groups[0], lambda x: bool(set(x['conf']) & power)), (groups[1], lambda x: not set(x['conf']) & power)):
+            gs = [x for x in xs if test(x)]
+            if gs:
+                out['groups'][name] = dict(self.summary(gs), games=len(gs))
+        confs = {}
+        for x in xs:
+            for c in set(filter(None, x['conf'])):
+                confs.setdefault(c, []).append(x)
+        for c, gs in confs.items():
+            if len(gs) < GLARING_N:
+                continue
+            checks = {'road teams straight up': lambda x: x['as'] > x['hs'],
+                      'home teams straight up': lambda x: x['hs'] > x['as'],
+                      'favorites ATS': lambda x: None if not x.get('spread') or x['spread']['covered'] == 'push' else x['spread']['covered'] == x['spread']['fav'],
+                      'the Over': lambda x: None if not x.get('total') or not x['total']['diff'] else x['total']['diff'] > 0}
+            for label, f in checks.items():
+                r = rec(gs, f)
+                if not r:
+                    continue
+                w, l = map(int, r.split('-'))
+                if w + l >= GLARING_N and max(w, l) / (w + l) >= GLARING:
+                    out['glaring'].append({'conference': short(c), 'what': label, 'record': r if w >= l else f'{l}-{w} the other way', 'games': len(gs)})
+        for x in xs:
+            for i, side in ((0, 'away'), (1, 'home')):
+                rk = (x.get('ranks') or [None, None])[i]
+                if not rk:
+                    continue
+                name = x['an'] if side == 'away' else x['hn']
+                lost = not self.won([x['as'], x['hs']], side)
+                sp = x.get('spread')
+                no_cover = sp and sp['covered'] not in ('push', side)
+                if lost or no_cover:
+                    out['ranked'].append({'team': f'No. {rk} {name}', 'lost': lost, 'failed_to_cover': bool(no_cover),
+                                          'final': f"{x['as']}-{x['hs']}", 'game': f"{x['an']} at {x['hn']}"})
+        return out
+
+    def day_of_week(self, xs):
+        """Each team that played: its straight-up record on this weekday this season, when it says something
+        ("improved to 6-0 on Mondays", "Monday is not their day: 1-5"), and its next game on that weekday."""
+        day = Date.fromisoformat(self.night)
+        wd = day.weekday()
+        word = day.strftime('%A') + 's'
+        rows = []
+        for x in xs:
+            for side in ('away', 'home'):
+                slug = x[side]
+                if slug not in (self.S.doc.get('teams') or {}):
+                    continue
+                w = l = 0
+                nxt = None
+                for d, g in self.S.all_games():
+                    if slug not in (g.get('away'), g.get('home')):
+                        continue
+                    gd = Date.fromisoformat(d)
+                    if gd.weekday() != wd:
+                        continue
+                    if gd <= day and g.get('state') == 'final' and g.get('as') is not None:
+                        mine = g['as'] if g['away'] == slug else g['hs']
+                        theirs = g['hs'] if g['away'] == slug else g['as']
+                        w += mine > theirs
+                        l += mine < theirs
+                    elif gd > day and not nxt and (gd - day).days <= 14:
+                        opp = g['home'] if g['away'] == slug else g['away']
+                        nxt = f"{'at' if g['away'] == slug else 'vs'} {self.name(opp)} next {gd.strftime('%A')} ({gd.strftime('%b')} {gd.day})"
+                n = w + l
+                if n >= DOW_MIN and (w == n or l == n or w / n >= 0.8 or l / n >= 0.8):
+                    rows.append({'team': self.name(slug), 'record_on': f'{w}-{l} on {word}', 'won_last_night': self.won([x['as'], x['hs']], side),
+                                 'next_same_day': nxt})
+        rows.sort(key=lambda r: -sum(map(int, r['record_on'].split()[0].split('-'))))
+        return rows[:5]
+
+    def prior_day(self):
+        """The sport's game day before this one, to compare ("the Over went 8-3 after 4-2 on Sunday")."""
+        days = sorted(d for d in (self.S.doc.get('games') or {}) if d < self.night)
+        for d in reversed(days[-7:]):
+            prev = [g for g in self.S.games(d) if g.get('state') == 'final' and ((g.get('fo') or {}).get('game'))]
+            if prev:
+                n = Night.__new__(Night)
+                n.key, n.night, n.sp, n.S, n.first, n.pbp, n.nhl = self.key, d, self.sp, self.S, self.first, {}, {}
+                n.night_games, n.games = prev, prev
+                xs = [n.game(g) for g in prev]
+                return dict(n.summary(xs), day=Date.fromisoformat(d).strftime('%A'))
+        return None
+
+    def named_night(self):
+        d = Date.fromisoformat(self.night)
+        return NAMED_NIGHTS.get((self.key, d.weekday())) if d.month in NAMED_MONTHS else None
 
     # the code-written lines for the boxes (each row: text, the teams for logos, the result pill)
     def side_name(self, x, side):
@@ -349,8 +569,16 @@ class Night:
         xs = [self.game(g) for g in self.games]
         if not xs:
             return None
+        extra = {'results': self.results(), 'pairings': self.pairings(xs), 'day_of_week': self.day_of_week(xs),
+                 'prior_day': self.prior_day(), 'named_night': self.named_night()}
+        if self.key == 'nhl':
+            extra['nhl'] = self.nhl_stories(xs)
+        elif self.key not in ('mlb', 'ncaabase'):
+            extra['segments'] = self.segment_stories(xs)
+        if self.key in sports.COLLEGE:
+            extra['conferences'] = self.conferences(xs)
         return {'sport': self.key, 'label': sports.seo_name(self.sp), 'summary': self.summary(xs), 'boxes': self.rows(xs),
-                'leaders': self.leaders(xs),
+                'leaders': self.leaders(xs), **extra,
                 'games': [{k: v for k, v in x.items() if k in ('an', 'hn', 'as', 'hs', 'note', 'tags', 'spread', 'total', 'ml', 'first', 'halves', 'p1')}
                           for x in xs if x['tags']][:12]}
 
@@ -400,33 +628,33 @@ def hot(now_utc=None):
 
 
 # ------------------------------------------------------------------ the writer
-SYSTEM = """You are the Run To Your Bets Betting Staff writing "Run It Back": last night's games in one quick, lively read
-for sports bettors. The page opens with "Missed yesterday's action? Let's run it back."
+SYSTEM = """You are the Run To Your Bets Betting Staff writing "Run It Back": last night's games for sports bettors, in
+Chris's voice. The page opens with "Missed yesterday's action? Let's run it back." and each sport opens with its
+Results box (records by segment), which the page draws.
 
 Write ONLY from the facts in <facts>. Never add a score, line, price, stat, player or event that isn't there.
-Bettor's voice: who covered, who cashed early, bad beats, dogs that barked, totals that flew Over or crawled Under,
-late swings. Short sentences, plain words, no hype words like "insane" or "mind-blowing". Plain hyphens only, never
-en or em dashes. Never say "tonight". Don't mention our picks' record. Team names as given.
+Plain hyphens only, never en or em dashes. Never say "tonight". Never mention our picks' record. Team names as given.
 
-House style:
+How we write it:
 {guide}
 
 Answer with JSON only:
 {{"headline": "the night in under 80 characters, the best story first",
   "dek": "one sentence, under 160 characters",
-  "sports": {{"<sport key>": ["2 or 3 sentences, each its own string"], ...}}}}
-One entry per sport in the facts, in their order."""
+  "sports": {{"<sport key>": ["paragraph", "paragraph"], ...}}}}
+One entry per sport in the facts, in their order: 1 to 3 short paragraphs each (2 to 4 sentences per paragraph); a
+light night gets one."""
 
 
 def write(facts, night):
     import anthropic
     import hyphens
     guide = ''
-    g = os.path.join(ROOT, 'content', 'best_bets_writing_guide.md')
+    g = os.path.join(ROOT, 'content', 'run_it_back_writing_guide.md')
     if os.path.exists(g):
         guide = open(g, encoding='utf-8').read()
     packet = {'night': Date.fromisoformat(night).strftime('%A, %B %-d'),
-              'sports': {k: {x: v[x] for x in ('label', 'summary', 'boxes', 'leaders', 'games')} for k, v in facts.items()}}
+              'sports': {k: {x: v[x] for x in v if x not in ('sport',)} for k, v in facts.items()}}
     client = anthropic.Anthropic()
     resp = client.beta.messages.create(
         model=MODEL, max_tokens=6000, betas=['server-side-fallback-2026-07-01'], fallbacks='default',
@@ -491,9 +719,35 @@ def night_word(night):
     return Date.fromisoformat(night).strftime('%A, %B %-d')
 
 
-BOX_TITLES = [('easy', 'Easy money'), ('beats', 'Bad beats'), ('dogs', 'Dogs that barked'), ('totals', 'Totals'),
-              ('swings', 'Wild swings'), ('late', 'Late drama')]
+BOX_TITLES = [('beats', 'Bad beats'), ('dogs', 'Dogs that barked'), ('late', 'Late drama')]   # Chris, Dec 15: not everything is a card
 STAT_WORD = {'points': 'points', 'passingYards': 'passing yards', 'rushingYards': 'rushing yards', 'receivingYards': 'receiving yards'}
+
+
+def results_html(f, uid):
+    """The Results box (Home's / Matchups'), one per segment behind pills, frozen with the draft."""
+    import front
+    segs = f.get('results') or []
+    if not segs:
+        return ''
+    pills = ''.join(f'<button type="button" class="seg-btn" data-rbs="{uid}-{i}" aria-pressed="{"true" if i == 0 else "false"}" '
+                    f'onclick="var b=this,p=b.parentNode,w=p.parentNode;p.querySelectorAll(\'[data-rbs]\').forEach(function(x){{x.setAttribute(\'aria-pressed\',x===b)}});'
+                    f'w.querySelectorAll(\'[data-rbp]\').forEach(function(x){{x.hidden=x.getAttribute(\'data-rbp\')!==b.getAttribute(\'data-rbs\')}})">{esc(r["name"])}</button>'
+                    for i, r in enumerate(segs))
+    boxes = ''
+    for i, r in enumerate(segs):
+        rows = ''.join(
+            f'<div class="ds-row"><span class="ds-label">{esc(x["label"])}</span><span class="ds-right">'
+            f'<span class="ds-record ds-col-rec mono">{esc(x["rec"])}</span>'
+            f'<span class="ds-col-pct mono">{"-" if x["pct"] is None else str(round(x["pct"] * 100)) + "%"}</span>'
+            f'<span class="ds-col-units">{front.units_pill(x["u"], x["n"])}</span></span></div>' for x in r['rows'])
+        boxes += (f'<div data-rbp="{uid}-{i}"{"" if i == 0 else " hidden"}><div class="daily-summary gm-results">'
+                  '<div class="ds-row ds-head"><span></span><span class="ds-right"><span class="ds-col-rec">Record</span>'
+                  f'<span class="ds-col-pct">Win %</span><span class="ds-col-units">Units</span></span></div>{rows}</div></div>')
+    return f'<div class="rb-res"><div class="seg-toggle rb-segs" role="group" aria-label="Segment">{pills}</div>{boxes}</div>'
+
+
+def chips_line(label, names):
+    return f'<p class="rb-chips"><span class="rb-ck">{esc(label)}</span> {", ".join(esc(n) for n in names)}</p>' if names else ''
 
 
 def sport_section(doc, key, root):
@@ -505,7 +759,17 @@ def sport_section(doc, key, root):
     if not f or not sec.get('on', True):
         return ''
     S = front.Sport(sports.BY_KEY[key])
-    lines = ''.join(f'<p>{daily.inline(x)}</p>' for x in sec.get('lines') or [])   # inline escapes
+    sp = sports.BY_KEY[key]
+    paras = ''.join(f'<p>{daily.inline(x)}</p>' for x in sec.get('lines') or [])   # inline escapes
+    quick = ''
+    for label, names in (f.get('pairings') or {}).items():
+        quick += chips_line(label, names)
+    seg = f.get('segments') or {}
+    quick += chips_line('Boat races (won every segment)', seg.get('boat_races') or [])
+    dow = f.get('day_of_week') or []
+    if dow:
+        quick += ('<p class="rb-chips"><span class="rb-ck">Day of Week</span> ' + '; '.join(
+            esc(f"{r['team']} {r['record_on']}" + (f", {r['next_same_day']}" if r.get('next_same_day') else '')) for r in dow) + '</p>')
     boxes = ''
     for k, title in BOX_TITLES:
         rows = f['boxes'].get(k) or []
@@ -514,7 +778,7 @@ def sport_section(doc, key, root):
         lis = ''
         for r in rows:
             who = [r['away'] if r['side'] == 'away' else r['home']] if r.get('side') else [r['away'], r['home']]
-            logos = ''.join(S.badge(s, 22, root) for s in who)
+            logos = ''.join(S.badge(x, 22, root) for x in who)
             cls, txt = r['pill']
             lis += (f'<li class="rb-row"><span class="rb-logos">{logos}</span><span class="rb-t"><b>{esc(r["text"])}</b>'
                     f'<span class="rb-mu">{esc(r["matchup"])}{" &middot; " + esc(r["note"]) if r.get("note") else ""}</span></span>'
@@ -524,19 +788,13 @@ def sport_section(doc, key, root):
     if f.get('leaders'):
         lead = '<p class="rb-lead">' + ' &middot; '.join(
             f'<b>{esc(l["name"])}</b> ({esc(l["team"])}) {esc(l["value"])} {esc(STAT_WORD.get(l["stat"], l["stat"]))}' for l in f['leaders']) + '</p>'
-    sm = f.get('summary') or {}
-    bits = [f'{sm["games"]} game' + ('' if sm['games'] == 1 else 's')]
-    if sm.get('favorites_ats'):
-        line = {'nhl': 'on the puck line', 'mlb': 'on the run line', 'ncaabase': 'on the run line'}.get(key, 'ATS')
-        bits.append(f'Favorites {sm["favorites_ats"]} {line}')
-    if sm.get('overs'):
-        bits.append(f'Overs {sm["overs"]}')
-    if sm.get('dogs_straight_up'):
-        bits.append(f'Dogs {sm["dogs_straight_up"]} straight up')
-    sp = sports.BY_KEY[key]
+    links = [(f'{root}{sp["slug"]}/matchups/', f'{f["label"]} results')]
+    if key not in ('mlb',):
+        links.append((f'{root}{sp["slug"]}/stats/combos/', 'Combos'))
+    links += [(f'{root}{sp["slug"]}/stats/day-of-week/', 'Day of Week'), (f'{root}{sp["slug"]}/due-factor/', 'Due Factor')]
+    more = ' '.join(f'<a class="fr-more" href="{h}">{esc(t)} &rarr;</a>' for h, t in links)
     return (f'<section class="rb-sec" id="{esc(sp["slug"])}"><h2 class="rb-h">{icons.sport_icon(sp)}<span>{esc(f["label"])}</span></h2>'
-            f'<p class="rb-sum">{" &middot; ".join(esc(b) for b in bits)}</p>{lines}{lead}<div class="rb-boxes">{boxes}</div>'
-            f'<a class="fr-more" href="{root}{sp["slug"]}/matchups/">{esc(f["label"])} results &rarr;</a></section>')
+            f'{results_html(f, key)}<div class="rb-body">{paras}</div>{lead}{quick}<div class="rb-boxes">{boxes}</div><p class="rb-links">{more}</p></section>')
 
 
 def hot_block(doc, root):
