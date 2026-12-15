@@ -640,7 +640,11 @@ def load_teams(sport):
     doc = load(os.path.join('data_seed', 'teams', f"{sport['key']}.json"), None)
     teams = doc['teams'] if doc else []
     if sports.moves(sport['key']):
-        teams = sports.season_teams(sport['key'], teams, max(sport_build.load_games(sport['key']), default=None))
+        season = max(sport_build.load_games(sport['key']), default=None)
+        # off-season: the season ahead decides (Chris, Dec 15: the Comets' team page now, the Sun's 2026 as Last season)
+        if season and not sports.in_season(sport) and any(m['season'] == season + 1 for m in sports.MOVES[sport['key']]):
+            season += 1
+        teams = sports.season_teams(sport['key'], teams, season)
     return teams
 
 
@@ -779,7 +783,7 @@ def team_bodies(sport):
            'today': now.astimezone(front.ET).date().isoformat(), 'now': int(now.timestamp() * 1000),
            'dataFile': os.path.join(ROOT, sport['slug'], 'sport.json' if sport['key'] == 'nhl' else 'data.json'),
            'prevLabel': label, 'prevGames': prev, 'off': st['layout'] == 'off', 'seasonLabel': str((doc or {}).get('seasonLabel') or ''),
-           'teams': teams,
+           'teams': teams, 'former': (doc or {}).get('formerSlugs') or {},
            # the season picker (Dec 6): each archive's sections, "team@season"
            'archives': [{'season': a['season'], 'label': a['label'], 'path': os.path.join(ROOT, sport['slug'], a['file'])}
                         for a in (doc or {}).get('archives') or [] if os.path.exists(os.path.join(ROOT, sport['slug'], a['file']))]}
@@ -1221,6 +1225,8 @@ def write_hub(template, sp, teams_menu_html=''):
         # season state); the Betting Guides block sits under the results
         body = (f'<div class="hub-front">{front.sections(S, datetime.now(timezone.utc), root="../", hub=True, learn=guides.hub_block(sp, "../"))}</div>'
                 '<div id="sportApp" data-section="hub"></div>')
+        import futures_pages   # the futures box, the arena's last block (Chris, Dec 15)
+        body += futures_pages.hub_box(sp['key'], '../')
         html = render_page(template, 'sport', teams_menu_html, meta=meta, sport=sp, sport_body=body)
     else:
         html = render_page(template, 'empty', teams_menu_html, meta=meta, sport=sp, empty_html=empty_state_html(sp, 'games'))

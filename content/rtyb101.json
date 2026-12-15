@@ -814,6 +814,75 @@
    },
    "saved": "2026-12-10T20:42Z",
    "published": "2026-12-10T20:42Z"
+  },
+  "futures": {
+   "label": "Futures",
+   "show": true,
+   "new": true,
+   "title": "Futures odds",
+   "steps": [
+    {
+     "title": "Pick a sport",
+     "text": "Each sport shows its top 5 here. Tap a sport's pill, or All ... odds under its table, for every team."
+    },
+    {
+     "title": "Read the price",
+     "text": "+500 means a $100 bet pays $500 profit if that team wins it all. The bigger the number, the longer the shot."
+    },
+    {
+     "title": "Find the best price",
+     "text": "Every book sits side by side, and each team's best price is outlined in green. Same bet, more money back."
+    },
+    {
+     "title": "Check the chance",
+     "text": "Chance is the win probability the best price implies, before the book's margin comes out."
+    }
+   ],
+   "tips": [
+    {
+     "text": "Pick your sportsbooks once and every futures table leads with yours.",
+     "sports": []
+    },
+    {
+     "text": "A futures bet is locked at the price you take, so the best price on the day you bet is the one that counts.",
+     "sports": []
+    }
+   ],
+   "live": {
+    "show": true,
+    "new": true,
+    "title": "Futures odds",
+    "steps": [
+     {
+      "title": "Pick a sport",
+      "text": "Each sport shows its top 5 here. Tap a sport's pill, or All ... odds under its table, for every team."
+     },
+     {
+      "title": "Read the price",
+      "text": "+500 means a $100 bet pays $500 profit if that team wins it all. The bigger the number, the longer the shot."
+     },
+     {
+      "title": "Find the best price",
+      "text": "Every book sits side by side, and each team's best price is outlined in green. Same bet, more money back."
+     },
+     {
+      "title": "Check the chance",
+      "text": "Chance is the win probability the best price implies, before the book's margin comes out."
+     }
+    ],
+    "tips": [
+     {
+      "text": "Pick your sportsbooks once and every futures table leads with yours.",
+      "sports": []
+     },
+     {
+      "text": "A futures bet is locked at the price you take, so the best price on the day you bet is the one that counts.",
+      "sports": []
+     }
+    ]
+   },
+   "saved": "2026-12-15T15:20Z",
+   "published": "2026-12-15T15:20Z"
   }
  },
  "on_index": [

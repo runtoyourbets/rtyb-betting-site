@@ -128,8 +128,9 @@ def games_on(day, keys=None, bowls=False, start_after=None):
                     continue
             elif gd != day:
                 continue
-            if k in sports.COLLEGE and not bowls and not front.game_lined(sp, g) and not g.get('tv'):
-                continue   # lower-division games with no line and no TV: nobody searches them
+            teams = sp.doc.get('teams') or {}
+            if g.get('away') not in teams or g.get('home') not in teams:
+                continue   # only games where both teams have a team page (Chris, Dec 15: they're the ones with odds)
             out.append((sp, g))
     out.sort(key=lambda x: (x[1].get('start') or '', x[0].key))
     return out

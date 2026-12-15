@@ -88,5 +88,27 @@ class FuturesTest(unittest.TestCase):
             F.OUT, F._get = old, og
 
 
+class ArenaBox(unittest.TestCase):   # Chris, Dec 15: the futures box at the bottom of each arena
+    def test_top_five_linked(self):
+        rows = [(f'T{i}', None, 500 + i, 'draftkings', None, {}) for i in range(8)]
+        old = P.rows_of
+        P.rows_of = lambda k: (rows, {'books': {'draftkings': 'DraftKings'}})
+        try:
+            h = P.hub_box('nba', '../')
+        finally:
+            P.rows_of = old
+        self.assertEqual(h.count('<li>'), 5)
+        self.assertIn('All NBA Finals odds', h)
+
+    def test_no_odds_fallback(self):
+        old = P.rows_of
+        P.rows_of = lambda k: ([], {})
+        try:
+            h = P.hub_box('nfl', '../')
+        finally:
+            P.rows_of = old
+        self.assertIn('No Super Bowl futures odds are listed at this time. Check back soon.', h)
+
+
 if __name__ == '__main__':
     unittest.main()

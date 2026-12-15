@@ -296,9 +296,9 @@
       if (kind === 'futures') {   // the futures pages (Chris, Dec 15)
         if (p.books.length) {
           t = 'Your books first';
-          x = 'Your sportsbooks lead the table, in your order, and the best price among them is outlined in green.';
+          x = 'Your sportsbooks lead the table, in your order, and the best price among them is outlined in green. Don\'t see a book? Change books to add it.';
           btn = 'Change books';
-        } else { t = 'Want to see your books?'; x = 'Pick the sportsbooks you use, and futures put your books first, with the best price among them outlined.'; btn = 'Pick your books'; }
+        } else { t = 'Want to see your books?'; x = 'Pick the sportsbooks you use, and futures put your books first, with the best price among them outlined. Phones show 3 books: don\'t see yours? Pick it, and it moves to the front.'; btn = 'Pick your books'; }
       } else if (kind === 'odds') {
         if (p.books.length) {
           t = 'The best price at your books';

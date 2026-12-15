@@ -43,6 +43,7 @@ ICONS = {
     'team': '<path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/>',
     'matchup': '<circle cx="7" cy="12" r="4"/><circle cx="17" cy="12" r="4"/><path d="M11 12h2"/>',
     'conferences': '<path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/>',
+    'futures': '<path d="M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9 17h6"/>',
     'tip': '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/>',
     'book': '<path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/>',
     'mail': '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
@@ -51,13 +52,14 @@ ICONS = {
 }
 NAMES = {'hub': 'Sport home', 'odds': 'Odds', 'matchups': 'Matchups', 'picks': 'Picks', 'trends': 'Trends', 'streaks': 'Streaks',
          'due': 'Due Factor', 'stats': 'Stats', 'splits': 'Splits', 'days': 'Day of Week', 'combos': 'Combos',
-         'teams': 'Team records', 'team': 'Team pages', 'matchup': 'Matchup pages', 'conferences': 'Conference pages'}
+         'teams': 'Team records', 'team': 'Team pages', 'matchup': 'Matchup pages', 'conferences': 'Conference pages',
+         'futures': 'Futures'}
 # the page under a sport's slug (team / matchup pages open from these lists)
 PATHS = {'hub': '', 'odds': 'odds/', 'matchups': 'matchups/', 'picks': 'picks/', 'trends': 'trends/', 'streaks': 'streaks/',
          'due': 'due-factor/', 'stats': 'stats/', 'splits': 'stats/splits/', 'days': 'stats/day-of-week/', 'combos': 'stats/combos/',
-         'teams': 'teams/', 'team': 'teams/', 'matchup': 'matchups/', 'conferences': 'conferences/'}
-INDEX = ('picks', 'trends', 'streaks', 'matchups', 'odds', 'stats')   # the all-sports pages
-GROUPS = [('before-you-bet', 'Before you bet', 'The board, the games and the best number', ['hub', 'odds', 'matchups']),   # Chris, Dec 11: by how you bet
+         'teams': 'teams/', 'team': 'teams/', 'matchup': 'matchups/', 'conferences': 'conferences/', 'futures': 'futures/'}
+INDEX = ('picks', 'trends', 'streaks', 'matchups', 'odds', 'stats', 'futures')   # the all-sports pages
+GROUPS = [('before-you-bet', 'Before you bet', 'The board, the games and the best number', ['hub', 'odds', 'matchups', 'futures']),   # Chris, Dec 11: by how you bet
           ('find-a-play', 'Find a play', "What keeps hitting, and what's due", ['picks', 'trends', 'streaks', 'due']),
           ('do-your-homework', 'Do your homework', 'The numbers every other way', ['stats', 'splits', 'days', 'combos']),
           ('teams-and-conferences', 'Teams and conferences', 'One team, one game, one conference', ['teams', 'team', 'matchup', 'conferences'])]

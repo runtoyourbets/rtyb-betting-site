@@ -190,13 +190,17 @@ def team_cell(sp, name, slug, root, chance=''):
         nick = sp.full_name(slug) if sp.key not in sports.COLLEGE else (sp.team(slug).get('short') or name)   # Chris, Dec 15: pro teams spelled out
         code = sp.code(slug)
         href = sp.team_href(slug, root) if hasattr(sp, 'team_href') else ''
+        t = sp.team(slug) or {}
+        few = esc(t.get('nickname') or t.get('short') or code) if sp.key not in sports.COLLEGE else esc(t.get('short') or name)
         label = (f'{sp.badge(slug, 24, root)}<span class="fu-nm"><span class="fu-nm-d">{esc(nick)}</span>'
-                 f'<span class="fu-nm-m">{esc(code)}</span>{ch}</span>')
+                 f'<span class="fu-nm-m">{esc(code)}</span><span class="fu-nm-f">{few}</span>{ch}</span>')
         return f'<a class="fu-team gm-team" href="{href}" title="{esc(name)}">{label}</a>' if href else f'<span class="fu-team">{label}</span>'
     mv = moved(sp, name)   # the Comets' logo before they're in the season's teams (Chris, Dec 15)
     logo = icons_logo(sp.key, mv, 24, root) if mv else ''
     code = next((m['team']['code'] for m in sports.MOVES.get(sp.key, []) if m['team']['slug'] == mv), None) if mv else None
-    return f'<span class="fu-team">{logo}<span class="fu-nm"><span class="fu-nm-d">{esc(name)}</span><span class="fu-nm-m">{esc(code or sports.other_code(sp.key, name))}</span>{ch}</span></span>'
+    nick = next((m['team']['nickname'] for m in sports.MOVES.get(sp.key, []) if m['team']['slug'] == mv), None) if mv else None
+    return (f'<span class="fu-team">{logo}<span class="fu-nm"><span class="fu-nm-d">{esc(name)}</span><span class="fu-nm-m">{esc(code or sports.other_code(sp.key, name))}</span>'
+            f'<span class="fu-nm-f">{esc(nick or name)}</span>{ch}</span></span>')
 
 
 def icons_logo(key, slug, size=24, root='__ROOT__/'):
@@ -268,7 +272,7 @@ def table(key, rows, doc, root, limit=None, search=False):
     if cap and len(rows) > cap:
         more = ('<button type="button" class="seg-btn bb-past-more fu-more" onclick="var l=this.parentNode.querySelector(\'.fu-list\');'
                 'l.querySelectorAll(\'.fu-row[hidden]\').forEach(function(r){r.hidden=false});l.dataset.all=1;this.remove()">Show all teams</button>')
-    head = ('<div class="fu-head"><span class="fu-th-t">Team</span><span class="fu-i">Chance</span>'
+    head = ('<div class="fu-head"><span class="fu-th-t">Team<span class="fu-th-m">Chance %</span></span><span class="fu-i">Chance</span>'
             + ''.join(f'<span class="fu-bk" data-k="{n + 1}" data-bid="{esc(bid(b))}">{book_logo(doc, b, root)}</span>' for n, b in enumerate(cols)) + '</div>')
     find = ''
     if search:
@@ -280,7 +284,8 @@ def table(key, rows, doc, root, limit=None, search=False):
                 'if(b)b.hidden=!!q;c.querySelector(\'.fu-none\').hidden=n>0"></label>')
     capattr = f' data-cap="{cap}"' if cap else ''
     none = '<p class="fu-none tv-foot" hidden>No team matches that search.</p>' if search else ''
-    return (f'<div class="fu-wrap">{find}<div class="fu-card">{head}<ol class="fu-list"{capattr}>{"".join(lis)}</ol>{none}</div>{more}</div>')
+    few = ' fu-few' if len(cols) <= 2 else ''   # 1 or 2 books: room for the nickname on phones (Chris, Dec 15)
+    return (f'<div class="fu-wrap">{find}<div class="fu-card{few}">{head}<ol class="fu-list"{capattr}>{"".join(lis)}</ol>{none}</div>{more}</div>')
 
 
 def pills(root, cur, keys):
@@ -334,6 +339,36 @@ def rail(root, cur, data, today):
         secs += (f'<section class="fu-r-sec"><h2 class="fu-r-h"><a href="{href}">{icons.sport_icon(k)}<span>{esc(PILL.get(k, WORDS[k][0]))} odds</span></a></h2>'
                  f'<ol class="fu-r-list">{lis}</ol><a class="fr-more" href="{href}">All {esc(PILL.get(k, WORDS[k][0]))} odds &rarr;</a></section>')
     return f'<aside class="fu-rail" aria-label="Other futures">{secs}</aside>' if secs else ''
+
+
+def hub_box(key, root):
+    """The futures box at the bottom of each sport's arena (Chris, Dec 15): the top 5 at the best price, each team linked,
+    then All {prize} odds. No prices saved: "No {prize} futures odds are listed at this time. Check back soon."."""
+    if key not in ORDER or key not in PILL:
+        return ''
+    import icons
+    try:
+        rows, doc = rows_of(key)
+    except Exception:
+        rows, doc = [], {}
+    sp = sport(key)
+    prize = PILL[key]
+    head = f'<h2 class="fu-r-h fu-hb-h">{icons.sport_icon(key)}<span>{esc(prize)} odds</span></h2>'
+    if not rows:
+        return (f'<section class="fu-hubbox"><div class="fu-r-sec">{head}'
+                f'<p class="fu-hb-none">No {esc(prize)} futures odds are listed at this time. Check back soon.</p></div></section>')
+    href = f'{root}{sports.BY_KEY[key]["slug"]}/futures/'
+    lis = ''
+    for name, slug, p, bk, _w, _by in rows[:5]:
+        t = sp.team(slug) if slug else {}
+        nm = (sp.full_name(slug) if slug and key not in sports.COLLEGE else t.get('short')) or name
+        logo = sp.badge(slug, 20, root) if slug else ''
+        th = sp.team_href(slug, root) if slug and hasattr(sp, 'team_href') else ''
+        team = (f'<a class="fu-r-team gm-team" href="{th}">{logo}<span>{esc(nm)}</span></a>' if th
+                else f'<span class="fu-r-team">{logo}<span>{esc(nm)}</span></span>')
+        lis += f'<li>{team}<span class="fu-r-p">{price_txt(p)} <em class="fu-hb-ch">{pct(implied(p))}</em></span></li>'
+    return (f'<section class="fu-hubbox"><div class="fu-r-sec">{head}<ol class="fu-r-list">{lis}</ol>'
+            f'<a class="fr-more" href="{href}">All {esc(prize)} odds &rarr;</a></div></section>')
 
 
 # A line about each sport's prize for the page's About (Chris, Dec 15: "better SEO at the bottom")
@@ -570,10 +605,11 @@ def pages(now_utc=None):
         body = (lambda root, k=k, rows=rows, doc=doc, h1=h1, Y=Y, faq=faq, slug=slug:
                 f'<div class="bb-hub tv-page fu-page"><header class="fu-top"><h1 class="pv-h1 bb-hub-h1">{esc(h1.format(Y=Y))}</h1>'
                 + (intro(slug) or f'<p class="ix-sub bb-hub-sub">Every team&rsquo;s odds to {esc(WORDS[k][3])}, every book side by side.</p>')
-                + f'<p class="fu-upd">{"" if doc.get("manual") else "Updated "}{esc(updated_txt(doc))}.</p>'
-                f'{pills(root, k, keys)}</header>'
+                + f'{pills(root, k, keys)}</header>'
                 f'<div class="fu-grid"><div class="fu-main">{books_box(root)}{table(k, rows, doc, root, search=True)}'
-                f'<p class="tv-foot fu-foot">{"Odds and team availability are subject to change." if k in ("ncaab", "ncaabase") else "Odds are subject to change."} Chance is the implied probability of the best price.</p>'
+                f'<div class="tv-foot fu-foot"><p class="fu-upd">{"" if doc.get("manual") else "Updated "}{esc(updated_txt(doc))}.</p>'
+                f'<p>{"Odds and team availability are subject to change." if k in ("ncaab", "ncaabase") else "Odds are subject to change."}</p>'
+                f'<p>Chance is the implied probability of the best price.</p></div>'
                 f'{seo_block(k, rows, doc, root, Y, md)}{faq_block(faq)}</div>{rail(root, k, data, today)}</div></div>')
         out.append((f'{slug}/futures/', f'{title.format(Y=Y)} ({md}) | Run To Your Bets', desc, body))
     if keys:
@@ -585,9 +621,9 @@ def pages(now_utc=None):
                 cards += (f'<section class="fu-sec"><div class="bb-h-row"><h2 class="bb-h2">{esc(WORDS[k][2].format(Y=Y))}</h2></div>'
                           f'{table(k, rows, doc, root, limit=5)}'
                           f'<a class="fr-more fu-sec-more" href="{root}{sports.BY_KEY[k]["slug"]}/futures/">All {esc(PILL.get(k, WORDS[k][0]))} odds &rarr;</a></section>')
-            return (f'<div class="bb-hub tv-page fu-page"><header class="fu-top"><h1 class="pv-h1 bb-hub-h1">Futures Odds</h1>'
+            return (f'<div class="bb-hub tv-page fu-page" data-fu-hub><header class="fu-top"><h1 class="pv-h1 bb-hub-h1">Futures Odds</h1>'
                     f'<p class="ix-sub bb-hub-sub">Odds to win it all in every sport we cover: the Super Bowl, the NBA title, the Stanley Cup, March Madness and the College Football Playoff. Every book side by side, updated every 6 hours.</p>'
-                    f'{intro("futures")}{pills(root, None, keys)}</header>{cards}<p class="tv-foot fu-foot">Odds are subject to change.</p></div>')
+                    f'{intro("futures")}{pills(root, None, keys)}</header>{cards}<div class="tv-foot fu-foot"><p>Odds are subject to change.</p><p>Chance is the implied probability of the best price.</p></div></div>')
         out.append((HUB, f'Futures Odds {today.year}-{str(today.year + 1)[2:]}: Super Bowl, NBA, Stanley Cup & March Madness ({md}) | Run To Your Bets',
                     'Futures odds for every sport we cover, updated daily: the Super Bowl, NBA title, Stanley Cup, March Madness and College Football Playoff. Best price per team.', hub))
     return out
