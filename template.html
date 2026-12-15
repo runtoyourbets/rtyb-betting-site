@@ -4244,7 +4244,7 @@ __THEME_HEAD__
   .bb-by-cd, .bb-by-desk { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
   .bb-by-cd > span:last-child, .bb-by-desk > span:last-child { display: flex; flex-direction: column; }
   .bb-by-name { font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); color: var(--text); }
-  .bb-by-cd .bb-by-name { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; }
+  .bb-by-cd .bb-by-name { font-style: italic; }   /* "by CD": italic, no gold underline (Chris, Dec 14) */
   .bb-by-sub, .bb-by-when { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
   .bb-by-when { margin-left: auto; }
   .bb-av { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; flex: none; border-radius: 50%; background: var(--gold); color: var(--on-gold); font-family: var(--ff-display); font-size: var(--fs-section); font-weight: var(--fw-title); }
@@ -4295,23 +4295,37 @@ __THEME_HEAD__
   .bb-free { padding: 2px 9px; border: 1px solid var(--win-line); border-radius: 999px; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); letter-spacing: var(--ls-label); color: var(--good); }
   .bb-bl { list-style: none; margin: 8px 0 0; padding: 0; }
   .bb-b { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; padding: 12px 0; border-top: 1px solid var(--border-soft); }
-  .bb-b-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .bb-b-main { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; }
+  .bb-bets .bb-b { gap: 6px 16px; padding: 14px 0 4px; }
+  .bb-bets .bb-b-name, .bb-bets .bb-b-price { font-size: var(--fs-section); }   /* the bet, bigger (Chris, Dec 14) */
+  .bb-b-go { justify-self: end; padding: 8px 14px; border: 1px solid var(--card-border); border-radius: 999px; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-team); color: var(--accent); text-decoration: none; white-space: nowrap; }
+  .bb-b-go:hover { border-color: var(--accent); }
+  mark.hl { background: var(--push-dim); color: var(--text); padding: 0 3px; border-radius: 3px; }   /* ==highlight== from admin */
   .bb-b-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }   /* the price right after the bet (Chris, Dec 14) */
   .bb-bets h2 { margin-bottom: 4px; }
   .bb-b-name { font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); color: var(--text); }
   .bb-b-price { font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-num); color: var(--gold); }
   .bb-b-what { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
-  .bb-b-res { justify-self: end; }
+  .bb-b-res { justify-self: start; }
   .bb-odds { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px 28px; }
   .bb-og { min-width: 0; }   /* the Matchups card's cells (Chris, Dec 14) */
+  .bb-odds .cell { border: 1px solid var(--card-border); }   /* bordered cells (Chris, Dec 14) */
+  .bb-ts-k { display: inline-flex; align-items: center; gap: 5px; }
+  .bb-ts-ic { width: 13px; height: 13px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .bb-side-vs { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-team); color: var(--text); }
+  .bb-card[hidden] { display: none !important; }
+  .bb-au-sep { color: var(--text-muted); }
+  .bb-au-pills { margin: 6px 0 4px; }
+  .bb-au-pills button { cursor: pointer; background: none; }
+  .bb-au-about { margin-top: 28px; }
   .bb-tsl { list-style: none; margin: 0 0 10px; padding: 0; background: var(--panel); border: 1px solid var(--card-border); border-radius: var(--card-radius); overflow: hidden; }
-  .bb-ts { position: relative; display: grid; grid-template-columns: 64px 72px minmax(0, 1fr) auto; align-items: center; gap: 6px 12px; padding: 10px 16px; border-top: 1px solid var(--border-soft); min-height: 44px; }
+  .bb-ts { position: relative; display: grid; grid-template-columns: 92px 72px minmax(0, 1fr) auto; align-items: center; gap: 6px 12px; padding: 10px 16px; border-top: 1px solid var(--border-soft); min-height: 44px; }
   .bb-ts:first-child { border-top: 0; }
   .bb-ts .mk-h { justify-self: start; }
   .bb-ts-tm { display: inline-flex; align-items: center; gap: 6px; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-team); color: var(--text); }
   .bb-ts-t { font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); color: var(--text); }
   .bb-ts-rec { font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-num); color: var(--text); white-space: nowrap; }
-  .bb-side-art { display: flex; flex-direction: column; gap: 4px; }
+  .bb-side-link.bb-side-art { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }   /* the rail's Latest Best Bets: meta, logos, then the headline, stacked */
   .bb-side-art .bb-c-teams { margin: 0; }
   .bb-side-t { font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-team); color: var(--text); }
   .bb-side-art:hover .bb-side-t { color: var(--accent); }
@@ -4362,6 +4376,7 @@ __THEME_HEAD__
   @media (max-width: 640px) {
     .bb-trs { grid-template-columns: minmax(0, 1fr); }
     .bb-ts { grid-template-columns: auto minmax(0, 1fr) auto; }
+    .bb-b-go { grid-column: 1 / -1; justify-self: start; }
     .bb-ts .bb-ts-t { grid-column: 1 / -1; }
     .bb-odds { grid-template-columns: minmax(0, 1fr); }
     .bb-by-when { margin-left: 0; }

@@ -65,6 +65,8 @@ def inline(s):
     s = esc(s)
     s = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', s)
     s = re.sub(r'(?<![*\w])\*(?!\s)(.+?)(?<!\s)\*(?![*\w])', r'<em>\1</em>', s)
+    s = re.sub(r'\+\+(.+?)\+\+', r'<u>\1</u>', s)                 # ++underline++ (admin's toolbar, Dec 14)
+    s = re.sub(r'==(.+?)==', r'<mark class="hl">\1</mark>', s)     # ==highlight==
     s = re.sub(r'\[([^\]]+)\]\((https?://[^)\s]+|/[^)\s]*)\)', r'<a href="\2">\1</a>', s)
     return s
 
@@ -107,7 +109,7 @@ def to_html(md):
 
 
 def plain(md):
-    return re.sub(r'[*_#`]|\[([^\]]+)\]\([^)]*\)', lambda m: m.group(1) or '', md).strip()
+    return re.sub(r'\+\+|==|[*_#`]|\[([^\]]+)\]\([^)]*\)', lambda m: m.group(1) or '', md).strip()
 
 
 def hook_and_teaser(body):

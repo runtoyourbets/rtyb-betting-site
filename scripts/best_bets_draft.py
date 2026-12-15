@@ -58,8 +58,23 @@ def seg_phrase(sp):
     return ' & '.join(segs[:2])
 
 
+def bowl_name(g):
+    """A bowl or playoff game's name from ESPN's note, else ''. A leading sponsor code is dropped
+    ("IS4S Salute to Veterans Bowl" -> "Salute to Veterans Bowl"); sponsor names in words stay."""
+    note = (g.get('note') or '').split(' - ')[0].strip()
+    if not re.search(r'bowl|classic|playoff|championship', note, re.I):
+        return ''
+    parts = note.split(' ', 1)
+    if len(parts) == 2 and re.fullmatch(r'[A-Z0-9]{3,}', parts[0]) and re.search(r'\d', parts[0]):
+        note = parts[1]
+    return note
+
+
 def headline(sp, g, day):
     d = datetime.fromisoformat(day)
+    bowl = bowl_name(g) if sp.key == 'ncaaf' else ''
+    if bowl:   # the bowl's name first (Chris, Dec 14): "Frisco Football Classic Best Bets: Buffalo vs North Texas Picks & Predictions (Dec 15)"
+        return f"{bowl} Best Bets: {bb.nick(sp, g['away'])} vs {bb.nick(sp, g['home'])} Picks & Predictions ({d.strftime('%b')} {d.day})"
     return f"{bb.nick(sp, g['away'])} vs {bb.nick(sp, g['home'])} Best Bets, Picks & Predictions: {seg_phrase(sp)} ({d.strftime('%b')} {d.day})"
 
 
@@ -152,6 +167,8 @@ def draft_game(key, gid, force=False):
         return
     parts, model = write(sp, day, g, pk)
     a = article_for(sp, day, g, parts, model)
+    if cur:   # the bets this draft was written around (admin warns when they change: Chris, Dec 14)
+        a['drafted'] = dict(a['drafted'] or {}, bets=[{k: b.get(k) for k in ('seg', 'mk', 'side', 'ou') if b.get(k) is not None} for b in cur.get('bets') or []])
     if cur and live:   # a live article: only The Numbers Behind Our Lean is rewritten
         a = dict(cur, angle=parts['angle'], drafted=a['drafted'], updated=a['updated'])
     elif cur:   # keep the edits: the bets, the image and a Beyond the Numbers already written stay

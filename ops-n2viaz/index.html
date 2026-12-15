@@ -200,6 +200,10 @@
   .draft-live { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: var(--good); background: var(--good-dim); border-radius: 4px; padding: 1px 6px; }
   .draft-check { font-size: 0.8rem; color: var(--bad); margin: 6px 0 0; }
   .draft-warn { color: var(--bad); font-size: 0.8rem; }
+  .fmt-bar { display: flex; align-items: center; gap: 6px; margin: 6px 0; flex-wrap: wrap; }
+  .fmt-bar button { min-width: 34px; padding: 4px 10px; background: var(--panel-2); color: var(--text); border: 1px solid var(--border); border-radius: 6px; cursor: pointer; font-size: 0.9rem; }
+  .fmt-bar button:hover { border-color: var(--accent); }
+  .fmt-hl { background: rgba(245,197,66,0.35); padding: 0 4px; border-radius: 3px; }
   .draft textarea { min-height: 260px; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; line-height: 1.5; }
   /* Preview tab: selector, one card, one button bar */
   .wrap.wide { max-width: 1240px; }
@@ -3581,8 +3585,15 @@
     var sp = (D.sports || {})[g.sport] || {}, segs = (sp.segs || []).filter(function(s) { return s.key !== 'game'; }).map(function(s) { return s.label; }).slice(0, 2);
     var d = new Date(g.date + 'T12:00:00Z'), mon = d.toLocaleString('en-US', { month: 'short', timeZone: 'UTC' });
     return { id: g.aid, sport: g.sport, game: g.id, date: g.date, away: g.away.slug, home: g.home.slug, start: g.start, status: 'draft',
-      headline: g.away.name + ' vs ' + g.home.name + ' Best Bets, Picks & Predictions: ' + (g.sport === 'ncaabase' ? 'Run Line & Total' : segs.join(' & ')) + ' (' + mon + ' ' + d.getUTCDate() + ')',
+      headline: bowlOf(g) ? bowlOf(g) + ' Best Bets: ' + g.away.name + ' vs ' + g.home.name + ' Picks & Predictions (' + mon + ' ' + d.getUTCDate() + ')'   // a bowl's name first (Chris, Dec 14)
+        : g.away.name + ' vs ' + g.home.name + ' Best Bets, Picks & Predictions: ' + (g.sport === 'ncaabase' ? 'Run Line & Total' : segs.join(' & ')) + ' (' + mon + ' ' + d.getUTCDate() + ')',
       dek: '', summary: [], take: '', angle: '', bets: [], bf_off: [], image: null, go_live: null, show: 'kickoff', pin: false, team_pages: true, published: null };
+  }
+  function bowlOf(g) {   // best_bets_draft.bowl_name: ESPN's note, a leading sponsor code dropped
+    var n = String((g && g.sport === 'ncaaf' && g.note) || '').split(' - ')[0].trim();
+    if (!/bowl|classic|playoff|championship/i.test(n)) return '';
+    var p = n.split(' '); if (p.length > 1 && /^[A-Z0-9]{3,}$/.test(p[0]) && /\d/.test(p[0])) n = p.slice(1).join(' ');
+    return n;
   }
   function gameOf(a) { return (D.games || []).filter(function(g) { return g.aid === a.id; })[0] || null; }
 
@@ -3661,13 +3672,13 @@
       '<div class="bb-drop" id="bbDrop">Drop your photo here or <b>tap to choose</b><br><span class="note">JPG or PNG (HEIC on iPhone Safari), 1600+ px wide, landscape. Cut to 1200x630 and saved as WebP 400 / 800 / 1200, about 60-150 KB each.</span><input type="file" id="bbFile" accept="image/*" hidden></div>' +
       '<div id="bbCropWrap"></div>' +
       '<div class="bb-f" style="margin-top:10px"><label>Alt text</label><input type="text" id="bbAlt" value="' + esc((ED.image && ED.image.alt) || (g ? g.away.name + ' vs ' + g.home.name + ' Best Bets' : '')) + '"></div></div>' +
-      '<div class="card"><h2>Quick Summary</h2><p class="note">One line each (3 is right). The page adds “Our lean” from your first bet.</p><textarea id="bbSum" rows="4">' + esc((ED.summary || []).join('\n')) + '</textarea></div>' +
-      '<div class="card bb-take-card"><h2>Beyond the Numbers</h2><p class="note">The story: the script, the spot, our own read. The Betting Staff drafts it; make it yours.</p><textarea id="bbTake" rows="8" placeholder="The story behind this game…">' + esc(ED.take) + '</textarea><span class="note" id="bbWords"></span></div>' +
+      '<div class="card"><h2>Quick Summary</h2><p class="note">One line each (3 is right). The page adds “Our lean” from your first bet.</p>' + fmtBar('bbSum') + '<textarea id="bbSum" rows="4">' + esc((ED.summary || []).join('\n')) + '</textarea></div>' +
+      '<div class="card bb-take-card"><h2>Beyond the Numbers</h2><p class="note">The story: the script, the spot, our own read. The Betting Staff drafts it; make it yours.</p>' + fmtBar('bbTake') + '<textarea id="bbTake" rows="8" placeholder="The story behind this game…">' + esc(ED.take) + '</textarea><span class="note" id="bbWords"></span></div>' +
       '<div class="card"><h2>The Best Bet</h2><p class="note">Up to 3, free on the page; first-segment markets first. Line and price fill in with the best price now; graded after the final at what you post.</p><div id="bbBets">' + betRows(g) + '</div></div>' +
-      '<div class="card"><div class="bb-top"><h2>The Numbers Behind Our Lean</h2><span class="bb-acts"><button class="save" type="button" id="bbRedraft">' + (ED.drafted ? 'Redraft with AI' : 'Draft with AI') + '</button></span></div><p class="note">The Betting Staff’s draft from our numbers; Redraft writes this around your bets (add them first); on a draft it also rewrites the summary and the dek. Your bets and Beyond the Numbers stay. Live: only this section changes.</p><textarea id="bbAngle" rows="10">' + esc(ED.angle) + '</textarea></div>' +
+      '<div class="card"><div class="bb-top"><h2>The Numbers Behind Our Lean</h2><span class="bb-acts"><button class="save" type="button" id="bbRedraft">' + (ED.drafted ? 'Redraft with AI' : 'Draft with AI') + '</button></span></div><p class="note">The Betting Staff’s draft from our numbers; Redraft writes this around your bets (add them first); on a draft it also rewrites the summary and the dek. Your bets and Beyond the Numbers stay. Live: only this section changes.</p>' + (angleStale() ? '<p class="draft-warn">Written before your bet' + ((ED.bets || []).length > 1 ? 's' : '') + ': click Redraft with AI so it makes the case for ' + esc(leadTxt(g)) + '.</p>' : '') + fmtBar('bbAngle') + '<textarea id="bbAngle" rows="10">' + esc(ED.angle) + '</textarea></div>' +
       '</div><div class="bb-pub"><div class="card"><h2>Publish</h2>' +
       checks().map(function(c) { return '<div class="bb-chk"><span class="' + (c[1] ? 'ok' : 'no') + '">' + (c[1] ? '✓' : '✗') + '</span>' + esc(c[0]) + '</div>'; }).join('') +
-      '<div class="seg-tabs" id="bbWhen"><button type="button" data-w="now" aria-pressed="' + !sched + '">Publish now</button><button type="button" data-w="sched" aria-pressed="' + sched + '">Schedule</button></div>' +
+      '<div class="bb-f"><label>When it goes live</label><div class="seg-tabs" id="bbWhen" style="margin-top:4px"><button type="button" data-w="now" aria-pressed="' + !sched + '">Right away</button><button type="button" data-w="sched" aria-pressed="' + sched + '">At a set time</button></div></div>' +
       '<div class="bb-f" style="margin-top:10px"' + (sched ? '' : ' hidden') + ' id="bbGoWrap"><label>Go live (ET)</label><input type="datetime-local" id="bbGo" value="' + esc(isoToLocal(ED.go_live)) + '"></div>' +
       '<div class="bb-f"><label>On Home and the ' + esc(sp.label || '') + ' page</label><select id="bbShow"><option value="kickoff"' + (showMode === 'kickoff' ? ' selected' : '') + '>From going live until kickoff</option><option value="until"' + (showMode === 'until' ? ' selected' : '') + '>Until a time I pick</option><option value="none"' + (showMode === 'none' ? ' selected' : '') + '>Not on Home (hubs only)</option></select>' +
       '<input type="datetime-local" id="bbUntil" value="' + esc(showMode === 'until' ? isoToLocal(ED.show) : '') + '"' + (showMode === 'until' ? '' : ' hidden') + '></div>' +
@@ -3685,6 +3696,40 @@
       '<div class="card"><h2>Analytics</h2><p class="note">Google Analytics tags every page. Articles also send best_bets_view, best_bets_click (which bet or link), and best_bets_card / best_bets_from (cards and team or matchup links that lead here).</p></div>' +
       '</div></div>';
     words();
+  }
+  // The Numbers Behind Our Lean written before the bets went in (Chris, Dec 14): the drafter stamps
+  // drafted.bets with the bets it wrote around; a different set (or none) shows the warning
+  // A format bar over each text box (Chris, Dec 14): wraps the selection in the marks the site renders
+  // (daily.inline): **bold**, *italic*, ++underline++, ==highlight==; again on the same marks removes them
+  var FMT = [['b', '**', '<b>B</b>', 'Bold'], ['i', '*', '<i>I</i>', 'Italic'], ['u', '++', '<u>U</u>', 'Underline'], ['h', '==', '<span class="fmt-hl">Highlight</span>', 'Highlight']];
+  function fmtBar(id) {
+    return '<div class="fmt-bar" data-for="' + id + '">' + FMT.map(function(f) { return '<button type="button" data-fmt="' + f[0] + '" title="' + f[3] + '" aria-label="' + f[3] + '">' + f[2] + '</button>'; }).join('') + '<span class="note">Select words, then click.</span></div>';
+  }
+  document.addEventListener('mousedown', function(e) { if (e.target.closest && e.target.closest('.fmt-bar button')) e.preventDefault(); });   // keep the selection
+  document.addEventListener('click', function(e) {
+    var btn = e.target.closest && e.target.closest('.fmt-bar [data-fmt]');
+    if (!btn) return;
+    var ta = document.getElementById(btn.parentNode.getAttribute('data-for'));
+    if (!ta) return;
+    var mk = FMT.filter(function(f) { return f[0] === btn.getAttribute('data-fmt'); })[0][1];
+    var a = ta.selectionStart, b = ta.selectionEnd, v = ta.value, sel = v.slice(a, b);
+    if (a === b) { ta.focus(); return; }
+    var lead = sel.match(/^\s*/)[0], trail = sel.match(/\s*$/)[0], core = sel.slice(lead.length, sel.length - trail.length);
+    var out;
+    if (v.slice(a - mk.length, a) === mk && v.slice(b, b + mk.length) === mk) {   // already wrapped: unwrap
+      ta.value = v.slice(0, a - mk.length) + sel + v.slice(b + mk.length); ta.setSelectionRange(a - mk.length, b - mk.length);
+    } else if (core.indexOf(mk) === 0 && core.lastIndexOf(mk) === core.length - mk.length && core.length > 2 * mk.length) {
+      out = lead + core.slice(mk.length, core.length - mk.length) + trail; ta.value = v.slice(0, a) + out + v.slice(b); ta.setSelectionRange(a, a + out.length);
+    } else {
+      out = lead + mk + core + mk + trail; ta.value = v.slice(0, a) + out + v.slice(b); ta.setSelectionRange(a + lead.length, a + out.length - trail.length);
+    }
+    ta.focus(); ta.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  function betSig(bs) { return JSON.stringify((bs || []).map(function(b) { return [b.seg, b.mk, b.side, b.ou || '']; })); }
+  function angleStale() {
+    if (!ED || !(ED.bets || []).length || !(ED.angle || '').trim() || !ED.drafted) return false;
+    if (ED.drafted.bets === undefined) return true;
+    return betSig(ED.drafted.bets) !== betSig(ED.bets);
   }
   function leadTxt(g) {
     var b = ED.bets[0], seg = ((D.sports[ED.sport] || {}).segs || []).filter(function(s) { return s.key === b.seg; })[0], tag = b.seg === 'game' ? '' : ((seg && seg.tag) || b.seg) + ' ';

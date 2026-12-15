@@ -577,6 +577,15 @@ Preview is retired (site_settings PREVIEW_LIVE false): every /preview/ and /{spo
   Bets (any sport), The Running Tab (no record card). Best Bets pages: title, a short line, then Picks | Best Bets, sport pills, today's
   cards, every past article ever published (6, then More), then the record (record_block: record, units, win rate, by market) above
   the Updated line and the About.
+- Dec 14, night (Chris's QA): "by CD" in italics (no gold underline); The Best Bet: a 44px logo, the bet at section size, a
+  "Best odds →" pill to the sport's Odds page; Odds right now cells bordered; no "How we build Best Bets" line; Trends & Streaks
+  chips carry the site's Trends / Streaks icons (best_bets.ts_chip); the rail's Latest Best Bets: sport · time, then logo Team vs
+  logo Team. CD's page: "CD | RTYB Betting Staff" (no circle, no line, no rail), sport pills, the stories 3 a row (6, then More),
+  then the record, then About CD. Headlines lead with a bowl's name (best_bets_draft.bowl_name; admin bowlOf). Admin: "When it
+  goes live: Right away | At a set time"; a warning when The Numbers Behind Our Lean was written before the bets (drafted.bets);
+  a format bar over Quick Summary, Beyond the Numbers and The Numbers Behind Our Lean: **bold**, *italic*, ++underline++,
+  ==highlight== (daily.inline renders them site-wide). Refresh: a Best Bets-only push starts a normal (not full) build right away;
+  the AP polls are fetched on the first run of each hour.
 - Drafts: the refresh runs best_bets_draft.py after the build (from draft_time ET): today and the next draft_days
   days' best games by the queue's score (trends, Line Check moves, bowls), up to cap per day, 2 a run; the headline is
   made in code, Claude writes the dek, the Quick Summary, Beyond the Numbers and The Numbers Behind Our Lean in the

@@ -20,6 +20,10 @@ on:
       - 'data_admin/odds/**'
       # Preview: a piece the admin just published goes live on this run
       - 'content/published/**'
+      # Best Bets (Chris, Dec 14): a publish or edit in admin starts a refresh right away
+      # instead of waiting for the timer; it isn't a full build (see "Build site")
+      - 'content/best-bets/**'
+      - 'assets/best-bets/**'
 
 permissions:
   contents: write
@@ -65,7 +69,10 @@ jobs:
           python3 scripts/fetch_goalies_dfo.py || echo "Daily Faceoff goalies failed; keeping the last ones"
 
       - name: College AP polls by week (for the rank at game time)
+        # Dec 14: 3 minutes a run, for polls that change once a week, so the first run of
+        # each hour fetches them (and any push or manual run); the rest keep the saved polls
         run: |
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$(date -u +%M)" -ge 10 ]; then echo "AP polls: hourly, skipped"; exit 0; fi
           python3 scripts/fetch_rankings.py || echo "AP poll fetch failed; keeping saved polls"
           python3 scripts/fetch_rankings.py ncaab || echo "NCAAB AP poll fetch failed; keeping saved polls"
 
@@ -129,10 +136,17 @@ jobs:
 
       - name: Build site
         # a push (code, template, admin saves) rebuilds every sport's pages; the timer's runs
-        # rebuild off-season sports once a day (build_site.pages_due)
-        env:
-          FULL_BUILD: ${{ github.event_name == 'push' && '1' || '0' }}
-        run: python3 scripts/build_site.py
+        # rebuild off-season sports once a day (build_site.pages_due). A push that only touches
+        # Best Bets articles or their images (admin) is a normal build, not a full one (Dec 14).
+        run: |
+          FULL_BUILD=0
+          if [ "${{ github.event_name }}" = "push" ]; then
+            FULL_BUILD=1
+            CHANGED=$(jq -r '.commits[]? | (.added + .modified + .removed)[]' "$GITHUB_EVENT_PATH" | sort -u)
+            if [ -n "$CHANGED" ] && ! echo "$CHANGED" | grep -qvE '^(content/best-bets/|assets/best-bets/)'; then FULL_BUILD=0; echo "Best Bets only: normal build"; fi
+          fi
+          export FULL_BUILD
+          python3 scripts/build_site.py
 
       - name: Telegram morning draft (from 8:00 AM ET, Chris Dec 12; once a day; sent to Chris to approve)
         # Chris, Dec 10: GitHub skipped the Telegram workflow's 10:30 schedule, so the refresh
