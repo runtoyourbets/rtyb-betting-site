@@ -133,7 +133,7 @@
    },
    {
     "label": "NHL · Florida Panthers at Boston Bruins · 7:00 PM ET",
-    "trends": 15,
+    "trends": 11,
     "value": "nhl:2026020536"
    },
    {
@@ -313,7 +313,7 @@
    },
    {
     "label": "NCAAB · Clemson at South Carolina · 9:00 PM ET",
-    "trends": 7,
+    "trends": 5,
     "value": "ncaab:401918080"
    },
    {
@@ -603,7 +603,7 @@
    },
    {
     "label": "Clemson at South Carolina · 9:00 PM ET",
-    "trends": 7,
+    "trends": 5,
     "value": "ncaab:401918080"
    },
    {
@@ -1078,7 +1078,7 @@
    },
    {
     "label": "Florida Panthers at Boston Bruins · 7:00 PM ET",
-    "trends": 15,
+    "trends": 11,
     "value": "nhl:2026020536"
    },
    {

@@ -71,7 +71,7 @@
     "ncaab": 57,
     "ncaaf": 100,
     "nfl": 100,
-    "nhl": 78
+    "nhl": 100
    },
    "group": "Sportsbook",
    "last_seen": "2026-12-15",
@@ -188,7 +188,7 @@
     "ncaab": 55,
     "ncaaf": 100,
     "nfl": 100,
-    "nhl": 96
+    "nhl": 78
    },
    "group": "Offshore",
    "last_seen": "2026-12-15",
@@ -210,14 +210,14 @@
   },
   "betrivers": {
    "coverage": {
-    "nba": 95,
+    "nba": 100,
     "ncaab": 72,
-    "ncaaf": 33,
+    "ncaaf": 100,
     "nfl": 100,
-    "nhl": 75
+    "nhl": 96
    },
    "group": "Sportsbook",
-   "last_seen": "2026-12-14",
+   "last_seen": "2026-12-15",
    "name": "BetRivers",
    "source": "The Odds API"
   },
