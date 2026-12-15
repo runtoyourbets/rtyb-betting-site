@@ -57,6 +57,8 @@ def price_txt(p):
 
 def pct(x):
     v = x * 100
+    if v < 0.1:
+        return '<0.1%'
     return f'{v:.1f}%' if v < 1 else f'{round(v)}%'
 
 
@@ -87,7 +89,11 @@ def team_index(sp):
     return out
 
 
+ALIAS = {'Los Angeles Clippers': 'LA Clippers'}   # the books' names where ours differ
+
+
 def match(sp, idx, name):
+    name = ALIAS.get(name, name)
     import fetch_odds_unabated as U
     import oddsapi as A
     n = U.norm(A.api_name(sp.key, name) if sp.key in A.COLLEGE else name)
@@ -177,7 +183,7 @@ def table(key, rows, doc, root, limit=None):
         hide = ' hidden' if not limit and i >= SHOW else ''
         lis.append(f'<li class="fu-row"{hide}><span class="fu-n">{i + 1}</span>{team_cell(sp, name, slug, root)}'
                    f'<span class="fu-p"><b>{price_txt(p)}</b><i>{esc(books.get(bk, bk))}</i></span>'
-                   f'<span class="fu-i">{pct(implied(p))}</span>{"" if man else move_txt(p, was)}</li>')
+                   f'<span class="fu-i">{esc(pct(implied(p)))}</span>{"" if man else move_txt(p, was)}</li>')
     more = ''
     if not limit and len(rows) > SHOW:
         more = (f'<button type="button" class="seg-btn bb-past-more" onclick="this.previousElementSibling.querySelectorAll(\'.fu-row[hidden]\')'
