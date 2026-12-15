@@ -92,6 +92,14 @@ def team_index(sp):
 ALIAS = {'Los Angeles Clippers': 'LA Clippers'}   # the books' names where ours differ
 
 
+def moved(sp, name):
+    """A relocated franchise not in the season's teams yet (sports.MOVES: the Houston Comets from 2027): its slug, for the logo."""
+    for m in sports.MOVES.get(sp.key, []):
+        if (m.get('team') or {}).get('name') == name:
+            return m['team']['slug']
+    return None
+
+
 def match(sp, idx, name):
     name = ALIAS.get(name, name)
     import fetch_odds_unabated as U
@@ -155,6 +163,12 @@ def book_cols(doc):
     return sorted(books, key=lambda b: (BOOK_ORDER.index(b) if b in BOOK_ORDER else 99, (books.get(b) or b).lower()))
 
 
+def bid(b):
+    """The Odds API book key -> the site's source id (the ids members pick their books by: prefs, rtyb-mybooks)."""
+    import sport_build
+    return sport_build.ODDSAPI_BOOKS.get(b, b)
+
+
 def book_name(doc, b):
     return (doc.get('books') or {}).get(b) or b
 
@@ -179,7 +193,15 @@ def team_cell(sp, name, slug, root, chance=''):
         label = (f'{sp.badge(slug, 24, root)}<span class="fu-nm"><span class="fu-nm-d">{esc(nick)}</span>'
                  f'<span class="fu-nm-m">{esc(code)}</span>{ch}</span>')
         return f'<a class="fu-team gm-team" href="{href}" title="{esc(name)}">{label}</a>' if href else f'<span class="fu-team">{label}</span>'
-    return f'<span class="fu-team"><span class="fu-nm"><span class="fu-nm-d">{esc(name)}</span><span class="fu-nm-m">{esc(sports.other_code(sp.key, name))}</span>{ch}</span></span>'
+    mv = moved(sp, name)   # the Comets' logo before they're in the season's teams (Chris, Dec 15)
+    logo = icons_logo(sp.key, mv, 24, root) if mv else ''
+    code = next((m['team']['code'] for m in sports.MOVES.get(sp.key, []) if m['team']['slug'] == mv), None) if mv else None
+    return f'<span class="fu-team">{logo}<span class="fu-nm"><span class="fu-nm-d">{esc(name)}</span><span class="fu-nm-m">{esc(code or sports.other_code(sp.key, name))}</span>{ch}</span></span>'
+
+
+def icons_logo(key, slug, size=24, root='__ROOT__/'):
+    import icons
+    return icons.team_logo(key, slug, size, root=root) or ''
 
 
 def intro(slug):
@@ -237,7 +259,7 @@ def table(key, rows, doc, root, limit=None, search=False):
     for i, (name, slug, p, bk, _was, by) in enumerate(rows[:limit] if limit else rows):
         hide = ' hidden' if cap and i >= cap else ''
         ch = pct(implied(p))
-        cells = ''.join(f'<span class="fu-bk{" fu-best" if by.get(b) == p else ""}" data-k="{n + 1}">{price_txt(by[b]) if b in by else "-"}</span>'
+        cells = ''.join(f'<span class="fu-bk{" fu-best" if by.get(b) == p else ""}" data-k="{n + 1}" data-bid="{esc(bid(b))}">{price_txt(by[b]) if b in by else "-"}</span>'
                         for n, b in enumerate(cols))
         q = f'{name} {sp.code(slug) if slug else ""}'.lower()
         lis.append(f'<li class="fu-row" data-q="{esc(q)}"{hide}>{team_cell(sp, name, slug, root, ch)}'
@@ -247,7 +269,7 @@ def table(key, rows, doc, root, limit=None, search=False):
         more = ('<button type="button" class="seg-btn bb-past-more fu-more" onclick="var l=this.parentNode.querySelector(\'.fu-list\');'
                 'l.querySelectorAll(\'.fu-row[hidden]\').forEach(function(r){r.hidden=false});l.dataset.all=1;this.remove()">Show all teams</button>')
     head = ('<div class="fu-head"><span class="fu-th-t">Team</span><span class="fu-i">Chance</span>'
-            + ''.join(f'<span class="fu-bk" data-k="{n + 1}">{book_logo(doc, b, root)}</span>' for n, b in enumerate(cols)) + '</div>')
+            + ''.join(f'<span class="fu-bk" data-k="{n + 1}" data-bid="{esc(bid(b))}">{book_logo(doc, b, root)}</span>' for n, b in enumerate(cols)) + '</div>')
     find = ''
     if search:
         find = ('<label class="fu-find"><span class="fu-find-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" '
@@ -285,6 +307,12 @@ def odds_pill(href):
     return (f'<a class="fu-ft" href="{href}"><svg class="fu-ft-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" '
             'd="M7 3h10v2h3v3a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 14.9V18h3v3H8v-3h3v-3.1A5 5 0 0 1 8.3 12H8a4 4 0 0 1-4-4V5h3zm0 4H6v1a2 2 0 0 0 1 1.7zm10 0v2.7A2 2 0 0 0 18 8V7z"/></svg>'
             '<span>Futures</span><span aria-hidden="true">&rarr;</span></a>')
+
+
+def books_box(root):
+    """'Want to see your books?' (Chris, Dec 15: the Odds index's books box on futures too; prefs_client hints / futures)."""
+    import prefs
+    return prefs.hint_html('futures', root)
 
 
 def rail(root, cur, data, today):
@@ -544,7 +572,7 @@ def pages(now_utc=None):
                 + (intro(slug) or f'<p class="ix-sub bb-hub-sub">Every team&rsquo;s odds to {esc(WORDS[k][3])}, every book side by side.</p>')
                 + f'<p class="fu-upd">{"" if doc.get("manual") else "Updated "}{esc(updated_txt(doc))}.</p>'
                 f'{pills(root, k, keys)}</header>'
-                f'<div class="fu-grid"><div class="fu-main">{table(k, rows, doc, root, search=True)}'
+                f'<div class="fu-grid"><div class="fu-main">{books_box(root)}{table(k, rows, doc, root, search=True)}'
                 f'<p class="tv-foot fu-foot">{"Odds and team availability are subject to change." if k in ("ncaab", "ncaabase") else "Odds are subject to change."} Chance is the implied probability of the best price.</p>'
                 f'{seo_block(k, rows, doc, root, Y, md)}{faq_block(faq)}</div>{rail(root, k, data, today)}</div></div>')
         out.append((f'{slug}/futures/', f'{title.format(Y=Y)} ({md}) | Run To Your Bets', desc, body))

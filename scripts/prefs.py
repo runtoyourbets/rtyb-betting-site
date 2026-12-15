@@ -84,6 +84,8 @@ HINTS = {
     'howto': ('Make Run To Your Bets yours',
               'Pick your sports, star your teams and choose your books. Your sports lead every menu and row '
               'of pills, your teams\' games sit on top of Matchups and Odds, and Odds shows your books first.'),
+    'futures': ('Want to see your books?',
+                'Pick the sportsbooks you use, and futures put your books first, with the best price among them outlined.'),
     'odds': ('Want to see your books?',
              'Pick the sportsbooks you use, and this page shows the best price at your books, with their logos. '
              'Every sport\'s Odds page puts them first.'),

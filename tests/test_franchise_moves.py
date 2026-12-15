@@ -58,8 +58,8 @@ class Moves(unittest.TestCase):
         self.assertIn('connecticut sun', aliases['conn'])
         self.assertIn('hou', sports.league_slugs('wnba', wnba_teams()))
 
-    def test_no_logo_for_the_comets_until_one_is_added(self):
-        self.assertFalse(os.path.exists(os.path.join(ROOT, 'assets', 'logos', 'wnba', 'hou.png')))
+    def test_the_comets_logo_is_in(self):   # Chris sent it Dec 15
+        self.assertTrue(os.path.exists(os.path.join(ROOT, 'assets', 'logos', 'wnba', 'hou.png')))
         self.assertTrue(os.path.exists(os.path.join(ROOT, 'assets', 'logos', 'wnba', 'conn.png')))
 
     def test_the_team_page_reads_last_season_as_the_old_team(self):

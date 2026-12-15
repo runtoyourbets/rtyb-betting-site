@@ -541,8 +541,7 @@ in his words; the written part follows VegasInsider's sections in our voice: who
 {event} works (ABOUT), {event} champions (content/futures/history.json: the last 10, the defending champion first, logos and
 links; Chris gave the college lists, the pro 2026 champions checked: Seahawks, Knicks, Hurricanes, Brewers, Valkyries),
 Movers, How to read, Why the best price matters, How futures odds move during the year (SEASON), When to bet futures,
-Fast facts (FACTS), Keep going, FAQ (+ What is a futures bet, Who won last year). Add each new champion to history.json. Facts checked Dec 15 (Chris caught NHL's 82): NHL 84 games from 2026-27; the 2026 CFP's auto bids are the Power 4 champions + the top Group of Six team, 7 at-large, the top 4 ranked get byes; WNBA 50 games in 2027. Check every fact in ABOUT / FACTS / SEASON against a current source before it goes up. Still to come: each
-sport's history (past champions); the WNBA's Houston Comets logo.
+Fast facts (FACTS), Keep going, FAQ (+ What is a futures bet, Who won last year). Add each new champion to history.json. Facts checked Dec 15 (Chris caught NHL's 82): NHL 84 games from 2026-27; the 2026 CFP's auto bids are the Power 4 champions + the top Group of Six team, 7 at-large, the top 4 ranked get byes; WNBA 50 games in 2027. Check every fact in ABOUT / FACTS / SEASON against a current source before it goes up. Logos (Dec 15): assets/books/circasports.png; the Comets' assets/logos/wnba/hou.png (futures_pages.moved: a sports.MOVES team not in the season's teams yet still gets its logo and code). Your books (Chris, Dec 15): the "Want to see your books?" box (prefs.hint_html 'futures') above each sport's table; a member's books move first in their order and the green outline goes to the best price among them (prefs_client futures(), cells carry data-bid, the source id via futures_pages.bid).
 
 ## About page
 
