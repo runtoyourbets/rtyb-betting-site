@@ -1,0 +1,71 @@
+{
+ "_note": "Futures odds typed in by hand (Chris, Dec 14): used only while The Odds API has no prices for this sport. Update as_of with every new set.",
+ "as_of": "2026-12-14",
+ "title": "WNBA Championship",
+ "books": {
+  "fanduel": "FanDuel",
+  "draftkings": "DraftKings"
+ },
+ "prices": {
+  "Las Vegas Aces": {
+   "fanduel": 360,
+   "draftkings": 370
+  },
+  "Golden State Valkyries": {
+   "fanduel": 410,
+   "draftkings": 400
+  },
+  "Minnesota Lynx": {
+   "fanduel": 460,
+   "draftkings": 370
+  },
+  "Atlanta Dream": {
+   "fanduel": 500,
+   "draftkings": 380
+  },
+  "New York Liberty": {
+   "fanduel": 1000,
+   "draftkings": 950
+  },
+  "Indiana Fever": {
+   "fanduel": 1000,
+   "draftkings": 950
+  },
+  "Dallas Wings": {
+   "fanduel": 1300,
+   "draftkings": 1400
+  },
+  "Washington Mystics": {
+   "fanduel": 3000,
+   "draftkings": 2500
+  },
+  "Phoenix Mercury": {
+   "fanduel": 5500,
+   "draftkings": 5000
+  },
+  "Seattle Storm": {
+   "fanduel": 8000,
+   "draftkings": 12000
+  },
+  "Chicago Sky": {
+   "fanduel": 10000,
+   "draftkings": 12000
+  },
+  "Portland Fire": {
+   "fanduel": 10000,
+   "draftkings": 9000
+  },
+  "Los Angeles Sparks": {
+   "fanduel": 10000,
+   "draftkings": 9000
+  },
+  "Toronto Tempo": {
+   "fanduel": 12500,
+   "draftkings": 9000
+  },
+  "Houston Comets": {
+   "fanduel": 17500,
+   "draftkings": 12000
+  }
+ }
+}

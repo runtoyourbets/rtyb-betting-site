@@ -18,7 +18,9 @@ import sports  # noqa: E402
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONTENT = os.path.join(ROOT, 'content', 'futures')
 HUB = 'futures/'
-ORDER = ['nfl', 'nba', 'nhl', 'mlb', 'ncaab', 'ncaaf']
+ORDER = ['nfl', 'nba', 'nhl', 'mlb', 'ncaab', 'ncaaf', 'wnba', 'ncaabase']
+MANUAL = os.path.join(CONTENT, 'manual')   # Chris's own prices (content/futures/manual/{key}.json) where the feed has none
+STALE_DAYS = 21
 SHOW = 30   # rows before "Show all" (March Madness prices 360+ teams)
 
 
@@ -39,6 +41,8 @@ WORDS = {
     'nhl': ('Stanley Cup', "Stanley Cup Odds {Y}: Every NHL Team's Odds to Win the Cup", 'Stanley Cup Odds {Y}', 'win the Stanley Cup'),
     'mlb': ('World Series', "World Series Odds {Y}: Every MLB Team's Odds to Win", 'World Series Odds {Y}', 'win the World Series'),
     'ncaab': ('National Championship', 'March Madness Odds {Y}: Odds to Win the National Championship', 'March Madness Odds {Y}', 'win March Madness'),
+    'wnba': ('WNBA Championship', "WNBA Championship Odds {Y}: Every Team's Odds to Win the Finals", 'WNBA Championship Odds {Y}', 'win the WNBA Finals'),
+    'ncaabase': ('College World Series', 'College World Series Odds {Y}: Odds to Win the CWS', 'College World Series Odds {Y}', 'win the College World Series'),
     'ncaaf': ('National Championship', 'College Football Playoff Odds {Y}: Odds to Win the National Title', 'College Football National Championship Odds {Y}', 'win the College Football Playoff'),
 }
 
@@ -94,6 +98,12 @@ def rows_of(key):
     """[(name, slug or None, best price, book key, open price)] by the shortest price first, or []."""
     doc = F.load(key) or {}
     prices = doc.get('prices') or {}
+    if not prices:   # the feed has none: the prices Chris typed in, if any (the feed takes over once it has some)
+        mp = os.path.join(MANUAL, key + '.json')
+        if os.path.exists(mp):
+            with open(mp, encoding='utf-8') as f:
+                doc = dict(json.load(f), manual=True)
+            prices = doc.get('prices') or {}
     if not prices:
         return [], doc
     sp = sport(key)
@@ -134,7 +144,23 @@ def intro(slug):
         return f'<div class="tv-intro pv-body">{daily.to_html(f.read())}</div>'
 
 
+def manual_age(doc, today):
+    try:
+        return (today - datetime.strptime(doc['as_of'], '%Y-%m-%d').date()).days
+    except Exception:
+        return 0
+
+
 def updated_txt(doc):
+    if doc.get('manual'):
+        try:
+            d = datetime.strptime(doc['as_of'], '%Y-%m-%d')
+            when = d.strftime('%a, %b ') + str(d.day)
+        except Exception:
+            when = ''
+        books = ' and '.join((doc.get('books') or {}).values())
+        old = manual_age(doc, datetime.now(front.ET).date()) > STALE_DAYS
+        return f'{books} odds as of {when}' + (' (may be out of date)' if old else '')
     try:
         t = datetime.fromisoformat(doc['updated'].replace('Z', '+00:00')).astimezone(front.ET)
         return t.strftime('%a, %b %-d, %-I:%M ') + ('a.m.' if t.hour < 12 else 'p.m.') + ' ET'
@@ -145,18 +171,19 @@ def updated_txt(doc):
 def table(key, rows, doc, root, limit=None):
     sp = sport(key)
     books = doc.get('books') or {}
+    man = doc.get('manual') and not doc.get('open')   # typed-in prices with nothing earlier to compare: no Move column
     lis = []
     for i, (name, slug, p, bk, was) in enumerate(rows[:limit] if limit else rows):
         hide = ' hidden' if not limit and i >= SHOW else ''
         lis.append(f'<li class="fu-row"{hide}><span class="fu-n">{i + 1}</span>{team_cell(sp, name, slug, root)}'
                    f'<span class="fu-p"><b>{price_txt(p)}</b><i>{esc(books.get(bk, bk))}</i></span>'
-                   f'<span class="fu-i">{pct(implied(p))}</span>{move_txt(p, was)}</li>')
+                   f'<span class="fu-i">{pct(implied(p))}</span>{"" if man else move_txt(p, was)}</li>')
     more = ''
     if not limit and len(rows) > SHOW:
         more = (f'<button type="button" class="seg-btn bb-past-more" onclick="this.previousElementSibling.querySelectorAll(\'.fu-row[hidden]\')'
                 f'.forEach(function(r){{r.hidden=false}});this.remove()">Show all {len(rows)} teams</button>')
-    head = ('<div class="fu-head"><span>#</span><span>Team</span><span>Best odds</span><span>Chance</span><span>Move</span></div>')
-    return f'<div class="fu-card">{head}<ol class="fu-list">{"".join(lis)}</ol></div>{more}'
+    head = ('<div class="fu-head"><span>#</span><span>Team</span><span>Best odds</span><span>Chance</span>' + ('' if man else '<span>Move</span>') + '</div>')
+    return f'<div class="fu-card{" fu-nomv" if man else ""}">{head}<ol class="fu-list">{"".join(lis)}</ol></div>{more}'
 
 
 def pills(root, cur, keys):
@@ -204,19 +231,20 @@ def pages(now_utc=None):
         second = f' and {short(sp, rows[1][0], rows[1][1])} at {price_txt(rows[1][2])}' if len(rows) > 1 else ''
         nb = len(doc.get('books') or {})
         lead = 'leads' if k in sports.COLLEGE else 'lead'
-        desc = f"{h1.format(Y=Y)} for every team, updated daily: {fav} {lead} at {fav_p}{second}. The best price across {nb} sportsbooks and how it moved."
+        how = 'updated daily' if not doc.get('manual') else 'from ' + ' and '.join((doc.get('books') or {}).values())
+        desc = f"{h1.format(Y=Y)} for every team, {how}: {fav} {lead} at {fav_p}{second}. The best price across {nb} sportsbooks and how it moved."
         if len(desc) > 165:
-            desc = f"{h1.format(Y=Y)}, updated daily: {fav} {lead} at {fav_p}. The best price for every team across {nb} sportsbooks and how it moved."
+            desc = f"{h1.format(Y=Y)}, {how}: {fav} {lead} at {fav_p}. The best price for every team across {nb} sportsbook{"s" if nb != 1 else ""}{"" if doc.get("manual") else " and how it moved"}."
         if len(desc) < 110:
             desc += ' Free on Run To Your Bets.'
         longest = rows[-1]
         faq = [(f'Who is the favorite to {verb} in {Y}?', f'{fav}, at {fav_p} ({pct(implied(f1[2]))} implied) at the best price we found, as of {md}.'),
-               (f'How are these {prize} odds set?', f'Each team\'s price is the best one across {nb} sportsbooks, updated every 6 hours. The chance is what the price implies, before the book\'s margin comes out, so they add up to more than 100%.'),
+               (f'How are these {prize} odds set?', f'Each team\'s price is the best one across {nb} sportsbook{"s" if nb != 1 else ""}, ' + ('updated every 6 hours.' if not doc.get('manual') else 'as of ' + updated_txt(doc).split(' as of ')[-1] + '.') + f' The chance is what the price implies, before the book\'s margin comes out, so they add up to more than 100%.'),
                (f'Who has the longest odds to {verb}?', f'{short(sp, longest[0], longest[1])}, at {price_txt(longest[2])}.')]
         slug = sports.BY_KEY[k]['slug']
         body = (lambda root, k=k, rows=rows, doc=doc, h1=h1, Y=Y, faq=faq, slug=slug:
                 f'<div class="bb-hub tv-page fu-page"><h1 class="pv-h1 bb-hub-h1">{esc(h1.format(Y=Y))}</h1>'
-                f'<p class="ix-sub bb-hub-sub">Every team&rsquo;s odds to {esc(WORDS[k][3].replace("win ", "win ", 1))}, the best price across the books. Updated {esc(updated_txt(doc))}.</p>'
+                f'<p class="ix-sub bb-hub-sub">Every team&rsquo;s odds to {esc(WORDS[k][3].replace("win ", "win ", 1))}, the best price across the books. {"" if doc.get("manual") else "Updated "}{esc(updated_txt(doc))}.</p>'
                 f'{intro(slug)}{pills(root, k, keys)}{table(k, rows, doc, root)}'
                 f'<p class="tv-foot">Odds change all season; the price is the best we found when we last checked. Chance is the implied probability of that price. Move is since we first saved the team&rsquo;s price.</p>'
                 f'{faq_block(faq)}</div>')

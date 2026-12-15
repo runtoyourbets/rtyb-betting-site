@@ -518,7 +518,9 @@ the College Football Playoff; MLB's World Series once books post it (inactive in
 futures in the feed. data_feed/futures/{sport}.json (best price per team per book, the first price we saved, a daily best).
 Pages: /futures/ (each sport's top 5) and /{sport}/futures/ (every team: best odds and book, implied chance, move since we
 first saved it; 30 then Show all; team logos and links; FAQPage). Titles carry the year and the date. Chris's intros:
-content/futures/{slug}.md (none yet). Footer link (Run To Your Bets column) and llms.txt once the pages are built.
+content/futures/{slug}.md (none yet). Hand-typed prices (Chris, Dec 14): content/futures/manual/{sport}.json {as_of, books, prices {team: {book: price}}}, used only
+while the feed has none (WNBA: FanDuel + DraftKings; College World Series: FanDuel; Kalshi left out, a thin market, not a book);
+the page reads "{books} odds as of {date}", no Move column until an `open` is saved, "(may be out of date)" after 21 days. Footer link (Run To Your Bets column) and llms.txt once the pages are built.
 
 ## About page
 

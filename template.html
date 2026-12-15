@@ -4335,9 +4335,11 @@ __THEME_HEAD__
   .fu-i { font-family: var(--ff-body); font-size: var(--fs-num); font-weight: var(--fw-num); color: var(--text); }
   .fu-mv { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); white-space: nowrap; }
   .fu-sec { margin-top: 10px; }
+  .fu-nomv .fu-head, .fu-nomv .fu-row { grid-template-columns: 32px minmax(0, 1fr) 120px 70px; }
   @media (max-width: 640px) {
     .fu-head, .fu-row { grid-template-columns: 24px minmax(0, 1fr) 84px 48px; }
     .fu-head span:last-child, .fu-mv { display: none; }
+    .fu-nomv .fu-head span:last-child { display: block; }
   }
   /* Games on TV (scripts/tv_pages.py, Chris Dec 14): one line a game, time - teams - channel | stream */
   .tv-page .tv-pills { margin: 6px 0 4px; }

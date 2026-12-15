@@ -38,10 +38,23 @@ class FuturesTest(unittest.TestCase):
 
     def test_no_data_no_pages(self):
         d = tempfile.mkdtemp()
+        old, om = F.OUT, P.MANUAL
+        F.OUT = P.MANUAL = d
+        try:
+            self.assertEqual(P.pages(), [])
+        finally:
+            F.OUT, P.MANUAL = old, om
+
+    def test_manual_prices_when_feed_has_none(self):
+        d = tempfile.mkdtemp()
         old = F.OUT
         F.OUT = d
         try:
-            self.assertEqual(P.pages(), [])
+            pages = dict((p[0], p) for p in P.pages())
+            self.assertIn('wnba/futures/', pages)   # content/futures/manual/wnba.json
+            body = pages['wnba/futures/'][3]('/')
+            self.assertIn('odds as of', body)
+            self.assertIn('fu-nomv', body)
         finally:
             F.OUT = old
 

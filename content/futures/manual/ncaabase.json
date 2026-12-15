@@ -1,0 +1,160 @@
+{
+ "_note": "Futures odds typed in by hand (Chris, Dec 14): used only while The Odds API has no prices for this sport. Update as_of with every new set.",
+ "as_of": "2026-12-14",
+ "title": "College World Series",
+ "books": {
+  "fanduel": "FanDuel"
+ },
+ "prices": {
+  "Mississippi State Bulldogs": {
+   "fanduel": 700
+  },
+  "Oklahoma Sooners": {
+   "fanduel": 700
+  },
+  "LSU Tigers": {
+   "fanduel": 700
+  },
+  "Texas Longhorns": {
+   "fanduel": 850
+  },
+  "North Carolina Tar Heels": {
+   "fanduel": 850
+  },
+  "Tennessee Volunteers": {
+   "fanduel": 950
+  },
+  "Florida Gators": {
+   "fanduel": 1500
+  },
+  "Auburn Tigers": {
+   "fanduel": 2000
+  },
+  "Georgia Bulldogs": {
+   "fanduel": 2000
+  },
+  "Vanderbilt Commodores": {
+   "fanduel": 2500
+  },
+  "Virginia Cavaliers": {
+   "fanduel": 3000
+  },
+  "UCLA Bruins": {
+   "fanduel": 3000
+  },
+  "Ole Miss Rebels": {
+   "fanduel": 3000
+  },
+  "Oklahoma State Cowboys": {
+   "fanduel": 4000
+  },
+  "Georgia Tech Yellow Jackets": {
+   "fanduel": 4000
+  },
+  "Coastal Carolina Chanticleers": {
+   "fanduel": 4000
+  },
+  "Florida State Seminoles": {
+   "fanduel": 4000
+  },
+  "Wake Forest Demon Deacons": {
+   "fanduel": 4000
+  },
+  "Oregon State Beavers": {
+   "fanduel": 4000
+  },
+  "South Carolina Gamecocks": {
+   "fanduel": 5000
+  },
+  "West Virginia Mountaineers": {
+   "fanduel": 6000
+  },
+  "Clemson Tigers": {
+   "fanduel": 6000
+  },
+  "Alabama Crimson Tide": {
+   "fanduel": 8000
+  },
+  "UC Santa Barbara Gauchos": {
+   "fanduel": 10000
+  },
+  "Troy Trojans": {
+   "fanduel": 10000
+  },
+  "Kansas Jayhawks": {
+   "fanduel": 10000
+  },
+  "NC State Wolfpack": {
+   "fanduel": 10000
+  },
+  "Nebraska Cornhuskers": {
+   "fanduel": 10000
+  },
+  "Southern Miss Golden Eagles": {
+   "fanduel": 10000
+  },
+  "Arizona State Sun Devils": {
+   "fanduel": 10000
+  },
+  "Oregon Ducks": {
+   "fanduel": 10000
+  },
+  "Miami Hurricanes": {
+   "fanduel": 10000
+  },
+  "Dallas Baptist Patriots": {
+   "fanduel": 10000
+  },
+  "USC Trojans": {
+   "fanduel": 15000
+  },
+  "Duke Blue Devils": {
+   "fanduel": 20000
+  },
+  "Missouri State Bears": {
+   "fanduel": 20000
+  },
+  "East Carolina Pirates": {
+   "fanduel": 20000
+  },
+  "Arizona Wildcats": {
+   "fanduel": 20000
+  },
+  "Cal State Fullerton Titans": {
+   "fanduel": 20000
+  },
+  "Indiana State Sycamores": {
+   "fanduel": 20000
+  },
+  "Connecticut Huskies": {
+   "fanduel": 25000
+  },
+  "Michigan Wolverines": {
+   "fanduel": 25000
+  },
+  "UC Irvine Anteaters": {
+   "fanduel": 25000
+  },
+  "Saint Johns Red Storm": {
+   "fanduel": 25000
+  },
+  "Arkansas Little Rock Trojans": {
+   "fanduel": 25000
+  },
+  "Louisville Cardinals": {
+   "fanduel": 25000
+  },
+  "Boston College Eagles": {
+   "fanduel": 25000
+  },
+  "Long Beach State Beach": {
+   "fanduel": 25000
+  },
+  "Stanford Cardinal": {
+   "fanduel": 25000
+  },
+  "Northeastern Huskies": {
+   "fanduel": 25000
+  }
+ }
+}
