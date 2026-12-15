@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-15T17:23Z",
+ "fetched": "2026-12-15T17:43Z",
  "days": {
   "2026-12-15": [
    {
@@ -127,9 +127,9 @@
     "start": "2026-12-16T01:00:00.000Z",
     "ag": {
      "name": "Stuart Skinner",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "likely",
+     "news": "Skinner is in the starter's crease at St. Louis' morning skate on Tuesday.",
+     "src": "Mitchell Clinton"
     },
     "hg": {
      "name": "Joel Hofer",
@@ -184,9 +184,9 @@
     },
     "hg": {
      "name": "Jake Oettinger",
-     "status": "likely",
-     "news": "Oettinger was the first goalie off the ice at Dallas' morning skate.",
-     "src": "Bruce LeVine"
+     "status": "confirmed",
+     "news": "Oettinger will start vs. Washington on Tuesday.",
+     "src": "Lia Assimakopoulos"
     }
    }
   ],
