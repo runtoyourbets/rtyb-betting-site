@@ -403,12 +403,47 @@ GAME_ONLY = ('ncaabase',)
 # College Baseball's postseason rounds (Chris, Dec 8): the pills under Postseason
 # (All · Conf Tournaments · Regionals · Super Regionals · CWS), from ESPN's game note.
 # The conference tournaments count as postseason here (ESPN files them as regular season).
-POST_ROUNDS = {'ncaabase': [('conf', 'Conf Tournaments'), ('reg', 'Regionals'), ('super', 'Super Regionals'), ('cws', 'CWS')]}
+POST_ROUNDS = {'ncaabase': [('conf', 'Conf Tournaments'), ('reg', 'Regionals'), ('super', 'Super Regionals'), ('cws', 'CWS')],
+               # Chris, Dec 15: the same Postseason pills on College Basketball and College Football, so the futures
+               # pages (and anyone) can link straight to a round (?phase=post&rnd=f4)
+               'ncaab': [('conf', 'Conf Tournaments'), ('ff', 'First Four'), ('r64', 'Round of 64'), ('r32', 'Round of 32'),
+                         ('s16', 'Sweet 16'), ('e8', 'Elite 8'), ('f4', 'Final Four'), ('nit', 'NIT & more')],
+               'ncaaf': [('conf', 'Conf Championships'), ('bowl', 'Bowls'), ('cfp', 'Playoff')]}
+# conference tournament names in ESPN's notes ("T. Rowe Price ACC Tournament - Quarterfinal", "America East Playoffs - Final");
+# early-season events ("Baha Mar Championship", "Players Era 16 - Championship") don't match
+_CONF_TOURNEY = re.compile(r'(Tournament|Championship|Playoffs) - ')
+_CONF_NAMES = ('ACC', 'Big Ten', 'Big 12', 'Big East', 'SEC', 'American', 'CUSA', 'Conference USA', 'MAC', 'Mountain West',
+               'Pac-12', 'Sun Belt', 'Atlantic 10', 'CAA', 'MAAC', 'SWAC', 'ASUN', 'Southland', 'West Coast', 'WCC', 'MVC',
+               'Missouri Valley', 'Big West', 'Horizon League', 'OVC', 'Ohio Valley', 'Patriot League', 'Northeast Conference',
+               'NEC', 'SoCon', 'Big Sky', 'America East', 'Big South', 'Summit League', 'Ivy League', 'MEAC', 'UAC', 'WAC')
+_HOOPS = (('First Four', 'ff'), ('Opening Round', 'ff'), ('1st Round', 'r64'), ('2nd Round', 'r32'), ('Sweet 16', 's16'),
+          ('Elite 8', 'e8'), ('Final Four', 'f4'), ('National Championship', 'f4'))
 
 
-def post_round(sport, note):
-    """The postseason round of a game ('conf', 'reg', 'super', 'cws'), else None."""
+def _conf_tourney(note):
+    m = _CONF_TOURNEY.search(note)
+    return bool(m) and any(re.search(r'\b' + re.escape(n) + r'\b', note[:m.start()]) for n in _CONF_NAMES)
+
+
+def post_round(sport, note, post=False):
+    """The postseason round of a game, else None. College Baseball: 'conf', 'reg', 'super', 'cws'; College Basketball:
+    'conf', then the NCAA rounds ('ff', 'r64', 'r32', 's16', 'e8', 'f4') and 'nit' (the other postseason events);
+    College Football: 'conf' (the conference title games), 'cfp', 'bowl'."""
     if sport not in POST_ROUNDS or not note:
+        return None
+    if sport == 'ncaab':
+        if "NCAA Men's Basketball Championship" in note:
+            return next((k for w, k in _HOOPS if w in note), None)
+        if post:
+            return 'nit'
+        return 'conf' if _conf_tourney(note) else None
+    if sport == 'ncaaf':
+        if 'College Football Playoff' in note:
+            return 'cfp'
+        if post and 'Bowl' in note:
+            return 'bowl'
+        if not post and re.search(r'Championship$', note.strip()) and any(re.search(r'\b' + re.escape(n) + r'\b', note) for n in _CONF_NAMES):
+            return 'conf'
         return None
     if 'College World Series' in note:
         return 'cws'

@@ -87,6 +87,26 @@ class FuturesTest(unittest.TestCase):
         finally:
             F.OUT, F._get = old, og
 
+    def test_postseason_rounds(self):
+        import sports
+        cases = [('ncaab', "NCAA Men's Basketball Championship - East Region - Sweet 16", True, 's16'),
+                 ('ncaab', 'NIT - 1st Round', True, 'nit'),
+                 ('ncaab', 'T. Rowe Price ACC Tournament - Quarterfinal', False, 'conf'),
+                 ('ncaab', 'Baha Mar Championship - Championship', False, None),   # an early-season event
+                 ('ncaab', 'Players Era 16 - Championship', False, None),
+                 ('ncaaf', 'SEC Championship', False, 'conf'),
+                 ('ncaaf', 'FCS Championship - Second Round', False, None),
+                 ('ncaaf', 'Valero Alamo Bowl', True, 'bowl'),
+                 ('ncaaf', 'College Football Playoff Semifinal at the Vrbo Fiesta Bowl', True, 'cfp'),
+                 ('ncaabase', "Men's College World Series - Finals", True, 'cws')]
+        for sp, note, post, want in cases:
+            with self.subTest(note):
+                self.assertEqual(sports.post_round(sp, note, post), want)
+
+    def test_champion_links(self):
+        self.assertIn('phase=post&rnd=cws', P.post_href('ncaabase', 2026, '/', 'teams') or 'phase=post&rnd=cws')
+        self.assertIsNone(P.post_href('nfl', 2026, '/', 'teams'))
+
 
 if __name__ == '__main__':
     unittest.main()
