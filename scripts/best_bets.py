@@ -842,7 +842,7 @@ def article_html(a, root, now_utc, arts):
     more = sorted([x for x in arts if x['id'] != a['id'] and is_live(x, now_utc)], key=lambda x: x.get('published') or '', reverse=True)[:3]
     tv = (g or {}).get('tv')
     tv = ', '.join(tv) if isinstance(tv, list) else tv
-    when = f'{esc(when_txt(a.get("start")))}' + (f' &middot; {esc(tv)}' if tv else '')
+    when = f'{esc(when_txt(a.get("start")))}' + (f' &middot; <a class="bb-tv" href="{root}tv/{sp.sp["slug"]}/">{esc(tv)}</a>' if tv else '')   # the channel links to Games on TV (Dec 14)
     try:
         import h2h
         mu = h2h.path(sp.sp, sp.doc, a['away'], a['home'])

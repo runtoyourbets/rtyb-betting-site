@@ -975,8 +975,9 @@ def slate(S, now_utc, root='', hub=False):
         for d, g in [x for x in upcoming(sport, today, now) if ok(sport, *x)][:SLATE_BUFFER]:
             cards.append((g.get('start') or '', d, sport, g))
         links += more_link(f'{root}{sport.matchups}', f'{esc(sport.label)} Matchups', f' data-tab="{sport.key}"')
+        links += more_link(f'{root}tv/{sport.sp["slug"]}/', 'On TV tonight', f' data-tab="{sport.key}"')   # Games on TV (Chris, Dec 14)
     if not hub:
-        links = more_link(f'{root}matchups/', 'All matchups', ' data-tab="all"') + links
+        links = more_link(f'{root}matchups/', 'All matchups', ' data-tab="all"') + more_link(f'{root}tv/', 'Games on TV tonight', ' data-tab="all"') + links
     cards.sort(key=lambda x: (x[0], x[2].label))
     # hubs: "7 Games" next to the date (Chris, Dec 6), the shown day's games with a line
     # (football: the shown game's week); the script flips it with the date
