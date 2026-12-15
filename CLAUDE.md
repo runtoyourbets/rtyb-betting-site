@@ -523,6 +523,16 @@ content/futures/{slug}.md (none yet). ESPN backup (Chris, Dec 14; fetch_futures.
 scheduled task (Mondays 1:43 PM ET) tells Chris which manual files still need fresh odds. Hand-typed prices (Chris, Dec 14): content/futures/manual/{sport}.json {as_of, books, prices {team: {book: price}}}, used only
 while the feed has none (WNBA: FanDuel + DraftKings; College World Series: FanDuel; Kalshi left out, a thin market, not a book);
 the page reads "{books} odds as of {date}", no Move column until an `open` is saved, "(may be out of date)" after 21 days. Footer link (Run To Your Bets column) and llms.txt once the pages are built.
+Dec 15 redesign (Chris; College Football first, then the rest): no rank or Move column (the `open` price is still saved),
+every book side by side (futures_pages.BOOK_ORDER: the majors first, the Odds page's logos; up to 6 on a computer, 4 on a
+tablet, 2 on phones, data-k), Chance and Best odds (price + book logo) before them, each team's best price outlined green
+(--best); phones: the team code with the chance under it. A search on sport pages (fu-q); college sports show 50, then
+Show all teams; pro sports every team; no team counts anywhere. Icon pills (sport_icon, a trophy for All futures). A
+right rail from 1100px: every other sport's top 3. Under the table "Odds are subject to change.", then a written section
+from the day's prices (who's favored, how the playoff works: futures_pages.ABOUT, how to read the odds, the widest gap
+between books on a top-10 team, the book with the most best prices, the field's total implied chance), Keep going pills,
+FAQ (+ which book, do odds change after I bet). Still to come: Chris's intros (content/futures/{slug}.md) and each
+sport's history (past champions); the WNBA's Houston Comets logo.
 
 ## About page
 

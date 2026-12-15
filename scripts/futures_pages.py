@@ -138,26 +138,48 @@ def rows_of(key):
         if not by:
             continue
         bk = max(by, key=lambda b: by[b])
-        out.append((name, match(sp, idx, name), by[bk], bk, (doc.get('open') or {}).get(name)))
+        out.append((name, match(sp, idx, name), by[bk], bk, (doc.get('open') or {}).get(name), by))
     out.sort(key=lambda r: -implied(r[2]))
     return out, doc
 
 
-def team_cell(sp, name, slug, root):
+# The books' column order (Chris, Dec 15: "show the books, as many as fit on desktop, 2-3 on phones"): the majors
+# first, as on the Odds page, then the rest by name
+BOOK_ORDER = ['draftkings', 'fanduel', 'betmgm', 'williamhill_us', 'espnbet', 'fanatics', 'betrivers', 'hardrockbet']
+BOOK_SHORT = {'betonlineag': 'BetOnline', 'circasports': 'Circa', 'lowvig': 'LowVig', 'espnbet': 'theScore',
+              'williamhill_us': 'Caesars', 'hardrockbet': 'Hard Rock'}
+
+
+def book_cols(doc):
+    books = doc.get('books') or {}
+    return sorted(books, key=lambda b: (BOOK_ORDER.index(b) if b in BOOK_ORDER else 99, (books.get(b) or b).lower()))
+
+
+def book_name(doc, b):
+    return (doc.get('books') or {}).get(b) or b
+
+
+def book_logo(doc, b, root, cls='fu-logo'):
+    """The book's logo (assets/books/, the Odds page's), else its short name."""
+    import sport_build
+    src = sport_build.book_logo(sport_build.ODDSAPI_BOOKS.get(b, b))
+    name = book_name(doc, b)
+    if src:
+        return f'<img class="{cls}" src="{root}{src}" alt="{esc(name)}" title="{esc(name)}" loading="lazy">'
+    return f'<span class="{cls} fu-logo-txt" title="{esc(name)}">{esc(BOOK_SHORT.get(b, name))}</span>'
+
+
+def team_cell(sp, name, slug, root, chance=''):
+    """Logo + the name (pro: nickname; college: school) on a computer, the code on phones; the chance under the code on phones."""
+    ch = f'<em class="fu-ch-m">{chance}</em>' if chance else ''
     if slug:
-        nick = sp.team(slug).get('short') or name   # pro: the nickname; college: the school (the naming rule)
+        nick = sp.team(slug).get('short') or name
+        code = sp.code(slug)
         href = sp.team_href(slug, root) if hasattr(sp, 'team_href') else ''
-        label = f'{sp.badge(slug, 24, root)}<span>{esc(nick)}</span>'
-        return f'<a class="fu-team gm-team" href="{href}">{label}</a>' if href else f'<span class="fu-team">{label}</span>'
-    return f'<span class="fu-team"><span>{esc(name)}</span></span>'
-
-
-def move_txt(now, was):
-    if was is None or was == now:
-        return '<span class="fu-mv">-</span>'
-    d = implied(now) - implied(was)
-    arrow = '&#9650;' if d > 0 else '&#9660;'
-    return f'<span class="fu-mv {"fu-up" if d > 0 else "fu-dn"}">{arrow} from {price_txt(was)}</span>'
+        label = (f'{sp.badge(slug, 24, root)}<span class="fu-nm"><span class="fu-nm-d">{esc(nick)}</span>'
+                 f'<span class="fu-nm-m">{esc(code)}</span>{ch}</span>')
+        return f'<a class="fu-team gm-team" href="{href}" title="{esc(name)}">{label}</a>' if href else f'<span class="fu-team">{label}</span>'
+    return f'<span class="fu-team"><span class="fu-nm"><span class="fu-nm-d">{esc(name)}</span><span class="fu-nm-m">{esc(sports.other_code(sp.key, name))}</span>{ch}</span></span>'
 
 
 def intro(slug):
@@ -200,29 +222,148 @@ def updated_txt(doc):
     return txt
 
 
-def table(key, rows, doc, root, limit=None):
+SHOW_COLLEGE = 50   # college sports: 50 rows, then Show all (Chris, Dec 15); pro sports show every team
+TROPHY = ('<svg class="sport-icon fu-trophy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" '
+          'd="M7 3h10v2h3v3a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 14.9V18h3v3H8v-3h3v-3.1A5 5 0 0 1 8.3 12H8a4 4 0 0 1-4-4V5h3zm0 4H6v1a2 2 0 0 0 1 1.7zm10 0v2.7A2 2 0 0 0 18 8V7z"/></svg>')
+PILL = {'nfl': 'Super Bowl', 'nba': 'NBA Finals', 'nhl': 'Stanley Cup', 'mlb': 'World Series', 'ncaab': 'March Madness',
+        'ncaaf': 'College Football Playoff', 'wnba': 'WNBA Finals', 'ncaabase': 'College World Series'}
+
+
+def table(key, rows, doc, root, limit=None, search=False):
     sp = sport(key)
-    books = doc.get('books') or {}
-    man = doc.get('manual') and not doc.get('open')   # typed-in prices with nothing earlier to compare: no Move column
+    cols = book_cols(doc)
+    cap = None if limit else (SHOW_COLLEGE if key in sports.COLLEGE else None)
     lis = []
-    for i, (name, slug, p, bk, was) in enumerate(rows[:limit] if limit else rows):
-        hide = ' hidden' if not limit and i >= SHOW else ''
-        lis.append(f'<li class="fu-row"{hide}><span class="fu-n">{i + 1}</span>{team_cell(sp, name, slug, root)}'
-                   f'<span class="fu-p"><b>{price_txt(p)}</b><i>{esc(books.get(bk, bk))}</i></span>'
-                   f'<span class="fu-i">{esc(pct(implied(p)))}</span>{"" if man else move_txt(p, was)}</li>')
+    for i, (name, slug, p, bk, _was, by) in enumerate(rows[:limit] if limit else rows):
+        hide = ' hidden' if cap and i >= cap else ''
+        ch = pct(implied(p))
+        cells = ''.join(f'<span class="fu-bk{" fu-best" if by.get(b) == p else ""}" data-k="{n + 1}">{price_txt(by[b]) if b in by else "-"}</span>'
+                        for n, b in enumerate(cols))
+        q = f'{name} {sp.code(slug) if slug else ""}'.lower()
+        lis.append(f'<li class="fu-row" data-q="{esc(q)}"{hide}>{team_cell(sp, name, slug, root, ch)}'
+                   f'<span class="fu-i">{esc(ch)}</span>'
+                   f'<span class="fu-p"><b>{price_txt(p)}</b>{book_logo(doc, bk, root, "fu-plogo")}</span>{cells}</li>')
     more = ''
-    if not limit and len(rows) > SHOW:
-        more = (f'<button type="button" class="seg-btn bb-past-more" onclick="this.previousElementSibling.querySelectorAll(\'.fu-row[hidden]\')'
-                f'.forEach(function(r){{r.hidden=false}});this.remove()">Show all {len(rows)} teams</button>')
-    head = ('<div class="fu-head"><span>#</span><span>Team</span><span>Best odds</span><span>Chance</span>' + ('' if man else '<span>Move</span>') + '</div>')
-    return f'<div class="fu-card{" fu-nomv" if man else ""}">{head}<ol class="fu-list">{"".join(lis)}</ol></div>{more}'
+    if cap and len(rows) > cap:
+        more = ('<button type="button" class="seg-btn bb-past-more fu-more" onclick="var l=this.parentNode.querySelector(\'.fu-list\');'
+                'l.querySelectorAll(\'.fu-row[hidden]\').forEach(function(r){r.hidden=false});l.dataset.all=1;this.remove()">Show all teams</button>')
+    head = ('<div class="fu-head"><span class="fu-th-t">Team</span><span class="fu-i">Chance</span><span class="fu-p">Best odds</span>'
+            + ''.join(f'<span class="fu-bk" data-k="{n + 1}">{book_logo(doc, b, root)}</span>' for n, b in enumerate(cols)) + '</div>')
+    find = ''
+    if search:
+        find = ('<label class="fu-find"><span class="fu-find-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" '
+                'd="M10 4a6 6 0 1 0 3.7 10.7l4.8 4.8 1.4-1.4-4.8-4.8A6 6 0 0 0 10 4m0 2a4 4 0 1 1 0 8 4 4 0 0 1 0-8"/></svg></span>'
+                '<input type="search" class="fu-q" placeholder="Search teams" aria-label="Search teams" autocomplete="off" oninput="'
+                'var c=this.closest(\'.fu-wrap\'),q=this.value.trim().toLowerCase(),l=c.querySelector(\'.fu-list\'),cap=+l.dataset.cap||0,n=0,b=c.querySelector(\'.fu-more\');'
+                'l.querySelectorAll(\'.fu-row\').forEach(function(r,i){var ok=q?r.dataset.q.indexOf(q)>-1:(!cap||l.dataset.all||i<cap);r.hidden=!ok;if(ok)n++});'
+                'if(b)b.hidden=!!q;c.querySelector(\'.fu-none\').hidden=n>0"></label>')
+    capattr = f' data-cap="{cap}"' if cap else ''
+    none = '<p class="fu-none tv-foot" hidden>No team matches that search.</p>' if search else ''
+    return (f'<div class="fu-wrap">{find}<div class="fu-card">{head}<ol class="fu-list"{capattr}>{"".join(lis)}</ol>{none}</div>{more}</div>')
 
 
 def pills(root, cur, keys):
-    out = [f'<a class="bb-pill{" on" if cur is None else ""}" href="{root}{HUB}">All futures</a>']
+    out = [f'<a class="bb-pill fu-pill{" on" if cur is None else ""}" href="{root}{HUB}">{TROPHY}<span>All futures</span></a>']
+    import icons
     for k in keys:
-        out.append(f'<a class="bb-pill{" on" if cur == k else ""}" href="{root}{sports.BY_KEY[k]["slug"]}/futures/">{esc({"ncaab": "March Madness", "ncaaf": "College Football Playoff"}.get(k, WORDS[k][0]))}</a>')
-    return f'<nav class="bb-pills tv-pills" aria-label="Futures">{"".join(out)}</nav>'
+        out.append(f'<a class="bb-pill fu-pill{" on" if cur == k else ""}" href="{root}{sports.BY_KEY[k]["slug"]}/futures/">'
+                   f'{icons.sport_icon(k)}<span>{esc(PILL.get(k, WORDS[k][0]))}</span></a>')
+    return f'<nav class="bb-pills fu-pills" aria-label="Futures">{"".join(out)}</nav>'
+
+
+def rail(root, cur, data, today):
+    """Desktop right rail (Chris, Dec 15): every other sport's top 3."""
+    import icons
+    secs = ''
+    for k, (rows, doc) in data.items():
+        if k == cur:
+            continue
+        sp = sport(k)
+        href = f'{root}{sports.BY_KEY[k]["slug"]}/futures/'
+        lis = ''
+        for name, slug, p, bk, _w, _by in rows[:3]:
+            t = sp.team(slug) if slug else {}
+            nm = t.get('short') or name
+            logo = sp.badge(slug, 20, root) if slug else ''
+            lis += (f'<li><a class="fu-r-team gm-team" href="{href}">{logo}<span>{esc(nm)}</span></a>'
+                    f'<span class="fu-r-p">{price_txt(p)}</span></li>')
+        secs += (f'<section class="fu-r-sec"><h2 class="fu-r-h"><a href="{href}">{icons.sport_icon(k)}<span>{esc(PILL.get(k, WORDS[k][0]))} odds</span></a></h2>'
+                 f'<ol class="fu-r-list">{lis}</ol><a class="fr-more" href="{href}">All {esc(PILL.get(k, WORDS[k][0]))} odds &rarr;</a></section>')
+    return f'<aside class="fu-rail" aria-label="Other futures">{secs}</aside>' if secs else ''
+
+
+# A line about each sport's prize for the page's About (Chris, Dec 15: "better SEO at the bottom")
+ABOUT = {
+    'ncaaf': ('The College Football Playoff decides the national champion. The committee seeds the field, the top seeds get a '
+              'bye, the first round is played on campus, and the quarterfinals and semifinals are New Year\'s Six bowls before the '
+              'national championship game in January. Once the bracket is set, these prices are odds to win three or four '
+              'straight games, not just the next one.'),
+    'nfl': 'The Super Bowl ends the NFL season in February, after a 14-team playoff where only the top seed in each conference gets a bye.',
+    'nba': 'The NBA Finals end a playoff of four best-of-seven rounds, with the play-in tournament setting the last seeds in each conference.',
+    'nhl': 'The Stanley Cup goes to the team that wins four best-of-seven rounds, 16 wins in all, from 16 playoff teams.',
+    'mlb': 'The World Series ends a 12-team MLB playoff; the top two seeds in each league skip the Wild Card round.',
+    'ncaab': 'March Madness is single elimination: one loss and you are out, so even the favorite has to win six straight games to cut down the nets.',
+    'wnba': 'The WNBA Finals end a playoff of best-of series between the league\'s top teams.',
+    'ncaabase': 'The College World Series in Omaha ends a 64-team NCAA tournament of regionals and super regionals.',
+}
+
+
+def seo_block(key, rows, doc, root, Y, md):
+    """Written from the day's prices: the favorites, what the price means, why shopping books matters (the widest gap
+    between books on one team), which book had the best price most often, and the book's margin."""
+    sp = sport(key)
+    prize, _t, h1, verb = WORDS[key]
+    nm = lambda r: short(sp, r[0], r[1])
+    top = rows[:3]
+    favs = ', '.join(f'{nm(r)} ({price_txt(r[2])}, {pct(implied(r[2]))})' for r in top)
+    paras = [f'<h2>{esc(h1.format(Y=Y))}: who&rsquo;s favored</h2>',
+             f'<p>As of {esc(md)}, the favorites to {esc(verb)} are {esc(favs)}. Each price is the best one we found across the books, and the chance next to it is what that price implies.</p>']
+    if ABOUT.get(key):
+        paras.append(f'<p>{esc(ABOUT[key])}</p>')
+    f = rows[0]
+    if f[2] > 0:
+        ex = f'{nm(f)} at {price_txt(f[2])} pays ${f[2]} profit on a $100 bet if they {verb.replace("win ", "win ", 1)}.'
+    else:
+        ex = f'{nm(f)} at {price_txt(f[2])} means you bet ${-f[2]} to win $100.'
+    paras += ['<h2>How to read futures odds</h2>',
+              f'<p>A plus price is what a $100 bet wins: {esc(ex)} A futures bet stays open until the season is decided, and your price is '
+              'locked when you bet, no matter how the line moves after. The implied chance is 100 divided by (the price + 100) for a plus price.</p>']
+    # the widest gap between books on one of the top 10
+    gap = None
+    for r in rows[:10]:
+        by = r[5]
+        if len(by) < 2:
+            continue
+        lo = min(by, key=lambda b: by[b])
+        d = by[r[3]] - by[lo]
+        if r[2] > 0 and by[lo] > 0 and (not gap or d > gap[0]):
+            gap = (d, r, lo)
+    if gap and gap[0] > 0:
+        d, r, lo = gap
+        paras += ['<h2>Why the best price matters</h2>',
+                  f'<p>The books don&rsquo;t agree. {esc(nm(r))} is {price_txt(r[2])} at {esc(book_name(doc, r[3]))} but {price_txt(r[5][lo])} at '
+                  f'{esc(book_name(doc, lo))}: ${d:,} more on the same $100 bet, for the same team. The best price for each team is outlined in green.</p>']
+    cnt = {}
+    for r in rows:
+        for b, v in r[5].items():
+            if v == r[2]:
+                cnt[b] = cnt.get(b, 0) + 1
+    if cnt and len(doc.get('books') or {}) > 1:
+        b = max(cnt, key=cnt.get)
+        tot = sum(implied(r[2]) for r in rows) * 100
+        paras.append(f'<p>Today {esc(book_name(doc, b))} has the best price on more teams than any other book. '
+                     + (f'Added up, the best prices imply a {round(tot)}% chance for the field. Anything over 100% is the books&rsquo; margin, '
+                        'so the true chances are a little lower than the ones shown.</p>' if tot > 100 else '</p>'))
+    slug = sports.BY_KEY[key]['slug']
+    nm_s = sports.BY_KEY[key].get('menu_label') or sports.BY_KEY[key]['label']
+    links = [(f'{root}{slug}/odds/', f'{nm_s} odds'), (f'{root}{slug}/teams/', f'{nm_s} teams'),
+             (f'{root}{slug}/betting-guide/', f'{nm_s} betting guide'),
+             (f'{root}betting-guides/moneyline/', 'Moneyline guide'), (f'{root}tv/{slug}/', 'Games on TV')]
+    if key == 'ncaaf':
+        links.append((f'{root}tv/bowl-games/', 'Bowl games on TV'))
+    links = [(h, t) for h, t in links if os.path.isdir(os.path.join(ROOT, h[len(root):]))]
+    pl = ''.join(f'<a class="gd-pill" href="{h}">{esc(t)}</a>' for h, t in links)
+    return f'<section class="fu-about">{"".join(paras)}{"<h2>Keep going</h2><div class=\"gd-pills\">" + pl + "</div>" if pl else ""}</section>'
 
 
 def faq_block(items):
@@ -258,7 +399,7 @@ def pages(now_utc=None):
         sp = sport(k)
         Y = year(k, today)
         prize, title, h1, verb = WORDS[k]
-        f1 = rows[0]
+        f1 = rows[0][:5]
         fav, fav_p = short(sp, f1[0], f1[1]), price_txt(f1[2])
         second = f' and {short(sp, rows[1][0], rows[1][1])} at {price_txt(rows[1][2])}' if len(rows) > 1 else ''
         nb = len(doc.get('books') or {})
@@ -274,12 +415,19 @@ def pages(now_utc=None):
                (f'How are these {prize} odds set?', f'Each team\'s price is the best one across {nb} sportsbook{"s" if nb != 1 else ""}, ' + ('updated every 6 hours.' if not doc.get('manual') else 'as of ' + updated_txt(doc).split(' as of ')[-1] + '.') + f' The chance is what the price implies, before the book\'s margin comes out, so they add up to more than 100%.'),
                (f'Who has the longest odds to {verb}?', f'{short(sp, longest[0], longest[1])}, at {price_txt(longest[2])}.')]
         slug = sports.BY_KEY[k]['slug']
+        bestb = {}
+        for r in rows:
+            bestb[r[3]] = bestb.get(r[3], 0) + 1
+        bb = max(bestb, key=bestb.get)
+        faq += [(f'Which sportsbook has the best {prize} odds?', f'It changes team by team. As of {md}, {book_name(doc, bb)} had the best price on the most teams; the table shows every book side by side, with the best price for each team outlined in green.'),
+                ('Do futures odds change after I bet?', 'The odds keep moving all season, but your bet is locked at the price you took. That is why getting the best price on the day you bet matters.')]
         body = (lambda root, k=k, rows=rows, doc=doc, h1=h1, Y=Y, faq=faq, slug=slug:
-                f'<div class="bb-hub tv-page fu-page"><h1 class="pv-h1 bb-hub-h1">{esc(h1.format(Y=Y))}</h1>'
-                f'<p class="ix-sub bb-hub-sub">Every team&rsquo;s odds to {esc(WORDS[k][3].replace("win ", "win ", 1))}, the best price across the books. {"" if doc.get("manual") else "Updated "}{esc(updated_txt(doc))}.</p>'
-                f'{intro(slug)}{pills(root, k, keys)}{table(k, rows, doc, root)}'
-                f'<p class="tv-foot">Odds change all season; the price is the best we found when we last checked. Chance is the implied probability of that price. Move is since we first saved the team&rsquo;s price.</p>'
-                f'{faq_block(faq)}</div>')
+                f'<div class="bb-hub tv-page fu-page"><header class="fu-top"><h1 class="pv-h1 bb-hub-h1">{esc(h1.format(Y=Y))}</h1>'
+                f'<p class="ix-sub bb-hub-sub">Every team&rsquo;s odds to {esc(WORDS[k][3])}, every book side by side. {"" if doc.get("manual") else "Updated "}{esc(updated_txt(doc))}.</p>'
+                f'{intro(slug)}{pills(root, k, keys)}</header>'
+                f'<div class="fu-grid"><div class="fu-main">{table(k, rows, doc, root, search=True)}'
+                f'<p class="tv-foot fu-foot">Odds are subject to change. Chance is the implied probability of the best price.</p>'
+                f'{seo_block(k, rows, doc, root, Y, md)}{faq_block(faq)}</div>{rail(root, k, data, today)}</div></div>')
         out.append((f'{slug}/futures/', f'{title.format(Y=Y)} ({md}) | Run To Your Bets', desc, body))
     if keys:
         def hub(root):
@@ -288,11 +436,11 @@ def pages(now_utc=None):
                 rows, doc = data[k]
                 Y = year(k, today)
                 cards += (f'<section class="fu-sec"><div class="bb-h-row"><h2 class="bb-h2">{esc(WORDS[k][2].format(Y=Y))}</h2>'
-                          f'<a class="fr-more" href="{root}{sports.BY_KEY[k]["slug"]}/futures/">All {len(rows)} teams &rarr;</a></div>'
+                          f'<a class="fr-more" href="{root}{sports.BY_KEY[k]["slug"]}/futures/">All teams &rarr;</a></div>'
                           f'{table(k, rows, doc, root, limit=5)}</section>')
-            return (f'<div class="bb-hub tv-page fu-page"><h1 class="pv-h1 bb-hub-h1">Futures Odds</h1>'
-                    f'<p class="ix-sub bb-hub-sub">Odds to win it all in every sport we cover: the Super Bowl, the NBA title, the Stanley Cup, March Madness and the College Football Playoff. The best price across the books, updated every 6 hours.</p>'
-                    f'{intro("futures")}{pills(root, None, keys)}{cards}</div>')
+            return (f'<div class="bb-hub tv-page fu-page"><header class="fu-top"><h1 class="pv-h1 bb-hub-h1">Futures Odds</h1>'
+                    f'<p class="ix-sub bb-hub-sub">Odds to win it all in every sport we cover: the Super Bowl, the NBA title, the Stanley Cup, March Madness and the College Football Playoff. Every book side by side, updated every 6 hours.</p>'
+                    f'{intro("futures")}{pills(root, None, keys)}</header>{cards}<p class="tv-foot fu-foot">Odds are subject to change.</p></div>')
         out.append((HUB, f'Futures Odds {today.year}-{str(today.year + 1)[2:]}: Super Bowl, NBA, Stanley Cup & March Madness ({md}) | Run To Your Bets',
                     'Futures odds for every sport we cover, updated daily: the Super Bowl, NBA title, Stanley Cup, March Madness and College Football Playoff. Best price per team.', hub))
     return out

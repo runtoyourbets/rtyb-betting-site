@@ -4307,28 +4307,80 @@
   .bb-au-pills { margin: 6px 0 4px; }
   .bb-au-pills button { cursor: pointer; background: none; }
   .bb-au-about { margin-top: 28px; }
-  /* Futures odds (scripts/futures_pages.py, Chris Dec 14) */
+  /* Futures odds (scripts/futures_pages.py, Chris Dec 14; Dec 15: every book side by side, a right rail of the other
+     sports' top 3, a search, icon pills). Book columns show 6 on a computer, 4 on a tablet, 2 on phones (data-k). */
+  .fu-page .fu-top { padding-top: 22px; }
+  .fu-page .fu-top .bb-hub-sub { margin-bottom: 14px; }
+  .fu-pills { gap: 8px 8px; margin: 4px 0 20px; }
+  .fu-pill { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; padding: 6px 14px 6px 10px; }
+  .fu-pill .sport-icon { width: 18px; height: 18px; flex: none; }
+  .fu-pill .fu-trophy { color: var(--gold); }
+  .fu-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  @media (min-width: 1100px) { .fu-grid { grid-template-columns: minmax(0, 1fr) 280px; } }
+  .fu-find { display: flex; align-items: center; gap: 8px; max-width: 320px; margin: 0 0 12px; padding: 0 12px; height: 40px; border: 1px solid var(--card-border); border-radius: 999px; background: var(--panel); color: var(--text-muted); }
+  .fu-find svg { width: 18px; height: 18px; display: block; }
+  .fu-q { flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: var(--text); font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); }
   .fu-card { background: var(--panel); border: 1px solid var(--card-border); border-radius: var(--card-radius); padding: 4px 16px; }
-  .fu-head, .fu-row { display: grid; grid-template-columns: 32px minmax(0, 1fr) 120px 70px 130px; gap: 8px; align-items: center; }
-  .fu-head { padding: 10px 0 6px; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--text-muted); }
+  .fu-head, .fu-row { display: flex; align-items: center; gap: 8px; }
+  .fu-head { padding: 12px 0 8px; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--text-muted); }
+  .fu-th-t { flex: 1 1 auto; }
   .fu-list { list-style: none; margin: 0; padding: 0; }
   .fu-row { padding: 9px 0; border-top: 1px solid var(--border-soft); }
   .fu-row[hidden] { display: none; }
-  .fu-n { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
-  .fu-team { display: inline-flex; align-items: center; gap: 8px; min-width: 0; font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); color: var(--text); text-decoration: none; }
-  .fu-team span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .fu-team { flex: 1 1 auto; display: inline-flex; align-items: center; gap: 10px; min-width: 0; font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); color: var(--text); text-decoration: none; }
+  .fu-nm { display: flex; flex-direction: column; min-width: 0; }
+  .fu-nm-d { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .fu-nm-m, .fu-ch-m { display: none; }
+  .fu-ch-m { font-style: normal; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
   a.fu-team:hover { color: var(--accent); }
-  .fu-p { display: flex; flex-direction: column; }
+  .fu-i { flex: none; width: 56px; text-align: right; font-family: var(--ff-body); font-size: var(--fs-num); font-weight: var(--fw-num); color: var(--text); }
+  .fu-p { flex: none; width: 96px; display: flex; align-items: center; justify-content: center; gap: 6px; }
+  .fu-head .fu-p, .fu-head .fu-i { font-weight: var(--fw-label); font-size: var(--fs-label); color: var(--text-muted); }
   .fu-p b { font-family: var(--ff-body); font-size: var(--fs-num); font-weight: var(--fw-num); color: var(--text); }
-  .fu-p i { font-style: normal; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
-  .fu-i { font-family: var(--ff-body); font-size: var(--fs-num); font-weight: var(--fw-num); color: var(--text); }
-  .fu-mv { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); white-space: nowrap; }
-  .fu-sec { margin-top: 10px; }
-  .fu-nomv .fu-head, .fu-nomv .fu-row { grid-template-columns: 32px minmax(0, 1fr) 120px 70px; }
+  .fu-plogo { width: 18px; height: 18px; border-radius: 4px; object-fit: cover; }
+  .fu-plogo.fu-logo-txt { width: auto; height: auto; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); color: var(--text-muted); }
+  .fu-bk { flex: none; width: 62px; min-height: 36px; display: flex; align-items: center; justify-content: center; box-sizing: border-box; border-radius: var(--cell-radius); background: var(--cell); font-family: var(--ff-body); font-size: var(--fs-num); font-weight: var(--fw-num); color: var(--text); }
+  .fu-head .fu-bk { background: none; min-height: 0; }
+  .fu-bk.fu-best { background: var(--best-bg); box-shadow: inset 0 0 0 1px var(--best); }
+  .fu-logo { width: 30px; height: 30px; border-radius: 7px; object-fit: cover; display: block; }
+  .fu-logo.fu-logo-txt { width: auto; height: auto; text-transform: none; letter-spacing: 0; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); color: var(--text-muted); text-align: center; line-height: 1.2; }
+  .fu-bk[data-k="7"], .fu-bk[data-k="8"], .fu-bk[data-k="9"], .fu-bk[data-k="10"], .fu-bk[data-k="11"], .fu-bk[data-k="12"] { display: none; }
+  @media (max-width: 899px) { .fu-bk[data-k="5"], .fu-bk[data-k="6"] { display: none; } }
+  .fu-more { margin-top: 12px; }
+  .fu-foot { margin-top: 14px; }
+  .fu-sec { margin-top: 18px; }
+  /* the rail: each other sport's top 3 */
+  .fu-rail { display: none; }
+  @media (min-width: 1100px) {
+    .fu-rail { display: flex; flex-direction: column; gap: 14px; align-self: start; position: sticky; top: 84px; }
+  }
+  .fu-r-sec { background: var(--panel); border: 1px solid var(--card-border); border-radius: var(--card-radius); padding: 12px 14px; }
+  .fu-r-h { margin: 0 0 6px; font-family: var(--ff-display); font-size: var(--fs-team); font-weight: var(--fw-section); }
+  .fu-r-h a { display: flex; align-items: center; gap: 8px; color: var(--text); text-decoration: none; }
+  .fu-r-h .sport-icon { width: 18px; height: 18px; flex: none; }
+  .fu-r-list { list-style: none; margin: 0 0 8px; padding: 0; }
+  .fu-r-list li { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 0; border-top: 1px solid var(--border-soft); }
+  .fu-r-team { display: inline-flex; align-items: center; gap: 8px; min-width: 0; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-team); color: var(--text); text-decoration: none; }
+  .fu-r-team span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .fu-r-p { font-family: var(--ff-body); font-size: var(--fs-num); font-weight: var(--fw-num); color: var(--text); }
+  /* the written part at the bottom */
+  .fu-about { margin-top: 30px; max-width: 760px; }
+  .fu-about h2 { margin: 26px 0 8px; font-family: var(--ff-display); font-size: var(--fs-section); font-weight: var(--fw-section); color: var(--accent-purple-text); }
+  .fu-about p { margin: 0 0 12px; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); line-height: 1.6; color: var(--text-muted); }
+  .fu-about .gd-pill { padding-left: 14px; }
   @media (max-width: 640px) {
-    .fu-head, .fu-row { grid-template-columns: 24px minmax(0, 1fr) 84px 48px; }
-    .fu-head span:last-child, .fu-mv { display: none; }
-    .fu-nomv .fu-head span:last-child { display: block; }
+    .fu-page .fu-top { padding-top: 12px; }
+    .fu-card { padding: 4px 12px; }
+    .fu-head, .fu-row { gap: 6px; }
+    .fu-row > .fu-i { display: none; }
+    .fu-head > .fu-i { display: none; }
+    .fu-nm-d { display: none; }
+    .fu-nm-m, .fu-ch-m { display: block; }
+    .fu-p { width: 76px; }
+    .fu-bk { width: 56px; }
+    .fu-logo { width: 26px; height: 26px; }
+    .fu-bk[data-k="3"], .fu-bk[data-k="4"] { display: none; }
+    .fu-find { max-width: none; }
   }
   /* Games on TV (scripts/tv_pages.py, Chris Dec 14): one line a game, time - teams - channel | stream */
   .tv-page .tv-pills { margin: 6px 0 4px; }

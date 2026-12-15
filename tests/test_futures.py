@@ -31,7 +31,11 @@ class FuturesTest(unittest.TestCase):
                     self.assertNotIn('RTYB', t + desc)
             body = dict((p[0], p[3]) for p in pages)['nba/futures/']('/')
             self.assertLess(body.index('+270'), body.index('+850'))   # the favorite first
-            self.assertIn('from +900', body)
+            self.assertNotIn('from +900', body)   # no Move column (Chris, Dec 15)
+            self.assertIn('fu-best', body)        # every book side by side, the best outlined
+            self.assertIn('fu-q', body)           # the search
+            self.assertNotIn('fu-n"', body)       # no rank column
+            self.assertIn('Odds are subject to change', body)
             self.assertIn('FAQPage', body)
         finally:
             F.OUT = old
@@ -54,7 +58,7 @@ class FuturesTest(unittest.TestCase):
             self.assertIn('wnba/futures/', pages)   # content/futures/manual/wnba.json
             body = pages['wnba/futures/'][3]('/')
             self.assertIn('odds as of', body)
-            self.assertIn('fu-nomv', body)
+            self.assertIn('fu-bk', body)
         finally:
             F.OUT = old
 
