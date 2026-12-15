@@ -5081,6 +5081,128 @@
    ],
    "tier": "B"
   },
+  "nba|401910107|1h|total|lo": {
+   "against": 0,
+   "agree": 7,
+   "align": "Aligned",
+   "away": "wsh",
+   "close": {
+    "line": 109.5,
+    "price": -108
+   },
+   "clv": 0.0,
+   "clv_line": 0.0,
+   "date": "2026-12-14",
+   "evidence": [
+    "E3",
+    "E4",
+    "E1",
+    "E3",
+    "E4",
+    "E6",
+    "E6"
+   ],
+   "evidence_against": [],
+   "for": 7,
+   "game": "401910107",
+   "home": "bos",
+   "id": "nba|401910107|1h|total|lo",
+   "line": 109.5,
+   "lines": [
+    "WSH 1H total, Last 10 70% (7-3) +3.48u",
+    "WSH 1H total, 4 straight U",
+    "BOS 1H total, leans U 17 of 26"
+   ],
+   "mkt": "total",
+   "net": 7,
+   "other": null,
+   "pick": "1H Under 109.5",
+   "posted": "2026-12-14T07:50Z",
+   "price": -108,
+   "says": [
+    "BOS has gone Under in the 1st half in 17 of 26 this season.",
+    "WSH has gone Under in the 1st half in 7 of its last 10 (70%).",
+    "BOS has gone Under in the 1st half in 7 of its last 10 (70%).",
+    "WSH has gone Under in 4 straight 1st halfs.",
+    "BOS has gone Under in 3 straight 1st halfs.",
+    "BOS has gone Over in the 1st half in just 3 of 10 at home.",
+    "BOS has gone Over in the 1st half in just 2 of 9 with less rest than the opponent."
+   ],
+   "seg": "1h",
+   "sel": "lo",
+   "sport": "nba",
+   "start": "2026-12-15T00:30Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Rider",
+    "Hot",
+    "Tired",
+    "Home Cooking"
+   ],
+   "tier": "A"
+  },
+  "nba|401910107|1q|total|lo": {
+   "against": 0,
+   "agree": 7,
+   "align": "Aligned",
+   "away": "wsh",
+   "close": {
+    "line": 55.5,
+    "price": -115
+   },
+   "clv": 0.0088,
+   "clv_line": 0.0,
+   "date": "2026-12-14",
+   "evidence": [
+    "E1",
+    "E4",
+    "E3",
+    "E4",
+    "E3",
+    "E6",
+    "E6"
+   ],
+   "evidence_against": [],
+   "for": 9,
+   "game": "401910107",
+   "home": "bos",
+   "id": "nba|401910107|1q|total|lo",
+   "line": 55.5,
+   "lines": [
+    "BOS 1Q total, season badge 81% (21-5) +14.31u",
+    "BOS 1Q total, 8 straight U",
+    "WSH 1Q total, Last 10 70% (7-3) +3.42u"
+   ],
+   "mkt": "total",
+   "net": 9,
+   "other": null,
+   "pick": "1Q Under 55.5",
+   "posted": "2026-12-14T07:50Z",
+   "price": -111,
+   "says": [
+    "BOS has gone Under in the 1st quarter in 21 of 26 this season (81%).",
+    "BOS has gone Under in 8 straight 1st quarters.",
+    "WSH has gone Under in the 1st quarter in 7 of its last 10 (70%).",
+    "BOS has gone Under in the 1st quarter in 9 of its last 10 (90%).",
+    "WSH has gone Under in 4 straight 1st quarters.",
+    "BOS has gone Over in the 1st quarter in just 1 of 10 at home.",
+    "BOS has gone Over in the 1st quarter in just 2 of 9 with less rest than the opponent."
+   ],
+   "seg": "1q",
+   "sel": "lo",
+   "sport": "nba",
+   "start": "2026-12-15T00:30Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Rider",
+    "Hot",
+    "Tired",
+    "Home Cooking"
+   ],
+   "tier": "A"
+  },
   "nba|401937079|1h|ats|away": {
    "against": 0,
    "agree": 3,
@@ -30713,6 +30835,166 @@
    "sel": "away",
    "sport": "nhl",
    "start": "2026-12-15T00:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "nhl|2026020533|1p|ml3|tie": {
+   "against": 0,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "EDM",
+   "close": {
+    "line": null,
+    "price": 165
+   },
+   "clv": 0.007,
+   "date": "2026-12-14",
+   "evidence": [
+    "E1",
+    "E3",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "2026020533",
+   "home": "MTL",
+   "id": "nhl|2026020533|1p|ml3|tie",
+   "line": null,
+   "lines": [
+    "MTL 1P ml3, season badge 65% (22-12) +28.20u",
+    "MTL 1P ml3, Last 10 50% (5-5) +3.75u",
+    "MTL 1P ml3, Last 10 50% (5-5) +3.75u"
+   ],
+   "mkt": "ml3",
+   "net": 4,
+   "other": null,
+   "pick": "1P Tie (3-Way)",
+   "posted": "2026-12-14T05:19Z",
+   "price": 170,
+   "says": [
+    "MTL has been tied after the 1st period in 22 of 34 this season (65%).",
+    "MTL has been tied after the 1st period in 5 of its last 10 (50%)."
+   ],
+   "seg": "1p",
+   "sel": "tie",
+   "sport": "nhl",
+   "start": "2026-12-15T00:30:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "nhl|2026020533|game|ats|away": {
+   "against": 0,
+   "agree": 7,
+   "align": "Aligned",
+   "away": "EDM",
+   "close": {
+    "line": 1.5,
+    "price": -245
+   },
+   "clv": 0.0043,
+   "clv_line": 0.0,
+   "date": "2026-12-14",
+   "evidence": [
+    "E4",
+    "E5",
+    "E1",
+    "E1",
+    "E3",
+    "E2",
+    "E7"
+   ],
+   "evidence_against": [],
+   "for": 9,
+   "game": "2026020533",
+   "home": "MTL",
+   "id": "nhl|2026020533|game|ats|away",
+   "line": 1.5,
+   "lines": [
+    "EDM GAME ats, 5 straight W",
+    "League: Back small underdogs 69% (220-99) +9.51u",
+    "EDM GAME ats, leans W 21 of 35"
+   ],
+   "mkt": "ats",
+   "net": 9,
+   "other": null,
+   "pick": "EDM Game Puck Line +1.5",
+   "posted": "2026-12-14T05:19Z",
+   "price": -240,
+   "says": [
+    "EDM has covered 5 straight.",
+    "League trend: backing small underdogs is 220-99 (69%) this season.",
+    "EDM has covered in 21 of 35 this season.",
+    "MTL has failed to cover in 21 of 34 this season.",
+    "Matchup: EDM usually covers and MTL usually doesn't (Mismatch).",
+    "MTL has covered in just 2 of its last 10 (20%).",
+    "Due: league-wide, full-game underdogs have hit 49% over the last 7 days, against 62% on the season."
+   ],
+   "seg": "game",
+   "sel": "away",
+   "sport": "nhl",
+   "start": "2026-12-15T00:30:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Rider",
+    "Hot",
+    "Due"
+   ],
+   "tier": "A"
+  },
+  "nhl|2026020533|game|ml|away": {
+   "against": 0,
+   "agree": 4,
+   "align": "Aligned",
+   "away": "EDM",
+   "close": {
+    "line": null,
+    "price": 102
+   },
+   "clv": -0.0099,
+   "date": "2026-12-14",
+   "evidence": [
+    "E4",
+    "E1",
+    "E3",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "2026020533",
+   "home": "MTL",
+   "id": "nhl|2026020533|game|ml|away",
+   "line": null,
+   "lines": [
+    "EDM GAME ml, 7 straight W",
+    "EDM GAME ml, leans W 24 of 35",
+    "EDM GAME ml, Last 10 70% (7-3) +3.30u"
+   ],
+   "mkt": "ml",
+   "net": 5,
+   "other": null,
+   "pick": "EDM Game ML",
+   "posted": "2026-12-14T07:18Z",
+   "price": -102,
+   "says": [
+    "EDM has won 7 straight games.",
+    "EDM has won in 24 of 35 this season.",
+    "EDM has won in 7 of its last 10 (70%).",
+    "MTL has won in just 2 of its last 10 (20%)."
+   ],
+   "seg": "game",
+   "sel": "away",
+   "sport": "nhl",
+   "start": "2026-12-15T00:30:00Z",
    "status": "pending",
    "tags": [
     "Chalk",
