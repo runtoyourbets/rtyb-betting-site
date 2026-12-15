@@ -541,7 +541,7 @@ in his words; the written part follows VegasInsider's sections in our voice: who
 {event} works (ABOUT), {event} champions (content/futures/history.json: the last 10, the defending champion first, logos and
 links; Chris gave the college lists, the pro 2026 champions checked: Seahawks, Knicks, Hurricanes, Brewers, Valkyries),
 Movers, How to read, Why the best price matters, How futures odds move during the year (SEASON), When to bet futures,
-Fast facts (FACTS), Keep going, FAQ (+ What is a futures bet, Who won last year). Add each new champion to history.json. Still to come: each
+Fast facts (FACTS), Keep going, FAQ (+ What is a futures bet, Who won last year). Add each new champion to history.json. Facts checked Dec 15 (Chris caught NHL's 82): NHL 84 games from 2026-27; the 2026 CFP's auto bids are the Power 4 champions + the top Group of Six team, 7 at-large, the top 4 ranked get byes; WNBA 50 games in 2027. Check every fact in ABOUT / FACTS / SEASON against a current source before it goes up. Still to come: each
 sport's history (past champions); the WNBA's Houston Comets logo.
 
 ## About page

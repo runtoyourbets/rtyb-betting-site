@@ -293,8 +293,8 @@ def rail(root, cur, data, today):
 
 # A line about each sport's prize for the page's About (Chris, Dec 15: "better SEO at the bottom")
 ABOUT = {
-    'ncaaf': ('The College Football Playoff is 12 teams: the five highest-ranked conference champions and the next seven '
-              'highest-ranked teams, with the committee\'s top four seeds getting a bye. The first round is played on campus, '
+    'ncaaf': ('The 2026 College Football Playoff is 12 teams: the Big Ten, SEC, ACC and Big 12 champions, the top Group of Six '
+              'team and seven at-large teams, with the four highest-ranked teams getting a bye. The first round is played on campus, '
               'the quarterfinals and semifinals are New Year\'s Six bowls, and the national championship is Monday, Jan. 25, '
               '2027, at Allegiant Stadium in Las Vegas. Once the bracket is set, a futures price is the odds of winning three '
               'or four straight games, not just the next one.'),
@@ -313,8 +313,8 @@ ABOUT = {
 
 # How each market's prices move through the year (Chris, Dec 15: VegasInsider's sections, in our voice)
 SEASON = {
-    'ncaaf': ('Books open next season\'s prices the week after the title game. They move with the transfer portal and spring '
-              'practice, again with the preseason polls, and most of all from late October, when the committee\'s weekly rankings '
+    'ncaaf': ('Books open next season\'s prices right after the title game. They move with the transfer portal and spring '
+              'practice, again with the preseason polls, and most of all from early November, when the committee\'s weekly rankings '
               'start. Once the 12-team field is set in December, every price is a bracket price.'),
     'nfl': ('Super Bowl prices open the night the last one ends. Free agency in March and the draft in April move them first, then '
             'quarterback injuries and the trade deadline during the season. Seeding and byes in the last weeks decide who has the '
@@ -322,7 +322,7 @@ SEASON = {
     'nba': ('Prices open after the Finals and move most in free agency and trades over the summer. In season, the trade deadline '
             'and injuries to stars matter more than the standings, since 16 of 30 teams make the playoff.'),
     'nhl': ('Prices open after the Cup is handed out and move with free agency on July 1, goaltending news and the trade deadline '
-            'in March. Hockey\'s playoff is the most random of the big four, so longer prices hold more value here.'),
+            'in March.'),
     'mlb': ('Books post World Series prices once free agency is underway in the winter. They move with signings and trades, '
             'spring training injuries and the July trade deadline, then reset in October, when the short series make favorites shakier.'),
     'ncaab': ('Prices open after the national title game and move with the transfer portal and the preseason polls, then with '
@@ -336,10 +336,11 @@ FACTS = {
     'ncaaf': 'FBS teams play in 10 conferences plus a few independents, Notre Dame the best known. The playoff field is 12 teams.',
     'nfl': '32 teams in two conferences, the AFC and NFC, each with four divisions. A 17-game regular season; 14 teams make the playoff.',
     'nba': '30 teams in the East and West. An 82-game season; the top six in each conference are in, and seeds 7 to 10 play in for the last two spots.',
-    'nhl': '32 teams in the East and West. An 82-game season; 16 teams make the playoff, eight from each conference.',
+    'nhl': '32 teams in the East and West. An 84-game season, up from 82 starting in 2026-27; 16 teams make the playoff, eight from each conference.',
     'mlb': '30 teams in the American and National Leagues. A 162-game season; 12 teams make the playoff, six from each league.',
     'ncaab': 'More than 360 Division I teams. The 2027 tournament is the first with 76 teams, up from 68.',
-    'wnba': 'Eight teams make the playoff: best-of-three first round, best-of-five semifinals and a best-of-seven Finals.',
+    'wnba': ('A 50-game season in 2027, up from 44. The top eight teams make the playoff regardless of conference: a best-of-three '
+             'first round, best-of-five semifinals and a best-of-seven Finals.'),
     'ncaabase': '64 teams in 16 regionals, then 8 super regionals, then eight teams in Omaha: double elimination, then a best-of-three final.',
 }
 _HIST = None
