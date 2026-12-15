@@ -5257,12 +5257,13 @@
    "sel": "away",
    "sport": "nba",
    "start": "2026-12-15T01:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Rider"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "nba|401910108|1q|total|lo": {
    "against": 0,
@@ -5309,12 +5310,13 @@
    "sel": "lo",
    "sport": "nba",
    "start": "2026-12-15T01:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.8333
   },
   "nba|401910109|1h|ml|home": {
    "against": 0,
@@ -5362,14 +5364,15 @@
    "sel": "home",
    "sport": "nba",
    "start": "2026-12-15T01:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Rider",
     "Tired",
     "Road Weary"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "nba|401910109|1q|total|lo": {
    "against": 0,
@@ -5414,13 +5417,14 @@
    "sel": "lo",
    "sport": "nba",
    "start": "2026-12-15T01:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Tired",
     "Road Weary"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.9804
   },
   "nba|401910109|game|ml|home": {
    "against": 0,
@@ -5468,14 +5472,15 @@
    "sel": "home",
    "sport": "nba",
    "start": "2026-12-15T01:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider",
     "Tired",
     "Road Weary"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.4
   },
   "nba|401910110|1h|total|lo": {
    "against": 0,
@@ -5520,13 +5525,14 @@
    "sel": "lo",
    "sport": "nba",
    "start": "2026-12-15T01:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Under",
     "Rider",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nba|401910111|1h|ats|home": {
    "against": 0,
@@ -18275,13 +18281,14 @@
    "sel": "away",
    "sport": "ncaab",
    "start": "2026-12-15T02:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Plus",
     "Rider",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "ncaab|401925951|1h|total|hi": {
    "against": 1,
