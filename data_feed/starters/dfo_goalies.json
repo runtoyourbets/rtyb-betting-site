@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-15T21:49Z",
+ "fetched": "2026-12-15T22:09Z",
  "days": {
   "2026-12-15": [
    {
@@ -178,9 +178,9 @@
     "start": "2026-12-16T02:30:00.000Z",
     "ag": {
      "name": "Logan Thompson",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Thompson will start in Dallas on Tuesday.",
+     "src": "Mike Vogel"
     },
     "hg": {
      "name": "Jake Oettinger",

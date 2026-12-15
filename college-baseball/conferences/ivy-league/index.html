@@ -85,7 +85,7 @@
 </script><!--/seo--></head>
 <body data-sport-slug="college-baseball" data-team-code="" data-sport="ncaabase">
 <title>Ivy League Baseball Betting: Odds, Records & Trends | Run To Your Bets</title>
-<link rel="stylesheet" href="../../../assets/site.css?v=46f8be87d7">
+<link rel="stylesheet" href="../../../assets/site.css?v=d1cd2f78db">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Source+Sans+3:wght@400;500;600&display=swap">
@@ -378,8 +378,10 @@
   function isOn(el) { var s = el.getAttribute('data-start'); return el.getAttribute('data-state') !== 'pre' || (s && Date.parse(s) <= now()); }
   function etDay(t) { return new Date(t).toLocaleDateString('en-CA', { timeZone: 'America/New_York' }); }
   function dayLabel(d) { return new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' }); }
+  var SLATE_PHONE = 2;
   function slate(sec) {
     var tab = sec.getAttribute('data-tab'), n = +sec.getAttribute('data-shown') || 3, today = etDay(now());
+    if (window.matchMedia && matchMedia('(max-width: 640px)').matches) n = Math.min(n, SLATE_PHONE);   // phones: 2 games (Chris, Dec 15)
     var cards = [].slice.call(sec.querySelectorAll('.sl-card'));
     var mine = cards.filter(function(c) { return (tab === 'all' || c.getAttribute('data-sport') === tab) && !isOn(c); });
     var day = mine.some(function(c) { return c.getAttribute('data-day') === today; }) ? today : (mine[0] && mine[0].getAttribute('data-day'));

@@ -85,7 +85,7 @@
 </script><!--/seo--></head>
 <body data-sport-slug="college-baseball" data-team-code="" data-sport="ncaabase">
 <title>College Baseball Betting Odds, Trends, Streaks &amp; Picks 2026 Season | Run To Your Bets</title>
-<link rel="stylesheet" href="../assets/site.css?v=46f8be87d7">
+<link rel="stylesheet" href="../assets/site.css?v=d1cd2f78db">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Source+Sans+3:wght@400;500;600&display=swap">
@@ -291,8 +291,10 @@
   function isOn(el) { var s = el.getAttribute('data-start'); return el.getAttribute('data-state') !== 'pre' || (s && Date.parse(s) <= now()); }
   function etDay(t) { return new Date(t).toLocaleDateString('en-CA', { timeZone: 'America/New_York' }); }
   function dayLabel(d) { return new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' }); }
+  var SLATE_PHONE = 2;
   function slate(sec) {
     var tab = sec.getAttribute('data-tab'), n = +sec.getAttribute('data-shown') || 3, today = etDay(now());
+    if (window.matchMedia && matchMedia('(max-width: 640px)').matches) n = Math.min(n, SLATE_PHONE);   // phones: 2 games (Chris, Dec 15)
     var cards = [].slice.call(sec.querySelectorAll('.sl-card'));
     var mine = cards.filter(function(c) { return (tab === 'all' || c.getAttribute('data-sport') === tab) && !isOn(c); });
     var day = mine.some(function(c) { return c.getAttribute('data-day') === today; }) ? today : (mine[0] && mine[0].getAttribute('data-day'));
@@ -567,7 +569,7 @@ setInterval(window.rtybBnLive, 60000);
 
   
   
-<p class="seo-upd">Updated 5:02 PM ET</p>
+<p class="seo-upd">Updated 5:22 PM ET</p>
   <details class="how-to-read seo-about"><summary><h2>Run To Your Bets College Baseball Betting</h2><i class="htr-caret" aria-hidden="true">&#9662;</i></summary><div class="gd-page"><div class="dp-body"><p>Run To Your Bets covers college baseball for seven conferences: the SEC, ACC, Big 12 and Big Ten, plus the Sun Belt, American and Big West. Sportsbooks post full-game lines on college games (moneyline, run line and total), so that&#x27;s what Run To Your Bets tracks: the best price on the Odds page, and every team&#x27;s moneyline, run line and Over record, graded at the closing line.</p>
 <p>As of Tuesday, Dec 15, college baseball totals have gone Over 47% (<span class="nw">1,178-1,337</span>) in the 2026 season, run line favorites have covered 46% (<span class="nw">1,180-1,359</span>), and home teams have won 60% (<span class="nw">3,198-2,145</span>).</p>
 <h3>What&#x27;s on this page</h3>

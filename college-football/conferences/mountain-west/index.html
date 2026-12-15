@@ -85,7 +85,7 @@
 </script><!--/seo--></head>
 <body data-sport-slug="college-football" data-team-code="" data-sport="ncaaf">
 <title>Mountain West Football Betting: Odds, Records & Trends | Run To Your Bets</title>
-<link rel="stylesheet" href="../../../assets/site.css?v=46f8be87d7">
+<link rel="stylesheet" href="../../../assets/site.css?v=d1cd2f78db">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Source+Sans+3:wght@400;500;600&display=swap">
@@ -344,7 +344,7 @@
 <p>No Mountain West team made the 2026 playoff.</p>
 <p>Where the schools are: Nevada (2), California, Colorado, Hawaii, Illinois, New Mexico, North Dakota, Texas, Wyoming.</p>
 <h3>Mountain West by the numbers, 2026</h3>
-<ul><li><strong>Best 1st Quarter spread team:</strong> <a href="../../../college-football/teams/new-mexico-lobos/">New Mexico</a>, 69% (<span class="nw">9-4-0</span>)</li><li><strong>Best 1st Quarter Over team:</strong> <a href="../../../college-football/teams/northern-illinois-huskies/">Northern Illinois</a>, Overs 67% of the time (<span class="nw">8-4</span>)</li><li><strong>Wins the 1st Quarter most:</strong> <a href="../../../college-football/teams/new-mexico-lobos/">New Mexico</a>, 73% (<span class="nw">8-3</span>)</li><li><strong>Against other conferences:</strong> 41% against the 1st Quarter spread (<span class="nw">16-23-0</span>), No. 10 of the 10 conferences here; Overs 46% (<span class="nw">18-21</span>)</li><li><strong>Last title game:</strong> <a href="../../../college-football/teams/new-mexico-lobos/">New Mexico</a> beat <a href="../../../college-football/teams/north-dakota-state-bison/">North Dakota State</a> <span class="nw">30-27</span> (Dec 4, 2026)</li><li><strong>Biggest win:</strong> <a href="../../../college-football/teams/new-mexico-lobos/">New Mexico</a> <span class="nw">61-7</span> over UTEP (Oct 3)</li></ul>
+<ul><li><strong>Best 1st Quarter spread team:</strong> <a href="../../../college-football/teams/new-mexico-lobos/">New Mexico</a>, 69% (<span class="nw">9-4-0</span>)</li><li><strong>Best 1st Quarter Over team:</strong> <a href="../../../college-football/teams/northern-illinois-huskies/">Northern Illinois</a>, Overs 67% of the time (<span class="nw">8-4</span>)</li><li><strong>Wins the 1st Quarter most:</strong> <a href="../../../college-football/teams/north-dakota-state-bison/">North Dakota State</a>, 73% (<span class="nw">8-3</span>)</li><li><strong>Against other conferences:</strong> 41% against the 1st Quarter spread (<span class="nw">16-23-0</span>), No. 10 of the 10 conferences here; Overs 46% (<span class="nw">18-21</span>)</li><li><strong>Last title game:</strong> <a href="../../../college-football/teams/new-mexico-lobos/">New Mexico</a> beat <a href="../../../college-football/teams/north-dakota-state-bison/">North Dakota State</a> <span class="nw">30-27</span> (Dec 4, 2026)</li><li><strong>Biggest win:</strong> <a href="../../../college-football/teams/new-mexico-lobos/">New Mexico</a> <span class="nw">61-7</span> over UTEP (Oct 3)</li></ul>
 <h3>How to read this page</h3>
 <p>Standings is the Teams index for all 10 Mountain West teams: pick a segment, a market and Home or Away, and switch between conference games, all games and non-conference games. Under it: the next Mountain West matchups, the best prices, current streaks and trends, each with a link to the full page for Mountain West teams. Records are graded at the closing line; pushes count in the record, not the %.</p>
 <h2 class="gd-sh">More Football conferences</h2>
@@ -366,8 +366,10 @@
   function isOn(el) { var s = el.getAttribute('data-start'); return el.getAttribute('data-state') !== 'pre' || (s && Date.parse(s) <= now()); }
   function etDay(t) { return new Date(t).toLocaleDateString('en-CA', { timeZone: 'America/New_York' }); }
   function dayLabel(d) { return new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' }); }
+  var SLATE_PHONE = 2;
   function slate(sec) {
     var tab = sec.getAttribute('data-tab'), n = +sec.getAttribute('data-shown') || 3, today = etDay(now());
+    if (window.matchMedia && matchMedia('(max-width: 640px)').matches) n = Math.min(n, SLATE_PHONE);   // phones: 2 games (Chris, Dec 15)
     var cards = [].slice.call(sec.querySelectorAll('.sl-card'));
     var mine = cards.filter(function(c) { return (tab === 'all' || c.getAttribute('data-sport') === tab) && !isOn(c); });
     var day = mine.some(function(c) { return c.getAttribute('data-day') === today; }) ? today : (mine[0] && mine[0].getAttribute('data-day'));
