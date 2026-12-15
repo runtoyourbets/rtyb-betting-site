@@ -46,7 +46,7 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   Matchups cards); no line at all: "-" in every cell (Chris, Dec 7). A
   slate where no game has a first-segment line opens on the Game pill; a
   mixed slate outlines the Game pill in gold.
-- The Slate (Chris, Dec 9; front.complete_markets): a game shows only when every cell of its odds
+- The Slate (Chris, Dec 9; front.complete_markets; phones show 2 games, Chris Dec 15: SLATE_PHONE): a game shows only when every cell of its odds
   row is filled: the first segment's row, else the full game's (GAME); neither complete, the game stays
   off, and the pills, counts and "7 Games" count only complete games. A sport with none doesn't show on
   Home; 1 or 2 complete games show 1 or 2 cards.
@@ -360,17 +360,19 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   ("Last 3 days"), the sport icon and the angle's name, the record, units (.tm-u: guests don't see them), the %, and
   "View Picks for Today" (never "tonight"; no full-record link). One card on each sport's Picks page; the Picks index up
   to 3, one a sport, the shortest window first. Not on Home, hubs, Trends or Streaks unless Chris asks.
-- What Kind of Bettor Are You? (Chris, Dec 15; scripts/bettor_types.py, tests/test_bettor_types.py, template.html .bt-*;
-  canvas "What Kind of Bettor Are You?"): the bottom of every Picks page (the index: every sport; a sport's: its own). Seven
-  personas, every graded pick in each one its evidence points to (records overlap): Momentum (Rider, Hot), Contrarian (Due),
-  Situational (Spot, Home Cooking, Road Weary, Tired, Fresh), Matchup (E2), Analytical (E8 Projection, E9 Starter), Market
-  (Line Check Agree: the pick's market moved its way from the odds file's open to its last best; a pick's own `lc` wins),
-  Season (the Season badge line, not the lean). Pills: Yesterday (the latest game day; football the latest week) · Last 7
-  Days (football Last 4 Weeks) · Season. Percentages only (Chris, Dec 15: no records, no units, no red;
-  60%+ green). The top persona by win rate (3+ decided picks, never a 1-0) is the Top Bettor of the Day / Week / Season,
-  one full-width card (icon, name, short line, the %, who carried it: the biggest wins, the badges, "Today's {name}
-  plays (N)"); the rest under it, smaller, by win rate. "How this works" (teal,
-  closed): Chris's story, each persona's intro, the closing line. Next: Picks Cards from the personas.
+- Bet by persona (Chris, Dec 15; scripts/bettor_types.py, picks_pages.sport_body / personas / stacked, tests/test_bettor_types.py,
+  template.html .bt-* / .pk-per / .pk-stk; canvas "Bet by persona"): seven personas, every pick in each one its evidence points to
+  (overlap allowed): Momentum (Rider, Hot), Contrarian (Due), Situational (Spot, Home Cooking, Road Weary, Tired, Fresh), Matchup
+  (E2), Analytical (E8 Projection, E9 Starter), Market (Line Check Agree: the pick's market moved its way from the odds file's
+  open to its latest best; a pick's own `lc` wins), Season (the Season badge line, not the lean). Stacked = 3+ personas AND the
+  move (Market); a purple-to-gold edge and band, first in every list. A sport's Picks page: "Bet by persona" pills (Stacked · All ·
+  the seven; no numbers; a persona with no play today grayed) replace the old badge pills, opening on All; each card carries its
+  persona tags; data-per on every card. The bottom, "What Kind of Bettor Are You?": Yesterday · Last 7 Days (default) · Season,
+  the % scale, a tile per persona (Stacked first) with its win rate and "Today's plays" (rtybPersona(k): filters the list up top;
+  the Picks index shows only those cards with a Show all bar), then Read more (the story, every intro). Percentages only (no
+  records, units or counts): 58%+ green, 50-57% yellow (--push-text), 40-49% plain, under 40% red. Top Bettor of the Day (week
+  for football): a Picks Card beside Hot right now (the best win rate on the latest game day, 3+ decided, 50%+). Open: whether
+  Momentum and Contrarian may share a play (they can: Due is league-wide, Rider / Hot the team's).
 - Picks: one pick per game per side (Chris, Dec 14; config picks_rules.json one_per_side, picks_v2.side_key / cap): the
   strongest pick on each team across every segment and market, and each total side once (Merrimack had 1H spread,
   game spread and game ML, all lost). On the graded log (557 picks) it keeps 465: 51.2%, -27.0u vs 51.6%, -29.8u.
@@ -639,7 +641,7 @@ Preview is retired (site_settings PREVIEW_LIVE false): every /preview/ and /{spo
   Trends & Streaks as list rows (best_bets.ts_items: the best trend, the best streak, in turn; 6 rows; config access.json bb.trends:
   guest 1, free 2, the rest Premium stand-ins [data-pv], access_client pageType 'bestbets'); the rail: the game, the 3 latest Best
   Bets (any sport), The Running Tab (no record card). Best Bets pages: title, a short line, then Picks | Best Bets, sport pills, today's
-  cards, every past article ever published (6, then More), then the record (record_block: record, units, win rate, by market) above
+  cards, every past article ever published (6, then More), then the record (record_block: record, units, win rate, by market; no graded-line note, Chris Dec 15) above
   the Updated line and the About.
 - Dec 14, night (Chris's QA): "by CD" in italics (no gold underline); The Best Bet: a 44px logo, the bet at section size, a
   "Best odds →" pill to the sport's Odds page; Odds right now cells bordered; no "How we build Best Bets" line; Trends & Streaks

@@ -4465,7 +4465,40 @@ __THEME_HEAD__
   .bt-nums { display: flex; align-items: baseline; gap: 14px; padding: 0 24px; border-left: 1px solid var(--card-border); border-right: 1px solid var(--card-border); font-family: var(--ff-body); font-size: var(--fs-title); font-weight: var(--fw-num); color: var(--text); }
   .bt-big { font-size: var(--fs-title); font-weight: var(--fw-num); color: var(--text); }
   .bt-sp { color: var(--text); }
-  .bt-big.bt-hot, .bt-sp.bt-hot { color: var(--good); }
+  /* % colors (Chris, Dec 15): 58%+ green, 50-57% yellow, 40-49% plain, under 40% red */
+  .bt-t-good { color: var(--good) !important; }
+  .bt-t-mid { color: var(--push-text) !important; }
+  .bt-t-low { color: var(--bad) !important; }
+  .bt-big { font-family: var(--ff-body); }
+  .bt-sp { font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-num); }
+  .bt .bt-rest { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  @media (max-width: 1000px) { .bt .bt-rest { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .bt .bt-rest { grid-template-columns: 1fr; } }
+  .bt-scale { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-num); color: var(--text); }
+  .bt-card-stk, .pk-stacked { border: 1px solid transparent !important; background: linear-gradient(var(--panel), var(--panel)) padding-box, linear-gradient(135deg, var(--accent-purple-text), var(--gold)) border-box !important; }
+  .bt-card-stk .bt-ic, .pk-sic { color: var(--accent-purple-text); }
+  /* Bet by persona (Chris, Dec 15): the Picks page's pill row, the card tags, Stacked */
+  .pk-plab { margin: 4px 0 0; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--text); }
+  .pk-what { margin-left: 8px; text-transform: none; letter-spacing: 0; font-weight: var(--fw-body); color: var(--accent-purple-text); }
+  .pk-pic { display: inline-flex; width: 14px; height: 14px; margin-right: 5px; vertical-align: -2px; color: var(--chip-gold-text); }
+  .pk-pic svg { width: 14px; height: 14px; }
+  [data-pkf="theme"] .seg-btn { flex-wrap: nowrap; }
+  [data-pkf="theme"] .seg-btn[data-stk] { border: 1px solid var(--accent-purple-text); background: linear-gradient(90deg, var(--title-bg), var(--chip-gold-bg)); color: var(--text); }
+  [data-pkf="theme"] .seg-btn[data-stk] .pk-pic { color: var(--accent-purple-text); }
+  [data-pkf="theme"] .seg-btn.pk-off { opacity: 0.4; cursor: default; }
+  .pk-per { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+  .pk-pt { display: inline-flex; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--chip-gold-line); background: var(--chip-gold-bg); color: var(--chip-gold-text); font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); }
+  .pk-stk { display: flex; align-items: center; gap: 8px; margin: calc(-1 * var(--card-pad-y)) calc(-1 * var(--card-pad-x)) 8px; padding: 6px var(--card-pad-x); border-radius: calc(var(--card-radius) - 1px) calc(var(--card-radius) - 1px) 0 0; background: linear-gradient(90deg, var(--title-bg), var(--chip-gold-bg)); }
+  .pk-stk-t { font-family: var(--ff-display); font-size: var(--fs-team); font-weight: var(--fw-section); text-transform: uppercase; letter-spacing: 0.5px; color: var(--text); }
+  .pk-stk-s { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
+  .pk-showall { margin-left: 8px; font-weight: var(--fw-team); color: var(--accent-purple-text); }
+  .pk-perbar { display: flex; align-items: center; gap: 10px; margin: 8px 0; padding: 10px 14px; border: 1px solid var(--accent-purple-text); border-radius: var(--card-radius); background: var(--title-bg); font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-team); color: var(--text); }
+  .pk-perbar[hidden], .pk-hid { display: none !important; }
+  .hh-row:not(.hh-row-ix) { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)) !important; }
+  .hh-tb { border-color: var(--chip-gold-line); }
+  .hh-chip-tb { border-color: var(--chip-gold-line); background: var(--chip-gold-bg); color: var(--chip-gold-text); }
+  .hh-chip-tb svg { width: 13px; height: 13px; }
+  .hh-tb .bt-big { font-size: var(--fs-title); font-weight: var(--fw-num); }
   .bt-pct { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
   .bt-why { display: flex; flex-direction: column; gap: 8px; min-width: 0; flex: 1 1 220px; }
   .bt-chips { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }

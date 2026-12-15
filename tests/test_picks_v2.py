@@ -204,8 +204,11 @@ class StoryTest(unittest.TestCase):
         xs = picks_pages.reasons_of(p)
         self.assertEqual(len(xs), 2)   # a spot is not the same record as the season
         self.assertTrue(picks_pages.of_kind(xs[1], 'Fresh'))
-        self.assertTrue(picks_pages.stacked(p))
-        self.assertFalse(picks_pages.stacked(dict(p, tags=['Over', 'Due', 'Fresh'])))   # Stacked is 4+ (Chris, Dec 1)
+        # Stacked (Chris, Dec 15): 3+ personas and the move (Line Check: Agree)
+        base = {'mkt': 'total', 'sel': 'hi', 'lines': ['TB 1P Over, season badge 73%'], 'evidence': ['E2']}
+        self.assertTrue(picks_pages.stacked(dict(p, id='s1', lc=True, **base)))
+        self.assertFalse(picks_pages.stacked(dict(p, id='s2', lc=False, **base)))   # no move
+        self.assertFalse(picks_pages.stacked(dict(p, id='s3', lc=True, tags=[], mkt='total', sel='hi', lines=[], evidence=[])))
 
 
 class PlainTextTest(unittest.TestCase):

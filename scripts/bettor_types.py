@@ -39,6 +39,7 @@ ICON = {   # 24x24 stroke paths
     'market': 'M3 12h4l3-7 4 14 3-7h4',
     'season': 'M4 5h16v15H4zM4 9h16M8 3v4M16 3v4',
 }
+STACK = 'M4 7l8-4 8 4-8 4zM4 12l8 4 8-4M4 17l8 4 8-4'
 TROPHY = 'M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4'
 
 PERSONAS = [
@@ -75,6 +76,8 @@ BY = {k: (k, n, s, b, t) for k, n, s, b, t in PERSONAS}
 STORY = ("Every bettor has a persona. Most of us have a few. Some nights you ride the hot team, some nights you fade it, "
          "and plenty of nights you just like the spot. Nobody bets one way forever, and you don't have to. Whatever works "
          "for you, works for you.")
+STACKED = ("A Stacked play fits three or more personas, and the line is moving its way (Line Check: Agree). "
+           "The heaviest plays on the board, and the first ones on the Picks page.")
 CLOSE = ("You'll probably see yourself in two or three of these. That's the point. Check who's cashing lately, see which "
          "persona fits the night, and play it your way. A pick can fit more than one persona, so the records overlap.")
 
@@ -206,7 +209,11 @@ def pct(t):
     return f"{round(100 * t['w'] / n)}%" if n else '-'
 
 
-GREEN = 60
+
+
+def tone(v):
+    """The % colors (Chris, Dec 15): 58%+ green, 50-57% yellow, 40-49% plain, under 40% red."""
+    return 'bt-t-good' if v >= 58 else 'bt-t-mid' if v >= 50 else 'bt-t-low' if v < 40 else ''
 
 
 def pct_html(t, cls='bt-pct'):
@@ -214,7 +221,12 @@ def pct_html(t, cls='bt-pct'):
     if not n:
         return f'<span class="{cls}">-</span>'
     v = round(100 * t['w'] / n)
-    return f'<span class="{cls}{" bt-hot" if v >= GREEN else ""}">{v}%</span>'
+    return f'<span class="{cls} {tone(v)}">{v}%</span>'
+
+
+def stack_icon(cls='pk-pic pk-sic'):
+    return (f'<span class="{cls}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
+            f'stroke-linecap="round" stroke-linejoin="round"><path d="{STACK}"/></svg></span>')
 
 
 def icon(k, cls='bt-ic'):
@@ -240,54 +252,89 @@ def today_count(k, leans):
     return sum(1 for p in leans if k in p['_bt'])
 
 
-def section(log, keys, leans, root, picks_href, weekly=False, now_utc=None):
-    """The whole block, or '' (no graded picks yet)."""
+def _prep(log, keys, now_utc, weekly):
     picks = graded(log, set(keys))
-    if not picks:
-        return ''
     for p in picks:
         p['_bt'] = personas_of(p)
-    for p in leans:
-        p['_bt'] = personas_of(p)
-    mixed = len({p['sport'] for p in picks}) > 1
     import hot_hand
-    wins = windows(picks, weekly, hot_hand.today_et(now_utc))
-    pills = ''.join(f'<button type="button" class="seg-btn" data-v="{w[0]}" aria-pressed="{"true" if i == 0 else "false"}">{esc(w[1])}</button>'
+    return picks, windows(picks, weekly, hot_hand.today_et(now_utc))
+
+
+def _done(picks):
+    for p in picks:
+        p.pop('_bt', None)
+
+
+def is_stacked(bt):
+    return len(bt) >= 3 and 'market' in bt
+
+
+def section(log, keys, leans, root, picks_href, weekly=False, now_utc=None):
+    """The bottom of every Picks page (Chris, Dec 15, evening): the definitions with their percentages.
+    Stacked first, then the seven personas, each a tile (icon, name, %, short line, Today's plays: filters the
+    picks up top), the window pills, the color scale; the story and the full intros in Read more (closed)."""
+    picks, wins = _prep(log, keys, now_utc, weekly)
+    if not picks:
+        return ''
+    pills = ''.join(f'<button type="button" class="seg-btn" data-v="{w[0]}" aria-pressed="{"true" if i == 1 else "false"}">{esc(w[1])}</button>'
                     for i, w in enumerate(wins))
+
+    def go(k, txt):
+        return (f'<a class="bt-slink" href="{picks_href}" onclick="if(window.rtybPersona){{rtybPersona(\'{k}\');return false}}">{txt}</a>')
     panels = ''
     for i, (wk, _pill, word, label, xs) in enumerate(wins):
-        rows = board(xs)
-        top_k, top_t, top_xs = rows[0]
-        k, name, short, badges, _ = BY[top_k]
-        n_today = today_count(k, leans)
-        chips = carried(top_xs, mixed)
-        hero = (f'<div class="bt-top">{icon(k, "bt-ic bt-ic-big")}'
-                f'<div class="bt-who"><div class="bt-tag"><span class="bt-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="{TROPHY}"/></svg>Top Bettor of the {esc(word)}</span>'
-                f'<span class="bt-when">{esc(label)}</span></div>'
-                f'<h3 class="bt-name">The {esc(name)} Bettor</h3><p class="bt-short">{esc(short)}</p></div>'
-                f'<div class="bt-nums">{pct_html(top_t, "bt-big")}<span class="bt-pct">win rate</span></div>'
-                f'<div class="bt-why">{"<div class=bt-chips><span class=bt-lab>Who carried it</span>" + chips + "</div>" if chips else ""}'
-                f'<span class="bt-badges">{esc(badges)}</span></div>'
-                f'<a class="bt-go" href="{picks_href}">Today\'s {esc(name)} plays ({n_today})</a></div>')
-        rest = ''
-        for rk, t, _xs in rows[1:]:
-            _, rn, rs, _rb, _ = BY[rk]
-            nums = (f'<div class="bt-snums">{pct_html(t, "bt-sp")}</div>'
-                    if t['w'] + t['l'] else
-                    f'<div class="bt-snums"><span class="bt-pct">{"Starts counting" if rk == "market" and wk == "season" else "No plays"}</span></div>')
-            rest += (f'<div class="bt-card">{icon(rk)}<div class="bt-sbody"><span class="bt-sname">{esc(rn)}</span>'
-                     f'<span class="bt-sshort">{esc(rs)}</span>{nums}'
-                     f'<a class="bt-slink" href="{picks_href}">Today\'s plays ({today_count(rk, leans)}) →</a></div></div>')
-        panels += (f'<div class="bt-panel" data-bt-w="{wk}"{"" if i == 0 else " hidden"}>{hero}'
-                   f'<p class="bt-lab bt-restlab">The rest of the field · {esc(label)}</p><div class="bt-rest">{rest}</div></div>')
-    intros = ''.join(f'<div class="bt-intro">{icon(k)}<div><h4>{esc(n)}</h4><p>{esc(t)}</p></div></div>' for k, n, s, b, t in PERSONAS)
-    how = (f'<details class="bt-how"><summary><span class="bt-101">RTYB 101</span>How this works</summary>'
+        rb = {k: t for k, t, _ in board(xs)}
+        stk = tally([p for p in xs if is_stacked(p['_bt'])])
+        tiles = (f'<div class="bt-card bt-card-stk"><span class="bt-ic">{stack_icon("")}</span><div class="bt-sbody">'
+                 f'<span class="bt-sname">Stacked</span>{pct_html(stk, "bt-sp")}'
+                 f'<span class="bt-sshort">Three or more personas, and the move.</span>{go("stacked", "Today\'s Stacked plays →")}</div></div>')
+        for k, n, short, badges, _ in PERSONAS:
+            tiles += (f'<div class="bt-card">{icon(k)}<div class="bt-sbody"><span class="bt-sname">{esc(n)}</span>{pct_html(rb[k], "bt-sp")}'
+                      f'<span class="bt-sshort">{esc(short)}</span>{go(k, "Today\'s plays →")}</div></div>')
+        panels += f'<div class="bt-panel" data-bt-w="{wk}"{"" if i == 1 else " hidden"}><div class="bt-rest">{tiles}</div></div>'
+    scale = (f'<p class="bt-scale"><span class="bt-lab">How to read the %</span><span class="bt-t-good">58%+</span>'
+             f'<span class="bt-t-mid">50-57%</span><span>40-49%</span><span class="bt-t-low">under 40%</span>'
+             f'<span class="bt-lab">win rate · no units, no records</span></p>')
+    intros = (f'<div class="bt-intro bt-intro-stk"><span class="bt-ic">{stack_icon("")}</span><div><h4>Stacked</h4><p>{esc(STACKED)}</p></div></div>'
+              + ''.join(f'<div class="bt-intro">{icon(k)}<div><h4>{esc(n)}</h4><p>{esc(t)}</p></div></div>' for k, n, s, b, t in PERSONAS))
+    how = (f'<details class="bt-how"><summary><span class="bt-101">RTYB 101</span>Read more</summary>'
            f'<p class="bt-story">{esc(STORY)}</p><div class="bt-intros">{intros}</div><p class="bt-story">{esc(CLOSE)}</p></details>')
-    for p in picks + list(leans):
-        p.pop('_bt', None)
+    _done(picks)
     return (f'<section class="bt" id="bettor-types"><h2 class="bt-h">What Kind of Bettor Are You?</h2>'
-            f'<p class="bt-sub">Every bettor has a persona. Here\'s who\'s cashing lately.</p>'
-            f'<div class="seg-toggle bt-pills" role="group" aria-label="Window">{pills}</div>{panels}{how}</section>{JS}')
+            f'<p class="bt-sub">Every bettor has a persona, and most of us have a few. Here\'s how each one has done.</p>'
+            f'<div class="seg-toggle bt-pills" role="group" aria-label="Window">{pills}</div>{scale}{panels}{how}</section>{JS}')
+
+
+def top_card(log, keys, weekly=False, now_utc=None):
+    """Top Bettor of the Day (week, football), a Picks Card beside Hot right now (Chris, Dec 15): the persona with
+    the best win rate on the latest game day (3+ decided picks, 50%+), the %, its short line, and a button that
+    filters today's picks to it. '' when none qualifies."""
+    picks, wins = _prep(log, keys, now_utc, weekly)
+    if not wins:
+        _done(picks)
+        return ''
+    wk, _pill, word, label, xs = wins[0]
+    k, t, _ = board(xs)[0]
+    _done(picks)
+    n = t['w'] + t['l']
+    if n < MIN_TOP or 100 * t['w'] / n < 50:
+        return ''
+    _, name, short, _b, _ = BY[k]
+    return (f'<section class="hh hh-tb"><div class="hh-top"><span class="hh-chip hh-chip-tb"><svg viewBox="0 0 24 24" fill="none" '
+            f'stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="{TROPHY}"/></svg>Top Bettor of the {esc(word)}</span>'
+            f'<span class="hh-when">{esc(label)}</span></div>'
+            f'<div class="hh-title">{icon(k, "bt-ic")}<span>The {esc(name)} Bettor</span></div>'
+            f'<div class="hh-nums">{pct_html(t, "bt-big")}<span class="hh-pct">{esc(short)}</span></div>'
+            f'<a class="hh-go" href="#pk" onclick="if(window.rtybPersona){{rtybPersona(\'{k}\');return false}}">Today\'s {esc(name)} plays</a></section>')
+
+
+def with_hot(hot_row, tb):
+    """Put the Top Bettor card in Hot right now's row (or a row of its own)."""
+    if not tb:
+        return hot_row
+    if hot_row.endswith('</div>'):
+        return hot_row[:-6] + tb + '</div>'
+    return f'<div class="hh-row">{tb}</div>'
 
 
 JS = ('<script>(function(){document.querySelectorAll(".bt").forEach(function(s){if(s.dataset.on)return;s.dataset.on=1;'

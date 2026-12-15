@@ -38,7 +38,7 @@ import sports
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ET = ZoneInfo('America/New_York')
-SLATE_SHOWN = 3        # games per Slate tab
+SLATE_SHOWN = 3        # games per Slate tab (phones: 2, the script's SLATE_PHONE; Chris, Dec 15)
 SLATE_BUFFER = 12      # per sport, so games can drop off between builds
 TRENDS_SHOWN = 3       # trend cards before "Show more"
 TRENDS_MORE = 6        # ... and after it
@@ -2308,8 +2308,10 @@ FRONT_JS = '''
   function isOn(el) { var s = el.getAttribute('data-start'); return el.getAttribute('data-state') !== 'pre' || (s && Date.parse(s) <= now()); }
   function etDay(t) { return new Date(t).toLocaleDateString('en-CA', { timeZone: 'America/New_York' }); }
   function dayLabel(d) { return new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' }); }
+  var SLATE_PHONE = 2;
   function slate(sec) {
     var tab = sec.getAttribute('data-tab'), n = +sec.getAttribute('data-shown') || 3, today = etDay(now());
+    if (window.matchMedia && matchMedia('(max-width: 640px)').matches) n = Math.min(n, SLATE_PHONE);   // phones: 2 games (Chris, Dec 15)
     var cards = [].slice.call(sec.querySelectorAll('.sl-card'));
     var mine = cards.filter(function(c) { return (tab === 'all' || c.getAttribute('data-sport') === tab) && !isOn(c); });
     var day = mine.some(function(c) { return c.getAttribute('data-day') === today; }) ? today : (mine[0] && mine[0].getAttribute('data-day'));

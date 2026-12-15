@@ -26,7 +26,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FIRST, STEP = 3, 1000  # all drawn: the shared pager (assets/access.js) shows 3, then More / Less (Chris, Dec 2)
 INDEX_LEANS = 3        # per sport on /picks/: one from each of the first 3 themes
 REASONS = 4            # sentences a story draws on
-STACKED = 4            # narratives on one play that make it Stacked (Chris, Dec 1: 4, the heaviest plays)
+STACKED = 4            # (old rule, Dec 1: 4+ narratives)
+STACK_PERSONAS = 3     # Stacked (Chris, Dec 15): 3+ personas and the move (Line Check: Agree)
 PER_THEME = picks_v2.rules().get('per_theme', 6)   # leans per narrative per sport
 THEMES = [
     ('Stacked', '\U0001F4DA'),   # not the brick: that's Brick Wall in Team Trends
@@ -39,7 +40,7 @@ def theme_def(t, key):
     NRFI / YRFI only in MLB, the Puck Line / Run Line by name."""
     line = picks_v2.LINE_WORD.get(key, 'spread').lower()
     return {
-        'Stacked': 'Four or more narratives line up behind the play.',
+        'Stacked': 'Fits three or more personas, and the line is moving its way. The heaviest plays on the board.',
         'Over': {'nhl': 'Leans to the Over or BTTS Yes.', 'mlb': 'Leans to the Over or YRFI.'}.get(key, 'Leans to the Over.'),
         'Under': {'nhl': 'Leans to the Under or BTTS No.', 'mlb': 'Leans to the Under or NRFI.'}.get(key, 'Leans to the Under.'),
         'Chalk': f'Leans to the favorite: a minus price, or laying the {line}.',
@@ -169,8 +170,31 @@ def tags_of(p):
     return [t for t in p.get('tags') or [] if t in THEME_ICON and t != 'Stacked']
 
 
+_PER = {}
+
+
+def personas(p):
+    """The play's personas (scripts/bettor_types.py), cached by id."""
+    k = p.get('id')
+    if k not in _PER:
+        import bettor_types
+        _PER[k] = bettor_types.personas_of(p)
+    return _PER[k]
+
+
 def stacked(p):
-    return len(tags_of(p)) >= STACKED
+    """Stacked (Chris, Dec 15): the play fits 3+ personas and has the move (Line Check: Agree)."""
+    ps = personas(p)
+    return len(ps) >= STACK_PERSONAS and 'market' in ps
+
+
+PERSONA_TAGS = {'momentum': ('Rider', 'Hot'), 'contrarian': ('Due',), 'situational': ('Spot', 'Home Cooking', 'Road Weary', 'Tired', 'Fresh')}
+
+
+def persona_lead(k, p):
+    """The badge a persona section's card leads with (its reasons first): the persona's own badge when it has one."""
+    ts = tags_of(p)
+    return next((t for t in PERSONA_TAGS.get(k, ()) if t in ts), ts[0] if ts else None)
 
 
 def narratives(p):
@@ -338,8 +362,14 @@ def card(sport, p, root, lead=None, hidden=False):
         BODIES[key] = body
     badges = (f'<div class="pk-nar" aria-label="Narratives">{nar}</div>' if lead == 'Stacked'
               else f'<div class="pk-nar pk-nar-lock" aria-label="Narratives">{nar}</div>')
-    return (f'<div class="st-card pk-card"{" hidden" if hidden else ""}{" data-pk-prem" if prem else ""} data-pk-id="{pid}" data-sp="{esc(getattr(sport, "label", "") or "")}" data-seg="{esc(p.get("seg") or "")}" data-mk="{esc(p.get("mkt") or "")}">'
-            f'<div class="pk-top"><span class="pk-game">{team("away")}<span class="pk-at">@</span>{team("home")}</span>'
+    import bettor_types   # persona tags (Chris, Dec 15: Bet by persona)
+    pers = personas(p)
+    badges += ('<div class="pk-per" aria-label="Personas">' + ''.join(f'<span class="pk-pt">{esc(bettor_types.BY[k][1])}</span>' for k in pers) + '</div>') if pers else ''
+    stk = stacked(p)
+    band = (f'<div class="pk-stk">{bettor_types.stack_icon()}<span class="pk-stk-t">Stacked</span>'
+            f'<span class="pk-stk-s">{len(pers)} personas + the move</span></div>') if stk else ''
+    return (f'<div class="st-card pk-card{" pk-stacked" if stk else ""}"{" hidden" if hidden else ""}{" data-pk-prem" if prem else ""} data-per="{" ".join(pers + (["stacked"] if stk else []))}" data-pk-id="{pid}" data-sp="{esc(getattr(sport, "label", "") or "")}" data-seg="{esc(p.get("seg") or "")}" data-mk="{esc(p.get("mkt") or "")}">'
+            f'{band}<div class="pk-top"><span class="pk-game">{team("away")}<span class="pk-at">@</span>{team("home")}</span>'
             f'<span class="pk-time">{esc(when(p, sport.weekly))}</span></div>'
             f'{badges}<div class="pk-slot" data-pk-slot data-pk-key="{esc(key)}"></div>'
             '</div>')
@@ -391,9 +421,12 @@ def sport_body(sport, leans, root='../../', now_utc=None):
     # each narrative: its strongest leans (Stacked first, then the most points), up to per_theme
     now_utc = now_utc or datetime.now(timezone.utc)
     # games still to start first, so the cap keeps them over ones already played
-    themes = [(t, i, sorted([p for p in leans if t in narratives(p)], key=lambda p: (started(p, now_utc), not stacked(p), -p['net'], p['id']))[:PER_THEME])
-              for t, i in THEMES]
-    themes = [x for x in themes if x[2]]
+    import bettor_types   # Bet by persona (Chris, Dec 15): Stacked, All, then the seven personas
+    rank = lambda p: (started(p, now_utc), not stacked(p), -p['net'], p['id'])
+    groups = [('stacked', 'Stacked', bettor_types.stack_icon(), [p for p in leans if stacked(p)]),
+              ('all', 'All', '', list(leans))]
+    groups += [(k, n, bettor_types.icon(k, 'pk-pic'), [p for p in leans if k in personas(p)]) for k, n, *_ in bettor_types.PERSONAS]
+    themes = [(k, n, ic, sorted(xs, key=rank)) for k, n, ic, xs in groups]
     order = [x['key'] for x in sport.sp['segments'] if x['key'] != 'game'] + ['game']
     segs = [k for k in order if any(p.get('seg') == k for p in leans)]
     segs += sorted({p.get('seg') for p in leans} - set(segs) - {None})
@@ -411,16 +444,20 @@ def sport_body(sport, leans, root='../../', now_utc=None):
     mode = row('mode', [('all', 'All', ''), ('seg', 'Segment', '')], 'all', 'Show')
     segrow = row('seg', [(k, esc(seg_name(sport, k)), '') for k in segs], segs[0], 'Segment') if len(segs) > 1 else ''
     mkrow = row('mkt', [(m, esc(mkt_name(sport, m)), f' data-segs="{at(m)}"') for m in mks], '', 'Market')
-    pills = row('theme', [(slug(t), f'{i} {esc(t)} <span class="mt-n">{len(xs)}</span>', '') for t, i, xs in themes],
-                slug(themes[0][0]), 'Theme')
+    pills = row('theme', [(k, f'{ic}{esc(n)}<span class="mt-n" hidden></span>', ' data-stk' if k == 'stacked' else '') for k, n, ic, xs in themes],
+                'all', 'Bet by persona')
     secs = ''
-    for t, i, xs in themes:
-        cards = ''.join(card(sport, p, root, lead=t) for p in by_stack(xs, now_utc))   # Stacked, then start order (Chris, Dec 1)
-        secs += (f'<section class="pk-theme" data-theme="{slug(t)}"><h2 class="pk-th">{i} {esc(t)}</h2>'
-                 f'<p class="tp-sub pk-def">{esc(theme_def(t, sport.key))}</p><div class="tr-cards pk-cards">{cards}</div>'
+    for k, n, ic, xs in themes:
+        lead = {'stacked': 'Stacked'}.get(k)
+        cards = ''.join(card(sport, p, root, lead=lead or persona_lead(k, p)) for p in xs)   # Stacked first, then start order
+        d = (theme_def('Stacked', sport.key) if k == 'stacked' else 'Every play today, Stacked first.' if k == 'all'
+             else f"{bettor_types.BY[k][2]} {bettor_types.BY[k][3]}.")
+        title = '' if k == 'all' else f'<h2 class="pk-th">{ic}{esc(n)}{"" if k == "stacked" else " plays"}</h2>'
+        secs += (f'<section class="pk-theme{" pk-theme-stk" if k == "stacked" else ""}" data-theme="{k}">{title}'
+                 f'<p class="tp-sub pk-def">{esc(d)}{"" if k == "all" else " <a class=pk-showall href=# data-pk-all>Show all</a>"}</p><div class="tr-cards pk-cards">{cards}</div>'
                  f'<button type="button" class="tr-more" data-pk-more hidden>More</button></section>')
-    return (f'<div class="pk" data-pk-src="{root}picks/cards.json" data-pk-step="{STEP}" data-pk-mode="all" data-pk-seg="{esc(segs[0])}" data-pk-mkt="" data-pk-theme="{slug(themes[0][0])}">'
-            f'<div class="tr-filters pk-filters">{mode}<div class="pk-segrows" hidden>{segrow}{mkrow}</div>{pills}</div>'
+    return (f'<div class="pk" id="pk" data-pk-src="{root}picks/cards.json" data-pk-step="{STEP}" data-pk-mode="all" data-pk-seg="{esc(segs[0])}" data-pk-mkt="" data-pk-theme="all">'
+            f'<div class="tr-filters pk-filters">{mode}<div class="pk-segrows" hidden>{segrow}{mkrow}</div><p class="pk-plab">Bet by persona <a href="#bettor-types" class="pk-what">What\'s this?</a></p>{pills}</div>'
             f'{secs}<p class="fr-empty pk-none" hidden>No leans here.</p></div>{PICKS_JS}')
 
 
@@ -464,12 +501,19 @@ def index_body(S, leans, now_utc, root='../'):
                  else f'<p class="fr-empty">No {esc(sport.label)} leans for {"this week" if sport.weekly else "today"} yet.</p>')
         out += front.index_section(sport, inner, f'{root}{sports.picks_path(sport.sp).lstrip("/")}', f'More {esc(sport.label)} Picks')
     day = front.index_day(now_utc)
-    return (f'<div class="ix" id="ix-top" data-pk-src="{root}picks/cards.json"><div class="ix-head"><h1>{esc(sports.CROSS_WORDS)} Picks</h1><span class="sl-date">{esc(front.day_label(day))}</span>{front.ix_sub("picks")}</div>'
+    return (f'<div class="ix" id="ix-top" data-pk-src="{root}picks/cards.json">{IX_PER_BAR}<div class="ix-head"><h1>{esc(sports.CROSS_WORDS)} Picks</h1><span class="sl-date">{esc(front.day_label(day))}</span>{front.ix_sub("picks")}</div>'
             f'{out}</div>')
 
 
 # All | Segment, then Segment and Market (Segment mode), then the theme pills (counts for
 # the leans in view; one theme at a time); the theme shows 3 cards, More shows 3 more
+IX_PER_BAR = '<div class="pk-perbar" id="pkPerBar" hidden><span class="pk-perbar-t"></span><a href="#" class="pk-showall" data-ix-all>Show all</a></div>'
+IX_PER_JS = """<script>(function(){var ix=document.getElementById('ix-top');if(!ix||document.querySelector('.pk[data-pk-step]'))return;
+var bar=document.getElementById('pkPerBar');function show(k,name){ix.querySelectorAll('.pk-card').forEach(function(c){c.classList.toggle('pk-hid',!!k&&(' '+(c.getAttribute('data-per')||'')+' ').indexOf(' '+k+' ')===-1);});
+ix.querySelectorAll('.ix-sec,section').forEach(function(s){var cs=s.querySelectorAll('.pk-card');if(!cs.length)return;var any=false;cs.forEach(function(c){if(!c.classList.contains('pk-hid'))any=true;});s.classList.toggle('pk-hid',!!k&&!any);});
+bar.hidden=!k;if(k){bar.querySelector('.pk-perbar-t').textContent='Showing '+name+' plays';bar.scrollIntoView({behavior:'smooth',block:'start'});}}
+window.rtybPersona=function(k){var n={stacked:'Stacked'}[k]||k.charAt(0).toUpperCase()+k.slice(1);show(k,n);};
+bar.querySelector('[data-ix-all]').addEventListener('click',function(e){e.preventDefault();show('');});})();</script>"""
 PICKS_JS = """<script>(function(){
 var box=document.querySelector('.pk[data-pk-step]');if(!box)return;var step=+box.getAttribute('data-pk-step')||3,shown={};
 function at(f){return box.getAttribute('data-pk-'+f);}
@@ -479,14 +523,15 @@ if(!keep)box.setAttribute('data-pk-mkt',first||'');var mkt=at('mkt');
 function inView(c){return mode==='all'||(c.getAttribute('data-seg')===seg&&c.getAttribute('data-mk')===mkt);}
 var counts={},any=0;box.querySelectorAll('.pk-theme').forEach(function(s){var n=0;s.querySelectorAll('.pk-card').forEach(function(c){if(inView(c))n++;});counts[s.getAttribute('data-theme')]=n;});
 var th=at('theme');if(!counts[th]){th=Object.keys(counts).filter(function(k){return counts[k];})[0]||'';box.setAttribute('data-pk-theme',th);}
-box.querySelectorAll('[data-pkf="theme"] [data-v]').forEach(function(b){var v=b.getAttribute('data-v');b.hidden=!counts[v];b.querySelector('.mt-n').textContent=counts[v]||'';});
+box.querySelectorAll('[data-pkf="theme"] [data-v]').forEach(function(b){var v=b.getAttribute('data-v');b.disabled=!counts[v];b.classList.toggle('pk-off',!counts[v]);});
 box.querySelectorAll('[data-pkf]').forEach(function(r){var cur=at(r.getAttribute('data-pkf'));r.querySelectorAll('[data-v]').forEach(function(x){x.setAttribute('aria-pressed',String(x.getAttribute('data-v')===cur));});});
 box.querySelectorAll('.pk-theme').forEach(function(s){var t=s.getAttribute('data-theme'),lim=shown[t]||step,n=0;
 s.hidden=!counts[t]||th!==t;if(!s.hidden)any++;
 s.querySelectorAll('.pk-card').forEach(function(c){var on=inView(c);if(on)n++;c.hidden=!on||n>lim;});
 s.querySelector('[data-pk-more]').hidden=n<=lim;});
 box.querySelector('.pk-none').hidden=any>0;}
-box.addEventListener('click',function(e){var t=e.target.closest('[data-pkf] [data-v],[data-pk-more]');if(!t)return;
+box.addEventListener('click',function(e){if(e.target.closest('[data-pk-all]')){e.preventDefault();box.setAttribute('data-pk-theme','all');shown={};apply();return;}var t=e.target.closest('[data-pkf] [data-v],[data-pk-more]');if(!t)return;
 if(t.hasAttribute('data-pk-more')){var s=t.closest('.pk-theme').getAttribute('data-theme');shown[s]=(shown[s]||step)+step;}
 else{box.setAttribute('data-pk-'+t.parentNode.getAttribute('data-pkf'),t.getAttribute('data-v'));shown={};}apply();});
+window.rtybPersona=function(k){box.setAttribute('data-pk-theme',k);shown={};apply();box.scrollIntoView({behavior:'smooth',block:'start'});};
 apply();})();</script>"""

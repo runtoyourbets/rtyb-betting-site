@@ -36,14 +36,18 @@ class Section(unittest.TestCase):
     def test_top_bettor_of_the_day(self):
         h = bt.section(self.log, ['nhl'], [], '../', '#', now_utc=datetime(2026, 12, 15, 18, tzinfo=timezone.utc))
         day = h[h.index('data-bt-w="day"'):h.index('data-bt-w="recent"')]
-        self.assertIn('Top Bettor of the Day', day)
-        self.assertIn('The Situational Bettor', day)   # 4-0 leads; the Contrarian's 1-0 doesn't
+        self.assertIn('Situational', day)
+        self.assertIn('Stacked', h)
         self.assertIn('Yesterday', h)
-        self.assertIn('How this works', h)
+        self.assertIn('Read more', h)
+        tb = bt.top_card(self.log, ['nhl'], now_utc=datetime(2026, 12, 15, 18, tzinfo=timezone.utc))
+        self.assertIn('Top Bettor of the Day', tb)
+        self.assertIn('The Situational Bettor', tb)   # 4-0 leads; the Contrarian's 1-0 doesn't
         self.assertNotIn('RTYB<', h.replace('RTYB 101', ''))
         self.assertNotIn('_bt', str(self.log))
         self.assertNotIn('tm-u', h)   # percentages only (Chris, Dec 15)
         self.assertIn('100%', day)
+        self.assertIn('bt-t-good', day)
 
     def test_empty(self):
         self.assertEqual(bt.section({'picks': {}}, ['nhl'], [], '../', '#'), '')

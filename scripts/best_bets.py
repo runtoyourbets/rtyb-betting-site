@@ -909,9 +909,8 @@ def record_block(arts, now_utc, key=None):
     lab = (sports.BY_KEY[key]['label'] + ' ') if key else ''
     return (f'<section class="bb-sec bb-rec"><h2 class="bb-h2">{esc(lab)}Best Bets record</h2><div class="bb-tiles">{tiles}</div>'
             + (f'<ul class="bb-by-mk">{rows}</ul>' if rows else '')
-            + (f'<p class="bb-note">The first results post after tonight&rsquo;s finals. ' if none else '<p class="bb-note">')
-            + f'Every Best Bet is graded after the final at the line and price we posted, wins and losses alike. '
-            f'<a href="{{root}}{AUTHOR_DIR}">CD&rsquo;s page &rarr;</a></p></section>')
+            + ('<p class="bb-note">The first results post after tonight&rsquo;s finals.</p>' if none else '')   # no graded-line note (Chris, Dec 15)
+            + '</section>')
 
 
 def hub_html(arts, root, now_utc, key=None):
