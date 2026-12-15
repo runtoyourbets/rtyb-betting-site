@@ -59,5 +59,30 @@ class FuturesTest(unittest.TestCase):
             F.OUT = old
 
 
+    def test_espn_backup(self):
+        from datetime import datetime, timezone
+        d = tempfile.mkdtemp()
+        old, og = F.OUT, F._get
+        F.OUT = d
+
+        def fake(url):
+            if 'futures' in url:
+                return {'items': [{'name': 'WNBA - Winner', 'futures': [{'books': [
+                    {'team': {'$ref': 'http://x/teams/17?lang=en'}, 'value': '+370'},
+                    {'team': {'$ref': 'http://x/teams/8?lang=en'}, 'value': '+400'}]}]}]}
+            return {'sports': [{'leagues': [{'teams': [{'team': {'id': '17', 'displayName': 'Las Vegas Aces'}},
+                                                       {'team': {'id': '8', 'displayName': 'Minnesota Lynx'}}]}]}]}
+        F._get = fake
+        try:
+            self.assertTrue(F.fetch_espn('wnba', datetime(2026, 12, 15, tzinfo=timezone.utc)))
+            doc = F.load('wnba')
+            self.assertEqual(doc['source'], 'espn')
+            self.assertEqual(doc['prices']['Las Vegas Aces'], {'draftkings': 370})
+            json.dump(dict(doc, source=None), open(os.path.join(d, 'wnba.json'), 'w'))   # a multi-book feed's file wins
+            self.assertFalse(F.fetch_espn('wnba', datetime(2026, 12, 15, tzinfo=timezone.utc)))
+        finally:
+            F.OUT, F._get = old, og
+
+
 if __name__ == '__main__':
     unittest.main()

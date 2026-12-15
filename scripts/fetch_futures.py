@@ -8,7 +8,13 @@ Writes data_feed/futures/{sport}.json:
    open: {team name: best price the first time we saw it}, daily: {YYYY-MM-DD: {team name: best price}} (60 days)}
 Run every refresh (refresh.yml); it fetches only when the saved file is 6+ hours old (or FUTURES_FORCE=1).
 A sport's key that isn't active (MLB's World Series in the winter) is skipped.
+
+ESPN backup (Chris, Dec 14): where The Odds API has no prices (WNBA and the College World Series aren't in it; MLB's
+World Series is inactive in the winter), ESPN's futures feed (DraftKings' prices, free, no key) fills the same file,
+every 6 hours, `source: "espn"`. The Odds API takes over whenever it has prices. Neither: content/futures/manual/.
 """
+import re
+import urllib.request
 import json
 import os
 import sys
@@ -103,11 +109,87 @@ def fetch(sport, key, now):
     return True
 
 
+ESPN = {'mlb': ('baseball', 'mlb'), 'wnba': ('basketball', 'wnba'), 'ncaabase': ('baseball', 'college-baseball')}
+
+
+def _get(url):
+    # Python's default User-Agent, like fetch_sport_games (ESPN's feed rejects some custom labels)
+    with urllib.request.urlopen(url, timeout=30) as resp:
+        return json.loads(resp.read().decode('utf-8'))
+
+
+def espn_prices(sport, now):
+    """({team name: price}, title) from ESPN's championship futures (DraftKings), or ({}, None)."""
+    grp, lg = ESPN[sport]
+    for yr in (now.year + 1, now.year):
+        try:
+            doc = _get(f'https://sports.core.api.espn.com/v2/sports/{grp}/leagues/{lg}/seasons/{yr}/futures?limit=50')
+        except Exception:
+            continue
+        item = next((i for i in doc.get('items') or [] if re.search(r'winner', i.get('name') or '', re.I)
+                     and not re.search(r'mvp|cy young|conference|league -', i.get('name') or '', re.I)), None)
+        if not item:
+            continue
+        fut = next(iter(item.get('futures') or []), {})
+        books = fut.get('books') or []
+        if not books:
+            continue
+        teams = {}
+        try:
+            td = _get(f'https://site.api.espn.com/apis/site/v2/sports/{grp}/{lg}/teams?limit=1000')
+            for t in td['sports'][0]['leagues'][0]['teams']:
+                teams[str(t['team']['id'])] = t['team'].get('displayName') or t['team'].get('name')
+        except Exception:
+            pass
+        out = {}
+        for b in books:
+            m = re.search(r'/teams/(\d+)', ((b.get('team') or {}).get('$ref')) or '')
+            try:
+                price = int(str(b.get('value')).replace('+', ''))
+            except ValueError:
+                continue
+            if m and teams.get(m.group(1)):
+                out[teams[m.group(1)]] = price
+        if out:
+            return out, ' '.join((item.get('name') or '').split())
+    return {}, None
+
+
+def fetch_espn(sport, now):
+    prev = load(sport) or {}
+    if prev.get('prices') and prev.get('source') != 'espn':
+        return False   # The Odds API has prices: they win
+    got, title = espn_prices(sport, now)
+    stamp = now.strftime('%Y-%m-%dT%H:%M:%SZ')
+    os.makedirs(OUT, exist_ok=True)
+    if not got:
+        if prev.get('source') == 'espn':
+            prev['updated'] = stamp
+            with open(path(sport), 'w', encoding='utf-8') as f:
+                json.dump(prev, f, ensure_ascii=False, separators=(',', ':'))
+        return False
+    prices = {t: {'draftkings': p} for t, p in got.items()}
+    open_ = dict(prev.get('open') or {})
+    for t, p in got.items():
+        open_.setdefault(t, p)
+    daily = dict(prev.get('daily') or {})
+    daily[now.astimezone(ET).date().isoformat()] = got
+    keep = sorted(daily)[-60:]
+    doc = {'key': prev.get('key') or KEYS.get(sport), 'source': 'espn', 'title': title, 'updated': stamp,
+           'books': {'draftkings': 'DraftKings'}, 'prices': prices, 'open': open_,
+           'opened': prev.get('opened') or now.strftime('%Y-%m-%d'), 'daily': {d: daily[d] for d in keep}}
+    with open(path(sport), 'w', encoding='utf-8') as f:
+        json.dump(doc, f, ensure_ascii=False, separators=(',', ':'))
+    print(f'futures: {sport} {len(prices)} teams from ESPN (DraftKings)')
+    return True
+
+
 def main():
     now = datetime.now(timezone.utc)
     A.BUDGET = BUDGET
     todo = [(s, k) for s, k in KEYS.items() if due(s, now)]
-    if not todo:
+    espn_due = [s for s in ESPN if s not in KEYS and due(s, now)]
+    if not todo and not espn_due:
         print('futures: none due')
         return
     for s, k in todo:
@@ -116,6 +198,12 @@ def main():
                 print(f'futures: {s} ({k}) has no odds right now')
         except Exception as e:   # budget, floor or a bad answer: keep the saved file
             print(f'futures: {s} skipped ({e})')
+    for s in [s for s, _ in todo if s in ESPN] + espn_due:   # the backup where the feed has nothing
+        try:
+            if not fetch_espn(s, now):
+                print(f'futures: {s} nothing new from ESPN')
+        except Exception as e:
+            print(f'futures: {s} ESPN skipped ({e})')
 
 
 if __name__ == '__main__':
