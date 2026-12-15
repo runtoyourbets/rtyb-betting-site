@@ -1,0 +1,1 @@
+Every NFL game this week and where to watch it, from September kickoff through the playoffs and Super Bowl in February. Get the network, kickoff time, and stream for Thursday, Sunday, and Monday night, plus Thanksgiving, Christmas, and postseason showcases.

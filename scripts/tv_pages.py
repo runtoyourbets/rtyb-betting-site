@@ -305,7 +305,7 @@ def pages(now_utc=None):
     out.append((TV, f"Games on TV Tonight: Channels & Start Times for Every Sport ({md}) | Run To Your Bets",
                 f"Every game on TV tonight, {md}: NBA, NHL, college basketball and more, with the channel, the stream and the start time for each game.",
                 (lambda root, gs=gs, fq=fq: page_body(root, 'Games on TV Tonight', f'What channel every game is on, {esc(today.strftime("%A, %B %-d"))}. Up to two ways to watch each game.',
-                                                      by_sport(gs), 'all', fq, base, 'No games tonight in the sports we cover. See tomorrow&rsquo;s schedule.'))))
+                                                      by_sport(gs), 'all', fq, base, 'No games tonight in the sports we cover. See tomorrow&rsquo;s schedule.', intro('tv')))))
 
     # /tv/{sport}/: tonight, one sport (in-season sports)
     for k in live:
@@ -327,7 +327,7 @@ def pages(now_utc=None):
                     (lambda root, sgs=sgs, sfq=sfq, word=word, k=k: page_body(root, f'{word} Games on TV Tonight',
                                                                             f'What channel every {esc(word)} game is on, {esc(today.strftime("%A, %B %-d"))}.',
                                                                             [(f"{word} · {len(sgs)} game{'s' if len(sgs) != 1 else ''}", sgs, {})], k, sfq, base,
-                                                                            f'No {word} games tonight. See tomorrow&rsquo;s schedule.'))))
+                                                                            f'No {word} games tonight. See tomorrow&rsquo;s schedule.', intro(sports.BY_KEY[k]['slug'])))))
 
     # /tv/tomorrow/
     tgs = games_on(tom)
@@ -335,7 +335,7 @@ def pages(now_utc=None):
     out.append((f'{TV}tomorrow/', f"Games on TV Tomorrow: Channels & Start Times ({mt}) | Run To Your Bets",
                 f"Every game on TV tomorrow, {mt}: the channel, the stream and the start time for NBA, NHL, college basketball, football and more.",
                 (lambda root, tgs=tgs, tfq=tfq: page_body(root, 'Games on TV Tomorrow', f'What channel every game is on, {esc(tom.strftime("%A, %B %-d"))}.',
-                                                          by_sport(tgs), 'tomorrow', tfq, base, 'No games tomorrow in the sports we cover.'))))
+                                                          by_sport(tgs), 'tomorrow', tfq, base, 'No games tomorrow in the sports we cover.', intro('tomorrow')))))
 
     # /tv/bowl-games/
     if 'ncaaf' in live:

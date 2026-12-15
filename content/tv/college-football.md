@@ -1,0 +1,1 @@
+Every college football game and where to watch it, from Week 0 in August through conference championship weekend. In December and January, that's bowl season and the College Football Playoff. See the full bowl TV schedule for every game still to play.

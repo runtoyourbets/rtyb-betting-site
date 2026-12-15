@@ -1,0 +1,1 @@
+Every NBA game tonight and where to watch it, from October Opening Night through the Play-In and NBA Finals in June. National games on TNT, ESPN, and ABC come first, including NBA Cup and Christmas Day slates, followed by local channels and NBA League Pass for out-of-market action.
