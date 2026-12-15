@@ -76,6 +76,11 @@ Key facts:
 - [WNBA teams](https://runtoyourbets.com/wnba/teams/): every team's record against the spread, the total and the moneyline by segment
 - [WNBA picks](https://runtoyourbets.com/wnba/picks/): today's picks with their reasons and a public record
 
+## Games on TV
+
+- [Games on TV tonight](https://runtoyourbets.com/tv/): what channel every game is on tonight, every sport, with the start time
+- [Games on TV tomorrow](https://runtoyourbets.com/tv/tomorrow/): tomorrow's games and channels
+
 ## Best Bets
 
 - [Best Bets](https://runtoyourbets.com/best-bets/): one article per game: our bets, the story and the numbers behind them, graded at the posted price
