@@ -119,6 +119,11 @@ jobs:
           UNABATED_API_KEY: ${{ secrets.UNABATED_API_KEY }}
         run: python3 scripts/fetch_odds_unabated.py || echo "Unabated fetch failed; keeping saved odds"
 
+      - name: Futures odds (every 6 hours; about 40 credits a day; a failure keeps the saved prices)
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+        run: python3 scripts/fetch_futures.py || echo "futures fetch failed; keeping saved prices"
+
       - name: Check every sportsbook link carries the partner code
         # Unabated's free API is only kept while every Gambly link we publish
         # has ?utm_campaign=rtyb -- stop before committing if one doesn't.

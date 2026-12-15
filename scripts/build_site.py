@@ -1332,6 +1332,21 @@ def write_best_bets(template, now_utc):
     return {'pages': n}
 
 
+def write_futures(now_utc):
+    """Futures odds (scripts/futures_pages.py, Chris Dec 14): /futures/ and /{sport}/futures/ from data_feed/futures/."""
+    import futures_pages
+    status = [(sp, '', True, '') for sp in sports.LAUNCHED]
+    n = 0
+    for d, t, desc, build in futures_pages.pages(now_utc):
+        depth = '../' * d.count('/')
+        out = home.page(t, desc[:300], build(depth), status, depth=depth).replace('__LOGO_SVG__', LOGO_SVG)
+        os.makedirs(os.path.join(ROOT, d), exist_ok=True)
+        with open(os.path.join(ROOT, d, 'index.html'), 'w', encoding='utf-8') as f:
+            f.write(out)
+        n += 1
+    return {'pages': n}
+
+
 def write_tv(now_utc):
     """Games on TV (scripts/tv_pages.py, Chris Dec 14): /tv/, /tv/{sport}/, /tv/tomorrow/, /tv/bowl-games/."""
     import tv_pages
@@ -1935,6 +1950,12 @@ def main():
         import traceback
         traceback.print_exc()
         print(f'Best Bets: skipped ({e!r})')
+    try:   # Futures odds (Chris, Dec 14): a search play
+        print('Futures pages:', write_futures(now_utc))
+    except Exception as e:   # never stops the build
+        import traceback
+        traceback.print_exc()
+        print(f'Futures pages: skipped ({e!r})')
     try:   # Games on TV (Chris, Dec 14): a search play
         print('TV pages:', write_tv(now_utc))
     except Exception as e:   # never stops the build

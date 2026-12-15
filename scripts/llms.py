@@ -46,6 +46,8 @@ def text(base):
         out.append(link(base, f'{s}/picks/', f'{lab(sp)} picks', 'today\'s picks with their reasons and a public record'))
         if sp['key'] in sports.CONF_SPORTS:
             out.append(link(base, f'{s}/conferences/', f'{lab(sp)} conferences', 'conference betting records and every conference\'s page'))
+    if os.path.exists(os.path.join(ROOT, 'futures', 'index.html')):   # written by the build before llms.txt
+        out += ['', '## Futures odds', '', link(base, 'futures/', 'Futures odds', 'odds to win the Super Bowl, the NBA title, the Stanley Cup, March Madness and the College Football Playoff, best price per team')]
     if os.path.exists(os.path.join(ROOT, 'tv', 'index.html')):   # written by the build before llms.txt (tests run on committed pages)
         out += ['', '## Games on TV', '',
                 link(base, 'tv/', 'Games on TV tonight', 'what channel every game is on tonight, every sport, with the start time'),

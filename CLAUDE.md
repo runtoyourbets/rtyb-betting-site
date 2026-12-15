@@ -510,6 +510,16 @@ the description) and FAQPage from the day's data. Linked from the footer (Run To
 links (On TV tonight; Home: Games on TV tonight) and the channel in a Best Bets article's rail; llms.txt once built. Chris's own intro per page: content/tv/{name}.md (bowl-games.md, Dec 14), under the title. Next: the
 Matchups cards' and team pages' TV chips as links.
 
+## Futures odds (a search play)
+
+Chris, Dec 14 (scripts/fetch_futures.py, scripts/futures_pages.py, tests/test_futures.py, template.html .fu-*): The Odds API's
+outrights every 6 hours (a refresh step, about 40 credits a day): NFL Super Bowl, NBA title, NHL Stanley Cup, March Madness,
+the College Football Playoff; MLB's World Series once books post it (inactive in December). No WNBA or College World Series
+futures in the feed. data_feed/futures/{sport}.json (best price per team per book, the first price we saved, a daily best).
+Pages: /futures/ (each sport's top 5) and /{sport}/futures/ (every team: best odds and book, implied chance, move since we
+first saved it; 30 then Show all; team logos and links; FAQPage). Titles carry the year and the date. Chris's intros:
+content/futures/{slug}.md (none yet). Footer link (Run To Your Bets column) and llms.txt once the pages are built.
+
 ## About page
 
 /about/ "Why Run To Your Bets" (Chris, Dec 8; project "About RTYB"): Chris's own story in his
