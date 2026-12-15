@@ -593,7 +593,7 @@ Preview is retired (site_settings PREVIEW_LIVE false): every /preview/ and /{spo
   the sport's, The Running Tab. Bets are graded after the final at the posted line and price (best_bets.grade_bet / units).
 - Home and every sport hub: Today's Best Bets (front.best_bets_row, .fv-bb under The Big Numbers): live articles
   from go_live until kickoff (or show's time; show none: hubs only), pinned first, then soonest start, 3 cards
-  (phones: the first with its image), "All N Best Bets".
+  (phones too: all 3 with their images, Chris Dec 15), "All N Best Bets".
 - Bet it or fade it (why bet / fade each team, Over / Under) was built and taken down the same night (Chris, Dec 13:
   "wasn't what I was thinking"): no section on articles, team or matchup pages, no {slug}/betfade.json, no admin
   checkboxes. best_bets.bf_items stays only as part of the drafter's packet (the teams' strong and weak rates).

@@ -4489,7 +4489,6 @@
     .bb-ts .bb-ts-t { grid-column: 1 / -1; }
     .bb-odds { grid-template-columns: minmax(0, 1fr); }
     .bb-by-when { margin-left: 0; }
-    .bb-grid-3 .bb-card:not(:first-child) .bb-c-img { display: none; }
     .bb-feat-title { font-size: var(--fs-section); }
   }
   /* the image card (preview.card_html; headless Chrome at 600x315, 2x) */
