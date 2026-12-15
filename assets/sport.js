@@ -1370,7 +1370,6 @@
         var t = D.teams[s];
         if (tl.today && !playing[s]) return false;
         if (!CFP && !grp.test(s)) return false;
-        if (phaseOn() && SP.phase === 'post' && !(byTeam[s] || []).length) return false;   // the postseason: only the teams in it
         return !tl.q || (t.name + ' ' + (t.code || '') + ' ' + (t.short || '')).toLowerCase().indexOf(tl.q) !== -1;
       }).map(function(s) {
         var a = tmAgg(s, k, m, tl.side, byTeam[s]);
@@ -1401,7 +1400,7 @@
           '<span class="tlm-sub">' + (r.l10.n ? 'L10 ' + tlL10Txt(r.l10, m) + (r.run ? ' &middot; ' : '') : '') + (r.run ? tlStreak(r.run, m) : '') + '</span></span>' +
           '<span class="tlm-r"><span class="tlm-rec">' + tlRecTxt(r, m) + '</span>' + tmUnits(r) + '</span></a></li>';
       }
-      var empty = tl.q ? 'No teams match &ldquo;' + esc(tl.q) + '&rdquo;.' : tl.today ? 'No teams playing today.' : phaseOn() && SP.phase === 'post' ? 'No postseason games played yet this season. Pick a past season above.' : 'No teams in ' + esc(CFP || grp.label) + '.';
+      var empty = tl.q ? 'No teams match &ldquo;' + esc(tl.q) + '&rdquo;.' : tl.today ? 'No teams playing today.' : 'No teams in ' + esc(CFP || grp.label) + '.';
       function th(key2, label) {
         var on = tl.sortKey === key2;
         return '<th class="' + (key2 === 'name' ? '' : 'num') + '" data-sort="' + key2 + '" aria-sort="' + (on ? (tl.sortDir < 0 ? 'descending' : 'ascending') : 'none') + '">' + label + '<span class="arrow">' + (on ? (tl.sortDir < 0 ? '▼' : '▲') : '') + '</span></th>';
@@ -6848,14 +6847,12 @@
   var SP = { which: 'this', cur: null, cache: {}, render: null };
   // College Baseball (Chris, Dec 7): All · Regular Season · Postseason under the season
   // pills on every results page that has them; the season's games filtered by g.post
-  // Chris, Dec 15: College Basketball and College Football too (data.json postRounds); a game with a round
-  // (a conference tournament or title game) counts as postseason here even where ESPN files it as regular season
-  function phaseOn() { return !!(D.postRounds && D.postRounds.length); }
+  function phaseOn() { return D.sport === 'ncaabase'; }
   function phaseGames(games) {
     if (!phaseOn() || !SP.phase || SP.phase === 'all') return games;
     var want = SP.phase === 'post', rnd = want && SP.rnd && SP.rnd !== 'all' ? SP.rnd : '', out = {};
     Object.keys(games || {}).forEach(function(d) {
-      var xs = games[d].filter(function(g) { return !!(g.post || g.rnd) === want && (!rnd || g.rnd === rnd); });
+      var xs = games[d].filter(function(g) { return !!g.post === want && (!rnd || g.rnd === rnd); });
       if (xs.length) out[d] = xs;
     });
     return out;
@@ -6872,19 +6869,6 @@
     SP.render = render;
     if (!SP.cur) SP.cur = D.games;
     if (!SP.raw) SP.raw = D.games;
-    // links straight to a season, the postseason or a round (Chris, Dec 15: "anchor to postseason sections"):
-    // ?season=2025-26&phase=post&rnd=f4, read once; the pills keep the address up to date after that
-    if (!SP.linked) {
-      SP.linked = true;
-      var q = new URLSearchParams(location.search), qs = q.get('season'), qp = q.get('phase'), qr = q.get('rnd');
-      if (phaseOn() && (qp === 'post' || qp === 'reg')) { SP.phase = qp; SP.rnd = qp === 'post' && qr ? qr : 'all'; }
-      var qa = qs && arch.filter(function(x) { return x.label === qs || x.key === qs; })[0];
-      // a past season is Premium (config access.json season-premium): clicking its pill lets the access script
-      // open the Premium window for guests and Free members, and switch the season for Premium
-      if (qa) { setTimeout(function() { var sb = document.querySelector('[data-sp-season="' + qa.key + '"]'); if (sb) sb.click(); }, 0); }
-      else if (SP.phase && SP.phase !== 'all') { D.games = phaseGames(SP.raw); GAME_DAY = {}; GAME_INDEX = null; SIT = null; TEAM_SEQ = {}; setTimeout(function() { spMount(SP.render); SP.render(); }, 0); }
-    }
-    spUrl();
     var box = document.getElementById('spBar');
     // a conference page: the past seasons under the table (Chris, Dec 7), the
     // All Games · Regular Season · Postseason pills above it (Chris, Dec 8)
@@ -6925,17 +6909,6 @@
       spMount(SP.render);
       SP.render();
     }; });
-  }
-  function spUrl() {
-    try {
-      var q = new URLSearchParams(location.search);
-      var a = tpArchives().filter(function(x) { return x.key === SP.which; })[0];
-      if (a) q.set('season', a.label); else q.delete('season');
-      if (SP.phase && SP.phase !== 'all') q.set('phase', SP.phase); else q.delete('phase');
-      if (SP.phase === 'post' && SP.rnd && SP.rnd !== 'all') q.set('rnd', SP.rnd); else q.delete('rnd');
-      var u = location.pathname + (q.toString() ? '?' + q.toString() : '') + location.hash;
-      if (u !== location.pathname + location.search + location.hash) history.replaceState(history.state, '', u);
-    } catch (e) {}
   }
   function spUse(which) {
     if (which === SP.which) return;

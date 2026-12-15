@@ -543,15 +543,6 @@ links; Chris gave the college lists, the pro 2026 champions checked: Seahawks, K
 Movers, How to read, Why the best price matters, How futures odds move during the year (SEASON), When to bet futures,
 Fast facts (FACTS), Keep going, FAQ (+ What is a futures bet, Who won last year). Add each new champion to history.json. Still to come: each
 sport's history (past champions); the WNBA's Houston Comets logo.
-Postseason anchors (Chris, Dec 15; "go live on college, we'll QA, then build out the rest"): the All Games · Regular Season ·
-Postseason pills and round pills on College Basketball (Conf Tournaments, First Four, Round of 64, Round of 32, Sweet 16, Elite 8,
-Final Four, NIT & more) and College Football (Conf Championships, Bowls, Playoff) too (sports.POST_ROUNDS / post_round(sport,
-note, post); a conference tournament or title game keeps ESPN's season type, its `rnd` makes it postseason in sport.js
-phaseGames). Every season-bar page (Stats, Teams, Splits, Day of Week, Combos, Edges) opens from ?season={label}&phase=post&rnd={key}
-and the pills keep the address current (sport.js spUrl); a past season opens through its pill, so guests and Free members get
-the Premium window. Postseason on the Teams index lists only the teams in it. The futures champions table links each year we have
-to its Teams and Stats pages on the title round (futures_pages.POST_LINK: cfp, f4, cws). Next: the pro sports, and an NCAA
-Tournament game log like the conference pages' Postseason one.
 
 ## About page
 

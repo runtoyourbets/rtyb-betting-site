@@ -360,35 +360,6 @@ def team_link(sp, idx, name, root, label=None):
     return f'<a href="{href}">{esc(label or name)}</a>' if href else esc(label or name)
 
 
-# the champion's round on the Teams and Stats pages' Postseason pills (Chris, Dec 15: "anchor to postseason sections")
-POST_LINK = {'ncaaf': 'cfp', 'ncaab': 'f4', 'ncaabase': 'cws'}
-_SEASONS = {}
-
-
-def post_href(key, year, root, page):
-    """/{sport}/{page}/?season=...&phase=post&rnd=... for a champion's year, when we have that season's games."""
-    if key not in POST_LINK:
-        return None
-    if key not in _SEASONS:
-        slug0 = sports.BY_KEY[key]['slug']
-        try:
-            with open(os.path.join(ROOT, slug0, 'data.json'), encoding='utf-8') as f:
-                d = json.load(f)
-            _SEASONS[key] = (d.get('season'), {a.get('season'): a.get('label') for a in d.get('archives') or []})
-        except Exception:
-            _SEASONS[key] = (None, {})
-    cur, arch = _SEASONS[key]
-    want = int(year) - (1 if key == 'ncaaf' else 0)   # football's title game is in January of the next year
-    slug = sports.BY_KEY[key]['slug']
-    if want in arch:
-        q = f'season={arch[want]}&'
-    elif cur is not None and want == int(cur):
-        q = ''
-    else:
-        return None
-    return f'{root}{slug}/{page}/?{q}phase=post&rnd={POST_LINK[key]}'
-
-
 def history_block(key, root):
     h = history(key)
     rows = h.get('rows') or []
@@ -402,17 +373,13 @@ def history_block(key, root):
     trs = ''
     for y, t in rows:
         if str(t).startswith('Canceled'):
-            trs += f'<tr><td>{y}</td><td class="fu-h-none">{esc(t)}</td>' + ('<td></td>' if key in POST_LINK else '') + '</tr>'
+            trs += f'<tr><td>{y}</td><td class="fu-h-none">{esc(t)}</td></tr>'
             continue
         slug = match(sp, idx, t)
         logo = sp.badge(slug, 22, root) if slug else ''
-        links = ' '.join(f'<a class="fu-h-go" href="{u}">{w}</a>' for w, u in (('Teams', post_href(key, y, root, 'teams')),
-                                                                                ('Stats', post_href(key, y, root, 'stats'))) if u)
-        trs += (f'<tr><td>{y}</td><td><span class="fu-h-team">{logo}{team_link(sp, idx, t, root)}</span></td>'
-                + (f'<td class="fu-h-links">{links}</td>' if key in POST_LINK else '') + '</tr>')
-    th = '<th>Postseason</th>' if key in POST_LINK else ''
+        trs += f'<tr><td>{y}</td><td><span class="fu-h-team">{logo}{team_link(sp, idx, t, root)}</span></td></tr>'
     return (f'<h2>{esc(h.get("label") or WORDS[key][0])} champions</h2>{lead}'
-            f'<table class="fu-hist"><thead><tr><th>Year</th><th>Champion</th>{th}</tr></thead><tbody>{trs}</tbody></table>')
+            f'<table class="fu-hist"><thead><tr><th>Year</th><th>Champion</th></tr></thead><tbody>{trs}</tbody></table>')
 
 
 def seo_block(key, rows, doc, root, Y, md):

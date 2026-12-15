@@ -157,8 +157,8 @@ def load_games(sport):
         doc = read_json(os.path.join(d, name), {})
         games = [g for g in (doc.get('games') or {}).values() if g.get('season_type') in (2, 3)]
         for g in games:   # College Baseball: the conference tournaments are postseason (sports.POST_ROUNDS)
-            g['_rnd'] = sports.post_round(sport, g.get('note'), g.get('season_type') == 3)
-            if sport == 'ncaabase' and g.get('season_type') == 2 and g['_rnd'] == 'conf':
+            g['_rnd'] = sports.post_round(sport, g.get('note'))
+            if g.get('season_type') == 2 and g['_rnd'] == 'conf':
                 g['season_type'] = 3
         if sport == 'ncaaf':
             # bowls and the Playoff (Chris, Dec 6): FBS against FBS only. An FCS

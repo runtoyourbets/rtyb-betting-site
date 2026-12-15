@@ -4370,14 +4370,12 @@
   .fu-about .gd-pill { padding-left: 14px; }
   .fu-about p a, .fu-hist a { color: var(--accent-purple-text); text-decoration: none; }
   .fu-about p a:hover, .fu-hist a:hover { text-decoration: underline; }
-  .fu-hist { width: 100%; max-width: 560px; border-collapse: collapse; margin: 4px 0 8px; background: var(--panel); border: 1px solid var(--card-border); border-radius: var(--card-radius); overflow: hidden; }
+  .fu-hist { width: 100%; max-width: 480px; border-collapse: collapse; margin: 4px 0 8px; background: var(--panel); border: 1px solid var(--card-border); border-radius: var(--card-radius); overflow: hidden; }
   .fu-hist th { padding: 10px 14px; text-align: left; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--text-muted); }
   .fu-hist td { padding: 8px 14px; border-top: 1px solid var(--border-soft); font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-num); color: var(--text); }
   .fu-hist td:first-child { width: 70px; color: var(--text-muted); }
   .fu-h-team { display: inline-flex; align-items: center; gap: 8px; }
   .fu-h-none { color: var(--text-muted); }
-  .fu-hist td.fu-h-links { width: 1%; white-space: nowrap; text-align: right; }
-  .fu-h-go { display: inline-block; margin-left: 6px; padding: 3px 10px; border: 1px solid var(--card-border); border-radius: 999px; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); }
   @media (max-width: 640px) {
     .fu-page .fu-top { padding-top: 12px; }
     .fu-card { padding: 4px 12px; }
