@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-15T16:03Z",
+ "fetched": "2026-12-15T16:19Z",
  "days": {
   "2026-12-15": [
    {
@@ -14,9 +14,9 @@
     },
     "hg": {
      "name": "Jet Greaves",
-     "status": "likely",
-     "news": "Greaves is in Columbus' starting crease at Tuesday's morning skate.",
-     "src": "Brian Hedger"
+     "status": "confirmed",
+     "news": "Greaves will start vs. Carolina on Tuesday.",
+     "src": "Aaron Portzline"
     }
    },
    {
@@ -48,9 +48,9 @@
     },
     "hg": {
      "name": "Arturs Silovs",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Silovs will start vs. Tampa Bay on Tuesday.",
+     "src": "Josh Getzoff"
     }
    },
    {
@@ -99,9 +99,9 @@
     },
     "hg": {
      "name": "Michal Postava",
-     "status": "likely",
-     "news": "Postava is in the starter's net at Detroit's morning skate.",
-     "src": "Ansar Khan"
+     "status": "confirmed",
+     "news": "Postava will start vs. Los Angeles on Tuesday.",
+     "src": "Ken Kal"
     }
    },
    {

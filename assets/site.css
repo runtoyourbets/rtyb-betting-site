@@ -4311,7 +4311,8 @@
      sports' top 3, a search, icon pills). Book columns show 7 on a computer, 5 on a tablet, 3 on phones (data-k); no Best odds column (Dec 15): the green outline. */
   .fu-page .fu-top { padding-top: 34px; }
   .fu-page .fu-top .bb-hub-sub { margin-bottom: 6px; }
-  .fu-page .fu-top .tv-intro { margin: 6px 0 6px; }
+  .fu-page .fu-top .tv-intro { margin: 2px 0 6px; max-width: 62ch; }
+  .fu-page .fu-top .tv-intro, .fu-page .fu-top .tv-intro p { font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); line-height: 1.5; color: var(--text-muted); }   /* the index's intro size on every futures page (Chris, Dec 15) */
   .fu-upd { margin: 0 0 16px; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
   .fu-pills { gap: 8px 8px; margin: 10px 0 26px; }
   .fu-pill { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; padding: 6px 14px 6px 10px; }
@@ -4369,10 +4370,10 @@
   .fu-r-team span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .fu-r-p { font-family: var(--ff-body); font-size: var(--fs-num); font-weight: var(--fw-num); color: var(--text); }
   /* the written part at the bottom */
-  .fu-hubbox { max-width: 520px; margin: 28px 0 8px; }
-  .fu-hb-h { display: flex; align-items: center; gap: 8px; color: var(--text); }
-  .fu-hb-h .sport-icon { width: 18px; height: 18px; flex: none; }
-  .fu-hb-ch { font-style: normal; margin-left: 6px; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
+  .fu-hubbox { max-width: 520px; }
+  .fu-hb-th { display: flex; justify-content: space-between; padding: 2px 0 8px; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--text-muted); }
+  .fu-hb-m { display: none; }
+  @media (max-width: 640px) { .fu-hb-d { display: none; } .fu-hb-m { display: inline; } }
   .fu-hb-none { margin: 4px 0 2px; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); color: var(--text-muted); }
   .fu-about { margin-top: 30px; max-width: 760px; }
   .fu-about h2 { margin: 26px 0 8px; font-family: var(--ff-display); font-size: var(--fs-section); font-weight: var(--fw-section); color: var(--accent-purple-text); }
@@ -4389,7 +4390,6 @@
   .fu-h-none { color: var(--text-muted); }
   @media (max-width: 640px) {
     .fu-page .fu-top { padding-top: 22px; }
-    .fu-page .tv-intro, .fu-page .tv-intro p { font-size: var(--fs-team); line-height: 1.5; }
     .fu-card { padding: 4px 12px; }
     .fu-head, .fu-row { gap: 6px; }
     .fu-row > .fu-i { display: none; }
@@ -4654,11 +4654,13 @@
   .pf-mv:disabled { opacity: 0.35; cursor: default; }
   /* make it yours (Chris, Dec 12; prefs.hint_html): the RTYB 101 page and the Odds index */
   .pf-hint { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 16px; margin: 14px 0; padding: 14px 16px; border: 1px solid var(--accent); border-radius: var(--card-radius); background: var(--panel); }
-  .pf-hint-t { flex: 1 1 260px; display: flex; flex-direction: column; gap: 4px; }
+  .pf-hint-t { flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
   .pf-hint-t b { font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); color: var(--text); }
   .pf-hint-t span { font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); color: var(--text-muted); }
-  .pf-hint-books { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
-  .pf-hint-books img { width: 24px; height: 24px; border-radius: 6px; }
+  .pf-hint-books { display: flex; flex-wrap: nowrap; gap: 6px; margin-top: 4px; overflow: hidden; min-width: 0; max-width: 100%; }   /* one row, then +N (Chris, Dec 15, option A) */
+  .pf-hint-books img { width: 24px; height: 24px; border-radius: 6px; flex: none; }
+  .pf-hint-books img[hidden] { display: none; }
+  .pf-hint-more { flex: none; display: inline-flex; align-items: center; justify-content: center; min-width: 24px; height: 24px; padding: 0 4px; box-sizing: border-box; border: 1px solid var(--card-border); border-radius: 6px; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); color: var(--text-muted); }
   .pf-hint .pf-card-go { text-decoration: none; }
   .cell.pf-nobook .ob-ln, .cell.pf-nobook .ob-pr { color: var(--text-muted); }
   /* the account menu: Complete your profile until setup is done, and a dot on the avatar */
