@@ -527,7 +527,7 @@ def pages(now_utc=None):
                 f'<p class="ix-sub bb-hub-sub">Every team&rsquo;s odds to {esc(WORDS[k][3])}, every book side by side. {"" if doc.get("manual") else "Updated "}{esc(updated_txt(doc))}.</p>'
                 f'{intro(slug)}{pills(root, k, keys)}</header>'
                 f'<div class="fu-grid"><div class="fu-main">{table(k, rows, doc, root, search=True)}'
-                f'<p class="tv-foot fu-foot">Odds are subject to change. Chance is the implied probability of the best price.</p>'
+                f'<p class="tv-foot fu-foot">{"Odds and team availability are subject to change." if k in ("ncaab", "ncaabase") else "Odds are subject to change."} Chance is the implied probability of the best price.</p>'
                 f'{seo_block(k, rows, doc, root, Y, md)}{faq_block(faq)}</div>{rail(root, k, data, today)}</div></div>')
         out.append((f'{slug}/futures/', f'{title.format(Y=Y)} ({md}) | Run To Your Bets', desc, body))
     if keys:
