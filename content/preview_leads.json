@@ -1462,5 +1462,61 @@
    "start": "2026-12-15T00:30:00Z",
    "trend": "EDM has gone BTTS No"
   }
+ },
+ "2026-12-15": {
+  "all": {
+   "away": "kennesaw-state-owls",
+   "chip": "KENN COVERED 1H SPREAD · 10 OF 12",
+   "home": "tulsa-golden-hurricane",
+   "id": "401874403",
+   "sport": "ncaaf",
+   "start": "2026-12-15T22:30Z",
+   "trend": "KENN has covered the 1st half spread"
+  },
+  "nba": {
+   "away": "sa",
+   "chip": "FADE TEAMS OFF A LOSS · GAME ML · 69% (116-53)",
+   "home": "cle",
+   "id": "401910115",
+   "sport": "nba",
+   "start": "2026-12-16T01:00Z",
+   "trend": "Fade teams off a loss (Game ML)"
+  },
+  "ncaab": {
+   "away": "incarnate-word-cardinals",
+   "chip": "TTU UNDER 1H TOTAL · 8 OF 10",
+   "home": "texas-tech-red-raiders",
+   "id": "401921137",
+   "sport": "ncaab",
+   "start": "2026-12-16T00:30Z",
+   "trend": "TTU has gone Under the 1st half total"
+  },
+  "ncaaf": {
+   "away": "toledo-rockets",
+   "chip": "GASO COVERED 1H SPREAD · 12 OF 13",
+   "home": "georgia-southern-eagles",
+   "id": "401874410",
+   "sport": "ncaaf",
+   "start": "2026-12-22T22:00Z",
+   "trend": "GASO has covered the 1st half spread"
+  },
+  "nfl": {
+   "away": "bal",
+   "chip": "BAL OVER 1Q TOTAL · 11 OF 13",
+   "home": "pit",
+   "id": "401873128",
+   "sport": "nfl",
+   "start": "2026-12-20T18:00Z",
+   "trend": "BAL has gone Over the 1st quarter total"
+  },
+  "nhl": {
+   "away": "SEA",
+   "chip": "SEA OVER 1.5 1P · 24 OF 31",
+   "home": "NSH",
+   "id": "2026020543",
+   "sport": "nhl",
+   "start": "2026-12-16T01:00:00Z",
+   "trend": "SEA has gone Over 1.5"
+  }
  }
 }
