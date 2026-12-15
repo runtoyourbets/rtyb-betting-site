@@ -1,0 +1,1 @@
+The 2027 Final Four takes place Saturday, April 3 and Monday, April 5, 2027, at Ford Field in Detroit, and listed below are the futures odds on which college team will win this year's national championship.

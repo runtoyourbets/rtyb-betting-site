@@ -524,14 +524,18 @@ scheduled task (Mondays 1:43 PM ET) tells Chris which manual files still need fr
 while the feed has none (WNBA: FanDuel + DraftKings; College World Series: FanDuel; Kalshi left out, a thin market, not a book);
 the page reads "{books} odds as of {date}", no Move column until an `open` is saved, "(may be out of date)" after 21 days. Footer link (Run To Your Bets column) and llms.txt once the pages are built.
 Dec 15 redesign (Chris; College Football first, then the rest): no rank or Move column (the `open` price is still saved),
-every book side by side (futures_pages.BOOK_ORDER: the majors first, the Odds page's logos; up to 6 on a computer, 4 on a
-tablet, 2 on phones, data-k), Chance and Best odds (price + book logo) before them, each team's best price outlined green
+every book side by side (futures_pages.BOOK_ORDER: the majors first, the Odds page's logos; up to 7 on a computer, 5 on a
+tablet, 3 on phones, data-k), Chance before them (no Best odds column, Chris Dec 15: the green outline is enough), each team's best price outlined green
 (--best); phones: the team code with the chance under it. A search on sport pages (fu-q); college sports show 50, then
 Show all teams; pro sports every team; no team counts anywhere. Icon pills (sport_icon, a trophy for All futures). A
 right rail from 1100px: every other sport's top 3. Under the table "Odds are subject to change.", then a written section
 from the day's prices (who's favored, how the playoff works: futures_pages.ABOUT, how to read the odds, the widest gap
 between books on a top-10 team, the book with the most best prices, the field's total implied chance), Keep going pills,
-FAQ (+ which book, do odds change after I bet). Still to come: Chris's intros (content/futures/{slug}.md) and each
+FAQ (+ which book, do odds change after I bet). Dec 15, later: intros in Chris's pattern (content/futures/{slug}.md: "The
+{event} takes place {date}, at {venue} in {city}, and listed below are the futures odds on which ... will be this year's
+champion"; date and venue only where they're set: CFP Jan 25 2027 Allegiant Stadium, Super Bowl LXI Feb 14 2027 SoFi, Final
+Four Apr 3 and 5 2027 Ford Field, MCWS from Jun 18 2027 Charles Schwab Field; NBA, NHL, MLB, WNBA without), Movers (once a
+week of saved prices), When to bet futures. Update the dates each season. Still to come: each
 sport's history (past champions); the WNBA's Houston Comets logo.
 
 ## About page

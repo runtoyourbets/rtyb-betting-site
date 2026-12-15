@@ -1,0 +1,1 @@
+The 2027 Men's College World Series begins Friday, June 18, 2027, at Charles Schwab Field in Omaha, Nebraska, and listed below are the futures odds on which college team will be this year's national champion.

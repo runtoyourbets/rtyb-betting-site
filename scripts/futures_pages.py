@@ -241,13 +241,12 @@ def table(key, rows, doc, root, limit=None, search=False):
                         for n, b in enumerate(cols))
         q = f'{name} {sp.code(slug) if slug else ""}'.lower()
         lis.append(f'<li class="fu-row" data-q="{esc(q)}"{hide}>{team_cell(sp, name, slug, root, ch)}'
-                   f'<span class="fu-i">{esc(ch)}</span>'
-                   f'<span class="fu-p"><b>{price_txt(p)}</b>{book_logo(doc, bk, root, "fu-plogo")}</span>{cells}</li>')
+                   f'<span class="fu-i">{esc(ch)}</span>{cells}</li>')
     more = ''
     if cap and len(rows) > cap:
         more = ('<button type="button" class="seg-btn bb-past-more fu-more" onclick="var l=this.parentNode.querySelector(\'.fu-list\');'
                 'l.querySelectorAll(\'.fu-row[hidden]\').forEach(function(r){r.hidden=false});l.dataset.all=1;this.remove()">Show all teams</button>')
-    head = ('<div class="fu-head"><span class="fu-th-t">Team</span><span class="fu-i">Chance</span><span class="fu-p">Best odds</span>'
+    head = ('<div class="fu-head"><span class="fu-th-t">Team</span><span class="fu-i">Chance</span>'
             + ''.join(f'<span class="fu-bk" data-k="{n + 1}">{book_logo(doc, b, root)}</span>' for n, b in enumerate(cols)) + '</div>')
     find = ''
     if search:
@@ -294,17 +293,21 @@ def rail(root, cur, data, today):
 
 # A line about each sport's prize for the page's About (Chris, Dec 15: "better SEO at the bottom")
 ABOUT = {
-    'ncaaf': ('The College Football Playoff decides the national champion. The committee seeds the field, the top seeds get a '
-              'bye, the first round is played on campus, and the quarterfinals and semifinals are New Year\'s Six bowls before the '
-              'national championship game in January. Once the bracket is set, these prices are odds to win three or four '
-              'straight games, not just the next one.'),
-    'nfl': 'The Super Bowl ends the NFL season in February, after a 14-team playoff where only the top seed in each conference gets a bye.',
-    'nba': 'The NBA Finals end a playoff of four best-of-seven rounds, with the play-in tournament setting the last seeds in each conference.',
-    'nhl': 'The Stanley Cup goes to the team that wins four best-of-seven rounds, 16 wins in all, from 16 playoff teams.',
+    'ncaaf': ('The College Football Playoff is 12 teams: the five highest-ranked conference champions and the next seven '
+              'highest-ranked teams, with the committee\'s top four seeds getting a bye. The first round is played on campus, '
+              'the quarterfinals and semifinals are New Year\'s Six bowls, and the national championship is Monday, Jan. 25, '
+              '2027, at Allegiant Stadium in Las Vegas. Once the bracket is set, a futures price is the odds of winning three '
+              'or four straight games, not just the next one.'),
+    'nfl': ('Super Bowl LXI is Sunday, Feb. 14, 2027, at SoFi Stadium in Inglewood, California. Fourteen teams make the NFL '
+            'playoff, and only the top seed in each conference gets a bye, so most teams need four straight wins to lift the Lombardi Trophy.'),
+    'nba': 'The NBA Finals end four best-of-seven rounds, 16 wins in all, with the play-in tournament setting the last seeds in each conference.',
+    'nhl': 'The Stanley Cup goes to the team that wins four best-of-seven rounds, 16 wins in all, from a 16-team playoff.',
     'mlb': 'The World Series ends a 12-team MLB playoff; the top two seeds in each league skip the Wild Card round.',
-    'ncaab': 'March Madness is single elimination: one loss and you are out, so even the favorite has to win six straight games to cut down the nets.',
-    'wnba': 'The WNBA Finals end a playoff of best-of series between the league\'s top teams.',
-    'ncaabase': 'The College World Series in Omaha ends a 64-team NCAA tournament of regionals and super regionals.',
+    'ncaab': ('March Madness is single elimination: one loss and you are out. The 2027 tournament is the first with 76 teams, '
+              'and the Final Four is Saturday, April 3 and Monday, April 5, 2027, at Ford Field in Detroit.'),
+    'wnba': 'The WNBA Finals end the league\'s playoff, a run of best-of series between its top teams.',
+    'ncaabase': ('The road to Omaha runs through 16 regionals and 8 super regionals before the eight-team Men\'s College World '
+                 'Series at Charles Schwab Field, starting Friday, June 18, 2027.'),
 }
 
 
@@ -354,6 +357,23 @@ def seo_block(key, rows, doc, root, Y, md):
         paras.append(f'<p>Today {esc(book_name(doc, b))} has the best price on more teams than any other book. '
                      + (f'Added up, the best prices imply a {round(tot)}% chance for the field. Anything over 100% is the books&rsquo; margin, '
                         'so the true chances are a little lower than the ones shown.</p>' if tot > 100 else '</p>'))
+    # movers since we started saving prices (once there's a week of them)
+    try:
+        since = datetime.strptime(doc.get('opened') or '', '%Y-%m-%d').date()
+    except Exception:
+        since = None
+    if since and (datetime.now(front.ET).date() - since).days >= 7:
+        mv = [(implied(r[2]) - implied(r[4]), r) for r in rows[:25] if r[4] is not None and r[4] != r[2]]
+        mv.sort(key=lambda x: -abs(x[0]))
+        if mv:
+            when = since.strftime('%b ') + str(since.day)
+            bits = [f'{nm(r)} {"shortened" if d > 0 else "drifted"} from {price_txt(r[4])} to {price_txt(r[2])}' for d, r in mv[:3]]
+            paras += ['<h2>Movers</h2>', f'<p>Since we started tracking on {esc(when)}: {esc("; ".join(bits))}. A shorter price means the books think the team&rsquo;s chances went up.</p>']
+    paras += ['<h2>When to bet futures</h2>',
+              '<p>Books post next season&rsquo;s prices right after the last champion is crowned, and they move most after big '
+              'results, injuries and once the playoff field is set. A long shot that keeps winning gets shorter every week, so the '
+              'value is usually early; a favorite rarely gets cheaper. Some books only list the contenders: a dash means that book '
+              'has no price on the team.</p>']
     slug = sports.BY_KEY[key]['slug']
     nm_s = sports.BY_KEY[key].get('menu_label') or sports.BY_KEY[key]['label']
     links = [(f'{root}{slug}/odds/', f'{nm_s} odds'), (f'{root}{slug}/teams/', f'{nm_s} teams'),

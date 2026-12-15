@@ -1,0 +1,1 @@
+The 2026-27 College Football Playoff National Championship takes place Monday, Jan. 25, 2027, at Allegiant Stadium in Las Vegas, and listed below are the futures odds on which college team will be this year's national champion.
