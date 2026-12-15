@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-15T12:38Z",
+ "fetched": "2026-12-15T13:03Z",
  "days": {
   "2026-12-15": [
    {
@@ -7,13 +7,13 @@
     "home": "CBJ",
     "start": "2026-12-16T00:00:00.000Z",
     "ag": {
-     "name": "Pyotr Kochetkov",
+     "name": "Brandon Bussi",
      "status": "projected",
      "news": null,
      "src": null
     },
     "hg": {
-     "name": "Jet Greaves",
+     "name": "Cam Talbot",
      "status": "projected",
      "news": null,
      "src": null
@@ -47,7 +47,7 @@
      "src": null
     },
     "hg": {
-     "name": "Sergei Murashov",
+     "name": "Arturs Silovs",
      "status": "projected",
      "news": null,
      "src": null
@@ -58,7 +58,7 @@
     "home": "NJ",
     "start": "2026-12-16T00:00:00.000Z",
     "ag": {
-     "name": "Dylan Garand",
+     "name": "Joonas Korpisalo",
      "status": "projected",
      "news": null,
      "src": null
@@ -75,13 +75,13 @@
     "home": "BUF",
     "start": "2026-12-16T00:00:00.000Z",
     "ag": {
-     "name": "Devin Cooley",
+     "name": "Dustin Wolf",
      "status": "projected",
      "news": null,
      "src": null
     },
     "hg": {
-     "name": "Colten Ellis",
+     "name": "Ukko-Pekka Luukkonen",
      "status": "projected",
      "news": null,
      "src": null
@@ -92,13 +92,13 @@
     "home": "DET",
     "start": "2026-12-16T00:30:00.000Z",
     "ag": {
-     "name": "Anton Forsberg",
+     "name": "Darcy Kuemper",
      "status": "projected",
      "news": null,
      "src": null
     },
     "hg": {
-     "name": "Daniil Tarasov",
+     "name": "Michal Postava",
      "status": "projected",
      "news": null,
      "src": null
@@ -126,7 +126,7 @@
     "home": "STL",
     "start": "2026-12-16T01:00:00.000Z",
     "ag": {
-     "name": "Nico Daws",
+     "name": "Stuart Skinner",
      "status": "projected",
      "news": null,
      "src": null
@@ -166,7 +166,7 @@
      "src": null
     },
     "hg": {
-     "name": "Karel Vejmelka",
+     "name": "Sebastian Cossa",
      "status": "projected",
      "news": null,
      "src": null
@@ -196,7 +196,7 @@
     "home": "PHI",
     "start": "2026-12-17T00:30:00.000Z",
     "ag": {
-     "name": "Dylan Garand",
+     "name": "Joonas Korpisalo",
      "status": "projected",
      "news": null,
      "src": null
