@@ -4321,7 +4321,9 @@ __THEME_HEAD__
   /* Futures odds (scripts/futures_pages.py, Chris Dec 14; Dec 15: every book side by side, a right rail of the other
      sports' top 3, a search, icon pills). Book columns show 7 on a computer, 5 on a tablet, 3 on phones (data-k); no Best odds column (Dec 15): the green outline. */
   .fu-page .fu-top { padding-top: 22px; }
-  .fu-page .fu-top .bb-hub-sub { margin-bottom: 14px; }
+  .fu-page .fu-top .bb-hub-sub { margin-bottom: 6px; }
+  .fu-page .fu-top .tv-intro { margin: 6px 0 6px; }
+  .fu-upd { margin: 0 0 16px; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
   .fu-pills { gap: 8px 8px; margin: 4px 0 20px; }
   .fu-pill { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; padding: 6px 14px 6px 10px; }
   .fu-pill .sport-icon { width: 18px; height: 18px; flex: none; }
@@ -4334,17 +4336,17 @@ __THEME_HEAD__
   .fu-card { background: var(--panel); border: 1px solid var(--card-border); border-radius: var(--card-radius); padding: 4px 16px; }
   .fu-head, .fu-row { display: flex; align-items: center; gap: 8px; }
   .fu-head { padding: 12px 0 8px; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--text-muted); }
-  .fu-th-t { flex: 0 1 260px; min-width: 0; }
+  .fu-th-t { flex: 0 1 220px; min-width: 0; }
   .fu-list { list-style: none; margin: 0; padding: 0; }
   .fu-row { padding: 9px 0; border-top: 1px solid var(--border-soft); }
   .fu-row[hidden] { display: none; }
-  .fu-team { flex: 0 1 260px; display: inline-flex; align-items: center; gap: 10px; min-width: 0; font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); color: var(--text); text-decoration: none; }
+  .fu-team { flex: 0 1 220px; display: inline-flex; align-items: center; gap: 10px; min-width: 0; font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); color: var(--text); text-decoration: none; }
   .fu-nm { display: flex; flex-direction: column; min-width: 0; }
   .fu-nm-d { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .fu-nm-m, .fu-ch-m { display: none; }
   .fu-ch-m { font-style: normal; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
   a.fu-team:hover { color: var(--accent); }
-  .fu-i { flex: none; width: 56px; text-align: right; font-family: var(--ff-body); font-size: var(--fs-num); font-weight: var(--fw-num); color: var(--text); }
+  .fu-i { flex: none; width: 52px; text-align: left; font-family: var(--ff-body); font-size: var(--fs-num); font-weight: var(--fw-num); color: var(--text); }
   .fu-p { flex: none; width: 96px; display: flex; align-items: center; justify-content: center; gap: 6px; }
   .fu-head .fu-p, .fu-head .fu-i { font-weight: var(--fw-label); font-size: var(--fs-label); color: var(--text-muted); }
   .fu-p b { font-family: var(--ff-body); font-size: var(--fs-num); font-weight: var(--fw-num); color: var(--text); }
@@ -4382,7 +4384,7 @@ __THEME_HEAD__
   .fu-about .gd-pill { padding-left: 14px; }
   .fu-about p a, .fu-hist a { color: var(--accent-purple-text); text-decoration: none; }
   .fu-about p a:hover, .fu-hist a:hover { text-decoration: underline; }
-  .fu-hist { width: 100%; max-width: 480px; border-collapse: collapse; margin: 4px 0 8px; background: var(--panel); border: 1px solid var(--card-border); border-radius: var(--card-radius); overflow: hidden; }
+  .fu-hist { width: 100%; min-width: 0; max-width: 480px; table-layout: fixed; border-collapse: collapse; margin: 4px 0 8px; background: var(--panel); border: 1px solid var(--card-border); border-radius: var(--card-radius); overflow: hidden; }
   .fu-hist th { padding: 10px 14px; text-align: left; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--text-muted); }
   .fu-hist td { padding: 8px 14px; border-top: 1px solid var(--border-soft); font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-num); color: var(--text); }
   .fu-hist td:first-child { width: 70px; color: var(--text-muted); }

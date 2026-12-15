@@ -173,7 +173,7 @@ def team_cell(sp, name, slug, root, chance=''):
     """Logo + the name (pro: nickname; college: school) on a computer, the code on phones; the chance under the code on phones."""
     ch = f'<em class="fu-ch-m">{chance}</em>' if chance else ''
     if slug:
-        nick = sp.team(slug).get('short') or name
+        nick = sp.full_name(slug) if sp.key not in sports.COLLEGE else (sp.team(slug).get('short') or name)   # Chris, Dec 15: pro teams spelled out
         code = sp.code(slug)
         href = sp.team_href(slug, root) if hasattr(sp, 'team_href') else ''
         label = (f'{sp.badge(slug, 24, root)}<span class="fu-nm"><span class="fu-nm-d">{esc(nick)}</span>'
@@ -524,8 +524,9 @@ def pages(now_utc=None):
             faq.append((f'Who won the {history(k).get("label") or prize} last year?', f'The {last[1]}, in {last[0]}.'))
         body = (lambda root, k=k, rows=rows, doc=doc, h1=h1, Y=Y, faq=faq, slug=slug:
                 f'<div class="bb-hub tv-page fu-page"><header class="fu-top"><h1 class="pv-h1 bb-hub-h1">{esc(h1.format(Y=Y))}</h1>'
-                f'<p class="ix-sub bb-hub-sub">Every team&rsquo;s odds to {esc(WORDS[k][3])}, every book side by side. {"" if doc.get("manual") else "Updated "}{esc(updated_txt(doc))}.</p>'
-                f'{intro(slug)}{pills(root, k, keys)}</header>'
+                + (intro(slug) or f'<p class="ix-sub bb-hub-sub">Every team&rsquo;s odds to {esc(WORDS[k][3])}, every book side by side.</p>')
+                + f'<p class="fu-upd">{"" if doc.get("manual") else "Updated "}{esc(updated_txt(doc))}.</p>'
+                f'{pills(root, k, keys)}</header>'
                 f'<div class="fu-grid"><div class="fu-main">{table(k, rows, doc, root, search=True)}'
                 f'<p class="tv-foot fu-foot">{"Odds and team availability are subject to change." if k in ("ncaab", "ncaabase") else "Odds are subject to change."} Chance is the implied probability of the best price.</p>'
                 f'{seo_block(k, rows, doc, root, Y, md)}{faq_block(faq)}</div>{rail(root, k, data, today)}</div></div>')
