@@ -1,0 +1,470 @@
+{
+ "at": "2026-12-15T01:23Z",
+ "keys": [
+  {
+   "key": "americanfootball_ncaaf",
+   "ours": "ncaaf",
+   "title": "NCAAF",
+   "description": "US College Football",
+   "active": true,
+   "has_outrights": false
+  },
+  {
+   "key": "americanfootball_ncaaf_championship_winner",
+   "ours": "ncaaf",
+   "title": "NCAAF Championship Winner",
+   "description": "US College Football Championship Winner",
+   "active": true,
+   "has_outrights": true
+  },
+  {
+   "key": "americanfootball_ncaaf_fcs",
+   "ours": "ncaaf",
+   "title": "NCAAF FCS",
+   "description": "US College Football, FCS",
+   "active": false,
+   "has_outrights": false
+  },
+  {
+   "key": "americanfootball_nfl",
+   "ours": "nfl",
+   "title": "NFL",
+   "description": "US Football",
+   "active": true,
+   "has_outrights": false
+  },
+  {
+   "key": "americanfootball_nfl_preseason",
+   "ours": "nfl",
+   "title": "NFL Preseason",
+   "description": "US Football",
+   "active": false,
+   "has_outrights": false
+  },
+  {
+   "key": "americanfootball_nfl_super_bowl_winner",
+   "ours": "nfl",
+   "title": "NFL Super Bowl Winner",
+   "description": "Super Bowl Winner 2026/2027",
+   "active": true,
+   "has_outrights": true
+  },
+  {
+   "key": "baseball_mlb",
+   "ours": "mlb",
+   "title": "MLB",
+   "description": "Major League Baseball",
+   "active": false,
+   "has_outrights": false
+  },
+  {
+   "key": "baseball_mlb_preseason",
+   "ours": "mlb",
+   "title": "MLB Preseason",
+   "description": "Major League Baseball",
+   "active": false,
+   "has_outrights": false
+  },
+  {
+   "key": "baseball_mlb_world_series_winner",
+   "ours": "mlb",
+   "title": "MLB World Series Winner",
+   "description": "World Series Winner 2026",
+   "active": false,
+   "has_outrights": true
+  },
+  {
+   "key": "baseball_ncaa",
+   "ours": "ncaabase",
+   "title": "NCAA Baseball",
+   "description": "US College Baseball",
+   "active": false,
+   "has_outrights": false
+  },
+  {
+   "key": "basketball_nba",
+   "ours": "nba",
+   "title": "NBA",
+   "description": "US Basketball",
+   "active": true,
+   "has_outrights": false
+  },
+  {
+   "key": "basketball_nba_all_stars",
+   "ours": "nba",
+   "title": "NBA All Star",
+   "description": "NBA - All Star Weekend",
+   "active": false,
+   "has_outrights": false
+  },
+  {
+   "key": "basketball_nba_championship_winner",
+   "ours": "nba",
+   "title": "NBA Championship Winner",
+   "description": "Championship Winner 2026/2027",
+   "active": true,
+   "has_outrights": true
+  },
+  {
+   "key": "basketball_nba_preseason",
+   "ours": "nba",
+   "title": "NBA Preseason",
+   "description": "US Basketball",
+   "active": false,
+   "has_outrights": false
+  },
+  {
+   "key": "basketball_nba_summer_league",
+   "ours": "nba",
+   "title": "NBA Summer League",
+   "description": "US Basketball",
+   "active": false,
+   "has_outrights": false
+  },
+  {
+   "key": "basketball_ncaab",
+   "ours": "ncaab",
+   "title": "NCAAB",
+   "description": "US College Basketball",
+   "active": true,
+   "has_outrights": false
+  },
+  {
+   "key": "basketball_ncaab_championship_winner",
+   "ours": "ncaab",
+   "title": "NCAAB Championship Winner",
+   "description": "US College Basketball Championship Winner",
+   "active": true,
+   "has_outrights": true
+  },
+  {
+   "key": "basketball_wnba",
+   "ours": "wnba",
+   "title": "WNBA",
+   "description": "US Basketball",
+   "active": false,
+   "has_outrights": false
+  },
+  {
+   "key": "icehockey_nhl",
+   "ours": "nhl",
+   "title": "NHL",
+   "description": "US Ice Hockey",
+   "active": true,
+   "has_outrights": false
+  },
+  {
+   "key": "icehockey_nhl_championship_winner",
+   "ours": "nhl",
+   "title": "NHL Championship Winner",
+   "description": "Stanley Cup Winner 2026/2027",
+   "active": true,
+   "has_outrights": true
+  },
+  {
+   "key": "icehockey_nhl_preseason",
+   "ours": "nhl",
+   "title": "NHL Preseason",
+   "description": "US Ice Hockey",
+   "active": false,
+   "has_outrights": false
+  }
+ ],
+ "markets": {
+  "americanfootball_ncaaf_championship_winner": {
+   "events": 1,
+   "event_titles": [
+    "NCAAF Championship Winner"
+   ],
+   "books": [
+    "betmgm",
+    "betonlineag",
+    "betrivers",
+    "circasports",
+    "draftkings",
+    "fanduel"
+   ],
+   "outcomes": 12,
+   "favorites": [
+    [
+     "Georgia Bulldogs",
+     118
+    ],
+    [
+     "Notre Dame Fighting Irish",
+     350
+    ],
+    [
+     "Texas Longhorns",
+     950
+    ],
+    [
+     "Miami Hurricanes",
+     1200
+    ],
+    [
+     "Utah Utes",
+     2000
+    ],
+    [
+     "Wake Forest Demon Deacons",
+     2000
+    ],
+    [
+     "Tennessee Volunteers",
+     2800
+    ],
+    [
+     "Indiana Hoosiers",
+     3000
+    ],
+    [
+     "Iowa Hawkeyes",
+     5000
+    ],
+    [
+     "Texas Tech Red Raiders",
+     7000
+    ]
+   ],
+   "last_update": "2026-12-15T01:22:21Z"
+  },
+  "americanfootball_nfl_super_bowl_winner": {
+   "events": 1,
+   "event_titles": [
+    "NFL Super Bowl Winner"
+   ],
+   "books": [
+    "betmgm",
+    "betonlineag",
+    "betrivers",
+    "bovada",
+    "circasports",
+    "draftkings",
+    "espnbet",
+    "fanduel",
+    "lowvig"
+   ],
+   "outcomes": 26,
+   "favorites": [
+    [
+     "San Francisco 49ers",
+     300
+    ],
+    [
+     "Buffalo Bills",
+     525
+    ],
+    [
+     "Chicago Bears",
+     800
+    ],
+    [
+     "Kansas City Chiefs",
+     1000
+    ],
+    [
+     "Jacksonville Jaguars",
+     1200
+    ],
+    [
+     "Cincinnati Bengals",
+     1400
+    ],
+    [
+     "Denver Broncos",
+     1800
+    ],
+    [
+     "Seattle Seahawks",
+     2000
+    ],
+    [
+     "Minnesota Vikings",
+     2000
+    ],
+    [
+     "Detroit Lions",
+     2300
+    ]
+   ],
+   "last_update": "2026-12-15T01:22:47Z"
+  },
+  "basketball_nba_championship_winner": {
+   "events": 1,
+   "event_titles": [
+    "NBA Championship Winner"
+   ],
+   "books": [
+    "betmgm",
+    "betonlineag",
+    "betrivers",
+    "circasports",
+    "espnbet",
+    "fanduel"
+   ],
+   "outcomes": 30,
+   "favorites": [
+    [
+     "San Antonio Spurs",
+     270
+    ],
+    [
+     "Boston Celtics",
+     850
+    ],
+    [
+     "Philadelphia 76ers",
+     1000
+    ],
+    [
+     "Oklahoma City Thunder",
+     1100
+    ],
+    [
+     "Minnesota Timberwolves",
+     1200
+    ],
+    [
+     "New York Knicks",
+     1300
+    ],
+    [
+     "Houston Rockets",
+     1300
+    ],
+    [
+     "Los Angeles Lakers",
+     2200
+    ],
+    [
+     "Detroit Pistons",
+     2700
+    ],
+    [
+     "Toronto Raptors",
+     2800
+    ]
+   ],
+   "last_update": "2026-12-15T01:21:25Z"
+  },
+  "basketball_ncaab_championship_winner": {
+   "events": 1,
+   "event_titles": [
+    "NCAAB Championship Winner"
+   ],
+   "books": [
+    "betmgm",
+    "betrivers",
+    "circasports",
+    "draftkings",
+    "espnbet",
+    "fanatics",
+    "fanduel",
+    "williamhill_us"
+   ],
+   "outcomes": 361,
+   "favorites": [
+    [
+     "Illinois Fighting Illini",
+     350
+    ],
+    [
+     "Houston Cougars",
+     950
+    ],
+    [
+     "Duke Blue Devils",
+     1000
+    ],
+    [
+     "Florida Gators",
+     1500
+    ],
+    [
+     "Kansas Jayhawks",
+     1800
+    ],
+    [
+     "UConn Huskies",
+     2000
+    ],
+    [
+     "Arizona Wildcats",
+     2000
+    ],
+    [
+     "Texas Longhorns",
+     2300
+    ],
+    [
+     "Vanderbilt Commodores",
+     2600
+    ],
+    [
+     "Michigan St Spartans",
+     3000
+    ]
+   ],
+   "last_update": "2026-12-15T01:23:04Z"
+  },
+  "icehockey_nhl_championship_winner": {
+   "events": 1,
+   "event_titles": [
+    "NHL Championship Winner"
+   ],
+   "books": [
+    "betmgm",
+    "betonlineag",
+    "betrivers",
+    "circasports",
+    "espnbet",
+    "fanduel"
+   ],
+   "outcomes": 32,
+   "favorites": [
+    [
+     "Carolina Hurricanes",
+     550
+    ],
+    [
+     "Colorado Avalanche",
+     900
+    ],
+    [
+     "Minnesota Wild",
+     950
+    ],
+    [
+     "Edmonton Oilers",
+     1000
+    ],
+    [
+     "New Jersey Devils",
+     1100
+    ],
+    [
+     "Florida Panthers",
+     1100
+    ],
+    [
+     "Vegas Golden Knights",
+     1200
+    ],
+    [
+     "Tampa Bay Lightning",
+     1200
+    ],
+    [
+     "Dallas Stars",
+     1800
+    ],
+    [
+     "Ottawa Senators",
+     2000
+    ]
+   ],
+   "last_update": "2026-12-15T01:23:03Z"
+  }
+ }
+}
