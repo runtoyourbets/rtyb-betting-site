@@ -4309,11 +4309,11 @@
   .bb-au-about { margin-top: 28px; }
   /* Futures odds (scripts/futures_pages.py, Chris Dec 14; Dec 15: every book side by side, a right rail of the other
      sports' top 3, a search, icon pills). Book columns show 7 on a computer, 5 on a tablet, 3 on phones (data-k); no Best odds column (Dec 15): the green outline. */
-  .fu-page .fu-top { padding-top: 22px; }
+  .fu-page .fu-top { padding-top: 34px; }
   .fu-page .fu-top .bb-hub-sub { margin-bottom: 6px; }
   .fu-page .fu-top .tv-intro { margin: 6px 0 6px; }
   .fu-upd { margin: 0 0 16px; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
-  .fu-pills { gap: 8px 8px; margin: 4px 0 20px; }
+  .fu-pills { gap: 8px 8px; margin: 10px 0 26px; }
   .fu-pill { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; padding: 6px 14px 6px 10px; }
   .fu-pill .sport-icon { width: 18px; height: 18px; flex: none; }
   .fu-pill .fu-trophy { color: var(--gold); }
@@ -4332,7 +4332,8 @@
   .fu-team { flex: 0 1 220px; display: inline-flex; align-items: center; gap: 10px; min-width: 0; font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); color: var(--text); text-decoration: none; }
   .fu-nm { display: flex; flex-direction: column; min-width: 0; }
   .fu-nm-d { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .fu-nm-m, .fu-ch-m { display: none; }
+  .fu-nm-m, .fu-nm-f, .fu-ch-m, .fu-th-m { display: none; }
+  .fu-th-m { margin-top: 2px; }
   .fu-ch-m { font-style: normal; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
   a.fu-team:hover { color: var(--accent); }
   .fu-i { flex: none; width: 52px; text-align: left; font-family: var(--ff-body); font-size: var(--fs-num); font-weight: var(--fw-num); color: var(--text); }
@@ -4349,7 +4350,8 @@
   .fu-bk[data-k="8"], .fu-bk[data-k="9"], .fu-bk[data-k="10"], .fu-bk[data-k="11"], .fu-bk[data-k="12"] { display: none; }
   @media (max-width: 899px) { .fu-bk[data-k="6"], .fu-bk[data-k="7"] { display: none; } }
   .fu-more { margin-top: 12px; }
-  .fu-foot { margin-top: 14px; }
+  .fu-foot { margin-top: 14px; display: flex; flex-direction: column; gap: 2px; }
+  .fu-foot p, .fu-foot .fu-upd { margin: 0; }
   .fu-sec { margin-top: 18px; }
   .fu-sec-more { display: inline-block; margin-top: 10px; }
   /* the rail: each other sport's top 3 */
@@ -4367,6 +4369,11 @@
   .fu-r-team span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .fu-r-p { font-family: var(--ff-body); font-size: var(--fs-num); font-weight: var(--fw-num); color: var(--text); }
   /* the written part at the bottom */
+  .fu-hubbox { max-width: 520px; margin: 28px 0 8px; }
+  .fu-hb-h { display: flex; align-items: center; gap: 8px; color: var(--text); }
+  .fu-hb-h .sport-icon { width: 18px; height: 18px; flex: none; }
+  .fu-hb-ch { font-style: normal; margin-left: 6px; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
+  .fu-hb-none { margin: 4px 0 2px; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); color: var(--text-muted); }
   .fu-about { margin-top: 30px; max-width: 760px; }
   .fu-about h2 { margin: 26px 0 8px; font-family: var(--ff-display); font-size: var(--fs-section); font-weight: var(--fw-section); color: var(--accent-purple-text); }
   .fu-about p { margin: 0 0 12px; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); line-height: 1.6; color: var(--text-muted); }
@@ -4376,17 +4383,21 @@
   .fu-hist { width: 100%; min-width: 0; max-width: 480px; table-layout: fixed; border-collapse: collapse; margin: 4px 0 8px; background: var(--panel); border: 1px solid var(--card-border); border-radius: var(--card-radius); overflow: hidden; }
   .fu-hist th { padding: 10px 14px; text-align: left; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--text-muted); }
   .fu-hist td { padding: 8px 14px; border-top: 1px solid var(--border-soft); font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-num); color: var(--text); }
-  .fu-hist td:first-child { width: 70px; color: var(--text-muted); }
+  .fu-hist th:first-child, .fu-hist td:first-child { width: 70px; }
+  .fu-hist td:first-child { color: var(--text-muted); }
   .fu-h-team { display: inline-flex; align-items: center; gap: 8px; }
   .fu-h-none { color: var(--text-muted); }
   @media (max-width: 640px) {
-    .fu-page .fu-top { padding-top: 12px; }
+    .fu-page .fu-top { padding-top: 22px; }
+    .fu-page .tv-intro, .fu-page .tv-intro p { font-size: var(--fs-team); line-height: 1.5; }
     .fu-card { padding: 4px 12px; }
     .fu-head, .fu-row { gap: 6px; }
     .fu-row > .fu-i { display: none; }
     .fu-head > .fu-i { display: none; }
     .fu-nm-d { display: none; }
-    .fu-nm-m, .fu-ch-m { display: block; }
+    .fu-nm-m, .fu-ch-m, .fu-th-m { display: block; }
+    .fu-few .fu-nm-m { display: none; }
+    .fu-few .fu-nm-f { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .fu-p { width: 76px; }
     .fu-th-t, .fu-team { flex: 1 1 auto; }
     .fu-bk { flex: none; width: 56px; min-width: 0; }
