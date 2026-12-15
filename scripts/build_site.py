@@ -1040,6 +1040,10 @@ def sport_app_body(sp, section, after=''):
     # Line Check: Top Moves stacked under it
     bn = bignums.odds_top(sp, datetime.now(timezone.utc), '__ROOT__/') if section == 'odds' else ''
     chips = bignums.odds_chips(bool(bn)) if section == 'odds' else ''
+    if section == 'odds':   # the Futures pill under RTYB 101 (Chris, Dec 15)
+        import futures_pages
+        if futures_pages.has_page(sp['key']):
+            chips = f'<div class="fu-ft-row">{futures_pages.odds_pill("__ROOT__" + sp["slug"] + "/futures/")}</div>' + chips
     under = (bn + (bignums.ODDS_JS if bn else '') + bignums.top_moves([sp], '__ROOT__/')) if section == 'odds' else ''
     return (chips + (trends_tabs_html(sp, 'trends') if section == 'trends' else '') + f'<div id="sportApp" data-section="{section}"><div class="no-games-note">Loading&hellip;</div>'
             f'<noscript>This page needs JavaScript.</noscript></div>' + under + after + how_to_read_html(sp, section)

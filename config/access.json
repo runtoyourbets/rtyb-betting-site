@@ -40,11 +40,11 @@
     },
     "sport.picks": {
       "guest": 1,
-      "free": 4,
+      "free": 3,
       "premium": null,
-      "_free": "Chris, Dec 2: Stacked (the view it opens on) 1 open + 1 free, then only 2 more free picks across all the other narratives (budget, at most 2 open a narrative); a pick unlocked under one narrative is unlocked everywhere it appears"
+      "_free": "Chris, Dec 15: the Trends rule (1 open, 3 with a free account, the rest Premium) for the whole page, a total across every narrative (budget). Was 4 (Dec 2)."
     },
-    "_sport_streaks": "Sport Streaks pages (Chris, Dec 2): Top Streaks of the Day Guest - Free - Premium; In Play Today (All and Up Next) and Still Running Guest - Free - Free, the rest Premium; Season's Longest the same (Chris, Dec 2).",
+    "_sport_streaks": "Sport Streaks pages (Chris, Dec 2; Dec 15: the Trends rule): each section 1 open, up to its free count with a free account, the rest Premium, a total across every pill and sort (budget), not per view.",
     "sport.streaks.top": {
       "guest": 1,
       "free": 2,
@@ -395,7 +395,11 @@
       "sport.trends.matchup",
       "sport.trends.team",
       "sport.trends.league",
-      "sport.picks"
+      "sport.picks",
+      "sport.streaks.top",
+      "sport.streaks.inplay",
+      "sport.streaks.running",
+      "sport.streaks.longest"
     ],
     "per_list": {
       "sport.picks": 2

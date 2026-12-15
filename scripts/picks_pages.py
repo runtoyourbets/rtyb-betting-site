@@ -347,7 +347,7 @@ def card(sport, p, root, lead=None, hidden=False):
 
 BODIES = {}   # card key -> the card's pick, price and stats (picks/cards.json)
 PREMIUM_BODIES = {}   # every card's (the private repo's picks/cards.json: Premium lockdown, Dec 11)
-FREE_PER_SPORT = 4    # config/access.json sport.picks Free count: these picks' bodies stay public
+FREE_PER_SPORT = 3    # config/access.json sport.picks Free count (Chris, Dec 15: 4 -> 3, the Trends rule): these picks' bodies stay public
 _FREE = None
 
 

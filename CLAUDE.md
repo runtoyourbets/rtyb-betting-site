@@ -126,7 +126,7 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   the Odds page's #top-moves. Pills: All + each segment with a move. 5 cards a row on a computer, 3 stacked on phones,
   never more (Chris Dec 10: no arrows, no 10). From {slug}/linecheck.json (linecheck.sport_file adds as / hs / st / day / nb and
   logos {slug: [svg | d | l | '', color]}): each game's biggest move since the open, games still to start first (gone
-  at the start, the next slides up; fewer than 5: the latest started games fill the row, marked Started, Chris Dec 13), the soonest day with a move (football: the week's), ranked by size (points x2
+  at the start, the next slides up; Chris Dec 15: started games never show, no fill-ins; none to come: "No line moves available at this time." and Home drops that sport's pill), the soonest day with a move (football: the week's), ranked by size (points x2
   for spreads and totals, no-vig % / 2 for moneylines and price-only moves), the earlier start on a tie; college: 2+
   books. A card: segment + ATS / PL / RL / ML / O/U and the time, the logo and code the line moved toward (totals:
   both), then open -> now and the side in words (Chris, Dec 10): sides the team's nickname, college too (+1.5 -> -3
@@ -169,7 +169,7 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   to the private repo runtoyourbets/rtyb-premium (secret PREMIUM_TOKEN) before the pages go out. The Worker's
   /premium/h2h (Worker secret PREMIUM_TOKEN) hands them to a signed-in Premium or Comp member only; access_client.js
   premiumFill puts them back. A page kept between rewrites needs its bundle (h2h.premium_kept), else both are written
-  again. Stage 2, Picks (Dec 11): the public picks/cards.json keeps each sport's 4 free picks' bodies (picks_pages.free_ids);
+  again. Stage 2, Picks (Dec 11): the public picks/cards.json keeps each sport's 3 free picks' bodies (Chris, Dec 15: 4 -> 3; Picks and Streaks follow the Trends rule: 1 open, the free count with an account, a total across every view, config budget kinds) (picks_pages.free_ids);
   every card's are the private repo's picks/cards.json (Worker /premium/file; data-pk-prem cards are Premium); the full
   log is premium/picks_log_v2.json, the public picks_log_v2.json only picks whose game started (picks_v2.public_log).
   Stage 3 (Dec 11): team pages' Premium streaks and Team Trends (premium.split_team, bundle premium/h2h/{sport}/teams/
@@ -522,7 +522,7 @@ content/futures/{slug}.md (none yet). ESPN backup (Chris, Dec 14; fetch_futures.
 (`source: espn`) for MLB, WNBA and College Baseball where The Odds API has no prices; the API wins when it has some. A weekly
 scheduled task (Mondays 1:43 PM ET) tells Chris which manual files still need fresh odds. Hand-typed prices (Chris, Dec 14): content/futures/manual/{sport}.json {as_of, books, prices {team: {book: price}}}, used only
 while the feed has none (WNBA: FanDuel + DraftKings; College World Series: FanDuel; Kalshi left out, a thin market, not a book);
-the page reads "{books} odds as of {date}", no Move column until an `open` is saved, "(may be out of date)" after 21 days. Footer link (Run To Your Bets column) and llms.txt once the pages are built.
+the page reads "{books} odds as of {date}", no Move column until an `open` is saved, "(may be out of date)" after 21 days. Footer link (Run To Your Bets column) and llms.txt once the pages are built. Odds pages (Chris, Dec 15): a purple Futures pill with a gold trophy (futures_pages.odds_pill) under RTYB 101 on each sport's Odds page with a futures page, and above the books box on the Odds index.
 Dec 15 redesign (Chris; College Football first, then the rest): no rank or Move column (the `open` price is still saved),
 every book side by side (futures_pages.BOOK_ORDER: the majors first, the Odds page's logos; up to 7 on a computer, 5 on a
 tablet, 3 on phones, data-k), Chance before them (no Best odds column, Chris Dec 15: the green outline is enough), each team's best price outlined green

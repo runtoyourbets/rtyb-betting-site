@@ -1,7 +1,7 @@
 /* Line Check: Top Moves (Chris, Dec 10): part of assets/access.js (scripts/access.py adds it).
  * Draws into any <section data-top-moves data-tm-sports='[[slug, label], ...]'>: the biggest line moves
  * since the open, one per game (its biggest), games still to start first (a game drops off at its start,
- * the next slides up; fewer than 5 to come: the most recent started games fill the row, marked Started,
+ * the next slides up (Chris, Dec 15: started games never show; none to come: "No line moves available at this time."),
  * Chris Dec 13), the soonest day with a move to come (football: the week's), 5 at most (phones 3, no arrows; Chris Dec 10), ranked
  * by size (spreads and totals: points x2; moneylines and price-only moves: no-vig % / 2), the earlier
  * start on a tie. Pills: the sports (Home, when 2+ have moves), then All + each segment with a move.
@@ -86,12 +86,7 @@
         list = list.filter(function (r) { return (r.g.day || '') === first; });
       }
       list.sort(function (a, b) { return b.size - a.size || ((a.g.st || '') < (b.g.st || '') ? -1 : 1); });
-      list = list.slice(0, 5);
-      if (list.length < 5 && past && past.length) {
-        past = past.slice().sort(function (a, b) { return (b.g.day || '') < (a.g.day || '') ? -1 : (b.g.day || '') > (a.g.day || '') ? 1 : b.size - a.size; });
-        list = list.concat(past.slice(0, 5 - list.length));
-      }
-      return list;
+      return list.slice(0, 5);   // games still to start only (Chris, Dec 15: a game that's started never shows, no fill-ins)
     }
     var out = { all: trim(all, pastAll) };
     Object.keys(bySeg).concat(Object.keys(pastSeg)).forEach(function (s) { if (!out[s]) out[s] = trim(bySeg[s] || [], pastSeg[s]); });
@@ -151,7 +146,11 @@
         var mv = moves(L);
         if (mv.all.length) have.push({ slug: sports[i][0], label: sports[i][1], L: L, mv: mv });
       });
-      if (!have.length) return;
+      if (!have.length) {   // no moves for games to come (Chris, Dec 15): say so, no pills
+        body.innerHTML = '<p class="tm-note tm-none">No line moves available at this time.</p>';
+        sec.hidden = false;
+        return;
+      }
       var chip = document.querySelector('a[data-tm-chip]');
       if (chip) chip.hidden = false;
       var S = have[0], seg = 'all';
@@ -165,7 +164,7 @@
         var more = link ? '<div class="fr-links"><a class="fr-more" href="' + root() + S.slug + '/odds/#top-moves">All ' + esc(S.label) + ' moves &rarr;</a></div>' : '';
         body.innerHTML = '<div class="tm-bar">' + head + '</div>' +
           '<div class="tm-cards">' + list.map(function (r) { return card(S.L, r); }).join('') + '</div>' +
-          '<p class="tm-note">The biggest line moves since the open, one per game. Games still to come first; when there are fewer than 5, earlier games fill in, marked Started.</p>' + more;
+          '<p class="tm-note">The biggest line moves since the open, one per game, for games still to come.</p>' + more;
       }
       body.onclick = function (e) {
         var t = e.target.closest('[data-tm-seg],[data-tm-sport]');

@@ -1907,6 +1907,9 @@ def ix_sub(kind):
 def index_page(kind, day, sections_html, S):
     import prefs
     hint = prefs.hint_html('odds', '../') if kind == 'odds' else ''   # the Odds index: your books (Chris, Dec 12)
+    if kind == 'odds':   # the Futures pill above the books box (Chris, Dec 15)
+        import futures_pages
+        hint = f'<div class="fu-ft-row">{futures_pages.odds_pill("../futures/")}</div>' + hint
     return (f'<div class="ix" id="ix-top"><div class="ix-head"><h1>{esc(INDEX[kind]["h1"])}</h1><span class="sl-date">{esc(day_label(day))}</span>{ix_sub(kind)}</div>'
             f'{hint}{sections_html}</div>')
 

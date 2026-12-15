@@ -40,7 +40,7 @@ class ConfigTest(unittest.TestCase):
         kinds = ('sport.trends.matchup', 'sport.trends.team', 'sport.trends.league')
         for k in kinds:
             self.assertEqual((L[k]['guest'], L[k]['free'], L[k]['premium']), (1, 3, None))
-        self.assertEqual(set(self.c['budget']['kinds']), set(kinds) | {'sport.picks'})
+        self.assertEqual(set(self.c['budget']['kinds']), set(kinds) | {'sport.picks', 'sport.streaks.top', 'sport.streaks.inplay', 'sport.streaks.running', 'sport.streaks.longest'})   # Chris, Dec 15: Streaks and Picks follow Trends
         self.assertNotIn('trends', self.c['pools'])                  # no 5-card cap any more
         for k in kinds:
             self.assertNotIn(k, self.c['count_visible'])             # not per badge
@@ -54,7 +54,7 @@ class ConfigTest(unittest.TestCase):
         self.assertEqual((L['sport.trends.matchup']['guest'], L['sport.trends.team']['guest'], L['sport.trends.league']['guest']), (1, 1, 1))   # 1 open, 2 free in each section (Chris, Dec 2)
         self.assertEqual((L['sport.trends.matchup']['free'], L['sport.trends.team']['free'], L['sport.trends.league']['free']), (3, 3, 3))
         # sport Picks pages (Chris, Dec 2): Stacked 1 open + 1 free, then 2 more free across every other narrative
-        self.assertEqual((L['sport.picks']['guest'], L['sport.picks']['free']), (1, 4))
+        self.assertEqual((L['sport.picks']['guest'], L['sport.picks']['free']), (1, 3))   # Chris, Dec 15: 4 -> 3
         self.assertIn('sport.picks', self.c['budget']['kinds'])
         self.assertEqual(self.c['budget']['per_list']['sport.picks'], 2)
         for k in ('h2h.streaks', 'team.trends', 'team.streaks'):

@@ -4405,6 +4405,14 @@ __THEME_HEAD__
     .fu-bk[data-k="4"], .fu-bk[data-k="5"] { display: none; }
     .fu-find { max-width: none; }
   }
+  /* The Futures pill on the Odds pages (Chris, Dec 15; futures_pages.odds_pill) */
+  .fu-ft-row { margin: 2px 0 12px; }
+  .fu-ft { display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 0 14px 0 10px; border-radius: 999px;
+    border: 1px solid var(--accent-purple-text); background: var(--title-bg); color: var(--text); text-decoration: none;
+    font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-team); }
+  .fu-ft:hover { border-color: var(--gold); }
+  .fu-ft .fu-ft-ico { width: 18px; height: 18px; color: var(--gold); }
+  [data-theme="light"] .fu-ft .fu-ft-ico { color: var(--accent-purple-text); }
   /* Games on TV (scripts/tv_pages.py, Chris Dec 14): one line a game, time - teams - channel | stream */
   .tv-page .tv-pills { margin: 6px 0 4px; }
   .tv-intro { max-width: 760px; margin: 4px 0 14px; }

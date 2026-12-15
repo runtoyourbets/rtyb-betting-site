@@ -270,6 +270,23 @@ def pills(root, cur, keys):
     return f'<nav class="bb-pills fu-pills" aria-label="Futures">{"".join(out)}</nav>'
 
 
+def has_page(key):
+    """Whether the sport has a futures page (saved prices or Chris's typed-in ones), for the Odds pages' Futures pill."""
+    try:
+        live = {x['key'] for x in sports.SPORTS if x.get('launched')}
+        return key in live and bool(rows_of(key)[0])
+    except Exception:
+        return False
+
+
+def odds_pill(href):
+    """The Futures pill on the Odds pages (Chris, Dec 15): under RTYB 101 on a sport's Odds page, above the books box
+    on the Odds index; purple, a gold trophy, just "Futures"."""
+    return (f'<a class="fu-ft" href="{href}"><svg class="fu-ft-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" '
+            'd="M7 3h10v2h3v3a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 14.9V18h3v3H8v-3h3v-3.1A5 5 0 0 1 8.3 12H8a4 4 0 0 1-4-4V5h3zm0 4H6v1a2 2 0 0 0 1 1.7zm10 0v2.7A2 2 0 0 0 18 8V7z"/></svg>'
+            '<span>Futures</span><span aria-hidden="true">&rarr;</span></a>')
+
+
 def rail(root, cur, data, today):
     """Desktop right rail (Chris, Dec 15): every other sport's top 3."""
     import icons
