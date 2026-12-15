@@ -4452,7 +4452,9 @@
   .bt-name { margin: 0; font-family: var(--ff-display); font-size: var(--fs-title); font-weight: var(--fw-title); line-height: 1; text-transform: uppercase; color: var(--text); }
   .bt-short { margin: 0; font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-body); color: var(--text-muted); }
   .bt-nums { display: flex; align-items: baseline; gap: 14px; padding: 0 24px; border-left: 1px solid var(--card-border); border-right: 1px solid var(--card-border); font-family: var(--ff-body); font-size: var(--fs-title); font-weight: var(--fw-num); color: var(--text); }
-  .bt-u { font-size: var(--fs-big); }
+  .bt-big { font-size: var(--fs-title); font-weight: var(--fw-num); color: var(--text); }
+  .bt-sp { color: var(--text); }
+  .bt-big.bt-hot, .bt-sp.bt-hot { color: var(--good); }
   .bt-pct { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
   .bt-why { display: flex; flex-direction: column; gap: 8px; min-width: 0; flex: 1 1 220px; }
   .bt-chips { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }

@@ -17204,6 +17204,112 @@
    "tier": "B",
    "units": -1.0
   },
+  "ncaab|401924885|game|ml|away": {
+   "against": 0,
+   "agree": 5,
+   "align": "Aligned",
+   "away": "siena-saints",
+   "close": {
+    "line": null,
+    "price": -295
+   },
+   "clv": 0.0325,
+   "date": "2026-12-15",
+   "evidence": [
+    "E4",
+    "E5",
+    "E1",
+    "E1",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 7,
+   "game": "401924885",
+   "home": "monmouth-hawks",
+   "id": "ncaab|401924885|game|ml|away",
+   "line": null,
+   "lines": [
+    "MONM GAME ml, 8 straight L",
+    "League: Fade teams off a loss 59% (598-422) +7.42u",
+    "SIEN GAME ml, leans W 9 of 12"
+   ],
+   "mkt": "ml",
+   "net": 7,
+   "other": null,
+   "pick": "SIEN Game ML",
+   "posted": "2026-12-15T05:06Z",
+   "price": -250,
+   "says": [
+    "MONM has lost 8 straight games.",
+    "League trend: fading teams off a loss is 598-422 (59%) this season.",
+    "SIEN has won in 9 of 12 this season.",
+    "MONM has lost in 10 of 11 this season.",
+    "Matchup: SIEN usually wins and MONM usually doesn't (Mismatch)."
+   ],
+   "seg": "game",
+   "sel": "away",
+   "sport": "ncaab",
+   "start": "2026-12-15T22:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider"
+   ],
+   "tier": "A"
+  },
+  "ncaab|401924885|game|total|hi": {
+   "against": 1,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "siena-saints",
+   "close": {
+    "line": 170.5,
+    "price": -110
+   },
+   "clv": 0.0023,
+   "clv_line": 3.0,
+   "date": "2026-12-15",
+   "evidence": [
+    "E1",
+    "E4",
+    "E3"
+   ],
+   "evidence_against": [
+    "E8"
+   ],
+   "for": 5,
+   "game": "401924885",
+   "home": "monmouth-hawks",
+   "id": "ncaab|401924885|game|total|hi",
+   "line": 167.5,
+   "lines": [
+    "SIEN GAME total, season badge 75% (9-3) +5.28u",
+    "SIEN GAME total, 8 straight O",
+    "SIEN GAME total, Last 10 90% (9-1) +7.28u"
+   ],
+   "mkt": "total",
+   "net": 4,
+   "other": "Season scoring averages project 157.0, against a total of 167.5.",
+   "pick": "Game Over 167.5",
+   "posted": "2026-12-15T05:06Z",
+   "price": -109,
+   "says": [
+    "SIEN has gone Over in 9 of 12 this season (75%).",
+    "SIEN has gone Over in 8 straight games.",
+    "SIEN has gone Over in 9 of its last 10 (90%)."
+   ],
+   "seg": "game",
+   "sel": "hi",
+   "sport": "ncaab",
+   "start": "2026-12-15T22:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "B"
+  },
   "ncaab|401924924|1h|ats|home": {
    "against": 0,
    "agree": 4,
