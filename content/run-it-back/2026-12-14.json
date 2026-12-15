@@ -1,6 +1,6 @@
 {
  "night": "2026-12-14",
- "status": "draft",
+ "status": "live",
  "headline": "Overs Rule Monday as the Nets Stun Detroit at +290",
  "dek": "The 2nd half took over in the NBA, college hoops went Over 9-2, and two NHL dogs won in overtime.",
  "sports": {
@@ -2197,5 +2197,6 @@
   "model": "claude-opus-5-5 (written in session, Dec 15)",
   "at": "2026-12-15T17:38Z"
  },
- "published": null
+ "published": "2026-12-15T17:43Z",
+ "updated": "2026-12-15T17:43Z"
 }
