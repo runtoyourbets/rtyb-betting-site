@@ -378,6 +378,8 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   persona; no old badge grid on open cards. Hot right now and Top Bettor cards are off the Picks pages (Picks index and
   sports): next they become small rotating banners / rail snippets on Home, the arenas and other pages, every one pointing
   to Picks. The picks RTYB 101: Trends (all) + Streaks (all) -> picks, the badges are the reasons, the personas, Stacked.
+- Picks All view (Chris, Dec 15): no line under All; a Stacked play carries the Stacked icon top left (pk-sti); phones: the
+  persona pills are icons on one row (All keeps its word; names on hover / aria-label).
 - One big Premium panel a page (Chris, Dec 15: "regardless of trends, streaks"): access_client onePaywall shows the first
   "More {noun}s today / Go Premium" panel whose list is in view and hides every other, rechecked on every redraw.
 - Picks: one pick per game per side (Chris, Dec 14; config picks_rules.json one_per_side, picks_v2.side_key / cap): the

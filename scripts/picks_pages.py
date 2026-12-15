@@ -369,10 +369,12 @@ def card(sport, p, root, lead=None, hidden=False, view='all'):
             f'<span class="pk-pt" title="{esc(bettor_types.BY[k][1])}" aria-label="{esc(bettor_types.BY[k][1])}">{bettor_types.icon(k, "pk-pic")}</span>'
             for k in pers) + '</div>')
     stk = stacked(p) and view == 'stacked'   # the Stacked look only under the Stacked pill (Chris, Dec 15)
+    stk_mark = (f'<span class="pk-sti" title="Stacked" aria-label="Stacked">{bettor_types.stack_icon("pk-pic")}</span>'
+                if view == 'all' and stacked(p) else '')   # under All: the Stacked icon top left
     band = (f'<div class="pk-stk">{bettor_types.stack_icon()}<span class="pk-stk-t">Stacked</span>'
             f'<span class="pk-stk-s">{len(pers)} personas + the move</span></div>') if stk else ''
     return (f'<div class="st-card pk-card{" pk-stacked" if stk else ""}"{" hidden" if hidden else ""}{" data-pk-prem" if prem else ""} data-per="{" ".join(pers + (["stacked"] if stk else []))}" data-pk-id="{pid}" data-sp="{esc(getattr(sport, "label", "") or "")}" data-seg="{esc(p.get("seg") or "")}" data-mk="{esc(p.get("mkt") or "")}">'
-            f'{band}<div class="pk-top"><span class="pk-game">{team("away")}<span class="pk-at">@</span>{team("home")}</span>'
+            f'{band}<div class="pk-top"><span class="pk-game">{stk_mark}{team("away")}<span class="pk-at">@</span>{team("home")}</span>'
             f'<span class="pk-time">{esc(when(p, sport.weekly))}</span></div>'
             f'{badges}<div class="pk-slot" data-pk-slot data-pk-key="{esc(key)}"></div>'
             '</div>')
@@ -447,7 +449,8 @@ def sport_body(sport, leans, root='../../', now_utc=None):
     mode = row('mode', [('all', 'All', ''), ('seg', 'Segment', '')], 'all', 'Show')
     segrow = row('seg', [(k, esc(seg_name(sport, k)), '') for k in segs], segs[0], 'Segment') if len(segs) > 1 else ''
     mkrow = row('mkt', [(m, esc(mkt_name(sport, m)), f' data-segs="{at(m)}"') for m in mks], '', 'Market')
-    pills = row('theme', [(k, f'{ic}{esc(n)}<span class="mt-n" hidden></span>', ' data-stk' if k == 'stacked' else '') for k, n, ic, xs in themes],
+    pills = row('theme', [(k, f'{ic}<span class="pk-pn">{esc(n)}</span><span class="mt-n" hidden></span>',
+                           (' data-stk' if k == 'stacked' else '') + ('' if k == 'all' else f' title="{esc(n)}" aria-label="{esc(n)}"')) for k, n, ic, xs in themes],
                 'all', 'Bet by persona')
     secs = ''
     for k, n, ic, xs in themes:
@@ -455,8 +458,9 @@ def sport_body(sport, leans, root='../../', now_utc=None):
         d = (theme_def('Stacked', sport.key) if k == 'stacked' else 'Every play today, Stacked first.' if k == 'all'
              else f"{bettor_types.BY[k][2]} {bettor_types.BY[k][3]}.")
         title = '' if k == 'all' else f'<h2 class="pk-th">{ic}{esc(n)}{"" if k == "stacked" else " plays"}</h2>'
+        dline = '' if k == 'all' else f'<p class="tp-sub pk-def">{esc(d)} <a class=pk-showall href=# data-pk-all>Show all</a></p>'   # All: no line (Chris, Dec 15)
         secs += (f'<section class="pk-theme{" pk-theme-stk" if k == "stacked" else ""}" data-theme="{k}">{title}'
-                 f'<p class="tp-sub pk-def">{esc(d)}{"" if k == "all" else " <a class=pk-showall href=# data-pk-all>Show all</a>"}</p><div class="tr-cards pk-cards">{cards}</div>'
+                 f'{dline}<div class="tr-cards pk-cards">{cards}</div>'
                  f'<button type="button" class="tr-more" data-pk-more hidden>More</button></section>')
     return (f'<div class="pk" id="pk" data-pk-src="{root}picks/cards.json" data-pk-step="{STEP}" data-pk-mode="all" data-pk-seg="{esc(segs[0])}" data-pk-mkt="" data-pk-theme="all">'
             f'<div class="tr-filters pk-filters">{mode}<div class="pk-segrows" hidden>{segrow}{mkrow}</div><p class="pk-plab">Bet by persona <a href="#bettor-types" class="pk-what">What\'s this?</a></p>{pills}</div>'

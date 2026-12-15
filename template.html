@@ -4484,6 +4484,16 @@ __THEME_HEAD__
   .pk-pic svg { width: 14px; height: 14px; }
   [data-pkf="theme"] .seg-btn { flex-wrap: nowrap; }
   [data-pkf="theme"] .seg-btn[data-stk] .pk-pic { color: var(--accent-purple-text); }
+  .pk-sti { display: inline-grid; place-items: center; width: 22px; height: 22px; margin-right: 6px; border-radius: 6px; border: 1px solid var(--accent-purple-text); background: linear-gradient(135deg, var(--title-bg), var(--chip-gold-bg)); }
+  .pk-sti .pk-pic { margin: 0; color: var(--accent-purple-text); }
+  @media (max-width: 640px) {   /* phones: the persona pills are icons on one row (Chris, Dec 15) */
+    .pk .seg-toggle[data-pkf="theme"] { display: flex; flex-wrap: nowrap; gap: 4px; }
+    .pk .seg-toggle[data-pkf="theme"] .seg-btn { flex: 1 1 0; justify-content: center; }
+    [data-pkf="theme"] .seg-btn:not([data-v="all"]) .pk-pn { display: none; }
+    .pk .seg-toggle[data-pkf="theme"] .seg-btn { padding-left: 0; padding-right: 0; min-width: 0; }
+    [data-pkf="theme"] .seg-btn .pk-pic { margin-right: 0; width: 16px; height: 16px; }
+    [data-pkf="theme"] .seg-btn .pk-pic svg { width: 16px; height: 16px; }
+  }
   [data-pkf="theme"] .seg-btn.pk-off { opacity: 0.4; cursor: default; }
   .pk-per { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
   .pk-pt { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; border: 1px solid var(--chip-gold-line); background: var(--chip-gold-bg); color: var(--chip-gold-text); }
