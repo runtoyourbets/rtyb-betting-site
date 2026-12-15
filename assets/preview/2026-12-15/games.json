@@ -188,7 +188,7 @@
    },
    {
     "label": "NCAAB · North Carolina at NC State · 7:00 PM ET",
-    "trends": 6,
+    "trends": 8,
     "value": "ncaab:401912713"
    },
    {
@@ -253,7 +253,7 @@
    },
    {
     "label": "NCAAB · Drake at Evansville · 8:00 PM ET",
-    "trends": 8,
+    "trends": 7,
     "value": "ncaab:401922511"
    },
    {
@@ -313,7 +313,7 @@
    },
    {
     "label": "NCAAB · Clemson at South Carolina · 9:00 PM ET",
-    "trends": 5,
+    "trends": 7,
     "value": "ncaab:401918080"
    },
    {
@@ -348,7 +348,7 @@
    },
    {
     "label": "NBA · Denver Nuggets at Portland Trail Blazers · 11:00 PM ET",
-    "trends": 11,
+    "trends": 12,
     "value": "nba:401910116"
    }
   ],
@@ -370,7 +370,7 @@
    },
    {
     "label": "Denver Nuggets at Portland Trail Blazers · 11:00 PM ET",
-    "trends": 11,
+    "trends": 12,
     "value": "nba:401910116"
    }
   ],
@@ -508,7 +508,7 @@
    },
    {
     "label": "North Carolina at NC State · 7:00 PM ET",
-    "trends": 6,
+    "trends": 8,
     "value": "ncaab:401912713"
    },
    {
@@ -548,7 +548,7 @@
    },
    {
     "label": "Drake at Evansville · 8:00 PM ET",
-    "trends": 8,
+    "trends": 7,
     "value": "ncaab:401922511"
    },
    {
@@ -603,7 +603,7 @@
    },
    {
     "label": "Clemson at South Carolina · 9:00 PM ET",
-    "trends": 5,
+    "trends": 7,
     "value": "ncaab:401918080"
    },
    {
