@@ -177,7 +177,8 @@ def windows(picks, weekly, today=None):
 
 
 def board(picks):
-    """[(persona key, tally, its picks)] ranked: units, then win rate, then sample; empty ones last."""
+    """[(persona key, tally, its picks)] ranked by win rate (3+ decided picks first), then sample; empty ones last.
+    Chris, Dec 15: the section shows percentages only (no records, no units, no red); 60%+ is green."""
     groups = {k: [] for k, *_ in PERSONAS}
     for p in picks:
         for k in p['_bt']:
@@ -187,7 +188,7 @@ def board(picks):
     def key(r):
         t = r[1]
         n = t['w'] + t['l']
-        return (n == 0, n < MIN_TOP, -t['u'], -(t['w'] / n if n else 0), -n, r[0])
+        return (n == 0, n < MIN_TOP, -(t['w'] / n if n else 0), -n, -t['u'], r[0])
     return sorted(rows, key=key)
 
 
@@ -203,6 +204,17 @@ def rec_txt(t):
 def pct(t):
     n = t['w'] + t['l']
     return f"{round(100 * t['w'] / n)}%" if n else '-'
+
+
+GREEN = 60
+
+
+def pct_html(t, cls='bt-pct'):
+    n = t['w'] + t['l']
+    if not n:
+        return f'<span class="{cls}">-</span>'
+    v = round(100 * t['w'] / n)
+    return f'<span class="{cls}{" bt-hot" if v >= GREEN else ""}">{v}%</span>'
 
 
 def icon(k, cls='bt-ic'):
@@ -253,14 +265,14 @@ def section(log, keys, leans, root, picks_href, weekly=False, now_utc=None):
                 f'<div class="bt-who"><div class="bt-tag"><span class="bt-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="{TROPHY}"/></svg>Top Bettor of the {esc(word)}</span>'
                 f'<span class="bt-when">{esc(label)}</span></div>'
                 f'<h3 class="bt-name">The {esc(name)} Bettor</h3><p class="bt-short">{esc(short)}</p></div>'
-                f'<div class="bt-nums"><span class="bt-rec nw">{rec_txt(top_t)}</span>{units_html(top_t["u"], "bt-u")}<span class="bt-pct">{pct(top_t)}</span></div>'
+                f'<div class="bt-nums">{pct_html(top_t, "bt-big")}<span class="bt-pct">win rate</span></div>'
                 f'<div class="bt-why">{"<div class=bt-chips><span class=bt-lab>Who carried it</span>" + chips + "</div>" if chips else ""}'
                 f'<span class="bt-badges">{esc(badges)}</span></div>'
                 f'<a class="bt-go" href="{picks_href}">Today\'s {esc(name)} plays ({n_today})</a></div>')
         rest = ''
         for rk, t, _xs in rows[1:]:
             _, rn, rs, _rb, _ = BY[rk]
-            nums = (f'<div class="bt-snums"><span class="nw">{rec_txt(t)}</span>{units_html(t["u"])}<span class="bt-pct">{pct(t)}</span></div>'
+            nums = (f'<div class="bt-snums">{pct_html(t, "bt-sp")}</div>'
                     if t['w'] + t['l'] else
                     f'<div class="bt-snums"><span class="bt-pct">{"Starts counting" if rk == "market" and wk == "season" else "No plays"}</span></div>')
             rest += (f'<div class="bt-card">{icon(rk)}<div class="bt-sbody"><span class="bt-sname">{esc(rn)}</span>'

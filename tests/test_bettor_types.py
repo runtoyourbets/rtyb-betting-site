@@ -42,6 +42,8 @@ class Section(unittest.TestCase):
         self.assertIn('How this works', h)
         self.assertNotIn('RTYB<', h.replace('RTYB 101', ''))
         self.assertNotIn('_bt', str(self.log))
+        self.assertNotIn('tm-u', h)   # percentages only (Chris, Dec 15)
+        self.assertIn('100%', day)
 
     def test_empty(self):
         self.assertEqual(bt.section({'picks': {}}, ['nhl'], [], '../', '#'), '')

@@ -366,9 +366,10 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   Situational (Spot, Home Cooking, Road Weary, Tired, Fresh), Matchup (E2), Analytical (E8 Projection, E9 Starter), Market
   (Line Check Agree: the pick's market moved its way from the odds file's open to its last best; a pick's own `lc` wins),
   Season (the Season badge line, not the lean). Pills: Yesterday (the latest game day; football the latest week) · Last 7
-  Days (football Last 4 Weeks) · Season. The top persona by units (3+ decided picks, never a 1-0) is the Top Bettor of
-  the Day / Week / Season, one full-width card (icon, name, short line, record, units .tm-u, %, who carried it: the
-  biggest wins, the badges, "Today's {name} plays (N)"); the rest under it, smaller, by units. "How this works" (teal,
+  Days (football Last 4 Weeks) · Season. Percentages only (Chris, Dec 15: no records, no units, no red;
+  60%+ green). The top persona by win rate (3+ decided picks, never a 1-0) is the Top Bettor of the Day / Week / Season,
+  one full-width card (icon, name, short line, the %, who carried it: the biggest wins, the badges, "Today's {name}
+  plays (N)"); the rest under it, smaller, by win rate. "How this works" (teal,
   closed): Chris's story, each persona's intro, the closing line. Next: Picks Cards from the personas.
 - Picks: one pick per game per side (Chris, Dec 14; config picks_rules.json one_per_side, picks_v2.side_key / cap): the
   strongest pick on each team across every segment and market, and each total side once (Merrimack had 1H spread,
