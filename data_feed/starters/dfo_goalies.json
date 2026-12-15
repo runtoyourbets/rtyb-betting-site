@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-15T15:21Z",
+ "fetched": "2026-12-15T15:43Z",
  "days": {
   "2026-12-15": [
    {
@@ -13,10 +13,10 @@
      "src": null
     },
     "hg": {
-     "name": "Cam Talbot",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "name": "Jet Greaves",
+     "status": "likely",
+     "news": "Greaves is in Columbus' starting crease at Tuesday's morning skate.",
+     "src": "Brian Hedger"
     }
    },
    {
@@ -31,8 +31,8 @@
     },
     "hg": {
      "name": "Jeremy Swayman",
-     "status": "projected",
-     "news": null,
+     "status": "likely",
+     "news": "Swayman is in the starter's crease at Boston's morning skate.",
      "src": null
     }
    },
@@ -65,9 +65,9 @@
     },
     "hg": {
      "name": "Connor Hellebuyck",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "likely",
+     "news": "Hellebuyck is in New Jersey's starter's crease at morning skate on Tuesday.",
+     "src": "Amanda Stein"
     }
    },
    {
@@ -82,9 +82,9 @@
     },
     "hg": {
      "name": "Ukko-Pekka Luukkonen",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "likely",
+     "news": "Luukkonen is in the Sabres' starting crease at Tuesday's morning skate.",
+     "src": "Bill Hoppe"
     }
    },
    {
@@ -99,9 +99,9 @@
     },
     "hg": {
      "name": "Michal Postava",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "likely",
+     "news": "Postava is in the starter's net at Detroit's morning skate.",
+     "src": "Ansar Khan"
     }
    },
    {
