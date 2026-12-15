@@ -248,7 +248,7 @@
    },
    {
     "label": "NBA · San Antonio Spurs at Cleveland Cavaliers · 8:00 PM ET",
-    "trends": 14,
+    "trends": 17,
     "value": "nba:401910115"
    },
    {
@@ -348,7 +348,7 @@
    },
    {
     "label": "NBA · Denver Nuggets at Portland Trail Blazers · 11:00 PM ET",
-    "trends": 9,
+    "trends": 11,
     "value": "nba:401910116"
    }
   ],
@@ -365,12 +365,12 @@
   "games": [
    {
     "label": "San Antonio Spurs at Cleveland Cavaliers · 8:00 PM ET",
-    "trends": 14,
+    "trends": 17,
     "value": "nba:401910115"
    },
    {
     "label": "Denver Nuggets at Portland Trail Blazers · 11:00 PM ET",
-    "trends": 9,
+    "trends": 11,
     "value": "nba:401910116"
    }
   ],
@@ -997,7 +997,7 @@
    },
    {
     "label": "Jacksonville Jaguars at Houston Texans · 1:00 PM ET",
-    "trends": 20,
+    "trends": 16,
     "value": "nfl:401873132"
    },
    {
