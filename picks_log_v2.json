@@ -5138,7 +5138,7 @@
    "sel": "lo",
    "sport": "nba",
    "start": "2026-12-15T00:30Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Under",
     "Rider",
@@ -5146,7 +5146,8 @@
     "Tired",
     "Home Cooking"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "nba|401910107|1q|total|lo": {
    "against": 0,
@@ -5199,7 +5200,7 @@
    "sel": "lo",
    "sport": "nba",
    "start": "2026-12-15T00:30Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Under",
     "Rider",
@@ -5207,7 +5208,8 @@
     "Tired",
     "Home Cooking"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "nba|401910108|1q|ml|away": {
    "against": 0,
@@ -32044,12 +32046,13 @@
    "sel": "tie",
    "sport": "nhl",
    "start": "2026-12-15T00:00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Plus",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nhl|2026020532|game|ml|away": {
    "against": 2,
@@ -32101,13 +32104,14 @@
    "sel": "away",
    "sport": "nhl",
    "start": "2026-12-15T00:00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Rider",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nhl|2026020533|1p|ml3|tie": {
    "against": 0,
@@ -32150,12 +32154,13 @@
    "sel": "tie",
    "sport": "nhl",
    "start": "2026-12-15T00:30:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Plus",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nhl|2026020533|game|ats|away": {
    "against": 0,
@@ -32208,14 +32213,15 @@
    "sel": "away",
    "sport": "nhl",
    "start": "2026-12-15T00:30:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Plus",
     "Rider",
     "Hot",
     "Due"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "nhl|2026020533|game|ml|away": {
    "against": 0,
@@ -32261,13 +32267,14 @@
    "sel": "away",
    "sport": "nhl",
    "start": "2026-12-15T00:30:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Rider",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nhl|2026020534|1p|ml3|tie": {
    "against": 0,
