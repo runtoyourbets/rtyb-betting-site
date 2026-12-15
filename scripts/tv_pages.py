@@ -226,7 +226,20 @@ def pills(root, cur):
     return f'<nav class="bb-pills tv-pills" aria-label="TV schedule">{"".join(out)}</nav>'
 
 
-def page_body(root, h1, sub, groups, cur, faq_items, base, empty):
+CONTENT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'content', 'tv')
+
+
+def intro(name):
+    """Chris's own words for a TV page (content/tv/{name}.md), under the title; '' if none."""
+    path = os.path.join(CONTENT, name + '.md')
+    if not os.path.exists(path):
+        return ''
+    import daily
+    with open(path, encoding='utf-8') as f:
+        return f'<div class="tv-intro pv-body">{daily.to_html(f.read())}</div>'
+
+
+def page_body(root, h1, sub, groups, cur, faq_items, base, empty, words=''):
     rows, ld_items = '', []
     for head, gs, opts in groups:
         if not gs:
@@ -244,7 +257,7 @@ def page_body(root, h1, sub, groups, cur, faq_items, base, empty):
         lds.append(fld)
     scripts = ''.join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False).replace('</', '<\\/') + '</script>' for x in lds)
     return (f'<div class="bb-hub tv-page"><h1 class="pv-h1 bb-hub-h1">{esc(h1)}</h1><p class="ix-sub bb-hub-sub">{sub}</p>'
-            f'{pills(root, cur)}{rows}'
+            f'{words}{pills(root, cur)}{rows}'
             f'<p class="tv-foot">Times are Eastern. Each game links to its matchup page with tonight&rsquo;s odds, trends and streaks. '
             f'Channels come from the league&rsquo;s listings and can change; local broadcasts are blacked out outside the team&rsquo;s area.</p>'
             f'{fh}</div>{scripts}')
@@ -337,7 +350,7 @@ def pages(now_utc=None):
                     f"Every bowl game still to play in the {season}-{str(season + 1)[2:]} season: the date, kickoff time and channel, with a link to each matchup's odds and trends.",
                     (lambda root, bgs=bgs, bfq=bfq: page_body(root, 'Bowl Games TV Schedule', 'Every bowl game still to play: the date, kickoff and channel.',
                                                               [(f'{len(bgs)} bowl game{"s" if len(bgs) != 1 else ""} to go', bgs, {'with_day': True})], 'bowls', bfq, base,
-                                                              'The bowl schedule is set in early December.'))))
+                                                              'The bowl schedule is set in early December.', intro('bowl-games')))))
     return out
 
 

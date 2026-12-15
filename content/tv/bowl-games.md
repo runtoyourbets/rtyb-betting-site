@@ -1,0 +1,3 @@
+Bowl season kicks off Tuesday, December 15, and runs all the way through January, delivering non-stop college football drama. Across dozens of matchups, teams are pushing to finish the season strong, build momentum for next year, and cap off their campaigns with a win. Every slate brings fresh interconference matchups and real conference bragging rights on the line.
+
+Right alongside the bowl slate, the College Football Playoff heats up with first-round games starting this weekend, followed by the quarterfinals, the semifinals, and the march to the national championship on January 25. Whether it is a late-December showcase or a win-or-go-home playoff clash, every kickoff matters from mid-December until a champion is crowned in the new year.

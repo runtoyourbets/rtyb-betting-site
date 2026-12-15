@@ -507,7 +507,7 @@ the next 10 days), /tv/{sport}/, /tv/tomorrow/, /tv/bowl-games/ (every bowl stil
 ESPN's listing cleaned up (CLEAN), national first (NATIONAL, gold), then local, then the league's stream (STREAM: NBA League Pass,
 ESPN+ for the NHL, NFL+, MLB.TV)); each game links to its matchup page. Titles carry the date; ItemList of SportsEvent (channel in
 the description) and FAQPage from the day's data. Linked from the footer (Run To Your Bets column: Games on TV), each Slate's
-links (On TV tonight; Home: Games on TV tonight) and the channel in a Best Bets article's rail; llms.txt once built. Next: the
+links (On TV tonight; Home: Games on TV tonight) and the channel in a Best Bets article's rail; llms.txt once built. Chris's own intro per page: content/tv/{name}.md (bowl-games.md, Dec 14), under the title. Next: the
 Matchups cards' and team pages' TV chips as links.
 
 ## About page
