@@ -5634,6 +5634,163 @@
    ],
    "tier": "B"
   },
+  "nba|401910112|game|ats|away": {
+   "against": 0,
+   "agree": 5,
+   "align": "Aligned",
+   "away": "atl",
+   "close": {
+    "line": 1.5,
+    "price": -110
+   },
+   "clv": 0.0116,
+   "clv_line": 1.0,
+   "date": "2026-12-14",
+   "evidence": [
+    "E5",
+    "E3",
+    "E1",
+    "E3",
+    "E4"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "401910112",
+   "home": "phx",
+   "id": "nba|401910112|game|ats|away",
+   "line": 2.5,
+   "lines": [
+    "League: Back road underdogs 55% (121-98) +15.37u",
+    "ATL GAME ats, Last 10 70% (7-3) +3.44u",
+    "PHX GAME ats, leans L 16 of 24"
+   ],
+   "mkt": "ats",
+   "net": 6,
+   "other": null,
+   "pick": "ATL Game Spread +2.5",
+   "posted": "2026-12-14T05:19Z",
+   "price": -105,
+   "says": [
+    "League trend: backing road underdogs is 121-98 (55%) this season.",
+    "PHX has failed to cover in 16 of 24 this season.",
+    "ATL has covered in 7 of its last 10 (70%).",
+    "PHX has covered in just 3 of its last 10 (30%).",
+    "PHX has failed to cover 3 straight."
+   ],
+   "seg": "game",
+   "sel": "away",
+   "sport": "nba",
+   "start": "2026-12-15T02:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "A"
+  },
+  "nba|401910112|game|ml|away": {
+   "against": 0,
+   "agree": 3,
+   "align": "Aligned",
+   "away": "atl",
+   "close": {
+    "line": null,
+    "price": 105
+   },
+   "clv": 0.0333,
+   "date": "2026-12-14",
+   "evidence": [
+    "E5",
+    "E1",
+    "E4"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401910112",
+   "home": "phx",
+   "id": "nba|401910112|game|ml|away",
+   "line": null,
+   "lines": [
+    "League: Fade teams off a loss 68% (111-52) +18.73u",
+    "ATL GAME ml, leans W 15 of 24",
+    "PHX GAME ml, 3 straight L"
+   ],
+   "mkt": "ml",
+   "net": 4,
+   "other": null,
+   "pick": "ATL Game ML",
+   "posted": "2026-12-14T05:19Z",
+   "price": 120,
+   "says": [
+    "League trend: fading teams off a loss is 111-52 (68%) this season.",
+    "ATL has won in 15 of 24 this season.",
+    "PHX has lost 3 straight games."
+   ],
+   "seg": "game",
+   "sel": "away",
+   "sport": "nba",
+   "start": "2026-12-15T02:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Rider"
+   ],
+   "tier": "B"
+  },
+  "nba|401910113|1h|ml|away": {
+   "against": 0,
+   "agree": 5,
+   "align": "Aligned",
+   "away": "min",
+   "close": {
+    "line": null,
+    "price": -160
+   },
+   "clv": -0.0142,
+   "date": "2026-12-14",
+   "evidence": [
+    "E5",
+    "E1",
+    "E4",
+    "E1",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "401910113",
+   "home": "utah",
+   "id": "nba|401910113|1h|ml|away",
+   "line": null,
+   "lines": [
+    "League: Back road favorites 66% (96-50) +5.20u",
+    "MIN 1H ml, leans W 18 of 26",
+    "MIN 1H ml, 3 straight W"
+   ],
+   "mkt": "ml",
+   "net": 6,
+   "other": null,
+   "pick": "MIN 1H ML",
+   "posted": "2026-12-14T07:50Z",
+   "price": -170,
+   "says": [
+    "League trend: backing road favorites is 96-50 (66%) this season.",
+    "MIN has won the 1st half in 18 of 26 this season.",
+    "UTA has lost the 1st half in 18 of 26 this season.",
+    "Matchup: MIN usually wins the 1st half and UTA usually doesn't (Mismatch).",
+    "MIN has won 3 straight 1st halfs."
+   ],
+   "seg": "1h",
+   "sel": "away",
+   "sport": "nba",
+   "start": "2026-12-15T02:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider"
+   ],
+   "tier": "A"
+  },
   "nba|401937079|1h|ats|away": {
    "against": 0,
    "agree": 3,
@@ -10226,6 +10383,108 @@
    "tier": "B",
    "units": -1.0
   },
+  "ncaab|401911527|game|ats|away": {
+   "against": 0,
+   "agree": 3,
+   "align": "Aligned",
+   "away": "california-baptist-lancers",
+   "close": {
+    "line": 2.5,
+    "price": -105
+   },
+   "clv": -0.0116,
+   "clv_line": 0.5,
+   "date": "2026-12-14",
+   "evidence": [
+    "E4",
+    "E5",
+    "E1"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401911527",
+   "home": "uc-davis-aggies",
+   "id": "ncaab|401911527|game|ats|away",
+   "line": 3.0,
+   "lines": [
+    "CBU GAME ats, 5 straight W",
+    "League: Back small underdogs 56% (234-181) +36.95u",
+    "UCD GAME ats, leans L 5 of 8"
+   ],
+   "mkt": "ats",
+   "net": 5,
+   "other": null,
+   "pick": "CBU Game Spread +3",
+   "posted": "2026-12-14T05:19Z",
+   "price": -110,
+   "says": [
+    "CBU has covered 5 straight.",
+    "League trend: backing small underdogs is 234-181 (56%) this season.",
+    "UCD has failed to cover in 5 of 8 this season."
+   ],
+   "seg": "game",
+   "sel": "away",
+   "sport": "ncaab",
+   "start": "2026-12-15T02:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Rider"
+   ],
+   "tier": "B"
+  },
+  "ncaab|401911527|game|total|hi": {
+   "against": 0,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "california-baptist-lancers",
+   "close": {
+    "line": 142.5,
+    "price": -110
+   },
+   "clv": 0.0,
+   "clv_line": 0.0,
+   "date": "2026-12-14",
+   "evidence": [
+    "E1",
+    "E1",
+    "E3",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "401911527",
+   "home": "uc-davis-aggies",
+   "id": "ncaab|401911527|game|total|hi",
+   "line": 142.5,
+   "lines": [
+    "CBU GAME total, season badge 70% (7-3) +3.54u",
+    "UCD GAME total, season badge 75% (6-2) +3.57u",
+    "CBU GAME total, Last 10 70% (7-3) +3.54u"
+   ],
+   "mkt": "total",
+   "net": 6,
+   "other": null,
+   "pick": "Game Over 142.5",
+   "posted": "2026-12-14T05:19Z",
+   "price": -110,
+   "says": [
+    "CBU has gone Over in 7 of 10 this season (70%).",
+    "UCD has gone Over in 6 of 8 this season (75%).",
+    "Matchup: both teams lean Over (Fireworks).",
+    "CBU has gone Over in 7 of its last 10 (70%)."
+   ],
+   "seg": "game",
+   "sel": "hi",
+   "sport": "ncaab",
+   "start": "2026-12-15T02:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Hot"
+   ],
+   "tier": "A"
+  },
   "ncaab|401911820|1h|ats|away": {
    "against": 0,
    "agree": 4,
@@ -11245,6 +11504,111 @@
    ],
    "tier": "B",
    "units": -1.0
+  },
+  "ncaab|401917573|1h|total|hi": {
+   "against": 0,
+   "agree": 5,
+   "align": "Mixed",
+   "away": "santa-clara-broncos",
+   "close": {
+    "line": 70.5,
+    "price": -113
+   },
+   "clv": 0.0183,
+   "clv_line": -3.0,
+   "date": "2026-12-14",
+   "evidence": [
+    "E1",
+    "E5",
+    "E3",
+    "E1",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 7,
+   "game": "401917573",
+   "home": "mcneese-cowboys",
+   "id": "ncaab|401917573|1h|total|hi",
+   "line": 73.5,
+   "lines": [
+    "SCU 1H total, season badge 73% (8-3) +4.37u",
+    "League: Over: back-to-back games 59% (73-51) +15.66u",
+    "SCU 1H total, Last 10 70% (7-3) +3.42u"
+   ],
+   "mkt": "total",
+   "net": 7,
+   "other": null,
+   "pick": "1H Over 73.5",
+   "posted": "2026-12-14T05:19Z",
+   "price": -105,
+   "says": [
+    "SCU has gone Over in the 1st half in 8 of 11 this season (73%).",
+    "League trend: back-to-back games have gone Over, 73-51 (59%) this season.",
+    "MCNS has gone Over in the 1st half in 5 of 8 this season.",
+    "Matchup: both teams lean Over in the 1st half (Fireworks).",
+    "SCU has gone Over in the 1st half in 7 of its last 10 (70%)."
+   ],
+   "seg": "1h",
+   "sel": "hi",
+   "sport": "ncaab",
+   "start": "2026-12-15T02:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Hot"
+   ],
+   "tier": "A"
+  },
+  "ncaab|401917573|game|ml|home": {
+   "against": 1,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "santa-clara-broncos",
+   "close": {
+    "line": null,
+    "price": 135
+   },
+   "clv": 0.0482,
+   "date": "2026-12-14",
+   "evidence": [
+    "E4",
+    "E5",
+    "E1"
+   ],
+   "evidence_against": [
+    "E1"
+   ],
+   "for": 5,
+   "game": "401917573",
+   "home": "mcneese-cowboys",
+   "id": "ncaab|401917573|game|ml|home",
+   "line": null,
+   "lines": [
+    "MCNS GAME ml, 6 straight W",
+    "League: Fade teams off a loss 59% (594-419) +6.16u",
+    "MCNS GAME ml, leans W 8 of 10"
+   ],
+   "mkt": "ml",
+   "net": 4,
+   "other": "SCU has won in 8 of 12 this season.",
+   "pick": "MCNS Game ML",
+   "posted": "2026-12-14T05:19Z",
+   "price": 165,
+   "says": [
+    "MCNS has won 6 straight games.",
+    "League trend: fading teams off a loss is 594-419 (59%) this season.",
+    "MCNS has won in 8 of 10 this season."
+   ],
+   "seg": "game",
+   "sel": "home",
+   "sport": "ncaab",
+   "start": "2026-12-15T02:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Rider"
+   ],
+   "tier": "B"
   },
   "ncaab|401917908|game|ats|home": {
    "against": 0,
@@ -17604,6 +17968,61 @@
    ],
    "tier": "A",
    "units": -1.0
+  },
+  "ncaab|401925945|1h|ats|away": {
+   "against": 0,
+   "agree": 5,
+   "align": "Aligned",
+   "away": "denver-pioneers",
+   "close": {
+    "line": 1.5,
+    "price": -120
+   },
+   "clv": 0.0309,
+   "clv_line": -1.0,
+   "date": "2026-12-14",
+   "evidence": [
+    "E1",
+    "E4",
+    "E3",
+    "E1",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 7,
+   "game": "401925945",
+   "home": "utah-tech-trailblazers",
+   "id": "ncaab|401925945|1h|ats|away",
+   "line": 0.5,
+   "lines": [
+    "DEN 1H ats, season badge 73% (8-3) +4.39u",
+    "DEN 1H ats, 5 straight W",
+    "DEN 1H ats, Last 10 80% (8-2) +5.39u"
+   ],
+   "mkt": "ats",
+   "net": 7,
+   "other": null,
+   "pick": "DEN 1H Spread +0.5",
+   "posted": "2026-12-14T11:03Z",
+   "price": -106,
+   "says": [
+    "DEN has covered the 1st-half spread in 8 of 11 this season (73%).",
+    "DEN has covered 5 straight 1st-half spreads.",
+    "UTU has failed to cover the 1st-half spread in 5 of 8 this season.",
+    "Matchup: DEN usually covers the 1st half and UTU usually doesn't (Mismatch).",
+    "DEN has covered the 1st-half spread in 8 of its last 10 (80%)."
+   ],
+   "seg": "1h",
+   "sel": "away",
+   "sport": "ncaab",
+   "start": "2026-12-15T02:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "A"
   },
   "ncaab|401925951|1h|total|hi": {
    "against": 1,
@@ -31591,6 +32010,110 @@
     "Hot"
    ],
    "tier": "B"
+  },
+  "nhl|2026020534|1p|ml3|tie": {
+   "against": 0,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "UTA",
+   "close": {
+    "line": null,
+    "price": 180
+   },
+   "clv": 0.0,
+   "date": "2026-12-14",
+   "evidence": [
+    "E1",
+    "E3",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "2026020534",
+   "home": "COL",
+   "id": "nhl|2026020534|1p|ml3|tie",
+   "line": null,
+   "lines": [
+    "UTA 1P ml3, season badge 41% (14-20) +5.51u",
+    "COL 1P ml3, Last 10 40% (4-6) +1.10u",
+    "COL 1P ml3, Last 10 40% (4-6) +1.10u"
+   ],
+   "mkt": "ml3",
+   "net": 4,
+   "other": null,
+   "pick": "1P Tie (3-Way)",
+   "posted": "2026-12-14T05:19Z",
+   "price": 180,
+   "says": [
+    "UTA has been tied after the 1st period in 14 of 34 this season (41%).",
+    "COL has been tied after the 1st period in 4 of its last 10 (40%)."
+   ],
+   "seg": "1p",
+   "sel": "tie",
+   "sport": "nhl",
+   "start": "2026-12-15T02:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "nhl|2026020534|1p|total|hi": {
+   "against": 0,
+   "agree": 5,
+   "align": "Aligned",
+   "away": "UTA",
+   "close": {
+    "line": 1.5,
+    "price": -145
+   },
+   "clv": 0.0017,
+   "clv_line": 0.0,
+   "date": "2026-12-14",
+   "evidence": [
+    "E1",
+    "E4",
+    "E3",
+    "E6",
+    "E8"
+   ],
+   "evidence_against": [],
+   "for": 7,
+   "game": "2026020534",
+   "home": "COL",
+   "id": "nhl|2026020534|1p|total|hi",
+   "line": 1.5,
+   "lines": [
+    "UTA 1P total, season badge 71% (24-10) +7.03u",
+    "UTA 1P total, 5 straight O",
+    "UTA 1P total, Last 10 80% (8-2) +3.91u"
+   ],
+   "mkt": "total",
+   "net": 7,
+   "other": null,
+   "pick": "1P Over 1.5",
+   "posted": "2026-12-14T05:19Z",
+   "price": -144,
+   "says": [
+    "UTA has gone Over in the 1st period in 24 of 34 this season (71%).",
+    "UTA has gone Over in 5 straight 1st periods.",
+    "UTA has gone Over in the 1st period in 8 of its last 10 (80%).",
+    "UTA has gone Over in the 1st period in 16 of 20 on the road.",
+    "Season scoring averages project 1.9 in the 1st period, against a total of 1.5."
+   ],
+   "seg": "1p",
+   "sel": "hi",
+   "sport": "nhl",
+   "start": "2026-12-15T02:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Rider",
+    "Hot",
+    "Road Weary"
+   ],
+   "tier": "A"
   }
  },
  "v": 2

@@ -76,6 +76,10 @@ Key facts:
 - [WNBA teams](https://runtoyourbets.com/wnba/teams/): every team's record against the spread, the total and the moneyline by segment
 - [WNBA picks](https://runtoyourbets.com/wnba/picks/): today's picks with their reasons and a public record
 
+## Futures odds
+
+- [Futures odds](https://runtoyourbets.com/futures/): odds to win the Super Bowl, the NBA title, the Stanley Cup, March Madness and the College Football Playoff, best price per team
+
 ## Games on TV
 
 - [Games on TV tonight](https://runtoyourbets.com/tv/): what channel every game is on tonight, every sport, with the start time
