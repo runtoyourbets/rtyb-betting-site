@@ -20668,6 +20668,102 @@
    "tier": "B",
    "units": -1.0
   },
+  "ncaaf|401874403|1h|ml|away": {
+   "against": 0,
+   "agree": 3,
+   "align": "Aligned",
+   "away": "kennesaw-state-owls",
+   "close": {
+    "line": null,
+    "price": 142
+   },
+   "clv": 0.0271,
+   "date": "2026-12-15",
+   "evidence": [
+    "E4",
+    "E5",
+    "E1"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401874403",
+   "home": "tulsa-golden-hurricane",
+   "id": "ncaaf|401874403|1h|ml|away",
+   "line": null,
+   "lines": [
+    "KENN 1H ml, 5 straight W",
+    "League: Fade teams off a loss 59% (207-141) +9.83u",
+    "KENN 1H ml, leans W 8 of 12"
+   ],
+   "mkt": "ml",
+   "net": 5,
+   "other": null,
+   "pick": "KENN 1H ML",
+   "posted": "2026-12-12T23:48Z",
+   "price": 159,
+   "says": [
+    "KENN has won 5 straight 1st halfs.",
+    "League trend: fading teams off a loss is 207-141 (59%) this season.",
+    "KENN has won the 1st half in 8 of 12 this season."
+   ],
+   "seg": "1h",
+   "sel": "away",
+   "sport": "ncaaf",
+   "start": "2026-12-15T22:30Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Rider"
+   ],
+   "tier": "B"
+  },
+  "ncaaf|401874403|game|ats|away": {
+   "against": 0,
+   "agree": 2,
+   "align": "Aligned",
+   "away": "kennesaw-state-owls",
+   "close": {
+    "line": 3.5,
+    "price": -110
+   },
+   "clv": 0.0116,
+   "clv_line": 3.5,
+   "date": "2026-12-15",
+   "evidence": [
+    "E1",
+    "E4"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401874403",
+   "home": "tulsa-golden-hurricane",
+   "id": "ncaaf|401874403|game|ats|away",
+   "line": 7.0,
+   "lines": [
+    "KENN GAME ats, season badge 73% (8-3) +4.52u",
+    "KENN GAME ats, 5 straight W"
+   ],
+   "mkt": "ats",
+   "net": 4,
+   "other": null,
+   "pick": "KENN Game Spread +7",
+   "posted": "2026-12-09T05:07Z",
+   "price": -105,
+   "says": [
+    "KENN has covered in 8 of 11 this season (73%).",
+    "KENN has covered 5 straight."
+   ],
+   "seg": "game",
+   "sel": "away",
+   "sport": "ncaaf",
+   "start": "2026-12-15T22:30Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Rider"
+   ],
+   "tier": "B"
+  },
   "nfl|401873095|1h|ml|away": {
    "against": 0,
    "agree": 4,
