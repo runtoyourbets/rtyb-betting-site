@@ -625,6 +625,56 @@ async function bbDraft(env, body) {
   return { ok: true };
 }
 
+// --- Run It Back (Chris, Dec 15; scripts/run_it_back.py): content/run-it-back/{night}.json, drafted by the
+// refresh, approved here. Only the words, the sports shown and the status change; the facts stay as drafted.
+const RIB_DIR = "content/run-it-back";
+const RIB_STATUS = ["draft", "live", "skip", "redraft"];
+
+async function ribList(env) {
+  const resp = await ghRequest(env, `contents/${RIB_DIR}?ref=${BRANCH}`, { method: "GET" });
+  if (resp.status === 404) return { ok: true, nights: [] };
+  if (resp.status !== 200) return { ok: false, status: resp.status, detail: `GET ${RIB_DIR}: ${(await resp.text()).slice(0, 300)}` };
+  const files = (await resp.json()).filter((f) => f.type === "file" && ISO_DAY.test(f.name.replace(/\.json$/, ""))).sort((x, y) => (x.name < y.name ? 1 : -1)).slice(0, 10);
+  const out = [];
+  for (const f of files) {
+    const got = await getFile(env, f.path);
+    if (got.ok) { try { out.push(JSON.parse(got.text)); } catch { /* skip a broken file */ } }
+  }
+  return { ok: true, nights: out };
+}
+
+async function ribSave(env, body) {
+  const n = body && body.night;
+  if (!n || !ISO_DAY.test(String(n.night || ""))) return { ok: false, status: 400, detail: "night required" };
+  if (!RIB_STATUS.includes(n.status)) return { ok: false, status: 400, detail: "status must be draft, live, skip or redraft" };
+  const str = (x, max) => typeof (x ?? "") === "string" && String(x ?? "").length <= max;
+  if (!str(n.headline, 200) || !str(n.dek, 400)) return { ok: false, status: 400, detail: "headline or summary too long" };
+  if (n.status === "live" && !String(n.headline || "").trim()) return { ok: false, status: 400, detail: "a headline is required to publish" };
+  const path = `${RIB_DIR}/${n.night}.json`;
+  const cur = await getFile(env, path);
+  if (!cur.ok) return { ok: false, status: 404, detail: "no draft for that night" };
+  let doc;
+  try { doc = JSON.parse(cur.text); } catch { return { ok: false, status: 500, detail: "the saved draft is broken" }; }
+  const sportsIn = n.sports && typeof n.sports === "object" ? n.sports : {};
+  for (const k of Object.keys(doc.sports || {})) {
+    const x = sportsIn[k];
+    if (!x) continue;
+    if (!Array.isArray(x.lines || []) || (x.lines || []).length > 3 || (x.lines || []).some((l) => typeof l !== "string" || l.length > 600)) {
+      return { ok: false, status: 400, detail: `${k}: up to 3 lines` };
+    }
+    doc.sports[k] = { on: x.on !== false, lines: (x.lines || []).map((l) => l.trim()).filter(Boolean) };
+  }
+  doc.headline = String(n.headline || "").trim();
+  doc.dek = String(n.dek || "").trim();
+  doc.status = n.status;
+  const now = new Date().toISOString().slice(0, 16) + "Z";
+  doc.updated = now;
+  if (n.status === "live" && !doc.published) doc.published = now;
+  const put = await putText(env, path, `Run It Back: ${n.status} ${n.night} (admin)`, JSON.stringify(doc, null, 1) + "\n");
+  if (put.ok && n.status === "live") await startRefresh(env, true).catch((e) => console.log(`rib refresh: ${e.message}`));
+  return put.ok ? { ok: true, night: doc } : put;
+}
+
 function bbSettings(body) {
   const cap = Number(body && body.cap), days = Number(body && body.draft_days);
   if (!(cap >= 1 && cap <= 12) || !(days >= 0 && days <= 7)) return "cap 1-12, draft days 0-7";
@@ -1837,6 +1887,19 @@ export default {
         if (g.status === 404) return json({ ok: true, spots: [] });
         if (!g.ok) return json({ ok: false, error: `GitHub ${g.status}` }, 502);
         return json({ ok: true, ...(await g.json()) });
+      }
+      case "/rib/list": {
+        const r = await ribList(env);
+        if (r.ok) return json({ ok: true, nights: r.nights });
+        result = r;
+        break;
+      }
+      case "/rib/save": {
+        const r = await ribSave(env, body);
+        if (r.ok) return json({ ok: true, night: r.night });
+        if (r.status === 400 || r.status === 404) return json({ ok: false, error: r.detail }, r.status);
+        result = r;
+        break;
       }
       case "/bestbets/list": {
         const r = await bbList(env);

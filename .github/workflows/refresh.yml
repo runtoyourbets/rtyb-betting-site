@@ -153,6 +153,9 @@ jobs:
           export FULL_BUILD
           python3 scripts/build_site.py
 
+      - name: Run It Back play-by-play (ESPN, last night's finals; Chris Dec 15; never stops the refresh)
+        run: python3 scripts/fetch_espn_pbp.py || echo "pbp fetch failed; will retry next run"
+
       - name: Telegram morning draft (from 8:00 AM ET, Chris Dec 12; once a day; sent to Chris to approve)
         # Chris, Dec 10: GitHub skipped the Telegram workflow's 10:30 schedule, so the refresh
         # (every 10 minutes) makes the draft once it's due; it never posts to the channel, and a
@@ -171,6 +174,7 @@ jobs:
           if [ -n "$ANTHROPIC_API_KEY" ]; then
             pip install --quiet anthropic && python3 scripts/daily_content.py || echo "daily drafts failed; will retry next run"
             python3 scripts/best_bets_draft.py || echo "Best Bets drafts failed; will retry next run"
+            python3 scripts/run_it_back.py || echo "Run It Back draft failed; will retry next run"
           else
             echo "ANTHROPIC_API_KEY not set; skipping daily drafts"
           fi

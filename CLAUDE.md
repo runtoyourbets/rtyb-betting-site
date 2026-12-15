@@ -644,6 +644,26 @@ Preview is retired (site_settings PREVIEW_LIVE false): every /preview/ and /{spo
 - Analytics (scripts/betfade_client.js, the old name): GA on every page; articles send best_bets_view and
   best_bets_click, cards best_bets_card.
 
+## Run It Back (last night's report)
+
+Chris, Dec 15 (scripts/run_it_back.py, scripts/fetch_espn_pbp.py, tests/test_run_it_back.py, template.html .rb-*): last
+night's games, every sport with lined finals, by the Run To Your Bets Betting Staff (never CD). Not "The Morning Run"
+(not morning for everyone). Opens "Missed yesterday's action? Let's run it back." Code finds the stories, no AI guessing:
+Easy money (biggest covers), Bad beats (spread or total missed by 1 or less, or flipped in the final 2:00), Dogs that barked
+(+120 or longer won outright), Totals (missed the most), Wild swings (1st half vs 2nd half, a comeback from down at the half,
+NHL 4+ goals in the 1st period and 1 or fewer after), Late drama (NHL goals in the final 2:00, OT winners, empty-netters, and
+what they did to the puck line or total, from data_feed/nhl_shots, scorer names from nhl_pbp's `n` going forward;
+basketball and football's final 2:00 from ESPN's summary: data_feed/pbp/{sport}/{night}.json, fetched each refresh), the
+night's top players (ESPN leaders), and a summary line per sport (favorites ATS, Overs, dogs straight up). Claude writes the
+headline, the summary and 2-3 lines per sport from those facts only (every number on the page is code's); the closing
+block is the top Hot right now card + "Today's picks are up" (no picks record, Chris Dec 15). content/run-it-back/{night}.json
+(status draft | live | skip | redraft; facts saved with the draft); drafted from 6:30 AM ET once every lined game of the
+night is final (refresh's drafts step, ANTHROPIC_API_KEY); nothing goes live until Chris approves it in admin's Run It
+Back tab (Worker /rib/list, /rib/save: redeploy the Worker); Redraft rewrites the words on the next refresh. Pages:
+/run-it-back/{night}/ (live only) and /run-it-back/ (archive); Home's Yesterday's Best card gets a "Run It Back →" pill
+once that night is live (front.rib_pill). Dec 14 was drafted in session for review (not approved); the first live one
+is Dec 15's (Chris). College Baseball has no clock (no late plays); MLB when its season starts.
+
 ## Set up your Run To Your Bets (member picks)
 
 Chris, Dec 12 (scripts/prefs.py, scripts/prefs_client.js in assets/access.js, template.html .pf-*): a free or Premium

@@ -540,14 +540,23 @@ def best_row(sport, label, x):
             f'<span class="yb-dot">&middot;</span><span class="yb-u">{fmt_units(x.u)}</span></li>')
 
 
-def best_card(yday, inner, hero=False):
+def best_card(yday, inner, hero=False, root=''):
     """A normal card: the purple title bar ("YESTERDAY'S BEST · TUE, NOV 17"),
     then the rows."""
     return (f'<section class="fr-sec yb{" yb-hero" if hero else ""}" id="best"><div class="st-card yb-card">'
-            f'<div class="st-head"><h4>Yesterday&rsquo;s Best &middot; {esc(day_label(yday))}</h4></div>{inner}</div></section>')
+            f'<div class="st-head"><h4>Yesterday&rsquo;s Best &middot; {esc(day_label(yday))}</h4></div>{inner}{rib_pill(yday, root)}</div></section>')
 
 
-def yesterdays_best(S, yday, hero=False):
+def rib_pill(yday, root):
+    """Run It Back → once that night's report is live (Chris, Dec 15; scripts/run_it_back.py)."""
+    try:
+        import run_it_back
+        return run_it_back.home_pill(yday, root)
+    except Exception:
+        return ''
+
+
+def yesterdays_best(S, yday, hero=False, root=''):
     """Up to 3 rows, the most units first, each +1.0u or better at 55%+, at
     most 2 from one sport; none: no card."""
     cand, per = [], {}
@@ -557,12 +566,12 @@ def yesterdays_best(S, yday, hero=False):
             cand.append(c)
     if not cand:
         return ''
-    return best_card(yday, f'<ul class="yb-rows">{"".join(best_row(*c) for c in cand)}</ul>', hero)
+    return best_card(yday, f'<ul class="yb-rows">{"".join(best_row(*c) for c in cand)}</ul>', hero, root)
 
 
-def best_hero(S, yday, hub=False):
+def best_hero(S, yday, hub=False, root=''):
     """The hero when there's no Preview: the same rows (a hub: its sport's)."""
-    return yesterdays_best(S, yday, hero=True)
+    return yesterdays_best(S, yday, hero=True, root=root)
 
 
 def rtyb101_intro(root=''):
@@ -2633,8 +2642,8 @@ def sections(S, now_utc, root='', hub=False, learn=''):
     else:
         p = preview.hero(now_utc, root) if sports.PREVIEW_LIVE and sports.PREVIEW_HERO else ''
         bd = best_day(S, now_utc)
-        hero = p or (best_hero(S, bd, hub) if bd else '')
-        best = yesterdays_best(S, bd) if p and bd else ''
+        hero = p or (best_hero(S, bd, hub, root) if bd else '')
+        best = yesterdays_best(S, bd, root=root) if p and bd else ''
     res_day = st['last'] if no_games and st.get('last') else yday
     res_week = None
     if hub and S and next(iter(S.values())).weekly:

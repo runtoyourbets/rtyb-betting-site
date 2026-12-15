@@ -1357,6 +1357,21 @@ def write_futures(now_utc):
     return {'pages': n}
 
 
+def write_run_it_back(now_utc):
+    """Run It Back (scripts/run_it_back.py, Chris Dec 15): /run-it-back/{night}/ for each approved night, /run-it-back/."""
+    import run_it_back
+    status = [(sp, '', True, '') for sp in sports.LAUNCHED]
+    n = 0
+    for d, t, desc, build in run_it_back.pages():
+        depth = '../' * d.count('/')
+        out = home.page(t, desc[:300], build(depth), status, depth=depth).replace('__LOGO_SVG__', LOGO_SVG)
+        os.makedirs(os.path.join(ROOT, d), exist_ok=True)
+        with open(os.path.join(ROOT, d, 'index.html'), 'w', encoding='utf-8') as f:
+            f.write(out)
+        n += 1
+    return {'pages': n}
+
+
 def write_tv(now_utc):
     """Games on TV (scripts/tv_pages.py, Chris Dec 14): /tv/, /tv/{sport}/, /tv/tomorrow/, /tv/bowl-games/."""
     import tv_pages
@@ -1975,6 +1990,12 @@ def main():
         import traceback
         traceback.print_exc()
         print(f'TV pages: skipped ({e!r})')
+    try:   # Run It Back (Chris, Dec 15): last night's games, the approved nights only
+        print('Run It Back pages:', write_run_it_back(now_utc))
+    except Exception as e:   # never stops the build
+        import traceback
+        traceback.print_exc()
+        print(f'Run It Back pages: skipped ({e!r})')
     sitemap_urls = seo.finish()
     print('content/seo: {title} titles, {description} descriptions, {about} About blocks'.format(**seo.COUNTS))
     dashed = hyphens.plain_files()   # plain hyphens in everything written, content/ included

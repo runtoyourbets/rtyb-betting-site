@@ -261,6 +261,10 @@
   .pv-flags { list-style: none; margin: -4px 0 0; padding: 0; display: grid; gap: 4px; font-size: 0.84rem; color: var(--gold-text); }
   @media (prefers-color-scheme: light) { .pv-flags li { border-left: 3px solid var(--gold); padding-left: 6px; } }
   .pv-flags .muted { color: var(--text-muted); }
+  #ribView .muted { color: var(--text-muted); }
+  #ribView .rib-box { margin-top: 8px; }
+  #ribView .rib-box ul { margin: 4px 0 0; padding-left: 18px; }
+  #ribView label { display: block; margin: 8px 0; }
   .pv-frame-wrap { background: var(--panel-2); border: 1px solid var(--border-soft); border-radius: 10px; padding: 10px; display: flex; justify-content: center; }
   .pv-frame { border: 0; border-radius: 6px; background: #fff; height: 1100px; }
   .pv-frame.frame-desktop { width: 100%; }
@@ -427,6 +431,7 @@
       <button type="button" data-view="admin" aria-pressed="true">Admin</button><!-- Dec 14 (Chris): opens first, a blank dashboard for now -->
       <button type="button" data-view="members" aria-pressed="false">Members</button>
       <button type="button" data-view="bestbets" aria-pressed="false">Best Bets</button>
+      <button type="button" data-view="rib" aria-pressed="false">Run It Back</button><!-- Dec 15 (Chris): last night's report, approved here -->
       <button type="button" data-view="drafts" aria-pressed="false" hidden>Preview</button><!-- Dec 13 (Chris): Best Bets replaces Preview -->
       <button type="button" data-view="books" aria-pressed="false">Books</button>
       <button type="button" data-view="goalies" aria-pressed="false">Goalies</button>
@@ -538,6 +543,14 @@
         </div>
       </div>
       <div id="bbEditor" hidden></div>
+    </div>
+
+    <div id="ribView" hidden>
+      <div class="bb-top"><h2>Run It Back</h2><span class="bb-acts"><button class="save" type="button" id="ribReload">Reload</button></span></div>
+      <p class="sub">Last night's games, drafted from 6:30 AM ET once every game is final. Nothing goes live until you Approve. Every number comes from the data; you edit the words, turn a sport off, or ask for a redraft (the next refresh rewrites the words, about 10 minutes).</p>
+      <div class="seg-tabs" id="ribNights"></div>
+      <p class="status" id="ribStatus"></p>
+      <div id="ribEdit"></div>
     </div>
 
     <div id="draftsView" hidden>
@@ -3339,6 +3352,8 @@
     document.getElementById('goaliesView').hidden = v !== 'goalies';
     document.getElementById('edgeView').hidden = v !== 'edge';
     document.getElementById('bbView').hidden = v !== 'bestbets';
+    document.getElementById('ribView').hidden = v !== 'rib';
+    if (v === 'rib' && window.ribOpen) window.ribOpen();
     if (v === 'bestbets' && window.bbOpen) window.bbOpen();
     if (v === 'edge' && !edgeLoaded) { edgeLoaded = true; loadEdge(); }
     if (v === 'goalies' && !glLoaded) { glLoaded = true; loadGoalies(); }
@@ -3346,7 +3361,7 @@
     document.getElementById('membersView').hidden = v !== 'members';
     if (v === 'members' && !mbLoaded) { mbLoaded = true; mbLoad(); }
     if (v === 'tools' && !toolsLoaded) { toolsLoaded = true; loadAll(); loadSports(); }   // Dec 4: the hidden tab's big files load only when it opens
-    document.querySelector('.wrap').classList.toggle('wide', v === 'drafts' || v === 'defs' || v === 'books' || v === 'r101' || v === 'bestbets');
+    document.querySelector('.wrap').classList.toggle('wide', v === 'drafts' || v === 'defs' || v === 'books' || v === 'r101' || v === 'bestbets' || v === 'rib');
     if (v === 'books' && !booksLoaded) { booksLoaded = true; loadBooks(); }
     if (v === 'drafts' && !draftsLoaded) { draftsLoaded = true; loadDrafts(); }
     if (v === 'site' && !siteLoaded) { siteLoaded = true; loadSite(); }
@@ -3942,6 +3957,84 @@
 
   var loaded = false;
   window.bbOpen = function() { if (!loaded) { loaded = true; load(); } };
+})();
+</script>
+<script>
+/* Run It Back tab (Chris, Dec 15; scripts/run_it_back.py): the last 10 nights from content/run-it-back/ (Worker
+   /rib/list); edit the headline, the summary and each sport's lines, turn a sport off, then Approve & publish,
+   Save draft, Redraft (the next refresh rewrites the words, the facts stay) or Skip. Saves go to /rib/save. */
+(function() {
+  'use strict';
+  var A = window.RTYBAdmin, $ = function(id) { return document.getElementById(id); };
+  var NIGHTS = [], CUR = null, loaded = false;
+  var STATUS = { draft: 'Draft', live: 'Live', skip: 'Skipped', redraft: 'Redraft asked' };
+  var BOX = [['easy', 'Easy money'], ['beats', 'Bad beats'], ['dogs', 'Dogs that barked'], ['totals', 'Totals'], ['swings', 'Wild swings'], ['late', 'Late drama']];
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function(c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function call(path, body) {
+    return fetch(A.worker() + path, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Admin-Secret': A.secret() }, body: JSON.stringify(body || {}) })
+      .then(function(r) {
+        if (r.status === 401) { A.gate('Session expired -- enter the password again.'); throw new Error('unauthorized'); }
+        return r.json().then(function(j) { if (!r.ok || !j.ok) throw new Error(j.error || ('HTTP ' + r.status)); return j; });
+      });
+  }
+  function status(msg, kind) { var el = $('ribStatus'); el.className = 'status' + (kind ? ' ' + kind : ''); el.textContent = msg || ''; }
+  function nightWord(n) { try { return new Date(n + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' }); } catch (e) { return n; } }
+  function tabs() {
+    $('ribNights').innerHTML = NIGHTS.map(function(n) {
+      return '<button type="button" data-rib="' + esc(n.night) + '" aria-pressed="' + (CUR && CUR.night === n.night) + '">' + esc(nightWord(n.night)) + ' &middot; ' + esc(STATUS[n.status] || n.status) + '</button>';
+    }).join('');
+  }
+  function draw() {
+    var n = CUR;
+    if (!n) { $('ribEdit').innerHTML = '<div class="card">No Run It Back drafts yet. The first one is made from 6:30 AM ET once last night\'s games are final.</div>'; return; }
+    var secs = Object.keys(n.facts || {}).map(function(k) {
+      var f = n.facts[k], s = (n.sports || {})[k] || { on: true, lines: [] }, boxes = '';
+      BOX.forEach(function(b) {
+        var rows = (f.boxes || {})[b[0]] || [];
+        if (!rows.length) return;
+        boxes += '<div class="rib-box"><b>' + esc(b[1]) + '</b><ul>' + rows.map(function(r) { return '<li>' + esc(r.text) + ' <span class="muted">(' + esc(r.matchup) + ') ' + esc(r.pill[1]) + '</span></li>'; }).join('') + '</ul></div>';
+      });
+      return '<div class="card rib-sport" data-k="' + esc(k) + '"><label class="bb-tg"><input type="checkbox" data-on' + (s.on !== false ? ' checked' : '') + '> <b>' + esc(f.label) + '</b> <span class="muted">' + esc((f.summary || {}).games) + ' games</span></label>' +
+        '<textarea data-lines rows="4" style="width:100%">' + esc((s.lines || []).join('\n')) + '</textarea><p class="muted">One line per sentence, up to 3.</p>' + boxes + '</div>';
+    }).join('');
+    var h = n.hot ? '<div class="card"><b>Hot right now</b> (the closing card): ' + esc(n.hot.name) + ' ' + esc(n.hot.w + '-' + n.hot.l) + ' &middot; ' + esc(n.hot.label) + '</div>' : '';
+    $('ribEdit').innerHTML =
+      '<div class="card"><p class="muted">Opens with: Missed yesterday\'s action? Let\'s run it back. &middot; By the Run To Your Bets Betting Staff &middot; ' + esc(STATUS[n.status] || n.status) + (n.drafted ? ' &middot; drafted ' + esc(n.drafted.at) : '') + '</p>' +
+      '<label>Headline<br><input type="text" id="ribHead" value="' + esc(n.headline) + '" style="width:100%"></label>' +
+      '<label>Summary<br><textarea id="ribDek" rows="2" style="width:100%">' + esc(n.dek) + '</textarea></label></div>' + secs + h +
+      '<div class="bb-acts" style="margin:12px 0"><button class="publish" type="button" data-act="live">Approve &amp; publish</button> <button class="save" type="button" data-act="draft">Save draft</button> <button class="save" type="button" data-act="redraft">Redraft the words</button> <button class="save" type="button" data-act="skip">Skip this night</button>' +
+      (n.status === 'live' ? ' <a href="../run-it-back/' + esc(n.night) + '/" target="_blank" rel="noopener">Open the page &rarr;</a>' : '') + '</div>';
+  }
+  function gather(st) {
+    var out = { night: CUR.night, status: st, headline: $('ribHead').value, dek: $('ribDek').value, sports: {} };
+    document.querySelectorAll('#ribEdit .rib-sport').forEach(function(c) {
+      out.sports[c.getAttribute('data-k')] = { on: c.querySelector('[data-on]').checked, lines: c.querySelector('[data-lines]').value.split('\n').map(function(x) { return x.trim(); }).filter(Boolean).slice(0, 3) };
+    });
+    return out;
+  }
+  function load() {
+    status('Loading…');
+    call('/rib/list').then(function(j) {
+      NIGHTS = j.nights || [];
+      CUR = CUR ? (NIGHTS.filter(function(n) { return n.night === CUR.night; })[0] || NIGHTS[0] || null) : (NIGHTS[0] || null);
+      tabs(); draw(); status('');
+    }).catch(function(e) { status(e.message, 'err'); });
+  }
+  document.addEventListener('click', function(e) {
+    var t = e.target.closest && e.target.closest('[data-rib]');
+    if (t) { CUR = NIGHTS.filter(function(n) { return n.night === t.getAttribute('data-rib'); })[0] || null; tabs(); draw(); return; }
+    var b = e.target.closest && e.target.closest('#ribEdit [data-act]');
+    if (b && CUR) {
+      var st = b.getAttribute('data-act');
+      status('Saving…');
+      call('/rib/save', { night: gather(st) }).then(function(j) {
+        CUR = j.night; NIGHTS = NIGHTS.map(function(n) { return n.night === CUR.night ? CUR : n; }); tabs(); draw();
+        status({ live: 'Published. The site rebuilds in a few minutes.', redraft: 'Redraft asked: the next refresh rewrites the words.', skip: 'Skipped: this night won\'t go up.', draft: 'Saved.' }[st] || 'Saved.', 'ok');
+      }).catch(function(err) { status(err.message, 'err'); });
+    }
+    if (e.target.id === 'ribReload') load();
+  });
+  window.ribOpen = function() { if (!loaded) { loaded = true; load(); } };
 })();
 </script>
 </body>

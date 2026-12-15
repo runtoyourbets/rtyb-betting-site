@@ -8,7 +8,7 @@ and the play just before it (rebound / rush context). Our own data, our own mode
 MoneyPuck or Natural Stat Trick.
 
   data_feed/nhl_shots/{season}.json.gz   {"games": {game id: {"d": date, "h": home, "a": away,
-                                           "hs": final, "as": final, "s": [shot rows]}}}
+                                           "hs": final, "as": final, "s": [shot rows], "n": {scorer id: name}}}}
 
 A shot row: [period, seconds into the period, event (0 shot on goal, 1 missed, 2 blocked, 3 goal),
 home (1 / 0), x, y, shot type, situationCode, goalie in net (0: empty net), shooter,
@@ -68,9 +68,15 @@ def game_rows(pbp):
                          pr[4] if pr else None, pr[5] if pr else None])
         if kind in PREV:
             prev = (per, t, PREV[kind], d.get('eventOwnerTeamId'), d.get('xCoord'), d.get('yCoord'))
+    # the goal scorers' names (Run It Back, Chris Dec 15): {player id: "First Last"}
+    scorers = {r[9] for r in rows if r[2] == 3 and r[9]}
+    names = {}
+    for x in pbp.get('rosterSpots') or []:
+        if x.get('playerId') in scorers:
+            names[str(x['playerId'])] = f"{(x.get('firstName') or {}).get('default', '')} {(x.get('lastName') or {}).get('default', '')}".strip()
     return {'d': pbp.get('gameDate'), 'h': (pbp.get('homeTeam') or {}).get('abbrev'),
             'a': (pbp.get('awayTeam') or {}).get('abbrev'),
-            'hs': (pbp.get('homeTeam') or {}).get('score'), 'as': (pbp.get('awayTeam') or {}).get('score'), 's': rows}
+            'hs': (pbp.get('homeTeam') or {}).get('score'), 'as': (pbp.get('awayTeam') or {}).get('score'), 's': rows, 'n': names}
 
 
 def path_of(season):
