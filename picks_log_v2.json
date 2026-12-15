@@ -5203,6 +5203,323 @@
    ],
    "tier": "A"
   },
+  "nba|401910108|1q|ml|away": {
+   "against": 0,
+   "agree": 5,
+   "align": "Aligned",
+   "away": "mia",
+   "close": {
+    "line": null,
+    "price": -180
+   },
+   "clv": -0.005,
+   "date": "2026-12-14",
+   "evidence": [
+    "E4",
+    "E5",
+    "E1",
+    "E1",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 7,
+   "game": "401910108",
+   "home": "chi",
+   "id": "nba|401910108|1q|ml|away",
+   "line": null,
+   "lines": [
+    "MIA 1Q ml, 11 straight W",
+    "League: Back opponents of a back-to-back team 58% (38-28) +6.60u",
+    "MIA 1Q ml, leans W 18 of 24"
+   ],
+   "mkt": "ml",
+   "net": 7,
+   "other": null,
+   "pick": "MIA 1Q ML",
+   "posted": "2026-12-14T07:50Z",
+   "price": -184,
+   "says": [
+    "MIA has won 11 straight 1st quarters.",
+    "League trend: backing opponents of a back-to-back team is 38-28 (58%) this season.",
+    "MIA has won the 1st quarter in 18 of 24 this season.",
+    "CHI has lost the 1st quarter in 16 of 24 this season.",
+    "Matchup: MIA usually wins the 1st quarter and CHI usually doesn't (Mismatch)."
+   ],
+   "seg": "1q",
+   "sel": "away",
+   "sport": "nba",
+   "start": "2026-12-15T01:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider"
+   ],
+   "tier": "A"
+  },
+  "nba|401910108|1q|total|lo": {
+   "against": 0,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "mia",
+   "close": {
+    "line": 60.5,
+    "price": -102
+   },
+   "clv": -0.0405,
+   "clv_line": 1.0,
+   "date": "2026-12-14",
+   "evidence": [
+    "E3",
+    "E1",
+    "E3",
+    "E8"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401910108",
+   "home": "chi",
+   "id": "nba|401910108|1q|total|lo",
+   "line": 61.5,
+   "lines": [
+    "MIA 1Q total, Last 10 70% (7-3) +3.55u",
+    "CHI 1Q total, leans U 15 of 24",
+    "CHI 1Q total, Last 10 70% (7-3) +3.52u"
+   ],
+   "mkt": "total",
+   "net": 4,
+   "other": null,
+   "pick": "1Q Under 61.5",
+   "posted": "2026-12-14T07:50Z",
+   "price": -120,
+   "says": [
+    "CHI has gone Under in the 1st quarter in 15 of 24 this season.",
+    "MIA has gone Under in the 1st quarter in 7 of its last 10 (70%).",
+    "CHI has gone Under in the 1st quarter in 7 of its last 10 (70%).",
+    "Season scoring averages project 58.5 in the 1st quarter, against a total of 61.5."
+   ],
+   "seg": "1q",
+   "sel": "lo",
+   "sport": "nba",
+   "start": "2026-12-15T01:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "nba|401910109|1h|ml|home": {
+   "against": 0,
+   "agree": 5,
+   "align": "Aligned",
+   "away": "mil",
+   "close": {
+    "line": null,
+    "price": -200
+   },
+   "clv": 0.0,
+   "date": "2026-12-14",
+   "evidence": [
+    "E5",
+    "E1",
+    "E4",
+    "E6",
+    "E6"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "401910109",
+   "home": "dal",
+   "id": "nba|401910109|1h|ml|home",
+   "line": null,
+   "lines": [
+    "League: Fade teams off a blowout 59% (79-54) +1.60u",
+    "MIL 1H ml, leans L 20 of 26",
+    "MIL 1H ml, 3 straight L"
+   ],
+   "mkt": "ml",
+   "net": 6,
+   "other": null,
+   "pick": "DAL 1H ML",
+   "posted": "2026-12-14T13:43Z",
+   "price": -200,
+   "says": [
+    "League trend: fading teams off a blowout is 79-54 (59%) this season.",
+    "MIL has lost the 1st half in 20 of 26 this season.",
+    "MIL has lost 3 straight 1st halfs.",
+    "MIL has won the 1st half in just 2 of 12 on the road.",
+    "MIL has won the 1st half in just 1 of 9 with less rest than the opponent."
+   ],
+   "seg": "1h",
+   "sel": "home",
+   "sport": "nba",
+   "start": "2026-12-15T01:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider",
+    "Tired",
+    "Road Weary"
+   ],
+   "tier": "A"
+  },
+  "nba|401910109|1q|total|lo": {
+   "against": 0,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "mil",
+   "close": {
+    "line": 57.5,
+    "price": -113
+   },
+   "clv": 0.0256,
+   "clv_line": -1.0,
+   "date": "2026-12-14",
+   "evidence": [
+    "E1",
+    "E6",
+    "E6"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401910109",
+   "home": "dal",
+   "id": "nba|401910109|1q|total|lo",
+   "line": 56.5,
+   "lines": [
+    "MIL 1Q total, season badge 77% (20-6) +12.56u",
+    "MIL 1Q total, Away 3-9",
+    "MIL 1Q total, Rest disadvantage 2-7"
+   ],
+   "mkt": "total",
+   "net": 4,
+   "other": null,
+   "pick": "1Q Under 56.5",
+   "posted": "2026-12-14T07:50Z",
+   "price": -102,
+   "says": [
+    "MIL has gone Under in the 1st quarter in 20 of 26 this season (77%).",
+    "MIL has gone Over in the 1st quarter in just 3 of 12 on the road.",
+    "MIL has gone Over in the 1st quarter in just 2 of 9 with less rest than the opponent."
+   ],
+   "seg": "1q",
+   "sel": "lo",
+   "sport": "nba",
+   "start": "2026-12-15T01:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Tired",
+    "Road Weary"
+   ],
+   "tier": "B"
+  },
+  "nba|401910109|game|ml|home": {
+   "against": 0,
+   "agree": 5,
+   "align": "Aligned",
+   "away": "mil",
+   "close": {
+    "line": null,
+    "price": -290
+   },
+   "clv": 0.0293,
+   "date": "2026-12-14",
+   "evidence": [
+    "E5",
+    "E1",
+    "E4",
+    "E6",
+    "E6"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "401910109",
+   "home": "dal",
+   "id": "nba|401910109|game|ml|home",
+   "line": null,
+   "lines": [
+    "League: Fade teams off a loss 68% (111-52) +18.73u",
+    "MIL GAME ml, leans L 21 of 26",
+    "MIL GAME ml, 3 straight L"
+   ],
+   "mkt": "ml",
+   "net": 6,
+   "other": null,
+   "pick": "DAL Game ML",
+   "posted": "2026-12-14T08:21Z",
+   "price": -250,
+   "says": [
+    "League trend: fading teams off a loss is 111-52 (68%) this season.",
+    "MIL has lost in 21 of 26 this season.",
+    "MIL has lost 3 straight games.",
+    "MIL has won in just 1 of 12 on the road.",
+    "MIL has won in just 2 of 9 with less rest than the opponent."
+   ],
+   "seg": "game",
+   "sel": "home",
+   "sport": "nba",
+   "start": "2026-12-15T01:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider",
+    "Tired",
+    "Road Weary"
+   ],
+   "tier": "A"
+  },
+  "nba|401910110|1h|total|lo": {
+   "against": 0,
+   "agree": 3,
+   "align": "Aligned",
+   "away": "gs",
+   "close": {
+    "line": 109.5,
+    "price": -110
+   },
+   "clv": -0.0045,
+   "clv_line": -1.0,
+   "date": "2026-12-14",
+   "evidence": [
+    "E4",
+    "E1",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401910110",
+   "home": "mem",
+   "id": "nba|401910110|1h|total|lo",
+   "line": 108.5,
+   "lines": [
+    "MEM 1H total, 8 straight U",
+    "MEM 1H total, leans U 16 of 26",
+    "MEM 1H total, Last 10 90% (9-1) +7.22u"
+   ],
+   "mkt": "total",
+   "net": 4,
+   "other": null,
+   "pick": "1H Under 108.5",
+   "posted": "2026-12-14T07:50Z",
+   "price": -112,
+   "says": [
+    "MEM has gone Under in 8 straight 1st halfs.",
+    "MEM has gone Under in the 1st half in 16 of 26 this season.",
+    "MEM has gone Under in the 1st half in 9 of its last 10 (90%)."
+   ],
+   "seg": "1h",
+   "sel": "lo",
+   "sport": "nba",
+   "start": "2026-12-15T01:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "B"
+  },
   "nba|401937079|1h|ats|away": {
    "against": 0,
    "agree": 3,
