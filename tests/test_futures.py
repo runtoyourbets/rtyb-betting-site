@@ -99,6 +99,8 @@ class ArenaBox(unittest.TestCase):   # Chris, Dec 15: the futures box at the bot
             P.rows_of = old
         self.assertEqual(h.count('<li>'), 5)
         self.assertIn('All NBA Finals odds', h)
+        self.assertIn('<h2>NBA Finals Odds</h2>', h)
+        self.assertIn('<span>Team</span><span>Odds</span>', h)
 
     def test_no_odds_fallback(self):
         old = P.rows_of

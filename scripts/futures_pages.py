@@ -342,32 +342,36 @@ def rail(root, cur, data, today):
 
 
 def hub_box(key, root):
-    """The futures box at the bottom of each sport's arena (Chris, Dec 15): the top 5 at the best price, each team linked,
-    then All {prize} odds. No prices saved: "No {prize} futures odds are listed at this time. Check back soon."."""
+    """The futures box at the bottom of each sport's arena (Chris, Dec 15): "{prize} Odds" as the section heading,
+    then Team | Odds for the top 5 at the best price (the full name, college school + nickname, on a computer; the
+    code on phones), each team linked, then All {prize} odds. No prices saved: "No {prize} futures odds are listed
+    at this time. Check back soon."."""
     if key not in ORDER or key not in PILL:
         return ''
-    import icons
     try:
         rows, doc = rows_of(key)
     except Exception:
         rows, doc = [], {}
     sp = sport(key)
     prize = PILL[key]
-    head = f'<h2 class="fu-r-h fu-hb-h">{icons.sport_icon(key)}<span>{esc(prize)} odds</span></h2>'
+    head = f'<div class="fr-head"><h2>{esc(prize)} Odds</h2></div>'
     if not rows:
-        return (f'<section class="fu-hubbox"><div class="fu-r-sec">{head}'
+        return (f'<section class="fr-sec fu-hubbox" id="futures">{head}<div class="fu-r-sec">'
                 f'<p class="fu-hb-none">No {esc(prize)} futures odds are listed at this time. Check back soon.</p></div></section>')
     href = f'{root}{sports.BY_KEY[key]["slug"]}/futures/'
     lis = ''
     for name, slug, p, bk, _w, _by in rows[:5]:
         t = sp.team(slug) if slug else {}
-        nm = (sp.full_name(slug) if slug and key not in sports.COLLEGE else t.get('short')) or name
+        full = (t.get('name') or name) if slug else name
+        code = sp.code(slug) if slug else sports.other_code(key, name)
         logo = sp.badge(slug, 20, root) if slug else ''
+        nm = f'<span class="fu-hb-d">{esc(full)}</span><span class="fu-hb-m">{esc(code)}</span>'
         th = sp.team_href(slug, root) if slug and hasattr(sp, 'team_href') else ''
-        team = (f'<a class="fu-r-team gm-team" href="{th}">{logo}<span>{esc(nm)}</span></a>' if th
-                else f'<span class="fu-r-team">{logo}<span>{esc(nm)}</span></span>')
-        lis += f'<li>{team}<span class="fu-r-p">{price_txt(p)} <em class="fu-hb-ch">{pct(implied(p))}</em></span></li>'
-    return (f'<section class="fu-hubbox"><div class="fu-r-sec">{head}<ol class="fu-r-list">{lis}</ol>'
+        team = (f'<a class="fu-r-team gm-team" href="{th}" title="{esc(full)}">{logo}{nm}</a>' if th
+                else f'<span class="fu-r-team" title="{esc(full)}">{logo}{nm}</span>')
+        lis += f'<li>{team}<span class="fu-r-p">{price_txt(p)}</span></li>'
+    return (f'<section class="fr-sec fu-hubbox" id="futures">{head}<div class="fu-r-sec">'
+            f'<div class="fu-hb-th"><span>Team</span><span>Odds</span></div><ol class="fu-r-list">{lis}</ol>'
             f'<a class="fr-more" href="{href}">All {esc(prize)} odds &rarr;</a></div></section>')
 
 

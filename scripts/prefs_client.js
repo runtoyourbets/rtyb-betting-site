@@ -313,8 +313,31 @@
       }).join('') + '</span>' : '';
       h.innerHTML = '<div class="pf-hint-t"><b>' + esc(t) + '</b><span>' + esc(x) + '</span>' + logos + '</div>' +
         '<button type="button" class="pf-card-go" data-pf-step="' + step + '">' + esc(btn) + '</button>';
+      fitBooks(h);
     });
   }
+  // the member's book logos on one row (Chris, Dec 15, option A): as many as fit, then "+N" (the rest in its title)
+  function fitBooks(h) {
+    var row = h.querySelector('.pf-hint-books');
+    if (!row) return;
+    var imgs = [].slice.call(row.querySelectorAll('img')), old = row.querySelector('.pf-hint-more');
+    if (old) old.remove();
+    imgs.forEach(function(i) { i.hidden = false; });
+    var fit = Math.floor((row.clientWidth + 6) / 30);   // 24px logos, 6px apart
+    if (!fit || imgs.length <= fit) return;
+    var keep = Math.max(fit - 1, 1), rest = imgs.slice(keep);
+    rest.forEach(function(i) { i.hidden = true; });
+    var m = document.createElement('span');
+    m.className = 'pf-hint-more';
+    m.textContent = '+' + rest.length;
+    m.title = rest.map(function(i) { return i.alt; }).join(', ');
+    row.appendChild(m);
+  }
+  var fitT = null;
+  window.addEventListener('resize', function() {
+    clearTimeout(fitT);
+    fitT = setTimeout(function() { document.querySelectorAll('[data-pf-hint]').forEach(fitBooks); }, 150);
+  });
   document.addEventListener('click', function(e) {
     var b = e.target.closest && e.target.closest('[data-pf-step]');
     if (b) { e.preventDefault(); open(+b.getAttribute('data-pf-step')); }
