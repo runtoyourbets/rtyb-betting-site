@@ -445,6 +445,15 @@
     return tier;
   }
   function within(lim, i, pi) { return lim === null || lim === undefined || (typeof lim === 'object' ? pi < lim.page : i < lim); }
+  // one big Premium panel a page, whatever the lists (Chris, Dec 15): the first one in view shows, every other hides
+  function onePaywall() {
+    var shown = false;
+    document.querySelectorAll('[data-acc-part="acc-paywall"]').forEach(function(w) {
+      w.style.display = '';
+      var list = w.parentElement, on = !!(list && list.getClientRects().length) && !shown;
+      if (on) shown = true; else w.style.display = 'none';
+    });
+  }
   function gateLists(type) {
     var page = {}, pooled = {}, state = getState(), stripDone = {}, nouns = [];
     function poolOf(kind) {
@@ -640,6 +649,7 @@
       pageLists();
       gateContent(type);
       gateLists(type);
+      onePaywall();
       fillPicks();
       daily();
       resumeIntent();
