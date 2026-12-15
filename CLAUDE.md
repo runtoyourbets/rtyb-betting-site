@@ -708,7 +708,8 @@ closed (rtyb-hs-done); never on a page view where the RTYB 101 first-visit card 
 One footer on every page (scripts/nav.py footer(); sports.FOOTER is
 'everywhere'): logo + line and the Running Tab signup, six link columns
 (Sports, Odds, Trends, Stats: sports.LAUNCHED; Learn; Run To Your Bets),
-the 21+ line, small print, copyright and legal links. Phones: stacked, the
+the 21+ line, small print, copyright and legal links. Socials (sports.SOCIALS, icon + name under the logo,
+the Run To Your Bets column and sameAs): X (x.com/RunToYourBets, first; Chris, Dec 15), then Telegram. Phones: stacked, the
 columns as tap-to-open rows.
 
 ## Design tokens
