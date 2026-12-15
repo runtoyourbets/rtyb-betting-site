@@ -1909,6 +1909,14 @@ IX_SUB = {
 }
 
 
+def _strip(S, now_utc, root):
+    try:
+        import picks_strip
+        return picks_strip.strip(list(S), root, now_utc, S)
+    except Exception:
+        return ''
+
+
 def ix_sub(kind):
     return f'<p class="ix-sub">{esc(IX_SUB[kind])}</p>'
 
@@ -1919,8 +1927,9 @@ def index_page(kind, day, sections_html, S):
     if kind == 'odds':   # the Futures pill above the books box (Chris, Dec 15)
         import futures_pages
         hint = f'<div class="fu-ft-row">{futures_pages.odds_pill("../futures/")}</div>' + hint
+    ps = _strip(S, None, '../') if kind != 'picks' else ''   # the Picks Strip (Chris, Dec 15), never on Picks
     return (f'<div class="ix" id="ix-top"><div class="ix-head"><h1>{esc(INDEX[kind]["h1"])}</h1><span class="sl-date">{esc(day_label(day))}</span>{ix_sub(kind)}</div>'
-            f'{hint}{sections_html}</div>')
+            f'{hint}{ps}{sections_html}</div>')
 
 
 def trends_index_body(S, now_utc, root='../'):
@@ -2221,7 +2230,7 @@ def streaks_index_body(S, now_utc, h1, root='../'):
         wk = week_label([(x['day'], x['game']) for x in xs]) if sport.weekly else ''
         out += index_section(sport, inner, f'{root}{sports.section_path(sport.sp, "streaks").lstrip("/")}', f'More {esc(sport.label)} Streaks', wk)
     return (f'<div class="ix" id="ix-top"><div class="ix-head"><h1>{esc(h1)}</h1><span class="sl-date">{esc(day_label(day))}</span>{ix_sub("streaks")}</div>'
-            f'{out}</div>')
+            f'{_strip(S, now_utc, root)}{out}</div>')
 
 
 def index_body(S, now_utc, kind, root='../'):
@@ -2663,7 +2672,8 @@ def sections(S, now_utc, root='', hub=False, learn=''):
     # comes down for the day the header takes the full width
     ybtop = not hub and bool(hero) and not p
     return (f'<div class="fv fv-v2{"" if hub else " fv-home"}{" fv-ybtop" if ybtop else ""}">' + ('' if hub else box('fv-slogan', slogan(S))) + box('fv-hero', hero) + box('fv-yb', best)
-            + box('fv-slate', slate(S, now_utc, root, hub)) + box('fv-bn', bignums.section(S, now_utc, root, hub))
+            + box('fv-slate', slate(S, now_utc, root, hub)) + box('fv-ps', _strip(S, now_utc, root))   # the Picks Strip (Chris, Dec 15)
+            + box('fv-bn', bignums.section(S, now_utc, root, hub))
             + box('fv-bb', best_bets_row(S, now_utc, root, hub))   # Today's Best Bets (Chris, Dec 13)
             + box('fv-tm', bignums.top_moves(list(S.values()), root, link=True))   # Line Check: Top Moves (Chris, Dec 10)
             + box('fv-pair', pair)

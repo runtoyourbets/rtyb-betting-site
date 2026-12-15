@@ -378,6 +378,13 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   persona; no old badge grid on open cards. Hot right now and Top Bettor cards are off the Picks pages (Picks index and
   sports): next they become small rotating banners / rail snippets on Home, the arenas and other pages, every one pointing
   to Picks. The picks RTYB 101: Trends (all) + Streaks (all) -> picks, the badges are the reasons, the personas, Stacked.
+- Picks Strip (Chris, Dec 15; scripts/picks_strip.py, front._strip, template.html .ps-*, tests/test_picks_strip.py): the Picks Cards
+  that replace the Hot right now / Top Bettor cards on Picks pages. Desktop: E "the Strip" (one line: RTYB Picks tag, the kicker
+  and a sentence, View →); phones: M1 one-line pill (short name · %, never wraps). Items: Hot right now per sport (58%+), Top
+  Bettor of the Day (58%+, 3+ decided), Stacked today (count > 0); green numbers only, nothing green: no strip. Each links to its
+  sport's Picks (cross-sport: /picks/). Shuffled each page view, one at a time, 8 seconds each, paused on hover and in a hidden tab.
+  On: Home and every arena (under the Slate; an arena its own sport only), the Trends, Matchups, Odds and Streaks index pages
+  (under the header). Never on Picks pages.
 - Picks All view (Chris, Dec 15): no line under All; a Stacked play carries the Stacked icon top left (pk-sti); phones: the
   persona pills are icons on one row (All keeps its word; names on hover / aria-label).
 - One big Premium panel a page (Chris, Dec 15: "regardless of trends, streaks"): access_client onePaywall shows the first
