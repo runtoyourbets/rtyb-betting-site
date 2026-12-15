@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-15T01:59Z",
+ "fetched": "2026-12-15T02:29Z",
  "days": {
   "2026-12-14": [
    {
@@ -111,10 +111,10 @@
     "home": "BOS",
     "start": "2026-12-16T00:00:00.000Z",
     "ag": {
-     "name": "Akira Schmid",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "name": "Jacob Markstrom",
+     "status": "confirmed",
+     "news": "Markstrom will start Tuesday in Boston.",
+     "src": "George Richards"
     },
     "hg": {
      "name": "Jeremy Swayman",

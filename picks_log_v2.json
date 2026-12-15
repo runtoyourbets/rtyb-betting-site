@@ -5071,7 +5071,7 @@
    "sel": "home",
    "sport": "nba",
    "start": "2026-12-15T00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Plus",
     "Rider",
@@ -5079,7 +5079,8 @@
     "Home Cooking",
     "Road Weary"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.885
   },
   "nba|401910107|1h|total|lo": {
    "against": 0,
@@ -18496,13 +18497,14 @@
    "sel": "lo",
    "sport": "ncaab",
    "start": "2026-12-15T00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Under",
     "Rider",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "ncaab|401926865|game|ml|home": {
    "against": 1,
