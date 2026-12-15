@@ -1411,16 +1411,19 @@ def write_picks_pages(bare, now_utc=None):
     (scripts/picks_pages.py, Chris, Dec 1)."""
     now_utc = now_utc or datetime.now(timezone.utc)
     S = leans = None
+    plog = {}
     if sports.PICKS_LIVE:
         S = front.load(now_utc)
-        leans = picks_pages.todays(sport_build.read_json(picks_v2.log_path(), {}), now_utc, S)
+        plog = sport_build.read_json(picks_v2.log_path(), {})
+        leans = picks_pages.todays(plog, now_utc, S)
     for sp in sports.SPORTS:
         h = sports.h1(sp, 'picks')
         meta = {'title': html_lib.escape(sports.page_title(h, daily=True, weekly=sp.get('schedule') == 'week')), 'h1': html_lib.escape(h),
                 'section': 'picks', 'desc': html_lib.escape(f"{sports.seo_name(sp)} picks from Run To Your Bets.")}
         body = f'<div class="pk-none"><p class="fr-empty">{PICKS_NONE}</p></div>'
         if sports.PICKS_LIVE and S and sp['key'] in S:
-            body = picks_pages.sport_body(S[sp['key']], leans.get(sp['key']) or [], now_utc=now_utc)
+            import hot_hand   # Hot right now (Chris, Dec 15): the sport's hottest angle lately
+            body = hot_hand.sport_block(plog, sp['key'], '__ROOT__/', now_utc) + picks_pages.sport_body(S[sp['key']], leans.get(sp['key']) or [], now_utc=now_utc)
         import best_bets
         body = best_bets.picks_tabs('__ROOT__/', sp['key'], on='picks') + body   # Picks | Best Bets (Chris, Dec 13)
         out = render_page(bare, 'sport', '', meta=meta, sport=sp, sport_body=body)

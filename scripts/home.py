@@ -392,6 +392,11 @@ def write_picks(template, nhl_data, logo_svg, body, now_utc=None):
         log = json.load(open(picks_v2.log_path(), encoding='utf-8')) if os.path.exists(picks_v2.log_path()) else {}
         S = front.load(now_utc)
         body = picks_pages.index_body(S, picks_pages.todays(log, now_utc, S), now_utc)
+        import hot_hand   # Hot right now (Chris, Dec 15): up to 3, one a sport, above the leans
+        hot = hot_hand.index_block(log, list(S), '../', now_utc)
+        if hot:
+            i = body.find('</div>', body.find('class="ix-head"'))
+            body = body[:i + 6] + hot + body[i + 6:] if i > 0 else hot + body
         picks_pages.save_bodies(ROOT)   # the cards' picks, for assets/access.js
     import best_bets
     body = best_bets.picks_tabs('../', None, on='picks') + body   # Picks | Best Bets (Chris, Dec 13)

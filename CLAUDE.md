@@ -353,6 +353,13 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   (guides.guide_name: the spread guide's card reads "Run Line").
 - Today's / This Week's Picks, football (Chris, Dec 7): this week's games from
   today's game day on (Monday shows Monday night, never Sunday's finished games).
+- Hot right now (Chris, Dec 15; scripts/hot_hand.py, tests/test_hot_hand.py, template.html .hh-*): the hottest picks
+  lately, never the season. An angle is sport + segment + market + side (totals and BTTS split by side, the 3-way's tie
+  alone); it qualifies with 5+ graded picks, more wins than losses and up in units, starting with yesterday, then the last
+  3, 5, 7, 14, 30 days until one does; ranked by units, then win rate, then sample. The card: Hot right now + the window
+  ("Last 3 days"), the sport icon and the angle's name, the record, units (.tm-u: guests don't see them), the %, and
+  "View Picks for Today" (never "tonight"; no full-record link). One card on each sport's Picks page; the Picks index up
+  to 3, one a sport, the shortest window first. Not on Home, hubs, Trends or Streaks unless Chris asks.
 - Picks: one pick per game per side (Chris, Dec 14; config picks_rules.json one_per_side, picks_v2.side_key / cap): the
   strongest pick on each team across every segment and market, and each total side once (Merrimack had 1H spread,
   game spread and game ML, all lost). On the graded log (557 picks) it keeps 465: 51.2%, -27.0u vs 51.6%, -29.8u.
