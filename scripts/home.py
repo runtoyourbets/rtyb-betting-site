@@ -394,7 +394,7 @@ def write_picks(template, nhl_data, logo_svg, body, now_utc=None):
         body = picks_pages.index_body(S, picks_pages.todays(log, now_utc, S), now_utc)
         import hot_hand   # Hot right now (Chris, Dec 15): up to 3, one a sport, above the leans
         import bettor_types
-        hot = bettor_types.with_hot(hot_hand.index_block(log, list(S), '../', now_utc), bettor_types.top_card(log, list(S), now_utc=now_utc))
+        hot = ''   # the cards left the Picks pages (Chris, Dec 15: rails and banners elsewhere, rotating)
         if hot:
             i = body.find('</div>', body.find('class="ix-head"'))
             body = body[:i + 6] + hot + body[i + 6:] if i > 0 else hot + body

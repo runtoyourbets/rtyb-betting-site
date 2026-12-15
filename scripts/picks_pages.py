@@ -335,7 +335,7 @@ def stat_block(sport, p, lead):
     return f'<div class="pk-stats">{rows}</div>'
 
 
-def card(sport, p, root, lead=None, hidden=False):
+def card(sport, p, root, lead=None, hidden=False, view='all'):
     g = {'away': p['away'], 'home': p['home']}
     team = lambda s: f'{sport.badge(g[s], 18, root)}<span>{esc(sport.code(g[s]))}</span>'
     tags = narratives(p)
@@ -362,10 +362,13 @@ def card(sport, p, root, lead=None, hidden=False):
         BODIES[key] = body
     badges = (f'<div class="pk-nar" aria-label="Narratives">{nar}</div>' if lead == 'Stacked'
               else f'<div class="pk-nar pk-nar-lock" aria-label="Narratives">{nar}</div>')
-    import bettor_types   # persona tags (Chris, Dec 15: Bet by persona)
+    import bettor_types   # persona icons (Chris, Dec 15): All and Stacked only; inside a persona the card shows none
     pers = personas(p)
-    badges += ('<div class="pk-per" aria-label="Personas">' + ''.join(f'<span class="pk-pt">{esc(bettor_types.BY[k][1])}</span>' for k in pers) + '</div>') if pers else ''
-    stk = stacked(p)
+    if pers and view in ('all', 'stacked'):
+        badges += ('<div class="pk-per" aria-label="Personas">' + ''.join(
+            f'<span class="pk-pt" title="{esc(bettor_types.BY[k][1])}" aria-label="{esc(bettor_types.BY[k][1])}">{bettor_types.icon(k, "pk-pic")}</span>'
+            for k in pers) + '</div>')
+    stk = stacked(p) and view == 'stacked'   # the Stacked look only under the Stacked pill (Chris, Dec 15)
     band = (f'<div class="pk-stk">{bettor_types.stack_icon()}<span class="pk-stk-t">Stacked</span>'
             f'<span class="pk-stk-s">{len(pers)} personas + the move</span></div>') if stk else ''
     return (f'<div class="st-card pk-card{" pk-stacked" if stk else ""}"{" hidden" if hidden else ""}{" data-pk-prem" if prem else ""} data-per="{" ".join(pers + (["stacked"] if stk else []))}" data-pk-id="{pid}" data-sp="{esc(getattr(sport, "label", "") or "")}" data-seg="{esc(p.get("seg") or "")}" data-mk="{esc(p.get("mkt") or "")}">'
@@ -448,8 +451,7 @@ def sport_body(sport, leans, root='../../', now_utc=None):
                 'all', 'Bet by persona')
     secs = ''
     for k, n, ic, xs in themes:
-        lead = {'stacked': 'Stacked'}.get(k)
-        cards = ''.join(card(sport, p, root, lead=lead or persona_lead(k, p)) for p in xs)   # Stacked first, then start order
+        cards = ''.join(card(sport, p, root, lead=persona_lead(k, p), view=k if k in ('all', 'stacked') else 'persona') for p in xs)
         d = (theme_def('Stacked', sport.key) if k == 'stacked' else 'Every play today, Stacked first.' if k == 'all'
              else f"{bettor_types.BY[k][2]} {bettor_types.BY[k][3]}.")
         title = '' if k == 'all' else f'<h2 class="pk-th">{ic}{esc(n)}{"" if k == "stacked" else " plays"}</h2>'

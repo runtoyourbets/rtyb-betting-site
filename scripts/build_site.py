@@ -1439,8 +1439,9 @@ def write_picks_pages(bare, now_utc=None):
         if sports.PICKS_LIVE and S and sp['key'] in S:
             import hot_hand   # Hot right now (Chris, Dec 15): the sport's hottest angle lately
             import bettor_types
-            body = bettor_types.with_hot(hot_hand.sport_block(plog, sp['key'], '__ROOT__/', now_utc),
-                                         bettor_types.top_card(plog, [sp['key']], weekly=sp.get('schedule') == 'week', now_utc=now_utc)) + picks_pages.sport_body(S[sp['key']], leans.get(sp['key']) or [], now_utc=now_utc)
+            # Hot right now / Top Bettor cards off the Picks pages (Chris, Dec 15: "way too busy"; they move to rails
+            # and small banners on Home, the arenas and other pages, rotating, all pointing to Picks)
+            body = picks_pages.sport_body(S[sp['key']], leans.get(sp['key']) or [], now_utc=now_utc)
             body += bettor_types.section(plog, [sp['key']], leans.get(sp['key']) or [], '__ROOT__/', '#pk', weekly=sp.get('schedule') == 'week', now_utc=now_utc)
         import best_bets
         body = best_bets.picks_tabs('__ROOT__/', sp['key'], on='picks') + body   # Picks | Best Bets (Chris, Dec 13)

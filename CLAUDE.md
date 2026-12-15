@@ -373,6 +373,11 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   records, units or counts): 58%+ green, 50-57% yellow (--push-text), 40-49% plain, under 40% red. Top Bettor of the Day (week
   for football): a Picks Card beside Hot right now (the best win rate on the latest game day, 3+ decided, 50%+). Open: whether
   Momentum and Contrarian may share a play (they can: Due is league-wide, Rider / Hot the team's).
+  Dec 15, evening (Chris): the Stacked look (edge + band) only under the Stacked pill; the Stacked pill looks like the
+  others until picked; cards show persona icons (no text, title on hover) under All and Stacked only, nothing inside a
+  persona; no old badge grid on open cards. Hot right now and Top Bettor cards are off the Picks pages (Picks index and
+  sports): next they become small rotating banners / rail snippets on Home, the arenas and other pages, every one pointing
+  to Picks. The picks RTYB 101: Trends (all) + Streaks (all) -> picks, the badges are the reasons, the personas, Stacked.
 - Picks: one pick per game per side (Chris, Dec 14; config picks_rules.json one_per_side, picks_v2.side_key / cap): the
   strongest pick on each team across every segment and market, and each total side once (Merrimack had 1H spread,
   game spread and game ML, all lost). On the graded log (557 picks) it keeps 465: 51.2%, -27.0u vs 51.6%, -29.8u.

@@ -149,16 +149,24 @@
   "picks": {
    "label": "Picks",
    "show": true,
-   "new": false,
+   "new": true,
    "title": "Picks",
    "steps": [
     {
-     "title": "Start with Stacked",
-     "text": "Picks with four or more reasons behind them come first."
+     "title": "Where picks come from",
+     "text": "Every pick starts with the data: all of the Trends and all of the Streaks, scored together. Where they line up on the same side, that's a pick."
     },
     {
-     "title": "Pick a narrative",
-     "text": "Over, Under, Chalk, Plus, Rider, Hot, Due and more: each groups picks by the story behind them."
+     "title": "The badges are the reasons",
+     "text": "The badges from Trends and Streaks (Rider, Hot, Due, Home Cooking, Road Weary and more) ride along with each pick, so you can see why it's there."
+    },
+    {
+     "title": "Bet by persona",
+     "text": "Those badges group into seven personas: Momentum, Contrarian, Situational, Matchup, Analytical, Market and Season. Tap one to see only its plays."
+    },
+    {
+     "title": "Stacked plays",
+     "text": "Stacked fits three or more personas, and the line is moving its way (Line Check: Agree). The heaviest plays on the board."
     },
     {
      "title": "Read the reasons",
@@ -185,16 +193,24 @@
    ],
    "live": {
     "show": true,
-    "new": false,
+    "new": true,
     "title": "Picks",
     "steps": [
      {
-      "title": "Start with Stacked",
-      "text": "Picks with four or more reasons behind them come first."
+      "title": "Where picks come from",
+      "text": "Every pick starts with the data: all of the Trends and all of the Streaks, scored together. Where they line up on the same side, that's a pick."
      },
      {
-      "title": "Pick a narrative",
-      "text": "Over, Under, Chalk, Plus, Rider, Hot, Due and more: each groups picks by the story behind them."
+      "title": "The badges are the reasons",
+      "text": "The badges from Trends and Streaks (Rider, Hot, Due, Home Cooking, Road Weary and more) ride along with each pick, so you can see why it's there."
+     },
+     {
+      "title": "Bet by persona",
+      "text": "Those badges group into seven personas: Momentum, Contrarian, Situational, Matchup, Analytical, Market and Season. Tap one to see only its plays."
+     },
+     {
+      "title": "Stacked plays",
+      "text": "Stacked fits three or more personas, and the line is moving its way (Line Check: Agree). The heaviest plays on the board."
      },
      {
       "title": "Read the reasons",
@@ -220,8 +236,8 @@
      }
     ]
    },
-   "saved": "2026-12-11T02:46Z",
-   "published": "2026-12-11T02:46Z"
+   "saved": "2026-12-15T22:50Z",
+   "published": "2026-12-15T22:50Z"
   },
   "trends": {
    "label": "Trends",
