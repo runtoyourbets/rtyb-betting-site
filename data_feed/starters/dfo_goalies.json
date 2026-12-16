@@ -1,7 +1,24 @@
 {
- "fetched": "2026-12-16T01:03Z",
+ "fetched": "2026-12-16T01:23Z",
  "days": {
   "2026-12-15": [
+   {
+    "away": "CGY",
+    "home": "BUF",
+    "start": "2026-12-16T00:00:00.000Z",
+    "ag": {
+     "name": "Dustin Wolf",
+     "status": "confirmed",
+     "news": "Wolf will start in Buffalo on Tuesday.",
+     "src": "Derek Wills"
+    },
+    "hg": {
+     "name": "Ukko-Pekka Luukkonen",
+     "status": "confirmed",
+     "news": "Luukkonen led the Sabres onto the ice for warmups.",
+     "src": "Heather Engel"
+    }
+   },
    {
     "away": "FLA",
     "home": "BOS",
@@ -37,20 +54,20 @@
     }
    },
    {
-    "away": "CGY",
-    "home": "BUF",
+    "away": "NYR",
+    "home": "NJ",
     "start": "2026-12-16T00:00:00.000Z",
     "ag": {
-     "name": "Dustin Wolf",
+     "name": "Joonas Korpisalo",
      "status": "confirmed",
-     "news": "Wolf will start in Buffalo on Tuesday.",
-     "src": "Derek Wills"
+     "news": "Korpisalo will start in New Jersey on Tuesday.",
+     "src": "Andrew Crane"
     },
     "hg": {
-     "name": "Ukko-Pekka Luukkonen",
+     "name": "Connor Hellebuyck",
      "status": "confirmed",
-     "news": "Luukkonen led the Sabres onto the ice for warmups.",
-     "src": "Heather Engel"
+     "news": "Hellebuyck led the Devils onto the ice for warmups.",
+     "src": "Amanda Stein"
     }
    },
    {
@@ -71,23 +88,6 @@
     }
    },
    {
-    "away": "NYR",
-    "home": "NJ",
-    "start": "2026-12-16T00:00:00.000Z",
-    "ag": {
-     "name": "Joonas Korpisalo",
-     "status": "confirmed",
-     "news": "Korpisalo will start in New Jersey on Tuesday.",
-     "src": "Andrew Crane"
-    },
-    "hg": {
-     "name": "Connor Hellebuyck",
-     "status": "confirmed",
-     "news": "Hellebuyck led the Devils onto the ice for warmups.",
-     "src": "Amanda Stein"
-    }
-   },
-   {
     "away": "LA",
     "home": "DET",
     "start": "2026-12-16T00:30:00.000Z",
@@ -105,23 +105,6 @@
     }
    },
    {
-    "away": "SEA",
-    "home": "NSH",
-    "start": "2026-12-16T01:00:00.000Z",
-    "ag": {
-     "name": "Philipp Grubauer",
-     "status": "confirmed",
-     "news": "Grubauer led the Kraken onto the ice for warmups.",
-     "src": "Brooks Bratten"
-    },
-    "hg": {
-     "name": "Juuse Saros",
-     "status": "confirmed",
-     "news": "Saros will start vs. Seattle on Tuesday.",
-     "src": "Brooks Bratten"
-    }
-   },
-   {
     "away": "WPG",
     "home": "STL",
     "start": "2026-12-16T01:00:00.000Z",
@@ -136,6 +119,23 @@
      "status": "confirmed",
      "news": "Hofer will start vs. Winnipeg on Tuesday.",
      "src": "Lou Korac"
+    }
+   },
+   {
+    "away": "SEA",
+    "home": "NSH",
+    "start": "2026-12-16T01:00:00.000Z",
+    "ag": {
+     "name": "Philipp Grubauer",
+     "status": "confirmed",
+     "news": "Grubauer led the Kraken onto the ice for warmups.",
+     "src": "Brooks Bratten"
+    },
+    "hg": {
+     "name": "Juuse Saros",
+     "status": "confirmed",
+     "news": "Saros will start vs. Seattle on Tuesday.",
+     "src": "Brooks Bratten"
     }
    },
    {
