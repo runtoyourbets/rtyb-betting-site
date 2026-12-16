@@ -1350,8 +1350,6 @@ def write_futures(now_utc):
     for d, t, desc, build in futures_pages.pages(now_utc):
         depth = '../' * d.count('/')
         out = home.page(t, desc[:300], build(depth), status, depth=depth).replace('__LOGO_SVG__', LOGO_SVG)
-        night = d[len(run_it_back.HUB):].strip('/') or None   # row 2 of the nav (Chris, Dec 16)
-        out = out.replace('</header>', '</header>' + run_it_back.row2(depth, night), 1)
         os.makedirs(os.path.join(ROOT, d), exist_ok=True)
         with open(os.path.join(ROOT, d, 'index.html'), 'w', encoding='utf-8') as f:
             f.write(out)
@@ -1367,6 +1365,8 @@ def write_run_it_back(now_utc):
     for d, t, desc, build in run_it_back.pages():
         depth = '../' * d.count('/')
         out = home.page(t, desc[:300], build(depth), status, depth=depth).replace('__LOGO_SVG__', LOGO_SVG)
+        night = d[len(run_it_back.HUB):].strip('/') or None   # row 2 of the nav (Chris, Dec 16)
+        out = out.replace('</header>', '</header>' + run_it_back.row2(depth, night), 1)
         os.makedirs(os.path.join(ROOT, d), exist_ok=True)
         with open(os.path.join(ROOT, d, 'index.html'), 'w', encoding='utf-8') as f:
             f.write(out)
