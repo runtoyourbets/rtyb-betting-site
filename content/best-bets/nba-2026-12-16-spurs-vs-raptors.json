@@ -6,15 +6,22 @@
  "away": "sa",
  "home": "tor",
  "start": "2026-12-17T00:30Z",
- "status": "draft",
+ "status": "live",
  "bf_off": [],
- "image": null,
+ "image": {
+  "v": "mxql83jr",
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "alt": "Scottie Barnes and the Raptors host the Spurs on Wednesday Dec. 16."
+ },
  "go_live": null,
  "show": "kickoff",
  "pin": false,
  "team_pages": true,
- "published": null,
- "updated": "2026-12-16T20:28:21Z",
+ "published": "2026-12-16T20:33:18Z",
+ "updated": "2026-12-16T20:33:18Z",
  "headline": "Spurs vs Raptors Best Bets, Picks & Predictions: 1st Quarter & 1st Half (Dec 16)",
  "dek": "Spurs at Raptors on Wednesday: Toronto wins the 1st quarter 73% of the time at home, and the 1st quarter line flipped from +0.5 to -0.5 toward the Raptors.",
  "summary": [
