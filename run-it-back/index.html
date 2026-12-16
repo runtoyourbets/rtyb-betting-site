@@ -1,4 +1,81 @@
-<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><script>(function(){var t='dark';try{if(localStorage.getItem('rtyb-theme')==='light'&&(localStorage.getItem('rtyb-user')||/[?&]user=/.test(location.search)))t='light';}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Run It Back: Last Night&#x27;s Betting Results, Bad Beats &amp; Covers | Run To Your Bets</title><meta name="description" content="Missed yesterday&#x27;s action? Run It Back: every night&#x27;s easy money, bad beats, dogs that won and late swings, from the Run To Your Bets Betting Staff."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Source+Sans+3:wght@400;500;600&display=swap"><link rel="stylesheet" href="../assets/site.css?v=bbf8b5d23f"></head><body class="home">
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><script>(function(){var t='dark';try{if(localStorage.getItem('rtyb-theme')==='light'&&(localStorage.getItem('rtyb-user')||/[?&]user=/.test(location.search)))t='light';}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Run It Back: Last Night&#x27;s Betting Results, Bad Beats &amp; Covers | Run To Your Bets</title><meta name="description" content="Missed yesterday&#x27;s action? Run It Back: every night&#x27;s easy money, bad beats, dogs that won and late swings, from the Run To Your Bets Betting Staff."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Source+Sans+3:wght@400;500;600&display=swap"><link rel="stylesheet" href="../assets/site.css?v=bbf8b5d23f"><!--seo--><link rel="icon" href="https://runtoyourbets.com/favicon.ico" sizes="48x48"><link rel="icon" href="https://runtoyourbets.com/assets/icons/favicon.svg" type="image/svg+xml"><link rel="icon" href="https://runtoyourbets.com/assets/icons/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="https://runtoyourbets.com/assets/icons/apple-touch-icon.png"><link rel="manifest" href="https://runtoyourbets.com/site.webmanifest"><meta name="theme-color" content="#0B0F15"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="RTYB"><meta property="og:type" content="website"><meta property="og:site_name" content="Run To Your Bets"><meta property="og:title" content="Run It Back: Last Night&#x27;s Betting Results, Bad Beats &amp; Covers | Run To Your Bets"><meta property="og:description" content="Missed yesterday&#x27;s action? Run It Back: every night&#x27;s easy money, bad beats, dogs that won and late swings, from the Run To Your Bets Betting Staff."><meta property="og:url" content="https://runtoyourbets.com/run-it-back/"><meta property="og:image" content="https://runtoyourbets.com/assets/share/home.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://runtoyourbets.com/assets/share/home.jpg"><link rel="canonical" href="https://runtoyourbets.com/run-it-back/"><script type="text/javascript" async src="https://subscribe-forms.beehiiv.com/attribution.js"></script><script>
+(function() {
+  var KEY = 'rtyb-tab', COOKIE = 'bhv_472a073a-28e9-4b25-9c4e-ff1a9bfe239d_subscribed=', TALL = 140;
+  function signedUp() {
+    try { if (localStorage.getItem(KEY)) return true; } catch (e) {}
+    return document.cookie.indexOf(COOKIE) >= 0;
+  }
+  function apply() {
+    document.documentElement.classList.add('rt-subbed');
+    document.querySelectorAll('.ht-blur').forEach(function(el) { el.removeAttribute('aria-hidden'); });
+  }
+  window.addEventListener('message', function(e) {
+    if (e.origin !== 'https://subscribe-forms.beehiiv.com' || !e.data) return;
+    // Beehiiv hides its form for a reader already on the list but can leave the frame tall and
+    // empty (Chris, Dec 10): a form taller than one row means that, so show the "on the list" note
+    var big = e.data.type === 'beehiiv:styles' && parseFloat((e.data.payload || {}).height) > TALL;
+    if (e.data.type !== 'beehiiv:submitted' && !big) return;
+    if (!big) {   // a real signup: remembered, and counted in Google Analytics (a key event, Chris Dec 10)
+      try { localStorage.setItem(KEY, '1'); } catch (x) {}
+      try { if (window.rtybTrack) window.rtybTrack('newsletter_signup', { method: 'running_tab', page: location.pathname }); } catch (x) {}
+    }
+    apply();
+  });
+  // no word from Beehiiv but a tall, empty frame: the same
+  setTimeout(function() {
+    var f = document.querySelector('.rt-form iframe');
+    if (f && f.getBoundingClientRect().height > TALL) apply();
+  }, 8000);
+  if (signedUp()) {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply); else apply();
+  }
+})();
+</script><!--
+  Analytics snippet for every page of the site: the build adds it to the <head> of
+  every page. Google Analytics 4 (Dec 4, 2026): account "Run To Your Bets", web stream
+  runtoyourbets.com, Measurement ID G-RNCMC2241C.
+  Internal traffic (Chris, Dec 9; stricter Dec 14: "it's double-triple counting me and Matt"): a browser
+  that opened the admin, any page with ?rtyb_internal=1, or a browser signed in as one of INTERNAL's
+  accounts (Chris's, Matt's; hashed, never the address) sends Google Analytics nothing at all: no page views, no events. It is
+  remembered in that browser (localStorage rtyb-internal); ?rtyb_internal=0 clears it.
+  A visit arriving from stripe.com (back from checkout) or accounts.google.com (back from Google
+  sign-in) ignores that referrer.
+  Events (Dec 9): sign_up, begin_checkout and purchase come from the account pages
+  (scripts/plans_pages.py) through window.rtybTrack; newsletter_signup (Dec 10) from a Running Tab
+  signup (scripts/signup.py). Key events in GA4: sign_up, purchase, newsletter_signup.
+-->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RNCMC2241C"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  (function () {
+    var cfg = {}, k = 'rtyb-internal', off = false, u = null;
+    // Chris's and Matt's accounts, as the first 16 hex of SHA-256 of the email (any +tag dropped): no addresses on the page
+    var INTERNAL = ['97123e62a1717a63', 'cc2ab6b6ff204cfb', '098fda353b2ca1aa'];
+    try {
+      var m = /[?&]rtyb_internal=([01])/.exec(location.search);
+      if (m) { if (m[1] === '1') localStorage.setItem(k, '1'); else localStorage.removeItem(k); }
+      u = JSON.parse(localStorage.getItem('rtyb-user') || 'null');
+      off = localStorage.getItem(k) === '1';
+    } catch (e) {}
+    window.rtybInternal = off;
+    if (off) { window.gtag = function () {}; return; }   // the owner's browsers: nothing reaches Google Analytics
+    // back from paying or from Google sign-in: not where the visitor came from (GA4's unwanted referrals, in code)
+    if (/(^|\.)(stripe\.com|accounts\.google\.com)$/i.test((document.referrer.split('/')[2] || ''))) cfg.ignore_referrer = 'true';
+    var go = function () { gtag('config', 'G-RNCMC2241C', cfg); };
+    var em = u && u.email && String(u.email).toLowerCase().replace(/\+[^@]*@/, '@');
+    if (!em || !(window.crypto && crypto.subtle && window.TextEncoder)) { go(); return; }
+    crypto.subtle.digest('SHA-256', new TextEncoder().encode(em)).then(function (b) {
+      var h = Array.prototype.map.call(new Uint8Array(b), function (x) { return ('0' + x.toString(16)).slice(-2); }).join('').slice(0, 16);
+      if (INTERNAL.indexOf(h) >= 0) {
+        try { localStorage.setItem(k, '1'); } catch (e) {}
+        window.rtybInternal = true; window.gtag = function () {};
+      } else go();
+    }, go);
+  })();
+  window.rtybTrack = function (name, params) { if (window.rtybInternal) return; try { gtag('event', name, params || {}); } catch (e) {} };
+</script><!--/seo--></head><body class="home">
 <header class="hn">
   <div class="hn-inner">
     <button class="hn-burger" id="hnBurger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="hnMenu">
@@ -92,7 +169,7 @@
   // the page's own theme script (wired to the avatar menu's #themeToggle) flips and saves it
   if (tb) tb.addEventListener('click', function() { var t = document.getElementById('themeToggle'); if (t) t.click(); label(); });
 })();
-</script><main class="hp"><div class="bb-hub rb-page"><div class="rb-top"><span class="rb-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.2 8.8A8 8 0 1 1 4 13.5"/><path d="M4.6 4.8v4.4H9"/><path d="M10 2.5h4"/><path d="M12 9v4.2l-2.8 2"/></svg></span><h1 class="rb-title">Run It Back</h1></div><p class="rb-kick">Missed yesterday&#x27;s action? Let&#x27;s run it back.</p><p class="ix-sub bb-hub-sub">Every night&rsquo;s easy money, bad beats, dogs that barked and late swings, from the Run To Your Bets Betting Staff.</p><ul class="rb-arch"><li><a href="../run-it-back/2026-12-15/"><span class="rb-ad">Tuesday, December 15</span><b>Rangers rally at +208, puck line favorites go 2-9, Duke can&#x27;t cover 31.5</b></a></li><li><a href="../run-it-back/2026-12-14/"><span class="rb-ad">Monday, December 14</span><b>Overs Rule Monday as the Nets Stun Detroit at +290</b></a></li></ul></div></main><footer class="sf">
+</script><main class="hp"><div class="bb-hub rb-page"><div class="rb-top"><span class="rb-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.2 8.8A8 8 0 1 1 4 13.5"/><path d="M4.6 4.8v4.4H9"/><path d="M10 2.5h4"/><path d="M12 9v4.2l-2.8 2"/></svg></span><h1 class="rb-title">Run It Back</h1></div><p class="rb-kick">Missed yesterday&#x27;s action? Let&#x27;s run it back.</p><p class="ix-sub bb-hub-sub">Every night&rsquo;s easy money, bad beats, dogs that barked and late swings, from the Run To Your Bets Betting Staff.</p><ul class="rb-arch"><li><a href="../run-it-back/2026-12-15/"><span class="rb-ad">Tuesday, December 15</span><b>Rangers rally at +208, puck line favorites go <span class="nw">2-9</span>, Duke can&#x27;t cover 31.5</b></a></li><li><a href="../run-it-back/2026-12-14/"><span class="rb-ad">Monday, December 14</span><b>Overs Rule Monday as the Nets Stun Detroit at +290</b></a></li></ul></div></main><footer class="sf">
   <div class="sf-inner">
     <div class="sf-top">
       <div class="sf-brand"><a class="sf-logo" href="__ROOT__" aria-label="Run To Your Bets home"><svg class="logo" viewBox="-8 19 176 72" role="img" aria-label="RTYB - Run to Your Bets"><g class="lg-ring" stroke-width="3" stroke-linecap="round"><line x1="-6" y1="46" x2="4" y2="46" opacity="0.6"/><line x1="-3" y1="58" x2="4" y2="58" opacity="0.35"/></g><rect class="lg-fill" x="25" y="21" width="10" height="6" rx="2"/><line class="lg-ring" x1="45.8" y1="36.2" x2="48.9" y2="33.1" stroke-width="3" stroke-linecap="round"/><circle class="lg-ring" cx="30" cy="52" r="22" fill="none" stroke-width="3"/><path class="lg-fill" d="M30 52 L30 36 A16 16 0 0 1 43.9 44.0 Z" opacity="0.85"/><line class="lg-hand" x1="30" y1="52" x2="40.8" y2="43.0" stroke-width="3" stroke-linecap="round"/><circle class="lg-dot" cx="30" cy="52" r="3"/><text class="lg-rty" x="62" y="68" font-size="50" letter-spacing="1">RTY</text><g transform="translate(132.9 68) skewX(-14)"><text class="lg-b" x="0" y="0" font-size="50">B</text></g><text class="lg-tag" x="62" y="87" font-size="13" font-weight="700" textLength="94.8" lengthAdjust="spacingAndGlyphs">RUN TO YOUR <tspan class="lg-bets" font-weight="800">BETS</tspan></text></svg></a>
