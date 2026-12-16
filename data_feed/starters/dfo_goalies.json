@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-16T19:13Z",
+ "fetched": "2026-12-16T19:43Z",
  "days": {
   "2026-12-16": [
    {
@@ -59,12 +59,12 @@
     "start": "2026-12-17T03:00:00.000Z",
     "ag": {
      "name": "Yaroslav Askarov",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "likely",
+     "news": "Askarov was the first goalie off the ice at San Jose's morning skate.",
+     "src": "Sheng Peng"
     },
     "hg": {
-     "name": "Carter Hart",
+     "name": "Adin Hill",
      "status": "projected",
      "news": null,
      "src": null
