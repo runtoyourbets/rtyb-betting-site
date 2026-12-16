@@ -556,6 +556,14 @@ def rib_pill(yday, root):
         return ''
 
 
+def rib_cta(yday, root, slug):
+    try:
+        import run_it_back
+        return run_it_back.cta(yday, root, slug)
+    except Exception:
+        return ''
+
+
 def yesterdays_best(S, yday, hero=False, root=''):
     """Up to 3 rows, the most units first, each +1.0u or better at 55%+, at
     most 2 from one sport; none: no card."""
@@ -1985,6 +1993,8 @@ def yesterdays_results(S, yday, root='', hub=False, week=None):
         inner += ''.join(f'<div data-pane="{k}"{"" if i == 0 else " hidden"}>{box}</div>' for i, (k, box) in enumerate(segs))
         q = f"week={week['key']}" if week else f"date={yday}"
         inner += f'<div class="fr-links">{more_link(f"{root}{sport.matchups}?{q}", esc(sport.label) + " Results")}</div>'
+        if not week:   # the Run It Back CTA inside each sport's card (Chris, Dec 16), opening at that sport
+            inner += rib_cta(yday, root, sport.sp['slug'])
         panes += f'<div class="fr-res" data-pane="{sport.key}"{"" if not panes else " hidden"} data-sub>{inner}</div>'
     if not panes:
         return ''

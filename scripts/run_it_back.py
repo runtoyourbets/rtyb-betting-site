@@ -880,10 +880,22 @@ def pages():
     return out
 
 
-def home_pill(night, root):
-    """The gold "Run It Back →" pill on Yesterday's Best (Home and the hubs) once the night is live."""
+def cta(night, root, sport_slug=''):
+    """The Run It Back CTA (Chris, Dec 16): the sky-blue icon, RUN IT BACK, View Betting Recap, an arrow.
+    Under Yesterday's Best's rows, and inside each sport's Yesterday's Results card (opens at that sport)."""
     d = latest_live(night)
-    return f'<a class="rb-yb" href="{root}{HUB}{night}/">{icon("rb-ico rb-ico-s")}Run It Back &rarr;</a>' if d else ''
+    if not d:
+        return ''
+    if sport_slug and sport_slug not in {sports.BY_KEY[k]['slug'] for k in (d.get('facts') or {}) if k in sports.BY_KEY}:
+        sport_slug = ''
+    href = f'{root}{HUB}{night}/' + (f'#{sport_slug}' if sport_slug else '')
+    return (f'<a class="rb-cta" href="{href}">{icon("rb-ico rb-ico-m")}<span class="rb-cta-t"><span class="rb-cta-k">Run It Back</span>'
+            f'<span class="rb-cta-h">View Betting Recap</span></span><span class="rb-cta-a" aria-hidden="true">&rarr;</span></a>')
+
+
+def home_pill(night, root):
+    """Yesterday's Best (Home and the hubs): the CTA under its rows once the night is live."""
+    return cta(night, root)
 
 
 if __name__ == '__main__':

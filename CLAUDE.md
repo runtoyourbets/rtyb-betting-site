@@ -706,7 +706,9 @@ once that night is live (front.rib_pill). Dec 16 (Chris): the icon-logo is the l
 (run_it_back.ICON / icon(); --rib #38BDF8, --on-rib, --rib-bg: Run It Back's color only, never anywhere else). The page: the normal nav plus
 row 2 (run_it_back.row2: Run It Back · Latest · Past nights), then the icon + "Run It Back · Tuesday, Dec. 15" in yellow (the H1,
 --chip-gold-text), the lead, the headline (h2), the dek, "By RTYB Betting Staff", then the sport pills, abbreviated (NBA, NHL, NCAAB,
-NCAAF). The archive uses the same top. Home's pill carries the icon on sky blue. Next: going live on its own after the last final
+NCAAF). The archive uses the same top. One CTA (Chris, Dec 16; run_it_back.cta, template.html .rb-cta): the sky-blue icon, RUN IT BACK, "View Betting Recap", an arrow;
+under Yesterday's Best's rows (home_pill) and inside each sport's Yesterday's Results card under its rows (front.rib_cta, opening at
+that sport's #section; not on football's week results). No big card on Home. Next: going live on its own after the last final
 once checks pass (Chris, Dec 16), and Home's own card (option B on the canvas) if Chris picks it. Dec 14 was drafted in session for review (not approved); the first live one
 is Dec 15's (Chris). College Baseball has no clock (no late plays); MLB when its season starts. Dec 15, afternoon (Chris walked NHL, NBA and college hoops game by game; content/run_it_back_writing_guide.md is his
 voice and rules): each sport opens with the Results box (front.result_rows, frozen in facts.results, segment pills), then
