@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-16T00:23Z",
+ "fetched": "2026-12-16T00:41Z",
  "days": {
   "2026-12-15": [
    {
@@ -110,9 +110,9 @@
     "start": "2026-12-16T01:00:00.000Z",
     "ag": {
      "name": "Philipp Grubauer",
-     "status": "likely",
-     "news": "Grubauer was the first goalie off the ice at Seattle's morning skate.",
-     "src": "Mike Benton"
+     "status": "confirmed",
+     "news": "Grubauer led the Kraken onto the ice for warmups.",
+     "src": "Brooks Bratten"
     },
     "hg": {
      "name": "Juuse Saros",
@@ -127,9 +127,9 @@
     "start": "2026-12-16T01:00:00.000Z",
     "ag": {
      "name": "Stuart Skinner",
-     "status": "likely",
-     "news": "Skinner is in the starter's crease at St. Louis' morning skate on Tuesday.",
-     "src": "Mitchell Clinton"
+     "status": "confirmed",
+     "news": "Skinner led the Jets onto the ice for warmups.",
+     "src": "Lou Korac"
     },
     "hg": {
      "name": "Joel Hofer",
