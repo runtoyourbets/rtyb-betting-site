@@ -80,3 +80,4 @@ Once it's an official game, bets stand on the score when it ended. Before that, 
 - [College baseball trends](/college-baseball/trends/), graded every night
 - [College Baseball Teams](/college-baseball/teams/): every team's moneyline, run line and Over record
 - [Run line explained](/betting-guides/spread/) · [Moneyline explained](/betting-guides/moneyline/) · [Totals explained](/betting-guides/totals/)
+- [Bet by persona](/betting-guides/bet-by-persona/): what kind of bettor are you?

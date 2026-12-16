@@ -90,3 +90,4 @@ No. It's usually a little more than half, about 60% of the full game number this
 - [NFL trends](/nfl/trends/), graded every week
 - [NFL Teams](/nfl/teams/): every team's first quarter and first half record
 - [Spread explained](/betting-guides/spread/) · [Totals explained](/betting-guides/totals/) · [Moneyline explained](/betting-guides/moneyline/)
+- [Bet by persona](/betting-guides/bet-by-persona/): what kind of bettor are you?

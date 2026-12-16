@@ -75,3 +75,4 @@ No. First half bets settle at halftime.
 - [College Basketball trends](/college-basketball/trends/), graded every night
 - [College Basketball Teams](/college-basketball/teams/): every Division I team's first half record
 - [Spread explained](/betting-guides/spread/) · [Totals explained](/betting-guides/totals/) · [Moneyline explained](/betting-guides/moneyline/)
+- [Bet by persona](/betting-guides/bet-by-persona/): what kind of bettor are you?

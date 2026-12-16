@@ -71,12 +71,13 @@ GENERAL = [
     ('nrfi-yrfi', 'NRFI / YRFI', 'A run in the 1st inning, or not.'),
     ('first-five', 'First Five', 'Baseball’s first five innings, before the bullpens.'),
     ('units', 'Units', 'How Run To Your Bets counts profit and loss.'),
+    ('bet-by-persona', 'Bet by Persona', 'The seven bettor personas behind our picks, and Stacked plays.'),   # Chris, Dec 15
 ]
 GENERAL_BY = {g[0]: g for g in GENERAL}
 GLOSSARY = ('glossary', 'Betting Glossary', 'Every term on the site, A to Z.')
 # each guide's badge: its section headers' icon tile and its card on the index
 BADGE = {'first-segment-betting': '1st', 'quarters-halves': '1H', 'moneyline': 'ML', 'spread': '±', 'totals': 'O/U', 'btts': 'BT',
-         '3-way-moneyline': '3W', 'nrfi-yrfi': 'NR', 'first-five': 'F5', 'units': 'u', 'glossary': 'A-Z'}
+         '3-way-moneyline': '3W', 'nrfi-yrfi': 'NR', 'first-five': 'F5', 'units': 'u', 'bet-by-persona': 'BP', 'glossary': 'A-Z'}
 # one fixed example game per sport, shown under each bet in its guide
 EXAMPLES = os.path.join(CONTENT, 'examples.json')
 RES_CLS = {'won': 'tp-rc-w', 'push': 'tp-rc-p', 'lost': 'tp-rc-n'}

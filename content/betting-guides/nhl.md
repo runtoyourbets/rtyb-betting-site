@@ -103,3 +103,4 @@ This season, {{nhl.1p.top_score:season}}.
 - [NHL first period trends](/nhl/trends/), graded every night
 - [NHL Teams](/nhl/teams/): every team's first-period record
 - [What a 3-way moneyline is](/betting-guides/3-way-moneyline/) · [How BTTS works](/betting-guides/btts/) · [Totals explained](/betting-guides/totals/)
+- [Bet by persona](/betting-guides/bet-by-persona/): what kind of bettor are you?

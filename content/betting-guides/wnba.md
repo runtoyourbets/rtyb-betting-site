@@ -76,3 +76,4 @@ No. First half bets settle at halftime.
 - [WNBA hub](/wnba/): the 2026 champions, best bets and the countdown to opening day
 - [WNBA Teams](/wnba/teams/): every team's 2026 first quarter and first half record
 - [Spread explained](/betting-guides/spread/) · [Totals explained](/betting-guides/totals/) · [Moneyline explained](/betting-guides/moneyline/)
+- [Bet by persona](/betting-guides/bet-by-persona/): what kind of bettor are you?

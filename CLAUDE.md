@@ -455,8 +455,10 @@ how to push safely and what's still open: HANDOFF.md (read it first).
 
 ## Betting Guides
 
-Content is Markdown in content/betting-guides/ (18 files: index.md, the
-general guides and one per sport; quarters-halves.md "What Do 1Q, 1H and 2H Mean" added Dec 14, and Chris's own
+Content is Markdown in content/betting-guides/ (19 files: index.md, the
+general guides and one per sport; quarters-halves.md "What Do 1Q, 1H and 2H Mean" added Dec 14, bet-by-persona.md
+"Bet by Persona" Dec 15 (the seven personas, Stacked, how to use them; linked from each sport guide's Where to go next and
+the Picks pages' Read more; glossary entries term:{persona}-bettor and term:stacked), and Chris's own
 words in units.md, nrfi-yrfi.md and first-segment-betting.md); the Glossary comes from the Definitions
 tool (content/definitions.json), never a glossary.md. Guide text says
 "Run To Your Bets" (not RTYB). Pipe tables render as the standard table; a

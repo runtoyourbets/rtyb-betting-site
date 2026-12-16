@@ -102,3 +102,4 @@ A 2-way F5 moneyline usually pushes. On the F5 run line, the +0.5 side wins.
 - [MLB trends](/mlb/trends/), graded every night
 - [MLB Teams](/mlb/teams/): every team's NRFI and first five record
 - [NRFI and YRFI explained](/betting-guides/nrfi-yrfi/) · [First five explained](/betting-guides/first-five/) · [Moneyline explained](/betting-guides/moneyline/)
+- [Bet by persona](/betting-guides/bet-by-persona/): what kind of bettor are you?

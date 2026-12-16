@@ -298,7 +298,8 @@ def section(log, keys, leans, root, picks_href, weekly=False, now_utc=None):
     intros = (f'<div class="bt-intro bt-intro-stk"><span class="bt-ic">{stack_icon("")}</span><div><h4>Stacked</h4><p>{esc(STACKED)}</p></div></div>'
               + ''.join(f'<div class="bt-intro">{icon(k)}<div><h4>{esc(n)}</h4><p>{esc(t)}</p></div></div>' for k, n, s, b, t in PERSONAS))
     how = (f'<details class="bt-how"><summary><span class="bt-101">RTYB 101</span>Read more</summary>'
-           f'<p class="bt-story">{esc(STORY)}</p><div class="bt-intros">{intros}</div><p class="bt-story">{esc(CLOSE)}</p></details>')
+           f'<p class="bt-story">{esc(STORY)}</p><div class="bt-intros">{intros}</div><p class="bt-story">{esc(CLOSE)}</p>'
+           f'<p class="bt-story"><a class="bt-guide" href="{root}betting-guides/bet-by-persona/">Read the full Bet by Persona guide &rarr;</a></p></details>')
     _done(picks)
     return (f'<section class="bt" id="bettor-types"><h2 class="bt-h">What Kind of Bettor Are You?</h2>'
             f'<p class="bt-sub">Every RTYB Pick comes from data, trends and streaks. Here\'s how each persona has done.</p>'
