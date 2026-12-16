@@ -4454,6 +4454,23 @@
   .bt-nums { display: flex; align-items: baseline; gap: 14px; padding: 0 24px; border-left: 1px solid var(--card-border); border-right: 1px solid var(--card-border); font-family: var(--ff-body); font-size: var(--fs-title); font-weight: var(--fw-num); color: var(--text); }
   .bt-big { font-size: var(--fs-title); font-weight: var(--fw-num); color: var(--text); }
   .bt-sp { color: var(--text); }
+  /* The Picks Strip (Chris, Dec 15; scripts/picks_strip.py): one slim line between features, rotating; phones: one short line */
+  .ps { margin: 14px 0; }
+  .ps-item { display: flex; align-items: center; gap: 10px; padding: 9px 14px; border-radius: 999px; border: 1px solid var(--chip-gold-line); background: linear-gradient(90deg, var(--chip-gold-bg), var(--title-bg)); color: var(--text); text-decoration: none; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); min-width: 0; }
+  .ps-item[hidden] { display: none; }
+  .ps-ic { width: 16px; height: 16px; flex: none; color: var(--chip-gold-text); }
+  .ps-tag { flex: none; padding: 2px 7px; border-radius: 6px; background: var(--gold); color: var(--on-gold); font-family: var(--ff-display); font-size: var(--fs-price); font-weight: var(--fw-section); letter-spacing: 0.6px; text-transform: uppercase; }
+  .ps-txt { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ps-txt b { font-weight: var(--fw-team); }
+  .ps-m { display: none; }
+  .ps-go { flex: none; font-weight: var(--fw-team); color: var(--chip-gold-text); white-space: nowrap; }
+  [data-theme="light"] .ps-go { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; }
+  @media (max-width: 640px) {
+    .ps-item { gap: 8px; padding: 8px 12px; font-size: var(--fs-price); }
+    .ps-d { display: none; }
+    .ps-ic { display: none; }
+    .ps-m { display: inline; }
+  }
   /* % colors (Chris, Dec 15): 58%+ green, 50-57% yellow, 40-49% plain, under 40% red */
   .bt-t-good { color: var(--good) !important; }
   .bt-t-mid { color: var(--push-text) !important; }

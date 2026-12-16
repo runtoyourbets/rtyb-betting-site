@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-15T23:43Z",
+ "fetched": "2026-12-16T00:03Z",
  "days": {
   "2026-12-15": [
    {
@@ -93,8 +93,8 @@
     "start": "2026-12-16T00:30:00.000Z",
     "ag": {
      "name": "Darcy Kuemper",
-     "status": "likely",
-     "news": "Kuemper is expected to start in Detroit on Tuesday.",
+     "status": "confirmed",
+     "news": "Kuemper led the Kings onto the ice for warmups.",
      "src": "Zach Dooley"
     },
     "hg": {

@@ -9244,6 +9244,56 @@
    "tier": "A",
    "units": -1.0
   },
+  "ncaab|401909713|1h|total|hi": {
+   "against": 0,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "drexel-dragons",
+   "close": {
+    "line": 64.5,
+    "price": -105
+   },
+   "clv": -0.0116,
+   "clv_line": 0.0,
+   "date": "2026-12-15",
+   "evidence": [
+    "E1",
+    "E3",
+    "E8"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401909713",
+   "home": "pittsburgh-panthers",
+   "id": "ncaab|401909713|1h|total|hi",
+   "line": 64.5,
+   "lines": [
+    "PITT 1H total, season badge 73% (8-3) +4.24u",
+    "PITT 1H total, Last 10 70% (7-3) +3.37u",
+    "Projection 1H 67.8 vs 64.5"
+   ],
+   "mkt": "total",
+   "net": 4,
+   "other": null,
+   "pick": "1H Over 64.5",
+   "posted": "2026-12-15T05:06Z",
+   "price": -110,
+   "says": [
+    "PITT has gone Over in the 1st half in 8 of 11 this season (73%).",
+    "PITT has gone Over in the 1st half in 7 of its last 10 (70%).",
+    "Season scoring averages project 67.8 in the 1st half, against a total of 64.5."
+   ],
+   "seg": "1h",
+   "sel": "hi",
+   "sport": "ncaab",
+   "start": "2026-12-16T00:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Hot"
+   ],
+   "tier": "B"
+  },
   "ncaab|401909722|1h|ats|home": {
    "against": 0,
    "agree": 5,
@@ -10818,6 +10868,58 @@
    ],
    "tier": "A",
    "units": -1.0
+  },
+  "ncaab|401912713|1h|total|lo": {
+   "against": 0,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "north-carolina-tar-heels",
+   "close": {
+    "line": 70.5,
+    "price": -110
+   },
+   "clv": 0.0,
+   "clv_line": 2.0,
+   "date": "2026-12-15",
+   "evidence": [
+    "E1",
+    "E1",
+    "E3",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401912713",
+   "home": "nc-state-wolfpack",
+   "id": "ncaab|401912713|1h|total|lo",
+   "line": 72.5,
+   "lines": [
+    "NCSU 1H total, season badge 73% (8-3) +4.43u",
+    "UNC 1H total, leans U 6 of 10",
+    "NCSU 1H total, Last 10 70% (7-3) +3.52u"
+   ],
+   "mkt": "total",
+   "net": 5,
+   "other": null,
+   "pick": "1H Under 72.5",
+   "posted": "2026-12-15T05:06Z",
+   "price": -110,
+   "says": [
+    "NCSU has gone Under in the 1st half in 8 of 11 this season (73%).",
+    "UNC has gone Under in the 1st half in 6 of 10 this season.",
+    "Matchup: both teams lean Under in the 1st half (Lockdown).",
+    "NCSU has gone Under in the 1st half in 7 of its last 10 (70%)."
+   ],
+   "seg": "1h",
+   "sel": "lo",
+   "sport": "ncaab",
+   "start": "2026-12-16T00:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Hot"
+   ],
+   "tier": "B"
   },
   "ncaab|401913418|game|ml|away": {
    "against": 1,
@@ -13863,6 +13965,58 @@
    ],
    "tier": "B",
    "units": -1.0
+  },
+  "ncaab|401920754|1h|total|lo": {
+   "against": 0,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "youngstown-state-penguins",
+   "close": {
+    "line": 69.5,
+    "price": -110
+   },
+   "clv": -0.0111,
+   "clv_line": 1.0,
+   "date": "2026-12-15",
+   "evidence": [
+    "E1",
+    "E3",
+    "E1",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401920754",
+   "home": "ole-miss-rebels",
+   "id": "ncaab|401920754|1h|total|lo",
+   "line": 70.5,
+   "lines": [
+    "YSU 1H total, season badge 80% (8-2) +5.43u",
+    "YSU 1H total, Last 10 80% (8-2) +5.43u",
+    "MISS 1H total, leans U 6 of 9"
+   ],
+   "mkt": "total",
+   "net": 5,
+   "other": null,
+   "pick": "1H Under 70.5",
+   "posted": "2026-12-15T05:06Z",
+   "price": -115,
+   "says": [
+    "YSU has gone Under in the 1st half in 8 of 10 this season (80%).",
+    "MISS has gone Under in the 1st half in 6 of 9 this season.",
+    "Matchup: both teams lean Under in the 1st half (Lockdown).",
+    "YSU has gone Under in the 1st half in 8 of its last 10 (80%)."
+   ],
+   "seg": "1h",
+   "sel": "lo",
+   "sport": "ncaab",
+   "start": "2026-12-16T00:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Hot"
+   ],
+   "tier": "B"
   },
   "ncaab|401920777|game|total|lo": {
    "against": 0,
@@ -32773,6 +32927,607 @@
    ],
    "tier": "A",
    "units": 0.5
+  },
+  "nhl|2026020536|1p|total|hi": {
+   "against": 1,
+   "agree": 7,
+   "align": "Split",
+   "away": "FLA",
+   "close": {
+    "line": 1.5,
+    "price": -130
+   },
+   "clv": 0.0,
+   "clv_line": 0.0,
+   "date": "2026-12-15",
+   "evidence": [
+    "E1",
+    "E4",
+    "E1",
+    "E3",
+    "E6",
+    "E2",
+    "E8"
+   ],
+   "evidence_against": [
+    "E7"
+   ],
+   "for": 9,
+   "game": "2026020536",
+   "home": "BOS",
+   "id": "nhl|2026020536|1p|total|hi",
+   "line": 1.5,
+   "lines": [
+    "BOS 1P total, season badge 72% (23-9) +8.18u",
+    "BOS 1P total, 10 straight O",
+    "FLA 1P total, leans O 21 of 34"
+   ],
+   "mkt": "total",
+   "net": 8,
+   "other": "Due: league-wide, 1st period Unders have hit 31% over the last 7 days, against 41% on the season.",
+   "pick": "1P Over 1.5",
+   "posted": "2026-12-15T05:06Z",
+   "price": -130,
+   "says": [
+    "BOS has gone Over in the 1st period in 23 of 32 this season (72%).",
+    "BOS has gone Over in 10 straight 1st periods.",
+    "FLA has gone Over in the 1st period in 21 of 34 this season.",
+    "Matchup: both teams lean Over in the 1st period (Fireworks).",
+    "BOS has gone Over in the 1st period in 10 of its last 10 (100%).",
+    "BOS has gone Over in the 1st period in 14 of 19 at home.",
+    "Season scoring averages project 1.9 in the 1st period, against a total of 1.5."
+   ],
+   "seg": "1p",
+   "sel": "hi",
+   "sport": "nhl",
+   "start": "2026-12-16T00:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Rider",
+    "Hot",
+    "Home Cooking"
+   ],
+   "tier": "A"
+  },
+  "nhl|2026020536|game|ats|away": {
+   "against": 0,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "FLA",
+   "close": {
+    "line": -1.5,
+    "price": 212
+   },
+   "clv": -0.3938,
+   "clv_line": 3.0,
+   "date": "2026-12-15",
+   "evidence": [
+    "E5",
+    "E3",
+    "E7"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "2026020536",
+   "home": "BOS",
+   "id": "nhl|2026020536|game|ats|away",
+   "line": 1.5,
+   "lines": [
+    "League: Back small underdogs 69% (223-100) +10.05u",
+    "BOS GAME ats, Last 10 30% (3-7) +5.34u",
+    "Due: league GAME ats dog 51% lately vs 62% season"
+   ],
+   "mkt": "ats",
+   "net": 4,
+   "other": null,
+   "pick": "FLA Game Puck Line +1.5",
+   "posted": "2026-12-15T05:06Z",
+   "price": -250,
+   "says": [
+    "League trend: backing small underdogs is 223-100 (69%) this season.",
+    "BOS has covered in just 3 of its last 10 (30%).",
+    "Due: league-wide, full-game underdogs have hit 51% over the last 7 days, against 62% on the season."
+   ],
+   "seg": "game",
+   "sel": "away",
+   "sport": "nhl",
+   "start": "2026-12-16T00:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Hot",
+    "Due"
+   ],
+   "tier": "B"
+  },
+  "nhl|2026020539|1p|btts|lo": {
+   "against": 1,
+   "agree": 6,
+   "align": "Mixed",
+   "away": "NYR",
+   "close": {
+    "line": null,
+    "price": -190
+   },
+   "clv": 0.0,
+   "date": "2026-12-15",
+   "evidence": [
+    "E1",
+    "E4",
+    "E3",
+    "E6",
+    "E6",
+    "E7"
+   ],
+   "evidence_against": [
+    "E6"
+   ],
+   "for": 8,
+   "game": "2026020539",
+   "home": "NJ",
+   "id": "nhl|2026020539|1p|btts|lo",
+   "line": null,
+   "lines": [
+    "NYR 1P btts, season badge 76% (25-8) +3.55u",
+    "NYR 1P btts, 5 straight N",
+    "NYR 1P btts, Last 10 80% (8-2) +1.84u"
+   ],
+   "mkt": "btts",
+   "net": 7,
+   "other": "NJ has seen both teams score in the 1st period in 6 of 8 with more rest than the opponent.",
+   "pick": "1P BTTS No",
+   "posted": "2026-12-15T05:06Z",
+   "price": -190,
+   "says": [
+    "NYR has seen a team held scoreless in the 1st period in 25 of 33 this season (76%).",
+    "NYR has seen a team held scoreless in 5 straight 1st periods.",
+    "NYR has seen a team held scoreless in the 1st period in 8 of its last 10 (80%).",
+    "NYR has seen both teams score in the 1st period in just 3 of 15 on the road.",
+    "NYR has seen both teams score in the 1st period in just 2 of 9 with less rest than the opponent.",
+    "Due: league-wide, 1st period BTTS No have hit 43% over the last 7 days, against 62% on the season."
+   ],
+   "seg": "1p",
+   "sel": "lo",
+   "sport": "nhl",
+   "start": "2026-12-16T00:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Rider",
+    "Hot",
+    "Due",
+    "Tired",
+    "Road Weary"
+   ],
+   "tier": "A"
+  },
+  "nhl|2026020539|game|ml|home": {
+   "against": 0,
+   "agree": 5,
+   "align": "Aligned",
+   "away": "NYR",
+   "close": {
+    "line": null,
+    "price": -240
+   },
+   "clv": 0.0285,
+   "date": "2026-12-15",
+   "evidence": [
+    "E1",
+    "E4",
+    "E5",
+    "E3",
+    "E6"
+   ],
+   "evidence_against": [],
+   "for": 8,
+   "game": "2026020539",
+   "home": "NJ",
+   "id": "nhl|2026020539|game|ml|home",
+   "line": null,
+   "lines": [
+    "NJ GAME ml, season badge 76% (25-8) +9.24u",
+    "NJ GAME ml, 10 straight W",
+    "League: Fade big underdogs 74% (130-45) +16.84u"
+   ],
+   "mkt": "ml",
+   "net": 8,
+   "other": null,
+   "pick": "NJ Game ML",
+   "posted": "2026-12-15T05:06Z",
+   "price": -210,
+   "says": [
+    "NJ has won in 25 of 33 this season (76%).",
+    "NJ has won 10 straight games.",
+    "League trend: fading big underdogs is 130-45 (74%) this season.",
+    "NJ has won in 10 of its last 10 (100%).",
+    "NJ has won in 14 of 17 at home."
+   ],
+   "seg": "game",
+   "sel": "home",
+   "sport": "nhl",
+   "start": "2026-12-16T00:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider",
+    "Hot",
+    "Home Cooking"
+   ],
+   "tier": "A"
+  },
+  "nhl|2026020539|game|total|hi": {
+   "against": 0,
+   "agree": 4,
+   "align": "Aligned",
+   "away": "NYR",
+   "close": {
+    "line": 6.5,
+    "price": -105
+   },
+   "clv": 0.0122,
+   "clv_line": 0.0,
+   "date": "2026-12-15",
+   "evidence": [
+    "E4",
+    "E1",
+    "E3",
+    "E6"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "2026020539",
+   "home": "NJ",
+   "id": "nhl|2026020539|game|total|hi",
+   "line": 6.5,
+   "lines": [
+    "NJ GAME total, 6 straight O",
+    "NJ GAME total, leans O 21 of 33",
+    "NJ GAME total, Last 10 70% (7-3) +3.55u"
+   ],
+   "mkt": "total",
+   "net": 5,
+   "other": null,
+   "pick": "Game Over 6.5",
+   "posted": "2026-12-15T05:06Z",
+   "price": 100,
+   "says": [
+    "NJ has gone Over in 6 straight games.",
+    "NJ has gone Over in 21 of 33 this season.",
+    "NJ has gone Over in 7 of its last 10 (70%).",
+    "NJ has gone Over in 6 of 8 with more rest than the opponent."
+   ],
+   "seg": "game",
+   "sel": "hi",
+   "sport": "nhl",
+   "start": "2026-12-16T00:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Plus",
+    "Rider",
+    "Hot",
+    "Fresh"
+   ],
+   "tier": "B"
+  },
+  "nhl|2026020540|1p|btts|lo": {
+   "against": 0,
+   "agree": 8,
+   "align": "Aligned",
+   "away": "TB",
+   "close": {
+    "line": null,
+    "price": -220
+   },
+   "clv": 0.0323,
+   "date": "2026-12-15",
+   "evidence": [
+    "E1",
+    "E3",
+    "E1",
+    "E4",
+    "E6",
+    "E6",
+    "E2",
+    "E7"
+   ],
+   "evidence_against": [],
+   "for": 8,
+   "game": "2026020540",
+   "home": "PIT",
+   "id": "nhl|2026020540|1p|btts|lo",
+   "line": null,
+   "lines": [
+    "TB 1P btts, leans N 21 of 32",
+    "TB 1P btts, Last 10 70% (7-3) +0.15u",
+    "PIT 1P btts, leans N 20 of 33"
+   ],
+   "mkt": "btts",
+   "net": 8,
+   "other": null,
+   "pick": "1P BTTS No",
+   "posted": "2026-12-15T05:06Z",
+   "price": -190,
+   "says": [
+    "TB has seen a team held scoreless in the 1st period in 21 of 32 this season.",
+    "PIT has seen a team held scoreless in the 1st period in 20 of 33 this season.",
+    "Matchup: both teams lean No in the 1st period (Lockdown).",
+    "TB has seen a team held scoreless in the 1st period in 7 of its last 10 (70%).",
+    "PIT has seen a team held scoreless in 3 straight 1st periods.",
+    "PIT has seen both teams score in the 1st period in just 4 of 16 at home.",
+    "PIT has seen both teams score in the 1st period in just 1 of 10 with more rest than the opponent.",
+    "Due: league-wide, 1st period BTTS No have hit 43% over the last 7 days, against 62% on the season."
+   ],
+   "seg": "1p",
+   "sel": "lo",
+   "sport": "nhl",
+   "start": "2026-12-16T00:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Rider",
+    "Hot",
+    "Due",
+    "Fresh",
+    "Home Cooking"
+   ],
+   "tier": "A"
+  },
+  "nhl|2026020540|1p|ml3|tie": {
+   "against": 0,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "TB",
+   "close": {
+    "line": null,
+    "price": 170
+   },
+   "clv": 0.0,
+   "date": "2026-12-15",
+   "evidence": [
+    "E3",
+    "E3",
+    "E3",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "2026020540",
+   "home": "PIT",
+   "id": "nhl|2026020540|1p|ml3|tie",
+   "line": null,
+   "lines": [
+    "TB 1P ml3, Last 10 40% (4-6) +1.00u",
+    "PIT 1P ml3, Last 10 50% (5-5) +4.05u",
+    "TB 1P ml3, Last 10 40% (4-6) +1.00u"
+   ],
+   "mkt": "ml3",
+   "net": 4,
+   "other": null,
+   "pick": "1P Tie (3-Way)",
+   "posted": "2026-12-15T05:06Z",
+   "price": 170,
+   "says": [
+    "TB has been tied after the 1st period in 4 of its last 10 (40%).",
+    "PIT has been tied after the 1st period in 5 of its last 10 (50%)."
+   ],
+   "seg": "1p",
+   "sel": "tie",
+   "sport": "nhl",
+   "start": "2026-12-16T00:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "nhl|2026020540|1p|ml|home": {
+   "against": 0,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "TB",
+   "close": {
+    "line": null,
+    "price": 110
+   },
+   "clv": -0.0238,
+   "date": "2026-12-15",
+   "evidence": [
+    "E5",
+    "E3",
+    "E9"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "2026020540",
+   "home": "PIT",
+   "id": "nhl|2026020540|1p|ml|home",
+   "line": null,
+   "lines": [
+    "League: Back rested teams 57% (89-68) +2.99u",
+    "PIT 1P ml, Last 10 80% (8-2) +4.94u",
+    "PIT 1P 6-3 with Murashov in goal"
+   ],
+   "mkt": "ml",
+   "net": 4,
+   "other": null,
+   "pick": "PIT 1P ML",
+   "posted": "2026-12-15T05:06Z",
+   "price": 100,
+   "says": [
+    "League trend: backing rested teams is 89-68 (57%) this season.",
+    "PIT has won the 1st period in 8 of its last 10 (80%).",
+    "With Murashov in goal, PIT is 6-3 in 1st periods."
+   ],
+   "seg": "1p",
+   "sel": "home",
+   "sport": "nhl",
+   "start": "2026-12-16T00:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "nhl|2026020541|1p|ml3|tie": {
+   "against": 0,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "CAR",
+   "close": {
+    "line": null,
+    "price": 175
+   },
+   "clv": -0.0067,
+   "date": "2026-12-15",
+   "evidence": [
+    "E1",
+    "E3",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "2026020541",
+   "home": "CBJ",
+   "id": "nhl|2026020541|1p|ml3|tie",
+   "line": null,
+   "lines": [
+    "CAR 1P ml3, season badge 47% (15-17) +10.85u",
+    "CAR 1P ml3, Last 10 50% (5-5) +4.45u",
+    "CAR 1P ml3, Last 10 50% (5-5) +4.45u"
+   ],
+   "mkt": "ml3",
+   "net": 4,
+   "other": null,
+   "pick": "1P Tie (3-Way)",
+   "posted": "2026-12-15T05:06Z",
+   "price": 170,
+   "says": [
+    "CAR has been tied after the 1st period in 15 of 32 this season (47%).",
+    "CAR has been tied after the 1st period in 5 of its last 10 (50%)."
+   ],
+   "seg": "1p",
+   "sel": "tie",
+   "sport": "nhl",
+   "start": "2026-12-16T00:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "nhl|2026020541|1p|ml|away": {
+   "against": 0,
+   "agree": 5,
+   "align": "Mixed",
+   "away": "CAR",
+   "close": {
+    "line": null,
+    "price": -190
+   },
+   "clv": -0.0115,
+   "date": "2026-12-15",
+   "evidence": [
+    "E1",
+    "E5",
+    "E3",
+    "E3",
+    "E9"
+   ],
+   "evidence_against": [],
+   "for": 7,
+   "game": "2026020541",
+   "home": "CBJ",
+   "id": "nhl|2026020541|1p|ml|away",
+   "line": null,
+   "lines": [
+    "CAR 1P ml, season badge 71% (12-5) +0.81u",
+    "League: Fade big underdogs 74% (32-11) +4.57u",
+    "CAR 1P ml, Last 10 80% (8-2) +1.93u"
+   ],
+   "mkt": "ml",
+   "net": 7,
+   "other": null,
+   "pick": "CAR 1P ML",
+   "posted": "2026-12-15T05:06Z",
+   "price": -200,
+   "says": [
+    "CAR has won the 1st period in 12 of 17 this season (71%).",
+    "League trend: fading big underdogs is 32-11 (74%) this season.",
+    "CAR has won the 1st period in 8 of its last 10 (80%).",
+    "CBJ has won the 1st period in just 3 of its last 10 (30%).",
+    "With Kochetkov in goal, CAR is 8-3 in 1st periods."
+   ],
+   "seg": "1p",
+   "sel": "away",
+   "sport": "nhl",
+   "start": "2026-12-16T00:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Hot"
+   ],
+   "tier": "A"
+  },
+  "nhl|2026020541|game|total|lo": {
+   "against": 0,
+   "agree": 5,
+   "align": "Aligned",
+   "away": "CAR",
+   "close": {
+    "line": 6.5,
+    "price": -120
+   },
+   "clv": -0.0198,
+   "clv_line": 0.0,
+   "date": "2026-12-15",
+   "evidence": [
+    "E1",
+    "E3",
+    "E4",
+    "E3",
+    "E8"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "2026020541",
+   "home": "CBJ",
+   "id": "nhl|2026020541|game|total|lo",
+   "line": 6.5,
+   "lines": [
+    "CAR GAME total, leans U 20 of 32",
+    "CAR GAME total, Last 10 70% (7-3) +3.16u",
+    "CAR GAME total, 3 straight U"
+   ],
+   "mkt": "total",
+   "net": 5,
+   "other": null,
+   "pick": "Game Under 6.5",
+   "posted": "2026-12-15T05:06Z",
+   "price": -130,
+   "says": [
+    "CAR has gone Under in 20 of 32 this season.",
+    "CAR has gone Under in 7 of its last 10 (70%).",
+    "CBJ has gone Under in 7 of its last 10 (70%).",
+    "CAR has gone Under in 3 straight games.",
+    "Season scoring averages project 5.9, against a total of 6.5."
+   ],
+   "seg": "game",
+   "sel": "lo",
+   "sport": "nhl",
+   "start": "2026-12-16T00:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "B"
   }
  },
  "v": 2
