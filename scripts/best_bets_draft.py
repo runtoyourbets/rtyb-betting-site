@@ -184,6 +184,9 @@ def scheduled(now=None):
         print('ANTHROPIC_API_KEY not set; no Best Bets drafts')
         return
     st = bb.settings()
+    if not st.get('auto_draft'):   # Chris, Dec 16: off; he picks the games later and uses Draft with AI
+        print('Best Bets auto-drafts are off (settings auto_draft)')
+        return
     et = now.astimezone(bb.ET)
     hh, mm = (int(x) for x in str(st.get('draft_time') or '08:00').split(':')[:2])
     if (et.hour, et.minute) < (hh, mm):
