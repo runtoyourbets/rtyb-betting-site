@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-16T17:29Z",
+ "fetched": "2026-12-16T17:53Z",
  "days": {
   "2026-12-16": [
    {
@@ -47,10 +47,10 @@
      "src": null
     },
     "hg": {
-     "name": "Scott Wedgewood",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "name": "Ilya Nabokov",
+     "status": "likely",
+     "news": "Nabokov is expected to start vs. the Islanders on Wednesday.",
+     "src": "Jesse Montano"
     }
    },
    {
@@ -72,6 +72,23 @@
    }
   ],
   "2026-12-17": [
+   {
+    "away": "CGY",
+    "home": "TB",
+    "start": "2026-12-18T00:00:00.000Z",
+    "ag": {
+     "name": "Dustin Wolf",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Andrei Vasilevskiy",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
    {
     "away": "LA",
     "home": "PIT",
@@ -135,23 +152,6 @@
     },
     "hg": {
      "name": "Logan Thompson",
-     "status": "projected",
-     "news": null,
-     "src": null
-    }
-   },
-   {
-    "away": "CGY",
-    "home": "TB",
-    "start": "2026-12-18T00:00:00.000Z",
-    "ag": {
-     "name": "Dustin Wolf",
-     "status": "projected",
-     "news": null,
-     "src": null
-    },
-    "hg": {
-     "name": "Andrei Vasilevskiy",
      "status": "projected",
      "news": null,
      "src": null
