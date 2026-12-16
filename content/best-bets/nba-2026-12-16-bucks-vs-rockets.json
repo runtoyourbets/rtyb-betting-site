@@ -6,15 +6,22 @@
  "away": "mil",
  "home": "hou",
  "start": "2026-12-17T01:30Z",
- "status": "draft",
+ "status": "live",
  "bf_off": [],
- "image": null,
+ "image": {
+  "v": "mxql9oca",
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "alt": "Kevin Durant and the Rockets will meet the Bucks at home on Wednesday."
+ },
  "go_live": null,
  "show": "kickoff",
  "pin": false,
  "team_pages": true,
- "published": null,
- "updated": "2026-12-16T20:29:54Z",
+ "published": "2026-12-16T20:34:31Z",
+ "updated": "2026-12-16T20:34:31Z",
  "headline": "Bucks vs Rockets Best Bets, Picks & Predictions: 1st Quarter & 1st Half (Dec 16)",
  "dek": "Milwaukee Bucks at Houston Rockets Wednesday: the Bucks went Under the 1st quarter total in 21 of 27 games, and the 55.5 1Q number hasn't budged.",
  "summary": [
