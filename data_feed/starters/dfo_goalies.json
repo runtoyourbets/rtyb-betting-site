@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-16T16:41Z",
+ "fetched": "2026-12-16T17:06Z",
  "days": {
   "2026-12-16": [
    {
@@ -129,9 +129,9 @@
     "start": "2026-12-18T00:00:00.000Z",
     "ag": {
      "name": "Michal Postava",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Postava will start in Washington on Thursday.",
+     "src": "Michael Whitaker"
     },
     "hg": {
      "name": "Logan Thompson",
@@ -202,7 +202,7 @@
      "src": null
     },
     "hg": {
-     "name": "Sebastian Cossa",
+     "name": "Karel Vejmelka",
      "status": "projected",
      "news": null,
      "src": null
