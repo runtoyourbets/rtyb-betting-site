@@ -5,7 +5,7 @@ links to its matchup page, where the odds are.
 
 Pages (rebuilt every refresh, titles carry the date):
   /tv/                   tonight, every in-season sport
-  /tv/{sport}/           tonight, one sport; football (Chris, Dec 16): the week, Tuesday to Monday, 10 games then More
+  /tv/{sport}/           tonight, one sport; football (Chris, Dec 16): the week, Tuesday to Monday, the full slate
   /tv/tomorrow/          tomorrow, every sport
   (/tv/ and /tv/tomorrow/ list football last, as its week from that day on, 5 games then More)
   /tv/bowl-games/        every bowl and College Football Playoff game still to play (December to January)
@@ -175,7 +175,12 @@ def line_html(sp, g, root, with_sport=False, with_day=False):
     ch = ' <span class="tv-sep">|</span> '.join(f'<span class="tv-ch{" tv-nat" if c in NATIONAL else ""}">{esc(c)}</span>' for c in chs) \
         or '<span class="tv-ch tv-none">No TV listed</span>'
     def side(slug):
-        return f'<span class="tv-tm">{sp.badge(slug, 20, root)}<span>{esc(name(sp, slug))}</span></span>'
+        # Chris, Dec 16: the full name where there's room (Miami Dolphins, South Alabama Jaguars), the short name on phones
+        short = name(sp, slug)
+        full = sp.team(slug).get('name') or short
+        nm = (f'<span class="tv-nm-l">{esc(full)}</span><span class="tv-nm-s">{esc(short)}</span>' if full != short
+              else f'<span>{esc(short)}</span>')
+        return f'<span class="tv-tm">{sp.badge(slug, 20, root)}{nm}</span>'
     game = f'{side(g["away"])}<span class="tv-at">at</span>{side(g["home"])}'
     href = matchup_href(sp, g, root)
     game = f'<a class="tv-game" href="{href}">{game}</a>' if href else f'<span class="tv-game">{game}</span>'
@@ -275,11 +280,13 @@ def page_body(root, h1, sub, groups, cur, faq_items, base, empty, words=''):
             continue
         opts = dict(opts)
         more = opts.pop('more', 0)   # show the first `more` games, the rest behind More (Chris, Dec 16)
-        shown, rest = (gs[:more], gs[more:]) if more and len(gs) > more + 1 else (gs, [])
-        rows += f'<h2 class="tv-h">{esc(head)}</h2><ul class="tv-list">' + ''.join(line_html(sp, g, root, **opts) for sp, g in shown) + '</ul>'
-        if rest:
-            rows += (f'<details class="tv-more"><summary><span class="tv-more-o">More games ({len(rest)})</span><span class="tv-more-c">Less</span></summary>'
-                     f'<ul class="tv-list">' + ''.join(line_html(sp, g, root, **opts) for sp, g in rest) + '</ul></details>')
+        cut = more if more and len(gs) > more + 1 else len(gs)
+        items = ''.join(line_html(sp, g, root, **opts).replace('<li class="tv-row', '<li class="tv-row tv-xtra', 1) if j >= cut
+                        else line_html(sp, g, root, **opts) for j, (sp, g) in enumerate(gs))
+        rows += f'<h2 class="tv-h">{esc(head)}</h2><ul class="tv-list">{items}</ul>'
+        if cut < len(gs):   # the rest open inside the same card (Chris, Dec 16: a second card looked broken on desktop)
+            rows += (f'<button type="button" class="tv-more" onclick="this.previousElementSibling.classList.toggle(\'tv-open\');this.classList.toggle(\'tv-open\')">'
+                     f'<span class="tv-more-o">More games ({len(gs) - cut})</span><span class="tv-more-c">Less</span></button>')
         ld_items += [event_ld(sp, g, base) for sp, g in gs]
     if not rows:
         rows = f'<p class="tv-empty">{esc(empty)}</p>'
@@ -353,7 +360,7 @@ def pages(now_utc=None):
                                                       by_sport(gs, today), 'all', fq, base, 'No games tonight in the sports we cover. See tomorrow&rsquo;s schedule.', intro('tv')))))
 
     def football_page(k, word, slug):
-        """/tv/nfl/ and /tv/college-football/ (Chris, Dec 16): the week, Tuesday to Monday, 10 games then More."""
+        """/tv/nfl/ and /tv/college-football/ (Chris, Dec 16): the week, Tuesday to Monday, the full slate (no More)."""
         a, b, fgs = football_week(today, k)
         wk = span(a, b)
         n = len(fgs)
@@ -369,7 +376,7 @@ def pages(now_utc=None):
         return (f'{TV}{slug}/', f"{word} Games on TV This Week: Channels & Kickoff Times ({wk}) | Run To Your Bets", desc,
                 (lambda root, fgs=fgs, sfq=sfq, word=word, k=k, wk=wk: page_body(
                     root, f'{word} Games on TV This Week', f'What channel every {esc(word)} game is on, {esc(wk)} (Tuesday to Monday).',
-                    [(f"{word} · {wk} · {len(fgs)} game{'s' if len(fgs) != 1 else ''}", fgs, {'with_day': True, 'more': 10})], k, sfq, base,
+                    [(f"{word} · {wk} · {len(fgs)} game{'s' if len(fgs) != 1 else ''}", fgs, {'with_day': True})], k, sfq, base,
                     f'No {word} games this week.', intro(slug))))
 
     # /tv/{sport}/: tonight, one sport (in-season sports)
