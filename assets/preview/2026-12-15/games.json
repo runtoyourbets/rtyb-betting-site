@@ -252,6 +252,11 @@
     "value": "nba:401910115"
    },
    {
+    "label": "NCAAB · Auburn at Middle Tennessee · 8:00 PM ET",
+    "trends": 4,
+    "value": "ncaab:401920802"
+   },
+   {
     "label": "NCAAB · Drake at Evansville · 8:00 PM ET",
     "trends": 7,
     "value": "ncaab:401922511"
@@ -265,11 +270,6 @@
     "label": "NCAAB · Jackson State at Tulsa · 8:00 PM ET",
     "trends": 3,
     "value": "ncaab:401921039"
-   },
-   {
-    "label": "NCAAB · Middle Tennessee at Auburn · 8:00 PM ET",
-    "trends": 4,
-    "value": "ncaab:401920802"
    },
    {
     "label": "NCAAB · Milwaukee at Little Rock · 8:00 PM ET",
@@ -547,6 +547,11 @@
     "value": "ncaab:401906798"
    },
    {
+    "label": "Auburn at Middle Tennessee · 8:00 PM ET",
+    "trends": 4,
+    "value": "ncaab:401920802"
+   },
+   {
     "label": "Drake at Evansville · 8:00 PM ET",
     "trends": 7,
     "value": "ncaab:401922511"
@@ -560,11 +565,6 @@
     "label": "Jackson State at Tulsa · 8:00 PM ET",
     "trends": 3,
     "value": "ncaab:401921039"
-   },
-   {
-    "label": "Middle Tennessee at Auburn · 8:00 PM ET",
-    "trends": 4,
-    "value": "ncaab:401920802"
    },
    {
     "label": "Milwaukee at Little Rock · 8:00 PM ET",

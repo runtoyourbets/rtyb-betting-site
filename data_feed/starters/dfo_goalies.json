@@ -1,24 +1,7 @@
 {
- "fetched": "2026-12-16T00:41Z",
+ "fetched": "2026-12-16T01:03Z",
  "days": {
   "2026-12-15": [
-   {
-    "away": "CGY",
-    "home": "BUF",
-    "start": "2026-12-16T00:00:00.000Z",
-    "ag": {
-     "name": "Dustin Wolf",
-     "status": "confirmed",
-     "news": "Wolf will start in Buffalo on Tuesday.",
-     "src": "Derek Wills"
-    },
-    "hg": {
-     "name": "Ukko-Pekka Luukkonen",
-     "status": "confirmed",
-     "news": "Luukkonen led the Sabres onto the ice for warmups.",
-     "src": "Heather Engel"
-    }
-   },
    {
     "away": "FLA",
     "home": "BOS",
@@ -54,20 +37,20 @@
     }
    },
    {
-    "away": "NYR",
-    "home": "NJ",
+    "away": "CGY",
+    "home": "BUF",
     "start": "2026-12-16T00:00:00.000Z",
     "ag": {
-     "name": "Joonas Korpisalo",
+     "name": "Dustin Wolf",
      "status": "confirmed",
-     "news": "Korpisalo will start in New Jersey on Tuesday.",
-     "src": "Andrew Crane"
+     "news": "Wolf will start in Buffalo on Tuesday.",
+     "src": "Derek Wills"
     },
     "hg": {
-     "name": "Connor Hellebuyck",
+     "name": "Ukko-Pekka Luukkonen",
      "status": "confirmed",
-     "news": "Hellebuyck led the Devils onto the ice for warmups.",
-     "src": "Amanda Stein"
+     "news": "Luukkonen led the Sabres onto the ice for warmups.",
+     "src": "Heather Engel"
     }
    },
    {
@@ -85,6 +68,23 @@
      "status": "confirmed",
      "news": "Greaves will start vs. Carolina on Tuesday.",
      "src": "Aaron Portzline"
+    }
+   },
+   {
+    "away": "NYR",
+    "home": "NJ",
+    "start": "2026-12-16T00:00:00.000Z",
+    "ag": {
+     "name": "Joonas Korpisalo",
+     "status": "confirmed",
+     "news": "Korpisalo will start in New Jersey on Tuesday.",
+     "src": "Andrew Crane"
+    },
+    "hg": {
+     "name": "Connor Hellebuyck",
+     "status": "confirmed",
+     "news": "Hellebuyck led the Devils onto the ice for warmups.",
+     "src": "Amanda Stein"
     }
    },
    {
