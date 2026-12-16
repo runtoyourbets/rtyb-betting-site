@@ -6,16 +6,16 @@
  "away": "ut-martin-skyhawks",
  "home": "penn-state-nittany-lions",
  "start": "2026-12-16T23:30Z",
- "status": "draft",
+ "status": "live",
  "headline": "UT Martin vs Penn State Best Bets, Picks & Predictions: 1st Half (Dec 16)",
- "dek": "UT Martin visits Penn State, and in the 1st half UT Martin is 8-2 against the spread while Penn State is 3-8 with the 1st half line now sitting at +5.5.",
+ "dek": "UT Martin vs Penn State: the Skyhawks covered the 1st Half spread 8 of 10 times, and Penn State has failed to cover six straight 1st Halves.",
  "summary": [
-  "UT Martin travels to Penn State on Wednesday night, and we are focused on the 1st half.",
-  "UT Martin is 8-2 covering the 1st half spread, and the number has grown from +4.5 to +5.5.",
-  "UT Martin starts fast, Penn State starts slow, and the opening 20 minutes should stay closer than the line says."
+  "UT Martin at Penn State, Wednesday at 6:30 PM ET.",
+  "UT Martin is 8-2 against the 1st Half spread. Penn State is 3-8 and has failed to cover six straight 1st Halves.",
+  "The line moved to Penn State, so UT Martin gets an extra point: +5.5 in the 1st Half."
  ],
- "take": "This is a mismatch on paper. Penn State is the home team and the bigger program. The full-game spread says so, moving from -7.5 to -9.5. But the opening half of UT Martin vs. Penn State tells a different story than the final score might.\n\nUT Martin has been a 1st half team all season. It has won the 1st half in 10 of 13 games. That is 77%. This team comes out ready and makes opponents work early. Penn State has been the opposite. It has won the 1st half just 5 times in 11 games, and it has covered the 1st half spread only 3 times in 11 tries.\n\nThe script we expect: UT Martin hangs around early, and Penn State needs time to find its gear. If Penn State pulls away, the numbers say it happens after the break more than before it. The 1st half is where UT Martin has made its money all year.\n\nThe line movement shows where the money went. Bettors pushed Penn State in every market. The 1st half spread went from -4.5 to -5.5, and the 1st half moneyline went from -205 to -292. That move hands UT Martin an extra point in the segment where it has been at its best.",
- "angle": "### How the 1st half plays\n\nOur play is UT Martin 1H +5.5 at -115 (Fanatics). The 1st half spread numbers line up behind it. UT Martin has covered the 1st half spread in 8 of 10 games this season, an 80% rate. Penn State has failed to cover the 1st half spread in 8 of 11, a 73% rate. Both teams point the same way in the same market.\n\nThe straight-up results back it too. UT Martin has won the 1st half 10-3 this season. Penn State is 5-6 in 1st halves. A team that wins the opening half that often does not need to win it here. It only needs to stay within five.\n\n### What the Line Check says\n\nThe 1st half spread opened at Penn State -4.5 and now sits at -5.5. The full-game spread moved from -7.5 to -9.5. The money has gone to Penn State, but the price on UT Martin has gotten better because of it. We get +5.5 instead of the +4.5 that opened.\n\nThe 1st half total has not moved off 70.5. UT Martin has gone Over the 1st half total in 6 of 10, and Penn State in 6 of 11. That is a mild lean to points but nothing more. The spread is where the clearest numbers sit, and that is where our lean is.",
+ "take": "Penn State can't get out of its own way early. The Nittany Lions have failed to cover the 1st Half spread six straight times, and they're 3-8 against that number this season. Big Ten school, big home crowd, and they still keep letting teams hang around for 20 minutes.\n\nUT Martin is the opposite. The Skyhawks have covered the 1st Half spread in 8 of 10 games, and they did it five straight before their last one. They're 8-2 against the full-game spread too. This is a team that shows up.\n\nI'll be honest about the money. It went to Penn State today, 4.5 to 5.5 in the 1st Half. That's fine. It just hands me an extra point on a team that's been covering all year. Give me UT Martin and the points in the 1st Half.",
+ "angle": "### Why UT Martin in the 1st Half\n\nUT Martin covered the 1st Half spread 8 of 10 times this season (80%), including five straight before its last game. Tonight it gets +5.5.\n\nPenn State is 3-8 against the 1st Half spread and has failed to cover six straight. It's 4-7 against the full-game spread too.\n\n### What pushes back\n\nLine Check: Disagree. The money went to Penn State. The 1st Half spread moved from -4.5 to -5.5, and the full game from -7.5 to -9.5. That's the other side of this bet, and it's also why we get the extra point.\n\n### The total\n\nThe 1st Half total dropped from 70.5 to 69.5. Neither team leans hard either way: UT Martin's 1st Half is 6-4 to the Over, Penn State's 6-5.",
  "bets": [
   {
    "seg": "1h",
@@ -27,22 +27,18 @@
   }
  ],
  "bf_off": [],
- "image": null,
+ "image": {
+  "v": "mxqlbgz3",
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "alt": "Penn State will look to get on track Wednesday in a non-conference matchup at home."
+ },
  "go_live": null,
  "show": "kickoff",
  "pin": false,
  "team_pages": true,
- "published": null,
- "updated": "2026-12-16T20:32:27Z",
- "drafted": {
-  "model": "claude-opus-5-5",
-  "at": "2026-12-16T20:32:27Z",
-  "bets": [
-   {
-    "seg": "1h",
-    "mk": "ats",
-    "side": "away"
-   }
-  ]
- }
+ "published": "2026-12-16T20:35:55Z",
+ "updated": "2026-12-16T20:35:55Z"
 }
