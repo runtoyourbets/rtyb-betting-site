@@ -405,7 +405,8 @@
       '<div class="acc-paywall-front"><div class="acc-panel" data-tier="premium"><h3 class="acc-panel-t">' + esc(fill(p.title, noun)) + '</h3>' +
       '<ul class="acc-perks">' + (p.perks || []).map(function(x) { return '<li>' + CHECK + '<span>' + esc(fill(x, noun)) + '</span></li>'; }).join('') + '</ul>' +
       '<a class="acc-b acc-b-prem acc-b-lg acc-b-block" rel="nofollow" href="' + esc(route('pricing')) + '">' + esc(p.cta) + '</a>' +
-      '<a class="acc-panel-link" rel="nofollow" href="' + esc(route('pricing')) + '">' + esc(p.secondary) + '</a></div></div></div>';
+      '<a class="acc-panel-link" rel="nofollow" href="' + esc(route('pricing')) + '">' + esc(p.secondary) + '</a></div></div>' +
+      '<a class="acc-pw-more" rel="nofollow" href="' + esc(route('pricing')) + '">More with Premium →</a></div>';
   }
   // the team a list belongs to, for "See all Nuggets streaks free": a matchup page's streak
   // tab (its team code), or a team page's team (the name the page shows)
@@ -445,13 +446,15 @@
     return tier;
   }
   function within(lim, i, pi) { return lim === null || lim === undefined || (typeof lim === 'object' ? pi < lim.page : i < lim); }
-  // one big Premium panel a page, whatever the lists (Chris, Dec 15): the first one in view shows, every other hides
+  // one big Premium panel a page, whatever the lists (Chris, Dec 15): the first one in view shows; every other
+  // list gets the one-line "More with Premium →" in its place (Chris, Dec 16)
   function onePaywall() {
     var shown = false;
     document.querySelectorAll('[data-acc-part="acc-paywall"]').forEach(function(w) {
-      w.style.display = '';
       var list = w.parentElement, on = !!(list && list.getClientRects().length) && !shown;
-      if (on) shown = true; else w.style.display = 'none';
+      if (on) shown = true;
+      var pw = w.querySelector('.acc-paywall');
+      if (pw) pw.classList.toggle('acc-pw-mini', !on);
     });
   }
   function gateLists(type) {
