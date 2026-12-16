@@ -174625,3 +174625,10 @@
 {"credits": 9, "endpoint": "/sports/americanfootball_ncaaf/events/9f52fe1752290861f138520867512ec2/odds", "job": "live", "remaining": 1818348, "sport": "ncaaf", "time": "2026-12-16T15:00:31+00:00"}
 {"credits": 3, "endpoint": "/sports/americanfootball_ncaaf/events/9f52fe1752290861f138520867512ec2/odds", "job": "live", "remaining": 1818345, "sport": "ncaaf", "time": "2026-12-16T15:00:32+00:00"}
 {"credits": 0, "endpoint": "/sports/americanfootball_ncaaf/events", "job": "live", "remaining": 1818345, "sport": "ncaaf", "time": "2026-12-16T15:20:59+00:00"}
+{"credits": 0, "endpoint": "/sports/americanfootball_ncaaf/events", "job": "live", "remaining": 1818345, "sport": "ncaaf", "time": "2026-12-16T15:47:04+00:00"}
+{"credits": 2, "endpoint": "/sports/americanfootball_nfl_super_bowl_winner/odds", "remaining": 1818343, "sport": "americanfootball_nfl_super_bowl_winner", "time": "2026-12-16T15:49:44+00:00"}
+{"credits": 2, "endpoint": "/sports/basketball_nba_championship_winner/odds", "remaining": 1818341, "sport": "basketball_nba_championship_winner", "time": "2026-12-16T15:49:44+00:00"}
+{"credits": 2, "endpoint": "/sports/icehockey_nhl_championship_winner/odds", "remaining": 1818339, "sport": "icehockey_nhl_championship_winner", "time": "2026-12-16T15:49:44+00:00"}
+{"credits": 0, "endpoint": "/sports/baseball_mlb_world_series_winner/odds", "remaining": 1818339, "sport": "baseball_mlb_world_series_winner", "time": "2026-12-16T15:49:44+00:00"}
+{"credits": 2, "endpoint": "/sports/basketball_ncaab_championship_winner/odds", "remaining": 1818337, "sport": "basketball_ncaab_championship_winner", "time": "2026-12-16T15:49:44+00:00"}
+{"credits": 2, "endpoint": "/sports/americanfootball_ncaaf_championship_winner/odds", "remaining": 1818335, "sport": "americanfootball_ncaaf_championship_winner", "time": "2026-12-16T15:49:44+00:00"}
