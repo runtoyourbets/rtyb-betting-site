@@ -3556,7 +3556,7 @@
     "ncaabase"
    ],
    "short": "Follow the move. Rides picks where the line is moving in your favor (Line Check: Agree).",
-   "long": "The Market Bettor follows the money. When the line moves the same way as the pick, somebody with a big bankroll agrees with you, and you like that company. You don't fight the move, you ride it. Picks where Line Check says Agree land here.",
+   "long": "The Market Bettor follows the move. When the line moves the same way as the pick, the market agrees with you, and you like that company. You don't fight the move, you ride it. Picks where Line Check says Agree land here.",
    "status": "live",
    "edited": "2026-12-15"
   },

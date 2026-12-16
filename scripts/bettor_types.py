@@ -63,8 +63,8 @@ PERSONAS = [
      "The Analytical Bettor trusts the math. What do these teams actually score, and how does that stack up against "
      "tonight's total? Who's in goal, who's on the mound, and how has his team done in his starts? Numbers first, "
      "feelings later. Projection and Starter picks land here."),
-    ('market', 'Market', 'Follows the money.', 'Line Check: Agree',
-     "The Market Bettor follows the money. When the line moves the same way as the pick, somebody with a big bankroll "
+    ('market', 'Market', 'Follows the move.', 'Line Check: Agree',
+     "The Market Bettor follows the move. When the line moves the same way as the pick, the market "
      "agrees with you, and you like that company. You don't fight the move, you ride it. Picks where Line Check says "
      "Agree land here."),
     ('season', 'Season', 'Trusts the track record.', 'Season badge',
