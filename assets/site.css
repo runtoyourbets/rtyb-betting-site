@@ -4539,6 +4539,7 @@
   .bt-how[open] summary::after { content: '▴'; }
   .bt-101 { padding: 2px 8px; border-radius: 999px; border: 1px solid var(--learn); color: var(--learn); font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); letter-spacing: var(--ls-label); }
   .bt-story { margin: 12px 0 0; max-width: 900px; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); color: var(--text); line-height: 1.55; }
+  .bt-guide { color: var(--accent-purple-text); font-weight: var(--fw-team); text-decoration: none; }
   .bt-intros { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px 22px; margin-top: 14px; }
   .bt-intro { display: flex; gap: 10px; align-items: flex-start; }
   .bt-intro .bt-ic { background: var(--panel); color: var(--learn); }

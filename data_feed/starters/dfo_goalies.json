@@ -1,24 +1,7 @@
 {
- "fetched": "2026-12-16T02:55Z",
+ "fetched": "2026-12-16T03:16Z",
  "days": {
   "2026-12-15": [
-   {
-    "away": "CGY",
-    "home": "BUF",
-    "start": "2026-12-16T00:00:00.000Z",
-    "ag": {
-     "name": "Dustin Wolf",
-     "status": "confirmed",
-     "news": "Wolf will start in Buffalo on Tuesday.",
-     "src": "Derek Wills"
-    },
-    "hg": {
-     "name": "Ukko-Pekka Luukkonen",
-     "status": "confirmed",
-     "news": "Luukkonen led the Sabres onto the ice for warmups.",
-     "src": "Heather Engel"
-    }
-   },
    {
     "away": "FLA",
     "home": "BOS",
@@ -34,6 +17,23 @@
      "status": "confirmed",
      "news": "Swayman will start vs. Florida on Tuesday.",
      "src": "Scott McLaughlin"
+    }
+   },
+   {
+    "away": "CGY",
+    "home": "BUF",
+    "start": "2026-12-16T00:00:00.000Z",
+    "ag": {
+     "name": "Dustin Wolf",
+     "status": "confirmed",
+     "news": "Wolf will start in Buffalo on Tuesday.",
+     "src": "Derek Wills"
+    },
+    "hg": {
+     "name": "Ukko-Pekka Luukkonen",
+     "status": "confirmed",
+     "news": "Luukkonen led the Sabres onto the ice for warmups.",
+     "src": "Heather Engel"
     }
    },
    {
@@ -105,23 +105,6 @@
     }
    },
    {
-    "away": "SEA",
-    "home": "NSH",
-    "start": "2026-12-16T01:00:00.000Z",
-    "ag": {
-     "name": "Philipp Grubauer",
-     "status": "confirmed",
-     "news": "Grubauer led the Kraken onto the ice for warmups.",
-     "src": "Brooks Bratten"
-    },
-    "hg": {
-     "name": "Juuse Saros",
-     "status": "confirmed",
-     "news": "Saros will start vs. Seattle on Tuesday.",
-     "src": "Brooks Bratten"
-    }
-   },
-   {
     "away": "WPG",
     "home": "STL",
     "start": "2026-12-16T01:00:00.000Z",
@@ -136,6 +119,23 @@
      "status": "confirmed",
      "news": "Hofer will start vs. Winnipeg on Tuesday.",
      "src": "Lou Korac"
+    }
+   },
+   {
+    "away": "SEA",
+    "home": "NSH",
+    "start": "2026-12-16T01:00:00.000Z",
+    "ag": {
+     "name": "Philipp Grubauer",
+     "status": "confirmed",
+     "news": "Grubauer led the Kraken onto the ice for warmups.",
+     "src": "Brooks Bratten"
+    },
+    "hg": {
+     "name": "Juuse Saros",
+     "status": "confirmed",
+     "news": "Saros will start vs. Seattle on Tuesday.",
+     "src": "Brooks Bratten"
     }
    },
    {
