@@ -224,7 +224,7 @@
    },
    {
     "label": "NCAAB · Longwood at Elon · 7:00 PM ET",
-    "trends": 5,
+    "trends": 7,
     "value": "ncaab:401921145"
    },
    {
@@ -289,7 +289,7 @@
    },
    {
     "label": "NBA · San Antonio Spurs at Toronto Raptors · 7:30 PM ET",
-    "trends": 21,
+    "trends": 22,
     "value": "nba:401910123"
    },
    {
@@ -419,7 +419,7 @@
    },
    {
     "label": "NHL · San Jose Sharks at Vegas Golden Knights · 10:00 PM ET",
-    "trends": 10,
+    "trends": 11,
     "value": "nhl:2026020550"
    },
    {
@@ -493,7 +493,7 @@
    },
    {
     "label": "San Antonio Spurs at Toronto Raptors · 7:30 PM ET",
-    "trends": 21,
+    "trends": 22,
     "value": "nba:401910123"
    },
    {
@@ -697,7 +697,7 @@
    },
    {
     "label": "Longwood at Elon · 7:00 PM ET",
-    "trends": 5,
+    "trends": 7,
     "value": "ncaab:401921145"
    },
    {
@@ -1264,7 +1264,7 @@
    },
    {
     "label": "San Jose Sharks at Vegas Golden Knights · 10:00 PM ET",
-    "trends": 10,
+    "trends": 11,
     "value": "nhl:2026020550"
    }
   ],
