@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-16T15:43Z",
+ "fetched": "2026-12-16T16:13Z",
  "days": {
   "2026-12-16": [
    {
@@ -14,9 +14,9 @@
     },
     "hg": {
      "name": "Joseph Woll",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "likely",
+     "news": "Woll was the first goalie off the ice at Philadelphia's morning skate on Wednesday.",
+     "src": "Jordan Hall"
     }
    },
    {
