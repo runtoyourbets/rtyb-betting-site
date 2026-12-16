@@ -848,7 +848,7 @@ def page_body(doc, root):
     # the header (Chris, Dec 16): icon-logo + "Run It Back · Tuesday, Dec. 15" in yellow, the lead, one headline,
     # the dek, the byline, then the sport pills
     return (f'<article class="bb-hub rb-page"><div class="rb-top">{icon()}'
-            f'<h1 class="rb-t">Run It Back &middot; {esc(short_day(doc["night"]))}</h1></div>'
+            f'<h1 class="rb-title">Run It Back &middot; {esc(short_day(doc["night"]))}</h1></div>'
             f'<p class="rb-kick">{esc(LEAD)}</p>'
             f'<h2 class="rb-hl">{esc(doc["headline"])}</h2><p class="rb-dek">{esc(doc.get("dek") or "")}</p>'
             f'<p class="rb-by">{esc(BYLINE)}</p><nav class="bb-pills rb-pills" aria-label="Sports">{pills}</nav>'
@@ -858,7 +858,7 @@ def page_body(doc, root):
 def archive_body(docs, root):
     lis = ''.join(f'<li><a href="{root}{HUB}{d["night"]}/"><span class="rb-ad">{esc(night_word(d["night"]))}</span>'
                   f'<b>{esc(d["headline"])}</b></a></li>' for d in docs)
-    return (f'<div class="bb-hub rb-page"><div class="rb-top">{icon()}<h1 class="rb-t">Run It Back</h1></div>'
+    return (f'<div class="bb-hub rb-page"><div class="rb-top">{icon()}<h1 class="rb-title">Run It Back</h1></div>'
             f'<p class="rb-kick">{esc(LEAD)}</p>'
             f'<p class="ix-sub bb-hub-sub">Every night&rsquo;s easy money, bad beats, dogs that barked and late swings, '
             f'from the Run To Your Bets Betting Staff.</p><ul class="rb-arch">{lis}</ul></div>')
