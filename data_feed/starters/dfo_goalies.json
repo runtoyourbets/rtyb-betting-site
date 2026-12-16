@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-16T02:34Z",
+ "fetched": "2026-12-16T02:55Z",
  "days": {
   "2026-12-15": [
    {
@@ -54,23 +54,6 @@
     }
    },
    {
-    "away": "NYR",
-    "home": "NJ",
-    "start": "2026-12-16T00:00:00.000Z",
-    "ag": {
-     "name": "Joonas Korpisalo",
-     "status": "confirmed",
-     "news": "Korpisalo will start in New Jersey on Tuesday.",
-     "src": "Andrew Crane"
-    },
-    "hg": {
-     "name": "Connor Hellebuyck",
-     "status": "confirmed",
-     "news": "Hellebuyck led the Devils onto the ice for warmups.",
-     "src": "Amanda Stein"
-    }
-   },
-   {
     "away": "CAR",
     "home": "CBJ",
     "start": "2026-12-16T00:00:00.000Z",
@@ -85,6 +68,23 @@
      "status": "confirmed",
      "news": "Greaves will start vs. Carolina on Tuesday.",
      "src": "Aaron Portzline"
+    }
+   },
+   {
+    "away": "NYR",
+    "home": "NJ",
+    "start": "2026-12-16T00:00:00.000Z",
+    "ag": {
+     "name": "Joonas Korpisalo",
+     "status": "confirmed",
+     "news": "Korpisalo will start in New Jersey on Tuesday.",
+     "src": "Andrew Crane"
+    },
+    "hg": {
+     "name": "Connor Hellebuyck",
+     "status": "confirmed",
+     "news": "Hellebuyck led the Devils onto the ice for warmups.",
+     "src": "Amanda Stein"
     }
    },
    {
@@ -105,23 +105,6 @@
     }
    },
    {
-    "away": "WPG",
-    "home": "STL",
-    "start": "2026-12-16T01:00:00.000Z",
-    "ag": {
-     "name": "Stuart Skinner",
-     "status": "confirmed",
-     "news": "Skinner led the Jets onto the ice for warmups.",
-     "src": "Lou Korac"
-    },
-    "hg": {
-     "name": "Joel Hofer",
-     "status": "confirmed",
-     "news": "Hofer will start vs. Winnipeg on Tuesday.",
-     "src": "Lou Korac"
-    }
-   },
-   {
     "away": "SEA",
     "home": "NSH",
     "start": "2026-12-16T01:00:00.000Z",
@@ -136,6 +119,23 @@
      "status": "confirmed",
      "news": "Saros will start vs. Seattle on Tuesday.",
      "src": "Brooks Bratten"
+    }
+   },
+   {
+    "away": "WPG",
+    "home": "STL",
+    "start": "2026-12-16T01:00:00.000Z",
+    "ag": {
+     "name": "Stuart Skinner",
+     "status": "confirmed",
+     "news": "Skinner led the Jets onto the ice for warmups.",
+     "src": "Lou Korac"
+    },
+    "hg": {
+     "name": "Joel Hofer",
+     "status": "confirmed",
+     "news": "Hofer will start vs. Winnipeg on Tuesday.",
+     "src": "Lou Korac"
     }
    },
    {
