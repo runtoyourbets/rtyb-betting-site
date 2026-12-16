@@ -9924,12 +9924,13 @@
    "sel": "home",
    "sport": "ncaab",
    "start": "2026-12-16T02:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.9524
   },
   "ncaab|401909790|game|ats|home": {
    "against": 0,
@@ -12832,12 +12833,13 @@
    "sel": "home",
    "sport": "ncaab",
    "start": "2026-12-16T02:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "ncaab|401918963|1h|total|lo": {
    "against": 0,
@@ -18254,12 +18256,13 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-16T02:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Road Weary"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.9524
   },
   "ncaab|401924924|1h|ats|home": {
    "against": 0,
