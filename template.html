@@ -4446,12 +4446,13 @@ __THEME_HEAD__
   .rb-ico-m svg { width: 26px; height: 26px; }
   /* Yesterday's Best: the card runs the hero's height and the CTA sits at its bottom (Chris, Dec 16: bottom aligned) */
   .yb-card:has(> .rb-cta) { display: flex; flex-direction: column; height: 100%; box-sizing: border-box; }
-  .yb-card > .rb-cta { margin-top: auto; }
+  .yb-card > .rb-cta { margin: auto 0 0; }   /* lined up with the rows, the card's own padding below (Chris, Dec 16) */
+  .yb-card > .yb-rows:has(+ .rb-cta) { margin-bottom: 14px; }
   .hh .yb:has(.rb-cta) { align-self: stretch; }
   .hh .yb:has(.rb-cta) .fr-sec, .hh .yb:has(.rb-cta) > .yb-card { height: 100%; }
   .rb-cta-t { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
-  .rb-cta-k { font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--rib-text); }
-  .rb-cta-h { font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); color: var(--text); }
+  .rb-cta-k { font-family: var(--ff-display); font-size: var(--fs-section); font-weight: var(--fw-section); line-height: 1.05; letter-spacing: 0.02em; text-transform: uppercase; color: var(--rib-text); }   /* Run It Back big, View Betting Recap small (Chris, Dec 16) */
+  .rb-cta-h { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-team); color: var(--text); }
   .rb-cta-a { margin-left: auto; font-family: var(--ff-body); font-size: var(--fs-section); font-weight: var(--fw-team); color: var(--rib-text); }
   @media (max-width: 640px) { .rb-boxes { grid-template-columns: minmax(0, 1fr); } .rb-row { flex-wrap: wrap; } .rb-pill { margin-left: 34px; } }
   /* Hot right now (Chris, Dec 15; scripts/hot_hand.py): the hottest angle lately, one a sport */
