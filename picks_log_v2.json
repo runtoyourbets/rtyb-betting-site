@@ -34879,13 +34879,14 @@
    "sel": "lo",
    "sport": "nhl",
    "start": "2026-12-16T02:30:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Hot",
     "Due"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.5263
   },
   "nhl|2026020546|1p|ml3|tie": {
    "against": 0,
@@ -34928,12 +34929,13 @@
    "sel": "tie",
    "sport": "nhl",
    "start": "2026-12-16T02:30:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Plus",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   }
  },
  "v": 2
