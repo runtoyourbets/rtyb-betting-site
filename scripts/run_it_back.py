@@ -856,12 +856,9 @@ def page_body(doc, root):
 
 
 def archive_body(docs, root):
-    lis = ''.join(f'<li><a href="{root}{HUB}{d["night"]}/"><span class="rb-ad">{esc(night_word(d["night"]))}</span>'
-                  f'<b>{esc(d["headline"])}</b></a></li>' for d in docs)
-    return (f'<div class="bb-hub rb-page"><div class="rb-top">{icon()}<h1 class="rb-title">Run It Back</h1></div>'
-            f'<p class="rb-kick">{esc(LEAD)}</p>'
-            f'<p class="ix-sub bb-hub-sub">Every night&rsquo;s easy money, bad beats, dogs that barked and late swings, '
-            f'from the Run To Your Bets Betting Staff.</p><ul class="rb-arch">{lis}</ul></div>')
+    """Past nights (Chris, Dec 16): just the dates, each a link; no intro, no headlines."""
+    lis = ''.join(f'<li><a href="{root}{HUB}{d["night"]}/">{esc(night_word(d["night"]))}</a></li>' for d in docs)
+    return f'<div class="bb-hub rb-page"><div class="rb-top">{icon()}<h1 class="rb-title">Run It Back</h1></div><ul class="rb-arch">{lis}</ul></div>'
 
 
 def pages():

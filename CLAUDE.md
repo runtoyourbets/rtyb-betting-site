@@ -702,7 +702,7 @@ block is the top Hot right now card + "Today's picks are up" (no picks record, C
 night is final (refresh's drafts step, ANTHROPIC_API_KEY); nothing goes live until Chris approves it in admin's Run It
 Back tab (Worker /rib/list, /rib/save: redeploy the Worker); Redraft rewrites the words on the next refresh. Pages:
 /run-it-back/{night}/ (live only) and /run-it-back/ (archive); Home's Yesterday's Best card gets a "Run It Back →" pill
-once that night is live (front.rib_pill). Dec 16 (Chris): the icon-logo is the logo's stopwatch running backwards on a sky-blue tile
+once that night is live (front.rib_pill). Past nights (/run-it-back/, Chris Dec 16): the title with the icon, then just the dates as links. Yesterday's Best (front.best_day, Chris Dec 16): up once every booked game of the night is final and never before 12:01 AM ET, down at noon ET ("12 to 12"). Dec 16 (Chris): the icon-logo is the logo's stopwatch running backwards on a sky-blue tile
 (run_it_back.ICON / icon(); --rib #38BDF8, --on-rib, --rib-bg: Run It Back's color only, never anywhere else). The page: the normal nav plus
 row 2 (run_it_back.row2: Run It Back · Latest · Past nights), then the icon + "Run It Back · Tuesday, Dec. 15" in yellow (the H1,
 --chip-gold-text), the lead, the headline (h2), the dek, "By RTYB Betting Staff", then the sport pills, abbreviated (NBA, NHL, NCAAB,

@@ -2560,8 +2560,8 @@ def yesterday(now_utc):
 
 
 # Yesterday's Best's window (Chris, Dec 16): up once the night's last booked game (one with a line) is final
-# (the refresh runs every 10-20 minutes, so about 15 minutes after) and never before 12:01 AM ET, down at noon ET the next day or 15 minutes
-# before the next day's first booked game, the earlier one. Was an hour on each side (Nov 29).
+# (the refresh runs every 10-20 minutes, so about 15 minutes after) and never before 12:01 AM ET; down at noon ET,
+# whatever the next day's schedule ("12 to 12"). Was an hour on each side (Nov 29).
 GAME_HOURS = {'nba': 2.5, 'wnba': 2, 'nhl': 2.5, 'nfl': 3.25, 'ncaaf': 3.5, 'ncaab': 2, 'mlb': 3, 'ncaabase': 3}
 
 
@@ -2573,13 +2573,10 @@ def best_day(S, now_utc):
         gs = [(sp, g) for sp in S.values() for g in sp.games(d) if game_lined(sp, g) and g.get('state') not in ('postponed', 'canceled')]
         if not gs or any(g.get('state') not in ('final', 'post') for _, g in gs):
             continue
-        nxt = [parse(g.get('start')) for sp in S.values() for x in sorted(k for k in (sp.doc.get('games') or {}) if k > d)
-               for g in sp.games(x) if g.get('start') and game_lined(sp, g) and g.get('state') not in ('postponed', 'canceled')]
         # never before 12:01 AM ET: yesterday's games, once the day is over (Chris, Dec 16)
         if now_utc < datetime.combine(D + timedelta(days=1), datetime.min.time()).replace(minute=1, tzinfo=ET):
             continue
-        noon = datetime.combine(D + timedelta(days=1), datetime.min.time()).replace(hour=12, tzinfo=ET)
-        down = min([noon] + ([min(nxt) - timedelta(minutes=15)] if nxt else []))
+        down = datetime.combine(D + timedelta(days=1), datetime.min.time()).replace(hour=12, tzinfo=ET)   # always up to noon (Chris, Dec 16: "12 to 12")
         if now_utc < down:
             return d
     return None
