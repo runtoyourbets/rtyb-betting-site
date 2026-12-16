@@ -383,8 +383,10 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   and a sentence, View →); phones: M1 one-line pill (short name · %, never wraps). Items: Hot right now per sport (58%+), Top
   Bettor of the Day (58%+, 3+ decided), Stacked today (count > 0); green numbers only, nothing green: no strip. Each links to its
   sport's Picks (cross-sport: /picks/). Shuffled each page view, one at a time, 8 seconds each, paused on hover and in a hidden tab.
-  On: Home and every arena (under the Slate; an arena its own sport only), the Trends, Matchups, Odds and Streaks index pages
-  (under the header). Never on Picks pages.
+  On: Home and every arena (an arena its own sport only), the Trends, Matchups, Odds and Streaks index pages. Never at the top
+  (Chris, Dec 15 evening: "mix it up... between features"): each page view the JS moves it to a random gap, the end of one of
+  Home / an arena's sections after the Slate (The Big Numbers, Best Bets, Top Moves, Pairings, Trends, Picks, Leaders,
+  Conferences) or after an index page's sport group (any but the last). Never on Picks pages.
 - Picks All view (Chris, Dec 15): no line under All; a Stacked play carries the Stacked icon top left (pk-sti); phones: the
   persona pills are icons on one row (All keeps its word; names on hover / aria-label).
 - One big Premium panel a page (Chris, Dec 15: "regardless of trends, streaks"): access_client onePaywall shows the first

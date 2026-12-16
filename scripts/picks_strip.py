@@ -119,10 +119,17 @@ def strip(keys, root, now_utc=None, S=None):
     return f'<div class="ps" data-ps="{SECS}">{slides}</div>{JS}'
 
 
-JS = ('<script>(function(){document.querySelectorAll(".ps").forEach(function(s){if(s.dataset.on)return;s.dataset.on=1;'
+JS = ('<script>(function(){function go(){document.querySelectorAll(".ps").forEach(function(s){if(s.dataset.on)return;s.dataset.on=1;'
       'var it=[].slice.call(s.querySelectorAll(".ps-item"));if(!it.length)return;'
+      # a random spot between the features, never the top (Chris, Dec 15: "mix it up"): Home / arenas after one of
+      # their sections, index pages after one of the sport groups but the first; it rides at the end of that block
+      'var fv=s.closest(".fv"),ix=s.closest(".ix"),c=[];'
+      'if(fv)c=[].slice.call(fv.children).filter(function(x){return /^fv-(bn|bb|tm|pair|trends|picks|leaders|conf)$/.test(x.className.split(" ")[0])&&x.offsetHeight>0;});'
+      'else if(ix)c=[].slice.call(ix.querySelectorAll(":scope > .ix-group")).slice(0,-1).filter(function(x){return x.offsetHeight>0;});'
+      'if(c.length){var box=s.parentNode;c[Math.floor(Math.random()*c.length)].appendChild(s);s.classList.add("ps-in");'
+      'if(box&&box.classList.contains("fv-ps")&&!box.querySelector(".ps"))box.remove();}'
       'for(var i=it.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=it[i];it[i]=it[j];it[j]=t;}'   # a shuffled order, a random first
       'var n=0,hold=false;function show(){it.forEach(function(x,k){x.hidden=k!==n;});}show();'
       's.addEventListener("mouseenter",function(){hold=true;});s.addEventListener("mouseleave",function(){hold=false;});'
       'if(it.length>1)setInterval(function(){if(hold||document.hidden)return;n=(n+1)%it.length;show();},(+s.dataset.ps||8)*1000);'
-      '});})();</script>')
+      '});}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();})();</script>')
