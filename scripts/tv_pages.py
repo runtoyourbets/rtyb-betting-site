@@ -5,8 +5,9 @@ links to its matchup page, where the odds are.
 
 Pages (rebuilt every refresh, titles carry the date):
   /tv/                   tonight, every in-season sport
-  /tv/{sport}/           tonight, one sport
+  /tv/{sport}/           tonight, one sport; football (Chris, Dec 16): the week, Tuesday to Monday, 10 games then More
   /tv/tomorrow/          tomorrow, every sport
+  (/tv/ and /tv/tomorrow/ list football last, as its week from that day on, 5 games then More)
   /tv/bowl-games/        every bowl and College Football Playoff game still to play (December to January)
 
 SEO: the date in every title, a short answer up top, SportsEvent markup per game (ItemList) with the
@@ -105,8 +106,8 @@ def sport(key):
     return _SP[key]
 
 
-def games_on(day, keys=None, bowls=False, start_after=None):
-    """[(sport, game)] starting on an ET day (bowls: every bowl from today on), by start time."""
+def games_on(day, keys=None, bowls=False, start_after=None, until=None):
+    """[(sport, game)] starting on an ET day, or from `day` through `until` (bowls: every bowl from today on), by start time."""
     out = []
     for s in sports.LAUNCHED:
         k = s['key']
@@ -126,6 +127,9 @@ def games_on(day, keys=None, bowls=False, start_after=None):
             if bowls:
                 if gd < day or not bowl_of(sp, g) or g.get('state') in ('final', 'post'):
                     continue
+            elif until:
+                if not (day <= gd <= until):
+                    continue
             elif gd != day:
                 continue
             teams = sp.doc.get('teams') or {}
@@ -134,6 +138,27 @@ def games_on(day, keys=None, bowls=False, start_after=None):
             out.append((sp, g))
     out.sort(key=lambda x: (x[1].get('start') or '', x[0].key))
     return out
+
+
+FOOTBALL = ('nfl', 'ncaaf')
+
+
+def football_week(day, key):
+    """Football's TV week (Chris, Dec 16): Tuesday to Monday, from `day` on. Nothing left this week: the next one."""
+    start = day - timedelta(days=(day.weekday() - 1) % 7)   # the Tuesday on or before `day`
+    end = start + timedelta(days=6)                           # through Monday
+    gs = games_on(max(day, start), keys=[key], until=end)
+    if not gs:
+        start, end = start + timedelta(days=7), end + timedelta(days=7)
+        gs = games_on(start, keys=[key], until=end)
+    return start, end, gs
+
+
+def span(a, b):
+    """'Dec 15-21' or 'Dec 29 - Jan 4'."""
+    if a.month == b.month:
+        return f"{a.strftime('%b')} {a.day}-{b.day}"
+    return f"{a.strftime('%b')} {a.day} - {b.strftime('%b')} {b.day}"
 
 
 def matchup_href(sp, g, root):
@@ -248,7 +273,13 @@ def page_body(root, h1, sub, groups, cur, faq_items, base, empty, words=''):
     for head, gs, opts in groups:
         if not gs:
             continue
-        rows += f'<h2 class="tv-h">{esc(head)}</h2><ul class="tv-list">' + ''.join(line_html(sp, g, root, **opts) for sp, g in gs) + '</ul>'
+        opts = dict(opts)
+        more = opts.pop('more', 0)   # show the first `more` games, the rest behind More (Chris, Dec 16)
+        shown, rest = (gs[:more], gs[more:]) if more and len(gs) > more + 1 else (gs, [])
+        rows += f'<h2 class="tv-h">{esc(head)}</h2><ul class="tv-list">' + ''.join(line_html(sp, g, root, **opts) for sp, g in shown) + '</ul>'
+        if rest:
+            rows += (f'<details class="tv-more"><summary><span class="tv-more-o">More games ({len(rest)})</span><span class="tv-more-c">Less</span></summary>'
+                     f'<ul class="tv-list">' + ''.join(line_html(sp, g, root, **opts) for sp, g in rest) + '</ul></details>')
         ld_items += [event_ld(sp, g, base) for sp, g in gs]
     if not rows:
         rows = f'<p class="tv-empty">{esc(empty)}</p>'
@@ -282,12 +313,22 @@ def pages(now_utc=None):
     out = []
     live = active_keys(today)
 
-    def by_sport(gs):
+    def by_sport(gs, day):
+        """The day's games by sport; football (Chris, Dec 16) goes last as its Tuesday-to-Monday week, 5 games then More."""
         groups = []
         for k in live:
+            if k in FOOTBALL:
+                continue
             sub = [x for x in gs if x[0].key == k]
             if sub:
                 groups.append((f"{SPORT_WORD.get(k, k)} · {len(sub)} game{'s' if len(sub) != 1 else ''}", sub, {}))
+        for k in FOOTBALL:
+            if k not in live:
+                continue
+            a, b, fgs = football_week(day, k)
+            if fgs:
+                groups.append((f"{SPORT_WORD[k]} this week · {span(a, b)} · {len(fgs)} game{'s' if len(fgs) != 1 else ''}", fgs,
+                               {'with_day': True, 'more': 5}))
         return groups
 
     def first_nat(gs):
@@ -309,7 +350,27 @@ def pages(now_utc=None):
     out.append((TV, f"Games on TV Tonight: Channels & Start Times for Every Sport ({md}) | Run To Your Bets",
                 f"Every game on TV tonight, {md}: NBA, NHL, college basketball and more, with the channel, the stream and the start time for each game.",
                 (lambda root, gs=gs, fq=fq: page_body(root, 'Games on TV Tonight', f'What channel every game is on, {esc(today.strftime("%A, %B %-d"))}. Up to two ways to watch each game.',
-                                                      by_sport(gs), 'all', fq, base, 'No games tonight in the sports we cover. See tomorrow&rsquo;s schedule.', intro('tv')))))
+                                                      by_sport(gs, today), 'all', fq, base, 'No games tonight in the sports we cover. See tomorrow&rsquo;s schedule.', intro('tv')))))
+
+    def football_page(k, word, slug):
+        """/tv/nfl/ and /tv/college-football/ (Chris, Dec 16): the week, Tuesday to Monday, 10 games then More."""
+        a, b, fgs = football_week(today, k)
+        wk = span(a, b)
+        n = len(fgs)
+        sfq = [(f'What {word} games are on TV this week?', (f'{n} {word} game{"s" if n != 1 else ""} from {a.strftime("%A, %B %-d")} to {b.strftime("%A, %B %-d")}, {nat_count(fgs)} on national TV.' if n else f'No {word} games are scheduled this week.'))]
+        fn = first_nat(fgs)
+        if fn:
+            sp, g, ch = fn
+            sfq.append((f"What channel is the {name(sp, g['away'])} vs {name(sp, g['home'])} game on?",
+                        f"{ch}, {datetime.fromisoformat(g['start'].replace('Z', '+00:00')).astimezone(ET).strftime('%A')} at {time_txt(g['start'])}."))
+        if STREAM.get(k):
+            sfq.append((f'How can I stream {word} games?', f'{STREAM[k]} carries {word} games on your phone or tablet; national games stream on the network&rsquo;s own app.'))
+        desc = f"{word} games on TV this week, {wk}: the channel, the stream and the kickoff time for every game, with links to the odds and matchups."
+        return (f'{TV}{slug}/', f"{word} Games on TV This Week: Channels & Kickoff Times ({wk}) | Run To Your Bets", desc,
+                (lambda root, fgs=fgs, sfq=sfq, word=word, k=k, wk=wk: page_body(
+                    root, f'{word} Games on TV This Week', f'What channel every {esc(word)} game is on, {esc(wk)} (Tuesday to Monday).',
+                    [(f"{word} · {wk} · {len(fgs)} game{'s' if len(fgs) != 1 else ''}", fgs, {'with_day': True, 'more': 10})], k, sfq, base,
+                    f'No {word} games this week.', intro(slug))))
 
     # /tv/{sport}/: tonight, one sport (in-season sports)
     for k in live:
@@ -318,6 +379,9 @@ def pages(now_utc=None):
         word = SPORT_WORD[k]
         sgs = [x for x in gs if x[0].key == k]
         slug = sports.BY_KEY[k]['slug']
+        if k in FOOTBALL:
+            out.append(football_page(k, word, slug))
+            continue
         n = len(sgs)
         fn = first_nat(sgs)
         sfq = [(f'What {word} games are on TV tonight?', (f'{n} {word} game{"s" if n != 1 else ""} on {today.strftime("%A, %B %-d")}, {nat_count(sgs)} on national TV.' if n else f'No {word} games are scheduled tonight.'))]
@@ -339,7 +403,7 @@ def pages(now_utc=None):
     out.append((f'{TV}tomorrow/', f"Games on TV Tomorrow: Channels & Start Times ({mt}) | Run To Your Bets",
                 f"Every game on TV tomorrow, {mt}: the channel, the stream and the start time for NBA, NHL, college basketball, football and more.",
                 (lambda root, tgs=tgs, tfq=tfq: page_body(root, 'Games on TV Tomorrow', f'What channel every game is on, {esc(tom.strftime("%A, %B %-d"))}.',
-                                                          by_sport(tgs), 'tomorrow', tfq, base, 'No games tomorrow in the sports we cover.', intro('tomorrow')))))
+                                                          by_sport(tgs, tom), 'tomorrow', tfq, base, 'No games tomorrow in the sports we cover.', intro('tomorrow')))))
 
     # /tv/bowl-games/
     if 'ncaaf' in live:

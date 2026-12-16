@@ -4665,6 +4665,15 @@ __THEME_HEAD__
   .tv-ch.tv-none, .tv-sep { color: var(--text-muted); }
   .tv-empty, .tv-foot { font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); color: var(--text-muted); }
   .tv-foot { margin: 16px 0 0; font-size: var(--fs-price); }
+  .tv-more { margin-top: 8px; }   /* football's week: the rest of the games behind More (Chris, Dec 16) */
+  .tv-more > summary { list-style: none; cursor: pointer; display: inline-flex; margin: 0 0 8px; padding: 6px 14px; border: 1px solid var(--card-border); border-radius: 999px; background: var(--panel); font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-team); color: var(--text); }
+  .tv-more > summary::-webkit-details-marker { display: none; }
+  .tv-more > summary:hover { border-color: var(--accent); }
+  .tv-more .tv-more-c, .tv-more[open] .tv-more-o { display: none; }
+  .tv-more[open] .tv-more-c { display: inline; }
+  .tv-more[open] > summary { order: 2; }
+  .tv-more[open] { display: flex; flex-direction: column; align-items: flex-start; }
+  .tv-more[open] > .tv-list { align-self: stretch; margin-bottom: 8px; }
   .tv-faq { margin-top: 28px; }
   .tv-faq h2 { font-family: var(--ff-display); font-size: var(--fs-section); font-weight: var(--fw-section); color: var(--text); margin: 0 0 8px; }
   .tv-faq h3 { margin: 14px 0 4px; font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); color: var(--text); }
