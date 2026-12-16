@@ -174250,3 +174250,4 @@
 {"credits": 0, "endpoint": "/sports/baseball_mlb_world_series_winner/odds", "remaining": 1821356, "sport": "baseball_mlb_world_series_winner", "time": "2026-12-16T09:28:15+00:00"}
 {"credits": 2, "endpoint": "/sports/basketball_ncaab_championship_winner/odds", "remaining": 1821354, "sport": "basketball_ncaab_championship_winner", "time": "2026-12-16T09:28:15+00:00"}
 {"credits": 2, "endpoint": "/sports/americanfootball_ncaaf_championship_winner/odds", "remaining": 1821352, "sport": "americanfootball_ncaaf_championship_winner", "time": "2026-12-16T09:28:15+00:00"}
+{"credits": 0, "endpoint": "/sports/americanfootball_ncaaf/events", "job": "live", "remaining": 1821352, "sport": "ncaaf", "time": "2026-12-16T09:46:53+00:00"}
