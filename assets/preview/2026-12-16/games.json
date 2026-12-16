@@ -159,7 +159,7 @@
    },
    {
     "label": "NBA · Cleveland Cavaliers at Orlando Magic · 7:00 PM ET",
-    "trends": 10,
+    "trends": 12,
     "value": "nba:401910121"
    },
    {
@@ -174,12 +174,12 @@
    },
    {
     "label": "NBA · Phoenix Suns at Detroit Pistons · 7:00 PM ET",
-    "trends": 14,
+    "trends": 15,
     "value": "nba:401910119"
    },
    {
     "label": "NBA · Washington Wizards at Boston Celtics · 7:00 PM ET",
-    "trends": 11,
+    "trends": 12,
     "value": "nba:401910117"
    },
    {
@@ -284,12 +284,12 @@
    },
    {
     "label": "NBA · Dallas Mavericks at Brooklyn Nets · 7:30 PM ET",
-    "trends": 6,
+    "trends": 11,
     "value": "nba:401910122"
    },
    {
     "label": "NBA · San Antonio Spurs at Toronto Raptors · 7:30 PM ET",
-    "trends": 18,
+    "trends": 21,
     "value": "nba:401910123"
    },
    {
@@ -309,22 +309,22 @@
    },
    {
     "label": "NBA · Miami Heat at Memphis Grizzlies · 8:00 PM ET",
-    "trends": 10,
+    "trends": 13,
     "value": "nba:401910125"
    },
    {
     "label": "NBA · New York Knicks at New Orleans Pelicans · 8:00 PM ET",
-    "trends": 11,
+    "trends": 15,
     "value": "nba:401910126"
    },
    {
     "label": "NBA · Sacramento Kings at Oklahoma City Thunder · 8:00 PM ET",
-    "trends": 15,
+    "trends": 16,
     "value": "nba:401910127"
    },
    {
     "label": "NBA · Utah Jazz at Chicago Bulls · 8:00 PM ET",
-    "trends": 9,
+    "trends": 10,
     "value": "nba:401910124"
    },
    {
@@ -364,7 +364,7 @@
    },
    {
     "label": "NBA · Milwaukee Bucks at Houston Rockets · 8:30 PM ET",
-    "trends": 11,
+    "trends": 12,
     "value": "nba:401910128"
    },
    {
@@ -463,7 +463,7 @@
   "games": [
    {
     "label": "Cleveland Cavaliers at Orlando Magic · 7:00 PM ET",
-    "trends": 10,
+    "trends": 12,
     "value": "nba:401910121"
    },
    {
@@ -478,47 +478,47 @@
    },
    {
     "label": "Phoenix Suns at Detroit Pistons · 7:00 PM ET",
-    "trends": 14,
+    "trends": 15,
     "value": "nba:401910119"
    },
    {
     "label": "Washington Wizards at Boston Celtics · 7:00 PM ET",
-    "trends": 11,
+    "trends": 12,
     "value": "nba:401910117"
    },
    {
     "label": "Dallas Mavericks at Brooklyn Nets · 7:30 PM ET",
-    "trends": 6,
+    "trends": 11,
     "value": "nba:401910122"
    },
    {
     "label": "San Antonio Spurs at Toronto Raptors · 7:30 PM ET",
-    "trends": 18,
+    "trends": 21,
     "value": "nba:401910123"
    },
    {
     "label": "Miami Heat at Memphis Grizzlies · 8:00 PM ET",
-    "trends": 10,
+    "trends": 13,
     "value": "nba:401910125"
    },
    {
     "label": "New York Knicks at New Orleans Pelicans · 8:00 PM ET",
-    "trends": 11,
+    "trends": 15,
     "value": "nba:401910126"
    },
    {
     "label": "Sacramento Kings at Oklahoma City Thunder · 8:00 PM ET",
-    "trends": 15,
+    "trends": 16,
     "value": "nba:401910127"
    },
    {
     "label": "Utah Jazz at Chicago Bulls · 8:00 PM ET",
-    "trends": 9,
+    "trends": 10,
     "value": "nba:401910124"
    },
    {
     "label": "Milwaukee Bucks at Houston Rockets · 8:30 PM ET",
-    "trends": 11,
+    "trends": 12,
     "value": "nba:401910128"
    },
    {
