@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-16T12:13Z",
+ "fetched": "2026-12-16T12:33Z",
  "days": {
   "2026-12-16": [
    {
@@ -7,7 +7,7 @@
     "home": "PHI",
     "start": "2026-12-17T00:30:00.000Z",
     "ag": {
-     "name": "Joonas Korpisalo",
+     "name": "Dylan Garand",
      "status": "projected",
      "news": null,
      "src": null
@@ -24,7 +24,7 @@
     "home": "ANH",
     "start": "2026-12-17T02:00:00.000Z",
     "ag": {
-     "name": "Kevin Lankinen",
+     "name": "Leevi Merilainen",
      "status": "projected",
      "news": null,
      "src": null
@@ -41,7 +41,7 @@
     "home": "COL",
     "start": "2026-12-17T02:00:00.000Z",
     "ag": {
-     "name": "Ilya Sorokin",
+     "name": "Semyon Varlamov",
      "status": "projected",
      "news": null,
      "src": null
