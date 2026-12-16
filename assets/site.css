@@ -173,7 +173,7 @@
     --good-dim: rgba(34, 197, 94, 0.16);
     --push: var(--gold);
     --push-dim: rgba(245, 197, 66, 0.14);
-    --rib: #38BDF8; --on-rib: #0B0F15; --rib-bg: rgba(56, 189, 248, 0.12);   /* Run It Back's sky blue, its icon tile and pill only (Chris, Dec 16) */
+    --rib: #38BDF8; --on-rib: #0B0F15; --rib-bg: rgba(56, 189, 248, 0.12); --rib-text: #7DD3FC;   /* Run It Back's sky blue, its icon tile and pill only (Chris, Dec 16) */
     --chip-gold-bg: rgba(245, 197, 66, 0.14); --chip-gold-line: rgba(245, 197, 66, 0.55); --chip-gold-text: var(--gold); --chip-gold-n: rgba(245, 197, 66, 0.25); --chip-gold-n-text: var(--gold);   /* soft gold chips (Odds' jump chips, Chris Dec 10) */
     --bad: #F87171;
     --bad-dim: rgba(248, 113, 113, 0.13);
@@ -265,7 +265,7 @@
     --good-dim: #DFF3E6;
     --push: var(--gold);   /* fills only: light units text is a gold chip */
     --push-dim: #FBF3D6;
-    --rib-bg: #E3F5FD;
+    --rib-bg: #E3F5FD; --rib-text: #0369A1;
     --chip-gold-bg: #FBF3D6; --chip-gold-line: #E6C25A; --chip-gold-text: var(--text); --chip-gold-n: var(--gold); --chip-gold-n-text: var(--on-gold);
     --bad: #B91C1C;
     --bad-dim: #FCE7EA;
@@ -346,7 +346,7 @@
       --good-dim: #DFF3E6;
       --push: var(--gold);   /* fills only: light units text is a gold chip */
       --push-dim: #FBF3D6;
-      --rib-bg: #E3F5FD;
+      --rib-bg: #E3F5FD; --rib-text: #0369A1;
     --chip-gold-bg: #FBF3D6; --chip-gold-line: #E6C25A; --chip-gold-text: var(--text); --chip-gold-n: var(--gold); --chip-gold-n-text: var(--on-gold);
       --bad: #B91C1C;
       --bad-dim: #FCE7EA;
@@ -4428,7 +4428,15 @@
   .rb-arch { list-style: none; margin: 12px 0 0; padding: 0; }
   .rb-arch li a { display: flex; flex-direction: column; gap: 2px; padding: 12px 0; border-top: 1px solid var(--border-soft); text-decoration: none; color: var(--text); font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); }
   .rb-ad { font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--text-muted); }
-  .rb-yb { display: inline-flex; align-items: center; gap: 8px; margin: 8px 14px 12px; padding: 4px 12px 4px 4px; border-radius: 999px; border: 1px solid var(--rib); background: var(--rib-bg); color: var(--text); text-decoration: none; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-team); }
+  .rb-cta { display: flex; align-items: center; gap: 12px; margin: 10px 14px 14px; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--rib); background: var(--rib-bg); text-decoration: none; }
+  .fr-res .rb-cta { margin: 12px 0 0; }
+  .rb-cta:hover { text-decoration: none; filter: brightness(1.08); }
+  .rb-ico-m { width: 32px; height: 32px; border-radius: 9px; }
+  .rb-ico-m svg { width: 20px; height: 20px; }
+  .rb-cta-t { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  .rb-cta-k { font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--rib-text); }
+  .rb-cta-h { font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); color: var(--text); }
+  .rb-cta-a { margin-left: auto; font-family: var(--ff-body); font-size: var(--fs-section); font-weight: var(--fw-team); color: var(--rib-text); }
   @media (max-width: 640px) { .rb-boxes { grid-template-columns: minmax(0, 1fr); } .rb-row { flex-wrap: wrap; } .rb-pill { margin-left: 34px; } }
   /* Hot right now (Chris, Dec 15; scripts/hot_hand.py): the hottest angle lately, one a sport */
   .hh-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; margin: 12px 0 18px; }
