@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-16T02:12Z",
+ "fetched": "2026-12-16T02:34Z",
  "days": {
   "2026-12-15": [
    {
@@ -37,6 +37,23 @@
     }
    },
    {
+    "away": "TB",
+    "home": "PIT",
+    "start": "2026-12-16T00:00:00.000Z",
+    "ag": {
+     "name": "Andrei Vasilevskiy",
+     "status": "confirmed",
+     "news": "Vasilevskiy led the Lightning onto the ice for warmups.",
+     "src": "Gabby Shirley"
+    },
+    "hg": {
+     "name": "Arturs Silovs",
+     "status": "confirmed",
+     "news": "Silovs will start vs. Tampa Bay on Tuesday.",
+     "src": "Josh Getzoff"
+    }
+   },
+   {
     "away": "NYR",
     "home": "NJ",
     "start": "2026-12-16T00:00:00.000Z",
@@ -68,23 +85,6 @@
      "status": "confirmed",
      "news": "Greaves will start vs. Carolina on Tuesday.",
      "src": "Aaron Portzline"
-    }
-   },
-   {
-    "away": "TB",
-    "home": "PIT",
-    "start": "2026-12-16T00:00:00.000Z",
-    "ag": {
-     "name": "Andrei Vasilevskiy",
-     "status": "confirmed",
-     "news": "Vasilevskiy led the Lightning onto the ice for warmups.",
-     "src": "Gabby Shirley"
-    },
-    "hg": {
-     "name": "Arturs Silovs",
-     "status": "confirmed",
-     "news": "Silovs will start vs. Tampa Bay on Tuesday.",
-     "src": "Josh Getzoff"
     }
    },
    {

@@ -4223,6 +4223,9 @@
   .bb-feat-body { display: flex; flex-direction: column; gap: 10px; justify-content: center; padding: 20px 22px 20px 0; }
   .bb-feat-title { font-family: var(--ff-display); font-size: var(--fs-title); font-weight: var(--fw-title); line-height: 1.05; color: var(--text); }
   .bb-btn { align-self: flex-start; padding: 8px 14px; border-radius: 8px; text-decoration: none; }
+  .bb-empty-line { margin: 8px 0 4px; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); color: var(--text-muted); }   /* no Best Bets today: one line (Chris, Dec 15) */
+  .bb-past-more.bb-more-ph { display: none; }
+  @media (max-width: 640px) { .bb-grid .bb-card.bb-ph { display: none; } .bb-past-more.bb-more-ph { display: inline-flex; } }
   .bb-empty { padding: var(--card-pad); display: flex; flex-direction: column; gap: 8px; }
   .bb-empty-h { margin: 0; font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); color: var(--text); }
   .bb-empty .bb-note { margin: 0; }
@@ -5998,6 +6001,8 @@
   .ix-head.lv-head > * { grid-column: 1; }
   .ix-head.lv-head > .lv-sw { grid-column: 2; grid-row: 1; align-self: center; }
   .pk-filters > .lv-sw { display: flex; width: max-content; margin-left: auto; }
+  .pk-filters .pk-moderow { display: flex; align-items: center; width: 100%; }
+  .pk-moderow > .lv-sw { margin-left: auto; }
   .lv-bar { display: flex; justify-content: flex-end; margin-top: 8px; }
   .lv-sp { display: none; }
   .tr-rows[data-lv-n]::after { display: none; }
@@ -6073,7 +6078,7 @@
     .lv-list [data-lv-kind="trends"] .tr-card > .tr-rows { flex: 1 1 100%; }
   }
   @media (max-width: 640px) {
-    .lv-head > .lv-sw .seg-btn span { display: none; }
+    .lv-head > .lv-sw .seg-btn span, .pk-moderow > .lv-sw .seg-btn span { display: none; }
     .lv-list [data-lv-kind] > * { padding: 10px 12px !important; }
     .lv-list [data-lv-kind="picks"] .pk-stats { flex: 1 1 100%; }
     .lv-list [data-lv-kind="picks"] > .pk-card:not(.acc-card) { flex-wrap: wrap; gap: 4px 10px; }

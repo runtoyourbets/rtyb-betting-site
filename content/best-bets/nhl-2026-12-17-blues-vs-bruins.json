@@ -1,0 +1,32 @@
+{
+ "id": "nhl-2026-12-17-blues-vs-bruins",
+ "sport": "nhl",
+ "game": "2026020551",
+ "date": "2026-12-17",
+ "away": "STL",
+ "home": "BOS",
+ "start": "2026-12-18T00:00:00Z",
+ "status": "draft",
+ "headline": "Blues vs Bruins Best Bets, Picks & Predictions: 1st Period (Dec 17)",
+ "dek": "St. Louis Blues at Boston Bruins in the 1st period: Boston's 1P has gone Over 15-5 at home, while St. Louis won just 3 of 10 road 1st periods.",
+ "summary": [
+  "The Blues visit the Bruins on Thursday night, and St. Louis has been a slow starter away from home.",
+  "Key number: Boston's 1st period has gone Over 24-9 (73%) this season and 15-5 (75%) at home.",
+  "Script: Boston's 1st periods tend to have goals, and the Blues have been 3-7 in road 1st periods."
+ ],
+ "take": "This one is all about the 1st period. The St. Louis Blues come to Boston on Thursday at 7:00 PM ET, and the first 20 minutes tell two very different stories. The Boston Bruins play in open, high-event 1st periods. The Blues have struggled to get going on the road.\n\nStart with St. Louis away from home. The Blues are 12-12 in 1st periods overall, a coin flip. On the road that drops to 3-7. That is a 30% rate. At home they are 9-5. So the version of the Blues that shows up in Boston has been the slow-starting one.\n\nBoston is the other half of the script. The Bruins are 13-11 in 1st periods this season and 7-8 at home. That is nothing special. But Boston's 1st periods rarely stay quiet. The puck tends to go in early when the Bruins are on the ice, home or away.\n\nThere is one tension to watch. St. Louis 1st periods have been one-sided. Both teams scored in just 13 of 35 Blues games. If goals come early here, the numbers say one team usually does most of the scoring.",
+ "angle": "### How the 1st period plays\n\nThe loudest number on the board is Boston's 1st period total. The Bruins have gone Over the 1P total 24-9 this season, a 73% rate. At home it is 15-5, or 75%. On the road it is 9-4. Boston has also gone Over 1.5 in the 1st period 23-9. That is a steady pattern in every split.\n\nThe Blues lean the same way, just less sharply. St. Louis has gone Over the 1P total 19-16 (54%) this season. On the road that slips to 7-8. Put the two together and the Bruins' side carries most of the weight.\n\n### Who scores first\n\nThe winner of the 1st period leans away from St. Louis on the road. The Blues have lost 70% of road 1st periods (3-7). Boston has been close to even at home at 7-8, so this is more about the Blues' road starts than Boston's home edge.\n\nBoth teams scoring is where the two teams split. Boston's 1st periods have had both teams score 18-15 (55%), and 10-10 at home. St. Louis games have gone BTTS No 21-13. The Blues' road BTTS rate is 6-9 (40%). Early goals look likely here. The question is whether both benches get on the board.",
+ "bets": [],
+ "bf_off": [],
+ "image": null,
+ "go_live": null,
+ "show": "kickoff",
+ "pin": false,
+ "team_pages": true,
+ "published": null,
+ "updated": "2026-12-16T02:50:17Z",
+ "drafted": {
+  "model": "claude-opus-5-5",
+  "at": "2026-12-16T02:50:17Z"
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "id": "nhl-2026-12-17-flames-vs-lightning",
+ "sport": "nhl",
+ "game": "2026020552",
+ "date": "2026-12-17",
+ "away": "CGY",
+ "home": "TB",
+ "start": "2026-12-18T00:00:00Z",
+ "status": "draft",
+ "headline": "Flames vs Lightning Best Bets, Picks & Predictions: 1st Period (Dec 17)",
+ "dek": "Calgary Flames at Tampa Bay Lightning in the 1st period: Tampa Bay went Over the 1P total 22-11, while Calgary's road 1P BTTS rate sits at just 16%.",
+ "summary": [
+  "Calgary Flames visit the Tampa Bay Lightning on Thursday, a road team that has struggled early away from home.",
+  "Key number: Tampa Bay has gone Over the 1st period total in 67% of its games (22-11).",
+  "Expect 1st period goals, but usually from one side, not both."
+ ],
+ "take": "The Calgary Flames walk into Tampa on Thursday with a 1st period problem on the road. They have won the 1st period just 7 times in 17 road games. That is 41%. At home they flip it to 6-4, so the travel shows up early.\n\nThe Tampa Bay Lightning are the opposite story at home. They have won the 1st period 6-4 in their own building, a 60% rate. On the road they fall to 4-7. Home ice matters for this team in the opening 20 minutes.\n\nThe script that fits both teams is an early period with goals, but lopsided ones. Tampa Bay's 1st periods tend to go Over. Yet both teams rarely score in the same 1st period for either club. Calgary has seen both teams score in the 1st just 3 times in 19 road games. Picture one team getting on the board and the other chasing.\n\nThere is no posted line in our packet yet. So the story here comes from how these teams start, not from where the money has gone.",
+ "angle": "### How the 1st period plays\n\nTampa Bay is the 1st period scoring engine in this matchup. The Lightning have gone Over the 1P total 22-11 this season, a 67% rate. At home it is 10-7, or 59%. The broader trend backs it: Tampa Bay has gone Over 1.5 in the 1st period 21-11.\n\nCalgary leans the other way on the road. The Flames have gone Over the 1P total just 8-11 away from home, a 42% rate. At home they hit 11-5. That split is the tension in this 1st period total, and Tampa Bay's home building is where it gets settled.\n\n### Both teams to score\n\nThis is the cleanest number on the board. Calgary has seen both teams score in the 1st period in only 11 of 35 games, 31%. On the road that drops to 3-16, just 16%. Tampa Bay sits at 11-22 overall and 5-12 at home, 29%. The trends say the same thing: Calgary has gone BTTS No 23-11 and Tampa Bay 21-11.\n\nPut it together and the 1st period profile is clear. Goals tend to show up when Tampa Bay plays. Both teams scoring in the same opening 20 minutes rarely does. Tampa Bay's 6-4 home 1P record against Calgary's 7-10 road mark points to the Lightning as the side more likely to strike first.",
+ "bets": [],
+ "bf_off": [],
+ "image": null,
+ "go_live": null,
+ "show": "kickoff",
+ "pin": false,
+ "team_pages": true,
+ "published": null,
+ "updated": "2026-12-16T02:50:02Z",
+ "drafted": {
+  "model": "claude-opus-5-5",
+  "at": "2026-12-16T02:50:02Z"
+ }
+}

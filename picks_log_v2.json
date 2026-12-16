@@ -11176,12 +11176,13 @@
    "sel": "lo",
    "sport": "ncaab",
    "start": "2026-12-16T00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.9091
   },
   "ncaab|401913418|game|ml|away": {
    "against": 1,
@@ -15832,12 +15833,13 @@
    "sel": "lo",
    "sport": "ncaab",
    "start": "2026-12-16T00:30Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.9524
   },
   "ncaab|401921143|1h|ml|away": {
    "against": 0,
@@ -33927,7 +33929,7 @@
    "sel": "lo",
    "sport": "nhl",
    "start": "2026-12-16T00:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Rider",
@@ -33936,7 +33938,8 @@
     "Tired",
     "Road Weary"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.5263
   },
   "nhl|2026020539|game|ml|home": {
    "against": 0,
@@ -33984,14 +33987,15 @@
    "sel": "home",
    "sport": "nhl",
    "start": "2026-12-16T00:00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Rider",
     "Hot",
     "Home Cooking"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "nhl|2026020539|game|total|hi": {
    "against": 0,
@@ -34038,7 +34042,7 @@
    "sel": "hi",
    "sport": "nhl",
    "start": "2026-12-16T00:00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Over",
     "Plus",
@@ -34046,7 +34050,8 @@
     "Hot",
     "Fresh"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nhl|2026020540|1p|btts|lo": {
    "against": 0,
@@ -34745,6 +34750,104 @@
    "tags": [
     "Chalk",
     "Rider",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "nhl|2026020546|1p|btts|lo": {
+   "against": 0,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "WSH",
+   "close": {
+    "line": null,
+    "price": -240
+   },
+   "clv": 0.0507,
+   "date": "2026-12-15",
+   "evidence": [
+    "E1",
+    "E3",
+    "E7"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "2026020546",
+   "home": "DAL",
+   "id": "nhl|2026020546|1p|btts|lo",
+   "line": null,
+   "lines": [
+    "DAL 1P btts, season badge 74% (23-8) +1.85u",
+    "DAL 1P btts, Last 10 70% (7-3) +0.08u",
+    "Due: league 1P btts lo 42% lately vs 61% season"
+   ],
+   "mkt": "btts",
+   "net": 4,
+   "other": null,
+   "pick": "1P BTTS No",
+   "posted": "2026-12-15T07:15Z",
+   "price": -190,
+   "says": [
+    "DAL has seen a team held scoreless in the 1st period in 23 of 31 this season (74%).",
+    "DAL has seen a team held scoreless in the 1st period in 7 of its last 10 (70%).",
+    "Due: league-wide, 1st period BTTS No have hit 42% over the last 7 days, against 61% on the season."
+   ],
+   "seg": "1p",
+   "sel": "lo",
+   "sport": "nhl",
+   "start": "2026-12-16T02:30:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Hot",
+    "Due"
+   ],
+   "tier": "B"
+  },
+  "nhl|2026020546|1p|ml3|tie": {
+   "against": 0,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "WSH",
+   "close": {
+    "line": null,
+    "price": 165
+   },
+   "clv": 0.0,
+   "date": "2026-12-15",
+   "evidence": [
+    "E1",
+    "E3",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "2026020546",
+   "home": "DAL",
+   "id": "nhl|2026020546|1p|ml3|tie",
+   "line": null,
+   "lines": [
+    "WSH 1P ml3, season badge 43% (13-17) +7.20u",
+    "WSH 1P ml3, Last 10 70% (7-3) +10.20u",
+    "WSH 1P ml3, Last 10 70% (7-3) +10.20u"
+   ],
+   "mkt": "ml3",
+   "net": 4,
+   "other": null,
+   "pick": "1P Tie (3-Way)",
+   "posted": "2026-12-15T05:06Z",
+   "price": 165,
+   "says": [
+    "WSH has been tied after the 1st period in 13 of 30 this season (43%).",
+    "WSH has been tied after the 1st period in 7 of its last 10 (70%)."
+   ],
+   "seg": "1p",
+   "sel": "tie",
+   "sport": "nhl",
+   "start": "2026-12-16T02:30:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
     "Hot"
    ],
    "tier": "B"
