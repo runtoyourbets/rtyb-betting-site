@@ -301,7 +301,7 @@ def section(log, keys, leans, root, picks_href, weekly=False, now_utc=None):
            f'<p class="bt-story">{esc(STORY)}</p><div class="bt-intros">{intros}</div><p class="bt-story">{esc(CLOSE)}</p></details>')
     _done(picks)
     return (f'<section class="bt" id="bettor-types"><h2 class="bt-h">What Kind of Bettor Are You?</h2>'
-            f'<p class="bt-sub">Every bettor has a persona, and most of us have a few. Here\'s how each one has done.</p>'
+            f'<p class="bt-sub">Every RTYB Pick comes from data, trends and streaks. Here\'s how each persona has done.</p>'
             f'<div class="seg-toggle bt-pills" role="group" aria-label="Window">{pills}</div>{scale}{panels}{how}</section>{JS}')
 
 

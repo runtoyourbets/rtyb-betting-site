@@ -55,7 +55,10 @@
     if (g.closest('.ht-blur')) return;   // the locked rest under a grid: styled, no switch of its own
     var h = home(g);
     if (!h.scope || h.scope.querySelector('.lv-sw')) return;
-    if (h.head) { h.head.classList.add('lv-head'); h.head.insertAdjacentHTML('beforeend', sw()); }
+    // Picks: on the All | Segment row, at its right (Chris, Dec 15: it sat alone on its own row)
+    var pkRow = h.head && h.head.querySelector('[data-pkf="mode"]');
+    if (pkRow) { h.head.classList.add('lv-head'); pkRow.classList.add('pk-moderow'); pkRow.insertAdjacentHTML('beforeend', sw()); }
+    else if (h.head) { h.head.classList.add('lv-head'); h.head.insertAdjacentHTML('beforeend', sw()); }
     else g.insertAdjacentHTML('beforebegin', '<div class="lv-bar">' + sw() + '</div>');
     apply(get());
   }
