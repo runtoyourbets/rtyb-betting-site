@@ -702,7 +702,12 @@ block is the top Hot right now card + "Today's picks are up" (no picks record, C
 night is final (refresh's drafts step, ANTHROPIC_API_KEY); nothing goes live until Chris approves it in admin's Run It
 Back tab (Worker /rib/list, /rib/save: redeploy the Worker); Redraft rewrites the words on the next refresh. Pages:
 /run-it-back/{night}/ (live only) and /run-it-back/ (archive); Home's Yesterday's Best card gets a "Run It Back →" pill
-once that night is live (front.rib_pill). Dec 14 was drafted in session for review (not approved); the first live one
+once that night is live (front.rib_pill). Dec 16 (Chris): the icon-logo is the logo's stopwatch running backwards on a sky-blue tile
+(run_it_back.ICON / icon(); --rib #38BDF8, --on-rib, --rib-bg: Run It Back's color only, never anywhere else). The page: the normal nav plus
+row 2 (run_it_back.row2: Run It Back · Latest · Past nights), then the icon + "Run It Back · Tuesday, Dec. 15" in yellow (the H1,
+--chip-gold-text), the lead, the headline (h2), the dek, "By RTYB Betting Staff", then the sport pills, abbreviated (NBA, NHL, NCAAB,
+NCAAF). The archive uses the same top. Home's pill carries the icon on sky blue. Next: going live on its own after the last final
+once checks pass (Chris, Dec 16), and Home's own card (option B on the canvas) if Chris picks it. Dec 14 was drafted in session for review (not approved); the first live one
 is Dec 15's (Chris). College Baseball has no clock (no late plays); MLB when its season starts. Dec 15, afternoon (Chris walked NHL, NBA and college hoops game by game; content/run_it_back_writing_guide.md is his
 voice and rules): each sport opens with the Results box (front.result_rows, frozen in facts.results, segment pills), then
 1-3 paragraphs in his voice, then quick lists (Pairings: Favorite / Dog + Over / Under by name; Boat races: won every

@@ -83,7 +83,7 @@ class Pages(unittest.TestCase):
         self.assertEqual([p[0] for p in out], ['run-it-back/2026-12-13/', 'run-it-back/'])
         body = out[0][3]('../../')
         self.assertIn("Missed yesterday&#x27;s action? Let&#x27;s run it back.", body)
-        self.assertIn('By the Run To Your Bets Betting Staff', body)
+        self.assertIn('By RTYB Betting Staff', body)
         self.assertNotIn('CD', body)
         self.assertNotIn('onight', body)
 

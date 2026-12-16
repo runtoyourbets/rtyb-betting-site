@@ -37,7 +37,7 @@ HUB = 'run-it-back/'
 DRAFT_AT = (6, 30)   # ET
 MODEL = 'claude-opus-5-5'
 LEAD = "Missed yesterday's action? Let's run it back."
-BYLINE = 'By the Run To Your Bets Betting Staff'
+BYLINE = 'By RTYB Betting Staff'   # Chris, Dec 16: no need to spell it out
 # what counts as big, per sport (points; NHL goals)
 BIG_COVER = {'nba': 15, 'wnba': 12, 'ncaab': 15, 'nfl': 14, 'ncaaf': 17, 'nhl': 3, 'mlb': 4, 'ncaabase': 5}
 BIG_TOTAL = {'nba': 18, 'wnba': 14, 'ncaab': 18, 'nfl': 13, 'ncaaf': 17, 'nhl': 3, 'mlb': 4, 'ncaabase': 6}
@@ -809,14 +809,48 @@ def hot_block(doc, root):
             f'<p class="rb-picks">Today&rsquo;s picks are up. <a href="{root}picks/">See all picks &rarr;</a></p></section>')
 
 
+# the icon-logo (Chris, Dec 16): the logo's stopwatch running backwards, on a sky-blue tile (--rib)
+ICON = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" '
+        'stroke-linejoin="round" aria-hidden="true"><path d="M5.2 8.8A8 8 0 1 1 4 13.5"/><path d="M4.6 4.8v4.4H9"/>'
+        '<path d="M10 2.5h4"/><path d="M12 9v4.2l-2.8 2"/></svg>')
+
+
+def icon(cls='rb-ico'):
+    return f'<span class="{cls}">{ICON}</span>'
+
+
+def short_day(night):
+    """Tuesday, Dec. 15 (May stays May)."""
+    n = Date.fromisoformat(night)
+    m = n.strftime('%b') + ('' if n.month == 5 else '.')
+    return f"{n.strftime('%A')}, {m} {n.day}"
+
+
+def row2(root, night=None):
+    """Row 2 of the nav (Chris, Dec 16: the normal nav, like the index pages): Run It Back, Latest, Past nights."""
+    docs = live_nights()
+    latest = docs[0]['night'] if docs else None
+    cur = ' aria-current="page"'
+    links = ''
+    if latest:
+        links += f'<a class="hr2-link" href="{root}{HUB}{latest}/"{cur if night == latest else ""}>Latest</a>'
+    links += f'<a class="hr2-link" href="{root}{HUB}"{cur if night is None else ""}>Past nights</a>'
+    return (f'<div class="hr2"><div class="hr2-inner"><a class="hr2-label rb-hr2" href="{root}{HUB}">{icon("rb-ico rb-ico-s")}Run It Back</a>'
+            f'<nav class="hr2-links" aria-label="Run It Back">{links}</nav></div></div>')
+
+
 def page_body(doc, root):
     keys = [s['key'] for s in sports.SPORTS if s['key'] in doc['facts']]
-    pills = ''.join(f'<a class="bb-pill" href="#{esc(sports.BY_KEY[k]["slug"])}">{esc(doc["facts"][k]["label"])}</a>'
+    # abbreviated so they never wrap or crowd on phones (Chris, Dec 16): NBA, NHL, NCAAB, NCAAF
+    pills = ''.join(f'<a class="bb-pill" href="#{esc(sports.BY_KEY[k]["slug"])}">{esc(sports.BY_KEY[k]["label"])}</a>'
                     for k in keys if ((doc.get('sports') or {}).get(k) or {}).get('on', True))
     secs = ''.join(sport_section(doc, k, root) for k in keys)
-    return (f'<article class="bb-hub rb-page"><p class="rb-kick">{esc(LEAD)}</p>'
-            f'<span class="rb-label">Run It Back &middot; {esc(night_word(doc["night"]))}</span>'
-            f'<h1 class="pv-h1 bb-hub-h1">{esc(doc["headline"])}</h1><p class="rb-dek">{esc(doc.get("dek") or "")}</p>'
+    # the header (Chris, Dec 16): icon-logo + "Run It Back · Tuesday, Dec. 15" in yellow, the lead, one headline,
+    # the dek, the byline, then the sport pills
+    return (f'<article class="bb-hub rb-page"><div class="rb-top">{icon()}'
+            f'<h1 class="rb-t">Run It Back &middot; {esc(short_day(doc["night"]))}</h1></div>'
+            f'<p class="rb-kick">{esc(LEAD)}</p>'
+            f'<h2 class="rb-hl">{esc(doc["headline"])}</h2><p class="rb-dek">{esc(doc.get("dek") or "")}</p>'
             f'<p class="rb-by">{esc(BYLINE)}</p><nav class="bb-pills rb-pills" aria-label="Sports">{pills}</nav>'
             f'{secs}{hot_block(doc, root)}<p class="tv-foot">21+ &middot; Bet responsibly.</p></article>')
 
@@ -824,8 +858,9 @@ def page_body(doc, root):
 def archive_body(docs, root):
     lis = ''.join(f'<li><a href="{root}{HUB}{d["night"]}/"><span class="rb-ad">{esc(night_word(d["night"]))}</span>'
                   f'<b>{esc(d["headline"])}</b></a></li>' for d in docs)
-    return (f'<div class="bb-hub rb-page"><h1 class="pv-h1 bb-hub-h1">Run It Back</h1>'
-            f'<p class="ix-sub bb-hub-sub">{esc(LEAD)} Every night&rsquo;s easy money, bad beats, dogs that barked and late swings, '
+    return (f'<div class="bb-hub rb-page"><div class="rb-top">{icon()}<h1 class="rb-t">Run It Back</h1></div>'
+            f'<p class="rb-kick">{esc(LEAD)}</p>'
+            f'<p class="ix-sub bb-hub-sub">Every night&rsquo;s easy money, bad beats, dogs that barked and late swings, '
             f'from the Run To Your Bets Betting Staff.</p><ul class="rb-arch">{lis}</ul></div>')
 
 
@@ -848,7 +883,7 @@ def pages():
 def home_pill(night, root):
     """The gold "Run It Back →" pill on Yesterday's Best (Home and the hubs) once the night is live."""
     d = latest_live(night)
-    return f'<a class="rb-yb" href="{root}{HUB}{night}/">Run It Back &rarr;</a>' if d else ''
+    return f'<a class="rb-yb" href="{root}{HUB}{night}/">{icon("rb-ico rb-ico-s")}Run It Back &rarr;</a>' if d else ''
 
 
 if __name__ == '__main__':
