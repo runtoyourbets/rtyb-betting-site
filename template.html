@@ -4439,11 +4439,16 @@ __THEME_HEAD__
   .rb-arch { list-style: none; margin: 12px 0 0; padding: 0; }
   .rb-arch li a { display: flex; flex-direction: column; gap: 2px; padding: 12px 0; border-top: 1px solid var(--border-soft); text-decoration: none; color: var(--text); font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); }
   .rb-ad { font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--text-muted); }
-  .rb-cta { display: flex; align-items: center; gap: 12px; margin: 10px 14px 14px; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--rib); background: var(--rib-bg); text-decoration: none; }
+  .rb-cta { display: flex; align-items: center; gap: 12px; margin: 10px 14px 14px; padding: 8px 14px 8px 8px; border-radius: 12px; border: 1px solid var(--rib); background: var(--rib-bg); text-decoration: none; }
   .fr-res .rb-cta { margin: 12px 0 0; }
   .rb-cta:hover { text-decoration: none; filter: brightness(1.08); }
-  .rb-ico-m { width: 32px; height: 32px; border-radius: 9px; }
-  .rb-ico-m svg { width: 20px; height: 20px; }
+  .rb-ico-m { width: 40px; height: 40px; border-radius: 11px; }   /* bigger, still inside the button (Chris, Dec 16) */
+  .rb-ico-m svg { width: 26px; height: 26px; }
+  /* Yesterday's Best: the card runs the hero's height and the CTA sits at its bottom (Chris, Dec 16: bottom aligned) */
+  .yb-card:has(> .rb-cta) { display: flex; flex-direction: column; height: 100%; box-sizing: border-box; }
+  .yb-card > .rb-cta { margin-top: auto; }
+  .hh .yb:has(.rb-cta) { align-self: stretch; }
+  .hh .yb:has(.rb-cta) .fr-sec, .hh .yb:has(.rb-cta) > .yb-card { height: 100%; }
   .rb-cta-t { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
   .rb-cta-k { font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--rib-text); }
   .rb-cta-h { font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); color: var(--text); }
