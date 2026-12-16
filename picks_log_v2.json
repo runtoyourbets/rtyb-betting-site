@@ -33880,13 +33880,14 @@
    "sel": "away",
    "sport": "nhl",
    "start": "2026-12-16T00:30:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Rider",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nhl|2026020539|1p|btts|lo": {
    "against": 1,
@@ -34500,7 +34501,7 @@
    "sel": "hi",
    "sport": "nhl",
    "start": "2026-12-16T01:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Rider",
@@ -34508,7 +34509,8 @@
     "Home Cooking",
     "Road Weary"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.6993
   },
   "nhl|2026020543|game|ml|home": {
    "against": 0,
@@ -34552,13 +34554,14 @@
    "sel": "home",
    "sport": "nhl",
    "start": "2026-12-16T01:00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Rider",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nhl|2026020544|1p|ml|home": {
    "against": 0,
