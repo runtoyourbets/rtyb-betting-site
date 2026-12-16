@@ -414,7 +414,7 @@
    },
    {
     "label": "NBA · Los Angeles Lakers at Minnesota Timberwolves · 9:30 PM ET",
-    "trends": 6,
+    "trends": 8,
     "value": "nba:401910129"
    },
    {
@@ -523,7 +523,7 @@
    },
    {
     "label": "Los Angeles Lakers at Minnesota Timberwolves · 9:30 PM ET",
-    "trends": 6,
+    "trends": 8,
     "value": "nba:401910129"
    }
   ],
@@ -1212,7 +1212,7 @@
    },
    {
     "label": "Dallas Cowboys at Los Angeles Rams · 4:25 PM ET",
-    "trends": 26,
+    "trends": 24,
     "value": "nfl:401873136"
    },
    {
