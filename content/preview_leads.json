@@ -1518,5 +1518,61 @@
    "start": "2026-12-16T01:00:00Z",
    "trend": "SEA has gone Over 1.5"
   }
+ },
+ "2026-12-16": {
+  "all": {
+   "away": "south-alabama-jaguars",
+   "chip": "USA COVERED 1Q SPREAD · 11 OF 12",
+   "home": "fresno-state-bulldogs",
+   "id": "401932016",
+   "sport": "ncaaf",
+   "start": "2026-12-17T00:30Z",
+   "trend": "USA has covered the 1st quarter spread"
+  },
+  "nba": {
+   "away": "wsh",
+   "chip": "BOS UNDER 1Q TOTAL · 21 OF 27",
+   "home": "bos",
+   "id": "401910117",
+   "sport": "nba",
+   "start": "2026-12-17T00:00Z",
+   "trend": "BOS has gone Under the 1st quarter total"
+  },
+  "ncaab": {
+   "away": "morehead-state-eagles",
+   "chip": "MORE COVERED 1H SPREAD · 8 OF 10",
+   "home": "tennessee-volunteers",
+   "id": "401906857",
+   "sport": "ncaab",
+   "start": "2026-12-17T01:00Z",
+   "trend": "MORE has covered the 1st half spread"
+  },
+  "ncaaf": {
+   "away": "toledo-rockets",
+   "chip": "GASO COVERED 1H SPREAD · 12 OF 13",
+   "home": "georgia-southern-eagles",
+   "id": "401874410",
+   "sport": "ncaaf",
+   "start": "2026-12-22T22:00Z",
+   "trend": "GASO has covered the 1st half spread"
+  },
+  "nfl": {
+   "away": "bal",
+   "chip": "BAL OVER 1Q TOTAL · 11 OF 13",
+   "home": "pit",
+   "id": "401873128",
+   "sport": "nfl",
+   "start": "2026-12-20T18:00Z",
+   "trend": "BAL has gone Over the 1st quarter total"
+  },
+  "nhl": {
+   "away": "NYR",
+   "chip": "PHI BTTS NO 1P · 27 OF 35",
+   "home": "PHI",
+   "id": "2026020547",
+   "sport": "nhl",
+   "start": "2026-12-17T00:30:00Z",
+   "trend": "PHI has gone BTTS No"
+  }
  }
 }

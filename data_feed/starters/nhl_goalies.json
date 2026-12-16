@@ -1,5 +1,5 @@
 {
- "date": "2026-12-15",
+ "date": "2026-12-16",
  "teams": {
   "ANA": [
    {
@@ -207,8 +207,8 @@
   ],
   "PHI": [
    {
-    "id": 8481707,
-    "name": "E. Portillo"
+    "id": 8482783,
+    "name": "A. Kolosov"
    },
    {
     "id": 8478435,
@@ -250,10 +250,6 @@
    }
   ],
   "TOR": [
-   {
-    "id": 8482515,
-    "name": "A. Akhtyamov"
-   },
    {
     "id": 8475683,
     "name": "S. Bobrovsky"
