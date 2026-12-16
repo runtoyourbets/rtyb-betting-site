@@ -164,12 +164,12 @@
    },
    {
     "label": "NBA · Golden State Warriors at Indiana Pacers · 7:00 PM ET",
-    "trends": 7,
+    "trends": 6,
     "value": "nba:401910120"
    },
    {
     "label": "NBA · LA Clippers at Charlotte Hornets · 7:00 PM ET",
-    "trends": 6,
+    "trends": 5,
     "value": "nba:401910118"
    },
    {
@@ -284,7 +284,7 @@
    },
    {
     "label": "NBA · Dallas Mavericks at Brooklyn Nets · 7:30 PM ET",
-    "trends": 5,
+    "trends": 6,
     "value": "nba:401910122"
    },
    {
@@ -314,7 +314,7 @@
    },
    {
     "label": "NBA · New York Knicks at New Orleans Pelicans · 8:00 PM ET",
-    "trends": 10,
+    "trends": 11,
     "value": "nba:401910126"
    },
    {
@@ -324,7 +324,7 @@
    },
    {
     "label": "NBA · Utah Jazz at Chicago Bulls · 8:00 PM ET",
-    "trends": 10,
+    "trends": 9,
     "value": "nba:401910124"
    },
    {
@@ -414,7 +414,7 @@
    },
    {
     "label": "NBA · Los Angeles Lakers at Minnesota Timberwolves · 9:30 PM ET",
-    "trends": 7,
+    "trends": 6,
     "value": "nba:401910129"
    },
    {
@@ -468,12 +468,12 @@
    },
    {
     "label": "Golden State Warriors at Indiana Pacers · 7:00 PM ET",
-    "trends": 7,
+    "trends": 6,
     "value": "nba:401910120"
    },
    {
     "label": "LA Clippers at Charlotte Hornets · 7:00 PM ET",
-    "trends": 6,
+    "trends": 5,
     "value": "nba:401910118"
    },
    {
@@ -488,7 +488,7 @@
    },
    {
     "label": "Dallas Mavericks at Brooklyn Nets · 7:30 PM ET",
-    "trends": 5,
+    "trends": 6,
     "value": "nba:401910122"
    },
    {
@@ -503,7 +503,7 @@
    },
    {
     "label": "New York Knicks at New Orleans Pelicans · 8:00 PM ET",
-    "trends": 10,
+    "trends": 11,
     "value": "nba:401910126"
    },
    {
@@ -513,7 +513,7 @@
    },
    {
     "label": "Utah Jazz at Chicago Bulls · 8:00 PM ET",
-    "trends": 10,
+    "trends": 9,
     "value": "nba:401910124"
    },
    {
@@ -523,7 +523,7 @@
    },
    {
     "label": "Los Angeles Lakers at Minnesota Timberwolves · 9:30 PM ET",
-    "trends": 7,
+    "trends": 6,
     "value": "nba:401910129"
    }
   ],

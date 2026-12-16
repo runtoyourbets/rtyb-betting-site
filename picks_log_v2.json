@@ -6170,12 +6170,13 @@
    "sel": "lo",
    "sport": "nba",
    "start": "2026-12-16T04:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Due"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.9524
   },
   "nba|401937079|1h|ats|away": {
    "against": 0,
