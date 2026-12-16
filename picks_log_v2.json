@@ -6006,13 +6006,14 @@
    "sel": "home",
    "sport": "nba",
    "start": "2026-12-16T01:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Plus",
     "Hot",
     "Due"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.8333
   },
   "nba|401910115|1q|total|lo": {
    "against": 0,
@@ -6059,13 +6060,14 @@
    "sel": "lo",
    "sport": "nba",
    "start": "2026-12-16T01:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Under",
     "Rider",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nba|401910115|game|ml|away": {
    "against": 0,
@@ -6113,10 +6115,65 @@
    "sel": "away",
    "sport": "nba",
    "start": "2026-12-16T01:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider"
+   ],
+   "tier": "A",
+   "units": 0.5155
+  },
+  "nba|401910116|game|total|lo": {
+   "against": 0,
+   "agree": 5,
+   "align": "Mixed",
+   "away": "den",
+   "close": {
+    "line": 234.5,
+    "price": -105
+   },
+   "clv": 0.0,
+   "clv_line": -3.0,
+   "date": "2026-12-15",
+   "evidence": [
+    "E5",
+    "E1",
+    "E1",
+    "E2",
+    "E7"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "401910116",
+   "home": "por",
+   "id": "nba|401910116|game|total|lo",
+   "line": 231.5,
+   "lines": [
+    "League: Under: divisional games 59% (48-33) +11.81u",
+    "DEN GAME total, leans U 14 of 23",
+    "POR GAME total, leans U 15 of 25"
+   ],
+   "mkt": "total",
+   "net": 6,
+   "other": null,
+   "pick": "Game Under 231.5",
+   "posted": "2026-12-15T07:15Z",
+   "price": -105,
+   "says": [
+    "League trend: divisional games have gone Under, 48-33 (59%) this season.",
+    "DEN has gone Under in 14 of 23 this season.",
+    "POR has gone Under in 15 of 25 this season.",
+    "Matchup: both teams lean Under (Lockdown).",
+    "Due: league-wide, full-game Unders have hit 41% over the last 7 days, against 52% on the season."
+   ],
+   "seg": "game",
+   "sel": "lo",
+   "sport": "nba",
+   "start": "2026-12-16T04:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Due"
    ],
    "tier": "A"
   },
@@ -34433,14 +34490,15 @@
    "sel": "away",
    "sport": "nhl",
    "start": "2026-12-16T01:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Plus",
     "Rider",
     "Hot",
     "Due"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.4444
   },
   "nhl|2026020543|1p|total|hi": {
    "against": 1,
@@ -34607,13 +34665,14 @@
    "sel": "home",
    "sport": "nhl",
    "start": "2026-12-16T01:00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Hot",
     "Home Cooking"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nhl|2026020545|1p|btts|lo": {
    "against": 0,
