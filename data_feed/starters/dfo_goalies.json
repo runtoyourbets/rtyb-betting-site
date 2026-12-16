@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-16T18:23Z",
+ "fetched": "2026-12-16T18:43Z",
  "days": {
   "2026-12-16": [
    {
@@ -8,9 +8,9 @@
     "start": "2026-12-17T00:30:00.000Z",
     "ag": {
      "name": "Dylan Garand",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "likely",
+     "news": "Garand is expected to start in Philadelphia on Wednesday.",
+     "src": "Jim Cerny"
     },
     "hg": {
      "name": "Joseph Woll",
@@ -31,9 +31,9 @@
     },
     "hg": {
      "name": "Ville Husso",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Husso will start vs. Vancouver on Thursday.",
+     "src": "Derek Lee"
     }
    },
    {
@@ -42,15 +42,15 @@
     "start": "2026-12-17T02:00:00.000Z",
     "ag": {
      "name": "Semyon Varlamov",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "likely",
+     "news": "Varlamov is expected to start in Colorado on Wednesday.",
+     "src": "Stefen Rosner"
     },
     "hg": {
      "name": "Ilya Nabokov",
-     "status": "likely",
-     "news": "Nabokov is expected to start vs. the Islanders on Wednesday.",
-     "src": "Jesse Montano"
+     "status": "confirmed",
+     "news": "Nabokov will start vs. the Islanders on Wednesday.",
+     "src": "Conor McGahey"
     }
    },
    {
