@@ -387,6 +387,9 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   (Chris, Dec 15 evening: "mix it up... between features"): each page view the JS moves it to a random gap, the end of one of
   Home / an arena's sections after the Slate (The Big Numbers, Best Bets, Top Moves, Pairings, Trends, Picks, Leaders,
   Conferences) or after an index page's sport group (any but the last). Never on Picks pages.
+- Persona info circles (Chris, Dec 15, evening): each persona's heading on a sport's Picks page (Stacked and the seven) has the
+  site's info circle (front.info_tip) with Chris's short text (bettor_types.TIPS); no line under the heading and no Show all
+  (All is the first pill). The Picks index keeps its Show all bar (it has no pills).
 - Picks All view (Chris, Dec 15): no line under All; a Stacked play carries the Stacked icon top left (pk-sti); phones: the
   persona pills are icons on one row (All keeps its word; names on hover / aria-label).
 - One big Premium panel a page (Chris, Dec 15: "regardless of trends, streaks"): access_client onePaywall shows the first

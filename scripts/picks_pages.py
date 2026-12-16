@@ -457,8 +457,10 @@ def sport_body(sport, leans, root='../../', now_utc=None):
         cards = ''.join(card(sport, p, root, lead=persona_lead(k, p), view=k if k in ('all', 'stacked') else 'persona') for p in xs)
         d = (theme_def('Stacked', sport.key) if k == 'stacked' else 'Every play today, Stacked first.' if k == 'all'
              else f"{bettor_types.BY[k][2]} {bettor_types.BY[k][3]}.")
-        title = '' if k == 'all' else f'<h2 class="pk-th">{ic}{esc(n)}{"" if k == "stacked" else " plays"}</h2>'
-        dline = '' if k == 'all' else f'<p class="tp-sub pk-def">{esc(d)} <a class=pk-showall href=# data-pk-all>Show all</a></p>'   # All: no line (Chris, Dec 15)
+        # an info circle beside the heading instead of a line under it, no Show all: All is up top (Chris, Dec 15, evening)
+        tip = front.info_tip(n, esc(bettor_types.TIPS.get(k, d))) if k != 'all' else ''
+        title = '' if k == 'all' else f'<h2 class="pk-th">{ic}{esc(n)}{"" if k == "stacked" else " plays"}{tip}</h2>'
+        dline = ''
         secs += (f'<section class="pk-theme{" pk-theme-stk" if k == "stacked" else ""}" data-theme="{k}">{title}'
                  f'{dline}<div class="tr-cards pk-cards">{cards}</div>'
                  f'<button type="button" class="tr-more" data-pk-more hidden>More</button></section>')

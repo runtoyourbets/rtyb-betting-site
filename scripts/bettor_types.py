@@ -341,3 +341,16 @@ JS = ('<script>(function(){document.querySelectorAll(".bt").forEach(function(s){
       'var g=s.querySelector(".bt-pills");if(!g)return;g.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;'
       'g.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});'
       's.querySelectorAll(".bt-panel").forEach(function(p){p.hidden=p.dataset.btW!==b.dataset.v})})})})();</script>')
+
+
+# the info circle next to each persona's heading on the Picks pages (Chris, Dec 15, evening: his words, plain hyphens)
+TIPS = {
+    'stacked': 'Fits three or more personas with the line moving in your favor. The strongest plays on the board.',
+    'momentum': "Ride what's working. Catch hot streaks and recent runs before they cool off. Includes Rider and Hot badges.",
+    'contrarian': 'Fade the crowd and buy low. Target cold markets due to snap back to their season averages. Includes Due picks.',
+    'situational': 'Bet the spot, not the logo. Targets rest edges, travel fatigue, and schedule trends. Includes Spot, Home Cooking, and Road Weary.',
+    'matchup': 'Focuses on styles colliding: explosive offenses, defensive grinds, or clear talent gaps. Includes Fireworks, Lockdown, Mismatch, and Stalemate.',
+    'analytical': 'Numbers first, feelings later. Relies on scoring projections, efficiency, and pitching or goalie splits. Includes Projection and Starter picks.',
+    'market': 'Follow the smart money. Rides picks where sharp action is actively moving the line in your favor (Line Check: Agree).',
+    'season': 'Trust the full body of work over short-term noise. Backs teams with proven, season-long cover rates.',
+}
