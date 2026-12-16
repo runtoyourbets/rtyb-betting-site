@@ -729,6 +729,17 @@ Full-game odds (Chris, Dec 13): Unabated's period 1 (fetch_odds_unabated.GAME_PE
 (history gclose / gopen), apart from `books` / `segments` so grading and the backfill check don't change; sport_build
 puts them first on the Game pill, The Odds API's live books beside them (its live pull never asks the big five). Dec 12, later (Chris): each step has a headline and a how-to (Which sports do you bet? / Star your teams / Pick and order your books) and a "Your order" list with arrows and x (sports and books); the avatar menu has "Sports, teams & books" and, until setup is done, a "Complete your profile" box (+ a dot on the avatar); a "make it yours" box (prefs.hint_html, guests: Join free) on the RTYB 101 page under Start here and on the Odds index, where a member's books redo every cell (front.ob_tag data-ob; the page's line first, else the nearest, then the best price; none of their books: gray). Next: the email drip (thanks, finish setup, RTYB 101, your teams this week, Premium) reads `rtyb_prefs`.
 
+## The Running Tab for members
+
+Chris, Dec 15 (scripts/news_client.js in assets/access.js, Worker /news/join, tests/test_news_join.py): site accounts and the
+Beehiiv newsletter were separate lists (14 free accounts, none on Beehiiv). Nobody is added without a yes. Sign up free has
+a ticked "Send me the Running Tab" box (plans_pages #plNews) saved as Supabase user metadata `rtyb_news` 'want' | 'no';
+'want' -> the Worker adds the sign-in's own email to Beehiiv (publication pub_472a073a..., Worker secret BEEHIIV_API_KEY,
+welcome email on), then 'on'. No choice yet (earlier members, Google sign-ups): a one-time home page card "Get the Running
+Tab?" (Yes -> 'want', x -> 'no'; never while the setup card shows). Without the key the Worker answers 503 and 'want' waits.
+The key needs Beehiiv's Stripe identity check (Chris). The privacy policy says we only add you when you say yes. The
+newsletter starts at 100 free sign-ups (Chris's goal).
+
 ## Home screen app
 
 Add RTYB to your home screen (Chris, Dec 11): site.webmanifest (display standalone: full screen from the icon, no

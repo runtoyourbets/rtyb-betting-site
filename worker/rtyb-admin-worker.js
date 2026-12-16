@@ -85,6 +85,8 @@
  *   /account/summary   plan, price, renewal date, cancel-at-period-end and card, live from Stripe
  *   /account/portal     body: {flow: manage|cancel|switch, return_url} -- a Stripe portal link for that member
  *   /account/device     body: {device, fresh, label} -- the 2-device limit (see deviceCheckIn)
+ *   /news/join         body: {from: signup|card, page} -- adds the member's email to the Running Tab (Beehiiv,
+ *                        BEEHIIV_API_KEY); only for members who said yes (scripts/news_client.js)
  *
  * Stripe (Dec 3; no admin secret -- Stripe signs the request instead):
  *   POST /stripe/webhook  Stripe's events for the Premium Payment Links. Checks the Stripe-Signature
@@ -1217,6 +1219,32 @@ async function memberFromToken(env, request) {
   return u && UUID_RE.test(u.id || "") ? u : null;
 }
 
+// --- The Running Tab for members (Chris, Dec 15; scripts/news_client.js) ---
+// POST /news/join {from: signup|card, page} with the member's Supabase sign-in: adds the member's own
+// email (from their sign-in, never from the body) to the Beehiiv publication. Only members who said yes
+// call it (the sign-up box or the home page card). Needs the Worker secret BEEHIIV_API_KEY; without it
+// 503, and the site keeps the member's 'want' to try again on a later visit.
+const BEEHIIV_PUB = "pub_472a073a-28e9-4b25-9c4e-ff1a9bfe239d";
+async function newsJoin(request, env) {
+  const user = await memberFromToken(env, request);
+  if (!user || !user.email) return json({ ok: false, error: "Sign in again" }, 401);
+  if (!env.BEEHIIV_API_KEY) return json({ ok: false, error: "Not ready yet" }, 503);
+  let body = {};
+  try { body = await request.json(); } catch { body = {}; }
+  const from = body.from === "card" ? "card" : "signup";
+  const r = await fetch(`https://api.beehiiv.com/v2/publications/${BEEHIIV_PUB}/subscriptions`, {
+    method: "POST",
+    headers: { "Authorization": `Bearer ${env.BEEHIIV_API_KEY}`, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      email: user.email, reactivate_existing: false, send_welcome_email: true,
+      utm_source: "runtoyourbets", utm_medium: "account", utm_campaign: from,
+      referring_site: "https://runtoyourbets.com" + String(body.page || "/").slice(0, 200),
+    }),
+  });
+  if (!r.ok) { console.log(`news: beehiiv ${r.status} ${(await r.text()).slice(0, 200)}`); return json({ ok: false, error: "Unavailable" }, 502); }
+  return json({ ok: true });
+}
+
 // --- Premium lockdown (Chris, Dec 11): a matchup page's Premium cards, for Premium and Comp only ---
 // POST /premium/h2h {path: "nhl/matchups/rangers-vs-red-wings"} with the member's Supabase sign-in.
 // The cards live in the private repo runtoyourbets/rtyb-premium (h2h/{path}.json, written by the
@@ -1771,6 +1799,10 @@ export default {
           const r = await deviceCheckIn(env, user, body);
           return r.ok ? json(r) : json({ ok: false, error: r.detail }, r.status);
         } catch (e) { console.log(`devices: ${e.message}`); return json({ ok: false, error: "Unavailable" }, 502); }
+      }
+      if (path === "/news/join") {
+        try { return await newsJoin(request, env); }
+        catch (e) { console.log(`news: ${e.message}`); return json({ ok: false, error: "Unavailable" }, 502); }
       }
       if (path === "/premium/file") {
         try { return await premiumFile(request, env); }

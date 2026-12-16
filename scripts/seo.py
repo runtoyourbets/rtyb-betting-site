@@ -74,8 +74,9 @@ Premium or Complimentary) and when you signed up. Accounts are stored with Supab
 store your full card number. Stripe tells us your plan, its price, renewal date, the card&rsquo;s brand and last four
 digits (shown on your account page) and whether a payment went through.</li>
 <li><b>Emails.</b> Account emails (confirming your address, resetting your password, welcome emails) are sent
-through Resend. If you sign up for the Running Tab, our newsletter, your email address is stored with Beehiiv and
-used to send the issues you asked for. Every newsletter has an unsubscribe link. Beehiiv&rsquo;s signup form sets
+through Resend. If you sign up for the Running Tab, our newsletter (in the footer, when you create an account, or from
+your account), your email address is stored with Beehiiv and used to send the issues you asked for. We only add
+you when you say yes. Every newsletter has an unsubscribe link. Beehiiv&rsquo;s signup form sets
 cookies to record which page you signed up from and that you&rsquo;ve already signed up.</li>
 <li><b>Usage data.</b> We use Google Analytics to see how the site is used: pages viewed, how you got here, device
 and browser type, and approximate location (country or city, from your IP address). Google Analytics sets cookies to

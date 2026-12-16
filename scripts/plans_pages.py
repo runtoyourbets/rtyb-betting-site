@@ -120,6 +120,7 @@ def register_body():
       <input class="pl-in" id="plEmail" name="email" type="email" required autocomplete="email" placeholder="you@example.com">
       <label class="pl-l" for="plPass">Password</label>
       <input class="pl-in" id="plPass" name="password" type="password" required minlength="8" autocomplete="new-password" placeholder="8+ characters">
+      <label class="pl-news"><input type="checkbox" id="plNews" checked> <span>Send me the Running Tab, the free Run To Your Bets newsletter. Unsubscribe anytime.</span></label>
       <button class="pl-btn pl-btn-free pl-btn-block" type="submit">Sign up free</button>
       <p class="pl-small" id="plMsg" role="status" aria-live="polite" hidden></p>
       <div class="pl-exists" id="plExists" role="alert" hidden>
@@ -649,7 +650,8 @@ def plans_js():
       var ex0 = document.getElementById('plExists'); if (ex0) ex0.hidden = true;
       btn.disabled = true; say(kind === 'register' ? 'Creating your account...' : 'Signing you in...');
       var call = kind === 'register'
-        ? sb.auth.signUp({ email: email, password: pass, options: { emailRedirectTo: location.origin + ROOT + 'login/' } })
+        ? sb.auth.signUp({ email: email, password: pass, options: { emailRedirectTo: location.origin + ROOT + 'login/',
+            data: { rtyb_news: (document.getElementById('plNews') || {}).checked ? 'want' : 'no' } } })   // the Running Tab (scripts/news_client.js)
         : sb.auth.signInWithPassword({ email: email, password: pass });
       call.then(function(r) {
         btn.disabled = false;
