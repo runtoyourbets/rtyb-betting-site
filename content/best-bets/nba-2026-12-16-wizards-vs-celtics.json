@@ -1,0 +1,37 @@
+{
+  "id": "nba-2026-12-16-wizards-vs-celtics",
+  "sport": "nba",
+  "game": "401910117",
+  "date": "2026-12-16",
+  "away": "wsh",
+  "home": "bos",
+  "start": "2026-12-17T00:00Z",
+  "status": "draft",
+  "bf_off": [],
+  "image": null,
+  "go_live": null,
+  "show": "kickoff",
+  "pin": false,
+  "team_pages": true,
+  "published": null,
+  "updated": "2026-12-16T20:13:02Z",
+  "headline": "Wizards vs Celtics Best Bets, Picks & Predictions: 1st Quarter & 1st Half (Dec 16)",
+  "dek": "Wizards vs Celtics rematch: Boston's 1st Quarter has gone Under 21 of 27 times this season, and 9 of 11 at home, with the total at 56.5.",
+  "summary": [
+    "Wizards at Celtics, Wednesday at 7:00 PM ET on ESPN.",
+    "Boston's 1st Quarter has gone Under the total 21 of 27 times, 9 of 11 at home.",
+    "Same two teams Monday: Boston won 134-103 and put up 40 in the 1st Quarter."
+  ],
+  "take": "Boston plays slow out of the gate. The Celtics' 1st Quarter has gone Under the total in 21 of 27 games, and 9 of 11 at home. That's the most reliable early number on tonight's board.\n\nYes, I know what happened Monday. Same two teams, same building, and Boston dropped 40 on Washington in the 1st Quarter on the way to a 134-103 win. That 62-point quarter is the outlier, not the rule. Before it, Boston had gone Under in five straight 1st Quarters. And the books moved this total up a point off that game, from 55.5 to 56.5. I'll take the extra point.\n\nWashington isn't pushing the pace either. Four of the Wizards' last five 1st Quarters went Under. Give me the 1st Quarter Under.",
+  "angle": "### Why the 1st Quarter Under\n\nBoston is 6-21 to the 1st Quarter Over this season (78% Under) and 2-9 at home. Washington is 12-14, with four of its last five 1st Quarters Under.\n\n### What pushes back\n\nMonday's meeting went 62 in the 1st Quarter, with Boston scoring 40. Line Check: the 1st Quarter total hasn't moved today, and both sides sit at -108.\n\n### The rest of the game\n\nBoston also covers the 1st Half: 19-8 against the 1st Half spread. Tonight that's Celtics -7.5.",
+  "bets": [
+    {
+      "seg": "1q",
+      "mk": "total",
+      "side": "under",
+      "line": 56.5,
+      "price": -108,
+      "u": 1
+    }
+  ]
+}
