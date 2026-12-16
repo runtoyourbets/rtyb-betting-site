@@ -1,22 +1,22 @@
 {
- "fetched": "2026-12-16T00:03Z",
+ "fetched": "2026-12-16T00:23Z",
  "days": {
   "2026-12-15": [
    {
-    "away": "CAR",
-    "home": "CBJ",
+    "away": "CGY",
+    "home": "BUF",
     "start": "2026-12-16T00:00:00.000Z",
     "ag": {
-     "name": "Pyotr Kochetkov",
+     "name": "Dustin Wolf",
      "status": "confirmed",
-     "news": "Kochetkov led the Hurricanes onto the ice for warmups.",
-     "src": "Mark Scheig"
+     "news": "Wolf will start in Buffalo on Tuesday.",
+     "src": "Derek Wills"
     },
     "hg": {
-     "name": "Jet Greaves",
+     "name": "Ukko-Pekka Luukkonen",
      "status": "confirmed",
-     "news": "Greaves will start vs. Carolina on Tuesday.",
-     "src": "Aaron Portzline"
+     "news": "Luukkonen led the Sabres onto the ice for warmups.",
+     "src": "Heather Engel"
     }
    },
    {
@@ -71,20 +71,20 @@
     }
    },
    {
-    "away": "CGY",
-    "home": "BUF",
+    "away": "CAR",
+    "home": "CBJ",
     "start": "2026-12-16T00:00:00.000Z",
     "ag": {
-     "name": "Dustin Wolf",
+     "name": "Pyotr Kochetkov",
      "status": "confirmed",
-     "news": "Wolf will start in Buffalo on Tuesday.",
-     "src": "Derek Wills"
+     "news": "Kochetkov led the Hurricanes onto the ice for warmups.",
+     "src": "Mark Scheig"
     },
     "hg": {
-     "name": "Ukko-Pekka Luukkonen",
+     "name": "Jet Greaves",
      "status": "confirmed",
-     "news": "Luukkonen led the Sabres onto the ice for warmups.",
-     "src": "Heather Engel"
+     "news": "Greaves will start vs. Carolina on Tuesday.",
+     "src": "Aaron Portzline"
     }
    },
    {

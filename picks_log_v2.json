@@ -11991,6 +11991,58 @@
    "tier": "B",
    "units": 0.9524
   },
+  "ncaab|401917943|1h|ats|home": {
+   "against": 0,
+   "agree": 4,
+   "align": "Aligned",
+   "away": "east-texas-aandm-lions",
+   "close": {
+    "line": -7.5,
+    "price": 100
+   },
+   "clv": 0.0,
+   "clv_line": 0.0,
+   "date": "2026-12-15",
+   "evidence": [
+    "E1",
+    "E4",
+    "E1",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "401917943",
+   "home": "central-arkansas-bears",
+   "id": "ncaab|401917943|1h|ats|home",
+   "line": -7.5,
+   "lines": [
+    "ETAM 1H ats, season badge 12% (1-7) +5.51u",
+    "ETAM 1H ats, 7 straight L",
+    "CARK 1H ats, leans W 5 of 8"
+   ],
+   "mkt": "ats",
+   "net": 6,
+   "other": null,
+   "pick": "CARK 1H Spread -7.5",
+   "posted": "2026-12-15T05:06Z",
+   "price": 100,
+   "says": [
+    "ETAM has covered the 1st-half spread in just 1 of 8 this season (12%).",
+    "ETAM has failed to cover 7 straight 1st-half spreads.",
+    "CARK has covered the 1st-half spread in 5 of 8 this season.",
+    "Matchup: CARK usually covers the 1st half and ETAM usually doesn't (Mismatch)."
+   ],
+   "seg": "1h",
+   "sel": "home",
+   "sport": "ncaab",
+   "start": "2026-12-16T00:30Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider"
+   ],
+   "tier": "A"
+  },
   "ncaab|401917970|game|ml|home": {
    "against": 0,
    "agree": 3,
@@ -15265,6 +15317,60 @@
    "tier": "A",
    "units": 0.9524
   },
+  "ncaab|401921137|game|total|lo": {
+   "against": 0,
+   "agree": 5,
+   "align": "Mixed",
+   "away": "incarnate-word-cardinals",
+   "close": {
+    "line": 135.5,
+    "price": -105
+   },
+   "clv": 0.0,
+   "clv_line": 3.0,
+   "date": "2026-12-15",
+   "evidence": [
+    "E1",
+    "E1",
+    "E3",
+    "E3",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 7,
+   "game": "401921137",
+   "home": "texas-tech-red-raiders",
+   "id": "ncaab|401921137|game|total|lo",
+   "line": 138.5,
+   "lines": [
+    "UIW GAME total, season badge 70% (7-3) +3.49u",
+    "TTU GAME total, season badge 90% (9-1) +7.35u",
+    "UIW GAME total, Last 10 70% (7-3) +3.49u"
+   ],
+   "mkt": "total",
+   "net": 7,
+   "other": null,
+   "pick": "Game Under 138.5",
+   "posted": "2026-12-15T05:06Z",
+   "price": -105,
+   "says": [
+    "UIW has gone Under in 7 of 10 this season (70%).",
+    "TTU has gone Under in 9 of 10 this season (90%).",
+    "Matchup: both teams lean Under (Lockdown).",
+    "UIW has gone Under in 7 of its last 10 (70%).",
+    "TTU has gone Under in 9 of its last 10 (90%)."
+   ],
+   "seg": "game",
+   "sel": "lo",
+   "sport": "ncaab",
+   "start": "2026-12-16T00:30Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Hot"
+   ],
+   "tier": "A"
+  },
   "ncaab|401921143|1h|ml|away": {
    "against": 0,
    "agree": 4,
@@ -17456,12 +17562,13 @@
    "sel": "away",
    "sport": "ncaab",
    "start": "2026-12-15T22:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.4
   },
   "ncaab|401924885|game|total|hi": {
    "against": 1,
@@ -17508,13 +17615,14 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-15T22:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Over",
     "Rider",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "ncaab|401924924|1h|ats|home": {
    "against": 0,
@@ -33038,6 +33146,56 @@
     "Plus",
     "Hot",
     "Due"
+   ],
+   "tier": "B"
+  },
+  "nhl|2026020538|game|ml|away": {
+   "against": 0,
+   "agree": 3,
+   "align": "Aligned",
+   "away": "LA",
+   "close": {
+    "line": null,
+    "price": -104
+   },
+   "clv": 0.0024,
+   "date": "2026-12-15",
+   "evidence": [
+    "E4",
+    "E1",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "2026020538",
+   "home": "DET",
+   "id": "nhl|2026020538|game|ml|away",
+   "line": null,
+   "lines": [
+    "DET GAME ml, 7 straight L",
+    "DET GAME ml, leans L 22 of 32",
+    "DET GAME ml, Last 10 20% (2-8) +4.69u"
+   ],
+   "mkt": "ml",
+   "net": 4,
+   "other": null,
+   "pick": "LA Game ML",
+   "posted": "2026-12-15T05:06Z",
+   "price": -103,
+   "says": [
+    "DET has lost 7 straight games.",
+    "DET has lost in 22 of 32 this season.",
+    "DET has won in just 2 of its last 10 (20%)."
+   ],
+   "seg": "game",
+   "sel": "away",
+   "sport": "nhl",
+   "start": "2026-12-16T00:30:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider",
+    "Hot"
    ],
    "tier": "B"
   },
