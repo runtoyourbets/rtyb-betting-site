@@ -4234,6 +4234,9 @@ __THEME_HEAD__
   .bb-feat-body { display: flex; flex-direction: column; gap: 10px; justify-content: center; padding: 20px 22px 20px 0; }
   .bb-feat-title { font-family: var(--ff-display); font-size: var(--fs-title); font-weight: var(--fw-title); line-height: 1.05; color: var(--text); }
   .bb-btn { align-self: flex-start; padding: 8px 14px; border-radius: 8px; text-decoration: none; }
+  .bb-empty-line { margin: 8px 0 4px; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); color: var(--text-muted); }   /* no Best Bets today: one line (Chris, Dec 15) */
+  .bb-past-more.bb-more-ph { display: none; }
+  @media (max-width: 640px) { .bb-grid .bb-card.bb-ph { display: none; } .bb-past-more.bb-more-ph { display: inline-flex; } }
   .bb-empty { padding: var(--card-pad); display: flex; flex-direction: column; gap: 8px; }
   .bb-empty-h { margin: 0; font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); color: var(--text); }
   .bb-empty .bb-note { margin: 0; }

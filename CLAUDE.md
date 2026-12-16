@@ -662,7 +662,8 @@ Preview is retired (site_settings PREVIEW_LIVE false): every /preview/ and /{spo
   Trends & Streaks as list rows (best_bets.ts_items: the best trend, the best streak, in turn; 6 rows; config access.json bb.trends:
   guest 1, free 2, the rest Premium stand-ins [data-pv], access_client pageType 'bestbets'); the rail: the game, the 3 latest Best
   Bets (any sport), The Running Tab (no record card). Best Bets pages: title, a short line, then Picks | Best Bets, sport pills, today's
-  cards, every past article ever published (6, then More), then the record (record_block: record, units, win rate, by market; no graded-line note, Chris Dec 15) above
+  cards (none: one plain line "No Best Bets available at this time. Check back on game day.", no card, no Picks / Trends pills; Chris Dec 15),
+  every past article ever published (6, then More; phones 3, then More by 3, Chris Dec 15), then the record (record_block: record, units, win rate, by market; no graded-line note, Chris Dec 15) above
   the Updated line and the About.
 - Dec 14, night (Chris's QA): "by CD" in italics (no gold underline); The Best Bet: a 44px logo, the bet at section size, a
   "Best odds →" pill to the sport's Odds page; Odds right now cells bordered; no "How we build Best Bets" line; Trends & Streaks

@@ -893,6 +893,7 @@ def seo_url():
         return 'https://runtoyourbets.com/'
 
 
+PAST_PHONE = 3   # phones open with 3 past Best Bets, then More by 3 (Chris, Dec 15)
 PAST_FIRST = 6   # past articles shown on a Best Bets page before More (all of them stay on the page)
 
 
@@ -934,17 +935,22 @@ def hub_html(arts, root, now_utc, key=None):
                  f'<div class="bb-grid bb-grid-3">{"".join(card_html(a, root, now_utc) for a in upcoming)}</div>')
     else:
         what = f'{lab} ' if lab else ''
-        today = (f'<section class="st-card bb-empty"><p class="bb-empty-h">No {esc(what)}Best Bets available at this time.</p>'
-                 f'<p class="bb-note">Check back on game day, or see today&rsquo;s picks and trends.</p><div class="gd-pills">'
-                 f'<a class="gd-pill" href="{root}{(sports.picks_path(key) if key else "/picks/").lstrip("/")}">{esc(what)}Picks</a>'
-                 f'<a class="gd-pill" href="{root}{(sports.section_path(key, "trends") if key else "/trends/").lstrip("/")}">{esc(what)}Trends</a>'
-                 + (f'<a class="gd-pill" href="{root}{HUB}">All Best Bets</a>' if key else '') + '</div></section>')
+        # no card, no Picks / Trends pills (Chris, Dec 15): one plain line
+        today = (f'<p class="bb-empty-line">No {esc(what)}Best Bets available at this time. Check back on game day.</p>'
+                 + (f'<div class="gd-pills"><a class="gd-pill" href="{root}{HUB}">All Best Bets</a></div>' if key else ''))
     pastb = ''
     if past:   # every Best Bet ever published stays (Chris, Dec 14): 6, then More
         cards = ''.join(card_html(a, root, now_utc, result=True).replace('<a class="bb-card', '<a hidden class="bb-card', 1) if i >= PAST_FIRST
+                        else card_html(a, root, now_utc, result=True).replace('<a class="bb-card', '<a class="bb-card bb-ph', 1) if i >= PAST_PHONE
                         else card_html(a, root, now_utc, result=True) for i, a in enumerate(past))
-        btn = (f'<button type="button" class="seg-btn bb-past-more" onclick="var h=this.previousElementSibling.querySelectorAll(\'.bb-card[hidden]\');'
-               f'for(var i=0;i<h.length&&i<{PAST_FIRST};i++)h[i].hidden=false;if(h.length<={PAST_FIRST})this.remove()">More</button>') if len(past) > PAST_FIRST else ''
+        # More shows the next batch: 6 on a computer, 3 on phones (Chris, Dec 15: phones open with 3)
+        js = ('var ph=matchMedia(\'(max-width: 640px)\').matches,g=this.previousElementSibling,n=ph?%d:%d;'
+              'if(!ph)g.querySelectorAll(\'.bb-ph\').forEach(function(c){c.classList.remove(\'bb-ph\');});'
+              'var h=g.querySelectorAll(\'.bb-card[hidden],.bb-card.bb-ph\');'
+              'for(var i=0;i<h.length&&i<n;i++){h[i].hidden=false;h[i].classList.remove(\'bb-ph\');}'
+              'if(h.length<=n)this.remove()' % (PAST_PHONE, PAST_FIRST))
+        cls = ' bb-more-ph' if len(past) <= PAST_FIRST else ''   # 4-6 past: only phones need More
+        btn = f'<button type="button" class="seg-btn bb-past-more{cls}" onclick="{js}">More</button>' if len(past) > PAST_PHONE else ''
         pastb = (f'<h2 class="bb-h2">{"Last " + esc(lab) + " Best Bets" if not upcoming and key else "Past Best Bets"}</h2>'
                  f'<div class="bb-grid">{cards}</div>{btn}')
     return f'<div class="bb-hub">{head}{today}{pastb}{record_block(arts, now_utc, key).replace("{root}", root)}</div>'
