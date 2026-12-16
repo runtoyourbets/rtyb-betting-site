@@ -4507,13 +4507,15 @@ __THEME_HEAD__
   [data-pkf="theme"] .seg-btn[data-stk] .pk-pic { color: var(--accent-purple-text); }
   .pk-sti { display: inline-grid; place-items: center; width: 22px; height: 22px; margin-right: 6px; border-radius: 6px; border: 1px solid var(--accent-purple-text); background: linear-gradient(135deg, var(--title-bg), var(--chip-gold-bg)); }
   .pk-sti .pk-pic { margin: 0; color: var(--accent-purple-text); }
-  @media (max-width: 640px) {   /* phones: the persona pills are icons on one row (Chris, Dec 15) */
+  /* the persona pills are icons, All keeps its word (Chris: phones Dec 15, desktop too Dec 16); names on hover / aria-label */
+  [data-pkf="theme"] .seg-btn:not([data-v="all"]) .pk-pn { display: none; }
+  [data-pkf="theme"] .seg-btn:not([data-v="all"]) { min-width: 40px; justify-content: center; }
+  [data-pkf="theme"] .seg-btn:not([data-v="all"]) .pk-pic { margin-right: 0; width: 16px; height: 16px; }
+  [data-pkf="theme"] .seg-btn:not([data-v="all"]) .pk-pic svg { width: 16px; height: 16px; }
+  @media (max-width: 640px) {   /* phones: one row that fills the width */
     .pk .seg-toggle[data-pkf="theme"] { display: flex; flex-wrap: nowrap; gap: 4px; }
-    .pk .seg-toggle[data-pkf="theme"] .seg-btn { flex: 1 1 0; justify-content: center; }
-    [data-pkf="theme"] .seg-btn:not([data-v="all"]) .pk-pn { display: none; }
-    .pk .seg-toggle[data-pkf="theme"] .seg-btn { padding-left: 0; padding-right: 0; min-width: 0; }
-    [data-pkf="theme"] .seg-btn .pk-pic { margin-right: 0; width: 16px; height: 16px; }
-    [data-pkf="theme"] .seg-btn .pk-pic svg { width: 16px; height: 16px; }
+    .pk .seg-toggle[data-pkf="theme"] .seg-btn { flex: 1 1 0; justify-content: center; padding-left: 0; padding-right: 0; min-width: 0; }
+    [data-pkf="theme"] .seg-btn .pk-pic { margin-right: 0; }
   }
   [data-pkf="theme"] .seg-btn.pk-off { opacity: 0.4; cursor: default; }
   .pk-per { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
@@ -5603,6 +5605,12 @@ __THEME_HEAD__
   .acc-strip-d { margin: 4px 0 0; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); color: var(--text-muted); }
   /* a free account's paywall: placeholder cards blurred behind one panel */
   .acc-paywall { grid-column: 1 / -1; position: relative; min-height: 300px; }
+  /* every list after the page's one big panel: one line instead (Chris, Dec 16) */
+  .acc-pw-more { display: none; }
+  .acc-paywall.acc-pw-mini { min-height: 0; }
+  .acc-paywall.acc-pw-mini > .acc-paywall-behind, .acc-paywall.acc-pw-mini > .acc-paywall-front { display: none; }
+  .acc-paywall.acc-pw-mini > .acc-pw-more { display: inline-flex; align-items: center; gap: 6px; padding: 4px 0; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-team); color: var(--premium-ink); text-decoration: none; }
+  .acc-paywall.acc-pw-mini > .acc-pw-more:hover { text-decoration: underline; }
   .acc-paywall-behind { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: 16px; filter: blur(2px); opacity: 0.5; pointer-events: none; user-select: none; }
   .acc-ph-card { display: flex; flex-direction: column; gap: 10px; min-height: 120px; }
   .acc-paywall-front { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 12px; background: linear-gradient(180deg, transparent 0%, var(--scrim) 30%); }

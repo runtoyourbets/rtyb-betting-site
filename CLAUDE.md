@@ -371,8 +371,8 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   the % scale, a tile per persona (Stacked first) with its win rate and "Today's plays" (rtybPersona(k): filters the list up top;
   the Picks index shows only those cards with a Show all bar), then Read more (the story, every intro). Percentages only (no
   records, units or counts): 58%+ green, 50-57% yellow (--push-text), 40-49% plain, under 40% red. Top Bettor of the Day (week
-  for football): a Picks Card beside Hot right now (the best win rate on the latest game day, 3+ decided, 50%+). Open: whether
-  Momentum and Contrarian may share a play (they can: Due is league-wide, Rider / Hot the team's).
+  for football): a Picks Card beside Hot right now (the best win rate on the latest game day, 3+ decided, 50%+). Momentum and
+  Contrarian may share a play (Chris, Dec 16: yes, as built; Due is league-wide, Rider / Hot the team's).
   Dec 15, evening (Chris): the Stacked look (edge + band) only under the Stacked pill; the Stacked pill looks like the
   others until picked; cards show persona icons (no text, title on hover) under All and Stacked only, nothing inside a
   persona; no old badge grid on open cards. Hot right now and Top Bettor cards are off the Picks pages (Picks index and
@@ -390,10 +390,11 @@ how to push safely and what's still open: HANDOFF.md (read it first).
 - Persona info circles (Chris, Dec 15, evening): each persona's heading on a sport's Picks page (Stacked and the seven) has the
   site's info circle (front.info_tip) with Chris's short text (bettor_types.TIPS); no line under the heading and no Show all
   (All is the first pill). The Picks index keeps its Show all bar (it has no pills).
-- Picks All view (Chris, Dec 15): no line under All; a Stacked play carries the Stacked icon top left (pk-sti); phones: the
-  persona pills are icons on one row (All keeps its word; names on hover / aria-label).
+- Picks All view (Chris, Dec 15): no line under All; a Stacked play carries the Stacked icon top left (pk-sti); the persona
+  pills are icons (All keeps its word; names on hover / aria-label): phones on one row (Dec 15), desktop too (Chris, Dec 16).
 - One big Premium panel a page (Chris, Dec 15: "regardless of trends, streaks"): access_client onePaywall shows the first
-  "More {noun}s today / Go Premium" panel whose list is in view and hides every other, rechecked on every redraw.
+  "More {noun}s today / Go Premium" panel whose list is in view; every other list gets a one-line "More with Premium →"
+  to Pricing in its place (Chris, Dec 16: .acc-pw-mini / .acc-pw-more), rechecked on every redraw.
 - Picks: one pick per game per side (Chris, Dec 14; config picks_rules.json one_per_side, picks_v2.side_key / cap): the
   strongest pick on each team across every segment and market, and each total side once (Merrimack had 1H spread,
   game spread and game ML, all lost). On the graded log (557 picks) it keeps 465: 51.2%, -27.0u vs 51.6%, -29.8u.
