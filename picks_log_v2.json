@@ -17732,6 +17732,56 @@
    "tier": "B",
    "units": 1.0
   },
+  "ncaab|401924708|1h|total|lo": {
+   "against": 0,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "norfolk-state-spartans",
+   "close": {
+    "line": 67.5,
+    "price": -110
+   },
+   "clv": -0.0216,
+   "clv_line": 1.0,
+   "date": "2026-12-16",
+   "evidence": [
+    "E1",
+    "E3",
+    "E8"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401924708",
+   "home": "columbia-lions",
+   "id": "ncaab|401924708|1h|total|lo",
+   "line": 68.5,
+   "lines": [
+    "COLU 1H total, season badge 73% (8-3) +4.14u",
+    "COLU 1H total, Last 10 70% (7-3) +3.17u",
+    "Projection 1H 65.1 vs 68.5"
+   ],
+   "mkt": "total",
+   "net": 4,
+   "other": null,
+   "pick": "1H Under 68.5",
+   "posted": "2026-12-16T05:18Z",
+   "price": -120,
+   "says": [
+    "COLU has gone Under in the 1st half in 8 of 11 this season (73%).",
+    "COLU has gone Under in the 1st half in 7 of its last 10 (70%).",
+    "Season scoring averages project 65.1 in the 1st half, against a total of 68.5."
+   ],
+   "seg": "1h",
+   "sel": "lo",
+   "sport": "ncaab",
+   "start": "2026-12-16T23:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Hot"
+   ],
+   "tier": "B"
+  },
   "ncaab|401924766|game|ml|away": {
    "against": 0,
    "agree": 5,

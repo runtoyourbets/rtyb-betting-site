@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-16T22:23Z",
+ "fetched": "2026-12-16T22:50Z",
  "days": {
   "2026-12-16": [
    {
@@ -8,9 +8,9 @@
     "start": "2026-12-17T00:30:00.000Z",
     "ag": {
      "name": "Dylan Garand",
-     "status": "likely",
-     "news": "Garand is expected to start in Philadelphia on Wednesday.",
-     "src": "Jim Cerny"
+     "status": "confirmed",
+     "news": "Garand will start in Philadelphia on Wednesday.",
+     "src": "Peter Baugh"
     },
     "hg": {
      "name": "Joseph Woll",
