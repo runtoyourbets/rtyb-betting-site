@@ -41,7 +41,7 @@
   },
   "111": {
    "coverage": {
-    "nba": 93,
+    "nba": 95,
     "ncaab": 0,
     "ncaaf": 0,
     "nfl": 100,
@@ -67,7 +67,7 @@
   },
   "2": {
    "coverage": {
-    "nba": 95,
+    "nba": 98,
     "ncaab": 61,
     "ncaaf": 100,
     "nfl": 100,
@@ -188,7 +188,7 @@
     "ncaab": 60,
     "ncaaf": 100,
     "nfl": 100,
-    "nhl": 84
+    "nhl": 90
    },
    "group": "Offshore",
    "last_seen": "2026-12-17",
