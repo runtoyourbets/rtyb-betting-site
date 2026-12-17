@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-17T02:21Z",
+ "fetched": "2026-12-17T02:47Z",
  "days": {
   "2026-12-16": [
    {
@@ -65,9 +65,9 @@
     },
     "hg": {
      "name": "Adin Hill",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Hill led the Golden Knights onto the ice for warmups.",
+     "src": "@SinBinVegas"
     }
    }
   ],

@@ -413,7 +413,7 @@
     "value": "ncaab:401906873"
    },
    {
-    "label": "NBA · Los Angeles Lakers at Minnesota Timberwolves · 9:30 PM ET",
+    "label": "NBA · Los Angeles Lakers at Minnesota Timberwolves · 9:47 PM ET",
     "trends": 8,
     "value": "nba:401910129"
    },
@@ -522,7 +522,7 @@
     "value": "nba:401910128"
    },
    {
-    "label": "Los Angeles Lakers at Minnesota Timberwolves · 9:30 PM ET",
+    "label": "Los Angeles Lakers at Minnesota Timberwolves · 9:47 PM ET",
     "trends": 8,
     "value": "nba:401910129"
    }
@@ -1162,7 +1162,7 @@
    },
    {
     "label": "Chicago Bears at Buffalo Bills · 8:20 PM ET",
-    "trends": 15,
+    "trends": 14,
     "value": "nfl:401873126"
    },
    {
@@ -1222,7 +1222,7 @@
    },
    {
     "label": "Detroit Lions at Minnesota Vikings · 8:20 PM ET",
-    "trends": 24,
+    "trends": 25,
     "value": "nfl:401873138"
    },
    {
