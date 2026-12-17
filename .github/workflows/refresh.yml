@@ -50,7 +50,7 @@ jobs:
           python-version: '3.12'
 
       - name: Grading tests (a failure stops the publish)
-        run: python3 -m unittest discover tests
+        run: python3 -W ignore::ResourceWarning -m unittest discover tests   # no "unclosed file" noise in the log (Chris, Dec 17)
 
       - name: Fetch NHL schedule and scores
         run: python3 scripts/fetch_schedule.py
@@ -186,7 +186,7 @@ jobs:
         # after the drafts step so their files are converted too.
         run: |
           python3 scripts/hyphens.py
-          python3 -m unittest tests.test_plain_hyphen
+          python3 -W ignore::ResourceWarning -m unittest tests.test_plain_hyphen
 
       - name: Save the Premium data to the private repo (before the pages go out; never stops the refresh)
         # One commit, no history (the files change every hour); a failed push tells Chris and the
