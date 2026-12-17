@@ -4654,15 +4654,13 @@
   .tv-ch.tv-none, .tv-sep { color: var(--text-muted); }
   .tv-empty, .tv-foot { font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); color: var(--text-muted); }
   .tv-foot { margin: 16px 0 0; font-size: var(--fs-price); }
-  .tv-more { margin-top: 8px; }   /* football's week: the rest of the games behind More (Chris, Dec 16) */
-  .tv-more > summary { list-style: none; cursor: pointer; display: inline-flex; margin: 0 0 8px; padding: 6px 14px; border: 1px solid var(--card-border); border-radius: 999px; background: var(--panel); font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-team); color: var(--text); }
-  .tv-more > summary::-webkit-details-marker { display: none; }
-  .tv-more > summary:hover { border-color: var(--accent); }
-  .tv-more .tv-more-c, .tv-more[open] .tv-more-o { display: none; }
-  .tv-more[open] .tv-more-c { display: inline; }
-  .tv-more[open] > summary { order: 2; }
-  .tv-more[open] { display: flex; flex-direction: column; align-items: flex-start; }
-  .tv-more[open] > .tv-list { align-self: stretch; margin-bottom: 8px; }
+  .tv-row.tv-xtra { display: none; }   /* football's week on All sports / Tomorrow: the rest of the games in the same card (Chris, Dec 16) */
+  .tv-list.tv-open .tv-row.tv-xtra { display: grid; }
+  .tv-more { display: inline-flex; margin: 10px 0 0; padding: 6px 14px; border: 1px solid var(--card-border); border-radius: 999px; background: var(--panel); cursor: pointer; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-team); color: var(--text); }
+  .tv-more:hover { border-color: var(--accent); }
+  .tv-more .tv-more-c, .tv-more.tv-open .tv-more-o { display: none; }
+  .tv-more.tv-open .tv-more-c { display: inline; }
+  .tv-nm-s { display: none; }   /* the full name where there's room, the short name on phones (Chris, Dec 16) */
   .tv-faq { margin-top: 28px; }
   .tv-faq h2 { font-family: var(--ff-display); font-size: var(--fs-section); font-weight: var(--fw-section); color: var(--text); margin: 0 0 8px; }
   .tv-faq h3 { margin: 14px 0 4px; font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); color: var(--text); }
@@ -4670,6 +4668,8 @@
   :root[data-theme="light"] .tv-ch.tv-nat { color: var(--text); text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; }
   @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .tv-ch.tv-nat { color: var(--text); text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; } }
   @media (max-width: 640px) {
+    .tv-nm-l { display: none; }
+    .tv-nm-s { display: inline; }
     .tv-row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
     .tv-t { flex-direction: row; gap: 6px; font-size: var(--fs-price); color: var(--text-muted); }
     .tv-t .tv-day::after { content: ","; }
