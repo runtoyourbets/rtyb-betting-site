@@ -4310,6 +4310,9 @@
   .bb-side-vs { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-team); color: var(--text); }
   .bb-card[hidden] { display: none !important; }
   .bb-au-sep { color: var(--text-muted); }
+  .lt-conf { display: inline-flex; align-items: center; gap: 6px; margin-left: 8px; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-team); color: var(--text); text-decoration: none; }
+  a.lt-conf:hover { color: var(--accent); }
+  .lt-conf-logo { width: 18px; height: 18px; object-fit: contain; border-radius: 4px; background: var(--logo-plate); padding: 1px; }
   .bb-au-head { display: flex; align-items: center; gap: 14px; margin: 4px 0 18px; }
   .bb-au-head .bb-hub-h1 { margin: 0; }
   .bb-au-av { width: 56px; height: 56px; }
