@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-17T15:30Z",
+ "fetched": "2026-12-17T15:48Z",
  "days": {
   "2026-12-17": [
    {
@@ -82,9 +82,9 @@
     },
     "hg": {
      "name": "Logan Thompson",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "likely",
+     "news": "Thompson is expected to start vs. Detroit on Thursday.",
+     "src": "Sammi Silber"
     }
    },
    {
@@ -99,9 +99,9 @@
     },
     "hg": {
      "name": "Connor Hellebuyck",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "likely",
+     "news": "Hellebuyck is in the starter's crease at New Jersey's morning skate.",
+     "src": "Amanda Stein"
     }
    },
    {
