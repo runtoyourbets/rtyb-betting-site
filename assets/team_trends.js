@@ -184,7 +184,7 @@
             if (fbs && !(D.teams || {})[opp]) return;   // NCAAF: FBS opponents only
             var rr = {}, any = false;
             ms.forEach(function(m) { var x = res(g, k, m, side); if (x) { rr[m] = x; any = true; } });
-            if (any) (out[slug] = out[slug] || []).push({ d: d, home: side === 'home', dow: dow(d), rest0: rested0(slug, d), res: rr });
+            if (any) (out[slug] = out[slug] || []).push({ d: d, home: side === 'home', dow: dow(d), rest0: rested0(slug, d), res: rr, g: g, opp: opp });
           });
         });
       });
@@ -229,7 +229,7 @@
         var t = tally(list, m);
         if (t.n < min) return;
         var b = badgeOf(m, t);
-        if (b) { b.w0 = w; b.slug = slug; b.side = side; b.k = k; b.m = m; b.g = g; out.push(b); }
+        if (b) { b.w0 = w; b.slug = slug; b.side = side; b.k = k; b.m = m; b.g = g; b.list = list; b.season = seq; out.push(b); }
       }
       add('season', seq, mins.season);
       if (mins.last10) {
@@ -284,7 +284,7 @@
       }
       if (c.m === 'tt') {   // the team's own total: "Bet BOS TT o28.5"
         var tov = c.id === 'fireworks', tl = (o.tt || {})[c.side];
-        return { side: c.side, kind: tov ? 'O' : 'U', word: tov ? 'TT Over' : 'TT Under', num: (tov ? 'TT o' : 'TT u') + (tl && tl.line != null ? tl.line : '') };
+        return { side: c.side, kind: tov ? 'O' : 'U', word: tov ? 'TT Over' : 'TT Under', num: tl && tl.line != null ? (tov ? 'TT o' : 'TT u') + tl.line : (tov ? 'TT Over' : 'TT Under') };   // no line yet: the word in full (Dec 17)
       }
       if (c.m === 'ml3') {
         var tp = (o.ml3 || {}).draw;
@@ -332,12 +332,36 @@
       return c.id === 'dumpster_fire' ? lead + '30% or fewer of ' + games + ', so the card backs the opponent.'
         : lead + '70% or more of ' + games + '.';
     }
+    // the (i)'s split and games (Chris, Dec 17; canvas "Trend info circle", option C): home vs road this season, then
+    // the window's last 5 | 10 games, each from the card's bet (a Fade Alert or Brick Wall hits when the team doesn't)
+    function infoBody(c) {
+      var inv = c.id === 'dumpster_fire' || c.id === 'lockdown' || c.id === 'clean_sheet';
+      function hit(e) { var x = e.res[c.m]; if (!x || !x.r) return null; return (x.r === 'W') !== inv ? 'W' : 'L'; }
+      function wl(xs) { var w = 0, l = 0; xs.forEach(function(e) { var r = hit(e); if (r === 'W') w++; else if (r === 'L') l++; }); return [w, l]; }
+      function cd(slug) { var t = (D.teams || {})[slug] || {}; return t.code || ((D.otherCodes || {})[slug]) || String(slug).toUpperCase().slice(0, 4); }
+      var season = (c.season || []).filter(function(e) { return hit(e); });
+      var split = [['Home', season.filter(function(e) { return e.home; })], ['Road', season.filter(function(e) { return !e.home; })]].map(function(x) {
+        var r = wl(x[1]), n = r[0] + r[1], p = n ? r[0] / n : null;
+        return '<span class="ti-box"><span class="ti-lab">' + x[0] + '</span><span class="ti-big' + (p == null ? '' : p >= 0.5 ? ' ti-up' : ' ti-dn') + '">' + (n ? pct0(p) : '-') + '</span><span>' + (n ? r[0] + '-' + r[1] : 'No games') + '</span></span>';
+      }).join('');
+      var recent = (c.list || []).filter(function(e) { return hit(e); }).slice(-10).reverse();
+      if (!recent.length) return '';
+      var rows = recent.map(function(e, i) {
+        var r = segRes(e.g, c.k) || {}, sc = r.sc && r.sc.length === 2 ? (e.home ? r.sc[1] + '-' + r.sc[0] : r.sc[0] + '-' + r.sc[1]) : '', h = hit(e);
+        return '<span class="ti-row"' + (i >= 5 ? ' data-ti-x hidden' : '') + '><span class="ti-d">' + esc(e.d.slice(5).replace('-', '/')) + '</span><span class="ti-g">' +
+          esc((e.home ? 'vs ' : '@ ') + cd(e.opp)) + '<span class="ti-m">' + esc(cd(c.slug) + ' ' + (e.home ? 'home' : 'road')) + '</span></span><span class="ti-sc">' + esc(sc) + '</span><span class="ti-r ti-' + h.toLowerCase() + '">' + h + '</span></span>';
+      }).join('');
+      var a = wl(recent.slice(0, 5)), z = wl(recent);
+      return '<span class="ti-split">' + split + '</span><span class="ti-tog"><span role="button" tabindex="0" class="ti-pill on" data-ti-n="5">Last ' + Math.min(5, recent.length) + ' · ' + a[0] + '-' + a[1] + '</span>' +
+        (recent.length > 5 ? '<span role="button" tabindex="0" class="ti-pill" data-ti-n="10">Last ' + recent.length + ' · ' + z[0] + '-' + z[1] + '</span>' : '') + '</span>' +
+        '<span class="ti-rows">' + rows + '</span><span class="tip-c">' + esc('Scores are ' + cd(c.slug) + "'s first, " + (c.k === 'game' ? 'final' : segName(c.k)) + '. Pushes left out.') + '</span>';
+    }
     // one card. h: {team(slug) -> logo + code html, code(slug) -> linked code, logo(slug) -> 16px logo, time(g) -> status text}
     function card(c, h, past) {
       var b = BADGE[c.id], bt = bet(c), rs = past ? result(c) : null;
       var tag = splitTag(c);
-      var tip = '<button type="button" class="info-tip" aria-label="About ' + esc(b.name) + '">i<span class="tip-bubble" role="tooltip"><span class="tip-t">' +
-        esc(b.name + ' · ' + tag) + '</span><span class="tip-d">' + esc(tipText(c)) + '</span></span></button>';
+      var tip = '<button type="button" class="info-tip" aria-label="About ' + esc(b.name) + '">i<span class="tip-bubble" role="tooltip"><span class="ti"><span class="tip-t">' +
+        esc(b.name + ' · ' + tag) + '</span><span class="tip-d">' + esc(tipText(c)) + '</span>' + infoBody(c) + '</span></span></button>';
       var betHtml = bt.side ? 'Bet ' + h.logo(c.g[bt.side]) + ' ' + h.code(c.g[bt.side]) + (bt.num ? ' <span class="tr-num nw">' + esc(bt.num) + '</span>' : '')
         : esc(bt.word) + (bt.num ? ' <span class="tr-num nw">' + esc(bt.num) + '</span>' : '');
       return '<div class="tr-card tt-card" data-seg="' + esc(c.k) + '" data-mk="' + esc(c.m) + '" data-b="' + c.id + '" data-s="' + (SPLIT[c.w0] ? c.w0 : '') + '" data-w="' + c.w0 + '" data-side="' + c.side + '" data-u="' + c.units + '" data-r="' + c.rate + '">' +

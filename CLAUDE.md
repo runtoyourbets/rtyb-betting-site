@@ -901,4 +901,5 @@ a soft purple band (`--title-bg`) across the top with the title in label style
   (+ a conference card's scope line), the two split boxes (green above the league rate, red below), Last 5 | Last 10
   (spans with data-ti-n, toggled by seo.TIP_JS: the (i) is a button), the games, "League average, pushes left out". Matchup pages
   too (matchup_render ltInfo). Open to everyone (guests
-  and free see all of it while it's new). Next: Team Trends and Matchup Trends.
+  and free see all of it while it's new). Team Trends too (assets/team_trends.js infoBody: home vs road this season, the
+  window's last 5 | 10 from the bet's side; Trends, team and matchup pages). Matchup Trends cards have no card (i) yet.
