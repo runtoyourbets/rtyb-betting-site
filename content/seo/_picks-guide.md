@@ -17,9 +17,9 @@ INTRO (one line under the H1): "Today's [Sport] [segments] picks, grouped by the
 
 ABOUT BLOCK (closed, at the page bottom), in this order:
 1. ## Run To Your Bets [H1]: what a pick is (a lean the site's data backs), every market it covers (the early segments first, then the full game's spread / moneyline / total; College Baseball: game markets only), posted before the games with the best price found.
-2. ### How the picks work: narratives, three per section then More, Stacked (4+) first, the reasons under each pick.
-3. ### The narratives: every narrative in the sport's words (picks_pages.theme_def), so the page and the text never disagree.
-4. ### How to read a pick: the game line, the bet and price, the reasons with records ("78% (18-5)").
+2. ### How the picks work: sorted by persona, Stacked first, three per section then More.
+3. ### How to read the Picks: the line PERSONAS_GUIDE, which the build swaps for every persona with its icon and its info-circle text (bettor_types.guide_html / TIPS; Chris, Dec 17), so the page and the text never disagree.
+4. ### How to read a pick: the game line, the bet and price, the persona icons, the trends under it with records ("78% (18-5)") and the win rate colors.
 5. ### What I look for: Chris's voice, first person; a pick is a lean, not a lock; check the line before betting.
 6. ## More [Sport] betting: the sport's hub, Matchups, Odds, Trends, Streaks, Stats, Teams, Betting Guide.
 7. ## Picks in other sports: every other sport's picks page.
@@ -28,4 +28,4 @@ ABOUT BLOCK (closed, at the page bottom), in this order:
 RULES
 - Never promise wins, a record or units we don't publish. When the Results page (the public record of Picks) goes live, add its link and one line on it.
 - "Run To Your Bets" in full, never RTYB. Plain hyphens only.
-- Keep the narratives list in step with picks_pages.THEMES: a new narrative goes into every sport file.
+- A new persona goes into bettor_types.PERSONAS and TIPS; the Picks pages pick it up on their own.

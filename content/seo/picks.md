@@ -8,9 +8,15 @@ intro: "Today's picks across every sport in season, each lean backed by the stre
 
 Every sport in season on one page: a few of today's picks per sport, then More for each sport's full page. Each pick is a lean the site's own data backs: a side whose streaks, recent form, home or road record and league trends point the same way. Picks cover every market we track in every sport. They lead with the early segments, where Run To Your Bets started: the NHL first period, the NBA, WNBA and football first quarter and first half, the college basketball first half, and the MLB first inning (NRFI and YRFI) and first five. Then they run through the full game: the spread (puck line or run line), the moneyline and the total. College baseball picks are full-game bets, since books post only game lines there.
 
+### How to read the Picks
+
+PERSONAS_GUIDE
+
 ### How to read a pick
 
-The top line is the game and the start time. The bet is the segment, the market and the line, with the price under it. The lines below it are the reasons, each with its record: "78% (18-5)" means 18 wins and 5 losses in that spot this season. A pick with four or more reasons behind it is Stacked.
+The top line is the game and the start time. The bet is the segment, the market and the line, with the price under it. The icons show which personas the pick fits.
+
+The lines under the bet are the trends behind it, each with its record: "78% (18-5)" means 18 wins and 5 losses in that spot this season. The color is the win rate: green 58% and up, gold 50-57%, plain 40-49%, red under 40%.
 
 ### Picks by sport
 

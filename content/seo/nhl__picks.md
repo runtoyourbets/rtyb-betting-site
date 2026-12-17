@@ -11,26 +11,17 @@ Each pick is a lean the site's own data backs today: a side whose streaks, recen
 
 ### How the picks work
 
-Every lean carries one or more narratives, the reason it made the list. The page groups the picks by narrative, three to a section, then More. A lean with four or more narratives behind it is Stacked and goes first. Under each pick you'll see the numbers behind it: the team's record in that market this season, a streak still running, or its record at home or on the road.
+Every pick is sorted by persona: the kind of bettor it fits. Stacked plays come first, then a section for each persona, three picks to a section, then More. A pick can fit more than one persona.
 
-### The narratives
+### How to read the Picks
 
-- **Stacked:** Four or more narratives line up behind the play.
-- **Over:** Leans to the Over or BTTS Yes.
-- **Under:** Leans to the Under or BTTS No.
-- **Chalk:** Leans to the favorite: a minus price, or laying the puck line.
-- **Plus:** Leans to the underdog: a plus price, or getting the puck line.
-- **Rider:** A streak that is still running backs the lean.
-- **Hot:** A team’s last 10 games back the lean.
-- **Due:** The league’s market has run cold lately; the lean expects it to bounce back.
-- **Fresh:** A team’s record with extra rest, or against a tired opponent, backs the lean.
-- **Tired:** A team’s record when short on rest backs the lean.
-- **Home Cooking:** A team’s record at home backs the lean.
-- **Road Weary:** A team’s record on the road or after travel backs the lean.
+PERSONAS_GUIDE
 
 ### How to read a pick
 
-The top line is the game and the start time. The bet is the segment, the market and the line ("1Q Under 56.5"), with the price under it. The lines below it are the reasons, each with its record: "78% (18-5)" means 18 wins and 5 losses in that spot this season.
+The top line is the game and the start time. The bet is the segment, the market and the line, with the price under it. The icons show which personas the pick fits.
+
+The lines under the bet are the trends behind it, each with its record: "78% (18-5)" means 18 wins and 5 losses in that spot this season. The color is the win rate: green 58% and up, gold 50-57%, plain 40-49%, red under 40%.
 
 ### What I look for
 
@@ -52,7 +43,7 @@ Leans built from the site's own data: every NHL game today, every market we trac
 
 ### What does Stacked mean?
 
-Four or more narratives back the same play: for example a streak still running, a hot last 10 games and a strong home record all pointing to the same side.
+The play fits three or more personas, and the line is moving its way (Line Check: Agree). They're the strongest plays on the board, so they go first.
 
 ### Which bets do the picks cover?
 

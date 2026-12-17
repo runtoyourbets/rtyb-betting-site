@@ -225,6 +225,9 @@ def about_html(md, root, h1s):
     m = re.match(r'\s*##\s+(.*)\n?', md)
     head, rest = (m.group(1).strip(), md[m.end():]) if m else ('About this page', md)
     out = guides.headers(other_rows(more_pills(daily.to_html(rest), h1s)))
+    if 'PERSONAS_GUIDE' in out:   # the Picks pages: personas with their icons (bettor_types.guide_html, Chris Dec 17)
+        import bettor_types
+        out = re.sub(r'<p>\s*PERSONAS_GUIDE\s*</p>', bettor_types.guide_html(), out)
     return (f'<details class="how-to-read seo-about"><summary><h2>{daily.inline(head)}</h2><i class="htr-caret" aria-hidden="true">&#9662;</i></summary>'
             f'<div class="gd-page"><div class="dp-body">{guides.rooted(out, root)}</div></div></details>')
 

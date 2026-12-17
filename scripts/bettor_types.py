@@ -355,3 +355,12 @@ TIPS = {
     'market': 'Follow the move. Rides picks where the line is moving in your favor (Line Check: Agree).',
     'season': 'Trust the full body of work over short-term noise. Backs teams with proven, season-long cover rates.',
 }
+
+
+def guide_html():
+    """'How to read the Picks' in each Picks page's About block (Chris, Dec 17): every persona with its icon and
+    the info circle's text (TIPS), Stacked first. seo_text swaps the PERSONAS_GUIDE line for it."""
+    rows = [('stacked', 'Stacked', stack_icon('bt-ic'))] + [(k, n, icon(k)) for k, n, *_ in PERSONAS]
+    return ('<div class="bt-guide">' + ''.join(
+        f'<div class="bt-g-row">{ic}<div><b>{esc(n)}</b><p>{esc(TIPS[k])}</p></div></div>' for k, n, ic in rows)
+        + '</div>')
