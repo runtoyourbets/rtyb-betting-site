@@ -872,3 +872,10 @@ a soft purple band (`--title-bg`) across the top with the title in label style
   lastmod in sitemap-core.xml (so an edit reaches IndexNow); Run It Back pages are in the sitemap and carry NewsArticle data
   (run_it_back.article_ld); IndexNow sends articles first; /contact/ (info@runtoyourbets.com, socials, ContactPage data),
   the footer's Contact links to it. Submit sitemap-news.xml in Search Console once.
+
+## Bylines (Chris, Dec 17)
+- best_bets.AUTHORS: CD covers the pros (NBA, NFL, NHL, MLB, WNBA) at /best-bets/cd/; Donovan James (DJ) covers college
+  (NCAAB, NCAAF, College Baseball) at /best-bets/dj/. Picked by sport; an article's own "author" (cd, dj, staff) wins.
+  Both are pen names: bios describe the coverage only, never an invented career, school or past job.
+- The RTYB Betting Staff writes Run It Back and any article set to author "staff": /betting-staff/ (scripts/staff_page.py),
+  linked from the Run It Back byline. NewsArticle data names the Person (CD or DJ) plus the staff Organization.

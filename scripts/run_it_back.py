@@ -1073,7 +1073,7 @@ def page_body(doc, root):
             f'<h1 class="rb-title">Run It Back &middot; {esc(short_day(doc["night"]))}</h1></div>'
             f'<p class="rb-kick">{esc(LEAD)}</p>'
             f'<h2 class="rb-hl">{esc(doc["headline"])}</h2><p class="rb-dek">{esc(doc.get("dek") or "")}</p>'
-            f'<p class="rb-by">{esc(BYLINE)}</p><nav class="bb-pills rb-pills" aria-label="Sports">{pills}</nav>'
+            f'<p class="rb-by"><a href="{root}betting-staff/">{esc(BYLINE)}</a></p><nav class="bb-pills rb-pills" aria-label="Sports">{pills}</nav>'
             f'{secs}{hot_block(doc, root)}<p class="tv-foot">21+ &middot; Bet responsibly.</p>{article_ld(doc)}</article>')
 
 
@@ -1088,7 +1088,7 @@ def article_ld(doc):
     data = {'@context': 'https://schema.org', '@type': 'NewsArticle',
             'headline': f"Run It Back: {doc.get('headline') or ''}"[:110], 'description': doc.get('dek') or LEAD,
             'datePublished': when, 'dateModified': when,
-            'author': {'@type': 'Organization', 'name': 'Run To Your Bets Betting Staff', 'url': base + 'about/'},
+            'author': {'@type': 'Organization', 'name': 'Run To Your Bets Betting Staff', 'url': base + 'betting-staff/'},
             'publisher': {'@type': 'Organization', 'name': 'Run To Your Bets',
                           'logo': {'@type': 'ImageObject', 'url': base + 'assets/icons/icon-512.png'}},
             'image': [base + 'assets/icons/icon-512.png'],

@@ -49,6 +49,26 @@ HUB = 'best-bets/'
 AUTHOR_DIR = 'best-bets/cd/'
 AUTHOR = 'CD from RTYB'
 STAFF = 'Run To Your Bets Betting Staff'
+STAFF_DIR = 'betting-staff/'   # the Betting Staff's page: Run It Back and other staff articles (Chris, Dec 17)
+# Bylines by sport (Chris, Dec 17): CD covers the pros, Donovan James (DJ) every college sport. Both are pen names,
+# so the bios describe the coverage only, never an invented career. An article's own 'author' wins.
+AUTHORS = {
+    'cd': {'dir': AUTHOR_DIR, 'name': 'CD', 'by': 'CD', 'sub': 'Pro Sports', 'sports': ('nba', 'nfl', 'nhl', 'mlb', 'wnba'),
+           'title': f'{AUTHOR}: Best Bets Record and Picks | Run To Your Bets',
+           'desc': 'CD, founder of Run To Your Bets, covers the pros: every NBA, NFL, NHL and MLB Best Bet he has written, graded at the posted price.'},
+    'dj': {'dir': 'best-bets/dj/', 'name': 'Donovan James', 'by': 'Donovan James', 'sub': 'College Sports', 'sports': ('ncaab', 'ncaaf', 'ncaabase'),
+           'title': 'Donovan James (DJ): College Football & Basketball Best Bets | Run To Your Bets',
+           'desc': 'Donovan James (DJ) covers college sports for Run To Your Bets: every college football, basketball and baseball Best Bet he has written, graded at the posted price.'},
+    # an article set to author "staff" (any sport): its page is staff_page.py's /betting-staff/, not an author page here
+    'staff': {'dir': STAFF_DIR, 'name': STAFF, 'by': 'RTYB Betting Staff', 'sub': 'Run To Your Bets', 'sports': ()},
+}
+
+
+def author_of(a):
+    k = (a.get('author') or '').lower()
+    if k in AUTHORS:
+        return k
+    return next((k for k, v in AUTHORS.items() if a.get('sport') in v['sports']), 'cd')
 BOX_MAX = 5              # lines per box in all
 RATE_MIN = 10            # a rate counts with 10+ games
 LEAN = 0.58              # 58%+ (or 42% and under) is worth a line
@@ -795,8 +815,9 @@ def byline(a, root):
     stamp = f'Published {when_txt(a.get("published"))}' if pub else ''
     if upd and pub and (upd - pub).total_seconds() > 600:
         stamp += f' &middot; Updated {upd.astimezone(ET).strftime("%-I:%M %p ET")}'
-    return (f'<div class="bb-by"><a class="bb-by-cd" href="{root}{AUTHOR_DIR}">'   # no CD circle (Chris, Dec 14)
-            f'<span><span class="bb-by-name">by CD</span><span class="bb-by-sub">RTYB Staff</span></span></a>'
+    au = AUTHORS[author_of(a)]
+    return (f'<div class="bb-by"><a class="bb-by-cd" href="{root}{au["dir"]}">'   # no circle (Chris, Dec 14)
+            f'<span><span class="bb-by-name">by {esc(au["by"])}</span><span class="bb-by-sub">{esc(au["sub"])}</span></span></a>'
             f'<span class="bb-by-when">{stamp}</span></div>')
 
 
@@ -859,7 +880,8 @@ def article_html(a, root, now_utc, arts):
             + '<section class="pv-side-card pv-tab"><h2 class="pv-side-h">The Running Tab</h2><p>Free picks and the day&rsquo;s best numbers in your inbox.</p><!--signup:tab--></section>')
     ld = json.dumps({'@context': 'https://schema.org', '@type': 'NewsArticle', 'headline': (a.get('headline') or '')[:110],
                      'datePublished': a.get('published'), 'dateModified': a.get('updated') or a.get('published'),
-                     'author': [{'@type': 'Person', 'name': 'CD', 'url': seo_url() + AUTHOR_DIR}, {'@type': 'Organization', 'name': STAFF}],
+                     'author': ([{'@type': 'Person', 'name': AUTHORS[author_of(a)]['name'], 'url': seo_url() + AUTHORS[author_of(a)]['dir']}] if author_of(a) != 'staff' else [])
+                               + [{'@type': 'Organization', 'name': STAFF, 'url': seo_url() + STAFF_DIR}],
                      'publisher': {'@type': 'Organization', 'name': 'Run To Your Bets'},
                      'image': [seo_url() + f"{IMG_DIR}/{a['id']}/1200.jpg"] if (a.get('image') or {}).get('v') else [],
                      'mainEntityOfPage': seo_url() + page_dir(a), 'about': sports_event(sp, a, g)}, ensure_ascii=False).replace('</', '<\\/')
@@ -959,10 +981,22 @@ def hub_html(arts, root, now_utc, key=None):
     return f'<div class="bb-hub">{head}{today}{pastb}{record_block(arts, now_utc, key).replace("{root}", root) if SHOW_RECORD else ""}</div>'
 
 
-def author_html(arts, root, now_utc):
-    """CD's page (Chris, Dec 14): "CD | RTYB Betting Staff", sport pills, the stories 3 a row (6, then More),
-    then the record, then About CD. No circle, no line under the name, no right rail."""
-    live = [a for a in arts if is_live(a, now_utc)]
+ABOUT = {
+    'cd': ('About CD', '<p>CD built Run To Your Bets around one idea: the first segment of a game is its own bet, with its own numbers. '
+           'He covers the pros: the NBA, the NFL, the NHL and, when the season starts, MLB. Every one of his Best Bets is the story, '
+           'the spot and the numbers we trust, posted before the game.</p>'),
+    'dj': ('About Donovan James', '<p>Donovan James, DJ to our readers, covers college sports for Run To Your Bets: college football, '
+           'college basketball and, when its season starts, college baseball. College slates are huge, so DJ goes where the numbers point: '
+           'conference splits, travel spots and the first-half lines, the segment this site was built on. Every DJ Best Bet is the story, '
+           'the spot and the numbers behind our lean, posted before the game.</p>'),
+}
+
+
+def author_html(arts, root, now_utc, who='cd'):
+    """An author's page (Chris, Dec 14; DJ added Dec 17): "Name | Beat", sport pills, the stories 3 a row (6, then More),
+    then the record, then About. No circle, no line under the name, no right rail."""
+    au = AUTHORS[who]
+    live = [a for a in arts if is_live(a, now_utc) and author_of(a) == who]
     keys = [sp['key'] for sp in sports.SPORTS if any(a['sport'] == sp['key'] for a in live)]
     pills = ('<nav class="bb-pills bb-au-pills" aria-label="Sports"><button type="button" class="bb-pill on" data-sp="">All</button>'
              + ''.join(f'<button type="button" class="bb-pill" data-sp="{k}">{esc(sports.BY_KEY[k]["label"])}</button>' for k in keys)
@@ -975,14 +1009,21 @@ def author_html(arts, root, now_utc):
             'document.querySelectorAll(".bb-au-pills [data-sp]").forEach(function(b){b.addEventListener("click",function(){sp=b.getAttribute("data-sp");n=6;'
             'document.querySelectorAll(".bb-au-pills [data-sp]").forEach(function(x){x.classList.toggle("on",x===b);});draw();});});'
             'if(m)m.addEventListener("click",function(){n+=6;draw();});draw();})();</script>')
-    return (f'<div class="bb-hub bb-author"><h1 class="pv-h1 bb-hub-h1">CD <span class="bb-au-sep">|</span> RTYB Betting Staff</h1>'
+    name = 'Donovan James <span class="bb-au-aka">(DJ)</span>' if who == 'dj' else esc(au['name'])
+    h, about = ABOUT[who]
+    ld = json.dumps({'@context': 'https://schema.org', '@type': 'ProfilePage', 'url': seo_url() + au['dir'],
+                     'mainEntity': {'@type': 'Person', 'name': au['name'], 'alternateName': 'DJ' if who == 'dj' else None,
+                                    'url': seo_url() + au['dir'], 'description': au['desc'],
+                                    'worksFor': {'@type': 'Organization', 'name': 'Run To Your Bets', 'url': seo_url()}}},
+                    ensure_ascii=False).replace(', "alternateName": null', '').replace('</', '<\\/')
+    return (f'<div class="bb-hub bb-author"><h1 class="pv-h1 bb-hub-h1">{name} <span class="bb-au-sep">|</span> {esc(au["sub"])}</h1>'
             + pills
-            + (f'<div class="bb-grid bb-grid-3" id="bbAuGrid">{cards}</div>{more}' if live else '')
-            + (record_block(arts, now_utc).replace('{root}', root).replace(f'<a href="{root}{AUTHOR_DIR}">CD&rsquo;s page &rarr;</a>', '') if SHOW_RECORD else '')
-            + '<section class="bb-sec pv-body bb-au-about"><h2>About CD</h2><p>CD built Run To Your Bets around one idea: the first segment of a game is its own bet, '
-            'with its own numbers. Every Best Bet is built by the Run To Your Bets Betting Staff and signed off by CD: the story, the spot and the numbers we trust, posted before the game.</p>'
-            f'<p>The numbers under each pick come from the same database as the rest of the site. <a href="{root}about/">Read the story behind Run To Your Bets</a>.</p></section>'
-            + f'{daily.FOOT}</div>')
+            + (f'<div class="bb-grid bb-grid-3" id="bbAuGrid">{cards}</div>{more}' if live else '<p class="bb-note">His first Best Bets are on the way.</p>')
+            + (record_block(live, now_utc).replace('{root}', root).replace(f'<a href="{root}{AUTHOR_DIR}">CD&rsquo;s page &rarr;</a>', '') if SHOW_RECORD else '')
+            + f'<section class="bb-sec pv-body bb-au-about"><h2>{h}</h2>{about}'
+            f'<p>The numbers under each pick come from the same database as the rest of the site, and every Best Bet goes through the '
+            f'<a href="{root}{STAFF_DIR}">Run To Your Bets Betting Staff</a> before it posts. <a href="{root}about/">Read the story behind Run To Your Bets</a>.</p></section>'
+            + f'{daily.FOOT}<script type="application/ld+json">{ld}</script></div>')
 
 
 def row_html(S, now_utc, root, hub=False):
@@ -1018,9 +1059,10 @@ def pages(now_utc):
     for spd in sports.SPORTS:
         k = spd['key']
         out.append((k, hub_dir(k), f"{spd['label']} Best Bets Today: Picks & Predictions | Run To Your Bets", '', (lambda root, k=k: hub_html(live, root, now_utc, k)), None, False, 'hub'))
-    out.append((None, AUTHOR_DIR, f'{AUTHOR}: Best Bets Record and Picks | Run To Your Bets',
-                'CD, founder of Run To Your Bets: every Best Bet he has signed off on, graded at the posted price, with the record by sport and market.',
-                (lambda root: author_html(live, root, now_utc)), None, False, 'author'))
+    for who, au in AUTHORS.items():
+        if who == 'staff':
+            continue
+        out.append((None, au['dir'], au['title'], au['desc'], (lambda root, who=who: author_html(live, root, now_utc, who)), None, False, 'author'))
     return out
 
 

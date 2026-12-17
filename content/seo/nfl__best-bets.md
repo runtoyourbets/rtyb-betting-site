@@ -35,7 +35,7 @@ On game day, usually by the morning, and a day or two ahead for the biggest game
 
 ### Who makes the picks?
 
-The Run To Your Bets Betting Staff, led by CD, the founder. Every pick comes from our numbers and our read of the matchup, and CD signs off before it goes up.
+CD, the founder, who covers the pros, with the Run To Your Bets Betting Staff. Every pick comes from our numbers and our read of the matchup, and CD signs off before it goes up.
 
 ### Are the best bets free?
 

@@ -54,7 +54,11 @@ def text(base):
                 link(base, 'tv/tomorrow/', 'Games on TV tomorrow', 'tomorrow\'s games and channels')]
     out += ['', '## Best Bets', '',
             link(base, 'best-bets/', 'Best Bets', 'one article per game: our bets, the story and the numbers behind them, graded at the posted price'),
-            link(base, 'best-bets/cd/', 'CD', 'the author of Best Bets and his record')]
+            link(base, 'best-bets/cd/', 'CD', 'the author of the pro sports Best Bets')]
+    for u, n, d in (('best-bets/dj/', 'Donovan James (DJ)', 'the author of the college sports Best Bets'),
+                    ('betting-staff/', 'Betting Staff', 'the staff behind Run It Back, the nightly betting recap')):
+        if os.path.exists(os.path.join(ROOT, u, 'index.html')):   # written by the build (tests run on committed pages)
+            out.append(link(base, u, n, d))
     try:
         import best_bets
         from datetime import datetime, timezone

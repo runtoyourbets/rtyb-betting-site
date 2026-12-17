@@ -1371,7 +1371,13 @@ def write_run_it_back(now_utc):
         with open(os.path.join(ROOT, d, 'index.html'), 'w', encoding='utf-8') as f:
             f.write(out)
         n += 1
-    return {'pages': n}
+    import staff_page   # /betting-staff/: the Betting Staff's author page (Chris, Dec 17)
+    d = staff_page.DIR
+    out = home.page(staff_page.TITLE, staff_page.DESC, staff_page.body('../', now_utc), status, depth='../').replace('__LOGO_SVG__', LOGO_SVG)
+    os.makedirs(os.path.join(ROOT, d), exist_ok=True)
+    with open(os.path.join(ROOT, d, 'index.html'), 'w', encoding='utf-8') as f:
+        f.write(out)
+    return {'pages': n + 1}
 
 
 def write_tv(now_utc):

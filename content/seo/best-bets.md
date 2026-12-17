@@ -36,7 +36,7 @@ We start with the games where our numbers say the most: the strongest trends and
 
 ### Who makes the Best Bets?
 
-The Run To Your Bets Betting Staff, led by CD, the founder. We build each one from our database, our systems and the matchup's story; some sections are drafted with AI from our numbers and edited by our staff, and CD signs off before anything goes up.
+CD, the founder, writes the pro sports Best Bets and Donovan James (DJ) the college ones, with the Run To Your Bets Betting Staff. We build each one from our database, our systems and the matchup's story; some sections are drafted with AI from our numbers and edited by our staff, and CD signs off before anything goes up.
 
 ### Are the Best Bets free?
 
