@@ -1,0 +1,37 @@
+{
+  "id": "ncaaf-2026-12-18-indiana-vs-byu",
+  "sport": "ncaaf",
+  "game": "401874295",
+  "date": "2026-12-18",
+  "away": "indiana-hoosiers",
+  "home": "byu-cougars",
+  "start": "2026-12-19T01:00Z",
+  "status": "draft",
+  "headline": "College Football Playoff Best Bets: Indiana vs BYU Picks & Predictions (Dec 18)",
+  "dek": "Indiana vs BYU in the College Football Playoff: the Hoosiers' 1st Half went Under 11 of 13 times, and the 1st Half total sits at 21.5 in Provo.",
+  "summary": [
+    "College Football Playoff, first round: Indiana at BYU, Friday at 8:00 PM ET on ESPN in Provo.",
+    "Key number: Indiana's 1st Half went Under the total 11 of 13 times this season.",
+    "Script: a slow, physical 1st Half between two teams that win with defense."
+  ],
+  "take": "",
+  "angle": "### Why the 1st Half Under\n\nIndiana's 1st Halves stay low. The Hoosiers went Under the 1st Half total 11 of 13 times, and under their own 1st Half team total 9 of 12. BYU's 1st Half went Under in 4 of its last 5.\n\nTonight's 1st Half total is 21.5, Under -114. It hasn't moved all week.\n\n### What pushes back\n\nThe full-game total moved up, from 41.5 to 43.5. And the market has gone to Indiana: the spread went from BYU -1.5 to Indiana -1.5. That's about the side, not the 1st Half total.\n\n### The side\n\nIndiana is 11-2 straight up but 3-10 against the spread. BYU is 8-4 against the spread. With the money moving one way and the records the other, we'll leave the side alone.",
+  "bets": [
+    {
+      "seg": "1h",
+      "mk": "total",
+      "side": "under",
+      "line": 21.5,
+      "price": -114,
+      "u": 1
+    }
+  ],
+  "bf_off": [],
+  "image": null,
+  "go_live": null,
+  "show": "kickoff",
+  "pin": false,
+  "team_pages": true,
+  "published": null,
+  "updated": "2026-12-17T01:26:08Z"
+}
