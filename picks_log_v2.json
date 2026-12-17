@@ -6882,13 +6882,14 @@
    "sel": "lo",
    "sport": "nba",
    "start": "2026-12-17T01:30Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Rider",
     "Road Weary"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.9434
   },
   "nba|401910129|1h|ml|home": {
    "against": 1,
