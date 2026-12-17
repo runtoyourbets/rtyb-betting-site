@@ -1,6 +1,7 @@
 ---
-description: "How to bet NBA first quarters and first halves: how books cut the spread and total, the moneyline, how they settle, and this season's first quarter and first half numbers."
+description: "NBA 1Q and 1H lines explained: how books set the first quarter and first half spread, total and moneyline, how they settle, and this season's numbers, updated daily."
 updated: 2026-11-19
+title: "NBA First Quarter & First Half Lines, Odds & Betting Guide"
 ---
 NBA first quarter and first half bets are all about doing the math, then adding a bucket. Books start with the full game line and cut it up. Once you know how they cut it, you know what you're looking at. A first quarter bet settles in about 30 to 35 minutes; a first half in about an hour.
 

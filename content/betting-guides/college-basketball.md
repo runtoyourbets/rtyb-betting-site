@@ -1,6 +1,7 @@
 ---
-description: "How to bet college basketball first halves: why the 1H total sits under half the game total, the spread and moneyline, how it settles, and this season's Division I first half numbers."
+description: "College basketball 1H lines explained: why the first half total sits under half the game total, the spread and moneyline, how it settles, and this season's numbers."
 updated: 2026-11-19
+title: "College Basketball First Half Lines, Odds & Betting Guide"
 ---
 College basketball is played in two 20-minute halves, so the early bet here is the first half. It settles in about an hour. And it's a different animal from the NBA: the books shade the first half total down, not up.
 

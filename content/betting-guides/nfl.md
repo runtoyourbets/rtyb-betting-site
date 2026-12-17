@@ -1,6 +1,7 @@
 ---
-description: "How to bet NFL first quarters and first halves: why the 1Q total is 7.5 or 9.5, how key numbers shape the 1H line, spreads and moneylines, how they settle, and this season's numbers."
+description: "NFL 1Q and 1H lines explained: why the 1Q total is 7.5 or 9.5, how key numbers shape the 1H spread, how they settle, and this season's numbers, updated daily."
 updated: 2026-11-19
+title: "NFL First Quarter & First Half Lines, Odds & Betting Guide"
 ---
 Think of football betting as scores, not points. NFL teams only get about four to six possessions a half, so every first quarter and first half number comes down to how many touchdowns and field goals it takes to get there. A first quarter bet settles in about 45 minutes; a first half in about 90 minutes, sometimes more.
 

@@ -1,5 +1,5 @@
 ---
-title: "First Period, Quarter & Half Totals (Over/Under) Explained"
+title: "First Half & First Quarter Over/Under Totals Explained"
 description: "How first period, first quarter, first half and first five totals work, how books set them from the game total in every sport, and this season's Over rates."
 updated: 2026-11-19
 ---

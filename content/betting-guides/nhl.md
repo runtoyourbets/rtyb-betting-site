@@ -1,6 +1,7 @@
 ---
-description: "How to bet the NHL first period: the 1.5 total, BTTS, the 2-way and 3-way moneyline, how each one settles, and this season's first-period numbers, updated daily."
+description: "NHL 1st period odds explained: the 1.5 total, both teams to score, the 2-way and 3-way moneyline, how each settles, and this season's 1st period numbers."
 updated: 2026-11-19
+title: "NHL First Period Odds, Lines & Betting Guide"
 ---
 NHL first period betting is one of my favorite bets, and I keep it simple: Overs and Both Teams to Score. The first period is 20 minutes, it settles in about 35 to 40 minutes, and you're not sweating an empty-net goal in the third.
 

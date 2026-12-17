@@ -489,5 +489,8 @@ def sport_page(sp):
     body = (f'<article class="gd-page gd-sport">{body}</article>'
             f'<section class="gd-block" aria-label="More guides"><h2 class="t-label">More guides</h2><div class="gd-links">{more}'
             f'<a class="gd-link" href="__ROOT__/{INDEX_DIR}/">All Betting Guides &rarr;</a></div></section>')
-    meta = {'title': sports.page_title(h1), 'h1': esc(h1), 'desc': esc(desc), 'section': 'guide', 'crumb': crumb(name, '__ROOT__/')}
+    # the browser / Google title: the front matter's "title" when it has one (Chris, Dec 17, SEO: "lines" and "odds" are
+    # what people search), else the H1; the H1 stays fixed
+    head = ((doc[0].get('title') if doc else None) or '').strip()
+    meta = {'title': head if head else sports.page_title(h1), 'h1': esc(h1), 'desc': esc(desc), 'section': 'guide', 'crumb': crumb(name, '__ROOT__/')}
     return meta, body, noindex

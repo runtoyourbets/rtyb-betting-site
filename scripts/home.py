@@ -304,7 +304,10 @@ def build(template, nhl_data, logo_svg, now_utc=None):
 
     # every section is shared with the hubs (scripts/front.py), every sport in season
     S = front.load(now_utc)
-    learn = ''.join(guides.card(f'{guides.INDEX_DIR}/{slug}/', t, d) for slug, t, d in guides.GENERAL[:LEARN_SHOWN])
+    # Chris, Dec 17 (SEO): the sport guides are the site's best Google pages, so Home links every in-season one first
+    on = [sp for sp in sports.SPORTS if sports.in_season(sp) and os.path.exists(os.path.join(ROOT, sports.guide_path(sp).strip('/'), 'index.html'))]
+    learn = (''.join(guides.card(sports.guide_path(sp).lstrip('/'), guides.sport_title(sp), f"{sp['label']} {sports.segment_summary(sp)} bets.") for sp in on)
+             + ''.join(guides.card(f'{guides.INDEX_DIR}/{slug}/', t, d) for slug, t, d in guides.GENERAL[:LEARN_SHOWN]))
     learn_html = (f'<section class="fr-sec" id="learn"><div class="fr-head"><h2>Betting Guides</h2></div>'
                   f'<div class="hl-grid">{learn}</div><div class="fr-links">{front.more_link(guides.INDEX_DIR + "/", "All guides")}</div></section>')
     front_html = front.sections(S, now_utc, learn=learn_html)

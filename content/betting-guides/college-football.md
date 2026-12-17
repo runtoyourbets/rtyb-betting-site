@@ -1,6 +1,7 @@
 ---
-description: "How to bet college football first quarters and first halves: big spreads, 9.5 and 10.5 first quarter totals, why first halves score more than half, and this season's FBS numbers."
+description: "College football 1Q and 1H lines explained: big spreads, 9.5 and 10.5 first quarter totals, why first halves score more than half, and this season's FBS numbers."
 updated: 2026-11-19
+title: "College Football First Quarter & First Half Lines Guide"
 ---
 College football is bully ball. Sharks versus minnows, big spreads and heavy moneylines in the first quarter and the first half. Think in scores, like the NFL, but expect more of them: college teams get about five to seven possessions a half. A first quarter bet settles in about 50 minutes; a first half in about 90 minutes, sometimes more.
 
