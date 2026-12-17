@@ -1,76 +1,6 @@
 {
- "fetched": "2026-12-17T04:33Z",
+ "fetched": "2026-12-17T05:03Z",
  "days": {
-  "2026-12-16": [
-   {
-    "away": "NYR",
-    "home": "PHI",
-    "start": "2026-12-17T00:30:00.000Z",
-    "ag": {
-     "name": "Dylan Garand",
-     "status": "confirmed",
-     "news": "Garand will start in Philadelphia on Wednesday.",
-     "src": "Peter Baugh"
-    },
-    "hg": {
-     "name": "Joseph Woll",
-     "status": "confirmed",
-     "news": "Woll will start vs. New York on Wednesday.",
-     "src": "Jordan Hall"
-    }
-   },
-   {
-    "away": "NYI",
-    "home": "COL",
-    "start": "2026-12-17T02:00:00.000Z",
-    "ag": {
-     "name": "Semyon Varlamov",
-     "status": "confirmed",
-     "news": "Varlamov led the Islanders onto the ice for warmups.",
-     "src": "Stefen Rosner"
-    },
-    "hg": {
-     "name": "Ilya Nabokov",
-     "status": "confirmed",
-     "news": "Nabokov will start vs. the Islanders on Wednesday.",
-     "src": "Conor McGahey"
-    }
-   },
-   {
-    "away": "VAN",
-    "home": "ANH",
-    "start": "2026-12-17T02:00:00.000Z",
-    "ag": {
-     "name": "Leevi Merilainen",
-     "status": "confirmed",
-     "news": "Merilainen will start in Anaheim on Wednesday.",
-     "src": "Iain MacIntyre"
-    },
-    "hg": {
-     "name": "Ville Husso",
-     "status": "confirmed",
-     "news": "Husso will start vs. Vancouver on Wednesday.",
-     "src": "Derek Lee"
-    }
-   },
-   {
-    "away": "SJ",
-    "home": "VGK",
-    "start": "2026-12-17T03:00:00.000Z",
-    "ag": {
-     "name": "Yaroslav Askarov",
-     "status": "confirmed",
-     "news": "Askarov will start in Vegas on Wednesday.",
-     "src": "Sheng Peng"
-    },
-    "hg": {
-     "name": "Adin Hill",
-     "status": "confirmed",
-     "news": "Hill led the Golden Knights onto the ice for warmups.",
-     "src": "@SinBinVegas"
-    }
-   }
-  ],
   "2026-12-17": [
    {
     "away": "CGY",
@@ -203,6 +133,144 @@
     },
     "hg": {
      "name": "Karel Vejmelka",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   }
+  ],
+  "2026-12-18": [
+   {
+    "away": "CHI",
+    "home": "OTT",
+    "start": "2026-12-18T18:00:00.000Z",
+    "ag": {
+     "name": "Spencer Knight",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Linus Ullmark",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
+    "away": "SEA",
+    "home": "PIT",
+    "start": "2026-12-19T00:00:00.000Z",
+    "ag": {
+     "name": "Philipp Grubauer",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Arturs Silovs",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
+    "away": "DET",
+    "home": "PHI",
+    "start": "2026-12-19T00:00:00.000Z",
+    "ag": {
+     "name": "Michal Postava",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Joseph Woll",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
+    "away": "NSH",
+    "home": "NYR",
+    "start": "2026-12-19T00:00:00.000Z",
+    "ag": {
+     "name": "Juuse Saros",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Dylan Garand",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
+    "away": "MTL",
+    "home": "BUF",
+    "start": "2026-12-19T00:30:00.000Z",
+    "ag": {
+     "name": "Jacob Fowler",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Ukko-Pekka Luukkonen",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
+    "away": "ANH",
+    "home": "MIN",
+    "start": "2026-12-19T01:00:00.000Z",
+    "ag": {
+     "name": "Ville Husso",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Jesper Wallstedt",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
+    "away": "CAR",
+    "home": "COL",
+    "start": "2026-12-19T02:00:00.000Z",
+    "ag": {
+     "name": "Brandon Bussi",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Ilya Nabokov",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
+    "away": "NYI",
+    "home": "VGK",
+    "start": "2026-12-19T03:00:00.000Z",
+    "ag": {
+     "name": "Semyon Varlamov",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Adin Hill",
      "status": "projected",
      "news": null,
      "src": null

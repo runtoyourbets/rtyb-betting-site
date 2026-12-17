@@ -1574,5 +1574,61 @@
    "start": "2026-12-17T00:30:00Z",
    "trend": "PHI has gone BTTS No"
   }
+ },
+ "2026-12-17": {
+  "all": {
+   "away": "grambling-tigers",
+   "chip": "DUKE UNDER 1H TOTAL · 9 OF 10",
+   "home": "duke-blue-devils",
+   "id": "401909691",
+   "sport": "ncaab",
+   "start": "2026-12-18T01:00Z",
+   "trend": "DUKE has gone Under the 1st half total"
+  },
+  "nba": {
+   "away": "dal",
+   "chip": "FADE TEAMS OFF A LOSS · GAME ML · 69% (125-55)",
+   "home": "phi",
+   "id": "401910131",
+   "sport": "nba",
+   "start": "2026-12-18T00:00Z",
+   "trend": "Fade teams off a loss (Game ML)"
+  },
+  "ncaab": {
+   "away": "grambling-tigers",
+   "chip": "DUKE UNDER 1H TOTAL · 9 OF 10",
+   "home": "duke-blue-devils",
+   "id": "401909691",
+   "sport": "ncaab",
+   "start": "2026-12-18T01:00Z",
+   "trend": "DUKE has gone Under the 1st half total"
+  },
+  "ncaaf": {
+   "away": "toledo-rockets",
+   "chip": "GASO COVERED 1H SPREAD · 12 OF 13",
+   "home": "georgia-southern-eagles",
+   "id": "401874410",
+   "sport": "ncaaf",
+   "start": "2026-12-22T22:00Z",
+   "trend": "GASO has covered the 1st half spread"
+  },
+  "nfl": {
+   "away": "bal",
+   "chip": "BAL OVER 1Q TOTAL · 11 OF 13",
+   "home": "pit",
+   "id": "401873128",
+   "sport": "nfl",
+   "start": "2026-12-20T18:00Z",
+   "trend": "BAL has gone Over the 1st quarter total"
+  },
+  "nhl": {
+   "away": "DAL",
+   "chip": "EDM BTTS NO 1P · 29 OF 36",
+   "home": "EDM",
+   "id": "2026020557",
+   "sport": "nhl",
+   "start": "2026-12-18T01:00:00Z",
+   "trend": "EDM has gone BTTS No"
+  }
  }
 }
