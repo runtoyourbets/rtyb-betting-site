@@ -4080,7 +4080,8 @@
     }
     var mode = row('mode', [['all', 'All'], ['seg', 'Segment']], st.mode, 'Show');
     // college: the conference dropdown under Matchup Trends' pills (Chris, Dec 7: where Streaks has it)
-    var conf = sec === 'mt' && confOn() ? '<div class="sk-conf">' + confSel() + '</div>' : '';
+    // League & Conference Trends gets the same dropdown (Chris, Dec 17: "make sure we have those drop downs"); both stay in step
+    var conf = (sec === 'mt' || sec === 'lt') && confOn() ? '<div class="sk-conf">' + confSel() + '</div>' : '';
     // League Trends: Sort by % | Units (Units first, the default)
     if (sec === 'lt') mode = '<div class="tr-frow2">' + mode + '<span class="tr-sortl t-label">Sort</span>' +
       row('sort', [['pct', '%'], ['units', 'Units']], st.sort || 'pct', 'Sort by') + '</div>' +   // % by default (Chris, Dec 1)
