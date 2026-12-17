@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-17T14:51Z",
+ "fetched": "2026-12-17T15:13Z",
  "days": {
   "2026-12-17": [
    {
@@ -24,13 +24,13 @@
     "home": "TB",
     "start": "2026-12-18T00:00:00.000Z",
     "ag": {
-     "name": "Dustin Wolf",
+     "name": "Devin Cooley",
      "status": "projected",
      "news": null,
      "src": null
     },
     "hg": {
-     "name": "Andrei Vasilevskiy",
+     "name": "Dennis Hildeby",
      "status": "projected",
      "news": null,
      "src": null
@@ -47,7 +47,7 @@
      "src": null
     },
     "hg": {
-     "name": "Arturs Silovs",
+     "name": "Sergei Murashov",
      "status": "projected",
      "news": null,
      "src": null
@@ -168,7 +168,7 @@
      "src": null
     },
     "hg": {
-     "name": "Arturs Silovs",
+     "name": "Sergei Murashov",
      "status": "projected",
      "news": null,
      "src": null
@@ -253,7 +253,7 @@
      "src": null
     },
     "hg": {
-     "name": "Ilya Nabokov",
+     "name": "Scott Wedgewood",
      "status": "projected",
      "news": null,
      "src": null
@@ -264,7 +264,7 @@
     "home": "VGK",
     "start": "2026-12-19T03:00:00.000Z",
     "ag": {
-     "name": "Semyon Varlamov",
+     "name": "Ilya Sorokin",
      "status": "projected",
      "news": null,
      "src": null
