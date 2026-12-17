@@ -1,7 +1,24 @@
 {
- "fetched": "2026-12-17T05:03Z",
+ "fetched": "2026-12-17T05:33Z",
  "days": {
   "2026-12-17": [
+   {
+    "away": "STL",
+    "home": "BOS",
+    "start": "2026-12-18T00:00:00.000Z",
+    "ag": {
+     "name": "Joel Hofer",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Jeremy Swayman",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
    {
     "away": "CGY",
     "home": "TB",
@@ -48,23 +65,6 @@
     },
     "hg": {
      "name": "Jet Greaves",
-     "status": "projected",
-     "news": null,
-     "src": null
-    }
-   },
-   {
-    "away": "STL",
-    "home": "BOS",
-    "start": "2026-12-18T00:00:00.000Z",
-    "ag": {
-     "name": "Joel Hofer",
-     "status": "projected",
-     "news": null,
-     "src": null
-    },
-    "hg": {
-     "name": "Jeremy Swayman",
      "status": "projected",
      "news": null,
      "src": null

@@ -6937,13 +6937,14 @@
    "sel": "home",
    "sport": "nba",
    "start": "2026-12-17T02:30Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Rider",
     "Home Cooking"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nba|401937079|1h|ats|away": {
    "against": 0,
