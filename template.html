@@ -1463,7 +1463,7 @@ __THEME_HEAD__
   .pl-locked .pl-go { align-self: flex-start; }
   .pl-about { margin-top: 28px; }
   /* a trend's info circle (Chris, Dec 17): the split, Last 5 | Last 10, the games */
-  .tip-box:has(.ti) { width: 360px; }
+  .tip-box:has(.ti) { width: 360px; max-height: calc(100vh - 16px); overflow-y: auto; }   /* Last 10 can outgrow a laptop screen */
   .ti { display: block; }
   .ti-split { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
   .ti-box { display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; border: 1px solid var(--card-border); border-radius: 8px; background: var(--cell); color: var(--text); }
