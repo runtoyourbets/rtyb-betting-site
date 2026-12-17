@@ -3,7 +3,7 @@
   "1": {
    "coverage": {
     "nba": 100,
-    "ncaab": 91,
+    "ncaab": 94,
     "ncaaf": 100,
     "nfl": 100,
     "nhl": 100
@@ -80,8 +80,8 @@
   },
   "20": {
    "coverage": {
-    "nba": 93,
-    "ncaab": 80,
+    "nba": 98,
+    "ncaab": 83,
     "ncaaf": 100,
     "nfl": 100,
     "nhl": 100
@@ -133,7 +133,7 @@
   "66": {
    "coverage": {
     "nba": 100,
-    "ncaab": 89,
+    "ncaab": 91,
     "ncaaf": 100,
     "nfl": 100,
     "nhl": 0
@@ -145,8 +145,8 @@
   },
   "86": {
    "coverage": {
-    "nba": 93,
-    "ncaab": 93,
+    "nba": 95,
+    "ncaab": 92,
     "ncaaf": 100,
     "nfl": 100,
     "nhl": 100
@@ -158,20 +158,20 @@
   },
   "89": {
    "coverage": {
-    "nba": 93,
-    "ncaab": 83,
+    "nba": 100,
+    "ncaab": 88,
     "ncaaf": 100,
-    "nfl": 93,
+    "nfl": 100,
     "nhl": 0
    },
    "group": "Exchange",
-   "last_seen": "2026-12-16",
+   "last_seen": "2026-12-17",
    "name": "Novig",
    "source": "Unabated"
   },
   "ballybet": {
    "coverage": {
-    "nba": 95,
+    "nba": 100,
     "ncaab": 0,
     "ncaaf": 100,
     "nfl": 100,
@@ -197,7 +197,7 @@
   },
   "betparx": {
    "coverage": {
-    "nba": 95,
+    "nba": 100,
     "ncaab": 0,
     "ncaaf": 100,
     "nfl": 100,
@@ -210,7 +210,7 @@
   },
   "betrivers": {
    "coverage": {
-    "nba": 95,
+    "nba": 100,
     "ncaab": 77,
     "ncaaf": 100,
     "nfl": 100,
@@ -237,7 +237,7 @@
   "bovada": {
    "coverage": {
     "nba": 93,
-    "ncaab": 85,
+    "ncaab": 88,
     "ncaaf": 100,
     "nfl": 100,
     "nhl": 100
