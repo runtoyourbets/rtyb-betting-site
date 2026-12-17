@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-17T23:13Z",
+ "fetched": "2026-12-17T23:33Z",
  "days": {
   "2026-12-17": [
    {
@@ -42,8 +42,8 @@
     "start": "2026-12-18T00:00:00.000Z",
     "ag": {
      "name": "Darcy Kuemper",
-     "status": "likely",
-     "news": "Kuemper is expected to start in Pittsburgh on Thursday.",
+     "status": "confirmed",
+     "news": "Kuemper led the Kings onto the ice for warmups.",
      "src": "Zach Dooley"
     },
     "hg": {
@@ -59,9 +59,9 @@
     "start": "2026-12-18T00:00:00.000Z",
     "ag": {
      "name": "Philipp Grubauer",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Grubauer led the Kraken onto the ice for warmups.",
+     "src": "Mark Scheig"
     },
     "hg": {
      "name": "Cam Talbot",
