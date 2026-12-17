@@ -4229,6 +4229,9 @@
     var inner = img + '<span>' + esc(c.conf) + '</span>';
     return c.cslug ? '<a class="lt-conf" href="' + ROOT + SPORT_SLUG + '/conferences/' + esc(c.cslug) + '/">' + inner + '</a>' : '<span class="lt-conf">' + inner + '</span>';
   }
+  function hasBet(c) {
+    return (c.games || []).some(function(x) { var g = findGame(x.id); return g && lined(g, c.seg); });
+  }
   function ltTitle() { return tlCollege() ? 'League &amp; Conference Trends' : 'League Trends'; }
   // the All · League · Conference pills, and the conference dropdown on a conference card (its conference in the group)
   function scopeOk(c, st) { var v = st.scope || 'all'; return v === 'all' || (v === 'conf') === (c.scope === 'conf'); }
@@ -4817,7 +4820,8 @@
     var st = trState('lt'), k = st.seg, slate = (TR.slates || {})[o.key] || { cards: [] };
     // why the view is empty (Chris, Dec 17: "seeing nothing" with Power conferences picked): trends hidden by the
     // conference dropdown, or by the Segment filters, get a line and a button instead of "No trends meet our bar"
-    slate = Object.assign({}, slate, { cards: (slate.cards || []).filter(function(c) { return scopeOk(c, st); }) });
+    // nothing to bet, no card (Chris, Dec 17): a card needs at least one of its games on the page (lined in its segment)
+    slate = Object.assign({}, slate, { cards: (slate.cards || []).filter(function(c) { return scopeOk(c, st) && hasBet(c); }) });
     var full = slate, hint = null;
     if (confOn() && confCur()) {   // the conference dropdown: only its games' rows (a card with none drops)
       var ids = {};
