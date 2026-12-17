@@ -278,6 +278,9 @@
 "espn-2341": {
 "dark": true
 },
+"espn-2355": {
+"dark": false
+},
 "espn-236": {
 "dark": false
 },
@@ -517,6 +520,9 @@
 },
 "espn-2882": {
 "dark": true
+},
+"espn-2890": {
+"dark": false
 },
 "espn-2900": {
 "dark": false

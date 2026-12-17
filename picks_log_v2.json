@@ -6561,14 +6561,15 @@
    "sel": "home",
    "sport": "nba",
    "start": "2026-12-17T00:30Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Plus",
     "Rider",
     "Hot",
     "Road Weary"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.885
   },
   "nba|401910125|1q|total|lo": {
    "against": 0,
@@ -12271,12 +12272,13 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-17T01:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Over",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "ncaab|401911950|1h|total|lo": {
    "against": 0,
@@ -17092,13 +17094,14 @@
    "sel": "lo",
    "sport": "ncaab",
    "start": "2026-12-17T01:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Plus",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 1.0
   },
   "ncaab|401921135|1h|total|lo": {
    "against": 0,
@@ -21192,6 +21195,109 @@
    ],
    "tier": "B",
    "units": -1.0
+  },
+  "ncaab|401926075|1h|ats|home": {
+   "against": 0,
+   "agree": 3,
+   "align": "Aligned",
+   "away": "southern-jaguars",
+   "close": {
+    "line": -15.5,
+    "price": -112
+   },
+   "clv": 0.0045,
+   "clv_line": 0.0,
+   "date": "2026-12-16",
+   "evidence": [
+    "E1",
+    "E4",
+    "E6"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401926075",
+   "home": "oregon-ducks",
+   "id": "ncaab|401926075|1h|ats|home",
+   "line": -15.5,
+   "lines": [
+    "SOU 1H ats, season badge 25% (2-6) +3.60u",
+    "SOU 1H ats, 5 straight L",
+    "SOU 1H ats, Away 2-6"
+   ],
+   "mkt": "ats",
+   "net": 5,
+   "other": null,
+   "pick": "ORE 1H Spread -15.5",
+   "posted": "2026-12-16T05:18Z",
+   "price": -110,
+   "says": [
+    "SOU has covered the 1st-half spread in just 2 of 8 this season (25%).",
+    "SOU has failed to cover 5 straight 1st-half spreads.",
+    "SOU has covered the 1st-half spread in just 2 of 8 on the road."
+   ],
+   "seg": "1h",
+   "sel": "home",
+   "sport": "ncaab",
+   "start": "2026-12-17T03:30Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider",
+    "Road Weary"
+   ],
+   "tier": "B"
+  },
+  "ncaab|401926075|game|total|hi": {
+   "against": 0,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "southern-jaguars",
+   "close": {
+    "line": 155.5,
+    "price": -105
+   },
+   "clv": 0.0,
+   "clv_line": 0.0,
+   "date": "2026-12-16",
+   "evidence": [
+    "E1",
+    "E1",
+    "E3",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401926075",
+   "home": "oregon-ducks",
+   "id": "ncaab|401926075|game|total|hi",
+   "line": 155.5,
+   "lines": [
+    "ORE GAME total, season badge 70% (7-3) +3.51u",
+    "SOU GAME total, leans O 5 of 8",
+    "ORE GAME total, Last 10 70% (7-3) +3.51u"
+   ],
+   "mkt": "total",
+   "net": 5,
+   "other": null,
+   "pick": "Game Over 155.5",
+   "posted": "2026-12-16T05:18Z",
+   "price": -105,
+   "says": [
+    "ORE has gone Over in 7 of 10 this season (70%).",
+    "SOU has gone Over in 5 of 8 this season.",
+    "Matchup: both teams lean Over (Fireworks).",
+    "ORE has gone Over in 7 of its last 10 (70%)."
+   ],
+   "seg": "game",
+   "sel": "hi",
+   "sport": "ncaab",
+   "start": "2026-12-17T03:30Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Hot"
+   ],
+   "tier": "B"
   },
   "ncaab|401926148|game|ats|away": {
    "against": 0,
