@@ -4772,11 +4772,11 @@
     var college = D.sport === 'ncaab' || D.sport === 'ncaaf' || D.sport === 'ncaabase';
     return allCards(trSort(slate.cards.filter(function(c) { return !(college && c.mk === 'ml'); })));
   }
-  function ltAll(o, st, slate) {
+  function ltAll(o, st, slate, hint) {
     var html = '<section class="trends-page-section" id="league-trends"><div class="tph"><div><h2>League Trends</h2></div></div>' + trFilters('lt');
     var cards = trAllCards(slate);
     if (!o.games.length) return html + '<div class="no-games-note">No ' + esc(D.label) + ' games ' + esc(o.none) + '.</div></section>';
-    if (!cards.length) return html + noTrendsCard(o, trSegs()[0].key) + '</section>';
+    if (!cards.length) return html + noTrendsCard(o, trSegs()[0].key, hint) + '</section>';
     return html.replace('id="league-trends"', 'id="league-trends" data-sort="' + (st.sort || 'pct') + '"') + ltPaged(cards, st) + '</section>';
   }
   // the cards so far (st.shown), then More; past TR_OPEN the Running Tab lock
@@ -4788,8 +4788,18 @@
     else if (cards.length > open) html += lockedTrends(cards.slice(open));
     return html;
   }
+  // the cards the current view shows (mode, segment, market, side), before paging
+  function ltView(slate, st) {
+    if (st.mode === 'all') return trAllCards(slate);
+    var k = st.seg, cards = slate.cards.filter(function(c) { return (k === 'all' || c.seg === k) && (st.mkt === 'all' || c.mk === st.mkt); });
+    if (st.side !== 'all') cards = cards.filter(function(c) { return (c.games || []).some(function(x) { return x.side === st.side; }); });
+    return cards;
+  }
   function ltSection(o) {
     var st = trState('lt'), k = st.seg, slate = (TR.slates || {})[o.key] || { cards: [] };
+    // why the view is empty (Chris, Dec 17: "seeing nothing" with Power conferences picked): trends hidden by the
+    // conference dropdown, or by the Segment filters, get a line and a button instead of "No trends meet our bar"
+    var full = slate, hint = null;
     if (confOn() && confCur()) {   // the conference dropdown: only its games' rows (a card with none drops)
       var ids = {};
       o.games.forEach(function(g) { ids[String(g.id)] = 1; });
@@ -4797,7 +4807,13 @@
         return Object.assign({}, c, { games: (c.games || []).filter(function(x) { return ids[String(x.id)]; }) });
       }).filter(function(c) { return c.games.length; }) });
     }
-    if (st.mode === 'all') return ltAll(o, st, slate);
+    if (!ltView(slate, st).length) {
+      var g = tlGroups().filter(function(x) { return x.v === confCur(); })[0];
+      var byConf = slate !== full ? ltView(full, st).length : 0;
+      if (byConf) hint = { conf: g ? g.label : 'this conference', n: byConf };
+      else if (st.mode !== 'all' && trAllCards(slate).length) hint = { filt: true, n: trAllCards(slate).length };
+    }
+    if (st.mode === 'all') return ltAll(o, st, slate, hint);
     var cards = slate.cards.filter(function(c) { return (k === 'all' || c.seg === k) && (st.mkt === 'all' || c.mk === st.mkt); });
     if (st.side !== 'all') cards = cards.map(function(c) {
       return Object.assign({}, c, { games: (c.games || []).filter(function(x) { return x.side === st.side; }) });
@@ -4806,7 +4822,7 @@
     if (st.mkt === 'all') cards = allCards(cards);
     var html = '<section class="trends-page-section" id="league-trends" data-sort="' + (st.sort || 'pct') + '"><div class="tph"><div><h2>League Trends</h2></div></div>' + trFilters('lt');
     if (!o.games.length) html += '<div class="no-games-note">No ' + esc(D.label) + ' games ' + esc(o.none) + '.</div>';
-    else if (!cards.length) html += noTrendsCard(o, k);
+    else if (!cards.length) html += noTrendsCard(o, k, hint);
     else html += ltPaged(cards, st);   // 3, then More (Chris, Nov 30)
     return html + '</section>';
   }
@@ -4826,8 +4842,12 @@
   var TR_OPEN = 6, TR_PHONE = 3, MT_GAMES = 1000;   // all drawn: the shared pager (assets/access.js) shows 3, then More / Less (Chris, Dec 2)
   // No card qualifies: early in the season it says when they start; last
   // season's strongest trends (trends.json lastSeason) open in place
-  function noTrendsCard(o, k) {
-    var most = 0, seqs = teamSeqs(o.before, k);
+  function noTrendsCard(o, k, hint) {
+    var most = 0, seqs = teamSeqs(o.before, k), word = function(n) { return n + ' trend' + (n === 1 ? '' : 's'); };
+    if (hint && hint.conf) return '<div class="st-card tr-none"><p>' + esc('No trends for ' + hint.conf + ' games ' + o.none + '. ' +
+      word(hint.n) + ' in other conferences.') + '</p><button type="button" class="tr-link" data-conf-all>Show all conferences &rarr;</button></div>';
+    if (hint && hint.filt) return '<div class="st-card tr-none"><p>' + esc('No trends for these filters ' + o.none + '. ' +
+      word(hint.n) + ' in other segments and markets.') + '</p><button type="button" class="tr-link" data-tr-showall>Show all trends &rarr;</button></div>';
     Object.keys(seqs).forEach(function(t) { most = Math.max(most, seqs[t].ml.length); });
     var msg = most < 10 ? 'League trends start once teams have played 10 games.' : 'No trends meet our bar ' + o.none + '.' + (o.today ? ' Check back tomorrow.' : '');
     var prior = TR.lastSeason;
@@ -4876,6 +4896,10 @@
         if (rest) rest.hidden = false;
         all.remove();
       };
+      var ca = box.querySelector('[data-conf-all]');
+      if (ca) ca.onclick = function() { confSet(''); draw(); };
+      var sa = box.querySelector('[data-tr-showall]');
+      if (sa) sa.onclick = function() { var st = trState('lt'); st.mode = 'all'; st.shown = TR_ALL_FIRST; box.innerHTML = ltSection(o); ltWire(); };
       var ls = box.querySelector('[data-last-season]');
       if (ls) ls.onclick = function() {
         var st = trState('lt'), lb = document.getElementById('trLastSeason');
