@@ -11,7 +11,7 @@ Fully automated: it drafts, runs its checks and publishes on its own (same as Ru
 ## Byline
 
 - By RTYB Betting Staff, linked to /betting-staff/. Never CD or DJ: those bylines are for opinion pieces.
-- Every Picks of the Day article is listed on the staff page with its graded record.
+- Every Picks of the Day article is listed on the staff page.
 
 ## Early segments only
 
@@ -56,7 +56,7 @@ The segment comes right after the sport, which is how people search it.
 2. One pick per game. When a game has two, keep the higher one in this order.
 3. The order: Stacked first, then by tier (A, then B), then by points, then by win rate.
 4. **Daily:** up to 5 picks. **NFL week:** up to 8. **Bowl day:** every bowl game that has a pick.
-5. The pick's line and price are frozen at publish time. That's the number it's graded at, same as Best Bets.
+5. The pick's line and price are frozen at publish time, the number the trends were checked against.
 
 ## What each pick shows
 
@@ -73,9 +73,8 @@ The segment comes right after the sport, which is how people search it.
 2. The picks, in the order above.
 3. One short paragraph tying the card together (for example: three of five picks are home favorites in the 1st Quarter).
    Bold the teams. No more than 3 sentences.
-4. The staff's record for this sport's Picks of the Day: record, units, win rate.
-5. Links: the sport's Picks page, Trends, Odds, Best Bets for the same games, the matchup pages.
-6. 21+ line.
+4. Links: the sport's Picks page, Trends, Odds, Best Bets for the same games, the matchup pages.
+5. 21+ line.
 
 ## Writing rules
 
@@ -93,11 +92,12 @@ The article publishes on its own unless a check fails. Then it stays a draft and
 - Every number in the text appears in the facts.
 - No en or em dashes, no banned words.
 
-## Grading and records
+## No records (Chris, Dec 17)
 
-- Each pick is graded after its segment ends, at the frozen line and price.
-- The article shows the results once its games are final (win, loss or push, plus units).
-- Records by sport and overall live on the staff page and the sport's Picks page.
+- The records shown are the trends behind each pick, before the game. Never a record of our own picks, on the
+  article, the staff page, the Picks pages or anywhere else (same as Best Bets: best_bets.SHOW_RECORD False).
+- No win / loss marks on past articles. The reader decides whether to follow or fade.
+- Picks are still graded quietly in the data, so we can see what's working. That never shows on the site.
 
 ## Where it shows up
 
@@ -110,13 +110,12 @@ The article publishes on its own unless a check fails. Then it stays a draft and
 - Title: "1st Half Parlay of the Day: Thursday, Dec 17" (cross-sport). NFL weekly: "NFL Week 15 1st Half Parlay Picks".
 - URL: /parlays/2026-12-17/ and /nfl/parlays/2026-week-15/.
 - Early segments only, one leg per game, never two legs from the same game (many books won't take correlated legs).
-- Same byline, checks, grading and sitemap as Picks of the Day.
-- Still to decide: how legs are chosen, how many legs, odds range, free or Premium, and whether the record shows.
+- Same byline, checks and sitemap as Picks of the Day. No record shown.
+- Still to decide: how legs are chosen, how many legs, odds range, free or Premium.
 
 ## Open questions for this afternoon
 
 1. Free or Premium: are all the picks free, or the first few free (the Picks page shows 3 free)?
 2. Publish time: 10:00 AM ET, or earlier for the Telegram card at 8:00?
 3. The floor: is 3 games with a pick right, or higher for college basketball (huge slates)?
-4. Show the staff record from day one, or wait until there's a sample?
-5. The parlay formula.
+4. The parlay formula.
