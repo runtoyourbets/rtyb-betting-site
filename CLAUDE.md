@@ -877,5 +877,7 @@ a soft purple band (`--title-bg`) across the top with the title in label style
 - best_bets.AUTHORS: CD covers the pros (NBA, NFL, NHL, MLB, WNBA) at /best-bets/cd/; Donovan James (DJ) covers college
   (NCAAB, NCAAF, College Baseball) at /best-bets/dj/. Picked by sport; an article's own "author" (cd, dj, staff) wins.
   Both are pen names: bios describe the coverage only, never an invented career, school or past job.
+  Bylines (Chris, Dec 17 noon): DJ's gold circle (.bb-av "DJ") then "by Donovan James"; CD no circle; no beat line under
+  the name. Author page titles: "Donovan James aka DJ" with the circle, "CD".
 - The RTYB Betting Staff writes Run It Back and any article set to author "staff": /betting-staff/ (scripts/staff_page.py),
   linked from the Run It Back byline. NewsArticle data names the Person (CD or DJ) plus the staff Organization.

@@ -56,7 +56,7 @@ AUTHORS = {
     'cd': {'dir': AUTHOR_DIR, 'name': 'CD', 'by': 'CD', 'sub': 'Pro Sports', 'sports': ('nba', 'nfl', 'nhl', 'mlb', 'wnba'),
            'title': f'{AUTHOR}: Best Bets Record and Picks | Run To Your Bets',
            'desc': 'CD, founder of Run To Your Bets, covers the pros: every NBA, NFL, NHL and MLB Best Bet he has written, graded at the posted price.'},
-    'dj': {'dir': 'best-bets/dj/', 'name': 'Donovan James', 'by': 'Donovan James', 'sub': 'College Sports', 'sports': ('ncaab', 'ncaaf', 'ncaabase'),
+    'dj': {'dir': 'best-bets/dj/', 'name': 'Donovan James', 'by': 'Donovan James', 'av': 'DJ', 'h1': 'Donovan James aka DJ', 'sub': 'College Sports', 'sports': ('ncaab', 'ncaaf', 'ncaabase'),
            'title': 'Donovan James (DJ): College Football & Basketball Best Bets | Run To Your Bets',
            'desc': 'Donovan James (DJ) covers college sports for Run To Your Bets: every college football, basketball and baseball Best Bet he has written, graded at the posted price.'},
     # an article set to author "staff" (any sport): its page is staff_page.py's /betting-staff/, not an author page here
@@ -815,9 +815,12 @@ def byline(a, root):
     stamp = f'Published {when_txt(a.get("published"))}' if pub else ''
     if upd and pub and (upd - pub).total_seconds() > 600:
         stamp += f' &middot; Updated {upd.astimezone(ET).strftime("%-I:%M %p ET")}'
-    au = AUTHORS[author_of(a)]
-    return (f'<div class="bb-by"><a class="bb-by-cd" href="{root}{au["dir"]}">'   # no circle (Chris, Dec 14)
-            f'<span><span class="bb-by-name">by {esc(au["by"])}</span><span class="bb-by-sub">{esc(au["sub"])}</span></span></a>'
+    who = author_of(a)
+    au = AUTHORS[who]
+    # DJ: his circle, then "by Donovan James"; CD: no circle (Chris, Dec 14); no beat line under the name (Chris, Dec 17)
+    av = f'<span class="bb-av" aria-hidden="true">{esc(au["av"])}</span>' if au.get('av') else ''
+    return (f'<div class="bb-by"><a class="bb-by-cd" href="{root}{au["dir"]}">{av}'
+            f'<span><span class="bb-by-name">by {esc(au["by"])}</span></span></a>'
             f'<span class="bb-by-when">{stamp}</span></div>')
 
 
@@ -1009,14 +1012,14 @@ def author_html(arts, root, now_utc, who='cd'):
             'document.querySelectorAll(".bb-au-pills [data-sp]").forEach(function(b){b.addEventListener("click",function(){sp=b.getAttribute("data-sp");n=6;'
             'document.querySelectorAll(".bb-au-pills [data-sp]").forEach(function(x){x.classList.toggle("on",x===b);});draw();});});'
             'if(m)m.addEventListener("click",function(){n+=6;draw();});draw();})();</script>')
-    name = 'Donovan James <span class="bb-au-aka">(DJ)</span>' if who == 'dj' else esc(au['name'])
+    av = f'<span class="bb-av bb-au-av" aria-hidden="true">{esc(au["av"])}</span>' if au.get('av') else ''
     h, about = ABOUT[who]
     ld = json.dumps({'@context': 'https://schema.org', '@type': 'ProfilePage', 'url': seo_url() + au['dir'],
                      'mainEntity': {'@type': 'Person', 'name': au['name'], 'alternateName': 'DJ' if who == 'dj' else None,
                                     'url': seo_url() + au['dir'], 'description': au['desc'],
                                     'worksFor': {'@type': 'Organization', 'name': 'Run To Your Bets', 'url': seo_url()}}},
                     ensure_ascii=False).replace(', "alternateName": null', '').replace('</', '<\\/')
-    return (f'<div class="bb-hub bb-author"><h1 class="pv-h1 bb-hub-h1">{name} <span class="bb-au-sep">|</span> {esc(au["sub"])}</h1>'
+    return (f'<div class="bb-hub bb-author"><div class="bb-au-head">{av}<h1 class="pv-h1 bb-hub-h1">{esc(au.get("h1") or au["name"])}</h1></div>'
             + pills
             + (f'<div class="bb-grid bb-grid-3" id="bbAuGrid">{cards}</div>{more}' if live else '<p class="bb-note">His first Best Bets are on the way.</p>')
             + (record_block(live, now_utc).replace('{root}', root).replace(f'<a href="{root}{AUTHOR_DIR}">CD&rsquo;s page &rarr;</a>', '') if SHOW_RECORD else '')
