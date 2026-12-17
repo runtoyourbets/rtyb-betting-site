@@ -1,8 +1,8 @@
 """
-Telegram's morning card (Chris, Dec 9): today's slate, 1 free pick, the 3 hottest
+Telegram's morning card (Chris, Dec 9): today's slate, the Matchup of the Day (Dec 17), 1 free pick, the 3 hottest
 trends, the 3 longest streaks and the biggest line moves, from the same data and
 functions as the home page (front.py), so the card never says more than the site
-shows a guest.
+shows a guest. Every game links its matchup page and the free pick its sport's Picks page (Dec 17).
 
 Approve first (Chris, Dec 9: "I'll approve when I join in the morning"):
   --draft    build today's card, save it to data_feed/telegram_drafts/{date}-morning.json
@@ -34,6 +34,73 @@ ICON = {'nba': '🏀', 'ncaab': '🏀', 'wnba': '🏀', 'nfl': '🏈', 'ncaaf': 
 
 def e(s):
     return html.escape(str(s), quote=False)
+
+
+def link(url, text):
+    """A link to the page the line is about (Chris, Dec 17: posts link the page, not just the home page)."""
+    return f'<a href="{e(url)}">{text}</a>' if url else text
+
+
+def matchup_url(sp, g):
+    try:
+        import h2h
+        p = h2h.path(sp.sp, sp.doc, g['away'], g['home'])
+    except Exception:
+        p = None
+    return SITE + p.lstrip('/') if p else ''
+
+
+def picks_url(sp):
+    return f"{SITE}{sp.sp['slug']}/picks/"
+
+
+def game_link(sp, g):
+    """'DAL @ PHI', linked to the matchup page."""
+    return link(matchup_url(sp, g), f"{e(sp.code(g['away']))} @ {e(sp.code(g['home']))}")
+
+
+def motd(S, now):
+    """Matchup of the Day (Chris, Dec 17, for Telegram): tonight's game with the most trends behind one bet
+    (front.motd_pick, hub.py's rule), its bet, its top trends, a link to the matchup page."""
+    try:
+        got = front.motd_pick(S, now)
+    except Exception as x:
+        print('motd:', x)
+        return ''
+    if not got:
+        return ''
+    sp, m, g = got
+    if started(g, now):
+        return ''
+    rows = [f"{ICON.get(sp.key, '')} {e(sp.label)} · {game_link(sp, g)} · {e(when(g.get('start') or m.get('start'), now))}",
+            f"Trend to watch: <b>{e(m.get('bet') or '')}</b>" + (f" · {e(m['label'])}" if m.get('label') else '')]
+    for t in (m.get('trends') or [])[:3]:
+        txt, rec = t.get('text') or '', t.get('rec') or ''
+        rows.append(f"• {e(txt)}" + (f": {e(rec)}" if rec and rec not in txt else ''))
+    url = matchup_url(sp, g)
+    if url:
+        rows.append(link(url, 'Full matchup →'))
+    return '\n'.join(rows)
+
+
+def best_bets(now, hours=48):
+    """Our Best Bets still to start in the next two days, each linked to its article (Dec 17)."""
+    import best_bets as bb
+    out = []
+    for a in bb.front_order([a for a in bb.load() if bb.on_front(a, now)]):
+        t = front.parse(a.get('start'))
+        if not t or (t - now).total_seconds() > hours * 3600:
+            continue
+        b = bb.lead_bet(a)
+        try:
+            spx = bb.sport_of(a['sport'])
+            bet = bb.bet_label(spx, bb.with_team(a, b), short=True) if b else ''
+            game = f"{spx.code(a['away'])} @ {spx.code(a['home'])}"
+        except Exception:
+            bet, game = '', a.get('game') or ''
+        out.append(f"{ICON.get(a['sport'], '')} {link(SITE + bb.page_dir(a), e(game))} · {e(when(a.get('start'), now))}"
+                   + (f"\n    <b>{e(bet)}</b>" if bet else ''))
+    return out
 
 
 def started(g, now):
@@ -84,9 +151,10 @@ def free_pick(S, now, prefer=None):
         return ''
     t = when(p.get('start'), now)
     why = (p.get('says') or [''])[0]
-    return (f"{ICON.get(sp.key, '')} {e(sp.label)} · {e(sp.code(p['away']))} @ {e(sp.code(p['home']))} · {e(t)}\n"
+    return (f"{ICON.get(sp.key, '')} {e(sp.label)} · {game_link(sp, p)} · {e(t)}\n"
             f"<b>{e(picks_pages.picks_v2.line_words(p['pick'], sp.key))} {e(picks_pages.price_txt(p['price']))}</b>"
-            + (f"\n<i>{e(why)}</i>" if why else ''))
+            + (f"\n<i>{e(why)}</i>" if why else '')
+            + f"\n{link(picks_url(sp), 'All of today’s ' + e(sp.label) + ' picks →')}")
 
 
 def trends(S, now, n=3):
@@ -97,7 +165,7 @@ def trends(S, now, n=3):
         num = front.bet_num(c, x, g)
         bet = (f"{sp.code(g[x['side']])} {num}".strip() if x.get('side') else (x.get('label') or '').split(' · ')[0])
         out.append(f"{ICON.get(sp.key, '')} {e(c['title'])}: <b>{round(c['rate'] * 100)}%</b> ({c['w']}-{c['l']})\n"
-                   f"    → {e(sp.code(g['away']))} @ {e(sp.code(g['home']))}: {e(bet)}")
+                   f"    → {game_link(sp, g)}: {e(bet)}")
     return out
 
 
@@ -109,7 +177,7 @@ def streaks(S, now, n=3):
             continue
         opp = g['home' if side == 'away' else 'away']
         line = front.streak_line(sp, x['m'], x['st'], x['k'])
-        out.append(f"{ICON.get(sp.key, '')} <b>{e(sp.code(g[side]))}</b> {e(line)} · {'@' if side == 'away' else 'vs'} {e(sp.code(opp))} {e(when(g.get('start'), now))}")
+        out.append(f"{ICON.get(sp.key, '')} <b>{e(sp.code(g[side]))}</b> {e(line)} · {link(matchup_url(sp, g), ('@ ' if side == 'away' else 'vs ') + e(sp.code(opp)))} {e(when(g.get('start'), now))}")
         if len(out) == n:
             break
     return out
@@ -143,7 +211,7 @@ def line_moves(S, now, n=2):
                     else:
                         what = f"{seg_name.get(seg, seg)} total {'up' if x['d'] > 0 else 'down'} {x['pts']:g}"
                         detail = f"{x['o'][0]:g} → {x['n'][0]:g}"
-                    found.append((x['pts'], f"{ICON.get(sp.key, '')} {e(gm['a'])} @ {e(gm['h'])} {e(what)} ({e(detail)})"))
+                    found.append((x['pts'], f"{ICON.get(sp.key, '')} {link(matchup_url(sp, g), e(gm['a']) + ' @ ' + e(gm['h']))} {e(what)} ({e(detail)})"))
     found.sort(key=lambda f: -f[0])
     return [t for _, t in found[:n]]
 
@@ -156,6 +224,12 @@ def build(now=None):
     sl = slate_line(S, now)
     if sl:
         parts.append(f"📅 Today: {e(sl)}")
+    mo = motd(S, now)
+    if mo:
+        parts.append(f"⭐ <b>Matchup of the Day</b>\n{mo}")
+    bb_rows = best_bets(now)
+    if bb_rows:
+        parts.append('📝 <b>Best Bets</b> (full write-ups)\n' + '\n'.join(bb_rows))
     fp = free_pick(S, now, prefer='nfl')
     if fp:
         parts.append(f"🎯 <b>Free pick</b>\n{fp}")
