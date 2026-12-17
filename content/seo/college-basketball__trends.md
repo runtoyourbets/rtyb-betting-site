@@ -11,7 +11,11 @@ Run To Your Bets grades every College Basketball first half trend every night. A
 ### The two sections
 
 - **League Trends:** situations across the whole league, with the games today that fit them.
-- **Matchup Trends:** today's games, grouped by what kind of game it looks like: Fireworks, Lockdown, Heavyweights, Dumpster Fire, Mismatch and Tug of War. Streaks have their own page.
+- **Matchup Trends:** today's games, grouped by what kind of game it looks like. Streaks have their own page.
+
+### The matchup types
+
+MATCHUP_LABELS:ncaab
 
 ### Example
 

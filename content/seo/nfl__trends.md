@@ -11,7 +11,11 @@ Run To Your Bets grades every NFL first quarter and first half trend every night
 ### The two sections
 
 - **League Trends:** situations across the whole league, with the games this week that fit them.
-- **Matchup Trends:** this week's games, grouped by what kind of game it looks like: Fireworks, Lockdown, Heavyweights, Dumpster Fire, Mismatch and Tug of War. Streaks have their own page.
+- **Matchup Trends:** this week's games, grouped by what kind of game it looks like. Streaks have their own page.
+
+### The matchup types
+
+MATCHUP_LABELS:nfl
 
 ### Example
 

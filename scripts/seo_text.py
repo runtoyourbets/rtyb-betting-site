@@ -225,11 +225,37 @@ def about_html(md, root, h1s):
     m = re.match(r'\s*##\s+(.*)\n?', md)
     head, rest = (m.group(1).strip(), md[m.end():]) if m else ('About this page', md)
     out = guides.headers(other_rows(more_pills(daily.to_html(rest), h1s)))
+    if 'MATCHUP_LABELS:' in out:   # the Trends pages: each matchup type with its icon and what it means (Chris, Dec 17)
+        out = re.sub(r'<p>\s*MATCHUP_LABELS:([a-z]+)\s*</p>', lambda m: matchup_labels_html(m.group(1)), out)
     if 'PERSONAS_GUIDE' in out:   # the Picks pages: personas with their icons (bettor_types.guide_html, Chris Dec 17)
         import bettor_types
         out = re.sub(r'<p>\s*PERSONAS_GUIDE\s*</p>', bettor_types.guide_html(), out)
     return (f'<details class="how-to-read seo-about"><summary><h2>{daily.inline(head)}</h2><i class="htr-caret" aria-hidden="true">&#9662;</i></summary>'
             f'<div class="gd-page"><div class="dp-body">{guides.rooted(out, root)}</div></div></details>')
+
+
+def matchup_labels_html(key):
+    """Every matchup type a sport's Trends page uses (content/definitions.json, label:*), its icon in a gold box and
+    its definition, in the same rows as the Picks pages' personas (.bt-howto)."""
+    try:
+        with open(os.path.join(ROOT, 'content', 'definitions.json'), encoding='utf-8') as f:
+            entries = json.load(f).get('entries') or {}
+    except (OSError, ValueError):
+        return ''
+    sp = sports.BY_KEY.get(key)
+    if not sp:
+        return ''
+    seg = sports.SEGMENT_WORDS.get(sp['segments'][0]['key'], 'opening segment') if sp.get('segments') else 'game'
+    rows = []
+    for k, x in entries.items():
+        if not k.startswith('label:') or x.get('status') != 'live' or key not in (x.get('sports') or []):
+            continue
+        name = x.get('name') or ''
+        icon, _, word = name.partition(' ')
+        text = (x.get('short') or '').replace('{segment}s', seg + 's').replace('{segment}', seg)
+        rows.append(f'<div class="bt-h-row"><span class="bt-ic bt-emo" aria-hidden="true">{esc(icon)}</span>'
+                    f'<div class="bt-h-txt"><b>{esc(word)}</b><p>{esc(text)}</p></div></div>')
+    return f'<div class="bt-howto">{"".join(rows)}</div>' if rows else ''
 
 
 def place_about(page_html, block):

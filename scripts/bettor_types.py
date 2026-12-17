@@ -361,6 +361,6 @@ def guide_html():
     """'How to read the Picks' in each Picks page's About block (Chris, Dec 17): every persona with its icon and
     the info circle's text (TIPS), Stacked first. seo_text swaps the PERSONAS_GUIDE line for it."""
     rows = [('stacked', 'Stacked', stack_icon('bt-ic'))] + [(k, n, icon(k)) for k, n, *_ in PERSONAS]
-    return ('<div class="bt-guide">' + ''.join(
-        f'<div class="bt-g-row">{ic}<div><b>{esc(n)}</b><p>{esc(TIPS[k])}</p></div></div>' for k, n, ic in rows)
+    return ('<div class="bt-howto">' + ''.join(
+        f'<div class="bt-h-row">{ic}<div class="bt-h-txt"><b>{esc(n)}</b><p>{esc(TIPS[k])}</p></div></div>' for k, n, ic in rows)
         + '</div>')
