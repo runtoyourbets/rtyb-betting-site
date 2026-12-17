@@ -4,7 +4,8 @@ trends, the 3 longest streaks and the biggest line moves, from the same data and
 functions as the home page (front.py), so the card never says more than the site
 shows a guest. Every game links its matchup page and the free pick its sport's Picks page (Dec 17).
 
-Approve first (Chris, Dec 9: "I'll approve when I join in the morning"):
+Posts on its own since Dec 17 (Chris: "make that automatic"): the refresh runs --draft --if-due --auto from 8:00 AM ET,
+which posts the card and sends Chris a copy. Without --auto it is the old approve-first flow (Dec 9):
   --draft    build today's card, save it to data_feed/telegram_drafts/{date}-morning.json
              and send it privately to Chris (config/telegram.json review_chat) with
              "Approve: Actions > Telegram post > publish"
@@ -273,6 +274,8 @@ def main():
     ap.add_argument('--print', action='store_true')
     ap.add_argument('--if-due', action='store_true',
                     help="the refresh's daily draft (Chris, Dec 10): only from 8:00 AM ET (Chris, Dec 12; was 10:30), and only if today has none yet")
+    ap.add_argument('--auto', action='store_true',
+                    help="with --draft (Chris, Dec 17: \"make that automatic\"): post the card to the channel right away, then send Chris a copy")
     a = ap.parse_args()
     now = datetime.now(timezone.utc)
     if a.print:
@@ -289,6 +292,16 @@ def main():
         with open(draft_path(now), 'w', encoding='utf-8') as f:
             json.dump({'made': now.strftime('%Y-%m-%dT%H:%MZ'), 'text': text, 'posted': None}, f, indent=1, ensure_ascii=False)
         review = config().get('review_chat')
+        if a.auto:
+            msg = telegram_post.post(text, kind='morning')
+            with open(draft_path(now), 'w', encoding='utf-8') as f:
+                json.dump({'made': now.strftime('%Y-%m-%dT%H:%MZ'), 'text': text, 'posted': now.strftime('%Y-%m-%dT%H:%MZ'),
+                           'message_id': msg.get('message_id'), 'auto': True}, f, indent=1, ensure_ascii=False)
+            if review:
+                telegram_post.api('sendMessage', {'chat_id': review, 'text': '✅ Posted to the channel automatically:\n\n' + text,
+                                                  'parse_mode': 'HTML', 'disable_web_page_preview': 'true'})
+            print(f"posted message {msg.get('message_id')}")
+            return
         if review:
             telegram_post.api('sendMessage', {'chat_id': review, 'text': '📝 Draft for the channel. To post it: GitHub > Actions > Telegram post > Run workflow > publish.\n\n' + text,
                                               'parse_mode': 'HTML', 'disable_web_page_preview': 'true'})

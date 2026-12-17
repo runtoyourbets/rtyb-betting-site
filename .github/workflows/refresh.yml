@@ -156,13 +156,13 @@ jobs:
       - name: Run It Back play-by-play (ESPN, last night's finals; Chris Dec 15; never stops the refresh)
         run: python3 scripts/fetch_espn_pbp.py || echo "pbp fetch failed; will retry next run"
 
-      - name: Telegram morning draft (from 8:00 AM ET, Chris Dec 12; once a day; sent to Chris to approve)
+      - name: Telegram morning card (from 8:00 AM ET, once a day; posts on its own since Dec 17)
         # Chris, Dec 10: GitHub skipped the Telegram workflow's 10:30 schedule, so the refresh
-        # (every 10 minutes) makes the draft once it's due; it never posts to the channel, and a
-        # failure never stops the refresh.
+        # (every 10 minutes) makes the card once it's due. Since Dec 17 (Chris: "make that automatic")
+        # it posts it to the channel and sends Chris a copy; a failure never stops the refresh.
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-        run: python3 scripts/telegram_card.py --draft --if-due || echo "telegram draft failed; will retry next run"
+        run: python3 scripts/telegram_card.py --draft --if-due --auto || echo "telegram card failed; will retry next run"   # --auto: posts it too (Chris, Dec 17)
       - name: Preview drafts (from 8 AM ET; the recap is switched off)
         # Claude writes each sport's Preview (and the all-sports one for the home page) once a day, as a draft
         # in content/drafts/ for someone to approve; nothing is published
