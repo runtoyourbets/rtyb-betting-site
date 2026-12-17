@@ -349,8 +349,15 @@
       var rows = recent.map(function(e, i) {
         var r = segRes(e.g, c.k) || {}, sc = r.sc && r.sc.length === 2 ? (e.home ? r.sc[1] + '-' + r.sc[0] : r.sc[0] + '-' + r.sc[1]) : '', h = hit(e);
         return '<span class="ti-row"' + (i >= 5 ? ' data-ti-x hidden' : '') + '><span class="ti-d">' + esc(e.d.slice(5).replace('-', '/')) + '</span><span class="ti-g">' +
-          esc((e.home ? 'vs ' : '@ ') + cd(e.opp)) + '<span class="ti-m">' + esc(cd(c.slug) + ' ' + (e.home ? 'home' : 'road')) + '</span></span><span class="ti-sc">' + esc(sc) + '</span><span class="ti-r ti-' + h.toLowerCase() + '">' + h + '</span></span>';
+          esc((e.home ? 'vs ' : '@ ') + cd(e.opp)) + '<span class="ti-m">' + esc(cd(c.slug) + ' ' + (e.home ? 'home' : 'road')) + '</span></span><span class="ti-sc">' + esc(sc) + '</span>' + res(e, h) + '</span>';
       }).join('');
+      // totals and team totals read O / U (warm / purple); BTTS and NRFI / YRFI Y / N; the rest W / L (Chris, Dec 17)
+      function res(e, h) {
+        var raw = (e.res[c.m] || {}).r;
+        if (c.m === 'total' || c.m === 'tt') return '<span class="ti-r ti-' + (raw === 'W' ? 'o' : 'u') + '">' + (raw === 'W' ? 'O' : 'U') + '</span>';
+        if (c.m === 'btts' || c.m === 'rfi') return '<span class="ti-r ti-' + (raw === 'W' ? 'o' : 'u') + '">' + (raw === 'W' ? 'Y' : 'N') + '</span>';
+        return '<span class="ti-r ti-' + h.toLowerCase() + '">' + h + '</span>';
+      }
       var a = wl(recent.slice(0, 5)), z = wl(recent);
       return '<span class="ti-split">' + split + '</span><span class="ti-tog"><span role="button" tabindex="0" class="ti-pill on" data-ti-n="5">Last ' + Math.min(5, recent.length) + ' · ' + a[0] + '-' + a[1] + '</span>' +
         (recent.length > 5 ? '<span role="button" tabindex="0" class="ti-pill" data-ti-n="10">Last ' + recent.length + ' · ' + z[0] + '-' + z[1] + '</span>' : '') + '</span>' +

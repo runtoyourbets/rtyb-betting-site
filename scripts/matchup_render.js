@@ -757,6 +757,14 @@
     return '';
   }
   // the trend's (i), the Trends page's (assets/sport.js trInfo; Chris, Dec 17): what counts, the split, Last 5 | Last 10
+  // a game's result in the (i): totals and team totals read O / U (warm / purple), the rest W / L / P (Chris, Dec 17)
+  function tiRes(c, r) {
+    if ((c.mk === 'total' || c.mk === 'tt') && r.r !== 'P') {
+      var over = /(^|\s)(o\d|Over)/.test(String(r.b || '')), o = (r.r === 'W') === over;
+      return '<span class="ti-r ti-' + (o ? 'o' : 'u') + '">' + (o ? 'O' : 'U') + '</span>';
+    }
+    return '<span class="ti-r ti-' + esc(String(r.r).toLowerCase()) + '">' + esc(r.r) + '</span>';
+  }
   var TI_SPLIT = { nonconf: 'Non-conference', conf: 'Conference games', home: 'Home', road: 'Road', l30: 'Last 30 days', prior: 'Before that' };
   function ltInfo(ctx, c) {
     var I = c.info, head = c.title + ' · ' + ltTag(ctx, c);
@@ -767,7 +775,7 @@
     var rows = I.recent.map(function(r, i) {
       var sc = r.sc && r.sc.length === 2 ? r.sc[0] + '-' + r.sc[1] : '';
       return '<span class="ti-row"' + (i >= 5 ? ' data-ti-x hidden' : '') + '><span class="ti-d">' + esc(r.d) + '</span><span class="ti-g">' + esc(r.b) +
-        '<span class="ti-m">' + esc(r.a + ' @ ' + r.h) + '</span></span><span class="ti-sc">' + esc(sc) + '</span><span class="ti-r ti-' + esc(String(r.r).toLowerCase()) + '">' + esc(r.r) + '</span></span>';
+        '<span class="ti-m">' + esc(r.a + ' @ ' + r.h) + '</span></span><span class="ti-sc">' + esc(sc) + '</span>' + tiRes(c, r) + '</span>';
     }).join('');
     function wl(xs) { var w = 0, l = 0; xs.forEach(function(r) { if (r.r === 'W') w++; else if (r.r === 'L') l++; }); return w + '-' + l; }
     var n10 = I.recent.length, tog = '<span class="ti-tog"><span role="button" tabindex="0" class="ti-pill on" data-ti-n="5">Last ' + Math.min(5, n10) + ' · ' + wl(I.recent.slice(0, 5)) + '</span>' +
