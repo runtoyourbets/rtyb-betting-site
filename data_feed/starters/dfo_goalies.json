@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-17T16:43Z",
+ "fetched": "2026-12-17T17:03Z",
  "days": {
   "2026-12-17": [
    {
@@ -42,9 +42,9 @@
     "start": "2026-12-18T00:00:00.000Z",
     "ag": {
      "name": "Darcy Kuemper",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "likely",
+     "news": "Kuemper is expected to start in Pittsburgh on Thursday.",
+     "src": "Zach Dooley"
     },
     "hg": {
      "name": "Sergei Murashov",
@@ -219,7 +219,7 @@
      "src": null
     },
     "hg": {
-     "name": "Ukko-Pekka Luukkonen",
+     "name": "Colten Ellis",
      "status": "projected",
      "news": null,
      "src": null
