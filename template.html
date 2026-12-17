@@ -4413,6 +4413,17 @@ __THEME_HEAD__
   .rb-body p { margin: 0 0 12px; font-family: var(--ff-read); font-size: var(--fs-read); font-weight: var(--fw-body); line-height: var(--lh-read); color: var(--text); }
   .rb-res { margin: 8px 0 4px; max-width: 640px; }
   .rb-segs { margin-bottom: 8px; }
+  /* Quick hits (Chris, Dec 17, canvas option C): three linked one-liners under the write-up */
+  .rb-hits { margin: 6px 0 14px; }
+  .rb-hit-l { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .rb-hit { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--card-border); border-radius: 10px; background: var(--cell); font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); color: var(--text); }
+  .rb-hit-t { flex: 1; min-width: 0; }
+  .rb-hit-t b { font-weight: var(--fw-team); }
+  .rb-hit-a { flex: none; margin-left: auto; color: var(--accent); font-weight: var(--fw-team); text-decoration: none; white-space: nowrap; }
+  .rb-dot { flex: none; width: 12px; height: 12px; border-radius: 3px; }
+  .rb-dot.rb-over { background: var(--warm-line); }
+  .rb-dot.rb-under { background: var(--cool-line); }
+  @media (max-width: 640px) { .rb-hit { flex-wrap: wrap; } .rb-hit-a { margin-left: 32px; } }
   .rb-chips { margin: 0 0 8px; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); line-height: 1.5; color: var(--text); }
   .rb-ck { margin-right: 6px; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--text-muted); }
   .rb-links { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 6px 0 0; }

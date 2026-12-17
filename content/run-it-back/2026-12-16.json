@@ -392,30 +392,35 @@
    "day_of_week": [
     {
      "team": "Bucks",
+     "slug": "mil",
      "record_on": "1-7 on Wednesdays",
      "won_last_night": false,
      "next_same_day": "vs Timberwolves next Wednesday (Dec 23)"
     },
     {
      "team": "Pelicans",
+     "slug": "no",
      "record_on": "1-6 on Wednesdays",
      "won_last_night": false,
      "next_same_day": "vs Thunder next Wednesday (Dec 23)"
     },
     {
      "team": "Rockets",
+     "slug": "hou",
      "record_on": "6-1 on Wednesdays",
      "won_last_night": true,
      "next_same_day": "at 76ers next Wednesday (Dec 23)"
     },
     {
      "team": "Lakers",
+     "slug": "lal",
      "record_on": "6-1 on Wednesdays",
      "won_last_night": true,
      "next_same_day": "vs Nuggets next Wednesday (Dec 23)"
     },
     {
      "team": "Clippers",
+     "slug": "lac",
      "record_on": "1-5 on Wednesdays",
      "won_last_night": false,
      "next_same_day": "vs Warriors next Wednesday (Dec 23)"
@@ -442,6 +447,13 @@
      "Bulls",
      "Thunder"
     ],
+    "best_boat": {
+     "team": "Bulls",
+     "slug": "chi",
+     "by": 35,
+     "line": -1.0,
+     "opponent": "Jazz"
+    },
     "came_up_short": [
      {
       "team": "Heat",
@@ -1008,6 +1020,7 @@
    "day_of_week": [
     {
      "team": "Sharks",
+     "slug": "SJ",
      "record_on": "1-4 on Wednesdays",
      "won_last_night": true,
      "next_same_day": null
@@ -1695,30 +1708,35 @@
    "day_of_week": [
     {
      "team": "Georgetown",
+     "slug": "georgetown-hoyas",
      "record_on": "4-0 on Wednesdays",
      "won_last_night": true,
      "next_same_day": "at UConn next Wednesday (Dec 23)"
     },
     {
      "team": "Miami (OH)",
+     "slug": "miami-oh-redhawks",
      "record_on": "4-0 on Wednesdays",
      "won_last_night": true,
      "next_same_day": null
     },
     {
      "team": "James Madison",
+     "slug": "james-madison-dukes",
      "record_on": "4-0 on Wednesdays",
      "won_last_night": true,
      "next_same_day": null
     },
     {
      "team": "Saint Joseph's",
+     "slug": "saint-josephs-hawks",
      "record_on": "4-0 on Wednesdays",
      "won_last_night": true,
      "next_same_day": "vs Rhode Island next Wednesday (Dec 30)"
     },
     {
      "team": "Oakland",
+     "slug": "oakland-golden-grizzlies",
      "record_on": "0-4 on Wednesdays",
      "won_last_night": false,
      "next_same_day": "vs Green Bay next Wednesday (Dec 30)"
@@ -1767,6 +1785,13 @@
      "Texas",
      "Oregon"
     ],
+    "best_boat": {
+     "team": "Miami",
+     "slug": "miami-hurricanes",
+     "by": 63,
+     "line": -47.5,
+     "opponent": "Alcorn State"
+    },
     "came_up_short": [
      {
       "team": "James Madison",
@@ -2826,6 +2851,13 @@
     "boat_races": [
      "Fresno State"
     ],
+    "best_boat": {
+     "team": "Fresno State",
+     "slug": "fresno-state-bulldogs",
+     "by": 31,
+     "line": -2.5,
+     "opponent": "South Alabama"
+    },
     "came_up_short": [],
     "collapses": [],
     "surges": [],

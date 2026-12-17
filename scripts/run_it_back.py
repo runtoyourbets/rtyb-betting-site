@@ -309,6 +309,7 @@ class Night:
         k = self.key
         segs = [s['key'] for s in (self.S.segments or self.sp['segments']) if s['key'] not in ('game', '2h')]
         boat, short, collapse, surge, flip1 = [], [], [], [], []
+        best_boat = None
         for x in xs:
             res, h2 = x.get('res') or {}, (x.get('halves') or [None, None])[1]
             scs = [(res.get(sk) or {}).get('sc') for sk in segs]
@@ -317,6 +318,13 @@ class Night:
                 name = x['an'] if side == 'away' else x['hn']
                 if scs and all(scs) and all(self.won(sc, side) for sc in scs) and self.won(final, side) and (h2 is None or self.won(h2, side)):
                     boat.append(name)
+                    i = 0 if side == 'away' else 1
+                    by = final[i] - final[1 - i]
+                    sp = x.get('spread')
+                    line = (sp['away_line'] if side == 'away' else -sp['away_line']) if sp else None
+                    if not best_boat or by > best_boat['by']:
+                        best_boat = {'team': name, 'slug': x[side], 'by': by, 'line': line,
+                                     'opponent': x['hn'] if side == 'away' else x['an']}
             h1 = (res.get('1h') or {}).get('sc')
             if h1 and h2:
                 for side, i in (('away', 0), ('home', 1)):
@@ -343,7 +351,7 @@ class Night:
             if r1 and r1[0] != r1[1] and final[0] != final[1] and (r1[0] > r1[1]) != (final[0] > final[1]):
                 w1 = x['an'] if r1[0] > r1[1] else x['hn']
                 flip1.append({'won_first': w1, 'first': f'{max(r1)}-{min(r1)}', 'lost_game': True})
-        return {'boat_races': boat, 'came_up_short': short, 'collapses': collapse, 'surges': surge, 'first_segment_winner_lost': flip1}
+        return {'boat_races': boat, 'best_boat': best_boat, 'came_up_short': short, 'collapses': collapse, 'surges': surge, 'first_segment_winner_lost': flip1}
 
     def nhl_stories(self, xs):
         import front
@@ -463,7 +471,7 @@ class Night:
                         nxt = f"{'at' if g['away'] == slug else 'vs'} {self.name(opp)} next {gd.strftime('%A')} ({gd.strftime('%b')} {gd.day})"
                 n = w + l
                 if n >= DOW_MIN and (w == n or l == n or w / n >= 0.8 or l / n >= 0.8):
-                    rows.append({'team': self.name(slug), 'record_on': f'{w}-{l} on {word}', 'won_last_night': self.won([x['as'], x['hs']], side),
+                    rows.append({'team': self.name(slug), 'slug': slug, 'record_on': f'{w}-{l} on {word}', 'won_last_night': self.won([x['as'], x['hs']], side),
                                  'next_same_day': nxt})
         rows.sort(key=lambda r: -sum(map(int, r['record_on'].split()[0].split('-'))))
         return rows[:5]
@@ -931,6 +939,43 @@ def link_names(lines, links):
     return out
 
 
+def quick_hits(f, S, sp, root):
+    """Quick hits (Chris, Dec 17, option C on the canvas): up to three linked one-liners in place of the old lists:
+    the night's most common pairing, the most dominant team that won every segment, one Day of Week spot."""
+    hits = []
+    pairs = f.get('pairings') or {}
+    n = sum(len(v) for v in pairs.values())
+    ranked = sorted(pairs.items(), key=lambda kv: -len(kv[1]))
+    lead_ok = ranked and (n < 3 or (len(ranked[0][1]) >= 2 and (len(ranked) == 1 or len(ranked[0][1]) > len(ranked[1][1]))))
+    if pairs and n and lead_ok:   # a clear most common pairing only (no tie, 2+ games)
+        k, names = ranked[0]
+        tone = 'over' if k.endswith('Over') else 'under'
+        txt = (f"<b>{esc(k)}</b> was the night's combo: {len(names)} of {n} games" if n >= 3
+               else f"<b>{esc(k)}</b>: {esc(', '.join(names))}")
+        link = (f'{root}{sp["slug"]}/stats/combos/', 'Combos') if sp['key'] != 'mlb' else None
+        hits.append((f'<span class="rb-dot rb-{tone}" aria-hidden="true"></span>', txt, link))
+    seg = f.get('segments') or {}
+    bb = seg.get('best_boat')
+    if bb:
+        more = len(seg.get('boat_races') or []) - 1
+        line = f" at {signed(bb['line'])}" if bb.get('line') not in (None, 0) else ''
+        hits.append((S.badge(bb['slug'], 22, root),
+                     f"<b>{esc(bb['team'])}</b> won every segment, by {bb['by']} vs {esc(bb['opponent'])}{esc(line)}",
+                     (f'{root}{sp["slug"]}/stats/combos/', f'+{more} more') if more > 0 else None))
+    dow = next((r for r in (f.get('day_of_week') or []) if r.get('next_same_day')), None)
+    if dow:
+        nxt = re.sub(r' next \w+ \((\w+ \d+)\)', r' \1', dow['next_same_day'])
+        hits.append((S.badge(dow['slug'], 22, root) if dow.get('slug') else '',
+                     f"<b>{esc(dow['team'])}</b> {esc(dow['record_on'])}, {esc(nxt)}",
+                     (f'{root}{sp["slug"]}/stats/day-of-week/', 'Day of Week')))
+    if not hits:
+        return ''
+    lis = ''.join(f'<li class="rb-hit">{ic}<span class="rb-hit-t">{t}</span>'
+                  + (f'<a class="rb-hit-a" href="{h}">{esc(w)} &rarr;</a>' if link else '') + '</li>'
+                  for ic, t, link in hits for h, w in [link or ('', '')])
+    return f'<div class="rb-hits"><h3 class="rb-bh">Quick hits</h3><ul class="rb-hit-l">{lis}</ul></div>'
+
+
 def chips_line(label, names):
     return f'<p class="rb-chips"><span class="rb-ck">{esc(label)}</span> {", ".join(esc(n) for n in names)}</p>' if names else ''
 
@@ -946,15 +991,7 @@ def sport_section(doc, key, root):
     S = front.Sport(sports.BY_KEY[key])
     sp = sports.BY_KEY[key]
     paras = ''.join(f'<p>{daily.inline(x)}</p>' for x in link_names(sec.get('lines') or [], f.get('links') or {}))   # inline escapes
-    quick = ''
-    for label, names in (f.get('pairings') or {}).items():
-        quick += chips_line(label, names)
-    seg = f.get('segments') or {}
-    quick += chips_line('Won every segment', seg.get('boat_races') or [])   # Chris, Dec 17: no "boat race" jargon on the page
-    dow = [r for r in (f.get('day_of_week') or []) if r.get('next_same_day')][:2]   # Chris, Dec 17: way too long; the two with a game next week
-    if dow:
-        quick += ('<p class="rb-chips"><span class="rb-ck">Day of Week</span> ' + ' &middot; '.join(
-            f"<b>{esc(r['team'])}</b> {esc(r['record_on'])}, {esc(r['next_same_day'])}" for r in dow) + '</p>')
+    quick = quick_hits(f, S, sp, root)
     boxes = ''
     for k, title in BOX_TITLES:
         rows = f['boxes'].get(k) or []
