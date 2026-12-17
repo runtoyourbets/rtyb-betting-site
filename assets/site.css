@@ -1473,6 +1473,8 @@
   .ti-r.ti-w { background: var(--win-bg); border: 1px solid var(--win-line); color: var(--good); }
   .ti-r.ti-l { background: var(--loss-bg); border: 1px solid var(--loss-line); color: var(--bad); }
   .ti-r.ti-p { background: var(--push-dim); color: var(--push-text); }
+  .ti-r.ti-o { background: var(--warm-bg); border: 1px solid var(--warm-line); color: var(--text); }
+  .ti-r.ti-u { background: var(--cool-bg); border: 1px solid var(--cool-line); color: var(--text); }
   .tip-box.tip-panel:has(.ti) { width: auto; max-height: calc(100vh - 32px); overflow-y: auto; }   /* phones: 16px from each side */
   /* a label chip (Lockdown, Fireworks...) with its own circled i next to it */
   .lbl-chip { display: inline-flex; align-items: center; gap: 2px; white-space: nowrap; }
