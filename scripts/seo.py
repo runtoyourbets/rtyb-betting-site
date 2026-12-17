@@ -34,7 +34,7 @@ ANALYTICS_FILE = os.path.join(ROOT, 'content', 'analytics.html')
 ADMIN_DIR = 'ops-n2viaz'
 SKIP_DIRS = {'.git', ADMIN_DIR, 'admin', 'worker', 'tests', 'content', 'scripts', 'data_admin', 'data_feed', 'data_seed', 'trends_log', '__pycache__'}
 # first path segment: the home-style pages, the index pages and every sport on the site
-SITEMAP_TOP = ('', 'about', 'how-to-use', 'best-bets', 'column', 'betting-guides', 'matchups', 'odds', 'trends', 'stats', 'picks') + tuple(sp['slug'] for sp in sports.LAUNCHED)
+SITEMAP_TOP = ('', 'about', 'contact', 'how-to-use', 'best-bets', 'run-it-back', 'column', 'betting-guides', 'matchups', 'odds', 'trends', 'stats', 'picks') + tuple(sp['slug'] for sp in sports.LAUNCHED)
 SHARE = {'nhl': 'nhl', 'nba': 'nba'}                          # first segment -> image
 
 
@@ -421,6 +421,9 @@ def finish():
             lastmod = {k: _dt.fromtimestamp(v[0], _tz.utc).date().isoformat() for k, v in json.load(f).items()}
     except (OSError, ValueError):
         lastmod = {}
+    import news_sitemap   # Google News basics (Chris, Dec 17): articles' lastmod, sitemap-news.xml
+    for a in news_sitemap.articles():
+        lastmod[a['rel'].strip('/')] = a['updated'].date().isoformat()
     rels, h1s = list(pages()), {}
     for rel in rels:
         with open(os.path.join(ROOT, rel, 'index.html'), encoding='utf-8') as f:
@@ -452,7 +455,8 @@ def finish():
             urls.append((base + rel, lastmod.get(rel.strip('/'))))
     write_sitemaps(base, urls)
     with open(os.path.join(ROOT, 'robots.txt'), 'w', encoding='utf-8') as f:
-        f.write(f'User-agent: *\nAllow: /\n\nSitemap: {base}sitemap.xml\n')
+        f.write(f'User-agent: *\nAllow: /\n\nSitemap: {base}sitemap.xml\nSitemap: {base}{news_sitemap.FILE}\n')
+    news_sitemap.write(base)
     import llms   # llms.txt: the site map for AI search tools (Chris, Dec 14)
     llms.write(base)
     finish_404(base, snippet)

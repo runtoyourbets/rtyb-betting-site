@@ -44,7 +44,8 @@ def lastmods(xml):
 def changed(old, new):
     urls = [u for u, m in new.items() if old.get(u) != m]
     deep = re.compile(r'/(matchups|teams)/[^/]+/$')
-    urls.sort(key=lambda u: (bool(deep.search(u)), u))   # site-wide pages first
+    news = re.compile(r'/(best-bets|run-it-back)/[^/]+/$')
+    urls.sort(key=lambda u: (not news.search(u), bool(deep.search(u)), u))   # articles first (Dec 17), then site-wide pages
     return urls[:MAX_URLS]
 
 

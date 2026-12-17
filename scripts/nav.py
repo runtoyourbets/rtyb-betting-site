@@ -316,7 +316,7 @@ def footer_columns():
     rtyb = ([('About', '/about/')] if about_page.live() else []) + [('Best Bets', '/best-bets/'), ('Matchups', '/matchups/'), ('Games on TV', '/tv/')] + ([('Futures Odds', '/futures/')] if os.path.exists(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'futures', 'index.html')) else [])
     if sports.PICKS_LIVE:
         rtyb.append(('Picks', '/picks/'))
-    rtyb += [('The Running Tab', '#running-tab')] + list(sports.SOCIALS) + [('Contact', 'mailto:info@runtoyourbets.com'),
+    rtyb += [('The Running Tab', '#running-tab')] + list(sports.SOCIALS) + [('Contact', '/contact/'),
              ('Privacy', '/privacy/'), ('Terms', '/terms/')]
     cols.append(('Run To Your Bets', rtyb))
     return cols

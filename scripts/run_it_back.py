@@ -1074,7 +1074,26 @@ def page_body(doc, root):
             f'<p class="rb-kick">{esc(LEAD)}</p>'
             f'<h2 class="rb-hl">{esc(doc["headline"])}</h2><p class="rb-dek">{esc(doc.get("dek") or "")}</p>'
             f'<p class="rb-by">{esc(BYLINE)}</p><nav class="bb-pills rb-pills" aria-label="Sports">{pills}</nav>'
-            f'{secs}{hot_block(doc, root)}<p class="tv-foot">21+ &middot; Bet responsibly.</p></article>')
+            f'{secs}{hot_block(doc, root)}<p class="tv-foot">21+ &middot; Bet responsibly.</p>{article_ld(doc)}</article>')
+
+
+def article_ld(doc):
+    """NewsArticle data (Chris, Dec 17: Google News basics), like a Best Bets article's."""
+    try:
+        import seo
+        base = seo.site_url()
+    except Exception:   # noqa: BLE001
+        base = 'https://runtoyourbets.com/'
+    when = (doc.get('published') or '').replace('Z', ':00Z') if len(doc.get('published') or '') == 17 else doc.get('published')
+    data = {'@context': 'https://schema.org', '@type': 'NewsArticle',
+            'headline': f"Run It Back: {doc.get('headline') or ''}"[:110], 'description': doc.get('dek') or LEAD,
+            'datePublished': when, 'dateModified': when,
+            'author': {'@type': 'Organization', 'name': 'Run To Your Bets Betting Staff', 'url': base + 'about/'},
+            'publisher': {'@type': 'Organization', 'name': 'Run To Your Bets',
+                          'logo': {'@type': 'ImageObject', 'url': base + 'assets/icons/icon-512.png'}},
+            'image': [base + 'assets/icons/icon-512.png'],
+            'mainEntityOfPage': f"{base}{HUB}{doc['night']}/"}
+    return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False).replace('</', '<\\/') + '</script>'
 
 
 def archive_body(docs, root):
