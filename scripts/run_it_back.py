@@ -16,7 +16,7 @@ that today's picks are up (no picks record).
                                       drafted: {model, at}, published}
   /run-it-back/{night}/              the live ones (approved in admin's Run It Back tab); /run-it-back/ the archive
 
-The draft is made once every game of the night is final, from 6:30 AM ET (DRAFT_AT). It goes live on its own
+The draft is made once every game of the night is final, from 12:00 AM ET (DRAFT_AT; Chris, Dec 17: a 10 PM finish goes live at midnight, a 12:15 AM finish within the hour). It goes live on its own
 once it passes checks() (Chris, Dec 16; switched on Dec 17); if a check fails it stays a draft with 'held' set,
 Chris gets a Telegram ping and approves it in admin. "redraft" (admin) rewrites the words on the next refresh and keeps the facts.
 """
@@ -35,7 +35,7 @@ import sports  # noqa: E402
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIR = os.path.join(ROOT, 'content', 'run-it-back')
 HUB = 'run-it-back/'
-DRAFT_AT = (6, 30)   # ET
+DRAFT_AT = (0, 0)   # ET: from midnight, once the last game is final (Chris, Dec 17; was 6:30 AM)
 MODEL = 'claude-opus-5-5'
 LEAD = "Missed yesterday's action? Let's run it back."
 BYLINE = 'By RTYB Betting Staff'   # Chris, Dec 16: no need to spell it out
