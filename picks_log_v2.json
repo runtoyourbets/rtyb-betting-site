@@ -6326,13 +6326,14 @@
    "sel": "home",
    "sport": "nba",
    "start": "2026-12-17T00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider",
     "Road Weary"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.7143
   },
   "nba|401910119|1q|ats|home": {
    "against": 1,
@@ -6875,6 +6876,60 @@
     "Under",
     "Rider",
     "Road Weary"
+   ],
+   "tier": "B"
+  },
+  "nba|401910129|1h|ml|home": {
+   "against": 1,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "lal",
+   "close": {
+    "line": null,
+    "price": -125
+   },
+   "clv": 0.0101,
+   "date": "2026-12-16",
+   "evidence": [
+    "E5",
+    "E1",
+    "E4",
+    "E6"
+   ],
+   "evidence_against": [
+    "E1"
+   ],
+   "for": 5,
+   "game": "401910129",
+   "home": "min",
+   "id": "nba|401910129|1h|ml|home",
+   "line": null,
+   "lines": [
+    "League: Fade small underdogs 61% (97-63) +5.55u",
+    "MIN 1H ml, leans W 19 of 27",
+    "MIN 1H ml, 4 straight W"
+   ],
+   "mkt": "ml",
+   "net": 4,
+   "other": "LAL has won the 1st half in 17 of 25 this season.",
+   "pick": "MIN 1H ML",
+   "posted": "2026-12-16T13:36Z",
+   "price": -120,
+   "says": [
+    "League trend: fading small underdogs is 97-63 (61%) this season.",
+    "MIN has won the 1st half in 19 of 27 this season.",
+    "MIN has won 4 straight 1st halfs.",
+    "MIN has won the 1st half in 10 of 14 at home."
+   ],
+   "seg": "1h",
+   "sel": "home",
+   "sport": "nba",
+   "start": "2026-12-17T02:30Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider",
+    "Home Cooking"
    ],
    "tier": "B"
   },
@@ -9257,12 +9312,13 @@
    "sel": "home",
    "sport": "ncaab",
    "start": "2026-12-17T00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Plus",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "ncaab|401906766|game|total|hi": {
    "against": 1,
@@ -9313,12 +9369,13 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-17T00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.9091
   },
   "ncaab|401906776|1h|ats|home": {
    "against": 0,
@@ -10163,14 +10220,15 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-17T00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Over",
     "Plus",
     "Rider",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "ncaab|401909710|game|ats|away": {
    "against": 0,
@@ -10477,12 +10535,13 @@
    "sel": "home",
    "sport": "ncaab",
    "start": "2026-12-17T00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.8333
   },
   "ncaab|401909732|1h|total|lo": {
    "against": 2,
@@ -12100,12 +12159,13 @@
    "sel": "lo",
    "sport": "ncaab",
    "start": "2026-12-17T00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Under",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "ncaab|401911947|game|ats|away": {
    "against": 1,
@@ -12154,13 +12214,14 @@
    "sel": "away",
    "sport": "ncaab",
    "start": "2026-12-17T00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Plus",
     "Rider",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "ncaab|401911948|game|total|hi": {
    "against": 0,
@@ -17454,13 +17515,14 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-17T00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Plus",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 1.05
   },
   "ncaab|401921160|game|ml|away": {
    "against": 0,
@@ -17877,13 +17939,14 @@
    "sel": "home",
    "sport": "ncaab",
    "start": "2026-12-17T00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Hot",
     "Road Weary"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.7692
   },
   "ncaab|401921730|game|total|lo": {
    "against": 0,
@@ -18030,12 +18093,13 @@
    "sel": "home",
    "sport": "ncaab",
    "start": "2026-12-17T00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Rider"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "ncaab|401921770|game|total|hi": {
    "against": 0,
@@ -18084,12 +18148,13 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-17T00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.9091
   },
   "ncaab|401921874|game|ats|away": {
    "against": 0,
@@ -18841,12 +18906,13 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-17T00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Road Weary"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.9091
   },
   "ncaab|401922265|1h|total|hi": {
    "against": 0,

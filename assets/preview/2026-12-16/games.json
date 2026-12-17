@@ -398,11 +398,6 @@
     "value": "ncaab:401911950"
    },
    {
-    "label": "NCAAB · Memphis at Texas · 9:00 PM ET",
-    "trends": 2,
-    "value": "ncaab:401906873"
-   },
-   {
     "label": "NCAAB · Portland at Utah · 9:00 PM ET",
     "trends": 2,
     "value": "ncaab:401917576"
@@ -411,6 +406,11 @@
     "label": "NCAAB · Utah Valley at Boise State · 9:00 PM ET",
     "trends": 2,
     "value": "ncaab:401920437"
+   },
+   {
+    "label": "NCAAB · Memphis at Texas · 9:10 PM ET",
+    "trends": 2,
+    "value": "ncaab:401906873"
    },
    {
     "label": "NBA · Los Angeles Lakers at Minnesota Timberwolves · 9:30 PM ET",
@@ -816,11 +816,6 @@
     "value": "ncaab:401911950"
    },
    {
-    "label": "Memphis at Texas · 9:00 PM ET",
-    "trends": 2,
-    "value": "ncaab:401906873"
-   },
-   {
     "label": "Portland at Utah · 9:00 PM ET",
     "trends": 2,
     "value": "ncaab:401917576"
@@ -829,6 +824,11 @@
     "label": "Utah Valley at Boise State · 9:00 PM ET",
     "trends": 2,
     "value": "ncaab:401920437"
+   },
+   {
+    "label": "Memphis at Texas · 9:10 PM ET",
+    "trends": 2,
+    "value": "ncaab:401906873"
    },
    {
     "label": "Southern at Oregon · 10:30 PM ET",
