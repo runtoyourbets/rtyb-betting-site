@@ -23,7 +23,9 @@ the angle someone may have missed. Every number comes from the facts.
   when it helps (122-111).
 - Bold the key numbers and the teams the story is about: **Underdogs went 26-18 ATS (59%)**, **Florida
   International**. Two to four bolds per paragraph, never whole sentences.
-- Team and conference names link to their pages on their own (the page does it). Write the names as given.
+- Fewer teams, and the ones named matter (Chris, Dec 17): about 4 teams per sport, at most 2 per paragraph, plus the
+  opponent where a game is the story. Bold the team the story is about (**Rockets**): a bold team or conference
+  links to its page on its own; an opponent stays plain. Don't list teams; Quick hits and the boxes below carry the rest.
 
 ## The paragraphs, every sport, in this order
 

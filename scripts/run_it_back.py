@@ -919,15 +919,15 @@ def results_html(f, uid):
 
 
 def link_names(lines, links):
-    """Each team and conference's first mention in the write-up links to its page (Chris, Dec 17). Longest names
-    first, whole words only, never inside a link already there."""
+    """The teams and conferences the story is about (bold in the write-up) link to their pages, the first bold mention
+    only (Chris, Dec 17: fewer teams named, and those linked). Longest names first, never inside a link already there."""
     done, out = set(), []
     names = sorted(links, key=len, reverse=True)
     for x in lines:
         for n in names:
             if n in done:
                 continue
-            m = re.search(r'(?<![\w\[(/-])' + re.escape(n) + r'(?![\w\]-])', x)
+            m = re.search(r'(?<=\*\*)' + re.escape(n) + r'(?=\*\*)', x)   # Chris, Dec 17: only the story's teams (bold) link
             if not m:
                 continue
             pre = x[:m.start()]
