@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-17T16:14Z",
+ "fetched": "2026-12-17T16:43Z",
  "days": {
   "2026-12-17": [
    {
@@ -24,10 +24,10 @@
     "home": "TB",
     "start": "2026-12-18T00:00:00.000Z",
     "ag": {
-     "name": "Devin Cooley",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "name": "Dustin Wolf",
+     "status": "confirmed",
+     "news": "Wolf will start in Tampa Bay on Thursday.",
+     "src": "Derek Wills"
     },
     "hg": {
      "name": "Dennis Hildeby",
@@ -48,9 +48,9 @@
     },
     "hg": {
      "name": "Sergei Murashov",
-     "status": "likely",
-     "news": "Murashov was the first goalie off the ice at Pittsburgh's morning skate.",
-     "src": "King Jemison"
+     "status": "confirmed",
+     "news": "Murashov will start vs. Los Angeles on Thursday. a",
+     "src": "Josh Getzoff"
     }
    },
    {
@@ -64,10 +64,10 @@
      "src": null
     },
     "hg": {
-     "name": "Jet Greaves",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "name": "Cam Talbot",
+     "status": "confirmed",
+     "news": "Talbot will start on Thursday vs. Seattle.",
+     "src": "Dave Maetzold"
     }
    },
    {
