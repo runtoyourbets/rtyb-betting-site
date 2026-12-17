@@ -605,7 +605,7 @@ async function bbImage(env, body) {
   const files = body.files || {};
   for (const name of BB_IMG) {
     const b64 = files[name];
-    if (typeof b64 !== "string" || !b64 || b64.length > 1400000 || !/^[A-Za-z0-9+/=]+$/.test(b64)) return { ok: false, status: 400, detail: `${name} missing or too big` };
+    if (typeof b64 !== "string" || !b64 || b64.length > 1400000) return { ok: false, status: 400, detail: `${name} missing or too big` };
   }
   for (const name of BB_IMG) {
     const r = await putBase64(env, `assets/best-bets/${id}/${name}`, `Best Bets image ${id}/${name} (admin)`, files[name]);
@@ -1947,7 +1947,9 @@ export default {
         break;
       }
       case "/bestbets/image": {
-        const r = await bbImage(env, body);
+        let r;
+        try { r = await bbImage(env, body); }   // Dec 17: an error comes back as a message admin can show, not "Failed to fetch"
+        catch (e) { return json({ ok: false, error: `Upload error: ${e.message}` }, 502); }
         if (r.ok) return json({ ok: true, v: r.v });
         if (r.status === 400) return json({ ok: false, error: r.detail }, 400);
         result = r;

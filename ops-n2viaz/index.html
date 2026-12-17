@@ -3689,7 +3689,7 @@
       '<div class="bb-f"><label>Summary under the headline</label><input type="text" id="bbDek" value="' + esc(ED.dek) + '"></div>' +
       '<div class="bb-f"><label>URL</label><input type="text" value="/' + esc(pageOf(ED)) + '" disabled><span class="note">Made from the game; it never changes.</span></div></div>' +
       '<div class="card"><h2>Image</h2>' + (imgSrc() ? '<img class="bb-cur" src="' + imgSrc() + '" alt=""><p class="note">Current image. Upload a new one to replace it.</p>' : '<p class="note">No image yet: the page shows both logos until you add one.</p>') +
-      '<div class="bb-drop" id="bbDrop">Drop your photo here or <b>tap to choose</b><br><span class="note">JPG or PNG (HEIC on iPhone Safari), 1600+ px wide, landscape. Cut to 1200x630 and saved as WebP 400 / 800 / 1200, about 60-150 KB each.</span><input type="file" id="bbFile" accept="image/*" hidden></div>' +
+      '<div class="bb-drop" id="bbDrop">Drop your photo here or <b>tap to choose</b><br><span class="note">Any photo, any size. It’s compressed and sized for phones and desktop automatically.</span><input type="file" id="bbFile" accept="image/*" hidden></div>' +
       '<div id="bbCropWrap"></div>' +
       '<div class="bb-f" style="margin-top:10px"><label>Alt text</label><input type="text" id="bbAlt" value="' + esc((ED.image && ED.image.alt) || (g ? g.away.name + ' vs ' + g.home.name + ' Best Bets' : '')) + '"></div></div>' +
       '<div class="card"><h2>Quick Summary</h2><p class="note">One line each (3 is right). The page adds “Our lean” from your first bet.</p>' + fmtBar('bbSum') + '<textarea id="bbSum" rows="4">' + esc((ED.summary || []).join('\n')) + '</textarea></div>' +
@@ -3824,42 +3824,52 @@
     var ar = 1200 / 630, sw = img.naturalWidth, sh = img.naturalHeight, cw, ch;
     if (sw / sh > ar) { ch = sh; cw = sh * ar; } else { cw = sw; ch = sw / ar; }
     var sx = Math.min(Math.max(focus[0] * sw - cw / 2, 0), sw - cw), sy = Math.min(Math.max(focus[1] * sh - ch / 2, 0), sh - ch);
-    var ctx = c.getContext('2d'); ctx.imageSmoothingQuality = 'high'; ctx.drawImage(img, sx, sy, cw, ch, 0, 0, w, h);
+    var ctx = c.getContext('2d'); ctx.imageSmoothingQuality = 'high'; ctx.drawImage(img.canvas || img, sx, sy, cw, ch, 0, 0, w, h);
     return new Promise(function(res) { c.toBlob(function(b) { res(b); }, type, q); });
   }
   function b64(blob) { return new Promise(function(res) { var r = new FileReader(); r.onload = function() { res(String(r.result).split(',')[1]); }; r.readAsDataURL(blob); }); }
   function sendImage(el) {
     status(el, 'Cutting the image…');
     var f = IMG.focus, img = IMG.img;
-    return Promise.all([cut(img, f, 400, 'image/webp', 0.8), cut(img, f, 800, 'image/webp', 0.8), cut(img, f, 1200, 'image/webp', 0.8), cut(img, f, 1200, 'image/jpeg', 0.82)])
+    // Dec 17: smaller files (the upload failed now and then on big ones); a browser that can't make WebP sends JPEG
+    var one = function(w, q) { return cut(img, f, w, 'image/webp', q).then(function(b) { return b && b.type === 'image/webp' ? b : cut(img, f, w, 'image/jpeg', q); }); };
+    return Promise.all([one(400, 0.72), one(800, 0.72), one(1200, 0.72), cut(img, f, 1200, 'image/jpeg', 0.75)])
       .then(function(blobs) {
-        if (blobs.some(function(b) { return !b; })) throw new Error('this browser can’t save WebP; try Chrome or Safari');
-        if (blobs[1].type !== 'image/webp') throw new Error('this browser can’t save WebP; try Chrome or Safari');
+        if (blobs.some(function(b) { return !b; })) throw new Error('this browser couldn’t compress the photo');
         return Promise.all(blobs.map(b64));
       }).then(function(parts) {
         status(el, 'Uploading the image…');
-        return call('/bestbets/image', { id: ED.id, files: { '400.webp': parts[0], '800.webp': parts[1], '1200.webp': parts[2], '1200.jpg': parts[3] } });
+        var body = { id: ED.id, files: { '400.webp': parts[0], '800.webp': parts[1], '1200.webp': parts[2], '1200.jpg': parts[3] } };
+        return call('/bestbets/image', body).catch(function() {
+          status(el, 'Uploading the image (second try)…');
+          return new Promise(function(r) { setTimeout(r, 4000); }).then(function() { return call('/bestbets/image', body); });
+        });
       }).then(function(j) {
         ED.image = { v: j.v, focus: [Math.round(f[0] * 100) / 100, Math.round(f[1] * 100) / 100], alt: $('bbAlt').value.trim() };
         IMG = null; return true;
-      }).catch(function(e) { status(el, 'Image failed: ' + e.message, 'err'); return false; });
+      }).catch(function(e) { status(el, 'The photo didn’t upload (' + e.message + '). It may still have saved: check the page in a minute before trying again.', 'err'); return false; });
   }
   function drawCrop() {
     var wrap = $('bbCropWrap'); if (!IMG) { wrap.innerHTML = ''; return; }
-    wrap.innerHTML = '<div class="bb-crop" id="bbCrop"><canvas id="bbCropC"></canvas><span class="bb-dot" id="bbDot"></span></div><p class="note">Tap the spot to keep in frame. The 1200x630 cut:</p><canvas id="bbCut" style="width:100%;max-width:420px;border-radius:8px"></canvas><p class="note">Saved with Save draft or Publish.</p>';
-    var c = $('bbCropC'), img = IMG.img, w = Math.min(img.naturalWidth, 900), h = Math.round(w * img.naturalHeight / img.naturalWidth);
-    c.width = w; c.height = h; c.getContext('2d').drawImage(img, 0, 0, w, h);
-    var dot = $('bbDot'); dot.style.left = (IMG.focus[0] * 100) + '%'; dot.style.top = (IMG.focus[1] * 100) + '%';
+    // Chris, Dec 17: "just take my image": no crop step, no warnings, a preview of how it shows
+    wrap.innerHTML = '<p class="note">New photo, as it will show:</p><canvas id="bbCut" style="width:100%;max-width:420px;border-radius:8px"></canvas><p class="note">Saved with Save draft, Publish or Update.</p>';
+    var img = IMG.img;
     cut(img, IMG.focus, 600, 'image/jpeg', 0.8).then(function(b) { var u = URL.createObjectURL(b), im = new Image(); im.onload = function() { var k = $('bbCut'); if (!k) return; k.width = 600; k.height = 315; k.getContext('2d').drawImage(im, 0, 0); URL.revokeObjectURL(u); }; im.src = u; });
   }
+  // a huge photo is drawn down to 2400 px wide first, so the cuts are quick
+  function shrink(img) {
+    if (img.naturalWidth <= 2400) return img;
+    var c = document.createElement('canvas'); c.width = 2400; c.height = Math.round(2400 * img.naturalHeight / img.naturalWidth);
+    var x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(img, 0, 0, c.width, c.height);
+    return { naturalWidth: c.width, naturalHeight: c.height, canvas: c };
+  }
   function takeFile(file) {
-    if (!file || !/^image\//.test(file.type || 'image/')) return;
+    if (!file) return;
     var u = URL.createObjectURL(file), img = new Image();
     img.onload = function() {
-      if (img.naturalWidth < 1200) status($('bbEdStatus'), 'That photo is ' + img.naturalWidth + ' px wide; 1600+ looks sharper.', 'err');
-      IMG = { img: img, focus: [0.5, 0.45] }; drawCrop();
+      IMG = { img: shrink(img), focus: [0.5, 0.45] }; drawCrop();
     };
-    img.onerror = function() { status($('bbEdStatus'), 'This browser can’t open that file. Try a JPG or PNG.', 'err'); };
+    img.onerror = function() { status($('bbEdStatus'), 'This browser can’t open that file type (an iPhone HEIC photo in Chrome, say). Open it and screenshot it, or export it as a JPG.', 'err'); };
     img.src = u;
   }
 
@@ -3889,7 +3899,6 @@
     if (!ED) return;
     if (t.closest('#bbBack')) { ED = null; IMG = null; $('bbEditor').hidden = true; $('bbQueue').hidden = false; render(); return; }
     if (t.closest('#bbDrop')) { $('bbFile').click(); return; }
-    if (t.closest('#bbCrop')) { var r = $('bbCropC').getBoundingClientRect(); IMG.focus = [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; drawCrop(); return; }
     if (t.closest('#bbAddBet')) {
       collect();
       var gg = gameOf(ED), segs = Object.keys((gg && gg.markets) || {}), first = ((D.sports[ED.sport] || {}).segs || []).filter(function(s) { return segs.indexOf(s.key) >= 0; })[0];
