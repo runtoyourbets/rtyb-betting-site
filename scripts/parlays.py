@@ -273,7 +273,7 @@ def body(sport, cards, root, now_utc):
              'depends on the market: many list full-game sides and totals before 1st Quarter or 1st Half lines.</p>'
              '<h3>What is a round robin?</h3><p>Every smaller parlay inside a bigger one. Five plays make 26 bets: ten 2-team, ten '
              '3-team, five 4-team and one 5-team. You can miss a leg and still cash some of them.</p></section>')
-    return (f'<div class="bb-hub pl-page"><p class="pl-by">By RTYB Betting Staff &middot; {esc(day_word(now_utc))}</p>{grid}{about}'
+    return (f'<div class="bb-hub pl-page">{grid}{about}'   # no byline (Chris, Dec 17)
             f'<p class="dp-21">21+ only. Gambling problem? Call 1-800-GAMBLER.</p></div>'), items
 
 
