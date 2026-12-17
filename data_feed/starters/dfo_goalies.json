@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-17T18:05Z",
+ "fetched": "2026-12-17T18:22Z",
  "days": {
   "2026-12-17": [
    {
@@ -109,16 +109,16 @@
     "home": "EDM",
     "start": "2026-12-18T01:00:00.000Z",
     "ag": {
-     "name": "Jake Oettinger",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "name": "Casey DeSmith",
+     "status": "confirmed",
+     "news": "DeSmith will start in Edmonton on Thursday.",
+     "src": "Jason Gregor"
     },
     "hg": {
      "name": "Devon Levi",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Levi will start vs. Dallas on Thursday.",
+     "src": "Edmonton Oilers"
     }
    },
    {
@@ -133,9 +133,9 @@
     },
     "hg": {
      "name": "Karel Vejmelka",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "likely",
+     "news": "Vejmelka was the first goalie off the ice at Utah's morning skate on Thursday.",
+     "src": "Cole Bagley"
     }
    }
   ],
@@ -236,10 +236,10 @@
      "src": null
     },
     "hg": {
-     "name": "Jesper Wallstedt",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "name": "Filip Gustavsson",
+     "status": "likely",
+     "news": "Gustavsson will start vs. Anaheim on Friday.",
+     "src": "Michael Russo"
     }
    },
    {
