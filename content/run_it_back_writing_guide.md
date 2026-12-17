@@ -7,6 +7,9 @@ the angle someone may have missed. Every number comes from the facts.
 
 ## The headline and the dek
 
+- The headline never leaves the result in doubt (Chris, Dec 17: "Bucks storm back on Rockets" read like the Bucks
+  won; they lost and covered). A team that came back but lost is a cover or a rally, not a win: "Bucks rally from 26
+  down to cover". A winner's verb (stun, beat, top, storm past) only for the team that won.
 - The best story first. Mix it up from night to night: lead with the winner as often as the loser ("Bucks storm back
   on the Rockets" one night, "Rockets collapse" another). Name both teams when it's one game.
 - The dek tells the night from the side that won: "College hoops underdogs went 26-18 ATS (59%)", never "favorites
