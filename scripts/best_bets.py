@@ -535,8 +535,13 @@ def picks_tabs(root, key=None, on='bestbets'):
     cur = ' aria-current="page"'
     star = ('<svg class="bbs-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.8'
             'l-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/></svg>')
-    return (f'<nav class="bbs-pills" aria-label="Picks and Best Bets"><a class="bbs-pill{" on" if on == "picks" else ""}" href="{picks}"{cur if on == "picks" else ""}>'
-            f'{nav._tab_svg("picks", "bbs-ico")}Picks</a>'
+    import parlays
+    link = ('<svg class="bbs-ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">'
+            '<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>')
+    par = (f'<a class="bbs-pill{" on" if on == "parlays" else ""}" href="{root}{sports.BY_KEY[key]["slug"]}/parlays/"{cur if on == "parlays" else ""}>{link}Parlays</a>'
+           if key in parlays.SPORTS else '')   # Picks | Parlays | Best Bets (Chris, Dec 17)
+    return (f'<nav class="bbs-pills" aria-label="Picks, Parlays and Best Bets"><a class="bbs-pill{" on" if on == "picks" else ""}" href="{picks}"{cur if on == "picks" else ""}>'
+            f'{nav._tab_svg("picks", "bbs-ico")}Picks</a>{par}'
             f'<a class="bbs-pill{" on" if on == "bestbets" else ""}" href="{bb}"{cur if on == "bestbets" else ""}>{star}Best Bets</a></nav>')
 
 

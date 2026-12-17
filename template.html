@@ -1438,6 +1438,30 @@ __THEME_HEAD__
   .tip-box.tip-panel { left: 16px !important; right: 16px; top: 50% !important; width: auto; max-width: none; transform: translateY(-50%); padding: 16px 18px; }
   .tip-box.tip-panel .tip-x { display: block; }
   .tip-box.tip-panel .tip-d { font-size: var(--fs-body); }
+  /* Parlays (Chris, Dec 17; canvas ParlaysHub): today's parlays from our picks, inside the Picks family */
+  .pl-by { margin: 0 0 14px; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); font-style: italic; color: var(--text-muted); }
+  .pl-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
+  @media (max-width: 1100px) { .pl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .pl-grid { grid-template-columns: 1fr; } }
+  .pl-card { display: flex; flex-direction: column; gap: 10px; }
+  .pl-h { display: flex; align-items: flex-start; gap: 10px; }
+  .pl-n { margin: 0; font-family: var(--ff-display); font-size: var(--fs-section); font-weight: var(--fw-section); text-transform: uppercase; color: var(--text); }
+  .pl-s { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
+  .pl-tag { margin-left: auto; padding: 2px 8px; border-radius: 999px; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); letter-spacing: var(--ls-label); text-transform: uppercase; white-space: nowrap; }
+  .pl-tag-free { background: var(--title-bg); color: var(--title-text); border: 1px solid var(--accent); }
+  .pl-tag-premium { background: var(--chip-gold-bg); color: var(--chip-gold-text); border: 1px solid var(--chip-gold-line); }
+  .pl-pay { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .pl-pay b { font-family: var(--ff-display); font-size: var(--fs-big); font-weight: var(--fw-title); color: var(--good); }
+  .pl-pay span, .pl-hit, .pl-rr, .pl-note { margin: 0; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
+  .pl-rr b { font-weight: var(--fw-team); }
+  .pl-leg { display: grid; grid-template-columns: 44px 1fr auto; gap: 10px; align-items: start; padding: 8px 0; border-top: 1px solid var(--border-soft); }
+  .pl-seg { padding: 3px 0; text-align: center; border-radius: 6px; background: var(--cell); border: 1px solid var(--card-border); font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); color: var(--text-muted); }
+  .pl-lp { font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); color: var(--text); }
+  .pl-lr { margin-top: 2px; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
+  .pl-pr { font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); color: var(--text); }
+  .pl-bb { margin-left: 6px; padding: 1px 6px; border-radius: 999px; background: var(--chip-gold-bg); color: var(--chip-gold-text); font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); }
+  .pl-locked .pl-go { align-self: flex-start; }
+  .pl-about { margin-top: 28px; }
   /* a trend's info circle (Chris, Dec 17): the split, Last 5 | Last 10, the games */
   .tip-box:has(.ti) { width: 360px; }
   .ti { display: block; }

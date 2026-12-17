@@ -903,3 +903,18 @@ a soft purple band (`--title-bg`) across the top with the title in label style
   too (matchup_render ltInfo). Open to everyone (guests
   and free see all of it while it's new). Team Trends too (assets/team_trends.js infoBody: home vs road this season, the
   window's last 5 | 10 from the bet's side; Trends, team and matchup pages). Matchup Trends cards have no card (i) yet.
+
+## Parlays (Chris, Dec 17; NBA first)
+- scripts/parlays.py, tests/test_parlays.py, template.html .pl-*: /{sport}/parlays/ for parlays.SPORTS (('nba',) for now),
+  inside the Picks family (best_bets.picks_tabs: Picks | Parlays | Best Bets). Built each build from today's picks
+  (picks_pages.todays, the private full log in the refresh) and the day's live Best Bets: games not started, one leg per game
+  (but Same-game), no leg worse than -250, a pick in at most 2 parlays. Leg order (Chris): a Best Bets bet first, then 1st
+  segments, team totals, the full game; then Stacked, personas, net. Types: Solid 2 (free), Chalk (favorites: laying points
+  or a minus moneyline; a third leg if two pay under +100), Same-game (a side + the total of one game and segment, fav + Over
+  / dog + Under first; NBA labeled "not a proven edge", Chris: "some users don't care about edges"), Smart Lotto (4 legs,
+  plus-money and fresh legs first), Round Robin (5 legs, 26 bets: 10/10/5/1; what comes back if all hit / the top 3 hit).
+  Hit chance: the legs' prices with a 4.5% margin out. A parlay whose first leg started keeps its legs
+  (premium/parlays/{sport}/{day}.json, private; graded later, no record on the site). Premium cards: stand-ins [data-pv],
+  the bundle at premium/h2h/{slug}/teams/parlays.json (the team pages' Worker route, no Worker change; access_client
+  premiumFill maps /{slug}/parlays/ to it). Title carries "Parlays and Combos" (Chris: prediction markets say combos); FAQ:
+  combo, round robin. Next: more sports, a /parlays/ hub, Telegram, grading.

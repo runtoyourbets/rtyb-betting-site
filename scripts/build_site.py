@@ -68,6 +68,7 @@ import picks  # noqa: E402
 import picks_v2  # noqa: E402
 import access  # noqa: E402
 import rtyb101  # noqa: E402
+import parlays
 import picks_pages  # noqa: E402
 
 import seo  # noqa: E402
@@ -1459,6 +1460,18 @@ def write_picks_pages(bare, now_utc=None):
         if not sports.PICKS_LIVE and 'name="robots"' not in out:
             out = out.replace('</title>', '</title>\n' + NOINDEX, 1)
         write_light(out, sports.picks_path(sp).strip('/') + '/')
+        if sports.PICKS_LIVE and S and sp['key'] in S and sp['key'] in parlays.SPORTS:
+            # Parlays (Chris, Dec 17: the NBA first), inside the Picks family; the Premium cards go to the private bundle
+            import best_bets as _bb
+            sport = S[sp['key']]
+            today_bb = [a for a in _bb.load() if a.get('sport') == sp['key'] and _bb.is_live(a, now_utc)]
+            cards = parlays.today(sport, leans.get(sp['key']) or [], today_bb, now_utc)
+            pbody, items = parlays.body(sport, cards, '__ROOT__/', now_utc)
+            premium.write_bundle(f"{sp['slug']}/teams", 'parlays', {k: v.replace('__ROOT__/', '../../') for k, v in items.items()})
+            pmeta = {'title': html_lib.escape(parlays.title(sport, now_utc)), 'h1': html_lib.escape(f"{sports.seo_name(sp)} Parlay Picks Today"),
+                     'section': 'picks', 'desc': html_lib.escape(parlays.desc(sport))}
+            pout = render_page(bare, 'sport', '', meta=pmeta, sport=sp, sport_body=best_bets.picks_tabs('__ROOT__/', sp['key'], on='parlays') + pbody)
+            write_light(pout, f"{sp['slug']}/parlays/")
     if sports.PICKS_LIVE:
         picks_pages.save_bodies(ROOT)   # the cards' picks, for assets/access.js
 
