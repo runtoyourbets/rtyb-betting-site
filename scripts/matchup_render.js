@@ -708,6 +708,7 @@
       ctx._trIx = {};
       Object.keys(T.slates).forEach(function(key) {
         (T.slates[key].cards || []).forEach(function(c) {
+          if (c.scope === 'conf') return;   // conference cards: the Trends page only (Dec 17)
           (c.games || []).forEach(function(r) { (ctx._trIx[String(r.id)] = ctx._trIx[String(r.id)] || []).push({ c: c, r: r }); });
         });
       });

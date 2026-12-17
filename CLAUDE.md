@@ -881,3 +881,14 @@ a soft purple band (`--title-bg`) across the top with the title in label style
   the name. Author page titles: "Donovan James aka DJ" with the circle, "CD".
 - The RTYB Betting Staff writes Run It Back and any article set to author "staff": /betting-staff/ (scripts/staff_page.py),
   linked from the Run It Back byline. NewsArticle data names the Person (CD or DJ) plus the staff Organization.
+
+## League & Conference Trends (Chris, Dec 17)
+- College sports (NCAAB, NCAAF, College Baseball): the Trends page's League Trends becomes "League & Conference Trends",
+  one list with conference cards mixed in (trends.conf_cards: the same angles and bets on one conference's teams via
+  generate's scope; a side angle counts when the team in the spot is in the conference, a game angle when one plays;
+  the league rate stays the whole league's; 15+ decisions (conf_min_games), 5 points over, up in units, a game on the
+  slate; no moneylines (college All hides them); the best 2 per conference (conf_per)). Cards carry scope 'conf', conf
+  (short name), cfull, cslug (page). Open slates up to 3 days ahead get them each run (conf_days, about 2s); a frozen slate
+  from before got them once (cv). sport.js: the conference chip (logo + name, to its page), All · League · Conference pills,
+  the conference dropdown also drops conference cards outside the group. Trends page only: hubs, Home, matchup pages,
+  previews and segment Odds pages skip scope 'conf' (tests/test_trends_conf.py).

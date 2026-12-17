@@ -1184,7 +1184,7 @@ def hot_cards(S, now_utc, bar=True, day=None, left=False, by_pct=False):
         if day and sport.weekly:
             continue
         key = slate_key(sport, today)
-        cards = (((sport.trends.get('slates') or {}).get(key) or {}).get('cards')) or []
+        cards = [c for c in (((sport.trends.get('slates') or {}).get(key) or {}).get('cards')) or [] if c.get('scope') != 'conf']   # conference cards: the Trends page only (Dec 17)
         by_id = {str(g['id']): g for _, g in sport.all_games()}
         for c in cards:
             if c.get('mk') == 'ml3' or (c.get('mk') == 'ml' and sport.key in sports.COLLEGE_NO_ML) or (c.get('units') or 0) <= 0 or (c.get('rate') or 0) < TREND_MIN_RATE - 1e-9:

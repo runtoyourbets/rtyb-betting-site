@@ -408,7 +408,7 @@ def pick_matchup(doc, trends_doc, slug_dir, key, games, before):
     """The game with the most trends (5+, else 4+, else 3+) whose Trend to
     Watch -- its strongest bet with a live price no heavier than -150 --
     exists; ties: the stronger Trend to Watch %, then the earlier start."""
-    cards = [c for c in (((trends_doc.get('slates') or {}).get(key) or {}).get('cards') or []) if c.get('mk') != 'tt']   # team totals: the Trends page only for now (Dec 6)
+    cards = [c for c in (((trends_doc.get('slates') or {}).get(key) or {}).get('cards') or []) if c.get('mk') != 'tt' and c.get('scope') != 'conf']   # team totals: the Trends page only for now (Dec 6); conference cards too (Dec 17)
     seqs_by_seg = {k: team_seqs(doc, before, k) for k in {x[0] for x in market_keys(doc)}}
     teams = doc.get('teams') or {}
     found = []

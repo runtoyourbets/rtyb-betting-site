@@ -263,7 +263,7 @@ def tonight(sp, k, R, now):
         with open(os.path.join(ROOT, slug, 'trends.json'), encoding='utf-8') as f:
             tj = json.load(f)
         day = (now - timedelta(hours=5)).strftime('%Y-%m-%d')
-        mine = [c for c in (((tj.get('slates') or {}).get(day) or {}).get('cards') or []) if c.get('seg') == k]
+        mine = [c for c in (((tj.get('slates') or {}).get(day) or {}).get('cards') or []) if c.get('seg') == k and c.get('scope') != 'conf']   # conference cards: the Trends page only (Dec 17)
         free = [c for c in mine if not c.get('pv') and c.get('w') is not None]
         if mine:
             best = max(free, key=lambda c: c.get('rate') or 0) if free else None

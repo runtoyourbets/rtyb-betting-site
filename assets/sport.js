@@ -4083,7 +4083,8 @@
     var conf = sec === 'mt' && confOn() ? '<div class="sk-conf">' + confSel() + '</div>' : '';
     // League Trends: Sort by % | Units (Units first, the default)
     if (sec === 'lt') mode = '<div class="tr-frow2">' + mode + '<span class="tr-sortl t-label">Sort</span>' +
-      row('sort', [['pct', '%'], ['units', 'Units']], st.sort || 'pct', 'Sort by') + '</div>';   // % by default (Chris, Dec 1)
+      row('sort', [['pct', '%'], ['units', 'Units']], st.sort || 'pct', 'Sort by') + '</div>' +   // % by default (Chris, Dec 1)
+      (tlCollege() ? row('scope', [['all', 'All'], ['league', 'League'], ['conf', 'Conference']], st.scope || 'all', 'League or conference') : '');   // Chris, Dec 17
     if (st.mode === 'all') return '<div class="tr-filters">' + mode + conf + '</div>';
     return '<div class="tr-filters">' + mode + conf +
       (segs.length > 1 ? row('seg', segs.map(function(s) { return [s.key, trSegLabel(s)]; }), st.seg, 'Segment') : '') +
@@ -4195,7 +4196,7 @@
   function showLast(c) { return c.last && ((TR.tips || {}).show_last || []).indexOf(c.angle) !== -1 ? c.last : ''; }
   function trendCard(c) {
     // a Premium stand-in (Dec 11): the market tag only; assets/access.js locks it (data-pv)
-    if (c.pv) return '<div class="tr-card" data-pv="' + c.pv + '"><div class="tr-top"><span class="lt-tag">' + esc(trTag(c)) + '</span></div></div>';
+    if (c.pv) return '<div class="tr-card" data-pv="' + c.pv + '"><div class="tr-top"><span class="lt-tag">' + esc(trTag(c)) + '</span>' + confChip(c) + '</div></div>';
     var last = showLast(c);
     var list = c.games.map(function(x) { return { x: x, g: findGame(x.id) }; })
       .filter(function(o) { return o.g && lined(o.g, c.seg); })
@@ -4216,9 +4217,25 @@
       ? 'Hit ' + c.w + ' of ' + (c.w + c.l) + ' at avg ' + priceTxt(c.avg) + ' · <span class="' + unitCls(c.units) + '">' + fmtUnits(c.units) + '</span>'
       : '<span class="tr-pr">' + pct0(c.rate) + ' (' + c.w + '-' + c.l + ')</span> · <span class="' + unitCls(c.units) + '">' + fmtUnits(c.units) + '</span>';
     // no League average line: it's in the (i) (Chris, Nov 30)
-    return '<div class="tr-card"><div class="tr-top"><span class="lt-tag">' + esc(trTag(c)) + '</span>' + trTip(c) + '</div>' +
+    return '<div class="tr-card"><div class="tr-top"><span class="lt-tag">' + esc(trTag(c)) + '</span>' + confChip(c) + trTip(c) + '</div>' +
       '<h3 class="tr-title">' + esc(c.title) + '</h3><div class="tr-rec" title="' + esc((TR.tips.record_line || {}).tooltip || '') + '">' + rec + '</div>' +
       '<div class="tr-rows">' + rows + '</div>' + more + '</div>';
+  }
+  // League & Conference Trends (Chris, Dec 17; college): a conference card's chip, its logo and short name, to its page
+  function confChip(c) {
+    if (c.scope !== 'conf' || !c.conf) return '';
+    var img = c.cslug ? '<img class="lt-conf-logo" src="' + ROOT + 'assets/logos/conf/' + esc(c.cslug) + '.png" alt="" loading="lazy" onerror="this.remove()">' : '';
+    var inner = img + '<span>' + esc(c.conf) + '</span>';
+    return c.cslug ? '<a class="lt-conf" href="' + ROOT + SPORT_SLUG + '/conferences/' + esc(c.cslug) + '/">' + inner + '</a>' : '<span class="lt-conf">' + inner + '</span>';
+  }
+  function ltTitle() { return tlCollege() ? 'League &amp; Conference Trends' : 'League Trends'; }
+  // the All · League · Conference pills, and the conference dropdown on a conference card (its conference in the group)
+  function scopeOk(c, st) { var v = st.scope || 'all'; return v === 'all' || (v === 'conf') === (c.scope === 'conf'); }
+  function confCardOk(c) {
+    if (c.scope !== 'conf' || !c.cfull || !confOn() || !confCur()) return true;
+    var g = tlGroups().filter(function(o) { return o.v === CONF; })[0];
+    if (!g) return true;
+    return Object.keys(D.teams).some(function(t) { return D.teams[t].conference === c.cfull && g.test(t); });
   }
   // The "All" view: 3-way ML cards never in the first 8, at most one, never a Tie card
   var ALL_NO_ML3 = 8;
@@ -4773,7 +4790,7 @@
     return allCards(trSort(slate.cards.filter(function(c) { return !(college && c.mk === 'ml'); })));
   }
   function ltAll(o, st, slate, hint) {
-    var html = '<section class="trends-page-section" id="league-trends"><div class="tph"><div><h2>League Trends</h2></div></div>' + trFilters('lt');
+    var html = '<section class="trends-page-section" id="league-trends"><div class="tph"><div><h2>' + ltTitle() + '</h2></div></div>' + trFilters('lt');
     var cards = trAllCards(slate);
     if (!o.games.length) return html + '<div class="no-games-note">No ' + esc(D.label) + ' games ' + esc(o.none) + '.</div></section>';
     if (!cards.length) return html + noTrendsCard(o, trSegs()[0].key, hint) + '</section>';
@@ -4799,13 +4816,14 @@
     var st = trState('lt'), k = st.seg, slate = (TR.slates || {})[o.key] || { cards: [] };
     // why the view is empty (Chris, Dec 17: "seeing nothing" with Power conferences picked): trends hidden by the
     // conference dropdown, or by the Segment filters, get a line and a button instead of "No trends meet our bar"
+    slate = Object.assign({}, slate, { cards: (slate.cards || []).filter(function(c) { return scopeOk(c, st); }) });
     var full = slate, hint = null;
     if (confOn() && confCur()) {   // the conference dropdown: only its games' rows (a card with none drops)
       var ids = {};
       o.games.forEach(function(g) { ids[String(g.id)] = 1; });
       slate = Object.assign({}, slate, { cards: slate.cards.map(function(c) {
         return Object.assign({}, c, { games: (c.games || []).filter(function(x) { return ids[String(x.id)]; }) });
-      }).filter(function(c) { return c.games.length; }) });
+      }).filter(function(c) { return c.games.length && confCardOk(c); }) });
     }
     if (!ltView(slate, st).length) {
       var g = tlGroups().filter(function(x) { return x.v === confCur(); })[0];
@@ -4820,7 +4838,7 @@
     }).filter(function(c) { return c.games.length; });
     cards = trSort(cards);
     if (st.mkt === 'all') cards = allCards(cards);
-    var html = '<section class="trends-page-section" id="league-trends" data-sort="' + (st.sort || 'pct') + '"><div class="tph"><div><h2>League Trends</h2></div></div>' + trFilters('lt');
+    var html = '<section class="trends-page-section" id="league-trends" data-sort="' + (st.sort || 'pct') + '"><div class="tph"><div><h2>' + ltTitle() + '</h2></div></div>' + trFilters('lt');
     if (!o.games.length) html += '<div class="no-games-note">No ' + esc(D.label) + ' games ' + esc(o.none) + '.</div>';
     else if (!cards.length) html += noTrendsCard(o, k, hint);
     else html += ltPaged(cards, st);   // 3, then More (Chris, Nov 30)

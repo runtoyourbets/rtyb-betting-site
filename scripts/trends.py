@@ -29,6 +29,7 @@ so past dates show the cards that were up that day; the page grades them
 from the games.
 """
 import hashlib
+import re
 import json
 import os
 from datetime import date as Date, datetime
@@ -52,7 +53,14 @@ RULES = {
     'min_edge': 0.05,     # hit rate over the league rate for the same bet
     'shown': 8,           # cards before "Show more trends" (the page reads this)
     'backfill_days': 21,  # past slates generated on a first run, counted back from the latest game
+    # Conference Trends (Chris, Dec 17): college sports' League & Conference Trends. The same angles and bets, on one
+    # conference's teams; a smaller sample (a conference plays fewer games), the same edge, the best per conference
+    'conf_min_games': 15,
+    'conf_per': 2,
+    'conf_days': 3,   # open slates this many days ahead get conference cards (each run regenerates them: ~1s a slate)
 }
+COLLEGE = ('ncaab', 'ncaaf', 'ncaabase')
+CONF_V = 1   # a slate's conference cards' version: an entry without it gets them added once
 LOG_VERSION = 2   # 2: cards carry the tooltip's 'last' line (and 'avg' on 3-way cards), no row facts
 
 # A loss by this much or more is a "blowout" (the tooltips say 3+ goals for NHL)
@@ -522,22 +530,30 @@ def outcome(doc, g, k, market):
 
 # ------------------------------------------------------------- the cards
 
-def generate(sp, doc, G_all, slate, before_date, T, bar=None):
+def generate(sp, doc, G_all, slate, before_date, T, bar=None, scope=None):
     """Cards for one slate (its games), from graded games before before_date.
     bar: the test a record must pass (qualify; scripts/offseason.py passes
-    its own for a whole season's records)."""
+    its own for a whole season's records). scope: a set of team slugs (one
+    conference, conf_cards): a side angle counts only when the team in the spot
+    is one of them, a game angle only when one of them plays; the league rate
+    stays the whole league's."""
     bar = bar or qualify
     pool = [G for G in G_all if G['date'] < before_date]
+    if scope is not None:
+        slate = [G for G in slate if G['g']['away'] in scope or G['g']['home'] in scope]
     cards = []
     for seg in seg_list(sp):
         k = seg['key']
         graded = [G for G in pool if ((G['g'].get('res') or {}).get(k) or {}).get('sc')]
         if not graded:
             continue
+        league_graded = graded
+        if scope is not None:
+            graded = [G for G in graded if G['g']['away'] in scope or G['g']['home'] in scope]
         for market, kind, bet in bets_for(sp, k):
             # the league rate for the same bet
             lg = Rec()
-            for G in graded:
+            for G in league_graded:
                 if kind == 'side':
                     for s in ('away', 'home'):
                         x = side_result(G['g'], k, market, s, bet)
@@ -560,7 +576,7 @@ def generate(sp, doc, G_all, slate, before_date, T, bar=None):
                         f = favorite(o)
                         fits = [c for c in G['sides'].values()
                                 if test(G, c, f, ((o.get('ml') or {}).get(c['side'])))]
-                        return fits[0] if len(fits) == 1 else None
+                        return fits[0] if len(fits) == 1 and (scope is None or fits[0]['slug'] in scope) else None
                     tonight = [(G, one(G)) for G in slate]
                     tonight = [x for x in tonight if x[1]]
                     if not tonight:
@@ -670,6 +686,43 @@ def generate(sp, doc, G_all, slate, before_date, T, bar=None):
     return out
 
 
+def conf_qualify(rec, base):
+    """qualify with the conference sample (RULES conf_min_games)."""
+    if rec.n < RULES['conf_min_games'] or rec.rate is None or not rec.priced:
+        return None
+    if rec.rate < base + RULES['min_edge'] - 1e-9 or rec.units <= 0:
+        return None
+    return {'w': rec.w, 'l': rec.l, 't': rec.t, 'rate': round(rec.rate, 4), 'base': round(base, 4),
+            'units': round(rec.units, 2), 'n': rec.n}
+
+
+def conf_cards(sp, doc, G_all, slate, before_date, T):
+    """Conference Trends for one slate (Chris, Dec 17; college only): for each conference with a team on the slate,
+    every angle on its teams' games (generate's scope), the best RULES['conf_per'] by edge. Each card carries
+    scope 'conf', conf (the short name) and cslug (its page, when it has one)."""
+    if sp['key'] not in COLLEGE:
+        return []
+    import conferences
+    teams = doc.get('teams') or {}
+    members = {}
+    for slug, t in teams.items():
+        if t.get('conference') and 'Independent' not in t['conference']:
+            members.setdefault(t['conference'], set()).add(slug)
+    pages = {full: (slug, short) for slug, short, full in (conferences.LAUNCH.get(sp['key']) or [])}
+    on = {teams.get(G['g'][s], {}).get('conference') for G in slate for s in ('away', 'home')}
+    out = []
+    for name in sorted(c for c in on if c in members):
+        slug, short = pages.get(name) or (conferences.conf_slug(name), re.sub(r' Conference$', '', name))
+        got = generate(sp, doc, G_all, slate, before_date, T, bar=conf_qualify, scope=members[name])
+        got = [c for c in got if c['mk'] != 'ml']   # college moneylines never show in All (sport.js trAllCards): don't spend a slot
+        for c in got[:RULES['conf_per']]:
+            c = dict(c, id=f"c:{slug}:{c['id']}", scope='conf', conf=short, cfull=name)
+            if name in pages:
+                c['cslug'] = slug
+            out.append(c)
+    return out
+
+
 def ml3_price(g, k, side):
     """The 3-way price on one outcome (away / home / draw)."""
     return ((((g.get('odds') or {}).get(k) or {}).get('ml3')) or {}).get(side)
@@ -720,6 +773,7 @@ def update(sp, doc, now_utc, log_path=None):
     latest = max((d for _, d, _ in groups), default=today)
     floor = (Date.fromisoformat(min(latest, today)).toordinal() - RULES['backfill_days'])
     keep = {}
+    near = Date.fromordinal(Date.fromisoformat(today).toordinal() + RULES['conf_days']).isoformat()   # conference cards: the next few days only
     for key, d, slate in groups:
         entry = log['slates'].get(key)
         for c in (entry or {}).get('cards') or []:   # frozen before the market tags said "Spread"
@@ -729,7 +783,7 @@ def update(sp, doc, now_utc, log_path=None):
         starts = [G['g']['start'] for G in slate]
         started = d < today or now_utc >= datetime.fromisoformat(min(starts).replace('Z', '+00:00'))
         if entry is not None and not entry.get('frozen') and started:
-            entry = {'cards': entry['cards'], 'frozen': True, 'tv': text_version(T)}   # the cards that were up when it started
+            entry = {'cards': entry['cards'], 'frozen': True, 'tv': text_version(T), 'cv': entry.get('cv')}   # the cards that were up when it started
         elif entry is None or not entry.get('frozen'):
             entry = {'cards': generate(sp, doc, G_all, slate, d, T), 'frozen': started, 'tv': text_version(T)}
         elif entry.get('tv') != text_version(T):   # tooltip wording changed: new words, same records
@@ -739,6 +793,10 @@ def update(sp, doc, now_utc, log_path=None):
                 if f:
                     c.update(title=f['title'], meaning=f['meaning'], last=f.get('last'))
             entry['tv'] = text_version(T)
+        if sp['key'] in COLLEGE and d <= near and (not entry.get('frozen') or entry.get('cv') != CONF_V):
+            # an open slate gets fresh ones each run; a frozen one from before Conference Trends gets them once
+            entry['cards'] = [c for c in entry['cards'] if c.get('scope') != 'conf'] + conf_cards(sp, doc, G_all, slate, d, T)
+            entry['cv'] = CONF_V
         keep[key] = entry
     log['slates'] = keep
     os.makedirs(os.path.dirname(log_path), exist_ok=True)
@@ -790,7 +848,7 @@ def page_doc(sp, doc, now_utc, log_path=None):
 # every other card into a stand-in ({pv, seg, mk, tag, games: [{id, side}]}: no angle, record, units
 # or bet). The whole file goes to premium/{slug}/trends.json; a Premium member's browser gets it from
 # the Worker (/premium/file). The build itself reads the whole file (read_doc).
-STUB_KEEP = ('seg', 'mk', 'tag')
+STUB_KEEP = ('seg', 'mk', 'tag', 'scope', 'conf', 'cfull', 'cslug')
 ALL_NO_ML3 = 8   # sport.js allCards: a 3-way card never in the first 8
 
 
