@@ -292,9 +292,9 @@ def section(log, keys, leans, root, picks_href, weekly=False, now_utc=None):
             tiles += (f'<div class="bt-card">{icon(k)}<div class="bt-sbody"><span class="bt-sname">{esc(n)}</span>{pct_html(rb[k], "bt-sp")}'
                       f'<span class="bt-sshort">{esc(short)}</span>{go(k, "Today\'s plays →")}</div></div>')
         panels += f'<div class="bt-panel" data-bt-w="{wk}"{"" if i == 1 else " hidden"}><div class="bt-rest">{tiles}</div></div>'
-    scale = (f'<p class="bt-scale"><span class="bt-lab">How to read the %</span><span class="bt-t-good">58%+</span>'
+    scale = (f'<p class="bt-scale"><span class="bt-lab">How to read the Win Rate %</span><span class="bt-t-good">58%+</span>'
              f'<span class="bt-t-mid">50-57%</span><span>40-49%</span><span class="bt-t-low">under 40%</span>'
-             f'<span class="bt-lab">win rate · no units, no records</span></p>')
+             '</p>')   # Chris, Dec 17: just the colors
     intros = (f'<div class="bt-intro bt-intro-stk"><span class="bt-ic">{stack_icon("")}</span><div><h4>Stacked</h4><p>{esc(STACKED)}</p></div></div>'
               + ''.join(f'<div class="bt-intro">{icon(k)}<div><h4>{esc(n)}</h4><p>{esc(t)}</p></div></div>' for k, n, s, b, t in PERSONAS))
     how = (f'<details class="bt-how"><summary><span class="bt-101">RTYB 101</span>Read more</summary>'
