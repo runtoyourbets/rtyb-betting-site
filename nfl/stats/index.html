@@ -411,6 +411,14 @@
     // captured, so a tip inside a sortable header or a link doesn't also act on it
     document.addEventListener('click', function(e) {
       if (e.target.closest && e.target.closest('.tip-x')) { e.preventDefault(); hide(); return; }
+      var ti = e.target.closest && e.target.closest('[data-ti-n]');
+      if (ti && box.contains(ti)) {   // a trend's (i): Last 5 | Last 10 (Chris, Dec 17)
+        var ten = ti.getAttribute('data-ti-n') === '10';
+        box.querySelectorAll('[data-ti-x]').forEach(function(r) { r.hidden = !ten; });
+        box.querySelectorAll('[data-ti-n]').forEach(function(x) { x.classList.toggle('on', x === ti); });
+        if (fine.matches && cur) place(cur);
+        return;
+      }
       if (box.contains(e.target)) return;   // links inside the box work
       var tip = e.target.closest ? e.target.closest('.info-tip') : null;
       if (!tip) { if (cur) hide(); return; }
@@ -471,8 +479,8 @@
 <script src="../../assets/splits/nfl.js"></script>
 <script src="../../assets/splits/sections.js"></script>
 <script src="../../assets/situational.js"></script>
-<script src="../../assets/team_trends.js?v=f81d6218b2"></script>
-<script src="../../assets/sport.js?v=f81d6218b2"></script>
+<script src="../../assets/team_trends.js?v=54178d11d5"></script>
+<script src="../../assets/sport.js?v=54178d11d5"></script>
 
 </body>
 </html>
