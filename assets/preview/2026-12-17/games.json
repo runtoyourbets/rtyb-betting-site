@@ -91,7 +91,7 @@
    },
    {
     "label": "NBA · Portland Trail Blazers at Indiana Pacers · 7:00 PM ET",
-    "trends": 17,
+    "trends": 19,
     "value": "nba:401910130"
    },
    {
@@ -161,7 +161,7 @@
    },
    {
     "label": "NBA · Atlanta Hawks at Denver Nuggets · 9:00 PM ET",
-    "trends": 11,
+    "trends": 13,
     "value": "nba:401910132"
    },
    {
@@ -205,12 +205,12 @@
    },
    {
     "label": "Portland Trail Blazers at Indiana Pacers · 7:00 PM ET",
-    "trends": 17,
+    "trends": 19,
     "value": "nba:401910130"
    },
    {
     "label": "Atlanta Hawks at Denver Nuggets · 9:00 PM ET",
-    "trends": 11,
+    "trends": 13,
     "value": "nba:401910132"
    }
   ],
