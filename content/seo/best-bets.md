@@ -22,10 +22,6 @@ The Run To Your Bets Betting Staff analyzes all the numbers and simplifies them 
 
 We start with the games where our numbers say the most: the strongest trends and streaks, the biggest Line Check moves, and the games people bet the most (bowls, big rivalries, prime time). Then we look for the spot the market hasn't caught up to, write the story, and CD signs off before it goes up.
 
-### How Best Bets are graded
-
-Every Best Bet is graded after the final at the line and price we posted, not the closing number, and every loss stays on the record. Units are the size of each play (1u unless noted), and the record by sport and market is on [CD's page](/best-bets/cd/).
-
 ### Best Bets by sport
 
 [NHL](/nhl/best-bets/) · [NBA](/nba/best-bets/) · [WNBA](/wnba/best-bets/) · [MLB](/mlb/best-bets/) · [College Baseball](/college-baseball/best-bets/) · [College Basketball](/college-basketball/best-bets/) · [NFL](/nfl/best-bets/) · [College Football](/college-football/best-bets/)
@@ -48,4 +44,4 @@ Yes. Every Best Bet, its story and its numbers are free. Premium members also se
 
 ### Do old Best Bets stay up?
 
-Yes. Every Best Bet we've published stays on its sport's Best Bets page with its result, so you can check the record yourself.
+Yes. Every Best Bet we've published stays on its sport's Best Bets page, so you can go back and read the story behind any game.

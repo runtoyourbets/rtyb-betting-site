@@ -19,7 +19,7 @@ Pages:
   /{sport}/best-bets/{away}-vs-{home}-{date}/   the article (indexed)
   /{sport}/best-bets/                          the sport's hub (today, then past)
   /best-bets/                                  every sport's hub
-  /best-bets/cd/                               CD's author page and record
+  /best-bets/cd/                               CD's author page (no record shown: SHOW_RECORD)
 A live article shows on Home and its sport's page from go_live until kickoff
 (show: kickoff), pinned first, then soonest start, 3 at a time; after kickoff
 it stays on the hubs and its own page, graded after the final at the posted
@@ -914,6 +914,9 @@ def record_block(arts, now_utc, key=None):
             + '</section>')
 
 
+SHOW_RECORD = False   # Chris, Dec 16: Best Bets are editorial (the story, the images, his thoughts): no record or results anywhere
+
+
 def hub_html(arts, root, now_utc, key=None):
     """A Best Bets page: the title and a short line, Picks | Best Bets under them, sport pills, today's cards,
     every past article (6, then More), then the record."""
@@ -940,9 +943,9 @@ def hub_html(arts, root, now_utc, key=None):
                  + (f'<div class="gd-pills"><a class="gd-pill" href="{root}{HUB}">All Best Bets</a></div>' if key else ''))
     pastb = ''
     if past:   # every Best Bet ever published stays (Chris, Dec 14): 6, then More
-        cards = ''.join(card_html(a, root, now_utc, result=True).replace('<a class="bb-card', '<a hidden class="bb-card', 1) if i >= PAST_FIRST
-                        else card_html(a, root, now_utc, result=True).replace('<a class="bb-card', '<a class="bb-card bb-ph', 1) if i >= PAST_PHONE
-                        else card_html(a, root, now_utc, result=True) for i, a in enumerate(past))
+        cards = ''.join(card_html(a, root, now_utc, result=SHOW_RECORD).replace('<a class="bb-card', '<a hidden class="bb-card', 1) if i >= PAST_FIRST
+                        else card_html(a, root, now_utc, result=SHOW_RECORD).replace('<a class="bb-card', '<a class="bb-card bb-ph', 1) if i >= PAST_PHONE
+                        else card_html(a, root, now_utc, result=SHOW_RECORD) for i, a in enumerate(past))
         # More shows the next batch: 6 on a computer, 3 on phones (Chris, Dec 15: phones open with 3)
         js = ('var ph=matchMedia(\'(max-width: 640px)\').matches,g=this.previousElementSibling,n=ph?%d:%d;'
               'if(!ph)g.querySelectorAll(\'.bb-ph\').forEach(function(c){c.classList.remove(\'bb-ph\');});'
@@ -953,7 +956,7 @@ def hub_html(arts, root, now_utc, key=None):
         btn = f'<button type="button" class="seg-btn bb-past-more{cls}" onclick="{js}">More</button>' if len(past) > PAST_PHONE else ''
         pastb = (f'<h2 class="bb-h2">{"Last " + esc(lab) + " Best Bets" if not upcoming and key else "Past Best Bets"}</h2>'
                  f'<div class="bb-grid">{cards}</div>{btn}')
-    return f'<div class="bb-hub">{head}{today}{pastb}{record_block(arts, now_utc, key).replace("{root}", root)}</div>'
+    return f'<div class="bb-hub">{head}{today}{pastb}{record_block(arts, now_utc, key).replace("{root}", root) if SHOW_RECORD else ""}</div>'
 
 
 def author_html(arts, root, now_utc):
@@ -964,7 +967,7 @@ def author_html(arts, root, now_utc):
     pills = ('<nav class="bb-pills bb-au-pills" aria-label="Sports"><button type="button" class="bb-pill on" data-sp="">All</button>'
              + ''.join(f'<button type="button" class="bb-pill" data-sp="{k}">{esc(sports.BY_KEY[k]["label"])}</button>' for k in keys)
              + '</nav>') if len(keys) > 1 else ''
-    cards = ''.join(card_html(a, root, now_utc, result=True) for a in live)
+    cards = ''.join(card_html(a, root, now_utc, result=SHOW_RECORD) for a in live)
     more = (f'<button type="button" class="seg-btn bb-past-more" id="bbAuMore">More</button>'
             '<script>(function(){var g=document.getElementById("bbAuGrid"),m=document.getElementById("bbAuMore"),sp="",n=6;'
             'function draw(){var k=0,left=0;g.querySelectorAll(".bb-card").forEach(function(c){var ok=!sp||c.getAttribute("data-sp")===sp;'
@@ -975,9 +978,9 @@ def author_html(arts, root, now_utc):
     return (f'<div class="bb-hub bb-author"><h1 class="pv-h1 bb-hub-h1">CD <span class="bb-au-sep">|</span> RTYB Betting Staff</h1>'
             + pills
             + (f'<div class="bb-grid bb-grid-3" id="bbAuGrid">{cards}</div>{more}' if live else '')
-            + record_block(arts, now_utc).replace('{root}', root).replace(f'<a href="{root}{AUTHOR_DIR}">CD&rsquo;s page &rarr;</a>', '')
+            + (record_block(arts, now_utc).replace('{root}', root).replace(f'<a href="{root}{AUTHOR_DIR}">CD&rsquo;s page &rarr;</a>', '') if SHOW_RECORD else '')
             + '<section class="bb-sec pv-body bb-au-about"><h2>About CD</h2><p>CD built Run To Your Bets around one idea: the first segment of a game is its own bet, '
-            'with its own numbers. Every Best Bet is built by the Run To Your Bets Betting Staff and signed off by CD, posted before the game at the price we took and graded after the final, wins and losses alike.</p>'
+            'with its own numbers. Every Best Bet is built by the Run To Your Bets Betting Staff and signed off by CD: the story, the spot and the numbers we trust, posted before the game.</p>'
             f'<p>The numbers under each pick come from the same database as the rest of the site. <a href="{root}about/">Read the story behind Run To Your Bets</a>.</p></section>'
             + f'{daily.FOOT}</div>')
 

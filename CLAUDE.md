@@ -684,6 +684,10 @@ Preview is retired (site_settings PREVIEW_LIVE false): every /preview/ and /{spo
   staff's voice (content/best_bets_writing_guide.md); a redraft keeps the bets, the image and a written Beyond the Numbers.
 - Analytics (scripts/betfade_client.js, the old name): GA on every page; articles send best_bets_view and
   best_bets_click, cards best_bets_card.
+- No record anywhere (Chris, Dec 16: "just editorial content that we're trying to hook people with... images and my thoughts"):
+  best_bets.SHOW_RECORD False hides the record block on /best-bets/, the sport hubs and CD's page, and the W/L result on
+  past cards; the SEO text has no grading section. Bets are still graded in the data (record() / grade_bet), so
+  flipping SHOW_RECORD brings it back.
 
 ## Run It Back (last night's report)
 

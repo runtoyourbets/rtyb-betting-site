@@ -17,9 +17,7 @@ The Run To Your Bets Betting Staff runs every College Basketball game through ou
 - **Beyond the Numbers:** the script and the story behind the game, not just a stat line.
 - **The Numbers Behind Our Lean:** the records, rates and line moves that back it.
 
-### How the record works
-
-Every bet is graded after the final at the price posted, wins and losses alike. Odds are subject to change, so check your book before you bet.
+Odds are subject to change, so check your book before you bet.
 
 ## More College Basketball betting
 
