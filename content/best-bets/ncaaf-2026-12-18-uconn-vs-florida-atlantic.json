@@ -1,45 +1,52 @@
 {
-  "id": "ncaaf-2026-12-18-uconn-vs-florida-atlantic",
-  "sport": "ncaaf",
-  "game": "401874405",
-  "date": "2026-12-18",
-  "away": "uconn-huskies",
-  "home": "florida-atlantic-owls",
-  "start": "2026-12-18T16:00Z",
-  "status": "draft",
-  "headline": "Boca Raton Bowl Best Bets: UConn vs Florida Atlantic Picks & Predictions (Dec 18)",
-  "dek": "UConn vs Florida Atlantic in the Boca Raton Bowl: both teams' 1st Half went Over 9 of 12 times, and the total has climbed from 65.5 to 68.5.",
-  "summary": [
-    "Bowl spot: UConn vs Florida Atlantic, Friday at 11:00 AM ET on ESPN in the Boca Raton Bowl.",
-    "Key number: both teams' 1st Half went Over the total 9 of 12 times this season.",
-    "Script: points early, and Florida Atlantic at home in Boca keeps it close the whole way."
+ "id": "ncaaf-2026-12-18-uconn-vs-florida-atlantic",
+ "sport": "ncaaf",
+ "game": "401874405",
+ "date": "2026-12-18",
+ "away": "uconn-huskies",
+ "home": "florida-atlantic-owls",
+ "start": "2026-12-18T16:00Z",
+ "status": "draft",
+ "headline": "Boca Raton Bowl Best Bets: UConn vs Florida Atlantic Picks & Predictions (Dec 18)",
+ "dek": "UConn vs Florida Atlantic in the Boca Raton Bowl: both teams' 1st Half went Over 9 of 12 times, and the total has climbed from 65.5 to 68.5.",
+ "summary": [
+  "Bowl spot: UConn vs Florida Atlantic, Friday at 11:00 AM ET on ESPN in the Boca Raton Bowl.",
+  "Key number: both teams' 1st Half went Over the total 9 of 12 times this season.",
+  "Script: points early, and Florida Atlantic at home in Boca keeps it close the whole way."
+ ],
+ "take": "This is a home game for Florida Atlantic, and the Owls have been ridiculous at home. They've won the 1st Half in all six games in Boca, putting up 28 a half. FAU's 1st Halves cleared 33.5 in 10 of 12 games this year.\n\nQB Caden Veltkamp is out of eligibility and playing his last game in front of his own crowd, even with the head coach gone to UTSA. UConn's secondary has been missing S Braedyn Moore and CB Renick Dorilas since October, and RB Cyncir Bowers will keep his side of the scoreboard moving.\n\nThe total has gone from 65.5 to 68.5, so the money agrees. Give me the 1st Half Over 33.5, and FAU +2.5 at home.",
+ "angle": "### Why the 1st Half Over\n\nBoth offenses score early. UConn's 1st Half went Over the total 9 of 12 times, and Florida Atlantic's did too. FAU went Over its own 1st Half team total 10 of 12 times; UConn went Over its own 9 of 11.\n\nLine Check: Agree. The 1st Half total moved from 33.5 to 34.5, and the full-game total from 65.5 to 68.5. Tonight 33.5 is still out there at the best book.\n\n### Why Florida Atlantic +2.5\n\nFlorida Atlantic is 8-4 against the spread, and it won the 1st Half 8 of 11 times this season. It plays this one in its own stadium. UConn is 7-5 against the spread and lost two of its last four against the number.\n\n### What pushes back\n\nThe full-game spread hasn't moved off 2.5. The moneyline did drift Florida Atlantic's way, from +126 to +112.",
+ "bets": [
+  {
+   "seg": "1h",
+   "mk": "total",
+   "side": "over",
+   "line": 33.5,
+   "price": -120,
+   "u": 1
+  },
+  {
+   "seg": "game",
+   "mk": "ats",
+   "side": "home",
+   "line": 2.5,
+   "price": -110,
+   "u": 1
+  }
+ ],
+ "bf_off": [],
+ "image": {
+  "v": "mxrj805f",
+  "focus": [
+   0.5,
+   0.45
   ],
-  "take": "",
-  "angle": "### Why the 1st Half Over\n\nBoth offenses score early. UConn's 1st Half went Over the total 9 of 12 times, and Florida Atlantic's did too. FAU went Over its own 1st Half team total 10 of 12 times; UConn went Over its own 9 of 11.\n\nLine Check: Agree. The 1st Half total moved from 33.5 to 34.5, and the full-game total from 65.5 to 68.5. Tonight 33.5 is still out there at the best book.\n\n### Why Florida Atlantic +2.5\n\nFlorida Atlantic is 8-4 against the spread, and it won the 1st Half 8 of 11 times this season. It plays this one in its own stadium. UConn is 7-5 against the spread and lost two of its last four against the number.\n\n### What pushes back\n\nThe full-game spread hasn't moved off 2.5. The moneyline did drift Florida Atlantic's way, from +126 to +112.",
-  "bets": [
-    {
-      "seg": "1h",
-      "mk": "total",
-      "side": "over",
-      "line": 33.5,
-      "price": -120,
-      "u": 1
-    },
-    {
-      "seg": "game",
-      "mk": "ats",
-      "side": "home",
-      "line": 2.5,
-      "price": -110,
-      "u": 1
-    }
-  ],
-  "bf_off": [],
-  "image": null,
-  "go_live": null,
-  "show": "kickoff",
-  "pin": false,
-  "team_pages": true,
-  "published": null,
-  "updated": "2026-12-17T01:26:08Z"
+  "alt": "QB Caden Veltkamp and FAU will meet UConn in the Boca Raton Bowl."
+ },
+ "go_live": null,
+ "show": "kickoff",
+ "pin": false,
+ "team_pages": true,
+ "published": null,
+ "updated": "2026-12-17T12:25:00Z"
 }
