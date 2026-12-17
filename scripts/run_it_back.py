@@ -90,6 +90,35 @@ def signed(x):
     return ('+' if x > 0 else '') + fmt(x)
 
 
+# Chris, Dec 17: every record is told from the side that won it, with its % ("underdogs went 26-18 ATS (59%)",
+# never "favorites went 18-26")
+OPPOSITE = {'Favorites': 'Underdogs', 'Home': 'Road teams', 'Over': 'Under', 'BTTS Yes': 'BTTS No'}
+
+
+def framed(label, rec):
+    """('Favorites (ATS)', '6-7-0') -> 'Underdogs 7-6 ATS (54%)'; ('Over/Under', '8-5-0') -> 'Over 8-5 (62%)'."""
+    try:
+        w, l = (int(v) for v in str(rec).split('-')[:2])
+    except ValueError:
+        return None
+    if not w + l or label.startswith('Tie'):
+        return None
+    m = re.match(r'^(.*?)\s*\((.*?)\)\s*$', label)
+    who, mk = (m.group(1), m.group(2)) if m else (label, '')
+    line = ''
+    if who.startswith('O/U') or who.startswith('Over'):
+        line = who.split(' ', 1)[1] if who.startswith('O/U') and ' ' in who else ''
+        who, mk = 'Over', ''
+    if l > w:
+        who = OPPOSITE.get(who) or OPPOSITE.get(who.replace(' teams', ''))
+        if not who:
+            return None
+        w, l = l, w
+    who = 'Home teams' if who == 'Home' else who
+    word = {'ATS': 'ATS', 'ML': 'straight up', 'Puck Line': 'on the puck line', 'Run Line': 'on the run line'}.get(mk, mk)
+    return f"{who}{' ' + line if line else ''} {w}-{l}{' ' + word if word else ''} ({round(100 * w / (w + l))}%)"
+
+
 def price(p):
     return '-' if p is None else (f'+{int(p)}' if p > 0 else str(int(p)))
 
@@ -295,8 +324,10 @@ class Night:
                     name = x['an'] if side == 'away' else x['hn']
                     lead = h1[i] - h1[o]
                     after = h2[i] - h2[o]
+                    opp = x['hn'] if side == 'away' else x['an']
                     if lead > 0 and -after >= COLLAPSE.get(k, 99):
-                        collapse.append({'team': name, 'led_half_by': lead, 'second_half': f'{h2[i]}-{h2[o]}', 'won': self.won(final, side)})
+                        collapse.append({'team': name, 'opponent': opp, 'where': 'at' if side == 'away' else 'vs', 'led_half_by': lead,
+                                         'second_half': f'{h2[i]}-{h2[o]}', 'final': f'{final[i]}-{final[o]}', 'won': self.won(final, side)})
                     if h2[i] >= SURGE_PTS.get(k, 999) or after >= SURGE_BY.get(k, 999):
                         surge.append({'team': name, 'second_half_pts': h2[i], 'outscored_by': after})
                 sp = x.get('spread')
@@ -305,8 +336,9 @@ class Night:
                     i = 0 if fav == 'away' else 1
                     need = abs(sp['away_line'])
                     if h1[i] - h1[1 - i] >= need and sp['covered'] != fav:
-                        short.append({'team': x['an'] if fav == 'away' else x['hn'], 'led_half_by': h1[i] - h1[1 - i],
-                                      'line': -need, 'won_by': final[i] - final[1 - i]})
+                        short.append({'team': x['an'] if fav == 'away' else x['hn'], 'opponent': x['hn'] if fav == 'away' else x['an'],
+                                      'led_half_by': h1[i] - h1[1 - i], 'line': -need, 'won_by': final[i] - final[1 - i],
+                                      'final': f"{final[i]}-{final[1 - i]}"})
             r1 = (res.get(self.first['key']) or {}).get('sc')
             if r1 and r1[0] != r1[1] and final[0] != final[1] and (r1[0] > r1[1]) != (final[0] > final[1]):
                 w1 = x['an'] if r1[0] > r1[1] else x['hn']
@@ -374,17 +406,17 @@ class Night:
         for c, gs in confs.items():
             if len(gs) < GLARING_N:
                 continue
-            checks = {'road teams straight up': lambda x: x['as'] > x['hs'],
-                      'home teams straight up': lambda x: x['hs'] > x['as'],
-                      'favorites ATS': lambda x: None if not x.get('spread') or x['spread']['covered'] == 'push' else x['spread']['covered'] == x['spread']['fav'],
-                      'the Over': lambda x: None if not x.get('total') or not x['total']['diff'] else x['total']['diff'] > 0}
-            for label, f in checks.items():
+            checks = {('Home teams', 'Road teams', 'straight up'): lambda x: x['hs'] > x['as'],
+                      ('Favorites', 'Underdogs', 'ATS'): lambda x: None if not x.get('spread') or x['spread']['covered'] == 'push' else x['spread']['covered'] == x['spread']['fav'],
+                      ('The Over', 'The Under', ''): lambda x: None if not x.get('total') or not x['total']['diff'] else x['total']['diff'] > 0}
+            for (yes, no, mk), f in checks.items():
                 r = rec(gs, f)
                 if not r:
                     continue
                 w, l = map(int, r.split('-'))
                 if w + l >= GLARING_N and max(w, l) / (w + l) >= GLARING:
-                    out['glaring'].append({'conference': short(c), 'what': label, 'record': r if w >= l else f'{l}-{w} the other way', 'games': len(gs)})
+                    who, a, b = (yes, w, l) if w >= l else (no, l, w)
+                    out['glaring'].append({'conference': short(c), 'line': f"{who} {a}-{b}{' ' + mk if mk else ''} ({round(100 * a / (a + b))}%)", 'games': len(gs)})
         for x in xs:
             for i, side in ((0, 'away'), (1, 'home')):
                 rk = (x.get('ranks') or [None, None])[i]
@@ -397,6 +429,8 @@ class Night:
                 if lost or no_cover:
                     out['ranked'].append({'team': f'No. {rk} {name}', 'lost': lost, 'failed_to_cover': bool(no_cover),
                                           'final': f"{x['as']}-{x['hs']}", 'game': f"{x['an']} at {x['hn']}"})
+        out['glaring'].sort(key=lambda g: (-g['games'], g['conference']))
+        out['glaring'] = out['glaring'][:8]
         return out
 
     def day_of_week(self, xs):
@@ -471,16 +505,7 @@ class Night:
             won_by = (x['as'] - x['hs']) if s == 'away' else (x['hs'] - x['as'])
             res = f'won by {won_by}' if won_by > 0 else f'lost by {-won_by}' if won_by < 0 else 'tied'
             out['easy'].append(self.row(x, f"{self.side_name(x, s)} {self.line_of(x, s)} {res}", ('win', f"Covered by {fmt(abs(x['spread']['cover']))}"), s))
-        for x in [x for x in xs if 'beat_spread' in x['tags'] or 'late_cover_flip' in x['tags']][:4]:
-            s = self.other(x['spread']['covered'])   # the side that just missed
-            won_by = (x['as'] - x['hs']) if s == 'away' else (x['hs'] - x['as'])
-            res = f'won by {won_by}' if won_by > 0 else f'lost by {-won_by}'
-            late = ' (flipped in the final 2:00)' if 'late_cover_flip' in x['tags'] else ''
-            out['beats'].append(self.row(x, f"{self.side_name(x, s)} {self.line_of(x, s)} {res}{late}", ('loss', f"Missed by {fmt(abs(x['spread']['cover']))}"), s))
-        for x in [x for x in xs if 'beat_total' in x['tags']][:2]:
-            d = x['total']['diff']
-            side = 'Under' if d > 0 else 'Over'
-            out['beats'].append(self.row(x, f"{side} {fmt(x['total']['line'])}: {x['total']['pts']} {word}", ('loss', f'{side} missed by {fmt(abs(d))}'), None))
+        out['beats'] = self.bad_beats(xs, word)[:4]
         for x in sorted([x for x in xs if 'dog' in x['tags']], key=lambda x: -x['ml'][x['ml']['dog']])[:BOX_N]:
             s = x['ml']['dog']
             sc = f"{max(x['as'], x['hs'])}-{min(x['as'], x['hs'])}"
@@ -523,6 +548,62 @@ class Night:
         out['late'] = out['late'][:4]
         return out
 
+    def bad_beats(self, xs, word):
+        """Only the real ones (Chris, Dec 17): a lead blown late, a cover lost in the final 2:00, a total that
+        exploded (or died) after a pace that said the other way. A half-point miss on its own is not a bad beat."""
+        k, out = self.key, []
+        for x in xs:
+            sp, tot, hv = x.get('spread'), x.get('total'), x.get('halves')
+            final = [x['as'], x['hs']]
+            if k == 'nhl':
+                goals = x.get('goals') or []
+                w = 'away' if final[0] > final[1] else 'home'
+                lead = 0
+                for gl in goals:
+                    a, h = gl['score']
+                    lead = max(lead, (h - a) if w == 'away' else (a - h))
+                if lead >= 2:   # the loser led by 2+ and lost
+                    l = self.other(w)
+                    out.append(self.row(x, f"{self.side_name(x, l)} led by {lead} and lost {min(final)}-{max(final)}", ('loss', 'Blew the lead'), l))
+                if tot and goals:
+                    after2 = sum(1 for gl in goals if gl['per'] <= 2)
+                    third = x['as'] + x['hs'] - after2
+                    if tot['diff'] > 0 and after2 + 2 <= tot['line']:
+                        out.append(self.row(x, f"{after2} goal{'s' if after2 != 1 else ''} through two periods, {third} after: the Under {fmt(tot['line'])} died late",
+                                            ('over', 'Under busted'), None))
+                for gl in goals:   # a goal in the final 2:00 that flipped the puck line or the total
+                    if gl['per'] == 3 and gl['left'] <= 120:
+                        d = self.decided(x, gl)
+                        if d:
+                            out.append(self.row(x, f"{self.side_name(x, gl['side'])} {'empty-net goal' if gl['en'] else 'goal'} with {int(gl['left']) // 60}:{int(gl['left']) % 60:02d} left{d}",
+                                                ('loss', 'Late flip'), None))
+                continue
+            if sp and sp['covered'] != 'push':
+                miss = self.other(sp['covered'])
+                if 'late_cover_flip' in x['tags']:
+                    out.append(self.row(x, f"{self.side_name(x, miss)} {self.line_of(x, miss)} were covering with 2:00 left and missed by {fmt(abs(sp['cover']))}",
+                                        ('loss', 'Lost it late'), miss))
+                elif hv:
+                    i = 0 if miss == 'away' else 1
+                    half = hv[0][i] - hv[0][1 - i]
+                    line = sp['away_line'] if miss == 'away' else -sp['away_line']
+                    cushion = half + line   # how far past the number they were at the half
+                    if half > 0 and cushion >= {'nba': 8, 'wnba': 7, 'ncaab': 8, 'nfl': 7, 'ncaaf': 10}.get(k, 99):
+                        opp = self.side_name(x, self.other(miss))
+                        out.append(self.row(x, f"{self.side_name(x, miss)} {self.line_of(x, miss)} led {opp} by {half} at the half and didn't cover",
+                                            ('loss', f"Missed by {fmt(abs(sp['cover']))}"), miss))
+            if tot and tot['diff'] and hv:
+                t1 = sum(hv[0])
+                if tot['diff'] > 0 and t1 <= 0.42 * tot['line']:
+                    out.append(self.row(x, f"{t1} {word} at the half, {tot['pts']} at the end: the Under {fmt(tot['line'])} died in the 2nd half",
+                                        ('over', 'Under busted'), None))
+                elif tot['diff'] < 0 and t1 >= 0.58 * tot['line']:
+                    out.append(self.row(x, f"{t1} {word} at the half, {tot['pts']} at the end: the Over {fmt(tot['line'])} stalled",
+                                        ('under', 'Over stalled'), None))
+                elif 'late_over' in x['tags']:
+                    out.append(self.row(x, f"The Over {fmt(tot['line'])} got there in the final 2:00 ({tot['pts']} {word})", ('over', 'Under lost late'), None))
+        return out
+
     def decided(self, x, gl):
         """What a late NHL goal did to the puck line or the total."""
         sp, tot = x.get('spread'), x.get('total')
@@ -550,7 +631,10 @@ class Night:
                 'favorites_ats': rec(lambda x: None if not x.get('spread') or x['spread']['covered'] == 'push' else x['spread']['covered'] == x['spread']['fav']),
                 'overs': rec(lambda x: None if not x.get('total') or not x['total']['diff'] else x['total']['diff'] > 0),
                 'dogs_straight_up': rec(lambda x: None if not x.get('ml') or not x['ml']['winner'] else x['ml']['winner'] == x['ml']['dog']),
-                'first_segment': self.first['label']}
+                'first_segment': self.first['label'],
+                'say_it': [v for v in (framed('Favorites (' + {'nhl': 'Puck Line', 'mlb': 'Run Line', 'ncaabase': 'Run Line'}.get(self.key, 'ATS') + ')', rec(lambda x: None if not x.get('spread') or x['spread']['covered'] == 'push' else x['spread']['covered'] == x['spread']['fav']) or ''),
+                                       framed('Over/Under', rec(lambda x: None if not x.get('total') or not x['total']['diff'] else x['total']['diff'] > 0) or ''),
+                                       framed('Favorites (ML)', rec(lambda x: None if not x.get('ml') or not x['ml']['winner'] else x['ml']['winner'] != x['ml']['dog']) or '')) if v]}
 
     def leaders(self, xs):
         best = {}
@@ -566,11 +650,48 @@ class Night:
                                        'stat': l['stat'], 'matchup': f"{x['an']} at {x['hn']}"}
         return list(best.values())
 
+    def board(self, results):
+        """Every segment's results, told from the winning side with % (Chris, Dec 17), and the market that made
+        the most units."""
+        out, best = [], None
+        for r in results:
+            rows = [framed(x['label'], x['rec']) for x in r['rows'] if not x['label'].startswith('Home')]
+            out.append({'segment': r['name'], 'records': [x for x in rows if x]})
+            for x in r['rows']:
+                if x['u'] > 0 and (best is None or x['u'] > best['u']):
+                    best = {'segment': r['name'], 'market': x['label'], 'record': x['rec'], 'u': x['u']}
+        if best:
+            said = framed(best['market'], best['record']) or f"{best['market']} {best['record']}"
+            best = {'what': f"{best['segment']}: {said}, +{best['u']:.2f} units, the most profitable market of the night"}
+        return out, best
+
+    def links(self, xs):
+        """Each team (and college conference) named on the page -> its page, so the write-up links them (Chris, Dec 17)."""
+        out = {}
+        for x in xs:
+            for side in ('away', 'home'):
+                h = self.S.team_href(x[side], '/')
+                if h:
+                    out.setdefault(self.name(x[side]), h)
+            if self.key in sports.COLLEGE:
+                try:
+                    import conferences
+                    for c in filter(None, x.get('conf') or []):
+                        slug = conferences.conf_slug(c)
+                        if os.path.isdir(os.path.join(ROOT, self.sp['slug'], 'conferences', slug)):
+                            out.setdefault(c.replace(' Conference', ''), f"/{self.sp['slug']}/conferences/{slug}/")
+                except Exception:   # noqa: BLE001
+                    pass
+        return out
+
     def facts(self):
         xs = [self.game(g) for g in self.games]
         if not xs:
             return None
-        extra = {'results': self.results(), 'pairings': self.pairings(xs), 'day_of_week': self.day_of_week(xs),
+        res = self.results()
+        board, best = self.board(res)
+        extra = {'results': res, 'board': board, 'best_market': best, 'links': self.links(xs),
+                 'pairings': self.pairings(xs), 'day_of_week': self.day_of_week(xs),
                  'prior_day': self.prior_day(), 'named_night': self.named_night()}
         if self.key == 'nhl':
             extra['nhl'] = self.nhl_stories(xs)
@@ -643,8 +764,10 @@ Answer with JSON only:
 {{"headline": "the night in under 80 characters, the best story first",
   "dek": "one sentence, under 160 characters",
   "sports": {{"<sport key>": ["paragraph", "paragraph"], ...}}}}
-One entry per sport in the facts, in their order: 1 to 3 short paragraphs each (2 to 4 sentences per paragraph); a
-light night gets one."""
+One entry per sport in the facts, in their order: up to 4 short paragraphs each (2 to 4 sentences per paragraph), in
+the guide's order: the overview, the conference (college only), the standout team, totals; a one-game or light night gets
+one or two. Use **bold** for the key numbers and the teams the story is about (2 to 4 per paragraph). Every record from
+the side that won it, with its % in parentheses, as the facts' say_it, board and line fields write it."""
 
 
 def write(facts, night):
@@ -669,7 +792,7 @@ def write(facts, night):
         raise RuntimeError('no JSON in the answer')
     out = json.loads(m.group(0))
     clean = lambda x: hyphens.plain(str(x or '')).strip()
-    lines = {k: [clean(s) for s in (out.get('sports') or {}).get(k) or []][:3] for k in facts}
+    lines = {k: [clean(s) for s in (out.get('sports') or {}).get(k) or []][:4] for k in facts}
     return clean(out.get('headline')), clean(out.get('dek')), lines, resp.model
 
 
@@ -787,6 +910,27 @@ def results_html(f, uid):
     return f'<div class="rb-res"><div class="seg-toggle rb-segs" role="group" aria-label="Segment">{pills}</div>{boxes}</div>'
 
 
+def link_names(lines, links):
+    """Each team and conference's first mention in the write-up links to its page (Chris, Dec 17). Longest names
+    first, whole words only, never inside a link already there."""
+    done, out = set(), []
+    names = sorted(links, key=len, reverse=True)
+    for x in lines:
+        for n in names:
+            if n in done:
+                continue
+            m = re.search(r'(?<![\w\[(/-])' + re.escape(n) + r'(?![\w\]-])', x)
+            if not m:
+                continue
+            pre = x[:m.start()]
+            if pre.count('[') > pre.count(']'):
+                continue
+            x = x[:m.start()] + f'[{n}]({links[n]})' + x[m.end():]
+            done.add(n)
+        out.append(x)
+    return out
+
+
 def chips_line(label, names):
     return f'<p class="rb-chips"><span class="rb-ck">{esc(label)}</span> {", ".join(esc(n) for n in names)}</p>' if names else ''
 
@@ -801,16 +945,16 @@ def sport_section(doc, key, root):
         return ''
     S = front.Sport(sports.BY_KEY[key])
     sp = sports.BY_KEY[key]
-    paras = ''.join(f'<p>{daily.inline(x)}</p>' for x in sec.get('lines') or [])   # inline escapes
+    paras = ''.join(f'<p>{daily.inline(x)}</p>' for x in link_names(sec.get('lines') or [], f.get('links') or {}))   # inline escapes
     quick = ''
     for label, names in (f.get('pairings') or {}).items():
         quick += chips_line(label, names)
     seg = f.get('segments') or {}
-    quick += chips_line('Boat races (won every segment)', seg.get('boat_races') or [])
-    dow = f.get('day_of_week') or []
+    quick += chips_line('Won every segment', seg.get('boat_races') or [])   # Chris, Dec 17: no "boat race" jargon on the page
+    dow = [r for r in (f.get('day_of_week') or []) if r.get('next_same_day')][:2]   # Chris, Dec 17: way too long; the two with a game next week
     if dow:
-        quick += ('<p class="rb-chips"><span class="rb-ck">Day of Week</span> ' + '; '.join(
-            esc(f"{r['team']} {r['record_on']}" + (f", {r['next_same_day']}" if r.get('next_same_day') else '')) for r in dow) + '</p>')
+        quick += ('<p class="rb-chips"><span class="rb-ck">Day of Week</span> ' + ' &middot; '.join(
+            f"<b>{esc(r['team'])}</b> {esc(r['record_on'])}, {esc(r['next_same_day'])}" for r in dow) + '</p>')
     boxes = ''
     for k, title in BOX_TITLES:
         rows = f['boxes'].get(k) or []

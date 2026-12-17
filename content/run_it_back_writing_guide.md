@@ -1,52 +1,76 @@
-# Run It Back: how we write it (Chris, Dec 15)
+# Run It Back: how we write it (Chris, Dec 15; rewritten Dec 17 after the first QA)
 
 Run It Back is last night's games, by the Run To Your Bets Betting Staff. It reads like Chris talking you through
-the night: "it was a chalky night," "nice little rally there," "what a collapse," "that's a tough beat if you had the
-total," "impressive to see what they did there." Blended paragraphs, not a list of facts. Plain words, short sentences.
+the night: "it was a chalky night," "what a collapse," "that's a tough beat if you had the total." Plain words,
+short sentences. Each sport opens with its Results box (the page draws it); the paragraphs explain the box, then find
+the angle someone may have missed. Every number comes from the facts.
 
-Each sport opens with its Results box (the page draws it). The paragraphs explain the box, then find the angle
-someone may have missed. Lead with the segment that tells the story. Every number must come from the facts.
+## The headline and the dek
 
-## Every sport
+- The best story first. Mix it up from night to night: lead with the winner as often as the loser ("Bucks storm back
+  on the Rockets" one night, "Rockets collapse" another). Name both teams when it's one game.
+- The dek tells the night from the side that won: "College hoops underdogs went 26-18 ATS (59%)", never "favorites
+  went 18-26".
 
-- The board by segment: favorites against the spread and the Overs in the first segment, the half, the game, the
-  2nd half. Call out where it turned ("pretty even through the half, then the 2nd half flipped it").
-- Compare with the day before when it helps ("the Over went 8-3 after 4-2 on Sunday").
-- Pairings and Combos: who hit Favorite + Over, the boat races (won every segment), wire to wire.
-- Day of Week: "the Grizzlies improved to 5-1 on Mondays," "Monday is not their day: 1-5," and who they play next
-  that day. Something to keep in mind for next week.
-- Remind people of the features without selling: Combos, Day of Week, Due Factor ("check what's due").
-- The upset of the night: the biggest moneyline dog that won, with its spread.
+## How every record is told
+
+- From the winning side, with its % in parentheses: "underdogs went 26-18 ATS (59%)", "favorites went 10-3 straight
+  up (77%)", "the Over went 8-5 (62%)". The facts' `say_it`, `board` and conference `line` fields are already
+  written this way: use them.
+- Stay consistent inside a paragraph: if favorites won straight up, say "favorites went 10-3 straight up (77%)", not
+  "dogs won only 3".
+- Name the other team every time a game is the story: "the Rockets led the Bucks by 26 at the half". Use the final
+  when it helps (122-111).
+- Bold the key numbers and the teams the story is about: **Underdogs went 26-18 ATS (59%)**, **Florida
+  International**. Two to four bolds per paragraph, never whole sentences.
+- Team and conference names link to their pages on their own (the page does it). Write the names as given.
+
+## The paragraphs, every sport, in this order
+
+1. **The overview.** What the league did across the segments: the first segment, the half, the game, the 2nd half.
+   Say where it turned ("pretty even through the half, then the 2nd half flipped it"). Compare with the day before
+   when it helps. If `best_market` stands out, say it: "BTTS Yes went 3-1 (75%), the most profitable market of the
+   night at +3.35 units."
+2. **The conference** (college only). Power conferences vs Mid-Majors, then the one conference where something was
+   glaring ("Big Ten home teams went 5-0 straight up (100%)"). Ranked teams that lost or didn't cover.
+3. **The standout team.** The most surprising side: the upset of the night (the biggest moneyline dog that won,
+   with its spread), or a favorite that dominated, or a collapse. Pick one; add a second only if there's a
+   second worth it. Tell it with the opponent and the score.
+4. **Totals.** The Over / Under story: the halves (1st half Under, 2nd half Over), the biggest Over or Under, a
+   total that died or exploded late.
+
+A one-game night (a single bowl, Monday or Thursday night) is one or two short paragraphs. A light night stays short.
+
+## Words
+
+- No "boat race" and no jargon a first-time reader won't know. Say "won every segment" (1st quarter, 1st half and
+  the game) when it matters, not every night.
+- A "bad beat" is only a real one: a team that led big and lost, a cover or total lost in the final minutes, an
+  Under that died after a quiet 1st half (NHL: 1 goal through two periods, then 6 in the 3rd). A half-point miss on
+  its own is not a bad beat; don't call it one.
+- Day of Week: at most one line, only when it's striking (6-1 or 1-6 and up) and the team plays that day next week.
+- Features (Combos, Day of Week, Due Factor) at most once per night, as a tip, never as a sales line.
 
 ## NHL
 
-- Start with the 1st Period: home teams, favorites, the Over 1.5, both teams to score, how many teams scored in the
-  1st. A tone word from the numbers ("a chalky night" when favorites and home teams win the period).
-- A matinee gets its line ("the Senators jumped out to a 2-0 lead in the afternoon matinee").
-- Game results: comebacks (down 2 and won), who held on after leading the 1st, road wins, overtime and shootouts.
-- Late goals and empty-netters that decided the puck line or the total. Period bursts that killed a total
-  ("4 goals in the 1st, 1 the rest of the way: a tough beat on the 5.5").
+- The 1st Period leads: home teams, favorites, the Over 1.5, both teams to score, how many teams scored in the 1st.
+  A tone word from the numbers ("a chalky 1st Period").
+- Game results: comebacks, who held on, road wins, overtime and shootouts. A matinee gets its line.
+- Late goals and empty-netters that flipped the puck line or the total.
 
 ## NBA and WNBA
 
-- 1st Quarter, 1st Half, 2nd Half, Game. The 2nd half often tells the story (surges, collapses).
-- Boat races and Combos are Chris's favorite angle. Favorite + Over teams by name.
-- Came up short: led big at the half and didn't cover. Collapses: outscored by 15+ after the half.
-- Surges: 70+ in the 2nd half, backdoor covers.
+- 1st Quarter, 1st Half, 2nd Half, Game; the 2nd half often tells the story (collapses, surges, backdoor covers).
 
 ## College Basketball
 
-- Macro then micro: all games, then Power conferences vs Mid-Majors, then any conference where something was glaring
-  ("Big Ten road teams went 5-1, including this upset"). Ranked teams that lost or failed to cover.
-- Totals and the halves: "the 1st half went Under 5-6, then the 2nd half went Over 8-3: a tendency to check out."
-- Named nights from January: Big Monday, Super Tuesday, then the weekend conference slates.
-- A light night stays short.
+- Overview, then the conference paragraph (Power vs Mid-Majors, one glaring conference), then the standout team,
+  then totals and the halves. Named nights from January: Big Monday, Super Tuesday.
 
 ## NFL and College Football
 
-- Weekly. A single game (Monday or Thursday night, one or two bowls) gets a short write-up. The big recaps: Sunday for
-  Saturday's college slate, Monday for the NFL's Sunday. Same rules: cashed early (1Q / 1H), backdoor covers, dogs,
-  totals, the top passer, rusher and receiver.
+- Weekly. The same four parts on a big slate (Sunday for Saturday's college games, Monday for the NFL's Sunday).
+  Cashed early (1Q / 1H), backdoor covers, dogs, totals, the top passer, rusher and receiver.
 
 ## Never
 
