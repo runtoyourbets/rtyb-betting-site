@@ -16,7 +16,7 @@ that today's picks are up (no picks record).
                                       drafted: {model, at}, published}
   /run-it-back/{night}/              the live ones (approved in admin's Run It Back tab); /run-it-back/ the archive
 
-The draft is made once every game of the night is final, from 12:00 AM ET (DRAFT_AT; Chris, Dec 17: a 10 PM finish goes live at midnight, a 12:15 AM finish within the hour). It goes live on its own
+The draft is made once every game of the night is final, from 12:00 AM ET (DRAFT_AT; Chris, Dec 17: live at midnight, or as soon as the night's last game is final if that's later). It goes live on its own
 once it passes checks() (Chris, Dec 16; switched on Dec 17); if a check fails it stays a draft with 'held' set,
 Chris gets a Telegram ping and approves it in admin. "redraft" (admin) rewrites the words on the next refresh and keeps the facts.
 """
