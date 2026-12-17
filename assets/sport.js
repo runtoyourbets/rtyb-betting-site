@@ -4486,7 +4486,7 @@
     var MT_NAME_MAX = 24;   // both names' characters: more than this and the head shows codes
     function nm(slug) { return badge(slug, 22) + '<span class="nm-full">' + esc(shortName(slug)) + '</span><span class="nm-abbr">' + esc(tcode(slug)) + '</span>'; }
     var groups = items.map(function(x) {
-      return '<div class="mt-group"><div class="mt-ghead"><span class="t-label">' + esc(mktHead(x.k, x.m)) + '</span>' + (lbl === 'all' ? mtChip(x.id, x.m, x.k) : '') + '</div>' +
+      return '<div class="mt-group"><div class="mt-ghead"><span class="t-label">' + esc(mktHead(x.k, x.m)) + '</span>' + mtChip(x.id, x.m, x.k) + '</div>' +   // the label and its (i) under every pill (Chris, Dec 17)
         x.lines.map(function(l) { return l.html; }).join('') + '</div>';
     }).join('');
     // the time on its own line, top left; the matchup on one line under it, codes when both names together run long
