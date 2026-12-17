@@ -864,3 +864,5 @@ Spacing:
 Every Stats card (Overview, Splits groups, Edges, team-page Splits) opens with a title bar:
 a soft purple band (`--title-bg`) across the top with the title in label style
 (`--title-text`). Stat rows keep label / record / % / units at 1.4 / 1.2 / 0.8 / 1.
+
+- Run It Back goes live on its own (Chris, Dec 16; on Dec 17): after the draft, run_it_back.checks() (lengths, every sport written, no long dashes, every number in the facts); a fail keeps it a draft with 'held' and pings Chris on Telegram.

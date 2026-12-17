@@ -16,8 +16,9 @@ that today's picks are up (no picks record).
                                       drafted: {model, at}, published}
   /run-it-back/{night}/              the live ones (approved in admin's Run It Back tab); /run-it-back/ the archive
 
-The draft is made once every game of the night is final, from 6:30 AM ET (DRAFT_AT); nothing goes live until
-Chris approves it. "redraft" (admin) rewrites the words on the next refresh and keeps the facts.
+The draft is made once every game of the night is final, from 6:30 AM ET (DRAFT_AT). It goes live on its own
+once it passes checks() (Chris, Dec 16; switched on Dec 17); if a check fails it stays a draft with 'held' set,
+Chris gets a Telegram ping and approves it in admin. "redraft" (admin) rewrites the words on the next refresh and keeps the facts.
 """
 import glob
 import gzip
@@ -693,8 +694,48 @@ def draft(night=None, now_utc=None, force=False):
            'sports': {k: {'on': ((cur or {}).get('sports') or {}).get(k, {}).get('on', True), 'lines': lines.get(k) or []} for k in facts},
            'facts': facts, 'hot': (cur or {}).get('hot') or hot(now_utc), 'made': (cur or {}).get('made') or stamp,
            'drafted': {'model': model, 'at': stamp}, 'published': None}
-    save(doc)
+    problems = checks(doc)
+    if problems:   # stays a draft for Chris; he gets a Telegram ping
+        doc['held'] = problems
+        save(doc)
+        try:
+            import alert
+            alert.send('Run It Back for ' + night_word(night) + ' is held as a draft (approve it in admin): ' + '; '.join(problems))
+        except Exception as e:   # a failed ping never stops the refresh
+            print('Run It Back ping failed:', e)
+    else:   # Chris, Dec 16: goes live on its own once it passes the checks
+        doc['status'] = 'live'
+        doc['published'] = stamp
+        save(doc)
     return doc
+
+
+def checks(doc):
+    """The automatic checks before Run It Back goes live on its own. Returns the problems, or [] when it passes."""
+    out = []
+    h, k = doc.get('headline') or '', doc.get('dek') or ''
+    if not 10 <= len(h) <= 90:
+        out.append(f'headline length {len(h)}')
+    if not 20 <= len(k) <= 180:
+        out.append(f'dek length {len(k)}')
+    facts = json.dumps(doc.get('facts') or {}, ensure_ascii=False)
+    have = set(re.findall(r'\d+(?:\.\d+)?', facts))
+    text = [h, k]
+    for key in (doc.get('facts') or {}):
+        lines = ((doc.get('sports') or {}).get(key) or {}).get('lines') or []
+        if not lines:
+            out.append(f'{key}: no write-up')
+        for x in lines:
+            if len(x) > 900:
+                out.append(f'{key}: a paragraph runs {len(x)} characters')
+        text += lines
+    body = ' '.join(text)
+    if re.search('[\u2013\u2014]', body):
+        out.append('a long dash in the text')
+    nums = set(re.findall(r'\d+(?:\.\d+)?', body)) - have - {str(i) for i in range(0, 11)}
+    if nums:
+        out.append('numbers not in the facts: ' + ', '.join(sorted(nums)[:8]))
+    return out
 
 
 # ------------------------------------------------------------------ the pages

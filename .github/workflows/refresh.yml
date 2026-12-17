@@ -170,6 +170,7 @@ jobs:
         # and a failure never stops the refresh (the next run retries).
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}   # Run It Back held-draft ping
         run: |
           if [ -n "$ANTHROPIC_API_KEY" ]; then
             pip install --quiet anthropic && python3 scripts/daily_content.py || echo "daily drafts failed; will retry next run"
