@@ -899,5 +899,6 @@ a soft purple band (`--title-bg`) across the top with the title in label style
   bets and the home / road favorite / underdog angles, the last 30 days vs before. Kept only on slates from yesterday
   (football: the last 7 days) to conf_days ahead; a frozen slate gets it once (iv). sport.js trInfo: title, what counts
   (+ a conference card's scope line), the two split boxes (green above the league rate, red below), Last 5 | Last 10
-  (spans with data-ti-n: the (i) is a button), the games, "League average, pushes left out". Open to everyone (guests
-  and free see all of it while it's new). Next: matchup pages' League Trends, then Team Trends and Matchup Trends.
+  (spans with data-ti-n, toggled by seo.TIP_JS: the (i) is a button), the games, "League average, pushes left out". Matchup pages
+  too (matchup_render ltInfo). Open to everyone (guests
+  and free see all of it while it's new). Next: Team Trends and Matchup Trends.

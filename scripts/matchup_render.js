@@ -756,14 +756,34 @@
     if (r.side && c.mk === 'tt') { var t = (o.tt || {})[r.side]; return t && t.line != null ? (r.bet === 'under' ? 'TT u' : 'TT o') + t.line : (r.bet === 'under' ? 'TT Under' : 'TT Over'); }   // Dec 6
     return '';
   }
+  // the trend's (i), the Trends page's (assets/sport.js trInfo; Chris, Dec 17): what counts, the split, Last 5 | Last 10
+  var TI_SPLIT = { nonconf: 'Non-conference', conf: 'Conference games', home: 'Home', road: 'Road', l30: 'Last 30 days', prior: 'Before that' };
+  function ltInfo(ctx, c) {
+    var I = c.info, head = c.title + ' · ' + ltTag(ctx, c);
+    var split = (I.split || []).map(function(x) {
+      var n = x[1] + x[2], lab = TI_SPLIT[x[0]] || x[0], p = n ? x[1] / n : null, tone = p == null ? '' : p > (c.base || 0.5) ? ' ti-up' : ' ti-dn';
+      return '<span class="ti-box"><span class="ti-lab">' + esc(lab) + '</span><span class="ti-big' + tone + '">' + (n ? pct0(p) : '-') + '</span><span>' + (n ? x[1] + '-' + x[2] : 'No games') + '</span></span>';
+    }).join('');
+    var rows = I.recent.map(function(r, i) {
+      var sc = r.sc && r.sc.length === 2 ? r.sc[0] + '-' + r.sc[1] : '';
+      return '<span class="ti-row"' + (i >= 5 ? ' data-ti-x hidden' : '') + '><span class="ti-d">' + esc(r.d) + '</span><span class="ti-g">' + esc(r.b) +
+        '<span class="ti-m">' + esc(r.a + ' @ ' + r.h) + '</span></span><span class="ti-sc">' + esc(sc) + '</span><span class="ti-r ti-' + esc(String(r.r).toLowerCase()) + '">' + esc(r.r) + '</span></span>';
+    }).join('');
+    function wl(xs) { var w = 0, l = 0; xs.forEach(function(r) { if (r.r === 'W') w++; else if (r.r === 'L') l++; }); return w + '-' + l; }
+    var n10 = I.recent.length, tog = '<span class="ti-tog"><span role="button" tabindex="0" class="ti-pill on" data-ti-n="5">Last ' + Math.min(5, n10) + ' · ' + wl(I.recent.slice(0, 5)) + '</span>' +
+      (n10 > 5 ? '<span role="button" tabindex="0" class="ti-pill" data-ti-n="10">Last ' + n10 + ' · ' + wl(I.recent) + '</span>' : '') + '</span>';
+    return '<span class="ti"><span class="tip-t">' + esc(head) + '</span><span class="tip-d">' + esc(c.meaning || '') + '</span>' +
+      '<span class="ti-split">' + split + '</span>' + tog + '<span class="ti-rows">' + rows + '</span>' +
+      '<span class="tip-c">' + esc('League average: ' + pct0(c.base) + '. Pushes left out. ' + (c.seg === 'game' ? 'Final scores.' : (SEG_NAME[c.seg] || c.seg) + ' scores.')) + '</span></span>';
+  }
   function ltCard(ctx, g, o) {
     var c = o.c, r = o.r, num = ltBetNum(g, c, r), n = num ? ' <span class="tr-num nw">' + esc(num) + '</span>' : '';
     var bet = r.side ? 'Bet ' + teamChip(ctx, g[r.side], 16) + n
       : (num ? esc(String(r.label || '').replace(/\s+\d+(\.\d+)?$/, '')) + n : esc(r.label || ''));
     var rec = c.mk === 'ml3' && c.avg != null ? 'Hit ' + c.w + ' of ' + (c.w + c.l) : '<span class="tr-pr">' + pct0(c.rate) + ' <span class="mx-rec nw">(' + c.w + '-' + c.l + ')</span></span>';
     var cmp = c.mk === 'ml3' && c.avg != null ? '' : c.base != null ? esc('Trend: ' + pct0(c.rate) + ' (' + c.w + '-' + c.l + ')') + '<br>' + esc('League Average: ' + pct0(c.base)) : '';
-    var tip = '<button type="button" class="info-tip" aria-label="About ' + esc(c.title) + '">i<span class="tip-bubble" role="tooltip"><span class="tip-t">' + esc(c.title) + '</span>' +
-      (c.meaning ? '<span class="tip-d">' + esc(c.meaning) + '</span>' : '') + (cmp ? '<span class="tip-c">' + cmp + '</span>' : '') + '</span></button>';
+    var tip = '<button type="button" class="info-tip" aria-label="About ' + esc(c.title) + '">i<span class="tip-bubble" role="tooltip">' + (c.info && c.info.recent && c.info.recent.length ? ltInfo(ctx, c) : '<span class="tip-t">' + esc(c.title) + '</span>' +
+      (c.meaning ? '<span class="tip-d">' + esc(c.meaning) + '</span>' : '') + (cmp ? '<span class="tip-c">' + cmp + '</span>' : '')) + '</span></button>';
     return '<div class="mx-card tr-card mx-ltc" data-seg="' + esc(c.seg) + '" data-mk="' + esc(c.mk) + '" data-side="' + esc(r.side || '') + '" data-u="' + (c.units || 0) + '" data-r="' + (c.rate || 0) + '">' +
       '<div class="tr-top"><span class="lt-tag">' + esc(ltTag(ctx, c)) + '</span>' + tip + '</div><h4 class="mx-tn">' + esc(c.title) + '</h4>' +
       '<p class="mx-ltr">' + rec + ' · ' + unitsHtml(c.units || 0) + '</p><p class="mx-ltbet">' + bet + '</p></div>';

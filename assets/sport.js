@@ -4218,14 +4218,6 @@
       '<span class="ti-split">' + split + '</span>' + tog + '<span class="ti-rows">' + rows + '</span>' +
       '<span class="tip-c">' + esc('League average: ' + pct0(c.base) + '. Pushes left out. ' + (c.seg === 'game' ? 'Final scores.' : segName(anySeg(c.seg) || { key: c.seg, label: c.seg }) + ' scores.')) + '</span></span>';
   }
-  document.addEventListener('click', function(e) {   // the (i)'s Last 5 | Last 10 (it lives in the shared #tipBox)
-    var b = e.target.closest && e.target.closest('[data-ti-n]');
-    if (!b) return;
-    var box = b.closest('.ti'), ten = b.getAttribute('data-ti-n') === '10';
-    box.querySelectorAll('[data-ti-x]').forEach(function(r) { r.hidden = !ten; });
-    box.querySelectorAll('[data-ti-n]').forEach(function(x) { x.classList.toggle('on', x === b); });
-    e.stopPropagation();
-  }, true);
   function showLast(c) { return c.last && ((TR.tips || {}).show_last || []).indexOf(c.angle) !== -1 ? c.last : ''; }
   function trendCard(c) {
     // a Premium stand-in (Dec 11): the market tag only; assets/access.js locks it (data-pv)
