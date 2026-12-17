@@ -4459,13 +4459,17 @@
   }
   // a game's card for the chosen label (all: every labeled market, each with its label)
   function matchupCard(g, items, lbl, past) {
+    var MT_NAME_MAX = 24;   // both names' characters: more than this and the head shows codes
     function nm(slug) { return badge(slug, 22) + '<span class="nm-full">' + esc(shortName(slug)) + '</span><span class="nm-abbr">' + esc(tcode(slug)) + '</span>'; }
     var groups = items.map(function(x) {
       return '<div class="mt-group"><div class="mt-ghead"><span class="t-label">' + esc(mktHead(x.k, x.m)) + '</span>' + (lbl === 'all' ? mtChip(x.id, x.m, x.k) : '') + '</div>' +
         x.lines.map(function(l) { return l.html; }).join('') + '</div>';
     }).join('');
-    return '<div class="st-card mt-game" id="mt-' + esc(g.id) + '"><div class="mt-head"><span class="tr-time">' + esc(past ? 'FINAL' : trTime(g.start)) + '</span>' +
-      teamLink(g.away, nm(g.away)) + '<span class="mt-at">@</span>' + teamLink(g.home, nm(g.home)) + '</div>' + groups + '</div>';
+    // the time on its own line, top left; the matchup on one line under it, codes when both names together run long
+    // (Chris, Dec 17: "I don't like it... abbreviate... or move Time to top left corner... consistency")
+    var long = (shortName(g.away) + shortName(g.home)).length > MT_NAME_MAX;
+    return '<div class="st-card mt-game" id="mt-' + esc(g.id) + '"><div class="mt-head' + (long ? ' mt-head-long' : '') + '"><span class="tr-time">' + esc(past ? 'FINAL' : trTime(g.start)) + '</span>' +
+      '<span class="mt-vs">' + teamLink(g.away, nm(g.away)) + '<span class="mt-at">@</span>' + teamLink(g.home, nm(g.home)) + '</span></div>' + groups + '</div>';
   }
   // Matchup Trends: the label chips (All · Fireworks · Lockdown · Heavyweights ·
   // Dumpster Fire · Mismatch · Tug of War, each with its count), then the games
