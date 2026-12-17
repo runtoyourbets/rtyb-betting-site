@@ -858,7 +858,9 @@ def team_detail_html(sport, team, teams=None):
         os.remove(old)   # the public copies (before Dec 11)
     # this season's Premium streaks and Team Trends leave the page (stage 3; the matchup pages' way)
     html, items = premium.split_team(html)
-    premium.write_bundle(folder, team['slug'], items)
+    # the bundle's cards go straight into the page by script, so their links and logos need the real path now
+    # (Chris, Dec 17: the Panthers' logo broke on a Premium Team Trend; the page's __ROOT__ is filled later)
+    premium.write_bundle(folder, team['slug'], {k: v.replace('__ROOT__/', '../../../') for k, v in items.items()})
     if opts:
         # the season pills under each section's header (Chris, Dec 7), not one bar on top:
         # every section picks its own season (assets/matchup.js swaps that section's body)

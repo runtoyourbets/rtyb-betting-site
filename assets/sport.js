@@ -4183,7 +4183,7 @@
   // moneyline price (+130), the total's line (Over 55.5); none before lines post
   function trBetNum(g, c, x) {
     var o = segOdds(g, c.seg) || {};
-    if (x.side && c.mk === 'tt') { var t = (o.tt || {})[x.side]; return (x.bet === 'under' ? 'TT u' : 'TT o') + (t && t.line != null ? t.line : ''); }   // "TT o28.5"
+    if (x.side && c.mk === 'tt') { var t = (o.tt || {})[x.side]; return t && t.line != null ? (x.bet === 'under' ? 'TT u' : 'TT o') + t.line : (x.bet === 'under' ? 'TT Under' : 'TT Over'); }   // "TT o28.5"
     if (x.side && c.mk === 'ats') { var a = (o.ats || {})[x.side]; return a && a.line != null ? signedLine(a.line) : ''; }
     if (x.side && c.mk === 'ml') { var p = (o.ml || {})[x.side]; return typeof p === 'number' ? priceTxt(p) : ''; }
     if (!x.side && c.mk === 'total' && o.total && o.total.line != null) return String(o.total.line);

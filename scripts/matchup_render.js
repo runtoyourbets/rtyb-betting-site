@@ -753,7 +753,7 @@
     if (r.side && c.mk === 'ats') { var a = (o.ats || {})[r.side]; return a && a.line != null ? signed(a.line) : ''; }
     if (r.side && c.mk === 'ml') { var p = (o.ml || {})[r.side]; return typeof p === 'number' ? priceTxt(p) : ''; }
     if (!r.side && c.mk === 'total' && o.total && o.total.line != null) return String(o.total.line);
-    if (r.side && c.mk === 'tt') { var t = (o.tt || {})[r.side]; return (r.bet === 'under' ? 'TT u' : 'TT o') + (t && t.line != null ? t.line : ''); }   // Dec 6
+    if (r.side && c.mk === 'tt') { var t = (o.tt || {})[r.side]; return t && t.line != null ? (r.bet === 'under' ? 'TT u' : 'TT o') + t.line : (r.bet === 'under' ? 'TT Under' : 'TT Over'); }   // Dec 6
     return '';
   }
   function ltCard(ctx, g, o) {
