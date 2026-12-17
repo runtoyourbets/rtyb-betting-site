@@ -4500,9 +4500,8 @@
     // the time on its own line, top left; the matchup on one line under it, codes when both names together run long
     // (Chris, Dec 17: "I don't like it... abbreviate... or move Time to top left corner... consistency")
     var long = (shortName(g.away) + shortName(g.home)).length > MT_NAME_MAX;
-    // the labels and their (i) on top, on the time's line (Chris, Dec 17: "they were on top"); one chip per label
-    var seenLbl = {}, chips = items.map(function(x) { if (!x.id || seenLbl[x.id]) return ''; seenLbl[x.id] = 1; return mtChip(x.id, x.m, x.k); }).join('');
-    return '<div class="st-card mt-game" id="mt-' + esc(g.id) + '"><div class="mt-head' + (long ? ' mt-head-long' : '') + '"><span class="mt-top"><span class="tr-time">' + esc(past ? 'FINAL' : trTime(g.start)) + '</span>' + (chips ? '<span class="mt-chips">' + chips + '</span>' : '') + '</span>' +
+    // no label badge on the card (Chris, Dec 17: the section heading names it)
+    return '<div class="st-card mt-game" id="mt-' + esc(g.id) + '"><div class="mt-head' + (long ? ' mt-head-long' : '') + '"><span class="mt-top"><span class="tr-time">' + esc(past ? 'FINAL' : trTime(g.start)) + '</span></span>' +
       '<span class="mt-vs">' + teamLink(g.away, nm(g.away)) + '<span class="mt-at">@</span>' + teamLink(g.home, nm(g.home)) + '</span></div>' + groups + '</div>';
   }
   // Matchup Trends: the label chips (All · Fireworks · Lockdown · Heavyweights ·
