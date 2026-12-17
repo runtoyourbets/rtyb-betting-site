@@ -311,13 +311,14 @@ def game_result(g, k, market, bet):
 
 
 class Rec:
-    __slots__ = ('w', 'l', 't', 'units', 'priced', 'last', 'prices')
+    __slots__ = ('w', 'l', 't', 'units', 'priced', 'last', 'prices', 'log')
 
     def __init__(self):
         self.w = self.l = self.t = self.priced = 0
         self.units = 0.0
         self.last = None
         self.prices = []   # 3-way bets: the price taken, for "at avg +205"
+        self.log = []      # (G, the bet's side or None, W / L / P, bet): the info circle's split and recent games (Dec 17)
 
     def add(self, res, units, price=None):
         if isinstance(price, (int, float)):
@@ -591,6 +592,7 @@ def generate(sp, doc, G_all, slate, before_date, T, bar=None, scope=None):
                             if x:
                                 rec.add(*x, price=ml3_price(G['g'], k, s) if market == 'ml3' else None)
                                 rec.last = (G, c, s)
+                                rec.log.append((G, s, x[0], bet))
                     for direction, rec in (('Back', back), ('Fade', fade)):
                         if direction == 'Fade' and aid.startswith('tt_'):
                             continue   # the team-total angles are about the team's own number: no opponent card
@@ -613,6 +615,7 @@ def generate(sp, doc, G_all, slate, before_date, T, bar=None, scope=None):
                                       for G, c in tonight]})
                         if rec.prices:
                             card['avg'] = round(sum(rec.prices) / len(rec.prices))
+                        card['info'] = info(sp, doc, rec, k, market, aid)
                         cards.append(card)
                 if market == 'tt':
                     # game angles (division, conference, rest...): both teams' totals, each a decision
@@ -630,6 +633,7 @@ def generate(sp, doc, G_all, slate, before_date, T, bar=None, scope=None):
                                     if x:
                                         rec.add(*x)
                                         rec.last = (G, None, s)
+                                        rec.log.append((G, s, x[0], bet))
                         card = bar(rec, base)
                         if not card:
                             continue
@@ -641,6 +645,7 @@ def generate(sp, doc, G_all, slate, before_date, T, bar=None, scope=None):
                             'title': f"Team totals {'Over' if bet == 'over' else 'Under'}: {title[0].lower()}{title[1:]}", 'meaning': meaning,
                             'last': last_line(sp, doc, G0, aid, None, k, market, 'side', bet, s0),
                             'games': [{'id': G['g']['id'], 'side': s, 'bet': bet} for G in tonight for s in ('away', 'home')]})
+                        card['info'] = info(sp, doc, rec, k, market, aid)
                         cards.append(card)
             else:
                 for aid, test in game_angles(sp):
@@ -656,6 +661,7 @@ def generate(sp, doc, G_all, slate, before_date, T, bar=None, scope=None):
                             if x:
                                 rec.add(*x, price=ml3_price(G['g'], k, 'draw') if market == 'ml3' else None)
                                 rec.last = G
+                                rec.log.append((G, None, x[0], bet))
                     card = bar(rec, base)
                     if not card:
                         continue
@@ -672,6 +678,7 @@ def generate(sp, doc, G_all, slate, before_date, T, bar=None, scope=None):
                                   for G in tonight]})
                     if rec.prices:
                         card['avg'] = round(sum(rec.prices) / len(rec.prices))
+                    card['info'] = info(sp, doc, rec, k, market, aid)
                     cards.append(card)
     # Mirror angles make the same bet on the same games ("Back home
     # favorites" = "Fade road underdogs"): keep one, worded as Back
@@ -684,6 +691,69 @@ def generate(sp, doc, G_all, slate, before_date, T, bar=None, scope=None):
             seen.add(sig)
             out.append(c)
     return out
+
+
+# ------------------------------------------------------- the info circle (Chris, Dec 17: canvas "Trend info circle", option C)
+INFO_RECENT = 10
+INFO_V = 1   # a frozen slate's cards get their info once
+HOME_ROAD_ANGLES = ('home_fav', 'road_dog', 'home_dog', 'road_fav')
+
+
+def bet_text(doc, g, k, market, side, bet):
+    """The bet as it stood: "UCF +7.5", "UCF -120", "o141.5", "UCF TT o3.5", "Tie"."""
+    o = ((g.get('odds') or {}).get(k)) or {}
+    who = code(doc, g[side]) if side else ''
+    if market == 'ats':
+        ln = ((o.get('ats') or {}).get(side) or {}).get('line')
+        return f"{who} {'+' if isinstance(ln, (int, float)) and ln > 0 else ''}{fmt_num(ln)}".strip() if ln is not None else who
+    if market == 'ml':
+        p = (o.get('ml') or {}).get(side)
+        return f'{who} {fmt_price(p)}' if isinstance(p, (int, float)) else f'{who} ML'
+    if market == 'total':
+        ln = (o.get('total') or {}).get('line')
+        w = 'o' if bet == 'over' else 'u'
+        return f'{w}{fmt_num(ln)}' if ln is not None else ('Over' if bet == 'over' else 'Under')
+    if market == 'tt':
+        ln = ((o.get('tt') or {}).get(side) or {}).get('line')
+        w = 'o' if bet == 'over' else 'u'
+        return f'{who} TT {w}{fmt_num(ln)}' if ln is not None else f"{who} TT {'Over' if bet == 'over' else 'Under'}"
+    if market == 'ml3':
+        return 'Tie' if not side else f'{who} 3-way'
+    if market == 'btts':
+        return 'BTTS ' + ('Yes' if bet in ('yes', 'Y', 'over') else 'No')
+    return who or market
+
+
+def fmt_num(x):
+    return ('%g' % x) if isinstance(x, (int, float)) else ''
+
+
+def info(sp, doc, rec, k, market, aid):
+    """{split: [[key, w, l], [key, w, l]], recent: [{d, a, h, s, r, sc, b}]} for the card's (i).
+    The split: college, conference vs non-conference games; pro side bets, home vs road; game bets and
+    the home / road favorite / underdog angles, the last 30 days vs before."""
+    log = sorted(rec.log, key=lambda e: (e[0]['g']['start'], str(e[0]['g']['id'])))
+    if not log:
+        return None
+    if sp['key'] in COLLEGE and aid not in ('conf', 'nonconf', 'div'):
+        keys, pick = ('nonconf', 'conf'), (lambda G, s: 'conf' if G.get('type') == 'conf' else 'nonconf')
+    elif log[0][1] is not None and aid not in HOME_ROAD_ANGLES:   # pro side bets (and college conference-game ones)
+        keys, pick = ('home', 'road'), (lambda G, s: 'home' if s == 'home' else 'road')
+    else:   # game bets, and angles already about home / road and favorite / underdog: lately vs before
+        cut = Date.fromordinal(Date.fromisoformat(log[-1][0]['date']).toordinal() - 30).isoformat()
+        keys, pick = ('l30', 'prior'), (lambda G, s: 'l30' if G['date'] > cut else 'prior')
+    tally = {x: [0, 0] for x in keys}
+    for G, s, r, bet in log:
+        if r in ('W', 'L'):
+            tally[pick(G, s)][0 if r == 'W' else 1] += 1
+    recent = []
+    for G, s, r, bet in reversed(log[-INFO_RECENT:]):
+        g = G['g']
+        res = (g.get('res') or {}).get(k) or {}
+        recent.append({'d': G['date'][5:].replace('-', '/'), 'a': code(doc, g['away']), 'h': code(doc, g['home']),
+                       's': {'away': 'a', 'home': 'h'}.get(s), 'r': r, 'sc': res.get('sc'),
+                       'b': bet_text(doc, g, k, market, s, bet), 'c': 1 if G.get('type') == 'conf' else 0})
+    return {'split': [[x, tally[x][0], tally[x][1]] for x in keys], 'recent': recent}
 
 
 def conf_qualify(rec, base):
@@ -785,6 +855,7 @@ def update(sp, doc, now_utc, log_path=None):
     floor = (Date.fromisoformat(min(latest, today)).toordinal() - RULES['backfill_days'])
     keep = {}
     near = Date.fromordinal(Date.fromisoformat(today).toordinal() + RULES['conf_days']).isoformat()   # conference cards: the next few days only
+    yday = Date.fromordinal(Date.fromisoformat(today).toordinal() - (7 if sp.get('schedule') == 'week' else 1)).isoformat()
     for key, d, slate in groups:
         entry = log['slates'].get(key)
         for c in (entry or {}).get('cards') or []:   # frozen before the market tags said "Spread"
@@ -794,9 +865,9 @@ def update(sp, doc, now_utc, log_path=None):
         starts = [G['g']['start'] for G in slate]
         started = d < today or now_utc >= datetime.fromisoformat(min(starts).replace('Z', '+00:00'))
         if entry is not None and not entry.get('frozen') and started:
-            entry = {'cards': entry['cards'], 'frozen': True, 'tv': text_version(T), 'cv': entry.get('cv')}   # the cards that were up when it started
+            entry = {'cards': entry['cards'], 'frozen': True, 'tv': text_version(T), 'cv': entry.get('cv'), 'iv': entry.get('iv')}   # the cards that were up when it started
         elif entry is None or not entry.get('frozen'):
-            entry = {'cards': generate(sp, doc, G_all, slate, d, T), 'frozen': started, 'tv': text_version(T)}
+            entry = {'cards': generate(sp, doc, G_all, slate, d, T), 'frozen': started, 'tv': text_version(T), 'iv': INFO_V}
         elif entry.get('tv') != text_version(T):   # tooltip wording changed: new words, same records
             fresh = {c['id']: c for c in generate(sp, doc, G_all, slate, d, T)}
             for c in entry['cards']:
@@ -808,6 +879,16 @@ def update(sp, doc, now_utc, log_path=None):
             # an open slate gets fresh ones each run; a frozen one from before Conference Trends gets them once
             entry['cards'] = [c for c in entry['cards'] if c.get('scope') != 'conf'] + conf_cards(sp, doc, G_all, slate, d, T)
             entry['cv'] = CONF_V
+        if yday <= d <= near and entry.get('frozen') and entry.get('iv') != INFO_V:
+            # a slate frozen before the info circle: its cards get their split and games once, from the same games
+            fresh = {c['id']: c for c in generate(sp, doc, G_all, slate, d, T) + conf_cards(sp, doc, G_all, slate, d, T)}
+            for c in entry.get('cards') or []:
+                if c.get('id') in fresh and fresh[c['id']].get('info'):
+                    c['info'] = fresh[c['id']]['info']
+            entry['iv'] = INFO_V
+        if not (yday <= d <= near):   # the info circle's games: only the days people open (Dec 17; keeps trends.json small)
+            for c in entry.get('cards') or []:
+                c.pop('info', None)
         keep[key] = entry
     log['slates'] = keep
     os.makedirs(os.path.dirname(log_path), exist_ok=True)

@@ -892,3 +892,12 @@ a soft purple band (`--title-bg`) across the top with the title in label style
   from before got them once (cv). sport.js: the conference chip (logo + name, to its page), All · League · Conference pills,
   the conference dropdown also drops conference cards outside the group. Trends page only: hubs, Home, matchup pages,
   previews and segment Odds pages skip scope 'conf' (tests/test_trends_conf.py).
+
+## Trend info circle (Chris, Dec 17; canvas "Trend info circle", option C)
+- League & Conference Trends cards carry `info` {split: [[key, w, l] x2], recent: [{d, a, h, s, r, sc, b, c}] up to 10}
+  (trends.info from Rec.log). The split: college, non-conference vs conference games; pro side bets home vs road; game
+  bets and the home / road favorite / underdog angles, the last 30 days vs before. Kept only on slates from yesterday
+  (football: the last 7 days) to conf_days ahead; a frozen slate gets it once (iv). sport.js trInfo: title, what counts
+  (+ a conference card's scope line), the two split boxes (green above the league rate, red below), Last 5 | Last 10
+  (spans with data-ti-n: the (i) is a button), the games, "League average, pushes left out". Open to everyone (guests
+  and free see all of it while it's new). Next: matchup pages' League Trends, then Team Trends and Matchup Trends.

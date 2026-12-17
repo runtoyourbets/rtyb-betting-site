@@ -31,6 +31,22 @@ class ConfTrendsTest(unittest.TestCase):
             per[c['conf']] = per.get(c['conf'], 0) + 1
         self.assertTrue(all(n <= trends.RULES['conf_per'] for n in per.values()))
 
+    def test_info_circle(self):
+        sp = sports.BY_KEY['ncaab']
+        doc = json.load(open(os.path.join(ROOT, sp['slug'], 'data.json'), encoding='utf-8'))
+        G = trends.prepare(sp, doc)
+        groups = [x for x in trends.slates(sp, G) if len(x[2]) >= 10]
+        key, d, slate = groups[len(groups) // 2]
+        cards = trends.generate(sp, doc, G, slate, d, trends.tips()) + trends.conf_cards(sp, doc, G, slate, d, trends.tips())
+        self.assertTrue(cards)
+        for c in cards:
+            i = c['info']
+            self.assertEqual(len(i['split']), 2)
+            self.assertLessEqual(len(i['recent']), trends.INFO_RECENT)
+            self.assertLessEqual(sum(x[1] for x in i['split']), c['w'])
+            for r in i['recent']:
+                self.assertIn(r['r'], ('W', 'L', 'P'))
+
     def test_pro_sports_have_none(self):
         self.assertEqual(trends.conf_cards(sports.BY_KEY['nba'], {}, [], [], '2026-12-17', {}), [])
 

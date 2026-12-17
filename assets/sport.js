@@ -4191,9 +4191,41 @@
   }
   // the (i) on every card: the title, what it means, the league average
   function trTip(c) {
+    if (c.info && c.info.recent && c.info.recent.length) return infoTip(trInfo(c), false, c.title);
     var cmp = c.mk === 'ml3' && c.avg != null ? '' : c.base != null ? ['Trend: ' + pct0(c.rate) + ' (' + c.w + '-' + c.l + ')', 'League Average: ' + pct0(c.base)] : '';
     return infoTip(tipBody(c.title, c.meaning || '', cmp), false, c.title);
   }
+  // The trend's (i) (Chris, Dec 17; canvas "Trend info circle", option C): what counts, where the record comes
+  // from (the split), then the last 5 games with a Last 10 toggle. Open to everyone while it's new (Chris, Dec 17).
+  var TI_SPLIT = { nonconf: 'Non-conference', conf: 'Conference games', home: 'Home', road: 'Road', l30: 'Last 30 days', prior: 'Before that' };
+  function trInfo(c) {
+    var I = c.info, head = (c.conf ? c.conf + ' · ' : '') + c.title + ' · ' + trTag(c);
+    var scope = c.scope === 'conf' ? (c.dir ? ' Only games where a ' + c.conf + ' team is in that spot, any opponent.' : ' Games with a ' + c.conf + ' team, any opponent.') : '';
+    var split = (I.split || []).map(function(x) {
+      var n = x[1] + x[2], lab = x[0] === 'conf' && c.conf ? c.conf + ' games' : TI_SPLIT[x[0]] || x[0];
+      var p = n ? x[1] / n : null, tone = p == null ? '' : p > (c.base || 0.5) ? ' ti-up' : ' ti-dn';
+      return '<span class="ti-box"><span class="ti-lab">' + esc(lab) + '</span><span class="ti-big' + tone + '">' + (n ? pct0(p) : '-') + '</span><span>' + (n ? x[1] + '-' + x[2] : 'No games') + '</span></span>';
+    }).join('');
+    var rows = I.recent.map(function(r, i) {
+      var sc = r.sc && r.sc.length === 2 ? r.sc[0] + '-' + r.sc[1] : '';
+      return '<span class="ti-row"' + (i >= 5 ? ' data-ti-x hidden' : '') + '><span class="ti-d">' + esc(r.d) + '</span><span class="ti-g">' + esc(r.b) +
+        '<span class="ti-m">' + esc(r.a + ' @ ' + r.h) + '</span></span><span class="ti-sc">' + esc(sc) + '</span><span class="ti-r ti-' + esc(String(r.r).toLowerCase()) + '">' + esc(r.r) + '</span></span>';
+    }).join('');
+    function wl(xs) { var w = 0, l = 0; xs.forEach(function(r) { if (r.r === 'W') w++; else if (r.r === 'L') l++; }); return w + '-' + l; }
+    var n10 = I.recent.length, tog = '<span class="ti-tog"><span role="button" tabindex="0" class="ti-pill on" data-ti-n="5">Last ' + Math.min(5, n10) + ' · ' + wl(I.recent.slice(0, 5)) + '</span>' +
+      (n10 > 5 ? '<span role="button" tabindex="0" class="ti-pill" data-ti-n="10">Last ' + n10 + ' · ' + wl(I.recent) + '</span>' : '') + '</span>';   // spans: the (i) is a button
+    return '<span class="ti"><span class="tip-t">' + esc(head) + '</span><span class="tip-d">' + esc((c.meaning || '') + scope) + '</span>' +
+      '<span class="ti-split">' + split + '</span>' + tog + '<span class="ti-rows">' + rows + '</span>' +
+      '<span class="tip-c">' + esc('League average: ' + pct0(c.base) + '. Pushes left out. ' + (c.seg === 'game' ? 'Final scores.' : segName(anySeg(c.seg) || { key: c.seg, label: c.seg }) + ' scores.')) + '</span></span>';
+  }
+  document.addEventListener('click', function(e) {   // the (i)'s Last 5 | Last 10 (it lives in the shared #tipBox)
+    var b = e.target.closest && e.target.closest('[data-ti-n]');
+    if (!b) return;
+    var box = b.closest('.ti'), ten = b.getAttribute('data-ti-n') === '10';
+    box.querySelectorAll('[data-ti-x]').forEach(function(r) { r.hidden = !ten; });
+    box.querySelectorAll('[data-ti-n]').forEach(function(x) { x.classList.toggle('on', x === b); });
+    e.stopPropagation();
+  }, true);
   function showLast(c) { return c.last && ((TR.tips || {}).show_last || []).indexOf(c.angle) !== -1 ? c.last : ''; }
   function trendCard(c) {
     // a Premium stand-in (Dec 11): the market tag only; assets/access.js locks it (data-pv)
