@@ -79,8 +79,8 @@ class PlainHyphenTest(unittest.TestCase):
         wf = open(os.path.join(ROOT, '.github', 'workflows', 'refresh.yml'), encoding='utf-8').read()
         step = wf.index('python3 scripts/hyphens.py')
         self.assertLess(wf.index('scripts/daily_content.py'), step)
-        self.assertLess(step, wf.index('python3 -m unittest tests.test_plain_hyphen'))
-        self.assertLess(wf.index('python3 -m unittest tests.test_plain_hyphen'), wf.index('git commit -m "Auto-refresh'))
+        self.assertLess(step, wf.index('-m unittest tests.test_plain_hyphen'))
+        self.assertLess(wf.index('-m unittest tests.test_plain_hyphen'), wf.index('git commit -m "Auto-refresh'))
 
     def test_writing_guide_says_so(self):
         guide = open(os.path.join(ROOT, 'content', 'preview_writing_guide.md'), encoding='utf-8').read()
