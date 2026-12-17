@@ -8,21 +8,21 @@
   "start": "2026-12-19T01:00Z",
   "status": "draft",
   "headline": "College Football Playoff Best Bets: Indiana vs BYU Picks & Predictions (Dec 18)",
-  "dek": "Indiana vs BYU in the College Football Playoff: the Hoosiers' 1st Half went Under 11 of 13 times, and the 1st Half total sits at 21.5 in Provo.",
+  "dek": "Indiana vs BYU in the College Football Playoff: BYU's games went over 43.5 in 9 of 12, and the total has climbed from 41.5 to 43.5 in Provo.",
   "summary": [
     "College Football Playoff, first round: Indiana at BYU, Friday at 8:00 PM ET on ESPN in Provo.",
-    "Key number: Indiana's 1st Half went Under the total 11 of 13 times this season.",
-    "Script: a slow, physical 1st Half between two teams that win with defense."
+    "Key number: BYU's games went over 43.5 in 9 of 12, and 5 of 7 at home.",
+    "Script: two teams that score in the 20s and 30s every week, and the money is pushing the total up."
   ],
   "take": "",
-  "angle": "### Why the 1st Half Under\n\nIndiana's 1st Halves stay low. The Hoosiers went Under the 1st Half total 11 of 13 times, and under their own 1st Half team total 9 of 12. BYU's 1st Half went Under in 4 of its last 5.\n\nTonight's 1st Half total is 21.5, Under -114. It hasn't moved all week.\n\n### What pushes back\n\nThe full-game total moved up, from 41.5 to 43.5. And the market has gone to Indiana: the spread went from BYU -1.5 to Indiana -1.5. That's about the side, not the 1st Half total.\n\n### The side\n\nIndiana is 11-2 straight up but 3-10 against the spread. BYU is 8-4 against the spread. With the money moving one way and the records the other, we'll leave the side alone.",
+  "angle": "### Why the Over 43.5\n\nBYU's games went over 43.5 in 9 of 12 this season, and 5 of 7 at home in Provo. Its last five finished at 47, 48, 35, 60 and 52.\n\nIndiana scored 23 or more in 10 of 13 games, and BYU scored 22 or more in 10 of 12. Indiana's last three games finished at 51, 55 and 52.\n\nLine Check: Agree. The total opened 41.5 and it's up to 43.5.\n\n### What pushes back\n\nIndiana's defense: the Hoosiers held 11 of 13 opponents to 10 or fewer in the 1st Half. Indiana's road games split, 2 over and 2 under 43.5.\n\n### The side\n\nIndiana is 11-2 but 3-10 against the spread; BYU is 10-2 and 8-4. The money moved to Indiana, from BYU -1.5 to Indiana -1.5. With the records and the money split, we'll play the total.",
   "bets": [
     {
-      "seg": "1h",
+      "seg": "game",
       "mk": "total",
-      "side": "under",
-      "line": 21.5,
-      "price": -114,
+      "side": "over",
+      "line": 43.5,
+      "price": -112,
       "u": 1
     }
   ],
@@ -33,5 +33,5 @@
   "pin": false,
   "team_pages": true,
   "published": null,
-  "updated": "2026-12-17T01:26:08Z"
+  "updated": "2026-12-17T02:12:02Z"
 }

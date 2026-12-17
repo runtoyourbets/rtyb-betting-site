@@ -8,30 +8,21 @@
   "start": "2026-12-18T19:30Z",
   "status": "draft",
   "headline": "Gasparilla Bowl Best Bets: Cincinnati vs Alabama Picks & Predictions (Dec 18)",
-  "dek": "Cincinnati vs Alabama in the Gasparilla Bowl: the Bearcats went Under their 1st Half team total 7 of 11 times, and the line keeps moving to Alabama.",
+  "dek": "Cincinnati vs Alabama in the Gasparilla Bowl: both teams' 1st Halves went over 27.5 in 8 of 12 games, and Cincinnati's last four did too.",
   "summary": [
     "Bowl spot: Cincinnati vs Alabama, Friday at 2:30 PM ET on ESPN in the Gasparilla Bowl in Tampa.",
-    "Key number: Cincinnati went Under its 1st Half team total 7 of 11 times, and lost its last two road games 41-13 and 42-10.",
-    "Script: Alabama controls the 1st Half, and Cincinnati struggles to get on the board."
+    "Key number: both teams' 1st Half combined for more than 27.5 points in 8 of 12 games this season.",
+    "Script: Alabama's offense against a Cincinnati defense that can't get to the quarterback, and Cincinnati answering on the ground."
   ],
   "take": "",
-  "angle": "### Why Cincinnati's 1st Half team total Under\n\nCincinnati doesn't score early. The Bearcats went Under their 1st Half team total 7 of 11 times and their 1st Quarter team total 8 of 11. They won the 1st Quarter just 4 times in 12 games. Tonight the number is 9.5 at plus money.\n\nTheir last two road games tell the story: 41-13 at Iowa State and 42-10 at BYU.\n\n### Why Alabama in the 1st Half\n\nAlabama won the 1st Half 8 of 11 times this season. Line Check: Agree. The 1st Half spread moved from Alabama -7.5 to -8.5, and the full game from -14 to -15.5.\n\n### What pushes back\n\nAlabama is just 4-8 against the 1st Quarter spread and 6-6 against the 1st Half spread, and it lost its last game to Auburn, 30-23.",
+  "angle": "### Why the 1st Half Over 27.5\n\nBoth teams' 1st Halves go past this number two out of three times: 8 of 12 for Cincinnati, 8 of 12 for Alabama. Cincinnati's 1st Halves totaled 48, 31, 44, 35 and 24 in its last five, four of them over 27.5.\n\nCincinnati scored 10 or more in the 1st Half in 9 of 12 games, and it has given up 31, 21 and 14 in the 1st Half on the road. Alabama scored 18 or more in the 1st Half half the time.\n\n### What pushes back\n\nCincinnati is short-handed: an interim coach, WR Malchi Henry out, and three starting linemen who may opt out. Alabama fired its offensive coordinator. Line Check: no move on the 1st Half total, 27.5 all week.",
   "bets": [
     {
       "seg": "1h",
-      "mk": "tt",
-      "side": "away",
-      "ou": "under",
-      "line": 9.5,
-      "price": 105,
-      "u": 1
-    },
-    {
-      "seg": "1h",
-      "mk": "ats",
-      "side": "home",
-      "line": -8.5,
-      "price": -108,
+      "mk": "total",
+      "side": "over",
+      "line": 27.5,
+      "price": -114,
       "u": 1
     }
   ],
@@ -42,5 +33,5 @@
   "pin": false,
   "team_pages": true,
   "published": null,
-  "updated": "2026-12-17T01:26:08Z"
+  "updated": "2026-12-17T02:12:02Z"
 }
