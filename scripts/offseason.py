@@ -319,11 +319,12 @@ def best_bet(sport, doc, cards, root):
     if not cards:
         return ''
     c = cards[0]
-    return (f'<section class="fr-sec bb-sec" id="best-bet"><div class="fr-head"><h2>Best Bet of Last Season</h2></div>'
-            f'<div class="st-card bb-card"><div class="st-head"><h4>{icons.sport_icon(sport.sp)}{esc(sport.label)} &middot; {esc(season_label(doc))}</h4></div>'
-            f'<p class="bb-name">{esc(c["title"])} <span class="mk-h">{esc(c["tag"])}</span></p>'
-            f'<p class="bb-rec"><span class="os-rec">{esc(pct_rec(c["w"], c["l"]))}</span>{trend_units(c)}</p>'
-            f'<p class="bb-say">{esc(c.get("meaning") or "")}</p></div></section>')
+    # os-best-* (Dec 17): the bb-* names now belong to Best Bets, whose card styles broke this one
+    return (f'<section class="fr-sec os-best-sec" id="best-bet"><div class="fr-head"><h2>Best Bet of Last Season</h2></div>'
+            f'<div class="st-card os-best"><div class="st-head"><h4>{icons.sport_icon(sport.sp)}{esc(sport.label)} &middot; {esc(season_label(doc))}</h4></div>'
+            f'<p class="os-best-name">{esc(c["title"])} <span class="mk-h">{esc(c["tag"])}</span></p>'
+            f'<p class="os-best-rec"><span class="os-rec">{esc(pct_rec(c["w"], c["l"]))}</span>{trend_units(c)}</p>'
+            f'<p class="os-best-say">{esc(c.get("meaning") or "")}</p></div></section>')
 
 
 def review(sport, doc, cards, root):
