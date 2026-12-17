@@ -2,7 +2,7 @@
  "books": {
   "1": {
    "coverage": {
-    "nba": 93,
+    "nba": 100,
     "ncaab": 90,
     "ncaaf": 100,
     "nfl": 100,
@@ -58,7 +58,7 @@
     "ncaab": 4,
     "ncaaf": 100,
     "nfl": 100,
-    "nhl": 100
+    "nhl": 84
    },
    "group": "Exchange",
    "last_seen": "2026-12-17",
@@ -188,7 +188,7 @@
     "ncaab": 60,
     "ncaaf": 100,
     "nfl": 100,
-    "nhl": 90
+    "nhl": 100
    },
    "group": "Offshore",
    "last_seen": "2026-12-17",
@@ -249,7 +249,7 @@
   },
   "fliff": {
    "coverage": {
-    "nba": 93,
+    "nba": 100,
     "ncaab": 0,
     "ncaaf": 75,
     "nfl": 100,
