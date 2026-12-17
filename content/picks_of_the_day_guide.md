@@ -97,6 +97,7 @@ The article publishes on its own unless a check fails. Then it stays a draft and
 - The records shown are the trends behind each pick, before the game. Never a record of our own picks, on the
   article, the staff page, the Picks pages or anywhere else (same as Best Bets: best_bets.SHOW_RECORD False).
 - No win / loss marks on past articles. The reader decides whether to follow or fade.
+- The one exception: the persona win rate % on the Picks pages (What Kind of Bettor Are You?) stays (Chris, Dec 17).
 - Picks are still graded quietly in the data, so we can see what's working. That never shows on the site.
 
 ## Where it shows up
