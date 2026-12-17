@@ -6827,6 +6827,57 @@
    ],
    "tier": "B"
   },
+  "nba|401910128|1q|total|lo": {
+   "against": 0,
+   "agree": 3,
+   "align": "Aligned",
+   "away": "mil",
+   "close": {
+    "line": 56.5,
+    "price": -108
+   },
+   "clv": 0.0047,
+   "clv_line": -1.0,
+   "date": "2026-12-16",
+   "evidence": [
+    "E1",
+    "E4",
+    "E6"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401910128",
+   "home": "hou",
+   "id": "nba|401910128|1q|total|lo",
+   "line": 55.5,
+   "lines": [
+    "MIL 1Q total, season badge 78% (21-6) +13.45u",
+    "MIL 1Q total, 3 straight U",
+    "MIL 1Q total, Away 3-10"
+   ],
+   "mkt": "total",
+   "net": 4,
+   "other": null,
+   "pick": "1Q Under 55.5",
+   "posted": "2026-12-16T07:37Z",
+   "price": -106,
+   "says": [
+    "MIL has gone Under in the 1st quarter in 21 of 27 this season (78%).",
+    "MIL has gone Under in 3 straight 1st quarters.",
+    "MIL has gone Over in the 1st quarter in just 3 of 13 on the road."
+   ],
+   "seg": "1q",
+   "sel": "lo",
+   "sport": "nba",
+   "start": "2026-12-17T01:30Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Rider",
+    "Road Weary"
+   ],
+   "tier": "B"
+  },
   "nba|401937079|1h|ats|away": {
    "against": 0,
    "agree": 3,
@@ -12156,6 +12207,58 @@
    "status": "pending",
    "tags": [
     "Over",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "ncaab|401911950|1h|total|lo": {
+   "against": 0,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "louisiana-tech-bulldogs",
+   "close": {
+    "line": 62.5,
+    "price": -113
+   },
+   "clv": 0.0183,
+   "clv_line": 1.0,
+   "date": "2026-12-16",
+   "evidence": [
+    "E1",
+    "E3",
+    "E1",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401911950",
+   "home": "troy-trojans",
+   "id": "ncaab|401911950|1h|total|lo",
+   "line": 63.5,
+   "lines": [
+    "LT 1H total, season badge 70% (7-3) +3.22u",
+    "LT 1H total, Last 10 70% (7-3) +3.22u",
+    "TROY 1H total, leans U 6 of 10"
+   ],
+   "mkt": "total",
+   "net": 5,
+   "other": null,
+   "pick": "1H Under 63.5",
+   "posted": "2026-12-16T05:18Z",
+   "price": -105,
+   "says": [
+    "LT has gone Under in the 1st half in 7 of 10 this season (70%).",
+    "TROY has gone Under in the 1st half in 6 of 10 this season.",
+    "Matchup: both teams lean Under in the 1st half (Lockdown).",
+    "LT has gone Under in the 1st half in 7 of its last 10 (70%)."
+   ],
+   "seg": "1h",
+   "sel": "lo",
+   "sport": "ncaab",
+   "start": "2026-12-17T01:30Z",
+   "status": "pending",
+   "tags": [
+    "Under",
     "Hot"
    ],
    "tier": "B"
@@ -19268,12 +19371,13 @@
    "sel": "lo",
    "sport": "ncaab",
    "start": "2026-12-16T23:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Under",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "ncaab|401924766|game|ml|away": {
    "against": 0,
