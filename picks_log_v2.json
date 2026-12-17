@@ -6564,6 +6564,269 @@
    ],
    "tier": "A"
   },
+  "nba|401910125|1q|total|lo": {
+   "against": 0,
+   "agree": 4,
+   "align": "Aligned",
+   "away": "mia",
+   "close": {
+    "line": 59.5,
+    "price": -112
+   },
+   "clv": -0.0066,
+   "clv_line": 0.0,
+   "date": "2026-12-16",
+   "evidence": [
+    "E1",
+    "E3",
+    "E4",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401910125",
+   "home": "mem",
+   "id": "nba|401910125|1q|total|lo",
+   "line": 59.5,
+   "lines": [
+    "MIA 1Q total, leans U 15 of 25",
+    "MIA 1Q total, Last 10 70% (7-3) +3.66u",
+    "MIA 1Q total, 3 straight U"
+   ],
+   "mkt": "total",
+   "net": 4,
+   "other": null,
+   "pick": "1Q Under 59.5",
+   "posted": "2026-12-16T07:37Z",
+   "price": -115,
+   "says": [
+    "MIA has gone Under in the 1st quarter in 15 of 25 this season.",
+    "MIA has gone Under in the 1st quarter in 7 of its last 10 (70%).",
+    "MEM has gone Under in the 1st quarter in 7 of its last 10 (70%).",
+    "MIA has gone Under in 3 straight 1st quarters."
+   ],
+   "seg": "1q",
+   "sel": "lo",
+   "sport": "nba",
+   "start": "2026-12-17T01:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "nba|401910126|1h|total|lo": {
+   "against": 0,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "ny",
+   "close": {
+    "line": 115.5,
+    "price": -102
+   },
+   "clv": -0.0278,
+   "clv_line": 0.0,
+   "date": "2026-12-16",
+   "evidence": [
+    "E1",
+    "E3",
+    "E6",
+    "E8"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401910126",
+   "home": "no",
+   "id": "nba|401910126|1h|total|lo",
+   "line": 115.5,
+   "lines": [
+    "NY 1H total, leans U 16 of 26",
+    "NO 1H total, Last 10 80% (8-2) +5.45u",
+    "NO 1H total, 3 games in 4 nights 3-7"
+   ],
+   "mkt": "total",
+   "net": 4,
+   "other": null,
+   "pick": "1H Under 115.5",
+   "posted": "2026-12-16T07:37Z",
+   "price": -114,
+   "says": [
+    "NY has gone Under in the 1st half in 16 of 26 this season.",
+    "NO has gone Under in the 1st half in 8 of its last 10 (80%).",
+    "NO has gone Over in the 1st half in just 3 of 10 in a 3rd game in 4 nights.",
+    "Season scoring averages project 111.4 in the 1st half, against a total of 115.5."
+   ],
+   "seg": "1h",
+   "sel": "lo",
+   "sport": "nba",
+   "start": "2026-12-17T01:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Hot",
+    "Tired"
+   ],
+   "tier": "B"
+  },
+  "nba|401910126|1q|ats|home": {
+   "against": 0,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "ny",
+   "close": {
+    "line": 1.5,
+    "price": -102
+   },
+   "clv": -0.0446,
+   "clv_line": 1.0,
+   "date": "2026-12-16",
+   "evidence": [
+    "E5",
+    "E1",
+    "E3",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401910126",
+   "home": "no",
+   "id": "nba|401910126|1q|ats|home",
+   "line": 2.5,
+   "lines": [
+    "League: Fade big favorites 58% (107-79) +20.22u",
+    "NY 1Q ats, leans L 16 of 26",
+    "NY 1Q ats, Last 10 20% (2-8) +5.45u"
+   ],
+   "mkt": "ats",
+   "net": 5,
+   "other": null,
+   "pick": "NO 1Q Spread +2.5",
+   "posted": "2026-12-16T08:06Z",
+   "price": -122,
+   "says": [
+    "League trend: fading big favorites is 107-79 (58%) this season.",
+    "NY has failed to cover the 1st-quarter spread in 16 of 26 this season.",
+    "NY has covered the 1st-quarter spread in just 2 of its last 10 (20%).",
+    "NO has covered the 1st-quarter spread in 8 of its last 10 (80%)."
+   ],
+   "seg": "1q",
+   "sel": "home",
+   "sport": "nba",
+   "start": "2026-12-17T01:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "nba|401910126|game|ml|away": {
+   "against": 0,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "ny",
+   "close": {
+    "line": null,
+    "price": -240
+   },
+   "clv": 0.0,
+   "date": "2026-12-16",
+   "evidence": [
+    "E5",
+    "E1",
+    "E6"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401910126",
+   "home": "no",
+   "id": "nba|401910126|game|ml|away",
+   "line": null,
+   "lines": [
+    "League: Fade teams off a loss 68% (117-54) +20.71u",
+    "NO GAME ml, leans L 19 of 27",
+    "NO GAME ml, 3 games in 4 nights 3-7"
+   ],
+   "mkt": "ml",
+   "net": 4,
+   "other": null,
+   "pick": "NY Game ML",
+   "posted": "2026-12-16T05:18Z",
+   "price": -240,
+   "says": [
+    "League trend: fading teams off a loss is 117-54 (68%) this season.",
+    "NO has lost in 19 of 27 this season.",
+    "NO has won in just 3 of 10 in a 3rd game in 4 nights."
+   ],
+   "seg": "game",
+   "sel": "away",
+   "sport": "nba",
+   "start": "2026-12-17T01:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Tired"
+   ],
+   "tier": "B"
+  },
+  "nba|401910127|1h|total|hi": {
+   "against": 1,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "sac",
+   "close": {
+    "line": 115.5,
+    "price": -105
+   },
+   "clv": -0.0024,
+   "clv_line": 6.0,
+   "date": "2026-12-16",
+   "evidence": [
+    "E4",
+    "E3",
+    "E6",
+    "E8"
+   ],
+   "evidence_against": [
+    "E3"
+   ],
+   "for": 5,
+   "game": "401910127",
+   "home": "okc",
+   "id": "nba|401910127|1h|total|hi",
+   "line": 109.5,
+   "lines": [
+    "OKC 1H total, 6 straight O",
+    "OKC 1H total, Last 10 80% (8-2) +5.57u",
+    "OKC 1H total, 2+ days rest 6-2"
+   ],
+   "mkt": "total",
+   "net": 4,
+   "other": "SAC has gone Under in the 1st half in 7 of its last 10 (70%).",
+   "pick": "1H Over 109.5",
+   "posted": "2026-12-16T14:51Z",
+   "price": -106,
+   "says": [
+    "OKC has gone Over in 6 straight 1st halfs.",
+    "OKC has gone Over in the 1st half in 8 of its last 10 (80%).",
+    "OKC has gone Over in the 1st half in 6 of 8 on 2+ days of rest.",
+    "Season scoring averages project 113.0 in the 1st half, against a total of 109.5."
+   ],
+   "seg": "1h",
+   "sel": "hi",
+   "sport": "nba",
+   "start": "2026-12-17T01:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Rider",
+    "Hot",
+    "Fresh"
+   ],
+   "tier": "B"
+  },
   "nba|401937079|1h|ats|away": {
    "against": 0,
    "agree": 3,
@@ -11847,6 +12110,56 @@
    ],
    "tier": "A"
   },
+  "ncaab|401911948|game|total|hi": {
+   "against": 0,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "south-alabama-jaguars",
+   "close": {
+    "line": 156.5,
+    "price": -105
+   },
+   "clv": 0.0,
+   "clv_line": -2.5,
+   "date": "2026-12-16",
+   "evidence": [
+    "E5",
+    "E1",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401911948",
+   "home": "arkansas-state-red-wolves",
+   "id": "ncaab|401911948|game|total|hi",
+   "line": 159.0,
+   "lines": [
+    "League: Over: conference games 61% (69-45) +19.17u",
+    "ARST GAME total, leans O 7 of 11",
+    "ARST GAME total, Last 10 70% (7-3) +3.43u"
+   ],
+   "mkt": "total",
+   "net": 4,
+   "other": null,
+   "pick": "Game Over 159",
+   "posted": "2026-12-16T05:18Z",
+   "price": -105,
+   "says": [
+    "League trend: conference games have gone Over, 69-45 (61%) this season.",
+    "ARST has gone Over in 7 of 11 this season.",
+    "ARST has gone Over in 7 of its last 10 (70%)."
+   ],
+   "seg": "game",
+   "sel": "hi",
+   "sport": "ncaab",
+   "start": "2026-12-17T01:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Hot"
+   ],
+   "tier": "B"
+  },
   "ncaab|401912218|1h|ats|away": {
    "against": 0,
    "agree": 4,
@@ -16562,6 +16875,59 @@
    "tier": "A",
    "units": 0.9091
   },
+  "ncaab|401921111|1h|total|lo": {
+   "against": 0,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "bellarmine-knights",
+   "close": {
+    "line": 64.5,
+    "price": -110
+   },
+   "clv": 0.0238,
+   "clv_line": 1.0,
+   "date": "2026-12-16",
+   "evidence": [
+    "E1",
+    "E3",
+    "E1",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401921111",
+   "home": "southern-indiana-screaming-eagles",
+   "id": "ncaab|401921111|1h|total|lo",
+   "line": 65.5,
+   "lines": [
+    "BELL 1H total, season badge 70% (7-3) +3.39u",
+    "BELL 1H total, Last 10 70% (7-3) +3.39u",
+    "USI 1H total, leans U 6 of 9"
+   ],
+   "mkt": "total",
+   "net": 5,
+   "other": null,
+   "pick": "1H Under 65.5",
+   "posted": "2026-12-16T05:18Z",
+   "price": 100,
+   "says": [
+    "BELL has gone Under in the 1st half in 7 of 10 this season (70%).",
+    "USI has gone Under in the 1st half in 6 of 9 this season.",
+    "Matchup: both teams lean Under in the 1st half (Lockdown).",
+    "BELL has gone Under in the 1st half in 7 of its last 10 (70%)."
+   ],
+   "seg": "1h",
+   "sel": "lo",
+   "sport": "ncaab",
+   "start": "2026-12-17T01:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Plus",
+    "Hot"
+   ],
+   "tier": "B"
+  },
   "ncaab|401921135|1h|total|lo": {
    "against": 0,
    "agree": 5,
@@ -20435,6 +20801,57 @@
    ],
    "tier": "A",
    "units": 0.9434
+  },
+  "ncaab|401925834|game|total|hi": {
+   "against": 0,
+   "agree": 3,
+   "align": "Aligned",
+   "away": "winthrop-eagles",
+   "close": {
+    "line": 158.5,
+    "price": -105
+   },
+   "clv": -0.0116,
+   "clv_line": 0.0,
+   "date": "2026-12-16",
+   "evidence": [
+    "E1",
+    "E4",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401925834",
+   "home": "north-texas-mean-green",
+   "id": "ncaab|401925834|game|total|hi",
+   "line": 158.5,
+   "lines": [
+    "WINT GAME total, season badge 82% (9-2) +6.46u",
+    "WINT GAME total, 7 straight O",
+    "WINT GAME total, Last 10 80% (8-2) +5.53u"
+   ],
+   "mkt": "total",
+   "net": 5,
+   "other": null,
+   "pick": "Game Over 158.5",
+   "posted": "2026-12-16T05:18Z",
+   "price": -110,
+   "says": [
+    "WINT has gone Over in 9 of 11 this season (82%).",
+    "WINT has gone Over in 7 straight games.",
+    "WINT has gone Over in 8 of its last 10 (80%)."
+   ],
+   "seg": "game",
+   "sel": "hi",
+   "sport": "ncaab",
+   "start": "2026-12-17T01:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "B"
   },
   "ncaab|401925869|1h|ats|home": {
    "against": 0,

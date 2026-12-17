@@ -4,12 +4,12 @@
   "updated": "2026-12-06T02:44:41Z"
  },
  "nba": {
-  "hash": "b24a2f79cc25f35eb38acf96d08ec3d3fe19048b",
-  "updated": "2026-12-16T05:46:30Z"
+  "hash": "c693922411e9c7488efffc42973bcbc3d327b088",
+  "updated": "2026-12-17T01:17:14Z"
  },
  "ncaab": {
-  "hash": "11e0ad3315961fae5de03707899865cb209d4698",
-  "updated": "2026-12-17T00:39:18Z"
+  "hash": "c9f98511ee843fc154a4a10d6b5a7fabb62b19e8",
+  "updated": "2026-12-17T01:17:14Z"
  },
  "ncaabase": {
   "hash": "581654529239b00b2aba2b63602a8dd492890eb9",
@@ -29,36 +29,36 @@
  },
  "pages": {
   "/": {
-   "hash": "c54068c805ddcee458cb4f865855ae84d5df7dea",
-   "updated": "2026-12-17T00:39:18Z"
+   "hash": "65c2a00046d627c7c5be3797cac63f4bf78f31b9",
+   "updated": "2026-12-17T01:17:14Z"
   },
   "college-baseball/": {
    "hash": "07fc975b307c4f74ab57bc480e20a44820080de7",
    "updated": "2026-12-16T23:58:27Z"
   },
   "college-basketball/": {
-   "hash": "245b29360b9f8f653370e38ae940a2454fd5958a",
-   "updated": "2026-12-17T00:39:18Z"
+   "hash": "7f8814c3d11a98954410e31d537440569c77b468",
+   "updated": "2026-12-17T01:17:14Z"
   },
   "college-football/": {
-   "hash": "38b8b5604b4b9f843caea30e89f7db6bc7c1844c",
-   "updated": "2026-12-17T00:39:18Z"
+   "hash": "1ac057207e2f7e58634189c97a5749a64deb5cb9",
+   "updated": "2026-12-17T01:17:14Z"
   },
   "mlb/": {
    "hash": "8e144ab5d213dc3ef0284a29c669b182f3d2dfa5",
    "updated": "2026-12-16T23:58:27Z"
   },
   "nba/": {
-   "hash": "ca173e20967f2b0866a5caac3beb1d3596ff4d52",
-   "updated": "2026-12-17T00:39:18Z"
+   "hash": "a0c17911e609b96ef3a97832739a784f900681e1",
+   "updated": "2026-12-17T01:17:14Z"
   },
   "nfl/": {
-   "hash": "aa0f69e62876790da97a3f7f37302605ada66efd",
-   "updated": "2026-12-16T23:58:27Z"
+   "hash": "78c2f78db4279d1c7fde8415754133eb03563519",
+   "updated": "2026-12-17T01:17:14Z"
   },
   "nhl/": {
-   "hash": "2180a942403b4cb52064d65b750fe1baeb0ce4b1",
-   "updated": "2026-12-17T00:39:18Z"
+   "hash": "ea4d3f77440d6e048dccdb6d38ca4632e9900a8f",
+   "updated": "2026-12-17T01:17:14Z"
   },
   "wnba/": {
    "hash": "175a9b3dc24b5ddc2b6d16a88758669a8a26cc52",
