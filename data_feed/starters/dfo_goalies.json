@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-17T03:13Z",
+ "fetched": "2026-12-17T03:53Z",
  "days": {
   "2026-12-16": [
    {
@@ -20,23 +20,6 @@
     }
    },
    {
-    "away": "NYI",
-    "home": "COL",
-    "start": "2026-12-17T02:00:00.000Z",
-    "ag": {
-     "name": "Semyon Varlamov",
-     "status": "confirmed",
-     "news": "Varlamov led the Islanders onto the ice for warmups.",
-     "src": "Stefen Rosner"
-    },
-    "hg": {
-     "name": "Ilya Nabokov",
-     "status": "confirmed",
-     "news": "Nabokov will start vs. the Islanders on Wednesday.",
-     "src": "Conor McGahey"
-    }
-   },
-   {
     "away": "VAN",
     "home": "ANH",
     "start": "2026-12-17T02:00:00.000Z",
@@ -51,6 +34,23 @@
      "status": "confirmed",
      "news": "Husso will start vs. Vancouver on Wednesday.",
      "src": "Derek Lee"
+    }
+   },
+   {
+    "away": "NYI",
+    "home": "COL",
+    "start": "2026-12-17T02:00:00.000Z",
+    "ag": {
+     "name": "Semyon Varlamov",
+     "status": "confirmed",
+     "news": "Varlamov led the Islanders onto the ice for warmups.",
+     "src": "Stefen Rosner"
+    },
+    "hg": {
+     "name": "Ilya Nabokov",
+     "status": "confirmed",
+     "news": "Nabokov will start vs. the Islanders on Wednesday.",
+     "src": "Conor McGahey"
     }
    },
    {
