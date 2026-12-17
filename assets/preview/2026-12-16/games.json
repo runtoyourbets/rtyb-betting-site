@@ -368,11 +368,6 @@
     "value": "nba:401910128"
    },
    {
-    "label": "NCAAB · Louisiana Tech at Troy · 8:30 PM ET",
-    "trends": 5,
-    "value": "ncaab:401911950"
-   },
-   {
     "label": "NCAAB · San Francisco at Texas State · 8:30 PM ET",
     "trends": 3,
     "value": "ncaab:401921069"
@@ -396,6 +391,11 @@
     "label": "NCAAB · Long Island University at Louisville · 9:00 PM ET",
     "trends": 3,
     "value": "ncaab:401918953"
+   },
+   {
+    "label": "NCAAB · Louisiana Tech at Troy · 9:00 PM ET",
+    "trends": 5,
+    "value": "ncaab:401911950"
    },
    {
     "label": "NCAAB · Memphis at Texas · 9:00 PM ET",
@@ -796,11 +796,6 @@
     "value": "ncaab:401925834"
    },
    {
-    "label": "Louisiana Tech at Troy · 8:30 PM ET",
-    "trends": 5,
-    "value": "ncaab:401911950"
-   },
-   {
     "label": "San Francisco at Texas State · 8:30 PM ET",
     "trends": 3,
     "value": "ncaab:401921069"
@@ -814,6 +809,11 @@
     "label": "Long Island University at Louisville · 9:00 PM ET",
     "trends": 3,
     "value": "ncaab:401918953"
+   },
+   {
+    "label": "Louisiana Tech at Troy · 9:00 PM ET",
+    "trends": 5,
+    "value": "ncaab:401911950"
    },
    {
     "label": "Memphis at Texas · 9:00 PM ET",

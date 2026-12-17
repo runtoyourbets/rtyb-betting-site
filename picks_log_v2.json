@@ -12047,12 +12047,13 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-17T00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Over",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "ncaab|401911947|1h|total|lo": {
    "against": 0,
@@ -12790,13 +12791,14 @@
    "sel": "away",
    "sport": "ncaab",
    "start": "2026-12-16T23:30Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Plus",
     "Rider",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "ncaab|401917376|1h|total|hi": {
    "against": 0,
@@ -14766,12 +14768,13 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-16T23:30Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.8333
   },
   "ncaab|401920300|1h|total|hi": {
    "against": 0,
@@ -36839,6 +36842,175 @@
     "Hot"
    ],
    "tier": "B"
+  },
+  "nhl|2026020548|game|total|lo": {
+   "against": 0,
+   "agree": 3,
+   "align": "Aligned",
+   "away": "NYI",
+   "close": {
+    "line": 6.5,
+    "price": -120
+   },
+   "clv": 0.0,
+   "clv_line": 0.0,
+   "date": "2026-12-16",
+   "evidence": [
+    "E4",
+    "E1",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "2026020548",
+   "home": "COL",
+   "id": "nhl|2026020548|game|total|lo",
+   "line": 6.5,
+   "lines": [
+    "NYI GAME total, 6 straight U",
+    "NYI GAME total, leans U 20 of 33",
+    "NYI GAME total, Last 10 90% (9-1) +7.47u"
+   ],
+   "mkt": "total",
+   "net": 4,
+   "other": null,
+   "pick": "Game Under 6.5",
+   "posted": "2026-12-16T05:18Z",
+   "price": -120,
+   "says": [
+    "NYI has gone Under in 6 straight games.",
+    "NYI has gone Under in 20 of 33 this season.",
+    "NYI has gone Under in 9 of its last 10 (90%)."
+   ],
+   "seg": "game",
+   "sel": "lo",
+   "sport": "nhl",
+   "start": "2026-12-17T02:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "nhl|2026020549|1p|ml|home": {
+   "against": 1,
+   "agree": 5,
+   "align": "Mixed",
+   "away": "VAN",
+   "close": {
+    "line": null,
+    "price": -175
+   },
+   "clv": -0.0303,
+   "date": "2026-12-16",
+   "evidence": [
+    "E1",
+    "E5",
+    "E3",
+    "E6",
+    "E9"
+   ],
+   "evidence_against": [
+    "E9"
+   ],
+   "for": 7,
+   "game": "2026020549",
+   "home": "ANH",
+   "id": "nhl|2026020549|1p|ml|home",
+   "line": null,
+   "lines": [
+    "VAN 1P ml, season badge 28% (7-18) +3.97u",
+    "League: Fade big underdogs 76% (34-11) +5.67u",
+    "VAN 1P ml, Last 10 30% (3-7) +1.15u"
+   ],
+   "mkt": "ml",
+   "net": 6,
+   "other": "With Husso in goal, ANH is 2-3 in 1st periods.",
+   "pick": "ANH 1P ML",
+   "posted": "2026-12-16T05:18Z",
+   "price": -200,
+   "says": [
+    "VAN has won the 1st period in just 7 of 25 this season (28%).",
+    "League trend: fading big underdogs is 34-11 (76%) this season.",
+    "VAN has won the 1st period in just 3 of its last 10 (30%).",
+    "ANH has won the 1st period in 10 of 13 at home.",
+    "With Lankinen in goal, VAN is 3-6 in 1st periods."
+   ],
+   "seg": "1p",
+   "sel": "home",
+   "sport": "nhl",
+   "start": "2026-12-17T02:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Hot",
+    "Home Cooking"
+   ],
+   "tier": "A"
+  },
+  "nhl|2026020549|1p|total|hi": {
+   "against": 0,
+   "agree": 8,
+   "align": "Aligned",
+   "away": "VAN",
+   "close": {
+    "line": 1.5,
+    "price": -175
+   },
+   "clv": -0.0128,
+   "clv_line": 0.0,
+   "date": "2026-12-16",
+   "evidence": [
+    "E1",
+    "E1",
+    "E3",
+    "E3",
+    "E4",
+    "E6",
+    "E2",
+    "E8"
+   ],
+   "evidence_against": [],
+   "for": 9,
+   "game": "2026020549",
+   "home": "ANH",
+   "id": "nhl|2026020549|1p|total|hi",
+   "line": 1.5,
+   "lines": [
+    "ANH 1P total, season badge 71% (25-10) +6.79u",
+    "VAN 1P total, leans O 22 of 34",
+    "VAN 1P total, Last 10 70% (7-3) +1.84u"
+   ],
+   "mkt": "total",
+   "net": 9,
+   "other": null,
+   "pick": "1P Over 1.5",
+   "posted": "2026-12-16T05:18Z",
+   "price": -185,
+   "says": [
+    "ANH has gone Over in the 1st period in 25 of 35 this season (71%).",
+    "VAN has gone Over in the 1st period in 22 of 34 this season.",
+    "Matchup: both teams lean Over in the 1st period (Fireworks).",
+    "VAN has gone Over in the 1st period in 7 of its last 10 (70%).",
+    "ANH has gone Over in the 1st period in 8 of its last 10 (80%).",
+    "ANH has gone Over in 3 straight 1st periods.",
+    "ANH has gone Over in the 1st period in 12 of 16 at home.",
+    "Season scoring averages project 2.2 in the 1st period, against a total of 1.5."
+   ],
+   "seg": "1p",
+   "sel": "hi",
+   "sport": "nhl",
+   "start": "2026-12-17T02:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Rider",
+    "Hot",
+    "Home Cooking"
+   ],
+   "tier": "A"
   }
  },
  "v": 2

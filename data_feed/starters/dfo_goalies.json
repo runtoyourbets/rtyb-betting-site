@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-17T01:22Z",
+ "fetched": "2026-12-17T01:51Z",
  "days": {
   "2026-12-16": [
    {
@@ -42,8 +42,8 @@
     "start": "2026-12-17T02:00:00.000Z",
     "ag": {
      "name": "Semyon Varlamov",
-     "status": "likely",
-     "news": "Varlamov is expected to start in Colorado on Wednesday.",
+     "status": "confirmed",
+     "news": "Varlamov led the Islanders onto the ice for warmups.",
      "src": "Stefen Rosner"
     },
     "hg": {
