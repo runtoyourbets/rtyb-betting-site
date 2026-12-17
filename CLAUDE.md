@@ -887,7 +887,7 @@ a soft purple band (`--title-bg`) across the top with the title in label style
   one list with conference cards mixed in (trends.conf_cards: the same angles and bets on one conference's teams via
   generate's scope; a side angle counts when the team in the spot is in the conference, a game angle when one plays;
   the league rate stays the whole league's; 15+ decisions (conf_min_games), 5 points over, up in units, a game on the
-  slate; no moneylines (college All hides them); the best 2 per conference (conf_per)). Cards carry scope 'conf', conf
+  slate (2+ books and a line in that segment, as the page shows it); no moneylines (college All hides them); the best 2 per conference (conf_per)). Cards carry scope 'conf', conf
   (short name), cfull, cslug (page). Open slates up to 3 days ahead get them each run (conf_days, about 2s); a frozen slate
   from before got them once (cv). sport.js: the conference chip (logo + name, to its page), All · League · Conference pills,
   the conference dropdown also drops conference cards outside the group. Trends page only: hubs, Home, matchup pages,

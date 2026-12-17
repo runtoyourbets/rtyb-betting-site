@@ -60,7 +60,7 @@ RULES = {
     'conf_days': 3,   # open slates this many days ahead get conference cards (each run regenerates them: ~1s a slate)
 }
 COLLEGE = ('ncaab', 'ncaaf', 'ncaabase')
-CONF_V = 1   # a slate's conference cards' version: an entry without it gets them added once
+CONF_V = 2   # (2, Dec 17: only games on the board) a slate's conference cards' version: an entry without it gets them added once
 LOG_VERSION = 2   # 2: cards carry the tooltip's 'last' line (and 'avg' on 3-way cards), no row facts
 
 # A loss by this much or more is a "blowout" (the tooltips say 3+ goals for NHL)
@@ -710,11 +710,22 @@ def conf_cards(sp, doc, G_all, slate, before_date, T):
             members.setdefault(t['conference'], set()).add(slug)
     pages = {full: (slug, short) for slug, short, full in (conferences.LAUNCH.get(sp['key']) or [])}
     on = {teams.get(G['g'][s], {}).get('conference') for G in slate for s in ('away', 'home')}
+    by_id = {str(G['g']['id']): G['g'] for G in slate}
+    need = sports.MIN_BOOKS.get(sp['key']) or 0
+
+    def on_board(g, k):
+        if not g or g.get('nb', need) < need:
+            return False
+        o = ((g.get('odds') or {}).get(k)) or {}
+        return any(v is not None and (not isinstance(v, dict) or any(y is not None for y in v.values())) for v in o.values())
     out = []
     for name in sorted(c for c in on if c in members):
         slug, short = pages.get(name) or (conferences.conf_slug(name), re.sub(r' Conference$', '', name))
         got = generate(sp, doc, G_all, slate, before_date, T, bar=conf_qualify, scope=members[name])
         got = [c for c in got if c['mk'] != 'ml']   # college moneylines never show in All (sport.js trAllCards): don't spend a slot
+        # only games the page shows (sport.js lined; sports.MIN_BOOKS: 2+ books): a card whose games are all hidden goes
+        got = [dict(c, games=[x for x in c['games'] if on_board(by_id.get(str(x['id'])), c['seg'])]) for c in got]
+        got = [c for c in got if c['games']]
         for c in got[:RULES['conf_per']]:
             c = dict(c, id=f"c:{slug}:{c['id']}", scope='conf', conf=short, cfull=name)
             if name in pages:
