@@ -41,6 +41,13 @@
     var u = readUser();
     return !u ? 'guest' : u.premium ? 'premium' : 'free';
   }
+  function sessName() {
+    try {
+      var ss = JSON.parse(localStorage.getItem('sb-hctywjnsetqknxnysfpk-auth-token') || 'null');
+      var md = ss && ss.user && ss.user.user_metadata || {};
+      return String(md.full_name || md.name || '').trim();
+    } catch (e) { return ''; }
+  }
   function setState(s, email) {
     if (!RANK.hasOwnProperty(s)) return;
     if (s !== getState()) { BODIES = null; loading = null; BODIES_SRC = null; }   // another plan: the picks' bodies again (Dec 11)
@@ -48,7 +55,9 @@
     if (s === 'guest') writeUser(null);
     else {
       email = email || (u && u.email) || 'test@example.com';
-      var name = (u && u.name) || email.split('@')[0].replace(/[._-]+/g, ' ').replace(/\b\w/g, function(c) { return c.toUpperCase(); });
+      // the real name first (Chris, Dec 18: a fresh Google sign-in showed "C", not "CD"): the profile's, Google's, then the email's
+      var fromMail = email.split('@')[0].replace(/[._-]+/g, ' ').replace(/\b\w/g, function(c) { return c.toUpperCase(); });
+      var name = (u && u.name && u.name !== fromMail ? u.name : '') || sessName() || (u && u.name) || fromMail;
       writeUser({ name: name, email: email, photo: null, premium: s === 'premium' });   // the test account's name comes from its email
     }
     refresh();
@@ -1076,12 +1085,14 @@
       if (getState() === 'premium' && BODIES && BODIES_SRC !== 'premium') { BODIES = null; loading = null; apply(); }   // the sign-in is fresh now: Premium's picks
       return checkDevice(s).then(function(bumped) {
         if (bumped) return null;   // signed out here: no plan to show
-        return fetch(SB_URL + '/rest/v1/profiles?select=plan&id=eq.' + encodeURIComponent(s.user.id), {
+        return fetch(SB_URL + '/rest/v1/profiles?select=plan,full_name&id=eq.' + encodeURIComponent(s.user.id), {
           headers: { apikey: SB_KEY, Authorization: 'Bearer ' + s.access_token }
         }).then(function(r) { return r.ok ? r.json() : null; });
       }).then(function(rows) {
         if (!rows || !rows.length) return;
         var plan = rows[0].plan === 'premium' ? 'premium' : 'free';
+        var nm = String(rows[0].full_name || '').trim(), u = readUser();
+        if (nm && u && u.name !== nm) { u.name = nm; writeUser(u); }   // the profile's name wins (the account page edits it)
         if (plan !== getState()) setState(plan, s.user.email);
       });
     })['catch'](function() {});
