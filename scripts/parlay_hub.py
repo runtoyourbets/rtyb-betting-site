@@ -35,30 +35,30 @@ def table_html():
         card = CARD[n]
         e_app = 1 - (app + 1) / 2 ** n
         e_card = 1 - (card + 1) / 2 ** n
-        rows += (f'<tr><td>{n} teams</td><td data-l="Apps">{parlays.fmt_price(round(app * 100))}<span class="pc-sub">{odds_txt(round(app, 2))}</span></td>'
-                 f'<td data-l="Vegas card">{parlays.fmt_price(round(card * 100))}<span class="pc-sub">{odds_txt(card)}</span></td>'
-                 f'<td data-l="True odds">{parlays.fmt_price(fair * 100)}<span class="pc-sub">{fair} to 1</span></td>'
+        rows += (f'<tr><td>{n} teams</td><td data-l="Apps">{parlays.fmt_price(round(app * 100))}<span class="pcx-sub">{odds_txt(round(app, 2))}</span></td>'
+                 f'<td data-l="Vegas card">{parlays.fmt_price(round(card * 100))}<span class="pcx-sub">{odds_txt(card)}</span></td>'
+                 f'<td data-l="True odds">{parlays.fmt_price(fair * 100)}<span class="pcx-sub">{fair} to 1</span></td>'
                  f'<td data-l="Edge, apps">{e_app * 100:.1f}%</td><td data-l="Edge, card">{e_card * 100:.1f}%</td></tr>')
-    return ('<div class="pc-wrap"><table class="pc-table"><thead><tr><th>Legs</th><th>Apps &amp; online books<br><span class="pc-sub">prices multiplied</span></th>'
-            '<th>Vegas parlay card<br><span class="pc-sub">fixed payout</span></th><th>True odds<br><span class="pc-sub">no vig</span></th>'
-            '<th>Book edge<br><span class="pc-sub">apps</span></th><th>Book edge<br><span class="pc-sub">card</span></th></tr></thead>'
+    return ('<div class="pcx-wrap"><table class="pcx-table"><thead><tr><th>Legs</th><th>Apps &amp; online books<br><span class="pcx-sub">prices multiplied</span></th>'
+            '<th>Vegas parlay card<br><span class="pcx-sub">fixed payout</span></th><th>True odds<br><span class="pcx-sub">no vig</span></th>'
+            '<th>Book edge<br><span class="pcx-sub">apps</span></th><th>Book edge<br><span class="pcx-sub">card</span></th></tr></thead>'
             f'<tbody>{rows}</tbody></table></div>'
-            '<p class="pc-note">Every leg at -110, both sides of each bet a true 50-50. Parlay cards vary by book; this is a common one.</p>')
+            '<p class="pcx-note">Every leg at -110, both sides of each bet a true 50-50. Parlay cards vary by book; this is a common one.</p>')
 
 
-PC_HTML = """<section class="pc st-card" id="parlay-calculator" data-pc>
-<p class="pc-lead">Put in each leg's price. Add the other side's price too and you get the true odds: what the ticket should pay with the book's margin taken out. Tap the sign to switch between - and +.</p>
-<div class="pc-row"><label class="pc-f">Bet amount ($)<input type="text" inputmode="decimal" value="100" data-pc-stake></label></div>
-<div class="pc-legs" data-pc-legs></div>
-<div class="pc-btns"><button type="button" class="seg-btn" data-pc-add>Add a leg</button><button type="button" class="seg-btn" data-pc-clear>Start over</button></div>
-<div class="pc-out" data-pc-out></div></section>"""
-RR_HTML = """<section class="pc st-card" id="round-robin-calculator" data-rr>
-<p class="pc-lead">Three to eight legs, the parlay sizes you want, and the bet on each ticket. Tap the sign to switch between - and +.</p>
-<div class="pc-row"><label class="pc-f">Bet per ticket ($)<input type="text" inputmode="decimal" value="10" data-rr-stake></label></div>
-<div class="pc-legs" data-rr-legs></div>
-<div class="pc-btns"><button type="button" class="seg-btn" data-rr-add>Add a leg</button></div>
-<p class="pc-lab">Parlay sizes</p><div class="pc-sizes" data-rr-sizes></div>
-<div class="pc-out" data-rr-out></div></section>"""
+PC_HTML = """<section class="pcx st-card" id="parlay-calculator" data-pc>
+<p class="pcx-lead">Put in each leg's price. Add the other side's price too and you get the true odds: what the ticket should pay with the book's margin taken out. Tap the sign to switch between - and +.</p>
+<div class="pcx-row"><label class="pcx-f">Bet amount ($)<input type="text" inputmode="decimal" value="100" data-pc-stake></label></div>
+<div class="pcx-legs" data-pc-legs></div>
+<div class="pcx-btns"><button type="button" class="seg-btn" data-pc-add>Add a leg</button><button type="button" class="seg-btn" data-pc-clear>Start over</button></div>
+<div class="pcx-out" data-pc-out></div></section>"""
+RR_HTML = """<section class="pcx st-card" id="round-robin-calculator" data-rr>
+<p class="pcx-lead">Three to eight legs, the parlay sizes you want, and the bet on each ticket. Tap the sign to switch between - and +.</p>
+<div class="pcx-row"><label class="pcx-f">Bet per ticket ($)<input type="text" inputmode="decimal" value="10" data-rr-stake></label></div>
+<div class="pcx-legs" data-rr-legs></div>
+<div class="pcx-btns"><button type="button" class="seg-btn" data-rr-add>Add a leg</button></div>
+<p class="pcx-lab">Parlay sizes</p><div class="pcx-sizes" data-rr-sizes></div>
+<div class="pcx-out" data-rr-out></div></section>"""
 # Phones (Chris, Dec 18: "broken"): the number pad has no minus key, so every price field has a -/+ button and takes digits;
 # a typed sign still works. Both calculators run wherever their section is (the hub's tabs, their own pages).
 CALC_JS = """<script>(function(){
@@ -69,21 +69,21 @@ function money(x){return '$'+(Math.round(x*100)/100).toLocaleString('en-US',{min
 function pct(x){return (Math.round(x*1000)/10)+'%';}
 function num(el){return +String(el.value).replace(/[^0-9.]/g,'')||0;}
 function fld(lab,v,k){v=String(v||'');var sg=v.charAt(0)==='+'?'+':'-',d=v.replace(/[^0-9]/g,'');
-return '<label class="pc-f">'+lab+'<span class="pc-in"><button type="button" class="pc-sg" data-sg="'+k+'" aria-label="Switch between minus and plus">'+sg+'</button><input type="text" inputmode="numeric" pattern="[0-9]*" placeholder="110" value="'+d+'" data-'+k+'></span></label>';}
-function row(i,a,b,two){return '<div class="pc-leg"><span class="pc-n">'+(i+1)+'</span>'+fld('Price',a,'a')+(two?fld('Other side',b,'b'):'')+'<button type="button" class="pc-x" aria-label="Remove leg" data-x>&times;</button></div>';}
+return '<label class="pcx-f">'+lab+'<span class="pcx-in"><button type="button" class="pcx-sg" data-sg="'+k+'" aria-label="Switch between minus and plus">'+sg+'</button><input type="text" inputmode="numeric" pattern="[0-9]*" placeholder="110" value="'+d+'" data-'+k+'></span></label>';}
+function row(i,a,b,two){return '<div class="pcx-leg"><span class="pcx-n">'+(i+1)+'</span>'+fld('Price',a,'a')+(two?fld('Other side',b,'b'):'')+'<button type="button" class="pcx-x" aria-label="Remove leg" data-x>&times;</button></div>';}
 function read(r,k){var inp=r.querySelector('[data-'+k+']'),sb=r.querySelector('[data-sg="'+k+'"]');if(!inp)return '';var v=inp.value;
 var m=v.match(/[+-]/);if(m){sb.textContent=m[0];inp.value=v.replace(/[^0-9]/g,'');}var d=inp.value.replace(/[^0-9]/g,'');return d?sb.textContent+d:'';}
 function wire(box,list,two,draw,calc,min){
-box.addEventListener('input',function(e){var r=e.target.closest('.pc-leg');if(!r)return;var i=[].indexOf.call(box.children,r);var v=[read(r,'a'),two?read(r,'b'):''];list()[i]=two?v:v[0];calc();});
-box.addEventListener('click',function(e){var s=e.target.closest('[data-sg]');if(s){s.textContent=s.textContent==='-'?'+':'-';var r=s.closest('.pc-leg'),i=[].indexOf.call(box.children,r);var v=[read(r,'a'),two?read(r,'b'):''];list()[i]=two?v:v[0];calc();return;}
-if(!e.target.closest('[data-x]'))return;if(list().length<=min)return;list().splice([].indexOf.call(box.children,e.target.closest('.pc-leg')),1);draw();});}
+box.addEventListener('input',function(e){var r=e.target.closest('.pcx-leg');if(!r)return;var i=[].indexOf.call(box.children,r);var v=[read(r,'a'),two?read(r,'b'):''];list()[i]=two?v:v[0];calc();});
+box.addEventListener('click',function(e){var s=e.target.closest('[data-sg]');if(s){s.textContent=s.textContent==='-'?'+':'-';var r=s.closest('.pcx-leg'),i=[].indexOf.call(box.children,r);var v=[read(r,'a'),two?read(r,'b'):''];list()[i]=two?v:v[0];calc();return;}
+if(!e.target.closest('[data-x]'))return;if(list().length<=min)return;list().splice([].indexOf.call(box.children,e.target.closest('.pcx-leg')),1);draw();});}
 var P=document.querySelector('[data-pc-legs]');
 if(P){var legs=[['-110','-110'],['-110','-110']],stP=document.querySelector('[data-pc-stake]');
 function drawP(){P.innerHTML=legs.map(function(l,i){return row(i,l[0],l[1],true);}).join('');calcP();}
 function calcP(){var st=num(stP),d=1,ch=1,fair=1,ok=true,n=0;
 legs.forEach(function(l){var x=dec(l[0]);if(!x)return;n++;d*=x;ch*=imp(l[0]);var y=dec(l[1]);if(y){var a=imp(l[0]),b=imp(l[1]);fair*=a/(a+b);}else ok=false;});
-var o=document.querySelector('[data-pc-out]');if(n<2){o.innerHTML='<p class="pc-note">Put in two legs or more.</p>';return;}
-var h='<div class="pc-big"><b>'+am(d)+'</b><span>Pays '+money(st*d)+' ('+money(st*(d-1))+' profit)</span></div><dl class="pc-dl"><dt>Win chance at these prices</dt><dd>'+pct(ch)+'</dd>';
+var o=document.querySelector('[data-pc-out]');if(n<2){o.innerHTML='<p class="pcx-note">Put in two legs or more.</p>';return;}
+var h='<div class="pcx-big"><b>'+am(d)+'</b><span>Pays '+money(st*d)+' ('+money(st*(d-1))+' profit)</span></div><dl class="pcx-dl"><dt>Win chance at these prices</dt><dd>'+pct(ch)+'</dd>';
 if(ok){h+='<dt>True win chance (no vig)</dt><dd>'+pct(fair)+'</dd><dt>True odds</dt><dd>'+am(1/fair)+' (pays '+money(st/fair)+')</dd><dt>Book edge on this ticket</dt><dd>'+pct(1-d*fair)+'</dd>';}
 else h+='<dt>True odds</dt><dd>Add the other side of every leg</dd>';
 o.innerHTML=h+'</dl>';}
@@ -96,13 +96,13 @@ if(R){var rl=['-110','-110','-110','-110','-110'],sz={2:1,3:1,4:1,5:1},stR=docum
 function combos(a,k){var out=[];(function go(s,c){if(c.length===k){out.push(c.slice());return;}for(var i=s;i<a.length;i++){c.push(a[i]);go(i+1,c);c.pop();}})(0,[]);return out;}
 function drawR(){R.innerHTML=rl.map(function(p,i){return row(i,p,'',false);}).join('');var s='';for(var k=2;k<=rl.length;k++)s+='<button type="button" class="seg-btn" data-k="'+k+'" aria-pressed="'+(sz[k]?'true':'false')+'">'+(k===rl.length?'All '+k:'By '+k+'s')+'</button>';document.querySelector('[data-rr-sizes]').innerHTML=s;calcR();}
 function calcR(){var st=num(stR),ds=rl.map(dec),idx=[],o=document.querySelector('[data-rr-out]');
-ds.forEach(function(d,i){if(d)idx.push(i);});if(idx.length<3){o.innerHTML='<p class="pc-note">Put in three legs or more.</p>';return;}
+ds.forEach(function(d,i){if(d)idx.push(i);});if(idx.length<3){o.innerHTML='<p class="pcx-note">Put in three legs or more.</p>';return;}
 var ks=[];for(var k=2;k<=idx.length;k++)if(sz[k])ks.push(k);var tix=[];ks.forEach(function(k){tix=tix.concat(combos(idx,k));});
-if(!tix.length){o.innerHTML='<p class="pc-note">Pick at least one parlay size.</p>';return;}
+if(!tix.length){o.innerHTML='<p class="pcx-note">Pick at least one parlay size.</p>';return;}
 function back(w){var t=0;tix.forEach(function(c){if(c.every(function(i){return w.indexOf(i)>=0;})){var d=1;c.forEach(function(i){d*=ds[i];});t+=st*d;}});return t;}
-var cost=tix.length*st,h='<div class="pc-big"><b>'+tix.length+' tickets</b><span>Costs '+money(cost)+'</span></div><dl class="pc-dl pc-rr">';
+var cost=tix.length*st,h='<div class="pcx-big"><b>'+tix.length+' tickets</b><span>Costs '+money(cost)+'</span></div><dl class="pcx-dl pcx-rr">';
 for(var w=idx.length;w>=2;w--){var subs=combos(idx,w),sum=0;subs.forEach(function(s){sum+=back(s);});var avg=sum/subs.length;h+='<dt>'+w+' of '+idx.length+' win</dt><dd>'+money(avg)+' <span class="'+(avg>=cost?'u-pos2':'u-neg2')+'">('+(avg>=cost?'+':'-')+money(Math.abs(avg-cost))+')</span></dd>';}
-o.innerHTML=h+'</dl><p class="pc-note">The average return when that many legs win (profit in parentheses): which legs win changes the number.</p>';}
+o.innerHTML=h+'</dl><p class="pcx-note">The average return when that many legs win (profit in parentheses): which legs win changes the number.</p>';}
 wire(R,function(){return rl;},false,drawR,calcR,3);
 document.querySelector('[data-rr-add]').addEventListener('click',function(){if(rl.length<8){rl.push('-');sz[rl.length]=1;drawR();}});
 document.querySelector('[data-rr-sizes]').addEventListener('click',function(e){var b=e.target.closest('[data-k]');if(!b)return;var k=+b.getAttribute('data-k');sz[k]=sz[k]?0:1;b.setAttribute('aria-pressed',sz[k]?'true':'false');calcR();});
@@ -130,10 +130,10 @@ def tools_html(root):
     """The calculators and the payout table as tabs (Chris, Dec 18), each with its own page for search."""
     tabs = ''.join(f'<button type="button" class="seg-btn" data-pct="{k}" aria-pressed="{"true" if i == 0 else "false"}">{esc(n)}</button>'
                    for i, (k, n, _) in enumerate(TOOLS))
-    page = lambda k, n, path: f'<p class="pc-open"><a href="{root}{path}">Open the {esc(n.lower())} on its own page &rarr;</a></p>' if path else ''
+    page = lambda k, n, path: f'<p class="pcx-open"><a href="{root}{path}">Open the {esc(n.lower())} on its own page &rarr;</a></p>' if path else ''
     panes = (f'<div data-pcp="calc">{PC_HTML}{page(*TOOLS[0])}</div>'
              f'<div data-pcp="rr" hidden>{RR_HTML}{page(*TOOLS[1])}</div>'
-             f'<div data-pcp="pay" hidden><section class="pc st-card" id="payout-table"><p class="pc-lead">What a parlay pays at an app, '
+             f'<div data-pcp="pay" hidden><section class="pcx st-card" id="payout-table"><p class="pcx-lead">What a parlay pays at an app, '
              f'on a common Vegas parlay card and at true odds, 2 to 10 legs.</p>{table_html()}</section></div>')
     return (f'<section class="ix-group pl-tools" id="parlay-tools"><h2 class="ix-sport">Parlay tools</h2>'
             f'<div class="seg-toggle pl-ttabs" role="group" aria-label="Parlay tools" data-pc-tabs>{tabs}</div>{panes}</section>')
@@ -201,8 +201,8 @@ def calc_page_body(rel, depth):
              + ''.join(f'<a class="bb-pill" href="__ROOT__/{p}">{esc(n)}</a>' for p, n in other)
              + f'<a class="bb-pill" href="__ROOT__/{DIR}">Today&rsquo;s parlay picks</a></nav>')
     tool = PC_HTML if k == 'calc' else RR_HTML
-    pay = (f'<section class="ix-group" id="payout-table"><h2 class="ix-sport">Parlay payouts</h2><section class="pc st-card">'
-           f'<p class="pc-lead">What a parlay pays at an app, on a common Vegas parlay card and at true odds, 2 to 10 legs.</p>{table_html()}</section></section>')
+    pay = (f'<section class="ix-group" id="payout-table"><h2 class="ix-sport">Parlay payouts</h2><section class="pcx st-card">'
+           f'<p class="pcx-lead">What a parlay pays at an app, on a common Vegas parlay card and at true odds, 2 to 10 legs.</p>{table_html()}</section></section>')
     html_ = (f'<div class="ix pl-page pl-calcpage" id="pl">{head(h1, sub)}{pills}<section class="ix-group">{tool}</section>'
              f'{pay if k == "calc" else ""}<p class="dp-21">21+ only. Gambling problem? Call 1-800-GAMBLER.</p></div>{CALC_JS}')
     return html_.replace('__ROOT__/', depth)

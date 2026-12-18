@@ -1480,14 +1480,14 @@
   .pl-page, .pl-page > * { min-width: 0; }
   .pl-spills { margin: 4px 0 18px; }
   .pl-ttabs { margin-bottom: 12px; }
-  .pc-open { margin: 10px 0 0; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-team); }
-  .pc-open a { color: var(--accent-purple-text); }
-  .pc-lab { margin: 4px 0 0; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--text-muted); }
-  .pc-in { display: inline-flex; align-items: stretch; }
-  .pc-sg { width: 34px; border: 1px solid var(--card-border); border-right: 0; border-radius: 8px 0 0 8px; background: var(--panel); color: var(--text); font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); cursor: pointer; }
-  .pc-f .pc-in input { border-radius: 0 8px 8px 0; }
-  .pc-rr dd span { margin-left: 4px; }
-  .pl-calcpage .pc { max-width: 760px; }
+  .pcx-open { margin: 10px 0 0; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-team); }
+  .pcx-open a { color: var(--accent-purple-text); }
+  .pcx-lab { margin: 4px 0 0; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--text-muted); }
+  .pcx-in { display: inline-flex; align-items: stretch; }
+  .pcx-sg { width: 34px; border: 1px solid var(--card-border); border-right: 0; border-radius: 8px 0 0 8px; background: var(--panel); color: var(--text); font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); cursor: pointer; }
+  .pcx-f .pcx-in input { border-radius: 0 8px 8px 0; }
+  .pcx-rr dd span { margin-left: 4px; }
+  .pl-calcpage .pcx { max-width: 760px; }
   .pl-kind, .pl-cnt { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); text-transform: none; color: var(--text-muted); }
   .pl-lp { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
   .pl-lg { display: inline-flex; gap: 2px; align-items: center; }
@@ -1508,42 +1508,34 @@
   .pl-about p, .pl-about li { font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); color: var(--text); max-width: 760px; }
   .pl-about h3 { margin: 18px 0 6px; font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); color: var(--text); }
   /* Parlay calculators and the payout table (/parlays/) */
-  .pc { margin: 0 0 22px; display: flex; flex-direction: column; gap: 12px; }
-  .pc-lead, .pc-note { margin: 0; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
-  .pc-row, .pc-btns, .pc-sizes { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; }
-  .pc-legs { display: flex; flex-direction: column; gap: 8px; }
-  .pc-leg { display: flex; align-items: flex-end; gap: 8px; flex-wrap: wrap; }
-  .pc-n { width: 22px; padding-bottom: 8px; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); color: var(--text-muted); }
-  .pc-f { display: flex; flex-direction: column; gap: 4px; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--text-muted); }
-  .pc-f input { width: 84px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--cell); color: var(--text); font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-num); }
-  .pc-x { margin-bottom: 4px; width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--card-border); background: none; color: var(--text-muted); font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); cursor: pointer; }
-  .pc-big { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
-  .pc-big b { font-family: var(--ff-display); font-size: var(--fs-big); font-weight: var(--fw-title); color: var(--good); }
-  .pc-big span { font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); color: var(--text-muted); }
-  .pc-dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0; }
-  .pc-dl dt { font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); color: var(--text-muted); }
-  .pc-dl dd { margin: 0; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-num); color: var(--text); }
-  .pc-wrap { overflow-x: auto; }
-  .pc-table { width: 100%; border-collapse: collapse; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-num); color: var(--text); }
-  .pc-table th { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--card-border); font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--text-muted); }
-  .pc-table td { padding: 8px 10px; border-bottom: 1px solid var(--border-soft); }
+  .pcx { margin: 0 0 22px; display: flex; flex-direction: column; gap: 12px; }
+  .pcx-lead, .pcx-note { margin: 0; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
+  .pcx-row, .pcx-btns, .pcx-sizes { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; }
+  .pcx-legs { display: flex; flex-direction: column; gap: 8px; }
+  .pcx-leg { display: flex; align-items: flex-end; gap: 8px; flex-wrap: wrap; }
+  .pcx-n { width: 22px; padding-bottom: 8px; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); color: var(--text-muted); }
+  .pcx-f { display: flex; flex-direction: column; gap: 4px; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--text-muted); }
+  .pcx-f input { width: 84px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--cell); color: var(--text); font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-num); }
+  .pcx-x { margin-bottom: 4px; width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--card-border); background: none; color: var(--text-muted); font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); cursor: pointer; }
+  .pcx-big { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .pcx-big b { font-family: var(--ff-display); font-size: var(--fs-big); font-weight: var(--fw-title); color: var(--good); }
+  .pcx-big span { font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); color: var(--text-muted); }
+  .pcx-dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0; }
+  .pcx-dl dt { font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); color: var(--text-muted); }
+  .pcx-dl dd { margin: 0; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-num); color: var(--text); }
+  .pcx-wrap { overflow-x: auto; }
+  .pcx-table { min-width: 0; width: 100%; border-collapse: collapse; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-num); color: var(--text); }
+  .pcx-table th { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--card-border); font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--text-muted); }
+  .pcx-table td { padding: 8px 10px; border-bottom: 1px solid var(--border-soft); }
   @media (max-width: 640px) {
-    .pc-table thead { display: none; }
-    .pc-table, .pc-table tbody, .pc-table tr { display: block; width: 100%; }
-    .pc-table tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 10px; padding: 10px 0; border-bottom: 1px solid var(--border-soft); }
-    .pc-table td { display: block; padding: 0; border: 0; }
-    .pc-table td:first-child { grid-column: 1 / -1; font-weight: var(--fw-team); }
-    .pc-table td[data-l]::before { content: attr(data-l); display: block; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--text-muted); }
+    .pcx-table thead { display: none; }
+    .pcx-table, .pcx-table tbody, .pcx-table tr { display: block; width: 100%; }
+    .pcx-table tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 10px; padding: 10px 0; border-bottom: 1px solid var(--border-soft); }
+    .pcx-table td { display: block; padding: 0; border: 0; }
+    .pcx-table td:first-child { grid-column: 1 / -1; font-weight: var(--fw-team); }
+    .pcx-table td[data-l]::before { content: attr(data-l); display: block; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--text-muted); }
   }
-  .pc-sub { display: block; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); text-transform: none; letter-spacing: 0; color: var(--text-muted); }
-  @media (max-width: 640px) {
-    .pc-f input { width: 96px; }
-    .pc-table thead { display: none; }
-    .pc-table tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px 8px; padding: 8px 0; border-bottom: 1px solid var(--border-soft); }
-    .pc-table td { padding: 0; border: 0; }
-    .pc-table td:first-child { grid-column: 1 / -1; font-weight: var(--fw-team); }
-    .pc-table td[data-l]::before { content: attr(data-l); display: block; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--text-muted); }
-  }
+  .pcx-sub { display: block; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); text-transform: none; letter-spacing: 0; color: var(--text-muted); }
   /* Live scores on Odds and Matchups (Chris, Dec 17, option A): no LIVE word; period + clock where the start time was */
   .lv { display: inline-flex; align-items: center; gap: 6px; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-team); color: var(--premium-on); background: var(--gold); padding: 2px 8px; border-radius: 999px; text-transform: none; letter-spacing: 0; white-space: nowrap; }  /* live status: a gold pill (Chris, Dec 17) */
   .lv.lv-fin { color: var(--text-muted); background: transparent; padding: 0; }
