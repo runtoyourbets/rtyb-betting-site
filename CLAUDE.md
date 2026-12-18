@@ -202,7 +202,9 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   the rest hidden. Mark the row holder (tbody / ul / ol) data-pm-top="5" data-pm-what="..."; a MutationObserver
   re-gates after every sort or redraw. On: the Teams index (and so each conference page's Standings), Conference
   Leaders on the conferences index, Day of Week Teams, Combos Teams. Team pages stay fully open. Day of Week Teams: the
-  same column or pill again ranks worst first (DW.dir; Chris, Dec 18), like the Teams index and Combos. A display lock:
+  same column or pill again ranks worst first (DW.dir; Chris, Dec 18), like the Teams index and Combos. Phones (Dec 18): the
+  Teams index's list head is a button that flips best / worst first (tlMobDir), and Combos Teams has a High to low / Low
+  to high button beside its Sort by (cbDir). Conference Leaders already flip on a second tap. A display lock:
   the numbers are in the free data.json. Day of Week All Games: the first segment open, the same bar (sport.js
   pmBar) above the blurred segments (Chris: "blurred but doesn't say why"). Next maybe: the league Splits board.
 - Google Analytics (content/analytics.html, Chris Dec 14: "double-triple counting me and Matt"): a browser that opened

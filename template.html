@@ -1722,8 +1722,8 @@ __THEME_HEAD__
     .cb-bar { width: 64px; }
     /* Teams on phones (Chris, Dec 5: never scroll sideways): each team a block, its numbers
        three to a row under the name, each with its own label */
-    .cb-tools .cb-sortsel { display: block; flex: 1 1 100%; }
-    .cb-sortsel select { width: 100%; }
+    .cb-tools .cb-sortsel { display: flex; flex: 1 1 100%; }
+    .cb-sortsel select { flex: 1 1 auto; min-width: 0; width: auto; }
     .cb-tscroll { overflow: visible; }
     .cb-ttable { min-width: 0; }
     .cb-ttable thead { display: none; }
@@ -4140,6 +4140,9 @@ __THEME_HEAD__
   .tl-game { display: block; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); white-space: nowrap; }
   .tl-more { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
   .tl-count { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
+  .tl-mob-dir { padding: 6px 0 6px 10px; border: 0; background: none; font: inherit; color: inherit; text-transform: inherit; letter-spacing: inherit; cursor: pointer; }
+  .cb-sortsel { display: flex; gap: 8px; align-items: center; }
+  .cb-dir { flex: none; min-height: 44px; padding: 0 12px; border: 1px solid var(--card-border); border-radius: 10px; background: var(--panel); font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-team); color: var(--text); white-space: nowrap; cursor: pointer; }
   .tl-mob-sort { margin: 0 0 6px; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: var(--ls-label); color: var(--text-muted); text-align: right; }
   .tlm-list { list-style: none; margin: 0; padding: 0 var(--card-pad-x); background: var(--panel); border: 1px solid var(--card-border); border-radius: var(--card-radius); }
   .tlm-list li + li { border-top: 1px solid var(--border-soft); }

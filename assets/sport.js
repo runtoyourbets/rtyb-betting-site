@@ -1432,7 +1432,8 @@
         '<div class="st-card tl-card tl-desk"><table id="leagueTable" class="tl-table"><thead><tr>' +
         th('name', 'Team') + th('pct', esc(tlHead(p)).replace(/ (\([^)]*\))$/, '<span class="tl-th2">$1</span>')) + th('l10', 'Last 10') + th('streak', 'Streak') + th('units', 'Units') +
         '</tr></thead><tbody data-pm-top="5" data-pm-what="Every team, every segment, sorted your way.">' + (shown.length ? shown.map(rowHtml).join('') : '<tr><td colspan="5"><div class="empty-state">' + empty + '</div></td></tr>') + '</tbody></table></div>' +
-        '<div class="tl-mob"><div class="tl-mob-sort">' + esc(tlHead(p)) + '</div>' +
+        '<div class="tl-mob"><div class="tl-mob-sort"><button type="button" class="tl-mob-dir" id="tlMobDir" title="' + (tl.sortDir < 0 ? 'Worst first' : 'Best first') + '">' + esc(tlHead(p)) +
+        ' <span class="arrow">' + (tl.sortDir < 0 ? '▼' : '▲') + '</span></button></div>' +   // phones: tap to flip best / worst first (Chris, Dec 18)
         (shown.length ? '<ul class="tlm-list" data-pm-top="5" data-pm-what="Every team, every segment, sorted your way.">' + shown.map(mobHtml).join('') + '</ul>' : '<div class="empty-state">' + empty + '</div>') + '</div>' + more +
         (CFP ? '' : '<p class="tl-note">' + esc(anySeg(k).label) + ' &middot; ' + esc((SP.which === 'this' ? D.seasonLabel : (tpArchives().filter(function(a) { return a.key === SP.which; })[0] || {}).label) || D.seasonLabel || '') + ' season &middot; ' + (CFP ? esc({ conf: 'Conference games', all: 'All games', non: 'Non-conference games' }[CF_SCOPE] || '') + ' &middot; ' : '') + esc(tlNote(m)) +
         ' &middot; Units: 1 unit a game at the closing price, only where prices were saved.</p>') + '</div>' +
@@ -1448,6 +1449,8 @@
       if (tb) tb.onclick = function() { tl.today = !tl.today; tl.shown = TL_PAGE; draw(); };
       var mb = document.getElementById('tlMore');
       if (mb) mb.onclick = function() { tl.shown += TL_PAGE; draw(); };
+      var md = document.getElementById('tlMobDir');
+      if (md) md.onclick = function() { tl.sortDir *= -1; tl.shown = TL_PAGE; draw(); };
       app.querySelectorAll('th[data-sort]').forEach(function(h) {
         h.onclick = function() {
           var key2 = h.getAttribute('data-sort');
@@ -3771,7 +3774,8 @@
         esc(label) + '<span class="arrow">' + (dir < 0 ? '▼' : dir > 0 ? '▲' : '') + '</span></button></th>';
     }
     var sel = '<label class="cb-sortsel"><select id="cbSortSel" aria-label="Sort by"><option value="team"' + (!s.id ? ' selected' : '') + '>Sort: Team A-Z</option>' +
-      cols.map(function(c) { return '<option value="' + c.id + '"' + (s.id === c.id ? ' selected' : '') + '>Sort: ' + esc(c.h) + '</option>'; }).join('') + '</select></label>';
+      cols.map(function(c) { return '<option value="' + c.id + '"' + (s.id === c.id ? ' selected' : '') + '>Sort: ' + esc(c.h) + '</option>'; }).join('') + '</select>' +
+      (s.id ? '<button type="button" class="cb-dir" id="cbDir" aria-label="' + (s.dir < 0 ? 'Lowest first' : 'Highest first') + '">' + (s.dir < 0 ? 'High to low ▼' : 'Low to high ▲') + '</button>' : '') + '</label>';   // phones: flip it (Chris, Dec 18)
     var search = '<div class="dw-search cb-tools">' + (tlCollege() ? '<input type="search" id="cbSearch" placeholder="Find a team" aria-label="Find a team" value="' + esc(CB.q) + '" autocomplete="off">' + confSel(' dw-conf') : '') + sel + '</div>';
     var more = paged && list.length ? '<div class="tl-more cb-more"' + (q ? ' hidden' : '') + '>' + (list.length > CB.shown ? '<button class="seg-btn" type="button" data-cb-more>More</button>' : '') +
       '<span class="tl-count">' + Math.min(CB.shown, list.length) + ' of ' + list.length + '</span></div>' : '';
@@ -3930,6 +3934,8 @@
       app.querySelectorAll('[data-cb-sort]').forEach(function(b) { b.onclick = function() { sortBy(b.getAttribute('data-cb-sort')); }; });
       var ss2 = document.getElementById('cbSortSel');
       if (ss2) ss2.onchange = function() { CB.sort = ss2.value === 'team' ? null : { id: ss2.value, dir: -1 }; CB.shown = CB_PAGE; redraw(); };
+      var cd = document.getElementById('cbDir');
+      if (cd) cd.onclick = function(e) { e.preventDefault(); if (CB.sort) CB.sort.dir = -CB.sort.dir; CB.shown = CB_PAGE; redraw(); };
       wireConf(app, function() { CB.shown = CB_PAGE; redraw(); });
       app.querySelectorAll('[data-ss]').forEach(function(b) {
         if (b.hasAttribute('data-ss-wk')) { b.onchange = function() { st.tf = b.value ? { mode: 'wk', wk: b.value } : { mode: 'all', wk: '' }; redraw(); }; return; }
