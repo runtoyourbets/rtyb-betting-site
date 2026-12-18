@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-18T17:13Z",
+ "fetched": "2026-12-18T17:43Z",
  "days": {
   "2026-12-18": [
    {
@@ -8,9 +8,9 @@
     "start": "2026-12-18T18:00:00.000Z",
     "ag": {
      "name": "Drew Commesso",
-     "status": "likely",
-     "news": "Commesso is expected to start Friday vs. the Senators.",
-     "src": "Ben Pope"
+     "status": "confirmed",
+     "news": "Commesso will start in Ottawa on Friday.",
+     "src": "Tracey Myers"
     },
     "hg": {
      "name": "Linus Ullmark",
@@ -116,9 +116,9 @@
     },
     "hg": {
      "name": "Scott Wedgewood",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Wedgewood will start vs. Carolina on Friday.",
+     "src": "Jesse Montano"
     }
    },
    {
@@ -145,10 +145,10 @@
     "home": "NJ",
     "start": "2026-12-19T17:00:00.000Z",
     "ag": {
-     "name": "Jeremy Swayman",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "name": "Michael DiPietro",
+     "status": "confirmed",
+     "news": "DiPietro will start in New Jersey on Saturday.",
+     "src": "Jack Studley"
     },
     "hg": {
      "name": "Connor Hellebuyck",
