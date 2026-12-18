@@ -180,7 +180,7 @@
    },
    {
     "label": "NBA · Golden State Warriors at Toronto Raptors · 7:00 PM ET",
-    "trends": 14,
+    "trends": 12,
     "value": "nba:401910139"
    },
    {
@@ -290,12 +290,12 @@
    },
    {
     "label": "NBA · Los Angeles Lakers at Minnesota Timberwolves · 8:00 PM ET",
-    "trends": 11,
+    "trends": 13,
     "value": "nba:401910142"
    },
    {
     "label": "NBA · Phoenix Suns at Milwaukee Bucks · 8:00 PM ET",
-    "trends": 20,
+    "trends": 21,
     "value": "nba:401910141"
    },
    {
@@ -417,7 +417,7 @@
   "games": [
    {
     "label": "Golden State Warriors at Toronto Raptors · 7:00 PM ET",
-    "trends": 14,
+    "trends": 12,
     "value": "nba:401910139"
    },
    {
@@ -462,12 +462,12 @@
    },
    {
     "label": "Los Angeles Lakers at Minnesota Timberwolves · 8:00 PM ET",
-    "trends": 11,
+    "trends": 13,
     "value": "nba:401910142"
    },
    {
     "label": "Phoenix Suns at Milwaukee Bucks · 8:00 PM ET",
-    "trends": 20,
+    "trends": 21,
     "value": "nba:401910141"
    },
    {
