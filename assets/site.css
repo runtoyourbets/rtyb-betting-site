@@ -4539,6 +4539,11 @@
   .fu-pill .fu-trophy { color: var(--gold); }
   .fu-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
   @media (min-width: 1100px) { .fu-grid { grid-template-columns: minmax(0, 1fr) 280px; } }
+  .fu-tools { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; }
+  .fu-tools .fu-find { flex: 1 1 auto; margin: 0; }
+  .fu-gear { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px; border: 1px solid var(--card-border); border-radius: 999px; background: var(--panel); font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-team); color: var(--text); cursor: pointer; }
+  .fu-gear svg { width: 18px; height: 18px; }
+  .fu-gear:hover { border-color: var(--text-muted); }
   .fu-find { display: flex; align-items: center; gap: 8px; max-width: 320px; margin: 0 0 12px; padding: 0 12px; height: 40px; border: 1px solid var(--card-border); border-radius: 999px; background: var(--panel); color: var(--text-muted); }
   .fu-find svg { width: 18px; height: 18px; display: block; }
   .fu-q { flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: var(--text); font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); }
@@ -4853,6 +4858,13 @@
     .fu-logo { width: 26px; height: 26px; }
     .fu-bk[data-k="4"], .fu-bk[data-k="5"] { display: none; }
     .fu-find { max-width: none; }
+    .fu-gear span { display: none; }
+    .fu-gear { padding: 0 11px; }
+    /* a member's books: every one of them, the table scrolls left and right (Chris, Dec 18), the team column stays put */
+    .fu-card.fu-mine { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .fu-card.fu-mine .fu-head, .fu-card.fu-mine .fu-row { width: max-content; min-width: 100%; }
+    .fu-card.fu-mine .fu-bk { display: flex !important; }
+    .fu-card.fu-mine .fu-th-t, .fu-card.fu-mine .fu-team { flex: none; width: 112px; position: sticky; left: 0; z-index: 1; background: var(--panel); }
   }
   /* The Futures pill on the Odds pages (Chris, Dec 15; futures_pages.odds_pill) */
   .fu-ft-row { margin: 2px 0 12px; }

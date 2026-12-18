@@ -282,6 +282,11 @@ def table(key, rows, doc, root, limit=None, search=False):
                 'var c=this.closest(\'.fu-wrap\'),q=this.value.trim().toLowerCase(),l=c.querySelector(\'.fu-list\'),cap=+l.dataset.cap||0,n=0,b=c.querySelector(\'.fu-more\');'
                 'l.querySelectorAll(\'.fu-row\').forEach(function(r,i){var ok=q?r.dataset.q.indexOf(q)>-1:(!cap||l.dataset.all||i<cap);r.hidden=!ok;if(ok)n++});'
                 'if(b)b.hidden=!!q;c.querySelector(\'.fu-none\').hidden=n>0"></label>')
+        # your books (Chris, Dec 18): a gear by the search, the setup's books step (members) or Join free (guests)
+        find = (f'<div class="fu-tools">{find}<button type="button" class="fu-gear" data-fu-books data-join="{root}register/" '
+                'aria-label="Your sportsbooks" title="Your sportsbooks"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" '
+                'd="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.6 7.6 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.6 7.6 0 0 0-1.7 1l-2.5-1-2 3.5L6.5 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.6 7.6 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.6 7.6 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>'
+                '<span>Your books</span></button></div>')
     capattr = f' data-cap="{cap}"' if cap else ''
     none = '<p class="fu-none tv-foot" hidden>No team matches that search.</p>' if search else ''
     few = ' fu-few' if len(cols) <= 2 else ''   # 1 or 2 books: room for the nickname on phones (Chris, Dec 15)
@@ -610,7 +615,7 @@ def pages(now_utc=None):
                 f'<div class="bb-hub tv-page fu-page"><header class="fu-top"><h1 class="pv-h1 bb-hub-h1">{esc(h1.format(Y=Y))}</h1>'
                 + (intro(slug) or f'<p class="ix-sub bb-hub-sub">Every team&rsquo;s odds to {esc(WORDS[k][3])}, every book side by side.</p>')
                 + f'{pills(root, k, keys)}</header>'
-                f'<div class="fu-grid"><div class="fu-main">{books_box(root)}{table(k, rows, doc, root, search=True)}'
+                f'<div class="fu-grid"><div class="fu-main">{table(k, rows, doc, root, search=True)}'
                 f'<div class="tv-foot fu-foot"><p class="fu-upd">{"" if doc.get("manual") else "Updated "}{esc(updated_txt(doc))}.</p>'
                 f'<p>{"Odds and team availability are subject to change." if k in ("ncaab", "ncaabase") else "Odds are subject to change."}</p>'
                 f'<p>Chance is the implied probability of the best price.</p></div>'
@@ -627,7 +632,7 @@ def pages(now_utc=None):
                           f'<a class="fr-more fu-sec-more" href="{root}{sports.BY_KEY[k]["slug"]}/futures/">All {esc(PILL.get(k, WORDS[k][0]))} odds &rarr;</a></section>')
             return (f'<div class="bb-hub tv-page fu-page" data-fu-hub><header class="fu-top"><h1 class="pv-h1 bb-hub-h1">Futures Odds</h1>'
                     f'<p class="ix-sub bb-hub-sub">Odds to win it all in every sport we cover: the Super Bowl, the NBA title, the Stanley Cup, March Madness and the College Football Playoff. Every book side by side, updated every 6 hours.</p>'
-                    f'{intro("futures")}{pills(root, None, keys)}</header>{cards}<div class="tv-foot fu-foot"><p>Odds are subject to change.</p><p>Chance is the implied probability of the best price.</p></div></div>')
+                    f'{intro("futures")}{pills(root, None, keys)}</header>{books_box(root)}{cards}<div class="tv-foot fu-foot"><p>Odds are subject to change.</p><p>Chance is the implied probability of the best price.</p></div></div>')
         out.append((HUB, f'Futures Odds {today.year}-{str(today.year + 1)[2:]}: Super Bowl, NBA, Stanley Cup & March Madness ({md}) | Run To Your Bets',
                     'Futures odds for every sport we cover, updated daily: the Super Bowl, NBA title, Stanley Cup, March Madness and College Football Playoff. Best price per team.', hub))
     return out

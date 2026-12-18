@@ -2305,6 +2305,7 @@
       if (!card.__fuOrig) card.__fuOrig = ids.slice();
       var base = card.__fuOrig, order = base.slice();
       if (mine) order = mine.filter(function(b) { return base.indexOf(b) !== -1; }).concat(base.filter(function(b) { return mine.indexOf(b) === -1; }));
+      card.classList.toggle('fu-mine', !!mine);   // phones: every book, scrolling left and right (Chris, Dec 18)
       rows.forEach(function(row) {
         var cells = {};
         row.querySelectorAll('.fu-bk').forEach(function(c) { cells[c.getAttribute('data-bid')] = c; });
@@ -2320,6 +2321,12 @@
     });
   }
 
+  // the futures pages' gear (Chris, Dec 18): the books step for a member, Join free for a guest
+  document.addEventListener('click', function(e) {
+    var g = e.target.closest && e.target.closest('[data-fu-books]');
+    if (!g) return;
+    if (sess()) open(2); else location.href = g.getAttribute('data-join');
+  });
   window.RTYBPrefs = { get: get, save: save, open: open };
   function init() {
     data().then(function() {

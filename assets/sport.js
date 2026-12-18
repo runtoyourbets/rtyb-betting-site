@@ -3156,7 +3156,7 @@
   var DW_DAYS = [[1, 'mon', 'Mon', 'Monday'], [2, 'tue', 'Tue', 'Tuesday'], [3, 'wed', 'Wed', 'Wednesday'], [4, 'thu', 'Thu', 'Thursday'],
                  [5, 'fri', 'Fri', 'Friday'], [6, 'sat', 'Sat', 'Saturday'], [0, 'sun', 'Sun', 'Sunday']];
   var DW_PAGE = 50;
-  var DW = { day: null, mk: null, view: null, q: '', shown: DW_PAGE };
+  var DW = { day: null, mk: null, view: null, q: '', shown: DW_PAGE, dir: 1 };   // dir -1: worst first (Chris, Dec 18)
   function dwDay(d) { return new Date(d + 'T12:00:00Z').getUTCDay(); }
   function dwFootball() { return D.sport === 'nfl' || D.sport === 'ncaaf'; }
   // the picks: [key, pill, words for "on ___", weekday numbers]
@@ -3403,7 +3403,7 @@
           var p = ps.filter(function(x) { return x.k + '|' + x.m === DW.mk; })[0] || ps[0];
           DW.mk = p.k + '|' + p.m;
           mks = '<div class="seg-toggle st-row-pills" role="group" aria-label="Market" id="dwMkt">' + ps.map(function(x) {
-            return '<button class="seg-btn" data-dw-mk="' + x.k + '|' + x.m + '" aria-pressed="' + (x === p) + '">' + esc(x.label) + '</button>';
+            return '<button class="seg-btn" data-dw-mk="' + x.k + '|' + x.m + '" aria-pressed="' + (x === p) + '">' + esc(x.label) + (x === p ? ' <span class="arrow">' + (DW.dir < 0 ? '▲' : '▼') + '</span>' : '') + '</button>';
           }).join('') + '</div>';
         }
         rows = viewPills + dayPills + ssRows('days', st, { view: 1 }) + mks;
@@ -3433,8 +3433,9 @@
             var X = x.a, Y = y.a;
             if (!X.dec !== !Y.dec) return X.dec ? -1 : 1;
             if (byU && !X.priced !== !Y.priced) return X.priced ? -1 : 1;
-            return byU ? (Y.units - X.units || (Y.pct || 0) - (X.pct || 0) || Y.dec - X.dec)
-              : ((Y.pct || 0) - (X.pct || 0) || Y.dec - X.dec || Y.units - X.units);
+            var d = DW.dir;   // the same column again: worst first (Chris, Dec 18: "the best and the worst")
+            return byU ? (d * (Y.units - X.units) || d * ((Y.pct || 0) - (X.pct || 0)) || Y.dec - X.dec)
+              : (d * ((Y.pct || 0) - (X.pct || 0)) || Y.dec - X.dec || d * (Y.units - X.units));
           });
           var what = byU ? 'Units' : TM_INFO[p.m].pct, q = DW.q.trim().toLowerCase(), rank = 0, paged = tlCollege();
           // college: DW.shown teams (50, then 50 more per More); a search looks through all of them
@@ -3465,8 +3466,8 @@
           }).join('');
           var thead = '<tr><th class="dw-rk" scope="col">#</th><th scope="col">Team</th>' + ps.map(function(y) {
             var on = y === p;
-            return '<th class="num" scope="col" aria-sort="' + (on ? 'descending' : 'none') + '"><button type="button" class="dw-sort' + (on ? ' dw-on' : '') + '" data-dw-mk="' + y.k + '|' + y.m + '">' +
-              esc(y.label) + '<span class="arrow">' + (on ? '▼' : '') + '</span></button></th>';
+            return '<th class="num" scope="col" aria-sort="' + (on ? (DW.dir < 0 ? 'ascending' : 'descending') : 'none') + '"><button type="button" class="dw-sort' + (on ? ' dw-on' : '') + '" data-dw-mk="' + y.k + '|' + y.m + '" title="' + (on ? (DW.dir < 0 ? 'Best first' : 'Worst first') : 'Best first') + '">' +
+              esc(y.label) + '<span class="arrow">' + (on ? (DW.dir < 0 ? '▲' : '▼') : '') + '</span></button></th>';
           }).join('') + '</tr>';
           var desk = '<div class="st-card dw-desk"><div class="st-head"><h4>' + esc(pick[2].charAt(0).toUpperCase() + pick[2].slice(1) + ' · ' + segName(anySeg(k) || { key: k }) + ' · ' + (byU ? 'Units' : '%')) + tonightTag + '</h4></div>' +
             '<table class="tl-table dw-ttable"><thead>' + thead + '</thead><tbody data-pm-top="5" data-pm-what="Every team, every day, sorted your way.">' + (trs || '<tr><td colspan="' + (ps.length + 2) + '" class="dw-empty">No teams in this conference.</td></tr>') + '</tbody></table></div>';
@@ -3482,7 +3483,7 @@
       app.querySelectorAll('[data-dw-more]').forEach(function(b) { b.onclick = function() { DW.shown += DW_PAGE; draw(document.getElementById('dayOfWeek')); }; });
       wireConf(app, function() { DW.shown = DW_PAGE; draw(document.getElementById('dayOfWeek')); });
       app.querySelectorAll('[data-dw-view]').forEach(function(b) { b.onclick = function() { DW.view = b.getAttribute('data-dw-view'); dwUrl(); draw(document.getElementById('dayOfWeek')); }; });
-      app.querySelectorAll('[data-dw-mk]').forEach(function(b) { b.onclick = function() { DW.mk = b.getAttribute('data-dw-mk'); DW.shown = DW_PAGE; draw(document.getElementById('dayOfWeek')); }; });
+      app.querySelectorAll('[data-dw-mk]').forEach(function(b) { b.onclick = function() { var mk = b.getAttribute('data-dw-mk'); DW.dir = mk === DW.mk ? -DW.dir : 1; DW.mk = mk; DW.shown = DW_PAGE; draw(document.getElementById('dayOfWeek')); }; });
       app.querySelectorAll('[data-ss]').forEach(function(b) {
         b.onclick = function() {
           if (b.hasAttribute('data-ss-seg')) { st.k = b.getAttribute('data-ss-seg'); DW.shown = DW_PAGE; }
