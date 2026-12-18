@@ -2011,7 +2011,9 @@
   .mt-gcount { font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: var(--ls-label); color: var(--text-muted); }
   .mt-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); margin-bottom: 6px; }
   .mt-head .gm-team { display: inline-flex; align-items: center; gap: 6px; }
-  .mt-head .tr-time { flex-basis: 100%; margin: 0 0 2px; }   /* the time on its own line, top left (Chris, Dec 17) */
+  .mt-head .tr-time { margin: 0; }
+  .mt-top { display: flex; align-items: center; gap: 8px; flex-basis: 100%; margin: 0 0 2px; }   /* the time top left, the labels top right (Chris, Dec 17) */
+  .mt-game > .mt-head { margin-top: 0; }   /* the label heading's 14px top margin (h3.mt-head) never on a card (Chris, Dec 17) */
   .mt-vs { display: inline-flex; align-items: center; gap: 6px; min-width: 0; white-space: nowrap; }
   .mt-head-long .nm-full { display: none; }
   .mt-head-long .nm-abbr { display: inline; }
@@ -6186,7 +6188,7 @@
   /* matchup trends: the game on top, its labeled markets in even columns under it (they wrap) */
   .lv-list [data-lv-kind="matchups"] > .mt-game:not(.acc-card):not([data-pg-off]):not([hidden]) { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 4px 28px; align-items: start; }
   .lv-list [data-lv-kind="matchups"] .mt-game > .mt-head { grid-column: 1 / -1; margin: 0; font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); }
-  .lv-list [data-lv-kind="matchups"] .mt-head .tr-time { flex-basis: auto; margin: 0 6px 0 0; }   /* List rows stay one line */
+  .lv-list [data-lv-kind="matchups"] .mt-head .mt-top { flex-basis: auto; margin: 0 6px 0 0; }   /* List rows stay one line */
   .lv-list [data-lv-kind="matchups"] .mt-game > .mt-group { min-width: 0; margin: 0; }
   .lv-list [data-lv-kind="matchups"] .mt-line { padding: 3px 0; }
   @media (max-width: 640px) {

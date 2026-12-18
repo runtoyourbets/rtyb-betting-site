@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-17T23:53Z",
+ "fetched": "2026-12-18T00:10Z",
  "days": {
   "2026-12-17": [
    {
@@ -93,14 +93,14 @@
     "start": "2026-12-18T00:30:00.000Z",
     "ag": {
      "name": "Anthony Stolarz",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Stolarz led the Maple Leafs onto the ice for warmups.",
+     "src": "David Alter"
     },
     "hg": {
      "name": "Connor Hellebuyck",
-     "status": "likely",
-     "news": "Hellebuyck is in the starter's crease at New Jersey's morning skate.",
+     "status": "confirmed",
+     "news": "Helllebuyck led the Devils onto the ice for warmups.",
      "src": "Amanda Stein"
     }
    },
