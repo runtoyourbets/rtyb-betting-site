@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-18T15:44Z",
+ "fetched": "2026-12-18T16:04Z",
  "days": {
   "2026-12-18": [
    {
@@ -65,9 +65,9 @@
     },
     "hg": {
      "name": "Joonas Korpisalo",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "likely",
+     "news": "Korpisalo was the first goalie off the ice at New York's morning skate on Friday.",
+     "src": "Colin Stephenson"
     }
    },
    {
