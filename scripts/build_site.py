@@ -1460,25 +1460,30 @@ def write_picks_pages(bare, now_utc=None):
         if not sports.PICKS_LIVE and 'name="robots"' not in out:
             out = out.replace('</title>', '</title>\n' + NOINDEX, 1)
         write_light(out, sports.picks_path(sp).strip('/') + '/')
-        if sports.PICKS_LIVE and S and sp['key'] in S and sp['key'] in parlays.SPORTS:
-            # Parlays (Chris, Dec 17: the NBA first), inside the Picks family; the Premium cards go to the private bundle
+        if sp['key'] in parlays.SPORTS:
+            # Parlays (Chris, Dec 17), inside the Picks family, every sport (an off-season or empty one says so: every
+            # page links them); the Premium cards go to the private bundle
             import best_bets as _bb
-            sport = S[sp['key']]
-            today_bb = [a for a in _bb.load() if a.get('sport') == sp['key'] and _bb.is_live(a, now_utc)]
-            cards = parlays.today(sport, leans.get(sp['key']) or [], today_bb, now_utc)
-            PL_LEGS.append((sport, parlays.legs_today(sport, leans.get(sp['key']) or [], today_bb, now_utc)))
-            if cards:
-                PL_CARDS.append((sport, cards))
+            live = sports.PICKS_LIVE and S and sp['key'] in S
+            sport = S[sp['key']] if live else parlays.Empty(sp)
+            cards = {}
+            if live:
+                today_bb = [a for a in _bb.load() if a.get('sport') == sp['key'] and _bb.is_live(a, now_utc)]
+                cards = parlays.today(sport, leans.get(sp['key']) or [], today_bb, now_utc)
+                PL_LEGS.append((sport, parlays.legs_today(sport, leans.get(sp['key']) or [], today_bb, now_utc)))
+                if cards:
+                    PL_CARDS.append((sport, cards))
             pbody, items = parlays.body(sport, cards, '__ROOT__/', now_utc)
             premium.write_bundle(f"{sp['slug']}/teams", 'parlays', {k: v.replace('__ROOT__/', '../../') for k, v in items.items()})
             pmeta = {'title': html_lib.escape(parlays.title(sport, now_utc)), 'h1': html_lib.escape(f"{sports.seo_name(sp)} Parlay Picks Today"),
                      'section': 'picks', 'desc': html_lib.escape(parlays.desc(sport)), 'own_desc': True}
             pout = render_page(bare, 'sport', '', meta=pmeta, sport=sp, sport_body=best_bets.picks_tabs('__ROOT__/', sp['key'], on='parlays') + pbody)
+            if not live and 'name="robots"' not in pout:
+                pout = pout.replace('</title>', '</title>\n' + NOINDEX, 1)   # an off-season sport's empty page stays out of search
             write_light(pout, f"{sp['slug']}/parlays/")
     if sports.PICKS_LIVE:
         picks_pages.save_bodies(ROOT)   # the cards' picks, for assets/access.js
-    if sports.PICKS_LIVE and S:
-        write_parlay_hub(now_utc)
+    write_parlay_hub(now_utc)   # always: the footer links it
 
 
 PL_LEGS, PL_CARDS = [], []   # each sport's parlay legs and cards this build, for /parlays/

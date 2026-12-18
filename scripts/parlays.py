@@ -68,6 +68,18 @@ FREE = ('anchor',)     # the first Anchor under All is free; the rest are Premiu
 esc = html.escape
 
 
+class Empty:
+    """A sport with no picks loaded (off-season): enough for the page's text."""
+    def __init__(self, sp):
+        self.sp, self.key = sp, sp['key']
+
+    def code(self, slug):
+        return str(slug).upper()[:4]
+
+    def team(self, slug):
+        return {}
+
+
 def dec(p):
     return 1 + (p / 100 if p > 0 else 100 / -p)
 
