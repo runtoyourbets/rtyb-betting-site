@@ -79,6 +79,8 @@
     if (document.getElementById('mx-trends') || document.getElementById('mx-streaks')) return 'h2h';
     if (document.querySelector('.bb-art .bb-tsl')) return 'bestbets';   // Best Bets articles' Trends & Streaks (Dec 14)
     if (document.querySelector('.pk[data-pk-step]')) return 'picks';
+    if (document.querySelector('.pl-index')) return 'parlays-hub';   // Parlays (Chris, Dec 18): the Picks look and rules
+    if (document.querySelector('.pl-page')) return 'parlays';
     if (/\/teams\/[^\/]+\/$/.test(location.pathname)) return 'team';
     var app = document.getElementById('sportApp');
     if (app) return app.getAttribute('data-section');
@@ -283,7 +285,7 @@
     if (p[0] === 'Game' && p.length > 1) p.shift();
     return p.join(' ');
   }
-  function wordOf(kind) { return /picks/.test(kind) ? 'pick' : /streaks/.test(kind) ? 'streak' : /history/.test(kind) ? 'meeting' : 'trend'; }
+  function wordOf(kind) { return /parlays/.test(kind) ? 'parlay' : /picks/.test(kind) ? 'pick' : /streaks/.test(kind) ? 'streak' : /history/.test(kind) ? 'meeting' : 'trend'; }
   function fill(s, noun, team) {
     return String(s || '').replace(/\{noun\}/g, noun).replace(/\{team\}/g, team || '').replace(/\s{2,}/g, ' ').trim();
   }
@@ -298,6 +300,12 @@
   function chipHtml(c) { return c ? '<span class="acc-chip">' + esc(c) + '</span>' : ''; }
   // header (left: market, team or matchup; right: day and time), then the teaser
   function headHtml(el, kind) {
+    var ph = el.__plh || (el.__plh = (el.querySelector('.pl-h') || {}).innerHTML || '');
+    if (el.hasAttribute('data-pl') && ph) {   // a parlay: its kind (icon and name) and how many legs, never a leg
+      var nl = el.__pln || (el.__pln = el.querySelectorAll('.pl-leg').length || ((el.querySelector('.pl-pay span') || {}).textContent || '').replace(/\D/g, ''));
+      return '<div class="acc-hd"><span class="acc-hd-match acc-plh">' + ph.replace(/<span class="pl-tag[^]*$/, '') + '</span><span class="acc-hd-end">' +
+        (nl ? esc(nl + ' legs') : '') + '</span></div>' + BLUR;
+    }
     var i = cardInfo(el), lay = layoutOf(el, kind), chip = chipOf(i.market), left = '', top = false;
     if (lay === 'team' && i.team) left = '<span class="acc-tm">' + findLogo(i.team) + '<span>' + esc(i.team) + '</span></span>';
     else if (lay !== 'mk') left = i.logos;
@@ -484,7 +492,8 @@
           var pi = (page[kind] = (page[kind] || 0) + 1) - 1;
           // the item's tier: open to everyone, Free, or Premium (a pool caps a free account across lists)
           var pv = el.hasAttribute('data-pv') || el.hasAttribute('data-pk-prem');   // a stand-in never spends the free budget
-          var tier = pv ? 'premium' : budget ? budgetTier(kind, el, i) : within(limit(kind, 'guest'), i, pi) ? 'guest' : within(limit(kind, 'free'), i, pi) ? 'free' : 'premium';
+          var at = el.getAttribute('data-acc-tier');   // the build chose this card's tier (Parlays: the day's random open cards)
+          var tier = pv ? 'premium' : at ? at : budget ? budgetTier(kind, el, i) : within(limit(kind, 'guest'), i, pi) ? 'guest' : within(limit(kind, 'free'), i, pi) ? 'free' : 'premium';
           var pn = poolOf(kind), cap = pn ? CFG.pools[pn].free : null;
           if (tier !== 'premium' && cap !== null && cap !== undefined && !el.hidden && !el.hasAttribute('data-pg-off') && (el.classList.contains('acc-rest') || el.getClientRects().length)) {
             if ((pooled[pn] || 0) >= cap) tier = 'premium';

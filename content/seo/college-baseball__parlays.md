@@ -19,11 +19,11 @@ PARLAYS_GUIDE
 
 ### A word on parlays
 
-Straight bets are the better long-run play: every leg you add gives the book more edge. Parlays are here because people bet them, so we do the work for you. The [parlay calculator](/parlay-calculator/) shows what any ticket pays and how much the book keeps.
+Straight bets are the better long-run play: every leg you add gives the book more edge. Parlays are here because people bet them, so we do the work for you. The [parlay calculator](/parlays/parlay-calculator/) shows what any ticket pays and how much the book keeps.
 
 ## More College Baseball betting
 
-[College Baseball Picks](/college-baseball/picks/) · [College Baseball Best Bets](/college-baseball/best-bets/) · [Parlay Picks](/parlays/) · [Parlay Calculator](/parlay-calculator/) · [Round Robin Calculator](/round-robin-calculator/) · [College Baseball Odds](/college-baseball/odds/) · [College Baseball Trends](/college-baseball/trends/) · [College Baseball Betting Guide](/college-baseball/betting-guide/)
+[College Baseball Picks](/college-baseball/picks/) · [College Baseball Best Bets](/college-baseball/best-bets/) · [Parlay Picks](/parlays/) · [Parlay Calculator](/parlays/parlay-calculator/) · [Round Robin Calculator](/parlays/round-robin-calculator/) · [College Baseball Odds](/college-baseball/odds/) · [College Baseball Trends](/college-baseball/trends/) · [College Baseball Betting Guide](/college-baseball/betting-guide/)
 
 ## Parlays in other sports
 
@@ -41,7 +41,7 @@ Yes. Most sportsbooks let you parlay Full Game spreads, totals and moneylines fr
 At -110 on both legs a two-team parlay pays +264: a $100 bet wins $264. A common Vegas parlay card pays 13 to 5 ($260). The true odds, with the book's margin taken out, are 3 to 1.
 
 ### What is a College Baseball round robin?
-Every smaller parlay inside a bigger one. Our Wheel takes five legs and bets every 2, 3, 4 and 5-team parlay: 26 tickets, so a missed leg still leaves winners. The [round robin calculator](/round-robin-calculator/) prices your own.
+Every smaller parlay inside a bigger one. Our Wheel takes five legs and bets every 2, 3, 4 and 5-team parlay: 26 tickets, so a missed leg still leaves winners. The [round robin calculator](/parlays/round-robin-calculator/) prices your own.
 
 ### Is a parlay the same as a combo?
 Yes. Prediction markets call a parlay a combo: several outcomes on one ticket. College Baseball parlays here use the full game, the markets every book posts.

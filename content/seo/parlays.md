@@ -13,7 +13,7 @@ PARLAYS_GUIDE
 
 ### True odds: what a parlay should pay
 
-Every price has the book's margin built in. At -110 on both sides the two add up to a 104.8% chance instead of 100%, and that extra 4.8% is the vig. A parlay multiplies the prices, and it multiplies the margin with them: two -110 legs pay +264 against true odds of +300, and by four legs the app keeps about 17% of every dollar bet over time. The [parlay calculator](/parlay-calculator/) works out the true odds of any ticket when you add the other side of each leg.
+Every price has the book's margin built in. At -110 on both sides the two add up to a 104.8% chance instead of 100%, and that extra 4.8% is the vig. A parlay multiplies the prices, and it multiplies the margin with them: two -110 legs pay +264 against true odds of +300, and by four legs the app keeps about 17% of every dollar bet over time. The [parlay calculator](/parlays/parlay-calculator/) works out the true odds of any ticket when you add the other side of each leg.
 
 ### Apps vs. offshore books vs. a Vegas counter
 
@@ -25,7 +25,7 @@ Straight bets are the better long-run play: every leg you add gives the book mor
 
 ## Parlays by sport
 
-[NBA Parlays](/nba/parlays/) · [NHL Parlays](/nhl/parlays/) · [NFL Parlays](/nfl/parlays/) · [College Basketball Parlays](/college-basketball/parlays/) · [College Football Parlays](/college-football/parlays/) · [MLB Parlays](/mlb/parlays/) · [College Baseball Parlays](/college-baseball/parlays/) · [WNBA Parlays](/wnba/parlays/) · [Parlay Calculator](/parlay-calculator/) · [Round Robin Calculator](/round-robin-calculator/)
+[NBA Parlays](/nba/parlays/) · [NHL Parlays](/nhl/parlays/) · [NFL Parlays](/nfl/parlays/) · [College Basketball Parlays](/college-basketball/parlays/) · [College Football Parlays](/college-football/parlays/) · [MLB Parlays](/mlb/parlays/) · [College Baseball Parlays](/college-baseball/parlays/) · [WNBA Parlays](/wnba/parlays/) · [Parlay Calculator](/parlays/parlay-calculator/) · [Round Robin Calculator](/parlays/round-robin-calculator/)
 
 ## FAQ
 

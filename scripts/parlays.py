@@ -89,7 +89,6 @@ def an(lab):
     return 'an' if lab[:1] in 'AEFHILMNORSX' and lab.split()[0].isupper() else 'a'
 
 REG = {}               # sport key -> sport object, for multi-sport legs read back from the store
-FREE = ('anchor',)     # the first Anchor under All is free; the rest are Premium
 esc = html.escape
 
 
@@ -240,8 +239,9 @@ def scripts_of(legs, uses):
     return [[x[2], x[3]] for x in pairs]
 
 
-def build(legs):
-    """{type: [card, ...]} from the ranked legs: one of each; on a big slate (8+ games) up to 3 Anchors and 2 Trifectas."""
+def build(legs, per=None):
+    """{type: [card, ...]} from the ranked legs. Default: one of each; on a big slate (8+ games) up to 3 Anchors and 2
+    Trifectas. per {type: n}: up to n of each, round by round (the multi-sport parlays: 3 of each, Chris Dec 18)."""
     uses, cards = {}, {}
     big = len({l['game'] for l in legs}) >= BIG_SLATE
 
@@ -260,22 +260,49 @@ def build(legs):
         ls = [l for l in legs if l['id'] not in mine('anchor')]
         return take('anchor', distinct(ls, 2, uses) if len({l['game'] for l in ls}) >= 2 else [])
 
+    def script():
+        used = mine('script')
+        sc = [p for p in scripts_of(legs, uses) if not any(l['id'] in used for l in p)]
+        return take('script', sc[0], tested=False) if sc else False
+
+    def wheel():
+        five = distinct([l for l in legs if l['id'] not in mine('wheel')], 5, uses)
+        return take('wheel', five, rr=round_robin(five)) if len(five) == 5 else False
+
+    if per:
+        for r in range(max(per.values())):
+            for t, go in (('script', script), ('anchor', anchor),
+                          ('trifecta', lambda: take('trifecta', spread_out(legs, 3, uses, mine('trifecta')))),
+                          ('10xer', lambda: take('10xer', ten_x(legs, uses, mine('10xer')))), ('wheel', wheel)):
+                if r < per.get(t, 0) and len(cards.get(t, [])) == r:
+                    go()
+        return cards
     # one of each first (Game Script first: a same-game pair is rare), then a big slate's extra Anchors and Trifectas
-    sc = scripts_of(legs, uses)
-    if sc:
-        take('script', sc[0], tested=False)
+    script()
     anchor()
     take('trifecta', spread_out(legs, 3, uses, mine('trifecta')))
     take('10xer', ten_x(legs, uses, mine('10xer')))
-    five = distinct(legs, 5, uses)
-    if len(five) == 5:
-        take('wheel', five, rr=round_robin(five))
+    wheel()
     if big:
         for _ in range(2):
             if not anchor():
                 break
         take('trifecta', spread_out(legs, 3, uses, mine('trifecta')))
     return cards
+
+
+MULTI_PER = {t: 3 for t in ('anchor', 'trifecta', '10xer', 'wheel', 'script')}   # 3 of each, side by side (Chris, Dec 18)
+OPEN = {'sport': (1, 2), 'multi': (2, 5)}   # (guest, free) cards open (Chris, Dec 18: guests 1, free 2; the hub 2 and 5)
+
+
+def open_slots(cards, key, day, kind='sport'):
+    """{(type, i): 'guest' | 'free'}: the day's random open cards (the same all day: seeded by the day and the page),
+    the rest Premium."""
+    import random
+    slots = [(t, i) for t, *_ in TYPES for i in range(len(cards.get(t) or []))]
+    g, f = OPEN[kind]
+    pick = random.Random(f'{day}:{key}').sample(slots, min(f, len(slots)))
+    return {s: ('guest' if n < g else 'free') for n, s in enumerate(pick)}
 
 
 def round_robin(legs):
@@ -354,7 +381,7 @@ def head_html(c, tag=''):
     return f'<div class="pl-h">{icon(c["type"])}<p class="pl-n">{esc(name)} <span class="pl-kind">| {esc(kind)}</span></p>{t}</div>'
 
 
-def card_html(sport, c, root, free=False):
+def card_html(sport, c, root, free=False, tier=''):
     head = head_html(c)
     if c['type'] == 'wheel':
         rr = c['rr']
@@ -366,7 +393,8 @@ def card_html(sport, c, root, free=False):
     else:
         pay = f'<div class="pl-pay"><b>{esc(fmt_price(c["price"]))}</b><span>{win_txt(c["price"])}</span></div>'
     legs = ''.join(leg_html(sport, l, root) for l in c['legs'])
-    return f'<div class="pl-card st-card" data-pl="{esc(c["type"])}">{head}{pay}<div class="pl-legs">{legs}</div></div>'
+    t = f' data-acc-tier="{tier}"' if tier else ''   # open to guests, or with a free account (access_client gateLists)
+    return f'<div class="pl-card st-card" data-pl="{esc(c["type"])}"{t}>{head}{pay}<div class="pl-legs">{legs}</div></div>'
 
 
 def stub(c):
@@ -403,7 +431,7 @@ def how_section(root, hub=False):
                   f'<span class="bt-sshort">{esc(n)}. {esc(line)}</span>{go}</div></div>')
         intros += (f'<div class="bt-intro">{icon(k, "bt-ic")}<div><h4>{esc(name)} <span class="pl-kind">| {esc(n)}</span></h4>'
                    f'<p>{esc(long)} <b>How we build it:</b> {esc(built)}</p></div></div>')
-    more = (f'<a class="bt-guide" href="{root}parlay-calculator/">Price your own ticket with the parlay calculator &rarr;</a>' if hub else
+    more = (f'<a class="bt-guide" href="{root}parlays/parlay-calculator/">Price your own ticket with the parlay calculator &rarr;</a>' if hub else
             f'<a class="bt-guide" href="{root}{HUB}">Today&rsquo;s best multi-sport parlays, the calculators and payout tables &rarr;</a>')
     return (f'<section class="bt pl-bt" id="how-to-parlay"><h2 class="bt-h">How Do You Parlay?</h2>'
             f'<p class="bt-sub">Five ways to build a ticket. Every leg is one of our picks.</p><div class="bt-rest pl-rest">{tiles}</div>'
@@ -447,16 +475,16 @@ def body(sport, sets, root, now_utc):
     lab = sports.seo_name(sport.sp)
     names = [('stacked', 'Stacked', bettor_types.stack_icon()), ('all', 'All', '')] + [
         (k, n, bettor_types.icon(k, 'pk-pic')) for k, n, *_ in bettor_types.PERSONAS]
-    free_done = False
+    import front
+    opens = open_slots(sets.get('all') or {}, sport.key, front.index_day(now_utc))   # the day's random open cards (Chris, Dec 18)
     for k, n, ic in names:
         cards = sets.get(k) or {}
         out = []
         for t, *_ in TYPES:
-            for c in cards.get(t) or []:
-                free = k == 'all' and t in FREE and not free_done
-                real = card_html(sport, c, root, free=free)
-                if free:
-                    free_done = True
+            for i, c in enumerate(cards.get(t) or []):
+                tier = opens.get((t, i)) if k == 'all' else None
+                real = card_html(sport, c, root, tier=tier or '')
+                if tier:
                     out.append(real)
                 else:
                     pv = hashlib.sha1(real.encode('utf-8')).hexdigest()[:12]
@@ -481,8 +509,8 @@ def body(sport, sets, root, now_utc):
         tpills += (f'<button type="button" class="seg-btn pl-tbtn{"" if t in have else " pl-off"}" data-plt="{t}"{dis} aria-pressed="false" '
                    f'title="{esc(name)}" aria-label="{esc(name)}">{icon(t)}<span class="pk-pn pl-pn">{esc(name)}</span></button>')
     filters = (f'<div class="tr-filters pk-filters pl-filters" id="pl-by"><div class="seg-toggle pl-by" role="group" aria-label="Bet by">'
-               f'<button type="button" class="seg-btn" data-plby="persona" aria-pressed="true">Bet by persona</button>'
-               f'<button type="button" class="seg-btn" data-plby="type" aria-pressed="false">Bet by parlay type</button></div>'
+               f'<button type="button" class="seg-btn" data-plby="persona" aria-pressed="true">Persona</button>'
+               f'<button type="button" class="seg-btn" data-plby="type" aria-pressed="false">Parlay Type</button></div>'
                f'<div class="seg-toggle tr-frow" data-plrow="persona" role="group" aria-label="Bet by persona">{pills}</div>'
                f'<div class="seg-toggle tr-frow pl-trow" data-plrow="type" role="group" aria-label="Bet by parlay type" hidden>{tpills}</div></div>')
     return (f'<div class="bb-hub pl-page" id="pl">{filters}{secs}{how_section(root)}'
@@ -542,7 +570,7 @@ def keep(key, legs, now_utc, only_all=False):
     stamp = now_utc.strftime('%Y-%m-%dT%H:%M')
     out = {}
     for k, _, ls in (sets_of(legs)[:1] if only_all else sets_of(legs)):
-        fresh = build(ls)
+        fresh = build(ls, MULTI_PER if only_all else None)
         cur = {}
         for t, *_ in TYPES:
             olds = (old.get(k) or {}).get(t) or []

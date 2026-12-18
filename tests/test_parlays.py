@@ -93,12 +93,26 @@ class ParlaysTest(unittest.TestCase):
         self.assertIn('Anchor <span class="pl-kind">| Two-Team Parlay</span>', html)
         self.assertIn('How Do You Parlay?', html)             # under the cards, the Picks page's way (Chris, Dec 18)
         self.assertLess(html.index('data-plset="all"'), html.index('How Do You Parlay?'))
-        self.assertIn('data-plby="type"', html)               # Bet by persona | Bet by parlay type
+        self.assertIn('>Parlay Type</button>', html)           # Persona | Parlay Type (Chris, Dec 18)
+        self.assertEqual(len(re.findall(r'data-acc-tier="guest"', html)), 1)   # 1 random open card for guests, 2 with an account
+        self.assertEqual(len(re.findall(r'data-acc-tier="(guest|free)"', html)), 2)
         for k in parlays.TYPES_KEYS:                          # every kind's icon, on its pill and its tile
             self.assertIn(f'data-plk="{k}"', html)
         self.assertIn('RTYB 101</span>Read more', html)
         self.assertNotIn('FAQPage', html)                      # the FAQ is in content/seo/{slug}__parlays.md now
         self.assertIn('data-plp="contrarian" aria-disabled="true"', html)   # a persona with nothing tonight is grayed
+
+    def test_multi_three_of_each(self):
+        legs = [leg(i, i) for i in range(30)]
+        cards = parlays.build(legs, parlays.MULTI_PER)
+        for t in ('anchor', 'trifecta', '10xer', 'wheel'):
+            self.assertEqual(len(cards.get(t, [])), 3, t)
+
+    def test_open_slots_stable_for_the_day(self):
+        cards = parlays.build([leg(i, i) for i in range(30)], parlays.MULTI_PER)
+        a = parlays.open_slots(cards, 'multi', '2026-12-18', 'multi')
+        self.assertEqual(a, parlays.open_slots(cards, 'multi', '2026-12-18', 'multi'))
+        self.assertEqual(sorted(a.values()), ['free', 'free', 'free', 'guest', 'guest'])
 
     def test_an(self):
         self.assertEqual([parlays.an(x) for x in ('NBA', 'NHL', 'NFL', 'MLB', 'WNBA', 'College Basketball')],
@@ -116,19 +130,25 @@ class ParlaysTest(unittest.TestCase):
 
     def test_hub(self):
         multi_legs = [dict(l, sport_obj=Sp(), sp_label='NBA', game='nba:' + l['game']) for l in self.legs]
-        multi = {'all': parlays.build(multi_legs)}
+        multi = {'all': parlays.build(multi_legs, parlays.MULTI_PER)}
         html, items = parlay_hub.body('../', multi, [(Sp(), {'all': parlays.build(self.legs)})], NOW)
-        for x in ('Parlay calculator', 'Round robin calculator', 'Payouts', 'Vegas parlay card', 'Best multi-sport parlays',
-                  'Top parlay in each sport', '13 to 5', '+264', 'data-pc-tabs', 'parlay-calculator/', 'How Do You Parlay?'):
+        import re
+        for x in ('Best multi-sport parlays', 'parlays/parlay-calculator/', 'parlays/round-robin-calculator/', 'parlays/payouts/',
+                  'How Do You Parlay?', 'data-plrow-kind="anchor"'):
             self.assertIn(x, html)
+        self.assertNotIn('Top parlay in each sport', html)     # Chris, Dec 18: the hub is the multi-sport parlays only
+        self.assertEqual(len(re.findall(r'data-acc-tier="(guest|free)"', html)), min(5, html.count('class="pl-card')))   # guests 2, free 5
+        self.assertEqual(len(re.findall(r'data-acc-tier="guest"', html)), 2)
         self.assertIn('href="../parlays/" aria-current="page"', html)   # Picks | Parlays | Best Bets on the index too
         self.assertEqual(html.count('data-pv='), len(items))
         self.assertNotIn('__ROOT__', html)
 
     def test_calc_pages(self):
-        for rel in parlay_hub.CALC_PAGES:
-            html = parlay_hub.calc_page_body(rel, '../')
-            self.assertIn('data-sg', html)                     # the -/+ button (phones have no minus key)
+        for rel, (h1, k, _) in parlay_hub.CALC_PAGES.items():
+            self.assertTrue(rel.startswith('parlays/'))         # under /parlays/ (Chris, Dec 18)
+            html = parlay_hub.calc_page_body(rel, '../../')
+            if k != 'pay':
+                self.assertIn('data-sg', html)                 # the -/+ button (phones have no minus key)
             self.assertNotIn('__ROOT__', html)
 
     def test_payout_table_math(self):

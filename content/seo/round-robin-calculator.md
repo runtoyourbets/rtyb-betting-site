@@ -1,5 +1,5 @@
 ---
-path: "/round-robin-calculator/"
+path: "/parlays/round-robin-calculator/"
 title: "Round Robin Calculator: Tickets, Cost & Payouts by Wins | Run To Your Bets"
 description: "Free round robin calculator: put in 3 to 8 legs and the parlay sizes you want to see how many tickets you get, what they cost and what comes back as legs win."
 ---
@@ -13,7 +13,7 @@ The return depends on which legs win, so the calculator averages every set of wi
 
 ## More parlay tools
 
-[Parlay Calculator](/parlay-calculator/) · [Parlay Picks Today](/parlays/) · [Betting Guides](/betting-guides/)
+[Parlay Calculator](/parlays/parlay-calculator/) · [Parlay Payouts](/parlays/payouts/) · [Parlay Picks Today](/parlays/) · [Betting Guides](/betting-guides/)
 
 ## FAQ
 

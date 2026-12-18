@@ -1500,12 +1500,17 @@ def write_parlay_hub(now_utc):
     os.makedirs(os.path.join(ROOT, parlay_hub.DIR), exist_ok=True)
     with open(os.path.join(ROOT, parlay_hub.DIR, 'index.html'), 'w', encoding='utf-8') as f:
         f.write(out)
-    for rel, (h1, _, sub) in parlay_hub.CALC_PAGES.items():   # the calculators' own pages (Chris, Dec 18)
-        cout = home.page(f'{h1} | Run To Your Bets', html_lib.unescape(sub), parlay_hub.calc_page_body(rel, '../'), status,
-                         depth='../').replace('__LOGO_SVG__', LOGO_SVG)
+    for rel, (h1, _, sub) in parlay_hub.CALC_PAGES.items():   # the tools' own pages under /parlays/ (Chris, Dec 18)
+        d = '../' * rel.count('/')
+        cout = home.page(f'{h1} | Run To Your Bets', html_lib.unescape(sub), parlay_hub.calc_page_body(rel, d), status,
+                         depth=d).replace('__LOGO_SVG__', LOGO_SVG)
         os.makedirs(os.path.join(ROOT, rel), exist_ok=True)
         with open(os.path.join(ROOT, rel, 'index.html'), 'w', encoding='utf-8') as f:
             f.write(cout)
+    for old, new in parlay_hub.OLD.items():   # the morning's addresses forward to the new ones
+        os.makedirs(os.path.join(ROOT, old), exist_ok=True)
+        with open(os.path.join(ROOT, old, 'index.html'), 'w', encoding='utf-8') as f:
+            f.write(redirect_page_html('../' + new, canonical=seo.site_url() + new))
     PL_LEGS.clear()
     PL_CARDS.clear()
 

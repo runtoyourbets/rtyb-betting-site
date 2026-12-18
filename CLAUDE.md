@@ -937,9 +937,17 @@ a soft purple band (`--title-bg`) across the top with the title in label style
   of Bettor Are You?, Today's parlays filters the cards; RTYB 101 Read more with the five bettors), then the closed About
   block (PARLAYS_GUIDE rows, FAQ). The index pages' Picks | Parlays | Best Bets link /parlays/. /parlays/: the Picks
   index's head, sport pills, the parlays, Parlay tools tabs (Parlay calculator | Round robin calculator | Payouts), How Do
-  You Parlay?, About (content/seo/parlays.md). /parlay-calculator/ and /round-robin-calculator/ (parlay_hub.CALC_PAGES)
-  for search. Calculators: a -/+ button on every price (phones' number pad has no minus key); the payout table stacks
+  You Parlay?, About (content/seo/parlays.md). The tools' own pages (parlay_hub.CALC_PAGES) for search. Calculators: a -/+ button on every price (phones' number pad has no minus key); the payout table stacks
   on phones.
+- Dec 18, later (Chris): the Picks look and rules. The kind colors (card bar, icon tint) are Premium's (html[data-access=
+  "premium"]); guests and free accounts see plain open cards, the purple Join Free and gold Join RTYB locks and the "More
+  parlays today" panel (access_client pageType parlays / parlays-hub, config where + lists sport.parlays / hub.parlays). The
+  build picks the day's random open cards (parlays.open_slots, seeded by the day and page; data-acc-tier guest | free):
+  a sport page 1 for guests, 2 with a free account; /parlays/ 2 and 5; the rest are Premium stand-ins. Tabs read Persona |
+  Parlay Type. /parlays/: the multi-sport parlays as a row per kind, 3 each (parlays.MULTI_PER), no top parlay per sport;
+  Parlay tools are pills to /parlays/parlay-calculator/, /parlays/round-robin-calculator/ and /parlays/payouts/ (the
+  morning's /parlay-calculator/ and /round-robin-calculator/ forward there). A locked parlay's face: its icon and name and
+  the number of legs.
 - A parlay whose first leg started keeps its legs (premium/parlays/{sport|multi}/{day}.json, private; graded later, no
   record on the site).
 

@@ -1,5 +1,5 @@
 ---
-path: "/parlay-calculator/"
+path: "/parlays/parlay-calculator/"
 title: "Parlay Calculator: Payouts, True Odds & the Book's Edge | Run To Your Bets"
 description: "Free parlay calculator: put in each leg's American odds to see what the parlay pays, and add the other side to get the true odds and how much the book keeps."
 ---
@@ -17,7 +17,7 @@ Prices go in as numbers. Tap the sign in front of each price to switch between -
 
 ## More parlay tools
 
-[Round Robin Calculator](/round-robin-calculator/) · [Parlay Picks Today](/parlays/) · [Betting Guides](/betting-guides/)
+[Round Robin Calculator](/parlays/round-robin-calculator/) · [Parlay Payouts](/parlays/payouts/) · [Parlay Picks Today](/parlays/) · [Betting Guides](/betting-guides/)
 
 ## FAQ
 

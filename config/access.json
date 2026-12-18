@@ -156,6 +156,25 @@
       "free": 2,
       "premium": null,
       "_about": "Best Bets articles (Chris, Dec 14): Trends & Streaks rows, 1 open to guests, 2 with a free account, the rest Premium."
+    },
+    "_parlays": "Parlays (Chris, Dec 18): the Picks look. The build marks the day's random open cards (data-acc-tier): a sport page 1 for guests, 2 with a free account; the Parlays index 2 and 5; every other card a Premium stand-in.",
+    "sport.parlays": {
+      "guest": {
+        "page": 1
+      },
+      "free": {
+        "page": 2
+      },
+      "premium": null
+    },
+    "hub.parlays": {
+      "guest": {
+        "page": 2
+      },
+      "free": {
+        "page": 5
+      },
+      "premium": null
     }
   },
   "phone_cards": 2,
@@ -542,6 +561,18 @@
       [
         "bb.trends",
         ".bb-art .bb-tsl"
+      ]
+    ],
+    "parlays": [
+      [
+        "sport.parlays",
+        "#pl .pl-set .pl-grid"
+      ]
+    ],
+    "parlays-hub": [
+      [
+        "hub.parlays",
+        "#pl .pl-mrow .pl-grid"
       ]
     ]
   },

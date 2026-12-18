@@ -114,8 +114,10 @@ document.querySelectorAll('[data-pcp]').forEach(function(p){p.hidden=p.getAttrib
 })();</script>"""
 
 
-TOOLS = [('calc', 'Parlay calculator', 'parlay-calculator/'), ('rr', 'Round robin calculator', 'round-robin-calculator/'),
-         ('pay', 'Payouts', None)]
+# The tools' own pages under /parlays/ (Chris, Dec 18: pills to three pages, not tabs)
+TOOLS = [('parlays/parlay-calculator/', 'Parlay Calculator'), ('parlays/round-robin-calculator/', 'Round Robin Calculator'),
+         ('parlays/payouts/', 'Parlay Payouts')]
+OLD = {'parlay-calculator/': 'parlays/parlay-calculator/', 'round-robin-calculator/': 'parlays/round-robin-calculator/'}   # Dec 18 morning's addresses
 
 
 def sport_pills(root, on=''):
@@ -126,17 +128,9 @@ def sport_pills(root, on=''):
     return f'<nav class="bb-pills pl-spills" aria-label="Parlays by sport">{out}</nav>'
 
 
-def tools_html(root):
-    """The calculators and the payout table as tabs (Chris, Dec 18), each with its own page for search."""
-    tabs = ''.join(f'<button type="button" class="seg-btn" data-pct="{k}" aria-pressed="{"true" if i == 0 else "false"}">{esc(n)}</button>'
-                   for i, (k, n, _) in enumerate(TOOLS))
-    page = lambda k, n, path: f'<p class="pcx-open"><a href="{root}{path}">Open the {esc(n.lower())} on its own page &rarr;</a></p>' if path else ''
-    panes = (f'<div data-pcp="calc">{PC_HTML}{page(*TOOLS[0])}</div>'
-             f'<div data-pcp="rr" hidden>{RR_HTML}{page(*TOOLS[1])}</div>'
-             f'<div data-pcp="pay" hidden><section class="pcx st-card" id="payout-table"><p class="pcx-lead">What a parlay pays at an app, '
-             f'on a common Vegas parlay card and at true odds, 2 to 10 legs.</p>{table_html()}</section></div>')
-    return (f'<section class="ix-group pl-tools" id="parlay-tools"><h2 class="ix-sport">Parlay tools</h2>'
-            f'<div class="seg-toggle pl-ttabs" role="group" aria-label="Parlay tools" data-pc-tabs>{tabs}</div>{panes}</section>')
+def tool_pills(root, on=''):
+    out = ''.join(f'<a class="bb-pill{" on" if on == path else ""}" href="{root}{path}">{esc(n)}</a>' for path, n in TOOLS)
+    return f'<nav class="bb-pills pl-tpills" aria-label="Parlay tools">{out}</nav>'
 
 
 def head(h1, sub, day=''):
@@ -145,64 +139,63 @@ def head(h1, sub, day=''):
 
 
 def body(depth, multi_sets, per_sport, now_utc):
-    """(html, {pv: Premium card}). per_sport: [(sport, sets)] for the sports with parlays today.
-    Chris, Dec 18: Picks | Parlays | Best Bets, the title, the sport row, the multi-sport parlays, the top one per sport,
-    the tools as tabs, How Do You Parlay?; the About block (content/seo/parlays.md) comes from seo_text."""
-    items, out = {}, []
-    free_done = False
-    for t, *_ in parlays.TYPES:
-        for c in ((multi_sets or {}).get('all') or {}).get(t) or []:
-            real = parlays.card_html(None, c, '__ROOT__/')
-            if t == 'anchor' and not free_done:
-                free_done = True
+    """(html, {pv: Premium card}). Chris, Dec 18: Picks | Parlays | Best Bets, the title, the sport row, the best
+    multi-sport parlays as a row of each kind (3 each), the tools as pills to their pages, How Do You Parlay?; the
+    About block (content/seo/parlays.md) comes from seo_text. Guests get 2 random cards, a free account 5."""
+    import front
+    items, rows = {}, ''
+    allc = (multi_sets or {}).get('all') or {}
+    opens = parlays.open_slots(allc, 'multi', front.index_day(now_utc), kind='multi')
+    for t, name, n, line, *_ in parlays.TYPES:
+        out = []
+        for i, c in enumerate(allc.get(t) or []):
+            tier = opens.get((t, i))
+            real = parlays.card_html(None, c, '__ROOT__/', tier=tier or '')
+            if tier:
                 out.append(real)
                 continue
             pv = hashlib.sha1(real.encode('utf-8')).hexdigest()[:12]
             items[pv] = real
             out.append(parlays.stub(c).replace('class="pl-card st-card pl-locked"', f'class="pl-card st-card pl-locked" data-pv="{pv}"', 1))
-    multi = (f'<section class="ix-group pl-sec"><h2 class="ix-sport">Best multi-sport parlays</h2><div class="pl-grid">{"".join(out)}</div></section>'
-             if out else '<section class="ix-group pl-sec"><h2 class="ix-sport">Best multi-sport parlays</h2><p class="fr-empty">They post once the day&rsquo;s lines are up.</p></section>')
-    tops = ''
-    for sport, sets in per_sport:
-        c = (((sets or {}).get('all') or {}).get('anchor') or [None])[0]
-        if not c:
-            continue
-        lab = sports.seo_name(sport.sp)
-        link = f'<a class="pl-more" href="__ROOT__/{sport.sp["slug"]}/parlays/">All {esc(lab)} parlays &rarr;</a>'
-        card = parlays.card_html(sport, c, '__ROOT__/').replace('<div class="pl-h">', f'<p class="pl-spk">{esc(lab)}</p><div class="pl-h">', 1)
-        tops += card[:-len('</div>')] + link + '</div>'
-    top = (f'<section class="ix-group pl-sec"><h2 class="ix-sport">Top parlay in each sport</h2><div class="pl-grid">{tops}</div></section>' if tops else '')
+        if out:
+            rows += (f'<div class="pl-mrow" data-plrow-kind="{t}"><h3 class="pl-mh">{parlays.icon(t)}{esc(name)} <span class="pl-kind">| {esc(n)}</span></h3>'
+                     f'<div class="pl-grid">{"".join(out)}</div></div>')
+    multi = (f'<section class="ix-group pl-sec"><h2 class="ix-sport">Best multi-sport parlays</h2>{rows}</section>' if rows else
+             '<section class="ix-group pl-sec"><h2 class="ix-sport">Best multi-sport parlays</h2><p class="fr-empty">They post once the day&rsquo;s lines are up.</p></section>')
+    tools = f'<section class="ix-group pl-tools" id="parlay-tools"><h2 class="ix-sport">Parlay tools</h2>{tool_pills("__ROOT__/")}</section>'
     import best_bets
-    import front
-    sub = ('Today&rsquo;s best parlays across every sport we cover and the top parlay in each one, plus a parlay calculator, '
-           'a round robin calculator and what a parlay pays. ' + parlays.SOURCE)
+    sub = ('Today&rsquo;s best parlays across every sport we cover, three of each kind, plus a parlay calculator, a round robin '
+           'calculator and what a parlay pays. ' + parlays.SOURCE)
     html_ = (best_bets.picks_tabs('__ROOT__/', None, on='parlays')
              + f'<div class="ix pl-page pl-index" id="pl">{head("Parlay Picks Today", sub, front.day_label(front.index_day(now_utc)))}'
-             f'{sport_pills("__ROOT__/")}{multi}{top}{tools_html("__ROOT__/")}{parlays.how_section("__ROOT__/", hub=True)}'
-             f'<p class="dp-21">21+ only. Gambling problem? Call 1-800-GAMBLER.</p></div>{CALC_JS}')
+             f'{sport_pills("__ROOT__/")}{multi}{tools}{parlays.how_section("__ROOT__/", hub=True)}'
+             f'<p class="dp-21">21+ only. Gambling problem? Call 1-800-GAMBLER.</p></div>')
     return html_.replace('__ROOT__/', depth), {k: v.replace('__ROOT__/', depth) for k, v in items.items()}
 
 
-# The calculators' own pages (Chris, Dec 18: "separate pages for SEO"): /parlay-calculator/, /round-robin-calculator/
+# The tools' pages (Chris, Dec 18): /parlays/parlay-calculator/, /parlays/round-robin-calculator/, /parlays/payouts/
 CALC_PAGES = {
-    'parlay-calculator/': ('Parlay Calculator', 'calc',
-                           'Work out what any parlay pays: put in each leg&rsquo;s price, and add the other side to see the true odds '
-                           'and how much the book keeps.'),
-    'round-robin-calculator/': ('Round Robin Calculator', 'rr',
-                                'Price a round robin: three to eight legs, the parlay sizes you want and the bet on each ticket, then '
-                                'what you get back when 2, 3 or more legs win.'),
+    'parlays/parlay-calculator/': ('Parlay Calculator', 'calc',
+                                   'Work out what any parlay pays: put in each leg&rsquo;s price, and add the other side to see the true odds '
+                                   'and how much the book keeps.'),
+    'parlays/round-robin-calculator/': ('Round Robin Calculator', 'rr',
+                                        'Price a round robin: three to eight legs, the parlay sizes you want and the bet on each ticket, then '
+                                        'what you get back when 2, 3 or more legs win.'),
+    'parlays/payouts/': ('Parlay Payouts', 'pay',
+                         'What a parlay pays at an app or online book, on a common Vegas parlay card and at true odds, 2 to 10 legs, '
+                         'and how much the book keeps on each.'),
 }
 
 
 def calc_page_body(rel, depth):
     h1, k, sub = CALC_PAGES[rel]
-    other = [(p, CALC_PAGES[p][0]) for p in CALC_PAGES if p != rel]
-    pills = (f'<nav class="bb-pills pl-spills" aria-label="Parlay tools"><a class="bb-pill on" href="__ROOT__/{rel}">{esc(h1)}</a>'
-             + ''.join(f'<a class="bb-pill" href="__ROOT__/{p}">{esc(n)}</a>' for p, n in other)
-             + f'<a class="bb-pill" href="__ROOT__/{DIR}">Today&rsquo;s parlay picks</a></nav>')
-    tool = PC_HTML if k == 'calc' else RR_HTML
-    pay = (f'<section class="ix-group" id="payout-table"><h2 class="ix-sport">Parlay payouts</h2><section class="pcx st-card">'
-           f'<p class="pcx-lead">What a parlay pays at an app, on a common Vegas parlay card and at true odds, 2 to 10 legs.</p>{table_html()}</section></section>')
-    html_ = (f'<div class="ix pl-page pl-calcpage" id="pl">{head(h1, sub)}{pills}<section class="ix-group">{tool}</section>'
-             f'{pay if k == "calc" else ""}<p class="dp-21">21+ only. Gambling problem? Call 1-800-GAMBLER.</p></div>{CALC_JS}')
+    if k == 'pay':
+        tool = (f'<section class="pcx st-card" id="payout-table"><p class="pcx-lead">Every leg at -110. The app pays the legs&rsquo; '
+                f'prices multiplied; a Vegas card pays a fixed table.</p>{table_html()}</section>')
+    else:
+        tool = PC_HTML if k == 'calc' else RR_HTML
+    html_ = (f'<div class="ix pl-page pl-calcpage" id="pl">{head(h1, sub)}{tool_pills("__ROOT__/", rel)}'
+             f'<section class="ix-group">{tool}</section>'
+             f'<p class="pcx-open"><a href="__ROOT__/{DIR}">Today&rsquo;s parlay picks &rarr;</a></p>'
+             f'<p class="dp-21">21+ only. Gambling problem? Call 1-800-GAMBLER.</p></div>{CALC_JS if k != "pay" else ""}')
     return html_.replace('__ROOT__/', depth)
