@@ -1473,6 +1473,7 @@
   @media (max-width: 640px) { .bt.pl-bt .bt-rest { grid-template-columns: 1fr; } }
   .bt-intro .pl-kind { color: var(--text-muted); }
   .pl-by { margin-bottom: 10px; }
+  .pl-filters [data-plrow][hidden] { display: none; }   /* .seg-toggle's flex beats [hidden] */
   .pl-tbtn { display: inline-flex; align-items: center; gap: 6px; }
   .pl-tbtn .pl-ic svg { width: 16px; height: 16px; }
   @media (max-width: 640px) { .pl-trow .pl-tbtn .pl-pn { display: none; } }
