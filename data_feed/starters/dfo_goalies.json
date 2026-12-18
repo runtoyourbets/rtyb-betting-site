@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-18T18:40Z",
+ "fetched": "2026-12-18T19:03Z",
  "days": {
   "2026-12-18": [
    {
@@ -127,9 +127,9 @@
     "start": "2026-12-19T03:00:00.000Z",
     "ag": {
      "name": "Ilya Sorokin",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "likely",
+     "news": "Sorokin is in the starter's crease at New York's morning skate on Friday.",
+     "src": "Stefen Rosner"
     },
     "hg": {
      "name": "Carter Hart",
