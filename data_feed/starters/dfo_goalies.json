@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-18T00:10Z",
+ "fetched": "2026-12-18T00:33Z",
  "days": {
   "2026-12-17": [
    {
@@ -54,23 +54,6 @@
     }
    },
    {
-    "away": "SEA",
-    "home": "CBJ",
-    "start": "2026-12-18T00:00:00.000Z",
-    "ag": {
-     "name": "Philipp Grubauer",
-     "status": "confirmed",
-     "news": "Grubauer led the Kraken onto the ice for warmups.",
-     "src": "Mark Scheig"
-    },
-    "hg": {
-     "name": "Cam Talbot",
-     "status": "confirmed",
-     "news": "Talbot will start on Thursday vs. Seattle.",
-     "src": "Dave Maetzold"
-    }
-   },
-   {
     "away": "DET",
     "home": "WSH",
     "start": "2026-12-18T00:00:00.000Z",
@@ -85,6 +68,23 @@
      "status": "confirmed",
      "news": "Thompson will start Thursday vs. the Red Wings.",
      "src": "Sammi Silber"
+    }
+   },
+   {
+    "away": "SEA",
+    "home": "CBJ",
+    "start": "2026-12-18T00:00:00.000Z",
+    "ag": {
+     "name": "Philipp Grubauer",
+     "status": "confirmed",
+     "news": "Grubauer led the Kraken onto the ice for warmups.",
+     "src": "Mark Scheig"
+    },
+    "hg": {
+     "name": "Cam Talbot",
+     "status": "confirmed",
+     "news": "Talbot will start on Thursday vs. Seattle.",
+     "src": "Dave Maetzold"
     }
    },
    {

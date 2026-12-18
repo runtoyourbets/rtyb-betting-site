@@ -37808,6 +37808,115 @@
    ],
    "tier": "A"
   },
+  "nhl|2026020553|1p|total|hi": {
+   "against": 0,
+   "agree": 4,
+   "align": "Aligned",
+   "away": "TOR",
+   "close": {
+    "line": 1.5,
+    "price": -135
+   },
+   "clv": 0.0,
+   "clv_line": 0.0,
+   "date": "2026-12-17",
+   "evidence": [
+    "E1",
+    "E3",
+    "E4",
+    "E8"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "2026020553",
+   "home": "NJ",
+   "id": "nhl|2026020553|1p|total|hi",
+   "line": 1.5,
+   "lines": [
+    "NJ 1P total, leans O 21 of 34",
+    "NJ 1P total, Last 10 70% (7-3) +2.16u",
+    "NJ 1P total, 3 straight O"
+   ],
+   "mkt": "total",
+   "net": 4,
+   "other": null,
+   "pick": "1P Over 1.5",
+   "posted": "2026-12-17T05:23Z",
+   "price": -135,
+   "says": [
+    "NJ has gone Over in the 1st period in 21 of 34 this season.",
+    "NJ has gone Over in the 1st period in 7 of its last 10 (70%).",
+    "NJ has gone Over in 3 straight 1st periods.",
+    "Season scoring averages project 1.9 in the 1st period, against a total of 1.5."
+   ],
+   "seg": "1p",
+   "sel": "hi",
+   "sport": "nhl",
+   "start": "2026-12-18T00:30:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "nhl|2026020553|game|ml|home": {
+   "against": 0,
+   "agree": 6,
+   "align": "Mixed",
+   "away": "TOR",
+   "close": {
+    "line": null,
+    "price": -200
+   },
+   "clv": -0.0108,
+   "date": "2026-12-17",
+   "evidence": [
+    "E1",
+    "E5",
+    "E1",
+    "E3",
+    "E6",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 8,
+   "game": "2026020553",
+   "home": "NJ",
+   "id": "nhl|2026020553|game|ml|home",
+   "line": null,
+   "lines": [
+    "NJ GAME ml, season badge 74% (25-9) +8.24u",
+    "League: Fade big underdogs 74% (134-47) +16.58u",
+    "TOR GAME ml, leans L 23 of 35"
+   ],
+   "mkt": "ml",
+   "net": 8,
+   "other": null,
+   "pick": "NJ Game ML",
+   "posted": "2026-12-17T05:23Z",
+   "price": -210,
+   "says": [
+    "NJ has won in 25 of 34 this season (74%).",
+    "League trend: fading big underdogs is 134-47 (74%) this season.",
+    "TOR has lost in 23 of 35 this season.",
+    "Matchup: NJ usually wins and TOR usually doesn't (Mismatch).",
+    "NJ has won in 9 of its last 10 (90%).",
+    "NJ has won in 14 of 18 at home."
+   ],
+   "seg": "game",
+   "sel": "home",
+   "sport": "nhl",
+   "start": "2026-12-18T00:30:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Hot",
+    "Home Cooking"
+   ],
+   "tier": "A"
+  },
   "nhl|2026020554|1p|btts|lo": {
    "against": 2,
    "agree": 8,
