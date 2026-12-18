@@ -180,7 +180,7 @@
    },
    {
     "label": "NBA · Golden State Warriors at Toronto Raptors · 7:00 PM ET",
-    "trends": 14,
+    "trends": 16,
     "value": "nba:401910139"
    },
    {
@@ -280,7 +280,7 @@
    },
    {
     "label": "NBA · Houston Rockets at Memphis Grizzlies · 8:00 PM ET",
-    "trends": 13,
+    "trends": 12,
     "value": "nba:401910140"
    },
    {
@@ -417,7 +417,7 @@
   "games": [
    {
     "label": "Golden State Warriors at Toronto Raptors · 7:00 PM ET",
-    "trends": 14,
+    "trends": 16,
     "value": "nba:401910139"
    },
    {
@@ -452,7 +452,7 @@
    },
    {
     "label": "Houston Rockets at Memphis Grizzlies · 8:00 PM ET",
-    "trends": 13,
+    "trends": 12,
     "value": "nba:401910140"
    },
    {
