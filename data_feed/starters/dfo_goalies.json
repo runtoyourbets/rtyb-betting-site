@@ -1,24 +1,7 @@
 {
- "fetched": "2026-12-18T02:54Z",
+ "fetched": "2026-12-18T03:24Z",
  "days": {
   "2026-12-17": [
-   {
-    "away": "CGY",
-    "home": "TB",
-    "start": "2026-12-18T00:00:00.000Z",
-    "ag": {
-     "name": "Dustin Wolf",
-     "status": "confirmed",
-     "news": "Wolf will start in Tampa Bay on Thursday.",
-     "src": "Derek Wills"
-    },
-    "hg": {
-     "name": "Dennis Hildeby",
-     "status": "confirmed",
-     "news": "Hildeby will start vs. Calgary on Thursday.",
-     "src": "Erik Erlendsson"
-    }
-   },
    {
     "away": "LA",
     "home": "PIT",
@@ -34,6 +17,23 @@
      "status": "confirmed",
      "news": "Murashov will start vs. Los Angeles on Thursday. a",
      "src": "Josh Getzoff"
+    }
+   },
+   {
+    "away": "CGY",
+    "home": "TB",
+    "start": "2026-12-18T00:00:00.000Z",
+    "ag": {
+     "name": "Dustin Wolf",
+     "status": "confirmed",
+     "news": "Wolf will start in Tampa Bay on Thursday.",
+     "src": "Derek Wills"
+    },
+    "hg": {
+     "name": "Dennis Hildeby",
+     "status": "confirmed",
+     "news": "Hildeby will start vs. Calgary on Thursday.",
+     "src": "Erik Erlendsson"
     }
    },
    {
@@ -162,13 +162,13 @@
     "home": "PIT",
     "start": "2026-12-19T00:00:00.000Z",
     "ag": {
-     "name": "Philipp Grubauer",
+     "name": "Joey Daccord",
      "status": "projected",
      "news": null,
      "src": null
     },
     "hg": {
-     "name": "Sergei Murashov",
+     "name": "Arturs Silovs",
      "status": "projected",
      "news": null,
      "src": null
@@ -179,7 +179,7 @@
     "home": "PHI",
     "start": "2026-12-19T00:00:00.000Z",
     "ag": {
-     "name": "Michal Postava",
+     "name": "Daniil Tarasov",
      "status": "projected",
      "news": null,
      "src": null
@@ -196,13 +196,13 @@
     "home": "NYR",
     "start": "2026-12-19T00:00:00.000Z",
     "ag": {
-     "name": "Juuse Saros",
+     "name": "Justus Annunen",
      "status": "projected",
      "news": null,
      "src": null
     },
     "hg": {
-     "name": "Dylan Garand",
+     "name": "Joonas Korpisalo",
      "status": "projected",
      "news": null,
      "src": null
@@ -213,7 +213,7 @@
     "home": "BUF",
     "start": "2026-12-19T00:30:00.000Z",
     "ag": {
-     "name": "Jacob Fowler",
+     "name": "Jakub Dobes",
      "status": "projected",
      "news": null,
      "src": null
@@ -247,7 +247,7 @@
     "home": "COL",
     "start": "2026-12-19T02:00:00.000Z",
     "ag": {
-     "name": "Brandon Bussi",
+     "name": "Pyotr Kochetkov",
      "status": "projected",
      "news": null,
      "src": null
@@ -270,7 +270,7 @@
      "src": null
     },
     "hg": {
-     "name": "Adin Hill",
+     "name": "Carter Hart",
      "status": "projected",
      "news": null,
      "src": null
