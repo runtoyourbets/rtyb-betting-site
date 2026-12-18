@@ -774,7 +774,7 @@ Chris, Dec 18 (scripts/onetap_client.js in assets/access.js): Google's "Continue
 one tap to a free account (Supabase grant_type=id_token with a nonce; the session saved as sb-...-auth-token, then a reload).
 Guests only, never on Register / Log in / Pricing / Account or admin; only on a page with a lock (.acc-lock, .pm-bar,
 .acc-cnt, .acc-panel, [data-pv]) or from a guest's 3rd page view; Google rations it after a close. GA: one_tap_shown,
-sign_up / login {method: google_one_tap}. Off until config/access.json google_one_tap.client_id is set (the Google OAuth
+sign_up / login {method: google_one_tap}. On since Dec 18: config/access.json google_one_tap.client_id (the Google OAuth
 web client Supabase's Google provider uses, with https://runtoyourbets.com in its Authorized JavaScript origins).
 
 ## Home screen app

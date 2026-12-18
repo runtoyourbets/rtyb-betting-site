@@ -809,6 +809,6 @@
   },
   "google_one_tap": {
     "_note": "Google One Tap for guests (Chris, Dec 18; scripts/onetap_client.js): the Google OAuth web client ID that Supabase's Google provider uses. Empty: off.",
-    "client_id": ""
+    "client_id": "1010913413517-uih5qmepfuauc4jceo86huvkerd0f83e.apps.googleusercontent.com"
   }
 }
