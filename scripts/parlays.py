@@ -502,9 +502,10 @@ def body(sport, sets, root, now_utc):
         pills += (f'<button type="button" class="seg-btn{" pl-off" if off else ""}" data-plp="{k}"{off} aria-pressed="{"true" if k == "all" else "false"}"'
                   f'{ttl}>{ic}<span class="pk-pn">{esc(n)}</span></button>')
         # the persona's own header and its definition, as on Picks (Chris, Dec 18)
+        tipx = bettor_types.TIPS.get(k) or (bettor_types.BY[k][2] if k in bettor_types.BY else '')
         what = ('' if k == 'all' else f'<h2 class="pk-th pl-th">{ic}{esc(n)} parlays</h2><p class="pl-setd">'
-                f'{esc(bettor_types.BY[k][2]) if k in bettor_types.BY else "Plays that fit 3+ personas and have the move."} '
-                f'Every leg below is a {esc(n)} play.</p>')
+                f'{esc(tipx)} Every leg in these parlays is a {esc(n)} pick, so the whole ticket is built the way a '
+                f'{esc(n)} bettor bets.</p>')   # the persona explained (Chris, Dec 18: "explain that a little bit")
         if k == 'all':   # Parlay Type: the type's header and definition; the cards under it drop their own icon and name
             what = ''.join(f'<div class="pl-thead" data-plth="{t}" hidden><h2 class="pk-th pl-th">{icon(t)}{esc(tn)} <span class="pl-kind">| {esc(tk)}</span></h2>'
                            f'<p class="pl-setd">{esc(tl)} {esc(tw)}</p></div>' for t, tn, tk, tl, _st, tw in TYPES)
