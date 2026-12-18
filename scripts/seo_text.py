@@ -230,6 +230,9 @@ def about_html(md, root, h1s):
     if 'PERSONAS_GUIDE' in out:   # the Picks pages: personas with their icons (bettor_types.guide_html, Chris Dec 17)
         import bettor_types
         out = re.sub(r'<p>\s*PERSONAS_GUIDE\s*</p>', bettor_types.guide_html(), out)
+    if 'PARLAYS_GUIDE' in out:   # the parlay pages: the five kinds with their icons (parlays.guide_rows, Chris Dec 18)
+        import parlays
+        out = re.sub(r'<p>\s*PARLAYS_GUIDE\s*</p>', parlays.guide_rows(), out)
     return (f'<details class="how-to-read seo-about"><summary><h2>{daily.inline(head)}</h2><i class="htr-caret" aria-hidden="true">&#9662;</i></summary>'
             f'<div class="gd-page"><div class="dp-body">{guides.rooted(out, root)}</div></div></details>')
 

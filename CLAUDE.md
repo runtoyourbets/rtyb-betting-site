@@ -929,6 +929,17 @@ a soft purple band (`--title-bg`) across the top with the title in label style
   on the ticket), a round robin calculator (sizes, per-ticket bet, average return by winners), the payout table 2-10 legs
   (apps at -110 multiplied vs a common Vegas card 13/5, 6, 10, 20, 40, 75, 150, 300, 700 vs true odds, edges), true odds,
   apps vs offshore vs a Vegas counter vs prediction-market combos, FAQ (FAQPage). In the sitemap and llms.txt.
+- Dec 18 (Chris): each kind has an icon (parlays.ICON_PATHS: an anchor, a triangle, a rocket, a five-piece wheel, a film
+  clapper; .pl-ic colored by data-plk) on cards, pills and tiles; colors Anchor purple, Trifecta green, 10xer gold, Wheel
+  --pl-wheel (its own token; not teal: teal is RTYB 101's), Game Script orange (.st-card.pl-card: .st-card's border used to
+  hide them). A sport page: the H1's line (content/seo/{slug}__parlays.md intro), RTYB 101 (page key parlays), Picks |
+  Parlays | Best Bets, Bet by persona | Bet by parlay type (tabs), the cards, then How Do You Parlay? (tiles like What Kind
+  of Bettor Are You?, Today's parlays filters the cards; RTYB 101 Read more with the five bettors), then the closed About
+  block (PARLAYS_GUIDE rows, FAQ). The index pages' Picks | Parlays | Best Bets link /parlays/. /parlays/: the Picks
+  index's head, sport pills, the parlays, Parlay tools tabs (Parlay calculator | Round robin calculator | Payouts), How Do
+  You Parlay?, About (content/seo/parlays.md). /parlay-calculator/ and /round-robin-calculator/ (parlay_hub.CALC_PAGES)
+  for search. Calculators: a -/+ button on every price (phones' number pad has no minus key); the payout table stacks
+  on phones.
 - A parlay whose first leg started keeps its legs (premium/parlays/{sport|multi}/{day}.json, private; graded later, no
   record on the site).
 

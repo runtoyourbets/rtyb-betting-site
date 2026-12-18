@@ -19,7 +19,7 @@ CONTENT = os.path.join(ROOT, 'content', 'rtyb101.json')
 ASSET = os.path.join(ROOT, 'assets', 'rtyb101.json')
 # the page keys the client knows (rtyb101_client.js pageKey)
 PAGES = ('hub', 'odds', 'matchups', 'picks', 'trends', 'streaks', 'due', 'stats', 'splits', 'days', 'combos',
-         'teams', 'team', 'matchup', 'conferences', 'futures')   # futures: the /futures/ index only (Chris, Dec 15)
+         'teams', 'team', 'matchup', 'conferences', 'futures', 'parlays')   # futures: the /futures/ index only (Chris, Dec 15)
 MAX_STEPS, MAX_TIPS, MAX_TITLE, MAX_TEXT = 6, 4, 80, 240
 FIELDS = ('show', 'new', 'title', 'steps', 'tips')
 # the all-sports index pages that can carry the pill (Chris, Dec 11): on only when listed in on_index

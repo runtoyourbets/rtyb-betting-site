@@ -1475,7 +1475,7 @@ def write_picks_pages(bare, now_utc=None):
                     PL_CARDS.append((sport, cards))
             pbody, items = parlays.body(sport, cards, '__ROOT__/', now_utc)
             premium.write_bundle(f"{sp['slug']}/teams", 'parlays', {k: v.replace('__ROOT__/', '../../') for k, v in items.items()})
-            pmeta = {'title': html_lib.escape(parlays.title(sport, now_utc)), 'h1': html_lib.escape(f"{sports.seo_name(sp)} Parlay Picks Today"),
+            pmeta = {'title': html_lib.escape(parlays.title(sport, now_utc)), 'h1': html_lib.escape(f"{sports.seo_name(sp)} Parlay Picks {'This Week' if sp.get('schedule') == 'week' else 'Today'}"),
                      'section': 'picks', 'desc': html_lib.escape(parlays.desc(sport)), 'own_desc': True}
             pout = render_page(bare, 'sport', '', meta=pmeta, sport=sp, sport_body=best_bets.picks_tabs('__ROOT__/', sp['key'], on='parlays') + pbody)
             if not live and 'name="robots"' not in pout:
@@ -1500,6 +1500,12 @@ def write_parlay_hub(now_utc):
     os.makedirs(os.path.join(ROOT, parlay_hub.DIR), exist_ok=True)
     with open(os.path.join(ROOT, parlay_hub.DIR, 'index.html'), 'w', encoding='utf-8') as f:
         f.write(out)
+    for rel, (h1, _, sub) in parlay_hub.CALC_PAGES.items():   # the calculators' own pages (Chris, Dec 18)
+        cout = home.page(f'{h1} | Run To Your Bets', html_lib.unescape(sub), parlay_hub.calc_page_body(rel, '../'), status,
+                         depth='../').replace('__LOGO_SVG__', LOGO_SVG)
+        os.makedirs(os.path.join(ROOT, rel), exist_ok=True)
+        with open(os.path.join(ROOT, rel, 'index.html'), 'w', encoding='utf-8') as f:
+            f.write(cout)
     PL_LEGS.clear()
     PL_CARDS.clear()
 

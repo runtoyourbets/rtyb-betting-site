@@ -91,22 +91,45 @@ class ParlaysTest(unittest.TestCase):
         self.assertNotIn('of the time', html)                 # no win-chance line
         self.assertNotIn('WHY', html + ''.join(items.values()))   # no reason line under a leg
         self.assertIn('Anchor <span class="pl-kind">| Two-Team Parlay</span>', html)
-        self.assertIn('trends, streaks and data', html)
-        self.assertIn('straight bets', html)
-        self.assertIn('FAQPage', html)
-        self.assertIn('Can you parlay 1st Quarter bets?', html)
-        self.assertLessEqual(len(parlays.desc(Sp())), 165)
+        self.assertIn('How Do You Parlay?', html)             # under the cards, the Picks page's way (Chris, Dec 18)
+        self.assertLess(html.index('data-plset="all"'), html.index('How Do You Parlay?'))
+        self.assertIn('data-plby="type"', html)               # Bet by persona | Bet by parlay type
+        for k in parlays.TYPES_KEYS:                          # every kind's icon, on its pill and its tile
+            self.assertIn(f'data-plk="{k}"', html)
+        self.assertIn('RTYB 101</span>Read more', html)
+        self.assertNotIn('FAQPage', html)                      # the FAQ is in content/seo/{slug}__parlays.md now
         self.assertIn('data-plp="contrarian" aria-disabled="true"', html)   # a persona with nothing tonight is grayed
+
+    def test_an(self):
+        self.assertEqual([parlays.an(x) for x in ('NBA', 'NHL', 'NFL', 'MLB', 'WNBA', 'College Basketball')],
+                         ['an', 'an', 'an', 'an', 'a', 'a'])
+
+    def test_every_sport_has_its_seo_file(self):
+        import sports
+        for sp in sports.SPORTS:
+            path = os.path.join(ROOT, 'content', 'seo', f"{sp['slug']}__parlays.md")
+            self.assertTrue(os.path.exists(path), path)
+            with open(path, encoding='utf-8') as f:
+                md = f.read()
+            self.assertIn('PARLAYS_GUIDE', md)
+            self.assertNotRegex(md, r'\ba (NBA|NHL|NFL|MLB)\b')   # an NBA, an NHL (Chris, Dec 18)
 
     def test_hub(self):
         multi_legs = [dict(l, sport_obj=Sp(), sp_label='NBA', game='nba:' + l['game']) for l in self.legs]
         multi = {'all': parlays.build(multi_legs)}
         html, items = parlay_hub.body('../', multi, [(Sp(), {'all': parlays.build(self.legs)})], NOW)
-        for x in ('Parlay calculator', 'Round robin calculator', 'True odds', 'Vegas parlay card', 'Best multi-sport parlays',
-                  'Top parlay in each sport', 'FAQPage', '13 to 5', '+264'):
+        for x in ('Parlay calculator', 'Round robin calculator', 'Payouts', 'Vegas parlay card', 'Best multi-sport parlays',
+                  'Top parlay in each sport', '13 to 5', '+264', 'data-pc-tabs', 'parlay-calculator/', 'How Do You Parlay?'):
             self.assertIn(x, html)
+        self.assertIn('href="../parlays/" aria-current="page"', html)   # Picks | Parlays | Best Bets on the index too
         self.assertEqual(html.count('data-pv='), len(items))
         self.assertNotIn('__ROOT__', html)
+
+    def test_calc_pages(self):
+        for rel in parlay_hub.CALC_PAGES:
+            html = parlay_hub.calc_page_body(rel, '../')
+            self.assertIn('data-sg', html)                     # the -/+ button (phones have no minus key)
+            self.assertNotIn('__ROOT__', html)
 
     def test_payout_table_math(self):
         t = parlay_hub.table_html()

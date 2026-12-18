@@ -63,6 +63,31 @@ TYPES = [
      'A side and a total from one game and segment that point the same way.'),
 ]
 TYPE = {t[0]: t for t in TYPES}
+# Each kind's icon (Chris, Dec 18: an anchor, a triangle, a rocket, a five-piece wheel, a film clapper), line icons like the
+# personas'; colored by --pl-c (template.html .pl-ic: Anchor purple, Trifecta green, 10xer gold, Wheel --pl-wheel, Game Script orange)
+ICON_PATHS = {
+    'anchor': '<circle cx="12" cy="5" r="3"/><path d="M12 22V8M5 12H2a10 10 0 0 0 20 0h-3"/>',
+    'trifecta': '<path d="M12 3.5 21 19.5H3z"/>',
+    '10xer': ('<path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/>'
+              '<path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/>'
+              '<path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>'),
+    'wheel': ('<path stroke-width="1.8" d="M12.76 10.95L13.06 2.35A8.6 8.6 0 0 1 20.85 8.01ZM13.24 12.40L21.50 10.03A8.6 8.6 0 0 1 18.53 19.18Z'
+              'M12.00 13.30L16.81 20.43A8.6 8.6 0 0 1 7.19 20.43ZM10.76 12.40L5.47 19.18A8.6 8.6 0 0 1 2.50 10.03Z'
+              'M11.24 10.95L3.15 8.01A8.6 8.6 0 0 1 10.94 2.35Z"/>'),
+    'script': '<path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3ZM6.2 5.3l3.1 3.9M12.4 3.4l3.1 4M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/>',
+}
+
+
+def icon(k, cls='pl-ic'):
+    """The kind's icon in a span that carries its color (data-plk)."""
+    return (f'<span class="{cls}" data-plk="{k}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+            f'stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{ICON_PATHS[k]}</svg></span>')
+
+
+def an(lab):
+    """"an NBA", "an NHL", "a WNBA", "a College Basketball" (Chris, Dec 18)."""
+    return 'an' if lab[:1] in 'AEFHILMNORSX' and lab.split()[0].isupper() else 'a'
+
 REG = {}               # sport key -> sport object, for multi-sport legs read back from the store
 FREE = ('anchor',)     # the first Anchor under All is free; the rest are Premium
 esc = html.escape
@@ -326,7 +351,7 @@ def win_txt(price):
 def head_html(c, tag=''):
     _, name, kind, *_ = TYPE[c['type']]
     t = f'<span class="pl-tag pl-tag-premium">{tag}</span>' if tag else ''   # no Free badge (Chris, Dec 17)
-    return f'<div class="pl-h"><p class="pl-n">{esc(name)} <span class="pl-kind">| {esc(kind)}</span></p>{t}</div>'
+    return f'<div class="pl-h">{icon(c["type"])}<p class="pl-n">{esc(name)} <span class="pl-kind">| {esc(kind)}</span></p>{t}</div>'
 
 
 def card_html(sport, c, root, free=False):
@@ -361,46 +386,62 @@ def tip_span(label, body):
             f'<span class="tip-bubble" role="tooltip">{body}</span></span>')
 
 
-def how_row(attr='data-plt'):
-    """"How do you parlay?": the five parlay bettors as tiles (on a sport page they filter the cards)."""
-    tiles = ''
-    for k, name, n, line, long, built in TYPES:
-        tip = tip_span(name, f'{esc(long)}<br><br><b>How we build it:</b> {esc(built)}')
-        a = f' {attr}="{k}" role="button" tabindex="0" aria-pressed="false"' if attr else ''
-        tiles += (f'<div class="pl-type st-card"{a}><div class="pl-tt"><span class="pl-tn">{esc(name)}</span>{tip}</div>'
-                  f'<span class="pl-cnt">{esc(n)}</span><span class="pl-s">{esc(line)}</span></div>')
-    return f'<section class="pl-how"><h2 class="pl-h2">How do you parlay?</h2><div class="pl-types">{tiles}</div></section>'
+STORY = ('Every parlay bettor wants something different from a ticket. Some want to cash, some want the big number, some '
+         'want to sweat one game all night. Nobody builds the same ticket every day, and you don&rsquo;t have to. Whatever '
+         'works for you, works for you. Here&rsquo;s each one and how we build it.')
 
 
-def guide_html(lab):
-    out = '<h2>The five parlay bettors</h2>'
+def how_section(root, hub=False):
+    """"How Do You Parlay?" (Chris, Dec 18: under the cards, like the Picks page's "What Kind of Bettor Are You?"): a tile
+    for each kind (its icon, the one line, Today's parlays: filters the cards up top), then RTYB 101 Read more with the
+    five parlay bettors, their icons and how we build each."""
+    tiles, intros = '', ''
     for k, name, n, line, long, built in TYPES:
-        out += f'<h3>{esc(name)} ({esc(n)})</h3><p>{esc(long)}</p><p><b>How we build it:</b> {esc(built)}</p>'
-    return out
+        go = ('' if hub else f'<a class="bt-slink" href="#pl-by" onclick="if(window.rtybParlay){{rtybParlay(\'{k}\');return false}}">'
+              f'Today&rsquo;s {esc(name)} parlays &rarr;</a>')
+        tiles += (f'<div class="bt-card pl-tcard">{icon(k, "bt-ic pl-tic")}<div class="bt-sbody"><span class="bt-sname">{esc(name)}</span>'
+                  f'<span class="bt-sshort">{esc(n)}. {esc(line)}</span>{go}</div></div>')
+        intros += (f'<div class="bt-intro">{icon(k, "bt-ic")}<div><h4>{esc(name)} <span class="pl-kind">| {esc(n)}</span></h4>'
+                   f'<p>{esc(long)} <b>How we build it:</b> {esc(built)}</p></div></div>')
+    more = (f'<a class="bt-guide" href="{root}parlay-calculator/">Price your own ticket with the parlay calculator &rarr;</a>' if hub else
+            f'<a class="bt-guide" href="{root}{HUB}">Today&rsquo;s best multi-sport parlays, the calculators and payout tables &rarr;</a>')
+    return (f'<section class="bt pl-bt" id="how-to-parlay"><h2 class="bt-h">How Do You Parlay?</h2>'
+            f'<p class="bt-sub">Five ways to build a ticket. Every leg is one of our picks.</p><div class="bt-rest pl-rest">{tiles}</div>'
+            f'<details class="bt-how"><summary><span class="bt-101">RTYB 101</span>Read more</summary><p class="bt-story">{STORY}</p>'
+            f'<div class="bt-intros">{intros}</div><p class="bt-story">{more}</p></details></section>')
+
+
+def guide_rows():
+    """The five kinds as icon rows (the SEO block's PARLAYS_GUIDE line; the Picks pages' persona rows, .bt-howto)."""
+    rows = ''.join(f'<div class="bt-h-row">{icon(k, "bt-ic")}<div class="bt-h-txt"><b>{esc(name)} ({esc(n)})</b>'
+                   f'<p>{esc(line)} {esc(built)}</p></div></div>' for k, name, n, line, long, built in TYPES)
+    return f'<div class="bt-howto">{rows}</div>'
 
 
 SOURCE = ('Every leg is one of our picks, and every pick comes from our trends, streaks and data. '
           'It&rsquo;s up to you to fade or follow.')
-CAVEAT = ('We know straight bets are the better long-run play: every leg you add gives the book more edge. Parlays are here '
-          'because people bet them, so we do the work for you, putting the top plays from each sport together, '
-          'plus the best multi-sport parlays on the <a href="__ROOT__/parlays/">Parlays page</a>.')
 
 
-PL_JS = """<script>(function(){var r=document.getElementById('pl');if(!r)return;var set='all',type='';
+PL_JS = """<script>(function(){var r=document.getElementById('pl');if(!r)return;var set='all',type='',by='persona';
 function show(){r.querySelectorAll('.pl-set').forEach(function(s){var on=s.getAttribute('data-plset')===set;s.hidden=!on;if(!on)return;var n=0;
 s.querySelectorAll('.pl-card').forEach(function(c){var ok=!type||c.getAttribute('data-pl')===type;c.hidden=!ok;if(ok)n++;});
-var e=s.querySelector('.pl-empty');if(e)e.hidden=n>0;});
+var e=s.querySelector('.pl-empty');if(e)e.hidden=n>0;var t=s.querySelector('.pl-tempty');if(t)t.hidden=n>0||!type;if(e&&type)e.hidden=true;});
 r.querySelectorAll('[data-plp]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-plp')===set?'true':'false');});
-r.querySelectorAll('[data-plt]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-plt')===type?'true':'false');});}
-r.addEventListener('click',function(e){if(e.target.closest('.info-tip'))return;var p=e.target.closest('[data-plp]');
-if(p){if(p.getAttribute('aria-disabled')==='true')return;set=p.getAttribute('data-plp');show();return;}
-var t=e.target.closest('[data-plt]');if(t){var v=t.getAttribute('data-plt');type=type===v?'':v;show();}});
-r.addEventListener('keydown',function(e){if(e.key!=='Enter'&&e.key!==' ')return;var t=e.target.closest('[data-plt]');if(t&&!e.target.closest('.info-tip')){e.preventDefault();t.click();}});
+r.querySelectorAll('[data-plt]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-plt')===type?'true':'false');});
+r.querySelectorAll('[data-plby]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-plby')===by?'true':'false');});
+r.querySelectorAll('[data-plrow]').forEach(function(x){x.hidden=x.getAttribute('data-plrow')!==by;});}
+function tab(v){by=v;if(v==='persona')type='';else set='all';}
+window.rtybParlay=function(k){tab('type');type=k;show();var f=document.getElementById('pl-by');if(f)f.scrollIntoView({behavior:'smooth',block:'start'});};
+r.addEventListener('click',function(e){if(e.target.closest('.info-tip'))return;var b=e.target.closest('[data-plby]');if(b){tab(b.getAttribute('data-plby'));show();return;}
+var p=e.target.closest('[data-plp]');if(p){if(p.getAttribute('aria-disabled')==='true')return;set=p.getAttribute('data-plp');show();return;}
+var t=e.target.closest('[data-plt]');if(t){if(t.getAttribute('aria-disabled')==='true')return;type=t.getAttribute('data-plt');show();}});
 show();})();</script>"""
 
 
 def body(sport, sets, root, now_utc):
-    """(public html, {pv: Premium card html}). sets: {set key: {type: [card]}}, All first."""
+    """(public html, {pv: Premium card html}). sets: {set key: {type: [card]}}, All first.
+    The page (Chris, Dec 18, like the Picks page): Bet by persona | Bet by parlay type, the cards, How Do You Parlay? with
+    its RTYB 101 Read more; the H1's line and the About block (content/seo/{slug}__parlays.md) come from seo_text."""
     import bettor_types
     items, secs, pills = {}, '', ''
     lab = sports.seo_name(sport.sp)
@@ -429,25 +470,26 @@ def body(sport, sets, root, now_utc):
         what = ('' if k == 'all' else f'<p class="pl-setd">{esc(bettor_types.BY[k][2]) if k in bettor_types.BY else "Plays that fit 3+ personas and have the move."} '
                 f'Every leg below is a {esc(n)} play.</p>')
         msg = (f'No {esc(lab)} parlays yet. They&rsquo;re built from our picks once the lines are posted.' if k == 'all'
-               else f'Not enough {esc(n)} plays tonight for this one. Try All or another persona.')
+               else f'Not enough {esc(n)} plays today for this one. Try All or another persona.')
         secs += (f'<section class="pl-set" data-plset="{k}"{"" if k == "all" else " hidden"}>{what}<div class="pl-grid">{"".join(out)}</div>'
-                 f'<p class="fr-empty pl-empty"{"" if empty else " hidden"}>{msg}</p></section>')
-    filters = (f'<div class="tr-filters pk-filters pl-filters"><p class="pk-plab">Bet by persona</p>'
-               f'<div class="seg-toggle tr-frow" role="group" aria-label="Bet by persona">{pills}</div></div>')
-    about = (f'<section class="bb-sec pl-about">{guide_html(lab)}'
-             f'<h2>How our {esc(lab)} parlays are built</h2>'
-             '<p>Every leg is one of our own picks, so the reasons on the Picks page are the reasons here. A Best Bet goes first, '
-             'then 1st segment plays, then team totals, then full games. One leg per game (Game Script is the exception), no leg '
-             'priced worse than -250, and no pick in more than two parlays. On a big slate (8 or more games) you get up to three '
-             'Anchors and two Trifectas, with no leg used twice in the same kind.</p>'
-             '<p>Pick a persona and every parlay is rebuilt from that persona&rsquo;s plays only, the same personas as the Picks page. '
-             'Tap a parlay type above to see only that kind.</p>'
-             '<p>The win chance comes from the books&rsquo; own prices with their margin taken out. A parlay pays more because it wins '
-             f'less, and the book&rsquo;s edge grows with every leg you add. The <a href="{root}{HUB}">parlay calculator and payout tables</a> '
-             'show exactly how much.</p></section>')
-    import futures_pages
-    return (f'<div class="bb-hub pl-page" id="pl">{intro(sport)}<p class="pl-src">{SOURCE}</p>{how_row()}{filters}{secs}{about}{futures_pages.faq_block(faq(sport))}<p class="pl-cav">{CAVEAT}</p>'
+                 f'<p class="fr-empty pl-empty"{"" if empty else " hidden"}>{msg}</p>'
+                 f'<p class="fr-empty pl-tempty" hidden>None of this kind today. Our picks didn&rsquo;t line up for it.</p></section>')
+    have = {t for t in TYPES_KEYS if (sets.get('all') or {}).get(t)}
+    tpills = '<button type="button" class="seg-btn" data-plt="" aria-pressed="true"><span class="pk-pn pl-pn">All</span></button>'
+    for t, name, *_ in TYPES:
+        dis = '' if t in have else ' aria-disabled="true"'
+        tpills += (f'<button type="button" class="seg-btn pl-tbtn{"" if t in have else " pl-off"}" data-plt="{t}"{dis} aria-pressed="false" '
+                   f'title="{esc(name)}" aria-label="{esc(name)}">{icon(t)}<span class="pk-pn pl-pn">{esc(name)}</span></button>')
+    filters = (f'<div class="tr-filters pk-filters pl-filters" id="pl-by"><div class="seg-toggle pl-by" role="group" aria-label="Bet by">'
+               f'<button type="button" class="seg-btn" data-plby="persona" aria-pressed="true">Bet by persona</button>'
+               f'<button type="button" class="seg-btn" data-plby="type" aria-pressed="false">Bet by parlay type</button></div>'
+               f'<div class="seg-toggle tr-frow" data-plrow="persona" role="group" aria-label="Bet by persona">{pills}</div>'
+               f'<div class="seg-toggle tr-frow pl-trow" data-plrow="type" role="group" aria-label="Bet by parlay type" hidden>{tpills}</div></div>')
+    return (f'<div class="bb-hub pl-page" id="pl">{filters}{secs}{how_section(root)}'
             f'<p class="dp-21">21+ only. Gambling problem? Call 1-800-GAMBLER.</p></div>{PL_JS}'), items
+
+
+TYPES_KEYS = tuple(t[0] for t in TYPES)
 
 
 def seg_words(sp):
@@ -464,45 +506,6 @@ def title(sport, now_utc):
 def desc(sport):
     lab = sports.seo_name(sport.sp)
     return f"Today's {lab} parlay picks: {seg_words(sport.sp)} parlays, a round robin and same-game parlays, built from our {lab} picks. Filter by bettor type."[:165]
-
-
-def intro(sport):
-    lab = sports.seo_name(sport.sp)
-    segs = seg_words(sport.sp)
-    when = 'this week' if sport.sp.get('schedule') == 'week' else 'today'
-    return (f'<p class="pl-intro">Our {esc(lab)} parlay picks for {when}: {esc(segs)} parlays, a three-team parlay spread across '
-            f'the slate, a four-team long shot, a five-leg round robin and a same-game parlay, all built from our {esc(lab)} picks '
-            f'and rebuilt every refresh until the games start.</p>')
-
-
-def faq(sport):
-    """Each sport's own questions (FAQPage data), in its segments' words."""
-    lab = sports.seo_name(sport.sp)
-    segs = seg_words(sport.sp)
-    first = (sport.sp['segments'][0]['label'] if sport.sp.get('segments') else 'Full Game')
-    when = 'this week' if sport.sp.get('schedule') == 'week' else 'today'
-    return [
-        (f'What are the best {lab} parlays {when}?',
-         f'Our {lab} parlays are built from {when}\'s {lab} picks: the Anchor (two teams), the Trifecta (three), the 10xer '
-         f'(four, priced at +1000 or more), the Wheel (a five-leg round robin) and Game Script (a same-game parlay). They '
-         f'rebuild every refresh until the games start.'),
-        (f'Can you parlay {first} bets?',
-         f'Yes. Most sportsbooks let you parlay {first} spreads, totals and moneylines from different games with each other '
-         f'and with full-game bets. Mixing a {first} bet and a full-game bet from the same game is a same-game parlay, and the '
-         f'book prices it lower because the two move together.'),
-        (f'How much does a 2-team {lab} parlay pay?',
-         'At -110 on both legs a two-team parlay pays +264: a $100 bet wins $264. A common Vegas parlay card pays 13 to 5 '
-         '($260). The true odds, with the book\'s margin taken out, are 3 to 1.'),
-        (f'What is a {lab} round robin?',
-         'Every smaller parlay inside a bigger one. Our Wheel takes five legs and bets every 2, 3, 4 and 5-team parlay: 26 '
-         'tickets, so a missed leg still leaves winners.'),
-        ('Is a parlay the same as a combo?',
-         'Yes. Prediction markets call a parlay a combo: several outcomes on one ticket. Many list full-game sides and totals '
-         f'before {segs} lines.'),
-        (f'Where do these {lab} parlay picks come from?',
-         f'Every leg is one of our {lab} picks, and every pick comes from our trends, streaks and data. It\'s up to you to '
-         'fade or follow.'),
-    ]
 
 
 def store_path(key, day):

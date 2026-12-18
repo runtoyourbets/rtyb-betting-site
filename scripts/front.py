@@ -2609,7 +2609,7 @@ def hub_hero(S, st, pv, now_utc, root=''):
     if pv:
         return pv
     d = best_day(S, now_utc)
-    return (next_games(st) if st and st['layout'] == 'no_games' else '') + (best_hero(S, d, True) if d else '')
+    return (next_games(st) if st and st['layout'] == 'no_games' else '') + (best_hero(S, d, True, root) if d else '')
 
 
 def conf_row(S, root, hub):

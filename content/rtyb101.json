@@ -921,6 +921,89 @@
    },
    "saved": "2026-12-15T15:20Z",
    "published": "2026-12-15T15:20Z"
+  },
+  "parlays": {
+   "label": "Parlays",
+   "show": true,
+   "new": true,
+   "title": "Parlays",
+   "steps": [
+    {
+     "title": "Every leg is one of our picks",
+     "text": "Parlays are built from today's {sport} picks: the same trends, streaks and reasons. No leg is priced worse than -250, and no pick goes in more than two parlays."
+    },
+    {
+     "title": "Five ways to parlay",
+     "text": "Anchor (two teams), Trifecta (three), 10xer (four, +1000 or more), Wheel (a five-leg round robin) and Game Script (a same-game parlay). Each has its own icon and color."
+    },
+    {
+     "title": "Bet by persona",
+     "text": "Pick a persona and every parlay is rebuilt from that persona's plays only, the same personas as the Picks page."
+    },
+    {
+     "title": "Bet by parlay type",
+     "text": "Switch to Bet by parlay type to see one kind at a time. How Do You Parlay? at the bottom explains each one."
+    },
+    {
+     "title": "Read the card",
+     "text": "The price and what $100 wins, then each leg: the segment, the team and the bet, and its price."
+    },
+    {
+     "title": "Check the price",
+     "text": "Parlays rebuild every refresh until the games start. If a line has moved at your book, the payout moves with it."
+    }
+   ],
+   "tips": [
+    {
+     "text": "Straight bets cost you less over time: every leg you add gives the book more edge.",
+     "sports": []
+    },
+    {
+     "text": "Price your own ticket with the parlay calculator.",
+     "sports": []
+    }
+   ],
+   "live": {
+    "show": true,
+    "new": true,
+    "title": "Parlays",
+    "steps": [
+     {
+      "title": "Every leg is one of our picks",
+      "text": "Parlays are built from today's {sport} picks: the same trends, streaks and reasons. No leg is priced worse than -250, and no pick goes in more than two parlays."
+     },
+     {
+      "title": "Five ways to parlay",
+      "text": "Anchor (two teams), Trifecta (three), 10xer (four, +1000 or more), Wheel (a five-leg round robin) and Game Script (a same-game parlay). Each has its own icon and color."
+     },
+     {
+      "title": "Bet by persona",
+      "text": "Pick a persona and every parlay is rebuilt from that persona's plays only, the same personas as the Picks page."
+     },
+     {
+      "title": "Bet by parlay type",
+      "text": "Switch to Bet by parlay type to see one kind at a time. How Do You Parlay? at the bottom explains each one."
+     },
+     {
+      "title": "Read the card",
+      "text": "The price and what $100 wins, then each leg: the segment, the team and the bet, and its price."
+     },
+     {
+      "title": "Check the price",
+      "text": "Parlays rebuild every refresh until the games start. If a line has moved at your book, the payout moves with it."
+     }
+    ],
+    "tips": [
+     {
+      "text": "Straight bets cost you less over time: every leg you add gives the book more edge.",
+      "sports": []
+     },
+     {
+      "text": "Price your own ticket with the parlay calculator.",
+      "sports": []
+     }
+    ]
+   }
   }
  },
  "on_index": [

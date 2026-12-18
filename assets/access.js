@@ -1423,7 +1423,8 @@
   var onIndex = false;   // an all-sports index page (/picks/, /trends/...): shows only when listed in on_index (Chris, Dec 11)
   function pageKey() {
     if (document.querySelector('[data-plans-page]')) return '';
-    if (document.querySelector('[data-fu-hub]')) return 'futures';   // the /futures/ index only (Chris, Dec 15)
+    if (document.querySelector('[data-fu-hub]')) return 'futures';
+    if (document.querySelector('.pl-page')) return 'parlays';   // every parlay page and the calculators (Chris, Dec 18)   // the /futures/ index only (Chris, Dec 15)
     var path = location.pathname;
     if (document.getElementById('mx-h2h') || document.getElementById('mx-about')) return 'matchup';
     if (document.querySelector('.pk[data-pk-step]')) return 'picks';

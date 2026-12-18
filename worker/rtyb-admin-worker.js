@@ -240,7 +240,7 @@ function validateDefinitions(body) {
 }
 
 const RTYB101 = "content/rtyb101.json";
-const R101_PAGES = ["hub", "odds", "matchups", "picks", "trends", "streaks", "due", "stats", "splits", "days", "combos", "teams", "team", "matchup", "conferences", "futures"];
+const R101_PAGES = ["hub", "odds", "matchups", "picks", "trends", "streaks", "due", "stats", "splits", "days", "combos", "teams", "team", "matchup", "conferences", "futures", "parlays"];
 const R101_INDEX = ["picks", "trends", "streaks", "matchups", "odds", "stats"];   // all-sports index pages (Chris, Dec 11)
 const R101_SPORTS = ["nba", "nhl", "nfl", "ncaab", "ncaaf", "mlb", "wnba", "ncaabase"];
 

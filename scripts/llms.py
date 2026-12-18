@@ -54,7 +54,9 @@ def text(base):
                 link(base, 'tv/tomorrow/', 'Games on TV tomorrow', 'tomorrow\'s games and channels')]
     if os.path.exists(os.path.join(ROOT, 'parlays', 'index.html')):   # written by the build
         out += ['', '## Parlays', '',
-                link(base, 'parlays/', 'Parlay picks, parlay calculator and payout tables', 'the best multi-sport parlays and the top parlay in each sport from our picks, a parlay and round robin calculator with true odds, payouts at apps vs a Vegas parlay card')]
+                link(base, 'parlays/', 'Parlay picks, parlay calculator and payout tables', 'the best multi-sport parlays and the top parlay in each sport from our picks, a parlay and round robin calculator with true odds, payouts at apps vs a Vegas parlay card'),
+                link(base, 'parlay-calculator/', 'Parlay calculator', 'what any parlay pays, with the true odds and the book\'s edge when you add the other side of each leg'),
+                link(base, 'round-robin-calculator/', 'Round robin calculator', 'tickets, cost and the average return for 3 to 8 legs and any parlay sizes')]
     out += ['', '## Best Bets', '',
             link(base, 'best-bets/', 'Best Bets', 'one article per game: our bets, the story and the numbers behind them, graded at the posted price'),
             link(base, 'best-bets/cd/', 'CD', 'the author of the pro sports Best Bets')]
