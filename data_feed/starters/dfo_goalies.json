@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-18T01:37Z",
+ "fetched": "2026-12-18T02:03Z",
  "days": {
   "2026-12-17": [
    {
@@ -17,40 +17,6 @@
      "status": "confirmed",
      "news": "Swayman will start vs. St. Louis on Thursday.",
      "src": "Scott McLaughlin"
-    }
-   },
-   {
-    "away": "CGY",
-    "home": "TB",
-    "start": "2026-12-18T00:00:00.000Z",
-    "ag": {
-     "name": "Dustin Wolf",
-     "status": "confirmed",
-     "news": "Wolf will start in Tampa Bay on Thursday.",
-     "src": "Derek Wills"
-    },
-    "hg": {
-     "name": "Dennis Hildeby",
-     "status": "confirmed",
-     "news": "Hildeby will start vs. Calgary on Thursday.",
-     "src": "Erik Erlendsson"
-    }
-   },
-   {
-    "away": "LA",
-    "home": "PIT",
-    "start": "2026-12-18T00:00:00.000Z",
-    "ag": {
-     "name": "Darcy Kuemper",
-     "status": "confirmed",
-     "news": "Kuemper led the Kings onto the ice for warmups.",
-     "src": "Zach Dooley"
-    },
-    "hg": {
-     "name": "Sergei Murashov",
-     "status": "confirmed",
-     "news": "Murashov will start vs. Los Angeles on Thursday. a",
-     "src": "Josh Getzoff"
     }
    },
    {
@@ -85,6 +51,40 @@
      "status": "confirmed",
      "news": "Talbot will start on Thursday vs. Seattle.",
      "src": "Dave Maetzold"
+    }
+   },
+   {
+    "away": "LA",
+    "home": "PIT",
+    "start": "2026-12-18T00:00:00.000Z",
+    "ag": {
+     "name": "Darcy Kuemper",
+     "status": "confirmed",
+     "news": "Kuemper led the Kings onto the ice for warmups.",
+     "src": "Zach Dooley"
+    },
+    "hg": {
+     "name": "Sergei Murashov",
+     "status": "confirmed",
+     "news": "Murashov will start vs. Los Angeles on Thursday. a",
+     "src": "Josh Getzoff"
+    }
+   },
+   {
+    "away": "CGY",
+    "home": "TB",
+    "start": "2026-12-18T00:00:00.000Z",
+    "ag": {
+     "name": "Dustin Wolf",
+     "status": "confirmed",
+     "news": "Wolf will start in Tampa Bay on Thursday.",
+     "src": "Derek Wills"
+    },
+    "hg": {
+     "name": "Dennis Hildeby",
+     "status": "confirmed",
+     "news": "Hildeby will start vs. Calgary on Thursday.",
+     "src": "Erik Erlendsson"
     }
    },
    {
@@ -127,9 +127,9 @@
     "start": "2026-12-18T02:00:00.000Z",
     "ag": {
      "name": "Brandon Bussi",
-     "status": "likely",
-     "news": "Bussi was the first goalie off the ice at Carolina's morning skate.",
-     "src": "Brogan Houston"
+     "status": "confirmed",
+     "news": "Bussi led the Hurricanes onto the ice for warmups.",
+     "src": "@Canes"
     },
     "hg": {
      "name": "Karel Vejmelka",

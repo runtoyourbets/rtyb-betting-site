@@ -16334,12 +16334,13 @@
    "sel": "lo",
    "sport": "ncaab",
    "start": "2026-12-18T00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.9524
   },
   "ncaab|401920821|1h|total|hi": {
    "against": 0,
@@ -16762,13 +16763,14 @@
    "sel": "lo",
    "sport": "ncaab",
    "start": "2026-12-18T00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Under",
     "Rider",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "ncaab|401920956|game|total|hi": {
    "against": 0,
@@ -38458,6 +38460,164 @@
     "Rider",
     "Hot",
     "Road Weary"
+   ],
+   "tier": "A"
+  },
+  "nhl|2026020558|1p|ml3|tie": {
+   "against": 0,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "CAR",
+   "close": {
+    "line": null,
+    "price": 190
+   },
+   "clv": -0.0123,
+   "date": "2026-12-17",
+   "evidence": [
+    "E1",
+    "E3",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "2026020558",
+   "home": "UTA",
+   "id": "nhl|2026020558|1p|ml3|tie",
+   "line": null,
+   "lines": [
+    "CAR 1P ml3, season badge 45% (15-18) +9.85u",
+    "CAR 1P ml3, Last 10 50% (5-5) +4.45u",
+    "CAR 1P ml3, Last 10 50% (5-5) +4.45u"
+   ],
+   "mkt": "ml3",
+   "net": 4,
+   "other": null,
+   "pick": "1P Tie (3-Way)",
+   "posted": "2026-12-17T05:23Z",
+   "price": 180,
+   "says": [
+    "CAR has been tied after the 1st period in 15 of 33 this season (45%).",
+    "CAR has been tied after the 1st period in 5 of its last 10 (50%)."
+   ],
+   "seg": "1p",
+   "sel": "tie",
+   "sport": "nhl",
+   "start": "2026-12-18T02:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "nhl|2026020558|1p|total|hi": {
+   "against": 0,
+   "agree": 5,
+   "align": "Aligned",
+   "away": "CAR",
+   "close": {
+    "line": 1.5,
+    "price": -150
+   },
+   "clv": 0.0,
+   "clv_line": 0.0,
+   "date": "2026-12-17",
+   "evidence": [
+    "E4",
+    "E3",
+    "E1",
+    "E3",
+    "E8"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "2026020558",
+   "home": "UTA",
+   "id": "nhl|2026020558|1p|total|hi",
+   "line": 1.5,
+   "lines": [
+    "CAR 1P total, 5 straight O",
+    "CAR 1P total, Last 10 70% (7-3) +2.10u",
+    "UTA 1P total, leans O 24 of 36"
+   ],
+   "mkt": "total",
+   "net": 6,
+   "other": null,
+   "pick": "1P Over 1.5",
+   "posted": "2026-12-17T05:23Z",
+   "price": -150,
+   "says": [
+    "CAR has gone Over in 5 straight 1st periods.",
+    "UTA has gone Over in the 1st period in 24 of 36 this season.",
+    "CAR has gone Over in the 1st period in 7 of its last 10 (70%).",
+    "UTA has gone Over in the 1st period in 7 of its last 10 (70%).",
+    "Season scoring averages project 2.0 in the 1st period, against a total of 1.5."
+   ],
+   "seg": "1p",
+   "sel": "hi",
+   "sport": "nhl",
+   "start": "2026-12-18T02:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "A"
+  },
+  "nhl|2026020558|game|ml|away": {
+   "against": 0,
+   "agree": 5,
+   "align": "Aligned",
+   "away": "CAR",
+   "close": {
+    "line": null,
+    "price": -182
+   },
+   "clv": -0.0037,
+   "date": "2026-12-17",
+   "evidence": [
+    "E1",
+    "E4",
+    "E5",
+    "E3",
+    "E6"
+   ],
+   "evidence_against": [],
+   "for": 8,
+   "game": "2026020558",
+   "home": "UTA",
+   "id": "nhl|2026020558|game|ml|away",
+   "line": null,
+   "lines": [
+    "CAR GAME ml, season badge 79% (26-7) +5.14u",
+    "CAR GAME ml, 5 straight W",
+    "League: Fade big underdogs 74% (134-47) +16.58u"
+   ],
+   "mkt": "ml",
+   "net": 8,
+   "other": null,
+   "pick": "CAR Game ML",
+   "posted": "2026-12-17T05:23Z",
+   "price": -185,
+   "says": [
+    "CAR has won in 26 of 33 this season (79%).",
+    "CAR has won 5 straight games.",
+    "League trend: fading big underdogs is 134-47 (74%) this season.",
+    "CAR has won in 9 of its last 10 (90%).",
+    "UTA has won in just 2 of 8 in a 3rd game in 4 nights."
+   ],
+   "seg": "game",
+   "sel": "away",
+   "sport": "nhl",
+   "start": "2026-12-18T02:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider",
+    "Hot",
+    "Tired"
    ],
    "tier": "A"
   }
