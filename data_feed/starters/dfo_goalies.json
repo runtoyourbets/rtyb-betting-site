@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-17T23:33Z",
+ "fetched": "2026-12-17T23:53Z",
  "days": {
   "2026-12-17": [
    {
@@ -82,8 +82,8 @@
     },
     "hg": {
      "name": "Logan Thompson",
-     "status": "likely",
-     "news": "Thompson is expected to start vs. Detroit on Thursday.",
+     "status": "confirmed",
+     "news": "Thompson will start Thursday vs. the Red Wings.",
      "src": "Sammi Silber"
     }
    },
