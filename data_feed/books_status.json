@@ -55,7 +55,7 @@
   "121": {
    "coverage": {
     "nba": 51,
-    "ncaab": 6,
+    "ncaab": 7,
     "ncaaf": 100,
     "nfl": 100,
     "nhl": 100
@@ -237,7 +237,7 @@
   "bovada": {
    "coverage": {
     "nba": 98,
-    "ncaab": 91,
+    "ncaab": 92,
     "ncaaf": 100,
     "nfl": 100,
     "nhl": 100
