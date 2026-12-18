@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-18T16:53Z",
+ "fetched": "2026-12-18T17:13Z",
  "days": {
   "2026-12-18": [
    {
@@ -65,9 +65,9 @@
     },
     "hg": {
      "name": "Joonas Korpisalo",
-     "status": "likely",
-     "news": "Korpisalo was the first goalie off the ice at New York's morning skate on Friday.",
-     "src": "Colin Stephenson"
+     "status": "confirmed",
+     "news": "Korpisalo will start vs. Nashville on Friday.",
+     "src": "Andrew Crane"
     }
    },
    {
@@ -76,9 +76,9 @@
     "start": "2026-12-19T00:30:00.000Z",
     "ag": {
      "name": "Jakub Dobes",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Dobes will start in Buffalo on Friday.",
+     "src": "Marc Denis"
     },
     "hg": {
      "name": "Colten Ellis",
