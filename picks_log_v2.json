@@ -10289,6 +10289,58 @@
    "tier": "B",
    "units": -1.0
   },
+  "ncaab|401909691|1h|total|lo": {
+   "against": 0,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "grambling-tigers",
+   "close": {
+    "line": 70.5,
+    "price": -110
+   },
+   "clv": 0.0,
+   "clv_line": 0.0,
+   "date": "2026-12-17",
+   "evidence": [
+    "E1",
+    "E1",
+    "E3",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401909691",
+   "home": "duke-blue-devils",
+   "id": "ncaab|401909691|1h|total|lo",
+   "line": 70.5,
+   "lines": [
+    "DUKE 1H total, season badge 90% (9-1) +7.25u",
+    "GRAM 1H total, leans U 5 of 8",
+    "DUKE 1H total, Last 10 90% (9-1) +7.25u"
+   ],
+   "mkt": "total",
+   "net": 5,
+   "other": null,
+   "pick": "1H Under 70.5",
+   "posted": "2026-12-17T05:23Z",
+   "price": -110,
+   "says": [
+    "DUKE has gone Under in the 1st half in 9 of 10 this season (90%).",
+    "GRAM has gone Under in the 1st half in 5 of 8 this season.",
+    "Matchup: both teams lean Under in the 1st half (Lockdown).",
+    "DUKE has gone Under in the 1st half in 9 of its last 10 (90%)."
+   ],
+   "seg": "1h",
+   "sel": "lo",
+   "sport": "ncaab",
+   "start": "2026-12-18T01:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Hot"
+   ],
+   "tier": "B"
+  },
   "ncaab|401909701|1h|total|hi": {
    "against": 1,
    "agree": 6,
@@ -17911,6 +17963,58 @@
    ],
    "tier": "B",
    "units": -1.0
+  },
+  "ncaab|401921163|1h|total|lo": {
+   "against": 0,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "north-carolina-aandt-aggies",
+   "close": {
+    "line": 67.5,
+    "price": -110
+   },
+   "clv": 0.0,
+   "clv_line": 2.0,
+   "date": "2026-12-17",
+   "evidence": [
+    "E1",
+    "E1",
+    "E3",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "401921163",
+   "home": "howard-bison",
+   "id": "ncaab|401921163|1h|total|lo",
+   "line": 69.5,
+   "lines": [
+    "NCAT 1H total, season badge 75% (6-2) +3.26u",
+    "HOW 1H total, season badge 73% (8-3) +4.16u",
+    "HOW 1H total, Last 10 70% (7-3) +3.49u"
+   ],
+   "mkt": "total",
+   "net": 6,
+   "other": null,
+   "pick": "1H Under 69.5",
+   "posted": "2026-12-17T05:23Z",
+   "price": -110,
+   "says": [
+    "NCAT has gone Under in the 1st half in 6 of 8 this season (75%).",
+    "HOW has gone Under in the 1st half in 8 of 11 this season (73%).",
+    "Matchup: both teams lean Under in the 1st half (Lockdown).",
+    "HOW has gone Under in the 1st half in 7 of its last 10 (70%)."
+   ],
+   "seg": "1h",
+   "sel": "lo",
+   "sport": "ncaab",
+   "start": "2026-12-18T01:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Hot"
+   ],
+   "tier": "A"
   },
   "ncaab|401921246|1h|ats|home": {
    "against": 0,

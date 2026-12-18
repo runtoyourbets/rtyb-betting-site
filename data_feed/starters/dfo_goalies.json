@@ -1,22 +1,22 @@
 {
- "fetched": "2026-12-18T00:33Z",
+ "fetched": "2026-12-18T00:53Z",
  "days": {
   "2026-12-17": [
    {
-    "away": "STL",
-    "home": "BOS",
+    "away": "LA",
+    "home": "PIT",
     "start": "2026-12-18T00:00:00.000Z",
     "ag": {
-     "name": "Joel Hofer",
+     "name": "Darcy Kuemper",
      "status": "confirmed",
-     "news": "Hofer will start in Boston on Thursday.",
-     "src": "Jeremy Rutherford"
+     "news": "Kuemper led the Kings onto the ice for warmups.",
+     "src": "Zach Dooley"
     },
     "hg": {
-     "name": "Jeremy Swayman",
+     "name": "Sergei Murashov",
      "status": "confirmed",
-     "news": "Swayman will start vs. St. Louis on Thursday.",
-     "src": "Scott McLaughlin"
+     "news": "Murashov will start vs. Los Angeles on Thursday. a",
+     "src": "Josh Getzoff"
     }
    },
    {
@@ -34,23 +34,6 @@
      "status": "confirmed",
      "news": "Hildeby will start vs. Calgary on Thursday.",
      "src": "Erik Erlendsson"
-    }
-   },
-   {
-    "away": "LA",
-    "home": "PIT",
-    "start": "2026-12-18T00:00:00.000Z",
-    "ag": {
-     "name": "Darcy Kuemper",
-     "status": "confirmed",
-     "news": "Kuemper led the Kings onto the ice for warmups.",
-     "src": "Zach Dooley"
-    },
-    "hg": {
-     "name": "Sergei Murashov",
-     "status": "confirmed",
-     "news": "Murashov will start vs. Los Angeles on Thursday. a",
-     "src": "Josh Getzoff"
     }
    },
    {
@@ -85,6 +68,23 @@
      "status": "confirmed",
      "news": "Talbot will start on Thursday vs. Seattle.",
      "src": "Dave Maetzold"
+    }
+   },
+   {
+    "away": "STL",
+    "home": "BOS",
+    "start": "2026-12-18T00:00:00.000Z",
+    "ag": {
+     "name": "Joel Hofer",
+     "status": "confirmed",
+     "news": "Hofer will start in Boston on Thursday.",
+     "src": "Jeremy Rutherford"
+    },
+    "hg": {
+     "name": "Jeremy Swayman",
+     "status": "confirmed",
+     "news": "Swayman will start vs. St. Louis on Thursday.",
+     "src": "Scott McLaughlin"
     }
    },
    {
