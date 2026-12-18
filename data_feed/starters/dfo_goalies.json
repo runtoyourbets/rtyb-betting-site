@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-18T15:23Z",
+ "fetched": "2026-12-18T15:44Z",
  "days": {
   "2026-12-18": [
    {
@@ -48,9 +48,9 @@
     },
     "hg": {
      "name": "Joseph Woll",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Woll will start vs. Detroit on Friday.",
+     "src": "Will James"
     }
    },
    {
@@ -82,9 +82,9 @@
     },
     "hg": {
      "name": "Colten Ellis",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "likely",
+     "news": "Ellis is in the starter's crease at Buffalo's morning skate on Friday.",
+     "src": "Rachel Lenzi"
     }
    },
    {
