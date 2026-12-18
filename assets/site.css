@@ -4378,8 +4378,9 @@
   .bbs-swl { position: absolute; right: 0; top: calc(100% + 6px); z-index: 30; display: flex; flex-direction: column; gap: 4px; padding: 8px; background: var(--panel); border: 1px solid var(--card-border); border-radius: 12px; min-width: 170px; }
   .bbs-swl .bbs-sp { border-color: transparent; }
   .bbs-swl .bbs-sp.on { border-color: var(--accent); }
+  .bbs-pill { white-space: nowrap; }
   @media (max-width: 760px) {
-    .bbs-bar { flex-wrap: nowrap; }
+    .bbs-bar { gap: 8px; }
     .bbs-sw { display: none; }
     .bbs-swm { display: block; flex: none; }
     .bbs-bar .bbs-pill { padding: 6px 10px; }
