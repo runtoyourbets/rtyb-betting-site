@@ -13,7 +13,7 @@ on:
   push:
     branches: [main]
   workflow_run:
-    workflows: ["Refresh RTYB data and publish", "Draft a Preview (admin Redraft / Draft now)", "The Odds API", "Telegram post", "Seasons (archive scores, CFL probe)"]
+    workflows: ["Refresh RTYB data and publish", "Publish Best Bets", "Draft a Preview (admin Redraft / Draft now)", "The Odds API", "Telegram post", "Seasons (archive scores, CFL probe)"]
     types: [completed]
   workflow_dispatch:
 

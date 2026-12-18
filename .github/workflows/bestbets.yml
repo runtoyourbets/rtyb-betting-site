@@ -1,0 +1,50 @@
+# Best Bets' quick publish (Chris, Dec 18): an article saved or published in admin goes up in a few minutes instead of
+# waiting behind a full refresh (it took 50 minutes on Dec 18). Builds only the Best Bets pages
+# (scripts/publish_best_bets.py); Home's and the hubs' Today's Best Bets rows come with the next refresh.
+name: Publish Best Bets
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'content/best-bets/**'
+      - 'assets/best-bets/**'
+      - 'content/best_bets_settings.json'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+# one at a time; a newer save waits and replaces any older one still waiting (it builds from the newest main anyway)
+concurrency:
+  group: rtyb-bestbets
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out the newest main
+        uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build the Best Bets pages
+        run: python3 scripts/publish_best_bets.py
+      - name: Commit and push
+        run: |
+          git config user.name "rtyb-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git checkout -- seo_updated_log.json 2>/dev/null || true   # the refresh keeps that log
+          git add -A
+          if git diff --cached --quiet; then echo "No changes."; exit 0; fi
+          git commit -q -m "Best Bets quick publish $(date -u +'%Y-%m-%d %H:%M UTC')"
+          for i in 1 2 3 4 5; do
+            if git push -q origin HEAD:main; then exit 0; fi
+            git pull -q --rebase -X theirs origin main || { git rebase --abort; git reset -q --hard origin/main; python3 scripts/publish_best_bets.py; git checkout -- seo_updated_log.json 2>/dev/null || true; git add -A; git commit -q -m "Best Bets quick publish $(date -u +'%Y-%m-%d %H:%M UTC')" || exit 0; }
+            sleep 5
+          done
+          exit 1

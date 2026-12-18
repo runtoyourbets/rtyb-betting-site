@@ -1314,6 +1314,9 @@ def retire_previews():
     return n
 
 
+BB_DIRS = []   # the Best Bets pages this run wrote (scripts/publish_best_bets.py finishes only these)
+
+
 def write_best_bets(template, now_utc):
     """Best Bets (scripts/best_bets.py): every live article, the hubs, CD's page, forwards for articles
     taken down, and the admin's queue (ops-n2viaz/bestbets.json)."""
@@ -1338,6 +1341,7 @@ def write_best_bets(template, now_utc):
         os.makedirs(os.path.join(ROOT, d), exist_ok=True)
         with open(os.path.join(ROOT, d, 'index.html'), 'w', encoding='utf-8') as f:
             f.write(out)
+        BB_DIRS.append(d.strip('/') + '/' if d.strip('/') else '')
         n += 1
     for old, hub in best_bets.taken_down(now_utc):
         write_stub(old, hub)

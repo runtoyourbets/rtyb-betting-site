@@ -415,9 +415,11 @@ def write_sitemaps(base, urls):
         f.write('</sitemapindex>\n')
 
 
-def finish():
+def finish(only=None):
     """Share tags, canonical and analytics on every page; footer links;
-    sitemap.xml and robots.txt. Returns the sitemap's URL count."""
+    sitemap.xml and robots.txt. Returns the sitemap's URL count.
+    only: a set of page dirs to finish (Best Bets' quick publish, Chris Dec 18): just those pages and
+    sitemap-news.xml; the sitemaps, robots.txt and llms.txt wait for the next full refresh."""
     import preview
     import seo_text
     base, snippet, urls = site_url(), analytics(), []
@@ -434,12 +436,16 @@ def finish():
         lastmod[a['rel'].strip('/')] = a['updated'].date().isoformat()
     rels, h1s = list(pages()), {}
     for rel in rels:
+        if only is not None and rel not in only:
+            continue
         with open(os.path.join(ROOT, rel, 'index.html'), encoding='utf-8') as f:
             m = re.search(r'<h1[^>]*>(.*?)</h1>', f.read(), re.S)
         if m:
             h1s[rel] = html.unescape(re.sub(r'<[^>]+>', '', m.group(1))).strip()
     text = seo_text.Pass(set(rels), h1s, preview.SEO_INFO)   # content/seo: titles, descriptions, About blocks
     for rel in rels:
+        if only is not None and rel not in only:
+            continue
         path = os.path.join(ROOT, rel, 'index.html')
         with open(path, encoding='utf-8') as f:
             page_html = f.read()
@@ -461,6 +467,9 @@ def finish():
                 f.write(out)
         if rel.split('/')[0] in SITEMAP_TOP and 'content="noindex"' not in out:
             urls.append((base + rel, lastmod.get(rel.strip('/'))))
+    if only is not None:
+        news_sitemap.write(base)
+        return len(urls)
     write_sitemaps(base, urls)
     with open(os.path.join(ROOT, 'robots.txt'), 'w', encoding='utf-8') as f:
         f.write(f'User-agent: *\nAllow: /\n\nSitemap: {base}sitemap.xml\nSitemap: {base}{news_sitemap.FILE}\n')

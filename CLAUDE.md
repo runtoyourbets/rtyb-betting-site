@@ -682,6 +682,11 @@ Preview is retired (site_settings PREVIEW_LIVE false): every /preview/ and /{spo
   days' best games by the queue's score (trends, Line Check moves, bowls), up to cap per day, 2 a run; the headline is
   made in code, Claude writes the dek, the Quick Summary, Beyond the Numbers and The Numbers Behind Our Lean in the
   staff's voice (content/best_bets_writing_guide.md); a redraft keeps the bets, the image and a written Beyond the Numbers.
+- Quick publish (Chris, Dec 18: an article took 50 minutes behind a full refresh): .github/workflows/bestbets.yml runs
+  scripts/publish_best_bets.py on any push to content/best-bets/ or assets/best-bets/: only the Best Bets pages
+  (build_site.write_best_bets, BB_DIRS) and seo.finish(only=...) for those pages and sitemap-news.xml, about a minute,
+  then Publish site (pages.yml's workflow_run list). Home's and the hubs' rows, the sitemaps and llms.txt come with the
+  next refresh.
 - Analytics (scripts/betfade_client.js, the old name): GA on every page; articles send best_bets_view and
   best_bets_click, cards best_bets_card.
 - No record anywhere (Chris, Dec 16: "just editorial content that we're trying to hook people with... images and my thoughts"):
