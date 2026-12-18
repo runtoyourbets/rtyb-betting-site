@@ -17,6 +17,11 @@ picked in the admin afterwards, so never name a bet or a side to play.
   full game comes after.
 - Only facts in the packet: no injuries, quotes or news that aren't in it.
 - No hype words and no guarantees. No disclaimers; the site has its own.
+- Never write about lineups, goalies or starters not being confirmed, or tell the reader to check
+  them before betting (Chris, Dec 18). Write the article as it stands; if a confirmed starter
+  matters (a backup goalie, an out star), say it as a fact.
+- Name only 1 or 2 players or coaches in Beyond the Numbers (Chris, Dec 18): the ones the story
+  turns on. Never list a starting five or a whole injury report.
 - Plain hyphens only; never en or em dashes. Write "Run To Your Bets", never "RTYB".
 - Write for search too: use both teams' names and the segment words ("1st quarter", "1st half")
   naturally in the dek and the first paragraph.
