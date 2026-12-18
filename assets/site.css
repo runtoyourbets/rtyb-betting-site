@@ -1476,6 +1476,11 @@
   .pl-story-by { margin: 0; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); font-style: italic; color: var(--text-muted); }
   .pl-story-b p { margin: 0 0 10px; font-family: var(--ff-read); font-size: var(--fs-body); font-weight: var(--fw-body); line-height: var(--lh-read); color: var(--text); max-width: 760px; }
   .pl-hsec .ix-sport .ix-week { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); text-transform: none; }
+  /* a persona's or a parlay type's header and definition (Chris, Dec 18: like Picks); under a type, the cards drop their icon and name */
+  .pl-th { display: flex; align-items: center; gap: 8px; margin: 4px 0 4px; text-transform: uppercase; }
+  .pl-th .pl-kind { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); text-transform: none; color: var(--text-muted); }
+  .pl-thead[hidden] { display: none; }
+  #pl[data-pltype] .pl-card .pl-h .pl-ic, #pl[data-pltype] .pl-card .pl-h .pl-n, #pl[data-pltype] .pl-card .acc-plh .pl-ic, #pl[data-pltype] .pl-card .acc-plh .pl-n { display: none; }
   .pl-mrow { margin: 0 0 18px; }
   .pl-mh { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-family: var(--ff-display); font-size: var(--fs-section); font-weight: var(--fw-section); text-transform: uppercase; color: var(--text); }
   .pl-mh .pl-kind { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); text-transform: none; color: var(--text-muted); }

@@ -462,7 +462,8 @@ var e=s.querySelector('.pl-empty');if(e)e.hidden=n>0;var t=s.querySelector('.pl-
 r.querySelectorAll('[data-plp]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-plp')===set?'true':'false');});
 r.querySelectorAll('[data-plt]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-plt')===type?'true':'false');});
 r.querySelectorAll('[data-plby]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-plby')===by?'true':'false');});
-r.querySelectorAll('[data-plrow]').forEach(function(x){x.hidden=x.getAttribute('data-plrow')!==by;});}
+r.querySelectorAll('[data-plrow]').forEach(function(x){x.hidden=x.getAttribute('data-plrow')!==by;});
+r.querySelectorAll('[data-plth]').forEach(function(h){h.hidden=h.getAttribute('data-plth')!==type;});if(type)r.setAttribute('data-pltype',type);else r.removeAttribute('data-pltype');}
 function tab(v){by=v;if(v==='persona')type='';else set='all';}
 window.rtybParlay=function(k){tab('type');type=k;show();var f=document.getElementById('pl-by');if(f)f.scrollIntoView({behavior:'smooth',block:'start'});};
 r.addEventListener('click',function(e){if(e.target.closest('.info-tip'))return;var b=e.target.closest('[data-plby]');if(b){tab(b.getAttribute('data-plby'));show();return;}
@@ -500,8 +501,13 @@ def body(sport, sets, root, now_utc):
         ttl = '' if k == 'all' else f' title="{esc(n)}"'
         pills += (f'<button type="button" class="seg-btn{" pl-off" if off else ""}" data-plp="{k}"{off} aria-pressed="{"true" if k == "all" else "false"}"'
                   f'{ttl}>{ic}<span class="pk-pn">{esc(n)}</span></button>')
-        what = ('' if k == 'all' else f'<p class="pl-setd">{esc(bettor_types.BY[k][2]) if k in bettor_types.BY else "Plays that fit 3+ personas and have the move."} '
+        # the persona's own header and its definition, as on Picks (Chris, Dec 18)
+        what = ('' if k == 'all' else f'<h2 class="pk-th pl-th">{ic}{esc(n)} parlays</h2><p class="pl-setd">'
+                f'{esc(bettor_types.BY[k][2]) if k in bettor_types.BY else "Plays that fit 3+ personas and have the move."} '
                 f'Every leg below is a {esc(n)} play.</p>')
+        if k == 'all':   # Parlay Type: the type's header and definition; the cards under it drop their own icon and name
+            what = ''.join(f'<div class="pl-thead" data-plth="{t}" hidden><h2 class="pk-th pl-th">{icon(t)}{esc(tn)} <span class="pl-kind">| {esc(tk)}</span></h2>'
+                           f'<p class="pl-setd">{esc(tl)} {esc(tw)}</p></div>' for t, tn, tk, tl, _st, tw in TYPES)
         msg = (f'No {esc(lab)} parlays yet. They&rsquo;re built from our picks once the lines are posted.' if k == 'all'
                else f'Not enough {esc(n)} plays today for this one. Try All or another persona.')
         secs += (f'<section class="pl-set" data-plset="{k}"{"" if k == "all" else " hidden"}>{what}<div class="pl-grid" data-acc-sport="{esc(lab)}">{"".join(out)}</div>'

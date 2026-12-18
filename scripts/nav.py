@@ -155,7 +155,7 @@ def index_row(base, key, sps):
         on = PARLAY_ON[key]
         links = (f'<a class="hr2-link" href="{base}parlays/"{CUR if on == "all" else ""}>All</a>' + ''.join(
             f'<a class="hr2-link{"" if sp["key"] in live else " hr2-off"}" href="{base}{sp["slug"]}/parlays/">{icons.sport_icon(sp)}{_names(sp)}</a>'
-            for sp in sps if sp['key'] in parlays.SPORTS)
+            for sp in sps if sp['key'] in parlays.SPORTS and sp['key'] in live)   # in season only, so Multi-Sport fits (Chris, Dec 18)
             + f'<a class="hr2-link" href="{base}parlays/multi-sport/"{CUR if on == "multi" else ""}>Multi-Sport</a>')
         return (f'<div class="hr2"><div class="hr2-inner"><p class="hr2-label">Picks</p>'
                 f'<nav class="hr2-links hr2-sports{" hr2-many" if n > 4 else ""}" aria-label="Parlays by sport">{links}</nav></div></div>')
