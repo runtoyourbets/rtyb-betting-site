@@ -3204,8 +3204,9 @@
     var mo = prem.filter(function(r) { return r.billing_interval !== 'year'; }).length, yr = prem.length - mo;
     var mrr = mo * MB_PRICE.month + yr * MB_PRICE.year / 12;
     var week = Date.now() - 7 * 864e5;
-    var fresh = all.filter(function(r) { return r.created_at && new Date(r.created_at) >= week; }).length;
-    var real = all.filter(function(r) { return !mbMe(r); });
+    var fresh = all.filter(function(r) { return !mbMe(r); }).filter(function(r) { return r.created_at && new Date(r.created_at) >= week; }).length;
+    // Chris, Dec 18: Members and the rates leave out his own accounts and comps
+    var real = all.filter(function(r) { return !mbMe(r) && mbStatus(r) !== 'comp'; });
     var paid = real.filter(mbPaying).length;
     var conv = real.length ? Math.round(paid / real.length * 100) : 0;
     var lastWeek = Date.now() - 14 * 864e5;
@@ -3220,7 +3221,7 @@
     var issues = prem.filter(function(r) { return r.subscription_status && r.subscription_status !== 'active' && r.subscription_status !== 'trialing'; }).length;
     var box = function(k, v, s) { return '<div class="mb-tot"><div class="k">' + k + '</div><div class="v">' + v + '</div><div class="s">' + (s || '&nbsp;') + '</div></div>'; };
     document.getElementById('mbTotals').innerHTML =
-      box('Members', all.length, fresh + ' new this week') +
+      box('Members', real.length, 'Not counting you or comps') +
       box('Premium', all.filter(function(r) { return mbStatus(r) === 'premium'; }).length, mo + ' monthly, ' + yr + ' yearly paying') +
       box('Free', all.filter(function(r) { return mbStatus(r) === 'free'; }).length, '') +
       box('Comp', comps.length, 'Premium at no charge') +
