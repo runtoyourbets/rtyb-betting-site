@@ -18604,6 +18604,58 @@
    "tier": "A",
    "units": 0.9091
   },
+  "ncaab|401921828|1h|total|lo": {
+   "against": 0,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "southern-indiana-screaming-eagles",
+   "close": {
+    "line": 71.5,
+    "price": -110
+   },
+   "clv": 0.0,
+   "clv_line": 0.0,
+   "date": "2026-12-18",
+   "evidence": [
+    "E1",
+    "E3",
+    "E1",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401921828",
+   "home": "vanderbilt-commodores",
+   "id": "ncaab|401921828|1h|total|lo",
+   "line": 71.5,
+   "lines": [
+    "USI 1H total, season badge 70% (7-3) +3.30u",
+    "USI 1H total, Last 10 70% (7-3) +3.30u",
+    "VAN 1H total, leans U 7 of 11"
+   ],
+   "mkt": "total",
+   "net": 5,
+   "other": null,
+   "pick": "1H Under 71.5",
+   "posted": "2026-12-18T20:21Z",
+   "price": -110,
+   "says": [
+    "USI has gone Under in the 1st half in 7 of 10 this season (70%).",
+    "VAN has gone Under in the 1st half in 7 of 11 this season.",
+    "Matchup: both teams lean Under in the 1st half (Lockdown).",
+    "USI has gone Under in the 1st half in 7 of its last 10 (70%)."
+   ],
+   "seg": "1h",
+   "sel": "lo",
+   "sport": "ncaab",
+   "start": "2026-12-18T22:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Hot"
+   ],
+   "tier": "B"
+  },
   "ncaab|401921874|game|ats|away": {
    "against": 0,
    "agree": 4,
