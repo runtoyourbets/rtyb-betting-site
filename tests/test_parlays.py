@@ -93,6 +93,9 @@ class ParlaysTest(unittest.TestCase):
         self.assertIn('Anchor <span class="pl-kind">| Two-Team Parlay</span>', html)
         self.assertIn('trends, streaks and data', html)
         self.assertIn('straight bets', html)
+        self.assertIn('FAQPage', html)
+        self.assertIn('Can you parlay 1st Quarter bets?', html)
+        self.assertLessEqual(len(parlays.desc(Sp())), 165)
         self.assertIn('data-plp="contrarian" aria-disabled="true"', html)   # a persona with nothing tonight is grayed
 
     def test_hub(self):

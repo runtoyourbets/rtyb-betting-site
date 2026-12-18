@@ -433,7 +433,8 @@ def body(sport, sets, root, now_utc):
              '<p>The win chance comes from the books&rsquo; own prices with their margin taken out. A parlay pays more because it wins '
              f'less, and the book&rsquo;s edge grows with every leg you add. The <a href="{root}{HUB}">parlay calculator and payout tables</a> '
              'show exactly how much.</p></section>')
-    return (f'<div class="bb-hub pl-page" id="pl"><p class="pl-src">{SOURCE}</p>{how_row()}{filters}{secs}{about}<p class="pl-cav">{CAVEAT}</p>'
+    import futures_pages
+    return (f'<div class="bb-hub pl-page" id="pl">{intro(sport)}<p class="pl-src">{SOURCE}</p>{how_row()}{filters}{secs}{about}{futures_pages.faq_block(faq(sport))}<p class="pl-cav">{CAVEAT}</p>'
             f'<p class="dp-21">21+ only. Gambling problem? Call 1-800-GAMBLER.</p></div>{PL_JS}'), items
 
 
@@ -450,8 +451,46 @@ def title(sport, now_utc):
 
 def desc(sport):
     lab = sports.seo_name(sport.sp)
-    return (f"{lab} parlay picks from Run To Your Bets: the Anchor (free), the Trifecta, the 10xer, the Wheel round robin and "
-            f"a Game Script same-game parlay, built from our {seg_words(sport.sp)} picks. Filter by bettor persona.")
+    return f"Today's {lab} parlay picks: {seg_words(sport.sp)} parlays, a round robin and same-game parlays, built from our {lab} picks. Filter by bettor type."[:165]
+
+
+def intro(sport):
+    lab = sports.seo_name(sport.sp)
+    segs = seg_words(sport.sp)
+    when = 'this week' if sport.sp.get('schedule') == 'week' else 'today'
+    return (f'<p class="pl-intro">Our {esc(lab)} parlay picks for {when}: {esc(segs)} parlays, a three-team parlay spread across '
+            f'the slate, a four-team long shot, a five-leg round robin and a same-game parlay, all built from our {esc(lab)} picks '
+            f'and rebuilt every refresh until the games start.</p>')
+
+
+def faq(sport):
+    """Each sport's own questions (FAQPage data), in its segments' words."""
+    lab = sports.seo_name(sport.sp)
+    segs = seg_words(sport.sp)
+    first = (sport.sp['segments'][0]['label'] if sport.sp.get('segments') else 'Full Game')
+    when = 'this week' if sport.sp.get('schedule') == 'week' else 'today'
+    return [
+        (f'What are the best {lab} parlays {when}?',
+         f'Our {lab} parlays are built from {when}\'s {lab} picks: the Anchor (two teams), the Trifecta (three), the 10xer '
+         f'(four, priced at +1000 or more), the Wheel (a five-leg round robin) and Game Script (a same-game parlay). They '
+         f'rebuild every refresh until the games start.'),
+        (f'Can you parlay {first} bets?',
+         f'Yes. Most sportsbooks let you parlay {first} spreads, totals and moneylines from different games with each other '
+         f'and with full-game bets. Mixing a {first} bet and a full-game bet from the same game is a same-game parlay, and the '
+         f'book prices it lower because the two move together.'),
+        (f'How much does a 2-team {lab} parlay pay?',
+         'At -110 on both legs a two-team parlay pays +264: a $100 bet wins $264. A common Vegas parlay card pays 13 to 5 '
+         '($260). The true odds, with the book\'s margin taken out, are 3 to 1.'),
+        (f'What is a {lab} round robin?',
+         'Every smaller parlay inside a bigger one. Our Wheel takes five legs and bets every 2, 3, 4 and 5-team parlay: 26 '
+         'tickets, so a missed leg still leaves winners.'),
+        ('Is a parlay the same as a combo?',
+         'Yes. Prediction markets call a parlay a combo: several outcomes on one ticket. Many list full-game sides and totals '
+         f'before {segs} lines.'),
+        (f'Where do these {lab} parlay picks come from?',
+         f'Every leg is one of our {lab} picks, and every pick comes from our trends, streaks and data. It\'s up to you to '
+         'fade or follow.'),
+    ]
 
 
 def store_path(key, day):

@@ -170,6 +170,11 @@ def body(depth, multi_sets, per_sport, now_utc):
     nav = ' '.join(f'<a class="gd-pill" href="__ROOT__/{sp["slug"]}/parlays/">{esc(sports.seo_name(sp))} parlays</a>'
                    for sp in sports.SPORTS if sp['key'] in parlays.SPORTS)
     html_ = (f'<div class="bb-hub pl-page pl-index" id="pl"><h1 class="pv-h1 bb-hub-h1">Parlay Picks Today</h1>'
+             f'<p class="pl-intro">Today&rsquo;s best parlay picks across every sport we cover, the top parlay in each sport, and '
+             'the tools to build your own: a parlay calculator with true odds, a round robin calculator, and what a parlay pays at '
+             'an app, offshore or on a Vegas parlay card.</p>'
+             '<p class="pl-jump">Jump to: <a href="#parlay-calculator">Parlay calculator</a> &middot; <a href="#round-robin-calculator">Round robin calculator</a> '
+             '&middot; <a href="#payout-table">Parlay payouts</a> &middot; <a href="#true-odds">True odds</a> &middot; <a href="#where-you-bet">Apps vs. offshore vs. Vegas</a></p>'
              f'<p class="pl-src">{parlays.SOURCE}</p>{multi}{top}'
              f'<div class="gd-pills pl-nav">{nav}</div>'
              f'{parlays.how_row(attr=None)}{CALC}'

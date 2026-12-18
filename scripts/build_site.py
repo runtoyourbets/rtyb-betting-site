@@ -541,7 +541,7 @@ def render_page(template, page_key, teams_menu_html, meta=None, team_code='', sp
     if (meta or {}).get('icon') is not None:   # team pages: the team's logo, not the sport icon
         out = out.replace('__PAGE_ICON__', meta['icon'], 1)
     section = PAGE_SECTION.get(page_key) or (meta or {}).get('section')
-    if (meta or {}).get('desc') and section in ('preview', 'guide', 'bestbets'):   # their own description, not the sport's
+    if (meta or {}).get('desc') and (section in ('preview', 'guide', 'bestbets') or (meta or {}).get('own_desc')):   # their own description, not the sport's
         out = out.replace('__META_DESC__', re.sub(r'<[^>]+>', '', meta['desc']), 1)
     out = apply_sport(out, sport, section)
     out = out.replace('__EMPTY_HTML__', empty_html)
@@ -1472,7 +1472,7 @@ def write_picks_pages(bare, now_utc=None):
             pbody, items = parlays.body(sport, cards, '__ROOT__/', now_utc)
             premium.write_bundle(f"{sp['slug']}/teams", 'parlays', {k: v.replace('__ROOT__/', '../../') for k, v in items.items()})
             pmeta = {'title': html_lib.escape(parlays.title(sport, now_utc)), 'h1': html_lib.escape(f"{sports.seo_name(sp)} Parlay Picks Today"),
-                     'section': 'picks', 'desc': html_lib.escape(parlays.desc(sport))}
+                     'section': 'picks', 'desc': html_lib.escape(parlays.desc(sport)), 'own_desc': True}
             pout = render_page(bare, 'sport', '', meta=pmeta, sport=sp, sport_body=best_bets.picks_tabs('__ROOT__/', sp['key'], on='parlays') + pbody)
             write_light(pout, f"{sp['slug']}/parlays/")
     if sports.PICKS_LIVE:

@@ -313,7 +313,7 @@ def footer_columns():
         cols.append((word, [(f"{sports.seo_name(sp)}{'' if sp['key'] in sports.COLLEGE else ' ' + seg_short(sp)} {word}", f"/{sp['slug']}/{sec}/") for sp in live]))
     cols.append(('Learn', [(t, f'/betting-guides/{p}') for t, p in LEARN]))
     import about_page
-    rtyb = ([('About', '/about/')] if about_page.live() else []) + [('Best Bets', '/best-bets/'), ('Matchups', '/matchups/'), ('Games on TV', '/tv/')] + ([('Futures Odds', '/futures/')] if os.path.exists(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'futures', 'index.html')) else [])
+    rtyb = ([('About', '/about/')] if about_page.live() else []) + [('Best Bets', '/best-bets/'), ('Parlays', '/parlays/'), ('Matchups', '/matchups/'), ('Games on TV', '/tv/')] + ([('Futures Odds', '/futures/')] if os.path.exists(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'futures', 'index.html')) else [])
     if sports.PICKS_LIVE:
         rtyb.append(('Picks', '/picks/'))
     rtyb += [('The Running Tab', '#running-tab')] + list(sports.SOCIALS) + [('Contact', '/contact/'),
