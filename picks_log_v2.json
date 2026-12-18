@@ -26230,6 +26230,62 @@
    "tier": "A",
    "units": 0.9524
   },
+  "nfl|401873124|game|ats|away": {
+   "against": 0,
+   "agree": 6,
+   "align": "Aligned",
+   "away": "sf",
+   "close": {
+    "line": -9.5,
+    "price": -110
+   },
+   "clv": 0.0,
+   "clv_line": -4.0,
+   "date": "2026-12-17",
+   "evidence": [
+    "E1",
+    "E4",
+    "E1",
+    "E5",
+    "E4",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 10,
+   "game": "401873124",
+   "home": "lac",
+   "id": "nfl|401873124|game|ats|away",
+   "line": -13.5,
+   "lines": [
+    "SF GAME ats, season badge 75% (9-3) +5.48u",
+    "SF GAME ats, 5 straight W",
+    "LAC GAME ats, season badge 9% (1-10) +8.64u"
+   ],
+   "mkt": "ats",
+   "net": 10,
+   "other": null,
+   "pick": "SF Game Spread -13.5",
+   "posted": "2026-12-11T05:07Z",
+   "price": -110,
+   "says": [
+    "SF has covered in 9 of 12 this season (75%).",
+    "LAC has covered in just 1 of 11 this season (9%).",
+    "SF has covered 5 straight.",
+    "League trend: backing road favorites is 47-33 (59%) this season.",
+    "Matchup: SF usually covers and LAC usually doesn't (Mismatch).",
+    "LAC has failed to cover 3 straight."
+   ],
+   "seg": "game",
+   "sel": "away",
+   "sport": "nfl",
+   "start": "2026-12-18T01:15Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider"
+   ],
+   "tier": "A"
+  },
   "nhl|2026020436|game|total|lo": {
    "against": 1,
    "agree": 5,
