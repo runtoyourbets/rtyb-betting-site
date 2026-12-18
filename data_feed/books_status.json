@@ -54,7 +54,7 @@
   },
   "121": {
    "coverage": {
-    "nba": 38,
+    "nba": 42,
     "ncaab": 5,
     "ncaaf": 100,
     "nfl": 100,
@@ -67,7 +67,7 @@
   },
   "2": {
    "coverage": {
-    "nba": 96,
+    "nba": 100,
     "ncaab": 57,
     "ncaaf": 100,
     "nfl": 100,
@@ -133,7 +133,7 @@
   "66": {
    "coverage": {
     "nba": 96,
-    "ncaab": 87,
+    "ncaab": 86,
     "ncaaf": 100,
     "nfl": 100,
     "nhl": 0
@@ -188,7 +188,7 @@
     "ncaab": 55,
     "ncaaf": 86,
     "nfl": 100,
-    "nhl": 85
+    "nhl": 87
    },
    "group": "Offshore",
    "last_seen": "2026-12-18",
@@ -262,7 +262,7 @@
   },
   "hardrockbet": {
    "coverage": {
-    "nba": 80,
+    "nba": 96,
     "ncaab": 83,
     "ncaaf": 100,
     "nfl": 93,

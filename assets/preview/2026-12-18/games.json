@@ -190,7 +190,7 @@
    },
    {
     "label": "NBA · Oklahoma City Thunder at Charlotte Hornets · 7:00 PM ET",
-    "trends": 8,
+    "trends": 12,
     "value": "nba:401910133"
    },
    {
@@ -300,7 +300,7 @@
    },
    {
     "label": "NBA · Sacramento Kings at New Orleans Pelicans · 8:00 PM ET",
-    "trends": 13,
+    "trends": 14,
     "value": "nba:401910143"
    },
    {
@@ -427,7 +427,7 @@
    },
    {
     "label": "Oklahoma City Thunder at Charlotte Hornets · 7:00 PM ET",
-    "trends": 8,
+    "trends": 12,
     "value": "nba:401910133"
    },
    {
@@ -472,7 +472,7 @@
    },
    {
     "label": "Sacramento Kings at New Orleans Pelicans · 8:00 PM ET",
-    "trends": 13,
+    "trends": 14,
     "value": "nba:401910143"
    }
   ],
