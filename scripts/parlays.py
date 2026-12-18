@@ -24,19 +24,47 @@ import front
 import sports
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SPORTS = ('nba',)                 # one sport first (Chris, Dec 17)
+SPORTS = tuple(sp['key'] for sp in sports.SPORTS)   # every sport (Chris, Dec 17, night: "build this out for all sports")
 STORE = os.path.join(ROOT, 'premium', 'parlays')   # private repo: every card, for grading
+HUB = 'parlays/'
 MAX_MINUS = -250
 MAX_USES = 2
+BIG_SLATE = 8          # 8+ games in a set: up to 3 Anchors and 2 Trifectas, no leg twice inside a type
+TEN_X = 1000           # the 10xer pays at least +1000 (10 times the stake in profit)
 SEG_RANK = {'1q': 0, '1h': 0, '1p': 0, '1i': 0, 'f5': 0, 'game': 2, '2h': 3}
+SEG_CHIP = {'1q': '1Q', '1h': '1H', '2h': '2H', '1p': '1P', 'f5': 'F5', '1i': '1st Inn', 'game': 'Game'}
+# The five parlay bettors (Chris, Dec 17, night: Anchor, Trifecta, 10xer, Wheel, Game Script)
+# (key, name, legs, one line, the persona-style write-up, how we build it)
 TYPES = [
-    ('solid', 'Solid 2', 'The two strongest plays on the board.'),
-    ('chalk', 'Chalk', 'Favorites only: laying points or a minus moneyline.'),
-    ('sgp', 'Same-game', 'A side and the total from one game.'),
-    ('lotto', 'Smart Lotto', 'Four strong plays (plus-money ones first). A long shot.'),
-    ('rr', 'Round Robin', 'Five plays, every 2, 3, 4 and 5-team parlay: 26 bets.'),
+    ('anchor', 'Anchor', 'Two-Team Parlay', 'Cash more than you swing.',
+     "The Anchor Bettor wants to cash. Two of the strongest plays on the board, the ones with the best shot to win, and "
+     "laying chalk doesn't bother you. The payout is the smallest of the five, and that's the trade: this is the ticket "
+     "that holds the bankroll steady while the bigger ones swing.",
+     'Our two highest-rated plays from two different games. Favorites are fine.'),
+    ('trifecta', 'Trifecta', 'Three-Team Parlay', 'A little more payout, spread across the night.',
+     "The Trifecta Bettor wants a little more on the ticket and something to sweat all night. Three plays from three "
+     "different games, spread across the segments and the clock: an early 1st quarter, a 1st half, a late full game. "
+     "One loss kills it, so every leg still has to be one you'd bet on its own.",
+     'Three games, mixed segments and start times where the slate allows.'),
+    ('10xer', '10xer', 'Four-Team Parlay', 'Four legs, built to pay 10 times the stake or more.',
+     "The 10xer Bettor is swinging for the number. Four plays, priced so the ticket pays at least 10 times what you put "
+     "in, leaning on the plus-money spots our trends still back. It hits less than the others, and you know that going "
+     "in. Bet it small and let the price do the work.",
+     'Four games, plus-money plays first, priced at +1000 or more.'),
+    ('wheel', 'Wheel', 'Round Robin', 'Spread the buffet: every combo of five plays.',
+     "The Wheel Bettor takes a little of everything. Five plays, and every 2, 3, 4 and 5-leg parlay inside them: 26 "
+     "tickets. Miss a leg and the combos without it still cash. It costs 26 units at 1 unit a ticket, so it's a bigger "
+     "outlay for a softer landing. Sportsbooks call it a round robin.",
+     'Five games: ten 2-leg, ten 3-leg, five 4-leg and one 5-leg ticket.'),
+    ('script', 'Game Script', 'Same-Game Parlay', 'Bet how one game plays out.',
+     "The Game Script Bettor sees how one game goes before it starts. A fast start from the favorite and the Over, or a "
+     "slog where the dog hangs around and it stays Under. A side and a total from the same game and segment that tell "
+     "one story. Built on the story, not a tested edge, and books price same-game parlays lower because the legs move together.",
+     'A side and a total from one game and segment that point the same way.'),
 ]
-FREE = ('solid',)
+TYPE = {t[0]: t for t in TYPES}
+REG = {}               # sport key -> sport object, for multi-sport legs read back from the store
+FREE = ('anchor',)     # the first Anchor under All is free; the rest are Premium
 esc = html.escape
 
 
@@ -83,7 +111,7 @@ def leg_of_pick(sport, p, bb_keys):
             'price': int(price), 'start': p.get('start') or '', 'away': p['away'], 'home': p['home'],
             'label': f"{who} {' '.join(words)}".strip(), 'fav': fav, 'why': (p.get('says') or [''])[0],
             'bb': (str(p['game']), p.get('seg'), mkt, p.get('sel')) in bb_keys, 'stacked': picks_pages.stacked(p),
-            'per': len(picks_pages.personas(p)), 'net': p.get('net') or 0, 'agree': p.get('agree') or 0}
+            'per': len(picks_pages.personas(p)), 'pers': list(picks_pages.personas(p)), 'net': p.get('net') or 0, 'agree': p.get('agree') or 0}
 
 
 def rank(l):
@@ -132,24 +160,35 @@ def best_combo(pool, sizes, lo, hi, target):
     return list(near) if near else best
 
 
-def build(legs):
-    """{type: card} from the ranked legs."""
-    uses, cards = {}, {}
+def spread_out(legs, n, uses, mine):
+    """The Trifecta: n games, a new segment and a new start time with each leg where the slate has them."""
+    out, games, segs, starts = [], set(), set(), set()
+    for strict in (2, 1, 0):
+        for l in legs:
+            if len(out) == n:
+                break
+            if l in out or l['game'] in games or uses.get(l['id'], 0) >= MAX_USES or l['id'] in mine:
+                continue
+            if strict >= 1 and l['seg'] in segs:
+                continue
+            if strict == 2 and l['start'][:16] in starts:
+                continue
+            out.append(l)
+            games.add(l['game']); segs.add(l['seg']); starts.add(l['start'][:16])
+    return out if len(out) == n else []
 
-    def take(t, ls, **extra):
-        if not ls:
-            return
-        for l in ls:
-            uses[l['id']] = uses.get(l['id'], 0) + 1
-        cards[t] = dict({'type': t, 'legs': ls, 'price': price_of(ls), 'hit': round(hit_of(ls), 4)}, **extra)
 
-    take('solid', distinct(legs, 2, uses) if len({l['game'] for l in legs}) >= 2 else [])
-    favs = [l for l in legs if l.get('fav')]
-    c = distinct(favs, 2, uses)
-    if len(c) == 2 and price_of(c) < 100:   # two short favorites: a third so it pays plus money
-        c = distinct(favs, 3, uses)
-    take('chalk', c if len(c) >= 2 else [])
-    # Same-game: one game's side and total in the same segment (favorite + Over or dog + Under first)
+def ten_x(legs, uses, mine):
+    """The 10xer: the strongest 4 games (plus money first) that pay +1000 or more."""
+    pool = [l for l in legs if uses.get(l['id'], 0) < MAX_USES and l['id'] not in mine]
+    pool = sorted(pool, key=lambda l: (l['price'] < 0, uses.get(l['id'], 0)))[:12]
+    for c in itertools.combinations(pool, 4):
+        if len({l['game'] for l in c}) == 4 and price_of(c) >= TEN_X:
+            return list(c)
+    return []
+
+
+def scripts_of(legs, uses):
     pairs = []
     for a, b in itertools.combinations(legs, 2):
         if a['game'] != b['game'] or a['seg'] != b['seg']:
@@ -157,24 +196,53 @@ def build(legs):
         side, tot = (a, b) if a['mkt'] in ('ats', 'ml') and b['mkt'] == 'total' else (b, a) if b['mkt'] in ('ats', 'ml') and a['mkt'] == 'total' else (None, None)
         if not side or uses.get(side['id'], 0) >= MAX_USES or uses.get(tot['id'], 0) >= MAX_USES:
             continue
-        fav = side['price'] < 0 or (side['mkt'] == 'ats' and '-' in side['label'].split()[-1])
+        fav = side.get('fav') or side['price'] < 0
         script = (fav and tot['sel'] == 'hi') or (not fav and tot['sel'] == 'lo')
         pairs.append((not script, rank(side), side, tot))
-    if pairs:
-        pairs.sort(key=lambda x: (x[0], x[1]))
-        take('sgp', [pairs[0][2], pairs[0][3]], tested=False)
-    # plus-money legs first, then the strongest of the rest: 4 legs, about +600 to +1200 at -110 a leg
-    pool = sorted([l for l in legs if uses.get(l['id'], 0) < MAX_USES], key=lambda l: (l['price'] < 0, uses.get(l['id'], 0)))   # fresh legs before ones already used
-    c = distinct(pool, 4, uses)
-    take('lotto', c if len(c) == 4 else [])
+    pairs.sort(key=lambda x: (x[0], x[1]))
+    return [[x[2], x[3]] for x in pairs]
+
+
+def build(legs):
+    """{type: [card, ...]} from the ranked legs: one of each; on a big slate (8+ games) up to 3 Anchors and 2 Trifectas."""
+    uses, cards = {}, {}
+    big = len({l['game'] for l in legs}) >= BIG_SLATE
+
+    def take(t, ls, **extra):
+        if not ls:
+            return False
+        for l in ls:
+            uses[l['id']] = uses.get(l['id'], 0) + 1
+        cards.setdefault(t, []).append(dict({'type': t, 'legs': ls, 'price': price_of(ls), 'hit': round(hit_of(ls), 4)}, **extra))
+        return True
+
+    def mine(t):
+        return {l['id'] for c in cards.get(t, []) for l in c['legs']}
+
+    def anchor():
+        ls = [l for l in legs if l['id'] not in mine('anchor')]
+        return take('anchor', distinct(ls, 2, uses) if len({l['game'] for l in ls}) >= 2 else [])
+
+    # one of each first (Game Script first: a same-game pair is rare), then a big slate's extra Anchors and Trifectas
+    sc = scripts_of(legs, uses)
+    if sc:
+        take('script', sc[0], tested=False)
+    anchor()
+    take('trifecta', spread_out(legs, 3, uses, mine('trifecta')))
+    take('10xer', ten_x(legs, uses, mine('10xer')))
     five = distinct(legs, 5, uses)
     if len(five) == 5:
-        take('rr', five, rr=round_robin(five))
+        take('wheel', five, rr=round_robin(five))
+    if big:
+        for _ in range(2):
+            if not anchor():
+                break
+        take('trifecta', spread_out(legs, 3, uses, mine('trifecta')))
     return cards
 
 
 def round_robin(legs):
-    """26 bets at 1 unit: what comes back if every leg hits, and if 3 of 5 hit (the 3 strongest)."""
+    """26 bets at 1 unit: what comes back if every leg hits, if 4 hit, and if 3 of 5 hit (the strongest)."""
     def won(hits):
         u = 0.0
         for n in (2, 3, 4, 5):
@@ -186,7 +254,15 @@ def round_robin(legs):
                     u += d   # the stake back plus the win
         return round(u - 26, 2)
     ids = [l['id'] for l in legs]
-    return {'bets': 26, 'all': won(set(ids)), 'three': won(set(ids[:3])), 'counts': [10, 10, 5, 1]}
+    return {'bets': 26, 'all': won(set(ids)), 'four': won(set(ids[:4])), 'three': won(set(ids[:3])), 'counts': [10, 10, 5, 1]}
+
+
+def sets_of(legs):
+    """[(key, name, ranked legs)]: All, Stacked, then the seven personas (Chris, Dec 17: parlays run beside Picks)."""
+    import bettor_types
+    out = [('all', 'All', legs), ('stacked', 'Stacked', [l for l in legs if l.get('stacked')])]
+    out += [(k, n, [l for l in legs if k in (l.get('pers') or [])]) for k, n, *_ in bettor_types.PERSONAS]
+    return out
 
 
 def legs_today(sport, picks, bb_arts, now_utc):
@@ -208,36 +284,58 @@ def legs_today(sport, picks, bb_arts, now_utc):
 
 
 # --------------------------------------------------------------- the page
+def logo(sport, slug, root):
+    """The team's logo (18px), as on the other cards (Chris, Dec 17: "make sure the cards show logos")."""
+    import icons
+    try:
+        t = sport.team(slug) or {}
+    except Exception:   # noqa: BLE001
+        t = {}
+    if sport.key == 'nhl':
+        base = f"{root}assets/logos/{t.get('logo') or code(sport, slug)}_"
+        return icons.logo_html(base + 'light.svg', base + 'dark.svg', 18)
+    return icons.team_logo(sport.key, slug, 18, root=root) or ''   # t['logo'] is a flag there, not a file
+
+
 def leg_html(sport, l, root):
-    seg = {'1q': '1Q', '1h': '1H', 'game': 'Game', '2h': '2H'}.get(l['seg'], (l['seg'] or '').upper())
+    seg = SEG_CHIP.get(l['seg'], (l['seg'] or '').upper())
     star = ' <span class="pl-bb">Best Bet</span>' if l['bb'] else ''
-    return (f'<div class="pl-leg"><span class="pl-seg">{esc(seg)}</span><div><div class="pl-lp">{esc(l["label"])}{star}</div>'
-            f'<div class="pl-lr">{esc(l["why"])}</div></div><span class="pl-pr">{esc(fmt_price(l["price"]))}</span></div>')
+    sp = l.get('sport_obj') or REG.get(l.get('sport')) or sport
+    lg = logo(sp, l[l['side']], root) if l.get('side') else logo(sp, l['away'], root) + logo(sp, l['home'], root)
+    lab = f'<span class="pl-sp">{esc(l["sp_label"])}</span>' if l.get('sp_label') else ''
+    return (f'<div class="pl-leg"><span class="pl-seg">{esc(seg)}</span><div class="pl-lp"><span class="pl-lg">{lg}</span>'
+            f'{lab}{esc(l["label"])}{star}</div><span class="pl-pr">{esc(fmt_price(l["price"]))}</span></div>')
 
 
-def card_html(sport, c, root):
-    name, blurb = next((n, b) for t, n, b in TYPES if t == c['type'])
-    tag = 'Free' if c['type'] in FREE else 'Premium'
-    head = (f'<div class="pl-h"><div><p class="pl-n">{esc(name)}</p><span class="pl-s">{esc(blurb)}</span></div>'
-            f'<span class="pl-tag pl-tag-{tag.lower()}">{tag}</span></div>')
-    if c['type'] == 'rr':
+def win_txt(price):
+    return f'Bet $100 to win ${price:,}' if price > 0 else f'Bet $100 to win ${round(10000 / -price):,}'
+
+
+def head_html(c, tag=''):
+    _, name, kind, *_ = TYPE[c['type']]
+    t = f'<span class="pl-tag pl-tag-premium">{tag}</span>' if tag else ''   # no Free badge (Chris, Dec 17)
+    return f'<div class="pl-h"><p class="pl-n">{esc(name)} <span class="pl-kind">| {esc(kind)}</span></p>{t}</div>'
+
+
+def card_html(sport, c, root, free=False):
+    head = head_html(c)
+    if c['type'] == 'wheel':
         rr = c['rr']
-        pay = (f'<div class="pl-pay"><b>26 bets</b><span>1 unit each: 10 two-team, 10 three-team, 5 four-team, 1 five-team</span></div>'
-               f'<p class="pl-rr">All 5 hit: <b class="u-pos2">+{rr["all"]:g}u</b> &middot; The top 3 hit: '
-               f'<b class="{"u-pos2" if rr["three"] > 0 else "u-neg2"}">{"+" if rr["three"] > 0 else ""}{rr["three"]:g}u</b></p>')
+        sign = lambda v: ('+' if v > 0 else '') + f'{v:g}u'
+        cls = lambda v: 'u-pos2' if v > 0 else 'u-neg2'
+        pay = (f'<div class="pl-pay"><b>26 tickets</b><span>1 unit each: ten 2-team, ten 3-team, five 4-team, one 5-team</span></div>'
+               f'<p class="pl-rr">All 5 win: <b class="{cls(rr["all"])}">{sign(rr["all"])}</b> &middot; 4 win: '
+               f'<b class="{cls(rr.get("four", 0))}">{sign(rr.get("four", 0))}</b> &middot; 3 win: <b class="{cls(rr["three"])}">{sign(rr["three"])}</b></p>')
     else:
-        pay = (f'<div class="pl-pay"><b>{esc(fmt_price(c["price"]))}</b><span>Bet $100 to win ${max(c["price"], 0) if c["price"] > 0 else round(10000 / -c["price"])}</span></div>'
-               f'<p class="pl-hit">Hits about {max(1, round(c["hit"] * 100))}% of the time</p>')
-    note = '<p class="pl-note">A same-game pairing isn&rsquo;t a proven edge in the NBA: the two legs move on their own.</p>' if c.get('tested') is False else ''
+        pay = f'<div class="pl-pay"><b>{esc(fmt_price(c["price"]))}</b><span>{win_txt(c["price"])}</span></div>'
     legs = ''.join(leg_html(sport, l, root) for l in c['legs'])
-    return f'<div class="pl-card st-card" data-pl="{esc(c["type"])}">{head}{pay}<div class="pl-legs">{legs}</div>{note}</div>'
+    return f'<div class="pl-card st-card" data-pl="{esc(c["type"])}">{head}{pay}<div class="pl-legs">{legs}</div></div>'
 
 
 def stub(c):
-    name, blurb = next((n, b) for t, n, b in TYPES if t == c['type'])
-    return (f'<div class="pl-card st-card pl-locked"><div class="pl-h"><div><p class="pl-n">{esc(name)}</p><span class="pl-s">{esc(blurb)}</span></div>'
-            f'<span class="pl-tag pl-tag-premium">Premium</span></div><p class="pl-s">{len(c["legs"])} legs. Premium members see every leg.</p>'
-            f'<a class="btn-primary pl-go" href="__ROOT__/pricing/">Go Premium</a></div>')
+    return (f'<div class="pl-card st-card pl-locked" data-pl="{esc(c["type"])}">{head_html(c, "Premium")}'
+            f'<div class="pl-pay"><b>{esc(fmt_price(c["price"]) if c["type"] != "wheel" else "26 tickets")}</b><span>{len(c["legs"])} legs</span></div>'
+            f'<p class="pl-s">Premium members see every leg.</p><a class="btn-primary pl-go" href="__ROOT__/pricing/">Go Premium</a></div>')
 
 
 def day_word(now_utc):
@@ -245,47 +343,115 @@ def day_word(now_utc):
     return d.strftime('%A, %b ') + str(d.day)
 
 
-def body(sport, cards, root, now_utc):
-    """(public html, {pv: Premium card html})."""
-    items, out = {}, []
-    for t, _, _ in TYPES:
-        c = cards.get(t)
-        if not c:
-            continue
-        real = card_html(sport, c, root)
-        if t in FREE:
-            out.append(real)
-        else:
-            pv = hashlib.sha1(real.encode('utf-8')).hexdigest()[:12]
-            items[pv] = real
-            out.append(stub(c).replace('class="pl-card st-card pl-locked"', f'class="pl-card st-card pl-locked" data-pv="{pv}"', 1))
+def tip_span(label, body):
+    """An info circle that can sit inside a clickable tile (no button inside a button)."""
+    return (f'<span class="info-tip" role="button" tabindex="0" aria-label="About {esc(label)}">i'
+            f'<span class="tip-bubble" role="tooltip">{body}</span></span>')
+
+
+def how_row(attr='data-plt'):
+    """"How do you parlay?": the five parlay bettors as tiles (on a sport page they filter the cards)."""
+    tiles = ''
+    for k, name, n, line, long, built in TYPES:
+        tip = tip_span(name, f'{esc(long)}<br><br><b>How we build it:</b> {esc(built)}')
+        a = f' {attr}="{k}" role="button" tabindex="0" aria-pressed="false"' if attr else ''
+        tiles += (f'<div class="pl-type st-card"{a}><div class="pl-tt"><span class="pl-tn">{esc(name)}</span>{tip}</div>'
+                  f'<span class="pl-cnt">{esc(n)}</span><span class="pl-s">{esc(line)}</span></div>')
+    return f'<section class="pl-how"><h2 class="pl-h2">How do you parlay?</h2><div class="pl-types">{tiles}</div></section>'
+
+
+def guide_html(lab):
+    out = '<h2>The five parlay bettors</h2>'
+    for k, name, n, line, long, built in TYPES:
+        out += f'<h3>{esc(name)} ({esc(n)})</h3><p>{esc(long)}</p><p><b>How we build it:</b> {esc(built)}</p>'
+    return out
+
+
+SOURCE = ('Every leg is one of our picks, and every pick comes from our trends, streaks and data. '
+          'It&rsquo;s up to you to fade or follow.')
+CAVEAT = ('We know straight bets are the better long-run play: every leg you add gives the book more edge. Parlays are here '
+          'because people bet them, so we do the work for you, putting the top plays from each sport together, '
+          'plus the best multi-sport parlays on the <a href="__ROOT__/parlays/">Parlays page</a>.')
+
+
+PL_JS = """<script>(function(){var r=document.getElementById('pl');if(!r)return;var set='all',type='';
+function show(){r.querySelectorAll('.pl-set').forEach(function(s){var on=s.getAttribute('data-plset')===set;s.hidden=!on;if(!on)return;var n=0;
+s.querySelectorAll('.pl-card').forEach(function(c){var ok=!type||c.getAttribute('data-pl')===type;c.hidden=!ok;if(ok)n++;});
+var e=s.querySelector('.pl-empty');if(e)e.hidden=n>0;});
+r.querySelectorAll('[data-plp]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-plp')===set?'true':'false');});
+r.querySelectorAll('[data-plt]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-plt')===type?'true':'false');});}
+r.addEventListener('click',function(e){if(e.target.closest('.info-tip'))return;var p=e.target.closest('[data-plp]');
+if(p){if(p.getAttribute('aria-disabled')==='true')return;set=p.getAttribute('data-plp');show();return;}
+var t=e.target.closest('[data-plt]');if(t){var v=t.getAttribute('data-plt');type=type===v?'':v;show();}});
+r.addEventListener('keydown',function(e){if(e.key!=='Enter'&&e.key!==' ')return;var t=e.target.closest('[data-plt]');if(t&&!e.target.closest('.info-tip')){e.preventDefault();t.click();}});
+show();})();</script>"""
+
+
+def body(sport, sets, root, now_utc):
+    """(public html, {pv: Premium card html}). sets: {set key: {type: [card]}}, All first."""
+    import bettor_types
+    items, secs, pills = {}, '', ''
     lab = sports.seo_name(sport.sp)
-    grid = (f'<div class="pl-grid">{"".join(out)}</div>' if out else
-            f'<div class="st-card pl-none"><p>No {esc(lab)} parlays yet today. They&rsquo;re built from our picks once the day&rsquo;s lines are posted.</p></div>')
-    about = (f'<section class="bb-sec pv-body pl-about"><h2>How our {esc(lab)} parlays are built</h2>'
-             '<p>Every leg is one of our own picks: the reasons on the Picks page are the reasons here. A Best Bet goes first, then '
-             '1st Quarter and 1st Half plays, then team totals, then the full game. One leg per game (Same-game is the one exception), '
-             'no leg priced worse than -250, and no pick in more than two parlays.</p>'
-             '<p>The hit chance comes from the books&rsquo; own prices with their margin taken out. A parlay pays more because it hits '
-             'less: the books&rsquo; edge grows with every leg you add.</p>'
-             '<h2>FAQ</h2><h3>Can I play these as a combo on a prediction market?</h3>'
-             '<p>A combo is the prediction-market name for a parlay: several outcomes in one ticket. Whether a leg is available '
-             'depends on the market: many list full-game sides and totals before 1st Quarter or 1st Half lines.</p>'
-             '<h3>What is a round robin?</h3><p>Every smaller parlay inside a bigger one. Five plays make 26 bets: ten 2-team, ten '
-             '3-team, five 4-team and one 5-team. You can miss a leg and still cash some of them.</p></section>')
-    return (f'<div class="bb-hub pl-page">{grid}{about}'   # no byline (Chris, Dec 17)
-            f'<p class="dp-21">21+ only. Gambling problem? Call 1-800-GAMBLER.</p></div>'), items
+    names = [('stacked', 'Stacked', bettor_types.stack_icon()), ('all', 'All', '')] + [
+        (k, n, bettor_types.icon(k, 'pk-pic')) for k, n, *_ in bettor_types.PERSONAS]
+    free_done = False
+    for k, n, ic in names:
+        cards = sets.get(k) or {}
+        out = []
+        for t, *_ in TYPES:
+            for c in cards.get(t) or []:
+                free = k == 'all' and t in FREE and not free_done
+                real = card_html(sport, c, root, free=free)
+                if free:
+                    free_done = True
+                    out.append(real)
+                else:
+                    pv = hashlib.sha1(real.encode('utf-8')).hexdigest()[:12]
+                    items[pv] = real
+                    out.append(stub(c).replace('class="pl-card st-card pl-locked"', f'class="pl-card st-card pl-locked" data-pv="{pv}"', 1))
+        empty = not out
+        off = ' aria-disabled="true"' if empty and k != 'all' else ''
+        ttl = '' if k == 'all' else f' title="{esc(n)}"'
+        pills += (f'<button type="button" class="seg-btn{" pl-off" if off else ""}" data-plp="{k}"{off} aria-pressed="{"true" if k == "all" else "false"}"'
+                  f'{ttl}>{ic}<span class="pk-pn">{esc(n)}</span></button>')
+        what = ('' if k == 'all' else f'<p class="pl-setd">{esc(bettor_types.BY[k][2]) if k in bettor_types.BY else "Plays that fit 3+ personas and have the move."} '
+                f'Every leg below is a {esc(n)} play.</p>')
+        msg = (f'No {esc(lab)} parlays yet. They&rsquo;re built from our picks once the lines are posted.' if k == 'all'
+               else f'Not enough {esc(n)} plays tonight for this one. Try All or another persona.')
+        secs += (f'<section class="pl-set" data-plset="{k}"{"" if k == "all" else " hidden"}>{what}<div class="pl-grid">{"".join(out)}</div>'
+                 f'<p class="fr-empty pl-empty"{"" if empty else " hidden"}>{msg}</p></section>')
+    filters = (f'<div class="tr-filters pk-filters pl-filters"><p class="pk-plab">Bet by persona</p>'
+               f'<div class="seg-toggle tr-frow" role="group" aria-label="Bet by persona">{pills}</div></div>')
+    about = (f'<section class="bb-sec pl-about">{guide_html(lab)}'
+             f'<h2>How our {esc(lab)} parlays are built</h2>'
+             '<p>Every leg is one of our own picks, so the reasons on the Picks page are the reasons here. A Best Bet goes first, '
+             'then 1st segment plays, then team totals, then full games. One leg per game (Game Script is the exception), no leg '
+             'priced worse than -250, and no pick in more than two parlays. On a big slate (8 or more games) you get up to three '
+             'Anchors and two Trifectas, with no leg used twice in the same kind.</p>'
+             '<p>Pick a persona and every parlay is rebuilt from that persona&rsquo;s plays only, the same personas as the Picks page. '
+             'Tap a parlay type above to see only that kind.</p>'
+             '<p>The win chance comes from the books&rsquo; own prices with their margin taken out. A parlay pays more because it wins '
+             f'less, and the book&rsquo;s edge grows with every leg you add. The <a href="{root}{HUB}">parlay calculator and payout tables</a> '
+             'show exactly how much.</p></section>')
+    return (f'<div class="bb-hub pl-page" id="pl"><p class="pl-src">{SOURCE}</p>{how_row()}{filters}{secs}{about}<p class="pl-cav">{CAVEAT}</p>'
+            f'<p class="dp-21">21+ only. Gambling problem? Call 1-800-GAMBLER.</p></div>{PL_JS}'), items
+
+
+def seg_words(sp):
+    segs = [x['label'] for x in sp['segments'] if x['key'] != 'game'][:2]
+    return ' & '.join(segs) if segs else 'Full Game'
 
 
 def title(sport, now_utc):
     lab = sports.seo_name(sport.sp)
-    return f"{lab} Parlay Picks Today: 1st Quarter & 1st Half Parlays and Combos ({day_word(now_utc)}) | Run To Your Bets"
+    when = 'This Week' if sport.sp.get('schedule') == 'week' else f'Today ({day_word(now_utc)})'
+    return f"{lab} Parlay Picks {when}: {seg_words(sport.sp)} Parlays & Combos | Run To Your Bets"
 
 
 def desc(sport):
     lab = sports.seo_name(sport.sp)
-    return (f"Today's {lab} parlay picks from Run To Your Bets: a free Solid 2, chalk, same-game, a smart lotto and a round "
-            f"robin, built from our 1st Quarter and 1st Half picks.")
+    return (f"{lab} parlay picks from Run To Your Bets: the Anchor (free), the Trifecta, the 10xer, the Wheel round robin and "
+            f"a Game Script same-game parlay, built from our {seg_words(sport.sp)} picks. Filter by bettor persona.")
 
 
 def store_path(key, day):
@@ -293,26 +459,54 @@ def store_path(key, day):
 
 
 def today(sport, picks, bb_arts, now_utc):
-    """The day's cards: a parlay whose first leg has started keeps its legs (premium/parlays/{sport}/{day}.json)."""
+    """{set: {type: [card]}} for one sport (premium/parlays/{sport}/{day}.json)."""
+    return keep(sport.key, legs_today(sport, picks, bb_arts, now_utc), now_utc)
+
+
+def multi(per_sport, now_utc):
+    """The best multi-sport parlays (the Parlays index): every sport's legs together, ranked the same way; All only."""
+    legs = []
+    for sport, ls in per_sport:
+        REG[sport.key] = sport
+        lab = sports.seo_name(sport.sp)
+        for l in ls:
+            legs.append(dict(l, game=f'{sport.key}:{l["game"]}', sport_obj=sport, sp_label=lab, sport=sport.key))
+    legs.sort(key=rank)
+    return keep('multi', legs, now_utc, only_all=True)
+
+
+def keep(key, legs, now_utc, only_all=False):
+    """A parlay whose first leg has started keeps its legs as posted; the rest are rebuilt each refresh."""
     day = front.index_day(now_utc)
-    path = store_path(sport.key, day)
+    path = store_path(key, day)
     old = {}
     try:
         with open(path, encoding='utf-8') as f:
-            old = json.load(f).get('cards') or {}
+            old = json.load(f).get('sets') or {}
     except (OSError, ValueError):
         pass
     stamp = now_utc.strftime('%Y-%m-%dT%H:%M')
-    fresh = build(legs_today(sport, picks, bb_arts, now_utc))
-    cards = {}
-    for t, _, _ in TYPES:
-        o = old.get(t)
-        if o and any((l.get('start') or '')[:16] <= stamp for l in o.get('legs') or []):
-            cards[t] = o   # under way: the parlay stays as posted
-        elif fresh.get(t):
-            cards[t] = fresh[t]
+    out = {}
+    for k, _, ls in (sets_of(legs)[:1] if only_all else sets_of(legs)):
+        fresh = build(ls)
+        cur = {}
+        for t, *_ in TYPES:
+            olds = (old.get(k) or {}).get(t) or []
+            news = fresh.get(t) or []
+            row = []
+            for i in range(max(len(olds), len(news))):
+                o = olds[i] if i < len(olds) else None
+                if o and any((l.get('start') or '')[:16] <= stamp for l in o.get('legs') or []):
+                    row.append(o)
+                elif i < len(news):
+                    row.append(news[i])
+            if row:
+                cur[t] = row
+        if cur:
+            out[k] = cur
     if os.path.isdir(os.path.dirname(STORE)):   # the refresh's checkout of the private repo
         os.makedirs(os.path.dirname(path), exist_ok=True)
+        slim = json.loads(json.dumps(out, default=lambda o: None))   # sport objects aren't stored
         with open(path, 'w', encoding='utf-8') as f:
-            json.dump({'sport': sport.key, 'day': day, 'built': now_utc.strftime('%Y-%m-%dT%H:%MZ'), 'cards': cards}, f, separators=(',', ':'))
-    return cards
+            json.dump({'sport': key, 'day': day, 'built': now_utc.strftime('%Y-%m-%dT%H:%MZ'), 'sets': slim}, f, separators=(',', ':'))
+    return out

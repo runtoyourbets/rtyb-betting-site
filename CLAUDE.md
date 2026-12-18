@@ -904,20 +904,33 @@ a soft purple band (`--title-bg`) across the top with the title in label style
   and free see all of it while it's new). Team Trends too (assets/team_trends.js infoBody: home vs road this season, the
   window's last 5 | 10 from the bet's side; Trends, team and matchup pages). Matchup Trends cards have no card (i) yet.
 
-## Parlays (Chris, Dec 17; NBA first)
-- scripts/parlays.py, tests/test_parlays.py, template.html .pl-*: /{sport}/parlays/ for parlays.SPORTS (('nba',) for now),
-  inside the Picks family (best_bets.picks_tabs: Picks | Parlays | Best Bets). Built each build from today's picks
-  (picks_pages.todays, the private full log in the refresh) and the day's live Best Bets: games not started, one leg per game
-  (but Same-game), no leg worse than -250, a pick in at most 2 parlays. Leg order (Chris): a Best Bets bet first, then 1st
-  segments, team totals, the full game; then Stacked, personas, net. Types: Solid 2 (free), Chalk (favorites: laying points
-  or a minus moneyline; a third leg if two pay under +100), Same-game (a side + the total of one game and segment, fav + Over
-  / dog + Under first; NBA labeled "not a proven edge", Chris: "some users don't care about edges"), Smart Lotto (4 legs,
-  plus-money and fresh legs first), Round Robin (5 legs, 26 bets: 10/10/5/1; what comes back if all hit / the top 3 hit).
-  Hit chance: the legs' prices with a 4.5% margin out. A parlay whose first leg started keeps its legs
-  (premium/parlays/{sport}/{day}.json, private; graded later, no record on the site). Premium cards: stand-ins [data-pv],
-  the bundle at premium/h2h/{slug}/teams/parlays.json (the team pages' Worker route, no Worker change; access_client
-  premiumFill maps /{slug}/parlays/ to it). Title carries "Parlays and Combos" (Chris: prediction markets say combos); FAQ:
-  combo, round robin. Next: more sports, a /parlays/ hub, Telegram, grading.
+## Parlays (Chris, Dec 17; every sport since the night)
+- scripts/parlays.py, scripts/parlay_hub.py, tests/test_parlays.py, template.html .pl-* / .pc-*: /{sport}/parlays/ for every
+  sport (parlays.SPORTS), inside the Picks family (Picks | Parlays | Best Bets), and /parlays/ (the index). Built each build
+  from today's picks and the day's live Best Bets: games not started, one leg per game (but Game Script), no leg worse than
+  -250, a pick in at most 2 parlays. Leg order (Chris): a Best Bets bet, then 1st segments, team totals, the full game; then
+  Stacked, personas, net. Every leg is one of our picks (from trends, streaks, data); "It's up to you to fade or follow."
+- The five (Chris's names): Anchor | Two-Team Parlay (the 2 strongest, chalk fine), Trifecta | Three-Team Parlay (3 games,
+  a new segment and start time with each leg where it can), 10xer | Four-Team Parlay (plus money first, +1000 or more),
+  Wheel | Round Robin (5 legs, 26 tickets: 10/10/5/1; what all 5 / 4 / 3 winning returns), Game Script | Same-Game Parlay
+  (a side + the total of one game and segment telling one story; "not a tested edge"). One of each first, then on a
+  big slate (8+ games) up to 3 Anchors and 2 Trifectas, no leg twice inside a kind. Each kind has its color (Anchor purple,
+  Trifecta green, 10xer gold, Game Script orange, the Wheel the Stacked purple-to-gold edge).
+- Cards (Chris, Dec 17 night): "Anchor | Two-Team Parlay", the price and "Bet $100 to win $X", each leg's segment chip,
+  team logo(s) (parlays.logo) and bet, the price. No win-chance line, no reason line, no one-liner, no Free badge.
+- A sport page: the source line, "How do you parlay?" tiles (the five, an info circle each with the persona-style
+  write-up; a tile filters the cards to that kind), "Bet by persona" pills (Stacked · All · the seven; a persona with
+  nothing tonight grayed): each set is rebuilt from that persona's legs only (parlays.sets_of); then the five bettors'
+  write-ups, how they're built, and the caveat (straight bets are the better long-run play; we do the work). The first
+  Anchor under All is open; every other card is a Premium stand-in (bundle premium/h2h/{slug}/teams/parlays.json).
+- /parlays/ (parlay_hub): Best multi-sport parlays (parlays.multi: every sport's legs together; first Anchor open, the rest
+  Premium, bundle premium/h2h/multi/teams/parlays.json, access_client maps /parlays/ to it), the top parlay in each
+  sport, sport pills, the five tiles, a parlay calculator (each leg's price and the other side: true odds, the book's edge
+  on the ticket), a round robin calculator (sizes, per-ticket bet, average return by winners), the payout table 2-10 legs
+  (apps at -110 multiplied vs a common Vegas card 13/5, 6, 10, 20, 40, 75, 150, 300, 700 vs true odds, edges), true odds,
+  apps vs offshore vs a Vegas counter vs prediction-market combos, FAQ (FAQPage). In the sitemap and llms.txt.
+- A parlay whose first leg started keeps its legs (premium/parlays/{sport|multi}/{day}.json, private; graded later, no
+  record on the site).
 
 ## Live scores (Chris, Dec 17; canvas "Live scores on Odds and Matchups", option A)
 - Odds and Matchups pages only (sport.js lvStart / lvPoll / lvApply; template.html .lv*): ESPN's public scoreboard

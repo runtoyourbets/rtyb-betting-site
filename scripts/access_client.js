@@ -970,6 +970,7 @@
     var m = location.pathname.match(/([a-z0-9-]+\/(?:matchups\/[a-z0-9-]+-vs-[a-z0-9-]+|teams\/[a-z0-9-]+))\/?(?:index\.html)?$/);   // matchup and team pages (stage 3)
     var pl = location.pathname.match(/([a-z0-9-]+)\/parlays\/?(?:index\.html)?$/);
     if (!m && pl) m = [0, pl[1] + '/teams/parlays'];   // Parlays (Dec 17): the bundle rides the team pages' route, no Worker change
+    if (!m && /^\/parlays\/?(?:index\.html)?$/.test(location.pathname)) m = [0, 'multi/teams/parlays'];   // the Parlays index's multi-sport cards
     if (!m) return;
     var st = readSess();
     if (!SESS && (!st || !st.expires_at || st.expires_at * 1000 < Date.now() + 60000)) return;   // syncPlan refreshes the sign-in first, then calls again

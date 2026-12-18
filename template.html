@@ -1462,6 +1462,71 @@ __THEME_HEAD__
   .pl-bb { margin-left: 6px; padding: 1px 6px; border-radius: 999px; background: var(--chip-gold-bg); color: var(--chip-gold-text); font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); }
   .pl-locked .pl-go { align-self: flex-start; }
   .pl-about { margin-top: 28px; }
+  /* Parlays, Dec 17 night (Chris): Anchor | Trifecta | 10xer | Wheel | Game Script; a color per kind (the Wheel gets the Stacked look) */
+  .pl-card { border-top: 3px solid var(--pl-c, var(--card-border)); }
+  .pl-card[data-pl="anchor"] { --pl-c: var(--accent-purple-text); }
+  .pl-card[data-pl="trifecta"] { --pl-c: var(--good); }
+  .pl-card[data-pl="10xer"] { --pl-c: var(--gold); }
+  .pl-card[data-pl="script"] { --pl-c: var(--warn); }
+  .pl-card[data-pl="wheel"] { border: 1px solid transparent; background: linear-gradient(var(--panel), var(--panel)) padding-box, linear-gradient(135deg, var(--accent-purple-text), var(--gold)) border-box; box-shadow: inset 0 3px 0 0 var(--gold); }
+  .pl-kind, .pl-cnt { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); text-transform: none; color: var(--text-muted); }
+  .pl-lp { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+  .pl-lg { display: inline-flex; gap: 2px; align-items: center; }
+  .pl-sp { padding: 1px 6px; border-radius: 5px; border: 1px solid var(--card-border); font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: var(--ls-label); color: var(--text-muted); }
+  .pl-leg { grid-template-columns: 52px 1fr auto; align-items: center; }
+  .pl-src, .pl-setd { margin: 0 0 14px; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); color: var(--text-muted); }
+  .pl-cav { margin: 24px 0 0; max-width: 760px; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); color: var(--text-muted); }
+  .pl-h2 { margin: 0 0 12px; font-family: var(--ff-display); font-size: var(--fs-section); font-weight: var(--fw-section); text-transform: uppercase; color: var(--text); }
+  .pl-how, .pl-sec { margin: 0 0 22px; }
+  .pl-types { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+  @media (max-width: 1100px) { .pl-types { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .pl-types { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .pl-type { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border-top: 3px solid var(--pl-c, var(--card-border)); }
+  .pl-type[data-plt] { cursor: pointer; }
+  .pl-type[aria-pressed="true"] { outline: 2px solid var(--pl-c, var(--accent)); outline-offset: -1px; }
+  .pl-types > :nth-child(1) { --pl-c: var(--accent-purple-text); }
+  .pl-types > :nth-child(2) { --pl-c: var(--good); }
+  .pl-types > :nth-child(3) { --pl-c: var(--gold); }
+  .pl-types > :nth-child(4) { --pl-c: var(--gold); border-image: linear-gradient(90deg, var(--accent-purple-text), var(--gold)) 1; border-top-width: 3px; }
+  .pl-types > :nth-child(5) { --pl-c: var(--warn); }
+  .pl-tt { display: flex; align-items: center; gap: 6px; }
+  .pl-tn { font-family: var(--ff-display); font-size: var(--fs-section); font-weight: var(--fw-section); text-transform: uppercase; color: var(--text); }
+  .pl-filters { margin-bottom: 14px; }
+  .pl-filters .seg-btn.pl-off { opacity: 0.45; cursor: default; }
+  .pl-spk { margin: 0; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--text-muted); }
+  .pl-more { align-self: flex-start; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-team); color: var(--accent-purple-text); }
+  .pl-nav { margin: 0 0 22px; }
+  .pl-about p, .pl-about li { font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); color: var(--text); max-width: 760px; }
+  .pl-about h3 { margin: 18px 0 6px; font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); color: var(--text); }
+  /* Parlay calculators and the payout table (/parlays/) */
+  .pc { margin: 0 0 22px; display: flex; flex-direction: column; gap: 12px; }
+  .pc-lead, .pc-note { margin: 0; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
+  .pc-row, .pc-btns, .pc-sizes { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; }
+  .pc-legs { display: flex; flex-direction: column; gap: 8px; }
+  .pc-leg { display: flex; align-items: flex-end; gap: 8px; flex-wrap: wrap; }
+  .pc-n { width: 22px; padding-bottom: 8px; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); color: var(--text-muted); }
+  .pc-f { display: flex; flex-direction: column; gap: 4px; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--text-muted); }
+  .pc-f input { width: 120px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--cell); color: var(--text); font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-num); }
+  .pc-x { margin-bottom: 4px; width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--card-border); background: none; color: var(--text-muted); font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); cursor: pointer; }
+  .pc-big { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .pc-big b { font-family: var(--ff-display); font-size: var(--fs-big); font-weight: var(--fw-title); color: var(--good); }
+  .pc-big span { font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); color: var(--text-muted); }
+  .pc-dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0; }
+  .pc-dl dt { font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); color: var(--text-muted); }
+  .pc-dl dd { margin: 0; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-num); color: var(--text); }
+  .pc-wrap { overflow-x: auto; }
+  .pc-table { width: 100%; border-collapse: collapse; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-num); color: var(--text); }
+  .pc-table th { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--card-border); font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--text-muted); }
+  .pc-table td { padding: 8px 10px; border-bottom: 1px solid var(--border-soft); }
+  .pc-sub { display: block; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); text-transform: none; letter-spacing: 0; color: var(--text-muted); }
+  @media (max-width: 640px) {
+    .pc-f input { width: 96px; }
+    .pc-table thead { display: none; }
+    .pc-table tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px 8px; padding: 8px 0; border-bottom: 1px solid var(--border-soft); }
+    .pc-table td { padding: 0; border: 0; }
+    .pc-table td:first-child { grid-column: 1 / -1; font-weight: var(--fw-team); }
+    .pc-table td[data-l]::before { content: attr(data-l); display: block; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--text-muted); }
+  }
   /* Live scores on Odds and Matchups (Chris, Dec 17, option A): no LIVE word; period + clock where the start time was */
   .lv { display: inline-flex; align-items: center; gap: 6px; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-team); color: var(--premium-on); background: var(--gold); padding: 2px 8px; border-radius: 999px; text-transform: none; letter-spacing: 0; white-space: nowrap; }  /* live status: a gold pill (Chris, Dec 17) */
   .lv.lv-fin { color: var(--text-muted); background: transparent; padding: 0; }

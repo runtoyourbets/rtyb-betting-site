@@ -1466,6 +1466,9 @@ def write_picks_pages(bare, now_utc=None):
             sport = S[sp['key']]
             today_bb = [a for a in _bb.load() if a.get('sport') == sp['key'] and _bb.is_live(a, now_utc)]
             cards = parlays.today(sport, leans.get(sp['key']) or [], today_bb, now_utc)
+            PL_LEGS.append((sport, parlays.legs_today(sport, leans.get(sp['key']) or [], today_bb, now_utc)))
+            if cards:
+                PL_CARDS.append((sport, cards))
             pbody, items = parlays.body(sport, cards, '__ROOT__/', now_utc)
             premium.write_bundle(f"{sp['slug']}/teams", 'parlays', {k: v.replace('__ROOT__/', '../../') for k, v in items.items()})
             pmeta = {'title': html_lib.escape(parlays.title(sport, now_utc)), 'h1': html_lib.escape(f"{sports.seo_name(sp)} Parlay Picks Today"),
@@ -1474,6 +1477,26 @@ def write_picks_pages(bare, now_utc=None):
             write_light(pout, f"{sp['slug']}/parlays/")
     if sports.PICKS_LIVE:
         picks_pages.save_bodies(ROOT)   # the cards' picks, for assets/access.js
+    if sports.PICKS_LIVE and S:
+        write_parlay_hub(now_utc)
+
+
+PL_LEGS, PL_CARDS = [], []   # each sport's parlay legs and cards this build, for /parlays/
+
+
+def write_parlay_hub(now_utc):
+    """/parlays/ (Chris, Dec 17, night): the best multi-sport parlays, the top one in each sport, the calculators and tables."""
+    import parlay_hub
+    multi = parlays.multi(PL_LEGS, now_utc)
+    body, items = parlay_hub.body('../', multi, PL_CARDS, now_utc)
+    premium.write_bundle('multi/teams', 'parlays', items)
+    status = [(sp, '', True, '') for sp in sports.LAUNCHED]
+    out = home.page(parlay_hub.TITLE, parlay_hub.DESC, body, status, depth='../').replace('__LOGO_SVG__', LOGO_SVG)
+    os.makedirs(os.path.join(ROOT, parlay_hub.DIR), exist_ok=True)
+    with open(os.path.join(ROOT, parlay_hub.DIR, 'index.html'), 'w', encoding='utf-8') as f:
+        f.write(out)
+    PL_LEGS.clear()
+    PL_CARDS.clear()
 
 
 def write_light(template_html_page, page_dir):
