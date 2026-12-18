@@ -8,14 +8,14 @@
  "start": "2026-12-19T01:00Z",
  "status": "draft",
  "headline": "Kings vs Pelicans Best Bets, Picks & Predictions: 1st Quarter & 1st Half (Dec 18)",
- "dek": "Sacramento Kings at New Orleans Pelicans: the Kings have won the 1st half 3 times in 25 games, and the 1st quarter and 1st half totals are both falling.",
+ "dek": "Sacramento Kings at New Orleans Pelicans: the 1st half total dropped from 119.5 to 117.5, and the Kings have won the 1st half just 3 times in 25 games.",
  "summary": [
-  "The Kings visit the Pelicans on Friday, with New Orleans laying 2.5 in the 1st quarter and 4.5 in the 1st half.",
-  "Sacramento is 3-22 in 1st halves and 5-20 against the 1st half spread this season.",
-  "Expect a slow start: the 1st quarter total fell from 60.5 to 59.5 and the 1st half total from 119.5 to 117.5."
+  "The Kings visit the Pelicans on Friday night with New Orleans favored by 2.5 in the 1st quarter and 4.5 in the 1st half.",
+  "Both early totals have dropped: the 1st quarter from 60.5 to 59.5 and the 1st half from 119.5 to 117.5.",
+  "Expect a slow, low-scoring start. Sacramento has gone Under the 1Q total 17-8 this season."
  ],
  "take": "The Sacramento Kings come into New Orleans with one of the worst starts in the league on paper. They have won the 1st half just 3 times in 25 games. They have won the 1st quarter only 7 times in 22. The New Orleans Pelicans are -2.5 in the 1st quarter and -4.5 in the 1st half, and the market isn't shy about it.\n\nThe script looks simple. Sacramento falls behind early and plays catch-up. But New Orleans has its own problem: home starts. The Pelicans are 5-8 in 1st quarters at home and 6-9 in 1st halves at home. They have been a much better early team on the road, at 7-4 in 1st quarters away from New Orleans.\n\nThe money says pace is the bigger story. The 1st quarter total opened at 60.5 and sits at 59.5. The 1st half total opened at 119.5 and is down to 117.5. Both early totals moved the same way, and that tells us the market expects a grind.\n\nThe sides barely moved. Both spreads are where they opened. The Pelicans' 1st quarter moneyline drifted from -180 to -170, while their 1st half price ticked from -220 to -225. That's a small push on New Orleans for the half, with a touch of resistance in the opening 12 minutes.",
- "angle": "### How the 1st quarter plays\n\nSacramento's 1st quarters stay low. The Kings have gone Under the 1st quarter total in 17 of 25 games, a 68% rate. On the road it's 7-3. New Orleans is 12-16 to the Over in 1st quarters overall. Line Check: the 1st quarter total moved from 60.5 to 59.5.\n\nThe 1st quarter side is tighter than the 1st half. Sacramento is 13-12 against the 1st quarter spread this season, even with a 7-15 record in winning 1st quarters. The Pelicans are 6-9 against the 1st quarter spread at home.\n\n### How the 1st half plays\n\nThis is where the Kings fall apart. Sacramento is 5-20 against the 1st half spread, a 20% cover rate. On the road it's 3-7, and the Kings have lost the 1st half in 8 of 10 road games. The Pelicans' home numbers soften that, at 6-9 against the 1st half spread in New Orleans.\n\nThe 1st half total leans low on the New Orleans side. The Pelicans have gone Under the 1st half total in 17 of 28 games, 61%. At home they are 6-9 to the Over. Sacramento is 4-6 to the 1st half Over on the road. Line Check: the 1st half total dropped from 119.5 to 117.5, with the Under at -105 and the Over at -108.",
+ "angle": "### How the 1st quarter plays\n\nSacramento has gone Under the 1st quarter total in 17 of 25 games this season, a 68% rate. On the road it is 7-3. Their 1Q Over rate sits at 32% overall and 30% away from home. The number has already dropped from 60.5 to 59.5. The Under is priced at -112 and the Over at -102.\n\nThe 1Q side is closer to a coin flip. The Kings have covered the 1Q spread 13-12 overall and 5-5 on the road. The Pelicans are 6-9 against the 1Q spread at home. That makes +2.5 and -2.5 a tighter call than the win-loss records suggest.\n\n### How the 1st half plays\n\nNew Orleans has gone Under the 1st half total 17-11 this season, a 61% rate. At home their 1H Over rate is just 40% (6-9). Sacramento's 1H Overs are 4-6 on the road. The total moved from 119.5 to 117.5, the biggest move on the board.\n\nThe Kings' 1H spread record is the loudest number in the packet. They are 5-20 against it this season and 3-7 on the road. They have lost the 1st half 22 of 25 times. The Pelicans at home cut the other way: 6-9 against the 1H spread and 6-9 straight up in 1st halves. At -4.5, Sacramento's season form and New Orleans' home form point in opposite directions.",
  "bets": [],
  "bf_off": [],
  "image": null,
@@ -24,9 +24,10 @@
  "pin": false,
  "team_pages": true,
  "published": null,
- "updated": "2026-12-18T20:42:19Z",
+ "updated": "2026-12-18T20:52:05Z",
  "drafted": {
   "model": "claude-opus-5-5",
-  "at": "2026-12-18T20:42:19Z"
+  "at": "2026-12-18T20:52:05Z",
+  "bets": []
  }
 }
