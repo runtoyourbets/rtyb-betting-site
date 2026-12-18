@@ -651,7 +651,7 @@
       cols.map(function(c) { return c[0] === 'ml3' ? cardCell(g, k, 'ml3', 2) : '<td class="mc-cell mc-none"></td>'; }).join('') + '</tr>' : '';
     var bowl = bowlName(g, D.sport);
     var note = from ? 'Game odds &middot; ' + (D.sportType === 'baseball' ? 'NRFI &amp; F5' : esc(segTag(from))) + ' lines not posted yet' : '';
-    return '<div class="game-card mc" data-game="' + esc(g.id) + '" style="--mc-n:' + cols.length + '">' +
+    return '<div class="game-card mc" data-game="' + esc(g.id) + '" data-seg="' + esc(cardSeg(k)) + '" data-away="' + esc(g.away) + '" data-home="' + esc(g.home) + '" style="--mc-n:' + cols.length + '">' +
       (bowl ? '<p class="t-label mc-note">' + esc(bowl) + '</p>' : '') + (note ? '<p class="t-label mc-note">' + note + '</p>' : '') +
       '<table class="mc-grid"><thead><tr><th scope="col" class="mc-st">' + cardStatus(g, k) + '</th>' +
       cols.map(function(c) { return '<th scope="col"><span class="mk-h">' + esc(c[1]) + '</span></th>'; }).join('') + '</tr></thead>' +
@@ -7022,6 +7022,121 @@
   // Premium member's comes whole from the Worker (the public one if that fails)
   var duePub = function() { return fetch(dataUrl(SPORT_SLUG + '/due.json')).then(function(r) { return r.json(); }); };
   var RA = window.RTYBAccess;
+  // ---- Live scores on Odds and Matchups (Chris, Dec 17; canvas "Live scores", option A): no LIVE word. The corner
+  // reads the period and clock where the start time was ("2nd · 4:26"; phones "2Q 4:26", "T3", "HT", "OT"), a small red
+  // dot; each team's score right after its name, the leader dark; a finished segment's score as one muted line under a
+  // Matchups card ("1Q FINAL · POR 29-23"). ESPN's public scoreboard, every 30 seconds from the visitor's browser,
+  // only while a game on the page is under way.
+  var LV_PATH = { nba: 'basketball/nba', wnba: 'basketball/wnba', ncaab: 'basketball/mens-college-basketball?groups=50&limit=400',
+    nhl: 'hockey/nhl', nfl: 'football/nfl', ncaaf: 'football/college-football?groups=80', mlb: 'baseball/mlb', ncaabase: 'baseball/college-baseball?limit=400' };
+  var LV_ALIAS = { ANA: 'ANH', UTAH: 'UTA', NJD: 'NJ', TBL: 'TB', SJS: 'SJ', LAK: 'LA', WAS: 'WSH', GS: 'GS', NO: 'NO', NY: 'NY', SA: 'SA', UTA: 'UTA' };
+  var LV = { ev: {}, timer: null, busy: false };
+  function lvOn() { return (SECTION === 'games' || SECTION === 'odds') && !!LV_PATH[D && D.sport] && !!window.fetch; }
+  function lvOrd(n) { return n + (['th', 'st', 'nd', 'rd'][(n % 100 > 10 && n % 100 < 14) ? 0 : n % 10] || 'th'); }
+  // [desktop, phone] for an in-progress or finished game
+  function lvStatus(e) {
+    var st = e.status || {}, ty = st.type || {}, p = st.period || 0, clk = st.displayClock || '', sp = D.sport;
+    if (ty.state === 'post') { var ot = /OT|SO/.exec(ty.shortDetail || ''); return ['Final' + (ot ? ' · ' + ot[0] : ''), 'F' + (ot ? '/' + ot[0] : '')]; }
+    if (sp === 'mlb' || sp === 'ncaabase') {
+      var m = /^(Top|Bot|Bottom|Mid|Middle|End)\w*\s+(?:of\s+)?(\d+)/i.exec(ty.shortDetail || ty.detail || '');
+      if (m) { var h = m[1].charAt(0).toUpperCase(); return [{ T: 'Top', B: 'Bot', M: 'Mid', E: 'End' }[h] + ' ' + lvOrd(+m[2]), h + m[2]]; }
+      return [lvOrd(p), String(p)];
+    }
+    var reg = sp === 'ncaab' ? 2 : sp === 'nhl' ? 3 : 4, unit = sp === 'ncaab' ? 'H' : sp === 'nhl' ? 'P' : 'Q';
+    var name = p > reg ? (sp === 'nhl' && p > 4 ? 'SO' : (p - reg > 1 ? (p - reg) + 'OT' : 'OT')) : null;
+    if (ty.name === 'STATUS_HALFTIME') return ['Halftime', 'HT'];
+    if (ty.name === 'STATUS_END_PERIOD') return ['End ' + (name || lvOrd(p)), 'End ' + (name || p + unit)];
+    var c = clk && clk !== '0:00' && clk !== '0.0' ? clk : '';
+    return [(name || lvOrd(p)) + (c ? ' · ' + c : ''), (name || p + unit) + (c ? ' ' + c : '')];
+  }
+  function lvCode(x) { x = String(x || '').toUpperCase(); return LV_ALIAS[x] || x; }
+  // the event for one of our games: ESPN's id, else (NHL's own ids) the two teams' codes
+  function lvFind(id, away, home) {
+    if (LV.ev[String(id)]) return LV.ev[String(id)];
+    return LV.ev['c:' + lvCode(tcode(away)) + '@' + lvCode(tcode(home))] || null;
+  }
+  function lvSides(e) {
+    var cs = ((e.competitions || [])[0] || {}).competitors || [], a = null, h = null;
+    cs.forEach(function(c) { if (c.homeAway === 'home') h = c; else a = c; });
+    return a && h ? [a, h] : null;
+  }
+  function lvSegPeriods(k) { var n = segPeriods(k); return k === 'f5' ? 5 : n; }
+  function lvSpan(t) { return '<span class="lv"><i class="lv-dot" aria-hidden="true"></i><span class="lv-d">' + esc(t[0]) + '</span><span class="lv-m">' + esc(t[1]) + '</span></span>'; }
+  function lvApply() {
+    if (!lvOn()) return;
+    document.querySelectorAll('.game-card.mc[data-game]').forEach(function(card) {
+      var e = lvFind(card.getAttribute('data-game'), card.getAttribute('data-away'), card.getAttribute('data-home'));
+      var ty = e && ((e.status || {}).type || {});
+      if (!e || ty.state === 'pre') return;
+      var sides = lvSides(e), st = card.querySelector('th.mc-st');
+      if (!sides || !st) return;
+      st.innerHTML = ty.state === 'post' ? '<span class="lv lv-fin">' + esc(lvStatus(e)[0]) + '</span>' : lvSpan(lvStatus(e));
+      var a = +sides[0].score || 0, h = +sides[1].score || 0;
+      card.querySelectorAll('.mc-tw').forEach(function(tw, i) {
+        var b = tw.querySelector('b.mc-sc');
+        if (!b) { b = document.createElement('b'); b.className = 'mc-sc'; tw.appendChild(b); }
+        var mine = i === 0 ? a : h, theirs = i === 0 ? h : a;
+        b.textContent = mine;
+        b.classList.toggle('lv-trail', mine < theirs);
+      });
+      // the card's segment, once it's over: one muted line ("1Q FINAL · POR 29-23")
+      var k = card.getAttribute('data-seg'), n = lvSegPeriods(k), cur = (e.status || {}).period || 0, note = card.querySelector('.lv-seg');
+      if (k && k !== 'game' && k !== '2h' && (cur > n || ty.state === 'post')) {
+        var sum = function(c) { return (c.linescores || []).slice(0, n).reduce(function(t, x) { return t + (+x.value || 0); }, 0); };
+        var sa = sum(sides[0]), sh = sum(sides[1]);
+        var lead = sa === sh ? 'Tied ' + sa + '-' + sh : (sa > sh ? tcode(card.getAttribute('data-away')) + ' ' + sa + '-' + sh : tcode(card.getAttribute('data-home')) + ' ' + sh + '-' + sa);
+        if (!note) { note = document.createElement('span'); note.className = 'lv-seg'; var more = card.querySelector('.mc-more'); if (more) more.after(note); else card.appendChild(note); }
+        note.textContent = segTag(k) + ' FINAL · ' + lead;
+      }
+    });
+    document.querySelectorAll('tbody.ob-game[id^="og-"]').forEach(function(tb) {
+      var pr = tb.id.slice(3), g = null;
+      (D.games && D.games[todayET()] || []).forEach(function(x) { if (x.away + '-' + x.home === pr) g = x; });
+      if (!g) return;
+      var e = lvFind(g.id, g.away, g.home), ty = e && ((e.status || {}).type || {});
+      if (!e || ty.state === 'pre') return;
+      var sides = lvSides(e), clock = tb.querySelector('.ob-clock');
+      if (!sides || !clock) return;
+      clock.innerHTML = ty.state === 'post' ? '<span class="lv lv-fin">' + esc(lvStatus(e)[0]) + '</span>' : lvSpan(lvStatus(e));
+      var a = +sides[0].score || 0, h = +sides[1].score || 0, i = 0;
+      tb.querySelectorAll('tr:not(.ob-ghead):not(.ob-mu) > th.ob-c-team').forEach(function(th) {
+        if (i > 1) return;
+        var mine = i === 0 ? a : h, theirs = i === 0 ? h : a, b = th.querySelector('.lv-sc');
+        if (!b) { b = document.createElement('b'); b.className = 'lv-sc'; th.appendChild(b); }
+        b.textContent = mine;
+        b.classList.toggle('lv-trail', mine < theirs);
+        i++;
+      });
+    });
+  }
+  function lvPoll() {
+    if (!lvOn() || LV.busy || document.hidden) return;
+    var day = todayET(), now = Date.now();
+    var live = (D.games && D.games[day] || []).some(function(g) { return g.state !== 'final' && g.start && Date.parse(g.start) - now < 10 * 60e3 && now - Date.parse(g.start) < 6 * 3600e3; });
+    if (!live) return;
+    LV.busy = true;
+    var url = 'https://site.api.espn.com/apis/site/v2/sports/' + LV_PATH[D.sport];
+    if (D.schedule !== 'week') url += (url.indexOf('?') < 0 ? '?' : '&') + 'dates=' + day.replace(/-/g, '');
+    fetch(url).then(function(r) { return r.ok ? r.json() : null; }).then(function(j) {
+      LV.busy = false;
+      if (!j) return;
+      (j.events || []).forEach(function(e) {
+        LV.ev[String(e.id)] = e;
+        var s = lvSides(e);
+        if (s) LV.ev['c:' + lvCode(s[0].team && s[0].team.abbreviation) + '@' + lvCode(s[1].team && s[1].team.abbreviation)] = e;
+      });
+      lvApply();
+    })['catch'](function() { LV.busy = false; });
+  }
+  function lvStart() {
+    if (LV.timer || !lvOn()) return;
+    lvPoll();
+    LV.timer = setInterval(lvPoll, 30000);
+    document.addEventListener('visibilitychange', function() { if (!document.hidden) lvPoll(); });
+    // the page redraws on every pill and date: put the scores back on the new cards
+    new MutationObserver(function() { if (!LV.applying) { LV.applying = true; setTimeout(function() { lvApply(); LV.applying = false; }, 0); } })
+      .observe(app, { childList: true, subtree: true });
+  }
   if (SECTION === 'due') (RA && RA.premiumFile && RA.getState && RA.getState() === 'premium'
       ? RA.premiumFile(SPORT_SLUG + '/due.json').then(function(d) { return d || duePub(); }) : duePub()).then(function(data) {
     DUE = data;
@@ -7033,6 +7148,7 @@
   });
   else if (SECTION !== 'hub') fetch(dataUrl(SPORT_SLUG + '/' + DATA_FILE)).then(function(r) { return r.json(); }).then(function(data) {
     D = data;
+    lvStart();   // live scores on Odds and Matchups (Dec 17)
     if (SECTION === 'odds') { renderOdds(); return; }   // works from odds.json alone for NHL
     if (!D.segments || !D.segments.length) return;
     if (SECTION === 'games') renderGames();

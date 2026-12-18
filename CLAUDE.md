@@ -918,3 +918,13 @@ a soft purple band (`--title-bg`) across the top with the title in label style
   the bundle at premium/h2h/{slug}/teams/parlays.json (the team pages' Worker route, no Worker change; access_client
   premiumFill maps /{slug}/parlays/ to it). Title carries "Parlays and Combos" (Chris: prediction markets say combos); FAQ:
   combo, round robin. Next: more sports, a /parlays/ hub, Telegram, grading.
+
+## Live scores (Chris, Dec 17; canvas "Live scores on Odds and Matchups", option A)
+- Odds and Matchups pages only (sport.js lvStart / lvPoll / lvApply; template.html .lv*): ESPN's public scoreboard
+  (site.api.espn.com, CORS open) every 30 seconds from the visitor's browser, only while a game on today's slate is
+  under way (from 10 minutes before a start to 6 hours after), paused in a hidden tab. No LIVE word: the start time's
+  spot reads the period and clock with a small red dot ("2nd · 4:26", phones "2Q 4:26"; NCAAB 1H / 2H, NHL 1P-3P, OT,
+  2OT, SO, HT, "End 1st"; baseball "Top 5th", phones T5 / B5 / M5 / E5), "Final" (· OT) after; each team's score right
+  after its name (Matchups' b.mc-sc, Odds' b.lv-sc), the trailing team muted; a Matchups card's finished segment as one
+  muted line ("1Q FINAL · POR 29-23", from ESPN's linescores). Games match by ESPN id (data.json ids), NHL by the two
+  team codes (LV_ALIAS). sports.SHOW_LIVE stays False everywhere else (the old red "LIVE · 2ND" text).
