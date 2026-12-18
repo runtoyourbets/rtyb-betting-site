@@ -969,3 +969,6 @@ a soft purple band (`--title-bg`) across the top with the title in label style
   after its name (Matchups' b.mc-sc, Odds' b.lv-sc), the trailing team muted; a Matchups card's finished segment as one
   muted line ("1Q FINAL · POR 29-23", from ESPN's linescores). Games match by ESPN id (data.json ids), NHL by the two
   team codes (LV_ALIAS). sports.SHOW_LIVE stays False everywhere else (the old red "LIVE · 2ND" text).
+  Dec 18 (Chris: "on 1st Quarter it shows 42-17"): the live scores follow the card's pill: a segment pill shows that
+  segment's score from ESPN's linescores (2H: the periods after the half), the corner "Final · 1Q" once it's over; the
+  "1Q FINAL · ..." line is gone. Best Bets articles' TV channel is plain text (no link to Games on TV).

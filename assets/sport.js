@@ -7070,8 +7070,17 @@
       if (!e || ty.state === 'pre') return;
       var sides = lvSides(e), st = card.querySelector('th.mc-st');
       if (!sides || !st) return;
-      st.innerHTML = ty.state === 'post' ? '<span class="lv lv-fin">' + esc(lvStatus(e)[0]) + '</span>' : lvSpan(lvStatus(e));
       var a = +sides[0].score || 0, h = +sides[1].score || 0;
+      // the pill's own score next to the names (Chris, Dec 18: on 1st Quarter, the 1st quarter's final, not the game's)
+      var k = card.getAttribute('data-seg'), n = lvSegPeriods(cardSeg(k || 'game')), cur = (e.status || {}).period || 0, segDone = false;
+      if (k && k !== 'game') {
+        var sum = function(c, from, to) { return (c.linescores || []).slice(from, to).reduce(function(t, x) { return t + (+x.value || 0); }, 0); };
+        var half = segPeriods('1h');
+        if (k === '2h') { if (cur <= half) return; a = sum(sides[0], half); h = sum(sides[1], half); segDone = ty.state === 'post'; }
+        else { a = sum(sides[0], 0, n); h = sum(sides[1], 0, n); segDone = cur > n || ty.state === 'post'; }
+      }
+      st.innerHTML = k && k !== 'game' && segDone ? '<span class="lv lv-fin">' + esc('Final · ' + segTag(cardSeg(k))) + '</span>'
+        : ty.state === 'post' ? '<span class="lv lv-fin">' + esc(lvStatus(e)[0]) + '</span>' : lvSpan(lvStatus(e));
       card.querySelectorAll('.mc-tw').forEach(function(tw, i) {
         var b = tw.querySelector('b.mc-sc');
         if (!b) { b = document.createElement('b'); b.className = 'mc-sc'; tw.appendChild(b); }
@@ -7079,15 +7088,9 @@
         b.textContent = mine;
         b.classList.toggle('lv-trail', mine < theirs);
       });
-      // the card's segment, once it's over: one muted line ("1Q FINAL · POR 29-23")
-      var k = card.getAttribute('data-seg'), n = lvSegPeriods(k), cur = (e.status || {}).period || 0, note = card.querySelector('.lv-seg');
-      if (k && k !== 'game' && k !== '2h' && (cur > n || ty.state === 'post')) {
-        var sum = function(c) { return (c.linescores || []).slice(0, n).reduce(function(t, x) { return t + (+x.value || 0); }, 0); };
-        var sa = sum(sides[0]), sh = sum(sides[1]);
-        var lead = sa === sh ? 'Tied ' + sa + '-' + sh : (sa > sh ? tcode(card.getAttribute('data-away')) + ' ' + sa + '-' + sh : tcode(card.getAttribute('data-home')) + ' ' + sh + '-' + sa);
-        if (!note) { note = document.createElement('span'); note.className = 'lv-seg'; var more = card.querySelector('.mc-more'); if (more) more.after(note); else card.appendChild(note); }
-        note.textContent = segTag(k) + ' FINAL · ' + lead;
-      }
+      // on a segment pill the names carry that segment's score, so the old "1Q FINAL · POR 29-23" line goes
+      var note = card.querySelector('.lv-seg');
+      if (note) note.remove();
     });
     document.querySelectorAll('tbody.ob-game[id^="og-"]').forEach(function(tb) {
       var pr = tb.id.slice(3), g = null;
