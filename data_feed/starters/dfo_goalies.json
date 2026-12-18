@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-18T12:43Z",
+ "fetched": "2026-12-18T13:13Z",
  "days": {
   "2026-12-18": [
    {
@@ -7,16 +7,16 @@
     "home": "OTT",
     "start": "2026-12-18T18:00:00.000Z",
     "ag": {
-     "name": "Spencer Knight",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "name": "Drew Commesso",
+     "status": "likely",
+     "news": "Commesso is expected to start Friday vs. the Senators.",
+     "src": "Ben Pope"
     },
     "hg": {
      "name": "Linus Ullmark",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "likely",
+     "news": "Ullmark is expected to start Friday vs. the Blackhawks.",
+     "src": "Graeme Nichols"
     }
    },
    {
