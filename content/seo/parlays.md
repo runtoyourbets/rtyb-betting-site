@@ -1,11 +1,11 @@
 ---
 path: "/parlays/"
-title: "Parlay Picks Today: Multi-Sport Parlays, Round Robins & Parlay Calculator | Run To Your Bets"
-description: "Today's best parlay picks: multi-sport parlays and the top parlay in each sport, built from our picks, plus parlay and round robin calculators and payout tables."
+title: "Parlay Picks Today: NBA, NHL, College & NFL Parlays, Round Robins & Calculator | Run To Your Bets"
+description: "Today's parlay picks by sport, plus multi-sport parlays, built from our picks. Parlay and round robin calculators and payout tables too."
 ---
 ## Run To Your Bets Parlay Picks
 
-Every parlay on this page is built from our own picks across every sport we cover, so every leg has the same trends, streaks and data behind it as the Picks page. The multi-sport parlays mix the best legs from every sport; each sport's page has its own five parlays and the personas to filter them.
+Every parlay on this page is built from our own picks across every sport we cover, so every leg has the same trends, streaks and data behind it as the Picks page. Each sport gets its own section here and its own page with the personas to filter them; the [multi-sport parlays](/parlays/multi-sport/) mix the best legs from every sport.
 
 ### The five parlays
 

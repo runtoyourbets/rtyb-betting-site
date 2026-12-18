@@ -87,7 +87,8 @@ Key facts:
 
 ## Parlays
 
-- [Parlay picks, parlay calculator and payout tables](https://runtoyourbets.com/parlays/): the best multi-sport parlays and the top parlay in each sport from our picks, a parlay and round robin calculator with true odds, payouts at apps vs a Vegas parlay card
+- [Parlay picks by sport](https://runtoyourbets.com/parlays/): each sport's parlays from our picks (NBA, NHL, college basketball, NFL, college football), the tools and the five parlay types
+- [Multi-sport parlays](https://runtoyourbets.com/parlays/multi-sport/): the best legs from every sport on one ticket, three of each parlay type
 - [Parlay calculator](https://runtoyourbets.com/parlays/parlay-calculator/): what any parlay pays, with the true odds and the book's edge when you add the other side of each leg
 - [Round robin calculator](https://runtoyourbets.com/parlays/round-robin-calculator/): tickets, cost and the average return for 3 to 8 legs and any parlay sizes
 - [Parlay payouts](https://runtoyourbets.com/parlays/payouts/): what 2 to 10 team parlays pay at apps vs a Vegas parlay card vs true odds

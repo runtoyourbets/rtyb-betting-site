@@ -46,7 +46,7 @@ def team_page(rel):
 class FilesTest(unittest.TestCase):
     def test_every_file_has_a_path_title_and_description(self):
         got = seo_text.files()
-        self.assertEqual(len(got), 136)   # + Parlays (Dec 18: 8 sports, the index, the 2 calculators and Payouts); + the 12 segment Odds pages (Dec 14); + College Baseball's 12 (Dec 6; its Combos went Dec 7 and came back Dec 10, the game's Pairings); + Picks (Dec 8: the index and 8 sports)
+        self.assertEqual(len(got), 137)   # + Multi-Sport Parlays (Dec 18); + Parlays (Dec 18: 8 sports, the index, the 2 calculators and Payouts); + the 12 segment Odds pages (Dec 14); + College Baseball's 12 (Dec 6; its Combos went Dec 7 and came back Dec 10, the game's Pairings); + Picks (Dec 8: the index and 8 sports)
         # was 91   # + Stats · Combos, every sport (Dec 5); + Stats · Day of Week: the 5 daily sports (Dec 1), NFL and College Football (Dec 3)
         for rel, (name, meta, body) in got.items():
             with self.subTest(name):

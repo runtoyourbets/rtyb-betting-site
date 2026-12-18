@@ -922,7 +922,7 @@ class Pass:
             if meta.get('intro'):
                 page_html = set_intro(page_html, daily.inline(guide_stats.fill(str(meta['intro']), vals, name)))
             when = when_for(rel, sp, self.times)
-            if when and is_hub(rel, sp):
+            if when and (is_hub(rel, sp) or rel.rstrip('/').split('/')[-1] in ('picks', 'parlays', 'multi-sport')):   # Picks and Parlays: when the cards last changed (Chris, Dec 18)
                 when = et_time(page_updated(rel, page_html, self.now))
             if when and rel:
                 page_html = set_updated(page_html, when)

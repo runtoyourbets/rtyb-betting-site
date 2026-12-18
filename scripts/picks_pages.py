@@ -462,7 +462,7 @@ def sport_body(sport, leans, root='../../', now_utc=None):
         title = '' if k == 'all' else f'<h2 class="pk-th">{ic}{esc(n)}{"" if k == "stacked" else " plays"}{tip}</h2>'
         dline = ''
         secs += (f'<section class="pk-theme{" pk-theme-stk" if k == "stacked" else ""}" data-theme="{k}">{title}'
-                 f'{dline}<div class="tr-cards pk-cards">{cards}</div>'
+                 f'{dline}<div class="tr-cards pk-cards" data-acc-sport="{esc(sports.seo_name(sport.sp))}">{cards}</div>'
                  f'<button type="button" class="tr-more" data-pk-more hidden>More</button></section>')
     return (f'<div class="pk" id="pk" data-pk-src="{root}picks/cards.json" data-pk-step="{STEP}" data-pk-mode="all" data-pk-seg="{esc(segs[0])}" data-pk-mkt="" data-pk-theme="all">'
             f'<div class="tr-filters pk-filters">{mode}<div class="pk-segrows" hidden>{segrow}{mkrow}</div><p class="pk-plab">Bet by persona <a href="#bettor-types" class="pk-what">What\'s this?</a></p>{pills}</div>'
@@ -505,7 +505,7 @@ def index_body(S, leans, now_utc, root='../'):
     out = ''
     for sport in S.values():
         xs = sorted(index_leans(leans.get(sport.key) or [], now_utc), key=lambda x: (x[1].get('start') or '', x[1]['id']))
-        inner = (f'<div class="tr-cards pk-cards">{"".join(card(sport, p, root, lead=row_lead(t, p)) for t, p in xs)}</div>' if xs
+        inner = (f'<div class="tr-cards pk-cards" data-acc-sport="{esc(sports.seo_name(sport.sp))}">{"".join(card(sport, p, root, lead=row_lead(t, p)) for t, p in xs)}</div>' if xs
                  else f'<p class="fr-empty">No {esc(sport.label)} leans for {"this week" if sport.weekly else "today"} yet.</p>')
         out += front.index_section(sport, inner, f'{root}{sports.picks_path(sport.sp).lstrip("/")}', f'More {esc(sport.label)} Picks')
     day = front.index_day(now_utc)

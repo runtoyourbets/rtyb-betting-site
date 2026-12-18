@@ -41,7 +41,7 @@ import icons
 import sports
 
 # a sport page's section -> the main-menu item it lights up
-SECTION_TAB = {'games': 'matchups', 'odds': 'odds', 'trends': 'trends', 'due': 'trends', 'streaks': 'streaks', 'stats': 'stats', 'picks': 'picks', 'preview': None, 'bestbets': 'picks',
+SECTION_TAB = {'parlays': 'picks', 'parlays-multi': 'picks', 'games': 'matchups', 'odds': 'odds', 'trends': 'trends', 'due': 'trends', 'streaks': 'streaks', 'stats': 'stats', 'picks': 'picks', 'preview': None, 'bestbets': 'picks',
                'hub': 'sports', 'teams': 'sports', 'conferences': 'sports', 'guide': 'sports'}
 # the sport page each index page's sports row opens
 INDEX_SECTION = {'matchups': 'games', 'odds': 'odds', 'trends': 'trends', 'streaks': 'streaks', 'stats': 'stats', 'picks': 'picks', 'preview': 'preview'}
@@ -141,12 +141,25 @@ def bottom_bar(base, current=None):
     return f'<nav class="bb" aria-label="Sections" style="--bb-n:{len(sports.BOTTOM_BAR)}" data-n="{len(sports.BOTTOM_BAR)}">{tabs}</nav>'
 
 
+PARLAY_ON = {'parlays': 'all', 'parlays-multi': 'multi'}   # the Parlays pages' row (Chris, Dec 18: the Picks row, sports to their parlays)
+
+
 def index_row(base, key, sps):
     """Row 2 on an index page: the section's name, then All and the sports.
-    Phones keep only the sports in season (sports.IN_SEASON)."""
-    label = dict(sports.MAIN_MENU).get(key, key.title())
+    Phones keep only the sports in season (sports.IN_SEASON). Parlays (/parlays/, /parlays/multi-sport/) use the
+    Picks row: All, each sport's parlay page, then Multi-Sport."""
     live = {s['key'] for s in sports.IN_SEASON}
     n = sum(1 for sp in sps if sp['key'] in live)
+    if key in PARLAY_ON:
+        import parlays
+        on = PARLAY_ON[key]
+        links = (f'<a class="hr2-link" href="{base}parlays/"{CUR if on == "all" else ""}>All</a>' + ''.join(
+            f'<a class="hr2-link{"" if sp["key"] in live else " hr2-off"}" href="{base}{sp["slug"]}/parlays/">{icons.sport_icon(sp)}{_names(sp)}</a>'
+            for sp in sps if sp['key'] in parlays.SPORTS)
+            + f'<a class="hr2-link" href="{base}parlays/multi-sport/"{CUR if on == "multi" else ""}>Multi-Sport</a>')
+        return (f'<div class="hr2"><div class="hr2-inner"><p class="hr2-label">Picks</p>'
+                f'<nav class="hr2-links hr2-sports{" hr2-many" if n > 4 else ""}" aria-label="Parlays by sport">{links}</nav></div></div>')
+    label = dict(sports.MAIN_MENU).get(key, key.title())
     links = f'<a class="hr2-link" href="{index_href(base, key)}"{CUR}>All</a>' + ''.join(
         f'<a class="hr2-link{"" if sp["key"] in live else " hr2-off"}" href="{sport_href(base, sp, INDEX_SECTION[key])}">{icons.sport_icon(sp)}{_names(sp)}</a>'
         for sp in sps)
@@ -194,7 +207,7 @@ def header(base, status, sport=None, section=None, home_href=None, current=None)
                      f'{CUR if key == tab else ""}>{esc(label)}</a>')
     phone = ''.join(_phone_sport(base, sp, i) for i, sp in enumerate(sps))
     premium = f'{base}#premium'
-    row2 = sport_row(base, sport, section) if sport else index_row(base, current, sps) if current in INDEX_SECTION else ''
+    row2 = sport_row(base, sport, section) if sport else index_row(base, current, sps) if current in INDEX_SECTION or current in PARLAY_ON else ''
     return f'''
 <header class="hn">
   <div class="hn-inner">

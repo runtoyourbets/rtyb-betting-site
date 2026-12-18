@@ -20,6 +20,8 @@ def leg(i, game, price=-110, seg='1q', mkt='ats', fav=False, sel='away', bb=Fals
 
 class Sp:
     key = 'nba'
+    label = 'NBA'
+    weekly = False
     sp = {'key': 'nba', 'label': 'NBA', 'slug': 'nba', 'segments': [{'key': '1q', 'label': '1st Quarter'}, {'key': '1h', 'label': '1st Half'}]}
 
     def code(self, s):
@@ -114,6 +116,18 @@ class ParlaysTest(unittest.TestCase):
         self.assertEqual(a, parlays.open_slots(cards, 'multi', '2026-12-18', 'multi'))
         self.assertEqual(sorted(a.values()), ['free', 'free', 'free', 'guest', 'guest'])
 
+    def test_no_tie_and_no_best_bet_other_side(self):
+        """Chris, Dec 18: no 3-way tie legs; a live Best Bet's other side stays out."""
+        def pick(**k):
+            p = {'id': 'p', 'game': '9', 'seg': 'game', 'mkt': 'ats', 'sel': 'home', 'price': -110, 'away': 'sea', 'home': 'phi',
+                 'pick': 'PHI +11.5', 'says': ['x']}
+            p.update(k)
+            return p
+        self.assertIsNone(parlays.leg_of_pick(Sp(), pick(mkt='ml3', sel='draw', price=170), set()))
+        bb = {('9', 'game', 'ats', 'home')}
+        self.assertIsNone(parlays.leg_of_pick(Sp(), pick(sel='away', pick='SEA -11.5'), bb))
+        self.assertTrue(parlays.leg_of_pick(Sp(), pick(), bb)['bb'])
+
     def test_an(self):
         self.assertEqual([parlays.an(x) for x in ('NBA', 'NHL', 'NFL', 'MLB', 'WNBA', 'College Basketball')],
                          ['an', 'an', 'an', 'an', 'a', 'a'])
@@ -129,19 +143,33 @@ class ParlaysTest(unittest.TestCase):
             self.assertNotRegex(md, r'\ba (NBA|NHL|NFL|MLB)\b')   # an NBA, an NHL (Chris, Dec 18)
 
     def test_hub(self):
+        """Chris, Dec 18: the hub follows Picks: each sport's section (one of each kind, 1 open for guests, 1 more free,
+        the rest stand-ins, the left-out counts on the grid), Multi-Sport last with its own page."""
+        import re
         multi_legs = [dict(l, sport_obj=Sp(), sp_label='NBA', game='nba:' + l['game']) for l in self.legs]
         multi = {'all': parlays.build(multi_legs, parlays.MULTI_PER)}
         html, items = parlay_hub.body('../', multi, [(Sp(), {'all': parlays.build(self.legs)})], NOW)
-        import re
-        for x in ('Best multi-sport parlays', 'parlays/parlay-calculator/', 'parlays/round-robin-calculator/', 'parlays/payouts/',
-                  'How Do You Parlay?', 'data-plrow-kind="anchor"'):
+        for x in ('NBA Parlays', 'All NBA parlays', 'Multi-Sport Parlays', 'parlays/multi-sport/', 'parlays/parlay-calculator/',
+                  'How Do You Parlay?', 'data-acc-extra=', 'data-acc-sport="NBA"'):
             self.assertIn(x, html)
-        self.assertNotIn('Top parlay in each sport', html)     # Chris, Dec 18: the hub is the multi-sport parlays only
-        self.assertEqual(len(re.findall(r'data-acc-tier="(guest|free)"', html)), min(5, html.count('class="pl-card')))   # guests 2, free 5
-        self.assertEqual(len(re.findall(r'data-acc-tier="guest"', html)), 2)
-        self.assertIn('href="../parlays/" aria-current="page"', html)   # Picks | Parlays | Best Bets on the index too
+        self.assertNotIn('Top parlay in each sport', html)
+        sec = html.split('id="ix-nba"')[1].split('</section>')[0]
+        self.assertEqual(len(re.findall(r'data-acc-tier="guest"', sec)), 1)
+        self.assertEqual(len(re.findall(r'data-acc-tier="free"', sec)), 1)
         self.assertEqual(html.count('data-pv='), len(items))
         self.assertNotIn('__ROOT__', html)
+
+    def test_multi_page(self):
+        import re
+        multi_legs = [dict(l, sport_obj=Sp(), sp_label='NBA', game='nba:' + l['game']) for l in [leg(i, i) for i in range(30)]]
+        multi = {'all': parlays.build(multi_legs, parlays.MULTI_PER)}
+        html, items = parlay_hub.multi_body('../../', multi, NOW)
+        self.assertIn('pl-multi', html)
+        self.assertIn('data-plrow-kind="anchor"', html)
+        self.assertEqual(len(re.findall(r'data-acc-tier="guest"', html)), 2)
+        self.assertEqual(len(re.findall(r'data-acc-tier="(guest|free)"', html)), 5)
+        self.assertNotIn('pl-story', html)                     # no story live: nothing, no "check back"
+        self.assertEqual(html.count('data-pv='), len(items))
 
     def test_calc_pages(self):
         for rel, (h1, k, _) in parlay_hub.CALC_PAGES.items():

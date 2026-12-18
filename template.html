@@ -1447,6 +1447,7 @@ __THEME_HEAD__
   @media (max-width: 1100px) { .pl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 640px) { .pl-grid { grid-template-columns: 1fr; } }
   .pl-card { display: flex; flex-direction: column; gap: 10px; }
+  .pl-grid > * { align-self: start; }   /* a locked card keeps its own height (Chris, Dec 18) */
   .pl-h { display: flex; align-items: flex-start; gap: 10px; }
   .pl-n { margin: 0; font-family: var(--ff-display); font-size: var(--fs-section); font-weight: var(--fw-section); text-transform: uppercase; color: var(--text); }
   .pl-s { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
@@ -1478,6 +1479,14 @@ __THEME_HEAD__
   .acc-plh { display: inline-flex; align-items: center; gap: 8px; font-family: var(--ff-display); font-size: var(--fs-section); font-weight: var(--fw-section); text-transform: uppercase; color: var(--text); }
   .acc-plh .pl-n { margin: 0; font: inherit; color: inherit; }
   .acc-plh .pl-kind { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); text-transform: none; color: var(--text-muted); }
+  /* Today's Parlay Story on /parlays/multi-sport/ (Chris, Dec 18): only when one is live */
+  .pl-story { display: flex; flex-direction: column; gap: 8px; margin: 0 0 22px; border-left: 3px solid var(--gold); }
+  .pl-story-k { margin: 0; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--text-muted); }
+  .pl-story-h { margin: 0; font-family: var(--ff-display); font-size: var(--fs-section); font-weight: var(--fw-section); color: var(--text); }
+  .pl-story-d { margin: 0; font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); color: var(--text); }
+  .pl-story-by { margin: 0; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); font-style: italic; color: var(--text-muted); }
+  .pl-story-b p { margin: 0 0 10px; font-family: var(--ff-read); font-size: var(--fs-body); font-weight: var(--fw-body); line-height: var(--lh-read); color: var(--text); max-width: 760px; }
+  .pl-hsec .ix-sport .ix-week { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); text-transform: none; }
   .pl-mrow { margin: 0 0 18px; }
   .pl-mh { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-family: var(--ff-display); font-size: var(--fs-section); font-weight: var(--fw-section); text-transform: uppercase; color: var(--text); }
   .pl-mh .pl-kind { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); text-transform: none; color: var(--text-muted); }
@@ -4364,6 +4373,28 @@ __THEME_HEAD__
   .bbs-pill.on { border-color: var(--gold); background: var(--push-dim); color: var(--gold); }
   :root[data-theme="light"] .bbs-pill.on { color: var(--text); }
   @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .bbs-pill.on { color: var(--text); } }
+  /* sport switcher beside Picks | Parlays | Best Bets (Chris, Dec 18): the same page in another sport */
+  .bbs-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 0 0 14px; }
+  .bbs-bar .bbs-pills { margin: 0; }
+  .bbs-sw { display: flex; flex-wrap: wrap; gap: 6px; }
+  .bbs-sp { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border: 1px solid var(--card-border); border-radius: 999px; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-team); color: var(--text-muted); text-decoration: none; }
+  .bbs-sp svg, .bbs-swm summary svg:not(.bbs-car) { width: 16px; height: 16px; flex: none; }
+  .bbs-sp:hover { color: var(--text); border-color: var(--text-muted); }
+  .bbs-sp.on { border-color: var(--accent); background: var(--title-bg); color: var(--text); }
+  .bbs-swm { display: none; position: relative; }
+  .bbs-swm summary { list-style: none; display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid var(--card-border); border-radius: 999px; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-team); color: var(--text); cursor: pointer; }
+  .bbs-swm summary::-webkit-details-marker { display: none; }
+  .bbs-car { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; }
+  .bbs-swm[open] .bbs-car { transform: rotate(180deg); }
+  .bbs-swl { position: absolute; right: 0; top: calc(100% + 6px); z-index: 30; display: flex; flex-direction: column; gap: 4px; padding: 8px; background: var(--panel); border: 1px solid var(--card-border); border-radius: 12px; min-width: 170px; }
+  .bbs-swl .bbs-sp { border-color: transparent; }
+  .bbs-swl .bbs-sp.on { border-color: var(--accent); }
+  @media (max-width: 760px) {
+    .bbs-bar { flex-wrap: nowrap; }
+    .bbs-sw { display: none; }
+    .bbs-swm { display: block; flex: none; }
+    .bbs-bar .bbs-pill { padding: 6px 10px; }
+  }
   .bb-pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
   .bb-pill { padding: 6px 14px; border: 1px solid var(--card-border); border-radius: 999px; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-team); color: var(--text-muted); text-decoration: none; }
   .bb-pill.on { border-color: var(--accent); background: var(--title-bg); color: var(--text); }
@@ -5901,6 +5932,16 @@ __THEME_HEAD__
   .acc-b-free { background: var(--free); color: var(--free-on); }
   .acc-b-free-outline { background: transparent; color: var(--free-text); border-color: var(--free); }
   .acc-b-prem { background: var(--gold); color: var(--premium-on); }
+  /* the trim panel (Chris, Dec 18): after a list's few locked teasers, one panel counts what's behind the lock */
+  .acc-cnt { align-self: start; display: flex; flex-direction: column; gap: 10px; padding: var(--card-pad-y) var(--card-pad-x); border: 1px solid var(--premium); border-radius: var(--card-radius); background: linear-gradient(135deg, var(--premium-glow), var(--title-bg)); }
+  .acc-cnt-k { font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); letter-spacing: 0.6px; text-transform: uppercase; color: var(--text-muted); }
+  .acc-cnt-t { margin: 0; font-family: var(--ff-display); font-size: var(--fs-section); font-weight: var(--fw-section); color: var(--text); }
+  .acc-cnt-chs { display: flex; flex-wrap: wrap; gap: 6px; }
+  .acc-cnt-ch { padding: 2px 9px; border: 1px solid var(--card-border); border-radius: 999px; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text); background: var(--panel); }
+  .acc-cnt-go { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .acc-cnt-free { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
+  .acc-cnt-free:hover { color: var(--text); }
+  .pk-cards > .acc-cnt, .tr-cards > .acc-cnt { min-width: 0; }
   .acc-b:focus-visible, .acc-dismiss:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
   @media (prefers-reduced-motion: reduce) { .acc-b { transition: none; } .acc-b:hover { transform: none; } }
   /* a row with a locked card: every card the same height, tops and bottoms level (Chris, Dec 2) */

@@ -133,6 +133,11 @@ def leg_of_pick(sport, p, bb_keys):
     price = p.get('price')
     if not isinstance(price, (int, float)) or price < MAX_MINUS:
         return None
+    if p.get('mkt') == 'ml3':   # no 3-way tie in a parlay (Chris, Dec 18: a long shot dressed as a pick)
+        return None
+    against = {(g, sg, mk) for g, sg, mk, _ in bb_keys}
+    if (str(p['game']), p.get('seg'), p.get('mkt')) in against and (str(p['game']), p.get('seg'), p.get('mkt'), p.get('sel')) not in bb_keys:
+        return None   # a live Best Bet's other side never rides in a parlay (Chris, Dec 18)
     import picks_pages
     side = p.get('sel') if p.get('sel') in ('away', 'home') else None
     who = code(sport, p[side]) if side else f"{code(sport, p['away'])} @ {code(sport, p['home'])}"
@@ -292,7 +297,7 @@ def build(legs, per=None):
 
 
 MULTI_PER = {t: 3 for t in ('anchor', 'trifecta', '10xer', 'wheel', 'script')}   # 3 of each, side by side (Chris, Dec 18)
-OPEN = {'sport': (1, 2), 'multi': (2, 5)}   # (guest, free) cards open (Chris, Dec 18: guests 1, free 2; the hub 2 and 5)
+OPEN = {'sport': (1, 2), 'multi': (2, 5), 'hub': (1, 2)}   # hub: each sport's few on /parlays/ (Chris, Dec 18)   # (guest, free) cards open (Chris, Dec 18: guests 1, free 2; the hub 2 and 5)
 
 
 def open_slots(cards, key, day, kind='sport'):
@@ -499,7 +504,7 @@ def body(sport, sets, root, now_utc):
                 f'Every leg below is a {esc(n)} play.</p>')
         msg = (f'No {esc(lab)} parlays yet. They&rsquo;re built from our picks once the lines are posted.' if k == 'all'
                else f'Not enough {esc(n)} plays today for this one. Try All or another persona.')
-        secs += (f'<section class="pl-set" data-plset="{k}"{"" if k == "all" else " hidden"}>{what}<div class="pl-grid">{"".join(out)}</div>'
+        secs += (f'<section class="pl-set" data-plset="{k}"{"" if k == "all" else " hidden"}>{what}<div class="pl-grid" data-acc-sport="{esc(lab)}">{"".join(out)}</div>'
                  f'<p class="fr-empty pl-empty"{"" if empty else " hidden"}>{msg}</p>'
                  f'<p class="fr-empty pl-tempty" hidden>None of this kind today. Our picks didn&rsquo;t line up for it.</p></section>')
     have = {t for t in TYPES_KEYS if (sets.get('all') or {}).get(t)}

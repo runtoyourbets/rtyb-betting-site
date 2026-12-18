@@ -541,9 +541,39 @@ def picks_tabs(root, key=None, on='bestbets'):
     ptarget = f'{root}{sports.BY_KEY[key]["slug"]}/parlays/' if key else f'{root}{parlays.HUB}'   # the index pages: /parlays/ (Chris, Dec 18)
     par = (f'<a class="bbs-pill{" on" if on == "parlays" else ""}" href="{ptarget}"{cur if on == "parlays" else ""}>{link}Parlays</a>'
            if key in parlays.SPORTS or not key else '')   # Picks | Parlays | Best Bets (Chris, Dec 17)
-    return (f'<nav class="bbs-pills" aria-label="Picks, Parlays and Best Bets"><a class="bbs-pill{" on" if on == "picks" else ""}" href="{picks}"{cur if on == "picks" else ""}>'
+    return (f'<div class="bbs-bar"><nav class="bbs-pills" aria-label="Picks, Parlays and Best Bets"><a class="bbs-pill{" on" if on == "picks" else ""}" href="{picks}"{cur if on == "picks" else ""}>'
             f'{nav._tab_svg("picks", "bbs-ico")}Picks</a>{par}'
-            f'<a class="bbs-pill{" on" if on == "bestbets" else ""}" href="{bb}"{cur if on == "bestbets" else ""}>{star}Best Bets</a></nav>')
+            f'<a class="bbs-pill{" on" if on == "bestbets" else ""}" href="{bb}"{cur if on == "bestbets" else ""}>{star}Best Bets</a></nav>'
+            f'{sport_switch(root, key, on)}</div>')
+
+
+def sport_switch(root, key, on):
+    """The other sports' same page (Chris, Dec 18: from NBA Picks, one tap to NHL Picks; Parlays to Parlays, Best Bets
+    to Best Bets): sport icons on a computer, a "NBA" chip that opens the list on phones. Sport pages only."""
+    if not key or key not in sports.BY_KEY:
+        return ''
+    import icons
+    import parlays
+
+    def href(sp):
+        if on == 'parlays':
+            return f"{root}{sp['slug']}/parlays/"
+        if on == 'picks':
+            return f"{root}{sports.picks_path(sp).lstrip('/')}"
+        return f"{root}{hub_dir(sp['key'])}"
+    sps = [sp for sp in sports.LAUNCHED if on != 'parlays' or sp['key'] in parlays.SPORTS]
+    if key not in [sp['key'] for sp in sps]:
+        sps = sps + [sports.BY_KEY[key]]
+    if len(sps) < 2:
+        return ''
+    cur = ' aria-current="page"'
+    links = ''.join(f'<a class="bbs-sp{" on" if sp["key"] == key else ""}" href="{href(sp)}"{cur if sp["key"] == key else ""}>'
+                    f'{icons.sport_icon(sp)}<span>{esc(sp["label"])}</span></a>' for sp in sps)
+    me = sports.BY_KEY[key]
+    return (f'<nav class="bbs-sw" aria-label="Other sports">{links}</nav>'
+            f'<details class="bbs-swm"><summary>{icons.sport_icon(me)}<span>{esc(me["label"])}</span>'
+            f'<svg class="bbs-car" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>'
+            f'<nav class="bbs-swl" aria-label="Other sports">{links}</nav></details>')
 
 
 def odds_snapshot(a, root):

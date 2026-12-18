@@ -1494,12 +1494,18 @@ def write_parlay_hub(now_utc):
     import parlay_hub
     multi = parlays.multi(PL_LEGS, now_utc)
     body, items = parlay_hub.body('../', multi, PL_CARDS, now_utc)
-    premium.write_bundle('multi/teams', 'parlays', items)
+    premium.write_bundle('hub/teams', 'parlays', items)   # each sport's few (Chris, Dec 18: the hub follows Picks)
     status = [(sp, '', True, '') for sp in sports.LAUNCHED]
-    out = home.page(parlay_hub.TITLE, parlay_hub.DESC, body, status, depth='../').replace('__LOGO_SVG__', LOGO_SVG)
+    out = home.page(parlay_hub.TITLE, parlay_hub.DESC, body, status, depth='../', current='parlays').replace('__LOGO_SVG__', LOGO_SVG)
     os.makedirs(os.path.join(ROOT, parlay_hub.DIR), exist_ok=True)
     with open(os.path.join(ROOT, parlay_hub.DIR, 'index.html'), 'w', encoding='utf-8') as f:
         f.write(out)
+    mbody, mitems = parlay_hub.multi_body('../../', multi, now_utc)   # /parlays/multi-sport/ (Chris, Dec 18)
+    premium.write_bundle('multi/teams', 'parlays', mitems)
+    mout = home.page(parlay_hub.MULTI_TITLE, parlay_hub.MULTI_DESC, mbody, status, depth='../../', current='parlays-multi').replace('__LOGO_SVG__', LOGO_SVG)
+    os.makedirs(os.path.join(ROOT, parlay_hub.MULTI_DIR), exist_ok=True)
+    with open(os.path.join(ROOT, parlay_hub.MULTI_DIR, 'index.html'), 'w', encoding='utf-8') as f:
+        f.write(mout)
     for rel, (h1, _, sub) in parlay_hub.CALC_PAGES.items():   # the tools' own pages under /parlays/ (Chris, Dec 18)
         d = '../' * rel.count('/')
         cout = home.page(f'{h1} | Run To Your Bets', html_lib.unescape(sub), parlay_hub.calc_page_body(rel, d), status,

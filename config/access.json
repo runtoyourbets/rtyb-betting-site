@@ -175,6 +175,14 @@
         "page": 5
       },
       "premium": null
+    },
+    "multi.parlays": {
+      "guest": {
+        "page": 2
+      },
+      "free": {
+        "page": 5
+      }
     }
   },
   "phone_cards": 2,
@@ -572,6 +580,12 @@
     "parlays-hub": [
       [
         "hub.parlays",
+        "#pl .pl-hsec .pl-grid"
+      ]
+    ],
+    "parlays-multi": [
+      [
+        "multi.parlays",
         "#pl .pl-mrow .pl-grid"
       ]
     ]
@@ -784,5 +798,13 @@
     "stats_recent": "th[data-sort=\"l10\"], td.tl-l10, .h2h-l5h",
     "second_half": "[data-seg-row=\"2h\"]"
   },
-  "_games_guest_days": "Chris, Dec 9: guests see Matchups and Odds for today and the last 2 days (football: this week and last); an older day shows a sign-up card (sport.js guestPastLocked / lockPast)."
+  "_games_guest_days": "Chris, Dec 9: guests see Matchups and Odds for today and the last 2 days (football: this week and last); an older day shows a sign-up card (sport.js guestPastLocked / lockPast).",
+  "trim": {
+    "_about": "Chris, Dec 18 ('too many Join RTYB cards'): on these lists a guest or free account sees the open cards, this many locked Premium teasers, then one panel counting the rest ('14 more NBA parlays today' with counts by kind or persona). The rest leave the page.",
+    "sport.parlays": 1,
+    "hub.parlays": 1,
+    "multi.parlays": 2,
+    "sport.picks": 1,
+    "index.picks": 1
+  }
 }

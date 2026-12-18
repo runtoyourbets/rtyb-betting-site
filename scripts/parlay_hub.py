@@ -6,15 +6,16 @@ vs true odds) and the five parlay bettors. Cards come from scripts/parlays.py (m
 import hashlib
 import html
 import json
+import os
 
 import parlays
 import sports
 
 esc = html.escape
 DIR = parlays.HUB
-TITLE = 'Parlay Picks Today: Best Multi-Sport Parlays, Parlay Calculator & Payout Odds | Run To Your Bets'
-DESC = ('Today\'s best parlays from Run To Your Bets: multi-sport parlays and the top parlay in each sport, built from our '
-        'picks. Plus a parlay calculator with true odds, a round robin calculator and parlay payout tables.')
+TITLE = 'Parlay Picks Today: NBA, NHL, College & NFL Parlays, Round Robins & Calculator | Run To Your Bets'
+DESC = ('Today\'s parlay picks from Run To Your Bets, sport by sport, plus multi-sport parlays, a parlay calculator, a round '
+        'robin calculator and parlay payout tables.')
 # A common Vegas parlay card (fixed payouts, -110 sides); cards vary by book (Las Vegas Advisor, VegasInsider tables)
 CARD = {2: 2.6, 3: 6, 4: 10, 5: 20, 6: 40, 7: 75, 8: 150, 9: 300, 10: 700}
 LEG = 1 + 100 / 110   # -110
@@ -138,14 +139,107 @@ def head(h1, sub, day=''):
     return f'<div class="ix-head"><h1>{esc(h1)}</h1>{d}<p class="ix-sub">{sub}</p></div>'
 
 
+MULTI_DIR = 'parlays/multi-sport/'
+MULTI_TITLE = 'Multi-Sport Parlay Picks Today: Cross-Sport Parlays & Round Robins | Run To Your Bets'
+MULTI_DESC = ('Today\'s best multi-sport parlays from Run To Your Bets: NBA, NHL, college basketball and football legs on one ticket, '
+              'every leg one of our picks.')
+STORIES = os.path.join(parlays.ROOT, 'content', 'parlay-stories')   # Today's Parlay Story (Chris, Dec 18): {day}.json, shown only when live
+
+
+def few(cards):
+    """The hub's pick from a set: the first card of each kind, in the page's order, and the counts left out."""
+    out, extra = {}, {}
+    for t, *_ in parlays.TYPES:
+        cs = cards.get(t) or []
+        if cs:
+            out[t] = cs[:1]
+        if len(cs) > 1:
+            extra[t] = len(cs) - 1
+    return out, extra
+
+
+def grid(sport, cards, key, day, items, label):
+    """One sport's (or multi-sport's) few cards: the day's open ones for guests and free accounts, the rest stand-ins;
+    data-acc-extra carries the cards left out, so the trim panel counts every one (access_client countHtml)."""
+    show, extra = few(cards)
+    opens = parlays.open_slots(show, key, day, kind='hub')
+    out = []
+    for t, *_ in parlays.TYPES:
+        for i, c in enumerate(show.get(t) or []):
+            tier = opens.get((t, i))
+            real = parlays.card_html(sport, c, '__ROOT__/', tier=tier or '')
+            if tier:
+                out.append(real)
+                continue
+            pv = hashlib.sha1(real.encode('utf-8')).hexdigest()[:12]
+            items[pv] = real
+            out.append(parlays.stub(c).replace('class="pl-card st-card pl-locked"', f'class="pl-card st-card pl-locked" data-pv="{pv}"', 1))
+    total = sum(len(v or []) for v in cards.values())
+    return (f'<div class="pl-grid" data-acc-sport="{esc(label)}" data-acc-extra="{esc(json.dumps(extra))}">{"".join(out)}</div>', total)
+
+
 def body(depth, multi_sets, per_sport, now_utc):
-    """(html, {pv: Premium card}). Chris, Dec 18: Picks | Parlays | Best Bets, the title, the sport row, the best
-    multi-sport parlays as a row of each kind (3 each), the tools as pills to their pages, How Do You Parlay?; the
-    About block (content/seo/parlays.md) comes from seo_text. Guests get 2 random cards, a free account 5."""
+    """(html, {pv: Premium card}). Chris, Dec 18 ("follow the Picks logic"): the Picks row on top (nav.index_row
+    'parlays'), Picks | Parlays | Best Bets, then each sport's parlays in turn (one of each kind, the day's open one, a
+    locked teaser, one panel with the counts: config trim), Multi-Sport last, the tools, How Do You Parlay?"""
+    import front
+    import icons
+    items, secs = {}, ''
+    day = front.index_day(now_utc)
+    for sport, sets in per_sport:
+        cards = (sets or {}).get('all') or {}
+        if not cards:
+            continue
+        lab = sports.seo_name(sport.sp)
+        g, total = grid(sport, cards, sport.key, day, items, lab)
+        when = 'this week' if getattr(sport, 'weekly', False) else 'today'
+        secs += (f'<section class="ix-group pl-hsec" id="ix-{sport.key}"><h2 class="ix-sport">{icons.sport_icon(sport.sp)}{esc(getattr(sport, "label", lab))} Parlays'
+                 f' <span class="ix-week">&middot; {total} {when}</span></h2>{g}'
+                 f'<div class="fr-links"><a class="more-link" href="__ROOT__/{sport.sp["slug"]}/parlays/">All {esc(lab)} parlays &rarr;</a></div></section>')
+    allm = (multi_sets or {}).get('all') or {}
+    if allm:
+        g, total = grid(None, allm, 'multi-hub', day, items, 'multi-sport')
+        secs += (f'<section class="ix-group pl-hsec pl-hmulti" id="ix-multi"><h2 class="ix-sport">Multi-Sport Parlays'
+                 f' <span class="ix-week">&middot; every sport, one ticket</span></h2>{g}'
+                 f'<div class="fr-links"><a class="more-link" href="__ROOT__/{MULTI_DIR}">All multi-sport parlays &rarr;</a></div></section>')
+    if not secs:
+        secs = '<section class="ix-group"><p class="fr-empty">Today&rsquo;s parlays post once the lines are up.</p></section>'
+    tools = f'<section class="ix-group pl-tools" id="parlay-tools"><h2 class="ix-sport">Parlay tools</h2>{tool_pills("__ROOT__/")}</section>'
+    import best_bets
+    sub = 'Every leg is one of our picks. Pick a sport, or play every sport on one ticket.'
+    html_ = (best_bets.picks_tabs('__ROOT__/', None, on='parlays')
+             + f'<div class="ix pl-page pl-index" id="pl">{head("Parlay Picks Today", sub, front.day_label(day))}'
+             f'{secs}{tools}{parlays.how_section("__ROOT__/", hub=True)}'
+             f'<p class="dp-21">21+ only. Gambling problem? Call 1-800-GAMBLER.</p></div>')
+    return html_.replace('__ROOT__/', depth), {k: v.replace('__ROOT__/', depth) for k, v in items.items()}
+
+
+def story(day, root):
+    """Today's Parlay Story (Chris, Dec 18: "put the content for parlays on there"): content/parlay-stories/{day}.json
+    {status: live, headline, dek, body, author, image}; nothing when there's none, no "check back"."""
+    import daily
+    path = os.path.join(STORIES, f'{day}.json')
+    try:
+        a = json.load(open(path, encoding='utf-8'))
+    except (OSError, ValueError):
+        return ''
+    if a.get('status') != 'live' or not a.get('headline'):
+        return ''
+    paras = ''.join(f'<p>{daily.inline(esc(x))}</p>' for x in str(a.get('body') or '').split('\n\n') if x.strip())
+    by = esc(a.get('author') or 'RTYB Betting Staff')
+    return (f'<article class="st-card pl-story"><p class="pl-story-k">Today&rsquo;s Parlay Story</p>'
+            f'<h2 class="pl-story-h">{esc(a["headline"])}</h2>' + (f'<p class="pl-story-d">{esc(a["dek"])}</p>' if a.get('dek') else '')
+            + f'<p class="pl-story-by">by {by}</p><div class="pl-story-b">{paras}</div></article>')
+
+
+def multi_body(depth, multi_sets, now_utc):
+    """/parlays/multi-sport/ (Chris, Dec 18): the parlay story when one is live, then the best multi-sport parlays, a row
+    of each kind (3 each); guests 2 open, a free account 3 more, then 2 locked teasers a row and the count panel."""
     import front
     items, rows = {}, ''
+    day = front.index_day(now_utc)
     allc = (multi_sets or {}).get('all') or {}
-    opens = parlays.open_slots(allc, 'multi', front.index_day(now_utc), kind='multi')
+    opens = parlays.open_slots(allc, 'multi', day, kind='multi')
     for t, name, n, line, *_ in parlays.TYPES:
         out = []
         for i, c in enumerate(allc.get(t) or []):
@@ -159,17 +253,15 @@ def body(depth, multi_sets, per_sport, now_utc):
             out.append(parlays.stub(c).replace('class="pl-card st-card pl-locked"', f'class="pl-card st-card pl-locked" data-pv="{pv}"', 1))
         if out:
             rows += (f'<div class="pl-mrow" data-plrow-kind="{t}"><h3 class="pl-mh">{parlays.icon(t)}{esc(name)} <span class="pl-kind">| {esc(n)}</span></h3>'
-                     f'<div class="pl-grid">{"".join(out)}</div></div>')
-    multi = (f'<section class="ix-group pl-sec"><h2 class="ix-sport">Best multi-sport parlays</h2>{rows}</section>' if rows else
-             '<section class="ix-group pl-sec"><h2 class="ix-sport">Best multi-sport parlays</h2><p class="fr-empty">They post once the day&rsquo;s lines are up.</p></section>')
-    tools = f'<section class="ix-group pl-tools" id="parlay-tools"><h2 class="ix-sport">Parlay tools</h2>{tool_pills("__ROOT__/")}</section>'
+                     f'<div class="pl-grid" data-acc-sport="multi-sport">{"".join(out)}</div></div>')
+    multi = (f'<section class="ix-group pl-sec">{rows}</section>' if rows else
+             '<section class="ix-group pl-sec"><p class="fr-empty">Today&rsquo;s multi-sport parlays post once the lines are up.</p></section>')
     import best_bets
-    sub = ('Today&rsquo;s best parlays across every sport we cover, three of each kind, plus a parlay calculator, a round robin '
-           'calculator and what a parlay pays. ' + parlays.SOURCE)
+    sub = ('The best legs from every sport we cover, on one ticket: three of each kind. ' + parlays.SOURCE)
     html_ = (best_bets.picks_tabs('__ROOT__/', None, on='parlays')
-             + f'<div class="ix pl-page pl-index" id="pl">{head("Parlay Picks Today", sub, front.day_label(front.index_day(now_utc)))}'
-             f'{sport_pills("__ROOT__/")}{multi}{tools}{parlays.how_section("__ROOT__/", hub=True)}'
-             f'<p class="dp-21">21+ only. Gambling problem? Call 1-800-GAMBLER.</p></div>')
+             + f'<div class="ix pl-page pl-index pl-multi" id="pl">{head("Multi-Sport Parlay Picks Today", sub, front.day_label(day))}'
+             f'{story(day, "__ROOT__/")}{multi}<section class="ix-group pl-tools"><h2 class="ix-sport">Parlay tools</h2>{tool_pills("__ROOT__/")}</section>'
+             f'{parlays.how_section("__ROOT__/", hub=True)}<p class="dp-21">21+ only. Gambling problem? Call 1-800-GAMBLER.</p></div>')
     return html_.replace('__ROOT__/', depth), {k: v.replace('__ROOT__/', depth) for k, v in items.items()}
 
 

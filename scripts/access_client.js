@@ -79,6 +79,7 @@
     if (document.getElementById('mx-trends') || document.getElementById('mx-streaks')) return 'h2h';
     if (document.querySelector('.bb-art .bb-tsl')) return 'bestbets';   // Best Bets articles' Trends & Streaks (Dec 14)
     if (document.querySelector('.pk[data-pk-step]')) return 'picks';
+    if (document.querySelector('.pl-multi')) return 'parlays-multi';   // /parlays/multi-sport/ (Chris, Dec 18)
     if (document.querySelector('.pl-index')) return 'parlays-hub';   // Parlays (Chris, Dec 18): the Picks look and rules
     if (document.querySelector('.pl-page')) return 'parlays';
     if (/\/teams\/[^\/]+\/$/.test(location.pathname)) return 'team';
@@ -369,7 +370,7 @@
     var c = el.querySelector(':scope > .acc-cta');
     if (c) c.remove();
   }
-  var EXTRA = ['acc-cta', 'acc-cta-row', 'acc-band', 'acc-face', 'acc-inline', 'acc-strip', 'acc-paywall'];
+  var EXTRA = ['acc-cta', 'acc-cta-row', 'acc-band', 'acc-face', 'acc-inline', 'acc-strip', 'acc-paywall', 'acc-cnt'];
   function itemsOf(list) {
     return Array.prototype.filter.call(list.children, function(c) {
       return c.tagName !== 'BUTTON' && !c.hasAttribute('data-acc-part') && !EXTRA.some(function(x) { return c.classList.contains(x); });
@@ -415,6 +416,29 @@
       '<a class="acc-b acc-b-prem acc-b-lg acc-b-block" rel="nofollow" href="' + esc(route('pricing')) + '">' + esc(p.cta) + '</a>' +
       '<a class="acc-panel-link" rel="nofollow" href="' + esc(route('pricing')) + '">' + esc(p.secondary) + '</a></div></div>' +
       '<a class="acc-pw-more" rel="nofollow" href="' + esc(route('pricing')) + '">More with Premium →</a></div>';
+  }
+  // the trim panel (Chris, Dec 18): "14 more NBA parlays today", the counts by kind (parlays) or persona (picks), one button
+  var PL_NAMES = { anchor: ['Anchor', 'Anchors'], trifecta: ['Trifecta', 'Trifectas'], '10xer': ['10xer', '10xers'], wheel: ['Wheel', 'Wheels'], script: ['Game Script', 'Game Scripts'] };
+  var PER_NAMES = { stacked: 'Stacked', momentum: 'Momentum', contrarian: 'Contrarian', situational: 'Situational', matchup: 'Matchup', analytical: 'Analytical', market: 'Market', season: 'Season' };
+  function countHtml(list, gone, kind, state) {
+    var by = {}, n = 0, noun = wordOf(kind), parl = noun === 'parlay';
+    var extra = {}; try { extra = JSON.parse(list.getAttribute('data-acc-extra') || '{}'); } catch (e) { extra = {}; }
+    gone.forEach(function(el) {
+      n++;
+      if (parl) { var k = el.getAttribute('data-pl'); if (k) by[k] = (by[k] || 0) + 1; return; }
+      (el.getAttribute('data-per') || '').split(' ').forEach(function(k) { if (PER_NAMES[k]) by[k] = (by[k] || 0) + 1; });
+    });
+    Object.keys(extra).forEach(function(k) { n += extra[k]; if (parl) by[k] = (by[k] || 0) + extra[k]; });
+    if (!n) return '';
+    var keys = parl ? Object.keys(PL_NAMES).filter(function(k) { return by[k]; })
+      : Object.keys(by).sort(function(a, b) { return (b === 'stacked') - (a === 'stacked') || by[b] - by[a]; }).slice(0, 4);
+    var chips = keys.map(function(k) { var c = by[k]; return '<span class="acc-cnt-ch">' + c + ' ' + esc(parl ? PL_NAMES[k][c === 1 ? 0 : 1] : PER_NAMES[k]) + '</span>'; }).join('');
+    var sp = list.getAttribute('data-acc-sport') || '', what = (sp ? sp + ' ' : '') + noun + (n === 1 ? '' : 's');
+    var guest = state === 'guest';
+    return '<div class="acc-cnt" data-tier="premium"><span class="acc-cnt-k">Premium</span><h3 class="acc-cnt-t">' + n + ' more ' + esc(what) + ' today</h3>' +
+      (chips ? '<div class="acc-cnt-chs">' + chips + '</div>' : '') +
+      '<div class="acc-cnt-go"><a class="acc-b acc-b-prem" rel="nofollow" href="' + esc(route('pricing')) + '">' + WATCH + 'JOIN RTYB</a>' +
+      (guest ? '<a class="acc-cnt-free" rel="nofollow" href="' + esc(route('register')) + '">Free account: more open</a>' : '') + '</div></div>';
   }
   // the team a list belongs to, for "See all Nuggets streaks free": a matchup page's streak
   // tab (its team code), or a team page's team (the name the page shows)
@@ -510,6 +534,26 @@
           if (slot.kind === 'paywall') { lockRest(el); rest.push(el); return; }
           lockCard(el, slot, kind);
         });
+        // Parlays and Picks (Chris, Dec 18: "too many Join RTYB cards"): a few locked teasers, then one panel that counts
+        // what's behind the lock (config trim: teasers a list); the rest leave the page
+        var T = (CFG.trim || {})[kind];
+        if (T !== undefined && state !== 'premium') {
+          var teased = 0, keep = [];
+          items.forEach(function(el) {
+            if (!el.classList.contains('acc-lock') || el.getAttribute('data-acc-need') === 'free') { keep.push(el); return; }
+            if (el.classList.contains('acc-rest')) return;
+            if (teased < T) { teased++; keep.push(el); return; }
+            lockRest(el);
+          });
+          // what the panel counts: every card in the list the visitor can't open here (beyond the pager too)
+          var gone = itemsOf(list).filter(function(el) { return keep.indexOf(el) === -1 && !el.classList.contains('acc-phone-off'); });
+          place(list, 'acc-inline', rows ? inlineHtml(state, kind, teamOf(list)) : '');
+          place(list, 'acc-strip', '');
+          place(list, 'acc-paywall', '');
+          place(list, 'acc-count', countHtml(list, gone, kind, state));
+          return;
+        }
+        place(list, 'acc-count', '');
         // after the list: one inline gate (rows), one Premium strip (a guest; once a kind a page),
         // one paywall panel (a free account)
         place(list, 'acc-inline', rows ? inlineHtml(state, kind, teamOf(list)) : '');
@@ -979,7 +1023,8 @@
     var m = location.pathname.match(/([a-z0-9-]+\/(?:matchups\/[a-z0-9-]+-vs-[a-z0-9-]+|teams\/[a-z0-9-]+))\/?(?:index\.html)?$/);   // matchup and team pages (stage 3)
     var pl = location.pathname.match(/([a-z0-9-]+)\/parlays\/?(?:index\.html)?$/);
     if (!m && pl) m = [0, pl[1] + '/teams/parlays'];   // Parlays (Dec 17): the bundle rides the team pages' route, no Worker change
-    if (!m && /^\/parlays\/?(?:index\.html)?$/.test(location.pathname)) m = [0, 'multi/teams/parlays'];   // the Parlays index's multi-sport cards
+    if (!m && /^\/parlays\/multi-sport\/?(?:index\.html)?$/.test(location.pathname)) m = [0, 'multi/teams/parlays'];   // the multi-sport page (Chris, Dec 18)
+    if (!m && /^\/parlays\/?(?:index\.html)?$/.test(location.pathname)) m = [0, 'hub/teams/parlays'];   // the Parlays index: each sport's few
     if (!m) return;
     var st = readSess();
     if (!SESS && (!st || !st.expires_at || st.expires_at * 1000 < Date.now() + 60000)) return;   // syncPlan refreshes the sign-in first, then calls again
