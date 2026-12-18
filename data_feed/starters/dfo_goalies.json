@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-18T18:13Z",
+ "fetched": "2026-12-18T18:40Z",
  "days": {
   "2026-12-18": [
    {
@@ -185,10 +185,27 @@
      "src": null
     },
     "hg": {
-     "name": "Devon Levi",
+     "name": "Tristan Jarry",
+     "status": "confirmed",
+     "news": "Jarry will start vs. Utah on Saturday.",
+     "src": "Jack Michaels"
+    }
+   },
+   {
+    "away": "MTL",
+    "home": "MIN",
+    "start": "2026-12-20T00:00:00.000Z",
+    "ag": {
+     "name": "Jakub Dobes",
      "status": "projected",
      "news": null,
      "src": null
+    },
+    "hg": {
+     "name": "Jesper Wallstedt",
+     "status": "confirmed",
+     "news": "Wallstedt will start vs. Montreal on Saturday.",
+     "src": "Michael Russo"
     }
    },
    {
@@ -213,7 +230,7 @@
     "home": "CBJ",
     "start": "2026-12-20T00:00:00.000Z",
     "ag": {
-     "name": "Darcy Kuemper",
+     "name": "Anton Forsberg",
      "status": "projected",
      "news": null,
      "src": null
@@ -257,23 +274,6 @@
      "status": "projected",
      "news": null,
      "src": null
-    }
-   },
-   {
-    "away": "MTL",
-    "home": "MIN",
-    "start": "2026-12-20T00:00:00.000Z",
-    "ag": {
-     "name": "Jakub Dobes",
-     "status": "projected",
-     "news": null,
-     "src": null
-    },
-    "hg": {
-     "name": "Jesper Wallstedt",
-     "status": "confirmed",
-     "news": "Wallstedt will start vs. Montreal on Saturday.",
-     "src": "Michael Russo"
     }
    },
    {
