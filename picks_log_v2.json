@@ -38577,12 +38577,13 @@
    "sel": "tie",
    "sport": "nhl",
    "start": "2026-12-18T02:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Plus",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 1.8
   },
   "nhl|2026020558|1p|total|hi": {
    "against": 0,
@@ -38631,13 +38632,14 @@
    "sel": "hi",
    "sport": "nhl",
    "start": "2026-12-18T02:00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Over",
     "Rider",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "nhl|2026020558|game|ml|away": {
    "against": 0,
@@ -38685,14 +38687,15 @@
    "sel": "away",
    "sport": "nhl",
    "start": "2026-12-18T02:00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Rider",
     "Hot",
     "Tired"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   }
  },
  "v": 2
