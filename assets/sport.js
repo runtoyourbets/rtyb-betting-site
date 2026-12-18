@@ -7115,7 +7115,7 @@
     var live = (D.games && D.games[day] || []).some(function(g) { return g.state !== 'final' && g.start && Date.parse(g.start) - now < 10 * 60e3 && now - Date.parse(g.start) < 6 * 3600e3; });
     if (!live) return;
     LV.busy = true;
-    var url = 'https://site.api.espn.com/apis/site/v2/sports/' + LV_PATH[D.sport];
+    var parts = LV_PATH[D.sport].split('?'), url = 'https://site.api.espn.com/apis/site/v2/sports/' + parts[0] + '/scoreboard' + (parts[1] ? '?' + parts[1] : '');
     if (D.schedule !== 'week') url += (url.indexOf('?') < 0 ? '?' : '&') + 'dates=' + day.replace(/-/g, '');
     fetch(url).then(function(r) { return r.ok ? r.json() : null; }).then(function(j) {
       LV.busy = false;
