@@ -957,6 +957,9 @@ a soft purple band (`--title-bg`) across the top with the title in label style
   missing one, never the Wheel), one row. /parlays/multi-sport/: an intro for mix-and-match bettors, each row's header with
   a line under it, no icon or name in the cards; guests 1 open, free 2 (OPEN 'multi'). The type filter hides cards
   (.pl-card[hidden]).
+- Off-season (Chris, Dec 18): an off-season sport's Parlays, Picks and Best Bets pages show no pills, just one larger line
+  (.off-msg): "The MLB season has ended. Parlays will be available when the 2027 season begins." (sports.offseason_line /
+  next_season: '2027', or '2027-28' for a season across New Year).
 - A parlay whose first leg started keeps its legs (premium/parlays/{sport|multi}/{day}.json, private; graded later, no
   record on the site).
 

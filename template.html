@@ -1491,6 +1491,9 @@ __THEME_HEAD__
   .pl-th { display: flex; align-items: center; gap: 8px; margin: 4px 0 4px; text-transform: uppercase; }
   .pl-th .pl-kind { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); text-transform: none; color: var(--text-muted); }
   .pl-thead[hidden] { display: none; }
+  /* an off-season sport's Picks, Parlays and Best Bets (Chris, Dec 18): one line, larger */
+  .off-msg, .off-msg p { margin: 0 0 18px; font-family: var(--ff-body); font-size: var(--fs-lede); font-weight: var(--fw-team); color: var(--text); line-height: 1.5; }
+  .st-card.off-msg p { margin: 0; }
   .pl-card[hidden] { display: none !important; }   /* the type filter hides cards (.pl-card's flex was beating [hidden]) */
   .pl-multi .pl-card .pl-h .pl-ic, .pl-multi .pl-card .pl-h .pl-n, .pl-multi .pl-card .acc-plh .pl-ic, .pl-multi .pl-card .acc-plh .pl-n { display: none; }   /* the row's header says it (Chris, Dec 18) */
   .pl-mrow .pl-setd { margin: -4px 0 10px; }

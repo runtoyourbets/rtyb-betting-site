@@ -477,6 +477,9 @@ def body(sport, sets, root, now_utc):
     The page (Chris, Dec 18, like the Picks page): Bet by persona | Bet by parlay type, the cards, How Do You Parlay? with
     its RTYB 101 Read more; the H1's line and the About block (content/seo/{slug}__parlays.md) come from seo_text."""
     import bettor_types
+    if 'season_start' in sport.sp and not sports.in_season(sport.sp):   # off-season (Chris, Dec 18): no pills, one line in a larger size
+        return (f'<div class="bb-hub pl-page" id="pl"><div class="st-card off-msg"><p>{esc(sports.offseason_line(sport.sp, "Parlays"))}</p></div>'
+                f'{how_section(root)}<p class="dp-21">21+ only. Gambling problem? Call 1-800-GAMBLER.</p></div>'), {}
     items, secs, pills = {}, '', ''
     lab = sports.seo_name(sport.sp)
     names = [('stacked', 'Stacked', bettor_types.stack_icon()), ('all', 'All', '')] + [

@@ -355,6 +355,23 @@ def in_season(sp, day=None):
     return a <= m <= b if a <= b else m >= a or m <= b
 
 
+def next_season(sp, day=None):
+    """The season ahead of an off-season sport: '2027' (a season in one year) or '2027-28' (one across New Year)."""
+    if day is None:
+        from datetime import datetime
+        from zoneinfo import ZoneInfo
+        day = datetime.now(ZoneInfo('America/New_York')).date()
+    a, b = sp['season_start'], sp.get('season_end') or sp['season_start']
+    y = day.year if a > day.month else day.year + 1
+    return f'{y}-{str(y + 1)[2:]}' if a > b else str(y)
+
+
+def offseason_line(sp, what, day=None):
+    """Chris, Dec 18: "The MLB season has ended and parlays will be available when the 2027 season begins." """
+    return (f"The {seo_name(sp) if 'seo_name' in globals() else sp['label']} season has ended. "
+            f"{what} will be available when the {next_season(sp, day)} season begins.")
+
+
 def shown(day=None):
     """The sports on the site today, in menu order: switched "on", or
     "in_season" and in season."""

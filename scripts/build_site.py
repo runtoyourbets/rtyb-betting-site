@@ -1450,7 +1450,8 @@ def write_picks_pages(bare, now_utc=None):
         h = sports.h1(sp, 'picks')
         meta = {'title': html_lib.escape(sports.page_title(h, daily=True, weekly=sp.get('schedule') == 'week')), 'h1': html_lib.escape(h),
                 'section': 'picks', 'desc': html_lib.escape(f"{sports.seo_name(sp)} picks from Run To Your Bets.")}
-        body = f'<div class="pk-none"><p class="fr-empty">{PICKS_NONE}</p></div>'
+        body = (f'<div class="pk-none"><p class="fr-empty">{PICKS_NONE}</p></div>' if sports.in_season(sp)
+                else f'<div class="st-card off-msg"><p>{html_lib.escape(sports.offseason_line(sp, "Picks"))}</p></div>')   # Chris, Dec 18
         if sports.PICKS_LIVE and S and sp['key'] in S:
             import hot_hand   # Hot right now (Chris, Dec 15): the sport's hottest angle lately
             import bettor_types

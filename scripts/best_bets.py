@@ -1000,7 +1000,9 @@ def hub_html(arts, root, now_utc, key=None):
     else:
         what = f'{lab} ' if lab else ''
         # no card, no Picks / Trends pills (Chris, Dec 15): one plain line
-        today = (f'<p class="bb-empty-line">No {esc(what)}Best Bets available at this time. Check back on game day.</p>'
+        line = (sports.offseason_line(sports.BY_KEY[key], 'Best Bets') if key and not sports.in_season(sports.BY_KEY[key])
+                else f'No {what}Best Bets available at this time. Check back on game day.')   # off-season line (Chris, Dec 18)
+        today = (f'<p class="bb-empty-line{" off-msg" if key and not sports.in_season(sports.BY_KEY[key]) else ""}">{esc(line)}</p>'
                  + (f'<div class="gd-pills"><a class="gd-pill" href="{root}{HUB}">All Best Bets</a></div>' if key else ''))
     pastb = ''
     if past:   # every Best Bet ever published stays (Chris, Dec 14): 6, then More

@@ -128,6 +128,15 @@ class ParlaysTest(unittest.TestCase):
         self.assertIsNone(parlays.leg_of_pick(Sp(), pick(sel='away', pick='SEA -11.5'), bb))
         self.assertTrue(parlays.leg_of_pick(Sp(), pick(), bb)['bb'])
 
+    def test_offseason(self):
+        import sports
+        if sports.in_season(sports.BY_KEY['mlb']):
+            self.skipTest('MLB is in season today')
+        html, items = parlays.body(parlays.Empty(sports.BY_KEY['mlb']), {}, '/', NOW)
+        self.assertIn(f'The MLB season has ended. Parlays will be available when the {sports.next_season(sports.BY_KEY["mlb"])} season begins.', html)
+        self.assertNotIn('data-plby', html)
+        self.assertEqual(items, {})
+
     def test_an(self):
         self.assertEqual([parlays.an(x) for x in ('NBA', 'NHL', 'NFL', 'MLB', 'WNBA', 'College Basketball')],
                          ['an', 'an', 'an', 'an', 'a', 'a'])
