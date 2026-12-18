@@ -960,7 +960,7 @@
     return null;
   }
 
-  window.RTYBAccess = { premiumBundle: function(p) { return premiumBundle(p); }, premiumFile: function(p) { return premiumFile(p); }, guestDays: CFG.games_guest_days, root: ROOT, getState: getState, getTier: getState, routes: CFG.routes, copy: CFG.copy, setState: setState, canSee: canSee, limit: limit, apply: apply, open: openModal };
+  window.RTYBAccess = { onetap: CFG.google_one_tap || null, premiumBundle: function(p) { return premiumBundle(p); }, premiumFile: function(p) { return premiumFile(p); }, guestDays: CFG.games_guest_days, root: ROOT, getState: getState, getTier: getState, routes: CFG.routes, copy: CFG.copy, setState: setState, canSee: canSee, limit: limit, apply: apply, open: openModal };
   function init() {
     hideCss();
     // any account change (the avatar menu's Sign out too) re-gates the page
