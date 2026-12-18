@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-18T19:03Z",
+ "fetched": "2026-12-18T19:33Z",
  "days": {
   "2026-12-18": [
    {
@@ -127,8 +127,8 @@
     "start": "2026-12-19T03:00:00.000Z",
     "ag": {
      "name": "Ilya Sorokin",
-     "status": "likely",
-     "news": "Sorokin is in the starter's crease at New York's morning skate on Friday.",
+     "status": "confirmed",
+     "news": "Sorokin will start in Vegas on Friday.",
      "src": "Stefen Rosner"
     },
     "hg": {
