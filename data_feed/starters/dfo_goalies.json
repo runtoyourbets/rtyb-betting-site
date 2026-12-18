@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-18T22:23Z",
+ "fetched": "2026-12-18T22:53Z",
  "days": {
   "2026-12-18": [
    {
@@ -41,10 +41,10 @@
     "home": "PHI",
     "start": "2026-12-19T00:00:00.000Z",
     "ag": {
-     "name": "Daniil Tarasov",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "name": "John Gibson",
+     "status": "confirmed",
+     "news": "Gibson will return and start in Philadelphia on Friday.",
+     "src": "Adam Kimelman"
     },
     "hg": {
      "name": "Joseph Woll",
