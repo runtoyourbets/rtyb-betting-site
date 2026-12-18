@@ -1147,28 +1147,18 @@ async function listMembers(env) {
       if (!r.ok) { authNote = `Sign-in details unavailable (Supabase ${r.status})`; break; }
       const users = (await r.json()).users || [];
       for (const u of users) {
+        const md = u.user_metadata || {}, prov = (u.app_metadata && u.app_metadata.provider) || "";
         auth[u.id] = { email: u.email || null, created_at: u.created_at || null,
-          last_sign_in_at: u.last_sign_in_at || null, confirmed: !!(u.email_confirmed_at || u.confirmed_at) };
+          last_sign_in_at: u.last_sign_in_at || null, confirmed: !!(u.email_confirmed_at || u.confirmed_at),
+          provider: prov === "google" ? "google" : prov ? "email" : null,   // Dec 18: how they signed up
+          news: md.rtyb_news || null,                                        // the Running Tab: want | on | no
+          setup: md.rtyb_prefs ? (md.rtyb_prefs.done ? "done" : md.rtyb_prefs.skipped ? "skipped" : "started") : null };
       }
       if (users.length < 1000) break;
     }
   } catch (e) {
     authNote = "Sign-in details unavailable";
   }
-  // Last active (Dec 6): every signed-in page checks in with its device (device_sessions.last_seen,
-  // every few minutes), so the latest check-in is the last time the member used the site
-  const seen = {};
-  try {
-    for (let from = 0; ; from += 1000) {
-      const r = await fetch(`${SUPABASE_URL}/rest/v1/device_sessions?select=user_id,last_seen`, {
-        headers: { ...headers, "Range-Unit": "items", "Range": `${from}-${from + 999}` },
-      });
-      if (!r.ok) break;
-      const page = await r.json();
-      for (const d of page) if (!seen[d.user_id] || d.last_seen > seen[d.user_id]) seen[d.user_id] = d.last_seen;
-      if (page.length < 1000) break;
-    }
-  } catch (e) { console.log(`members: last active: ${e.message}`); }
   // a paying member saved before the renewal date was stored (Dec 3): read it from Stripe once and keep it (Dec 4)
   if (env.STRIPE_SECRET_KEY) {
     for (const p of rows.filter((x) => x.stripe_subscription_id && !x.current_period_end && ACTIVE.includes(x.subscription_status)).slice(0, 10)) {
@@ -1180,6 +1170,17 @@ async function listMembers(env) {
         }
       } catch (e) { console.log(`members: renewal for ${p.id}: ${e.message}`); }
     }
+  }
+  // Premium since (Chris, Dec 18): the Stripe subscription's start, read for paying members (a handful of calls)
+  const since = {};
+  if (env.STRIPE_SECRET_KEY) {
+    await Promise.all(rows.filter((x) => x.stripe_subscription_id && x.plan === "premium").slice(0, 40).map(async (p) => {
+      try {
+        const sub = await stripe(env, "GET", `subscriptions/${encodeURIComponent(p.stripe_subscription_id)}`);
+        const t = sub.start_date || sub.created;
+        if (t) since[p.id] = new Date(t * 1000).toISOString();
+      } catch (e) { console.log(`members: premium since for ${p.id}: ${e.message}`); }
+    }));
   }
   const members = rows.map((p) => {
     const a = auth[p.id] || {};
@@ -1194,9 +1195,11 @@ async function listMembers(env) {
       current_period_end: p.current_period_end || null,
       stripe_customer_id: p.stripe_customer_id || null,
       created_at: p.created_at || a.created_at || null,
-      last_sign_in_at: a.last_sign_in_at || null,
-      last_active_at: [seen[p.id], a.last_sign_in_at].filter(Boolean).sort((x, y) => Date.parse(x) - Date.parse(y)).pop() || null,
+      premium_since: since[p.id] || null,
       confirmed: a.confirmed === undefined ? null : a.confirmed,
+      provider: a.provider || null,
+      news: a.news || null,
+      setup: a.setup || null,
     };
   });
   return { ok: true, members, note: authNote };
