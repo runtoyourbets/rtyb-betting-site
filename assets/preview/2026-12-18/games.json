@@ -155,7 +155,7 @@
    },
    {
     "label": "NCAAB · Binghamton at Niagara · 6:30 PM ET",
-    "trends": 6,
+    "trends": 4,
     "value": "ncaab:401911284"
    },
    {
@@ -165,12 +165,12 @@
    },
    {
     "label": "NHL · Detroit Red Wings at Philadelphia Flyers · 7:00 PM ET",
-    "trends": 13,
+    "trends": 12,
     "value": "nhl:2026020562"
    },
    {
     "label": "NHL · Nashville Predators at New York Rangers · 7:00 PM ET",
-    "trends": 14,
+    "trends": 10,
     "value": "nhl:2026020561"
    },
    {
@@ -360,7 +360,7 @@
    },
    {
     "label": "NHL · New York Islanders at Vegas Golden Knights · 10:00 PM ET",
-    "trends": 7,
+    "trends": 6,
     "value": "nhl:2026020566"
    },
    {
@@ -579,7 +579,7 @@
    },
    {
     "label": "Binghamton at Niagara · 6:30 PM ET",
-    "trends": 6,
+    "trends": 4,
     "value": "ncaab:401911284"
    },
    {
@@ -1120,12 +1120,12 @@
    },
    {
     "label": "Detroit Red Wings at Philadelphia Flyers · 7:00 PM ET",
-    "trends": 13,
+    "trends": 12,
     "value": "nhl:2026020562"
    },
    {
     "label": "Nashville Predators at New York Rangers · 7:00 PM ET",
-    "trends": 14,
+    "trends": 10,
     "value": "nhl:2026020561"
    },
    {
@@ -1150,7 +1150,7 @@
    },
    {
     "label": "New York Islanders at Vegas Golden Knights · 10:00 PM ET",
-    "trends": 7,
+    "trends": 6,
     "value": "nhl:2026020566"
    }
   ],
