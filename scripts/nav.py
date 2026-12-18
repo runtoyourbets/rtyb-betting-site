@@ -314,25 +314,46 @@ def seg_short(sp):
     return ' & '.join(s['tag'] for s in sp['segments'])
 
 
-LEARN = [('Betting Guides', ''), ('First-Segment Betting', 'first-segment-betting/'), ('Glossary', 'glossary/'),
+LEARN = [('Betting Guides', ''), ('First-Segment Betting', 'first-segment-betting/'), ('What 1Q, 1H and 2H Mean', 'quarters-halves/'),
          ('Moneyline', 'moneyline/'), ('Spread', 'spread/'), ('Totals', 'totals/'), ('NRFI & YRFI', 'nrfi-yrfi/'),
-         ('Both Teams to Score', 'btts/'), ('Units', 'units/')]
+         ('Both Teams to Score', 'btts/'), ('Bet by Persona', 'bet-by-persona/'), ('Units', 'units/')]
+# the parlay guides join Learn the day their files exist (Chris, Dec 18: How to Bet Parlays, Round Robins)
+LEARN_LATER = [('How to Bet Parlays', 'parlays/'), ('Round Robins', 'round-robins/')]
+
+_SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def _built(rel):
+    return os.path.exists(os.path.join(_SITE, rel.strip('/'), 'index.html'))
+
+
+def footer_rows():
+    """The footer in two rows (Chris, Dec 18; canvas "Footer in two rows"): row 1 what bettors come for, row 2
+    learning, tools and the company. [[(heading, [(text, href)])], [...]]"""
+    live = sports.LAUNCHED
+    odds = [(f"{sports.seo_name(sp)}{'' if sp['key'] in sports.COLLEGE else ' ' + seg_short(sp)} Odds", f"/{sp['slug']}/odds/") for sp in live]
+    odds += [(t, h) for t, h in (('Futures Odds', '/futures/'), ('Games on TV', '/tv/')) if _built(h)]
+    trends = [(f"{sports.seo_name(sp)} Trends", f"/{sp['slug']}/trends/") for sp in live] + [('Streaks', '/streaks/'), ('Stats', '/stats/')]
+    picks = ([('Picks', '/picks/')] if sports.PICKS_LIVE else []) + [('Parlays', '/parlays/'), ('Best Bets', '/best-bets/')]
+    picks += [(t, h) for t, h in (('Run It Back', '/run-it-back/'), ('Matchups', '/matchups/')) if _built(h)]
+    row1 = [('Sports', [(sports.seo_name(sp), f"/{sp['slug']}/") for sp in live]), ('Odds', odds),
+            ('Trends & Stats', trends), ('Picks & Parlays', picks)]
+    learn = [(t, f'/betting-guides/{p}') for t, p in LEARN]
+    learn[1:1] = [(t, f'/betting-guides/{p}') for t, p in LEARN_LATER if _built(f'betting-guides/{p}')]
+    resources = [(t, h) for t, h in (('RTYB 101: How to Use', '/how-to-use/'), ('Glossary', '/betting-guides/glossary/'),
+                                    ('Parlay Calculator', '/parlays/parlay-calculator/'),
+                                    ('Round Robin Calculator', '/parlays/round-robin-calculator/'),
+                                    ('Parlay Payouts', '/parlays/payouts/'), ('Site Map', '/site-map/'))
+                 if h == '/site-map/' or _built(h)]
+    import about_page
+    rtyb = ([('About', '/about/')] if about_page.live() else []) + [(t, h) for t, h in (('Betting Staff', '/betting-staff/'),) if _built(h)]
+    rtyb += [('The Running Tab', '#running-tab'), ('Pricing', '/pricing/'), ('Contact', '/contact/')]
+    return [row1, [('Learn', learn), ('Resources', resources), ('Run To Your Bets', rtyb)]]
 
 
 def footer_columns():
-    live = sports.LAUNCHED
-    cols = [('Sports', [(sports.seo_name(sp), f"/{sp['slug']}/") for sp in live])]
-    for sec, word in (('odds', 'Odds'), ('trends', 'Trends'), ('stats', 'Stats')):
-        cols.append((word, [(f"{sports.seo_name(sp)}{'' if sp['key'] in sports.COLLEGE else ' ' + seg_short(sp)} {word}", f"/{sp['slug']}/{sec}/") for sp in live]))
-    cols.append(('Learn', [(t, f'/betting-guides/{p}') for t, p in LEARN]))
-    import about_page
-    rtyb = ([('About', '/about/')] if about_page.live() else []) + [('Best Bets', '/best-bets/'), ('Parlays', '/parlays/'), ('Matchups', '/matchups/'), ('Games on TV', '/tv/')] + ([('Futures Odds', '/futures/')] if os.path.exists(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'futures', 'index.html')) else [])
-    if sports.PICKS_LIVE:
-        rtyb.append(('Picks', '/picks/'))
-    rtyb += [('The Running Tab', '#running-tab')] + list(sports.SOCIALS) + [('Contact', '/contact/'),
-             ('Privacy', '/privacy/'), ('Terms', '/terms/')]
-    cols.append(('Run To Your Bets', rtyb))
-    return cols
+    """Every column, both rows (llms.txt and the tests read the links from here)."""
+    return [c for row in footer_rows() for c in row]
 
 
 def rooted(href):
@@ -355,23 +376,27 @@ def socials():
 
 
 def footer():
-    cols = ''.join(
-        f'<div class="sf-col"><h2 class="sf-h"><button type="button" class="sf-tog" aria-expanded="false">'
-        f'<span>{esc(head)}</span><i class="sf-pm" aria-hidden="true"></i></button></h2>'
-        f'<ul class="sf-links">' + ''.join(f'<li><a href="{rooted(h)}">{esc(t)}</a></li>' for t, h in links) + '</ul></div>'
-        for head, links in footer_columns())
+    def col(head, links):
+        return (f'<div class="sf-col"><h2 class="sf-h"><button type="button" class="sf-tog" aria-expanded="false">'
+                f'<span>{esc(head)}</span><i class="sf-pm" aria-hidden="true"></i></button></h2>'
+                f'<ul class="sf-links">' + ''.join(f'<li><a href="{rooted(h)}">{esc(t)}</a></li>' for t, h in links) + '</ul></div>')
+    row1, row2 = footer_rows()
     return f'''<footer class="sf">
   <div class="sf-inner">
-    <div class="sf-top">
+    <div class="sf-row sf-row1">
       <div class="sf-brand"><a class="sf-logo" href="__ROOT__" aria-label="Run To Your Bets home">__LOGO_SVG__</a>
-        <p class="sf-line"><span class="sf-long">First period, quarter, half and inning betting. Odds, stats and trends for 7 sports, graded every night. Run to yours with the numbers.</span><span class="sf-short">First period, quarter, half and inning betting. Run to yours with the numbers.</span></p>{socials()}</div>
-      <div class="sf-signup" id="running-tab"><h2>Get the Running Tab</h2><p>Free newsletter: last night&rsquo;s results, tonight&rsquo;s spots.</p><!--signup:footer--></div>
+        <p class="sf-line"><span class="sf-long">First period, quarter, half and inning betting. Odds, stats and trends for 7 sports, graded every night. Run to yours with the numbers.</span><span class="sf-short">First period, quarter, half and inning betting. Run to yours with the numbers.</span></p>
+        <div class="sf-signup" id="running-tab"><h2>Get the Running Tab</h2><p>Free newsletter: last night&rsquo;s results, tonight&rsquo;s spots.</p><!--signup:footer--></div></div>
+      {''.join(col(h, l) for h, l in row1)}
     </div>
-    <div class="sf-cols">{cols}</div>
+    <div class="sf-row sf-row2">
+      <div class="sf-follow"><h2 class="sf-fh">Follow us</h2>{socials()}</div>
+      {''.join(col(h, l) for h, l in row2)}
+    </div>
     <div class="sf-bottom">
       <p class="sf-rg"><span class="sf-21">21+</span><span>Gambling problem? Call <a href="tel:18004262537">1-800-GAMBLER</a>. Please bet responsibly.</span></p>
       <p class="sf-small">Run To Your Bets is for information and entertainment. We don&rsquo;t take bets and we&rsquo;re not affiliated with any league, team or sportsbook. Records and units are for tracking only; past results don&rsquo;t predict future ones. Run To Your Bets may earn a commission from sportsbook links.</p>
-      <div class="sf-legal"><p class="sf-copy">&copy; 2026 Run To Your Bets</p><p class="sf-meta"><a href="__ROOT__privacy/">Privacy</a> &middot; <a href="__ROOT__terms/">Terms</a> &middot; <a href="mailto:info@runtoyourbets.com">info@runtoyourbets.com</a></p></div>
+      <div class="sf-legal"><p class="sf-copy">&copy; 2026 Run To Your Bets</p><p class="sf-meta"><a href="__ROOT__privacy/">Privacy</a> &middot; <a href="__ROOT__terms/">Terms</a> &middot; <a href="__ROOT__site-map/">Site Map</a> &middot; <a href="mailto:info@runtoyourbets.com">info@runtoyourbets.com</a></p></div>
     </div>
   </div>
   <script>

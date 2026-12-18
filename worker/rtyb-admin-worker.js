@@ -60,6 +60,9 @@
  *   /goalies/save       body: {games: {id: {away: {id, name}, home: {id, name}}}} -- the NHL starters Chris
  *                         picked (the admin's Goalies tab), written to data_admin/goalies.json
  *   /edge/get           body: {} -- RTYB Edge: tonight's NHL system spots (premium repo edge/nhl.json)
+ *   /parlaystory/legs   body: {} -- today's parlay legs with their numbers (premium repo parlays/legs.json)
+ *   /parlaystory/get    body: {day} -- content/parlay-stories/{day}.json (null if none)
+ *   /parlaystory/save   body: {story} -- checked (psClean), written; live/down starts a refresh
  *   /books/save         body: {books: [{id, name, group, show, best, link (affiliate URL or "")}]} in column order --
  *                         checked (validateBooks; offshore never links), written to
  *                         data_admin/books.json (the admin's Books tab); the next refresh rebuilds
@@ -675,6 +678,42 @@ async function ribSave(env, body) {
   const put = await putText(env, path, `Run It Back: ${n.status} ${n.night} (admin)`, JSON.stringify(doc, null, 1) + "\n");
   if (put.ok && n.status === "live") await startRefresh(env, true).catch((e) => console.log(`rib refresh: ${e.message}`));
   return put.ok ? { ok: true, night: doc } : put;
+}
+
+// --- Parlay Story (Chris, Dec 18; scripts/parlay_hub.py story): content/parlay-stories/{day}.json, written in admin's
+// Parlay Story tab. Up to 5 legs from today's picks (premium/parlays/legs.json in the private repo), each with the pick's
+// numbers and Chris's take. Shown on /parlays/ until the first leg starts; no archive.
+const PS_DIR = "content/parlay-stories";
+const PS_KINDS = ["anchor", "trifecta", "tenx", "wheel", "script"];
+function psClean(a) {
+  if (!a || typeof a !== "object") return "story required";
+  if (!ISO_DAY.test(String(a.day || ""))) return "day required";
+  if (!["draft", "live", "down"].includes(a.status)) return "status must be draft, live or down";
+  const str = (x, max) => typeof (x ?? "") === "string" && String(x ?? "").length <= max;
+  if (!str(a.headline, 200) || !str(a.dek, 400) || !str(a.body, 6000)) return "text too long";
+  if (a.kind != null && a.kind !== "" && !PS_KINDS.includes(a.kind)) return "unknown parlay type";
+  if (a.author != null && !["cd", "dj", "staff", "CD", "Donovan James", "RTYB Betting Staff"].includes(a.author)) return "unknown author";
+  const legs = a.legs || [];
+  if (!Array.isArray(legs) || legs.length > 5) return "up to 5 legs";
+  for (const l of legs) {
+    if (!l || typeof l.id !== "string" || l.id.length > 80 || !str(l.label, 120)) return "a leg needs its pick";
+    if (!str(l.take, 3000)) return "a leg's take is too long";
+    if (l.price != null && (typeof l.price !== "number" || Math.abs(l.price) < 100 || Math.abs(l.price) > 100000)) return "bad leg price";
+    if (!Array.isArray(l.says || []) || (l.says || []).length > 4 || (l.says || []).some((x) => typeof x !== "string" || x.length > 400)) return "bad numbers";
+  }
+  if (a.status === "live" && (!String(a.headline || "").trim() || legs.length < 2)) return "a headline and 2+ legs to publish";
+  return null;
+}
+async function psSave(env, body) {
+  const a = body && body.story;
+  const err = psClean(a);
+  if (err) return { ok: false, status: 400, detail: err };
+  const now = new Date().toISOString().slice(0, 16) + "Z";
+  a.updated = now;
+  if (a.status === "live" && !a.published) a.published = now;
+  const put = await putText(env, `${PS_DIR}/${a.day}.json`, `Parlay Story: ${a.status} ${a.day} (admin)`, JSON.stringify(a, null, 1) + "\n");
+  if (put.ok && a.status !== "draft") await startRefresh(env, true).catch((e) => console.log(`ps refresh: ${e.message}`));
+  return put.ok ? { ok: true, story: a } : put;
 }
 
 function bbSettings(body) {
@@ -1913,6 +1952,28 @@ export default {
         if (typeof clean === "string") return json({ ok: false, error: clean }, 400);
         result = await putText(env, "data_admin/goalies.json", "Admin: NHL starting goalies", JSON.stringify(clean, null, 2) + "\n");
         if (result && result.ok !== false) await startRefresh(env, true).catch((e) => console.log(`goalies refresh: ${e.message}`));   // live in ~10 minutes, not the next timer's
+        break;
+      }
+      case "/parlaystory/legs": {   // the Parlay Story tab (Chris, Dec 18): today's legs with their numbers, from the private repo
+        const g = await fetch(`https://api.github.com/repos/${PREMIUM_REPO}/contents/parlays/legs.json?ref=main`, { headers: {
+          "Authorization": `Bearer ${String(env.PREMIUM_TOKEN || "").replace(/\s+/g, "")}`,
+          "Accept": "application/vnd.github.raw+json", "User-Agent": "rtyb-admin-worker", "X-GitHub-Api-Version": "2022-11-28" } });
+        if (g.status === 404) return json({ ok: true, legs: [] });
+        if (!g.ok) return json({ ok: false, error: `GitHub ${g.status}` }, 502);
+        return json({ ok: true, ...(await g.json()) });
+      }
+      case "/parlaystory/get": {
+        const day = String(body && body.day || "");
+        if (!ISO_DAY.test(day)) return json({ ok: false, error: "day required" }, 400);
+        const got = await getFile(env, `${PS_DIR}/${day}.json`);
+        if (!got.ok) return json({ ok: true, story: null });
+        try { return json({ ok: true, story: JSON.parse(got.text) }); } catch { return json({ ok: true, story: null }); }
+      }
+      case "/parlaystory/save": {
+        const r = await psSave(env, body);
+        if (r.ok) return json({ ok: true, story: r.story });
+        if (r.status === 400) return json({ ok: false, error: r.detail }, 400);
+        result = r;
         break;
       }
       case "/edge/get": {   // RTYB Edge (Chris, Dec 11): tonight's NHL system spots, from the private repo

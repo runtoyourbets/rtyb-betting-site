@@ -1486,6 +1486,14 @@ __THEME_HEAD__
   .pl-story-d { margin: 0; font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); color: var(--text); }
   .pl-story-by { margin: 0; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); font-style: italic; color: var(--text-muted); }
   .pl-story-b p { margin: 0 0 10px; font-family: var(--ff-read); font-size: var(--fs-body); font-weight: var(--fw-body); line-height: var(--lh-read); color: var(--text); max-width: 760px; }
+  /* the story's legs (Chris, Dec 18): each leg's numbers, then Chris's take */
+  .pl-story .pl-pay { margin: 4px 0 0; }
+  .pls-legs { display: flex; flex-direction: column; gap: 14px; margin-top: 6px; }
+  .pls-leg { padding: 12px 0 0; border-top: 1px solid var(--border-soft); }
+  .pls-k { margin: 10px 0 4px; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--title-text); }
+  .pls-n { margin: 0; padding-left: 18px; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); color: var(--text); line-height: 1.5; }
+  .pls-t p { margin: 0 0 8px; font-family: var(--ff-read); font-size: var(--fs-body); font-weight: var(--fw-body); line-height: var(--lh-read); color: var(--text); max-width: 760px; }
+  .pls-note { margin: 4px 0 0; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
   .pl-hsec .ix-sport .ix-week { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); text-transform: none; }
   /* a persona's or a parlay type's header and definition (Chris, Dec 18: like Picks); under a type, the cards drop their icon and name */
   .pl-th { display: flex; align-items: center; gap: 8px; margin: 4px 0 4px; text-transform: uppercase; }
@@ -2927,15 +2935,18 @@ __THEME_HEAD__
   .sf-inner { max-width: 1180px; margin: 0 auto; padding: 32px 20px 36px; box-sizing: border-box; }
   .sf a { color: var(--text-muted); text-decoration: none; }
   .sf a:hover { color: var(--text); }
-  .sf-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 32px; padding-bottom: 24px; border-bottom: 1px solid var(--border-soft); }
+  /* two rows (Chris, Dec 18): row 1 the betting pages beside the logo and signup, row 2 learn, tools and the company */
+  .sf-row { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(4, minmax(0, 1fr)); gap: 28px; padding: 0 0 24px; border-bottom: 1px solid var(--border-soft); }
+  .sf-row2 { padding-top: 24px; }
+  .sf-fh { margin: 0 0 10px; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: var(--ls-label); color: var(--title-text); }
+  .sf-follow .sf-socials { margin: 0; }
   .sf-logo { display: block; width: 150px; }
   .sf-logo svg { display: block; width: 100%; height: auto; }
   .sf-line { margin: 10px 0 0; max-width: 420px; line-height: 1.5; }
   .sf-short { display: none; }
-  .sf-signup { flex: 0 1 460px; max-width: 460px; }
+  .sf-signup { margin-top: 18px; max-width: 420px; }
   .sf-signup h2 { margin: 0 0 4px; font-family: var(--ff-display); font-size: var(--fs-section); font-weight: var(--fw-section); color: var(--text); }
   .sf-signup p { margin: 0 0 10px; }
-  .sf-cols { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 24px; padding: 24px 0; border-bottom: 1px solid var(--border-soft); }
   .sf-h { margin: 0 0 10px; }
   .sf-tog { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 0; border: 0; background: none; cursor: default; text-align: left;
     font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: var(--ls-label); color: var(--title-text); }
@@ -2952,12 +2963,14 @@ __THEME_HEAD__
   .sf-legal p { margin: 0; }
   @media (max-width: 1023px) {
     .sf-inner { padding: 24px 16px calc(84px + env(safe-area-inset-bottom)); }   /* the tab bar never covers the copyright */
-    .sf-top { flex-direction: column; gap: 20px; padding-bottom: 8px; border-bottom: 0; }
+    .sf-row { display: flex; flex-direction: column; gap: 0; padding: 0; border-bottom: 0; }
+    .sf-row1 .sf-brand { padding-bottom: 12px; }
+    .sf-row2 { padding-top: 0; }
+    .sf-follow { order: 9; padding: 18px 0 8px; }   /* phones: the socials under the last row */
     .sf-logo { width: 118px; }
     .sf-long { display: none; }
     .sf-short { display: inline; }
-    .sf-signup { flex: none; width: 100%; max-width: none; }
-    .sf-cols { display: block; padding: 8px 0 16px; border-bottom: 0; }
+    .sf-signup { width: 100%; max-width: none; }
     .sf-col { border-bottom: 1px solid var(--border-soft); }
     .sf-h { margin: 0; }
     .sf-tog { min-height: 48px; cursor: pointer; }
@@ -6255,6 +6268,15 @@ __THEME_HEAD__
   .acc-past-b { margin: 0; color: var(--text-muted); font-size: var(--fs-body); }
 
   /* the footer's social links under the logo (nav.socials; Chris, Dec 9) */
+  /* /site-map/ (Chris, Dec 18) */
+  .smp-lead { margin: 6px 0 20px; color: var(--text-muted); }
+  .smp-grid { columns: 4 240px; column-gap: 28px; }
+  .smp-sec { break-inside: avoid; margin: 0 0 22px; }
+  .smp-h { margin: 0 0 8px; font-family: var(--ff-display); font-size: var(--fs-section); font-weight: var(--fw-section); color: var(--text); }
+  .smp-list { list-style: none; margin: 0; padding: 0; }
+  .smp-list li { margin: 0 0 6px; }
+  .smp-list a { color: var(--text-muted); text-decoration: none; }
+  .smp-list a:hover { color: var(--text); }
   .sf-socials { margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
   .sf-soc { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid var(--card-border);
     border-radius: 999px; color: var(--text); font-size: var(--fs-price); font-weight: var(--fw-label); text-decoration: none; }

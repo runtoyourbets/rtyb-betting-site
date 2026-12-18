@@ -47,6 +47,20 @@
     width: 100%;
   }
   textarea { resize: vertical; min-height: 110px; }
+  .ps-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 24px; margin-top: 12px; }
+  @media (max-width: 900px) { .ps-grid { grid-template-columns: 1fr; } }
+  .ps-h { margin: 0 0 8px; }
+  .ps-list { max-height: 640px; overflow: auto; border: 1px solid var(--border-soft); border-radius: 10px; }
+  .ps-leg { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: start; padding: 10px 12px; border-bottom: 1px solid var(--border-soft); cursor: pointer; }
+  .ps-leg:last-child { border-bottom: 0; }
+  .ps-leg.on { background: var(--panel-3); }
+  .ps-leg small { display: block; color: var(--text-muted); }
+  .ps-f { display: flex; flex-direction: column; gap: 4px; margin: 0 0 10px; font-size: 13px; color: var(--text-muted); }
+  .ps-f input, .ps-f select, .ps-f textarea { width: 100%; box-sizing: border-box; }
+  .ps-pick { border: 1px solid var(--border-soft); border-radius: 10px; padding: 10px 12px; margin: 0 0 10px; }
+  .ps-pick ul { margin: 6px 0 8px; padding-left: 18px; color: var(--text-muted); font-size: 13px; }
+  .ps-pick textarea { min-height: 80px; width: 100%; box-sizing: border-box; }
+  .ps-price { font-weight: 600; }
   select { font-family: inherit; width: auto; }
   /* Remove the number-input spin arrows -- odds are typed, not stepped. */
   input[type=number]::-webkit-outer-spin-button,
@@ -431,7 +445,8 @@
       <button type="button" data-view="admin" aria-pressed="true">Admin</button><!-- Dec 14 (Chris): opens first, a blank dashboard for now -->
       <button type="button" data-view="members" aria-pressed="false">Members</button>
       <button type="button" data-view="bestbets" aria-pressed="false">Best Bets</button>
-      <button type="button" data-view="rib" aria-pressed="false">Run It Back</button><!-- Dec 15 (Chris): last night's report, approved here -->
+      <button type="button" data-view="rib" aria-pressed="false">Run It Back</button>
+      <button type="button" data-view="pstory" aria-pressed="false">Parlay Story</button><!-- Dec 18 (Chris): today's parlay with the numbers and his take --><!-- Dec 15 (Chris): last night's report, approved here -->
       <button type="button" data-view="drafts" aria-pressed="false" hidden>Preview</button><!-- Dec 13 (Chris): Best Bets replaces Preview -->
       <button type="button" data-view="books" aria-pressed="false">Books</button>
       <button type="button" data-view="goalies" aria-pressed="false">Goalies</button>
@@ -484,6 +499,32 @@
         <div id="glForm"><p class="empty">Loading&hellip;</p></div>
         <div class="actions"><button class="save" id="glReload" type="button">Reload</button><button class="publish" id="glSave" type="button">Save</button></div>
         <p class="status" id="glStatus"></p>
+      </div>
+    </div>
+
+    <div id="psView" hidden>
+      <div class="card">
+        <div class="row"><h2>Parlay Story</h2><span style="margin-left:auto" class="row"><input type="date" id="psDay" aria-label="Day"><button class="save" id="psReload" type="button">Reload</button></span></div>
+        <p class="sub">Today&rsquo;s parlay on /parlays/, above the cards: pick 2 to 5 legs from today&rsquo;s picks, and each leg shows its numbers (the pick&rsquo;s own reasons) with your take under them. It comes down by itself when the first leg starts; there&rsquo;s no archive page. Open to everyone, like Best Bets.</p>
+        <div class="ps-grid">
+          <div>
+            <h3 class="ps-h">1. Pick the legs</h3>
+            <div class="seg-tabs" id="psSports" style="margin-top:0"></div>
+            <div id="psLegs" class="ps-list"><p class="empty">Loading&hellip;</p></div>
+          </div>
+          <div>
+            <h3 class="ps-h">2. Write it</h3>
+            <label class="ps-f">Headline<input type="text" id="psHead" maxlength="200" placeholder="The night&rsquo;s ticket in one line"></label>
+            <label class="ps-f">Summary<input type="text" id="psDek" maxlength="400" placeholder="One sentence under the headline"></label>
+            <label class="ps-f">Intro (optional)<textarea id="psBody" maxlength="6000" placeholder="The story that ties the legs together. Blank line between paragraphs. **bold**, *italic*"></textarea></label>
+            <div class="row"><label class="ps-f" style="flex:1">By<select id="psAuthor"><option>CD</option><option>Donovan James</option><option>RTYB Betting Staff</option></select></label>
+              <label class="ps-f" style="flex:1">Type<select id="psKind"><option value="">Auto</option><option value="anchor">Anchor | Two-Team</option><option value="trifecta">Trifecta | Three-Team</option><option value="tenx">10xer | Four-Team</option><option value="script">Game Script | Same-Game</option></select></label></div>
+            <div id="psPicked"></div>
+            <p class="ps-price" id="psPrice"></p>
+            <div class="actions"><button class="save" id="psDraft" type="button">Save draft</button><button class="publish" id="psPublish" type="button">Publish</button><button class="save" id="psDown" type="button">Take down</button></div>
+            <p class="status" id="psStatus"></p>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -3099,6 +3140,109 @@
     };
   });
 
+  // ---- Parlay Story (Chris, Dec 18): today's parlay, each leg's numbers and his take (Worker /parlaystory/*) ----
+  (function() {
+    var PS = { legs: [], story: null, pick: [], sport: '', loaded: false };
+    var $ = function(id) { return document.getElementById(id); };
+    var SEG = { '1q': '1Q', '1h': '1H', '2h': '2H', '1p': '1P', 'f5': 'F5', '1i': '1st Inn', 'game': 'Game' };
+    function today() { return new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' }); }
+    function when(iso) { if (!iso) return ''; var d = new Date(iso.length <= 16 ? iso + 'Z' : iso); return isNaN(d) ? '' : d.toLocaleString('en-US', { weekday: 'short', hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' }) + ' ET'; }
+    function fmt(p) { return p > 0 ? '+' + p : String(p); }
+    function dec(p) { return p > 0 ? 1 + p / 100 : 1 + 100 / -p; }
+    function price(legs) { var d = legs.reduce(function(x, l) { return x * dec(l.price); }, 1); return d >= 2 ? Math.round((d - 1) * 100) : Math.round(-100 / (d - 1)); }
+    function autoKind(legs) {
+      if (legs.length >= 2 && legs.every(function(l) { return l.sport === legs[0].sport && l.game === legs[0].game; })) return 'script';
+      return { 2: 'anchor', 3: 'trifecta', 4: 'tenx' }[legs.length] || '';
+    }
+    function esc(t) { return escapeHtml(String(t == null ? '' : t)); }
+    function drawList() {
+      var sp = {}; PS.legs.forEach(function(l) { sp[l.sport] = l.sp_label || l.sport; });
+      $('psSports').innerHTML = ['<button type="button" data-ps-sp="" aria-pressed="' + (!PS.sport) + '">All</button>'].concat(Object.keys(sp).map(function(k) {
+        return '<button type="button" data-ps-sp="' + esc(k) + '" aria-pressed="' + (PS.sport === k) + '">' + esc(sp[k]) + '</button>'; })).join('');
+      var rows = PS.legs.filter(function(l) { return !PS.sport || l.sport === PS.sport; });
+      $('psLegs').innerHTML = rows.length ? rows.map(function(l) {
+        var on = PS.pick.some(function(x) { return x.id === l.id; });
+        return '<div class="ps-leg' + (on ? ' on' : '') + '" data-ps-id="' + esc(l.id) + '"><input type="checkbox"' + (on ? ' checked' : '') + ' tabindex="-1">' +
+          '<div><b>' + esc(SEG[l.seg] || l.seg) + ' &middot; ' + esc(l.label) + '</b><small>' + esc(l.sp_label || l.sport) + ' &middot; ' + esc(when(l.start)) +
+          (l.stacked ? ' &middot; Stacked' : '') + (l.bb ? ' &middot; Best Bet' : '') + '</small></div><span>' + esc(fmt(l.price)) + '</span></div>';
+      }).join('') : '<p class="empty">No legs left today (every game has started, or picks aren&rsquo;t up yet).</p>';
+    }
+    function drawPicked() {
+      $('psPicked').innerHTML = PS.pick.map(function(l, i) {
+        return '<div class="ps-pick" data-ps-i="' + i + '"><div class="row"><b>' + esc(SEG[l.seg] || l.seg) + ' &middot; ' + esc(l.label) + ' ' + esc(fmt(l.price)) + '</b>' +
+          '<span style="margin-left:auto" class="row"><button type="button" class="save" data-ps-mv="-1" aria-label="Move up">&uarr;</button><button type="button" class="save" data-ps-mv="1" aria-label="Move down">&darr;</button><button type="button" class="save" data-ps-x aria-label="Remove">&times;</button></span></div>' +
+          '<small>' + esc(when(l.start)) + '</small>' +
+          ((l.says || []).length ? '<ul>' + l.says.map(function(x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '<p class="empty">No numbers saved for this pick.</p>') +
+          '<textarea data-ps-take placeholder="Your take on this leg">' + esc(l.take || '') + '</textarea></div>';
+      }).join('') || '<p class="empty">Pick 2 to 5 legs on the left.</p>';
+      var p = PS.pick.length >= 2 ? price(PS.pick) : null;
+      var k = $('psKind').value || autoKind(PS.pick);
+      $('psPrice').textContent = p == null ? '' : 'Ticket: ' + fmt(p) + (k ? ' (' + $('psKind').querySelector('option[value="' + k + '"]').textContent + ')' : '');
+    }
+    function fill(st) {
+      PS.story = st;
+      $('psHead').value = st ? st.headline || '' : '';
+      $('psDek').value = st ? st.dek || '' : '';
+      $('psBody').value = st ? st.body || '' : '';
+      $('psAuthor').value = st && st.author ? st.author : 'CD';
+      $('psKind').value = st && st.kind && st.kind !== autoKind(st.legs || []) ? st.kind : '';
+      PS.pick = st ? (st.legs || []).map(function(l) { return Object.assign({}, l); }) : [];
+      var s = $('psStatus');
+      s.className = 'status';
+      s.textContent = st ? (st.status === 'live' ? 'Live on /parlays/ until the first leg starts.' : st.status === 'down' ? 'Taken down.' : 'Draft (not on the site).') : 'Nothing written for this day yet.';
+    }
+    function load() {
+      var day = $('psDay').value || today(), st = $('psStatus');
+      callWorker('/parlaystory/legs', {}, st, $('psReload'), 'Loading today\u2019s legs', '').then(function(res) {
+        var made = res.body.day;
+        PS.legs = (res.body.legs || []).filter(function(l) { return !l.start || new Date(l.start + (l.start.length <= 16 ? 'Z' : '')) > new Date(); });
+        if (made && made !== day) PS.legs = [];
+        drawList();
+        return callWorker('/parlaystory/get', { day: day }, st, $('psReload'), 'Loading the story', '');
+      }).then(function(res) { fill(res.body.story); drawList(); drawPicked(); }).catch(function() {
+        if (/Unknown endpoint/.test(st.textContent)) st.textContent = 'The Worker doesn\u2019t have the Parlay Story yet: deploy the latest worker/rtyb-admin-worker.js, then Reload.';
+      });
+    }
+    function save(status) {
+      var legs = PS.pick.map(function(l) {
+        return { id: l.id, sport: l.sport, game: l.game, seg: l.seg, mkt: l.mkt, sel: l.sel, side: l.side, price: l.price, start: l.start,
+                 away: l.away, home: l.home, label: l.label, says: (l.says || []).slice(0, 4), take: l.take || '' };
+      });
+      var st = { day: $('psDay').value || today(), status: status, headline: $('psHead').value.trim(), dek: $('psDek').value.trim(),
+                 body: $('psBody').value.trim(), author: $('psAuthor').value, kind: $('psKind').value || autoKind(legs),
+                 price: legs.length >= 2 ? price(legs) : null, legs: legs };
+      if (PS.story && PS.story.published) st.published = PS.story.published;
+      var btn = $(status === 'live' ? 'psPublish' : status === 'down' ? 'psDown' : 'psDraft');
+      callWorker('/parlaystory/save', { story: st }, $('psStatus'), btn, 'Saving',
+        status === 'live' ? 'Published. It shows on /parlays/ after the next refresh (about 10 minutes) and comes down when the first leg starts.'
+          : status === 'down' ? 'Taken down. It leaves the site with the next refresh.' : 'Draft saved.').then(function(res) { PS.story = res.body.story; }).catch(function() {});
+    }
+    $('psLegs').addEventListener('click', function(e) {
+      var r = e.target.closest('[data-ps-id]'); if (!r) return;
+      var id = r.getAttribute('data-ps-id'), i = PS.pick.findIndex(function(x) { return x.id === id; });
+      if (i >= 0) PS.pick.splice(i, 1);
+      else if (PS.pick.length < 5) PS.pick.push(Object.assign({ take: '' }, PS.legs.find(function(x) { return x.id === id; })));
+      drawList(); drawPicked();
+    });
+    $('psSports').addEventListener('click', function(e) { var b = e.target.closest('[data-ps-sp]'); if (!b) return; PS.sport = b.getAttribute('data-ps-sp'); drawList(); });
+    $('psPicked').addEventListener('input', function(e) { var t = e.target.closest('[data-ps-take]'); if (!t) return; PS.pick[+t.closest('[data-ps-i]').getAttribute('data-ps-i')].take = t.value; });
+    $('psPicked').addEventListener('click', function(e) {
+      var box = e.target.closest('[data-ps-i]'); if (!box) return;
+      var i = +box.getAttribute('data-ps-i'), mv = e.target.closest('[data-ps-mv]');
+      if (e.target.closest('[data-ps-x]')) PS.pick.splice(i, 1);
+      else if (mv) { var j = i + +mv.getAttribute('data-ps-mv'); if (j < 0 || j >= PS.pick.length) return; var t = PS.pick[i]; PS.pick[i] = PS.pick[j]; PS.pick[j] = t; }
+      else return;
+      drawList(); drawPicked();
+    });
+    $('psKind').addEventListener('change', drawPicked);
+    $('psReload').addEventListener('click', load);
+    $('psDay').addEventListener('change', load);
+    $('psDraft').addEventListener('click', function() { save('draft'); });
+    $('psPublish').addEventListener('click', function() { save('live'); });
+    $('psDown').addEventListener('click', function() { save('down'); });
+    window.psOpen = function() { if (PS.loaded) return; PS.loaded = true; $('psDay').value = today(); load(); };
+  })();
+
   // ---- Members (read only): /members/list on the Worker reads Supabase ----
   var mbLoaded = false;
   var MB = { rows: [], plan: '', q: '', sort: 'joined', dir: -1, open: '' };
@@ -3372,6 +3516,8 @@
     document.getElementById('edgeView').hidden = v !== 'edge';
     document.getElementById('bbView').hidden = v !== 'bestbets';
     document.getElementById('ribView').hidden = v !== 'rib';
+    document.getElementById('psView').hidden = v !== 'pstory';
+    if (v === 'pstory' && window.psOpen) window.psOpen();
     if (v === 'rib' && window.ribOpen) window.ribOpen();
     if (v === 'bestbets' && window.bbOpen) window.bbOpen();
     if (v === 'edge' && !edgeLoaded) { edgeLoaded = true; loadEdge(); }
@@ -3380,7 +3526,7 @@
     document.getElementById('membersView').hidden = v !== 'members';
     if (v === 'members' && !mbLoaded) { mbLoaded = true; mbLoad(); }
     if (v === 'tools' && !toolsLoaded) { toolsLoaded = true; loadAll(); loadSports(); }   // Dec 4: the hidden tab's big files load only when it opens
-    document.querySelector('.wrap').classList.toggle('wide', v === 'drafts' || v === 'defs' || v === 'books' || v === 'r101' || v === 'bestbets' || v === 'rib');
+    document.querySelector('.wrap').classList.toggle('wide', v === 'drafts' || v === 'defs' || v === 'books' || v === 'r101' || v === 'bestbets' || v === 'rib' || v === 'pstory');
     if (v === 'books' && !booksLoaded) { booksLoaded = true; loadBooks(); }
     if (v === 'drafts' && !draftsLoaded) { draftsLoaded = true; loadDrafts(); }
     if (v === 'site' && !siteLoaded) { siteLoaded = true; loadSite(); }

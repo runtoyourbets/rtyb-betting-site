@@ -1494,10 +1494,30 @@ def write_picks_pages(bare, now_utc=None):
 PL_LEGS, PL_CARDS = [], []   # each sport's parlay legs and cards this build, for /parlays/
 
 
+def write_story_legs(now_utc):
+    """premium/parlays/legs.json (Chris, Dec 18): every leg still to start today, every sport, with the pick's numbers
+    (says), for admin's Parlay Story tab (Worker /parlaystory/legs reads it from the private repo)."""
+    import front
+    keep = ('id', 'sport', 'game', 'seg', 'mkt', 'sel', 'side', 'price', 'start', 'away', 'home', 'label', 'says', 'bb', 'stacked', 'pers')
+    legs = []
+    for sport, ls in PL_LEGS:
+        for l in ls:
+            row = {k: l.get(k) for k in keep}
+            row['sport'] = row.get('sport') or sport.key
+            row['sp_label'] = sports.seo_name(sport.sp)
+            legs.append(row)
+    legs.sort(key=lambda r: (r.get('start') or '', r['sport'], r['id']))
+    d = os.path.join(ROOT, 'premium', 'parlays')
+    os.makedirs(d, exist_ok=True)
+    with open(os.path.join(d, 'legs.json'), 'w', encoding='utf-8') as f:
+        json.dump({'day': front.index_day(now_utc), 'made': now_utc.strftime('%Y-%m-%dT%H:%MZ'), 'legs': legs}, f, ensure_ascii=False, separators=(',', ':'))
+
+
 def write_parlay_hub(now_utc):
     """/parlays/ (Chris, Dec 17, night): the best multi-sport parlays, the top one in each sport, the calculators and tables."""
     import parlay_hub
     multi = parlays.multi(PL_LEGS, now_utc)
+    write_story_legs(now_utc)   # the Parlay Story editor's legs (private: the picks' reasons are Premium)
     body, items = parlay_hub.body('../', multi, PL_CARDS, now_utc)
     premium.write_bundle('hub/teams', 'parlays', items)   # each sport's few (Chris, Dec 18: the hub follows Picks)
     status = [(sp, '', True, '') for sp in sports.LAUNCHED]

@@ -204,3 +204,57 @@ class ParlaysTest(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class StoryTest(unittest.TestCase):
+    """Today's Parlay Story (Chris, Dec 18): each leg's numbers and take; gone once the first leg starts."""
+    def _write(self, day, legs, status='live'):
+        import json, os, tempfile
+        import parlay_hub
+        d = tempfile.mkdtemp()
+        self._old = parlay_hub.STORIES
+        parlay_hub.STORIES = d
+        json.dump({'day': day, 'status': status, 'headline': 'Two legs, one story', 'dek': 'Short.', 'author': 'CD',
+                   'kind': 'anchor', 'price': 264, 'legs': legs}, open(os.path.join(d, f'{day}.json'), 'w'))
+        return parlay_hub
+
+    def tearDown(self):
+        import parlay_hub
+        if hasattr(self, '_old'):
+            parlay_hub.STORIES = self._old
+
+    def test_story_shows_numbers_and_take(self):
+        import datetime as dt
+        legs = [{'id': 'a', 'sport': 'nba', 'seg': '1q', 'label': 'TOR +1.5', 'price': -110, 'start': '2026-12-19T00:00',
+                 'says': ['TOR covered 8 of 10.'], 'take': 'Raptors start fast at home.'},
+                {'id': 'b', 'sport': 'nhl', 'seg': '1p', 'label': 'CAR ML', 'price': 120, 'start': '2026-12-19T00:30', 'says': [], 'take': ''}]
+        ph = self._write('2026-12-18', legs)
+        html = ph.story('2026-12-18', '../', dt.datetime(2026, 12, 18, 20, 0, tzinfo=dt.timezone.utc))
+        self.assertIn('Two legs, one story', html)
+        self.assertIn('TOR covered 8 of 10.', html)
+        self.assertIn('Raptors start fast at home.', html)
+        self.assertIn('data-exp="2026-12-19T00:00Z"', html)
+        self.assertIn('Anchor', html)
+
+    def test_story_gone_once_first_leg_starts(self):
+        import datetime as dt
+        legs = [{'id': 'a', 'sport': 'nba', 'seg': '1q', 'label': 'TOR +1.5', 'price': -110, 'start': '2026-12-19T00:00'},
+                {'id': 'b', 'sport': 'nba', 'seg': '1h', 'label': 'GS -2', 'price': -110, 'start': '2026-12-19T03:00'}]
+        ph = self._write('2026-12-18', legs)
+        self.assertEqual(ph.story('2026-12-18', '../', dt.datetime(2026, 12, 19, 0, 1, tzinfo=dt.timezone.utc)), '')
+
+    def test_draft_never_shows(self):
+        import datetime as dt
+        ph = self._write('2026-12-18', [{'id': 'a', 'label': 'X', 'price': -110, 'start': '2026-12-19T00:00'}], status='draft')
+        self.assertEqual(ph.story('2026-12-18', '../', dt.datetime(2026, 12, 18, 20, 0, tzinfo=dt.timezone.utc)), '')
+
+
+class SiteMapTest(unittest.TestCase):
+    def test_site_map(self):
+        import site_map
+        self.assertTrue(110 <= len(site_map.DESC) <= 165)
+        heads = [h for h, _ in site_map.groups()]
+        self.assertIn('Learn', heads)
+        body = site_map.body('../')
+        self.assertIn('Site Map', body)
+        self.assertNotIn('preview/', body)   # a forward never shows

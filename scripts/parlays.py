@@ -152,7 +152,8 @@ def leg_of_pick(sport, p, bb_keys):
             'price': int(price), 'start': p.get('start') or '', 'away': p['away'], 'home': p['home'],
             'label': f"{who} {' '.join(words)}".strip(), 'fav': fav, 'why': (p.get('says') or [''])[0],
             'bb': (str(p['game']), p.get('seg'), mkt, p.get('sel')) in bb_keys, 'stacked': picks_pages.stacked(p),
-            'per': len(picks_pages.personas(p)), 'pers': list(picks_pages.personas(p)), 'net': p.get('net') or 0, 'agree': p.get('agree') or 0}
+            'per': len(picks_pages.personas(p)), 'pers': list(picks_pages.personas(p)), 'net': p.get('net') or 0, 'agree': p.get('agree') or 0,
+            'says': [str(x) for x in (p.get('says') or [])][:4], 'sport': getattr(sport, 'key', None)}   # the data behind the leg (the Parlay Story editor)
 
 
 def rank(l):

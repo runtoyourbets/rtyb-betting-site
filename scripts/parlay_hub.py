@@ -217,15 +217,18 @@ def body(depth, multi_sets, per_sport, now_utc):
     sub = 'Every leg is one of our picks. Pick a sport, or play every sport on one ticket.'
     html_ = (best_bets.picks_tabs('__ROOT__/', None, on='parlays')
              + f'<div class="ix pl-page pl-index" id="pl">{head("Parlay Picks Today", sub, front.day_label(day))}'
-             f'{secs}{tools}{parlays.how_section("__ROOT__/", hub=True)}'
+             f'{story(day, "__ROOT__/", now_utc)}{secs}{tools}{parlays.how_section("__ROOT__/", hub=True)}'
              f'<p class="dp-21">21+ only. Gambling problem? Call 1-800-GAMBLER.</p></div>')
     return html_.replace('__ROOT__/', depth), {k: v.replace('__ROOT__/', depth) for k, v in items.items()}
 
 
-def story(day, root):
-    """Today's Parlay Story (Chris, Dec 18: "put the content for parlays on there"): content/parlay-stories/{day}.json
-    {status: live, headline, dek, body, author, image}; nothing when there's none, no "check back"."""
+def story(day, root, now_utc=None):
+    """Today's Parlay Story (Chris, Dec 18): content/parlay-stories/{day}.json, written in admin's Parlay Story tab
+    {status, headline, dek, body, author, kind, price, legs: [{sport, id, seg, label, price, start, away, home, side,
+    says, take}]}. Each leg shows its numbers (the pick's own reasons) and Chris's words. Up only until the first leg
+    starts (the build drops it, the page's script hides it at the start); no archive. Open to everyone."""
     import daily
+    import datetime as _dt
     path = os.path.join(STORIES, f'{day}.json')
     try:
         a = json.load(open(path, encoding='utf-8'))
@@ -233,11 +236,44 @@ def story(day, root):
         return ''
     if a.get('status') != 'live' or not a.get('headline'):
         return ''
-    paras = ''.join(f'<p>{daily.inline(esc(x))}</p>' for x in str(a.get('body') or '').split('\n\n') if x.strip())
+    legs = [l for l in a.get('legs') or [] if isinstance(l, dict) and l.get('label')]
+    first = min((str(l.get('start') or '') for l in legs if l.get('start')), default='')
+    now = (now_utc or _dt.datetime.now(_dt.timezone.utc)).strftime('%Y-%m-%dT%H:%M')
+    if first and first[:16] <= now:
+        return ''   # the first leg has started: the ticket can't be bet as written
+    paras = lambda t: ''.join(f'<p>{daily.inline(esc(x))}</p>' for x in str(t or '').split('\n\n') if x.strip())
     by = esc(a.get('author') or 'RTYB Betting Staff')
-    return (f'<article class="st-card pl-story"><p class="pl-story-k">Today&rsquo;s Parlay Story</p>'
+    kind = parlays.TYPE.get(a.get('kind') or '')
+    price = a.get('price')
+    kick = 'Today&rsquo;s Parlay Story'
+    if kind:
+        kick += f' &middot; {esc(kind[1])}'
+    if isinstance(price, (int, float)):
+        kick += f' &middot; {esc(parlays.fmt_price(int(price)))}'
+    rows = ''
+    for l in legs:
+        sp = parlays.REG.get(l.get('sport'))
+        lg = ''
+        if sp and l.get('away') and l.get('home'):
+            side = l.get('side') if l.get('side') in ('away', 'home') else None
+            lg = parlays.logo(sp, l[side], root) if side else parlays.logo(sp, l['away'], root) + parlays.logo(sp, l['home'], root)
+        seg = parlays.SEG_CHIP.get(l.get('seg'), str(l.get('seg') or '').upper())
+        nums = ''.join(f'<li>{esc(x)}</li>' for x in (l.get('says') or [])[:4])
+        pr = esc(parlays.fmt_price(int(l['price']))) if isinstance(l.get('price'), (int, float)) else ''
+        rows += (f'<div class="pls-leg"><div class="pl-leg"><span class="pl-seg">{esc(seg)}</span><div class="pl-lp"><span class="pl-lg">{lg}</span>'
+                 f'{esc(l["label"])}</div><span class="pl-pr">{pr}</span></div>'
+                 + (f'<p class="pls-k">The numbers</p><ul class="pls-n">{nums}</ul>' if nums else '')
+                 + (f'<p class="pls-k">Our take</p><div class="pls-t">{paras(l.get("take"))}</div>' if str(l.get('take') or '').strip() else '')
+                 + '</div>')
+    exp = f' data-exp="{esc(first[:16])}Z"' if first else ''
+    pay = (f'<div class="pl-pay"><b>{esc(parlays.fmt_price(int(price)))}</b><span>{parlays.win_txt(int(price))}</span></div>'
+           if isinstance(price, (int, float)) else '')
+    return (f'<article class="st-card pl-story" id="parlay-story"{exp}><p class="pl-story-k">{kick}</p>'
             f'<h2 class="pl-story-h">{esc(a["headline"])}</h2>' + (f'<p class="pl-story-d">{esc(a["dek"])}</p>' if a.get('dek') else '')
-            + f'<p class="pl-story-by">by {by}</p><div class="pl-story-b">{paras}</div></article>')
+            + f'<p class="pl-story-by">by {by}</p><div class="pl-story-b">{paras(a.get("body"))}</div>{pay}'
+            f'<div class="pls-legs">{rows}</div><p class="pls-note">Odds are subject to change. 21+.</p>'
+            "<script>(function(){var s=document.getElementById('parlay-story'),e=s&&s.getAttribute('data-exp');"
+            "if(e&&Date.now()>=Date.parse(e))s.remove();})();</script></article>")
 
 
 def multi_body(depth, multi_sets, now_utc):
@@ -270,7 +306,7 @@ def multi_body(depth, multi_sets, now_utc):
            'NHL, college and football on one ticket. Our three best of each parlay, every day. Every leg is one of our picks.')
     html_ = (best_bets.picks_tabs('__ROOT__/', None, on='parlays')
              + f'<div class="ix pl-page pl-index pl-multi" id="pl">{head("Multi-Sport Parlay Picks Today", sub, front.day_label(day))}'
-             f'{story(day, "__ROOT__/")}{multi}<section class="ix-group pl-tools"><h2 class="ix-sport">Parlay tools</h2>{tool_pills("__ROOT__/")}</section>'
+             f'{story(day, "__ROOT__/", now_utc)}{multi}<section class="ix-group pl-tools"><h2 class="ix-sport">Parlay tools</h2>{tool_pills("__ROOT__/")}</section>'
              f'{parlays.how_section("__ROOT__/", hub=True)}<p class="dp-21">21+ only. Gambling problem? Call 1-800-GAMBLER.</p></div>')
     return html_.replace('__ROOT__/', depth), {k: v.replace('__ROOT__/', depth) for k, v in items.items()}
 

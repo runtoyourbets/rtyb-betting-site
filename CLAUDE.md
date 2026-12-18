@@ -789,12 +789,16 @@ closed (rtyb-hs-done); never on a page view where the RTYB 101 first-visit card 
 
 ## Footer
 
-One footer on every page (scripts/nav.py footer(); sports.FOOTER is
-'everywhere'): logo + line and the Running Tab signup, six link columns
-(Sports, Odds, Trends, Stats: sports.LAUNCHED; Learn; Run To Your Bets),
-the 21+ line, small print, copyright and legal links. Socials (sports.SOCIALS, icon + name under the logo,
-the Run To Your Bets column and sameAs): X (x.com/RunToYourBets, first; Chris, Dec 15), Instagram, Threads, then Telegram. Phones: stacked, the
-columns as tap-to-open rows.
+One footer on every page (scripts/nav.py footer(); sports.FOOTER is 'everywhere'). Two rows (Chris, Dec 18; canvas
+"Footer in two rows", approved): row 1 the logo, line and Running Tab signup, then Sports, Odds (+ Futures Odds, Games on
+TV), Trends & Stats (+ Streaks, Stats), Picks & Parlays (Picks, Parlays, Best Bets, Run It Back, Matchups); row 2 Follow
+us (the socials, sports.SOCIALS: X first, Instagram, Threads, Telegram; once only), Learn (nav.LEARN; How to Bet Parlays
+and Round Robins join the day their guides exist, nav.LEARN_LATER), Resources (RTYB 101, Glossary, the three parlay tools,
+Site Map), Run To Your Bets (About, Betting Staff, the Running Tab, Pricing, Contact). Then the 21+ line, small print,
+copyright and Privacy · Terms · Site Map · email. Phones: the brand and signup, every column as a tap-to-open row, the
+socials under them. /site-map/ (scripts/site_map.py, written with the home pages): every page people can open, each
+sport's pages under its name, then Picks & Parlays, Odds & TV, Learn (every guide), Resources, Run To Your Bets; only
+pages built on disk and never a forward.
 
 ## Design tokens
 
@@ -976,6 +980,13 @@ a soft purple band (`--title-bg`) across the top with the title in label style
 - Off-season (Chris, Dec 18): an off-season sport's Parlays, Picks and Best Bets pages show no pills, just one larger line
   (.off-msg): "The MLB season has ended. Parlays will be available when the 2027 season begins." (sports.offseason_line /
   next_season: '2027', or '2027-28' for a season across New Year).
+- Parlay Story (Chris, Dec 18; canvas ParlayEditorial option A): admin's Parlay Story tab picks 2-5 legs from today's
+  picks (premium/parlays/legs.json, every leg still to start with the pick's own reasons `says`; private: Worker
+  /parlaystory/legs reads it), each leg gets Chris's take; headline, summary, intro, by CD / Donovan James / Staff, the
+  type (auto: 2 Anchor, 3 Trifecta, 4 10xer, one game Game Script) and the ticket price. Saved as
+  content/parlay-stories/{day}.json (Worker /parlaystory/get, /save; live or down starts a refresh). On /parlays/ (above
+  the sports) and /parlays/multi-sport/: the story, then each leg with The numbers and Our take (parlay_hub.story); the
+  build drops it and the page's script hides it once the first leg starts. No archive page, open to everyone.
 - A parlay whose first leg started keeps its legs (premium/parlays/{sport|multi}/{day}.json, private; graded later, no
   record on the site).
 
