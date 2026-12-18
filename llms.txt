@@ -85,6 +85,10 @@ Key facts:
 - [Games on TV tonight](https://runtoyourbets.com/tv/): what channel every game is on tonight, every sport, with the start time
 - [Games on TV tomorrow](https://runtoyourbets.com/tv/tomorrow/): tomorrow's games and channels
 
+## Parlays
+
+- [Parlay picks, parlay calculator and payout tables](https://runtoyourbets.com/parlays/): the best multi-sport parlays and the top parlay in each sport from our picks, a parlay and round robin calculator with true odds, payouts at apps vs a Vegas parlay card
+
 ## Best Bets
 
 - [Best Bets](https://runtoyourbets.com/best-bets/): one article per game: our bets, the story and the numbers behind them, graded at the posted price

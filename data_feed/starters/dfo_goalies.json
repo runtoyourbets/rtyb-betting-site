@@ -1,24 +1,7 @@
 {
- "fetched": "2026-12-18T02:33Z",
+ "fetched": "2026-12-18T02:54Z",
  "days": {
   "2026-12-17": [
-   {
-    "away": "STL",
-    "home": "BOS",
-    "start": "2026-12-18T00:00:00.000Z",
-    "ag": {
-     "name": "Joel Hofer",
-     "status": "confirmed",
-     "news": "Hofer will start in Boston on Thursday.",
-     "src": "Jeremy Rutherford"
-    },
-    "hg": {
-     "name": "Jeremy Swayman",
-     "status": "confirmed",
-     "news": "Swayman will start vs. St. Louis on Thursday.",
-     "src": "Scott McLaughlin"
-    }
-   },
    {
     "away": "CGY",
     "home": "TB",
@@ -54,6 +37,23 @@
     }
    },
    {
+    "away": "SEA",
+    "home": "CBJ",
+    "start": "2026-12-18T00:00:00.000Z",
+    "ag": {
+     "name": "Philipp Grubauer",
+     "status": "confirmed",
+     "news": "Grubauer led the Kraken onto the ice for warmups.",
+     "src": "Mark Scheig"
+    },
+    "hg": {
+     "name": "Cam Talbot",
+     "status": "confirmed",
+     "news": "Talbot will start on Thursday vs. Seattle.",
+     "src": "Dave Maetzold"
+    }
+   },
+   {
     "away": "DET",
     "home": "WSH",
     "start": "2026-12-18T00:00:00.000Z",
@@ -71,20 +71,20 @@
     }
    },
    {
-    "away": "SEA",
-    "home": "CBJ",
+    "away": "STL",
+    "home": "BOS",
     "start": "2026-12-18T00:00:00.000Z",
     "ag": {
-     "name": "Philipp Grubauer",
+     "name": "Joel Hofer",
      "status": "confirmed",
-     "news": "Grubauer led the Kraken onto the ice for warmups.",
-     "src": "Mark Scheig"
+     "news": "Hofer will start in Boston on Thursday.",
+     "src": "Jeremy Rutherford"
     },
     "hg": {
-     "name": "Cam Talbot",
+     "name": "Jeremy Swayman",
      "status": "confirmed",
-     "news": "Talbot will start on Thursday vs. Seattle.",
-     "src": "Dave Maetzold"
+     "news": "Swayman will start vs. St. Louis on Thursday.",
+     "src": "Scott McLaughlin"
     }
    },
    {
