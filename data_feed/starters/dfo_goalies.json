@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-18T21:57Z",
+ "fetched": "2026-12-18T22:23Z",
  "days": {
   "2026-12-18": [
    {
@@ -31,9 +31,9 @@
     },
     "hg": {
      "name": "Arturs Silovs",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Silovs will start vs. Seattle on Friday.",
+     "src": "Seth Rorabaugh"
     }
    },
    {

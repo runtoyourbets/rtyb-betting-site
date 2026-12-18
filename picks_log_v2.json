@@ -12874,6 +12874,57 @@
    "tier": "A",
    "units": -1.0
   },
+  "ncaab|401916294|game|ats|home": {
+   "against": 0,
+   "agree": 3,
+   "align": "Aligned",
+   "away": "missouri-tigers",
+   "close": {
+    "line": -8.5,
+    "price": -104
+   },
+   "clv": -0.014,
+   "clv_line": 0.0,
+   "date": "2026-12-18",
+   "evidence": [
+    "E4",
+    "E1",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401916294",
+   "home": "indiana-hoosiers",
+   "id": "ncaab|401916294|game|ats|home",
+   "line": -8.5,
+   "lines": [
+    "MIZ GAME ats, 6 straight L",
+    "MIZ GAME ats, leans L 7 of 11",
+    "MIZ GAME ats, Last 10 30% (3-7) +3.50u"
+   ],
+   "mkt": "ats",
+   "net": 4,
+   "other": null,
+   "pick": "IU Game Spread -8.5",
+   "posted": "2026-12-18T20:21Z",
+   "price": -110,
+   "says": [
+    "MIZ has failed to cover 6 straight.",
+    "MIZ has failed to cover in 7 of 11 this season.",
+    "MIZ has covered in just 3 of its last 10 (30%)."
+   ],
+   "seg": "game",
+   "sel": "home",
+   "sport": "ncaab",
+   "start": "2026-12-18T22:30Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "B"
+  },
   "ncaab|401916300|1h|ats|away": {
    "against": 0,
    "agree": 3,
