@@ -20633,6 +20633,117 @@
    "tier": "A",
    "units": 0.9524
   },
+  "ncaab|401924957|1h|ats|home": {
+   "against": 0,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "nicholls-colonels",
+   "close": {
+    "line": -5.5,
+    "price": 100
+   },
+   "clv": -0.0455,
+   "clv_line": 1.0,
+   "date": "2026-12-17",
+   "evidence": [
+    "E1",
+    "E3",
+    "E1",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401924957",
+   "home": "houston-christian-huskies",
+   "id": "ncaab|401924957|1h|ats|home",
+   "line": -4.5,
+   "lines": [
+    "NICH 1H ats, season badge 30% (3-7) +3.52u",
+    "NICH 1H ats, Last 10 30% (3-7) +3.52u",
+    "HCU 1H ats, leans W 5 of 7"
+   ],
+   "mkt": "ats",
+   "net": 5,
+   "other": null,
+   "pick": "HCU 1H Spread -4.5",
+   "posted": "2026-12-17T05:23Z",
+   "price": -120,
+   "says": [
+    "NICH has covered the 1st-half spread in just 3 of 10 this season (30%).",
+    "HCU has covered the 1st-half spread in 5 of 7 this season.",
+    "Matchup: HCU usually covers the 1st half and NICH usually doesn't (Mismatch).",
+    "NICH has covered the 1st-half spread in just 3 of its last 10 (30%)."
+   ],
+   "seg": "1h",
+   "sel": "home",
+   "sport": "ncaab",
+   "start": "2026-12-18T01:30Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "ncaab|401924957|game|total|hi": {
+   "against": 0,
+   "agree": 7,
+   "align": "Aligned",
+   "away": "nicholls-colonels",
+   "close": {
+    "line": 143.5,
+    "price": -109
+   },
+   "clv": -0.0023,
+   "clv_line": 0.0,
+   "date": "2026-12-17",
+   "evidence": [
+    "E1",
+    "E4",
+    "E1",
+    "E5",
+    "E3",
+    "E2",
+    "E8"
+   ],
+   "evidence_against": [],
+   "for": 11,
+   "game": "401924957",
+   "home": "houston-christian-huskies",
+   "id": "ncaab|401924957|game|total|hi",
+   "line": 143.5,
+   "lines": [
+    "NICH GAME total, season badge 70% (7-3) +3.50u",
+    "NICH GAME total, 6 straight O",
+    "HCU GAME total, season badge 88% (7-1) +5.55u"
+   ],
+   "mkt": "total",
+   "net": 11,
+   "other": null,
+   "pick": "Game Over 143.5",
+   "posted": "2026-12-17T05:23Z",
+   "price": -110,
+   "says": [
+    "NICH has gone Over in 7 of 10 this season (70%).",
+    "HCU has gone Over in 7 of 8 this season (88%).",
+    "NICH has gone Over in 6 straight games.",
+    "League trend: conference games have gone Over, 74-48 (61%) this season.",
+    "Matchup: both teams lean Over (Fireworks).",
+    "NICH has gone Over in 7 of its last 10 (70%).",
+    "Season scoring averages project 149.6, against a total of 143.5."
+   ],
+   "seg": "game",
+   "sel": "hi",
+   "sport": "ncaab",
+   "start": "2026-12-18T01:30Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "A"
+  },
   "ncaab|401925016|1h|total|hi": {
    "against": 0,
    "agree": 3,

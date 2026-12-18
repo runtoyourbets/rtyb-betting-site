@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-18T01:14Z",
+ "fetched": "2026-12-18T01:37Z",
  "days": {
   "2026-12-17": [
    {
@@ -133,9 +133,9 @@
     },
     "hg": {
      "name": "Karel Vejmelka",
-     "status": "likely",
-     "news": "Vejmelka was the first goalie off the ice at Utah's morning skate on Thursday.",
-     "src": "Cole Bagley"
+     "status": "confirmed",
+     "news": "Vejmelka led the Mammoth onto the ice for warmups.",
+     "src": "Catherine Bogart"
     }
    }
   ],

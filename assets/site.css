@@ -1452,7 +1452,8 @@
   .pl-locked .pl-go { align-self: flex-start; }
   .pl-about { margin-top: 28px; }
   /* Live scores on Odds and Matchups (Chris, Dec 17, option A): no LIVE word; period + clock where the start time was */
-  .lv { display: inline-flex; align-items: center; gap: 6px; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-team); color: var(--text); text-transform: none; letter-spacing: 0; white-space: nowrap; }
+  .lv { display: inline-flex; align-items: center; gap: 6px; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-team); color: var(--premium-on); background: var(--gold); padding: 2px 8px; border-radius: 999px; text-transform: none; letter-spacing: 0; white-space: nowrap; }  /* live status: a gold pill (Chris, Dec 17) */
+  .lv.lv-fin { color: var(--text-muted); background: transparent; padding: 0; }
   .lv-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--bad); flex: none; }
   .lv-m { display: none; }
   @media (max-width: 640px) { .lv-d { display: none; } .lv-m { display: inline; } }
