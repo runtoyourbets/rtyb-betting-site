@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-18T14:54Z",
+ "fetched": "2026-12-18T15:23Z",
  "days": {
   "2026-12-18": [
    {
@@ -14,9 +14,9 @@
     },
     "hg": {
      "name": "Linus Ullmark",
-     "status": "likely",
-     "news": "Ullmark is expected to start Friday vs. the Blackhawks.",
-     "src": "Graeme Nichols"
+     "status": "confirmed",
+     "news": "Ullmark will start vs. Chicago on Friday.",
+     "src": "TSN 1200"
     }
    },
    {
