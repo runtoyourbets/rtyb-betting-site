@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-18T16:04Z",
+ "fetched": "2026-12-18T16:28Z",
  "days": {
   "2026-12-18": [
    {
@@ -58,10 +58,10 @@
     "home": "NYR",
     "start": "2026-12-19T00:00:00.000Z",
     "ag": {
-     "name": "Justus Annunen",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "name": "Juuse Saros",
+     "status": "confirmed",
+     "news": "Saros will start in New York on Friday.",
+     "src": "Brooks Bratten"
     },
     "hg": {
      "name": "Joonas Korpisalo",
