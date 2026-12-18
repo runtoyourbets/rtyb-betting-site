@@ -6995,13 +6995,14 @@
    "sel": "lo",
    "sport": "nba",
    "start": "2026-12-18T00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Rider",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.8
   },
   "nba|401910130|game|ats|home": {
    "against": 0,
@@ -7046,13 +7047,14 @@
    "sel": "home",
    "sport": "nba",
    "start": "2026-12-18T00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Plus",
     "Rider",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nba|401910131|game|ats|away": {
    "against": 0,
@@ -7101,13 +7103,14 @@
    "sel": "away",
    "sport": "nba",
    "start": "2026-12-18T00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Plus",
     "Rider",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.9524
   },
   "nba|401937079|1h|ats|away": {
    "against": 0,
@@ -18018,6 +18021,60 @@
    ],
    "tier": "A"
   },
+  "ncaab|401921172|game|total|hi": {
+   "against": 0,
+   "agree": 4,
+   "align": "Aligned",
+   "away": "cleveland-state-vikings",
+   "close": {
+    "line": 154.5,
+    "price": -110
+   },
+   "clv": 0.0023,
+   "clv_line": -2.0,
+   "date": "2026-12-17",
+   "evidence": [
+    "E1",
+    "E4",
+    "E3",
+    "E6"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "401921172",
+   "home": "oregon-state-beavers",
+   "id": "ncaab|401921172|game|total|hi",
+   "line": 156.5,
+   "lines": [
+    "ORST GAME total, season badge 75% (9-3) +5.40u",
+    "ORST GAME total, 5 straight O",
+    "ORST GAME total, Last 10 70% (7-3) +3.45u"
+   ],
+   "mkt": "total",
+   "net": 6,
+   "other": null,
+   "pick": "Game Over 156.5",
+   "posted": "2026-12-17T05:23Z",
+   "price": -109,
+   "says": [
+    "ORST has gone Over in 9 of 12 this season (75%).",
+    "ORST has gone Over in 5 straight games.",
+    "ORST has gone Over in 7 of its last 10 (70%).",
+    "ORST has gone Over in 8 of 9 at home."
+   ],
+   "seg": "game",
+   "sel": "hi",
+   "sport": "ncaab",
+   "start": "2026-12-18T02:30Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Rider",
+    "Hot",
+    "Home Cooking"
+   ],
+   "tier": "A"
+  },
   "ncaab|401921246|1h|ats|home": {
    "against": 0,
    "agree": 3,
@@ -20040,12 +20097,13 @@
    "sel": "lo",
    "sport": "ncaab",
    "start": "2026-12-18T00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Under",
     "Rider"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "ncaab|401924812|1h|total|hi": {
    "against": 0,
@@ -38011,14 +38069,15 @@
    "sel": "hi",
    "sport": "nhl",
    "start": "2026-12-18T00:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Rider",
     "Hot",
     "Home Cooking"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.7407
   },
   "nhl|2026020552|1p|btts|lo": {
    "against": 0,
