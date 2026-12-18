@@ -1480,6 +1480,9 @@
   .pl-th { display: flex; align-items: center; gap: 8px; margin: 4px 0 4px; text-transform: uppercase; }
   .pl-th .pl-kind { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); text-transform: none; color: var(--text-muted); }
   .pl-thead[hidden] { display: none; }
+  .pl-card[hidden] { display: none !important; }   /* the type filter hides cards (.pl-card's flex was beating [hidden]) */
+  .pl-multi .pl-card .pl-h .pl-ic, .pl-multi .pl-card .pl-h .pl-n, .pl-multi .pl-card .acc-plh .pl-ic, .pl-multi .pl-card .acc-plh .pl-n { display: none; }   /* the row's header says it (Chris, Dec 18) */
+  .pl-mrow .pl-setd { margin: -4px 0 10px; }
   #pl[data-pltype] .pl-card .pl-h .pl-ic, #pl[data-pltype] .pl-card .pl-h .pl-n, #pl[data-pltype] .pl-card .acc-plh .pl-ic, #pl[data-pltype] .pl-card .acc-plh .pl-n { display: none; }
   .pl-mrow { margin: 0 0 18px; }
   .pl-mh { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-family: var(--ff-display); font-size: var(--fs-section); font-weight: var(--fw-section); text-transform: uppercase; color: var(--text); }

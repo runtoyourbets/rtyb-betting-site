@@ -146,15 +146,23 @@ MULTI_DESC = ('Today\'s best multi-sport parlays from Run To Your Bets: NBA, NHL
 STORIES = os.path.join(parlays.ROOT, 'content', 'parlay-stories')   # Today's Parlay Story (Chris, Dec 18): {day}.json, shown only when live
 
 
+HUB_KINDS = ('anchor', 'trifecta', 'script')   # the hub's three a sport (Chris, Dec 18: one row, never the Wheel)
+
+
 def few(cards):
-    """The hub's pick from a set: the first card of each kind, in the page's order, and the counts left out."""
+    """The hub's pick from a set: Anchor, Trifecta and Game Script (a 10xer fills a missing one, never the Wheel), one
+    of each, and the counts left out (for the panel)."""
+    kinds = [t for t in HUB_KINDS if cards.get(t)]
+    if len(kinds) < 3 and cards.get('10xer'):
+        kinds.append('10xer')
     out, extra = {}, {}
     for t, *_ in parlays.TYPES:
         cs = cards.get(t) or []
-        if cs:
+        take = 1 if t in kinds else 0
+        if take:
             out[t] = cs[:1]
-        if len(cs) > 1:
-            extra[t] = len(cs) - 1
+        if len(cs) > take:
+            extra[t] = len(cs) - take
     return out, extra
 
 
@@ -253,11 +261,13 @@ def multi_body(depth, multi_sets, now_utc):
             out.append(parlays.stub(c).replace('class="pl-card st-card pl-locked"', f'class="pl-card st-card pl-locked" data-pv="{pv}"', 1))
         if out:
             rows += (f'<div class="pl-mrow" data-plrow-kind="{t}"><h3 class="pl-mh">{parlays.icon(t)}{esc(name)} <span class="pl-kind">| {esc(n)}</span></h3>'
+                     f'<p class="pl-setd">{esc(line)} {esc(parlays.TYPE[t][5])}</p>'
                      f'<div class="pl-grid" data-acc-sport="multi-sport">{"".join(out)}</div></div>')
     multi = (f'<section class="ix-group pl-sec">{rows}</section>' if rows else
              '<section class="ix-group pl-sec"><p class="fr-empty">Today&rsquo;s multi-sport parlays post once the lines are up.</p></section>')
     import best_bets
-    sub = ('The best legs from every sport we cover, on one ticket: three of each kind. ' + parlays.SOURCE)
+    sub = ('Our multi-sport parlays are for bettors who want to mix and match sports: the best legs on the whole card, NBA, '
+           'NHL, college and football on one ticket. Our three best of each parlay, every day. Every leg is one of our picks.')
     html_ = (best_bets.picks_tabs('__ROOT__/', None, on='parlays')
              + f'<div class="ix pl-page pl-index pl-multi" id="pl">{head("Multi-Sport Parlay Picks Today", sub, front.day_label(day))}'
              f'{story(day, "__ROOT__/")}{multi}<section class="ix-group pl-tools"><h2 class="ix-sport">Parlay tools</h2>{tool_pills("__ROOT__/")}</section>'

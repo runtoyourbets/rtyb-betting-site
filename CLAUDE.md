@@ -948,6 +948,10 @@ a soft purple band (`--title-bg`) across the top with the title in label style
   Parlay tools are pills to /parlays/parlay-calculator/, /parlays/round-robin-calculator/ and /parlays/payouts/ (the
   morning's /parlay-calculator/ and /round-robin-calculator/ forward there). A locked parlay's face: its icon and name and
   the number of legs.
+- Dec 18, later (Chris): the hub shows Anchor, Trifecta and Game Script a sport (parlay_hub.HUB_KINDS; a 10xer fills a
+  missing one, never the Wheel), one row. /parlays/multi-sport/: an intro for mix-and-match bettors, each row's header with
+  a line under it, no icon or name in the cards; guests 1 open, free 2 (OPEN 'multi'). The type filter hides cards
+  (.pl-card[hidden]).
 - A parlay whose first leg started keeps its legs (premium/parlays/{sport|multi}/{day}.json, private; graded later, no
   record on the site).
 

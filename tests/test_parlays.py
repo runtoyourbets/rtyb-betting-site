@@ -114,7 +114,7 @@ class ParlaysTest(unittest.TestCase):
         cards = parlays.build([leg(i, i) for i in range(30)], parlays.MULTI_PER)
         a = parlays.open_slots(cards, 'multi', '2026-12-18', 'multi')
         self.assertEqual(a, parlays.open_slots(cards, 'multi', '2026-12-18', 'multi'))
-        self.assertEqual(sorted(a.values()), ['free', 'free', 'free', 'guest', 'guest'])
+        self.assertEqual(sorted(a.values()), ['free', 'guest'])   # Chris, Dec 18 pm: guests 1, free 2
 
     def test_no_tie_and_no_best_bet_other_side(self):
         """Chris, Dec 18: no 3-way tie legs; a live Best Bet's other side stays out."""
@@ -159,6 +159,13 @@ class ParlaysTest(unittest.TestCase):
         self.assertEqual(html.count('data-pv='), len(items))
         self.assertNotIn('__ROOT__', html)
 
+    def test_hub_three_kinds(self):
+        cards = parlays.build([leg(i, i) for i in range(30)], parlays.MULTI_PER)
+        show, extra = parlay_hub.few(cards)
+        self.assertNotIn('wheel', show)
+        self.assertLessEqual(len(show), 3)
+        self.assertEqual(sum(len(v) for v in show.values()) + sum(extra.values()), sum(len(v) for v in cards.values()))
+
     def test_multi_page(self):
         import re
         multi_legs = [dict(l, sport_obj=Sp(), sp_label='NBA', game='nba:' + l['game']) for l in [leg(i, i) for i in range(30)]]
@@ -166,8 +173,8 @@ class ParlaysTest(unittest.TestCase):
         html, items = parlay_hub.multi_body('../../', multi, NOW)
         self.assertIn('pl-multi', html)
         self.assertIn('data-plrow-kind="anchor"', html)
-        self.assertEqual(len(re.findall(r'data-acc-tier="guest"', html)), 2)
-        self.assertEqual(len(re.findall(r'data-acc-tier="(guest|free)"', html)), 5)
+        self.assertEqual(len(re.findall(r'data-acc-tier="guest"', html)), 1)
+        self.assertEqual(len(re.findall(r'data-acc-tier="(guest|free)"', html)), 2)
         self.assertNotIn('pl-story', html)                     # no story live: nothing, no "check back"
         self.assertEqual(html.count('data-pv='), len(items))
 

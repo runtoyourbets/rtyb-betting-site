@@ -297,7 +297,7 @@ def build(legs, per=None):
 
 
 MULTI_PER = {t: 3 for t in ('anchor', 'trifecta', '10xer', 'wheel', 'script')}   # 3 of each, side by side (Chris, Dec 18)
-OPEN = {'sport': (1, 2), 'multi': (2, 5), 'hub': (1, 2)}   # hub: each sport's few on /parlays/ (Chris, Dec 18)   # (guest, free) cards open (Chris, Dec 18: guests 1, free 2; the hub 2 and 5)
+OPEN = {'sport': (1, 2), 'multi': (1, 2), 'hub': (1, 2)}   # multi: guests 1, free 2 (Chris, Dec 18 pm)   # hub: each sport's few on /parlays/ (Chris, Dec 18)   # (guest, free) cards open (Chris, Dec 18: guests 1, free 2; the hub 2 and 5)
 
 
 def open_slots(cards, key, day, kind='sport'):

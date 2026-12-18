@@ -178,10 +178,10 @@
     },
     "multi.parlays": {
       "guest": {
-        "page": 2
+        "page": 1
       },
       "free": {
-        "page": 5
+        "page": 2
       }
     }
   },
@@ -803,7 +803,7 @@
     "_about": "Chris, Dec 18 ('too many Join RTYB cards'): on these lists a guest or free account sees the open cards, this many locked Premium teasers, then one panel counting the rest ('14 more NBA parlays today' with counts by kind or persona). The rest leave the page. The hub's sport rows: 0 teasers (the open card, the Join Free card, the panel: one row).",
     "sport.parlays": 1,
     "hub.parlays": 0,
-    "multi.parlays": 2,
+    "multi.parlays": 1,
     "sport.picks": 1,
     "index.picks": 1
   }
