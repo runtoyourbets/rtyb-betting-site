@@ -55,8 +55,8 @@ class Stories(unittest.TestCase):
         self.assertEqual(r.framed('Favorites (ATS)', '18-26-0'), 'Underdogs 26-18 ATS (59%)')
         self.assertEqual(r.framed('Over/Under', '25-18-0'), 'Over 25-18 (58%)')
         self.assertEqual(r.framed('Over/Under', '18-25-0'), 'Under 25-18 (58%)')
-        self.assertEqual(r.framed('Favorites (ML)', '10-3-0'), 'Favorites 10-3 straight up (77%)')
-        self.assertEqual(r.framed('Home (ML)', '4-8-1'), 'Road teams 8-4 straight up (67%)')
+        self.assertEqual(r.framed('Favorites (ML)', '10-3-0'), 'Favorites (ML) 10-3 (77%)')
+        self.assertEqual(r.framed('Home (ML)', '4-8-1'), 'Road teams (ML) 8-4 (67%)')
         self.assertEqual(r.framed('O/U 1.5', '4-0'), 'Over 1.5 4-0 (100%)')
 
     def test_late_flip_from_play_by_play(self):

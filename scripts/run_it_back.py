@@ -115,7 +115,9 @@ def framed(label, rec):
             return None
         w, l = l, w
     who = 'Home teams' if who == 'Home' else who
-    word = {'ATS': 'ATS', 'ML': 'straight up', 'Puck Line': 'on the puck line', 'Run Line': 'on the run line'}.get(mk, mk)
+    if mk == 'ML':   # Chris, Dec 19: "Favorites (ML) 26-6 (81%)", not "straight up"
+        who, mk = f'{who} (ML)', ''
+    word = {'ATS': 'ATS', 'ML': '(ML)', 'Puck Line': 'on the puck line', 'Run Line': 'on the run line'}.get(mk, mk)
     return f"{who}{' ' + line if line else ''} {w}-{l}{' ' + word if word else ''} ({round(100 * w / (w + l))}%)"
 
 
@@ -577,7 +579,7 @@ class Night:
                     after2 = sum(1 for gl in goals if gl['per'] <= 2)
                     third = x['as'] + x['hs'] - after2
                     if tot['diff'] > 0 and after2 + 2 <= tot['line']:
-                        out.append(self.row(x, f"{after2} goal{'s' if after2 != 1 else ''} through two periods, {third} after: the Under {fmt(tot['line'])} died late",
+                        out.append(self.row(x, f"The Under {fmt(tot['line'])} was cashing with {after2} goal{'s' if after2 != 1 else ''} through two periods, then {third} in the 3rd sent it Over",
                                             ('over', 'Under busted'), None))
                 for gl in goals:   # a goal in the final 2:00 that flipped the puck line or the total
                     if gl['per'] == 3 and gl['left'] <= 120:
@@ -603,7 +605,7 @@ class Night:
             if tot and tot['diff'] and hv:
                 t1 = sum(hv[0])
                 if tot['diff'] > 0 and t1 <= 0.42 * tot['line']:
-                    out.append(self.row(x, f"{t1} {word} at the half, {tot['pts']} at the end: the Under {fmt(tot['line'])} died in the 2nd half",
+                    out.append(self.row(x, f"The Under {fmt(tot['line'])} looked safe at the half ({t1} {word}), then {tot['pts'] - t1} in the 2nd half sent it Over",
                                         ('over', 'Under busted'), None))
                 elif tot['diff'] < 0 and t1 >= 0.58 * tot['line']:
                     out.append(self.row(x, f"{t1} {word} at the half, {tot['pts']} at the end: the Over {fmt(tot['line'])} stalled",
@@ -950,7 +952,7 @@ def quick_hits(f, S, sp, root):
     if pairs and n and lead_ok:   # a clear most common pairing only (no tie, 2+ games)
         k, names = ranked[0]
         tone = 'over' if k.endswith('Over') else 'under'
-        txt = (f"<b>{esc(k)}</b> was the night's combo: {len(names)} of {n} games" if n >= 3
+        txt = (f"<b>{esc(k)}</b> was the night's combo: {len(names)} of {n} games ({round(100 * len(names) / n)}%)" if n >= 3
                else f"<b>{esc(k)}</b>: {esc(', '.join(names))}")
         link = (f'{root}{sp["slug"]}/stats/combos/', 'Combos') if sp['key'] != 'mlb' else None
         hits.append((f'<span class="rb-dot rb-{tone}" aria-hidden="true"></span>', txt, link))
@@ -958,15 +960,23 @@ def quick_hits(f, S, sp, root):
     bb = seg.get('best_boat')
     if bb:
         more = len(seg.get('boat_races') or []) - 1
-        line = f" at {signed(bb['line'])}" if bb.get('line') not in (None, 0) else ''
+        # Chris, Dec 19: name the segments, not a margin ("by 27" read like a mystery)
+        tags = [x['tag'] if x['key'] != 'game' else 'Game' for x in (S.segments or sp['segments']) if x['key'] != '2h']
+        if 'Game' not in tags:
+            tags.append('Game')
         hits.append((S.badge(bb['slug'], 22, root),
-                     f"<b>{esc(bb['team'])}</b> won every segment, by {bb['by']} vs {esc(bb['opponent'])}{esc(line)}",
+                     f"<b>{esc(bb['team'])}</b> won every segment ({esc(', '.join(tags))}) vs {esc(bb['opponent'])}",
                      (f'{root}{sp["slug"]}/stats/combos/', f'+{more} more') if more > 0 else None))
-    dow = next((r for r in (f.get('day_of_week') or []) if r.get('next_same_day')), None)
+    # Day of Week (Chris, Dec 19): the best team that won last night, "Raptors improved to 5-1 on Fridays"
+    def dow_rate(r):
+        w, l = (int(v) for v in r['record_on'].split()[0].split('-'))
+        return (w / (w + l), w + l)
+    wins = [r for r in (f.get('day_of_week') or []) if r.get('won_last_night') and dow_rate(r)[0] >= 0.5]
+    dow = max(wins, key=dow_rate) if wins else None
     if dow:
-        nxt = re.sub(r' next \w+ \((\w+ \d+)\)', r' \1', dow['next_same_day'])
+        nxt = re.sub(r'^(at|vs) (.+) next (\w+) \((\w+ \d+)\)$', r'next \3: \1 \2 (\4)', dow['next_same_day']) if dow.get('next_same_day') else ''
         hits.append((S.badge(dow['slug'], 22, root) if dow.get('slug') else '',
-                     f"<b>{esc(dow['team'])}</b> {esc(dow['record_on'])}, {esc(nxt)}",
+                     f"<b>{esc(dow['team'])}</b> improved to {esc(dow['record_on'])}" + (f", {esc(nxt)}" if nxt else ''),
                      (f'{root}{sp["slug"]}/stats/day-of-week/', 'Day of Week')))
     if not hits:
         return ''
@@ -1136,6 +1146,41 @@ def home_pill(night, root):
     return cta(night, root)
 
 
+def fill_results(now_utc=None, tries=8):
+    """The Results box is frozen with the draft, but a segment's lines (the 2nd Half most of all) can be saved after it:
+    for the last two nights, add any segment front.result_segments has that the facts don't yet (Chris, Dec 19: "the
+    2nd Half pill in each section when we have it"). A few tries per night, then it stops looking."""
+    import front
+    now = et_now(now_utc)
+    for back in (1, 2):
+        night = (now.date() - timedelta(days=back)).isoformat()
+        doc = read(night)
+        if not doc or not doc.get('facts'):
+            continue
+        changed = False
+        for key, f in doc['facts'].items():
+            have = [r['k'] for r in f.get('results') or []]
+            if f.get('results_tries', 0) >= tries:
+                continue
+            try:
+                n = Night(key, night)
+                want = front.result_segments(n.S)
+                if all(k in have for k in want):
+                    continue
+                fresh = {r['k']: r for r in n.results()}
+            except Exception as e:   # noqa: BLE001  never stops the refresh
+                print(f'Run It Back results ({key} {night}): {e!r}')
+                continue
+            add = [k for k in want if k in fresh and k not in have]
+            f['results_tries'] = f.get('results_tries', 0) + 1
+            changed = True
+            if add:
+                f['results'] = [r for k in want for r in ([fresh[k]] if k in add else [x for x in f.get('results') or [] if x['k'] == k])]
+                print(f'Run It Back {night} {key}: added {", ".join(add)} to the Results box')
+        if changed:
+            save(doc)
+
+
 if __name__ == '__main__':
     import argparse
     ap = argparse.ArgumentParser()
@@ -1143,4 +1188,8 @@ if __name__ == '__main__':
     ap.add_argument('--force', action='store_true')
     a = ap.parse_args()
     d = draft(a.night, force=a.force)
+    try:
+        fill_results()
+    except Exception as e:   # noqa: BLE001
+        print('Run It Back results fill failed:', e)
     print('Run It Back:', ('drafted ' + d['night']) if d else 'nothing to do')

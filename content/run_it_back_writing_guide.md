@@ -17,10 +17,12 @@ the angle someone may have missed. Every number comes from the facts.
 
 ## How every record is told
 
-- From the winning side, with its % in parentheses: "underdogs went 26-18 ATS (59%)", "favorites went 10-3 straight
-  up (77%)", "the Over went 8-5 (62%)". The facts' `say_it`, `board` and conference `line` fields are already
+- From the winning side, with its % in parentheses: "underdogs went 26-18 ATS (59%)", "favorites (ML) went
+  10-3 (77%)", "the Over went 8-5 (62%)". The facts' `say_it`, `board` and conference `line` fields are already
   written this way: use them.
-- Stay consistent inside a paragraph: if favorites won straight up, say "favorites went 10-3 straight up (77%)", not
+- Moneyline records read "favorites (ML) went 10-3 (77%)", never "straight up" (Chris, Dec 19: the site shows it as ML).
+- Never say a total "died": say the Under looked safe at the half before the 2nd half sent it Over (Chris, Dec 19).
+- Stay consistent inside a paragraph: if favorites won on the moneyline, say "favorites (ML) went 10-3 (77%)", not
   "dogs won only 3".
 - Name the other team every time a game is the story: "the Rockets led the Bucks by 26 at the half". Use the final
   when it helps (122-111).
