@@ -1075,9 +1075,10 @@ def row_html(S, now_utc, root, hub=False):
         return ''
     arts = front_order(arts)
     key = keys[0] if hub and keys else None
-    more = f'<a class="bb-more" href="{root}{hub_dir(key)}">All {len(arts)} Best Bets &rarr;</a>' if len(arts) > ROW else f'<a class="bb-more" href="{root}{hub_dir(key)}">All Best Bets &rarr;</a>'
-    return (f'<section class="fr-sec bb-row" id="best-bets"><div class="fr-head bb-h-row"><h2>Today&rsquo;s Best Bets</h2>{more}</div>'
-            f'<div class="bb-grid bb-grid-3">{"".join(card_html(a, root, now_utc) for a in arts[:ROW])}</div></section>')
+    # the link under the cards, like every other block's (Chris, Dec 19)
+    more = f'<a class="fr-more" href="{root}{hub_dir(key)}">All {len(arts)} Best Bets &rarr;</a>' if len(arts) > ROW else f'<a class="fr-more" href="{root}{hub_dir(key)}">All Best Bets &rarr;</a>'
+    return (f'<section class="fr-sec bb-row" id="best-bets"><div class="fr-head bb-h-row"><h2>Today&rsquo;s Best Bets</h2></div>'
+            f'<div class="bb-grid bb-grid-3">{"".join(card_html(a, root, now_utc) for a in arts[:ROW])}</div><div class="fr-links">{more}</div></section>')
 
 
 # ------------------------------------------------------------------ pages

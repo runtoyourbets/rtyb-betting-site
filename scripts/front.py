@@ -38,6 +38,7 @@ import sports
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ET = ZoneInfo('America/New_York')
+SLATE_HOME = 2         # Home's Slate: the first 2 games of each sport's pill (Chris, Dec 19)
 SLATE_SHOWN = 3        # games per Slate tab (phones: 2, the script's SLATE_PHONE; Chris, Dec 15)
 SLATE_BUFFER = 12      # per sport, so games can drop off between builds
 TRENDS_SHOWN = 3       # trend cards before "Show more"
@@ -1031,7 +1032,7 @@ def slate(S, now_utc, root='', hub=False):
     live = more_link(f'{root}{sport.matchups}' if hub and S else f'{root}matchups/', 'Matchups')
     over = (f'<p class="sl-over" data-over hidden><span data-over-text>Tonight&rsquo;s games are underway.</span> Follow them live on {live}</p>')
     tab = next(iter(S)) if hub and S else 'all'
-    return (f'<section class="fr-sec sl" id="slate" data-slate data-tab="{tab}" data-today="{today}" data-shown="{SLATE_SHOWN}"'
+    return (f'<section class="fr-sec sl" id="slate" data-slate data-tab="{tab}" data-today="{today}" data-shown="{SLATE_SHOWN if hub else SLATE_HOME}"'
             f" data-ends='{esc(json.dumps(ends))}'" + (f" data-counts='{esc(json.dumps(day_n))}'" if day_n else '') + f">{head}{over}"
             f'<div class="sl-cards">{body}</div>{empty}<div class="fr-links">{links}</div></section>')
 
@@ -1384,7 +1385,7 @@ def hot_matchup_card(sport, p, g, root, now, show_sport):
                     for l in p['lines'])
     name = (p.get('icon') + ' ' if p.get('icon') else '') + p['label']
     right = esc(name) + info_tip(p['label'], tip_body(p['label'], p.get('def') or ''))
-    return (f'<div class="st-card tr-card ht-card ht3" data-kind="matchup">{hot_kind_head(sport, "Matchup", show_sport, right)}'
+    return (f'<div class="st-card tr-card ht-card ht3" data-kind="matchup" data-seg="{esc(p["k"])}">{hot_kind_head(sport, "Matchup", show_sport, right)}'
             f'<div class="ht-body">{lines}</div>'
             f'<div class="tr-rows">{trend_row(sport, c, x, g, root, now)}</div></div>')
 
@@ -1397,7 +1398,7 @@ def hot_team_card(sport, p, g, root, now, show_sport):
         x['bet'] = p['word'].lower()   # Line Check: the team total's side
     pr = f'{round(p["rate"] * 100)}% ({p["w"]}-{p["l"]})'
     tip = info_tip(name, tip_body(f'{name} · {p["split"]}', p.get('tip') or ''))
-    return (f'<div class="st-card tr-card ht-card ht3" data-kind="team">{hot_kind_head(sport, "Team", show_sport, esc(icon + " " + name) + tip)}'
+    return (f'<div class="st-card tr-card ht-card ht3" data-kind="team" data-seg="{esc(p["k"])}">{hot_kind_head(sport, "Team", show_sport, esc(icon + " " + name) + tip)}'
             f'<div class="ht-body"><p class="ht-line">{sport.link(p["slug"], sport.badge(p["slug"], 18, root) + " " + esc(sport.code(p["slug"])), root)}<span class="ht-lw ht-split">{esc(p["split"])}</span></p>'
             f'<p class="ht-rec">{esc(p["mkt"])} &middot; {pr} &middot; <span class="{unit_tone(p["units"])}">{fmt_units(p["units"])}</span></p></div>'
             f'<div class="tr-rows">{trend_row(sport, c, x, g, root, now)}</div></div>')
@@ -1427,7 +1428,7 @@ def hot3_pane(S, picks, now_utc, root, show_sport, league=None, n=3):
     # by %, then units, as the Trends page opens (Chris, Dec 1)
     league = sorted(league, key=lambda f: (-(f[1].get('rate') or 0), -(f[1].get('units') or 0)))
     for sp, c, b, xs in league[:HOT_BUFFER]:
-        h = hot_card(sp, c, b, xs, root, now_utc, show_sport, n_rows=TREND_ROWS * 2, attrs=' data-kind="league"', kind_head=True)
+        h = hot_card(sp, c, b, xs, root, now_utc, show_sport, n_rows=TREND_ROWS * 2, attrs=f' data-kind="league" data-seg="{esc(c.get("seg") or "")}"', kind_head=True)
         if h:
             cards.append(h.replace('class="st-card tr-card ht-card"', 'class="st-card tr-card ht-card ht3"', 1))
     if not cards:
@@ -2104,7 +2105,7 @@ def streak_ix_card(x, now_utc, root, tag=False):
     # the run's length in a heat chip, not "· 10 straight" (Chris, Nov 29)
     what = streak_line(sport, x['m'], x['st'], x['k']).split(' · ')[0]
     sp_tag = f'<span class="sl-sport ixs-sport">{icons.sport_icon(sport.sp)}{esc(sport.label)}</span>' if tag else ''
-    return (f'<div class="st-card tw-card ixs-card">{sp_tag}<div class="tw-main">{sport.link(slug, sport.badge(slug, 56, root), root, "tw-logo")}<div class="tw-copy">'
+    return (f'<div class="st-card tw-card ixs-card" data-seg="{esc(x.get("k") or "")}">{sp_tag}<div class="tw-main">{sport.link(slug, sport.badge(slug, 56, root), root, "tw-logo")}<div class="tw-copy">'
             f'{sport.link(slug, esc(sport.full_name(slug)), root, "tw-name")}<p class="tw-line"{lc_streak(x)}><span class="sk-len {heat_cls(x["st"]["n"])}">{x["st"]["n"]}</span>{sports.line_abbr(esc(what))}</p></div></div>'
             f'<div class="tw-next"><p class="tw-next-l">Next matchup</p><p class="tw-next-g">{sport.link(opp, sport.badge(opp, 24, root), root, "tw-opp")}'
             f'<span>{vs} {esc(sport.full_name(opp))} &middot; {ix_when(g, now_utc)}</span></p></div></div>')
@@ -2473,7 +2474,9 @@ FRONT_JS = '''
   function hot3(p) {
     var r = +p.getAttribute('data-rows') || 3, n = +p.getAttribute('data-n') || 3;
     var all = [].slice.call(p.querySelectorAll('.ht3')), alive = [], shown = [];
+    var only = p.getAttribute('data-seg-only');
     all.forEach(function(c) {
+      if (only && c.getAttribute('data-seg') !== only) return;
       var rows = [].slice.call(c.querySelectorAll('.fr-trow')), left = rows.filter(function(x) { return !isOn(x); }).slice(0, r);
       rows.forEach(function(x) { x.hidden = left.indexOf(x) === -1; });
       if (left.length) alive.push(c);
@@ -2492,6 +2495,7 @@ FRONT_JS = '''
     document.querySelectorAll('[data-hot3]').forEach(hot3);
   }
   live();
+  window.rtybHotLive = live;   // the arena's switch redraws Hottest Trends for its segment (LEAN_JS)
   setInterval(live, 60000);
   // Hottest Trends in a sport's first 21 days: This season / Last season
   document.querySelectorAll('[data-season-pills]').forEach(function(g) {
@@ -2583,6 +2587,34 @@ LEAN_JS = '''<script>
     var h = sec.querySelector('.fr-head, .sl-headline');
     if (h) h.setAttribute('data-hsw-msg', 'No ' + nm.trim() + ' here right now.');
   }
+  // An arena's switch also filters the blocks with no pills of their own (Chris, Dec 19: "the toggle buttons aren't
+  // working"): The Slate shows that segment's odds row (a card without one keeps its rows), Picks and Streaks keep that
+  // segment's cards, Hottest Trends redraws from that segment's cards; nothing left: the one-line message.
+  var LBL = { '1q': '1Q', '1h': '1H', '2h': '2H', '1p': '1P', 'f5': 'F5', 'game': 'GAME' };
+  function segCards(v) {
+    fv.querySelectorAll('.fv-slate .sl-mk').forEach(function(m) {
+      var rows = [], cur = null;
+      Array.prototype.forEach.call(m.children, function(k) {
+        if (k.classList.contains('sl-rh')) { cur = { l: k.textContent.trim().toUpperCase(), els: [k] }; rows.push(cur); }
+        else if (cur) cur.els.push(k);
+      });
+      var has = rows.some(function(r) { return r.l === LBL[v]; });
+      rows.forEach(function(r) { r.els.forEach(function(e) { e.classList.toggle('hsw-x', has && r.l !== LBL[v]); }); });
+    });
+    ['.fv-picks', '.fv-st'].forEach(function(sel) {
+      var box = fv.querySelector(sel); if (!box) return;
+      box.querySelectorAll('.pk-card[data-seg], .tw-card[data-seg]').forEach(function(c) { c.classList.toggle('hsw-x', c.getAttribute('data-seg') !== v); });
+      box.querySelectorAll('[data-hot3]').forEach(function(p) { p.setAttribute('data-seg-only', v); });
+    });
+    if (window.rtybHotLive) window.rtybHotLive();
+    var pk = fv.querySelector('.fv-picks');
+    if (pk && pk.querySelector('.pk-card[data-seg]')) none(pk, !pk.querySelector('.pk-card[data-seg]:not(.hsw-x)'), v);
+    var st = fv.querySelector('.fv-st');
+    if (st) {
+      var sk = st.querySelector('.tw-card[data-seg]:not(.hsw-x)'), tr = st.querySelector('[data-hot3] .ht3:not([hidden])');
+      none(st, !sk && !tr, v);
+    }
+  }
   function apply(v) {
     if (!bar) return;
     bar.querySelectorAll('[data-hsw]').forEach(function(b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-hsw') === v)); });
@@ -2594,6 +2626,7 @@ LEAN_JS = '''<script>
       if (b && b.getAttribute('aria-pressed') !== 'true') b.click();
       else if (!b && v === 'all') { var f = g.querySelector('[data-pick]'); if (f && f.getAttribute('aria-pressed') !== 'true') f.click(); }
     });
+    if (kind === 'seg') segCards(v);
     var tm = fv.querySelector(kind === 'sport' ? '[data-tm-sport="' + slug + '"]' : '[data-tm-seg="' + v + '"]');
     if (tm && tm.getAttribute('aria-pressed') !== 'true') tm.click();
     if (kind === 'sport') {   // Best Bets: that sport's cards only; none, no section
@@ -2770,7 +2803,8 @@ def switch_bar(S, hub, rib_top, root=''):
         btns = ''.join(f'<a class="seg-btn" href="{root}{esc(S[k].sp["slug"])}/" data-pick="{esc(k)}">'
                        f'{icons.sport_icon(S[k].sp)}{esc(S[k].label)}</a>' for k in keys)
         kind = 'link'
-    return (f'<div class="hsw" data-hsw-kind="{kind}"><div class="hsw-row" role="group" aria-label="Show">{btns}</div>{rib_top}</div>')
+    # Run It Back sits apart from the pills, at the right end of the row, over The Slate's Next up (Chris, Dec 19)
+    return (f'<div class="hsw" data-hsw-kind="{kind}"><div class="hsw-row" role="group" aria-label="Show">{btns}</div></div>{rib_top}')
 
 
 def st_block(pair, trends):
@@ -2882,6 +2916,11 @@ def sections(S, now_utc, root='', hub=False, learn=''):
     # every block, the people-first blocks lead, Run It Back by the switch until 10:00 AM ET, then at the bottom
     rib_top, rib_bottom = rib_slots(now_utc, root)
     sw = switch_bar(S, hub, rib_top, root)
+    if hub and rib_top and hero:   # one Run It Back at a time (Chris, Dec 19): not in Yesterday's Best too while it's by the switch
+        bd_h = best_day(S, now_utc)
+        rp = rib_pill(bd_h, root) if bd_h else ''
+        if rp:
+            hero = hero.replace(rp, '', 1)
     st_html = st_block(pair, hottest_trends(S, now_utc, root, hub, early=bool(st) and st['key'] == 'early'))
     if not hub:
         return (f'<div class="fv fv-v2 fv-home fv-lean">' + box('fv-slogan', slogan(S)) + box('fv-sw', sw)
@@ -2889,8 +2928,8 @@ def sections(S, now_utc, root='', hub=False, learn=''):
                 + box('fv-picks', picks_row(S, now_utc, root, hub))
                 + box('fv-st', st_html)   # The Big Numbers and Top Moves stay on the arenas and Odds pages (Chris, Dec 18)
                 + box('fv-bb', best_bets_row(S, now_utc, root, hub))   # under the selling blocks (Chris, Dec 18: Best Bets are for search)
-                # Yesterday's Best from midnight to noon, then Yesterday's Results (Chris, Dec 18)
-                + box('fv-results', (yesterdays_best(S, bd, root=root) if bd else '') or yesterdays_results(S, yday, root, hub))
+                # Yesterday's Results all day, with its sport and segment pills (Chris, Dec 19; was Yesterday's Best until noon)
+                + box('fv-results', yesterdays_results(S, yday, root, hub))
                 + box('fv-xp', explore(root))
                 + box('fv-rib', rib_bottom)
                 + box('fv-learn', learn) + (f'<div class="fv-ad">{ad}</div>' if ad else '')

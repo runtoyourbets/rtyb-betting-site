@@ -3484,6 +3484,9 @@ __THEME_HEAD__
   .hsw-row .seg-btn svg, .hsw-row .seg-btn img { width: 16px; height: 16px; }
   .hsw-row a.seg-btn, .hsw-row a.seg-btn:hover { text-decoration: none; }
   .hsw-rib { flex: none; }
+  /* Run It Back apart from the pills, pushed right over The Slate's Next up (Chris, Dec 19) */
+  .fv-sw:has(> .hsw-rib) { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .fv-sw > .hsw-rib { margin-left: auto; }
   .hsw-rib .rb-cta, .rib-strip .rb-cta { margin: 0; }
   .hsw-rib .rb-cta { padding: 4px 12px 4px 4px; }
   /* Explore Run To Your Bets (Home, Chris Dec 18) */
@@ -3511,6 +3514,7 @@ __THEME_HEAD__
     .xp-hook { padding: 0; background: none; color: var(--text-muted); }
   }
   .fv-lean .hsw-off { display: none !important; }
+  .fv-lean .hsw-x { display: none !important; }   /* filtered out by an arena's switch (Chris, Dec 19) */
   .fv-lean .hsw-none > * > *:not(.fr-head):not(.sl-headline) { display: none !important; }
   .fv-lean .hsw-none > * > :is(.fr-head, .sl-headline) { flex-wrap: wrap; }
   .fv-lean .hsw-none > * > :is(.fr-head, .sl-headline)::after { content: attr(data-hsw-msg); flex-basis: 100%; display: block; margin-top: 6px; font-family: var(--ff-body);
@@ -3524,6 +3528,8 @@ __THEME_HEAD__
     .fv.fv-lean { display: flex; flex-direction: column; align-items: stretch; gap: var(--section-gap, 32px); }
     .fv.fv-lean > * { width: 100%; min-width: 0; }
     .fv.fv-lean > .fv-sw { width: auto; max-width: 100%; align-self: flex-start; }
+    .fv.fv-lean > .fv-sw:has(> .hsw-rib) { width: 100%; align-self: stretch; }
+    .fv-home.fv-lean .fv-slate .sl-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }   /* 2 games a pill (Chris, Dec 19) */
     .fv.fv-lean > div { grid-area: auto; }
     .fv-home.fv-lean .fr-top { display: flex; align-items: flex-end; gap: 32px; }
     .fv-home.fv-lean .fr-big { flex: none; }
@@ -3537,8 +3543,11 @@ __THEME_HEAD__
     .fv-home.fv-lean .fr-m { display: block; font-size: var(--fs-hero-pair); line-height: 1.08; white-space: nowrap; }
     .fv-home.fv-lean .fr-lede { display: none; }
     /* phones: 2 cards a block, then See all */
-    .fv-lean .sl-cards > :nth-child(n+3), .fv-lean .bn-dcards > :nth-child(n+3), .fv-lean .tr-cards > :nth-child(n+3),
+    .fv-lean .sl-cards > :nth-child(n+3 of :not(.hsw-x)), .fv-lean .bn-dcards > :nth-child(n+3), .fv-lean .tr-cards > :nth-child(n+3 of :not(.hsw-x)),
     .fv-lean .tm-cards > :nth-child(n+3), .fv-lean .bb-grid > :nth-child(n+3), .fv-lean .pl-grid > :nth-child(n+3) { display: none !important; }
+    /* Home's sport pills: no icons on phones, so five fit on one row (Chris, Dec 19: NCAAF was cut off) */
+    .fv-home .hsw-row .seg-btn { flex: 1 1 0; min-width: 0; justify-content: center; padding-left: 4px; padding-right: 4px; }
+    .fv-home .hsw-row .seg-btn :is(svg, img) { display: none; }
   }
   .fr-b1 { color: var(--accent); }
   .fr-b2 { color: var(--gold); }   /* light mode too: gold text, no underline (Chris, Nov 29) */
