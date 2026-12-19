@@ -183,6 +183,15 @@
       "free": {
         "page": 2
       }
+    },
+    "front.parlays": {
+      "guest": {
+        "page": 1
+      },
+      "free": {
+        "page": 2
+      },
+      "premium": null
     }
   },
   "phone_cards": 2,
@@ -459,6 +468,10 @@
       [
         "front.picks",
         "#picks .pk-cards"
+      ],
+      [
+        "front.parlays",
+        "#fv-parlays .pl-grid"
       ]
     ],
     "hub": [
@@ -473,6 +486,10 @@
       [
         "front.picks",
         "#picks .pk-cards"
+      ],
+      [
+        "front.parlays",
+        "#fv-parlays .pl-grid"
       ]
     ],
     "_index": "index:{page} (from the address) picks the rules for one index page; index is the fallback.",

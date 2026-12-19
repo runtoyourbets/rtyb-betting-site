@@ -12,6 +12,7 @@
     --fs-price: 13px;   --fw-price: 400;
     --fs-label: 11px;   --fw-label: 600;  --ls-label: 0.6px;
     --fs-hero: 40px;    /* the home page's brand H1 (Barlow Condensed, --fw-title) */
+    --fs-hero-pair: 26px;   /* phones: the H1 two phrases a line, "The 1st Period. The 1st Quarter." (Chris, Dec 18) */
     /* Preview's article text (scripts/preview.py): a serif reading stack, the dek and the callout */
     --ff-read: var(--ff-body);   /* Preview's article text: the site font */
     --fs-read: 18px;    --lh-read: 1.65;
@@ -1551,7 +1552,11 @@
   .pcx-leg { display: flex; align-items: flex-end; gap: 8px; flex-wrap: wrap; }
   .pcx-n { width: 22px; padding-bottom: 8px; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); color: var(--text-muted); }
   .pcx-f { display: flex; flex-direction: column; gap: 4px; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--text-muted); }
-  .pcx-f input { width: 84px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--cell); color: var(--text); font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-num); }
+  .pcx-f input { width: 84px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--cell); color: var(--accent-purple-text); font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-num); }
+  .pcx-sg { color: var(--accent-purple-text); }   /* the prices stand out (Chris, Dec 18) */
+  .pcx-go { min-height: 40px; padding: 0 22px; }
+  .pcx-flash { animation: pcx-flash 0.9s ease-out; }
+  @keyframes pcx-flash { from { background: var(--title-bg); } to { background: transparent; } }
   .pcx-x { margin-bottom: 4px; width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--card-border); background: none; color: var(--text-muted); font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); cursor: pointer; }
   .pcx-big { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
   .pcx-big b { font-family: var(--ff-display); font-size: var(--fs-big); font-weight: var(--fw-title); color: var(--good); }
@@ -3458,6 +3463,43 @@
     .fv.fv-v2.fv-home.fv-ybtop { grid-template-areas: "slogan hero" "slate slate" "bn bn" "bb bb" "tm tm" "pair pair" "trends trends" "picks picks" "leaders leaders" "conf conf" "results ad" "learn ad"; }
     .fv-conf { grid-area: conf; }
     .fv-ybtop .fv-hero { align-self: end; }
+  }
+  /* The leaner Home and arenas (Chris, Dec 18): one switch bar on top (sticky), the blocks in a single column */
+  .hsw { position: sticky; top: var(--hsw-top, 64px); z-index: 20; display: flex; align-items: center; gap: 12px; padding: 8px 10px;
+    background: var(--panel); border: 1px solid var(--card-border); border-radius: var(--card-radius); }
+  .hsw-row { display: flex; gap: 8px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; min-width: 0; flex: 1; }
+  .hsw-row::-webkit-scrollbar { display: none; }
+  .hsw-row .seg-btn { flex: none; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .hsw-row .seg-btn svg, .hsw-row .seg-btn img { width: 16px; height: 16px; }
+  .hsw-rib { flex: none; }
+  .hsw-rib .rb-cta, .rib-strip .rb-cta { margin: 0; }
+  .hsw-rib .rb-cta { padding: 4px 12px 4px 4px; }
+  .fv-lean .hsw-off { display: none !important; }
+  .fv-lean .hsw-none > * > *:not(.fr-head) { display: none !important; }
+  .fv-lean .hsw-none > * > .fr-head::after { content: 'Nothing here for that pick yet.'; display: block; margin-top: 6px; font-family: var(--ff-body);
+    font-size: var(--fs-body); font-weight: var(--fw-body); color: var(--text-muted); }
+  .st-tabs { margin: 0 0 10px; }
+  .st-block [data-st-pane] > .fr-sec { padding-top: 0; }
+  .st-block [data-st-pane] .fr-head { display: none; }
+  .fr-top { display: block; }
+  .fr-m { display: none; }
+  @media (min-width: 900px) {
+    .fv.fv-lean { display: flex; flex-direction: column; gap: var(--section-gap, 32px); }
+    .fv.fv-lean > div { grid-area: auto; }
+    .fv-home.fv-lean .fr-top { display: flex; align-items: flex-end; gap: 32px; }
+    .fv-home.fv-lean .fr-big { flex: none; }
+    .fv-home.fv-lean .fr-lede { margin: 0 0 6px; max-width: 460px; }
+    .fv-hubl .fv-leaders, .fv-hubl .fv-results { min-width: 0; }
+  }
+  @media (max-width: 899px) {
+    .hsw { padding: 6px; flex-wrap: wrap; }
+    .hsw-rib { width: 100%; }
+    .fv-home.fv-lean .fr-d { display: none; }
+    .fv-home.fv-lean .fr-m { display: block; font-size: var(--fs-hero-pair); line-height: 1.08; white-space: nowrap; }
+    .fv-home.fv-lean .fr-lede { display: none; }
+    /* phones: 2 cards a block, then See all */
+    .fv-lean .sl-cards > :nth-child(n+3), .fv-lean .bn-dcards > :nth-child(n+3), .fv-lean .tr-cards > :nth-child(n+3),
+    .fv-lean .tm-cards > :nth-child(n+3), .fv-lean .bb-grid > :nth-child(n+3), .fv-lean .pl-grid > :nth-child(n+3) { display: none !important; }
   }
   .fr-b1 { color: var(--accent); }
   .fr-b2 { color: var(--gold); }   /* light mode too: gold text, no underline (Chris, Nov 29) */

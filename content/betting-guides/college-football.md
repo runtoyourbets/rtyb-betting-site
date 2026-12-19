@@ -95,3 +95,4 @@ No. First half bets settle at halftime.
 - [College Football Teams](/college-football/teams/): every FBS team's record
 - [Spread explained](/betting-guides/spread/) · [Totals explained](/betting-guides/totals/) · [Moneyline explained](/betting-guides/moneyline/)
 - [Bet by persona](/betting-guides/bet-by-persona/): what kind of bettor are you?
+- [How to bet parlays](/betting-guides/parlays/): how they pay and how we build ours

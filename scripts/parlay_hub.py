@@ -48,17 +48,18 @@ def table_html():
 
 
 PC_HTML = """<section class="pcx st-card" id="parlay-calculator" data-pc>
-<p class="pcx-lead">Put in each leg's price. Add the other side's price too and you get the true odds: what the ticket should pay with the book's margin taken out. Tap the sign to switch between - and +.</p>
+<p class="pcx-lead">Enter each leg's price, then tap <b>Calculate</b>. Add the other side's price too and you get the true odds: what the ticket should pay with the book's margin taken out. Tap the sign to switch between - and +.</p>
 <div class="pcx-row"><label class="pcx-f">Bet amount ($)<input type="text" inputmode="decimal" value="100" data-pc-stake></label></div>
 <div class="pcx-legs" data-pc-legs></div>
-<div class="pcx-btns"><button type="button" class="seg-btn" data-pc-add>Add a leg</button><button type="button" class="seg-btn" data-pc-clear>Start over</button></div>
+<div class="pcx-btns"><button type="button" class="seg-btn" data-pc-add>Add a leg</button><button type="button" class="seg-btn" data-pc-clear>Start over</button><button type="button" class="btn-primary pcx-go" data-pc-go>Calculate</button></div>
 <div class="pcx-out" data-pc-out></div></section>"""
 RR_HTML = """<section class="pcx st-card" id="round-robin-calculator" data-rr>
-<p class="pcx-lead">Three to eight legs, the parlay sizes you want, and the bet on each ticket. Tap the sign to switch between - and +.</p>
+<p class="pcx-lead">Enter three to eight legs, pick the parlay sizes and the bet on each ticket, then tap <b>Calculate</b>. Tap the sign to switch between - and +.</p>
 <div class="pcx-row"><label class="pcx-f">Bet per ticket ($)<input type="text" inputmode="decimal" value="10" data-rr-stake></label></div>
 <div class="pcx-legs" data-rr-legs></div>
 <div class="pcx-btns"><button type="button" class="seg-btn" data-rr-add>Add a leg</button></div>
 <p class="pcx-lab">Parlay sizes</p><div class="pcx-sizes" data-rr-sizes></div>
+<div class="pcx-btns"><button type="button" class="btn-primary pcx-go" data-rr-go>Calculate</button></div>
 <div class="pcx-out" data-rr-out></div></section>"""
 # Phones (Chris, Dec 18: "broken"): the number pad has no minus key, so every price field has a -/+ button and takes digits;
 # a typed sign still works. Both calculators run wherever their section is (the hub's tabs, their own pages).
@@ -79,11 +80,11 @@ box.addEventListener('input',function(e){var r=e.target.closest('.pcx-leg');if(!
 box.addEventListener('click',function(e){var s=e.target.closest('[data-sg]');if(s){s.textContent=s.textContent==='-'?'+':'-';var r=s.closest('.pcx-leg'),i=[].indexOf.call(box.children,r);var v=[read(r,'a'),two?read(r,'b'):''];list()[i]=two?v:v[0];calc();return;}
 if(!e.target.closest('[data-x]'))return;if(list().length<=min)return;list().splice([].indexOf.call(box.children,e.target.closest('.pcx-leg')),1);draw();});}
 var P=document.querySelector('[data-pc-legs]');
-if(P){var legs=[['-110','-110'],['-110','-110']],stP=document.querySelector('[data-pc-stake]');
+if(P){var goP=false,legs=[['-110','-110'],['-110','-110']],stP=document.querySelector('[data-pc-stake]');
 function drawP(){P.innerHTML=legs.map(function(l,i){return row(i,l[0],l[1],true);}).join('');calcP();}
 function calcP(){var st=num(stP),d=1,ch=1,fair=1,ok=true,n=0;
 legs.forEach(function(l){var x=dec(l[0]);if(!x)return;n++;d*=x;ch*=imp(l[0]);var y=dec(l[1]);if(y){var a=imp(l[0]),b=imp(l[1]);fair*=a/(a+b);}else ok=false;});
-var o=document.querySelector('[data-pc-out]');if(n<2){o.innerHTML='<p class="pcx-note">Put in two legs or more.</p>';return;}
+var o=document.querySelector('[data-pc-out]');if(!goP){o.innerHTML='<p class="pcx-note">Enter your prices, then tap Calculate.</p>';return;}if(n<2){o.innerHTML='<p class="pcx-note">Put in two legs or more.</p>';return;}
 var h='<div class="pcx-big"><b>'+am(d)+'</b><span>Pays '+money(st*d)+' ('+money(st*(d-1))+' profit)</span></div><dl class="pcx-dl"><dt>Win chance at these prices</dt><dd>'+pct(ch)+'</dd>';
 if(ok){h+='<dt>True win chance (no vig)</dt><dd>'+pct(fair)+'</dd><dt>True odds</dt><dd>'+am(1/fair)+' (pays '+money(st/fair)+')</dd><dt>Book edge on this ticket</dt><dd>'+pct(1-d*fair)+'</dd>';}
 else h+='<dt>True odds</dt><dd>Add the other side of every leg</dd>';
@@ -91,12 +92,14 @@ o.innerHTML=h+'</dl>';}
 wire(P,function(){return legs;},true,drawP,calcP,2);
 document.querySelector('[data-pc-add]').addEventListener('click',function(){if(legs.length<12){legs.push(['-','-']);drawP();}});
 document.querySelector('[data-pc-clear]').addEventListener('click',function(){legs=[['-','-'],['-','-']];drawP();});
-stP.addEventListener('input',calcP);drawP();}
+stP.addEventListener('input',calcP);
+document.querySelector('[data-pc-go]').addEventListener('click',function(){goP=true;calcP();var o=document.querySelector('[data-pc-out]');o.classList.remove('pcx-flash');void o.offsetWidth;o.classList.add('pcx-flash');o.scrollIntoView({block:'nearest',behavior:'smooth'});});
+drawP();}
 var R=document.querySelector('[data-rr-legs]');
-if(R){var rl=['-110','-110','-110','-110','-110'],sz={2:1,3:1,4:1,5:1},stR=document.querySelector('[data-rr-stake]');
+if(R){var goR=false,rl=['-110','-110','-110','-110','-110'],sz={2:1,3:1,4:1,5:1},stR=document.querySelector('[data-rr-stake]');
 function combos(a,k){var out=[];(function go(s,c){if(c.length===k){out.push(c.slice());return;}for(var i=s;i<a.length;i++){c.push(a[i]);go(i+1,c);c.pop();}})(0,[]);return out;}
 function drawR(){R.innerHTML=rl.map(function(p,i){return row(i,p,'',false);}).join('');var s='';for(var k=2;k<=rl.length;k++)s+='<button type="button" class="seg-btn" data-k="'+k+'" aria-pressed="'+(sz[k]?'true':'false')+'">'+(k===rl.length?'All '+k:'By '+k+'s')+'</button>';document.querySelector('[data-rr-sizes]').innerHTML=s;calcR();}
-function calcR(){var st=num(stR),ds=rl.map(dec),idx=[],o=document.querySelector('[data-rr-out]');
+function calcR(){var st=num(stR),ds=rl.map(dec),idx=[],o=document.querySelector('[data-rr-out]');if(!goR){o.innerHTML='<p class="pcx-note">Enter your prices, then tap Calculate.</p>';return;}
 ds.forEach(function(d,i){if(d)idx.push(i);});if(idx.length<3){o.innerHTML='<p class="pcx-note">Put in three legs or more.</p>';return;}
 var ks=[];for(var k=2;k<=idx.length;k++)if(sz[k])ks.push(k);var tix=[];ks.forEach(function(k){tix=tix.concat(combos(idx,k));});
 if(!tix.length){o.innerHTML='<p class="pcx-note">Pick at least one parlay size.</p>';return;}
@@ -107,7 +110,9 @@ o.innerHTML=h+'</dl><p class="pcx-note">The average return when that many legs w
 wire(R,function(){return rl;},false,drawR,calcR,3);
 document.querySelector('[data-rr-add]').addEventListener('click',function(){if(rl.length<8){rl.push('-');sz[rl.length]=1;drawR();}});
 document.querySelector('[data-rr-sizes]').addEventListener('click',function(e){var b=e.target.closest('[data-k]');if(!b)return;var k=+b.getAttribute('data-k');sz[k]=sz[k]?0:1;b.setAttribute('aria-pressed',sz[k]?'true':'false');calcR();});
-stR.addEventListener('input',calcR);drawR();}
+stR.addEventListener('input',calcR);
+document.querySelector('[data-rr-go]').addEventListener('click',function(){goR=true;calcR();var o=document.querySelector('[data-rr-out]');o.classList.remove('pcx-flash');void o.offsetWidth;o.classList.add('pcx-flash');o.scrollIntoView({block:'nearest',behavior:'smooth'});});
+drawR();}
 var T=document.querySelector('[data-pc-tabs]');
 if(T)T.addEventListener('click',function(e){var b=e.target.closest('[data-pct]');if(!b)return;var v=b.getAttribute('data-pct');
 T.querySelectorAll('[data-pct]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});

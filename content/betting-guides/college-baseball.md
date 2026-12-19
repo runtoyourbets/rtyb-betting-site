@@ -81,3 +81,4 @@ Once it's an official game, bets stand on the score when it ended. Before that, 
 - [College Baseball Teams](/college-baseball/teams/): every team's moneyline, run line and Over record
 - [Run line explained](/betting-guides/spread/) · [Moneyline explained](/betting-guides/moneyline/) · [Totals explained](/betting-guides/totals/)
 - [Bet by persona](/betting-guides/bet-by-persona/): what kind of bettor are you?
+- [How to bet parlays](/betting-guides/parlays/): how they pay and how we build ours

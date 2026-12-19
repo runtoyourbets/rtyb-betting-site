@@ -94,5 +94,6 @@ No. Most bettors switch depending on the night. Whatever works for you, works fo
 ## Where to go next
 
 - [Today's Picks](/picks/)
+- [How to Bet Parlays](/betting-guides/parlays/)
 - [Trends](/trends/) · [Streaks](/streaks/)
 - [Line Check](/betting-guides/glossary/#line-check) · [Units](/betting-guides/units/)

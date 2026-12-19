@@ -241,6 +241,25 @@
    "edited": "2026-11-19",
    "where": "Preview › League Trend box"
   },
+  "feature:line-check": {
+   "name": "Line Check",
+   "category": "features",
+   "sports": [
+    "nhl",
+    "nba",
+    "wnba",
+    "mlb",
+    "ncaab",
+    "nfl",
+    "ncaaf",
+    "ncaabase"
+   ],
+   "short": "Did tonight's line move with this bet (Agree) or against it (Disagree)? Tap the badge for the open, the line now and how moves like it have done. No real move, no badge.",
+   "long": "",
+   "status": "live",
+   "edited": "2026-12-09",
+   "where": "Trends, Streaks and Picks cards"
+  },
   "feature:stat-of-the-night": {
    "name": "Stat of the Night",
    "category": "features",
@@ -294,6 +313,23 @@
    "status": "needs",
    "edited": "2026-11-19",
    "where": "Home › Yesterday’s Best"
+  },
+  "label:dumpster_fire": {
+   "name": "🗑️ Dumpster Fire",
+   "category": "labels",
+   "sports": [
+    "nhl",
+    "nba",
+    "wnba",
+    "mlb",
+    "ncaab",
+    "nfl",
+    "ncaaf"
+   ],
+   "short": "Both teams have won (moneyline) or covered (spread) the {segment} in 40% or fewer of their games.",
+   "long": "",
+   "status": "live",
+   "edited": "2026-11-27"
   },
   "label:fireworks": {
    "name": "🎆 Fireworks",
@@ -385,6 +421,17 @@
    "status": "live",
    "edited": "2026-11-27"
   },
+  "label:stalemate": {
+   "name": "🤝 Stalemate",
+   "category": "labels",
+   "sports": [
+    "nhl"
+   ],
+   "short": "Both teams’ {segment}s have ended tied in 40%+ of their games.",
+   "long": "",
+   "status": "live",
+   "edited": "2026-11-28"
+  },
   "label:tug_of_war": {
    "name": "🪢 Tug of War",
    "category": "labels",
@@ -412,17 +459,6 @@
    "long": "",
    "status": "live",
    "edited": "2026-11-26"
-  },
-  "label:stalemate": {
-   "name": "🤝 Stalemate",
-   "category": "labels",
-   "sports": [
-    "nhl"
-   ],
-   "short": "Both teams’ {segment}s have ended tied in 40%+ of their games.",
-   "long": "",
-   "status": "live",
-   "edited": "2026-11-28"
   },
   "split:adog": {
    "name": "Away underdog",
@@ -2202,6 +2238,57 @@
    "status": "live",
    "edited": "2026-11-19"
   },
+  "term:1st-half": {
+   "name": "1st Half (1H)",
+   "category": "terms",
+   "sports": [
+    "nba",
+    "wnba",
+    "ncaab",
+    "nfl",
+    "ncaaf"
+   ],
+   "short": "Everything up to halftime. Overtime never counts. College basketball first halves are priced a few points under half the game total.",
+   "long": "",
+   "status": "live",
+   "edited": "2026-11-19"
+  },
+  "term:1st-inning": {
+   "name": "1st Inning",
+   "category": "terms",
+   "sports": [
+    "mlb"
+   ],
+   "short": "The top and bottom of the 1st. That's where NRFI and YRFI live.",
+   "long": "",
+   "status": "live",
+   "edited": "2026-11-19"
+  },
+  "term:1st-period": {
+   "name": "1st Period (1P)",
+   "category": "terms",
+   "sports": [
+    "nhl"
+   ],
+   "short": "The first 20 minutes of an NHL game. It settles in about 35-40 minutes. The most common 1st period score this season: 1-0.",
+   "long": "",
+   "status": "live",
+   "edited": "2026-11-19"
+  },
+  "term:1st-quarter": {
+   "name": "1st Quarter (1Q)",
+   "category": "terms",
+   "sports": [
+    "nba",
+    "wnba",
+    "nfl",
+    "ncaaf"
+   ],
+   "short": "The first 12 minutes (NBA), 10 (WNBA) or 15 (NFL, college football). Books price an NBA first quarter a point or two above a straight quarter of the total.",
+   "long": "",
+   "status": "live",
+   "edited": "2026-11-19"
+  },
   "term:3-way-moneyline": {
    "name": "3-Way Moneyline",
    "category": "terms",
@@ -2209,6 +2296,58 @@
     "nhl"
    ],
    "short": "Common in soccer betting, except here the draw is called a tie: Team A, Team B or Tie. If it ends level, Team A and Team B both lose. That's why the prices are better.",
+   "long": "",
+   "status": "live",
+   "edited": "2026-11-19"
+  },
+  "term:american-odds": {
+   "name": "American odds",
+   "category": "terms",
+   "sports": [
+    "nhl",
+    "nba",
+    "wnba",
+    "mlb",
+    "ncaab",
+    "nfl",
+    "ncaaf"
+   ],
+   "short": "Minus is the favorite: -150 means bet $150 to win $100. Plus is the underdog: +150 means bet $100 to win $150.",
+   "long": "",
+   "status": "live",
+   "edited": "2026-11-19"
+  },
+  "term:analytical-bettor": {
+   "name": "Analytical Bettor",
+   "category": "terms",
+   "sports": [
+    "nhl",
+    "nba",
+    "wnba",
+    "mlb",
+    "ncaab",
+    "nfl",
+    "ncaaf",
+    "ncaabase"
+   ],
+   "short": "Numbers first, feelings later. Relies on scoring projections, efficiency, and pitching or goalie splits. Includes Projection and Starter picks.",
+   "long": "The Analytical Bettor trusts the math. What do these teams actually score, and how does that stack up against tonight's total? Who's in goal, who's on the mound, and how has his team done in his starts? Numbers first, feelings later. Projection and Starter picks land here.",
+   "status": "live",
+   "edited": "2026-12-15"
+  },
+  "term:best-price": {
+   "name": "Best price",
+   "category": "terms",
+   "sports": [
+    "nhl",
+    "nba",
+    "wnba",
+    "mlb",
+    "ncaab",
+    "nfl",
+    "ncaaf"
+   ],
+   "short": "The best odds on a side across the books we track, outlined in green. Same bet, more money back.",
    "long": "",
    "status": "live",
    "edited": "2026-11-19"
@@ -2224,6 +2363,75 @@
    "status": "live",
    "edited": "2026-11-19"
   },
+  "term:closing-line": {
+   "name": "Closing line",
+   "category": "terms",
+   "sports": [
+    "nhl",
+    "nba",
+    "wnba",
+    "mlb",
+    "ncaab",
+    "nfl",
+    "ncaaf"
+   ],
+   "short": "The last price before the game starts. Every Run To Your Bets record and unit is graded at the closing line.",
+   "long": "",
+   "status": "live",
+   "edited": "2026-11-19"
+  },
+  "term:contrarian-bettor": {
+   "name": "Contrarian Bettor",
+   "category": "terms",
+   "sports": [
+    "nhl",
+    "nba",
+    "wnba",
+    "mlb",
+    "ncaab",
+    "nfl",
+    "ncaaf",
+    "ncaabase"
+   ],
+   "short": "Fade the crowd and buy low. Target cold markets due to snap back to their season averages. Includes Due picks.",
+   "long": "The Contrarian Bettor goes the other way. When a market runs cold against its season rate, you figure it's due to snap back. Overs dead all week? Favorites can't cover? That's your window. You'd rather buy low than chase what everyone already sees. Picks with the Due badge land here.",
+   "status": "live",
+   "edited": "2026-12-15"
+  },
+  "term:edge": {
+   "name": "Edge",
+   "category": "terms",
+   "sports": [
+    "nhl",
+    "nba",
+    "wnba",
+    "mlb",
+    "ncaab",
+    "nfl",
+    "ncaaf"
+   ],
+   "short": "When our numbers say a side wins more often than its price says it should. That gap is the edge.",
+   "long": "",
+   "status": "live",
+   "edited": "2026-11-19"
+  },
+  "term:favorite": {
+   "name": "Favorite",
+   "category": "terms",
+   "sports": [
+    "nhl",
+    "nba",
+    "wnba",
+    "mlb",
+    "ncaab",
+    "nfl",
+    "ncaaf"
+   ],
+   "short": "The team the book expects to win. You pay more to back it (a minus price).",
+   "long": "",
+   "status": "live",
+   "edited": "2026-11-19"
+  },
   "term:first-five": {
    "name": "First Five (F5)",
    "category": "terms",
@@ -2231,6 +2439,74 @@
     "mlb"
    ],
    "short": "Baseball bets that settle after five innings: moneyline, run line and total. You're betting the starting pitchers, not the bullpens.",
+   "long": "",
+   "status": "live",
+   "edited": "2026-11-19"
+  },
+  "term:first-segment-bet": {
+   "name": "First-segment bet",
+   "category": "terms",
+   "sports": [
+    "nhl",
+    "nba",
+    "wnba",
+    "mlb",
+    "ncaab",
+    "nfl",
+    "ncaaf"
+   ],
+   "short": "A bet on just the start of the game: the first period, quarter, half, inning or five innings. It settles fast, and you're not sweating the fourth quarter.",
+   "long": "",
+   "status": "live",
+   "edited": "2026-11-19"
+  },
+  "term:half-point": {
+   "name": "Half-point (hook)",
+   "category": "terms",
+   "sports": [
+    "nhl",
+    "nba",
+    "wnba",
+    "mlb",
+    "ncaab",
+    "nfl",
+    "ncaaf"
+   ],
+   "short": "The .5 on a line. It means no push is possible: somebody wins, somebody loses.",
+   "long": "",
+   "status": "live",
+   "edited": "2026-11-19"
+  },
+  "term:juice": {
+   "name": "Juice (vig)",
+   "category": "terms",
+   "sports": [
+    "nhl",
+    "nba",
+    "wnba",
+    "mlb",
+    "ncaab",
+    "nfl",
+    "ncaaf"
+   ],
+   "short": "The book's cut, built into the price. That's why both sides of a spread are -110, not even money.",
+   "long": "",
+   "status": "live",
+   "edited": "2026-11-19"
+  },
+  "term:last-10": {
+   "name": "Last 10 (L10)",
+   "category": "terms",
+   "sports": [
+    "nhl",
+    "nba",
+    "wnba",
+    "mlb",
+    "ncaab",
+    "nfl",
+    "ncaaf"
+   ],
+   "short": "A team's record over its last 10 games in that market. Hot or cold right now, not all season.",
    "long": "",
    "status": "live",
    "edited": "2026-11-19"
@@ -2251,6 +2527,112 @@
    "long": "",
    "status": "live",
    "edited": "2026-11-19"
+  },
+  "term:league-trend": {
+   "name": "League trend",
+   "category": "terms",
+   "sports": [
+    "nhl",
+    "nba",
+    "wnba",
+    "mlb",
+    "ncaab",
+    "nfl",
+    "ncaaf"
+   ],
+   "short": "A trend across the whole league, shown with the league average next to it so you can see if it's real or just noise.",
+   "long": "",
+   "status": "live",
+   "edited": "2026-11-19"
+  },
+  "term:line-check": {
+   "name": "Line Check",
+   "category": "terms",
+   "sports": [
+    "nhl",
+    "nba",
+    "wnba",
+    "mlb",
+    "ncaab",
+    "nfl",
+    "ncaaf",
+    "ncaabase"
+   ],
+   "short": "A Run To Your Bets badge that compares the line now with where it opened. Agree: it moved the same way as the trend, streak or pick. Disagree: it moved the other way. No real move, no badge.",
+   "long": "A move is half a point or more on a spread or total, or 2% or more in price on the same number (the win chance with the books' cut taken out). Basketball and football mostly move in points; hockey and baseball mostly move in price, so Over 1.5 going from -110 to -135 is a real move. A move isn't a guarantee: records show only once a kind of move has 30 or more bets.",
+   "status": "live",
+   "edited": "2026-12-09"
+  },
+  "term:line-move": {
+   "name": "Line move",
+   "category": "terms",
+   "sports": [
+    "nhl",
+    "nba",
+    "wnba",
+    "mlb",
+    "ncaab",
+    "nfl",
+    "ncaaf"
+   ],
+   "short": "How far a price moved from open to now. A big move often means money came in on one side.",
+   "long": "",
+   "status": "live",
+   "edited": "2026-11-26"
+  },
+  "term:market-bettor": {
+   "name": "Market Bettor",
+   "category": "terms",
+   "sports": [
+    "nhl",
+    "nba",
+    "wnba",
+    "mlb",
+    "ncaab",
+    "nfl",
+    "ncaaf",
+    "ncaabase"
+   ],
+   "short": "Follow the move. Rides picks where the line is moving in your favor (Line Check: Agree).",
+   "long": "The Market Bettor follows the move. When the line moves the same way as the pick, the market agrees with you, and you like that company. You don't fight the move, you ride it. Picks where Line Check says Agree land here.",
+   "status": "live",
+   "edited": "2026-12-15"
+  },
+  "term:matchup-bettor": {
+   "name": "Matchup Bettor",
+   "category": "terms",
+   "sports": [
+    "nhl",
+    "nba",
+    "wnba",
+    "mlb",
+    "ncaab",
+    "nfl",
+    "ncaaf",
+    "ncaabase"
+   ],
+   "short": "Focuses on styles colliding: explosive offenses, defensive grinds, or clear talent gaps. Includes Fireworks, Lockdown, Mismatch, and Stalemate.",
+   "long": "The Matchup Bettor reads how two teams fit together. Two offenses that light it up? Fireworks. Two defenses that grind? Lockdown. One team that clearly outclasses the other? Mismatch. Two even teams that cancel out? Stalemate. It's not who's better, it's how they play each other.",
+   "status": "live",
+   "edited": "2026-12-15"
+  },
+  "term:momentum-bettor": {
+   "name": "Momentum Bettor",
+   "category": "terms",
+   "sports": [
+    "nhl",
+    "nba",
+    "wnba",
+    "mlb",
+    "ncaab",
+    "nfl",
+    "ncaaf",
+    "ncaabase"
+   ],
+   "short": "Ride what's working. Catch hot streaks and recent runs before they cool off. Includes Rider and Hot badges.",
+   "long": "The Momentum Bettor rides what's working. A team that's covered four straight 1st quarters? Hot over its last 10? You're on it until it stops. Streaks end, sure, but so do slumps, and catching a run early is where the money is. Picks with the Rider and Hot badges land here.",
+   "status": "live",
+   "edited": "2026-12-15"
   },
   "term:moneyline": {
    "name": "Moneyline (ML)",
@@ -2280,6 +2662,57 @@
    "status": "live",
    "edited": "2026-11-19"
   },
+  "term:opening-line": {
+   "name": "Opening line",
+   "category": "terms",
+   "sports": [
+    "nhl",
+    "nba",
+    "wnba",
+    "mlb",
+    "ncaab",
+    "nfl",
+    "ncaaf"
+   ],
+   "short": "The first price a book posts.",
+   "long": "",
+   "status": "live",
+   "edited": "2026-11-19"
+  },
+  "term:parlay": {
+   "name": "Parlay",
+   "category": "terms",
+   "sports": [
+    "nhl",
+    "nba",
+    "wnba",
+    "mlb",
+    "ncaab",
+    "nfl",
+    "ncaaf"
+   ],
+   "short": "Two or more bets on one ticket. Every leg has to win, and the payout is the legs' prices multiplied, so it pays more and loses more often.",
+   "long": "",
+   "status": "live",
+   "edited": "2026-12-18"
+  },
+  "term:parlay-leg": {
+   "name": "Leg",
+   "category": "terms",
+   "sports": [
+    "nhl",
+    "nba",
+    "wnba",
+    "mlb",
+    "ncaab",
+    "nfl",
+    "ncaaf"
+   ],
+   "short": "One bet inside a parlay or round robin: a spread, moneyline, total or team total. A parlay needs every leg to win.",
+   "long": "",
+   "status": "live",
+   "edited": "2026-12-18"
+  },
   "term:push": {
    "name": "Push",
    "category": "terms",
@@ -2297,6 +2730,56 @@
    "status": "live",
    "edited": "2026-11-19"
   },
+  "term:record": {
+   "name": "Record",
+   "category": "terms",
+   "sports": [
+    "nhl",
+    "nba",
+    "wnba",
+    "mlb",
+    "ncaab",
+    "nfl",
+    "ncaaf"
+   ],
+   "short": "Wins, losses and ties (or pushes), always shown with the % first: 80% (12-3-8). The header tells you which sides: W-L-T, O-U, Y-N.",
+   "long": "",
+   "status": "live",
+   "edited": "2026-11-19"
+  },
+  "term:rest": {
+   "name": "Rest",
+   "category": "terms",
+   "sports": [
+    "nhl",
+    "nba",
+    "wnba",
+    "ncaab",
+    "nfl",
+    "ncaaf"
+   ],
+   "short": "Days off before the game. 0 days means a back-to-back.",
+   "long": "",
+   "status": "live",
+   "edited": "2026-11-19"
+  },
+  "term:round-robin": {
+   "name": "Round Robin",
+   "category": "terms",
+   "sports": [
+    "nhl",
+    "nba",
+    "wnba",
+    "mlb",
+    "ncaab",
+    "nfl",
+    "ncaaf"
+   ],
+   "short": "Every parlay of a size you pick from one group of legs. Five legs by 2s is ten 2-team parlays, so a miss doesn't sink every ticket.",
+   "long": "",
+   "status": "live",
+   "edited": "2026-12-18"
+  },
   "term:run-line": {
    "name": "Run Line",
    "category": "terms",
@@ -2307,6 +2790,93 @@
    "long": "",
    "status": "live",
    "edited": "2026-11-26"
+  },
+  "term:same-game-parlay": {
+   "name": "Same-Game Parlay",
+   "category": "terms",
+   "sports": [
+    "nhl",
+    "nba",
+    "wnba",
+    "mlb",
+    "ncaab",
+    "nfl",
+    "ncaaf"
+   ],
+   "short": "A parlay with two or more legs from one game. Those legs often move together, so books pay less than the legs multiplied.",
+   "long": "",
+   "status": "live",
+   "edited": "2026-12-18"
+  },
+  "term:season-bettor": {
+   "name": "Season Bettor",
+   "category": "terms",
+   "sports": [
+    "nhl",
+    "nba",
+    "wnba",
+    "mlb",
+    "ncaab",
+    "nfl",
+    "ncaaf",
+    "ncaabase"
+   ],
+   "short": "Trust the full body of work over short-term noise. Backs teams with proven, season-long cover rates.",
+   "long": "The Season Bettor trusts the track record. Hot streaks come and go, but a team that's covered 65% of its 1st halves since opening night is telling you who it is. You bet the body of work, not last night. Picks with the Season badge land here.",
+   "status": "live",
+   "edited": "2026-12-15"
+  },
+  "term:side": {
+   "name": "Side",
+   "category": "terms",
+   "sports": [
+    "nhl",
+    "nba",
+    "wnba",
+    "mlb",
+    "ncaab",
+    "nfl",
+    "ncaaf"
+   ],
+   "short": "Which team you're on: home or away, favorite or underdog.",
+   "long": "",
+   "status": "live",
+   "edited": "2026-11-19"
+  },
+  "term:situational-bettor": {
+   "name": "Situational Bettor",
+   "category": "terms",
+   "sports": [
+    "nhl",
+    "nba",
+    "wnba",
+    "mlb",
+    "ncaab",
+    "nfl",
+    "ncaaf",
+    "ncaabase"
+   ],
+   "short": "Bet the spot, not the logo. Targets rest edges, travel fatigue, and schedule trends. Includes Spot, Home Cooking, Road Weary, Tired, and Fresh.",
+   "long": "The Situational Bettor bets the spot, not the name. Home teams that eat at home, road teams at the end of a long trip, a tired team against a rested one, a league trend that fits tonight's slate. The schedule tells a story most bettors skip. Spot, Home Cooking, Road Weary, Tired and Fresh land here.",
+   "status": "live",
+   "edited": "2026-12-15"
+  },
+  "term:split": {
+   "name": "Split",
+   "category": "terms",
+   "sports": [
+    "nhl",
+    "nba",
+    "wnba",
+    "mlb",
+    "ncaab",
+    "nfl",
+    "ncaaf"
+   ],
+   "short": "A team's record in one situation: home, away, favorite, back-to-back, after a loss.",
+   "long": "",
+   "status": "live",
+   "edited": "2026-11-19"
   },
   "term:spread": {
    "name": "Spread (ATS)",
@@ -2322,6 +2892,70 @@
    "long": "",
    "status": "live",
    "edited": "2026-11-26"
+  },
+  "term:stacked": {
+   "name": "Stacked",
+   "category": "terms",
+   "sports": [
+    "nhl",
+    "nba",
+    "wnba",
+    "mlb",
+    "ncaab",
+    "nfl",
+    "ncaaf",
+    "ncaabase"
+   ],
+   "short": "Fits three or more personas with the line moving in your favor. The strongest plays on the board.",
+   "long": "A Stacked play fits three or more personas, and the line is moving its way (Line Check: Agree). The heaviest plays on the board, and the first ones on the Picks page. A pick can fit more than one persona.",
+   "status": "live",
+   "edited": "2026-12-15"
+  },
+  "term:streak": {
+   "name": "Streak",
+   "category": "terms",
+   "sports": [
+    "nhl",
+    "nba",
+    "wnba",
+    "mlb",
+    "ncaab",
+    "nfl",
+    "ncaaf"
+   ],
+   "short": "How many games in a row a team has hit the same result in a market, like \"1Q Under · 11 straight.\" A push or tie ends it.",
+   "long": "",
+   "status": "live",
+   "edited": "2026-11-19"
+  },
+  "term:team-total": {
+   "name": "Team Total",
+   "category": "terms",
+   "sports": [
+    "nhl",
+    "nba",
+    "wnba",
+    "mlb",
+    "ncaab",
+    "nfl",
+    "ncaaf"
+   ],
+   "short": "Over/under on one team's score only.",
+   "long": "",
+   "status": "live",
+   "edited": "2026-11-19"
+  },
+  "term:tie": {
+   "name": "Tie",
+   "category": "terms",
+   "sports": [
+    "nhl",
+    "mlb"
+   ],
+   "short": "The segment ends level. On a 2-way moneyline that's a push; on the 3-way, only the tie bet wins. NHL first periods have ended tied 34% of the time this season, and about half of those were 1-1.",
+   "long": "",
+   "status": "live",
+   "edited": "2026-11-19"
   },
   "term:total": {
    "name": "Total (Over/Under, O/U)",
@@ -2340,6 +2974,57 @@
    "status": "live",
    "edited": "2026-11-19"
   },
+  "term:trend": {
+   "name": "Trend",
+   "category": "terms",
+   "sports": [
+    "nhl",
+    "nba",
+    "wnba",
+    "mlb",
+    "ncaab",
+    "nfl",
+    "ncaaf"
+   ],
+   "short": "A situation and how it's done this season, like \"fade teams off a loss: 57% (150-111).\" Graded every night.",
+   "long": "",
+   "status": "live",
+   "edited": "2026-11-19"
+  },
+  "term:true-odds": {
+   "name": "True Odds",
+   "category": "terms",
+   "sports": [
+    "nhl",
+    "nba",
+    "wnba",
+    "mlb",
+    "ncaab",
+    "nfl",
+    "ncaaf"
+   ],
+   "short": "What a bet would pay with the book's cut taken out. Our Parlay Calculator shows them when you add each leg's other side.",
+   "long": "",
+   "status": "live",
+   "edited": "2026-12-18"
+  },
+  "term:underdog": {
+   "name": "Underdog",
+   "category": "terms",
+   "sports": [
+    "nhl",
+    "nba",
+    "wnba",
+    "mlb",
+    "ncaab",
+    "nfl",
+    "ncaaf"
+   ],
+   "short": "The team the book expects to lose. You get paid more if it wins (a plus price).",
+   "long": "",
+   "status": "live",
+   "edited": "2026-11-19"
+  },
   "term:units": {
    "name": "Units (u)",
    "category": "terms",
@@ -2353,6 +3038,23 @@
     "ncaaf"
    ],
    "short": "How we keep score in money terms: 1 unit risked on every game at the closing price. +6.4u means you'd be up 6.4 times your bet size. A dash means we don't have enough prices saved for that team yet.",
+   "long": "",
+   "status": "live",
+   "edited": "2026-11-19"
+  },
+  "term:win": {
+   "name": "Win %",
+   "category": "terms",
+   "sports": [
+    "nhl",
+    "nba",
+    "wnba",
+    "mlb",
+    "ncaab",
+    "nfl",
+    "ncaaf"
+   ],
+   "short": "Wins divided by wins plus losses. Ties and pushes are left out, except on the 3-way, where a tie counts as a loss.",
    "long": "",
    "status": "live",
    "edited": "2026-11-19"
@@ -2835,444 +3537,8 @@
    "group": "side_angles",
    "show_last": false
   },
-  "term:team-total": {
-   "name": "Team Total",
-   "category": "terms",
-   "sports": [
-    "nhl",
-    "nba",
-    "wnba",
-    "mlb",
-    "ncaab",
-    "nfl",
-    "ncaaf"
-   ],
-   "short": "Over/under on one team's score only.",
-   "long": "",
-   "status": "live",
-   "edited": "2026-11-19"
-  },
-  "term:side": {
-   "name": "Side",
-   "category": "terms",
-   "sports": [
-    "nhl",
-    "nba",
-    "wnba",
-    "mlb",
-    "ncaab",
-    "nfl",
-    "ncaaf"
-   ],
-   "short": "Which team you're on: home or away, favorite or underdog.",
-   "long": "",
-   "status": "live",
-   "edited": "2026-11-19"
-  },
-  "term:first-segment-bet": {
-   "name": "First-segment bet",
-   "category": "terms",
-   "sports": [
-    "nhl",
-    "nba",
-    "wnba",
-    "mlb",
-    "ncaab",
-    "nfl",
-    "ncaaf"
-   ],
-   "short": "A bet on just the start of the game: the first period, quarter, half, inning or five innings. It settles fast, and you're not sweating the fourth quarter.",
-   "long": "",
-   "status": "live",
-   "edited": "2026-11-19"
-  },
-  "term:1st-period": {
-   "name": "1st Period (1P)",
-   "category": "terms",
-   "sports": [
-    "nhl"
-   ],
-   "short": "The first 20 minutes of an NHL game. It settles in about 35-40 minutes. The most common 1st period score this season: 1-0.",
-   "long": "",
-   "status": "live",
-   "edited": "2026-11-19"
-  },
-  "term:1st-quarter": {
-   "name": "1st Quarter (1Q)",
-   "category": "terms",
-   "sports": [
-    "nba",
-    "wnba",
-    "nfl",
-    "ncaaf"
-   ],
-   "short": "The first 12 minutes (NBA), 10 (WNBA) or 15 (NFL, college football). Books price an NBA first quarter a point or two above a straight quarter of the total.",
-   "long": "",
-   "status": "live",
-   "edited": "2026-11-19"
-  },
-  "term:1st-half": {
-   "name": "1st Half (1H)",
-   "category": "terms",
-   "sports": [
-    "nba",
-    "wnba",
-    "ncaab",
-    "nfl",
-    "ncaaf"
-   ],
-   "short": "Everything up to halftime. Overtime never counts. College basketball first halves are priced a few points under half the game total.",
-   "long": "",
-   "status": "live",
-   "edited": "2026-11-19"
-  },
-  "term:1st-inning": {
-   "name": "1st Inning",
-   "category": "terms",
-   "sports": [
-    "mlb"
-   ],
-   "short": "The top and bottom of the 1st. That's where NRFI and YRFI live.",
-   "long": "",
-   "status": "live",
-   "edited": "2026-11-19"
-  },
-  "term:tie": {
-   "name": "Tie",
-   "category": "terms",
-   "sports": [
-    "nhl",
-    "mlb"
-   ],
-   "short": "The segment ends level. On a 2-way moneyline that's a push; on the 3-way, only the tie bet wins. NHL first periods have ended tied 34% of the time this season, and about half of those were 1-1.",
-   "long": "",
-   "status": "live",
-   "edited": "2026-11-19"
-  },
-  "term:half-point": {
-   "name": "Half-point (hook)",
-   "category": "terms",
-   "sports": [
-    "nhl",
-    "nba",
-    "wnba",
-    "mlb",
-    "ncaab",
-    "nfl",
-    "ncaaf"
-   ],
-   "short": "The .5 on a line. It means no push is possible: somebody wins, somebody loses.",
-   "long": "",
-   "status": "live",
-   "edited": "2026-11-19"
-  },
-  "term:american-odds": {
-   "name": "American odds",
-   "category": "terms",
-   "sports": [
-    "nhl",
-    "nba",
-    "wnba",
-    "mlb",
-    "ncaab",
-    "nfl",
-    "ncaaf"
-   ],
-   "short": "Minus is the favorite: -150 means bet $150 to win $100. Plus is the underdog: +150 means bet $100 to win $150.",
-   "long": "",
-   "status": "live",
-   "edited": "2026-11-19"
-  },
-  "term:favorite": {
-   "name": "Favorite",
-   "category": "terms",
-   "sports": [
-    "nhl",
-    "nba",
-    "wnba",
-    "mlb",
-    "ncaab",
-    "nfl",
-    "ncaaf"
-   ],
-   "short": "The team the book expects to win. You pay more to back it (a minus price).",
-   "long": "",
-   "status": "live",
-   "edited": "2026-11-19"
-  },
-  "term:underdog": {
-   "name": "Underdog",
-   "category": "terms",
-   "sports": [
-    "nhl",
-    "nba",
-    "wnba",
-    "mlb",
-    "ncaab",
-    "nfl",
-    "ncaaf"
-   ],
-   "short": "The team the book expects to lose. You get paid more if it wins (a plus price).",
-   "long": "",
-   "status": "live",
-   "edited": "2026-11-19"
-  },
-  "term:juice": {
-   "name": "Juice (vig)",
-   "category": "terms",
-   "sports": [
-    "nhl",
-    "nba",
-    "wnba",
-    "mlb",
-    "ncaab",
-    "nfl",
-    "ncaaf"
-   ],
-   "short": "The book's cut, built into the price. That's why both sides of a spread are -110, not even money.",
-   "long": "",
-   "status": "live",
-   "edited": "2026-11-19"
-  },
-  "term:best-price": {
-   "name": "Best price",
-   "category": "terms",
-   "sports": [
-    "nhl",
-    "nba",
-    "wnba",
-    "mlb",
-    "ncaab",
-    "nfl",
-    "ncaaf"
-   ],
-   "short": "The best odds on a side across the books we track, outlined in green. Same bet, more money back.",
-   "long": "",
-   "status": "live",
-   "edited": "2026-11-19"
-  },
-  "term:opening-line": {
-   "name": "Opening line",
-   "category": "terms",
-   "sports": [
-    "nhl",
-    "nba",
-    "wnba",
-    "mlb",
-    "ncaab",
-    "nfl",
-    "ncaaf"
-   ],
-   "short": "The first price a book posts.",
-   "long": "",
-   "status": "live",
-   "edited": "2026-11-19"
-  },
-  "term:closing-line": {
-   "name": "Closing line",
-   "category": "terms",
-   "sports": [
-    "nhl",
-    "nba",
-    "wnba",
-    "mlb",
-    "ncaab",
-    "nfl",
-    "ncaaf"
-   ],
-   "short": "The last price before the game starts. Every Run To Your Bets record and unit is graded at the closing line.",
-   "long": "",
-   "status": "live",
-   "edited": "2026-11-19"
-  },
-  "term:line-move": {
-   "name": "Line move",
-   "category": "terms",
-   "sports": [
-    "nhl",
-    "nba",
-    "wnba",
-    "mlb",
-    "ncaab",
-    "nfl",
-    "ncaaf"
-   ],
-   "short": "How far a price moved from open to now. A big move often means money came in on one side.",
-   "long": "",
-   "status": "live",
-   "edited": "2026-11-26"
-  },
-  "term:record": {
-   "name": "Record",
-   "category": "terms",
-   "sports": [
-    "nhl",
-    "nba",
-    "wnba",
-    "mlb",
-    "ncaab",
-    "nfl",
-    "ncaaf"
-   ],
-   "short": "Wins, losses and ties (or pushes), always shown with the % first: 80% (12-3-8). The header tells you which sides: W-L-T, O-U, Y-N.",
-   "long": "",
-   "status": "live",
-   "edited": "2026-11-19"
-  },
-  "term:win": {
-   "name": "Win %",
-   "category": "terms",
-   "sports": [
-    "nhl",
-    "nba",
-    "wnba",
-    "mlb",
-    "ncaab",
-    "nfl",
-    "ncaaf"
-   ],
-   "short": "Wins divided by wins plus losses. Ties and pushes are left out, except on the 3-way, where a tie counts as a loss.",
-   "long": "",
-   "status": "live",
-   "edited": "2026-11-19"
-  },
-  "term:trend": {
-   "name": "Trend",
-   "category": "terms",
-   "sports": [
-    "nhl",
-    "nba",
-    "wnba",
-    "mlb",
-    "ncaab",
-    "nfl",
-    "ncaaf"
-   ],
-   "short": "A situation and how it's done this season, like \"fade teams off a loss: 57% (150-111).\" Graded every night.",
-   "long": "",
-   "status": "live",
-   "edited": "2026-11-19"
-  },
-  "term:league-trend": {
-   "name": "League trend",
-   "category": "terms",
-   "sports": [
-    "nhl",
-    "nba",
-    "wnba",
-    "mlb",
-    "ncaab",
-    "nfl",
-    "ncaaf"
-   ],
-   "short": "A trend across the whole league, shown with the league average next to it so you can see if it's real or just noise.",
-   "long": "",
-   "status": "live",
-   "edited": "2026-11-19"
-  },
-  "term:streak": {
-   "name": "Streak",
-   "category": "terms",
-   "sports": [
-    "nhl",
-    "nba",
-    "wnba",
-    "mlb",
-    "ncaab",
-    "nfl",
-    "ncaaf"
-   ],
-   "short": "How many games in a row a team has hit the same result in a market, like \"1Q Under · 11 straight.\" A push or tie ends it.",
-   "long": "",
-   "status": "live",
-   "edited": "2026-11-19"
-  },
-  "term:last-10": {
-   "name": "Last 10 (L10)",
-   "category": "terms",
-   "sports": [
-    "nhl",
-    "nba",
-    "wnba",
-    "mlb",
-    "ncaab",
-    "nfl",
-    "ncaaf"
-   ],
-   "short": "A team's record over its last 10 games in that market. Hot or cold right now, not all season.",
-   "long": "",
-   "status": "live",
-   "edited": "2026-11-19"
-  },
-  "term:split": {
-   "name": "Split",
-   "category": "terms",
-   "sports": [
-    "nhl",
-    "nba",
-    "wnba",
-    "mlb",
-    "ncaab",
-    "nfl",
-    "ncaaf"
-   ],
-   "short": "A team's record in one situation: home, away, favorite, back-to-back, after a loss.",
-   "long": "",
-   "status": "live",
-   "edited": "2026-11-19"
-  },
-  "term:rest": {
-   "name": "Rest",
-   "category": "terms",
-   "sports": [
-    "nhl",
-    "nba",
-    "wnba",
-    "ncaab",
-    "nfl",
-    "ncaaf"
-   ],
-   "short": "Days off before the game. 0 days means a back-to-back.",
-   "long": "",
-   "status": "live",
-   "edited": "2026-11-19"
-  },
-  "term:edge": {
-   "name": "Edge",
-   "category": "terms",
-   "sports": [
-    "nhl",
-    "nba",
-    "wnba",
-    "mlb",
-    "ncaab",
-    "nfl",
-    "ncaaf"
-   ],
-   "short": "When our numbers say a side wins more often than its price says it should. That gap is the edge.",
-   "long": "",
-   "status": "live",
-   "edited": "2026-11-19"
-  },
-  "label:dumpster_fire": {
-   "name": "🗑️ Dumpster Fire",
-   "category": "labels",
-   "sports": [
-    "nhl",
-    "nba",
-    "wnba",
-    "mlb",
-    "ncaab",
-    "nfl",
-    "ncaaf"
-   ],
-   "short": "Both teams have won (moneyline) or covered (spread) the {segment} in 40% or fewer of their games.",
-   "long": "",
-   "status": "live",
-   "edited": "2026-11-27"
-  },
-  "trend:tt_opp_more": {
-   "name": "Teams facing a defense that allows more than their total",
+  "trend:tt_high": {
+   "name": "Teams with a high team total",
    "category": "league",
    "sports": [
     "nhl",
@@ -3282,15 +3548,15 @@
     "nfl",
     "ncaaf"
    ],
-   "short": "The opponent's average allowed in the {segment} is above the team's total.",
+   "short": "The team's {segment} total is in the top third of the league's this season.",
    "long": "",
    "status": "live",
    "edited": "2026-12-06",
    "group": "side_angles",
    "show_last": false
   },
-  "trend:tt_opp_less": {
-   "name": "Teams facing a defense that allows less than their total",
+  "trend:tt_low": {
+   "name": "Teams with a low team total",
    "category": "league",
    "sports": [
     "nhl",
@@ -3300,7 +3566,7 @@
     "nfl",
     "ncaaf"
    ],
-   "short": "The opponent's average allowed in the {segment} is below the team's total.",
+   "short": "The team's {segment} total is in the bottom third of the league's this season.",
    "long": "",
    "status": "live",
    "edited": "2026-12-06",
@@ -3379,8 +3645,8 @@
    "group": "side_angles",
    "show_last": false
   },
-  "trend:tt_high": {
-   "name": "Teams with a high team total",
+  "trend:tt_opp_less": {
+   "name": "Teams facing a defense that allows less than their total",
    "category": "league",
    "sports": [
     "nhl",
@@ -3390,15 +3656,15 @@
     "nfl",
     "ncaaf"
    ],
-   "short": "The team's {segment} total is in the top third of the league's this season.",
+   "short": "The opponent's average allowed in the {segment} is below the team's total.",
    "long": "",
    "status": "live",
    "edited": "2026-12-06",
    "group": "side_angles",
    "show_last": false
   },
-  "trend:tt_low": {
-   "name": "Teams with a low team total",
+  "trend:tt_opp_more": {
+   "name": "Teams facing a defense that allows more than their total",
    "category": "league",
    "sports": [
     "nhl",
@@ -3408,193 +3674,12 @@
     "nfl",
     "ncaaf"
    ],
-   "short": "The team's {segment} total is in the bottom third of the league's this season.",
+   "short": "The opponent's average allowed in the {segment} is above the team's total.",
    "long": "",
    "status": "live",
    "edited": "2026-12-06",
    "group": "side_angles",
    "show_last": false
-  },
-  "term:line-check": {
-   "name": "Line Check",
-   "category": "terms",
-   "sports": [
-    "nhl",
-    "nba",
-    "wnba",
-    "mlb",
-    "ncaab",
-    "nfl",
-    "ncaaf",
-    "ncaabase"
-   ],
-   "short": "A Run To Your Bets badge that compares the line now with where it opened. Agree: it moved the same way as the trend, streak or pick. Disagree: it moved the other way. No real move, no badge.",
-   "long": "A move is half a point or more on a spread or total, or 2% or more in price on the same number (the win chance with the books' cut taken out). Basketball and football mostly move in points; hockey and baseball mostly move in price, so Over 1.5 going from -110 to -135 is a real move. A move isn't a guarantee: records show only once a kind of move has 30 or more bets.",
-   "status": "live",
-   "edited": "2026-12-09"
-  },
-  "feature:line-check": {
-   "name": "Line Check",
-   "category": "features",
-   "sports": [
-    "nhl",
-    "nba",
-    "wnba",
-    "mlb",
-    "ncaab",
-    "nfl",
-    "ncaaf",
-    "ncaabase"
-   ],
-   "short": "Did tonight's line move with this bet (Agree) or against it (Disagree)? Tap the badge for the open, the line now and how moves like it have done. No real move, no badge.",
-   "long": "",
-   "status": "live",
-   "edited": "2026-12-09",
-   "where": "Trends, Streaks and Picks cards"
-  },
-  "term:momentum-bettor": {
-   "name": "Momentum Bettor",
-   "category": "terms",
-   "sports": [
-    "nhl",
-    "nba",
-    "wnba",
-    "mlb",
-    "ncaab",
-    "nfl",
-    "ncaaf",
-    "ncaabase"
-   ],
-   "short": "Ride what's working. Catch hot streaks and recent runs before they cool off. Includes Rider and Hot badges.",
-   "long": "The Momentum Bettor rides what's working. A team that's covered four straight 1st quarters? Hot over its last 10? You're on it until it stops. Streaks end, sure, but so do slumps, and catching a run early is where the money is. Picks with the Rider and Hot badges land here.",
-   "status": "live",
-   "edited": "2026-12-15"
-  },
-  "term:contrarian-bettor": {
-   "name": "Contrarian Bettor",
-   "category": "terms",
-   "sports": [
-    "nhl",
-    "nba",
-    "wnba",
-    "mlb",
-    "ncaab",
-    "nfl",
-    "ncaaf",
-    "ncaabase"
-   ],
-   "short": "Fade the crowd and buy low. Target cold markets due to snap back to their season averages. Includes Due picks.",
-   "long": "The Contrarian Bettor goes the other way. When a market runs cold against its season rate, you figure it's due to snap back. Overs dead all week? Favorites can't cover? That's your window. You'd rather buy low than chase what everyone already sees. Picks with the Due badge land here.",
-   "status": "live",
-   "edited": "2026-12-15"
-  },
-  "term:situational-bettor": {
-   "name": "Situational Bettor",
-   "category": "terms",
-   "sports": [
-    "nhl",
-    "nba",
-    "wnba",
-    "mlb",
-    "ncaab",
-    "nfl",
-    "ncaaf",
-    "ncaabase"
-   ],
-   "short": "Bet the spot, not the logo. Targets rest edges, travel fatigue, and schedule trends. Includes Spot, Home Cooking, Road Weary, Tired, and Fresh.",
-   "long": "The Situational Bettor bets the spot, not the name. Home teams that eat at home, road teams at the end of a long trip, a tired team against a rested one, a league trend that fits tonight's slate. The schedule tells a story most bettors skip. Spot, Home Cooking, Road Weary, Tired and Fresh land here.",
-   "status": "live",
-   "edited": "2026-12-15"
-  },
-  "term:matchup-bettor": {
-   "name": "Matchup Bettor",
-   "category": "terms",
-   "sports": [
-    "nhl",
-    "nba",
-    "wnba",
-    "mlb",
-    "ncaab",
-    "nfl",
-    "ncaaf",
-    "ncaabase"
-   ],
-   "short": "Focuses on styles colliding: explosive offenses, defensive grinds, or clear talent gaps. Includes Fireworks, Lockdown, Mismatch, and Stalemate.",
-   "long": "The Matchup Bettor reads how two teams fit together. Two offenses that light it up? Fireworks. Two defenses that grind? Lockdown. One team that clearly outclasses the other? Mismatch. Two even teams that cancel out? Stalemate. It's not who's better, it's how they play each other.",
-   "status": "live",
-   "edited": "2026-12-15"
-  },
-  "term:analytical-bettor": {
-   "name": "Analytical Bettor",
-   "category": "terms",
-   "sports": [
-    "nhl",
-    "nba",
-    "wnba",
-    "mlb",
-    "ncaab",
-    "nfl",
-    "ncaaf",
-    "ncaabase"
-   ],
-   "short": "Numbers first, feelings later. Relies on scoring projections, efficiency, and pitching or goalie splits. Includes Projection and Starter picks.",
-   "long": "The Analytical Bettor trusts the math. What do these teams actually score, and how does that stack up against tonight's total? Who's in goal, who's on the mound, and how has his team done in his starts? Numbers first, feelings later. Projection and Starter picks land here.",
-   "status": "live",
-   "edited": "2026-12-15"
-  },
-  "term:market-bettor": {
-   "name": "Market Bettor",
-   "category": "terms",
-   "sports": [
-    "nhl",
-    "nba",
-    "wnba",
-    "mlb",
-    "ncaab",
-    "nfl",
-    "ncaaf",
-    "ncaabase"
-   ],
-   "short": "Follow the move. Rides picks where the line is moving in your favor (Line Check: Agree).",
-   "long": "The Market Bettor follows the move. When the line moves the same way as the pick, the market agrees with you, and you like that company. You don't fight the move, you ride it. Picks where Line Check says Agree land here.",
-   "status": "live",
-   "edited": "2026-12-15"
-  },
-  "term:season-bettor": {
-   "name": "Season Bettor",
-   "category": "terms",
-   "sports": [
-    "nhl",
-    "nba",
-    "wnba",
-    "mlb",
-    "ncaab",
-    "nfl",
-    "ncaaf",
-    "ncaabase"
-   ],
-   "short": "Trust the full body of work over short-term noise. Backs teams with proven, season-long cover rates.",
-   "long": "The Season Bettor trusts the track record. Hot streaks come and go, but a team that's covered 65% of its 1st halves since opening night is telling you who it is. You bet the body of work, not last night. Picks with the Season badge land here.",
-   "status": "live",
-   "edited": "2026-12-15"
-  },
-  "term:stacked": {
-   "name": "Stacked",
-   "category": "terms",
-   "sports": [
-    "nhl",
-    "nba",
-    "wnba",
-    "mlb",
-    "ncaab",
-    "nfl",
-    "ncaaf",
-    "ncaabase"
-   ],
-   "short": "Fits three or more personas with the line moving in your favor. The strongest plays on the board.",
-   "long": "A Stacked play fits three or more personas, and the line is moving its way (Line Check: Agree). The heaviest plays on the board, and the first ones on the Picks page. A pick can fit more than one persona.",
-   "status": "live",
-   "edited": "2026-12-15"
   }
  }
 }

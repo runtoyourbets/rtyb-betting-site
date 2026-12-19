@@ -89,3 +89,4 @@ Close. It's usually about half the full game spread, rounded to a half point.
 - [NBA Teams](/nba/teams/): every team's first quarter and first half record
 - [Spread explained](/betting-guides/spread/) · [Totals explained](/betting-guides/totals/) · [Moneyline explained](/betting-guides/moneyline/)
 - [Bet by persona](/betting-guides/bet-by-persona/): what kind of bettor are you?
+- [How to bet parlays](/betting-guides/parlays/): how they pay and how we build ours
