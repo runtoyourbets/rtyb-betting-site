@@ -4461,6 +4461,7 @@
   /* sport switcher beside Picks | Parlays | Best Bets (Chris, Dec 18): the same page in another sport */
   .bbs-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 0 0 14px; }
   .bbs-bar .bbs-pills { margin: 0; }
+  .ix-head + .bbs-bar { margin-top: 14px; }
   .bbs-sw { display: flex; flex-wrap: wrap; gap: 6px; }
   .bbs-sp { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border: 1px solid var(--card-border); border-radius: 999px; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-team); color: var(--text-muted); text-decoration: none; }
   .bbs-sp svg, .bbs-swm summary svg:not(.bbs-car) { width: 16px; height: 16px; flex: none; }

@@ -410,7 +410,10 @@ def write_picks(template, nhl_data, logo_svg, body, now_utc=None):
         body += bettor_types.section(log, list(S), [p for xs in tl.values() for p in xs], '../', '#ix-top', now_utc=now_utc) + picks_pages.IX_PER_JS
         picks_pages.save_bodies(ROOT)   # the cards' picks, for assets/access.js
     import best_bets
-    body = best_bets.picks_tabs('../', None, on='picks') + body   # Picks | Best Bets (Chris, Dec 13)
+    # Picks | Parlays | Best Bets under the title and its line, as on the sport pages (Chris, Dec 18: it sat above the title)
+    tabs = best_bets.picks_tabs('../', None, on='picks')
+    i = body.find('</div>', body.find('class="ix-head"'))
+    body = body[:i + 6] + tabs + body[i + 6:] if i > 0 and body.find('class="ix-head"') >= 0 else tabs + body
     html = page(sports.page_title(PICKS_H1, daily=True), 'Today’s leans by theme: the streaks, recent form and league trends that back a side in every game.',
                 body, status, depth='../', noindex=not sports.PICKS_LIVE, current='picks').replace('__LOGO_SVG__', logo_svg)
     os.makedirs(os.path.join(ROOT, 'picks'), exist_ok=True)

@@ -220,8 +220,8 @@ def body(depth, multi_sets, per_sport, now_utc):
     tools = f'<section class="ix-group pl-tools" id="parlay-tools"><h2 class="ix-sport">Parlay tools</h2>{tool_pills("__ROOT__/")}</section>'
     import best_bets
     sub = 'Every leg is one of our picks. Pick a sport, or play every sport on one ticket.'
-    html_ = (best_bets.picks_tabs('__ROOT__/', None, on='parlays')
-             + f'<div class="ix pl-page pl-index" id="pl">{head("Parlay Picks Today", sub, front.day_label(day))}'
+    html_ = (f'<div class="ix pl-page pl-index" id="pl">{head("Parlay Picks Today", sub, front.day_label(day))}'
+             + best_bets.picks_tabs('__ROOT__/', None, on='parlays') +   # under the title (Chris, Dec 18)
              f'{story(day, "__ROOT__/", now_utc)}{secs}{tools}{parlays.how_section("__ROOT__/", hub=True)}'
              f'<p class="dp-21">21+ only. Gambling problem? Call 1-800-GAMBLER.</p></div>')
     return html_.replace('__ROOT__/', depth), {k: v.replace('__ROOT__/', depth) for k, v in items.items()}
@@ -309,8 +309,8 @@ def multi_body(depth, multi_sets, now_utc):
     import best_bets
     sub = ('Our multi-sport parlays are for bettors who want to mix and match sports: the best legs on the whole card, NBA, '
            'NHL, college and football on one ticket. Our three best of each parlay, every day. Every leg is one of our picks.')
-    html_ = (best_bets.picks_tabs('__ROOT__/', None, on='parlays')
-             + f'<div class="ix pl-page pl-index pl-multi" id="pl">{head("Multi-Sport Parlay Picks Today", sub, front.day_label(day))}'
+    html_ = (f'<div class="ix pl-page pl-index pl-multi" id="pl">{head("Multi-Sport Parlay Picks Today", sub, front.day_label(day))}'
+             + best_bets.picks_tabs('__ROOT__/', None, on='parlays') +   # under the title (Chris, Dec 18)
              f'{story(day, "__ROOT__/", now_utc)}{multi}<section class="ix-group pl-tools"><h2 class="ix-sport">Parlay tools</h2>{tool_pills("__ROOT__/")}</section>'
              f'{parlays.how_section("__ROOT__/", hub=True)}<p class="dp-21">21+ only. Gambling problem? Call 1-800-GAMBLER.</p></div>')
     return html_.replace('__ROOT__/', depth), {k: v.replace('__ROOT__/', depth) for k, v in items.items()}
