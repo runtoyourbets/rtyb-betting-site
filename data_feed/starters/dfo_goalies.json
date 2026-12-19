@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-19T01:41Z",
+ "fetched": "2026-12-19T02:24Z",
  "days": {
   "2026-12-18": [
    {
@@ -110,9 +110,9 @@
     "start": "2026-12-19T02:00:00.000Z",
     "ag": {
      "name": "Pyotr Kochetkov",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Kochetkov led the Hurricanes onto the ice for warmups.",
+     "src": "@Canes"
     },
     "hg": {
      "name": "Scott Wedgewood",

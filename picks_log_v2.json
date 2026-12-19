@@ -11744,6 +11744,109 @@
    "tier": "B",
    "units": 0.9524
   },
+  "ncaab|401909780|1h|ats|away": {
+   "against": 0,
+   "agree": 3,
+   "align": "Aligned",
+   "away": "iowa-state-cyclones",
+   "close": {
+    "line": 16.5,
+    "price": -108
+   },
+   "clv": 0.007,
+   "clv_line": -33.0,
+   "date": "2026-12-18",
+   "evidence": [
+    "E4",
+    "E1",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401909780",
+   "home": "missouri-state-bears",
+   "id": "ncaab|401909780|1h|ats|away",
+   "line": -16.5,
+   "lines": [
+    "ISU 1H ats, 5 straight W",
+    "ISU 1H ats, leans W 7 of 11",
+    "ISU 1H ats, Last 10 70% (7-3) +3.40u"
+   ],
+   "mkt": "ats",
+   "net": 4,
+   "other": null,
+   "pick": "ISU 1H Spread -16.5",
+   "posted": "2026-12-18T20:21Z",
+   "price": -105,
+   "says": [
+    "ISU has covered 5 straight 1st-half spreads.",
+    "ISU has covered the 1st-half spread in 7 of 11 this season.",
+    "ISU has covered the 1st-half spread in 7 of its last 10 (70%)."
+   ],
+   "seg": "1h",
+   "sel": "away",
+   "sport": "ncaab",
+   "start": "2026-12-19T02:30Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "ncaab|401909780|1h|total|lo": {
+   "against": 0,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "iowa-state-cyclones",
+   "close": {
+    "line": 63.5,
+    "price": -106
+   },
+   "clv": -0.0203,
+   "clv_line": 0.0,
+   "date": "2026-12-18",
+   "evidence": [
+    "E1",
+    "E3",
+    "E1",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401909780",
+   "home": "missouri-state-bears",
+   "id": "ncaab|401909780|1h|total|lo",
+   "line": 63.5,
+   "lines": [
+    "ISU 1H total, leans U 7 of 11",
+    "ISU 1H total, Last 10 70% (7-3) +3.20u",
+    "MOST 1H total, leans U 6 of 7"
+   ],
+   "mkt": "total",
+   "net": 4,
+   "other": null,
+   "pick": "1H Under 63.5",
+   "posted": "2026-12-18T20:21Z",
+   "price": -115,
+   "says": [
+    "ISU has gone Under in the 1st half in 7 of 11 this season.",
+    "MOST has gone Under in the 1st half in 6 of 7 this season.",
+    "Matchup: both teams lean Under in the 1st half (Lockdown).",
+    "ISU has gone Under in the 1st half in 7 of its last 10 (70%)."
+   ],
+   "seg": "1h",
+   "sel": "lo",
+   "sport": "ncaab",
+   "start": "2026-12-19T02:30Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Hot"
+   ],
+   "tier": "B"
+  },
   "ncaab|401909790|game|ats|home": {
    "against": 0,
    "agree": 5,
@@ -15671,12 +15774,13 @@
    "sel": "lo",
    "sport": "ncaab",
    "start": "2026-12-19T00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Under",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "ncaab|401919813|1h|total|lo": {
    "against": 0,
@@ -22563,12 +22667,13 @@
    "sel": "lo",
    "sport": "ncaab",
    "start": "2026-12-19T00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.8696
   },
   "ncaab|401925815|1h|ml|away": {
    "against": 0,
@@ -40269,6 +40374,54 @@
     "Home Cooking"
    ],
    "tier": "A"
+  },
+  "nhl|2026020565|1p|ml3|tie": {
+   "against": 0,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "CAR",
+   "close": {
+    "line": null,
+    "price": 170
+   },
+   "clv": 0.0067,
+   "date": "2026-12-18",
+   "evidence": [
+    "E1",
+    "E3",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "2026020565",
+   "home": "COL",
+   "id": "nhl|2026020565|1p|ml3|tie",
+   "line": null,
+   "lines": [
+    "CAR 1P ml3, season badge 47% (16-18) +11.75u",
+    "CAR 1P ml3, Last 10 50% (5-5) +4.60u",
+    "CAR 1P ml3, Last 10 50% (5-5) +4.60u"
+   ],
+   "mkt": "ml3",
+   "net": 4,
+   "other": null,
+   "pick": "1P Tie (3-Way)",
+   "posted": "2026-12-18T20:21Z",
+   "price": 175,
+   "says": [
+    "CAR has been tied after the 1st period in 16 of 34 this season (47%).",
+    "CAR has been tied after the 1st period in 5 of its last 10 (50%)."
+   ],
+   "seg": "1p",
+   "sel": "tie",
+   "sport": "nhl",
+   "start": "2026-12-19T02:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Hot"
+   ],
+   "tier": "B"
   }
  },
  "v": 2
