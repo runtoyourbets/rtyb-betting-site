@@ -19,7 +19,7 @@ import urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HOST = 'runtoyourbets.com'
 LIST = '/tmp/indexnow.txt'
-MAX_URLS = 2000
+MAX_URLS = 500
 ENDPOINT = 'https://api.indexnow.org/indexnow'
 
 
@@ -41,12 +41,30 @@ def lastmods(xml):
     return out
 
 
-def changed(old, new):
+DEEP_MAX = 150   # matchup and team pages a run (Chris, Dec 19: Bing indexed 11 of ~4,000 pages a day we sent)
+
+
+def off_season_slugs():
+    """Sports between seasons: their pages rebuild with nothing new, so Bing never hears about them."""
+    try:
+        sys.path.insert(0, os.path.join(ROOT, 'scripts'))
+        import sports
+        return [sp['slug'] for sp in sports.SPORTS if not sports.in_season(sp)]
+    except Exception:   # noqa: BLE001
+        return []
+
+
+def changed(old, new, off=None):
+    """Only pages with something new (Chris, Dec 19): articles first, then site-wide pages (home, sport pages, odds,
+    trends, guides, TV), then at most DEEP_MAX matchup / team pages; nothing from an off-season sport."""
+    off = off_season_slugs() if off is None else off
     urls = [u for u, m in new.items() if old.get(u) != m]
+    urls = [u for u in urls if not any(u.split(HOST, 1)[-1].startswith(f'/{o}/') for o in off)]
     deep = re.compile(r'/(matchups|teams)/[^/]+/$')
     news = re.compile(r'/(best-bets|run-it-back)/[^/]+/$')
     urls.sort(key=lambda u: (not news.search(u), bool(deep.search(u)), u))   # articles first (Dec 17), then site-wide pages
-    return urls[:MAX_URLS]
+    top = [u for u in urls if not deep.search(u)]
+    return (top + [u for u in urls if deep.search(u)][:DEEP_MAX])[:MAX_URLS]
 
 
 # every page URL lives in the index's child sitemaps (seo.SITEMAP_FILES); sitemap.xml itself was one

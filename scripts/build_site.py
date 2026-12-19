@@ -1039,6 +1039,17 @@ def write_seg_pages(template, sp):
         write_light(html, seg_pages.rel(sp, k))
 
 
+def odds_words(sp, section):
+    """Today's odds in plain words under the Odds board (front.odds_text; Chris, Dec 19: AI search can't read the board)."""
+    if section != 'odds':
+        return ''
+    try:
+        return front.odds_text(sp)
+    except Exception as e:   # noqa: BLE001  never takes the page down
+        print(f'odds text ({sp["key"]}): {e!r}')
+        return ''
+
+
 def sport_app_body(sp, section, after=''):
     """A section page's body: the app assets/sport.js draws into, then the
     How to read box where the page type has one. The Odds page opens with
@@ -1053,7 +1064,7 @@ def sport_app_body(sp, section, after=''):
             chips = f'<div class="fu-ft-row">{futures_pages.odds_pill("__ROOT__" + sp["slug"] + "/futures/")}</div>' + chips
     under = (bn + (bignums.ODDS_JS if bn else '') + bignums.top_moves([sp], '__ROOT__/')) if section == 'odds' else ''
     return (chips + (trends_tabs_html(sp, 'trends') if section == 'trends' else '') + f'<div id="sportApp" data-section="{section}"><div class="no-games-note">Loading&hellip;</div>'
-            f'<noscript>This page needs JavaScript.</noscript></div>' + under + after + how_to_read_html(sp, section)
+            f'<noscript>This page needs JavaScript.</noscript></div>' + under + after + odds_words(sp, section) + how_to_read_html(sp, section)
             + (front.running_tab() if section == 'trends' else ''))   # the Get the Tab lock's signup box
 
 

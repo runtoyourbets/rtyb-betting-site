@@ -952,6 +952,49 @@ def more_link(href, text, attrs=''):
     return f'<a class="fr-more" href="{esc(href)}"{attrs}>{text} &rarr;</a>'
 
 
+def odds_text(sp, now_utc=None, cap=40):
+    """Today's odds in plain words (Chris, Dec 19: for ChatGPT and Google, which don't run the page's scripts; lower on
+    the page, under the board). One line a game: the start, then each segment's favorite and line, the total and the
+    favorite's moneyline, the best price across the books as the board shows it."""
+    sport = Sport(sp)
+    now_utc = now_utc or datetime.now(timezone.utc)
+    today = now_utc.astimezone(ET).date().isoformat()
+    gs = sorted(today_lined(sport, today), key=lambda g: (g.get('start') or '', g['away']))
+    if not gs:
+        return ''
+    segs = [(x['key'], x['tag']) for x in sport.segments] + [('game', 'Game')]
+    rows = []
+    for g in gs[:cap]:
+        parts = []
+        for k, tag in segs:
+            mk = sport.market(today, g, k) or {}
+            f = fav_of(mk) if mk else None
+            bits = []
+            a = ((mk.get('ats') or {}).get(f) or {}) if f else {}
+            if a.get('line') is not None:
+                bits.append(f"{sport.code(g[f])} {signed(a['line'])}")
+            t = mk.get('total') or {}
+            if t.get('line') is not None:
+                bits.append(f"O/U {line_txt(t['line'])}")
+            ml = (mk.get('ml') or {}).get(f) if f else None
+            if isinstance(ml, (int, float)):
+                bits.append(f"{sport.code(g[f])} ML {price_txt(ml)}")
+            if bits:
+                parts.append(f"{tag}: {', '.join(bits)}")
+        if not parts:
+            continue
+        st = parse(g.get('start'))
+        when = st.astimezone(ET).strftime('%-I:%M %p ET') if st else ''
+        rows.append(f"<li><b>{esc(sport.code(g['away']))} at {esc(sport.code(g['home']))}</b>{', ' + when if when else ''}: {esc('; '.join(parts))}</li>")
+    if not rows:
+        return ''
+    day = datetime.fromisoformat(today).strftime('%A, %B %-d')
+    more = f' The first {cap} of {len(gs)} games.' if len(gs) > cap else ''
+    return (f'<section class="fr-sec odds-txt" id="odds-text"><div class="fr-head"><h2>{esc(sport.label)} odds today: {esc(day)}</h2></div>'
+            f'<p class="odds-txt-note">The best line across the books for each game, by segment.{more} Odds are subject to change.</p>'
+            f'<ul class="odds-txt-l">{"".join(rows)}</ul></section>')
+
+
 def today_lined(sport, today):
     """Today's games with a line (ET), postponed and canceled left out."""
     return [g for g in sport.games(today) if game_lined(sport, g) and g.get('state') not in ('postponed', 'canceled')]

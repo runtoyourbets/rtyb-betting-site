@@ -4981,6 +4981,13 @@
   .tv-intro { max-width: 760px; margin: 4px 0 14px; }
   .tv-intro p { margin: 0 0 10px; }
   .tv-h { margin: 26px 0 10px; font-family: var(--ff-display); font-size: var(--fs-section); font-weight: var(--fw-section); color: var(--text); }
+  /* a football TV page's game-day answer (Chris, Dec 19): today's games in one line, above the week */
+  .tv-today { margin: 0 0 18px; padding: var(--card-pad-y) var(--card-pad-x); background: var(--panel); border: 1px solid var(--card-border); border-radius: var(--card-radius); }
+  .tv-today .tv-h { margin-top: 0; }
+  .tv-ans { margin: 0; font-size: var(--fs-team); font-weight: var(--fw-team); color: var(--text); }
+  /* Odds pages: today's odds in plain words, under the board (Chris, Dec 19) */
+  .odds-txt-note { margin: 0 0 10px; font-size: var(--fs-price); color: var(--text-muted); }
+  .odds-txt-l { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: var(--fs-body); color: var(--text); }
   .tv-list { list-style: none; margin: 0; padding: 0 16px; background: var(--panel); border: 1px solid var(--card-border); border-radius: var(--card-radius); }
   .tv-row { display: grid; grid-template-columns: 104px minmax(0, 1.5fr) minmax(0, 1fr); gap: 4px 16px; align-items: center; padding: 11px 0; border-top: 1px solid var(--border-soft); font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-body); color: var(--text); }
   .tv-row:first-child { border-top: 0; }
