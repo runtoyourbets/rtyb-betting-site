@@ -219,14 +219,14 @@
     "value": "ncaab:401911268"
    },
    {
+    "label": "NCAAB · Providence at Syracuse · 12:00 PM ET",
+    "trends": 5,
+    "value": "ncaab:401909540"
+   },
+   {
     "label": "NCAAB · Seton Hall at Georgetown · 12:00 PM ET",
     "trends": 5,
     "value": "ncaab:401920571"
-   },
-   {
-    "label": "NCAAB · Syracuse at Providence · 12:00 PM ET",
-    "trends": 5,
-    "value": "ncaab:401909540"
    },
    {
     "label": "NCAAF · Iowa at Tennessee · 12:00 PM ET",
@@ -922,14 +922,14 @@
     "value": "ncaab:401911268"
    },
    {
+    "label": "Providence at Syracuse · 12:00 PM ET",
+    "trends": 5,
+    "value": "ncaab:401909540"
+   },
+   {
     "label": "Seton Hall at Georgetown · 12:00 PM ET",
     "trends": 5,
     "value": "ncaab:401920571"
-   },
-   {
-    "label": "Syracuse at Providence · 12:00 PM ET",
-    "trends": 5,
-    "value": "ncaab:401909540"
    },
    {
     "label": "Ball State at Miami (OH) · 1:00 PM ET",

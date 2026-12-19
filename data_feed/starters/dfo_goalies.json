@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-19T16:12Z",
+ "fetched": "2026-12-19T17:21Z",
  "days": {
   "2026-12-19": [
    {
@@ -65,8 +65,8 @@
     },
     "hg": {
      "name": "Logan Thompson",
-     "status": "likely",
-     "news": "Thompson is expected to start Saturday vs. the Blues.",
+     "status": "confirmed",
+     "news": "Thompson will start Saturday vs. the Blues.",
      "src": "Sammi Silber"
     }
    },
@@ -76,15 +76,15 @@
     "start": "2026-12-20T00:00:00.000Z",
     "ag": {
      "name": "Anton Forsberg",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "likely",
+     "news": "Forsberg was the first goalie off the ice at the Kings' morning skate.",
+     "src": "Mark Scheig"
     },
     "hg": {
      "name": "Jet Greaves",
-     "status": "likely",
-     "news": "Greaves is in the starter's crease at the Blue Jackets' morning skate.",
-     "src": "Mark Scheig"
+     "status": "confirmed",
+     "news": "Greaves will start Saturday vs. the Kings.",
+     "src": "Aaron Portzline"
     }
    },
    {
@@ -110,9 +110,9 @@
     "start": "2026-12-20T00:00:00.000Z",
     "ag": {
      "name": "Jake Oettinger",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Oettinger will start in Winnipeg on Saturday.",
+     "src": "Mike Heika"
     },
     "hg": {
      "name": "Stuart Skinner",
@@ -126,10 +126,10 @@
     "home": "TOR",
     "start": "2026-12-20T00:00:00.000Z",
     "ag": {
-     "name": "Andrei Vasilevskiy",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "name": "Dennis Hildeby",
+     "status": "confirmed",
+     "news": "Hildeby will start Saturday in Toronto.",
+     "src": "Terry Koshan"
     },
     "hg": {
      "name": "Anthony Stolarz",
@@ -196,7 +196,7 @@
     "home": "DET",
     "start": "2026-12-20T22:00:00.000Z",
     "ag": {
-     "name": "Andrei Vasilevskiy",
+     "name": "Dennis Hildeby",
      "status": "projected",
      "news": null,
      "src": null

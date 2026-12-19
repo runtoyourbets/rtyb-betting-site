@@ -12704,6 +12704,66 @@
    "tier": "B",
    "units": 0.885
   },
+  "ncaab|401911268|1h|ats|home": {
+   "against": 0,
+   "agree": 7,
+   "align": "Aligned",
+   "away": "mercyhurst-lakers",
+   "close": {
+    "line": -8.5,
+    "price": -105
+   },
+   "clv": -0.053,
+   "clv_line": 0.0,
+   "date": "2026-12-19",
+   "evidence": [
+    "E1",
+    "E4",
+    "E3",
+    "E6",
+    "E1",
+    "E3",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 9,
+   "game": "401911268",
+   "home": "st-bonaventure-bonnies",
+   "id": "ncaab|401911268|1h|ats|home",
+   "line": -8.5,
+   "lines": [
+    "MERC 1H ats, season badge 25% (3-9) +5.39u",
+    "MERC 1H ats, 5 straight L",
+    "MERC 1H ats, Last 10 30% (3-7) +3.64u"
+   ],
+   "mkt": "ats",
+   "net": 9,
+   "other": null,
+   "pick": "SBU 1H Spread -8.5",
+   "posted": "2026-12-19T05:05Z",
+   "price": -130,
+   "says": [
+    "MERC has covered the 1st-half spread in just 3 of 12 this season (25%).",
+    "MERC has failed to cover 5 straight 1st-half spreads.",
+    "SBU has covered the 1st-half spread in 8 of 12 this season.",
+    "Matchup: SBU usually covers the 1st half and MERC usually doesn't (Mismatch).",
+    "MERC has covered the 1st-half spread in just 3 of its last 10 (30%).",
+    "SBU has covered the 1st-half spread in 7 of its last 10 (70%).",
+    "MERC has covered the 1st-half spread in just 2 of 10 on the road."
+   ],
+   "seg": "1h",
+   "sel": "home",
+   "sport": "ncaab",
+   "start": "2026-12-19T17:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider",
+    "Hot",
+    "Road Weary"
+   ],
+   "tier": "A"
+  },
   "ncaab|401911314|game|ats|home": {
    "against": 2,
    "agree": 4,
@@ -25480,6 +25540,60 @@
    ],
    "tier": "B",
    "units": -1.0
+  },
+  "ncaaf|401874296|game|total|lo": {
+   "against": 1,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "iowa-hawkeyes",
+   "close": {
+    "line": 36.5,
+    "price": -105
+   },
+   "clv": 0.0,
+   "clv_line": 0.0,
+   "date": "2026-12-19",
+   "evidence": [
+    "E1",
+    "E1",
+    "E4",
+    "E2"
+   ],
+   "evidence_against": [
+    "E8"
+   ],
+   "for": 6,
+   "game": "401874296",
+   "home": "tennessee-volunteers",
+   "id": "ncaaf|401874296|game|total|lo",
+   "line": 36.5,
+   "lines": [
+    "IOWA GAME total, season badge 82% (9-2) +6.54u",
+    "TENN GAME total, season badge 82% (9-2) +6.34u",
+    "TENN GAME total, 4 straight U"
+   ],
+   "mkt": "total",
+   "net": 5,
+   "other": "Season scoring averages project 42.5, against a total of 36.5.",
+   "pick": "Game Under 36.5",
+   "posted": "2026-12-18T20:21Z",
+   "price": -105,
+   "says": [
+    "IOWA has gone Under in 9 of 11 this season (82%).",
+    "TENN has gone Under in 9 of 11 this season (82%).",
+    "Matchup: both teams lean Under (Lockdown).",
+    "TENN has gone Under in 4 straight games."
+   ],
+   "seg": "game",
+   "sel": "lo",
+   "sport": "ncaaf",
+   "start": "2026-12-19T17:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Rider"
+   ],
+   "tier": "B"
   },
   "ncaaf|401874403|1h|ml|away": {
    "against": 0,
@@ -40554,6 +40668,115 @@
    ],
    "tier": "A",
    "units": -1.0
+  },
+  "nhl|2026020567|1p|ml|home": {
+   "against": 1,
+   "agree": 5,
+   "align": "Mixed",
+   "away": "BOS",
+   "close": {
+    "line": null,
+    "price": -160
+   },
+   "clv": -0.0142,
+   "date": "2026-12-19",
+   "evidence": [
+    "E4",
+    "E5",
+    "E3",
+    "E6",
+    "E9"
+   ],
+   "evidence_against": [
+    "E9"
+   ],
+   "for": 7,
+   "game": "2026020567",
+   "home": "NJ",
+   "id": "nhl|2026020567|1p|ml|home",
+   "line": null,
+   "lines": [
+    "NJ 1P ml, 6 straight W",
+    "League: Back big favorites 68% (87-41) +8.32u",
+    "NJ 1P ml, Last 10 90% (9-1) +5.11u"
+   ],
+   "mkt": "ml",
+   "net": 6,
+   "other": "With DiPietro in goal, BOS is 5-2 in 1st periods.",
+   "pick": "NJ 1P ML",
+   "posted": "2026-12-19T05:05Z",
+   "price": -170,
+   "says": [
+    "NJ has won 6 straight 1st periods.",
+    "League trend: backing big favorites is 87-41 (68%) this season.",
+    "NJ has won the 1st period in 9 of its last 10 (90%).",
+    "NJ has won the 1st period in 10 of 13 at home.",
+    "With Hellebuyck in goal, NJ is 11-3 in 1st periods."
+   ],
+   "seg": "1p",
+   "sel": "home",
+   "sport": "nhl",
+   "start": "2026-12-19T17:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider",
+    "Hot",
+    "Home Cooking"
+   ],
+   "tier": "A"
+  },
+  "nhl|2026020567|1p|total|hi": {
+   "against": 0,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "BOS",
+   "close": {
+    "line": 1.5,
+    "price": -140
+   },
+   "clv": 0.0,
+   "clv_line": 0.0,
+   "date": "2026-12-19",
+   "evidence": [
+    "E1",
+    "E3",
+    "E2",
+    "E8"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "2026020567",
+   "home": "NJ",
+   "id": "nhl|2026020567|1p|total|hi",
+   "line": 1.5,
+   "lines": [
+    "NJ 1P total, leans O 21 of 35",
+    "NJ 1P total, Last 10 70% (7-3) +2.16u",
+    "Fireworks 1P total"
+   ],
+   "mkt": "total",
+   "net": 4,
+   "other": null,
+   "pick": "1P Over 1.5",
+   "posted": "2026-12-19T05:05Z",
+   "price": -140,
+   "says": [
+    "NJ has gone Over in the 1st period in 21 of 35 this season.",
+    "Matchup: both teams lean Over in the 1st period (Fireworks).",
+    "NJ has gone Over in the 1st period in 7 of its last 10 (70%).",
+    "Season scoring averages project 2.1 in the 1st period, against a total of 1.5."
+   ],
+   "seg": "1p",
+   "sel": "hi",
+   "sport": "nhl",
+   "start": "2026-12-19T17:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Hot"
+   ],
+   "tier": "B"
   }
  },
  "v": 2
