@@ -2576,6 +2576,13 @@ LEAN_JS = '''<script>
     groups().forEach(function(g) { if (mine(g) && !g.closest('.fv-results')) g.classList.add('hsw-off'); });
     fv.querySelectorAll(kind === 'sport' ? '[data-tm-sport]' : '[data-tm-seg]').forEach(function(b) { if (b.parentElement) b.parentElement.classList.add('hsw-off'); });
   }
+  function none(sec, on, v) {   // nothing for the pick: the heading and one line
+    sec.classList.toggle('hsw-none', on);
+    if (!on) return;
+    var nm = (bar.querySelector('[data-hsw="' + v + '"]') || {}).textContent || '';
+    var h = sec.querySelector('.fr-head, .sl-headline');
+    if (h) h.setAttribute('data-hsw-msg', 'No ' + nm.trim() + ' here right now.');
+  }
   function apply(v) {
     if (!bar) return;
     bar.querySelectorAll('[data-hsw]').forEach(function(b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-hsw') === v)); });
@@ -2583,7 +2590,7 @@ LEAN_JS = '''<script>
     groups().forEach(function(g) {
       if (!mine(g)) return;
       var sec = g.closest('.fv > div'), b = g.querySelector('[data-pick="' + v + '"]');
-      if (sec) sec.classList.toggle('hsw-none', !b && v !== 'all');
+      if (sec) none(sec, !b && v !== 'all', v);
       if (b && b.getAttribute('aria-pressed') !== 'true') b.click();
       else if (!b && v === 'all') { var f = g.querySelector('[data-pick]'); if (f && f.getAttribute('aria-pressed') !== 'true') f.click(); }
     });
@@ -2591,7 +2598,7 @@ LEAN_JS = '''<script>
     if (tm && tm.getAttribute('aria-pressed') !== 'true') tm.click();
     if (kind === 'sport') {   // Best Bets: that sport's cards only; none, no section
       fv.querySelectorAll('.fv-bb .bb-card').forEach(function(c) { var sp = (c.getAttribute('data-sp') || '').toLowerCase(); c.hidden = v !== 'all' && sp && sp !== v; });
-      var bb = fv.querySelector('.fv-bb'); if (bb) bb.classList.toggle('hsw-none', v !== 'all' && !fv.querySelector('.fv-bb .bb-card:not([hidden])'));
+      var bb = fv.querySelector('.fv-bb'); if (bb) none(bb, v !== 'all' && !fv.querySelector('.fv-bb .bb-card:not([hidden])'), v);
     }
     try { localStorage.setItem('rtyb-hsw-' + kind, v); } catch (e) {}
   }
