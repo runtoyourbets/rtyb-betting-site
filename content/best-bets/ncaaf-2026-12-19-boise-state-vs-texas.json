@@ -6,7 +6,7 @@
  "away": "boise-state-broncos",
  "home": "texas-longhorns",
  "start": "2026-12-19T20:30Z",
- "status": "draft",
+ "status": "live",
  "headline": "College Football Playoff First Round Game Best Bets: Boise State vs Texas Picks & Predictions (Dec 19)",
  "dek": "Boise State visits Texas in the College Football Playoff first round, and the Texas 1st quarter spread has dropped from 6.5 to 4.5 since the open.",
  "summary": [
@@ -14,17 +14,33 @@
   "The money moved toward Boise State: the 1st quarter spread fell from 6.5 to 4.5 and the 1st half spread from 11.5 to 10.5.",
   "Both teams start fast. Texas won the 1st quarter 82% as favorites, and Boise State won the 1st half 92% this season."
  ],
- "take": "This is a College Football Playoff first round game, and Texas is at home. Boise State makes the trip. The full-game spread opened at Texas -20.5 and sits at -17.5 now. That is 3 points of movement toward Boise State before kickoff.\n\nThe early segments tell the same story. The 1st quarter spread dropped from 6.5 to 4.5. Boise State's 1st quarter moneyline went from +460 to +330. In the 1st half, the spread slid from 11.5 to 10.5, and Boise State's moneyline went from +680 to +480. The money has come in on Boise State across every early market.\n\nThe script hinges on who lands the first punch. Boise State won the 1st quarter in 9 of 11 games and the 1st half in 12 of 13. Texas won the 1st quarter 9-2 and the 1st half 9-1 as favorites. Something has to give. Keep one thing in mind: Boise State built those numbers almost entirely as a favorite (12 of 13 games). This week it is the underdog.\n\nThe 1st quarter total has not moved off 10.5. The 1st half total ticked down from 27.5 to 26.5. The market sees Texas controlling the pace, even with the spread money going the other way.",
+ "take": "This sets up as a clash between two fast-starting teams, though context matters. Boise State won the first quarter in 9 of 11 games and the first half in 12 of 13, while Texas went 9-2 in the first quarter and 9-1 in the first half as favorites. The key difference is that Boise State built those numbers almost entirely as a favorite (12 of 13 games), and this week represents a massive step up in class from the Pac-12 and Mountain West against an SEC power.\n\nBoise State deserves credit for going 3-1 in non-conference play, including a solid win over Memphis and a tough loss to Oregon, and the Broncos have led at the break in every game outside of Memphis. Even so, facing a stout Texas defense on the road is a completely different test. Outside of giving up 30 to Georgia, the Longhorns have routinely stifled opponents, holding teams to three, six, and seven points in several wins and dominating non-conference play. At home in Austin, they have been relentless, jumping out 31-3 on Arkansas, shutting down opponents early, and holding even Florida and Oklahoma to 10 and seven points despite losing those games.\n\nEven with the market leaning toward a slower start and skepticism around Arch Manning, Texas has the talent and home-field edge to dictate early action. As for Boise State's first-half team total of 7.5, that number looks like a trap designed to bait bettors into taking the Over simply because the Broncos cleared it all season as a favorite. Stepping up against a stout Texas defense on the road in Austin is a completely different test, and leaning toward the Under 7.5 is the smarter play.",
  "angle": "### How the 1st quarter plays\n\nThe 1st quarter spread is Texas -4.5 at -105 at DraftKings, with Boise State +4.5 at -112 at FanDuel. Both teams covered the 1st quarter spread 9-4 (69%) this season. Texas covered it 8-3 (73%) as favorites. Boise State won the 1st quarter 82% of the time, the best start rate on the board.\n\nThe 1st quarter total hasn't moved off 10.5. The Under is -115 and the Over is even money at FanDuel. Boise State went Over the 1st quarter total 6-7 (46%). Texas went 5-6 (45%) as favorites. Neither team pushes this number hard early.\n\n### How the 1st half plays\n\nTexas won the 1st half 9-1 (90%) as favorites. Boise State won it 12-1 (92%) this season. Against the 10.5 spread, Boise State covered the 1st half 8-5 (62%). Texas covered 7-4 (64%) as favorites. The line has dropped a point from 11.5, and Boise State's 1st half moneyline went from +680 to +480.\n\nThe 1st half total sits at 26.5, down from 27.5. Boise State went Over the 1st half total 8-5 (62%). Texas went Under 7-4 (64%) as favorites. The Over is -122 and the Under is +105.\n\nThe full-game spread fell from 20.5 to 17.5. Added to the early numbers, that is the clearest signal in this game: the money has come in on Boise State in every segment.",
- "bets": [],
+ "bets": [
+  {
+   "seg": "1h",
+   "mk": "total",
+   "side": "under",
+   "line": 26.5,
+   "price": 105,
+   "u": 1
+  }
+ ],
  "bf_off": [],
- "image": null,
+ "image": {
+  "v": "mxtrx4k6",
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "alt": "The Texas Longhorns welcome the Boise State Broncos to Austin on Saturday for the CFP first round."
+ },
  "go_live": null,
  "show": "kickoff",
  "pin": false,
  "team_pages": true,
- "published": null,
- "updated": "2026-12-18T21:14:59Z",
+ "published": "2026-12-19T02:04:01Z",
+ "updated": "2026-12-19T02:04:01Z",
  "drafted": {
   "model": "claude-opus-5-5",
   "at": "2026-12-18T21:14:59Z",
