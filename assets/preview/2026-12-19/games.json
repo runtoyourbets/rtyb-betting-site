@@ -225,7 +225,7 @@
    },
    {
     "label": "NCAAB · Syracuse at Providence · 12:00 PM ET",
-    "trends": 6,
+    "trends": 5,
     "value": "ncaab:401909540"
    },
    {
@@ -510,7 +510,7 @@
    },
    {
     "label": "NCAAB · Gonzaga at Michigan State · 5:00 PM ET",
-    "trends": 5,
+    "trends": 4,
     "value": "ncaab:401921675"
    },
    {
@@ -590,7 +590,7 @@
    },
    {
     "label": "NHL · Los Angeles Kings at Columbus Blue Jackets · 7:00 PM ET",
-    "trends": 7,
+    "trends": 3,
     "value": "nhl:2026020572"
    },
    {
@@ -635,7 +635,7 @@
    },
    {
     "label": "NBA · Chicago Bulls at Dallas Mavericks · 8:00 PM ET",
-    "trends": 17,
+    "trends": 18,
     "value": "nba:401910147"
    },
    {
@@ -726,7 +726,7 @@
    },
    {
     "label": "Chicago Bulls at Dallas Mavericks · 8:00 PM ET",
-    "trends": 17,
+    "trends": 18,
     "value": "nba:401910147"
    },
    {
@@ -928,7 +928,7 @@
    },
    {
     "label": "Syracuse at Providence · 12:00 PM ET",
-    "trends": 6,
+    "trends": 5,
     "value": "ncaab:401909540"
    },
    {
@@ -1193,7 +1193,7 @@
    },
    {
     "label": "Gonzaga at Michigan State · 5:00 PM ET",
-    "trends": 5,
+    "trends": 4,
     "value": "ncaab:401921675"
    },
    {
@@ -1732,7 +1732,7 @@
    },
    {
     "label": "Los Angeles Kings at Columbus Blue Jackets · 7:00 PM ET",
-    "trends": 7,
+    "trends": 3,
     "value": "nhl:2026020572"
    },
    {

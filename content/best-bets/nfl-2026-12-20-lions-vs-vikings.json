@@ -18,13 +18,20 @@
  "angle": "### How the 1st quarter plays\n\nThe 1Q total opened at 9.5 and now sits at 7.5. That is a two-point drop in a market where every point matters. The Lions went Under the 1Q total in 9 of 13 games, a 69% rate. The Vikings were close to a coin flip, going Over 6-7. Minnesota has the edge in the spread column, covering the 1Q spread 8-5 (62%) and winning the 1st quarter 6-4.\n\n### How the 1st half plays\n\nThe 1H total moved from 23.5 to 22.5. Both teams have stayed low here. Detroit went Under the 1H total 9-4 (69%), and Minnesota matched that at 9-4 (69%). The Over sits at -115 and the Under at +106, so the price has moved along with the number.\n\nThe side is where the numbers split. The 1H spread holds at Vikings -2.5 (-118), Lions +2.5 (even). The Vikings covered the 1H spread 7-6 and won the half 7-6. The Lions covered the 1H spread 8-5 and won the 1st half 10-2. On the moneyline, Minnesota moved from -160 to -173 while Detroit moved from +135 to +146.\n\nThe Line Check moves point the same way on totals in both segments: down. On the sides, the money has flowed toward Minnesota, while Detroit's season-long 1st half record pushes back the other way.",
  "bets": [],
  "bf_off": [],
- "image": null,
+ "image": {
+  "v": "mxug4y15",
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "alt": "The NFC North takes center stage on Sunday Night Football when the Vikings host the Lions."
+ },
  "go_live": null,
  "show": "kickoff",
  "pin": false,
  "team_pages": true,
  "published": null,
- "updated": "2026-12-18T20:41:23Z",
+ "updated": "2026-12-19T13:21:57Z",
  "drafted": {
   "model": "claude-opus-5-5",
   "at": "2026-12-18T20:41:23Z"
