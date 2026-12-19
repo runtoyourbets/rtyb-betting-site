@@ -13653,12 +13653,13 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-19T20:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Over",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "ncaab|401911955|1h|ats|away": {
    "against": 0,
@@ -17614,6 +17615,60 @@
    ],
    "tier": "B",
    "units": 0.9091
+  },
+  "ncaab|401920714|game|total|hi": {
+   "against": 0,
+   "agree": 5,
+   "align": "Mixed",
+   "away": "southeast-missouri-state-redhawks",
+   "close": {
+    "line": 158.5,
+    "price": -105
+   },
+   "clv": -0.0116,
+   "clv_line": 3.0,
+   "date": "2026-12-19",
+   "evidence": [
+    "E1",
+    "E1",
+    "E3",
+    "E3",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 7,
+   "game": "401920714",
+   "home": "lipscomb-bisons",
+   "id": "ncaab|401920714|game|total|hi",
+   "line": 155.5,
+   "lines": [
+    "SEMO GAME total, season badge 80% (8-2) +5.36u",
+    "LIPS GAME total, season badge 75% (9-3) +5.24u",
+    "SEMO GAME total, Last 10 80% (8-2) +5.36u"
+   ],
+   "mkt": "total",
+   "net": 7,
+   "other": null,
+   "pick": "Game Over 155.5",
+   "posted": "2026-12-19T05:05Z",
+   "price": -110,
+   "says": [
+    "SEMO has gone Over in 8 of 10 this season (80%).",
+    "LIPS has gone Over in 9 of 12 this season (75%).",
+    "Matchup: both teams lean Over (Fireworks).",
+    "SEMO has gone Over in 8 of its last 10 (80%).",
+    "LIPS has gone Over in 8 of its last 10 (80%)."
+   ],
+   "seg": "game",
+   "sel": "hi",
+   "sport": "ncaab",
+   "start": "2026-12-19T22:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Hot"
+   ],
+   "tier": "A"
   },
   "ncaab|401920729|1h|ats|away": {
    "against": 1,
@@ -23086,6 +23141,64 @@
     "Rider"
    ],
    "tier": "A"
+  },
+  "ncaab|401924995|game|total|hi": {
+   "against": 3,
+   "agree": 5,
+   "align": "Mixed",
+   "away": "nicholls-colonels",
+   "close": {
+    "line": 139.5,
+    "price": -105
+   },
+   "clv": -0.0116,
+   "clv_line": 1.5,
+   "date": "2026-12-19",
+   "evidence": [
+    "E1",
+    "E4",
+    "E5",
+    "E3",
+    "E8"
+   ],
+   "evidence_against": [
+    "E1",
+    "E3"
+   ],
+   "for": 8,
+   "game": "401924995",
+   "home": "incarnate-word-cardinals",
+   "id": "ncaab|401924995|game|total|hi",
+   "line": 138.0,
+   "lines": [
+    "NICH GAME total, season badge 73% (8-3) +4.41u",
+    "NICH GAME total, 7 straight O",
+    "League: Over: conference games 61% (78-49) +23.62u"
+   ],
+   "mkt": "total",
+   "net": 5,
+   "other": "UIW has gone Under in 8 of 11 this season (73%).",
+   "pick": "Game Over 138",
+   "posted": "2026-12-19T05:05Z",
+   "price": -110,
+   "says": [
+    "NICH has gone Over in 8 of 11 this season (73%).",
+    "NICH has gone Over in 7 straight games.",
+    "League trend: conference games have gone Over, 78-49 (61%) this season.",
+    "NICH has gone Over in 8 of its last 10 (80%).",
+    "Season scoring averages project 144.6, against a total of 138."
+   ],
+   "seg": "game",
+   "sel": "hi",
+   "sport": "ncaab",
+   "start": "2026-12-19T22:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "B"
   },
   "ncaab|401925016|1h|total|hi": {
    "against": 0,
@@ -29070,6 +29183,56 @@
    ],
    "tier": "A",
    "units": 0.9091
+  },
+  "nfl|401873125|game|ats|away": {
+   "against": 0,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "sea",
+   "close": {
+    "line": -11.5,
+    "price": -105
+   },
+   "clv": 0.0,
+   "clv_line": 0.0,
+   "date": "2026-12-19",
+   "evidence": [
+    "E1",
+    "E5",
+    "E7"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401873125",
+   "home": "phi",
+   "id": "nfl|401873125|game|ats|away",
+   "line": -11.5,
+   "lines": [
+    "PHI GAME ats, season badge 23% (3-10) +6.32u",
+    "League: Back road favorites 56% (48-37) +8.48u",
+    "Due: league GAME ats away 33% lately vs 53% season"
+   ],
+   "mkt": "ats",
+   "net": 5,
+   "other": null,
+   "pick": "SEA Game Spread -11.5",
+   "posted": "2026-12-18T20:21Z",
+   "price": -105,
+   "says": [
+    "PHI has covered in just 3 of 13 this season (23%).",
+    "League trend: backing road favorites is 48-37 (56%) this season.",
+    "Due: league-wide, full-game road teams have hit 33% last week, against 53% on the season."
+   ],
+   "seg": "game",
+   "sel": "away",
+   "sport": "nfl",
+   "start": "2026-12-19T22:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Due"
+   ],
+   "tier": "B"
   },
   "nhl|2026020436|game|total|lo": {
    "against": 1,
