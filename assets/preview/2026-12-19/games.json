@@ -489,11 +489,6 @@
     "value": "ncaab:401920969"
    },
    {
-    "label": "NCAAB · Old Dominion at South Alabama · 4:30 PM ET",
-    "trends": 5,
-    "value": "ncaab:401911956"
-   },
-   {
     "label": "NCAAB · Quinnipiac at UCLA · 4:30 PM ET",
     "trends": 1,
     "value": "ncaab:401924862"
@@ -542,6 +537,11 @@
     "label": "NCAAB · Colorado at Purdue · 5:30 PM ET",
     "trends": 1,
     "value": "ncaab:401909768"
+   },
+   {
+    "label": "NCAAB · Old Dominion at South Alabama · 5:30 PM ET",
+    "trends": 5,
+    "value": "ncaab:401911956"
    },
    {
     "label": "NCAAB · Stephen F. Austin at UT Rio Grande Valley · 5:30 PM ET",
@@ -1172,11 +1172,6 @@
     "value": "ncaab:401920969"
    },
    {
-    "label": "Old Dominion at South Alabama · 4:30 PM ET",
-    "trends": 5,
-    "value": "ncaab:401911956"
-   },
-   {
     "label": "Quinnipiac at UCLA · 4:30 PM ET",
     "trends": 1,
     "value": "ncaab:401924862"
@@ -1220,6 +1215,11 @@
     "label": "Colorado at Purdue · 5:30 PM ET",
     "trends": 1,
     "value": "ncaab:401909768"
+   },
+   {
+    "label": "Old Dominion at South Alabama · 5:30 PM ET",
+    "trends": 5,
+    "value": "ncaab:401911956"
    },
    {
     "label": "Stephen F. Austin at UT Rio Grande Valley · 5:30 PM ET",
