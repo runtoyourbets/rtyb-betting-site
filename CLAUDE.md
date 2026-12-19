@@ -140,7 +140,10 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   Moves (biggest first, 2 a game, Cards | List on the site-wide rtyb-view, phones 5 then Show all 10), then Every Game: one
   grid a game (segments x Spread / Total / ML, NHL adds the 1P team totals), games with a move first (10, then More),
   the rest folded; college a conference picker. A past day grades each move: the side the market moved toward at the
-  closing line, Market Won / Market Lost / Push, and the day's tally. Dec 19 QA (Chris, options A + D): cards read open -> now
+  closing line, Won / Lost / Push (the Market squiggle, no word "market"; Chris Dec 19 evening), only once the day (football: the week)
+  is over (day_html graded); today shows Started / Final and no results; the record line and Updated time sit under the Top 10
+  cards; grid cells never carry results, the open line sits under the number with no word; college: All / Power / Mid-Majors /
+  each conference (optgroups) + a team search (data-tm); More games / Show all 10 are .lm-btn pills. Dec 19 QA (Chris, options A + D): cards read open -> now
   (no "from", no side word), a moved grid cell is gold (--chip-gold-*) with "open X" under the line; a line under each
   heading ("Lines update until games begin...") and Updated time; games 6 then More, 3 a row from 1200px; LM_V rewrites past days. No picks section (the badge does it). The badge is Market Up /
   Market Down (trend arrows, green / red); the popover: Open, Now, the move, moves like this, "See all {sport} line

@@ -3763,7 +3763,7 @@ __THEME_HEAD__
   .lm-view { display: inline-flex; gap: 6px; }
   .lm-conf { display: inline-flex; align-items: center; gap: 8px; }
   .lm-pick-in { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
-  .lm-tally { margin: 0 0 10px; font-family: var(--ff-body); font-size: var(--fs-body); color: var(--text-muted); }
+  .lm-tally { margin: 12px 0 0; font-family: var(--ff-body); font-size: var(--fs-body); color: var(--text-muted); }
   .lm-tally b { color: var(--text); font-weight: var(--fw-num); }
   .lm-page .tm-card { text-decoration: none; color: inherit; }
   .lm-page .tm-card:hover { border-color: var(--text-muted); }
@@ -3773,7 +3773,7 @@ __THEME_HEAD__
   .lm-top .tm-mv { display: flex; align-items: baseline; flex-wrap: wrap; }
   .lm-ar { color: var(--chip-gold-text); }
   .lm-lead { margin: 0 0 6px; max-width: 760px; font-family: var(--ff-body); font-size: var(--fs-body); color: var(--text-muted); }
-  .lm-upd { margin: 0 0 10px; font-family: var(--ff-body); font-size: var(--fs-price); color: var(--text-muted); }
+  .lm-upd { margin: 10px 0 0; font-family: var(--ff-body); font-size: var(--fs-price); color: var(--text-muted); }
   .lm-res { display: inline-flex; align-items: center; padding: 1px 8px; border-radius: 999px; border: 1px solid; font-family: var(--ff-body);
     font-size: var(--fs-label); font-weight: var(--fw-label); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--text); }
   .lm-hit { background: var(--win-bg); border-color: var(--win-line); }
@@ -3801,8 +3801,7 @@ __THEME_HEAD__
   .lm-now { font-size: var(--fs-body); color: var(--text-muted); white-space: nowrap; }
   .lm-mv { background: var(--chip-gold-bg); border: 1px solid var(--chip-gold-line); }   /* a moved cell (Chris, Dec 19: option D) */
   .lm-mv .lm-now { color: var(--text); font-weight: var(--fw-num); }
-  .lm-fr { font-size: var(--fs-label); color: var(--text-muted); }
-  .lm-c .lm-res { margin-top: 2px; padding: 0 6px; }
+  .lm-fr { font-size: var(--fs-label); color: var(--text-muted); }   /* the open line, smaller, no word (Chris, Dec 19) */
   .lm-none { color: var(--text-muted); background: none; }
   .lm-qnote { margin: 8px 0 0; font-family: var(--ff-body); font-size: var(--fs-price); color: var(--text-muted); }
   .lm-quietbox { margin-top: 12px; }
@@ -3818,9 +3817,19 @@ __THEME_HEAD__
     .lm-page .fr-head .lm-view, .lm-page .fr-head .lm-conf { margin-left: 0; }
     .lm-page:not(.lm-list) .lm-topsec .lm-cards:not(.lm-open) .tm-card:nth-child(n+6) { display: none; }   /* phones: 5, then Show all 10 */
   }
-  .lm-all10 { display: none; background: none; border: 0; padding: 8px 0 0; cursor: pointer; }
-  .lm-all10[hidden] { display: none !important; }
-  @media (max-width: 640px) { .lm-page:not(.lm-list) .lm-all10 { display: inline-block; } }
+  /* More games / Show all 10: the site's outlined pill, centered (Chris, Dec 19: the bare button looked broken) */
+  .lm-btn { display: block; margin: 12px auto 0; padding: 8px 20px; border-radius: 999px; background: var(--panel); border: 1px solid var(--card-border);
+    color: var(--accent-purple-text); font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-team); cursor: pointer; }
+  .lm-btn:hover { border-color: var(--accent-purple-text); }
+  .lm-btn[hidden] { display: none !important; }
+  .lm-all10 { display: none; }
+  @media (max-width: 640px) { .lm-page:not(.lm-list) .lm-all10 { display: block; } }
+  .lm-res { gap: 4px; }
+  .lm-sq { flex: none; }
+  .lm-filt { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-left: auto; }
+  .lm-q { min-width: 0; width: 190px; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--card-border); background: var(--cell);
+    color: var(--text); font-family: var(--ff-body); font-size: var(--fs-body); }
+  @media (max-width: 640px) { .lm-filt { margin-left: 0; width: 100%; } .lm-filt > * { flex: 1 1 140px; width: auto; } }
   @media (min-width: 900px) {
     .tm-cards { grid-template-columns: repeat(5, minmax(0, 1fr)); }
     .tm-card { justify-items: start; }

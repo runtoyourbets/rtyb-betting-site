@@ -7,7 +7,7 @@ football across 3 or 7, hockey and baseball totals 0.5+, prices 4%+ (hockey's 1s
 Every day with odds gets {slug}/line-moves/days/{day}.json ({day, label, html}), rendered here once: the day's
 Top 10 Line Moves (biggest first, 2 a game at most; Cards | List), then every game as one fixed grid (segments x
 Spread · Total · Moneyline; NHL adds the 1st period team totals), games with a move first (10, then More), the rest
-folded. A past day grades each move: did the side the market moved toward win at the closing line (Market Won / Market Lost /
+folded. A past day grades each move: did the side the market moved toward win at the closing line (Won / Lost /
 Push), and the day's tally. College: a conference picker over the games. {slug}/line-moves/days.json lists the days
 for the date bar. Today's page is plain HTML (Google and AI search read it); the date bar swaps in another day's html.
 Last season's days come from the saved odds files (each has the open, the close and the scores).
@@ -35,7 +35,7 @@ TOP = 10
 PER_GAME = 2
 RECENT = 3   # days before today rewritten every run (late finals, regrades)
 AHEAD = 8
-LM_V = 2   # the day files' look; a new number rewrites every past day once
+LM_V = 3   # the day files' look; a new number rewrites every past day once
 
 
 def esc(s):
@@ -189,6 +189,7 @@ def day_games(sp, doc, d, recs):
         out.append({'id': str(g['id']), 'a': a, 'h': h, 'as': g['away'], 'hs': g['home'], 'st': g.get('start'), 'final': final,
                     'sc': score.get('game'), 'na': linecheck.nickname(ta) or a, 'nh': linecheck.nickname(th) or h,
                     'ca': ta.get('conference') or '', 'ch': th.get('conference') or '', 'm': keep,
+                    'fa': ta.get('name') or ta.get('school') or '', 'fh': th.get('name') or th.get('school') or '',
                     'la': _logo_info(doc, g['away']), 'lh': _logo_info(doc, g['home'])})
     out.sort(key=lambda x: (x['st'] or '', x['a']))
     return out
@@ -216,7 +217,10 @@ def logo(key, slug, code, info, size, root):
     return f'<span class="team-badge" style="width:{size}px;height:{size}px;background:#{hexc};color:{fg}">{esc(code)}</span>'
 
 
-RES = {'W': ('lm-hit', 'Market Won'), 'L': ('lm-miss', 'Market Lost'), 'P': ('lm-push', 'Push')}
+RES = {'W': ('lm-hit', 'Won'), 'L': ('lm-miss', 'Lost'), 'P': ('lm-push', 'Push')}
+# the Market persona's squiggle (bettor_types.ICON['market']): a graded move, Chris Dec 19
+SQUIG = ('<svg class="lm-sq" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" '
+         'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>')
 
 
 def toward(g, m, x):
@@ -244,7 +248,7 @@ def toward(g, m, x):
 
 def res_chip(x):
     res = RES.get(x.get('res')) if x.get('d') else None
-    return f'<span class="lm-res {res[0]}">{res[1]}</span>' if res else ''
+    return f'<span class="lm-res {res[0]}">{SQUIG}{res[1]}</span>' if res else ''
 
 
 def cell(g, m, x):
@@ -253,7 +257,7 @@ def cell(g, m, x):
     now, _, short = toward(g, m, x)
     if not x.get('d'):
         return f'<div class="lm-c"><span class="lm-now">{esc(now)}</span></div>'
-    return f'<div class="lm-c lm-mv"><span class="lm-now">{esc(now)}</span><span class="lm-fr">open {esc(short)}</span>{res_chip(x)}</div>'
+    return f'<div class="lm-c lm-mv"><span class="lm-now">{esc(now)}</span><span class="lm-fr">{esc(short)}</span></div>'
 
 
 def moved_game(g):
@@ -278,8 +282,11 @@ def game_grid(key, g, now, root):
     else:
         st = 'Started' if started(g['st'], now) else esc(when(g['st'], g.get('wk')))
     cf = f'|{conf_short(g["ca"])}|{conf_short(g["ch"])}|'
+    if key in sports.COLLEGE:
+        cf += ''.join(sorted({'g:p|' if is_power(key, c) else 'g:m|' for c in (g['ca'], g['ch']) if c}))
+    tm = ' '.join(str(v) for v in (g['a'], g['h'], g['na'], g['nh'], g.get('fa', ''), g.get('fh', ''))).lower()
     note = '' if moved_game(g) else '<p class="lm-qnote">No line moves.</p>'
-    return (f'<div class="st-card lm-game" id="g-{esc(g["id"])}" data-cf="{esc(cf)}">'
+    return (f'<div class="st-card lm-game" id="g-{esc(g["id"])}" data-cf="{esc(cf)}" data-tm="{esc(tm)}">'
             f'<div class="lm-gh">{logo(key, g["as"], g["a"], g["la"], 24, root)}<b>{esc(g["na"])}</b><span class="lm-at">at</span>'
             f'{logo(key, g["hs"], g["h"], g["lh"], 24, root)}<b>{esc(g["nh"])}</b><span class="lm-when">{st}</span></div>'
             f'<div class="lm-grid" style="--lm-n:{len(cs)}"><div class="lm-h lm-hs"></div>{head}{rows}</div>{note}</div>')
@@ -304,7 +311,7 @@ def top_moves(key, games):
     return keep
 
 
-def top_card(key, t, now, root, rank):
+def top_card(key, t, now, root, rank, graded=False):
     _, _, g, seg, m, x = t
     nowt, fr, _ = toward(g, m, x)
     up = x['d'] > 0
@@ -321,7 +328,7 @@ def top_card(key, t, now, root, rank):
             f'<span class="tm-top"><span class="lm-rank">{rank}</span><span class="bn-label">{esc(lab)}</span><span class="tm-when">{esc(whn)}</span></span>'
             f'<span class="tm-team">{who}</span>'
             f'<span class="tm-mv"><span class="tm-from">{esc(fr)}</span><span class="lm-ar" aria-label="to">&rarr;</span><span class="tm-to">{esc(nowt)}</span></span>'
-            + (f'<span class="lm-foot">{res_chip(x)}</span>' if res_chip(x) else '') + '</a>')
+            + (f'<span class="lm-foot">{res_chip(x)}</span>' if graded and res_chip(x) else '') + '</a>')
 
 
 def tally(games):
@@ -334,18 +341,30 @@ def tally(games):
     return w, l, p
 
 
+def is_power(key, conf):
+    import conferences
+    return conf_short(conf) in {conf_short(c) for c in conferences.POWER.get(key, [])}
+
+
 def conf_picker(key, games):
+    """College: the conference picker (All, the power group, the rest, then each conference) and a team search."""
     if key not in sports.COLLEGE:
         return ''
     import conferences
     cs = {conf_short(c) for g in games for c in (g['ca'], g['ch']) if c} - {''}
     power = [conf_short(c) for c in conferences.POWER.get(key, [])]
-    opts = [c for c in power if c in cs] + sorted(c for c in cs if c not in power)
-    return ('<label class="lm-conf"><span class="t-label">Conference</span><select class="conf-select" data-lm-conf>'
-            '<option value="">All conferences</option>' + ''.join(f'<option value="{esc(c)}">{esc(c)}</option>' for c in opts) + '</select></label>')
+    pw, mid = conferences.GROUPS.get(key, ('Power', 'Mid-Majors'))
+    p_opts = [c for c in power if c in cs]
+    m_opts = sorted(c for c in cs if c not in power)
+    og = lambda lab, xs: (f'<optgroup label="{esc(lab)}">' + ''.join(f'<option value="{esc(c)}">{esc(c)}</option>' for c in xs) + '</optgroup>') if xs else ''
+    return ('<div class="lm-filt"><select class="conf-select" data-lm-conf aria-label="Conference">'
+            f'<option value="">All conferences</option><option value="g:p">{esc(pw)}</option><option value="g:m">{esc(mid)}</option>'
+            + og(pw, p_opts) + og(mid, m_opts) + '</select>'
+            '<input type="search" class="lm-q" data-lm-q placeholder="Search a team" aria-label="Search a team" autocomplete="off"></div>')
 
 
-def day_html(sp, games, now, root='__ROOT__/'):
+def day_html(sp, games, now, root='__ROOT__/', graded=False):
+    """graded: the day (football: the week) is over; only then the results and the record show (Chris, Dec 19)."""
     key, name = sp['key'], sports.seo_name(sp)
     wk = weekly(sp)
     unit = 'week' if wk else 'day'
@@ -356,16 +375,16 @@ def day_html(sp, games, now, root='__ROOT__/'):
         return f'<p class="tm-note">No {esc(name)} games with lines this {unit}.</p>'
     top = top_moves(key, games)
     w, l, p = tally(games)
-    done = all(g.get('final') for g in games)
+    done = graded
     rec = ''
-    if w + l + p:
+    if graded and w + l + p:
         pct = f' ({round(100 * w / (w + l))}%)' if w + l else ''
-        rec = (f'<p class="lm-tally">The market {on}: <b class="nw">{w}-{l}{"-" + str(p) if p else ""}</b>{pct}, '
+        rec = (f'<p class="lm-tally">Line moves {on}: <b class="nw">{w}-{l}{"-" + str(p) if p else ""}</b>{pct}, '
                f'graded at the closing line.</p>')
     games_word = 'games begin' if not wk else 'each game begins'
     if done:
         lead_top = ('The biggest line moves since the open, every quarter, half and full game, biggest first. '
-                    'Market Won means the side the line moved toward won at the closing line; Market Lost means it lost.')
+                    'Won means the side the line moved toward won at the closing line; Lost means it lost.')
         lead_g = 'Every game with its closing line. A gold cell moved enough to count; the number under it is where it opened.'
         upd = ''
     else:
@@ -374,14 +393,14 @@ def day_html(sp, games, now, root='__ROOT__/'):
         lead_g = ('Every game with its line now. A gold cell moved enough to count; the number under it is where it opened. '
                   'Games with a move come first.')
         upd = f'<p class="lm-upd">Updated {now.astimezone(ET).strftime("%-I:%M %p ET")}</p>'
-    lead_top = f'<p class="lm-lead">{lead_top}</p>{upd}'
+    lead_top = f'<p class="lm-lead">{lead_top}</p>'
     lead_g = f'<p class="lm-lead">{lead_g}</p>'
-    cards = ''.join(top_card(key, t, now, root, i + 1) for i, t in enumerate(top))
+    cards = ''.join(top_card(key, t, now, root, i + 1, graded) for i, t in enumerate(top))
     view = ('<div class="lm-view" role="group" aria-label="View"><button type="button" class="seg-btn" data-lm-view="cards" aria-pressed="true">Cards</button>'
             '<button type="button" class="seg-btn" data-lm-view="list" aria-pressed="false">List</button></div>') if cards else ''
-    sec_top = (f'<section class="fr-sec lm-topsec" id="top-10"><div class="fr-head"><h2>Top 10 {esc(name)} Line Moves</h2>{view}</div>{lead_top}{rec}'
-               + (f'<div class="tm-cards lm-cards">{cards}</div>' + ('<button type="button" class="fr-more lm-all10" data-lm-all10>Show all 10</button>' if len(top) > 5 else '')
-                  if cards else f'<p class="tm-note">No line moves {on}.</p>') + '</section>')
+    sec_top = (f'<section class="fr-sec lm-topsec" id="top-10"><div class="fr-head"><h2>Top 10 {esc(name)} Line Moves</h2>{view}</div>{lead_top}'
+               + (f'<div class="tm-cards lm-cards">{cards}</div>' + ('<button type="button" class="lm-btn lm-all10" data-lm-all10>Show all 10</button>' if len(top) > 5 else '')
+                  if cards else f'<p class="tm-note">No line moves {on}.</p>') + rec + upd + '</section>')
     moved = [g for g in games if moved_game(g)]
     quiet = [g for g in games if not moved_game(g)]
     grids = ''.join(game_grid(key, g, now, root) for g in moved)
@@ -389,7 +408,7 @@ def day_html(sp, games, now, root='__ROOT__/'):
     fold = (f'<details class="lm-quietbox"><summary>{len(quiet)} game{"s" if len(quiet) != 1 else ""} with no line moves</summary>'
             f'<div class="lm-games">{qs}</div></details>') if quiet else ''
     sec_g = (f'<section class="fr-sec" id="games"><div class="fr-head"><h2>Every {esc(name)} Game</h2>{conf_picker(key, games)}</div>{lead_g}'
-             + (f'<div class="lm-games" data-lm-cap="6">{grids}</div><button type="button" class="fr-more lm-more" data-lm-more hidden>More games</button>'
+             + (f'<div class="lm-games" data-lm-cap="6">{grids}</div><button type="button" class="lm-btn lm-more" data-lm-more hidden>More games</button>'
                 if grids else f'<p class="tm-note">No games with line moves {on}.</p>')
              + fold + '</section>')
     return sec_top + sec_g
@@ -467,7 +486,8 @@ def write_days(sp, now, recs=None, root=ROOT):
                 os.remove(out)
             continue
         label = week_label(doc, used[0], used[-1]) if wk else u.strftime('%a, %b %-d')
-        body = {'day': k, 'label': label, 'v': LM_V, 'html': day_html(sp, games, now)}
+        over = (u + timedelta(days=6) if wk else u) < today
+        body = {'day': k, 'label': label, 'v': LM_V, 'html': day_html(sp, games, now, graded=over)}
         with open(out, 'w', encoding='utf-8') as fh:
             json.dump(body, fh, ensure_ascii=False, separators=(',', ':'))
         have.append(k)
@@ -511,10 +531,12 @@ def open_day(days, now, wk=False):
 JS = '''<script>(function(){var r=document.getElementById('lm');if(!r||!r.getAttribute('data-slug'))return;var box=r.querySelector('#lmDay'),root=r.getAttribute('data-root')||'/',slug=r.getAttribute('data-slug');
 var days=[],labels={},wk=r.hasAttribute('data-wk'),cur=r.getAttribute('data-day'),KEY='rtyb-view';
 function view(){var v='cards';try{v=localStorage.getItem(KEY)==='list'?'list':'cards';}catch(e){}r.classList.toggle('lm-list',v==='list');r.querySelectorAll('[data-lm-view]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-lm-view')===v));});}
-function cap(){var c=r.querySelector('.lm-games[data-lm-cap]'),sel=r.querySelector('[data-lm-conf]'),cf=sel?sel.value:'';
-if(c){var open=c.classList.contains('lm-open'),n=0;c.querySelectorAll('.lm-game').forEach(function(g){var ok=!cf||(g.getAttribute('data-cf')||'').indexOf('|'+cf+'|')>-1;if(ok)n++;g.hidden=!ok||(!open&&n>6);});
-var b=r.querySelector('[data-lm-more]');if(b)b.hidden=open||n<=6;}
-r.querySelectorAll('.lm-quietbox .lm-game').forEach(function(g){g.hidden=!!cf&&(g.getAttribute('data-cf')||'').indexOf('|'+cf+'|')<0;});}
+function cap(){var c=r.querySelector('.lm-games[data-lm-cap]'),sel=r.querySelector('[data-lm-conf]'),cf=sel?sel.value:'',qi=r.querySelector('[data-lm-q]'),q=qi?qi.value.trim().toLowerCase():'';
+function okg(g){return (!cf||(g.getAttribute('data-cf')||'').indexOf('|'+cf+'|')>-1)&&(!q||(g.getAttribute('data-tm')||'').indexOf(q)>-1);}
+if(c){var open=c.classList.contains('lm-open'),n=0;c.querySelectorAll('.lm-game').forEach(function(g){var ok=okg(g);if(ok)n++;g.hidden=!ok||(!open&&!q&&n>6);});
+var b=r.querySelector('[data-lm-more]');if(b)b.hidden=open||!!q||n<=6;}
+r.querySelectorAll('.lm-quietbox .lm-game').forEach(function(g){g.hidden=!okg(g);});
+var qb=r.querySelector('.lm-quietbox');if(qb&&q)qb.open=true;}
 function bar(){var i=days.indexOf(cur),p=r.querySelector('#lmPrev'),x=r.querySelector('#lmNext'),l=r.querySelector('#lmLabel');
 if(p)p.disabled=i<=0;if(x)x.disabled=i<0||i>=days.length-1;if(l&&cur){if(labels[cur])l.textContent=labels[cur];else if(!wk){var d=new Date(cur+'T12:00:00');l.textContent=d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});}}
 var inp=r.querySelector('#lmPick');if(inp&&days.length){inp.min=days[0];inp.max=wk?new Date(new Date(days[days.length-1]+'T12:00:00Z').getTime()+6*864e5).toISOString().slice(0,10):days[days.length-1];inp.value=cur;}}
@@ -526,6 +548,7 @@ if(t.hasAttribute('data-lm-view')){try{localStorage.setItem(KEY,t.getAttribute('
 if(t.hasAttribute('data-lm-more')){var c=r.querySelector('.lm-games[data-lm-cap]');if(c)c.classList.add('lm-open');cap();return;}
 var i=days.indexOf(cur);if(t.id==='lmPrev')go(days[i-1],1);else if(t.id==='lmNext')go(days[i+1],1);else if(t.id==='lmToday')go(r.getAttribute('data-day'),1);
 else if(t.id==='lmCal'){var inp=r.querySelector('#lmPick');try{inp.showPicker();}catch(e3){inp.focus();}}});
+r.addEventListener('input',function(e){if(e.target.matches('[data-lm-q]'))cap();});
 r.addEventListener('change',function(e){if(e.target.matches('[data-lm-conf]'))cap();if(e.target.id==='lmPick'&&e.target.value)go(e.target.value,1);});
 view();cap();bar();fetch(root+slug+'/line-moves/days.json',{cache:'no-cache'}).then(function(x){return x.ok?x.json():null;}).then(function(j){if(!j)return;days=j.days||[];labels=j.labels||{};
 var q=(location.search.match(/[?&]d=(\\d{4}-\\d{2}-\\d{2})/)||[])[1];if(q&&q!==cur)go(q,0);else bar();});})();</script>'''
@@ -542,7 +565,7 @@ def about(name):
     nm = '' if name == 'sports' else name + ' '
     faq = [('What is line movement?', f'A line moves when sportsbooks change a spread, total or price after it opens. This page shows every {nm}line that moved since the open, by segment.'),
            ('What counts as a line move here?', "A full-game spread or total moving 1.5 points or more, a half 1 point, a quarter half a point; in football any move across 3 or 7; hockey and baseball totals half a goal or run. A price counts at 4% or more in win chance with the book's cut taken out (2% on hockey's 1st period totals)."),
-           ('What do Market Won and Market Lost mean?', "On a past day, Market Won means the side the line moved toward won at the closing line; Market Lost means it lost. The day's record adds them up. It describes the market, not a guarantee."),
+           ('What do Won and Lost mean?', "Once a day is over (football: the week), Won means the side the line moved toward won at the closing line; Lost means it lost. The day's record adds them up. It describes the market, not a guarantee."),
            ('Why do betting lines move?', 'Books move a line when money comes in on one side, when news breaks (injuries, starters, weather) or when other books move. A move shows where the market is going, not who will win.')]
     return (f'<details class="how-to-read lm-about"><summary><h2>About {esc(nm)}line moves</h2><i class="htr-caret" aria-hidden="true">&#9662;</i></summary>'
             f'<p>Open is the first line we saved for the game; Now is the best line across the books. Lines update until each game begins.</p>'
