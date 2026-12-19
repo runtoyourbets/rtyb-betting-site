@@ -71,11 +71,12 @@ def started(st, now):
         return False
 
 
-def when(st):
+def when(st, wk=False):
+    """The start in ET; football weeks put the weekday first ("Sun 1:00 PM ET")."""
     if not st:
         return ''
     try:
-        return datetime.fromisoformat(st.replace('Z', '+00:00')).astimezone(ET).strftime('%-I:%M %p ET')
+        return datetime.fromisoformat(st.replace('Z', '+00:00')).astimezone(ET).strftime(('%a ' if wk else '') + '%-I:%M %p ET')
     except ValueError:
         return ''
 
@@ -276,7 +277,7 @@ def game_grid(key, g, now, root):
     if g.get('final') and g.get('sc'):
         st = f'Final &middot; {esc(g["a"])} {g["sc"][0]}-{g["sc"][1]} {esc(g["h"])}'
     else:
-        st = 'Started' if started(g['st'], now) else esc(when(g['st']))
+        st = 'Started' if started(g['st'], now) else esc(when(g['st'], g.get('wk')))
     cf = f'|{conf_short(g["ca"])}|{conf_short(g["ch"])}|'
     note = '' if moved_game(g) else '<p class="lm-qnote">No line moves.</p>'
     return (f'<div class="st-card lm-game" id="g-{esc(g["id"])}" data-cf="{esc(cf)}">'
@@ -316,7 +317,7 @@ def top_card(key, t, now, root, rank):
         who = (f'<span class="tm-logos">{logo(key, slug, code, info, 24, root)}</span><span class="tm-who">{esc(code)}</span>'
                f'<span class="tm-opp">{"vs " if up else "@ "}{esc(opp)}</span>')
     lab = f'{SEG.get(seg, seg)} {mk_short(key, "tt" if m.startswith("tt") else m)}'
-    whn = 'Final' if g.get('final') else ('Started' if started(g['st'], now) else when(g['st']))
+    whn = 'Final' if g.get('final') else ('Started' if started(g['st'], now) else when(g['st'], g.get('wk')))
     return (f'<a class="st-card tm-card lm-top" href="#g-{esc(g["id"])}">'
             f'<span class="tm-top"><span class="lm-rank">{rank}</span><span class="bn-label">{esc(lab)}</span><span class="tm-when">{esc(whn)}</span></span>'
             f'<span class="tm-team">{who}</span>'
@@ -347,21 +348,26 @@ def conf_picker(key, games):
 
 def day_html(sp, games, now, root='__ROOT__/'):
     key, name = sp['key'], sports.seo_name(sp)
+    wk = weekly(sp)
+    unit = 'week' if wk else 'day'
+    on = 'this week' if wk else 'on this day'
+    for g in games:
+        g['wk'] = wk
     if not games:
-        return f'<p class="tm-note">No {esc(name)} games with lines on this day.</p>'
+        return f'<p class="tm-note">No {esc(name)} games with lines this {unit}.</p>'
     top = top_moves(key, games)
     w, l, p = tally(games)
     rec = ''
     if w + l + p:
         pct = f' ({round(100 * w / (w + l))}%)' if w + l else ''
-        rec = (f'<p class="lm-tally">The market&rsquo;s side on this day: <b class="nw">{w}-{l}{"-" + str(p) if p else ""}</b>{pct}, '
+        rec = (f'<p class="lm-tally">The market&rsquo;s side {on}: <b class="nw">{w}-{l}{"-" + str(p) if p else ""}</b>{pct}, '
                f'graded at the closing line.</p>')
     cards = ''.join(top_card(key, t, now, root, i + 1) for i, t in enumerate(top))
     view = ('<div class="lm-view" role="group" aria-label="View"><button type="button" class="seg-btn" data-lm-view="cards" aria-pressed="true">Cards</button>'
             '<button type="button" class="seg-btn" data-lm-view="list" aria-pressed="false">List</button></div>') if cards else ''
     sec_top = (f'<section class="fr-sec lm-topsec" id="top-10"><div class="fr-head"><h2>Top 10 {esc(name)} Line Moves</h2>{view}</div>{rec}'
                + (f'<div class="tm-cards lm-cards">{cards}</div>' + ('<button type="button" class="fr-more lm-all10" data-lm-all10>Show all 10</button>' if len(top) > 5 else '')
-                  if cards else '<p class="tm-note">No line moves on this day.</p>') + '</section>')
+                  if cards else f'<p class="tm-note">No line moves {on}.</p>') + '</section>')
     moved = [g for g in games if moved_game(g)]
     quiet = [g for g in games if not moved_game(g)]
     grids = ''.join(game_grid(key, g, now, root) for g in moved)
@@ -370,16 +376,45 @@ def day_html(sp, games, now, root='__ROOT__/'):
             f'<div class="lm-games">{qs}</div></details>') if quiet else ''
     sec_g = (f'<section class="fr-sec" id="games"><div class="fr-head"><h2>Every {esc(name)} Game</h2>{conf_picker(key, games)}</div>'
              + (f'<div class="lm-games" data-lm-cap="10">{grids}</div><button type="button" class="fr-more lm-more" data-lm-more hidden>More games</button>'
-                if grids else '<p class="tm-note">No games with line moves on this day.</p>')
+                if grids else f'<p class="tm-note">No games with line moves {on}.</p>')
              + fold + '</section>')
     return sec_top + sec_g
 
 
 # ---------------------------------------------------------------- the days
 
+def weekly(sp):
+    return sp.get('schedule') == 'week'
+
+
+def week_key(dd):
+    """Football weeks run Tuesday to Monday: the key is the Tuesday."""
+    return dd - timedelta(days=(dd.weekday() - 1) % 7)
+
+
+def span(a, b):
+    if a == b:
+        return a.strftime('%b %-d')
+    return a.strftime('%b %-d') + '-' + (b.strftime('%-d') if a.month == b.month else b.strftime('%b %-d'))
+
+
+def week_label(doc, first, last):
+    """'Week 16 · Dec 17-21', 'Bowls · Dec 16-22', else the dates alone (last season)."""
+    name = ''
+    for w in doc.get('weeks') or []:
+        try:
+            ws, we = date.fromisoformat(w['start']), date.fromisoformat(w['end'])
+        except (KeyError, ValueError):
+            continue
+        if ws <= last and we >= first:
+            name = w.get('label') or ''
+            break
+    return (name + ' \u00b7 ' if name else '') + span(first, last)
+
+
 def write_days(sp, now, recs=None, root=ROOT):
     """Writes {slug}/line-moves/days/{day}.json (past days once, the last RECENT days and the week ahead every run)
-    and days.json. Returns [days]."""
+    and days.json. Football: one file a week (Tuesday to Monday, keyed by the Tuesday). Returns [keys]."""
     key, base = sp['key'], os.path.join(root, sp['slug'])
     doc = _read(os.path.join(base, 'sport.json' if key == 'nhl' else 'data.json'))
     if not doc:
@@ -388,37 +423,71 @@ def write_days(sp, now, recs=None, root=ROOT):
     today = now.astimezone(ET).date()
     odir, ddir = os.path.join(base, 'odds'), os.path.join(base, DIR, 'days')
     os.makedirs(ddir, exist_ok=True)
-    have = []
+    wk = weekly(sp)
+    units = {}
     for f in sorted(os.listdir(odir)) if os.path.isdir(odir) else []:
         if not re.fullmatch(r'\d{4}-\d{2}-\d{2}\.json', f):
             continue
-        d = f[:-5]
-        dd = date.fromisoformat(d)
+        dd = date.fromisoformat(f[:-5])
         if dd > today + timedelta(days=AHEAD):
             continue
-        out = os.path.join(ddir, f)
-        fresh = dd >= today - timedelta(days=RECENT)
+        units.setdefault(week_key(dd) if wk else dd, []).append(dd)
+    have, labels = [], {}
+    for u, dds in sorted(units.items()):
+        k = u.isoformat()
+        out = os.path.join(ddir, k + '.json')
+        fresh = max(dds) >= today - timedelta(days=RECENT)
         if os.path.exists(out) and not fresh:
-            have.append(d)
+            old = _read(out) or {}
+            have.append(k)
+            labels[k] = old.get('label') or ''
             continue
-        games = day_games(sp, doc, d, recs)
+        games, used = [], []
+        for dd in sorted(dds):
+            gs = day_games(sp, doc, dd.isoformat(), recs)
+            if gs:
+                games += gs
+                used.append(dd)
         if not games:
             if os.path.exists(out):
                 os.remove(out)
             continue
-        body = {'day': d, 'label': dd.strftime('%a, %b %-d'), 'html': day_html(sp, games, now)}
+        label = week_label(doc, used[0], used[-1]) if wk else u.strftime('%a, %b %-d')
+        body = {'day': k, 'label': label, 'html': day_html(sp, games, now)}
         with open(out, 'w', encoding='utf-8') as fh:
             json.dump(body, fh, ensure_ascii=False, separators=(',', ':'))
-        have.append(d)
-    have = sorted(set(have))
+        have.append(k)
+        labels[k] = label
+    if wk:   # the day files from before football went by weeks
+        for f in os.listdir(ddir):
+            if f.endswith('.json') and f[:-5] not in have:
+                os.remove(os.path.join(ddir, f))
+    today_k = (week_key(today) if wk else today).isoformat()
+    out = {'days': have, 'today': today_k}
+    if wk:
+        out['weekly'] = True
+        out['labels'] = labels
     with open(os.path.join(base, DIR, 'days.json'), 'w', encoding='utf-8') as fh:
-        json.dump({'days': have, 'today': today.isoformat()}, fh, separators=(',', ':'))
+        json.dump(out, fh, ensure_ascii=False, separators=(',', ':'))
     return have
 
 
-def open_day(days, now):
-    """The day the page opens on: today if it has games, else the next day with games, else the last."""
-    today = now.astimezone(ET).date().isoformat()
+def unit_games(sp, doc, k, recs):
+    """The games of a day, or of a football week (Tuesday k to Monday)."""
+    if not weekly(sp):
+        return day_games(sp, doc, k, recs)
+    d0, out = date.fromisoformat(k), []
+    for i in range(7):
+        out += day_games(sp, doc, (d0 + timedelta(days=i)).isoformat(), recs)
+    for g in out:
+        g['wk'] = True
+    return out
+
+
+def open_day(days, now, wk=False):
+    """The day (football: the week) the page opens on: today's if it has games, else the next, else the last."""
+    td = now.astimezone(ET).date()
+    today = (week_key(td) if wk else td).isoformat()
     later = [d for d in days if d >= today]
     return later[0] if later else (days[-1] if days else today)
 
@@ -426,16 +495,16 @@ def open_day(days, now):
 # ---------------------------------------------------------------- the pages
 
 JS = '''<script>(function(){var r=document.getElementById('lm');if(!r||!r.getAttribute('data-slug'))return;var box=r.querySelector('#lmDay'),root=r.getAttribute('data-root')||'/',slug=r.getAttribute('data-slug');
-var days=[],cur=r.getAttribute('data-day'),KEY='rtyb-view';
+var days=[],labels={},wk=r.hasAttribute('data-wk'),cur=r.getAttribute('data-day'),KEY='rtyb-view';
 function view(){var v='cards';try{v=localStorage.getItem(KEY)==='list'?'list':'cards';}catch(e){}r.classList.toggle('lm-list',v==='list');r.querySelectorAll('[data-lm-view]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-lm-view')===v));});}
 function cap(){var c=r.querySelector('.lm-games[data-lm-cap]'),sel=r.querySelector('[data-lm-conf]'),cf=sel?sel.value:'';
 if(c){var open=c.classList.contains('lm-open'),n=0;c.querySelectorAll('.lm-game').forEach(function(g){var ok=!cf||(g.getAttribute('data-cf')||'').indexOf('|'+cf+'|')>-1;if(ok)n++;g.hidden=!ok||(!open&&n>10);});
 var b=r.querySelector('[data-lm-more]');if(b)b.hidden=open||n<=10;}
 r.querySelectorAll('.lm-quietbox .lm-game').forEach(function(g){g.hidden=!!cf&&(g.getAttribute('data-cf')||'').indexOf('|'+cf+'|')<0;});}
 function bar(){var i=days.indexOf(cur),p=r.querySelector('#lmPrev'),x=r.querySelector('#lmNext'),l=r.querySelector('#lmLabel');
-if(p)p.disabled=i<=0;if(x)x.disabled=i<0||i>=days.length-1;if(l&&cur){var d=new Date(cur+'T12:00:00');l.textContent=d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});}
-var inp=r.querySelector('#lmPick');if(inp&&days.length){inp.min=days[0];inp.max=days[days.length-1];inp.value=cur;}}
-function go(d,push){if(!d)return;if(days.length&&days.indexOf(d)<0){var after=days.filter(function(x){return x>=d;});d=after[0]||days[days.length-1];}
+if(p)p.disabled=i<=0;if(x)x.disabled=i<0||i>=days.length-1;if(l&&cur){if(labels[cur])l.textContent=labels[cur];else if(!wk){var d=new Date(cur+'T12:00:00');l.textContent=d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});}}
+var inp=r.querySelector('#lmPick');if(inp&&days.length){inp.min=days[0];inp.max=wk?new Date(new Date(days[days.length-1]+'T12:00:00Z').getTime()+6*864e5).toISOString().slice(0,10):days[days.length-1];inp.value=cur;}}
+function go(d,push){if(!d)return;if(days.length&&days.indexOf(d)<0){if(wk){var bef=days.filter(function(x){return x<=d;});d=bef[bef.length-1]||days[0];}else{var after=days.filter(function(x){return x>=d;});d=after[0]||days[days.length-1];}}
 fetch(root+slug+'/line-moves/days/'+d+'.json',{cache:'no-cache'}).then(function(x){return x.ok?x.json():null;}).then(function(j){if(!j)return;cur=d;box.innerHTML=j.html.split('__RO'+'OT__/').join(root);
 if(push)history.replaceState(null,'',location.pathname+(d===r.getAttribute('data-day')?'':'?d='+d));bar();view();cap();});}
 r.addEventListener('click',function(e){var t=e.target.closest('[data-lm-view],#lmPrev,#lmNext,#lmToday,#lmCal,[data-lm-more],[data-lm-all10]');if(!t)return;if(t.hasAttribute('data-lm-all10')){var k=r.querySelector('.lm-topsec .lm-cards');if(k)k.classList.add('lm-open');t.hidden=true;return;}
@@ -444,7 +513,7 @@ if(t.hasAttribute('data-lm-more')){var c=r.querySelector('.lm-games[data-lm-cap]
 var i=days.indexOf(cur);if(t.id==='lmPrev')go(days[i-1],1);else if(t.id==='lmNext')go(days[i+1],1);else if(t.id==='lmToday')go(r.getAttribute('data-day'),1);
 else if(t.id==='lmCal'){var inp=r.querySelector('#lmPick');try{inp.showPicker();}catch(e3){inp.focus();}}});
 r.addEventListener('change',function(e){if(e.target.matches('[data-lm-conf]'))cap();if(e.target.id==='lmPick'&&e.target.value)go(e.target.value,1);});
-view();cap();bar();fetch(root+slug+'/line-moves/days.json',{cache:'no-cache'}).then(function(x){return x.ok?x.json():null;}).then(function(j){if(!j)return;days=j.days||[];
+view();cap();bar();fetch(root+slug+'/line-moves/days.json',{cache:'no-cache'}).then(function(x){return x.ok?x.json():null;}).then(function(j){if(!j)return;days=j.days||[];labels=j.labels||{};
 var q=(location.search.match(/[?&]d=(\\d{4}-\\d{2}-\\d{2})/)||[])[1];if(q&&q!==cur)go(q,0);else bar();});})();</script>'''
 
 
@@ -466,22 +535,23 @@ def about(name):
             f'{faq_block(faq)}</details>')
 
 
-def date_bar():
+def date_bar(wk=False, label=''):
+    u = 'week' if wk else 'day'
     cal = ('<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
            '<rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>')
-    return ('<div class="date-bar lm-dbar"><button class="date-nav" id="lmPrev" type="button" aria-label="Previous day">&lsaquo;</button>'
-            f'<div class="date-label-wrap"><span class="date-label" id="lmLabel"></span><button class="date-cal-btn" id="lmCal" type="button" aria-label="Pick a date">{cal}</button>'
+    return ('<div class="date-bar lm-dbar"><button class="date-nav" id="lmPrev" type="button" aria-label="Previous {u}">&lsaquo;</button>'
+            f'<div class="date-label-wrap"><span class="date-label" id="lmLabel">{esc(label)}</span><button class="date-cal-btn" id="lmCal" type="button" aria-label="Pick a date">{cal}</button>'
             '<input type="date" id="lmPick" class="lm-pick-in" aria-label="Pick a date" tabindex="-1">'
-            '<button class="date-today-btn" id="lmToday" type="button">Today</button></div>'
-            '<button class="date-nav" id="lmNext" type="button" aria-label="Next day">&rsaquo;</button></div>')
+            f'<button class="date-today-btn" id="lmToday" type="button">{"This Week" if wk else "Today"}</button></div>'
+            f'<button class="date-nav" id="lmNext" type="button" aria-label="Next {u}">&rsaquo;</button></div>')
 
 
 def sport_page(sp, now, root='__ROOT__/'):
     """(title, desc, body) for /{slug}/line-moves/ (the day files are written first)."""
     name = sports.seo_name(sp)
-    weekly = sp.get('schedule') == 'week'
+    is_wk = weekly(sp)
     segs_all = [x['key'] for x in sp.get('segments') or [] if x.get('key') != 'game']
-    when_w = 'This Week' if weekly else 'Today'
+    when_w = 'This Week' if is_wk else 'Today'
     segs_t = ', '.join(SEG_NAME.get(s, s) for s in segs_all[:2]) + ' & Game' if segs_all else 'Game'
     title = f'{name} Line Moves {when_w}: {segs_t} Line Movement | Run To Your Bets'
     segs_txt = ', '.join(SEG_NAME.get(s, s).lower() for s in segs_all) or 'the full game'
@@ -492,13 +562,14 @@ def sport_page(sp, now, root='__ROOT__/'):
     if len(desc) < 110:
         desc += ' Free on Run To Your Bets.'
     head = (f'<div class="ix-head"><h1>{esc(name)} Line Moves</h1>'
-            f'<p class="ix-sub">Every {esc(name)} line that moved since it opened, the biggest first. Go back a day to see if the market was right.</p></div>')
+            f'<p class="ix-sub">Every {esc(name)} line that moved since it opened, the biggest first. Go back a {"week" if is_wk else "day"} to see if the market was right.</p></div>')
     if not sports.in_season(sp):
         return title, desc, f'<div class="ix lm-page" id="lm">{head}<div class="st-card off-msg"><p>{esc(sports.offseason_line(sp, "Line Moves"))}</p></div>{about(name)}</div>'
     dj = _read(os.path.join(ROOT, sp['slug'], DIR, 'days.json')) or {}
-    d = open_day(dj.get('days') or [], now)
+    d = open_day(dj.get('days') or [], now, is_wk)
+    label = (dj.get('labels') or {}).get(d, '')
     body = (_read(os.path.join(ROOT, sp['slug'], DIR, 'days', f'{d}.json')) or {}).get('html') or '<p class="tm-note">No line moves available at this time.</p>'
-    return title, desc, (f'<div class="ix lm-page" id="lm" data-slug="{esc(sp["slug"])}" data-day="{esc(d)}" data-root="{root}">{head}{date_bar()}'
+    return title, desc, (f'<div class="ix lm-page" id="lm" data-slug="{esc(sp["slug"])}" data-day="{esc(d)}" data-root="{root}"{' data-wk' if is_wk else ''}>{head}{date_bar(is_wk, label)}'
                          f'<div id="lmDay">{body}</div>{about(name)}</div>{JS}')
 
 
@@ -514,11 +585,11 @@ def index_page(sps, now, root='../'):
         if not sports.in_season(sp):
             continue
         dj = _read(os.path.join(ROOT, sp['slug'], DIR, 'days.json')) or {}
-        d = open_day(dj.get('days') or [], now)
+        d = open_day(dj.get('days') or [], now, weekly(sp))
         doc = _read(os.path.join(ROOT, sp['slug'], 'sport.json' if sp['key'] == 'nhl' else 'data.json'))
         if not doc:
             continue
-        top = top_moves(sp['key'], day_games(sp, doc, d, recs))[:5]
+        top = top_moves(sp['key'], unit_games(sp, doc, d, recs))[:5]
         name = sports.seo_name(sp)
         cards = ''.join(top_card(sp['key'], t, now, root, i + 1).replace('href="#g-', f'href="{root}{sp["slug"]}/line-moves/#g-')
                         for i, t in enumerate(top))

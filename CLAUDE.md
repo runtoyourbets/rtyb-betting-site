@@ -135,7 +135,8 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   /{sport}/line-moves/. What counts as a move (linecheck.qualifies, also the badge and the Market persona): full game 1.5+,
   halves 1+, quarters 0.5+ (team totals half of that), football spreads across 3 or 7 (1H: 3), hockey and baseball totals
   0.5+, prices 4%+ in no-vig chance (hockey's 1st period total / team total 2%). The page: a date bar (back through last
-  season: every saved odds file; {slug}/line-moves/days/{day}.json holds each day's html, days.json the list), Top 10 Line
+  season: every saved odds file; {slug}/line-moves/days/{day}.json holds each day's html, days.json the list; football by weeks, Chris Dec 19: Tuesday to Monday, one file a week keyed by the Tuesday,
+  labels "Week 16 · Dec 24-27" / "Bowls · Dec 16-22", game times with the weekday, This Week), Top 10 Line
   Moves (biggest first, 2 a game, Cards | List on the site-wide rtyb-view, phones 5 then Show all 10), then Every Game: one
   grid a game (segments x Spread / Total / ML, NHL adds the 1P team totals), games with a move first (10, then More),
   the rest folded; college a conference picker. A past day grades each move: the side the market moved toward at the
