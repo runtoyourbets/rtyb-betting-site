@@ -2634,6 +2634,38 @@ LEAN_JS = '''<script>
 </script>'''
 
 
+
+# Explore Run To Your Bets (Chris, Dec 18, evening; canvas "Home · Explore", option B): six places Home doesn't show
+# anywhere else, two rows of three (phones two a row), each with a fixed line and a fixed hook (Chris: no text that
+# changes, no "New"). (key, name, page, line, hook, link text, svg paths)
+EXPLORE = (
+    ('parlays', 'Parlays', 'parlays/', 'Anchor, Trifecta, 10xer, Wheel, Game Script', 'Five ways to parlay today\'s picks',
+     'See today\'s parlays', '<circle cx="12" cy="5" r="2"/><path d="M12 7v13M6 13a6 6 0 0 0 12 0M4 13h4M16 13h4"/>'),
+    ('conf', 'Conferences', 'college-basketball/conferences/', 'Every College Basketball conference, ranked',
+     'Spread, total and moneyline records by league', 'See conferences',
+     '<circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M6 5.5q5 6.5 0 13M18 5.5q-5 6.5 0 13"/>'),
+    ('futures', 'Futures Odds', 'futures/', 'Every title, every book side by side', 'Find the best price before it moves',
+     'See futures odds', '<path d="M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8"/>'),
+    ('stats', 'Stats', 'stats/', 'Splits, Day of Week and Combos', 'Every team, every segment, sorted your way',
+     'See stats', '<path d="M5 20V11M12 20V5M19 20v-6"/>'),
+    ('learn', 'RTYB 101', 'how-to-use/', 'How every page works', 'Start here: find a play in three steps',
+     'Open RTYB 101', '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>'),
+    ('guides', 'Betting Guides', 'betting-guides/', 'How each bet works', 'From the 1st quarter to round robins',
+     'Read the guides', '<path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/>'),
+)
+
+
+def explore(root=''):
+    cards = ''.join(
+        f'<a class="xp-card" data-xp="{k}" href="{root}{href}"><span class="xp-top"><span class="xp-ic" aria-hidden="true">'
+        f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{svg}</svg></span>'
+        f'<span><span class="xp-nm">{esc(nm)}</span><span class="xp-ln">{esc(ln)}</span></span></span>'
+        f'<span class="xp-hook">{esc(hook)}</span><span class="xp-go">{esc(go)} &rarr;</span></a>'
+        for k, nm, href, ln, hook, go, svg in EXPLORE)
+    return (f'<section class="fr-sec xp"><div class="fr-head"><h2>Explore Run To Your Bets</h2></div>'
+            f'<div class="xp-grid">{cards}</div></section>')
+
+
 def yesterday(now_utc):
     return (now_utc.astimezone(ET).date() - timedelta(days=1)).isoformat()
 
@@ -2857,7 +2889,9 @@ def sections(S, now_utc, root='', hub=False, learn=''):
                 + box('fv-bb', best_bets_row(S, now_utc, root, hub))
                 + box('fv-picks', picks_row(S, now_utc, root, hub))
                 + box('fv-st', st_html)   # The Big Numbers and Top Moves stay on the arenas and Odds pages (Chris, Dec 18)
-                + box('fv-results', yesterdays_results(S, yday, root, hub))
+                # Yesterday's Best from midnight to noon, then Yesterday's Results (Chris, Dec 18)
+                + box('fv-results', (yesterdays_best(S, bd, root=root) if bd else '') or yesterdays_results(S, yday, root, hub))
+                + box('fv-xp', explore(root))
                 + box('fv-rib', rib_bottom)
                 + box('fv-learn', learn) + (f'<div class="fv-ad">{ad}</div>' if ad else '')
                 + f'</div>{FRONT_JS}{LEAN_JS}')

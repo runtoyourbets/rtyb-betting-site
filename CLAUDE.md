@@ -777,7 +777,9 @@ sport's cards, none: no section. Run It Back (front.rib_slots, run_it_back.cta e
 when last night's recap is live until 10:00 AM ET, then at the bottom (Home's strip; an arena's under Yesterday's Results)
 until the next recap. Home: the H1 two phrases a line with the tagline to its right (PRODUCT_LINE, "and much more"), phones
 "The 1st Period. The 1st Quarter." / "The 1st Half. The 1st Inning." at --fs-hero-pair (26px), no tagline; then The Slate,
-Best Bets (only with 1+ live), Picks, Streaks & Trends (one block, Streaks | Trends: front.st_block), Yesterday's Results, the
+Best Bets (only with 1+ live), Picks, Streaks & Trends (one block, Streaks | Trends: front.st_block), Yesterday's Best from
+midnight to noon then Yesterday's Results, Explore Run To Your Bets (front.explore / EXPLORE, canvas "Home · Explore" B: Parlays,
+Conferences (College Basketball for now), Futures Odds, Stats, RTYB 101, Betting Guides; fixed words, no "New"; 3 a row, phones 2), the
 Run It Back strip. Home's sport pills are links to each arena (kind 'link', Chris Dec 18 evening: no filtering Home); The Big
 Numbers, Top Moves, Leaders and Yesterday's Best are off Home (the arenas and Odds pages keep them). An arena: The Slate,
 Best Bets, Picks, Today's Parlays (front.hub_parlays: the hub's three, parlay_hub.grid; tiers as the Parlays pages; Premium

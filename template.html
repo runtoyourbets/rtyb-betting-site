@@ -3485,6 +3485,30 @@ __THEME_HEAD__
   .hsw-rib { flex: none; }
   .hsw-rib .rb-cta, .rib-strip .rb-cta { margin: 0; }
   .hsw-rib .rb-cta { padding: 4px 12px 4px 4px; }
+  /* Explore Run To Your Bets (Home, Chris Dec 18) */
+  .xp-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .xp-card { --xp: var(--accent-purple-text); display: flex; flex-direction: column; gap: 10px; padding: 16px 18px; background: var(--panel);
+    border: 1px solid var(--card-border); border-top: 3px solid var(--xp); border-radius: var(--card-radius); color: var(--text); text-decoration: none; }
+  .xp-card:hover { border-color: var(--xp); }
+  .xp-card[data-xp="conf"] { --xp: var(--heat-3); }
+  .xp-card[data-xp="futures"] { --xp: var(--gold); }
+  .xp-card[data-xp="stats"] { --xp: var(--good); }
+  .xp-card[data-xp="learn"] { --xp: var(--learn); }
+  .xp-top { display: flex; align-items: center; gap: 12px; }
+  .xp-ic { flex: none; width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; color: var(--xp);
+    background: color-mix(in srgb, var(--xp) 16%, transparent); }
+  .xp-ic svg { width: 22px; height: 22px; }
+  .xp-nm { display: block; font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); }
+  .xp-ln { display: block; font-size: var(--fs-price); color: var(--text-muted); }
+  .xp-hook { padding: 8px 10px; border-radius: 8px; background: var(--cell); font-size: var(--fs-price); }
+  .xp-go { margin-top: auto; font-size: var(--fs-price); font-weight: var(--fw-team); color: var(--xp); }
+  @media (max-width: 899px) {
+    .xp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .xp-card { padding: 12px; gap: 8px; }
+    .xp-ic { width: 32px; height: 32px; } .xp-ic svg { width: 18px; height: 18px; }
+    .xp-ln, .xp-go { display: none; }
+    .xp-hook { padding: 0; background: none; color: var(--text-muted); }
+  }
   .fv-lean .hsw-off { display: none !important; }
   .fv-lean .hsw-none > * > *:not(.fr-head):not(.sl-headline) { display: none !important; }
   .fv-lean .hsw-none > * > :is(.fr-head, .sl-headline) { flex-wrap: wrap; }
