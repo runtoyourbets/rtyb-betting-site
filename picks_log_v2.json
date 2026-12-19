@@ -17296,6 +17296,65 @@
    "tier": "B",
    "units": 0.7692
   },
+  "ncaab|401920573|game|total|lo": {
+   "against": 2,
+   "agree": 6,
+   "align": "Mixed",
+   "away": "xavier-musketeers",
+   "close": {
+    "line": 148.5,
+    "price": -105
+   },
+   "clv": 0.0,
+   "clv_line": 2.0,
+   "date": "2026-12-19",
+   "evidence": [
+    "E1",
+    "E1",
+    "E3",
+    "E6",
+    "E2",
+    "E8"
+   ],
+   "evidence_against": [
+    "E5"
+   ],
+   "for": 7,
+   "game": "401920573",
+   "home": "marquette-golden-eagles",
+   "id": "ncaab|401920573|game|total|lo",
+   "line": 150.5,
+   "lines": [
+    "MARQ GAME total, season badge 83% (10-2) +7.41u",
+    "XAV GAME total, leans U 8 of 12",
+    "MARQ GAME total, Last 10 80% (8-2) +5.51u"
+   ],
+   "mkt": "total",
+   "net": 5,
+   "other": "League trend: conference games have gone Over, 78-49 (61%) this season.",
+   "pick": "Game Under 150.5",
+   "posted": "2026-12-19T05:05Z",
+   "price": -105,
+   "says": [
+    "MARQ has gone Under in 10 of 12 this season (83%).",
+    "XAV has gone Under in 8 of 12 this season.",
+    "Matchup: both teams lean Under (Lockdown).",
+    "MARQ has gone Under in 8 of its last 10 (80%).",
+    "MARQ has gone Over in just 2 of 8 at home.",
+    "Season scoring averages project 145.4, against a total of 150.5."
+   ],
+   "seg": "game",
+   "sel": "lo",
+   "sport": "ncaab",
+   "start": "2026-12-19T23:30Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Hot",
+    "Home Cooking"
+   ],
+   "tier": "B"
+  },
   "ncaab|401920688|1h|ats|away": {
    "against": 0,
    "agree": 2,
@@ -18036,12 +18095,13 @@
    "sel": "lo",
    "sport": "ncaab",
    "start": "2026-12-19T21:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.8696
   },
   "ncaab|401920803|game|ats|home": {
    "against": 0,
@@ -18088,12 +18148,13 @@
    "sel": "home",
    "sport": "ncaab",
    "start": "2026-12-19T21:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "ncaab|401920811|1h|total|hi": {
    "against": 0,
@@ -21426,12 +21487,13 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-19T21:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Over",
     "Road Weary"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "ncaab|401922243|1h|total|hi": {
    "against": 0,
@@ -42326,12 +42388,13 @@
    "sel": "home",
    "sport": "nhl",
    "start": "2026-12-19T20:30:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.8475
   }
  },
  "v": 2
