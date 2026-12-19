@@ -3476,6 +3476,12 @@
   /* Run It Back apart from the pills, pushed right over The Slate's Next up (Chris, Dec 19) */
   .fv-sw:has(> .hsw-rib) { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
   .fv-sw > .hsw-rib { margin-left: auto; }
+  /* Home's sport pills sit on the page, no box around them (Chris, Dec 19) */
+  .hsw[data-hsw-kind="link"] { background: none; border: 0; padding: 0; }
+  /* a sport page: Run It Back level with the page's text, at its right (Chris, Dec 19) */
+  .hub-lede-row { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+  .hub-lede-row > p { flex: 1 1 320px; }
+  .hub-lede-row > .hsw-rib { margin-left: auto; }
   .hsw-rib .rb-cta, .rib-strip .rb-cta { margin: 0; }
   .hsw-rib .rb-cta { padding: 4px 12px 4px 4px; }
   /* Explore Run To Your Bets (Home, Chris Dec 18) */
@@ -3518,7 +3524,6 @@
     .fv.fv-lean > * { width: 100%; min-width: 0; }
     .fv.fv-lean > .fv-sw { width: auto; max-width: 100%; align-self: flex-start; }
     .fv.fv-lean > .fv-sw:has(> .hsw-rib) { width: 100%; align-self: stretch; }
-    .fv-home.fv-lean .fv-slate .sl-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }   /* 2 games a pill (Chris, Dec 19) */
     .fv.fv-lean > div { grid-area: auto; }
     .fv-home.fv-lean .fr-top { display: flex; align-items: flex-end; gap: 32px; }
     .fv-home.fv-lean .fr-big { flex: none; }
