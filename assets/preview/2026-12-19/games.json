@@ -225,7 +225,7 @@
    },
    {
     "label": "NCAAB · Syracuse at Providence · 12:00 PM ET",
-    "trends": 6,
+    "trends": 5,
     "value": "ncaab:401909540"
    },
    {
@@ -330,7 +330,7 @@
    },
    {
     "label": "NCAAB · Wright State at Temple · 2:00 PM ET",
-    "trends": 5,
+    "trends": 6,
     "value": "ncaab:401925861"
    },
    {
@@ -340,7 +340,7 @@
    },
    {
     "label": "NCAAB · North Carolina at Kentucky · 2:30 PM ET",
-    "trends": 3,
+    "trends": 4,
     "value": "ncaab:401912714"
    },
    {
@@ -370,7 +370,7 @@
    },
    {
     "label": "NCAAB · James Madison at Southern Miss · 3:00 PM ET",
-    "trends": 6,
+    "trends": 7,
     "value": "ncaab:401911954"
    },
    {
@@ -550,12 +550,12 @@
    },
    {
     "label": "NBA · Portland Trail Blazers at Charlotte Hornets · 6:00 PM ET",
-    "trends": 16,
+    "trends": 17,
     "value": "nba:401910145"
    },
    {
     "label": "NCAAB · Dayton at Liberty · 6:00 PM ET",
-    "trends": 3,
+    "trends": 4,
     "value": "ncaab:401911193"
    },
    {
@@ -600,7 +600,7 @@
    },
    {
     "label": "NHL · St. Louis Blues at Washington Capitals · 7:00 PM ET",
-    "trends": 10,
+    "trends": 8,
     "value": "nhl:2026020571"
    },
    {
@@ -610,7 +610,7 @@
    },
    {
     "label": "NBA · Orlando Magic at Atlanta Hawks · 7:00 PM ET",
-    "trends": 15,
+    "trends": 16,
     "value": "nba:401910146"
    },
    {
@@ -635,7 +635,7 @@
    },
    {
     "label": "NBA · Chicago Bulls at Dallas Mavericks · 8:00 PM ET",
-    "trends": 17,
+    "trends": 18,
     "value": "nba:401910147"
    },
    {
@@ -670,7 +670,7 @@
    },
    {
     "label": "NBA · Los Angeles Lakers at Denver Nuggets · 9:00 PM ET",
-    "trends": 17,
+    "trends": 18,
     "value": "nba:401910148"
    },
    {
@@ -716,22 +716,22 @@
   "games": [
    {
     "label": "Portland Trail Blazers at Charlotte Hornets · 6:00 PM ET",
-    "trends": 16,
+    "trends": 17,
     "value": "nba:401910145"
    },
    {
     "label": "Orlando Magic at Atlanta Hawks · 7:00 PM ET",
-    "trends": 15,
+    "trends": 16,
     "value": "nba:401910146"
    },
    {
     "label": "Chicago Bulls at Dallas Mavericks · 8:00 PM ET",
-    "trends": 17,
+    "trends": 18,
     "value": "nba:401910147"
    },
    {
     "label": "Los Angeles Lakers at Denver Nuggets · 9:00 PM ET",
-    "trends": 17,
+    "trends": 18,
     "value": "nba:401910148"
    }
   ],
@@ -928,7 +928,7 @@
    },
    {
     "label": "Syracuse at Providence · 12:00 PM ET",
-    "trends": 6,
+    "trends": 5,
     "value": "ncaab:401909540"
    },
    {
@@ -1023,7 +1023,7 @@
    },
    {
     "label": "Wright State at Temple · 2:00 PM ET",
-    "trends": 5,
+    "trends": 6,
     "value": "ncaab:401925861"
    },
    {
@@ -1033,7 +1033,7 @@
    },
    {
     "label": "North Carolina at Kentucky · 2:30 PM ET",
-    "trends": 3,
+    "trends": 4,
     "value": "ncaab:401912714"
    },
    {
@@ -1063,7 +1063,7 @@
    },
    {
     "label": "James Madison at Southern Miss · 3:00 PM ET",
-    "trends": 6,
+    "trends": 7,
     "value": "ncaab:401911954"
    },
    {
@@ -1228,7 +1228,7 @@
    },
    {
     "label": "Dayton at Liberty · 6:00 PM ET",
-    "trends": 3,
+    "trends": 4,
     "value": "ncaab:401911193"
    },
    {
@@ -1742,7 +1742,7 @@
    },
    {
     "label": "St. Louis Blues at Washington Capitals · 7:00 PM ET",
-    "trends": 10,
+    "trends": 8,
     "value": "nhl:2026020571"
    },
    {
