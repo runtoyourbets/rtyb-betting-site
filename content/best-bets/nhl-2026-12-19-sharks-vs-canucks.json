@@ -8,14 +8,14 @@
  "start": "2026-12-20T03:00:00Z",
  "status": "draft",
  "headline": "Sharks vs Canucks Best Bets, Picks & Predictions: 1st Period (Dec 19)",
- "dek": "Vancouver is back home after a 1-2 road trip with two days of rest, and San Jose has given up a 1st period goal in 18 of 20 road games. We're on the Canucks to score early.",
+ "dek": "Sharks vs. Canucks 1st period preview: San Jose's road games went Over 1.5 in the 1st period 70% of the time, and Vancouver needs just one goal.",
  "summary": [
-  "The San Jose Sharks visit the Vancouver Canucks for a 10:00 PM ET start, Vancouver's first game home after a three-game road trip.",
-  "Key number: the Sharks have allowed a 1st period goal in 18 of 20 road games (90%), and 32 of 38 overall.",
-  "Our lean: Canucks 1st Period team total Over 0.5. They may lose the game, but they should get one in the 1st."
+  "The Sharks visit the Canucks in a late Saturday start, 10:00 PM ET, with a 1st period total of 1.5 juiced to the Over at -155.",
+  "San Jose's hosts led after the 1st period in 13 of 15 Sharks road games (2-13).",
+  "Expect an open 1st period with goals at both ends, and Vancouver only needs one to cash."
  ],
  "take": "I know Vancouver is one of the worst teams in the NHL, if not the worst. But they've been a little more competitive lately, and they just finished up a road trip. They went 1-2 on it: a 3-2 win in Los Angeles, then a 5-2 loss in San Jose and a 4-2 loss in Anaheim. They scored in the 1st period in all three.\n\nHere's the tendency I like. When this team comes home from a road trip, it comes out with some fire. Earlier this month they got back from a four-gamer and jumped all over Buffalo, 3-1 after the 1st period. They wound up losing that game 6-4, but the energy was there early.\n\nNow they've had two days off, they're back in their own building, and they get the team that just beat them 5-2. I think they get right here and come out flying.\n\nAnd San Jose gives up early goals on the road. The Sharks have allowed a 1st period goal in 18 of their 20 road games. Vancouver may lose this game, but I think they get at least one in the 1st. That's the best bet.",
- "angle": "### How the 1st period plays\n\nThe goal numbers are the clearest part of this matchup. San Jose has gone Over the 1st period total in 24 of 38 games (63%). Vancouver has done it in 24 of 37 (65%). Both teams clearing 1.5 at that rate is the main story in the packet.\n\nThe splits for this spot hold up. The Sharks on the road go Over in the 1st period 70% of the time (14-6). The Canucks at home are 10-6 (62%). As underdogs, Vancouver's 1st periods have gone Over 67% of the time (24-12).\n\n### Who scores\n\nBoth teams scoring in the 1st period is less common. It has happened in 53% of Sharks games (20-18) and 43% of Canucks games (16-21). That means many of these early Overs come from one team piling on two goals, not a back-and-forth trade.\n\nThe winner side is murky. San Jose has lost the 1st period 78% of the time (21-6), and 87% on the road (13-2). Vancouver has lost it 72% of the time (18-7), and 82% at home (9-2). Two weak starters is a cleaner read on goals than on who leads after 20 minutes.",
+ "angle": "Our play is the Canucks 1st period team total Over 0.5 at -165. It asks for one Vancouver goal in the opening 20 minutes, and the numbers on both sides point that way.\n\n### How the 1st period plays\n\nSan Jose's games went Over 1.5 in the 1st period 63% of the time this season (24-14). On the road that jumps to 70% (14-6). Vancouver's games went Over 1.5 in the 1st period 65% of the time (24-13), 67% as underdogs (24-12) and 62% at home (10-6). Two teams at that pace point to an open 1st period.\n\n### Why the Canucks get on the board\n\nThe Sharks' road defense is the key. San Jose is 2-13 in road 1st periods, an 87% losing rate. Every one of those 13 losses means the home team scored at least once. Across the season the Sharks lost the 1st period 21 times in 27 decided games (78%).\n\nThe both-teams-score numbers add to it. Both teams scored in the 1st period in 55% of Sharks road games (11-9). In the other road games, the Sharks' hosts still kept scoring often enough to lead San Jose 13 times. The goals have come against this team early, game after game.\n\nThe -165 price matches what the full total is saying. The 1st period Over 1.5 sits at -155, and Vancouver needs only half of that. A Sharks team that gives up early goals on the road is the spot we want for one Canucks tally.",
  "bets": [
   {
    "seg": "1p",
@@ -34,10 +34,17 @@
  "pin": false,
  "team_pages": true,
  "published": null,
- "updated": "2026-12-19T16:29:39Z",
+ "updated": "2026-12-19T16:32:20Z",
  "drafted": {
   "model": "claude-opus-5-5",
-  "at": "2026-12-19T16:29:39Z",
-  "bets": []
+  "at": "2026-12-19T16:32:20Z",
+  "bets": [
+   {
+    "seg": "1p",
+    "mk": "tt",
+    "side": "home",
+    "ou": "over"
+   }
+  ]
  }
 }
