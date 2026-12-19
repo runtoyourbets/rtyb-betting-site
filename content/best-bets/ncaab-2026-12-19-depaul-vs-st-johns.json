@@ -6,7 +6,7 @@
  "away": "depaul-blue-demons",
  "home": "st-johns-red-storm",
  "start": "2026-12-20T01:30Z",
- "status": "draft",
+ "status": "live",
  "headline": "DePaul vs St. John's Best Bets, Picks & Predictions: 1st Half (Dec 19)",
  "dek": "DePaul visits St. John's Saturday on Peacock with St. John's -6.5 in the 1st half, a 68.5 1H total and DePaul's 1H moneyline cut from +340 to +280.",
  "summary": [
@@ -16,7 +16,16 @@
  ],
  "take": "Big East play kicks off at Madison Square Garden tonight on Peacock, and backing St. John's -6.5 in the first half leans straight into the Red Storm's opening 20 minute edge. Coming off a loss to Alabama, Rick Pitino's club usually brings urgency out of the gate, a spot anchored by forward Keyshawn Hall, and St. John's has won the first half in 7 of 12 games overall (7 of 11 at home). DePaul, meanwhile, has covered the first half spread just 4 times in 11 tries and faces its biggest test away from Chicago against a hostile Garden crowd.\n\nThe market still creates friction. Even as the 1H spread holds at -6.5, juice has shaded toward DePaul, its 1H moneyline has trimmed from +340 to +280, and the 1H total dipped from 69.5 to 68.5 while the full game total climbed from 143.5 to 146.5. That divergence warns of a potentially sluggish early pace or late foul variance, leaving zero margin for error if St. John's doesn't separate before halftime.",
  "angle": "### How the 1st half plays\n\nSt. John's is 6-6 against the 1H spread this season. That is 50%, and the same 6-6 as a favorite. At home it is 6-5 (55%). DePaul has covered the 1H spread in 4 of 11 games (36%). Put the other way, it has failed to cover 7 times.\n\nThe outright 1st half leans the same way. St. John's has won it 58% of the time (7-5) and 64% at home (7-4). DePaul has won it 45% of the time (5-6). The market still moved the 1H moneyline from +340 to +280 on DePaul.\n\n### The 1st half total\n\nThe 1H total sits at 68.5 after opening at 69.5. The Over is priced at -115 and the Under at -105. St. John's has gone Over the 1H total in 7 of 12 games (58%). At home that is 7 of 11 (64%). DePaul has gone Over in 5 of 11 (45%).\n\nThe Line Check moves pull in opposite directions. The 1H total dropped a point. The full-game total rose three, from 143.5 to 146.5. The St. John's home scoring numbers sit on the higher side. The early move in the 1H total sits on the lower side.",
- "bets": [],
+ "bets": [
+  {
+   "seg": "1h",
+   "mk": "ats",
+   "side": "home",
+   "line": -6.5,
+   "price": -104,
+   "u": 1
+  }
+ ],
  "bf_off": [],
  "image": {
   "v": "mxuo8o4k",
@@ -30,8 +39,8 @@
  "show": "kickoff",
  "pin": false,
  "team_pages": true,
- "published": null,
- "updated": "2026-12-19T17:08:47Z",
+ "published": "2026-12-19T17:09:04Z",
+ "updated": "2026-12-19T17:09:04Z",
  "drafted": {
   "model": "claude-opus-5-5",
   "at": "2026-12-19T16:15:21Z"
