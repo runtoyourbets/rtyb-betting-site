@@ -3553,8 +3553,9 @@ __THEME_HEAD__
     .fv-home.fv-lean .fr-m { display: block; font-size: var(--fs-hero-pair); line-height: 1.08; white-space: nowrap; }
     .fv-home.fv-lean .fr-lede { display: none; }
     /* phones: 2 cards a block, then See all */
-    .fv-lean .sl-cards > :nth-child(n+3 of :not(.hsw-x)), .fv-lean .bn-dcards > :nth-child(n+3), .fv-lean .tr-cards > :nth-child(n+3 of :not(.hsw-x)),
-    .fv-lean .tm-cards > :nth-child(n+3), .fv-lean .bb-grid > :nth-child(n+3), .fv-lean .pl-grid > :nth-child(n+3) { display: none !important; }
+    /* count only the cards still showing: the Slate's script hides games that started (Chris, Dec 19: the Slate went blank at 6 PM) */
+    .fv-lean .sl-cards > :nth-child(n+3 of :not(.hsw-x, [hidden])), .fv-lean .bn-dcards > :nth-child(n+3 of :not([hidden])), .fv-lean .tr-cards > :nth-child(n+3 of :not(.hsw-x, [hidden])),
+    .fv-lean .tm-cards > :nth-child(n+3 of :not([hidden])), .fv-lean .bb-grid > :nth-child(n+3 of :not([hidden])), .fv-lean .pl-grid > :nth-child(n+3 of :not([hidden])) { display: none !important; }
     /* Home's sport pills: no icons on phones, so five fit on one row (Chris, Dec 19: NCAAF was cut off) */
     .fv-home .hsw-row .seg-btn { flex: 1 1 0; min-width: 0; justify-content: center; padding-left: 4px; padding-right: 4px; }
     .fv-home .hsw-row .seg-btn :is(svg, img) { display: none; }
