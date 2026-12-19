@@ -4271,7 +4271,7 @@
   /* One gold, light mode: never gold text on a light background. Labels,
      chips and units show dark ink on a gold chip; links and headings dark
      text with a gold underline or left bar. */
-  :root[data-theme="light"] :is(.hd-kicker, .hpp-kicker, .pv-label, .pv .pv-side-h, .pk-kick.gold, .pk-tierbox.tA .pk-tb-k, .pk-streak-n, .pv-box-stat .pv-box-h, .pv-box-stat .pv-box-num, .acct-tag, .gi-txt .gi-seg, .tl-streak.flat) {
+  :root[data-theme="light"] :is(.hd-kicker, .hpp-kicker, .pv-label, .pv .pv-side-h, .pk-kick.gold, .pk-tierbox.tA .pk-tb-k, .pk-streak-n, .pv-box-stat .pv-box-h, .pv-box-stat .pv-box-num, .acct-tag, .tl-streak.flat) {
     width: fit-content; padding: 0 5px; border-radius: 4px; border-color: var(--gold); background: var(--gold); color: var(--on-gold); }
   :root[data-theme="light"] .btts-badge.tie { background: var(--gold); color: var(--on-gold); }
   :root[data-theme="light"] :is(.hr2-label, a.hr2-label:hover) { color: var(--text); text-decoration: underline 3px var(--gold); text-underline-offset: 5px; }
@@ -4280,7 +4280,7 @@
   :root[data-theme="light"] .hn-link.hn-gold { align-self: center; min-height: 38px; margin-left: 6px; padding: 0 14px; border-bottom: 0; border-radius: 8px; background: var(--gold); color: var(--on-gold); }
   @media (prefers-color-scheme: light) {
     :root:not([data-theme="dark"]) .hn-link.hn-gold { align-self: center; min-height: 38px; margin-left: 6px; padding: 0 14px; border-bottom: 0; border-radius: 8px; background: var(--gold); color: var(--on-gold); }
-    :root:not([data-theme="dark"]) :is(.hd-kicker, .hpp-kicker, .pv-label, .pv .pv-side-h, .pk-kick.gold, .pk-tierbox.tA .pk-tb-k, .pk-streak-n, .pv-box-stat .pv-box-h, .pv-box-stat .pv-box-num, .acct-tag, .gi-txt .gi-seg, .tl-streak.flat) {
+    :root:not([data-theme="dark"]) :is(.hd-kicker, .hpp-kicker, .pv-label, .pv .pv-side-h, .pk-kick.gold, .pk-tierbox.tA .pk-tb-k, .pk-streak-n, .pv-box-stat .pv-box-h, .pv-box-stat .pv-box-num, .acct-tag, .tl-streak.flat) {
       width: fit-content; padding: 0 5px; border-radius: 4px; border-color: var(--gold); background: var(--gold); color: var(--on-gold); }
     :root:not([data-theme="dark"]) .btts-badge.tie { background: var(--gold); color: var(--on-gold); }
     :root:not([data-theme="dark"]) :is(.hr2-label, a.hr2-label:hover) { color: var(--text); text-decoration: underline 3px var(--gold); text-underline-offset: 5px; }
@@ -5397,6 +5397,9 @@
   .gi-txt b { font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); }
   .gi-txt > span { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
   .gi-txt .gi-seg { font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: var(--ls-label); color: var(--gold); }
+  /* light mode (Chris, Dec 19: no gold chip): the purple of the guide headings, plain text */
+  :root[data-theme="light"] .gi-txt .gi-seg { color: var(--accent-purple-text); }
+  @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .gi-txt .gi-seg { color: var(--accent-purple-text); } }
   .gi-go { display: none; color: var(--text-muted); font-family: var(--ff-body); font-size: var(--fs-body); }
   @media (max-width: 899px) {
     .gd-bet-row { grid-template-columns: minmax(0, 1fr); gap: 6px; }

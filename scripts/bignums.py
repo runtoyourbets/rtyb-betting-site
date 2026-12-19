@@ -436,10 +436,11 @@ def top_moves(sps, root, link=False, title='Line Check: Top Moves'):
     if not sps:
         return ''
     data = json.dumps([[sp['slug'] if isinstance(sp, dict) else sp.sp['slug'], sp['label'] if isinstance(sp, dict) else sp.label] for sp in sps])
-    ic = ('<svg class="tm-ic" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" '
+    # no icon before the heading (Chris, Dec 19)
+    _ic = ('<svg class="tm-ic" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" '
           'stroke-linecap="round" stroke-linejoin="round"><path d="M7 17V7M4 10l3-3 3 3"/><path d="M17 7v10M14 14l3 3 3-3"/></svg>')
     return (f'<section class="fr-sec tm-sec" id="top-moves" data-top-moves data-tm-sports=\'{esc(data)}\'{" data-tm-link" if link else ""} hidden>'
-            f'<div class="fr-head"><h2>{ic}{esc(title)}</h2></div><div class="tm-body"></div></section>')
+            f'<div class="fr-head"><h2>{esc(title)}</h2></div><div class="tm-body"></div></section>')
 
 
 def odds_chips(has_bn=True):
