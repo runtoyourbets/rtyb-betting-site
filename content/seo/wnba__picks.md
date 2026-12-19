@@ -1,6 +1,6 @@
 ---
 path: "/wnba/picks/"
-title: "WNBA First Quarter, First Half & Full Game Picks Today | Run To Your Bets"
+title: "WNBA First Quarter, First Half & Full Game Picks & Predictions Today | Run To Your Bets"
 description: "Today's WNBA picks for the first quarter, first half and full game: spread, moneyline and total leans backed by streaks, recent form and home or road records."
 description_offseason: "WNBA picks for the first quarter, first half and full game return on {{season_start}}: leans backed by streaks, recent form and home or road records."
 intro: "Today's WNBA picks for the first quarter, first half and full game, grouped by the narrative behind each lean: streaks, recent form, home and road records and league trends."

@@ -1,6 +1,6 @@
 ---
 path: "/best-bets/"
-title: "Best Bets Today: Expert Picks & Predictions | Run To Your Bets"
+title: "Best Bets & Predictions Today: Expert Picks | Run To Your Bets"
 description: "Today's best bets, picks and predictions from the Run To Your Bets Betting Staff: first quarter, half and period angles, the story and our lean."
 intro: "Our best bets for today's games: the quick summary, the story and our lean."
 ---

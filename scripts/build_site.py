@@ -1491,7 +1491,7 @@ def write_picks_pages(bare, now_utc=None):
                     PL_CARDS.append((sport, cards))
             pbody, items = parlays.body(sport, cards, '__ROOT__/', now_utc)
             premium.write_bundle(f"{sp['slug']}/teams", 'parlays', {k: v.replace('__ROOT__/', '../../') for k, v in items.items()})
-            pmeta = {'title': html_lib.escape(parlays.title(sport, now_utc)), 'h1': html_lib.escape(f"{sports.seo_name(sp)} Parlay Picks {'This Week' if sp.get('schedule') == 'week' else 'Today'}"),
+            pmeta = {'title': html_lib.escape(parlays.title(sport, now_utc)), 'h1': html_lib.escape(f"{sports.seo_name(sp)} Parlay Picks & Predictions {'This Week' if sp.get('schedule') == 'week' else 'Today'}"),
                      'section': 'picks', 'desc': html_lib.escape(parlays.desc(sport)), 'own_desc': True}
             pout = render_page(bare, 'sport', '', meta=pmeta, sport=sp, sport_body=best_bets.picks_tabs('__ROOT__/', sp['key'], on='parlays') + pbody)
             if not live and 'name="robots"' not in pout:

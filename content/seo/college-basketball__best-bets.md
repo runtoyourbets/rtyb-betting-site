@@ -1,6 +1,6 @@
 ---
 path: "/college-basketball/best-bets/"
-title: "College Basketball Best Bets Today: 1st Half Picks & Predictions | Run To Your Bets"
+title: "College Basketball Best Bets & Predictions Today: 1st Half Picks | Run To Your Bets"
 description: "College Basketball best bets, picks and predictions for today: our Betting Staff breaks down every first half angle into a quick summary, the story and our lean."
 description_offseason: "College Basketball best bets, picks and predictions return on {{season_start}}: the first half angles, the story behind each game and our lean."
 intro: "Our College Basketball best bets for today's games: the quick summary, the story and our lean."

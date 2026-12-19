@@ -1,6 +1,6 @@
 ---
 path: "/college-baseball/picks/"
-title: "College Baseball Betting Picks Today: Leans Backed by Streaks & Trends | Run To Your Bets"
+title: "College Baseball Picks & Predictions Today: Leans Backed by Streaks & Trends | Run To Your Bets"
 description: "Today's College Baseball picks: moneyline, run line and total leans, each backed by the streaks, recent form and home or road records in our data."
 description_offseason: "College Baseball picks return with the season on {{season_start}}: leans backed by streaks, recent form and home or road records."
 intro: "Today's College Baseball picks, grouped by the narrative behind each lean: streaks, recent form, home and road records and league trends."

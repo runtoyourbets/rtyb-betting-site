@@ -2099,6 +2099,8 @@ def leaders(S, root='', hub=False):
     then the sport's segment pills), each pane the Teams index's Leaders."""
     panes, sport_opts = '', []
     for sport in S.values():
+        if hub and sport.sp.get('calendar') == 'weekly':
+            continue   # no Leaders on the NFL and College Football pages (Chris, Dec 19)
         segs = leader_panes(sport)
         if not segs:
             continue

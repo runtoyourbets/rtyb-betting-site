@@ -1,6 +1,6 @@
 ---
 path: "/nhl/best-bets/"
-title: "NHL Best Bets Today: 1st Period Picks & Predictions | Run To Your Bets"
+title: "NHL Best Bets & Predictions Today: 1st Period Picks | Run To Your Bets"
 description: "NHL best bets, picks and predictions for today: our Betting Staff breaks down every first period angle into a quick summary, the story and our lean."
 description_offseason: "NHL best bets, picks and predictions return on {{season_start}}: the first period angles, the story behind each game and our lean."
 intro: "Our NHL best bets for today's games: the quick summary, the story and our lean."

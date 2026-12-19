@@ -13,7 +13,7 @@ import sports
 
 esc = html.escape
 DIR = parlays.HUB
-TITLE = 'Parlay Picks Today: NBA, NHL, College & NFL Parlays, Round Robins & Calculator | Run To Your Bets'
+TITLE = 'Parlay Picks & Predictions Today: NBA, NHL, College & NFL Parlays & Round Robins | Run To Your Bets'
 DESC = ('Today\'s parlay picks from Run To Your Bets, sport by sport, plus multi-sport parlays, a parlay calculator, a round '
         'robin calculator and parlay payout tables.')
 # A common Vegas parlay card (fixed payouts, -110 sides); cards vary by book (Las Vegas Advisor, VegasInsider tables)
@@ -145,7 +145,7 @@ def head(h1, sub, day=''):
 
 
 MULTI_DIR = 'parlays/multi-sport/'
-MULTI_TITLE = 'Multi-Sport Parlay Picks Today: Cross-Sport Parlays & Round Robins | Run To Your Bets'
+MULTI_TITLE = 'Multi-Sport Parlay Picks & Predictions Today: Cross-Sport Parlays & Round Robins | Run To Your Bets'
 MULTI_DESC = ('Today\'s best multi-sport parlays from Run To Your Bets: NBA, NHL, college basketball and football legs on one ticket, '
               'every leg one of our picks.')
 STORIES = os.path.join(parlays.ROOT, 'content', 'parlay-stories')   # Today's Parlay Story (Chris, Dec 18): {day}.json, shown only when live
@@ -220,7 +220,7 @@ def body(depth, multi_sets, per_sport, now_utc):
     tools = f'<section class="ix-group pl-tools" id="parlay-tools"><h2 class="ix-sport">Parlay tools</h2>{tool_pills("__ROOT__/")}</section>'
     import best_bets
     sub = 'Every leg is one of our picks. Pick a sport, or play every sport on one ticket.'
-    html_ = (f'<div class="ix pl-page pl-index" id="pl">{head("Parlay Picks Today", sub, front.day_label(day))}'
+    html_ = (f'<div class="ix pl-page pl-index" id="pl">{head("Parlay Picks & Predictions Today", sub, front.day_label(day))}'
              + best_bets.picks_tabs('__ROOT__/', None, on='parlays') +   # under the title (Chris, Dec 18)
              f'{story(day, "__ROOT__/", now_utc)}{secs}{tools}{parlays.how_section("__ROOT__/", hub=True)}'
              f'<p class="dp-21">21+ only. Gambling problem? Call 1-800-GAMBLER.</p></div>')
@@ -309,7 +309,7 @@ def multi_body(depth, multi_sets, now_utc):
     import best_bets
     sub = ('Our multi-sport parlays are for bettors who want to mix and match sports: the best legs on the whole card, NBA, '
            'NHL, college and football on one ticket. Our three best of each parlay, every day. Every leg is one of our picks.')
-    html_ = (f'<div class="ix pl-page pl-index pl-multi" id="pl">{head("Multi-Sport Parlay Picks Today", sub, front.day_label(day))}'
+    html_ = (f'<div class="ix pl-page pl-index pl-multi" id="pl">{head("Multi-Sport Parlay Picks & Predictions Today", sub, front.day_label(day))}'
              + best_bets.picks_tabs('__ROOT__/', None, on='parlays') +   # under the title (Chris, Dec 18)
              f'{story(day, "__ROOT__/", now_utc)}{multi}<section class="ix-group pl-tools"><h2 class="ix-sport">Parlay tools</h2>{tool_pills("__ROOT__/")}</section>'
              f'{parlays.how_section("__ROOT__/", hub=True)}<p class="dp-21">21+ only. Gambling problem? Call 1-800-GAMBLER.</p></div>')

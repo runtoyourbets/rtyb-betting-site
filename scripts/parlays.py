@@ -544,7 +544,7 @@ def seg_words(sp):
 def title(sport, now_utc):
     lab = sports.seo_name(sport.sp)
     when = 'This Week' if sport.sp.get('schedule') == 'week' else f'Today ({day_word(now_utc)})'
-    return f"{lab} Parlay Picks {when}: {seg_words(sport.sp)} Parlays & Combos | Run To Your Bets"
+    return f"{lab} Parlay Picks & Predictions {when}: {seg_words(sport.sp)} Parlays & Combos | Run To Your Bets"
 
 
 def desc(sport):

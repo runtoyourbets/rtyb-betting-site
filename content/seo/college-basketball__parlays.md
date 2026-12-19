@@ -1,6 +1,6 @@
 ---
 path: "/college-basketball/parlays/"
-title: "College Basketball Parlay Picks Today: 1st Half Parlays & Round Robins | Run To Your Bets"
+title: "College Basketball Parlay Picks & Predictions Today: 1st Half Parlays & Round Robins | Run To Your Bets"
 description: "College Basketball parlay picks today: 1st Half parlays, a round robin and same-game parlays, every leg one of our College Basketball picks with its best price."
 description_offseason: "College Basketball parlay picks return on {{season_start}}: 1st Half parlays, round robins and same-game parlays built from our College Basketball picks."
 intro: "College Basketball parlays built from our College Basketball picks today: the Anchor, Trifecta, 10xer, Wheel and Game Script, whenever the slate has enough plays for them. Every leg is a pick; it's up to you to fade or follow."

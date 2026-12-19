@@ -1,6 +1,6 @@
 ---
 path: "/college-football/best-bets/"
-title: "College Football Best Bets Today: 1st Quarter & 1st Half Picks & Predictions | Run To Your Bets"
+title: "College Football Best Bets & Predictions Today: 1st Quarter & 1st Half Picks | Run To Your Bets"
 description: "College Football best bets, picks and predictions today: the first quarter and first half angles, the story behind each game and our lean, in a quick summary."
 description_offseason: "College Football best bets, picks and predictions return on {{season_start}}: the first quarter and first half angles, the story behind each game and our lean."
 intro: "Our College Football best bets for today's games: the quick summary, the story and our lean."

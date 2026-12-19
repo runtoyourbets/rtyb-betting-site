@@ -1,6 +1,6 @@
 ---
 path: "/college-football/picks/"
-title: "College Football First Quarter, First Half & Full Game Picks Today | Run To Your Bets"
+title: "College Football First Quarter, First Half & Full Game Picks & Predictions Today | Run To Your Bets"
 description: "Today's College Football picks for the first quarter, first half and full game: spread, moneyline and total leans backed by streaks and recent form."
 description_offseason: "College Football picks for the first quarter, first half and full game return on {{season_start}}, backed by streaks and recent form."
 intro: "Today's College Football picks for the first quarter, first half and full game, grouped by the narrative behind each lean: streaks, recent form, home and road records and league trends."

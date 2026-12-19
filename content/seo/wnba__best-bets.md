@@ -1,6 +1,6 @@
 ---
 path: "/wnba/best-bets/"
-title: "WNBA Best Bets Today: 1st Quarter & 1st Half Picks & Predictions | Run To Your Bets"
+title: "WNBA Best Bets & Predictions Today: 1st Quarter & 1st Half Picks | Run To Your Bets"
 description: "WNBA best bets, picks and predictions for today: our Betting Staff breaks down every first quarter and first half angle into a quick summary, the story and our lean."
 description_offseason: "WNBA best bets, picks and predictions return on {{season_start}}: the first quarter and first half angles, the story behind each game and our lean."
 intro: "Our WNBA best bets for today's games: the quick summary, the story and our lean."

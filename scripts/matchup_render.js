@@ -331,7 +331,7 @@
   function gameCard(ctx, a, b, st) {
     var x = st.game, g = x && x.g, away = g ? g.away : a, home = g ? g.home : b, neu = neutral(g);
     var done = g && g.state === 'final', live = g && g.state === 'in';
-    var sc = g && (done || live) && g.as != null && g.hs != null ? [g.as, g.hs] : null;
+    var sc = g && done && g.as != null && g.hs != null ? [g.as, g.hs] : null;
     var win = done && sc && sc[0] !== sc[1] ? (sc[0] > sc[1] ? 'away' : 'home') : null;
     function side(slug, which, i) {
       var cls = 'mx-gc-team mx-gc-' + which + (win && win !== which ? ' mx-gc-lose' : '');

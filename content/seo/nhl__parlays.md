@@ -1,6 +1,6 @@
 ---
 path: "/nhl/parlays/"
-title: "NHL Parlay Picks Today: 1st Period Parlays & Round Robins | Run To Your Bets"
+title: "NHL Parlay Picks & Predictions Today: 1st Period Parlays & Round Robins | Run To Your Bets"
 description: "NHL parlay picks today: 1st Period parlays, a round robin and same-game parlays, every leg one of our NHL picks with its best price."
 description_offseason: "NHL parlay picks return on {{season_start}}: 1st Period parlays, round robins and same-game parlays built from our NHL picks."
 intro: "NHL parlays built from our NHL picks today: the Anchor, Trifecta, 10xer, Wheel and Game Script, whenever the slate has enough plays for them. Every leg is a pick; it's up to you to fade or follow."

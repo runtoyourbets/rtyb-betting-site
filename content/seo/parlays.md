@@ -1,6 +1,6 @@
 ---
 path: "/parlays/"
-title: "Parlay Picks Today: NBA, NHL, College & NFL Parlays, Round Robins & Calculator | Run To Your Bets"
+title: "Parlay Picks & Predictions Today: NBA, NHL, College & NFL Parlays & Round Robins | Run To Your Bets"
 description: "Today's parlay picks by sport, plus multi-sport parlays, built from our picks. Parlay and round robin calculators and payout tables too."
 ---
 ## Run To Your Bets Parlay Picks

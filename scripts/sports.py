@@ -601,7 +601,7 @@ def guide_path(sport):
 # H1s and page titles (every page): "[name] [segment words] [topic]".
 # Pills, menus, tags and badges keep the short label.
 SEO_NAME = {'ncaab': 'College Basketball', 'ncaaf': 'College Football'}
-H1_TOPIC = {'hub': 'Betting', 'picks': 'Picks', 'games': 'Matchups', 'odds': 'Lines & Odds',   # "Lines" first (Chris, Dec 19: people search "first half lines")
+H1_TOPIC = {'hub': 'Betting', 'picks': 'Picks & Predictions', 'games': 'Matchups', 'odds': 'Lines & Odds',   # "Lines" first (Chris, Dec 19: people search "first half lines")
             'trends': 'Betting Trends',
             'stats': 'Stats', 'splits': 'Splits', 'days': 'Day of Week Stats', 'combos': 'Combos', 'edges': 'Edges: Closers & Faders', 'teams': 'Team Records',
             'guide': 'Betting Guide', 'preview': 'Preview'}

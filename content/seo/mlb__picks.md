@@ -1,6 +1,6 @@
 ---
 path: "/mlb/picks/"
-title: "MLB First Inning, First Five & Full Game Picks Today | Run To Your Bets"
+title: "MLB First Inning, First Five & Full Game Picks & Predictions Today | Run To Your Bets"
 description: "Today's MLB picks for the NRFI, first five and full game: moneyline, run line and total leans backed by streaks, recent form and home or road records."
 description_offseason: "MLB picks for the NRFI, first five and full game return on {{season_start}}: leans backed by streaks, recent form and home or road records."
 intro: "Today's MLB picks for the NRFI, first five and full game, grouped by the narrative behind each lean: streaks, recent form, home and road records and league trends."

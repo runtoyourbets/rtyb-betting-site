@@ -1,6 +1,6 @@
 ---
 path: "/mlb/best-bets/"
-title: "MLB Best Bets Today: 1st Inning & First 5 Picks & Predictions | Run To Your Bets"
+title: "MLB Best Bets & Predictions Today: 1st Inning & First 5 Picks | Run To Your Bets"
 description: "MLB best bets, picks and predictions for today: our Betting Staff breaks down every first inning and first five angle into a quick summary, the story and our lean."
 description_offseason: "MLB best bets, picks and predictions return on {{season_start}}: the first inning and first five angles, the story behind each game and our lean."
 intro: "Our MLB best bets for today's games: the quick summary, the story and our lean."

@@ -1,6 +1,6 @@
 ---
 path: "/nba/parlays/"
-title: "NBA Parlay Picks Today: 1st Quarter & 1st Half Parlays & Round Robins | Run To Your Bets"
+title: "NBA Parlay Picks & Predictions Today: 1st Quarter & 1st Half Parlays & Round Robins | Run To Your Bets"
 description: "NBA parlay picks today: 1st Quarter & 1st Half parlays, a round robin and same-game parlays, every leg one of our NBA picks with its best price."
 description_offseason: "NBA parlay picks return on {{season_start}}: 1st Quarter & 1st Half parlays, round robins and same-game parlays built from our NBA picks."
 intro: "NBA parlays built from our NBA picks today: the Anchor, Trifecta, 10xer, Wheel and Game Script, whenever the slate has enough plays for them. Every leg is a pick; it's up to you to fade or follow."

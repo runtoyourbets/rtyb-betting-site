@@ -1,6 +1,6 @@
 ---
 path: "/nfl/parlays/"
-title: "NFL Parlay Picks This Week: 1st Quarter & 1st Half Parlays & Round Robins | Run To Your Bets"
+title: "NFL Parlay Picks & Predictions This Week: 1st Quarter & 1st Half Parlays & Round Robins | Run To Your Bets"
 description: "NFL parlay picks this week: 1st Quarter & 1st Half parlays, a round robin and same-game parlays, every leg one of our NFL picks with its best price."
 description_offseason: "NFL parlay picks return on {{season_start}}: 1st Quarter & 1st Half parlays, round robins and same-game parlays built from our NFL picks."
 intro: "NFL parlays built from our NFL picks this week: the Anchor, Trifecta, 10xer, Wheel and Game Script, whenever the slate has enough plays for them. Every leg is a pick; it's up to you to fade or follow."

@@ -1,6 +1,6 @@
 ---
 path: "/college-baseball/best-bets/"
-title: "College Baseball Best Bets Today: Run Line & Total Picks & Predictions | Run To Your Bets"
+title: "College Baseball Best Bets & Predictions Today: Run Line & Total Picks | Run To Your Bets"
 description: "College Baseball best bets, picks and predictions today: the run line and total angles, the story behind each game and our lean, in a quick summary."
 description_offseason: "College Baseball best bets, picks and predictions return on {{season_start}}: the run line and total angles, the story behind each game and our lean."
 intro: "Our College Baseball best bets for today's games: the quick summary, the story and our lean."

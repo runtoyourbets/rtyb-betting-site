@@ -1,6 +1,6 @@
 ---
 path: "/college-baseball/parlays/"
-title: "College Baseball Parlay Picks Today: Full Game Parlays & Round Robins | Run To Your Bets"
+title: "College Baseball Parlay Picks & Predictions Today: Full Game Parlays & Round Robins | Run To Your Bets"
 description: "College Baseball parlay picks today: full-game parlays, a round robin and same-game parlays, every leg one of our College Baseball picks with its best price."
 description_offseason: "College Baseball parlay picks return on {{season_start}}: full-game parlays, round robins and same-game parlays built from our College Baseball picks."
 intro: "College Baseball parlays built from our College Baseball picks today: the Anchor, Trifecta, 10xer, Wheel and Game Script, whenever the slate has enough plays for them. Every leg is a pick; it's up to you to fade or follow."

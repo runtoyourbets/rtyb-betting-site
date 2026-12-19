@@ -1,6 +1,6 @@
 ---
 path: "/mlb/parlays/"
-title: "MLB Parlay Picks Today: 1st Inning & First Five Innings Parlays & Round Robins | Run To Your Bets"
+title: "MLB Parlay Picks & Predictions Today: 1st Inning & First Five Innings Parlays & Round Robins | Run To Your Bets"
 description: "MLB parlay picks today: 1st Inning & First Five Innings parlays, a round robin and same-game parlays, every leg one of our MLB picks with its best price."
 description_offseason: "MLB parlay picks return on {{season_start}}: 1st Inning & First Five Innings parlays, round robins and same-game parlays built from our MLB picks."
 intro: "MLB parlays built from our MLB picks today: the Anchor, Trifecta, 10xer, Wheel and Game Script, whenever the slate has enough plays for them. Every leg is a pick; it's up to you to fade or follow."

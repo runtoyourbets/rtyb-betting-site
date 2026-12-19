@@ -1,6 +1,6 @@
 ---
 path: "/nba/best-bets/"
-title: "NBA Best Bets Today: 1st Quarter & 1st Half Picks & Predictions | Run To Your Bets"
+title: "NBA Best Bets & Predictions Today: 1st Quarter & 1st Half Picks | Run To Your Bets"
 description: "NBA best bets, picks and predictions for today: our Betting Staff breaks down every first quarter and first half angle into a quick summary, the story and our lean."
 description_offseason: "NBA best bets, picks and predictions return on {{season_start}}: the first quarter and first half angles, the story behind each game and our lean."
 intro: "Our NBA best bets for today's games: the quick summary, the story and our lean."

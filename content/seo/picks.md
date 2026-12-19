@@ -1,6 +1,6 @@
 ---
 path: "/picks/"
-title: "First Period, Quarter, Half, Inning & Full Game Picks Today | Run To Your Bets"
+title: "First Period, Quarter, Half, Inning & Full Game Picks & Predictions Today | Run To Your Bets"
 description: "Today's picks for every market: first period, quarter, half and inning, then the full game, across the NHL, NBA, NFL, college and MLB, backed by our data."
 intro: "Today's picks across every sport in season, each lean backed by the streaks, recent form and records in our data."
 ---

@@ -1,6 +1,6 @@
 ---
 path: "/parlays/multi-sport/"
-title: "Multi-Sport Parlay Picks Today: Cross-Sport Parlays & Round Robins | Run To Your Bets"
+title: "Multi-Sport Parlay Picks & Predictions Today: Cross-Sport Parlays & Round Robins | Run To Your Bets"
 description: "Today's best multi-sport parlays: NBA, NHL, college basketball and football legs on one ticket, every leg one of our picks, plus round robins."
 ---
 ## Multi-Sport Parlays at Run To Your Bets

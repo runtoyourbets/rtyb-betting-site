@@ -509,7 +509,7 @@ def index_body(S, leans, now_utc, root='../'):
                  else f'<p class="fr-empty">No {esc(sport.label)} leans for {"this week" if sport.weekly else "today"} yet.</p>')
         out += front.index_section(sport, inner, f'{root}{sports.picks_path(sport.sp).lstrip("/")}', f'More {esc(sport.label)} Picks')
     day = front.index_day(now_utc)
-    return (f'<div class="ix" id="ix-top" data-pk-src="{root}picks/cards.json">{IX_PER_BAR}<div class="ix-head"><h1>{esc(sports.CROSS_WORDS)} Picks</h1><span class="sl-date">{esc(front.day_label(day))}</span>{front.ix_sub("picks")}</div>'
+    return (f'<div class="ix" id="ix-top" data-pk-src="{root}picks/cards.json">{IX_PER_BAR}<div class="ix-head"><h1>{esc(sports.CROSS_WORDS)} Picks &amp; Predictions</h1><span class="sl-date">{esc(front.day_label(day))}</span>{front.ix_sub("picks")}</div>'
             f'{out}</div>')
 
 

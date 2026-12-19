@@ -1,6 +1,6 @@
 ---
 path: "/college-football/parlays/"
-title: "College Football Parlay Picks This Week: 1st Quarter & 1st Half Parlays & Round Robins | Run To Your Bets"
+title: "College Football Parlay Picks & Predictions This Week: 1st Quarter & 1st Half Parlays & Round Robins | Run To Your Bets"
 description: "College Football parlay picks this week: 1st Quarter & 1st Half parlays, a round robin and same-game parlays, every leg one of our College Football picks."
 description_offseason: "College Football parlay picks return on {{season_start}}: 1st Quarter & 1st Half parlays, round robins and same-game parlays built from our picks."
 intro: "College Football parlays built from our College Football picks this week: the Anchor, Trifecta, 10xer, Wheel and Game Script, whenever the slate has enough plays for them. Every leg is a pick; it's up to you to fade or follow."
