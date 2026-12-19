@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-19T15:13Z",
+ "fetched": "2026-12-19T15:29Z",
  "days": {
   "2026-12-19": [
    {
@@ -116,9 +116,9 @@
     },
     "hg": {
      "name": "Stuart Skinner",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "likely",
+     "news": "Skinner is in the starter's crease at the Jets' morning skate.",
+     "src": "Mitchell Clinton"
     }
    },
    {
@@ -133,9 +133,9 @@
     },
     "hg": {
      "name": "Anthony Stolarz",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "likely",
+     "news": "Stolarz is in the starter's crease at the Maple Leafs morning skate.",
+     "src": "David Alter"
     }
    },
    {
