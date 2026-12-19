@@ -6,7 +6,7 @@
  "away": "SJ",
  "home": "VAN",
  "start": "2026-12-20T03:00:00Z",
- "status": "draft",
+ "status": "live",
  "headline": "Sharks vs Canucks Best Bets, Picks & Predictions: 1st Period (Dec 19)",
  "dek": "Vancouver is back home after a 1-2 road trip with two days of rest, and San Jose has given up a 1st period goal in 18 of 20 road games. We're on the Canucks to score early.",
  "summary": [
@@ -40,6 +40,6 @@
  "show": "kickoff",
  "pin": false,
  "team_pages": true,
- "published": null,
- "updated": "2026-12-19T16:38:04Z"
+ "published": "2026-12-19T16:38:37Z",
+ "updated": "2026-12-19T16:38:37Z"
 }
