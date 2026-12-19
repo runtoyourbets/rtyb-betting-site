@@ -8,15 +8,25 @@
  "start": "2026-12-20T03:00:00Z",
  "status": "draft",
  "headline": "Sharks vs Canucks Best Bets, Picks & Predictions: 1st Period (Dec 19)",
- "dek": "San Jose Sharks at Vancouver Canucks: both teams' games topped 1.5 goals in the 1st period 63% and 65% of the time, and the 1P total sits at 1.5.",
+ "dek": "Vancouver is back home after a 1-2 road trip with two days of rest, and San Jose has given up a 1st period goal in 18 of 20 road games. We're on the Canucks to score early.",
  "summary": [
-  "The San Jose Sharks visit the Vancouver Canucks for a 10:00 PM ET start, with San Jose priced -140 to win the 1st period.",
-  "Sharks games went Over the 1P total 24-14 (63%), and Canucks games went 24-13 (65%).",
-  "Two teams that rarely win a 1st period, with goals showing up early in both of their games."
+  "The San Jose Sharks visit the Vancouver Canucks for a 10:00 PM ET start, Vancouver's first game home after a three-game road trip.",
+  "Key number: the Sharks have allowed a 1st period goal in 18 of 20 road games (90%), and 32 of 38 overall.",
+  "Our lean: Canucks 1st Period team total Over 0.5. They may lose the game, but they should get one in the 1st."
  ],
- "take": "The San Jose Sharks visit the Vancouver Canucks on Saturday night. The 1st period is the whole story here. Neither team wins it often, but both of their games tend to get goals on the board early.\n\nSan Jose has won the 1st period just 6 times in 27 decided games (22%). On the road it is worse: 2-13 (13%). Vancouver is not much better. The Canucks are 7-18 (28%) in the 1st period this season and 2-9 (18%) at home.\n\nSo who controls the opening 20 minutes? The market says San Jose. The Sharks sit -140 on the 1P moneyline, with Vancouver +122. That is a lot of trust in a road team that is 2-13 in this spot. Both clubs start slow on the scoreboard, though not quiet. Their games keep producing goals in the 1st.\n\nThe line barely moved. The Sharks opened -143 and sit -140. The Canucks opened +124 and sit +122. The 1P total opened at 1.5 and has not budged. The price on the Over is -155, so the market already expects goals early.",
+ "take": "I know Vancouver is one of the worst teams in the NHL, if not the worst. But they've been a little more competitive lately, and they just finished up a road trip. They went 1-2 on it: a 3-2 win in Los Angeles, then a 5-2 loss in San Jose and a 4-2 loss in Anaheim. They scored in the 1st period in all three.\n\nHere's the tendency I like. When this team comes home from a road trip, it comes out with some fire. Earlier this month they got back from a four-gamer and jumped all over Buffalo, 3-1 after the 1st period. They wound up losing that game 6-4, but the energy was there early.\n\nNow they've had two days off, they're back in their own building, and they get the team that just beat them 5-2. I think they get right here and come out flying.\n\nAnd San Jose gives up early goals on the road. The Sharks have allowed a 1st period goal in 18 of their 20 road games. Vancouver may lose this game, but I think they get at least one in the 1st. That's the best bet.",
  "angle": "The 1st period total is where these two teams look the most alike. Both teams' games clear 1.5 goals in the 1st at close to the same rate, and the splits for this exact spot run even higher.\n\n### How the 1st period total plays\n\nSan Jose games went Over the 1P total 24-14 (63%) this season. On the road that jumps to 14-6 (70%). As underdogs, Sharks games are 19-11 (63%).\n\nVancouver games went Over the 1P total 24-13 (65%). At home they are 10-6 (62%). As underdogs, the Canucks' games are 24-12 (67%). Both teams have gone Over 1.5 in the 1st this season, 24-14 and 24-13.\n\nThe number is 1.5, and the Over is priced -155 with the Under at +128. The best Over price is at theScore Bet. A 63% to 70% hit rate is the range these teams live in. That price asks for about 61%.\n\n### How the 1st period moneyline plays\n\nBoth teams lose the 1st period far more than they win it. San Jose lost it 21-6 (78%) this season and 13-2 (87%) on the road. Vancouver lost it 18-7 (72%), 9-2 (82%) at home and 17-7 (71%) as underdogs. Both teams scored in the 1st in 53% of Sharks games and 43% of Canucks games, so the early goals often come from one side.",
- "bets": [],
+ "bets": [
+  {
+   "seg": "1p",
+   "mk": "tt",
+   "side": "home",
+   "ou": "over",
+   "line": 0.5,
+   "price": -165,
+   "u": 1
+  }
+ ],
  "bf_off": [],
  "image": null,
  "go_live": null,
