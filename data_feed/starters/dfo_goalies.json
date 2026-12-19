@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-19T15:53Z",
+ "fetched": "2026-12-19T16:12Z",
  "days": {
   "2026-12-19": [
    {
@@ -65,9 +65,9 @@
     },
     "hg": {
      "name": "Logan Thompson",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "likely",
+     "news": "Thompson is expected to start Saturday vs. the Blues.",
+     "src": "Sammi Silber"
     }
    },
    {
