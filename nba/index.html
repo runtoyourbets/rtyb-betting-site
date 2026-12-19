@@ -85,7 +85,7 @@
 </script><!--/seo--></head>
 <body data-sport-slug="nba" data-team-code="" data-sport="nba">
 <title>NBA First Quarter &amp; First Half Betting Today | Run To Your Bets</title>
-<link rel="stylesheet" href="../assets/site.css?v=072d01b696">
+<link rel="stylesheet" href="../assets/site.css?v=357b89d293">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Source+Sans+3:wght@400;500;600&display=swap">
@@ -581,6 +581,13 @@ setInterval(window.rtybBnLive, 60000);
     groups().forEach(function(g) { if (mine(g) && !g.closest('.fv-results')) g.classList.add('hsw-off'); });
     fv.querySelectorAll(kind === 'sport' ? '[data-tm-sport]' : '[data-tm-seg]').forEach(function(b) { if (b.parentElement) b.parentElement.classList.add('hsw-off'); });
   }
+  function none(sec, on, v) {   // nothing for the pick: the heading and one line
+    sec.classList.toggle('hsw-none', on);
+    if (!on) return;
+    var nm = (bar.querySelector('[data-hsw="' + v + '"]') || {}).textContent || '';
+    var h = sec.querySelector('.fr-head, .sl-headline');
+    if (h) h.setAttribute('data-hsw-msg', 'No ' + nm.trim() + ' here right now.');
+  }
   function apply(v) {
     if (!bar) return;
     bar.querySelectorAll('[data-hsw]').forEach(function(b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-hsw') === v)); });
@@ -588,7 +595,7 @@ setInterval(window.rtybBnLive, 60000);
     groups().forEach(function(g) {
       if (!mine(g)) return;
       var sec = g.closest('.fv > div'), b = g.querySelector('[data-pick="' + v + '"]');
-      if (sec) sec.classList.toggle('hsw-none', !b && v !== 'all');
+      if (sec) none(sec, !b && v !== 'all', v);
       if (b && b.getAttribute('aria-pressed') !== 'true') b.click();
       else if (!b && v === 'all') { var f = g.querySelector('[data-pick]'); if (f && f.getAttribute('aria-pressed') !== 'true') f.click(); }
     });
@@ -596,7 +603,7 @@ setInterval(window.rtybBnLive, 60000);
     if (tm && tm.getAttribute('aria-pressed') !== 'true') tm.click();
     if (kind === 'sport') {   // Best Bets: that sport's cards only; none, no section
       fv.querySelectorAll('.fv-bb .bb-card').forEach(function(c) { var sp = (c.getAttribute('data-sp') || '').toLowerCase(); c.hidden = v !== 'all' && sp && sp !== v; });
-      var bb = fv.querySelector('.fv-bb'); if (bb) bb.classList.toggle('hsw-none', v !== 'all' && !fv.querySelector('.fv-bb .bb-card:not([hidden])'));
+      var bb = fv.querySelector('.fv-bb'); if (bb) none(bb, v !== 'all' && !fv.querySelector('.fv-bb .bb-card:not([hidden])'), v);
     }
     try { localStorage.setItem('rtyb-hsw-' + kind, v); } catch (e) {}
   }
@@ -606,7 +613,7 @@ setInterval(window.rtybBnLive, 60000);
     if (!v && kind === 'sport') { try { var p = JSON.parse(localStorage.getItem('rtyb-prefs') || 'null'); if (p && p.sports && p.sports.length) v = p.sports[0]; } catch (e) {} }
     return v && bar.querySelector('[data-hsw="' + v + '"]') ? v : bar.querySelector('[data-hsw]').getAttribute('data-hsw');
   }
-  if (bar) {
+  if (bar && kind !== 'link') {
     hide();
     bar.addEventListener('click', function(e) { var b = e.target.closest('[data-hsw]'); if (b) apply(b.getAttribute('data-hsw')); });
     var start = first();
@@ -634,7 +641,7 @@ setInterval(window.rtybBnLive, 60000);
 
   
   
-<p class="seo-upd">Updated 9:42 PM ET</p>
+<p class="seo-upd">Updated 10:06 PM ET</p>
   <details class="how-to-read seo-about"><summary><h2>Run To Your Bets NBA First Quarter &amp; First Half Betting</h2><i class="htr-caret" aria-hidden="true">&#9662;</i></summary><div class="gd-page"><div class="dp-body"><p>Run To Your Bets is built for NBA first quarters and first halves. NBA first quarter and first half bets are all about doing the math, then adding a bucket. Books start with the full game line and cut it up. Once you know how they cut it, you know what you&#x27;re looking at. Bets settle in about 30 to 35 minutes for the quarter and about an hour for the half.</p>
 <p>As of Friday, Dec 18, favorites have covered the first quarter spread 46% (<span class="nw">189-222</span>) this season, the first quarter has gone Over 43% (<span class="nw">175-235</span>), and the first half has gone Over 46% (<span class="nw">190-221</span>).</p>
 <h3>What&#x27;s on this page</h3>
