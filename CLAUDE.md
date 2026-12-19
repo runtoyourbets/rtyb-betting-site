@@ -132,13 +132,18 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   both), then open -> now and the side in words (Chris, Dec 10): sides the team's nickname, college too (+1.5 -> -3
   Midshipmen; linecheck.json names, linecheck.nickname), totals a warm up arrow + Over or a purple down arrow + Under. No move: no section, no chip.
 - Line Moves (Chris, Dec 19; scripts/line_moves.py, build_site.write_line_moves): /line-moves/ (each sport's 5 biggest) and
-  /{sport}/line-moves/ from {slug}/linecheck.json: segment + market pills, Biggest line moves (each game still to come,
-  biggest first, 10 then Show all, phones 5), Line moves on our picks (free picks' cards, Premium as a count), Every game
-  (moves only until "Show every line"; #g-{id}), a closed About with FAQ. The badge is now Market Up (green, a trend arrow
-  up: the line moved toward the bet) / Market Down (red, down); no check / X; the popover: Open, Now, the move, moves like
-  this, "See all {sport} line moves" to #g-{id}. Odds pages: one pill row Line Moves | Big Numbers | Futures (bignums.odds_chips;
-  the index: Line Moves | Futures); Top Line Moves links to the sport's Line Moves page. Odds Today text (front.odds_text):
-  a closed box, the 15 games the most books post, nicknames, spread and total per segment.
+  /{sport}/line-moves/. What counts as a move (linecheck.qualifies, also the badge and the Market persona): full game 1.5+,
+  halves 1+, quarters 0.5+ (team totals half of that), football spreads across 3 or 7 (1H: 3), hockey and baseball totals
+  0.5+, prices 4%+ in no-vig chance (hockey's 1st period total / team total 2%). The page: a date bar (back through last
+  season: every saved odds file; {slug}/line-moves/days/{day}.json holds each day's html, days.json the list), Top 10 Line
+  Moves (biggest first, 2 a game, Cards | List on the site-wide rtyb-view, phones 5 then Show all 10), then Every Game: one
+  grid a game (segments x Spread / Total / ML, NHL adds the 1P team totals), games with a move first (10, then More),
+  the rest folded; college a conference picker. A past day grades each move: the side the market moved toward at the
+  closing line, Hit / Miss / Push, and the day's tally. No picks section (the badge does it). The badge is Market Up /
+  Market Down (trend arrows, green / red); the popover: Open, Now, the move, moves like this, "See all {sport} line
+  moves" to #g-{id}. Odds pages: Line Moves | Big Numbers | Futures (bignums.odds_chips). Futures and Line Moves pages
+  carry the nav row (nav.ODDS_SUB). Odds Today text (front.odds_text): a closed box, 15 games. Next: recount the "moves
+  like this" records under the new bar across both seasons, then the line-move picks test (Chris, Dec 19: UX first).
 - Combos (Chris, Dec 10; sport.js renderCombos): every Teams table sorts (the headers on a computer, Sort by on
   phones; a column high to low, again low to high), GP first. Pairings: Won-Over · Won-Under · Lost-Over ·
   Lost-Under (+ Tied-Over / Tied-Under on a segment that can tie; phones W-O, W-U...; spread sports: Won = covered).

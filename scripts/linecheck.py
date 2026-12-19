@@ -112,6 +112,43 @@ def line_move(m, o, n, fixed=False):
     return dict(out, d=0)
 
 
+# What counts as a move (Chris, Dec 19): the bar shrinks with the share of the game a segment covers; where a sport's
+# lines barely move in points (hockey, baseball) the price is what counts. Moneylines and same-number price moves: 4%+
+# in no-vig win chance, but 2% on hockey's 1st period total and team total (its lines hardly move; Dec 19 records).
+LINE_BAR = {
+    'basket': {'game': 1.5, '1h': 1.0, '2h': 1.0, '1q': 0.5},
+    'football': {'game': 1.5, '1h': 1.0, '2h': 1.0, '1q': 0.5},
+    'nhl': {'game': 0.5, '1p': 0.5},
+    'baseball': {'game': 0.5, 'f5': 0.5, '1i': 0.5},
+}
+KIND = {'nba': 'basket', 'wnba': 'basket', 'ncaab': 'basket', 'nfl': 'football', 'ncaaf': 'football', 'nhl': 'nhl',
+        'mlb': 'baseball', 'ncaabase': 'baseball'}
+KEY_NUMBERS = {'game': (3, 7), '1h': (3,)}   # football spreads: any move across these counts
+
+
+def price_bar(key, seg, m):
+    return 0.02 if key == 'nhl' and seg == '1p' and m in ('total', 'tt') else 0.04
+
+
+def qualifies(key, seg, m, x):
+    """True when a move clears the bar for its sport, segment and market (Chris, Dec 19)."""
+    if not x or not x.get('d'):
+        return False
+    if x.get('kind') == 'price' or m == 'ml':
+        return (x.get('pct') or 0) >= round(price_bar(key, seg, m) * 100)
+    kind = KIND.get(key, 'basket')
+    bar = (LINE_BAR.get(kind) or {}).get(seg, 1.0)
+    if m == 'tt':
+        bar = max(0.5, bar / 2)   # a team total is about half a game total
+    pts = x.get('pts') or 0
+    if pts >= bar:
+        return True
+    if kind == 'football' and m == 'ats':
+        lo, hi = sorted((abs(x['o'][0]), abs(x['n'][0])))
+        return any(lo <= k <= hi and lo != hi for k in KEY_NUMBERS.get(seg, ()))
+    return False
+
+
 def records():
     try:
         with open(RECORDS, encoding='utf-8') as f:
@@ -147,14 +184,18 @@ def game_moves(og, key, recs):
                     if isinstance(o.get(side), dict) and isinstance(n.get(side), dict):
                         x = line_move('total', o[side], n[side])
                         if x:
-                            x['r'] = _rec(recs, key, seg, 'tt', x.get('b'))
+                            if x.get('d') and not qualifies(key, seg, 'tt', x):
+                                x['d'] = 0
+                            x['r'] = _rec(recs, key, seg, 'tt', x.get('b')) if x.get('d') else None
                             sides[side] = x
                 if sides:
                     row['tt'] = sides
                 continue
             x = line_move(m, o, n, fixed=fixed)
             if x:
-                x['r'] = _rec(recs, key, seg, m, x.get('b'))
+                if x.get('d') and not qualifies(key, seg, m, x):
+                    x['d'] = 0   # under the bar (Chris, Dec 19): no move, no badge
+                x['r'] = _rec(recs, key, seg, m, x.get('b')) if x.get('d') else None
                 row[m] = x
         if row:
             out[seg] = row

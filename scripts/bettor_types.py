@@ -123,6 +123,8 @@ def market_agrees(p):
         return False
     x = linecheck.line_move(m, o, n, fixed=sports.FAMILY.get(sp['key']) == 'period')
     d = (x or {}).get('d') or 0
+    if d and not linecheck.qualifies(sp['key'], seg, m, x):
+        d = 0   # the same bar as the badge (Chris, Dec 19)
     return (d == 1 and sel in ('home', 'hi')) or (d == -1 and sel in ('away', 'lo'))
 
 
