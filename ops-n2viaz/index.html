@@ -3773,7 +3773,7 @@
     var n = String((g && g.sport === 'ncaaf' && g.note) || '').split(' - ')[0].trim();
     if (!/bowl|classic|playoff|championship/i.test(n)) return '';
     var p = n.split(' '); if (p.length > 1 && /^[A-Z0-9]{3,}$/.test(p[0]) && /\d/.test(p[0])) n = p.slice(1).join(' ');
-    return n;
+    return n.replace(/\s+Game$/, '');   // no trailing "Game" (Chris, Dec 18)
   }
   function gameOf(a) { return (D.games || []).filter(function(g) { return g.aid === a.id; })[0] || null; }
 

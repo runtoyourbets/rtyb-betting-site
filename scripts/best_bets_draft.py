@@ -67,7 +67,7 @@ def bowl_name(g):
     parts = note.split(' ', 1)
     if len(parts) == 2 and re.fullmatch(r'[A-Z0-9]{3,}', parts[0]) and re.search(r'\d', parts[0]):
         note = parts[1]
-    return note
+    return re.sub(r'\s+Game$', '', note)   # "College Football Playoff First Round Game" -> "... First Round" (Chris, Dec 18)
 
 
 def headline(sp, g, day):
