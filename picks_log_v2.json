@@ -12422,12 +12422,13 @@
    "sel": "lo",
    "sport": "ncaab",
    "start": "2026-12-19T18:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.9091
   },
   "ncaab|401911243|game|total|hi": {
    "against": 0,
@@ -13550,6 +13551,56 @@
    ],
    "tier": "B",
    "units": 0.9524
+  },
+  "ncaab|401911954|1h|total|hi": {
+   "against": 0,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "james-madison-dukes",
+   "close": {
+    "line": 70.5,
+    "price": -115
+   },
+   "clv": 0.0,
+   "clv_line": -2.0,
+   "date": "2026-12-19",
+   "evidence": [
+    "E1",
+    "E5",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401911954",
+   "home": "southern-miss-golden-eagles",
+   "id": "ncaab|401911954|1h|total|hi",
+   "line": 72.5,
+   "lines": [
+    "USM 1H total, season badge 82% (9-2) +5.88u",
+    "League: Over: conference games 54% (68-59) +3.03u",
+    "USM 1H total, Last 10 80% (8-2) +5.05u"
+   ],
+   "mkt": "total",
+   "net": 5,
+   "other": null,
+   "pick": "1H Over 72.5",
+   "posted": "2026-12-19T05:05Z",
+   "price": -115,
+   "says": [
+    "USM has gone Over in the 1st half in 9 of 11 this season (82%).",
+    "League trend: conference games have gone Over, 68-59 (54%) this season.",
+    "USM has gone Over in the 1st half in 8 of its last 10 (80%)."
+   ],
+   "seg": "1h",
+   "sel": "hi",
+   "sport": "ncaab",
+   "start": "2026-12-19T20:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Hot"
+   ],
+   "tier": "B"
   },
   "ncaab|401912218|1h|ats|away": {
    "against": 0,
@@ -15154,6 +15205,63 @@
    ],
    "tier": "A",
    "units": -1.0
+  },
+  "ncaab|401917957|1h|total|lo": {
+   "against": 2,
+   "agree": 5,
+   "align": "Mixed",
+   "away": "bellarmine-knights",
+   "close": {
+    "line": 66.5,
+    "price": -110
+   },
+   "clv": -0.0111,
+   "clv_line": 3.0,
+   "date": "2026-12-19",
+   "evidence": [
+    "E1",
+    "E1",
+    "E3",
+    "E6",
+    "E2"
+   ],
+   "evidence_against": [
+    "E5"
+   ],
+   "for": 7,
+   "game": "401917957",
+   "home": "austin-peay-governors",
+   "id": "ncaab|401917957|1h|total|lo",
+   "line": 69.5,
+   "lines": [
+    "BELL 1H total, season badge 73% (8-3) +4.30u",
+    "APSU 1H total, season badge 88% (7-1) +5.48u",
+    "BELL 1H total, Last 10 70% (7-3) +3.41u"
+   ],
+   "mkt": "total",
+   "net": 5,
+   "other": "League trend: conference games have gone Over, 68-59 (54%) this season.",
+   "pick": "1H Under 69.5",
+   "posted": "2026-12-19T05:05Z",
+   "price": -115,
+   "says": [
+    "BELL has gone Under in the 1st half in 8 of 11 this season (73%).",
+    "APSU has gone Under in the 1st half in 7 of 8 this season (88%).",
+    "Matchup: both teams lean Under in the 1st half (Lockdown).",
+    "BELL has gone Under in the 1st half in 7 of its last 10 (70%).",
+    "BELL has gone Over in the 1st half in just 2 of 8 on the road."
+   ],
+   "seg": "1h",
+   "sel": "lo",
+   "sport": "ncaab",
+   "start": "2026-12-19T20:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Hot",
+    "Road Weary"
+   ],
+   "tier": "B"
   },
   "ncaab|401917970|game|ml|home": {
    "against": 0,
@@ -18086,6 +18194,112 @@
    ],
    "tier": "B",
    "units": 0.9091
+  },
+  "ncaab|401920919|1h|ats|home": {
+   "against": 0,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "eastern-illinois-panthers",
+   "close": {
+    "line": -7.5,
+    "price": -120
+   },
+   "clv": 0.0,
+   "clv_line": 0.0,
+   "date": "2026-12-19",
+   "evidence": [
+    "E1",
+    "E3",
+    "E1",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401920919",
+   "home": "northern-illinois-huskies",
+   "id": "ncaab|401920919|1h|ats|home",
+   "line": -7.5,
+   "lines": [
+    "EIU 1H ats, season badge 27% (3-8) +4.28u",
+    "EIU 1H ats, Last 10 30% (3-7) +3.38u",
+    "NIU 1H ats, leans W 6 of 10"
+   ],
+   "mkt": "ats",
+   "net": 5,
+   "other": null,
+   "pick": "NIU 1H Spread -7.5",
+   "posted": "2026-12-19T05:05Z",
+   "price": -120,
+   "says": [
+    "EIU has covered the 1st-half spread in just 3 of 11 this season (27%).",
+    "NIU has covered the 1st-half spread in 6 of 10 this season.",
+    "Matchup: NIU usually covers the 1st half and EIU usually doesn't (Mismatch).",
+    "EIU has covered the 1st-half spread in just 3 of its last 10 (30%)."
+   ],
+   "seg": "1h",
+   "sel": "home",
+   "sport": "ncaab",
+   "start": "2026-12-19T20:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "ncaab|401920919|game|total|hi": {
+   "against": 0,
+   "agree": 5,
+   "align": "Mixed",
+   "away": "eastern-illinois-panthers",
+   "close": {
+    "line": 134.5,
+    "price": -110
+   },
+   "clv": 0.0069,
+   "clv_line": -4.0,
+   "date": "2026-12-19",
+   "evidence": [
+    "E1",
+    "E3",
+    "E1",
+    "E2",
+    "E8"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "401920919",
+   "home": "northern-illinois-huskies",
+   "id": "ncaab|401920919|game|total|hi",
+   "line": 138.5,
+   "lines": [
+    "EIU GAME total, season badge 73% (8-3) +4.46u",
+    "EIU GAME total, Last 10 70% (7-3) +3.51u",
+    "NIU GAME total, leans O 6 of 10"
+   ],
+   "mkt": "total",
+   "net": 6,
+   "other": null,
+   "pick": "Game Over 138.5",
+   "posted": "2026-12-19T05:05Z",
+   "price": -107,
+   "says": [
+    "EIU has gone Over in 8 of 11 this season (73%).",
+    "NIU has gone Over in 6 of 10 this season.",
+    "Matchup: both teams lean Over (Fireworks).",
+    "EIU has gone Over in 7 of its last 10 (70%).",
+    "Season scoring averages project 146.4, against a total of 138.5."
+   ],
+   "seg": "game",
+   "sel": "hi",
+   "sport": "ncaab",
+   "start": "2026-12-19T20:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Hot"
+   ],
+   "tier": "A"
   },
   "ncaab|401920927|game|total|lo": {
    "against": 1,
@@ -41245,14 +41459,15 @@
    "sel": "home",
    "sport": "nhl",
    "start": "2026-12-19T17:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider",
     "Hot",
     "Home Cooking"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.5882
   },
   "nhl|2026020567|1p|total|hi": {
    "against": 0,
@@ -41299,12 +41514,13 @@
    "sel": "hi",
    "sport": "nhl",
    "start": "2026-12-19T17:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.7143
   },
   "nhl|2026020568|game|ml|home": {
    "against": 0,

@@ -334,11 +334,6 @@
     "value": "ncaab:401925861"
    },
    {
-    "label": "NCAAB · Kentucky at North Carolina · 2:30 PM ET",
-    "trends": 4,
-    "value": "ncaab:401912714"
-   },
-   {
     "label": "NCAAB · Lafayette at Penn State · 2:30 PM ET",
     "trends": 4,
     "value": "ncaab:401917174"
@@ -349,14 +344,14 @@
     "value": "ncaab:401929203"
    },
    {
+    "label": "NCAAB · Kentucky at North Carolina · 2:45 PM ET",
+    "trends": 4,
+    "value": "ncaab:401912714"
+   },
+   {
     "label": "NCAAB · Bellarmine at Austin Peay · 3:00 PM ET",
     "trends": 7,
     "value": "ncaab:401917957"
-   },
-   {
-    "label": "NCAAB · Butler at Georgia Tech · 3:00 PM ET",
-    "trends": 1,
-    "value": "ncaab:401902286"
    },
    {
     "label": "NCAAB · Eastern Illinois at Northern Illinois · 3:00 PM ET",
@@ -367,6 +362,11 @@
     "label": "NCAAB · Georgia Southern at Arkansas State · 3:00 PM ET",
     "trends": 4,
     "value": "ncaab:401911953"
+   },
+   {
+    "label": "NCAAB · Georgia Tech at Butler · 3:00 PM ET",
+    "trends": 1,
+    "value": "ncaab:401902286"
    },
    {
     "label": "NCAAB · James Madison at Southern Miss · 3:00 PM ET",
@@ -1027,11 +1027,6 @@
     "value": "ncaab:401925861"
    },
    {
-    "label": "Kentucky at North Carolina · 2:30 PM ET",
-    "trends": 4,
-    "value": "ncaab:401912714"
-   },
-   {
     "label": "Lafayette at Penn State · 2:30 PM ET",
     "trends": 4,
     "value": "ncaab:401917174"
@@ -1042,14 +1037,14 @@
     "value": "ncaab:401929203"
    },
    {
+    "label": "Kentucky at North Carolina · 2:45 PM ET",
+    "trends": 4,
+    "value": "ncaab:401912714"
+   },
+   {
     "label": "Bellarmine at Austin Peay · 3:00 PM ET",
     "trends": 7,
     "value": "ncaab:401917957"
-   },
-   {
-    "label": "Butler at Georgia Tech · 3:00 PM ET",
-    "trends": 1,
-    "value": "ncaab:401902286"
    },
    {
     "label": "Eastern Illinois at Northern Illinois · 3:00 PM ET",
@@ -1060,6 +1055,11 @@
     "label": "Georgia Southern at Arkansas State · 3:00 PM ET",
     "trends": 4,
     "value": "ncaab:401911953"
+   },
+   {
+    "label": "Georgia Tech at Butler · 3:00 PM ET",
+    "trends": 1,
+    "value": "ncaab:401902286"
    },
    {
     "label": "James Madison at Southern Miss · 3:00 PM ET",
