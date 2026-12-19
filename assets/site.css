@@ -3758,9 +3758,10 @@
   .lm-rank { font-family: var(--ff-display); font-size: var(--fs-team); font-weight: var(--fw-title); color: var(--text-muted); }
   .lm-top .tm-mv { gap: 8px; }
   .lm-foot { display: flex; align-items: center; gap: 8px; min-height: 22px; }
-  .lm-say { font-family: var(--ff-body); font-size: var(--fs-price); color: var(--text-muted); }
-  .lm-say.lm-over, .lm-mv.lm-over .lm-fr { color: var(--heat-3); }
-  .lm-say.lm-under, .lm-mv.lm-under .lm-fr { color: var(--accent-purple-text); }
+  .lm-top .tm-mv { display: flex; align-items: baseline; flex-wrap: wrap; }
+  .lm-ar { color: var(--chip-gold-text); }
+  .lm-lead { margin: 0 0 6px; max-width: 760px; font-family: var(--ff-body); font-size: var(--fs-body); color: var(--text-muted); }
+  .lm-upd { margin: 0 0 10px; font-family: var(--ff-body); font-size: var(--fs-price); color: var(--text-muted); }
   .lm-res { display: inline-flex; align-items: center; padding: 1px 8px; border-radius: 999px; border: 1px solid; font-family: var(--ff-body);
     font-size: var(--fs-label); font-weight: var(--fw-label); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--text); }
   .lm-hit { background: var(--win-bg); border-color: var(--win-line); }
@@ -3786,7 +3787,7 @@
   .lm-c { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 44px; padding: 4px 6px;
     border-radius: var(--cell-radius); background: var(--cell); text-align: center; font-family: var(--ff-body); }
   .lm-now { font-size: var(--fs-body); color: var(--text-muted); white-space: nowrap; }
-  .lm-mv { border: 1px solid var(--card-border); }
+  .lm-mv { background: var(--chip-gold-bg); border: 1px solid var(--chip-gold-line); }   /* a moved cell (Chris, Dec 19: option D) */
   .lm-mv .lm-now { color: var(--text); font-weight: var(--fw-num); }
   .lm-fr { font-size: var(--fs-label); color: var(--text-muted); }
   .lm-c .lm-res { margin-top: 2px; padding: 0 6px; }
@@ -3796,6 +3797,7 @@
   .lm-quietbox > summary { cursor: pointer; font-family: var(--ff-body); font-size: var(--fs-body); color: var(--accent-purple-text); }
   .lm-quietbox .lm-games { margin-top: 10px; }
   @media (min-width: 900px) { .lm-games { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1200px) { .lm-games { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (max-width: 640px) {
     .lm-grid { grid-template-columns: 38px repeat(var(--lm-n), minmax(0, 1fr)); gap: 4px; }
     .lm-c { padding: 4px 2px; }
