@@ -12327,6 +12327,56 @@
    "tier": "A",
    "units": -1.0
   },
+  "ncaab|401911059|1h|total|lo": {
+   "against": 0,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "stonehill-skyhawks",
+   "close": {
+    "line": 68.5,
+    "price": -115
+   },
+   "clv": 0.0111,
+   "clv_line": 0.0,
+   "date": "2026-12-19",
+   "evidence": [
+    "E1",
+    "E3",
+    "E8"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401911059",
+   "home": "massachusetts-minutemen",
+   "id": "ncaab|401911059|1h|total|lo",
+   "line": 68.5,
+   "lines": [
+    "MASS 1H total, season badge 80% (8-2) +5.45u",
+    "MASS 1H total, Last 10 80% (8-2) +5.45u",
+    "Projection 1H 64.8 vs 68.5"
+   ],
+   "mkt": "total",
+   "net": 4,
+   "other": null,
+   "pick": "1H Under 68.5",
+   "posted": "2026-12-19T05:05Z",
+   "price": -110,
+   "says": [
+    "MASS has gone Under in the 1st half in 8 of 10 this season (80%).",
+    "MASS has gone Under in the 1st half in 8 of its last 10 (80%).",
+    "Season scoring averages project 64.8 in the 1st half, against a total of 68.5."
+   ],
+   "seg": "1h",
+   "sel": "lo",
+   "sport": "ncaab",
+   "start": "2026-12-19T18:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Hot"
+   ],
+   "tier": "B"
+  },
   "ncaab|401911243|game|total|hi": {
    "against": 0,
    "agree": 6,
@@ -13866,6 +13916,57 @@
    ],
    "tier": "B",
    "units": 1.0
+  },
+  "ncaab|401916301|1h|ats|away": {
+   "against": 0,
+   "agree": 3,
+   "align": "Aligned",
+   "away": "south-carolina-gamecocks",
+   "close": {
+    "line": 2.5,
+    "price": -115
+   },
+   "clv": 0.0471,
+   "clv_line": 0.0,
+   "date": "2026-12-19",
+   "evidence": [
+    "E1",
+    "E4",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401916301",
+   "home": "maryland-terrapins",
+   "id": "ncaab|401916301|1h|ats|away",
+   "line": 2.5,
+   "lines": [
+    "MD 1H ats, season badge 17% (2-10) +7.20u",
+    "MD 1H ats, 8 straight L",
+    "MD 1H ats, Last 10 20% (2-8) +5.34u"
+   ],
+   "mkt": "ats",
+   "net": 5,
+   "other": null,
+   "pick": "SC 1H Spread +2.5",
+   "posted": "2026-12-19T05:05Z",
+   "price": 105,
+   "says": [
+    "MD has covered the 1st-half spread in just 2 of 12 this season (17%).",
+    "MD has failed to cover 8 straight 1st-half spreads.",
+    "MD has covered the 1st-half spread in just 2 of its last 10 (20%)."
+   ],
+   "seg": "1h",
+   "sel": "away",
+   "sport": "ncaab",
+   "start": "2026-12-19T18:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "B"
   },
   "ncaab|401916322|1h|total|lo": {
    "against": 0,
@@ -15967,6 +16068,58 @@
    ],
    "tier": "A",
    "units": -1.0
+  },
+  "ncaab|401920068|1h|ats|home": {
+   "against": 0,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "rhode-island-rams",
+   "close": {
+    "line": 1.5,
+    "price": -110
+   },
+   "clv": -0.0216,
+   "clv_line": 1.0,
+   "date": "2026-12-19",
+   "evidence": [
+    "E1",
+    "E1",
+    "E3",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401920068",
+   "home": "northeastern-huskies",
+   "id": "ncaab|401920068|1h|ats|home",
+   "line": 2.5,
+   "lines": [
+    "URI 1H ats, leans L 6 of 9",
+    "NEU 1H ats, leans W 8 of 12",
+    "NEU 1H ats, Last 10 70% (7-3) +3.41u"
+   ],
+   "mkt": "ats",
+   "net": 4,
+   "other": null,
+   "pick": "NEU 1H Spread +2.5",
+   "posted": "2026-12-19T05:05Z",
+   "price": -120,
+   "says": [
+    "URI has failed to cover the 1st-half spread in 6 of 9 this season.",
+    "NEU has covered the 1st-half spread in 8 of 12 this season.",
+    "Matchup: NEU usually covers the 1st half and URI usually doesn't (Mismatch).",
+    "NEU has covered the 1st-half spread in 7 of its last 10 (70%)."
+   ],
+   "seg": "1h",
+   "sel": "home",
+   "sport": "ncaab",
+   "start": "2026-12-19T18:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Hot"
+   ],
+   "tier": "B"
   },
   "ncaab|401920161|1h|total|hi": {
    "against": 0,
@@ -20792,6 +20945,58 @@
    ],
    "tier": "A",
    "units": -1.0
+  },
+  "ncaab|401922516|1h|ats|away": {
+   "against": 0,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "murray-state-racers",
+   "close": {
+    "line": -9.5,
+    "price": -110
+   },
+   "clv": 0.0,
+   "clv_line": 0.0,
+   "date": "2026-12-19",
+   "evidence": [
+    "E1",
+    "E3",
+    "E1",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401922516",
+   "home": "indiana-state-sycamores",
+   "id": "ncaab|401922516|1h|ats|away",
+   "line": -9.5,
+   "lines": [
+    "MURR 1H ats, leans W 8 of 12",
+    "MURR 1H ats, Last 10 70% (7-3) +3.63u",
+    "INST 1H ats, leans L 6 of 10"
+   ],
+   "mkt": "ats",
+   "net": 4,
+   "other": null,
+   "pick": "MURR 1H Spread -9.5",
+   "posted": "2026-12-19T05:05Z",
+   "price": -110,
+   "says": [
+    "MURR has covered the 1st-half spread in 8 of 12 this season.",
+    "INST has failed to cover the 1st-half spread in 6 of 10 this season.",
+    "Matchup: MURR usually covers the 1st half and INST usually doesn't (Mismatch).",
+    "MURR has covered the 1st-half spread in 7 of its last 10 (70%)."
+   ],
+   "seg": "1h",
+   "sel": "away",
+   "sport": "ncaab",
+   "start": "2026-12-19T18:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Hot"
+   ],
+   "tier": "B"
   },
   "ncaab|401923308|1h|total|lo": {
    "against": 2,
@@ -40774,6 +40979,58 @@
    "status": "pending",
    "tags": [
     "Over",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "nhl|2026020568|game|ml|home": {
+   "against": 0,
+   "agree": 4,
+   "align": "Aligned",
+   "away": "CGY",
+   "close": {
+    "line": null,
+    "price": -255
+   },
+   "clv": 0.0213,
+   "date": "2026-12-19",
+   "evidence": [
+    "E5",
+    "E1",
+    "E3",
+    "E4"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "2026020568",
+   "home": "FLA",
+   "id": "nhl|2026020568|game|ml|home",
+   "line": null,
+   "lines": [
+    "League: Fade big underdogs 73% (139-51) +15.18u",
+    "CGY GAME ml, leans L 22 of 36",
+    "CGY GAME ml, Last 10 30% (3-7) +1.11u"
+   ],
+   "mkt": "ml",
+   "net": 5,
+   "other": null,
+   "pick": "FLA Game ML",
+   "posted": "2026-12-19T05:05Z",
+   "price": -230,
+   "says": [
+    "League trend: fading big underdogs is 139-51 (73%) this season.",
+    "CGY has lost in 22 of 36 this season.",
+    "CGY has won in just 3 of its last 10 (30%).",
+    "CGY has lost 3 straight games."
+   ],
+   "seg": "game",
+   "sel": "home",
+   "sport": "nhl",
+   "start": "2026-12-19T18:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider",
     "Hot"
    ],
    "tier": "B"

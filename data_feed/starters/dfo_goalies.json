@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-19T17:21Z",
+ "fetched": "2026-12-19T17:45Z",
  "days": {
   "2026-12-19": [
    {
@@ -25,9 +25,9 @@
     "start": "2026-12-19T18:00:00.000Z",
     "ag": {
      "name": "Devin Cooley",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Cooley will start in Florida on Saturday.",
+     "src": "George Richards"
     },
     "hg": {
      "name": "Jacob Markstrom",
@@ -76,9 +76,9 @@
     "start": "2026-12-20T00:00:00.000Z",
     "ag": {
      "name": "Anton Forsberg",
-     "status": "likely",
-     "news": "Forsberg was the first goalie off the ice at the Kings' morning skate.",
-     "src": "Mark Scheig"
+     "status": "confirmed",
+     "news": "Forsberg will start in Columbus on Saturday.",
+     "src": "Zach Dooley"
     },
     "hg": {
      "name": "Jet Greaves",
@@ -93,9 +93,9 @@
     "start": "2026-12-20T00:00:00.000Z",
     "ag": {
      "name": "Jacob Fowler",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Fowler will start in Minnesota on Saturday.",
+     "src": "Renaud Lavoie"
     },
     "hg": {
      "name": "Jesper Wallstedt",
@@ -150,9 +150,9 @@
     },
     "hg": {
      "name": "Leevi Merilainen",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "likely",
+     "news": "Merilainen is expected to start vs. San Jose on Saturday.",
+     "src": "Jeff Paterson"
     }
    }
   ],
