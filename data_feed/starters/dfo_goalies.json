@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-18T23:34Z",
+ "fetched": "2026-12-19T00:03Z",
  "days": {
   "2026-12-18": [
    {
@@ -25,9 +25,9 @@
     "start": "2026-12-19T00:00:00.000Z",
     "ag": {
      "name": "Joey Daccord",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Daccord led the Kraken onto the ice for warmups.",
+     "src": "Josh Getzoff"
     },
     "hg": {
      "name": "Arturs Silovs",
@@ -192,6 +192,23 @@
     }
    },
    {
+    "away": "LA",
+    "home": "CBJ",
+    "start": "2026-12-20T00:00:00.000Z",
+    "ag": {
+     "name": "Anton Forsberg",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Cam Talbot",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
     "away": "MTL",
     "home": "MIN",
     "start": "2026-12-20T00:00:00.000Z",
@@ -220,23 +237,6 @@
     },
     "hg": {
      "name": "Stuart Skinner",
-     "status": "projected",
-     "news": null,
-     "src": null
-    }
-   },
-   {
-    "away": "LA",
-    "home": "CBJ",
-    "start": "2026-12-20T00:00:00.000Z",
-    "ag": {
-     "name": "Anton Forsberg",
-     "status": "projected",
-     "news": null,
-     "src": null
-    },
-    "hg": {
-     "name": "Cam Talbot",
      "status": "projected",
      "news": null,
      "src": null
