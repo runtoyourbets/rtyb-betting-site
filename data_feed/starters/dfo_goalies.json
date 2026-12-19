@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-19T12:33Z",
+ "fetched": "2026-12-19T13:03Z",
  "days": {
   "2026-12-19": [
    {
@@ -92,7 +92,7 @@
     "home": "MIN",
     "start": "2026-12-20T00:00:00.000Z",
     "ag": {
-     "name": "Jakub Dobes",
+     "name": "Jacob Fowler",
      "status": "projected",
      "news": null,
      "src": null
@@ -126,7 +126,7 @@
     "home": "TOR",
     "start": "2026-12-20T00:00:00.000Z",
     "ag": {
-     "name": "Dennis Hildeby",
+     "name": "Andrei Vasilevskiy",
      "status": "projected",
      "news": null,
      "src": null
@@ -196,7 +196,7 @@
     "home": "DET",
     "start": "2026-12-20T22:00:00.000Z",
     "ag": {
-     "name": "Dennis Hildeby",
+     "name": "Andrei Vasilevskiy",
      "status": "projected",
      "news": null,
      "src": null
