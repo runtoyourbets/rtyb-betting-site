@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-19T15:29Z",
+ "fetched": "2026-12-19T15:53Z",
  "days": {
   "2026-12-19": [
    {
@@ -31,9 +31,9 @@
     },
     "hg": {
      "name": "Jacob Markstrom",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Markstrom will start Saturday vs. the Flames.",
+     "src": "George Richards"
     }
    },
    {
@@ -81,10 +81,10 @@
      "src": null
     },
     "hg": {
-     "name": "Cam Talbot",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "name": "Jet Greaves",
+     "status": "likely",
+     "news": "Greaves is in the starter's crease at the Blue Jackets' morning skate.",
+     "src": "Mark Scheig"
     }
    },
    {
