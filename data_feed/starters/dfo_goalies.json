@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-19T08:46Z",
+ "fetched": "2026-12-19T09:03Z",
  "days": {
   "2026-12-19": [
    {
@@ -54,6 +54,23 @@
     }
    },
    {
+    "away": "STL",
+    "home": "WSH",
+    "start": "2026-12-20T00:00:00.000Z",
+    "ag": {
+     "name": "Joel Hofer",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Logan Thompson",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
     "away": "LA",
     "home": "CBJ",
     "start": "2026-12-20T00:00:00.000Z",
@@ -99,23 +116,6 @@
     },
     "hg": {
      "name": "Stuart Skinner",
-     "status": "projected",
-     "news": null,
-     "src": null
-    }
-   },
-   {
-    "away": "STL",
-    "home": "WSH",
-    "start": "2026-12-20T00:00:00.000Z",
-    "ag": {
-     "name": "Joel Hofer",
-     "status": "projected",
-     "news": null,
-     "src": null
-    },
-    "hg": {
-     "name": "Logan Thompson",
      "status": "projected",
      "news": null,
      "src": null
