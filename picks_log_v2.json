@@ -11812,6 +11812,60 @@
    "tier": "B",
    "units": 0.9524
   },
+  "ncaab|401909768|game|total|lo": {
+   "against": 0,
+   "agree": 5,
+   "align": "Mixed",
+   "away": "colorado-buffaloes",
+   "close": {
+    "line": 138.5,
+    "price": -110
+   },
+   "clv": 0.0,
+   "clv_line": 1.0,
+   "date": "2026-12-19",
+   "evidence": [
+    "E1",
+    "E1",
+    "E3",
+    "E3",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 7,
+   "game": "401909768",
+   "home": "purdue-boilermakers",
+   "id": "ncaab|401909768|game|total|lo",
+   "line": 139.5,
+   "lines": [
+    "COLO GAME total, season badge 70% (7-3) +3.50u",
+    "PUR GAME total, season badge 75% (9-3) +5.46u",
+    "COLO GAME total, Last 10 70% (7-3) +3.50u"
+   ],
+   "mkt": "total",
+   "net": 7,
+   "other": null,
+   "pick": "Game Under 139.5",
+   "posted": "2026-12-19T05:05Z",
+   "price": -110,
+   "says": [
+    "COLO has gone Under in 7 of 10 this season (70%).",
+    "PUR has gone Under in 9 of 12 this season (75%).",
+    "Matchup: both teams lean Under (Lockdown).",
+    "COLO has gone Under in 7 of its last 10 (70%).",
+    "PUR has gone Under in 8 of its last 10 (80%)."
+   ],
+   "seg": "game",
+   "sel": "lo",
+   "sport": "ncaab",
+   "start": "2026-12-19T22:30Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Hot"
+   ],
+   "tier": "A"
+  },
   "ncaab|401909780|1h|ats|away": {
    "against": 0,
    "agree": 3,
