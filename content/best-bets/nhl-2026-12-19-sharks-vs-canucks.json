@@ -8,15 +8,25 @@
  "start": "2026-12-20T03:00:00Z",
  "status": "draft",
  "headline": "Sharks vs Canucks Best Bets, Picks & Predictions: 1st Period (Dec 19)",
- "dek": "Sharks vs Canucks 1st period: two teams that rarely win the opening frame, an Over 1.5 priced at -155, and both clubs clearing it in about 2 of every 3 games.",
+ "dek": "Vancouver is back home after a 1-2 road trip with two days of rest, and San Jose has given up a 1st period goal in 18 of 20 road games. We're on the Canucks to score early.",
  "summary": [
-  "Late Saturday puck drop in Vancouver: two teams that lose far more 1st periods than they win.",
-  "The Sharks have gone Over the 1st period total 63% this season (24-14), the Canucks 65% (24-13).",
-  "Neither side controls the opening 20 minutes, but both tend to let goals in early."
+  "The San Jose Sharks visit the Vancouver Canucks for a 10:00 PM ET start, Vancouver's first game home after a three-game road trip.",
+  "Key number: the Sharks have allowed a 1st period goal in 18 of 20 road games (90%), and 32 of 38 overall.",
+  "Our lean: Canucks 1st Period team total Over 0.5. They may lose the game, but they should get one in the 1st."
  ],
- "take": "The San Jose Sharks visit the Vancouver Canucks on Saturday night. The 1st period is the whole story here. Neither team wins it often, but both of their games tend to get goals on the board early.\n\nSan Jose has won the 1st period just 6 times in 27 decided games (22%). On the road it is worse: 2-13 (13%). Vancouver is not much better. The Canucks are 7-18 (28%) in the 1st period this season and 2-9 (18%) at home.\n\nSo who controls the opening 20 minutes? The market says San Jose. The Sharks sit -140 on the 1P moneyline, with Vancouver +122. That is a lot of trust in a road team that is 2-13 in this spot. Both clubs start slow on the scoreboard, though not quiet. Their games keep producing goals in the 1st.\n\nThe line barely moved. The Sharks opened -143 and sit -140. The Canucks opened +124 and sit +122. The 1P total opened at 1.5 and has not budged. The price on the Over is -155, so the market already expects goals early.",
+ "take": "I know Vancouver is one of the worst teams in the NHL, if not the worst. But they've been a little more competitive lately, and they just finished up a road trip. They went 1-2 on it: a 3-2 win in Los Angeles, then a 5-2 loss in San Jose and a 4-2 loss in Anaheim. They scored in the 1st period in all three.\n\nHere's the tendency I like. When this team comes home from a road trip, it comes out with some fire. Earlier this month they got back from a four-gamer and jumped all over Buffalo, 3-1 after the 1st period. They wound up losing that game 6-4, but the energy was there early.\n\nNow they've had two days off, they're back in their own building, and they get the team that just beat them 5-2. I think they get right here and come out flying.\n\nAnd San Jose gives up early goals on the road. The Sharks have allowed a 1st period goal in 18 of their 20 road games. Vancouver may lose this game, but I think they get at least one in the 1st. That's the best bet.",
  "angle": "### How the 1st period plays\n\nThe goal numbers are the clearest part of this matchup. San Jose has gone Over the 1st period total in 24 of 38 games (63%). Vancouver has done it in 24 of 37 (65%). Both teams clearing 1.5 at that rate is the main story in the packet.\n\nThe splits for this spot hold up. The Sharks on the road go Over in the 1st period 70% of the time (14-6). The Canucks at home are 10-6 (62%). As underdogs, Vancouver's 1st periods have gone Over 67% of the time (24-12).\n\n### Who scores\n\nBoth teams scoring in the 1st period is less common. It has happened in 53% of Sharks games (20-18) and 43% of Canucks games (16-21). That means many of these early Overs come from one team piling on two goals, not a back-and-forth trade.\n\nThe winner side is murky. San Jose has lost the 1st period 78% of the time (21-6), and 87% on the road (13-2). Vancouver has lost it 72% of the time (18-7), and 82% at home (9-2). Two weak starters is a cleaner read on goals than on who leads after 20 minutes.",
- "bets": [],
+ "bets": [
+  {
+   "seg": "1p",
+   "mk": "tt",
+   "side": "home",
+   "ou": "over",
+   "line": 0.5,
+   "price": -165,
+   "u": 1
+  }
+ ],
  "bf_off": [],
  "image": null,
  "go_live": null,
