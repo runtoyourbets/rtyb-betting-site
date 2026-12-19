@@ -11447,6 +11447,63 @@
    "tier": "B",
    "units": -1.0
   },
+  "ncaab|401909735|game|total|hi": {
+   "against": 0,
+   "agree": 6,
+   "align": "Aligned",
+   "away": "west-virginia-mountaineers",
+   "close": {
+    "line": 142.5,
+    "price": -105
+   },
+   "clv": -0.0116,
+   "clv_line": 0.0,
+   "date": "2026-12-19",
+   "evidence": [
+    "E1",
+    "E4",
+    "E1",
+    "E3",
+    "E3",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 8,
+   "game": "401909735",
+   "home": "wake-forest-demon-deacons",
+   "id": "ncaab|401909735|game|total|hi",
+   "line": 142.5,
+   "lines": [
+    "WAKE GAME total, season badge 70% (7-3) +3.51u",
+    "WAKE GAME total, 5 straight O",
+    "WVU GAME total, leans O 8 of 12"
+   ],
+   "mkt": "total",
+   "net": 8,
+   "other": null,
+   "pick": "Game Over 142.5",
+   "posted": "2026-12-19T05:05Z",
+   "price": -110,
+   "says": [
+    "WAKE has gone Over in 7 of 10 this season (70%).",
+    "WAKE has gone Over in 5 straight games.",
+    "WVU has gone Over in 8 of 12 this season.",
+    "Matchup: both teams lean Over (Fireworks).",
+    "WVU has gone Over in 7 of its last 10 (70%).",
+    "WAKE has gone Over in 7 of its last 10 (70%)."
+   ],
+   "seg": "game",
+   "sel": "hi",
+   "sport": "ncaab",
+   "start": "2026-12-19T20:45Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "A"
+  },
   "ncaab|401909745|1h|total|hi": {
    "against": 0,
    "agree": 4,
@@ -13598,6 +13655,58 @@
    "status": "pending",
    "tags": [
     "Over",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "ncaab|401911955|1h|ats|away": {
+   "against": 0,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "marshall-thundering-herd",
+   "close": {
+    "line": -1.5,
+    "price": -110
+   },
+   "clv": -0.0111,
+   "clv_line": 0.0,
+   "date": "2026-12-19",
+   "evidence": [
+    "E1",
+    "E3",
+    "E1",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401911955",
+   "home": "louisiana-ragin-cajuns",
+   "id": "ncaab|401911955|1h|ats|away",
+   "line": -1.5,
+   "lines": [
+    "MRSH 1H ats, season badge 73% (8-3) +4.39u",
+    "MRSH 1H ats, Last 10 70% (7-3) +3.48u",
+    "UL 1H ats, leans L 6 of 9"
+   ],
+   "mkt": "ats",
+   "net": 5,
+   "other": null,
+   "pick": "MRSH 1H Spread -1.5",
+   "posted": "2026-12-19T05:05Z",
+   "price": -115,
+   "says": [
+    "MRSH has covered the 1st-half spread in 8 of 11 this season (73%).",
+    "UL has failed to cover the 1st-half spread in 6 of 9 this season.",
+    "Matchup: MRSH usually covers the 1st half and UL usually doesn't (Mismatch).",
+    "MRSH has covered the 1st-half spread in 7 of its last 10 (70%)."
+   ],
+   "seg": "1h",
+   "sel": "away",
+   "sport": "ncaab",
+   "start": "2026-12-19T21:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
     "Hot"
    ],
    "tier": "B"
@@ -17717,6 +17826,110 @@
    "tier": "B",
    "units": 1.0
   },
+  "ncaab|401920803|1h|total|lo": {
+   "against": 0,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "wisconsin-badgers",
+   "close": {
+    "line": 68.5,
+    "price": -113
+   },
+   "clv": -0.0044,
+   "clv_line": 0.0,
+   "date": "2026-12-19",
+   "evidence": [
+    "E1",
+    "E3",
+    "E1",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401920803",
+   "home": "auburn-tigers",
+   "id": "ncaab|401920803|1h|total|lo",
+   "line": 68.5,
+   "lines": [
+    "WIS 1H total, season badge 73% (8-3) +4.31u",
+    "WIS 1H total, Last 10 70% (7-3) +3.36u",
+    "AUB 1H total, leans U 6 of 10"
+   ],
+   "mkt": "total",
+   "net": 5,
+   "other": null,
+   "pick": "1H Under 68.5",
+   "posted": "2026-12-19T05:05Z",
+   "price": -115,
+   "says": [
+    "WIS has gone Under in the 1st half in 8 of 11 this season (73%).",
+    "AUB has gone Under in the 1st half in 6 of 10 this season.",
+    "Matchup: both teams lean Under in the 1st half (Lockdown).",
+    "WIS has gone Under in the 1st half in 7 of its last 10 (70%)."
+   ],
+   "seg": "1h",
+   "sel": "lo",
+   "sport": "ncaab",
+   "start": "2026-12-19T21:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "ncaab|401920803|game|ats|home": {
+   "against": 0,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "wisconsin-badgers",
+   "close": {
+    "line": -6.5,
+    "price": -110
+   },
+   "clv": 0.0,
+   "clv_line": 0.0,
+   "date": "2026-12-19",
+   "evidence": [
+    "E1",
+    "E3",
+    "E1",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401920803",
+   "home": "auburn-tigers",
+   "id": "ncaab|401920803|game|ats|home",
+   "line": -6.5,
+   "lines": [
+    "WIS GAME ats, season badge 27% (3-8) +4.59u",
+    "WIS GAME ats, Last 10 30% (3-7) +3.63u",
+    "AUB GAME ats, leans W 6 of 10"
+   ],
+   "mkt": "ats",
+   "net": 5,
+   "other": null,
+   "pick": "AUB Game Spread -6.5",
+   "posted": "2026-12-19T05:05Z",
+   "price": -110,
+   "says": [
+    "WIS has covered in just 3 of 11 this season (27%).",
+    "AUB has covered in 6 of 10 this season.",
+    "Matchup: AUB usually covers and WIS usually doesn't (Mismatch).",
+    "WIS has covered in just 3 of its last 10 (30%)."
+   ],
+   "seg": "game",
+   "sel": "home",
+   "sport": "ncaab",
+   "start": "2026-12-19T21:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Hot"
+   ],
+   "tier": "B"
+  },
   "ncaab|401920811|1h|total|hi": {
    "against": 0,
    "agree": 4,
@@ -20997,6 +21210,60 @@
    ],
    "tier": "B",
    "units": 0.9174
+  },
+  "ncaab|401922237|game|total|hi": {
+   "against": 0,
+   "agree": 5,
+   "align": "Mixed",
+   "away": "queens-university-royals",
+   "close": {
+    "line": 165.5,
+    "price": -110
+   },
+   "clv": -0.0111,
+   "clv_line": 1.0,
+   "date": "2026-12-19",
+   "evidence": [
+    "E1",
+    "E5",
+    "E1",
+    "E6",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 7,
+   "game": "401922237",
+   "home": "north-alabama-lions",
+   "id": "ncaab|401922237|game|total|hi",
+   "line": 164.5,
+   "lines": [
+    "UNA GAME total, season badge 75% (6-2) +3.51u",
+    "League: Over: conference games 61% (78-49) +23.62u",
+    "QUEE GAME total, leans O 9 of 14"
+   ],
+   "mkt": "total",
+   "net": 7,
+   "other": null,
+   "pick": "Game Over 164.5",
+   "posted": "2026-12-19T05:05Z",
+   "price": -115,
+   "says": [
+    "UNA has gone Over in 6 of 8 this season (75%).",
+    "League trend: conference games have gone Over, 78-49 (61%) this season.",
+    "QUEE has gone Over in 9 of 14 this season.",
+    "Matchup: both teams lean Over (Fireworks).",
+    "QUEE has gone Over in 7 of 10 on the road."
+   ],
+   "seg": "game",
+   "sel": "hi",
+   "sport": "ncaab",
+   "start": "2026-12-19T21:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Road Weary"
+   ],
+   "tier": "A"
   },
   "ncaab|401922243|1h|total|hi": {
    "against": 0,
@@ -26333,12 +26600,13 @@
    "sel": "lo",
    "sport": "ncaaf",
    "start": "2026-12-19T17:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Under",
     "Rider"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "ncaaf|401874403|1h|ml|away": {
    "against": 0,
@@ -41569,13 +41837,14 @@
    "sel": "home",
    "sport": "nhl",
    "start": "2026-12-19T18:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.4348
   },
   "nhl|2026020569|game|ml|home": {
    "against": 0,
