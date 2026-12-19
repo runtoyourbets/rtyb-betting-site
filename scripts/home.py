@@ -180,10 +180,10 @@ def locked_trends(n, cards):
             f'<a class="btn-primary" href="#signup-tab">Get the Tab</a></div></div></div>')
 
 
-def nav_html(status, depth='', current=None):
+def nav_html(status, depth='', current=None, sport=None, section=None):
     """The shared site nav (scripts/nav.py). status: [(sport, chip, live, short)];
     current: the index page shown ('matchups', 'odds', 'trends', 'stats', 'preview')."""
-    return nav.header(depth, [(sp, live, short) for sp, chip, live, short in status], current=current)
+    return nav.header(depth, [(sp, live, short) for sp, chip, live, short in status], sport=sport, section=section, current=None if sport else current)
 
 
 PAGE_JS = '''
@@ -222,7 +222,7 @@ def css_version():
     return _CSS_VERSION[0]
 
 
-def page(title, desc, body, status, depth='', noindex=False, is_home=False, current=None):
+def page(title, desc, body, status, depth='', noindex=False, is_home=False, current=None, sport=None, section=None):
     """noindex: reachable by URL but kept out of search (Picks, unwritten guides).
     The footer follows sports.FOOTER (the home page passes is_home)."""
     css = f'<link rel="stylesheet" href="{depth}assets/site.css?v={css_version()}">'
@@ -231,7 +231,7 @@ def page(title, desc, body, status, depth='', noindex=False, is_home=False, curr
     return (f'<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8">{nav.THEME_HEAD}'
             f'<meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)}</title>'
             f'<meta name="description" content="{esc(desc)}">{robots}{FONTS}{css}</head>'
-            f'<body class="home">{nav_html(status, depth, current)}<main class="hp">{body}</main>{footer}{PAGE_JS}{account.ACCOUNT_JS}</body></html>')
+            f'<body class="home">{nav_html(status, depth, current, sport, section)}<main class="hp">{body}</main>{footer}{PAGE_JS}{account.ACCOUNT_JS}</body></html>')
 
 
 # ------------------------------------------------------------------- build

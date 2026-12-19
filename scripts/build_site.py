@@ -1365,9 +1365,11 @@ def write_futures(now_utc):
     import futures_pages
     status = [(sp, '', True, '') for sp in sports.LAUNCHED]
     n = 0
+    by_slug = {sp['slug']: sp for sp in sports.SPORTS}
     for d, t, desc, build in futures_pages.pages(now_utc):
         depth = '../' * d.count('/')
-        out = home.page(t, desc[:300], build(depth), status, depth=depth).replace('__LOGO_SVG__', LOGO_SVG)
+        sp = by_slug.get(d.split('/')[0]) if d.count('/') > 1 else None   # a sport's Futures: its own row, Odds lit (Chris, Dec 19)
+        out = home.page(t, desc[:300], build(depth), status, depth=depth, current='futures', sport=sp, section='odds').replace('__LOGO_SVG__', LOGO_SVG)
         os.makedirs(os.path.join(ROOT, d), exist_ok=True)
         with open(os.path.join(ROOT, d, 'index.html'), 'w', encoding='utf-8') as f:
             f.write(out)
@@ -1387,10 +1389,12 @@ def write_line_moves(now_utc):
     except Exception as e:   # noqa: BLE001  the pages still build, without the picks section's cards
         print(f'Line Moves picks: skipped ({e!r})')
         by, free = {}, set()
+    by_slug = {sp['slug']: sp for sp in sports.SPORTS}
     n = 0
     for d, t, desc, build in line_moves.pages(now_utc, by, free):
         depth = '../' * d.count('/')
-        out = home.page(t, desc[:300], build(depth), status, depth=depth, current='odds').replace('__LOGO_SVG__', LOGO_SVG)
+        sp = by_slug.get(d.split('/')[0]) if d.count('/') > 1 else None   # Line Moves rows like Futures (Chris, Dec 19)
+        out = home.page(t, desc[:300], build(depth), status, depth=depth, current='line-moves', sport=sp, section='odds').replace('__LOGO_SVG__', LOGO_SVG)
         os.makedirs(os.path.join(ROOT, d), exist_ok=True)
         with open(os.path.join(ROOT, d, 'index.html'), 'w', encoding='utf-8') as f:
             f.write(out)
