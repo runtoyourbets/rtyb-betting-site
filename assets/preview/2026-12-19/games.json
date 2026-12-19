@@ -550,7 +550,7 @@
    },
    {
     "label": "NBA · Portland Trail Blazers at Charlotte Hornets · 6:00 PM ET",
-    "trends": 17,
+    "trends": 16,
     "value": "nba:401910145"
    },
    {
@@ -610,7 +610,7 @@
    },
    {
     "label": "NBA · Orlando Magic at Atlanta Hawks · 7:00 PM ET",
-    "trends": 16,
+    "trends": 15,
     "value": "nba:401910146"
    },
    {
@@ -635,7 +635,7 @@
    },
    {
     "label": "NBA · Chicago Bulls at Dallas Mavericks · 8:00 PM ET",
-    "trends": 18,
+    "trends": 17,
     "value": "nba:401910147"
    },
    {
@@ -670,7 +670,7 @@
    },
    {
     "label": "NBA · Los Angeles Lakers at Denver Nuggets · 9:00 PM ET",
-    "trends": 17,
+    "trends": 16,
     "value": "nba:401910148"
    },
    {
@@ -716,22 +716,22 @@
   "games": [
    {
     "label": "Portland Trail Blazers at Charlotte Hornets · 6:00 PM ET",
-    "trends": 17,
+    "trends": 16,
     "value": "nba:401910145"
    },
    {
     "label": "Orlando Magic at Atlanta Hawks · 7:00 PM ET",
-    "trends": 16,
+    "trends": 15,
     "value": "nba:401910146"
    },
    {
     "label": "Chicago Bulls at Dallas Mavericks · 8:00 PM ET",
-    "trends": 18,
+    "trends": 17,
     "value": "nba:401910147"
    },
    {
     "label": "Los Angeles Lakers at Denver Nuggets · 9:00 PM ET",
-    "trends": 17,
+    "trends": 16,
     "value": "nba:401910148"
    }
   ],
