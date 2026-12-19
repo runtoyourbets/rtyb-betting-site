@@ -14334,12 +14334,13 @@
    "sel": "away",
    "sport": "ncaab",
    "start": "2026-12-19T19:30Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Plus",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "ncaab|401917178|game|total|lo": {
    "against": 0,
@@ -22385,6 +22386,110 @@
    "tier": "A",
    "units": 0.8547
   },
+  "ncaab|401924862|game|ats|home": {
+   "against": 0,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "quinnipiac-bobcats",
+   "close": {
+    "line": -33.5,
+    "price": -105
+   },
+   "clv": -0.0116,
+   "clv_line": 0.0,
+   "date": "2026-12-19",
+   "evidence": [
+    "E1",
+    "E1",
+    "E3",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401924862",
+   "home": "ucla-bruins",
+   "id": "ncaab|401924862|game|ats|home",
+   "line": -33.5,
+   "lines": [
+    "UCLA GAME ats, season badge 82% (9-2) +6.53u",
+    "QUIN GAME ats, leans L 6 of 10",
+    "UCLA GAME ats, Last 10 80% (8-2) +5.55u"
+   ],
+   "mkt": "ats",
+   "net": 5,
+   "other": null,
+   "pick": "UCLA Game Spread -33.5",
+   "posted": "2026-12-19T05:05Z",
+   "price": -110,
+   "says": [
+    "UCLA has covered in 9 of 11 this season (82%).",
+    "QUIN has failed to cover in 6 of 10 this season.",
+    "Matchup: UCLA usually covers and QUIN usually doesn't (Mismatch).",
+    "UCLA has covered in 8 of its last 10 (80%)."
+   ],
+   "seg": "game",
+   "sel": "home",
+   "sport": "ncaab",
+   "start": "2026-12-19T21:30Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "ncaab|401924862|game|total|hi": {
+   "against": 0,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "quinnipiac-bobcats",
+   "close": {
+    "line": 146.5,
+    "price": -105
+   },
+   "clv": 0.0,
+   "clv_line": -1.0,
+   "date": "2026-12-19",
+   "evidence": [
+    "E1",
+    "E3",
+    "E1",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401924862",
+   "home": "ucla-bruins",
+   "id": "ncaab|401924862|game|total|hi",
+   "line": 147.5,
+   "lines": [
+    "QUIN GAME total, season badge 70% (7-3) +3.54u",
+    "QUIN GAME total, Last 10 70% (7-3) +3.54u",
+    "UCLA GAME total, leans O 7 of 11"
+   ],
+   "mkt": "total",
+   "net": 5,
+   "other": null,
+   "pick": "Game Over 147.5",
+   "posted": "2026-12-19T05:05Z",
+   "price": -105,
+   "says": [
+    "QUIN has gone Over in 7 of 10 this season (70%).",
+    "UCLA has gone Over in 7 of 11 this season.",
+    "Matchup: both teams lean Over (Fireworks).",
+    "QUIN has gone Over in 7 of its last 10 (70%)."
+   ],
+   "seg": "game",
+   "sel": "hi",
+   "sport": "ncaab",
+   "start": "2026-12-19T21:30Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Hot"
+   ],
+   "tier": "B"
+  },
   "ncaab|401924878|1h|ats|away": {
    "against": 0,
    "agree": 4,
@@ -22925,6 +23030,62 @@
    ],
    "tier": "A",
    "units": 0.9091
+  },
+  "ncaab|401924958|game|total|hi": {
+   "against": 0,
+   "agree": 6,
+   "align": "Aligned",
+   "away": "lsu-new-orleans-privateers",
+   "close": {
+    "line": 151.5,
+    "price": -105
+   },
+   "clv": -0.0116,
+   "clv_line": 0.0,
+   "date": "2026-12-19",
+   "evidence": [
+    "E4",
+    "E1",
+    "E4",
+    "E5",
+    "E1",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 10,
+   "game": "401924958",
+   "home": "houston-christian-huskies",
+   "id": "ncaab|401924958|game|total|hi",
+   "line": 151.5,
+   "lines": [
+    "NOLA GAME total, 6 straight O",
+    "HCU GAME total, season badge 89% (8-1) +6.46u",
+    "HCU GAME total, 5 straight O"
+   ],
+   "mkt": "total",
+   "net": 10,
+   "other": null,
+   "pick": "Game Over 151.5",
+   "posted": "2026-12-19T05:05Z",
+   "price": -110,
+   "says": [
+    "HCU has gone Over in 8 of 9 this season (89%).",
+    "NOLA has gone Over in 6 straight games.",
+    "HCU has gone Over in 5 straight games.",
+    "League trend: conference games have gone Over, 78-49 (61%) this season.",
+    "NOLA has gone Over in 6 of 9 this season.",
+    "Matchup: both teams lean Over (Fireworks)."
+   ],
+   "seg": "game",
+   "sel": "hi",
+   "sport": "ncaab",
+   "start": "2026-12-19T21:30Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Rider"
+   ],
+   "tier": "A"
   },
   "ncaab|401925016|1h|total|hi": {
    "against": 0,
