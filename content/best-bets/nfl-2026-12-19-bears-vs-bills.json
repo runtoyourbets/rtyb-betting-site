@@ -6,7 +6,7 @@
  "away": "chi",
  "home": "buf",
  "start": "2026-12-20T01:20Z",
- "status": "draft",
+ "status": "live",
  "headline": "Bears vs Bills Best Bets, Picks & Predictions: 1st Quarter & 1st Half (Dec 19)",
  "dek": "Chicago Bears at Buffalo Bills on Saturday: two fast starters meet in the 1st quarter and 1st half, and the 1H spread has moved from Bills -1.5 to -2.5.",
  "summary": [
@@ -14,17 +14,33 @@
   "Bears won the 1st half 10-3, Bills won it 9-2, and the 1H line moved from -1.5 to -2.5.",
   "Two teams that start fast; expect a tight, low-scoring 1st quarter and a real fight for the half."
  ],
- "take": "This is a Saturday night game between two teams that win early. The Chicago Bears have won the 1st quarter in 9 of 12 games this season. The Buffalo Bills have won the 1st half in 9 of 11. Something has to give before halftime.\n\nThe Bears' script is a fast start. They take the 1st quarter 75% of the time. They usually do it without a shootout: Chicago has gone Under the 1st quarter total in 8 of 13 games. The 1st quarter total sits at 10.5, and the Under is priced at -128.\n\nBuffalo's script builds over the first 30 minutes. The Bills win the 1st quarter 64% of the time (7-4). That number climbs to 82% by halftime. They don't always land the first punch, but they usually lead at the break.\n\nThe money has gone one way. The Bills have been bet up in every market. The full-game spread went from -2 to -3. The 1st half spread went from -1.5 to -2.5. The 1st quarter moneyline moved from -130 to -141. The totals rose too: the full game went from 52.5 to 56.5, and the 1st half from 27.5 to 28.5.",
+ "take": "The betting market is expecting fireworks in a potential Super Bowl preview, pushing the full-game total from 52.5 up to 56.5 and moving the Bills from -2 to -3. First-half action has followed the same trend, with the Bills shifting from -1.5 to -2.5 and the first-half total climbing from 27.5 to 28.5. Even the first-quarter moneyline moved Buffalo from -130 to -141.\n\nDespite all the money anticipating a shootout, the best bet here is the first-quarter Under 10.5 at -128.\n\nThis is a matchup between two teams that win early without turning the opening 15 minutes into a track meet. Chicago has won the first quarter in 9 of 12 games (75%), yet they have gone Under the first-quarter total in 8 of 13 games. While they jumped on Miami with 10 first-quarter points last week, their three prior first quarters produced zero, zero, and three points. Now they have to walk into a hostile road environment in Buffalo's new stadium.\n\nBuffalo's script builds over the first 30 minutes rather than exploding immediately. They win the first quarter 64% of the time (7-4) before jumping to an 82% clip (9-2) by halftime. At home, their opening quarters have been consistently flat outside of a 14-point opener against Detroit. They put up zero, zero, six, and zero across several home starts, and even in big spots like their Thanksgiving week matchup against Kansas City, they started slow.\n\nBoth coaches know how much this game matters. Buffalo faces Denver on Christmas before finishing with a softer slate, and Chicago is still trying to stay in the hunt for the NFC's top seed. Expect an early feeling-out period with conservative play calling, fewer fourth-down gambles, and both teams taking points via field goals rather than forcing mistakes. Getting that key half-point at 10.5 protects you against a 7-3 score, making the first-quarter Under the smartest way to play this game.",
  "angle": "### How the 1st quarter plays\n\nThe 1Q spread sits at Bills -0.5, with Buffalo at +105 at BetMGM and Chicago +0.5 at -121 at DraftKings. The Bears have won the 1st quarter 75% of the time (9-3). The Bills have won it 64% of the time (7-4). Chicago covers the 1Q spread at 62% (8-5), Buffalo at 54% (7-6).\n\nThe 1Q total is 10.5 and has not moved. Chicago has gone Under the 1Q total 62% of the time (8-5). Buffalo is 6-6. The market prices the Under at -128 and the Over at +113.\n\n### How the 1st half plays\n\nThe 1H spread is the biggest mover on the board, Bills -1.5 to -2.5. Buffalo has won the 1st half 82% of the time (9-2), and 80% as a favorite (8-2). Chicago has won it 77% of the time (10-3). Both teams cover the 1H spread at the same 54% (7-6).\n\nThe 1H total moved from 27.5 to 28.5, with the Over at -105 and the Under at -115. Neither team has been an Over team in the 1st half. Both went Over 46% of the time (6-7).\n\nThe wider trend: big 1H moneyline favorites are 96-36 this season. Buffalo now sits at -148 for the 1st half, with Chicago at +135 at DraftKings.",
- "bets": [],
+ "bets": [
+  {
+   "seg": "1q",
+   "mk": "total",
+   "side": "under",
+   "line": 10.5,
+   "price": -128,
+   "u": 1
+  }
+ ],
  "bf_off": [],
- "image": null,
+ "image": {
+  "v": "mxtr69mi",
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "alt": "Josh Allen and the Bills will meet the Bears in a great non-conference matchup on Saturday."
+ },
  "go_live": null,
  "show": "kickoff",
  "pin": false,
  "team_pages": true,
- "published": null,
- "updated": "2026-12-18T21:15:14Z",
+ "published": "2026-12-19T01:43:08Z",
+ "updated": "2026-12-19T01:43:08Z",
  "drafted": {
   "model": "claude-opus-5-5",
   "at": "2026-12-18T21:15:14Z",
