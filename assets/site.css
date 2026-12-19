@@ -3528,6 +3528,7 @@
   @media (max-width: 899px) {
     .hsw { padding: 6px; flex-wrap: wrap; }
     .hsw-rib { width: 100%; }
+    .fv-sw > .hsw { flex: 1 1 100%; }   /* the pills card spans the phone (Chris, Dec 19) */
     .fv-home.fv-lean .fr-d { display: none; }
     .fv-home.fv-lean .fr-m { display: block; font-size: var(--fs-hero-pair); line-height: 1.08; white-space: nowrap; }
     .fv-home.fv-lean .fr-lede { display: none; }
