@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-19T00:33Z",
+ "fetched": "2026-12-19T01:03Z",
  "days": {
   "2026-12-18": [
    {
@@ -93,13 +93,13 @@
     "start": "2026-12-19T01:00:00.000Z",
     "ag": {
      "name": "Ville Husso",
-     "status": "likely",
-     "news": "Husso was the first goalie off the ice at Anaheim's morning skate on Friday.",
-     "src": "Heather Rule"
+     "status": "confirmed",
+     "news": "Husso will start Friday in Minnesota.",
+     "src": "NHL.com"
     },
     "hg": {
      "name": "Filip Gustavsson",
-     "status": "likely",
+     "status": "confirmed",
      "news": "Gustavsson will start vs. Anaheim on Friday.",
      "src": "Michael Russo"
     }
