@@ -40440,7 +40440,7 @@
    "sel": "hi",
    "sport": "nhl",
    "start": "2026-12-19T01:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Rider",
@@ -40448,7 +40448,8 @@
     "Tired",
     "Home Cooking"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.6667
   },
   "nhl|2026020565|1p|ml3|tie": {
    "against": 0,
