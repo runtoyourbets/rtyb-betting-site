@@ -1153,7 +1153,7 @@
 })();
 
 
-/* Line Check (Chris, Dec 9): part of assets/access.js (scripts/access.py adds it).
+/* Line Moves badge: Market Up / Market Down (Chris, Dec 19; was Line Check, Dec 9): part of assets/access.js (scripts/access.py adds it).
  * Any element with data-lc="slug|gameId|seg|market|pick" gets the badge:
  * Line Check · Agree (the line moved the same way as the bet) or Disagree (the
  * other way), from {slug}/linecheck.json; no real move, no badge (Chris, Dec 9)
@@ -1166,15 +1166,15 @@
   var SEG = { '1q': '1st Quarter', '2q': '2nd Quarter', '1h': '1st Half', '2h': '2nd Half', '1p': '1st Period',
               '1i': '1st Inning', 'f5': 'First 5', 'f3': 'First 3', 'game': 'Game' };
   var LINE_WORD = { nhl: 'Puck Line', mlb: 'Run Line', 'college-baseball': 'Run Line' };
-  var VERDICT = { agree: 'Agree', disagree: 'Disagree', steady: 'Steady' };
+  var VERDICT = { agree: 'Market Up', disagree: 'Market Down', steady: 'Steady' };   // Chris, Dec 19: stock-style, up / down for the bet
+  var LABEL = { nba: 'NBA', wnba: 'WNBA', nhl: 'NHL', nfl: 'NFL', mlb: 'MLB', ncaab: 'College Basketball', ncaaf: 'College Football', ncaabase: 'College Baseball' };
   var cache = {}, pop = null, openChip = null;
-  // icons (Chris, Dec 9): up and down arrows for Line Check, a check (Agree) or an X (Disagree); words only where there's room
-  var IC_LINE = '<svg class="lc-ic lc-ic-line" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 13V3M2.5 5.5L5 3l2.5 2.5M11 3v10M8.5 10.5L11 13l2.5-2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  var IC_MARK = {
-    agree: '<svg class="lc-ic lc-mark" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5 8.2l2 2 4-4.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    disagree: '<svg class="lc-ic lc-mark" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.6 5.6l4.8 4.8M10.4 5.6l-4.8 4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'
+  // one stock-style trend arrow (Chris, Dec 19): up green (the market moved toward the bet), down red; words only where there's room
+  var IC = {
+    agree: '<svg class="lc-ic lc-mark" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 12l4-4 3 3 6-6.5M10.5 4.5h4v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    disagree: '<svg class="lc-ic lc-mark" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 4l4 4 3-3 6 6.5M10.5 11.5h4v-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
   };
-  function chipInner(v) { return IC_LINE + (IC_MARK[v] || '') + '<span class="lc-v">' + VERDICT[v] + '</span>'; }
+  function chipInner(v) { return (IC[v] || '') + '<span class="lc-v">' + VERDICT[v] + '</span>'; }
 
   function root() { return (window.RTYBAccess && window.RTYBAccess.root) || '/'; }
   function guest() { try { return window.RTYBAccess && window.RTYBAccess.getState() === 'guest'; } catch (e) { return false; } }
@@ -1199,7 +1199,7 @@
       var p = String(pick).split('-'); side = p[0]; pick = p[1]; x = x[side];
       if (!x || (pick !== 'over' && pick !== 'under')) return null;
     }
-    return { g: g, x: x, pick: pick, side: side };
+    return { g: g, x: x, pick: pick, side: side, doc: doc, id: id };
   }
   function verdict(m, pick, d) {
     if (!d) return 'steady';
@@ -1207,20 +1207,22 @@
     return d === want ? 'agree' : 'disagree';
   }
   // the line from the bet's side: [open, now] strings
+  function nick(doc, slug, code) { return (doc && doc.names && doc.names[slug]) || code; }
   function lines(m, e) {
     var x = e.x, p = e.pick;
     if (m === 'ats') {
       var sgn = p === 'home' ? 1 : -1;
-      var f = function (r) { return num(r[0] * sgn) + (p === 'home' && r[1] != null ? ' ' + price(r[1]) : ''); };
+      var code = p === 'home' ? e.g.h : e.g.a;
+      var f = function (r) { return code + ' ' + num(r[0] * sgn) + (p === 'home' && r[1] != null ? ' ' + price(r[1]) : ''); };
       return [f(x.o), f(x.n)];
     }
-    if (m === 'ml') { var i = p === 'home' ? 1 : 0; return [price(x.o[i]), price(x.n[i])]; }
+    if (m === 'ml') { var i = p === 'home' ? 1 : 0, cd = p === 'home' ? e.g.h : e.g.a; return [cd + ' ' + price(x.o[i]), cd + ' ' + price(x.n[i])]; }
     var j = p === 'over' ? 1 : 2, w = p === 'over' ? 'o' : 'u';
     var t = function (r) { return w + r[0] + (r[j] != null ? ' ' + price(r[j]) : ''); };
     return [t(x.o), t(x.n)];
   }
   function moveText(m, e) {
-    var x = e.x, g = e.g, team = x.d > 0 ? g.h : g.a;
+    var x = e.x, g = e.g, team = 'the ' + (x.d > 0 ? nick(e.doc, g.hs, g.h) : nick(e.doc, g.as, g.a));
     if (!x.d) return 'No real move yet';
     if (m === 'ats') return x.kind === 'line' ? pts(x.pts) + ' toward ' + team : x.pct + '% in price toward ' + team;
     if (m === 'ml') return x.pct + '% toward ' + team;
@@ -1229,9 +1231,8 @@
     return who + x.pct + '% in price to the ' + (x.d > 0 ? 'Over' : 'Under');
   }
   function oneLine(v, what, mv) {
-    if (v === 'steady') return 'Line Check: ' + what + ', no real move since it opened.';
-    return 'Line Check: ' + what + ' moved ' + mv.charAt(0).toLowerCase() + mv.slice(1) +
-      (v === 'agree' ? ', the same way as this bet.' : ', the other way from this bet.');
+    if (v === 'steady') return what + ': no real move since it opened.';
+    return VERDICT[v] + ': ' + what + ' moved ' + mv.charAt(0).toLowerCase() + mv.slice(1) + ' since the open.';
   }
   function unitsHtml(u) {
     var r = Math.round(u * 100) / 100, t = r > 0.5 ? 'pos' : r < -0.5 ? 'neg' : 'mid';
@@ -1251,7 +1252,7 @@
     b.setAttribute('aria-haspopup', 'dialog');
     b.setAttribute('aria-expanded', 'false');
     b.title = oneLine(v, what, mv);
-    b.setAttribute('aria-label', 'Line Check: ' + VERDICT[v] + '. ' + b.title);
+    b.setAttribute('aria-label', b.title);
     b.innerHTML = chipInner(v);
     b._lc = { slug: slug, seg: seg, m: m, e: e, v: v, what: what, mv: mv };
     el.appendChild(b);
@@ -1294,21 +1295,19 @@
       rec = '<div class="lc-row lc-rec"><span>Moves like this</span><span class="nw">' + x.r[0] + '-' + x.r[1] +
             (x.r[2] ? '-' + x.r[2] : '') + (guest() ? '' : ' &middot; ' + unitsHtml(x.r[3])) + '</span></div>';
     }
+    var lab = LABEL[(c.e.doc && c.e.doc.sport) || ''] || '';
     pop.innerHTML =
-      '<div class="lc-head"><span>Line Check &middot; ' + esc(c.e.g.a + ' @ ' + c.e.g.h) + '</span>' +
+      '<div class="lc-head"><span class="lc-chip lc-' + c.v + ' lc-static">' + chipInner(c.v) + '</span>' +
       '<button type="button" class="lc-x" data-lc-x aria-label="Close">&times;</button></div>' +
       '<div class="lc-body">' +
-      '<p class="lc-verdict"><span class="lc-chip lc-' + c.v + ' lc-static">' + chipInner(c.v) + '</span>' +
-      '<span class="lc-what">' + esc(c.what) + '</span></p>' +
-      '<p class="lc-def">Line Check compares the line now with where it opened. Agree: it moved the same way as this bet. Disagree: the other way. No real move, no badge.</p>' +
+      '<p class="lc-what">' + esc(c.e.g.a + ' @ ' + c.e.g.h) + ' &middot; ' + esc(c.what) + '</p>' +
       '<div class="lc-row"><span>Open</span><span class="nw">' + esc(ln[0]) + '</span></div>' +
       '<div class="lc-row"><span>Now</span><span class="nw">' + esc(ln[1]) + '</span></div>' +
       '<div class="lc-row"><span>Move</span><span class="lc-mv lc-mv-' + c.v + '">' + esc(c.mv) + '</span></div>' +
       rec +
-      '<p class="lc-note">A move isn\'t a guarantee. A record shows once a kind of move has 30 or more bets.</p>' +
-      '<a class="lc-more" href="' + root() + 'betting-guides/glossary/#line-check">What Line Check means</a>' +
+      '<a class="lc-more" href="' + root() + esc(c.slug) + '/line-moves/#g-' + esc(c.e.id) + '">See all ' + esc(lab) + ' line moves &rarr;</a>' +
       '</div>';
-    pop.setAttribute('aria-label', 'Line Check, ' + c.what);
+    pop.setAttribute('aria-label', VERDICT[c.v] + ', ' + c.what);
     pop.hidden = false;
     if (openChip) openChip.setAttribute('aria-expanded', 'false');
     openChip = chip;
@@ -1796,7 +1795,7 @@
         var list = (S.mv[seg] || []).slice(0, per());
         var head = (have.length > 1 ? pills('Sport', have.map(function (h) { return [h.slug, h.label]; }), S.slug, 'data-tm-sport') : '') +
           (segs.length > 1 ? pills('Segment', [['all', 'All']].concat(segs.map(function (k) { return [k, SEG_NAME[k] || k]; })), seg, 'data-tm-seg') : '');
-        var more = link ? '<div class="fr-links"><a class="fr-more" href="' + root() + S.slug + '/odds/#top-moves">All ' + esc(S.label) + ' moves &rarr;</a></div>' : '';
+        var more = link ? '<div class="fr-links"><a class="fr-more" href="' + root() + S.slug + '/line-moves/">All ' + esc(S.label) + ' line moves &rarr;</a></div>' : '';
         body.innerHTML = '<div class="tm-bar">' + head + '</div>' +
           '<div class="tm-cards">' + list.map(function (r) { return card(S.L, r); }).join('') + '</div>' +
           '<p class="tm-note">The biggest line moves since the open, one per game, for games still to come.</p>' + more;

@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-19T19:50Z",
+ "fetched": "2026-12-19T20:10Z",
  "days": {
   "2026-12-19": [
    {
@@ -42,9 +42,9 @@
     "start": "2026-12-19T20:30:00.000Z",
     "ag": {
      "name": "Karel Vejmelka",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Vejmelka will start in Edmonton on Saturday.",
+     "src": "Catherine Bogart"
     },
     "hg": {
      "name": "Tristan Jarry",
