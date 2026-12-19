@@ -2813,20 +2813,9 @@ def rib_slots(now_utc, root):
 
 
 def switch_bar(S, hub, rib_top, root=''):
-    """One switch for the page (Chris, Dec 18): Home's sports (All + each with games, in the site's order; a member's
-    own sports first, then remembered), a hub's segments (1st Quarter · 1st Half · Game...). It drives every block's own
-    pills, which hide (LEAN_JS). Sticks to the top as you scroll."""
-    import icons
-    if hub:   # no segment switch on a sport page (Chris, Dec 19): its blocks keep their own pills; Run It Back only
-        return rib_top
-    # Home's pills go to each sport's page (Chris, Dec 18, evening: "go to each sports arena from those pills")
-    order = [sp['key'] for sp in sports.LAUNCHED]
-    keys = sorted(S, key=lambda k: order.index(k) if k in order else 99)
-    btns = ''.join(f'<a class="seg-btn" href="{root}{esc(S[k].sp["slug"])}/" data-pick="{esc(k)}">'
-                   f'{icons.sport_icon(S[k].sp)}{esc(S[k].label)}</a>' for k in keys)
-    kind = 'link'
-    # Run It Back sits apart from the pills, at the right end of the row, over The Slate's Next up (Chris, Dec 19)
-    return (f'<div class="hsw" data-hsw-kind="{kind}"><div class="hsw-row" role="group" aria-label="Show">{btns}</div></div>{rib_top}')
+    """The row under the page head (Chris, Dec 19): no sport pills on Home ("users can find sports") and no segment switch
+    on a sport page; just Run It Back while last night's recap is up (front.rib_slots), at the right."""
+    return rib_top
 
 
 def st_block(pair, trends):

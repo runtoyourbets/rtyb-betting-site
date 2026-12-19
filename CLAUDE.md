@@ -787,6 +787,11 @@ Picks, Today's Parlays (front.hub_parlays: the hub's three, parlay_hub.grid; tie
 bundle {slug}/teams/hubparlays, access_client premiumFill; config where home/hub front.parlays), The Big Numbers, Top
 Moves, Streaks & Trends, Best Bets, Leaders, Yesterday's Results, the conferences row, the futures box. Phones: 2 cards a block.
 Calculators (Dec 18): a Calculate button (results wait for it, then follow every change), the prices in purple.
+Dec 19 (Chris): no switch anywhere. Home's sport pills are off ("users can find sports"), sport pages have no 1st Quarter /
+1st Half / Game switch (each block keeps its own pills; the Slate shows 1Q, 1H and Game rows, front.complete_markets
+with_game) and no Yesterday's Best (Home only). front.switch_bar returns only Run It Back (right of the row on Home; level
+with the intro on a sport page, LEAN_JS .hub-lede-row). Streaks and Trends are separate sections again (fv-pair, fv-trends).
+Home's Slate 3 on desktop, 2 on phones; Yesterday's Results all day on Home.
 
 ## Google One Tap
 
