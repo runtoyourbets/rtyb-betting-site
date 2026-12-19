@@ -771,15 +771,15 @@ newsletter starts at 100 free sign-ups (Chris's goal).
 ## Home and arenas, leaner (Chris, Dec 18; canvas "Home, leaner" and "NBA arena, leaner", approved)
 
 front.sections (fv-lean): one switch on top, sticky under the header (front.switch_bar; LEAN_JS), drives every block's own
-pills, which hide (.hsw-off): Home's sports (All + each with games, the site's order; the visitor's last pick, else a
-member's first saved sport), an arena's segments (1st Quarter · 1st Half · Game...; Yesterday's Results keeps its own,
+pills, which hide (.hsw-off): an arena's segments (1st Quarter · 1st Half · Game...; Yesterday's Results keeps its own,
 its 2nd Half lives there). A block with nothing for the pick says so in one line (.hsw-none); Best Bets shows only that
 sport's cards, none: no section. Run It Back (front.rib_slots, run_it_back.cta exactly): at the switch's right end from
 when last night's recap is live until 10:00 AM ET, then at the bottom (Home's strip; an arena's under Yesterday's Results)
 until the next recap. Home: the H1 two phrases a line with the tagline to its right (PRODUCT_LINE, "and much more"), phones
 "The 1st Period. The 1st Quarter." / "The 1st Half. The 1st Inning." at --fs-hero-pair (26px), no tagline; then The Slate,
-Best Bets (only with 1+ live), Picks, The Big Numbers, Top Moves, Streaks & Trends (one block, Streaks | Trends:
-front.st_block), the Run It Back strip; Leaders, Yesterday's Results and Yesterday's Best are off Home. An arena: The Slate,
+Best Bets (only with 1+ live), Picks, Streaks & Trends (one block, Streaks | Trends: front.st_block), Yesterday's Results, the
+Run It Back strip. Home's sport pills are links to each arena (kind 'link', Chris Dec 18 evening: no filtering Home); The Big
+Numbers, Top Moves, Leaders and Yesterday's Best are off Home (the arenas and Odds pages keep them). An arena: The Slate,
 Best Bets, Picks, Today's Parlays (front.hub_parlays: the hub's three, parlay_hub.grid; tiers as the Parlays pages; Premium
 bundle {slug}/teams/hubparlays, access_client premiumFill; config where home/hub front.parlays), The Big Numbers, Top
 Moves, Streaks & Trends, Leaders, Yesterday's Results, the conferences row, the futures box. Phones: 2 cards a block.

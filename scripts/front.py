@@ -2608,7 +2608,7 @@ LEAN_JS = '''<script>
     if (!v && kind === 'sport') { try { var p = JSON.parse(localStorage.getItem('rtyb-prefs') || 'null'); if (p && p.sports && p.sports.length) v = p.sports[0]; } catch (e) {} }
     return v && bar.querySelector('[data-hsw="' + v + '"]') ? v : bar.querySelector('[data-hsw]').getAttribute('data-hsw');
   }
-  if (bar) {
+  if (bar && kind !== 'link') {
     hide();
     bar.addEventListener('click', function(e) { var b = e.target.closest('[data-hsw]'); if (b) apply(b.getAttribute('data-hsw')); });
     var start = first();
@@ -2720,7 +2720,7 @@ def rib_slots(now_utc, root):
     return top, f'<section class="fr-sec rib-strip" data-rib-from="{t if top else ""}"{" hidden" if top else ""}>{b}</section>'
 
 
-def switch_bar(S, hub, rib_top):
+def switch_bar(S, hub, rib_top, root=''):
     """One switch for the page (Chris, Dec 18): Home's sports (All + each with games, in the site's order; a member's
     own sports first, then remembered), a hub's segments (1st Quarter · 1st Half · Game...). It drives every block's own
     pills, which hide (LEAN_JS). Sticks to the top as you scroll."""
@@ -2732,12 +2732,12 @@ def switch_bar(S, hub, rib_top):
                        for i, (k, n) in enumerate(segs))
         kind = 'seg'
     else:
+        # Home's pills go to each sport's page (Chris, Dec 18, evening: "go to each sports arena from those pills")
         order = [sp['key'] for sp in sports.LAUNCHED]
         keys = sorted(S, key=lambda k: order.index(k) if k in order else 99)
-        btns = '<button type="button" class="seg-btn" data-hsw="all" aria-pressed="true">All</button>' + ''.join(
-            f'<button type="button" class="seg-btn" data-hsw="{esc(k)}" data-hsw-slug="{esc(S[k].sp["slug"])}" aria-pressed="false">'
-            f'{icons.sport_icon(S[k].sp)}{esc(S[k].label)}</button>' for k in keys)
-        kind = 'sport'
+        btns = ''.join(f'<a class="seg-btn" href="{root}{esc(S[k].sp["slug"])}/" data-pick="{esc(k)}">'
+                       f'{icons.sport_icon(S[k].sp)}{esc(S[k].label)}</a>' for k in keys)
+        kind = 'link'
     return (f'<div class="hsw" data-hsw-kind="{kind}"><div class="hsw-row" role="group" aria-label="Show">{btns}</div>{rib_top}</div>')
 
 
@@ -2849,16 +2849,15 @@ def sections(S, now_utc, root='', hub=False, learn=''):
     # the leaner Home and arenas (Chris, Dec 18; canvas "Home, leaner" / "NBA arena, leaner"): one switch on top driving
     # every block, the people-first blocks lead, Run It Back by the switch until 10:00 AM ET, then at the bottom
     rib_top, rib_bottom = rib_slots(now_utc, root)
-    sw = switch_bar(S, hub, rib_top)
+    sw = switch_bar(S, hub, rib_top, root)
     st_html = st_block(pair, hottest_trends(S, now_utc, root, hub, early=bool(st) and st['key'] == 'early'))
     if not hub:
         return (f'<div class="fv fv-v2 fv-home fv-lean">' + box('fv-slogan', slogan(S)) + box('fv-sw', sw)
                 + box('fv-slate', slate(S, now_utc, root, hub)) + box('fv-ps', _strip(S, now_utc, root))
                 + box('fv-bb', best_bets_row(S, now_utc, root, hub))
                 + box('fv-picks', picks_row(S, now_utc, root, hub))
-                + box('fv-bn', bignums.section(S, now_utc, root, hub))
-                + box('fv-tm', bignums.top_moves(list(S.values()), root, link=True))
-                + box('fv-st', st_html)
+                + box('fv-st', st_html)   # The Big Numbers and Top Moves stay on the arenas and Odds pages (Chris, Dec 18)
+                + box('fv-results', yesterdays_results(S, yday, root, hub))
                 + box('fv-rib', rib_bottom)
                 + box('fv-learn', learn) + (f'<div class="fv-ad">{ad}</div>' if ad else '')
                 + f'</div>{FRONT_JS}{LEAN_JS}')
