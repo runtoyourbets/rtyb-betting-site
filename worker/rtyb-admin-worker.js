@@ -548,12 +548,16 @@ async function bbList(env) {
   const resp = await ghRequest(env, `contents/${BB_DIR}?ref=${BRANCH}`, { method: "GET" });
   if (resp.status === 404) return { ok: true, articles: [] };
   if (resp.status !== 200) return { ok: false, status: resp.status, detail: `GET ${BB_DIR}: ${(await resp.text()).slice(0, 300)}` };
-  const since = new Date(Date.now() - 10 * 86400000).toISOString().slice(0, 10);
+  // Yesterday on (Chris, Dec 19: 54 files in 10 days broke the free plan's 50 fetches per request, so the list failed).
+  // Older articles come from the build's bestbets.json, which admin merges first.
+  const since = new Date(Date.now() - 1 * 86400000).toISOString().slice(0, 10);
   const out = [];
+  let left = 45;
   for (const f of await resp.json()) {
     const id = f.type === "file" && f.name.endsWith(".json") ? f.name.slice(0, -5) : "";
     const m = BB_ID.exec(id);
     if (!m || m[2] < since) continue;
+    if (--left < 0) break;
     const got = await getFile(env, f.path);
     if (got.ok) { try { out.push(JSON.parse(got.text)); } catch { /* a broken file is skipped */ } }
   }
