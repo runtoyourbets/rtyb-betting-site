@@ -2660,7 +2660,7 @@ EXPLORE = (
     ('parlays', 'Parlays', 'parlays/', 'Anchor, Trifecta, 10xer, Wheel, Game Script', 'Five ways to parlay today\'s picks',
      'See today\'s parlays', '<circle cx="12" cy="5" r="2"/><path d="M12 7v13M6 13a6 6 0 0 0 12 0M4 13h4M16 13h4"/>'),
     ('conf', 'Conferences', 'college-basketball/conferences/', 'Every College Basketball conference, ranked',
-     'Betting records by conference', 'See conferences',
+     'ATS, O/U and ML by conference', 'See conferences',
      '<circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M6 5.5q5 6.5 0 13M18 5.5q-5 6.5 0 13"/>'),
     ('futures', 'Futures Odds', 'futures/', 'Every title, every book side by side', 'Find the best price before it moves',
      'See futures odds', '<path d="M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8"/>'),
