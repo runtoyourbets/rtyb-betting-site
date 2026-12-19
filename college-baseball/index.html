@@ -85,7 +85,7 @@
 </script><!--/seo--></head>
 <body data-sport-slug="college-baseball" data-team-code="" data-sport="ncaabase">
 <title>College Baseball Betting Odds, Trends, Streaks &amp; Picks 2026 Season | Run To Your Bets</title>
-<link rel="stylesheet" href="../assets/site.css?v=c34fa1b6b5">
+<link rel="stylesheet" href="../assets/site.css?v=ca454b9a9f">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Source+Sans+3:wght@400;500;600&display=swap">
@@ -433,7 +433,9 @@
   function hot3(p) {
     var r = +p.getAttribute('data-rows') || 3, n = +p.getAttribute('data-n') || 3;
     var all = [].slice.call(p.querySelectorAll('.ht3')), alive = [], shown = [];
+    var only = p.getAttribute('data-seg-only');
     all.forEach(function(c) {
+      if (only && c.getAttribute('data-seg') !== only) return;
       var rows = [].slice.call(c.querySelectorAll('.fr-trow')), left = rows.filter(function(x) { return !isOn(x); }).slice(0, r);
       rows.forEach(function(x) { x.hidden = left.indexOf(x) === -1; });
       if (left.length) alive.push(c);
@@ -452,6 +454,7 @@
     document.querySelectorAll('[data-hot3]').forEach(hot3);
   }
   live();
+  window.rtybHotLive = live;   // the arena's switch redraws Hottest Trends for its segment (LEAN_JS)
   setInterval(live, 60000);
   // Hottest Trends in a sport's first 21 days: This season / Last season
   document.querySelectorAll('[data-season-pills]').forEach(function(g) {
@@ -569,7 +572,7 @@ setInterval(window.rtybBnLive, 60000);
 
   
   
-<p class="seo-upd">Updated Dec 18, 10:47 PM ET</p>
+<p class="seo-upd">Updated 8:50 AM ET</p>
   <details class="how-to-read seo-about"><summary><h2>Run To Your Bets College Baseball Betting</h2><i class="htr-caret" aria-hidden="true">&#9662;</i></summary><div class="gd-page"><div class="dp-body"><p>Run To Your Bets covers college baseball for seven conferences: the SEC, ACC, Big 12 and Big Ten, plus the Sun Belt, American and Big West. Sportsbooks post full-game lines on college games (moneyline, run line and total), so that&#x27;s what Run To Your Bets tracks: the best price on the Odds page, and every team&#x27;s moneyline, run line and Over record, graded at the closing line.</p>
 <p>As of Saturday, Dec 19, college baseball totals have gone Over 47% (<span class="nw">1,178-1,337</span>) in the 2026 season, run line favorites have covered 46% (<span class="nw">1,180-1,359</span>), and home teams have won 60% (<span class="nw">3,198-2,145</span>).</p>
 <h3>What&#x27;s on this page</h3>

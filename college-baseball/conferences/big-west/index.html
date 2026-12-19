@@ -85,7 +85,7 @@
 </script><!--/seo--></head>
 <body data-sport-slug="college-baseball" data-team-code="" data-sport="ncaabase">
 <title>Big West Baseball Betting: Odds, Records & Trends | Run To Your Bets</title>
-<link rel="stylesheet" href="../../../assets/site.css?v=c34fa1b6b5">
+<link rel="stylesheet" href="../../../assets/site.css?v=ca454b9a9f">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Source+Sans+3:wght@400;500;600&display=swap">
@@ -523,7 +523,9 @@
   function hot3(p) {
     var r = +p.getAttribute('data-rows') || 3, n = +p.getAttribute('data-n') || 3;
     var all = [].slice.call(p.querySelectorAll('.ht3')), alive = [], shown = [];
+    var only = p.getAttribute('data-seg-only');
     all.forEach(function(c) {
+      if (only && c.getAttribute('data-seg') !== only) return;
       var rows = [].slice.call(c.querySelectorAll('.fr-trow')), left = rows.filter(function(x) { return !isOn(x); }).slice(0, r);
       rows.forEach(function(x) { x.hidden = left.indexOf(x) === -1; });
       if (left.length) alive.push(c);
@@ -542,6 +544,7 @@
     document.querySelectorAll('[data-hot3]').forEach(hot3);
   }
   live();
+  window.rtybHotLive = live;   // the arena's switch redraws Hottest Trends for its segment (LEAN_JS)
   setInterval(live, 60000);
   // Hottest Trends in a sport's first 21 days: This season / Last season
   document.querySelectorAll('[data-season-pills]').forEach(function(g) {
