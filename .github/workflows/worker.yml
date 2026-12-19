@@ -1,0 +1,36 @@
+# Deploy the admin Worker (rtyb-admin) to Cloudflare whenever its code changes (Chris, Dec 19),
+# so a Worker fix goes live without a `npx wrangler deploy` from Chris's computer.
+# Needs two repo secrets: CLOUDFLARE_API_TOKEN ("Edit Cloudflare Workers" template) and
+# CLOUDFLARE_ACCOUNT_ID. The Worker's own secrets (GITHUB_TOKEN, ADMIN_SECRET, PREMIUM_TOKEN,
+# BEEHIIV_API_KEY...) live in Cloudflare and a deploy keeps them.
+name: Deploy admin Worker
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'worker/**'
+  workflow_dispatch:
+
+concurrency:
+  group: rtyb-worker
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check the Worker parses
+        run: node --check worker/rtyb-admin-worker.js
+      - name: Deploy
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: worker
+          command: deploy
