@@ -3517,7 +3517,7 @@ __THEME_HEAD__
     .xp-card { padding: 12px; gap: 8px; }
     .xp-ic { width: 32px; height: 32px; } .xp-ic svg { width: 18px; height: 18px; }
     .xp-ln, .xp-go { display: none; }
-    .xp-hook { padding: 0; background: none; color: var(--text-muted); }
+    .xp-hook { padding: 0; background: none; color: var(--text-muted); min-height: calc(2 * 1.4em); line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }   /* exactly 2 lines a card (Chris, Dec 19) */
   }
   .fv-lean .hsw-off { display: none !important; }
   .fv-lean .hsw-x { display: none !important; }   /* filtered out by an arena's switch (Chris, Dec 19) */
