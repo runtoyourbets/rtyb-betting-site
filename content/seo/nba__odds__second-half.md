@@ -23,6 +23,14 @@ Yes. Overtime counts toward the 2nd half and the full game.
 
 At halftime, usually for only a few minutes, so have your number ready before the half ends.
 
+### Where can I find NBA second half lines today?
+
+On this page: every NBA second half spread, total and moneyline from the sportsbooks we track, with the best price outlined in green. The lines update about every 10 minutes.
+
+### Are second half lines and second half odds the same thing?
+
+Yes. "Lines" and "odds" both mean the numbers a sportsbook posts for the second half: the spread, the total and the moneyline, each with its price.
+
 ## More NBA betting
 
 [NBA Odds](/nba/odds/) · [NBA First Quarter Odds](/nba/odds/first-quarter/) · [NBA First Half Odds](/nba/odds/first-half/) · [NBA Trends](/nba/trends/) · [NBA Teams](/nba/teams/) · [NBA Betting Guide](/nba/betting-guide/)

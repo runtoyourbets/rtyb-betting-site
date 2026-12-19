@@ -1,8 +1,8 @@
 ---
 path: "/mlb/odds/"
-title: "MLB First Inning & First Five Odds Today | Run To Your Bets"
+title: "MLB First Inning & First Five Lines & Odds Today | Run To Your Bets"
 description: "Best MLB first inning and first five odds at every sportsbook today: NRFI/YRFI, F5 moneyline, F5 run line and F5 total, with the best price outlined in green."
-description_offseason: "MLB first inning and first five odds: lines return when the books post them. Next season starts {{season_start}}."
+description_offseason: "MLB first inning and first five lines and odds: lines return when the books post them. Next season starts {{season_start}}."
 ---
 ## Run To Your Bets MLB First Inning & First Five Odds
 

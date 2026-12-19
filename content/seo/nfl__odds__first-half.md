@@ -23,6 +23,14 @@ No. Overtime only counts toward the 2nd half and the full game.
 
 You get your result at halftime, before halftime adjustments, garbage time or a team sitting on a lead.
 
+### Where can I find NFL first half lines today?
+
+On this page: every NFL first half spread, total and moneyline from the sportsbooks we track, with the best price outlined in green. The lines update about every 10 minutes.
+
+### Are first half lines and first half odds the same thing?
+
+Yes. "Lines" and "odds" both mean the numbers a sportsbook posts for the first half: the spread, the total and the moneyline, each with its price.
+
 ## More NFL first quarter and first half betting
 
 [NFL First Quarter Odds](/nfl/odds/first-quarter/) · [NFL First Half Odds](/nfl/odds/first-half/) · [NFL Second Half Odds](/nfl/odds/second-half/) · [NFL Odds](/nfl/odds/) · [NFL Trends](/nfl/trends/) · [NFL Teams](/nfl/teams/) · [NFL Betting Guide](/nfl/betting-guide/)

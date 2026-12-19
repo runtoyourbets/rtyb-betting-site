@@ -1,6 +1,6 @@
 ---
 path: "/college-basketball/stats/"
-title: "College Basketball First Half Stats | Run To Your Bets"
+title: "College Basketball First Half Stats & Records | Run To Your Bets"
 description: "College Basketball first half season records: home, away, favorites, underdogs, Overs and Unders, with units at the closing price."
 description_offseason: "College Basketball first half stats: last season's records for every market, with units. Next season starts {{season_start}}."
 ---

@@ -1,8 +1,8 @@
 ---
 path: "/college-baseball/odds/"
-title: "College Baseball Betting Odds: Moneyline, Run Line & Total Today | Run To Your Bets"
+title: "College Baseball Lines & Odds: Moneyline, Run Line & Total Today | Run To Your Bets"
 description: "Best college baseball odds at every sportsbook today for the SEC, ACC, Big 12, Big Ten and more: moneyline, run line and total, best price outlined in green."
-description_offseason: "College baseball odds: moneyline, run line and total return when the books post them for the new season. Next season starts {{season_start}}."
+description_offseason: "College baseball lines and odds: moneyline, run line and total return when the books post them for the new season. Next season starts {{season_start}}."
 ---
 ## Run To Your Bets College Baseball Odds
 

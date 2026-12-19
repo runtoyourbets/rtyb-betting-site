@@ -23,6 +23,14 @@ Yes. Overtime counts toward the 2nd half and the full game.
 
 Favorites often lead big at the half and play backups after it, so the 2nd half tends to be closer.
 
+### Where can I find college football second half lines today?
+
+On this page: every college football second half spread, total and moneyline from the sportsbooks we track, with the best price outlined in green. The lines update about every 10 minutes.
+
+### Are second half lines and second half odds the same thing?
+
+Yes. "Lines" and "odds" both mean the numbers a sportsbook posts for the second half: the spread, the total and the moneyline, each with its price.
+
 ## More college football first quarter and first half betting
 
 [College Football First Quarter Odds](/college-football/odds/first-quarter/) · [College Football First Half Odds](/college-football/odds/first-half/) · [College Football Second Half Odds](/college-football/odds/second-half/) · [College Football Odds](/college-football/odds/) · [College Football Trends](/college-football/trends/) · [College Football Conferences](/college-football/conferences/) · [College Football Betting Guide](/college-football/betting-guide/)

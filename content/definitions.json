@@ -2248,7 +2248,7 @@
     "nfl",
     "ncaaf"
    ],
-   "short": "Everything up to halftime. Overtime never counts. College basketball first halves are priced a few points under half the game total.",
+   "short": "Everything up to halftime. Overtime never counts. 1st half lines are the spread, total and moneyline for this half only; college basketball's sit a few points under half the game.",
    "long": "",
    "status": "live",
    "edited": "2026-11-19"
@@ -2284,7 +2284,7 @@
     "nfl",
     "ncaaf"
    ],
-   "short": "The first 12 minutes (NBA), 10 (WNBA) or 15 (NFL, college football). Books price an NBA first quarter a point or two above a straight quarter of the total.",
+   "short": "The first 12 minutes (NBA), 10 (WNBA) or 15 (NFL, college football). 1st quarter lines are the spread, total and moneyline for this quarter only, usually a bit above a quarter of the game.",
    "long": "",
    "status": "live",
    "edited": "2026-11-19"
@@ -3680,6 +3680,23 @@
    "edited": "2026-12-06",
    "group": "side_angles",
    "show_last": false
+  },
+  "term:lines": {
+   "name": "Lines (betting lines)",
+   "category": "terms",
+   "sports": [
+    "nhl",
+    "nba",
+    "wnba",
+    "mlb",
+    "ncaab",
+    "nfl",
+    "ncaaf"
+   ],
+   "short": "The numbers a sportsbook posts for a game: spread, total and moneyline, each with its price. Lines and odds mean the same thing. First half lines are those bets for the 1st half only.",
+   "long": "",
+   "status": "live",
+   "edited": "2026-12-19"
   }
  }
 }

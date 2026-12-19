@@ -23,6 +23,14 @@ No. A 1st quarter bet is graded on the first 15 minutes only.
 
 The 2-way moneyline pushes and a pick'em spread pushes. Run To Your Bets measures the 2-way.
 
+### Where can I find college football first quarter lines today?
+
+On this page: every college football first quarter spread, total and moneyline from the sportsbooks we track, with the best price outlined in green. The lines update about every 10 minutes.
+
+### Are first quarter lines and first quarter odds the same thing?
+
+Yes. "Lines" and "odds" both mean the numbers a sportsbook posts for the first quarter: the spread, the total and the moneyline, each with its price.
+
 ## More college football first quarter and first half betting
 
 [College Football First Quarter Odds](/college-football/odds/first-quarter/) · [College Football First Half Odds](/college-football/odds/first-half/) · [College Football Second Half Odds](/college-football/odds/second-half/) · [College Football Odds](/college-football/odds/) · [College Football Trends](/college-football/trends/) · [College Football Conferences](/college-football/conferences/) · [College Football Betting Guide](/college-football/betting-guide/)

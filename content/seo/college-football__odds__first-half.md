@@ -23,6 +23,14 @@ No. Overtime only counts toward the 2nd half and the full game.
 
 Starters play the 1st half. Big favorites often pull them in the 2nd half, which makes full-game spreads harder to cover.
 
+### Where can I find college football first half lines today?
+
+On this page: every college football first half spread, total and moneyline from the sportsbooks we track, with the best price outlined in green. The lines update about every 10 minutes.
+
+### Are first half lines and first half odds the same thing?
+
+Yes. "Lines" and "odds" both mean the numbers a sportsbook posts for the first half: the spread, the total and the moneyline, each with its price.
+
 ## More college football first quarter and first half betting
 
 [College Football First Quarter Odds](/college-football/odds/first-quarter/) · [College Football First Half Odds](/college-football/odds/first-half/) · [College Football Second Half Odds](/college-football/odds/second-half/) · [College Football Odds](/college-football/odds/) · [College Football Trends](/college-football/trends/) · [College Football Conferences](/college-football/conferences/) · [College Football Betting Guide](/college-football/betting-guide/)

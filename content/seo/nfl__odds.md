@@ -1,8 +1,8 @@
 ---
 path: "/nfl/odds/"
-title: "NFL First Quarter & First Half Odds Week {{week}} | Run To Your Bets"
-description: "Best NFL first quarter and first half odds at every sportsbook this week: spread, total and moneyline, with the best price outlined in green."
-description_offseason: "NFL first quarter and first half odds: lines return when the books post them. Next season starts {{season_start}}."
+title: "NFL First Quarter & First Half Lines & Odds Week {{week}} | Run To Your Bets"
+description: "Best NFL first quarter and first half lines and odds at every sportsbook this week: spread, total and moneyline, with the best price outlined in green."
+description_offseason: "NFL first quarter and first half lines and odds: lines return when the books post them. Next season starts {{season_start}}."
 ---
 ## Run To Your Bets NFL First Quarter & First Half Odds
 

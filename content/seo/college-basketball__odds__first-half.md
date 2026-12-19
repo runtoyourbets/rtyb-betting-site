@@ -23,6 +23,14 @@ The 2nd half has more fouls, free throws and late-game possessions, so it scores
 
 No. Overtime only counts toward the 2nd half and the full game.
 
+### Where can I find college basketball first half lines today?
+
+On this page: every college basketball first half spread, total and moneyline from the sportsbooks we track, with the best price outlined in green. The lines update about every 10 minutes.
+
+### Are first half lines and first half odds the same thing?
+
+Yes. "Lines" and "odds" both mean the numbers a sportsbook posts for the first half: the spread, the total and the moneyline, each with its price.
+
 ## More college basketball first half betting
 
 [College Basketball First Half Odds](/college-basketball/odds/first-half/) · [College Basketball Second Half Odds](/college-basketball/odds/second-half/) · [College Basketball Odds](/college-basketball/odds/) · [College Basketball Trends](/college-basketball/trends/) · [College Basketball Conferences](/college-basketball/conferences/) · [College Basketball Betting Guide](/college-basketball/betting-guide/)

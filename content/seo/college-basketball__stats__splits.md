@@ -1,6 +1,6 @@
 ---
 path: "/college-basketball/stats/splits/"
-title: "College Basketball First Half Splits | Run To Your Bets"
+title: "College Basketball First Half Splits & Stats | Run To Your Bets"
 description: "College Basketball first half records by situation: home and road, favorite and underdog, rest and back-to-backs, day of the week and after a loss, with units."
 description_offseason: "College Basketball first half splits: last season's records by situation, with units. Next season starts {{season_start}}."
 ---

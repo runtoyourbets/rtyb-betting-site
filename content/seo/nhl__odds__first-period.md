@@ -23,6 +23,18 @@ About a third of the time, mostly 0-0 and 1-1.
 
 The 2-way pushes on a tie. The 3-way makes the tie its own bet, so your side loses if it's tied. Run To Your Bets grades the 2-way.
 
+### Where can I find NHL first period lines today?
+
+On this page: every NHL first period spread, total and moneyline from the sportsbooks we track, with the best price outlined in green. The lines update about every 10 minutes.
+
+### Are first period lines and first period odds the same thing?
+
+Yes. "Lines" and "odds" both mean the numbers a sportsbook posts for the first period: the spread, the total and the moneyline, each with its price.
+
+### Where can I find NHL 1st period predictions?
+
+Our [NHL picks](/nhl/picks/) page has today's first period predictions, each with the streaks and records behind it.
+
 ## More NHL first period betting
 
 [NHL Odds](/nhl/odds/) · [NHL Trends](/nhl/trends/) · [NHL Teams](/nhl/teams/) · [NHL Betting Guide](/nhl/betting-guide/)

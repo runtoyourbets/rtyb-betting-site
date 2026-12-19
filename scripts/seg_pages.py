@@ -694,6 +694,6 @@ def base_body(sp, base):
 
 def meta(sp, k):
     seg = NAME[k]
-    return {'title': f'{lab(sp)} {seg} Lines & Odds Today | Run To Your Bets', 'h1': f'{lab(sp)} {seg} Odds',
-            'desc': f'{lab(sp)} {seg} odds at every sportsbook today, how the {seg} line is set, and our {seg} trends and history.',
+    return {'title': f'{lab(sp)} {seg} Lines & Odds Today | Run To Your Bets', 'h1': f'{lab(sp)} {seg} Lines & Odds',
+            'desc': f'{lab(sp)} {seg} lines and odds at every sportsbook today, how the {seg} line is set, and our {seg} trends and history.',
             'section': 'odds'}

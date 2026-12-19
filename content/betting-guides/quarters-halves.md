@@ -53,6 +53,18 @@ The same as 1H: the 1st half. College basketball plays two 20-minute halves, so 
 ### What happens if the 1st quarter or 1st half ends tied?
 The 2-way moneyline pushes and you get your money back, and a pick'em spread pushes too.
 
+### What is a quarter or half bet?
+
+A bet graded on one part of the game only: the 1st quarter, the 1st half or the 2nd half. It has its own spread, total and moneyline, and it settles as soon as that part ends.
+
+### How do quarter and half bets work in the NBA?
+
+Each quarter and half gets its own lines. The 1st quarter spread and total start near a quarter of the game line, the 1st half near half of it. Overtime counts only toward the 2nd half and the game.
+
+### What are first half lines?
+
+The spread, total and moneyline for the 1st half only. "First half lines" and "first half odds" mean the same thing.
+
 ## Where to go next
 
 - [How quarter and half bets work](/betting-guides/first-segment-betting/)

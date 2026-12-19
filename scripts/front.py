@@ -2937,7 +2937,7 @@ def sections(S, now_utc, root='', hub=False, learn=''):
                 # Yesterday's Results all day, with its sport and segment pills (Chris, Dec 19; was Yesterday's Best until noon)
                 + box('fv-results', yesterdays_results(S, yday, root, hub))
                 + box('fv-xp', explore(root))
-                + box('fv-rib', rib_bottom)
+                # no Run It Back strip under Explore (Chris, Dec 19: it showed twice; Yesterday's Results carries it)
                 + box('fv-learn', learn) + (f'<div class="fv-ad">{ad}</div>' if ad else '')
                 + f'</div>{FRONT_JS}{LEAN_JS}')
     return (f'<div class="fv fv-v2 fv-lean fv-hubl">' + box('fv-sw', sw) + box('fv-hero', hero)

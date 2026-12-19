@@ -23,6 +23,14 @@ No. Overtime only counts toward the 2nd half and the full game.
 
 You get your result at halftime, a line built on the start of the game, and fewer late-game swings like intentional fouls and garbage time.
 
+### Where can I find NBA first half lines today?
+
+On this page: every NBA first half spread, total and moneyline from the sportsbooks we track, with the best price outlined in green. The lines update about every 10 minutes.
+
+### Are first half lines and first half odds the same thing?
+
+Yes. "Lines" and "odds" both mean the numbers a sportsbook posts for the first half: the spread, the total and the moneyline, each with its price.
+
 ## More NBA first quarter and first half betting
 
 [NBA Odds](/nba/odds/) · [NBA First Quarter Odds](/nba/odds/first-quarter/) · [NBA Second Half Odds](/nba/odds/second-half/) · [NBA Trends](/nba/trends/) · [NBA Teams](/nba/teams/) · [NBA Betting Guide](/nba/betting-guide/)

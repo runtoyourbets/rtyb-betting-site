@@ -1,8 +1,8 @@
 ---
 path: "/wnba/odds/"
-title: "WNBA First Quarter & First Half Odds Today | Run To Your Bets"
-description: "Best WNBA first quarter and first half odds at every sportsbook today: spread, total and moneyline, with the best price outlined in green."
-description_offseason: "WNBA first quarter and first half odds: lines return when the books post them. Next season starts {{season_start}}."
+title: "WNBA First Quarter & First Half Lines & Odds Today | Run To Your Bets"
+description: "Best WNBA first quarter and first half lines and odds at every sportsbook today: spread, total and moneyline, with the best price outlined in green."
+description_offseason: "WNBA first quarter and first half lines and odds: lines return when the books post them. Next season starts {{season_start}}."
 ---
 ## Run To Your Bets WNBA First Quarter & First Half Odds
 

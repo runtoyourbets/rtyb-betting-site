@@ -74,6 +74,10 @@ No. Only the segment you bet counts.
 ### Which sports have first-segment bets?
 All of them. On Run To Your Bets: NHL, NBA, WNBA, MLB, College Basketball, NFL and College Football.
 
+### Where can I compare first quarter and first half lines?
+
+On each sport's Odds page: every sportsbook's 1st quarter, 1st half and 1st period lines side by side, the best price outlined in green.
+
 ## Where to go next
 
 - [Today's odds](/odds/), every first segment line with the best price outlined in green

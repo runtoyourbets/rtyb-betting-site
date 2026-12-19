@@ -125,11 +125,11 @@ class HeadingTest(unittest.TestCase):
     def test_h1s(self):
         self.assertEqual(sports.h1('nhl', 'hub'), 'NHL First Period Betting')
         self.assertEqual(sports.h1('ncaab', 'trends'), 'College Basketball First Half Betting Trends')
-        self.assertEqual(sports.h1('mlb', 'odds'), 'MLB First Inning & First Five Odds')
+        self.assertEqual(sports.h1('mlb', 'odds'), 'MLB First Inning & First Five Lines & Odds')
         self.assertEqual(sports.h1('nba', 'edges'), 'NBA First Quarter & First Half Edges: Closers & Faders')
 
     def test_titles(self):
-        self.assertEqual(sports.sport_title('nhl', 'odds'), 'NHL First Period Odds Today | Run To Your Bets')
+        self.assertEqual(sports.sport_title('nhl', 'odds'), 'NHL First Period Lines & Odds Today | Run To Your Bets')
         self.assertEqual(sports.sport_title('nhl', 'teams'), 'NHL First Period Team Records | Run To Your Bets')
         # past 65 characters "Today" goes first
         long = sports.sport_title('ncaaf', 'trends')

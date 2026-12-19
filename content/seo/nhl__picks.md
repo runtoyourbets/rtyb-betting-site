@@ -1,7 +1,7 @@
 ---
 path: "/nhl/picks/"
-title: "NHL First Period & Full Game Picks Today | Run To Your Bets"
-description: "Today's NHL picks for the first period and full game: moneyline, three-way, total, BTTS and puck line leans backed by streaks, recent form and home or road records."
+title: "NHL First Period Picks & Predictions Today | Run To Your Bets"
+description: "Today's NHL first period picks and predictions, plus full game leans: moneyline, three-way, total, BTTS and puck line, backed by streaks and form."
 description_offseason: "NHL picks for the first period and full game return on {{season_start}}: leans backed by streaks, recent form and home or road records."
 intro: "Today's NHL picks for the first period and full game, grouped by the narrative behind each lean: streaks, recent form, home and road records and league trends."
 ---

@@ -1,8 +1,8 @@
 ---
 path: "/college-football/odds/"
-title: "College Football First Quarter & First Half Odds Week {{week}} | Run To Your Bets"
-description: "Best College Football first quarter and first half odds at every sportsbook this week: spread, total and moneyline, with the best price outlined in green."
-description_offseason: "College Football first quarter and first half odds: lines return when the books post them. Next season starts {{season_start}}."
+title: "College Football First Quarter & First Half Lines & Odds Week {{week}} | Run To Your Bets"
+description: "Best College Football first quarter and first half lines and odds at every sportsbook this week: spread, total and moneyline, with the best price outlined in green."
+description_offseason: "College Football first quarter and first half lines and odds: lines return when the books post them. Next season starts {{season_start}}."
 ---
 ## Run To Your Bets College Football First Quarter & First Half Odds
 
