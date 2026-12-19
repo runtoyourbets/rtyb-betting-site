@@ -121,6 +121,17 @@ def _logo_info(doc, slug):
     return [kind, t.get('color') or '']
 
 
+def _books(og):
+    """How many sportsbooks posted any line for an odds-file game (college needs 2+)."""
+    ids = set()
+    for blk in (og.get('books') or {}, ((og.get('full') or {}).get('books') or {})):
+        for seg in blk.values():
+            for mk in (seg or {}).values():
+                if isinstance(mk, dict):
+                    ids.update(mk.keys())
+    return len(ids) or None
+
+
 def day_games(sp, doc, d, recs):
     """[game dict] for one day: the moves of every market on the page, graded once final."""
     key = sp['key']
@@ -136,7 +147,7 @@ def day_games(sp, doc, d, recs):
     sched = (doc.get('games') or {}).get(d)
     if not sched:   # last season: the data file holds this season only, so the odds file stands in for the schedule
         sched = [{'id': f"{x.get('away')}-{x.get('home')}-{d}", 'away': x.get('away'), 'home': x.get('home'), 'start': x.get('start'),
-                  'state': x.get('state'), 'nb': len(x.get('books') or {}) or None} for x in odds.get('games') or [] if x.get('away') and x.get('home')]
+                  'state': x.get('state'), 'nb': _books(x)} for x in odds.get('games') or [] if x.get('away') and x.get('home')]
     for g in sched:
         if g.get('state') in ('postponed', 'canceled'):
             continue
