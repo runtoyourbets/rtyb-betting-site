@@ -1,144 +1,6 @@
 {
- "fetched": "2026-12-19T04:53Z",
+ "fetched": "2026-12-19T05:13Z",
  "days": {
-  "2026-12-18": [
-   {
-    "away": "CHI",
-    "home": "OTT",
-    "start": "2026-12-18T18:00:00.000Z",
-    "ag": {
-     "name": "Drew Commesso",
-     "status": "confirmed",
-     "news": "Commesso will start in Ottawa on Friday.",
-     "src": "Tracey Myers"
-    },
-    "hg": {
-     "name": "Linus Ullmark",
-     "status": "confirmed",
-     "news": "Ullmark will start vs. Chicago on Friday.",
-     "src": "TSN 1200"
-    }
-   },
-   {
-    "away": "SEA",
-    "home": "PIT",
-    "start": "2026-12-19T00:00:00.000Z",
-    "ag": {
-     "name": "Joey Daccord",
-     "status": "confirmed",
-     "news": "Daccord led the Kraken onto the ice for warmups.",
-     "src": "Josh Getzoff"
-    },
-    "hg": {
-     "name": "Arturs Silovs",
-     "status": "confirmed",
-     "news": "Silovs will start vs. Seattle on Friday.",
-     "src": "Seth Rorabaugh"
-    }
-   },
-   {
-    "away": "NSH",
-    "home": "NYR",
-    "start": "2026-12-19T00:00:00.000Z",
-    "ag": {
-     "name": "Juuse Saros",
-     "status": "confirmed",
-     "news": "Saros will start in New York on Friday.",
-     "src": "Brooks Bratten"
-    },
-    "hg": {
-     "name": "Joonas Korpisalo",
-     "status": "confirmed",
-     "news": "Korpisalo will start vs. Nashville on Friday.",
-     "src": "Andrew Crane"
-    }
-   },
-   {
-    "away": "DET",
-    "home": "PHI",
-    "start": "2026-12-19T00:00:00.000Z",
-    "ag": {
-     "name": "John Gibson",
-     "status": "confirmed",
-     "news": "Gibson will return and start in Philadelphia on Friday.",
-     "src": "Adam Kimelman"
-    },
-    "hg": {
-     "name": "Joseph Woll",
-     "status": "confirmed",
-     "news": "Woll will start vs. Detroit on Friday.",
-     "src": "Will James"
-    }
-   },
-   {
-    "away": "MTL",
-    "home": "BUF",
-    "start": "2026-12-19T00:30:00.000Z",
-    "ag": {
-     "name": "Jakub Dobes",
-     "status": "confirmed",
-     "news": "Dobes will start in Buffalo on Friday.",
-     "src": "Marc Denis"
-    },
-    "hg": {
-     "name": "Colten Ellis",
-     "status": "confirmed",
-     "news": "Ellis led the Sabres onto the ice for warmups.",
-     "src": "Mike Harrington"
-    }
-   },
-   {
-    "away": "ANH",
-    "home": "MIN",
-    "start": "2026-12-19T01:00:00.000Z",
-    "ag": {
-     "name": "Ville Husso",
-     "status": "confirmed",
-     "news": "Husso will start Friday in Minnesota.",
-     "src": "NHL.com"
-    },
-    "hg": {
-     "name": "Filip Gustavsson",
-     "status": "confirmed",
-     "news": "Gustavsson will start vs. Anaheim on Friday.",
-     "src": "Michael Russo"
-    }
-   },
-   {
-    "away": "CAR",
-    "home": "COL",
-    "start": "2026-12-19T02:00:00.000Z",
-    "ag": {
-     "name": "Pyotr Kochetkov",
-     "status": "confirmed",
-     "news": "Kochetkov led the Hurricanes onto the ice for warmups.",
-     "src": "@Canes"
-    },
-    "hg": {
-     "name": "Scott Wedgewood",
-     "status": "confirmed",
-     "news": "Wedgewood will start vs. Carolina on Friday.",
-     "src": "Jesse Montano"
-    }
-   },
-   {
-    "away": "NYI",
-    "home": "VGK",
-    "start": "2026-12-19T03:00:00.000Z",
-    "ag": {
-     "name": "Ilya Sorokin",
-     "status": "confirmed",
-     "news": "Sorokin will start in Vegas on Friday.",
-     "src": "Stefen Rosner"
-    },
-    "hg": {
-     "name": "Carter Hart",
-     "status": "confirmed",
-     "news": "Hart led the Golden Knights onto the ice for warmups.",
-     "src": "Steve Carp"
-    }
-   }
-  ],
   "2026-12-19": [
    {
     "away": "BOS",
@@ -288,6 +150,161 @@
     },
     "hg": {
      "name": "Leevi Merilainen",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   }
+  ],
+  "2026-12-20": [
+   {
+    "away": "OTT",
+    "home": "CHI",
+    "start": "2026-12-20T13:00:00.000Z",
+    "ag": {
+     "name": "Linus Ullmark",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Spencer Knight",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
+    "away": "PHI",
+    "home": "BOS",
+    "start": "2026-12-20T18:00:00.000Z",
+    "ag": {
+     "name": "Joseph Woll",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Jeremy Swayman",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
+    "away": "TB",
+    "home": "DET",
+    "start": "2026-12-20T22:00:00.000Z",
+    "ag": {
+     "name": "Dennis Hildeby",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "John Gibson",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
+    "away": "DAL",
+    "home": "WPG",
+    "start": "2026-12-20T22:00:00.000Z",
+    "ag": {
+     "name": "Jake Oettinger",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Stuart Skinner",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
+    "away": "LA",
+    "home": "BUF",
+    "start": "2026-12-20T23:00:00.000Z",
+    "ag": {
+     "name": "Anton Forsberg",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Colten Ellis",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
+    "away": "ANH",
+    "home": "EDM",
+    "start": "2026-12-21T00:00:00.000Z",
+    "ag": {
+     "name": "Ville Husso",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Devon Levi",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
+    "away": "NYR",
+    "home": "NYI",
+    "start": "2026-12-21T00:00:00.000Z",
+    "ag": {
+     "name": "Joonas Korpisalo",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Ilya Sorokin",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
+    "away": "NSH",
+    "home": "NJ",
+    "start": "2026-12-21T00:00:00.000Z",
+    "ag": {
+     "name": "Justus Annunen",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Connor Hellebuyck",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
+    "away": "SEA",
+    "home": "COL",
+    "start": "2026-12-21T01:00:00.000Z",
+    "ag": {
+     "name": "Joey Daccord",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Scott Wedgewood",
      "status": "projected",
      "news": null,
      "src": null
