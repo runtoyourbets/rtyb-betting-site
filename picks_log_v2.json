@@ -7161,6 +7161,180 @@
    ],
    "tier": "B"
   },
+  "nba|401910137|game|total|hi": {
+   "against": 1,
+   "agree": 6,
+   "align": "Split",
+   "away": "orl",
+   "close": {
+    "line": 213.5,
+    "price": -110
+   },
+   "clv": 0.0,
+   "clv_line": 1.0,
+   "date": "2026-12-18",
+   "evidence": [
+    "E4",
+    "E1",
+    "E3",
+    "E4",
+    "E6",
+    "E8"
+   ],
+   "evidence_against": [
+    "E7"
+   ],
+   "for": 6,
+   "game": "401910137",
+   "home": "bkn",
+   "id": "nba|401910137|game|total|hi",
+   "line": 212.5,
+   "lines": [
+    "ORL GAME total, 3 straight O",
+    "BKN GAME total, leans O 18 of 26",
+    "BKN GAME total, Last 10 70% (7-3) +3.40u"
+   ],
+   "mkt": "total",
+   "net": 5,
+   "other": "Due: league-wide, full-game Unders have hit 39% over the last 7 days, against 52% on the season.",
+   "pick": "Game Over 212.5",
+   "posted": "2026-12-18T20:21Z",
+   "price": -110,
+   "says": [
+    "BKN has gone Over in 18 of 26 this season.",
+    "BKN has gone Over in 7 of its last 10 (70%).",
+    "ORL has gone Over in 3 straight games.",
+    "BKN has gone Over in 4 straight games.",
+    "BKN has gone Over in 8 of 11 at home.",
+    "Season scoring averages project 223.4, against a total of 212.5."
+   ],
+   "seg": "game",
+   "sel": "hi",
+   "sport": "nba",
+   "start": "2026-12-19T00:30Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Rider",
+    "Hot",
+    "Home Cooking"
+   ],
+   "tier": "B"
+  },
+  "nba|401910138|1q|ats|away": {
+   "against": 0,
+   "agree": 5,
+   "align": "Aligned",
+   "away": "cle",
+   "close": {
+    "line": 0.5,
+    "price": -120
+   },
+   "clv": 0.0405,
+   "clv_line": -1.0,
+   "date": "2026-12-18",
+   "evidence": [
+    "E1",
+    "E3",
+    "E4",
+    "E1",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401910138",
+   "home": "det",
+   "id": "nba|401910138|1q|ats|away",
+   "line": -0.5,
+   "lines": [
+    "CLE 1Q ats, leans W 17 of 27",
+    "CLE 1Q ats, Last 10 80% (8-2) +5.44u",
+    "CLE 1Q ats, 3 straight W"
+   ],
+   "mkt": "ats",
+   "net": 5,
+   "other": null,
+   "pick": "CLE 1Q Spread -0.5",
+   "posted": "2026-12-18T20:21Z",
+   "price": -102,
+   "says": [
+    "CLE has covered the 1st-quarter spread in 17 of 27 this season.",
+    "DET has failed to cover the 1st-quarter spread in 16 of 26 this season.",
+    "Matchup: CLE usually covers the 1st quarter and DET usually doesn't (Mismatch).",
+    "CLE has covered the 1st-quarter spread in 8 of its last 10 (80%).",
+    "CLE has covered 3 straight 1st-quarter spreads."
+   ],
+   "seg": "1q",
+   "sel": "away",
+   "sport": "nba",
+   "start": "2026-12-19T00:30Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "nba|401910138|1q|total|lo": {
+   "against": 0,
+   "agree": 7,
+   "align": "Mixed",
+   "away": "cle",
+   "close": {
+    "line": 54.5,
+    "price": -110
+   },
+   "clv": -0.0045,
+   "clv_line": 0.0,
+   "date": "2026-12-18",
+   "evidence": [
+    "E5",
+    "E1",
+    "E3",
+    "E1",
+    "E3",
+    "E6",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 8,
+   "game": "401910138",
+   "home": "det",
+   "id": "nba|401910138|1q|total|lo",
+   "line": 54.5,
+   "lines": [
+    "League: Under: divisional games 65% (53-28) +20.79u",
+    "CLE 1Q total, leans U 17 of 27",
+    "CLE 1Q total, Last 10 70% (7-3) +3.75u"
+   ],
+   "mkt": "total",
+   "net": 8,
+   "other": null,
+   "pick": "1Q Under 54.5",
+   "posted": "2026-12-18T20:21Z",
+   "price": -112,
+   "says": [
+    "League trend: divisional games have gone Under, 53-28 (65%) this season.",
+    "CLE has gone Under in the 1st quarter in 17 of 27 this season.",
+    "DET has gone Under in the 1st quarter in 17 of 26 this season.",
+    "Matchup: both teams lean Under in the 1st quarter (Lockdown).",
+    "CLE has gone Under in the 1st quarter in 7 of its last 10 (70%).",
+    "DET has gone Under in the 1st quarter in 8 of its last 10 (80%).",
+    "DET has gone Over in the 1st quarter in just 3 of 13 at home."
+   ],
+   "seg": "1q",
+   "sel": "lo",
+   "sport": "nba",
+   "start": "2026-12-19T00:30Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Hot",
+    "Home Cooking"
+   ],
+   "tier": "A"
+  },
   "nba|401910139|1q|ml|home": {
    "against": 0,
    "agree": 6,
@@ -13078,13 +13252,14 @@
    "sel": "home",
    "sport": "ncaab",
    "start": "2026-12-18T22:30Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.9091
   },
   "ncaab|401916300|1h|ats|away": {
    "against": 0,
@@ -39178,6 +39353,111 @@
    ],
    "tier": "A",
    "units": -1.0
+  },
+  "nhl|2026020559|1p|total|hi": {
+   "against": 0,
+   "agree": 5,
+   "align": "Mixed",
+   "away": "MTL",
+   "close": {
+    "line": 1.5,
+    "price": -150
+   },
+   "clv": 0.0082,
+   "clv_line": 0.0,
+   "date": "2026-12-18",
+   "evidence": [
+    "E6",
+    "E1",
+    "E6",
+    "E2",
+    "E8"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "2026020559",
+   "home": "BUF",
+   "id": "nhl|2026020559|1p|total|hi",
+   "line": 1.5,
+   "lines": [
+    "MTL 1P total, Rested 7-1",
+    "BUF 1P total, leans O 21 of 34",
+    "BUF 1P total, Tired 7-3"
+   ],
+   "mkt": "total",
+   "net": 5,
+   "other": null,
+   "pick": "1P Over 1.5",
+   "posted": "2026-12-18T20:21Z",
+   "price": -145,
+   "says": [
+    "BUF has gone Over in the 1st period in 21 of 34 this season.",
+    "Matchup: both teams lean Over in the 1st period (Fireworks).",
+    "MTL has gone Over in the 1st period in 7 of 8 with more rest than the opponent.",
+    "BUF has gone Over in the 1st period in 7 of 10 with less rest than the opponent.",
+    "Season scoring averages project 1.9 in the 1st period, against a total of 1.5."
+   ],
+   "seg": "1p",
+   "sel": "hi",
+   "sport": "nhl",
+   "start": "2026-12-19T00:30:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Fresh",
+    "Tired"
+   ],
+   "tier": "B"
+  },
+  "nhl|2026020559|game|ats|home": {
+   "against": 0,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "MTL",
+   "close": {
+    "line": 1.5,
+    "price": -225
+   },
+   "clv": 0.0,
+   "clv_line": 0.0,
+   "date": "2026-12-18",
+   "evidence": [
+    "E5",
+    "E1",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "2026020559",
+   "home": "BUF",
+   "id": "nhl|2026020559|game|ats|home",
+   "line": 1.5,
+   "lines": [
+    "League: Back small underdogs 69% (231-102) +11.81u",
+    "MTL GAME ats, leans L 21 of 35",
+    "MTL GAME ats, Last 10 30% (3-7) +5.63u"
+   ],
+   "mkt": "ats",
+   "net": 4,
+   "other": null,
+   "pick": "BUF Game Puck Line +1.5",
+   "posted": "2026-12-18T20:21Z",
+   "price": -225,
+   "says": [
+    "League trend: backing small underdogs is 231-102 (69%) this season.",
+    "MTL has failed to cover in 21 of 35 this season.",
+    "MTL has covered in just 3 of its last 10 (30%)."
+   ],
+   "seg": "game",
+   "sel": "home",
+   "sport": "nhl",
+   "start": "2026-12-19T00:30:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Hot"
+   ],
+   "tier": "B"
   },
   "nhl|2026020561|1p|ml|away": {
    "against": 0,

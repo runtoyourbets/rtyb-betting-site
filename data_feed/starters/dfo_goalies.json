@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-19T00:03Z",
+ "fetched": "2026-12-19T00:33Z",
  "days": {
   "2026-12-18": [
    {
@@ -17,6 +17,23 @@
      "status": "confirmed",
      "news": "Ullmark will start vs. Chicago on Friday.",
      "src": "TSN 1200"
+    }
+   },
+   {
+    "away": "NSH",
+    "home": "NYR",
+    "start": "2026-12-19T00:00:00.000Z",
+    "ag": {
+     "name": "Juuse Saros",
+     "status": "confirmed",
+     "news": "Saros will start in New York on Friday.",
+     "src": "Brooks Bratten"
+    },
+    "hg": {
+     "name": "Joonas Korpisalo",
+     "status": "confirmed",
+     "news": "Korpisalo will start vs. Nashville on Friday.",
+     "src": "Andrew Crane"
     }
    },
    {
@@ -54,23 +71,6 @@
     }
    },
    {
-    "away": "NSH",
-    "home": "NYR",
-    "start": "2026-12-19T00:00:00.000Z",
-    "ag": {
-     "name": "Juuse Saros",
-     "status": "confirmed",
-     "news": "Saros will start in New York on Friday.",
-     "src": "Brooks Bratten"
-    },
-    "hg": {
-     "name": "Joonas Korpisalo",
-     "status": "confirmed",
-     "news": "Korpisalo will start vs. Nashville on Friday.",
-     "src": "Andrew Crane"
-    }
-   },
-   {
     "away": "MTL",
     "home": "BUF",
     "start": "2026-12-19T00:30:00.000Z",
@@ -82,9 +82,9 @@
     },
     "hg": {
      "name": "Colten Ellis",
-     "status": "likely",
-     "news": "Ellis is in the starter's crease at Buffalo's morning skate on Friday.",
-     "src": "Rachel Lenzi"
+     "status": "confirmed",
+     "news": "Ellis led the Sabres onto the ice for warmups.",
+     "src": "Mike Harrington"
     }
    },
    {
