@@ -2940,9 +2940,11 @@ __THEME_HEAD__
   .sf-inner { max-width: 1180px; margin: 0 auto; padding: 32px 20px 36px; box-sizing: border-box; }
   .sf a { color: var(--text-muted); text-decoration: none; }
   .sf a:hover { color: var(--text); }
-  /* two rows (Chris, Dec 18): row 1 the betting pages beside the logo and signup, row 2 learn, tools and the company */
-  .sf-row { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(4, minmax(0, 1fr)); gap: 28px; padding: 0 0 24px; border-bottom: 1px solid var(--border-soft); }
-  .sf-row2 { padding-top: 24px; }
+  /* desktop (Chris, Dec 19): the link columns across, then the logo, signup and socials in one row under them */
+  .sf-inner { max-width: 1240px; }
+  .sf-cols { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 20px; padding: 0 0 24px; border-bottom: 1px solid var(--border-soft); }
+  .sf-base { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 0.8fr); gap: 32px; align-items: start; padding: 24px 0; border-bottom: 1px solid var(--border-soft); }
+  .sf-base .sf-signup { margin-top: 0; }
   .sf-fh { margin: 0 0 10px; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: var(--ls-label); color: var(--title-text); }
   .sf-follow .sf-socials { margin: 0; }
   .sf-logo { display: block; width: 150px; }
@@ -2968,10 +2970,12 @@ __THEME_HEAD__
   .sf-legal p { margin: 0; }
   @media (max-width: 1023px) {
     .sf-inner { padding: 24px 16px calc(84px + env(safe-area-inset-bottom)); }   /* the tab bar never covers the copyright */
-    .sf-row { display: flex; flex-direction: column; gap: 0; padding: 0; border-bottom: 0; }
-    .sf-row1 .sf-brand { padding-bottom: 12px; }
-    .sf-row2 { padding-top: 0; }
-    .sf-follow { order: 9; padding: 18px 0 8px; }   /* phones: the socials under the last row */
+    .sf-main { display: flex; flex-direction: column; }
+    .sf-base { display: contents; }
+    .sf-cols { display: flex; flex-direction: column; gap: 0; padding: 0; border-bottom: 0; order: 3; }
+    .sf-brand { order: 1; padding-bottom: 12px; }
+    .sf-base .sf-signup { order: 2; margin: 6px 0 12px; }
+    .sf-follow { order: 4; padding: 18px 0 8px; }   /* phones: the socials under the last row */
     .sf-logo { width: 118px; }
     .sf-long { display: none; }
     .sf-short { display: inline; }

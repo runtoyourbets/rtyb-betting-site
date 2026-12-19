@@ -336,7 +336,7 @@ def footer_rows():
     trends = [(f"{sports.seo_name(sp)} Trends", f"/{sp['slug']}/trends/") for sp in live] + [('Streaks', '/streaks/'), ('Stats', '/stats/')]
     picks = ([('Picks', '/picks/')] if sports.PICKS_LIVE else []) + [('Parlays', '/parlays/'), ('Best Bets', '/best-bets/')]
     picks += [(t, h) for t, h in (('Run It Back', '/run-it-back/'), ('Matchups', '/matchups/')) if _built(h)]
-    row1 = [('Sports', [(sports.seo_name(sp), f"/{sp['slug']}/") for sp in live]), ('Odds', odds),
+    row1 = [('Sports', [(sports.seo_name(sp), f"/{sp['slug']}/") for sp in live]), ('Lines & Odds', odds),   # "Lines" (Chris, Dec 19)
             ('Trends & Stats', trends), ('Picks & Parlays', picks)]
     learn = [(t, f'/betting-guides/{p}') for t, p in LEARN]
     learn[1:1] = [(t, f'/betting-guides/{p}') for t, p in LEARN_LATER if _built(f'betting-guides/{p}')]
@@ -381,17 +381,20 @@ def footer():
                 f'<span>{esc(head)}</span><i class="sf-pm" aria-hidden="true"></i></button></h2>'
                 f'<ul class="sf-links">' + ''.join(f'<li><a href="{rooted(h)}">{esc(t)}</a></li>' for t, h in links) + '</ul></div>')
     row1, row2 = footer_rows()
+    # Desktop (Chris, Dec 19): every link column in one row across, then the logo, the Running Tab signup and the
+    # socials in one row under them. Phones: the logo and signup first, the columns as tap-to-open rows, then the socials.
     return f'''<footer class="sf">
   <div class="sf-inner">
-    <div class="sf-row sf-row1">
-      <div class="sf-brand"><a class="sf-logo" href="__ROOT__" aria-label="Run To Your Bets home">__LOGO_SVG__</a>
-        <p class="sf-line"><span class="sf-long">First period, quarter, half and inning betting. Odds, stats and trends for 7 sports, graded every night. Run to yours with the numbers.</span><span class="sf-short">First period, quarter, half and inning betting. Run to yours with the numbers.</span></p>
-        <div class="sf-signup" id="running-tab"><h2>Get the Running Tab</h2><p>Free newsletter: last night&rsquo;s results, tonight&rsquo;s spots.</p><!--signup:footer--></div></div>
-      {''.join(col(h, l) for h, l in row1)}
+    <div class="sf-main">
+    <div class="sf-cols">
+      {''.join(col(h, l) for h, l in row1 + row2)}
     </div>
-    <div class="sf-row sf-row2">
+    <div class="sf-base">
+      <div class="sf-brand"><a class="sf-logo" href="__ROOT__" aria-label="Run To Your Bets home">__LOGO_SVG__</a>
+        <p class="sf-line"><span class="sf-long">First period, quarter, half and inning betting. Odds, stats and trends for 7 sports, graded every night. Run to yours with the numbers.</span><span class="sf-short">First period, quarter, half and inning betting. Run to yours with the numbers.</span></p></div>
+      <div class="sf-signup" id="running-tab"><h2>Get the Running Tab</h2><p>Free newsletter: last night&rsquo;s results, tonight&rsquo;s spots.</p><!--signup:footer--></div>
       <div class="sf-follow"><h2 class="sf-fh">Follow us</h2>{socials()}</div>
-      {''.join(col(h, l) for h, l in row2)}
+    </div>
     </div>
     <div class="sf-bottom">
       <p class="sf-rg"><span class="sf-21">21+</span><span>Gambling problem? Call <a href="tel:18004262537">1-800-GAMBLER</a>. Please bet responsibly.</span></p>

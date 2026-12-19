@@ -2244,6 +2244,18 @@
   // Season is the regular season; Postseason (ESPN season type 3, NCAAF's
   // bowls included; NHL: an 03 game id) shows once there are postseason games
   function hasPost() { return finalGames().some(function(g) { return g.post; }); }
+  // Postseason by default once the season is there (Chris, Dec 19): this season, and its latest graded day
+  // has a postseason game (NCAAF's bowls, the playoffs); a past season opens on Season
+  function postNow() {
+    if (typeof SP !== 'undefined' && SP.which && SP.which !== 'this') return false;
+    var ds = allDates();
+    for (var i = ds.length - 1; i >= 0; i--) {
+      var fin = D.games[ds[i]].filter(function(g) { return g.res; });
+      if (fin.length) return fin.some(function(g) { return g.post; });
+    }
+    return false;
+  }
+  function tfDefault() { return postNow() ? 'post' : 'all'; }
   // the selected range: null (everything), {post: true | false} (Season /
   // Postseason), {from, to, label}, or {none: true}
   function tfDates(t) {
@@ -2251,6 +2263,7 @@
     try { return tfDatesNow(); } finally { tf = tf0; }
   }
   function tfDatesNow() {
+    if (!tf.init) { tf.init = 1; if (tf.mode === 'all') tf.mode = tfDefault(); }
     if (tf.mode === 'all') return hasPost() ? { post: false } : null;
     if (tf.mode === 'post') return { post: true };
     if (weeklySport()) {
@@ -2273,6 +2286,7 @@
     return { games: games, line: '<div class="sc-week">' + r.label + '</div>' };
   }
   function tfControls() {
+    if (!tf.init) { tf.init = 1; if (tf.mode === 'all') tf.mode = tfDefault(); }
     function btn(mode, label) { return '<button class="seg-btn" data-tf="' + mode + '" aria-pressed="' + (tf.mode === mode) + '">' + label + '</button>'; }
     var weekly = weeklySport();
     return '<div class="seg-toggle seg-sm" role="group" aria-label="Time range">' + btn('all', 'Season') + btn('week', 'This week') + btn('lastweek', 'Last week') +
@@ -3037,7 +3051,7 @@
     return D.segments.concat((D.fullRun || []).filter(function(s) { return s.key !== '2p' && s.key !== '3p'; }));
   }
   function ssState(id) {
-    var segs = statsSegList(), st = SS[id] || (SS[id] = { k: null, tf: { mode: 'all', wk: '' }, view: 'pct' });
+    var segs = statsSegList(), st = SS[id] || (SS[id] = { k: null, tf: { mode: tfDefault(), wk: '' }, view: 'pct' });
     if (!segs.some(function(x) { return x.key === st.k; })) st.k = (segs[0] || {}).key;
     return st;
   }
@@ -7007,8 +7021,8 @@
       SP.which = which;
       SP.raw = games;
       D.games = phaseGames(games); GAME_DAY = {}; GAME_INDEX = null; SIT = null; TEAM_SEQ = {};
-      tf.mode = 'all'; tf.wk = '';
-      Object.keys(SS).forEach(function(id) { SS[id].tf = { mode: 'all', wk: '' }; });
+      tf.mode = tfDefault(); tf.wk = ''; tf.init = 1;
+      Object.keys(SS).forEach(function(id) { SS[id].tf = { mode: tfDefault(), wk: '' }; });
       spMount(SP.render);
       SP.render();
     }
