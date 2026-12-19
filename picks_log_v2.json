@@ -40547,12 +40547,13 @@
    "sel": "tie",
    "sport": "nhl",
    "start": "2026-12-19T03:00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Plus",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   }
  },
  "v": 2
