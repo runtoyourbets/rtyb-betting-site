@@ -13713,6 +13713,57 @@
    "tier": "B",
    "units": 0.9091
   },
+  "ncaab|401912714|game|total|lo": {
+   "against": 0,
+   "agree": 3,
+   "align": "Aligned",
+   "away": "north-carolina-tar-heels",
+   "close": {
+    "line": 152.5,
+    "price": -110
+   },
+   "clv": 0.0,
+   "clv_line": -1.0,
+   "date": "2026-12-19",
+   "evidence": [
+    "E1",
+    "E4",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401912714",
+   "home": "kentucky-wildcats",
+   "id": "ncaab|401912714|game|total|lo",
+   "line": 151.5,
+   "lines": [
+    "UK GAME total, season badge 73% (8-3) +4.48u",
+    "UK GAME total, 5 straight U",
+    "UK GAME total, Last 10 70% (7-3) +3.57u"
+   ],
+   "mkt": "total",
+   "net": 5,
+   "other": null,
+   "pick": "Game Under 151.5",
+   "posted": "2026-12-19T05:05Z",
+   "price": -110,
+   "says": [
+    "UK has gone Under in 8 of 11 this season (73%).",
+    "UK has gone Under in 5 straight games.",
+    "UK has gone Under in 7 of its last 10 (70%)."
+   ],
+   "seg": "game",
+   "sel": "lo",
+   "sport": "ncaab",
+   "start": "2026-12-19T19:30Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "B"
+  },
   "ncaab|401913418|game|ml|away": {
    "against": 1,
    "agree": 3,
@@ -14073,6 +14124,60 @@
    ],
    "tier": "A",
    "units": -1.0
+  },
+  "ncaab|401917174|1h|ats|away": {
+   "against": 0,
+   "agree": 5,
+   "align": "Mixed",
+   "away": "lafayette-leopards",
+   "close": {
+    "line": 8.5,
+    "price": -115
+   },
+   "clv": 0.0111,
+   "clv_line": 0.0,
+   "date": "2026-12-19",
+   "evidence": [
+    "E1",
+    "E3",
+    "E1",
+    "E3",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "401917174",
+   "home": "penn-state-nittany-lions",
+   "id": "ncaab|401917174|1h|ats|away",
+   "line": 8.5,
+   "lines": [
+    "LAF 1H ats, season badge 70% (7-3) +3.49u",
+    "LAF 1H ats, Last 10 70% (7-3) +3.49u",
+    "PSU 1H ats, leans L 8 of 12"
+   ],
+   "mkt": "ats",
+   "net": 6,
+   "other": null,
+   "pick": "LAF 1H Spread +8.5",
+   "posted": "2026-12-19T05:05Z",
+   "price": -110,
+   "says": [
+    "LAF has covered the 1st-half spread in 7 of 10 this season (70%).",
+    "PSU has failed to cover the 1st-half spread in 8 of 12 this season.",
+    "Matchup: LAF usually covers the 1st half and PSU usually doesn't (Mismatch).",
+    "LAF has covered the 1st-half spread in 7 of its last 10 (70%).",
+    "PSU has covered the 1st-half spread in just 2 of its last 10 (20%)."
+   ],
+   "seg": "1h",
+   "sel": "away",
+   "sport": "ncaab",
+   "start": "2026-12-19T19:30Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Hot"
+   ],
+   "tier": "A"
   },
   "ncaab|401917178|game|total|lo": {
    "against": 0,
