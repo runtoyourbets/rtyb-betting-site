@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-19T18:52Z",
+ "fetched": "2026-12-19T19:13Z",
  "days": {
   "2026-12-19": [
    {
@@ -144,9 +144,9 @@
     "start": "2026-12-20T03:00:00.000Z",
     "ag": {
      "name": "Yaroslav Askarov",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Askarov will start in Vancouver on Saturday.",
+     "src": "Sheng Peng"
     },
     "hg": {
      "name": "Leevi Merilainen",
