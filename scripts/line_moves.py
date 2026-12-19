@@ -303,7 +303,8 @@ def sport_page(sp, now, picks, free, root='__ROOT__/'):
     segs_all = [x['key'] for x in sp.get('segments') or [] if x.get('key') != 'game']
     segs_txt = ', '.join(SEG_NAME.get(s, s).lower() for s in segs_all) or 'the full game'
     when_w = 'This Week' if weekly else 'Today'
-    title = f'{name} Line Moves {when_w}: {" & ".join(SEG_NAME.get(s, s) for s in segs_all[:2]) + " & Game" if segs_all else "Game"} Line Movement | Run To Your Bets'
+    segs_t = ', '.join(SEG_NAME.get(s, s) for s in segs_all[:2]) + ' & Game' if segs_all else 'Game'
+    title = f'{name} Line Moves {when_w}: {segs_t} Line Movement | Run To Your Bets'
     desc = (f'Every {name} line move since the open {when_w.lower()}: {segs_txt} and full game spreads, totals and moneylines, '
             f'the biggest first, plus the moves on our picks.')
     if len(desc) > 165:
