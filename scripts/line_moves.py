@@ -35,7 +35,7 @@ TOP = 10
 PER_GAME = 2
 RECENT = 3   # days before today rewritten every run (late finals, regrades)
 AHEAD = 8
-LM_V = 3   # the day files' look; a new number rewrites every past day once
+LM_V = 4   # the day files' look; a new number rewrites every past day once
 
 
 def esc(s):
@@ -218,6 +218,11 @@ def logo(key, slug, code, info, size, root):
 
 
 RES = {'W': ('lm-hit', 'Won'), 'L': ('lm-miss', 'Lost'), 'P': ('lm-push', 'Push')}
+# the Picks pages' Cards | List icons (listview_client.js IC_CARDS / IC_LIST)
+IC_CARDS = ('<svg viewBox="0 0 14 14" aria-hidden="true"><rect x="1" y="1" width="5" height="5" rx="1" fill="currentColor"/><rect x="8" y="1" width="5" height="5" rx="1" fill="currentColor"/>'
+            '<rect x="1" y="8" width="5" height="5" rx="1" fill="currentColor"/><rect x="8" y="8" width="5" height="5" rx="1" fill="currentColor"/></svg>')
+IC_LIST = ('<svg viewBox="0 0 14 14" aria-hidden="true"><rect x="1" y="2" width="12" height="2" rx="1" fill="currentColor"/><rect x="1" y="6" width="12" height="2" rx="1" fill="currentColor"/>'
+           '<rect x="1" y="10" width="12" height="2" rx="1" fill="currentColor"/></svg>')
 # the Market persona's squiggle (bettor_types.ICON['market']): a graded move, Chris Dec 19
 SQUIG = ('<svg class="lm-sq" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" '
          'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>')
@@ -396,8 +401,8 @@ def day_html(sp, games, now, root='__ROOT__/', graded=False):
     lead_top = f'<p class="lm-lead">{lead_top}</p>'
     lead_g = f'<p class="lm-lead">{lead_g}</p>'
     cards = ''.join(top_card(key, t, now, root, i + 1, graded) for i, t in enumerate(top))
-    view = ('<div class="lm-view" role="group" aria-label="View"><button type="button" class="seg-btn" data-lm-view="cards" aria-pressed="true">Cards</button>'
-            '<button type="button" class="seg-btn" data-lm-view="list" aria-pressed="false">List</button></div>') if cards else ''
+    view = ('<div class="lv-sw lm-view" role="group" aria-label="View"><button type="button" class="seg-btn" data-lm-view="cards" aria-pressed="true">'
+            f'{IC_CARDS}<span>Cards</span></button><button type="button" class="seg-btn" data-lm-view="list" aria-pressed="false">{IC_LIST}<span>List</span></button></div>') if cards else ''
     sec_top = (f'<section class="fr-sec lm-topsec" id="top-10"><div class="fr-head"><h2>Top 10 {esc(name)} Line Moves</h2>{view}</div>{lead_top}'
                + (f'<div class="tm-cards lm-cards">{cards}</div>' + ('<button type="button" class="lm-btn lm-all10" data-lm-all10>Show all 10</button>' if len(top) > 5 else '')
                   if cards else f'<p class="tm-note">No line moves {on}.</p>') + rec + upd + '</section>')
