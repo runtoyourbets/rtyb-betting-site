@@ -7727,6 +7727,57 @@
    "tier": "B",
    "units": 0.9804
   },
+  "nba|401910145|game|ats|home": {
+   "against": 0,
+   "agree": 3,
+   "align": "Aligned",
+   "away": "por",
+   "close": {
+    "line": 4.5,
+    "price": -110
+   },
+   "clv": 0.0,
+   "clv_line": 0.0,
+   "date": "2026-12-19",
+   "evidence": [
+    "E5",
+    "E3",
+    "E4"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401910145",
+   "home": "cha",
+   "id": "nba|401910145|game|ats|home",
+   "line": 4.5,
+   "lines": [
+    "League: Back teams on a back-to-back 56% (45-36) +6.16u",
+    "POR GAME ats, Last 10 30% (3-7) +3.44u",
+    "CHA GAME ats, 4 straight W"
+   ],
+   "mkt": "ats",
+   "net": 4,
+   "other": null,
+   "pick": "CHA Game Spread +4.5",
+   "posted": "2026-12-19T08:15Z",
+   "price": -110,
+   "says": [
+    "League trend: backing teams on a back-to-back is 45-36 (56%) this season.",
+    "POR has covered in just 3 of its last 10 (30%).",
+    "CHA has covered 4 straight."
+   ],
+   "seg": "game",
+   "sel": "home",
+   "sport": "nba",
+   "start": "2026-12-19T23:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "B"
+  },
   "nba|401937079|1h|ats|away": {
    "against": 0,
    "agree": 3,
@@ -11496,13 +11547,14 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-19T20:45Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Rider",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.9091
   },
   "ncaab|401909745|1h|total|hi": {
    "against": 0,

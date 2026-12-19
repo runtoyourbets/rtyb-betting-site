@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-19T22:36Z",
+ "fetched": "2026-12-19T22:58Z",
  "days": {
   "2026-12-19": [
    {
@@ -59,9 +59,9 @@
     "start": "2026-12-20T00:00:00.000Z",
     "ag": {
      "name": "Joel Hofer",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "likely",
+     "news": "Hofer is expected to start in Washington on Saturday.",
+     "src": "Chris Pinkert"
     },
     "hg": {
      "name": "Logan Thompson",
