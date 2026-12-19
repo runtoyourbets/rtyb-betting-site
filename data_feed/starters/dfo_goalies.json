@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-19T20:10Z",
+ "fetched": "2026-12-19T20:32Z",
  "days": {
   "2026-12-19": [
    {
@@ -304,10 +304,10 @@
      "src": null
     },
     "hg": {
-     "name": "Scott Wedgewood",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "name": "Ilya Nabokov",
+     "status": "confirmed",
+     "news": "Nabokov will start vs. Seattle on Sunday.",
+     "src": "Evan Rawal"
     }
    }
   ]

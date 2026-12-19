@@ -404,14 +404,14 @@
     "value": "ncaab:401920768"
    },
    {
+    "label": "NCAAB · George Mason at Towson · 3:30 PM ET",
+    "trends": 4,
+    "value": "ncaab:401920081"
+   },
+   {
     "label": "NCAAB · SMU at UNLV · 3:30 PM ET",
     "trends": 5,
     "value": "ncaab:401918975"
-   },
-   {
-    "label": "NCAAB · Towson at George Mason · 3:30 PM ET",
-    "trends": 4,
-    "value": "ncaab:401920081"
    },
    {
     "label": "NCAAF · Boise State at Texas · 3:30 PM ET",
@@ -1092,14 +1092,14 @@
     "value": "ncaab:401920768"
    },
    {
+    "label": "George Mason at Towson · 3:30 PM ET",
+    "trends": 4,
+    "value": "ncaab:401920081"
+   },
+   {
     "label": "SMU at UNLV · 3:30 PM ET",
     "trends": 5,
     "value": "ncaab:401918975"
-   },
-   {
-    "label": "Towson at George Mason · 3:30 PM ET",
-    "trends": 4,
-    "value": "ncaab:401920081"
    },
    {
     "label": "West Virginia at Wake Forest · 3:45 PM ET",
