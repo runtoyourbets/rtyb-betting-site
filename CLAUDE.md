@@ -131,6 +131,14 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   books. A card: segment + ATS / PL / RL / ML / O/U and the time, the logo and code the line moved toward (totals:
   both), then open -> now and the side in words (Chris, Dec 10): sides the team's nickname, college too (+1.5 -> -3
   Midshipmen; linecheck.json names, linecheck.nickname), totals a warm up arrow + Over or a purple down arrow + Under. No move: no section, no chip.
+- Line Moves (Chris, Dec 19; scripts/line_moves.py, build_site.write_line_moves): /line-moves/ (each sport's 5 biggest) and
+  /{sport}/line-moves/ from {slug}/linecheck.json: segment + market pills, Biggest line moves (each game still to come,
+  biggest first, 10 then Show all, phones 5), Line moves on our picks (free picks' cards, Premium as a count), Every game
+  (moves only until "Show every line"; #g-{id}), a closed About with FAQ. The badge is now Market Up (green, a trend arrow
+  up: the line moved toward the bet) / Market Down (red, down); no check / X; the popover: Open, Now, the move, moves like
+  this, "See all {sport} line moves" to #g-{id}. Odds pages: one pill row Line Moves | Big Numbers | Futures (bignums.odds_chips;
+  the index: Line Moves | Futures); Top Line Moves links to the sport's Line Moves page. Odds Today text (front.odds_text):
+  a closed box, the 15 games the most books post, nicknames, spread and total per segment.
 - Combos (Chris, Dec 10; sport.js renderCombos): every Teams table sorts (the headers on a computer, Sort by on
   phones; a column high to low, again low to high), GP first. Pairings: Won-Over · Won-Under · Lost-Over ·
   Lost-Under (+ Tied-Over / Tied-Under on a segment that can tie; phones W-O, W-U...; spread sports: Won = covered).

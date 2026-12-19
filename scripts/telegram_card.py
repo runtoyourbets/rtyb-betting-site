@@ -250,7 +250,7 @@ def build(now=None):
         parts.append('📈 <b>Streaks on the line</b>\n' + '\n'.join(st))
     lm = line_moves(S, now)
     if lm:
-        parts.append('↕️ <b>Line Check: biggest moves</b>\n' + '\n'.join(lm))
+        parts.append('↕️ <b>Biggest line moves</b>\n' + '\n'.join(lm))
     parts.append(f'More picks, trends and streaks free at <a href="{SITE}">runtoyourbets.com</a>')
     return '\n\n'.join(parts).replace('–', '-').replace('—', '-').replace('−', '-')
 

@@ -51,12 +51,12 @@ WATCH = ('<svg class="pl-watch" width="22" height="22" viewBox="3 19 54 58" fill
          '<circle cx="30" cy="52" r="22" stroke-width="4.5"/><path d="M30 52 L30 36 A16 16 0 0 1 43.9 44.0 Z" fill="currentColor" stroke="none" opacity=".4"/>'
          '<line x1="30" y1="52" x2="40.8" y2="43" stroke-width="4" stroke-linecap="round"/><circle cx="30" cy="52" r="3.5" fill="currentColor" stroke="none"/></svg>')
 
-FREE_PERKS = ['Odds, Matchups &amp; Line Check', 'Best Bets articles', 'Free Picks, Trends and Streaks',
+FREE_PERKS = ['Odds, Matchups &amp; Line Moves', 'Best Bets articles', 'Free Picks, Trends and Streaks',
               'The top 5 of every ranking', 'The Running Tab newsletter']
 
 # (feature, Free, Premium): True = a check, None = a dash, text = what that plan gets (Chris, Dec 14: the page brought
 # up to date: Best Bets, Line Check, the top 5 rankings; Picks & Parlays, parlays coming)
-INCLUDED = [('Odds, Matchups &amp; Line Check', True, True),
+INCLUDED = [('Odds, Matchups &amp; Line Moves', True, True),
             ('Best Bets articles', True, True),
             ('1st Quarter, 1st Half, 2nd Half &amp; Full Game lines', True, True),
             ('Team pages: game logs, splits &amp; head-to-head', True, True),
@@ -302,7 +302,7 @@ def pricing_body():
   <header class="pl-hero">
     <p class="pl-eyebrow pl-eyebrow-lg pl-eyebrow-prem">{WATCH}<span>RTYB {esc(P['premium']['name'])}</span></p>
     <h1 class="pl-h1">Every pick. Every list.<br><span class="pl-gold">Every sport.</span></h1>
-    <p class="pl-lede">Free gets you the odds, Best Bets, Line Check and the top of every list. Premium unlocks every pick, every trend, every streak and every board, sorted your way.</p>
+    <p class="pl-lede">Free gets you the odds, Best Bets, Line Moves and the top of every list. Premium unlocks every pick, every trend, every streak and every board, sorted your way.</p>
   </header>
   <div class="pl-plans" data-pl-up>{cards}</div>
   <p class="pl-under" data-pl-up>Both plans unlock everything below.<span data-pl-guest> <a href="../register/" data-pl-next>Not ready? Sign up free &rarr;</a></span></p>

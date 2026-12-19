@@ -66,7 +66,7 @@ GROUPS = [('before-you-bet', 'Before you bet', 'The board, the games and the bes
           ('teams-and-conferences', 'Teams and conferences', 'One team, one game, one conference', ['teams', 'team', 'matchup', 'conferences'])]
 START = [('Pick your sport', "Open your sport. Today's games, The Big Numbers and the top cards are on one page.", 'hub'),
          ('Find a play', 'Picks, Trends and Streaks show what keeps hitting tonight.', 'picks'),
-         ('Get the best price', 'Odds outlines the best price in green, and Line Check shows if the market agrees.', 'odds')]
+         ('Get the best price', 'Odds outlines the best price in green, and Line Moves shows which way the market is going.', 'odds')]
 # what {sport} / {seg} / {line} read for All sports (the pill's client fills the rest)
 ALL_FILL = {'sport': 'every sport', 'seg': 'first segment', 'line': 'spread'}
 SEG = {'nba': '1st Quarter', 'wnba': '1st Quarter', 'nfl': '1st Quarter', 'ncaaf': '1st Quarter', 'ncaab': '1st Half',

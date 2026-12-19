@@ -63,10 +63,10 @@ PERSONAS = [
      "The Analytical Bettor trusts the math. What do these teams actually score, and how does that stack up against "
      "tonight's total? Who's in goal, who's on the mound, and how has his team done in his starts? Numbers first, "
      "feelings later. Projection and Starter picks land here."),
-    ('market', 'Market', 'Follows the move.', 'Line Check: Agree',
+    ('market', 'Market', 'Follows the move.', 'Market Up',
      "The Market Bettor follows the move. When the line moves the same way as the pick, the market "
-     "agrees with you, and you like that company. You don't fight the move, you ride it. Picks where Line Check says "
-     "Agree land here."),
+     "agrees with you, and you like that company. You don't fight the move, you ride it. Picks with a "
+     "Market Up badge land here."),
     ('season', 'Season', 'Trusts the track record.', 'Season badge',
      "The Season Bettor trusts the track record. Hot streaks come and go, but a team that's covered 65% of its 1st halves "
      "since opening night is telling you who it is. You bet the body of work, not last night. Picks with the Season badge "
@@ -76,7 +76,7 @@ BY = {k: (k, n, s, b, t) for k, n, s, b, t in PERSONAS}
 STORY = ("Every bettor has a persona. Most of us have a few. Some nights you ride the hot team, some nights you fade it, "
          "and plenty of nights you just like the spot. Nobody bets one way forever, and you don't have to. Whatever works "
          "for you, works for you.")
-STACKED = ("A Stacked play fits three or more personas, and the line is moving its way (Line Check: Agree). "
+STACKED = ("A Stacked play fits three or more personas, and the line is moving its way (Market Up). "
            "The heaviest plays on the board, and the first ones on the Picks page.")
 CLOSE = ("You'll probably see yourself in two or three of these. That's the point. Check who's cashing lately, see which "
          "persona fits the night, and play it your way. A pick can fit more than one persona, so the records overlap.")
@@ -352,7 +352,7 @@ TIPS = {
     'situational': 'Bet the spot, not the logo. Targets rest edges, travel fatigue, and schedule trends. Includes Spot, Home Cooking, Road Weary, Tired, and Fresh.',
     'matchup': 'Focuses on styles colliding: explosive offenses, defensive grinds, or clear talent gaps. Includes Fireworks, Lockdown, Mismatch, and Stalemate.',
     'analytical': 'Numbers first, feelings later. Relies on scoring projections, efficiency, and pitching or goalie splits. Includes Projection and Starter picks.',
-    'market': 'Follow the move. Rides picks where the line is moving in your favor (Line Check: Agree).',
+    'market': 'Follow the move. Rides picks where the line is moving in your favor (Market Up).',
     'season': 'Trust the full body of work over short-term noise. Backs teams with proven, season-long cover rates.',
 }
 

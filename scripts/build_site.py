@@ -1057,12 +1057,12 @@ def sport_app_body(sp, section, after=''):
     # the Odds page (Chris, Dec 10): two chips on top, the odds table, then The Big Numbers and
     # Line Check: Top Moves stacked under it
     bn = bignums.odds_top(sp, datetime.now(timezone.utc), '__ROOT__/') if section == 'odds' else ''
-    chips = bignums.odds_chips(bool(bn)) if section == 'odds' else ''
-    if section == 'odds':   # the Futures pill under RTYB 101 (Chris, Dec 15)
+    chips = ''
+    if section == 'odds':   # Line Moves | Big Numbers | Futures (Chris, Dec 19)
         import futures_pages
-        if futures_pages.has_page(sp['key']):
-            chips = f'<div class="fu-ft-row">{futures_pages.odds_pill("__ROOT__" + sp["slug"] + "/futures/")}</div>' + chips
-    under = (bn + (bignums.ODDS_JS if bn else '') + bignums.top_moves([sp], '__ROOT__/')) if section == 'odds' else ''
+        chips = bignums.odds_chips(bool(bn), '__ROOT__' + sp['slug'] + '/line-moves/',
+                                   '__ROOT__' + sp['slug'] + '/futures/' if futures_pages.has_page(sp['key']) else '')
+    under = (bn + (bignums.ODDS_JS if bn else '') + bignums.top_moves([sp], '__ROOT__/', link=True)) if section == 'odds' else ''
     return (chips + (trends_tabs_html(sp, 'trends') if section == 'trends' else '') + f'<div id="sportApp" data-section="{section}"><div class="no-games-note">Loading&hellip;</div>'
             f'<noscript>This page needs JavaScript.</noscript></div>' + under + after + odds_words(sp, section) + how_to_read_html(sp, section)
             + (front.running_tab() if section == 'trends' else ''))   # the Get the Tab lock's signup box
@@ -1368,6 +1368,29 @@ def write_futures(now_utc):
     for d, t, desc, build in futures_pages.pages(now_utc):
         depth = '../' * d.count('/')
         out = home.page(t, desc[:300], build(depth), status, depth=depth).replace('__LOGO_SVG__', LOGO_SVG)
+        os.makedirs(os.path.join(ROOT, d), exist_ok=True)
+        with open(os.path.join(ROOT, d, 'index.html'), 'w', encoding='utf-8') as f:
+            f.write(out)
+        n += 1
+    return {'pages': n}
+
+
+def write_line_moves(now_utc):
+    """Line Moves (scripts/line_moves.py, Chris Dec 19): /line-moves/ and /{sport}/line-moves/ from each linecheck.json."""
+    import line_moves
+    import picks_pages
+    status = [(sp, '', True, '') for sp in sports.LAUNCHED]
+    try:
+        plog = sport_build.read_json(picks_v2.log_path(), {})
+        by = picks_pages.todays(plog, now_utc)
+        free = picks_pages.free_ids()
+    except Exception as e:   # noqa: BLE001  the pages still build, without the picks section's cards
+        print(f'Line Moves picks: skipped ({e!r})')
+        by, free = {}, set()
+    n = 0
+    for d, t, desc, build in line_moves.pages(now_utc, by, free):
+        depth = '../' * d.count('/')
+        out = home.page(t, desc[:300], build(depth), status, depth=depth, current='odds').replace('__LOGO_SVG__', LOGO_SVG)
         os.makedirs(os.path.join(ROOT, d), exist_ok=True)
         with open(os.path.join(ROOT, d, 'index.html'), 'w', encoding='utf-8') as f:
             f.write(out)
@@ -2086,6 +2109,12 @@ def main():
         import traceback
         traceback.print_exc()
         print(f'Best Bets: skipped ({e!r})')
+    try:   # Line Moves (Chris, Dec 19): a search play off "lines"
+        print('Line Moves pages:', write_line_moves(now_utc))
+    except Exception as e:   # never stops the build
+        import traceback
+        traceback.print_exc()
+        print(f'Line Moves pages: skipped ({e!r})')
     try:   # Futures odds (Chris, Dec 14): a search play
         print('Futures pages:', write_futures(now_utc))
     except Exception as e:   # never stops the build

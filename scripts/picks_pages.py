@@ -27,7 +27,7 @@ FIRST, STEP = 3, 1000  # all drawn: the shared pager (assets/access.js) shows 3,
 INDEX_LEANS = 3        # per sport on /picks/: one from each of the first 3 themes
 REASONS = 4            # sentences a story draws on
 STACKED = 4            # (old rule, Dec 1: 4+ narratives)
-STACK_PERSONAS = 3     # Stacked (Chris, Dec 15): 3+ personas and the move (Line Check: Agree)
+STACK_PERSONAS = 3     # Stacked (Chris, Dec 15): 3+ personas and the move (Market Up)
 PER_THEME = picks_v2.rules().get('per_theme', 6)   # leans per narrative per sport
 THEMES = [
     ('Stacked', '\U0001F4DA'),   # not the brick: that's Brick Wall in Team Trends
@@ -183,7 +183,7 @@ def personas(p):
 
 
 def stacked(p):
-    """Stacked (Chris, Dec 15): the play fits 3+ personas and has the move (Line Check: Agree)."""
+    """Stacked (Chris, Dec 15): the play fits 3+ personas and has the move (Market Up)."""
     ps = personas(p)
     return len(ps) >= STACK_PERSONAS and 'market' in ps
 

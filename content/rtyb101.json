@@ -166,7 +166,7 @@
     },
     {
      "title": "Stacked plays",
-     "text": "Stacked fits three or more personas, and the line is moving its way (Line Check: Agree). The heaviest plays on the board."
+     "text": "Stacked fits three or more personas, and the line is moving its way (Market Up). The heaviest plays on the board."
     },
     {
      "title": "Read the reasons",
@@ -210,7 +210,7 @@
      },
      {
       "title": "Stacked plays",
-      "text": "Stacked fits three or more personas, and the line is moving its way (Line Check: Agree). The heaviest plays on the board."
+      "text": "Stacked fits three or more personas, and the line is moving its way (Market Up). The heaviest plays on the board."
      },
      {
       "title": "Read the reasons",
@@ -319,8 +319,8 @@
      "text": "The opponent and start time sit under each streak."
     },
     {
-     "title": "Look at Line Check",
-     "text": "The arrow shows if the line moved with the streak or against it."
+     "title": "Check the line move",
+     "text": "The badge reads Market Up when the line moved toward the streak, Market Down when it moved away."
     }
    ],
    "tips": [
@@ -347,8 +347,8 @@
       "text": "The opponent and start time sit under each streak."
      },
      {
-      "title": "Look at Line Check",
-      "text": "The arrow shows if the line moved with the streak or against it."
+      "title": "Check the line move",
+      "text": "The badge reads Market Up when the line moved toward the streak, Market Down when it moved away."
      }
     ],
     "tips": [

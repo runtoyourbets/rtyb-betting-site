@@ -332,7 +332,7 @@ def footer_rows():
     learning, tools and the company. [[(heading, [(text, href)])], [...]]"""
     live = sports.LAUNCHED
     odds = [(f"{sports.seo_name(sp)}{'' if sp['key'] in sports.COLLEGE else ' ' + seg_short(sp)} Odds", f"/{sp['slug']}/odds/") for sp in live]
-    odds += [(t, h) for t, h in (('Futures Odds', '/futures/'), ('Games on TV', '/tv/')) if _built(h)]
+    odds += [(t, h) for t, h in (('Line Moves', '/line-moves/'), ('Futures Odds', '/futures/'), ('Games on TV', '/tv/')) if _built(h)]
     trends = [(f"{sports.seo_name(sp)} Trends", f"/{sp['slug']}/trends/") for sp in live] + [('Streaks', '/streaks/'), ('Stats', '/stats/')]
     picks = ([('Picks', '/picks/')] if sports.PICKS_LIVE else []) + [('Parlays', '/parlays/'), ('Best Bets', '/best-bets/')]
     picks += [(t, h) for t, h in (('Run It Back', '/run-it-back/'), ('Matchups', '/matchups/')) if _built(h)]

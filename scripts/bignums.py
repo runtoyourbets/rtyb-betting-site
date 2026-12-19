@@ -428,7 +428,7 @@ document.querySelectorAll('#big-numbers [data-pills]').forEach(function(g) {
 </script>''' + front.BN_PICK_JS
 
 
-def top_moves(sps, root, link=False, title='Line Check: Top Moves'):
+def top_moves(sps, root, link=False, title='Top Line Moves'):
     """Line Check: Top Moves (Chris, Dec 10): an empty section scripts/topmoves_client.js
     (assets/access.js) fills from each sport's linecheck.json and shows once it has a move.
     sps: the sports (Home: every one with games, with sport pills; a hub or Odds page: its own).
@@ -443,10 +443,19 @@ def top_moves(sps, root, link=False, title='Line Check: Top Moves'):
             f'<div class="fr-head"><h2>{esc(title)}</h2></div><div class="tm-body"></div></section>')
 
 
-def odds_chips(has_bn=True):
-    """The top of every Odds page (Chris, Dec 10): two chips that jump to The Big Numbers and
-    Line Check: Top Moves, both under the odds table now. Top Moves' chip shows once it has a move."""
-    return ('<nav class="ot-chips" aria-label="On this page">'
-            + ('<a class="ot-chip" href="#big-numbers" data-bn-chip>The Big Numbers <span aria-hidden="true">&darr;</span></a>' if has_bn else '') +
-            '<a class="ot-chip" href="#top-moves" data-tm-chip hidden>Line Check: Top Moves '
-            '<span aria-hidden="true">&darr;</span></a></nav>')
+def odds_chips(has_bn=True, moves_href='', futures_href=''):
+    """The top of every Odds page (Chris, Dec 19): Line Moves | Big Numbers | Futures, one row, one look (the Futures
+    pill's purple with an icon). Line Moves and Futures open their pages (sport to sport, index to index); The Big
+    Numbers jumps down this page."""
+    ico = lambda d: f'<svg class="fu-ft-ico" viewBox="0 0 24 24" aria-hidden="true">{d}</svg>'
+    lm = ico('<path d="M3 17l6-6 4 4 8-8M15 7h6v6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>')
+    bn = ico('<path d="M5 20V10M12 20V4M19 20v-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>')
+    out = []
+    if moves_href:
+        out.append(f'<a class="fu-ft" href="{moves_href}">{lm}<span>Line Moves</span><span aria-hidden="true">&rarr;</span></a>')
+    if has_bn:
+        out.append(f'<a class="fu-ft" href="#big-numbers" data-bn-chip>{bn}<span>Big Numbers</span><span aria-hidden="true">&darr;</span></a>')
+    if futures_href:
+        import futures_pages
+        out.append(futures_pages.odds_pill(futures_href))
+    return f'<nav class="fu-ft-row ot-nav" aria-label="On this page">{"".join(out)}</nav>' if out else ''

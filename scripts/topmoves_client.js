@@ -161,7 +161,7 @@
         var list = (S.mv[seg] || []).slice(0, per());
         var head = (have.length > 1 ? pills('Sport', have.map(function (h) { return [h.slug, h.label]; }), S.slug, 'data-tm-sport') : '') +
           (segs.length > 1 ? pills('Segment', [['all', 'All']].concat(segs.map(function (k) { return [k, SEG_NAME[k] || k]; })), seg, 'data-tm-seg') : '');
-        var more = link ? '<div class="fr-links"><a class="fr-more" href="' + root() + S.slug + '/odds/#top-moves">All ' + esc(S.label) + ' moves &rarr;</a></div>' : '';
+        var more = link ? '<div class="fr-links"><a class="fr-more" href="' + root() + S.slug + '/line-moves/">All ' + esc(S.label) + ' line moves &rarr;</a></div>' : '';
         body.innerHTML = '<div class="tm-bar">' + head + '</div>' +
           '<div class="tm-cards">' + list.map(function (r) { return card(S.L, r); }).join('') + '</div>' +
           '<p class="tm-note">The biggest line moves since the open, one per game, for games still to come.</p>' + more;

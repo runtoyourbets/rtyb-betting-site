@@ -3745,6 +3745,44 @@
   .tm-say { margin-left: auto; font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
   .tm-note { margin: 10px 0 0; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
   .fv-tm:has(> section[hidden]) { display: none; }
+  /* Line Moves pages (Chris, Dec 19; scripts/line_moves.py): the Top Line Moves cards, pills, picks and every game */
+  .lm-page .tm-card { text-decoration: none; color: inherit; }
+  .lm-page .tm-card:hover { border-color: var(--text-muted); }
+  .lm-page .tm-card[hidden], .lm-it[hidden], .lm-game[hidden], .lm-more[hidden] { display: none; }
+  .lm-bar { display: flex; flex-direction: column; gap: 8px; margin: 4px 0 12px; }
+  .lm-bar .fr-pills { margin: 0; }
+  .lm-cards .lm-none, .lm-cards .lm-more { grid-column: 1 / -1; }
+  .lm-more { justify-self: start; background: none; border: 0; padding: 4px 0; cursor: pointer; }
+  .lm-pick { display: grid; gap: 8px; justify-items: start; text-decoration: none; color: inherit; }
+  .lm-pk { font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); color: var(--text); }
+  .lm-pick .lc-chip { margin-left: 0; }
+  .lm-pmv { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
+  .lm-prem { margin: 10px 0 0; font-family: var(--ff-body); font-size: var(--fs-price); color: var(--text-muted); }
+  .lm-games { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .lm-game { margin: 0; padding: 12px 14px; scroll-margin-top: 80px; }
+  .lm-game:target { border-color: var(--gold); }
+  .lm-gh { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-family: var(--ff-body); font-size: var(--fs-team); }
+  .lm-gh b { font-weight: var(--fw-team); color: var(--text); }
+  .lm-at { color: var(--text-muted); font-size: var(--fs-price); }
+  .lm-when { margin-left: auto; color: var(--text-muted); font-size: var(--fs-price); white-space: nowrap; }
+  .lm-rows { display: grid; gap: 0; margin-top: 8px; }
+  .lm-row { display: grid; grid-template-columns: 80px minmax(0, 1.3fr) minmax(0, 1.3fr) minmax(0, 1.6fr); gap: 8px; align-items: center;
+    padding: 6px 0; border-top: 1px solid var(--border-soft); font-family: var(--ff-body); font-size: var(--fs-body); }
+  .lm-o { color: var(--text-muted); }
+  .lm-n { color: var(--text); font-weight: var(--fw-num); }
+  .lm-say { text-align: right; color: var(--text); font-size: var(--fs-price); }
+  .lm-say.tm-over { color: var(--heat-3); }
+  .lm-say.tm-under { color: var(--accent-purple-text); }
+  .lm-flat .lm-n, .lm-flat .lm-say { color: var(--text-muted); font-weight: var(--fw-price); }
+  .lm-page:not(.lm-every) .lm-flat { display: none; }   /* moves only until Show every line (Chris, Dec 19: keep it simple) */
+  .lm-page.lm-every .lm-nomv { display: none; }
+  .lm-all { margin-left: auto; background: none; border: 0; cursor: pointer; padding: 4px 0; }
+  .lm-page .fr-head { display: flex; align-items: center; gap: 12px; }
+  @media (min-width: 900px) { .lm-games { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) {
+    .lm-row { grid-template-columns: 64px minmax(0, 1fr) minmax(0, 1fr); }
+    .lm-say { grid-column: 2 / -1; text-align: left; }
+  }
   @media (min-width: 900px) {
     .tm-cards { grid-template-columns: repeat(5, minmax(0, 1fr)); }
     .tm-card { justify-items: start; }
@@ -4974,6 +5012,7 @@
   }
   /* The Futures pill on the Odds pages (Chris, Dec 15; futures_pages.odds_pill) */
   .fu-ft-row { margin: 2px 0 12px; }
+  .ot-nav { display: flex; flex-wrap: wrap; gap: 8px; }   /* Line Moves | Big Numbers | Futures (Chris, Dec 19) */
   .fu-ft { display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 0 14px 0 10px; border-radius: 999px;
     border: 1px solid var(--accent-purple-text); background: var(--title-bg); color: var(--text); text-decoration: none;
     font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-team); }
@@ -6318,6 +6357,9 @@
   .lc-agree .lc-mark { color: var(--good); }
   .lc-disagree { background: var(--loss-bg); border-color: var(--loss-line); }
   .lc-disagree .lc-mark { color: var(--bad); }
+  .lc-agree .lc-v { color: var(--good); }   /* Market Up / Market Down (Chris, Dec 19): green / red like a stock */
+  .lc-disagree .lc-v { color: var(--bad); }
+  .lc-head .lc-chip { text-transform: uppercase; }
   .lc-static { margin-left: 0; cursor: default; }
   /* tight rows (trend rows, Streaks to Watch rows) and phones: the two icons only; the words are in the hover line and the popover */
   .tr-row .lc-chip .lc-v, .sw-row .lc-chip .lc-v, .stk-row .lc-chip .lc-v { display: none; }
@@ -6331,7 +6373,7 @@
   .lc-x { background: none; border: 0; color: inherit; font-size: var(--fs-section); line-height: 1; padding: 2px 6px; cursor: pointer; }
   .lc-body { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px 14px; font-size: var(--fs-body); }
   .lc-verdict { margin: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
-  .lc-what { font-size: var(--fs-team); font-weight: var(--fw-team); }
+  .lc-what { margin: 0; font-size: var(--fs-team); font-weight: var(--fw-team); }
   .lc-def, .lc-note { margin: 0; color: var(--text-muted); font-size: var(--fs-price); line-height: 1.45; }
   .lc-row { display: flex; justify-content: space-between; gap: 12px; }
   .lc-row > span:first-child { color: var(--text-muted); }
@@ -6342,7 +6384,7 @@
   .lc-u.pos { color: var(--good); }
   .lc-u.neg { color: var(--bad); }
   .lc-u.mid { color: var(--push-text); }
-  .lc-more { font-size: var(--fs-price); font-weight: var(--fw-label); }
+  .lc-more { font-size: var(--fs-price); font-weight: var(--fw-label); padding-top: 2px; }
   @media (max-width: 720px) {
     .lc-chip:not(.lc-static) .lc-v { display: none; }
     .lc-chip:not(.lc-static) { padding: 2px 6px; }
