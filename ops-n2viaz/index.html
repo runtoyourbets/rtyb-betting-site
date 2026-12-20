@@ -527,6 +527,7 @@
       <div class="card">
         <div class="row"><h2>Members</h2><span style="margin-left:auto" class="row"><button class="save" id="mbCsv" type="button">Download CSV</button><button class="save" id="mbReload" type="button">Reload</button></span></div>
         <p class="sub" style="margin-bottom:0">Everyone with a Run To Your Bets account, read live from Supabase. Premium and billing come from Stripe through the webhook. Change anyone&rsquo;s status with the Premium | Free | Comp pills (Comp = Premium at no charge); this never changes anything in Stripe.</p>
+        <p class="sub" id="mbBackup" style="margin:6px 0 0">Backups: <span id="mbBkText">checking…</span> <button class="save" id="mbBkRun" type="button" style="margin-left:8px">Back up now</button></p>
         <div class="mb-totals" id="mbTotals"></div>
         <div class="mb-filters">
           <div class="seg-tabs" id="mbPlan" style="margin-top:0"><button type="button" data-plan="" aria-pressed="true">All</button><button type="button" data-plan="premium" aria-pressed="false">Premium</button><button type="button" data-plan="free" aria-pressed="false">Free</button><button type="button" data-plan="comp" aria-pressed="false">Comp</button></div>
@@ -3844,6 +3845,7 @@
     var btn = document.getElementById('mbReload'), st = document.getElementById('mbStatus');
     return callWorker('/members/list', {}, st, btn, 'Loading members', '').then(function(res) {
       MB.rows = res.body.members || [];
+      if (!MB.bk) { MB.bk = 1; mbBackups(false); }
       document.getElementById('mbNote').textContent = (res.body.note ? res.body.note + '. ' : '') + 'Times are Eastern. Updated ' + new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' }) + ' ET.';
       mbRender();
     }).catch(function() {
@@ -3912,6 +3914,18 @@
     }).catch(function() {});
   }, true);
   document.getElementById('mbReload').addEventListener('click', mbLoad);
+  // Supabase backups (Chris, Dec 20): every account saved to the private repo once a day, the last 30 days kept
+  function mbBackups(run) {
+    var t = document.getElementById('mbBkText'), b = document.getElementById('mbBkRun');
+    if (run) t.textContent = 'backing up…';
+    return callWorker('/backup/run', run ? { run: true } : {}, document.createElement('span'), b, run ? 'Backing up' : 'Checking', '').then(function(res) {
+      var d = res.body || {};
+      if (run) { t.textContent = 'saved today (' + ((d.counts || {}).users || 0) + ' accounts). '; return mbBackups(false); }
+      var days = d.days || [];
+      t.textContent = days.length ? 'last saved ' + new Date(d.latest + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }) + ' · ' + days.length + ' day' + (days.length === 1 ? '' : 's') + ' kept (up to 30), saved daily after 4 AM ET to the private repo.' : 'none yet; the first saves after 4 AM ET, or tap Back up now.';
+    }).catch(function() { t.textContent = 'couldn’t check (the Worker may need a deploy).'; });
+  }
+  document.getElementById('mbBkRun').addEventListener('click', function() { mbBackups(true); });
   document.getElementById('mbCsv').addEventListener('click', mbCsv);
   document.getElementById('mbPlan').addEventListener('click', function(e) {
     var b = e.target.closest('[data-plan]'); if (!b) return;

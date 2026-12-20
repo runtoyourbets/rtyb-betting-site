@@ -61,6 +61,7 @@
  *                         picked (the admin's Goalies tab), written to data_admin/goalies.json
  *   /edge/get           body: {} -- RTYB Edge: tonight's NHL system spots (premium repo edge/nhl.json)
  *   /second/get         body: {sport} -- 2nd Half Spots (premium repo second_half/{sport}.json)
+ *   /backup/run         body: {run?} -- Supabase backups: the saved days, or back up now (run: true)
  *   /halftime/get       body: {day?} -- Halftime Plays: the day's PLAY / PASS calls, graded results, the rules
  *   /parlaystory/legs   body: {} -- today's parlay legs with their numbers (premium repo parlays/legs.json)
  *   /parlaystory/get    body: {day} -- content/parlay-stories/{day}.json (null if none)
@@ -1565,6 +1566,56 @@ async function halftimeScan(env) {
   if (msgs.length) await tgSend(env, msgs.join("\n\n---\n\n"));
 }
 
+// ---- Supabase backups (Chris, Dec 20): Supabase's free plan keeps no backups, so once a day the Worker saves every
+// profiles row and every account's Auth record (email, sign-in method, dates, user metadata: rtyb_prefs, rtyb_news;
+// never a password, which the API doesn't return) to the private repo's backups/supabase/{day}.json, keeps the last 30
+// days, and pings Chris on Telegram when one fails. Checked on the first run of each hour (the */10 cron); written once a
+// day from 4 AM ET. Restore: HANDOFF.md "Supabase backups".
+const BACKUP_DIR = "backups/supabase", BACKUP_KEEP = 30;
+async function supabaseBackup(env, force) {
+  if (!env.SUPABASE_SECRET_KEY || !env.PREMIUM_TOKEN) return { ok: false, detail: "SUPABASE_SECRET_KEY or PREMIUM_TOKEN isn't set" };
+  const et = etParts(), path = `${BACKUP_DIR}/${et.day}.json`;
+  if (!force && (et.hour < 4 || et.minute >= 10)) return { ok: true, skipped: true };
+  const have = await premiumGet(env, path);
+  if (have.sha && !force) return { ok: true, skipped: true };
+  const h = { "apikey": sbKey(env), "Authorization": `Bearer ${sbKey(env)}` };
+  const profiles = [];
+  for (let from = 0; ; from += 1000) {
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/profiles?select=*`, { headers: { ...h, "Range-Unit": "items", "Range": `${from}-${from + 999}` } });
+    if (!r.ok) throw new Error(`profiles ${r.status}: ${(await r.text()).slice(0, 160)}`);
+    const page = await r.json(); profiles.push(...page);
+    if (page.length < 1000) break;
+  }
+  const users = [];
+  for (let p = 1; p <= 100; p++) {
+    const r = await fetch(`${SUPABASE_URL}/auth/v1/admin/users?page=${p}&per_page=1000`, { headers: h });
+    if (!r.ok) throw new Error(`auth users ${r.status}: ${(await r.text()).slice(0, 160)}`);
+    const page = (await r.json()).users || [];
+    for (const u of page) users.push({ id: u.id, email: u.email, phone: u.phone || null, created_at: u.created_at,
+      last_sign_in_at: u.last_sign_in_at, email_confirmed_at: u.email_confirmed_at || null, banned_until: u.banned_until || null,
+      app_metadata: u.app_metadata || {}, user_metadata: u.user_metadata || {},
+      identities: (u.identities || []).map((i) => ({ provider: i.provider, created_at: i.created_at, email: (i.identity_data || {}).email || null })) });
+    if (page.length < 1000) break;
+  }
+  if (!users.length) throw new Error("Supabase returned no accounts; not saving an empty backup");
+  const doc = { at: new Date().toISOString(), day: et.day, counts: { profiles: profiles.length, users: users.length }, profiles, users };
+  await premiumPut(env, path, doc, have.sha, `Supabase backup ${et.day} (${users.length} accounts)`);
+  // keep the last BACKUP_KEEP days
+  try {
+    const lr = await fetch(`https://api.github.com/repos/${PREMIUM_REPO}/contents/${BACKUP_DIR}?ref=main`, { headers: {
+      "Authorization": `Bearer ${ptoken(env)}`, "Accept": "application/vnd.github+json", "User-Agent": "rtyb-admin-worker", "X-GitHub-Api-Version": "2022-11-28" } });
+    if (lr.ok) {
+      const files = (await lr.json()).filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f.name)).sort((a, b) => a.name < b.name ? 1 : -1);
+      for (const f of files.slice(BACKUP_KEEP)) {
+        await fetch(`https://api.github.com/repos/${PREMIUM_REPO}/contents/${f.path}`, { method: "DELETE", headers: {
+          "Authorization": `Bearer ${ptoken(env)}`, "Accept": "application/vnd.github+json", "User-Agent": "rtyb-admin-worker", "X-GitHub-Api-Version": "2022-11-28" },
+          body: JSON.stringify({ message: `Drop the old Supabase backup ${f.name}`, sha: f.sha, branch: "main" }) });
+      }
+    }
+  } catch (e) { console.log(`backup prune: ${e.message}`); }
+  return { ok: true, day: et.day, counts: doc.counts };
+}
+
 async function premiumH2h(request, env) {
   let body = {};
   try { body = await request.json(); } catch { body = {}; }
@@ -2064,7 +2115,11 @@ export default {
       return;
     }
     ctx.waitUntil(startRefresh(env));
-    ctx.waitUntil(memberEmails(env).catch((e) => console.log(`mail: ${e.message}`)));   // Welcome, Premium welcome, day 5 (Dec 4)
+    ctx.waitUntil(memberEmails(env).catch((e) => console.log(`mail: ${e.message}`)));
+    ctx.waitUntil(supabaseBackup(env).catch(async (e) => {   // Supabase backups (Dec 20): a failure pings Chris
+      console.log(`backup: ${e.message}`);
+      try { await tgSend(env, `⚠️ The Supabase backup failed: ${e.message}`); } catch (_) {}
+    }));   // Welcome, Premium welcome, day 5 (Dec 4)
   },
 
   async fetch(request, env) {
@@ -2230,6 +2285,13 @@ export default {
         if (g.status === 404) return json({ ok: true, spots: [] });
         if (!g.ok) return json({ ok: false, error: `GitHub ${g.status}` }, 502);
         return json({ ok: true, ...(await g.json()) });
+      }
+      case "/backup/run": {   // Supabase backups (Dec 20): admin's "Back up now"; and the latest backup's day and counts
+        if (body.run) { const r = await supabaseBackup(env, true); return json(r, r.ok ? 200 : 500); }
+        const lr = await fetch(`https://api.github.com/repos/${PREMIUM_REPO}/contents/backups/supabase?ref=main`, { headers: {
+          "Authorization": `Bearer ${ptoken(env)}`, "Accept": "application/vnd.github+json", "User-Agent": "rtyb-admin-worker", "X-GitHub-Api-Version": "2022-11-28" } });
+        const files = lr.ok ? (await lr.json()).map((f) => f.name).filter((n) => /^\d{4}-\d{2}-\d{2}\.json$/.test(n)).sort() : [];
+        return json({ ok: true, days: files.map((n) => n.slice(0, 10)), latest: files.length ? files[files.length - 1].slice(0, 10) : null });
       }
       case "/halftime/get": {   // Halftime Plays (Chris, Dec 20): a day's calls + the graded results, from the private repo
         const day = /^\d{4}-\d{2}-\d{2}$/.test(String(body.day || "")) ? body.day : etParts().day;

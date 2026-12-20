@@ -179,3 +179,14 @@ These are the habits that kept the live site from breaking. Keep them.
   syncing the ~345 MB site, about a third of the runs). It runs on every push and when the refresh, draft, odds,
   Telegram or seasons workflows finish (their own pushes don't start other workflows). To go back: Source
   "Deploy from a branch", main / root.
+
+
+## Supabase backups (Dec 20)
+Supabase's free plan keeps no backups. The Worker saves every account once a day (after 4 AM ET) to the private repo
+runtoyourbets/rtyb-premium at backups/supabase/{YYYY-MM-DD}.json and keeps the last 30 days: each profiles row (plan,
+Stripe ids, status, dates) and each Auth account (email, sign-in method, dates, user metadata: setup picks, Running Tab
+choice). No passwords (Supabase never hands them out). A failed backup pings Chris on Telegram. Admin's Members tab shows
+the last saved day and has "Back up now". The refresh keeps backups/ when it force-pushes the private repo.
+To restore after a loss: open the newest file; profiles rows go back with a POST to /rest/v1/profiles (service key,
+Prefer: resolution=merge-duplicates); a missing Auth account is re-created with POST /auth/v1/admin/users using the
+same id, email, user_metadata and email_confirm true, and the member resets their password (or signs in with Google).

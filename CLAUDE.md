@@ -786,6 +786,13 @@ Full-game odds (Chris, Dec 13): Unabated's period 1 (fetch_odds_unabated.GAME_PE
 (history gclose / gopen), apart from `books` / `segments` so grading and the backfill check don't change; sport_build
 puts them first on the Game pill, The Odds API's live books beside them (its live pull never asks the big five). Dec 12, later (Chris): each step has a headline and a how-to (Which sports do you bet? / Star your teams / Pick and order your books) and a "Your order" list with arrows and x (sports and books); the avatar menu has "Sports, teams & books" and, until setup is done, a "Complete your profile" box (+ a dot on the avatar); a "make it yours" box (prefs.hint_html, guests: Join free) on the RTYB 101 page under Start here and on the Odds index, where a member's books redo every cell (front.ob_tag data-ob; the page's line first, else the nearest, then the best price; none of their books: gray). Next: the email drip (thanks, finish setup, RTYB 101, your teams this week, Premium) reads `rtyb_prefs`.
 
+## Supabase backups (Chris, Dec 20)
+
+The Worker's */10 cron (supabaseBackup, the first run of each hour from 4 AM ET, once a day) saves every profiles row and
+Auth account (no passwords) to the private repo's backups/supabase/{day}.json, keeps 30 days, Telegram on a failure;
+admin Members tab: the last saved day + Back up now (Worker /backup/run); refresh.yml keeps backups/ through its
+force-push; restore steps in HANDOFF.md.
+
 ## The Running Tab for members
 
 Chris, Dec 15 (scripts/news_client.js in assets/access.js, Worker /news/join, tests/test_news_join.py): site accounts and the
