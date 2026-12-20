@@ -1460,6 +1460,14 @@ function htCall(sp, g, best) {
   return { plays, edges, pass: plays.length ? null : (near.join("; ") || "no better number than the baseline on any side or total") };
 }
 
+// The Odds API's own count of what a call cost (x-requests-last) and what's left, kept on the day's halftime file
+async function oddsGet(url, spent) {
+  const r = await fetch(url);
+  const last = Number(r.headers.get("x-requests-last")) || 0, left = r.headers.get("x-requests-remaining");
+  spent.used += last; spent.calls += 1; if (left != null) spent.remaining = Number(left);
+  return r.json();
+}
+
 async function halftimeScan(env) {
   if (!env.ODDS_API_KEY || !env.PREMIUM_TOKEN) return;
   const feedR = await premiumGet(env, "second_half/halftime_feed.json"), feed = feedR.data;
@@ -1468,6 +1476,7 @@ async function halftimeScan(env) {
   let storeR = await premiumGet(env, path), store = storeR.data || { day: et.day, games: {} };
   const msgs = [];
   let changed = false;
+  const spent = { used: 0, calls: 0, remaining: null };
   // the morning watch list, once a day from 10 AM ET
   if (!store.watch_sent && et.hour >= 10) {
     const lines = [`📋 Halftime watch list, ${et.day}`];
@@ -1511,14 +1520,14 @@ async function halftimeScan(env) {
     }
     if (!half.length) continue;
     let events = [];
-    try { events = await (await fetch(`https://api.the-odds-api.com/v4/sports/${sp.oddsapi}/events?apiKey=${env.ODDS_API_KEY}`)).json(); } catch (e) { console.log(`halftime events ${key}: ${e.message}`); continue; }
+    try { events = await oddsGet(`https://api.the-odds-api.com/v4/sports/${sp.oddsapi}/events?apiKey=${env.ODDS_API_KEY}`, spent); } catch (e) { console.log(`halftime events ${key}: ${e.message}`); continue; }
     for (const h of half) {
       const g = h.g, hs = h.flip ? h.as : h.hs, as = h.flip ? h.hs : h.as;
       const ev = (Array.isArray(events) ? events : []).find((e) => nrm(e.home_team) === nrm(g.hfull) && nrm(e.away_team) === nrm(g.afull))
         || (Array.isArray(events) ? events : []).find((e) => (nrm(e.home_team).includes(nrm(g.hn)) && nrm(e.away_team).includes(nrm(g.an))));
       if (!ev) { console.log(`halftime: no odds event for ${g.id}`); continue; }
       let odds;
-      try { odds = await (await fetch(`https://api.the-odds-api.com/v4/sports/${sp.oddsapi}/events/${ev.id}/odds?apiKey=${env.ODDS_API_KEY}&regions=us,us2&markets=spreads,totals,spreads_h2,totals_h2&oddsFormat=american`)).json(); }
+      try { odds = await oddsGet(`https://api.the-odds-api.com/v4/sports/${sp.oddsapi}/events/${ev.id}/odds?apiKey=${env.ODDS_API_KEY}&regions=us,us2&markets=spreads,totals,spreads_h2,totals_h2&oddsFormat=american`, spent); }
       catch (e) { console.log(`halftime odds ${g.id}: ${e.message}`); continue; }
       odds.home_team = ev.home_team;
       const { best, n } = htBest(odds, g, as, hs);
@@ -1536,12 +1545,19 @@ async function halftimeScan(env) {
       }
     }
   }
+  if (spent.calls) {   // the day's credit count (Chris, Dec 20): every Odds API call this feature made, by sport too
+    const c = store.credits || (store.credits = { used: 0, calls: 0, remaining: null });
+    c.used += spent.used; c.calls += spent.calls; if (spent.remaining != null) c.remaining = spent.remaining;
+    changed = true;
+  }
   if (changed) {
     try { await premiumPut(env, path, store, storeR.sha, `Halftime plays ${et.day}`); }
     catch (e) {   // a refresh pushed in between: read again and merge ours in
       console.log(`halftime save: ${e.message}`);
       const again = await premiumGet(env, path), cur = again.data || { day: et.day, games: {} };
       Object.assign(cur.games, store.games); if (store.watch_sent) cur.watch_sent = true;
+      if (spent.calls) { const c = cur.credits || (cur.credits = { used: 0, calls: 0, remaining: null });
+        c.used += spent.used; c.calls += spent.calls; if (spent.remaining != null) c.remaining = spent.remaining; }
       await premiumPut(env, path, cur, again.sha, `Halftime plays ${et.day}`);
     }
   }
@@ -2217,6 +2233,7 @@ export default {
       case "/halftime/get": {   // Halftime Plays (Chris, Dec 20): a day's calls + the graded results, from the private repo
         const day = /^\d{4}-\d{2}-\d{2}$/.test(String(body.day || "")) ? body.day : etParts().day;
         const [d, r, f] = await Promise.all([premiumGet(env, `halftime/${day}.json`), premiumGet(env, "second_half/halftime_results.json"), premiumGet(env, "second_half/halftime_feed.json")]);
+        // the month's credits: the results file sums every day file's `credits` (second_half.halftime_results)
         const rules = {}; Object.entries((f.data && f.data.sports) || {}).forEach(([k, v]) => { rules[k] = { label: v.label, rules: v.rules, games: (v.games || []).length }; });
         return json({ ok: true, day, plays: d.data || { games: {} }, results: r.data, rules, keys: { odds: !!env.ODDS_API_KEY, telegram: !!env.TELEGRAM_BOT_TOKEN } });
       }

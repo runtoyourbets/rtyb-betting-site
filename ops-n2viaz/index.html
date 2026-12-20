@@ -3011,6 +3011,10 @@
     var warn = miss.length ? '<p class="sh-clash" style="display:inline-block">Not live yet: the Worker needs ' + miss.join(' and ') + ' (wrangler secret put), then a deploy.</p>' : '';
     var res = d.results || {}, w = res.windows || {};
     var rec = '<div class="sh-lines"><div><span>Today</span>' + htTal(w.today) + '</div><div><span>Last 7 days</span>' + htTal(w['last 7 days']) + '</div><div><span>Season</span>' + htTal(w.season) + '</div></div>';
+    // Odds API credits this feature spent (Chris, Dec 20): the day's from the day file (live), the rest as of the last refresh
+    var cd = (d.plays && d.plays.credits) || {}, cr = res.credits || {}, fmt = function(n) { return Number(n || 0).toLocaleString('en-US'); };
+    rec += '<p class="sh-note">Odds API credits for Halftime Plays: ' + fmt(cd.used) + ' that day (' + fmt(cd.calls) + ' calls) · ' + fmt(cr['last 7 days']) + ' last 7 days · ' +
+      fmt(cr['this month']) + ' this month' + (cd.remaining != null ? ' · ' + fmt(cd.remaining) + ' left on the account' : '') + '</p>';
     var rows = ids.map(function(id) {
       var g = games[id], plays = g.plays || [], sc = g.score || [];
       var head = '<div class="sh-top"><span>' + escHtml(lab[g.sport] || g.sport || '') + ' · ' + escHtml(g.label || '') + '</span><span>Half: ' + sc.join('-') + ' · ' + (g.at ? new Date(g.at).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) : '') + '</span></div>';

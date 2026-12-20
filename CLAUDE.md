@@ -1090,7 +1090,9 @@ a soft purple band (`--title-bg`) across the top with the title in label style
   today, last 7 days, season, by angle, by sport). Admin: 2nd Half tab, Halftime Plays (first; worker /halftime/get). Worker
   secrets ODDS_API_KEY and TELEGRAM_BOT_TOKEN; PREMIUM_TOKEN needs Contents write on rtyb-premium. NFL has no proven rule
   (nothing called); WNBA none until its season. Tested on Dec 20's Bovada lines: Boston College Under PLAY, Colgate and
-  Rutgers PASS.
+  Rutgers PASS. Credits (Chris, Dec 20): each Odds API call's x-requests-last adds to the day file's `credits` {used, calls,
+  remaining}; halftime_results sums today / last 7 days / this month; the admin shows them under the record (about 15-20k a
+  month on top of the site's ~245k; these calls are not in data_feed/oddsapi/usage.jsonl).
 
 ## Live scores (Chris, Dec 17; canvas "Live scores on Odds and Matchups", option A)
 - Odds and Matchups pages only (sport.js lvStart / lvPoll / lvApply; template.html .lv*): ESPN's public scoreboard

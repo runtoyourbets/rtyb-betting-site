@@ -522,11 +522,13 @@ def halftime_feed(docs, now):
 
 def halftime_results(rs_by, now):
     """Grade the Worker's plays (premium/halftime/{day}.json) against the finals; premium/second_half/halftime_results.json."""
-    plays = []
+    plays, credits = [], {}
     if os.path.isdir(HALF_DIR):
         for f in sorted(os.listdir(HALF_DIR)):
             if re.fullmatch(r'\d{4}-\d{2}-\d{2}\.json', f):
                 doc = _read(os.path.join(HALF_DIR, f), {}) or {}
+                if doc.get('credits'):   # the Worker's Odds API credits that day (Chris, Dec 20)
+                    credits[f[:-5]] = doc['credits']
                 for gid, g in (doc.get('games') or {}).items():
                     for pl in g.get('plays') or []:
                         plays.append(dict(pl, sport=g.get('sport'), id=gid, day=f[:-5], game=g.get('label'), at=g.get('at')))
@@ -561,7 +563,9 @@ def halftime_results(rs_by, now):
            'windows': {k: tal([p for p in plays if f(p['day'])]) for k, f in win.items()},
            'by_rule': {k: tal([p for p in plays if p.get('rule') == k]) for k in sorted({p.get('rule') for p in plays if p.get('rule')})},
            'by_sport': {k: tal([p for p in plays if p.get('sport') == k]) for k in sorted({p.get('sport') for p in plays if p.get('sport')})},
-           'plays': sorted(plays, key=lambda p: (p['day'], p.get('at') or ''), reverse=True)[:200]}
+           'plays': sorted(plays, key=lambda p: (p['day'], p.get('at') or ''), reverse=True)[:200],
+           'credits': {k: sum((c.get('used') or 0) for d, c in credits.items() if f(d)) for k, f in
+                       dict(win, **{'this month': lambda d: d[:7] == td.isoformat()[:7]}).items()}}
     with open(os.path.join(OUT, 'halftime_results.json'), 'w', encoding='utf-8') as fh:
         json.dump(out, fh, separators=(',', ':'))
     return out
