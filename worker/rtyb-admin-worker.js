@@ -1561,7 +1561,7 @@ async function halftimeScan(env) {
       await premiumPut(env, path, cur, again.sha, `Halftime plays ${et.day}`);
     }
   }
-  if (msgs.length) await tgSend(env, msgs.join("\n\n———\n\n"));
+  if (msgs.length) await tgSend(env, msgs.join("\n\n---\n\n"));
 }
 
 async function premiumH2h(request, env) {
