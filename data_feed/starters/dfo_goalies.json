@@ -1,161 +1,6 @@
 {
- "fetched": "2026-12-20T04:53Z",
+ "fetched": "2026-12-20T05:14Z",
  "days": {
-  "2026-12-19": [
-   {
-    "away": "BOS",
-    "home": "NJ",
-    "start": "2026-12-19T17:00:00.000Z",
-    "ag": {
-     "name": "Michael DiPietro",
-     "status": "confirmed",
-     "news": "DiPietro will start in New Jersey on Saturday.",
-     "src": "Jack Studley"
-    },
-    "hg": {
-     "name": "Jake Allen",
-     "status": "confirmed",
-     "news": "Allen will start Saturday vs. the Bruins.",
-     "src": "Amanda Stein"
-    }
-   },
-   {
-    "away": "CGY",
-    "home": "FLA",
-    "start": "2026-12-19T18:00:00.000Z",
-    "ag": {
-     "name": "Devin Cooley",
-     "status": "confirmed",
-     "news": "Cooley will start in Florida on Saturday.",
-     "src": "George Richards"
-    },
-    "hg": {
-     "name": "Jacob Markstrom",
-     "status": "confirmed",
-     "news": "Markstrom will start Saturday vs. the Flames.",
-     "src": "George Richards"
-    }
-   },
-   {
-    "away": "UTA",
-    "home": "EDM",
-    "start": "2026-12-19T20:30:00.000Z",
-    "ag": {
-     "name": "Karel Vejmelka",
-     "status": "confirmed",
-     "news": "Vejmelka will start in Edmonton on Saturday.",
-     "src": "Catherine Bogart"
-    },
-    "hg": {
-     "name": "Tristan Jarry",
-     "status": "confirmed",
-     "news": "Jarry will start vs. Utah on Saturday.",
-     "src": "Jack Michaels"
-    }
-   },
-   {
-    "away": "LA",
-    "home": "CBJ",
-    "start": "2026-12-20T00:00:00.000Z",
-    "ag": {
-     "name": "Anton Forsberg",
-     "status": "confirmed",
-     "news": "Forsberg will start in Columbus on Saturday.",
-     "src": "Zach Dooley"
-    },
-    "hg": {
-     "name": "Jet Greaves",
-     "status": "confirmed",
-     "news": "Greaves will start Saturday vs. the Kings.",
-     "src": "Aaron Portzline"
-    }
-   },
-   {
-    "away": "DAL",
-    "home": "WPG",
-    "start": "2026-12-20T00:00:00.000Z",
-    "ag": {
-     "name": "Jake Oettinger",
-     "status": "confirmed",
-     "news": "Oettinger will start in Winnipeg on Saturday.",
-     "src": "Mike Heika"
-    },
-    "hg": {
-     "name": "Stuart Skinner",
-     "status": "confirmed",
-     "news": "Skinner will start vs. Dallas on Saturday.",
-     "src": "Jamie Thomas"
-    }
-   },
-   {
-    "away": "MTL",
-    "home": "MIN",
-    "start": "2026-12-20T00:00:00.000Z",
-    "ag": {
-     "name": "Jacob Fowler",
-     "status": "confirmed",
-     "news": "Fowler will start in Minnesota on Saturday.",
-     "src": "Renaud Lavoie"
-    },
-    "hg": {
-     "name": "Jesper Wallstedt",
-     "status": "confirmed",
-     "news": "Wallstedt will start vs. Montreal on Saturday.",
-     "src": "Michael Russo"
-    }
-   },
-   {
-    "away": "TB",
-    "home": "TOR",
-    "start": "2026-12-20T00:00:00.000Z",
-    "ag": {
-     "name": "Dennis Hildeby",
-     "status": "confirmed",
-     "news": "Hildeby will start Saturday in Toronto.",
-     "src": "Terry Koshan"
-    },
-    "hg": {
-     "name": "Anthony Stolarz",
-     "status": "confirmed",
-     "news": "Stolarz will start on Saturday vs. Tampa Bay.",
-     "src": "Dave McCarthy"
-    }
-   },
-   {
-    "away": "STL",
-    "home": "WSH",
-    "start": "2026-12-20T00:00:00.000Z",
-    "ag": {
-     "name": "Joel Hofer",
-     "status": "confirmed",
-     "news": "Hofer will start in Washington on Saturday.",
-     "src": "Jeremy Rutherford"
-    },
-    "hg": {
-     "name": "Logan Thompson",
-     "status": "confirmed",
-     "news": "Thompson will start Saturday vs. the Blues.",
-     "src": "Sammi Silber"
-    }
-   },
-   {
-    "away": "SJ",
-    "home": "VAN",
-    "start": "2026-12-20T03:00:00.000Z",
-    "ag": {
-     "name": "Yaroslav Askarov",
-     "status": "confirmed",
-     "news": "Askarov will start in Vancouver on Saturday.",
-     "src": "Sheng Peng"
-    },
-    "hg": {
-     "name": "Leevi Merilainen",
-     "status": "confirmed",
-     "news": "Merilainen led the Canucks onto the ice for warmups.",
-     "src": "Sheng Peng"
-    }
-   }
-  ],
   "2026-12-20": [
    {
     "away": "OTT",
@@ -308,6 +153,93 @@
      "status": "confirmed",
      "news": "Nabokov will start vs. Seattle on Sunday.",
      "src": "Evan Rawal"
+    }
+   }
+  ],
+  "2026-12-21": [
+   {
+    "away": "WSH",
+    "home": "TOR",
+    "start": "2026-12-21T19:00:00.000Z",
+    "ag": {
+     "name": "Logan Thompson",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Anthony Stolarz",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
+    "away": "CBJ",
+    "home": "PHI",
+    "start": "2026-12-22T00:00:00.000Z",
+    "ag": {
+     "name": "Jet Greaves",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Joseph Woll",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
+    "away": "STL",
+    "home": "FLA",
+    "start": "2026-12-22T00:00:00.000Z",
+    "ag": {
+     "name": "Joel Hofer",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Jacob Markstrom",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
+    "away": "UTA",
+    "home": "VAN",
+    "start": "2026-12-22T02:00:00.000Z",
+    "ag": {
+     "name": "Karel Vejmelka",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Leevi Merilainen",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
+    "away": "CAR",
+    "home": "VGK",
+    "start": "2026-12-22T03:00:00.000Z",
+    "ag": {
+     "name": "Pyotr Kochetkov",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Carter Hart",
+     "status": "projected",
+     "news": null,
+     "src": null
     }
    }
   ]
