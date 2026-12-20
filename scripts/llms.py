@@ -40,6 +40,8 @@ def text(base):
         for k in seg_pages.pages(sp):
             seg = seg_pages.NAME[k]
             out.append(link(base, seg_pages.rel(sp, k) + '/', f'{lab(sp)} {seg} odds', f'today\'s {seg} lines, how the {seg} line is set and past seasons'))
+        if os.path.exists(os.path.join(ROOT, s, 'line-moves', 'index.html')):   # Line Moves (Chris, Dec 19)
+            out.append(link(base, f'{s}/line-moves/', f'{lab(sp)} line moves', 'every line that moved since the open, the top 10 first, past days graded'))
         out.append(link(base, f'{s}/{sec["trends"]}/', f'{lab(sp)} trends', 'betting trends on today\'s games, graded every night'))
         out.append(link(base, f'{s}/{sec["streaks"]}/', f'{lab(sp)} streaks', 'teams on runs of covers, Overs and Unders'))
         out.append(link(base, f'{s}/{sec["teams"]}/', f'{lab(sp)} teams', 'every team\'s record against the spread, the total and the moneyline by segment'))
