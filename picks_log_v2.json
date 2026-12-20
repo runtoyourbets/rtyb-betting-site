@@ -7957,6 +7957,118 @@
    "tier": "A",
    "units": 0.9434
   },
+  "nba|401910150|1h|ats|away": {
+   "against": 1,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "hou",
+   "close": {
+    "line": -4.5,
+    "price": -112
+   },
+   "clv": -0.013,
+   "clv_line": 1.0,
+   "date": "2026-12-20",
+   "evidence": [
+    "E5",
+    "E1",
+    "E3",
+    "E4"
+   ],
+   "evidence_against": [
+    "E3"
+   ],
+   "for": 5,
+   "game": "401910150",
+   "home": "tor",
+   "id": "nba|401910150|1h|ats|away",
+   "line": -3.5,
+   "lines": [
+    "League: Back road favorites 56% (96-76) +12.05u",
+    "HOU 1H ats, leans W 19 of 28",
+    "HOU 1H ats, Last 10 70% (7-3) +3.53u"
+   ],
+   "mkt": "ats",
+   "net": 4,
+   "other": "TOR has covered the 1st-half spread in 7 of its last 10 (70%).",
+   "pick": "HOU 1H Spread -3.5",
+   "posted": "2026-12-20T06:59Z",
+   "price": -118,
+   "says": [
+    "League trend: backing road favorites is 96-76 (56%) this season.",
+    "HOU has covered the 1st-half spread in 19 of 28 this season.",
+    "HOU has covered the 1st-half spread in 7 of its last 10 (70%).",
+    "HOU has covered 3 straight 1st-half spreads."
+   ],
+   "seg": "1h",
+   "sel": "away",
+   "sport": "nba",
+   "start": "2026-12-20T20:30Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "nba|401910150|game|total|hi": {
+   "against": 1,
+   "agree": 5,
+   "align": "Split",
+   "away": "hou",
+   "close": {
+    "line": 223.5,
+    "price": -105
+   },
+   "clv": -0.0116,
+   "clv_line": 1.0,
+   "date": "2026-12-20",
+   "evidence": [
+    "E5",
+    "E1",
+    "E3",
+    "E4",
+    "E3"
+   ],
+   "evidence_against": [
+    "E7"
+   ],
+   "for": 6,
+   "game": "401910150",
+   "home": "tor",
+   "id": "nba|401910150|game|total|hi",
+   "line": 222.5,
+   "lines": [
+    "League: Over: non-conference games 57% (63-48) +10.66u",
+    "HOU GAME total, leans O 18 of 28",
+    "HOU GAME total, Last 10 70% (7-3) +3.46u"
+   ],
+   "mkt": "total",
+   "net": 5,
+   "other": "Due: league-wide, full-game Unders have hit 37% over the last 7 days, against 51% on the season.",
+   "pick": "Game Over 222.5",
+   "posted": "2026-12-20T05:07Z",
+   "price": -110,
+   "says": [
+    "League trend: non-conference games have gone Over, 63-48 (57%) this season.",
+    "HOU has gone Over in 18 of 28 this season.",
+    "HOU has gone Over in 7 of its last 10 (70%).",
+    "TOR has gone Over in 7 of its last 10 (70%).",
+    "HOU has gone Over in 3 straight games."
+   ],
+   "seg": "game",
+   "sel": "hi",
+   "sport": "nba",
+   "start": "2026-12-20T20:30Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "B"
+  },
   "nba|401937079|1h|ats|away": {
    "against": 0,
    "agree": 3,
@@ -11465,12 +11577,13 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-20T18:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.8333
   },
   "ncaab|401909710|game|ats|away": {
    "against": 0,
