@@ -410,7 +410,7 @@
    },
    {
     "label": "NBA · Golden State Warriors at Milwaukee Bucks · 8:00 PM ET",
-    "trends": 16,
+    "trends": 15,
     "value": "nba:401910157"
    },
    {
@@ -430,7 +430,7 @@
    },
    {
     "label": "NBA · Indiana Pacers at LA Clippers · 10:00 PM ET",
-    "trends": 11,
+    "trends": 15,
     "value": "nba:401910158"
    },
    {
@@ -508,12 +508,12 @@
    },
    {
     "label": "Golden State Warriors at Milwaukee Bucks · 8:00 PM ET",
-    "trends": 16,
+    "trends": 15,
     "value": "nba:401910157"
    },
    {
     "label": "Indiana Pacers at LA Clippers · 10:00 PM ET",
-    "trends": 11,
+    "trends": 15,
     "value": "nba:401910158"
    }
   ],
