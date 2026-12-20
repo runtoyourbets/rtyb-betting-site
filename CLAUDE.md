@@ -140,8 +140,8 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   Moves (biggest first, 2 a game, Cards | List on the site-wide rtyb-view, phones 5 then Show all 10), then Every Game: one
   grid a game (segments x Spread / Total / ML, NHL adds the 1P team totals), games with a move first (10, then More),
   the rest folded; college a conference picker. A past day grades each move: the side the market moved toward at the
-  closing line, Won / Lost / Push (the Market squiggle, no word "market"; Chris Dec 19 evening), only once the day (football: the week)
-  is over (day_html graded); today shows Started / Final and no results; the record line and Updated time sit under the Top 10
+  closing line, Won / Lost / Push (the Market squiggle, no word "market"; Chris Dec 19 evening), as soon as each game is final (Chris, Dec 19 night: "I don't mind the records
+  going live after finals"; today's record line reads "so far today"); the record line and Updated time sit under the Top 10
   cards; grid cells never carry results, the open line sits under the number with no word; college: All / Power / Mid-Majors /
   each conference (optgroups) + a team search (data-tm); More games / Show all 10 are .lm-btn pills. Dec 19 night (Chris, "go B everywhere"): the Top 10 filters by segment (All · 1st Quarter · 1st Half · Game...)
   over market (All · Spread / Puck Line / Run Line · Total · Moneyline · Team Total); the day file carries each (segment, market)'s

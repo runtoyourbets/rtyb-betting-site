@@ -38,7 +38,7 @@ TOP = 10
 PER_GAME = 2
 RECENT = 3   # days before today rewritten every run (late finals, regrades)
 AHEAD = 8
-LM_V = 5   # the day files' look; a new number rewrites every past day once
+LM_V = 6   # the day files' look; a new number rewrites every past day once
 
 
 def esc(s):
@@ -389,7 +389,7 @@ def top_card(key, t, now, root, rank, graded=False):
             f'<span class="tm-top"><span class="lm-rank">{rank}</span><span class="bn-label">{esc(lab)}</span><span class="tm-when">{esc(whn)}</span></span>'
             f'<span class="tm-team">{who}</span>'
             f'<span class="tm-mv"><span class="tm-from">{esc(fr)}</span><span class="lm-ar" aria-label="to">&rarr;</span><span class="tm-to">{esc(nowt)}</span></span>'
-            + (f'<span class="lm-foot">{res_chip(x)}</span>' if graded and res_chip(x) else '') + '</a>')
+            + (f'<span class="lm-foot">{res_chip(x)}</span>' if res_chip(x) else '') + '</a>')   # Won / Lost as soon as the game is final (Chris, Dec 19 night)
 
 
 def tally(games):
@@ -440,10 +440,11 @@ def day_html(sp, games, now, root='__ROOT__/', graded=False):
     w, l, p = tally(games)
     done = graded
     rec = ''
-    if graded and w + l + p:
+    if w + l + p:
         pct = f' ({round(100 * w / (w + l))}%)' if w + l else ''
-        rec = (f'<p class="lm-tally" data-on="{esc(on)}" data-recs="{esc(json.dumps(tallies(games), separators=(",", ":")))}">'
-               f'Line moves {on}: <b class="nw">{w}-{l}{"-" + str(p) if p else ""}</b>{pct}, graded at the closing line.</p>')
+        on_rec = on if graded else ('so far this week' if wk else 'so far today')
+        rec = (f'<p class="lm-tally" data-on="{esc(on_rec)}" data-recs="{esc(json.dumps(tallies(games), separators=(",", ":")))}">'
+               f'Line moves {on_rec}: <b class="nw">{w}-{l}{"-" + str(p) if p else ""}</b>{pct}, graded at the closing line.</p>')
     games_word = 'games begin' if not wk else 'each game begins'
     if done:
         lead_top = ('The biggest line moves since the open, every quarter, half and full game, biggest first. '
@@ -452,7 +453,7 @@ def day_html(sp, games, now, root='__ROOT__/', graded=False):
         upd = ''
     else:
         lead_top = (f'The biggest line moves since the open, every quarter, half and full game, biggest first. '
-                    f'Lines update until {games_word}, so the Top 10 can change all day.')
+                    f'Lines update until {games_word}, so the Top 10 can change all day. Won or Lost shows as soon as a game is final.')
         lead_g = ('Every game with its line now. A gold cell moved enough to count; the number under it is where it opened. '
                   'Games with a move come first.')
         upd = f'<p class="lm-upd">Updated {now.astimezone(ET).strftime("%-I:%M %p ET")}</p>'
