@@ -2708,7 +2708,7 @@ LEAN_JS = '''<script>
 # changes, no "New"). (key, name, page, line, hook, link text, svg paths)
 EXPLORE = (
     ('parlays', 'Parlays', 'parlays/', 'Anchor, Trifecta, 10xer, Wheel, Game Script', 'Five ways to parlay today\'s picks',
-     'See today\'s parlays', '<circle cx="12" cy="5" r="2"/><path d="M12 7v13M6 13a6 6 0 0 0 12 0M4 13h4M16 13h4"/>'),
+     'See today\'s parlays', '<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>'),   # the site's Parlays link icon (Chris, Dec 20)
     ('conf', 'Conferences', 'college-basketball/conferences/', 'Every College Basketball conference, ranked',
      'ATS, O/U and ML by conference', 'See conferences',
      '<circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M6 5.5q5 6.5 0 13M18 5.5q-5 6.5 0 13"/>'),
