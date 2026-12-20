@@ -3815,7 +3815,7 @@ __THEME_HEAD__
     .lm-now { font-size: var(--fs-price); }
     .lm-list .lm-cards .tm-card { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
     .lm-page .fr-head .lm-view, .lm-page .fr-head .lm-conf { margin-left: 0; }
-    .lm-page:not(.lm-list) .lm-topsec .lm-cards:not(.lm-open) .tm-card:nth-child(n+6) { display: none; }   /* phones: 5, then Show all 10 */
+    .lm-page:not(.lm-list) .lm-topsec .lm-cards:not(.lm-open) .tm-card.lm-x { display: none; }   /* phones: 5, then Show all 10 (the script marks the 6th on) */
   }
   /* More games / Show all 10: the site's outlined pill, centered (Chris, Dec 19: the bare button looked broken) */
   .lm-btn { display: block; margin: 12px auto 0; padding: 8px 20px; border-radius: 999px; background: var(--panel); border: 1px solid var(--card-border);
@@ -3826,6 +3826,17 @@ __THEME_HEAD__
   @media (max-width: 640px) { .lm-page:not(.lm-list) .lm-all10 { display: block; } }
   .lm-res { gap: 4px; }
   .lm-sq { flex: none; }
+  .lm-page .tm-card[hidden] { display: none; }
+  .lm-filt-pills { display: flex; flex-direction: column; gap: 6px; margin: 0 0 12px; }
+  .lm-filt-pills .fr-pills { margin: 0; }
+  .lm-mkrow .seg-btn { font-size: var(--fs-price); }
+  .lm-tn { color: var(--text); font-weight: var(--fw-team); text-decoration: none; }
+  .lm-tn:hover { color: var(--accent-purple-text); }
+  .lm-sc { color: var(--text); font-weight: var(--fw-num); margin-left: 2px; }
+  .lm-sc-lo { color: var(--text-muted); }
+  .lm-btn.lm-upnext { margin: 0 0 12px; background: var(--title-bg); border-color: var(--accent-purple-text); }
+  .lm-game.lm-flash { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); }
+  .lm-tally[hidden] { display: none; }
   .lm-filt { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-left: auto; }
   .lm-q { min-width: 0; width: 190px; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--card-border); background: var(--cell);
     color: var(--text); font-family: var(--ff-body); font-size: var(--fs-body); }

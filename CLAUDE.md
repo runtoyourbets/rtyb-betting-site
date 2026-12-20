@@ -143,7 +143,12 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   closing line, Won / Lost / Push (the Market squiggle, no word "market"; Chris Dec 19 evening), only once the day (football: the week)
   is over (day_html graded); today shows Started / Final and no results; the record line and Updated time sit under the Top 10
   cards; grid cells never carry results, the open line sits under the number with no word; college: All / Power / Mid-Majors /
-  each conference (optgroups) + a team search (data-tm); More games / Show all 10 are .lm-btn pills. Dec 19 QA (Chris, options A + D): cards read open -> now
+  each conference (optgroups) + a team search (data-tm); More games / Show all 10 are .lm-btn pills. Dec 19 night (Chris, "go B everywhere"): the Top 10 filters by segment (All · 1st Quarter · 1st Half · Game...)
+  over market (All · Spread / Puck Line / Run Line · Total · Moneyline · Team Total); the day file carries each (segment, market)'s
+  10 biggest (line_moves.candidates), the script shows the filter's 10 (2 a game) and renumbers, and the record line follows
+  the pills (data-recs, line_moves.tallies). College Basketball has no moneyline anywhere on its page (NO_ML). Every Game:
+  team names link to the matchup page (h2h.path), finals carry each team's score beside its name, and an Up next pill (today
+  only) jumps to the next game to start. Dec 19 QA (Chris, options A + D): cards read open -> now
   (no "from", no side word), a moved grid cell is gold (--chip-gold-*) with "open X" under the line; a line under each
   heading ("Lines update until games begin...") and Updated time; games 6 then More, 3 a row from 1200px; LM_V rewrites past days. No picks section (the badge does it). The badge is Market Up /
   Market Down (trend arrows, green / red); the popover: Open, Now, the move, moves like this, "See all {sport} line

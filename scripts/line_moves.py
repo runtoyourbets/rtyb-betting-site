@@ -29,13 +29,16 @@ SEG_NAME = {'1q': '1st Quarter', '1h': '1st Half', '2h': '2nd Half', '1p': '1st 
             'f3': 'First 3', 'game': 'Game'}
 SEG_ORDER = ['1p', '1i', 'f3', 'f5', '1q', '1h', '2q', '2h', 'game']
 MKS = ('ats', 'total', 'ml')
+NO_ML = {'ncaab'}   # Chris, Dec 19: college basketball's moneyline just follows the spread; no ML moves anywhere on its page
+MK_NAME = {'ats': 'Spread', 'total': 'Total', 'ml': 'Moneyline', 'tt': 'Team Total'}
+ATS_NAME = {'nhl': 'Puck Line', 'mlb': 'Run Line', 'ncaabase': 'Run Line'}
 NEED_BOOKS = {'ncaab': 2, 'ncaaf': 2, 'ncaabase': 2}
 DIR = 'line-moves/'
 TOP = 10
 PER_GAME = 2
 RECENT = 3   # days before today rewritten every run (late finals, regrades)
 AHEAD = 8
-LM_V = 4   # the day files' look; a new number rewrites every past day once
+LM_V = 5   # the day files' look; a new number rewrites every past day once
 
 
 def esc(s):
@@ -167,6 +170,8 @@ def day_games(sp, doc, d, recs):
         for seg, ms in mv.items():
             row = {}
             for m in MKS:
+                if m == 'ml' and key in NO_ML:
+                    continue
                 x = ms.get(m)
                 if x:
                     x = dict(x)
@@ -186,7 +191,12 @@ def day_games(sp, doc, d, recs):
         ta, th = teams.get(g['away']) or {}, teams.get(g['home']) or {}
         a = codes.get(g['away']) or g['away'].upper()[:4]
         h = codes.get(g['home']) or g['home'].upper()[:4]
-        out.append({'id': str(g['id']), 'a': a, 'h': h, 'as': g['away'], 'hs': g['home'], 'st': g.get('start'), 'final': final,
+        try:
+            import h2h
+            mu = h2h.path(sp, doc, g['away'], g['home'])
+        except Exception:   # noqa: BLE001  no page, no link
+            mu = None
+        out.append({'mu': mu, 'id': str(g['id']), 'a': a, 'h': h, 'as': g['away'], 'hs': g['home'], 'st': g.get('start'), 'final': final,
                     'sc': score.get('game'), 'na': linecheck.nickname(ta) or a, 'nh': linecheck.nickname(th) or h,
                     'ca': ta.get('conference') or '', 'ch': th.get('conference') or '', 'm': keep,
                     'fa': ta.get('name') or ta.get('school') or '', 'fh': th.get('name') or th.get('school') or '',
@@ -271,7 +281,7 @@ def moved_game(g):
 
 def game_grid(key, g, now, root):
     segs = sorted(g['m'], key=lambda s: SEG_ORDER.index(s) if s in SEG_ORDER else 99)
-    cs = list(MKS)
+    cs = [m for m in MKS if not (m == 'ml' and key in NO_ML)]
     if key == 'nhl' and any(('tt-away' in g['m'][s]) or ('tt-home' in g['m'][s]) for s in segs):
         cs += ['tt-away', 'tt-home']
     def head_of(m):
@@ -282,8 +292,9 @@ def game_grid(key, g, now, root):
         return mk_short(key, m)
     head = ''.join(f'<div class="lm-h">{esc(head_of(m))}</div>' for m in cs)
     rows = ''.join(f'<div class="lm-sl">{esc(SEG.get(s, s))}</div>' + ''.join(cell(g, m, g['m'][s].get(m)) for m in cs) for s in segs)
-    if g.get('final') and g.get('sc'):
-        st = f'Final &middot; {esc(g["a"])} {g["sc"][0]}-{g["sc"][1]} {esc(g["h"])}'
+    sc = g.get('sc') if g.get('final') and g.get('sc') and None not in g['sc'] else None
+    if sc:
+        st = 'Final'
     else:
         st = 'Started' if started(g['st'], now) else esc(when(g['st'], g.get('wk')))
     cf = f'|{conf_short(g["ca"])}|{conf_short(g["ch"])}|'
@@ -291,9 +302,17 @@ def game_grid(key, g, now, root):
         cf += ''.join(sorted({'g:p|' if is_power(key, c) else 'g:m|' for c in (g['ca'], g['ch']) if c}))
     tm = ' '.join(str(v) for v in (g['a'], g['h'], g['na'], g['nh'], g.get('fa', ''), g.get('fh', ''))).lower()
     note = '' if moved_game(g) else '<p class="lm-qnote">No line moves.</p>'
-    return (f'<div class="st-card lm-game" id="g-{esc(g["id"])}" data-cf="{esc(cf)}" data-tm="{esc(tm)}">'
-            f'<div class="lm-gh">{logo(key, g["as"], g["a"], g["la"], 24, root)}<b>{esc(g["na"])}</b><span class="lm-at">at</span>'
-            f'{logo(key, g["hs"], g["h"], g["lh"], 24, root)}<b>{esc(g["nh"])}</b><span class="lm-when">{st}</span></div>'
+    def nm(name):   # the matchup page behind each name (Chris, Dec 19)
+        return (f'<a class="lm-tn" href="{root}{g["mu"].lstrip("/")}">{esc(name)}</a>' if g.get('mu') else f'<b>{esc(name)}</b>')
+    def score(i):
+        if not sc:
+            return ''
+        win = sc[i] > sc[1 - i]
+        return f'<span class="lm-sc{"" if win else " lm-sc-lo"}">{sc[i]}</span>'
+    return (f'<div class="st-card lm-game" id="g-{esc(g["id"])}" data-cf="{esc(cf)}" data-tm="{esc(tm)}" data-st="{esc(g["st"] or "")}"'
+            f' data-nm="{esc(g["na"] + " at " + g["nh"])}">'
+            f'<div class="lm-gh">{logo(key, g["as"], g["a"], g["la"], 24, root)}{nm(g["na"])}{score(0)}<span class="lm-at">at</span>'
+            f'{logo(key, g["hs"], g["h"], g["lh"], 24, root)}{nm(g["nh"])}{score(1)}<span class="lm-when">{st}</span></div>'
             f'<div class="lm-grid" style="--lm-n:{len(cs)}"><div class="lm-h lm-hs"></div>{head}{rows}</div>{note}</div>')
 
 
@@ -316,6 +335,42 @@ def top_moves(key, games):
     return keep
 
 
+def mk_of(m):
+    return 'tt' if m.startswith('tt') else m
+
+
+def candidates(key, games):
+    """Every move that can make a Top 10 under some segment / market filter: each (segment, market)'s 10 biggest,
+    biggest first (the page's script picks the filter's 10, 2 a game)."""
+    by = {}
+    for g in games:
+        for seg, ms in g['m'].items():
+            for m, x in ms.items():
+                if x and x.get('d'):
+                    by.setdefault((seg, mk_of(m)), []).append((size_of(x), g['st'] or '', g, seg, m, x))
+    out = []
+    for v in by.values():
+        v.sort(key=lambda t: (-t[0], t[1]))
+        out += v[:TOP]
+    out.sort(key=lambda t: (-t[0], t[1]))
+    return out
+
+
+def tallies(games):
+    """{'seg|mk': [w, l, p]} for every filter (all|all, seg|all, all|mk, seg|mk): the record line follows the pills."""
+    out = {}
+    for g in games:
+        for seg, ms in g['m'].items():
+            for m, x in ms.items():
+                r = x.get('res') if x and x.get('d') else None
+                if r not in ('W', 'L', 'P'):
+                    continue
+                for k in ('all|all', f'{seg}|all', f'all|{mk_of(m)}', f'{seg}|{mk_of(m)}'):
+                    t = out.setdefault(k, [0, 0, 0])
+                    t['WLP'.index(r)] += 1
+    return out
+
+
 def top_card(key, t, now, root, rank, graded=False):
     _, _, g, seg, m, x = t
     nowt, fr, _ = toward(g, m, x)
@@ -328,8 +383,9 @@ def top_card(key, t, now, root, rank, graded=False):
         who = (f'<span class="tm-logos">{logo(key, slug, code, info, 24, root)}</span><span class="tm-who">{esc(code)}</span>'
                f'<span class="tm-opp">{"vs " if up else "@ "}{esc(opp)}</span>')
     lab = f'{SEG.get(seg, seg)} {mk_short(key, "tt" if m.startswith("tt") else m)}'
-    whn = 'Final' if g.get('final') else ('Started' if started(g['st'], now) else when(g['st'], g.get('wk')))
-    return (f'<a class="st-card tm-card lm-top" href="#g-{esc(g["id"])}">'
+    sc = g.get('sc') if g.get('final') and g.get('sc') and None not in g['sc'] else None
+    whn = (f'Final · {sc[0]}-{sc[1]}' if sc else 'Final') if g.get('final') else ('Started' if started(g['st'], now) else when(g['st'], g.get('wk')))
+    return (f'<a class="st-card tm-card lm-top" href="#g-{esc(g["id"])}" data-seg="{esc(seg)}" data-mk="{esc(mk_of(m))}" data-g="{esc(g["id"])}">'
             f'<span class="tm-top"><span class="lm-rank">{rank}</span><span class="bn-label">{esc(lab)}</span><span class="tm-when">{esc(whn)}</span></span>'
             f'<span class="tm-team">{who}</span>'
             f'<span class="tm-mv"><span class="tm-from">{esc(fr)}</span><span class="lm-ar" aria-label="to">&rarr;</span><span class="tm-to">{esc(nowt)}</span></span>'
@@ -379,13 +435,15 @@ def day_html(sp, games, now, root='__ROOT__/', graded=False):
     if not games:
         return f'<p class="tm-note">No {esc(name)} games with lines this {unit}.</p>'
     top = top_moves(key, games)
+    cand = candidates(key, games)
+    first = {id(t[5]) for t in top}
     w, l, p = tally(games)
     done = graded
     rec = ''
     if graded and w + l + p:
         pct = f' ({round(100 * w / (w + l))}%)' if w + l else ''
-        rec = (f'<p class="lm-tally">Line moves {on}: <b class="nw">{w}-{l}{"-" + str(p) if p else ""}</b>{pct}, '
-               f'graded at the closing line.</p>')
+        rec = (f'<p class="lm-tally" data-on="{esc(on)}" data-recs="{esc(json.dumps(tallies(games), separators=(",", ":")))}">'
+               f'Line moves {on}: <b class="nw">{w}-{l}{"-" + str(p) if p else ""}</b>{pct}, graded at the closing line.</p>')
     games_word = 'games begin' if not wk else 'each game begins'
     if done:
         lead_top = ('The biggest line moves since the open, every quarter, half and full game, biggest first. '
@@ -400,11 +458,23 @@ def day_html(sp, games, now, root='__ROOT__/', graded=False):
         upd = f'<p class="lm-upd">Updated {now.astimezone(ET).strftime("%-I:%M %p ET")}</p>'
     lead_top = f'<p class="lm-lead">{lead_top}</p>'
     lead_g = f'<p class="lm-lead">{lead_g}</p>'
-    cards = ''.join(top_card(key, t, now, root, i + 1, graded) for i, t in enumerate(top))
+    order = {id(t[5]): i + 1 for i, t in enumerate(top)}
+    cards = ''.join(top_card(key, t, now, root, order.get(id(t[5]), ''), graded).replace('<a class="st-card tm-card lm-top"',
+                    '<a class="st-card tm-card lm-top"' + ('' if id(t[5]) in first else ' hidden'), 1) for t in cand)
+    segs = [x for x in SEG_ORDER if any(t[3] == x for t in cand)]
+    mks = [x for x in ('ats', 'total', 'ml', 'tt') if any(mk_of(t[4]) == x for t in cand)]
+    def pill(attr, v, label, on):
+        return f'<button type="button" class="seg-btn" data-{attr}="{v}" aria-pressed="{"true" if on else "false"}">{esc(label)}</button>'
+    pills = ''
+    if len(segs) > 1 or len(mks) > 1:   # B (Chris, Dec 19): segment on top, market under it, every sport
+        pills = ('<div class="lm-filt-pills"><div class="fr-pills" role="group" aria-label="Segment">' + pill('lm-seg', 'all', 'All', True)
+                 + ''.join(pill('lm-seg', x, SEG_NAME.get(x, x), False) for x in segs) + '</div>'
+                 '<div class="fr-pills lm-mkrow" role="group" aria-label="Market">' + pill('lm-mk', 'all', 'All', True)
+                 + ''.join(pill('lm-mk', x, ATS_NAME.get(key, 'Spread') if x == 'ats' else MK_NAME[x], False) for x in mks) + '</div></div>')
     view = ('<div class="lv-sw lm-view" role="group" aria-label="View"><button type="button" class="seg-btn" data-lm-view="cards" aria-pressed="true">'
             f'{IC_CARDS}<span>Cards</span></button><button type="button" class="seg-btn" data-lm-view="list" aria-pressed="false">{IC_LIST}<span>List</span></button></div>') if cards else ''
-    sec_top = (f'<section class="fr-sec lm-topsec" id="top-10"><div class="fr-head"><h2>Top 10 {esc(name)} Line Moves</h2>{view}</div>{lead_top}'
-               + (f'<div class="tm-cards lm-cards">{cards}</div>' + ('<button type="button" class="lm-btn lm-all10" data-lm-all10>Show all 10</button>' if len(top) > 5 else '')
+    sec_top = (f'<section class="fr-sec lm-topsec" id="top-10"><div class="fr-head"><h2>Top 10 {esc(name)} Line Moves</h2>{view}</div>{lead_top}{pills}'
+               + (f'<div class="tm-cards lm-cards">{cards}</div><p class="tm-note lm-nomv" hidden>No line moves in this market {on}.</p>' + '<button type="button" class="lm-btn lm-all10" data-lm-all10 hidden>Show all 10</button>'
                   if cards else f'<p class="tm-note">No line moves {on}.</p>') + rec + upd + '</section>')
     moved = [g for g in games if moved_game(g)]
     quiet = [g for g in games if not moved_game(g)]
@@ -412,7 +482,7 @@ def day_html(sp, games, now, root='__ROOT__/', graded=False):
     qs = ''.join(game_grid(key, g, now, root) for g in quiet)
     fold = (f'<details class="lm-quietbox"><summary>{len(quiet)} game{"s" if len(quiet) != 1 else ""} with no line moves</summary>'
             f'<div class="lm-games">{qs}</div></details>') if quiet else ''
-    sec_g = (f'<section class="fr-sec" id="games"><div class="fr-head"><h2>Every {esc(name)} Game</h2>{conf_picker(key, games)}</div>{lead_g}'
+    sec_g = (f'<section class="fr-sec" id="games"><div class="fr-head"><h2>Every {esc(name)} Game</h2>{conf_picker(key, games)}</div>{lead_g}{"" if graded else '<button type="button" class="lm-btn lm-upnext" data-lm-up hidden></button>'}'
              + (f'<div class="lm-games" data-lm-cap="6">{grids}</div><button type="button" class="lm-btn lm-more" data-lm-more hidden>More games</button>'
                 if grids else f'<p class="tm-note">No games with line moves {on}.</p>')
              + fold + '</section>')
@@ -534,7 +604,19 @@ def open_day(days, now, wk=False):
 # ---------------------------------------------------------------- the pages
 
 JS = '''<script>(function(){var r=document.getElementById('lm');if(!r||!r.getAttribute('data-slug'))return;var box=r.querySelector('#lmDay'),root=r.getAttribute('data-root')||'/',slug=r.getAttribute('data-slug');
-var days=[],labels={},wk=r.hasAttribute('data-wk'),cur=r.getAttribute('data-day'),KEY='rtyb-view';
+var days=[],labels={},wk=r.hasAttribute('data-wk'),cur=r.getAttribute('data-day'),KEY='rtyb-view',fSeg='all',fMk='all';
+function lab(a,v){var b=r.querySelector('[data-'+a+'="'+v+'"]');return b?b.textContent:'';}
+function top(){var k=r.querySelector('.lm-topsec .lm-cards');if(!k)return;var per={},n=0;
+k.querySelectorAll('.lm-top').forEach(function(c){var ok=(fSeg==='all'||c.getAttribute('data-seg')===fSeg)&&(fMk==='all'||c.getAttribute('data-mk')===fMk),g=c.getAttribute('data-g');
+if(ok&&n<10&&(per[g]||0)<2){per[g]=(per[g]||0)+1;n++;c.hidden=false;c.classList.toggle('lm-x',n>5);var rk=c.querySelector('.lm-rank');if(rk)rk.textContent=n;}else{c.hidden=true;c.classList.remove('lm-x');}});
+var b=r.querySelector('[data-lm-all10]');if(b)b.hidden=n<=5||k.classList.contains('lm-open');var no=r.querySelector('.lm-nomv');if(no)no.hidden=n>0;
+r.querySelectorAll('[data-lm-seg]').forEach(function(x){x.setAttribute('aria-pressed',String(x.getAttribute('data-lm-seg')===fSeg));});
+r.querySelectorAll('[data-lm-mk]').forEach(function(x){x.setAttribute('aria-pressed',String(x.getAttribute('data-lm-mk')===fMk));});
+var t=r.querySelector('.lm-tally');if(t){var rc={};try{rc=JSON.parse(t.getAttribute('data-recs')||'{}');}catch(e){}var x=rc[fSeg+'|'+fMk];t.hidden=!x;
+if(x){var nm=(fSeg==='all'&&fMk==='all')?'Line moves':((fSeg==='all'?'':lab('lm-seg',fSeg)+' ')+(fMk==='all'?'':lab('lm-mk',fMk)+' ')+'moves').replace(/^./,function(c){return c.toUpperCase();});
+var d=x[0]+x[1];t.innerHTML=nm+' '+t.getAttribute('data-on')+': <b class="nw">'+x[0]+'-'+x[1]+(x[2]?'-'+x[2]:'')+'</b>'+(d?' ('+Math.round(100*x[0]/d)+'%)':'')+', graded at the closing line.';}}}
+function upnext(){var b=r.querySelector('[data-lm-up]');if(!b)return;var now=Date.now(),best=null;r.querySelectorAll('.lm-game[data-st]').forEach(function(g){var t=Date.parse(g.getAttribute('data-st'));if(t>now&&(!best||t<best.t))best={g:g,t:t};});
+b.hidden=!best;if(!best)return;b.textContent='\u25B6 Up next: '+best.g.getAttribute('data-nm')+' \u00B7 '+new Date(best.t).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:'America/New_York'})+' ET';b._g=best.g;}
 function view(){var v='cards';try{v=localStorage.getItem(KEY)==='list'?'list':'cards';}catch(e){}r.classList.toggle('lm-list',v==='list');r.querySelectorAll('[data-lm-view]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-lm-view')===v));});}
 function cap(){var c=r.querySelector('.lm-games[data-lm-cap]'),sel=r.querySelector('[data-lm-conf]'),cf=sel?sel.value:'',qi=r.querySelector('[data-lm-q]'),q=qi?qi.value.trim().toLowerCase():'';
 function okg(g){return (!cf||(g.getAttribute('data-cf')||'').indexOf('|'+cf+'|')>-1)&&(!q||(g.getAttribute('data-tm')||'').indexOf(q)>-1);}
@@ -547,15 +629,18 @@ if(p)p.disabled=i<=0;if(x)x.disabled=i<0||i>=days.length-1;if(l&&cur){if(labels[
 var inp=r.querySelector('#lmPick');if(inp&&days.length){inp.min=days[0];inp.max=wk?new Date(new Date(days[days.length-1]+'T12:00:00Z').getTime()+6*864e5).toISOString().slice(0,10):days[days.length-1];inp.value=cur;}}
 function go(d,push){if(!d)return;if(days.length&&days.indexOf(d)<0){if(wk){var bef=days.filter(function(x){return x<=d;});d=bef[bef.length-1]||days[0];}else{var after=days.filter(function(x){return x>=d;});d=after[0]||days[days.length-1];}}
 fetch(root+slug+'/line-moves/days/'+d+'.json',{cache:'no-cache'}).then(function(x){return x.ok?x.json():null;}).then(function(j){if(!j)return;cur=d;box.innerHTML=j.html.split('__RO'+'OT__/').join(root);
-if(push)history.replaceState(null,'',location.pathname+(d===r.getAttribute('data-day')?'':'?d='+d));bar();view();cap();});}
-r.addEventListener('click',function(e){var t=e.target.closest('[data-lm-view],#lmPrev,#lmNext,#lmToday,#lmCal,[data-lm-more],[data-lm-all10]');if(!t)return;if(t.hasAttribute('data-lm-all10')){var k=r.querySelector('.lm-topsec .lm-cards');if(k)k.classList.add('lm-open');t.hidden=true;return;}
+if(push)history.replaceState(null,'',location.pathname+(d===r.getAttribute('data-day')?'':'?d='+d));bar();view();cap();top();upnext();});}
+r.addEventListener('click',function(e){var t=e.target.closest('[data-lm-view],#lmPrev,#lmNext,#lmToday,#lmCal,[data-lm-more],[data-lm-all10],[data-lm-seg],[data-lm-mk],[data-lm-up]');if(!t)return;
+if(t.hasAttribute('data-lm-seg')){fSeg=t.getAttribute('data-lm-seg');top();return;}if(t.hasAttribute('data-lm-mk')){fMk=t.getAttribute('data-lm-mk');top();return;}
+if(t.hasAttribute('data-lm-up')){var g=t._g;if(!g)return;var sel=r.querySelector('[data-lm-conf]'),qi=r.querySelector('[data-lm-q]');if(sel)sel.value='';if(qi)qi.value='';
+var c=r.querySelector('.lm-games[data-lm-cap]');if(c)c.classList.add('lm-open');var qb=g.closest('details');if(qb)qb.open=true;cap();g.scrollIntoView({behavior:'smooth',block:'start'});g.classList.add('lm-flash');setTimeout(function(){g.classList.remove('lm-flash');},1600);return;}if(t.hasAttribute('data-lm-all10')){var k=r.querySelector('.lm-topsec .lm-cards');if(k)k.classList.add('lm-open');t.hidden=true;return;}
 if(t.hasAttribute('data-lm-view')){try{localStorage.setItem(KEY,t.getAttribute('data-lm-view'));}catch(e2){}view();return;}
 if(t.hasAttribute('data-lm-more')){var c=r.querySelector('.lm-games[data-lm-cap]');if(c)c.classList.add('lm-open');cap();return;}
 var i=days.indexOf(cur);if(t.id==='lmPrev')go(days[i-1],1);else if(t.id==='lmNext')go(days[i+1],1);else if(t.id==='lmToday')go(r.getAttribute('data-day'),1);
 else if(t.id==='lmCal'){var inp=r.querySelector('#lmPick');try{inp.showPicker();}catch(e3){inp.focus();}}});
 r.addEventListener('input',function(e){if(e.target.matches('[data-lm-q]'))cap();});
 r.addEventListener('change',function(e){if(e.target.matches('[data-lm-conf]'))cap();if(e.target.id==='lmPick'&&e.target.value)go(e.target.value,1);});
-view();cap();bar();fetch(root+slug+'/line-moves/days.json',{cache:'no-cache'}).then(function(x){return x.ok?x.json():null;}).then(function(j){if(!j)return;days=j.days||[];labels=j.labels||{};
+view();cap();top();upnext();setInterval(upnext,60000);bar();fetch(root+slug+'/line-moves/days.json',{cache:'no-cache'}).then(function(x){return x.ok?x.json():null;}).then(function(j){if(!j)return;days=j.days||[];labels=j.labels||{};
 var q=(location.search.match(/[?&]d=(\\d{4}-\\d{2}-\\d{2})/)||[])[1];if(q&&q!==cur)go(q,0);else bar();});})();</script>'''
 
 
