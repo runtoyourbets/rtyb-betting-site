@@ -807,7 +807,7 @@ until the next recap. Home: the H1 two phrases a line with the tagline to its ri
 Picks, Streaks & Trends (one block, Streaks | Trends: front.st_block), Best Bets (only with 1+ live; under the selling blocks, Chris Dec 18:
 they're for search; arenas too, after Streaks & Trends), Yesterday's Best from
 midnight to noon then Yesterday's Results, Explore Run To Your Bets (front.explore / EXPLORE, canvas "Home · Explore" B: Parlays,
-Conferences (College Basketball for now), Futures Odds, Stats, RTYB 101, Betting Guides; fixed words, no "New"; 3 a row, phones 2), the
+Conferences (College Basketball for now), Futures Odds, Stats, RTYB 101, Line Moves (Chris, Dec 20: replaced Betting Guides); fixed words, no "New"; 3 a row, phones 2), the
 Run It Back strip. Home's sport pills are links to each arena (kind 'link', Chris Dec 18 evening: no filtering Home); The Big
 Numbers, Top Moves, Leaders and Yesterday's Best are off Home (the arenas and Odds pages keep them). An arena: The Slate,
 Picks, Today's Parlays (front.hub_parlays: the hub's three, parlay_hub.grid; tiers as the Parlays pages; Premium

@@ -2702,7 +2702,8 @@ LEAN_JS = '''<script>
 
 
 
-# Explore Run To Your Bets (Chris, Dec 18, evening; canvas "Home · Explore", option B): six places Home doesn't show
+# Explore Run To Your Bets (Chris, Dec 18, evening; canvas "Home · Explore", option B; Dec 20: Line Moves in, Betting Guides out,
+# the guides have their own links): six places Home doesn't show
 # anywhere else, two rows of three (phones two a row), each with a fixed line and a fixed hook (Chris: no text that
 # changes, no "New"). (key, name, page, line, hook, link text, svg paths)
 EXPLORE = (
@@ -2717,8 +2718,8 @@ EXPLORE = (
      'See stats', '<path d="M5 20V11M12 20V5M19 20v-6"/>'),
     ('learn', 'RTYB 101', 'how-to-use/', 'How every page works', 'Find a play in three steps',
      'Open RTYB 101', '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>'),
-    ('guides', 'Betting Guides', 'betting-guides/', 'How each bet works', 'From 1st quarters to parlays',
-     'Read the guides', '<path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/>'),
+    ('moves', 'Line Moves', 'line-moves/', 'Every line move, every segment', 'See where the money is going',
+     'See line moves', '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>'),
 )
 
 
