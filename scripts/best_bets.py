@@ -890,7 +890,18 @@ def article_html(a, root, now_utc, arts):
         wk = f" &middot; {esc(note.split(' - ')[0])}"   # a bowl: its name, never ESPN's postseason Week 1
     elif sp.weekly and g and g.get('wk'):
         wk = f" &middot; Week {esc(str(g['wk']).split('-')[-1])}" if str(g['wk']).split('-')[-1].isdigit() else ''
-    body = (f'<p class="pv-label">{esc(lab)} &middot; Best Bets{wk}</p><h1 class="pv-h1">{esc(a.get("headline") or "")}</h1>'
+    # a game that has started (Chris, Dec 20: ChatGPT sends people to yesterday's articles and they leave in seconds): a line on
+    # top points to today's Best Bets; shown at the build once the game started, else by the page's clock at the start
+    st = a.get('start') or ''
+    try:
+        begun = bool(st) and datetime.fromisoformat(st.replace('Z', '+00:00')) <= now_utc
+    except ValueError:
+        begun = False
+    over = (f'<div class="bb-over" data-bb-st="{esc(st)}"{"" if begun else " hidden"}><span>This game is underway or over.</span>'
+            f'<a href="{root}{hub_dir(a["sport"])}">Today&rsquo;s {esc(lab)} Best Bets &rarr;</a></div>'
+            + ('' if begun or not st else '<script>(function(){var b=document.querySelector(".bb-over[hidden]");if(!b)return;var t=Date.parse(b.getAttribute("data-bb-st"));'
+               'function c(){if(Date.now()>=t){b.hidden=false;return true;}}if(!c())setInterval(c,60000);})();</script>'))
+    body = (over + f'<p class="pv-label">{esc(lab)} &middot; Best Bets{wk}</p><h1 class="pv-h1">{esc(a.get("headline") or "")}</h1>'
             + (f'<p class="pv-dek">{esc(a["dek"])}</p>' if a.get('dek') else '') + byline(a, root)
             + img_html(a, root, eager=True)
             + summary_block(a) + bets_block(a, root, now_utc) + take_block(a) + tape_block(a, root)

@@ -1428,6 +1428,11 @@
           return '<option value="' + esc(x.v) + '"' + (x.v === tl.grp ? ' selected' : '') + '>' + esc(x.label) + '</option>'; }).join('') + '</select>' : '') +
         (college && !CFP ? '<input class="search-box" id="tlSearch" type="search" placeholder="Search ' + nTeams + ' teams" aria-label="Search teams" value="' + esc(tl.q) + '">' : '') + '</div>' +
         (CFP ? '' : p4Note(tl.grp)) +
+        // guests (Chris, Dec 20): ChatGPT sends people here looking for one team; the list shows guests 5, so a box that
+        // jumps straight to any team's page (team pages are open to everyone)
+        '<div class="tl-find"><label for="tlFind">Find your team</label><input id="tlFind" type="search" list="tlFindList" autocomplete="off" placeholder="Type a team name"' +
+        ' aria-label="Find your team"><datalist id="tlFindList">' + Object.keys(D.teams).filter(function(s) { return !CFP || cfIn(s); }).sort(function(a, b) {
+          return tlName(a).localeCompare(tlName(b)); }).map(function(s) { return '<option value="' + esc(tlName(s)) + '"></option>'; }).join('') + '</datalist></div>' +
         '<div class="tl-layout' + (leadHtml ? '' : ' tl-solo') + '"><div class="tl-main">' +
         '<div class="st-card tl-card tl-desk"><table id="leagueTable" class="tl-table"><thead><tr>' +
         th('name', 'Team') + th('pct', esc(tlHead(p)).replace(/ (\([^)]*\))$/, '<span class="tl-th2">$1</span>')) + th('l10', 'Last 10') + th('streak', 'Streak') + th('units', 'Units') +
@@ -1439,6 +1444,20 @@
         ' &middot; Units: 1 unit a game at the closing price, only where prices were saved.</p>') + '</div>' +
         leadHtml + '</div></div>';
       wireTmControls(app, tl, function() { tl.shown = TL_PAGE; draw(); });
+      var tf = document.getElementById('tlFind');
+      if (tf) {
+        var tfGo = function() {
+          var v = tf.value.trim().toLowerCase(); if (!v) return;
+          var hit = Object.keys(D.teams).filter(function(s) { return tlName(s).toLowerCase() === v; })[0];
+          if (hit && teamUrl(hit)) location.href = teamUrl(hit);
+        };
+        tf.addEventListener('change', tfGo);
+        tf.addEventListener('keydown', function(e) { if (e.key === 'Enter') {
+          tfGo();
+          var v = tf.value.trim().toLowerCase(), part = Object.keys(D.teams).filter(function(s) { return tlName(s).toLowerCase().indexOf(v) !== -1; });
+          if (part.length === 1 && teamUrl(part[0])) location.href = teamUrl(part[0]);
+        } });
+      }
       if (CFP) cfFeatPlace();
       app.querySelectorAll('[data-tl-seg]').forEach(function(b) { b.onclick = function() {
         tl.seg = b.getAttribute('data-tl-seg'); if (seg(tl.seg)) setSeg(tl.seg); tl.shown = TL_PAGE; draw(); }; });

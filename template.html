@@ -5342,6 +5342,17 @@ __THEME_HEAD__
   .pf-hint-books img[hidden] { display: none; }
   .pf-hint-more { flex: none; display: inline-flex; align-items: center; justify-content: center; min-width: 24px; height: 24px; padding: 0 4px; box-sizing: border-box; border: 1px solid var(--card-border); border-radius: 6px; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); color: var(--text-muted); }
   .pf-hint .pf-card-go { text-decoration: none; }
+  /* guests only (Chris, Dec 20): the Join free card under Teams lists and Stats, and the Teams list's Find your team box */
+  html:not([data-access="guest"]) .gj-card, html:not([data-access="guest"]) .tl-find { display: none; }
+  .gj-card { margin-top: 18px; }
+  .tl-find { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin: 12px 0 14px; }
+  .tl-find label { font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: var(--ls-label); color: var(--text-muted); }
+  .tl-find input { flex: 1 1 220px; max-width: 360px; min-height: 40px; padding: 8px 12px; box-sizing: border-box; border: 1px solid var(--accent); border-radius: 10px; background: var(--panel); color: var(--text); font-family: var(--ff-body); font-size: var(--fs-body); }
+  /* a Best Bets article whose game started (Chris, Dec 20): a line on top to today's */
+  .bb-over { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 14px; margin: 0 0 16px; padding: 12px 14px; border: 1px solid var(--chip-gold-line); border-radius: var(--card-radius); background: var(--chip-gold-bg); }
+  .bb-over[hidden] { display: none; }
+  .bb-over span { font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); color: var(--text); }
+  .bb-over a { font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-team); color: var(--chip-gold-text); text-decoration: none; }
   .cell.pf-nobook .ob-ln, .cell.pf-nobook .ob-pr { color: var(--text-muted); }
   /* the account menu: Complete your profile until setup is done, and a dot on the avatar */
   .acct-setup { display: flex; flex-direction: column; gap: 4px; margin: 8px 6px 4px; padding: 10px 12px; border: 1px solid var(--accent); border-radius: 10px; background: color-mix(in srgb, var(--accent) 10%, transparent); }

@@ -1050,6 +1050,12 @@ def odds_words(sp, section):
         return ''
 
 
+GUEST_JOIN_ON = {'teams', 'stats', 'splits', 'days', 'combos', 'edges'}
+GUEST_JOIN = ('<div class="pf-hint gj-card"><div class="pf-hint-t"><b>Get more with a free account</b>'
+              '<span>More of today&rsquo;s picks and trends, 2nd-half numbers, past days&rsquo; odds and matchups, and your teams and books first. '
+              'No card needed.</span></div><a class="pf-card-go" rel="nofollow" href="__ROOT__register/">Join free</a></div>')
+
+
 def sport_app_body(sp, section, after=''):
     """A section page's body: the app assets/sport.js draws into, then the
     How to read box where the page type has one. The Odds page opens with
@@ -1063,8 +1069,10 @@ def sport_app_body(sp, section, after=''):
         chips = bignums.odds_chips(bool(bn), '__ROOT__' + sp['slug'] + '/line-moves/',
                                    '__ROOT__' + sp['slug'] + '/futures/' if futures_pages.has_page(sp['key']) else '')
     under = (bn + (bignums.ODDS_JS if bn else '') + bignums.top_moves([sp], '__ROOT__/', link=True)) if section == 'odds' else ''
+    # guests only (Chris, Dec 20): the pages ChatGPT sends people to (Teams lists and Stats) get one Join free card under the app
+    join = GUEST_JOIN if section in GUEST_JOIN_ON else ''
     return (chips + (trends_tabs_html(sp, 'trends') if section == 'trends' else '') + f'<div id="sportApp" data-section="{section}"><div class="no-games-note">Loading&hellip;</div>'
-            f'<noscript>This page needs JavaScript.</noscript></div>' + under + after + odds_words(sp, section) + how_to_read_html(sp, section)
+            f'<noscript>This page needs JavaScript.</noscript></div>' + under + after + join + odds_words(sp, section) + how_to_read_html(sp, section)
             + (front.running_tab() if section == 'trends' else ''))   # the Get the Tab lock's signup box
 
 
@@ -1625,7 +1633,7 @@ def build_other_sports(template):
                 body = teams_index_html(sp, teams)
                 if sport_has_data(sp['key']):
                     # assets/sport.js swaps the plain list for record cards
-                    body = f'<div id="sportApp" data-section="teams">{body}</div>' + conferences.teams_index_extra(sp, '__ROOT__/')
+                    body = f'<div id="sportApp" data-section="teams">{body}</div>' + GUEST_JOIN + conferences.teams_index_extra(sp, '__ROOT__/')
                 html = render_page(template, 'sport', '', meta=meta, sport=sp, sport_body=body)
             elif section != 'teams' and sport_has_data(sp['key']):
                 meta['desc'] = SECTION_DESC[section].format(

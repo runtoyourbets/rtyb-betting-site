@@ -829,6 +829,15 @@ with_game) and no Yesterday's Best (Home only). front.switch_bar returns only Ru
 with the intro on a sport page, LEAN_JS .hub-lede-row). Streaks and Trends are separate sections again (fv-pair, fv-trends).
 Home's Slate 3 on desktop, 2 on phones; Yesterday's Results all day on Home.
 
+## Guest landing pages (Chris, Dec 20: ChatGPT sends people to Teams lists and Stats)
+
+Analytics, Dec 4-20: AI Assistant (ChatGPT) visits land on the Teams lists (/{sport}/teams/, 4-25 seconds, mostly bounces: guests
+see 5 rows then the Premium bar) and the Stats pages (1-8 minutes, the best sign-up rate). Guests only (html[data-access="guest"]):
+a "Find your team" box above the Teams list (sport.js tl-find: a datalist of every team, Enter or a pick opens the team page, which
+is open to everyone; conference pages too) and one Join free card (build_site.GUEST_JOIN, the .pf-hint look) under the Teams list
+and every Stats page (GUEST_JOIN_ON). A Best Bets article whose game has started opens with "This game is underway or over. Today's
+{sport} Best Bets ->" (best_bets.article_html .bb-over: shown at the build after the start, else by the page's clock).
+
 ## Google One Tap
 
 Chris, Dec 18 (scripts/onetap_client.js in assets/access.js): Google's "Continue as ..." box for guests signed in to Google,
