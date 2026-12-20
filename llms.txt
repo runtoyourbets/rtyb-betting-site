@@ -17,6 +17,7 @@ Key facts:
 - [NBA 1st Quarter odds](https://runtoyourbets.com/nba/odds/first-quarter/): today's 1st Quarter lines, how the 1st Quarter line is set and past seasons
 - [NBA 1st Half odds](https://runtoyourbets.com/nba/odds/first-half/): today's 1st Half lines, how the 1st Half line is set and past seasons
 - [NBA 2nd Half odds](https://runtoyourbets.com/nba/odds/second-half/): today's 2nd Half lines, how the 2nd Half line is set and past seasons
+- [NBA line moves](https://runtoyourbets.com/nba/line-moves/): every line that moved since the open, the top 10 first, past days graded
 - [NBA trends](https://runtoyourbets.com/nba/trends/): betting trends on today's games, graded every night
 - [NBA streaks](https://runtoyourbets.com/nba/streaks/): teams on runs of covers, Overs and Unders
 - [NBA teams](https://runtoyourbets.com/nba/teams/): every team's record against the spread, the total and the moneyline by segment
@@ -24,6 +25,7 @@ Key facts:
 - [NHL betting](https://runtoyourbets.com/nhl/): today's NHL games, The Big Numbers, line moves and the top trends
 - [NHL odds](https://runtoyourbets.com/nhl/odds/): every sportsbook, every segment, the best price outlined
 - [NHL 1st Period odds](https://runtoyourbets.com/nhl/odds/first-period/): today's 1st Period lines, how the 1st Period line is set and past seasons
+- [NHL line moves](https://runtoyourbets.com/nhl/line-moves/): every line that moved since the open, the top 10 first, past days graded
 - [NHL trends](https://runtoyourbets.com/nhl/trends/): betting trends on today's games, graded every night
 - [NHL streaks](https://runtoyourbets.com/nhl/streaks/): teams on runs of covers, Overs and Unders
 - [NHL teams](https://runtoyourbets.com/nhl/teams/): every team's record against the spread, the total and the moneyline by segment
@@ -33,6 +35,7 @@ Key facts:
 - [NFL 1st Quarter odds](https://runtoyourbets.com/nfl/odds/first-quarter/): today's 1st Quarter lines, how the 1st Quarter line is set and past seasons
 - [NFL 1st Half odds](https://runtoyourbets.com/nfl/odds/first-half/): today's 1st Half lines, how the 1st Half line is set and past seasons
 - [NFL 2nd Half odds](https://runtoyourbets.com/nfl/odds/second-half/): today's 2nd Half lines, how the 2nd Half line is set and past seasons
+- [NFL line moves](https://runtoyourbets.com/nfl/line-moves/): every line that moved since the open, the top 10 first, past days graded
 - [NFL trends](https://runtoyourbets.com/nfl/trends/): betting trends on today's games, graded every night
 - [NFL streaks](https://runtoyourbets.com/nfl/streaks/): teams on runs of covers, Overs and Unders
 - [NFL teams](https://runtoyourbets.com/nfl/teams/): every team's record against the spread, the total and the moneyline by segment
@@ -41,6 +44,7 @@ Key facts:
 - [College Basketball odds](https://runtoyourbets.com/college-basketball/odds/): every sportsbook, every segment, the best price outlined
 - [College Basketball 1st Half odds](https://runtoyourbets.com/college-basketball/odds/first-half/): today's 1st Half lines, how the 1st Half line is set and past seasons
 - [College Basketball 2nd Half odds](https://runtoyourbets.com/college-basketball/odds/second-half/): today's 2nd Half lines, how the 2nd Half line is set and past seasons
+- [College Basketball line moves](https://runtoyourbets.com/college-basketball/line-moves/): every line that moved since the open, the top 10 first, past days graded
 - [College Basketball trends](https://runtoyourbets.com/college-basketball/trends/): betting trends on today's games, graded every night
 - [College Basketball streaks](https://runtoyourbets.com/college-basketball/streaks/): teams on runs of covers, Overs and Unders
 - [College Basketball teams](https://runtoyourbets.com/college-basketball/teams/): every team's record against the spread, the total and the moneyline by segment
@@ -51,6 +55,7 @@ Key facts:
 - [College Football 1st Quarter odds](https://runtoyourbets.com/college-football/odds/first-quarter/): today's 1st Quarter lines, how the 1st Quarter line is set and past seasons
 - [College Football 1st Half odds](https://runtoyourbets.com/college-football/odds/first-half/): today's 1st Half lines, how the 1st Half line is set and past seasons
 - [College Football 2nd Half odds](https://runtoyourbets.com/college-football/odds/second-half/): today's 2nd Half lines, how the 2nd Half line is set and past seasons
+- [College Football line moves](https://runtoyourbets.com/college-football/line-moves/): every line that moved since the open, the top 10 first, past days graded
 - [College Football trends](https://runtoyourbets.com/college-football/trends/): betting trends on today's games, graded every night
 - [College Football streaks](https://runtoyourbets.com/college-football/streaks/): teams on runs of covers, Overs and Unders
 - [College Football teams](https://runtoyourbets.com/college-football/teams/): every team's record against the spread, the total and the moneyline by segment
@@ -58,12 +63,14 @@ Key facts:
 - [College Football conferences](https://runtoyourbets.com/college-football/conferences/): conference betting records and every conference's page
 - [MLB betting](https://runtoyourbets.com/mlb/): today's MLB games, The Big Numbers, line moves and the top trends
 - [MLB odds](https://runtoyourbets.com/mlb/odds/): every sportsbook, every segment, the best price outlined
+- [MLB line moves](https://runtoyourbets.com/mlb/line-moves/): every line that moved since the open, the top 10 first, past days graded
 - [MLB trends](https://runtoyourbets.com/mlb/trends/): betting trends on today's games, graded every night
 - [MLB streaks](https://runtoyourbets.com/mlb/streaks/): teams on runs of covers, Overs and Unders
 - [MLB teams](https://runtoyourbets.com/mlb/teams/): every team's record against the spread, the total and the moneyline by segment
 - [MLB picks](https://runtoyourbets.com/mlb/picks/): today's picks with their reasons and a public record
 - [College Baseball betting](https://runtoyourbets.com/college-baseball/): today's College Baseball games, The Big Numbers, line moves and the top trends
 - [College Baseball odds](https://runtoyourbets.com/college-baseball/odds/): every sportsbook, every segment, the best price outlined
+- [College Baseball line moves](https://runtoyourbets.com/college-baseball/line-moves/): every line that moved since the open, the top 10 first, past days graded
 - [College Baseball trends](https://runtoyourbets.com/college-baseball/trends/): betting trends on today's games, graded every night
 - [College Baseball streaks](https://runtoyourbets.com/college-baseball/streaks/): teams on runs of covers, Overs and Unders
 - [College Baseball teams](https://runtoyourbets.com/college-baseball/teams/): every team's record against the spread, the total and the moneyline by segment
@@ -71,6 +78,7 @@ Key facts:
 - [College Baseball conferences](https://runtoyourbets.com/college-baseball/conferences/): conference betting records and every conference's page
 - [WNBA betting](https://runtoyourbets.com/wnba/): today's WNBA games, The Big Numbers, line moves and the top trends
 - [WNBA odds](https://runtoyourbets.com/wnba/odds/): every sportsbook, every segment, the best price outlined
+- [WNBA line moves](https://runtoyourbets.com/wnba/line-moves/): every line that moved since the open, the top 10 first, past days graded
 - [WNBA trends](https://runtoyourbets.com/wnba/trends/): betting trends on today's games, graded every night
 - [WNBA streaks](https://runtoyourbets.com/wnba/streaks/): teams on runs of covers, Overs and Unders
 - [WNBA teams](https://runtoyourbets.com/wnba/teams/): every team's record against the spread, the total and the moneyline by segment
@@ -103,6 +111,7 @@ Key facts:
 - [CD](https://runtoyourbets.com/best-bets/cd/): the author of the pro sports Best Bets
 - [Donovan James (DJ)](https://runtoyourbets.com/best-bets/dj/): the author of the college sports Best Bets
 - [Betting Staff](https://runtoyourbets.com/betting-staff/): the staff behind Run It Back, the nightly betting recap
+- [Lions vs Vikings Best Bets, Picks & Predictions: 1st Quarter & 1st Half (Dec 20)](https://runtoyourbets.com/nfl/best-bets/lions-vs-vikings-2026-12-20/): Detroit Lions at Minnesota Vikings, Sunday night on NBC: the 1st quarter total fell from 9.5 to 7.5 and the 1st half total slid from 23.5 to 22.5.
 - [Jets vs Cardinals Best Bets, Picks & Predictions: 1st Quarter & 1st Half (Dec 20)](https://runtoyourbets.com/nfl/best-bets/jets-vs-cardinals-2026-12-20/): New York Jets at Arizona Cardinals: the Jets are -3.5 in the 1st half, and Arizona has won 1 of 10 1st halves this season, while the 1st quarter is tighter.
 - [Browns vs Giants Best Bets, Picks & Predictions: 1st Quarter & 1st Half (Dec 20)](https://runtoyourbets.com/nfl/best-bets/browns-vs-giants-2026-12-20/): Browns vs Giants Best Bets: Cleveland has won just 2 of 11 1st quarters, and the 1st half total climbed from 19.5 to 20.5 before Sunday's kickoff.
 - [Sharks vs Canucks Best Bets, Picks & Predictions: 1st Period (Dec 19)](https://runtoyourbets.com/nhl/best-bets/sharks-vs-canucks-2026-12-19/): Vancouver is back home after a 1-2 road trip with two days of rest, and San Jose has given up a 1st period goal in 18 of 20 road games. We're on the Canucks to score early.
@@ -122,7 +131,6 @@ Key facts:
 - [Canucks vs Ducks Best Bets, Picks & Predictions: 1st Period (Dec 16)](https://runtoyourbets.com/nhl/best-bets/canucks-vs-ducks-2026-12-16/): Canucks at Ducks in the 1st period: Anaheim is 10-3 in 1st periods at home and -200 to win it, while Vancouver has won just 7 of 25 openers this season.
 - [Bucks vs Rockets Best Bets, Picks & Predictions: 1st Quarter & 1st Half (Dec 16)](https://runtoyourbets.com/nba/best-bets/bucks-vs-rockets-2026-12-16/): Milwaukee Bucks at Houston Rockets Wednesday: the Bucks went Under the 1st quarter total in 21 of 27 games, and the 55.5 1Q number hasn't budged.
 - [Spurs vs Raptors Best Bets, Picks & Predictions: 1st Quarter & 1st Half (Dec 16)](https://runtoyourbets.com/nba/best-bets/spurs-vs-raptors-2026-12-16/): Spurs at Raptors on Wednesday: Toronto wins the 1st quarter 73% of the time at home, and the 1st quarter line flipped from +0.5 to -0.5 toward the Raptors.
-- [San Juan Bowl Best Bets: South Alabama vs Fresno State Picks & Predictions (Dec 16)](https://runtoyourbets.com/college-football/best-bets/south-alabama-vs-fresno-state-2026-12-16/): South Alabama vs Fresno State in the San Juan Bowl: the Jaguars covered the 1st Quarter 10 of 11 times, and the 1st Half line is moving their way.
 
 ## Learn
 

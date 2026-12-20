@@ -7835,6 +7835,65 @@
    ],
    "tier": "A"
   },
+  "nba|401910147|1q|total|lo": {
+   "against": 0,
+   "agree": 6,
+   "align": "Aligned",
+   "away": "chi",
+   "close": {
+    "line": 55.5,
+    "price": -110
+   },
+   "clv": -0.0023,
+   "clv_line": 0.0,
+   "date": "2026-12-19",
+   "evidence": [
+    "E1",
+    "E3",
+    "E6",
+    "E6",
+    "E3",
+    "E4"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "401910147",
+   "home": "dal",
+   "id": "nba|401910147|1q|total|lo",
+   "line": 55.5,
+   "lines": [
+    "CHI 1Q total, leans U 17 of 27",
+    "CHI 1Q total, Last 10 70% (7-3) +3.65u",
+    "CHI 1Q total, Away 3-9"
+   ],
+   "mkt": "total",
+   "net": 6,
+   "other": null,
+   "pick": "1Q Under 55.5",
+   "posted": "2026-12-19T07:29Z",
+   "price": -111,
+   "says": [
+    "CHI has gone Under in the 1st quarter in 17 of 27 this season.",
+    "CHI has gone Under in the 1st quarter in 7 of its last 10 (70%).",
+    "DAL has gone Under in the 1st quarter in 7 of its last 10 (70%).",
+    "DAL has gone Under in 3 straight 1st quarters.",
+    "CHI has gone Over in the 1st quarter in just 3 of 12 on the road.",
+    "CHI has gone Over in the 1st quarter in just 2 of 8 with less rest than the opponent."
+   ],
+   "seg": "1q",
+   "sel": "lo",
+   "sport": "nba",
+   "start": "2026-12-20T01:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Rider",
+    "Hot",
+    "Tired",
+    "Road Weary"
+   ],
+   "tier": "A"
+  },
   "nba|401937079|1h|ats|away": {
    "against": 0,
    "agree": 3,
@@ -11968,12 +12027,13 @@
    "sel": "lo",
    "sport": "ncaab",
    "start": "2026-12-19T22:30Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Under",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "ncaab|401909780|1h|ats|away": {
    "against": 0,
@@ -29622,12 +29682,13 @@
    "sel": "away",
    "sport": "nfl",
    "start": "2026-12-19T22:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Due"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nhl|2026020436|game|total|lo": {
    "against": 1,
