@@ -3536,7 +3536,8 @@ __THEME_HEAD__
   .fr-top { display: block; }
   .fr-m { display: none; }
   @media (min-width: 900px) {
-    .fv.fv-lean { display: flex; flex-direction: column; align-items: stretch; gap: var(--section-gap, 32px); }
+    .fv.fv-lean { display: flex; flex-direction: column; align-items: stretch; gap: 0; }   /* the sections' own 20px top and bottom make 40px between (Chris, Dec 20: the 24px gap on top made 64) */
+    .fv.fv-lean > .fv-ps { margin: 12px 0; }
     .fv.fv-lean > * { width: 100%; min-width: 0; }
     .fv.fv-lean > .fv-sw { width: auto; max-width: 100%; align-self: flex-start; }
     .fv.fv-lean > .fv-sw:has(> .hsw-rib) { width: 100%; align-self: stretch; }
