@@ -791,7 +791,7 @@ def write(facts, night):
               'sports': {k: {x: v[x] for x in v if x not in ('sport',)} for k, v in facts.items()}}
     client = anthropic.Anthropic()
     resp = client.beta.messages.create(
-        model=MODEL, max_tokens=6000, betas=['server-side-fallback-2026-07-01'], fallbacks='default',
+        model=MODEL, max_tokens=16000, betas=['server-side-fallback-2026-07-01'], fallbacks='default',
         output_config={'effort': 'medium'}, system=SYSTEM.format(guide=guide),
         messages=[{'role': 'user', 'content': 'Write Run It Back for this night.\n\n<facts>\n' + json.dumps(packet, indent=1, ensure_ascii=False) + '\n</facts>'}])
     if resp.stop_reason == 'refusal':
@@ -1187,7 +1187,21 @@ if __name__ == '__main__':
     ap.add_argument('night', nargs='?')
     ap.add_argument('--force', action='store_true')
     a = ap.parse_args()
-    d = draft(a.night, force=a.force)
+    try:
+        d = draft(a.night, force=a.force)
+    except Exception as e:   # Dec 20: a miss used to vanish in the refresh log; save it and ping Chris
+        import traceback
+        err = {'at': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%MZ'), 'night': a.night or (et_now().date() - timedelta(days=1)).isoformat(),
+               'error': f'{type(e).__name__}: {e}'[:500], 'trace': traceback.format_exc()[-3000:]}
+        os.makedirs(os.path.join(ROOT, 'data_feed'), exist_ok=True)
+        json.dump(err, open(os.path.join(ROOT, 'data_feed', 'run_it_back_error.json'), 'w', encoding='utf-8'), indent=1)
+        print('Run It Back draft failed:', err['error'])
+        try:
+            import alert
+            alert.send('Run It Back for ' + night_word(err['night']) + ' failed to draft: ' + err['error'][:200])
+        except Exception as e2:   # noqa: BLE001
+            print('Run It Back ping failed:', e2)
+        raise
     try:
         fill_results()
     except Exception as e:   # noqa: BLE001
