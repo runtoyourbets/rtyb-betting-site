@@ -148,8 +148,11 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   heading ("Lines update until games begin...") and Updated time; games 6 then More, 3 a row from 1200px; LM_V rewrites past days. No picks section (the badge does it). The badge is Market Up /
   Market Down (trend arrows, green / red); the popover: Open, Now, the move, moves like this, "See all {sport} line
   moves" to #g-{id}. Odds pages: Line Moves | Big Numbers | Futures (bignums.odds_chips). Futures and Line Moves pages
-  carry the nav row (nav.ODDS_SUB). Odds Today text (front.odds_text): a closed box, 15 games. Next: recount the "moves
-  like this" records under the new bar across both seasons, then the line-move picks test (Chris, Dec 19: UX first).
+  carry the nav row (nav.ODDS_SUB). Odds Today text (front.odds_text): a closed box, 15 games. Parked (Chris, Dec 19 night: "table it"): the badge popover's two-season records (artifact "Line Moves:
+  badge records and odds arrows", options A / B / C; Claude's pick B, 100+ bets, losing records shown too) and arrows on moved
+  Matchups / Odds cells (D / E / F; pick E, the whole marked cell opens open -> now). The two-season recount (Dec 19) is in chat;
+  the line-move picks backtest is its own project (start: NBA game total Under, NBA 1Q spread, MLB F5 Over, NCAAF 1Q Under,
+  NCAAB 1H 2-2.5 pt moves toward the dog).
 - Combos (Chris, Dec 10; sport.js renderCombos): every Teams table sorts (the headers on a computer, Sort by on
   phones; a column high to low, again low to high), GP first. Pairings: Won-Over · Won-Under · Lost-Over ·
   Lost-Under (+ Tied-Over / Tied-Under on a segment that can tie; phones W-O, W-U...; spread sports: Won = covered).
