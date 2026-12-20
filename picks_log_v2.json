@@ -17940,12 +17940,13 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-19T22:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.9091
   },
   "ncaab|401920729|1h|ats|away": {
    "against": 1,

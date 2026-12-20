@@ -1389,6 +1389,7 @@
    "UTSA",
    "UVA",
    "VT",
+   "WAKE",
    "WASH",
    "WIS",
    "WMU",
@@ -1554,6 +1555,11 @@
     "label": "BYU at Georgia · 4:00 PM ET",
     "trends": 5,
     "value": "ncaaf:401874342"
+   },
+   {
+    "label": "Texas at Wake Forest · 8:00 PM ET",
+    "trends": 5,
+    "value": "ncaaf:401874321"
    },
    {
     "label": "Oklahoma at Wisconsin · 12:00 PM ET",
