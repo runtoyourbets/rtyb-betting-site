@@ -7886,7 +7886,7 @@
    "sel": "lo",
    "sport": "nba",
    "start": "2026-12-20T01:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Rider",
@@ -7894,7 +7894,8 @@
     "Tired",
     "Road Weary"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.9009
   },
   "nba|401910148|game|ats|away": {
    "against": 0,

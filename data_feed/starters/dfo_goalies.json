@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-20T03:03Z",
+ "fetched": "2026-12-20T03:33Z",
  "days": {
   "2026-12-19": [
    {
@@ -192,23 +192,6 @@
     }
    },
    {
-    "away": "TB",
-    "home": "DET",
-    "start": "2026-12-20T22:00:00.000Z",
-    "ag": {
-     "name": "Dennis Hildeby",
-     "status": "projected",
-     "news": null,
-     "src": null
-    },
-    "hg": {
-     "name": "John Gibson",
-     "status": "projected",
-     "news": null,
-     "src": null
-    }
-   },
-   {
     "away": "DAL",
     "home": "WPG",
     "start": "2026-12-20T22:00:00.000Z",
@@ -220,6 +203,23 @@
     },
     "hg": {
      "name": "Stuart Skinner",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
+    "away": "TB",
+    "home": "DET",
+    "start": "2026-12-20T22:00:00.000Z",
+    "ag": {
+     "name": "Dennis Hildeby",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "John Gibson",
      "status": "projected",
      "news": null,
      "src": null
