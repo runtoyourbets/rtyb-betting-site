@@ -11186,13 +11186,14 @@
    "sel": "home",
    "sport": "ncaab",
    "start": "2026-12-20T17:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.8696
   },
   "ncaab|401909560|1h|total|lo": {
    "against": 0,
@@ -11241,12 +11242,13 @@
    "sel": "lo",
    "sport": "ncaab",
    "start": "2026-12-20T17:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Under",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "ncaab|401909691|1h|total|lo": {
    "against": 0,
@@ -14685,6 +14687,57 @@
    ],
    "tier": "B",
    "units": 1.05
+  },
+  "ncaab|401916311|1h|ats|home": {
+   "against": 0,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "alcorn-state-braves",
+   "close": {
+    "line": -19.5,
+    "price": -105
+   },
+   "clv": -0.0227,
+   "clv_line": -1.0,
+   "date": "2026-12-20",
+   "evidence": [
+    "E1",
+    "E3",
+    "E6"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401916311",
+   "home": "minnesota-golden-gophers",
+   "id": "ncaab|401916311|1h|ats|home",
+   "line": -20.5,
+   "lines": [
+    "ALCN 1H ats, season badge 27% (3-8) +4.46u",
+    "ALCN 1H ats, Last 10 30% (3-7) +3.62u",
+    "ALCN 1H ats, Away 2-7"
+   ],
+   "mkt": "ats",
+   "net": 4,
+   "other": null,
+   "pick": "MINN 1H Spread -20.5",
+   "posted": "2026-12-20T05:07Z",
+   "price": -115,
+   "says": [
+    "ALCN has covered the 1st-half spread in just 3 of 11 this season (27%).",
+    "ALCN has covered the 1st-half spread in just 3 of its last 10 (30%).",
+    "ALCN has covered the 1st-half spread in just 2 of 9 on the road."
+   ],
+   "seg": "1h",
+   "sel": "home",
+   "sport": "ncaab",
+   "start": "2026-12-20T19:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Hot",
+    "Road Weary"
+   ],
+   "tier": "B"
   },
   "ncaab|401916322|1h|total|lo": {
    "against": 0,
@@ -18543,12 +18596,13 @@
    "sel": "away",
    "sport": "ncaab",
    "start": "2026-12-20T17:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Rider"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "ncaab|401920803|1h|total|lo": {
    "against": 0,
@@ -21826,6 +21880,66 @@
    ],
    "tier": "A",
    "units": -1.0
+  },
+  "ncaab|401922026|game|total|hi": {
+   "against": 0,
+   "agree": 7,
+   "align": "Aligned",
+   "away": "idaho-state-bengals",
+   "close": {
+    "line": 154.5,
+    "price": -110
+   },
+   "clv": 0.0,
+   "clv_line": 2.0,
+   "date": "2026-12-20",
+   "evidence": [
+    "E1",
+    "E1",
+    "E4",
+    "E3",
+    "E6",
+    "E3",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 10,
+   "game": "401922026",
+   "home": "north-dakota-state-bison",
+   "id": "ncaab|401922026|game|total|hi",
+   "line": 152.5,
+   "lines": [
+    "IDST GAME total, season badge 70% (7-3) +3.49u",
+    "NDSU GAME total, season badge 85% (11-2) +8.28u",
+    "NDSU GAME total, 7 straight O"
+   ],
+   "mkt": "total",
+   "net": 10,
+   "other": null,
+   "pick": "Game Over 152.5",
+   "posted": "2026-12-20T05:07Z",
+   "price": -110,
+   "says": [
+    "IDST has gone Over in 7 of 10 this season (70%).",
+    "NDSU has gone Over in 11 of 13 this season (85%).",
+    "NDSU has gone Over in 7 straight games.",
+    "Matchup: both teams lean Over (Fireworks).",
+    "IDST has gone Over in 7 of its last 10 (70%).",
+    "NDSU has gone Over in 8 of its last 10 (80%).",
+    "IDST has gone Over in 6 of 8 on the road."
+   ],
+   "seg": "game",
+   "sel": "hi",
+   "sport": "ncaab",
+   "start": "2026-12-20T19:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Rider",
+    "Hot",
+    "Road Weary"
+   ],
+   "tier": "A"
   },
   "ncaab|401922034|1h|total|lo": {
    "against": 0,
