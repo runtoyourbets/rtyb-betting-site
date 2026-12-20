@@ -664,11 +664,6 @@
     "value": "ncaab:401920466"
    },
    {
-    "label": "NCAAB · Utah State at Tulsa · 8:30 PM ET",
-    "trends": 3,
-    "value": "ncaab:401925870"
-   },
-   {
     "label": "NBA · Los Angeles Lakers at Denver Nuggets · 9:00 PM ET",
     "trends": 16,
     "value": "nba:401910148"
@@ -682,6 +677,11 @@
     "label": "NCAAB · Clemson at Cincinnati · 9:00 PM ET",
     "trends": 3,
     "value": "ncaab:401918081"
+   },
+   {
+    "label": "NCAAB · Utah State at Tulsa · 9:00 PM ET",
+    "trends": 3,
+    "value": "ncaab:401925870"
    },
    {
     "label": "NHL · San Jose Sharks at Vancouver Canucks · 10:00 PM ET",
@@ -1292,11 +1292,6 @@
     "value": "ncaab:401920466"
    },
    {
-    "label": "Utah State at Tulsa · 8:30 PM ET",
-    "trends": 3,
-    "value": "ncaab:401925870"
-   },
-   {
     "label": "Cal State Bakersfield at Loyola Marymount · 9:00 PM ET",
     "trends": 2,
     "value": "ncaab:401917581"
@@ -1305,6 +1300,11 @@
     "label": "Clemson at Cincinnati · 9:00 PM ET",
     "trends": 3,
     "value": "ncaab:401918081"
+   },
+   {
+    "label": "Utah State at Tulsa · 9:00 PM ET",
+    "trends": 3,
+    "value": "ncaab:401925870"
    },
    {
     "label": "Baylor at Washington · 10:00 PM ET",

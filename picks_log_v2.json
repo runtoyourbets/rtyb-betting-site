@@ -7770,13 +7770,14 @@
    "sel": "home",
    "sport": "nba",
    "start": "2026-12-19T23:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Plus",
     "Rider",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nba|401910146|1q|total|lo": {
    "against": 0,
@@ -17517,13 +17518,14 @@
    "sel": "lo",
    "sport": "ncaab",
    "start": "2026-12-19T23:30Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Hot",
     "Home Cooking"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.9524
   },
   "ncaab|401920688|1h|ats|away": {
    "against": 0,
