@@ -7828,13 +7828,14 @@
    "sel": "lo",
    "sport": "nba",
    "start": "2026-12-20T00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Hot",
     "Home Cooking"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.8333
   },
   "nba|401910147|1q|total|lo": {
    "against": 0,
@@ -42890,14 +42891,15 @@
    "sel": "lo",
    "sport": "nhl",
    "start": "2026-12-20T00:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Rider",
     "Hot",
     "Due"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.5405
   },
   "nhl|2026020571|1p|ml3|tie": {
    "against": 0,
@@ -42940,12 +42942,13 @@
    "sel": "tie",
    "sport": "nhl",
    "start": "2026-12-20T00:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Plus",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 1.8
   },
   "nhl|2026020571|1p|total|hi": {
    "against": 0,
@@ -42992,13 +42995,14 @@
    "sel": "hi",
    "sport": "nhl",
    "start": "2026-12-20T00:00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Over",
     "Hot",
     "Home Cooking"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nhl|2026020573|1p|total|hi": {
    "against": 0,

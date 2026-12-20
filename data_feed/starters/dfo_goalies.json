@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-20T02:23Z",
+ "fetched": "2026-12-20T02:43Z",
  "days": {
   "2026-12-19": [
    {
@@ -51,23 +51,6 @@
      "status": "confirmed",
      "news": "Jarry will start vs. Utah on Saturday.",
      "src": "Jack Michaels"
-    }
-   },
-   {
-    "away": "STL",
-    "home": "WSH",
-    "start": "2026-12-20T00:00:00.000Z",
-    "ag": {
-     "name": "Joel Hofer",
-     "status": "confirmed",
-     "news": "Hofer will start in Washington on Saturday.",
-     "src": "Jeremy Rutherford"
-    },
-    "hg": {
-     "name": "Logan Thompson",
-     "status": "confirmed",
-     "news": "Thompson will start Saturday vs. the Blues.",
-     "src": "Sammi Silber"
     }
    },
    {
@@ -139,6 +122,23 @@
     }
    },
    {
+    "away": "STL",
+    "home": "WSH",
+    "start": "2026-12-20T00:00:00.000Z",
+    "ag": {
+     "name": "Joel Hofer",
+     "status": "confirmed",
+     "news": "Hofer will start in Washington on Saturday.",
+     "src": "Jeremy Rutherford"
+    },
+    "hg": {
+     "name": "Logan Thompson",
+     "status": "confirmed",
+     "news": "Thompson will start Saturday vs. the Blues.",
+     "src": "Sammi Silber"
+    }
+   },
+   {
     "away": "SJ",
     "home": "VAN",
     "start": "2026-12-20T03:00:00.000Z",
@@ -150,9 +150,9 @@
     },
     "hg": {
      "name": "Leevi Merilainen",
-     "status": "likely",
-     "news": "Merilainen is expected to start vs. San Jose on Saturday.",
-     "src": "Jeff Paterson"
+     "status": "confirmed",
+     "news": "Merilainen led the Canucks onto the ice for warmups.",
+     "src": "Sheng Peng"
     }
    }
   ],
