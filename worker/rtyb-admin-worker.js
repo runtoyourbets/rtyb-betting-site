@@ -1501,6 +1501,7 @@ async function halftimeScan(env) {
     store.watch_sent = true; changed = true;
   }
   for (const [key, sp] of Object.entries(feed.sports)) {
+    if (!(sp.rules || []).length) continue;   // no proven angle (NFL today): no calls, no credits, no PASS noise
     const open = (sp.games || []).filter((g) => g.st && Date.parse(g.st) < now && Date.parse(g.st) > now - 5 * 3600e3 && !(store.games[g.id] && store.games[g.id].done));
     if (!open.length) continue;
     const days = [...new Set(open.map((g) => g.d.replace(/-/g, "")))];
