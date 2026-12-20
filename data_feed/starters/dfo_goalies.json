@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-20T21:14Z",
+ "fetched": "2026-12-20T21:43Z",
  "days": {
   "2026-12-20": [
    {
@@ -47,10 +47,10 @@
      "src": "Mike Heika"
     },
     "hg": {
-     "name": "Nico Daws",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "name": "Stuart Skinner",
+     "status": "confirmed",
+     "news": "Skinner will start vs. Dallas on Sunday.",
+     "src": "Danielle Bain"
     }
    },
    {
@@ -59,15 +59,15 @@
     "start": "2026-12-20T22:00:00.000Z",
     "ag": {
      "name": "Mads Sogaard",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Sogaard will start in Detroit on Sunday.",
+     "src": "Gabby Shirley"
     },
     "hg": {
      "name": "Michal Postava",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Postava will start vs. Tampa Bay on Sunday.",
+     "src": "Michael Whitaker"
     }
    },
    {
