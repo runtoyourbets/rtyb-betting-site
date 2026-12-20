@@ -950,7 +950,7 @@ a soft purple band (`--title-bg`) across the top with the title in label style
   (live Best Bets and Run It Back nights published in the last 2 days, news: tags), listed in robots.txt; every article's
   lastmod in sitemap-core.xml (so an edit reaches IndexNow); Run It Back pages are in the sitemap and carry NewsArticle data
   (run_it_back.article_ld); IndexNow sends articles first; /contact/ (info@runtoyourbets.com, socials, ContactPage data),
-  the footer's Contact links to it. Submit sitemap-news.xml in Search Console once.
+  the footer's Contact links to it. sitemap-news.xml submitted in Search Console Dec 17 (Success, 12 articles).
 
 ## Bylines (Chris, Dec 17)
 - best_bets.AUTHORS: CD covers the pros (NBA, NFL, NHL, MLB, WNBA) at /best-bets/cd/; Donovan James (DJ) covers college
