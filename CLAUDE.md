@@ -1072,6 +1072,9 @@ a soft purple band (`--title-bg`) across the top with the title in label style
   by hand, then the score, the live full-game spread (home) and total, minutes left (blank = halftime; later the baseline shrinks
   with the clock, rough). Rest of game = live spread + home margin, live total - points scored; vs the baseline -> which side gets a
   better number, the Better number angle's record at that size, and today's lists on the game with their better-number record.
+  Dec 20 (Chris: "I need this to be simplified"): the answer sits on top, one PLAY or PASS line for the spread and one for the total
+  (shVerdict: the Telegram rule, an angle or list up every season with 40+ bets backing the better number; 1 unit with 2+ or
+  1.5+ past its minimum, else 1/2), the math and every backtest line folded under "Why: the math and the backtest".
   First run (Dec 19): the tendency lists lose in every sport (the market prices 2H tendencies); College Basketball Due: Under
   was up both seasons (390-334 +8.1u, 27-16 +7.5u). Next: process vs luck from half play-by-play (SportsDataverse / nflverse
   in a separate slow job), saving every line snapshot with a timestamp, the opener pinned to one book, Phase 4 ratings, Phase 5

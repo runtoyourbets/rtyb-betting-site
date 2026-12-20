@@ -377,6 +377,14 @@
   .sh-beat b { color: var(--good, #4ADE80); font-weight: 600; }
   .sh-held td { background: rgba(74,222,128,0.06); }
   .sh-h3 { margin: 14px 0 4px; font-size: 0.98rem; }
+  .sh-vds { display: grid; gap: 8px; margin: 4px 0 10px; }
+  .sh-vd { padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); font-size: 0.95rem; line-height: 1.45; }
+  .sh-vd b { font-size: 1.05rem; letter-spacing: 0.4px; }
+  .sh-vd .sh-why { display: block; margin-top: 2px; }
+  .sh-vd-play { border-color: var(--good); background: var(--good-dim); }
+  .sh-vd-play b { color: var(--good); }
+  .sh-vd-pass b { color: var(--bad); }
+  .sh-whyd summary { cursor: pointer; font-weight: 600; margin: 4px 0 6px; }
   .sh-rules { margin: 4px 0 0; padding-left: 18px; font-size: 0.85rem; line-height: 1.6; }
   .sh-badge { color: var(--good, #4ADE80) !important; border: 1px solid var(--good, #4ADE80); border-radius: 999px; padding: 1px 8px; font-size: 0.72rem !important; }
   .sh-bet { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; font-size: 1.05rem; margin-bottom: 4px; }
@@ -3074,7 +3082,19 @@
     var per = an[String(n)] || {}, ks = Object.keys(per).sort(), all = [0, 0, 0], held = ks.length > 1;
     ks.forEach(function(k) { var a = per[k]; all[0] += a[0]; all[1] += a[1]; all[2] = Math.round((all[2] + a[2]) * 100) / 100; if (a[2] <= 0) held = false; });
     if (!(all[0] + all[1])) return '';
+    if (held && all[0] + all[1] >= 40) shProven.push({ name: 'Every game, ' + n + '+ points better', rec: all, min: n });
     return '<div class="sh-ang' + (held ? ' sh-ang-ok' : '') + '">Backtest, every game ' + n + '+ points better: ' + shWLU(all) + (held ? ' · <b>up every season</b>' : ' · not up every season') + '</div>';
+  }
+  var shProven = [];
+  // Chris, Dec 20 ("I need this to be simplified"): one answer on top, the same rule as the Telegram calls: PLAY only when an
+  // angle that made money every season (40+ bets) backs the better number; 1 unit with 2+ such angles or 1.5+ past the
+  // angle's minimum, else 1/2 unit. The math and every backtest line sit under Why.
+  function shVerdict(label, bet, edge, proven) {
+    if (!(edge > 0)) return { play: false, html: '<div class="sh-vd sh-vd-pass"><b>PASS</b> · ' + label + ': no better number than the baseline.</div>' };
+    if (!proven.length) return { play: false, html: '<div class="sh-vd sh-vd-pass"><b>PASS</b> · ' + label + ': ' + escHtml(bet) + ' is ' + edge + ' better than the baseline, but no angle at that size has made money every season.</div>' };
+    var big = proven.length >= 2 || proven.some(function(r) { return edge >= r.min + 1.5; });
+    return { play: true, html: '<div class="sh-vd sh-vd-play"><b>PLAY</b> · ' + escHtml(bet) + ' · ' + (big ? '1 unit' : '\u00bd unit') +
+      '<span class="sh-why">' + edge + ' better than the baseline. Why: ' + proven.map(function(r) { return escHtml(r.name) + ' (' + r.rec[0] + '-' + r.rec[1] + ', ' + (r.rec[2] >= 0 ? '+' : '') + r.rec[2].toFixed(1) + 'u)'; }).join('; ') + '</span></div>' };
   }
   function shCalcOut(g) {
     var hand = shCalc.hand || !g, sp = shDoc.sport;
@@ -3086,22 +3106,31 @@
     if (mins != null && mins < half) f = Math.max(0, mins) / half;   // later in the 2nd half: the baseline shrinks with the clock (rough)
     var home = hand ? 'Home' : shName(g.team), away = hand ? 'Away' : shName(g.opp), out = '';
     if (f < 1) out += '<p class="sh-note">' + (mins) + ' minutes left: the baseline is cut to ' + Math.round(100 * f) + '% of the 2nd half (a rough guide; exact at halftime).</p>';
+    var tops = [];
     if (ls != null && base != null) {
       var rog = ls + (sh - sa), b = Math.round(base * f * 2) / 2, e = Math.round((rog - b) * 10) / 10;   // + = home gets a better number
       var who = e > 0 ? home : away, ee = Math.abs(e);
+      shProven = [];
+      var sideHtml = (e !== 0 ? shAngleFor('side', ee) : '') + shListHits(g, e > 0 ? (g && g.team) : (g && g.opp), 'side', ee);
+      tops.push(shVerdict('Spread', who + ' ' + shNum(e > 0 ? rog : -rog, true) + ' (rest of the game)', ee, e !== 0 ? shProven : []));
       out += '<div class="sh-cres"><b>Spread, rest of the game:</b> ' + escHtml(home) + ' ' + shNum(rog, true) + ' (' + escHtml(away) + ' ' + shNum(-rog, true) + ') vs the baseline ' + escHtml(home) + ' ' + shNum(b, true) + '<br>' +
         (e === 0 ? 'Same as the baseline: no edge either way.' : '<span class="sh-good">' + escHtml(who) + ' gets ' + ee + ' point' + (ee === 1 ? '' : 's') + ' better</span> than the baseline (' + escHtml(e > 0 ? away : home) + ' is ' + ee + ' worse).') +
-        (e !== 0 ? shAngleFor('side', ee) : '') + shListHits(g, e > 0 ? (g && g.team) : (g && g.opp), 'side', ee) + '</div>';
+        sideHtml + '</div>';
     }
     if (lt != null && btot != null) {
       var rt = lt - (sa + sh), bt = Math.round(btot * f * 2) / 2, et = Math.round((rt - bt) * 10) / 10;   // + = the Under gets a better number
       var side = et > 0 ? 'Under' : 'Over', etv = Math.abs(et);
+      shProven = [];
+      var totHtml = (et !== 0 ? shAngleFor(side.toLowerCase(), etv) : '') + shListHits(g, null, side.toLowerCase(), etv);
+      tops.push(shVerdict('Total', side + ' ' + shNum(rt) + ' (rest of the game)', etv, et !== 0 ? shProven : []));
       out += '<div class="sh-cres"><b>Total, rest of the game:</b> ' + shNum(rt) + ' vs the baseline ' + shNum(bt) + '<br>' +
         (et === 0 ? 'Same as the baseline: no edge either way.' : '<span class="sh-good">The ' + side + ' gets ' + etv + ' point' + (etv === 1 ? '' : 's') + ' better</span> than the baseline (the ' + (et > 0 ? 'Over' : 'Under') + ' is ' + etv + ' worse).') +
-        (et !== 0 ? shAngleFor(side.toLowerCase(), etv) : '') + shListHits(g, null, side.toLowerCase(), etv) + '</div>';
+        totHtml + '</div>';
     }
-    if (!out) out = '<p class="sh-note">Enter the live spread and / or the live total.</p>';
-    return out + '<p class="sh-note">Bet at the book\u2019s price; check it\u2019s close to -110 (the backtest graded the halftime price).</p>';
+    if (!tops.length) return out + '<p class="sh-note">Enter the live spread and / or the live total.</p>';
+    return '<div class="sh-vds">' + tops.map(function(t) { return t.html; }).join('') + '</div>' +
+      '<details class="sh-whyd"><summary>Why: the math and the backtest</summary>' + out +
+      '<p class="sh-note">Only a line marked <b>up every season</b> (40+ bets) makes a PLAY. Bet at the book\u2019s price; check it\u2019s close to -110 (the backtest graded the halftime price).</p></details>';
   }
   function shListHits(g, side, m, edge) {   // today's lists on this game that the number backs
     if (!g || shCalc.hand) return '';
@@ -3114,6 +3143,7 @@
     return hits.map(function(x) {   // the list's own better-number record, every season (Backtest)
       var b = (shDoc.backtest || {})[x.list] || {}, ks = Object.keys(b).filter(function(k) { return k !== 'last 30 days'; }), all = [0, 0, 0], held = ks.length > 1;
       ks.forEach(function(k) { var a = b[k].bn || [0, 0, 0]; all[0] += a[0]; all[1] += a[1]; all[2] = Math.round((all[2] + a[2]) * 100) / 100; if (a[2] <= 0) held = false; });
+      if (held && all[0] + all[1] >= 40) shProven.push({ name: (SH_HEAD[x.list] || [x.list])[0].replace(' today', ''), rec: all, min: 0.5 });
       return '<div class="sh-ang' + (held ? ' sh-ang-ok' : '') + '">On today\u2019s ' + escHtml((SH_HEAD[x.list] || [x.list])[0].replace(' today', '')) + ' list (' + escHtml(shName(x.team)) + '), at a better number: ' + shWLU(all) + (held ? ' · <b>up every season</b>' : ' · not up every season') + '</div>';
     }).join('');
   }
