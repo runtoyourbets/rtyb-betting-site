@@ -42788,12 +42788,13 @@
    "sel": "home",
    "sport": "nhl",
    "start": "2026-12-20T00:00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Plus",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nhl|2026020570|game|ml|away": {
    "against": 0,
@@ -42839,13 +42840,14 @@
    "sel": "away",
    "sport": "nhl",
    "start": "2026-12-20T00:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.7692
   },
   "nhl|2026020571|1p|btts|lo": {
    "against": 0,
@@ -43053,14 +43055,15 @@
    "sel": "hi",
    "sport": "nhl",
    "start": "2026-12-20T00:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Rider",
     "Hot",
     "Home Cooking"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.8696
   },
   "nhl|2026020573|game|ml|home": {
    "against": 0,
@@ -43106,13 +43109,14 @@
    "sel": "home",
    "sport": "nhl",
    "start": "2026-12-20T00:00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Rider",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nhl|2026020574|game|ats|home": {
    "against": 0,
@@ -43157,12 +43161,127 @@
    "sel": "home",
    "sport": "nhl",
    "start": "2026-12-20T00:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Plus",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.4651
+  },
+  "nhl|2026020575|1p|total|hi": {
+   "against": 0,
+   "agree": 8,
+   "align": "Aligned",
+   "away": "SJ",
+   "close": {
+    "line": 1.5,
+    "price": -175
+   },
+   "clv": 0.0109,
+   "clv_line": 0.0,
+   "date": "2026-12-19",
+   "evidence": [
+    "E4",
+    "E1",
+    "E3",
+    "E6",
+    "E1",
+    "E3",
+    "E2",
+    "E8"
+   ],
+   "evidence_against": [],
+   "for": 9,
+   "game": "2026020575",
+   "home": "VAN",
+   "id": "nhl|2026020575|1p|total|hi",
+   "line": 1.5,
+   "lines": [
+    "SJ 1P total, 6 straight O",
+    "SJ 1P total, leans O 24 of 38",
+    "SJ 1P total, Last 10 90% (9-1) +4.96u"
+   ],
+   "mkt": "total",
+   "net": 9,
+   "other": null,
+   "pick": "1P Over 1.5",
+   "posted": "2026-12-19T05:05Z",
+   "price": -167,
+   "says": [
+    "SJ has gone Over in 6 straight 1st periods.",
+    "SJ has gone Over in the 1st period in 24 of 38 this season.",
+    "VAN has gone Over in the 1st period in 23 of 35 this season.",
+    "Matchup: both teams lean Over in the 1st period (Fireworks).",
+    "SJ has gone Over in the 1st period in 9 of its last 10 (90%).",
+    "VAN has gone Over in the 1st period in 7 of its last 10 (70%).",
+    "SJ has gone Over in the 1st period in 14 of 20 on the road.",
+    "Season scoring averages project 2.2 in the 1st period, against a total of 1.5."
+   ],
+   "seg": "1p",
+   "sel": "hi",
+   "sport": "nhl",
+   "start": "2026-12-20T03:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Rider",
+    "Hot",
+    "Road Weary"
+   ],
+   "tier": "A"
+  },
+  "nhl|2026020575|game|ml|away": {
+   "against": 0,
+   "agree": 4,
+   "align": "Aligned",
+   "away": "SJ",
+   "close": {
+    "line": null,
+    "price": -160
+   },
+   "clv": 0.0075,
+   "date": "2026-12-19",
+   "evidence": [
+    "E1",
+    "E5",
+    "E4",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "2026020575",
+   "home": "VAN",
+   "id": "nhl|2026020575|game|ml|away",
+   "line": null,
+   "lines": [
+    "VAN GAME ml, season badge 19% (7-30) +6.90u",
+    "League: Back big favorites 69% (170-75) +11.40u",
+    "SJ GAME ml, 3 straight W"
+   ],
+   "mkt": "ml",
+   "net": 6,
+   "other": null,
+   "pick": "SJ Game ML",
+   "posted": "2026-12-19T05:05Z",
+   "price": -155,
+   "says": [
+    "VAN has won in just 7 of 37 this season (19%).",
+    "League trend: backing big favorites is 170-75 (69%) this season.",
+    "VAN has won in just 1 of its last 10 (10%).",
+    "SJ has won 3 straight games."
+   ],
+   "seg": "game",
+   "sel": "away",
+   "sport": "nhl",
+   "start": "2026-12-20T03:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "A"
   }
  },
  "v": 2

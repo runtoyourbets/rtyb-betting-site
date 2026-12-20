@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-20T02:43Z",
+ "fetched": "2026-12-20T03:03Z",
  "days": {
   "2026-12-19": [
    {
@@ -71,20 +71,20 @@
     }
    },
    {
-    "away": "TB",
-    "home": "TOR",
+    "away": "DAL",
+    "home": "WPG",
     "start": "2026-12-20T00:00:00.000Z",
     "ag": {
-     "name": "Dennis Hildeby",
+     "name": "Jake Oettinger",
      "status": "confirmed",
-     "news": "Hildeby will start Saturday in Toronto.",
-     "src": "Terry Koshan"
+     "news": "Oettinger will start in Winnipeg on Saturday.",
+     "src": "Mike Heika"
     },
     "hg": {
-     "name": "Anthony Stolarz",
+     "name": "Stuart Skinner",
      "status": "confirmed",
-     "news": "Stolarz will start on Saturday vs. Tampa Bay.",
-     "src": "Dave McCarthy"
+     "news": "Skinner will start vs. Dallas on Saturday.",
+     "src": "Jamie Thomas"
     }
    },
    {
@@ -105,20 +105,20 @@
     }
    },
    {
-    "away": "DAL",
-    "home": "WPG",
+    "away": "TB",
+    "home": "TOR",
     "start": "2026-12-20T00:00:00.000Z",
     "ag": {
-     "name": "Jake Oettinger",
+     "name": "Dennis Hildeby",
      "status": "confirmed",
-     "news": "Oettinger will start in Winnipeg on Saturday.",
-     "src": "Mike Heika"
+     "news": "Hildeby will start Saturday in Toronto.",
+     "src": "Terry Koshan"
     },
     "hg": {
-     "name": "Stuart Skinner",
+     "name": "Anthony Stolarz",
      "status": "confirmed",
-     "news": "Skinner will start vs. Dallas on Saturday.",
-     "src": "Jamie Thomas"
+     "news": "Stolarz will start on Saturday vs. Tampa Bay.",
+     "src": "Dave McCarthy"
     }
    },
    {
