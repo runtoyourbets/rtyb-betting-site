@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-20T20:33Z",
+ "fetched": "2026-12-20T20:53Z",
  "days": {
   "2026-12-20": [
    {
@@ -175,23 +175,6 @@
     }
    },
    {
-    "away": "CBJ",
-    "home": "PHI",
-    "start": "2026-12-22T00:00:00.000Z",
-    "ag": {
-     "name": "Jet Greaves",
-     "status": "projected",
-     "news": null,
-     "src": null
-    },
-    "hg": {
-     "name": "Joseph Woll",
-     "status": "projected",
-     "news": null,
-     "src": null
-    }
-   },
-   {
     "away": "STL",
     "home": "FLA",
     "start": "2026-12-22T00:00:00.000Z",
@@ -203,6 +186,23 @@
     },
     "hg": {
      "name": "Jacob Markstrom",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
+    "away": "CBJ",
+    "home": "PHI",
+    "start": "2026-12-22T00:00:00.000Z",
+    "ag": {
+     "name": "Jet Greaves",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Joseph Woll",
      "status": "projected",
      "news": null,
      "src": null

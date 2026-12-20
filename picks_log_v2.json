@@ -17118,6 +17118,60 @@
    "tier": "B",
    "units": 0.9091
   },
+  "ncaab|401919766|game|total|hi": {
+   "against": 0,
+   "agree": 5,
+   "align": "Mixed",
+   "away": "fairleigh-dickinson-knights",
+   "close": {
+    "line": 149.0,
+    "price": -105
+   },
+   "clv": -0.0093,
+   "clv_line": -1.5,
+   "date": "2026-12-20",
+   "evidence": [
+    "E1",
+    "E3",
+    "E1",
+    "E3",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "401919766",
+   "home": "nebraska-cornhuskers",
+   "id": "ncaab|401919766|game|total|hi",
+   "line": 150.5,
+   "lines": [
+    "FDU GAME total, season badge 70% (7-3) +3.52u",
+    "FDU GAME total, Last 10 70% (7-3) +3.52u",
+    "NEB GAME total, leans O 8 of 12"
+   ],
+   "mkt": "total",
+   "net": 6,
+   "other": null,
+   "pick": "Game Over 150.5",
+   "posted": "2026-12-20T05:07Z",
+   "price": -109,
+   "says": [
+    "FDU has gone Over in 7 of 10 this season (70%).",
+    "NEB has gone Over in 8 of 12 this season.",
+    "Matchup: both teams lean Over (Fireworks).",
+    "FDU has gone Over in 7 of its last 10 (70%).",
+    "NEB has gone Over in 7 of its last 10 (70%)."
+   ],
+   "seg": "game",
+   "sel": "hi",
+   "sport": "ncaab",
+   "start": "2026-12-20T21:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Hot"
+   ],
+   "tier": "A"
+  },
   "ncaab|401919790|game|total|lo": {
    "against": 0,
    "agree": 5,
@@ -19462,12 +19516,13 @@
    "sel": "away",
    "sport": "ncaab",
    "start": "2026-12-20T18:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "ncaab|401920910|game|total|lo": {
    "against": 0,
@@ -19516,12 +19571,13 @@
    "sel": "lo",
    "sport": "ncaab",
    "start": "2026-12-20T18:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Under",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "ncaab|401920919|1h|ats|home": {
    "against": 0,
@@ -22157,14 +22213,15 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-20T19:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Rider",
     "Hot",
     "Road Weary"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.9091
   },
   "ncaab|401922034|1h|total|lo": {
    "against": 0,
@@ -30840,6 +30897,113 @@
    "status": "pending",
    "tags": [
     "Under",
+    "Due"
+   ],
+   "tier": "B"
+  },
+  "nfl|401873135|1h|ats|away": {
+   "against": 0,
+   "agree": 6,
+   "align": "Aligned",
+   "away": "nyj",
+   "close": {
+    "line": -2.5,
+    "price": -120
+   },
+   "clv": 0.0576,
+   "clv_line": -1.0,
+   "date": "2026-12-20",
+   "evidence": [
+    "E1",
+    "E4",
+    "E5",
+    "E1",
+    "E2",
+    "E7"
+   ],
+   "evidence_against": [],
+   "for": 9,
+   "game": "401873135",
+   "home": "ari",
+   "id": "nfl|401873135|1h|ats|away",
+   "line": -3.5,
+   "lines": [
+    "NYJ 1H ats, season badge 77% (10-3) +6.15u",
+    "NYJ 1H ats, 6 straight W",
+    "League: Fade big underdogs 58% (62-44) +13.40u"
+   ],
+   "mkt": "ats",
+   "net": 9,
+   "other": null,
+   "pick": "NYJ 1H Spread -3.5",
+   "posted": "2026-12-18T20:21Z",
+   "price": 105,
+   "says": [
+    "NYJ has covered the 1st-half spread in 10 of 13 this season (77%).",
+    "NYJ has covered 6 straight 1st-half spreads.",
+    "League trend: fading big underdogs is 62-44 (58%) this season.",
+    "ARI has failed to cover the 1st-half spread in 9 of 13 this season.",
+    "Matchup: NYJ usually covers the 1st half and ARI usually doesn't (Mismatch).",
+    "Due: league-wide, 1st half road teams have hit 20% last week, against 44% on the season."
+   ],
+   "seg": "1h",
+   "sel": "away",
+   "sport": "nfl",
+   "start": "2026-12-20T21:05Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider",
+    "Due"
+   ],
+   "tier": "A"
+  },
+  "nfl|401873135|1q|ats|home": {
+   "against": 0,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "nyj",
+   "close": {
+    "line": 0.5,
+    "price": -134
+   },
+   "clv": 0.0151,
+   "clv_line": 0.0,
+   "date": "2026-12-20",
+   "evidence": [
+    "E5",
+    "E1",
+    "E7"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401873135",
+   "home": "ari",
+   "id": "nfl|401873135|1q|ats|home",
+   "line": 0.5,
+   "lines": [
+    "League: Back home underdogs 59% (47-33) +6.76u",
+    "ARI 1Q ats, leans W 8 of 13",
+    "Due: league 1Q ats home 40% lately vs 53% season"
+   ],
+   "mkt": "ats",
+   "net": 4,
+   "other": null,
+   "pick": "ARI 1Q Spread +0.5",
+   "posted": "2026-12-18T20:21Z",
+   "price": -126,
+   "says": [
+    "League trend: backing home underdogs is 47-33 (59%) this season.",
+    "ARI has covered the 1st-quarter spread in 8 of 13 this season.",
+    "Due: league-wide, 1st quarter home teams have hit 40% last week, against 53% on the season."
+   ],
+   "seg": "1q",
+   "sel": "home",
+   "sport": "nfl",
+   "start": "2026-12-20T21:05Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
     "Due"
    ],
    "tier": "B"
@@ -44416,13 +44580,14 @@
    "sel": "away",
    "sport": "nhl",
    "start": "2026-12-20T18:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.9091
   },
   "nhl|2026020576|1p|total|hi": {
    "against": 0,
@@ -44471,7 +44636,7 @@
    "sel": "hi",
    "sport": "nhl",
    "start": "2026-12-20T18:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Rider",
@@ -44479,7 +44644,8 @@
     "Fresh",
     "Home Cooking"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.7576
   }
  },
  "v": 2
