@@ -16780,12 +16780,13 @@
    "sel": "home",
    "sport": "ncaab",
    "start": "2026-12-20T18:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "ncaab|401919051|1h|total|hi": {
    "against": 0,
@@ -23021,12 +23022,13 @@
    "sel": "home",
    "sport": "ncaab",
    "start": "2026-12-20T18:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "ncaab|401923318|1h|ats|home": {
    "against": 0,
