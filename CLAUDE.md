@@ -994,7 +994,7 @@ a soft purple band (`--title-bg`) across the top with the title in label style
   big slate (8+ games) up to 3 Anchors and 2 Trifectas, no leg twice inside a kind. Each kind has its color (Anchor purple,
   Trifecta green, 10xer gold, Game Script orange, the Wheel the Stacked purple-to-gold edge).
 - Cards (Chris, Dec 17 night): "Anchor | Two-Team Parlay", the price and "Bet $100 to win $X", each leg's segment chip,
-  team logo(s) (parlays.logo) and bet, the price. No win-chance line, no reason line, no one-liner, no Free badge.
+  team logo(s) (parlays.logo) and bet, the price. No "Best Bet" tag on legs (Chris, Dec 20). No win-chance line, no reason line, no one-liner, no Free badge.
 - A sport page: the source line, "How do you parlay?" tiles (the five, an info circle each with the persona-style
   write-up; a tile filters the cards to that kind), "Bet by persona" pills (Stacked · All · the seven; a persona with
   nothing tonight grayed): each set is rebuilt from that persona's legs only (parlays.sets_of); then the five bettors'

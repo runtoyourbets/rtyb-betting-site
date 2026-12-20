@@ -369,7 +369,7 @@ def logo(sport, slug, root):
 
 def leg_html(sport, l, root):
     seg = SEG_CHIP.get(l['seg'], (l['seg'] or '').upper())
-    star = ' <span class="pl-bb">Best Bet</span>' if l['bb'] else ''
+    star = ''   # no Best Bet tag on parlay legs (Chris, Dec 20); a Best Bets leg still leads the order
     sp = l.get('sport_obj') or REG.get(l.get('sport')) or sport
     lg = logo(sp, l[l['side']], root) if l.get('side') else logo(sp, l['away'], root) + logo(sp, l['home'], root)
     lab = f'<span class="pl-sp">{esc(l["sp_label"])}</span>' if l.get('sp_label') else ''
