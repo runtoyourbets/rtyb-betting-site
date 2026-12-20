@@ -1059,6 +1059,14 @@ a soft purple band (`--title-bg`) across the top with the title in label style
   Due lists, with list pills (counts; green = made money every backtest season); each row leads with the bet in words ("Raptors 2H +4
   fading Rockets", "2H Under 68"), the matchup under it (away @ home), the lines from the listed team's side, a Conflict chip when the
   same game sits on lists pointing opposite ways.
+  Better number (Chris, Dec 20): grade() returns the edge (points the halftime line beat the baseline for the list's side); tally
+  splits bn / wn. Backtest: the money is in the better number (the line moved AGAINST the side), never "line agreed" (dropped).
+  Tabs: Today (each row: "At halftime: bet only if X's 2nd-half line is better than -9"), Better number angles (every game, no
+  list, N = 1-4 points better; second_half.angles; green = up every season: College Basketball Under 3+/4+, NBA Under 1+/2+ and
+  side 4+, College Football Over 1+/2+ and side 2-4+; NFL none), Leaders (second_half.leaders: teams' 2H ATS / O/U vs the real
+  line by season, college conferences' 2H O/U in conference games). Tested Dec 20: team leaders don't carry season to season
+  (College Basketball -38u / -40u); College Basketball conference total leans held within a season (Dec-Jan -> Feb-Mar
+  149-115 +16.1u), College Football's didn't. The halftime line is the morning-after capture (breaks.json), so live use is by hand.
   First run (Dec 19): the tendency lists lose in every sport (the market prices 2H tendencies); College Basketball Due: Under
   was up both seasons (390-334 +8.1u, 27-16 +7.5u). Next: process vs luck from half play-by-play (SportsDataverse / nflverse
   in a separate slow job), saving every line snapshot with a timestamp, the opener pinned to one book, Phase 4 ratings, Phase 5

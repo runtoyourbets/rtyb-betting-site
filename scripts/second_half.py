@@ -228,6 +228,7 @@ def grade(spot, r):
         res = r['ats'] if back else {'W': 'L', 'L': 'W', 'P': 'P'}[r['ats']]
         price = r['price'] if back else r['oprice']
         agree = None if r['base'] is None else ((r['line'] < r['base']) if back else (r['line'] > r['base']))
+        edge = None if r['base'] is None else ((r['line'] - r['base']) if back else (r['base'] - r['line']))
     else:
         if r['tot'] is None or not r.get('ou'):
             return None
@@ -235,8 +236,9 @@ def grade(spot, r):
         res = 'P' if r['ou'] == 'P' else ('W' if (r['ou'] == 'O') == over else 'L')
         price = r['po'] if over else r['pu']
         agree = None if r['btot'] is None else ((r['tot'] > r['btot']) if over else (r['tot'] < r['btot']))
+        edge = None if r['btot'] is None else ((r['btot'] - r['tot']) if over else (r['tot'] - r['btot']))
     u = pay(price) if res == 'W' else (-1.0 if res == 'L' else 0.0)
-    return res, round(u, 2), agree
+    return res, round(u, 2), agree, (round(edge, 1) if edge is not None else None)
 
 
 def tally(graded):
@@ -244,8 +246,14 @@ def tally(graded):
     l = sum(1 for g in graded if g[0] == 'L')
     p = sum(1 for g in graded if g[0] == 'P')
     ag = [g[2] for g in graded if g[2] is not None]
-    return {'w': w, 'l': l, 'p': p, 'u': round(sum(g[1] for g in graded), 2),
-            'clv': round(100 * sum(ag) / len(ag)) if ag else None, 'clv_n': len(ag)}
+    out = {'w': w, 'l': l, 'p': p, 'u': round(sum(g[1] for g in graded), 2),
+           'clv': round(100 * sum(ag) / len(ag)) if ag else None, 'clv_n': len(ag)}
+    # Dec 20 (Chris): the halftime number vs the baseline. Better = the 2nd-half line gave the list's side more than the
+    # baseline (the line moved AGAINST it); the backtest says that's where the money is, not where the line "agreed".
+    for k, f in (('bn', lambda e: e > 0), ('wn', lambda e: e < 0)):
+        gs = [g for g in graded if len(g) > 3 and g[3] is not None and f(g[3])]
+        out[k] = [sum(1 for g in gs if g[0] == 'W'), sum(1 for g in gs if g[0] == 'L'), round(sum(g[1] for g in gs), 2)]
+    return out
 
 
 def by_team(rs):
@@ -278,6 +286,56 @@ def backtest(key, rs, s):
         for lst in LISTS:
             res[lst]['last 30 days'] = tally([g for d, l, g in recent if l == lst and d > cut])
     return res
+
+
+THRESH = (1, 2, 3, 4)
+
+
+def angles(key, rs):
+    """Every game, no list: bet the side or total whenever the halftime number is N+ points better than the baseline
+    (Chris, Dec 20). {market: {N: {season: [w, l, u]}}}; market side | over | under."""
+    out = {m: {n: defaultdict(lambda: [0, 0, 0.0]) for n in THRESH} for m in ('side', 'over', 'under')}
+    for r in rs:
+        if not r['final']:
+            continue
+        cand = []
+        if r['real'] and r['base'] is not None and r.get('ats'):
+            cand.append(('side', 'back', r['line'] - r['base']))
+        if r['side'] == 'home' and r['tot'] is not None and r['btot'] is not None and r.get('ou'):
+            cand += [('over', 'over', r['btot'] - r['tot']), ('under', 'under', r['tot'] - r['btot'])]
+        for m, lst, e in cand:
+            g = None
+            for n in THRESH:
+                if e >= n:
+                    g = g or grade({'list': lst}, r)
+                    if g and g[0] in 'WL':
+                        t = out[m][n][r['season']]
+                        t[0 if g[0] == 'W' else 1] += 1
+                        t[2] = round(t[2] + g[1], 2)
+    return {m: {str(n): dict(v) for n, v in d.items()} for m, d in out.items()}
+
+
+def leaders(key, rs):
+    """Teams (and college conferences) against the real 2nd-half line, each season: who the halftime number misses."""
+    doc = _read(os.path.join(ROOT, SPORTS[key], 'data.json'), {}) or {}
+    conf = {t: (v or {}).get('conference') for t, v in (doc.get('teams') or {}).items()}
+    T = defaultdict(lambda: defaultdict(lambda: [0, 0]))
+    C = defaultdict(lambda: defaultdict(lambda: [0, 0]))
+    for r in rs:
+        if not (r['final'] and r['real']):
+            continue
+        if r.get('ats') in ('W', 'L'):
+            T[(r['team'], 'ats')][r['season']][0 if r['ats'] == 'W' else 1] += 1
+        if r.get('ou') in ('O', 'U') and r['tot'] is not None:
+            T[(r['team'], 'ou')][r['season']][0 if r['ou'] == 'O' else 1] += 1
+            c = conf.get(r['team'])
+            if r['side'] == 'home' and c and c == conf.get(r['opp']):
+                C[c][r['season']][0 if r['ou'] == 'O' else 1] += 1
+    teams = {'ats': [], 'ou': []}
+    for (t, m), v in T.items():
+        teams[m].append({'team': t, 'conf': conf.get(t), 'seasons': dict(v)})
+    confs = [{'conf': c, 'seasons': dict(v)} for c, v in C.items()] if key in ('ncaab', 'ncaaf') else []
+    return {'teams': teams, 'confs': confs}
 
 
 def today_spots(key, rs, s, now):
@@ -330,18 +388,18 @@ def log_update(key, spots, rs, now):
                 g = grade(sp, r)
                 sp['res'] = g[0] if g else None
                 if g:
-                    sp['u'], sp['agree'] = g[1], g[2]
+                    sp['u'], sp['agree'], sp['edge'] = g[1], g[2], g[3]
                 sp['line2h'], sp['tot2h'], sp['half'], sp['m2'], sp['t2'] = r['line'], r['tot'], r['half'], r['m2'], r['t2']
     # drop never-started spots from a day the slate dropped them (a line pulled), keep the rest
     os.makedirs(OUT, exist_ok=True)
     with open(path, 'w', encoding='utf-8') as fh:
         json.dump(log, fh, separators=(',', ':'))
-    graded = [(sp['res'], sp.get('u', 0), sp.get('agree')) for lst in days.values() for sp in lst if sp.get('res')]
+    graded = [(sp['res'], sp.get('u', 0), sp.get('agree'), sp.get('edge')) for lst in days.values() for sp in lst if sp.get('res')]
     by = defaultdict(list)
     for lst in days.values():
         for sp in lst:
             if sp.get('res'):
-                by[sp['list']].append((sp['res'], sp.get('u', 0), sp.get('agree')))
+                by[sp['list']].append((sp['res'], sp.get('u', 0), sp.get('agree'), sp.get('edge')))
     recent = sorted((sp for lst in days.values() for sp in lst), key=lambda x: (x['d'], x.get('st') or ''), reverse=True)[:60]
     return {'overall': tally(graded), 'lists': {k: tally(v) for k, v in by.items()}, 'recent': recent}
 
@@ -368,6 +426,7 @@ def build_sport(key, now=None):
            'day': now.astimezone(ET).date().isoformat(), 'weekly': key in WEEKLY, 'settings': s,
            'lists': LIST_NAME, 'spots': spots, 'profiles': prof, 'names': names(key),
            'backtest': backtest(key, rs, s), 'log': log_update(key, spots, rs, now),
+           'angles': angles(key, rs), 'leaders': leaders(key, rs),
            'games': {'final': sum(1 for r in rs if r['final']) // 2,
                      'real_line': sum(1 for r in rs if r['final'] and r['real']) // 2}}
     os.makedirs(OUT, exist_ok=True)

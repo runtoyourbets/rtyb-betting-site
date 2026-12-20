@@ -365,6 +365,10 @@
   .sh-lists button.sh-won { border-color: var(--good, #4ADE80); }
   .sh-lists button[aria-pressed="true"] { color: var(--text); box-shadow: inset 0 0 0 1px var(--accent); border-color: var(--accent); }
   .sh-how { margin: 2px 0 0; font-size: 0.88rem; }
+  .sh-beat { margin-top: 6px; font-size: 0.85rem; }
+  .sh-beat b { color: var(--good, #4ADE80); font-weight: 600; }
+  .sh-held td { background: rgba(74,222,128,0.06); }
+  .sh-h3 { margin: 14px 0 4px; font-size: 0.98rem; }
   .sh-badge { color: var(--good, #4ADE80) !important; border: 1px solid var(--good, #4ADE80); border-radius: 999px; padding: 1px 8px; font-size: 0.72rem !important; }
   .sh-bet { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; font-size: 1.05rem; margin-bottom: 4px; }
   .sh-bet b { font-weight: 600; }
@@ -2858,8 +2862,9 @@
     if (!t || !(t.w + t.l)) return '-';
     var n = t.w + t.l, p = 100 * t.w / n;
     return '<span class="' + (p >= 52.4 ? 'sh-good' : 'sh-bad') + '">' + t.w + '-' + t.l + (t.p ? '-' + t.p : '') + ' (' + p.toFixed(1) + '%)</span> ' +
-      '<span class="' + (t.u >= 0 ? 'sh-good' : 'sh-bad') + '">' + (t.u >= 0 ? '+' : '') + t.u.toFixed(1) + 'u</span>' + (t.clv != null ? ' · line agreed ' + t.clv + '%' : '');
+      '<span class="' + (t.u >= 0 ? 'sh-good' : 'sh-bad') + '">' + (t.u >= 0 ? '+' : '') + t.u.toFixed(1) + 'u</span>';
   }
+  function shWLU(a) { if (!a || !(a[0] + a[1])) return '-'; var n = a[0] + a[1]; return a[0] + '-' + a[1] + ' (' + Math.round(100 * a[0] / n) + '%) <span class="' + (a[2] >= 0 ? 'sh-good' : 'sh-bad') + '">' + (a[2] >= 0 ? '+' : '') + a[2].toFixed(1) + 'u</span>'; }
   function shName(slug) { var n = (shDoc.names || {})[slug]; return n ? n[0] : slug; }
   function shWhen(x) { try { return new Date(x.st).toLocaleString('en-US', { timeZone: 'America/New_York', weekday: shDoc.weekly ? 'short' : undefined, hour: 'numeric', minute: '2-digit' }) + ' ET'; } catch (e) { return ''; } }
   function shProfile(p) {
@@ -2897,6 +2902,17 @@
     }
     return '<b>2H ' + (/over/.test(x.list) ? 'Over ' : 'Under ') + shNum(x.btot) + '</b><span class="sh-why">' + escHtml(shName(x.team)) + '</span>';
   }
+  // the number to beat at halftime (Chris, Dec 20): bet only when the 2nd-half line is better than the baseline
+  function shBeat(x) {
+    if (/back|fade/.test(x.list)) {
+      if (x.base == null) return '';
+      var fade = /fade/.test(x.list), side = fade ? x.opp : x.team, b = fade ? -x.base : x.base;
+      return 'At halftime: bet only if ' + escHtml(shName(side)) + '’s 2nd-half line is better than <b>' + shNum(b, true) + '</b> (e.g. ' + shNum(b + 1, true) + ' or more). Same or worse: pass.';
+    }
+    if (x.btot == null) return '';
+    var o = /over/.test(x.list);
+    return 'At halftime: bet only if the 2nd-half total is ' + (o ? 'below' : 'above') + ' <b>' + shNum(x.btot) + '</b> (e.g. ' + shNum(o ? x.btot - 1 : x.btot + 1) + '). Same or worse: pass.';
+  }
   function shMatch(x) {
     if (x.ha === 'neutral') return escHtml(shName(x.team)) + ' vs ' + escHtml(shName(x.opp)) + ' (neutral)';
     var away = x.ha === 'home' ? x.opp : x.team, home = x.ha === 'home' ? x.team : x.opp;
@@ -2932,6 +2948,7 @@
         out += '<div class="sh-row" data-i="' + i + '"><div class="sh-bet">' + shBet(x) + (clash(x) ? '<span class="sh-clash">Conflict: this game is on another list the other way</span>' : '') + '</div>' +
           '<div class="sh-top"><span>' + shMatch(x) + '</span><span>' + escHtml(shWhen(x)) + '</span></div>' +
           '<div class="sh-lines"><div><span>Game (' + escHtml(shName(x.team)) + ')</span>' + shNum(x.gline, true) + ' · ' + shNum(x.gtot) + '</div><div><span>1st Half (' + escHtml(shName(x.team)) + ')</span>' + shNum(x.line1h, true) + ' · ' + shNum(x.tot1h) + '</div><div><span>2H baseline (' + escHtml(shName(x.team)) + ')</span>' + shNum(x.base, true) + ' · ' + shNum(x.btot) + '</div></div>' +
+          '<div class="sh-beat">' + shBeat(x) + '</div>' +
           '<div class="sh-rec">' + escHtml(shName(x.team)) + ' 2H ' + (ats ? 'ATS' : 'O/U') + ': season <b>' + shRec(r.season) + '</b> · last 10 <b>' + shRec(r.l10) + '</b> · last 5 <b>' + shRec(r.l5) + '</b> · before that <b>' + shRec(r.rest) + '</b> · avg ' + shNum(r.season[3], true) + (ats ? ' vs line' : ' vs total') + '</div>' +
           '<div class="sh-more">' + shProfile(p) + '</div></div>';
       });
@@ -2940,11 +2957,62 @@
   }
   function shBacktest() {
     var bt = shDoc.backtest || {}, names = shDoc.lists || {};
-    var seasons = {}; Object.keys(bt).forEach(function(l) { Object.keys(bt[l]).forEach(function(s) { seasons[s] = 1; }); });
-    var ss = Object.keys(seasons).sort(function(a, b) { return a === 'last 30 days' ? 1 : b === 'last 30 days' ? -1 : a < b ? -1 : 1; });
-    return '<p class="sh-note">Every past day, each list built only from the games before it, graded at the real 2nd-half line and price. At -110 a list needs 52.4% to break even. "Line agreed": how often the halftime line sat past the baseline the list\u2019s way (closing line value).</p>' +
-      '<div class="sh-scroll"><table class="sh-tbl"><tr><th>List</th>' + ss.map(function(s) { return '<th>' + escHtml(s) + '</th>'; }).join('') + '</tr>' +
-      Object.keys(bt).map(function(l) { return '<tr><td>' + escHtml(names[l] || l) + '</td>' + ss.map(function(s) { return '<td>' + shTally(bt[l][s]) + '</td>'; }).join('') + '</tr>'; }).join('') + '</table></div>';
+    var seasons = {}; Object.keys(bt).forEach(function(l) { Object.keys(bt[l]).forEach(function(s) { if (s !== 'last 30 days') seasons[s] = 1; }); });
+    var ss = Object.keys(seasons).sort();
+    var rows = Object.keys(bt).map(function(l) {
+      return '<tr><td>' + escHtml(names[l] || l) + '</td>' + ss.map(function(s) {
+        var t = bt[l][s] || {};
+        return '<td>' + shTally(t) + '</td><td>' + shWLU(t.bn) + '</td><td>' + shWLU(t.wn) + '</td>';
+      }).join('') + '</tr>';
+    }).join('');
+    return '<p class="sh-note">Every past day, each list built only from the games before it, graded at the real 2nd-half line and price. At -110 a list needs 52.4% to break even. <b>Better number</b>: the halftime line gave the list\u2019s side more than the baseline (it moved against the side); <b>Worse number</b>: the other way. The money is in the better number.</p>' +
+      '<div class="sh-scroll"><table class="sh-tbl"><tr><th rowspan="2">List</th>' + ss.map(function(s) { return '<th colspan="3">' + escHtml(s) + '</th>'; }).join('') + '</tr><tr>' +
+      ss.map(function() { return '<th>All</th><th>Better number</th><th>Worse number</th>'; }).join('') + '</tr>' + rows + '</table></div>';
+  }
+  // Angles (Chris, Dec 20): every game, no list, whenever the halftime number beats the baseline by N+ points
+  function shAngles() {
+    var an = shDoc.angles || {}, ss = {};
+    Object.keys(an).forEach(function(m) { Object.keys(an[m]).forEach(function(n) { Object.keys(an[m][n]).forEach(function(s) { ss[s] = 1; }); }); });
+    ss = Object.keys(ss).sort();
+    var lab = { side: 'Side (spread)', over: 'Over', under: 'Under' };
+    var rows = ['side', 'over', 'under'].map(function(m) {
+      return Object.keys(an[m] || {}).map(function(n) {
+        var per = ss.map(function(s) { return (an[m][n] || {})[s]; }), all = [0, 0, 0], held = per.length > 1;
+        per.forEach(function(a) { if (a) { all[0] += a[0]; all[1] += a[1]; all[2] = Math.round((all[2] + a[2]) * 100) / 100; } if (!a || a[2] <= 0) held = false; });
+        return '<tr' + (held ? ' class="sh-held"' : '') + '><td>' + lab[m] + ', ' + n + '+ points better</td>' + per.map(function(a) { return '<td>' + shWLU(a) + '</td>'; }).join('') + '<td>' + shWLU(all) + '</td><td>' + (held ? '<span class="sh-badge">Every season</span>' : '') + '</td></tr>';
+      }).join('');
+    }).join('');
+    return '<p class="sh-note">No list: every game where the halftime 2nd-half number was N or more points better than the baseline (the full-game line minus the 1st-half line) for that side or total, graded at the halftime line and price. Green rows made money in every season. The halftime line comes from the morning-after capture, so use these live: at halftime, work out the baseline and compare.</p>' +
+      '<div class="sh-scroll"><table class="sh-tbl"><tr><th>Angle</th>' + ss.map(function(s) { return '<th>' + escHtml(s) + '</th>'; }).join('') + '<th>All</th><th></th></tr>' + rows + '</table></div>';
+  }
+  // Leaders (Chris, Dec 20): the teams and college conferences the 2nd-half number keeps missing
+  var shLead = 'ats';
+  function shLeaders() {
+    var ld = shDoc.leaders || {}, weekly = shDoc.weekly, mn = weekly ? 4 : 8;
+    var ss = {}; ['ats', 'ou'].forEach(function(m) { (ld.teams && ld.teams[m] || []).forEach(function(t) { Object.keys(t.seasons).forEach(function(s) { ss[s] = 1; }); }); });
+    ss = Object.keys(ss).sort(); var cur = ss[ss.length - 1], prev = ss[ss.length - 2];
+    var tabs = [['ats', '2H spread'], ['ou', '2H totals']].concat((ld.confs || []).length ? [['conf', 'Conferences (2H totals)']] : []);
+    var out = '<div class="sh-tabs">' + tabs.map(function(t) { return '<button type="button" data-sh-lead="' + t[0] + '" aria-pressed="' + (t[0] === shLead) + '">' + t[1] + '</button>'; }).join('') + '</div>';
+    function pct(a) { return a && (a[0] + a[1]) ? a[0] / (a[0] + a[1]) : null; }
+    function cell(a) { if (!a || !(a[0] + a[1])) return '-'; return a[0] + '-' + a[1] + ' (' + Math.round(100 * pct(a)) + '%)'; }
+    var both = function(x, hi) { var a = pct(x.seasons[cur]), b = pct(x.seasons[prev]); return a != null && b != null && (hi ? a >= 0.6 && b >= 0.6 : a <= 0.4 && b <= 0.4); };
+    if (shLead === 'conf') {
+      var cs = (ld.confs || []).filter(function(c) { var n = 0; ss.forEach(function(s) { var a = c.seasons[s]; if (a) n += a[0] + a[1]; }); return n >= 15; });
+      var key = function(c) { var a = c.seasons[cur]; return a && a[0] + a[1] >= 10 ? pct(a) : (pct(c.seasons[prev]) != null ? pct(c.seasons[prev]) : 0.5); };   // this season once it has 10+ games, else last season
+      cs.sort(function(x, y) { return Math.abs(key(y) - 0.5) - Math.abs(key(x) - 0.5); });
+      return out + '<p class="sh-note">Conference games only, 2nd-half Over-Under against the real line. Tested: in College Basketball last season, a conference leaning 58%+ Over or 42%- Under through January kept doing it in February and March (149-115, +16.1u). Conference play starts in January, so this season fills in then. College Football didn\u2019t hold (61-76).</p>' +
+        '<div class="sh-scroll"><table class="sh-tbl"><tr><th>Conference</th><th>' + escHtml(cur) + ' Over-Under</th><th>' + escHtml(prev || '') + ' Over-Under</th></tr>' +
+        cs.map(function(c) { return '<tr><td>' + escHtml(c.conf) + '</td><td>' + cell(c.seasons[cur]) + '</td><td>' + cell(c.seasons[prev]) + '</td></tr>'; }).join('') + '</table></div>';
+    }
+    var ts = (ld.teams && ld.teams[shLead] || []).filter(function(t) { var a = t.seasons[cur]; return a && a[0] + a[1] >= mn; });
+    ts.sort(function(x, y) { return pct(y.seasons[cur]) - pct(x.seasons[cur]); });
+    var w = shLead === 'ats' ? ['Covers', 'Fails to cover'] : ['Over', 'Under'];
+    function tbl(list, title) {
+      return '<h3 class="sh-h3">' + title + '</h3><div class="sh-scroll"><table class="sh-tbl"><tr><th>Team</th><th>' + escHtml(cur) + '</th><th>' + escHtml(prev || '') + '</th><th></th></tr>' +
+        list.map(function(t) { var hi = pct(t.seasons[cur]) >= 0.5; return '<tr><td>' + escHtml(shName(t.team)) + (t.conf && /ncaa/.test(shDoc.sport) ? ' <span class="sh-why">' + escHtml(t.conf.replace(/ Conference$/, '')) + '</span>' : '') + '</td><td>' + cell(t.seasons[cur]) + '</td><td>' + cell(t.seasons[prev]) + '</td><td>' + (both(t, hi) ? '<span class="sh-badge">Both seasons</span>' : '') + '</td></tr>'; }).join('') + '</table></div>';
+    }
+    return out + '<p class="sh-note">Each team against the real 2nd-half line (' + mn + '+ games this season). Tested: teams don\u2019t carry over. Last season\u2019s top and bottom College Basketball teams went about 50% this season betting the same way (-38u, -40u), and College Football the same. Books catch up, so treat a team here as a lean for this season only, and pair it with a better number.</p>' +
+      tbl(ts.slice(0, 15), w[0] + ' most') + tbl(ts.slice(-15).reverse(), w[1] + ' most');
   }
   function shLog() {
     var lg = shDoc.log || {}, names = shDoc.lists || {}, lists = lg.lists || {};
@@ -2961,10 +3029,10 @@
     if (!shDoc || shDoc.missing) { b.innerHTML = '<p class="empty">Nothing built for this sport yet; the next refresh writes it.</p>'; return; }
     var day = new Date(shDoc.day + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' });
     document.getElementById('shTitle').textContent = '2nd Half Spots · ' + (shDoc.label || '') + ' · ' + day;
-    b.innerHTML = '<div class="sh-tabs">' + [['spots', shDoc.weekly ? 'This week' : 'Today'], ['backtest', 'Backtest'], ['log', 'Results log']].map(function(t) {
+    b.innerHTML = '<div class="sh-tabs">' + [['spots', shDoc.weekly ? 'This week' : 'Today'], ['angles', 'Better number angles'], ['leaders', 'Leaders'], ['backtest', 'Backtest'], ['log', 'Results log']].map(function(t) {
       return '<button type="button" data-sh-tab="' + t[0] + '" aria-pressed="' + (t[0] === shTab) + '">' + t[1] + '</button>'; }).join('') + '</div>' +
       '<p class="sh-note">' + (shDoc.games ? shDoc.games.final + ' graded games, ' + shDoc.games.real_line + ' with the real 2nd-half line.' : '') + ' Tap a team for its splits and last 10.</p>' +
-      (shTab === 'spots' ? shSpots() : shTab === 'backtest' ? shBacktest() : shLog());
+      (shTab === 'spots' ? shSpots() : shTab === 'angles' ? shAngles() : shTab === 'leaders' ? shLeaders() : shTab === 'backtest' ? shBacktest() : shLog());
   }
   function shLoad() {
     var st = document.getElementById('shStatus'), btn = document.getElementById('shReload');
@@ -2979,6 +3047,7 @@
   document.getElementById('secondView').addEventListener('click', function(e) {
     var s = e.target.closest('[data-sh-sport]'); if (s) { shSport = s.getAttribute('data-sh-sport'); shLoad(); return; }
     var t = e.target.closest('[data-sh-tab]'); if (t) { shTab = t.getAttribute('data-sh-tab'); shRender(); return; }
+    var ld = e.target.closest('[data-sh-lead]'); if (ld) { shLead = ld.getAttribute('data-sh-lead'); shRender(); return; }
     var lb = e.target.closest('[data-sh-list]'); if (lb) { shList = lb.getAttribute('data-sh-list'); shRender(); return; }
     var r = e.target.closest('.sh-row'); if (r && !e.target.closest('table')) r.classList.toggle('open');
   });
