@@ -1055,6 +1055,10 @@ a soft purple band (`--title-bg`) across the top with the title in label style
   Chris's Due lists (he's a Due Factor bettor: the last 5 went 1-4 or worse one way, the rest of the season .500+ the other).
   Backtest: walk-forward on every past day, graded at the real 2H line and price, + "line agreed" (the halftime line past the
   baseline the list's way). Results log: each day's spots kept as built (frozen at the start), graded when final.
+  Admin Today view (Chris, Dec 20: "it just says Rutgers vs. Army"): a section per list in order Back, Fade, Over, Under, then the
+  Due lists, with list pills (counts; green = made money every backtest season); each row leads with the bet in words ("Raptors 2H +4
+  fading Rockets", "2H Under 68"), the matchup under it (away @ home), the lines from the listed team's side, a Conflict chip when the
+  same game sits on lists pointing opposite ways.
   First run (Dec 19): the tendency lists lose in every sport (the market prices 2H tendencies); College Basketball Due: Under
   was up both seasons (390-334 +8.1u, 27-16 +7.5u). Next: process vs luck from half play-by-play (SportsDataverse / nflverse
   in a separate slow job), saving every line snapshot with a timestamp, the opener pinned to one book, Phase 4 ratings, Phase 5

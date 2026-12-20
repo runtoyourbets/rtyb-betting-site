@@ -359,6 +359,18 @@
   .sh-scroll { overflow-x: auto; }
   .sh-good { color: var(--good, #4ADE80); } .sh-bad { color: var(--bad, #F87171); }
   .sh-note { color: var(--text-muted); font-size: 0.8rem; margin: 6px 0; }
+  .sh-lists { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 6px; }
+  .sh-lists button { background: var(--panel-2); color: var(--text-muted); border: 1px solid var(--border); padding: 5px 11px; border-radius: 999px; font-size: 0.82rem; cursor: pointer; }
+  .sh-lists button em { font-style: normal; opacity: 0.75; margin-left: 2px; }
+  .sh-lists button.sh-won { border-color: var(--good, #4ADE80); }
+  .sh-lists button[aria-pressed="true"] { color: var(--text); box-shadow: inset 0 0 0 1px var(--accent); border-color: var(--accent); }
+  .sh-how { margin: 2px 0 0; font-size: 0.88rem; }
+  .sh-badge { color: var(--good, #4ADE80) !important; border: 1px solid var(--good, #4ADE80); border-radius: 999px; padding: 1px 8px; font-size: 0.72rem !important; }
+  .sh-bet { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; font-size: 1.05rem; margin-bottom: 4px; }
+  .sh-bet b { font-weight: 600; }
+  .sh-why { color: var(--text-muted); font-size: 0.82rem; }
+  .sh-clash { color: var(--bad, #F87171); font-size: 0.78rem; border: 1px solid var(--bad, #F87171); border-radius: 999px; padding: 1px 8px; }
+  .sh-top { color: var(--text-muted); }
   @media (max-width: 640px) { .sh-lines { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   /* Edge tab (Dec 11) */
   .eg-sys { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 14px 0; }
@@ -2861,24 +2873,70 @@
       '<p class="sh-note">Last 10 (newest first). Half = the team\u2019s lead at halftime; 2H = 2nd-half margin; * = baseline, no real 2nd-half line saved.</p>' +
       '<div class="sh-scroll"><table class="sh-tbl"><tr><th>Date</th><th>Opp</th><th>Half</th><th>2H line</th><th>2H</th><th>ATS</th><th>2H total</th><th>Pts</th><th>O/U</th></tr>' + rec + '</table></div>';
   }
+  // Today, by list (Chris, Dec 20: "it just says Rutgers vs. Army"): one section per list, Back teams first, then Fade...;
+  // each row leads with the bet in plain words, the matchup under it (away @ home), then the lines and the record.
+  var SH_ORDER = ['back', 'fade', 'over', 'under', 'due_back', 'due_fade', 'due_over', 'due_under'];
+  var SH_HEAD = {
+    back: ['Back teams today', 'Bet these teams\u2019 2nd-half spread: their season and last 10 both cover.'],
+    fade: ['Fade teams today', 'Bet AGAINST these teams: take the other side\u2019s 2nd-half spread.'],
+    over: ['Over teams today', 'Bet the game\u2019s 2nd-half Over: these teams\u2019 2nd halves go Over.'],
+    under: ['Under teams today', 'Bet the game\u2019s 2nd-half Under: these teams\u2019 2nd halves stay Under.'],
+    due_back: ['Due: back', 'Bet these teams\u2019 2nd-half spread: the last 5 didn\u2019t cover, the rest of the season did.'],
+    due_fade: ['Due: fade', 'Bet AGAINST these teams: the last 5 covered, the rest of the season didn\u2019t.'],
+    due_over: ['Due: Over', 'Bet the 2nd-half Over: the last 5 stayed Under, the rest of the season went Over.'],
+    due_under: ['Due: Under', 'Bet the 2nd-half Under: the last 5 went Over, the rest of the season stayed Under.']
+  };
+  var shList = 'all';
+  function shSide(x) { return /fade/.test(x.list) ? x.opp : /back/.test(x.list) ? x.team : null; }
+  function shGame(x) { return [x.team, x.opp].sort().join('|') + '|' + x.st; }
+  function shBet(x) {
+    var ats = /back|fade/.test(x.list);
+    if (ats) {
+      var fade = /fade/.test(x.list), side = fade ? x.opp : x.team, line = fade ? -x.base : x.base;
+      return '<b>' + escHtml(shName(side)) + ' 2H ' + shNum(line, true) + '</b>' + (fade ? '<span class="sh-why">fading ' + escHtml(shName(x.team)) + '</span>' : '');
+    }
+    return '<b>2H ' + (/over/.test(x.list) ? 'Over ' : 'Under ') + shNum(x.btot) + '</b><span class="sh-why">' + escHtml(shName(x.team)) + '</span>';
+  }
+  function shMatch(x) {
+    if (x.ha === 'neutral') return escHtml(shName(x.team)) + ' vs ' + escHtml(shName(x.opp)) + ' (neutral)';
+    var away = x.ha === 'home' ? x.opp : x.team, home = x.ha === 'home' ? x.team : x.opp;
+    return escHtml(shName(away)) + ' @ ' + escHtml(shName(home));
+  }
+  function shWon(b) {   // made money in every full season it has (the last 30 days left out)
+    var ks = Object.keys(b || {}).filter(function(k) { return k !== 'last 30 days'; });
+    return ks.length > 0 && ks.every(function(k) { return (b[k].u || 0) > 0; });
+  }
   function shSpots() {
-    var spots = shDoc.spots || [], bt = shDoc.backtest || {}, names = shDoc.lists || {};
+    var spots = shDoc.spots || [], bt = shDoc.backtest || {};
     if (!spots.length) return '<p class="empty">No spots ' + (shDoc.weekly ? 'this week' : 'today') + ' yet (a team needs ' + (shDoc.weekly ? shDoc.settings.min_games_football : shDoc.settings.min_games) + '+ graded games).</p>';
-    var out = '', cur = '';
-    spots.forEach(function(x, i) {
-      if (x.list !== cur) {
-        cur = x.list;
-        var b = bt[cur] || {}, seasons = Object.keys(b).filter(function(k) { return k !== 'last 30 days'; });
-        out += '<div class="sh-sec"><h3>' + escHtml(names[cur] || cur) + '</h3><span>Backtest: ' + seasons.map(function(k) { return escHtml(k) + ' ' + shTally(b[k]); }).join(' · ') + '</span></div>';
-      }
-      var ats = /back|fade/.test(x.list), r = ats ? x.ats : x.ou;
-      var p = (shDoc.profiles || {})[x.team];
-      out += '<div class="sh-row" data-i="' + i + '"><div class="sh-top"><b>' + escHtml(shName(x.team)) + (x.ha === 'away' ? ' @ ' : x.ha === 'neutral' ? ' vs ' : ' vs ') + escHtml(shName(x.opp)) + (x.ha === 'neutral' ? ' (neutral)' : '') + '</b><span>' + escHtml(shWhen(x)) + '</span></div>' +
-        '<div class="sh-lines"><div><span>Game</span>' + shNum(x.gline, true) + ' · ' + shNum(x.gtot) + '</div><div><span>1st Half</span>' + shNum(x.line1h, true) + ' · ' + shNum(x.tot1h) + '</div><div><span>2H baseline</span>' + shNum(x.base, true) + ' · ' + shNum(x.btot) + '</div></div>' +
-        '<div class="sh-rec">2H ' + (ats ? 'ATS' : 'O/U') + ': season <b>' + shRec(r.season) + '</b> · last 10 <b>' + shRec(r.l10) + '</b> · last 5 <b>' + shRec(r.l5) + '</b> · before that <b>' + shRec(r.rest) + '</b> · avg ' + shNum(r.season[3], true) + (ats ? ' vs line' : ' vs total') + '</div>' +
-        '<div class="sh-more">' + shProfile(p) + '</div></div>';
+    // conflicts: the same game on lists that point opposite ways (two sides of the spread, or Over and Under)
+    var sides = {}, tots = {};
+    spots.forEach(function(x) {
+      var g = shGame(x), sd = shSide(x);
+      if (sd) (sides[g] = sides[g] || {})[sd] = 1; else (tots[g] = tots[g] || {})[/over/.test(x.list) ? 'o' : 'u'] = 1;
     });
-    return out;
+    function clash(x) { var g = shGame(x); return shSide(x) ? Object.keys(sides[g] || {}).length > 1 : Object.keys(tots[g] || {}).length > 1; }
+    var by = {}; spots.forEach(function(x, i) { (by[x.list] = by[x.list] || []).push([x, i]); });
+    var pills = '<div class="sh-lists">' + [['all', 'All']].concat(SH_ORDER.filter(function(l) { return by[l]; }).map(function(l) { return [l, SH_HEAD[l][0].replace(' today', '')]; })).map(function(p) {
+      var n = p[0] === 'all' ? spots.length : by[p[0]].length, good = p[0] !== 'all' && shWon(bt[p[0]]);
+      return '<button type="button" data-sh-list="' + p[0] + '" aria-pressed="' + (p[0] === shList) + '"' + (good ? ' class="sh-won"' : '') + '>' + escHtml(p[1]) + ' <em>' + n + '</em></button>';
+    }).join('') + '</div><p class="sh-note">Green lists made money in every season of the backtest; the rest lost money at least once (a read on the game, not an edge). Spreads and totals below are the baseline (game line minus 1st-half line): bet against the real 2nd-half line at halftime.</p>';
+    var out = '';
+    SH_ORDER.forEach(function(l) {
+      if (!by[l] || (shList !== 'all' && shList !== l)) return;
+      var b = bt[l] || {}, seasons = Object.keys(b).filter(function(k) { return k !== 'last 30 days'; });
+      out += '<div class="sh-sec"><h3>' + escHtml(SH_HEAD[l][0]) + ' (' + by[l].length + ')</h3>' + (shWon(b) ? '<span class="sh-badge">Made money every season</span>' : '') + '</div>' +
+        '<p class="sh-how">' + escHtml(SH_HEAD[l][1]) + '</p><p class="sh-note">Backtest: ' + seasons.map(function(k) { return escHtml(k) + ' ' + shTally(b[k]); }).join(' · ') + '</p>';
+      by[l].forEach(function(xi) {
+        var x = xi[0], i = xi[1], ats = /back|fade/.test(x.list), r = ats ? x.ats : x.ou, p = (shDoc.profiles || {})[x.team];
+        out += '<div class="sh-row" data-i="' + i + '"><div class="sh-bet">' + shBet(x) + (clash(x) ? '<span class="sh-clash">Conflict: this game is on another list the other way</span>' : '') + '</div>' +
+          '<div class="sh-top"><span>' + shMatch(x) + '</span><span>' + escHtml(shWhen(x)) + '</span></div>' +
+          '<div class="sh-lines"><div><span>Game (' + escHtml(shName(x.team)) + ')</span>' + shNum(x.gline, true) + ' · ' + shNum(x.gtot) + '</div><div><span>1st Half (' + escHtml(shName(x.team)) + ')</span>' + shNum(x.line1h, true) + ' · ' + shNum(x.tot1h) + '</div><div><span>2H baseline (' + escHtml(shName(x.team)) + ')</span>' + shNum(x.base, true) + ' · ' + shNum(x.btot) + '</div></div>' +
+          '<div class="sh-rec">' + escHtml(shName(x.team)) + ' 2H ' + (ats ? 'ATS' : 'O/U') + ': season <b>' + shRec(r.season) + '</b> · last 10 <b>' + shRec(r.l10) + '</b> · last 5 <b>' + shRec(r.l5) + '</b> · before that <b>' + shRec(r.rest) + '</b> · avg ' + shNum(r.season[3], true) + (ats ? ' vs line' : ' vs total') + '</div>' +
+          '<div class="sh-more">' + shProfile(p) + '</div></div>';
+      });
+    });
+    return pills + out;
   }
   function shBacktest() {
     var bt = shDoc.backtest || {}, names = shDoc.lists || {};
@@ -2921,6 +2979,7 @@
   document.getElementById('secondView').addEventListener('click', function(e) {
     var s = e.target.closest('[data-sh-sport]'); if (s) { shSport = s.getAttribute('data-sh-sport'); shLoad(); return; }
     var t = e.target.closest('[data-sh-tab]'); if (t) { shTab = t.getAttribute('data-sh-tab'); shRender(); return; }
+    var lb = e.target.closest('[data-sh-list]'); if (lb) { shList = lb.getAttribute('data-sh-list'); shRender(); return; }
     var r = e.target.closest('.sh-row'); if (r && !e.target.closest('table')) r.classList.toggle('open');
   });
   // ---- RTYB Edge (Chris, Dec 11; scripts/nhl_edge_today.py -> the private repo's edge/nhl.json, worker /edge/get) ----
