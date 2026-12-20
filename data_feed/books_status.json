@@ -44,7 +44,7 @@
     "nba": 100,
     "ncaab": 0,
     "ncaaf": 0,
-    "nfl": 100,
+    "nfl": 50,
     "nhl": 0
    },
    "group": "Exchange",
@@ -135,7 +135,7 @@
     "nba": 100,
     "ncaab": 93,
     "ncaaf": 100,
-    "nfl": 100,
+    "nfl": 81,
     "nhl": 0
    },
    "group": "Exchange",
@@ -159,9 +159,9 @@
   "89": {
    "coverage": {
     "nba": 100,
-    "ncaab": 90,
+    "ncaab": 88,
     "ncaaf": 100,
-    "nfl": 100,
+    "nfl": 50,
     "nhl": 0
    },
    "group": "Exchange",
@@ -214,7 +214,7 @@
     "ncaab": 80,
     "ncaaf": 44,
     "nfl": 100,
-    "nhl": 98
+    "nhl": 96
    },
    "group": "Sportsbook",
    "last_seen": "2026-12-20",
