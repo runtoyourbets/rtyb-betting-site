@@ -6,7 +6,7 @@
  "away": "nyj",
  "home": "ari",
  "start": "2026-12-20T21:05Z",
- "status": "draft",
+ "status": "live",
  "headline": "Jets vs Cardinals Best Bets, Picks & Predictions: 1st Quarter & 1st Half (Dec 20)",
  "dek": "New York Jets at Arizona Cardinals: the Jets are -3.5 in the 1st half, and Arizona has won 1 of 10 1st halves this season, while the 1st quarter is tighter.",
  "summary": [
@@ -14,9 +14,18 @@
   "Arizona has won the 1st half just 1 of 10 times this season (10%).",
   "The 1st quarter should stay close, then the Jets should pull ahead in a lower-scoring 1st half."
  ],
- "take": "This is a game about how the two teams handle the first 30 minutes. The Arizona Cardinals have been a slow first-half team all season. They have won the 1st half once in 10 decided games. The New York Jets have not been fast starters either, but they hold up better through halftime.\n\nThe 1st quarter is the one spot where Arizona holds its own. The Cardinals are 5-5 in 1st quarters they did not tie. They have covered the 1Q spread 8-5. The Jets have won only 4 of 10 decided 1st quarters. Expect an even opening 15 minutes, with the gap showing up in the 2nd quarter.\n\nThe money has gone one way. The full-game spread moved from Jets -3 to -5.5. The 1st half spread went from -2.5 to -3.5. The 1st half moneyline moved from -150 to -180, and the 1st quarter moneyline from -140 to -157. Every Line Check move points at New York.\n\nThe totals have moved down. The full-game number dropped from 45.5 to 43.5. The 1st half total slid from 22.5 to 21.5. The market expects a slower game, and both teams' first halves have played that way.",
+ "take": "This Week 15 matchup is all about how both teams handle the first 30 minutes, and I am taking the Jets on the first half ATS (-3.5). Arizona has won the 1st half once in 10 decided games, and while New York has not been a fast starter either, only 4 of 10 decided 1Q wins to Arizona's 5-5, the gap shows up in the 2nd quarter.\n\nLine movement and totals point right at New York. The full-game spread moved from -3 to -5.5, the 1st half went from -2.5 to -3.5, and both totals slid down (game 45.5 to 43.5, 1H 22.5 to 21.5). Coming off a tough loss to Denver, quarterback Geno Smith and the Jets go back to bully ball against a 4-9 Cardinals squad with QB Kedon Slovis. New York has four wins this season, three came against teams with losing records so the 'pick on your opponent' works for them.\n\nWhat really drives this pick is Arizona after a win: every single time they have won this season, they have lost the next game, and in first halves they have tied once while falling behind by seven and by 11. New York is 5-2 ATS on the road in the 1Q and 1H, so I expect the Jets up at least a touchdown by halftime. It's not the best game on the card but I can see a boatrace with New York capturing the wire-to-wire win here.",
  "angle": "### How the 1st half plays\n\nThe gap between these teams is widest at halftime. The Jets have covered the 1H spread 10-3 this season (77%). The Cardinals have failed to cover it 9-4 (69%), including 8-4 as underdogs. Arizona has won just 1 of 10 decided 1st halves. That 10% rate is the number this matchup turns on.\n\nThe market agrees. The 1H spread moved a full point, from -2.5 to -3.5, toward the Jets. The 1H moneyline went from -150 to -180. League-wide, big 1H favorites are 96-36 on the moneyline this season, and big 1H underdogs are 22-77.\n\nThe 1H total has the same lean as the line. The Jets have gone Under the 1H total 8-5. The Cardinals have gone Under it 8-5 too, and 8-4 as underdogs. The number dropped from 22.5 to 21.5 and still sits close to a pick'em on price (-108 Over, -106 Under).\n\n### How the 1st quarter plays\n\nThe 1st quarter is closer. Arizona covered the 1Q spread 8-5 (62%) and 7-5 as underdogs. The Jets have lost 6 of 10 decided 1st quarters. Still, the 1Q moneyline moved toward New York, from -140 to -157.\n\nScoring is thin early. The Cardinals went Under the 1Q total 8-5, and 8-4 as underdogs. The Jets went Over just 6-7. The 1Q total has held at 7.5, with the Under priced at -116.",
- "bets": [],
+ "bets": [
+  {
+   "seg": "1h",
+   "mk": "ats",
+   "side": "away",
+   "line": -3.5,
+   "price": 105,
+   "u": 1
+  }
+ ],
  "bf_off": [],
  "image": {
   "v": "mxug3kuo",
@@ -30,8 +39,8 @@
  "show": "kickoff",
  "pin": false,
  "team_pages": true,
- "published": null,
- "updated": "2026-12-19T13:20:54Z",
+ "published": "2026-12-20T00:15:15Z",
+ "updated": "2026-12-20T00:15:15Z",
  "drafted": {
   "model": "claude-opus-5-5",
   "at": "2026-12-18T21:07:15Z"
