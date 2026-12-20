@@ -415,6 +415,23 @@ def names(key):
     return out
 
 
+def live_slate(key, rs, now):
+    """Today's (football: this week's) games still to finish, home side, for the admin's Live calculator (Chris, Dec 20:
+    "a lot of books don't put out 2nd halves, just live numbers"): the pregame lines the 2nd-half baseline comes from."""
+    td = now.astimezone(ET).date()
+    if key in WEEKLY:
+        start = td - timedelta(days=(td.weekday() - 1) % 7)
+        days = {(start + timedelta(days=i)).isoformat() for i in range(7)}
+    else:
+        days = {td.isoformat(), (td - timedelta(days=1)).isoformat()}   # yesterday too: a late game still on after midnight
+    out = []
+    for r in rs:
+        if r['d'] in days and not r['final'] and r['side'] == 'home' and (r['base'] is not None or r['btot'] is not None):
+            out.append({k: r[k] for k in ('d', 'st', 'id', 'team', 'opp', 'ha', 'gline', 'gtot', 'line1h', 'tot1h', 'base', 'btot')})
+    out.sort(key=lambda x: x['st'] or '')
+    return out
+
+
 def build_sport(key, now=None):
     now = now or datetime.now(timezone.utc)
     s = settings()
@@ -426,7 +443,7 @@ def build_sport(key, now=None):
            'day': now.astimezone(ET).date().isoformat(), 'weekly': key in WEEKLY, 'settings': s,
            'lists': LIST_NAME, 'spots': spots, 'profiles': prof, 'names': names(key),
            'backtest': backtest(key, rs, s), 'log': log_update(key, spots, rs, now),
-           'angles': angles(key, rs), 'leaders': leaders(key, rs),
+           'angles': angles(key, rs), 'leaders': leaders(key, rs), 'live': live_slate(key, rs, now),
            'games': {'final': sum(1 for r in rs if r['final']) // 2,
                      'real_line': sum(1 for r in rs if r['final'] and r['real']) // 2}}
     os.makedirs(OUT, exist_ok=True)

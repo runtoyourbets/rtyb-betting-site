@@ -1067,6 +1067,11 @@ a soft purple band (`--title-bg`) across the top with the title in label style
   line by season, college conferences' 2H O/U in conference games). Tested Dec 20: team leaders don't carry season to season
   (College Basketball -38u / -40u); College Basketball conference total leans held within a season (Dec-Jan -> Feb-Mar
   149-115 +16.1u), College Football's didn't. The halftime line is the morning-after capture (breaks.json), so live use is by hand.
+  Live calculator (Chris, Dec 20: "a lot of books don't put out 2nd halves, just live numbers"; admin tab + a button on each Today
+  row): pick today's game (second_half.live_slate: pregame lines and the baseline; yesterday too for late games) or enter the lines
+  by hand, then the score, the live full-game spread (home) and total, minutes left (blank = halftime; later the baseline shrinks
+  with the clock, rough). Rest of game = live spread + home margin, live total - points scored; vs the baseline -> which side gets a
+  better number, the Better number angle's record at that size, and today's lists on the game with their better-number record.
   First run (Dec 19): the tendency lists lose in every sport (the market prices 2H tendencies); College Basketball Due: Under
   was up both seasons (390-334 +8.1u, 27-16 +7.5u). Next: process vs luck from half play-by-play (SportsDataverse / nflverse
   in a separate slow job), saving every line snapshot with a timestamp, the opener pinned to one book, Phase 4 ratings, Phase 5

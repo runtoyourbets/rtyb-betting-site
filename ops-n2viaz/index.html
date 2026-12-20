@@ -366,6 +366,14 @@
   .sh-lists button[aria-pressed="true"] { color: var(--text); box-shadow: inset 0 0 0 1px var(--accent); border-color: var(--accent); }
   .sh-how { margin: 2px 0 0; font-size: 0.88rem; }
   .sh-beat { margin-top: 6px; font-size: 0.85rem; }
+  .sh-tocalc { margin-left: 6px; background: none; border: 1px solid var(--border); color: var(--text-muted); border-radius: 999px; padding: 1px 9px; font-size: 0.75rem; cursor: pointer; }
+  .sh-calc { display: grid; gap: 10px; max-width: 760px; }
+  .sh-calc label { display: grid; gap: 3px; font-size: 0.78rem; color: var(--text-muted); }
+  .sh-calc input, .sh-calc select { background: var(--panel-2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 7px 9px; font-size: 0.95rem; }
+  .sh-cgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+  .sh-cres { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-top: 8px; line-height: 1.5; }
+  .sh-ang { margin-top: 6px; font-size: 0.82rem; color: var(--text-muted); }
+  .sh-ang-ok { color: var(--text); }
   .sh-beat b { color: var(--good, #4ADE80); font-weight: 600; }
   .sh-held td { background: rgba(74,222,128,0.06); }
   .sh-h3 { margin: 14px 0 4px; font-size: 0.98rem; }
@@ -2948,7 +2956,7 @@
         out += '<div class="sh-row" data-i="' + i + '"><div class="sh-bet">' + shBet(x) + (clash(x) ? '<span class="sh-clash">Conflict: this game is on another list the other way</span>' : '') + '</div>' +
           '<div class="sh-top"><span>' + shMatch(x) + '</span><span>' + escHtml(shWhen(x)) + '</span></div>' +
           '<div class="sh-lines"><div><span>Game (' + escHtml(shName(x.team)) + ')</span>' + shNum(x.gline, true) + ' · ' + shNum(x.gtot) + '</div><div><span>1st Half (' + escHtml(shName(x.team)) + ')</span>' + shNum(x.line1h, true) + ' · ' + shNum(x.tot1h) + '</div><div><span>2H baseline (' + escHtml(shName(x.team)) + ')</span>' + shNum(x.base, true) + ' · ' + shNum(x.btot) + '</div></div>' +
-          '<div class="sh-beat">' + shBeat(x) + '</div>' +
+          '<div class="sh-beat">' + shBeat(x) + ' <button type="button" class="sh-tocalc" data-sh-calc="' + escHtml(x.id) + '">Live calculator</button></div>' +
           '<div class="sh-rec">' + escHtml(shName(x.team)) + ' 2H ' + (ats ? 'ATS' : 'O/U') + ': season <b>' + shRec(r.season) + '</b> · last 10 <b>' + shRec(r.l10) + '</b> · last 5 <b>' + shRec(r.l5) + '</b> · before that <b>' + shRec(r.rest) + '</b> · avg ' + shNum(r.season[3], true) + (ats ? ' vs line' : ' vs total') + '</div>' +
           '<div class="sh-more">' + shProfile(p) + '</div></div>';
       });
@@ -2984,6 +2992,86 @@
     }).join('');
     return '<p class="sh-note">No list: every game where the halftime 2nd-half number was N or more points better than the baseline (the full-game line minus the 1st-half line) for that side or total, graded at the halftime line and price. Green rows made money in every season. The halftime line comes from the morning-after capture, so use these live: at halftime, work out the baseline and compare.</p>' +
       '<div class="sh-scroll"><table class="sh-tbl"><tr><th>Angle</th>' + ss.map(function(s) { return '<th>' + escHtml(s) + '</th>'; }).join('') + '<th>All</th><th></th></tr>' + rows + '</table></div>';
+  }
+  // Live calculator (Chris, Dec 20: "a lot of books don't put out 2nd halves, just live numbers"): turn the live full-game
+  // line and total plus the score into the rest-of-game number, and set it against the 2nd-half baseline.
+  var shCalc = { id: '', hand: false };
+  var SH_HALF = { ncaab: 20, nba: 24, wnba: 20, nfl: 30, ncaaf: 30 };
+  function shCalcView() {
+    var games = shDoc.live || [];
+    if (!shCalc.id && games.length) shCalc.id = games[0].id;
+    var g = games.filter(function(x) { return x.id === shCalc.id; })[0];
+    var opts = games.map(function(x) {
+      return '<option value="' + escHtml(x.id) + '"' + (x.id === shCalc.id ? ' selected' : '') + '>' + escHtml(shName(x.opp)) + ' @ ' + escHtml(shName(x.team)) + ' · ' + escHtml(shWhen(x)) + '</option>';
+    }).join('');
+    var half = SH_HALF[shDoc.sport] || 20;
+    var v = function(k, d) { return shCalc[k] != null ? shCalc[k] : (d == null ? '' : d); };
+    var pre = shCalc.hand || !g ?
+      '<div class="sh-cgrid"><label>Pregame spread (home)<input data-shc="gline" inputmode="decimal" value="' + v('gline') + '"></label>' +
+      '<label>Pregame 1st-half spread (home)<input data-shc="line1h" inputmode="decimal" value="' + v('line1h') + '"></label>' +
+      '<label>Pregame total<input data-shc="gtot" inputmode="decimal" value="' + v('gtot') + '"></label>' +
+      '<label>Pregame 1st-half total<input data-shc="tot1h" inputmode="decimal" value="' + v('tot1h') + '"></label></div>' :
+      '<p class="sh-note">Pregame: ' + escHtml(shName(g.team)) + ' ' + shNum(g.gline, true) + ' · ' + shNum(g.gtot) + ' · 1st half ' + shNum(g.line1h, true) + ' · ' + shNum(g.tot1h) + ' → 2nd-half baseline <b>' + escHtml(shName(g.team)) + ' ' + shNum(g.base, true) + ' · ' + shNum(g.btot) + '</b></p>';
+    var away = g && !shCalc.hand ? shName(g.opp) : 'Away', home = g && !shCalc.hand ? shName(g.team) : 'Home';
+    return '<p class="sh-note">For books with no 2nd-half line: enter the score and the book\u2019s live full-game spread and total. The calculator takes out what\u2019s already been scored and sets the rest of the game against the 2nd-half baseline. A better number than the baseline is the side to look at.</p>' +
+      '<div class="sh-calc">' +
+      (games.length ? '<label class="sh-cwide">Game<select data-shc-game>' + opts + '<option value="__hand"' + (shCalc.hand ? ' selected' : '') + '>Enter the lines by hand</option></select></label>' : '<p class="sh-note">No games on the slate: enter the lines by hand.</p>') +
+      pre +
+      '<div class="sh-cgrid"><label>' + escHtml(away) + ' score<input data-shc="sa" inputmode="numeric" value="' + v('sa') + '"></label>' +
+      '<label>' + escHtml(home) + ' score<input data-shc="sh" inputmode="numeric" value="' + v('sh') + '"></label>' +
+      '<label>Live spread (' + escHtml(home) + ')<input data-shc="ls" inputmode="decimal" placeholder="-7.5" value="' + v('ls') + '"></label>' +
+      '<label>Live total<input data-shc="lt" inputmode="decimal" placeholder="150.5" value="' + v('lt') + '"></label>' +
+      '<label>Minutes left in the game<input data-shc="min" inputmode="decimal" placeholder="' + half + ' (halftime)" value="' + v('min') + '"></label></div>' +
+      '<div id="shCalcOut" class="sh-cout">' + shCalcOut(g) + '</div></div>';
+  }
+  function shF(x) { var n = parseFloat(String(x == null ? '' : x).replace(/[^0-9.+-]/g, '')); return isNaN(n) ? null : n; }
+  function shAngleFor(m, edge) {   // the backtest row for this many points better (Better number angles)
+    var an = (shDoc.angles || {})[m] || {}, n = Math.min(4, Math.floor(edge)); if (n < 1) return '';
+    var per = an[String(n)] || {}, ks = Object.keys(per).sort(), all = [0, 0, 0], held = ks.length > 1;
+    ks.forEach(function(k) { var a = per[k]; all[0] += a[0]; all[1] += a[1]; all[2] = Math.round((all[2] + a[2]) * 100) / 100; if (a[2] <= 0) held = false; });
+    if (!(all[0] + all[1])) return '';
+    return '<div class="sh-ang' + (held ? ' sh-ang-ok' : '') + '">Backtest, every game ' + n + '+ points better: ' + shWLU(all) + (held ? ' · <b>up every season</b>' : ' · not up every season') + '</div>';
+  }
+  function shCalcOut(g) {
+    var hand = shCalc.hand || !g, sp = shDoc.sport;
+    var base = hand ? (shF(shCalc.gline) != null && shF(shCalc.line1h) != null ? shF(shCalc.gline) - shF(shCalc.line1h) : null) : g.base;
+    var btot = hand ? (shF(shCalc.gtot) != null && shF(shCalc.tot1h) != null ? shF(shCalc.gtot) - shF(shCalc.tot1h) : null) : g.btot;
+    var sa = shF(shCalc.sa), sh = shF(shCalc.sh), ls = shF(shCalc.ls), lt = shF(shCalc.lt);
+    if (sa == null || sh == null) return '<p class="sh-note">Enter the score to start.</p>';
+    var half = SH_HALF[sp] || 20, mins = shF(shCalc.min), f = 1;
+    if (mins != null && mins < half) f = Math.max(0, mins) / half;   // later in the 2nd half: the baseline shrinks with the clock (rough)
+    var home = hand ? 'Home' : shName(g.team), away = hand ? 'Away' : shName(g.opp), out = '';
+    if (f < 1) out += '<p class="sh-note">' + (mins) + ' minutes left: the baseline is cut to ' + Math.round(100 * f) + '% of the 2nd half (a rough guide; exact at halftime).</p>';
+    if (ls != null && base != null) {
+      var rog = ls + (sh - sa), b = Math.round(base * f * 2) / 2, e = Math.round((rog - b) * 10) / 10;   // + = home gets a better number
+      var who = e > 0 ? home : away, ee = Math.abs(e);
+      out += '<div class="sh-cres"><b>Spread, rest of the game:</b> ' + escHtml(home) + ' ' + shNum(rog, true) + ' (' + escHtml(away) + ' ' + shNum(-rog, true) + ') vs the baseline ' + escHtml(home) + ' ' + shNum(b, true) + '<br>' +
+        (e === 0 ? 'Same as the baseline: no edge either way.' : '<span class="sh-good">' + escHtml(who) + ' gets ' + ee + ' point' + (ee === 1 ? '' : 's') + ' better</span> than the baseline (' + escHtml(e > 0 ? away : home) + ' is ' + ee + ' worse).') +
+        (e !== 0 ? shAngleFor('side', ee) : '') + shListHits(g, e > 0 ? (g && g.team) : (g && g.opp), 'side', ee) + '</div>';
+    }
+    if (lt != null && btot != null) {
+      var rt = lt - (sa + sh), bt = Math.round(btot * f * 2) / 2, et = Math.round((rt - bt) * 10) / 10;   // + = the Under gets a better number
+      var side = et > 0 ? 'Under' : 'Over', etv = Math.abs(et);
+      out += '<div class="sh-cres"><b>Total, rest of the game:</b> ' + shNum(rt) + ' vs the baseline ' + shNum(bt) + '<br>' +
+        (et === 0 ? 'Same as the baseline: no edge either way.' : '<span class="sh-good">The ' + side + ' gets ' + etv + ' point' + (etv === 1 ? '' : 's') + ' better</span> than the baseline (the ' + (et > 0 ? 'Over' : 'Under') + ' is ' + etv + ' worse).') +
+        (et !== 0 ? shAngleFor(side.toLowerCase(), etv) : '') + shListHits(g, null, side.toLowerCase(), etv) + '</div>';
+    }
+    if (!out) out = '<p class="sh-note">Enter the live spread and / or the live total.</p>';
+    return out + '<p class="sh-note">Bet at the book\u2019s price; check it\u2019s close to -110 (the backtest graded the halftime price).</p>';
+  }
+  function shListHits(g, side, m, edge) {   // today's lists on this game that the number backs
+    if (!g || shCalc.hand) return '';
+    var hits = (shDoc.spots || []).filter(function(x) {
+      if (shGame(x) !== shGame({ team: g.team, opp: g.opp, st: g.st })) return false;
+      if (m === 'side') return shSide(x) === side;
+      return /back|fade/.test(x.list) ? false : (m === 'over' ? /over/.test(x.list) : /under/.test(x.list));
+    });
+    if (!hits.length) return '';
+    return hits.map(function(x) {   // the list's own better-number record, every season (Backtest)
+      var b = (shDoc.backtest || {})[x.list] || {}, ks = Object.keys(b).filter(function(k) { return k !== 'last 30 days'; }), all = [0, 0, 0], held = ks.length > 1;
+      ks.forEach(function(k) { var a = b[k].bn || [0, 0, 0]; all[0] += a[0]; all[1] += a[1]; all[2] = Math.round((all[2] + a[2]) * 100) / 100; if (a[2] <= 0) held = false; });
+      return '<div class="sh-ang' + (held ? ' sh-ang-ok' : '') + '">On today\u2019s ' + escHtml((SH_HEAD[x.list] || [x.list])[0].replace(' today', '')) + ' list (' + escHtml(shName(x.team)) + '), at a better number: ' + shWLU(all) + (held ? ' · <b>up every season</b>' : ' · not up every season') + '</div>';
+    }).join('');
   }
   // Leaders (Chris, Dec 20): the teams and college conferences the 2nd-half number keeps missing
   var shLead = 'ats';
@@ -3029,10 +3117,10 @@
     if (!shDoc || shDoc.missing) { b.innerHTML = '<p class="empty">Nothing built for this sport yet; the next refresh writes it.</p>'; return; }
     var day = new Date(shDoc.day + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' });
     document.getElementById('shTitle').textContent = '2nd Half Spots · ' + (shDoc.label || '') + ' · ' + day;
-    b.innerHTML = '<div class="sh-tabs">' + [['spots', shDoc.weekly ? 'This week' : 'Today'], ['angles', 'Better number angles'], ['leaders', 'Leaders'], ['backtest', 'Backtest'], ['log', 'Results log']].map(function(t) {
+    b.innerHTML = '<div class="sh-tabs">' + [['spots', shDoc.weekly ? 'This week' : 'Today'], ['calc', 'Live calculator'], ['angles', 'Better number angles'], ['leaders', 'Leaders'], ['backtest', 'Backtest'], ['log', 'Results log']].map(function(t) {
       return '<button type="button" data-sh-tab="' + t[0] + '" aria-pressed="' + (t[0] === shTab) + '">' + t[1] + '</button>'; }).join('') + '</div>' +
       '<p class="sh-note">' + (shDoc.games ? shDoc.games.final + ' graded games, ' + shDoc.games.real_line + ' with the real 2nd-half line.' : '') + ' Tap a team for its splits and last 10.</p>' +
-      (shTab === 'spots' ? shSpots() : shTab === 'angles' ? shAngles() : shTab === 'leaders' ? shLeaders() : shTab === 'backtest' ? shBacktest() : shLog());
+      (shTab === 'spots' ? shSpots() : shTab === 'calc' ? shCalcView() : shTab === 'angles' ? shAngles() : shTab === 'leaders' ? shLeaders() : shTab === 'backtest' ? shBacktest() : shLog());
   }
   function shLoad() {
     var st = document.getElementById('shStatus'), btn = document.getElementById('shReload');
@@ -3047,9 +3135,20 @@
   document.getElementById('secondView').addEventListener('click', function(e) {
     var s = e.target.closest('[data-sh-sport]'); if (s) { shSport = s.getAttribute('data-sh-sport'); shLoad(); return; }
     var t = e.target.closest('[data-sh-tab]'); if (t) { shTab = t.getAttribute('data-sh-tab'); shRender(); return; }
+    var cb = e.target.closest('[data-sh-calc]'); if (cb) { shCalc = { id: cb.getAttribute('data-sh-calc'), hand: false }; shTab = 'calc'; shRender(); return; }
     var ld = e.target.closest('[data-sh-lead]'); if (ld) { shLead = ld.getAttribute('data-sh-lead'); shRender(); return; }
     var lb = e.target.closest('[data-sh-list]'); if (lb) { shList = lb.getAttribute('data-sh-list'); shRender(); return; }
     var r = e.target.closest('.sh-row'); if (r && !e.target.closest('table')) r.classList.toggle('open');
+  });
+  document.getElementById('secondView').addEventListener('input', function(e) {
+    var k = e.target.getAttribute && e.target.getAttribute('data-shc'); if (!k) return;
+    shCalc[k] = e.target.value;
+    var g = (shDoc.live || []).filter(function(x) { return x.id === shCalc.id; })[0], o = document.getElementById('shCalcOut');
+    if (o) o.innerHTML = shCalcOut(g);
+  });
+  document.getElementById('secondView').addEventListener('change', function(e) {
+    if (!e.target.hasAttribute || !e.target.hasAttribute('data-shc-game')) return;
+    var v = e.target.value; shCalc = v === '__hand' ? { id: shCalc.id, hand: true } : { id: v, hand: false }; shRender();
   });
   // ---- RTYB Edge (Chris, Dec 11; scripts/nhl_edge_today.py -> the private repo's edge/nhl.json, worker /edge/get) ----
   var edgeLoaded = false;
