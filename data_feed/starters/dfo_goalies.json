@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-20T12:03Z",
+ "fetched": "2026-12-20T12:33Z",
  "days": {
   "2026-12-20": [
    {
@@ -8,15 +8,15 @@
     "start": "2026-12-20T13:00:00.000Z",
     "ag": {
      "name": "Linus Ullmark",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Ullmark will start Sunday against the Blackhawks.",
+     "src": "Graeme Nichols"
     },
     "hg": {
      "name": "Drew Commesso",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Commesso will start Sunday vs. the Senators.",
+     "src": "Mark Lazerus"
     }
    },
    {
@@ -41,13 +41,13 @@
     "home": "WPG",
     "start": "2026-12-20T22:00:00.000Z",
     "ag": {
-     "name": "Jake Oettinger",
+     "name": "Casey DeSmith",
      "status": "projected",
      "news": null,
      "src": null
     },
     "hg": {
-     "name": "Stuart Skinner",
+     "name": "Nico Daws",
      "status": "projected",
      "news": null,
      "src": null
@@ -58,13 +58,13 @@
     "home": "DET",
     "start": "2026-12-20T22:00:00.000Z",
     "ag": {
-     "name": "Dennis Hildeby",
+     "name": "Mads Sogaard",
      "status": "projected",
      "news": null,
      "src": null
     },
     "hg": {
-     "name": "John Gibson",
+     "name": "Michal Postava",
      "status": "projected",
      "news": null,
      "src": null
@@ -75,7 +75,7 @@
     "home": "BUF",
     "start": "2026-12-20T23:00:00.000Z",
     "ag": {
-     "name": "Anton Forsberg",
+     "name": "Carter George",
      "status": "projected",
      "news": null,
      "src": null
@@ -126,7 +126,7 @@
     "home": "NJ",
     "start": "2026-12-21T00:00:00.000Z",
     "ag": {
-     "name": "Justus Annunen",
+     "name": "Juuse Saros",
      "status": "projected",
      "news": null,
      "src": null
@@ -143,7 +143,7 @@
     "home": "COL",
     "start": "2026-12-21T01:00:00.000Z",
     "ag": {
-     "name": "Joey Daccord",
+     "name": "Philipp Grubauer",
      "status": "projected",
      "news": null,
      "src": null
