@@ -5,12 +5,14 @@ compatibility_date = "2024-09-01"
 # Secrets (set these with `wrangler secret put <NAME>`, not here):
 #   GITHUB_TOKEN   fine-grained PAT, Contents:write only, scoped to the rtyb-betting-site repo
 #   ADMIN_SECRET   the password the admin page prompts for before calling this worker
+#   ODDS_API_KEY   The Odds API key (Halftime Plays' live lines; the same key as the GitHub secret)
+#   TELEGRAM_BOT_TOKEN  @RunToYourBetsBot's token (Halftime Plays' pings to the review chat)
 
 # Every 10 minutes: scheduled() starts refresh.yml (GitHub's own cron skips
 # runs under load). Deployed from the dashboard? Add the same schedule under
 # Settings > Triggers > Cron Triggers.
 [triggers]
-crons = ["*/10 * * * *"]
+crons = ["*/10 * * * *", "*/2 * * * *"]   # */2: Halftime Plays (Chris, Dec 20)
 
 # Keep Worker logs on (Cloudflare dashboard > the Worker > Logs); a deploy
 # without this turns them off.

@@ -61,6 +61,7 @@
  *                         picked (the admin's Goalies tab), written to data_admin/goalies.json
  *   /edge/get           body: {} -- RTYB Edge: tonight's NHL system spots (premium repo edge/nhl.json)
  *   /second/get         body: {sport} -- 2nd Half Spots (premium repo second_half/{sport}.json)
+ *   /halftime/get       body: {day?} -- Halftime Plays: the day's PLAY / PASS calls, graded results, the rules
  *   /parlaystory/legs   body: {} -- today's parlay legs with their numbers (premium repo parlays/legs.json)
  *   /parlaystory/get    body: {day} -- content/parlay-stories/{day}.json (null if none)
  *   /parlaystory/save   body: {story} -- checked (psClean), written; live/down starts a refresh
@@ -1327,6 +1328,226 @@ async function premiumFile(request, env) {
   return new Response(JSON.stringify({ ok: true, data: await r.json() }), { headers: { "Content-Type": "application/json", ...CORS_HEADERS } });
 }
 
+// ---- Halftime Plays (Chris, Dec 20: "yes, build it out for all sports... with halves") ----
+// Every 2 minutes (the */2 cron): for each sport in premium second_half/halftime_feed.json (written by the refresh: today's
+// games, each one's 2nd-half baseline = full-game line minus 1st-half line, today's list spots and the rules that held in
+// every backtest season), ESPN's free scoreboard says which games are at halftime. For each new one, The Odds API's live
+// event odds (every US book: the 2nd-half line where a book posts one, and the live full-game line minus the score) give
+// the best 2nd-half number on each side and total; the rules call PLAY or PASS; Chris gets one Telegram message a scan;
+// everything is saved to the private repo's halftime/{day}.json (the refresh grades it). Secrets: ODDS_API_KEY,
+// TELEGRAM_BOT_TOKEN (and PREMIUM_TOKEN with Contents write on rtyb-premium).
+const ESPN_BASE = "https://site.api.espn.com/apis/site/v2/sports/";
+const ESPN_GROUPS = { "basketball/mens-college-basketball": "&groups=50", "football/college-football": "&groups=80" };
+
+function ptoken(env) { return String(env.PREMIUM_TOKEN || "").replace(/\s+/g, ""); }
+async function premiumGet(env, path) {
+  const g = await fetch(`https://api.github.com/repos/${PREMIUM_REPO}/contents/${path}?ref=main`, { headers: {
+    "Authorization": `Bearer ${ptoken(env)}`, "Accept": "application/vnd.github+json",
+    "User-Agent": "rtyb-admin-worker", "X-GitHub-Api-Version": "2022-11-28" } });
+  if (g.status === 404) return { data: null, sha: null };
+  if (!g.ok) throw new Error(`premium GET ${path}: ${g.status}`);
+  const info = await g.json();
+  let data = null;
+  if (info.content) data = JSON.parse(b64decode(info.content.replace(/\n/g, "")));
+  else if (info.download_url) data = await (await fetch(info.download_url, { headers: { "Authorization": `Bearer ${ptoken(env)}` } })).json();
+  return { data, sha: info.sha };
+}
+async function premiumPut(env, path, obj, sha, message) {
+  const r = await fetch(`https://api.github.com/repos/${PREMIUM_REPO}/contents/${path}`, { method: "PUT", headers: {
+    "Authorization": `Bearer ${ptoken(env)}`, "Accept": "application/vnd.github+json",
+    "User-Agent": "rtyb-admin-worker", "X-GitHub-Api-Version": "2022-11-28" },
+    body: JSON.stringify({ message, content: b64encode(JSON.stringify(obj)), branch: "main", ...(sha ? { sha } : {}) }) });
+  if (r.status !== 200 && r.status !== 201) throw new Error(`premium PUT ${path}: ${r.status} ${(await r.text()).slice(0, 200)}`);
+}
+function etParts(d) {
+  const f = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false });
+  const o = {}; f.formatToParts(d || new Date()).forEach((p) => { o[p.type] = p.value; });
+  return { day: `${o.year}-${o.month}-${o.day}`, hour: Number(o.hour) % 24, minute: Number(o.minute) };
+}
+function etTime(iso) {
+  return new Date(iso).toLocaleTimeString("en-US", { timeZone: "America/New_York", hour: "numeric", minute: "2-digit" });
+}
+function nrm(s) { return String(s || "").toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]/g, ""); }
+function amPay(p) { p = Number(p) || -110; return p > 0 ? p / 100 : 100 / -p; }
+function sgn(n) { return n > 0 ? `+${n}` : `${n}`; }
+function pr(p) { return p > 0 ? `+${p}` : `${p}`; }
+const BOOK_NAME = { draftkings: "DraftKings", fanduel: "FanDuel", betmgm: "BetMGM", williamhill_us: "Caesars", bovada: "Bovada",
+  betonlineag: "BetOnline", mybookieag: "MyBookie", betrivers: "BetRivers", espnbet: "ESPN BET", fanatics: "Fanatics",
+  betus: "BetUS", lowvig: "LowVig", hardrockbet: "Hard Rock", ballybet: "Bally Bet", pinnacle: "Pinnacle" };
+
+async function tgSend(env, text) {
+  if (!env.TELEGRAM_BOT_TOKEN) { console.log("halftime: no TELEGRAM_BOT_TOKEN"); return; }
+  let chat = env.TELEGRAM_CHAT_ID;
+  if (!chat) { try { const f = await getFile(env, "config/telegram.json"); chat = JSON.parse(f.text).review_chat; } catch (e) { console.log(`halftime: chat ${e.message}`); } }
+  if (!chat) return;
+  for (let i = 0; i < text.length; i += 3800) {
+    await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ chat_id: chat, text: text.slice(i, i + 3800), disable_web_page_preview: true }) });
+  }
+}
+
+// the best 2nd-half number on each side and total, from each book's 2nd-half line or its live full-game line minus the score
+function htBest(odds, g, as, hs) {
+  const best = { home: null, away: null, over: null, under: null }, all = [];
+  const keep = (k, c) => {
+    all.push(Object.assign({ side: k }, c));
+    const b = best[k];
+    const better = !b || (k === "over" ? c.line < b.line : c.line > b.line) || (c.line === b.line && amPay(c.price) > amPay(b.price));
+    if (better && Number(c.price) >= -150) best[k] = c;   // never a price worse than -150
+  };
+  for (const bk of (odds && odds.bookmakers) || []) {
+    const book = BOOK_NAME[bk.key] || bk.title || bk.key;
+    for (const m of bk.markets || []) {
+      const h2 = /_h2$/.test(m.key), kind = h2 ? "2nd-half line" : "live full-game line";
+      if (/^spreads/.test(m.key)) {
+        for (const o of m.outcomes || []) {
+          const home = nrm(o.name) === nrm(odds.home_team), side = home ? "home" : "away";
+          if (o.point == null) continue;
+          const line = h2 ? o.point : o.point + (home ? hs - as : as - hs);
+          keep(side, { book, kind, line: Math.round(line * 2) / 2, price: o.price, raw: o.point });
+        }
+      } else if (/^totals/.test(m.key)) {
+        for (const o of m.outcomes || []) {
+          if (o.point == null) continue;
+          const line = h2 ? o.point : o.point - (as + hs), side = /over/i.test(o.name) ? "over" : "under";
+          keep(side, { book, kind, line: Math.round(line * 2) / 2, price: o.price, raw: o.point });
+        }
+      }
+    }
+  }
+  return { best, n: all.length };
+}
+
+// PLAY or PASS for one game at halftime
+function htCall(sp, g, best) {
+  const rules = sp.rules || [], plays = [], near = [];
+  const edges = {
+    home: best.home && g.base != null ? Math.round((best.home.line - g.base) * 10) / 10 : null,
+    away: best.away && g.base != null ? Math.round((best.away.line + g.base) * 10) / 10 : null,
+    over: best.over && g.btot != null ? Math.round((g.btot - best.over.line) * 10) / 10 : null,
+    under: best.under && g.btot != null ? Math.round((best.under.line - g.btot) * 10) / 10 : null,
+  };
+  const name = (side) => side === "home" ? g.hn : g.an, slug = (side) => side === "home" ? g.home : g.away;
+  const fired = (side) => {
+    const e = edges[side]; if (e == null) return [];
+    const mk = side === "home" || side === "away" ? "side" : side;
+    return rules.filter((r) => {
+      if (r.kind === "any") return r.market === mk && e >= r.min;
+      if (e < r.min) return false;
+      return (g.spots || []).some((x) => x.list === r.list && (mk === "side"
+        ? ((/back/.test(x.list) && x.team === slug(side)) || (/fade/.test(x.list) && x.team !== slug(side)))
+        : (mk === "over" ? /over/.test(x.list) : /under/.test(x.list))));
+    });
+  };
+  for (const pair of [["home", "away"], ["over", "under"]]) {
+    const cand = pair.map((side) => ({ side, rs: fired(side) })).filter((c) => c.rs.length)
+      .sort((a, b) => (edges[b.side] || 0) - (edges[a.side] || 0));
+    if (!cand.length) {
+      const top = pair.filter((s) => edges[s] != null && edges[s] > 0)[0];
+      if (top) near.push(`${top === "home" || top === "away" ? name(top) : (top === "over" ? "Over" : "Under")} ${edges[top]} better than the baseline, no proven angle at that size`);
+      continue;
+    }
+    const c = cand[0], b = best[c.side], e = edges[c.side], mk = pair[0] === "home" ? "side" : c.side;
+    const strong = c.rs.length >= 2 || c.rs.some((r) => e >= r.min + 1.5);
+    const bet = mk === "side" ? `${name(c.side)} 2H ${sgn(b.line)}` : `2H ${c.side === "over" ? "Over" : "Under"} ${b.line}`;
+    const ticket = b.kind === "live full-game line"
+      ? (mk === "side" ? `${name(c.side)} ${sgn(b.raw)} full game (live)` : `${c.side === "over" ? "Over" : "Under"} ${b.raw} full game (live)`)
+      : (mk === "side" ? `${name(c.side)} ${sgn(b.raw)} 2nd half` : `2nd half ${c.side === "over" ? "Over" : "Under"} ${b.raw}`);
+    plays.push({ market: mk, side: mk === "side" ? c.side : c.side, team: mk === "side" ? slug(c.side) : null, bet, ticket,
+      book: b.book, kind: b.kind, line: b.line, price: b.price, edge: e, size: strong ? 1 : 0.5,
+      rule: c.rs[0].name, rules: c.rs.map((r) => `${r.name} (${r.rec[0]}-${r.rec[1]}, ${sgn(r.rec[2])}u)`) });
+  }
+  return { plays, edges, pass: plays.length ? null : (near.join("; ") || "no better number than the baseline on any side or total") };
+}
+
+async function halftimeScan(env) {
+  if (!env.ODDS_API_KEY || !env.PREMIUM_TOKEN) return;
+  const feedR = await premiumGet(env, "second_half/halftime_feed.json"), feed = feedR.data;
+  if (!feed || !feed.sports) return;
+  const now = Date.now(), et = etParts(), path = `halftime/${et.day}.json`;
+  let storeR = await premiumGet(env, path), store = storeR.data || { day: et.day, games: {} };
+  const msgs = [];
+  let changed = false;
+  // the morning watch list, once a day from 10 AM ET
+  if (!store.watch_sent && et.hour >= 10) {
+    const lines = [`📋 Halftime watch list, ${et.day}`];
+    for (const [key, sp] of Object.entries(feed.sports)) {
+      const rules = sp.rules || [];
+      if (!rules.length) { lines.push(`\n${sp.label}: no proven angle, nothing to watch`); continue; }
+      const listRules = rules.filter((r) => r.kind === "list"), anyRules = rules.filter((r) => r.kind === "any");
+      const todays = (sp.games || []).filter((g) => g.d === et.day || g.st && Date.parse(g.st) > now - 3600e3);
+      const hits = [];
+      for (const g of todays) for (const x of g.spots || []) {
+        if (!listRules.some((r) => r.list === x.list)) continue;
+        const side = /back/.test(x.list) ? (x.team === g.home ? "home" : "away") : /fade/.test(x.list) ? (x.team === g.home ? "away" : "home") : null;
+        const need = side ? `${side === "home" ? g.hn : g.an} 2H better than ${sgn(side === "home" ? g.base : -g.base)}` : (/over/.test(x.list) ? `2H total below ${g.btot}` : `2H total above ${g.btot}`);
+        hits.push(`• ${g.an} @ ${g.hn}, ${g.st ? etTime(g.st) : ""}: ${listRules.find((r) => r.list === x.list).name} → PLAY only if ${need}`);
+      }
+      lines.push(`\n${sp.label} (${todays.length} games)`);
+      lines.push(...(hits.length ? hits : ["• no list spots today"]));
+      if (anyRules.length) lines.push(`Every game: ${anyRules.map((r) => r.name).join(", ")}`);
+    }
+    lines.push("\nI'll call PLAY or PASS at each halftime.");
+    msgs.push(lines.join("\n"));
+    store.watch_sent = true; changed = true;
+  }
+  for (const [key, sp] of Object.entries(feed.sports)) {
+    const open = (sp.games || []).filter((g) => g.st && Date.parse(g.st) < now && Date.parse(g.st) > now - 5 * 3600e3 && !(store.games[g.id] && store.games[g.id].done));
+    if (!open.length) continue;
+    const days = [...new Set(open.map((g) => g.d.replace(/-/g, "")))];
+    const half = [];
+    for (const d of days) {
+      let sb;
+      try { sb = await (await fetch(`${ESPN_BASE}${sp.espn}/scoreboard?dates=${d}&limit=500${ESPN_GROUPS[sp.espn] || ""}`)).json(); } catch (e) { console.log(`halftime espn ${key}: ${e.message}`); continue; }
+      for (const ev of sb.events || []) {
+        const c = (ev.competitions || [])[0]; if (!c || (c.status && c.status.type && c.status.type.name) !== "STATUS_HALFTIME") continue;
+        const H = (c.competitors || []).find((x) => x.homeAway === "home"), A = (c.competitors || []).find((x) => x.homeAway === "away");
+        if (!H || !A) continue;
+        const hit = (t, full, short) => [t.displayName, t.location, t.shortDisplayName, t.name].some((v) => nrm(v) && (nrm(v) === nrm(full) || nrm(v) === nrm(short)));
+        const g = open.find((g) => hit(H.team || {}, g.hfull, g.hn) && hit(A.team || {}, g.afull, g.an))
+          || open.find((g) => hit(H.team || {}, g.afull, g.an) && hit(A.team || {}, g.hfull, g.hn));   // a neutral site listed the other way
+        if (g) half.push({ g, hs: Number(H.score) || 0, as: Number(A.score) || 0, flip: !hit(H.team || {}, g.hfull, g.hn) });
+      }
+    }
+    if (!half.length) continue;
+    let events = [];
+    try { events = await (await fetch(`https://api.the-odds-api.com/v4/sports/${sp.oddsapi}/events?apiKey=${env.ODDS_API_KEY}`)).json(); } catch (e) { console.log(`halftime events ${key}: ${e.message}`); continue; }
+    for (const h of half) {
+      const g = h.g, hs = h.flip ? h.as : h.hs, as = h.flip ? h.hs : h.as;
+      const ev = (Array.isArray(events) ? events : []).find((e) => nrm(e.home_team) === nrm(g.hfull) && nrm(e.away_team) === nrm(g.afull))
+        || (Array.isArray(events) ? events : []).find((e) => (nrm(e.home_team).includes(nrm(g.hn)) && nrm(e.away_team).includes(nrm(g.an))));
+      if (!ev) { console.log(`halftime: no odds event for ${g.id}`); continue; }
+      let odds;
+      try { odds = await (await fetch(`https://api.the-odds-api.com/v4/sports/${sp.oddsapi}/events/${ev.id}/odds?apiKey=${env.ODDS_API_KEY}&regions=us,us2&markets=spreads,totals,spreads_h2,totals_h2&oddsFormat=american`)).json(); }
+      catch (e) { console.log(`halftime odds ${g.id}: ${e.message}`); continue; }
+      odds.home_team = ev.home_team;
+      const { best, n } = htBest(odds, g, as, hs);
+      if (!n) continue;   // no live line yet: try again next scan
+      const call = htCall(sp, g, best);
+      store.games[g.id] = { sport: key, label: `${g.an} @ ${g.hn}`, at: new Date().toISOString(), score: [as, hs], base: g.base, btot: g.btot,
+        best, edges: call.edges, plays: call.plays, pass: call.pass, done: true };
+      changed = true;
+      const head = `${sp.label} · ${g.an} ${as}, ${g.hn} ${hs} at the half`;
+      if (call.plays.length) {
+        msgs.push(`✅ PLAY · ${head}\n` + call.plays.map((p) =>
+          `${p.bet} (${p.edge} better than the baseline)\nBet: ${p.ticket} at ${p.book} (${pr(p.price)}), ${p.size === 1 ? "1 unit" : "½ unit"}\nWhy: ${p.rules.join("; ")}`).join("\n\n"));
+      } else {
+        msgs.push(`❌ PASS · ${head}: ${call.pass}`);
+      }
+    }
+  }
+  if (changed) {
+    try { await premiumPut(env, path, store, storeR.sha, `Halftime plays ${et.day}`); }
+    catch (e) {   // a refresh pushed in between: read again and merge ours in
+      console.log(`halftime save: ${e.message}`);
+      const again = await premiumGet(env, path), cur = again.data || { day: et.day, games: {} };
+      Object.assign(cur.games, store.games); if (store.watch_sent) cur.watch_sent = true;
+      await premiumPut(env, path, cur, again.sha, `Halftime plays ${et.day}`);
+    }
+  }
+  if (msgs.length) await tgSend(env, msgs.join("\n\n———\n\n"));
+}
+
 async function premiumH2h(request, env) {
   let body = {};
   try { body = await request.json(); } catch { body = {}; }
@@ -1821,6 +2042,10 @@ async function startRefresh(env, behind) {
 
 export default {
   async scheduled(event, env, ctx) {
+    if (event.cron === "*/2 * * * *") {   // Halftime Plays (Chris, Dec 20)
+      ctx.waitUntil(halftimeScan(env).catch((e) => console.log(`halftime: ${e.message}`)));
+      return;
+    }
     ctx.waitUntil(startRefresh(env));
     ctx.waitUntil(memberEmails(env).catch((e) => console.log(`mail: ${e.message}`)));   // Welcome, Premium welcome, day 5 (Dec 4)
   },
@@ -1988,6 +2213,12 @@ export default {
         if (g.status === 404) return json({ ok: true, spots: [] });
         if (!g.ok) return json({ ok: false, error: `GitHub ${g.status}` }, 502);
         return json({ ok: true, ...(await g.json()) });
+      }
+      case "/halftime/get": {   // Halftime Plays (Chris, Dec 20): a day's calls + the graded results, from the private repo
+        const day = /^\d{4}-\d{2}-\d{2}$/.test(String(body.day || "")) ? body.day : etParts().day;
+        const [d, r, f] = await Promise.all([premiumGet(env, `halftime/${day}.json`), premiumGet(env, "second_half/halftime_results.json"), premiumGet(env, "second_half/halftime_feed.json")]);
+        const rules = {}; Object.entries((f.data && f.data.sports) || {}).forEach(([k, v]) => { rules[k] = { label: v.label, rules: v.rules, games: (v.games || []).length }; });
+        return json({ ok: true, day, plays: d.data || { games: {} }, results: r.data, rules, keys: { odds: !!env.ODDS_API_KEY, telegram: !!env.TELEGRAM_BOT_TOKEN } });
       }
       case "/second/get": {   // 2nd Half Spots (Chris, Dec 19): admin only, from the private repo's second_half/{sport}.json
         const sp = String(body.sport || "ncaab").replace(/[^a-z]/g, "");

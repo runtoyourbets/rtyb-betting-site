@@ -1077,6 +1077,21 @@ a soft purple band (`--title-bg`) across the top with the title in label style
   in a separate slow job), saving every line snapshot with a timestamp, the opener pinned to one book, Phase 4 ratings, Phase 5
   live calculator.
 
+  Halftime Plays (Chris, Dec 20: "yes, build it out for all sports... with halves"; private: admin and Telegram only, never
+  the site): the build writes premium/second_half/halftime_feed.json (second_half.halftime_feed: each sport's proven rules,
+  second_half.rules_of: a list's better-number record or an every-game angle at the smallest N that was up every backtest
+  season with 40+ bets; today's games with baseline, totals baseline, full names and list spots). The Worker's */2 cron
+  (halftimeScan, worker/wrangler.toml) finds games at halftime on ESPN's scoreboard, pulls The Odds API's live event odds
+  (spreads, totals, spreads_h2, totals_h2; every US book), takes the best 2nd-half number on each side and total (a book's 2H
+  line, or its live full-game line minus the score; never worse than -150), fires the rules and calls PLAY (1 unit: 2+ rules or
+  1.5+ past the rule's minimum; else 1/2 unit) or PASS with the reason; one Telegram message a scan to the review chat; a
+  watch list once a day from 10 AM ET. Calls go to the private repo's halftime/{day}.json (refresh.yml restores halftime/
+  from origin before its force-push); second_half.halftime_results grades them after the final (halftime_results.json:
+  today, last 7 days, season, by angle, by sport). Admin: 2nd Half tab, Halftime Plays (first; worker /halftime/get). Worker
+  secrets ODDS_API_KEY and TELEGRAM_BOT_TOKEN; PREMIUM_TOKEN needs Contents write on rtyb-premium. NFL has no proven rule
+  (nothing called); WNBA none until its season. Tested on Dec 20's Bovada lines: Boston College Under PLAY, Colgate and
+  Rutgers PASS.
+
 ## Live scores (Chris, Dec 17; canvas "Live scores on Odds and Matchups", option A)
 - Odds and Matchups pages only (sport.js lvStart / lvPoll / lvApply; template.html .lv*): ESPN's public scoreboard
   (site.api.espn.com, CORS open) every 30 seconds from the visitor's browser, only while a game on today's slate is

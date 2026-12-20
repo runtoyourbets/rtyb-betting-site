@@ -409,7 +409,7 @@ def names(key):
     t = doc.get('teams') or {}
     out = {}
     for slug, v in t.items():
-        out[slug] = [v.get('short') or v.get('name') or slug, v.get('code') or slug[:4].upper()]
+        out[slug] = [v.get('short') or v.get('name') or slug, v.get('code') or slug[:4].upper(), v.get('name') or v.get('short') or slug]
     for slug, c in (doc.get('otherCodes') or {}).items():
         out.setdefault(slug, [c, c])
     return out
@@ -432,7 +432,7 @@ def live_slate(key, rs, now):
     return out
 
 
-def build_sport(key, now=None):
+def build_sport(key, now=None, keep=None, rs_keep=None):
     now = now or datetime.now(timezone.utc)
     s = settings()
     rs = rows(key, now.astimezone(ET).date())
@@ -449,17 +449,138 @@ def build_sport(key, now=None):
     os.makedirs(OUT, exist_ok=True)
     with open(os.path.join(OUT, f'{key}.json'), 'w', encoding='utf-8') as fh:
         json.dump(doc, fh, separators=(',', ':'))
+    if keep is not None:
+        keep[key] = doc
+    if rs_keep is not None:
+        rs_keep[key] = rs
     return len(spots)
+
+
+# ---- Halftime Plays (Chris, Dec 20: "yes, build it out for all sports... with halves") ----
+# The admin Worker (worker/rtyb-admin-worker.js halftimeScan, every 2 minutes) reads premium/second_half/halftime_feed.json:
+# today's games with their 2nd-half baselines, today's list spots and the rules that passed the backtest in every
+# season. At halftime it pulls the live lines (The Odds API: each book's 2nd-half line and the live full-game line,
+# turned into the rest of the game), calls PLAY or PASS, pings Chris on Telegram and saves premium/halftime/{day}.json.
+# The build grades those files into premium/second_half/halftime_results.json.
+ESPN = {'ncaab': 'basketball/mens-college-basketball', 'nba': 'basketball/nba', 'wnba': 'basketball/wnba',
+        'nfl': 'football/nfl', 'ncaaf': 'football/college-football'}
+ODDSAPI = {'ncaab': 'basketball_ncaab', 'nba': 'basketball_nba', 'wnba': 'basketball_wnba',
+           'nfl': 'americanfootball_nfl', 'ncaaf': 'americanfootball_ncaaf'}
+RULE_MIN = 40          # decisions a rule needs across its seasons
+HALF_DIR = os.path.join(ROOT, 'premium', 'halftime')
+
+
+def _held(per):
+    """[(w, l, u)] per season -> (held every season, total w, l, u)."""
+    per = [p for p in per if p and (p[0] + p[1])]
+    w, l, u = sum(p[0] for p in per), sum(p[1] for p in per), round(sum(p[2] for p in per), 1)
+    return (len(per) > 1 and all(p[2] > 0 for p in per)), w, l, u
+
+
+def rules_of(doc):
+    """The proven rules for one sport: list rules (a list's spots at a better number) and any-game rules (every game
+    N+ points better), each up in every season with RULE_MIN+ decisions."""
+    out = []
+    for lst, bys in (doc.get('backtest') or {}).items():
+        per = [v.get('bn') for k, v in bys.items() if k != 'last 30 days']
+        ok, w, l, u = _held(per)
+        if ok and w + l >= RULE_MIN:
+            out.append({'kind': 'list', 'list': lst, 'name': LIST_NAME.get(lst, lst), 'min': 0.5, 'rec': [w, l, u]})
+    for m, byn in (doc.get('angles') or {}).items():
+        for n in sorted(byn, key=float):
+            ok, w, l, u = _held(list(byn[n].values()))
+            if ok and w + l >= RULE_MIN:
+                out.append({'kind': 'any', 'market': m, 'min': float(n), 'rec': [w, l, u],
+                            'name': {'side': 'Side', 'over': 'Over', 'under': 'Under'}[m] + f' {n}+ points better'})
+                break   # the smallest size that holds; bigger edges only add to it
+    return out
+
+
+def halftime_feed(docs, now):
+    """premium/second_half/halftime_feed.json for the Worker."""
+    feed = {'built': now.isoformat(timespec='minutes'), 'day': now.astimezone(ET).date().isoformat(), 'sports': {}}
+    for key, doc in docs.items():
+        games = doc.get('live') or []
+        if not games:
+            continue
+        nm = doc.get('names') or {}
+        spots = defaultdict(list)
+        for sp in doc.get('spots') or []:
+            spots[sp['id']].append({'list': sp['list'], 'team': sp['team']})
+        feed['sports'][key] = {
+            'label': LABEL[key], 'espn': ESPN[key], 'oddsapi': ODDSAPI[key], 'rules': rules_of(doc),
+            'games': [{'id': g['id'], 'd': g['d'], 'st': g['st'], 'home': g['team'], 'away': g['opp'],
+                       'hn': (nm.get(g['team']) or [g['team']])[0], 'an': (nm.get(g['opp']) or [g['opp']])[0],
+                       'hfull': (nm.get(g['team']) or [None, None, None])[-1], 'afull': (nm.get(g['opp']) or [None, None, None])[-1],
+                       'base': g['base'], 'btot': g['btot'], 'gline': g['gline'], 'gtot': g['gtot'],
+                       'spots': spots.get(g['id'], [])} for g in games]}
+    os.makedirs(OUT, exist_ok=True)
+    with open(os.path.join(OUT, 'halftime_feed.json'), 'w', encoding='utf-8') as fh:
+        json.dump(feed, fh, separators=(',', ':'))
+    return feed
+
+
+def halftime_results(rs_by, now):
+    """Grade the Worker's plays (premium/halftime/{day}.json) against the finals; premium/second_half/halftime_results.json."""
+    plays = []
+    if os.path.isdir(HALF_DIR):
+        for f in sorted(os.listdir(HALF_DIR)):
+            if re.fullmatch(r'\d{4}-\d{2}-\d{2}\.json', f):
+                doc = _read(os.path.join(HALF_DIR, f), {}) or {}
+                for gid, g in (doc.get('games') or {}).items():
+                    for pl in g.get('plays') or []:
+                        plays.append(dict(pl, sport=g.get('sport'), id=gid, day=f[:-5], game=g.get('label'), at=g.get('at')))
+    byk = {}
+    for key, rs in rs_by.items():
+        for r in rs:
+            if r['final'] and r['side'] == 'home':
+                byk[(key, r['id'])] = r
+    for pl in plays:
+        r = byk.get((pl.get('sport'), pl['id']))
+        if not r:
+            continue
+        line, price = pl.get('line'), pl.get('price')
+        if pl.get('market') == 'side':
+            m2 = r['m2'] if pl.get('side') == 'home' else -r['m2']
+            v = m2 + line
+        else:
+            v = (r['t2'] - line) if pl.get('market') == 'over' else (line - r['t2'])
+        res = 'W' if v > 0 else 'L' if v < 0 else 'P'
+        u = pay(price) if res == 'W' else (-1.0 if res == 'L' else 0.0)
+        pl['res'], pl['u'] = res, round(u * float(pl.get('size') or 1), 2)
+        pl['score2h'] = r['t2'], r['m2']
+
+    def tal(xs):
+        g = [x for x in xs if x.get('res')]
+        return [sum(1 for x in g if x['res'] == 'W'), sum(1 for x in g if x['res'] == 'L'), sum(1 for x in g if x['res'] == 'P'),
+                round(sum(x['u'] for x in g), 2)]
+    td = now.astimezone(ET).date()
+    win = {'today': lambda d: d == td.isoformat(), 'last 7 days': lambda d: d >= (td - timedelta(days=6)).isoformat(),
+           'season': lambda d: True}
+    out = {'built': now.isoformat(timespec='minutes'),
+           'windows': {k: tal([p for p in plays if f(p['day'])]) for k, f in win.items()},
+           'by_rule': {k: tal([p for p in plays if p.get('rule') == k]) for k in sorted({p.get('rule') for p in plays if p.get('rule')})},
+           'by_sport': {k: tal([p for p in plays if p.get('sport') == k]) for k in sorted({p.get('sport') for p in plays if p.get('sport')})},
+           'plays': sorted(plays, key=lambda p: (p['day'], p.get('at') or ''), reverse=True)[:200]}
+    with open(os.path.join(OUT, 'halftime_results.json'), 'w', encoding='utf-8') as fh:
+        json.dump(out, fh, separators=(',', ':'))
+    return out
 
 
 def build(now=None):
     """Every sport with a 2nd-half line, in season or not (the backtest still reads); one never stops the rest."""
-    out = {}
+    now = now or datetime.now(timezone.utc)
+    out, docs, rs_by = {}, {}, {}
     for key in SPORTS:
         try:
-            out[key] = build_sport(key, now)
+            out[key] = build_sport(key, now, keep=docs, rs_keep=rs_by)
         except Exception as e:   # noqa: BLE001
             out[key] = f'skipped ({e!r})'
+    for f, args in ((halftime_feed, (docs, now)), (halftime_results, (rs_by, now))):
+        try:
+            f(*args)
+        except Exception as e:   # noqa: BLE001
+            out[f.__name__] = f'skipped ({e!r})'
     return out
 
 

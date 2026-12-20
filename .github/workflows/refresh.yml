@@ -202,6 +202,9 @@ jobs:
           cd premium
           git config user.name "rtyb-bot"
           git config user.email "actions@users.noreply.github.com"
+          # Halftime Plays (Dec 20): the Worker writes halftime/{day}.json straight to the private repo during the run;
+          # take its latest copy so this force-push never wipes a call made while the refresh ran
+          git fetch -q origin main && git checkout -q FETCH_HEAD -- halftime 2>/dev/null || true
           git add -A
           if git diff --cached --quiet; then echo "Premium data unchanged."; exit 0; fi
           git checkout -q --orphan fresh
