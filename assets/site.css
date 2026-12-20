@@ -3497,6 +3497,7 @@
   .xp-card[data-xp="futures"] { --xp: var(--gold); }
   .xp-card[data-xp="stats"] { --xp: var(--good); }
   .xp-card[data-xp="learn"] { --xp: var(--learn); }
+  .xp-card[data-xp="moves"] { --xp: var(--heat-4); }
   .xp-top { display: flex; align-items: center; gap: 12px; }
   .xp-ic { flex: none; width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; color: var(--xp);
     background: color-mix(in srgb, var(--xp) 16%, transparent); }
