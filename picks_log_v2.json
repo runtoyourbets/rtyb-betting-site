@@ -7895,6 +7895,65 @@
    ],
    "tier": "A"
   },
+  "nba|401910148|game|ats|away": {
+   "against": 0,
+   "agree": 7,
+   "align": "Aligned",
+   "away": "lal",
+   "close": {
+    "line": 6.5,
+    "price": -105
+   },
+   "clv": -0.0024,
+   "clv_line": -2.0,
+   "date": "2026-12-19",
+   "evidence": [
+    "E5",
+    "E1",
+    "E3",
+    "E4",
+    "E1",
+    "E3",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 8,
+   "game": "401910148",
+   "home": "den",
+   "id": "nba|401910148|game|ats|away",
+   "line": 4.5,
+   "lines": [
+    "League: Back teams on a back-to-back 56% (45-36) +6.16u",
+    "LAL GAME ats, leans W 18 of 27",
+    "LAL GAME ats, Last 10 80% (8-2) +5.50u"
+   ],
+   "mkt": "ats",
+   "net": 8,
+   "other": null,
+   "pick": "LAL Game Spread +4.5",
+   "posted": "2026-12-19T08:15Z",
+   "price": -106,
+   "says": [
+    "League trend: backing teams on a back-to-back is 45-36 (56%) this season.",
+    "LAL has covered in 18 of 27 this season.",
+    "DEN has failed to cover in 15 of 25 this season.",
+    "Matchup: LAL usually covers and DEN usually doesn't (Mismatch).",
+    "LAL has covered in 8 of its last 10 (80%).",
+    "DEN has covered in just 3 of its last 10 (30%).",
+    "LAL has covered 3 straight."
+   ],
+   "seg": "game",
+   "sel": "away",
+   "sport": "nba",
+   "start": "2026-12-20T02:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "A"
+  },
   "nba|401937079|1h|ats|away": {
    "against": 0,
    "agree": 3,
@@ -20845,12 +20904,13 @@
    "sel": "lo",
    "sport": "ncaab",
    "start": "2026-12-20T00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Under",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "ncaab|401921761|game|ats|away": {
    "against": 0,
@@ -20899,12 +20959,13 @@
    "sel": "away",
    "sport": "ncaab",
    "start": "2026-12-20T00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Plus",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.9804
   },
   "ncaab|401921770|game|total|hi": {
    "against": 0,

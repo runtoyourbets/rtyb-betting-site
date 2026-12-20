@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-20T01:41Z",
+ "fetched": "2026-12-20T02:03Z",
  "days": {
   "2026-12-19": [
    {
@@ -54,20 +54,20 @@
     }
    },
    {
-    "away": "STL",
-    "home": "WSH",
+    "away": "TB",
+    "home": "TOR",
     "start": "2026-12-20T00:00:00.000Z",
     "ag": {
-     "name": "Joel Hofer",
+     "name": "Dennis Hildeby",
      "status": "confirmed",
-     "news": "Hofer will start in Washington on Saturday.",
-     "src": "Jeremy Rutherford"
+     "news": "Hildeby will start Saturday in Toronto.",
+     "src": "Terry Koshan"
     },
     "hg": {
-     "name": "Logan Thompson",
+     "name": "Anthony Stolarz",
      "status": "confirmed",
-     "news": "Thompson will start Saturday vs. the Blues.",
-     "src": "Sammi Silber"
+     "news": "Stolarz will start on Saturday vs. Tampa Bay.",
+     "src": "Dave McCarthy"
     }
    },
    {
@@ -85,23 +85,6 @@
      "status": "confirmed",
      "news": "Greaves will start Saturday vs. the Kings.",
      "src": "Aaron Portzline"
-    }
-   },
-   {
-    "away": "TB",
-    "home": "TOR",
-    "start": "2026-12-20T00:00:00.000Z",
-    "ag": {
-     "name": "Dennis Hildeby",
-     "status": "confirmed",
-     "news": "Hildeby will start Saturday in Toronto.",
-     "src": "Terry Koshan"
-    },
-    "hg": {
-     "name": "Anthony Stolarz",
-     "status": "confirmed",
-     "news": "Stolarz will start on Saturday vs. Tampa Bay.",
-     "src": "Dave McCarthy"
     }
    },
    {
@@ -136,6 +119,23 @@
      "status": "confirmed",
      "news": "Skinner will start vs. Dallas on Saturday.",
      "src": "Jamie Thomas"
+    }
+   },
+   {
+    "away": "STL",
+    "home": "WSH",
+    "start": "2026-12-20T00:00:00.000Z",
+    "ag": {
+     "name": "Joel Hofer",
+     "status": "confirmed",
+     "news": "Hofer will start in Washington on Saturday.",
+     "src": "Jeremy Rutherford"
+    },
+    "hg": {
+     "name": "Logan Thompson",
+     "status": "confirmed",
+     "news": "Thompson will start Saturday vs. the Blues.",
+     "src": "Sammi Silber"
     }
    },
    {
