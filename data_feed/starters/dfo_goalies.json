@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-20T16:04Z",
+ "fetched": "2026-12-20T16:26Z",
  "days": {
   "2026-12-20": [
    {
@@ -24,10 +24,10 @@
     "home": "BOS",
     "start": "2026-12-20T18:00:00.000Z",
     "ag": {
-     "name": "Joseph Woll",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "name": "Aleksei Kolosov",
+     "status": "confirmed",
+     "news": "Kolosov will start in Bosston on Sunday.",
+     "src": "Gabriela Carroll"
     },
     "hg": {
      "name": "Jeremy Swayman",
