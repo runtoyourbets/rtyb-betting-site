@@ -14896,13 +14896,14 @@
    "sel": "home",
    "sport": "ncaab",
    "start": "2026-12-20T19:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Hot",
     "Road Weary"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.8696
   },
   "ncaab|401916322|1h|total|lo": {
    "against": 0,
@@ -30680,13 +30681,14 @@
    "sel": "home",
    "sport": "nfl",
    "start": "2026-12-20T18:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Rider",
     "Due"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "nfl|401873129|1q|ats|home": {
    "against": 0,
@@ -30731,12 +30733,13 @@
    "sel": "home",
    "sport": "nfl",
    "start": "2026-12-20T18:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Plus",
     "Due"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.9091
   },
   "nfl|401873130|1q|total|hi": {
    "against": 1,
@@ -30787,13 +30790,14 @@
    "sel": "hi",
    "sport": "nfl",
    "start": "2026-12-20T18:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Over",
     "Plus",
     "Rider"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nfl|401873131|1q|ats|home": {
    "against": 0,
@@ -30842,12 +30846,13 @@
    "sel": "home",
    "sport": "nfl",
    "start": "2026-12-20T18:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Plus",
     "Due"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.6289
   },
   "nfl|401873134|1q|total|lo": {
    "against": 0,
@@ -31004,6 +31009,56 @@
    "status": "pending",
    "tags": [
     "Plus",
+    "Due"
+   ],
+   "tier": "B"
+  },
+  "nfl|401873137|game|ats|away": {
+   "against": 0,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "den",
+   "close": {
+    "line": -6.5,
+    "price": -112
+   },
+   "clv": 0.0283,
+   "clv_line": -0.5,
+   "date": "2026-12-20",
+   "evidence": [
+    "E5",
+    "E1",
+    "E7"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401873137",
+   "home": "lv",
+   "id": "nfl|401873137|game|ats|away",
+   "line": -7.0,
+   "lines": [
+    "League: Back road favorites 56% (48-37) +8.48u",
+    "DEN GAME ats, leans W 9 of 13",
+    "Due: league GAME ats away 33% lately vs 53% season"
+   ],
+   "mkt": "ats",
+   "net": 4,
+   "other": null,
+   "pick": "DEN Game Spread -7",
+   "posted": "2026-12-18T20:21Z",
+   "price": 100,
+   "says": [
+    "League trend: backing road favorites is 48-37 (56%) this season.",
+    "DEN has covered in 9 of 13 this season.",
+    "Due: league-wide, full-game road teams have hit 33% last week, against 53% on the season."
+   ],
+   "seg": "game",
+   "sel": "away",
+   "sport": "nfl",
+   "start": "2026-12-20T21:25Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
     "Due"
    ],
    "tier": "B"
