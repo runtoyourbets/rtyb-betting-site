@@ -829,6 +829,14 @@ with_game) and no Yesterday's Best (Home only). front.switch_bar returns only Ru
 with the intro on a sport page, LEAN_JS .hub-lede-row). Streaks and Trends are separate sections again (fv-pair, fv-trends).
 Home's Slate 3 on desktop, 2 on phones; Yesterday's Results all day on Home.
 
+## vs East / vs West (Chris, Dec 12 ask, built Dec 20)
+
+Situational Results' other-conference row (`vs: 1`: NHL and NFL nonconf, NBA and WNBA ew, MLB's board $interleague) is named by the
+conference the team plays: "vs West" on an Eastern team's page, "vs NFC" on an AFC team's, "vs NL" on an AL team's (situational.js
+vsLabel / shortOf, VS.conf set by table / sxPool / tags); with no team or conference: East vs West, AFC vs NFC, Interleague.
+Pro sports' league Splits board and Stats tables get a conference dropdown (All · East · West; AFC · NFC; AL · NL), REG.conferences
+from the teams' two conferences: pick East and the row reads "vs West" for every Eastern team's games. WNBA has the row now too.
+
 ## Guest landing pages (Chris, Dec 20: ChatGPT sends people to Teams lists and Stats)
 
 Analytics, Dec 4-20: AI Assistant (ChatGPT) visits land on the Teams lists (/{sport}/teams/, 4-25 seconds, mostly bounces: guests

@@ -239,7 +239,7 @@
         def: 'Scored ' + cfg.high + ' or more ' + noun + ' in its previous game.', test: function(c) { return c.prev && c.prev.pf >= cfg.high; } },
       $eitherB2b: { id: 'eb2b', label: 'Either team on a back-to-back', short: 'Any B2B', def: 'At least one team played the day before.',
         test: function(c) { return c.b2b || c.oppB2b; } },
-      $interleague: { id: 'inter', label: 'Interleague', short: 'Interleague', def: 'American League vs. National League.',
+      $interleague: { id: 'inter', label: 'Interleague', short: 'Interleague', vs: 1, def: 'American League vs. National League.',
         test: function(c) { return c.ti && c.oi && c.ti.conference && c.oi.conference && c.ti.conference !== c.oi.conference; } },
       $ser1: { id: 'ser1', label: 'Game 1 of a series', short: 'Series G1', own: true, def: 'The first game in a row against this opponent.', test: function(c) { return c.seriesG === 1; } },
       $ser2: { id: 'ser2', label: 'Game 2 of a series', short: 'Series G2', own: true, def: 'The second straight game against this opponent.', test: function(c) { return c.seriesG === 2; } },

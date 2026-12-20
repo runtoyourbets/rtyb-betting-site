@@ -107,6 +107,11 @@
       REG = Object.assign({}, REG, { groups: REG.groups.filter(function(G) { return !HIDDEN[G.id]; }),
                                      rows: REG.rows.filter(function(r) { return !HIDDEN[r.group]; }) });
     }
+    if (!REG.conferences && REG.rows.some(function(r) { return r.vs; })) {
+      var cfs = {};
+      Object.keys(src.teams || {}).forEach(function(t) { var c = (src.teams[t] || {}).conference; if (c) cfs[c] = 1; });
+      if (Object.keys(cfs).length === 2) REG = Object.assign({}, REG, { conferences: Object.keys(cfs).sort() });
+    }
     var C = REG.config || {};
     var markets = (REG.markets || ['su', 'ats', 'tot']).map(function(m) {
       var id = typeof m === 'string' ? m : m.id;
@@ -132,6 +137,26 @@
       var cf = src.conf || {}, c = confOf(slug);
       return (cf.power4 || []).indexOf(c) !== -1 || (cf.power4_teams || []).indexOf(slug) !== -1;
     }
+    // the other-conference rows (vs: NHL, NBA, WNBA, NFL, MLB; Chris, Dec 12 and 20): named by the
+    // conference the team plays ("vs West" on an Eastern team's page, on the league board with East
+    // picked), else the matchup ("East vs West")
+    var VS = { conf: '' };
+    function confName(c) {
+      return /^east/i.test(c || '') ? 'East' : /^west/i.test(c || '') ? 'West' : /American Football/.test(c || '') ? 'AFC'
+        : /National Football/.test(c || '') ? 'NFC' : c === 'American League' ? 'AL' : c === 'National League' ? 'NL' : c;
+    }
+    var PRO_CONFS = (function() {
+      var seen = {};
+      Object.keys(src.teams || {}).forEach(function(t) { var c = (src.teams[t] || {}).conference; if (c) seen[c] = 1; });
+      return Object.keys(seen).sort();
+    })();
+    function vsLabel(row, shortForm) {
+      var other = VS.conf && PRO_CONFS.length === 2 && PRO_CONFS.indexOf(VS.conf) !== -1 ? PRO_CONFS[1 - PRO_CONFS.indexOf(VS.conf)] : '';
+      if (other) return 'vs ' + confName(other);
+      return shortForm ? row.short : row.label;
+    }
+    function shortOf(row) { return row.vs ? vsLabel(row, true) : row.short; }
+    function confLabel(c) { return ((src.conf || {}).short || {})[c] || (src.conf ? c : confName(c)); }
     function isPower(slug) { return ((src.conf || {}).power || []).indexOf(confOf(slug)) !== -1; }
     function fgLine(g, side) { return g.fs == null ? null : side === 'home' ? g.fs : -g.fs; }
     function mlFav(ml) {
@@ -354,6 +379,7 @@
     }
     function table(k, view, mode) {
       var all = contexts(k, mode);
+      VS.conf = view.mode === 'team' ? confOf(view.slug) : (view.conf || '');
       var pool = view.mode === 'team' ? all.filter(function(e) { return e.c.team === view.slug && e.c.season === 'current'; })
         : view.conf ? all.filter(function(e) { return e.c.teamConf === view.conf; }) : all;
       // the Splits page's time filter: {from, to} dates, a league week (wk), or none
@@ -397,7 +423,7 @@
     // the team's favor, -1 = against it (the team page's 60% / 40% over 10+
     // games, or more than 5 units either way)
     // a row's name: a string, or a function of the segment's total cuts ("Low total (under 221.5)")
-    function lab(row, k) { return typeof row.label === 'function' ? row.label(C, { cuts: cutsFor(k) }) : row.label; }
+    function lab(row, k) { if (row.vs) return vsLabel(row); return typeof row.label === 'function' ? row.label(C, { cuts: cutsFor(k) }) : row.label; }
     function spots(k, slug, gameId, marketId) {
       var fit = {}, out = [];
       nextFits(k, slug, gameId).forEach(function(r) { fit[r.id] = 1; });
@@ -423,7 +449,7 @@
           var a = x.agg[m.id], d = a.a + a.b;
           if (d < 10) return;
           var sc = Math.abs(a.a / d - 0.5);
-          if (!best || sc > best.sc) best = { sc: sc, label: lab(x.row, k), short: x.row.short, rec: a.a + '-' + a.b + (m.pair || m.id === 'ml3' ? '' : '-' + a.p),
+          if (!best || sc > best.sc) best = { sc: sc, label: lab(x.row, k), short: shortOf(x.row), rec: a.a + '-' + a.b + (m.pair || m.id === 'ml3' ? '' : '-' + a.p),
                                               pct: Math.round(100 * a.a / d), market: m.label, pctHead: m.pctHead, own: !!x.row.own };
         });
       });
@@ -431,11 +457,12 @@
     }
     function tags(c) {
       var skip = { overall: 1, home: 1, away: 1 }, out = [], rows = REG.rows;
+      VS.conf = confOf(c.team);
       rows.forEach(function(row, i) {
         if (skip[row.id] || row.teamOnly || !row.test(c, C)) return;
         if (row.applies && !row.applies(c.team, C)) return;
         if (!row.indent) { for (var j = i + 1; j < rows.length && rows[j].indent; j++) if (rows[j].test(c, C)) return; }
-        out.push(row.short);
+        out.push(shortOf(row));
       });
       return out;
     }
@@ -508,7 +535,7 @@
           return '<button class="seg-btn" data-sit-mk="' + m.id + '" aria-pressed="' + (m.id === st.market) + '">' + esc(m.label) + '</button>'; }).join('') + '</div>';
         var full = '';
         if (league && REG.conferences) full += '<select class="conf-select" data-sit-conf aria-label="Conference"><option value="">' + esc(REG.allLabel || 'All') + '</option>' +
-          REG.conferences.map(function(c) { return '<option value="' + esc(c) + '"' + (c === conf ? ' selected' : '') + '>' + esc(((src.conf || {}).short || {})[c] || c) + '</option>'; }).join('') + '</select>';
+          REG.conferences.map(function(c) { return '<option value="' + esc(c) + '"' + (c === conf ? ' selected' : '') + '>' + esc(confLabel(c)) + '</option>'; }).join('') + '</select>';
         if (league && !conf && REG.perspectives) full += '<div class="seg-toggle sit-persp" role="group" aria-label="View as"><span class="control-label">View as</span>' +
           REG.perspectives.map(function(p) { return '<button class="seg-btn" data-sit-persp="' + p[0] + '" aria-pressed="' + (st.persp === p[0]) + '">' + p[1] + '</button>'; }).join('') + '</div>';
         return '<div class="ob-stick sit-stick"><div class="sit-bar"><div class="sit-row1">' + b + '</div><div class="sit-full">' + (view.controls || '') + full + '</div></div></div>';
@@ -568,7 +595,7 @@
       function mobRows(G) {
         return G.rows.map(function(x) {
           var a = x.agg, x0 = a[sel.id], p = pctOf(sel, x0), tone = edgeOf(sel, x0);
-          return '<details class="sit-mrow' + (FIT[x.row.id] ? ' sit-on' : '') + '" id="sit-m-' + esc(x.row.id) + '"><summary><span class="sit-mlabel' + (x.row.indent ? ' ind' : '') + '">' + esc(x.row.short) + (FIT[x.row.id] ? ' ' + TONIGHT_TAG : '') + '</span>' +
+          return '<details class="sit-mrow' + (FIT[x.row.id] ? ' sit-on' : '') + '" id="sit-m-' + esc(x.row.id) + '"><summary><span class="sit-mlabel' + (x.row.indent ? ' ind' : '') + '">' + esc(shortOf(x.row)) + (FIT[x.row.id] ? ' ' + TONIGHT_TAG : '') + '</span>' +
             '<span class="mono sit-mrec">' + recTxt(sel, x0) + '</span><span class="sit-mval">' + (sel.id === 'su' ? '<span class="mono">' + (p == null ? '-' : p + '%') + '</span>' : unitsOf(sel, x0, tone)) +
             '</span><span class="sit-chev" aria-hidden="true">&#9662;</span></summary>' +
             '<div class="sit-mbody"><p class="sit-mname">' + esc(lab(x.row, k)) + '</p>' +
@@ -586,7 +613,7 @@
       if (!league && view.next) {
         var tonightLocked = src.tonightLocked && src.tonightLocked();
         html += '<div class="sit-spots"><p><b>' + esc(view.next.label) + ':</b> ' + (fits.length ? fits.map(function(r) {
-            return shownIds[r.id] ? '<a href="#sit-r-' + esc(r.id) + '" data-sit-jump="' + esc(r.id) + '">' + esc(r.short) + '</a>' : esc(r.short);
+            return shownIds[r.id] ? '<a href="#sit-r-' + esc(r.id) + '" data-sit-jump="' + esc(r.id) + '">' + esc(shortOf(r)) + '</a>' : esc(shortOf(r));
           }).join(' &middot; ') : 'no situations yet') + '</p>' +
           '<button type="button" class="seg-btn sit-tonly" data-sit-tonight aria-pressed="' + st.tonightOnly + '"' + (tonightLocked ? ' disabled title="Premium"' : '') + '>Tonight only' + (tonightLocked ? ' &#128274;' : '') + '</button></div>';
       }
@@ -598,7 +625,7 @@
           (G.hidden.length ? '<tr class="sit-notyet"><td colspan="' + ncol + '">Not yet: ' + G.hidden.map(function(r) { return esc(lab(r, k)); }).join(' &middot; ') + '</td></tr>' : '') +
           '</tbody></table></div></div>';
         var mob = REG.mobileList ? '<div class="sit-mob">' + mobRows(G) +
-          (G.hidden.length ? '<div class="sit-notyet">Not yet: ' + G.hidden.map(function(r) { return esc(r.short); }).join(' &middot; ') + '</div>' : '') + '</div>' : '';
+          (G.hidden.length ? '<div class="sit-notyet">Not yet: ' + G.hidden.map(function(r) { return esc(shortOf(r)); }).join(' &middot; ') + '</div>' : '') + '</div>' : '';
         return '<section class="st-card sit-gsec" id="' + id + '"><div class="st-head"><h4>' + esc(G.name) + '</h4></div>' + tbl + mob + '</section>';
       }).join('') + (PER_TEAM ? '<p class="st-foot"><sup>*</sup> Per team: each team&rsquo;s game counts, so one game can count twice.</p>' : '') +
         (MARKED ? '<p class="st-foot"><sup>&dagger;</sup> Some games had no line for this market (books don&rsquo;t always post it, e.g. a 1H moneyline on a big favorite), so they aren&rsquo;t counted.</p>' : '') + '</div>';
@@ -906,7 +933,7 @@
       if (src.segments.length > 1) ctl += '<div class="seg-toggle" role="group" aria-label="Segment">' + src.segments.map(function(s) {
         return '<button class="seg-btn" data-lg-seg="' + s.key + '" aria-pressed="' + (s.key === k) + '">' + esc(s.label) + '</button>'; }).join('') + '</div>';
       if (REG.conferences) ctl += '<select class="conf-select" data-lg-conf aria-label="Conference"><option value="">' + esc(REG.allLabel || 'All') + '</option>' +
-        REG.conferences.map(function(c) { return '<option value="' + esc(c) + '"' + (c === conf ? ' selected' : '') + '>' + esc(((src.conf || {}).short || {})[c] || c) + '</option>'; }).join('') + '</select>';
+        REG.conferences.map(function(c) { return '<option value="' + esc(c) + '"' + (c === conf ? ' selected' : '') + '>' + esc(confLabel(c)) + '</option>'; }).join('') + '</select>';
       var h = '<div class="st-sec sit"><div class="st-sec-head"><h2>Situational Results</h2></div>' +
         '<div class="ob-stick sit-stick"><div class="sit-bar"><div class="sit-row1">' + ctl + '</div><div class="sit-full">' + (view.controls || '') + '</div></div></div>' + (view.line || '');
       h += '<div class="lg-body">' + pills('ts-pills-phone');
@@ -992,6 +1019,7 @@
     // the rest buckets (REST, below) and the days the sport plays (DOW)
     function sxPool(k, view) {
       var pool = contexts(k, 'current').filter(function(e) { return e.c.season === 'current'; });
+      VS.conf = view.mode === 'team' ? confOf(view.slug) : (view.conf || '');
       if (view.mode === 'team') pool = pool.filter(function(e) { return e.c.team === view.slug; });
       if (view.conf) pool = pool.filter(function(e) { return e.c.teamConf === view.conf; });
       if (view.filter) pool = pool.filter(view.filter);
@@ -1186,7 +1214,7 @@
       if (segs.length > 1) rows += boardPills('Segment', segs.map(function(s) { return [s.key, esc(s.label)]; }), k, 'data-sx-seg');
       rows += boardPills('Sides or totals', [['sides', 'Sides'], ['totals', 'Totals']], side, 'data-sx-side');
       rows += '<div class="st-row-range">' + (view.controls || '').replace('seg-toggle seg-sm', 'seg-toggle st-row-pills') + (REG.conferences ? '<select class="conf-select" data-sx-conf aria-label="Conference"><option value="">' + esc(REG.allLabel || 'All') + '</option>' +
-        REG.conferences.map(function(c) { return '<option value="' + esc(c) + '"' + (c === conf ? ' selected' : '') + '>' + esc(((src.conf || {}).short || {})[c] || c) + '</option>'; }).join('') + '</select>' : '') + '</div>';
+        REG.conferences.map(function(c) { return '<option value="' + esc(c) + '"' + (c === conf ? ' selected' : '') + '>' + esc(confLabel(c)) + '</option>'; }).join('') + '</select>' : '') + '</div>';
       rows += boardPills('Show', [['pct', '%'], ['units', 'Units']], bs.show, 'data-sx-show');
       var body = boardHtml(k, side, { mode: 'league', range: view.range, conf: conf });
       var h = '<div class="st-sec st-sec-rows sit sx" data-sxv="' + bs.show + '"><div class="st-sec-head"><h2>Situational Results</h2></div><div class="st-rows">' + rows + '</div>' +

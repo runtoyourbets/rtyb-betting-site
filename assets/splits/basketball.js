@@ -51,7 +51,7 @@
         test: function(c) { return c.ti && c.oi && c.ti.division && c.ti.division === c.oi.division; } } : null,
       { id: 'conf', label: 'Conference', short: 'Conf', group: 'opp', def: 'Against a team from the same conference.',
         test: function(c) { return c.ti && c.oi && c.ti.conference === c.oi.conference; } },
-      o.eastWest ? { id: 'ew', label: 'East vs. West', short: 'E vs W', group: 'opp', def: 'Against the other conference.',
+      o.eastWest ? { id: 'ew', label: 'East vs West', short: 'E vs W', vs: 1, group: 'opp', def: 'Against the other conference.',
         test: function(c) { return c.ti && c.oi && c.ti.conference !== c.oi.conference; } } : null,
       { id: 'v500', label: 'Vs. teams over .500', short: 'vs >.500', group: 'opp', def: 'The opponent was over .500 going into the game (this season).',
         test: function(c) { return c.oppW > c.oppL; } },

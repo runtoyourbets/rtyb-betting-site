@@ -104,7 +104,7 @@
       test: function(c) { return c.ti && c.oi && c.ti.division === c.oi.division; } },
     { id: 'conf', label: 'Conference', short: 'Conf', group: 'opp', def: 'Against a same-conference team outside the division.',
       test: function(c) { return c.ti && c.oi && c.ti.conference === c.oi.conference && c.ti.division !== c.oi.division; } },
-    { id: 'nonconf', label: 'Non-conference', short: 'Non-conf', group: 'opp', def: 'Against the other conference.',
+    { id: 'nonconf', label: 'AFC vs NFC', short: 'AFC vs NFC', vs: 1, group: 'opp', def: 'Against the other conference.',
       test: function(c) { return c.ti && c.oi && c.ti.conference !== c.oi.conference; } },
 
     // KICKOFF WINDOW

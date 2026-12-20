@@ -42,7 +42,7 @@
 
     { id: 'div', label: 'Division', short: 'Div', group: 'opp', def: 'Against a division rival.', test: function(c) { return c.ti && c.oi && c.ti.division === c.oi.division; } },
     { id: 'conf', label: 'Conference', short: 'Conf', group: 'opp', def: 'Same conference, other division.', test: function(c) { return c.ti && c.oi && c.ti.conference === c.oi.conference && c.ti.division !== c.oi.division; } },
-    { id: 'nonconf', label: 'Non-conference', short: 'Non-conf', group: 'opp', def: 'Against the other conference.', test: function(c) { return c.ti && c.oi && c.ti.conference !== c.oi.conference; } },
+    { id: 'nonconf', label: 'East vs West', short: 'E vs W', vs: 1, group: 'opp', def: 'Against the other conference.', test: function(c) { return c.ti && c.oi && c.ti.conference !== c.oi.conference; } },
 
     { id: 'mat', label: 'Matinee (before 5 PM ET)', short: 'Matinee', group: 'drop', def: 'Puck drop before 5:00 PM ET.', test: function(c) { return c.mins < 17 * 60; } },
     { id: 'early', label: 'Early (5 to 7:59 PM ET)', short: 'Early', group: 'drop', def: 'Puck drop 5:00 to 7:59 PM ET.', test: function(c) { return c.mins >= 17 * 60 && c.mins < 20 * 60; } },
