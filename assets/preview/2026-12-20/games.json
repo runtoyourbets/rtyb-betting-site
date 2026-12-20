@@ -275,7 +275,7 @@
    },
    {
     "label": "NBA · Phoenix Suns at Memphis Grizzlies · 4:00 PM ET",
-    "trends": 14,
+    "trends": 13,
     "value": "nba:401910151"
    },
    {
@@ -405,7 +405,7 @@
    },
    {
     "label": "NBA · Detroit Pistons at Boston Celtics · 8:00 PM ET",
-    "trends": 13,
+    "trends": 12,
     "value": "nba:401910156"
    },
    {
@@ -430,7 +430,7 @@
    },
    {
     "label": "NBA · Indiana Pacers at LA Clippers · 10:00 PM ET",
-    "trends": 15,
+    "trends": 14,
     "value": "nba:401910158"
    },
    {
@@ -478,7 +478,7 @@
    },
    {
     "label": "Phoenix Suns at Memphis Grizzlies · 4:00 PM ET",
-    "trends": 14,
+    "trends": 13,
     "value": "nba:401910151"
    },
    {
@@ -503,7 +503,7 @@
    },
    {
     "label": "Detroit Pistons at Boston Celtics · 8:00 PM ET",
-    "trends": 13,
+    "trends": 12,
     "value": "nba:401910156"
    },
    {
@@ -513,7 +513,7 @@
    },
    {
     "label": "Indiana Pacers at LA Clippers · 10:00 PM ET",
-    "trends": 15,
+    "trends": 14,
     "value": "nba:401910158"
    }
   ],
