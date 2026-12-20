@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-19T23:43Z",
+ "fetched": "2026-12-19T23:59Z",
  "days": {
   "2026-12-19": [
    {
@@ -133,9 +133,9 @@
     },
     "hg": {
      "name": "Anthony Stolarz",
-     "status": "likely",
-     "news": "Stolarz is in the starter's crease at the Maple Leafs morning skate.",
-     "src": "David Alter"
+     "status": "confirmed",
+     "news": "Stolarz will start on Saturday vs. Tampa Bay.",
+     "src": "Dave McCarthy"
     }
    },
    {
