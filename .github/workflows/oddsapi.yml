@@ -9,6 +9,8 @@ name: The Odds API
 # - markets: which market keys (segments, team totals) the books list per
 #   sport, ours plus college baseball, women's college basketball and CFL
 #   (scripts/oddsapi_markets_probe.py, at most 400 credits).
+# - mma: UFC's inside-the-distance and total-rounds markets from SportsGameOdds and The Odds API
+#   (scripts/mma_probe.py, about 7 credits; Chris, Dec 20).
 # - futures: which futures (outrights) markets The Odds API has for our sports and who prices them
 #   (scripts/oddsapi_futures_probe.py, at most 120 credits).
 # - baseball-books: how many books posted college baseball lines on sample
@@ -41,7 +43,7 @@ on:
       job:
         description: "backfill, second-half, team-totals, tt-opens, probe, books, markets, baseball-books or baseball-teams"
         type: choice
-        options: [backfill, second-half, team-totals, tt-opens, opens, opens-morning, archive, probe, books, markets, baseball-books, baseball-teams, futures]
+        options: [backfill, second-half, team-totals, tt-opens, opens, opens-morning, archive, probe, books, markets, baseball-books, baseball-teams, futures, mma]
         default: backfill
       sport:
         description: "backfill: nhl, nba, ncaab, nfl, ncaaf, mlb, wnba, ncaabase or all (team-totals: a list, nba,nhl,nfl,ncaaf)"
@@ -64,7 +66,7 @@ concurrency:
 
 jobs:
   oddsapi-probe:
-    if: github.event.inputs.job == 'probe' || github.event.inputs.job == 'books' || github.event.inputs.job == 'markets' || github.event.inputs.job == 'baseball-books' || github.event.inputs.job == 'baseball-teams' || github.event.inputs.job == 'futures'
+    if: github.event.inputs.job == 'probe' || github.event.inputs.job == 'books' || github.event.inputs.job == 'markets' || github.event.inputs.job == 'baseball-books' || github.event.inputs.job == 'baseball-teams' || github.event.inputs.job == 'futures' || github.event.inputs.job == 'mma'
     runs-on: ubuntu-latest
     steps:
       - name: Check out repo
@@ -80,9 +82,11 @@ jobs:
       - name: Run the probe
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          SPORTSGAMEODDS_API_KEY: ${{ secrets.SPORTSGAMEODDS_API_KEY }}
           JOB: ${{ github.event.inputs.job }}
         run: |
-          if [ "$JOB" = "books" ]; then python3 scripts/oddsapi_probe.py --books
+          if [ "$JOB" = "mma" ]; then python3 scripts/mma_probe.py
+          elif [ "$JOB" = "books" ]; then python3 scripts/oddsapi_probe.py --books
           elif [ "$JOB" = "markets" ]; then python3 scripts/oddsapi_markets_probe.py
           elif [ "$JOB" = "futures" ]; then python3 scripts/oddsapi_futures_probe.py
           elif [ "$JOB" = "baseball-books" ]; then python3 scripts/oddsapi_baseball_books.py
