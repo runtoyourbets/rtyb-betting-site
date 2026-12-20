@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-20T22:02Z",
+ "fetched": "2026-12-20T22:23Z",
  "days": {
   "2026-12-20": [
    {
@@ -37,23 +37,6 @@
     }
    },
    {
-    "away": "DAL",
-    "home": "WPG",
-    "start": "2026-12-20T22:00:00.000Z",
-    "ag": {
-     "name": "Casey DeSmith",
-     "status": "confirmed",
-     "news": "DeSmith will start in Winnipeg on Sunday.",
-     "src": "Mike Heika"
-    },
-    "hg": {
-     "name": "Stuart Skinner",
-     "status": "confirmed",
-     "news": "Skinner will start vs. Dallas on Sunday.",
-     "src": "Danielle Bain"
-    }
-   },
-   {
     "away": "TB",
     "home": "DET",
     "start": "2026-12-20T22:00:00.000Z",
@@ -68,6 +51,23 @@
      "status": "confirmed",
      "news": "Postava will start vs. Tampa Bay on Sunday.",
      "src": "Michael Whitaker"
+    }
+   },
+   {
+    "away": "DAL",
+    "home": "WPG",
+    "start": "2026-12-20T22:00:00.000Z",
+    "ag": {
+     "name": "Casey DeSmith",
+     "status": "confirmed",
+     "news": "DeSmith will start in Winnipeg on Sunday.",
+     "src": "Mike Heika"
+    },
+    "hg": {
+     "name": "Stuart Skinner",
+     "status": "confirmed",
+     "news": "Skinner will start vs. Dallas on Sunday.",
+     "src": "Danielle Bain"
     }
    },
    {
