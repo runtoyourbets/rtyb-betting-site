@@ -135,7 +135,7 @@
    },
    {
     "label": "NCAAB · Siena at Colgate · 12:00 PM ET",
-    "trends": 6,
+    "trends": 5,
     "value": "ncaab:401920779"
    },
    {
@@ -375,7 +375,7 @@
    },
    {
     "label": "NBA · Oklahoma City Thunder at Atlanta Hawks · 7:00 PM ET",
-    "trends": 17,
+    "trends": 18,
     "value": "nba:401910154"
    },
    {
@@ -405,12 +405,12 @@
    },
    {
     "label": "NBA · Detroit Pistons at Boston Celtics · 8:00 PM ET",
-    "trends": 11,
+    "trends": 12,
     "value": "nba:401910156"
    },
    {
     "label": "NBA · Golden State Warriors at Milwaukee Bucks · 8:00 PM ET",
-    "trends": 15,
+    "trends": 16,
     "value": "nba:401910157"
    },
    {
@@ -493,7 +493,7 @@
    },
    {
     "label": "Oklahoma City Thunder at Atlanta Hawks · 7:00 PM ET",
-    "trends": 17,
+    "trends": 18,
     "value": "nba:401910154"
    },
    {
@@ -503,12 +503,12 @@
    },
    {
     "label": "Detroit Pistons at Boston Celtics · 8:00 PM ET",
-    "trends": 11,
+    "trends": 12,
     "value": "nba:401910156"
    },
    {
     "label": "Golden State Warriors at Milwaukee Bucks · 8:00 PM ET",
-    "trends": 15,
+    "trends": 16,
     "value": "nba:401910157"
    },
    {
@@ -602,7 +602,7 @@
    },
    {
     "label": "Siena at Colgate · 12:00 PM ET",
-    "trends": 6,
+    "trends": 5,
     "value": "ncaab:401920779"
    },
    {
