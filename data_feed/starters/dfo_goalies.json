@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-20T22:23Z",
+ "fetched": "2026-12-20T22:53Z",
  "days": {
   "2026-12-20": [
    {
@@ -76,15 +76,15 @@
     "start": "2026-12-20T23:00:00.000Z",
     "ag": {
      "name": "Carter George",
-     "status": "projected",
+     "status": "confirmed",
      "news": "George will start and make his NHL debut in Buffalo on Sunday.",
      "src": "Zach Dooley"
     },
     "hg": {
      "name": "Ukko-Pekka Luukkonen",
-     "status": "likely",
-     "news": "Luukkonen is in the starter's crease at the Sabres' morning skate.",
-     "src": "Rachel Lenzi"
+     "status": "confirmed",
+     "news": "Luukkonen will start vs. Los Angeles on Sunday.",
+     "src": "Heather Engel"
     }
    },
    {
@@ -116,9 +116,9 @@
     },
     "hg": {
      "name": "Ilya Sorokin",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Sorokin will start vs. New York on Sunday.",
+     "src": "Stefen Rosner"
     }
    },
    {
