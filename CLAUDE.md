@@ -1088,7 +1088,7 @@ a soft purple band (`--title-bg`) across the top with the title in label style
   watch list once a day from 10 AM ET. Calls go to the private repo's halftime/{day}.json (refresh.yml restores halftime/
   from origin before its force-push); second_half.halftime_results grades them after the final (halftime_results.json:
   today, last 7 days, season, by angle, by sport). Admin: 2nd Half tab, Halftime Plays (first; worker /halftime/get). Worker
-  secrets ODDS_API_KEY and TELEGRAM_BOT_TOKEN; PREMIUM_TOKEN needs Contents write on rtyb-premium. NFL has no proven rule
+  secrets ODDS_API_KEY and TELEGRAM_BOT_TOKEN (copied from the repo's secrets by worker.yml on every deploy); PREMIUM_TOKEN needs Contents write on rtyb-premium. NFL has no proven rule
   (nothing called); WNBA none until its season. Tested on Dec 20's Bovada lines: Boston College Under PLAY, Colgate and
   Rutgers PASS. Credits (Chris, Dec 20): each Odds API call's x-requests-last adds to the day file's `credits` {used, calls,
   remaining}; halftime_results sums today / last 7 days / this month; the admin shows them under the record (about 15-20k a

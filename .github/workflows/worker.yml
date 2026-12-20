@@ -34,3 +34,10 @@ jobs:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           workingDirectory: worker
           command: deploy
+          # Halftime Plays (Dec 20): the Worker's Odds API key and Telegram bot token come straight from this repo's secrets
+          secrets: |
+            ODDS_API_KEY
+            TELEGRAM_BOT_TOKEN
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
