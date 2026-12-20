@@ -787,6 +787,7 @@
    "LSU",
    "LT",
    "MEM",
+   "MIA",
    "MINN",
    "MIOH",
    "MISS",
@@ -821,6 +822,7 @@
    "UNLV",
    "UNM",
    "USC",
+   "UTAH",
    "UTSA",
    "UVA",
    "VT",
@@ -945,6 +947,11 @@
     "label": "Penn State at Kentucky · 3:00 PM ET",
     "trends": 6,
     "value": "ncaaf:401874428"
+   },
+   {
+    "label": "Miami at Utah · 7:30 PM ET",
+    "trends": 6,
+    "value": "ncaaf:401874299"
    },
    {
     "label": "Florida at Nebraska · 12:00 PM ET",
