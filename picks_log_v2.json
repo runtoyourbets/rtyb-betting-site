@@ -43224,14 +43224,15 @@
    "sel": "hi",
    "sport": "nhl",
    "start": "2026-12-20T03:00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Over",
     "Rider",
     "Hot",
     "Road Weary"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "nhl|2026020575|game|ml|away": {
    "against": 0,
@@ -43277,13 +43278,14 @@
    "sel": "away",
    "sport": "nhl",
    "start": "2026-12-20T03:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.6452
   }
  },
  "v": 2
