@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-20T14:29Z",
+ "fetched": "2026-12-20T14:53Z",
  "days": {
   "2026-12-20": [
    {
@@ -81,10 +81,10 @@
      "src": null
     },
     "hg": {
-     "name": "Colten Ellis",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "name": "Ukko-Pekka Luukkonen",
+     "status": "likely",
+     "news": "Luukkonen is in the starter's crease at the Sabres' morning skate.",
+     "src": "Rachel Lenzi"
     }
    },
    {
@@ -133,9 +133,9 @@
     },
     "hg": {
      "name": "Connor Hellebuyck",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Hellebuyck will start Sunday vs. the Predators.",
+     "src": "Matthew Blittner"
     }
    },
    {
