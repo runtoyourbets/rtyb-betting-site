@@ -335,6 +335,31 @@
   .df-over { color: var(--bad); }
   .df-hint { color: var(--text-muted); font-size: 0.8rem; text-transform: none; letter-spacing: 0; font-weight: 400; }
   @media (max-width: 900px) { .df-list { max-height: 40vh; border-right: 0; padding-right: 0; } }
+  /* 2nd Half tab (Dec 19) */
+  .sh-pills { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0; }
+  .sh-pills button, .sh-tabs button { background: var(--panel-2); color: var(--text-muted); border: 1px solid var(--border); padding: 6px 12px; border-radius: 999px; font-size: 0.85rem; cursor: pointer; }
+  .sh-pills button[aria-pressed="true"], .sh-tabs button[aria-pressed="true"] { color: var(--text); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .sh-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 12px; }
+  .sh-sec { margin: 18px 0 6px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .sh-sec h3 { margin: 0; font-size: 1.05rem; }
+  .sh-sec span { color: var(--text-muted); font-size: 0.82rem; }
+  .sh-row { border: 1px solid var(--border-soft, #1F2731); border-radius: 10px; padding: 10px 12px; margin: 8px 0; cursor: pointer; }
+  .sh-top { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 0.95rem; }
+  .sh-top b { font-weight: 600; }
+  .sh-lines { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
+  .sh-lines div { background: var(--panel-2); border-radius: 8px; padding: 6px 8px; font-size: 0.82rem; }
+  .sh-lines div span { display: block; color: var(--text-muted); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.5px; }
+  .sh-rec { margin-top: 6px; font-size: 0.85rem; color: var(--text-muted); }
+  .sh-rec b { color: var(--text); font-weight: 500; }
+  .sh-more { display: none; margin-top: 10px; border-top: 1px solid var(--border-soft, #1F2731); padding-top: 8px; font-size: 0.82rem; }
+  .sh-row.open .sh-more { display: block; }
+  .sh-tbl { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+  .sh-tbl th, .sh-tbl td { text-align: left; padding: 5px 6px; border-bottom: 1px solid var(--border-soft, #1F2731); white-space: nowrap; }
+  .sh-tbl th { color: var(--text-muted); font-weight: 600; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.5px; }
+  .sh-scroll { overflow-x: auto; }
+  .sh-good { color: var(--good, #4ADE80); } .sh-bad { color: var(--bad, #F87171); }
+  .sh-note { color: var(--text-muted); font-size: 0.8rem; margin: 6px 0; }
+  @media (max-width: 640px) { .sh-lines { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   /* Edge tab (Dec 11) */
   .eg-sys { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 14px 0; }
   .eg-sy { border: 1px solid var(--border-soft, #1F2731); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; }
@@ -451,6 +476,7 @@
       <button type="button" data-view="books" aria-pressed="false">Books</button>
       <button type="button" data-view="goalies" aria-pressed="false">Goalies</button>
       <button type="button" data-view="edge" aria-pressed="false">Edge</button>
+      <button type="button" data-view="second" aria-pressed="false">2nd Half</button><!-- Dec 19 (Chris): 2nd Half Spots, admin only -->
       <button type="button" data-view="defs" aria-pressed="false">Definitions</button>
       <button type="button" data-view="r101" aria-pressed="false">RTYB 101</button>
       <button type="button" data-view="site" aria-pressed="false">Site settings</button>
@@ -536,6 +562,17 @@
         <div id="edgeList"><p class="empty">Loading&hellip;</p></div>
         <div class="actions"><button class="save" id="edgeReload" type="button">Reload</button></div>
         <p class="status" id="edgeStatus"></p>
+      </div>
+    </div>
+
+    <div id="secondView" hidden>
+      <div class="card">
+        <h2 id="shTitle">2nd Half Spots</h2>
+        <p class="sub" style="margin-bottom:0">Each team against the books&rsquo; real 2nd-half line (saved at halftime), or the baseline (full-game line minus 1st-half line) when none was saved. Back / Fade / Over / Under: the season and the last 10 agree. Due: the last 5 went one way, the rest of the season the other. Only you see this; nothing is on the site.</p>
+        <div class="sh-pills" id="shSports"></div>
+        <div id="shBody"><p class="empty">Loading&hellip;</p></div>
+        <div class="actions"><button class="save" id="shReload" type="button">Reload</button></div>
+        <p class="status" id="shStatus"></p>
       </div>
     </div>
 
@@ -2799,6 +2836,93 @@
     callWorker('/goalies/save', readGoalies(), document.getElementById('glStatus'), document.getElementById('glSave'), 'Saving',
       'Saved. The site shows these starters as confirmed on the next refresh, within about 10 minutes.').catch(function() {});
   });
+
+  // ---- 2nd Half Spots (Chris, Dec 19; scripts/second_half.py -> the private repo's second_half/{sport}.json, worker /second/get) ----
+  var shLoaded = false, shSport = 'ncaab', shDoc = null, shTab = 'spots';
+  var SH_SPORTS = [['ncaab', 'College Basketball'], ['nba', 'NBA'], ['nfl', 'NFL'], ['ncaaf', 'College Football'], ['wnba', 'WNBA']];
+  function shNum(x, sign) { if (x == null) return '-'; var v = Math.round(x * 10) / 10; return (sign && v > 0 ? '+' : '') + v; }
+  function shRec(r, ou) { if (!r) return '-'; var n = r[0] + r[1]; return r[0] + '-' + r[1] + (r[2] ? '-' + r[2] : '') + (n ? ' (' + Math.round(100 * r[0] / n) + '%)' : ''); }
+  function shTally(t) {
+    if (!t || !(t.w + t.l)) return '-';
+    var n = t.w + t.l, p = 100 * t.w / n;
+    return '<span class="' + (p >= 52.4 ? 'sh-good' : 'sh-bad') + '">' + t.w + '-' + t.l + (t.p ? '-' + t.p : '') + ' (' + p.toFixed(1) + '%)</span> ' +
+      '<span class="' + (t.u >= 0 ? 'sh-good' : 'sh-bad') + '">' + (t.u >= 0 ? '+' : '') + t.u.toFixed(1) + 'u</span>' + (t.clv != null ? ' · line agreed ' + t.clv + '%' : '');
+  }
+  function shName(slug) { var n = (shDoc.names || {})[slug]; return n ? n[0] : slug; }
+  function shWhen(x) { try { return new Date(x.st).toLocaleString('en-US', { timeZone: 'America/New_York', weekday: shDoc.weekly ? 'short' : undefined, hour: 'numeric', minute: '2-digit' }) + ' ET'; } catch (e) { return ''; } }
+  function shProfile(p) {
+    if (!p) return '';
+    var sp = p.split || {};
+    var rows = Object.keys(sp).map(function(k) { return '<tr><td>' + escHtml(k) + '</td><td>' + shRec(sp[k].ats) + '</td><td>' + shNum(sp[k].ats[3], true) + '</td><td>' + shRec(sp[k].ou) + '</td><td>' + shNum(sp[k].ou[3], true) + '</td></tr>'; }).join('');
+    var rec = (p.recent || []).map(function(r) {
+      return '<tr><td>' + escHtml(r.d.slice(5)) + '</td><td>' + (r.ha === 'away' ? '@ ' : r.ha === 'neutral' ? 'vs ' : '') + escHtml(shName(r.opp)) + '</td><td>' + shNum(r.half, true) + '</td><td>' + shNum(r.line, true) + (r.real ? '' : '*') + '</td><td>' + shNum(r.m2, true) + '</td><td>' + (r.ats || '-') + '</td><td>' + shNum(r.tot) + '</td><td>' + r.t2 + '</td><td>' + (r.ou || '-') + '</td></tr>';
+    }).join('');
+    return '<div class="sh-scroll"><table class="sh-tbl"><tr><th>Split</th><th>2H ATS</th><th>Avg vs line</th><th>2H O/U</th><th>Avg vs total</th></tr>' + rows + '</table></div>' +
+      '<p class="sh-note">Last 10 (newest first). Half = the team\u2019s lead at halftime; 2H = 2nd-half margin; * = baseline, no real 2nd-half line saved.</p>' +
+      '<div class="sh-scroll"><table class="sh-tbl"><tr><th>Date</th><th>Opp</th><th>Half</th><th>2H line</th><th>2H</th><th>ATS</th><th>2H total</th><th>Pts</th><th>O/U</th></tr>' + rec + '</table></div>';
+  }
+  function shSpots() {
+    var spots = shDoc.spots || [], bt = shDoc.backtest || {}, names = shDoc.lists || {};
+    if (!spots.length) return '<p class="empty">No spots ' + (shDoc.weekly ? 'this week' : 'today') + ' yet (a team needs ' + (shDoc.weekly ? shDoc.settings.min_games_football : shDoc.settings.min_games) + '+ graded games).</p>';
+    var out = '', cur = '';
+    spots.forEach(function(x, i) {
+      if (x.list !== cur) {
+        cur = x.list;
+        var b = bt[cur] || {}, seasons = Object.keys(b).filter(function(k) { return k !== 'last 30 days'; });
+        out += '<div class="sh-sec"><h3>' + escHtml(names[cur] || cur) + '</h3><span>Backtest: ' + seasons.map(function(k) { return escHtml(k) + ' ' + shTally(b[k]); }).join(' · ') + '</span></div>';
+      }
+      var ats = /back|fade/.test(x.list), r = ats ? x.ats : x.ou;
+      var p = (shDoc.profiles || {})[x.team];
+      out += '<div class="sh-row" data-i="' + i + '"><div class="sh-top"><b>' + escHtml(shName(x.team)) + (x.ha === 'away' ? ' @ ' : x.ha === 'neutral' ? ' vs ' : ' vs ') + escHtml(shName(x.opp)) + (x.ha === 'neutral' ? ' (neutral)' : '') + '</b><span>' + escHtml(shWhen(x)) + '</span></div>' +
+        '<div class="sh-lines"><div><span>Game</span>' + shNum(x.gline, true) + ' · ' + shNum(x.gtot) + '</div><div><span>1st Half</span>' + shNum(x.line1h, true) + ' · ' + shNum(x.tot1h) + '</div><div><span>2H baseline</span>' + shNum(x.base, true) + ' · ' + shNum(x.btot) + '</div></div>' +
+        '<div class="sh-rec">2H ' + (ats ? 'ATS' : 'O/U') + ': season <b>' + shRec(r.season) + '</b> · last 10 <b>' + shRec(r.l10) + '</b> · last 5 <b>' + shRec(r.l5) + '</b> · before that <b>' + shRec(r.rest) + '</b> · avg ' + shNum(r.season[3], true) + (ats ? ' vs line' : ' vs total') + '</div>' +
+        '<div class="sh-more">' + shProfile(p) + '</div></div>';
+    });
+    return out;
+  }
+  function shBacktest() {
+    var bt = shDoc.backtest || {}, names = shDoc.lists || {};
+    var seasons = {}; Object.keys(bt).forEach(function(l) { Object.keys(bt[l]).forEach(function(s) { seasons[s] = 1; }); });
+    var ss = Object.keys(seasons).sort(function(a, b) { return a === 'last 30 days' ? 1 : b === 'last 30 days' ? -1 : a < b ? -1 : 1; });
+    return '<p class="sh-note">Every past day, each list built only from the games before it, graded at the real 2nd-half line and price. At -110 a list needs 52.4% to break even. "Line agreed": how often the halftime line sat past the baseline the list\u2019s way (closing line value).</p>' +
+      '<div class="sh-scroll"><table class="sh-tbl"><tr><th>List</th>' + ss.map(function(s) { return '<th>' + escHtml(s) + '</th>'; }).join('') + '</tr>' +
+      Object.keys(bt).map(function(l) { return '<tr><td>' + escHtml(names[l] || l) + '</td>' + ss.map(function(s) { return '<td>' + shTally(bt[l][s]) + '</td>'; }).join('') + '</tr>'; }).join('') + '</table></div>';
+  }
+  function shLog() {
+    var lg = shDoc.log || {}, names = shDoc.lists || {}, lists = lg.lists || {};
+    var head = '<p class="sh-note">Every spot as it was listed, graded once the game is final (from Dec 19 on). Overall: ' + shTally(lg.overall) + '</p>' +
+      '<div class="sh-scroll"><table class="sh-tbl"><tr><th>List</th><th>Record</th></tr>' + Object.keys(lists).map(function(l) { return '<tr><td>' + escHtml(names[l] || l) + '</td><td>' + shTally(lists[l]) + '</td></tr>'; }).join('') + '</table></div>';
+    var rows = (lg.recent || []).map(function(x) {
+      var ats = /back|fade/.test(x.list);
+      return '<tr><td>' + escHtml(x.d.slice(5)) + '</td><td>' + escHtml(names[x.list] || x.list) + '</td><td>' + escHtml(shName(x.team)) + '</td><td>' + (ats ? shNum(x.line2h, true) : shNum(x.tot2h)) + '</td><td>' + (ats ? shNum(x.base, true) : shNum(x.btot)) + '</td><td>' + (x.res ? '<span class="' + (x.res === 'W' ? 'sh-good' : x.res === 'L' ? 'sh-bad' : '') + '">' + x.res + '</span>' : 'pending') + '</td></tr>';
+    }).join('');
+    return head + '<div class="sh-scroll"><table class="sh-tbl"><tr><th>Date</th><th>List</th><th>Team</th><th>2H line</th><th>Baseline</th><th>Result</th></tr>' + rows + '</table></div>';
+  }
+  function shRender() {
+    var b = document.getElementById('shBody');
+    if (!shDoc || shDoc.missing) { b.innerHTML = '<p class="empty">Nothing built for this sport yet; the next refresh writes it.</p>'; return; }
+    var day = new Date(shDoc.day + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' });
+    document.getElementById('shTitle').textContent = '2nd Half Spots · ' + (shDoc.label || '') + ' · ' + day;
+    b.innerHTML = '<div class="sh-tabs">' + [['spots', shDoc.weekly ? 'This week' : 'Today'], ['backtest', 'Backtest'], ['log', 'Results log']].map(function(t) {
+      return '<button type="button" data-sh-tab="' + t[0] + '" aria-pressed="' + (t[0] === shTab) + '">' + t[1] + '</button>'; }).join('') + '</div>' +
+      '<p class="sh-note">' + (shDoc.games ? shDoc.games.final + ' graded games, ' + shDoc.games.real_line + ' with the real 2nd-half line.' : '') + ' Tap a team for its splits and last 10.</p>' +
+      (shTab === 'spots' ? shSpots() : shTab === 'backtest' ? shBacktest() : shLog());
+  }
+  function shLoad() {
+    var st = document.getElementById('shStatus'), btn = document.getElementById('shReload');
+    document.getElementById('shSports').innerHTML = SH_SPORTS.map(function(x) { return '<button type="button" data-sh-sport="' + x[0] + '" aria-pressed="' + (x[0] === shSport) + '">' + x[1] + '</button>'; }).join('');
+    callWorker('/second/get', { sport: shSport }, st, btn, 'Loading', '').then(function(res) {
+      shDoc = res.body || {};
+      shRender();
+      st.textContent = shDoc.built ? 'As of the last refresh (' + shDoc.built.replace('T', ' ') + ').' : '';
+    }).catch(function() {});
+  }
+  document.getElementById('shReload').addEventListener('click', shLoad);
+  document.getElementById('secondView').addEventListener('click', function(e) {
+    var s = e.target.closest('[data-sh-sport]'); if (s) { shSport = s.getAttribute('data-sh-sport'); shLoad(); return; }
+    var t = e.target.closest('[data-sh-tab]'); if (t) { shTab = t.getAttribute('data-sh-tab'); shRender(); return; }
+    var r = e.target.closest('.sh-row'); if (r && !e.target.closest('table')) r.classList.toggle('open');
+  });
   // ---- RTYB Edge (Chris, Dec 11; scripts/nhl_edge_today.py -> the private repo's edge/nhl.json, worker /edge/get) ----
   var edgeLoaded = false;
   function edgePrice(p) { return p == null ? '' : (p > 0 ? '+' + p : String(p)); }
@@ -3514,6 +3638,8 @@
     document.getElementById('booksView').hidden = v !== 'books';
     document.getElementById('goaliesView').hidden = v !== 'goalies';
     document.getElementById('edgeView').hidden = v !== 'edge';
+    document.getElementById('secondView').hidden = v !== 'second';
+    if (v === 'second' && !shLoaded) { shLoaded = true; shLoad(); }
     document.getElementById('bbView').hidden = v !== 'bestbets';
     document.getElementById('ribView').hidden = v !== 'rib';
     document.getElementById('psView').hidden = v !== 'pstory';

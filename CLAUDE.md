@@ -1037,6 +1037,22 @@ a soft purple band (`--title-bg`) across the top with the title in label style
 - A parlay whose first leg started keeps its legs (premium/parlays/{sport|multi}/{day}.json, private; graded later, no
   record on the site).
 
+## 2nd Half Spots (admin only; Chris, Dec 19, "CD's Live Betting Data Tool" handoff)
+- scripts/second_half.py (every build, after Edge; never stops it) -> premium/second_half/{key}.json + log_{key}.json (the
+  private repo; Worker /second/get; admin's 2nd Half tab). Sports with a saved 2nd-half line (odds files' `half`, the books'
+  halftime line, 99% of games): College Basketball, NBA, NFL, College Football, WNBA; NHL (game minus 1st period) and MLB
+  (game minus First 5) later on a baseline. A team's 2H result = final minus halftime (OT in the 2H); against the real 2H
+  line, else the baseline (closing game line minus closing 1H line, marked *). Profiles: season / last 10 / last 5 / before
+  that, avg vs the number, splits (home, road, neutral, game favorite / underdog, leading / trailing at the half), last 10.
+  Lists (config/second_half.json): Back / Fade / Over / Under (season and last 10 at 60%+ / 40%-, 8+ games, football 5+) and
+  Chris's Due lists (he's a Due Factor bettor: the last 5 went 1-4 or worse one way, the rest of the season .500+ the other).
+  Backtest: walk-forward on every past day, graded at the real 2H line and price, + "line agreed" (the halftime line past the
+  baseline the list's way). Results log: each day's spots kept as built (frozen at the start), graded when final.
+  First run (Dec 19): the tendency lists lose in every sport (the market prices 2H tendencies); College Basketball Due: Under
+  was up both seasons (390-334 +8.1u, 27-16 +7.5u). Next: process vs luck from half play-by-play (SportsDataverse / nflverse
+  in a separate slow job), saving every line snapshot with a timestamp, the opener pinned to one book, Phase 4 ratings, Phase 5
+  live calculator.
+
 ## Live scores (Chris, Dec 17; canvas "Live scores on Odds and Matchups", option A)
 - Odds and Matchups pages only (sport.js lvStart / lvPoll / lvApply; template.html .lv*): ESPN's public scoreboard
   (site.api.espn.com, CORS open) every 30 seconds from the visitor's browser, only while a game on today's slate is

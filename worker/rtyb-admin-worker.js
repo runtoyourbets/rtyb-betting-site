@@ -60,6 +60,7 @@
  *   /goalies/save       body: {games: {id: {away: {id, name}, home: {id, name}}}} -- the NHL starters Chris
  *                         picked (the admin's Goalies tab), written to data_admin/goalies.json
  *   /edge/get           body: {} -- RTYB Edge: tonight's NHL system spots (premium repo edge/nhl.json)
+ *   /second/get         body: {sport} -- 2nd Half Spots (premium repo second_half/{sport}.json)
  *   /parlaystory/legs   body: {} -- today's parlay legs with their numbers (premium repo parlays/legs.json)
  *   /parlaystory/get    body: {day} -- content/parlay-stories/{day}.json (null if none)
  *   /parlaystory/save   body: {story} -- checked (psClean), written; live/down starts a refresh
@@ -1985,6 +1986,15 @@ export default {
           "Authorization": `Bearer ${String(env.PREMIUM_TOKEN || "").replace(/\s+/g, "")}`,
           "Accept": "application/vnd.github.raw+json", "User-Agent": "rtyb-admin-worker", "X-GitHub-Api-Version": "2022-11-28" } });
         if (g.status === 404) return json({ ok: true, spots: [] });
+        if (!g.ok) return json({ ok: false, error: `GitHub ${g.status}` }, 502);
+        return json({ ok: true, ...(await g.json()) });
+      }
+      case "/second/get": {   // 2nd Half Spots (Chris, Dec 19): admin only, from the private repo's second_half/{sport}.json
+        const sp = String(body.sport || "ncaab").replace(/[^a-z]/g, "");
+        const g = await fetch(`https://api.github.com/repos/${PREMIUM_REPO}/contents/second_half/${sp}.json?ref=main`, { headers: {
+          "Authorization": `Bearer ${String(env.PREMIUM_TOKEN || "").replace(/\s+/g, "")}`,
+          "Accept": "application/vnd.github.raw+json", "User-Agent": "rtyb-admin-worker", "X-GitHub-Api-Version": "2022-11-28" } });
+        if (g.status === 404) return json({ ok: true, missing: true });
         if (!g.ok) return json({ ok: false, error: `GitHub ${g.status}` }, 502);
         return json({ ok: true, ...(await g.json()) });
       }
