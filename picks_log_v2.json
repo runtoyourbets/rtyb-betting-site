@@ -11137,6 +11137,117 @@
    "tier": "B",
    "units": -1.0
   },
+  "ncaab|401909560|1h|ats|home": {
+   "against": 0,
+   "agree": 6,
+   "align": "Aligned",
+   "away": "new-haven-chargers",
+   "close": {
+    "line": -13.5,
+    "price": 100
+   },
+   "clv": -0.0349,
+   "clv_line": -1.0,
+   "date": "2026-12-20",
+   "evidence": [
+    "E1",
+    "E1",
+    "E4",
+    "E3",
+    "E3",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 9,
+   "game": "401909560",
+   "home": "boston-college-eagles",
+   "id": "ncaab|401909560|1h|ats|home",
+   "line": -14.5,
+   "lines": [
+    "NHVN 1H ats, season badge 20% (2-8) +4.93u",
+    "BC 1H ats, season badge 75% (9-3) +5.10u",
+    "BC 1H ats, 6 straight W"
+   ],
+   "mkt": "ats",
+   "net": 9,
+   "other": null,
+   "pick": "BC 1H Spread -14.5",
+   "posted": "2026-12-20T05:07Z",
+   "price": -115,
+   "says": [
+    "NHVN has covered the 1st-half spread in just 2 of 10 this season (20%).",
+    "BC has covered the 1st-half spread in 9 of 12 this season (75%).",
+    "BC has covered 6 straight 1st-half spreads.",
+    "Matchup: BC usually covers the 1st half and NHVN usually doesn't (Mismatch).",
+    "NHVN has covered the 1st-half spread in just 2 of its last 10 (20%).",
+    "BC has covered the 1st-half spread in 8 of its last 10 (80%)."
+   ],
+   "seg": "1h",
+   "sel": "home",
+   "sport": "ncaab",
+   "start": "2026-12-20T17:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "A"
+  },
+  "ncaab|401909560|1h|total|lo": {
+   "against": 0,
+   "agree": 5,
+   "align": "Mixed",
+   "away": "new-haven-chargers",
+   "close": {
+    "line": 60.5,
+    "price": -106
+   },
+   "clv": -0.0309,
+   "clv_line": 0.0,
+   "date": "2026-12-20",
+   "evidence": [
+    "E1",
+    "E3",
+    "E1",
+    "E3",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "401909560",
+   "home": "boston-college-eagles",
+   "id": "ncaab|401909560|1h|total|lo",
+   "line": 60.5,
+   "lines": [
+    "NHVN 1H total, season badge 90% (9-1) +7.10u",
+    "NHVN 1H total, Last 10 90% (9-1) +7.10u",
+    "BC 1H total, leans U 8 of 12"
+   ],
+   "mkt": "total",
+   "net": 6,
+   "other": null,
+   "pick": "1H Under 60.5",
+   "posted": "2026-12-20T05:07Z",
+   "price": -120,
+   "says": [
+    "NHVN has gone Under in the 1st half in 9 of 10 this season (90%).",
+    "BC has gone Under in the 1st half in 8 of 12 this season.",
+    "Matchup: both teams lean Under in the 1st half (Lockdown).",
+    "NHVN has gone Under in the 1st half in 9 of its last 10 (90%).",
+    "BC has gone Under in the 1st half in 7 of its last 10 (70%)."
+   ],
+   "seg": "1h",
+   "sel": "lo",
+   "sport": "ncaab",
+   "start": "2026-12-20T17:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Hot"
+   ],
+   "tier": "A"
+  },
   "ncaab|401909691|1h|total|lo": {
    "against": 0,
    "agree": 4,
@@ -18285,6 +18396,55 @@
    ],
    "tier": "B",
    "units": 1.0
+  },
+  "ncaab|401920779|game|ml|away": {
+   "against": 0,
+   "agree": 3,
+   "align": "Aligned",
+   "away": "siena-saints",
+   "close": {
+    "line": null,
+    "price": -160
+   },
+   "clv": 0.0154,
+   "date": "2026-12-20",
+   "evidence": [
+    "E4",
+    "E5",
+    "E1"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401920779",
+   "home": "colgate-raiders",
+   "id": "ncaab|401920779|game|ml|away",
+   "line": null,
+   "lines": [
+    "SIEN GAME ml, 5 straight W",
+    "League: Fade teams off a loss 59% (674-463) +2.39u",
+    "SIEN GAME ml, leans W 10 of 13"
+   ],
+   "mkt": "ml",
+   "net": 5,
+   "other": null,
+   "pick": "SIEN Game ML",
+   "posted": "2026-12-20T05:07Z",
+   "price": -150,
+   "says": [
+    "SIEN has won 5 straight games.",
+    "League trend: fading teams off a loss is 674-463 (59%) this season.",
+    "SIEN has won in 10 of 13 this season."
+   ],
+   "seg": "game",
+   "sel": "away",
+   "sport": "ncaab",
+   "start": "2026-12-20T17:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider"
+   ],
+   "tier": "B"
   },
   "ncaab|401920803|1h|total|lo": {
    "against": 0,
