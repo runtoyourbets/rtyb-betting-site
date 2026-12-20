@@ -1,0 +1,232 @@
+{
+ "generated": "2026-12-20T20:53+00:00",
+ "sportsgameodds": {
+  "error": "no SPORTSGAMEODDS_API_KEY"
+ },
+ "theoddsapi": {
+  "credits_last": "4",
+  "fights": [
+   {
+    "fight": "Ilia Topuria vs Justin Gaethje",
+    "start": "2026-12-31T05:00:00Z",
+    "h2h_books": 1,
+    "totals": []
+   },
+   {
+    "fight": "Jorge Masvidal vs Conor McGregor",
+    "start": "2026-12-31T17:00:00Z",
+    "h2h_books": 1,
+    "totals": []
+   },
+   {
+    "fight": "Alexa Grasso vs Natalia Silva",
+    "start": "2027-01-01T03:00:00Z",
+    "h2h_books": 1,
+    "totals": []
+   },
+   {
+    "fight": "Paulo Henrique Costa vs Khamzat Chimaev",
+    "start": "2027-01-01T03:00:00Z",
+    "h2h_books": 1,
+    "totals": []
+   },
+   {
+    "fight": "Khamzat Chimaev vs Sean Strickland",
+    "start": "2027-01-01T03:00:00Z",
+    "h2h_books": 1,
+    "totals": []
+   },
+   {
+    "fight": "Paddy Pimblett vs Max Holloway",
+    "start": "2027-01-01T03:00:00Z",
+    "h2h_books": 1,
+    "totals": []
+   },
+   {
+    "fight": "Nassourdine Imavov vs Sean Strickland",
+    "start": "2027-01-01T03:00:00Z",
+    "h2h_books": 1,
+    "totals": []
+   },
+   {
+    "fight": "Natalia Silva vs Valentina Shevchenko",
+    "start": "2027-01-01T03:00:00Z",
+    "h2h_books": 1,
+    "totals": []
+   },
+   {
+    "fight": "Steve Garcia Jr. vs Yair Rodriguez",
+    "start": "2027-01-16T22:00:00Z",
+    "h2h_books": 6,
+    "totals": []
+   },
+   {
+    "fight": "Sean Brady vs Gabriel Bonfim",
+    "start": "2027-01-24T01:00:00Z",
+    "h2h_books": 12,
+    "totals": []
+   },
+   {
+    "fight": "Michael Morales vs Carlos Prates",
+    "start": "2027-01-31T04:30:00Z",
+    "h2h_books": 13,
+    "totals": []
+   },
+   {
+    "fight": "Manel Kape vs Joshua Van",
+    "start": "2027-01-31T05:00:00Z",
+    "h2h_books": 13,
+    "totals": []
+   },
+   {
+    "fight": "Robert Whittaker vs Bogdan Guskov",
+    "start": "2027-02-06T20:00:00Z",
+    "h2h_books": 12,
+    "totals": []
+   },
+   {
+    "fight": "Benoit Saint-Denis vs Quillan Salkilld",
+    "start": "2027-02-06T22:00:00Z",
+    "h2h_books": 12,
+    "totals": []
+   },
+   {
+    "fight": "Cris Cyborg vs Julianna Pena",
+    "start": "2027-02-14T00:00:00Z",
+    "h2h_books": 1,
+    "totals": []
+   },
+   {
+    "fight": "Mike Perry vs Jorge Masvidal",
+    "start": "2027-02-21T04:30:00Z",
+    "h2h_books": 10,
+    "totals": []
+   },
+   {
+    "fight": "Nassourdine Imavov vs Sean Strickland",
+    "start": "2027-02-21T05:00:00Z",
+    "h2h_books": 10,
+    "totals": []
+   },
+   {
+    "fight": "Carlos Prates vs Islam Makhachev",
+    "start": "2027-04-25T02:00:00Z",
+    "h2h_books": 1,
+    "totals": []
+   },
+   {
+    "fight": "Michael Morales vs Islam Makhachev",
+    "start": "2027-04-25T02:00:00Z",
+    "h2h_books": 1,
+    "totals": []
+   },
+   {
+    "fight": "Alex Pereira vs Ciryl Gane",
+    "start": "2027-06-27T00:00:00Z",
+    "h2h_books": 1,
+    "totals": []
+   },
+   {
+    "fight": "Josh Hokit vs Alex Pereira",
+    "start": "2027-06-27T00:00:00Z",
+    "h2h_books": 1,
+    "totals": []
+   },
+   {
+    "fight": "Jean Silva vs Alex Volkanovski",
+    "start": "2027-06-27T02:00:00Z",
+    "h2h_books": 1,
+    "totals": []
+   },
+   {
+    "fight": "Sean O'Malley vs Petr Yan",
+    "start": "2027-06-27T02:00:00Z",
+    "h2h_books": 1,
+    "totals": []
+   },
+   {
+    "fight": "Kamaru Usman vs Islam Makhachev",
+    "start": "2027-07-02T02:00:00Z",
+    "h2h_books": 1,
+    "totals": []
+   },
+   {
+    "fight": "Conor McGregor vs Paddy Pimblett",
+    "start": "2027-07-11T00:00:00Z",
+    "h2h_books": 1,
+    "totals": []
+   },
+   {
+    "fight": "Song Yadong vs Petr Yan",
+    "start": "2027-07-25T02:00:00Z",
+    "h2h_books": 1,
+    "totals": []
+   },
+   {
+    "fight": "Carlos Ulberg vs Magomed Ankalaev",
+    "start": "2027-08-01T02:00:00Z",
+    "h2h_books": 1,
+    "totals": []
+   },
+   {
+    "fight": "Jiri Prochazka vs Magomed Ankalaev",
+    "start": "2027-08-01T02:00:00Z",
+    "h2h_books": 1,
+    "totals": []
+   },
+   {
+    "fight": "Valentina Shevchenko vs Kayla Harrison",
+    "start": "2027-08-01T02:00:00Z",
+    "h2h_books": 1,
+    "totals": []
+   },
+   {
+    "fight": "Alex Volkanovski vs Justin Gaethje",
+    "start": "2027-10-25T02:00:00Z",
+    "h2h_books": 1,
+    "totals": []
+   },
+   {
+    "fight": "Alexander Volkov vs Ciryl Gane",
+    "start": "2027-12-02T03:00:00Z",
+    "h2h_books": 1,
+    "totals": []
+   },
+   {
+    "fight": "Ciryl Gane vs Tom Aspinall",
+    "start": "2027-12-02T03:00:00Z",
+    "h2h_books": 1,
+    "totals": []
+   },
+   {
+    "fight": "Joselyne Edwards vs Kayla Harrison",
+    "start": "2027-12-02T03:00:00Z",
+    "h2h_books": 1,
+    "totals": []
+   },
+   {
+    "fight": "Diego Lopes vs Justin Gaethje",
+    "start": "2028-06-02T02:00:00Z",
+    "h2h_books": 1,
+    "totals": []
+   },
+   {
+    "fight": "Diego Lopes vs Max Holloway",
+    "start": "2028-06-02T02:00:00Z",
+    "h2h_books": 1,
+    "totals": []
+   },
+   {
+    "fight": "Arman Tsarukyan vs Justin Gaethje",
+    "start": "2028-07-30T04:00:00Z",
+    "h2h_books": 1,
+    "totals": []
+   }
+  ],
+  "market_keys": {
+   "h2h": [
+    "betonlineag"
+   ]
+  }
+ }
+}
