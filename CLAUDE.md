@@ -575,6 +575,10 @@ an intro of live numbers (guide_stats tokens in content/seo/{slug}__stats.md `in
 "More" pills link the segment Odds pages; segment Odds titles carry "1st", "First" and "Today"; each segment Odds page's Keep
 learning links "{sport} 1st ... stats" (seg_pages.keep_learning). One page per search: no separate "1st period stats" page.
 
+Site name (Chris, Dec 21: Google's results read "Porkbun", the registrar's parking page it saw before launch): the home
+page carries WebSite + Organization JSON-LD (seo.site_name_ld: name "Run To Your Bets", alternateName RTYB, logo, socials);
+after it goes live, request indexing of the home page in Search Console. Google updates site names on its own schedule.
+
 ## AI search
 
 llms.txt (Chris, Dec 14; scripts/llms.py, written by seo.finish next to robots.txt every build): a plain-language

@@ -238,6 +238,19 @@ def meta(page_html, name):
 SITE_VERIFY = [('business-profile-verification', 'hHRtX9mVkCMql1tDFmX_3QC1CULgXsQ5twa_CVc0Dk8')]   # ChatGPT Business Hub (Dec 10)
 
 
+def site_name_ld(base):
+    """WebSite + Organization data on the home page, so Google's results name the site "Run To Your Bets"
+    (Chris, Dec 21: results read "Porkbun", the registrar's parking page Google saw first)."""
+    import json as _json
+    site = {'@context': 'https://schema.org', '@graph': [
+        {'@type': 'WebSite', '@id': base + '#website', 'name': 'Run To Your Bets', 'alternateName': ['RTYB', 'RunToYourBets'],
+         'url': base, 'publisher': {'@id': base + '#org'}},
+        {'@type': 'Organization', '@id': base + '#org', 'name': 'Run To Your Bets', 'alternateName': 'RTYB', 'url': base,
+         'logo': {'@type': 'ImageObject', 'url': base + 'assets/icons/icon-512.png', 'width': 512, 'height': 512},
+         'email': 'info@runtoyourbets.com', 'sameAs': [u for _, u in sports.SOCIALS]}]}
+    return '<script type="application/ld+json">' + _json.dumps(site, separators=(',', ':')) + '</script>'
+
+
 def head_block(rel, page_html, base, snippet):
     title = re.search(r'<title>(.*?)</title>', page_html, re.S)
     title = html.unescape(title.group(1).strip()) if title else 'Run To Your Bets'
@@ -268,6 +281,7 @@ def head_block(rel, page_html, base, snippet):
             f'<meta name="twitter:image" content="{e(img)}">']
     if rel == '':   # the home page: site ownership tags (ChatGPT Business Hub, Chris Dec 10)
         tags.extend(f'<meta name="{n}" content="{c}">' for n, c in SITE_VERIFY)
+        tags.append(site_name_ld(base))
     if 'rel="canonical"' not in re.sub(r'<!--seo-->.*?<!--/seo-->', '', page_html, flags=re.S):
         tags.append(f'<link rel="canonical" href="{e(base + rel)}">')
     if sports.PRELAUNCH_NOINDEX:   # before launch: search engines stay out (sports.py)
