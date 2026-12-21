@@ -541,7 +541,7 @@ def picks_tabs(root, key=None, on='bestbets'):
     ptarget = f'{root}{sports.BY_KEY[key]["slug"]}/parlays/' if key else f'{root}{parlays.HUB}'   # the index pages: /parlays/ (Chris, Dec 18)
     par = (f'<a class="bbs-pill{" on" if on == "parlays" else ""}" href="{ptarget}"{cur if on == "parlays" else ""}>{link}Parlays</a>'
            if key in parlays.SPORTS or not key else '')   # Picks | Parlays | Best Bets (Chris, Dec 17)
-    return (f'<div class="bbs-bar"><nav class="bbs-pills" aria-label="Picks, Parlays and Best Bets"><a class="bbs-pill{" on" if on == "picks" else ""}" href="{picks}"{cur if on == "picks" else ""}>'
+    return (f'<div class="bbs-bar" data-pk-on="{on}"><nav class="bbs-pills" aria-label="Picks, Parlays and Best Bets"><a class="bbs-pill{" on" if on == "picks" else ""}" href="{picks}"{cur if on == "picks" else ""}>'
             f'{nav._tab_svg("picks", "bbs-ico")}Picks</a>{par}'
             f'<a class="bbs-pill{" on" if on == "bestbets" else ""}" href="{bb}"{cur if on == "bestbets" else ""}>{star}Best Bets</a></nav>'
             f'{sport_switch(root, key, on)}</div>')
@@ -1013,8 +1013,11 @@ def hub_html(arts, root, now_utc, key=None):
         # no card, no Picks / Trends pills (Chris, Dec 15): one plain line
         line = (sports.offseason_line(sports.BY_KEY[key], 'Best Bets') if key and not sports.in_season(sports.BY_KEY[key])
                 else f'No {what}Best Bets available at this time. Check back on game day.')   # off-season line (Chris, Dec 18)
-        today = (f'<p class="bb-empty-line{" off-msg" if key and not sports.in_season(sports.BY_KEY[key]) else ""}">{esc(line)}</p>'
-                 + (f'<div class="gd-pills"><a class="gd-pill" href="{root}{HUB}">All Best Bets</a></div>' if key else ''))
+        if key and not sports.in_season(sports.BY_KEY[key]):   # the Picks / Parlays off-season box, no pill (Chris, Dec 21)
+            today = f'<div class="st-card off-msg"><p>{esc(line)}</p></div>'
+        else:
+            today = (f'<p class="bb-empty-line">{esc(line)}</p>'
+                     + (f'<div class="gd-pills"><a class="gd-pill" href="{root}{HUB}">All Best Bets</a></div>' if key else ''))
     pastb = ''
     if past:   # every Best Bet ever published stays (Chris, Dec 14): 6, then More
         cards = ''.join(card_html(a, root, now_utc, result=SHOW_RECORD).replace('<a class="bb-card', '<a hidden class="bb-card', 1) if i >= PAST_FIRST

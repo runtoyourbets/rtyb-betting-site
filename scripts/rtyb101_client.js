@@ -27,7 +27,7 @@
     if (document.querySelector('.pl-page')) return 'parlays';   // every parlay page and the calculators (Chris, Dec 18)   // the /futures/ index only (Chris, Dec 15)
     var path = location.pathname;
     if (document.getElementById('mx-h2h') || document.getElementById('mx-about')) return 'matchup';
-    if (document.querySelector('.pk[data-pk-step]')) return 'picks';
+    if (document.querySelector('.pk[data-pk-step], .bbs-bar[data-pk-on="picks"]')) return 'picks';   // every Picks page, picks or not (Chris, Dec 21)
     if (/\/teams\/[^\/]+\/$/.test(path)) return 'team';
     if (/\/conferences\//.test(path)) return 'conferences';
     var app = document.getElementById('sportApp');
