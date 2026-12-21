@@ -3771,7 +3771,8 @@
     });
   }
   function mbTotals() {
-    var all = MB.rows, prem = all.filter(mbPaying), comps = all.filter(function(r) { return mbStatus(r) === 'comp'; });
+    // Chris, Dec 21: his own accounts never count as Premium, paying, revenue or billing issues
+    var all = MB.rows, prem = all.filter(function(r) { return !mbMe(r) && mbPaying(r); }), comps = all.filter(function(r) { return mbStatus(r) === 'comp'; });
     var mo = prem.filter(function(r) { return r.billing_interval !== 'year'; }).length, yr = prem.length - mo;
     var mrr = mo * MB_PRICE.month + yr * MB_PRICE.year / 12;
     var week = Date.now() - 7 * 864e5;
@@ -3781,7 +3782,7 @@
     var paid = real.filter(mbPaying).length;
     var conv = real.length ? Math.round(paid / real.length * 100) : 0;
     var lastWeek = Date.now() - 14 * 864e5;
-    var prevFresh = all.filter(function(r) { return r.created_at && new Date(r.created_at) >= lastWeek && new Date(r.created_at) < week; }).length;
+    var prevFresh = all.filter(function(r) { return !mbMe(r); }).filter(function(r) { return r.created_at && new Date(r.created_at) >= lastWeek && new Date(r.created_at) < week; }).length;
     var days = real.map(mbDays).filter(function(d) { return d != null; }).sort(function(a, b) { return a - b; });
     var mid = days.length ? days[Math.floor((days.length - 1) / 2)] : null;
     var upg = real.filter(function(r) { return mbPaying(r) && mbDays(r) > 0; }).length;
@@ -3793,7 +3794,7 @@
     var box = function(k, v, s) { return '<div class="mb-tot"><div class="k">' + k + '</div><div class="v">' + v + '</div><div class="s">' + (s || '&nbsp;') + '</div></div>'; };
     document.getElementById('mbTotals').innerHTML =
       box('Members', real.length, 'Not counting you or comps') +
-      box('Premium', all.filter(function(r) { return mbStatus(r) === 'premium'; }).length, mo + ' monthly, ' + yr + ' yearly paying') +
+      box('Premium', all.filter(function(r) { return !mbMe(r) && mbStatus(r) === 'premium'; }).length, mo + ' monthly, ' + yr + ' yearly paying') +
       box('Free', all.filter(function(r) { return mbStatus(r) === 'free'; }).length, '') +
       box('Comp', comps.length, 'Premium at no charge') +
       box('Monthly revenue', '$' + mrr.toFixed(2), 'Yearly counted as 1/12') +
