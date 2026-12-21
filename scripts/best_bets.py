@@ -704,7 +704,9 @@ def bets_block(a, root, now_utc):
             cls = {'W': 'res-win', 'L': 'res-loss', 'P': 'res-push'}[r]
             res = f'<span class="bb-b-res {cls}">{ {"W": "Won", "L": "Lost", "P": "Push"}[r]} <span data-units>{"+" if u > 0 else ""}{u:.1f}u</span></span>'
         seg = 'Full game' if b.get('seg') == 'game' else seg_info(sp, b.get('seg'))['label']
-        logo = sp.badge(bt['team'], 44, root) if bt.get('team') else ''
+        # a bet on a team: its logo; a game bet (total, BTTS, NRFI, a draw): both teams' (Chris, Dec 21)
+        logo = (sp.badge(bt['team'], 44, root) if bt.get('team') else
+                f'<span class="bb-b-pair">{sp.badge(a["away"], 34, root)}{sp.badge(a["home"], 34, root)}</span>')
         pr = price_txt(b.get('price')) if b.get('price') is not None else ''
         rows.append(f'<li class="bb-b">{logo}<span class="bb-b-main"><span class="bb-b-top"><span class="bb-b-name">{esc(bet_label(sp, bt, full=True))}</span>'
                     + (f'<span class="bb-b-price">{esc(pr)}</span>' if pr else '')
