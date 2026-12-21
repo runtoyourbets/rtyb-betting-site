@@ -693,6 +693,22 @@ def trends_block(a, root):
     return (f'<section class="bb-sec bb-ts-sec"><h2>Trends &amp; Streaks</h2><ul class="bb-tsl">{"".join(rows)}</ul>{more}</section>')
 
 
+AP_MONTHS = ['Jan.', 'Feb.', 'March', 'April', 'May', 'June', 'July', 'Aug.', 'Sept.', 'Oct.', 'Nov.', 'Dec.']
+
+
+def game_day(a):
+    """The article's game day in ET (its start), else its date."""
+    try:
+        return datetime.fromisoformat(a['start'].replace('Z', '+00:00')).astimezone(ET).date()
+    except (KeyError, TypeError, ValueError):
+        return date.fromisoformat(a['date'])
+
+
+def ap_date(d):
+    """Dec. 21, March 5 (AP style)."""
+    return f'{AP_MONTHS[d.month - 1]} {d.day}'
+
+
 def bets_block(a, root, now_utc):
     """The Best Bet(s) (Chris, Dec 14): the team's logo and full name, the price right after the bet, no Free pill or odds note."""
     sp = sport_of(a['sport'])
@@ -1008,8 +1024,13 @@ def hub_html(arts, root, now_utc, key=None):
             + picks_tabs(root, key)   # under the title and its line, like the Picks pages (Chris, Dec 14)
             + ('' if key else pills(keys, root)))
     if upcoming:   # the same card grid as Home (Chris, Dec 14: no big feature on top)
-        today = (f'<h2 class="bb-h2">Today &middot; {len(upcoming)} Best Bet{"s" if len(upcoming) != 1 else ""}</h2>'
-                 f'<div class="bb-grid bb-grid-3">{"".join(card_html(a, root, now_utc) for a in upcoming)}</div>')
+        # one heading a game day, no count (Chris, Dec 21: "Best Bets for Dec. 21", not "Today · 7 Best Bets")
+        days = {}
+        for a in upcoming:
+            days.setdefault(game_day(a), []).append(a)
+        today = ''.join(f'<h2 class="bb-h2">Best Bets for {ap_date(d)}</h2>'
+                        f'<div class="bb-grid bb-grid-3">{"".join(card_html(a, root, now_utc) for a in arts_d)}</div>'
+                        for d, arts_d in sorted(days.items()))
     else:
         what = f'{lab} ' if lab else ''
         # no card, no Picks / Trends pills (Chris, Dec 15): one plain line
