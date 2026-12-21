@@ -198,7 +198,7 @@
    },
    {
     "label": "NCAAB · Tulsa at San Francisco · 4:00 PM ET",
-    "trends": 3,
+    "trends": 2,
     "value": "ncaab:401917677"
    },
    {
@@ -292,11 +292,6 @@
     "value": "ncaab:401906777"
    },
    {
-    "label": "NCAAB · Howard at Omaha · 7:00 PM ET",
-    "trends": 6,
-    "value": "ncaab:401932058"
-   },
-   {
     "label": "NCAAB · Jacksonville State at Wichita State · 7:00 PM ET",
     "trends": 3,
     "value": "ncaab:401919038"
@@ -310,6 +305,11 @@
     "label": "NCAAB · Loyola Maryland at High Point · 7:00 PM ET",
     "trends": 4,
     "value": "ncaab:401920420"
+   },
+   {
+    "label": "NCAAB · Omaha at Howard · 7:00 PM ET",
+    "trends": 7,
+    "value": "ncaab:401932058"
    },
    {
     "label": "NCAAB · Queens University at West Georgia · 7:00 PM ET",
@@ -403,7 +403,7 @@
    },
    {
     "label": "NCAAB · Stephen F. Austin at Texas A&M-Corpus Christi · 8:00 PM ET",
-    "trends": 6,
+    "trends": 8,
     "value": "ncaab:401925093"
    },
    {
@@ -688,7 +688,7 @@
    },
    {
     "label": "Tulsa at San Francisco · 4:00 PM ET",
-    "trends": 3,
+    "trends": 2,
     "value": "ncaab:401917677"
    },
    {
@@ -757,11 +757,6 @@
     "value": "ncaab:401906777"
    },
    {
-    "label": "Howard at Omaha · 7:00 PM ET",
-    "trends": 6,
-    "value": "ncaab:401932058"
-   },
-   {
     "label": "Jacksonville State at Wichita State · 7:00 PM ET",
     "trends": 3,
     "value": "ncaab:401919038"
@@ -775,6 +770,11 @@
     "label": "Loyola Maryland at High Point · 7:00 PM ET",
     "trends": 4,
     "value": "ncaab:401920420"
+   },
+   {
+    "label": "Omaha at Howard · 7:00 PM ET",
+    "trends": 7,
+    "value": "ncaab:401932058"
    },
    {
     "label": "Queens University at West Georgia · 7:00 PM ET",
@@ -843,7 +843,7 @@
    },
    {
     "label": "Stephen F. Austin at Texas A&M-Corpus Christi · 8:00 PM ET",
-    "trends": 6,
+    "trends": 8,
     "value": "ncaab:401925093"
    },
    {
