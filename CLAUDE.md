@@ -807,6 +807,12 @@ force-push; restore steps in HANDOFF.md.
 
 ## The Running Tab for members
 
+Newsletter boxes off (Chris, Dec 21: a friend typed his email in the footer box and never got an account): signup.ON False drops
+every Beehiiv box and its heading (footer, the trends / off-season Running Tab sections, Best Bets rail, About and RTYB 101
+rails, the footer and phone-menu links). Sign up free's "Send me the Running Tab" box still adds members to Beehiiv. Back on
+with the first issue and a landing page.
+
+
 Chris, Dec 15 (scripts/news_client.js in assets/access.js, Worker /news/join, tests/test_news_join.py): site accounts and the
 Beehiiv newsletter were separate lists (14 free accounts, none on Beehiiv). Nobody is added without a yes. Sign up free has
 a ticked "Send me the Running Tab" box (plans_pages #plNews) saved as Supabase user metadata `rtyb_news` 'want' | 'no';

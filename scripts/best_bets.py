@@ -927,7 +927,7 @@ def article_html(a, root, now_utc, arts):
                 f'<a class="bb-side-link bb-side-art" href="{root}{page_dir(x)}"><span class="bb-c-meta">{esc(sports.BY_KEY[x["sport"]]["label"])} &middot; {esc(when_txt(x.get("start")))}</span>'
                 f'<span class="bb-side-vs">{sport_of(x["sport"]).badge(x["away"], 22, root)}<span>{esc(nick(sport_of(x["sport"]), x["away"]))}</span><span class="bb-c-at">vs</span>'
                 f'{sport_of(x["sport"]).badge(x["home"], 22, root)}<span>{esc(nick(sport_of(x["sport"]), x["home"]))}</span></span></a>' for x in more) + f'<a class="bb-go" href="{root}{HUB}">All Best Bets &rarr;</a></section>') if more else '')
-            + '<section class="pv-side-card pv-tab"><h2 class="pv-side-h">The Running Tab</h2><p>Free picks and the day&rsquo;s best numbers in your inbox.</p><!--signup:tab--></section>')
+            + ('<section class="pv-side-card pv-tab"><h2 class="pv-side-h">The Running Tab</h2><p>Free picks and the day&rsquo;s best numbers in your inbox.</p><!--signup:tab--></section>' if __import__('signup').ON else ''))
     ld = json.dumps({'@context': 'https://schema.org', '@type': 'NewsArticle', 'headline': (a.get('headline') or '')[:110],
                      'datePublished': a.get('published'), 'dateModified': a.get('updated') or a.get('published'),
                      'author': ([{'@type': 'Person', 'name': AUTHORS[author_of(a)]['name'], 'url': seo_url() + AUTHORS[author_of(a)]['dir']}] if author_of(a) != 'staff' else [])

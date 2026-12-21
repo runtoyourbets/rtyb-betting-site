@@ -195,8 +195,8 @@ def body(doc, root='../'):
             f'<div class="ht-box"><div class="ht-box-h"><span class="ht-bic gold">{svg("user", 22)}</span>Free account</div>'
             f'<p>A free account opens more trends, streaks and picks every day.</p>'
             f'<a class="btn-gold" href="{root}login/">Join free</a></div>'
-            f'<div class="ht-box"><div class="ht-box-h"><span class="ht-bic gold">{svg("mail", 22)}</span>The Running Tab</div>'
-            f'<p>How I handicap the board each week. Free.</p><a class="btn-ghost" href="#running-tab">Subscribe free</a></div>'
+            + (f'<div class="ht-box"><div class="ht-box-h"><span class="ht-bic gold">{svg("mail", 22)}</span>The Running Tab</div>'
+            f'<p>How I handicap the board each week. Free.</p><a class="btn-ghost" href="#running-tab">Subscribe free</a></div>' if __import__('signup').ON else '') +
             f'</aside>')
     pill = (f'<span class="ht-badge"><span class="ht-badge-ic">{svg("cap", 16)}</span>RTYB 101</span>')
     ld = json.dumps({'@context': 'https://schema.org', '@type': 'WebPage', 'name': TITLE, 'description': DESC,

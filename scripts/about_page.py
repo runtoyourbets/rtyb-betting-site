@@ -142,8 +142,8 @@ def rail(jump, root, nxt_html):
             f'<div class="ab-box ab-prem"><div class="ab-box-h"><span class="ab-cic" aria-hidden="true">{svg("plans", 22)}</span>Free or Premium</div>'
             f'<p>Free: the core data, matchups and odds, plus a few trends, streaks and picks a day. Premium: every trend, streak and pick.</p>'
             f'<a class="btn-ghost" href="{root}login/">Create a free account</a><a class="btn-gold" href="{root}pricing/">See the plans</a></div>'
-            f'<div class="ab-box"><div class="ab-box-h"><span class="ab-cic" aria-hidden="true">{svg("mail", 22)}</span>The Running Tab</div>'
-            f'<p>How I handicap the board each week. Free.</p><a class="btn-gold" href="#running-tab">Subscribe free</a></div>'
+            + (f'<div class="ab-box"><div class="ab-box-h"><span class="ab-cic" aria-hidden="true">{svg("mail", 22)}</span>The Running Tab</div>'
+            f'<p>How I handicap the board each week. Free.</p><a class="btn-gold" href="#running-tab">Subscribe free</a></div>' if __import__('signup').ON else '') +
             f'<div class="ab-box ab-rnext"><div class="ab-box-h"><span class="ab-cic" aria-hidden="true">{svg("next", 22)}</span>Where to go next</div>{nxt_html}</div>'
             f'</aside>')
 

@@ -1917,6 +1917,8 @@ def streaks_watch(S, now_utc, root='', hub=False):
 # ------------------------------------------------------ Get the Running Tab
 def running_tab():
     import signup
+    if not signup.ON:
+        return ''
     # id="premium": the nav's Sign in / Go Premium links land here
     return ('<section class="fr-sec rt" id="premium"><div class="st-card rt-card"><h2>Get the Running Tab</h2>'
             '<p class="rt-line">Free newsletter: last night&rsquo;s results, tonight&rsquo;s spots.</p>'

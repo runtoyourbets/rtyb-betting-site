@@ -428,6 +428,8 @@ def guide_card(sport, root):
 
 def running_tab(sport):
     import signup
+    if not signup.ON:
+        return ''
     return ('<section class="fr-sec rt" id="premium"><div class="st-card rt-card"><h2>Get the Running Tab</h2>'
             f'<p class="rt-line">We&rsquo;ll email you when the {esc(sport.label)} season starts.</p>'
             f'{signup.box("tab")}</div></section>')

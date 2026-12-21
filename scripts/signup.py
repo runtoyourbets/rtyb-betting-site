@@ -24,6 +24,11 @@ form builder, not here.
 """
 import re
 
+# Newsletter boxes off (Chris, Dec 21: a friend used the box and never got an account; back with the first
+# issue and a landing page). Off: every box and its heading, rail card and link go; sign-up's own
+# "Send me the Running Tab" box still adds members to Beehiiv.
+ON = False
+
 FORMS = {
     'tab': 'b098ab61-d396-49f3-b728-65bdf6b509d0',
     'footer': 'b098ab61-d396-49f3-b728-65bdf6b509d0',
@@ -83,6 +88,8 @@ def fill(page_html):
     spots = re.findall(r'<!--signup:([a-z]+)-->', page_html)
     if not spots:
         return page_html
+    if not ON:
+        return re.sub(r'<!--signup:[a-z]+-->', '', page_html)
     placed = {}   # form id -> spot that shows it
     for spot in sorted(set(spots), key=lambda s: PRIORITY.index(s) if s in PRIORITY else len(PRIORITY)):
         placed.setdefault(FORMS[spot], spot)

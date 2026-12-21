@@ -250,7 +250,7 @@ def header(base, status, sport=None, section=None, home_href=None, current=None)
     <a class="hm-item hm-login" rel="nofollow" href="{base}login/">Log in</a>
     <a class="hm-item" href="{base}betting-guides/">Betting Guides</a>
     {_howto_item(base)}
-    <a class="hm-item" href="{premium}">The Running Tab</a>
+    {_tab_item(premium)}
   </div>
 </div>
 {bottom_bar(base, tab)}{JS}'''
@@ -363,7 +363,8 @@ def footer_rows():
                  if h == '/site-map/' or _built(h)]
     import about_page
     rtyb = ([('About', '/about/')] if about_page.live() else []) + [(t, h) for t, h in (('Betting Staff', '/betting-staff/'),) if _built(h)]
-    rtyb += [('The Running Tab', '#running-tab'), ('Pricing', '/pricing/'), ('Contact', '/contact/')]
+    import signup
+    rtyb += ([('The Running Tab', '#running-tab')] if signup.ON else []) + [('Pricing', '/pricing/'), ('Contact', '/contact/')]
     return [row1, [('Learn', learn), ('Resources', resources), ('Run To Your Bets', rtyb)]]
 
 
@@ -391,6 +392,19 @@ def socials():
     return f'<p class="sf-socials">{links}</p>' if links else ''
 
 
+def _tab_item(href):
+    import signup
+    return f'<a class="hm-item" href="{href}">The Running Tab</a>' if signup.ON else ''
+
+
+def _footer_signup():
+    import signup
+    if not signup.ON:   # newsletter boxes off (Chris, Dec 21)
+        return ''
+    return ('<div class="sf-signup" id="running-tab"><h2>Get the Running Tab</h2><p>Free newsletter: last night&rsquo;s results, '
+            'tonight&rsquo;s spots.</p><!--signup:footer--></div>')
+
+
 def footer():
     def col(head, links):
         return (f'<div class="sf-col"><h2 class="sf-h"><button type="button" class="sf-tog" aria-expanded="false">'
@@ -408,7 +422,7 @@ def footer():
     <div class="sf-base">
       <div class="sf-brand"><a class="sf-logo" href="__ROOT__" aria-label="Run To Your Bets home">__LOGO_SVG__</a>
         <p class="sf-line"><span class="sf-long">First period, quarter, half and inning betting. Odds, stats and trends for 7 sports, graded every night. Run to yours with the numbers.</span><span class="sf-short">First period, quarter, half and inning betting. Run to yours with the numbers.</span></p></div>
-      <div class="sf-signup" id="running-tab"><h2>Get the Running Tab</h2><p>Free newsletter: last night&rsquo;s results, tonight&rsquo;s spots.</p><!--signup:footer--></div>
+      {_footer_signup()}
       <div class="sf-follow"><h2 class="sf-fh">Follow us</h2>{socials()}</div>
     </div>
     </div>

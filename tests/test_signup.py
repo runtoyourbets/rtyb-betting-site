@@ -13,10 +13,17 @@ import signup  # noqa: E402
 class Fill(unittest.TestCase):
     def setUp(self):
         self.old = dict(signup.FORMS)
+        self.on = signup.ON
+        signup.ON = True   # these test the boxes as they work when switched on
 
     def tearDown(self):
         signup.FORMS.clear()
         signup.FORMS.update(self.old)
+        signup.ON = self.on
+
+    def test_off_leaves_no_box(self):
+        signup.ON = False
+        self.assertEqual(signup.fill('<footer><!--signup:footer--></footer>'), '<footer></footer>')
 
     def test_one_form_per_page(self):
         signup.FORMS.update(tab='A', footer='A')
