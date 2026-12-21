@@ -227,7 +227,7 @@
     "value": "ncaab:401920408"
    },
    {
-    "label": "NCAAB · Utah State at George Washington · 6:30 PM ET",
+    "label": "NCAAB · George Washington at Utah State · 6:30 PM ET",
     "trends": 2,
     "value": "ncaab:401911216"
    },
@@ -243,7 +243,7 @@
    },
    {
     "label": "NBA · New York Knicks at Cleveland Cavaliers · 7:00 PM ET",
-    "trends": 15,
+    "trends": 17,
     "value": "nba:401910160"
    },
    {
@@ -338,7 +338,7 @@
    },
    {
     "label": "NBA · Chicago Bulls at Miami Heat · 7:30 PM ET",
-    "trends": 21,
+    "trends": 20,
     "value": "nba:401910163"
    },
    {
@@ -363,7 +363,7 @@
    },
    {
     "label": "NBA · Memphis Grizzlies at New Orleans Pelicans · 8:00 PM ET",
-    "trends": 21,
+    "trends": 22,
     "value": "nba:401910165"
    },
    {
@@ -481,7 +481,7 @@
   "games": [
    {
     "label": "New York Knicks at Cleveland Cavaliers · 7:00 PM ET",
-    "trends": 15,
+    "trends": 17,
     "value": "nba:401910160"
    },
    {
@@ -496,7 +496,7 @@
    },
    {
     "label": "Chicago Bulls at Miami Heat · 7:30 PM ET",
-    "trends": 21,
+    "trends": 20,
     "value": "nba:401910163"
    },
    {
@@ -506,7 +506,7 @@
    },
    {
     "label": "Memphis Grizzlies at New Orleans Pelicans · 8:00 PM ET",
-    "trends": 21,
+    "trends": 22,
     "value": "nba:401910165"
    },
    {
@@ -717,7 +717,7 @@
     "value": "ncaab:401920408"
    },
    {
-    "label": "Utah State at George Washington · 6:30 PM ET",
+    "label": "George Washington at Utah State · 6:30 PM ET",
     "trends": 2,
     "value": "ncaab:401911216"
    },
