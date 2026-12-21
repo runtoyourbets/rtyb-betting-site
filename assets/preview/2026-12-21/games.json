@@ -233,7 +233,7 @@
    },
    {
     "label": "NHL · Columbus Blue Jackets at Philadelphia Flyers · 7:00 PM ET",
-    "trends": 15,
+    "trends": 11,
     "value": "nhl:2026020587"
    },
    {
@@ -283,7 +283,7 @@
    },
    {
     "label": "NCAAB · Cornell at Monmouth · 7:00 PM ET",
-    "trends": 5,
+    "trends": 7,
     "value": "ncaab:401924725"
    },
    {
@@ -338,7 +338,7 @@
    },
    {
     "label": "NBA · Chicago Bulls at Miami Heat · 7:30 PM ET",
-    "trends": 21,
+    "trends": 20,
     "value": "nba:401910163"
    },
    {
@@ -496,7 +496,7 @@
    },
    {
     "label": "Chicago Bulls at Miami Heat · 7:30 PM ET",
-    "trends": 21,
+    "trends": 20,
     "value": "nba:401910163"
    },
    {
@@ -748,7 +748,7 @@
    },
    {
     "label": "Cornell at Monmouth · 7:00 PM ET",
-    "trends": 5,
+    "trends": 7,
     "value": "ncaab:401924725"
    },
    {
@@ -1161,7 +1161,7 @@
    },
    {
     "label": "Columbus Blue Jackets at Philadelphia Flyers · 7:00 PM ET",
-    "trends": 15,
+    "trends": 11,
     "value": "nhl:2026020587"
    },
    {
