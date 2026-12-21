@@ -46234,6 +46234,111 @@
    ],
    "tier": "A",
    "units": 0.5988
+  },
+  "nhl|2026020585|1p|ml3|tie": {
+   "against": 0,
+   "agree": 5,
+   "align": "Mixed",
+   "away": "WSH",
+   "close": {
+    "line": null,
+    "price": 180
+   },
+   "clv": -0.0275,
+   "date": "2026-12-21",
+   "evidence": [
+    "E1",
+    "E3",
+    "E3",
+    "E3",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "2026020585",
+   "home": "TOR",
+   "id": "nhl|2026020585|1p|ml3|tie",
+   "line": null,
+   "lines": [
+    "WSH 1P ml3, season badge 42% (14-19) +7.00u",
+    "WSH 1P ml3, Last 10 70% (7-3) +10.20u",
+    "TOR 1P ml3, Last 10 50% (5-5) +3.95u"
+   ],
+   "mkt": "ml3",
+   "net": 6,
+   "other": null,
+   "pick": "1P Tie (3-Way)",
+   "posted": "2026-12-21T05:20Z",
+   "price": 160,
+   "says": [
+    "WSH has been tied after the 1st period in 14 of 33 this season (42%).",
+    "WSH has been tied after the 1st period in 7 of its last 10 (70%).",
+    "TOR has been tied after the 1st period in 5 of its last 10 (50%)."
+   ],
+   "seg": "1p",
+   "sel": "tie",
+   "sport": "nhl",
+   "start": "2026-12-21T19:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Hot"
+   ],
+   "tier": "A"
+  },
+  "nhl|2026020585|game|ml|away": {
+   "against": 0,
+   "agree": 5,
+   "align": "Aligned",
+   "away": "WSH",
+   "close": {
+    "line": null,
+    "price": -145
+   },
+   "clv": 0.0085,
+   "date": "2026-12-21",
+   "evidence": [
+    "E5",
+    "E3",
+    "E1",
+    "E3",
+    "E4"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "2026020585",
+   "home": "TOR",
+   "id": "nhl|2026020585|game|ml|away",
+   "line": null,
+   "lines": [
+    "League: Back road favorites 63% (134-80) +14.47u",
+    "WSH GAME ml, Last 10 70% (7-3) +1.90u",
+    "TOR GAME ml, leans L 25 of 37"
+   ],
+   "mkt": "ml",
+   "net": 6,
+   "other": null,
+   "pick": "WSH Game ML",
+   "posted": "2026-12-21T05:20Z",
+   "price": -140,
+   "says": [
+    "League trend: backing road favorites is 134-80 (63%) this season.",
+    "TOR has lost in 25 of 37 this season.",
+    "WSH has won in 7 of its last 10 (70%).",
+    "TOR has won in just 2 of its last 10 (20%).",
+    "TOR has lost 4 straight games."
+   ],
+   "seg": "game",
+   "sel": "away",
+   "sport": "nhl",
+   "start": "2026-12-21T19:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "A"
   }
  },
  "v": 2
