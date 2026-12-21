@@ -8231,6 +8231,161 @@
    ],
    "tier": "A"
   },
+  "nba|401910154|1q|ml|away": {
+   "against": 0,
+   "agree": 3,
+   "align": "Aligned",
+   "away": "okc",
+   "close": {
+    "line": null,
+    "price": -108
+   },
+   "clv": -0.0157,
+   "date": "2026-12-20",
+   "evidence": [
+    "E4",
+    "E5",
+    "E1"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401910154",
+   "home": "atl",
+   "id": "nba|401910154|1q|ml|away",
+   "line": null,
+   "lines": [
+    "OKC 1Q ml, 6 straight W",
+    "League: Back opponents of a back-to-back team 56% (44-35) +4.40u",
+    "ATL 1Q ml, leans L 18 of 27"
+   ],
+   "mkt": "ml",
+   "net": 5,
+   "other": null,
+   "pick": "OKC 1Q ML",
+   "posted": "2026-12-20T06:59Z",
+   "price": -115,
+   "says": [
+    "OKC has won 6 straight 1st quarters.",
+    "League trend: backing opponents of a back-to-back team is 44-35 (56%) this season.",
+    "ATL has lost the 1st quarter in 18 of 27 this season."
+   ],
+   "seg": "1q",
+   "sel": "away",
+   "sport": "nba",
+   "start": "2026-12-21T00:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider"
+   ],
+   "tier": "B"
+  },
+  "nba|401910155|1q|ats|home": {
+   "against": 0,
+   "agree": 5,
+   "align": "Aligned",
+   "away": "sa",
+   "close": {
+    "line": 3.5,
+    "price": -104
+   },
+   "clv": 0.0,
+   "clv_line": 0.0,
+   "date": "2026-12-20",
+   "evidence": [
+    "E4",
+    "E5",
+    "E1",
+    "E3",
+    "E6"
+   ],
+   "evidence_against": [],
+   "for": 7,
+   "game": "401910155",
+   "home": "no",
+   "id": "nba|401910155|1q|ats|home",
+   "line": 3.5,
+   "lines": [
+    "SA 1Q ats, 5 straight L",
+    "League: Fade big favorites 57% (115-85) +21.56u",
+    "SA 1Q ats, leans L 19 of 30"
+   ],
+   "mkt": "ats",
+   "net": 7,
+   "other": null,
+   "pick": "NO 1Q Spread +3.5",
+   "posted": "2026-12-20T06:59Z",
+   "price": -104,
+   "says": [
+    "SA has failed to cover 5 straight 1st-quarter spreads.",
+    "League trend: fading big favorites is 115-85 (57%) this season.",
+    "SA has failed to cover the 1st-quarter spread in 19 of 30 this season.",
+    "SA has covered the 1st-quarter spread in just 2 of its last 10 (20%).",
+    "SA has covered the 1st-quarter spread in just 4 of 15 on the road."
+   ],
+   "seg": "1q",
+   "sel": "home",
+   "sport": "nba",
+   "start": "2026-12-21T00:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Rider",
+    "Hot",
+    "Road Weary"
+   ],
+   "tier": "A"
+  },
+  "nba|401910155|game|total|lo": {
+   "against": 0,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "sa",
+   "close": {
+    "line": 225.5,
+    "price": -109
+   },
+   "clv": 0.0093,
+   "clv_line": 0.0,
+   "date": "2026-12-20",
+   "evidence": [
+    "E5",
+    "E1",
+    "E7"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401910155",
+   "home": "no",
+   "id": "nba|401910155|game|total|lo",
+   "line": 225.5,
+   "lines": [
+    "League: Under: divisional games 59% (50-35) +11.67u",
+    "SA GAME total, leans U 18 of 30",
+    "Due: league GAME total lo 37% lately vs 51% season"
+   ],
+   "mkt": "total",
+   "net": 4,
+   "other": null,
+   "pick": "Game Under 225.5",
+   "posted": "2026-12-20T05:07Z",
+   "price": -105,
+   "says": [
+    "League trend: divisional games have gone Under, 50-35 (59%) this season.",
+    "SA has gone Under in 18 of 30 this season.",
+    "Due: league-wide, full-game Unders have hit 37% over the last 7 days, against 51% on the season."
+   ],
+   "seg": "game",
+   "sel": "lo",
+   "sport": "nba",
+   "start": "2026-12-21T00:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Due"
+   ],
+   "tier": "B"
+  },
   "nba|401937079|1h|ats|away": {
    "against": 0,
    "agree": 3,
@@ -25965,12 +26120,13 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-20T21:30Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.9524
   },
   "ncaab|401925945|1h|ats|away": {
    "against": 0,
@@ -45226,6 +45382,176 @@
     "Hot"
    ],
    "tier": "B"
+  },
+  "nhl|2026020581|1p|total|hi": {
+   "against": 0,
+   "agree": 8,
+   "align": "Mixed",
+   "away": "NSH",
+   "close": {
+    "line": 1.5,
+    "price": -136
+   },
+   "clv": 0.0018,
+   "clv_line": 0.0,
+   "date": "2026-12-20",
+   "evidence": [
+    "E1",
+    "E3",
+    "E6",
+    "E1",
+    "E3",
+    "E6",
+    "E2",
+    "E8"
+   ],
+   "evidence_against": [],
+   "for": 9,
+   "game": "2026020581",
+   "home": "NJ",
+   "id": "nhl|2026020581|1p|total|hi",
+   "line": 1.5,
+   "lines": [
+    "NSH 1P total, season badge 74% (26-9) +10.28u",
+    "NSH 1P total, Last 10 70% (7-3) +2.21u",
+    "NSH 1P total, Away 13-5"
+   ],
+   "mkt": "total",
+   "net": 9,
+   "other": null,
+   "pick": "1P Over 1.5",
+   "posted": "2026-12-20T05:07Z",
+   "price": -135,
+   "says": [
+    "NSH has gone Over in the 1st period in 26 of 35 this season (74%).",
+    "NJ has gone Over in the 1st period in 22 of 36 this season.",
+    "Matchup: both teams lean Over in the 1st period (Fireworks).",
+    "NSH has gone Over in the 1st period in 7 of its last 10 (70%).",
+    "NJ has gone Over in the 1st period in 8 of its last 10 (80%).",
+    "NSH has gone Over in the 1st period in 13 of 18 on the road.",
+    "NJ has gone Over in the 1st period in 6 of 8 with less rest than the opponent.",
+    "Season scoring averages project 2.1 in the 1st period, against a total of 1.5."
+   ],
+   "seg": "1p",
+   "sel": "hi",
+   "sport": "nhl",
+   "start": "2026-12-21T00:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Hot",
+    "Tired",
+    "Road Weary"
+   ],
+   "tier": "A"
+  },
+  "nhl|2026020581|game|ml|home": {
+   "against": 2,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "NSH",
+   "close": {
+    "line": null,
+    "price": -150
+   },
+   "clv": 0.0,
+   "date": "2026-12-20",
+   "evidence": [
+    "E1",
+    "E5",
+    "E3",
+    "E6"
+   ],
+   "evidence_against": [
+    "E5"
+   ],
+   "for": 6,
+   "game": "2026020581",
+   "home": "NJ",
+   "id": "nhl|2026020581|game|ml|home",
+   "line": null,
+   "lines": [
+    "NJ GAME ml, season badge 75% (27-9) +9.24u",
+    "League: Back big favorites 69% (172-78) +9.29u",
+    "NJ GAME ml, Last 10 90% (9-1) +4.95u"
+   ],
+   "mkt": "ml",
+   "net": 4,
+   "other": "League trend: backing opponents of a back-to-back team is 61-35 (64%) this season.",
+   "pick": "NJ Game ML",
+   "posted": "2026-12-20T05:07Z",
+   "price": -150,
+   "says": [
+    "NJ has won in 27 of 36 this season (75%).",
+    "League trend: backing big favorites is 172-78 (69%) this season.",
+    "NJ has won in 9 of its last 10 (90%).",
+    "NJ has won in 16 of 20 at home."
+   ],
+   "seg": "game",
+   "sel": "home",
+   "sport": "nhl",
+   "start": "2026-12-21T00:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Hot",
+    "Home Cooking"
+   ],
+   "tier": "B"
+  },
+  "nhl|2026020583|1p|total|hi": {
+   "against": 0,
+   "agree": 4,
+   "align": "Aligned",
+   "away": "ANH",
+   "close": {
+    "line": 1.5,
+    "price": -143
+   },
+   "clv": -0.0034,
+   "clv_line": 0.0,
+   "date": "2026-12-20",
+   "evidence": [
+    "E1",
+    "E4",
+    "E3",
+    "E6"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "2026020583",
+   "home": "EDM",
+   "id": "nhl|2026020583|1p|total|hi",
+   "line": 1.5,
+   "lines": [
+    "ANH 1P total, season badge 73% (27-10) +7.99u",
+    "ANH 1P total, 5 straight O",
+    "ANH 1P total, Last 10 80% (8-2) +3.14u"
+   ],
+   "mkt": "total",
+   "net": 6,
+   "other": null,
+   "pick": "1P Over 1.5",
+   "posted": "2026-12-20T05:07Z",
+   "price": -145,
+   "says": [
+    "ANH has gone Over in the 1st period in 27 of 37 this season (73%).",
+    "ANH has gone Over in 5 straight 1st periods.",
+    "ANH has gone Over in the 1st period in 8 of its last 10 (80%).",
+    "ANH has gone Over in the 1st period in 14 of 20 on the road."
+   ],
+   "seg": "1p",
+   "sel": "hi",
+   "sport": "nhl",
+   "start": "2026-12-21T00:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Rider",
+    "Hot",
+    "Road Weary"
+   ],
+   "tier": "A"
   }
  },
  "v": 2

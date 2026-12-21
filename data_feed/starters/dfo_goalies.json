@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-20T23:32Z",
+ "fetched": "2026-12-21T00:03Z",
  "days": {
   "2026-12-20": [
    {
@@ -92,10 +92,10 @@
     "home": "EDM",
     "start": "2026-12-21T00:00:00.000Z",
     "ag": {
-     "name": "Ville Husso",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "name": "Lukas Dostal",
+     "status": "confirmed",
+     "news": "Dostal will start in Edmonton on Sunday.",
+     "src": "Derek Lee"
     },
     "hg": {
      "name": "Devon Levi",
