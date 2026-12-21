@@ -6,7 +6,7 @@
  "away": "toledo-rockets",
  "home": "georgia-southern-eagles",
  "start": "2026-12-22T22:00Z",
- "status": "draft",
+ "status": "live",
  "author": "dj",
  "headline": "StaffDNA Cure Bowl Best Bets: Toledo vs Georgia Southern Picks & Predictions (Dec 22)",
  "dek": "Toledo vs Georgia Southern in the Cure Bowl: Georgia Southern covered the 1st half spread 12 of 13 times, and Toledo is without its starting quarterback.",
@@ -37,7 +37,14 @@
   }
  ],
  "bf_off": [],
- "image": null,
+ "image": {
+  "v": "mxxogfo5",
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "alt": "Max Johnson and Georgia Southern will look to finish the season strong with a win over Toledo."
+ },
  "go_live": null,
  "show": "kickoff",
  "pin": false,
@@ -64,5 +71,7 @@
     "u": 1
    }
   ]
- }
+ },
+ "updated": "2026-12-21T19:38:09Z",
+ "published": "2026-12-21T19:38:09Z"
 }
