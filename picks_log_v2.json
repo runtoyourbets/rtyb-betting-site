@@ -25478,6 +25478,56 @@
    "tier": "B",
    "units": -1.0
   },
+  "ncaab|401924996|1h|total|hi": {
+   "against": 0,
+   "agree": 3,
+   "align": "Aligned",
+   "away": "lsu-new-orleans-privateers",
+   "close": {
+    "line": 67.5,
+    "price": -110
+   },
+   "clv": 0.014,
+   "clv_line": 0.0,
+   "date": "2026-12-21",
+   "evidence": [
+    "E4",
+    "E1",
+    "E8"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401924996",
+   "home": "incarnate-word-cardinals",
+   "id": "ncaab|401924996|1h|total|hi",
+   "line": 67.5,
+   "lines": [
+    "NOLA 1H total, 6 straight O",
+    "NOLA 1H total, leans O 6 of 10",
+    "Projection 1H 71.4 vs 67.5"
+   ],
+   "mkt": "total",
+   "net": 4,
+   "other": null,
+   "pick": "1H Over 67.5",
+   "posted": "2026-12-21T09:44Z",
+   "price": -104,
+   "says": [
+    "NOLA has gone Over in 6 straight 1st halfs.",
+    "NOLA has gone Over in the 1st half in 6 of 10 this season.",
+    "Season scoring averages project 71.4 in the 1st half, against a total of 67.5."
+   ],
+   "seg": "1h",
+   "sel": "hi",
+   "sport": "ncaab",
+   "start": "2026-12-21T17:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Rider"
+   ],
+   "tier": "B"
+  },
   "ncaab|401925016|1h|total|hi": {
    "against": 0,
    "agree": 3,

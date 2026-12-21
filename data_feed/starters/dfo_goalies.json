@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-21T16:46Z",
+ "fetched": "2026-12-21T17:03Z",
  "days": {
   "2026-12-21": [
    {
@@ -13,10 +13,10 @@
      "src": null
     },
     "hg": {
-     "name": "Anthony Stolarz",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "name": "Sergei Bobrovsky",
+     "status": "confirmed",
+     "news": "Bobrovsky will start vs. Washington on Monday.",
+     "src": "Arun Srinivasan"
     }
    },
    {
