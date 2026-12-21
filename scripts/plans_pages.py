@@ -332,7 +332,7 @@ def pricing_body():
     <h2 class="pl-h2" id="plCloseT">Start free. Go Premium when you're ready.</h2>
     <div class="pl-close-b">
       <a class="pl-btn pl-btn-free" href="../register/" data-pl-guest data-pl-next>Sign up free</a>
-      <a class="pl-btn pl-btn-gold pl-btn-join" href="../register/" data-pl-buy="{hi}">{WATCH}<span>Get Premium</span></a>
+      {''.join(f'<a class="pl-btn pl-btn-gold pl-btn-join" href="../register/" data-pl-buy="{k}">{WATCH}<span>{esc(P[k]["name"])} &middot; {money(P[k]["price"])}</span></a>' for k in ('monthly', 'yearly'))}
     </div>
   </section>
 </div>
