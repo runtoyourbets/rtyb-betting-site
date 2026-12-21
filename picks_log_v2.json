@@ -17722,12 +17722,13 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-21T20:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Over",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "ncaab|401919045|1h|ats|home": {
    "against": 0,
@@ -22721,6 +22722,61 @@
    ],
    "tier": "B",
    "units": 0.9091
+  },
+  "ncaab|401921829|game|ats|home": {
+   "against": 0,
+   "agree": 5,
+   "align": "Aligned",
+   "away": "milwaukee-panthers",
+   "close": {
+    "line": -32.5,
+    "price": -102
+   },
+   "clv": -0.0072,
+   "clv_line": 0.0,
+   "date": "2026-12-21",
+   "evidence": [
+    "E4",
+    "E1",
+    "E1",
+    "E3",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 7,
+   "game": "401921829",
+   "home": "vanderbilt-commodores",
+   "id": "ncaab|401921829|game|ats|home",
+   "line": -32.5,
+   "lines": [
+    "MILW GAME ats, 5 straight L",
+    "VAN GAME ats, season badge 75% (9-3) +5.42u",
+    "MILW GAME ats, leans L 8 of 12"
+   ],
+   "mkt": "ats",
+   "net": 7,
+   "other": null,
+   "pick": "VAN Game Spread -32.5",
+   "posted": "2026-12-21T05:20Z",
+   "price": -105,
+   "says": [
+    "VAN has covered in 9 of 12 this season (75%).",
+    "MILW has failed to cover 5 straight.",
+    "MILW has failed to cover in 8 of 12 this season.",
+    "Matchup: VAN usually covers and MILW usually doesn't (Mismatch).",
+    "VAN has covered in 7 of its last 10 (70%)."
+   ],
+   "seg": "game",
+   "sel": "home",
+   "sport": "ncaab",
+   "start": "2026-12-21T22:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "A"
   },
   "ncaab|401921874|game|ats|away": {
    "against": 0,

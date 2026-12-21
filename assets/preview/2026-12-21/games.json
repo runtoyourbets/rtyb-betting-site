@@ -207,7 +207,7 @@
     "value": "ncaab:401921829"
    },
    {
-    "label": "NCAAB · Santa Clara at Boise State · 5:30 PM ET",
+    "label": "NCAAB · Boise State at Santa Clara · 5:30 PM ET",
     "trends": 3,
     "value": "ncaab:401917583"
    },
@@ -338,7 +338,7 @@
    },
    {
     "label": "NBA · Chicago Bulls at Miami Heat · 7:30 PM ET",
-    "trends": 21,
+    "trends": 20,
     "value": "nba:401910163"
    },
    {
@@ -496,7 +496,7 @@
    },
    {
     "label": "Chicago Bulls at Miami Heat · 7:30 PM ET",
-    "trends": 21,
+    "trends": 20,
     "value": "nba:401910163"
    },
    {
@@ -697,7 +697,7 @@
     "value": "ncaab:401921829"
    },
    {
-    "label": "Santa Clara at Boise State · 5:30 PM ET",
+    "label": "Boise State at Santa Clara · 5:30 PM ET",
     "trends": 3,
     "value": "ncaab:401917583"
    },
