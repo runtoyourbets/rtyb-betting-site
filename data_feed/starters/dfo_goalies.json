@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-21T21:20Z",
+ "fetched": "2026-12-21T21:40Z",
  "days": {
   "2026-12-21": [
    {
@@ -90,6 +90,23 @@
   ],
   "2026-12-22": [
    {
+    "away": "NJ",
+    "home": "NYR",
+    "start": "2026-12-23T00:00:00.000Z",
+    "ag": {
+     "name": "Connor Hellebuyck",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Dylan Garand",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
     "away": "MTL",
     "home": "CBJ",
     "start": "2026-12-23T00:00:00.000Z",
@@ -172,23 +189,6 @@
      "status": "likely",
      "news": "Varlamov is expected to start vs. Boston on Tuesday.",
      "src": "Stefen Rosner"
-    }
-   },
-   {
-    "away": "NJ",
-    "home": "NYR",
-    "start": "2026-12-23T00:00:00.000Z",
-    "ag": {
-     "name": "Connor Hellebuyck",
-     "status": "projected",
-     "news": null,
-     "src": null
-    },
-    "hg": {
-     "name": "Dylan Garand",
-     "status": "projected",
-     "news": null,
-     "src": null
     }
    },
    {
