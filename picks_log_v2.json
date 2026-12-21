@@ -8117,13 +8117,14 @@
    "sel": "home",
    "sport": "nba",
    "start": "2026-12-20T23:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider",
     "Road Weary"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.5
   },
   "nba|401910152|game|ats|away": {
    "against": 0,
@@ -8168,12 +8169,13 @@
    "sel": "away",
    "sport": "nba",
    "start": "2026-12-20T23:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Plus",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.9524
   },
   "nba|401910153|1q|total|lo": {
    "against": 0,
@@ -45670,12 +45672,13 @@
    "sel": "tie",
    "sport": "nhl",
    "start": "2026-12-20T23:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Plus",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 1.7
   },
   "nhl|2026020580|1p|ml3|tie": {
    "against": 0,
