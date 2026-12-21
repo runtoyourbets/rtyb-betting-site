@@ -15,7 +15,7 @@
   "Miami (OH) went Over the 1st half total 9-3 (75%) and Delaware 8-4 (67%).",
   "Delaware has gone Over the 1st half total 6 straight road games, and Miami (OH) has gone Over the 1st quarter total 6 straight road games."
  ],
- "take": "This one has points written all over it before halftime. Delaware wants to throw it all over the yard, and Miami (OH) is down its two best defenders. First-team All-MAC linebacker Malcolm McCain and defensive tackle Roosevelt Andrews, one of the best interior pass rushers in the country, are both in the portal. That's a RedHawks defense that already struggled against the pass.\n\nBoth of these teams play fast away from home. Delaware has gone Over the 1st half total in 6 straight road games. Miami (OH) has gone Over the 1st quarter total in 6 straight road games. Nobody's playing for field position in Puerto Rico.\n\nNow the side. Delaware is slow out of the gate. The Blue Hens failed to cover 4 straight 1st halves and covered the 1st quarter spread just 2 times all year. Drew Bellisari is Miami's third quarterback, and he moves the chains with his legs. Chuck Martin's teams always find a way to hang around.\n\nGive me the 1st half Over 27.5, and a half unit on Miami (OH) +0.5 in the 1st half.",
+ "take": "This one has points written all over it before halftime. Delaware wants to throw it all over the yard, and Miami (OH) is down its two best defenders. First-team All-MAC linebacker Malcolm McCain and defensive tackle Roosevelt Andrews, one of the best interior pass rushers in the country, are both in the portal. That's a RedHawks defense that already struggled against the pass.\n\nBoth of these teams play fast away from home. Delaware has gone Over the 1st half total in 6 straight road games. Miami (OH) has gone Over the 1st quarter total in 6 straight road games. Nobody's playing for field position in Puerto Rico.\n\nNow the side. Delaware is slow out of the gate. The Blue Hens failed to cover 4 straight 1st halves and covered the 1st quarter spread just 2 times all year. Drew Bellisari is Miami's third quarterback, and he moves the chains with his legs. Chuck Martin's teams always find a way to hang around.\n\nGive me the 1st half Over 27.5. ",
  "angle": "### Our numbers\n\nMiami (OH) went Over the 1st half total 9-3 (75%) and Over the 1st quarter total 10-2 (83%). Delaware went Over the 1st half total 8-4 (67%). Miami covered the 1st half spread 8-4 and won the 1st half outright 8 times in 11 decisions, outscoring teams 16.7 to 10.2 before the break. Delaware is 2-10 against the 1st quarter spread and 4-8 against the 1st half spread.\n\n### Trends and streaks\n\n- Delaware has gone Over the 1st half total 6 straight road games, and Over its 1st half team total 4 straight on the road.\n- Delaware has failed to cover the 1st half spread 4 straight games.\n- Miami (OH) has gone Over the 1st quarter total 6 straight road games and covered the full-game spread 3 straight.\n- Across college football this season, fading a team off a loss in the 1st half has hit 207-141 (59%). That points to Miami (OH).\n\n### What's working against us\n\nSmall favorites like Delaware have won the 1st half 94-61 (61%) this season. And MAC games with a home underdog went Under 21-7. Miami (OH) is only the designated home team at a neutral site, so we don't put much on that one, but it's why the side is a half unit.\n\n### The market\n\nThe 1st half total hasn't moved off 27.5. The full-game line ticked from Miami (OH) +2.5 at +102 to +2.5 at -105.",
  "bets": [
   {
@@ -25,18 +25,17 @@
    "line": 27.5,
    "price": -108,
    "u": 1
-  },
-  {
-   "seg": "1h",
-   "mk": "ats",
-   "side": "home",
-   "line": 0.5,
-   "price": -112,
-   "u": 0.5
   }
  ],
  "bf_off": [],
- "image": null,
+ "image": {
+  "v": "mxxoikid",
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "alt": "Drew Bellisari and Miami (OH) will meet Delaware on Wednesday from Puerto Rico."
+ },
  "go_live": null,
  "show": "kickoff",
  "pin": false,
@@ -62,5 +61,6 @@
     "u": 0.5
    }
   ]
- }
+ },
+ "updated": "2026-12-21T19:39:48Z"
 }
