@@ -197,7 +197,7 @@
     "value": "ncaab:401925735"
    },
    {
-    "label": "NCAAB · Tulsa at San Francisco · 4:00 PM ET",
+    "label": "NCAAB · San Francisco at Tulsa · 4:00 PM ET",
     "trends": 2,
     "value": "ncaab:401917677"
    },
@@ -363,7 +363,7 @@
    },
    {
     "label": "NBA · Memphis Grizzlies at New Orleans Pelicans · 8:00 PM ET",
-    "trends": 21,
+    "trends": 22,
     "value": "nba:401910165"
    },
    {
@@ -506,7 +506,7 @@
    },
    {
     "label": "Memphis Grizzlies at New Orleans Pelicans · 8:00 PM ET",
-    "trends": 21,
+    "trends": 22,
     "value": "nba:401910165"
    },
    {
@@ -687,7 +687,7 @@
     "value": "ncaab:401925735"
    },
    {
-    "label": "Tulsa at San Francisco · 4:00 PM ET",
+    "label": "San Francisco at Tulsa · 4:00 PM ET",
     "trends": 2,
     "value": "ncaab:401917677"
    },
