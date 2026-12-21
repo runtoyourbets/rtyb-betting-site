@@ -28,7 +28,14 @@
   }
  ],
  "bf_off": [],
- "image": null,
+ "image": {
+  "v": "mxxw5cnj",
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "alt": "Air Force will look to ground and pound UTSA in the Armed Forces Bowl."
+ },
  "go_live": null,
  "show": "kickoff",
  "pin": false,
@@ -46,5 +53,6 @@
     "u": 1
    }
   ]
- }
+ },
+ "updated": "2026-12-21T23:13:28Z"
 }
