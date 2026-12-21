@@ -1071,6 +1071,25 @@ def row2(root, night=None):
             f'<nav class="hr2-links" aria-label="Run It Back">{links}</nav></div></div>')
 
 
+_ET = __import__("zoneinfo").ZoneInfo("America/New_York")
+
+
+def pub_line(doc):
+    """The visible publish time beside the byline (Chris, Dec 21: Google News wants the date people see to match
+    datePublished; the H1 keeps the night of the games): " · Published Mon, Dec. 21, 1:08 AM ET"."""
+    p = doc.get('published')
+    if not p:
+        return ''
+    try:
+        t = datetime.fromisoformat(p.replace('Z', '+00:00')).astimezone(_ET)
+    except ValueError:
+        return ''
+    mon = t.strftime('%b') + ('.' if t.month != 5 else '')
+    hr = t.strftime('%I').lstrip('0')
+    return (f' &middot; <time datetime="{esc(p)}">Published {t.strftime("%a")}, {mon} {t.day}, '
+            f'{hr}:{t.strftime("%M")} {t.strftime("%p")} ET</time>')
+
+
 def page_body(doc, root):
     keys = [s['key'] for s in sports.SPORTS if s['key'] in doc['facts']]
     # abbreviated so they never wrap or crowd on phones (Chris, Dec 16): NBA, NHL, NCAAB, NCAAF
@@ -1083,7 +1102,7 @@ def page_body(doc, root):
             f'<h1 class="rb-title">Run It Back &middot; {esc(short_day(doc["night"]))}</h1></div>'
             f'<p class="rb-kick">{esc(LEAD)}</p>'
             f'<h2 class="rb-hl">{esc(doc["headline"])}</h2><p class="rb-dek">{esc(doc.get("dek") or "")}</p>'
-            f'<p class="rb-by"><a href="{root}betting-staff/">{esc(BYLINE)}</a></p><nav class="bb-pills rb-pills" aria-label="Sports">{pills}</nav>'
+            f'<p class="rb-by"><a href="{root}betting-staff/">{esc(BYLINE)}</a>{pub_line(doc)}</p><nav class="bb-pills rb-pills" aria-label="Sports">{pills}</nav>'
             f'{secs}{hot_block(doc, root)}<p class="tv-foot">21+ &middot; Bet responsibly.</p>{article_ld(doc)}</article>')
 
 
