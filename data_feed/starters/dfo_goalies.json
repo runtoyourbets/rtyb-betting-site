@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-21T15:23Z",
+ "fetched": "2026-12-21T15:43Z",
  "days": {
   "2026-12-21": [
    {
@@ -100,7 +100,7 @@
      "src": null
     },
     "hg": {
-     "name": "Mads Sogaard",
+     "name": "Dennis Hildeby",
      "status": "projected",
      "news": null,
      "src": null
@@ -196,7 +196,7 @@
     "home": "MIN",
     "start": "2026-12-23T01:00:00.000Z",
     "ag": {
-     "name": "Carter George",
+     "name": "Anton Forsberg",
      "status": "projected",
      "news": null,
      "src": null
@@ -236,7 +236,7 @@
      "src": null
     },
     "hg": {
-     "name": "Casey DeSmith",
+     "name": "Jake Oettinger",
      "status": "projected",
      "news": null,
      "src": null
