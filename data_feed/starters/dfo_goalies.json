@@ -1,161 +1,6 @@
 {
- "fetched": "2026-12-21T04:43Z",
+ "fetched": "2026-12-21T05:04Z",
  "days": {
-  "2026-12-20": [
-   {
-    "away": "OTT",
-    "home": "CHI",
-    "start": "2026-12-20T13:00:00.000Z",
-    "ag": {
-     "name": "Linus Ullmark",
-     "status": "confirmed",
-     "news": "Ullmark will start Sunday against the Blackhawks.",
-     "src": "Graeme Nichols"
-    },
-    "hg": {
-     "name": "Drew Commesso",
-     "status": "confirmed",
-     "news": "Commesso will start Sunday vs. the Senators.",
-     "src": "Mark Lazerus"
-    }
-   },
-   {
-    "away": "PHI",
-    "home": "BOS",
-    "start": "2026-12-20T18:00:00.000Z",
-    "ag": {
-     "name": "Aleksei Kolosov",
-     "status": "confirmed",
-     "news": "Kolosov will start in Bosston on Sunday.",
-     "src": "Gabriela Carroll"
-    },
-    "hg": {
-     "name": "Jeremy Swayman",
-     "status": "confirmed",
-     "news": "Swayman will start vs. Philadelphia on Sunday.",
-     "src": "Adam Pellerin"
-    }
-   },
-   {
-    "away": "DAL",
-    "home": "WPG",
-    "start": "2026-12-20T22:00:00.000Z",
-    "ag": {
-     "name": "Casey DeSmith",
-     "status": "confirmed",
-     "news": "DeSmith will start in Winnipeg on Sunday.",
-     "src": "Mike Heika"
-    },
-    "hg": {
-     "name": "Stuart Skinner",
-     "status": "confirmed",
-     "news": "Skinner will start vs. Dallas on Sunday.",
-     "src": "Danielle Bain"
-    }
-   },
-   {
-    "away": "TB",
-    "home": "DET",
-    "start": "2026-12-20T22:00:00.000Z",
-    "ag": {
-     "name": "Mads Sogaard",
-     "status": "confirmed",
-     "news": "Sogaard will start in Detroit on Sunday.",
-     "src": "Gabby Shirley"
-    },
-    "hg": {
-     "name": "Michal Postava",
-     "status": "confirmed",
-     "news": "Postava will start vs. Tampa Bay on Sunday.",
-     "src": "Michael Whitaker"
-    }
-   },
-   {
-    "away": "LA",
-    "home": "BUF",
-    "start": "2026-12-20T23:00:00.000Z",
-    "ag": {
-     "name": "Carter George",
-     "status": "confirmed",
-     "news": "George will start and make his NHL debut in Buffalo on Sunday.",
-     "src": "Zach Dooley"
-    },
-    "hg": {
-     "name": "Ukko-Pekka Luukkonen",
-     "status": "confirmed",
-     "news": "Luukkonen will start vs. Los Angeles on Sunday.",
-     "src": "Heather Engel"
-    }
-   },
-   {
-    "away": "NYR",
-    "home": "NYI",
-    "start": "2026-12-21T00:00:00.000Z",
-    "ag": {
-     "name": "Dylan Garand",
-     "status": "confirmed",
-     "news": "Garand will start on Long Island on Sunday.",
-     "src": "Andrew Crane"
-    },
-    "hg": {
-     "name": "Ilya Sorokin",
-     "status": "confirmed",
-     "news": "Sorokin will start vs. New York on Sunday.",
-     "src": "Stefen Rosner"
-    }
-   },
-   {
-    "away": "ANH",
-    "home": "EDM",
-    "start": "2026-12-21T00:00:00.000Z",
-    "ag": {
-     "name": "Lukas Dostal",
-     "status": "confirmed",
-     "news": "Dostal will start in Edmonton on Sunday.",
-     "src": "Derek Lee"
-    },
-    "hg": {
-     "name": "Devon Levi",
-     "status": "confirmed",
-     "news": "Levi will start vs. Anaheim on Sunday.",
-     "src": "Janson Duench"
-    }
-   },
-   {
-    "away": "NSH",
-    "home": "NJ",
-    "start": "2026-12-21T00:00:00.000Z",
-    "ag": {
-     "name": "Justus Annunen",
-     "status": "confirmed",
-     "news": "Annunen will start in New Jersey on Sunday.",
-     "src": "Brooks Bratten"
-    },
-    "hg": {
-     "name": "Connor Hellebuyck",
-     "status": "confirmed",
-     "news": "Hellebuyck will start Sunday vs. the Predators.",
-     "src": "Matthew Blittner"
-    }
-   },
-   {
-    "away": "SEA",
-    "home": "COL",
-    "start": "2026-12-21T01:00:00.000Z",
-    "ag": {
-     "name": "Philipp Grubauer",
-     "status": "confirmed",
-     "news": "Grubauer will start in Colorado on Sunday.",
-     "src": "Seattle Kraken"
-    },
-    "hg": {
-     "name": "Ilya Nabokov",
-     "status": "confirmed",
-     "news": "Nabokov will start vs. Seattle on Sunday.",
-     "src": "Evan Rawal"
-    }
-   }
-  ],
   "2026-12-21": [
    {
     "away": "WSH",
@@ -237,6 +82,195 @@
     },
     "hg": {
      "name": "Carter Hart",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   }
+  ],
+  "2026-12-22": [
+   {
+    "away": "STL",
+    "home": "TB",
+    "start": "2026-12-23T00:00:00.000Z",
+    "ag": {
+     "name": "Joel Hofer",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Mads Sogaard",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
+    "away": "BUF",
+    "home": "PIT",
+    "start": "2026-12-23T00:00:00.000Z",
+    "ag": {
+     "name": "Colten Ellis",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Arturs Silovs",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
+    "away": "MTL",
+    "home": "CBJ",
+    "start": "2026-12-23T00:00:00.000Z",
+    "ag": {
+     "name": "Jacob Fowler",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Jet Greaves",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
+    "away": "TOR",
+    "home": "DET",
+    "start": "2026-12-23T00:00:00.000Z",
+    "ag": {
+     "name": "Anthony Stolarz",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Michal Postava",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
+    "away": "BOS",
+    "home": "NYI",
+    "start": "2026-12-23T00:00:00.000Z",
+    "ag": {
+     "name": "Jeremy Swayman",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Ilya Sorokin",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
+    "away": "NJ",
+    "home": "NYR",
+    "start": "2026-12-23T00:00:00.000Z",
+    "ag": {
+     "name": "Connor Hellebuyck",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Dylan Garand",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
+    "away": "LA",
+    "home": "MIN",
+    "start": "2026-12-23T01:00:00.000Z",
+    "ag": {
+     "name": "Carter George",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Jesper Wallstedt",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
+    "away": "WPG",
+    "home": "NSH",
+    "start": "2026-12-23T01:00:00.000Z",
+    "ag": {
+     "name": "Stuart Skinner",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Juuse Saros",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
+    "away": "CGY",
+    "home": "DAL",
+    "start": "2026-12-23T01:00:00.000Z",
+    "ag": {
+     "name": "Devin Cooley",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Casey DeSmith",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
+    "away": "VGK",
+    "home": "ANH",
+    "start": "2026-12-23T02:30:00.000Z",
+    "ag": {
+     "name": "Carter Hart",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Ville Husso",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
+    "away": "SJ",
+    "home": "SEA",
+    "start": "2026-12-23T02:40:00.000Z",
+    "ag": {
+     "name": "Alex Nedeljkovic",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Philipp Grubauer",
      "status": "projected",
      "news": null,
      "src": null

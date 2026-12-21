@@ -1798,5 +1798,61 @@
    "start": "2026-12-21T00:00:00Z",
    "trend": "EDM has gone BTTS No"
   }
+ },
+ "2026-12-21": {
+  "all": {
+   "away": "loyola-maryland-greyhounds",
+   "chip": "LOYM UNDER 1H TOTAL · 9 OF 10",
+   "home": "high-point-panthers",
+   "id": "401920420",
+   "sport": "ncaab",
+   "start": "2026-12-22T00:00Z",
+   "trend": "LOYM has gone Under the 1st half total"
+  },
+  "nba": {
+   "away": "mil",
+   "chip": "MIL UNDER 1Q TOTAL · 24 OF 30",
+   "home": "sa",
+   "id": "401910166",
+   "sport": "nba",
+   "start": "2026-12-22T01:00Z",
+   "trend": "MIL has gone Under the 1st quarter total"
+  },
+  "ncaab": {
+   "away": "loyola-maryland-greyhounds",
+   "chip": "LOYM UNDER 1H TOTAL · 9 OF 10",
+   "home": "high-point-panthers",
+   "id": "401920420",
+   "sport": "ncaab",
+   "start": "2026-12-22T00:00Z",
+   "trend": "LOYM has gone Under the 1st half total"
+  },
+  "ncaaf": {
+   "away": "toledo-rockets",
+   "chip": "GASO COVERED 1H SPREAD · 12 OF 13",
+   "home": "georgia-southern-eagles",
+   "id": "401874410",
+   "sport": "ncaaf",
+   "start": "2026-12-22T22:00Z",
+   "trend": "GASO has covered the 1st half spread"
+  },
+  "nfl": {
+   "away": "ne",
+   "chip": "FADE BIG UNDERDOGS · 1H ML · 78% (77-22)",
+   "home": "kc",
+   "id": "401873139",
+   "sport": "nfl",
+   "start": "2026-12-22T01:15Z",
+   "trend": "Fade big underdogs (1H ML)"
+  },
+  "nhl": {
+   "away": "UTA",
+   "chip": "FADE BIG UNDERDOGS · 1P ML · 75% (38-13)",
+   "home": "VAN",
+   "id": "2026020588",
+   "sport": "nhl",
+   "start": "2026-12-22T02:00:00Z",
+   "trend": "Fade big underdogs (1P ML)"
+  }
  }
 }
