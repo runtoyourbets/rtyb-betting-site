@@ -2621,7 +2621,7 @@ FRONT_JS += BN_PICK_JS
 LEAN_JS = '''<script>
 (function() {
   // The leaner Home and arenas (Chris, Dec 18): one switch drives every block's own pills (they hide), Streaks |
-  // Trends, and Run It Back by the switch until 10:00 AM ET, then at the bottom.
+  // Trends, and Run It Back by the switch until 11:00 AM ET, then at the bottom.
   var fv = document.querySelector('.fv-lean'); if (!fv) return;
   var bar = fv.querySelector('.hsw'), kind = bar && bar.getAttribute('data-hsw-kind');
   function topOff() { var h = document.querySelector('header.top'); if (h) document.documentElement.style.setProperty('--hsw-top', (h.getBoundingClientRect().height + 6) + 'px'); }
@@ -2682,7 +2682,7 @@ LEAN_JS = '''<script>
       b.querySelectorAll('[data-st-pane]').forEach(function(p) { p.hidden = p.getAttribute('data-st-pane') !== t.getAttribute('data-st'); });
     });
   });
-  // Run It Back: by the switch until 10:00 AM ET, then at the bottom
+  // Run It Back: by the switch until 11:00 AM ET, then at the bottom
   function rib() {
     var top = document.querySelector('[data-rib-until]'), bot = fv.querySelector('[data-rib-from]');
     var at = top && Date.parse(top.getAttribute('data-rib-until'));
@@ -2799,8 +2799,8 @@ def conf_row(S, root, hub):
 
 
 def rib_slots(now_utc, root):
-    """Run It Back (Chris, Dec 18): last night's recap button at the right end of the switch bar until 10:00 AM ET,
-    then at the bottom of the page until the next night's recap posts. (top, bottom); the page's script swaps them at 10."""
+    """Run It Back (Chris, Dec 18): last night's recap button at the right end of the switch bar until 11:00 AM ET,
+    then at the bottom of the page until the next night's recap posts. (top, bottom); the page's script swaps them at 11 (Chris, Dec 21)."""
     import datetime as _dt
     import run_it_back
     local = now_utc.astimezone(ET)
@@ -2813,7 +2813,7 @@ def rib_slots(now_utc, root):
     b = run_it_back.cta(night, root)
     if not b:
         return '', ''
-    ten = _dt.datetime.combine(_dt.date.fromisoformat(night) + _dt.timedelta(days=1), _dt.time(10, 0), ET).astimezone(_dt.timezone.utc)
+    ten = _dt.datetime.combine(_dt.date.fromisoformat(night) + _dt.timedelta(days=1), _dt.time(11, 0), ET).astimezone(_dt.timezone.utc)
     t = ten.strftime('%Y-%m-%dT%H:%MZ')
     top = f'<div class="hsw-rib" data-rib-until="{t}">{b}</div>' if back == 1 and now_utc < ten else ''
     return top, f'<section class="fr-sec rib-strip" data-rib-from="{t if top else ""}"{" hidden" if top else ""}>{b}</section>'
@@ -2931,7 +2931,7 @@ def sections(S, now_utc, root='', hub=False, learn=''):
     # comes down for the day the header takes the full width
     ybtop = not hub and bool(hero) and not p
     # the leaner Home and arenas (Chris, Dec 18; canvas "Home, leaner" / "NBA arena, leaner"): one switch on top driving
-    # every block, the people-first blocks lead, Run It Back by the switch until 10:00 AM ET, then at the bottom
+    # every block, the people-first blocks lead, Run It Back by the switch until 11:00 AM ET, then at the bottom
     rib_top, rib_bottom = rib_slots(now_utc, root)
     sw = switch_bar(S, hub, rib_top, root)
     trends_html = hottest_trends(S, now_utc, root, hub, early=bool(st) and st['key'] == 'early')   # Streaks, then Trends, each its own section (Chris, Dec 19)

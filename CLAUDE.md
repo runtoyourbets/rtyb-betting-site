@@ -810,7 +810,7 @@ front.sections (fv-lean): one switch on top, sticky under the header (front.swit
 pills, which hide (.hsw-off): an arena's segments (1st Quarter · 1st Half · Game...; Yesterday's Results keeps its own,
 its 2nd Half lives there). A block with nothing for the pick says so in one line (.hsw-none); Best Bets shows only that
 sport's cards, none: no section. Run It Back (front.rib_slots, run_it_back.cta exactly): at the switch's right end from
-when last night's recap is live until 10:00 AM ET, then at the bottom (Home's strip; an arena's under Yesterday's Results)
+when last night's recap is live until 11:00 AM ET (Chris, Dec 21; was 10), then at the bottom (Home's strip; an arena's under Yesterday's Results)
 until the next recap. Home: the H1 two phrases a line with the tagline to its right (PRODUCT_LINE, "and much more"), phones
 "The 1st Period. The 1st Quarter." / "The 1st Half. The 1st Inning." at --fs-hero-pair (26px), no tagline; then The Slate,
 Picks, Streaks & Trends (one block, Streaks | Trends: front.st_block), Best Bets (only with 1+ live; under the selling blocks, Chris Dec 18:
