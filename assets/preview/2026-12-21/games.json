@@ -443,12 +443,12 @@
    },
    {
     "label": "NBA · Indiana Pacers at Los Angeles Lakers · 10:00 PM ET",
-    "trends": 12,
+    "trends": 13,
     "value": "nba:401910167"
    },
    {
     "label": "NBA · Denver Nuggets at LA Clippers · 10:30 PM ET",
-    "trends": 9,
+    "trends": 10,
     "value": "nba:401910168"
    }
   ],
@@ -521,12 +521,12 @@
    },
    {
     "label": "Indiana Pacers at Los Angeles Lakers · 10:00 PM ET",
-    "trends": 12,
+    "trends": 13,
     "value": "nba:401910167"
    },
    {
     "label": "Denver Nuggets at LA Clippers · 10:30 PM ET",
-    "trends": 9,
+    "trends": 10,
     "value": "nba:401910168"
    }
   ],
