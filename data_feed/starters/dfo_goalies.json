@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-21T00:33Z",
+ "fetched": "2026-12-21T01:03Z",
  "days": {
   "2026-12-20": [
    {
@@ -37,23 +37,6 @@
     }
    },
    {
-    "away": "TB",
-    "home": "DET",
-    "start": "2026-12-20T22:00:00.000Z",
-    "ag": {
-     "name": "Mads Sogaard",
-     "status": "confirmed",
-     "news": "Sogaard will start in Detroit on Sunday.",
-     "src": "Gabby Shirley"
-    },
-    "hg": {
-     "name": "Michal Postava",
-     "status": "confirmed",
-     "news": "Postava will start vs. Tampa Bay on Sunday.",
-     "src": "Michael Whitaker"
-    }
-   },
-   {
     "away": "DAL",
     "home": "WPG",
     "start": "2026-12-20T22:00:00.000Z",
@@ -68,6 +51,23 @@
      "status": "confirmed",
      "news": "Skinner will start vs. Dallas on Sunday.",
      "src": "Danielle Bain"
+    }
+   },
+   {
+    "away": "TB",
+    "home": "DET",
+    "start": "2026-12-20T22:00:00.000Z",
+    "ag": {
+     "name": "Mads Sogaard",
+     "status": "confirmed",
+     "news": "Sogaard will start in Detroit on Sunday.",
+     "src": "Gabby Shirley"
+    },
+    "hg": {
+     "name": "Michal Postava",
+     "status": "confirmed",
+     "news": "Postava will start vs. Tampa Bay on Sunday.",
+     "src": "Michael Whitaker"
     }
    },
    {
@@ -144,9 +144,9 @@
     "start": "2026-12-21T01:00:00.000Z",
     "ag": {
      "name": "Philipp Grubauer",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Grubauer will start in Colorado on Sunday.",
+     "src": "Seattle Kraken"
     },
     "hg": {
      "name": "Ilya Nabokov",

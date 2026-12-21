@@ -8386,6 +8386,230 @@
    ],
    "tier": "B"
   },
+  "nba|401910156|1q|total|lo": {
+   "against": 0,
+   "agree": 6,
+   "align": "Mixed",
+   "away": "det",
+   "close": {
+    "line": 55.5,
+    "price": -115
+   },
+   "clv": 0.0299,
+   "clv_line": -1.0,
+   "date": "2026-12-20",
+   "evidence": [
+    "E1",
+    "E1",
+    "E3",
+    "E3",
+    "E6",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 7,
+   "game": "401910156",
+   "home": "bos",
+   "id": "nba|401910156|1q|total|lo",
+   "line": 54.5,
+   "lines": [
+    "BOS 1Q total, season badge 76% (22-7) +13.26u",
+    "DET 1Q total, leans U 17 of 27",
+    "DET 1Q total, Last 10 70% (7-3) +3.58u"
+   ],
+   "mkt": "total",
+   "net": 7,
+   "other": null,
+   "pick": "1Q Under 54.5",
+   "posted": "2026-12-20T06:59Z",
+   "price": -102,
+   "says": [
+    "BOS has gone Under in the 1st quarter in 22 of 29 this season (76%).",
+    "DET has gone Under in the 1st quarter in 17 of 27 this season.",
+    "Matchup: both teams lean Under in the 1st quarter (Lockdown).",
+    "DET has gone Under in the 1st quarter in 7 of its last 10 (70%).",
+    "BOS has gone Under in the 1st quarter in 8 of its last 10 (80%).",
+    "BOS has gone Over in the 1st quarter in just 3 of 13 at home."
+   ],
+   "seg": "1q",
+   "sel": "lo",
+   "sport": "nba",
+   "start": "2026-12-21T01:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Hot",
+    "Home Cooking"
+   ],
+   "tier": "A"
+  },
+  "nba|401910157|1q|ats|home": {
+   "against": 0,
+   "agree": 5,
+   "align": "Aligned",
+   "away": "gs",
+   "close": {
+    "line": 2.5,
+    "price": -115
+   },
+   "clv": 0.0,
+   "clv_line": -1.0,
+   "date": "2026-12-20",
+   "evidence": [
+    "E5",
+    "E4",
+    "E6",
+    "E1",
+    "E6"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "401910157",
+   "home": "mil",
+   "id": "nba|401910157|1q|ats|home",
+   "line": 1.5,
+   "lines": [
+    "League: Fade big favorites 57% (115-85) +21.56u",
+    "GS 1Q ats, 4 straight L",
+    "GS 1Q ats, Away 4-11"
+   ],
+   "mkt": "ats",
+   "net": 6,
+   "other": null,
+   "pick": "MIL 1Q Spread +1.5",
+   "posted": "2026-12-20T06:59Z",
+   "price": -115,
+   "says": [
+    "League trend: fading big favorites is 115-85 (57%) this season.",
+    "MIL has covered the 1st-quarter spread in 18 of 29 this season.",
+    "GS has failed to cover 4 straight 1st-quarter spreads.",
+    "GS has covered the 1st-quarter spread in just 4 of 15 on the road.",
+    "MIL has covered the 1st-quarter spread in 12 of 15 at home."
+   ],
+   "seg": "1q",
+   "sel": "home",
+   "sport": "nba",
+   "start": "2026-12-21T01:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Rider",
+    "Home Cooking",
+    "Road Weary"
+   ],
+   "tier": "A"
+  },
+  "nba|401910157|1q|total|lo": {
+   "against": 0,
+   "agree": 5,
+   "align": "Aligned",
+   "away": "gs",
+   "close": {
+    "line": 56.5,
+    "price": 100
+   },
+   "clv": -0.0349,
+   "clv_line": 0.0,
+   "date": "2026-12-20",
+   "evidence": [
+    "E1",
+    "E4",
+    "E3",
+    "E6",
+    "E8"
+   ],
+   "evidence_against": [],
+   "for": 7,
+   "game": "401910157",
+   "home": "mil",
+   "id": "nba|401910157|1q|total|lo",
+   "line": 56.5,
+   "lines": [
+    "MIL 1Q total, season badge 79% (23-6) +15.35u",
+    "MIL 1Q total, 5 straight U",
+    "MIL 1Q total, Last 10 70% (7-3) +3.55u"
+   ],
+   "mkt": "total",
+   "net": 7,
+   "other": null,
+   "pick": "1Q Under 56.5",
+   "posted": "2026-12-20T06:59Z",
+   "price": -115,
+   "says": [
+    "MIL has gone Under in the 1st quarter in 23 of 29 this season (79%).",
+    "MIL has gone Under in 5 straight 1st quarters.",
+    "MIL has gone Under in the 1st quarter in 7 of its last 10 (70%).",
+    "MIL has gone Over in the 1st quarter in just 3 of 15 at home.",
+    "Season scoring averages project 54.0 in the 1st quarter, against a total of 56.5."
+   ],
+   "seg": "1q",
+   "sel": "lo",
+   "sport": "nba",
+   "start": "2026-12-21T01:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Rider",
+    "Hot",
+    "Home Cooking"
+   ],
+   "tier": "A"
+  },
+  "nba|401910157|game|total|hi": {
+   "against": 1,
+   "agree": 4,
+   "align": "Split",
+   "away": "gs",
+   "close": {
+    "line": 232.5,
+    "price": -109
+   },
+   "clv": -0.0023,
+   "clv_line": 0.0,
+   "date": "2026-12-20",
+   "evidence": [
+    "E5",
+    "E3",
+    "E4",
+    "E3"
+   ],
+   "evidence_against": [
+    "E7"
+   ],
+   "for": 5,
+   "game": "401910157",
+   "home": "mil",
+   "id": "nba|401910157|game|total|hi",
+   "line": 232.5,
+   "lines": [
+    "League: Over: non-conference games 57% (63-48) +10.66u",
+    "GS GAME total, Last 10 70% (7-3) +3.55u",
+    "GS GAME total, 3 straight O"
+   ],
+   "mkt": "total",
+   "net": 4,
+   "other": "Due: league-wide, full-game Unders have hit 37% over the last 7 days, against 51% on the season.",
+   "pick": "Game Over 232.5",
+   "posted": "2026-12-20T08:18Z",
+   "price": -110,
+   "says": [
+    "League trend: non-conference games have gone Over, 63-48 (57%) this season.",
+    "GS has gone Over in 7 of its last 10 (70%).",
+    "MIL has gone Over in 7 of its last 10 (70%).",
+    "GS has gone Over in 3 straight games."
+   ],
+   "seg": "game",
+   "sel": "hi",
+   "sport": "nba",
+   "start": "2026-12-21T01:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "B"
+  },
   "nba|401937079|1h|ats|away": {
    "against": 0,
    "agree": 3,
@@ -23462,12 +23686,13 @@
    "sel": "home",
    "sport": "ncaab",
    "start": "2026-12-20T23:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Plus",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 1.05
   },
   "ncaab|401923266|1h|total|hi": {
    "against": 0,
@@ -23514,12 +23739,13 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-20T23:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Over",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "ncaab|401923308|1h|total|lo": {
    "against": 2,
@@ -45288,13 +45514,14 @@
    "sel": "lo",
    "sport": "nhl",
    "start": "2026-12-20T22:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Rider",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.5263
   },
   "nhl|2026020579|1p|ml3|tie": {
    "against": 0,
@@ -45385,12 +45612,13 @@
    "sel": "tie",
    "sport": "nhl",
    "start": "2026-12-20T22:00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Plus",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nhl|2026020580|game|ats|home": {
    "against": 0,
@@ -45437,13 +45665,14 @@
    "sel": "home",
    "sport": "nhl",
    "start": "2026-12-20T22:00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Plus",
     "Rider",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nhl|2026020581|1p|total|hi": {
    "against": 0,
@@ -45606,6 +45835,62 @@
    "sel": "hi",
    "sport": "nhl",
    "start": "2026-12-21T00:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Rider",
+    "Hot",
+    "Road Weary"
+   ],
+   "tier": "A"
+  },
+  "nhl|2026020584|1p|total|hi": {
+   "against": 0,
+   "agree": 5,
+   "align": "Aligned",
+   "away": "SEA",
+   "close": {
+    "line": 1.5,
+    "price": -160
+   },
+   "clv": -0.0101,
+   "clv_line": 0.0,
+   "date": "2026-12-20",
+   "evidence": [
+    "E1",
+    "E4",
+    "E3",
+    "E6",
+    "E8"
+   ],
+   "evidence_against": [],
+   "for": 7,
+   "game": "2026020584",
+   "home": "COL",
+   "id": "nhl|2026020584|1p|total|hi",
+   "line": 1.5,
+   "lines": [
+    "SEA 1P total, season badge 79% (27-7) +12.05u",
+    "SEA 1P total, 11 straight O",
+    "SEA 1P total, Last 10 100% (10-0) +6.96u"
+   ],
+   "mkt": "total",
+   "net": 7,
+   "other": null,
+   "pick": "1P Over 1.5",
+   "posted": "2026-12-20T05:07Z",
+   "price": -167,
+   "says": [
+    "SEA has gone Over in the 1st period in 27 of 34 this season (79%).",
+    "SEA has gone Over in 11 straight 1st periods.",
+    "SEA has gone Over in the 1st period in 10 of its last 10 (100%).",
+    "SEA has gone Over in the 1st period in 13 of 16 on the road.",
+    "Season scoring averages project 1.9 in the 1st period, against a total of 1.5."
+   ],
+   "seg": "1p",
+   "sel": "hi",
+   "sport": "nhl",
+   "start": "2026-12-21T01:00:00Z",
    "status": "pending",
    "tags": [
     "Over",
