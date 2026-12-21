@@ -43,6 +43,9 @@
   Events (Dec 9): sign_up, begin_checkout and purchase come from the account pages
   (scripts/plans_pages.py) through window.rtybTrack; newsletter_signup (Dec 10) from a Running Tab
   signup (scripts/signup.py). Key events in GA4: sign_up, purchase, newsletter_signup.
+  Microsoft Clarity (Chris, Dec 21; project "Run To Your Bets", id zwqfq6a7hm, on the Run To Your Bets account):
+  heatmaps and session recordings, started only where Google Analytics starts (never for internal browsers),
+  never on admin. Clarity masks typed text and sensitive content by default (its Masking settings).
 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RNCMC2241C"></script>
 <script>
@@ -63,7 +66,13 @@
     if (off) { window.gtag = function () {}; return; }   // the owner's browsers: nothing reaches Google Analytics
     // back from paying or from Google sign-in: not where the visitor came from (GA4's unwanted referrals, in code)
     if (/(^|\.)(stripe\.com|accounts\.google\.com)$/i.test((document.referrer.split('/')[2] || ''))) cfg.ignore_referrer = 'true';
-    var go = function () { gtag('config', 'G-RNCMC2241C', cfg); };
+    var clarity = function () {   // Microsoft Clarity's loader (project zwqfq6a7hm)
+      if (/\/ops-/.test(location.pathname)) return;
+      (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zwqfq6a7hm");
+    };
+    var go = function () { gtag('config', 'G-RNCMC2241C', cfg); clarity(); };
     var em = u && u.email && String(u.email).toLowerCase().replace(/\+[^@]*@/, '@');
     if (!em || !(window.crypto && crypto.subtle && window.TextEncoder)) { go(); return; }
     crypto.subtle.digest('SHA-256', new TextEncoder().encode(em)).then(function (b) {
@@ -190,14 +199,17 @@ you when you say yes. Every newsletter has an unsubscribe link. Beehiiv&rsquo;s 
 cookies to record which page you signed up from and that you&rsquo;ve already signed up.</li>
 <li><b>Usage data.</b> We use Google Analytics to see how the site is used: pages viewed, how you got here, device
 and browser type, and approximate location (country or city, from your IP address). Google Analytics sets cookies to
-tell visits apart. We use it to improve the site, not to advertise to you.</li>
+tell visits apart. We also use Microsoft Clarity, which records how pages are used (clicks, taps, scrolling and
+mouse movement) as heatmaps and session replays, so we can find what&rsquo;s confusing or broken. Clarity hides what
+you type and other sensitive content, and sets cookies to tell visits apart. We use both to improve the site, not to
+advertise to you.</li>
 <li><b>Settings in your browser.</b> Your light or dark theme, the sportsbooks you picked on the Odds pages, your
 sign-in session and a few display choices are saved in your own browser (local storage).</li>
 </ul>
 <p>We don&rsquo;t ask for your home address or betting history, and we don&rsquo;t sell or rent personal information.</p>
 <h2>Who helps us run the site</h2>
 <p>These services process data for us, each under its own privacy policy: Supabase (accounts and sign-in), Stripe
-(payments), Resend (account emails), Beehiiv (the newsletter), Google (Google sign-in and Google Analytics),
+(payments), Resend (account emails), Beehiiv (the newsletter), Google (Google sign-in and Google Analytics), Microsoft (Clarity),
 Cloudflare (the server that checks your plan and runs the site&rsquo;s background jobs) and GitHub (hosting the site).
 We share data with them only so they can do that work, and with anyone the law requires us to share it with.</p>
 <h2>Sportsbook links</h2>
@@ -205,8 +217,8 @@ We share data with them only so they can do that work, and with anyone the law r
 site is covered by its own privacy policy.</p>
 <h2>How long we keep it</h2>
 <p>We keep your account while it&rsquo;s open and delete it when you ask. Stripe keeps payment records as the law
-requires. Your newsletter email stays until you unsubscribe or ask us to delete it. Analytics are kept in Google
-Analytics&rsquo; standard retention period.</p>
+requires. Your newsletter email stays until you unsubscribe or ask us to delete it. Analytics are kept for Google
+Analytics&rsquo; and Microsoft Clarity&rsquo;s standard retention periods.</p>
 <h2>Your choices</h2>
 <ul>
 <li>Change your name or email address on your account page, and cancel Premium there anytime.</li>

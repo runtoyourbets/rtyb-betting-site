@@ -50,6 +50,9 @@
   Events (Dec 9): sign_up, begin_checkout and purchase come from the account pages
   (scripts/plans_pages.py) through window.rtybTrack; newsletter_signup (Dec 10) from a Running Tab
   signup (scripts/signup.py). Key events in GA4: sign_up, purchase, newsletter_signup.
+  Microsoft Clarity (Chris, Dec 21; project "Run To Your Bets", id zwqfq6a7hm, on the Run To Your Bets account):
+  heatmaps and session recordings, started only where Google Analytics starts (never for internal browsers),
+  never on admin. Clarity masks typed text and sensitive content by default (its Masking settings).
 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RNCMC2241C"></script>
 <script>
@@ -70,7 +73,13 @@
     if (off) { window.gtag = function () {}; return; }   // the owner's browsers: nothing reaches Google Analytics
     // back from paying or from Google sign-in: not where the visitor came from (GA4's unwanted referrals, in code)
     if (/(^|\.)(stripe\.com|accounts\.google\.com)$/i.test((document.referrer.split('/')[2] || ''))) cfg.ignore_referrer = 'true';
-    var go = function () { gtag('config', 'G-RNCMC2241C', cfg); };
+    var clarity = function () {   // Microsoft Clarity's loader (project zwqfq6a7hm)
+      if (/\/ops-/.test(location.pathname)) return;
+      (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zwqfq6a7hm");
+    };
+    var go = function () { gtag('config', 'G-RNCMC2241C', cfg); clarity(); };
     var em = u && u.email && String(u.email).toLowerCase().replace(/\+[^@]*@/, '@');
     if (!em || !(window.crypto && crypto.subtle && window.TextEncoder)) { go(); return; }
     crypto.subtle.digest('SHA-256', new TextEncoder().encode(em)).then(function (b) {
@@ -82,7 +91,7 @@
     }, go);
   })();
   window.rtybTrack = function (name, params) { if (window.rtybInternal) return; try { gtag('event', name, params || {}); } catch (e) {} };
-</script><!--/seo--></head>
+</script><!--/seo--><script type="application/ld+json" data-seo-text>{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://runtoyourbets.com/"}, {"@type": "ListItem", "position": 2, "name": "NBA", "item": "https://runtoyourbets.com/nba/"}, {"@type": "ListItem", "position": 3, "name": "Matchups", "item": "https://runtoyourbets.com/nba/matchups/"}, {"@type": "ListItem", "position": 4, "name": "Cavaliers vs Pistons", "item": "https://runtoyourbets.com/nba/matchups/cavaliers-vs-pistons/"}]}]}</script></head>
 <body data-team-code="" data-sport="nba">
 <title>Pistons vs Cavaliers First Quarter &amp; First Half Odds, Trends &amp; Head to Head | Run To Your Bets</title>
 <link rel="stylesheet" href="../../../assets/site.css?v=4f11d8308c">
