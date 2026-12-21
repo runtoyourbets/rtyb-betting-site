@@ -1,6 +1,6 @@
 ---
 path: "/college-football/odds/first-half/"
-title: "College Football First Half Lines & Odds Today | Run To Your Bets"
+title: "College Football 1st Half Odds: First Half Lines, Spreads & Totals | Run To Your Bets"
 description: "College football first half lines and odds at every sportsbook, how the 1st half total and spread are set, and our first half trends, streaks and history."
 description_offseason: "College football first half lines and odds: how the 1st half total and spread are set, with two seasons of history. Bowls and next season start soon."
 intro: "Every college football first half spread, total and moneyline this week, the best price outlined in green. Under the board: how the books set the 1st half line, the best 1st half spots and the history."

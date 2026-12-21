@@ -3,6 +3,7 @@ path: "/college-baseball/stats/"
 title: "College Baseball Betting Stats: Moneyline, Run Line & Total Records | Run To Your Bets"
 description: "College Baseball moneyline, run line and total season records: home, away, favorites, underdogs, Overs and Unders, with units at the closing price."
 description_offseason: "College Baseball moneyline, run line and total stats: last season's records for every market, with units. Next season starts {{season_start}}."
+intro: "College baseball betting stats {{season}}: home teams have won {{ncaabase.game.home_ml:season}}, favorites have covered the run line {{ncaabase.game.fav_ats:season}} and the total has gone Over {{ncaabase.game.over:season}}."
 ---
 ## Run To Your Bets College Baseball Stats
 

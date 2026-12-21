@@ -642,6 +642,8 @@ def keep_learning(sp, k):
     pills.append((f'{g}first-segment-betting/', 'How quarter and half bets work' if k != '1p' else 'How 1st Period bets work'))
     if k == '1p':
         pills.append((f'{g}3-way-moneyline/', '3-way moneyline'))
+    stats_seg = {'1q': '1st Quarter', '1h': '1st Half', '2h': '1st Half', '1p': '1st Period'}[k]   # Chris, Dec 21: link the Stats page in search words
+    pills.append((f'{BB}{sp["slug"]}/stats/', f'{lab(sp)} {stats_seg} stats'))
     pills += [(f'{BB}{sp["slug"]}/betting-guide/', f'{lab(sp)} betting guide'), (f'{g}units/', 'Units'),
               (f'{g}glossary/#{anchor}', f'Glossary: {seg}'), (f'{BB}how-to-use/', 'How to use Run To Your Bets')]
     return ('<div class="sg-more"><span class="sg-sn">Keep learning</span><div class="sg-pills">'

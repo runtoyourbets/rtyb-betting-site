@@ -569,6 +569,12 @@ indexing on its own; indexnow.py diffs both.
 Picks pages (Chris, Dec 8): content/seo/picks.md and {sport}__picks.md, written to
 content/seo/_picks-guide.md (files starting with "_" are specs, never pages).
 
+Stats pages and segment Odds pages in search words (Chris, Dec 21, after Search Console: "nhl 1st period stats" at 24,
+"nba first quarter odds" at 37-67): every Stats page's H1 reads "1st" (build_site.stats_meta), its <title> "1st ... Stats: First ...",
+an intro of live numbers (guide_stats tokens in content/seo/{slug}__stats.md `intro`), FAQ answered with the same tokens, and its
+"More" pills link the segment Odds pages; segment Odds titles carry "1st", "First" and "Today"; each segment Odds page's Keep
+learning links "{sport} 1st ... stats" (seg_pages.keep_learning). One page per search: no separate "1st period stats" page.
+
 ## AI search
 
 llms.txt (Chris, Dec 14; scripts/llms.py, written by seo.finish next to robots.txt every build): a plain-language

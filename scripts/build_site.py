@@ -1173,7 +1173,8 @@ def stats_meta(sp, page, season_label):
         markets = ('moneyline, O/U 1.5, BTTS and Tie · 3-Way' if sp['key'] == 'nhl'
                    else 'moneyline, run line and O/U' if sp['key'] in sports.BASEBALL_WORDS   # baseball's spread is the run line
                    else 'moneyline, spread and O/U' if any(sports.has_ml(s) for s in sp['segments']) else 'spread and O/U')
-        return {'title': sports.sport_title(sp, 'stats'), 'h1': sports.h1(sp, 'stats'), 'section': 'stats',
+        # the H1 in the words people search ("NHL 1st Period Stats"); the <title> from content/seo says "First" too (Chris, Dec 21)
+        return {'title': sports.sport_title(sp, 'stats'), 'h1': sports.h1(sp, 'stats').replace('First ', '1st '), 'section': 'stats',
                 'desc': f"{sp['label']} {segs} results league-wide: {markets} records with units, scoring and the Money Board."}
     if page == 'days':
         return {'title': sports.sport_title(sp, 'days'), 'h1': sports.h1(sp, 'days'), 'section': 'stats',

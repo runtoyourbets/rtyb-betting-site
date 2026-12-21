@@ -1,8 +1,9 @@
 ---
 path: "/wnba/stats/"
-title: "WNBA First Quarter & First Half Stats | Run To Your Bets"
-description: "WNBA first quarter and first half season records: home, away, favorites, underdogs, Overs and Unders, with units at the closing price."
+title: "WNBA 1st Quarter & 1st Half Stats: First Quarter Betting Records | Run To Your Bets"
+description: "WNBA 1st quarter and 1st half stats: how often first quarter totals go Over, favorites cover and home teams win, plus every record with units."
 description_offseason: "WNBA first quarter and first half stats: last season's records for every market, with units. Next season starts {{season_start}}."
+intro: "WNBA 1st quarter stats {{season}}: the first quarter has gone Over {{wnba.1q.over:season}}, 1st quarter favorites have covered {{wnba.1q.fav_ats:season}} and home teams have won the quarter {{wnba.1q.home_ml:season}}. In the 1st half, the Over is {{wnba.1h.over:season}} and favorites have covered {{wnba.1h.fav_ats:season}}."
 ---
 ## Run To Your Bets WNBA First Quarter & First Half Stats
 
@@ -25,6 +26,14 @@ Ties happen more in short quarters. Look at the Tie row before you lay a price o
 [NHL First Period](/nhl/stats/) · [NBA First Quarter & First Half](/nba/stats/) · [MLB First Inning & First Five](/mlb/stats/) · [College Baseball](/college-baseball/stats/) · [College Basketball First Half](/college-basketball/stats/) · [NFL First Quarter & First Half](/nfl/stats/) · [College Football First Quarter & First Half](/college-football/stats/)
 
 ## FAQ
+
+### How often does the WNBA 1st quarter go Over?
+
+{{wnba.1q.over:season}} of first quarters {{season}}, pushes left out.
+
+### Do WNBA favorites cover the 1st quarter spread?
+
+1st quarter favorites have covered {{wnba.1q.fav_ats:season}} {{season}}. In the 1st half they've covered {{wnba.1h.fav_ats:season}}.
 
 ### What is a unit?
 

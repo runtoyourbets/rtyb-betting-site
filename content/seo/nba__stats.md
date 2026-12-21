@@ -1,8 +1,9 @@
 ---
 path: "/nba/stats/"
-title: "NBA First Quarter & First Half Stats | Run To Your Bets"
-description: "NBA first quarter and first half season records: home, away, favorites, underdogs, Overs and Unders, with units at the closing price."
+title: "NBA 1st Quarter & 1st Half Stats: First Quarter Betting Records | Run To Your Bets"
+description: "NBA 1st quarter and 1st half stats: how often first quarter totals go Over, favorites cover and home teams win, plus every record with units."
 description_offseason: "NBA first quarter and first half stats: last season's records for every market, with units. Next season starts {{season_start}}."
+intro: "NBA 1st quarter stats {{season}}: the first quarter has gone Over {{nba.1q.over:season}}, 1st quarter favorites have covered {{nba.1q.fav_ats:season}} and home teams have won the quarter {{nba.1q.home_ml:season}}. In the 1st half, the Over is {{nba.1h.over:season}} and favorites have covered {{nba.1h.fav_ats:season}}."
 ---
 ## Run To Your Bets NBA First Quarter & First Half Stats
 
@@ -18,13 +19,25 @@ Compare the first quarter and the first half. When they tell two different stori
 
 ## More NBA first quarter and first half betting
 
-[NBA Home](/nba/) · [NBA Matchups](/nba/matchups/) · [NBA Odds](/nba/odds/) · [NBA Trends](/nba/trends/) · [NBA Splits](/nba/stats/splits/) · [NBA Teams](/nba/teams/) · [NBA Best Bets](/nba/best-bets/) · [NBA Betting Guide](/nba/betting-guide/)
+[NBA 1st Quarter Odds](/nba/odds/first-quarter/) · [NBA 1st Half Odds](/nba/odds/first-half/) · [NBA Home](/nba/) · [NBA Matchups](/nba/matchups/) · [NBA Odds](/nba/odds/) · [NBA Trends](/nba/trends/) · [NBA Splits](/nba/stats/splits/) · [NBA Teams](/nba/teams/) · [NBA Best Bets](/nba/best-bets/) · [NBA Betting Guide](/nba/betting-guide/)
 
 ## Betting stats in other sports
 
 [NHL First Period](/nhl/stats/) · [WNBA First Quarter & First Half](/wnba/stats/) · [MLB First Inning & First Five](/mlb/stats/) · [College Baseball](/college-baseball/stats/) · [College Basketball First Half](/college-basketball/stats/) · [NFL First Quarter & First Half](/nfl/stats/) · [College Football First Quarter & First Half](/college-football/stats/)
 
 ## FAQ
+
+### How often does the NBA 1st quarter go Over?
+
+{{nba.1q.over:season}} of first quarters {{season}}, as of {{asof}}, pushes left out.
+
+### Do NBA favorites cover the 1st quarter spread?
+
+1st quarter favorites have covered {{nba.1q.fav_ats:season}} {{season}}. In the 1st half they've covered {{nba.1h.fav_ats:season}}.
+
+### How often does the home team win the 1st quarter?
+
+Home teams have won the first quarter {{nba.1q.home_ml:season}} {{season}}, ties left out.
 
 ### What is a unit?
 

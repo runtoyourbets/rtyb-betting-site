@@ -1,6 +1,6 @@
 ---
 path: "/college-basketball/odds/first-half/"
-title: "College Basketball First Half Lines & Odds Today | Run To Your Bets"
+title: "College Basketball 1st Half Odds Today: First Half Lines & Totals | Run To Your Bets"
 description: "College basketball first half lines and odds at every sportsbook today, how the 1st half total and spread are set, and our first half trends and history."
 description_offseason: "College basketball first half lines and odds: how the 1st half total and spread are set, with three seasons of history. Next season starts {{season_start}}."
 intro: "Every college basketball first half spread and total today, the best price outlined in green. Under the board: how the books set the 1st half line, tonight's best 1st half spots and three seasons of history."

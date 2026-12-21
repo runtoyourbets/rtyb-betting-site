@@ -1,6 +1,6 @@
 ---
 path: "/nfl/odds/first-half/"
-title: "NFL First Half Lines & Odds Today | Run To Your Bets"
+title: "NFL 1st Half Odds This Week: First Half Lines, Spreads & Totals | Run To Your Bets"
 description: "NFL first half lines and odds at every sportsbook this week, how the 1st half total and spread are set, and our first half trends, streaks and history."
 description_offseason: "NFL first half lines and odds: how the 1st half total and spread are set, with two seasons of history. Next season starts {{season_start}}."
 intro: "Every NFL first half spread, total and moneyline this week, the best price outlined in green. Under the board: how the books set the 1st half line, this week's best 1st half spots and the history."

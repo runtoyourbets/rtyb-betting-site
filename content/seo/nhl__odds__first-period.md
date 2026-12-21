@@ -1,6 +1,6 @@
 ---
 path: "/nhl/odds/first-period/"
-title: "NHL First Period Lines & Odds Today: Over/Under 1.5 Explained | Run To Your Bets"
+title: "NHL 1st Period Odds Today: First Period Lines, Over/Under 1.5 & BTTS | Run To Your Bets"
 description: "NHL first period odds at every sportsbook today, how the 1st period Over/Under 1.5 is priced, ties, BTTS and three seasons of 1st period history."
 description_offseason: "NHL first period odds: how the 1st period Over/Under 1.5 is priced, how often periods end tied, and three seasons of history. Next season starts {{season_start}}."
 intro: "Every NHL first period moneyline, Over/Under 1.5, BTTS and 3-way price today, the best one outlined in green. Under the board: how the 1st period line is priced, tonight's best spots and three seasons of history."

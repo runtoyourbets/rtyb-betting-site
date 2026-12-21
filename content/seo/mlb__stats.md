@@ -1,8 +1,9 @@
 ---
 path: "/mlb/stats/"
-title: "MLB First Inning & First Five Stats | Run To Your Bets"
-description: "MLB first inning and first five season records: home, away, favorites, underdogs, Overs and Unders, with units at the closing price."
+title: "MLB 1st Inning & First 5 Stats: NRFI, YRFI & First Five Records | Run To Your Bets"
+description: "MLB 1st inning and First 5 stats: how often the first inning is scoreless (NRFI), how often the First 5 goes Over or ends tied, with units."
 description_offseason: "MLB first inning and first five stats: last season's records for every market, with units. Next season starts {{season_start}}."
+intro: "MLB 1st inning stats {{season}}: the first inning has been scoreless (NRFI) {{mlb.1i.nrfi:season}}. Through the First 5, the Over is {{mlb.f5.over:season}}, home teams have led {{mlb.f5.home_ml:season}} and it's been tied {{mlb.f5.tie:season}}."
 ---
 ## Run To Your Bets MLB First Inning & First Five Stats
 
@@ -25,6 +26,14 @@ Look at the tie row on the first five. Ties are common, and they decide whether 
 [NHL First Period](/nhl/stats/) · [NBA First Quarter & First Half](/nba/stats/) · [WNBA First Quarter & First Half](/wnba/stats/) · [College Basketball First Half](/college-basketball/stats/) · [NFL First Quarter & First Half](/nfl/stats/) · [College Football First Quarter & First Half](/college-football/stats/) · [College Baseball](/college-baseball/stats/)
 
 ## FAQ
+
+### How often is the 1st inning scoreless in MLB?
+
+No run scored in the first inning (NRFI) {{mlb.1i.nrfi:season}} {{season}}.
+
+### How often is the First 5 tied in MLB?
+
+The game has been tied after five innings {{mlb.f5.tie:season}} {{season}}.
 
 ### What is a unit?
 
