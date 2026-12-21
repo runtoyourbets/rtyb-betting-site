@@ -28,7 +28,14 @@
   }
  ],
  "bf_off": [],
- "image": null,
+ "image": {
+  "v": "mxxwfh9l",
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "alt": "QB Jackson Arnold leads UNLV against San Diego State in the Hawaii Bowl on Christmas Eve."
+ },
  "go_live": null,
  "show": "kickoff",
  "pin": false,
@@ -46,5 +53,6 @@
     "u": 1
    }
   ]
- }
+ },
+ "updated": "2026-12-21T23:21:21Z"
 }
