@@ -338,12 +338,12 @@
    },
    {
     "label": "NBA · Chicago Bulls at Miami Heat · 7:30 PM ET",
-    "trends": 20,
+    "trends": 21,
     "value": "nba:401910163"
    },
    {
     "label": "NBA · Portland Trail Blazers at Brooklyn Nets · 7:30 PM ET",
-    "trends": 18,
+    "trends": 19,
     "value": "nba:401910162"
    },
    {
@@ -363,7 +363,7 @@
    },
    {
     "label": "NBA · Memphis Grizzlies at New Orleans Pelicans · 8:00 PM ET",
-    "trends": 22,
+    "trends": 21,
     "value": "nba:401910165"
    },
    {
@@ -496,17 +496,17 @@
    },
    {
     "label": "Chicago Bulls at Miami Heat · 7:30 PM ET",
-    "trends": 20,
+    "trends": 21,
     "value": "nba:401910163"
    },
    {
     "label": "Portland Trail Blazers at Brooklyn Nets · 7:30 PM ET",
-    "trends": 18,
+    "trends": 19,
     "value": "nba:401910162"
    },
    {
     "label": "Memphis Grizzlies at New Orleans Pelicans · 8:00 PM ET",
-    "trends": 22,
+    "trends": 21,
     "value": "nba:401910165"
    },
    {

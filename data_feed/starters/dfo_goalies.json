@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-21T18:03Z",
+ "fetched": "2026-12-21T18:25Z",
  "days": {
   "2026-12-21": [
    {
@@ -146,9 +146,9 @@
     "start": "2026-12-23T00:00:00.000Z",
     "ag": {
      "name": "Anthony Stolarz",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "likely",
+     "news": "Stolarz is expected to start in Detroit on Tuesday.",
+     "src": "David Alter"
     },
     "hg": {
      "name": "Michal Postava",

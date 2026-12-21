@@ -183048,3 +183048,11 @@
 {"credits": 3, "endpoint": "/sports/americanfootball_ncaaf/events/ebb4c46adec63fa370e60207b51e0400/odds", "job": "live", "remaining": 1773351, "sport": "ncaaf", "time": "2026-12-21T18:07:31+00:00"}
 {"credits": 9, "endpoint": "/sports/americanfootball_ncaaf/events/d677fdea16b36a6b8db435d9decff508/odds", "job": "live", "remaining": 1773342, "sport": "ncaaf", "time": "2026-12-21T18:07:31+00:00"}
 {"credits": 3, "endpoint": "/sports/americanfootball_ncaaf/events/d677fdea16b36a6b8db435d9decff508/odds", "job": "live", "remaining": 1773339, "sport": "ncaaf", "time": "2026-12-21T18:07:32+00:00"}
+{"credits": 0, "endpoint": "/sports/americanfootball_nfl/events", "job": "live", "remaining": 1773339, "sport": "nfl", "time": "2026-12-21T18:28:23+00:00"}
+{"credits": 18, "endpoint": "/sports/americanfootball_nfl/events/b1c4ec04c3398a9efa25492000858384/odds", "job": "live", "remaining": 1773321, "sport": "nfl", "time": "2026-12-21T18:28:23+00:00"}
+{"credits": 3, "endpoint": "/sports/americanfootball_nfl/events/b1c4ec04c3398a9efa25492000858384/odds", "job": "live", "remaining": 1773318, "sport": "nfl", "time": "2026-12-21T18:28:23+00:00"}
+{"credits": 18, "endpoint": "/sports/americanfootball_nfl/events/ca92c191ebf7361ea56f9bbc09a5f51b/odds", "job": "live", "remaining": 1773300, "sport": "nfl", "time": "2026-12-21T18:28:23+00:00"}
+{"credits": 3, "endpoint": "/sports/americanfootball_nfl/events/ca92c191ebf7361ea56f9bbc09a5f51b/odds", "job": "live", "remaining": 1773297, "sport": "nfl", "time": "2026-12-21T18:28:23+00:00"}
+{"credits": 0, "endpoint": "/sports/americanfootball_ncaaf/events", "job": "live", "remaining": 1773297, "sport": "ncaaf", "time": "2026-12-21T18:28:24+00:00"}
+{"credits": 6, "endpoint": "/sports/americanfootball_ncaaf/events/3a6f1aa778073678bf480e7ea6a4f2a5/odds", "job": "live", "remaining": 1773291, "sport": "ncaaf", "time": "2026-12-21T18:28:24+00:00"}
+{"credits": 0, "endpoint": "/sports/americanfootball_ncaaf/events/3a6f1aa778073678bf480e7ea6a4f2a5/odds", "job": "live", "remaining": 1773291, "sport": "ncaaf", "time": "2026-12-21T18:28:24+00:00"}
