@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-21T17:03Z",
+ "fetched": "2026-12-21T17:24Z",
  "days": {
   "2026-12-21": [
    {
@@ -24,10 +24,10 @@
     "home": "FLA",
     "start": "2026-12-22T00:00:00.000Z",
     "ag": {
-     "name": "Joel Hofer",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "name": "Jordan Binnington",
+     "status": "likely",
+     "news": "Binnington was the first goalie off the ice at the Blues morning skate.",
+     "src": "St. Louis Blues"
     },
     "hg": {
      "name": "Jacob Markstrom",
@@ -152,9 +152,9 @@
     },
     "hg": {
      "name": "Michal Postava",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Postava will start vs. Toronto on Tuesday.",
+     "src": "Helene St. James"
     }
    },
    {
