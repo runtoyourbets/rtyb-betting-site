@@ -150,7 +150,7 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   team names link to the matchup page (h2h.path), finals carry each team's score beside its name, and an Up next pill (today
   only) jumps to the next game to start. Dec 19 QA (Chris, options A + D): cards read open -> now
   (no "from", no side word), a moved grid cell is gold (--chip-gold-*) with "open X" under the line; a line under each
-  heading ("Lines update until games begin...") and Updated time; games 6 then More, 3 a row from 1200px; LM_V rewrites past days. No picks section (the badge does it). The badge is Market Up /
+  heading ("Lines update until games begin...") and Updated time; games 6 then More, 3 a row from 1200px; LM_V rewrites past days. No picks section (the badge does it). Dec 21 (Chris): no record line on the page (graded at the close it sits near 50%; tallies stay in the data); the Top 10 note says games move in and out. The badge is Market Up /
   Market Down (trend arrows, green / red); the popover: Open, Now, the move, moves like this, "See all {sport} line
   moves" to #g-{id}. Odds pages: Line Moves | Big Numbers | Futures (bignums.odds_chips). Futures and Line Moves pages
   carry the nav row (nav.ODDS_SUB). Odds Today text (front.odds_text): a closed box, 15 games. Parked (Chris, Dec 19 night: "table it"): the badge popover's two-season records (artifact "Line Moves:
