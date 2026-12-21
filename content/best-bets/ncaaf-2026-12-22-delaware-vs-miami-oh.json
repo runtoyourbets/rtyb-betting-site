@@ -1,0 +1,66 @@
+{
+ "id": "ncaaf-2026-12-22-delaware-vs-miami-oh",
+ "sport": "ncaaf",
+ "game": "401874409",
+ "date": "2026-12-22",
+ "away": "delaware-blue-hens",
+ "home": "miami-oh-redhawks",
+ "start": "2026-12-22T18:30Z",
+ "status": "draft",
+ "author": "dj",
+ "headline": "Sanders Grossman Law Puerto Rico Bowl Best Bets: Delaware vs Miami (OH) Picks & Predictions (Dec 22)",
+ "dek": "Delaware vs Miami (OH) in the Puerto Rico Bowl: Miami went Over the 1st half total 9 of 12 times, and its defense lost two all-conference starters to the portal.",
+ "summary": [
+  "Delaware and Miami (OH) meet in the Puerto Rico Bowl, Tuesday at 1:30 PM ET in Bayamon on ESPN.",
+  "Miami (OH) went Over the 1st half total 9-3 (75%) and Delaware 8-4 (67%).",
+  "Two passing offenses against two thin defenses: expect points early."
+ ],
+ "take": "This one has points written all over it before halftime. Delaware wants to throw it all over the yard, and Miami (OH) is down its two best defenders. First-team All-MAC linebacker Malcolm McCain and defensive tackle Roosevelt Andrews, one of the best interior pass rushers in the country, are both in the portal. That's a RedHawks defense that already struggled against the pass.\n\nDon't sleep on Miami's offense either. Drew Bellisari is their third quarterback, and he's made it work by running for first downs and extending drives. Chuck Martin's teams always find a way to hang around.\n\nHere's the thing with Delaware: the Blue Hens are slow out of the gate. They covered the 1st quarter spread only 2 times in 12 games. Miami (OH) has been the better first-half team all season. Give me the 1st half Over, and I'll take a small piece of Miami (OH) in the 1st half at the short number.",
+ "angle": "### How the 1st half plays\n\nThe 1st half total is 27.5 and hasn't moved since the open. Miami (OH) went Over the 1st half total 9-3 (75%) and Over the 1st quarter total 10-2 (83%). Delaware went Over the 1st half total 8-4 (67%). Both sides of this matchup have been living above the number before halftime.\n\n### Who starts faster\n\nDelaware is 2-10 against the 1st quarter spread and 4-8 against the 1st half spread, and it has lost the 1st half straight up more often than it's won it (5-6). Miami (OH) is 8-4 against the 1st half spread and won the 1st half outright 8 times in 11 decisions, outscoring teams 16.7 to 10.2 before the break.\n\nThe full-game line moved from +2.5 at +102 to +2.5 at -105 on Miami (OH), a small tick toward the RedHawks.",
+ "bets": [
+  {
+   "seg": "1h",
+   "mk": "total",
+   "side": "over",
+   "line": 27.5,
+   "price": -108,
+   "u": 1
+  },
+  {
+   "seg": "1h",
+   "mk": "ats",
+   "side": "home",
+   "line": 0.5,
+   "price": -112,
+   "u": 0.5
+  }
+ ],
+ "bf_off": [],
+ "image": null,
+ "go_live": null,
+ "show": "kickoff",
+ "pin": false,
+ "team_pages": true,
+ "drafted": {
+  "model": "claude-opus-5-5",
+  "at": "2026-12-21T19:30:00Z",
+  "bets": [
+   {
+    "seg": "1h",
+    "mk": "total",
+    "side": "over",
+    "line": 27.5,
+    "price": -108,
+    "u": 1
+   },
+   {
+    "seg": "1h",
+    "mk": "ats",
+    "side": "home",
+    "line": 0.5,
+    "price": -112,
+    "u": 0.5
+   }
+  ]
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "id": "ncaaf-2026-12-23-utsa-vs-air-force",
+ "sport": "ncaaf",
+ "game": "401874413",
+ "date": "2026-12-23",
+ "away": "utsa-roadrunners",
+ "home": "air-force-falcons",
+ "start": "2026-12-23T22:30Z",
+ "status": "draft",
+ "author": "dj",
+ "headline": "Lockheed Martin Armed Forces Bowl Best Bets: UTSA vs Air Force Picks & Predictions (Dec 23)",
+ "dek": "UTSA vs Air Force in the Armed Forces Bowl: the Roadrunners lost their head coach and four starters, and the spread moved from Air Force -6.5 to -10.",
+ "summary": [
+  "UTSA and Air Force meet in the Armed Forces Bowl, Wednesday at 5:30 PM ET in Fort Worth on ESPN.",
+  "UTSA's head coach left for Baylor, and its left tackle, right guard and 18-touchdown running back are in the portal.",
+  "Air Force went Under the 1st quarter total 8 times in 12: the triple option eats clock early."
+ ],
+ "take": "This is a tough spot for UTSA. The Roadrunners won the conference title on a last-second comeback, then watched Jeff Traylor leave for Baylor. Now they get a week of bowl practice against the triple option. Nobody wants that. Add in a left tackle, a right guard, a running back with 18 touchdowns and their top receiver all gone, and this is a team running on fumes.\n\nAir Force beat Army and Navy this season, and it lives on long, slow drives. The Falcons won the 1st half 7 times in 11 and kept a lot of early scoreboards quiet.\n\nThe spread moved from -6.5 to -10, and I'm not looking for a reason to fade it. Give me Air Force in the 1st half and the 1st quarter Under 10.5. Long drives, short games.",
+ "angle": "### How the 1st half plays\n\nAir Force is 7-5 against the 1st half spread and won the 1st half outright 7 times in 11, outscoring teams 15.5 to 10.9 before halftime. The Falcons covered 4 of their last 5 1st halves. The 1st half line is -6.5 at -120.\n\n### How the 1st quarter plays\n\nThe 1st quarter total is 10.5, Under -115. Air Force went Under the 1st quarter total 8-4 (67%), averaging 7.8 total points in its 1st quarters. Long possessions mean fewer possessions, and that shows up most in the first 15 minutes.\n\nThe full-game spread opened at Air Force -6.5 and now sits at -10.",
+ "bets": [
+  {
+   "seg": "1h",
+   "mk": "ats",
+   "side": "home",
+   "line": -6.5,
+   "price": -120,
+   "u": 1
+  },
+  {
+   "seg": "1q",
+   "mk": "total",
+   "side": "under",
+   "line": 10.5,
+   "price": -115,
+   "u": 1
+  }
+ ],
+ "bf_off": [],
+ "image": null,
+ "go_live": null,
+ "show": "kickoff",
+ "pin": false,
+ "team_pages": true,
+ "drafted": {
+  "model": "claude-opus-5-5",
+  "at": "2026-12-21T19:30:00Z",
+  "bets": [
+   {
+    "seg": "1h",
+    "mk": "ats",
+    "side": "home",
+    "line": -6.5,
+    "price": -120,
+    "u": 1
+   },
+   {
+    "seg": "1q",
+    "mk": "total",
+    "side": "under",
+    "line": 10.5,
+    "price": -115,
+    "u": 1
+   }
+  ]
+ }
+}

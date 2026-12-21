@@ -1,0 +1,68 @@
+{
+ "id": "ncaaf-2026-12-26-james-madison-vs-pittsburgh",
+ "sport": "ncaaf",
+ "game": "401874418",
+ "date": "2026-12-26",
+ "away": "james-madison-dukes",
+ "home": "pittsburgh-panthers",
+ "start": "2026-12-26T19:00Z",
+ "status": "draft",
+ "author": "dj",
+ "headline": "Wasabi Fenway Bowl Best Bets: James Madison vs Pittsburgh Picks & Predictions (Dec 26)",
+ "dek": "James Madison vs Pittsburgh in the Fenway Bowl: JMU scored 22.9 points per 1st half, and Pitt lost two starting linemen and two pass rushers to the portal.",
+ "summary": [
+  "James Madison and Pittsburgh meet in the Fenway Bowl, Saturday at 2 PM ET in Boston on ESPN.",
+  "James Madison won the 1st half outright 10 times in 12 and outscored teams 22.9 to 10.1 before halftime.",
+  "Pitt is down its starting center and right guard, two pass rushers with 29 pressures each, and its defensive coordinator."
+ ],
+ "take": "James Madison just dropped 66 on Coastal Carolina without its starting left tackle. This offense rolls, and JC Evans has been sharp since he took over at quarterback.\n\nPitt is a mess heading into this one. The starting center and right guard are in the portal. So are two edge rushers with 29 pressures apiece, a starting safety and a receiver. The defensive coordinator left for Arkansas. Pat Narduzzi doesn't even know who his quarterback is, and both top running backs missed the finale. That's a lot of holes on both sides of the ball.\n\nJMU wins the 1st half like it's a habit, 10 of 12 this season. Give me James Madison in the 1st half and the JMU team total Over 28.5.",
+ "angle": "### How the 1st half plays\n\nJames Madison -3.5 in the 1st half is -102. The Dukes covered the 1st half spread 8-4 (67%), won the 1st half outright 10-2 and covered the 1st quarter spread 9-3. They averaged 11.1 points in the 1st quarter alone.\n\n### The James Madison offense\n\nJMU's team total is 28.5, Over -102. The Dukes averaged 41.2 points a game and went Over the 1st half total 8-4. Pitt allowed 23.1 points a game before losing half its pass rush and two offensive linemen.\n\nThe full-game spread moved from JMU -3.5 to -5.",
+ "bets": [
+  {
+   "seg": "1h",
+   "mk": "ats",
+   "side": "away",
+   "line": -3.5,
+   "price": -102,
+   "u": 1
+  },
+  {
+   "seg": "game",
+   "mk": "tt",
+   "side": "away",
+   "ou": "over",
+   "line": 28.5,
+   "price": -102,
+   "u": 1
+  }
+ ],
+ "bf_off": [],
+ "image": null,
+ "go_live": null,
+ "show": "kickoff",
+ "pin": false,
+ "team_pages": true,
+ "drafted": {
+  "model": "claude-opus-5-5",
+  "at": "2026-12-21T19:30:00Z",
+  "bets": [
+   {
+    "seg": "1h",
+    "mk": "ats",
+    "side": "away",
+    "line": -3.5,
+    "price": -102,
+    "u": 1
+   },
+   {
+    "seg": "game",
+    "mk": "tt",
+    "side": "away",
+    "ou": "over",
+    "line": 28.5,
+    "price": -102,
+    "u": 1
+   }
+  ]
+ }
+}

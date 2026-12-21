@@ -1,0 +1,68 @@
+{
+ "id": "ncaaf-2026-12-23-louisiana-vs-jacksonville-state",
+ "sport": "ncaaf",
+ "game": "401874412",
+ "date": "2026-12-23",
+ "away": "louisiana-ragin-cajuns",
+ "home": "jacksonville-state-gamecocks",
+ "start": "2026-12-23T19:00Z",
+ "status": "draft",
+ "author": "dj",
+ "headline": "AWM New Orleans Bowl Best Bets: Louisiana vs Jacksonville State Picks & Predictions (Dec 23)",
+ "dek": "Louisiana vs Jacksonville State in the New Orleans Bowl: the Gamecocks lose Caden Creel, who threw nearly every pass and ran for over 1,000 yards.",
+ "summary": [
+  "Louisiana and Jacksonville State meet in the New Orleans Bowl, Wednesday at 2 PM ET on ESPN.",
+  "Jacksonville State quarterback Caden Creel is in the portal: he ran the whole offense, passing and rushing.",
+  "Louisiana covered the 1st quarter spread 8-4 and won the 1st quarter 6 times in 7 decisions."
+ ],
+ "take": "Caden Creel was Jacksonville State's offense. He threw all but seven of their passes this season and ran it 193 times for over 1,000 yards. He's in the portal, and that's a whole offense walking out the door. No running back on that roster had more than 70 carries.\n\nLouisiana isn't perfect, it lost a tight end and a starting corner to the portal, but the Cajuns still have Lunch Winfield and a run game that should push around a Gamecocks front that gives up over 4 yards a carry.\n\nThe total already dropped two points and the 1st half line moved toward Louisiana. I'm with the market. Give me Louisiana in the 1st half, and the Jacksonville State team total Under 23.5.",
+ "angle": "### How the 1st half plays\n\nLouisiana is 8-4 against the 1st quarter spread and won the 1st quarter outright in 6 of 7 decisions. The 1st half spread opened Jacksonville State +1.5 and is now +0.5, a move toward the Cajuns. Louisiana -0.5 in the 1st half is -112.\n\n### The Jacksonville State offense\n\nThe Gamecocks' team total is 23.5, Under -108. Jacksonville State went Under the 1st quarter total 9-4 even with Creel, scoring 4.8 points a 1st quarter. The full-game total opened at 50.5 and sits at 48.5, and the 1st half Under price moved from -118 to -130.",
+ "bets": [
+  {
+   "seg": "1h",
+   "mk": "ats",
+   "side": "away",
+   "line": -0.5,
+   "price": -112,
+   "u": 1
+  },
+  {
+   "seg": "game",
+   "mk": "tt",
+   "side": "home",
+   "ou": "under",
+   "line": 23.5,
+   "price": -108,
+   "u": 1
+  }
+ ],
+ "bf_off": [],
+ "image": null,
+ "go_live": null,
+ "show": "kickoff",
+ "pin": false,
+ "team_pages": true,
+ "drafted": {
+  "model": "claude-opus-5-5",
+  "at": "2026-12-21T19:30:00Z",
+  "bets": [
+   {
+    "seg": "1h",
+    "mk": "ats",
+    "side": "away",
+    "line": -0.5,
+    "price": -112,
+    "u": 1
+   },
+   {
+    "seg": "game",
+    "mk": "tt",
+    "side": "home",
+    "ou": "under",
+    "line": 23.5,
+    "price": -108,
+    "u": 1
+   }
+  ]
+ }
+}

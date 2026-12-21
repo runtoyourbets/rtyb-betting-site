@@ -1,0 +1,68 @@
+{
+ "id": "ncaaf-2026-12-23-stanford-vs-oregon-state",
+ "sport": "ncaaf",
+ "game": "401915245",
+ "date": "2026-12-23",
+ "away": "stanford-cardinal",
+ "home": "oregon-state-beavers",
+ "start": "2026-12-24T00:30Z",
+ "status": "draft",
+ "author": "dj",
+ "headline": "San Diego County Credit Union Poinsettia Bowl Best Bets: Stanford vs Oregon State Picks & Predictions (Dec 23)",
+ "dek": "Stanford vs Oregon State in the Poinsettia Bowl: Stanford went Over in 10 of 12 games, and its defense ranks near the bottom of the country.",
+ "summary": [
+  "Stanford and Oregon State meet in the Poinsettia Bowl, Wednesday at 7:30 PM ET in San Diego on The CW.",
+  "Stanford went Over the full-game total 10-2 and the 1st half total 9-3; it's gone Over 5 straight.",
+  "Oregon State went Over 9-3 and gets star receiver Jesse Legree back for next year and this game."
+ ],
+ "take": "If you like points, this is your bowl game. Stanford's defense is one of the worst in the country, near the bottom in points allowed, yards allowed and yards per play. The Cardinal fired their defensive coordinator, so two position coaches are sharing the job for this one.\n\nOregon State isn't much better on defense, but it can score. Jesse Legree caught 16 touchdowns and he's staying in Corvallis. The Beavers' quarterback situation is messy with Braden Atkinson in the portal, but Maalik Murphy has played and either one should find room against this Stanford secondary. Davis Warren is back for Stanford next year and he's thrown 19 touchdowns.\n\nGive me the 1st half Over 32.5 and the Oregon State team total Over 33.5.",
+ "angle": "### How the 1st half plays\n\nThe 1st half total is 32.5, with the Over at -110. Stanford went Over the 1st half total 9-3 (75%) and has gone Over in 5 straight 1st halves. Oregon State went Over the 1st half total 7-5 and scored 19.7 points per 1st half.\n\n### The Oregon State offense\n\nThe Beavers' team total is 33.5, Over -110. Oregon State averaged 37.7 points a game. Stanford allowed 35.0 a game and 17.6 in the 1st half alone.\n\nThe full-game total opened at 65.5 and sits at 64.5, and the 1st half total hasn't moved off 32.5.",
+ "bets": [
+  {
+   "seg": "1h",
+   "mk": "total",
+   "side": "over",
+   "line": 32.5,
+   "price": -110,
+   "u": 1
+  },
+  {
+   "seg": "game",
+   "mk": "tt",
+   "side": "home",
+   "ou": "over",
+   "line": 33.5,
+   "price": -110,
+   "u": 1
+  }
+ ],
+ "bf_off": [],
+ "image": null,
+ "go_live": null,
+ "show": "kickoff",
+ "pin": false,
+ "team_pages": true,
+ "drafted": {
+  "model": "claude-opus-5-5",
+  "at": "2026-12-21T19:30:00Z",
+  "bets": [
+   {
+    "seg": "1h",
+    "mk": "total",
+    "side": "over",
+    "line": 32.5,
+    "price": -110,
+    "u": 1
+   },
+   {
+    "seg": "game",
+    "mk": "tt",
+    "side": "home",
+    "ou": "over",
+    "line": 33.5,
+    "price": -110,
+    "u": 1
+   }
+  ]
+ }
+}

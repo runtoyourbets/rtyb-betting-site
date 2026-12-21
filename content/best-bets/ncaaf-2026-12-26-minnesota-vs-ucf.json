@@ -1,0 +1,68 @@
+{
+ "id": "ncaaf-2026-12-26-minnesota-vs-ucf",
+ "sport": "ncaaf",
+ "game": "401874422",
+ "date": "2026-12-26",
+ "away": "minnesota-golden-gophers",
+ "home": "ucf-knights",
+ "start": "2026-12-27T00:30Z",
+ "status": "draft",
+ "author": "dj",
+ "headline": "Cactus Bowl Best Bets: Minnesota vs UCF Picks & Predictions (Dec 26)",
+ "dek": "Minnesota vs UCF in the Cactus Bowl: Minnesota starts a quarterback with eight career passes after Drake Lindsey hit the portal, and its team total sits at 19.5.",
+ "summary": [
+  "Minnesota and UCF meet in the Cactus Bowl, Saturday at 7:30 PM ET in Phoenix on ABC.",
+  "Minnesota quarterback Drake Lindsey is in the portal; senior Max Shikenjanski has eight career pass attempts.",
+  "The Gophers fired their offensive coordinator in November and averaged 9.8 points per 1st half."
+ ],
+ "take": "PJ Fleck is a great bowl coach, and Minnesota might keep this close. But scoring points is another story. Drake Lindsey is in the portal, and the likely starter is a senior with eight career pass attempts. Fleck fired his offensive coordinator in November. A center and a corner declared for the draft. That's a lot to overcome on offense.\n\nUCF has its own questions, Scott Frost won't say who's starting at quarterback and the Knights lost their best corner. But UCF can rotate three quarterbacks who all played, and Minnesota is down to one who hasn't.\n\nGive me the Minnesota team total Under 19.5 at even money, and the 1st half Under 20.5.",
+ "angle": "### The Minnesota offense\n\nMinnesota's team total is 19.5, Under +100. The Gophers averaged 21.8 points a game and only 9.8 in the 1st half, with Lindsey under center. They went Under the full-game total 7 times in 12.\n\n### How the 1st half plays\n\nThe 1st half total is 20.5, Under +100. Minnesota scored 9.8 and allowed 12.9 per 1st half. UCF scored 14.7 per 1st half with its regular quarterback. The full-game spread moved from UCF -3.5 to -2.5 and the total has stayed at 41.5.",
+ "bets": [
+  {
+   "seg": "game",
+   "mk": "tt",
+   "side": "away",
+   "ou": "under",
+   "line": 19.5,
+   "price": 100,
+   "u": 1
+  },
+  {
+   "seg": "1h",
+   "mk": "total",
+   "side": "under",
+   "line": 20.5,
+   "price": 100,
+   "u": 1
+  }
+ ],
+ "bf_off": [],
+ "image": null,
+ "go_live": null,
+ "show": "kickoff",
+ "pin": false,
+ "team_pages": true,
+ "drafted": {
+  "model": "claude-opus-5-5",
+  "at": "2026-12-21T19:30:00Z",
+  "bets": [
+   {
+    "seg": "game",
+    "mk": "tt",
+    "side": "away",
+    "ou": "under",
+    "line": 19.5,
+    "price": 100,
+    "u": 1
+   },
+   {
+    "seg": "1h",
+    "mk": "total",
+    "side": "under",
+    "line": 20.5,
+    "price": 100,
+    "u": 1
+   }
+  ]
+ }
+}

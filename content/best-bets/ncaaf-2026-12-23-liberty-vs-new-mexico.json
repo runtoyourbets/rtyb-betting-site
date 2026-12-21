@@ -1,0 +1,66 @@
+{
+ "id": "ncaaf-2026-12-23-liberty-vs-new-mexico",
+ "sport": "ncaaf",
+ "game": "401874414",
+ "date": "2026-12-23",
+ "away": "liberty-flames",
+ "home": "new-mexico-lobos",
+ "start": "2026-12-24T02:00Z",
+ "status": "draft",
+ "author": "dj",
+ "headline": "Frisco Bowl Best Bets: Liberty vs New Mexico Picks & Predictions (Dec 23)",
+ "dek": "Liberty vs New Mexico in the Frisco Bowl: the Lobos lost their head coach and coordinators to TCU and Minnesota, and Liberty won 10 of 13 1st halves.",
+ "summary": [
+  "Liberty and New Mexico meet in the Frisco Bowl, Wednesday at 9 PM ET on ESPN.",
+  "New Mexico's head coach left for TCU, and its offensive coordinator left for Minnesota.",
+  "Liberty won the 1st half outright 10 times in 13 and allowed just 8.3 points per 1st half."
+ ],
+ "take": "Liberty has a chip on its shoulder. Boise State's win kept the Flames out of the Playoff, and Jamey Chadwell expects his whole roster to play. That's a great defense and one of the best ground games in the country showing up angry.\n\nNew Mexico is the other way. Jason Eck is already at TCU, the offensive coordinator left for Minnesota, and the interim coach is heading to TCU after this game. Their best pass rusher, conference defensive player of the year Darren Agu, missed the title game, and the starting center is out for the year. The Lobos are coming off a championship. Bowl letdowns don't get much more set up than this.\n\nBoth defenses are good, so I'm staying away from the Over. Give me Liberty in the 1st half and the 1st half Under 22.5.",
+ "angle": "### How the 1st half plays\n\nLiberty won the 1st half outright 10-3 and outscored teams 17.5 to 8.3 before halftime. New Mexico allowed only 6.3 points per 1st half, which is why the 1st half spread is just Liberty -1.5 (-108).\n\nNew Mexico went Under the 1st half total 8-5. Liberty split its 1st half totals 6-7. Two defenses that allow single digits in the 1st half make 22.5 a high bar for the first 30 minutes. The Under is -105.\n\nThe full-game total moved from 41.5 to 43.5 and the spread from Liberty -3 at -108 to -3 at -106.",
+ "bets": [
+  {
+   "seg": "1h",
+   "mk": "ats",
+   "side": "away",
+   "line": -1.5,
+   "price": -108,
+   "u": 1
+  },
+  {
+   "seg": "1h",
+   "mk": "total",
+   "side": "under",
+   "line": 22.5,
+   "price": -105,
+   "u": 1
+  }
+ ],
+ "bf_off": [],
+ "image": null,
+ "go_live": null,
+ "show": "kickoff",
+ "pin": false,
+ "team_pages": true,
+ "drafted": {
+  "model": "claude-opus-5-5",
+  "at": "2026-12-21T19:30:00Z",
+  "bets": [
+   {
+    "seg": "1h",
+    "mk": "ats",
+    "side": "away",
+    "line": -1.5,
+    "price": -108,
+    "u": 1
+   },
+   {
+    "seg": "1h",
+    "mk": "total",
+    "side": "under",
+    "line": 22.5,
+    "price": -105,
+    "u": 1
+   }
+  ]
+ }
+}

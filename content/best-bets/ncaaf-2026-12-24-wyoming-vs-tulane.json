@@ -1,0 +1,50 @@
+{
+ "id": "ncaaf-2026-12-24-wyoming-vs-tulane",
+ "sport": "ncaaf",
+ "game": "401874415",
+ "date": "2026-12-24",
+ "away": "wyoming-cowboys",
+ "home": "tulane-green-wave",
+ "start": "2026-12-24T19:30Z",
+ "status": "draft",
+ "author": "dj",
+ "headline": "Isleta New Mexico Bowl Best Bets: Wyoming vs Tulane Picks & Predictions (Dec 24)",
+ "dek": "Wyoming vs Tulane in the New Mexico Bowl: Tulane won just 2 of 9 1st halves, and Wyoming gets quarterback Tyler Hughes back from a broken arm.",
+ "summary": [
+  "Wyoming and Tulane meet in the New Mexico Bowl, Thursday at 2:30 PM ET in Albuquerque on ESPN.",
+  "Tulane won the 1st half straight up 2 times in 9 decisions and covered the 1st half spread 4-8.",
+  "Wyoming quarterback Tyler Hughes is back after missing the last three games with a broken arm."
+ ],
+ "take": "Tulane is the worst 1st half team in this bowl. The Green Wave won the 1st half only twice all season, covered the 1st half spread 4 times in 12 and got outscored 16.1 to 10.7 before halftime. They're playing a freshman quarterback with more interceptions than you'd like, and they lost a starting receiver and an edge rusher to the portal.\n\nWyoming gets Tyler Hughes back. He's a real dual threat, over 1,200 passing yards and nearly 700 rushing, and he makes that run game hard to defend. Wyoming did lose some pieces to the portal, including running back Samuel Harris, but Hughes coming back matters more than anyone leaving.\n\nGive me Wyoming in the 1st half. I'll keep it to the half, where Tulane has been at its worst all season.",
+ "angle": "### How the 1st half plays\n\nWyoming -0.5 in the 1st half is -105. The Cowboys covered the 1st half spread 7-5 and 4 of their last 5. Tulane covered the 1st half spread 4-8 (33%), won the 1st half 2 times in 9 decisions, and covered the 1st quarter spread 4-8.\n\nThe full-game spread has held at Wyoming -2.5 since the open, and the total at 45.5. No movement here: this is our read of the matchup, not a market chase.",
+ "bets": [
+  {
+   "seg": "1h",
+   "mk": "ats",
+   "side": "away",
+   "line": -0.5,
+   "price": -105,
+   "u": 1
+  }
+ ],
+ "bf_off": [],
+ "image": null,
+ "go_live": null,
+ "show": "kickoff",
+ "pin": false,
+ "team_pages": true,
+ "drafted": {
+  "model": "claude-opus-5-5",
+  "at": "2026-12-21T19:30:00Z",
+  "bets": [
+   {
+    "seg": "1h",
+    "mk": "ats",
+    "side": "away",
+    "line": -0.5,
+    "price": -105,
+    "u": 1
+   }
+  ]
+ }
+}

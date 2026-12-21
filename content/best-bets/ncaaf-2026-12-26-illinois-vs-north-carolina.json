@@ -1,0 +1,68 @@
+{
+ "id": "ncaaf-2026-12-26-illinois-vs-north-carolina",
+ "sport": "ncaaf",
+ "game": "401874419",
+ "date": "2026-12-26",
+ "away": "illinois-fighting-illini",
+ "home": "north-carolina-tar-heels",
+ "start": "2026-12-26T20:30Z",
+ "status": "draft",
+ "author": "dj",
+ "headline": "Duke's Mayo Bowl Best Bets: Illinois vs North Carolina Picks & Predictions (Dec 26)",
+ "dek": "Illinois vs North Carolina in the Duke's Mayo Bowl: Illinois plays without quarterback Katin Houser, two defensive starters and its top receiver.",
+ "summary": [
+  "Illinois and North Carolina meet in the Duke's Mayo Bowl, Saturday at 3:30 PM ET in Charlotte on ABC.",
+  "Illinois quarterback Katin Houser is out and his backup is in the portal; freshmen take over.",
+  "Illinois covered the 1st half spread just 4 times in 12; UNC covered it 8-4."
+ ],
+ "take": "Bret Bielema against Bill Belichick, and Illinois is showing up without a quarterback. Katin Houser is hurt, the backup is in the portal, and the two guys left combined for three interceptions and a fumble the last time out. Add opt-outs from a starting receiver, a safety and a corner, plus two offensive linemen gone, and this offense is running on spare parts.\n\nUNC lost Bobby Petrino to UTEP, so the play-calling is a question mark. But the Tar Heels' best players say they're playing, and they've been the better 1st half team, 8-4 against the 1st half spread.\n\nI'm betting on Illinois not scoring. Give me the Illinois team total Under 20.5, and UNC in the 1st half.",
+ "angle": "### The Illinois offense\n\nIllinois' team total is 20.5, Under -108. The Illini averaged 25.3 points a game with their starting quarterback and went Under the 1st half total in 4 of their last 5. They scored 12.8 points per 1st half all season.\n\n### How the 1st half plays\n\nNorth Carolina -3.5 in the 1st half is -115. UNC covered the 1st half spread 8-4 (67%) and 3 of its last 5. Illinois covered the 1st half spread 4-8 (33%). The full-game spread has held at UNC -6.5 since it opened.",
+ "bets": [
+  {
+   "seg": "game",
+   "mk": "tt",
+   "side": "away",
+   "ou": "under",
+   "line": 20.5,
+   "price": -108,
+   "u": 1
+  },
+  {
+   "seg": "1h",
+   "mk": "ats",
+   "side": "home",
+   "line": -3.5,
+   "price": -115,
+   "u": 1
+  }
+ ],
+ "bf_off": [],
+ "image": null,
+ "go_live": null,
+ "show": "kickoff",
+ "pin": false,
+ "team_pages": true,
+ "drafted": {
+  "model": "claude-opus-5-5",
+  "at": "2026-12-21T19:30:00Z",
+  "bets": [
+   {
+    "seg": "game",
+    "mk": "tt",
+    "side": "away",
+    "ou": "under",
+    "line": 20.5,
+    "price": -108,
+    "u": 1
+   },
+   {
+    "seg": "1h",
+    "mk": "ats",
+    "side": "home",
+    "line": -3.5,
+    "price": -115,
+    "u": 1
+   }
+  ]
+ }
+}

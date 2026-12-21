@@ -1,0 +1,70 @@
+{
+ "id": "ncaaf-2026-12-22-arizona-state-vs-washington",
+ "sport": "ncaaf",
+ "game": "401874411",
+ "date": "2026-12-22",
+ "away": "arizona-state-sun-devils",
+ "home": "washington-huskies",
+ "start": "2026-12-23T01:30Z",
+ "status": "draft",
+ "author": "dj",
+ "headline": "Radiance Technologies Independence Bowl Best Bets: Arizona State vs Washington Picks & Predictions (Dec 22)",
+ "dek": "Arizona State vs Washington in the Independence Bowl: the Sun Devils are without both top receivers, and their 1st half team total sits at 9.5.",
+ "summary": [
+  "Arizona State and Washington meet in the Independence Bowl, Tuesday at 8:30 PM ET in Shreveport on ESPN.",
+  "Arizona State's top two receivers, including Reed Harris (82 catches, 1,332 yards), are opting out.",
+  "The spread jumped from Washington -5.5 to -9.5: the market expects the Sun Devils to struggle to score."
+ ],
+ "take": "Arizona State is walking into this bowl short-handed where it hurts most. Reed Harris caught 82 balls for 1,332 yards and he's sitting out. Omarion Miller is out too. That's the top two receivers gone from an offense that already ranked outside the top 80 in points and got its coordinator fired after the season. Kenny Dillingham ended the year getting doubled up by Arizona.\n\nWashington is the opposite story. Jedd Fisch expects a full roster, Demond Williams Jr. is playing and coming back next year, and the Huskies closed with wins over Oregon and Indiana.\n\nWashington has been a slow starter all season, so I'm not laying the 1st half number. I'd rather bet on the Sun Devils not scoring. Give me the Arizona State 1st half team total Under 9.5 at plus money, and the full-game team total Under 20.5.",
+ "angle": "### The Arizona State offense\n\nArizona State's 1st half team total is 9.5, with the Under at +105. Its full-game team total is 20.5, Under -120. The Sun Devils averaged 15.8 points in the 1st half this season with their top two receivers in the lineup.\n\n### What the market says\n\nThe full-game spread opened Washington -5.5 and is now -9.5, a 4-point move. The 1st half spread went from -5.5 to -6.5. The total dropped from 50.5 to 49.5. Every move points the same way: fewer points for Arizona State.\n\nWashington is 4-8 against the 1st quarter spread and 5-7 against the 1st half spread, which is why we're betting the Sun Devils' points and not the Huskies' side.",
+ "bets": [
+  {
+   "seg": "1h",
+   "mk": "tt",
+   "side": "away",
+   "ou": "under",
+   "line": 9.5,
+   "price": 105,
+   "u": 1
+  },
+  {
+   "seg": "game",
+   "mk": "tt",
+   "side": "away",
+   "ou": "under",
+   "line": 20.5,
+   "price": -120,
+   "u": 1
+  }
+ ],
+ "bf_off": [],
+ "image": null,
+ "go_live": null,
+ "show": "kickoff",
+ "pin": false,
+ "team_pages": true,
+ "drafted": {
+  "model": "claude-opus-5-5",
+  "at": "2026-12-21T19:30:00Z",
+  "bets": [
+   {
+    "seg": "1h",
+    "mk": "tt",
+    "side": "away",
+    "ou": "under",
+    "line": 9.5,
+    "price": 105,
+    "u": 1
+   },
+   {
+    "seg": "game",
+    "mk": "tt",
+    "side": "away",
+    "ou": "under",
+    "line": 20.5,
+    "price": -120,
+    "u": 1
+   }
+  ]
+ }
+}

@@ -1,0 +1,68 @@
+{
+ "id": "ncaaf-2026-12-22-toledo-vs-georgia-southern",
+ "sport": "ncaaf",
+ "game": "401874410",
+ "date": "2026-12-22",
+ "away": "toledo-rockets",
+ "home": "georgia-southern-eagles",
+ "start": "2026-12-22T22:00Z",
+ "status": "draft",
+ "author": "dj",
+ "headline": "StaffDNA Cure Bowl Best Bets: Toledo vs Georgia Southern Picks & Predictions (Dec 22)",
+ "dek": "Toledo vs Georgia Southern in the Cure Bowl: Georgia Southern covered the 1st half spread 12 of 13 times, and Toledo is without its starting quarterback.",
+ "summary": [
+  "Toledo and Georgia Southern meet in the Cure Bowl, Tuesday at 5 PM ET in Orlando on ESPN.",
+  "Georgia Southern is 12-1 against the 1st half spread and 12-1 against the full-game spread.",
+  "Toledo is down its first-team All-MAC quarterback and its offensive coordinator."
+ ],
+ "take": "Georgia Southern is the hottest team in this bowl season that nobody talks about. Seven straight wins, never more than 17 points allowed in that stretch, and 12 covers in 13 games. The Eagles get after the quarterback, and they're whole for this one with Max Johnson out of eligibility and ready to sling it one more time.\n\nNow look at Toledo. Starting quarterback John Allen Richter is in the portal and won't play. The offensive coordinator left for Georgia Tech, so an assistant is calling plays. Their leading rusher got hurt in the MAC title game. The Rockets had a great defense on paper, but they played the softest schedule in the country.\n\nThe money already moved this from -7.5 to -10.5, and I'm not fighting it. Give me Georgia Southern in the 1st half, and I'll take the Toledo team total Under. A backup quarterback with a new play-caller against this pass rush is a tough way to put up 21.",
+ "angle": "### How the 1st half plays\n\nGeorgia Southern covered the 1st half spread 12-1 (92%) and won the 1st half outright 11 times in 13, outscoring teams 18.2 to 9.3 before halftime. The Eagles have covered 5 straight 1st halves. The 1st half line is -6.5 at -112.\n\n### The Toledo offense\n\nToledo's team total is 20.5, with the Under at -105. Without its starter, the Rockets turn to a backup behind a play-caller calling his first game. Georgia Southern allowed 17.0 points a game this season, and no team scored more than 17 on it during the seven-game win streak.\n\nThe full-game spread opened at Georgia Southern -7.5 and now sits at -10.5, and the total went from 51.5 to 53.5. The market is backing the Eagles, not Toledo.",
+ "bets": [
+  {
+   "seg": "1h",
+   "mk": "ats",
+   "side": "home",
+   "line": -6.5,
+   "price": -112,
+   "u": 1
+  },
+  {
+   "seg": "game",
+   "mk": "tt",
+   "side": "away",
+   "ou": "under",
+   "line": 20.5,
+   "price": -105,
+   "u": 1
+  }
+ ],
+ "bf_off": [],
+ "image": null,
+ "go_live": null,
+ "show": "kickoff",
+ "pin": false,
+ "team_pages": true,
+ "drafted": {
+  "model": "claude-opus-5-5",
+  "at": "2026-12-21T19:30:00Z",
+  "bets": [
+   {
+    "seg": "1h",
+    "mk": "ats",
+    "side": "home",
+    "line": -6.5,
+    "price": -112,
+    "u": 1
+   },
+   {
+    "seg": "game",
+    "mk": "tt",
+    "side": "away",
+    "ou": "under",
+    "line": 20.5,
+    "price": -105,
+    "u": 1
+   }
+  ]
+ }
+}
