@@ -2798,6 +2798,12 @@ def conf_row(S, root, hub):
     return conferences.hub_section(next(iter(S.values())).sp, root)
 
 
+def _res_with_rib(res, rib_bottom):
+    """An arena's Yesterday's Results already ends with the Run It Back button (rib_cta), so the bottom strip
+    would show it twice (Chris, Dec 21): add the strip only when the card has none (football weeks, no results)."""
+    return res if 'class="rb-cta"' in res else res + rib_bottom
+
+
 def rib_slots(now_utc, root):
     """Run It Back (Chris, Dec 18): last night's recap button at the right end of the switch bar until 11:00 AM ET,
     then at the bottom of the page until the next night's recap posts. (top, bottom); the page's script swaps them at 11 (Chris, Dec 21)."""
@@ -2956,7 +2962,7 @@ def sections(S, now_utc, root='', hub=False, learn=''):
             + box('fv-pair', pair) + box('fv-trends', trends_html)
             + box('fv-bb', best_bets_row(S, now_utc, root, hub))   # after Streaks & Trends, as on Home (Chris, Dec 18)
             + box('fv-leaders', leaders(S, root, hub))
-            + box('fv-results', yesterdays_results(S, res_day, root, hub, week=res_week) + rib_bottom)
+            + box('fv-results', _res_with_rib(yesterdays_results(S, res_day, root, hub, week=res_week), rib_bottom))
             + box('fv-conf', conf_row(S, root, hub))
             + box('fv-learn', learn) + (f'<div class="fv-ad">{ad}</div>' if ad else '')
             + f'</div>{FRONT_JS}{LEAN_JS}')

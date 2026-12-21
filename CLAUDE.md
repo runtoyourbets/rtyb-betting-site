@@ -158,6 +158,8 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   Matchups / Odds cells (D / E / F; pick E, the whole marked cell opens open -> now). The two-season recount (Dec 19) is in chat;
   the line-move picks backtest is its own project (start: NBA game total Under, NBA 1Q spread, MLB F5 Over, NCAAF 1Q Under,
   NCAAB 1H 2-2.5 pt moves toward the dog).
+  RTYB 101 (Chris, Dec 21): page key `linemoves` on /line-moves/ and every /{sport}/line-moves/ (what counts as a move, the date
+  bar, Top 10, the card, Every Game, Won / Lost); admin's RTYB 101 tab and the Worker list it.
 - Combos (Chris, Dec 10; sport.js renderCombos): every Teams table sorts (the headers on a computer, Sort by on
   phones; a column high to low, again low to high), GP first. Pairings: Won-Over · Won-Under · Lost-Over ·
   Lost-Under (+ Tied-Over / Tied-Under on a segment that can tie; phones W-O, W-U...; spread sports: Won = covered).

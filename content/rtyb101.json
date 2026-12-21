@@ -1004,6 +1004,103 @@
      }
     ]
    }
+  },
+  "linemoves": {
+   "label": "Line Moves",
+   "show": true,
+   "new": true,
+   "title": "Line Moves",
+   "steps": [
+    {
+     "title": "What counts as a move",
+     "text": "A line counts once it moves far enough from the open to matter: 1.5 points on a full game, 1 on a half, half a point on a quarter or a hockey or baseball total, 4% in no-vig chance on a price."
+    },
+    {
+     "title": "Pick the day",
+     "text": "The date bar opens on today. Go back a day (football: a week) to see every move from then, back through last season."
+    },
+    {
+     "title": "Top 10 Line Moves",
+     "text": "The 10 biggest moves since the open, 2 a game at most. Filter by segment and market. Lines keep moving until games start, so games can move in and out of the Top 10."
+    },
+    {
+     "title": "Read the card",
+     "text": "The open line, then where it is now, and the team or side the market moved toward. Switch between Cards and List at the top right."
+    },
+    {
+     "title": "Every Game",
+     "text": "One grid a game, every segment's spread, total and moneyline. A gold cell moved, with the open line under it. Games with a move come first."
+    },
+    {
+     "title": "Was the market right?",
+     "text": "Once a game is final, each move shows Won or Lost for the side the line moved toward, at the closing line."
+    }
+   ],
+   "tips": [
+    {
+     "text": "A move toward your side is a good sign you got the better number. A move against it means the market disagrees, so check why before you bet.",
+     "sports": []
+    },
+    {
+     "text": "Look for the Market Up or Market Down badge on Picks, Trends and Streaks: it shows the same line move right on the bet.",
+     "sports": []
+    },
+    {
+     "text": "Football moves across 3 and 7 matter most: those are the margins games land on.",
+     "sports": [
+      "nfl",
+      "ncaaf"
+     ]
+    }
+   ],
+   "live": {
+    "show": true,
+    "new": true,
+    "title": "Line Moves",
+    "steps": [
+     {
+      "title": "What counts as a move",
+      "text": "A line counts once it moves far enough from the open to matter: 1.5 points on a full game, 1 on a half, half a point on a quarter or a hockey or baseball total, 4% in no-vig chance on a price."
+     },
+     {
+      "title": "Pick the day",
+      "text": "The date bar opens on today. Go back a day (football: a week) to see every move from then, back through last season."
+     },
+     {
+      "title": "Top 10 Line Moves",
+      "text": "The 10 biggest moves since the open, 2 a game at most. Filter by segment and market. Lines keep moving until games start, so games can move in and out of the Top 10."
+     },
+     {
+      "title": "Read the card",
+      "text": "The open line, then where it is now, and the team or side the market moved toward. Switch between Cards and List at the top right."
+     },
+     {
+      "title": "Every Game",
+      "text": "One grid a game, every segment's spread, total and moneyline. A gold cell moved, with the open line under it. Games with a move come first."
+     },
+     {
+      "title": "Was the market right?",
+      "text": "Once a game is final, each move shows Won or Lost for the side the line moved toward, at the closing line."
+     }
+    ],
+    "tips": [
+     {
+      "text": "A move toward your side is a good sign you got the better number. A move against it means the market disagrees, so check why before you bet.",
+      "sports": []
+     },
+     {
+      "text": "Look for the Market Up or Market Down badge on Picks, Trends and Streaks: it shows the same line move right on the bet.",
+      "sports": []
+     },
+     {
+      "text": "Football moves across 3 and 7 matter most: those are the margins games land on.",
+      "sports": [
+       "nfl",
+       "ncaaf"
+      ]
+     }
+    ]
+   }
   }
  },
  "on_index": [

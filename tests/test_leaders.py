@@ -38,7 +38,7 @@ class LeadersTest(unittest.TestCase):
 
     def test_above_yesterdays_results(self):
         src = open(os.path.join(os.path.dirname(__file__), '..', 'scripts', 'front.py'), encoding='utf-8').read()
-        self.assertLess(src.index("box('fv-leaders'"), src.index("box('fv-results', yesterdays_results(S, res_day"))
+        self.assertLess(src.index("box('fv-leaders'"), src.index("box('fv-results', _res_with_rib(yesterdays_results(S, res_day"))
 
 
 if __name__ == '__main__':
