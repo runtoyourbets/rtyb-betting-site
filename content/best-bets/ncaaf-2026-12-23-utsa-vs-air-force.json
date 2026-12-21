@@ -15,8 +15,8 @@
   "UTSA's head coach left for Baylor, and its left tackle, right guard and 18-touchdown running back are in the portal.",
   "Air Force has covered 5 straight at home and gone Over its 1st half team total 5 straight; the spread moved from -6.5 to -10."
  ],
- "take": "This is a tough spot for UTSA. The Roadrunners won the conference title on a last-second comeback, then watched Jeff Traylor leave for Baylor. Now they get a week of bowl practice against the triple option. Nobody wants that. Add in a left tackle, a right guard, a running back with 18 touchdowns and their top receiver all gone, and this is a team running on fumes.\n\nAir Force beat Army and Navy this season, and it lives on long, slow drives. The Falcons won the 1st half 7 times in 11, they've gone Over their 1st half team total 5 straight, and they've covered 5 straight at home.\n\nThat's the 1st half. The 1st quarter is different. Air Force's 1st quarters stay quiet because the first drive can take eight minutes. And UTSA without its run game isn't going to answer quickly.\n\nThe spread moved from -6.5 to -10, and I'm not looking for a reason to fade it. Give me Air Force in the 1st half and the 1st quarter Under 10.5. Long drives, short games.",
- "angle": "### Our numbers\n\nAir Force is 7-5 against the 1st half spread and won the 1st half outright 7 times in 11, outscoring teams 15.5 to 10.9 before halftime. The Falcons went Under the 1st quarter total 8-4 (67%), averaging 7.8 total points in the 1st quarter. The 1st half line is -6.5 at -120, and the 1st quarter total is 10.5, Under -115.\n\n### Trends and streaks\n\n- Air Force has gone Over its 1st half team total 5 straight and covered the full-game spread 5 straight at home.\n- Big underdogs have lost the 1st quarter 387-94 (80%) across college football, and teams facing a big favorite have gone Under their 1st quarter team total 304-215 (59%).\n- In Mountain West games with a rest edge, the 1st half went Under 18-5 (78%) and the full game 17-6.\n\n### What's working against us\n\nOne league trend, fading teams off a blowout in the 1st half (142-78), points to UTSA. And Air Force's 1st half team total Overs say the Falcons do score before the break. We think that comes in the 2nd quarter, after the first long drive.\n\n### The market\n\nThe full-game spread opened at Air Force -6.5 and now sits at -10.",
+ "take": "This is a tough spot for UTSA. The Roadrunners won the conference title on a last-second comeback, then watched Jeff Traylor leave for Baylor. Now they get a week of bowl practice against the triple option. Nobody wants that. Add in a left tackle, a right guard, a running back with 18 touchdowns and their top receiver all gone, and this is a team running on fumes.\n\nAir Force beat Army and Navy this season, and it lives on long, slow drives. The Falcons won the 1st half 7 times in 11, they've gone Over their 1st half team total 5 straight, and they've covered 5 straight at home.\n\nThe spread moved from -6.5 to -10, and I'm not looking for a reason to fade it. Give me Air Force in the 1st half. Long drives, and UTSA doesn't have the bodies to keep up.",
+ "angle": "### Our numbers\n\nAir Force is 7-5 against the 1st half spread and won the 1st half outright 7 times in 11, outscoring teams 15.5 to 10.9 before halftime. The Falcons covered 4 of their last 5 1st halves. The 1st half line is -6.5 at -120.\n\n### Trends and streaks\n\n- Air Force has gone Over its 1st half team total 5 straight and covered the full-game spread 5 straight at home.\n- Big underdogs have lost the 1st quarter 387-94 (80%) across college football, and big favorites have won it 419-115 (78%).\n\n### What's working against us\n\nOne league trend, fading teams off a blowout in the 1st half (142-78), points to UTSA.\n\n### The market\n\nThe full-game spread opened at Air Force -6.5 and now sits at -10.",
  "bets": [
   {
    "seg": "1h",
@@ -24,14 +24,6 @@
    "side": "home",
    "line": -6.5,
    "price": -120,
-   "u": 1
-  },
-  {
-   "seg": "1q",
-   "mk": "total",
-   "side": "under",
-   "line": 10.5,
-   "price": -115,
    "u": 1
   }
  ],
@@ -43,7 +35,7 @@
  "team_pages": true,
  "drafted": {
   "model": "claude-opus-5-5",
-  "at": "2026-12-21T19:45:00Z",
+  "at": "2026-12-21T20:10:00Z",
   "bets": [
    {
     "seg": "1h",
@@ -51,14 +43,6 @@
     "side": "home",
     "line": -6.5,
     "price": -120,
-    "u": 1
-   },
-   {
-    "seg": "1q",
-    "mk": "total",
-    "side": "under",
-    "line": 10.5,
-    "price": -115,
     "u": 1
    }
   ]

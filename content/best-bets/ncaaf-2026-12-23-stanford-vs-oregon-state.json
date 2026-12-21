@@ -15,23 +15,14 @@
   "Stanford went Over the full-game total 10-2 and the 1st half total 9-3; it's gone Over 5 straight.",
   "Stanford has gone Over the 1st half and full-game totals 5 straight; Oregon State has gone Over its team total 3 straight."
  ],
- "take": "If you like points, this is your bowl game. Stanford's defense is one of the worst in the country, near the bottom in points allowed, yards allowed and yards per play. The Cardinal fired their defensive coordinator, so two position coaches are sharing the job for this one.\n\nHere's what people miss: Stanford can score too. The Cardinal have gone Over their own 1st half team total 5 straight, and they've covered 5 straight 1st halves. Davis Warren is back next year and he's thrown 19 touchdowns. Their games have gone Over the 1st half and the full-game total 5 straight.\n\nOregon State isn't much better on defense, but it can score. Jesse Legree caught 16 touchdowns and he's staying in Corvallis. The Beavers' quarterback situation is messy with Braden Atkinson in the portal, but Maalik Murphy has played and either one should find room against this Stanford secondary. Oregon State has gone Over its team total 3 straight.\n\nGive me the 1st half Over 32.5 and the Oregon State team total Over 33.5.",
- "angle": "### Our numbers\n\nStanford went Over the 1st half total 9-3 (75%) and the full-game total 10-2. Oregon State went Over the 1st half total 7-5, scored 19.7 points per 1st half and averaged 37.7 a game. Stanford allowed 35.0 a game and 17.6 in the 1st half alone. The 1st half total is 32.5, Over -110, and the Beavers' team total is 33.5, Over -110.\n\n### Trends and streaks\n\n- Stanford has gone Over the 1st half total, the full-game total, its 1st half team total and its full-game team total 5 straight.\n- Stanford has covered the 1st half spread 5 straight and gone Over the 2nd half total 4 straight.\n- Oregon State has gone Over its team total 3 straight and covered the full-game spread 3 straight.\n- Small favorites like Oregon State have won 85-57 (60%) this season.\n\n### What's working against us\n\nThe full-game total ticked down a point. That's the only thing on the board pointing to fewer points.\n\n### The market\n\nThe full-game total opened at 65.5 and sits at 64.5, and the 1st half total hasn't moved off 32.5.",
+ "take": "If you like points, this is your bowl game. Stanford's defense is one of the worst in the country, near the bottom in points allowed, yards allowed and yards per play. The Cardinal fired their defensive coordinator, so two position coaches are sharing the job for this one.\n\nHere's what people miss: Stanford can score too. The Cardinal have gone Over their own 1st half team total 5 straight, and they've covered 5 straight 1st halves. Davis Warren is back next year and he's thrown 19 touchdowns. Their games have gone Over the 1st half and the full-game total 5 straight.\n\nOregon State isn't much better on defense, but it can score. Jesse Legree caught 16 touchdowns and he's staying in Corvallis. The Beavers' quarterback situation is messy with Braden Atkinson in the portal, but Maalik Murphy has played and either one should find room against this Stanford secondary. Oregon State has gone Over its team total 3 straight.\n\nGive me the 1st half Over 32.5.",
+ "angle": "### Our numbers\n\nStanford went Over the 1st half total 9-3 (75%) and the full-game total 10-2. Oregon State went Over the 1st half total 7-5, scored 19.7 points per 1st half and averaged 37.7 a game. Stanford allowed 35.0 a game and 17.6 in the 1st half alone. The 1st half total is 32.5, Over -110.\n\n### Trends and streaks\n\n- Stanford has gone Over the 1st half total, the full-game total, its 1st half team total and its full-game team total 5 straight.\n- Stanford has covered the 1st half spread 5 straight and gone Over the 2nd half total 4 straight.\n- Oregon State has gone Over its team total 3 straight and covered the full-game spread 3 straight.\n- Small favorites like Oregon State have won 85-57 (60%) this season.\n\n### What's working against us\n\nThe full-game total ticked down a point. That's the only thing on the board pointing to fewer points.\n\n### The market\n\nThe full-game total opened at 65.5 and sits at 64.5, and the 1st half total hasn't moved off 32.5.",
  "bets": [
   {
    "seg": "1h",
    "mk": "total",
    "side": "over",
    "line": 32.5,
-   "price": -110,
-   "u": 1
-  },
-  {
-   "seg": "game",
-   "mk": "tt",
-   "side": "home",
-   "ou": "over",
-   "line": 33.5,
    "price": -110,
    "u": 1
   }
@@ -44,22 +35,13 @@
  "team_pages": true,
  "drafted": {
   "model": "claude-opus-5-5",
-  "at": "2026-12-21T19:45:00Z",
+  "at": "2026-12-21T20:10:00Z",
   "bets": [
    {
     "seg": "1h",
     "mk": "total",
     "side": "over",
     "line": 32.5,
-    "price": -110,
-    "u": 1
-   },
-   {
-    "seg": "game",
-    "mk": "tt",
-    "side": "home",
-    "ou": "over",
-    "line": 33.5,
     "price": -110,
     "u": 1
    }

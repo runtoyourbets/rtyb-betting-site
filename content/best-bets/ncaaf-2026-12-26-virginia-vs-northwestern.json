@@ -15,8 +15,8 @@
   "Virginia went Under the 1st half total 9-3 (75%); Northwestern went Under it 8-4.",
   "Northwestern has gone Under the 1st half total 4 straight and Virginia has gone Under the 1st quarter total 4 straight."
  ],
- "take": "Noon in the Bronx in late December, two teams that don't score much early, and one of them just lost its play-caller. Chip Kelly is off to Oregon, so the quarterbacks coach calls plays for the first time. Northwestern has been without Aidan Chiles since Week 9, and Nico Marchiol hasn't lit it up. The Wildcats have gone Under the 1st half total and their 1st half team total 4 straight. Their points come late: 5 straight 2nd half Overs.\n\nVirginia closed the year with three straight wins and three straight covers, and the Cavaliers are a fast starter. They covered the 1st quarter spread 9 times in 12 and won the 1st quarter 8 of 10. Their defense is the reason their 1st halves stay low, and they've gone Under the 1st quarter total 4 straight.\n\nGive me the 1st half Under 21.5, and Virginia plus the half point in the 1st half.",
- "angle": "### Our numbers\n\nThe 1st half total is 21.5, Under -118. Virginia went Under the 1st half total 9-3 (75%) and Under the 1st quarter total 8-4. Northwestern went Under the 1st half total 8-4 (67%). Northwestern allowed 8.6 points per 1st half; Virginia allowed 10.4. Virginia covered the 1st quarter spread 9-3 (75%) and won the 1st quarter outright 8 times in 10. Virginia +0.5 in the 1st half is -112.\n\n### Trends and streaks\n\n- Northwestern has gone Under the 1st quarter total, the 1st half total and its 1st half team total 4 straight, and Over the 2nd half total 5 straight.\n- Virginia has gone Under the 1st quarter total 4 straight.\n- Virginia has covered the 1st quarter, 1st half and full-game spreads 3 straight.\n\n### What's working against us\n\nSmall favorites like Northwestern have won the 1st half 94-61 (61%) across college football this season.\n\n### The market\n\nThe full-game spread moved from Northwestern -1.5 to -2.5.",
+ "take": "Noon in the Bronx in late December, two teams that don't score much early, and one of them just lost its play-caller. Chip Kelly is off to Oregon, so the quarterbacks coach calls plays for the first time. Northwestern has been without Aidan Chiles since Week 9, and Nico Marchiol hasn't lit it up. The Wildcats have gone Under the 1st half total and their 1st half team total 4 straight. Their points come late: 5 straight 2nd half Overs.\n\nVirginia closed the year with three straight wins and three straight covers, and the Cavaliers are a fast starter. They covered the 1st quarter spread 9 times in 12 and won the 1st quarter 8 of 10. Their defense is the reason their 1st halves stay low, and they've gone Under the 1st quarter total 4 straight.\n\nGive me the 1st half Under 21.5.",
+ "angle": "### Our numbers\n\nThe 1st half total is 21.5, Under -118. Virginia went Under the 1st half total 9-3 (75%) and Under the 1st quarter total 8-4. Northwestern went Under the 1st half total 8-4 (67%). Northwestern allowed 8.6 points per 1st half; Virginia allowed 10.4.\n\n### Trends and streaks\n\n- Northwestern has gone Under the 1st quarter total, the 1st half total and its 1st half team total 4 straight, and Over the 2nd half total 5 straight.\n- Virginia has gone Under the 1st quarter total 4 straight.\n\n### What's working against us\n\nNorthwestern's 2nd halves went Over 5 straight. Its points come late, which is why we're stopping at halftime.\n\n### The market\n\nThe full-game spread moved from Northwestern -1.5 to -2.5.",
  "bets": [
   {
    "seg": "1h",
@@ -24,14 +24,6 @@
    "side": "under",
    "line": 21.5,
    "price": -118,
-   "u": 1
-  },
-  {
-   "seg": "1h",
-   "mk": "ats",
-   "side": "away",
-   "line": 0.5,
-   "price": -112,
    "u": 1
   }
  ],
@@ -43,7 +35,7 @@
  "team_pages": true,
  "drafted": {
   "model": "claude-opus-5-5",
-  "at": "2026-12-21T19:45:00Z",
+  "at": "2026-12-21T20:10:00Z",
   "bets": [
    {
     "seg": "1h",
@@ -51,14 +43,6 @@
     "side": "under",
     "line": 21.5,
     "price": -118,
-    "u": 1
-   },
-   {
-    "seg": "1h",
-    "mk": "ats",
-    "side": "away",
-    "line": 0.5,
-    "price": -112,
     "u": 1
    }
   ]

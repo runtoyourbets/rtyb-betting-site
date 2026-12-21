@@ -15,8 +15,8 @@
   "Central Michigan's starting quarterback and left tackle are in the portal, on top of season-ending injuries.",
   "MAC home underdogs went Under their team total 19-8, and Central Michigan has gone Under its team total 3 straight."
  ],
- "take": "Central Michigan couldn't score early with its starters, and now the starting quarterback is gone. Jadyn Glasser took over after Angel Flores got hurt, and now Glasser is in the portal too, along with the left tackle and a starting receiver. That leaves a third-stringer behind a patched-up line. The Chippewas went Under their team total in each of their last 3 with Glasser.\n\nMarshall isn't special. It's been a slow starter itself and fired its offensive coordinator midseason. The Herd went Under their own team total 4 straight and Under the full-game total 3 straight. But they ran the ball well down the stretch, and Central Michigan's run defense is one of the worst in the country.\n\nI don't love either side early. I love Central Michigan not scoring. Give me the Central Michigan team total Under 21.5, and the 1st quarter Under 9.5.",
- "angle": "### Our numbers\n\nThe Chippewas' team total is 21.5, Under -110. Central Michigan averaged 20.3 points a game, 9.1 in the 1st half and 2.5 in the 1st quarter, all with its starting quarterback. It went Under its full-game total in 8 of 12 games and Under the 1st quarter total 9-3 (75%). The 1st quarter total is 9.5, Under -102.\n\n### Trends and streaks\n\n- Central Michigan has gone Under its team total 3 straight.\n- Marshall has gone Under its full-game team total and 1st half team total 4 straight, its 1st quarter team total 3 straight and the full-game total 3 straight.\n- In the MAC this season, home underdogs went Under their team total 19-8 (70%), and their games went Under 21-7 (75%). Central Michigan is the designated home underdog.\n\n### What's working against us\n\nCentral Michigan covered 5 straight at home, and small underdogs have covered the 1st quarter spread 170-129 (57%) across college football.\n\n### The market\n\nThe full-game spread moved from Marshall -2.5 to -3.5, and the total dropped from 48.5 to 47.5.",
+ "take": "Central Michigan couldn't score early with its starters, and now the starting quarterback is gone. Jadyn Glasser took over after Angel Flores got hurt, and now Glasser is in the portal too, along with the left tackle and a starting receiver. That leaves a third-stringer behind a patched-up line. The Chippewas went Under their team total in each of their last 3 with Glasser.\n\nMarshall isn't special. It's been a slow starter itself and fired its offensive coordinator midseason. The Herd went Under their own team total 4 straight and Under the full-game total 3 straight. But they ran the ball well down the stretch, and Central Michigan's run defense is one of the worst in the country.\n\nI don't love either side. I love Central Michigan not scoring. Give me the Central Michigan team total Under 21.5.",
+ "angle": "### Our numbers\n\nThe Chippewas' team total is 21.5, Under -110. Central Michigan averaged 20.3 points a game, 9.1 in the 1st half and 2.5 in the 1st quarter, all with its starting quarterback. It went Under its full-game total in 8 of 12 games.\n\n### Trends and streaks\n\n- Central Michigan has gone Under its team total 3 straight.\n- Marshall has gone Under its full-game team total and 1st half team total 4 straight, its 1st quarter team total 3 straight and the full-game total 3 straight.\n- In the MAC this season, home underdogs went Under their team total 19-8 (70%), and their games went Under 21-7 (75%). Central Michigan is the designated home underdog.\n\n### What's working against us\n\nCentral Michigan covered 5 straight at home, and small underdogs have covered the 1st quarter spread 170-129 (57%) across college football.\n\n### The market\n\nThe full-game spread moved from Marshall -2.5 to -3.5, and the total dropped from 48.5 to 47.5.",
  "bets": [
   {
    "seg": "game",
@@ -25,14 +25,6 @@
    "ou": "under",
    "line": 21.5,
    "price": -110,
-   "u": 1
-  },
-  {
-   "seg": "1q",
-   "mk": "total",
-   "side": "under",
-   "line": 9.5,
-   "price": -102,
    "u": 1
   }
  ],
@@ -44,7 +36,7 @@
  "team_pages": true,
  "drafted": {
   "model": "claude-opus-5-5",
-  "at": "2026-12-21T19:45:00Z",
+  "at": "2026-12-21T20:10:00Z",
   "bets": [
    {
     "seg": "game",
@@ -53,14 +45,6 @@
     "ou": "under",
     "line": 21.5,
     "price": -110,
-    "u": 1
-   },
-   {
-    "seg": "1q",
-    "mk": "total",
-    "side": "under",
-    "line": 9.5,
-    "price": -102,
     "u": 1
    }
   ]
