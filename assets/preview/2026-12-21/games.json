@@ -32,6 +32,7 @@
    "GRAM",
    "GW",
    "HOF",
+   "HOW",
    "HPU",
    "ILST",
    "IND",
@@ -69,6 +70,7 @@
    "NOLA",
    "NWST",
    "NY",
+   "OMA",
    "ORL",
    "ORST",
    "PEPP",
@@ -288,6 +290,11 @@
     "label": "NCAAB · Florida A&M at Florida · 7:00 PM ET",
     "trends": 2,
     "value": "ncaab:401906777"
+   },
+   {
+    "label": "NCAAB · Howard at Omaha · 7:00 PM ET",
+    "trends": 6,
+    "value": "ncaab:401932058"
    },
    {
     "label": "NCAAB · Jacksonville State at Wichita State · 7:00 PM ET",
@@ -553,6 +560,7 @@
    "GRAM",
    "GW",
    "HOF",
+   "HOW",
    "HPU",
    "ILST",
    "IOWA",
@@ -580,6 +588,7 @@
    "NIU",
    "NOLA",
    "NWST",
+   "OMA",
    "ORST",
    "PEPP",
    "PITT",
@@ -746,6 +755,11 @@
     "label": "Florida A&M at Florida · 7:00 PM ET",
     "trends": 2,
     "value": "ncaab:401906777"
+   },
+   {
+    "label": "Howard at Omaha · 7:00 PM ET",
+    "trends": 6,
+    "value": "ncaab:401932058"
    },
    {
     "label": "Jacksonville State at Wichita State · 7:00 PM ET",
