@@ -530,7 +530,7 @@
         <p class="sub" id="mbBackup" style="margin:6px 0 0">Backups: <span id="mbBkText">checking…</span> <button class="save" id="mbBkRun" type="button" style="margin-left:8px">Back up now</button></p>
         <div class="mb-totals" id="mbTotals"></div>
         <div class="mb-filters">
-          <div class="seg-tabs" id="mbPlan" style="margin-top:0"><button type="button" data-plan="" aria-pressed="true">All</button><button type="button" data-plan="premium" aria-pressed="false">Premium</button><button type="button" data-plan="free" aria-pressed="false">Free</button><button type="button" data-plan="comp" aria-pressed="false">Comp</button></div>
+          <div class="seg-tabs" id="mbPlan" style="margin-top:0"><button type="button" data-plan="premium" aria-pressed="true">Premium</button><button type="button" data-plan="free" aria-pressed="false">Free</button><button type="button" data-plan="comp" aria-pressed="false">Comp</button></div>
         </div>
         <p class="status" id="mbStatus"></p>
         <div class="mb-scroll"><table id="mbTable"><thead><tr>
@@ -3672,7 +3672,7 @@
 
   // ---- Members (read only): /members/list on the Worker reads Supabase ----
   var mbLoaded = false;
-  var MB = { rows: [], plan: '', q: '', sort: 'joined', dir: -1, open: '' };
+  var MB = { rows: [], plan: 'premium', q: '', sort: 'joined', dir: -1, open: '' };
   var MB_NAMES = { free: 'Free', premium: 'Premium', comp: 'Comp' };
   function mbStatusText(r) {
     var s = mbStatus(r);
@@ -3857,7 +3857,8 @@
   function mbCsv() {
     var cols = ['full_name', 'email', 'plan', 'billing_interval', 'subscription_status', 'current_period_end', 'created_at', 'premium_since', 'provider', 'news', 'setup'];
     var q = function(v) { v = v == null ? '' : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
-    var text = cols.join(',') + '\n' + mbShown().map(function(r) { return cols.map(function(c) { return q(r[c]); }).join(','); }).join('\n') + '\n';
+    // the CSV is everyone, whichever pill is on (Chris, Dec 21: no All pill)
+    var text = cols.join(',') + '\n' + MB.rows.map(function(r) { return cols.map(function(c) { return q(r[c]); }).join(','); }).join('\n') + '\n';
     var a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([text], { type: 'text/csv' }));
     a.download = 'members-' + new Date().toISOString().slice(0, 10) + '.csv';
