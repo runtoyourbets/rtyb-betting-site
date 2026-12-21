@@ -1434,6 +1434,23 @@ def write_run_it_back(now_utc):
     return {'pages': n + 1}
 
 
+def write_recaps(now_utc):
+    """Betting Recaps (scripts/recaps.py, Chris Dec 21): /recaps/, /{sport}/recaps/, /{sport}/recaps/{season}/week-{n}/."""
+    import recaps
+    status = [(sp, '', True, '') for sp in sports.LAUNCHED]
+    by_slug = {s['slug']: s for s in sports.SPORTS}
+    n = 0
+    for d, t, desc, build in recaps.pages():
+        depth = '../' * d.count('/')
+        sp = by_slug.get(d.split('/')[0]) if d != recaps.HUB else None
+        out = home.page(t, desc[:300], build(depth), status, depth=depth, sport=sp, section='picks' if sp else None).replace('__LOGO_SVG__', LOGO_SVG)
+        os.makedirs(os.path.join(ROOT, d), exist_ok=True)
+        with open(os.path.join(ROOT, d, 'index.html'), 'w', encoding='utf-8') as f:
+            f.write(out)
+        n += 1
+    return {'pages': n}
+
+
 def write_tv(now_utc):
     """Games on TV (scripts/tv_pages.py, Chris Dec 14): /tv/, /tv/{sport}/, /tv/tomorrow/, /tv/bowl-games/."""
     import tv_pages
@@ -2147,6 +2164,7 @@ def main():
         print(f'TV pages: skipped ({e!r})')
     try:   # Run It Back (Chris, Dec 15): last night's games, the approved nights only
         print('Run It Back pages:', write_run_it_back(now_utc))
+        print('Betting Recaps pages:', write_recaps(now_utc))
     except Exception as e:   # never stops the build
         import traceback
         traceback.print_exc()

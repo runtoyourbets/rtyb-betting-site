@@ -31,7 +31,7 @@ SPORT_PAGES = [('Home', ''), ('Odds', 'odds/'), ('1st Quarter Odds', 'odds/first
 
 SITE = [
     ('Picks & Parlays', [('Picks', 'picks/'), ('Parlays', 'parlays/'), ('Multi-Sport Parlays', 'parlays/multi-sport/'),
-                         ('Best Bets', 'best-bets/'), ('Run It Back', 'run-it-back/'), ('Matchups', 'matchups/')]),
+                         ('Best Bets', 'best-bets/'), ('Run It Back', 'run-it-back/'), ('Betting Recaps', 'recaps/'), ('Matchups', 'matchups/')]),
     ('Odds & TV', [('Odds', 'odds/'), ('Line Moves', 'line-moves/'), ('Futures Odds', 'futures/'), ('Trends', 'trends/'), ('Streaks', 'streaks/'),
                    ('Stats', 'stats/'), ('Games on TV', 'tv/'), ('Games on TV Tomorrow', 'tv/tomorrow/'),
                    ('Bowl Games on TV', 'tv/bowl-games/')]),

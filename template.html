@@ -4603,7 +4603,55 @@ __THEME_HEAD__
   .bb-pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
   .bb-pill { padding: 6px 14px; border: 1px solid var(--card-border); border-radius: 999px; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-team); color: var(--text-muted); text-decoration: none; }
   .bb-pill.on { border-color: var(--accent); background: var(--title-bg); color: var(--text); }
-  .bb-hub { padding: 0 0 32px; max-width: 1180px; margin: 0 auto; }   /* no extra top: the same gap under the nav as Line Moves, Picks and Parlays (Chris, Dec 20) */
+  .bb-hub { padding: 0 0 32px; max-width: 1180px; margin: 0 auto; }
+  /* Betting Recaps (Chris, Dec 21; scripts/recaps.py) */
+  .rc-page { max-width: 860px; }
+  .rc-crumb, .rc-ck, .rc-note { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
+  .rc-crumb { margin: 16px 0 6px; }
+  .rc-crumb a { color: inherit; text-decoration: none; }
+  .rc-crumb a:hover { color: var(--text); }
+  .rc-kick { margin: 10px 0 4px; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: 0.6px; color: var(--chip-gold-text); }
+  .rc-lede { margin: 4px 0 18px; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); line-height: 1.5; color: var(--text-muted); }
+  .rc-res { margin: 18px 0 22px; }
+  .rc-tab { width: 100%; border-collapse: collapse; margin-top: 10px; background: var(--panel); border: 1px solid var(--card-border); border-radius: var(--card-radius); overflow: hidden; }
+  .rc-tab th, .rc-tab td { padding: 10px 14px; border-bottom: 1px solid var(--border-soft); text-align: right; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-num); color: var(--text); white-space: nowrap; }
+  .rc-tab thead th { font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: 0.6px; color: var(--title-text); background: var(--title-bg); }
+  .rc-tab th[scope="row"], .rc-tab thead th:first-child { text-align: left; font-weight: var(--fw-body); white-space: normal; }
+  .rc-tab tr:last-child th, .rc-tab tr:last-child td { border-bottom: 0; }
+  .rc-note { margin: 8px 0 0; }
+  .rc-box { margin: 18px 0 22px; padding: var(--card-pad-y) var(--card-pad-x); background: var(--panel); border: 1px solid var(--card-border); border-radius: var(--card-radius); }
+  .rc-bh { margin: 0 0 8px; font-family: var(--ff-display); font-size: var(--fs-section); font-weight: var(--fw-section); color: var(--text); }
+  .rc-list { margin: 0; padding-left: 18px; }
+  .rc-list li { margin: 4px 0; }
+  .rc-sec { margin: 8px 0 22px; }
+  .rc-sh { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .rc-all { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-team); color: var(--accent-purple-text); text-decoration: none; }
+  .rc-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+  .rc-card { display: flex; flex-direction: column; gap: 6px; text-decoration: none; }
+  .rc-card:hover { border-color: var(--accent-purple-text); }
+  .rc-ct { font-family: var(--ff-display); font-size: var(--fs-section); font-weight: var(--fw-section); line-height: 1.15; color: var(--text); }
+  .rc-cd { font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); line-height: 1.45; color: var(--text-muted); }
+  .rc-hub, .rc-hub ~ * { max-width: 1180px; }
+  .rc-h1 { margin: 0 0 10px; font-family: var(--ff-display); font-size: var(--fs-title); font-weight: var(--fw-title); line-height: 1.05; color: var(--text); }
+  .rc-body h2 { margin: 1.6em 0 0.5em; padding-top: 18px; border-top: 1px solid var(--border-soft); font-family: var(--ff-display); font-size: var(--fs-section); font-weight: var(--fw-section); color: var(--text); }
+  .rc-body li { margin: 0 0 0.4em; }
+  .rc-when { margin: 0 0 12px; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
+  .rc-feat { display: grid; grid-template-columns: 1.6fr 1fr; gap: 24px; align-items: center; text-decoration: none; margin-bottom: 14px; }
+  .rc-feat:hover { border-color: var(--accent-purple-text); }
+  .rc-fl { display: flex; flex-direction: column; gap: 8px; }
+  .rc-ft { font-family: var(--ff-display); font-size: var(--fs-title); font-weight: var(--fw-title); line-height: 1.05; color: var(--text); }
+  .rc-go { font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-team); color: var(--accent-purple-text); }
+  .rc-stats { display: grid; grid-template-columns: 1fr 1fr; gap: var(--cell-gap); }
+  .rc-stat { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 64px; padding: 8px; background: var(--cell); border-radius: var(--cell-radius); }
+  .rc-sv { font-family: var(--ff-body); font-size: var(--fs-section); font-weight: var(--fw-num); color: var(--text); }
+  .rc-sl { font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: 0.6px; color: var(--text-muted); }
+  .rc-card .rc-ct { font-size: var(--fs-section); }
+  .rc-img { display: block; width: 100%; aspect-ratio: 1200 / 630; object-fit: cover; margin: 4px 0 18px; border-radius: var(--card-radius); }
+  .rc-feat.rc-has-img { grid-template-columns: 0.9fr 1.3fr 1fr; }
+  .rc-fimg { width: 100%; aspect-ratio: 1200 / 630; object-fit: cover; border-radius: var(--cell-radius); }
+  @media (max-width: 640px) { .rc-tab th, .rc-tab td { padding: 8px 8px; } }
+  @media (max-width: 760px) { .rc-feat, .rc-feat.rc-has-img { grid-template-columns: 1fr; gap: 16px; } }
+   /* no extra top: the same gap under the nav as Line Moves, Picks and Parlays (Chris, Dec 20) */
   .bb-hub .bb-hub-h1 { margin-top: 4px; }
   .bb-h-row { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
   .bb-h-row h2, .bb-h2 { margin: 26px 0 12px; font-family: var(--ff-display); font-size: var(--fs-section); font-weight: var(--fw-section); color: var(--text); }

@@ -53,6 +53,15 @@ def articles(now_utc=None):
                             'published': pub, 'updated': pub})
     except Exception as e:   # noqa: BLE001
         print(f'news sitemap: run it back skipped ({e})')
+    try:
+        import recaps
+        for d in recaps.docs():
+            pub = _when(d.get('published'))
+            if pub:
+                out.append({'rel': recaps.rel(d), 'title': d.get('headline') or '', 'published': pub,
+                            'updated': _when(d.get('updated')) or pub})
+    except Exception as e:   # noqa: BLE001
+        print(f'news sitemap: recaps skipped ({e})')
     out.sort(key=lambda x: x['published'], reverse=True)
     return out
 

@@ -351,7 +351,7 @@ def footer_rows():
     odds += [(t, h) for t, h in (('Line Moves', '/line-moves/'), ('Futures Odds', '/futures/'), ('Games on TV', '/tv/')) if _built(h)]
     trends = [(f"{sports.seo_name(sp)} Trends", f"/{sp['slug']}/trends/") for sp in live] + [('Streaks', '/streaks/'), ('Stats', '/stats/')]
     picks = ([('Picks', '/picks/')] if sports.PICKS_LIVE else []) + [('Parlays', '/parlays/'), ('Best Bets', '/best-bets/')]
-    picks += [(t, h) for t, h in (('Run It Back', '/run-it-back/'), ('Matchups', '/matchups/')) if _built(h)]
+    picks += [(t, h) for t, h in (('Run It Back', '/run-it-back/'), ('Betting Recaps', '/recaps/'), ('Matchups', '/matchups/')) if _built(h)]
     row1 = [('Sports', [(sports.seo_name(sp), f"/{sp['slug']}/") for sp in live]), ('Lines & Odds', odds),   # "Lines" (Chris, Dec 19)
             ('Trends & Stats', trends), ('Picks & Parlays', picks)]
     learn = [(t, f'/betting-guides/{p}') for t, p in LEARN]

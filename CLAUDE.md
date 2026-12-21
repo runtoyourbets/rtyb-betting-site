@@ -780,6 +780,20 @@ PM ET), comebacks from 2+ down, held on, road wins, shootouts; college: Power vs
 over 3+ games, ranked teams that lost or didn't cover, Big Monday / Super Tuesday from January. Football is weekly: one-offs
 for a single game or bowls, the big recaps on Sunday (college) and Monday (NFL); MLB, College Baseball and WNBA daily.
 
+## Betting Recaps (Chris, Dec 21)
+
+scripts/recaps.py, tests/test_recaps.py, template.html .rc-*: a weekly recap per sport in the writer's words (Chris talks it
+through, Claude writes it in his voice; positions spelled out on first mention). /recaps/ (each sport with a recap: its newest
+full width with the week's numbers, the next ones as cards, "New every week: ..." from SCHEDULE), /{sport}/recaps/ (by season)
+and /{sport}/recaps/{season}/week-{n}/ (the season the games start in: 2026 for the NFL's January games). Content:
+content/recaps/{slug}/{season}/week-{n}.json {status draft | live, season, week, end (the Monday), headline, dek, author
+cd | dj | staff, published, image {file, alt}, body}; only live ones build. The body is Markdown (## sections) with block lines
+[[results]] (1st Quarter / 1st Half / 2nd Half / Game pills; Week and Season columns: SU and ATS by favorite-underdog and
+home-away, Over-Under, Chris's old recap table), [[dogs]] (outright underdog wins, posted moneyline), [[links]]. Photo:
+assets/recaps/{slug}/{season}/week-{n}.jpg (1200x630), on the article and the featured card. Footer (Picks & Parlays), site
+map and sitemap-news. Schedule (Chris's plan, Dec 21): NFL Tuesday mornings first; NBA, NHL, College Basketball and College
+Football to follow.
+
 ## Set up your Run To Your Bets (member picks)
 
 Chris, Dec 12 (scripts/prefs.py, scripts/prefs_client.js in assets/access.js, template.html .pf-*): a free or Premium
