@@ -14,9 +14,18 @@
   "Every total dropped: 41.5 to 37 for the game, 19.5 to 18.5 in the 1st half, 7.5 to 6.5 in the 1st quarter.",
   "The market sees a slow, low-scoring start, with Kansas City favored to control the 1st half."
  ],
- "take": "The New England Patriots visit the Kansas City Chiefs under the Monday night lights. The market has a clear read on this script: a low-scoring 1st quarter and 1st half. The money went to points staying down.\n\nThe full game total opened at 41.5 and now sits at 37. That is a 4.5-point drop. The 1st half total slid from 19.5 to 18.5, and the 1st quarter total fell from 7.5 to 6.5. When every segment moves the same way, the market is telling a story. It expects defense and a slow start.\n\nThe side markets barely moved. Kansas City is -2.5 in the 1st quarter and -6.5 in the 1st half. Both numbers are exactly where they opened. The 1st half moneyline did stretch, from -350 to -375 on the Chiefs. The 1st quarter moneyline drifted the other way, from -250 to -243.\n\nBoth teams start games well against the number. Each has covered the 1st quarter spread in 8 of 13 games. Kansas City wins the 1st half often, especially when favored. New England keeps 1st halves close enough to cover. That tension is the heart of this game.",
+ "take": "The full game total opened at 41.5 and now sits at 37. That is a 4.5-point drop. The 1st half total slid from 19.5 to 18.5, and the 1st quarter total fell from 7.5 to 6.5. When every segment moves the same way, the market is telling a story. It expects defense and a slow start.\n\nDespite all that, I'm going against the line move here. \n\nYes, Kansas City has gone Under in the 1st Half in 4 of its last 5 games. But look where they came from: Atlanta, Buffalo, the Rams and Cincinnati, all on the road. The Chiefs just finished four of five away from Arrowhead, and their first halves there were ugly: 3, 9 and 6 points the last three.\n\nNow they're home, and home has been a different story. The 1st Half Over is 5-0 at Arrowhead this season. The Chiefs put up 14, 17, 19, 14 and 27 in those first halves, and the two teams have averaged 28 combined points before halftime. The offense hasn't been finishing drives with touchdowns. There have been more field goals than touchdowns. But they're putting points on the board.\n\nThis is a must-win spot for Kansas City, and they're welcoming in a New England team that's shown signs of life. The Patriots' 1st Half went Over in 2 of their last 3, with 21 at the Chargers and 20 against Buffalo. Last week's 3-0 halftime score came against Minnesota, one of the best defenses in the league.\n\nI'm buying Andy Reid and the Chiefs to get right after a bad loss to the Bengals last week. I'd lean to KC Team Total over first-half as well as I expect them to get at least three scores. \n\nThe total's come down. I'll take the points.",
  "angle": "### How the 1st quarter plays\n\nThe 1st quarter total is 6.5, down from 7.5. The juice tells its own story: the Over is -148 and the Under is +136. Books dropped the number a full point and still price the Over heavily. Both teams went Over the 1st quarter total 7-6 this season (54%).\n\nOn the spread, it is a mirror. New England is 8-5 (62%) covering the 1st quarter spread. Kansas City is also 8-5 (62%). The line has held at 2.5 all week.\n\n### How the 1st half plays\n\nKansas City has won the 1st half in 8 of 13 games (62%). As favorites, that climbs to 7-3 (70%). The Chiefs are 6-4 (60%) covering the 1st half spread as favorites. League-wide, big 1st half moneyline favorites are 96-36 this season, and big underdogs have lost 77-22.\n\nNew England answers with an 8-5 (62%) 1st half cover record. The Patriots have won the 1st half outright 7-6 (54%).\n\nThe 1st half total sits at 18.5, down from 19.5. Both teams went Over the 1st half total just 6-7 (46%) this season. Kansas City went Over in 6 of 10 (60%) as favorites. The Line Check, with every total falling, points to a tight, low-scoring opening 30 minutes.",
- "bets": [],
+ "bets": [
+  {
+   "seg": "1h",
+   "mk": "total",
+   "side": "over",
+   "line": 18.5,
+   "price": -110,
+   "u": 1
+  }
+ ],
  "bf_off": [],
  "image": null,
  "go_live": null,
@@ -24,7 +33,7 @@
  "pin": false,
  "team_pages": true,
  "published": null,
- "updated": "2026-12-21T16:30:57Z",
+ "updated": "2026-12-21T16:34:04Z",
  "drafted": {
   "model": "claude-opus-5-5",
   "at": "2026-12-21T16:30:57Z"
