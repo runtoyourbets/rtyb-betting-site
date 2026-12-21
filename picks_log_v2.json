@@ -8496,14 +8496,15 @@
    "sel": "home",
    "sport": "nba",
    "start": "2026-12-21T01:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Plus",
     "Rider",
     "Home Cooking",
     "Road Weary"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.8696
   },
   "nba|401910157|1q|total|lo": {
    "against": 0,
@@ -8552,14 +8553,15 @@
    "sel": "lo",
    "sport": "nba",
    "start": "2026-12-21T01:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Rider",
     "Hot",
     "Home Cooking"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.8696
   },
   "nba|401910157|game|total|hi": {
    "against": 1,
@@ -8608,13 +8610,14 @@
    "sel": "hi",
    "sport": "nba",
    "start": "2026-12-21T01:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Over",
     "Rider",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nba|401910158|1q|total|lo": {
    "against": 0,
