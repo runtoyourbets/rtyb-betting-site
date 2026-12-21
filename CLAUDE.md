@@ -242,6 +242,8 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   accounts.google.com are ignored. Events: sign_up (email, and Google once within 15 minutes of the account being made:
   plans_pages signedIn), begin_checkout, purchase, newsletter_signup, premium_bar_click (toplock_client: page, board,
   state), best_bets_*.
+  Microsoft Clarity (Chris, Dec 21; project zwqfq6a7hm on the Run To Your Bets account): heatmaps and recordings, loaded in
+  content/analytics.html only where GA starts (never internal browsers, never /ops-...); the privacy policy names it.
 - Guests (Chris, Dec 9; config/access.json): Matchups and Odds open today and the last 2 days (football:
   this week and last); an older day shows a "See past matchups / odds free" card under the date bar
   (sport.js guestPastLocked / lockPast). The 2nd Half is free-account everywhere but Odds (actions
