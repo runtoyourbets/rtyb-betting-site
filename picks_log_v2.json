@@ -15015,6 +15015,65 @@
    "tier": "A",
    "units": -1.0
   },
+  "ncaab|401913533|game|ats|away": {
+   "against": 0,
+   "agree": 7,
+   "align": "Aligned",
+   "away": "illinois-fighting-illini",
+   "close": {
+    "line": -19.5,
+    "price": -105
+   },
+   "clv": 0.0,
+   "clv_line": -1.0,
+   "date": "2026-12-20",
+   "evidence": [
+    "E1",
+    "E4",
+    "E4",
+    "E3",
+    "E1",
+    "E3",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 10,
+   "game": "401913533",
+   "home": "missouri-tigers",
+   "id": "ncaab|401913533|game|ats|away",
+   "line": -20.5,
+   "lines": [
+    "ILL GAME ats, season badge 82% (9-2) +6.56u",
+    "ILL GAME ats, 7 straight W",
+    "MIZ GAME ats, 7 straight L"
+   ],
+   "mkt": "ats",
+   "net": 10,
+   "other": null,
+   "pick": "ILL Game Spread -20.5",
+   "posted": "2026-12-20T05:07Z",
+   "price": -105,
+   "says": [
+    "ILL has covered in 9 of 11 this season (82%).",
+    "ILL has covered 7 straight.",
+    "MIZ has failed to cover 7 straight.",
+    "MIZ has failed to cover in 8 of 12 this season.",
+    "Matchup: ILL usually covers and MIZ usually doesn't (Mismatch).",
+    "ILL has covered in 8 of its last 10 (80%).",
+    "MIZ has covered in just 3 of its last 10 (30%)."
+   ],
+   "seg": "game",
+   "sel": "away",
+   "sport": "ncaab",
+   "start": "2026-12-21T00:30Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "A"
+  },
   "ncaab|401916294|game|ats|home": {
    "against": 0,
    "agree": 3,
@@ -31433,13 +31492,14 @@
    "sel": "away",
    "sport": "nfl",
    "start": "2026-12-20T21:05Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider",
     "Due"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 1.05
   },
   "nfl|401873135|1q|ats|home": {
    "against": 0,
@@ -31484,12 +31544,13 @@
    "sel": "home",
    "sport": "nfl",
    "start": "2026-12-20T21:05Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Plus",
     "Due"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nfl|401873137|game|ats|away": {
    "against": 0,
@@ -31534,12 +31595,13 @@
    "sel": "away",
    "sport": "nfl",
    "start": "2026-12-20T21:25Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Due"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nhl|2026020436|game|total|lo": {
    "against": 1,
