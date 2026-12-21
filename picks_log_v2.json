@@ -15454,13 +15454,14 @@
    "sel": "away",
    "sport": "ncaab",
    "start": "2026-12-21T00:30Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Rider",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "ncaab|401916294|game|ats|home": {
    "against": 0,
