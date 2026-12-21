@@ -3672,7 +3672,7 @@
 
   // ---- Members (read only): /members/list on the Worker reads Supabase ----
   var mbLoaded = false;
-  var MB = { rows: [], plan: 'premium', q: '', sort: 'joined', dir: -1, open: '' };
+  var MB = { rows: [], plan: 'premium', q: '', sort: 'joined', dir: -1, open: '', lim: 10 };   // Chris, Dec 21: 10 at a time, then Show more
   var MB_NAMES = { free: 'Free', premium: 'Premium', comp: 'Comp' };
   function mbStatusText(r) {
     var s = mbStatus(r);
@@ -3815,12 +3815,13 @@
     });
     var body = document.getElementById('mbBody');
     if (!rows.length) { body.innerHTML = '<tr><td colspan="5" class="empty">' + (MB.rows.length ? 'No members match.' : 'No members yet.') + '</td></tr>'; return; }
+    var all = rows; rows = all.slice(0, MB.lim);
     var lastGroup = null;
     body.innerHTML = rows.map(function(r) {
       var cur = mbStatus(r);
       var head = '';
       if (!MB.plan && cur !== lastGroup) {
-        var n = rows.filter(function(x) { return mbStatus(x) === cur; }).length;
+        var n = all.filter(function(x) { return mbStatus(x) === cur; }).length;
         head = '<tr class="mb-group"><td colspan="5">' + MB_NAMES[cur] + ' <span>' + n + '</span></td></tr>';
         lastGroup = cur;
       }
@@ -3838,9 +3839,11 @@
       return head + '<tr class="mb-row' + (open ? ' open' : '') + (mbMe(r) ? ' me' : '') + '" data-row="' + escapeHtml(r.id) + '"><td class="mb-who">' + who + '</td><td>' + plan + '</td><td>' +
         mbDate(r.created_at) + '</td><td>' + (r.premium_since ? mbDate(r.premium_since) : '-') + '</td><td>' + (mbPaying(r) ? mbDate(r.current_period_end) : '-') + '</td></tr>' +
         (open ? mbDetail(r) : '');
-    }).join('');
+    }).join('') + (all.length > rows.length ? '<tr><td colspan="5" class="empty"><button type="button" class="bb-link" id="mbMore">Show more (' + Math.min(10, all.length - rows.length) + ' of ' + (all.length - rows.length) + ' left)</button></td></tr>' : '');
+    var more = document.getElementById('mbMore');
+    if (more) more.onclick = function() { MB.lim += 10; mbRender(); };
     var st = document.getElementById('mbStatus');
-    if (st.className.indexOf('err') < 0) { st.className = 'status'; st.textContent = 'Showing ' + rows.length + ' of ' + MB.rows.length + '.'; }
+    if (st.className.indexOf('err') < 0) { st.className = 'status'; st.textContent = 'Showing ' + rows.length + ' of ' + all.length + (all.length < MB.rows.length ? ' (' + MB.rows.length + ' accounts in all)' : '') + '.'; }
   }
   function mbLoad() {
     var btn = document.getElementById('mbReload'), st = document.getElementById('mbStatus');
@@ -3931,7 +3934,7 @@
   document.getElementById('mbCsv').addEventListener('click', mbCsv);
   document.getElementById('mbPlan').addEventListener('click', function(e) {
     var b = e.target.closest('[data-plan]'); if (!b) return;
-    MB.plan = b.getAttribute('data-plan');
+    MB.plan = b.getAttribute('data-plan'); MB.lim = 10;
     this.querySelectorAll('[data-plan]').forEach(function(x) { x.setAttribute('aria-pressed', String(x === b)); });
     mbRender();
   });
