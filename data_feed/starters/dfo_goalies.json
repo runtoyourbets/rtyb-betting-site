@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-21T12:23Z",
+ "fetched": "2026-12-21T12:54Z",
  "days": {
   "2026-12-21": [
    {
@@ -41,7 +41,7 @@
     "home": "PHI",
     "start": "2026-12-22T00:00:00.000Z",
     "ag": {
-     "name": "Jet Greaves",
+     "name": "Cam Talbot",
      "status": "projected",
      "news": null,
      "src": null
@@ -75,13 +75,13 @@
     "home": "VGK",
     "start": "2026-12-22T03:00:00.000Z",
     "ag": {
-     "name": "Pyotr Kochetkov",
+     "name": "Brandon Bussi",
      "status": "projected",
      "news": null,
      "src": null
     },
     "hg": {
-     "name": "Carter Hart",
+     "name": "Adin Hill",
      "status": "projected",
      "news": null,
      "src": null
@@ -134,7 +134,7 @@
      "src": null
     },
     "hg": {
-     "name": "Jet Greaves",
+     "name": "Cam Talbot",
      "status": "projected",
      "news": null,
      "src": null
@@ -247,7 +247,7 @@
     "home": "ANH",
     "start": "2026-12-23T02:30:00.000Z",
     "ag": {
-     "name": "Carter Hart",
+     "name": "Adin Hill",
      "status": "projected",
      "news": null,
      "src": null
