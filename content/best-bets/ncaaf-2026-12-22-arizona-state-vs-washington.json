@@ -9,14 +9,14 @@
  "status": "draft",
  "author": "dj",
  "headline": "Radiance Technologies Independence Bowl Best Bets: Arizona State vs Washington Picks & Predictions (Dec 22)",
- "dek": "Arizona State vs Washington in the Independence Bowl: the Sun Devils are without both top receivers, and their 1st half team total sits at 9.5.",
+ "dek": "Arizona State meets Washington in the Independence Bowl, and a spread move from -5.5 to -9.5 says the money sees Washington in control by the 1st half.",
  "summary": [
-  "Arizona State and Washington meet in the Independence Bowl, Tuesday at 8:30 PM ET in Shreveport on ESPN.",
-  "Arizona State's top two receivers, including Reed Harris (82 catches, 1,332 yards), are opting out.",
-  "Arizona State's games have gone Under 4 straight at home, and the spread jumped from Washington -5.5 to -9.5."
+  "Arizona State and Washington meet in the Independence Bowl on Tuesday night.",
+  "The key number: the full game spread jumped from Washington -5.5 to -9.5.",
+  "Washington is favored in the 1st quarter, the 1st half and the full game."
  ],
  "take": "We've got an old school Pac-12 matchup on tap Tuesday night as Washington and Arizona State square off. Unfortunately for the Sun Devils, they're coming in shorthanded where it hurts most. Wide receiver Reed Harris caught 82 balls for 1,332 yards, and he's sitting out. Fellow wide receiver Omarion Miller is out too. That's the top two receivers gone from an offense that already ranked outside the top 80 in points and got its coordinator fired after the season. Head coach Kenny Dillingham ended the year getting doubled up by Arizona.\n\nThe Sun Devils weren't lighting it up with those guys. Their games went Under 4 straight at home, and they went Under in the 2nd half 4 straight.\n\nWashington is the opposite story. Head coach Jedd Fisch expects a full roster, and quarterback Demond Williams Jr. is playing and coming back next year. The Huskies closed with wins over Oregon and Indiana. But here's the thing: Washington has covered 7 straight 2nd halves. It figures teams out after halftime, which is why I'm not laying the 1st half number.\n\nI'd rather bet on the Sun Devils not scoring. Give me the Arizona State team total Under 20.5 for the full 60 minutes. ",
- "angle": "### Our numbers\n\nArizona State's 1st half team total is 9.5, with the Under at +105. Its full-game team total is 20.5, Under -115. The Sun Devils averaged 15.8 points in the 1st half this season with their top two receivers in the lineup. Washington is 4-8 against the 1st quarter spread and 5-7 against the 1st half spread.\n\n### Trends and streaks\n\n- Arizona State has gone Under the full-game total 4 straight at home and Under the 2nd half total 4 straight.\n- Washington has covered the 2nd half spread 7 straight and the full-game spread 3 straight.\n- Teams facing a big favorite have gone Under their 1st quarter team total 304-215 (59%) across college football this season.\n\n### What's working against us\n\nArizona State covered its last 3 1st halves at home, with Harris and Miller on the field.\n\n### The market\n\nThe full-game spread opened Washington -5.5 and is now -9.5, a 4-point move. The total dropped from 50.5 to 49.5. Every move points the same way: fewer points for Arizona State.",
+ "angle": "### How the full game line moved\n\nThe biggest number here is the full game spread. It opened at Washington -5.5 and now sits at -9.5. Four points of movement in a bowl game is a strong signal. The market expects Washington to control this one.\n\nThat points us to Arizona State Team Total Under 20.5. When a line climbs from -5.5 to -9.5, the money is saying Arizona State struggles to keep pace. A lower scoring night for Arizona State lines up with that move.\n\n### How the 1st half plays\n\nThe 1st half spread followed the same path, from Washington -5.5 to -6.5. The 1st half total held at 25.5. Put those together and Arizona State is expected to score about 9.5 points by halftime.\n\nThe 1st quarter points the same way. Washington is -2.5 and the total is 10.5, with the Under priced at -144. The books are paying a premium for a quiet opening, and Arizona State's 1st quarter moneyline drifted from +195 to +210.\n\nWashington has also won the 1st half in 6 of 10 games this season, 60%. A Washington lead at the break fits the script the line movement is telling.",
  "bets": [
   {
    "seg": "game",
@@ -43,27 +43,15 @@
  "team_pages": true,
  "drafted": {
   "model": "claude-opus-5-5",
-  "at": "2026-12-21T19:45:00Z",
+  "at": "2026-12-21T19:46:30Z",
   "bets": [
-   {
-    "seg": "1h",
-    "mk": "tt",
-    "side": "away",
-    "ou": "under",
-    "line": 9.5,
-    "price": 105,
-    "u": 1
-   },
    {
     "seg": "game",
     "mk": "tt",
     "side": "away",
-    "ou": "under",
-    "line": 20.5,
-    "price": -115,
-    "u": 1
+    "ou": "under"
    }
   ]
  },
- "updated": "2026-12-21T19:44:52Z"
+ "updated": "2026-12-21T19:46:30Z"
 }
