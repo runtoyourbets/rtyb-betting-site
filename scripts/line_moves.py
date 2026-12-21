@@ -38,7 +38,7 @@ TOP = 10
 PER_GAME = 2
 RECENT = 3   # days before today rewritten every run (late finals, regrades)
 AHEAD = 8
-LM_V = 6   # the day files' look; a new number rewrites every past day once
+LM_V = 7   # the day files' look; a new number rewrites every past day once
 
 
 def esc(s):
@@ -440,7 +440,7 @@ def day_html(sp, games, now, root='__ROOT__/', graded=False):
     w, l, p = tally(games)
     done = graded
     rec = ''
-    if w + l + p:
+    if False and w + l + p:   # Chris, Dec 21: no record line (graded at the close it sits near 50%); tallies stay in the data
         pct = f' ({round(100 * w / (w + l))}%)' if w + l else ''
         on_rec = on if graded else ('so far this week' if wk else 'so far today')
         rec = (f'<p class="lm-tally" data-on="{esc(on_rec)}" data-recs="{esc(json.dumps(tallies(games), separators=(",", ":")))}">'
@@ -453,7 +453,7 @@ def day_html(sp, games, now, root='__ROOT__/', graded=False):
         upd = ''
     else:
         lead_top = (f'The biggest line moves since the open, every quarter, half and full game, biggest first. '
-                    f'Lines update until {games_word}, so the Top 10 can change all day. Won or Lost shows as soon as a game is final.')
+                    f'Lines keep moving until {games_word}, so games can move in and out of the Top 10. Won or Lost shows as soon as a game is final.')
         lead_g = ('Every game with its line now. A gold cell moved enough to count; the number under it is where it opened. '
                   'Games with a move come first.')
         upd = f'<p class="lm-upd">Updated {now.astimezone(ET).strftime("%-I:%M %p ET")}</p>'
