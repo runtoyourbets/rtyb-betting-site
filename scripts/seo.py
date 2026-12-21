@@ -80,14 +80,17 @@ you when you say yes. Every newsletter has an unsubscribe link. Beehiiv&rsquo;s 
 cookies to record which page you signed up from and that you&rsquo;ve already signed up.</li>
 <li><b>Usage data.</b> We use Google Analytics to see how the site is used: pages viewed, how you got here, device
 and browser type, and approximate location (country or city, from your IP address). Google Analytics sets cookies to
-tell visits apart. We use it to improve the site, not to advertise to you.</li>
+tell visits apart. We also use Microsoft Clarity, which records how pages are used (clicks, taps, scrolling and
+mouse movement) as heatmaps and session replays, so we can find what&rsquo;s confusing or broken. Clarity hides what
+you type and other sensitive content, and sets cookies to tell visits apart. We use both to improve the site, not to
+advertise to you.</li>
 <li><b>Settings in your browser.</b> Your light or dark theme, the sportsbooks you picked on the Odds pages, your
 sign-in session and a few display choices are saved in your own browser (local storage).</li>
 </ul>
 <p>We don&rsquo;t ask for your home address or betting history, and we don&rsquo;t sell or rent personal information.</p>
 <h2>Who helps us run the site</h2>
 <p>These services process data for us, each under its own privacy policy: Supabase (accounts and sign-in), Stripe
-(payments), Resend (account emails), Beehiiv (the newsletter), Google (Google sign-in and Google Analytics),
+(payments), Resend (account emails), Beehiiv (the newsletter), Google (Google sign-in and Google Analytics), Microsoft (Clarity),
 Cloudflare (the server that checks your plan and runs the site&rsquo;s background jobs) and GitHub (hosting the site).
 We share data with them only so they can do that work, and with anyone the law requires us to share it with.</p>
 <h2>Sportsbook links</h2>
@@ -95,8 +98,8 @@ We share data with them only so they can do that work, and with anyone the law r
 site is covered by its own privacy policy.</p>
 <h2>How long we keep it</h2>
 <p>We keep your account while it&rsquo;s open and delete it when you ask. Stripe keeps payment records as the law
-requires. Your newsletter email stays until you unsubscribe or ask us to delete it. Analytics are kept in Google
-Analytics&rsquo; standard retention period.</p>
+requires. Your newsletter email stays until you unsubscribe or ask us to delete it. Analytics are kept for Google
+Analytics&rsquo; and Microsoft Clarity&rsquo;s standard retention periods.</p>
 <h2>Your choices</h2>
 <ul>
 <li>Change your name or email address on your account page, and cancel Premium there anytime.</li>
