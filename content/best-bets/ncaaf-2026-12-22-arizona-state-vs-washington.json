@@ -13,10 +13,10 @@
  "summary": [
   "Arizona State and Washington meet in the Independence Bowl, Tuesday at 8:30 PM ET in Shreveport on ESPN.",
   "Arizona State's top two receivers, including Reed Harris (82 catches, 1,332 yards), are opting out.",
-  "The spread jumped from Washington -5.5 to -9.5: the market expects the Sun Devils to struggle to score."
+  "Arizona State's games have gone Under 4 straight at home, and the spread jumped from Washington -5.5 to -9.5."
  ],
- "take": "Arizona State is walking into this bowl short-handed where it hurts most. Reed Harris caught 82 balls for 1,332 yards and he's sitting out. Omarion Miller is out too. That's the top two receivers gone from an offense that already ranked outside the top 80 in points and got its coordinator fired after the season. Kenny Dillingham ended the year getting doubled up by Arizona.\n\nWashington is the opposite story. Jedd Fisch expects a full roster, Demond Williams Jr. is playing and coming back next year, and the Huskies closed with wins over Oregon and Indiana.\n\nWashington has been a slow starter all season, so I'm not laying the 1st half number. I'd rather bet on the Sun Devils not scoring. Give me the Arizona State 1st half team total Under 9.5 at plus money, and the full-game team total Under 20.5.",
- "angle": "### The Arizona State offense\n\nArizona State's 1st half team total is 9.5, with the Under at +105. Its full-game team total is 20.5, Under -120. The Sun Devils averaged 15.8 points in the 1st half this season with their top two receivers in the lineup.\n\n### What the market says\n\nThe full-game spread opened Washington -5.5 and is now -9.5, a 4-point move. The 1st half spread went from -5.5 to -6.5. The total dropped from 50.5 to 49.5. Every move points the same way: fewer points for Arizona State.\n\nWashington is 4-8 against the 1st quarter spread and 5-7 against the 1st half spread, which is why we're betting the Sun Devils' points and not the Huskies' side.",
+ "take": "Arizona State is walking into this bowl short-handed where it hurts most. Reed Harris caught 82 balls for 1,332 yards and he's sitting out. Omarion Miller is out too. That's the top two receivers gone from an offense that already ranked outside the top 80 in points and got its coordinator fired after the season. Kenny Dillingham ended the year getting doubled up by Arizona.\n\nThe Sun Devils weren't lighting it up with those guys. Their games went Under 4 straight at home, and they went Under in the 2nd half 4 straight.\n\nWashington is the opposite story. Jedd Fisch expects a full roster, Demond Williams Jr. is playing and coming back next year, and the Huskies closed with wins over Oregon and Indiana. But here's the thing: Washington has covered 7 straight 2nd halves. It figures teams out after halftime, which is why I'm not laying the 1st half number.\n\nI'd rather bet on the Sun Devils not scoring. Give me the Arizona State 1st half team total Under 9.5 at plus money, and the full-game team total Under 20.5.",
+ "angle": "### Our numbers\n\nArizona State's 1st half team total is 9.5, with the Under at +105. Its full-game team total is 20.5, Under -115. The Sun Devils averaged 15.8 points in the 1st half this season with their top two receivers in the lineup. Washington is 4-8 against the 1st quarter spread and 5-7 against the 1st half spread.\n\n### Trends and streaks\n\n- Arizona State has gone Under the full-game total 4 straight at home and Under the 2nd half total 4 straight.\n- Washington has covered the 2nd half spread 7 straight and the full-game spread 3 straight.\n- Teams facing a big favorite have gone Under their 1st quarter team total 304-215 (59%) across college football this season.\n\n### What's working against us\n\nArizona State covered its last 3 1st halves at home, with Harris and Miller on the field.\n\n### The market\n\nThe full-game spread opened Washington -5.5 and is now -9.5, a 4-point move. The total dropped from 50.5 to 49.5. Every move points the same way: fewer points for Arizona State.",
  "bets": [
   {
    "seg": "1h",
@@ -33,7 +33,7 @@
    "side": "away",
    "ou": "under",
    "line": 20.5,
-   "price": -120,
+   "price": -115,
    "u": 1
   }
  ],
@@ -45,7 +45,7 @@
  "team_pages": true,
  "drafted": {
   "model": "claude-opus-5-5",
-  "at": "2026-12-21T19:30:00Z",
+  "at": "2026-12-21T19:45:00Z",
   "bets": [
    {
     "seg": "1h",
@@ -62,7 +62,7 @@
     "side": "away",
     "ou": "under",
     "line": 20.5,
-    "price": -120,
+    "price": -115,
     "u": 1
    }
   ]

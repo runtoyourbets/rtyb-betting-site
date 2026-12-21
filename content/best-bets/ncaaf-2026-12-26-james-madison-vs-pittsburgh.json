@@ -13,10 +13,10 @@
  "summary": [
   "James Madison and Pittsburgh meet in the Fenway Bowl, Saturday at 2 PM ET in Boston on ESPN.",
   "James Madison won the 1st half outright 10 times in 12 and outscored teams 22.9 to 10.1 before halftime.",
-  "Pitt is down its starting center and right guard, two pass rushers with 29 pressures each, and its defensive coordinator."
+  "Pitt has failed to cover 3 straight and lost its finale 41-17; fading a team off a blowout covered 18-9 in ACC games."
  ],
- "take": "James Madison just dropped 66 on Coastal Carolina without its starting left tackle. This offense rolls, and JC Evans has been sharp since he took over at quarterback.\n\nPitt is a mess heading into this one. The starting center and right guard are in the portal. So are two edge rushers with 29 pressures apiece, a starting safety and a receiver. The defensive coordinator left for Arkansas. Pat Narduzzi doesn't even know who his quarterback is, and both top running backs missed the finale. That's a lot of holes on both sides of the ball.\n\nJMU wins the 1st half like it's a habit, 10 of 12 this season. Give me James Madison in the 1st half and the JMU team total Over 28.5.",
- "angle": "### How the 1st half plays\n\nJames Madison -3.5 in the 1st half is -102. The Dukes covered the 1st half spread 8-4 (67%), won the 1st half outright 10-2 and covered the 1st quarter spread 9-3. They averaged 11.1 points in the 1st quarter alone.\n\n### The James Madison offense\n\nJMU's team total is 28.5, Over -102. The Dukes averaged 41.2 points a game and went Over the 1st half total 8-4. Pitt allowed 23.1 points a game before losing half its pass rush and two offensive linemen.\n\nThe full-game spread moved from JMU -3.5 to -5.",
+ "take": "James Madison just dropped 66 on Coastal Carolina without its starting left tackle. This offense rolls, and JC Evans has been sharp since he took over at quarterback. The Dukes' 1st halves have gone Over 4 straight.\n\nPitt is a mess heading into this one. The starting center and right guard are in the portal. So are two edge rushers with 29 pressures apiece, a starting safety and a receiver. The defensive coordinator left for Arkansas. Pat Narduzzi doesn't even know who his quarterback is, and both top running backs missed the finale. The Panthers didn't cover any of their last 3, and they went Under their own team total in all 3. They're coming off a 41-17 loss to Cal, and teams in that spot have been a fade all year.\n\nJMU wins the 1st half like it's a habit, 10 of 12 this season. Give me James Madison in the 1st half and the JMU team total Over 28.5.",
+ "angle": "### Our numbers\n\nJames Madison -3.5 in the 1st half is -102. The Dukes covered the 1st half spread 8-4 (67%), won the 1st half outright 10-2 and covered the 1st quarter spread 9-3. They averaged 41.2 points a game and 11.1 in the 1st quarter alone. Pitt allowed 23.1 points a game before losing half its pass rush and two offensive linemen. JMU's team total is 28.5, Over -102.\n\n### Trends and streaks\n\n- James Madison has gone Over the 1st half total 4 straight and the full-game total 3 straight.\n- Pitt has failed to cover the 1st quarter, 2nd half and full-game spreads 3 straight, and gone Under its team total 3 straight.\n- In ACC games, fading a team off a blowout covered the full-game spread 18-9 (67%). Across college football, it's 142-78 (65%) in the 1st half.\n- Road favorites have won the 1st quarter 148-75 (66%) this season.\n\n### What's working against us\n\nPitt's 1st halves have gone Under 4 straight. And small underdogs have covered the 1st quarter spread 170-129 (57%) across college football.\n\n### The market\n\nThe full-game spread moved from JMU -3.5 to -5.",
  "bets": [
   {
    "seg": "1h",
@@ -44,7 +44,7 @@
  "team_pages": true,
  "drafted": {
   "model": "claude-opus-5-5",
-  "at": "2026-12-21T19:30:00Z",
+  "at": "2026-12-21T19:45:00Z",
   "bets": [
    {
     "seg": "1h",
