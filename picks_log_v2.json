@@ -8222,14 +8222,15 @@
    "sel": "lo",
    "sport": "nba",
    "start": "2026-12-20T23:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Rider",
     "Hot",
     "Road Weary"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.8696
   },
   "nba|401910154|1q|ml|away": {
    "against": 0,
@@ -13592,6 +13593,58 @@
    ],
    "tier": "B",
    "units": 0.9091
+  },
+  "ncaab|401911236|game|total|lo": {
+   "against": 0,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "nevada-wolf-pack",
+   "close": {
+    "line": 141.5,
+    "price": -105
+   },
+   "clv": 0.0,
+   "clv_line": 0.0,
+   "date": "2026-12-20",
+   "evidence": [
+    "E1",
+    "E1",
+    "E3",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401911236",
+   "home": "loyola-chicago-ramblers",
+   "id": "ncaab|401911236|game|total|lo",
+   "line": 141.5,
+   "lines": [
+    "LUC GAME total, season badge 73% (8-3) +4.26u",
+    "NEV GAME total, leans U 6 of 10",
+    "LUC GAME total, Last 10 70% (7-3) +3.35u"
+   ],
+   "mkt": "total",
+   "net": 5,
+   "other": null,
+   "pick": "Game Under 141.5",
+   "posted": "2026-12-20T05:07Z",
+   "price": -105,
+   "says": [
+    "LUC has gone Under in 8 of 11 this season (73%).",
+    "NEV has gone Under in 6 of 10 this season.",
+    "Matchup: both teams lean Under (Lockdown).",
+    "LUC has gone Under in 7 of its last 10 (70%)."
+   ],
+   "seg": "game",
+   "sel": "lo",
+   "sport": "ncaab",
+   "start": "2026-12-21T01:30Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Hot"
+   ],
+   "tier": "B"
   },
   "ncaab|401911243|game|total|hi": {
    "against": 0,
@@ -31828,6 +31881,59 @@
    ],
    "tier": "B",
    "units": -1.0
+  },
+  "nfl|401873138|1q|total|lo": {
+   "against": 0,
+   "agree": 4,
+   "align": "Aligned",
+   "away": "det",
+   "close": {
+    "line": 9.5,
+    "price": -105
+   },
+   "clv": 0.0,
+   "clv_line": 0.0,
+   "date": "2026-12-20",
+   "evidence": [
+    "E1",
+    "E4",
+    "E7",
+    "E8"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401873138",
+   "home": "min",
+   "id": "nfl|401873138|1q|total|lo",
+   "line": 9.5,
+   "lines": [
+    "DET 1Q total, leans U 9 of 13",
+    "DET 1Q total, 4 straight U",
+    "Due: league 1Q total lo 33% lately vs 50% season"
+   ],
+   "mkt": "total",
+   "net": 4,
+   "other": null,
+   "pick": "1Q Under 9.5",
+   "posted": "2026-12-21T01:17Z",
+   "price": -105,
+   "says": [
+    "DET has gone Under in the 1st quarter in 9 of 13 this season.",
+    "DET has gone Under in 4 straight 1st quarters.",
+    "Due: league-wide, 1st quarter Unders have hit 33% last week, against 50% on the season.",
+    "Season scoring averages project 7.4 in the 1st quarter, against a total of 9.5."
+   ],
+   "seg": "1q",
+   "sel": "lo",
+   "sport": "nfl",
+   "start": "2026-12-21T01:20Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Rider",
+    "Due"
+   ],
+   "tier": "B"
   },
   "nhl|2026020436|game|total|lo": {
    "against": 1,
