@@ -8616,6 +8616,112 @@
    ],
    "tier": "B"
   },
+  "nba|401910158|1q|total|lo": {
+   "against": 0,
+   "agree": 4,
+   "align": "Aligned",
+   "away": "ind",
+   "close": {
+    "line": 57.5,
+    "price": -112
+   },
+   "clv": -0.013,
+   "clv_line": -3.0,
+   "date": "2026-12-20",
+   "evidence": [
+    "E1",
+    "E3",
+    "E4",
+    "E6"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401910158",
+   "home": "lac",
+   "id": "nba|401910158|1q|total|lo",
+   "line": 54.5,
+   "lines": [
+    "IND 1Q total, leans U 17 of 27",
+    "IND 1Q total, Last 10 80% (8-2) +5.37u",
+    "IND 1Q total, 4 straight U"
+   ],
+   "mkt": "total",
+   "net": 4,
+   "other": null,
+   "pick": "1Q Under 54.5",
+   "posted": "2026-12-20T07:55Z",
+   "price": -118,
+   "says": [
+    "IND has gone Under in the 1st quarter in 17 of 27 this season.",
+    "IND has gone Under in the 1st quarter in 8 of its last 10 (80%).",
+    "IND has gone Under in 4 straight 1st quarters.",
+    "IND has gone Over in the 1st quarter in just 2 of 8 on 2+ days of rest."
+   ],
+   "seg": "1q",
+   "sel": "lo",
+   "sport": "nba",
+   "start": "2026-12-21T03:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Rider",
+    "Hot",
+    "Fresh"
+   ],
+   "tier": "B"
+  },
+  "nba|401910158|game|ml|away": {
+   "against": 0,
+   "agree": 4,
+   "align": "Aligned",
+   "away": "ind",
+   "close": {
+    "line": null,
+    "price": -185
+   },
+   "clv": 0.0308,
+   "date": "2026-12-20",
+   "evidence": [
+    "E4",
+    "E5",
+    "E1",
+    "E6"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "401910158",
+   "home": "lac",
+   "id": "nba|401910158|game|ml|away",
+   "line": null,
+   "lines": [
+    "LAC GAME ml, 6 straight L",
+    "League: Back road favorites 67% (116-56) +1.17u",
+    "LAC GAME ml, leans L 21 of 26"
+   ],
+   "mkt": "ml",
+   "net": 6,
+   "other": null,
+   "pick": "IND Game ML",
+   "posted": "2026-12-20T05:07Z",
+   "price": -162,
+   "says": [
+    "LAC has lost 6 straight games.",
+    "League trend: backing road favorites is 116-56 (67%) this season.",
+    "LAC has lost in 21 of 26 this season.",
+    "LAC has won in just 0 of 9 after crossing 2+ time zones."
+   ],
+   "seg": "game",
+   "sel": "away",
+   "sport": "nba",
+   "start": "2026-12-21T03:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider",
+    "Road Weary"
+   ],
+   "tier": "A"
+  },
   "nba|401937079|1h|ats|away": {
    "against": 0,
    "agree": 3,
@@ -45839,14 +45945,15 @@
    "sel": "hi",
    "sport": "nhl",
    "start": "2026-12-21T00:00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Over",
     "Hot",
     "Tired",
     "Road Weary"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "nhl|2026020581|game|ml|home": {
    "against": 2,
@@ -45894,13 +46001,14 @@
    "sel": "home",
    "sport": "nhl",
    "start": "2026-12-21T00:00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Hot",
     "Home Cooking"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nhl|2026020583|1p|total|hi": {
    "against": 0,
@@ -45947,14 +46055,15 @@
    "sel": "hi",
    "sport": "nhl",
    "start": "2026-12-21T00:00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Over",
     "Rider",
     "Hot",
     "Road Weary"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "nhl|2026020584|1p|total|hi": {
    "against": 0,

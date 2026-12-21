@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-21T02:33Z",
+ "fetched": "2026-12-21T02:53Z",
  "days": {
   "2026-12-20": [
    {
@@ -88,6 +88,23 @@
     }
    },
    {
+    "away": "NYR",
+    "home": "NYI",
+    "start": "2026-12-21T00:00:00.000Z",
+    "ag": {
+     "name": "Dylan Garand",
+     "status": "confirmed",
+     "news": "Garand will start on Long Island on Sunday.",
+     "src": "Andrew Crane"
+    },
+    "hg": {
+     "name": "Ilya Sorokin",
+     "status": "confirmed",
+     "news": "Sorokin will start vs. New York on Sunday.",
+     "src": "Stefen Rosner"
+    }
+   },
+   {
     "away": "ANH",
     "home": "EDM",
     "start": "2026-12-21T00:00:00.000Z",
@@ -119,23 +136,6 @@
      "status": "confirmed",
      "news": "Hellebuyck will start Sunday vs. the Predators.",
      "src": "Matthew Blittner"
-    }
-   },
-   {
-    "away": "NYR",
-    "home": "NYI",
-    "start": "2026-12-21T00:00:00.000Z",
-    "ag": {
-     "name": "Dylan Garand",
-     "status": "confirmed",
-     "news": "Garand will start on Long Island on Sunday.",
-     "src": "Andrew Crane"
-    },
-    "hg": {
-     "name": "Ilya Sorokin",
-     "status": "confirmed",
-     "news": "Sorokin will start vs. New York on Sunday.",
-     "src": "Stefen Rosner"
     }
    },
    {
