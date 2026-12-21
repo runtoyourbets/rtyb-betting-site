@@ -825,8 +825,7 @@ sport's cards, none: no section. Run It Back (front.rib_slots, run_it_back.cta e
 when last night's recap is live until 11:00 AM ET (Chris, Dec 21; was 10), then at the bottom (Home's strip; an arena's under Yesterday's Results)
 until the next recap. Home: the H1 two phrases a line with the tagline to its right (PRODUCT_LINE, "and much more"), phones
 "The 1st Period. The 1st Quarter." / "The 1st Half. The 1st Inning." at --fs-hero-pair (26px), no tagline; then The Slate,
-Picks, Streaks & Trends (one block, Streaks | Trends: front.st_block), Best Bets (only with 1+ live; under the selling blocks, Chris Dec 18:
-they're for search; arenas too, after Streaks & Trends), Yesterday's Best from
+Picks, Streaks & Trends (one block, Streaks | Trends: front.st_block), Yesterday's Best from
 midnight to noon then Yesterday's Results, Explore Run To Your Bets (front.explore / EXPLORE, canvas "Home · Explore" B: Parlays,
 Conferences (College Basketball for now), Futures Odds, Stats, RTYB 101, Line Moves (Chris, Dec 20: replaced Betting Guides); fixed words, no "New"; 3 a row, phones 2), the
 Run It Back strip. Home's sport pills are links to each arena (kind 'link', Chris Dec 18 evening: no filtering Home); The Big
@@ -840,6 +839,7 @@ Dec 19 (Chris): no switch anywhere. Home's sport pills are off ("users can find 
 with_game) and no Yesterday's Best (Home only). front.switch_bar returns only Run It Back (right of the row on Home; level
 with the intro on a sport page, LEAN_JS .hub-lede-row). Streaks and Trends are separate sections again (fv-pair, fv-trends).
 Home's Slate 3 on desktop, 2 on phones; Yesterday's Results all day on Home.
+Dec 21 (Chris): Best Bets sit right after The Slate on Home and every arena (only with 1+ live article; none: no section).
 
 ## vs East / vs West (Chris, Dec 12 ask, built Dec 20)
 
