@@ -25521,12 +25521,13 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-21T17:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Over",
     "Rider"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "ncaab|401925016|1h|total|hi": {
    "against": 0,
@@ -29463,12 +29464,13 @@
    "sel": "home",
    "sport": "ncaaf",
    "start": "2026-12-21T16:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Plus",
     "Rider"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "ncaaf|401932016|1h|ats|away": {
    "against": 0,
