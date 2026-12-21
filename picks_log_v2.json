@@ -8441,13 +8441,14 @@
    "sel": "lo",
    "sport": "nba",
    "start": "2026-12-21T01:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Under",
     "Hot",
     "Home Cooking"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "nba|401910157|1q|ats|home": {
    "against": 0,
@@ -46116,14 +46117,15 @@
    "sel": "hi",
    "sport": "nhl",
    "start": "2026-12-21T01:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Rider",
     "Hot",
     "Road Weary"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.5988
   }
  },
  "v": 2
