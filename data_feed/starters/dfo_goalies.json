@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-22T17:20Z",
+ "fetched": "2026-12-22T17:44Z",
  "days": {
   "2026-12-22": [
    {
@@ -127,9 +127,9 @@
     "start": "2026-12-23T01:00:00.000Z",
     "ag": {
      "name": "Stuart Skinner",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "likely",
+     "news": "Skinner is in the starter's crease at Winnipeg's morning skate.",
+     "src": "Mitchell Clinton"
     },
     "hg": {
      "name": "Juuse Saros",
