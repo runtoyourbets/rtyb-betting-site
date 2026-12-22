@@ -471,8 +471,8 @@ def leaders_block(d, root):
                                   f'({round(100 * z[1][0] / (z[1][0] + z[1][1]))}%) {_u(z[1][2])}</div>')
             cards += (f'<div class="rc-lc"><div class="rc-lh">{esc(names[mk])}</div>{line(best, "<span class=rc-tagb>Best</span>")}'
                       f'{line(worst, "<span class=rc-tagw>Worst</span>")}</div>')
-        if cards:
-            panes += _pane(uid, k, f'<div class="rc-lgrid">{cards}</div>')
+        if cards:   # 4 cards: one row of 4; 6: two rows of 3 (Chris, Dec 22: no empty space)
+            panes += _pane(uid, k, f'<div class="rc-lgrid rc-ln{cards.count(chr(60) + "div class=" + chr(34) + "rc-lc")}">{cards}</div>')
     if not panes:
         return ''
     return (f'<div class="rc-res rc-leaders">{_pills(uid, [z for z in segs if f"{uid}-{z[0]}" in panes])}{panes}'
@@ -958,6 +958,18 @@ def top25_block(d, root):
     return f'<div class="rc-box">{head}{lost}</div>'
 
 
+def awards_block(d, root):
+    """The off-season arena's Awards (offseason.awards: every market's pill, best and worst team), inside a season recap."""
+    try:
+        import offseason
+        doc = json.load(open(os.path.join(ROOT, d['_slug'], 'data.json'), encoding='utf-8'))
+        S = _sport_obj(d)
+        return offseason.awards(S, doc, root) if S else ''
+    except Exception as e:   # never stops the page
+        print(f'Recap awards skipped: {e!r}')
+        return ''
+
+
 def links_block(d, root):
     s = d['_slug']
     items = [('Best Bets', f'{s}/best-bets/'), ('Picks', f'{s}/picks/'), ('Parlays', f'{s}/parlays/'), ('Odds', f'{s}/odds/'),
@@ -1040,6 +1052,8 @@ def body_html(d, root):
             out.append(due_block(d, root))
         elif part in ('leaders', 'streaks', 'pitchers', 'dow', 'combos', 'facts', 'playoffs', 'bestbets', 'b2b', 'hot', 'top25', 'nrfi'):
             out.append(globals()[part + '_block'](d, root))
+        elif part == 'awards':   # The Run To Your Bets Awards, from the arena (Chris, Dec 22: "a perfect toggle")
+            out.append(awards_block(d, root))
         elif part == 'futures':   # the sport's futures box, the arenas' top 5 (Chris, Dec 22: "put the futures under there")
             import futures_pages
             out.append(futures_pages.hub_box((_sp(d) or {}).get('key'), root))
@@ -1073,7 +1087,10 @@ def crumbs(d, root):
             f'<a href="{root}{d["_slug"]}/recaps/">{esc(sports.seo_name(sp) if sp else d["_slug"])}</a> &rsaquo; {esc(tag(d))}</nav>')
 
 
-TOGGLE_JS = ('<script>document.querySelectorAll(".rc-res").forEach(function(w){w.addEventListener("click",function(e){'
+TOGGLE_JS = ('<script>document.querySelectorAll(".rc-body [data-tabs]").forEach(function(w){w.addEventListener("click",function(e){'
+             'var b=e.target.closest("[data-pick]");if(!b)return;w.querySelectorAll("[data-pick]").forEach(function(x){x.setAttribute("aria-pressed",x===b)});'
+             'w.querySelectorAll("[data-pane]").forEach(function(x){x.hidden=x.getAttribute("data-pane")!==b.getAttribute("data-pick")})})});'
+             'document.querySelectorAll(".rc-res").forEach(function(w){w.addEventListener("click",function(e){'
              'var v=e.target.closest("[data-rcv]");if(v){w.setAttribute("data-v",v.getAttribute("data-rcv"));w.querySelectorAll("[data-rcv]").forEach(function(x){x.setAttribute("aria-pressed",x===v)});return}'
              'var b=e.target.closest("[data-rcs]");if(!b)return;w.querySelectorAll("[data-rcs]").forEach(function(x){x.setAttribute("aria-pressed",x===b)});'
              'w.querySelectorAll("[data-rcp]").forEach(function(x){x.hidden=x.getAttribute("data-rcp")!==b.getAttribute("data-rcs")})})})</script>')

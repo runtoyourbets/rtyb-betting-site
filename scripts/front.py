@@ -2780,7 +2780,7 @@ def off_sections(sport, st, now_utc, root):
         return f'<div class="{cls}">{html}</div>' if html else ''
     return ('<div class="fv fv-off">' + box('fv-cd', b['countdown']) + box('fv-champ', b['champions'])
             + box('fv-rcx', recaps_row(now_utc, root, sport.sp, hub=True))   # the Season in Review lives here between seasons (Chris, Dec 21)
-            + box('fv-motd', b['best']) + box('fv-pair', b['review']) + box('fv-trends', b['awards'])
+            + box('fv-trends', b['awards'])   # no Best Bet of Last Season or Season in Review: the recap covers it (Chris, Dec 22)
             + box('fv-results', b['guide']) + box('fv-tab', b['tab']) + f'</div>{FRONT_JS}')
 
 
