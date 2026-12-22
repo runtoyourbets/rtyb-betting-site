@@ -822,7 +822,7 @@ front.recaps_row, template.html .rcx-*): a Betting Recaps section after Yesterda
 arena under Champions, where its Season in Review lives). Always exactly one Run It Back card (the newest live night in the last
 7 days, sky blue, the night's sports as chips; an arena only when that night had the sport, opened at #{slug}), then photo cards:
 Home each sport's newest recap, NFL first, then the rest by date, 4 shown then More (7 in all); an arena the sport's 3 newest.
-4 across on a computer, 1-2 cards lie on their side (no empty half), 2x2 on phones. Nothing live: no section.
+4 across on a computer, every card the same shape however many there are (Chris, Dec 22: no cards on their side), 2x2 on phones. Nothing live: no section.
 The recap page's photo floats right of the opening text (Chris, Dec 21: "float to the right is better"): from 760px, 42% wide up to 380px; boxes, tables and headings start under it; phones: the screen's width.
 Weekly blocks (Chris, Dec 22: "team of the week... back-to-backs... streaks going into this week... top 25... anytime one of my
 best bets wins"): [[bestbets]] (the sport's live Best Bets that won that week, wins only, no record; linked), [[b2b]] (the second
