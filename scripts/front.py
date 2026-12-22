@@ -2904,6 +2904,49 @@ def hub_parlays(S, now_utc, root):
         return ''
 
 
+def home_parlays(S, now_utc, root):
+    """Today's Parlays on Home (Chris, Dec 22: right after Today's Picks): the multi-sport parlays, every sport's picks
+    together (parlays.multi), the /parlays/ hub's three (Anchor, Trifecta, Game Script); the day's open ones for guests
+    and free accounts, the rest Premium stand-ins (bundle home/teams/hubparlays). Fewer than 2 legs: no section."""
+    if not sports.PICKS_LIVE or not S:
+        return ''
+    try:
+        import best_bets
+        import parlay_hub
+        import parlays
+        import picks_pages
+        import picks_v2
+        import premium
+        try:
+            with open(picks_v2.log_path(), encoding='utf-8') as f:
+                log = json.load(f)
+        except (OSError, ValueError):
+            log = {}
+        leans = picks_pages.todays(log, now_utc, S)
+        arts = [a for a in best_bets.load() if best_bets.is_live(a, now_utc)]
+        per = []
+        for sport in S.values():
+            if sport.key not in parlays.SPORTS:
+                continue
+            ls = parlays.legs_today(sport, leans.get(sport.key) or [], [a for a in arts if a.get('sport') == sport.key], now_utc)
+            if ls:
+                per.append((sport, ls))
+        if sum(len(ls) for _, ls in per) < 2:
+            return ''
+        cards = (parlays.multi(per, now_utc) or {}).get('all') or {}
+        if not cards:
+            return ''
+        items = {}
+        g, total = parlay_hub.grid(None, cards, 'multi-home', index_day(now_utc), items, 'multi-sport')
+        premium.write_bundle('home/teams', 'hubparlays', {k: v.replace('__ROOT__/', root or './') for k, v in items.items()})
+        return (f'<section class="fr-sec" id="fv-parlays"><div class="fr-head"><h2>Today&rsquo;s Parlays</h2>'
+                f'<span class="fr-sub">Every leg is one of our picks</span></div>{g.replace("__ROOT__/", root or "./")}'
+                f'<div class="fr-links">{more_link(f"{root}parlays/", "All Parlays")}</div></section>')
+    except Exception as e:   # noqa: BLE001  a parlay hiccup never takes Home down
+        print(f'home parlays: {e}')
+        return ''
+
+
 def sections(S, now_utc, root='', hub=False, learn=''):
     """The front page, home and every hub (a hub: that sport only), six
     slots in this order on phones; desktop places them by grid area
@@ -2973,6 +3016,7 @@ def sections(S, now_utc, root='', hub=False, learn=''):
                 + box('fv-bb', best_bets_row(S, now_utc, root, hub))   # right after The Slate (Chris, Dec 21: closer to the top; none live: no section)
                 + box('fv-ps', _strip(S, now_utc, root))
                 + box('fv-picks', picks_row(S, now_utc, root, hub))
+                + box('fv-parlays', home_parlays(S, now_utc, root))   # Today's Parlays, right after Picks (Chris, Dec 22)
                 + box('fv-pair', pair) + box('fv-trends', trends_html)   # The Big Numbers and Top Moves stay on the arenas and Odds pages (Chris, Dec 18)
                 # Yesterday's Results all day, with its sport and segment pills (Chris, Dec 19; was Yesterday's Best until noon)
                 + box('fv-results', _no_rib(yesterdays_results(S, yday, root, hub), rcx_home))

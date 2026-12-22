@@ -926,6 +926,9 @@ Dec 19 (Chris): no switch anywhere. Home's sport pills are off ("users can find 
 with_game) and no Yesterday's Best (Home only). front.switch_bar returns only Run It Back (right of the row on Home; level
 with the intro on a sport page, LEAN_JS .hub-lede-row). Streaks and Trends are separate sections again (fv-pair, fv-trends).
 Home's Slate 3 on desktop, 2 on phones; Yesterday's Results all day on Home.
+Dec 22 (Chris): Home gets Today's Parlays right after Today's Picks (front.home_parlays: the multi-sport parlays, parlays.multi over
+every in-season sport's legs, the hub's three via parlay_hub.grid; guests 1 open, free 2, the rest Premium stand-ins, bundle
+home/teams/hubparlays, access_client premiumFill maps "/" to it; fewer than 2 legs: no section; All Parlays to /parlays/).
 Dec 21 (Chris): Best Bets sit right after The Slate on Home and every arena (only with 1+ live article; none: no section).
 
 ## vs East / vs West (Chris, Dec 12 ask, built Dec 20)

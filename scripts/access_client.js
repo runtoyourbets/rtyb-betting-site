@@ -1052,6 +1052,7 @@
     if (!m && /^\/parlays\/?(?:index\.html)?$/.test(location.pathname)) m = [0, 'hub/teams/parlays'];   // the Parlays index: each sport's few
     var ar = location.pathname.match(/^\/([a-z0-9-]+)\/?(?:index\.html)?$/);
     if (!m && ar && document.getElementById('fv-parlays')) m = [0, ar[1] + '/teams/hubparlays'];   // an arena's Today's Parlays (Chris, Dec 18)
+    if (!m && /^\/(?:index\.html)?$/.test(location.pathname) && document.getElementById('fv-parlays')) m = [0, 'home/teams/hubparlays'];   // Home's Today's Parlays (Chris, Dec 22)
     if (!m) return;
     var st = readSess();
     if (!SESS && (!st || !st.expires_at || st.expires_at * 1000 < Date.now() + 60000)) return;   // syncPlan refreshes the sign-in first, then calls again
