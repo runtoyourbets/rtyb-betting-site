@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-22T16:40Z",
+ "fetched": "2026-12-22T16:57Z",
  "days": {
   "2026-12-22": [
    {
@@ -8,9 +8,9 @@
     "start": "2026-12-23T00:00:00.000Z",
     "ag": {
      "name": "Connor Hellebuyck",
-     "status": "likely",
-     "news": "Hellebuyck is in the starter's crease at New Jersey's morning skate on Tuesday.",
-     "src": "Amanda Stein"
+     "status": "confirmed",
+     "news": "Hellebuyck will start in New York on Tuesday.",
+     "src": "Kristy Flannery"
     },
     "hg": {
      "name": "Joonas Korpisalo",
@@ -24,10 +24,10 @@
     "home": "CBJ",
     "start": "2026-12-23T00:00:00.000Z",
     "ag": {
-     "name": "Jakub Dobes",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "name": "Jacob Fowler",
+     "status": "confirmed",
+     "news": "Fowler will start in Columbus on Tuesday.",
+     "src": "Montreal Canadiens"
     },
     "hg": {
      "name": "Jet Greaves",
@@ -133,9 +133,9 @@
     },
     "hg": {
      "name": "Juuse Saros",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Saros will start vs. Winnipeg on Tuesday.",
+     "src": "Alex Daugherty"
     }
    },
    {
