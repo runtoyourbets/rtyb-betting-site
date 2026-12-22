@@ -4631,6 +4631,21 @@
   .rc-ct { font-family: var(--ff-display); font-size: var(--fs-section); font-weight: var(--fw-section); line-height: 1.15; color: var(--text); }
   .rc-cd { font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); line-height: 1.45; color: var(--text-muted); }
   .rc-hub, .rc-hub ~ * { max-width: 1180px; }
+  .rc-h2t { margin: 0 0 8px; font-family: var(--ff-display); font-size: var(--fs-section); font-weight: var(--fw-title); line-height: 1.15; color: var(--text); text-transform: none; }   /* the story under the H1 (Chris, Dec 22) */
+  .rc-tg { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
+  .rc-tg .seg-toggle { margin: 0; }
+  .rc-pc { color: var(--text-muted); }
+  .rc-pc.rc-g { color: var(--good); }
+  .rc-pc.rc-r { color: var(--bad); }
+  .rc-pu .tm-u { display: none; }
+  .rc-lr2 { margin-top: -4px; }
+  .rc-body .fu-hubbox { border: 0; padding: 0; margin: 12px 0 0; }   /* the futures box inside a recap: Up next is its heading */
+  .rc-body .fu-hubbox .fr-head { display: none; }
+  .rc-po thead th[scope="colgroup"] { text-align: center; }
+  @media (max-width: 640px) { .rc-po .rc-pc { display: none; } .rc-po th, .rc-po td { padding: 8px 4px; } }
+  @media (max-width: 640px) { .rc-due .rc-pc { display: block; } .rc-due th, .rc-due td { padding: 8px 4px; } }   /* 5 columns on a phone: the % under the record */
+  .rc-pu[data-v="u"] .tm-u { display: inline; }
+  .rc-pu[data-v="u"] .rc-pc { display: none; }
   .rc-h1 { margin: 0 0 10px; font-family: var(--ff-display); font-size: var(--fs-title); font-weight: var(--fw-title); line-height: 1.05; color: var(--text); }
   .rc-body h2 { margin: 1.5em 0 0.4em; padding-top: 20px; border-top: 1px solid var(--border-soft); font-family: var(--ff-display); font-size: var(--fs-ab-h); font-weight: var(--fw-title); line-height: 1.1; color: var(--accent-purple-text); }
   .rc-body li { margin: 0 0 0.4em; }
@@ -4641,7 +4656,7 @@
   .rc-fl { display: flex; flex-direction: column; gap: 8px; }
   .rc-ft { font-family: var(--ff-display); font-size: var(--fs-title); font-weight: var(--fw-title); line-height: 1.05; color: var(--text); }
   .rc-go { font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-team); color: var(--accent-purple-text); }
-  .rc-stats { display: grid; grid-template-columns: 1fr 1fr; gap: var(--cell-gap); }
+  .rc-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--cell-gap); }   /* 3 tiles on one row on a computer */
   .rc-stat { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 64px; padding: 8px; background: var(--cell); border-radius: var(--cell-radius); }
   .rc-sv { font-family: var(--ff-body); font-size: var(--fs-section); font-weight: var(--fw-num); color: var(--text); }
   .rc-sl { font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: 0.6px; color: var(--text-muted); }
@@ -4675,7 +4690,7 @@
   /* the photo floats right with the text beside it (Chris, Dec 21: "float to the right is better"); boxes, tables and headings
      start under it; phones: the screen's width */
   @media (min-width: 760px) {
-    .rc-page picture:has(> .rc-img), .rc-page > .rc-img { float: right; width: 42%; max-width: 380px; margin: 6px 0 14px 24px; }
+    .rc-page picture:has(> .rc-img), .rc-page > .rc-img { float: left; width: 42%; max-width: 380px; margin: 6px 24px 14px 0; }   /* left (Chris, Dec 22) */
     .rc-page picture:has(> .rc-img) { display: block; }
     .rc-page picture:has(> .rc-img) .rc-img { margin: 0; height: auto; aspect-ratio: 1200 / 630; }
     .rc-body { margin-top: 18px; }
@@ -4701,8 +4716,6 @@
   .rc-sd, .rc-sn { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
   .rc-pn { font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); color: var(--text); }
   .rc-combos { grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 12px 0 8px; }
-  .rc-dow td.rc-hi { background: var(--win-bg); }
-  .rc-dow td.rc-lo { background: var(--loss-bg); }
   .rc-po tr.rc-champ th, .rc-po tr.rc-champ td { background: var(--push-dim); }
   .rc-po th[scope="row"] { white-space: nowrap; }
   .rc-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--cell-gap); margin: 12px 0 8px; }
@@ -4984,11 +4997,7 @@
      with its photo; 4 across on a computer (More opens up to 7), 2x2 on phones; 1-2 cards lie on their side (no empty half) */
   .rcx-hd { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
   .rcx-all { font-size: var(--fs-price); color: var(--accent); text-decoration: none; white-space: nowrap; }
-  .rcx-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-  .rcx-grid.rcx-n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .rcx-grid.rcx-n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .rcx-grid.rcx-n1 { grid-template-columns: minmax(0, 1fr); }
-  .rcx-grid.rcx-n1 .rcx-img { width: 40%; max-width: 480px; }
+  .rcx-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }   /* every card the same shape and size, however many (Chris, Dec 22) */
   .rcx-card { display: flex; flex-direction: column; padding: 0; overflow: hidden; text-decoration: none; color: var(--text); }
   .rcx-card[hidden] { display: none !important; }
   .rcx-card:hover { text-decoration: none; }
@@ -5015,16 +5024,9 @@
   .rcx-d { display: none; }   /* no summary on the cards (Chris, Dec 22: too small) */
   .rcx-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; }   /* All recaps at the bottom left (Chris, Dec 22) */
   .rcx-go-rib { color: var(--rib-text); }
-  .rcx-grid:is(.rcx-n1, .rcx-n2) .rcx-card { flex-direction: row; }
-  .rcx-grid:is(.rcx-n1, .rcx-n2) .rcx-img { width: 46%; flex: none; aspect-ratio: auto; min-height: 150px; }
-  .rcx-grid:is(.rcx-n1, .rcx-n2) .rcx-ribimg { border-bottom: 0; border-right: 1px solid var(--rib); }
   .rcx-more { text-align: center; margin-top: 14px; }
   @media (max-width: 640px) {
-    .rcx-grid, .rcx-grid.rcx-n3, .rcx-grid.rcx-n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    .rcx-grid.rcx-n1 .rcx-img { max-width: none; }
-    .rcx-grid:is(.rcx-n1, .rcx-n2) .rcx-card { flex-direction: column; }
-    .rcx-grid:is(.rcx-n1, .rcx-n2) .rcx-img { width: auto; aspect-ratio: 1200 / 630; min-height: 0; }
-    .rcx-grid:is(.rcx-n1, .rcx-n2) .rcx-ribimg { border-right: 0; border-bottom: 1px solid var(--rib); }
+    .rcx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     .rcx-b { padding: 10px; }
     .rcx-d, .rcx-chips { display: none; }
     .rcx-t { font-size: var(--fs-price); white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
@@ -5652,6 +5654,7 @@
   .gd-pill { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 14px 6px 6px; border: 1px solid var(--card-border); border-radius: 999px; background: var(--panel); color: var(--text); text-decoration: none; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); box-sizing: border-box; }
   .gd-pill:hover { border-color: var(--accent); }
   .gd-pill .gd-tile { width: 30px; height: 30px; border-radius: 999px; }
+  .gd-pill:not(:has(.gd-tile)) { padding-left: 14px; justify-content: center; }   /* a pill with no icon tile: the text centered (Chris, Dec 22) */
   .gd-ex { margin: 4px 0 18px; }
   .gd-ex-h { margin: 0 0 10px; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: var(--ls-label); color: var(--text-muted); }
   .gd-ex-cells { display: grid; gap: var(--cell-gap); }

@@ -18522,12 +18522,13 @@
    "sel": "lo",
    "sport": "ncaab",
    "start": "2026-12-22T18:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Home Cooking"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.9091
   },
   "ncaab|401918981|1h|total|hi": {
    "against": 0,
@@ -24007,14 +24008,15 @@
    "sel": "lo",
    "sport": "ncaab",
    "start": "2026-12-22T18:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Rider",
     "Hot",
     "Home Cooking"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.9091
   },
   "ncaab|401921828|1h|total|lo": {
    "against": 0,
