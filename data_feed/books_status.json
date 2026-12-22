@@ -81,7 +81,7 @@
   "20": {
    "coverage": {
     "nba": 98,
-    "ncaab": 89,
+    "ncaab": 88,
     "ncaaf": 100,
     "nfl": 100,
     "nhl": 100
@@ -184,11 +184,11 @@
   },
   "betonlineag": {
    "coverage": {
-    "nba": 100,
-    "ncaab": 62,
-    "ncaaf": 83,
+    "nba": 95,
+    "ncaab": 49,
+    "ncaaf": 67,
     "nfl": 100,
-    "nhl": 100
+    "nhl": 80
    },
    "group": "Offshore",
    "last_seen": "2026-12-22",

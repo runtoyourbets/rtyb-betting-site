@@ -13776,6 +13776,58 @@
    "tier": "A",
    "units": -1.0
   },
+  "ncaab|401909769|1h|ats|away": {
+   "against": 0,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "north-dakota-fighting-hawks",
+   "close": {
+    "line": 11.5,
+    "price": -110
+   },
+   "clv": 0.0116,
+   "clv_line": 0.0,
+   "date": "2026-12-22",
+   "evidence": [
+    "E1",
+    "E1",
+    "E3",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401909769",
+   "home": "colorado-buffaloes",
+   "id": "ncaab|401909769|1h|ats|away",
+   "line": 11.5,
+   "lines": [
+    "COLO 1H ats, season badge 25% (3-9) +5.32u",
+    "UND 1H ats, leans W 8 of 13",
+    "COLO 1H ats, Last 10 30% (3-7) +3.41u"
+   ],
+   "mkt": "ats",
+   "net": 5,
+   "other": null,
+   "pick": "UND 1H Spread +11.5",
+   "posted": "2026-12-22T05:15Z",
+   "price": -105,
+   "says": [
+    "COLO has covered the 1st-half spread in just 3 of 12 this season (25%).",
+    "UND has covered the 1st-half spread in 8 of 13 this season.",
+    "Matchup: UND usually covers the 1st half and COLO usually doesn't (Mismatch).",
+    "COLO has covered the 1st-half spread in just 3 of its last 10 (30%)."
+   ],
+   "seg": "1h",
+   "sel": "away",
+   "sport": "ncaab",
+   "start": "2026-12-22T20:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Hot"
+   ],
+   "tier": "B"
+  },
   "ncaab|401909780|1h|ats|away": {
    "against": 0,
    "agree": 3,
