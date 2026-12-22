@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-22T17:44Z",
+ "fetched": "2026-12-22T18:13Z",
  "days": {
   "2026-12-22": [
    {
@@ -110,9 +110,9 @@
     "start": "2026-12-23T01:00:00.000Z",
     "ag": {
      "name": "Anton Forsberg",
-     "status": "likely",
-     "news": "Forsberg is expected to start in Minnesota on Tuesday.",
-     "src": "Zach Dooley"
+     "status": "confirmed",
+     "news": "Forsberg will start in Minnesota on Tuesday.",
+     "src": "Heather Rule"
     },
     "hg": {
      "name": "Jesper Wallstedt",
@@ -144,9 +144,9 @@
     "start": "2026-12-23T01:00:00.000Z",
     "ag": {
      "name": "Dustin Wolf",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Wolf will start in Dallas on Tuesday.",
+     "src": "Derek Wills"
     },
     "hg": {
      "name": "Jake Oettinger",
@@ -184,9 +184,9 @@
     },
     "hg": {
      "name": "Philipp Grubauer",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "likely",
+     "news": "Grubauer is in the starter's crease at Seattle's morning skate.",
+     "src": "Mike Benton"
     }
    }
   ],
