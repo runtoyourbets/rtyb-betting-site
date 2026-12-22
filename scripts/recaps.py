@@ -120,11 +120,35 @@ FLIP = {'W': 'L', 'L': 'W'}
 def tally(xs, s, ml=False):
     """{su_fav, su_home, ats_fav, ats_home, ou}: Counters of W / L / T (from the favorite's or home team's side)."""
     c = {k: Counter() for k in ('su_fav', 'su_home', 'ats_fav', 'ats_home', 'ou', 'rfav_ats', 'hdog_ats', 'hdog_su', 'hfav_ats', 'rfi')}
+    c['u'] = Counter()   # each row's units from its first side (favorite, home, Over, YRFI) at the posted price
     for x in xs:
         r = _seg(x, s)
         if not r:
             continue
         hl = _home_line(x, s, ml)
+        uu = r.get('u') or {}
+        su_u, ats_u, tot_u, rfi_u = (uu.get('su') or [0, 0]), (uu.get('ats') or [0, 0]), (uu.get('tot') or [0, 0]), (uu.get('rfi') or [0, 0])
+        if r.get('rfi') in ('Y', 'N'):
+            c['u']['rfi'] += rfi_u[0]
+        if r.get('su') in ('W', 'L', 'T'):
+            c['u']['su_home'] += su_u[1]
+        if r.get('ats') in ('W', 'L', 'P'):
+            c['u']['ats_home'] += ats_u[1]
+        if r.get('tot') in ('O', 'U', 'P'):
+            c['u']['ou'] += tot_u[0]
+        if hl:
+            fh = hl < 0
+            if r.get('su') in ('W', 'L', 'T'):
+                c['u']['su_fav'] += su_u[1] if fh else su_u[0]
+                if not fh:
+                    c['u']['hdog_su'] += su_u[1]
+            if r.get('ats') in ('W', 'L', 'P'):
+                c['u']['ats_fav'] += ats_u[1] if fh else ats_u[0]
+                if fh:
+                    c['u']['hfav_ats'] += ats_u[1]
+                else:
+                    c['u']['rfav_ats'] += ats_u[0]
+                    c['u']['hdog_ats'] += ats_u[1]
         if r.get('rfi') in ('Y', 'N'):
             c['rfi'][r['rfi']] += 1
         su_h, ats_h = FLIP.get(r.get('su'), r.get('su')), FLIP.get(r.get('ats'), r.get('ats'))
@@ -158,6 +182,23 @@ def pct(cn, a='W', b='L'):
 def rec(cn, a='W', b='L'):
     t = cn.get('T', 0) + cn.get('P', 0)
     return f"{cn.get(a, 0):,}-{cn.get(b, 0):,}" + (f"-{t:,}" if t else '')
+
+
+def pu_cell(cn, a, b, units):
+    """A record cell (Chris, Dec 22): the record, then its % in parentheses (green 53%+, red 47% and under) or, under the
+    Units pill, the units at the posted price."""
+    if not sum(cn.values()):
+        return '<td>-</td>'
+    n = cn.get(a, 0) + cn.get(b, 0)
+    p = round(100 * cn.get(a, 0) / n) if n else None
+    tone = '' if p is None else ' rc-g' if p >= 53 else ' rc-r' if p <= 47 else ''
+    pc = f' <span class="rc-pc{tone}">({p}%)</span>' if p is not None else ''
+    return f'<td><span class="nw">{rec(cn, a, b)}</span>{pc} {_u(units)}</td>'
+
+
+def pu_toggle(uid):
+    return (f'<div class="seg-toggle rc-vt" role="group" aria-label="Show"><button type="button" class="seg-btn" data-rcv="p" aria-pressed="true">%</button>'
+            f'<button type="button" class="seg-btn rc-ubtn" data-rcv="u" aria-pressed="false">Units</button></div>')
 
 
 ROWS = [('Straight Up: Favorites-Underdogs', 'su_fav', 'W', 'L'), ('Straight Up: Home-Away', 'su_home', 'W', 'L'),
@@ -201,21 +242,22 @@ def results_block(d):
     post = [x for x in season if x.get('post')]
     uid = f"rc{slot(d)}"
     segs = [(k, n) for k, n in SEGS if any(_seg(x, k) for x in week)]
-    pills = ''.join(f'<button type="button" class="seg-btn" data-rcs="{uid}-{k}" aria-pressed="{"true" if k == "game" else "false"}">{esc(n)}</button>'
+    on = segs[0][0] if segs else 'game'   # opens on the first segment (Chris, Dec 22)
+    pills = ''.join(f'<button type="button" class="seg-btn" data-rcs="{uid}-{k}" aria-pressed="{"true" if k == on else "false"}">{esc(n)}</button>'
                     for k, n in segs)
     cols = ([('Regular Season', week)] + ([('Postseason', post)] if post else [])) if kind else [(f'Week {d["week"]}', week), ('Season', season)]
     boxes = ''
     for k, n in segs:
         ts = [tally(g, k, ml) for _, g in cols]
-        rows = ''.join(f'<tr><th scope="row">{esc(words(d, lab))}</th>' + ''.join(f'<td>{rec(t[key], a, b) if sum(t[key].values()) else "-"}</td>' for t in ts) + '</tr>'
+        rows = ''.join(f'<tr><th scope="row">{esc(words(d, lab))}</th>' + ''.join(pu_cell(t[key], a, b, t['u'][key]) for t in ts) + '</tr>'
                        for lab, key, a, b in ROWS if any(sum(t[key].values()) for t in ts))
         head = ''.join(f'<th scope="col">{esc(c)}</th>' for c, _ in cols)
-        boxes += (f'<div data-rcp="{uid}-{k}"{"" if k == "game" else " hidden"}><table class="rc-tab"><thead><tr><th scope="col">{esc(n)}</th>'
+        boxes += (f'<div data-rcp="{uid}-{k}"{"" if k == on else " hidden"}><table class="rc-tab"><thead><tr><th scope="col">{esc(n)}</th>'
                   f'{head}</tr></thead><tbody>{rows}</tbody></table></div>')
     note = (f'The {esc(season_word(_sp(d), str(d["season"])))} season, every lined game.' if kind
             else f'Week {esc(d["week"])} and the season through it.')
-    return (f'<div class="rc-res"><div class="seg-toggle" role="group" aria-label="Segment">{pills}</div>{boxes}'
-            f'<p class="rc-note">{note} Ties and pushes are the third number.</p></div>')
+    return (f'<div class="rc-res rc-pu"><div class="rc-tg"><div class="seg-toggle" role="group" aria-label="Segment">{pills}</div>{pu_toggle(uid)}</div>{boxes}'
+            f'<p class="rc-note">{note} Ties and pushes are the third number. Units: 1 unit a bet at the posted price, from the first side named.</p></div>')
 
 
 def _sport_obj(d):
@@ -270,15 +312,16 @@ def season_block(d, root):
         return ''
     uid = f"rcs{slot(d)}"
     segs = [(k, n) for k, n in SEGS if any(_seg(x, k) for x in season)]
+    on = segs[0][0] if segs else 'game'
     panes = ''
     for k, n in segs:
         c = tally(season, k, is_ml(d))
-        rows = ''.join(f'<tr><th scope="row">{esc(words(d, lab))}</th><td>{rec(c[key], a, b)}</td><td>{pct(c[key], a, b).strip(" ()") or "-"}</td></tr>'
+        rows = ''.join(f'<tr><th scope="row">{esc(words(d, lab))}</th>{pu_cell(c[key], a, b, c["u"][key])}</tr>'
                        for lab, key, a, b in SEASON_ROWS + [('YRFI-NRFI', 'rfi', 'Y', 'N')] if sum(c[key].values()))
-        panes += _pane(uid, k, f'<table class="rc-tab rc-pct"><thead><tr><th scope="col">{esc(n)}</th><th scope="col">Record</th>'
-                               f'<th scope="col">Win %</th></tr></thead><tbody>{rows}</tbody></table>')
+        panes += _pane(uid, k, f'<table class="rc-tab rc-pct"><thead><tr><th scope="col">{esc(n)}</th><th scope="col">Season</th>'
+                               f'</tr></thead><tbody>{rows}</tbody></table>', on)
     sp = _sp(d)
-    return (f'<div class="rc-res">{_pills(uid, segs)}{panes}<p class="rc-note">{len(season)} games this season. '
+    return (f'<div class="rc-res rc-pu"><div class="rc-tg">{_pills(uid, segs, on)}{pu_toggle(uid)}</div>{panes}<p class="rc-note">{len(season)} games this season. '
             f'<a href="{root}{d["_slug"]}/stats/">View more {esc(sports.seo_name(sp) if sp else "")} stats &rarr;</a></p></div>')
 
 
@@ -295,7 +338,8 @@ def weeks_of(d, xs):
 
 
 def due_block(d, root):
-    """Due Factor (Chris, Dec 21: "same thing with the Due Factor"): the last 5 weeks, which side won each, by segment."""
+    """Due Factor (Chris, Dec 22): the last 5 weeks by number, every market from its first side (Home, Favorites ML,
+    Favorites ATS, Over); green when that side took the week, red when it lost it."""
     _, season = numbers(d)
     if d.get('kind'):
         return ''
@@ -304,23 +348,34 @@ def due_block(d, root):
         return ''
     uid = f"rcd{slot(d)}"
     segs = [(k, n) for k, n in SEGS if any(_seg(x, k) for x in season)]
+    on = segs[0][0] if segs else 'game'
+    ml = is_ml(d)
+    cols = [('Home', 'su_home', 'W', 'L'), ('Favorites ML', 'su_fav', 'W', 'L')] + ([] if ml else [(words(d, 'Favorites ATS'), 'ats_fav', 'W', 'L')]) + [('Over', 'ou', 'O', 'U')]
 
-    def cell(cn, a, b, wa, wb):
-        if cn.get(a, 0) == cn.get(b, 0):
-            return f'<td>{rec(cn, a, b)}</td>'
-        win = cn.get(a, 0) > cn.get(b, 0)
-        return f'<td class="{"res-win" if win else "res-loss"}">{rec(cn, a, b)}<span class="rc-dw">{wa if win else wb}</span></td>'
+    def cell(cn, a, b):
+        if not sum(cn.values()):
+            return '<td>-</td>'
+        n = cn.get(a, 0) + cn.get(b, 0)
+        p = f' <span class="rc-pc">({round(100 * cn.get(a, 0) / n)}%)</span>' if n else ''
+        cls = '' if cn.get(a, 0) == cn.get(b, 0) else ' class="res-win"' if cn.get(a, 0) > cn.get(b, 0) else ' class="res-loss"'
+        return f'<td{cls}><span class="nw">{rec(cn, a, b)}</span>{p}</td>'
     panes = ''
     for k, n in segs:
         rows = ''
         for lab, g in wk:
-            c = tally(g, k, is_ml(d))
-            rows += (f'<tr><th scope="row">{esc(lab)}</th>{cell(c["ats_fav"], "W", "L", "Favorites", "Underdogs")}'
-                     f'{cell(c["ou"], "O", "U", "Over", "Under")}</tr>')
-        panes += _pane(uid, k, f'<table class="rc-tab rc-due"><thead><tr><th scope="col">{esc(n)}</th><th scope="col">Favorites ATS</th>'
-                               f'<th scope="col">Over-Under</th></tr></thead><tbody>{rows}</tbody></table>')
-    return (f'<div class="rc-res">{_pills(uid, segs)}{panes}<p class="rc-note">Green: favorites or the Over took the week. Red: underdogs or the Under. '
-            f'<a href="{root}{d["_slug"]}/due-factor/">View the Due Factor &rarr;</a></p></div>')
+            c = tally(g, k, ml)
+            if not any(sum(c[key].values()) for _, key, _a, _b in cols):
+                continue
+            rows += f'<tr><th scope="row">{esc(lab.replace("Week ", ""))}</th>' + ''.join(cell(c[key], a, b) for _, key, a, b in cols) + '</tr>'
+        if rows:
+            head = ''.join(f'<th scope="col">{esc(t)}</th>' for t, *_ in cols)
+            panes += _pane(uid, k, f'<table class="rc-tab rc-due"><thead><tr><th scope="col">Week</th>{head}</tr></thead><tbody>{rows}</tbody></table>', on)
+    if not panes:
+        return ''
+    segs = [z for z in segs if f'data-rcp="{uid}-{z[0]}"' in panes]
+    on = segs[0][0]
+    return (f'<div class="rc-res">{_pills(uid, segs, on)}{panes}<p class="rc-note">Green: the home team, the favorite or the Over took the week. '
+            f'Red: it lost the week. <a href="{root}{d["_slug"]}/due-factor/">View the Due Factor &rarr;</a></p></div>')
 
 
 # ---- season recap blocks (Chris, Dec 21: "a leaderboard box... best and worst teams, similar to the awards... the
@@ -980,14 +1035,15 @@ def crumbs(d, root):
 
 
 TOGGLE_JS = ('<script>document.querySelectorAll(".rc-res").forEach(function(w){w.addEventListener("click",function(e){'
+             'var v=e.target.closest("[data-rcv]");if(v){w.setAttribute("data-v",v.getAttribute("data-rcv"));w.querySelectorAll("[data-rcv]").forEach(function(x){x.setAttribute("aria-pressed",x===v)});return}'
              'var b=e.target.closest("[data-rcs]");if(!b)return;w.querySelectorAll("[data-rcs]").forEach(function(x){x.setAttribute("aria-pressed",x===b)});'
              'w.querySelectorAll("[data-rcp]").forEach(function(x){x.hidden=x.getAttribute("data-rcp")!==b.getAttribute("data-rcs")})})})</script>')
 
 
 def article(d, root):
     who, path = AUTHORS.get(d.get('author') or 'staff', AUTHORS['staff'])
-    return (f'<article class="bb-hub rc-page">{crumbs(d, root)}<p class="rc-kick">{esc(label(d))} Betting Recap</p>'
-            f'<h1 class="rc-h1">{esc(d["headline"])}</h1><p class="rb-dek">{esc(d.get("dek") or "")}</p>'
+    return (f'<article class="bb-hub rc-page">{crumbs(d, root)}<h1 class="rc-h1">{esc(label(d))} Betting Recap</h1>'   # H1 the recap, H2 the story (Chris, Dec 22)
+            f'<h2 class="rc-h2t">{esc(d["headline"])}</h2><p class="rb-dek">{esc(d.get("dek") or "")}</p>'
             f'<p class="rb-by">By <a href="{root}{path}">{esc(who)}</a> &middot; {when(d)}</p>{image(d, root, "rc-img")}'   # the photo, smaller (Chris, Dec 21: "just put them in smaller")
             f'<div class="pv-body rc-body">{body_html(d, root)}</div>'
             f'<p class="tv-foot">21+ &middot; Bet responsibly.</p>{article_ld(d)}{TOGGLE_JS}</article>')

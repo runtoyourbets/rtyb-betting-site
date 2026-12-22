@@ -845,6 +845,11 @@ phones; Futures pills the league names, All), no icons in phone pill rows, 6px 1
 Home recaps QA (Chris, Dec 22 afternoon): 4 cards only (no More); the Run It Back card's tile reads RUN IT BACK under the
 icon, the night ("Monday, Dec. 21") under it in sky blue, the headline cut at its first comma (one sentence); every card's
 label (NFL · Week 15) in --chip-gold-text and "View Recap →"; All Recaps to /recaps/.
+Recap article QA (Chris, Dec 22): the H1 is "{sport} Week 15 Betting Recap", the headline an H2 under it; the photo floats left;
+the Results, Season and Due Factor boxes open on the first segment (1st Quarter, 1st Period, 1st Inning...); Results and Season
+cells read "9-6-1 (60%)" (53%+ green, 47% and under red) with a % | Units pill (units from the first side at the posted price,
+tally's c['u']; the Units pill hidden for guests, .rc-ubtn in access.json); Due Factor: Week | Home | Favorites ML | Favorites ATS |
+Over, rows 15, 14, 13..., each cell green when that side took the week, red when it lost it.
 Admin's Recaps save carries the file's sha and the Worker refuses a save from an older copy (Dec 21: a stale tab wiped the
 MLB and WNBA review text).
 

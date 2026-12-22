@@ -4642,6 +4642,16 @@ __THEME_HEAD__
   .rc-ct { font-family: var(--ff-display); font-size: var(--fs-section); font-weight: var(--fw-section); line-height: 1.15; color: var(--text); }
   .rc-cd { font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); line-height: 1.45; color: var(--text-muted); }
   .rc-hub, .rc-hub ~ * { max-width: 1180px; }
+  .rc-h2t { margin: 0 0 8px; font-family: var(--ff-display); font-size: var(--fs-section); font-weight: var(--fw-title); line-height: 1.15; color: var(--text); text-transform: none; }   /* the story under the H1 (Chris, Dec 22) */
+  .rc-tg { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
+  .rc-tg .seg-toggle { margin: 0; }
+  .rc-pc { color: var(--text-muted); }
+  .rc-pc.rc-g { color: var(--good); }
+  .rc-pc.rc-r { color: var(--bad); }
+  .rc-pu .tm-u { display: none; }
+  @media (max-width: 640px) { .rc-due .rc-pc { display: block; } .rc-due th, .rc-due td { padding: 8px 4px; } }   /* 5 columns on a phone: the % under the record */
+  .rc-pu[data-v="u"] .tm-u { display: inline; }
+  .rc-pu[data-v="u"] .rc-pc { display: none; }
   .rc-h1 { margin: 0 0 10px; font-family: var(--ff-display); font-size: var(--fs-title); font-weight: var(--fw-title); line-height: 1.05; color: var(--text); }
   .rc-body h2 { margin: 1.5em 0 0.4em; padding-top: 20px; border-top: 1px solid var(--border-soft); font-family: var(--ff-display); font-size: var(--fs-ab-h); font-weight: var(--fw-title); line-height: 1.1; color: var(--accent-purple-text); }
   .rc-body li { margin: 0 0 0.4em; }
@@ -4686,7 +4696,7 @@ __THEME_HEAD__
   /* the photo floats right with the text beside it (Chris, Dec 21: "float to the right is better"); boxes, tables and headings
      start under it; phones: the screen's width */
   @media (min-width: 760px) {
-    .rc-page picture:has(> .rc-img), .rc-page > .rc-img { float: right; width: 42%; max-width: 380px; margin: 6px 0 14px 24px; }
+    .rc-page picture:has(> .rc-img), .rc-page > .rc-img { float: left; width: 42%; max-width: 380px; margin: 6px 24px 14px 0; }   /* left (Chris, Dec 22) */
     .rc-page picture:has(> .rc-img) { display: block; }
     .rc-page picture:has(> .rc-img) .rc-img { margin: 0; height: auto; aspect-ratio: 1200 / 630; }
     .rc-body { margin-top: 18px; }
