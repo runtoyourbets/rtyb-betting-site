@@ -196,6 +196,15 @@ def pu_cell(cn, a, b, units):
     return f'<td><span class="nw">{rec(cn, a, b)}</span>{pc} {_u(units)}</td>'
 
 
+def pc_cell(cn, a, b, hi=55, lo=45):
+    n = cn.get(a, 0) + cn.get(b, 0)
+    if not n:
+        return '<td>-</td>'
+    p = round(100 * cn.get(a, 0) / n)
+    tone = ' rc-g' if p >= hi else ' rc-r' if p <= lo else ''
+    return f'<td><span class="nw">{rec(cn, a, b)}</span> <span class="rc-pc{tone}">({p}%)</span></td>'
+
+
 def pu_toggle(uid):
     return (f'<div class="seg-toggle rc-vt" role="group" aria-label="Show"><button type="button" class="seg-btn" data-rcv="p" aria-pressed="true">%</button>'
             f'<button type="button" class="seg-btn rc-ubtn" data-rcv="u" aria-pressed="false">Units</button></div>')
@@ -443,18 +452,25 @@ def leaders_block(d, root):
     uid = f"rcl{slot(d)}"
     segs = [(k, n) for k, n in SEGS if any(_seg(x, k) for x in reg)]
     panes = ''
+    inn = _team_rows(reg, '1i', T) if any(_seg(x, '1i') for x in reg) else {}
     for k, n in segs:
         rows = _team_rows(reg, k, T)
+        if k == 'game' and inn:   # the 1st inning on the default pane too (Chris, Dec 22: "where's the no runs first inning?")
+            for t, m in inn.items():
+                for mk in ('nrfi', 'yrfi'):
+                    if mk in m:
+                        rows.setdefault(t, {})[mk] = m[mk]
         cards = ''
-        for mk in ('ml', 'ats', 'over', 'under', 'yrfi', 'nrfi'):
+        for mk in ('ml', 'ats', 'over', 'under', 'nrfi', 'yrfi'):
             pool = [(t, m[mk]) for t, m in rows.items() if mk in m and m[mk][0] + m[mk][1] >= 10]
             if len(pool) < 4:
                 continue
             best = max(pool, key=lambda z: z[1][2]); worst = min(pool, key=lambda z: z[1][2])
-            line = lambda z: (f'{_who(S, z[0], root)}<span class="rc-lr"><span class="nw">{z[1][0]}-{z[1][1]}</span> '
-                              f'({round(100 * z[1][0] / (z[1][0] + z[1][1]))}%) {_u(z[1][2])}</span>')
-            cards += (f'<div class="rc-lc"><div class="rc-lh">{esc(names[mk])}</div><div class="rc-lb"><span class="rc-tagb">Best</span>{line(best)}</div>'
-                      f'<div class="rc-lb"><span class="rc-tagw">Worst</span>{line(worst)}</div></div>')
+            # the chip and the team on one line, the record always on the line under it (Chris, Dec 22: no wrapping)
+            line = lambda z, tg: (f'<div class="rc-lb">{tg}{_who(S, z[0], root)}</div><div class="rc-lr rc-lr2"><span class="nw">{z[1][0]}-{z[1][1]}</span> '
+                                  f'({round(100 * z[1][0] / (z[1][0] + z[1][1]))}%) {_u(z[1][2])}</div>')
+            cards += (f'<div class="rc-lc"><div class="rc-lh">{esc(names[mk])}</div>{line(best, "<span class=rc-tagb>Best</span>")}'
+                      f'{line(worst, "<span class=rc-tagw>Worst</span>")}</div>')
         if cards:
             panes += _pane(uid, k, f'<div class="rc-lgrid">{cards}</div>')
     if not panes:
@@ -525,7 +541,8 @@ def pitchers_block(d, root):
             sp = x.get(key) or {}
             if not sp.get('name'):
                 continue
-            p = P.setdefault(sp['name'], {'team': x[side], 'ml': [0, 0, 0.0], 'over': [0, 0, 0.0], 'under': [0, 0, 0.0], 'nrfi': [0, 0, 0.0]})
+            p = P.setdefault(sp['name'], {'team': x[side], 'ml': [0, 0, 0.0], 'over': [0, 0, 0.0], 'under': [0, 0, 0.0], 'nrfi': [0, 0, 0.0],
+                                          'yrfi': [0, 0, 0.0], 'f5': [0, 0, 0.0]})
             p['team'] = x[side]
             if g.get('su') in ('W', 'L') and u.get('su'):
                 won = (g['su'] == 'W') == (side == 'away'); p['ml'][0 if won else 1] += 1; p['ml'][2] += u['su'][i]
@@ -534,18 +551,23 @@ def pitchers_block(d, root):
                     p[k2][0 if g['tot'] == hit else 1] += 1; p[k2][2] += u['tot'][j]
             if i1 and i1.get('rfi') in ('Y', 'N') and (i1.get('u') or {}).get('rfi'):
                 p['nrfi'][0 if i1['rfi'] == 'N' else 1] += 1; p['nrfi'][2] += i1['u']['rfi'][1]
+                p['yrfi'][0 if i1['rfi'] == 'Y' else 1] += 1; p['yrfi'][2] += i1['u']['rfi'][0]
+            f5 = _seg(x, 'f5')
+            if f5 and f5.get('su') in ('W', 'L') and (f5.get('u') or {}).get('su'):
+                won = (f5['su'] == 'W') == (side == 'away'); p['f5'][0 if won else 1] += 1; p['f5'][2] += f5['u']['su'][i]
     pool = {n: p for n, p in P.items() if sum(p['ml'][:2]) >= 15}
     if len(pool) < 5:
         return ''
     picks = [('Best moneyline starter', 'ml', max, True), ('Worst moneyline starter', 'ml', min, False),
-             ('Best Under starter', 'under', max, True), ('Best Over starter', 'over', max, True), ('Best NRFI starter', 'nrfi', max, True)]
+             ('Best First 5 starter', 'f5', max, True), ('Best Under starter', 'under', max, True), ('Best Over starter', 'over', max, True),
+             ('Best NRFI starter', 'nrfi', max, True), ('Best YRFI starter', 'yrfi', max, True)]
     cards = ''
     for lab, mk, f, good in picks:
         n, p = f(pool.items(), key=lambda z: z[1][mk][2])
         w, l, uu = p[mk]
         cards += (f'<div class="rc-lc"><div class="rc-lh">{esc(lab)}</div><div class="rc-lb"><span class="rc-pn">{esc(n)}</span>'
                   f'{_who(S, p["team"], root, 22)}</div><div class="rc-lr">Team {"went" if mk == "ml" else ""} <span class="nw">{w}-{l}</span> '
-                  f'{"in his starts" if mk == "ml" else ({"under": "Under", "over": "Over", "nrfi": "NRFI"}[mk] + " in his starts")} {_u(uu)}</div></div>')
+                  f'{"in his starts" if mk == "ml" else ({"under": "Under", "over": "Over", "nrfi": "NRFI", "yrfi": "YRFI", "f5": "on the First 5 moneyline"}[mk] + " in his starts")} {_u(uu)}</div></div>')
     return (f'<div class="rc-lgrid">{cards}</div><p class="rc-note">Regular season, 15+ starts. The record is his team\'s in the games he '
             f'started, at the posted price.</p>')
 
@@ -599,9 +621,9 @@ def nrfi_block(d, root):
         if mc['N'] + mc['Y'] < 20:
             continue
         hi = pc(mc['N'], mc['Y'])
-        cls = 'rc-hi' if hi >= 55 else 'rc-lo' if hi <= 45 else ''
+        cls = ''
         months += (f'<tr><th scope="row">{Date(2000, mth, 1).strftime("%B")}</th><td>{mc["N"] + mc["Y"]}</td>'
-                   f'<td class="{cls}"><span class="nw">{mc["N"]}-{mc["Y"]}</span> ({hi}%)</td><td>{_u(mu[1])}</td></tr>')
+                   f'<td><span class="nw">{mc["N"]}-{mc["Y"]}</span> <span class="rc-pc{" rc-g" if hi >= 55 else " rc-r" if hi <= 45 else ""}">({hi}%)</span></td><td>{_u(mu[1])}</td></tr>')
     table = (f'<table class="rc-tab"><thead><tr><th scope="col">NRFI by month</th><th scope="col">Games</th><th scope="col">NRFI-YRFI</th>'
              f'<th scope="col">NRFI units</th></tr></thead><tbody>{months}</tbody></table>') if months else ''
     return (f'<div class="rc-stats">{tiles}</div><div class="rc-lgrid">{cards}</div>{table}'
@@ -620,14 +642,13 @@ def dow_block(d, root):
         if len(g) < 10:
             continue
         c = tally(g, 'game', ml)
-        cell = lambda cn, a, b: (f'<td class="{"rc-hi" if cn.get(a, 0) + cn.get(b, 0) and cn.get(a, 0) / (cn.get(a, 0) + cn.get(b, 0)) >= .55 else "rc-lo" if cn.get(a, 0) + cn.get(b, 0) and cn.get(a, 0) / (cn.get(a, 0) + cn.get(b, 0)) <= .45 else ""}">'
-                                 f'{rec(cn, a, b)}{pct(cn, a, b)}</td>')
+        cell = pc_cell
         rows += f'<tr><th scope="row">{dn}</th><td>{len(g)}</td>{cell(c["su_fav"], "W", "L")}{cell(c["ats_fav"], "W", "L")}{cell(c["ou"], "O", "U")}</tr>'
     if not rows:
         return ''
     return (f'<table class="rc-tab rc-dow"><thead><tr><th scope="col">Game, by day</th><th scope="col">Games</th><th scope="col">Favorites SU</th>'
             f'<th scope="col">{esc(words(d, "Favorites ATS"))}</th><th scope="col">Over-Under</th></tr></thead><tbody>{rows}</tbody></table>'
-            f'<p class="rc-note">Regular season. Highlighted: 55% or more one way. <a href="{root}{d["_slug"]}/stats/day-of-week/">View Day of Week &rarr;</a></p>')
+            f'<p class="rc-note">Regular season. Green: 55% or more for the favorite or the Over; red: 45% or less. <a href="{root}{d["_slug"]}/stats/day-of-week/">View Day of Week &rarr;</a></p>')
 
 
 def combos_block(d, root):
@@ -710,20 +731,35 @@ def playoffs_block(d, root):
     reg = [x for x in season if not x.get('post')]
     S, T = _sport_obj(d), _teams(d)
     teams = {x[s] for x in post for s in ('away', 'home') if x.get(s) in T}
-    R, P = _team_rows(reg, 'game', T), _team_rows(post, 'game', T)
     last = max(post, key=lambda x: x['start'])
     champ = last['away'] if last['as'] > last['hs'] else last['home']
     def cells(m, k):
         a = m.get(k) or [0, 0, 0]
         n = a[0] + a[1]
-        return f'<td><span class="nw">{a[0]}-{a[1]}</span>{f" ({round(100 * a[0] / n)}%)" if n else ""}</td>'
-    order = sorted(teams, key=lambda t: (-(t == champ), -sum((P.get(t) or {}).get('ml', [0, 0])[:2]), -((P.get(t) or {}).get('ml', [0])[0])))
-    rows = ''.join(f'<tr{" class=rc-champ" if t == champ else ""}><th scope="row">{_who(S, t, root, 22)}{" &#127942;" if t == champ else ""}</th>'
-                   f'{cells(R.get(t, {}), "ml")}{cells(R.get(t, {}), "ats")}{cells(P.get(t, {}), "ml")}{cells(P.get(t, {}), "ats")}</tr>' for t in order)
+        if not n:
+            return '<td>-</td>'
+        return f'<td><span class="nw">{a[0]}-{a[1]}</span> <span class="rc-pc">({round(100 * a[0] / n)}%)</span></td>'
+    uid = f"rcpo{slot(d)}"
+    segs = [(k, nm) for k, nm in SEGS if any(_seg(x, k) for x in post)]
+    segs = sorted(segs, key=lambda z: z[0] != 'game')   # the Game first (Chris, Dec 22)
     lab = words(d, 'ATS')
-    return (f'<table class="rc-tab rc-po"><thead><tr><th scope="col">Playoff team</th><th scope="col">Regular SU</th><th scope="col">Regular {esc(lab)}</th>'
-            f'<th scope="col">Playoffs SU</th><th scope="col">Playoffs {esc(lab)}</th></tr></thead><tbody>{rows}</tbody></table>'
-            f'<p class="rc-note">Every lined game. The champion first, then by playoff games.</p>')
+    panes = ''
+    for k, nm in segs:
+        R, P = _team_rows(reg, k, T), _team_rows(post, k, T)
+        mks = [(m, t) for m, t in (('ml', 'SU'), ('ats', lab), ('over', 'Over'), ('nrfi', 'NRFI')) if any(m in v for v in P.values())]
+        if not mks:
+            continue
+        order = sorted(teams, key=lambda t: (-(t == champ), -sum((P.get(t) or {}).get(mks[0][0], [0, 0])[:2]), -((P.get(t) or {}).get(mks[0][0], [0])[0])))
+        rows = ''.join(f'<tr{" class=rc-champ" if t == champ else ""}><th scope="row">{_who(S, t, root, 22)}{" &#127942;" if t == champ else ""}</th>'
+                       + ''.join(cells(R.get(t, {}), m) for m, _ in mks) + ''.join(cells(P.get(t, {}), m) for m, _ in mks) + '</tr>' for t in order)
+        head = (f'<tr><th scope="col" rowspan="2">Playoff team</th><th scope="colgroup" colspan="{len(mks)}">Regular season</th>'
+                f'<th scope="colgroup" colspan="{len(mks)}">Playoffs</th></tr><tr>' + ''.join(f'<th scope="col">{esc(t)}</th>' for _, t in mks) * 2 + '</tr>')
+        panes += _pane(uid, k, f'<table class="rc-tab rc-po"><thead>{head}</thead><tbody>{rows}</tbody></table>', segs[0][0])
+    if not panes:
+        return ''
+    segs = [z for z in segs if f'data-rcp="{uid}-{z[0]}"' in panes]
+    return (f'<div class="rc-res">{_pills(uid, segs, segs[0][0])}{panes}'
+            f'<p class="rc-note">Every lined game. The champion first, then by playoff games.</p></div>')
 
 
 # ---- weekly blocks (Chris, Dec 22: "team of the week... back-to-backs... streaks going into this week... a top 25
@@ -1004,6 +1040,9 @@ def body_html(d, root):
             out.append(due_block(d, root))
         elif part in ('leaders', 'streaks', 'pitchers', 'dow', 'combos', 'facts', 'playoffs', 'bestbets', 'b2b', 'hot', 'top25', 'nrfi'):
             out.append(globals()[part + '_block'](d, root))
+        elif part == 'futures':   # the sport's futures box, the arenas' top 5 (Chris, Dec 22: "put the futures under there")
+            import futures_pages
+            out.append(futures_pages.hub_box((_sp(d) or {}).get('key'), root))
         elif part == 'links':
             out.append(links_block(d, root))
         elif part.strip():

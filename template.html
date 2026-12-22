@@ -4649,6 +4649,11 @@ __THEME_HEAD__
   .rc-pc.rc-g { color: var(--good); }
   .rc-pc.rc-r { color: var(--bad); }
   .rc-pu .tm-u { display: none; }
+  .rc-lr2 { margin-top: -4px; }
+  .rc-body .fu-hubbox { border: 0; padding: 0; margin: 12px 0 0; }   /* the futures box inside a recap: Up next is its heading */
+  .rc-body .fu-hubbox .fr-head { display: none; }
+  .rc-po thead th[scope="colgroup"] { text-align: center; }
+  @media (max-width: 640px) { .rc-po .rc-pc { display: none; } .rc-po th, .rc-po td { padding: 8px 4px; } }
   @media (max-width: 640px) { .rc-due .rc-pc { display: block; } .rc-due th, .rc-due td { padding: 8px 4px; } }   /* 5 columns on a phone: the % under the record */
   .rc-pu[data-v="u"] .tm-u { display: inline; }
   .rc-pu[data-v="u"] .rc-pc { display: none; }
@@ -4662,7 +4667,7 @@ __THEME_HEAD__
   .rc-fl { display: flex; flex-direction: column; gap: 8px; }
   .rc-ft { font-family: var(--ff-display); font-size: var(--fs-title); font-weight: var(--fw-title); line-height: 1.05; color: var(--text); }
   .rc-go { font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-team); color: var(--accent-purple-text); }
-  .rc-stats { display: grid; grid-template-columns: 1fr 1fr; gap: var(--cell-gap); }
+  .rc-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--cell-gap); }   /* 3 tiles on one row on a computer */
   .rc-stat { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 64px; padding: 8px; background: var(--cell); border-radius: var(--cell-radius); }
   .rc-sv { font-family: var(--ff-body); font-size: var(--fs-section); font-weight: var(--fw-num); color: var(--text); }
   .rc-sl { font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: 0.6px; color: var(--text-muted); }
@@ -4722,8 +4727,6 @@ __THEME_HEAD__
   .rc-sd, .rc-sn { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
   .rc-pn { font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); color: var(--text); }
   .rc-combos { grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 12px 0 8px; }
-  .rc-dow td.rc-hi { background: var(--win-bg); }
-  .rc-dow td.rc-lo { background: var(--loss-bg); }
   .rc-po tr.rc-champ th, .rc-po tr.rc-champ td { background: var(--push-dim); }
   .rc-po th[scope="row"] { white-space: nowrap; }
   .rc-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--cell-gap); margin: 12px 0 8px; }

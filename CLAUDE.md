@@ -850,6 +850,10 @@ the Results, Season and Due Factor boxes open on the first segment (1st Quarter,
 cells read "9-6-1 (60%)" (53%+ green, 47% and under red) with a % | Units pill (units from the first side at the posted price,
 tally's c['u']; the Units pill hidden for guests, .rc-ubtn in access.json); Due Factor: Week | Home | Favorites ML | Favorites ATS |
 Over, rows 15, 14, 13..., each cell green when that side took the week, red when it lost it.
+Season review QA (Chris, Dec 22): Leaders put the chip and team on one line and the record under it (no wrapping); baseball's
+Game pane adds the 1st inning's NRFI / YRFI cards; Starters add Best First 5 and Best YRFI; Day of Week and NRFI by month color
+the % text (pc_cell), never fill the cell; Playoffs get segment pills (Game first) and every market (SU, ATS, Over, NRFI) for the
+regular season and the playoffs; [[futures]] puts the sport's futures box (futures_pages.hub_box) inside a recap.
 Admin's Recaps save carries the file's sha and the Worker refuses a save from an older copy (Dec 21: a stale tab wiped the
 MLB and WNBA review text).
 
