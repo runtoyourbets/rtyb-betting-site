@@ -997,7 +997,7 @@ def card(d, root, show_sport=False):
     sp = _sp(d)
     kick = f"{sports.seo_name(sp) if sp else ''} &middot; " if show_sport else ''
     return (f'<a class="rc-card st-card" href="{root}{rel(d)}"><span class="rc-ck">{kick}{esc(tag(d))} &middot; {when(d)}</span>'
-            f'<span class="rc-ct">{esc(d["headline"])}</span><span class="rc-cd">{esc(d.get("dek") or "")}</span><span class="rc-go">View the recap &rarr;</span></a>')
+            f'<span class="rc-ct">{esc(d["headline"])}</span><span class="rc-cd">{esc(d.get("dek") or "")}</span><span class="rc-go">View Recap &rarr;</span></a>')
 
 
 SCHEDULE = {'nfl': 'Tuesday mornings, after Monday night', 'ncaaf': 'Sundays, after Saturday', 'nba': 'Tuesdays',
@@ -1031,7 +1031,7 @@ def feature(d, root, show_sport=True):
     pic = image(d, root, 'rc-fimg')
     return (f'<a class="rc-feat st-card{" rc-has-img" if pic else ""}" href="{root}{rel(d)}">{pic}<span class="rc-fl"><span class="rc-ck">{kick}{esc(tag(d))} &middot; {when(d)}</span>'
             f'<span class="rc-ft">{esc(d["headline"])}</span><span class="rc-cd">{esc(d.get("dek") or "")}</span>'
-            f'<span class="rc-go">View the recap &rarr;</span></span>{stat_chips(d)}</a>')
+            f'<span class="rc-go">View Recap &rarr;</span></span>{stat_chips(d)}</a>')
 
 
 def hub_body(all_docs, root):
@@ -1116,7 +1116,7 @@ def pages():
 
 
 # ---- Home and the arenas (Chris, Dec 21; canvas "Betting Recaps on Home and arenas", option A) ----------------------------
-HOME_MAX = 7       # Run It Back + 6 sports
+HOME_MAX = 4       # Run It Back + 3 sports (Chris, Dec 22: just 4, no More)
 HOME_SHOW = 4      # then More
 ARENA_MAX = 4      # Run It Back + the sport's 3 newest
 
@@ -1143,11 +1143,12 @@ def _rib_card(night, d, root, sp=None):
     chips = ''.join(f'<span class="rcx-chip">{esc(sports.BY_KEY[k]["label"])}</span>' for k in keys)
     href = f'{root}{run_it_back.HUB}{night}/' + (f'#{sp["slug"]}' if sp else '')
     kick = f'{esc(sports.BY_KEY[sp["key"]]["label"])} &middot; ' if sp else ''
+    head = re.split(r'[,;:]\s', d['headline'], maxsplit=1)[0].strip()   # one sentence (Chris, Dec 22)
     return (f'<a class="rcx-card rcx-rib st-card" href="{href}"><span class="rcx-img rcx-ribimg">{run_it_back.icon()}'
-            f'<span class="rcx-day">{esc(run_it_back.short_day(night))}</span><span class="rcx-chips">{chips}</span></span>'
-            f'<span class="rcx-b"><span class="rcx-k"><b class="rcx-ribk">Run It Back</b>{(" &middot; " + kick[:-10]) if kick else ""}</span>'
-            f'<span class="rcx-t">{esc(d["headline"])}</span>'
-            f'<span class="rcx-go rcx-go-rib">View the recap &rarr;</span></span></a>')
+            f'<span class="rcx-day">Run It Back</span><span class="rcx-chips">{chips}</span></span>'
+            f'<span class="rcx-b"><span class="rcx-k rcx-kd">{esc(run_it_back.short_day(night))}{(" &middot; " + kick[:-10]) if kick else ""}</span>'
+            f'<span class="rcx-t">{esc(head)}</span>'
+            f'<span class="rcx-go rcx-go-rib">View Recap &rarr;</span></span></a>')
 
 
 def _recap_card(d, root, hidden=False):
@@ -1158,7 +1159,7 @@ def _recap_card(d, root, hidden=False):
     ic = f'<span class="rcx-si">{icons.sport_icon(sp)}</span>' if sp else ''
     return (f'<a class="rcx-card st-card" href="{root}{rel(d)}"{" hidden data-rcx-more" if hidden else ""}><span class="rcx-img">{pic}</span>'
             f'<span class="rcx-b"><span class="rcx-k">{ic}{name} &middot; {esc(tag(d))}</span><span class="rcx-t">{esc(d["headline"])}</span>'
-            f'<span class="rcx-go">View the recap &rarr;</span></span></a>')
+            f'<span class="rcx-go">View Recap &rarr;</span></span></a>')
 
 
 def _order(ds):
@@ -1181,7 +1182,7 @@ def home_row(now_utc, root, sp=None):
             picks = sorted(newest.values(), key=lambda d: (0 if d['_slug'] == 'nfl' else 1, ''))
             picks = [d for d in picks if d['_slug'] == 'nfl'] + _order([d for d in picks if d['_slug'] != 'nfl'])
             room = HOME_MAX - len(cards)
-            cards += [_recap_card(d, root, hidden=len(cards) + i >= HOME_SHOW) for i, d in enumerate(picks[:room])]
+            cards += [_recap_card(d, root) for d in picks[:room]]
             title, more_href, more_word = NAME, f'{root}recaps/', 'All Recaps'
         else:
             mine = [d for d in all_live if d['_slug'] == sp['slug']][:ARENA_MAX - len(cards)]
@@ -1195,7 +1196,7 @@ def home_row(now_utc, root, sp=None):
             return ''
         n_cards = len(cards)
         shown = min(n_cards, HOME_SHOW)
-        more = (f'<button type="button" class="lm-btn" data-rcx-btn>More recaps</button>' if n_cards > HOME_SHOW else '')
+        more = ''
         return (f'<section class="fr-sec rcx" id="recaps"><div class="fr-head rcx-hd"><h2>{esc(title)}</h2></div>'
                 f'<div class="rcx-grid rcx-n{shown}">{"".join(cards)}</div>'
                 f'<div class="rcx-foot"><a class="rcx-all" href="{more_href}">{more_word} &rarr;</a>{more}</div></section>')

@@ -842,6 +842,9 @@ is Week 7), by Donovan James; no back-to-back block (college has almost none). R
 Football, Monday College Basketball, Tuesday NFL + NBA; the Running Tab newsletter launches Thu Dec 31; socials launch Sun Dec 27.
 Sport pills on phones (Chris, Dec 22: "I don't want to see 3 lines of pills"): sports.pill_name (NCAAB, NCAAF, NCAA Baseball on
 phones; Futures pills the league names, All), no icons in phone pill rows, 6px 11px pills, 6px gaps: two lines at 375px.
+Home recaps QA (Chris, Dec 22 afternoon): 4 cards only (no More); the Run It Back card's tile reads RUN IT BACK under the
+icon, the night ("Monday, Dec. 21") under it in sky blue, the headline cut at its first comma (one sentence); every card's
+label (NFL · Week 15) in --chip-gold-text and "View Recap →"; All Recaps to /recaps/.
 Admin's Recaps save carries the file's sha and the Worker refuses a save from an older copy (Dec 21: a stale tab wiped the
 MLB and WNBA review text).
 
