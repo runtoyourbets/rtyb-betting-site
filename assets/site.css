@@ -3877,7 +3877,7 @@
   @media (min-width: 900px) {
     .fv { grid-template-rows: none; grid-template-areas: "hero hero" "slate slate" "df df" "motd pair" "bn bn" "tm tm" "trends trends" "results ad" "learn ad"; }
     .fv.fv-home { grid-template-areas: "slogan slogan" "hero hero" "yb yb" "slate slate" "df df" "motd pair" "bn bn" "tm tm" "trends trends" "results ad" "learn ad"; }
-    .fv.fv-off { grid-template-areas: "champ cd" "rcx rcx" "motd pair" "trends trends" "results tab"; }
+    .fv.fv-off { grid-template-areas: "champ cd" "rcx rcx" "trends trends" "results tab"; }
     .fv.fv-off > .fv-rcx { grid-area: rcx; }
     .fv-bn { grid-area: bn; } .fv-df { grid-area: df; } .fv-ad { grid-area: ad; } .fv-cd { grid-area: cd; } .fv-champ { grid-area: champ; }
     .fv-motd, .fv-pair { align-self: stretch; display: flex; flex-direction: column; }
@@ -4639,8 +4639,11 @@
   .rc-pc.rc-r { color: var(--bad); }
   .rc-pu .tm-u { display: none; }
   .rc-lr2 { margin-top: -4px; }
+  @media (min-width: 900px) { .rc-lgrid.rc-ln4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } .rc-lgrid.rc-ln2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .rc-body .fu-hubbox { border: 0; padding: 0; margin: 12px 0 0; }   /* the futures box inside a recap: Up next is its heading */
   .rc-body .fu-hubbox .fr-head { display: none; }
+  .rc-body .aw { border: 0; padding: 0; margin: 12px 0 0; }   /* the Awards inside a recap: the recap's heading is theirs */
+  .rc-body .aw .fr-head { display: none; }
   .rc-po thead th[scope="colgroup"] { text-align: center; }
   @media (max-width: 640px) { .rc-po .rc-pc { display: none; } .rc-po th, .rc-po td { padding: 8px 4px; } }
   @media (max-width: 640px) { .rc-due .rc-pc { display: block; } .rc-due th, .rc-due td { padding: 8px 4px; } }   /* 5 columns on a phone: the % under the record */
