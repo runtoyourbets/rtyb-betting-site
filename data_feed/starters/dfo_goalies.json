@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-22T05:53Z",
+ "fetched": "2026-12-22T06:23Z",
  "days": {
   "2026-12-22": [
    {
@@ -13,7 +13,7 @@
      "src": null
     },
     "hg": {
-     "name": "Dylan Garand",
+     "name": "Joonas Korpisalo",
      "status": "projected",
      "news": null,
      "src": null
@@ -24,13 +24,13 @@
     "home": "CBJ",
     "start": "2026-12-23T00:00:00.000Z",
     "ag": {
-     "name": "Jacob Fowler",
+     "name": "Jakub Dobes",
      "status": "projected",
      "news": null,
      "src": null
     },
     "hg": {
-     "name": "Cam Talbot",
+     "name": "Jet Greaves",
      "status": "projected",
      "news": null,
      "src": null
@@ -64,7 +64,7 @@
      "src": null
     },
     "hg": {
-     "name": "Arturs Silovs",
+     "name": "Sergei Murashov",
      "status": "projected",
      "news": null,
      "src": null
@@ -92,7 +92,7 @@
     "home": "NYI",
     "start": "2026-12-23T00:00:00.000Z",
     "ag": {
-     "name": "Jeremy Swayman",
+     "name": "Michael DiPietro",
      "status": "projected",
      "news": null,
      "src": null
@@ -143,7 +143,7 @@
     "home": "DAL",
     "start": "2026-12-23T01:00:00.000Z",
     "ag": {
-     "name": "Devin Cooley",
+     "name": "Dustin Wolf",
      "status": "projected",
      "news": null,
      "src": null
@@ -160,7 +160,7 @@
     "home": "ANH",
     "start": "2026-12-23T02:30:00.000Z",
     "ag": {
-     "name": "Adin Hill",
+     "name": "Carter Hart",
      "status": "projected",
      "news": null,
      "src": null
