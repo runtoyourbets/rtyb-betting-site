@@ -1,93 +1,6 @@
 {
- "fetched": "2026-12-22T04:41Z",
+ "fetched": "2026-12-22T05:03Z",
  "days": {
-  "2026-12-21": [
-   {
-    "away": "WSH",
-    "home": "TOR",
-    "start": "2026-12-21T19:00:00.000Z",
-    "ag": {
-     "name": "Logan Thompson",
-     "status": "confirmed",
-     "news": "Thompson will start in Toronto on Monday.",
-     "src": "Washington Capitals"
-    },
-    "hg": {
-     "name": "Sergei Bobrovsky",
-     "status": "confirmed",
-     "news": "Bobrovsky will start vs. Washington on Monday.",
-     "src": "Arun Srinivasan"
-    }
-   },
-   {
-    "away": "STL",
-    "home": "FLA",
-    "start": "2026-12-22T00:00:00.000Z",
-    "ag": {
-     "name": "Jordan Binnington",
-     "status": "confirmed",
-     "news": "Binnington will start Monday in Florida.",
-     "src": "Lou Korac"
-    },
-    "hg": {
-     "name": "Jacob Markstrom",
-     "status": "confirmed",
-     "news": "Markstrom will start vs. St. Louis on Monday.",
-     "src": "Rob Darragh"
-    }
-   },
-   {
-    "away": "CBJ",
-    "home": "PHI",
-    "start": "2026-12-22T00:00:00.000Z",
-    "ag": {
-     "name": "Cam Talbot",
-     "status": "confirmed",
-     "news": "Talbot will start in Philadelphia on Monday.",
-     "src": "Dave Maetzold"
-    },
-    "hg": {
-     "name": "Joseph Woll",
-     "status": "confirmed",
-     "news": "Woll will start vs. Columbus on Monday.",
-     "src": "Jordan Hall"
-    }
-   },
-   {
-    "away": "UTA",
-    "home": "VAN",
-    "start": "2026-12-22T02:00:00.000Z",
-    "ag": {
-     "name": "Karel Vejmelka",
-     "status": "confirmed",
-     "news": "Vejmelka will start in Vancouver on Monday.",
-     "src": "Catherine Bogart"
-    },
-    "hg": {
-     "name": "Leevi Merilainen",
-     "status": "confirmed",
-     "news": "Merilainen will start vs. Utah on Monday.",
-     "src": "Tyson Cole"
-    }
-   },
-   {
-    "away": "CAR",
-    "home": "VGK",
-    "start": "2026-12-22T03:00:00.000Z",
-    "ag": {
-     "name": "Brandon Bussi",
-     "status": "confirmed",
-     "news": "Bussi will start in Vegas on Monday.",
-     "src": "Danny Webster"
-    },
-    "hg": {
-     "name": "Adin Hill",
-     "status": "confirmed",
-     "news": "Hill will start vs. Carolina on Monday.",
-     "src": "Jesse Granger"
-    }
-   }
-  ],
   "2026-12-22": [
    {
     "away": "NJ",
@@ -276,6 +189,7 @@
      "src": null
     }
    }
-  ]
+  ],
+  "2026-12-23": []
  }
 }
