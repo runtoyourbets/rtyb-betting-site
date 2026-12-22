@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-22T23:12Z",
+ "fetched": "2026-12-22T23:33Z",
  "days": {
   "2026-12-22": [
    {
@@ -59,9 +59,9 @@
     "start": "2026-12-23T00:00:00.000Z",
     "ag": {
      "name": "Colten Ellis",
-     "status": "likely",
-     "news": "Ellis is in the starter's crease at Buffalo's morning skate on Tuesday.",
-     "src": "Paul Hamilton"
+     "status": "confirmed",
+     "news": "Ellis led the Sabres onto the ice for warmups.",
+     "src": "Bill Hoppe"
     },
     "hg": {
      "name": "Sergei Murashov",

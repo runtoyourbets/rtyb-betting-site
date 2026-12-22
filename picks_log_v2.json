@@ -13458,13 +13458,14 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-22T21:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Rider",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.9524
   },
   "ncaab|401909745|1h|total|hi": {
    "against": 0,
@@ -15307,12 +15308,13 @@
    "sel": "lo",
    "sport": "ncaab",
    "start": "2026-12-22T21:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Under",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "ncaab|401911339|game|total|lo": {
    "against": 0,
