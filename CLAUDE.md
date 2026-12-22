@@ -854,6 +854,10 @@ Season review QA (Chris, Dec 22): Leaders put the chip and team on one line and 
 Game pane adds the 1st inning's NRFI / YRFI cards; Starters add Best First 5 and Best YRFI; Day of Week and NRFI by month color
 the % text (pc_cell), never fill the cell; Playoffs get segment pills (Game first) and every market (SU, ATS, Over, NRFI) for the
 regular season and the playoffs; [[futures]] puts the sport's futures box (futures_pages.hub_box) inside a recap.
+Recaps in gold (Chris, Dec 22: "too much purple"): the recap H1 and its ## headings are --chip-gold-text (light mode dark ink, gold
+underline); team links stay purple. Due Factor in recaps is a cell grid (centered, narrow week column, an even week gold, res-push).
+/recaps/ is small cards like Home's (each sport's newest first, then the rest), Every recap by sport pills, then Coming next (SCHEDULE)
+for sports with none. Home's Run It Back card has no sport chips.
 Off-season arenas (Chris, Dec 22): no Best Bet of Last Season or Season in Review sections (the recap covers it); [[awards]] puts
 the arena's Run To Your Bets Awards (offseason.awards) inside a season recap (MLB and WNBA reviews, after the Leaderboard).
 Admin's Recaps save carries the file's sha and the Worker refuses a save from an older copy (Dec 21: a stale tab wiped the

@@ -366,7 +366,7 @@ def due_block(d, root):
             return '<td>-</td>'
         n = cn.get(a, 0) + cn.get(b, 0)
         p = f' <span class="rc-pc">({round(100 * cn.get(a, 0) / n)}%)</span>' if n else ''
-        cls = '' if cn.get(a, 0) == cn.get(b, 0) else ' class="res-win"' if cn.get(a, 0) > cn.get(b, 0) else ' class="res-loss"'
+        cls = ' class="res-push"' if cn.get(a, 0) == cn.get(b, 0) else ' class="res-win"' if cn.get(a, 0) > cn.get(b, 0) else ' class="res-loss"'
         return f'<td{cls}><span class="nw">{rec(cn, a, b)}</span>{p}</td>'
     panes = ''
     for k, n in segs:
@@ -384,7 +384,7 @@ def due_block(d, root):
     segs = [z for z in segs if f'data-rcp="{uid}-{z[0]}"' in panes]
     on = segs[0][0]
     return (f'<div class="rc-res">{_pills(uid, segs, on)}{panes}<p class="rc-note">Green: the home team, the favorite or the Over took the week. '
-            f'Red: it lost the week. <a href="{root}{d["_slug"]}/due-factor/">View the Due Factor &rarr;</a></p></div>')
+            f'Red: it lost the week. Gold: an even week. <a href="{root}{d["_slug"]}/due-factor/">View the Due Factor &rarr;</a></p></div>')
 
 
 # ---- season recap blocks (Chris, Dec 21: "a leaderboard box... best and worst teams, similar to the awards... the
@@ -1158,31 +1158,21 @@ def hub_body(all_docs, root):
     have.sort(key=lambda sp: 0 if by.get(sp['slug']) else 1)
     import icons
     ic = lambda sp, n=18: f'<span class="rc-sic" aria-hidden="true">{icons.sport_icon(sp)}</span>'   # the sport's icon (Chris, Dec 22)
-    pills = ''.join(f'<a class="bb-pill rc-pill" href="#{esc(sp["slug"])}">{ic(sp)}{sports.pill_name(sp)}</a>' for sp in have)
-    secs = ''
-    for sp in have:
-        ds = by.get(sp['slug']) or []
-        when_next = SCHEDULE.get(sp['key'])
-        n = esc(sports.seo_name(sp))
-        if not ds:
-            secs += (f'<section class="rc-sec" id="{esc(sp["slug"])}"><div class="rc-sh"><h2 class="bb-h2 rc-h2i">{ic(sp)}{n} {NAME}</h2></div>'
-                     f'<p class="rc-when">{"First recap coming soon: " + esc(when_next) + "." if when_next else "First recap coming soon."}</p></section>')
-            continue
-        weekly = [d for d in ds if not d.get('kind')]
-        seasonal = [d for d in ds if d.get('kind')]
-        top = (weekly or seasonal)[0]
-        rest = [d for d in ds if d is not top][:3]
-        secs += (f'<section class="rc-sec" id="{esc(sp["slug"])}"><div class="rc-sh"><h2 class="bb-h2 rc-h2i">{ic(sp)}{n} {NAME}</h2></div>'
-                 + (f'<p class="rc-when">New every week: {esc(when_next)}.</p>' if when_next and weekly else '')
-                 + feature(top, root, show_sport=False)
-                 + (f'<div class="rc-cards">{"".join(card(d, root) for d in rest)}</div>' if rest else '')
-                 + f'<a class="rc-all" href="{root}{sp["slug"]}/recaps/">All {n} Recaps &rarr;</a></section>')
+    # Chris, Dec 22: small cards like Home's, one grid: each sport's newest recap (newest first), then the rest
+    newest = sorted((by[sp['slug']] for sp in have if by.get(sp['slug'])), key=lambda xs: str(xs[0].get('published') or xs[0].get('end') or ''), reverse=True)
+    order = [xs[0] for xs in newest] + sorted((d for xs in newest for d in xs[1:]), key=lambda d: str(d.get('published') or d.get('end') or ''), reverse=True)
+    grid = f'<div class="rcx-grid">{"".join(_recap_card(d, root) for d in order)}</div>'
+    links = ''.join(f'<a class="bb-pill rc-pill" href="{root}{sp["slug"]}/recaps/">{ic(sp)}{sports.pill_name(sp)}</a>' for sp in have if by.get(sp['slug']))
+    soon = ''.join(f'<li><span class="rc-sic" aria-hidden="true">{icons.sport_icon(sp)}</span>{esc(sports.seo_name(sp))}: '
+                   f'{esc(SCHEDULE.get(sp["key"]) or "coming soon")}</li>' for sp in have if not by.get(sp['slug']))
+    secs = (grid + (f'<h2 class="bb-h2">Every recap by sport</h2><nav class="bb-pills" aria-label="Sports">{links}</nav>' if links else '')
+            + (f'<h2 class="bb-h2">Coming next</h2><ul class="rc-soon">{soon}</ul>' if soon else ''))
     return (f'<div class="bb-hub rc-page rc-hub"><h1 class="pv-h1 bb-hub-h1">{NAME}</h1>'
             f'<p class="rc-lede">Every week, the Run To Your Bets Betting Staff breaks down every league we cover: who covered, which underdogs '
             f'barked, where the totals landed, which streaks are still alive and what it all means for the next slate. Each recap carries '
             f'the week\'s numbers by segment, from the 1st Quarter, 1st Period and 1st Inning to the full game, so you can check every '
             f'story against the data. Start with last night\'s <a href="{root}run-it-back/">Run It Back</a>, then pick your sport below.</p>'
-            + f'<nav class="bb-pills" aria-label="Sports">{pills}</nav>' + secs + '</div>')
+            + secs + '</div>')
 
 
 def season_word(sp, s):

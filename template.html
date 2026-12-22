@@ -4660,8 +4660,8 @@ __THEME_HEAD__
   @media (max-width: 640px) { .rc-due .rc-pc { display: block; } .rc-due th, .rc-due td { padding: 8px 4px; } }   /* 5 columns on a phone: the % under the record */
   .rc-pu[data-v="u"] .tm-u { display: inline; }
   .rc-pu[data-v="u"] .rc-pc { display: none; }
-  .rc-h1 { margin: 0 0 10px; font-family: var(--ff-display); font-size: var(--fs-title); font-weight: var(--fw-title); line-height: 1.05; color: var(--text); }
-  .rc-body h2 { margin: 1.5em 0 0.4em; padding-top: 20px; border-top: 1px solid var(--border-soft); font-family: var(--ff-display); font-size: var(--fs-ab-h); font-weight: var(--fw-title); line-height: 1.1; color: var(--accent-purple-text); }
+  .rc-h1 { margin: 0 0 10px; font-family: var(--ff-display); font-size: var(--fs-title); font-weight: var(--fw-title); line-height: 1.05; color: var(--chip-gold-text); }
+  .rc-body h2 { margin: 1.5em 0 0.4em; padding-top: 20px; border-top: 1px solid var(--border-soft); font-family: var(--ff-display); font-size: var(--fs-ab-h); font-weight: var(--fw-title); line-height: 1.1; color: var(--chip-gold-text); }
   .rc-body li { margin: 0 0 0.4em; }
   .rc-body strong { font-weight: var(--fw-title); color: var(--text); }
   .rc-when { margin: 0 0 12px; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
@@ -4695,7 +4695,6 @@ __THEME_HEAD__
   @media (max-width: 640px) { .rc-b2b td:nth-child(2) .rc-who a { display: none; } }
   .rc-body .rc-box .rc-bh { margin: 0 0 10px; padding: 0; border: 0; font-size: var(--fs-section); color: var(--text); }
   .rc-due td { text-align: center; }
-  .rc-due td.res-win, .rc-due td.res-loss { border-left: 1px solid var(--border-soft); }
   .rc-dw { display: block; font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: 0.6px; color: var(--text-muted); }
   .rc-pct td:nth-child(3) { color: var(--text-muted); }
   .rc-note a { color: var(--accent-purple-text); font-weight: var(--fw-team); text-decoration: none; }
@@ -4738,6 +4737,21 @@ __THEME_HEAD__
   .rc-ft2 b { font-weight: var(--fw-title); color: var(--gold); }
   .rc-body .rc-tab td { white-space: nowrap; }
   @media (max-width: 760px) { .rc-combos, .rc-facts { grid-template-columns: 1fr 1fr; } .rc-dow, .rc-po { display: block; overflow-x: auto; } }
+  /* Recaps in gold (Chris, Dec 22: "too much purple"; the team links stay purple): the H1 and the section headings.
+     Light mode: dark ink with a gold underline (one gold, light mode). */
+  :root[data-theme="light"] :is(.rc-h1, .rc-body h2) { color: var(--text); text-decoration: underline 3px var(--gold); text-underline-offset: 6px; }
+  /* Due Factor in recaps (Chris, Dec 22: "still looks poor"): a cell grid like the odds tables, every column centered,
+     a narrow week column, an even week gold. */
+  .rc-tab.rc-due { table-layout: fixed; border-collapse: separate; border-spacing: var(--cell-gap); padding: 0 4px 4px; }
+  .rc-due thead th, .rc-due tbody th { text-align: center; border-bottom: 0; background: none; }
+  .rc-due thead tr { background: var(--title-bg); }
+  .rc-due thead th:first-child, .rc-due tbody th[scope="row"] { width: 64px; text-align: center; font-weight: var(--fw-team); }
+  .rc-due td { text-align: center; border: 1px solid var(--card-border); border-radius: var(--cell-radius); background: var(--cell); padding: 10px 6px; }
+  .rc-due td.res-win { background: var(--win-bg); border-color: var(--win-line); }
+  .rc-due td.res-loss { background: var(--loss-bg); border-color: var(--loss-line); }
+  .rc-due td.res-push { background: var(--push-dim); border-color: var(--chip-gold-line); }
+  .rc-due .rc-pc { color: var(--text-muted); }
+  @media (max-width: 640px) { .rc-tab.rc-due { border-spacing: 4px; padding: 0 2px 2px; } .rc-due thead th:first-child, .rc-due tbody th[scope="row"] { width: 34px; } .rc-due thead th { white-space: normal; } }
   .rc-tab { min-width: 0; }   /* the site-wide table min-width (640px) made recap pages scroll sideways on phones (Dec 22 QA) */
   @media (max-width: 640px) { .rc-tab th, .rc-tab td { padding: 8px 6px; } }
   @media (max-width: 760px) { .rc-feat, .rc-feat.rc-has-img { grid-template-columns: 1fr; gap: 16px; } }
@@ -5023,7 +5037,8 @@ __THEME_HEAD__
   .rcx-ribimg { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; background: var(--rib-bg); border-bottom: 1px solid var(--rib); }
   .rcx-rib { border-color: var(--rib); }
   .rcx-day { font-family: var(--ff-display); font-weight: var(--fw-section); font-size: var(--fs-section); color: var(--rib-text); }
-  .rcx-chips { display: flex; gap: 6px 10px; flex-wrap: wrap; justify-content: center; padding: 0 12px; }
+  .rcx-chips { display: none; }   /* no sport chips (Chris, Dec 22) */
+  .rcx-chips-x { display: flex; gap: 6px 10px; flex-wrap: wrap; justify-content: center; padding: 0 12px; }
   .rcx-chip { font-size: var(--fs-label); font-weight: var(--fw-label); padding: 2px 8px; border-radius: 999px; border: 1px solid var(--rib); color: var(--rib-text); }
   .rcx-b { display: flex; flex-direction: column; flex: 1; padding: 10px 14px 12px; min-width: 0; }
   .rcx-k { display: flex; align-items: center; gap: 6px; font-size: var(--fs-label); font-weight: var(--fw-label); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--text-muted); }
@@ -5039,6 +5054,10 @@ __THEME_HEAD__
   .rcx-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; }   /* All recaps at the bottom left (Chris, Dec 22) */
   .rcx-go-rib { color: var(--rib-text); }
   .rcx-more { text-align: center; margin-top: 14px; }
+  .rc-hub .rcx-grid { margin-top: 18px; }
+  .rc-soon { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; color: var(--text-muted); }
+  .rc-soon li { display: flex; align-items: center; gap: 8px; }
+  .rc-soon .rc-sic svg { width: 18px; height: 18px; display: block; }
   @media (max-width: 640px) {
     .rcx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     .rcx-b { padding: 10px; }
