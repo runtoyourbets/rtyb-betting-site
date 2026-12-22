@@ -5673,6 +5673,7 @@ __THEME_HEAD__
   .gd-pill { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 14px 6px 6px; border: 1px solid var(--card-border); border-radius: 999px; background: var(--panel); color: var(--text); text-decoration: none; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); box-sizing: border-box; }
   .gd-pill:hover { border-color: var(--accent); }
   .gd-pill .gd-tile { width: 30px; height: 30px; border-radius: 999px; }
+  .gd-pill:not(:has(.gd-tile)) { padding-left: 14px; justify-content: center; }   /* a pill with no icon tile: the text centered (Chris, Dec 22) */
   .gd-ex { margin: 4px 0 18px; }
   .gd-ex-h { margin: 0 0 10px; font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: var(--ls-label); color: var(--text-muted); }
   .gd-ex-cells { display: grid; gap: var(--cell-gap); }
