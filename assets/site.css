@@ -4645,13 +4645,24 @@
   .rc-dn a:hover { color: var(--accent-purple-text); }
   .rc-dp { font-weight: var(--fw-num); color: var(--good); }
   .rc-dr { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
+  /* weekly blocks (Dec 22): Best Bets that cashed, back-to-backs, Top 25 */
+  .rc-bbw { display: flex; align-items: center; gap: 12px; padding: 10px 12px; background: var(--cell); border-radius: var(--cell-radius); text-decoration: none; color: var(--text); }
+  .rc-bbw:hover .rc-dn { color: var(--accent-purple-text); }
+  .rc-bbl { display: flex; gap: 2px; flex: none; }
+  .rc-won { display: inline-block; margin-left: 4px; padding: 1px 8px; border-radius: 999px; background: var(--win-bg); border: 1px solid var(--win-line); font-size: var(--fs-label); font-weight: var(--fw-label); color: var(--text); }
+  .rc-rk { flex: none; font-size: var(--fs-label); font-weight: var(--fw-label); color: var(--text-muted); }
+  .rc-b2b td { white-space: nowrap; }
+  .rc-b2b td:nth-child(1), .rc-b2b td:nth-child(2) { text-align: left; }
+  .rc-b2b td:nth-child(3), .rc-b2b td:nth-child(4) { text-align: center; }
+  @media (max-width: 640px) { .rc-b2b td:nth-child(2) .rc-who a { display: none; } }
   .rc-body .rc-box .rc-bh { margin: 0 0 10px; padding: 0; border: 0; font-size: var(--fs-section); color: var(--text); }
   .rc-due td { text-align: center; }
   .rc-due td.res-win, .rc-due td.res-loss { border-left: 1px solid var(--border-soft); }
   .rc-dw { display: block; font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: 0.6px; color: var(--text-muted); }
   .rc-pct td:nth-child(3) { color: var(--text-muted); }
   .rc-note a { color: var(--accent-purple-text); font-weight: var(--fw-team); text-decoration: none; }
-  .rc-img { display: block; width: 100%; aspect-ratio: 1200 / 630; object-fit: cover; margin: 4px 0 18px; border-radius: var(--card-radius); }
+  .rc-img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; margin: 4px 0 18px; border-radius: var(--card-radius); }
+  .rc-page picture:has(> .rc-img) { display: block; }   /* Dec 22: the img's height="630" stretched it on phones */
   /* the photo floats right with the text beside it (Chris, Dec 21: "float to the right is better"); boxes, tables and headings
      start under it; phones: the screen's width */
   @media (min-width: 760px) {
@@ -4662,7 +4673,7 @@
     .rc-body > :not(p):not(ul):not(ol) { clear: both; }
   }
   .rc-feat.rc-has-img { grid-template-columns: 0.9fr 1.3fr 1fr; }
-  .rc-fimg { width: 100%; aspect-ratio: 1200 / 630; object-fit: cover; border-radius: var(--cell-radius); }
+  .rc-fimg { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; border-radius: var(--cell-radius); }
   .rc-lgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: var(--cell-gap); margin: 12px 0 8px; }
   .rc-lc { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; background: var(--panel); border: 1px solid var(--card-border); border-radius: var(--card-radius); }
   .rc-lh { font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: 0.6px; color: var(--title-text); }
@@ -5379,6 +5390,7 @@
   .ab-sec > :not(.ab-cards):not(.ab-plans):not(.ab-quote) { max-width: 720px; }
   .ab-cards, .ab-plans { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin: 18px 0 8px; }
   @media (min-width: 700px) { .ab-cards, .ab-plans { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 700px) { .ab-cards > .ab-card:last-child:nth-child(odd) { grid-column: 1 / -1; } }   /* an odd last card fills its row */
   .ab-card, .ab-plan { display: flex; flex-direction: column; gap: 10px; padding: var(--card-pad-y) var(--card-pad-x); background: var(--panel); border: 1px solid var(--card-border); border-radius: var(--card-radius); }
   .ab-plan.prem { border-color: var(--gold); }
   .ab-card-h { display: flex; align-items: center; gap: 12px; }
