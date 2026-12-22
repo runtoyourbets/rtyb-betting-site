@@ -4662,7 +4662,16 @@ __THEME_HEAD__
   .rc-dw { display: block; font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: 0.6px; color: var(--text-muted); }
   .rc-pct td:nth-child(3) { color: var(--text-muted); }
   .rc-note a { color: var(--accent-purple-text); font-weight: var(--fw-team); text-decoration: none; }
-  .rc-img { display: block; width: 100%; max-width: 480px; aspect-ratio: 1200 / 630; object-fit: cover; margin: 4px 0 18px; border-radius: var(--card-radius); }   /* smaller (Chris, Dec 21); phones: the screen's width */
+  .rc-img { display: block; width: 100%; aspect-ratio: 1200 / 630; object-fit: cover; margin: 4px 0 18px; border-radius: var(--card-radius); }
+  /* the photo floats right with the text beside it (Chris, Dec 21: "float to the right is better"); boxes, tables and headings
+     start under it; phones: the screen's width */
+  @media (min-width: 760px) {
+    .rc-page picture:has(> .rc-img), .rc-page > .rc-img { float: right; width: 42%; max-width: 380px; margin: 6px 0 14px 24px; }
+    .rc-page picture:has(> .rc-img) { display: block; }
+    .rc-page picture:has(> .rc-img) .rc-img { margin: 0; height: auto; aspect-ratio: 1200 / 630; }
+    .rc-body { margin-top: 18px; }
+    .rc-body > :not(p):not(ul):not(ol) { clear: both; }
+  }
   .rc-feat.rc-has-img { grid-template-columns: 0.9fr 1.3fr 1fr; }
   .rc-fimg { width: 100%; aspect-ratio: 1200 / 630; object-fit: cover; border-radius: var(--cell-radius); }
   .rc-lgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: var(--cell-gap); margin: 12px 0 8px; }
