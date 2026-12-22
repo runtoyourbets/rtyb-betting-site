@@ -823,7 +823,7 @@ arena under Champions, where its Season in Review lives). Always exactly one Run
 7 days, sky blue, the night's sports as chips; an arena only when that night had the sport, opened at #{slug}), then photo cards:
 Home each sport's newest recap, NFL first, then the rest by date, 4 shown then More (7 in all); an arena the sport's 3 newest.
 4 across on a computer, 1-2 cards lie on their side (no empty half), 2x2 on phones. Nothing live: no section.
-The recap page itself has no photo (Chris, Dec 21: "look good small... not in the story"): cards and the share image only.
+The recap page's photo is small (Chris, Dec 21: "just put them in smaller"): 480px wide at most under the byline (.rc-img), the screen's width on phones.
 Admin's Recaps save carries the file's sha and the Worker refuses a save from an older copy (Dec 21: a stale tab wiped the
 MLB and WNBA review text).
 
