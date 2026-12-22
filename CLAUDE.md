@@ -801,10 +801,13 @@ side green or red; "View the Due Factor"); Dogs that barked as logo cards across
 day), headline, summary, byline, a photo cut to 1200x630 (WebP 400 / 800 / 1200 + 1200 JPEG in assets/recaps/{slug}/{season}/
 week-{n}/, image {v, alt}), the text with block buttons, Save draft / Publish / Update / Take down (a taken-down recap's page is
 removed at the next build, recaps.stale_dirs).
-Season recaps (Chris, Dec 21, approved, to build next): in the same section, /{sport}/recaps/{season}/{kind}/ with kind
+Season recaps (Chris, Dec 21, built the same night; MLB and WNBA 2026 Season in Review drafted as drafts, by CD): in the same section, /{sport}/recaps/{season}/{kind}/ with kind
 early-season, midseason, all-star-break (NBA, NHL, MLB), stretch-run, playoffs / bowls / march-madness, season-review; the season
 is the year it starts (2026-27 NBA under 2026). The archive shows each season's season recaps above its weeks; admin gets a Type
-(Weekly + week number, or a season recap). Next: every sport's weekly recap (NBA Tuesday, NHL Sunday, College Basketball Power 5
+(Weekly + week number, or a season recap). Built with it: every sport's own segments in the boxes (recaps.SEGS: 1Q, 1P,
+1st Inning, First 5, 1H, 2H, Game; YRFI-NRFI row; baseball favorites by the moneyline and "Run Line", NHL "Puck Line"); a season
+recap's Results box is Regular Season | Postseason (no Dogs or Due Factor); /recaps/ lists every launched sport (one with no recap
+yet: "First recap coming soon: {SCHEDULE}"). Next: every sport's weekly recap (NBA Tuesday, NHL Sunday, College Basketball Power 5
 Monday, College Football Sunday / bowls), each sport's own segments in the Results / Season / Due Factor boxes (today football's
 1Q / 1H / 2H / Game), Mon-Sun weeks for daily sports, and spots on the NFL page, Home and the sport menu row.
 

@@ -25,7 +25,12 @@ CONTENT = os.path.join(ROOT, 'content', 'recaps')
 HUB = 'recaps/'
 NAME = 'Betting Recaps'
 _ET = ZoneInfo('America/New_York')
-SEGS = [('1q', '1st Quarter'), ('1h', '1st Half'), ('2h', '2nd Half'), ('game', 'Game')]
+SEGS = [('1q', '1st Quarter'), ('1p', '1st Period'), ('1i', '1st Inning'), ('f5', 'First 5'), ('1h', '1st Half'), ('2h', '2nd Half'),
+        ('game', 'Game')]
+# season recaps (Chris, Dec 21): /{sport}/recaps/{season}/{kind}/ beside the weeks
+KINDS = {'early-season': 'Early Season', 'midseason': 'Midseason', 'all-star-break': 'All-Star Break', 'stretch-run': 'Stretch Run',
+         'playoffs': 'Playoffs', 'bowls': 'Bowl Season', 'march-madness': 'March Madness', 'season-review': 'Season in Review'}
+BASEBALL = ('mlb', 'ncaabase')
 AUTHORS = {'cd': ('CD', 'best-bets/cd/'), 'dj': ('Donovan James', 'best-bets/dj/'),
            'staff': ('RTYB Betting Staff', 'betting-staff/')}
 
@@ -37,7 +42,10 @@ def esc(s):
 
 def docs(live_only=True):
     out = []
-    for f in sorted(glob.glob(os.path.join(CONTENT, '*', '*', 'week-*.json'))):
+    for f in sorted(glob.glob(os.path.join(CONTENT, '*', '*', '*.json'))):
+        name = os.path.basename(f)[:-5]
+        if not (re.match(r'^week-\d+$', name) or name in KINDS):
+            continue
         try:
             d = json.load(open(f, encoding='utf-8'))
         except (OSError, ValueError):
@@ -45,12 +53,24 @@ def docs(live_only=True):
         if live_only and d.get('status') != 'live':
             continue
         d['_slug'] = f.split(os.sep)[-3]
+        if name in KINDS:
+            d['kind'], d['week'] = name, None
         out.append(d)
-    return sorted(out, key=lambda d: (str(d.get('season')), int(d.get('week') or 0)), reverse=True)
+    return sorted(out, key=lambda d: (str(d.get('season')), d.get('end') or '', int(d.get('week') or 0)), reverse=True)
+
+
+def slot(d):
+    """week-15 or the season recap's kind."""
+    return d['kind'] if d.get('kind') else f"week-{d['week']}"
+
+
+def tag(d):
+    """Week 15 / Season in Review."""
+    return KINDS[d['kind']] if d.get('kind') else f"Week {d['week']}"
 
 
 def rel(d):
-    return f"{d['_slug']}/recaps/{d['season']}/week-{d['week']}/"
+    return f"{d['_slug']}/recaps/{d['season']}/{slot(d)}/"
 
 
 def _sp(d):
@@ -81,8 +101,13 @@ def _seg(x, s):
     return (x.get('res') or {}).get(s) or (x.get('fr') or {}).get(s)
 
 
-def _home_line(x, s):
+def _home_line(x, s, ml=False):
+    """The home spread; ml=True (baseball): -1 / +1 from the moneyline, the favorite by price."""
     o = (x.get('odds') or {}).get(s) or (x.get('fo') or {}).get(s) or {}
+    if ml:
+        m = o.get('ml') or {}
+        if isinstance(m.get('home'), (int, float)) and isinstance(m.get('away'), (int, float)) and m['home'] != m['away']:
+            return -1 if m['home'] < m['away'] else 1
     try:
         return o['ats']['home']['line']
     except (KeyError, TypeError):
@@ -92,14 +117,16 @@ def _home_line(x, s):
 FLIP = {'W': 'L', 'L': 'W'}
 
 
-def tally(xs, s):
+def tally(xs, s, ml=False):
     """{su_fav, su_home, ats_fav, ats_home, ou}: Counters of W / L / T (from the favorite's or home team's side)."""
-    c = {k: Counter() for k in ('su_fav', 'su_home', 'ats_fav', 'ats_home', 'ou', 'rfav_ats', 'hdog_ats', 'hdog_su', 'hfav_ats')}
+    c = {k: Counter() for k in ('su_fav', 'su_home', 'ats_fav', 'ats_home', 'ou', 'rfav_ats', 'hdog_ats', 'hdog_su', 'hfav_ats', 'rfi')}
     for x in xs:
         r = _seg(x, s)
         if not r:
             continue
-        hl = _home_line(x, s)
+        hl = _home_line(x, s, ml)
+        if r.get('rfi') in ('Y', 'N'):
+            c['rfi'][r['rfi']] += 1
         su_h, ats_h = FLIP.get(r.get('su'), r.get('su')), FLIP.get(r.get('ats'), r.get('ats'))
         if r.get('su') in ('W', 'L', 'T'):
             c['su_home'][su_h] += 1
@@ -130,21 +157,38 @@ def pct(cn, a='W', b='L'):
 
 def rec(cn, a='W', b='L'):
     t = cn.get('T', 0) + cn.get('P', 0)
-    return f"{cn.get(a, 0)}-{cn.get(b, 0)}" + (f"-{t}" if t else '')
+    return f"{cn.get(a, 0):,}-{cn.get(b, 0):,}" + (f"-{t:,}" if t else '')
 
 
 ROWS = [('Straight Up: Favorites-Underdogs', 'su_fav', 'W', 'L'), ('Straight Up: Home-Away', 'su_home', 'W', 'L'),
         ('ATS: Favorites-Underdogs', 'ats_fav', 'W', 'L'), ('ATS: Home-Away', 'ats_home', 'W', 'L'),
-        ('Total: Over-Under', 'ou', 'O', 'U')]
+        ('Total: Over-Under', 'ou', 'O', 'U'), ('YRFI-NRFI', 'rfi', 'Y', 'N')]
+
+
+def words(d, lab):
+    """Each sport's own words: Run Line (baseball), Puck Line (NHL) for ATS."""
+    k = (_sp(d) or {}).get('key')
+    return lab.replace('ATS', 'Run Line' if k in BASEBALL else 'Puck Line' if k == 'nhl' else 'ATS')
+
+
+def is_ml(d):
+    return (_sp(d) or {}).get('key') in BASEBALL
 
 
 def numbers(d):
     """The week's and the season's games (lined, final, regular season and playoffs of this season)."""
-    lo, hi = week_bounds(d)
-    start = Date(int(d['season']), 8, 1)
+    k = (_sp(d) or {}).get('key')
+    year = int(d['season'])
+    # the season the games start in: football Aug, basketball / hockey Sept on; baseball and the WNBA the calendar year
+    start = Date(year, 1, 1) if k in ('mlb', 'ncaabase', 'wnba') else Date(year, 8, 1)
+    stop = Date(year, 12, 31) if k in ('mlb', 'ncaabase', 'wnba') else Date(year + 1, 7, 31)
+    hi = Date.fromisoformat(d['end']) if d.get('end') else stop
     xs = [x for x in _games(d['_slug']) if x.get('as') is not None and (x.get('res') or x.get('fr'))]
+    season = [x for x in xs if start <= _day(x) <= min(hi, stop)]
+    if d.get('kind'):
+        return [x for x in season if not x.get('post')], season
+    lo, hi = week_bounds(d)
     week = [x for x in xs if lo <= _day(x) <= hi]
-    season = [x for x in xs if start <= _day(x) <= hi]
     return week, season
 
 
@@ -152,19 +196,26 @@ def results_block(d):
     week, season = numbers(d)
     if not week:
         return ''
-    uid = f"rc{d['week']}"
+    ml = is_ml(d)
+    kind = bool(d.get('kind'))
+    post = [x for x in season if x.get('post')]
+    uid = f"rc{slot(d)}"
     segs = [(k, n) for k, n in SEGS if any(_seg(x, k) for x in week)]
     pills = ''.join(f'<button type="button" class="seg-btn" data-rcs="{uid}-{k}" aria-pressed="{"true" if k == "game" else "false"}">{esc(n)}</button>'
                     for k, n in segs)
+    cols = ([('Regular Season', week)] + ([('Postseason', post)] if post else [])) if kind else [(f'Week {d["week"]}', week), ('Season', season)]
     boxes = ''
     for k, n in segs:
-        w, s = tally(week, k), tally(season, k)
-        rows = ''.join(f'<tr><th scope="row">{esc(lab)}</th><td>{rec(w[key], a, b)}</td><td>{rec(s[key], a, b)}</td></tr>'
-                       for lab, key, a, b in ROWS)
+        ts = [tally(g, k, ml) for _, g in cols]
+        rows = ''.join(f'<tr><th scope="row">{esc(words(d, lab))}</th>' + ''.join(f'<td>{rec(t[key], a, b) if sum(t[key].values()) else "-"}</td>' for t in ts) + '</tr>'
+                       for lab, key, a, b in ROWS if any(sum(t[key].values()) for t in ts))
+        head = ''.join(f'<th scope="col">{esc(c)}</th>' for c, _ in cols)
         boxes += (f'<div data-rcp="{uid}-{k}"{"" if k == "game" else " hidden"}><table class="rc-tab"><thead><tr><th scope="col">{esc(n)}</th>'
-                  f'<th scope="col">Week {esc(d["week"])}</th><th scope="col">Season</th></tr></thead><tbody>{rows}</tbody></table></div>')
+                  f'{head}</tr></thead><tbody>{rows}</tbody></table></div>')
+    note = (f'The {esc(season_word(_sp(d), str(d["season"])))} season, every lined game.' if kind
+            else f'Week {esc(d["week"])} and the season through it.')
     return (f'<div class="rc-res"><div class="seg-toggle" role="group" aria-label="Segment">{pills}</div>{boxes}'
-            f'<p class="rc-note">Week {esc(d["week"])} and the season through it. Ties and pushes are the third number.</p></div>')
+            f'<p class="rc-note">{note} Ties and pushes are the third number.</p></div>')
 
 
 def _sport_obj(d):
@@ -217,13 +268,13 @@ def season_block(d, root):
     _, season = numbers(d)
     if not season:
         return ''
-    uid = f"rcs{d['week']}"
+    uid = f"rcs{slot(d)}"
     segs = [(k, n) for k, n in SEGS if any(_seg(x, k) for x in season)]
     panes = ''
     for k, n in segs:
-        c = tally(season, k)
-        rows = ''.join(f'<tr><th scope="row">{esc(lab)}</th><td>{rec(c[key], a, b)}</td><td>{pct(c[key], a, b).strip(" ()") or "-"}</td></tr>'
-                       for lab, key, a, b in SEASON_ROWS if sum(c[key].values()))
+        c = tally(season, k, is_ml(d))
+        rows = ''.join(f'<tr><th scope="row">{esc(words(d, lab))}</th><td>{rec(c[key], a, b)}</td><td>{pct(c[key], a, b).strip(" ()") or "-"}</td></tr>'
+                       for lab, key, a, b in SEASON_ROWS + [('YRFI-NRFI', 'rfi', 'Y', 'N')] if sum(c[key].values()))
         panes += _pane(uid, k, f'<table class="rc-tab"><thead><tr><th scope="col">{esc(n)}</th><th scope="col">Record</th>'
                                f'<th scope="col">Win %</th></tr></thead><tbody>{rows}</tbody></table>')
     sp = _sp(d)
@@ -246,10 +297,12 @@ def weeks_of(d, xs):
 def due_block(d, root):
     """Due Factor (Chris, Dec 21: "same thing with the Due Factor"): the last 5 weeks, which side won each, by segment."""
     _, season = numbers(d)
+    if d.get('kind'):
+        return ''
     wk = weeks_of(d, season)
     if not wk:
         return ''
-    uid = f"rcd{d['week']}"
+    uid = f"rcd{slot(d)}"
     segs = [(k, n) for k, n in SEGS if any(_seg(x, k) for x in season)]
 
     def cell(cn, a, b, wa, wb):
@@ -261,7 +314,7 @@ def due_block(d, root):
     for k, n in segs:
         rows = ''
         for lab, g in wk:
-            c = tally(g, k)
+            c = tally(g, k, is_ml(d))
             rows += (f'<tr><th scope="row">{esc(lab)}</th>{cell(c["ats_fav"], "W", "L", "Favorites", "Underdogs")}'
                      f'{cell(c["ou"], "O", "U", "Over", "Under")}</tr>')
         panes += _pane(uid, k, f'<table class="rc-tab rc-due"><thead><tr><th scope="col">{esc(n)}</th><th scope="col">Favorites ATS</th>'
@@ -286,7 +339,7 @@ def links_block(d, root):
 
 def label(d):
     sp = _sp(d)
-    return f"{sports.seo_name(sp) if sp else d['_slug'].upper()} Week {d['week']}"
+    return f"{sports.seo_name(sp) if sp else d['_slug'].upper()} {tag(d)}"
 
 
 def when(d):
@@ -299,7 +352,7 @@ def when(d):
 
 
 def img_dir(d):
-    return f"assets/recaps/{d['_slug']}/{d['season']}/week-{d['week']}/"
+    return f"assets/recaps/{d['_slug']}/{d['season']}/{slot(d)}/"
 
 
 def image(d, root, cls):
@@ -330,7 +383,7 @@ def stale_dirs(live):
     """Built article folders whose recap is no longer live (taken down or back to draft): the build removes them."""
     keep = {rel(d) for d in live}
     out = []
-    for f in glob.glob(os.path.join(ROOT, '*', 'recaps', '*', 'week-*', 'index.html')):
+    for f in glob.glob(os.path.join(ROOT, '*', 'recaps', '*', '*', 'index.html')):
         r = os.path.relpath(os.path.dirname(f), ROOT).replace(os.sep, '/') + '/'
         if r not in keep:
             out.append(os.path.dirname(f))
@@ -377,7 +430,7 @@ def article_ld(d):
 def crumbs(d, root):
     sp = _sp(d)
     return (f'<nav class="rc-crumb" aria-label="Breadcrumb"><a href="{root}{HUB}">{NAME}</a> &rsaquo; '
-            f'<a href="{root}{d["_slug"]}/recaps/">{esc(sports.seo_name(sp) if sp else d["_slug"])}</a> &rsaquo; Week {esc(d["week"])}</nav>')
+            f'<a href="{root}{d["_slug"]}/recaps/">{esc(sports.seo_name(sp) if sp else d["_slug"])}</a> &rsaquo; {esc(tag(d))}</nav>')
 
 
 TOGGLE_JS = ('<script>document.querySelectorAll(".rc-res").forEach(function(w){w.addEventListener("click",function(e){'
@@ -397,22 +450,30 @@ def article(d, root):
 def card(d, root, show_sport=False):
     sp = _sp(d)
     kick = f"{sports.seo_name(sp) if sp else ''} &middot; " if show_sport else ''
-    return (f'<a class="rc-card st-card" href="{root}{rel(d)}"><span class="rc-ck">{kick}Week {esc(d["week"])} &middot; {when(d)}</span>'
+    return (f'<a class="rc-card st-card" href="{root}{rel(d)}"><span class="rc-ck">{kick}{esc(tag(d))} &middot; {when(d)}</span>'
             f'<span class="rc-ct">{esc(d["headline"])}</span><span class="rc-cd">{esc(d.get("dek") or "")}</span></a>')
 
 
 SCHEDULE = {'nfl': 'Tuesday mornings, after Monday night', 'ncaaf': 'Sundays, after Saturday', 'nba': 'Tuesdays',
-            'nhl': 'Sundays', 'ncaab': 'Mondays'}
+            'nhl': 'Sundays', 'ncaab': 'Mondays', 'mlb': 'every week once the 2027 season starts',
+            'wnba': 'every week once the 2027 season starts', 'ncaabase': 'every week once the 2027 season starts'}
 
 
 def stat_chips(d):
-    """The week's headline numbers for a featured card: favorites SU and ATS, Over-Under, 1st Half Over-Under."""
+    """The week's (a season recap: the regular season's) headline numbers for a featured card: favorites straight up and
+    against the spread (baseball: by the moneyline, the Run Line), Over-Under, then the first segment's Over-Under
+    (baseball: YRFI-NRFI)."""
     week, _ = numbers(d)
     if not week:
         return ''
-    g, h = tally(week, 'game'), tally(week, '1h')
-    items = [('Favorites SU', rec(g['su_fav'])), ('Favorites ATS', rec(g['ats_fav'])), ('Over-Under', rec(g['ou'], 'O', 'U')),
-             ('1st Half O-U', rec(h['ou'], 'O', 'U'))]
+    ml = is_ml(d)
+    g = tally(week, 'game', ml)
+    first = next((k for k, _ in SEGS if k != 'game' and any(_seg(x, k) for x in week)), None)
+    items = [('Favorites SU', rec(g['su_fav'])), (words(d, 'Favorites ATS'), rec(g['ats_fav'])), ('Over-Under', rec(g['ou'], 'O', 'U'))]
+    if first:
+        f = tally(week, first, ml)
+        short = dict(SEGS)[first].replace('1st Quarter', '1st Quarter').replace('1st Inning', '1st Inning')
+        items.append(('YRFI-NRFI', rec(f['rfi'], 'Y', 'N')) if sum(f['rfi'].values()) else (f'{short} O-U', rec(f['ou'], 'O', 'U')))
     return '<span class="rc-stats">' + ''.join(f'<span class="rc-stat"><span class="rc-sv">{esc(v)}</span><span class="rc-sl">{esc(k)}</span></span>'
                                               for k, v in items) + '</span>'
 
@@ -422,7 +483,7 @@ def feature(d, root, show_sport=True):
     sp = _sp(d)
     kick = f"{esc(sports.seo_name(sp))} &middot; " if (show_sport and sp) else ''
     pic = image(d, root, 'rc-fimg')
-    return (f'<a class="rc-feat st-card{" rc-has-img" if pic else ""}" href="{root}{rel(d)}">{pic}<span class="rc-fl"><span class="rc-ck">{kick}Week {esc(d["week"])} &middot; {when(d)}</span>'
+    return (f'<a class="rc-feat st-card{" rc-has-img" if pic else ""}" href="{root}{rel(d)}">{pic}<span class="rc-fl"><span class="rc-ck">{kick}{esc(tag(d))} &middot; {when(d)}</span>'
             f'<span class="rc-ft">{esc(d["headline"])}</span><span class="rc-cd">{esc(d.get("dek") or "")}</span>'
             f'<span class="rc-go">Read the recap &rarr;</span></span>{stat_chips(d)}</a>')
 
@@ -433,22 +494,32 @@ def hub_body(all_docs, root):
     by = {}
     for d in all_docs:
         by.setdefault(d['_slug'], []).append(d)
-    have = [sp for sp in sports.SPORTS if by.get(sp['slug'])]
+    have = list(sports.LAUNCHED)   # every sport (Chris, Dec 21: "show all sports"); one with no recap yet says when it starts
+    have.sort(key=lambda sp: 0 if by.get(sp['slug']) else 1)
     pills = ''.join(f'<a class="bb-pill" href="#{esc(sp["slug"])}">{esc(sports.seo_name(sp))}</a>' for sp in have)
     secs = ''
     for sp in have:
-        ds = by[sp['slug']]
+        ds = by.get(sp['slug']) or []
         when_next = SCHEDULE.get(sp['key'])
-        secs += (f'<section class="rc-sec" id="{esc(sp["slug"])}"><div class="rc-sh"><h2 class="bb-h2">{esc(sports.seo_name(sp))} {NAME}</h2>'
-                 f'<a class="rc-all" href="{root}{sp["slug"]}/recaps/">All {esc(sports.seo_name(sp))} recaps &rarr;</a></div>'
-                 + (f'<p class="rc-when">New every week: {esc(when_next)}.</p>' if when_next else '')
-                 + feature(ds[0], root, show_sport=False)
-                 + (f'<div class="rc-cards">{"".join(card(d, root) for d in ds[1:4])}</div>' if len(ds) > 1 else '')
+        n = esc(sports.seo_name(sp))
+        if not ds:
+            secs += (f'<section class="rc-sec" id="{esc(sp["slug"])}"><div class="rc-sh"><h2 class="bb-h2">{n} {NAME}</h2></div>'
+                     f'<p class="rc-when">{"First recap coming soon: " + esc(when_next) + "." if when_next else "First recap coming soon."}</p></section>')
+            continue
+        weekly = [d for d in ds if not d.get('kind')]
+        seasonal = [d for d in ds if d.get('kind')]
+        top = (weekly or seasonal)[0]
+        rest = [d for d in ds if d is not top][:3]
+        secs += (f'<section class="rc-sec" id="{esc(sp["slug"])}"><div class="rc-sh"><h2 class="bb-h2">{n} {NAME}</h2>'
+                 f'<a class="rc-all" href="{root}{sp["slug"]}/recaps/">All {n} recaps &rarr;</a></div>'
+                 + (f'<p class="rc-when">New every week: {esc(when_next)}.</p>' if when_next and weekly else '')
+                 + feature(top, root, show_sport=False)
+                 + (f'<div class="rc-cards">{"".join(card(d, root) for d in rest)}</div>' if rest else '')
                  + '</section>')
     return (f'<div class="bb-hub rc-page rc-hub"><h1 class="pv-h1 bb-hub-h1">{NAME}</h1>'
             f'<p class="rc-lede">Every week in one place: who covered, which dogs barked, where the totals went and what it means for '
             f'the next slate, with the numbers behind it.</p>'
-            + (f'<nav class="bb-pills" aria-label="Sports">{pills}</nav>' if len(have) > 1 else '') + secs + '</div>')
+            + f'<nav class="bb-pills" aria-label="Sports">{pills}</nav>' + secs + '</div>')
 
 
 def season_word(sp, s):
@@ -462,6 +533,7 @@ def sport_body(sp, ds, root):
         by.setdefault(str(d['season']), []).append(d)
     secs, first = '', True
     for s, xs in by.items():
+        xs = [d for d in xs if d.get('kind')] + [d for d in xs if not d.get('kind')]
         top = feature(xs[0], root, show_sport=False) if first else ''
         rest = xs[1:] if first else xs
         secs += (f'<section class="rc-sec"><h2 class="bb-h2">{esc(season_word(sp, s))} Season</h2>{top}'

@@ -550,7 +550,13 @@ async function putBase64(env, filePath, message, b64) {
 const RC_DIR = "content/recaps";
 const RC_SPORTS = ["nba", "nhl", "nfl", "college-basketball", "college-football", "mlb", "college-baseball", "wnba"];
 const RC_IMG = ["400.webp", "800.webp", "1200.webp", "1200.jpg"];
-const rcKey = (sp, season, week) => (RC_SPORTS.includes(sp) && /^20\d\d$/.test(String(season)) && /^[1-9]\d?$/.test(String(week))) ? `${sp}/${season}/week-${week}` : null;
+const RC_KINDS = ["early-season", "midseason", "all-star-break", "stretch-run", "playoffs", "bowls", "march-madness", "season-review"];
+// week-{n} or a season recap's kind (Chris, Dec 21)
+const rcKey = (sp, season, week, kind) => {
+  if (!RC_SPORTS.includes(sp) || !/^20\d\d$/.test(String(season))) return null;
+  if (kind) return RC_KINDS.includes(kind) ? `${sp}/${season}/${kind}` : null;
+  return /^[1-9]\d?$/.test(String(week)) ? `${sp}/${season}/week-${week}` : null;
+};
 
 async function rcDir(env, path) {
   const r = await ghRequest(env, `contents/${path}?ref=${BRANCH}`, { method: "GET" });
@@ -568,11 +574,11 @@ async function rcList(env) {
       if (sp.type !== "dir" || !RC_SPORTS.includes(sp.name)) continue;
       const seasons = (await rcDir(env, sp.path)).filter((x) => x.type === "dir").sort((a, b) => b.name.localeCompare(a.name));
       for (const se of seasons) {
-        const files = (await rcDir(env, se.path)).filter((x) => /^week-\d+\.json$/.test(x.name));
+        const files = (await rcDir(env, se.path)).filter((x) => /^week-\d+\.json$/.test(x.name) || RC_KINDS.includes(x.name.replace(/\.json$/, "")));
         for (const f of files) {
           if (--left < 0) break;
           const got = await getFile(env, f.path);
-          if (got.ok) { try { const d = JSON.parse(got.text); d._slug = sp.name; out.push(d); } catch { /* skipped */ } }
+          if (got.ok) { try { const d = JSON.parse(got.text); d._slug = sp.name; const k = f.name.replace(/\.json$/, ""); if (RC_KINDS.includes(k)) { d.kind = k; d.week = null; } out.push(d); } catch { /* skipped */ } }
         }
       }
     }
@@ -582,7 +588,7 @@ async function rcList(env) {
 
 function rcClean(d) {
   if (!d || typeof d !== "object") return "recap required";
-  if (!rcKey(d._slug, d.season, d.week)) return "sport, season and week required";
+  if (!rcKey(d._slug, d.season, d.week, d.kind)) return "sport, season and week (or a season recap type) required";
   if (!["draft", "live", "down"].includes(d.status)) return "status must be draft, live or down";
   const str = (k, max) => (typeof (d[k] ?? "") === "string" && String(d[k] ?? "").length <= max);
   if (!str("headline", 200) || !str("dek", 400) || !str("body", 40000)) return "text too long";
@@ -596,18 +602,19 @@ async function rcSave(env, body) {
   const d = body && body.recap;
   const err = rcClean(d);
   if (err) return { ok: false, status: 400, detail: err };
-  const key = rcKey(d._slug, d.season, d.week);
+  const key = rcKey(d._slug, d.season, d.week, d.kind);
   const now = new Date().toISOString().slice(0, 19) + "Z";
-  const out = { ...d, season: Number(d.season), week: Number(d.week), updated: now };
-  delete out._slug;
+  const out = { ...d, season: Number(d.season), updated: now };
+  if (d.kind) delete out.week; else out.week = Number(d.week);
+  delete out._slug; delete out.kind;
   if (out.status === "live" && !out.published) out.published = now;
   const put = await putText(env, `${RC_DIR}/${key}.json`, `Recaps: ${out.status} ${key} (admin)`, JSON.stringify(out, null, 1) + "\n");
   if (put.ok && out.status !== "draft") await startRefresh(env, true).catch((e) => console.log(`recap refresh: ${e.message}`));
-  return put.ok ? { ok: true, recap: { ...out, _slug: d._slug } } : put;
+  return put.ok ? { ok: true, recap: { ...out, _slug: d._slug, kind: d.kind || undefined, week: d.kind ? null : out.week } } : put;
 }
 
 async function rcImage(env, body) {
-  const key = rcKey(body && body.sport, body && body.season, body && body.week);
+  const key = rcKey(body && body.sport, body && body.season, body && body.week, body && body.kind);
   if (!key) return { ok: false, status: 400, detail: "sport, season and week required" };
   const files = body.files || {};
   for (const name of RC_IMG) {

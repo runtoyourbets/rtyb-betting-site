@@ -4690,6 +4690,10 @@
                 ['mlb', 'MLB'], ['wnba', 'WNBA'], ['college-baseball', 'College Baseball']];
   var NAME = {}; SPORTS.forEach(function(x) { NAME[x[0]] = x[1]; });
   var AUTH = [['cd', 'CD'], ['dj', 'Donovan James'], ['staff', 'RTYB Betting Staff']];
+  var KINDS = [['', 'Weekly'], ['early-season', 'Early Season'], ['midseason', 'Midseason'], ['all-star-break', 'All-Star Break'], ['stretch-run', 'Stretch Run'],
+               ['playoffs', 'Playoffs'], ['bowls', 'Bowl Season'], ['march-madness', 'March Madness'], ['season-review', 'Season in Review']];
+  var KNAME = {}; KINDS.forEach(function(k) { KNAME[k[0]] = k[1]; });
+  function tag(d) { return d.kind ? KNAME[d.kind] : 'Week ' + d.week; }
   var R = { list: [], sport: 'all', ed: null, img: null, loaded: false };
   var SITE = 'https://runtoyourbets.com/';
   function esc(x) { return String(x == null ? '' : x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
@@ -4701,14 +4705,14 @@
       });
   }
   function status(el, msg, kind) { el.className = 'status' + (kind ? ' ' + kind : ''); el.textContent = msg || ''; }
-  function rel(d) { return d._slug + '/recaps/' + d.season + '/week-' + d.week + '/'; }
+  function rel(d) { return d._slug + '/recaps/' + d.season + '/' + (d.kind || 'week-' + d.week) + '/'; }
   function nextMonday() { var t = new Date(); t.setDate(t.getDate() + ((8 - t.getDay()) % 7 || 7)); return t.toISOString().slice(0, 10); }
   var STARTER = 'One or two lines on the week.\n\n[[results]]\n\n## The first story\n\nYour take, game by game. Name the position the first time you name a player: quarterback Josh Allen, then QB after that.\n\n[[dogs]]\n\n## Season to date\n\nWhat the season numbers say. Link our pages like [NFL Stats](/nfl/stats/).\n\n## Due Factor\n\n- What\u2019s due this week.\n\n## Up next\n\nThe games to watch.\n\n[[links]]';
 
   function load() {
     status($('rcStatus'), 'Loading\u2026');
     return call('/recaps/list').then(function(j) {
-      R.list = (j.recaps || []).sort(function(a, b) { return String(b.season).localeCompare(String(a.season)) || b.week - a.week; });
+      R.list = (j.recaps || []).sort(function(a, b) { return String(b.season).localeCompare(String(a.season)) || String(b.end || '').localeCompare(String(a.end || '')) || (b.week || 0) - (a.week || 0); });
       status($('rcStatus'), R.list.length ? '' : 'No recaps yet: New recap starts one.');
       drawList();
     }).catch(function(e) {
@@ -4723,7 +4727,7 @@
     var rows = R.list.filter(function(d) { return R.sport === 'all' || d._slug === R.sport; });
     $('rcList').innerHTML = rows.map(function(d, i) {
       var st = d.status === 'live' ? 's-live' : d.status === 'down' ? 's-down' : 's-draft';
-      return '<div class="rc-row"><div><b>' + esc(NAME[d._slug] || d._slug) + ' \u00b7 ' + esc(d.season) + ' \u00b7 Week ' + esc(d.week) + '</b><div>' + esc(d.headline || '(no headline yet)') + '</div>' +
+      return '<div class="rc-row"><div><b>' + esc(NAME[d._slug] || d._slug) + ' \u00b7 ' + esc(d.season) + ' \u00b7 ' + esc(tag(d)) + '</b><div>' + esc(d.headline || '(no headline yet)') + '</div>' +
         '<div class="rc-meta">' + (d.image && (d.image.v || d.image.file) ? 'Photo \u2713' : 'No photo') + (d.published ? ' \u00b7 Published ' + esc(String(d.published).slice(0, 10)) : '') + '</div></div>' +
         '<span class="bb-st ' + st + '">' + esc(d.status) + '</span><span><button type="button" class="bb-link" data-rcopen="' + R.list.indexOf(d) + '">Edit</button>' +
         (d.status === 'live' ? ' <a class="bb-link" target="_blank" href="' + SITE + rel(d) + '">View</a>' : '') + '</span></div>';
@@ -4734,20 +4738,21 @@
     $('rcListCard').hidden = true; $('rcEditor').hidden = false; draw(); window.scrollTo(0, 0);
   }
   function close() { R.ed = null; R.img = null; $('rcEditor').hidden = true; $('rcListCard').hidden = false; drawList(); }
-  function imgSrc() { var d = R.ed; return d.image && d.image.v ? '../assets/recaps/' + d._slug + '/' + d.season + '/week-' + d.week + '/1200.jpg?v=' + d.image.v : (d.image && d.image.file ? '../' + d.image.file : ''); }
+  function imgSrc() { var d = R.ed; return d.image && d.image.v ? '../assets/recaps/' + d._slug + '/' + d.season + '/' + (d.kind || 'week-' + d.week) + '/1200.jpg?v=' + d.image.v : (d.image && d.image.file ? '../' + d.image.file : ''); }
   function draw() {
     var d = R.ed, isNew = !d.updated, st = d.status === 'live' ? 's-live' : d.status === 'down' ? 's-down' : 's-draft';
     var sel = function(id, opts, cur, dis) { return '<select id="' + id + '"' + (dis ? ' disabled' : '') + '>' + opts.map(function(o) { return '<option value="' + o[0] + '"' + (o[0] === cur ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select>'; };
     $('rcEditor').innerHTML =
       '<p><button class="bb-link" type="button" id="rcBack">&larr; All recaps</button></p>' +
-      '<div class="row"><h2>' + esc(NAME[d._slug] || 'New recap') + ' \u00b7 Week ' + esc(d.week) + '</h2><span class="bb-st ' + st + '" style="margin-left:auto">' + esc(d.status) + '</span></div>' +
-      '<div class="rc-grid" style="margin-top:12px">' +
+      '<div class="row"><h2>' + esc(NAME[d._slug] || 'New recap') + ' \u00b7 ' + esc(tag(d)) + '</h2><span class="bb-st ' + st + '" style="margin-left:auto">' + esc(d.status) + '</span></div>' +
+      '<div class="rc-grid" style="margin-top:12px;grid-template-columns:repeat(5,minmax(0,1fr))">' +
         '<label class="bb-f">Sport' + sel('rcSport', SPORTS, d._slug, !isNew) + '</label>' +
         '<label class="bb-f">Season<input type="number" id="rcSeason" value="' + esc(d.season) + '"' + (isNew ? '' : ' disabled') + '></label>' +
-        '<label class="bb-f">Week<input type="number" id="rcWeek" min="1" max="99" value="' + esc(d.week) + '"' + (isNew ? '' : ' disabled') + '></label>' +
+        '<label class="bb-f">Type' + sel('rcKind', KINDS, d.kind || '', !isNew) + '</label>' +
+        '<label class="bb-f">Week<input type="number" id="rcWeek" min="1" max="99" value="' + esc(d.week || '') + '"' + (isNew && !d.kind ? '' : ' disabled') + '></label>' +
         '<label class="bb-f">Last day of the week<input type="date" id="rcEnd" value="' + esc(d.end || '') + '"></label>' +
       '</div>' +
-      '<p class="note">Season: the year it starts (2026 for the 2026 NFL season and for 2026-27 basketball and hockey). The week covers the 7 days ending on its last day (football: Tuesday to Monday). The address is /' + esc(rel(d)) + (isNew ? '' : ' and doesn\u2019t change') + '.</p>' +
+      '<p class="note">Season: the year it starts (2026 for the 2026 NFL season and for 2026-27 basketball and hockey). A weekly recap covers the 7 days ending on its last day (football: Tuesday to Monday); a season recap covers the season up to that day (Season in Review: set it after the last game). The address is /' + esc(rel(d)) + (isNew ? '' : ' and doesn\u2019t change') + '.</p>' +
       '<label class="bb-f">Headline<input type="text" id="rcHead" maxlength="200" value="' + esc(d.headline || '') + '"></label>' +
       '<label class="bb-f">Summary under the headline<input type="text" id="rcDek" maxlength="400" value="' + esc(d.dek || '') + '"></label>' +
       '<label class="bb-f">By' + sel('rcAuthor', AUTH, d.author || 'cd') + '</label>' +
@@ -4768,7 +4773,7 @@
   }
   function collect() {
     var d = R.ed;
-    if (!d.updated) { d._slug = $('rcSport').value; d.season = Number($('rcSeason').value); d.week = Number($('rcWeek').value); }
+    if (!d.updated) { d._slug = $('rcSport').value; d.season = Number($('rcSeason').value); d.kind = $('rcKind').value || undefined; d.week = d.kind ? null : Number($('rcWeek').value); }
     d.end = $('rcEnd').value || null; d.headline = $('rcHead').value.trim(); d.dek = $('rcDek').value.trim();
     d.author = $('rcAuthor').value; d.body = $('rcBody').value;
     var alt = $('rcAlt').value.trim();
@@ -4810,7 +4815,7 @@
       return Promise.all(bl.map(b64));
     }).then(function(p) {
       status(el, 'Uploading the photo\u2026');
-      var body = { sport: d._slug, season: d.season, week: d.week, files: { '400.webp': p[0], '800.webp': p[1], '1200.webp': p[2], '1200.jpg': p[3] } };
+      var body = { sport: d._slug, season: d.season, week: d.week, kind: d.kind, files: { '400.webp': p[0], '800.webp': p[1], '1200.webp': p[2], '1200.jpg': p[3] } };
       return call('/recaps/image', body).catch(function() { return new Promise(function(r) { setTimeout(r, 4000); }).then(function() { return call('/recaps/image', body); }); });
     }).then(function(j) {
       d.image = { v: j.v, alt: $('rcAlt').value.trim() }; R.img = null; return true;
@@ -4826,7 +4831,7 @@
       status(el, 'Saving\u2026'); btn.disabled = true;
       return call('/recaps/save', { recap: d }).then(function(j) {
         btn.disabled = false;
-        var i = R.list.findIndex(function(x) { return x._slug === j.recap._slug && x.season === j.recap.season && x.week === j.recap.week; });
+        var i = R.list.findIndex(function(x) { return x._slug === j.recap._slug && x.season === j.recap.season && (x.kind || x.week) === (j.recap.kind || j.recap.week); });
         if (i >= 0) R.list[i] = j.recap; else R.list.unshift(j.recap);
         R.ed = j.recap; draw();
         status($('rcEdStatus'), st === 'live' ? 'Published: it\u2019s on the site after the next refresh (10-20 minutes).' : st === 'down' ? 'Taken down: the page comes off with the next refresh.' : 'Saved as a draft.', 'ok');
@@ -4861,7 +4866,7 @@
   });
   document.addEventListener('change', function(e) {
     if (e.target && e.target.id === 'rcFile') takeFile(e.target.files && e.target.files[0]);
-    if (e.target && ['rcSport', 'rcSeason', 'rcWeek'].indexOf(e.target.id) >= 0 && R.ed && !R.ed.updated) { collect(); draw(); }
+    if (e.target && ['rcSport', 'rcSeason', 'rcWeek', 'rcKind'].indexOf(e.target.id) >= 0 && R.ed && !R.ed.updated) { collect(); draw(); }
   });
   document.addEventListener('dragover', function(e) { if (e.target.closest && e.target.closest('#rcDrop')) e.preventDefault(); });
   document.addEventListener('drop', function(e) { var d = e.target.closest && e.target.closest('#rcDrop'); if (d) { e.preventDefault(); takeFile(e.dataTransfer.files[0]); } });
