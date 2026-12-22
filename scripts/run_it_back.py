@@ -1137,7 +1137,8 @@ def pages():
     out = []
     for d in docs:
         n = Date.fromisoformat(d['night'])
-        title = f"Run It Back: {d['headline']} ({n.strftime('%b')} {n.day}) | Run To Your Bets"
+        # "Betting Recap" in the title, where Google reads it (Chris, Dec 22); the address stays /run-it-back/{night}/
+        title = f"Run It Back: {n.strftime('%b')}. {n.day} Betting Recap: {d['headline']} | Run To Your Bets"
         desc = (d.get('dek') or '') + ' Last night\'s covers, bad beats and swings.'
         out.append((f"{HUB}{d['night']}/", title, desc[:165], lambda root, d=d: page_body(d, root)))
     if docs:

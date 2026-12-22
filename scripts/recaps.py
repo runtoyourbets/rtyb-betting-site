@@ -935,7 +935,7 @@ def card(d, root, show_sport=False):
     sp = _sp(d)
     kick = f"{sports.seo_name(sp) if sp else ''} &middot; " if show_sport else ''
     return (f'<a class="rc-card st-card" href="{root}{rel(d)}"><span class="rc-ck">{kick}{esc(tag(d))} &middot; {when(d)}</span>'
-            f'<span class="rc-ct">{esc(d["headline"])}</span><span class="rc-cd">{esc(d.get("dek") or "")}</span></a>')
+            f'<span class="rc-ct">{esc(d["headline"])}</span><span class="rc-cd">{esc(d.get("dek") or "")}</span><span class="rc-go">View the recap &rarr;</span></a>')
 
 
 SCHEDULE = {'nfl': 'Tuesday mornings, after Monday night', 'ncaaf': 'Sundays, after Saturday', 'nba': 'Tuesdays',
@@ -969,7 +969,7 @@ def feature(d, root, show_sport=True):
     pic = image(d, root, 'rc-fimg')
     return (f'<a class="rc-feat st-card{" rc-has-img" if pic else ""}" href="{root}{rel(d)}">{pic}<span class="rc-fl"><span class="rc-ck">{kick}{esc(tag(d))} &middot; {when(d)}</span>'
             f'<span class="rc-ft">{esc(d["headline"])}</span><span class="rc-cd">{esc(d.get("dek") or "")}</span>'
-            f'<span class="rc-go">Read the recap &rarr;</span></span>{stat_chips(d)}</a>')
+            f'<span class="rc-go">View the recap &rarr;</span></span>{stat_chips(d)}</a>')
 
 
 def hub_body(all_docs, root):
@@ -980,29 +980,32 @@ def hub_body(all_docs, root):
         by.setdefault(d['_slug'], []).append(d)
     have = list(sports.LAUNCHED)   # every sport (Chris, Dec 21: "show all sports"); one with no recap yet says when it starts
     have.sort(key=lambda sp: 0 if by.get(sp['slug']) else 1)
-    pills = ''.join(f'<a class="bb-pill" href="#{esc(sp["slug"])}">{esc(sports.seo_name(sp))}</a>' for sp in have)
+    import icons
+    ic = lambda sp, n=18: f'<span class="rc-sic" aria-hidden="true">{icons.sport_icon(sp)}</span>'   # the sport's icon (Chris, Dec 22)
+    pills = ''.join(f'<a class="bb-pill rc-pill" href="#{esc(sp["slug"])}">{ic(sp)}{esc(sports.seo_name(sp))}</a>' for sp in have)
     secs = ''
     for sp in have:
         ds = by.get(sp['slug']) or []
         when_next = SCHEDULE.get(sp['key'])
         n = esc(sports.seo_name(sp))
         if not ds:
-            secs += (f'<section class="rc-sec" id="{esc(sp["slug"])}"><div class="rc-sh"><h2 class="bb-h2">{n} {NAME}</h2></div>'
+            secs += (f'<section class="rc-sec" id="{esc(sp["slug"])}"><div class="rc-sh"><h2 class="bb-h2 rc-h2i">{ic(sp)}{n} {NAME}</h2></div>'
                      f'<p class="rc-when">{"First recap coming soon: " + esc(when_next) + "." if when_next else "First recap coming soon."}</p></section>')
             continue
         weekly = [d for d in ds if not d.get('kind')]
         seasonal = [d for d in ds if d.get('kind')]
         top = (weekly or seasonal)[0]
         rest = [d for d in ds if d is not top][:3]
-        secs += (f'<section class="rc-sec" id="{esc(sp["slug"])}"><div class="rc-sh"><h2 class="bb-h2">{n} {NAME}</h2>'
-                 f'<a class="rc-all" href="{root}{sp["slug"]}/recaps/">All {n} recaps &rarr;</a></div>'
+        secs += (f'<section class="rc-sec" id="{esc(sp["slug"])}"><div class="rc-sh"><h2 class="bb-h2 rc-h2i">{ic(sp)}{n} {NAME}</h2></div>'
                  + (f'<p class="rc-when">New every week: {esc(when_next)}.</p>' if when_next and weekly else '')
                  + feature(top, root, show_sport=False)
                  + (f'<div class="rc-cards">{"".join(card(d, root) for d in rest)}</div>' if rest else '')
-                 + '</section>')
+                 + f'<a class="rc-all" href="{root}{sp["slug"]}/recaps/">All {n} recaps &rarr;</a></section>')
     return (f'<div class="bb-hub rc-page rc-hub"><h1 class="pv-h1 bb-hub-h1">{NAME}</h1>'
-            f'<p class="rc-lede">Every week in one place: who covered, which dogs barked, where the totals went and what it means for '
-            f'the next slate, with the numbers behind it.</p>'
+            f'<p class="rc-lede">Every week, the Run To Your Bets Betting Staff breaks down every league we cover: who covered, which underdogs '
+            f'barked, where the totals landed, which streaks are still alive and what it all means for the next slate. Each recap carries '
+            f'the week\'s numbers by segment, from the 1st Quarter, 1st Period and 1st Inning to the full game, so you can check every '
+            f'story against the data. Start with last night\'s <a href="{root}run-it-back/">Run It Back</a>, then pick your sport below.</p>'
             + f'<nav class="bb-pills" aria-label="Sports">{pills}</nav>' + secs + '</div>')
 
 
@@ -1081,8 +1084,8 @@ def _rib_card(night, d, root, sp=None):
     return (f'<a class="rcx-card rcx-rib st-card" href="{href}"><span class="rcx-img rcx-ribimg">{run_it_back.icon()}'
             f'<span class="rcx-day">{esc(run_it_back.short_day(night))}</span><span class="rcx-chips">{chips}</span></span>'
             f'<span class="rcx-b"><span class="rcx-k"><b class="rcx-ribk">Run It Back</b>{(" &middot; " + kick[:-10]) if kick else ""}</span>'
-            f'<span class="rcx-t">{esc(d["headline"])}</span><span class="rcx-d">{esc(d.get("dek") or "")}</span>'
-            f'<span class="rcx-go rcx-go-rib">View Betting Recap &rarr;</span></span></a>')
+            f'<span class="rcx-t">{esc(d["headline"])}</span>'
+            f'<span class="rcx-go rcx-go-rib">View the recap &rarr;</span></span></a>')
 
 
 def _recap_card(d, root, hidden=False):
@@ -1093,7 +1096,7 @@ def _recap_card(d, root, hidden=False):
     ic = f'<span class="rcx-si">{icons.sport_icon(sp)}</span>' if sp else ''
     return (f'<a class="rcx-card st-card" href="{root}{rel(d)}"{" hidden data-rcx-more" if hidden else ""}><span class="rcx-img">{pic}</span>'
             f'<span class="rcx-b"><span class="rcx-k">{ic}{name} &middot; {esc(tag(d))}</span><span class="rcx-t">{esc(d["headline"])}</span>'
-            f'<span class="rcx-d">{esc(d.get("dek") or "")}</span><span class="rcx-go">Read the recap &rarr;</span></span></a>')
+            f'<span class="rcx-go">View the recap &rarr;</span></span></a>')
 
 
 def _order(ds):
@@ -1130,11 +1133,10 @@ def home_row(now_utc, root, sp=None):
             return ''
         n_cards = len(cards)
         shown = min(n_cards, HOME_SHOW)
-        more = (f'<div class="rcx-more"><button type="button" class="lm-btn" data-rcx-btn>More recaps</button></div>'
-                if n_cards > HOME_SHOW else '')
-        return (f'<section class="fr-sec rcx" id="recaps"><div class="fr-head rcx-hd"><h2>{esc(title)}</h2>'
-                f'<a class="rcx-all" href="{more_href}">{more_word} &rarr;</a></div>'
-                f'<div class="rcx-grid rcx-n{shown}">{"".join(cards)}</div>{more}</section>')
+        more = (f'<button type="button" class="lm-btn" data-rcx-btn>More recaps</button>' if n_cards > HOME_SHOW else '')
+        return (f'<section class="fr-sec rcx" id="recaps"><div class="fr-head rcx-hd"><h2>{esc(title)}</h2></div>'
+                f'<div class="rcx-grid rcx-n{shown}">{"".join(cards)}</div>'
+                f'<div class="rcx-foot"><a class="rcx-all" href="{more_href}">{more_word} &rarr;</a>{more}</div></section>')
     except Exception as e:   # never stops the page
         print(f'Recaps row skipped: {e!r}')
         return ''

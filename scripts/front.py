@@ -2807,6 +2807,15 @@ def _res_with_rib(res, rib_bottom):
     return res if 'class="rb-cta"' in res else res + rib_bottom
 
 
+def _no_rib(res, rcx):
+    """No Run It Back button under Yesterday's Results when Betting Recaps right below opens with the Run It Back card
+    (Chris, Dec 22: "remove the run it back sliver... it's the first thing you see")."""
+    if 'rcx-rib' not in (rcx or ''):
+        return res
+    res = re.sub(r'<section class="fr-sec rib-strip"[^>]*>.*?</section>', '', res, flags=re.S)
+    return re.sub(r'<a class="rb-cta"[^>]*>.*?</a>', '', res, flags=re.S)
+
+
 def recaps_row(now_utc, root, sp=None, hub=False):
     """Betting Recaps (scripts/recaps.py home_row): Home and every arena, after Yesterday's Results."""
     if hub and sp is None:
@@ -2958,6 +2967,7 @@ def sections(S, now_utc, root='', hub=False, learn=''):
     sw = switch_bar(S, hub, rib_top, root)
     trends_html = hottest_trends(S, now_utc, root, hub, early=bool(st) and st['key'] == 'early')   # Streaks, then Trends, each its own section (Chris, Dec 19)
     if not hub:
+        rcx_home = recaps_row(now_utc, root)
         return (f'<div class="fv fv-v2 fv-home fv-lean">' + box('fv-slogan', slogan(S)) + box('fv-sw', sw)
                 + box('fv-slate', slate(S, now_utc, root, hub))
                 + box('fv-bb', best_bets_row(S, now_utc, root, hub))   # right after The Slate (Chris, Dec 21: closer to the top; none live: no section)
@@ -2965,12 +2975,13 @@ def sections(S, now_utc, root='', hub=False, learn=''):
                 + box('fv-picks', picks_row(S, now_utc, root, hub))
                 + box('fv-pair', pair) + box('fv-trends', trends_html)   # The Big Numbers and Top Moves stay on the arenas and Odds pages (Chris, Dec 18)
                 # Yesterday's Results all day, with its sport and segment pills (Chris, Dec 19; was Yesterday's Best until noon)
-                + box('fv-results', yesterdays_results(S, yday, root, hub))
-                + box('fv-rcx', recaps_row(now_utc, root))   # Betting Recaps (Chris, Dec 21: one Run It Back, then each sport's newest)
+                + box('fv-results', _no_rib(yesterdays_results(S, yday, root, hub), rcx_home))
+                + box('fv-rcx', rcx_home)   # Betting Recaps (Chris, Dec 21: one Run It Back, then each sport's newest)
                 + box('fv-xp', explore(root))
                 # no Run It Back strip under Explore (Chris, Dec 19: it showed twice; Yesterday's Results carries it)
                 + box('fv-learn', learn) + (f'<div class="fv-ad">{ad}</div>' if ad else '')
                 + f'</div>{FRONT_JS}{LEAN_JS}')
+    rcx_hub = recaps_row(now_utc, root, next(iter(S.values())).sp if S else None, hub=True)
     return (f'<div class="fv fv-v2 fv-lean fv-hubl">' + box('fv-sw', sw) + box('fv-hero', hero)
             + box('fv-slate', slate(S, now_utc, root, hub))
             + box('fv-bb', best_bets_row(S, now_utc, root, hub))   # right after The Slate, as on Home (Chris, Dec 21)
@@ -2981,8 +2992,8 @@ def sections(S, now_utc, root='', hub=False, learn=''):
             + box('fv-tm', bignums.top_moves(list(S.values()), root, link=True))
             + box('fv-pair', pair) + box('fv-trends', trends_html)
             + box('fv-leaders', leaders(S, root, hub))
-            + box('fv-results', _res_with_rib(yesterdays_results(S, res_day, root, hub, week=res_week), rib_bottom))
-            + box('fv-rcx', recaps_row(now_utc, root, next(iter(S.values())).sp if S else None, hub=True))
+            + box('fv-results', _no_rib(_res_with_rib(yesterdays_results(S, res_day, root, hub, week=res_week), rib_bottom), rcx_hub))
+            + box('fv-rcx', rcx_hub)
             + box('fv-conf', conf_row(S, root, hub))
             + box('fv-learn', learn) + (f'<div class="fv-ad">{ad}</div>' if ad else '')
             + f'</div>{FRONT_JS}{LEAN_JS}')

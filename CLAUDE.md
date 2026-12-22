@@ -831,6 +831,12 @@ Basketball), [[hot]] (active runs of 5+ going into next week: wins / losses, cov
 segments; a tie or push ends a run; 8 cards), [[top25]] (college: ranked teams SU / ATS and the ones that lost, from ar / hr).
 NBA weekly (Chris, Dec 22): Tuesdays, Tuesday-to-Monday weeks from the Oct 20 opener (Week 9 = Dec 15-21, drafted Dec 22); the
 intro says the cadence, then team of the week, games played, back-to-backs, Best Bets that cashed, streaks going in.
+Dec 22 (Chris, from Home on a phone): the Home / arena cards drop the summary line, the headline is one line on a computer (two on
+phones), every card reads "View the recap", "All recaps" sits at the bottom left (rcx-foot, with More), the Run It Back chips
+spaced out; no Run It Back button or strip under Yesterday's Results when Betting Recaps below opens with the Run It Back card
+(front._no_rib). /recaps/: sport icons on the pills and section headings, a longer intro, "All {sport} recaps" at the bottom
+left of each section, cards with "View the recap". Run It Back's <title>: "Run It Back: Dec. 21 Betting Recap: {headline}" (the
+address stays /run-it-back/{night}/).
 Admin's Recaps save carries the file's sha and the Worker refuses a save from an older copy (Dec 21: a stale tab wiped the
 MLB and WNBA review text).
 
