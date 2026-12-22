@@ -8773,14 +8773,15 @@
    "sel": "home",
    "sport": "nba",
    "start": "2026-12-22T00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Rider",
     "Hot",
     "Road Weary"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nba|401910159|game|ml|away": {
    "against": 0,
@@ -8828,12 +8829,13 @@
    "sel": "away",
    "sport": "nba",
    "start": "2026-12-22T00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Fresh"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "nba|401910161|1q|total|lo": {
    "against": 0,
@@ -8890,14 +8892,15 @@
    "sel": "lo",
    "sport": "nba",
    "start": "2026-12-22T00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Under",
     "Rider",
     "Hot",
     "Road Weary"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "nba|401910162|1h|ats|home": {
    "against": 2,
@@ -20918,13 +20921,14 @@
    "sel": "home",
    "sport": "ncaab",
    "start": "2026-12-22T00:30Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.9434
   },
   "ncaab|401920851|game|total|hi": {
    "against": 0,
@@ -21678,12 +21682,13 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-22T00:30Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Over",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "ncaab|401921013|1h|ats|home": {
    "against": 0,
@@ -48047,13 +48052,14 @@
    "sel": "hi",
    "sport": "nhl",
    "start": "2026-12-22T00:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Hot",
     "Home Cooking"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.7576
   },
   "nhl|2026020588|1p|ml|away": {
    "against": 0,
@@ -48161,6 +48167,112 @@
     "Road Weary"
    ],
    "tier": "B"
+  },
+  "nhl|2026020589|1p|ml3|tie": {
+   "against": 0,
+   "agree": 7,
+   "align": "Mixed",
+   "away": "CAR",
+   "close": {
+    "line": null,
+    "price": 170
+   },
+   "clv": 0.0,
+   "date": "2026-12-21",
+   "evidence": [
+    "E1",
+    "E1",
+    "E3",
+    "E3",
+    "E2",
+    "E3",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 9,
+   "game": "2026020589",
+   "home": "VGK",
+   "id": "nhl|2026020589|1p|ml3|tie",
+   "line": null,
+   "lines": [
+    "CAR 1P ml3, season badge 49% (17-18) +13.45u",
+    "VGK 1P ml3, season badge 44% (16-20) +8.59u",
+    "CAR 1P ml3, Last 10 50% (5-5) +4.45u"
+   ],
+   "mkt": "ml3",
+   "net": 9,
+   "other": null,
+   "pick": "1P Tie (3-Way)",
+   "posted": "2026-12-21T05:20Z",
+   "price": 170,
+   "says": [
+    "CAR has been tied after the 1st period in 17 of 35 this season (49%).",
+    "VGK has been tied after the 1st period in 16 of 36 this season (44%).",
+    "Matchup: both teams' 1st periods end tied 40%+ of the time (Stalemate).",
+    "CAR has been tied after the 1st period in 5 of its last 10 (50%).",
+    "VGK has been tied after the 1st period in 5 of its last 10 (50%)."
+   ],
+   "seg": "1p",
+   "sel": "tie",
+   "sport": "nhl",
+   "start": "2026-12-22T03:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Hot"
+   ],
+   "tier": "A"
+  },
+  "nhl|2026020589|1p|ml|away": {
+   "against": 0,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "CAR",
+   "close": {
+    "line": null,
+    "price": -140
+   },
+   "clv": 0.0053,
+   "date": "2026-12-21",
+   "evidence": [
+    "E1",
+    "E5",
+    "E3",
+    "E9"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "2026020589",
+   "home": "VGK",
+   "id": "nhl|2026020589|1p|ml|away",
+   "line": null,
+   "lines": [
+    "CAR 1P ml, season badge 72% (13-5) +1.34u",
+    "League: Back road favorites 57% (74-55) +0.32u",
+    "CAR 1P ml, Last 10 90% (9-1) +3.45u"
+   ],
+   "mkt": "ml",
+   "net": 6,
+   "other": null,
+   "pick": "CAR 1P ML",
+   "posted": "2026-12-21T05:20Z",
+   "price": -137,
+   "says": [
+    "CAR has won the 1st period in 13 of 18 this season (72%).",
+    "League trend: backing road favorites is 74-55 (57%) this season.",
+    "CAR has won the 1st period in 9 of its last 10 (90%).",
+    "With Kochetkov in goal, CAR is 9-3 in 1st periods."
+   ],
+   "seg": "1p",
+   "sel": "away",
+   "sport": "nhl",
+   "start": "2026-12-22T03:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Hot"
+   ],
+   "tier": "A"
   }
  },
  "v": 2
