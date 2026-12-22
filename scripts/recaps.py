@@ -1002,7 +1002,7 @@ def hub_body(all_docs, root):
                  + (f'<p class="rc-when">New every week: {esc(when_next)}.</p>' if when_next and weekly else '')
                  + feature(top, root, show_sport=False)
                  + (f'<div class="rc-cards">{"".join(card(d, root) for d in rest)}</div>' if rest else '')
-                 + f'<a class="rc-all" href="{root}{sp["slug"]}/recaps/">All {n} recaps &rarr;</a></section>')
+                 + f'<a class="rc-all" href="{root}{sp["slug"]}/recaps/">All {n} Recaps &rarr;</a></section>')
     return (f'<div class="bb-hub rc-page rc-hub"><h1 class="pv-h1 bb-hub-h1">{NAME}</h1>'
             f'<p class="rc-lede">Every week, the Run To Your Bets Betting Staff breaks down every league we cover: who covered, which underdogs '
             f'barked, where the totals landed, which streaks are still alive and what it all means for the next slate. Each recap carries '
@@ -1122,7 +1122,7 @@ def home_row(now_utc, root, sp=None):
             picks = [d for d in picks if d['_slug'] == 'nfl'] + _order([d for d in picks if d['_slug'] != 'nfl'])
             room = HOME_MAX - len(cards)
             cards += [_recap_card(d, root, hidden=len(cards) + i >= HOME_SHOW) for i, d in enumerate(picks[:room])]
-            title, more_href, more_word = NAME, f'{root}recaps/', 'All recaps'
+            title, more_href, more_word = NAME, f'{root}recaps/', 'All Recaps'
         else:
             mine = [d for d in all_live if d['_slug'] == sp['slug']][:ARENA_MAX - len(cards)]
             if not mine and not cards:
@@ -1130,7 +1130,7 @@ def home_row(now_utc, root, sp=None):
             cards += [_recap_card(d, root) for d in mine]
             n = esc(sports.seo_name(sp))
             title = f'{n} {NAME}'
-            more_href, more_word = (f'{root}{sp["slug"]}/recaps/', f'All {n} recaps') if mine else (f'{root}recaps/', 'All recaps')
+            more_href, more_word = (f'{root}{sp["slug"]}/recaps/', f'All {n} Recaps') if mine else (f'{root}recaps/', 'All Recaps')
         if not cards:
             return ''
         n_cards = len(cards)
