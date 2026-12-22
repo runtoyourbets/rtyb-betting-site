@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-22T01:42Z",
+ "fetched": "2026-12-22T01:58Z",
  "days": {
   "2026-12-21": [
    {
@@ -20,23 +20,6 @@
     }
    },
    {
-    "away": "CBJ",
-    "home": "PHI",
-    "start": "2026-12-22T00:00:00.000Z",
-    "ag": {
-     "name": "Cam Talbot",
-     "status": "confirmed",
-     "news": "Talbot will start in Philadelphia on Monday.",
-     "src": "Dave Maetzold"
-    },
-    "hg": {
-     "name": "Joseph Woll",
-     "status": "confirmed",
-     "news": "Woll will start vs. Columbus on Monday.",
-     "src": "Jordan Hall"
-    }
-   },
-   {
     "away": "STL",
     "home": "FLA",
     "start": "2026-12-22T00:00:00.000Z",
@@ -51,6 +34,23 @@
      "status": "confirmed",
      "news": "Markstrom will start vs. St. Louis on Monday.",
      "src": "Rob Darragh"
+    }
+   },
+   {
+    "away": "CBJ",
+    "home": "PHI",
+    "start": "2026-12-22T00:00:00.000Z",
+    "ag": {
+     "name": "Cam Talbot",
+     "status": "confirmed",
+     "news": "Talbot will start in Philadelphia on Monday.",
+     "src": "Dave Maetzold"
+    },
+    "hg": {
+     "name": "Joseph Woll",
+     "status": "confirmed",
+     "news": "Woll will start vs. Columbus on Monday.",
+     "src": "Jordan Hall"
     }
    },
    {
