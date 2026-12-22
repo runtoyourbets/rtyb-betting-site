@@ -275,7 +275,7 @@ def season_block(d, root):
         c = tally(season, k, is_ml(d))
         rows = ''.join(f'<tr><th scope="row">{esc(words(d, lab))}</th><td>{rec(c[key], a, b)}</td><td>{pct(c[key], a, b).strip(" ()") or "-"}</td></tr>'
                        for lab, key, a, b in SEASON_ROWS + [('YRFI-NRFI', 'rfi', 'Y', 'N')] if sum(c[key].values()))
-        panes += _pane(uid, k, f'<table class="rc-tab"><thead><tr><th scope="col">{esc(n)}</th><th scope="col">Record</th>'
+        panes += _pane(uid, k, f'<table class="rc-tab rc-pct"><thead><tr><th scope="col">{esc(n)}</th><th scope="col">Record</th>'
                                f'<th scope="col">Win %</th></tr></thead><tbody>{rows}</tbody></table>')
     sp = _sp(d)
     return (f'<div class="rc-res">{_pills(uid, segs)}{panes}<p class="rc-note">{len(season)} games this season. '
@@ -321,6 +321,294 @@ def due_block(d, root):
                                f'<th scope="col">Over-Under</th></tr></thead><tbody>{rows}</tbody></table>')
     return (f'<div class="rc-res">{_pills(uid, segs)}{panes}<p class="rc-note">Green: favorites or the Over took the week. Red: underdogs or the Under. '
             f'<a href="{root}{d["_slug"]}/due-factor/">View the Due Factor &rarr;</a></p></div>')
+
+
+# ---- season recap blocks (Chris, Dec 21: "a leaderboard box... best and worst teams, similar to the awards... the
+# longest streak, good and bad... pitchers... day of the week, combos... a fun fact... did the regular season translate")
+
+def _teams(d):
+    try:
+        return json.load(open(os.path.join(ROOT, d['_slug'], 'data.json'), encoding='utf-8')).get('teams', {})
+    except (OSError, ValueError):
+        return {}
+
+
+def _u(v):
+    return f'<span class="tm-u {"pos" if v > 0.5 else "neg" if v < -0.5 else ""}">{"+" if v > 0 else ""}{v:.1f}u</span>'
+
+
+def _team_rows(xs, k, T):
+    """{team: {market: [w, l, units]}} from each team's side: ml (su), ats, over, under; 1st inning yrfi / nrfi."""
+    out = {}
+    for x in xs:
+        r = _seg(x, k)
+        if not r:
+            continue
+        u = r.get('u') or {}
+        for i, side in enumerate(('away', 'home')):
+            t = x.get(side)
+            if t not in T:
+                continue
+            m = out.setdefault(t, {})
+            res = lambda v, me: 'W' if v == me else 'L' if v in ('W', 'L') and v != me else None
+            if r.get('su') in ('W', 'L') and u.get('su'):
+                won = (r['su'] == 'W') == (side == 'away')
+                a = m.setdefault('ml', [0, 0, 0.0]); a[0 if won else 1] += 1; a[2] += u['su'][i]
+            if r.get('ats') in ('W', 'L') and u.get('ats'):
+                won = (r['ats'] == 'W') == (side == 'away')
+                a = m.setdefault('ats', [0, 0, 0.0]); a[0 if won else 1] += 1; a[2] += u['ats'][i]
+            if r.get('tot') in ('O', 'U') and u.get('tot'):
+                for key, j, hit in (('over', 0, 'O'), ('under', 1, 'U')):
+                    a = m.setdefault(key, [0, 0, 0.0]); a[0 if r['tot'] == hit else 1] += 1; a[2] += u['tot'][j]
+            if r.get('rfi') in ('Y', 'N') and u.get('rfi'):
+                for key, j, hit in (('yrfi', 0, 'Y'), ('nrfi', 1, 'N')):
+                    a = m.setdefault(key, [0, 0, 0.0]); a[0 if r['rfi'] == hit else 1] += 1; a[2] += u['rfi'][j]
+    return out
+
+
+def _mk_names(d):
+    return {'ml': 'Moneyline', 'ats': words(d, 'ATS'), 'over': 'Over', 'under': 'Under', 'yrfi': 'YRFI', 'nrfi': 'NRFI'}
+
+
+def _who(S, t, root, size=28):
+    if not S:
+        return esc(t)
+    nm = esc((S.team(t).get('short')) or t.upper())
+    return f'<span class="rc-who">{S.badge(t, size, root)}{S.link(t, nm, root, cls="")}</span>'
+
+
+def leaders_block(d, root):
+    """Best and worst team in each market by units, per segment (the Awards' way)."""
+    _, season = numbers(d)
+    reg = [x for x in season if not x.get('post')]
+    if not reg:
+        return ''
+    S, T, names = _sport_obj(d), _teams(d), _mk_names(d)
+    uid = f"rcl{slot(d)}"
+    segs = [(k, n) for k, n in SEGS if any(_seg(x, k) for x in reg)]
+    panes = ''
+    for k, n in segs:
+        rows = _team_rows(reg, k, T)
+        cards = ''
+        for mk in ('ml', 'ats', 'over', 'under', 'yrfi', 'nrfi'):
+            pool = [(t, m[mk]) for t, m in rows.items() if mk in m and m[mk][0] + m[mk][1] >= 10]
+            if len(pool) < 4:
+                continue
+            best = max(pool, key=lambda z: z[1][2]); worst = min(pool, key=lambda z: z[1][2])
+            line = lambda z: (f'{_who(S, z[0], root)}<span class="rc-lr"><span class="nw">{z[1][0]}-{z[1][1]}</span> '
+                              f'({round(100 * z[1][0] / (z[1][0] + z[1][1]))}%) {_u(z[1][2])}</span>')
+            cards += (f'<div class="rc-lc"><div class="rc-lh">{esc(names[mk])}</div><div class="rc-lb"><span class="rc-tagb">Best</span>{line(best)}</div>'
+                      f'<div class="rc-lb"><span class="rc-tagw">Worst</span>{line(worst)}</div></div>')
+        if cards:
+            panes += _pane(uid, k, f'<div class="rc-lgrid">{cards}</div>')
+    if not panes:
+        return ''
+    return (f'<div class="rc-res rc-leaders">{_pills(uid, [z for z in segs if f"{uid}-{z[0]}" in panes])}{panes}'
+            f'<p class="rc-note">Regular season, ranked by units at the posted price (1 unit a bet). 10+ games.</p></div>')
+
+
+def streaks_block(d, root):
+    """The season's longest runs, good and bad: wins, losses, covers, non-covers, Overs, Unders (the full game)."""
+    _, season = numbers(d)
+    S, T = _sport_obj(d), _teams(d)
+    seq = {}
+    for x in sorted(season, key=lambda x: x['start']):
+        r = _seg(x, 'game')
+        if not r:
+            continue
+        for side in ('away', 'home'):
+            t = x.get(side)
+            if t not in T:
+                continue
+            a = seq.setdefault(t, [])
+            flip = side == 'home'
+            su = FLIP.get(r.get('su'), r.get('su')) if flip else r.get('su')
+            ats = FLIP.get(r.get('ats'), r.get('ats')) if flip else r.get('ats')
+            a.append((su, ats, r.get('tot'), _day(x)))
+    kinds = [('Longest winning streak', 0, 'W', True), ('Longest losing streak', 0, 'L', False),
+             (f'Longest {words(d, "ATS")} cover streak'.replace('ATS cover', 'cover'), 1, 'W', True),
+             (f'Longest {words(d, "ATS")} skid'.replace('ATS skid', 'non-cover streak'), 1, 'L', False),
+             ('Longest Over streak', 2, 'O', True), ('Longest Under streak', 2, 'U', True)]
+    cards = ''
+    for lab, i, want, good in kinds:
+        best = None
+        for t, a in seq.items():
+            run, start = 0, None
+            for g in a:
+                if g[i] == want:
+                    run += 1; start = start or g[3]
+                    if not best or run > best[1]:
+                        best = (t, run, start, g[3])
+                elif g[i] in ('W', 'L', 'O', 'U'):
+                    run, start = 0, None
+        if best and best[1] >= 3:
+            fmt = lambda x: x.strftime('%b') + ('.' if x.month != 5 else '') + f' {x.day}'
+            tone = 'rc-good' if good else 'rc-bad'
+            cards += (f'<div class="rc-lc"><div class="rc-lh">{esc(lab)}</div><div class="rc-sk"><span class="rc-big {tone}">{best[1]}</span>'
+                      f'{_who(S, best[0], root)}</div><div class="rc-sd">{fmt(best[2])} - {fmt(best[3])}</div></div>')
+    return f'<div class="rc-lgrid rc-streaks">{cards}</div>' if cards else ''
+
+
+def pitchers_block(d, root):
+    """MLB starters (15+ starts): their team's moneyline and the total in their starts, plus the NRFI."""
+    if (_sp(d) or {}).get('key') != 'mlb':
+        return ''
+    _, season = numbers(d)
+    reg = [x for x in season if not x.get('post')]
+    S = _sport_obj(d)
+    P = {}
+    for x in reg:
+        g, i1 = _seg(x, 'game'), _seg(x, '1i')
+        if not g:
+            continue
+        u = g.get('u') or {}
+        for i, side, key in ((0, 'away', 'asp'), (1, 'home', 'hsp')):
+            sp = x.get(key) or {}
+            if not sp.get('name'):
+                continue
+            p = P.setdefault(sp['name'], {'team': x[side], 'ml': [0, 0, 0.0], 'over': [0, 0, 0.0], 'under': [0, 0, 0.0], 'nrfi': [0, 0, 0.0]})
+            p['team'] = x[side]
+            if g.get('su') in ('W', 'L') and u.get('su'):
+                won = (g['su'] == 'W') == (side == 'away'); p['ml'][0 if won else 1] += 1; p['ml'][2] += u['su'][i]
+            if g.get('tot') in ('O', 'U') and u.get('tot'):
+                for k2, j, hit in (('over', 0, 'O'), ('under', 1, 'U')):
+                    p[k2][0 if g['tot'] == hit else 1] += 1; p[k2][2] += u['tot'][j]
+            if i1 and i1.get('rfi') in ('Y', 'N') and (i1.get('u') or {}).get('rfi'):
+                p['nrfi'][0 if i1['rfi'] == 'N' else 1] += 1; p['nrfi'][2] += i1['u']['rfi'][1]
+    pool = {n: p for n, p in P.items() if sum(p['ml'][:2]) >= 15}
+    if len(pool) < 5:
+        return ''
+    picks = [('Best moneyline starter', 'ml', max, True), ('Worst moneyline starter', 'ml', min, False),
+             ('Best Under starter', 'under', max, True), ('Best Over starter', 'over', max, True), ('Best NRFI starter', 'nrfi', max, True)]
+    cards = ''
+    for lab, mk, f, good in picks:
+        n, p = f(pool.items(), key=lambda z: z[1][mk][2])
+        w, l, uu = p[mk]
+        cards += (f'<div class="rc-lc"><div class="rc-lh">{esc(lab)}</div><div class="rc-lb"><span class="rc-pn">{esc(n)}</span>'
+                  f'{_who(S, p["team"], root, 22)}</div><div class="rc-lr">Team {"went" if mk == "ml" else ""} <span class="nw">{w}-{l}</span> '
+                  f'{"in his starts" if mk == "ml" else ({"under": "Under", "over": "Over", "nrfi": "NRFI"}[mk] + " in his starts")} {_u(uu)}</div></div>')
+    return (f'<div class="rc-lgrid">{cards}</div><p class="rc-note">Regular season, 15+ starts. The record is his team\'s in the games he '
+            f'started, at the posted price.</p>')
+
+
+DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
+
+
+def dow_block(d, root):
+    """Day of the week: favorites straight up and against the spread, and the Over, each weekday (the full game)."""
+    _, season = numbers(d)
+    reg = [x for x in season if not x.get('post')]
+    ml = is_ml(d)
+    rows = ''
+    for i, dn in enumerate(DAYS):
+        g = [x for x in reg if _day(x).weekday() == i]
+        if len(g) < 10:
+            continue
+        c = tally(g, 'game', ml)
+        cell = lambda cn, a, b: (f'<td class="{"rc-hi" if cn.get(a, 0) + cn.get(b, 0) and cn.get(a, 0) / (cn.get(a, 0) + cn.get(b, 0)) >= .55 else "rc-lo" if cn.get(a, 0) + cn.get(b, 0) and cn.get(a, 0) / (cn.get(a, 0) + cn.get(b, 0)) <= .45 else ""}">'
+                                 f'{rec(cn, a, b)}{pct(cn, a, b)}</td>')
+        rows += f'<tr><th scope="row">{dn}</th><td>{len(g)}</td>{cell(c["su_fav"], "W", "L")}{cell(c["ats_fav"], "W", "L")}{cell(c["ou"], "O", "U")}</tr>'
+    if not rows:
+        return ''
+    return (f'<table class="rc-tab rc-dow"><thead><tr><th scope="col">Game, by day</th><th scope="col">Games</th><th scope="col">Favorites SU</th>'
+            f'<th scope="col">{esc(words(d, "Favorites ATS"))}</th><th scope="col">Over-Under</th></tr></thead><tbody>{rows}</tbody></table>'
+            f'<p class="rc-note">Regular season. Highlighted: 55% or more one way. <a href="{root}{d["_slug"]}/stats/day-of-week/">View Day of Week &rarr;</a></p>')
+
+
+def combos_block(d, root):
+    """Pairings: how the side and the total landed together (the full game), favorite / underdog by the moneyline."""
+    _, season = numbers(d)
+    reg = [x for x in season if not x.get('post')]
+    c = Counter()
+    for x in reg:
+        r = _seg(x, 'game')
+        hl = _home_line(x, 'game', True)
+        if not r or not hl or r.get('su') not in ('W', 'L') or r.get('tot') not in ('O', 'U'):
+            continue
+        fav_won = (r['su'] == 'W') == (hl > 0)   # hl > 0: the away team is the favorite
+        c[('Favorite' if fav_won else 'Underdog') + ' won, ' + ('Over' if r['tot'] == 'O' else 'Under')] += 1
+    n = sum(c.values())
+    if n < 20:
+        return ''
+    tiles = ''.join(f'<div class="rc-stat"><span class="rc-sv">{round(100 * v / n)}%</span><span class="rc-sl">{esc(k)}</span><span class="rc-sn">{v:,} games</span></div>'
+                    for k, v in c.most_common())
+    return (f'<div class="rc-stats rc-combos">{tiles}</div><p class="rc-note">Regular season, the full game: who won straight up and where the '
+            f'total landed. <a href="{root}{d["_slug"]}/stats/combos/">View Combos &rarr;</a></p>')
+
+
+def facts_block(d, root):
+    """Fun facts from the season: the biggest upset, the biggest cover, the total missed by the most each way."""
+    _, season = numbers(d)
+    S = _sport_obj(d)
+    nm = lambda t: esc((S.team(t).get('short') if S else '') or t.upper())
+    best = {}
+    for x in season:
+        fo = (x.get('fo') or {}).get('game') or {}
+        ml = fo.get('ml') or {}
+        a, h = x['as'], x['hs']
+        for side, me, op in (('away', a, h), ('home', h, a)):
+            p = ml.get(side)
+            if isinstance(p, (int, float)) and p > 0 and me > op and (not best.get('upset') or p > best['upset'][0]):
+                best['upset'] = (p, x, side)
+        t = (fo.get('total') or {}).get('line')
+        if isinstance(t, (int, float)):
+            diff = a + h - t
+            if not best.get('over') or diff > best['over'][0]:
+                best['over'] = (diff, x, t)
+            if not best.get('under') or diff < best['under'][0]:
+                best['under'] = (diff, x, t)
+        hl = ((fo.get('ats') or {}).get('home') or {}).get('line')
+        if isinstance(hl, (int, float)):
+            m = (h - a) + hl
+            for side, mm in (('home', m), ('away', -m)):
+                if not best.get('cover') or mm > best['cover'][0]:
+                    best['cover'] = (mm, x, side, hl if side == 'home' else -hl)
+    def when(x):
+        extra = (x.get('detail') or '').partition('/')[2]
+        extra = f' ({extra} innings)' if extra.isdigit() else f' ({extra.replace("OT", " overtimes") if extra[:-2].isdigit() else "overtime"})' if 'OT' in extra else ''
+        return _day(x).strftime('%b') + ('.' if _day(x).month != 5 else '') + f' {_day(x).day}{extra}'
+    out = []
+    if best.get('upset'):
+        p, x, side = best['upset']; other = 'home' if side == 'away' else 'away'
+        sc = f"{max(x['as'], x['hs'])}-{min(x['as'], x['hs'])}"
+        out.append(('Biggest upset', f'The {nm(x[side])} won at <b>+{p}</b>, beating the {nm(x[other])} <span class="nw">{sc}</span> on {when(x)}.'))
+    if best.get('cover'):
+        mm, x, side, line = best['cover']; other = 'home' if side == 'away' else 'away'
+        out.append(('Biggest cover', f'The {nm(x[side])} covered {"+" if line > 0 else ""}{line:g} by <b>{mm:g}</b> against the {nm(x[other])} on {when(x)}.'))
+    if best.get('over'):
+        diff, x, t = best['over']
+        out.append(('Biggest Over', f'{nm(x["away"])} at {nm(x["home"])} scored {x["as"] + x["hs"]} on a total of {t:g}: Over by <b>{diff:g}</b> on {when(x)}.'))
+    if best.get('under'):
+        diff, x, t = best['under']
+        out.append(('Biggest Under', f'{nm(x["away"])} at {nm(x["home"])} scored {x["as"] + x["hs"]} on a total of {t:g}: Under by <b>{-diff:g}</b> on {when(x)}.'))
+    if not out:
+        return ''
+    return '<div class="rc-facts">' + ''.join(f'<div class="rc-fact"><span class="rc-lh">{esc(k)}</span><span class="rc-ft2">{v}</span></div>' for k, v in out) + '</div>'
+
+
+def playoffs_block(d, root):
+    """Did the regular season carry into the postseason? Each playoff team: regular season vs postseason, SU and ATS."""
+    _, season = numbers(d)
+    post = [x for x in season if x.get('post')]
+    if not post:
+        return ''
+    reg = [x for x in season if not x.get('post')]
+    S, T = _sport_obj(d), _teams(d)
+    teams = {x[s] for x in post for s in ('away', 'home') if x.get(s) in T}
+    R, P = _team_rows(reg, 'game', T), _team_rows(post, 'game', T)
+    last = max(post, key=lambda x: x['start'])
+    champ = last['away'] if last['as'] > last['hs'] else last['home']
+    def cells(m, k):
+        a = m.get(k) or [0, 0, 0]
+        n = a[0] + a[1]
+        return f'<td><span class="nw">{a[0]}-{a[1]}</span>{f" ({round(100 * a[0] / n)}%)" if n else ""}</td>'
+    order = sorted(teams, key=lambda t: (-(t == champ), -sum((P.get(t) or {}).get('ml', [0, 0])[:2]), -((P.get(t) or {}).get('ml', [0])[0])))
+    rows = ''.join(f'<tr{" class=rc-champ" if t == champ else ""}><th scope="row">{_who(S, t, root, 22)}{" &#127942;" if t == champ else ""}</th>'
+                   f'{cells(R.get(t, {}), "ml")}{cells(R.get(t, {}), "ats")}{cells(P.get(t, {}), "ml")}{cells(P.get(t, {}), "ats")}</tr>' for t in order)
+    lab = words(d, 'ATS')
+    return (f'<table class="rc-tab rc-po"><thead><tr><th scope="col">Playoff team</th><th scope="col">Regular SU</th><th scope="col">Regular {esc(lab)}</th>'
+            f'<th scope="col">Playoffs SU</th><th scope="col">Playoffs {esc(lab)}</th></tr></thead><tbody>{rows}</tbody></table>'
+            f'<p class="rc-note">Every lined game. The champion first, then by playoff games.</p>')
 
 
 def links_block(d, root):
@@ -403,6 +691,8 @@ def body_html(d, root):
             out.append(season_block(d, root))
         elif part == 'due':
             out.append(due_block(d, root))
+        elif part in ('leaders', 'streaks', 'pitchers', 'dow', 'combos', 'facts', 'playoffs'):
+            out.append(globals()[part + '_block'](d, root))
         elif part == 'links':
             out.append(links_block(d, root))
         elif part.strip():

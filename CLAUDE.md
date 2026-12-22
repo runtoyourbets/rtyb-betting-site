@@ -807,7 +807,13 @@ is the year it starts (2026-27 NBA under 2026). The archive shows each season's 
 (Weekly + week number, or a season recap). Built with it: every sport's own segments in the boxes (recaps.SEGS: 1Q, 1P,
 1st Inning, First 5, 1H, 2H, Game; YRFI-NRFI row; baseball favorites by the moneyline and "Run Line", NHL "Puck Line"); a season
 recap's Results box is Regular Season | Postseason (no Dogs or Due Factor); /recaps/ lists every launched sport (one with no recap
-yet: "First recap coming soon: {SCHEDULE}"). Next: every sport's weekly recap (NBA Tuesday, NHL Sunday, College Basketball Power 5
+yet: "First recap coming soon: {SCHEDULE}"). Season review blocks (Chris, Dec 21 night: "a leaderboard box... best and worst
+teams... the longest streak, good and bad... pitchers... day of the week, combos... a fun fact... did the reg season translate"):
+[[leaders]] (best / worst team per market by units, segment pills, 10+ games), [[streaks]] (longest wins / losses / covers /
+non-covers / Overs / Unders, with dates), [[pitchers]] (MLB starters, 15+ starts: best / worst moneyline, best Under / Over /
+NRFI, the team's record in his starts), [[dow]] (favorites SU / ATS and Over-Under by weekday, 55%+ shaded), [[combos]]
+(favorite or dog won x Over or Under), [[facts]] (biggest upset, cover, Over, Under, with OT / extra innings), [[playoffs]]
+(each playoff team's regular season vs playoffs, SU and ATS, the champion first); admin has a button for each. Next: every sport's weekly recap (NBA Tuesday, NHL Sunday, College Basketball Power 5
 Monday, College Football Sunday / bowls), each sport's own segments in the Results / Season / Due Factor boxes (today football's
 1Q / 1H / 2H / Game), Mon-Sun weeks for daily sports, and spots on the NFL page, Home and the sport menu row.
 
