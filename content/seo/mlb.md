@@ -13,7 +13,7 @@ As of {{asof}}, the first inning has stayed scoreless (NRFI) {{mlb.1i.nrfi:seaso
 
 ### What's on this page
 
-- **The Big Numbers and Line Check: Top Moves:** the biggest lines on the board today, and the lines that moved most since they opened.
+- **The Big Numbers and Top Line Moves:** the biggest lines on the board today, and the lines that moved most since they opened.
 - **Streaks to Watch:** teams on a run of 3 or more in a row, with a game today.
 - **The Big Numbers:** the heaviest first five favorite, the highest F5 total and the priciest NRFI on the board.
 - **The Slate:** every MLB game today with its first inning and first five lines, then the scores as they go final.

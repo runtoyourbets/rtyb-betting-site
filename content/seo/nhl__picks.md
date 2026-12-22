@@ -43,7 +43,7 @@ Leans built from the site's own data: every NHL game today, every market we trac
 
 ### What does Stacked mean?
 
-The play fits three or more personas, and the line is moving its way (Line Check: Agree). They're the strongest plays on the board, so they go first.
+The play fits three or more personas, and the line is moving its way (Market Up). They're the strongest plays on the board, so they go first.
 
 ### Which bets do the picks cover?
 

@@ -1,44 +1,44 @@
 {
- "id": "ncaaf-2026-12-18-cincinnati-vs-alabama",
- "sport": "ncaaf",
- "game": "401874406",
- "date": "2026-12-18",
- "away": "cincinnati-bearcats",
- "home": "alabama-crimson-tide",
- "start": "2026-12-18T19:30Z",
- "status": "live",
- "headline": "Gasparilla Bowl Best Bets: Cincinnati vs Alabama Picks & Predictions (Dec 18)",
- "dek": "Cincinnati vs Alabama in the Gasparilla Bowl: both teams' 1st Halves went over 27.5 in 8 of 12 games, and Cincinnati's last four did too.",
- "summary": [
-  "Bowl spot: Cincinnati vs Alabama, Friday at 2:30 PM ET on ESPN in the Gasparilla Bowl in Tampa.",
-  "Key number: both teams' 1st Half combined for more than 27.5 points in 8 of 12 games this season.",
-  "Script: Alabama's offense against a Cincinnati defense that can't get to the quarterback, and Cincinnati answering on the ground."
- ],
- "take": "Both of these teams light up the scoreboard early. Cincinnati and Alabama each went over 27.5 in the 1st Half in 8 of 12 games, and Cincinnati cleared it in four of its last five.\n\nThe Bearcats can score, putting up 10 or more in the 1st Half in 9 of 12 games. They can't defend, though. They gave up 31, 21 and 14 in the 1st Half on the road, and they can't get to the quarterback, so QB Keelon Russell should have all day.\n\nCincinnati is a mess right now: an interim coach, WR Malchi Henry out, and OT Joe Cotton, G Evan Tengesdahl and C Taran Tyo all possible opt-outs. Alabama's last postseason game was a 38-3 loss to Indiana in the Rose Bowl last January. Give me the 1st Half Over 27.5 as the Tide make a statement.",
- "angle": "### Why the 1st Half Over 27.5\n\nBoth teams' 1st Halves go past this number two out of three times: 8 of 12 for Cincinnati, 8 of 12 for Alabama. Cincinnati's 1st Halves totaled 48, 31, 44, 35 and 24 in its last five, four of them over 27.5.\n\nCincinnati scored 10 or more in the 1st Half in 9 of 12 games, and it has given up 31, 21 and 14 in the 1st Half on the road. Alabama scored 18 or more in the 1st Half half the time.\n\n### What pushes back\n\nCincinnati is short-handed: an interim coach, WR Malchi Henry out, and three starting linemen who may opt out. Alabama fired its offensive coordinator. Line Check: no move on the 1st Half total, 27.5 all week.",
- "bets": [
-  {
-   "seg": "1h",
-   "mk": "total",
-   "side": "over",
-   "line": 27.5,
-   "price": -114,
-   "u": 1
-  }
- ],
- "bf_off": [],
- "image": {
-  "v": "mxrj95uo",
-  "focus": [
-   0.5,
-   0.45
+  "id": "ncaaf-2026-12-18-cincinnati-vs-alabama",
+  "sport": "ncaaf",
+  "game": "401874406",
+  "date": "2026-12-18",
+  "away": "cincinnati-bearcats",
+  "home": "alabama-crimson-tide",
+  "start": "2026-12-18T19:30Z",
+  "status": "live",
+  "headline": "Gasparilla Bowl Best Bets: Cincinnati vs Alabama Picks & Predictions (Dec 18)",
+  "dek": "Cincinnati vs Alabama in the Gasparilla Bowl: both teams' 1st Halves went over 27.5 in 8 of 12 games, and Cincinnati's last four did too.",
+  "summary": [
+    "Bowl spot: Cincinnati vs Alabama, Friday at 2:30 PM ET on ESPN in the Gasparilla Bowl in Tampa.",
+    "Key number: both teams' 1st Half combined for more than 27.5 points in 8 of 12 games this season.",
+    "Script: Alabama's offense against a Cincinnati defense that can't get to the quarterback, and Cincinnati answering on the ground."
   ],
-  "alt": "Alabama hopes to finish the season strong in the Gasparilla Bowl from Tampa."
- },
- "go_live": null,
- "show": "kickoff",
- "pin": false,
- "team_pages": true,
- "published": "2026-12-17T12:25:59Z",
- "updated": "2026-12-17T12:25:59Z"
+  "take": "Both of these teams light up the scoreboard early. Cincinnati and Alabama each went over 27.5 in the 1st Half in 8 of 12 games, and Cincinnati cleared it in four of its last five.\n\nThe Bearcats can score, putting up 10 or more in the 1st Half in 9 of 12 games. They can't defend, though. They gave up 31, 21 and 14 in the 1st Half on the road, and they can't get to the quarterback, so QB Keelon Russell should have all day.\n\nCincinnati is a mess right now: an interim coach, WR Malchi Henry out, and OT Joe Cotton, G Evan Tengesdahl and C Taran Tyo all possible opt-outs. Alabama's last postseason game was a 38-3 loss to Indiana in the Rose Bowl last January. Give me the 1st Half Over 27.5 as the Tide make a statement.",
+  "angle": "### Why the 1st Half Over 27.5\n\nBoth teams' 1st Halves go past this number two out of three times: 8 of 12 for Cincinnati, 8 of 12 for Alabama. Cincinnati's 1st Halves totaled 48, 31, 44, 35 and 24 in its last five, four of them over 27.5.\n\nCincinnati scored 10 or more in the 1st Half in 9 of 12 games, and it has given up 31, 21 and 14 in the 1st Half on the road. Alabama scored 18 or more in the 1st Half half the time.\n\n### What pushes back\n\nCincinnati is short-handed: an interim coach, WR Malchi Henry out, and three starting linemen who may opt out. Alabama fired its offensive coordinator. Line Moves: no move on the 1st Half total, 27.5 all week.",
+  "bets": [
+    {
+      "seg": "1h",
+      "mk": "total",
+      "side": "over",
+      "line": 27.5,
+      "price": -114,
+      "u": 1
+    }
+  ],
+  "bf_off": [],
+  "image": {
+    "v": "mxrj95uo",
+    "focus": [
+      0.5,
+      0.45
+    ],
+    "alt": "Alabama hopes to finish the season strong in the Gasparilla Bowl from Tampa."
+  },
+  "go_live": null,
+  "show": "kickoff",
+  "pin": false,
+  "team_pages": true,
+  "published": "2026-12-17T12:25:59Z",
+  "updated": "2026-12-17T12:25:59Z"
 }

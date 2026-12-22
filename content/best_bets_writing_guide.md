@@ -36,7 +36,7 @@ picked in the admin afterwards, so never name a bet or a side to play.
   controls the first segment, how each team starts, what the line movement says about where the
   money went.
 - **angle** (The Numbers Behind Our Lean): 3 to 5 short paragraphs with the records, rates and
-  Line Check moves; one or two "### " subheads ("How the 1st half plays").
+  line moves (Market Up / Market Down); one or two "### " subheads ("How the 1st half plays").
 
 ## Banned phrases
 

@@ -13,7 +13,7 @@ As of {{asof}}, favorites have covered the first half spread {{ncaab.1h.fav_ats:
 
 ### What's on this page
 
-- **The Big Numbers and Line Check: Top Moves:** the biggest lines on the board today, and the lines that moved most since they opened.
+- **The Big Numbers and Top Line Moves:** the biggest lines on the board today, and the lines that moved most since they opened.
 - **Streaks to Watch:** teams on a run of 3 or more in a row, with a game today.
 - **The Big Numbers:** the largest spread, the heaviest favorite and the highest total on the board.
 - **The Slate:** every College Basketball game today with its first half lines, then the scores as they go final.

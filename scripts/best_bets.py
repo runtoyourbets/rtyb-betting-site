@@ -443,7 +443,7 @@ def bf_items(sp, g, rates, moves, root):
             if m == 'total':
                 o, n = x['o'][0], x['n'][0]
                 box, kind = ('over', 'over') if x['d'] > 0 else ('under', 'under')
-                what = f"Line Check: the {tag}total moved {num(o)} to {num(n)}" if x['kind'] == 'line' else f"Line Check: the {tag}total's price moved to the {'Over' if x['d'] > 0 else 'Under'}"
+                what = f"Line move: the {tag}total moved {num(o)} to {num(n)}" if x['kind'] == 'line' else f"Line move: the {tag}total's price moved to the {'Over' if x['d'] > 0 else 'Under'}"
                 boxes[box].append({'id': iid, 'k': kind, 's': s, 'href': odds_href, 'link': 'Odds', 't': what})
                 continue
             toward = 'home' if x['d'] > 0 else 'away'
@@ -453,9 +453,9 @@ def bf_items(sp, g, rates, moves, root):
                 o, n = x['o'][0], x['n'][0]
                 if toward == 'away':
                     o, n = -o, -n
-                what = f"Line Check: the {tag}{spread_word(sp).lower()} moved {signed(o)} to {signed(n)} toward the {nick(sp, slug)}"
+                what = f"Line move: the {tag}{spread_word(sp).lower()} moved {signed(o)} to {signed(n)} toward the {nick(sp, slug)}"
             else:
-                what = f"Line Check: the {tag}{'moneyline' if m == 'ml' else spread_word(sp).lower()} price moved toward the {nick(sp, slug)}"
+                what = f"Line move: the {tag}{'moneyline' if m == 'ml' else spread_word(sp).lower()} price moved toward the {nick(sp, slug)}"
             boxes[box].append({'id': iid, 'k': 'up', 's': s, 'href': odds_href, 'link': 'Odds', 't': what})
     for b in boxes:
         seen, keep = set(), []
@@ -1269,7 +1269,7 @@ def candidates(now_utc, days=None):
             if tr_items:
                 why.append(f"{len(tr_items)} trend{'s' if len(tr_items) != 1 else ''}")
             if big:
-                why.append('Line Check move')
+                why.append('Line move')
             if bowl:
                 why.append(note.split(' - ')[0][:40] or 'Bowl')
             score = len(tr_items) + big + (3 if bowl else 0) + (1 if sp.weekly else 0)

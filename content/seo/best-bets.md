@@ -20,7 +20,7 @@ The Run To Your Bets Betting Staff analyzes all the numbers and simplifies them 
 
 ### How we pick the games
 
-We start with the games where our numbers say the most: the strongest trends and streaks, the biggest Line Check moves, and the games people bet the most (bowls, big rivalries, prime time). Then we look for the spot the market hasn't caught up to, write the story, and CD signs off before it goes up.
+We start with the games where our numbers say the most: the strongest trends and streaks, the biggest line moves, and the games people bet the most (bowls, big rivalries, prime time). Then we look for the spot the market hasn't caught up to, write the story, and CD signs off before it goes up.
 
 ### Best Bets by sport
 

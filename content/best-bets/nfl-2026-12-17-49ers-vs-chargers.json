@@ -1,45 +1,45 @@
 {
- "id": "nfl-2026-12-17-49ers-vs-chargers",
- "sport": "nfl",
- "game": "401873124",
- "date": "2026-12-17",
- "away": "sf",
- "home": "lac",
- "start": "2026-12-18T01:15Z",
- "status": "live",
- "headline": "49ers vs Chargers Best Bets, Picks & Predictions: 1st Quarter & 1st Half (Dec 17)",
- "dek": "49ers vs Chargers on Thursday Night Football: San Francisco scored 17+ in the 1st Half in 8 of 13 games, and the Chargers are 0-6 at home.",
- "summary": [
-  "49ers at Chargers, Thursday at 8:15 PM ET on Prime Video.",
-  "San Francisco scored 17 or more in the 1st Half in 8 of 13 games, and is 3-0 in night games this season.",
-  "The Chargers are 0-6 at home and lost the 1st Half in all six. Their last home win was Dec. 8, 2025."
- ],
- "take": "The 49ers score early, and they score more under the lights. They put up 17+ in the 1st Half in 8 of 13 games this year, and in their three night games they hung 10, 20 and 28 before halftime.\n\nThe Chargers can't stop anybody early at home. They've lost the 1st Half in all six games at SoFi, giving up 24 to Houston and 21 to New England. Their last home win was December 8 of last year. And don't be surprised if there's more red in that building than powder blue.\n\nQB Brock Purdy runs the highest-scoring offense in the league, and San Francisco is 3-0 against the AFC. Give me the 49ers over 16.5 in the 1st Half.",
- "angle": "### Why the 49ers' 1st Half team total Over 16.5\n\nSan Francisco put up 17 or more in the 1st Half in 8 of 13 games. In its three night games this season it scored 10, 20 and 28 before halftime, and it leads the NFL at 30.5 points a game.\n\nThe Chargers lost the 1st Half in all six home games, giving up 24 to Houston and 21 to New England. They're 0-6 at home and 0-6 against the spread there, and they haven't won at home since Dec. 8, 2025.\n\n### The matchup\n\nSan Francisco is 3-0 against the AFC and covered all three. The Chargers are 0-4 against the NFC.\n\n### What pushes back\n\nLine Check: the full-game spread moved toward Los Angeles, from 49ers -13.5 to -10.5, and the Chargers scored 41 on the Raiders last week. The 1st Half team total hasn't moved: 16.5, Over -110.",
- "bets": [
-  {
-   "seg": "1h",
-   "mk": "tt",
-   "side": "away",
-   "ou": "over",
-   "line": 16.5,
-   "price": -110,
-   "u": 1
-  }
- ],
- "bf_off": [],
- "image": {
-  "v": "mxrjf7ch",
-  "focus": [
-   0.5,
-   0.45
+  "id": "nfl-2026-12-17-49ers-vs-chargers",
+  "sport": "nfl",
+  "game": "401873124",
+  "date": "2026-12-17",
+  "away": "sf",
+  "home": "lac",
+  "start": "2026-12-18T01:15Z",
+  "status": "live",
+  "headline": "49ers vs Chargers Best Bets, Picks & Predictions: 1st Quarter & 1st Half (Dec 17)",
+  "dek": "49ers vs Chargers on Thursday Night Football: San Francisco scored 17+ in the 1st Half in 8 of 13 games, and the Chargers are 0-6 at home.",
+  "summary": [
+    "49ers at Chargers, Thursday at 8:15 PM ET on Prime Video.",
+    "San Francisco scored 17 or more in the 1st Half in 8 of 13 games, and is 3-0 in night games this season.",
+    "The Chargers are 0-6 at home and lost the 1st Half in all six. Their last home win was Dec. 8, 2025."
   ],
-  "alt": "49ers vs Chargers Best Bets"
- },
- "go_live": null,
- "show": "kickoff",
- "pin": false,
- "team_pages": true,
- "published": "2026-12-17T12:30:40Z",
- "updated": "2026-12-17T12:30:40Z"
+  "take": "The 49ers score early, and they score more under the lights. They put up 17+ in the 1st Half in 8 of 13 games this year, and in their three night games they hung 10, 20 and 28 before halftime.\n\nThe Chargers can't stop anybody early at home. They've lost the 1st Half in all six games at SoFi, giving up 24 to Houston and 21 to New England. Their last home win was December 8 of last year. And don't be surprised if there's more red in that building than powder blue.\n\nQB Brock Purdy runs the highest-scoring offense in the league, and San Francisco is 3-0 against the AFC. Give me the 49ers over 16.5 in the 1st Half.",
+  "angle": "### Why the 49ers' 1st Half team total Over 16.5\n\nSan Francisco put up 17 or more in the 1st Half in 8 of 13 games. In its three night games this season it scored 10, 20 and 28 before halftime, and it leads the NFL at 30.5 points a game.\n\nThe Chargers lost the 1st Half in all six home games, giving up 24 to Houston and 21 to New England. They're 0-6 at home and 0-6 against the spread there, and they haven't won at home since Dec. 8, 2025.\n\n### The matchup\n\nSan Francisco is 3-0 against the AFC and covered all three. The Chargers are 0-4 against the NFC.\n\n### What pushes back\n\nLine Moves: the full-game spread moved toward Los Angeles, from 49ers -13.5 to -10.5, and the Chargers scored 41 on the Raiders last week. The 1st Half team total hasn't moved: 16.5, Over -110.",
+  "bets": [
+    {
+      "seg": "1h",
+      "mk": "tt",
+      "side": "away",
+      "ou": "over",
+      "line": 16.5,
+      "price": -110,
+      "u": 1
+    }
+  ],
+  "bf_off": [],
+  "image": {
+    "v": "mxrjf7ch",
+    "focus": [
+      0.5,
+      0.45
+    ],
+    "alt": "49ers vs Chargers Best Bets"
+  },
+  "go_live": null,
+  "show": "kickoff",
+  "pin": false,
+  "team_pages": true,
+  "published": "2026-12-17T12:30:40Z",
+  "updated": "2026-12-17T12:30:40Z"
 }

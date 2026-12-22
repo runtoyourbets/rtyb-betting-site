@@ -24,7 +24,7 @@ The personas group those reasons by the way you like to bet. A pick lands in eve
 | Situational | Bets the spot, not the name | Spot, Home Cooking, Road Weary, Tired, Fresh |
 | Matchup | Reads how the teams fit | Fireworks, Lockdown, Mismatch, Stalemate |
 | Analytical | Trusts the math | Projection, Starter |
-| Market | Follows the move | Line Check: Agree |
+| Market | Follows the move | Market Up |
 | Season | Trusts the track record | Season |
 
 ### Momentum Bettor
@@ -49,7 +49,7 @@ The Analytical Bettor trusts the math. What do these teams actually score, and h
 
 ### Market Bettor
 
-The Market Bettor follows the move. When the line moves the same way as the pick, the market agrees with you, and you like that company. You don't fight the move, you ride it. Picks where Line Check says Agree land here.
+The Market Bettor follows the move. When the line moves the same way as the pick, the market agrees with you, and you like that company. You don't fight the move, you ride it. Picks where Line Moves says Agree land here.
 
 ### Season Bettor
 
@@ -57,7 +57,7 @@ The Season Bettor trusts the track record. Hot streaks come and go, but a team t
 
 ## Stacked plays
 
-A Stacked play fits three or more personas, and the line is moving its way (Line Check: Agree). These are the strongest plays on the board, and the first ones under the Stacked pill on the Picks page. Under All, a Stacked play carries the Stacked icon in its top left corner.
+A Stacked play fits three or more personas, and the line is moving its way (Market Up). These are the strongest plays on the board, and the first ones under the Stacked pill on the Picks page. Under All, a Stacked play carries the Stacked icon in its top left corner.
 
 ## How to use it on the Picks page
 
@@ -81,7 +81,7 @@ Yes. A pick lands in every persona its badges point to, so the personas' records
 
 ### What does Stacked mean?
 
-A pick that fits three or more personas and has Line Check: Agree, meaning the line moved the same way as the pick since it opened.
+A pick that fits three or more personas and has Market Up, meaning the line moved the same way as the pick since it opened.
 
 ### How are the persona win rates counted?
 
@@ -96,4 +96,4 @@ No. Most bettors switch depending on the night. Whatever works for you, works fo
 - [Today's Picks](/picks/)
 - [How to Bet Parlays](/betting-guides/parlays/)
 - [Trends](/trends/) · [Streaks](/streaks/)
-- [Line Check](/betting-guides/glossary/#line-check) · [Units](/betting-guides/units/)
+- [Line Moves](/betting-guides/glossary/#line-check) · [Units](/betting-guides/units/)
