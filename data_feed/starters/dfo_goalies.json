@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-22T21:13Z",
+ "fetched": "2026-12-22T21:34Z",
  "days": {
   "2026-12-22": [
    {
@@ -31,9 +31,9 @@
     },
     "hg": {
      "name": "Jet Greaves",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Greaves will start vs. Montreal on Tuesday.",
+     "src": "Mark Scheig"
     }
    },
    {
