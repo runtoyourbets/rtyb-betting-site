@@ -183649,3 +183649,5 @@
 {"credits": 2, "endpoint": "/sports/basketball_ncaab_championship_winner/odds", "remaining": 1770253, "sport": "basketball_ncaab_championship_winner", "time": "2026-12-22T01:47:31+00:00"}
 {"credits": 2, "endpoint": "/sports/americanfootball_ncaaf_championship_winner/odds", "remaining": 1770251, "sport": "americanfootball_ncaaf_championship_winner", "time": "2026-12-22T01:47:31+00:00"}
 {"credits": 0, "endpoint": "/sports/americanfootball_nfl/events", "job": "live", "remaining": 1770235, "sport": "nfl", "time": "2026-12-22T02:01:53+00:00"}
+{"credits": 0, "endpoint": "/sports/americanfootball_nfl/events", "job": "live", "remaining": 1770211, "sport": "nfl", "time": "2026-12-22T02:27:01+00:00"}
+{"credits": 0, "endpoint": "/sports/basketball_ncaab/events", "job": "live", "remaining": 1770211, "sport": "ncaab", "time": "2026-12-22T02:27:01+00:00"}

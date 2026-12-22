@@ -427,14 +427,14 @@
     "value": "ncaab:401922517"
    },
    {
-    "label": "NCAAB · Kent State at UTEP · 9:00 PM ET",
-    "trends": 6,
-    "value": "ncaab:401932059"
-   },
-   {
     "label": "NCAAB · Northern Illinois at Arizona · 9:00 PM ET",
     "trends": 4,
     "value": "ncaab:401909748"
+   },
+   {
+    "label": "NCAAB · Kent State at UTEP · 9:30 PM ET",
+    "trends": 6,
+    "value": "ncaab:401932059"
    },
    {
     "label": "NHL · Carolina Hurricanes at Vegas Golden Knights · 10:00 PM ET",
@@ -857,14 +857,14 @@
     "value": "ncaab:401922517"
    },
    {
-    "label": "Kent State at UTEP · 9:00 PM ET",
-    "trends": 6,
-    "value": "ncaab:401932059"
-   },
-   {
     "label": "Northern Illinois at Arizona · 9:00 PM ET",
     "trends": 4,
     "value": "ncaab:401909748"
+   },
+   {
+    "label": "Kent State at UTEP · 9:30 PM ET",
+    "trends": 6,
+    "value": "ncaab:401932059"
    }
   ],
   "lead": "ncaab:401920420",
