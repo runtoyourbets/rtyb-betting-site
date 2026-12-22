@@ -1,13 +1,20 @@
 {
  "status": "live",
  "bf_off": [],
- "image": null,
+ "image": {
+  "v": "mxyyuf1x",
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "alt": "Kirill Kaprizov and the Wild will look to get busy on Tuesday when the Kings come to town."
+ },
  "go_live": null,
  "show": "kickoff",
  "pin": false,
  "team_pages": true,
  "published": "2026-12-22T16:49:30Z",
- "updated": "2026-12-22T16:49:30Z",
+ "updated": "2026-12-22T17:16:43Z",
  "id": "nhl-2026-12-22-kings-vs-wild",
  "sport": "nhl",
  "game": "2026020598",
