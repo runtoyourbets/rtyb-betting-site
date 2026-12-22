@@ -1462,10 +1462,12 @@ const BOOK_NAME = { draftkings: "DraftKings", fanduel: "FanDuel", betmgm: "BetMG
   betonlineag: "BetOnline", mybookieag: "MyBookie", betrivers: "BetRivers", espnbet: "ESPN BET", fanatics: "Fanatics",
   betus: "BetUS", lowvig: "LowVig", hardrockbet: "Hard Rock", ballybet: "Bally Bet", pinnacle: "Pinnacle" };
 
-async function tgSend(env, text) {
+// to: "plays" sends the Halftime Plays and watch list to the plays group (config/telegram.json plays_chat; Chris, Dec 21:
+// "Run To Your Bets and Dan Berube"), else Chris's private review chat; alerts always go to the review chat
+async function tgSend(env, text, to) {
   if (!env.TELEGRAM_BOT_TOKEN) { console.log("halftime: no TELEGRAM_BOT_TOKEN"); return; }
-  let chat = env.TELEGRAM_CHAT_ID;
-  if (!chat) { try { const f = await getFile(env, "config/telegram.json"); chat = JSON.parse(f.text).review_chat; } catch (e) { console.log(`halftime: chat ${e.message}`); } }
+  let chat = to === "plays" ? null : env.TELEGRAM_CHAT_ID;
+  if (!chat) { try { const f = await getFile(env, "config/telegram.json"); const c = JSON.parse(f.text); chat = (to === "plays" && c.plays_chat) || c.review_chat; } catch (e) { console.log(`halftime: chat ${e.message}`); } }
   if (!chat) return;
   for (let i = 0; i < text.length; i += 3800) {
     await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, { method: "POST", headers: { "Content-Type": "application/json" },
@@ -1649,7 +1651,7 @@ async function halftimeScan(env) {
       await premiumPut(env, path, cur, again.sha, `Halftime plays ${et.day}`);
     }
   }
-  if (msgs.length) await tgSend(env, msgs.join("\n\n---\n\n"));
+  if (msgs.length) await tgSend(env, msgs.join("\n\n---\n\n"), "plays");
 }
 
 // ---- Supabase backups (Chris, Dec 20): Supabase's free plan keeps no backups, so once a day the Worker saves every
