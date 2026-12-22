@@ -8949,13 +8949,14 @@
    "sel": "home",
    "sport": "nba",
    "start": "2026-12-22T00:30Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Plus",
     "Rider",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.8475
   },
   "nba|401910162|1q|total|lo": {
    "against": 0,
@@ -9002,13 +9003,14 @@
    "sel": "lo",
    "sport": "nba",
    "start": "2026-12-22T00:30Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Under",
     "Rider",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nba|401910163|1q|total|lo": {
    "against": 0,
@@ -27127,12 +27129,13 @@
    "sel": "home",
    "sport": "ncaab",
    "start": "2026-12-22T00:30Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Rider"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "ncaab|401925034|1h|total|hi": {
    "against": 0,
@@ -29633,13 +29636,14 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-22T01:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Over",
     "Rider",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "ncaab|401929279|1h|ml|home": {
    "against": 0,

@@ -3877,7 +3877,8 @@
   @media (min-width: 900px) {
     .fv { grid-template-rows: none; grid-template-areas: "hero hero" "slate slate" "df df" "motd pair" "bn bn" "tm tm" "trends trends" "results ad" "learn ad"; }
     .fv.fv-home { grid-template-areas: "slogan slogan" "hero hero" "yb yb" "slate slate" "df df" "motd pair" "bn bn" "tm tm" "trends trends" "results ad" "learn ad"; }
-    .fv.fv-off { grid-template-areas: "champ cd" "motd pair" "trends trends" "results tab"; }
+    .fv.fv-off { grid-template-areas: "champ cd" "rcx rcx" "motd pair" "trends trends" "results tab"; }
+    .fv.fv-off > .fv-rcx { grid-area: rcx; }
     .fv-bn { grid-area: bn; } .fv-df { grid-area: df; } .fv-ad { grid-area: ad; } .fv-cd { grid-area: cd; } .fv-champ { grid-area: champ; }
     .fv-motd, .fv-pair { align-self: stretch; display: flex; flex-direction: column; }
     .fv-motd > .fr-sec, .fv-pair > .fr-sec { flex: 1; display: flex; flex-direction: column; }
@@ -4948,6 +4949,53 @@
   .rb-cta:hover { text-decoration: none; filter: brightness(1.08); }
   .rb-ico-m { width: 40px; height: 40px; border-radius: 11px; }   /* bigger, still inside the button (Chris, Dec 16) */
   .rb-ico-m svg { width: 26px; height: 26px; }
+  /* Betting Recaps on Home and the arenas (Chris, Dec 21; option A): one Run It Back card, then each sport's newest recap
+     with its photo; 4 across on a computer (More opens up to 7), 2x2 on phones; 1-2 cards lie on their side (no empty half) */
+  .rcx-hd { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .rcx-all { font-size: var(--fs-price); color: var(--accent); text-decoration: none; white-space: nowrap; }
+  .rcx-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .rcx-grid.rcx-n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .rcx-grid.rcx-n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rcx-grid.rcx-n1 { grid-template-columns: minmax(0, 1fr); }
+  .rcx-grid.rcx-n1 .rcx-img { width: 40%; max-width: 480px; }
+  .rcx-card { display: flex; flex-direction: column; padding: 0; overflow: hidden; text-decoration: none; color: var(--text); }
+  .rcx-card[hidden] { display: none !important; }
+  .rcx-card:hover { text-decoration: none; }
+  .rcx-card:hover .rcx-t { color: var(--accent); }
+  .rcx-img { display: block; aspect-ratio: 1200 / 630; background: var(--cell); overflow: hidden; }
+  .rcx-img picture, .rcx-pic { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .rcx-noimg { display: grid; place-items: center; height: 100%; }
+  .rcx-noimg svg { width: 56px; height: 56px; }
+  .rcx-ribimg { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; background: var(--rib-bg); border-bottom: 1px solid var(--rib); }
+  .rcx-rib { border-color: var(--rib); }
+  .rcx-day { font-family: var(--ff-display); font-weight: var(--fw-section); font-size: var(--fs-section); color: var(--rib-text); }
+  .rcx-chips { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; padding: 0 8px; }
+  .rcx-chip { font-size: var(--fs-label); font-weight: var(--fw-label); padding: 2px 8px; border-radius: 999px; border: 1px solid var(--rib); color: var(--rib-text); }
+  .rcx-b { display: flex; flex-direction: column; flex: 1; padding: 12px 14px 14px; min-width: 0; }
+  .rcx-k { display: flex; align-items: center; gap: 6px; font-size: var(--fs-label); font-weight: var(--fw-label); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--text-muted); }
+  .rcx-ribk { color: var(--rib-text); font-weight: var(--fw-label); }
+  .rcx-si svg { width: 16px; height: 16px; display: block; }
+  .rcx-t { display: block; margin-top: 6px; font-size: var(--fs-team); font-weight: var(--fw-team); line-height: 1.3; color: var(--text); }
+  .rcx-d { margin-top: 6px; font-size: var(--fs-price); color: var(--text-muted); line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .rcx-go { margin-top: auto; padding-top: 10px; font-size: var(--fs-price); color: var(--accent); }
+  .rcx-go-rib { color: var(--rib-text); }
+  .rcx-grid:is(.rcx-n1, .rcx-n2) .rcx-card { flex-direction: row; }
+  .rcx-grid:is(.rcx-n1, .rcx-n2) .rcx-img { width: 46%; flex: none; aspect-ratio: auto; min-height: 150px; }
+  .rcx-grid:is(.rcx-n1, .rcx-n2) .rcx-ribimg { border-bottom: 0; border-right: 1px solid var(--rib); }
+  .rcx-more { text-align: center; margin-top: 14px; }
+  @media (max-width: 640px) {
+    .rcx-grid, .rcx-grid.rcx-n3, .rcx-grid.rcx-n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .rcx-grid.rcx-n1 .rcx-img { max-width: none; }
+    .rcx-grid:is(.rcx-n1, .rcx-n2) .rcx-card { flex-direction: column; }
+    .rcx-grid:is(.rcx-n1, .rcx-n2) .rcx-img { width: auto; aspect-ratio: 1200 / 630; min-height: 0; }
+    .rcx-grid:is(.rcx-n1, .rcx-n2) .rcx-ribimg { border-right: 0; border-bottom: 1px solid var(--rib); }
+    .rcx-b { padding: 10px; }
+    .rcx-d, .rcx-chips { display: none; }
+    .rcx-t { font-size: var(--fs-price); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .rcx-day { font-size: var(--fs-team); }
+    .rcx-ribimg .rb-ico { width: 34px; height: 34px; } .rcx-ribimg .rb-ico svg { width: 20px; height: 20px; }
+    .rcx-k { letter-spacing: 0; }
+  }
   /* Yesterday's Best: the card runs the hero's height and the CTA sits at its bottom (Chris, Dec 16: bottom aligned) */
   .yb-card:has(> .rb-cta) { display: flex; flex-direction: column; height: 100%; box-sizing: border-box; }
   .yb-card > .rb-cta { margin: auto 0 0; }   /* lined up with the rows, the card's own padding below (Chris, Dec 16) */
