@@ -4662,7 +4662,8 @@ __THEME_HEAD__
   .rc-dw { display: block; font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: 0.6px; color: var(--text-muted); }
   .rc-pct td:nth-child(3) { color: var(--text-muted); }
   .rc-note a { color: var(--accent-purple-text); font-weight: var(--fw-team); text-decoration: none; }
-  .rc-img { display: block; width: 100%; aspect-ratio: 1200 / 630; object-fit: cover; margin: 4px 0 18px; border-radius: var(--card-radius); }
+  .rc-img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; margin: 4px 0 18px; border-radius: var(--card-radius); }
+  .rc-page picture:has(> .rc-img) { display: block; }   /* Dec 22: the img's height="630" stretched it on phones */
   /* the photo floats right with the text beside it (Chris, Dec 21: "float to the right is better"); boxes, tables and headings
      start under it; phones: the screen's width */
   @media (min-width: 760px) {
