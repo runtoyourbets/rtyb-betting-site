@@ -824,6 +824,13 @@ arena under Champions, where its Season in Review lives). Always exactly one Run
 Home each sport's newest recap, NFL first, then the rest by date, 4 shown then More (7 in all); an arena the sport's 3 newest.
 4 across on a computer, 1-2 cards lie on their side (no empty half), 2x2 on phones. Nothing live: no section.
 The recap page's photo floats right of the opening text (Chris, Dec 21: "float to the right is better"): from 760px, 42% wide up to 380px; boxes, tables and headings start under it; phones: the screen's width.
+Weekly blocks (Chris, Dec 22: "team of the week... back-to-backs... streaks going into this week... top 25... anytime one of my
+best bets wins"): [[bestbets]] (the sport's live Best Bets that won that week, wins only, no record; linked), [[b2b]] (the second
+night of a back-to-back: every team / against a rested team / both tired, SU, ATS, O-U once a game; NBA, WNBA, NHL, College
+Basketball), [[hot]] (active runs of 5+ going into next week: wins / losses, covers / non-covers, Overs / Unders, game and first
+segments; a tie or push ends a run; 8 cards), [[top25]] (college: ranked teams SU / ATS and the ones that lost, from ar / hr).
+NBA weekly (Chris, Dec 22): Tuesdays, Tuesday-to-Monday weeks from the Oct 20 opener (Week 9 = Dec 15-21, drafted Dec 22); the
+intro says the cadence, then team of the week, games played, back-to-backs, Best Bets that cashed, streaks going in.
 Admin's Recaps save carries the file's sha and the Worker refuses a save from an older copy (Dec 21: a stale tab wiped the
 MLB and WNBA review text).
 

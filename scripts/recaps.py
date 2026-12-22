@@ -611,6 +611,200 @@ def playoffs_block(d, root):
             f'<p class="rc-note">Every lined game. The champion first, then by playoff games.</p>')
 
 
+# ---- weekly blocks (Chris, Dec 22: "team of the week... back-to-backs... streaks going into this week... a top 25
+# section... anytime one of my best bets wins")
+
+def _week_all(d):
+    """Every final game of the week, lined or not (back-to-backs count games without a line too)."""
+    lo, hi = week_bounds(d)
+    return [x for x in _games(d['_slug']) if x.get('as') is not None and lo - timedelta(days=1) <= _day(x) <= hi]
+
+
+def bestbets_block(d, root):
+    """Our Best Bets that won this week (Chris: "we had that win"); wins only, no record (best_bets.SHOW_RECORD)."""
+    try:
+        import best_bets
+    except Exception:
+        return ''
+    k = (_sp(d) or {}).get('key')
+    lo, hi = week_bounds(d)
+    byid = {str(x.get('id')): x for x in _games(d['_slug'])}
+    sp = best_bets.sport_of(k)
+    cards = []
+    for a in best_bets.load():
+        if a.get('sport') != k or a.get('status') != 'live' or not (lo.isoformat() <= (a.get('date') or '') <= hi.isoformat()):
+            continue
+        g = byid.get(str(a.get('game')))
+        if not g:
+            continue
+        for b in a.get('bets') or []:
+            try:
+                if best_bets.grade_bet(b, g) != 'W':
+                    continue
+                lab = best_bets.bet_label(sp, best_bets.with_team(a, b))
+            except Exception:
+                continue
+            pr = b.get('price')
+            prt = f' <span class="rc-dp">{"+" if pr and pr > 0 else ""}{pr}</span>' if pr else ''
+            S = _sport_obj(d)
+            logos = (S.badge(a['away'], 24, root) + S.badge(a['home'], 24, root)) if S else ''
+            nm = lambda t: esc((S.team(t).get('short') if S else '') or t.upper())
+            dt_ = Date.fromisoformat(a['date'])
+            cards.append(f'<a class="rc-bbw" href="{root}{best_bets.page_dir(a)}"><span class="rc-bbl">{logos}</span><span class="rc-dt">'
+                         f'<span class="rc-dn">{esc(lab)}{prt} <span class="rc-won">Won</span></span>'
+                         f'<span class="rc-dr">{nm(a["away"])} at {nm(a["home"])}, {DAYS[dt_.weekday()][:3]} {dt_.strftime("%b")} {dt_.day}</span></span></a>')
+    if not cards:
+        return ''
+    return f'<div class="rc-box"><h3 class="rc-bh">Best Bets that cashed</h3><div class="rc-dogs">{"".join(cards)}</div></div>'
+
+
+B2B_SPORTS = ('nba', 'wnba', 'nhl', 'ncaab')
+
+
+def b2b_block(d, root):
+    """The second night of a back-to-back: straight up, against the spread, totals, and against a rested team."""
+    k = (_sp(d) or {}).get('key')
+    if k not in B2B_SPORTS or d.get('kind'):
+        return ''
+    lo, hi = week_bounds(d)
+    allg = _games(d['_slug'])
+    played = {}
+    for x in allg:
+        for side in ('away', 'home'):
+            played.setdefault(x.get(side), set()).add(_day(x))
+    tags = {'all': {}, 'rest': {}, 'both': {}}
+    rows = []
+    S = _sport_obj(d)
+    for x in allg:
+        if x.get('as') is None or not (lo <= _day(x) <= hi):
+            continue
+        r = _seg(x, 'game')
+        if not r:
+            continue
+        prev = _day(x) - timedelta(days=1)
+        tired = [side for side in ('away', 'home') if prev in played.get(x[side], ())]
+        if not tired:
+            continue
+        for side in tired:
+            other = 'home' if side == 'away' else 'away'
+            su = r.get('su') if side == 'away' else FLIP.get(r.get('su'), r.get('su'))
+            ats = r.get('ats') if side == 'away' else FLIP.get(r.get('ats'), r.get('ats'))
+            grp = 'both' if len(tired) == 2 else 'rest'
+            for g in ('all', grp):
+                c = tags[g].setdefault('su', Counter()); c[su] += 1
+                c = tags[g].setdefault('ats', Counter()); c[ats] += 1
+            if len(tired) == 1:
+                c = tags['rest'].setdefault('ou', Counter()); c[r.get('tot')] += 1
+            me, op = (x['as'], x['hs']) if side == 'away' else (x['hs'], x['as'])
+            if grp == 'rest':
+                rows.append((_day(x), f'<tr><td>{_who(S, x[side], root, 22)}</td><td>{"at" if side == "away" else "vs"} {_who(S, x[other], root, 22)}</td>'
+                                      f'<td class="{"res-win" if su == "W" else "res-loss" if su == "L" else ""}"><span class="nw">{me}-{op}</span></td>'
+                                      f'<td class="{"res-win" if ats == "W" else "res-loss" if ats == "L" else ""}">{esc(words(d, "ATS"))} {"W" if ats == "W" else "L" if ats == "L" else "P"}</td></tr>'))
+        if len(tired) == 2:
+            c = tags['both'].setdefault('ou', Counter()); c[r.get('tot')] += 1
+        c = tags['all'].setdefault('ou', Counter()); c[r.get('tot')] += 1
+    if not tags['all']:
+        return ''
+    def line(g, lab):
+        t = tags[g]
+        if not t:
+            return ''
+        ou = t.get('ou') or Counter()
+        return (f'<tr><th scope="row">{esc(lab)}</th><td>{rec(t["su"])}</td><td>{rec(t["ats"])}</td>'
+                f'<td>{rec(ou, "O", "U") if sum(ou.values()) else "-"}</td></tr>')
+    table = (f'<table class="rc-tab"><thead><tr><th scope="col">2nd night of a back-to-back</th><th scope="col">Straight Up</th>'
+             f'<th scope="col">{esc(words(d, "ATS"))}</th><th scope="col">Over-Under</th></tr></thead><tbody>'
+             f'{line("all", "Every team")}{line("rest", "Against a rested team")}{line("both", "Both teams on a back-to-back")}</tbody></table>')
+    rows.sort(key=lambda r: r[0])
+    games = (f'<table class="rc-tab rc-b2b"><tbody>{"".join(r for _, r in rows)}</tbody></table>') if rows else ''
+    return f'<div class="rc-res">{table}{games}<p class="rc-note">Team on the second night first. Over-Under counts each game once.</p></div>'
+
+
+def hot_block(d, root):
+    """Streaks going into the next week (Chris: "this streak continued"): every team's current run of 5+ through the
+    recap's end, the game and the first segments, straight up, the spread and the total; the longest first, 8 cards."""
+    if d.get('kind'):
+        return ''
+    _, season = numbers(d)
+    S, T = _sport_obj(d), _teams(d)
+    segs = [(k, n) for k, n in SEGS if k != '2h' and any(_seg(x, k) for x in season)]
+    found = []
+    for k, n in segs:
+        seq = {}
+        for x in sorted(season, key=lambda x: x['start']):
+            r = _seg(x, k)
+            if not r:
+                continue
+            for side in ('away', 'home'):
+                t = x.get(side)
+                if t not in T:
+                    continue
+                flip = side == 'home'
+                su = FLIP.get(r.get('su'), r.get('su')) if flip else r.get('su')
+                ats = FLIP.get(r.get('ats'), r.get('ats')) if flip else r.get('ats')
+                seq.setdefault(t, []).append((su, ats, r.get('tot')))
+        for t, a in seq.items():
+            for i, names in ((0, {'W': 'wins', 'L': 'losses'}), (1, {'W': 'covers', 'L': 'non-covers'}), (2, {'O': 'Overs', 'U': 'Unders'})):
+                vals = [g[i] for g in a if g[i] in names or g[i] in ('T', 'P')]   # a tie or push ends a run
+                if not vals or vals[-1] not in names:
+                    continue
+                v, run = vals[-1], 0
+                for z in reversed(vals):
+                    if z != v:
+                        break
+                    run += 1
+                if run >= 5:
+                    seg = '' if k == 'game' else n + ' '
+                    good = None if i == 2 else v == 'W'
+                    found.append((run, t, f'straight {seg}{names[v]}', good, k))
+    if not found:
+        return ''
+    found.sort(key=lambda f: (-f[0], f[4] != 'game'))
+    seen, cards = set(), ''
+    for run, t, what, good, k in found:
+        if (t, k) in seen or len(seen) >= 8:
+            continue
+        seen.add((t, k))
+        tone = 'rc-good' if good else 'rc-bad' if good is False else ''
+        cards += (f'<div class="rc-lc"><div class="rc-sk"><span class="rc-big {tone}">{run}</span>{_who(S, t, root)}</div>'
+                  f'<div class="rc-lh">{esc(what)}</div></div>')
+    return f'<div class="rc-lgrid rc-streaks">{cards}</div><p class="rc-note">Active streaks of 5 or more going into this week.</p>'
+
+
+def top25_block(d, root):
+    """College: how the ranked teams did this week (AP rank as of the game), straight up and against the spread."""
+    k = (_sp(d) or {}).get('key')
+    if k not in ('ncaab', 'ncaaf'):
+        return ''
+    week, _ = numbers(d)
+    S = _sport_obj(d)
+    tot = {'su': Counter(), 'ats': Counter()}
+    upsets = []
+    for x in week:
+        r = _seg(x, 'game')
+        if not r:
+            continue
+        for side, rk in (('away', x.get('ar')), ('home', x.get('hr'))):
+            if not rk or int(rk) > 25:
+                continue
+            other = 'home' if side == 'away' else 'away'
+            su = r.get('su') if side == 'away' else FLIP.get(r.get('su'), r.get('su'))
+            ats = r.get('ats') if side == 'away' else FLIP.get(r.get('ats'), r.get('ats'))
+            tot['su'][su] += 1; tot['ats'][ats] += 1
+            if su == 'L':
+                me, op = (x['as'], x['hs']) if side == 'away' else (x['hs'], x['as'])
+                upsets.append((int(rk), f'<div class="rc-dog"><span class="rc-rk">No. {int(rk)}</span>{_who(S, x[side], root, 28)}'
+                                        f'<span class="rc-dr">lost to {_who(S, x[other], root, 20)}, <span class="nw">{me}-{op}</span></span></div>'))
+    if not sum(tot['su'].values()):
+        return ''
+    upsets.sort(key=lambda u: u[0])
+    head = (f'<table class="rc-tab"><thead><tr><th scope="col">Top 25 teams this week</th><th scope="col">Straight Up</th>'
+            f'<th scope="col">{esc(words(d, "ATS"))}</th></tr></thead><tbody><tr><th scope="row">Every ranked team</th>'
+            f'<td>{rec(tot["su"])}</td><td>{rec(tot["ats"])}</td></tr></tbody></table>')
+    lost = f'<h3 class="rc-bh">Ranked teams that lost</h3><div class="rc-dogs">{"".join(u for _, u in upsets)}</div>' if upsets else ''
+    return f'<div class="rc-box">{head}{lost}</div>'
+
+
 def links_block(d, root):
     s = d['_slug']
     items = [('Best Bets', f'{s}/best-bets/'), ('Picks', f'{s}/picks/'), ('Parlays', f'{s}/parlays/'), ('Odds', f'{s}/odds/'),
@@ -691,7 +885,7 @@ def body_html(d, root):
             out.append(season_block(d, root))
         elif part == 'due':
             out.append(due_block(d, root))
-        elif part in ('leaders', 'streaks', 'pitchers', 'dow', 'combos', 'facts', 'playoffs'):
+        elif part in ('leaders', 'streaks', 'pitchers', 'dow', 'combos', 'facts', 'playoffs', 'bestbets', 'b2b', 'hot', 'top25'):
             out.append(globals()[part + '_block'](d, root))
         elif part == 'links':
             out.append(links_block(d, root))
