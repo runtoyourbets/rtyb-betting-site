@@ -578,7 +578,7 @@ async function rcList(env) {
         for (const f of files) {
           if (--left < 0) break;
           const got = await getFile(env, f.path);
-          if (got.ok) { try { const d = JSON.parse(got.text); d._slug = sp.name; const k = f.name.replace(/\.json$/, ""); if (RC_KINDS.includes(k)) { d.kind = k; d.week = null; } out.push(d); } catch { /* skipped */ } }
+          if (got.ok) { try { const d = JSON.parse(got.text); d._slug = sp.name; d._sha = got.sha; const k = f.name.replace(/\.json$/, ""); if (RC_KINDS.includes(k)) { d.kind = k; d.week = null; } out.push(d); } catch { /* skipped */ } }
         }
       }
     }
@@ -603,14 +603,18 @@ async function rcSave(env, body) {
   const err = rcClean(d);
   if (err) return { ok: false, status: 400, detail: err };
   const key = rcKey(d._slug, d.season, d.week, d.kind);
+  // Dec 21: admin had an older copy open and its save wiped a newer one; a save that started from an older version is refused.
+  const cur = await getFile(env, `${RC_DIR}/${key}.json`);
+  if (d._sha && cur.ok && cur.sha !== d._sha) return { ok: false, status: 409, detail: "This recap changed since you opened it. Reload the Recaps tab (your text is not saved; copy it first if you need it)." };
   const now = new Date().toISOString().slice(0, 19) + "Z";
   const out = { ...d, season: Number(d.season), updated: now };
   if (d.kind) delete out.week; else out.week = Number(d.week);
-  delete out._slug; delete out.kind;
+  delete out._slug; delete out.kind; delete out._sha;
   if (out.status === "live" && !out.published) out.published = now;
   const put = await putText(env, `${RC_DIR}/${key}.json`, `Recaps: ${out.status} ${key} (admin)`, JSON.stringify(out, null, 1) + "\n");
   if (put.ok && out.status !== "draft") await startRefresh(env, true).catch((e) => console.log(`recap refresh: ${e.message}`));
-  return put.ok ? { ok: true, recap: { ...out, _slug: d._slug, kind: d.kind || undefined, week: d.kind ? null : out.week } } : put;
+  const after = put.ok ? await getFile(env, `${RC_DIR}/${key}.json`) : null;
+  return put.ok ? { ok: true, recap: { ...out, _sha: after && after.ok ? after.sha : undefined, _slug: d._slug, kind: d.kind || undefined, week: d.kind ? null : out.week } } : put;
 }
 
 async function rcImage(env, body) {
@@ -2426,7 +2430,7 @@ export default {
       case "/recaps/save": {
         const r = await rcSave(env, body);
         if (r.ok) return json({ ok: true, recap: r.recap });
-        if (r.status === 400) return json({ ok: false, error: r.detail }, 400);
+        if (r.status === 400 || r.status === 409) return json({ ok: false, error: r.detail }, r.status);
         result = r;
         break;
       }
