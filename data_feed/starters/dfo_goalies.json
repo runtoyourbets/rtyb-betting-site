@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-22T22:43Z",
+ "fetched": "2026-12-22T23:12Z",
  "days": {
   "2026-12-22": [
    {
@@ -92,10 +92,10 @@
     "home": "NYI",
     "start": "2026-12-23T00:00:00.000Z",
     "ag": {
-     "name": "Michael DiPietro",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "name": "Jeremy Swayman",
+     "status": "confirmed",
+     "news": "Swayman will start on Long Island on Tuesday.",
+     "src": "Russ Macias"
     },
     "hg": {
      "name": "Semyon Varlamov",

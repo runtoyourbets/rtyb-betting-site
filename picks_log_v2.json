@@ -14558,6 +14558,58 @@
    "tier": "B",
    "units": 0.9091
   },
+  "ncaab|401911062|1h|total|lo": {
+   "against": 0,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "buffalo-bulls",
+   "close": {
+    "line": 67.5,
+    "price": -115
+   },
+   "clv": 0.0111,
+   "clv_line": 1.0,
+   "date": "2026-12-22",
+   "evidence": [
+    "E1",
+    "E1",
+    "E3",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401911062",
+   "home": "rhode-island-rams",
+   "id": "ncaab|401911062|1h|total|lo",
+   "line": 68.5,
+   "lines": [
+    "URI 1H total, season badge 70% (7-3) +3.41u",
+    "BUFF 1H total, leans U 6 of 10",
+    "URI 1H total, Last 10 70% (7-3) +3.41u"
+   ],
+   "mkt": "total",
+   "net": 5,
+   "other": null,
+   "pick": "1H Under 68.5",
+   "posted": "2026-12-22T05:15Z",
+   "price": -110,
+   "says": [
+    "URI has gone Under in the 1st half in 7 of 10 this season (70%).",
+    "BUFF has gone Under in the 1st half in 6 of 10 this season.",
+    "Matchup: both teams lean Under in the 1st half (Lockdown).",
+    "URI has gone Under in the 1st half in 7 of its last 10 (70%)."
+   ],
+   "seg": "1h",
+   "sel": "lo",
+   "sport": "ncaab",
+   "start": "2026-12-22T23:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Hot"
+   ],
+   "tier": "B"
+  },
   "ncaab|401911236|game|total|lo": {
    "against": 0,
    "agree": 4,
@@ -19449,6 +19501,123 @@
    "tier": "A",
    "units": -1.0
   },
+  "ncaab|401919814|1h|total|lo": {
+   "against": 0,
+   "agree": 6,
+   "align": "Mixed",
+   "away": "long-island-university-sharks",
+   "close": {
+    "line": 68.5,
+    "price": -110
+   },
+   "clv": 0.0,
+   "clv_line": 1.0,
+   "date": "2026-12-22",
+   "evidence": [
+    "E1",
+    "E3",
+    "E6",
+    "E1",
+    "E3",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 7,
+   "game": "401919814",
+   "home": "san-diego-state-aztecs",
+   "id": "ncaab|401919814|1h|total|lo",
+   "line": 69.5,
+   "lines": [
+    "LIU 1H total, season badge 77% (10-3) +6.05u",
+    "LIU 1H total, Last 10 80% (8-2) +5.20u",
+    "LIU 1H total, Away 1-7"
+   ],
+   "mkt": "total",
+   "net": 7,
+   "other": null,
+   "pick": "1H Under 69.5",
+   "posted": "2026-12-22T05:15Z",
+   "price": -110,
+   "says": [
+    "LIU has gone Under in the 1st half in 10 of 13 this season (77%).",
+    "SDSU has gone Under in the 1st half in 7 of 11 this season.",
+    "Matchup: both teams lean Under in the 1st half (Lockdown).",
+    "LIU has gone Under in the 1st half in 8 of its last 10 (80%).",
+    "SDSU has gone Under in the 1st half in 7 of its last 10 (70%).",
+    "LIU has gone Over in the 1st half in just 1 of 8 on the road."
+   ],
+   "seg": "1h",
+   "sel": "lo",
+   "sport": "ncaab",
+   "start": "2026-12-22T23:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Hot",
+    "Road Weary"
+   ],
+   "tier": "A"
+  },
+  "ncaab|401919814|game|ats|home": {
+   "against": 0,
+   "agree": 7,
+   "align": "Aligned",
+   "away": "long-island-university-sharks",
+   "close": {
+    "line": -27.5,
+    "price": -105
+   },
+   "clv": -0.0116,
+   "clv_line": -1.0,
+   "date": "2026-12-22",
+   "evidence": [
+    "E1",
+    "E4",
+    "E1",
+    "E3",
+    "E6",
+    "E3",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 9,
+   "game": "401919814",
+   "home": "san-diego-state-aztecs",
+   "id": "ncaab|401919814|game|ats|home",
+   "line": -28.5,
+   "lines": [
+    "SDSU GAME ats, season badge 73% (8-3) +4.57u",
+    "SDSU GAME ats, 5 straight W",
+    "LIU GAME ats, leans L 9 of 13"
+   ],
+   "mkt": "ats",
+   "net": 9,
+   "other": null,
+   "pick": "SDSU Game Spread -28.5",
+   "posted": "2026-12-22T05:15Z",
+   "price": -110,
+   "says": [
+    "SDSU has covered in 8 of 11 this season (73%).",
+    "SDSU has covered 5 straight.",
+    "LIU has failed to cover in 9 of 13 this season.",
+    "Matchup: SDSU usually covers and LIU usually doesn't (Mismatch).",
+    "LIU has covered in just 3 of its last 10 (30%).",
+    "SDSU has covered in 7 of its last 10 (70%).",
+    "LIU has covered in just 2 of 8 on the road."
+   ],
+   "seg": "game",
+   "sel": "home",
+   "sport": "ncaab",
+   "start": "2026-12-22T23:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider",
+    "Hot",
+    "Road Weary"
+   ],
+   "tier": "A"
+  },
   "ncaab|401920068|1h|ats|home": {
    "against": 0,
    "agree": 4,
@@ -24182,6 +24351,61 @@
    "tier": "B",
    "units": 0.9091
   },
+  "ncaab|401921813|1h|ats|home": {
+   "against": 0,
+   "agree": 5,
+   "align": "Mixed",
+   "away": "louisiana-ragin-cajuns",
+   "close": {
+    "line": -15.5,
+    "price": -110
+   },
+   "clv": -0.0111,
+   "clv_line": 0.0,
+   "date": "2026-12-22",
+   "evidence": [
+    "E1",
+    "E1",
+    "E3",
+    "E6",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "401921813",
+   "home": "lsu-tigers",
+   "id": "ncaab|401921813|1h|ats|home",
+   "line": -15.5,
+   "lines": [
+    "LSU 1H ats, season badge 73% (8-3) +4.25u",
+    "UL 1H ats, leans L 6 of 10",
+    "LSU 1H ats, Last 10 70% (7-3) +3.42u"
+   ],
+   "mkt": "ats",
+   "net": 6,
+   "other": null,
+   "pick": "LSU 1H Spread -15.5",
+   "posted": "2026-12-22T05:15Z",
+   "price": -115,
+   "says": [
+    "LSU has covered the 1st-half spread in 8 of 11 this season (73%).",
+    "UL has failed to cover the 1st-half spread in 6 of 10 this season.",
+    "Matchup: LSU usually covers the 1st half and UL usually doesn't (Mismatch).",
+    "LSU has covered the 1st-half spread in 7 of its last 10 (70%).",
+    "LSU has covered the 1st-half spread in 6 of 8 at home."
+   ],
+   "seg": "1h",
+   "sel": "home",
+   "sport": "ncaab",
+   "start": "2026-12-22T23:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Hot",
+    "Home Cooking"
+   ],
+   "tier": "A"
+  },
   "ncaab|401921828|1h|total|lo": {
    "against": 0,
    "agree": 4,
@@ -28627,12 +28851,13 @@
    "sel": "home",
    "sport": "ncaab",
    "start": "2026-12-22T21:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.8696
   },
   "ncaab|401925861|1h|total|hi": {
    "against": 0,
@@ -29056,13 +29281,14 @@
    "sel": "home",
    "sport": "ncaab",
    "start": "2026-12-22T21:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.9524
   },
   "ncaab|401926148|game|ats|away": {
    "against": 0,
@@ -30508,12 +30734,13 @@
    "sel": "home",
    "sport": "ncaab",
    "start": "2026-12-22T21:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 1.0
   },
   "ncaab|401929626|1h|total|hi": {
    "against": 0,
