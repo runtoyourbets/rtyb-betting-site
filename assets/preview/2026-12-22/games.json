@@ -359,7 +359,7 @@
    },
    {
     "label": "NCAAB · Western Carolina at Wofford · 6:00 PM ET",
-    "trends": 11,
+    "trends": 9,
     "value": "ncaab:401911833"
    },
    {
@@ -464,7 +464,7 @@
    },
    {
     "label": "NCAAB · Southern Illinois at Drake · 7:00 PM ET",
-    "trends": 8,
+    "trends": 7,
     "value": "ncaab:401922519"
    },
    {
@@ -509,7 +509,7 @@
    },
    {
     "label": "NHL · Winnipeg Jets at Nashville Predators · 8:00 PM ET",
-    "trends": 8,
+    "trends": 7,
     "value": "nhl:2026020596"
    },
    {
@@ -996,7 +996,7 @@
    },
    {
     "label": "Western Carolina at Wofford · 6:00 PM ET",
-    "trends": 11,
+    "trends": 9,
     "value": "ncaab:401911833"
    },
    {
@@ -1066,7 +1066,7 @@
    },
    {
     "label": "Southern Illinois at Drake · 7:00 PM ET",
-    "trends": 8,
+    "trends": 7,
     "value": "ncaab:401922519"
    },
    {
@@ -1637,7 +1637,7 @@
    },
    {
     "label": "Winnipeg Jets at Nashville Predators · 8:00 PM ET",
-    "trends": 8,
+    "trends": 7,
     "value": "nhl:2026020596"
    },
    {
