@@ -54,7 +54,7 @@ ICONS = {
     'mail': '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
 }
 SECTION_ICONS = ['why', 'convenience', 'data', 'rules', 'plans', 'next']
-CARD_ICONS = {'stats': 'stats', 'trends': 'trends', 'due': 'due', 'combos': 'combos', 'conferences': 'conferences', 'line': 'picks'}
+CARD_ICONS = {'stats': 'stats', 'trends': 'trends', 'due': 'due', 'combos': 'combos', 'conferences': 'conferences', 'line': 'picks', 'how': 'mail'}
 QUOTE_AFTER = 'Your bets, your rules'
 QUOTE = "That's why they call it gambling and not winning."
 

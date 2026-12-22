@@ -5401,6 +5401,7 @@ __THEME_HEAD__
   .ab-sec > :not(.ab-cards):not(.ab-plans):not(.ab-quote) { max-width: 720px; }
   .ab-cards, .ab-plans { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin: 18px 0 8px; }
   @media (min-width: 700px) { .ab-cards, .ab-plans { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 700px) { .ab-cards > .ab-card:last-child:nth-child(odd) { grid-column: 1 / -1; } }   /* an odd last card fills its row */
   .ab-card, .ab-plan { display: flex; flex-direction: column; gap: 10px; padding: var(--card-pad-y) var(--card-pad-x); background: var(--panel); border: 1px solid var(--card-border); border-radius: var(--card-radius); }
   .ab-plan.prem { border-color: var(--gold); }
   .ab-card-h { display: flex; align-items: center; gap: 12px; }
