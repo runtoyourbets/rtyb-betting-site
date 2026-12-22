@@ -854,3 +854,98 @@ def pages():
                     'Weekly betting recaps for every sport: favorites and underdogs against the spread, Overs and Unders, '
                     'the upsets and the numbers that matter for the next slate.', lambda root: hub_body(ds, root)))
     return out
+
+
+# ---- Home and the arenas (Chris, Dec 21; canvas "Betting Recaps on Home and arenas", option A) ----------------------------
+HOME_MAX = 7       # Run It Back + 6 sports
+HOME_SHOW = 4      # then More
+ARENA_MAX = 4      # Run It Back + the sport's 3 newest
+
+
+def _newest_night(now_utc, days=7):
+    """The newest live Run It Back night (always one card, Chris Dec 21: "only 1 Run It Back up there")."""
+    import run_it_back
+    from datetime import timedelta
+    today = now_utc.astimezone(_ET).date()
+    for back in range(1, days + 1):
+        night = (today - timedelta(days=back)).isoformat()
+        d = run_it_back.latest_live(night)
+        if d:
+            return night, d
+    return None, None
+
+
+def _rib_card(night, d, root, sp=None):
+    import run_it_back
+    keys = [s['key'] for s in sports.SPORTS if s['key'] in (d.get('facts') or {})
+            and ((d.get('sports') or {}).get(s['key']) or {}).get('on', True)]
+    if sp is not None and sp['key'] not in keys:
+        return ''
+    chips = ''.join(f'<span class="rcx-chip">{esc(sports.BY_KEY[k]["label"])}</span>' for k in keys)
+    href = f'{root}{run_it_back.HUB}{night}/' + (f'#{sp["slug"]}' if sp else '')
+    kick = f'{esc(sports.BY_KEY[sp["key"]]["label"])} &middot; ' if sp else ''
+    return (f'<a class="rcx-card rcx-rib st-card" href="{href}"><span class="rcx-img rcx-ribimg">{run_it_back.icon()}'
+            f'<span class="rcx-day">{esc(run_it_back.short_day(night))}</span><span class="rcx-chips">{chips}</span></span>'
+            f'<span class="rcx-b"><span class="rcx-k"><b class="rcx-ribk">Run It Back</b>{(" &middot; " + kick[:-10]) if kick else ""}</span>'
+            f'<span class="rcx-t">{esc(d["headline"])}</span><span class="rcx-d">{esc(d.get("dek") or "")}</span>'
+            f'<span class="rcx-go rcx-go-rib">View Betting Recap &rarr;</span></span></a>')
+
+
+def _recap_card(d, root, hidden=False):
+    import icons
+    sp = _sp(d)
+    pic = image(d, root, 'rcx-pic') or (f'<span class="rcx-noimg">{icons.sport_icon(sp)}</span>' if sp else '')
+    name = esc(sports.seo_name(sp)) if sp else ''
+    ic = f'<span class="rcx-si">{icons.sport_icon(sp)}</span>' if sp else ''
+    return (f'<a class="rcx-card st-card" href="{root}{rel(d)}"{" hidden data-rcx-more" if hidden else ""}><span class="rcx-img">{pic}</span>'
+            f'<span class="rcx-b"><span class="rcx-k">{ic}{name} &middot; {esc(tag(d))}</span><span class="rcx-t">{esc(d["headline"])}</span>'
+            f'<span class="rcx-d">{esc(d.get("dek") or "")}</span><span class="rcx-go">Read the recap &rarr;</span></span></a>')
+
+
+def _order(ds):
+    return sorted(ds, key=lambda d: (d.get('end') or '', d.get('published') or ''), reverse=True)
+
+
+def home_row(now_utc, root, sp=None):
+    """Betting Recaps on Home (sp None) and an arena (sp the sport): one Run It Back card (the newest live night; an arena
+    only when that night had the sport, opened at it), then the recaps. Home: each sport's newest, NFL first, then the rest
+    by date, 4 shown then More (7 in all). An arena: the sport's 3 newest. Nothing at all: no section."""
+    try:
+        night, rib = _newest_night(now_utc)
+        cards = [_rib_card(night, rib, root, sp)] if rib else []
+        cards = [c for c in cards if c]
+        all_live = _order(docs())
+        if sp is None:
+            newest = {}
+            for d in all_live:
+                newest.setdefault(d['_slug'], d)
+            picks = sorted(newest.values(), key=lambda d: (0 if d['_slug'] == 'nfl' else 1, ''))
+            picks = [d for d in picks if d['_slug'] == 'nfl'] + _order([d for d in picks if d['_slug'] != 'nfl'])
+            room = HOME_MAX - len(cards)
+            cards += [_recap_card(d, root, hidden=len(cards) + i >= HOME_SHOW) for i, d in enumerate(picks[:room])]
+            title, more_href, more_word = NAME, f'{root}recaps/', 'All recaps'
+        else:
+            mine = [d for d in all_live if d['_slug'] == sp['slug']][:ARENA_MAX - len(cards)]
+            if not mine and not cards:
+                return ''
+            cards += [_recap_card(d, root) for d in mine]
+            n = esc(sports.seo_name(sp))
+            title = f'{n} {NAME}'
+            more_href, more_word = (f'{root}{sp["slug"]}/recaps/', f'All {n} recaps') if mine else (f'{root}recaps/', 'All recaps')
+        if not cards:
+            return ''
+        n_cards = len(cards)
+        shown = min(n_cards, HOME_SHOW)
+        more = (f'<div class="rcx-more"><button type="button" class="lm-btn" data-rcx-btn>More recaps</button></div>'
+                if n_cards > HOME_SHOW else '')
+        return (f'<section class="fr-sec rcx" id="recaps"><div class="fr-head rcx-hd"><h2>{esc(title)}</h2>'
+                f'<a class="rcx-all" href="{more_href}">{more_word} &rarr;</a></div>'
+                f'<div class="rcx-grid rcx-n{shown}">{"".join(cards)}</div>{more}</section>')
+    except Exception as e:   # never stops the page
+        print(f'Recaps row skipped: {e!r}')
+        return ''
+
+
+ROW_JS = ('<script>document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-rcx-btn]");if(!b)return;'
+          'var s=b.closest(".rcx");s.querySelectorAll("[data-rcx-more]").forEach(function(c){c.hidden=!c.hidden;});'
+          'var open=!!s.querySelector("[data-rcx-more]:not([hidden])");b.textContent=open?"Less":"More recaps";});</script>')

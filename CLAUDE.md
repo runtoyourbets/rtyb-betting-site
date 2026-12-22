@@ -817,6 +817,15 @@ NRFI, the team's record in his starts), [[dow]] (favorites SU / ATS and Over-Und
 Monday, College Football Sunday / bowls), each sport's own segments in the Results / Season / Due Factor boxes (today football's
 1Q / 1H / 2H / Game), Mon-Sun weeks for daily sports, and spots on the NFL page, Home and the sport menu row.
 
+Home and arenas (Chris, Dec 21 night; canvas "Betting Recaps on Home and arenas: 3 looks", option A; recaps.home_row,
+front.recaps_row, template.html .rcx-*): a Betting Recaps section after Yesterday's Results (Home, every arena; an off-season
+arena under Champions, where its Season in Review lives). Always exactly one Run It Back card (the newest live night in the last
+7 days, sky blue, the night's sports as chips; an arena only when that night had the sport, opened at #{slug}), then photo cards:
+Home each sport's newest recap, NFL first, then the rest by date, 4 shown then More (7 in all); an arena the sport's 3 newest.
+4 across on a computer, 1-2 cards lie on their side (no empty half), 2x2 on phones. Nothing live: no section.
+Admin's Recaps save carries the file's sha and the Worker refuses a save from an older copy (Dec 21: a stale tab wiped the
+MLB and WNBA review text).
+
 ## Set up your Run To Your Bets (member picks)
 
 Chris, Dec 12 (scripts/prefs.py, scripts/prefs_client.js in assets/access.js, template.html .pf-*): a free or Premium

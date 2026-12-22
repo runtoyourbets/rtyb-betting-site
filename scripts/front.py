@@ -2779,6 +2779,7 @@ def off_sections(sport, st, now_utc, root):
     def box(cls, html):
         return f'<div class="{cls}">{html}</div>' if html else ''
     return ('<div class="fv fv-off">' + box('fv-cd', b['countdown']) + box('fv-champ', b['champions'])
+            + box('fv-rcx', recaps_row(now_utc, root, sport.sp, hub=True))   # the Season in Review lives here between seasons (Chris, Dec 21)
             + box('fv-motd', b['best']) + box('fv-pair', b['review']) + box('fv-trends', b['awards'])
             + box('fv-results', b['guide']) + box('fv-tab', b['tab']) + f'</div>{FRONT_JS}')
 
@@ -2804,6 +2805,19 @@ def _res_with_rib(res, rib_bottom):
     """An arena's Yesterday's Results already ends with the Run It Back button (rib_cta), so the bottom strip
     would show it twice (Chris, Dec 21): add the strip only when the card has none (football weeks, no results)."""
     return res if 'class="rb-cta"' in res else res + rib_bottom
+
+
+def recaps_row(now_utc, root, sp=None, hub=False):
+    """Betting Recaps (scripts/recaps.py home_row): Home and every arena, after Yesterday's Results."""
+    if hub and sp is None:
+        return ''
+    try:
+        import recaps
+        h = recaps.home_row(now_utc, root, sp)
+        return h + recaps.ROW_JS if h else ''
+    except Exception as e:
+        print(f'Recaps row skipped: {e!r}')
+        return ''
 
 
 def rib_slots(now_utc, root):
@@ -2952,6 +2966,7 @@ def sections(S, now_utc, root='', hub=False, learn=''):
                 + box('fv-pair', pair) + box('fv-trends', trends_html)   # The Big Numbers and Top Moves stay on the arenas and Odds pages (Chris, Dec 18)
                 # Yesterday's Results all day, with its sport and segment pills (Chris, Dec 19; was Yesterday's Best until noon)
                 + box('fv-results', yesterdays_results(S, yday, root, hub))
+                + box('fv-rcx', recaps_row(now_utc, root))   # Betting Recaps (Chris, Dec 21: one Run It Back, then each sport's newest)
                 + box('fv-xp', explore(root))
                 # no Run It Back strip under Explore (Chris, Dec 19: it showed twice; Yesterday's Results carries it)
                 + box('fv-learn', learn) + (f'<div class="fv-ad">{ad}</div>' if ad else '')
@@ -2967,6 +2982,7 @@ def sections(S, now_utc, root='', hub=False, learn=''):
             + box('fv-pair', pair) + box('fv-trends', trends_html)
             + box('fv-leaders', leaders(S, root, hub))
             + box('fv-results', _res_with_rib(yesterdays_results(S, res_day, root, hub, week=res_week), rib_bottom))
+            + box('fv-rcx', recaps_row(now_utc, root, next(iter(S.values())).sp if S else None, hub=True))
             + box('fv-conf', conf_row(S, root, hub))
             + box('fv-learn', learn) + (f'<div class="fv-ad">{ad}</div>' if ad else '')
             + f'</div>{FRONT_JS}{LEAN_JS}')
