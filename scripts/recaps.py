@@ -732,7 +732,7 @@ def article(d, root):
     who, path = AUTHORS.get(d.get('author') or 'staff', AUTHORS['staff'])
     return (f'<article class="bb-hub rc-page">{crumbs(d, root)}<p class="rc-kick">{esc(label(d))} Betting Recap</p>'
             f'<h1 class="rc-h1">{esc(d["headline"])}</h1><p class="rb-dek">{esc(d.get("dek") or "")}</p>'
-            f'<p class="rb-by">By <a href="{root}{path}">{esc(who)}</a> &middot; {when(d)}</p>{image(d, root, "rc-img")}'
+            f'<p class="rb-by">By <a href="{root}{path}">{esc(who)}</a> &middot; {when(d)}</p>'   # no photo in the story (Chris, Dec 21: the cards only; it's still the share image)
             f'<div class="pv-body rc-body">{body_html(d, root)}</div>'
             f'<p class="tv-foot">21+ &middot; Bet responsibly.</p>{article_ld(d)}{TOGGLE_JS}</article>')
 
