@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-22T18:13Z",
+ "fetched": "2026-12-22T18:33Z",
  "days": {
   "2026-12-22": [
    {
@@ -167,9 +167,9 @@
     },
     "hg": {
      "name": "Ville Husso",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Husso will start vs. Vegas on Tuesday.",
+     "src": "Derek Lee"
     }
    },
    {

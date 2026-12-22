@@ -31362,6 +31362,58 @@
    "tier": "A",
    "units": -1.0
   },
+  "ncaaf|401874409|1h|ats|home": {
+   "against": 0,
+   "agree": 4,
+   "align": "Aligned",
+   "away": "delaware-blue-hens",
+   "close": {
+    "line": 2.5,
+    "price": -102
+   },
+   "clv": -0.0299,
+   "clv_line": -2.0,
+   "date": "2026-12-22",
+   "evidence": [
+    "E1",
+    "E4",
+    "E1",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401874409",
+   "home": "miami-oh-redhawks",
+   "id": "ncaaf|401874409|1h|ats|home",
+   "line": 0.5,
+   "lines": [
+    "DEL 1H ats, season badge 27% (3-8) +4.49u",
+    "DEL 1H ats, 4 straight L",
+    "MIOH 1H ats, leans W 8 of 12"
+   ],
+   "mkt": "ats",
+   "net": 5,
+   "other": null,
+   "pick": "MIOH 1H Spread +0.5",
+   "posted": "2026-12-18T20:21Z",
+   "price": -115,
+   "says": [
+    "DEL has covered the 1st-half spread in just 3 of 11 this season (27%).",
+    "MIOH has covered the 1st-half spread in 8 of 12 this season.",
+    "Matchup: MIOH usually covers the 1st half and DEL usually doesn't (Mismatch).",
+    "DEL has failed to cover 4 straight 1st-half spreads."
+   ],
+   "seg": "1h",
+   "sel": "home",
+   "sport": "ncaaf",
+   "start": "2026-12-22T18:30Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Rider"
+   ],
+   "tier": "B"
+  },
   "ncaaf|401932016|1h|ats|away": {
    "against": 0,
    "agree": 4,
