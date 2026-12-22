@@ -287,6 +287,11 @@
     "value": "ncaab:401924725"
    },
    {
+    "label": "NCAAB · Duke at Texas Tech · 7:00 PM ET",
+    "trends": 6,
+    "value": "ncaab:401909692"
+   },
+   {
     "label": "NCAAB · Florida A&M at Florida · 7:00 PM ET",
     "trends": 2,
     "value": "ncaab:401906777"
@@ -330,11 +335,6 @@
     "label": "NCAAB · Tarleton State at Stetson · 7:00 PM ET",
     "trends": 5,
     "value": "ncaab:401922244"
-   },
-   {
-    "label": "NCAAB · Texas Tech at Duke · 7:00 PM ET",
-    "trends": 6,
-    "value": "ncaab:401909692"
    },
    {
     "label": "NBA · Chicago Bulls at Miami Heat · 7:30 PM ET",
@@ -752,6 +752,11 @@
     "value": "ncaab:401924725"
    },
    {
+    "label": "Duke at Texas Tech · 7:00 PM ET",
+    "trends": 6,
+    "value": "ncaab:401909692"
+   },
+   {
     "label": "Florida A&M at Florida · 7:00 PM ET",
     "trends": 2,
     "value": "ncaab:401906777"
@@ -795,11 +800,6 @@
     "label": "Tarleton State at Stetson · 7:00 PM ET",
     "trends": 5,
     "value": "ncaab:401922244"
-   },
-   {
-    "label": "Texas Tech at Duke · 7:00 PM ET",
-    "trends": 6,
-    "value": "ncaab:401909692"
    },
    {
     "label": "Lamar at UT Rio Grande Valley · 7:30 PM ET",
