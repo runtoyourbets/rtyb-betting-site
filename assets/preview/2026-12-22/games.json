@@ -374,7 +374,7 @@
    },
    {
     "label": "NHL · Boston Bruins at New York Islanders · 7:00 PM ET",
-    "trends": 11,
+    "trends": 7,
     "value": "nhl:2026020591"
    },
    {
@@ -389,7 +389,7 @@
    },
    {
     "label": "NHL · New Jersey Devils at New York Rangers · 7:00 PM ET",
-    "trends": 7,
+    "trends": 8,
     "value": "nhl:2026020592"
    },
    {
@@ -1597,7 +1597,7 @@
   "games": [
    {
     "label": "Boston Bruins at New York Islanders · 7:00 PM ET",
-    "trends": 11,
+    "trends": 7,
     "value": "nhl:2026020591"
    },
    {
@@ -1612,7 +1612,7 @@
    },
    {
     "label": "New Jersey Devils at New York Rangers · 7:00 PM ET",
-    "trends": 7,
+    "trends": 8,
     "value": "nhl:2026020592"
    },
    {
