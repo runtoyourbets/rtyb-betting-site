@@ -94,7 +94,7 @@ FLIP = {'W': 'L', 'L': 'W'}
 
 def tally(xs, s):
     """{su_fav, su_home, ats_fav, ats_home, ou}: Counters of W / L / T (from the favorite's or home team's side)."""
-    c = {k: Counter() for k in ('su_fav', 'su_home', 'ats_fav', 'ats_home', 'ou')}
+    c = {k: Counter() for k in ('su_fav', 'su_home', 'ats_fav', 'ats_home', 'ou', 'rfav_ats', 'hdog_ats', 'hdog_su', 'hfav_ats')}
     for x in xs:
         r = _seg(x, s)
         if not r:
@@ -113,7 +113,19 @@ def tally(xs, s):
                 c['su_fav'][su_h if fav_home else r['su']] += 1
             if r.get('ats') in ('W', 'L', 'P'):
                 c['ats_fav'][ats_h if fav_home else r['ats']] += 1
+                if fav_home:
+                    c['hfav_ats'][ats_h] += 1
+                else:
+                    c['rfav_ats'][r['ats']] += 1
+                    c['hdog_ats'][ats_h] += 1
+            if not fav_home and r.get('su') in ('W', 'L', 'T'):
+                c['hdog_su'][su_h] += 1
     return c
+
+
+def pct(cn, a='W', b='L'):
+    n = cn.get(a, 0) + cn.get(b, 0)
+    return f" ({round(100 * cn.get(a, 0) / n)}%)" if n else ''
 
 
 def rec(cn, a='W', b='L'):
@@ -151,21 +163,30 @@ def results_block(d):
                        for lab, key, a, b in ROWS)
         boxes += (f'<div data-rcp="{uid}-{k}"{"" if k == "game" else " hidden"}><table class="rc-tab"><thead><tr><th scope="col">{esc(n)}</th>'
                   f'<th scope="col">Week {esc(d["week"])}</th><th scope="col">Season</th></tr></thead><tbody>{rows}</tbody></table></div>')
-    js = ('<script>document.querySelectorAll(".rc-res").forEach(function(w){w.addEventListener("click",function(e){'
-          'var b=e.target.closest("[data-rcs]");if(!b)return;w.querySelectorAll("[data-rcs]").forEach(function(x){x.setAttribute("aria-pressed",x===b)});'
-          'w.querySelectorAll("[data-rcp]").forEach(function(x){x.hidden=x.getAttribute("data-rcp")!==b.getAttribute("data-rcs")})})})</script>')
     return (f'<div class="rc-res"><div class="seg-toggle" role="group" aria-label="Segment">{pills}</div>{boxes}'
-            f'<p class="rc-note">Week {esc(d["week"])} and the season through it. Ties and pushes are the third number.</p></div>{js}')
+            f'<p class="rc-note">Week {esc(d["week"])} and the season through it. Ties and pushes are the third number.</p></div>')
+
+
+def _sport_obj(d):
+    import front
+    sp = _sp(d)
+    return front.Sport(sp) if sp else None
+
+
+def _pills(uid, segs, on='game'):
+    return ('<div class="seg-toggle" role="group" aria-label="Segment">' + ''.join(
+        f'<button type="button" class="seg-btn" data-rcs="{uid}-{k}" aria-pressed="{"true" if k == on else "false"}">{esc(n)}</button>'
+        for k, n in segs) + '</div>')
+
+
+def _pane(uid, k, html, on='game'):
+    return f'<div data-rcp="{uid}-{k}"{"" if k == on else " hidden"}>{html}</div>'
 
 
 def dogs_block(d, root):
+    """Underdogs that won outright (Chris, Dec 21: logos, cards across the row, no empty space)."""
     week, _ = numbers(d)
-    teams = {}
-    try:
-        teams = json.load(open(os.path.join(ROOT, d['_slug'], 'data.json'), encoding='utf-8')).get('teams', {})
-    except (OSError, ValueError):
-        pass
-    nm = lambda t: (teams.get(t) or {}).get('short') or t.upper()
+    S = _sport_obj(d)
     rows = []
     for x in week:
         ml = ((x.get('fo') or {}).get('game') or {}).get('ml') or x.get('fml') or {}
@@ -173,12 +194,80 @@ def dogs_block(d, root):
             p = ml.get(side)
             me, op = (x['as'], x['hs']) if side == 'away' else (x['hs'], x['as'])
             if p is not None and p > 100 and me > op:
-                rows.append((p, f'<li><a href="{root}{d["_slug"]}/teams/{esc(x[side])}/">{esc(nm(x[side]))}</a> '
-                                f'(+{p}) beat the {esc(nm(x[other]))}, {me}-{op}</li>'))
+                nm = lambda t: esc((S.team(t).get('short') if S else '') or t.upper())
+                logo = S.badge(x[side], 40, root) if S else ''
+                ologo = S.badge(x[other], 20, root) if S else ''
+                name = S.link(x[side], nm(x[side]), root, cls='') if S else nm(x[side])
+                rows.append((p, f'<div class="rc-dog">{logo}<span class="rc-dt"><span class="rc-dn">{name} <span class="rc-dp">+{p}</span></span>'
+                                f'<span class="rc-dr">beat {ologo} {nm(x[other])}, <span class="nw">{me}-{op}</span></span></span></div>'))
     if not rows:
         return ''
     rows.sort(key=lambda r: -r[0])
-    return f'<div class="rc-box"><h3 class="rc-bh">Dogs that barked</h3><ul class="rc-list">{"".join(r for _, r in rows)}</ul></div>'
+    return f'<div class="rc-box"><h3 class="rc-bh">Dogs that barked</h3><div class="rc-dogs">{"".join(r for _, r in rows)}</div></div>'
+
+
+SEASON_ROWS = [('Favorites ATS', 'ats_fav', 'W', 'L'), ('Road favorites ATS', 'rfav_ats', 'W', 'L'),
+               ('Home favorites ATS', 'hfav_ats', 'W', 'L'), ('Home underdogs ATS', 'hdog_ats', 'W', 'L'),
+               ('Home underdogs straight up', 'hdog_su', 'W', 'L'), ('Home teams ATS', 'ats_home', 'W', 'L'),
+               ('Over-Under', 'ou', 'O', 'U')]
+
+
+def season_block(d, root):
+    """Season to date (Chris, Dec 21: "a table... with a toggle from the stats page... View more stats")."""
+    _, season = numbers(d)
+    if not season:
+        return ''
+    uid = f"rcs{d['week']}"
+    segs = [(k, n) for k, n in SEGS if any(_seg(x, k) for x in season)]
+    panes = ''
+    for k, n in segs:
+        c = tally(season, k)
+        rows = ''.join(f'<tr><th scope="row">{esc(lab)}</th><td>{rec(c[key], a, b)}</td><td>{pct(c[key], a, b).strip(" ()") or "-"}</td></tr>'
+                       for lab, key, a, b in SEASON_ROWS if sum(c[key].values()))
+        panes += _pane(uid, k, f'<table class="rc-tab"><thead><tr><th scope="col">{esc(n)}</th><th scope="col">Record</th>'
+                               f'<th scope="col">Win %</th></tr></thead><tbody>{rows}</tbody></table>')
+    sp = _sp(d)
+    return (f'<div class="rc-res">{_pills(uid, segs)}{panes}<p class="rc-note">{len(season)} games this season. '
+            f'<a href="{root}{d["_slug"]}/stats/">View more {esc(sports.seo_name(sp) if sp else "")} stats &rarr;</a></p></div>')
+
+
+def weeks_of(d, xs):
+    """Tuesday-to-Monday weeks back from the recap's week: [(label, games)], newest first."""
+    lo, hi = week_bounds(d)
+    out = []
+    for i in range(5):
+        a, b = lo - timedelta(days=7 * i), hi - timedelta(days=7 * i)
+        g = [x for x in xs if a <= _day(x) <= b]
+        if g:
+            out.append((f"Week {int(d['week']) - i}", g))
+    return out
+
+
+def due_block(d, root):
+    """Due Factor (Chris, Dec 21: "same thing with the Due Factor"): the last 5 weeks, which side won each, by segment."""
+    _, season = numbers(d)
+    wk = weeks_of(d, season)
+    if not wk:
+        return ''
+    uid = f"rcd{d['week']}"
+    segs = [(k, n) for k, n in SEGS if any(_seg(x, k) for x in season)]
+
+    def cell(cn, a, b, wa, wb):
+        if cn.get(a, 0) == cn.get(b, 0):
+            return f'<td>{rec(cn, a, b)}</td>'
+        win = cn.get(a, 0) > cn.get(b, 0)
+        return f'<td class="{"res-win" if win else "res-loss"}">{rec(cn, a, b)}<span class="rc-dw">{wa if win else wb}</span></td>'
+    panes = ''
+    for k, n in segs:
+        rows = ''
+        for lab, g in wk:
+            c = tally(g, k)
+            rows += (f'<tr><th scope="row">{esc(lab)}</th>{cell(c["ats_fav"], "W", "L", "Favorites", "Underdogs")}'
+                     f'{cell(c["ou"], "O", "U", "Over", "Under")}</tr>')
+        panes += _pane(uid, k, f'<table class="rc-tab rc-due"><thead><tr><th scope="col">{esc(n)}</th><th scope="col">Favorites ATS</th>'
+                               f'<th scope="col">Over-Under</th></tr></thead><tbody>{rows}</tbody></table>')
+    return (f'<div class="rc-res">{_pills(uid, segs)}{panes}<p class="rc-note">Green: favorites or the Over took the week. Red: underdogs or the Under. '
+            f'<a href="{root}{d["_slug"]}/due-factor/">View the Due Factor &rarr;</a></p></div>')
 
 
 def links_block(d, root):
@@ -209,14 +298,43 @@ def when(d):
     return f'<time datetime="{esc(p)}">{t.strftime("%a")}, {mon} {t.day}, {t.year}</time>'
 
 
+def img_dir(d):
+    return f"assets/recaps/{d['_slug']}/{d['season']}/week-{d['week']}/"
+
+
 def image(d, root, cls):
-    """The recap's photo (Chris, Dec 21): assets/recaps/{slug}/{season}/week-{n}.jpg, set as image {file, alt} in the
-    content file; none: no picture."""
+    """The recap's photo (Chris, Dec 21): uploaded in admin's Recaps tab, cut to 1200x630 as WebP 400 / 800 / 1200 + a
+    1200 JPEG in assets/recaps/{slug}/{season}/week-{n}/ (image {v, alt}); or a hand-placed file (image {file, alt}).
+    None: no picture."""
     im = d.get('image') or {}
+    alt = esc(im.get('alt') or d.get('headline') or '')
+    if im.get('v') and os.path.exists(os.path.join(ROOT, img_dir(d), '1200.jpg')):
+        b, v = root + img_dir(d), esc(im['v'])
+        return (f'<picture><source type="image/webp" srcset="{b}400.webp?v={v} 400w, {b}800.webp?v={v} 800w, {b}1200.webp?v={v} 1200w" '
+                f'sizes="(max-width: 760px) 100vw, 860px"><img class="{cls}" src="{b}1200.jpg?v={v}" alt="{alt}" width="1200" height="630" '
+                f'loading="lazy"></picture>')
     f = im.get('file')
     if not f or not os.path.exists(os.path.join(ROOT, f)):
         return ''
-    return f'<img class="{cls}" src="{root}{esc(f)}" alt="{esc(im.get("alt") or d.get("headline") or "")}" loading="lazy">'
+    return f'<img class="{cls}" src="{root}{esc(f)}" alt="{alt}" loading="lazy">'
+
+
+def share_image(d):
+    im = d.get('image') or {}
+    if im.get('v') and os.path.exists(os.path.join(ROOT, img_dir(d), '1200.jpg')):
+        return img_dir(d) + '1200.jpg'
+    return im.get('file') or 'assets/icons/icon-512.png'
+
+
+def stale_dirs(live):
+    """Built article folders whose recap is no longer live (taken down or back to draft): the build removes them."""
+    keep = {rel(d) for d in live}
+    out = []
+    for f in glob.glob(os.path.join(ROOT, '*', 'recaps', '*', 'week-*', 'index.html')):
+        r = os.path.relpath(os.path.dirname(f), ROOT).replace(os.sep, '/') + '/'
+        if r not in keep:
+            out.append(os.path.dirname(f))
+    return out
 
 
 def body_html(d, root):
@@ -228,6 +346,10 @@ def body_html(d, root):
             out.append(results_block(d))
         elif part == 'dogs':
             out.append(dogs_block(d, root))
+        elif part == 'season':
+            out.append(season_block(d, root))
+        elif part == 'due':
+            out.append(due_block(d, root))
         elif part == 'links':
             out.append(links_block(d, root))
         elif part.strip():
@@ -248,7 +370,7 @@ def article_ld(d):
             'description': d.get('dek') or '', 'datePublished': d.get('published'), 'dateModified': d.get('updated') or d.get('published'),
             'author': author, 'publisher': {'@type': 'Organization', 'name': 'Run To Your Bets',
                                             'logo': {'@type': 'ImageObject', 'url': base + 'assets/icons/icon-512.png'}},
-            'image': [base + ((d.get('image') or {}).get('file') or 'assets/icons/icon-512.png')], 'mainEntityOfPage': base + rel(d)}
+            'image': [base + share_image(d)], 'mainEntityOfPage': base + rel(d)}
     return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False).replace('</', '<\\/') + '</script>'
 
 
@@ -258,13 +380,18 @@ def crumbs(d, root):
             f'<a href="{root}{d["_slug"]}/recaps/">{esc(sports.seo_name(sp) if sp else d["_slug"])}</a> &rsaquo; Week {esc(d["week"])}</nav>')
 
 
+TOGGLE_JS = ('<script>document.querySelectorAll(".rc-res").forEach(function(w){w.addEventListener("click",function(e){'
+             'var b=e.target.closest("[data-rcs]");if(!b)return;w.querySelectorAll("[data-rcs]").forEach(function(x){x.setAttribute("aria-pressed",x===b)});'
+             'w.querySelectorAll("[data-rcp]").forEach(function(x){x.hidden=x.getAttribute("data-rcp")!==b.getAttribute("data-rcs")})})})</script>')
+
+
 def article(d, root):
     who, path = AUTHORS.get(d.get('author') or 'staff', AUTHORS['staff'])
     return (f'<article class="bb-hub rc-page">{crumbs(d, root)}<p class="rc-kick">{esc(label(d))} Betting Recap</p>'
             f'<h1 class="rc-h1">{esc(d["headline"])}</h1><p class="rb-dek">{esc(d.get("dek") or "")}</p>'
             f'<p class="rb-by">By <a href="{root}{path}">{esc(who)}</a> &middot; {when(d)}</p>{image(d, root, "rc-img")}'
             f'<div class="pv-body rc-body">{body_html(d, root)}</div>'
-            f'<p class="tv-foot">21+ &middot; Bet responsibly.</p>{article_ld(d)}</article>')
+            f'<p class="tv-foot">21+ &middot; Bet responsibly.</p>{article_ld(d)}{TOGGLE_JS}</article>')
 
 
 def card(d, root, show_sport=False):

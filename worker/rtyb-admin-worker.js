@@ -546,6 +546,81 @@ async function putBase64(env, filePath, message, b64) {
   return { ok: false, status: resp.status, detail: `PUT ${filePath}: ${(await resp.text()).slice(0, 300)}` };
 }
 
+// --- Betting Recaps (Chris, Dec 21; scripts/recaps.py): content/recaps/{sport}/{season}/week-{n}.json ---------
+const RC_DIR = "content/recaps";
+const RC_SPORTS = ["nba", "nhl", "nfl", "college-basketball", "college-football", "mlb", "college-baseball", "wnba"];
+const RC_IMG = ["400.webp", "800.webp", "1200.webp", "1200.jpg"];
+const rcKey = (sp, season, week) => (RC_SPORTS.includes(sp) && /^20\d\d$/.test(String(season)) && /^[1-9]\d?$/.test(String(week))) ? `${sp}/${season}/week-${week}` : null;
+
+async function rcDir(env, path) {
+  const r = await ghRequest(env, `contents/${path}?ref=${BRANCH}`, { method: "GET" });
+  if (r.status === 404) return [];
+  if (r.status !== 200) throw new Error(`GET ${path}: ${r.status}`);
+  return r.json();
+}
+
+// every recap (newest seasons first; up to 40 files, the free plan's fetch limit): {ok, recaps: [...]}
+async function rcList(env) {
+  const out = [];
+  let left = 40;
+  try {
+    for (const sp of await rcDir(env, RC_DIR)) {
+      if (sp.type !== "dir" || !RC_SPORTS.includes(sp.name)) continue;
+      const seasons = (await rcDir(env, sp.path)).filter((x) => x.type === "dir").sort((a, b) => b.name.localeCompare(a.name));
+      for (const se of seasons) {
+        const files = (await rcDir(env, se.path)).filter((x) => /^week-\d+\.json$/.test(x.name));
+        for (const f of files) {
+          if (--left < 0) break;
+          const got = await getFile(env, f.path);
+          if (got.ok) { try { const d = JSON.parse(got.text); d._slug = sp.name; out.push(d); } catch { /* skipped */ } }
+        }
+      }
+    }
+  } catch (e) { return { ok: false, status: 502, detail: e.message }; }
+  return { ok: true, recaps: out };
+}
+
+function rcClean(d) {
+  if (!d || typeof d !== "object") return "recap required";
+  if (!rcKey(d._slug, d.season, d.week)) return "sport, season and week required";
+  if (!["draft", "live", "down"].includes(d.status)) return "status must be draft, live or down";
+  const str = (k, max) => (typeof (d[k] ?? "") === "string" && String(d[k] ?? "").length <= max);
+  if (!str("headline", 200) || !str("dek", 400) || !str("body", 40000)) return "text too long";
+  if (!["cd", "dj", "staff"].includes(d.author || "staff")) return "author must be cd, dj or staff";
+  if (d.end != null && !ISO_DAY.test(String(d.end))) return "the week's last day must be a date";
+  if (d.status === "live" && (!String(d.headline || "").trim() || !String(d.body || "").trim() || !d.end)) return "a headline, the text and the week's last day are needed to publish";
+  return null;
+}
+
+async function rcSave(env, body) {
+  const d = body && body.recap;
+  const err = rcClean(d);
+  if (err) return { ok: false, status: 400, detail: err };
+  const key = rcKey(d._slug, d.season, d.week);
+  const now = new Date().toISOString().slice(0, 19) + "Z";
+  const out = { ...d, season: Number(d.season), week: Number(d.week), updated: now };
+  delete out._slug;
+  if (out.status === "live" && !out.published) out.published = now;
+  const put = await putText(env, `${RC_DIR}/${key}.json`, `Recaps: ${out.status} ${key} (admin)`, JSON.stringify(out, null, 1) + "\n");
+  if (put.ok && out.status !== "draft") await startRefresh(env, true).catch((e) => console.log(`recap refresh: ${e.message}`));
+  return put.ok ? { ok: true, recap: { ...out, _slug: d._slug } } : put;
+}
+
+async function rcImage(env, body) {
+  const key = rcKey(body && body.sport, body && body.season, body && body.week);
+  if (!key) return { ok: false, status: 400, detail: "sport, season and week required" };
+  const files = body.files || {};
+  for (const name of RC_IMG) {
+    const b64 = files[name];
+    if (typeof b64 !== "string" || !b64 || b64.length > 1400000) return { ok: false, status: 400, detail: `${name} missing or too big` };
+  }
+  for (const name of RC_IMG) {
+    const r = await putBase64(env, `assets/recaps/${key}/${name}`, `Recap image ${key}/${name} (admin)`, files[name]);
+    if (!r.ok) return r;
+  }
+  return { ok: true, v: Date.now().toString(36) };
+}
+
 // every article from 10 days ago on: {ok, articles: [...]}
 async function bbList(env) {
   const resp = await ghRequest(env, `contents/${BB_DIR}?ref=${BRANCH}`, { method: "GET" });
@@ -2331,6 +2406,28 @@ export default {
       case "/bestbets/save": {
         const r = await bbSave(env, body);
         if (r.ok) return json({ ok: true, article: r.article });
+        if (r.status === 400) return json({ ok: false, error: r.detail }, 400);
+        result = r;
+        break;
+      }
+      case "/recaps/list": {
+        const r = await rcList(env);
+        if (r.ok) return json({ ok: true, recaps: r.recaps });
+        result = r;
+        break;
+      }
+      case "/recaps/save": {
+        const r = await rcSave(env, body);
+        if (r.ok) return json({ ok: true, recap: r.recap });
+        if (r.status === 400) return json({ ok: false, error: r.detail }, 400);
+        result = r;
+        break;
+      }
+      case "/recaps/image": {
+        let r;
+        try { r = await rcImage(env, body); }
+        catch (e) { return json({ ok: false, error: `Upload error: ${e.message}` }, 502); }
+        if (r.ok) return json({ ok: true, v: r.v });
         if (r.status === 400) return json({ ok: false, error: r.detail }, 400);
         result = r;
         break;

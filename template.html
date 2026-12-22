@@ -4633,8 +4633,9 @@ __THEME_HEAD__
   .rc-cd { font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); line-height: 1.45; color: var(--text-muted); }
   .rc-hub, .rc-hub ~ * { max-width: 1180px; }
   .rc-h1 { margin: 0 0 10px; font-family: var(--ff-display); font-size: var(--fs-title); font-weight: var(--fw-title); line-height: 1.05; color: var(--text); }
-  .rc-body h2 { margin: 1.6em 0 0.5em; padding-top: 18px; border-top: 1px solid var(--border-soft); font-family: var(--ff-display); font-size: var(--fs-section); font-weight: var(--fw-section); color: var(--text); }
+  .rc-body h2 { margin: 1.5em 0 0.4em; padding-top: 20px; border-top: 1px solid var(--border-soft); font-family: var(--ff-display); font-size: var(--fs-ab-h); font-weight: var(--fw-title); line-height: 1.1; color: var(--accent-purple-text); }
   .rc-body li { margin: 0 0 0.4em; }
+  .rc-body strong { font-weight: var(--fw-title); color: var(--text); }
   .rc-when { margin: 0 0 12px; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
   .rc-feat { display: grid; grid-template-columns: 1.6fr 1fr; gap: 24px; align-items: center; text-decoration: none; margin-bottom: 14px; }
   .rc-feat:hover { border-color: var(--accent-purple-text); }
@@ -4646,6 +4647,20 @@ __THEME_HEAD__
   .rc-sv { font-family: var(--ff-body); font-size: var(--fs-section); font-weight: var(--fw-num); color: var(--text); }
   .rc-sl { font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: 0.6px; color: var(--text-muted); }
   .rc-card .rc-ct { font-size: var(--fs-section); }
+  .rc-dogs { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: var(--cell-gap); }
+  .rc-dog { display: flex; align-items: center; gap: 12px; padding: 10px 12px; background: var(--cell); border-radius: var(--cell-radius); }
+  .rc-dt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .rc-dn { font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); color: var(--text); }
+  .rc-dn a { color: inherit; text-decoration: none; }
+  .rc-dn a:hover { color: var(--accent-purple-text); }
+  .rc-dp { font-weight: var(--fw-num); color: var(--good); }
+  .rc-dr { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
+  .rc-body .rc-box .rc-bh { margin: 0 0 10px; padding: 0; border: 0; font-size: var(--fs-section); color: var(--text); }
+  .rc-due td { text-align: center; }
+  .rc-due td.res-win, .rc-due td.res-loss { border-left: 1px solid var(--border-soft); }
+  .rc-dw { display: block; font-size: var(--fs-label); font-weight: var(--fw-label); text-transform: uppercase; letter-spacing: 0.6px; color: var(--text-muted); }
+  .rc-tab td:nth-child(3) { color: var(--text-muted); }
+  .rc-note a { color: var(--accent-purple-text); font-weight: var(--fw-team); text-decoration: none; }
   .rc-img { display: block; width: 100%; aspect-ratio: 1200 / 630; object-fit: cover; margin: 4px 0 18px; border-radius: var(--card-radius); }
   .rc-feat.rc-has-img { grid-template-columns: 0.9fr 1.3fr 1fr; }
   .rc-fimg { width: 100%; aspect-ratio: 1200 / 630; object-fit: cover; border-radius: var(--cell-radius); }

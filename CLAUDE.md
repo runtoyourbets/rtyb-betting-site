@@ -793,6 +793,14 @@ home-away, Over-Under, Chris's old recap table), [[dogs]] (outright underdog win
 assets/recaps/{slug}/{season}/week-{n}.jpg (1200x630), on the article and the featured card. Footer (Picks & Parlays), site
 map and sitemap-news. Schedule (Chris's plan, Dec 21): NFL Tuesday mornings first; NBA, NHL, College Basketball and College
 Football to follow.
+Dec 21, evening (Chris): sections are ## headings (purple, --fs-ab-h); player names bold, one team linked per section; more
+blocks: [[season]] (segment pills; favorites, road / home favorites, home underdogs ATS and straight up, home teams ATS,
+Over-Under, record and %; "View more {sport} stats") and [[due]] (the last 5 weeks, favorites ATS and Over-Under, the winning
+side green or red; "View the Due Factor"); Dogs that barked as logo cards across the row. Admin's Recaps tab (Worker
+/recaps/list, /recaps/save, /recaps/image: redeploy the Worker): every sport, New recap (sport, season, week, the week's last
+day), headline, summary, byline, a photo cut to 1200x630 (WebP 400 / 800 / 1200 + 1200 JPEG in assets/recaps/{slug}/{season}/
+week-{n}/, image {v, alt}), the text with block buttons, Save draft / Publish / Update / Take down (a taken-down recap's page is
+removed at the next build, recaps.stale_dirs).
 
 ## Set up your Run To Your Bets (member picks)
 

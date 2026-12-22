@@ -1440,6 +1440,8 @@ def write_recaps(now_utc):
     status = [(sp, '', True, '') for sp in sports.LAUNCHED]
     by_slug = {s['slug']: s for s in sports.SPORTS}
     n = 0
+    for gone in recaps.stale_dirs(recaps.docs()):   # taken down in admin: the page goes too
+        __import__("shutil").rmtree(gone, ignore_errors=True)
     for d, t, desc, build in recaps.pages():
         depth = '../' * d.count('/')
         sp = by_slug.get(d.split('/')[0]) if d != recaps.HUB else None
