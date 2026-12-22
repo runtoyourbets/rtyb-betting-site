@@ -10,9 +10,9 @@ on:
   workflow_dispatch:
     inputs:
       kind:
-        description: "publish: post today's morning card; draft: make it again; test; text; updates: list chats"
+        description: "publish: post today's morning card; draft: make it again; test; text; updates: list chats; plays: the last 5 Halftime Plays to the plays group"
         type: choice
-        options: [publish, draft, test, text, updates]
+        options: [publish, draft, test, text, updates, plays]
         default: publish
       text:
         description: "The post (text kind only; Telegram HTML: <b>, <i>, <a href>)"
@@ -31,6 +31,13 @@ jobs:
     steps:
       - name: Check out repo
         uses: actions/checkout@v4
+      - name: Check out the Premium data (the plays kind)
+        if: github.event.inputs.kind == 'plays'
+        uses: actions/checkout@v5
+        with:
+          repository: runtoyourbets/rtyb-premium
+          token: ${{ secrets.PREMIUM_TOKEN }}
+          path: premium
       - name: Post
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -40,6 +47,7 @@ jobs:
           case "$KIND" in
             test) python3 scripts/telegram_post.py --test ;;
             updates) python3 scripts/telegram_post.py --updates ;;
+            plays) python3 scripts/halftime_resend.py ;;
             draft) python3 scripts/telegram_card.py --draft ;;
             publish) git pull -q --rebase origin main; python3 scripts/telegram_card.py --publish ;;   # the newest draft (Dec 10: a run started from main before the draft was saved)
             *) python3 scripts/telegram_post.py --text "$TEXT" ;;
