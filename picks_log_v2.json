@@ -8899,6 +8899,168 @@
    ],
    "tier": "A"
   },
+  "nba|401910162|1h|ats|home": {
+   "against": 2,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "por",
+   "close": {
+    "line": 4.5,
+    "price": -102
+   },
+   "clv": -0.0363,
+   "clv_line": -1.0,
+   "date": "2026-12-21",
+   "evidence": [
+    "E4",
+    "E5",
+    "E3",
+    "E3"
+   ],
+   "evidence_against": [
+    "E5"
+   ],
+   "for": 6,
+   "game": "401910162",
+   "home": "bkn",
+   "id": "nba|401910162|1h|ats|home",
+   "line": 3.5,
+   "lines": [
+    "BKN 1H ats, 5 straight W",
+    "League: Back teams on a back-to-back 57% (49-37) +7.84u",
+    "POR 1H ats, Last 10 20% (2-8) +5.29u"
+   ],
+   "mkt": "ats",
+   "net": 4,
+   "other": "League trend: backing road favorites is 98-78 (56%) this season.",
+   "pick": "BKN 1H Spread +3.5",
+   "posted": "2026-12-21T07:27Z",
+   "price": -118,
+   "says": [
+    "BKN has covered 5 straight 1st-half spreads.",
+    "League trend: backing teams on a back-to-back is 49-37 (57%) this season.",
+    "POR has covered the 1st-half spread in just 2 of its last 10 (20%).",
+    "BKN has covered the 1st-half spread in 9 of its last 10 (90%)."
+   ],
+   "seg": "1h",
+   "sel": "home",
+   "sport": "nba",
+   "start": "2026-12-22T00:30Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "nba|401910162|1q|total|lo": {
+   "against": 0,
+   "agree": 4,
+   "align": "Aligned",
+   "away": "por",
+   "close": {
+    "line": 57.5,
+    "price": -110
+   },
+   "clv": -0.0216,
+   "clv_line": 0.0,
+   "date": "2026-12-21",
+   "evidence": [
+    "E1",
+    "E3",
+    "E4",
+    "E8"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401910162",
+   "home": "bkn",
+   "id": "nba|401910162|1q|total|lo",
+   "line": 57.5,
+   "lines": [
+    "POR 1Q total, season badge 71% (20-8) +10.51u",
+    "POR 1Q total, Last 10 80% (8-2) +5.44u",
+    "POR 1Q total, 3 straight U"
+   ],
+   "mkt": "total",
+   "net": 5,
+   "other": null,
+   "pick": "1Q Under 57.5",
+   "posted": "2026-12-21T07:54Z",
+   "price": -120,
+   "says": [
+    "POR has gone Under in the 1st quarter in 20 of 28 this season (71%).",
+    "POR has gone Under in the 1st quarter in 8 of its last 10 (80%).",
+    "POR has gone Under in 3 straight 1st quarters.",
+    "Season scoring averages project 54.8 in the 1st quarter, against a total of 57.5."
+   ],
+   "seg": "1q",
+   "sel": "lo",
+   "sport": "nba",
+   "start": "2026-12-22T00:30Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "nba|401910163|1q|total|lo": {
+   "against": 0,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "chi",
+   "close": {
+    "line": 57.5,
+    "price": 100
+   },
+   "clv": -0.0495,
+   "clv_line": 0.0,
+   "date": "2026-12-21",
+   "evidence": [
+    "E1",
+    "E3",
+    "E6",
+    "E6"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401910163",
+   "home": "mia",
+   "id": "nba|401910163|1q|total|lo",
+   "line": 57.5,
+   "lines": [
+    "CHI 1Q total, leans U 18 of 28",
+    "CHI 1Q total, Last 10 70% (7-3) +3.66u",
+    "CHI 1Q total, Away 3-10"
+   ],
+   "mkt": "total",
+   "net": 4,
+   "other": null,
+   "pick": "1Q Under 57.5",
+   "posted": "2026-12-21T07:54Z",
+   "price": -122,
+   "says": [
+    "CHI has gone Under in the 1st quarter in 18 of 28 this season.",
+    "CHI has gone Under in the 1st quarter in 7 of its last 10 (70%).",
+    "CHI has gone Over in the 1st quarter in just 3 of 13 on the road.",
+    "CHI has gone Over in the 1st quarter in just 1 of 8 in a 3rd game in 4 nights."
+   ],
+   "seg": "1q",
+   "sel": "lo",
+   "sport": "nba",
+   "start": "2026-12-22T00:30Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Hot",
+    "Tired",
+    "Road Weary"
+   ],
+   "tier": "B"
+  },
   "nba|401937079|1h|ats|away": {
    "against": 0,
    "agree": 3,
@@ -20418,6 +20580,57 @@
    "tier": "A",
    "units": 0.9091
   },
+  "ncaab|401920823|game|ats|home": {
+   "against": 0,
+   "agree": 3,
+   "align": "Aligned",
+   "away": "se-louisiana-lions",
+   "close": {
+    "line": -4.0,
+    "price": -110
+   },
+   "clv": 0.0092,
+   "clv_line": 0.5,
+   "date": "2026-12-21",
+   "evidence": [
+    "E1",
+    "E4",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401920823",
+   "home": "northwestern-state-demons",
+   "id": "ncaab|401920823|game|ats|home",
+   "line": -3.5,
+   "lines": [
+    "NWST GAME ats, season badge 80% (8-2) +5.53u",
+    "NWST GAME ats, 5 straight W",
+    "NWST GAME ats, Last 10 80% (8-2) +5.53u"
+   ],
+   "mkt": "ats",
+   "net": 5,
+   "other": null,
+   "pick": "NWST Game Spread -3.5",
+   "posted": "2026-12-21T23:17Z",
+   "price": -106,
+   "says": [
+    "NWST has covered in 8 of 10 this season (80%).",
+    "NWST has covered 5 straight.",
+    "NWST has covered in 8 of its last 10 (80%)."
+   ],
+   "seg": "game",
+   "sel": "home",
+   "sport": "ncaab",
+   "start": "2026-12-22T00:30Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "B"
+  },
   "ncaab|401920851|game|total|hi": {
    "against": 0,
    "agree": 6,
@@ -21118,6 +21331,64 @@
    ],
    "tier": "B",
    "units": 0.8696
+  },
+  "ncaab|401920987|game|total|hi": {
+   "against": 0,
+   "agree": 7,
+   "align": "Mixed",
+   "away": "mcneese-cowboys",
+   "close": {
+    "line": 148.5,
+    "price": -105
+   },
+   "clv": -0.0024,
+   "clv_line": 0.0,
+   "date": "2026-12-21",
+   "evidence": [
+    "E1",
+    "E5",
+    "E3",
+    "E1",
+    "E3",
+    "E2",
+    "E8"
+   ],
+   "evidence_against": [],
+   "for": 9,
+   "game": "401920987",
+   "home": "east-texas-aandm-lions",
+   "id": "ncaab|401920987|game|total|hi",
+   "line": 148.5,
+   "lines": [
+    "MCNS GAME total, season badge 70% (7-3) +3.46u",
+    "League: Over: conference games 58% (88-65) +16.97u",
+    "MCNS GAME total, Last 10 70% (7-3) +3.46u"
+   ],
+   "mkt": "total",
+   "net": 9,
+   "other": null,
+   "pick": "Game Over 148.5",
+   "posted": "2026-12-21T05:20Z",
+   "price": -106,
+   "says": [
+    "MCNS has gone Over in 7 of 10 this season (70%).",
+    "League trend: conference games have gone Over, 88-65 (58%) this season.",
+    "ETAM has gone Over in 7 of 11 this season.",
+    "Matchup: both teams lean Over (Fireworks).",
+    "MCNS has gone Over in 7 of its last 10 (70%).",
+    "ETAM has gone Over in 7 of its last 10 (70%).",
+    "Season scoring averages project 155.0, against a total of 148.5."
+   ],
+   "seg": "game",
+   "sel": "hi",
+   "sport": "ncaab",
+   "start": "2026-12-22T00:30Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Hot"
+   ],
+   "tier": "A"
   },
   "ncaab|401921013|1h|ats|home": {
    "against": 0,
@@ -26454,6 +26725,58 @@
    ],
    "tier": "A",
    "units": 0.9091
+  },
+  "ncaab|401925018|1h|ats|home": {
+   "against": 0,
+   "agree": 4,
+   "align": "Aligned",
+   "away": "lamar-cardinals",
+   "close": {
+    "line": -1.5,
+    "price": 100
+   },
+   "clv": 0.0,
+   "clv_line": 0.0,
+   "date": "2026-12-21",
+   "evidence": [
+    "E1",
+    "E4",
+    "E1",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "401925018",
+   "home": "ut-rio-grande-valley-vaqueros",
+   "id": "ncaab|401925018|1h|ats|home",
+   "line": -1.5,
+   "lines": [
+    "LAM 1H ats, season badge 22% (2-7) +4.43u",
+    "RGV 1H ats, 5 straight W",
+    "RGV 1H ats, leans W 6 of 10"
+   ],
+   "mkt": "ats",
+   "net": 6,
+   "other": null,
+   "pick": "RGV 1H Spread -1.5",
+   "posted": "2026-12-21T16:58Z",
+   "price": 100,
+   "says": [
+    "LAM has covered the 1st-half spread in just 2 of 9 this season (22%).",
+    "RGV has covered 5 straight 1st-half spreads.",
+    "RGV has covered the 1st-half spread in 6 of 10 this season.",
+    "Matchup: RGV usually covers the 1st half and LAM usually doesn't (Mismatch)."
+   ],
+   "seg": "1h",
+   "sel": "home",
+   "sport": "ncaab",
+   "start": "2026-12-22T00:30Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider"
+   ],
+   "tier": "A"
   },
   "ncaab|401925034|1h|total|hi": {
    "against": 0,
