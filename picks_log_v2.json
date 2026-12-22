@@ -13413,6 +13413,59 @@
    "tier": "A",
    "units": 0.9091
   },
+  "ncaab|401909736|game|total|hi": {
+   "against": 0,
+   "agree": 4,
+   "align": "Aligned",
+   "away": "presbyterian-blue-hose",
+   "close": {
+    "line": 145.5,
+    "price": -108
+   },
+   "clv": 0.007,
+   "clv_line": -3.0,
+   "date": "2026-12-22",
+   "evidence": [
+    "E1",
+    "E4",
+    "E3",
+    "E8"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "401909736",
+   "home": "wake-forest-demon-deacons",
+   "id": "ncaab|401909736|game|total|hi",
+   "line": 148.5,
+   "lines": [
+    "WAKE GAME total, season badge 73% (8-3) +4.46u",
+    "WAKE GAME total, 6 straight O",
+    "WAKE GAME total, Last 10 80% (8-2) +5.46u"
+   ],
+   "mkt": "total",
+   "net": 6,
+   "other": null,
+   "pick": "Game Over 148.5",
+   "posted": "2026-12-22T05:15Z",
+   "price": -105,
+   "says": [
+    "WAKE has gone Over in 8 of 11 this season (73%).",
+    "WAKE has gone Over in 6 straight games.",
+    "WAKE has gone Over in 8 of its last 10 (80%).",
+    "Season scoring averages project 153.6, against a total of 148.5."
+   ],
+   "seg": "game",
+   "sel": "hi",
+   "sport": "ncaab",
+   "start": "2026-12-22T21:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "A"
+  },
   "ncaab|401909745|1h|total|hi": {
    "against": 0,
    "agree": 4,
@@ -15153,6 +15206,60 @@
    ],
    "tier": "B",
    "units": -1.0
+  },
+  "ncaab|401911317|game|total|lo": {
+   "against": 0,
+   "agree": 5,
+   "align": "Mixed",
+   "away": "stony-brook-seawolves",
+   "close": {
+    "line": 136.5,
+    "price": -109
+   },
+   "clv": 0.0093,
+   "clv_line": 1.0,
+   "date": "2026-12-22",
+   "evidence": [
+    "E1",
+    "E1",
+    "E3",
+    "E3",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 7,
+   "game": "401911317",
+   "home": "brown-bears",
+   "id": "ncaab|401911317|game|total|lo",
+   "line": 137.5,
+   "lines": [
+    "STBK GAME total, season badge 70% (7-3) +3.59u",
+    "BRWN GAME total, season badge 73% (8-3) +4.42u",
+    "STBK GAME total, Last 10 70% (7-3) +3.59u"
+   ],
+   "mkt": "total",
+   "net": 7,
+   "other": null,
+   "pick": "Game Under 137.5",
+   "posted": "2026-12-22T05:15Z",
+   "price": -105,
+   "says": [
+    "STBK has gone Under in 7 of 10 this season (70%).",
+    "BRWN has gone Under in 8 of 11 this season (73%).",
+    "Matchup: both teams lean Under (Lockdown).",
+    "STBK has gone Under in 7 of its last 10 (70%).",
+    "BRWN has gone Under in 7 of its last 10 (70%)."
+   ],
+   "seg": "game",
+   "sel": "lo",
+   "sport": "ncaab",
+   "start": "2026-12-22T21:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Hot"
+   ],
+   "tier": "A"
   },
   "ncaab|401911339|game|total|lo": {
    "against": 0,
@@ -18309,13 +18416,14 @@
    "sel": "lo",
    "sport": "ncaab",
    "start": "2026-12-22T19:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Rider",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.9091
   },
   "ncaab|401918460|1h|total|hi": {
    "against": 0,
@@ -28416,6 +28524,60 @@
    "tier": "B",
    "units": 1.0
   },
+  "ncaab|401925844|1h|ats|home": {
+   "against": 0,
+   "agree": 5,
+   "align": "Mixed",
+   "away": "maryland-eastern-shore-hawks",
+   "close": {
+    "line": -14.5,
+    "price": 100
+   },
+   "clv": -0.0349,
+   "clv_line": 0.0,
+   "date": "2026-12-22",
+   "evidence": [
+    "E1",
+    "E1",
+    "E3",
+    "E3",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "401925844",
+   "home": "liberty-flames",
+   "id": "ncaab|401925844|1h|ats|home",
+   "line": -14.5,
+   "lines": [
+    "LIB 1H ats, season badge 70% (7-3) +3.31u",
+    "UMES 1H ats, leans L 8 of 12",
+    "UMES 1H ats, Last 10 30% (3-7) +3.10u"
+   ],
+   "mkt": "ats",
+   "net": 6,
+   "other": null,
+   "pick": "LIB 1H Spread -14.5",
+   "posted": "2026-12-22T05:15Z",
+   "price": -115,
+   "says": [
+    "LIB has covered the 1st-half spread in 7 of 10 this season (70%).",
+    "UMES has failed to cover the 1st-half spread in 8 of 12 this season.",
+    "Matchup: LIB usually covers the 1st half and UMES usually doesn't (Mismatch).",
+    "UMES has covered the 1st-half spread in just 3 of its last 10 (30%).",
+    "LIB has covered the 1st-half spread in 7 of its last 10 (70%)."
+   ],
+   "seg": "1h",
+   "sel": "home",
+   "sport": "ncaab",
+   "start": "2026-12-22T21:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Hot"
+   ],
+   "tier": "A"
+  },
   "ncaab|401925861|1h|total|hi": {
    "against": 0,
    "agree": 5,
@@ -28790,6 +28952,61 @@
    ],
    "tier": "B",
    "units": 0.9524
+  },
+  "ncaab|401926139|game|ats|home": {
+   "against": 0,
+   "agree": 5,
+   "align": "Aligned",
+   "away": "uc-riverside-highlanders",
+   "close": {
+    "line": -28.5,
+    "price": -105
+   },
+   "clv": 0.0,
+   "clv_line": -1.0,
+   "date": "2026-12-22",
+   "evidence": [
+    "E1",
+    "E4",
+    "E1",
+    "E3",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 7,
+   "game": "401926139",
+   "home": "ucla-bruins",
+   "id": "ncaab|401926139|game|ats|home",
+   "line": -29.5,
+   "lines": [
+    "UCLA GAME ats, season badge 83% (10-2) +7.48u",
+    "UCLA GAME ats, 5 straight W",
+    "UCR GAME ats, leans L 6 of 9"
+   ],
+   "mkt": "ats",
+   "net": 7,
+   "other": null,
+   "pick": "UCLA Game Spread -29.5",
+   "posted": "2026-12-22T05:15Z",
+   "price": -105,
+   "says": [
+    "UCLA has covered in 10 of 12 this season (83%).",
+    "UCLA has covered 5 straight.",
+    "UCR has failed to cover in 6 of 9 this season.",
+    "Matchup: UCLA usually covers and UCR usually doesn't (Mismatch).",
+    "UCLA has covered in 8 of its last 10 (80%)."
+   ],
+   "seg": "game",
+   "sel": "home",
+   "sport": "ncaab",
+   "start": "2026-12-22T21:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "A"
   },
   "ncaab|401926148|game|ats|away": {
    "against": 0,
@@ -30189,6 +30406,58 @@
    ],
    "tier": "B",
    "units": 0.9174
+  },
+  "ncaab|401929376|1h|ats|home": {
+   "against": 0,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "southern-miss-golden-eagles",
+   "close": {
+    "line": -15.5,
+    "price": -110
+   },
+   "clv": 0.0238,
+   "clv_line": 1.0,
+   "date": "2026-12-22",
+   "evidence": [
+    "E1",
+    "E3",
+    "E1",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401929376",
+   "home": "ole-miss-rebels",
+   "id": "ncaab|401929376|1h|ats|home",
+   "line": -14.5,
+   "lines": [
+    "USM 1H ats, season badge 25% (3-9) +4.64u",
+    "USM 1H ats, Last 10 20% (2-8) +4.73u",
+    "MISS 1H ats, leans W 7 of 11"
+   ],
+   "mkt": "ats",
+   "net": 5,
+   "other": null,
+   "pick": "MISS 1H Spread -14.5",
+   "posted": "2026-12-22T05:15Z",
+   "price": 100,
+   "says": [
+    "USM has covered the 1st-half spread in just 3 of 12 this season (25%).",
+    "MISS has covered the 1st-half spread in 7 of 11 this season.",
+    "Matchup: MISS usually covers the 1st half and USM usually doesn't (Mismatch).",
+    "USM has covered the 1st-half spread in just 2 of its last 10 (20%)."
+   ],
+   "seg": "1h",
+   "sel": "home",
+   "sport": "ncaab",
+   "start": "2026-12-22T21:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Hot"
+   ],
+   "tier": "B"
   },
   "ncaab|401929626|1h|total|hi": {
    "against": 0,
