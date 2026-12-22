@@ -25149,12 +25149,13 @@
    "sel": "lo",
    "sport": "ncaab",
    "start": "2026-12-22T02:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.9091
   },
   "ncaab|401922518|1h|ats|home": {
    "against": 0,
