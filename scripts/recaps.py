@@ -334,6 +334,7 @@ def _teams(d):
 
 
 def _u(v):
+    v = 0.0 if abs(v) < 0.05 else v
     return f'<span class="tm-u {"pos" if v > 0.5 else "neg" if v < -0.5 else ""}">{"+" if v > 0 else ""}{v:.1f}u</span>'
 
 
@@ -424,11 +425,14 @@ def streaks_block(d, root):
             flip = side == 'home'
             su = FLIP.get(r.get('su'), r.get('su')) if flip else r.get('su')
             ats = FLIP.get(r.get('ats'), r.get('ats')) if flip else r.get('ats')
-            a.append((su, ats, r.get('tot'), _day(x)))
+            r1 = _seg(x, '1i') or {}
+            a.append((su, ats, r.get('tot'), _day(x), r1.get('rfi')))
     kinds = [('Longest winning streak', 0, 'W', True), ('Longest losing streak', 0, 'L', False),
              (f'Longest {words(d, "ATS")} cover streak'.replace('ATS cover', 'cover'), 1, 'W', True),
              (f'Longest {words(d, "ATS")} skid'.replace('ATS skid', 'non-cover streak'), 1, 'L', False),
              ('Longest Over streak', 2, 'O', True), ('Longest Under streak', 2, 'U', True)]
+    if any(g[4] in ('Y', 'N') for a in seq.values() for g in a):   # baseball: the 1st inning too (Chris, Dec 22)
+        kinds += [('Longest NRFI streak', 4, 'N', True), ('Longest YRFI streak', 4, 'Y', True)]
     cards = ''
     for lab, i, want, good in kinds:
         best = None
@@ -439,7 +443,7 @@ def streaks_block(d, root):
                     run += 1; start = start or g[3]
                     if not best or run > best[1]:
                         best = (t, run, start, g[3])
-                elif g[i] in ('W', 'L', 'O', 'U'):
+                elif g[i] in ('W', 'L', 'O', 'U', 'Y', 'N'):
                     run, start = 0, None
         if best and best[1] >= 3:
             fmt = lambda x: x.strftime('%b') + ('.' if x.month != 5 else '') + f' {x.day}'
@@ -492,6 +496,62 @@ def pitchers_block(d, root):
 
 
 DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
+
+
+def nrfi_block(d, root):
+    """Baseball's 1st inning for the season (Chris, Dec 22): NRFI / YRFI league-wide at the posted price, the best NRFI and
+    YRFI teams by units, and NRFI by month."""
+    _, season = numbers(d)
+    reg = [x for x in season if not x.get('post')]
+    post = [x for x in season if x.get('post')]
+    def tal(xs):
+        c, u = Counter(), [0.0, 0.0]
+        for x in xs:
+            r = _seg(x, '1i') or {}
+            if r.get('rfi') in ('Y', 'N'):
+                c[r['rfi']] += 1
+                uu = (r.get('u') or {}).get('rfi')
+                if uu:
+                    u[0] += uu[0]; u[1] += uu[1]
+        return c, u
+    c, u = tal(reg)
+    n = c['N'] + c['Y']
+    if n < 50:
+        return ''
+    S, T = _sport_obj(d), _teams(d)
+    pc = lambda a, b: round(100 * a / (a + b)) if a + b else 0
+    tiles = (f'<div class="rc-stat"><span class="rc-sv">{pc(c["N"], c["Y"])}%</span><span class="rc-sl">NRFI, regular season</span>'
+             f'<span class="rc-sn"><span class="nw">{c["N"]:,}-{c["Y"]:,}</span> {_u(u[1])}</span></div>'
+             f'<div class="rc-stat"><span class="rc-sv">{pc(c["Y"], c["N"])}%</span><span class="rc-sl">YRFI, regular season</span>'
+             f'<span class="rc-sn"><span class="nw">{c["Y"]:,}-{c["N"]:,}</span> {_u(u[0])}</span></div>')
+    pcn, pu = tal(post)
+    if pcn['N'] + pcn['Y'] >= 5:
+        tiles += (f'<div class="rc-stat"><span class="rc-sv">{pc(pcn["N"], pcn["Y"])}%</span><span class="rc-sl">NRFI, postseason</span>'
+                  f'<span class="rc-sn"><span class="nw">{pcn["N"]}-{pcn["Y"]}</span> {_u(pu[1])}</span></div>')
+    rows = _team_rows(reg, '1i', T)
+    def top(mk):
+        pool = sorted(((t, m[mk]) for t, m in rows.items() if mk in m and m[mk][0] + m[mk][1] >= 30), key=lambda z: -z[1][2])[:5]
+        return ''.join(f'<div class="rc-lb"><span class="rc-rk">{i}</span>{_who(S, t, root)}<span class="rc-lr"><span class="nw">{a[0]}-{a[1]}</span> '
+                       f'({pc(a[0], a[1])}%) {_u(a[2])}</span></div>' for i, (t, a) in enumerate(pool, 1))
+    cards = (f'<div class="rc-lc"><div class="rc-lh">Best NRFI teams</div>{top("nrfi")}</div>'
+             f'<div class="rc-lc"><div class="rc-lh">Best YRFI teams</div>{top("yrfi")}</div>')
+    months = ''
+    by = {}
+    for x in reg:
+        by.setdefault(_day(x).month, []).append(x)
+    for mth in sorted(by):
+        mc, mu = tal(by[mth])
+        if mc['N'] + mc['Y'] < 20:
+            continue
+        hi = pc(mc['N'], mc['Y'])
+        cls = 'rc-hi' if hi >= 55 else 'rc-lo' if hi <= 45 else ''
+        months += (f'<tr><th scope="row">{Date(2000, mth, 1).strftime("%B")}</th><td>{mc["N"] + mc["Y"]}</td>'
+                   f'<td class="{cls}"><span class="nw">{mc["N"]}-{mc["Y"]}</span> ({hi}%)</td><td>{_u(mu[1])}</td></tr>')
+    table = (f'<table class="rc-tab"><thead><tr><th scope="col">NRFI by month</th><th scope="col">Games</th><th scope="col">NRFI-YRFI</th>'
+             f'<th scope="col">NRFI units</th></tr></thead><tbody>{months}</tbody></table>') if months else ''
+    return (f'<div class="rc-stats">{tiles}</div><div class="rc-lgrid">{cards}</div>{table}'
+            f'<p class="rc-note">NRFI: no run in the 1st inning. YRFI: a run scores. Units at the posted price (1 unit a bet), each team\'s games, 30+. '
+            f'<a href="{root}{d["_slug"]}/stats/">View more MLB stats &rarr;</a></p>')
 
 
 def dow_block(d, root):
@@ -887,7 +947,7 @@ def body_html(d, root):
             out.append(season_block(d, root))
         elif part == 'due':
             out.append(due_block(d, root))
-        elif part in ('leaders', 'streaks', 'pitchers', 'dow', 'combos', 'facts', 'playoffs', 'bestbets', 'b2b', 'hot', 'top25'):
+        elif part in ('leaders', 'streaks', 'pitchers', 'dow', 'combos', 'facts', 'playoffs', 'bestbets', 'b2b', 'hot', 'top25', 'nrfi'):
             out.append(globals()[part + '_block'](d, root))
         elif part == 'links':
             out.append(links_block(d, root))
