@@ -9057,14 +9057,15 @@
    "sel": "lo",
    "sport": "nba",
    "start": "2026-12-22T00:30Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Under",
     "Hot",
     "Tired",
     "Road Weary"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nba|401910165|1h|total|lo": {
    "against": 0,
@@ -9119,14 +9120,15 @@
    "sel": "lo",
    "sport": "nba",
    "start": "2026-12-22T01:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Rider",
     "Hot",
     "Tired"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.9091
   },
   "nba|401910165|game|ml|away": {
    "against": 0,
@@ -9176,13 +9178,14 @@
    "sel": "away",
    "sport": "nba",
    "start": "2026-12-22T01:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider",
     "Tired"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.5882
   },
   "nba|401910166|1h|total|lo": {
    "against": 0,
@@ -9235,14 +9238,15 @@
    "sel": "lo",
    "sport": "nba",
    "start": "2026-12-22T01:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Rider",
     "Hot",
     "Road Weary"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.8772
   },
   "nba|401910166|1q|ats|away": {
    "against": 0,
@@ -9293,13 +9297,67 @@
    "sel": "away",
    "sport": "nba",
    "start": "2026-12-22T01:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Plus",
     "Rider",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
+  },
+  "nba|401910168|game|total|lo": {
+   "against": 0,
+   "agree": 4,
+   "align": "Aligned",
+   "away": "den",
+   "close": {
+    "line": 230.5,
+    "price": -110
+   },
+   "clv": 0.0,
+   "clv_line": -1.0,
+   "date": "2026-12-21",
+   "evidence": [
+    "E1",
+    "E3",
+    "E3",
+    "E4"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401910168",
+   "home": "lac",
+   "id": "nba|401910168|game|total|lo",
+   "line": 229.5,
+   "lines": [
+    "DEN GAME total, leans U 16 of 26",
+    "DEN GAME total, Last 10 70% (7-3) +3.53u",
+    "LAC GAME total, Last 10 80% (8-2) +5.42u"
+   ],
+   "mkt": "total",
+   "net": 4,
+   "other": null,
+   "pick": "Game Under 229.5",
+   "posted": "2026-12-21T05:20Z",
+   "price": -110,
+   "says": [
+    "DEN has gone Under in 16 of 26 this season.",
+    "DEN has gone Under in 7 of its last 10 (70%).",
+    "LAC has gone Under in 8 of its last 10 (80%).",
+    "LAC has gone Under in 3 straight games."
+   ],
+   "seg": "game",
+   "sel": "lo",
+   "sport": "nba",
+   "start": "2026-12-22T03:30Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "B"
   },
   "nba|401937079|1h|ats|away": {
    "against": 0,
@@ -17658,13 +17716,14 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-22T01:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Hot",
     "Road Weary"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.9524
   },
   "ncaab|401917970|game|ml|home": {
    "against": 0,
@@ -27443,12 +27502,13 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-22T01:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.9174
   },
   "ncaab|401925101|game|total|hi": {
    "against": 0,
