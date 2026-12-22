@@ -3,7 +3,7 @@
   "1": {
    "coverage": {
     "nba": 100,
-    "ncaab": 93,
+    "ncaab": 94,
     "ncaaf": 100,
     "nfl": 100,
     "nhl": 100
@@ -16,7 +16,7 @@
   "105": {
    "coverage": {
     "nba": 96,
-    "ncaab": 18,
+    "ncaab": 17,
     "ncaaf": 100,
     "nfl": 100,
     "nhl": 100
@@ -81,7 +81,7 @@
   "20": {
    "coverage": {
     "nba": 98,
-    "ncaab": 85,
+    "ncaab": 86,
     "ncaaf": 100,
     "nfl": 100,
     "nhl": 100
@@ -133,7 +133,7 @@
   "66": {
    "coverage": {
     "nba": 100,
-    "ncaab": 92,
+    "ncaab": 91,
     "ncaaf": 100,
     "nfl": 81,
     "nhl": 0
@@ -146,7 +146,7 @@
   "86": {
    "coverage": {
     "nba": 98,
-    "ncaab": 94,
+    "ncaab": 93,
     "ncaaf": 100,
     "nfl": 100,
     "nhl": 100
@@ -159,7 +159,7 @@
   "89": {
    "coverage": {
     "nba": 100,
-    "ncaab": 86,
+    "ncaab": 85,
     "ncaaf": 100,
     "nfl": 50,
     "nhl": 0
@@ -171,7 +171,7 @@
   },
   "ballybet": {
    "coverage": {
-    "nba": 95,
+    "nba": 100,
     "ncaab": 0,
     "ncaaf": 50,
     "nfl": 100,
@@ -184,11 +184,11 @@
   },
   "betonlineag": {
    "coverage": {
-    "nba": 95,
-    "ncaab": 46,
+    "nba": 100,
+    "ncaab": 60,
     "ncaaf": 83,
     "nfl": 100,
-    "nhl": 93
+    "nhl": 100
    },
    "group": "Offshore",
    "last_seen": "2026-12-22",
@@ -197,7 +197,7 @@
   },
   "betparx": {
    "coverage": {
-    "nba": 95,
+    "nba": 100,
     "ncaab": 0,
     "ncaaf": 50,
     "nfl": 100,
@@ -211,7 +211,7 @@
   "betrivers": {
    "coverage": {
     "nba": 100,
-    "ncaab": 62,
+    "ncaab": 76,
     "ncaaf": 50,
     "nfl": 100,
     "nhl": 96
@@ -223,11 +223,11 @@
   },
   "betus": {
    "coverage": {
-    "nba": 93,
+    "nba": 98,
     "ncaab": 0,
     "ncaaf": 100,
     "nfl": 100,
-    "nhl": 80
+    "nhl": 100
    },
    "group": "Offshore",
    "last_seen": "2026-12-22",
@@ -236,8 +236,8 @@
   },
   "bovada": {
    "coverage": {
-    "nba": 93,
-    "ncaab": 73,
+    "nba": 98,
+    "ncaab": 89,
     "ncaaf": 100,
     "nfl": 100,
     "nhl": 100
@@ -263,7 +263,7 @@
   "hardrockbet": {
    "coverage": {
     "nba": 100,
-    "ncaab": 73,
+    "ncaab": 89,
     "ncaaf": 100,
     "nfl": 100,
     "nhl": 100

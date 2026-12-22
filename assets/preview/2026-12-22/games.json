@@ -374,7 +374,7 @@
    },
    {
     "label": "NHL · Boston Bruins at New York Islanders · 7:00 PM ET",
-    "trends": 7,
+    "trends": 11,
     "value": "nhl:2026020591"
    },
    {
@@ -384,7 +384,7 @@
    },
    {
     "label": "NHL · Montreal Canadiens at Columbus Blue Jackets · 7:00 PM ET",
-    "trends": 10,
+    "trends": 9,
     "value": "nhl:2026020594"
    },
    {
@@ -449,7 +449,7 @@
    },
    {
     "label": "NCAAB · Saint Joseph's at Penn State · 7:00 PM ET",
-    "trends": 4,
+    "trends": 6,
     "value": "ncaab:401917179"
    },
    {
@@ -1051,7 +1051,7 @@
    },
    {
     "label": "Saint Joseph's at Penn State · 7:00 PM ET",
-    "trends": 4,
+    "trends": 6,
     "value": "ncaab:401917179"
    },
    {
@@ -1551,7 +1551,7 @@
    },
    {
     "label": "San Francisco 49ers at Kansas City Chiefs · 4:25 PM ET",
-    "trends": 19,
+    "trends": 20,
     "value": "nfl:401873153"
    },
    {
@@ -1597,7 +1597,7 @@
   "games": [
    {
     "label": "Boston Bruins at New York Islanders · 7:00 PM ET",
-    "trends": 7,
+    "trends": 11,
     "value": "nhl:2026020591"
    },
    {
@@ -1607,7 +1607,7 @@
    },
    {
     "label": "Montreal Canadiens at Columbus Blue Jackets · 7:00 PM ET",
-    "trends": 10,
+    "trends": 9,
     "value": "nhl:2026020594"
    },
    {
