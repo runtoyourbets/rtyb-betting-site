@@ -4711,7 +4711,8 @@
   .rc-ft2 b { font-weight: var(--fw-title); color: var(--gold); }
   .rc-body .rc-tab td { white-space: nowrap; }
   @media (max-width: 760px) { .rc-combos, .rc-facts { grid-template-columns: 1fr 1fr; } .rc-dow, .rc-po { display: block; overflow-x: auto; } }
-  @media (max-width: 640px) { .rc-tab th, .rc-tab td { padding: 8px 8px; } }
+  .rc-tab { min-width: 0; }   /* the site-wide table min-width (640px) made recap pages scroll sideways on phones (Dec 22 QA) */
+  @media (max-width: 640px) { .rc-tab th, .rc-tab td { padding: 8px 6px; } }
   @media (max-width: 760px) { .rc-feat, .rc-feat.rc-has-img { grid-template-columns: 1fr; gap: 16px; } }
    /* no extra top: the same gap under the nav as Line Moves, Picks and Parlays (Chris, Dec 20) */
   .bb-hub .bb-hub-h1 { margin-top: 4px; }
@@ -6348,6 +6349,7 @@
   .ht-pane .ht-cards:has(> .acc-card), .ht-cards:has(> .acc-card), .sl-cards:has(> .acc-card), .pk-cards:has(> .acc-card),
   .tr-cards:has(> .acc-card), .mt-grid:has(> .acc-card) { align-items: stretch; }
   .acc-phone-off { display: none !important; }
+  .pk-wait { color: var(--text-muted); font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); margin: 8px 0 0; }
   .pk-hid { color: var(--text-muted); font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); }
   .pk-nar-lock { display: none; }
   .acc-lock .pk-nar-lock { display: grid; }

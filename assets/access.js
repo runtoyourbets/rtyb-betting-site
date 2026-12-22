@@ -690,16 +690,32 @@
       return;
     }
     if (!BODIES) return;
+    var missing = 0;
     cards.forEach(function(c) {
       var slot = c.querySelector('[data-pk-slot]'), id = slot && slot.getAttribute('data-pk-key'), locked = c.classList.contains('acc-lock');
       if (!slot) return;
       var want = locked || c.hidden || !c.getClientRects().length ? 'lock' : 'open';   // only cards in view get their pick
+      if (want === 'open' && !BODIES[id]) {
+        // An open card whose pick isn't in the file (Dec 22, Chris: an empty card "every now and then"): the
+        // refresh pushes the picks file a few minutes before the pages go out, so for those minutes the page's
+        // cards and the file disagree. Say so, and fetch the file again.
+        missing++;
+        if (slot.getAttribute('data-pk-has') !== 'wait') {
+          slot.innerHTML = '<p class="pk-pick pk-wait">This pick was just updated. Refresh the page to see it.</p>';
+          slot.setAttribute('data-pk-has', 'wait');
+        }
+        return;
+      }
       if (slot.getAttribute('data-pk-has') === want) return;
-      slot.innerHTML = want === 'lock' || !BODIES[id] ? '<p class="pk-pick pk-hid">Pick, line and price unlock with an account</p>'
-        : BODIES[id];
+      slot.innerHTML = want === 'lock' ? '<p class="pk-pick pk-hid">Pick, line and price unlock with an account</p>' : BODIES[id];
       slot.setAttribute('data-pk-has', want);
     });
+    if (missing && RETRY < 3) {   // the newer file: try again in 30, 60 and 120 seconds
+      RETRY++;
+      setTimeout(function() { BODIES = null; loading = null; fillPicks(); }, 30000 * Math.pow(2, RETRY - 1));
+    }
   }
+  var RETRY = 0;
   // columns and controls
   function gateColumns() {
     document.documentElement.setAttribute('data-access', getState());
