@@ -793,8 +793,10 @@ def top25_block(d, root):
             tot['su'][su] += 1; tot['ats'][ats] += 1
             if su == 'L':
                 me, op = (x['as'], x['hs']) if side == 'away' else (x['hs'], x['as'])
+                ork = x.get('hr' if side == 'away' else 'ar')
+                orank = f'No. {int(ork)} ' if ork and int(ork) <= 25 else ''
                 upsets.append((int(rk), f'<div class="rc-dog"><span class="rc-rk">No. {int(rk)}</span>{_who(S, x[side], root, 28)}'
-                                        f'<span class="rc-dr">lost to {_who(S, x[other], root, 20)}, <span class="nw">{me}-{op}</span></span></div>'))
+                                        f'<span class="rc-dr">lost to {orank}{_who(S, x[other], root, 20)} <span class="nw">{op}-{me}</span></span></div>'))
     if not sum(tot['su'].values()):
         return ''
     upsets.sort(key=lambda u: u[0])
@@ -982,7 +984,7 @@ def hub_body(all_docs, root):
     have.sort(key=lambda sp: 0 if by.get(sp['slug']) else 1)
     import icons
     ic = lambda sp, n=18: f'<span class="rc-sic" aria-hidden="true">{icons.sport_icon(sp)}</span>'   # the sport's icon (Chris, Dec 22)
-    pills = ''.join(f'<a class="bb-pill rc-pill" href="#{esc(sp["slug"])}">{ic(sp)}{esc(sports.seo_name(sp))}</a>' for sp in have)
+    pills = ''.join(f'<a class="bb-pill rc-pill" href="#{esc(sp["slug"])}">{ic(sp)}{sports.pill_name(sp)}</a>' for sp in have)
     secs = ''
     for sp in have:
         ds = by.get(sp['slug']) or []

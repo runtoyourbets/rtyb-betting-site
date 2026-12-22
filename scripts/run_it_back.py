@@ -1093,7 +1093,7 @@ def pub_line(doc):
 def page_body(doc, root):
     keys = [s['key'] for s in sports.SPORTS if s['key'] in doc['facts']]
     # abbreviated so they never wrap or crowd on phones (Chris, Dec 16): NBA, NHL, NCAAB, NCAAF
-    pills = ''.join(f'<a class="bb-pill" href="#{esc(sports.BY_KEY[k]["slug"])}">{esc(sports.BY_KEY[k]["label"])}</a>'
+    pills = ''.join(f'<a class="bb-pill" href="#{esc(sports.BY_KEY[k]["slug"])}">{sports.pill_name(k, sports.BY_KEY[k]["label"])}</a>'
                     for k in keys if ((doc.get('sports') or {}).get(k) or {}).get('on', True))
     secs = ''.join(sport_section(doc, k, root) for k in keys)
     # the header (Chris, Dec 16): icon-logo + "Run It Back · Tuesday, Dec. 15" in yellow, the lead, one headline,

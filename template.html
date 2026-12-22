@@ -4631,6 +4631,8 @@ __THEME_HEAD__
   .rc-pill { display: inline-flex; align-items: center; gap: 6px; }
   .rc-h2i { display: flex; align-items: center; gap: 10px; }
   .rc-h2i .rc-sic { width: 22px; height: 22px; }
+  /* Phones: sport pill rows stay at 2 lines (Chris, Dec 22: "I don't want to see 3 lines of pills"): short names (sports.pill_name), no icons in the pills, tighter pills */
+  @media (max-width: 640px) { .bb-pills { gap: 6px; } .bb-pill { padding: 6px 11px; } .rc-pill { gap: 0; } .rc-pill .rc-sic { display: none; } }
   .rc-sec > .rc-all { display: inline-block; margin-top: 12px; }   /* All {sport} recaps at the bottom left, as on Home (Chris, Dec 22) */
   .rc-card .rc-go { margin-top: auto; padding-top: 4px; font-size: var(--fs-price); color: var(--accent-purple-text); }
   .rc-all { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-team); color: var(--accent-purple-text); text-decoration: none; }
@@ -4861,6 +4863,7 @@ __THEME_HEAD__
   .fu-pill { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; padding: 6px 14px 6px 10px; }
   .fu-pill .sport-icon { width: 18px; height: 18px; flex: none; }
   .fu-pill .fu-trophy { color: var(--gold); }
+  @media (max-width: 640px) { .fu-pill { gap: 0; padding: 6px 11px; } .fu-pill .sport-icon, .fu-pill .fu-trophy { display: none; } }   /* phones: 2 lines, the league names (Chris, Dec 22) */
   .fu-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
   @media (min-width: 1100px) { .fu-grid { grid-template-columns: minmax(0, 1fr) 280px; } }
   .fu-tools { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; }

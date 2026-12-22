@@ -610,6 +610,22 @@ TITLE_MAX = 77   # 65 before the suffix became "Run To Your Bets"
 CROSS_WORDS = 'First Period, Quarter, Half & Inning'   # the every-sport pages
 
 
+# Sport pills on phones (Chris, Dec 22: "I don't want to see 3 lines of pills"): the long name on a computer, the
+# short one on phones (nm-full / nm-abbr swap at 640px).
+PILL_SHORT = {'ncaab': 'NCAAB', 'ncaaf': 'NCAAF', 'ncaabase': 'NCAA Baseball'}
+
+
+def pill_name(sport, full=None, short=None):
+    """A pill's sport name: full on a computer, short on phones (escaped HTML)."""
+    import html as _h
+    k = sport if isinstance(sport, str) else sport['key']
+    full = full or seo_name(k)
+    short = short or PILL_SHORT.get(k) or BY_KEY[k]['label']
+    if short == full:
+        return _h.escape(full)
+    return f'<span class="nm-full">{_h.escape(full)}</span><span class="nm-abbr">{_h.escape(short)}</span>'
+
+
 def seo_name(sport):
     """'NHL', 'College Basketball'."""
     s = BY_KEY[sport] if isinstance(sport, str) else sport

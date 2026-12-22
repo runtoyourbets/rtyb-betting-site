@@ -130,7 +130,7 @@ def sport_pills(root, on=''):
     """The sport row (Chris, Dec 18: proper navs): All parlays, then each launched sport's parlay page."""
     keys = [sp for sp in sports.SPORTS if sp['key'] in parlays.SPORTS and sp in sports.LAUNCHED]
     out = f'<a class="bb-pill{" on" if not on else ""}" href="{root}{DIR}">All</a>'
-    out += ''.join(f'<a class="bb-pill{" on" if on == sp["key"] else ""}" href="{root}{sp["slug"]}/parlays/">{esc(sp["label"])}</a>' for sp in keys)
+    out += ''.join(f'<a class="bb-pill{" on" if on == sp["key"] else ""}" href="{root}{sp["slug"]}/parlays/">{sports.pill_name(sp, sp["label"])}</a>' for sp in keys)
     return f'<nav class="bb-pills pl-spills" aria-label="Parlays by sport">{out}</nav>'
 
 

@@ -253,7 +253,7 @@ def active_keys(today, days=10):
 def pills(root, cur):
     keys = active_keys(datetime.now(timezone.utc).astimezone(ET).date())
     out = [f'<a class="bb-pill{" on" if cur == "all" else ""}" href="{root}{TV}">All sports</a>']
-    out += [f'<a class="bb-pill{" on" if cur == k else ""}" href="{root}{TV}{sports.BY_KEY[k]["slug"]}/">{esc(SPORT_WORD[k])}</a>' for k in keys]
+    out += [f'<a class="bb-pill{" on" if cur == k else ""}" href="{root}{TV}{sports.BY_KEY[k]["slug"]}/">{sports.pill_name(k, SPORT_WORD[k])}</a>' for k in keys]
     out.append(f'<a class="bb-pill{" on" if cur == "tomorrow" else ""}" href="{root}{TV}tomorrow/">Tomorrow</a>')
     if 'ncaaf' in keys:
         out.append(f'<a class="bb-pill{" on" if cur == "bowls" else ""}" href="{root}{BOWLS}">Bowl Games</a>')

@@ -523,7 +523,7 @@ def pills(keys, root, current=None, hub=True):
     """Sport pills: All + each sport with an article (links)."""
     out = [f'<a class="bb-pill{" on" if current is None else ""}" href="{root}{HUB}">All</a>']
     for k in keys:
-        out.append(f'<a class="bb-pill{" on" if current == k else ""}" href="{root}{hub_dir(k)}">{esc(sports.BY_KEY[k]["label"])}</a>')
+        out.append(f'<a class="bb-pill{" on" if current == k else ""}" href="{root}{hub_dir(k)}">{sports.pill_name(k, sports.BY_KEY[k]["label"])}</a>')
     return f'<nav class="bb-pills" aria-label="Sports">{"".join(out)}</nav>'
 
 
@@ -1077,7 +1077,7 @@ def author_html(arts, root, now_utc, who='cd'):
     live = [a for a in arts if is_live(a, now_utc) and author_of(a) == who]
     keys = [sp['key'] for sp in sports.SPORTS if any(a['sport'] == sp['key'] for a in live)]
     pills = ('<nav class="bb-pills bb-au-pills" aria-label="Sports"><button type="button" class="bb-pill on" data-sp="">All</button>'
-             + ''.join(f'<button type="button" class="bb-pill" data-sp="{k}">{esc(sports.BY_KEY[k]["label"])}</button>' for k in keys)
+             + ''.join(f'<button type="button" class="bb-pill" data-sp="{k}">{sports.pill_name(k, sports.BY_KEY[k]["label"])}</button>' for k in keys)
              + '</nav>') if len(keys) > 1 else ''
     cards = ''.join(card_html(a, root, now_utc, result=SHOW_RECORD) for a in live)
     more = (f'<button type="button" class="seg-btn bb-past-more" id="bbAuMore">More</button>'

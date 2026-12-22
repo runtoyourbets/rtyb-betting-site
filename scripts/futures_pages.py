@@ -294,11 +294,11 @@ def table(key, rows, doc, root, limit=None, search=False):
 
 
 def pills(root, cur, keys):
-    out = [f'<a class="bb-pill fu-pill{" on" if cur is None else ""}" href="{root}{HUB}">{TROPHY}<span>All futures</span></a>']
+    out = [f'<a class="bb-pill fu-pill{" on" if cur is None else ""}" href="{root}{HUB}">{TROPHY}<span><span class="nm-full">All futures</span><span class="nm-abbr">All</span></span></a>']
     import icons
     for k in keys:
         out.append(f'<a class="bb-pill fu-pill{" on" if cur == k else ""}" href="{root}{sports.BY_KEY[k]["slug"]}/futures/">'
-                   f'{icons.sport_icon(k)}<span>{esc(PILL.get(k, WORDS[k][0]))}</span></a>')
+                   f'{icons.sport_icon(k)}<span>{sports.pill_name(k, PILL.get(k, WORDS[k][0]))}</span></a>')
     return f'<nav class="bb-pills fu-pills" aria-label="Futures">{"".join(out)}</nav>'
 
 
