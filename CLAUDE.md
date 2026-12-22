@@ -837,6 +837,11 @@ spaced out; no Run It Back button or strip under Yesterday's Results when Bettin
 (front._no_rib). /recaps/: sport icons on the pills and section headings, a longer intro, "All {sport} recaps" at the bottom
 left of each section, cards with "View the recap". Run It Back's <title>: "Run It Back: Dec. 21 Betting Recap: {headline}" (the
 address stays /run-it-back/{night}/).
+College Basketball weekly (Chris, Dec 22): Mondays, Monday-to-Sunday weeks (end = the Sunday; Week 1 ends Sun Nov 8, so Dec 14-20
+is Week 7), by Donovan James; no back-to-back block (college has almost none). Recap schedule from Dec 27: Sunday NHL + College
+Football, Monday College Basketball, Tuesday NFL + NBA; the Running Tab newsletter launches Thu Dec 31; socials launch Sun Dec 27.
+Sport pills on phones (Chris, Dec 22: "I don't want to see 3 lines of pills"): sports.pill_name (NCAAB, NCAAF, NCAA Baseball on
+phones; Futures pills the league names, All), no icons in phone pill rows, 6px 11px pills, 6px gaps: two lines at 375px.
 Admin's Recaps save carries the file's sha and the Worker refuses a save from an older copy (Dec 21: a stale tab wiped the
 MLB and WNBA review text).
 
