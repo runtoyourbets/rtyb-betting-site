@@ -919,7 +919,9 @@ def hot_block(d, root):
         tone = 'rc-good' if good else 'rc-bad' if good is False else ''
         cards += (f'<div class="rc-lc"><div class="rc-sk"><span class="rc-big {tone}">{run}</span>{_who(S, t, root)}</div>'
                   f'<div class="rc-lh">{esc(what)}</div></div>')
-    return f'<div class="rc-lgrid rc-streaks">{cards}</div><p class="rc-note">Active streaks of 5 or more going into this week.</p>'
+    sp = _sp(d)
+    return (f'<div class="rc-lgrid rc-streaks">{cards}</div><p class="rc-note">Active streaks of 5 or more going into this week. '
+            f'<a href="{root}{d["_slug"]}/streaks/">See every {esc(sports.seo_name(sp) if sp else "")} streak in play &rarr;</a></p>')
 
 
 def top25_block(d, root):
