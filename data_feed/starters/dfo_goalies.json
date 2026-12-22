@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-22T16:22Z",
+ "fetched": "2026-12-22T16:40Z",
  "days": {
   "2026-12-22": [
    {
@@ -48,9 +48,9 @@
     },
     "hg": {
      "name": "Andrei Vasilevskiy",
-     "status": "likely",
-     "news": "Vasilevskiy was in the starter's crease at Tampa Bay's morning skate on Tuesday.",
-     "src": "Erik Erlendsson"
+     "status": "confirmed",
+     "news": "Vasilevskiy will start vs. St. Louis on Tuesday.",
+     "src": "Diandra Loux"
     }
    },
    {
@@ -110,9 +110,9 @@
     "start": "2026-12-23T01:00:00.000Z",
     "ag": {
      "name": "Anton Forsberg",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "likely",
+     "news": "Forsberg is expected to start in Minnesota on Tuesday.",
+     "src": "Zach Dooley"
     },
     "hg": {
      "name": "Jesper Wallstedt",
@@ -150,9 +150,9 @@
     },
     "hg": {
      "name": "Jake Oettinger",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "likely",
+     "news": "Oettinger is in the starter's crease at Dallas' morning skate on Tuesday.",
+     "src": "Bruce LeVine"
     }
    },
    {
