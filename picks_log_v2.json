@@ -22574,6 +22574,58 @@
    "tier": "B",
    "units": 0.9091
   },
+  "ncaab|401920874|1h|total|lo": {
+   "against": 0,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "njit-highlanders",
+   "close": {
+    "line": 60.5,
+    "price": -110
+   },
+   "clv": -0.0111,
+   "clv_line": 2.0,
+   "date": "2026-12-23",
+   "evidence": [
+    "E1",
+    "E1",
+    "E3",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401920874",
+   "home": "wagner-seahawks",
+   "id": "ncaab|401920874|1h|total|lo",
+   "line": 62.5,
+   "lines": [
+    "WAGN 1H total, season badge 70% (7-3) +3.06u",
+    "NJIT 1H total, leans U 9 of 14",
+    "WAGN 1H total, Last 10 70% (7-3) +3.06u"
+   ],
+   "mkt": "total",
+   "net": 5,
+   "other": null,
+   "pick": "1H Under 62.5",
+   "posted": "2026-12-23T05:17Z",
+   "price": -115,
+   "says": [
+    "WAGN has gone Under in the 1st half in 7 of 10 this season (70%).",
+    "NJIT has gone Under in the 1st half in 9 of 14 this season.",
+    "Matchup: both teams lean Under in the 1st half (Lockdown).",
+    "WAGN has gone Under in the 1st half in 7 of its last 10 (70%)."
+   ],
+   "seg": "1h",
+   "sel": "lo",
+   "sport": "ncaab",
+   "start": "2026-12-23T18:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Hot"
+   ],
+   "tier": "B"
+  },
   "ncaab|401920897|1h|total|lo": {
    "against": 0,
    "agree": 5,
