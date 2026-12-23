@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-22T23:33Z",
+ "fetched": "2026-12-22T23:50Z",
  "days": {
   "2026-12-22": [
    {
@@ -75,9 +75,9 @@
     "home": "DET",
     "start": "2026-12-23T00:00:00.000Z",
     "ag": {
-     "name": "Anthony Stolarz",
-     "status": "likely",
-     "news": "Stolarz is expected to start in Detroit on Tuesday.",
+     "name": "Sergei Bobrovsky",
+     "status": "confirmed",
+     "news": "Bobrovsky led the Maple Leafs onto the ice for warmups.",
      "src": "David Alter"
     },
     "hg": {

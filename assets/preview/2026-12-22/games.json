@@ -374,7 +374,7 @@
    },
    {
     "label": "NHL · Boston Bruins at New York Islanders · 7:00 PM ET",
-    "trends": 7,
+    "trends": 11,
     "value": "nhl:2026020591"
    },
    {
@@ -399,7 +399,7 @@
    },
    {
     "label": "NHL · Toronto Maple Leafs at Detroit Red Wings · 7:00 PM ET",
-    "trends": 15,
+    "trends": 14,
     "value": "nhl:2026020595"
    },
    {
@@ -514,7 +514,7 @@
    },
    {
     "label": "NBA · Detroit Pistons at Oklahoma City Thunder · 8:00 PM ET",
-    "trends": 12,
+    "trends": 14,
     "value": "nba:401910170"
    },
    {
@@ -663,7 +663,7 @@
    },
    {
     "label": "Detroit Pistons at Oklahoma City Thunder · 8:00 PM ET",
-    "trends": 12,
+    "trends": 14,
     "value": "nba:401910170"
    },
    {
@@ -1597,7 +1597,7 @@
   "games": [
    {
     "label": "Boston Bruins at New York Islanders · 7:00 PM ET",
-    "trends": 7,
+    "trends": 11,
     "value": "nhl:2026020591"
    },
    {
@@ -1622,7 +1622,7 @@
    },
    {
     "label": "Toronto Maple Leafs at Detroit Red Wings · 7:00 PM ET",
-    "trends": 15,
+    "trends": 14,
     "value": "nhl:2026020595"
    },
    {
