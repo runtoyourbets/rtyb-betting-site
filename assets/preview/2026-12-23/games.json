@@ -109,7 +109,7 @@
    },
    {
     "label": "NBA · Detroit Pistons at Atlanta Hawks · 7:00 PM ET",
-    "trends": 26,
+    "trends": 28,
     "value": "nba:401910172"
    },
    {
@@ -124,7 +124,7 @@
    },
    {
     "label": "NBA · Houston Rockets at Philadelphia 76ers · 7:30 PM ET",
-    "trends": 21,
+    "trends": 20,
     "value": "nba:401910179"
    },
    {
@@ -184,12 +184,12 @@
    },
    {
     "label": "NBA · Dallas Mavericks at Sacramento Kings · 10:00 PM ET",
-    "trends": 25,
+    "trends": 24,
     "value": "nba:401910185"
    },
    {
     "label": "NBA · Denver Nuggets at Los Angeles Lakers · 10:00 PM ET",
-    "trends": 9,
+    "trends": 8,
     "value": "nba:401910184"
    },
    {
@@ -247,7 +247,7 @@
    },
    {
     "label": "Detroit Pistons at Atlanta Hawks · 7:00 PM ET",
-    "trends": 26,
+    "trends": 28,
     "value": "nba:401910172"
    },
    {
@@ -257,7 +257,7 @@
    },
    {
     "label": "Houston Rockets at Philadelphia 76ers · 7:30 PM ET",
-    "trends": 21,
+    "trends": 20,
     "value": "nba:401910179"
    },
    {
@@ -297,12 +297,12 @@
    },
    {
     "label": "Dallas Mavericks at Sacramento Kings · 10:00 PM ET",
-    "trends": 25,
+    "trends": 24,
     "value": "nba:401910185"
    },
    {
     "label": "Denver Nuggets at Los Angeles Lakers · 10:00 PM ET",
-    "trends": 9,
+    "trends": 8,
     "value": "nba:401910184"
    },
    {
