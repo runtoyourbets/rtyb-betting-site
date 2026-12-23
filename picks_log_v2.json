@@ -9559,6 +9559,121 @@
    ],
    "tier": "A"
   },
+  "nba|401910171|1q|total|lo": {
+   "against": 0,
+   "agree": 6,
+   "align": "Aligned",
+   "away": "dal",
+   "close": {
+    "line": 57.5,
+    "price": -112
+   },
+   "clv": -0.0273,
+   "clv_line": 1.0,
+   "date": "2026-12-22",
+   "evidence": [
+    "E3",
+    "E4",
+    "E1",
+    "E3",
+    "E4",
+    "E8"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "401910171",
+   "home": "gs",
+   "id": "nba|401910171|1q|total|lo",
+   "line": 58.5,
+   "lines": [
+    "DAL 1Q total, Last 10 80% (8-2) +5.30u",
+    "DAL 1Q total, 4 straight U",
+    "GS 1Q total, leans U 17 of 28"
+   ],
+   "mkt": "total",
+   "net": 6,
+   "other": null,
+   "pick": "1Q Under 58.5",
+   "posted": "2026-12-22T05:15Z",
+   "price": -125,
+   "says": [
+    "GS has gone Under in the 1st quarter in 17 of 28 this season.",
+    "DAL has gone Under in the 1st quarter in 8 of its last 10 (80%).",
+    "GS has gone Under in the 1st quarter in 7 of its last 10 (70%).",
+    "DAL has gone Under in 4 straight 1st quarters.",
+    "GS has gone Under in 3 straight 1st quarters.",
+    "Season scoring averages project 55.7 in the 1st quarter, against a total of 58.5."
+   ],
+   "seg": "1q",
+   "sel": "lo",
+   "sport": "nba",
+   "start": "2026-12-23T03:30Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "A"
+  },
+  "nba|401910171|game|ats|away": {
+   "against": 0,
+   "agree": 6,
+   "align": "Aligned",
+   "away": "dal",
+   "close": {
+    "line": -3.5,
+    "price": -110
+   },
+   "clv": 0.0,
+   "clv_line": 7.0,
+   "date": "2026-12-22",
+   "evidence": [
+    "E4",
+    "E5",
+    "E1",
+    "E3",
+    "E6",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 8,
+   "game": "401910171",
+   "home": "gs",
+   "id": "nba|401910171|game|ats|away",
+   "line": 3.5,
+   "lines": [
+    "DAL GAME ats, 6 straight W",
+    "League: Back road underdogs 55% (140-113) +18.06u",
+    "DAL GAME ats, leans W 17 of 27"
+   ],
+   "mkt": "ats",
+   "net": 8,
+   "other": null,
+   "pick": "DAL Game Spread +3.5",
+   "posted": "2026-12-22T05:15Z",
+   "price": -110,
+   "says": [
+    "DAL has covered 6 straight.",
+    "League trend: backing road underdogs is 140-113 (55%) this season.",
+    "DAL has covered in 17 of 27 this season.",
+    "DAL has covered in 8 of its last 10 (80%).",
+    "GS has covered in just 3 of its last 10 (30%).",
+    "DAL has covered in 7 of 10 with a rest advantage."
+   ],
+   "seg": "game",
+   "sel": "away",
+   "sport": "nba",
+   "start": "2026-12-23T03:30Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Rider",
+    "Hot",
+    "Fresh"
+   ],
+   "tier": "A"
+  },
   "nba|401937079|1h|ats|away": {
    "against": 0,
    "agree": 3,
@@ -19753,13 +19868,14 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-23T01:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Rider",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.9091
   },
   "ncaab|401919208|game|ml|home": {
    "against": 0,
@@ -22604,12 +22720,13 @@
    "sel": "lo",
    "sport": "ncaab",
    "start": "2026-12-23T01:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.9524
   },
   "ncaab|401920910|1h|ats|away": {
    "against": 0,
@@ -50284,13 +50401,14 @@
    "sel": "away",
    "sport": "nhl",
    "start": "2026-12-23T00:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Plus",
     "Rider",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.8333
   },
   "nhl|2026020591|1p|total|hi": {
    "against": 1,

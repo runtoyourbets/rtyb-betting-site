@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-23T03:00Z",
+ "fetched": "2026-12-23T03:23Z",
  "days": {
   "2026-12-22": [
    {
@@ -105,20 +105,20 @@
     }
    },
    {
-    "away": "LA",
-    "home": "MIN",
+    "away": "WPG",
+    "home": "NSH",
     "start": "2026-12-23T01:00:00.000Z",
     "ag": {
-     "name": "Anton Forsberg",
+     "name": "Stuart Skinner",
      "status": "confirmed",
-     "news": "Forsberg will start in Minnesota on Tuesday.",
-     "src": "Heather Rule"
+     "news": "Skinner will start Tuesday in Nashville.",
+     "src": "Ken Wiebe"
     },
     "hg": {
-     "name": "Jesper Wallstedt",
+     "name": "Juuse Saros",
      "status": "confirmed",
-     "news": "Wallstedt will start vs. Los Angeles on Tuesday.",
-     "src": "Michael Russo"
+     "news": "Saros will start vs. Winnipeg on Tuesday.",
+     "src": "Alex Daugherty"
     }
    },
    {
@@ -139,20 +139,20 @@
     }
    },
    {
-    "away": "WPG",
-    "home": "NSH",
+    "away": "LA",
+    "home": "MIN",
     "start": "2026-12-23T01:00:00.000Z",
     "ag": {
-     "name": "Stuart Skinner",
+     "name": "Anton Forsberg",
      "status": "confirmed",
-     "news": "Skinner will start Tuesday in Nashville.",
-     "src": "Ken Wiebe"
+     "news": "Forsberg will start in Minnesota on Tuesday.",
+     "src": "Heather Rule"
     },
     "hg": {
-     "name": "Juuse Saros",
+     "name": "Jesper Wallstedt",
      "status": "confirmed",
-     "news": "Saros will start vs. Winnipeg on Tuesday.",
-     "src": "Alex Daugherty"
+     "news": "Wallstedt will start vs. Los Angeles on Tuesday.",
+     "src": "Michael Russo"
     }
    },
    {
