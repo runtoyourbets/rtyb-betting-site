@@ -1,6 +1,6 @@
 {
  "night": "2026-12-22",
- "status": "draft",
+ "status": "live",
  "headline": "Texas Southern stuns Rice at +800, Kings roll past the Wild 9-3",
  "dek": "NHL underdogs went 8-3 on the puck line (73%), and college hoops favorites (ML) went 68-7 (91%) on a 75-game slate.",
  "sports": {
@@ -25,8 +25,7 @@
    "lines": [
     "It was a chalky night at the window, with **favorites (ML) going 68-7 (91%)** across 75 games, up from 36-11 (77%) on Monday. Against the spread, dogs had the 1st Half, going 39-36 ATS (52%). The 2nd half flipped it, and **favorites went 39-35 ATS (53%)** for the game, the most profitable market of the night at **+1.72 units**.",
     "Power 5 favorites (ML) went **34-0 (100%)**, and the Under went 26-8 (76%) in those games. The Mid-Majors went the other way, with the **Over 27-14 (66%)**. The glaring one was the **Atlantic Coast**: home teams (ML) went 10-0 (100%) and the Under went 9-1 (90%). Five ranked teams won but didn't cover, including No. 4 **LSU** in an 83-66 win over Louisiana.",
-    "The upset of the night belonged to **Texas Southern**. As a **+800** dog and 13.5-point underdog, the Tigers trailed Rice 36-35 at the half. Then they won the 2nd half 48-43 and the game **83-79**, covering by 17.5.",
-    "The Under went 42-33 (56%) in the 1st Half and 40-35 (53%) for the game, so the 2nd half pushed some back over. UT Martin led **Davidson** by 4 at the half, then Davidson won the 2nd half 55-32 and took it 98-79. That game hit **177 points on a total of 135.5**, Over by 41.5. If you had the Under in Stony Brook at **Brown**, that's a tough beat. The Under 136.5 looked safe at the half with **40 points**, then 109 in the 2nd half sent it Over."
+    "The upset of the night belonged to **Texas Southern**. As a **+800** dog and 13.5-point underdog, the Tigers trailed Rice 36-35 at the half. Then they won the 2nd half 48-43 and the game **83-79**, covering by 17.5."
    ]
   },
   "ncaaf": {
@@ -130,8 +129,8 @@
       {
        "label": "Home (ML)",
        "rec": "0-3-0",
-       "pct": 0.0,
-       "u": -3.0,
+       "pct": 0,
+       "u": -3,
        "n": 3
       },
       {
@@ -151,7 +150,7 @@
       {
        "label": "Over/Under",
        "rec": "3-0-0",
-       "pct": 1.0,
+       "pct": 1,
        "u": 2.89,
        "n": 3
       }
@@ -299,8 +298,8 @@
       "total_big"
      ],
      "spread": {
-      "away_line": 1.0,
-      "cover": 11.0,
+      "away_line": 1,
+      "cover": 11,
       "fav": "home",
       "covered": "away"
      },
@@ -921,9 +920,9 @@
       "covered": "home"
      },
      "total": {
-      "line": 6.0,
+      "line": 6,
       "pts": 7,
-      "diff": 1.0
+      "diff": 1
      },
      "ml": {
       "away": -155,
@@ -2392,8 +2391,8 @@
       "half_flip"
      ],
      "spread": {
-      "away_line": 29.0,
-      "cover": -17.0,
+      "away_line": 29,
+      "cover": -17,
       "fav": "home",
       "covered": "home"
      },
@@ -2439,8 +2438,8 @@
       "easy"
      ],
      "spread": {
-      "away_line": 10.0,
-      "cover": -25.0,
+      "away_line": 10,
+      "cover": -25,
       "fav": "home",
       "covered": "home"
      },
@@ -2533,8 +2532,8 @@
       "beat_total"
      ],
      "spread": {
-      "away_line": -4.0,
-      "cover": 0.0,
+      "away_line": -4,
+      "cover": 0,
       "fav": "away",
       "covered": "push"
      },
@@ -2919,7 +2918,7 @@
        "label": "Favorites (ATS)",
        "rec": "1-2-0",
        "pct": 0.3333333333333333,
-       "u": -1.0,
+       "u": -1,
        "n": 3
       },
       {
@@ -2939,7 +2938,7 @@
        "label": "Favorites (ATS)",
        "rec": "2-1-0",
        "pct": 0.6666666666666666,
-       "u": 1.0,
+       "u": 1,
        "n": 3
       },
       {
@@ -3051,7 +3050,7 @@
       "team": "Georgia Southern",
       "opponent": "Toledo",
       "led_half_by": 11,
-      "line": -11.0,
+      "line": -11,
       "won_by": 8,
       "final": "21-13"
      }
@@ -3151,8 +3150,8 @@
       "total_big"
      ],
      "spread": {
-      "away_line": 11.0,
-      "cover": 3.0,
+      "away_line": 11,
+      "cover": 3,
       "fav": "home",
       "covered": "away"
      },
@@ -3259,8 +3258,9 @@
   "model": "claude-opus-5-5",
   "at": "2026-12-23T07:40Z"
  },
- "published": null,
+ "published": "2026-12-23T12:21Z",
  "held": [
   "numbers not in the facts: 129"
- ]
+ ],
+ "updated": "2026-12-23T12:21Z"
 }
