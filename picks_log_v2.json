@@ -9402,12 +9402,13 @@
    "sel": "away",
    "sport": "nba",
    "start": "2026-12-23T00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Due"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.9804
   },
   "nba|401910170|1q|ml|home": {
    "against": 0,
@@ -50494,12 +50495,13 @@
    "sel": "tie",
    "sport": "nhl",
    "start": "2026-12-23T00:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Plus",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 1.8
   },
   "nhl|2026020593|1p|ml|home": {
    "against": 0,
@@ -50547,14 +50549,15 @@
    "sel": "home",
    "sport": "nhl",
    "start": "2026-12-23T00:00:00Z",
-   "status": "pending",
+   "status": "P",
    "tags": [
     "Chalk",
     "Rider",
     "Hot",
     "Fresh"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.0
   },
   "nhl|2026020593|1p|total|hi": {
    "against": 0,
@@ -50601,13 +50604,14 @@
    "sel": "hi",
    "sport": "nhl",
    "start": "2026-12-23T00:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Rider",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.625
   },
   "nhl|2026020594|1p|ml|away": {
    "against": 0,
@@ -50653,12 +50657,13 @@
    "sel": "away",
    "sport": "nhl",
    "start": "2026-12-23T00:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.6667
   },
   "nhl|2026020594|1p|total|hi": {
    "against": 0,
@@ -50707,12 +50712,13 @@
    "sel": "hi",
    "sport": "nhl",
    "start": "2026-12-23T00:00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Over",
     "Fresh"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nhl|2026020595|game|ml|home": {
    "against": 2,
@@ -50761,13 +50767,14 @@
    "sel": "home",
    "sport": "nhl",
    "start": "2026-12-23T00:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.7143
   },
   "nhl|2026020596|1p|total|hi": {
    "against": 0,
@@ -50937,6 +50944,177 @@
     "Home Cooking"
    ],
    "tier": "A"
+  },
+  "nhl|2026020599|1p|btts|hi": {
+   "against": 0,
+   "agree": 4,
+   "align": "Aligned",
+   "away": "SJ",
+   "close": {
+    "line": null,
+    "price": 133
+   },
+   "clv": 0.0125,
+   "date": "2026-12-22",
+   "evidence": [
+    "E4",
+    "E3",
+    "E6",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "2026020599",
+   "home": "SEA",
+   "id": "nhl|2026020599|1p|btts|hi",
+   "line": null,
+   "lines": [
+    "SEA 1P btts, 7 straight Y",
+    "SJ 1P btts, Last 10 80% (8-2) +9.51u",
+    "SJ 1P btts, 3rd+ game of a road trip 6-2"
+   ],
+   "mkt": "btts",
+   "net": 5,
+   "other": null,
+   "pick": "1P BTTS Yes",
+   "posted": "2026-12-22T05:15Z",
+   "price": 140,
+   "says": [
+    "SEA has seen both teams score in 7 straight 1st periods.",
+    "SJ has seen both teams score in the 1st period in 8 of its last 10 (80%).",
+    "SEA has seen both teams score in the 1st period in 9 of its last 10 (90%).",
+    "SJ has seen both teams score in the 1st period in 6 of 8 in the 3rd+ game of a road trip."
+   ],
+   "seg": "1p",
+   "sel": "hi",
+   "sport": "nhl",
+   "start": "2026-12-23T02:40:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Plus",
+    "Rider",
+    "Hot",
+    "Road Weary"
+   ],
+   "tier": "B"
+  },
+  "nhl|2026020599|1p|total|hi": {
+   "against": 0,
+   "agree": 9,
+   "align": "Aligned",
+   "away": "SJ",
+   "close": {
+    "line": 1.5,
+    "price": -170
+   },
+   "clv": 0.0142,
+   "clv_line": 0.0,
+   "date": "2026-12-22",
+   "evidence": [
+    "E1",
+    "E4",
+    "E1",
+    "E3",
+    "E6",
+    "E3",
+    "E6",
+    "E2",
+    "E8"
+   ],
+   "evidence_against": [],
+   "for": 11,
+   "game": "2026020599",
+   "home": "SEA",
+   "id": "nhl|2026020599|1p|total|hi",
+   "line": 1.5,
+   "lines": [
+    "SEA 1P total, season badge 80% (28-7) +12.68u",
+    "SEA 1P total, 12 straight O",
+    "SJ 1P total, leans O 24 of 39"
+   ],
+   "mkt": "total",
+   "net": 11,
+   "other": null,
+   "pick": "1P Over 1.5",
+   "posted": "2026-12-22T05:15Z",
+   "price": -160,
+   "says": [
+    "SEA has gone Over in the 1st period in 28 of 35 this season (80%).",
+    "SEA has gone Over in 12 straight 1st periods.",
+    "SJ has gone Over in the 1st period in 24 of 39 this season.",
+    "Matchup: both teams lean Over in the 1st period (Fireworks).",
+    "SJ has gone Over in the 1st period in 8 of its last 10 (80%).",
+    "SEA has gone Over in the 1st period in 10 of its last 10 (100%).",
+    "SJ has gone Over in the 1st period in 6 of 8 in the 3rd+ game of a road trip.",
+    "SEA has gone Over in the 1st period in 14 of 18 at home.",
+    "Season scoring averages project 2.2 in the 1st period, against a total of 1.5."
+   ],
+   "seg": "1p",
+   "sel": "hi",
+   "sport": "nhl",
+   "start": "2026-12-23T02:40:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Rider",
+    "Hot",
+    "Home Cooking",
+    "Road Weary"
+   ],
+   "tier": "A"
+  },
+  "nhl|2026020599|game|ml|away": {
+   "against": 0,
+   "agree": 4,
+   "align": "Aligned",
+   "away": "SJ",
+   "close": {
+    "line": null,
+    "price": -122
+   },
+   "clv": 0.0041,
+   "date": "2026-12-22",
+   "evidence": [
+    "E5",
+    "E4",
+    "E3",
+    "E4"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "2026020599",
+   "home": "SEA",
+   "id": "nhl|2026020599|game|ml|away",
+   "line": null,
+   "lines": [
+    "League: Back road favorites 63% (136-81) +15.02u",
+    "SJ GAME ml, 4 straight W",
+    "SEA GAME ml, Last 10 30% (3-7) +0.72u"
+   ],
+   "mkt": "ml",
+   "net": 5,
+   "other": null,
+   "pick": "SJ Game ML",
+   "posted": "2026-12-22T05:15Z",
+   "price": -120,
+   "says": [
+    "League trend: backing road favorites is 136-81 (63%) this season.",
+    "SEA has won in just 3 of its last 10 (30%).",
+    "SJ has won 4 straight games.",
+    "SEA has lost 3 straight games."
+   ],
+   "seg": "game",
+   "sel": "away",
+   "sport": "nhl",
+   "start": "2026-12-23T02:40:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "B"
   },
   "nhl|2026020600|1p|ml3|tie": {
    "against": 0,

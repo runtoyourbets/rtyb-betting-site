@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-23T02:23Z",
+ "fetched": "2026-12-23T02:41Z",
  "days": {
   "2026-12-22": [
    {
@@ -34,23 +34,6 @@
      "status": "confirmed",
      "news": "Murashov will start vs. Buffalo on Tuesday.",
      "src": "Dan Potash"
-    }
-   },
-   {
-    "away": "TOR",
-    "home": "DET",
-    "start": "2026-12-23T00:00:00.000Z",
-    "ag": {
-     "name": "Sergei Bobrovsky",
-     "status": "confirmed",
-     "news": "Bobrovsky led the Maple Leafs onto the ice for warmups.",
-     "src": "David Alter"
-    },
-    "hg": {
-     "name": "Michal Postava",
-     "status": "confirmed",
-     "news": "Postava will start vs. Toronto on Tuesday.",
-     "src": "Helene St. James"
     }
    },
    {
@@ -102,6 +85,23 @@
      "status": "confirmed",
      "news": "Vasilevskiy will start vs. St. Louis on Tuesday.",
      "src": "Diandra Loux"
+    }
+   },
+   {
+    "away": "TOR",
+    "home": "DET",
+    "start": "2026-12-23T00:00:00.000Z",
+    "ag": {
+     "name": "Sergei Bobrovsky",
+     "status": "confirmed",
+     "news": "Bobrovsky led the Maple Leafs onto the ice for warmups.",
+     "src": "David Alter"
+    },
+    "hg": {
+     "name": "Michal Postava",
+     "status": "confirmed",
+     "news": "Postava will start vs. Toronto on Tuesday.",
+     "src": "Helene St. James"
     }
    },
    {
