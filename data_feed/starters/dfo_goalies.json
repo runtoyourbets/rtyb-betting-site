@@ -1,7 +1,58 @@
 {
- "fetched": "2026-12-23T00:05Z",
+ "fetched": "2026-12-23T00:33Z",
  "days": {
   "2026-12-22": [
+   {
+    "away": "BOS",
+    "home": "NYI",
+    "start": "2026-12-23T00:00:00.000Z",
+    "ag": {
+     "name": "Jeremy Swayman",
+     "status": "confirmed",
+     "news": "Swayman will start on Long Island on Tuesday.",
+     "src": "Russ Macias"
+    },
+    "hg": {
+     "name": "Semyon Varlamov",
+     "status": "confirmed",
+     "news": "Varlamov will start vs. Boston on Tuesday.",
+     "src": "Stefen Rosner"
+    }
+   },
+   {
+    "away": "BUF",
+    "home": "PIT",
+    "start": "2026-12-23T00:00:00.000Z",
+    "ag": {
+     "name": "Colten Ellis",
+     "status": "confirmed",
+     "news": "Ellis led the Sabres onto the ice for warmups.",
+     "src": "Bill Hoppe"
+    },
+    "hg": {
+     "name": "Sergei Murashov",
+     "status": "confirmed",
+     "news": "Murashov will start vs. Buffalo on Tuesday.",
+     "src": "Dan Potash"
+    }
+   },
+   {
+    "away": "TOR",
+    "home": "DET",
+    "start": "2026-12-23T00:00:00.000Z",
+    "ag": {
+     "name": "Sergei Bobrovsky",
+     "status": "confirmed",
+     "news": "Bobrovsky led the Maple Leafs onto the ice for warmups.",
+     "src": "David Alter"
+    },
+    "hg": {
+     "name": "Michal Postava",
+     "status": "confirmed",
+     "news": "Postava will start vs. Toronto on Tuesday.",
+     "src": "Helene St. James"
+    }
+   },
    {
     "away": "NJ",
     "home": "NYR",
@@ -51,57 +102,6 @@
      "status": "confirmed",
      "news": "Vasilevskiy will start vs. St. Louis on Tuesday.",
      "src": "Diandra Loux"
-    }
-   },
-   {
-    "away": "BUF",
-    "home": "PIT",
-    "start": "2026-12-23T00:00:00.000Z",
-    "ag": {
-     "name": "Colten Ellis",
-     "status": "confirmed",
-     "news": "Ellis led the Sabres onto the ice for warmups.",
-     "src": "Bill Hoppe"
-    },
-    "hg": {
-     "name": "Sergei Murashov",
-     "status": "confirmed",
-     "news": "Murashov will start vs. Buffalo on Tuesday.",
-     "src": "Dan Potash"
-    }
-   },
-   {
-    "away": "TOR",
-    "home": "DET",
-    "start": "2026-12-23T00:00:00.000Z",
-    "ag": {
-     "name": "Sergei Bobrovsky",
-     "status": "confirmed",
-     "news": "Bobrovsky led the Maple Leafs onto the ice for warmups.",
-     "src": "David Alter"
-    },
-    "hg": {
-     "name": "Michal Postava",
-     "status": "confirmed",
-     "news": "Postava will start vs. Toronto on Tuesday.",
-     "src": "Helene St. James"
-    }
-   },
-   {
-    "away": "BOS",
-    "home": "NYI",
-    "start": "2026-12-23T00:00:00.000Z",
-    "ag": {
-     "name": "Jeremy Swayman",
-     "status": "confirmed",
-     "news": "Swayman will start on Long Island on Tuesday.",
-     "src": "Russ Macias"
-    },
-    "hg": {
-     "name": "Semyon Varlamov",
-     "status": "confirmed",
-     "news": "Varlamov will start vs. Boston on Tuesday.",
-     "src": "Stefen Rosner"
     }
    },
    {

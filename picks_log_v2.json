@@ -15680,6 +15680,56 @@
    "tier": "B",
    "units": -1.0
   },
+  "ncaab|401911478|1h|ats|home": {
+   "against": 0,
+   "agree": 3,
+   "align": "Aligned",
+   "away": "uc-san-diego-tritons",
+   "close": {
+    "line": -4.5,
+    "price": 100
+   },
+   "clv": -0.0238,
+   "clv_line": 0.0,
+   "date": "2026-12-22",
+   "evidence": [
+    "E1",
+    "E4",
+    "E4"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "401911478",
+   "home": "san-jos-state-spartans",
+   "id": "ncaab|401911478|1h|ats|home",
+   "line": -4.5,
+   "lines": [
+    "UCSD 1H ats, season badge 0% (0-9) +7.99u",
+    "UCSD 1H ats, 9 straight L",
+    "SJSU 1H ats, 6 straight W"
+   ],
+   "mkt": "ats",
+   "net": 6,
+   "other": null,
+   "pick": "SJSU 1H Spread -4.5",
+   "posted": "2026-12-22T05:15Z",
+   "price": -110,
+   "says": [
+    "UCSD has covered the 1st-half spread in just 0 of 9 this season (0%).",
+    "UCSD has failed to cover 9 straight 1st-half spreads.",
+    "SJSU has covered 6 straight 1st-half spreads."
+   ],
+   "seg": "1h",
+   "sel": "home",
+   "sport": "ncaab",
+   "start": "2026-12-23T00:30Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider"
+   ],
+   "tier": "A"
+  },
   "ncaab|401911527|game|ats|away": {
    "against": 0,
    "agree": 3,
