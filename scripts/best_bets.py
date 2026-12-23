@@ -227,6 +227,67 @@ def is_live(a, now_utc):
     return not t or t <= now_utc
 
 
+LOCK_MAX = 2.0   # points: a scheduled article whose line moved more than this since it was written is held
+
+
+def _bet_now(b, mk_rows):
+    """[line, price] for the bet's market and side right now, or None."""
+    row = ((mk_rows.get(b.get('seg')) or {}).get(b.get('mk')) or {})
+    key = f"{b.get('side')}_{b.get('ou') or 'over'}" if b.get('mk') == 'tt' else b.get('side')
+    return row.get(key)
+
+
+def lock_lines(now_utc, save=True):
+    """Chris, Dec 23 (a reader caught Mavericks +3.5 posted after the line flipped): a Best Bet goes up at the
+    line and price at the moment it goes live, never the draft's. A scheduled article (go_live set) gets each
+    bet's best line and price now at the first build after go_live, before kickoff, then `lines_at` is set and
+    nothing moves it again (the admin's Publish now does the same and sets lines_at). A spread or total that
+    moved more than LOCK_MAX points (or across zero) is held: back to draft with `held`, and Chris gets a
+    Telegram alert, since the story was written for the old number. Returns [(id, note)]."""
+    out = []
+    for a in load():
+        if a.get('status') != 'live' or not a.get('go_live') or a.get('lines_at') or not is_live(a, now_utc) or started(a, now_utc):
+            continue
+        if now_utc - parse(a['go_live']) > timedelta(hours=6):   # long up already: never change what readers saw
+            continue
+        sp = sport_of(a['sport'])
+        d, g = find_game(sp, a.get('game'))
+        if not g:
+            continue
+        rows = market_rows(sp, sp.odds_game(d, g))
+        changes, big = [], []
+        for b in a.get('bets') or []:
+            now = _bet_now(b, rows)
+            if not now or now[1] is None:
+                continue
+            line, price = (None if b.get('mk') in ('ml', 'btts', 'ml3') else now[0]), now[1]
+            if line == b.get('line') and price == b.get('price'):
+                continue
+            was = bet_label(sp, with_team(a, b), short=True) + ' ' + price_txt(b.get('price'))
+            if line is not None and b.get('line') is not None:
+                moved = abs(float(line) - float(b['line']))
+                if moved > LOCK_MAX or (b.get('mk') == 'ats' and float(line) * float(b['line']) < 0):
+                    big.append(f"{was} is now {signed(line) if b.get('mk') == 'ats' else line}")
+                    continue
+            b['line'], b['price'] = line, price
+            changes.append(f"{was} -> {bet_label(sp, with_team(a, b), short=True)} {price_txt(price)}")
+        if big:
+            a['status'], a['held'] = 'draft', 'Line moved since it was written: ' + '; '.join(big)
+            out.append((a['id'], a['held']))
+            try:
+                import alert
+                alert.send(f"Best Bet held (not posted): {a.get('headline') or a['id']}. {a['held']}. Update the bet and Beyond the Numbers in admin, then Publish.")
+            except Exception:
+                pass
+        else:
+            a['lines_at'] = now_utc.strftime('%Y-%m-%dT%H:%M:%SZ')
+            if changes:
+                out.append((a['id'], '; '.join(changes)))
+        if save:
+            write_json(os.path.join(CONTENT, a['id'] + '.json'), a, pretty=True)
+    return out
+
+
 def started(a, now_utc):
     t = parse(a.get('start'))
     return bool(t and t <= now_utc)

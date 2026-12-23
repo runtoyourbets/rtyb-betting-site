@@ -472,6 +472,8 @@
   .bb-cur { display: block; width: 100%; max-width: 420px; aspect-ratio: 1200 / 630; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); }
   .bb-bet { display: grid; grid-template-columns: 1.1fr 1fr 1.4fr 0.7fr 0.7fr 0.6fr 32px; gap: 6px; align-items: center; margin-bottom: 6px; }
   .bb-bet select, .bb-bet input { width: 100%; }
+  .bb-now { grid-column: 1 / -1; margin: -2px 0 4px; font-size: 13px; color: var(--gold, #F5C542); }
+  .bb-now button { margin-left: 8px; }
   .bb-bet-h { color: var(--text-muted); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.04em; }
   .bb-x { background: none; color: var(--text-muted); padding: 4px; font-size: 1rem; }
   .bb-chk { display: flex; gap: 8px; align-items: center; font-size: 0.88rem; margin-bottom: 4px; }
@@ -486,6 +488,7 @@
   @media (max-width: 900px) { .bb-ed { grid-template-columns: 1fr; } .bb-pub { position: static; } .bb-help { grid-template-columns: 1fr; } }
   @media (max-width: 640px) {
     .bb-bet { grid-template-columns: 1fr 1fr; } .bb-bet-head { display: none; }
+    .bb-now { grid-column: 1 / -1; }
     .bb-q thead { display: none; } .bb-q tr { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; padding: 10px 0; border-bottom: 1px solid var(--border-soft); }
     .bb-q td { border: 0; padding: 2px 0; } .bb-q td.bb-why-td { grid-column: 1 / -1; }
   }
@@ -4165,6 +4168,7 @@
       if (a.start && new Date(a.start) <= now) return ['Live · started', 's-live'];
       return [a.show === 'none' ? 'Live · not on Home' : 'Live · on Home until ' + (a.show && a.show !== 'kickoff' ? whenET(a.show) : 'kickoff'), 's-live'];
     }
+    if (a.held) return ['Held: the line moved', 's-take'];
     if (!(a.take || '').trim()) return ['Needs Beyond the Numbers', 's-take'];
     return [(a.drafted ? 'Drafted' : 'Draft') + ((r.g && r.g.bowl) ? ' · bowl' : ''), 's-draft'];
   }
@@ -4282,6 +4286,15 @@
     var row = (((g && g.markets) || {})[b.seg] || {})[b.mk] || {}, x = row[sideKey(b)];
     if (x) { b.line = noLine(b.mk) ? null : x[0]; b.price = x[1]; }
   }
+  // Chris, Dec 23: a Best Bet posts at the line when it goes live, never the draft's (a reader caught Mavericks +3.5
+  // posted after the line had flipped). nowOf: the best [line, price] now when it differs from the bet, else null.
+  function nowOf(b, g) {
+    var x = ((((g && g.markets) || {})[b.seg] || {})[b.mk] || {})[sideKey(b)];
+    if (!x || x[1] == null) return null;
+    var line = noLine(b.mk) ? null : x[0];
+    return (line === b.line || (line == null && b.line == null)) && x[1] === b.price ? null : [line, x[1]];
+  }
+  function nowTxt(b, x) { return (noLine(b.mk) ? '' : ((b.mk === 'total' || b.mk === 'tt') ? x[0] : signed(x[0])) + ' ') + '(' + signed(x[1]) + ')'; }
   function betRows(g) {
     var sp = (D.sports || {})[ED.sport] || {};
     return '<div class="bb-bet bb-bet-head"><span class="bb-bet-h">Segment</span><span class="bb-bet-h">Market</span><span class="bb-bet-h">Side</span><span class="bb-bet-h">Line</span><span class="bb-bet-h">Price</span><span class="bb-bet-h">Units</span><span></span></div>' +
@@ -4292,7 +4305,8 @@
           '<input type="text" data-k="line" value="' + esc(noLine(b.mk) ? '' : ((b.mk === 'total' || b.mk === 'tt') ? (b.line == null ? '' : b.line) : signed(b.line))) + '"' + (noLine(b.mk) ? ' disabled placeholder="-"' : '') + '>' +
           '<input type="text" data-k="price" value="' + esc(signed(b.price)) + '">' +
           '<select data-k="u">' + [0.5, 1, 1.5, 2, 3, 4, 5].map(function(u) { return '<option value="' + u + '"' + (Number(b.u) === u ? ' selected' : '') + '>' + u + 'u</option>'; }).join('') + '</select>' +
-          '<button type="button" class="bb-x" data-del="' + i + '" aria-label="Remove">×</button></div>';
+          '<button type="button" class="bb-x" data-del="' + i + '" aria-label="Remove">×</button>' +
+          (ED.status !== 'live' && nowOf(b, g) ? '<div class="bb-now">The best line now: ' + esc(nowTxt(b, nowOf(b, g))) + '<button type="button" class="bb-link" data-now="' + i + '">Use it</button></div>' : '') + '</div>';
       }).join('') + ((ED.bets || []).length < 3 ? '<button class="bb-link" type="button" id="bbAddBet">+ Add a bet</button>' : '');
   }
   function imgSrc() {
@@ -4322,7 +4336,7 @@
       '<div class="bb-f" style="margin-top:10px"><label>Alt text</label><input type="text" id="bbAlt" value="' + esc((ED.image && ED.image.alt) || (g ? g.away.name + ' vs ' + g.home.name + ' Best Bets' : '')) + '"></div></div>' +
       '<div class="card"><h2>Quick Summary</h2><p class="note">One line each (3 is right). Shown exactly as you write it: no lean is added, so name the bets here only if you want to.</p>' + fmtBar('bbSum') + '<textarea id="bbSum" rows="4">' + esc((ED.summary || []).join('\n')) + '</textarea></div>' +
       '<div class="card bb-take-card"><h2>Beyond the Numbers</h2><p class="note">The story: the script, the spot, our own read. The Betting Staff drafts it; make it yours.</p>' + fmtBar('bbTake') + '<textarea id="bbTake" rows="8" placeholder="The story behind this game…">' + esc(ED.take) + '</textarea><span class="note" id="bbWords"></span></div>' +
-      '<div class="card"><h2>The Best Bet</h2><p class="note">Up to 3, free on the page; first-segment markets first. Line and price fill in with the best price now; graded after the final at what you post.</p><div id="bbBets">' + betRows(g) + '</div></div>' +
+      '<div class="card"><h2>The Best Bet</h2><p class="note">Up to 3, free on the page; first-segment markets first. Line and price fill in with the best price now; graded after the final at what you post. Publish now posts at the line then; a scheduled one takes the best line when it goes live (held as a draft, with a Telegram, if a spread or total moved more than 2 points).</p><div id="bbBets">' + betRows(g) + '</div></div>' +
       '<div class="card"><div class="bb-top"><h2>The Numbers Behind Our Lean</h2><span class="bb-acts"><button class="save" type="button" id="bbRedraft">' + (ED.drafted ? 'Redraft with AI' : 'Draft with AI') + '</button></span></div><p class="note">The Betting Staff’s draft from our numbers; Redraft writes this around your bets (add them first); on a draft it also rewrites the summary and the dek. Your bets and Beyond the Numbers stay. Live: only this section changes.</p>' + (angleStale() ? '<p class="draft-warn">Written before your bet' + ((ED.bets || []).length > 1 ? 's' : '') + ': click Redraft with AI so it makes the case for ' + esc(leadTxt(g)) + '.</p>' : '') + fmtBar('bbAngle') + '<textarea id="bbAngle" rows="10">' + esc(ED.angle) + '</textarea></div>' +
       '</div><div class="bb-pub"><div class="card"><h2>Publish</h2>' +
       checks().map(function(c) { return '<div class="bb-chk"><span class="' + (c[1] ? 'ok' : 'no') + '">' + (c[1] ? '✓' : '✗') + '</span>' + esc(c[0]) + '</div>'; }).join('') +
@@ -4335,7 +4349,7 @@
       '<div class="actions" style="flex-wrap:wrap"><button class="save" type="button" id="bbSave">Save draft</button>' +
       '<button class="publish" type="button" id="bbPublish">' + (ED.status === 'live' ? 'Update' : 'Publish') + '</button></div>' +
       '<p class="note">' + (ok ? 'Live on the next refresh, within about 10 minutes.' : 'Publish turns on once every box is checked.') + '</p>' +
-      '<p class="status" id="bbEdStatus"></p></div>' +
+      '<p class="status' + (ED.held ? ' err' : '') + '" id="bbEdStatus">' + (ED.held ? 'Held, not posted. ' + esc(ED.held) + '. Update the bet (and the story if it needs it), then Publish.' : '') + '</p></div>' +
       '<div class="card"><h2>Card preview</h2><div class="bb-card-prev">' + (imgSrc() ? '<img src="' + imgSrc() + '" alt="">' : '') + '<div><span class="note">' + esc((sp.label || '') + ' · ' + whenET(ED.start)) + '</span><br><b>' + esc((ED.headline || '').split(':')[0]) + '</b>' +
       ((ED.bets || [])[0] ? '<br><span class="note">Lead bet: ' + esc(leadTxt(g)) + '</span>' : '') + '</div></div></div>' +
       (ED.status !== 'draft' ? '<div class="card"><h2>After it’s live</h2><p class="note">Edit any time; the page shows the Updated time. The bets lock at kickoff.</p><div class="actions" style="flex-wrap:wrap">' +
@@ -4536,10 +4550,24 @@
     var del = t.closest('[data-del]'); if (del) { collect(); ED.bets.splice(Number(del.getAttribute('data-del')), 1); $('bbBets').innerHTML = betRows(gameOf(ED)); return; }
     var wb = t.closest('#bbWhen [data-w]'); if (wb) { document.querySelectorAll('#bbWhen [data-w]').forEach(function(x) { x.setAttribute('aria-pressed', String(x === wb)); }); $('bbGoWrap').hidden = wb.getAttribute('data-w') !== 'sched'; return; }
     if (t.closest('#bbSave')) { save(ED.status === 'live' ? 'live' : (ED.status === 'down' ? 'down' : 'draft'), t.closest('button'), 'Saved.'); return; }
+    var useNow = t.closest('[data-now]');
+    if (useNow) { collect(); var gn = gameOf(ED); fill(ED.bets[Number(useNow.getAttribute('data-now'))], gn); $('bbBets').innerHTML = betRows(gn); return; }
     if (t.closest('#bbPublish')) {
       collect();
       var miss = checks().filter(function(c) { return !c[1]; }).map(function(c) { return c[0]; });
       if (miss.length) { status($('bbEdStatus'), 'Still needed: ' + miss.join(', ') + '.', 'err'); return; }
+      var later = !!ED.go_live && new Date(ED.go_live) > new Date();
+      if (ED.status !== 'live' && !later) {   // posting now: the line and price now
+        var gp = gameOf(ED), moved = [];
+        (ED.bets || []).forEach(function(b) { var x = nowOf(b, gp); if (x) { moved.push(nowTxt(b, [b.line, b.price]) + ' to ' + nowTxt(b, x)); fill(b, gp); } });
+        if (moved.length) {
+          $('bbBets').innerHTML = betRows(gp);
+          status($('bbEdStatus'), 'The line moved since this was written: ' + moved.join('; ') + '. The bets now show the line and price now. Check the story still fits, then click Publish again.', 'err');
+          return;
+        }
+        ED.lines_at = new Date().toISOString().slice(0, 19) + 'Z';
+      }
+      delete ED.held;
       save('live', t.closest('button'), ED.status === 'live' ? 'Updated: live on the next refresh (about 10 minutes).' : 'Published: live on the next refresh (about 10 minutes).');
       return;
     }

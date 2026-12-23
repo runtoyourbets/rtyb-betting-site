@@ -739,6 +739,12 @@ Preview is retired (site_settings PREVIEW_LIVE false): every /preview/ and /{spo
   next refresh.
 - Analytics (scripts/betfade_client.js, the old name): GA on every page; articles send best_bets_view and
   best_bets_click, cards best_bets_card.
+- Post at the line now (Chris, Dec 23: a reader caught Mavericks +3.5 posted after the line flipped): admin shows "The best line
+  now" under any bet whose line or price moved since the draft (Use it); Publish now swaps in the line and price now and asks for
+  a second click, then saves lines_at. A scheduled article takes the best line at the first build after go_live
+  (best_bets.lock_lines in build_site.write_best_bets; never after kickoff or 6 hours after go_live); a spread or total that moved
+  more than 2 points (LOCK_MAX) or across zero is held: back to draft with `held`, a Telegram alert, "Held: the line moved" in
+  the queue (tests/test_best_bets_lock.py).
 - The record is back on the Best Bets pages (Chris, Dec 23; best_bets.SHOW_RECORD_HUB): a small Results-style card (max 560px)
   at the bottom above Updated: All Best Bets then each sport (a sport's page: each segment), Record | Win % | Units (units hidden
   for guests), a line under it; cards and CD's page still follow SHOW_RECORD (off). /best-bets/'s About heading: "How to Read RTYB

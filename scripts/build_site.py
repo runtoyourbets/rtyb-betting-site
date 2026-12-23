@@ -1341,6 +1341,8 @@ def write_best_bets(template, now_utc):
     """Best Bets (scripts/best_bets.py): every live article, the hubs, CD's page, forwards for articles
     taken down, and the admin's queue (ops-n2viaz/bestbets.json)."""
     import best_bets
+    for aid, note in best_bets.lock_lines(now_utc):   # a scheduled article posts at the line when it goes live
+        print('Best Bets lines:', aid, note)
     bare = template.replace('__GUIDES_BLOCK__', '')
 
     def render_sport(sp, title, desc, body, page_dir):
