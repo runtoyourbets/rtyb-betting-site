@@ -9611,13 +9611,14 @@
    "sel": "lo",
    "sport": "nba",
    "start": "2026-12-23T03:30Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Under",
     "Rider",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "nba|401910171|game|ats|away": {
    "against": 0,
@@ -9668,14 +9669,15 @@
    "sel": "away",
    "sport": "nba",
    "start": "2026-12-23T03:30Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Plus",
     "Rider",
     "Hot",
     "Fresh"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.9091
   },
   "nba|401937079|1h|ats|away": {
    "against": 0,
