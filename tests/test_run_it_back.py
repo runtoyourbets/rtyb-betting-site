@@ -1,4 +1,5 @@
 """Run It Back (Chris, Dec 15): the stories come from code, the page shows only approved nights."""
+from datetime import datetime, timezone
 import os
 import sys
 import unittest
@@ -95,6 +96,44 @@ class Pages(unittest.TestCase):
         self.assertIn('By RTYB Betting Staff', body)
         self.assertNotIn('CD', body)
         self.assertNotIn('onight', body)
+
+
+class Holds(unittest.TestCase):
+    FACTS = {'nba': {'games': [{'an': 'Pistons', 'hn': 'Thunder', 'as': 127, 'hs': 117, 'halves': [[69, 60], [58, 57]]}]}}
+
+    def doc(self, line, **kw):
+        return dict({'night': '2026-12-22', 'status': 'draft', 'headline': 'Pistons stun the Thunder', 'dek': 'Detroit won it on the road.',
+                     'sports': {'nba': {'on': True, 'lines': [line]}}, 'facts': self.FACTS}, **kw)
+
+    def run_draft(self, cur, writes):
+        saved = []
+        with mock.patch.object(R, 'read', return_value=cur), mock.patch.object(R, 'save', side_effect=lambda d: saved.append(dict(d))), \
+                mock.patch.object(R, 'all_final', return_value=True), mock.patch.object(R, 'night_facts', return_value=self.FACTS), \
+                mock.patch.object(R, 'hot', return_value=None), mock.patch.object(R, 'write', side_effect=writes) as w, \
+                mock.patch.dict(R.os.environ, {'ANTHROPIC_API_KEY': 'x', 'TELEGRAM_BOT_TOKEN': ''}):
+            R.draft('2026-12-22', now_utc=datetime(2026, 12, 23, 12, tzinfo=timezone.utc))
+        return saved, w
+
+    def w(self, line):
+        return ('Pistons stun the Thunder', 'Detroit won it on the road.', {'nba': [line]}, 'm')
+
+    def test_half_totals_pass_and_made_up_numbers_do_not(self):
+        self.assertEqual(R.checks(self.doc('129 points at the half, 115 after it.')), [])
+        self.assertEqual(R.checks(self.doc('131 points at the half.')), ['numbers not in the facts: 131'])
+
+    def test_held_draft_goes_live_once_it_passes(self):
+        saved, w = self.run_draft(self.doc('129 points at the half.', held=['numbers not in the facts: 129']), [])
+        self.assertEqual((saved[0]['status'], 'held' in saved[0], w.call_count), ('live', False, 0))
+
+    def test_held_draft_that_still_fails_and_a_plain_draft_stay(self):
+        self.assertEqual(self.run_draft(self.doc('131 points.', held=['x']), [])[0], [])
+        self.assertEqual(self.run_draft(self.doc('129 points.'), [])[0], [])
+
+    def test_second_try_then_hold(self):
+        saved, w = self.run_draft(None, [self.w('131 points.'), self.w('129 points.')])
+        self.assertEqual((saved[-1]['status'], w.call_count), ('live', 2))
+        saved, w = self.run_draft(None, [self.w('131 points.'), self.w('133 points.')])
+        self.assertEqual((saved[-1]['status'], w.call_count, bool(saved[-1]['held'])), ('draft', 2, True))
 
 
 if __name__ == '__main__':

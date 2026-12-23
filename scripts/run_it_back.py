@@ -780,7 +780,8 @@ one or two. Use **bold** for the key numbers and the teams the story is about (2
 the side that won it, with its % in parentheses, as the facts' say_it, board and line fields write it."""
 
 
-def write(facts, night):
+def write(facts, night, fix=None):
+    """fix: the checks a first try failed, so the second one can correct them."""
     import anthropic
     import hyphens
     guide = ''
@@ -793,7 +794,8 @@ def write(facts, night):
     resp = client.beta.messages.create(
         model=MODEL, max_tokens=16000, betas=['server-side-fallback-2026-07-01'], fallbacks='default',
         output_config={'effort': 'medium'}, system=SYSTEM.format(guide=guide),
-        messages=[{'role': 'user', 'content': 'Write Run It Back for this night.\n\n<facts>\n' + json.dumps(packet, indent=1, ensure_ascii=False) + '\n</facts>'}])
+        messages=[{'role': 'user', 'content': 'Write Run It Back for this night.\n\n<facts>\n' + json.dumps(packet, indent=1, ensure_ascii=False) + '\n</facts>'
+                   + (('\n\nA first try was held for: ' + '; '.join(fix) + '. Write it again without that. Use only numbers in the facts.') if fix else '')}])
     if resp.stop_reason == 'refusal':
         raise RuntimeError('the model declined')
     text = ''.join(b.text for b in resp.content if b.type == 'text').strip()
@@ -811,6 +813,13 @@ def draft(night=None, now_utc=None, force=False):
     now = et_now(now_utc)
     night = night or (now.date() - timedelta(days=1)).isoformat()
     cur = read(night)
+    if cur and cur.get('status') == 'draft' and cur.get('held') and not force and not checks(cur):
+        # held earlier, passes now (the text or the check was fixed): it goes live, no approval needed
+        cur.pop('held')
+        cur['status'] = 'live'
+        cur['published'] = datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%MZ')
+        save(cur)
+        return cur
     if cur and cur.get('status') not in ('redraft',) and not force:
         return None
     if not force and ((now.hour, now.minute) < DRAFT_AT or not all_final(night)):
@@ -821,13 +830,25 @@ def draft(night=None, now_utc=None, force=False):
     if not os.environ.get('ANTHROPIC_API_KEY'):
         print('ANTHROPIC_API_KEY not set; no Run It Back draft')
         return None
-    headline, dek, lines, model = write(facts, night)
     stamp = datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%MZ')
-    doc = {'night': night, 'status': 'draft', 'headline': headline, 'dek': dek,
-           'sports': {k: {'on': ((cur or {}).get('sports') or {}).get(k, {}).get('on', True), 'lines': lines.get(k) or []} for k in facts},
-           'facts': facts, 'hot': (cur or {}).get('hot') or hot(now_utc), 'made': (cur or {}).get('made') or stamp,
-           'drafted': {'model': model, 'at': stamp}, 'published': None}
+
+    def made(headline, dek, lines, model):
+        return {'night': night, 'status': 'draft', 'headline': headline, 'dek': dek,
+                'sports': {k: {'on': ((cur or {}).get('sports') or {}).get(k, {}).get('on', True), 'lines': lines.get(k) or []} for k in facts},
+                'facts': facts, 'hot': (cur or {}).get('hot') or hot(now_utc), 'made': (cur or {}).get('made') or stamp,
+                'drafted': {'model': model, 'at': stamp}, 'published': None}
+
+    doc = made(*write(facts, night))
     problems = checks(doc)
+    if problems:   # one more try, told what was wrong, before it waits on Chris
+        print('Run It Back held on the first try:', '; '.join(problems))
+        try:
+            again = made(*write(facts, night, problems))
+            left = checks(again)
+            if len(left) < len(problems) or not left:
+                doc, problems = again, left
+        except Exception as e:   # keep the first draft
+            print('Run It Back second try failed:', e)
     if problems:   # stays a draft for Chris; he gets a Telegram ping
         doc['held'] = problems
         save(doc)
@@ -853,6 +874,9 @@ def checks(doc):
         out.append(f'dek length {len(k)}')
     facts = json.dumps(doc.get('facts') or {}, ensure_ascii=False)
     have = set(re.findall(r'\d+(?:\.\d+)?', facts))
+    for f in (doc.get('facts') or {}).values():   # a half's points are both teams' scores added up (Dec 22: a right 129 was held)
+        for g in f.get('games') or []:
+            have |= {str(sum(h)) for h in g.get('halves') or [] if h and None not in h}
     text = [h, k]
     for key in (doc.get('facts') or {}):
         lines = ((doc.get('sports') or {}).get(key) or {}).get('lines') or []
