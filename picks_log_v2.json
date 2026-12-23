@@ -31611,13 +31611,14 @@
    "sel": "lo",
    "sport": "ncaab",
    "start": "2026-12-23T19:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Rider",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.9091
   },
   "ncaab|401929007|1h|ats|away": {
    "against": 0,
