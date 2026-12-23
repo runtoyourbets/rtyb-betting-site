@@ -59,7 +59,7 @@
   "games": [
    {
     "label": "NCAAB · NJIT at Wagner · 1:00 PM ET",
-    "trends": 6,
+    "trends": 5,
     "value": "ncaab:401920874"
    },
    {
@@ -154,7 +154,7 @@
    },
    {
     "label": "NBA · Oklahoma City Thunder at New Orleans Pelicans · 8:00 PM ET",
-    "trends": 15,
+    "trends": 14,
     "value": "nba:401910182"
    },
    {
@@ -194,7 +194,7 @@
    },
    {
     "label": "NBA · Golden State Warriors at LA Clippers · 10:30 PM ET",
-    "trends": 19,
+    "trends": 20,
     "value": "nba:401910186"
    }
   ],
@@ -282,7 +282,7 @@
    },
    {
     "label": "Oklahoma City Thunder at New Orleans Pelicans · 8:00 PM ET",
-    "trends": 15,
+    "trends": 14,
     "value": "nba:401910182"
    },
    {
@@ -307,7 +307,7 @@
    },
    {
     "label": "Golden State Warriors at LA Clippers · 10:30 PM ET",
-    "trends": 19,
+    "trends": 20,
     "value": "nba:401910186"
    }
   ],
@@ -338,7 +338,7 @@
   "games": [
    {
     "label": "NJIT at Wagner · 1:00 PM ET",
-    "trends": 6,
+    "trends": 5,
     "value": "ncaab:401920874"
    },
    {
@@ -712,7 +712,7 @@
    },
    {
     "label": "Jacksonville Jaguars at Dallas Cowboys · 8:20 PM ET",
-    "trends": 16,
+    "trends": 18,
     "value": "nfl:401873154"
    },
    {
