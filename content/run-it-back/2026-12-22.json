@@ -384,7 +384,7 @@
      ]
     }
    ],
-   "results_tries": 7
+   "results_tries": 8
   },
   "nhl": {
    "sport": "nhl",
@@ -2808,7 +2808,7 @@
      ]
     }
    ],
-   "results_tries": 7
+   "results_tries": 8
   },
   "ncaaf": {
    "sport": "ncaaf",
@@ -3236,7 +3236,7 @@
      ]
     }
    ],
-   "results_tries": 7
+   "results_tries": 8
   }
  },
  "hot": {
