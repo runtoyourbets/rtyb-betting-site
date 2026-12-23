@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-23T03:42Z",
+ "fetched": "2026-12-23T04:03Z",
  "days": {
   "2026-12-22": [
    {
@@ -105,6 +105,23 @@
     }
    },
    {
+    "away": "LA",
+    "home": "MIN",
+    "start": "2026-12-23T01:00:00.000Z",
+    "ag": {
+     "name": "Anton Forsberg",
+     "status": "confirmed",
+     "news": "Forsberg will start in Minnesota on Tuesday.",
+     "src": "Heather Rule"
+    },
+    "hg": {
+     "name": "Jesper Wallstedt",
+     "status": "confirmed",
+     "news": "Wallstedt will start vs. Los Angeles on Tuesday.",
+     "src": "Michael Russo"
+    }
+   },
+   {
     "away": "WPG",
     "home": "NSH",
     "start": "2026-12-23T01:00:00.000Z",
@@ -136,23 +153,6 @@
      "status": "confirmed",
      "news": "Oettinger will start vs. Calgary on Tuesday.",
      "src": "Brien Rea"
-    }
-   },
-   {
-    "away": "LA",
-    "home": "MIN",
-    "start": "2026-12-23T01:00:00.000Z",
-    "ag": {
-     "name": "Anton Forsberg",
-     "status": "confirmed",
-     "news": "Forsberg will start in Minnesota on Tuesday.",
-     "src": "Heather Rule"
-    },
-    "hg": {
-     "name": "Jesper Wallstedt",
-     "status": "confirmed",
-     "news": "Wallstedt will start vs. Los Angeles on Tuesday.",
-     "src": "Michael Russo"
     }
    },
    {

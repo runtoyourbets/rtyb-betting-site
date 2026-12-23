@@ -18357,13 +18357,14 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-23T02:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Hot",
     "Home Cooking"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.9091
   },
   "ncaab|401917587|1h|total|hi": {
    "against": 0,
@@ -51000,12 +51001,13 @@
    "sel": "hi",
    "sport": "nhl",
    "start": "2026-12-23T01:00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Over",
     "Home Cooking"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nhl|2026020597|game|ml|home": {
    "against": 2,
@@ -51118,14 +51120,15 @@
    "sel": "hi",
    "sport": "nhl",
    "start": "2026-12-23T01:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Rider",
     "Hot",
     "Home Cooking"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.8
   },
   "nhl|2026020599|1p|btts|hi": {
    "against": 0,
