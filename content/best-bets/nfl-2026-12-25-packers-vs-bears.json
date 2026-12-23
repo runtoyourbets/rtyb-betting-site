@@ -14,17 +14,33 @@
   "Chicago has won the 1st half 79% of the time this season (11-3).",
   "Chicago tends to take the early lead, but some money has come in on Green Bay's 1st half price."
  ],
- "take": "This is a Christmas Day game on Netflix, and the Chicago Bears bring the strongest early-game profile of either team. Chicago has won the 1st quarter in 10 of 13 games and the 1st half in 11 of 14. That is a team that sets the tone from the opening drive.\n\nThe Green Bay Packers are not a slow starter either. Green Bay has won the 1st half 8-3 this season. So the script is not a mismatch. It is the team that starts fast at home against a road team that usually gets to halftime in front.\n\nThe 1st quarter is where Chicago has separated. The Bears are 9-5 against the 1Q spread, while the Packers are 6-8. In a game this close, one early scoring drive can decide that segment.\n\nThe market tells a split story. Chicago's 1st quarter moneyline ticked from -145 to -148. Green Bay's 1st half moneyline dropped from +151 to +140. Some money sees Chicago owning the opening quarter, and some sees Green Bay staying close through the half.",
+ "take": "Green Bay already handled Chicago once this year, 31-7 back in October, and I'm going back to the Packers in the 1st half on Christmas Day.\n\nJordan Love has been money as an underdog, 8-1 against the 1st half spread in that spot since last season. Green Bay has lost just three 1st halves all year. One was a fluke against Atlanta on national TV, one was a beatdown by Minnesota (down 17-0), and one was a 10-7 deficit at Detroit. Look at the road 1st halves: tied 10-10 in New Orleans and 13-13 with the Rams, and up 24-14 in New England. They led 10-7 in Tampa and 19-10 in Minnesota, and they were tied 7-7 with the Jets. They're always in it.\n\nHere's the angle I'm riding: the Bears haven't shown me anything in division games. They've trailed at the half in all three. They were down 6-3 to Minnesota, 14-7 to Green Bay and 19-10 to Detroit. The only win was the Thanksgiving comeback in Detroit, 39-35. Until Chicago shows up early against the division, I'm not buying it.\n\nFirst game on the board on Christmas, and a lot of people will be on the Bears and the Over. Give me Green Bay plus the points.",
  "angle": "### How the 1st quarter plays\n\nChicago has won the 1st quarter 77% of the time this season (10-3). As a favorite, that number is 7-3. The Bears have covered the 1Q spread 64% of the time (9-5). Green Bay has covered it 43% of the time (6-8).\n\nThe 1Q line is Chicago -0.5, with the best price at +110 at Caesars. The 1Q moneyline went Market Up on Chicago, from -145 to -148. The 1Q total holds at 9.5. Green Bay has gone Over it 8-6, and Chicago 6-8.\n\n### How the 1st half plays\n\nChicago has won the 1st half 79% of the time (11-3), and 73% as a favorite (8-3). Both teams are 8-6 against the 1H spread. The line is steady at Chicago -2.5, with the best price at -114 at Bally Bet.\n\nGreen Bay's 1H moneyline went Market Down from +151 to +140, which means money moved toward the Packers. Chicago held at -165. League-wide, home favorites are 87-40 on the 1H moneyline this season, and big favorites are 102-42.\n\nThe 1H total is 24.5. Both teams have gone Over it 6-8 this season. Chicago is 6-5 to the Over as a favorite.",
- "bets": [],
+ "bets": [
+  {
+   "seg": "1h",
+   "mk": "ats",
+   "side": "away",
+   "line": 2.5,
+   "price": 100,
+   "u": 1
+  }
+ ],
  "bf_off": [],
- "image": null,
+ "image": {
+  "v": "mxzj47oo",
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "alt": "Jordan Love and the Packers will look to sweep the Bears on Christmas Day."
+ },
  "go_live": null,
  "show": "kickoff",
  "pin": false,
  "team_pages": true,
  "published": null,
- "updated": "2026-12-23T02:35:51Z",
+ "updated": "2026-12-23T02:44:13Z",
  "drafted": {
   "model": "claude-opus-5-5",
   "at": "2026-12-23T02:35:51Z"
