@@ -21772,12 +21772,13 @@
    "sel": "lo",
    "sport": "ncaab",
    "start": "2026-12-23T03:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.9091
   },
   "ncaab|401920729|1h|ats|away": {
    "against": 1,
@@ -51176,7 +51177,7 @@
    "sel": "hi",
    "sport": "nhl",
    "start": "2026-12-23T02:40:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Plus",
@@ -51184,7 +51185,8 @@
     "Hot",
     "Road Weary"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 1.4
   },
   "nhl|2026020599|1p|total|hi": {
    "against": 0,
@@ -51241,7 +51243,7 @@
    "sel": "hi",
    "sport": "nhl",
    "start": "2026-12-23T02:40:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Rider",
@@ -51249,7 +51251,8 @@
     "Home Cooking",
     "Road Weary"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.625
   },
   "nhl|2026020599|game|ml|away": {
    "against": 0,
@@ -51295,13 +51298,14 @@
    "sel": "away",
    "sport": "nhl",
    "start": "2026-12-23T02:40:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.8333
   },
   "nhl|2026020600|1p|ml3|tie": {
    "against": 0,
@@ -51347,12 +51351,13 @@
    "sel": "tie",
    "sport": "nhl",
    "start": "2026-12-23T02:30:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Plus",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "nhl|2026020600|1p|total|hi": {
    "against": 0,
@@ -51399,13 +51404,14 @@
    "sel": "hi",
    "sport": "nhl",
    "start": "2026-12-23T02:30:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Hot",
     "Home Cooking"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.625
   },
   "nhl|2026020600|game|ats|home": {
    "against": 0,
@@ -51458,13 +51464,14 @@
    "sel": "home",
    "sport": "nhl",
    "start": "2026-12-23T02:30:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Plus",
     "Rider",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.4255
   }
  },
  "v": 2
