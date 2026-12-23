@@ -1,41 +1,7 @@
 {
- "fetched": "2026-12-23T02:03Z",
+ "fetched": "2026-12-23T02:23Z",
  "days": {
   "2026-12-22": [
-   {
-    "away": "TOR",
-    "home": "DET",
-    "start": "2026-12-23T00:00:00.000Z",
-    "ag": {
-     "name": "Sergei Bobrovsky",
-     "status": "confirmed",
-     "news": "Bobrovsky led the Maple Leafs onto the ice for warmups.",
-     "src": "David Alter"
-    },
-    "hg": {
-     "name": "Michal Postava",
-     "status": "confirmed",
-     "news": "Postava will start vs. Toronto on Tuesday.",
-     "src": "Helene St. James"
-    }
-   },
-   {
-    "away": "MTL",
-    "home": "CBJ",
-    "start": "2026-12-23T00:00:00.000Z",
-    "ag": {
-     "name": "Jacob Fowler",
-     "status": "confirmed",
-     "news": "Fowler will start in Columbus on Tuesday.",
-     "src": "Montreal Canadiens"
-    },
-    "hg": {
-     "name": "Jet Greaves",
-     "status": "confirmed",
-     "news": "Greaves will start vs. Montreal on Tuesday.",
-     "src": "Mark Scheig"
-    }
-   },
    {
     "away": "BOS",
     "home": "NYI",
@@ -51,40 +17,6 @@
      "status": "confirmed",
      "news": "Varlamov will start vs. Boston on Tuesday.",
      "src": "Stefen Rosner"
-    }
-   },
-   {
-    "away": "NJ",
-    "home": "NYR",
-    "start": "2026-12-23T00:00:00.000Z",
-    "ag": {
-     "name": "Connor Hellebuyck",
-     "status": "confirmed",
-     "news": "Hellebuyck will start in New York on Tuesday.",
-     "src": "Kristy Flannery"
-    },
-    "hg": {
-     "name": "Joonas Korpisalo",
-     "status": "confirmed",
-     "news": "Korpisalo will start in New Jersey on Tuesday.",
-     "src": "Mollie Walker"
-    }
-   },
-   {
-    "away": "STL",
-    "home": "TB",
-    "start": "2026-12-23T00:00:00.000Z",
-    "ag": {
-     "name": "Joel Hofer",
-     "status": "confirmed",
-     "news": "Hofer will start in Tampa Bay on Tuesday.",
-     "src": "Lou Korac"
-    },
-    "hg": {
-     "name": "Andrei Vasilevskiy",
-     "status": "confirmed",
-     "news": "Vasilevskiy will start vs. St. Louis on Tuesday.",
-     "src": "Diandra Loux"
     }
    },
    {
@@ -105,20 +37,71 @@
     }
    },
    {
-    "away": "LA",
-    "home": "MIN",
-    "start": "2026-12-23T01:00:00.000Z",
+    "away": "TOR",
+    "home": "DET",
+    "start": "2026-12-23T00:00:00.000Z",
     "ag": {
-     "name": "Anton Forsberg",
+     "name": "Sergei Bobrovsky",
      "status": "confirmed",
-     "news": "Forsberg will start in Minnesota on Tuesday.",
-     "src": "Heather Rule"
+     "news": "Bobrovsky led the Maple Leafs onto the ice for warmups.",
+     "src": "David Alter"
     },
     "hg": {
-     "name": "Jesper Wallstedt",
+     "name": "Michal Postava",
      "status": "confirmed",
-     "news": "Wallstedt will start vs. Los Angeles on Tuesday.",
-     "src": "Michael Russo"
+     "news": "Postava will start vs. Toronto on Tuesday.",
+     "src": "Helene St. James"
+    }
+   },
+   {
+    "away": "NJ",
+    "home": "NYR",
+    "start": "2026-12-23T00:00:00.000Z",
+    "ag": {
+     "name": "Connor Hellebuyck",
+     "status": "confirmed",
+     "news": "Hellebuyck will start in New York on Tuesday.",
+     "src": "Kristy Flannery"
+    },
+    "hg": {
+     "name": "Joonas Korpisalo",
+     "status": "confirmed",
+     "news": "Korpisalo will start in New Jersey on Tuesday.",
+     "src": "Mollie Walker"
+    }
+   },
+   {
+    "away": "MTL",
+    "home": "CBJ",
+    "start": "2026-12-23T00:00:00.000Z",
+    "ag": {
+     "name": "Jacob Fowler",
+     "status": "confirmed",
+     "news": "Fowler will start in Columbus on Tuesday.",
+     "src": "Montreal Canadiens"
+    },
+    "hg": {
+     "name": "Jet Greaves",
+     "status": "confirmed",
+     "news": "Greaves will start vs. Montreal on Tuesday.",
+     "src": "Mark Scheig"
+    }
+   },
+   {
+    "away": "STL",
+    "home": "TB",
+    "start": "2026-12-23T00:00:00.000Z",
+    "ag": {
+     "name": "Joel Hofer",
+     "status": "confirmed",
+     "news": "Hofer will start in Tampa Bay on Tuesday.",
+     "src": "Lou Korac"
+    },
+    "hg": {
+     "name": "Andrei Vasilevskiy",
+     "status": "confirmed",
+     "news": "Vasilevskiy will start vs. St. Louis on Tuesday.",
+     "src": "Diandra Loux"
     }
    },
    {
@@ -156,14 +139,31 @@
     }
    },
    {
+    "away": "LA",
+    "home": "MIN",
+    "start": "2026-12-23T01:00:00.000Z",
+    "ag": {
+     "name": "Anton Forsberg",
+     "status": "confirmed",
+     "news": "Forsberg will start in Minnesota on Tuesday.",
+     "src": "Heather Rule"
+    },
+    "hg": {
+     "name": "Jesper Wallstedt",
+     "status": "confirmed",
+     "news": "Wallstedt will start vs. Los Angeles on Tuesday.",
+     "src": "Michael Russo"
+    }
+   },
+   {
     "away": "VGK",
     "home": "ANH",
     "start": "2026-12-23T02:30:00.000Z",
     "ag": {
      "name": "Carter Hart",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Hart led the Golden Knights onto the ice for warmups.",
+     "src": "Phil Hulett"
     },
     "hg": {
      "name": "Ville Husso",
@@ -184,9 +184,9 @@
     },
     "hg": {
      "name": "Philipp Grubauer",
-     "status": "likely",
-     "news": "Grubauer is in the starter's crease at Seattle's morning skate.",
-     "src": "Mike Benton"
+     "status": "confirmed",
+     "news": "Grubauer led the Kraken onto the ice for warmups.",
+     "src": "@CirclingSports"
     }
    }
   ],

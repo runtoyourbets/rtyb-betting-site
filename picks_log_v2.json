@@ -15982,12 +15982,13 @@
    "sel": "home",
    "sport": "ncaab",
    "start": "2026-12-23T00:30Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.9091
   },
   "ncaab|401911527|game|ats|away": {
    "against": 0,
@@ -20727,12 +20728,13 @@
    "sel": "away",
    "sport": "ncaab",
    "start": "2026-12-23T00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Plus",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 1.05
   },
   "ncaab|401920375|1h|ats|home": {
    "against": 0,
@@ -24129,12 +24131,13 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-23T00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Over",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "ncaab|401921160|game|ml|away": {
    "against": 0,
@@ -24876,14 +24879,15 @@
    "sel": "lo",
    "sport": "ncaab",
    "start": "2026-12-23T00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Rider",
     "Hot",
     "Home Cooking"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.8333
   },
   "ncaab|401921758|1h|ats|home": {
    "against": 0,
@@ -50931,6 +50935,169 @@
     "Rider",
     "Hot",
     "Home Cooking"
+   ],
+   "tier": "A"
+  },
+  "nhl|2026020600|1p|ml3|tie": {
+   "against": 0,
+   "agree": 5,
+   "align": "Mixed",
+   "away": "VGK",
+   "close": {
+    "line": null,
+    "price": 180
+   },
+   "clv": 0.0,
+   "date": "2026-12-22",
+   "evidence": [
+    "E1",
+    "E3",
+    "E3",
+    "E3",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "2026020600",
+   "home": "ANH",
+   "id": "nhl|2026020600|1p|ml3|tie",
+   "line": null,
+   "lines": [
+    "VGK 1P ml3, season badge 44% (16-20) +8.59u",
+    "VGK 1P ml3, Last 10 50% (5-5) +3.85u",
+    "ANH 1P ml3, Last 10 50% (5-5) +4.55u"
+   ],
+   "mkt": "ml3",
+   "net": 6,
+   "other": null,
+   "pick": "1P Tie (3-Way)",
+   "posted": "2026-12-22T05:15Z",
+   "price": 180,
+   "says": [
+    "VGK has been tied after the 1st period in 16 of 36 this season (44%).",
+    "VGK has been tied after the 1st period in 5 of its last 10 (50%).",
+    "ANH has been tied after the 1st period in 5 of its last 10 (50%)."
+   ],
+   "seg": "1p",
+   "sel": "tie",
+   "sport": "nhl",
+   "start": "2026-12-23T02:30:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Hot"
+   ],
+   "tier": "A"
+  },
+  "nhl|2026020600|1p|total|hi": {
+   "against": 0,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "VGK",
+   "close": {
+    "line": 1.5,
+    "price": -155
+   },
+   "clv": -0.0075,
+   "clv_line": 0.0,
+   "date": "2026-12-22",
+   "evidence": [
+    "E1",
+    "E3",
+    "E6",
+    "E8"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "2026020600",
+   "home": "ANH",
+   "id": "nhl|2026020600|1p|total|hi",
+   "line": 1.5,
+   "lines": [
+    "ANH 1P total, season badge 71% (27-11) +6.99u",
+    "ANH 1P total, Last 10 70% (7-3) +1.40u",
+    "ANH 1P total, Home 13-4"
+   ],
+   "mkt": "total",
+   "net": 5,
+   "other": null,
+   "pick": "1P Over 1.5",
+   "posted": "2026-12-22T05:15Z",
+   "price": -160,
+   "says": [
+    "ANH has gone Over in the 1st period in 27 of 38 this season (71%).",
+    "ANH has gone Over in the 1st period in 7 of its last 10 (70%).",
+    "ANH has gone Over in the 1st period in 13 of 17 at home.",
+    "Season scoring averages project 2.0 in the 1st period, against a total of 1.5."
+   ],
+   "seg": "1p",
+   "sel": "hi",
+   "sport": "nhl",
+   "start": "2026-12-23T02:30:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Hot",
+    "Home Cooking"
+   ],
+   "tier": "B"
+  },
+  "nhl|2026020600|game|ats|home": {
+   "against": 0,
+   "agree": 7,
+   "align": "Aligned",
+   "away": "VGK",
+   "close": {
+    "line": 1.5,
+    "price": -245
+   },
+   "clv": 0.0087,
+   "clv_line": 0.0,
+   "date": "2026-12-22",
+   "evidence": [
+    "E4",
+    "E5",
+    "E1",
+    "E3",
+    "E1",
+    "E3",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 9,
+   "game": "2026020600",
+   "home": "ANH",
+   "id": "nhl|2026020600|game|ats|home",
+   "line": 1.5,
+   "lines": [
+    "ANH GAME ats, 6 straight W",
+    "League: Back small underdogs 69% (242-107) +11.87u",
+    "VGK GAME ats, leans L 23 of 36"
+   ],
+   "mkt": "ats",
+   "net": 9,
+   "other": null,
+   "pick": "ANH Game Puck Line +1.5",
+   "posted": "2026-12-22T05:15Z",
+   "price": -235,
+   "says": [
+    "ANH has covered 6 straight.",
+    "League trend: backing small underdogs is 242-107 (69%) this season.",
+    "VGK has failed to cover in 23 of 36 this season.",
+    "ANH has covered in 24 of 38 this season.",
+    "Matchup: ANH usually covers and VGK usually doesn't (Mismatch).",
+    "VGK has covered in just 3 of its last 10 (30%).",
+    "ANH has covered in 8 of its last 10 (80%)."
+   ],
+   "seg": "game",
+   "sel": "home",
+   "sport": "nhl",
+   "start": "2026-12-23T02:30:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Rider",
+    "Hot"
    ],
    "tier": "A"
   }
