@@ -22670,12 +22670,13 @@
    "sel": "lo",
    "sport": "ncaab",
    "start": "2026-12-23T18:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Under",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "ncaab|401920897|1h|total|lo": {
    "against": 0,
