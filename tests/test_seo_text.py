@@ -141,7 +141,9 @@ class BuiltPagesTest(unittest.TestCase):
             with self.subTest(rel):
                 self.assertNotIn('RTYB', t)
                 self.assertNotIn('RTYB', d)
-                self.assertNotIn('RTYB', m.group(0) if m else '')
+                # Chris, Dec 23: /best-bets/'s About heading reads "How to Read RTYB Best Bets" (his words)
+                about = (m.group(0) if m else '').replace('How to Read RTYB Best Bets', '')
+                self.assertNotIn('RTYB', about)
                 self.assertNotIn('RTYB', seo.meta(page, 'og:site_name'))
 
     def test_one_faqpage(self):
