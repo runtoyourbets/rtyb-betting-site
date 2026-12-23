@@ -14,17 +14,33 @@
   "Oregon State won the 1H 82% (9-2) as favorites and went Over the 1H total 77% (10-3) at home.",
   "Two teams that start fast should push the pace in the 1st half, with Oregon State holding a short -1.5 edge."
  ],
- "take": "This is a 1st half between two teams that like to score early. Santa Clara has gone Over the 1H total in 9 of 13 games. Oregon State has done it in 10 of 14. Put them together and the first 20 minutes should move.\n\nOregon State is the team that usually owns the opening half. They won the 1H in 10 of 14 games this season. At home, they won it in 10 of 13. Nearly their whole season has been played in their own building, and it shows in the starts.\n\nSanta Clara is not a soft road visitor, though. They won the 1H in 8 of 13 games, a 62% rate. That is a team that comes out ready. It is why the 1H spread is only 1.5 points.\n\nThe market leaned one way and stayed put on the rest. The 1H moneyline moved toward Oregon State, from -130 to -135. Santa Clara drifted from +110 to +120. The spread and the 78.5 total have not moved off the open.",
+ "take": "Santa Clara opens West Coast Conference play in Corvallis, and we're riding the 1st half Over.\n\nSanta Clara pushes the pace, and it isn't great defensively. Its 1st halves average about 79 points, and it has gone Over in 9 of 13. The only real clunker was a 28-27 1st half against Utah Tech, and nobody can explain that one. Outside of it, the Broncos run and gun, and the points are there every night.\n\nOregon State has been just as good an Over team. The Beavers have gone Over the 1st half total in 10 of 14, and their 1st halves average 80 points. They've put up 40 or more in the 1st half eight times, including 67 against Lamar, and been held under 40 only six times. I expect them to get to 40 at home.\n\nThe number is up there, but don't let that scare you. Both teams average more than this in the 1st half, and the WCC isn't the defensive league it used to be. Give me the Over.",
  "angle": "### How the 1st half plays\n\nThe win-loss story favors Oregon State. They won the 1H 82% (9-2) as favorites, 77% (10-3) at home and 71% (10-4) overall. Santa Clara won the 1H 62% (8-5) this season.\n\nThe spread is a different story. Oregon State covered the 1H spread just 6-8 this season, 6-7 at home and 5-6 as favorites. Santa Clara covered 6-7. Neither side has been a strong cover team at this number.\n\n### The 1H total at 78.5\n\nThe Over trends line up on both sides. Oregon State went Over the 1H total 82% (9-2) as favorites, 77% (10-3) at home and 71% (10-4) this season. Santa Clara went Over 69% (9-4). The total opened and sits at 78.5, with the Over priced at -113 and the Under at -105.\n\nOn the market, Oregon State's 1H moneyline is Market Up, from -130 to -135. Santa Clara's is Market Down, from +110 to +120, with the best price at FanDuel. The 1H spread held at 1.5 the whole way.",
- "bets": [],
+ "bets": [
+  {
+   "seg": "1h",
+   "mk": "total",
+   "side": "over",
+   "line": 78.5,
+   "price": -113,
+   "u": 1
+  }
+ ],
  "bf_off": [],
- "image": null,
+ "image": {
+  "v": "my0itgj6",
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "alt": "Oregon State will meet Santa Clara in a West Coast Conference matchup on Wednesday."
+ },
  "go_live": null,
  "show": "kickoff",
  "pin": false,
  "team_pages": true,
  "published": null,
- "updated": "2026-12-23T19:17:35Z",
+ "updated": "2026-12-23T19:23:37Z",
  "drafted": {
   "model": "claude-opus-5-5",
   "at": "2026-12-23T19:17:35Z"
