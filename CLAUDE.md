@@ -739,6 +739,10 @@ Preview is retired (site_settings PREVIEW_LIVE false): every /preview/ and /{spo
   next refresh.
 - Analytics (scripts/betfade_client.js, the old name): GA on every page; articles send best_bets_view and
   best_bets_click, cards best_bets_card.
+- The record is back on the Best Bets pages (Chris, Dec 23; best_bets.SHOW_RECORD_HUB): a small Results-style card (max 560px)
+  at the bottom above Updated: All Best Bets then each sport (a sport's page: each segment), Record | Win % | Units (units hidden
+  for guests), a line under it; cards and CD's page still follow SHOW_RECORD (off). /best-bets/'s About heading: "How to Read RTYB
+  Best Bets". Yesterday's Results is at most 640px wide on a computer (Home and arenas).
 - No record anywhere (Chris, Dec 16: "just editorial content that we're trying to hook people with... images and my thoughts"):
   best_bets.SHOW_RECORD False hides the record block on /best-bets/, the sport hubs and CD's page, and the W/L result on
   past cards; the SEO text has no grading section. Bets are still graded in the data (record() / grade_bet), so
