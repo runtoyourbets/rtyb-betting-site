@@ -5343,7 +5343,11 @@ __THEME_HEAD__
   .bb-past-more { margin: 14px 0 0; }
   .bb-hub .bbs-pills { margin: 4px 0 14px; }
   .bb-hub-sub { margin: 2px 0 12px; max-width: 62ch; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); color: var(--text-muted); }   /* the index pages' intro size (Chris, Dec 14) */
-  .bb-rec { margin-top: 28px; }
+  .bb-rec { margin-top: 28px; max-width: 560px; }   /* a small card, not full width (Chris, Dec 23) */
+  .bb-rec .daily-summary h3 { color: var(--text-muted); font-size: var(--fs-price); font-weight: var(--fw-body); }
+  .bb-rec-note { margin: 10px 0 0; font-family: var(--ff-body); font-size: var(--fs-price); color: var(--text-muted); }
+  /* Yesterday's Results: no wider than it needs to be on a computer (Chris, Dec 23: "look at all the middle space") */
+  @media (min-width: 760px) { #results .fr-res .daily-summary, #results .fr-res > [data-pane] { max-width: 640px; } }
   .bb-rec .bb-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .bb-rec .bb-by-mk { margin-top: 10px; }
   .bb-o-seg { display: flex; flex-direction: column; gap: 6px; }

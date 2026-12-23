@@ -988,22 +988,36 @@ PAST_FIRST = 6   # past articles shown on a Best Bets page before More (all of t
 
 
 def record_block(arts, now_utc, key=None):
-    """The Best Bets record (Chris, Dec 14: on the Best Bets pages, not each story): record, units, win rate and each
-    market's record; it sits at the bottom of the page, above the Updated line and the About."""
+    """The Best Bets record (Chris, Dec 23): a small card in the Results box's look (Yesterday's Results): All Best Bets,
+    then each sport (a sport's page: each segment), Record | Win % | Units; units hidden for guests. It sits at the
+    bottom of the page, above the Updated line and the About, with a short line under it."""
     rec = record(arts, now_utc, key)
-    n = rec['w'] + rec['l']
-    none = not n and not rec.get('p')
-    pct = f"{round(100 * rec['w'] / n)}%" if n else '-'
-    tiles = ''.join(f'<div class="bb-tile"><span class="bb-k">{k}</span><span class="bb-tile-v">{v}</span></div>' for k, v in (
-        ('Record', '-' if none else rec_txt(rec)), ('Units', '-' if none else units_html(rec['u'])), ('Win rate', pct)))
-    rows = ''.join(f'<li><span>{esc(k)}</span><span>{v[0]}-{v[1]} {units_html(round(v[2], 2))}</span></li>' for k, v in rec['by'].items())
-    lab = (sports.BY_KEY[key]['label'] + ' ') if key else ''
-    return (f'<section class="bb-sec bb-rec"><h2 class="bb-h2">{esc(lab)}Best Bets record</h2><div class="bb-tiles">{tiles}</div>'
-            + (f'<ul class="bb-by-mk">{rows}</ul>' if rows else '')
-            + ('<p class="bb-note">The first results post after tonight&rsquo;s finals.</p>' if none else '')   # no graded-line note (Chris, Dec 15)
-            + '</section>')
+    def row(label, w, l, p, u):
+        n = w + l
+        r = f"{w}-{l}" + (f"-{p}" if p else '')
+        pct = f"{round(100 * w / n)}%" if n else '-'
+        return (f'<div class="ds-row"><span class="ds-label">{esc(label)}</span><span class="ds-right">'
+                f'<span class="ds-record ds-col-rec mono">{r}</span><span class="ds-col-pct mono">{pct}</span>'
+                f'<span class="ds-col-units">{units_html(round(u, 2))}</span></span></div>')
+    if not (rec['w'] + rec['l'] + rec.get('p', 0)):
+        return ''
+    rows = row(('All ' + sports.BY_KEY[key]['label'] + ' Best Bets') if key else 'All Best Bets', rec['w'], rec['l'], rec.get('p', 0), rec['u'])
+    if key:
+        rows += ''.join(row(k, v[0], v[1], 0, v[2]) for k, v in rec['by'].items())
+    else:
+        for sp in sports.SPORTS:
+            r = record(arts, now_utc, sp['key'])
+            if r['w'] + r['l'] + r.get('p', 0):
+                rows += row(sp['label'], r['w'], r['l'], r.get('p', 0), r['u'])
+    head = ('<div class="ds-row ds-head"><span></span><span class="ds-right"><span class="ds-col-rec">Record</span>'
+            '<span class="ds-col-pct">Win %</span><span class="ds-col-units">Units</span></span></div>')
+    return (f'<section class="bb-sec bb-rec"><h2 class="bb-h2">Best Bets Record</h2>'
+            f'<div class="daily-summary gm-results"><h3>Every Best Bet, graded at the posted line and price</h3>{head}{rows}</div>'
+            '<p class="bb-rec-note">Our staff&rsquo;s picks on the night&rsquo;s biggest games, with our own analysis behind each one. '
+            'Not every bet wins, but we track all of them, wins and losses.</p></section>')
 
 
+SHOW_RECORD_HUB = True   # Chris, Dec 23: the record card on the Best Bets pages (cards and CD's page still follow SHOW_RECORD)
 SHOW_RECORD = False   # Chris, Dec 16: Best Bets are editorial (the story, the images, his thoughts): no record or results anywhere
 
 
@@ -1056,7 +1070,7 @@ def hub_html(arts, root, now_utc, key=None):
         btn = f'<button type="button" class="seg-btn bb-past-more{cls}" onclick="{js}">More</button>' if len(past) > PAST_PHONE else ''
         pastb = (f'<h2 class="bb-h2">{"Last " + esc(lab) + " Best Bets" if not upcoming and key else "Past Best Bets"}</h2>'
                  f'<div class="bb-grid">{cards}</div>{btn}')
-    return f'<div class="bb-hub">{head}{today}{pastb}{record_block(arts, now_utc, key).replace("{root}", root) if SHOW_RECORD else ""}</div>'
+    return f'<div class="bb-hub">{head}{today}{pastb}{record_block(arts, now_utc, key) if SHOW_RECORD_HUB else ""}</div>'
 
 
 ABOUT = {

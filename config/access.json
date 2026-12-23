@@ -811,7 +811,7 @@
   },
   "hide_for_guests": {
     "_about": "Columns guests don't see (CSS selectors); the row's W-L record stays.",
-    "units": ".tm-u, .st-u, th[data-sort=\"units\"], .dw-u, .tll-val .tm-u, .cf-units-pill, .rc-ubtn",
+    "units": ".tm-u, .st-u, th[data-sort=\"units\"], .dw-u, .tll-val .tm-u, .cf-units-pill, .rc-ubtn, .bb-rec .ds-col-units",
     "stats_recent": "th[data-sort=\"l10\"], td.tl-l10, .h2h-l5h",
     "second_half": "[data-seg-row=\"2h\"]"
   },

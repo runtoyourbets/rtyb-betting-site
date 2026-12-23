@@ -4,7 +4,7 @@ title: "Best Bets & Predictions Today: Expert Picks | Run To Your Bets"
 description: "Today's best bets, picks and predictions from the Run To Your Bets Betting Staff: first quarter, half and period angles, the story and our lean."
 intro: "Our best bets for today's games: the quick summary, the story and our lean."
 ---
-## Run To Your Bets Best Bets
+## How to Read RTYB Best Bets
 
 The Run To Your Bets Betting Staff analyzes all the numbers and simplifies them for you: one article per game, with a quick summary, the best bet, the story behind the matchup and the numbers behind our lean. Most of them lead with a first-segment bet (first quarter, first half, first period or first inning), where our database has the deepest edge, and add full-game plays when the numbers line up.
 
