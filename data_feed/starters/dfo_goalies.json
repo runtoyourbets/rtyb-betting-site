@@ -1,41 +1,7 @@
 {
- "fetched": "2026-12-23T01:33Z",
+ "fetched": "2026-12-23T02:03Z",
  "days": {
   "2026-12-22": [
-   {
-    "away": "BOS",
-    "home": "NYI",
-    "start": "2026-12-23T00:00:00.000Z",
-    "ag": {
-     "name": "Jeremy Swayman",
-     "status": "confirmed",
-     "news": "Swayman will start on Long Island on Tuesday.",
-     "src": "Russ Macias"
-    },
-    "hg": {
-     "name": "Semyon Varlamov",
-     "status": "confirmed",
-     "news": "Varlamov will start vs. Boston on Tuesday.",
-     "src": "Stefen Rosner"
-    }
-   },
-   {
-    "away": "BUF",
-    "home": "PIT",
-    "start": "2026-12-23T00:00:00.000Z",
-    "ag": {
-     "name": "Colten Ellis",
-     "status": "confirmed",
-     "news": "Ellis led the Sabres onto the ice for warmups.",
-     "src": "Bill Hoppe"
-    },
-    "hg": {
-     "name": "Sergei Murashov",
-     "status": "confirmed",
-     "news": "Murashov will start vs. Buffalo on Tuesday.",
-     "src": "Dan Potash"
-    }
-   },
    {
     "away": "TOR",
     "home": "DET",
@@ -51,23 +17,6 @@
      "status": "confirmed",
      "news": "Postava will start vs. Toronto on Tuesday.",
      "src": "Helene St. James"
-    }
-   },
-   {
-    "away": "NJ",
-    "home": "NYR",
-    "start": "2026-12-23T00:00:00.000Z",
-    "ag": {
-     "name": "Connor Hellebuyck",
-     "status": "confirmed",
-     "news": "Hellebuyck will start in New York on Tuesday.",
-     "src": "Kristy Flannery"
-    },
-    "hg": {
-     "name": "Joonas Korpisalo",
-     "status": "confirmed",
-     "news": "Korpisalo will start in New Jersey on Tuesday.",
-     "src": "Mollie Walker"
     }
    },
    {
@@ -88,6 +37,40 @@
     }
    },
    {
+    "away": "BOS",
+    "home": "NYI",
+    "start": "2026-12-23T00:00:00.000Z",
+    "ag": {
+     "name": "Jeremy Swayman",
+     "status": "confirmed",
+     "news": "Swayman will start on Long Island on Tuesday.",
+     "src": "Russ Macias"
+    },
+    "hg": {
+     "name": "Semyon Varlamov",
+     "status": "confirmed",
+     "news": "Varlamov will start vs. Boston on Tuesday.",
+     "src": "Stefen Rosner"
+    }
+   },
+   {
+    "away": "NJ",
+    "home": "NYR",
+    "start": "2026-12-23T00:00:00.000Z",
+    "ag": {
+     "name": "Connor Hellebuyck",
+     "status": "confirmed",
+     "news": "Hellebuyck will start in New York on Tuesday.",
+     "src": "Kristy Flannery"
+    },
+    "hg": {
+     "name": "Joonas Korpisalo",
+     "status": "confirmed",
+     "news": "Korpisalo will start in New Jersey on Tuesday.",
+     "src": "Mollie Walker"
+    }
+   },
+   {
     "away": "STL",
     "home": "TB",
     "start": "2026-12-23T00:00:00.000Z",
@@ -102,6 +85,40 @@
      "status": "confirmed",
      "news": "Vasilevskiy will start vs. St. Louis on Tuesday.",
      "src": "Diandra Loux"
+    }
+   },
+   {
+    "away": "BUF",
+    "home": "PIT",
+    "start": "2026-12-23T00:00:00.000Z",
+    "ag": {
+     "name": "Colten Ellis",
+     "status": "confirmed",
+     "news": "Ellis led the Sabres onto the ice for warmups.",
+     "src": "Bill Hoppe"
+    },
+    "hg": {
+     "name": "Sergei Murashov",
+     "status": "confirmed",
+     "news": "Murashov will start vs. Buffalo on Tuesday.",
+     "src": "Dan Potash"
+    }
+   },
+   {
+    "away": "LA",
+    "home": "MIN",
+    "start": "2026-12-23T01:00:00.000Z",
+    "ag": {
+     "name": "Anton Forsberg",
+     "status": "confirmed",
+     "news": "Forsberg will start in Minnesota on Tuesday.",
+     "src": "Heather Rule"
+    },
+    "hg": {
+     "name": "Jesper Wallstedt",
+     "status": "confirmed",
+     "news": "Wallstedt will start vs. Los Angeles on Tuesday.",
+     "src": "Michael Russo"
     }
    },
    {
@@ -136,23 +153,6 @@
      "status": "confirmed",
      "news": "Oettinger will start vs. Calgary on Tuesday.",
      "src": "Brien Rea"
-    }
-   },
-   {
-    "away": "LA",
-    "home": "MIN",
-    "start": "2026-12-23T01:00:00.000Z",
-    "ag": {
-     "name": "Anton Forsberg",
-     "status": "confirmed",
-     "news": "Forsberg will start in Minnesota on Tuesday.",
-     "src": "Heather Rule"
-    },
-    "hg": {
-     "name": "Jesper Wallstedt",
-     "status": "confirmed",
-     "news": "Wallstedt will start vs. Los Angeles on Tuesday.",
-     "src": "Michael Russo"
     }
    },
    {

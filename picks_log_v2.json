@@ -12952,14 +12952,15 @@
    "sel": "home",
    "sport": "ncaab",
    "start": "2026-12-23T00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Rider",
     "Hot",
     "Home Cooking"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "ncaab|401909691|1h|total|lo": {
    "against": 0,
@@ -17043,12 +17044,13 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-23T00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.9524
   },
   "ncaab|401916300|1h|ats|away": {
    "against": 0,
@@ -18183,6 +18185,63 @@
    ],
    "tier": "B",
    "units": 1.65
+  },
+  "ncaab|401917585|game|total|hi": {
+   "against": 0,
+   "agree": 6,
+   "align": "Mixed",
+   "away": "harvard-crimson",
+   "close": {
+    "line": 140.5,
+    "price": -110
+   },
+   "clv": 0.0,
+   "clv_line": -1.0,
+   "date": "2026-12-22",
+   "evidence": [
+    "E1",
+    "E1",
+    "E3",
+    "E6",
+    "E2",
+    "E8"
+   ],
+   "evidence_against": [],
+   "for": 7,
+   "game": "401917585",
+   "home": "saint-marys-gaels",
+   "id": "ncaab|401917585|game|total|hi",
+   "line": 141.5,
+   "lines": [
+    "SMC GAME total, season badge 77% (10-3) +6.49u",
+    "HARV GAME total, leans O 6 of 10",
+    "SMC GAME total, Last 10 70% (7-3) +3.66u"
+   ],
+   "mkt": "total",
+   "net": 7,
+   "other": null,
+   "pick": "Game Over 141.5",
+   "posted": "2026-12-22T05:15Z",
+   "price": -110,
+   "says": [
+    "SMC has gone Over in 10 of 13 this season (77%).",
+    "HARV has gone Over in 6 of 10 this season.",
+    "Matchup: both teams lean Over (Fireworks).",
+    "SMC has gone Over in 7 of its last 10 (70%).",
+    "SMC has gone Over in 7 of 8 at home.",
+    "Season scoring averages project 147.0, against a total of 141.5."
+   ],
+   "seg": "game",
+   "sel": "hi",
+   "sport": "ncaab",
+   "start": "2026-12-23T02:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Hot",
+    "Home Cooking"
+   ],
+   "tier": "A"
   },
   "ncaab|401917587|1h|total|hi": {
    "against": 0,
@@ -26674,6 +26733,108 @@
    ],
    "tier": "A",
    "units": -1.0
+  },
+  "ncaab|401922520|1h|ats|away": {
+   "against": 0,
+   "agree": 4,
+   "align": "Aligned",
+   "away": "evansville-purple-aces",
+   "close": {
+    "line": 6.5,
+    "price": -115
+   },
+   "clv": 0.0111,
+   "clv_line": -1.0,
+   "date": "2026-12-22",
+   "evidence": [
+    "E1",
+    "E4",
+    "E1",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "401922520",
+   "home": "valparaiso-beacons",
+   "id": "ncaab|401922520|1h|ats|away",
+   "line": 5.5,
+   "lines": [
+    "EVAN 1H ats, season badge 78% (7-2) +4.45u",
+    "EVAN 1H ats, 7 straight W",
+    "VALP 1H ats, leans L 6 of 10"
+   ],
+   "mkt": "ats",
+   "net": 6,
+   "other": null,
+   "pick": "EVAN 1H Spread +5.5",
+   "posted": "2026-12-22T05:15Z",
+   "price": -110,
+   "says": [
+    "EVAN has covered the 1st-half spread in 7 of 9 this season (78%).",
+    "EVAN has covered 7 straight 1st-half spreads.",
+    "VALP has failed to cover the 1st-half spread in 6 of 10 this season.",
+    "Matchup: EVAN usually covers the 1st half and VALP usually doesn't (Mismatch)."
+   ],
+   "seg": "1h",
+   "sel": "away",
+   "sport": "ncaab",
+   "start": "2026-12-23T02:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Rider"
+   ],
+   "tier": "A"
+  },
+  "ncaab|401922520|game|total|hi": {
+   "against": 0,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "evansville-purple-aces",
+   "close": {
+    "line": 148.5,
+    "price": -105
+   },
+   "clv": 0.0,
+   "clv_line": -1.0,
+   "date": "2026-12-22",
+   "evidence": [
+    "E1",
+    "E5",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401922520",
+   "home": "valparaiso-beacons",
+   "id": "ncaab|401922520|game|total|hi",
+   "line": 149.5,
+   "lines": [
+    "VALP GAME total, season badge 80% (8-2) +5.50u",
+    "League: Over: conference games 58% (94-69) +18.60u",
+    "VALP GAME total, Last 10 80% (8-2) +5.50u"
+   ],
+   "mkt": "total",
+   "net": 5,
+   "other": null,
+   "pick": "Game Over 149.5",
+   "posted": "2026-12-22T05:15Z",
+   "price": -105,
+   "says": [
+    "VALP has gone Over in 8 of 10 this season (80%).",
+    "League trend: conference games have gone Over, 94-69 (58%) this season.",
+    "VALP has gone Over in 8 of its last 10 (80%)."
+   ],
+   "seg": "game",
+   "sel": "hi",
+   "sport": "ncaab",
+   "start": "2026-12-23T02:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Hot"
+   ],
+   "tier": "B"
   },
   "ncaab|401923266|1h|ats|home": {
    "against": 0,
