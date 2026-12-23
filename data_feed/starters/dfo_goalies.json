@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-23T00:33Z",
+ "fetched": "2026-12-23T01:03Z",
  "days": {
   "2026-12-22": [
    {
@@ -17,6 +17,23 @@
      "status": "confirmed",
      "news": "Varlamov will start vs. Boston on Tuesday.",
      "src": "Stefen Rosner"
+    }
+   },
+   {
+    "away": "STL",
+    "home": "TB",
+    "start": "2026-12-23T00:00:00.000Z",
+    "ag": {
+     "name": "Joel Hofer",
+     "status": "confirmed",
+     "news": "Hofer will start in Tampa Bay on Tuesday.",
+     "src": "Lou Korac"
+    },
+    "hg": {
+     "name": "Andrei Vasilevskiy",
+     "status": "confirmed",
+     "news": "Vasilevskiy will start vs. St. Louis on Tuesday.",
+     "src": "Diandra Loux"
     }
    },
    {
@@ -88,23 +105,6 @@
     }
    },
    {
-    "away": "STL",
-    "home": "TB",
-    "start": "2026-12-23T00:00:00.000Z",
-    "ag": {
-     "name": "Joel Hofer",
-     "status": "confirmed",
-     "news": "Hofer will start in Tampa Bay on Tuesday.",
-     "src": "Lou Korac"
-    },
-    "hg": {
-     "name": "Andrei Vasilevskiy",
-     "status": "confirmed",
-     "news": "Vasilevskiy will start vs. St. Louis on Tuesday.",
-     "src": "Diandra Loux"
-    }
-   },
-   {
     "away": "LA",
     "home": "MIN",
     "start": "2026-12-23T01:00:00.000Z",
@@ -127,9 +127,9 @@
     "start": "2026-12-23T01:00:00.000Z",
     "ag": {
      "name": "Stuart Skinner",
-     "status": "likely",
-     "news": "Skinner is in the starter's crease at Winnipeg's morning skate.",
-     "src": "Mitchell Clinton"
+     "status": "confirmed",
+     "news": "Skinner will start Tuesday in Nashville.",
+     "src": "Ken Wiebe"
     },
     "hg": {
      "name": "Juuse Saros",
