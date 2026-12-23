@@ -18423,6 +18423,60 @@
    "tier": "A",
    "units": -1.0
   },
+  "ncaab|401917589|1h|total|hi": {
+   "against": 0,
+   "agree": 5,
+   "align": "Mixed",
+   "away": "santa-clara-broncos",
+   "close": {
+    "line": 79.5,
+    "price": -105
+   },
+   "clv": 0.0,
+   "clv_line": -1.0,
+   "date": "2026-12-23",
+   "evidence": [
+    "E1",
+    "E5",
+    "E1",
+    "E3",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 7,
+   "game": "401917589",
+   "home": "oregon-state-beavers",
+   "id": "ncaab|401917589|1h|total|hi",
+   "line": 80.5,
+   "lines": [
+    "ORST 1H total, season badge 71% (10-4) +5.14u",
+    "League: Over: conference games 54% (91-79) +4.09u",
+    "SCU 1H total, leans O 9 of 13"
+   ],
+   "mkt": "total",
+   "net": 7,
+   "other": null,
+   "pick": "1H Over 80.5",
+   "posted": "2026-12-23T05:17Z",
+   "price": -105,
+   "says": [
+    "ORST has gone Over in the 1st half in 10 of 14 this season (71%).",
+    "League trend: conference games have gone Over, 91-79 (54%) this season.",
+    "SCU has gone Over in the 1st half in 9 of 13 this season.",
+    "Matchup: both teams lean Over in the 1st half (Fireworks).",
+    "SCU has gone Over in the 1st half in 7 of its last 10 (70%)."
+   ],
+   "seg": "1h",
+   "sel": "hi",
+   "sport": "ncaab",
+   "start": "2026-12-23T23:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Hot"
+   ],
+   "tier": "A"
+  },
   "ncaab|401917908|game|ats|home": {
    "against": 0,
    "agree": 4,
@@ -21243,6 +21297,65 @@
    ],
    "tier": "B",
    "units": 0.9524
+  },
+  "ncaab|401920576|game|total|lo": {
+   "against": 2,
+   "agree": 6,
+   "align": "Mixed",
+   "away": "marquette-golden-eagles",
+   "close": {
+    "line": 145.5,
+    "price": -110
+   },
+   "clv": 0.0116,
+   "clv_line": 1.0,
+   "date": "2026-12-23",
+   "evidence": [
+    "E1",
+    "E3",
+    "E1",
+    "E3",
+    "E6",
+    "E2"
+   ],
+   "evidence_against": [
+    "E5"
+   ],
+   "for": 7,
+   "game": "401920576",
+   "home": "butler-bulldogs",
+   "id": "ncaab|401920576|game|total|lo",
+   "line": 146.5,
+   "lines": [
+    "MARQ GAME total, season badge 85% (11-2) +8.36u",
+    "MARQ GAME total, Last 10 80% (8-2) +5.51u",
+    "BTLR GAME total, leans U 8 of 13"
+   ],
+   "mkt": "total",
+   "net": 5,
+   "other": "League trend: conference games have gone Over, 99-71 (58%) this season.",
+   "pick": "Game Under 146.5",
+   "posted": "2026-12-23T05:17Z",
+   "price": -105,
+   "says": [
+    "MARQ has gone Under in 11 of 13 this season (85%).",
+    "BTLR has gone Under in 8 of 13 this season.",
+    "Matchup: both teams lean Under (Lockdown).",
+    "MARQ has gone Under in 8 of its last 10 (80%).",
+    "BTLR has gone Under in 8 of its last 10 (80%).",
+    "BTLR has gone Over in just 2 of 8 at home."
+   ],
+   "seg": "game",
+   "sel": "lo",
+   "sport": "ncaab",
+   "start": "2026-12-23T23:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Hot",
+    "Home Cooking"
+   ],
+   "tier": "B"
   },
   "ncaab|401920578|1h|total|hi": {
    "against": 0,
