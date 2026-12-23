@@ -370,7 +370,7 @@ def card(sport, p, root, lead=None, hidden=False, view='all'):
             for k in pers) + '</div>')
     stk = stacked(p) and view == 'stacked'   # the Stacked look only under the Stacked pill (Chris, Dec 15)
     stk_mark = (f'<span class="pk-sti" title="Stacked" aria-label="Stacked">{bettor_types.stack_icon("pk-pic")}</span>'
-                if view == 'all' and stacked(p) else '')   # under All: the Stacked icon top left
+                if view in ('all', 'stacked') and stacked(p) else '')   # under All: the Stacked icon top left; under Stacked it shows in List (Dec 22)
     band = (f'<div class="pk-stk">{bettor_types.stack_icon()}<span class="pk-stk-t">Stacked</span>'
             f'<span class="pk-stk-s">{len(pers)} personas + the move</span></div>') if stk else ''
     return (f'<div class="st-card pk-card{" pk-stacked" if stk else ""}"{" hidden" if hidden else ""}{" data-pk-prem" if prem else ""} data-per="{" ".join(pers + (["stacked"] if stk else []))}" data-pk-id="{pid}" data-sp="{esc(getattr(sport, "label", "") or "")}" data-seg="{esc(p.get("seg") or "")}" data-mk="{esc(p.get("mkt") or "")}">'
