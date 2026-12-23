@@ -31,7 +31,7 @@ picked in the admin afterwards, so never name a bet or a side to play.
 - **dek**: one sentence, 140-160 characters: the matchup, the spot and the number that matters.
   It is also the page's Google description.
 - **summary**: 3 short lines for the Quick Summary box: the spot, the key number, how the game
-  should unfold. The site adds "Our lean" from the bets.
+  should unfold. Never name the bet or a lean here: the bets have their own section (Chris, Dec 23).
 - **beyond** (Beyond the Numbers): 3 to 4 short paragraphs on the script and the story: who
   controls the first segment, how each team starts, what the line movement says about where the
   money went.

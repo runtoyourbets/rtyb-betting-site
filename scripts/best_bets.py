@@ -735,12 +735,9 @@ def bets_block(a, root, now_utc):
 
 
 def summary_block(a):
-    """Quick Summary: the staff's lines on the matchup, then our lean (from the first bet)."""
-    sp = sport_of(a['sport'])
+    """Quick Summary: the staff's lines on the matchup, exactly as written in admin. Never an "Our lean" line
+    (Chris, Dec 23: with 3 bets it named only the first one); the bets have their own section."""
     lines = [x.strip() for x in (a.get('summary') or []) if str(x).strip()]
-    lb = lead_bet(a)
-    if lb:
-        lines.append(f"Our lean: {bet_label(sp, with_team(a, lb))}" + (f" ({price_txt(lb.get('price'))})" if lb.get('price') is not None else ''))
     if not lines:
         return ''
     return ('<section class="bb-take bb-sum"><div class="bb-take-h"><span class="bb-take-name">Quick Summary</span></div>'
