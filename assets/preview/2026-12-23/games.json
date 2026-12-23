@@ -59,7 +59,7 @@
   "games": [
    {
     "label": "NCAAB · NJIT at Wagner · 1:00 PM ET",
-    "trends": 5,
+    "trends": 4,
     "value": "ncaab:401920874"
    },
    {
@@ -154,7 +154,7 @@
    },
    {
     "label": "NBA · Oklahoma City Thunder at New Orleans Pelicans · 8:00 PM ET",
-    "trends": 14,
+    "trends": 15,
     "value": "nba:401910182"
    },
    {
@@ -282,7 +282,7 @@
    },
    {
     "label": "Oklahoma City Thunder at New Orleans Pelicans · 8:00 PM ET",
-    "trends": 14,
+    "trends": 15,
     "value": "nba:401910182"
    },
    {
@@ -338,7 +338,7 @@
   "games": [
    {
     "label": "NJIT at Wagner · 1:00 PM ET",
-    "trends": 5,
+    "trends": 4,
     "value": "ncaab:401920874"
    },
    {
@@ -647,7 +647,7 @@
    },
    {
     "label": "Green Bay Packers at Chicago Bears · 1:00 PM ET",
-    "trends": 15,
+    "trends": 16,
     "value": "nfl:401873141"
    },
    {
