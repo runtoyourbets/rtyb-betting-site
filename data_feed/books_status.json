@@ -15,7 +15,7 @@
   },
   "105": {
    "coverage": {
-    "nba": 84,
+    "nba": 98,
     "ncaab": 31,
     "ncaaf": 93,
     "nfl": 100,
@@ -54,7 +54,7 @@
   },
   "121": {
    "coverage": {
-    "nba": 74,
+    "nba": 96,
     "ncaab": 32,
     "ncaaf": 100,
     "nfl": 100,
@@ -132,7 +132,7 @@
   },
   "66": {
    "coverage": {
-    "nba": 86,
+    "nba": 100,
     "ncaab": 92,
     "ncaaf": 100,
     "nfl": 81,
@@ -158,7 +158,7 @@
   },
   "89": {
    "coverage": {
-    "nba": 79,
+    "nba": 100,
     "ncaab": 88,
     "ncaaf": 87,
     "nfl": 50,
