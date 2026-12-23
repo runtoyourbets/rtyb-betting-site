@@ -6768,6 +6768,10 @@
   .lv-list [data-lv-kind="picks"] > .pk-card:not(.acc-card):not([data-pg-off]):not([hidden]) { display: flex !important; flex-direction: row; align-items: center; gap: 16px; }
   .lv-list [data-lv-kind="picks"] .pk-top { flex: 0 0 300px; justify-content: flex-start; gap: 12px; }
   .lv-list [data-lv-kind="picks"] .pk-card > .pk-nar { display: none; }
+  /* Stacked in List (Chris, Dec 22: the band squeezed into the row): no band, the Stacked icon before the game; Cards keep the band */
+  .pk-stacked .pk-sti { display: none; }
+  .lv-list [data-lv-kind="picks"] .pk-card > .pk-stk { display: none; }
+  .lv-list [data-lv-kind="picks"] .pk-stacked .pk-sti { display: inline-grid; }
   .lv-list [data-lv-kind="picks"] .pk-slot { flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 16px; }
   .lv-list [data-lv-kind="picks"] .pk-pick { flex: none; }
   .lv-list [data-lv-kind="picks"] .pk-stats { flex: 1 1 0; min-width: 0; }
