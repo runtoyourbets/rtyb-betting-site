@@ -568,7 +568,7 @@
     "value": "ncaab:401906813"
    },
    {
-    "label": "NCAAF · Arizona State at Washington · 8:30 PM ET",
+    "label": "NCAAF · Arizona State at Washington · 8:40 PM ET",
     "trends": 1,
     "value": "ncaaf:401874411"
    },
@@ -1289,7 +1289,7 @@
     "value": "ncaaf:401874410"
    },
    {
-    "label": "Arizona State at Washington · 8:30 PM ET",
+    "label": "Arizona State at Washington · 8:40 PM ET",
     "trends": 1,
     "value": "ncaaf:401874411"
    },
@@ -1536,7 +1536,7 @@
    },
    {
     "label": "Los Angeles Chargers at Miami Dolphins · 1:00 PM ET",
-    "trends": 23,
+    "trends": 24,
     "value": "nfl:401873150"
    },
    {
