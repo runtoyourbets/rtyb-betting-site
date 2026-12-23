@@ -184,7 +184,7 @@
    },
    {
     "label": "NBA · Dallas Mavericks at Sacramento Kings · 10:00 PM ET",
-    "trends": 24,
+    "trends": 25,
     "value": "nba:401910185"
    },
    {
@@ -194,7 +194,7 @@
    },
    {
     "label": "NBA · Golden State Warriors at LA Clippers · 10:30 PM ET",
-    "trends": 20,
+    "trends": 19,
     "value": "nba:401910186"
    }
   ],
@@ -297,7 +297,7 @@
    },
    {
     "label": "Dallas Mavericks at Sacramento Kings · 10:00 PM ET",
-    "trends": 24,
+    "trends": 25,
     "value": "nba:401910185"
    },
    {
@@ -307,7 +307,7 @@
    },
    {
     "label": "Golden State Warriors at LA Clippers · 10:30 PM ET",
-    "trends": 20,
+    "trends": 19,
     "value": "nba:401910186"
    }
   ],
