@@ -6,7 +6,7 @@
  "away": "cle",
  "home": "wsh",
  "start": "2026-12-24T00:00Z",
- "status": "draft",
+ "status": "live",
  "headline": "Cavaliers vs Wizards Best Bets, Picks & Predictions: 1st Quarter & 1st Half (Dec 23)",
  "dek": "Cavaliers at Wizards in the 1st quarter and 1st half: Cleveland wins the 1st half 60% of the time, and the 1H spread has moved from -3.5 to -4.5.",
  "summary": [
@@ -14,17 +14,49 @@
   "Key number: Washington has lost the 1st half 20 of 29 times (69%), and the 1H spread moved from -3.5 to -4.5.",
   "Expect a measured 1st quarter, then Cleveland building a lead by halftime."
  ],
- "take": "This one comes down to the first 24 minutes. The Cleveland Cavaliers come into Washington as the steadier team early, and the Washington Wizards have struggled to keep pace before halftime all season.\n\nCleveland tends to start in control without running up the score. The Cavaliers have won the 1st quarter in 16 of 27 games, but their 1st quarters have gone Under the total 19 of 30 times. Think tight defense and a slow build, not a track meet.\n\nWashington is the opposite story. The Wizards hang around in the 1st quarter, winning it 14 of 30 times. Then the 1st half gets away from them. They have won the 1st half just 9 times in 29 games. At home it is 5-8.\n\nThe market has noticed. Money pushed the 1st half spread from Cavaliers -3.5 to -4.5 and the 1H moneyline from -200 to -210. At the same time, the 1H total dipped from 110.5 to 109.5. The early money sees Cleveland in front and a lower-scoring half.",
+ "take": "This is a business trip for Cleveland. The Cavaliers play in Washington tonight, then don't play again until Sunday, when they host the Wizards in a delayed home-and-home. Win this one, go enjoy Christmas.\n\nThe trouble started around the last holiday. Cleveland got blown out at the Knicks on Thanksgiving Eve, part of a 1-8 stretch that ran from late November into the middle of December. Now it looks like the Cavs have turned it around. They've won 3 of their last 4, including a win over the Knicks on Monday, and the offense is starting to click. Here comes the second holiday, and Cleveland has to take that momentum into the break. This one is a big one.\n\nWashington doesn't get a break at all. The Wizards are on the second night of a back-to-back after beating Toronto last night, and they're back home Saturday against Portland. They've been decent on the second night, but they don't stack wins: after a win this season, they're 4-6 straight up.\n\nCleveland has the horses with James Harden and Donovan Mitchell running the backcourt and Evan Mobley and Jarrett Allen up front. Anthony Davis is questionable for Washington. The Cavs have won the 1st quarter in 16 of 27 decided games and the 1st half in 18 of 30. They beat the Wizards by 10 back in October, but they had to come back from 10 down at the half to do it. This time I want them out of the gate.\n\nWe're taking Cleveland on all three: the 1st quarter, the 1st half and the game. If you like same-game parlays, this is the setup for one. We expect the Cavs to lead after the 1st quarter, lead at halftime and put this one to bed early.",
  "angle": "### How the 1st quarter plays\n\nCleveland has covered the 1st quarter spread 18-12 (60%) this season. The number sits at -2.5 and has not moved. The Cavaliers also win the 1st quarter outright 59% of the time (16-11).\n\nThe total tells the bigger 1st quarter story. Cleveland has gone Under the 1Q total 19-11 (63%). As favorites, that climbs to 12-6 (67%). On the road it is 8-5 (62%). The line holds at 55.5, and the Under is the pricier side at -120. Washington is the counterweight: its 1st quarters went Over 15-11 as underdogs.\n\n### How the 1st half plays\n\nThe 1st half is where the gap shows. Cleveland has won the 1st half 18-12 (60%), and 11-7 (61%) as favorites. Washington has won it only 9-20 (31%), and 8-18 (31%) as underdogs.\n\nMarket Up: the 1H spread moved from Cleveland -3.5 to -4.5, and the 1H moneyline went from -200 to -210. Market Down: the 1H total slid from 110.5 to 109.5. Both moves line up with Cleveland's profile of leading early without a shootout.\n\nFor the full game, road favorites on the moneyline are 123-60 this season. The numbers lean Cleveland early and lean toward a measured pace.",
- "bets": [],
+ "bets": [
+  {
+   "seg": "1q",
+   "mk": "ats",
+   "side": "away",
+   "line": -2.5,
+   "price": -103,
+   "u": 1
+  },
+  {
+   "seg": "1h",
+   "mk": "ats",
+   "side": "away",
+   "line": -4.5,
+   "price": -105,
+   "u": 1
+  },
+  {
+   "seg": "game",
+   "mk": "ats",
+   "side": "away",
+   "line": -8.5,
+   "price": -106,
+   "u": 1
+  }
+ ],
  "bf_off": [],
- "image": null,
+ "image": {
+  "v": "my0j4y36",
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "alt": "James Harden (L) and Donovan Mitchell have the Cavaliers clicking heading into the Christmas break."
+ },
  "go_live": null,
  "show": "kickoff",
  "pin": false,
  "team_pages": true,
- "published": null,
- "updated": "2026-12-23T19:19:36Z",
+ "published": "2026-12-23T19:32:33Z",
+ "updated": "2026-12-23T19:32:33Z",
  "drafted": {
   "model": "claude-opus-5-5",
   "at": "2026-12-23T19:19:36Z"
