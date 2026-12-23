@@ -7,26 +7,31 @@
  "home": "butler-bulldogs",
  "start": "2026-12-23T23:00Z",
  "status": "draft",
+ "author": "dj",
  "headline": "Marquette vs Butler Best Bets, Picks & Predictions: 1st Half (Dec 23)",
- "dek": "Marquette visits Butler on FS1 as a 4.5-point 1st half favorite, and the 1st half total has dropped from 69.5 to 68.5 with both teams leaning Under.",
+ "dek": "Marquette at Butler 1st half picks: Marquette has gone Under 4 straight, Butler is 6-2 to the Under in its last 8, and the 1st half total is 68.5.",
  "summary": [
-  "Marquette at Butler on Wednesday, Dec 23, 6:00 PM ET on FS1, priced on the 1st half.",
-  "Marquette is 11-0 in 1st halves as a favorite, and Butler is 10-0 in 1st halves at home.",
-  "Expect a grinding 1st half: Marquette has gone Under the 1H total 9-4 and the total is down to 68.5."
+  "Marquette visits Butler Wednesday at 6:00 PM ET at Hinkle Fieldhouse on FS1.",
+  "Marquette has gone Under the 1st half total in 9 of 13 and 4 straight. Butler has gone Under in 6 of its last 8.",
+  "The 1st half total came down a point, from 69.5 to 68.5."
  ],
- "take": "Something has to give in this 1st half. Marquette has won the 1st half in all 11 games it has played as a favorite. Butler has won the 1st half in all 10 of its home games. Both streaks can't survive Wednesday night.\n\nMarquette starts fast and starts clean. It has won the 1st half 11-2 this season and covered the 1H spread in those same 11 games. The script is a team that gets its margin early and doesn't need a shootout to do it.\n\nButler is a different team at home. It is 10-3 in 1st halves overall and perfect at home. It has covered the 1H spread 7-3 there. On the road the 1H cover rate drops off sharply, so the building is the whole story for Butler.\n\nThe market has taken a side on the moneyline. Marquette's 1H price moved from -205 to -240 while the spread held at 4.5. The 1st half total moved down a point. The money expects Marquette to lead at the break and expects fewer points getting there.",
- "angle": "### How the 1st half plays\n\nMarquette has covered the 1st half spread 11-2 this season (85%). As a favorite it is 10-1 (91%). It has won the 1st half outright in 11 of 11 games as a favorite. Those are the strongest numbers on the board.\n\nButler pushes back at home. It has won the 1st half 10-0 at home and covered the 1H spread 7-3 (70%). Overall it is just 7-6 against the 1H number (54%).\n\n**Market Up:** Marquette's 1H moneyline went from -205 to -240. Butler's price drifted only from +196 to +200. The 1H spread opened and sits at Marquette -4.5, with Marquette at -104 at FanDuel and Butler at -115 at Fanatics.\n\n### The 1st half total\n\n**Market Down:** the 1H total opened 69.5 and is now 68.5. Marquette has gone Under the 1H total 9-4 this season (69%) and 7-4 as a favorite (64%). Butler has gone Under 6-4 at home (60%).\n\nNeither team has an Over case in the numbers. Marquette has cleared the 1H total in only 4 of 13 games (31%). Butler is 6-7 to the Over overall and 4-6 at home.",
- "bets": [],
+ "take": "Under the 1st Half total is the play as Marquette gets into a little more Big East action.\n\n1st Half Unders have been really good to us, and the oddsmakers have caught up with Marquette. At the start of the season they were hanging 1st Half totals in the 70s on this team. The last five have all been under 70. It hasn't mattered. Marquette has gone Under in **4 straight**, on numbers from 64.5 to 69.5, and tonight's number is **68.5**.\n\nThis is Shaka Smart basketball. Marquette went into the Xavier game ranked 6th in the country in defensive efficiency, and then held Xavier to **19 points** in the 1st Half. Wisconsin got **17**. That's ridiculous. Those are quality teams too, not a bunch of cupcakes. Nobody has scored more than 24 on them in the 1st Half in the last five games.\n\nThey're pretty solid on offense, but now they go on the road to Hinkle Fieldhouse to play a Butler team that's sound defensively. Butler held Georgia Tech to 28 in the 1st Half last Saturday and USC Upstate to 22 before that. Providence got them for 41 and Boise State lit them up for 51 back in November, but I'm calling that one an anomaly.\n\nButler isn't going to shoot crazy numbers either. They had a couple of big 1st Halves early, but those came against inferior opponents. Now they get a top-level defense, and they've played the last two without leading scorer Jalen Jackson. They're on a run of their own too: **6-2 to the Under** in their last eight 1st Halves, and this is another team that used to see totals in the 70s.\n\nAs they say, styles make fights. We're going with defense.\n\nGive me the 1st Half Under.",
+ "angle": "### How the 1st half plays\n\nThe 1st half Under 68.5 is -108. Marquette has gone Under the 1st half total in 9 of 13 (69%) and 4 straight. Those last four 1st halves averaged 61.5 points, a full touchdown below tonight's number.\n\nMarquette is giving up 24 points per 1st half this season. Over the last five games it's 19: Wagner 21, Wisconsin 17, New Hampshire 15, Mississippi State 24 and Xavier 19.\n\nButler has gone Under in 6 of its last 8 1st halves (75%). At Hinkle Fieldhouse, the last three 1st halves have all gone Under.\n\n### The full game\n\nMarquette has gone Under the full-game total in 11 of 13 (85%). Butler has gone Under in 8 of 13 (62%). The full-game total is 146.5, with Marquette favored by about 8.\n\n### The market\n\nThe 1st half total opened at 69.5 and has come down to 68.5, the same way as our Under.",
+ "bets": [
+  {
+   "seg": "1h",
+   "mk": "total",
+   "side": "under",
+   "line": 68.5,
+   "price": -108,
+   "u": 1
+  }
+ ],
  "bf_off": [],
  "image": null,
  "go_live": null,
  "show": "kickoff",
  "pin": false,
  "team_pages": true,
- "published": null,
- "updated": "2026-12-23T16:30:17Z",
- "drafted": {
-  "model": "claude-opus-5-5",
-  "at": "2026-12-23T16:30:17Z"
- }
+ "published": null
 }
