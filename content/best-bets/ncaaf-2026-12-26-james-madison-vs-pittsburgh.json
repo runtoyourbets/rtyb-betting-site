@@ -36,7 +36,14 @@
   }
  ],
  "bf_off": [],
- "image": null,
+ "image": {
+  "v": "my0ur2q3",
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "alt": "Head coach Billy Napier and James Madison will meet Pittsburgh in the Fenway Bowl."
+ },
  "go_live": null,
  "show": "kickoff",
  "pin": false,
@@ -55,5 +62,5 @@
    }
   ]
  },
- "updated": "2026-12-24T00:52:55Z"
+ "updated": "2026-12-24T00:57:41Z"
 }
