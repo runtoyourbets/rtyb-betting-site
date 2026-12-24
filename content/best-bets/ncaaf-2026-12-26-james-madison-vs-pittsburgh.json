@@ -15,8 +15,8 @@
   "James Madison won the 1st half outright 10 times in 12 and outscored teams 22.9 to 10.1 before halftime.",
   "Pitt has failed to cover 3 straight and lost its finale 41-17; fading a team off a blowout covered 18-9 in ACC games."
  ],
- "take": "James Madison just dropped 66 on Coastal Carolina without its starting left tackle. This offense rolls, and quarterback JC Evans has been sharp since he took over. The Dukes' 1st halves have gone Over 4 straight.\n\nPitt is a mess heading into this one. The starting center and right guard are in the portal. So are two edge rushers with 29 pressures apiece, a starting safety and a wide receiver. The defensive coordinator left for Arkansas. Head coach Pat Narduzzi doesn't even know who his QB is, and both top running backs missed the finale. The Panthers didn't cover any of their last 3, and they went Under their own team total in all 3. They're coming off a 41-17 loss to Cal, and teams in that spot have been a fade all year.\n\nJMU wins the 1st half like it's a habit, 10 of 12 this season. Give me James Madison in the 1st half.",
- "angle": "### Our numbers\n\nJames Madison -3.5 in the 1st half is -102. The Dukes covered the 1st half spread 8-4 (67%), won the 1st half outright 10-2 and covered the 1st quarter spread 9-3. They averaged 41.2 points a game and 11.1 in the 1st quarter alone. Pitt allowed 23.1 points a game before losing half its pass rush and two offensive linemen.\n\n### Trends and streaks\n\n- James Madison has gone Over the 1st half total 4 straight and the full-game total 3 straight.\n- Pitt has failed to cover the 1st quarter, 2nd half and full-game spreads 3 straight, and gone Under its team total 3 straight.\n- In ACC games, fading a team off a blowout covered the full-game spread 18-9 (67%). Across college football, it's 142-78 (65%) in the 1st half.\n- Road favorites have won the 1st quarter 148-75 (66%) this season.\n\n### What's working against us\n\nPitt's 1st halves have gone Under 4 straight. And small underdogs have covered the 1st quarter spread 170-129 (57%) across college football.\n\n### Team totals, and outside the conference\n\nJames Madison outscored teams 22.9 to 10.1 in the 1st half and went Over its 1st half team total 7-4. Outside its conference it held teams to 7.2 points per 1st half and went 3-1 against the 1st half spread. Pitt's last 5 games: 9.6 points per 1st half and 18.8 a game, 1-4 straight up. The number against us: Pitt went 3-0 in non-conference 1st halves, all in September.\n\n### The market\n\nThe full-game spread moved from JMU -3.5 to -5.",
+ "take": "I'll take the team that still has its pieces.\n\nPitt has lost too many key people. The starting center and right guard are in the portal. So are two edge rushers with 29 pressures apiece. The defensive coordinator left for Arkansas, and the starting quarterback tore his ACL. The Panthers started 5-0, then lost six of their last seven.\n\nJames Madison has a quarterback plan. QB JC Evans has the job, he's already said he's coming back in 2027, and the Dukes just hung 66 on Coastal Carolina. In a bowl game, I'd rather be on the side with a little more synergy, and that's James Madison.\n\nThey don't wait around, either. The Dukes won the 1st half in 10 of 12 games, by an average score of 22.9 to 10.1. They won the 1st quarter in 10 of 12, too.\n\nThe full-game spread opened at James Madison -3.5, and it's up to -4.5. I like the Dukes in the 1st half, and I like them for the game.",
+ "angle": "### Our numbers\n\nJames Madison -3.5 in the 1st half is -102. The Dukes covered the 1st half spread 8-4 (67%), won the 1st half outright 10-2 and covered the 1st quarter spread 9-3. They averaged 41.2 points a game and 11.1 in the 1st quarter alone. Pitt allowed 23.1 points a game before losing half its pass rush and two offensive linemen.\n\n### Trends and streaks\n\n- James Madison has gone Over the 1st half total 4 straight and the full-game total 3 straight.\n- Pitt has failed to cover the 1st quarter, 2nd half and full-game spreads 3 straight, and gone Under its team total 3 straight.\n- In ACC games, fading a team off a blowout covered the full-game spread 18-9 (67%). Across college football, it's 142-78 (65%) in the 1st half.\n- Road favorites have won the 1st quarter 148-75 (66%) this season.\n\n### What's working against us\n\nPitt's 1st halves have gone Under 4 straight. And small underdogs have covered the 1st quarter spread 170-129 (57%) across college football.\n\n### Team totals, and outside the conference\n\nJames Madison outscored teams 22.9 to 10.1 in the 1st half and went Over its 1st half team total 7-4. Outside its conference it held teams to 7.2 points per 1st half and went 3-1 against the 1st half spread. Pitt's last 5 games: 9.6 points per 1st half and 18.8 a game, 1-4 straight up. The number against us: Pitt went 3-0 in non-conference 1st halves, all in September.\n\n### The market\n\nThe full-game spread moved from JMU -3.5 to -4.5, and some books are at -5 or higher. The Dukes are 8-4 against the full-game spread.",
  "bets": [
   {
    "seg": "1h",
@@ -24,6 +24,14 @@
    "side": "away",
    "line": -3.5,
    "price": -102,
+   "u": 1
+  },
+  {
+   "seg": "game",
+   "mk": "ats",
+   "side": "away",
+   "line": -4.5,
+   "price": -105,
    "u": 1
   }
  ],
@@ -46,5 +54,6 @@
     "u": 1
    }
   ]
- }
+ },
+ "updated": "2026-12-24T00:52:55Z"
 }
