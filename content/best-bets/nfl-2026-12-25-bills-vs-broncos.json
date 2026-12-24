@@ -12,9 +12,9 @@
  "summary": [
   "Christmas Day on Netflix: the Bills visit the Broncos, now -3 on the full-game spread after opening -2.5.",
   "Key number: Buffalo has won the 1st half 75% of the time this season (9-3).",
-  "Script: Denver can hang early in the 1st quarter, then Buffalo pulls ahead by halftime."
+  "Script: Denver starts slow at home, and Buffalo comes out fast after trailing at the half three straight weeks."
  ],
- "take": "The Buffalo Bills and Denver Broncos meet on Christmas Day, 4:30 PM ET on Netflix. Buffalo is the road favorite. The full-game spread has gone from -2.5 to -3, so the market has pushed the Bills past the key number.\n\nThe 1st quarter is where Denver has a real case. The Broncos have won the 1st quarter in 7 of 11 games this season (64%). Buffalo has won it 7-5 (58%), and 6-4 (60%) as favorites. Both teams tend to start fast, so the opening 15 minutes look closer than the full-game number.\n\nThe 1st half is where Buffalo stands apart. The Bills have won the 1st half 9-3 (75%) this season and 8-3 (73%) as favorites. Denver is 7-6 (54%) in the 1st half. The script is a tight start, then the Bills take control before the break.\n\nThe money agrees. The 1st quarter moneyline went from -152 to -158 on Buffalo, and Denver's 1st half price fell from +159 to +150. The full-game total jumped from 47.5 to 52.5. Bettors expect points, even though neither team has been an Over team in the early segments.",
+ "take": "This one's personal for Buffalo. Denver knocked the Bills out of last season's playoffs in the divisional round, 33-30 in overtime in Denver, and cost them a shot at the Super Bowl. QB Josh Allen threw an interception in overtime, and the Broncos kicked the winner. These two have traded playoff knockouts, and now it's Buffalo's turn. If there's no urgency in that locker room on Christmas, there never will be.\n\nEnough's enough with the slow starts, too. Buffalo trailed at the half in each of its last three games: down 20-10 at New England, 23-13 at Green Bay and 14-9 to Chicago. The Bills keep winning second halves, but this is the week they come out of the gates hot and handle business early.\n\nDenver can't get out of the chute at home. Look at the Broncos' 1st Quarter points at home this season: 6 against Miami, 3 against Las Vegas, 3 against Kansas City, then shutouts against Seattle, the Rams and Jacksonville. That's 12 points in six home games. Denver is 1-5 against the 1st Quarter spread at home.\n\nAllen has been 13-1 straight up in revenge games since 2023 and 10-1 on holidays. Buffalo has led after the 1st Quarter in half its games. I'm expecting a statement.",
  "angle": "### How the 1st quarter plays\n\nThe 1st quarter spread sits at Bills -0.5 (+104) and Broncos +0.5 (-120). Both teams are 7-7 (50%) covering the 1st quarter spread, so the spread record doesn't split them. The split is in who wins the quarter: Denver 7-4 (64%), Buffalo 6-4 (60%) as favorites. The 1st quarter total is 9.5, with the Over at -142. Denver has gone Over the 1st quarter total only 6-8 (43%). Buffalo is 7-6 (54%).\n\n### How the 1st half plays\n\nThe 1st half line is Bills -2.5 (-114), with the moneyline at -167 and Denver at +150. Buffalo's 9-3 (75%) record winning the 1st half is the strongest number in the packet. Covering is a different story: the Bills are 7-7 (50%) against the 1st half spread and 6-7 (46%) as favorites. Denver is 6-8 (43%) covering the 1st half spread.\n\nThe broader trends point the same way as the moneyline. Big favorites on the 1st half moneyline are 102-42 this season, and fading big underdogs on the 1st half moneyline is 83-27.\n\nThe 1st half total holds at 24.5, Over -109 and Under -110. Both teams have gone Over the 1st half total just 6-8 (43%). That runs against the full-game total moving 5 points up, from 47.5 to 52.5. Market Up on the full game, but the early-segment records still lean low.",
  "bets": [
   {
@@ -48,7 +48,7 @@
  "pin": false,
  "team_pages": true,
  "published": "2026-12-23T02:50:51Z",
- "updated": "2026-12-23T02:50:51Z",
+ "updated": "2026-12-24T00:40:18Z",
  "drafted": {
   "model": "claude-opus-5-5",
   "at": "2026-12-23T02:46:27Z"
