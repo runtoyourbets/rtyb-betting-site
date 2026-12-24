@@ -9679,6 +9679,218 @@
    "tier": "A",
    "units": 0.9091
   },
+  "nba|401910172|1q|ats|away": {
+   "against": 0,
+   "agree": 5,
+   "align": "Aligned",
+   "away": "det",
+   "close": {
+    "line": 0.5,
+    "price": -102
+   },
+   "clv": -0.0446,
+   "clv_line": 0.0,
+   "date": "2026-12-23",
+   "evidence": [
+    "E3",
+    "E4",
+    "E1",
+    "E3",
+    "E4"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401910172",
+   "home": "atl",
+   "id": "nba|401910172|1q|ats|away",
+   "line": 0.5,
+   "lines": [
+    "DET 1Q ats, Last 10 80% (8-2) +5.41u",
+    "DET 1Q ats, 3 straight W",
+    "ATL 1Q ats, leans L 19 of 28"
+   ],
+   "mkt": "ats",
+   "net": 5,
+   "other": null,
+   "pick": "DET 1Q Spread +0.5",
+   "posted": "2026-12-23T05:54Z",
+   "price": -122,
+   "says": [
+    "ATL has failed to cover the 1st-quarter spread in 19 of 28 this season.",
+    "DET has covered the 1st-quarter spread in 8 of its last 10 (80%).",
+    "ATL has covered the 1st-quarter spread in just 3 of its last 10 (30%).",
+    "DET has covered 3 straight 1st-quarter spreads.",
+    "ATL has failed to cover 3 straight 1st-quarter spreads."
+   ],
+   "seg": "1q",
+   "sel": "away",
+   "sport": "nba",
+   "start": "2026-12-24T00:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "nba|401910173|1h|ats|away": {
+   "against": 0,
+   "agree": 4,
+   "align": "Aligned",
+   "away": "cha",
+   "close": {
+    "line": 1.5,
+    "price": -105
+   },
+   "clv": -0.0227,
+   "clv_line": 0.0,
+   "date": "2026-12-23",
+   "evidence": [
+    "E5",
+    "E1",
+    "E3",
+    "E4"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401910173",
+   "home": "orl",
+   "id": "nba|401910173|1h|ats|away",
+   "line": 1.5,
+   "lines": [
+    "League: Back road underdogs 55% (142-114) +15.38u",
+    "CHA 1H ats, leans W 17 of 28",
+    "CHA 1H ats, Last 10 70% (7-3) +3.46u"
+   ],
+   "mkt": "ats",
+   "net": 5,
+   "other": null,
+   "pick": "CHA 1H Spread +1.5",
+   "posted": "2026-12-23T06:17Z",
+   "price": -115,
+   "says": [
+    "League trend: backing road underdogs is 142-114 (55%) this season.",
+    "CHA has covered the 1st-half spread in 17 of 28 this season.",
+    "CHA has covered the 1st-half spread in 7 of its last 10 (70%).",
+    "CHA has covered 3 straight 1st-half spreads."
+   ],
+   "seg": "1h",
+   "sel": "away",
+   "sport": "nba",
+   "start": "2026-12-24T00:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "nba|401910173|1q|total|lo": {
+   "against": 0,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "cha",
+   "close": {
+    "line": 54.5,
+    "price": -110
+   },
+   "clv": -0.0175,
+   "clv_line": -1.0,
+   "date": "2026-12-23",
+   "evidence": [
+    "E5",
+    "E6",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401910173",
+   "home": "orl",
+   "id": "nba|401910173|1q|total|lo",
+   "line": 53.5,
+   "lines": [
+    "League: Under: divisional games 66% (57-29) +23.55u",
+    "CHA 1Q total, Away 1-10",
+    "ORL 1Q total, Last 10 70% (7-3) +3.68u"
+   ],
+   "mkt": "total",
+   "net": 4,
+   "other": null,
+   "pick": "1Q Under 53.5",
+   "posted": "2026-12-23T06:17Z",
+   "price": -118,
+   "says": [
+    "League trend: divisional games have gone Under, 57-29 (66%) this season.",
+    "ORL has gone Under in the 1st quarter in 7 of its last 10 (70%).",
+    "CHA has gone Over in the 1st quarter in just 1 of 11 on the road."
+   ],
+   "seg": "1q",
+   "sel": "lo",
+   "sport": "nba",
+   "start": "2026-12-24T00:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Hot",
+    "Road Weary"
+   ],
+   "tier": "B"
+  },
+  "nba|401910174|1h|ml|away": {
+   "against": 0,
+   "agree": 5,
+   "align": "Mixed",
+   "away": "cle",
+   "close": {
+    "line": null,
+    "price": -220
+   },
+   "clv": 0.0208,
+   "date": "2026-12-23",
+   "evidence": [
+    "E5",
+    "E1",
+    "E1",
+    "E2",
+    "E7"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "401910174",
+   "home": "wsh",
+   "id": "nba|401910174|1h|ml|away",
+   "line": null,
+   "lines": [
+    "League: Back road favorites 63% (111-64) +0.92u",
+    "CLE 1H ml, leans W 18 of 30",
+    "WSH 1H ml, leans L 20 of 30"
+   ],
+   "mkt": "ml",
+   "net": 6,
+   "other": null,
+   "pick": "CLE 1H ML",
+   "posted": "2026-12-23T13:40Z",
+   "price": -200,
+   "says": [
+    "League trend: backing road favorites is 111-64 (63%) this season.",
+    "CLE has won the 1st half in 18 of 30 this season.",
+    "WSH has lost the 1st half in 20 of 30 this season.",
+    "Matchup: CLE usually wins the 1st half and WSH usually doesn't (Mismatch).",
+    "Due: league-wide, 1st half road teams have hit 40% over the last 7 days, against 50% on the season."
+   ],
+   "seg": "1h",
+   "sel": "away",
+   "sport": "nba",
+   "start": "2026-12-24T00:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Due"
+   ],
+   "tier": "A"
+  },
   "nba|401937079|1h|ats|away": {
    "against": 0,
    "agree": 3,
