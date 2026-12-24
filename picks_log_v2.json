@@ -9726,13 +9726,14 @@
    "sel": "away",
    "sport": "nba",
    "start": "2026-12-24T00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Plus",
     "Rider",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nba|401910173|1h|ats|away": {
    "against": 0,
@@ -9884,12 +9885,13 @@
    "sel": "away",
    "sport": "nba",
    "start": "2026-12-24T00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Due"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.5
   },
   "nba|401910175|1q|ml|home": {
    "against": 0,
