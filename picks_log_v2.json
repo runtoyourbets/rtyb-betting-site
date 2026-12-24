@@ -10800,13 +10800,14 @@
    "sel": "home",
    "sport": "nba",
    "start": "2026-12-24T03:30Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Plus",
     "Rider",
     "Road Weary"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 1.08
   },
   "nba|401910186|game|ml|away": {
    "against": 0,
@@ -10850,12 +10851,13 @@
    "sel": "away",
    "sport": "nba",
    "start": "2026-12-24T03:30Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Rider"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nba|401937079|1h|ats|away": {
    "against": 0,
