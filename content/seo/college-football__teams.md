@@ -1,7 +1,7 @@
 ---
 path: "/college-football/teams/"
-title: "College Football First Quarter & First Half Team Records | Run To Your Bets"
-description: "Every College Football team's first quarter and first half record: win %, units, home and road. Sort by any market or tap a team for its page."
+title: "College Football First Half ATS Records by Team | Run To Your Bets"
+description: "Every FBS team's first half record against the spread this season, free and sortable, plus first quarter, totals and moneyline records."
 description_offseason: "College Football first quarter and first half team records from last season, with win % and units. Next season starts {{season_start}}."
 ---
 ## Run To Your Bets College Football First Quarter & First Half Team Records
@@ -10,7 +10,7 @@ Run To Your Bets has a page for every College Football team in the FBS with its 
 
 ### How to read the list
 
-Pick a segment, a market and a side. Each team shows its record, its win % and its units betting it every game at the closing price.
+The list opens on every team's 1st half record against the spread, free for everyone. Tap a column to sort it. Pick a segment, a market and a side. Each team shows its record, its win % and its units betting it every game at the closing price.
 
 ### Example
 
@@ -32,7 +32,7 @@ Look for the teams that start fast and fade. Up-tempo offenses often front-load 
 
 ### Which College Football team is the best first quarter and first half bet?
 
-Sort by units. The team at the top has made the most money betting it every game at the closing price. Win % alone doesn't tell you that, because favorites cost more.
+Units answer that best. The team with the most units has made the most money betting it every game at the closing price. Win % alone doesn't tell you that, because favorites cost more.
 
 ### How often are College Football team records updated?
 

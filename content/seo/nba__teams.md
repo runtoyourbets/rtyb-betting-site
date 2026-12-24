@@ -1,7 +1,7 @@
 ---
 path: "/nba/teams/"
-title: "NBA First Quarter & First Half Team Records | Run To Your Bets"
-description: "Every NBA team's first quarter and first half record: win %, units, home and road. Sort by any market or tap a team for its page."
+title: "NBA First Half ATS Records by Team | Run To Your Bets"
+description: "Every NBA team's first half record against the spread this season, free and sortable, plus first quarter, totals and moneyline records."
 description_offseason: "NBA first quarter and first half team records from last season, with win % and units. Next season starts {{season_start}}."
 ---
 ## Run To Your Bets NBA First Quarter & First Half Team Records
@@ -10,7 +10,7 @@ Run To Your Bets has a page for every NBA team with its first quarter and first 
 
 ### How to read the list
 
-Pick a segment, a market and a side. Each team shows its record, its win % and its units betting it every game at the closing price.
+The list opens on every team's 1st half record against the spread, free for everyone. Tap a column to sort it. Pick a segment, a market and a side. Each team shows its record, its win % and its units betting it every game at the closing price.
 
 ### Example
 
@@ -32,7 +32,7 @@ Find the teams that win the first quarter and lose the half. That's a team with 
 
 ### Which NBA team is the best first quarter and first half bet?
 
-Sort by units. The team at the top has made the most money betting it every game at the closing price. Win % alone doesn't tell you that, because favorites cost more.
+Units answer that best. The team with the most units has made the most money betting it every game at the closing price. Win % alone doesn't tell you that, because favorites cost more.
 
 ### How often are NBA team records updated?
 

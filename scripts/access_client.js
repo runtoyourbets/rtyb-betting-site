@@ -810,7 +810,7 @@
       if (k.charAt(0) === '_' || !a.pages || a.pages.indexOf(type) === -1 || !blocked(a)) return;
       document.querySelectorAll(a.selector).forEach(function(el) {
         if (el.getAttribute('aria-pressed') !== 'true') return;
-        var first = el.parentNode && el.parentNode.firstElementChild;
+        var first = el.parentNode && (el.parentNode.querySelector('[data-tl-free]') || el.parentNode.firstElementChild);   // the Teams list's free pill (Chris, Dec 24)
         var target = first && first !== el && first.getAttribute('aria-pressed') !== 'true' ? first : el;
         resetting = true;
         try { target.click(); } finally { resetting = false; }

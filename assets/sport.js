@@ -1083,7 +1083,15 @@
   // column; phones two-line rows. Every team sorts normally, with no
   // small-sample label; game times only with Today on. College:
   // search, 50 rows at a time (sorting and filters run on every team first).
-  var tl = { seg: null, k: null, m: null, side: 'all', q: '', sortKey: 'units', sortDir: -1, today: false, grp: '', shown: 50 };
+  var tl = { seg: null, k: null, m: null, side: 'all', q: '', sortKey: 'units', sortDir: -1, today: false, grp: '', shown: 50, fkey: 'pct', fdir: -1 };
+  // the free view (Chris, Dec 24; scripts/free_records.py): one segment and market open to everyone, every team, sortable;
+  // anything else a guest or free account picks shows 5 rows and the Premium bar. Premium: the full table everywhere
+  var TL_FREE = (app && app.getAttribute('data-free') || '').split('|');
+  function tlPrem() { var A = window.RTYBAccess; return A && A.getState ? A.getState() === 'premium' : document.documentElement.classList.contains('rtyb-premium'); }
+  function tlOpen(k, m) {
+    return !!TL_FREE[1] && !tlPrem() && k === TL_FREE[0] && m === TL_FREE[1] && tl.side === 'all' && !tl.today &&
+      SP.which === 'this' && (!SP.phase || SP.phase === 'all') && (!CFP || CF_SCOPE === 'all');
+  }
   var TL_PAGE = 50;      // college: rows shown at a time
   // the Teams index's segment pills (Chris, Nov 27): the first segments
   // (NHL / MLB: one pill for their markets), then Game, then 2nd Half
@@ -1332,20 +1340,19 @@
     var box = document.getElementById('cfScope');
     if (!box) return;
     if (CF_SCOPE === null) {
-      var played = false;
-      allDates().forEach(function(d) { D.games[d].forEach(function(g) { if (g.state === 'final' && g.res && cfConfGame(g)) played = true; }); });
-      CF_SCOPE = played ? 'conf' : 'all';
+      CF_SCOPE = 'all';   // every game first (Chris, Dec 24): the free table's numbers, the same as the Teams index
     }
     box.querySelectorAll('[data-cf-scope]').forEach(function(b) {
       b.setAttribute('aria-pressed', String(b.getAttribute('data-cf-scope') === CF_SCOPE));
       b.onclick = function() { CF_SCOPE = b.getAttribute('data-cf-scope'); tl.shown = TL_PAGE; cfScopeBar(); renderTeamsIndex(); };
     });
   }
+  var TL_DRAW = null;
   function renderTeamsIndex() {
     if (!D.season) return;   // keep the plain list
     var byTeam = {};
     if (CFP) cfScopeBar();
-    Object.keys(D.teams).forEach(function(s) { if (!CFP || cfIn(s)) byTeam[s] = CFP ? teamGames(s).filter(cfScopeTest) : teamGames(s); });
+    Object.keys(D.teams).forEach(function(s) { if (!CFP || cfIn(s)) byTeam[s] = teamGames(s).filter(function(g) { return g.state === 'final' && (!CFP || cfScopeTest(g)); }); });   // finals only (Chris, Dec 24), as the team pages count
     var playing = {};
     tmSlate().forEach(function(g) {
       if (g.state === 'postponed' || g.state === 'canceled') return;
@@ -1357,7 +1364,12 @@
     if (tl.grp === '' && !tl.grpSet) { tl.grp = p4Default(); tl.grpSet = true; }
     if (!groups.some(function(x) { return x.v === tl.grp; })) tl.grp = '';
     var segs = tlSegs();
-    if (!tl.seg) tl.seg = periodFamily() ? 'first' : getSeg();
+    if (!tl.seg) {   // opens on the free view (Chris, Dec 24); a ?seg= link wins
+      var ask = seg(new URLSearchParams(location.search).get('seg'));
+      tl.seg = periodFamily() ? 'first' : ask ? ask.key : TL_FREE[1] ? TL_FREE[0] : getSeg();
+      if (TL_FREE[1] && !ask) { tl.k = TL_FREE[0]; tl.m = TL_FREE[1]; }
+    }
+    if (!window.__tlAccess) { window.__tlAccess = true; document.addEventListener('rtyb-access', function() { if (TL_DRAW) TL_DRAW(); }); }
     if (!segs.some(function(x) { return x.key === tl.seg; })) tl.seg = segs[0].key;
     var leadK = null, leadHtml = '';
     function draw() {
@@ -1377,7 +1389,8 @@
         a.u = a.priced ? a.units : null; a.l10v = a.l10.v; a.runV = a.run ? (a.run.r === 'W' ? a.run.n : a.run.r === 'L' ? -a.run.n : 0) : null;
         return a;
       });
-      var key = { units: 'u', streak: 'runV', l10: 'l10v', pct: 'pct' }[tl.sortKey] || tl.sortKey, dir = tl.sortDir;
+      var key = { units: 'u', streak: 'runV', l10: 'l10v', pct: 'pct' }[tl.sortKey] || tl.sortKey, dir = tl.sortDir, open = tlOpen(k, m);
+      if (open) { key = tl.fkey; dir = tl.fdir; }
       list.sort(function(a, b) {
         if (key === 'name') return a.name.localeCompare(b.name) * dir;
         var va = a[key], vb = b[key];
@@ -1386,13 +1399,28 @@
         if (vb == null) return -1;
         return (va - vb) * dir;
       });
-      var shown = college ? list.slice(0, tl.shown) : list;
+      var shown = college && !open ? list.slice(0, tl.shown) : list, nShown = college ? Math.min(tl.shown, list.length) : list.length;
       function today(r) { var pl = tl.today && playing[r.slug]; return pl ? '<span class="tl-game">' + esc(tlGameTxt(pl)) + '</span>' : ''; }
       function rowHtml(r) {
         return '<tr class="tl-row" data-href="' + teamUrl(r.slug) + '"><td class="team-cell"><span class="tl-team">' + badge(r.slug, 24) +
           '<span class="tl-nm"><a class="tl-name" href="' + teamUrl(r.slug) + '">' + esc(r.name) + '</a>' + today(r) + '</span></span></td>' +
           '<td class="num">' + tlRecTxt(r, m) + '</td><td class="num tl-l10">' + tlL10Txt(r.l10, m) + '</td>' +
           '<td class="num">' + tlStreak(r.run, m) + '</td><td class="num">' + tmUnits(r) + '</td></tr>';
+      }
+      // the free table: Team, record, rate; the same on phones. Past the first 50 the rows are in the page, behind More
+      function fth(key2, label) {
+        var on = tl.fkey === key2;
+        return '<th class="' + (key2 === 'name' ? '' : 'num') + '" data-fsort="' + key2 + '" aria-sort="' + (on ? (tl.fdir < 0 ? 'descending' : 'ascending') : 'none') + '"><button type="button" class="tl-fbtn">' + label + '<span class="arrow">' + (on ? (tl.fdir < 0 ? '▼' : '▲') : '') + '</span></button></th>';
+      }
+      function freeHtml() {
+        if (!list.length) return '<div class="st-card tl-card tl-free"><div class="empty-state">' + empty + '</div></div>';
+        return '<div class="st-card tl-card tl-free"><table id="leagueTable" class="tl-table"><thead><tr>' + fth('name', 'Team') +
+          fth('w', esc(tpName(p)) + ' <span class="tl-th2">(' + tpSides(m) + ')</span>') + fth('pct', TM_INFO[m].pct) + '</tr></thead><tbody>' + list.map(function(r, i) {
+            var full = r.name, sh = shortName(r.slug);
+            return '<tr class="tl-row" data-href="' + teamUrl(r.slug) + '"' + (i >= nShown ? ' hidden' : '') + '><td class="team-cell"><span class="tl-team">' + badge(r.slug, 24) +
+              '<span class="tl-nm"><a class="tl-name" href="' + teamUrl(r.slug) + '">' + (full === sh ? esc(full) : '<span class="tn-full">' + esc(full) + '</span><span class="tn-short">' + esc(sh) + '</span>') + '</a></span></span></td>' +
+              '<td class="num">' + tpRec(r, m) + '</td><td class="num">' + tmPct(r.pct) + '</td></tr>';
+          }).join('') + '</tbody></table></div>';
       }
       function mobHtml(r) {
         return '<li><a class="tlm-row" href="' + teamUrl(r.slug) + '">' + badge(r.slug, 28) + '<span class="tlm-l"><span class="tlm-name">' + esc(shortName(r.slug)) + '</span>' +
@@ -1405,9 +1433,9 @@
         var on = tl.sortKey === key2;
         return '<th class="' + (key2 === 'name' ? '' : 'num') + '" data-sort="' + key2 + '" aria-sort="' + (on ? (tl.sortDir < 0 ? 'descending' : 'ascending') : 'none') + '">' + label + '<span class="arrow">' + (on ? (tl.sortDir < 0 ? '▼' : '▲') : '') + '</span></th>';
       }
-      function sidePill(v, label) { return '<button class="seg-btn" data-tl-side="' + v + '" aria-pressed="' + (tl.side === v) + '">' + label + '</button>'; }
-      var more = CFP ? '' : college && list.length > shown.length ? '<div class="tl-more"><button class="seg-btn" id="tlMore" type="button">More</button>' +
-        '<span class="tl-count">' + shown.length + ' of ' + list.length + '</span></div>' : college && list.length ? '<div class="tl-more"><span class="tl-count">' + list.length + ' of ' + list.length + '</span></div>' : '';
+      function sidePill(v, label) { return '<button class="seg-btn" data-tl-side="' + v + '"' + (v === 'all' ? ' data-tl-free' : '') + ' aria-pressed="' + (tl.side === v) + '">' + label + '</button>'; }
+      var more = CFP && !open ? '' : college && list.length > nShown ? '<div class="tl-more"><button class="seg-btn" id="tlMore" type="button">More</button>' +
+        '<span class="tl-count">' + nShown + ' of ' + list.length + '</span></div>' : college && !CFP && list.length ? '<div class="tl-more"><span class="tl-count">' + list.length + ' of ' + list.length + '</span></div>' : '';
       // Leaders follow the group picked (College Baseball opens on the Power 4)
       // no Leaders on the Postseason view (College Baseball, Chris Dec 8: too few games a team)
       if (SP.phase === 'post') { leadK = null; leadHtml = ''; }
@@ -1417,11 +1445,13 @@
         Object.keys(byTeam).forEach(function(s) { if (CFP || !grp || grp.test(s)) lb[s] = byTeam[s]; });
         leadHtml = tlLeaders(lb, k, pills);
       }
+      // the free view's pills (config/access.json teams-pills): a guest's tap on any other opens Sign up free
+      var freeSeg = TL_FREE[1] && !periodFamily() ? TL_FREE[0] : segs[0].key;
       var segRow = segs.length > 1 ? '<div class="seg-toggle" data-tl-segs>' + segs.map(function(x) {
-        return '<button class="seg-btn" data-tl-seg="' + x.key + '" aria-pressed="' + (x.key === tl.seg) + '">' + esc(x.label) + '</button>'; }).join('') + '</div>' : '';
+        return '<button class="seg-btn" data-tl-seg="' + x.key + '"' + (x.key === freeSeg ? ' data-tl-free' : '') + ' aria-pressed="' + (x.key === tl.seg) + '">' + esc(x.label) + '</button>'; }).join('') + '</div>' : '';
       if (CFP) cfFeatPark();
       app.innerHTML = '<div id="teamView"><div class="controls tm-controls">' + segRow + '<div class="seg-toggle" id="tlPills">' + pills.map(function(x) {
-        return '<button class="seg-btn" data-tm-pill="' + x.k + '|' + x.m + '" aria-pressed="' + (x.k === k && x.m === m) + '">' + esc(x.label) + '</button>'; }).join('') + '</div>' +
+        return '<button class="seg-btn" data-tm-pill="' + x.k + '|' + x.m + '"' + ((TL_FREE[1] ? x.k === TL_FREE[0] && x.m === TL_FREE[1] : x === pills[0]) ? ' data-tl-free' : '') + ' aria-pressed="' + (x.k === k && x.m === m) + '">' + esc(x.label) + '</button>'; }).join('') + '</div>' +
         '<div class="seg-toggle">' + sidePill('all', 'All') + sidePill('home', 'Home') + sidePill('away', 'Away') +
         (anyPlaying ? '<button class="seg-btn" id="tlToday" aria-pressed="' + tl.today + '">Today</button>' : '') + '</div>' +
         (groups.length > 1 && !CFP ? '<select class="tm-filter" id="tlGroup" aria-label="Filter teams">' + groups.map(function(x) {
@@ -1434,14 +1464,14 @@
         ' aria-label="Find your team"><datalist id="tlFindList">' + Object.keys(D.teams).filter(function(s) { return !CFP || cfIn(s); }).sort(function(a, b) {
           return tlName(a).localeCompare(tlName(b)); }).map(function(s) { return '<option value="' + esc(tlName(s)) + '"></option>'; }).join('') + '</datalist></div>' +
         '<div class="tl-layout' + (leadHtml ? '' : ' tl-solo') + '"><div class="tl-main">' +
-        '<div class="st-card tl-card tl-desk"><table id="leagueTable" class="tl-table"><thead><tr>' +
+        (open ? freeHtml() : '<div class="st-card tl-card tl-desk"><table id="leagueTable" class="tl-table"><thead><tr>' +
         th('name', 'Team') + th('pct', esc(tlHead(p)).replace(/ (\([^)]*\))$/, '<span class="tl-th2">$1</span>')) + th('l10', 'Last 10') + th('streak', 'Streak') + th('units', 'Units') +
         '</tr></thead><tbody data-pm-top="5" data-pm-what="Every team, every segment, sorted your way.">' + (shown.length ? shown.map(rowHtml).join('') : '<tr><td colspan="5"><div class="empty-state">' + empty + '</div></td></tr>') + '</tbody></table></div>' +
         '<div class="tl-mob"><div class="tl-mob-sort"><button type="button" class="tl-mob-dir" id="tlMobDir" title="' + (tl.sortDir < 0 ? 'Worst first' : 'Best first') + '">' + esc(tlHead(p)) +
         ' <span class="arrow">' + (tl.sortDir < 0 ? '▼' : '▲') + '</span></button></div>' +   // phones: tap to flip best / worst first (Chris, Dec 18)
-        (shown.length ? '<ul class="tlm-list" data-pm-top="5" data-pm-what="Every team, every segment, sorted your way.">' + shown.map(mobHtml).join('') + '</ul>' : '<div class="empty-state">' + empty + '</div>') + '</div>' + more +
+        (shown.length ? '<ul class="tlm-list" data-pm-top="5" data-pm-what="Every team, every segment, sorted your way.">' + shown.map(mobHtml).join('') + '</ul>' : '<div class="empty-state">' + empty + '</div>') + '</div>') + more +
         (CFP ? '' : '<p class="tl-note">' + esc(anySeg(k).label) + ' &middot; ' + esc((SP.which === 'this' ? D.seasonLabel : (tpArchives().filter(function(a) { return a.key === SP.which; })[0] || {}).label) || D.seasonLabel || '') + ' season &middot; ' + (CFP ? esc({ conf: 'Conference games', all: 'All games', non: 'Non-conference games' }[CF_SCOPE] || '') + ' &middot; ' : '') + esc(tlNote(m)) +
-        ' &middot; Units: 1 unit a game at the closing price, only where prices were saved.</p>') + '</div>' +
+        (open ? '.</p>' : ' &middot; Units: 1 unit a game at the closing price, only where prices were saved.</p>')) + '</div>' +
         leadHtml + '</div></div>';
       wireTmControls(app, tl, function() { tl.shown = TL_PAGE; draw(); });
       var tf = document.getElementById('tlFind');
@@ -1478,6 +1508,14 @@
           draw();
         };
       });
+      app.querySelectorAll('th[data-fsort]').forEach(function(h) {
+        h.onclick = function() {
+          var key2 = h.getAttribute('data-fsort');
+          if (tl.fkey === key2) tl.fdir *= -1; else { tl.fkey = key2; tl.fdir = key2 === 'name' ? 1 : -1; }
+          draw();
+          var b = app.querySelector('th[data-fsort="' + key2 + '"] button'); if (b) b.focus({ preventScroll: true });
+        };
+      });
       app.querySelectorAll('tr[data-href]').forEach(function(tr) {
         tr.onclick = function(e) { if (!e.target.closest('a')) window.location.href = tr.getAttribute('data-href'); };
       });
@@ -1487,6 +1525,7 @@
         var q2 = document.getElementById('tlSearch'); q2.focus(); q2.setSelectionRange(pos, pos);
       };
     }
+    TL_DRAW = draw;
     draw();
   }
 

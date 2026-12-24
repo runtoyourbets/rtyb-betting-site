@@ -1,7 +1,7 @@
 ---
 path: "/mlb/teams/"
-title: "MLB First Inning & First Five Team Records | Run To Your Bets"
-description: "Every MLB team's first inning and first five record: win %, units, home and road. Sort by any market or tap a team for its page."
+title: "MLB NRFI Records by Team | Run To Your Bets"
+description: "Every MLB team's NRFI record this season, free and sortable, plus first five innings moneyline, run line and total records for each team."
 description_offseason: "MLB first inning and first five team records from last season, with win % and units. Next season starts {{season_start}}."
 ---
 ## Run To Your Bets MLB First Inning & First Five Team Records
@@ -10,7 +10,7 @@ Run To Your Bets has a page for every MLB team with its first inning and first f
 
 ### How to read the list
 
-Pick a period, a market and a side. Each team shows its record, its win % and its units betting it every game at the closing price.
+The list opens on every team's NRFI record, free for everyone. Tap a column to sort it. Pick a period, a market and a side. Each team shows its record, its win % and its units betting it every game at the closing price.
 
 ### Example
 
@@ -32,7 +32,7 @@ The top of the order decides the first inning. Teams that score early do it with
 
 ### Which MLB team is the best first inning and first five bet?
 
-Sort by units. The team at the top has made the most money betting it every game at the closing price. Win % alone doesn't tell you that, because favorites cost more.
+Units answer that best. The team with the most units has made the most money betting it every game at the closing price. Win % alone doesn't tell you that, because favorites cost more.
 
 ### How often are MLB team records updated?
 

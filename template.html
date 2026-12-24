@@ -4329,6 +4329,12 @@ __THEME_HEAD__
   .tl-nm { display: grid; min-width: 0; }
   .tl-game { display: block; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); white-space: nowrap; }
   .tl-more { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+  /* the free table (Chris, Dec 24; scripts/free_records.py): Team, record, rate, the same on phones */
+  .tl-fbtn { padding: 0; border: 0; background: none; font: inherit; color: inherit; text-transform: inherit; letter-spacing: inherit; text-align: inherit; cursor: pointer; }
+  #leagueTable .tl-row[hidden] { display: none; }
+  @media (max-width: 640px) { .tl-free .tl-table th { white-space: normal; } .tl-free #leagueTable .tl-name { white-space: normal; } }
+  .tl-sum p { max-width: 760px; margin: 6px 0 0; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); line-height: 1.55; color: var(--text); }
+  .tl-sum p.tl-note { color: var(--text-muted); font-size: var(--fs-price); }
   .tl-count { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
   .tl-mob-dir { padding: 6px 0 6px 10px; border: 0; background: none; font: inherit; color: inherit; text-transform: inherit; letter-spacing: inherit; cursor: pointer; }
   .cb-sortsel { display: flex; gap: 8px; align-items: center; }

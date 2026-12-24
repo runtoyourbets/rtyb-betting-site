@@ -350,7 +350,7 @@ class ContentGateTest(unittest.TestCase):
         self.assertNotIn('gamesPastBlocked', access.script())
         tp = c['actions']['teams-pills']   # Teams index: a guest sees the first segment; other pills and Today ask
         self.assertEqual((tp['need'], tp['pages'], tp['copy']), ('free', ['teams'], 'teamsGuest'))
-        for bit in ('[data-tl-seg]:not(:first-child)', '[data-tm-pill]:not(:first-child)', '[data-tl-side]:not(:first-child)'):
+        for bit in ('[data-tl-seg]:not([data-tl-free])', '[data-tm-pill]:not([data-tl-free])', '[data-tl-side]:not([data-tl-free])'):
             self.assertIn(bit, tp['selector'])
         # Chris, Dec 2: Today and Next Game are Premium; past seasons Premium; the guest's Streak cell asks, never opens the team
         td = c['actions']['today-premium']

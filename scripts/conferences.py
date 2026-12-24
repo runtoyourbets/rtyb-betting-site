@@ -330,11 +330,15 @@ def standings_block(sp, sport, conf, name, members, root):
     """The Teams index's table and Leaders for these teams (drawn by assets/sport.js);
     a plain list of the teams until it loads."""
     plain = ''.join(f'<li>{sport.link(t, sport.badge(t, 22, root) + " " + esc(sport.full_name(t)), root, "cf-team")}</li>' for t in members)
+    import free_records   # the free table (Chris, Dec 24): written into the page, every game counted
+    rs = free_records.rows(sp, sport.doc, members) if getattr(sport, 'doc', None) else []
+    plain = (free_records.table(sp, sport.doc, rs, lambda t: sport.badge(t, 24, root), lambda t: sport.team_href(t, root))
+             if free_records.played(rs) else f'<ul class="cf-plain">{plain}</ul>')
     pills = ('<div class="seg-toggle cf-scope" id="cfScope" role="group" aria-label="Games">'
              + ''.join(f'<button class="seg-btn" type="button" data-cf-scope="{v}" aria-pressed="false">{lbl}</button>'
                        for v, lbl in (('conf', 'Conference'), ('all', 'All'), ('non', 'Non-conference'))) + '</div>')
     return (f'<section class="fr-sec cf-sec" id="standings"><div class="fr-head"><h2>{esc(name)} Standings</h2></div>{pills}'
-            f'<div id="sportApp" data-section="teams" data-conf="{esc(conf)}" data-conf-name="{esc(name)}"><ul class="cf-plain">{plain}</ul></div></section>')
+            f'<div id="sportApp" data-section="teams" data-conf="{esc(conf)}" data-conf-name="{esc(name)}"{free_records.attr(sp["key"])}>{plain}</div></section>')
 
 
 def future_games(sport, members, now):

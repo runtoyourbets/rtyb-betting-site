@@ -533,7 +533,8 @@ class Agg:
 
     @property
     def pct(self):
-        return round(100 * self.w / (self.w + self.l)) if self.w + self.l else None
+        # a half rounds up, as sport.js's Math.round (62.5 -> 63), so the text and the tables agree
+        return int(100 * self.w / (self.w + self.l) + 0.5) if self.w + self.l else None
 
     def rec(self):
         return f'{self.w}-{self.l}' + (f'-{self.t}' if self.m in ('ml', 'ats') else '')
@@ -660,7 +661,8 @@ def team_doc(sp, doc, key, ctx, base_url_dirs):
     season = ctx.season
     games = [g for _, g in sorted(((g.get('start') or '', g) for gs in (doc.get('games') or {}).values() for g in gs
                                    if me in (g.get('away'), g.get('home'))), key=lambda x: x[0])]
-    graded = [g for g in games if g.get('res')]
+    # finals only (Chris, Dec 24): a finished 1st half of a game under way used to count here and not in Season Markets
+    graded = [g for g in games if g.get('res') and g.get('state') == 'final']
     a1 = Agg(graded, k1, m1, me)
     few = a1.gp < MIN_TEAM
     sname = sports.seo_name(sp)

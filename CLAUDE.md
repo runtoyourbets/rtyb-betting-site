@@ -236,6 +236,15 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   to high button beside its Sort by (cbDir). Conference Leaders already flip on a second tap. A display lock:
   the numbers are in the free data.json. Day of Week All Games: the first segment open, the same bar (sport.js
   pmBar) above the blurred segments (Chris: "blurred but doesn't say why"). Next maybe: the league Splits board.
+- Free team table (Chris, Dec 24; scripts/free_records.py, sport.js tlOpen / freeHtml, tests/test_free_records.py): the Teams
+  index and every conference page's Standings open on one free view per sport (free_records.FREE: 1H ATS; NHL 1P Over 1.5;
+  MLB NRFI; College Baseball moneyline): every team, Team | record | rate, each column sorts, no Premium bar. It's written into
+  the built page (crawlers read it) and sport.js redraws the same rows over it (data-free on #sportApp); a few sentences from it
+  sit under the Teams index (free_records.summary). A guest's tap on any other pill opens Sign up free (config actions
+  teams-pills; the free pills carry data-tl-free); a free account sees 5 rows and the Premium bar. Search, the conference dropdown and Find your team keep it open. Any other
+  segment, market, Home / Away, Today, season, or Conference / Non-conference games: the first 5, then the Premium bar. Premium
+  sees the full table (last 10, streak, units) in every view. Records count finals only, here and in the team pages' text
+  (seo_text.team_doc), so a game under way never makes two pages disagree. Conference Standings open on All games.
 - Google Analytics (content/analytics.html, Chris Dec 14: "double-triple counting me and Matt"): a browser that opened
   admin, used ?rtyb_internal=1, or is signed in as Chris's or Matt's account (INTERNAL: hashed emails, never the address)
   sends GA nothing (no config, gtag a no-op), remembered per browser; ?rtyb_internal=0 clears it. Referrers stripe.com and
@@ -320,7 +329,7 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   College Baseball switched on (Dec 8, content/site_settings.json).
   The blocks: Standings
   (the Teams index for its teams, sport.js data-conf: Conference · All ·
-  Non-conference pills, Conference once a conference game is graded, else All;
+  Non-conference pills, opening on All since Dec 24;
   the season pills under them), then Matchups, Odds, Streaks,
   Trends (Matchup and Team), Picks (only when it has some), 2 cards each (Chris, Dec 9;
   on desktop as many as fit sit under the Standings table (never the Leaders rail: too narrow for odds cards, Chris Dec 10),

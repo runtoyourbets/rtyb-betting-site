@@ -731,6 +731,25 @@ def teams_index_html(sport, teams):
     return controls + body + TEAM_FILTER_JS
 
 
+def teams_app_html(sport, teams):
+    """The Teams index's #sportApp: the free table (scripts/free_records.py) and a few sentences from it
+    under the app; the plain team list until the season has a graded game."""
+    import free_records
+    import seasons
+    doc = load(os.path.relpath(seasons.doc_path(sport), ROOT), None) or {}
+    nhl = sport['key'] == 'nhl'
+    by = {(t['code'] if nhl else t['slug']): t for t in teams}
+    rs = free_records.rows(sport, doc, list(by)) if doc.get('teams') else []
+    under = ''
+    if free_records.played(rs):
+        url = lambda k: team_url(sport, by[k])   # noqa: E731
+        body = free_records.table(sport, doc, rs, lambda k: badge_html(by[k], 24, sport['key']), url)
+        under = free_records.summary(sport, doc, rs, url, doc.get('seasonLabel') or '')
+    else:
+        body = teams_index_html(sport, teams)
+    return f'<div id="sportApp" data-section="teams"{free_records.attr(sport["key"])}>{body}</div>{under}'
+
+
 def season_info(sport):
     """(state, the season's data) for the team pages: scripts/seasons.py's
     state and the season the pages show (data.json; NHL: sport.json)."""
@@ -1655,7 +1674,7 @@ def build_other_sports(template):
                 body = teams_index_html(sp, teams)
                 if sport_has_data(sp['key']):
                     # assets/sport.js swaps the plain list for record cards
-                    body = f'<div id="sportApp" data-section="teams">{body}</div>' + GUEST_JOIN + conferences.teams_index_extra(sp, '__ROOT__/')
+                    body = teams_app_html(sp, teams) + GUEST_JOIN + conferences.teams_index_extra(sp, '__ROOT__/')
                 html = render_page(template, 'sport', '', meta=meta, sport=sp, sport_body=body)
             elif section != 'teams' and sport_has_data(sp['key']):
                 meta['desc'] = SECTION_DESC[section].format(
@@ -2089,7 +2108,7 @@ def main():
     teams_meta = {'title': section_title(nhl, 'teams'), 'h1': sports.h1(nhl, 'teams'), 'section': 'teams',
                   'desc': 'Every NHL team’s 1st Period record, win % and units this season. Pick a market and side, and tap any team for its full page.'}
     write_light(render_page(template, 'sport', teams_menu_html, meta=teams_meta, sport=nhl,
-                            sport_body=f'<div id="sportApp" data-section="teams">{teams_index_html(nhl, nhl_teams)}</div>'), 'nhl/teams')
+                            sport_body=teams_app_html(nhl, nhl_teams)), 'nhl/teams')
     team_bytes = 0
     for t in nhl_teams:
         team_html = render_page(template, 'sport', teams_menu_html, meta=sport_team_meta(nhl, t, full_data['seasonLabel']),

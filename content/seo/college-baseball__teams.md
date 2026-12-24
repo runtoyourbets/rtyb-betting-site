@@ -1,7 +1,7 @@
 ---
 path: "/college-baseball/teams/"
-title: "College Baseball Betting Team Records | Run To Your Bets"
-description: "Every College Baseball team's moneyline, run line and Over record: win %, units, home and road. Sort by any market or tap a team for its page."
+title: "College Baseball Moneyline Records by Team | Run To Your Bets"
+description: "Every Division I baseball team's moneyline record this season, free and sortable, plus run line and total records for each team."
 description_offseason: "College Baseball moneyline, run line and total team records from last season, with win % and units. Next season starts {{season_start}}."
 ---
 ## Run To Your Bets College Baseball Team Records
@@ -10,7 +10,7 @@ Run To Your Bets has a page for every College Baseball team with its moneyline, 
 
 ### How to read the list
 
-Pick a market and a side. Each team shows its record, its win % and its units betting it every game at the closing price.
+The list opens on every team's moneyline record, free for everyone. Tap a column to sort it. Pick a market and a side. Each team shows its record, its win % and its units betting it every game at the closing price.
 
 ### Example
 
@@ -32,7 +32,7 @@ Teams that cover as underdogs. +1.5 and +2.5 dogs that keep games close are wher
 
 ### Which College Baseball team is the best bet?
 
-Sort by units. The team at the top has made the most money betting it every game at the closing price. Win % alone doesn't tell you that, because favorites cost more.
+Units answer that best. The team with the most units has made the most money betting it every game at the closing price. Win % alone doesn't tell you that, because favorites cost more.
 
 ### How often are College Baseball team records updated?
 

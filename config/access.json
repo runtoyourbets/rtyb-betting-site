@@ -342,8 +342,8 @@
       "dismiss": "Not now"
     },
     "teamsGuest": {
-      "title": "See every team stat free",
-      "body": "The first segment is open to everyone. Every other segment, market and Home / Away are free with an account.",
+      "title": "See more with a free account",
+      "body": "This view is free for every team. A free account opens the top 5 in every other segment, market and Home / Away. Premium opens every team.",
       "cta": "Sign up free",
       "dismiss": "Not now"
     },
@@ -718,7 +718,7 @@
       "pages": [
         "teams"
       ],
-      "selector": "[data-tl-seg]:not(:first-child), [data-tm-pill]:not(:first-child), [data-tl-side]:not(:first-child)",
+      "selector": "[data-tl-seg]:not([data-tl-free]), [data-tm-pill]:not([data-tl-free]), [data-tl-side]:not([data-tl-free])",
       "copy": "teamsGuest"
     },
     "teams-streak": {
