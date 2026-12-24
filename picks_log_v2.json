@@ -10274,6 +10274,265 @@
    ],
    "tier": "A"
   },
+  "nba|401910181|1q|ats|home": {
+   "against": 0,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "min",
+   "close": {
+    "line": 3.5,
+    "price": -110
+   },
+   "clv": -0.0067,
+   "clv_line": 0.0,
+   "date": "2026-12-23",
+   "evidence": [
+    "E5",
+    "E1",
+    "E6"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401910181",
+   "home": "mil",
+   "id": "nba|401910181|1q|ats|home",
+   "line": 3.5,
+   "lines": [
+    "League: Fade big favorites 57% (121-92) +20.29u",
+    "MIL 1Q ats, leans W 19 of 31",
+    "MIL 1Q ats, Home 13-3"
+   ],
+   "mkt": "ats",
+   "net": 4,
+   "other": null,
+   "pick": "MIL 1Q Spread +3.5",
+   "posted": "2026-12-23T06:17Z",
+   "price": -113,
+   "says": [
+    "League trend: fading big favorites is 121-92 (57%) this season.",
+    "MIL has covered the 1st-quarter spread in 19 of 31 this season.",
+    "MIL has covered the 1st-quarter spread in 13 of 16 at home."
+   ],
+   "seg": "1q",
+   "sel": "home",
+   "sport": "nba",
+   "start": "2026-12-24T01:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Home Cooking"
+   ],
+   "tier": "B"
+  },
+  "nba|401910181|1q|total|lo": {
+   "against": 2,
+   "agree": 4,
+   "align": "Split",
+   "away": "min",
+   "close": {
+    "line": 55.5,
+    "price": -110
+   },
+   "clv": -0.0067,
+   "clv_line": 0.0,
+   "date": "2026-12-23",
+   "evidence": [
+    "E1",
+    "E4",
+    "E3",
+    "E6"
+   ],
+   "evidence_against": [
+    "E4"
+   ],
+   "for": 6,
+   "game": "401910181",
+   "home": "mil",
+   "id": "nba|401910181|1q|total|lo",
+   "line": 55.5,
+   "lines": [
+    "MIL 1Q total, season badge 81% (25-6) +17.33u",
+    "MIL 1Q total, 7 straight U",
+    "MIL 1Q total, Last 10 70% (7-3) +3.57u"
+   ],
+   "mkt": "total",
+   "net": 4,
+   "other": "MIN has gone Over in 5 straight 1st quarters.",
+   "pick": "1Q Under 55.5",
+   "posted": "2026-12-23T06:17Z",
+   "price": -113,
+   "says": [
+    "MIL has gone Under in the 1st quarter in 25 of 31 this season (81%).",
+    "MIL has gone Under in 7 straight 1st quarters.",
+    "MIL has gone Under in the 1st quarter in 7 of its last 10 (70%).",
+    "MIL has gone Over in the 1st quarter in just 3 of 16 at home."
+   ],
+   "seg": "1q",
+   "sel": "lo",
+   "sport": "nba",
+   "start": "2026-12-24T01:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Rider",
+    "Hot",
+    "Home Cooking"
+   ],
+   "tier": "B"
+  },
+  "nba|401910181|game|total|hi": {
+   "against": 0,
+   "agree": 2,
+   "align": "Aligned",
+   "away": "min",
+   "close": {
+    "line": 227.5,
+    "price": -105
+   },
+   "clv": -0.0116,
+   "clv_line": -1.0,
+   "date": "2026-12-23",
+   "evidence": [
+    "E4",
+    "E5"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401910181",
+   "home": "mil",
+   "id": "nba|401910181|game|total|hi",
+   "line": 228.5,
+   "lines": [
+    "MIN GAME total, 5 straight O",
+    "League: Over: non-conference games 55% (67-55) +7.30u"
+   ],
+   "mkt": "total",
+   "net": 4,
+   "other": null,
+   "pick": "Game Over 228.5",
+   "posted": "2026-12-23T05:17Z",
+   "price": -110,
+   "says": [
+    "MIN has gone Over in 5 straight games.",
+    "League trend: non-conference games have gone Over, 67-55 (55%) this season."
+   ],
+   "seg": "game",
+   "sel": "hi",
+   "sport": "nba",
+   "start": "2026-12-24T01:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Rider"
+   ],
+   "tier": "B"
+  },
+  "nba|401910182|1h|total|lo": {
+   "against": 1,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "okc",
+   "close": {
+    "line": 110.5,
+    "price": -108
+   },
+   "clv": 0.0047,
+   "clv_line": -1.0,
+   "date": "2026-12-23",
+   "evidence": [
+    "E4",
+    "E1",
+    "E3",
+    "E6"
+   ],
+   "evidence_against": [
+    "E3"
+   ],
+   "for": 5,
+   "game": "401910182",
+   "home": "no",
+   "id": "nba|401910182|1h|total|lo",
+   "line": 109.5,
+   "lines": [
+    "NO 1H total, 5 straight U",
+    "NO 1H total, leans U 20 of 31",
+    "NO 1H total, Last 10 80% (8-2) +5.51u"
+   ],
+   "mkt": "total",
+   "net": 4,
+   "other": "OKC has gone Over in the 1st half in 8 of its last 10 (80%).",
+   "pick": "1H Under 109.5",
+   "posted": "2026-12-23T06:17Z",
+   "price": -106,
+   "says": [
+    "NO has gone Under in 5 straight 1st halfs.",
+    "NO has gone Under in the 1st half in 20 of 31 this season.",
+    "NO has gone Under in the 1st half in 8 of its last 10 (80%).",
+    "NO has gone Over in the 1st half in just 3 of 12 in a 3rd game in 4 nights."
+   ],
+   "seg": "1h",
+   "sel": "lo",
+   "sport": "nba",
+   "start": "2026-12-24T01:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Rider",
+    "Hot",
+    "Tired"
+   ],
+   "tier": "B"
+  },
+  "nba|401910182|game|ml|away": {
+   "against": 0,
+   "agree": 3,
+   "align": "Aligned",
+   "away": "okc",
+   "close": {
+    "line": null,
+    "price": -130
+   },
+   "clv": 0.0603,
+   "date": "2026-12-23",
+   "evidence": [
+    "E4",
+    "E1",
+    "E6"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401910182",
+   "home": "no",
+   "id": "nba|401910182|game|ml|away",
+   "line": null,
+   "lines": [
+    "NO GAME ml, 5 straight L",
+    "NO GAME ml, leans L 23 of 31",
+    "NO GAME ml, 3 games in 4 nights 3-9"
+   ],
+   "mkt": "ml",
+   "net": 4,
+   "other": null,
+   "pick": "OKC Game ML",
+   "posted": "2026-12-23T05:17Z",
+   "price": -102,
+   "says": [
+    "NO has lost 5 straight games.",
+    "NO has lost in 23 of 31 this season.",
+    "NO has won in just 3 of 12 in a 3rd game in 4 nights."
+   ],
+   "seg": "game",
+   "sel": "away",
+   "sport": "nba",
+   "start": "2026-12-24T01:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider",
+    "Tired"
+   ],
+   "tier": "B"
+  },
   "nba|401937079|1h|ats|away": {
    "against": 0,
    "agree": 3,
@@ -21944,13 +22203,14 @@
    "sel": "lo",
    "sport": "ncaab",
    "start": "2026-12-23T23:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Under",
     "Hot",
     "Home Cooking"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "ncaab|401920578|1h|total|hi": {
    "against": 0,
