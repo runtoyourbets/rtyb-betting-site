@@ -10051,13 +10051,14 @@
    "sel": "lo",
    "sport": "nba",
    "start": "2026-12-24T00:30Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Rider",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.9259
   },
   "nba|401910176|1q|ats|home": {
    "against": 0,
@@ -10104,13 +10105,14 @@
    "sel": "home",
    "sport": "nba",
    "start": "2026-12-24T00:30Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Plus",
     "Hot",
     "Road Weary"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.885
   },
   "nba|401910178|game|ats|away": {
    "against": 0,
@@ -10157,13 +10159,14 @@
    "sel": "away",
    "sport": "nba",
    "start": "2026-12-24T00:30Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Plus",
     "Rider",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.9091
   },
   "nba|401910178|game|ml|home": {
    "against": 0,
@@ -10207,13 +10210,14 @@
    "sel": "home",
    "sport": "nba",
    "start": "2026-12-24T00:30Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Rider",
     "Road Weary"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nba|401910179|1h|ats|away": {
    "against": 2,
@@ -10270,13 +10274,14 @@
    "sel": "away",
    "sport": "nba",
    "start": "2026-12-24T00:30Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.9524
   },
   "nba|401910181|1q|ats|home": {
    "against": 0,
@@ -10576,6 +10581,264 @@
    "sel": "home",
    "sport": "nba",
    "start": "2026-12-24T02:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider"
+   ],
+   "tier": "B"
+  },
+  "nba|401910184|game|ml|home": {
+   "against": 0,
+   "agree": 3,
+   "align": "Aligned",
+   "away": "den",
+   "close": {
+    "line": null,
+    "price": -143
+   },
+   "clv": -0.0544,
+   "date": "2026-12-23",
+   "evidence": [
+    "E4",
+    "E1",
+    "E6"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401910184",
+   "home": "lal",
+   "id": "nba|401910184|game|ml|home",
+   "line": null,
+   "lines": [
+    "LAL GAME ml, 5 straight W",
+    "LAL GAME ml, leans W 23 of 29",
+    "LAL GAME ml, Home 10-3"
+   ],
+   "mkt": "ml",
+   "net": 4,
+   "other": null,
+   "pick": "LAL Game ML",
+   "posted": "2026-12-23T05:17Z",
+   "price": -180,
+   "says": [
+    "LAL has won 5 straight games.",
+    "LAL has won in 23 of 29 this season.",
+    "LAL has won in 10 of 13 at home."
+   ],
+   "seg": "game",
+   "sel": "home",
+   "sport": "nba",
+   "start": "2026-12-24T03:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider",
+    "Home Cooking"
+   ],
+   "tier": "B"
+  },
+  "nba|401910185|1q|total|lo": {
+   "against": 0,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "dal",
+   "close": {
+    "line": 58.5,
+    "price": 100
+   },
+   "clv": -0.0305,
+   "clv_line": 0.0,
+   "date": "2026-12-23",
+   "evidence": [
+    "E3",
+    "E1",
+    "E3",
+    "E8"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401910185",
+   "home": "sac",
+   "id": "nba|401910185|1q|total|lo",
+   "line": 58.5,
+   "lines": [
+    "DAL 1Q total, Last 10 70% (7-3) +3.43u",
+    "SAC 1Q total, leans U 19 of 28",
+    "SAC 1Q total, Last 10 90% (9-1) +7.45u"
+   ],
+   "mkt": "total",
+   "net": 4,
+   "other": null,
+   "pick": "1Q Under 58.5",
+   "posted": "2026-12-23T06:17Z",
+   "price": -113,
+   "says": [
+    "SAC has gone Under in the 1st quarter in 19 of 28 this season.",
+    "DAL has gone Under in the 1st quarter in 7 of its last 10 (70%).",
+    "SAC has gone Under in the 1st quarter in 9 of its last 10 (90%).",
+    "Season scoring averages project 56.4 in the 1st quarter, against a total of 58.5."
+   ],
+   "seg": "1q",
+   "sel": "lo",
+   "sport": "nba",
+   "start": "2026-12-24T03:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "nba|401910185|game|ats|away": {
+   "against": 0,
+   "agree": 5,
+   "align": "Aligned",
+   "away": "dal",
+   "close": {
+    "line": -7.5,
+    "price": -105
+   },
+   "clv": -0.0116,
+   "clv_line": 2.0,
+   "date": "2026-12-23",
+   "evidence": [
+    "E4",
+    "E1",
+    "E3",
+    "E1",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "401910185",
+   "home": "sac",
+   "id": "nba|401910185|game|ats|away",
+   "line": -5.5,
+   "lines": [
+    "DAL GAME ats, 6 straight W",
+    "DAL GAME ats, leans W 17 of 27",
+    "DAL GAME ats, Last 10 80% (8-2) +5.52u"
+   ],
+   "mkt": "ats",
+   "net": 6,
+   "other": null,
+   "pick": "DAL Game Spread -5.5",
+   "posted": "2026-12-23T05:17Z",
+   "price": -110,
+   "says": [
+    "DAL has covered 6 straight.",
+    "DAL has covered in 17 of 27 this season.",
+    "SAC has failed to cover in 17 of 28 this season.",
+    "Matchup: DAL usually covers and SAC usually doesn't (Mismatch).",
+    "DAL has covered in 8 of its last 10 (80%)."
+   ],
+   "seg": "game",
+   "sel": "away",
+   "sport": "nba",
+   "start": "2026-12-24T03:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "A"
+  },
+  "nba|401910186|1q|ml|home": {
+   "against": 0,
+   "agree": 4,
+   "align": "Aligned",
+   "away": "gs",
+   "close": {
+    "line": null,
+    "price": 120
+   },
+   "clv": -0.0262,
+   "date": "2026-12-23",
+   "evidence": [
+    "E4",
+    "E5",
+    "E1",
+    "E6"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "401910186",
+   "home": "lac",
+   "id": "nba|401910186|1q|ml|home",
+   "line": null,
+   "lines": [
+    "GS 1Q ml, 6 straight L",
+    "League: Back opponents of a back-to-back team 55% (48-39) +2.70u",
+    "GS 1Q ml, leans L 19 of 29"
+   ],
+   "mkt": "ml",
+   "net": 6,
+   "other": null,
+   "pick": "LAC 1Q ML",
+   "posted": "2026-12-23T06:17Z",
+   "price": 108,
+   "says": [
+    "GS has lost 6 straight 1st quarters.",
+    "League trend: backing opponents of a back-to-back team is 48-39 (55%) this season.",
+    "GS has lost the 1st quarter in 19 of 29 this season.",
+    "GS has won the 1st quarter in just 3 of 16 on the road."
+   ],
+   "seg": "1q",
+   "sel": "home",
+   "sport": "nba",
+   "start": "2026-12-24T03:30Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Rider",
+    "Road Weary"
+   ],
+   "tier": "A"
+  },
+  "nba|401910186|game|ml|away": {
+   "against": 0,
+   "agree": 3,
+   "align": "Aligned",
+   "away": "gs",
+   "close": {
+    "line": null,
+    "price": -204
+   },
+   "clv": 0.0484,
+   "date": "2026-12-23",
+   "evidence": [
+    "E4",
+    "E5",
+    "E1"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401910186",
+   "home": "lac",
+   "id": "nba|401910186|game|ml|away",
+   "line": null,
+   "lines": [
+    "LAC GAME ml, 8 straight L",
+    "League: Back road favorites 67% (122-60) +0.35u",
+    "LAC GAME ml, leans L 23 of 28"
+   ],
+   "mkt": "ml",
+   "net": 5,
+   "other": null,
+   "pick": "GS Game ML",
+   "posted": "2026-12-23T05:17Z",
+   "price": -165,
+   "says": [
+    "LAC has lost 8 straight games.",
+    "League trend: backing road favorites is 122-60 (67%) this season.",
+    "LAC has lost in 23 of 28 this season."
+   ],
+   "seg": "game",
+   "sel": "away",
+   "sport": "nba",
+   "start": "2026-12-24T03:30Z",
    "status": "pending",
    "tags": [
     "Chalk",
