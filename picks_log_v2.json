@@ -9937,12 +9937,13 @@
    "sel": "home",
    "sport": "nba",
    "start": "2026-12-24T00:30Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Fresh"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nba|401910175|1q|total|lo": {
    "against": 0,
@@ -9995,14 +9996,15 @@
    "sel": "lo",
    "sport": "nba",
    "start": "2026-12-24T00:30Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Under",
     "Hot",
     "Fresh",
     "Home Cooking"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "nba|401910176|1h|total|lo": {
    "against": 0,
@@ -10326,12 +10328,13 @@
    "sel": "home",
    "sport": "nba",
    "start": "2026-12-24T01:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Plus",
     "Home Cooking"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.885
   },
   "nba|401910181|1q|total|lo": {
    "against": 2,
@@ -10380,14 +10383,15 @@
    "sel": "lo",
    "sport": "nba",
    "start": "2026-12-24T01:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Under",
     "Rider",
     "Hot",
     "Home Cooking"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nba|401910181|game|total|hi": {
    "against": 0,
@@ -10429,12 +10433,13 @@
    "sel": "hi",
    "sport": "nba",
    "start": "2026-12-24T01:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Over",
     "Rider"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nba|401910182|1h|total|lo": {
    "against": 1,
@@ -10483,14 +10488,15 @@
    "sel": "lo",
    "sport": "nba",
    "start": "2026-12-24T01:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Under",
     "Rider",
     "Hot",
     "Tired"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nba|401910182|game|ml|away": {
    "against": 0,
@@ -10534,13 +10540,14 @@
    "sel": "away",
    "sport": "nba",
    "start": "2026-12-24T01:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider",
     "Tired"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.9804
   },
   "nba|401910183|game|ml|home": {
    "against": 0,
