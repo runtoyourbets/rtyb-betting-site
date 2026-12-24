@@ -184,14 +184,14 @@
   },
   "betonlineag": {
    "coverage": {
-    "nba": 68,
+    "nba": 72,
     "ncaab": 46,
     "ncaaf": 47,
     "nfl": 100,
     "nhl": 78
    },
    "group": "Offshore",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "name": "BetOnline",
    "source": "The Odds API"
   },
