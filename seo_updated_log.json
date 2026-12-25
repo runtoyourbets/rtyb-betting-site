@@ -29,8 +29,8 @@
  },
  "pages": {
   "/": {
-   "hash": "e10100350420c93f2205ccd97c016bcbafd2ae30",
-   "updated": "2026-12-25T04:28:25Z"
+   "hash": "f9051e7badc42d257e7bd6139176d185088c3a2c",
+   "updated": "2026-12-25T04:55:00Z"
   },
   "college-baseball/": {
    "hash": "33f17daf94fa163ca580b5e66ba1ffe0509af472",
@@ -57,8 +57,8 @@
    "updated": "2026-12-24T18:51:34Z"
   },
   "college-football/": {
-   "hash": "c752cb3663d872092617004c00d875328ea04ce6",
-   "updated": "2026-12-25T03:58:59Z"
+   "hash": "94e3224a0b3e0ae46db2b57248744ab29645db2f",
+   "updated": "2026-12-25T04:55:00Z"
   },
   "college-football/parlays/": {
    "hash": "ac5edc9b3a4de19e28e6adabb32d61a7675c0f03",
@@ -81,8 +81,8 @@
    "updated": "2026-12-24T18:51:34Z"
   },
   "nba/": {
-   "hash": "5ea3068011acead059fd231a9127a4d4626c5b5f",
-   "updated": "2026-12-25T04:28:25Z"
+   "hash": "e09f4b7e9765a5d7f8da28b237c738c65c04ae5a",
+   "updated": "2026-12-25T04:55:00Z"
   },
   "nba/parlays/": {
    "hash": "b048d19c0a779f3d619ef25b7fd189f745e0c315",
@@ -93,16 +93,16 @@
    "updated": "2026-12-24T18:51:34Z"
   },
   "nfl/": {
-   "hash": "2c8c4d04901c3a970b21839fb99de395318ca9b7",
-   "updated": "2026-12-25T04:28:25Z"
+   "hash": "129f60dd673d6588d96b73487f57d8a584a676b4",
+   "updated": "2026-12-25T04:55:00Z"
   },
   "nfl/parlays/": {
    "hash": "5226379f767b63833310ff6e1b5c8551103e8552",
    "updated": "2026-12-25T01:28:41Z"
   },
   "nfl/picks/": {
-   "hash": "8caaf71e001451df1423e14b37323daa2a03d999",
-   "updated": "2026-12-25T01:28:41Z"
+   "hash": "3afdce0db24f65ee05ac3e86aba25def0db4c083",
+   "updated": "2026-12-25T04:55:00Z"
   },
   "nhl/": {
    "hash": "c5839a33f12aa8e8bce3329e12d5e0fb30ddc104",
@@ -125,8 +125,8 @@
    "updated": "2026-12-25T01:28:41Z"
   },
   "picks/": {
-   "hash": "02920b73c3156f8c64aee69bff8a73699ea086af",
-   "updated": "2026-12-25T03:58:59Z"
+   "hash": "586b8c24d74763fb8fd2a87c837c42230fa1ef3f",
+   "updated": "2026-12-25T04:55:00Z"
   },
   "wnba/": {
    "hash": "60c7821d1686adf66ab1ab8bd920385983930b87",

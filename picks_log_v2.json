@@ -37576,12 +37576,13 @@
    "sel": "lo",
    "sport": "nfl",
    "start": "2026-12-25T01:15Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Under",
     "Rider"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nfl|401873140|1q|total|hi": {
    "against": 0,
@@ -37626,12 +37627,13 @@
    "sel": "hi",
    "sport": "nfl",
    "start": "2026-12-25T01:15Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Due"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.6849
   },
   "nhl|2026020436|game|total|lo": {
    "against": 1,
