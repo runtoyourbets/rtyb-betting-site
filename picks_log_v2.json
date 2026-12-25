@@ -162,6 +162,63 @@
    ],
    "tier": "B"
   },
+  "nba|401909099|1h|ats|home": {
+   "against": 2,
+   "agree": 5,
+   "align": "Mixed",
+   "away": "phi",
+   "close": {
+    "line": -0.5,
+    "price": -105
+   },
+   "clv": 0.0,
+   "clv_line": 0.0,
+   "date": "2026-12-25",
+   "evidence": [
+    "E4",
+    "E1",
+    "E3",
+    "E1",
+    "E2"
+   ],
+   "evidence_against": [
+    "E5"
+   ],
+   "for": 6,
+   "game": "401909099",
+   "home": "lal",
+   "id": "nba|401909099|1h|ats|home",
+   "line": -0.5,
+   "lines": [
+    "PHI 1H ats, 6 straight L",
+    "PHI 1H ats, leans L 20 of 30",
+    "PHI 1H ats, Last 10 20% (2-8) +5.41u"
+   ],
+   "mkt": "ats",
+   "net": 4,
+   "other": "League trend: backing road underdogs is 148-116 (56%) this season.",
+   "pick": "LAL 1H Spread -0.5",
+   "posted": "2026-12-25T05:19Z",
+   "price": -105,
+   "says": [
+    "PHI has failed to cover 6 straight 1st-half spreads.",
+    "PHI has failed to cover the 1st-half spread in 20 of 30 this season.",
+    "LAL has covered the 1st-half spread in 18 of 30 this season.",
+    "Matchup: LAL usually covers the 1st half and PHI usually doesn't (Mismatch).",
+    "PHI has covered the 1st-half spread in just 2 of its last 10 (20%)."
+   ],
+   "seg": "1h",
+   "sel": "home",
+   "sport": "nba",
+   "start": "2026-12-25T22:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "B"
+  },
   "nba|401909451|1q|ats|home": {
    "against": 0,
    "agree": 3,
