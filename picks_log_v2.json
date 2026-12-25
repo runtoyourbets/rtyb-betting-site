@@ -34737,6 +34737,55 @@
    "tier": "B",
    "units": -1.0
   },
+  "ncaaf|401874416|game|ml|home": {
+   "against": 0,
+   "agree": 3,
+   "align": "Aligned",
+   "away": "san-diego-state-aztecs",
+   "close": {
+    "line": null,
+    "price": -275
+   },
+   "clv": 0.1681,
+   "date": "2026-12-24",
+   "evidence": [
+    "E5",
+    "E1",
+    "E4"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401874416",
+   "home": "unlv-rebels",
+   "id": "ncaaf|401874416|game|ml|home",
+   "line": null,
+   "lines": [
+    "League: Back home favorites 81% (500-116) +5.12u",
+    "UNLV GAME ml, leans W 8 of 12",
+    "UNLV GAME ml, 3 straight W"
+   ],
+   "mkt": "ml",
+   "net": 4,
+   "other": null,
+   "pick": "UNLV Game ML",
+   "posted": "2026-12-18T20:21Z",
+   "price": -130,
+   "says": [
+    "League trend: backing home favorites is 500-116 (81%) this season.",
+    "UNLV has won in 8 of 12 this season.",
+    "UNLV has won 3 straight games."
+   ],
+   "seg": "game",
+   "sel": "home",
+   "sport": "ncaaf",
+   "start": "2026-12-25T00:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider"
+   ],
+   "tier": "B"
+  },
   "ncaaf|401915245|game|total|hi": {
    "against": 1,
    "agree": 4,
