@@ -20,6 +20,7 @@ Key facts:
 - [NBA line moves](https://runtoyourbets.com/nba/line-moves/): every line that moved since the open, the top 10 first, past days graded
 - [NBA trends](https://runtoyourbets.com/nba/trends/): betting trends on today's games, graded every night
 - [NBA streaks](https://runtoyourbets.com/nba/streaks/): teams on runs of covers, Overs and Unders
+- [NBA stats](https://runtoyourbets.com/nba/stats/): league-wide records in every segment and market, with units; splits, day of week and combos
 - [NBA teams](https://runtoyourbets.com/nba/teams/): every team's record against the spread, the total and the moneyline by segment
 - [NBA picks](https://runtoyourbets.com/nba/picks/): today's picks with their reasons and a public record
 - [NHL betting](https://runtoyourbets.com/nhl/): today's NHL games, The Big Numbers, line moves and the top trends
@@ -28,6 +29,7 @@ Key facts:
 - [NHL line moves](https://runtoyourbets.com/nhl/line-moves/): every line that moved since the open, the top 10 first, past days graded
 - [NHL trends](https://runtoyourbets.com/nhl/trends/): betting trends on today's games, graded every night
 - [NHL streaks](https://runtoyourbets.com/nhl/streaks/): teams on runs of covers, Overs and Unders
+- [NHL stats](https://runtoyourbets.com/nhl/stats/): league-wide records in every segment and market, with units; splits, day of week and combos
 - [NHL teams](https://runtoyourbets.com/nhl/teams/): every team's record against the spread, the total and the moneyline by segment
 - [NHL picks](https://runtoyourbets.com/nhl/picks/): today's picks with their reasons and a public record
 - [NFL betting](https://runtoyourbets.com/nfl/): today's NFL games, The Big Numbers, line moves and the top trends
@@ -38,6 +40,7 @@ Key facts:
 - [NFL line moves](https://runtoyourbets.com/nfl/line-moves/): every line that moved since the open, the top 10 first, past days graded
 - [NFL trends](https://runtoyourbets.com/nfl/trends/): betting trends on today's games, graded every night
 - [NFL streaks](https://runtoyourbets.com/nfl/streaks/): teams on runs of covers, Overs and Unders
+- [NFL stats](https://runtoyourbets.com/nfl/stats/): league-wide records in every segment and market, with units; splits, day of week and combos
 - [NFL teams](https://runtoyourbets.com/nfl/teams/): every team's record against the spread, the total and the moneyline by segment
 - [NFL picks](https://runtoyourbets.com/nfl/picks/): today's picks with their reasons and a public record
 - [College Basketball betting](https://runtoyourbets.com/college-basketball/): today's College Basketball games, The Big Numbers, line moves and the top trends
@@ -47,6 +50,7 @@ Key facts:
 - [College Basketball line moves](https://runtoyourbets.com/college-basketball/line-moves/): every line that moved since the open, the top 10 first, past days graded
 - [College Basketball trends](https://runtoyourbets.com/college-basketball/trends/): betting trends on today's games, graded every night
 - [College Basketball streaks](https://runtoyourbets.com/college-basketball/streaks/): teams on runs of covers, Overs and Unders
+- [College Basketball stats](https://runtoyourbets.com/college-basketball/stats/): league-wide records in every segment and market, with units; splits, day of week and combos
 - [College Basketball teams](https://runtoyourbets.com/college-basketball/teams/): every team's record against the spread, the total and the moneyline by segment
 - [College Basketball picks](https://runtoyourbets.com/college-basketball/picks/): today's picks with their reasons and a public record
 - [College Basketball conferences](https://runtoyourbets.com/college-basketball/conferences/): conference betting records and every conference's page
@@ -58,6 +62,7 @@ Key facts:
 - [College Football line moves](https://runtoyourbets.com/college-football/line-moves/): every line that moved since the open, the top 10 first, past days graded
 - [College Football trends](https://runtoyourbets.com/college-football/trends/): betting trends on today's games, graded every night
 - [College Football streaks](https://runtoyourbets.com/college-football/streaks/): teams on runs of covers, Overs and Unders
+- [College Football stats](https://runtoyourbets.com/college-football/stats/): league-wide records in every segment and market, with units; splits, day of week and combos
 - [College Football teams](https://runtoyourbets.com/college-football/teams/): every team's record against the spread, the total and the moneyline by segment
 - [College Football picks](https://runtoyourbets.com/college-football/picks/): today's picks with their reasons and a public record
 - [College Football conferences](https://runtoyourbets.com/college-football/conferences/): conference betting records and every conference's page
@@ -66,6 +71,7 @@ Key facts:
 - [MLB line moves](https://runtoyourbets.com/mlb/line-moves/): every line that moved since the open, the top 10 first, past days graded
 - [MLB trends](https://runtoyourbets.com/mlb/trends/): betting trends on today's games, graded every night
 - [MLB streaks](https://runtoyourbets.com/mlb/streaks/): teams on runs of covers, Overs and Unders
+- [MLB stats](https://runtoyourbets.com/mlb/stats/): league-wide records in every segment and market, with units; splits, day of week and combos
 - [MLB teams](https://runtoyourbets.com/mlb/teams/): every team's record against the spread, the total and the moneyline by segment
 - [MLB picks](https://runtoyourbets.com/mlb/picks/): today's picks with their reasons and a public record
 - [College Baseball betting](https://runtoyourbets.com/college-baseball/): today's College Baseball games, The Big Numbers, line moves and the top trends
@@ -73,6 +79,7 @@ Key facts:
 - [College Baseball line moves](https://runtoyourbets.com/college-baseball/line-moves/): every line that moved since the open, the top 10 first, past days graded
 - [College Baseball trends](https://runtoyourbets.com/college-baseball/trends/): betting trends on today's games, graded every night
 - [College Baseball streaks](https://runtoyourbets.com/college-baseball/streaks/): teams on runs of covers, Overs and Unders
+- [College Baseball stats](https://runtoyourbets.com/college-baseball/stats/): league-wide records in every segment and market, with units; splits, day of week and combos
 - [College Baseball teams](https://runtoyourbets.com/college-baseball/teams/): every team's record against the spread, the total and the moneyline by segment
 - [College Baseball picks](https://runtoyourbets.com/college-baseball/picks/): today's picks with their reasons and a public record
 - [College Baseball conferences](https://runtoyourbets.com/college-baseball/conferences/): conference betting records and every conference's page
@@ -81,6 +88,7 @@ Key facts:
 - [WNBA line moves](https://runtoyourbets.com/wnba/line-moves/): every line that moved since the open, the top 10 first, past days graded
 - [WNBA trends](https://runtoyourbets.com/wnba/trends/): betting trends on today's games, graded every night
 - [WNBA streaks](https://runtoyourbets.com/wnba/streaks/): teams on runs of covers, Overs and Unders
+- [WNBA stats](https://runtoyourbets.com/wnba/stats/): league-wide records in every segment and market, with units; splits, day of week and combos
 - [WNBA teams](https://runtoyourbets.com/wnba/teams/): every team's record against the spread, the total and the moneyline by segment
 - [WNBA picks](https://runtoyourbets.com/wnba/picks/): today's picks with their reasons and a public record
 
