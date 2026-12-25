@@ -20,8 +20,8 @@
   "updated": "2026-12-25T02:19:05Z"
  },
  "nfl": {
-  "hash": "97286049069d404c5cd716e5072036f706efd120",
-  "updated": "2026-12-25T18:56:32Z"
+  "hash": "9020c41025d4c192b736e49590b4b2e4154a0c79",
+  "updated": "2026-12-25T19:57:37Z"
  },
  "nhl": {
   "hash": "c520eaac5fd93dc357e6c03c388da7a6901c029c",
@@ -29,8 +29,8 @@
  },
  "pages": {
   "/": {
-   "hash": "fdb745a43f4af5574199c4d17d8ed4fb2d09d00f",
-   "updated": "2026-12-25T19:36:59Z"
+   "hash": "79e7e44011522861a20c6186fcc744e0f9faef2f",
+   "updated": "2026-12-25T19:57:37Z"
   },
   "college-baseball/": {
    "hash": "618d75fc1bea22d4bda8b70033b3b65d1423f520",
@@ -57,8 +57,8 @@
    "updated": "2026-12-25T15:29:25Z"
   },
   "college-football/": {
-   "hash": "6ca3a5e7534e3cf865eb96debbf6f14c2bb3add0",
-   "updated": "2026-12-25T19:36:59Z"
+   "hash": "455fced095fbdd2b9e2511ae1e9567d92ff79d0b",
+   "updated": "2026-12-25T19:57:37Z"
   },
   "college-football/parlays/": {
    "hash": "68c41cb7308e8adb6710b60d319749c6c97485d0",
@@ -81,8 +81,8 @@
    "updated": "2026-12-25T15:29:25Z"
   },
   "nba/": {
-   "hash": "1cc018ba07d42830d3b2e222fee38d53a3d45de5",
-   "updated": "2026-12-25T19:36:59Z"
+   "hash": "3c245e55313bcd8dc2be0ea1cee469594571ba50",
+   "updated": "2026-12-25T19:57:37Z"
   },
   "nba/parlays/": {
    "hash": "bb062b85e2b93929ded83b748d9fcfdfd46ed90f",
@@ -93,8 +93,8 @@
    "updated": "2026-12-25T19:36:59Z"
   },
   "nfl/": {
-   "hash": "8904bb8eb626c8846ce4b56246cbc8847185b6a1",
-   "updated": "2026-12-25T19:36:59Z"
+   "hash": "76d842219be9b4f1bdb62be98d7bab61e35c366f",
+   "updated": "2026-12-25T19:57:37Z"
   },
   "nfl/parlays/": {
    "hash": "332cf778f4cb9d836f99405a7308360367fb6441",
@@ -105,8 +105,8 @@
    "updated": "2026-12-25T18:09:19Z"
   },
   "nhl/": {
-   "hash": "275ced8329a8168ac27750372a88e33aabc2f115",
-   "updated": "2026-12-25T19:16:51Z"
+   "hash": "80cfbf70f42eeacc1a09590b112880c73100758a",
+   "updated": "2026-12-25T19:57:37Z"
   },
   "nhl/parlays/": {
    "hash": "f24dbe65763c4cee2a8af5fab7784b99842a36a4",
