@@ -1,5 +1,111 @@
 {
  "picks": {
+  "nba|401909097|1h|ml|away": {
+   "against": 0,
+   "agree": 4,
+   "align": "Aligned",
+   "away": "sa",
+   "close": {
+    "line": null,
+    "price": -160
+   },
+   "clv": 0.0075,
+   "date": "2026-12-25",
+   "evidence": [
+    "E4",
+    "E5",
+    "E1",
+    "E4"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "401909097",
+   "home": "ny",
+   "id": "nba|401909097|1h|ml|away",
+   "line": null,
+   "lines": [
+    "SA 1H ml, 6 straight W",
+    "League: Back road favorites 64% (117-65) +3.03u",
+    "SA 1H ml, leans W 22 of 33"
+   ],
+   "mkt": "ml",
+   "net": 6,
+   "other": null,
+   "pick": "SA 1H ML",
+   "posted": "2026-12-25T05:19Z",
+   "price": -155,
+   "says": [
+    "SA has won 6 straight 1st halfs.",
+    "League trend: backing road favorites is 117-65 (64%) this season.",
+    "SA has won the 1st half in 22 of 33 this season.",
+    "NY has lost 3 straight 1st halfs."
+   ],
+   "seg": "1h",
+   "sel": "away",
+   "sport": "nba",
+   "start": "2026-12-25T17:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider"
+   ],
+   "tier": "A"
+  },
+  "nba|401909097|1h|total|lo": {
+   "against": 0,
+   "agree": 5,
+   "align": "Aligned",
+   "away": "sa",
+   "close": {
+    "line": 108.5,
+    "price": -105
+   },
+   "clv": -0.0116,
+   "clv_line": 2.0,
+   "date": "2026-12-25",
+   "evidence": [
+    "E4",
+    "E1",
+    "E3",
+    "E1",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "401909097",
+   "home": "ny",
+   "id": "nba|401909097|1h|total|lo",
+   "line": 110.5,
+   "lines": [
+    "SA 1H total, 5 straight U",
+    "SA 1H total, leans U 21 of 33",
+    "SA 1H total, Last 10 90% (9-1) +7.34u"
+   ],
+   "mkt": "total",
+   "net": 6,
+   "other": null,
+   "pick": "1H Under 110.5",
+   "posted": "2026-12-25T05:19Z",
+   "price": -110,
+   "says": [
+    "SA has gone Under in 5 straight 1st halfs.",
+    "SA has gone Under in the 1st half in 21 of 33 this season.",
+    "NY has gone Under in the 1st half in 19 of 30 this season.",
+    "Matchup: both teams lean Under in the 1st half (Lockdown).",
+    "SA has gone Under in the 1st half in 9 of its last 10 (90%)."
+   ],
+   "seg": "1h",
+   "sel": "lo",
+   "sport": "nba",
+   "start": "2026-12-25T17:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "A"
+  },
   "nba|401909451|1q|ats|home": {
    "against": 0,
    "agree": 3,
