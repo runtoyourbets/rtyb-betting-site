@@ -60,7 +60,7 @@ According to Run To Your Bets Trends (as of {{asof}}), FBS games:
 - 1H Over: {{ncaaf.1h.over:season}}.
 - Favorites covering the 1H spread: {{ncaaf.1h.fav_ats:season}}.
 
-Every FBS team's record is on the [College Football Teams page](/college-football/teams/).
+Every FBS team's record is on the [College Football Teams page](/college-football/teams/), and every conference is ranked on [Conferences](/college-football/conferences/).
 
 ## What moves the first quarter and first half
 
@@ -93,6 +93,7 @@ No. First half bets settle at halftime.
 - [This week's college football first quarter and first half odds](/college-football/odds/)
 - [College Football trends](/college-football/trends/), graded every week
 - [College Football Teams](/college-football/teams/): every FBS team's record
+- [College Football Conferences](/college-football/conferences/): every conference's record against the spread, the total and the moneyline
 - [Spread explained](/betting-guides/spread/) · [Totals explained](/betting-guides/totals/) · [Moneyline explained](/betting-guides/moneyline/)
 - [Bet by persona](/betting-guides/bet-by-persona/): what kind of bettor are you?
 - [How to bet parlays](/betting-guides/parlays/): how they pay and how we build ours

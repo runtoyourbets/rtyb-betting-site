@@ -41,6 +41,12 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   everywhere a conference filter exists (sport.js p4Default: Teams index, Matchups,
   Odds, Streaks; Power 4 · Other conferences in the dropdown) with a footnote
   (p4Note); All conferences shows every team.
+- Stats nav (Chris, Dec 25; build_site.stats_links): every sport's Stats pages, the Teams index and (college) the
+  Conferences index share one list: Overview, Teams, Conferences, Splits, Day of Week, Combos. Desktop (1024px+): a third
+  nav bar of text tabs under the sport row (with_stats_bar, .hr3), gold for the page you're on; purple is the filters'.
+  Phones: short name-only pills, three a row, gold for the current page; tablets: tab cards, two a row (stats_tabs_html,
+  .stc-pages). Desktop filters sit in one bar per section; the season is a dropdown in it everywhere (sport.js spInline). /stats/: Season Results, Team Leaders (stats_index.leaders: the free
+  table's top 3, at least half the busiest team's games), Best Split (desktop only).
 - Odds fallback (Chris, Dec 7): a game still to play with no line in its
   first segment shows its full-game odds under a GAME chip (Odds, Slate,
   Matchups cards); no line at all: "-" in every cell (Chris, Dec 7). A

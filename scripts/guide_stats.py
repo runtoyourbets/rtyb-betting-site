@@ -116,7 +116,9 @@ def value(stat, rows, seg):
     if stat == 'fav_ats':
         r = Counter()
         for g, x in rows:
-            fav = favorite((g.get('odds') or {}).get(seg))
+            # the side laying points, as the Stats page's Spread Fav row (Chris, Dec 25): at half a point the moneyline can favor the other team
+            line = ((((g.get('odds') or {}).get(seg) or {}).get('ats') or {}).get('away') or {}).get('line')
+            fav = ('away' if line < 0 else 'home') if isinstance(line, (int, float)) and line != 0 else None
             if fav and x.get('ats') in FLIP:
                 r[x['ats'] if fav == 'away' else FLIP[x['ats']]] += 1
         return rate(r['W'], r['L']) if r['W'] + r['L'] >= MIN_GAMES else EMPTY

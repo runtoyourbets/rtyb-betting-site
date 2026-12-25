@@ -436,6 +436,19 @@
      "text": "Record, win % (pushes out) and units at the closing price."
     },
     {
+     "title": "See who leads",
+     "text": "Teams ranks every team. The list opens free, and a tap opens any team's page."
+    },
+    {
+     "title": "Compare conferences",
+     "text": "Conferences ranks every league, in and out of conference play.",
+     "sports": [
+      "ncaab",
+      "ncaaf",
+      "ncaabase"
+     ]
+    },
+    {
      "title": "Narrow it down",
      "text": "Splits, Day of Week and Combos cut the same numbers other ways."
     }
@@ -453,6 +466,19 @@
      {
       "title": "Read a row",
       "text": "Record, win % (pushes out) and units at the closing price."
+     },
+     {
+      "title": "See who leads",
+      "text": "Teams ranks every team. The list opens free, and a tap opens any team's page."
+     },
+     {
+      "title": "Compare conferences",
+      "text": "Conferences ranks every league, in and out of conference play.",
+      "sports": [
+       "ncaab",
+       "ncaaf",
+       "ncaabase"
+      ]
      },
      {
       "title": "Narrow it down",
@@ -628,8 +654,12 @@
    "title": "Team records",
    "steps": [
     {
+     "title": "Start with the open list",
+     "text": "Every team's record and win rate in one market, free for everyone."
+    },
+    {
      "title": "Pick segment, market and side",
-     "text": "Every team's record, win % and units."
+     "text": "Record, win % and units for any other view."
     },
     {
      "title": "Sort the list",
@@ -652,8 +682,12 @@
     "title": "Team records",
     "steps": [
      {
+      "title": "Start with the open list",
+      "text": "Every team's record and win rate in one market, free for everyone."
+     },
+     {
       "title": "Pick segment, market and side",
-      "text": "Every team's record, win % and units."
+      "text": "Record, win % and units for any other view."
      },
      {
       "title": "Sort the list",
@@ -785,6 +819,10 @@
    "title": "Conference page",
    "steps": [
     {
+     "title": "Pick a conference",
+     "text": "The Conferences list ranks them all. Tap one for its page."
+    },
+    {
      "title": "Standings and Leaders",
      "text": "Conference play first, then every game."
     },
@@ -819,6 +857,10 @@
     "new": true,
     "title": "Conference page",
     "steps": [
+     {
+      "title": "Pick a conference",
+      "text": "The Conferences list ranks them all. Tap one for its page."
+     },
      {
       "title": "Standings and Leaders",
       "text": "Conference play first, then every game."

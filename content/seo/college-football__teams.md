@@ -22,7 +22,7 @@ Look for the teams that start fast and fade. Up-tempo offenses often front-load 
 
 ## More College Football first quarter and first half betting
 
-[College Football Home](/college-football/) · [College Football Matchups](/college-football/matchups/) · [College Football Odds](/college-football/odds/) · [College Football Trends](/college-football/trends/) · [College Football Stats](/college-football/stats/) · [College Football Splits](/college-football/stats/splits/) · [College Football Best Bets](/college-football/best-bets/) · [College Football Betting Guide](/college-football/betting-guide/)
+[College Football Home](/college-football/) · [College Football Matchups](/college-football/matchups/) · [College Football Odds](/college-football/odds/) · [College Football Trends](/college-football/trends/) · [College Football Stats](/college-football/stats/) · [College Football Conferences](/college-football/conferences/) · [College Football Splits](/college-football/stats/splits/) · [College Football Best Bets](/college-football/best-bets/) · [College Football Betting Guide](/college-football/betting-guide/)
 
 ## Team records in other sports
 

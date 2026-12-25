@@ -18,7 +18,7 @@ A box or a chain that keeps showing up across a full season, not a handful of ga
 
 ## More College Football first quarter & first half betting
 
-[College Football Home](/college-football/) · [College Football Matchups](/college-football/matchups/) · [College Football Odds](/college-football/odds/) · [College Football Trends](/college-football/trends/) · [College Football Stats](/college-football/stats/) · [College Football Day of Week](/college-football/stats/day-of-week/) · [College Football Teams](/college-football/teams/) · [College Football Betting Guide](/college-football/betting-guide/)
+[College Football Home](/college-football/) · [College Football Matchups](/college-football/matchups/) · [College Football Odds](/college-football/odds/) · [College Football Trends](/college-football/trends/) · [College Football Stats](/college-football/stats/) · [College Football Day of Week](/college-football/stats/day-of-week/) · [College Football Teams](/college-football/teams/) · [College Football Conferences](/college-football/conferences/) · [College Football Betting Guide](/college-football/betting-guide/)
 
 ## Combos in other sports
 

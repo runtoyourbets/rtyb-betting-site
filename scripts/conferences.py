@@ -1454,7 +1454,7 @@ def page_desc(sp, sport, name, sw, tag, season, past):
     return d if len(d) >= 110 else d[:-1] + f', graded at the closing line on Run To Your Bets.'
 
 
-def write_pages(template, sp, render_page, write_light):
+def write_pages(template, sp, render_page, write_light, tabs=None, bar=None):
     """/{slug}/conferences/ and each LAUNCH conference's page. Returns the pages written."""
     if sp['key'] not in LAUNCH:
         return 0
@@ -1471,7 +1471,9 @@ def write_pages(template, sp, render_page, write_light):
             'desc': (f'{word} betting by conference, {names}. '
                      + ('' if sp['key'] in NO_TOURNEY else 'Defending champions and ')
                      + ('Which' if sp['key'] in NO_TOURNEY else 'which') + ' conference leads against the spread and on totals, in and out of conference.')}
-    html = with_desc(render_page(template, 'sport', '', meta=meta, sport=sp, sport_body=index_page(sp, sport, doc, seasons, today, root)), meta['desc'])
+    html = with_desc(render_page(template, 'sport', '', meta=meta, sport=sp, sport_body=(tabs(sp, 'conferences') if tabs else '') + index_page(sp, sport, doc, seasons, today, root)), meta['desc'])
+    if bar:
+        html = bar(html, sp, 'conferences')
     write_light(html, f"{sp['slug']}/conferences")
     n += 1
     sw = SPORT_WORD.get(sp['key'], sp['label'])

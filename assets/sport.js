@@ -7042,7 +7042,7 @@
       if (!pbox) { pbox = document.createElement('div'); pbox.id = 'spPhase'; app.parentNode.insertBefore(pbox, app); }
     }
     var opts = [{ key: 'this', label: D.seasonLabel || 'This season' }].concat(arch);
-    var seasonsHtml = (arch.length ? '<div class="seg-toggle tp-seasonbar" role="group" aria-label="Season">' + opts.map(function(o) {
+    var seasonsHtml = (arch.length ? '<div class="seg-toggle tp-seasonbar tp-seasons" role="group" aria-label="Season">' + opts.map(function(o) {
       return '<button class="seg-btn" data-sp-season="' + o.key + '" aria-pressed="' + (SP.which === o.key) + '">' + esc(o.label) + '</button>';
     }).join('') + '</div>' : '') +
       (phaseOn() ? '<div class="seg-toggle tp-seasonbar" role="group" aria-label="Regular season or postseason">' + [['all', 'All Games'], ['reg', 'Regular Season'], ['post', 'Postseason']].map(function(o) {
@@ -7059,6 +7059,7 @@
       box.innerHTML = cut === -1 ? seasonsHtml : seasonsHtml.slice(0, cut);
       pbox.innerHTML = cut === -1 ? '' : seasonsHtml.slice(cut);
     } else box.innerHTML = seasonsHtml;
+    spWatch();
     box.querySelectorAll('[data-sp-season]').forEach(function(b) { b.onclick = function() { spUse(b.getAttribute('data-sp-season')); }; });
     pbox.querySelectorAll('[data-sp-rnd]').forEach(function(b) { b.onclick = function() {
       SP.rnd = b.getAttribute('data-sp-rnd');
@@ -7072,6 +7073,31 @@
       spMount(SP.render);
       SP.render();
     }; });
+  }
+  // the season picker (Chris, Dec 25) is a dropdown in the page's first filter bar, first on desktop and beside % | Units on
+  // phones (template.html .sp-sel). The bar is redrawn with the page, so the picker goes back in
+  function spInline() {
+    var row = !CFP && app && app.querySelector('.st-rows, #teamView > .tm-controls'), arch = tpArchives();
+    document.documentElement.classList.toggle('sp-in', !!(row && arch.length));
+    if (!row || !arch.length || row.querySelector('.sp-sel')) return;
+    var s = document.createElement('select');
+    s.className = 'conf-select sp-sel';
+    s.setAttribute('aria-label', 'Season');
+    s.innerHTML = [{ key: 'this', label: D.seasonLabel || 'This season' }].concat(arch).map(function(o) {
+      return '<option value="' + o.key + '"' + (SP.which === o.key ? ' selected' : '') + '>' + esc(o.label) + '</option>';
+    }).join('');
+    // a pick presses the season's own pill (hidden here), so the Premium lock on past seasons (config/access.json) is the same one
+    s.addEventListener('change', function(e) {
+      e.stopPropagation();
+      var b = document.querySelector('#spBar [data-sp-season="' + s.value + '"]');
+      s.value = SP.which;
+      if (b) b.click();
+    });
+    row.insertBefore(s, row.firstChild);
+  }
+  function spWatch() {
+    spInline();
+    if (!SP.obs && window.MutationObserver) { SP.obs = new MutationObserver(spInline); SP.obs.observe(app, { childList: true, subtree: true }); }
   }
   function spUse(which) {
     if (which === SP.which) return;

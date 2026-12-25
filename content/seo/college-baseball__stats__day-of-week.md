@@ -18,7 +18,7 @@ A team at the top of a day with a real sample behind it, playing today. A few ga
 
 ## More College Baseball betting
 
-[College Baseball Home](/college-baseball/) · [College Baseball Matchups](/college-baseball/matchups/) · [College Baseball Odds](/college-baseball/odds/) · [College Baseball Trends](/college-baseball/trends/) · [College Baseball Stats](/college-baseball/stats/) · [College Baseball Splits](/college-baseball/stats/splits/) · [College Baseball Teams](/college-baseball/teams/) · [College Baseball Betting Guide](/college-baseball/betting-guide/)
+[College Baseball Home](/college-baseball/) · [College Baseball Matchups](/college-baseball/matchups/) · [College Baseball Odds](/college-baseball/odds/) · [College Baseball Trends](/college-baseball/trends/) · [College Baseball Stats](/college-baseball/stats/) · [College Baseball Splits](/college-baseball/stats/splits/) · [College Baseball Teams](/college-baseball/teams/) · [College Baseball Conferences](/college-baseball/conferences/) · [College Baseball Betting Guide](/college-baseball/betting-guide/)
 
 ## Day of Week in other sports
 

@@ -44,7 +44,7 @@ According to Run To Your Bets Trends (as of {{asof}}; in the off-season these sh
 - Run line favorites covering: {{ncaabase.game.fav_ats:season}}.
 - Home teams winning: {{ncaabase.game.home_ml:season}}.
 
-Every team's moneyline, run line and Over record is on the [College Baseball Teams page](/college-baseball/teams/).
+Every team's moneyline, run line and Over record is on the [College Baseball Teams page](/college-baseball/teams/), and the conferences are ranked on [Conferences](/college-baseball/conferences/).
 
 ## What moves college baseball lines
 
@@ -79,6 +79,7 @@ Once it's an official game, bets stand on the score when it ended. Before that, 
 - [Today's college baseball odds](/college-baseball/odds/)
 - [College baseball trends](/college-baseball/trends/), graded every night
 - [College Baseball Teams](/college-baseball/teams/): every team's moneyline, run line and Over record
+- [College Baseball Conferences](/college-baseball/conferences/): every conference's moneyline, run line and total record
 - [Run line explained](/betting-guides/spread/) · [Moneyline explained](/betting-guides/moneyline/) · [Totals explained](/betting-guides/totals/)
 - [Bet by persona](/betting-guides/bet-by-persona/): what kind of bettor are you?
 - [How to bet parlays](/betting-guides/parlays/): how they pay and how we build ours

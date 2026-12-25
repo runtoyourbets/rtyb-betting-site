@@ -19,7 +19,7 @@ Division I games only, so the records aren't padded by the cupcake games.
 
 ## More College Basketball first half betting
 
-[College Basketball 1st Half Odds](/college-basketball/odds/first-half/) · [College Basketball 2nd Half Odds](/college-basketball/odds/second-half/) · [College Basketball Home](/college-basketball/) · [College Basketball Matchups](/college-basketball/matchups/) · [College Basketball Odds](/college-basketball/odds/) · [College Basketball Trends](/college-basketball/trends/) · [College Basketball Splits](/college-basketball/stats/splits/) · [College Basketball Teams](/college-basketball/teams/) · [College Basketball Best Bets](/college-basketball/best-bets/) · [College Basketball Betting Guide](/college-basketball/betting-guide/)
+[College Basketball 1st Half Odds](/college-basketball/odds/first-half/) · [College Basketball 2nd Half Odds](/college-basketball/odds/second-half/) · [College Basketball Home](/college-basketball/) · [College Basketball Matchups](/college-basketball/matchups/) · [College Basketball Odds](/college-basketball/odds/) · [College Basketball Trends](/college-basketball/trends/) · [College Basketball Splits](/college-basketball/stats/splits/) · [College Basketball Teams](/college-basketball/teams/) · [College Basketball Conferences](/college-basketball/conferences/) · [College Basketball Best Bets](/college-basketball/best-bets/) · [College Basketball Betting Guide](/college-basketball/betting-guide/)
 
 ## Betting stats in other sports
 

@@ -1,7 +1,7 @@
 ---
 path: "/stats/"
 title: "First Period, Quarter, Half & Inning Betting Stats | Run To Your Bets"
-description: "Season records for every first-segment market: home and away, favorites and underdogs, Overs and Unders, with units, across every sport."
+description: "First-segment betting records in every sport: season results, team leaders, and standings for every team and college conference."
 ---
 ## Run To Your Bets Stats
 
@@ -9,11 +9,13 @@ Run To Your Bets keeps the season record for every first-segment market in every
 
 As of {{asof}}, NHL home teams have won the first period {{nhl.1p.home_ml:season}}, NBA first quarter favorites have covered {{nba.1q.fav_ats:season}}, and the college basketball first half has gone Over {{ncaab.1h.over:season}}.
 
-### Four ways to read the numbers
+### Every way to read the numbers
 
-Every sport's Stats has four pages. Start with the Overview, then narrow it down.
+Every sport's Stats has five pages, and the college sports have a sixth. Start with the Overview, then narrow it down.
 
 - **Overview: the big picture.** Every segment and market for the whole league: home and away, favorites and underdogs, Overs and Unders, each with its record and units. One look tells you which side of a market has been paying.
+- **Teams: standings by team.** Every team ranked by its record and win rate in one market, open to everyone. Switch the segment, the market or home and away, and tap a team for its full page.
+- **Conferences: standings by group.** College only: which conferences cover, go Over and win, in and out of conference play, with a page for each one.
 - **Splits: find your spot.** The same results broken down by situation: rest and back-to-backs, travel, favorite size, the posted total, after a win or a loss, the start time. Find the spot first, then find the game today that fits it.
 - **Day of Week: who's best each day.** Every team ranked by how it has done on each day of the week, in every segment and market. Today's teams are marked, so a team at the top of tonight's day stands out.
 - **Combos: sides and totals together.** How often the favorite covers and the game goes Under, which teams win every segment (the Boat Racers), which games go Over in every segment (the Fast Lane), and Wire to Wire: when the early result hits, how often the game follows.
@@ -31,6 +33,14 @@ Open NHL Stats and look at the 1st Period moneyline for home teams. Then go to S
 ### What I look for
 
 A number with a full season behind it, and the same story in more than one place. When the Overview, a split and the team's own record all point the same way, I take a closer look. A hot week on a small sample is a coin flip with a story.
+
+### Teams by sport
+
+[NHL Teams](/nhl/teams/) · [NBA Teams](/nba/teams/) · [WNBA Teams](/wnba/teams/) · [MLB Teams](/mlb/teams/) · [College Baseball Teams](/college-baseball/teams/) · [College Basketball Teams](/college-basketball/teams/) · [NFL Teams](/nfl/teams/) · [College Football Teams](/college-football/teams/)
+
+### Conferences
+
+[College Baseball Conferences](/college-baseball/conferences/) · [College Basketball Conferences](/college-basketball/conferences/) · [College Football Conferences](/college-football/conferences/)
 
 ### Stats by sport
 

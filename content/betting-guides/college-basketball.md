@@ -44,7 +44,7 @@ According to Run To Your Bets Trends (as of {{asof}}), Division I games:
 - 1H Over: {{ncaab.1h.over:season}}.
 - Home teams winning the 1H: {{ncaab.1h.home_ml:season}}.
 
-Every Division I team's first half record is on the [College Basketball Teams page](/college-basketball/teams/), and every situation is on [Splits](/college-basketball/stats/splits/).
+Every Division I team's first half record is on the [College Basketball Teams page](/college-basketball/teams/), every conference is ranked on [Conferences](/college-basketball/conferences/), and every situation is on [Splits](/college-basketball/stats/splits/).
 
 ## What moves the first half
 
@@ -75,6 +75,7 @@ No. First half bets settle at halftime.
 - [Today's college basketball first half odds](/college-basketball/odds/)
 - [College Basketball trends](/college-basketball/trends/), graded every night
 - [College Basketball Teams](/college-basketball/teams/): every Division I team's first half record
+- [College Basketball Conferences](/college-basketball/conferences/): every conference's record against the spread, the total and the moneyline
 - [Spread explained](/betting-guides/spread/) · [Totals explained](/betting-guides/totals/) · [Moneyline explained](/betting-guides/moneyline/)
 - [Bet by persona](/betting-guides/bet-by-persona/): what kind of bettor are you?
 - [How to bet parlays](/betting-guides/parlays/): how they pay and how we build ours

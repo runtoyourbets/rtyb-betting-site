@@ -18,7 +18,7 @@ A box or a chain that keeps showing up across a full season, not a handful of ga
 
 ## More College Basketball first half betting
 
-[College Basketball Home](/college-basketball/) · [College Basketball Matchups](/college-basketball/matchups/) · [College Basketball Odds](/college-basketball/odds/) · [College Basketball Trends](/college-basketball/trends/) · [College Basketball Stats](/college-basketball/stats/) · [College Basketball Day of Week](/college-basketball/stats/day-of-week/) · [College Basketball Teams](/college-basketball/teams/) · [College Basketball Betting Guide](/college-basketball/betting-guide/)
+[College Basketball Home](/college-basketball/) · [College Basketball Matchups](/college-basketball/matchups/) · [College Basketball Odds](/college-basketball/odds/) · [College Basketball Trends](/college-basketball/trends/) · [College Basketball Stats](/college-basketball/stats/) · [College Basketball Day of Week](/college-basketball/stats/day-of-week/) · [College Basketball Teams](/college-basketball/teams/) · [College Basketball Conferences](/college-basketball/conferences/) · [College Basketball Betting Guide](/college-basketball/betting-guide/)
 
 ## Combos in other sports
 

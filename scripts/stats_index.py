@@ -2,13 +2,17 @@
 /stats/: every sport's Stats in one page, built into the HTML.
 
 One section per sport on the site (sports.LAUNCHED, menu order), three
-cards each in the Stats card style (template.html .st-card), then "More
+cards each (phones two: no Best split; Chris, Dec 25) in the Stats card style (template.html .st-card), then "More
 [Sport] Stats ->" to /{sport}/stats/:
 
   Season Results  the headline market, home and away: NHL 1P Moneyline,
                   the spread sports' first segment's Spread (1Q; college
                   basketball 1H), MLB NRFI / YRFI. Only games with a line
                   for the market count (CLAUDE.md).
+  Team Leaders    the top 3 in the market the sport's Teams index opens on
+                  (scripts/free_records.py), teams with at least half the
+                  games of the busiest one; links to the Teams index and,
+                  in college, the Conferences index
   Best split      the situation with the most units this season (20+
                   games), from the same situations Trends grades
                   (trends.side_angles / game_angles); links to Splits
@@ -22,6 +26,7 @@ Off-season sports show last season's numbers, labeled "2026 season".
 import html
 import os
 
+import free_records
 import icons
 import sports
 import trends
@@ -31,7 +36,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INDEX_DIR = 'stats'
 H1 = f'{sports.CROSS_WORDS} Betting Stats'
 TITLE = sports.page_title(H1)
-DESC = 'First period, first quarter and first half betting stats for every sport: season results, the best split and the top closers and faders.'
+DESC = 'First period, first quarter and first half betting stats for every sport: season results, the top teams and the best split, with every team and conference one tap away.'
 SPLIT_MIN = 20
 CLOSER_MIN = {'ncaab': 8, 'ncaaf': 6}   # the Edges page's minimums (assets/sport.js)
 
@@ -73,6 +78,8 @@ def headline(sp):
         return k, 'ml', [('Home', 'side', 'home'), ('Away', 'side', 'away')]
     if sp['key'] == 'mlb':
         return '1i', 'rfi', [('NRFI', 'game', 'no'), ('YRFI', 'game', 'yes')]
+    if free_records.spec(sp['key']) == free_records.DEFAULT:   # the 1st half, as Team Leaders beside it (Chris, Dec 25)
+        k = '1h'
     return k, 'ats', [('Home', 'side', 'home'), ('Away', 'side', 'away')]
 
 
@@ -92,6 +99,37 @@ def season_card(sp, G_all):
         out.append(row(label, f'{rec.w}-{rec.l}' + (f'-{rec.t}' if rec.t else ''), pct(rec.w, rec.l), units_html(rec.units, rec.priced)))
     return card(f'Season Results · {market_tag(sp, k, market)}', head('Record', 'Win %', 'Units') + ''.join(out),
                 sports.section_path(sp, 'stats'), 'Season Results')
+
+
+LEADERS = 3
+
+
+def leaders(sp, doc):
+    """[(team key, Agg)]: the free table's best teams, short records left out."""
+    rs = [(t, a) for t, a in free_records.rows(sp, doc) if a.pct is not None]
+    most = max((a.gp for _, a in rs), default=0)
+    return [(t, a) for t, a in rs if a.gp * 2 >= most][:LEADERS]
+
+
+def leaders_card(sport, sp, doc, root):
+    word, rate, _ = free_records.words(sp['key'])
+    top = leaders(sp, doc)
+    teams = sports.section_path(sp, 'teams')
+    links = f'<a class="st-go" href="{esc(teams)}">All {len(doc.get("teams") or {})} teams &rarr;</a>'
+    if sp['key'] in sports.CONF_SPORTS:
+        links += f'<a class="st-go" href="/{sp["slug"]}/conferences/">Conferences &rarr;</a>'
+    if top:
+        def team(t):
+            inner = f'{sport.badge(t, 22, root)}{sport.name_html(t)}'
+            href = sport.team_href(t, root)
+            return f'<a class="gm-team st-teamlink" href="{esc(href)}">{inner}</a>' if href else f'<span class="st-teamlink">{inner}</span>'
+        body = (f'<div class="st-row st-colhead"><span class="st-lbl"></span><span class="st-rec">Record</span><span class="st-pct">{esc(rate)}</span></div>' +
+                ''.join(f'<div class="st-row"><span class="st-lbl">{team(t)}</span><span class="st-rec mono">{a.rec()}</span>'
+                        f'<span class="st-pct mono">{a.pct}%</span></div>' for t, a in top))
+    else:
+        body = '<p class="st-note">Leaders start once games are final.</p>'
+    return (f'<div class="st-card st-leaders"><div class="st-head"><h4>{esc("Team Leaders · " + word)}</h4></div>{body}'
+            f'<div class="st-gos">{links}</div></div>')
 
 
 def best_split(sp, G_all):
@@ -203,7 +241,7 @@ def section(sport, root):
     G_all = trends.prepare(sp, sport.doc)
     off = not sports.in_season(sp)
     label = f'<span class="ix-week">&middot; {esc(sport.doc.get("seasonLabel") or "")} season</span>' if off and sport.doc.get('seasonLabel') else ''
-    cards = season_card(sp, G_all) + split_card(sp, G_all)   # Edges is hidden (build_site.HIDDEN_STATS)
+    cards = season_card(sp, G_all) + leaders_card(sport, sp, sport.doc, root) + split_card(sp, G_all).replace('st-card', 'st-card st-bestsplit', 1)   # Edges is hidden (build_site.HIDDEN_STATS)
     stats = root + sports.section_path(sp, 'stats').lstrip('/')
     cards = cards.replace('href="/', 'href="' + root)   # the cards' root-relative links, from this page's depth
     return (f'<section class="ix-group" id="ix-{sp["key"]}"><h2 class="ix-sport">{icons.sport_icon(sp)}{esc(sp["menu_label"])} {label}</h2>'

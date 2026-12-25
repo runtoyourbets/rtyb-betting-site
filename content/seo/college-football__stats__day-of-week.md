@@ -18,7 +18,7 @@ A day that plays differently from Saturday across a full season, not a handful o
 
 ## More College Football first quarter and first half betting
 
-[College Football Home](/college-football/) · [College Football Matchups](/college-football/matchups/) · [College Football Odds](/college-football/odds/) · [College Football Trends](/college-football/trends/) · [College Football Stats](/college-football/stats/) · [College Football Splits](/college-football/stats/splits/) · [College Football Teams](/college-football/teams/) · [College Football Betting Guide](/college-football/betting-guide/)
+[College Football Home](/college-football/) · [College Football Matchups](/college-football/matchups/) · [College Football Odds](/college-football/odds/) · [College Football Trends](/college-football/trends/) · [College Football Stats](/college-football/stats/) · [College Football Splits](/college-football/stats/splits/) · [College Football Teams](/college-football/teams/) · [College Football Conferences](/college-football/conferences/) · [College Football Betting Guide](/college-football/betting-guide/)
 
 ## Day of Week in other sports
 

@@ -18,7 +18,7 @@ A team at the top of a day with a real sample behind it, playing today. A few ga
 
 ## More College Basketball first half betting
 
-[College Basketball Home](/college-basketball/) · [College Basketball Matchups](/college-basketball/matchups/) · [College Basketball Odds](/college-basketball/odds/) · [College Basketball Trends](/college-basketball/trends/) · [College Basketball Stats](/college-basketball/stats/) · [College Basketball Splits](/college-basketball/stats/splits/) · [College Basketball Teams](/college-basketball/teams/) · [College Basketball Betting Guide](/college-basketball/betting-guide/)
+[College Basketball Home](/college-basketball/) · [College Basketball Matchups](/college-basketball/matchups/) · [College Basketball Odds](/college-basketball/odds/) · [College Basketball Trends](/college-basketball/trends/) · [College Basketball Stats](/college-basketball/stats/) · [College Basketball Splits](/college-basketball/stats/splits/) · [College Basketball Teams](/college-basketball/teams/) · [College Basketball Conferences](/college-basketball/conferences/) · [College Basketball Betting Guide](/college-basketball/betting-guide/)
 
 ## Day of Week in other sports
 

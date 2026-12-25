@@ -44,6 +44,7 @@ def text(base):
             out.append(link(base, f'{s}/line-moves/', f'{lab(sp)} line moves', 'every line that moved since the open, the top 10 first, past days graded'))
         out.append(link(base, f'{s}/{sec["trends"]}/', f'{lab(sp)} trends', 'betting trends on today\'s games, graded every night'))
         out.append(link(base, f'{s}/{sec["streaks"]}/', f'{lab(sp)} streaks', 'teams on runs of covers, Overs and Unders'))
+        out.append(link(base, f'{s}/{sec["stats"]}/', f'{lab(sp)} stats', 'league-wide records in every segment and market, with units; splits, day of week and combos'))
         out.append(link(base, f'{s}/{sec["teams"]}/', f'{lab(sp)} teams', 'every team\'s record against the spread, the total and the moneyline by segment'))
         out.append(link(base, f'{s}/picks/', f'{lab(sp)} picks', 'today\'s picks with their reasons and a public record'))
         if sp['key'] in sports.CONF_SPORTS:

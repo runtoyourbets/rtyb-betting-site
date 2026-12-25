@@ -1973,7 +1973,7 @@ IX_SUB = {
     'trends': 'Early bets settle fast. Run to yours with the trends: first period, quarter, half and inning trends for every game today, graded as games finish.',
     'streaks': 'Early bets settle fast. Run to yours with the streaks: every first period, quarter, half and inning streak still running, the ones in play today first.',
     'picks': 'Early bets settle fast. Run to yours with today’s picks: first period, quarter, half and inning plays in every sport, with the records and trends behind each one.',
-    'stats': 'Early bets settle fast. Run to yours with the numbers: first period, quarter, half and inning records, splits and day of week stats in every sport, with units.',
+    'stats': 'Early bets settle fast. Run to yours with the numbers: first period, quarter, half and inning records, team and conference standings and splits in every sport, with units.',
 }
 
 
@@ -2716,7 +2716,7 @@ EXPLORE = (
      '<circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M6 5.5q5 6.5 0 13M18 5.5q-5 6.5 0 13"/>'),
     ('futures', 'Futures Odds', 'futures/', 'Every title, every book side by side', 'Find the best price before it moves',
      'See futures odds', '<path d="M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8"/>'),
-    ('stats', 'Stats', 'stats/', 'Splits, Day of Week and Combos', 'Every team, sorted your way',
+    ('stats', 'Stats', 'stats/', 'Teams, Splits, Day of Week and Combos', 'Every team, sorted your way',
      'See stats', '<path d="M5 20V11M12 20V5M19 20v-6"/>'),
     ('learn', 'RTYB 101', 'how-to-use/', 'How every page works', 'Find a play in three steps',
      'Open RTYB 101', '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>'),

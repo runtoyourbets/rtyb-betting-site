@@ -22,7 +22,7 @@ Big programs get bet the most. The value is often in the team nobody is talking 
 
 ## More College Basketball first half betting
 
-[College Basketball Home](/college-basketball/) · [College Basketball Matchups](/college-basketball/matchups/) · [College Basketball Odds](/college-basketball/odds/) · [College Basketball Trends](/college-basketball/trends/) · [College Basketball Stats](/college-basketball/stats/) · [College Basketball Splits](/college-basketball/stats/splits/) · [College Basketball Best Bets](/college-basketball/best-bets/) · [College Basketball Betting Guide](/college-basketball/betting-guide/)
+[College Basketball Home](/college-basketball/) · [College Basketball Matchups](/college-basketball/matchups/) · [College Basketball Odds](/college-basketball/odds/) · [College Basketball Trends](/college-basketball/trends/) · [College Basketball Stats](/college-basketball/stats/) · [College Basketball Conferences](/college-basketball/conferences/) · [College Basketball Splits](/college-basketball/stats/splits/) · [College Basketball Best Bets](/college-basketball/best-bets/) · [College Basketball Betting Guide](/college-basketball/betting-guide/)
 
 ## Team records in other sports
 

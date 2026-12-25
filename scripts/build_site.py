@@ -1171,19 +1171,39 @@ def stats_pages(sp):
 HIDDEN_STATS = {'edges'}
 
 
-def stats_tabs_html(sp, current):
-    """Overview · Splits: tab cards under the heading (the current page
-    tinted, the others with an arrow); hidden pages get no tab."""
+def stats_links(sp):
+    """[(key, name, line, root-relative href)]: the Stats pages plus the Teams index and, in college,
+    the Conferences index (Chris, Dec 25), Teams right after Overview."""
     base = sports.section_path(sp, 'stats')
+    pages = [(sec, name, line, base + (sub + '/' if sub else '')) for sec, sub, name, line in stats_pages(sp) if sec not in HIDDEN_STATS]
+    more = [('teams', 'Teams', 'Standings by team', sports.section_path(sp, 'teams'))]
+    if sp['key'] in sports.CONF_SPORTS:
+        more.append(('conferences', 'Conferences', 'Standings by group', f"/{sp['slug']}/conferences/"))
+    return pages[:1] + more + pages[1:]
+
+
+def with_stats_bar(page, sp, current):
+    """The third nav bar (Chris, Dec 25; desktop only): the Stats pages as text tabs under the sport row,
+    gold for the page you're on (purple stays the filters'). Phones and tablets get stats_tabs_html's cards."""
+    mark = '<div class="hm" id="hnMenu"'
+    if mark not in page:
+        return page
+    links = ''.join(f'<a class="hr3-link" href="{href}"' + (nav.CUR if key == current else '') + f'>{name}</a>'
+                    for key, name, _, href in stats_links(sp))
+    bar = f'<div class="hr3"><nav class="hr3-inner" aria-label="{esc(sp["menu_label"])} stats pages">{links}</nav></div>\n'
+    return page.replace(mark, bar + mark, 1)
+
+
+def stats_tabs_html(sp, current):
+    """Phones: short pills, three a row, no line or arrow, gold for the current page (Chris, Dec 25).
+    Tablets: tab cards, two a row (the current page tinted, the others with an arrow); hidden pages get no tab. Desktop: with_stats_bar."""
     out = []
-    for sec, sub, name, line in stats_pages(sp):
-        if sec in HIDDEN_STATS:
-            continue
+    for sec, name, line, href in stats_links(sp):
         cur = sec == current
-        out.append(f'<a class="stc" href="{base}{sub + "/" if sub else ""}"' + (' aria-current="page"' if cur else '')
-                   + f'><span class="stc-name">{name}' + ('' if cur else '<span class="stc-go" aria-hidden="true">&rarr;</span>')
+        out.append(f'<a class="stc" href="{href}"' + (' aria-current="page"' if cur else '')
+                   + f'><span class="stc-name">{nav._page_name(sec, name)}' + ('' if cur else '<span class="stc-go" aria-hidden="true">&rarr;</span>')
                    + f'</span><span class="stc-sub">{line}</span></a>')
-    return '<nav class="stats-cards" aria-label="Stats pages">' + ''.join(out) + '</nav>'
+    return f'<nav class="stats-cards stc-pages{" stc-odd" if len(out) % 2 else ""}" aria-label="Stats pages">' + ''.join(out) + '</nav>'
 
 
 def stats_meta(sp, page, season_label):
@@ -1230,6 +1250,7 @@ def write_stats_pages(template, sp, teams_menu_html, season_label, has_data):
                                sport_body=stats_tabs_html(sp, sec) + sport_app_body(sp, sec))
         else:
             html = render_page(template, 'empty', teams_menu_html, meta=meta, sport=sp, empty_html=empty_state_html(sp, 'stats'))
+        html = with_stats_bar(html, sp, sec)
         if sec in HIDDEN_STATS and NOINDEX not in html:
             html = html.replace('</title>', '</title>\n' + NOINDEX, 1)
         write_light(html, f"{sp['slug']}/{sp['sections']['stats']}" + (f'/{sub}' if sub else ''))
@@ -1674,8 +1695,8 @@ def build_other_sports(template):
                 body = teams_index_html(sp, teams)
                 if sport_has_data(sp['key']):
                     # assets/sport.js swaps the plain list for record cards
-                    body = teams_app_html(sp, teams) + GUEST_JOIN + conferences.teams_index_extra(sp, '__ROOT__/')
-                html = render_page(template, 'sport', '', meta=meta, sport=sp, sport_body=body)
+                    body = stats_tabs_html(sp, 'teams') + teams_app_html(sp, teams) + GUEST_JOIN + conferences.teams_index_extra(sp, '__ROOT__/')
+                html = with_stats_bar(render_page(template, 'sport', '', meta=meta, sport=sp, sport_body=body), sp, 'teams')
             elif section != 'teams' and sport_has_data(sp['key']):
                 meta['desc'] = SECTION_DESC[section].format(
                     label=sp['label'], segs=sports.segment_summary(sp),
@@ -1701,7 +1722,7 @@ def build_other_sports(template):
                         f"{sp['slug']}/teams/{t['slug']}")
         # conference pages (scripts/conferences.py; College Basketball's Power 5 first, Dec 7)
         if sport_has_data(sp['key']):
-            conferences.write_pages(template, sp, render_page, write_light)
+            conferences.write_pages(template, sp, render_page, write_light, stats_tabs_html, with_stats_bar)
         info = SPORT_DATA.get(sp['key']) or {}
         written.append(f"{sp['slug']} ({len(teams)} teams, {info.get('graded', 0)} graded games)")
     return ', '.join(written)
@@ -2107,8 +2128,8 @@ def main():
                         for code, t in nhl_doc['teams'].items()), key=lambda t: t['name'])
     teams_meta = {'title': section_title(nhl, 'teams'), 'h1': sports.h1(nhl, 'teams'), 'section': 'teams',
                   'desc': 'Every NHL team’s 1st Period record, win % and units this season. Pick a market and side, and tap any team for its full page.'}
-    write_light(render_page(template, 'sport', teams_menu_html, meta=teams_meta, sport=nhl,
-                            sport_body=teams_app_html(nhl, nhl_teams)), 'nhl/teams')
+    write_light(with_stats_bar(render_page(template, 'sport', teams_menu_html, meta=teams_meta, sport=nhl,
+                                           sport_body=stats_tabs_html(nhl, 'teams') + teams_app_html(nhl, nhl_teams)), nhl, 'teams'), 'nhl/teams')
     team_bytes = 0
     for t in nhl_teams:
         team_html = render_page(template, 'sport', teams_menu_html, meta=sport_team_meta(nhl, t, full_data['seasonLabel']),
