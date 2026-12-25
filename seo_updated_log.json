@@ -29,8 +29,8 @@
  },
  "pages": {
   "/": {
-   "hash": "55b0f9c443531c6156c602a87effee06e5d2824c",
-   "updated": "2026-12-25T01:28:41Z"
+   "hash": "012e27ecb8fc265dcfdd8c5b371fe3fbdde97c30",
+   "updated": "2026-12-25T02:01:34Z"
   },
   "college-baseball/": {
    "hash": "33f17daf94fa163ca580b5e66ba1ffe0509af472",
@@ -57,8 +57,8 @@
    "updated": "2026-12-24T18:51:34Z"
   },
   "college-football/": {
-   "hash": "718553ad803cdc6804049cdd20323fa1eab03f7b",
-   "updated": "2026-12-25T01:28:41Z"
+   "hash": "f5ee9903a8373e33adba2ec48aad62f507017530",
+   "updated": "2026-12-25T02:01:34Z"
   },
   "college-football/parlays/": {
    "hash": "ac5edc9b3a4de19e28e6adabb32d61a7675c0f03",
@@ -81,8 +81,8 @@
    "updated": "2026-12-24T18:51:34Z"
   },
   "nba/": {
-   "hash": "263c6d9f263f791ede1e811fc4a5553b8038887a",
-   "updated": "2026-12-25T01:28:41Z"
+   "hash": "138ce5850b0240e3a9e098669bda58e3670ccd02",
+   "updated": "2026-12-25T02:01:34Z"
   },
   "nba/parlays/": {
    "hash": "b048d19c0a779f3d619ef25b7fd189f745e0c315",
@@ -93,8 +93,8 @@
    "updated": "2026-12-24T18:51:34Z"
   },
   "nfl/": {
-   "hash": "daff7947398271c049918b5852288c84e04ff60d",
-   "updated": "2026-12-25T01:28:41Z"
+   "hash": "9f40b8afb393268ef5298097707e251a25a0f1be",
+   "updated": "2026-12-25T02:01:34Z"
   },
   "nfl/parlays/": {
    "hash": "5226379f767b63833310ff6e1b5c8551103e8552",
@@ -105,8 +105,8 @@
    "updated": "2026-12-25T01:28:41Z"
   },
   "nhl/": {
-   "hash": "7a280d6acfa43f7154545c331b8bed31522827bc",
-   "updated": "2026-12-25T01:28:41Z"
+   "hash": "104e9435a784ef50331a997a076159f9808aa4b8",
+   "updated": "2026-12-25T02:01:34Z"
   },
   "nhl/parlays/": {
    "hash": "6c967e1bd2fd654592d232a79e38c0f1cde1af8d",
