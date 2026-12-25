@@ -106,6 +106,60 @@
    ],
    "tier": "A"
   },
+  "nba|401909098|game|ml|home": {
+   "against": 1,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "mia",
+   "close": {
+    "line": null,
+    "price": -212
+   },
+   "clv": -0.0128,
+   "date": "2026-12-25",
+   "evidence": [
+    "E4",
+    "E5",
+    "E1",
+    "E6"
+   ],
+   "evidence_against": [
+    "E1"
+   ],
+   "for": 6,
+   "game": "401909098",
+   "home": "bos",
+   "id": "nba|401909098|game|ml|home",
+   "line": null,
+   "lines": [
+    "BOS GAME ml, 11 straight W",
+    "League: Fade teams off a loss 66% (137-69) +21.85u",
+    "BOS GAME ml, leans W 23 of 31"
+   ],
+   "mkt": "ml",
+   "net": 5,
+   "other": "MIA has won in 20 of 30 this season.",
+   "pick": "BOS Game ML",
+   "posted": "2026-12-25T05:19Z",
+   "price": -225,
+   "says": [
+    "BOS has won 11 straight games.",
+    "League trend: fading teams off a loss is 137-69 (66%) this season.",
+    "BOS has won in 23 of 31 this season.",
+    "BOS has won in 13 of 15 at home."
+   ],
+   "seg": "game",
+   "sel": "home",
+   "sport": "nba",
+   "start": "2026-12-25T19:30Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider",
+    "Home Cooking"
+   ],
+   "tier": "B"
+  },
   "nba|401909451|1q|ats|home": {
    "against": 0,
    "agree": 3,
