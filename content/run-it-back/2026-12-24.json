@@ -220,7 +220,7 @@
     "first_segment_winner_lost": []
    },
    "games": [],
-   "results_tries": 1
+   "results_tries": 2
   },
   "ncaaf": {
    "sport": "ncaaf",
@@ -539,7 +539,7 @@
      ]
     }
    ],
-   "results_tries": 1
+   "results_tries": 2
   }
  },
  "hot": {
