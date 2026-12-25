@@ -37741,6 +37741,55 @@
    "tier": "B",
    "units": 0.6849
   },
+  "nfl|401873141|game|ml|home": {
+   "against": 0,
+   "agree": 3,
+   "align": "Aligned",
+   "away": "gb",
+   "close": {
+    "line": null,
+    "price": -176
+   },
+   "clv": -0.0498,
+   "date": "2026-12-25",
+   "evidence": [
+    "E4",
+    "E5",
+    "E1"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401873141",
+   "home": "chi",
+   "id": "nfl|401873141|game|ml|home",
+   "line": null,
+   "lines": [
+    "CHI GAME ml, 8 straight W",
+    "League: Back big favorites 73% (117-44) +2.89u",
+    "CHI GAME ml, leans W 11 of 13"
+   ],
+   "mkt": "ml",
+   "net": 5,
+   "other": null,
+   "pick": "CHI Game ML",
+   "posted": "2026-12-19T05:05Z",
+   "price": -220,
+   "says": [
+    "CHI has won 8 straight games.",
+    "League trend: backing big favorites is 117-44 (73%) this season.",
+    "CHI has won in 11 of 13 this season."
+   ],
+   "seg": "game",
+   "sel": "home",
+   "sport": "nfl",
+   "start": "2026-12-25T18:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider"
+   ],
+   "tier": "B"
+  },
   "nhl|2026020436|game|total|lo": {
    "against": 1,
    "agree": 5,
