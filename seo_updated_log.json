@@ -20,8 +20,8 @@
   "updated": "2026-12-25T02:19:05Z"
  },
  "nfl": {
-  "hash": "582e036cfcd62c1a0113c8d809e2c8fac52229ea",
-  "updated": "2026-12-25T02:19:05Z"
+  "hash": "9b305b8d4d6b083ad50c253ed10e4a28b24c7fa1",
+  "updated": "2026-12-25T03:06:02Z"
  },
  "nhl": {
   "hash": "c520eaac5fd93dc357e6c03c388da7a6901c029c",
@@ -29,8 +29,8 @@
  },
  "pages": {
   "/": {
-   "hash": "ed7049296e4fb74b2400654b45eb07c4a5863a2f",
-   "updated": "2026-12-25T02:47:18Z"
+   "hash": "21e83e156d6d262e9948258608ca9445a11a2f96",
+   "updated": "2026-12-25T03:06:02Z"
   },
   "college-baseball/": {
    "hash": "33f17daf94fa163ca580b5e66ba1ffe0509af472",
@@ -57,8 +57,8 @@
    "updated": "2026-12-24T18:51:34Z"
   },
   "college-football/": {
-   "hash": "eb896a01348c14287d88726ea66f3047564525ba",
-   "updated": "2026-12-25T02:19:05Z"
+   "hash": "cc35394e7694b63dfc821a3113bf6df516905e20",
+   "updated": "2026-12-25T03:06:02Z"
   },
   "college-football/parlays/": {
    "hash": "ac5edc9b3a4de19e28e6adabb32d61a7675c0f03",
@@ -81,8 +81,8 @@
    "updated": "2026-12-24T18:51:34Z"
   },
   "nba/": {
-   "hash": "c3b63a5eac16df2d194abdbc5c68334c1e22d2e8",
-   "updated": "2026-12-25T02:47:18Z"
+   "hash": "9de7533e754e196657edefe03ad4945ceac163e2",
+   "updated": "2026-12-25T03:06:02Z"
   },
   "nba/parlays/": {
    "hash": "b048d19c0a779f3d619ef25b7fd189f745e0c315",
@@ -93,8 +93,8 @@
    "updated": "2026-12-24T18:51:34Z"
   },
   "nfl/": {
-   "hash": "bcc7a3001d3f110a6848f2e9c5f987940e00eb0d",
-   "updated": "2026-12-25T02:47:18Z"
+   "hash": "6f3fdaf75ded3593f6dd3b1f156bf23a5b078cac",
+   "updated": "2026-12-25T03:06:02Z"
   },
   "nfl/parlays/": {
    "hash": "5226379f767b63833310ff6e1b5c8551103e8552",
@@ -105,8 +105,8 @@
    "updated": "2026-12-25T01:28:41Z"
   },
   "nhl/": {
-   "hash": "3e35ea9e56f5396228c1da6f3a17f4dc118153ce",
-   "updated": "2026-12-25T02:47:18Z"
+   "hash": "d8d2384bdf87f916b3ed408993ee990cc32cf1e8",
+   "updated": "2026-12-25T03:06:02Z"
   },
   "nhl/parlays/": {
    "hash": "6c967e1bd2fd654592d232a79e38c0f1cde1af8d",
