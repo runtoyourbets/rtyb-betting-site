@@ -34779,12 +34779,13 @@
    "sel": "home",
    "sport": "ncaaf",
    "start": "2026-12-25T00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.7692
   },
   "ncaaf|401915245|game|total|hi": {
    "against": 1,
