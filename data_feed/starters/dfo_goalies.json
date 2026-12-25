@@ -1,7 +1,195 @@
 {
- "fetched": "2026-12-25T04:43Z",
+ "fetched": "2026-12-25T05:04Z",
  "days": {
-  "2026-12-24": [],
-  "2026-12-25": []
+  "2026-12-25": [],
+  "2026-12-26": [
+   {
+    "away": "TB",
+    "home": "FLA",
+    "start": "2026-12-26T23:00:00.000Z",
+    "ag": {
+     "name": "Andrei Vasilevskiy",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Jacob Markstrom",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
+    "away": "WPG",
+    "home": "MIN",
+    "start": "2026-12-27T00:00:00.000Z",
+    "ag": {
+     "name": "Stuart Skinner",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Jesper Wallstedt",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
+    "away": "DET",
+    "home": "NSH",
+    "start": "2026-12-27T00:00:00.000Z",
+    "ag": {
+     "name": "Michal Postava",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Juuse Saros",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
+    "away": "NJ",
+    "home": "BUF",
+    "start": "2026-12-27T00:00:00.000Z",
+    "ag": {
+     "name": "Connor Hellebuyck",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Colten Ellis",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
+    "away": "TOR",
+    "home": "MTL",
+    "start": "2026-12-27T00:00:00.000Z",
+    "ag": {
+     "name": "Anthony Stolarz",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Jakub Dobes",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
+    "away": "PIT",
+    "home": "CAR",
+    "start": "2026-12-27T00:00:00.000Z",
+    "ag": {
+     "name": "Sergei Murashov",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Pyotr Kochetkov",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
+    "away": "NYI",
+    "home": "BOS",
+    "start": "2026-12-27T00:00:00.000Z",
+    "ag": {
+     "name": "Semyon Varlamov",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Jeremy Swayman",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
+    "away": "CBJ",
+    "home": "WSH",
+    "start": "2026-12-27T01:00:00.000Z",
+    "ag": {
+     "name": "Jet Greaves",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Logan Thompson",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
+    "away": "VGK",
+    "home": "SJ",
+    "start": "2026-12-27T03:00:00.000Z",
+    "ag": {
+     "name": "Carter Hart",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Alex Nedeljkovic",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
+    "away": "UTA",
+    "home": "LA",
+    "start": "2026-12-27T03:00:00.000Z",
+    "ag": {
+     "name": "Karel Vejmelka",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Anton Forsberg",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
+    "away": "VAN",
+    "home": "CGY",
+    "start": "2026-12-27T03:00:00.000Z",
+    "ag": {
+     "name": "Leevi Merilainen",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Dustin Wolf",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   }
+  ]
  }
 }

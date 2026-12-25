@@ -1,0 +1,566 @@
+{
+ "night": "2026-12-24",
+ "status": "live",
+ "headline": "Texans win every segment vs Eagles, UNLV rolls past San Diego State",
+ "dek": "Bowl favorites went 2-0 ATS (100%) and the Over went 2-0 (100%), while the Eagles covered as the Texans won by 4.",
+ "sports": {
+  "nfl": {
+   "on": true,
+   "lines": [
+    "One game on the NFL board, and the **Texans** won every segment against the **Eagles**: the 1st quarter, the 1st half and the game. **Favorites (ML) went 1-0 (100%)**, but the Texans won by 4 as a -6.5 favorite, so **underdogs went 1-0 ATS (100%)** for the game. The 1st quarter was the spot to be: **Favorites went 1-0 ATS (100%)** there, the most profitable market of the night at **+1.11 units**.",
+    "The total flipped late. **The Over went 1-0 (100%)** in the 1st quarter and the 1st half, then the 2nd half slowed down and **the Under went 1-0 (100%)** for the game. That makes the **Eagles** plus the Under the combo that cashed. On Monday the dog won outright and the Over hit, so this one went the other way."
+   ]
+  },
+  "ncaaf": {
+   "on": true,
+   "lines": [
+    "Two bowls, and the chalk ran the table. **Favorites went 2-0 ATS (100%)** and **the Over went 2-0 (100%)** for the game, a full flip from Wednesday, when underdogs went 3-1 ATS (75%). The 1st quarter was the best spot again: **Favorites went 2-0 ATS (100%)**, the most profitable market of the night at **+2.35 units**. Only the 1st half split, with favorites going 1-1 ATS (50%).",
+    "Both games were Group of 6 matchups. **UNLV** was the standout, beating **San Diego State** 47-25 as a 7-point favorite to win by 22. It was a tight one at the half, UNLV up 26-25, then the Rebels outscored San Diego State 21-0 after the break. That's a tough 2nd half if you had the Aztecs plus the points at the half.",
+    "In the Isleta New Mexico Bowl, **Wyoming** beat **Tulane** 34-26 as a 1.5-point favorite. The Cowboys built a 27-10 lead at the half, and Tulane won the 2nd half 16-7, but it wasn't enough to threaten the cover.",
+    "The Overs cashed early and cooled late in both games. The Sheraton Hawaiʻi Bowl put up **72 points on a total of 50.5**, Over by **21.5**, with 51 of them in the 1st half and 21 in the 2nd. Wyoming and Tulane scored 60 on a total of 45.5, Over by **14.5**, with 37 points in the 1st half and 23 in the 2nd."
+   ]
+  }
+ },
+ "facts": {
+  "nfl": {
+   "sport": "nfl",
+   "label": "NFL",
+   "summary": {
+    "games": 1,
+    "favorites_ats": "0-1",
+    "overs": "0-1",
+    "dogs_straight_up": "0-1",
+    "first_segment": "1st Quarter",
+    "say_it": [
+     "Underdogs 1-0 ATS (100%)",
+     "Under 1-0 (100%)",
+     "Favorites (ML) 1-0 (100%)"
+    ]
+   },
+   "boxes": {
+    "easy": [],
+    "beats": [],
+    "dogs": [],
+    "totals": [],
+    "swings": [],
+    "late": []
+   },
+   "leaders": [],
+   "results": [
+    {
+     "k": "1q",
+     "name": "1st Quarter",
+     "rows": [
+      {
+       "label": "Home (ML)",
+       "rec": "0-1-0",
+       "pct": 0.0,
+       "u": -1.0,
+       "n": 1
+      },
+      {
+       "label": "Favorites (ML)",
+       "rec": "1-0-0",
+       "pct": 1.0,
+       "u": 0.57,
+       "n": 1
+      },
+      {
+       "label": "Favorites (ATS)",
+       "rec": "1-0-0",
+       "pct": 1.0,
+       "u": 1.11,
+       "n": 1
+      },
+      {
+       "label": "Over/Under",
+       "rec": "1-0-0",
+       "pct": 1.0,
+       "u": 0.85,
+       "n": 1
+      }
+     ]
+    },
+    {
+     "k": "1h",
+     "name": "1st Half",
+     "rows": [
+      {
+       "label": "Home (ML)",
+       "rec": "0-1-0",
+       "pct": 0.0,
+       "u": -1.0,
+       "n": 1
+      },
+      {
+       "label": "Favorites (ML)",
+       "rec": "1-0-0",
+       "pct": 1.0,
+       "u": 0.48,
+       "n": 1
+      },
+      {
+       "label": "Favorites (ATS)",
+       "rec": "0-1-0",
+       "pct": 0.0,
+       "u": -1.0,
+       "n": 1
+      },
+      {
+       "label": "Over/Under",
+       "rec": "1-0-0",
+       "pct": 1.0,
+       "u": 0.8,
+       "n": 1
+      }
+     ]
+    },
+    {
+     "k": "game",
+     "name": "Game",
+     "rows": [
+      {
+       "label": "Home (ML)",
+       "rec": "0-1-0",
+       "pct": 0.0,
+       "u": -1.0,
+       "n": 1
+      },
+      {
+       "label": "Favorites (ML)",
+       "rec": "1-0-0",
+       "pct": 1.0,
+       "u": 0.35,
+       "n": 1
+      },
+      {
+       "label": "Favorites (ATS)",
+       "rec": "0-1-0",
+       "pct": 0.0,
+       "u": -1.0,
+       "n": 1
+      },
+      {
+       "label": "Over/Under",
+       "rec": "0-1-0",
+       "pct": 0.0,
+       "u": -1.0,
+       "n": 1
+      }
+     ]
+    }
+   ],
+   "board": [
+    {
+     "segment": "1st Quarter",
+     "records": [
+      "Favorites (ML) 1-0 (100%)",
+      "Favorites 1-0 ATS (100%)",
+      "Over 1-0 (100%)"
+     ]
+    },
+    {
+     "segment": "1st Half",
+     "records": [
+      "Favorites (ML) 1-0 (100%)",
+      "Underdogs 1-0 ATS (100%)",
+      "Over 1-0 (100%)"
+     ]
+    },
+    {
+     "segment": "Game",
+     "records": [
+      "Favorites (ML) 1-0 (100%)",
+      "Underdogs 1-0 ATS (100%)",
+      "Under 1-0 (100%)"
+     ]
+    }
+   ],
+   "best_market": {
+    "what": "1st Quarter: Favorites 1-0 ATS (100%), +1.11 units, the most profitable market of the night"
+   },
+   "links": {
+    "Texans": "/nfl/teams/hou/",
+    "Eagles": "/nfl/teams/phi/"
+   },
+   "pairings": {
+    "Dog + Under": [
+     "Eagles"
+    ]
+   },
+   "day_of_week": [],
+   "prior_day": {
+    "games": 1,
+    "favorites_ats": "0-1",
+    "overs": "1-0",
+    "dogs_straight_up": "1-0",
+    "first_segment": "1st Quarter",
+    "say_it": [
+     "Underdogs 1-0 ATS (100%)",
+     "Over 1-0 (100%)",
+     "Underdogs (ML) 1-0 (100%)"
+    ],
+    "day": "Monday"
+   },
+   "named_night": null,
+   "segments": {
+    "boat_races": [
+     "Texans"
+    ],
+    "best_boat": {
+     "team": "Texans",
+     "slug": "hou",
+     "by": 4,
+     "line": -6.5,
+     "opponent": "Eagles"
+    },
+    "came_up_short": [],
+    "collapses": [],
+    "surges": [],
+    "first_segment_winner_lost": []
+   },
+   "games": [],
+   "results_tries": 1
+  },
+  "ncaaf": {
+   "sport": "ncaaf",
+   "label": "College Football",
+   "summary": {
+    "games": 2,
+    "favorites_ats": "2-0",
+    "overs": "2-0",
+    "dogs_straight_up": "0-2",
+    "first_segment": "1st Quarter",
+    "say_it": [
+     "Favorites 2-0 ATS (100%)",
+     "Over 2-0 (100%)",
+     "Favorites (ML) 2-0 (100%)"
+    ]
+   },
+   "boxes": {
+    "easy": [],
+    "beats": [],
+    "dogs": [],
+    "totals": [
+     {
+      "away": "san-diego-state-aztecs",
+      "home": "unlv-rebels",
+      "matchup": "San Diego State at UNLV",
+      "text": "72 points on a total of 50.5",
+      "pill": [
+       "over",
+       "Over by 21.5"
+      ],
+      "side": null,
+      "note": "Sheraton Hawaiʻi Bowl"
+     }
+    ],
+    "swings": [
+     {
+      "away": "wyoming-cowboys",
+      "home": "tulane-green-wave",
+      "matchup": "Wyoming at Tulane",
+      "text": "37 points in the 1st half, 23 in the 2nd",
+      "pill": [
+       "under",
+       "2nd half down"
+      ],
+      "side": null,
+      "note": "Isleta New Mexico Bowl"
+     },
+     {
+      "away": "san-diego-state-aztecs",
+      "home": "unlv-rebels",
+      "matchup": "San Diego State at UNLV",
+      "text": "51 points in the 1st half, 21 in the 2nd",
+      "pill": [
+       "under",
+       "2nd half down"
+      ],
+      "side": null,
+      "note": "Sheraton Hawaiʻi Bowl"
+     }
+    ],
+    "late": []
+   },
+   "leaders": [],
+   "results": [
+    {
+     "k": "1q",
+     "name": "1st Quarter",
+     "rows": [
+      {
+       "label": "Favorites (ATS)",
+       "rec": "2-0-0",
+       "pct": 1.0,
+       "u": 2.35,
+       "n": 2
+      },
+      {
+       "label": "Over/Under",
+       "rec": "2-0-0",
+       "pct": 1.0,
+       "u": 1.97,
+       "n": 2
+      }
+     ]
+    },
+    {
+     "k": "1h",
+     "name": "1st Half",
+     "rows": [
+      {
+       "label": "Favorites (ATS)",
+       "rec": "1-1-0",
+       "pct": 0.5,
+       "u": 0.02,
+       "n": 2
+      },
+      {
+       "label": "Over/Under",
+       "rec": "2-0-0",
+       "pct": 1.0,
+       "u": 1.96,
+       "n": 2
+      }
+     ]
+    },
+    {
+     "k": "game",
+     "name": "Game",
+     "rows": [
+      {
+       "label": "Favorites (ATS)",
+       "rec": "2-0-0",
+       "pct": 1.0,
+       "u": 1.84,
+       "n": 2
+      },
+      {
+       "label": "Over/Under",
+       "rec": "2-0-0",
+       "pct": 1.0,
+       "u": 1.83,
+       "n": 2
+      }
+     ]
+    }
+   ],
+   "board": [
+    {
+     "segment": "1st Quarter",
+     "records": [
+      "Favorites 2-0 ATS (100%)",
+      "Over 2-0 (100%)"
+     ]
+    },
+    {
+     "segment": "1st Half",
+     "records": [
+      "Favorites 1-1 ATS (50%)",
+      "Over 2-0 (100%)"
+     ]
+    },
+    {
+     "segment": "Game",
+     "records": [
+      "Favorites 2-0 ATS (100%)",
+      "Over 2-0 (100%)"
+     ]
+    }
+   ],
+   "best_market": {
+    "what": "1st Quarter: Favorites 2-0 ATS (100%), +2.35 units, the most profitable market of the night"
+   },
+   "links": {
+    "Wyoming": "/college-football/teams/wyoming-cowboys/",
+    "Tulane": "/college-football/teams/tulane-green-wave/",
+    "Mountain West": "/college-football/conferences/mountain-west/",
+    "American": "/college-football/conferences/american/",
+    "San Diego State": "/college-football/teams/san-diego-state-aztecs/",
+    "UNLV": "/college-football/teams/unlv-rebels/",
+    "Pac-12": "/college-football/conferences/pac-12/"
+   },
+   "pairings": {
+    "Favorite + Over": [
+     "Wyoming",
+     "UNLV"
+    ]
+   },
+   "day_of_week": [],
+   "prior_day": {
+    "games": 4,
+    "favorites_ats": "1-3",
+    "overs": "3-1",
+    "dogs_straight_up": "2-2",
+    "first_segment": "1st Quarter",
+    "say_it": [
+     "Underdogs 3-1 ATS (75%)",
+     "Over 3-1 (75%)",
+     "Favorites (ML) 2-2 (50%)"
+    ],
+    "day": "Wednesday"
+   },
+   "named_night": null,
+   "segments": {
+    "boat_races": [
+     "UNLV"
+    ],
+    "best_boat": {
+     "team": "UNLV",
+     "slug": "unlv-rebels",
+     "by": 22,
+     "line": -7.0,
+     "opponent": "San Diego State"
+    },
+    "came_up_short": [],
+    "collapses": [],
+    "surges": [
+     {
+      "team": "UNLV",
+      "second_half_pts": 21,
+      "outscored_by": 21
+     }
+    ],
+    "first_segment_winner_lost": []
+   },
+   "conferences": {
+    "groups": {
+     "Group of 6": {
+      "games": 2,
+      "favorites_ats": "2-0",
+      "overs": "2-0",
+      "dogs_straight_up": "0-2",
+      "first_segment": "1st Quarter",
+      "say_it": [
+       "Favorites 2-0 ATS (100%)",
+       "Over 2-0 (100%)",
+       "Favorites (ML) 2-0 (100%)"
+      ]
+     }
+    },
+    "glaring": [],
+    "ranked": []
+   },
+   "games": [
+    {
+     "an": "Wyoming",
+     "hn": "Tulane",
+     "as": 34,
+     "hs": 26,
+     "note": "Isleta New Mexico Bowl",
+     "tags": [
+      "half_flip"
+     ],
+     "spread": {
+      "away_line": -1.5,
+      "cover": 6.5,
+      "fav": "away",
+      "covered": "away"
+     },
+     "total": {
+      "line": 45.5,
+      "pts": 60,
+      "diff": 14.5
+     },
+     "ml": {
+      "away": -117,
+      "home": 110,
+      "dog": "home",
+      "winner": "away"
+     },
+     "first": {
+      "seg": "1st Quarter",
+      "sc": [
+       10,
+       7
+      ],
+      "su": "W",
+      "ats": "W",
+      "tot": "O"
+     },
+     "halves": [
+      [
+       27,
+       10
+      ],
+      [
+       7,
+       16
+      ]
+     ]
+    },
+    {
+     "an": "San Diego State",
+     "hn": "UNLV",
+     "as": 25,
+     "hs": 47,
+     "note": "Sheraton Hawaiʻi Bowl",
+     "tags": [
+      "total_big",
+      "half_flip"
+     ],
+     "spread": {
+      "away_line": 7.0,
+      "cover": -15.0,
+      "fav": "home",
+      "covered": "home"
+     },
+     "total": {
+      "line": 50.5,
+      "pts": 72,
+      "diff": 21.5
+     },
+     "ml": {
+      "away": 240,
+      "home": -275,
+      "dog": "away",
+      "winner": "home"
+     },
+     "first": {
+      "seg": "1st Quarter",
+      "sc": [
+       7,
+       14
+      ],
+      "su": "L",
+      "ats": "L",
+      "tot": "O"
+     },
+     "halves": [
+      [
+       25,
+       26
+      ],
+      [
+       0,
+       21
+      ]
+     ]
+    }
+   ],
+   "results_tries": 1
+  }
+ },
+ "hot": {
+  "w": 5,
+  "l": 0,
+  "p": 0,
+  "u": 4.68,
+  "sport": "ncaab",
+  "angle": [
+   "game",
+   "total",
+   "hi"
+  ],
+  "name": "College Basketball Game Overs",
+  "window": 1,
+  "label": "Last 3 days"
+ },
+ "made": "2026-12-25T05:21Z",
+ "drafted": {
+  "model": "claude-opus-5-5",
+  "at": "2026-12-25T05:21Z"
+ },
+ "published": "2026-12-25T05:21Z"
+}
