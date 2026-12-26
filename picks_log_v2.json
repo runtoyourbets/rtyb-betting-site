@@ -11506,6 +11506,58 @@
    ],
    "tier": "B"
   },
+  "nba|401910189|1q|total|lo": {
+   "against": 0,
+   "agree": 4,
+   "align": "Aligned",
+   "away": "ind",
+   "close": {
+    "line": 56.5,
+    "price": -108
+   },
+   "clv": -0.0068,
+   "clv_line": 0.0,
+   "date": "2026-12-26",
+   "evidence": [
+    "E1",
+    "E1",
+    "E4",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401910189",
+   "home": "utah",
+   "id": "nba|401910189|1q|total|lo",
+   "line": 56.5,
+   "lines": [
+    "IND 1Q total, leans U 18 of 30",
+    "UTA 1Q total, leans U 19 of 31",
+    "UTA 1Q total, 3 straight U"
+   ],
+   "mkt": "total",
+   "net": 4,
+   "other": null,
+   "pick": "1Q Under 56.5",
+   "posted": "2026-12-26T07:16Z",
+   "price": -111,
+   "says": [
+    "IND has gone Under in the 1st quarter in 18 of 30 this season.",
+    "UTA has gone Under in the 1st quarter in 19 of 31 this season.",
+    "Matchup: both teams lean Under in the 1st quarter (Lockdown).",
+    "UTA has gone Under in 3 straight 1st quarters."
+   ],
+   "seg": "1q",
+   "sel": "lo",
+   "sport": "nba",
+   "start": "2026-12-26T22:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Rider"
+   ],
+   "tier": "B"
+  },
   "nba|401937079|1h|ats|away": {
    "against": 0,
    "agree": 3,
