@@ -2,7 +2,7 @@
  "books": {
   "1": {
    "coverage": {
-    "nba": 84,
+    "nba": 100,
     "ncaab": 99,
     "ncaaf": 100,
     "nfl": 100,
@@ -262,7 +262,7 @@
   },
   "hardrockbet": {
    "coverage": {
-    "nba": 96,
+    "nba": 98,
     "ncaab": 97,
     "ncaaf": 100,
     "nfl": 100,
