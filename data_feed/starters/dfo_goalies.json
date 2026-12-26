@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-26T16:33Z",
+ "fetched": "2026-12-26T17:03Z",
  "days": {
   "2026-12-26": [
    {
@@ -59,9 +59,9 @@
     "start": "2026-12-27T00:00:00.000Z",
     "ag": {
      "name": "Connor Hellebuyck",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "likely",
+     "news": "Hellebuyck is expected to start in Buffalo on Saturday.",
+     "src": "Amanda Stein"
     },
     "hg": {
      "name": "Colten Ellis",
@@ -110,9 +110,9 @@
     "start": "2026-12-27T00:00:00.000Z",
     "ag": {
      "name": "Semyon Varlamov",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Varlamov will start in Boston on Saturday.",
+     "src": "Stefen Rosner"
     },
     "hg": {
      "name": "Michael DiPietro",
@@ -183,10 +183,10 @@
      "src": null
     },
     "hg": {
-     "name": "Devin Cooley",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "name": "Dustin Wolf",
+     "status": "confirmed",
+     "news": "Wolf will start vs. Vancouver on Saturday.",
+     "src": "Pat Steinberg"
     }
    }
   ],

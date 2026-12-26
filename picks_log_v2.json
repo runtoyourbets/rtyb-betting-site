@@ -35175,6 +35175,110 @@
    "tier": "B",
    "units": 0.7692
   },
+  "ncaaf|401874417|1h|total|lo": {
+   "against": 0,
+   "agree": 4,
+   "align": "Aligned",
+   "away": "virginia-cavaliers",
+   "close": {
+    "line": 23.5,
+    "price": -110
+   },
+   "clv": -0.0175,
+   "clv_line": -2.0,
+   "date": "2026-12-26",
+   "evidence": [
+    "E1",
+    "E1",
+    "E4",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401874417",
+   "home": "northwestern-wildcats",
+   "id": "ncaaf|401874417|1h|total|lo",
+   "line": 21.5,
+   "lines": [
+    "UVA 1H total, season badge 73% (8-3) +4.45u",
+    "NU 1H total, leans U 8 of 12",
+    "NU 1H total, 4 straight U"
+   ],
+   "mkt": "total",
+   "net": 5,
+   "other": null,
+   "pick": "1H Under 21.5",
+   "posted": "2026-12-21T13:53Z",
+   "price": -118,
+   "says": [
+    "UVA has gone Under in the 1st half in 8 of 11 this season (73%).",
+    "NU has gone Under in the 1st half in 8 of 12 this season.",
+    "Matchup: both teams lean Under in the 1st half (Lockdown).",
+    "NU has gone Under in 4 straight 1st halfs."
+   ],
+   "seg": "1h",
+   "sel": "lo",
+   "sport": "ncaaf",
+   "start": "2026-12-26T17:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Rider"
+   ],
+   "tier": "B"
+  },
+  "ncaaf|401874417|1q|ats|away": {
+   "against": 1,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "virginia-cavaliers",
+   "close": {
+    "line": -0.5,
+    "price": 145
+   },
+   "clv": -0.2215,
+   "clv_line": 2.0,
+   "date": "2026-12-26",
+   "evidence": [
+    "E1",
+    "E5",
+    "E4"
+   ],
+   "evidence_against": [
+    "E1"
+   ],
+   "for": 5,
+   "game": "401874417",
+   "home": "northwestern-wildcats",
+   "id": "ncaaf|401874417|1q|ats|away",
+   "line": 1.5,
+   "lines": [
+    "UVA 1Q ats, season badge 73% (8-3) +4.12u",
+    "League: Fade small favorites 59% (137-97) +5.80u",
+    "UVA 1Q ats, 3 straight W"
+   ],
+   "mkt": "ats",
+   "net": 4,
+   "other": "NU has covered the 1st-quarter spread in 8 of 12 this season.",
+   "pick": "UVA 1Q Spread +1.5",
+   "posted": "2026-12-22T22:15Z",
+   "price": -170,
+   "says": [
+    "UVA has covered the 1st-quarter spread in 8 of 11 this season (73%).",
+    "League trend: fading small favorites is 137-97 (59%) this season.",
+    "UVA has covered 3 straight 1st-quarter spreads."
+   ],
+   "seg": "1q",
+   "sel": "away",
+   "sport": "ncaaf",
+   "start": "2026-12-26T17:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Rider"
+   ],
+   "tier": "B"
+  },
   "ncaaf|401915245|game|total|hi": {
    "against": 1,
    "agree": 4,

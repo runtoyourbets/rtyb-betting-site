@@ -80,7 +80,7 @@
   },
   "20": {
    "coverage": {
-    "nba": 100,
+    "nba": 96,
     "ncaab": 90,
     "ncaaf": 100,
     "nfl": 100,
@@ -171,7 +171,7 @@
   },
   "ballybet": {
    "coverage": {
-    "nba": 92,
+    "nba": 100,
     "ncaab": 0,
     "ncaaf": 88,
     "nfl": 100,
@@ -184,9 +184,9 @@
   },
   "betonlineag": {
    "coverage": {
-    "nba": 55,
+    "nba": 71,
     "ncaab": 34,
-    "ncaaf": 31,
+    "ncaaf": 56,
     "nfl": 100,
     "nhl": 69
    },
@@ -197,7 +197,7 @@
   },
   "betparx": {
    "coverage": {
-    "nba": 92,
+    "nba": 100,
     "ncaab": 0,
     "ncaaf": 88,
     "nfl": 100,
@@ -210,7 +210,7 @@
   },
   "betrivers": {
    "coverage": {
-    "nba": 94,
+    "nba": 100,
     "ncaab": 83,
     "ncaaf": 88,
     "nfl": 100,
@@ -223,11 +223,11 @@
   },
   "betus": {
    "coverage": {
-    "nba": 84,
+    "nba": 100,
     "ncaab": 0,
     "ncaaf": 100,
     "nfl": 100,
-    "nhl": 69
+    "nhl": 100
    },
    "group": "Offshore",
    "last_seen": "2026-12-26",
@@ -236,7 +236,7 @@
   },
   "bovada": {
    "coverage": {
-    "nba": 84,
+    "nba": 100,
     "ncaab": 94,
     "ncaaf": 100,
     "nfl": 100,
@@ -249,7 +249,7 @@
   },
   "fliff": {
    "coverage": {
-    "nba": 75,
+    "nba": 76,
     "ncaab": 0,
     "ncaaf": 100,
     "nfl": 100,
