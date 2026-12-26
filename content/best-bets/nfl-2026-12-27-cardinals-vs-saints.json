@@ -1,0 +1,62 @@
+{
+ "id": "nfl-2026-12-27-cardinals-vs-saints",
+ "sport": "nfl",
+ "game": "401873148",
+ "date": "2026-12-27",
+ "away": "ari",
+ "home": "no",
+ "start": "2026-12-27T18:00Z",
+ "status": "draft",
+ "headline": "Cardinals vs Saints Best Bets, Picks & Predictions: 1st Quarter & 1st Half (Dec 27)",
+ "dek": "Cardinals vs Saints on Sunday: New Orleans has led after the 1st quarter in just 3 of 14 games this season, and now it's laying 6.5 points at home.",
+ "summary": [
+  "The Cardinals visit the Saints on Sunday at 1:00 PM ET. Both teams are 4-10 and out of the playoffs.",
+  "Key number: New Orleans has led at the half once in 14 games this season.",
+  "Expect a slow start from the Saints, who are coming off a win and have been flat every time after one."
+ ],
+ "take": "This is a meaningless game for both teams. They're both 4-10, and they've both been eliminated. So I'm keeping it simple: I'm taking Beck over Rattler, and I'm taking the points.\n\nQuarterback is a wash to me. Carson Beck gets his second NFL start after coming off the bench last week and throwing his first two touchdown passes. I think he can play at this level, and I think he's every bit as good as Spencer Rattler, if not better. Neither one of these teams has been great. But only one of them is being asked to lay almost a touchdown.\n\nAnd that's the team that comes out flat. The Saints have four wins. Look at what happened after the first three. They beat Baltimore, then trailed Vegas 16-13 at the half. They beat the Giants, then trailed Pittsburgh 13-10. They beat Cleveland, then went into the half down 7-0 to Carolina. They lost all three. Now they're off a comeback win in Tampa, and here we go again.\n\nNew Orleans is a better 2nd half team than a 1st half team, so I don't want to wait around for that. I want the points early. A tie after the 1st quarter wins for us, and so does a 3-point game at the half. We like this spot. Give me Arizona out of the gate.",
+ "angle": "### How the 1st quarter plays\n\nThe Saints are 3-9-2 in 1st quarters this season. They've been outscored **74-26**, so they're averaging less than two points in the 1st quarter. Arizona is 5-6-3, so the Cardinals have been level or better in 8 of 14. With the half point, a 1st quarter tie is a winner.\n\n### How the 1st half plays\n\nNew Orleans has led at the half **once in 14 games**, and that was by a single point. The Saints haven't been up by 4 or more at the half all season. They're 3-11 on the 1st half spread. They've scored 100 points in the 1st half and 211 after it.\n\n### The spot\n\nAfter a win, the Saints are 0-3 this season and 0-3 against the spread, and they trailed at the half in all three. They're 0-6 against the spread in New Orleans. The line has still climbed from Saints -3.5 to -6.5, which is a lot to ask of this team.\n\n### What's working against us\n\nArizona has only led at the half once this season too, and it's 4-10 on the 1st half spread. The Cardinals have trailed by 4 or more at the half in 9 of 14 games, and they give up 30.2 points a game. Beck's only other start was a 34-6 loss to the Rams with two interceptions. The money has also come in on New Orleans all week.",
+ "bets": [
+  {
+   "seg": "1q",
+   "mk": "ats",
+   "side": "away",
+   "line": 0.5,
+   "price": -113,
+   "u": 1
+  },
+  {
+   "seg": "1h",
+   "mk": "ats",
+   "side": "away",
+   "line": 3.5,
+   "price": -105,
+   "u": 1
+  }
+ ],
+ "bf_off": [],
+ "image": null,
+ "go_live": null,
+ "show": "kickoff",
+ "pin": false,
+ "team_pages": true,
+ "published": null,
+ "updated": "2026-12-26T21:15:55Z",
+ "drafted": {
+  "model": "claude-opus-5-6",
+  "at": "2026-12-26T21:15:55Z",
+  "bets": [
+   {
+    "seg": "1q",
+    "mk": "ats",
+    "side": "away"
+   },
+   {
+    "seg": "1h",
+    "mk": "ats",
+    "side": "away"
+   }
+  ]
+ },
+ "author": "cd"
+}
