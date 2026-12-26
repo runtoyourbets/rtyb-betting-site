@@ -11289,12 +11289,13 @@
    "sel": "away",
    "sport": "nba",
    "start": "2026-12-26T18:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Rider"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nba|401910187|1h|total|lo": {
    "against": 0,
@@ -11339,13 +11340,14 @@
    "sel": "lo",
    "sport": "nba",
    "start": "2026-12-26T18:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Under",
     "Rider",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nba|401910188|1h|ats|away": {
    "against": 0,
