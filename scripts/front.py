@@ -2068,7 +2068,7 @@ def yesterdays_results(S, yday, root='', hub=False, week=None):
     return f'<section class="fr-sec" id="results" data-tabs>{head}{panes}</section>'
 
 
-# ---------------------------------------------------------------- Leaders
+# ---------------------------------------------------------------- Team Leaders
 _LEADERS = {}
 
 
@@ -2101,27 +2101,64 @@ def leader_panes(sport):
     return out
 
 
-def leaders(S, root='', hub=False):
-    """Leaders, above Yesterday's Results on home and every sport page
-    (Chris, Dec 2): Yesterday's Results' format (home: a pill per live sport,
-    then the sport's segment pills), each pane the Teams index's Leaders."""
-    panes, sport_opts = '', []
+def games_on(sport, day):
+    """The sport's games that ET day (its daily odds file)."""
+    try:
+        with open(os.path.join(sport.dir, 'odds', f'{day}.json'), encoding='utf-8') as f:
+            return len(json.load(f).get('games') or [])
+    except (OSError, ValueError):
+        return 0
+
+
+LEAD_JS = '''<script>
+(function() {   // phones: one Team Leaders card at a time, picked by its pill (Chris, Dec 26)
+  document.querySelectorAll('.fv-leaders .ld-mk').forEach(function(p) {
+    p.addEventListener('click', function(e) {
+      var b = e.target.closest('[data-ld]'); if (!b) return;
+      p.querySelectorAll('[data-ld]').forEach(function(x) { x.setAttribute('aria-pressed', String(x === b)); });
+      p.nextElementSibling.setAttribute('data-on', b.getAttribute('data-ld'));
+    });
+  });
+})();
+</script>'''
+
+
+def leaders(S, root='', hub=False, now_utc=None):
+    """Team Leaders, the first row on Home and every arena (Chris, Dec 26:
+    "the one thing nobody else has"). Three cards (scripts/team_render.js
+    leaders), the 1st half to start (NHL the 1st period, MLB the 1st inning and
+    First 5). Home: a pill per live sport, opening on the one with the most
+    games today; an arena: its segment pills. Phones: a pill per card."""
+    day = (now_utc or datetime.now(timezone.utc)).astimezone(ET).date().isoformat()
+    rows = []
     for sport in S.values():
-        if hub and sport.sp.get('calendar') == 'weekly':
-            continue   # no Leaders on the NFL and College Football pages (Chris, Dec 19)
         segs = leader_panes(sport)
-        if not segs:
-            continue
-        sport_opts.append((sport.key, sport.label, icons.sport_icon(sport.sp)))
-        inner = pills(f'{sport.label} segment', [(k, seg_name(sport, k)) for k, _ in segs], segs[0][0]) if len(segs) > 1 else ''
-        inner += ''.join(f'<div data-pane="{k}"{"" if i == 0 else " hidden"}><div class="ld-grid">{html.replace("__ROOT__/", root)}</div></div>'
-                         for i, (k, html) in enumerate(segs))
-        inner += f'<div class="fr-links">{more_link(root + sports.section_path(sport.sp, "teams").lstrip("/"), "All " + esc(sport.label) + " teams")}</div>'
-        panes += f'<div class="fr-res" data-pane="{sport.key}"{"" if not panes else " hidden"} data-sub>{inner}</div>'
-    if not panes:
+        if segs:
+            rows.append((sport, segs))
+    if not rows:
         return ''
-    head = '<div class="fr-head"><h2>Leaders</h2></div>' + (pills('Sport', sport_opts, sport_opts[0][0]) if not hub else '')
-    return f'<section class="fr-sec" id="leaders" data-tabs>{head}{panes}</section>'
+    top = max(rows, key=lambda x: games_on(x[0], day))[0].key   # a tie: the first in the site's order
+
+    def grid(html):
+        names = re.findall(r'<h4>(.*?)</h4>', html)
+        mk = '<div class="ld-mk" role="group" aria-label="Bet type">' + ''.join(
+            f'<button class="seg-btn" type="button" data-ld="{i}" aria-pressed="{str(i == 0).lower()}">{n}</button>' for i, n in enumerate(names)) + '</div>'
+        return (mk if len(names) > 1 else '') + f'<div class="ld-grid" data-on="0">{html.replace("__ROOT__/", root)}</div>'
+    panes = ''
+    for sport, segs in rows:
+        d = dict(segs)
+        k0 = next((k for k in ('1h', '1p', 'f5') if k in d), segs[0][0])
+        if hub and len(segs) > 1:
+            name = lambda k: '1st Inning & First 5' if sport.key == 'mlb' and k == 'f5' else seg_name(sport, k)   # noqa: E731
+            inner = pills(f'{sport.label} segment', [(k, name(k)) for k, _ in segs], k0)
+            inner += ''.join(f'<div data-pane="{k}"{"" if k == k0 else " hidden"}>{grid(html)}</div>' for k, html in segs)
+        else:
+            inner = grid(d[k0])
+        inner += f'<div class="fr-links">{more_link(root + sports.section_path(sport.sp, "teams").lstrip("/"), "All " + esc(sport.label) + " teams")}<span class="ld-note">Ties and pushes count in the record, not the %.</span></div>'
+        panes += f'<div class="fr-res" data-pane="{sport.key}"{"" if hub or sport.key == top else " hidden"} data-sub>{inner}</div>'
+    opts = [(s.key, s.label, icons.sport_icon(s.sp)) for s, _ in rows]
+    head = '<div class="fr-head"><h2>Team Leaders</h2></div>' + (pills('Sport', opts, top) if not hub and len(opts) > 1 else '')
+    return f'<section class="fr-sec" id="leaders" data-tabs>{head}{panes}</section>{LEAD_JS}'
 
 
 # --------------------------------------------------------- index pages
@@ -3014,6 +3051,7 @@ def sections(S, now_utc, root='', hub=False, learn=''):
     if not hub:
         rcx_home = recaps_row(now_utc, root)
         return (f'<div class="fv fv-v2 fv-home fv-lean">' + box('fv-slogan', slogan(S)) + box('fv-sw', sw)
+                + box('fv-leaders', leaders(S, root, hub, now_utc))   # the first row (Chris, Dec 26)
                 + box('fv-slate', slate(S, now_utc, root, hub))
                 + box('fv-bb', best_bets_row(S, now_utc, root, hub))   # right after The Slate (Chris, Dec 21: closer to the top; none live: no section)
                 + box('fv-ps', _strip(S, now_utc, root))
@@ -3028,7 +3066,9 @@ def sections(S, now_utc, root='', hub=False, learn=''):
                 + box('fv-learn', learn) + (f'<div class="fv-ad">{ad}</div>' if ad else '')
                 + f'</div>{FRONT_JS}{LEAN_JS}')
     rcx_hub = recaps_row(now_utc, root, next(iter(S.values())).sp if S else None, hub=True)
-    return (f'<div class="fv fv-v2 fv-lean fv-hubl">' + box('fv-sw', sw) + box('fv-hero', hero)
+    return (f'<div class="fv fv-v2 fv-lean fv-hubl">' + box('fv-sw', sw)
+            + box('fv-leaders', leaders(S, root, hub, now_utc))   # the first row, as on Home (Chris, Dec 26)
+            + box('fv-hero', hero)
             + box('fv-slate', slate(S, now_utc, root, hub))
             + box('fv-bb', best_bets_row(S, now_utc, root, hub))   # right after The Slate, as on Home (Chris, Dec 21)
             + box('fv-ps', _strip(S, now_utc, root))
@@ -3037,7 +3077,6 @@ def sections(S, now_utc, root='', hub=False, learn=''):
             + box('fv-bn', bignums.section(S, now_utc, root, hub))
             + box('fv-tm', bignums.top_moves(list(S.values()), root, link=True))
             + box('fv-pair', pair) + box('fv-trends', trends_html)
-            + box('fv-leaders', leaders(S, root, hub))
             + box('fv-results', _no_rib(_res_with_rib(yesterdays_results(S, res_day, root, hub, week=res_week), rib_bottom), rcx_hub))
             + box('fv-rcx', rcx_hub)
             + box('fv-conf', conf_row(S, root, hub))

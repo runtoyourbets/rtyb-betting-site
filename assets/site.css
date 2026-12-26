@@ -3249,6 +3249,19 @@
   .fr-pills::-webkit-scrollbar { display: none; }
   .fr-pills .seg-btn { flex-shrink: 0; white-space: nowrap; min-height: 36px; }
   .fr-res .fr-pills .seg-btn { min-height: 32px; }
+  /* Team Leaders, the first row (Chris, Dec 26): phones show one card at a time, picked by its pill */
+  .ld-mk { display: none; }
+  .ld-note { margin-left: auto; font-size: var(--fs-price); color: var(--text-muted); }
+  .fv-leaders .fr-links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; }
+  @media (max-width: 640px) {
+    .ld-mk { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+    .ld-grid[data-on="0"] > :not(:nth-child(1)), .ld-grid[data-on="1"] > :not(:nth-child(2)), .ld-grid[data-on="2"] > :not(:nth-child(3)) { display: none; }
+    .ld-note { margin-left: 0; }
+    /* Home's sport pills: no icons on phones, so five fit on one row */
+    .fv-home #leaders > .fr-pills { flex-wrap: nowrap; }
+    .fv-home #leaders > .fr-pills .seg-btn { flex: 1 1 0; min-width: 0; justify-content: center; padding-left: 4px; padding-right: 4px; }
+    .fv-home #leaders > .fr-pills .sport-icon { display: none; }
+  }
   .ld-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); align-items: start; }
   /* the Slate's sport pills: today's game count, a small gold circle at the top right (Chris, Nov 29) */
   .fr-pills-n { gap: 12px 12px; padding-top: 8px; }

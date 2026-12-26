@@ -124,7 +124,7 @@ JS = ('<script>(function(){function go(){document.querySelectorAll(".ps").forEac
       # a random spot between the features, never the top (Chris, Dec 15: "mix it up"): Home / arenas after one of
       # their sections, index pages after one of the sport groups but the first; it rides at the end of that block
       'var fv=s.closest(".fv"),ix=s.closest(".ix"),c=[];'
-      'if(fv)c=[].slice.call(fv.children).filter(function(x){return /^fv-(bn|bb|tm|pair|trends|picks|leaders|conf)$/.test(x.className.split(" ")[0])&&x.offsetHeight>0;});'
+      'if(fv)c=[].slice.call(fv.children).filter(function(x){return /^fv-(bn|bb|tm|pair|trends|picks|conf)$/.test(x.className.split(" ")[0])&&x.offsetHeight>0;});'
       'else if(ix)c=[].slice.call(ix.querySelectorAll(":scope > .ix-group")).slice(0,-1).filter(function(x){return x.offsetHeight>0;});'
       'if(c.length){var box=s.parentNode;c[Math.floor(Math.random()*c.length)].appendChild(s);s.classList.add("ps-in");'
       'if(box&&box.classList.contains("fv-ps")&&!box.querySelector(".ps"))box.remove();}'

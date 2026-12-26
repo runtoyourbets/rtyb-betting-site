@@ -438,7 +438,7 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   sport's Picks (cross-sport: /picks/). Shuffled each page view, one at a time, 8 seconds each, paused on hover and in a hidden tab.
   On: Home and every arena (an arena its own sport only), the Trends, Matchups, Odds and Streaks index pages. Never at the top
   (Chris, Dec 15 evening: "mix it up... between features"): each page view the JS moves it to a random gap, the end of one of
-  Home / an arena's sections after the Slate (The Big Numbers, Best Bets, Top Moves, Pairings, Trends, Picks, Leaders,
+  Home / an arena's sections after the Slate (The Big Numbers, Best Bets, Top Moves, Pairings, Trends, Picks,
   Conferences) or after an index page's sport group (any but the last). Never on Picks pages.
 - Persona info circles (Chris, Dec 15, evening): each persona's heading on a sport's Picks page (Stacked and the seven) has the
   site's info circle (front.info_tip) with Chris's short text (bettor_types.TIPS); no line under the heading and no Show all
@@ -963,6 +963,12 @@ Dec 22 (Chris): Home gets Today's Parlays right after Today's Picks (front.home_
 every in-season sport's legs, the hub's three via parlay_hub.grid; guests 1 open, free 2, the rest Premium stand-ins, bundle
 home/teams/hubparlays, access_client premiumFill maps "/" to it; fewer than 2 legs: no section; All Parlays to /parlays/).
 Dec 21 (Chris): Best Bets sit right after The Slate on Home and every arena (only with 1+ live article; none: no section).
+Dec 26 (Chris: "the one thing nobody else has"): Team Leaders is the first row on Home and every arena, before The Slate (front.leaders,
+team_render.js leaders; replaces Leaders low on the arenas, NFL and College Football included). Three cards, top 5, ranked by win %, every row
+the same: rank, logo, name, "81% (29-7)"; no units, no green or red, no next game (the team page has it). Spread, Over, Moneyline; NHL's 1st
+Period Moneyline, Over 1.5, BTTS No; MLB NRFI, F5 Moneyline, F5 Over (one "1st Inning & First 5" pane). Opens on the 1st half; an arena keeps its
+segment pills; Home has sport pills (opens on the sport with the most games today) and no segment pills. Phones: one card, a pill per card.
+Units stay on the Teams index.
 
 ## vs East / vs West (Chris, Dec 12 ask, built Dec 20)
 
