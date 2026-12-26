@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-26T18:13Z",
+ "fetched": "2026-12-26T18:32Z",
  "days": {
   "2026-12-26": [
    {
@@ -127,9 +127,9 @@
     "start": "2026-12-27T01:00:00.000Z",
     "ag": {
      "name": "Jet Greaves",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "likely",
+     "news": "Greaves is expected to start in Washington on Saturday.",
+     "src": "Craig Merz"
     },
     "hg": {
      "name": "Logan Thompson",
@@ -178,9 +178,9 @@
     "start": "2026-12-27T03:00:00.000Z",
     "ag": {
      "name": "Leevi Merilainen",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "likely",
+     "news": "Merilainen is expected to start in Calgary on Saturday.",
+     "src": "Ryan Pike"
     },
     "hg": {
      "name": "Dustin Wolf",
