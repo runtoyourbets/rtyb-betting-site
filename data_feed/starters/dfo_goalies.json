@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-26T14:11Z",
+ "fetched": "2026-12-26T14:33Z",
  "days": {
   "2026-12-26": [
    {
@@ -92,7 +92,7 @@
     "home": "CAR",
     "start": "2026-12-27T00:00:00.000Z",
     "ag": {
-     "name": "Sergei Murashov",
+     "name": "Arturs Silovs",
      "status": "projected",
      "news": null,
      "src": null
@@ -115,7 +115,7 @@
      "src": null
     },
     "hg": {
-     "name": "Jeremy Swayman",
+     "name": "Michael DiPietro",
      "status": "projected",
      "news": null,
      "src": null
@@ -143,7 +143,7 @@
     "home": "SJ",
     "start": "2026-12-27T03:00:00.000Z",
     "ag": {
-     "name": "Carter Hart",
+     "name": "Adin Hill",
      "status": "projected",
      "news": null,
      "src": null
@@ -183,7 +183,7 @@
      "src": null
     },
     "hg": {
-     "name": "Dustin Wolf",
+     "name": "Devin Cooley",
      "status": "projected",
      "news": null,
      "src": null
@@ -247,7 +247,7 @@
     "home": "NJ",
     "start": "2026-12-28T00:00:00.000Z",
     "ag": {
-     "name": "Jeremy Swayman",
+     "name": "Michael DiPietro",
      "status": "projected",
      "news": null,
      "src": null
