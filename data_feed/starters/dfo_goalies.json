@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-26T19:43Z",
+ "fetched": "2026-12-26T20:03Z",
  "days": {
   "2026-12-26": [
    {
@@ -144,9 +144,9 @@
     "start": "2026-12-27T03:00:00.000Z",
     "ag": {
      "name": "Adin Hill",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "likely",
+     "news": "Hill is expected to start in San Jose on Saturday.",
+     "src": "Max Miller"
     },
     "hg": {
      "name": "Alex Nedeljkovic",
