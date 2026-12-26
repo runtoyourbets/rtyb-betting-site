@@ -332,6 +332,59 @@
    ],
    "tier": "B"
   },
+  "nba|401909101|1h|ats|away": {
+   "against": 0,
+   "agree": 4,
+   "align": "Aligned",
+   "away": "den",
+   "close": {
+    "line": -1.5,
+    "price": -112
+   },
+   "clv": 0.0161,
+   "clv_line": -1.0,
+   "date": "2026-12-25",
+   "evidence": [
+    "E4",
+    "E5",
+    "E1",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "401909101",
+   "home": "gs",
+   "id": "nba|401909101|1h|ats|away",
+   "line": -2.5,
+   "lines": [
+    "GS 1H ats, 7 straight L",
+    "League: Back road favorites 56% (106-83) +14.08u",
+    "GS 1H ats, leans L 18 of 30"
+   ],
+   "mkt": "ats",
+   "net": 6,
+   "other": null,
+   "pick": "DEN 1H Spread -2.5",
+   "posted": "2026-12-25T05:19Z",
+   "price": -105,
+   "says": [
+    "GS has failed to cover 7 straight 1st-half spreads.",
+    "League trend: backing road favorites is 106-83 (56%) this season.",
+    "GS has failed to cover the 1st-half spread in 18 of 30 this season.",
+    "GS has covered the 1st-half spread in just 3 of its last 10 (30%)."
+   ],
+   "seg": "1h",
+   "sel": "away",
+   "sport": "nba",
+   "start": "2026-12-26T03:30Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "A"
+  },
   "nba|401909451|1q|ats|home": {
    "against": 0,
    "agree": 3,
