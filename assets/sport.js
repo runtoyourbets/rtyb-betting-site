@@ -499,8 +499,10 @@
     var r = segRes(g, cardSeg(k));
     if (g.state === 'in' && r && r.sc && !r.na) return 'FINAL &middot; ' + esc(segTag(cardSeg(k)));
     if (g.state === 'in') return liveHtml(g);
-    return g.start ? esc(timeET(g.start)) : 'TBD';
+    return g.start && !timeTbd(g) ? esc(timeET(g.start)) : 'TBD';
   }
+  // no start time set yet: ESPN files the game at midnight ET with the detail "TBD"
+  function timeTbd(g) { return g.state === 'pre' && g.detail === 'TBD'; }
   // Guests (Chris, Dec 9): Matchups and Odds open today and the last 2 days (football: this week and
   // last); an older day shows a "sign up free" card under the date bar (config/access.json games_guest_days)
   function isGuest() { try { return !!window.RTYBAccess && RTYBAccess.getState() === 'guest'; } catch (e) { return false; } }
@@ -521,10 +523,15 @@
       '<a class="acc-b acc-b-free acc-b-lg" rel="nofollow" href="' + ROOT + 'register/?next=' + next + '">Sign up free</a>' +
       '<p class="acc-past-b">Already a member? <a rel="nofollow" href="' + ROOT + 'login/?next=' + next + '">Log in</a></p></div>');
   }
-  // College sports (Chris, Dec 9; sports.MIN_BOOKS): a game shows on Odds and Matchups only once
+  // College sports (Chris, Dec 9; sports.MIN_BOOKS): a game shows on Odds (Matchups: once it's over) only once
   // 2+ books post a line for it (lower-division games never get one); Game Logs keep every game
   var MIN_BOOKS = { ncaab: 2, ncaaf: 2, ncaabase: 2 };
   function enoughBooks(n) { var need = MIN_BOOKS[D.sport]; return !need || (n || 0) >= need; }
+  // Matchups lists the whole college schedule, lines or not (Chris, Dec 26): every game still to play
+  // or underway, "-" until books post. Not a bracket spot with neither team set (ESPN's stand-ins espn--1, espn--2)
+  function onSchedule(g) {
+    return !!MIN_BOOKS[D.sport] && (g.state === 'pre' || g.state === 'in') && !(/^espn--/.test(g.away) && /^espn--/.test(g.home));
+  }
   function oddsBookCount(og) {
     var seen = {};
     [og.books || {}, (og.full || {}).books || {}].forEach(function(bs) {
@@ -892,7 +899,7 @@
         var w = weeks[keys.indexOf(cur)];
         games = weekGames(cur); title = w.label + ' Results'; none = 'this week';
       } else {
-        games = (D.games[cur] || []).slice().sort(function(a, b) { return (a.start || '') < (b.start || '') ? -1 : (a.start || '') > (b.start || '') ? 1 : 0; });
+        games = (D.games[cur] || []).slice().sort(function(a, b) { return (timeTbd(a) - timeTbd(b)) || ((a.start || '') < (b.start || '') ? -1 : (a.start || '') > (b.start || '') ? 1 : 0); });
         title = resultsTitle(cur); none = 'on ' + dateLabel(cur);
       }
       // 2nd Half: the slate's finished games before today with a halftime line
@@ -905,8 +912,8 @@
           && mine.some(function(g) { return g.state !== 'final' && segLined(g, 'game'); })) {
         autoGame = seg(k).label; k = 'game';
       }
-      games = games.filter(function(g) { return (k === '2h' ? h2Past(g, lined(g, '2h')) : g.state === 'pre' || lined(g, k)) && confGame(g); });
-      games = games.filter(function(g) { return enoughBooks(g.nb); });
+      games = games.filter(function(g) { return (k === '2h' ? h2Past(g, lined(g, '2h')) : g.state === 'pre' || (g.state === 'in' && onSchedule(g)) || lined(g, k)) && confGame(g); });
+      games = games.filter(function(g) { return enoughBooks(g.nb) || onSchedule(g); });
       games = favFirst(games);
       var fbUsed = k !== 'game' && k !== '2h' && games.some(function(g) { return cardFallback(g, k) === 'game'; });
       var html = (weeks ? weekBar(weeks, cur, thisWeek) : dateBar(cur, dates, true)) + gmSegBar(k, h2, weeks ? keys.indexOf(cur) < keys.indexOf(thisWeek) : cur < todayET(), fbUsed) +

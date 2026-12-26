@@ -45,6 +45,15 @@ class ConferenceTest(unittest.TestCase):
         self.assertEqual(len(rm), 1)
         self.assertEqual(rm[0][1][0], '2026-12-01')   # the first meeting
 
+    def test_matchups_list_the_whole_schedule(self):
+        # lines or not (Chris, Dec 26): the college Matchups pages and the conference pages' Next Matchups
+        import inspect
+        self.assertNotIn('MIN_BOOKS', inspect.getsource(C.matchups_block))
+        with open(os.path.join(C.ROOT, 'assets', 'sport.js'), encoding='utf-8') as f:
+            js = f.read()
+        self.assertIn('return enoughBooks(g.nb) || onSchedule(g);', js)
+        self.assertIn('return enoughBooks(oddsBookCount(g));', js)   # Odds still needs 2+ books
+
     def test_launch_list(self):
         # every conference has a page (Chris, Dec 8): the Power 5 first, then the rest
         self.assertEqual([x[0] for x in C.LAUNCH['ncaab']][:5], ['acc', 'big-ten', 'big-12', 'big-east', 'sec'])

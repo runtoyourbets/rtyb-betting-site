@@ -856,6 +856,8 @@ def when_txt(sport, d, g, today, now, full=False, dated=False):
     if not t:
         return 'TBD'
     t = t.astimezone(ET)
+    if g.get('detail') == 'TBD':   # no start time set yet: ESPN files it at midnight ET (Dec 26)
+        return t.strftime('%a, %b %-d') + ' · TBD' if dated and t.date().isoformat() != today else 'TBD'
     if dated and t.date().isoformat() != today:   # a conference page's cards, some a month out: "Tue, Dec 15 · 7:00 PM ET"
         return t.strftime('%a, %b %-d · %-I:%M %p ET')
     day = t.strftime('%a ').upper() if sport.weekly or t.date().isoformat() != today else ''
