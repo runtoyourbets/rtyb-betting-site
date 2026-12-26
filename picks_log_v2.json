@@ -11247,6 +11247,106 @@
    "tier": "B",
    "units": -1.0
   },
+  "nba|401910187|1h|ml|away": {
+   "against": 0,
+   "agree": 3,
+   "align": "Aligned",
+   "away": "por",
+   "close": {
+    "line": null,
+    "price": -205
+   },
+   "clv": 0.023,
+   "date": "2026-12-26",
+   "evidence": [
+    "E5",
+    "E1",
+    "E4"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401910187",
+   "home": "wsh",
+   "id": "nba|401910187|1h|ml|away",
+   "line": null,
+   "lines": [
+    "League: Back road favorites 64% (118-66) +2.66u",
+    "WSH 1H ml, leans L 21 of 31",
+    "WSH 1H ml, 3 straight L"
+   ],
+   "mkt": "ml",
+   "net": 4,
+   "other": null,
+   "pick": "POR 1H ML",
+   "posted": "2026-12-26T06:27Z",
+   "price": -185,
+   "says": [
+    "League trend: backing road favorites is 118-66 (64%) this season.",
+    "WSH has lost the 1st half in 21 of 31 this season.",
+    "WSH has lost 3 straight 1st halfs."
+   ],
+   "seg": "1h",
+   "sel": "away",
+   "sport": "nba",
+   "start": "2026-12-26T18:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider"
+   ],
+   "tier": "B"
+  },
+  "nba|401910187|1h|total|lo": {
+   "against": 0,
+   "agree": 3,
+   "align": "Aligned",
+   "away": "por",
+   "close": {
+    "line": 113.5,
+    "price": -102
+   },
+   "clv": -0.0405,
+   "clv_line": 2.0,
+   "date": "2026-12-26",
+   "evidence": [
+    "E4",
+    "E1",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401910187",
+   "home": "wsh",
+   "id": "nba|401910187|1h|total|lo",
+   "line": 115.5,
+   "lines": [
+    "POR 1H total, 5 straight U",
+    "POR 1H total, leans U 18 of 30",
+    "POR 1H total, Last 10 70% (7-3) +3.47u"
+   ],
+   "mkt": "total",
+   "net": 4,
+   "other": null,
+   "pick": "1H Under 115.5",
+   "posted": "2026-12-26T07:16Z",
+   "price": -120,
+   "says": [
+    "POR has gone Under in 5 straight 1st halfs.",
+    "POR has gone Under in the 1st half in 18 of 30 this season.",
+    "POR has gone Under in the 1st half in 7 of its last 10 (70%)."
+   ],
+   "seg": "1h",
+   "sel": "lo",
+   "sport": "nba",
+   "start": "2026-12-26T18:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "B"
+  },
   "nba|401937079|1h|ats|away": {
    "against": 0,
    "agree": 3,

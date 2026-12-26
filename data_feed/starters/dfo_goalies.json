@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-26T17:33Z",
+ "fetched": "2026-12-26T17:53Z",
  "days": {
   "2026-12-26": [
    {
@@ -25,9 +25,9 @@
     "start": "2026-12-27T00:00:00.000Z",
     "ag": {
      "name": "Stuart Skinner",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "likely",
+     "news": "Skinner is expected to start in Minnesota on Saturday.",
+     "src": "Winnipeg Jets"
     },
     "hg": {
      "name": "Jesper Wallstedt",
@@ -59,8 +59,8 @@
     "start": "2026-12-27T00:00:00.000Z",
     "ag": {
      "name": "Connor Hellebuyck",
-     "status": "likely",
-     "news": "Hellebuyck is expected to start in Buffalo on Saturday.",
+     "status": "confirmed",
+     "news": "Hellebuyck will start Saturday in Buffalo.",
      "src": "Amanda Stein"
     },
     "hg": {
@@ -93,9 +93,9 @@
     "start": "2026-12-27T00:00:00.000Z",
     "ag": {
      "name": "Arturs Silovs",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Silovs will start in Carolina on Saturday.",
+     "src": "Josh Getzoff"
     },
     "hg": {
      "name": "Pyotr Kochetkov",
