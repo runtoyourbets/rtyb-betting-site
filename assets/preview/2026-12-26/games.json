@@ -65,7 +65,7 @@
    },
    {
     "label": "NBA · Charlotte Hornets at Atlanta Hawks · 3:30 PM ET",
-    "trends": 10,
+    "trends": 12,
     "value": "nba:401910188"
    },
    {
@@ -80,7 +80,7 @@
    },
    {
     "label": "NBA · Indiana Pacers at Utah Jazz · 5:00 PM ET",
-    "trends": 7,
+    "trends": 11,
     "value": "nba:401910189"
    },
    {
@@ -95,7 +95,7 @@
    },
    {
     "label": "NBA · New Orleans Pelicans at Brooklyn Nets · 6:00 PM ET",
-    "trends": 10,
+    "trends": 11,
     "value": "nba:401910190"
    },
    {
@@ -130,7 +130,7 @@
    },
    {
     "label": "NBA · Toronto Raptors at Orlando Magic · 7:00 PM ET",
-    "trends": 4,
+    "trends": 7,
     "value": "nba:401910191"
    },
    {
@@ -145,12 +145,12 @@
    },
    {
     "label": "NBA · Detroit Pistons at Chicago Bulls · 8:00 PM ET",
-    "trends": 15,
+    "trends": 19,
     "value": "nba:401910192"
    },
    {
     "label": "NBA · Phoenix Suns at Dallas Mavericks · 8:00 PM ET",
-    "trends": 11,
+    "trends": 14,
     "value": "nba:401910193"
    },
    {
@@ -209,32 +209,32 @@
    },
    {
     "label": "Charlotte Hornets at Atlanta Hawks · 3:30 PM ET",
-    "trends": 10,
+    "trends": 12,
     "value": "nba:401910188"
    },
    {
     "label": "Indiana Pacers at Utah Jazz · 5:00 PM ET",
-    "trends": 7,
+    "trends": 11,
     "value": "nba:401910189"
    },
    {
     "label": "New Orleans Pelicans at Brooklyn Nets · 6:00 PM ET",
-    "trends": 10,
+    "trends": 11,
     "value": "nba:401910190"
    },
    {
     "label": "Toronto Raptors at Orlando Magic · 7:00 PM ET",
-    "trends": 4,
+    "trends": 7,
     "value": "nba:401910191"
    },
    {
     "label": "Detroit Pistons at Chicago Bulls · 8:00 PM ET",
-    "trends": 15,
+    "trends": 19,
     "value": "nba:401910192"
    },
    {
     "label": "Phoenix Suns at Dallas Mavericks · 8:00 PM ET",
-    "trends": 11,
+    "trends": 14,
     "value": "nba:401910193"
    },
    {
