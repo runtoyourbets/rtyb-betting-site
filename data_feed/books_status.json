@@ -15,7 +15,7 @@
   },
   "105": {
    "coverage": {
-    "nba": 96,
+    "nba": 98,
     "ncaab": 44,
     "ncaaf": 94,
     "nfl": 100,
@@ -67,7 +67,7 @@
   },
   "2": {
    "coverage": {
-    "nba": 98,
+    "nba": 100,
     "ncaab": 94,
     "ncaaf": 100,
     "nfl": 100,
@@ -80,7 +80,7 @@
   },
   "20": {
    "coverage": {
-    "nba": 88,
+    "nba": 90,
     "ncaab": 90,
     "ncaaf": 100,
     "nfl": 100,
@@ -145,7 +145,7 @@
   },
   "86": {
    "coverage": {
-    "nba": 88,
+    "nba": 90,
     "ncaab": 94,
     "ncaaf": 100,
     "nfl": 100,
@@ -171,7 +171,7 @@
   },
   "ballybet": {
    "coverage": {
-    "nba": 84,
+    "nba": 92,
     "ncaab": 0,
     "ncaaf": 88,
     "nfl": 100,
@@ -197,7 +197,7 @@
   },
   "betparx": {
    "coverage": {
-    "nba": 84,
+    "nba": 92,
     "ncaab": 0,
     "ncaaf": 88,
     "nfl": 100,
@@ -210,7 +210,7 @@
   },
   "betrivers": {
    "coverage": {
-    "nba": 90,
+    "nba": 94,
     "ncaab": 83,
     "ncaaf": 88,
     "nfl": 100,
@@ -249,7 +249,7 @@
   },
   "fliff": {
    "coverage": {
-    "nba": 63,
+    "nba": 75,
     "ncaab": 0,
     "ncaaf": 100,
     "nfl": 100,
