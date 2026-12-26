@@ -4,8 +4,8 @@
   "updated": "2026-12-06T02:44:41Z"
  },
  "nba": {
-  "hash": "ae46c3bc8ae5fcd4ef05ffe0b742775d94b0be7c",
-  "updated": "2026-12-26T19:06:40Z"
+  "hash": "2627e87c032e09170df3e16e92278878e7b87eb4",
+  "updated": "2026-12-26T19:57:04Z"
  },
  "ncaab": {
   "hash": "2feb0a88a85d4176f25db68984875559638ca14d",
@@ -29,8 +29,8 @@
  },
  "pages": {
   "/": {
-   "hash": "8d5bff5fc19756a50367c4b73d9e147171275300",
-   "updated": "2026-12-26T19:28:13Z"
+   "hash": "a328259d78c41515a0eade602ed9df2a077c98aa",
+   "updated": "2026-12-26T19:57:04Z"
   },
   "college-baseball/": {
    "hash": "4442097a70e60db212fce2a3b0300c1fd5adc7cd",
@@ -57,8 +57,8 @@
    "updated": "2026-12-25T15:29:25Z"
   },
   "college-football/": {
-   "hash": "1d08a1f3cf0c858a0d1617cb8ca3c47dd70b960b",
-   "updated": "2026-12-26T19:28:13Z"
+   "hash": "5daeab28751145dfc8342c23a6522c99ff52a263",
+   "updated": "2026-12-26T19:57:04Z"
   },
   "college-football/parlays/": {
    "hash": "86ce9329ac4c638375fec321bb80f72261826f4b",
@@ -81,8 +81,8 @@
    "updated": "2026-12-25T15:29:25Z"
   },
   "nba/": {
-   "hash": "1b682fbff8d2f843da6aead02f7991ece410350e",
-   "updated": "2026-12-26T19:28:13Z"
+   "hash": "d780ad0b2b2f7e95eff679e558c252308d630d98",
+   "updated": "2026-12-26T19:57:04Z"
   },
   "nba/parlays/": {
    "hash": "a160e0b22dee5c325b862ac9b6514d360e3afec9",
@@ -93,8 +93,8 @@
    "updated": "2026-12-26T19:28:13Z"
   },
   "nfl/": {
-   "hash": "6ae7bf2e82ebe7ccac1149943db2f0623101a344",
-   "updated": "2026-12-26T19:28:13Z"
+   "hash": "64f7d4167630b46f1f99d1e2dc4fd9c082c022a8",
+   "updated": "2026-12-26T19:57:04Z"
   },
   "nfl/parlays/": {
    "hash": "386b823cdd1bdae3c366f42a1ccfa8384b84a5c5",
@@ -105,8 +105,8 @@
    "updated": "2026-12-26T11:15:12Z"
   },
   "nhl/": {
-   "hash": "091723cb8b7a0bfbc06449ad1851b3a9271a312d",
-   "updated": "2026-12-26T19:28:13Z"
+   "hash": "92345d84a4038bdfc5ee5ec1552c8318da1760d2",
+   "updated": "2026-12-26T19:57:04Z"
   },
   "nhl/parlays/": {
    "hash": "6bb7cda13d25a605c0518bae330b1ba1a3034c0a",
