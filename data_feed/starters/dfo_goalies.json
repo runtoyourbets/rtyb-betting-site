@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-26T22:03Z",
+ "fetched": "2026-12-26T22:32Z",
  "days": {
   "2026-12-26": [
    {
@@ -8,9 +8,9 @@
     "start": "2026-12-26T23:00:00.000Z",
     "ag": {
      "name": "Andrei Vasilevskiy",
-     "status": "likely",
-     "news": "Vasilevskiy is expected to play in Florida on Saturday.",
-     "src": "Eduardo Encina"
+     "status": "confirmed",
+     "news": "Vasilevskiy led the Lightning onto the ice for warmups.",
+     "src": "Gabby Shirley"
     },
     "hg": {
      "name": "Jacob Markstrom",
@@ -127,9 +127,9 @@
     "start": "2026-12-27T01:00:00.000Z",
     "ag": {
      "name": "Jet Greaves",
-     "status": "likely",
-     "news": "Greaves is expected to start in Washington on Saturday.",
-     "src": "Craig Merz"
+     "status": "confirmed",
+     "news": "Greaves will start in Washington on Saturday.",
+     "src": "Aaron Portzline"
     },
     "hg": {
      "name": "Logan Thompson",
