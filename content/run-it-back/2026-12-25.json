@@ -1,0 +1,889 @@
+{
+ "night": "2026-12-25",
+ "status": "live",
+ "headline": "Celtics blow out the Heat by 46, Unders go 3-0 in the NFL",
+ "dek": "NBA Unders went 4-1 (80%) and NFL Unders went 3-0 (100%), while the Celtics beat the Heat 131-85.",
+ "sports": {
+  "nba": {
+   "on": true,
+   "lines": [
+    "It was a chalky start and an underdog finish. In the 1st Quarter **favorites went 4-1 ATS (80%)**, the most profitable market of the night at **+2.71 units**, and favorites (ML) went 4-1 (80%) too. By the half that cooled to favorites 3-2 ATS (60%), then the 2nd half flipped it: **underdogs went 3-2 ATS (60%)** for the game, even with favorites (ML) going 3-2 (60%). Road teams went 4-1 (80%) on the moneyline, the same underdog lean as Wednesday, when underdogs went 10-5 ATS (67%).",
+    "The **Celtics** won every segment against the Heat: 33-24 in the 1st Quarter, 60-41 at the half and 131-85 at the end. As 6.5-point favorites they won by **46**, covering by **39.5**, with 71 points in the 2nd half alone. The Celtics are 6-1 on Fridays, and they play at the Jazz next Friday (Jan 1).",
+    "Three teams won the 1st Quarter and lost the game, and two of them lost to underdogs. The **Thunder** trailed the Timberwolves 35-26 after one, won the 2nd half 62-51 and took the game 114-107 at **+156**, covering +4.5 by 11.5. The **76ers** were down 39-26 to the Lakers after the 1st Quarter, then won the 2nd half 63-43 and the game 126-104, covering +1.5 by **23.5**.",
+    "**The Under went 4-1 (80%)**, and it was 4-1 at the half too. The biggest Under was the **Spurs** at the Knicks: 184 points on a total of 212.5, Under by **28.5**. The Spurs led 54-42 at the half as 4.5-point favorites, then lost the 2nd half 49-39 and won only 93-91, so the Knicks covered. The lone Over was 76ers at Lakers, 230 points on a total of 218.5."
+   ]
+  },
+  "nfl": {
+   "on": true,
+   "lines": [
+    "The 1st Quarter and the half went to the underdogs at **2-1 ATS (67%)**, but the full game belonged to the favorites. **Favorites (ML) went 3-0 (100%)**, the most profitable market of the night at **+1.68 units**, and favorites went 2-1 ATS (67%). The Rams led the Seahawks 7-3 after the 1st Quarter and still lost.",
+    "The **Packers** lost 21-19 to the Bears but covered +3 by a point. They led 10-7 at the half before the Bears won the 2nd half 14-9. The **Bills** beat the Broncos 24-20 as 3-point favorites, covering by just 1.",
+    "**The Under went 3-0 (100%)**, after Thursday's only game also stayed Under. Bills at Broncos picked up late, with 16 points in the 1st half and 28 in the 2nd, and still finished at 44 on a total of **53**, Under by **9**. Packers at Bears landed at 40 on a total of 47.5, Under by 7.5."
+   ]
+  }
+ },
+ "facts": {
+  "nba": {
+   "sport": "nba",
+   "label": "NBA",
+   "summary": {
+    "games": 5,
+    "favorites_ats": "2-3",
+    "overs": "1-4",
+    "dogs_straight_up": "2-3",
+    "first_segment": "1st Quarter",
+    "say_it": [
+     "Underdogs 3-2 ATS (60%)",
+     "Under 4-1 (80%)",
+     "Favorites (ML) 3-2 (60%)"
+    ]
+   },
+   "boxes": {
+    "easy": [
+     {
+      "away": "mia",
+      "home": "bos",
+      "matchup": "Heat at Celtics",
+      "text": "Celtics -6.5 won by 46",
+      "pill": [
+       "win",
+       "Covered by 39.5"
+      ],
+      "side": "home",
+      "note": null
+     },
+     {
+      "away": "phi",
+      "home": "lal",
+      "matchup": "76ers at Lakers",
+      "text": "76ers +1.5 won by 22",
+      "pill": [
+       "win",
+       "Covered by 23.5"
+      ],
+      "side": "away",
+      "note": null
+     }
+    ],
+    "beats": [],
+    "dogs": [
+     {
+      "away": "okc",
+      "home": "min",
+      "matchup": "Thunder at Timberwolves",
+      "text": "Thunder +156 won 114-107",
+      "pill": [
+       "win",
+       "Dog won"
+      ],
+      "side": "away",
+      "note": null
+     }
+    ],
+    "totals": [
+     {
+      "away": "sa",
+      "home": "ny",
+      "matchup": "Spurs at Knicks",
+      "text": "184 points on a total of 212.5",
+      "pill": [
+       "under",
+       "Under by 28.5"
+      ],
+      "side": null,
+      "note": null
+     }
+    ],
+    "swings": [],
+    "late": []
+   },
+   "leaders": [],
+   "results": [
+    {
+     "k": "1q",
+     "name": "1st Quarter",
+     "rows": [
+      {
+       "label": "Home (ML)",
+       "rec": "4-1-0",
+       "pct": 0.8,
+       "u": 2.47,
+       "n": 5
+      },
+      {
+       "label": "Favorites (ML)",
+       "rec": "4-1-0",
+       "pct": 0.8,
+       "u": 1.96,
+       "n": 5
+      },
+      {
+       "label": "Favorites (ATS)",
+       "rec": "4-1-0",
+       "pct": 0.8,
+       "u": 2.71,
+       "n": 5
+      },
+      {
+       "label": "Over/Under",
+       "rec": "2-3-0",
+       "pct": 0.4,
+       "u": -1.04,
+       "n": 5
+      }
+     ]
+    },
+    {
+     "k": "1h",
+     "name": "1st Half",
+     "rows": [
+      {
+       "label": "Home (ML)",
+       "rec": "3-2-0",
+       "pct": 0.6,
+       "u": 0.52,
+       "n": 5
+      },
+      {
+       "label": "Favorites (ML)",
+       "rec": "3-2-0",
+       "pct": 0.6,
+       "u": -0.12,
+       "n": 5
+      },
+      {
+       "label": "Favorites (ATS)",
+       "rec": "3-2-0",
+       "pct": 0.6,
+       "u": 0.86,
+       "n": 5
+      },
+      {
+       "label": "Over/Under",
+       "rec": "1-4-0",
+       "pct": 0.2,
+       "u": -3.11,
+       "n": 5
+      }
+     ]
+    },
+    {
+     "k": "game",
+     "name": "Game",
+     "rows": [
+      {
+       "label": "Home (ML)",
+       "rec": "1-4-0",
+       "pct": 0.2,
+       "u": -3.53,
+       "n": 5
+      },
+      {
+       "label": "Favorites (ML)",
+       "rec": "3-2-0",
+       "pct": 0.6,
+       "u": -0.28,
+       "n": 5
+      },
+      {
+       "label": "Favorites (ATS)",
+       "rec": "2-3-0",
+       "pct": 0.4,
+       "u": -1.1,
+       "n": 5
+      },
+      {
+       "label": "Over/Under",
+       "rec": "1-4-0",
+       "pct": 0.2,
+       "u": -3.05,
+       "n": 5
+      }
+     ]
+    }
+   ],
+   "board": [
+    {
+     "segment": "1st Quarter",
+     "records": [
+      "Favorites (ML) 4-1 (80%)",
+      "Favorites 4-1 ATS (80%)",
+      "Under 3-2 (60%)"
+     ]
+    },
+    {
+     "segment": "1st Half",
+     "records": [
+      "Favorites (ML) 3-2 (60%)",
+      "Favorites 3-2 ATS (60%)",
+      "Under 4-1 (80%)"
+     ]
+    },
+    {
+     "segment": "Game",
+     "records": [
+      "Favorites (ML) 3-2 (60%)",
+      "Underdogs 3-2 ATS (60%)",
+      "Under 4-1 (80%)"
+     ]
+    }
+   ],
+   "best_market": {
+    "what": "1st Quarter: Favorites 4-1 ATS (80%), +2.71 units, the most profitable market of the night"
+   },
+   "links": {
+    "Spurs": "/nba/teams/sa/",
+    "Knicks": "/nba/teams/ny/",
+    "Heat": "/nba/teams/mia/",
+    "Celtics": "/nba/teams/bos/",
+    "76ers": "/nba/teams/phi/",
+    "Lakers": "/nba/teams/lal/",
+    "Thunder": "/nba/teams/okc/",
+    "Timberwolves": "/nba/teams/min/",
+    "Nuggets": "/nba/teams/den/",
+    "Warriors": "/nba/teams/gs/"
+   },
+   "pairings": {
+    "Favorite + Under": [
+     "Celtics",
+     "Nuggets"
+    ],
+    "Dog + Over": [
+     "76ers"
+    ],
+    "Dog + Under": [
+     "Knicks",
+     "Thunder"
+    ]
+   },
+   "day_of_week": [
+    {
+     "team": "Celtics",
+     "slug": "bos",
+     "record_on": "6-1 on Fridays",
+     "won_last_night": true,
+     "next_same_day": "at Jazz next Friday (Jan 1)"
+    },
+    {
+     "team": "Knicks",
+     "slug": "ny",
+     "record_on": "0-6 on Fridays",
+     "won_last_night": false,
+     "next_same_day": "at Kings next Friday (Jan 8)"
+    },
+    {
+     "team": "Warriors",
+     "slug": "gs",
+     "record_on": "1-5 on Fridays",
+     "won_last_night": false,
+     "next_same_day": null
+    },
+    {
+     "team": "Nuggets",
+     "slug": "den",
+     "record_on": "4-0 on Fridays",
+     "won_last_night": true,
+     "next_same_day": null
+    }
+   ],
+   "prior_day": {
+    "games": 15,
+    "favorites_ats": "5-10",
+    "overs": "8-7",
+    "dogs_straight_up": "6-9",
+    "first_segment": "1st Quarter",
+    "say_it": [
+     "Underdogs 10-5 ATS (67%)",
+     "Over 8-7 (53%)",
+     "Favorites (ML) 9-6 (60%)"
+    ],
+    "day": "Wednesday"
+   },
+   "named_night": null,
+   "segments": {
+    "boat_races": [
+     "Celtics"
+    ],
+    "best_boat": {
+     "team": "Celtics",
+     "slug": "bos",
+     "by": 46,
+     "line": -6.5,
+     "opponent": "Heat"
+    },
+    "came_up_short": [
+     {
+      "team": "Spurs",
+      "opponent": "Knicks",
+      "led_half_by": 12,
+      "line": -4.5,
+      "won_by": 2,
+      "final": "93-91"
+     }
+    ],
+    "collapses": [],
+    "surges": [
+     {
+      "team": "Celtics",
+      "second_half_pts": 71,
+      "outscored_by": 27
+     },
+     {
+      "team": "76ers",
+      "second_half_pts": 63,
+      "outscored_by": 20
+     },
+     {
+      "team": "Nuggets",
+      "second_half_pts": 61,
+      "outscored_by": 12
+     }
+    ],
+    "first_segment_winner_lost": [
+     {
+      "won_first": "Lakers",
+      "first": "39-26",
+      "lost_game": true
+     },
+     {
+      "won_first": "Timberwolves",
+      "first": "35-26",
+      "lost_game": true
+     },
+     {
+      "won_first": "Warriors",
+      "first": "30-24",
+      "lost_game": true
+     }
+    ]
+   },
+   "games": [
+    {
+     "an": "Spurs",
+     "hn": "Knicks",
+     "as": 93,
+     "hs": 91,
+     "note": null,
+     "tags": [
+      "total_big"
+     ],
+     "spread": {
+      "away_line": -4.5,
+      "cover": -2.5,
+      "fav": "away",
+      "covered": "home"
+     },
+     "total": {
+      "line": 212.5,
+      "pts": 184,
+      "diff": -28.5
+     },
+     "ml": {
+      "away": -180,
+      "home": 165,
+      "dog": "home",
+      "winner": "away"
+     },
+     "first": {
+      "seg": "1st Quarter",
+      "sc": [
+       21,
+       18
+      ],
+      "su": "W",
+      "ats": "W",
+      "tot": "U"
+     },
+     "halves": [
+      [
+       54,
+       42
+      ],
+      [
+       39,
+       49
+      ]
+     ]
+    },
+    {
+     "an": "Heat",
+     "hn": "Celtics",
+     "as": 85,
+     "hs": 131,
+     "note": null,
+     "tags": [
+      "easy"
+     ],
+     "spread": {
+      "away_line": 6.5,
+      "cover": -39.5,
+      "fav": "home",
+      "covered": "home"
+     },
+     "total": {
+      "line": 226.5,
+      "pts": 216,
+      "diff": -10.5
+     },
+     "ml": {
+      "away": 200,
+      "home": -212,
+      "dog": "away",
+      "winner": "home"
+     },
+     "first": {
+      "seg": "1st Quarter",
+      "sc": [
+       24,
+       33
+      ],
+      "su": "L",
+      "ats": "L",
+      "tot": "U"
+     },
+     "halves": [
+      [
+       41,
+       60
+      ],
+      [
+       44,
+       71
+      ]
+     ]
+    },
+    {
+     "an": "76ers",
+     "hn": "Lakers",
+     "as": 126,
+     "hs": 104,
+     "note": null,
+     "tags": [
+      "easy"
+     ],
+     "spread": {
+      "away_line": 1.5,
+      "cover": 23.5,
+      "fav": "home",
+      "covered": "away"
+     },
+     "total": {
+      "line": 218.5,
+      "pts": 230,
+      "diff": 11.5
+     },
+     "ml": {
+      "away": 115,
+      "home": -120,
+      "dog": "away",
+      "winner": "away"
+     },
+     "first": {
+      "seg": "1st Quarter",
+      "sc": [
+       26,
+       39
+      ],
+      "su": "L",
+      "ats": "L",
+      "tot": "O"
+     },
+     "halves": [
+      [
+       63,
+       61
+      ],
+      [
+       63,
+       43
+      ]
+     ]
+    },
+    {
+     "an": "Thunder",
+     "hn": "Timberwolves",
+     "as": 114,
+     "hs": 107,
+     "note": null,
+     "tags": [
+      "dog"
+     ],
+     "spread": {
+      "away_line": 4.5,
+      "cover": 11.5,
+      "fav": "home",
+      "covered": "away"
+     },
+     "total": {
+      "line": 223.5,
+      "pts": 221,
+      "diff": -2.5
+     },
+     "ml": {
+      "away": 156,
+      "home": -170,
+      "dog": "away",
+      "winner": "away"
+     },
+     "first": {
+      "seg": "1st Quarter",
+      "sc": [
+       26,
+       35
+      ],
+      "su": "L",
+      "ats": "L",
+      "tot": "O"
+     },
+     "halves": [
+      [
+       52,
+       56
+      ],
+      [
+       62,
+       51
+      ]
+     ]
+    }
+   ],
+   "results_tries": 1
+  },
+  "nfl": {
+   "sport": "nfl",
+   "label": "NFL",
+   "summary": {
+    "games": 3,
+    "favorites_ats": "2-1",
+    "overs": "0-3",
+    "dogs_straight_up": "0-3",
+    "first_segment": "1st Quarter",
+    "say_it": [
+     "Favorites 2-1 ATS (67%)",
+     "Under 3-0 (100%)",
+     "Favorites (ML) 3-0 (100%)"
+    ]
+   },
+   "boxes": {
+    "easy": [],
+    "beats": [],
+    "dogs": [],
+    "totals": [],
+    "swings": [
+     {
+      "away": "buf",
+      "home": "den",
+      "matchup": "Bills at Broncos",
+      "text": "16 points in the 1st half, 28 in the 2nd",
+      "pill": [
+       "over",
+       "2nd half up"
+      ],
+      "side": null,
+      "note": null
+     }
+    ],
+    "late": []
+   },
+   "leaders": [],
+   "results": [
+    {
+     "k": "1q",
+     "name": "1st Quarter",
+     "rows": [
+      {
+       "label": "Home (ML)",
+       "rec": "1-1-1",
+       "pct": 0.5,
+       "u": -0.31,
+       "n": 3
+      },
+      {
+       "label": "Favorites (ML)",
+       "rec": "1-1-1",
+       "pct": 0.5,
+       "u": -0.31,
+       "n": 3
+      },
+      {
+       "label": "Favorites (ATS)",
+       "rec": "1-2-0",
+       "pct": 0.3333333333333333,
+       "u": -0.85,
+       "n": 3
+      },
+      {
+       "label": "Over/Under",
+       "rec": "1-2-0",
+       "pct": 0.3333333333333333,
+       "u": -0.73,
+       "n": 3
+      }
+     ]
+    },
+    {
+     "k": "1h",
+     "name": "1st Half",
+     "rows": [
+      {
+       "label": "Home (ML)",
+       "rec": "0-2-1",
+       "pct": 0.0,
+       "u": -2.0,
+       "n": 3
+      },
+      {
+       "label": "Favorites (ML)",
+       "rec": "1-1-1",
+       "pct": 0.5,
+       "u": -0.39,
+       "n": 3
+      },
+      {
+       "label": "Favorites (ATS)",
+       "rec": "1-2-0",
+       "pct": 0.3333333333333333,
+       "u": -1.14,
+       "n": 3
+      },
+      {
+       "label": "Over/Under",
+       "rec": "1-2-0",
+       "pct": 0.3333333333333333,
+       "u": -1.0,
+       "n": 3
+      }
+     ]
+    },
+    {
+     "k": "game",
+     "name": "Game",
+     "rows": [
+      {
+       "label": "Home (ML)",
+       "rec": "2-1-0",
+       "pct": 0.6666666666666666,
+       "u": 0.08,
+       "n": 3
+      },
+      {
+       "label": "Favorites (ML)",
+       "rec": "3-0-0",
+       "pct": 1.0,
+       "u": 1.68,
+       "n": 3
+      },
+      {
+       "label": "Favorites (ATS)",
+       "rec": "2-1-0",
+       "pct": 0.6666666666666666,
+       "u": 0.82,
+       "n": 3
+      },
+      {
+       "label": "Over/Under",
+       "rec": "0-3-0",
+       "pct": 0.0,
+       "u": -3.0,
+       "n": 3
+      }
+     ]
+    }
+   ],
+   "board": [
+    {
+     "segment": "1st Quarter",
+     "records": [
+      "Favorites (ML) 1-1 (50%)",
+      "Underdogs 2-1 ATS (67%)",
+      "Under 2-1 (67%)"
+     ]
+    },
+    {
+     "segment": "1st Half",
+     "records": [
+      "Favorites (ML) 1-1 (50%)",
+      "Underdogs 2-1 ATS (67%)",
+      "Under 2-1 (67%)"
+     ]
+    },
+    {
+     "segment": "Game",
+     "records": [
+      "Favorites (ML) 3-0 (100%)",
+      "Favorites 2-1 ATS (67%)",
+      "Under 3-0 (100%)"
+     ]
+    }
+   ],
+   "best_market": {
+    "what": "Game: Favorites (ML) 3-0 (100%), +1.68 units, the most profitable market of the night"
+   },
+   "links": {
+    "Packers": "/nfl/teams/gb/",
+    "Bears": "/nfl/teams/chi/",
+    "Bills": "/nfl/teams/buf/",
+    "Broncos": "/nfl/teams/den/",
+    "Rams": "/nfl/teams/lar/",
+    "Seahawks": "/nfl/teams/sea/"
+   },
+   "pairings": {
+    "Favorite + Under": [
+     "Bills",
+     "Seahawks"
+    ],
+    "Dog + Under": [
+     "Packers"
+    ]
+   },
+   "day_of_week": [],
+   "prior_day": {
+    "games": 1,
+    "favorites_ats": "0-1",
+    "overs": "0-1",
+    "dogs_straight_up": "0-1",
+    "first_segment": "1st Quarter",
+    "say_it": [
+     "Underdogs 1-0 ATS (100%)",
+     "Under 1-0 (100%)",
+     "Favorites (ML) 1-0 (100%)"
+    ],
+    "day": "Thursday"
+   },
+   "named_night": null,
+   "segments": {
+    "boat_races": [],
+    "best_boat": null,
+    "came_up_short": [],
+    "collapses": [],
+    "surges": [],
+    "first_segment_winner_lost": [
+     {
+      "won_first": "Rams",
+      "first": "7-3",
+      "lost_game": true
+     }
+    ]
+   },
+   "games": [
+    {
+     "an": "Packers",
+     "hn": "Bears",
+     "as": 19,
+     "hs": 21,
+     "note": null,
+     "tags": [
+      "beat_spread"
+     ],
+     "spread": {
+      "away_line": 3.0,
+      "cover": 1.0,
+      "fav": "home",
+      "covered": "away"
+     },
+     "total": {
+      "line": 47.5,
+      "pts": 40,
+      "diff": -7.5
+     },
+     "ml": {
+      "away": 160,
+      "home": -176,
+      "dog": "away",
+      "winner": "home"
+     },
+     "first": {
+      "seg": "1st Quarter",
+      "sc": [
+       0,
+       7
+      ],
+      "su": "L",
+      "ats": "L",
+      "tot": "U"
+     },
+     "halves": [
+      [
+       10,
+       7
+      ],
+      [
+       9,
+       14
+      ]
+     ]
+    },
+    {
+     "an": "Bills",
+     "hn": "Broncos",
+     "as": 24,
+     "hs": 20,
+     "note": null,
+     "tags": [
+      "beat_spread",
+      "half_flip"
+     ],
+     "spread": {
+      "away_line": -3.0,
+      "cover": 1.0,
+      "fav": "away",
+      "covered": "away"
+     },
+     "total": {
+      "line": 53.0,
+      "pts": 44,
+      "diff": -9.0
+     },
+     "ml": {
+      "away": -168,
+      "home": 150,
+      "dog": "home",
+      "winner": "away"
+     },
+     "first": {
+      "seg": "1st Quarter",
+      "sc": [
+       3,
+       3
+      ],
+      "su": "T",
+      "ats": "L",
+      "tot": "U"
+     },
+     "halves": [
+      [
+       10,
+       6
+      ],
+      [
+       14,
+       14
+      ]
+     ]
+    }
+   ],
+   "results_tries": 1
+  }
+ },
+ "hot": {
+  "w": 9,
+  "l": 2,
+  "p": 0,
+  "u": 6.36,
+  "sport": "ncaab",
+  "angle": [
+   "game",
+   "total",
+   "hi"
+  ],
+  "name": "College Basketball Game Overs",
+  "window": 2,
+  "label": "Last 5 days"
+ },
+ "made": "2026-12-26T06:29Z",
+ "drafted": {
+  "model": "claude-opus-5-5",
+  "at": "2026-12-26T06:29Z"
+ },
+ "published": "2026-12-26T06:29Z"
+}

@@ -379,13 +379,14 @@
    "sel": "away",
    "sport": "nba",
    "start": "2026-12-26T03:30Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Rider",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "nba|401909451|1q|ats|home": {
    "against": 0,
