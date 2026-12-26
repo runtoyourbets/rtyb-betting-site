@@ -1,0 +1,62 @@
+{
+ "id": "nba-2026-12-26-hornets-vs-hawks",
+ "sport": "nba",
+ "game": "401910188",
+ "date": "2026-12-26",
+ "away": "cha",
+ "home": "atl",
+ "start": "2026-12-26T20:30Z",
+ "status": "draft",
+ "headline": "Hornets vs Hawks Best Bets, Picks & Predictions: 1st Quarter & 1st Half (Dec 26)",
+ "dek": "Hornets vs Hawks on Saturday: Atlanta is off a 27-point win with San Antonio next, and the Hawks have lost the 1st quarter in 9 of 10 as home favorites.",
+ "summary": [
+  "The Hornets visit the Hawks on Saturday at 3:30 PM ET. Atlanta is off a 27-point win and plays in San Antonio tomorrow.",
+  "Key number: the Hawks have lost the 1st quarter in 9 of 10 games as home favorites this season.",
+  "Expect Charlotte to come out ready and Atlanta to need a while to get going."
+ ],
+ "take": "This one is all about the spot.\n\nCharlotte is here on a business trip. The Hornets have won 6 of their last 7, and they just went into Orlando and won by 15. They've also led at the half in 6 straight games. This team is showing up ready to play right now.\n\nAtlanta might be a little too relaxed. The Hawks hung 80 on Detroit in the 1st half Wednesday and won by 27. Then they had a couple of days off for Christmas, and tomorrow they're in San Antonio to play the Spurs. So you've got a blowout behind them, a big game ahead of them, and Charlotte on a Saturday afternoon in between. That's an easy one to sleep on.\n\nAnd the Hawks don't start fast at home anyway. They've been a home favorite 10 times this season and lost the 1st quarter in 9 of them. That's a team that figures it out later.\n\nI don't want to wait around for later. Atlanta has beaten Charlotte twice this year, and the Hawks may wake up and win this one too. But the last time the Hornets were in this building, they led at the half. We're catching the Hawks flat, early, and getting points to do it. Give me Charlotte out of the blocks.",
+ "angle": "### The letdown spot\n\nTeams that won their last game by 25 or more and are favored in the next one have been a bad bet this season. They're **8-25** against the spread, 11-22 on the 1st half spread and 10-23 on the 1st quarter spread. At home, they're 5-15 on the 1st half spread. Atlanta is in that spot today.\n\n### How the 1st quarter plays\n\nThe Hawks are 10-19 on the 1st quarter spread this season and 3-11 at home. As home favorites, they're 1-9. Charlotte is 16-13 on the 1st quarter spread and 8-4 on the road.\n\n### How the 1st half plays\n\nCharlotte has covered 4 straight 1st halves and is 18-11 on the season. As a road underdog, it's 6-2. Atlanta is 4-10 on the 1st half spread at home.\n\n### What's working against us\n\nAtlanta won both meetings this season, one of them by 47. Charlotte is short-handed and has covered just 4 of its last 10 1st quarters. The Hornets also have a game tomorrow, in Miami. And the letdown spot is only 33 games, so it's a trend, not a guarantee.",
+ "bets": [
+  {
+   "seg": "1q",
+   "mk": "ats",
+   "side": "away",
+   "line": 1.5,
+   "price": -115,
+   "u": 1
+  },
+  {
+   "seg": "1h",
+   "mk": "ats",
+   "side": "away",
+   "line": 2.5,
+   "price": -112,
+   "u": 1
+  }
+ ],
+ "bf_off": [],
+ "image": null,
+ "go_live": null,
+ "show": "kickoff",
+ "pin": false,
+ "team_pages": true,
+ "published": null,
+ "updated": "2026-12-26T13:02:50Z",
+ "drafted": {
+  "model": "claude-opus-5-6",
+  "at": "2026-12-26T13:02:50Z",
+  "bets": [
+   {
+    "seg": "1q",
+    "mk": "ats",
+    "side": "away"
+   },
+   {
+    "seg": "1h",
+    "mk": "ats",
+    "side": "away"
+   }
+  ]
+ },
+ "author": "cd"
+}
