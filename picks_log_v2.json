@@ -35379,6 +35379,55 @@
    ],
    "tier": "B"
   },
+  "ncaaf|401874418|game|ml|away": {
+   "against": 0,
+   "agree": 3,
+   "align": "Aligned",
+   "away": "james-madison-dukes",
+   "close": {
+    "line": null,
+    "price": -400
+   },
+   "clv": 0.1367,
+   "date": "2026-12-26",
+   "evidence": [
+    "E5",
+    "E1",
+    "E4"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401874418",
+   "home": "pittsburgh-panthers",
+   "id": "ncaaf|401874418|game|ml|away",
+   "line": null,
+   "lines": [
+    "League: Back road favorites 71% (202-84) +2.43u",
+    "JMU GAME ml, leans W 9 of 12",
+    "PITT GAME ml, 3 straight L"
+   ],
+   "mkt": "ml",
+   "net": 4,
+   "other": null,
+   "pick": "JMU Game ML",
+   "posted": "2026-12-20T05:07Z",
+   "price": -197,
+   "says": [
+    "League trend: backing road favorites is 202-84 (71%) this season.",
+    "JMU has won in 9 of 12 this season.",
+    "PITT has lost 3 straight games."
+   ],
+   "seg": "game",
+   "sel": "away",
+   "sport": "ncaaf",
+   "start": "2026-12-26T19:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider"
+   ],
+   "tier": "B"
+  },
   "ncaaf|401915245|game|total|hi": {
    "against": 1,
    "agree": 4,

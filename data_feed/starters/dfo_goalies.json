@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-26T18:32Z",
+ "fetched": "2026-12-26T18:55Z",
  "days": {
   "2026-12-26": [
    {
@@ -8,9 +8,9 @@
     "start": "2026-12-26T23:00:00.000Z",
     "ag": {
      "name": "Andrei Vasilevskiy",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "likely",
+     "news": "Vasilevskiy is expected to play in Florida on Saturday.",
+     "src": "Eduardo Encina"
     },
     "hg": {
      "name": "Jacob Markstrom",
