@@ -1,7 +1,6 @@
 {
- "fetched": "2026-12-26T04:43Z",
+ "fetched": "2026-12-26T05:03Z",
  "days": {
-  "2026-12-25": [],
   "2026-12-26": [
    {
     "away": "TB",
@@ -185,6 +184,127 @@
     },
     "hg": {
      "name": "Dustin Wolf",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   }
+  ],
+  "2026-12-27": [
+   {
+    "away": "PHI",
+    "home": "CHI",
+    "start": "2026-12-27T20:00:00.000Z",
+    "ag": {
+     "name": "Joseph Woll",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Drew Commesso",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
+    "away": "NYR",
+    "home": "STL",
+    "start": "2026-12-27T22:00:00.000Z",
+    "ag": {
+     "name": "Joonas Korpisalo",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Joel Hofer",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
+    "away": "EDM",
+    "home": "CBJ",
+    "start": "2026-12-27T23:00:00.000Z",
+    "ag": {
+     "name": "Devon Levi",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Jet Greaves",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
+    "away": "BOS",
+    "home": "NJ",
+    "start": "2026-12-28T00:00:00.000Z",
+    "ag": {
+     "name": "Jeremy Swayman",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Connor Hellebuyck",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
+    "away": "DAL",
+    "home": "MTL",
+    "start": "2026-12-28T00:00:00.000Z",
+    "ag": {
+     "name": "Jake Oettinger",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Jakub Dobes",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
+    "away": "OTT",
+    "home": "NYI",
+    "start": "2026-12-28T00:00:00.000Z",
+    "ag": {
+     "name": "Linus Ullmark",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Semyon Varlamov",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
+    "away": "COL",
+    "home": "ANH",
+    "start": "2026-12-28T01:00:00.000Z",
+    "ag": {
+     "name": "Scott Wedgewood",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Ville Husso",
      "status": "projected",
      "news": null,
      "src": null

@@ -2024,5 +2024,52 @@
    "start": "2026-12-27T21:25Z",
    "trend": "SF has won the 1st half"
   }
+ },
+ "2026-12-26": {
+  "all": {
+   "away": "NYI",
+   "chip": "BOS OVER 1.5 1P · 28 OF 37",
+   "home": "BOS",
+   "id": "2026020602",
+   "sport": "nhl",
+   "start": "2026-12-27T00:00:00Z",
+   "trend": "BOS has gone Over 1.5"
+  },
+  "nba": {
+   "away": "det",
+   "chip": "BACK ROAD FAVORITES · GAME ML · 68% (130-61)",
+   "home": "chi",
+   "id": "401910192",
+   "sport": "nba",
+   "start": "2026-12-27T01:00Z",
+   "trend": "Back road favorites (Game ML)"
+  },
+  "ncaaf": {
+   "away": "east-carolina-pirates",
+   "chip": "ECU UNDER 1Q TOTAL · 11 OF 12",
+   "home": "south-carolina-gamecocks",
+   "id": "401874424",
+   "sport": "ncaaf",
+   "start": "2026-12-29T19:00Z",
+   "trend": "ECU has gone Under the 1st quarter total"
+  },
+  "nfl": {
+   "away": "sf",
+   "chip": "SF WON 1H · 12 OF 14",
+   "home": "kc",
+   "id": "401873153",
+   "sport": "nfl",
+   "start": "2026-12-27T21:25Z",
+   "trend": "SF has won the 1st half"
+  },
+  "nhl": {
+   "away": "NYI",
+   "chip": "BOS OVER 1.5 1P · 28 OF 37",
+   "home": "BOS",
+   "id": "2026020602",
+   "sport": "nhl",
+   "start": "2026-12-27T00:00:00Z",
+   "trend": "BOS has gone Over 1.5"
+  }
  }
 }
