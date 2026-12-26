@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-26T18:55Z",
+ "fetched": "2026-12-26T19:13Z",
  "days": {
   "2026-12-26": [
    {
@@ -25,9 +25,9 @@
     "start": "2026-12-27T00:00:00.000Z",
     "ag": {
      "name": "Stuart Skinner",
-     "status": "likely",
-     "news": "Skinner is expected to start in Minnesota on Saturday.",
-     "src": "Winnipeg Jets"
+     "status": "confirmed",
+     "news": "Skinner will start in Minnesota on Saturday.",
+     "src": "Winnipeg Free Press"
     },
     "hg": {
      "name": "Jesper Wallstedt",
@@ -150,9 +150,9 @@
     },
     "hg": {
      "name": "Alex Nedeljkovic",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Nedeljkovic will start vs. Vegas on Saturday.",
+     "src": "Max Miller"
     }
    },
    {
