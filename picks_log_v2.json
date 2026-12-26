@@ -212,9 +212,121 @@
    "sel": "home",
    "sport": "nba",
    "start": "2026-12-25T22:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "B",
+   "units": -1.0
+  },
+  "nba|401909100|1q|total|hi": {
+   "against": 2,
+   "agree": 5,
+   "align": "Mixed",
+   "away": "okc",
+   "close": {
+    "line": 55.5,
+    "price": -102
+   },
+   "clv": -0.0143,
+   "clv_line": 1.0,
+   "date": "2026-12-25",
+   "evidence": [
+    "E4",
+    "E1",
+    "E6",
+    "E3",
+    "E8"
+   ],
+   "evidence_against": [
+    "E5"
+   ],
+   "for": 6,
+   "game": "401909100",
+   "home": "min",
+   "id": "nba|401909100|1q|total|hi",
+   "line": 54.5,
+   "lines": [
+    "MIN 1Q total, 6 straight O",
+    "OKC 1Q total, leans O 18 of 30",
+    "OKC 1Q total, Away 12-5"
+   ],
+   "mkt": "total",
+   "net": 4,
+   "other": "League trend: divisional games have gone Under, 58-30 (66%) this season.",
+   "pick": "1Q Over 54.5",
+   "posted": "2026-12-25T23:15Z",
+   "price": -108,
+   "says": [
+    "MIN has gone Over in 6 straight 1st quarters.",
+    "OKC has gone Over in the 1st quarter in 18 of 30 this season.",
+    "MIN has gone Over in the 1st quarter in 7 of its last 10 (70%).",
+    "OKC has gone Over in the 1st quarter in 12 of 17 on the road.",
+    "Season scoring averages project 56.6 in the 1st quarter, against a total of 54.5."
+   ],
+   "seg": "1q",
+   "sel": "hi",
+   "sport": "nba",
+   "start": "2026-12-26T01:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Rider",
+    "Hot",
+    "Road Weary"
+   ],
+   "tier": "B"
+  },
+  "nba|401909100|game|ats|away": {
+   "against": 1,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "okc",
+   "close": {
+    "line": 4.5,
+    "price": -110
+   },
+   "clv": 0.0,
+   "clv_line": 1.0,
+   "date": "2026-12-25",
+   "evidence": [
+    "E4",
+    "E5",
+    "E3"
+   ],
+   "evidence_against": [
+    "E1"
+   ],
+   "for": 5,
+   "game": "401909100",
+   "home": "min",
+   "id": "nba|401909100|game|ats|away",
+   "line": 5.5,
+   "lines": [
+    "MIN GAME ats, 5 straight L",
+    "League: Back road underdogs 56% (148-115) +23.59u",
+    "MIN GAME ats, Last 10 20% (2-8) +5.52u"
+   ],
+   "mkt": "ats",
+   "net": 4,
+   "other": "OKC has failed to cover in 18 of 30 this season.",
+   "pick": "OKC Game Spread +5.5",
+   "posted": "2026-12-25T05:19Z",
+   "price": -110,
+   "says": [
+    "MIN has failed to cover 5 straight.",
+    "League trend: backing road underdogs is 148-115 (56%) this season.",
+    "MIN has covered in just 2 of its last 10 (20%)."
+   ],
+   "seg": "game",
+   "sel": "away",
+   "sport": "nba",
+   "start": "2026-12-26T01:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
     "Rider",
     "Hot"
    ],
@@ -37948,11 +38060,113 @@
    "sel": "hi",
    "sport": "nfl",
    "start": "2026-12-25T21:30Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Over",
     "Rider",
     "Due"
+   ],
+   "tier": "B",
+   "units": -1.0
+  },
+  "nfl|401873143|game|ml|home": {
+   "against": 0,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "lar",
+   "close": {
+    "line": null,
+    "price": -195
+   },
+   "clv": -0.036,
+   "date": "2026-12-25",
+   "evidence": [
+    "E5",
+    "E1",
+    "E6"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401873143",
+   "home": "sea",
+   "id": "nfl|401873143|game|ml|home",
+   "line": null,
+   "lines": [
+    "League: Back big favorites 73% (117-44) +2.89u",
+    "SEA GAME ml, leans W 8 of 13",
+    "SEA GAME ml, Home 6-2"
+   ],
+   "mkt": "ml",
+   "net": 4,
+   "other": null,
+   "pick": "SEA Game ML",
+   "posted": "2026-12-19T05:05Z",
+   "price": -230,
+   "says": [
+    "League trend: backing big favorites is 117-44 (73%) this season.",
+    "SEA has won in 8 of 13 this season.",
+    "SEA has won in 6 of 8 at home."
+   ],
+   "seg": "game",
+   "sel": "home",
+   "sport": "nfl",
+   "start": "2026-12-26T01:15Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Home Cooking"
+   ],
+   "tier": "B"
+  },
+  "nfl|401873143|game|total|lo": {
+   "against": 0,
+   "agree": 4,
+   "align": "Aligned",
+   "away": "lar",
+   "close": {
+    "line": 38.5,
+    "price": -105
+   },
+   "clv": 0.0072,
+   "clv_line": 2.0,
+   "date": "2026-12-25",
+   "evidence": [
+    "E1",
+    "E4",
+    "E1",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401873143",
+   "home": "sea",
+   "id": "nfl|401873143|game|total|lo",
+   "line": 40.5,
+   "lines": [
+    "LAR GAME total, leans U 8 of 13",
+    "LAR GAME total, 3 straight U",
+    "SEA GAME total, leans U 8 of 13"
+   ],
+   "mkt": "total",
+   "net": 4,
+   "other": null,
+   "pick": "Game Under 40.5",
+   "posted": "2026-12-19T05:05Z",
+   "price": -102,
+   "says": [
+    "LAR has gone Under in 8 of 13 this season.",
+    "SEA has gone Under in 8 of 13 this season.",
+    "Matchup: both teams lean Under (Lockdown).",
+    "LAR has gone Under in 3 straight games."
+   ],
+   "seg": "game",
+   "sel": "lo",
+   "sport": "nfl",
+   "start": "2026-12-26T01:15Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Rider"
    ],
    "tier": "B"
   },
