@@ -11558,6 +11558,112 @@
    ],
    "tier": "B"
   },
+  "nba|401910190|1h|total|lo": {
+   "against": 0,
+   "agree": 5,
+   "align": "Aligned",
+   "away": "no",
+   "close": {
+    "line": 114.5,
+    "price": -109
+   },
+   "clv": -0.0239,
+   "clv_line": 2.0,
+   "date": "2026-12-26",
+   "evidence": [
+    "E1",
+    "E3",
+    "E3",
+    "E4",
+    "E8"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401910190",
+   "home": "bkn",
+   "id": "nba|401910190|1h|total|lo",
+   "line": 116.5,
+   "lines": [
+    "NO 1H total, leans U 20 of 32",
+    "NO 1H total, Last 10 70% (7-3) +3.61u",
+    "BKN 1H total, Last 10 80% (8-2) +5.41u"
+   ],
+   "mkt": "total",
+   "net": 5,
+   "other": null,
+   "pick": "1H Under 116.5",
+   "posted": "2026-12-26T07:16Z",
+   "price": -120,
+   "says": [
+    "NO has gone Under in the 1st half in 20 of 32 this season.",
+    "NO has gone Under in the 1st half in 7 of its last 10 (70%).",
+    "BKN has gone Under in the 1st half in 8 of its last 10 (80%).",
+    "BKN has gone Under in 4 straight 1st halfs.",
+    "Season scoring averages project 113.3 in the 1st half, against a total of 116.5."
+   ],
+   "seg": "1h",
+   "sel": "lo",
+   "sport": "nba",
+   "start": "2026-12-26T23:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "nba|401910190|game|ml|home": {
+   "against": 1,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "no",
+   "close": {
+    "line": null,
+    "price": -134
+   },
+   "clv": 0.0074,
+   "date": "2026-12-26",
+   "evidence": [
+    "E4",
+    "E5",
+    "E1"
+   ],
+   "evidence_against": [
+    "E1"
+   ],
+   "for": 5,
+   "game": "401910190",
+   "home": "bkn",
+   "id": "nba|401910190|game|ml|home",
+   "line": null,
+   "lines": [
+    "NO GAME ml, 6 straight L",
+    "League: Fade teams off a blowout 65% (111-60) +11.85u",
+    "NO GAME ml, leans L 24 of 32"
+   ],
+   "mkt": "ml",
+   "net": 4,
+   "other": "BKN has lost in 19 of 30 this season.",
+   "pick": "BKN Game ML",
+   "posted": "2026-12-26T05:19Z",
+   "price": -130,
+   "says": [
+    "NO has lost 6 straight games.",
+    "League trend: fading teams off a blowout is 111-60 (65%) this season.",
+    "NO has lost in 24 of 32 this season."
+   ],
+   "seg": "game",
+   "sel": "home",
+   "sport": "nba",
+   "start": "2026-12-26T23:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider"
+   ],
+   "tier": "B"
+  },
   "nba|401937079|1h|ats|away": {
    "against": 0,
    "agree": 3,
@@ -35634,12 +35740,13 @@
    "sel": "away",
    "sport": "ncaaf",
    "start": "2026-12-26T19:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.5076
   },
   "ncaaf|401915245|game|total|hi": {
    "against": 1,
@@ -54309,6 +54416,117 @@
    ],
    "tier": "A",
    "units": 0.4255
+  },
+  "nhl|2026020601|1p|total|hi": {
+   "against": 0,
+   "agree": 7,
+   "align": "Aligned",
+   "away": "TB",
+   "close": {
+    "line": 1.5,
+    "price": -125
+   },
+   "clv": 0.004,
+   "clv_line": 0.0,
+   "date": "2026-12-26",
+   "evidence": [
+    "E1",
+    "E6",
+    "E1",
+    "E3",
+    "E4",
+    "E6",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 7,
+   "game": "2026020601",
+   "home": "FLA",
+   "id": "nhl|2026020601|1p|total|hi",
+   "line": 1.5,
+   "lines": [
+    "TB 1P total, leans O 23 of 37",
+    "TB 1P total, Away 13-5",
+    "FLA 1P total, leans O 24 of 37"
+   ],
+   "mkt": "total",
+   "net": 7,
+   "other": null,
+   "pick": "1P Over 1.5",
+   "posted": "2026-12-26T05:19Z",
+   "price": -123,
+   "says": [
+    "TB has gone Over in the 1st period in 23 of 37 this season.",
+    "FLA has gone Over in the 1st period in 24 of 37 this season.",
+    "Matchup: both teams lean Over in the 1st period (Fireworks).",
+    "FLA has gone Over in the 1st period in 8 of its last 10 (80%).",
+    "FLA has gone Over in 3 straight 1st periods.",
+    "TB has gone Over in the 1st period in 13 of 18 on the road.",
+    "FLA has gone Over in the 1st period in 11 of 15 at home."
+   ],
+   "seg": "1p",
+   "sel": "hi",
+   "sport": "nhl",
+   "start": "2026-12-26T23:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Rider",
+    "Hot",
+    "Home Cooking",
+    "Road Weary"
+   ],
+   "tier": "A"
+  },
+  "nhl|2026020601|game|ml|home": {
+   "against": 0,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "TB",
+   "close": {
+    "line": null,
+    "price": 102
+   },
+   "clv": -0.0504,
+   "date": "2026-12-26",
+   "evidence": [
+    "E5",
+    "E3",
+    "E7"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "2026020601",
+   "home": "FLA",
+   "id": "nhl|2026020601|game|ml|home",
+   "line": null,
+   "lines": [
+    "League: Back small favorites 58% (171-126) +9.19u",
+    "TB GAME ml, Last 10 30% (3-7) +5.79u",
+    "Due: league GAME ml fav 50% lately vs 61% season"
+   ],
+   "mkt": "ml",
+   "net": 4,
+   "other": null,
+   "pick": "FLA Game ML",
+   "posted": "2026-12-26T05:19Z",
+   "price": -120,
+   "says": [
+    "League trend: backing small favorites is 171-126 (58%) this season.",
+    "TB has won in just 3 of its last 10 (30%).",
+    "Due: league-wide, full-game favorites have hit 50% over the last 7 days, against 61% on the season."
+   ],
+   "seg": "game",
+   "sel": "home",
+   "sport": "nhl",
+   "start": "2026-12-26T23:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Hot",
+    "Due"
+   ],
+   "tier": "B"
   }
  },
  "v": 2
