@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-26T16:12Z",
+ "fetched": "2026-12-26T16:33Z",
  "days": {
   "2026-12-26": [
    {
@@ -31,9 +31,9 @@
     },
     "hg": {
      "name": "Jesper Wallstedt",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Wallstedt will start Saturday vs. Winnipeg.",
+     "src": "Michael Russo"
     }
    },
    {
@@ -76,9 +76,9 @@
     "start": "2026-12-27T00:00:00.000Z",
     "ag": {
      "name": "Anthony Stolarz",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "likely",
+     "news": "Stolarz is expected to start in Montreal on Saturday.",
+     "src": "David Alter"
     },
     "hg": {
      "name": "Jakub Dobes",
