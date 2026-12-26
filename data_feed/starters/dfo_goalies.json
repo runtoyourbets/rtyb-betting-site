@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-26T15:23Z",
+ "fetched": "2026-12-26T15:43Z",
  "days": {
   "2026-12-26": [
    {
@@ -14,9 +14,9 @@
     },
     "hg": {
      "name": "Jacob Markstrom",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Markstrom will start Saturday vs. Tampa Bay.",
+     "src": "Florida Panthers"
     }
    },
    {
@@ -65,9 +65,9 @@
     },
     "hg": {
      "name": "Colten Ellis",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "likely",
+     "news": "Ellis is expected to start Saturday vs. New Jersey.",
+     "src": "Rachel Lenzi"
     }
    },
    {
@@ -99,9 +99,9 @@
     },
     "hg": {
      "name": "Pyotr Kochetkov",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "likely",
+     "news": "Kochetkov is expected to start Saturday vs. Pittsburgh.",
+     "src": "Walt Ruff"
     }
    },
    {
@@ -115,10 +115,10 @@
      "src": null
     },
     "hg": {
-     "name": "Michael DiPietro",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "name": "Jeremy Swayman",
+     "status": "likely",
+     "news": "Swaymam is expected to start on Saturday vs. NYI.",
+     "src": "Steve Conroy"
     }
    },
    {
