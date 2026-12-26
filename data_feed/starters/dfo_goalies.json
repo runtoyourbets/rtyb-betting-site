@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-26T15:43Z",
+ "fetched": "2026-12-26T16:12Z",
  "days": {
   "2026-12-26": [
    {
@@ -48,9 +48,9 @@
     },
     "hg": {
      "name": "Juuse Saros",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "likely",
+     "news": "Saros is expected to start Saturday vs. Detroit.",
+     "src": "Max Herz"
     }
    },
    {
@@ -82,9 +82,9 @@
     },
     "hg": {
      "name": "Jakub Dobes",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Dobes will start Saturday in Toronto.",
+     "src": "Eric Engels"
     }
    },
    {
@@ -115,10 +115,10 @@
      "src": null
     },
     "hg": {
-     "name": "Jeremy Swayman",
-     "status": "likely",
-     "news": "Swaymam is expected to start on Saturday vs. NYI.",
-     "src": "Steve Conroy"
+     "name": "Michael DiPietro",
+     "status": "confirmed",
+     "news": "DiPietro will start Saturday vs. NYI.",
+     "src": "Russ Macias"
     }
    },
    {
@@ -133,9 +133,9 @@
     },
     "hg": {
      "name": "Logan Thompson",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Thompson will start Saturday vs. Columbus.",
+     "src": "Sammi Silber"
     }
    },
    {
