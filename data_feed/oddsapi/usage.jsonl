@@ -188561,3 +188561,11 @@
 {"credits": 3, "endpoint": "/sports/americanfootball_ncaaf/events/68a4f15bd92b2fba6805710e62db9180/odds", "job": "live", "remaining": 1739682, "sport": "ncaaf", "time": "2026-12-26T20:07:16+00:00"}
 {"credits": 9, "endpoint": "/sports/americanfootball_ncaaf/events/91cd365f6b05c2b79cfade8a41549b89/odds", "job": "live", "remaining": 1739673, "sport": "ncaaf", "time": "2026-12-26T20:07:17+00:00"}
 {"credits": 3, "endpoint": "/sports/americanfootball_ncaaf/events/91cd365f6b05c2b79cfade8a41549b89/odds", "job": "live", "remaining": 1739670, "sport": "ncaaf", "time": "2026-12-26T20:07:17+00:00"}
+{"credits": 0, "endpoint": "/sports/basketball_nba/events", "job": "live", "remaining": 1739670, "sport": "nba", "time": "2026-12-26T20:26:12+00:00"}
+{"credits": 9, "endpoint": "/sports/basketball_nba/events/9309de3312832381732f0c61d63dbf50/odds", "job": "live", "remaining": 1739661, "sport": "nba", "time": "2026-12-26T20:26:12+00:00"}
+{"credits": 3, "endpoint": "/sports/basketball_nba/events/9309de3312832381732f0c61d63dbf50/odds", "job": "live", "remaining": 1739658, "sport": "nba", "time": "2026-12-26T20:26:12+00:00"}
+{"credits": 0, "endpoint": "/sports/americanfootball_ncaaf/events", "job": "live", "remaining": 1739658, "sport": "ncaaf", "time": "2026-12-26T20:26:13+00:00"}
+{"credits": 9, "endpoint": "/sports/americanfootball_ncaaf/events/81b0c9d71581164c4ad3a7649eb2eb90/odds", "job": "live", "remaining": 1739649, "sport": "ncaaf", "time": "2026-12-26T20:26:13+00:00"}
+{"credits": 3, "endpoint": "/sports/americanfootball_ncaaf/events/81b0c9d71581164c4ad3a7649eb2eb90/odds", "job": "live", "remaining": 1739646, "sport": "ncaaf", "time": "2026-12-26T20:26:13+00:00"}
+{"credits": 18, "endpoint": "/sports/americanfootball_ncaaf/events/366e07cb355b054b5747aa173e789f93/odds", "job": "live", "remaining": 1739628, "sport": "ncaaf", "time": "2026-12-26T20:26:14+00:00"}
+{"credits": 3, "endpoint": "/sports/americanfootball_ncaaf/events/366e07cb355b054b5747aa173e789f93/odds", "job": "live", "remaining": 1739625, "sport": "ncaaf", "time": "2026-12-26T20:26:14+00:00"}
