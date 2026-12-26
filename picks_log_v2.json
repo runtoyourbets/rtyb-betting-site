@@ -38642,6 +38642,61 @@
    "tier": "B",
    "units": 0.9804
   },
+  "nfl|401873145|1q|ats|home": {
+   "against": 1,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "cin",
+   "close": {
+    "line": 2.5,
+    "price": 113
+   },
+   "clv": -0.0207,
+   "clv_line": 0.0,
+   "date": "2026-12-26",
+   "evidence": [
+    "E1",
+    "E5",
+    "E4",
+    "E6"
+   ],
+   "evidence_against": [
+    "E1"
+   ],
+   "for": 6,
+   "game": "401873145",
+   "home": "ind",
+   "id": "nfl|401873145|1q|ats|home",
+   "line": 2.5,
+   "lines": [
+    "CIN 1Q ats, season badge 29% (4-10) +4.49u",
+    "League: Back home underdogs 59% (50-35) +7.72u",
+    "CIN 1Q ats, 3 straight L"
+   ],
+   "mkt": "ats",
+   "net": 5,
+   "other": "IND has failed to cover the 1st-quarter spread in 9 of 14 this season.",
+   "pick": "IND 1Q Spread +2.5",
+   "posted": "2026-12-21T01:17Z",
+   "price": 104,
+   "says": [
+    "CIN has covered the 1st-quarter spread in just 4 of 14 this season (29%).",
+    "League trend: backing home underdogs is 50-35 (59%) this season.",
+    "CIN has failed to cover 3 straight 1st-quarter spreads.",
+    "CIN has covered the 1st-quarter spread in just 1 of 8 on the road."
+   ],
+   "seg": "1q",
+   "sel": "home",
+   "sport": "nfl",
+   "start": "2026-12-26T21:30Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Rider",
+    "Road Weary"
+   ],
+   "tier": "B"
+  },
   "nhl|2026020436|game|total|lo": {
    "against": 1,
    "agree": 5,
