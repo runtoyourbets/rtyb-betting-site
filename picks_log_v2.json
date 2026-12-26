@@ -38166,12 +38166,13 @@
    "sel": "home",
    "sport": "nfl",
    "start": "2026-12-26T01:15Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Home Cooking"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.4348
   },
   "nfl|401873143|game|total|lo": {
    "against": 0,
@@ -38218,12 +38219,13 @@
    "sel": "lo",
    "sport": "nfl",
    "start": "2026-12-26T01:15Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Rider"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.9804
   },
   "nhl|2026020436|game|total|lo": {
    "against": 1,
