@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-27T17:31Z",
+ "fetched": "2026-12-27T17:57Z",
  "days": {
   "2026-12-27": [
    {
@@ -141,6 +141,23 @@
     }
    },
    {
+    "away": "SJ",
+    "home": "WPG",
+    "start": "2026-12-29T00:00:00.000Z",
+    "ag": {
+     "name": "Alex Nedeljkovic",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Stuart Skinner",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
     "away": "NSH",
     "home": "FLA",
     "start": "2026-12-29T00:00:00.000Z",
@@ -203,23 +220,6 @@
     },
     "hg": {
      "name": "Colten Ellis",
-     "status": "projected",
-     "news": null,
-     "src": null
-    }
-   },
-   {
-    "away": "SJ",
-    "home": "WPG",
-    "start": "2026-12-29T00:00:00.000Z",
-    "ag": {
-     "name": "Alex Nedeljkovic",
-     "status": "projected",
-     "news": null,
-     "src": null
-    },
-    "hg": {
-     "name": "Stuart Skinner",
      "status": "projected",
      "news": null,
      "src": null

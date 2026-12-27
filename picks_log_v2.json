@@ -38968,6 +38968,110 @@
    "tier": "B",
    "units": 1.04
   },
+  "nfl|401873146|1h|ats|away": {
+   "against": 0,
+   "agree": 3,
+   "align": "Aligned",
+   "away": "tb",
+   "close": {
+    "line": -1.5,
+    "price": -112
+   },
+   "clv": 0.0185,
+   "clv_line": 0.0,
+   "date": "2026-12-27",
+   "evidence": [
+    "E1",
+    "E4",
+    "E7"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401873146",
+   "home": "atl",
+   "id": "nfl|401873146|1h|ats|away",
+   "line": -1.5,
+   "lines": [
+    "ATL 1H ats, season badge 21% (3-11) +7.39u",
+    "ATL 1H ats, 9 straight L",
+    "Due: league 1H ats fav 40% lately vs 52% season"
+   ],
+   "mkt": "ats",
+   "net": 5,
+   "other": null,
+   "pick": "TB 1H Spread -1.5",
+   "posted": "2026-12-21T05:20Z",
+   "price": -104,
+   "says": [
+    "ATL has covered the 1st-half spread in just 3 of 14 this season (21%).",
+    "ATL has failed to cover 9 straight 1st-half spreads.",
+    "Due: league-wide, 1st half favorites have hit 40% last week, against 52% on the season."
+   ],
+   "seg": "1h",
+   "sel": "away",
+   "sport": "nfl",
+   "start": "2026-12-27T18:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider",
+    "Due"
+   ],
+   "tier": "B"
+  },
+  "nfl|401873146|1q|total|hi": {
+   "against": 1,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "tb",
+   "close": {
+    "line": 7.5,
+    "price": 120
+   },
+   "clv": -0.0381,
+   "clv_line": 0.0,
+   "date": "2026-12-27",
+   "evidence": [
+    "E1",
+    "E5",
+    "E7"
+   ],
+   "evidence_against": [
+    "E1"
+   ],
+   "for": 5,
+   "game": "401873146",
+   "home": "atl",
+   "id": "nfl|401873146|1q|total|hi",
+   "line": 7.5,
+   "lines": [
+    "ATL 1Q total, season badge 71% (10-4) +5.68u",
+    "League: Over: home underdog games 55% (46-38) +7.40u",
+    "Due: league 1Q total hi 33% lately vs 49% season"
+   ],
+   "mkt": "total",
+   "net": 4,
+   "other": "TB has gone Under in the 1st quarter in 9 of 14 this season.",
+   "pick": "1Q Over 7.5",
+   "posted": "2026-12-21T05:20Z",
+   "price": 103,
+   "says": [
+    "ATL has gone Over in the 1st quarter in 10 of 14 this season (71%).",
+    "League trend: home underdog games have gone Over, 46-38 (55%) this season.",
+    "Due: league-wide, 1st quarter Overs have hit 33% last week, against 49% on the season."
+   ],
+   "seg": "1q",
+   "sel": "hi",
+   "sport": "nfl",
+   "start": "2026-12-27T18:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Plus",
+    "Due"
+   ],
+   "tier": "B"
+  },
   "nfl|401873147|1h|total|lo": {
    "against": 3,
    "agree": 5,
@@ -39025,6 +39129,216 @@
    ],
    "tier": "B",
    "units": 0.9091
+  },
+  "nfl|401873148|game|total|hi": {
+   "against": 0,
+   "agree": 4,
+   "align": "Aligned",
+   "away": "ari",
+   "close": {
+    "line": 44.0,
+    "price": -110
+   },
+   "clv": 0.0,
+   "clv_line": -0.5,
+   "date": "2026-12-27",
+   "evidence": [
+    "E1",
+    "E4",
+    "E4",
+    "E8"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "401873148",
+   "home": "no",
+   "id": "nfl|401873148|game|total|hi",
+   "line": 44.5,
+   "lines": [
+    "ARI GAME total, season badge 71% (10-4) +5.38u",
+    "ARI GAME total, 5 straight O",
+    "NO GAME total, 3 straight O"
+   ],
+   "mkt": "total",
+   "net": 6,
+   "other": null,
+   "pick": "Game Over 44.5",
+   "posted": "2026-12-21T05:20Z",
+   "price": -110,
+   "says": [
+    "ARI has gone Over in 10 of 14 this season (71%).",
+    "ARI has gone Over in 5 straight games.",
+    "NO has gone Over in 3 straight games.",
+    "Season scoring averages project 49.1, against a total of 44.5."
+   ],
+   "seg": "game",
+   "sel": "hi",
+   "sport": "nfl",
+   "start": "2026-12-27T18:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Rider"
+   ],
+   "tier": "A"
+  },
+  "nfl|401873149|1q|total|hi": {
+   "against": 0,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "cle",
+   "close": {
+    "line": 7.5,
+    "price": 110
+   },
+   "clv": 0.0023,
+   "clv_line": 0.0,
+   "date": "2026-12-27",
+   "evidence": [
+    "E1",
+    "E7",
+    "E8"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401873149",
+   "home": "bal",
+   "id": "nfl|401873149|1q|total|hi",
+   "line": 7.5,
+   "lines": [
+    "BAL 1Q total, season badge 79% (11-3) +8.27u",
+    "Due: league 1Q total hi 33% lately vs 49% season",
+    "Projection 1Q 10.2 vs 7.5"
+   ],
+   "mkt": "total",
+   "net": 4,
+   "other": null,
+   "pick": "1Q Over 7.5",
+   "posted": "2026-12-21T05:20Z",
+   "price": 111,
+   "says": [
+    "BAL has gone Over in the 1st quarter in 11 of 14 this season (79%).",
+    "Due: league-wide, 1st quarter Overs have hit 33% last week, against 49% on the season.",
+    "Season scoring averages project 10.2 in the 1st quarter, against a total of 7.5."
+   ],
+   "seg": "1q",
+   "sel": "hi",
+   "sport": "nfl",
+   "start": "2026-12-27T18:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Plus",
+    "Due"
+   ],
+   "tier": "B"
+  },
+  "nfl|401873150|1h|ml|away": {
+   "against": 1,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "lac",
+   "close": {
+    "line": null,
+    "price": -175
+   },
+   "clv": 0.0,
+   "date": "2026-12-27",
+   "evidence": [
+    "E4",
+    "E5",
+    "E1"
+   ],
+   "evidence_against": [
+    "E1"
+   ],
+   "for": 5,
+   "game": "401873150",
+   "home": "mia",
+   "id": "nfl|401873150|1h|ml|away",
+   "line": null,
+   "lines": [
+    "MIA 1H ml, 7 straight L",
+    "League: Back big favorites 71% (101-42) +3.19u",
+    "MIA 1H ml, leans L 12 of 14"
+   ],
+   "mkt": "ml",
+   "net": 4,
+   "other": "LAC has lost the 1st half in 11 of 14 this season.",
+   "pick": "LAC 1H ML",
+   "posted": "2026-12-21T05:20Z",
+   "price": -175,
+   "says": [
+    "MIA has lost 7 straight 1st halfs.",
+    "League trend: backing big favorites is 101-42 (71%) this season.",
+    "MIA has lost the 1st half in 12 of 14 this season."
+   ],
+   "seg": "1h",
+   "sel": "away",
+   "sport": "nfl",
+   "start": "2026-12-27T18:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider"
+   ],
+   "tier": "B"
+  },
+  "nfl|401873151|1h|ats|home": {
+   "against": 2,
+   "agree": 4,
+   "align": "Split",
+   "away": "ne",
+   "close": {
+    "line": -0.5,
+    "price": -109
+   },
+   "clv": 0.0093,
+   "clv_line": -1.0,
+   "date": "2026-12-27",
+   "evidence": [
+    "E1",
+    "E4",
+    "E5",
+    "E7"
+   ],
+   "evidence_against": [
+    "E1",
+    "E4"
+   ],
+   "for": 7,
+   "game": "401873151",
+   "home": "nyj",
+   "id": "nfl|401873151|1h|ats|home",
+   "line": -1.5,
+   "lines": [
+    "NYJ 1H ats, season badge 79% (11-3) +6.98u",
+    "NYJ 1H ats, 7 straight W",
+    "League: Back home favorites 56% (75-58) +11.32u"
+   ],
+   "mkt": "ats",
+   "net": 5,
+   "other": "NE has covered the 1st-half spread in 8 of 13 this season.",
+   "pick": "NYJ 1H Spread -1.5",
+   "posted": "2026-12-21T05:20Z",
+   "price": -105,
+   "says": [
+    "NYJ has covered the 1st-half spread in 11 of 14 this season (79%).",
+    "NYJ has covered 7 straight 1st-half spreads.",
+    "League trend: backing home favorites is 75-58 (56%) this season.",
+    "Due: league-wide, 1st half favorites have hit 40% last week, against 52% on the season."
+   ],
+   "seg": "1h",
+   "sel": "home",
+   "sport": "nfl",
+   "start": "2026-12-27T18:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider",
+    "Due"
+   ],
+   "tier": "B"
   },
   "nhl|2026020436|game|total|lo": {
    "against": 1,
