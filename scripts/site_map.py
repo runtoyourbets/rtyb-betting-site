@@ -39,7 +39,7 @@ SITE = [
                    ('Parlay Calculator', 'parlays/parlay-calculator/'),
                    ('Round Robin Calculator', 'parlays/round-robin-calculator/'), ('Parlay Payouts', 'parlays/payouts/')]),
     ('Run To Your Bets', [('About', 'about/'), ('Betting Staff', 'betting-staff/'), ('CD', 'best-bets/cd/'),
-                          ('Donovan James', 'best-bets/dj/'), ('Pricing', 'pricing/'), ('Sign up free', 'register/'),
+                          ('Donovan James', 'best-bets/dj/'), ('Tom Andersen', 'best-bets/tom/'), ('Pricing', 'pricing/'), ('Sign up free', 'register/'),
                           ('Contact', 'contact/'), ('Privacy', 'privacy/'), ('Terms', 'terms/')]),
 ]
 

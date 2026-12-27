@@ -592,7 +592,7 @@ function rcClean(d) {
   if (!["draft", "live", "down"].includes(d.status)) return "status must be draft, live or down";
   const str = (k, max) => (typeof (d[k] ?? "") === "string" && String(d[k] ?? "").length <= max);
   if (!str("headline", 200) || !str("dek", 400) || !str("body", 40000) || !str("label", 40)) return "text too long";
-  if (!["cd", "dj", "staff"].includes(d.author || "staff")) return "author must be cd, dj or staff";
+  if (!["cd", "dj", "tom", "staff"].includes(d.author || "staff")) return "author must be cd, dj, tom or staff";
   if (d.end != null && !ISO_DAY.test(String(d.end))) return "the week's last day must be a date";
   if (d.status === "live" && (!String(d.headline || "").trim() || !String(d.body || "").trim() || !d.end)) return "a headline, the text and the week's last day are needed to publish";
   return null;
@@ -855,7 +855,7 @@ function psClean(a) {
   const str = (x, max) => typeof (x ?? "") === "string" && String(x ?? "").length <= max;
   if (!str(a.headline, 200) || !str(a.dek, 400) || !str(a.body, 6000)) return "text too long";
   if (a.kind != null && a.kind !== "" && !PS_KINDS.includes(a.kind)) return "unknown parlay type";
-  if (a.author != null && !["cd", "dj", "staff", "CD", "Donovan James", "RTYB Betting Staff"].includes(a.author)) return "unknown author";
+  if (a.author != null && !["cd", "dj", "tom", "staff", "CD", "Donovan James", "Tom Andersen", "RTYB Betting Staff"].includes(a.author)) return "unknown author";
   const legs = a.legs || [];
   if (!Array.isArray(legs) || legs.length > 5) return "up to 5 legs";
   for (const l of legs) {

@@ -599,7 +599,7 @@
             <label class="ps-f">Headline<input type="text" id="psHead" maxlength="200" placeholder="The night&rsquo;s ticket in one line"></label>
             <label class="ps-f">Summary<input type="text" id="psDek" maxlength="400" placeholder="One sentence under the headline"></label>
             <label class="ps-f">Intro (optional)<textarea id="psBody" maxlength="6000" placeholder="The story that ties the legs together. Blank line between paragraphs. **bold**, *italic*"></textarea></label>
-            <div class="row"><label class="ps-f" style="flex:1">By<select id="psAuthor"><option>CD</option><option>Donovan James</option><option>RTYB Betting Staff</option></select></label>
+            <div class="row"><label class="ps-f" style="flex:1">By<select id="psAuthor"><option>CD</option><option>Donovan James</option><option>Tom Andersen</option><option>RTYB Betting Staff</option></select></label>
               <label class="ps-f" style="flex:1">Type<select id="psKind"><option value="">Auto</option><option value="anchor">Anchor | Two-Team</option><option value="trifecta">Trifecta | Three-Team</option><option value="tenx">10xer | Four-Team</option><option value="script">Game Script | Same-Game</option></select></label></div>
             <div id="psPicked"></div>
             <p class="ps-price" id="psPrice"></p>
@@ -4756,7 +4756,9 @@
   var SPORTS = [['nfl', 'NFL'], ['college-football', 'College Football'], ['nba', 'NBA'], ['nhl', 'NHL'], ['college-basketball', 'College Basketball'],
                 ['mlb', 'MLB'], ['wnba', 'WNBA'], ['college-baseball', 'College Baseball']];
   var NAME = {}; SPORTS.forEach(function(x) { NAME[x[0]] = x[1]; });
-  var AUTH = [['cd', 'CD'], ['dj', 'Donovan James'], ['staff', 'RTYB Betting Staff']];
+  // a new recap opens on one of its sport's writers, at random (Chris, Dec 27); By changes it
+  function rcWriter(s) { var w = { nba: ['cd', 'dj', 'tom'], nhl: ['cd', 'dj', 'tom'], wnba: ['cd', 'dj', 'tom'], 'college-basketball': ['dj', 'tom'] }[s] || (s.indexOf('college') === 0 ? ['dj'] : ['cd', 'dj']); return w[Math.floor(Math.random() * w.length)]; }
+  var AUTH = [['cd', 'CD'], ['dj', 'Donovan James'], ['tom', 'Tom Andersen'], ['staff', 'RTYB Betting Staff']];
   var KINDS = [['', 'Weekly'], ['early-season', 'Early Season'], ['midseason', 'Midseason'], ['all-star-break', 'All-Star Break'], ['stretch-run', 'Stretch Run'],
                ['playoffs', 'Playoffs'], ['bowls', 'Bowl Season'], ['march-madness', 'March Madness'], ['season-review', 'Season in Review']];
   var KNAME = {}; KINDS.forEach(function(k) { KNAME[k[0]] = k[1]; });
@@ -4937,7 +4939,7 @@
     if (t.closest('#rcNew')) {
       var s = R.sport === 'all' ? 'nfl' : R.sport, mine = R.list.filter(function(x) { return x._slug === s; });
       var season = mine.length ? mine[0].season : new Date().getFullYear(), week = mine.length ? Number(mine[0].week) + 1 : 1;
-      open({ _slug: s, season: season, week: week, end: nextMonday(), status: 'draft', author: (s.indexOf('college') === 0 ? 'dj' : 'cd'), headline: '', dek: '', body: STARTER });
+      open({ _slug: s, season: season, week: week, end: nextMonday(), status: 'draft', author: rcWriter(s), headline: '', dek: '', body: STARTER });
       return;
     }
     if (t.closest('#rcBack')) { close(); return; }

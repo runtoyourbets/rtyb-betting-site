@@ -66,8 +66,9 @@ def text(base):
                 link(base, 'parlays/payouts/', 'Parlay payouts', 'what 2 to 10 team parlays pay at apps vs a Vegas parlay card vs true odds')]
     out += ['', '## Best Bets', '',
             link(base, 'best-bets/', 'Best Bets', 'one article per game: our bets, the story and the numbers behind them, graded at the posted price'),
-            link(base, 'best-bets/cd/', 'CD', 'the author of the pro sports Best Bets')]
-    for u, n, d in (('best-bets/dj/', 'Donovan James (DJ)', 'the author of the college sports Best Bets'),
+            link(base, 'best-bets/cd/', 'CD', 'an author of the pro sports Best Bets')]
+    for u, n, d in (('best-bets/dj/', 'Donovan James (DJ)', 'an author of the college and pro Best Bets'),
+                    ('best-bets/tom/', 'Tom Andersen', 'an author of the basketball and hockey Best Bets'),
                     ('betting-staff/', 'Betting Staff', 'the staff behind Run It Back, the nightly betting recap')):
         if os.path.exists(os.path.join(ROOT, u, 'index.html')):   # written by the build (tests run on committed pages)
             out.append(link(base, u, n, d))

@@ -35,7 +35,7 @@ On game day, usually by the morning, and a day or two ahead for the biggest game
 
 ### Who makes the picks?
 
-Donovan James (DJ), our college sports writer, with the Run To Your Bets Betting Staff. Every pick comes from our numbers and our read of the matchup, and CD, the founder, signs off before it goes up.
+Donovan James (DJ) and Tom Andersen, with the Run To Your Bets Betting Staff. Every pick comes from our numbers and our read of the matchup, and CD, the founder, signs off before it goes up.
 
 ### Are the best bets free?
 

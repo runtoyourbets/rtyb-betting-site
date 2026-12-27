@@ -1125,6 +1125,11 @@ a soft purple band (`--title-bg`) across the top with the title in label style
   the footer's Contact links to it. sitemap-news.xml submitted in Search Console Dec 17 (Success, 12 articles).
 
 ## Bylines (Chris, Dec 17)
+- Dec 27 (Chris: "let's get him as a basketball and hockey writer too... randomize it all"): Tom Andersen (key tom, /best-bets/tom/),
+  a third pen name, covers basketball and hockey; DJ writes about the pros too. Best Bets from Dec 28 on with no author of their own
+  rotate (best_bets.ROTATE / author_of, fixed per article): NBA, NHL, WNBA cd / dj / tom; NFL, MLB cd / dj; NCAAB dj / tom; NCAAF and
+  College Baseball dj. Older articles keep their writer (tests/test_bylines.py). Admin's New recap opens on one of the sport's writers
+  at random (rcWriter); By changes it. Home's Betting Recaps: Run It Back, then the newest recap first, any sport (no NFL first).
 - best_bets.AUTHORS: CD covers the pros (NBA, NFL, NHL, MLB, WNBA) at /best-bets/cd/; Donovan James (DJ) covers college
   (NCAAB, NCAAF, College Baseball) at /best-bets/dj/. Picked by sport; an article's own "author" (cd, dj, staff) wins.
   Both are pen names: bios describe the coverage only, never an invented career, school or past job.

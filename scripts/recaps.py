@@ -31,7 +31,7 @@ SEGS = [('1q', '1st Quarter'), ('1p', '1st Period'), ('1i', '1st Inning'), ('f5'
 KINDS = {'early-season': 'Early Season', 'midseason': 'Midseason', 'all-star-break': 'All-Star Break', 'stretch-run': 'Stretch Run',
          'playoffs': 'Playoffs', 'bowls': 'Bowl Season', 'march-madness': 'March Madness', 'season-review': 'Season in Review'}
 BASEBALL = ('mlb', 'ncaabase')
-AUTHORS = {'cd': ('CD', 'best-bets/cd/'), 'dj': ('Donovan James', 'best-bets/dj/'),
+AUTHORS = {'cd': ('CD', 'best-bets/cd/'), 'dj': ('Donovan James', 'best-bets/dj/'), 'tom': ('Tom Andersen', 'best-bets/tom/'),
            'staff': ('RTYB Betting Staff', 'betting-staff/')}
 
 
@@ -1279,8 +1279,8 @@ def _order(ds):
 
 def home_row(now_utc, root, sp=None):
     """Betting Recaps on Home (sp None) and an arena (sp the sport): one Run It Back card (the newest live night; an arena
-    only when that night had the sport, opened at it), then the recaps. Home: each sport's newest, NFL first, then the rest
-    by date, 4 shown then More (7 in all). An arena: the sport's 3 newest. Nothing at all: no section."""
+    only when that night had the sport, opened at it), then the recaps. Home: each sport's newest, the latest first (Chris,
+    Dec 27: last week's NFL sits behind the new ones), 4 shown then More (7 in all). An arena: the sport's 3 newest. Nothing at all: no section."""
     try:
         night, rib = _newest_night(now_utc)
         cards = [_rib_card(night, rib, root, sp)] if rib else []
@@ -1290,8 +1290,7 @@ def home_row(now_utc, root, sp=None):
             newest = {}
             for d in all_live:
                 newest.setdefault(d['_slug'], d)
-            picks = sorted(newest.values(), key=lambda d: (0 if d['_slug'] == 'nfl' else 1, ''))
-            picks = [d for d in picks if d['_slug'] == 'nfl'] + _order([d for d in picks if d['_slug'] != 'nfl'])
+            picks = _order(newest.values())
             room = HOME_MAX - len(cards)
             cards += [_recap_card(d, root) for d in picks[:room]]
             title, more_href, more_word = NAME, f'{root}recaps/', 'All Recaps'

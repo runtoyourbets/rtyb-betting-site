@@ -33,6 +33,7 @@ import json
 import math
 import os
 import re
+import zlib
 from datetime import date, datetime, timedelta, timezone
 
 import daily
@@ -50,24 +51,36 @@ AUTHOR_DIR = 'best-bets/cd/'
 AUTHOR = 'CD from RTYB'
 STAFF = 'Run To Your Bets Betting Staff'
 STAFF_DIR = 'betting-staff/'   # the Betting Staff's page: Run It Back and other staff articles (Chris, Dec 17)
-# Bylines by sport (Chris, Dec 17): CD covers the pros, Donovan James (DJ) every college sport. Both are pen names,
-# so the bios describe the coverage only, never an invented career. An article's own 'author' wins.
+# Bylines (Chris, Dec 17; Tom Andersen and the rotation Dec 27: "randomize it all"). All three are pen names, so the bios
+# describe the coverage only, never an invented career. An article's own 'author' wins; with none, a game from ROTATE_FROM on
+# takes one of its sport's writers (ROTATE), always the same one for the same article; older ones keep their sport's writer.
 AUTHORS = {
     'cd': {'dir': AUTHOR_DIR, 'name': 'CD', 'by': 'CD', 'sub': 'Pro Sports', 'sports': ('nba', 'nfl', 'nhl', 'mlb', 'wnba'),
            'title': f'{AUTHOR}: Best Bets Record and Picks | Run To Your Bets',
            'desc': 'CD, founder of Run To Your Bets, covers the pros: every NBA, NFL, NHL and MLB Best Bet he has written, graded at the posted price.'},
-    'dj': {'dir': 'best-bets/dj/', 'name': 'Donovan James', 'by': 'Donovan James', 'sub': 'College Sports', 'sports': ('ncaab', 'ncaaf', 'ncaabase'),
-           'title': 'Donovan James (DJ): College Football & Basketball Best Bets | Run To Your Bets',
-           'desc': 'Donovan James (DJ) covers college sports for Run To Your Bets: every college football, basketball and baseball Best Bet he has written, graded at the posted price.'},
+    'dj': {'dir': 'best-bets/dj/', 'name': 'Donovan James', 'by': 'Donovan James', 'sub': 'College & Pro Sports', 'sports': ('ncaab', 'ncaaf', 'ncaabase'),
+           'title': 'Donovan James (DJ): College & Pro Best Bets | Run To Your Bets',
+           'desc': 'Donovan James (DJ) covers college sports and the pros for Run To Your Bets: every Best Bet he has written, graded at the posted price.'},
+    'tom': {'dir': 'best-bets/tom/', 'name': 'Tom Andersen', 'by': 'Tom Andersen', 'sub': 'Basketball & Hockey', 'sports': (),
+            'title': 'Tom Andersen: Basketball & Hockey Best Bets | Run To Your Bets',
+            'desc': 'Tom Andersen covers basketball and hockey for Run To Your Bets: every NBA, NHL and college basketball Best Bet he has written, graded at the posted price.'},
     # an article set to author "staff" (any sport): its page is staff_page.py's /betting-staff/, not an author page here
     'staff': {'dir': STAFF_DIR, 'name': STAFF, 'by': 'RTYB Betting Staff', 'sub': 'Run To Your Bets', 'sports': ()},
 }
+
+
+ROTATE_FROM = '2026-12-28'
+ROTATE = {'nba': ('cd', 'dj', 'tom'), 'nhl': ('cd', 'dj', 'tom'), 'wnba': ('cd', 'dj', 'tom'), 'nfl': ('cd', 'dj'), 'mlb': ('cd', 'dj'),
+          'ncaab': ('dj', 'tom'), 'ncaaf': ('dj',), 'ncaabase': ('dj',)}
 
 
 def author_of(a):
     k = (a.get('author') or '').lower()
     if k in AUTHORS:
         return k
+    who = ROTATE.get(a.get('sport'))
+    if who and (a.get('date') or '') >= ROTATE_FROM:
+        return who[zlib.crc32((a.get('id') or '').encode()) % len(who)]
     return next((k for k, v in AUTHORS.items() if a.get('sport') in v['sports']), 'cd')
 BOX_MAX = 5              # lines per box in all
 RATE_MIN = 10            # a rate counts with 10+ games
@@ -1136,9 +1149,13 @@ ABOUT = {
            'He covers the pros: the NBA, the NFL, the NHL and, when the season starts, MLB. Every one of his Best Bets is the story, '
            'the spot and the numbers we trust, posted before the game.</p>'),
     'dj': ('About Donovan James', '<p>Donovan James, DJ to our readers, covers college sports for Run To Your Bets: college football, '
-           'college basketball and, when its season starts, college baseball. College slates are huge, so DJ goes where the numbers point: '
+           'college basketball and, when its season starts, college baseball. He writes about the pros too. College slates are huge, so DJ goes where the numbers point: '
            'conference splits, travel spots and the first-half lines, the segment this site was built on. Every DJ Best Bet is the story, '
            'the spot and the numbers behind our lean, posted before the game.</p>'),
+    'tom': ('About Tom Andersen', '<p>Tom Andersen covers basketball and hockey for Run To Your Bets: the NBA, the NHL and college hoops. '
+            'He starts where the games do, with the 1st quarter, the 1st half and the 1st period, and with the spots that shape them: '
+            'back-to-backs, travel, rest and who is in goal. Every one of his Best Bets is the story, the spot and the numbers behind '
+            'our lean, posted before the game.</p>'),
 }
 
 
