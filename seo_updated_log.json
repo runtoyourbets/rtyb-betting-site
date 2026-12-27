@@ -29,8 +29,8 @@
  },
  "pages": {
   "/": {
-   "hash": "ba50d95fb4e3a5dec5091055465feef21aeab501",
-   "updated": "2026-12-27T20:29:15Z"
+   "hash": "ba26a301469180416af880d50f114b138d226c67",
+   "updated": "2026-12-27T20:55:30Z"
   },
   "college-baseball/": {
    "hash": "63efbca55bbf4dff3ae25191121cbdaafa67aacc",
@@ -45,8 +45,8 @@
    "updated": "2026-12-27T20:05:12Z"
   },
   "college-basketball/": {
-   "hash": "0dd74f6e93f5c55d2c38b6c92ad03db74ac35526",
-   "updated": "2026-12-27T20:29:15Z"
+   "hash": "a24cb45947d054a131027f13a65fafdd6eeb59d6",
+   "updated": "2026-12-27T20:55:30Z"
   },
   "college-basketball/parlays/": {
    "hash": "5a79422192095f7277b7da9a5d74316b0d186fd2",
@@ -57,8 +57,8 @@
    "updated": "2026-12-27T20:05:12Z"
   },
   "college-football/": {
-   "hash": "7e54e1b9ad44bbd58d437469b668ecac368c73c0",
-   "updated": "2026-12-27T20:29:15Z"
+   "hash": "809224381d2b349db52ca35d8b0f47fb8c43f814",
+   "updated": "2026-12-27T20:55:30Z"
   },
   "college-football/parlays/": {
    "hash": "b74d2a5b75e51e0b6f72032226fa21263656cf1d",
@@ -81,8 +81,8 @@
    "updated": "2026-12-27T20:05:12Z"
   },
   "nba/": {
-   "hash": "b84f61500362c8c26e721b222dd0ae2b93d6f4fb",
-   "updated": "2026-12-27T20:29:15Z"
+   "hash": "48385e7bb754066b9bb72e844da52b1fb8f1a915",
+   "updated": "2026-12-27T20:55:30Z"
   },
   "nba/parlays/": {
    "hash": "de90b66dbc30e26f711e4cbfd2928cc2ae8c34aa",
@@ -93,8 +93,8 @@
    "updated": "2026-12-27T20:05:12Z"
   },
   "nfl/": {
-   "hash": "26e41be6e09aaaccbd5f3ced509dd1980a3acc77",
-   "updated": "2026-12-27T20:29:15Z"
+   "hash": "c418db6533b76b681917ae94eb2f7a6441ab90bf",
+   "updated": "2026-12-27T20:55:30Z"
   },
   "nfl/parlays/": {
    "hash": "d669458cc39bd0041adc165ddb44072bf2bbc76b",
@@ -105,8 +105,8 @@
    "updated": "2026-12-27T20:05:12Z"
   },
   "nhl/": {
-   "hash": "df9466e5f562cca25f6b73fcba388a3bda176fe8",
-   "updated": "2026-12-27T20:29:15Z"
+   "hash": "f21a07b1613cd47ef32bf5c444e05922ad519ce8",
+   "updated": "2026-12-27T20:55:30Z"
   },
   "nhl/parlays/": {
    "hash": "4b8423b3cd02ebebad8097d06ea572dfeead25fc",
