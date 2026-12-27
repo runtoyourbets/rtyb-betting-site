@@ -130,7 +130,7 @@
    },
    {
     "label": "NBA · Utah Jazz at Sacramento Kings · 6:00 PM ET",
-    "trends": 20,
+    "trends": 22,
     "value": "nba:401910200"
    },
    {
@@ -155,7 +155,7 @@
    },
    {
     "label": "NBA · Atlanta Hawks at San Antonio Spurs · 7:00 PM ET",
-    "trends": 20,
+    "trends": 19,
     "value": "nba:401910202"
    },
    {
@@ -185,7 +185,7 @@
    },
    {
     "label": "NBA · Memphis Grizzlies at Los Angeles Lakers · 9:00 PM ET",
-    "trends": 22,
+    "trends": 23,
     "value": "nba:401910206"
    },
    {
@@ -247,7 +247,7 @@
    },
    {
     "label": "Utah Jazz at Sacramento Kings · 6:00 PM ET",
-    "trends": 20,
+    "trends": 22,
     "value": "nba:401910200"
    },
    {
@@ -257,7 +257,7 @@
    },
    {
     "label": "Atlanta Hawks at San Antonio Spurs · 7:00 PM ET",
-    "trends": 20,
+    "trends": 19,
     "value": "nba:401910202"
    },
    {
@@ -277,7 +277,7 @@
    },
    {
     "label": "Memphis Grizzlies at Los Angeles Lakers · 9:00 PM ET",
-    "trends": 22,
+    "trends": 23,
     "value": "nba:401910206"
    },
    {
