@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-27T19:02Z",
+ "fetched": "2026-12-27T19:34Z",
  "days": {
   "2026-12-27": [
    {
@@ -14,9 +14,9 @@
     },
     "hg": {
      "name": "Spencer Knight",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Knight will start vs. Philadelphia on Sunday.",
+     "src": "Ben Pope"
     }
    },
    {
