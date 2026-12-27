@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-27T22:19Z",
+ "fetched": "2026-12-27T22:39Z",
  "days": {
   "2026-12-27": [
    {
@@ -65,9 +65,9 @@
     },
     "hg": {
      "name": "Semyon Varlamov",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Varlamov will start vs. Ottawa on Sunday.",
+     "src": "Ethan Sears"
     }
    },
    {

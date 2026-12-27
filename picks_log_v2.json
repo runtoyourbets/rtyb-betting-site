@@ -56172,14 +56172,15 @@
    "sel": "away",
    "sport": "nhl",
    "start": "2026-12-27T20:00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Rider",
     "Hot",
     "Due"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "nhl|2026020614|1p|btts|lo": {
    "against": 0,
