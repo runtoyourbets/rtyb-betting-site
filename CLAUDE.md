@@ -898,6 +898,13 @@ label, then the team under it, smaller, with its logo and link (recaps.subheads;
 back-to-back rows have space between the cells; [[dogs]] is the Top 5 upsets by price plus how many dogs won, never all of them.
 Report cards (Chris, Dec 27): Early Season is College Basketball only; NHL and NBA go straight to Midseason (the first stretch of games vs the second, a
 grade per market plus an overall, a toggle, a More button, most improved / biggest drop, what to watch; the format is still being settled).
+College Basketball Early Season (Chris, Dec 27; scripts/report_card.py, tests/test_report_card.py, .rg-*; a season recap with `h1`): grades are
+profit per bet on the spread and the moneyline only, never totals ("why are we giving A's to unders?"), non-conference games, a win capped at 10u.
+Order: [[results]], the power conferences (% | Units re-ranks), a "### SEC" write-up each (logo and grade drawn by report_card.dress), Top 10 made /
+lost, the mid-majors 5 at a time with the top 5 written up, Run and Shoot ([[runshoot]], totals), [[honorroll]] and [[detention]] (spreads only,
+three segments together), [[superlatives]], the Cupcake Award with runners-up, What to watch. The first mention of a team in a section links.
+Every section's text sits under its heading, above its table (Chris, Dec 27); a segment tab shows ATS, Moneyline and one Grade (Units adds Total units);
+the Results rows read SU: Faves-Dogs, SU: Home-Away (every recap).
 Delete in admin (Chris, Dec 27: "I need to be able to delete old ones we didn't publish"; Worker /bestbets/delete and /recaps/delete,
 tests/test_admin_delete.py): only a draft that was never published, two clicks; Best Bets has an Old drafts pill (games before
 today) with Delete all; one commit however many go. /bestbets/list returns every article's id, so a deleted one drops off before the next build.

@@ -178,8 +178,8 @@ CONF_LOGOS = {'acc': 'acc', 'big-ten': 'big_ten', 'big-12': 'big_12', 'big-east'
               'horizon-league': 'horizon', 'ivy-league': 'ivy', 'metro': 'maac', 'metro-atlantic-athletic': 'maac',
               'mid-eastern-athletic': 'meac', 'missouri-valley': 'missouri_valley', 'northeast': 'northeast',
               'ohio-valley': 'ohio_valley', 'patriot-league': 'patriot', 'southern': 'southern', 'southland': 'southland',
-              'southwestern-athletic': 'swac', 'summit-league': 'summit', 'united-athletic': 'united_athletic',
-              'west-coast': 'wcc', 'western-athletic': 'wac'}
+              'southwestern-athletic': 'swac', 'summit-league': 'summit', 'united-athletic': 'uac',
+              'west-coast': 'west_coast', 'western-athletic': 'wac'}
 CONF_SIZE = 160
 
 

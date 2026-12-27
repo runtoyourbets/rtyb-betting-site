@@ -1482,12 +1482,15 @@ def write_recaps(now_utc):
     status = [(sp, '', True, '') for sp in sports.LAUNCHED]
     by_slug = {s['slug']: s for s in sports.SPORTS}
     n = 0
+    photos = {recaps.rel(x): recaps.share_image(x) for x in recaps.docs() if x.get('image')}
     for gone in recaps.stale_dirs(recaps.docs()):   # taken down in admin: the page goes too
         __import__("shutil").rmtree(gone, ignore_errors=True)
     for d, t, desc, build in recaps.pages():
         depth = '../' * d.count('/')
         sp = by_slug.get(d.split('/')[0]) if d != recaps.HUB else None
         out = home.page(t, desc[:300], build(depth), status, depth=depth, sport=sp, section='picks' if sp else None).replace('__LOGO_SVG__', LOGO_SVG)
+        if d in photos:   # the link's picture is the recap's own photo (Dec 27: it was the home page's card)
+            out = out.replace('</head>', f'<meta name="rtyb:image" content="{photos[d]}"></head>', 1)
         os.makedirs(os.path.join(ROOT, d), exist_ok=True)
         with open(os.path.join(ROOT, d, 'index.html'), 'w', encoding='utf-8') as f:
             f.write(out)

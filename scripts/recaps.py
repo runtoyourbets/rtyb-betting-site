@@ -215,8 +215,8 @@ def pu_toggle(uid):
             f'<button type="button" class="seg-btn rc-ubtn" data-rcv="u" aria-pressed="false">Units</button></div>')
 
 
-ROWS = [('Straight Up: Favorites-Underdogs', 'su_fav', 'W', 'L'), ('Straight Up: Home-Away', 'su_home', 'W', 'L'),
-        ('ATS: Favorites-Underdogs', 'ats_fav', 'W', 'L'), ('ATS: Home-Away', 'ats_home', 'W', 'L'),
+ROWS = [('SU: Faves-Dogs', 'su_fav', 'W', 'L'), ('SU: Home-Away', 'su_home', 'W', 'L'),   # short words (Chris, Dec 27)
+        ('ATS: Faves-Dogs', 'ats_fav', 'W', 'L'), ('ATS: Home-Away', 'ats_home', 'W', 'L'),
         ('Total: Over-Under', 'ou', 'O', 'U'), ('YRFI-NRFI', 'rfi', 'Y', 'N')]
 
 
@@ -268,10 +268,13 @@ def results_block(d):
         head = ''.join(f'<th scope="col">{esc(c)}</th>' for c, _ in cols)
         boxes += (f'<div data-rcp="{uid}-{k}"{"" if k == on else " hidden"}><table class="rc-tab"><thead><tr><th scope="col">{esc(n)}</th>'
                   f'{head}</tr></thead><tbody>{rows}</tbody></table></div>')
-    note = (f'The {esc(season_word(_sp(d), str(d["season"])))} season, every lined game.' if kind
+    e = Date.fromisoformat(d['end']) if d.get('end') and d.get('kind') in ('early-season', 'midseason') else None
+    through = f' through {e.strftime("%b")}. {e.day}' if e else ''
+    note = (f'The {esc(season_word(_sp(d), str(d["season"])))} season, every lined game{through}.' if kind
             else f'{esc(tag(d))} and the season through it.')
     title = 'The season by the numbers' if kind else f'{esc(tag(d))} by the numbers'   # a heading of its own (Chris, Dec 27)
-    return (f'<h2>{title}</h2><div class="rc-res rc-pu"><div class="rc-tg"><div class="seg-toggle" role="group" aria-label="Segment">{pills}</div>{pu_toggle(uid)}</div>{boxes}'
+    head = '' if re.search(r'^## .*by the numbers\s*$', d.get('body') or '', flags=re.M) else f'<h2>{title}</h2>'   # the writer's own, with an intro
+    return (f'{head}<div class="rc-res rc-pu"><div class="rc-tg"><div class="seg-toggle" role="group" aria-label="Segment">{pills}</div>{pu_toggle(uid)}</div>{boxes}'
             f'<p class="rc-note">{note} Ties and pushes are the third number. Units: 1 unit a bet at the posted price, from the first side named.</p></div>')
 
 
@@ -1114,10 +1117,17 @@ def body_html(d, root):
         elif part == 'futures':   # the sport's futures box, the arenas' top 5 (Chris, Dec 22: "put the futures under there")
             import futures_pages
             out.append(futures_pages.hub_box((_sp(d) or {}).get('key'), root))
+        elif part in ('confgrades_power', 'confgrades_mid', 'topten_power', 'topten_mid', 'runshoot', 'superlatives', 'honorroll', 'detention'):
+            import report_card   # College Basketball's report card (Chris, Dec 27)
+            out.append(report_card.block(part, d, root))
         elif part == 'links':
             out.append(links_block(d, root))
         elif part.strip():
-            out.append(subheads(guides.rooted(daily.to_html(part.strip()), root), d, root))
+            h = subheads(guides.rooted(daily.to_html(part.strip()), root), d, root)
+            if '[[confgrades' in (d.get('body') or ''):
+                import report_card
+                h = report_card.dress(h, d, root)
+            out.append(h)
     return ''.join(out)
 
 
@@ -1153,13 +1163,20 @@ TOGGLE_JS = ('<script>document.querySelectorAll(".rc-body [data-tabs]").forEach(
              'w.querySelectorAll("[data-rcp]").forEach(function(x){x.hidden=x.getAttribute("data-rcp")!==b.getAttribute("data-rcs")})})})</script>')
 
 
+def report_card_js(d):
+    if '[[confgrades' not in (d.get('body') or ''):
+        return ''
+    import report_card
+    return report_card.CARD_JS
+
+
 def article(d, root):
     who, path = AUTHORS.get(d.get('author') or 'staff', AUTHORS['staff'])
-    return (f'<article class="bb-hub rc-page">{crumbs(d, root)}<h1 class="rc-h1">{esc(label(d))} Betting Recap</h1>'   # H1 the recap, H2 the story (Chris, Dec 22)
+    return (f'<article class="bb-hub rc-page">{crumbs(d, root)}<h1 class="rc-h1">{esc(d.get("h1") or label(d) + " Betting Recap")}</h1>'   # H1 the recap, H2 the story (Chris, Dec 22)
             f'<h2 class="rc-h2t">{esc(d["headline"])}</h2><p class="rb-dek">{esc(d.get("dek") or "")}</p>'
             f'<p class="rb-by">By <a href="{root}{path}">{esc(who)}</a> &middot; {when(d)}</p>{image(d, root, "rc-img")}'   # the photo, smaller (Chris, Dec 21: "just put them in smaller")
             f'<div class="pv-body rc-body">{body_html(d, root)}</div>'
-            f'<p class="tv-foot">21+ &middot; Bet responsibly.</p>{article_ld(d)}{TOGGLE_JS}</article>')
+            f'<p class="tv-foot">21+ &middot; Bet responsibly.</p>{article_ld(d)}{TOGGLE_JS}{report_card_js(d)}</article>')
 
 
 def card(d, root, show_sport=False):
@@ -1258,7 +1275,7 @@ def pages():
     ds = docs()
     out = []
     for d in ds:
-        t = f"{label(d)} Betting Recap: {d['headline']}"
+        t = d.get('title') or f"{label(d)} Betting Recap: {d['headline']}"
         out.append((rel(d), t[:95] + ' | Run To Your Bets', (d.get('dek') or '')[:165], lambda root, d=d: article(d, root)))
     for sp in sports.SPORTS:
         mine = [d for d in ds if d['_slug'] == sp['slug']]
