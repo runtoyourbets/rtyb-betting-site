@@ -39011,13 +39011,14 @@
    "sel": "away",
    "sport": "nfl",
    "start": "2026-12-27T18:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider",
     "Due"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.9615
   },
   "nfl|401873146|1q|total|hi": {
    "against": 1,
@@ -39064,13 +39065,14 @@
    "sel": "hi",
    "sport": "nfl",
    "start": "2026-12-27T18:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Plus",
     "Due"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 1.03
   },
   "nfl|401873147|1h|total|lo": {
    "against": 3,
@@ -39175,12 +39177,13 @@
    "sel": "hi",
    "sport": "nfl",
    "start": "2026-12-27T18:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Rider"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.9091
   },
   "nfl|401873149|1q|total|hi": {
    "against": 0,
@@ -39277,12 +39280,13 @@
    "sel": "away",
    "sport": "nfl",
    "start": "2026-12-27T18:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.5714
   },
   "nfl|401873151|1h|ats|home": {
    "against": 2,
@@ -39443,6 +39447,113 @@
     "Due"
    ],
    "tier": "A"
+  },
+  "nfl|401873153|1q|total|hi": {
+   "against": 1,
+   "agree": 4,
+   "align": "Split",
+   "away": "sf",
+   "close": {
+    "line": 9.5,
+    "price": -111
+   },
+   "clv": -0.0484,
+   "clv_line": 0.0,
+   "date": "2026-12-27",
+   "evidence": [
+    "E5",
+    "E1",
+    "E4",
+    "E7"
+   ],
+   "evidence_against": [
+    "E4"
+   ],
+   "for": 5,
+   "game": "401873153",
+   "home": "kc",
+   "id": "nfl|401873153|1q|total|hi",
+   "line": 9.5,
+   "lines": [
+    "League: Over: home underdog games 55% (46-38) +7.40u",
+    "SF 1Q total, leans O 9 of 14",
+    "SF 1Q total, 3 straight O"
+   ],
+   "mkt": "total",
+   "net": 4,
+   "other": "KC has gone Under in 3 straight 1st quarters.",
+   "pick": "1Q Over 9.5",
+   "posted": "2026-12-21T05:20Z",
+   "price": -135,
+   "says": [
+    "League trend: home underdog games have gone Over, 46-38 (55%) this season.",
+    "SF has gone Over in the 1st quarter in 9 of 14 this season.",
+    "SF has gone Over in 3 straight 1st quarters.",
+    "Due: league-wide, 1st quarter Overs have hit 33% last week, against 49% on the season."
+   ],
+   "seg": "1q",
+   "sel": "hi",
+   "sport": "nfl",
+   "start": "2026-12-27T21:25Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Rider",
+    "Due"
+   ],
+   "tier": "B"
+  },
+  "nfl|401873153|game|ats|away": {
+   "against": 2,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "sf",
+   "close": {
+    "line": -1.5,
+    "price": -107
+   },
+   "clv": -0.018,
+   "clv_line": -1.0,
+   "date": "2026-12-27",
+   "evidence": [
+    "E1",
+    "E4",
+    "E5"
+   ],
+   "evidence_against": [
+    "E5"
+   ],
+   "for": 6,
+   "game": "401873153",
+   "home": "kc",
+   "id": "nfl|401873153|game|ats|away",
+   "line": -2.5,
+   "lines": [
+    "SF GAME ats, season badge 79% (11-3) +7.34u",
+    "SF GAME ats, 7 straight W",
+    "League: Back road favorites 56% (50-40) +7.32u"
+   ],
+   "mkt": "ats",
+   "net": 4,
+   "other": "League trend: backing teams off a loss is 61-48 (56%) this season.",
+   "pick": "SF Game Spread -2.5",
+   "posted": "2026-12-21T05:20Z",
+   "price": -115,
+   "says": [
+    "SF has covered in 11 of 14 this season (79%).",
+    "SF has covered 7 straight.",
+    "League trend: backing road favorites is 50-40 (56%) this season."
+   ],
+   "seg": "game",
+   "sel": "away",
+   "sport": "nfl",
+   "start": "2026-12-27T21:25Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider"
+   ],
+   "tier": "B"
   },
   "nhl|2026020436|game|total|lo": {
    "against": 1,
