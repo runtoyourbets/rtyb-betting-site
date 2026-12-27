@@ -39018,12 +39018,13 @@
    "sel": "lo",
    "sport": "nfl",
    "start": "2026-12-27T01:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Rider"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.9091
   },
   "nhl|2026020436|game|total|lo": {
    "against": 1,
