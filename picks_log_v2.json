@@ -55001,12 +55001,13 @@
    "sel": "tie",
    "sport": "nhl",
    "start": "2026-12-27T00:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Plus",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 1.7
   },
   "nhl|2026020604|game|ml|home": {
    "against": 0,
@@ -55054,14 +55055,15 @@
    "sel": "home",
    "sport": "nhl",
    "start": "2026-12-27T00:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider",
     "Hot",
     "Due"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.5464
   },
   "nhl|2026020605|1p|ml3|tie": {
    "against": 0,
@@ -55312,14 +55314,15 @@
    "sel": "hi",
    "sport": "nhl",
    "start": "2026-12-27T00:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Rider",
     "Hot",
     "Home Cooking"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.7576
   },
   "nhl|2026020608|game|ats|away": {
    "against": 0,
@@ -55366,6 +55369,212 @@
    "sel": "away",
    "sport": "nhl",
    "start": "2026-12-27T00:00:00Z",
+   "status": "W",
+   "tags": [
+    "Plus",
+    "Hot"
+   ],
+   "tier": "B",
+   "units": 0.6897
+  },
+  "nhl|2026020609|1p|btts|lo": {
+   "against": 0,
+   "agree": 4,
+   "align": "Aligned",
+   "away": "VAN",
+   "close": {
+    "line": null,
+    "price": -190
+   },
+   "clv": 0.0,
+   "date": "2026-12-26",
+   "evidence": [
+    "E1",
+    "E4",
+    "E3",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "2026020609",
+   "home": "CGY",
+   "id": "nhl|2026020609|1p|btts|lo",
+   "line": null,
+   "lines": [
+    "CGY 1P btts, season badge 71% (27-11) +1.37u",
+    "CGY 1P btts, 6 straight N",
+    "VAN 1P btts, Last 10 70% (7-3) +0.64u"
+   ],
+   "mkt": "btts",
+   "net": 6,
+   "other": null,
+   "pick": "1P BTTS No",
+   "posted": "2026-12-26T05:19Z",
+   "price": -190,
+   "says": [
+    "CGY has seen a team held scoreless in the 1st period in 27 of 38 this season (71%).",
+    "CGY has seen a team held scoreless in 6 straight 1st periods.",
+    "VAN has seen a team held scoreless in the 1st period in 7 of its last 10 (70%).",
+    "CGY has seen a team held scoreless in the 1st period in 7 of its last 10 (70%)."
+   ],
+   "seg": "1p",
+   "sel": "lo",
+   "sport": "nhl",
+   "start": "2026-12-27T03:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "A"
+  },
+  "nhl|2026020611|1p|ml|away": {
+   "against": 0,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "VGK",
+   "close": {
+    "line": null,
+    "price": -138
+   },
+   "clv": -0.0035,
+   "date": "2026-12-26",
+   "evidence": [
+    "E1",
+    "E3",
+    "E9"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "2026020611",
+   "home": "SJ",
+   "id": "nhl|2026020611|1p|ml|away",
+   "line": null,
+   "lines": [
+    "SJ 1P ml, season badge 25% (7-21) +8.90u",
+    "SJ 1P ml, Last 10 20% (2-8) +3.70u",
+    "SJ 1P 3-5 with Nedeljkovic in goal"
+   ],
+   "mkt": "ml",
+   "net": 4,
+   "other": null,
+   "pick": "VGK 1P ML",
+   "posted": "2026-12-26T05:19Z",
+   "price": -140,
+   "says": [
+    "SJ has won the 1st period in just 7 of 28 this season (25%).",
+    "SJ has won the 1st period in just 2 of its last 10 (20%).",
+    "With Nedeljkovic in goal, SJ is 3-5 in 1st periods."
+   ],
+   "seg": "1p",
+   "sel": "away",
+   "sport": "nhl",
+   "start": "2026-12-27T03:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "nhl|2026020611|1p|total|hi": {
+   "against": 0,
+   "agree": 5,
+   "align": "Mixed",
+   "away": "VGK",
+   "close": {
+    "line": 1.5,
+    "price": -145
+   },
+   "clv": 0.0085,
+   "clv_line": 0.0,
+   "date": "2026-12-26",
+   "evidence": [
+    "E1",
+    "E1",
+    "E3",
+    "E2",
+    "E8"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "2026020611",
+   "home": "SJ",
+   "id": "nhl|2026020611|1p|total|hi",
+   "line": 1.5,
+   "lines": [
+    "VGK 1P total, leans O 23 of 38",
+    "SJ 1P total, leans O 25 of 40",
+    "SJ 1P total, Last 10 80% (8-2) +3.24u"
+   ],
+   "mkt": "total",
+   "net": 5,
+   "other": null,
+   "pick": "1P Over 1.5",
+   "posted": "2026-12-26T05:19Z",
+   "price": -140,
+   "says": [
+    "VGK has gone Over in the 1st period in 23 of 38 this season.",
+    "SJ has gone Over in the 1st period in 25 of 40 this season.",
+    "Matchup: both teams lean Over in the 1st period (Fireworks).",
+    "SJ has gone Over in the 1st period in 8 of its last 10 (80%).",
+    "Season scoring averages project 2.0 in the 1st period, against a total of 1.5."
+   ],
+   "seg": "1p",
+   "sel": "hi",
+   "sport": "nhl",
+   "start": "2026-12-27T03:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "nhl|2026020611|game|ats|home": {
+   "against": 0,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "VGK",
+   "close": {
+    "line": 1.5,
+    "price": -175
+   },
+   "clv": 0.0067,
+   "clv_line": 0.0,
+   "date": "2026-12-26",
+   "evidence": [
+    "E5",
+    "E1",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "2026020611",
+   "home": "SJ",
+   "id": "nhl|2026020611|game|ats|home",
+   "line": 1.5,
+   "lines": [
+    "League: Back small underdogs 70% (249-109) +13.34u",
+    "VGK GAME ats, leans L 24 of 38",
+    "VGK GAME ats, Last 10 30% (3-7) +2.36u"
+   ],
+   "mkt": "ats",
+   "net": 4,
+   "other": null,
+   "pick": "SJ Game Puck Line +1.5",
+   "posted": "2026-12-26T05:19Z",
+   "price": -170,
+   "says": [
+    "League trend: backing small underdogs is 249-109 (70%) this season.",
+    "VGK has failed to cover in 24 of 38 this season.",
+    "VGK has covered in just 3 of its last 10 (30%)."
+   ],
+   "seg": "game",
+   "sel": "home",
+   "sport": "nhl",
+   "start": "2026-12-27T03:00:00Z",
    "status": "pending",
    "tags": [
     "Plus",
