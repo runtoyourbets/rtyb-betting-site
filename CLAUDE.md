@@ -1262,6 +1262,10 @@ a soft purple band (`--title-bg`) across the top with the title in label style
   remaining}; halftime_results sums today / last 7 days / this month; the admin shows them under the record (about 15-20k a
   month on top of the site's ~245k; these calls are not in data_feed/oddsapi/usage.jsonl).
 
+- NHL (Chris, Dec 26, in testing): scripts/nhl_breaks.py pulls this season's prices inside each intermission (the league
+  report's period end times) to data_feed/oddsapi/nhl_breaks/. history's live_p1 lines are not usable for this: taken about
+  35 minutes after the listed start, often before the 1st period ended (a fake edge).
+
 ## Live scores (Chris, Dec 17; canvas "Live scores on Odds and Matchups", option A)
 - Odds and Matchups pages only (sport.js lvStart / lvPoll / lvApply; template.html .lv*): ESPN's public scoreboard
   (site.api.espn.com, CORS open) every 30 seconds from the visitor's browser, only while a game on today's slate is
