@@ -90,7 +90,7 @@
    },
    {
     "label": "NBA · Oklahoma City Thunder at Houston Rockets · 3:30 PM ET",
-    "trends": 13,
+    "trends": 16,
     "value": "nba:401910195"
    },
    {
@@ -155,7 +155,7 @@
    },
    {
     "label": "NBA · Atlanta Hawks at San Antonio Spurs · 7:00 PM ET",
-    "trends": 17,
+    "trends": 20,
     "value": "nba:401910202"
    },
    {
@@ -227,7 +227,7 @@
   "games": [
    {
     "label": "Oklahoma City Thunder at Houston Rockets · 3:30 PM ET",
-    "trends": 13,
+    "trends": 16,
     "value": "nba:401910195"
    },
    {
@@ -257,7 +257,7 @@
    },
    {
     "label": "Atlanta Hawks at San Antonio Spurs · 7:00 PM ET",
-    "trends": 17,
+    "trends": 20,
     "value": "nba:401910202"
    },
    {
