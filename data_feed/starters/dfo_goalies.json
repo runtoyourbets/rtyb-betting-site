@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-27T00:33Z",
+ "fetched": "2026-12-27T00:52Z",
  "days": {
   "2026-12-26": [
    {
@@ -17,6 +17,57 @@
      "status": "confirmed",
      "news": "Markstrom will start Saturday vs. Tampa Bay.",
      "src": "Florida Panthers"
+    }
+   },
+   {
+    "away": "NYI",
+    "home": "BOS",
+    "start": "2026-12-27T00:00:00.000Z",
+    "ag": {
+     "name": "Semyon Varlamov",
+     "status": "confirmed",
+     "news": "Varlamov will start in Boston on Saturday.",
+     "src": "Stefen Rosner"
+    },
+    "hg": {
+     "name": "Michael DiPietro",
+     "status": "confirmed",
+     "news": "DiPietro will start Saturday vs. NYI.",
+     "src": "Russ Macias"
+    }
+   },
+   {
+    "away": "TOR",
+    "home": "MTL",
+    "start": "2026-12-27T00:00:00.000Z",
+    "ag": {
+     "name": "Anthony Stolarz",
+     "status": "confirmed",
+     "news": "Stolarz led the Maple Leafs onto the ice for warmups.",
+     "src": "David Alter"
+    },
+    "hg": {
+     "name": "Jakub Dobes",
+     "status": "confirmed",
+     "news": "Dobes will start Saturday in Toronto.",
+     "src": "Eric Engels"
+    }
+   },
+   {
+    "away": "WPG",
+    "home": "MIN",
+    "start": "2026-12-27T00:00:00.000Z",
+    "ag": {
+     "name": "Stuart Skinner",
+     "status": "confirmed",
+     "news": "Skinner will start in Minnesota on Saturday.",
+     "src": "Winnipeg Free Press"
+    },
+    "hg": {
+     "name": "Jesper Wallstedt",
+     "status": "confirmed",
+     "news": "Wallstedt will start Saturday vs. Winnipeg.",
+     "src": "Michael Russo"
     }
    },
    {
@@ -54,23 +105,6 @@
     }
    },
    {
-    "away": "NYI",
-    "home": "BOS",
-    "start": "2026-12-27T00:00:00.000Z",
-    "ag": {
-     "name": "Semyon Varlamov",
-     "status": "confirmed",
-     "news": "Varlamov will start in Boston on Saturday.",
-     "src": "Stefen Rosner"
-    },
-    "hg": {
-     "name": "Michael DiPietro",
-     "status": "confirmed",
-     "news": "DiPietro will start Saturday vs. NYI.",
-     "src": "Russ Macias"
-    }
-   },
-   {
     "away": "DET",
     "home": "NSH",
     "start": "2026-12-27T00:00:00.000Z",
@@ -85,40 +119,6 @@
      "status": "confirmed",
      "news": "Saros led the Predators onto the ice for warmups.",
      "src": "Brooks Bratten"
-    }
-   },
-   {
-    "away": "TOR",
-    "home": "MTL",
-    "start": "2026-12-27T00:00:00.000Z",
-    "ag": {
-     "name": "Anthony Stolarz",
-     "status": "confirmed",
-     "news": "Stolarz led the Maple Leafs onto the ice for warmups.",
-     "src": "David Alter"
-    },
-    "hg": {
-     "name": "Jakub Dobes",
-     "status": "confirmed",
-     "news": "Dobes will start Saturday in Toronto.",
-     "src": "Eric Engels"
-    }
-   },
-   {
-    "away": "WPG",
-    "home": "MIN",
-    "start": "2026-12-27T00:00:00.000Z",
-    "ag": {
-     "name": "Stuart Skinner",
-     "status": "confirmed",
-     "news": "Skinner will start in Minnesota on Saturday.",
-     "src": "Winnipeg Free Press"
-    },
-    "hg": {
-     "name": "Jesper Wallstedt",
-     "status": "confirmed",
-     "news": "Wallstedt will start Saturday vs. Winnipeg.",
-     "src": "Michael Russo"
     }
    },
    {
