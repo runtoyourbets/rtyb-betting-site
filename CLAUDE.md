@@ -1018,7 +1018,7 @@ closed (rtyb-hs-done); never on a page view where the RTYB 101 first-visit card 
 One footer on every page (scripts/nav.py footer(); sports.FOOTER is 'everywhere'). Two rows (Chris, Dec 18; canvas
 "Footer in two rows", approved): row 1 the logo, line and Running Tab signup, then Sports, Odds (+ Futures Odds, Games on
 TV), Trends & Stats (+ Streaks, Stats), Picks & Parlays (Picks, Parlays, Best Bets, Run It Back, Matchups); row 2 Follow
-us (the socials, sports.SOCIALS: X first, Instagram, Threads, Telegram; once only), Learn (nav.LEARN; How to Bet Parlays
+us (the socials, sports.SOCIALS: X first, Instagram, Threads, Telegram, Reddit (r/RunToYourBets, Dec 27); once only), Learn (nav.LEARN; How to Bet Parlays
 and Round Robins join the day their guides exist, nav.LEARN_LATER), Resources (RTYB 101, Glossary, the three parlay tools,
 Site Map), Run To Your Bets (About, Betting Staff, the Running Tab, Pricing, Contact). Then the 21+ line, small print,
 copyright and Privacy · Terms · Site Map · email. Phones: the brand and signup, every column as a tap-to-open row, the

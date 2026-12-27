@@ -556,7 +556,8 @@ CONF_SPORTS = ('ncaab', 'ncaaf', 'ncaabase')
 # Run To Your Bets' social accounts (Chris, Dec 9): the footer's links and the home page's
 # Organization sameAs (seo_text); add X, Instagram... here as they open
 SOCIALS = [('X', 'https://x.com/RunToYourBets'), ('Instagram', 'https://www.instagram.com/runtoyourbets/'),
-           ('Threads', 'https://www.threads.com/@runtoyourbets'), ('Telegram', 'https://t.me/RunToYourBets')]   # Chris, Dec 15
+           ('Threads', 'https://www.threads.com/@runtoyourbets'), ('Telegram', 'https://t.me/RunToYourBets'),
+           ('Reddit', 'https://www.reddit.com/r/RunToYourBets/')]   # Chris, Dec 15; Reddit Dec 27
 # College sports (Chris, Dec 9): a game shows on Odds and Matchups (and the slate cards built from
 # them) only once this many books post a line for it; lower-division games never get lines. Game
 # Logs and team pages still show every game. assets/sport.js MIN_BOOKS mirrors it.
