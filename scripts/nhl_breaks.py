@@ -92,13 +92,42 @@ def finals(which='this'):
     return got
 
 
+def tt_probe():
+    """Do books post live team totals at the 1st intermission? (Chris, Dec 26: about 100 credits.) Three games of the
+    last saved night, printed and saved to nhl_breaks/tt_probe.json; 91 credits."""
+    A.BUDGET = 100
+    files = sorted(f for f in os.listdir(OUT) if re.fullmatch(r'\d{4}\.json', f))
+    with open(os.path.join(OUT, files[-1]), encoding='utf-8') as f:
+        saved = json.load(f)['games']
+    games = {k: g for k, g in finals().items() if k in saved}
+    night = max(A.parse(g['start']).astimezone(A.ET).date().isoformat() for g in games.values())
+    ours = [{'id': k, 'away': g['away'], 'home': g['home'], 'start': g['start']} for k, g in sorted(games.items())
+            if A.parse(g['start']).astimezone(A.ET).date().isoformat() == night]
+    start = datetime.fromisoformat(night).replace(tzinfo=A.ET)
+    snap = A.historical_events('nhl', start + timedelta(hours=10), start, start + timedelta(days=1)) or {}
+    out = {}
+    for e, g, _ in A.match('nhl', snap.get('data') or [], ours)[0][:3]:
+        end = A.parse(saved[g['id']]['ends'][0])
+        resp = A.historical_event_odds('nhl', e['id'], end + timedelta(minutes=WAIT),
+                                       ['team_totals', 'alternate_team_totals', 'team_totals_p2']) or {}
+        out[g['id']] = {'away': g['away'], 'home': g['home'], 'end1': A.iso(end), 'seen': resp.get('timestamp'),
+                        'books': (resp.get('data') or {}).get('bookmakers') or []}
+    with open(os.path.join(OUT, 'tt_probe.json'), 'w', encoding='utf-8') as f:
+        json.dump(out, f, separators=(',', ':'))
+    print('tt_probe:', night, len(out), 'games', A.used(), 'credits')
+    B.git_push()
+
+
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument('--max-credits', type=int, required=True)
+    p.add_argument('--max-credits', type=int, default=0)
+    p.add_argument('--tt-probe', action='store_true')
     p.add_argument('--season', choices=['this', 'last'], default='this')
     p.add_argument('--limit', type=int, default=0)
     p.add_argument('--commit', action='store_true')
     a = p.parse_args()
+    if a.tt_probe:
+        return tt_probe()
     A.BUDGET = a.max_credits
     games, breaks = finals(a.season), CONFIRM if a.season == 'last' else BREAKS
     season = max(int(g[:4]) for g in games) + 1
