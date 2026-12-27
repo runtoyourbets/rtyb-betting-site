@@ -891,6 +891,8 @@ underline); team links stay purple. Due Factor in recaps is a cell grid (centere
 for sports with none. Home's Run It Back card has no sport chips.
 Off-season arenas (Chris, Dec 22): no Best Bet of Last Season or Season in Review sections (the recap covers it); [[awards]] puts
 the arena's Run To Your Bets Awards (offseason.awards) inside a season recap (MLB and WNBA reviews, after the Leaderboard).
+Recap QA (Chris, Dec 27): no hover highlight on the Best Bets that cashed boxes; Due Factor's text sits above its table (every sport), with streaks
+counted past the table's 5 weeks; the closing section gets a real heading ("The quarterfinals have arrived") and the week's game count, never a plain "Up next" on a big week.
 Delete in admin (Chris, Dec 27: "I need to be able to delete old ones we didn't publish"; Worker /bestbets/delete and /recaps/delete,
 tests/test_admin_delete.py): only a draft that was never published, two clicks; Best Bets has an Old drafts pill (games before
 today) with Delete all; one commit however many go. /bestbets/list returns every article's id, so a deleted one drops off before the next build.
