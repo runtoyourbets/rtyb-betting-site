@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-27T18:43Z",
+ "fetched": "2026-12-27T19:02Z",
  "days": {
   "2026-12-27": [
    {
@@ -134,10 +134,10 @@
      "src": null
     },
     "hg": {
-     "name": "Jesper Wallstedt",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "name": "Filip Gustavsson",
+     "status": "confirmed",
+     "news": "Gustavsson will start vs. Vegas on Monday.",
+     "src": "Joe Smith"
     }
    },
    {
