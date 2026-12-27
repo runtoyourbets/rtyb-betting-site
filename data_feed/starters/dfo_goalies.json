@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-27T03:03Z",
+ "fetched": "2026-12-27T03:23Z",
  "days": {
   "2026-12-26": [
    {
@@ -139,23 +139,6 @@
     }
    },
    {
-    "away": "VGK",
-    "home": "SJ",
-    "start": "2026-12-27T03:00:00.000Z",
-    "ag": {
-     "name": "Adin Hill",
-     "status": "confirmed",
-     "news": "Hill led the Golden Knights onto the ice for warmups.",
-     "src": "Max Miller"
-    },
-    "hg": {
-     "name": "Alex Nedeljkovic",
-     "status": "confirmed",
-     "news": "Nedeljkovic will start vs. Vegas on Saturday.",
-     "src": "Max Miller"
-    }
-   },
-   {
     "away": "UTA",
     "home": "LA",
     "start": "2026-12-27T03:00:00.000Z",
@@ -170,6 +153,23 @@
      "status": "confirmed",
      "news": "Forsberg led the Kings onto the ice for warmups.",
      "src": "Zach Dooley"
+    }
+   },
+   {
+    "away": "VGK",
+    "home": "SJ",
+    "start": "2026-12-27T03:00:00.000Z",
+    "ag": {
+     "name": "Adin Hill",
+     "status": "confirmed",
+     "news": "Hill led the Golden Knights onto the ice for warmups.",
+     "src": "Max Miller"
+    },
+    "hg": {
+     "name": "Alex Nedeljkovic",
+     "status": "confirmed",
+     "news": "Nedeljkovic will start vs. Vegas on Saturday.",
+     "src": "Max Miller"
     }
    },
    {
