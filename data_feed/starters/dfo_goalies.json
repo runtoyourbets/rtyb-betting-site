@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-27T14:23Z",
+ "fetched": "2026-12-27T14:44Z",
  "days": {
   "2026-12-27": [
    {
@@ -54,6 +54,23 @@
     }
    },
    {
+    "away": "OTT",
+    "home": "NYI",
+    "start": "2026-12-28T00:00:00.000Z",
+    "ag": {
+     "name": "Linus Ullmark",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Semyon Varlamov",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
     "away": "BOS",
     "home": "NJ",
     "start": "2026-12-28T00:00:00.000Z",
@@ -82,23 +99,6 @@
     },
     "hg": {
      "name": "Jacob Fowler",
-     "status": "projected",
-     "news": null,
-     "src": null
-    }
-   },
-   {
-    "away": "OTT",
-    "home": "NYI",
-    "start": "2026-12-28T00:00:00.000Z",
-    "ag": {
-     "name": "Linus Ullmark",
-     "status": "projected",
-     "news": null,
-     "src": null
-    },
-    "hg": {
-     "name": "Semyon Varlamov",
      "status": "projected",
      "news": null,
      "src": null
