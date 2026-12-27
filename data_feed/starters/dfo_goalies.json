@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-26T23:23Z",
+ "fetched": "2026-12-26T23:52Z",
  "days": {
   "2026-12-26": [
    {
@@ -48,9 +48,9 @@
     },
     "hg": {
      "name": "Juuse Saros",
-     "status": "likely",
-     "news": "Saros is expected to start Saturday vs. Detroit.",
-     "src": "Max Herz"
+     "status": "confirmed",
+     "news": "Saros led the Predators onto the ice for warmups.",
+     "src": "Brooks Bratten"
     }
    },
    {
@@ -65,9 +65,9 @@
     },
     "hg": {
      "name": "Colten Ellis",
-     "status": "likely",
-     "news": "Ellis is expected to start Saturday vs. New Jersey.",
-     "src": "Rachel Lenzi"
+     "status": "confirmed",
+     "news": "Ellis led the Sabres onto the ice for warmups.",
+     "src": "Heather Engel"
     }
    },
    {
@@ -76,8 +76,8 @@
     "start": "2026-12-27T00:00:00.000Z",
     "ag": {
      "name": "Anthony Stolarz",
-     "status": "likely",
-     "news": "Stolarz is expected to start in Montreal on Saturday.",
+     "status": "confirmed",
+     "news": "Stolarz led the Maple Leafs onto the ice for warmups.",
      "src": "David Alter"
     },
     "hg": {
@@ -99,9 +99,9 @@
     },
     "hg": {
      "name": "Pyotr Kochetkov",
-     "status": "likely",
-     "news": "Kochetkov is expected to start Saturday vs. Pittsburgh.",
-     "src": "Walt Ruff"
+     "status": "confirmed",
+     "news": "Kochetkov led the Hurricanes onto the ice for warmups.",
+     "src": "Josh Getzoff"
     }
    },
    {
