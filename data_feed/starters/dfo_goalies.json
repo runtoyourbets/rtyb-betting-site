@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-27T18:19Z",
+ "fetched": "2026-12-27T18:43Z",
  "days": {
   "2026-12-27": [
    {
@@ -8,9 +8,9 @@
     "start": "2026-12-27T20:00:00.000Z",
     "ag": {
      "name": "Joseph Woll",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Woll will start in Chicago on Sunday.",
+     "src": "Jackie Spiegel"
     },
     "hg": {
      "name": "Spencer Knight",
