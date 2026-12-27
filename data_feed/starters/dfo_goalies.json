@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-27T21:53Z",
+ "fetched": "2026-12-27T22:19Z",
  "days": {
   "2026-12-27": [
    {
@@ -82,9 +82,9 @@
     },
     "hg": {
      "name": "Jake Allen",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Allen will start vs. Boston on Sunday.",
+     "src": "James Nichols"
     }
    },
    {
