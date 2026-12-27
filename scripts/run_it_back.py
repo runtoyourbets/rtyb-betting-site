@@ -743,14 +743,15 @@ def all_final(night):
 
 
 def hot(now_utc=None):
-    """The top Hot right now card (scripts/hot_hand.py) for the closing block."""
+    """The top Hot right now card (scripts/hot_hand.py) for the closing block, from the sports you can bet today."""
     import hot_hand
     import picks_v2
     try:
         log = json.load(open(picks_v2.log_path(), encoding='utf-8'))
     except (OSError, ValueError):
         return None
-    hs = [h for h in (hot_hand.best(log, s['key'], now_utc) for s in sports.LAUNCHED) if h]
+    can = hot_hand.playable([s['key'] for s in sports.LAUNCHED], now_utc)
+    hs = [h for h in (hot_hand.best(log, k, now_utc) for k in (s['key'] for s in sports.LAUNCHED) if k in can) if h]
     hs.sort(key=lambda h: (h['window'], -h['u']))
     if not hs:
         return None
@@ -1053,13 +1054,22 @@ def sport_section(doc, key, root):
             f'{results_html(f, key)}<div class="rb-body">{paras}</div>{lead}{quick}<div class="rb-boxes">{boxes}</div><p class="rb-links">{more}</p></section>')
 
 
+_HOT = {}
+
+
+def hot_now(now_utc=None):
+    """hot(), worked out once a build and shared by every night's page."""
+    if 'h' not in _HOT:
+        _HOT['h'] = hot(now_utc)
+    return _HOT['h']
+
+
 def hot_block(doc, root):
+    """The closing card follows the clock (Chris, Dec 27: "make sure the cards are actionable"): today's hottest sport with a
+    game still to start, on every night's page, never the card saved with the draft."""
     import hot_hand
-    h = doc.get('hot')
+    h = hot_now()
     if not h:
-        return ''
-    h = dict(h)
-    if not sports.BY_KEY.get(h.get('sport')):
         return ''
     return (f'<section class="rb-hot"><h2 class="rb-h2">Hot right now</h2>{hot_hand.card(h, root)}'
             f'<p class="rb-picks">Today&rsquo;s picks are up. <a href="{root}picks/">See all picks &rarr;</a></p></section>')

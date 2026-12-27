@@ -2,6 +2,7 @@
 import os
 import sys
 import unittest
+from unittest import mock
 from datetime import datetime, timezone
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'scripts'))
@@ -46,8 +47,24 @@ class HotHand(unittest.TestCase):
 
     def test_index_one_per_sport(self):
         ps = [pk(i, '2026-12-14', 'W', 0.9) for i in range(5)] + [pk(10 + i, '2026-12-14', 'W', 0.9, sport='nhl', seg='1p', sel='hi') for i in range(5)]
-        b = H.index_block(log(*ps), ['nba', 'nhl', 'nfl'], '../', NOW)
+        with mock.patch.object(H, 'playable', side_effect=lambda keys, *a, **k: set(keys)):
+            b = H.index_block(log(*ps), ['nba', 'nhl', 'nfl'], '../', NOW)
         self.assertEqual(b.count('class="hh"'), 2)
+
+    def test_only_sports_you_can_bet_today(self):
+        # Chris, Dec 27: a lined game still to start today, or no card
+        class Sp:
+            def __init__(self, *gs):
+                self.gs = gs
+
+            def games(self, d):
+                return [g for g in self.gs if g['d'] == d]
+        line = {'1h': {}}
+        S = {'nba': Sp({'d': '2026-12-15', 'start': '2026-12-16T00:00Z', 'odds': line}),
+             'nhl': Sp({'d': '2026-12-15', 'start': '2026-12-15T15:00Z', 'odds': line}),     # already started
+             'ncaab': Sp({'d': '2026-12-15', 'start': '2026-12-16T00:00Z', 'odds': None}),   # no line
+             'nfl': Sp({'d': '2026-12-17', 'start': '2026-12-18T01:15Z', 'odds': line})}     # Thursday
+        self.assertEqual(H.playable(list(S), NOW, S), {'nba'})
 
 
 if __name__ == '__main__':

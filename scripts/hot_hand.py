@@ -9,6 +9,7 @@ win rate, then the bigger sample. No season record, no "full record" link: the c
 window and ends with "View Picks for Today".
 
 One card a sport (its own Picks page); the Picks index shows up to 3, one per sport, the hottest first.
+A card only promotes a sport you can bet today (Chris, Dec 27: "make sure the cards are actionable"): playable().
 Units are .tm-u, hidden from guests (config/access.json hide_for_guests.units); guests see the record.
 """
 from datetime import datetime, timedelta, timezone
@@ -27,6 +28,23 @@ FLAME = ('<svg class="hh-flame" viewBox="0 0 24 24" aria-hidden="true" fill="non
 def today_et(now_utc=None):
     import front
     return (now_utc or datetime.now(timezone.utc)).astimezone(front.ET).date()
+
+
+def playable(keys, now_utc=None, S=None):
+    """The sports of `keys` with a game still to start today (ET) that has a line (Chris, Dec 27): no College Football
+    card on a day without a bowl, no NFL on a Tuesday. S: {key: front.Sport} already loaded."""
+    import front
+    now = now_utc or datetime.now(timezone.utc)
+    day, stamp = today_et(now).isoformat(), now.strftime('%Y-%m-%dT%H:%M')
+    out = set()
+    for k in keys:
+        sp = sports.BY_KEY.get(k)
+        if not sp:
+            continue
+        sport = (S or {}).get(k) or front.Sport(sp)
+        if any((g.get('start') or '')[:16] > stamp and (g.get('odds') or (g.get('fo') or {}).get('game')) for g in sport.games(day)):
+            out.add(k)
+    return out
 
 
 def angle(p):
@@ -85,7 +103,7 @@ def ranked(picks, key, day, days):
 
 
 def best(log, key, now_utc=None):
-    """The sport's hottest angle: {angle, name, window, label, w, l, p, u}, or None."""
+    """The sport's hottest angle: {angle, name, window, label, w, l, p, u}, or None. Callers check playable() first."""
     sp = sports.BY_KEY.get(key)
     if not sp:
         return None
@@ -114,12 +132,13 @@ def card(h, root):
 
 
 def sport_block(log, key, root, now_utc=None):
-    h = best(log, key, now_utc)
+    h = best(log, key, now_utc) if playable([key], now_utc) else None
     return f'<div class="hh-row">{card(h, root)}</div>' if h else ''
 
 
 def index_block(log, keys, root, now_utc=None):
-    hs = [h for h in (best(log, k, now_utc) for k in keys) if h]
+    can = playable(keys, now_utc)
+    hs = [h for h in (best(log, k, now_utc) for k in keys if k in can) if h]
     hs.sort(key=lambda h: (h['window'], -h['u']))
     hs = hs[:INDEX_CARDS]
     return f'<div class="hh-row hh-row-ix">{"".join(card(h, root) for h in hs)}</div>' if hs else ''

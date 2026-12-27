@@ -412,7 +412,9 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   3, 5, 7, 14, 30 days until one does; ranked by units, then win rate, then sample. The card: Hot right now + the window
   ("Last 3 days"), the sport icon and the angle's name, the record, units (.tm-u: guests don't see them), the %, and
   "View Picks for Today" (never "tonight"; no full-record link). One card on each sport's Picks page; the Picks index up
-  to 3, one a sport, the shortest window first. Not on Home, hubs, Trends or Streaks unless Chris asks.
+  to 3, one a sport, the shortest window first. Actionable only (Chris, Dec 27: "we shouldn't be promoting a sport that doesn't
+  have games"): hot_hand.playable, a sport shows on a card or the Picks Strip only with a lined game still to start today (ET),
+  football on its game days only; Run It Back's closing card is worked out each build, not saved with the night. Not on Home, hubs, Trends or Streaks unless Chris asks.
 - Bet by persona (Chris, Dec 15; scripts/bettor_types.py, picks_pages.sport_body / personas / stacked, tests/test_bettor_types.py,
   template.html .bt-* / .pk-per / .pk-stk; canvas "Bet by persona"): seven personas, every pick in each one its evidence points to
   (overlap allowed): Momentum (Rider, Hot), Contrarian (Due), Situational (Spot, Home Cooking, Road Weary, Tired, Fresh), Matchup

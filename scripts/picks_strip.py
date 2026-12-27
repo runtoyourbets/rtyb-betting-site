@@ -2,7 +2,7 @@
 The Picks Strip (Chris, Dec 15; canvas "Picks Cards": E on a computer, M1 on phones): one slim line between features
 that sends people to Picks. A gold "RTYB PICKS" tag, the sentence, "View →". Phones: the short line (never wraps).
 
-What rotates (only green numbers ever show):
+What rotates (only green numbers ever show, and only sports with a lined game still to start today; Chris, Dec 27):
   Hot right now      each sport's hottest angle lately (scripts/hot_hand.py: 5+ picks, up in units)
   Top Bettor         the persona with the best win rate on the latest game day (58%+, 3+ decided)
   Stacked today      today's plays that fit 3+ personas and have the move
@@ -60,9 +60,12 @@ def items(keys, root, now_utc, S=None):
     log = _log()
     out = []
     one = len(keys) == 1
+    can = hot_hand.playable(keys, now_utc, S)   # nothing to bet today: nothing to promote (Chris, Dec 27)
+    if not can:
+        return out
     for k in keys:
         sp = sports.BY_KEY.get(k)
-        if not sp:
+        if not sp or k not in can:
             continue
         href = f'{root}{sports.picks_path(sp).lstrip("/")}'
         h = hot_hand.best(log, k, now_utc)
@@ -91,7 +94,7 @@ def items(keys, root, now_utc, S=None):
         import front
         S = S if S is not None else front.load(now_utc or datetime.now(timezone.utc))
         tl = picks_pages.todays(log, now_utc or datetime.now(timezone.utc), S)
-        n = sum(1 for k in keys for p in tl.get(k) or [] if picks_pages.stacked(p) and not picks_pages.started(p, now_utc or datetime.now(timezone.utc)))
+        n = sum(1 for k in keys if k in can for p in tl.get(k) or [] if picks_pages.stacked(p) and not picks_pages.started(p, now_utc or datetime.now(timezone.utc)))
         if n:
             href = f'{root}{sports.picks_path(sports.BY_KEY[keys[0]]).lstrip("/")}' if one else f'{root}picks/'
             out.append((STACK, 'Stacked today:', f'{n} play{"s fit" if n != 1 else " fits"} three or more personas and {"have" if n != 1 else "has"} the move',
