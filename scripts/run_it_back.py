@@ -773,6 +773,7 @@ How we write it:
 
 Answer with JSON only:
 {{"headline": "the night in under 80 characters, the best story first",
+  "card": "the headline's best story in 36 characters or fewer, a full thought, no score or price: Commanders Stun the Vikings",
   "dek": "one sentence, under 160 characters",
   "sports": {{"<sport key>": ["paragraph", "paragraph"], ...}}}}
 One entry per sport in the facts, in their order: up to 4 short paragraphs each (2 to 4 sentences per paragraph), in
@@ -806,7 +807,7 @@ def write(facts, night, fix=None):
     out = json.loads(m.group(0))
     clean = lambda x: hyphens.plain(str(x or '')).strip()
     lines = {k: [clean(s) for s in (out.get('sports') or {}).get(k) or []][:4] for k in facts}
-    return clean(out.get('headline')), clean(out.get('dek')), lines, resp.model
+    return clean(out.get('headline')), clean(out.get('dek')), lines, resp.model, clean(out.get('card'))
 
 
 def draft(night=None, now_utc=None, force=False):
@@ -833,8 +834,9 @@ def draft(night=None, now_utc=None, force=False):
         return None
     stamp = datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%MZ')
 
-    def made(headline, dek, lines, model):
+    def made(headline, dek, lines, model, card=''):
         return {'night': night, 'status': 'draft', 'headline': headline, 'dek': dek,
+                **({'card': card} if 0 < len(card) <= 40 else {}),   # too long: the card cuts the headline to its first thought
                 'sports': {k: {'on': ((cur or {}).get('sports') or {}).get(k, {}).get('on', True), 'lines': lines.get(k) or []} for k in facts},
                 'facts': facts, 'hot': (cur or {}).get('hot') or hot(now_utc), 'made': (cur or {}).get('made') or stamp,
                 'drafted': {'model': model, 'at': stamp}, 'published': None}

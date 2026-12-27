@@ -896,6 +896,9 @@ counted past the table's 5 weeks; the closing section gets a real heading ("The 
 NHL recap QA (Chris, Dec 27, every sport): the Results box has its own heading ("Week 13 by the numbers"); a "## Label: Team" heading draws as the
 label, then the team under it, smaller, with its logo and link (recaps.subheads; a game's line gets both logos, no team no logo; no colon shows);
 back-to-back rows have space between the cells; [[dogs]] is the Top 5 upsets by price plus how many dogs won, never all of them.
+Card headlines (Chris, Dec 27: "I don't want to see the ellipsis"): every recap and Run It Back night has a `card`, a full
+thought in 40 characters or fewer (recaps.card_text; admin's Card headline box; Run It Back's writer makes its own); cards never
+clamp or cut text. With no `card`, the headline's first thought without the score or price.
 Report cards (Chris, Dec 27): Early Season is College Basketball only; NHL and NBA go straight to Midseason (the first stretch of games vs the second, a
 grade per market plus an overall, a toggle, a More button, most improved / biggest drop, what to watch; the format is still being settled).
 College Basketball Early Season (Chris, Dec 27; scripts/report_card.py, tests/test_report_card.py, .rg-*; a season recap with `h1`): grades are

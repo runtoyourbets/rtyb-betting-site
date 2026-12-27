@@ -4824,6 +4824,7 @@
       '</div>' +
       '<p class="note">Season: the year it starts (2026 for the 2026 NFL season and for 2026-27 basketball and hockey). A weekly recap covers the 7 days ending on its last day (football: Tuesday to Monday); a season recap covers the season up to that day (Season in Review: set it after the last game). The address is /' + esc(rel(d)) + (isNew ? '' : ' and doesn\u2019t change') + '.</p>' +
       '<label class="bb-f">Headline<input type="text" id="rcHead" maxlength="200" value="' + esc(d.headline || '') + '"></label>' +
+      '<label class="bb-f">Card headline (short, 40 characters at most)<input type="text" id="rcCard" maxlength="40" value="' + esc(d.card || '') + '"></label>' +
       '<label class="bb-f">Summary under the headline<input type="text" id="rcDek" maxlength="400" value="' + esc(d.dek || '') + '"></label>' +
       '<label class="bb-f">By' + sel('rcAuthor', AUTH, d.author || 'cd') + '</label>' +
       '<h3>Photo</h3>' + (imgSrc() ? '<img src="' + imgSrc() + '" alt="" style="width:100%;max-width:420px;border-radius:8px"><p class="note">Current photo. Upload a new one to replace it.</p>' : '<p class="note">No photo yet: the page shows none until you add one.</p>') +
@@ -4844,7 +4845,7 @@
   function collect() {
     var d = R.ed;
     if (!d.updated) { d._slug = $('rcSport').value; d.season = Number($('rcSeason').value); d.kind = $('rcKind').value || undefined; d.week = d.kind ? null : Number($('rcWeek').value); }
-    d.end = $('rcEnd').value || null; d.headline = $('rcHead').value.trim(); d.dek = $('rcDek').value.trim();
+    d.end = $('rcEnd').value || null; d.headline = $('rcHead').value.trim(); d.card = $('rcCard').value.trim(); d.dek = $('rcDek').value.trim();
     d.author = $('rcAuthor').value; d.body = $('rcBody').value;
     var alt = $('rcAlt').value.trim();
     if (d.image) d.image.alt = alt; else if (alt) d.image = { alt: alt };

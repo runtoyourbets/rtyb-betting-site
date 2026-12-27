@@ -1,0 +1,56 @@
+{
+ "id": "ncaaf-2026-12-28-army-vs-virginia-tech",
+ "sport": "ncaaf",
+ "game": "401874423",
+ "date": "2026-12-28",
+ "away": "army-black-knights",
+ "home": "virginia-tech-hokies",
+ "start": "2026-12-28T19:00Z",
+ "status": "draft",
+ "headline": "Freedom Mortgage Military Bowl Best Bets: Army vs Virginia Tech Picks & Predictions (Dec 28)",
+ "dek": "Army vs Virginia Tech in the Military Bowl: the Hokies led at the half in nine of 12 games this season, and now they're getting points before the break.",
+ "summary": [
+  "Army and Virginia Tech meet in the Military Bowl on Monday at 2:00 PM ET in Annapolis.",
+  "Key number: Virginia Tech is 9-3 in 1st halves this season, and 2-10 in 2nd halves.",
+  "Expect the Hokies to be ready early. Finishing has been their problem, so we're out at the half."
+ ],
+ "take": "James Franklin didn't come to Blacksburg to go 6-7.\n\nHis first season started 4-0 and ended with four straight losses, the last one 37-13 to Virginia. That's a long month to sit with. A bowl game is his chance to change the conversation before year two.\n\nHe's been here before. Franklin went 6-6 in his first regular season at Vanderbilt and at Penn State too. He lost the Vanderbilt bowl by a touchdown and won the Penn State one in overtime. He's 7-7 in bowls for his career, and he's 2-0 against Army.\n\nEverybody loves a service academy in a bowl, and I get it. But that story is in the price now. Virginia Tech opened as a 3.5-point favorite, and today they're the underdog.\n\nHere's what I keep coming back to. This team starts games well. The Hokies led at the half in nine of 12 this season, even in Miami, where they were three-touchdown underdogs. It's the 2nd half that got away from them.\n\nSo I'm not asking them to finish. I just need them tied or ahead at the break.",
+ "angle": "### How the 1st half plays\n\nVirginia Tech is **9-3** in 1st halves this season and wins them by an average of 18.8 to 10.6. In 2nd halves, the Hokies are **2-10** and get outscored 16.1 to 11.4. That's the whole reason for this bet.\n\n### The line moved to us\n\nVirginia Tech opened at -3.5 for the game and is now +2.5. In the 1st half, they've gone from laying a half point to getting one, so a tie at the break wins.\n\n### Franklin against Army\n\nHe's beaten Army twice, 44-21 at Vanderbilt in 2011 and 20-14 at Penn State in 2015.\n\n### What's working against us\n\nArmy has won six of its last seven bowls and is 7-3-2 in 1st halves this season. Virginia Tech has cooled off, too: 2-3 in its last five 1st halves, with home losses to Stanford and Virginia. Defensive tackle Kemari Copeland is out, and that hurts against a team that runs for 309 yards a game. Franklin has also said some younger players will get a look.",
+ "bets": [
+  {
+   "seg": "1h",
+   "mk": "ats",
+   "side": "home",
+   "line": 0.5,
+   "price": -110,
+   "u": 1
+  }
+ ],
+ "bf_off": [],
+ "image": {
+  "v": "my6e3zp6",
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "alt": "James Franklin and Virginia Tech face Army in the Military Bowl."
+ },
+ "go_live": null,
+ "show": "kickoff",
+ "pin": false,
+ "team_pages": true,
+ "published": null,
+ "updated": "2026-12-27T21:58:26Z",
+ "drafted": {
+  "model": "claude-opus-5-6",
+  "at": "2026-12-27T21:58:26Z",
+  "bets": [
+   {
+    "seg": "1h",
+    "mk": "ats",
+    "side": "home"
+   }
+  ]
+ },
+ "author": "dj"
+}

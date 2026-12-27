@@ -1310,6 +1310,23 @@ def _newest_night(now_utc, days=7):
     return None, None
 
 
+CARD_MAX = 40   # two lines on a phone card, so nothing is ever cut off (Chris, Dec 27)
+
+
+def card_text(d):
+    """The short headline on a card (Chris, Dec 27: "I don't want to see things cut off"): the recap's own `card`, else its
+    headline's first thought, without the score or the price."""
+    own = str(d.get('card') or '').strip()
+    if own:
+        return own
+    t = re.split(r'[,;:]\s', d.get('headline') or '', maxsplit=1)[0]
+    t = re.sub(r'\s(?:at\s(?:nearly\s)?)?[+-]\d{3,}\b', '', t)
+    t = re.sub(r'\s\d+-\d+\b(?!\s(?:ATS|on|in)\b)', '', t)
+    if len(t) > CARD_MAX:
+        t = re.split(r'\s(?:as|after|while|and|from|to)\s', t, maxsplit=1)[0]
+    return t.strip()
+
+
 def _rib_card(night, d, root, sp=None):
     import run_it_back
     keys = [s['key'] for s in sports.SPORTS if s['key'] in (d.get('facts') or {})
@@ -1319,11 +1336,10 @@ def _rib_card(night, d, root, sp=None):
     chips = ''.join(f'<span class="rcx-chip">{esc(sports.BY_KEY[k]["label"])}</span>' for k in keys)
     href = f'{root}{run_it_back.HUB}{night}/' + (f'#{sp["slug"]}' if sp else '')
     kick = f'{esc(sports.BY_KEY[sp["key"]]["label"])} &middot; ' if sp else ''
-    head = re.split(r'[,;:]\s', d['headline'], maxsplit=1)[0].strip()   # one sentence (Chris, Dec 22)
     return (f'<a class="rcx-card rcx-rib st-card" href="{href}"><span class="rcx-img rcx-ribimg">{run_it_back.icon()}'
             f'<span class="rcx-day">Run It Back</span><span class="rcx-chips">{chips}</span></span>'
             f'<span class="rcx-b"><span class="rcx-k rcx-kd">{esc(run_it_back.short_day(night))}{(" &middot; " + kick[:-10]) if kick else ""}</span>'
-            f'<span class="rcx-t">{esc(head)}</span>'
+            f'<span class="rcx-t">{esc(card_text(d))}</span>'
             f'<span class="rcx-go rcx-go-rib">View Recap &rarr;</span></span></a>')
 
 
@@ -1334,7 +1350,7 @@ def _recap_card(d, root, hidden=False):
     name = esc(sports.seo_name(sp)) if sp else ''
     ic = f'<span class="rcx-si">{icons.sport_icon(sp)}</span>' if sp else ''
     return (f'<a class="rcx-card st-card" href="{root}{rel(d)}"{" hidden data-rcx-more" if hidden else ""}><span class="rcx-img">{pic}</span>'
-            f'<span class="rcx-b"><span class="rcx-k">{ic}{name} &middot; {esc(tag(d))}</span><span class="rcx-t">{esc(d["headline"])}</span>'
+            f'<span class="rcx-b"><span class="rcx-k">{ic}{name} &middot; {esc(tag(d))}</span><span class="rcx-t">{esc(card_text(d))}</span>'
             f'<span class="rcx-go">View Recap &rarr;</span></span></a>')
 
 
