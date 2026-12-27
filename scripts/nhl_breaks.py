@@ -9,7 +9,7 @@ next period's (80 credits a game, two breaks). Every book's row is kept with its
 the book stopped moving before the period ended can be dropped.
 
 -> data_feed/oddsapi/nhl_breaks/{season end year}.json {games: {id: {ends, b1, b2}}}. Resumable.
-Run: python3 scripts/nhl_breaks.py --max-credits 50000 [--limit 3] [--commit]
+Run: python3 scripts/nhl_breaks.py --max-credits 50000 [--season last] [--limit 3] [--commit]
 """
 import argparse
 import json
@@ -26,6 +26,11 @@ OUT = os.path.join(A.OUT_DIR, 'nhl_breaks')
 TZ = {'EST': -5, 'EDT': -4, 'CST': -6, 'CDT': -5, 'MST': -7, 'MDT': -6, 'PST': -8, 'PDT': -7}
 END = re.compile(r'Period End-?\s*Local time:\s*(\d{1,2}):(\d{2})\s*([A-Z]{3})')
 BREAKS = {'b1': ('h2h', 'totals', 'h2h_p2', 'totals_p2'), 'b2': ('h2h', 'totals', 'h2h_p3', 'totals_p3')}
+# last season grades only the angles this season's test turned up (Chris, Dec 26; 40 credits a game), fixed before
+# the pull: the moneyline after the 1st 1+ point better than fair; a team that won its last four 2nd periods (ties
+# skipped) in the next 2nd; the live game Under after the 2nd 2+ points better than fair; the 3rd period Under 2.5
+# when tied or within one.
+CONFIRM = {'b1': ('h2h', 'h2h_p2'), 'b2': ('totals', 'totals_p3')}
 
 
 def period_ends(html, start):
@@ -69,8 +74,8 @@ def rows(data, away, home):
     return out
 
 
-def finals():
-    with open(os.path.join(A.ROOT, 'nhl', 'sport.json'), encoding='utf-8') as f:
+def finals(which='this'):
+    with open(os.path.join(A.ROOT, 'nhl', 'history-games.json' if which == 'last' else 'sport.json'), encoding='utf-8') as f:
         got = {}
 
         def walk(o):
@@ -90,11 +95,12 @@ def finals():
 def main():
     p = argparse.ArgumentParser()
     p.add_argument('--max-credits', type=int, required=True)
+    p.add_argument('--season', choices=['this', 'last'], default='this')
     p.add_argument('--limit', type=int, default=0)
     p.add_argument('--commit', action='store_true')
     a = p.parse_args()
     A.BUDGET = a.max_credits
-    games = finals()
+    games, breaks = finals(a.season), CONFIRM if a.season == 'last' else BREAKS
     season = max(int(g[:4]) for g in games) + 1
     games = {k: g for k, g in games.items() if int(k[:4]) == season - 1}
     path = os.path.join(OUT, f'{season}.json')
@@ -129,7 +135,7 @@ def main():
                     print(g['id'], 'no period times', len(ends))
                     continue
                 rec = {'away': g['away'], 'home': g['home'], 'ends': [A.iso(t) for t in ends[:2]]}
-                for j, (b, markets) in enumerate(BREAKS.items()):
+                for j, (b, markets) in enumerate(breaks.items()):
                     resp = A.historical_event_odds('nhl', e['id'], ends[j] + timedelta(minutes=WAIT), list(markets)) or {}
                     rec[b] = dict(rows(resp.get('data'), e['away_team'], e['home_team']), seen=resp.get('timestamp'))
                 saved['games'][g['id']] = rec

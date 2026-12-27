@@ -148,7 +148,7 @@ jobs:
           if [ "$JOB" = "tt-opens" ]; then EXTRA="--team-totals --tt-opens"; fi
           if [ "$JOB" = "opens" ]; then EXTRA="--opens"; fi
           if [ "$JOB" = "opens-morning" ]; then EXTRA="--opens --morning"; fi
-          if [ "$JOB" = "nhl-breaks" ]; then python3 scripts/nhl_breaks.py --max-credits "$MAX_CREDITS" --commit; exit 0; fi
+          if [ "$JOB" = "nhl-breaks" ]; then python3 scripts/nhl_breaks.py --max-credits "$MAX_CREDITS" --season "$([ "$SEASON" = last ] && echo last || echo this)" --commit; exit 0; fi
           if [ "$JOB" = "nhl-breaks-test" ]; then python3 scripts/nhl_breaks.py --max-credits 400 --limit 3 --commit; exit 0; fi
           if [ "$JOB" = "archive" ]; then
             # the season before last, every sport and market (Dec 6: three seasons
