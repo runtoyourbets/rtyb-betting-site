@@ -30,5 +30,11 @@ class Bylines(unittest.TestCase):
             self.assertEqual(recaps.AUTHORS[k][1], bb.AUTHORS[k]['dir'])
 
 
+    def test_recaps_are_toms(self):
+        for d in recaps.docs(live_only=False):
+            self.assertEqual(d.get('author'), 'tom', d.get('headline'))
+        self.assertIn('Betting Recaps', bb.author_recaps('tom', '../../'))
+
+
 if __name__ == '__main__':
     unittest.main()

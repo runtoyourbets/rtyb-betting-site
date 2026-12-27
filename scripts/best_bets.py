@@ -61,9 +61,9 @@ AUTHORS = {
     'dj': {'dir': 'best-bets/dj/', 'name': 'Donovan James', 'by': 'Donovan James', 'sub': 'College & Pro Sports', 'sports': ('ncaab', 'ncaaf', 'ncaabase'),
            'title': 'Donovan James (DJ): College & Pro Best Bets | Run To Your Bets',
            'desc': 'Donovan James (DJ) covers college sports and the pros for Run To Your Bets: every Best Bet he has written, graded at the posted price.'},
-    'tom': {'dir': 'best-bets/tom/', 'name': 'Tom Andersen', 'by': 'Tom Andersen', 'sub': 'Basketball & Hockey', 'sports': (),
-            'title': 'Tom Andersen: Basketball & Hockey Best Bets | Run To Your Bets',
-            'desc': 'Tom Andersen covers basketball and hockey for Run To Your Bets: every NBA, NHL and college basketball Best Bet he has written, graded at the posted price.'},
+    'tom': {'dir': 'best-bets/tom/', 'name': 'Tom Andersen', 'by': 'Tom Andersen', 'sub': 'Betting Recaps, Basketball & Hockey', 'sports': (),
+            'title': 'Tom Andersen: Betting Recaps, Basketball & Hockey Best Bets | Run To Your Bets',
+            'desc': 'Tom Andersen writes the weekly betting recaps and report cards for every sport at Run To Your Bets, plus basketball and hockey Best Bets.'},
     # an article set to author "staff" (any sport): its page is staff_page.py's /betting-staff/, not an author page here
     'staff': {'dir': STAFF_DIR, 'name': STAFF, 'by': 'RTYB Betting Staff', 'sub': 'Run To Your Bets', 'sports': ()},
 }
@@ -1152,11 +1152,25 @@ ABOUT = {
            'college basketball and, when its season starts, college baseball. He writes about the pros too. College slates are huge, so DJ goes where the numbers point: '
            'conference splits, travel spots and the first-half lines, the segment this site was built on. Every DJ Best Bet is the story, '
            'the spot and the numbers behind our lean, posted before the game.</p>'),
-    'tom': ('About Tom Andersen', '<p>Tom Andersen covers basketball and hockey for Run To Your Bets: the NBA, the NHL and college hoops. '
+    'tom': ('About Tom Andersen', '<p>Tom Andersen writes the weekly betting recaps and season report cards for every sport at Run To Your Bets, and covers the NBA, '
+            'the NHL and college hoops. '
             'He starts where the games do, with the 1st quarter, the 1st half and the 1st period, and with the spots that shape them: '
             'back-to-backs, travel, rest and who is in goal. Every one of his Best Bets is the story, the spot and the numbers behind '
             'our lean, posted before the game.</p>'),
 }
+
+
+def author_recaps(who, root):
+    """The weekly recaps and report cards a writer has up (Tom Andersen's, Chris Dec 27), the newest first."""
+    try:
+        import recaps
+        ds = recaps._order(d for d in recaps.docs() if d.get('author') == who)
+        if not ds:
+            return ''
+        return f'<h2 class="bb-h2">Betting Recaps</h2><div class="rcx-grid">{"".join(recaps._recap_card(d, root) for d in ds[:8])}</div>'
+    except Exception as e:   # never stops the page
+        print(f'Author recaps skipped: {e!r}')
+        return ''
 
 
 def author_html(arts, root, now_utc, who='cd'):
@@ -1186,6 +1200,7 @@ def author_html(arts, root, now_utc, who='cd'):
     return (f'<div class="bb-hub bb-author"><div class="bb-au-head">{av}<h1 class="pv-h1 bb-hub-h1">{esc(au.get("h1") or au["name"])}</h1></div>'
             + pills
             + (f'<div class="bb-grid bb-grid-3" id="bbAuGrid">{cards}</div>{more}' if live else '<p class="bb-note">His first Best Bets are on the way.</p>')
+            + author_recaps(who, root)
             + (record_block(live, now_utc).replace('{root}', root).replace(f'<a href="{root}{AUTHOR_DIR}">CD&rsquo;s page &rarr;</a>', '') if SHOW_RECORD else '')
             + f'<section class="bb-sec pv-body bb-au-about"><h2>{h}</h2>{about}'
             f'<p>The numbers under each pick come from the same database as the rest of the site, and every Best Bet goes through the '
