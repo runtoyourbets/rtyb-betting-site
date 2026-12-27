@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-27T17:13Z",
+ "fetched": "2026-12-27T17:31Z",
  "days": {
   "2026-12-27": [
    {
@@ -59,9 +59,9 @@
     "start": "2026-12-28T00:00:00.000Z",
     "ag": {
      "name": "Linus Ullmark",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Ullmark will start on Long Island on Sunday.",
+     "src": "Andrew Wilimek"
     },
     "hg": {
      "name": "Semyon Varlamov",
@@ -93,9 +93,9 @@
     "start": "2026-12-28T00:00:00.000Z",
     "ag": {
      "name": "Jake Oettinger",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Oettinger will start in Montreal on Sunday.",
+     "src": "Mike Heika"
     },
     "hg": {
      "name": "Jacob Fowler",
@@ -141,23 +141,6 @@
     }
    },
    {
-    "away": "SJ",
-    "home": "WPG",
-    "start": "2026-12-29T00:00:00.000Z",
-    "ag": {
-     "name": "Alex Nedeljkovic",
-     "status": "projected",
-     "news": null,
-     "src": null
-    },
-    "hg": {
-     "name": "Stuart Skinner",
-     "status": "projected",
-     "news": null,
-     "src": null
-    }
-   },
-   {
     "away": "NSH",
     "home": "FLA",
     "start": "2026-12-29T00:00:00.000Z",
@@ -192,6 +175,23 @@
     }
    },
    {
+    "away": "TB",
+    "home": "CAR",
+    "start": "2026-12-29T00:00:00.000Z",
+    "ag": {
+     "name": "Andrei Vasilevskiy",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Pyotr Kochetkov",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
     "away": "DET",
     "home": "BUF",
     "start": "2026-12-29T00:00:00.000Z",
@@ -209,17 +209,17 @@
     }
    },
    {
-    "away": "TB",
-    "home": "CAR",
+    "away": "SJ",
+    "home": "WPG",
     "start": "2026-12-29T00:00:00.000Z",
     "ag": {
-     "name": "Andrei Vasilevskiy",
+     "name": "Alex Nedeljkovic",
      "status": "projected",
      "news": null,
      "src": null
     },
     "hg": {
-     "name": "Pyotr Kochetkov",
+     "name": "Stuart Skinner",
      "status": "projected",
      "news": null,
      "src": null
