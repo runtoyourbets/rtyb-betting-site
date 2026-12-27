@@ -16,8 +16,8 @@
   "updated": "2026-12-11T22:09:32Z"
  },
  "ncaaf": {
-  "hash": "5333e17f58726994058358f2dcb6d900668fe497",
-  "updated": "2026-12-27T00:26:57Z"
+  "hash": "7f17ab1f810485ad1f2c003e27eaa5f5f1fc6e98",
+  "updated": "2026-12-27T01:50:07Z"
  },
  "nfl": {
   "hash": "7761f9a7632e59eaf8f215023b7c6b041227db52",
@@ -29,8 +29,8 @@
  },
  "pages": {
   "/": {
-   "hash": "c03dc2b437b8a90b4e5df25c3886f18c6e92e4d9",
-   "updated": "2026-12-27T01:29:49Z"
+   "hash": "74bb4a1cdf29ef3cdf4ef7652e574054f13c1358",
+   "updated": "2026-12-27T01:50:07Z"
   },
   "college-baseball/": {
    "hash": "cc12cad7a6aa667b80369f826696f8f976a92093",
@@ -57,8 +57,8 @@
    "updated": "2026-12-27T00:05:29Z"
   },
   "college-football/": {
-   "hash": "c081879334f469d669f6e68f1e0e9ab1661410c7",
-   "updated": "2026-12-27T01:29:49Z"
+   "hash": "a742dfbfa090212b7feccc434d2720c40fb36ac9",
+   "updated": "2026-12-27T01:50:07Z"
   },
   "college-football/parlays/": {
    "hash": "8bed30689c4c96692df460f6c084a8bea7e71ab5",
@@ -81,8 +81,8 @@
    "updated": "2026-12-27T00:05:29Z"
   },
   "nba/": {
-   "hash": "09d5160758628e6b718290f4ff90064dc2d30469",
-   "updated": "2026-12-27T01:29:49Z"
+   "hash": "c0c7e85a109ddaa2383232e3938755251a5dd2c6",
+   "updated": "2026-12-27T01:50:07Z"
   },
   "nba/parlays/": {
    "hash": "a35f6d0c02746751245e58e77e084d39a9482c73",
@@ -93,8 +93,8 @@
    "updated": "2026-12-27T01:06:48Z"
   },
   "nfl/": {
-   "hash": "bfe9c8c576c080ab50aa3772bccd4a9f5f155455",
-   "updated": "2026-12-27T01:29:49Z"
+   "hash": "bc823e1b9776650280241dedbe8158cfa6554b77",
+   "updated": "2026-12-27T01:50:07Z"
   },
   "nfl/parlays/": {
    "hash": "70f1028bab33ce951cb546e3d02bf9df6aeed293",
@@ -105,8 +105,8 @@
    "updated": "2026-12-27T01:06:48Z"
   },
   "nhl/": {
-   "hash": "af0fbfe65520ed90c13bd703a6737059526736b0",
-   "updated": "2026-12-27T01:29:49Z"
+   "hash": "19690a720c71b4c727a962ae696d2d6cf5c200a7",
+   "updated": "2026-12-27T01:50:07Z"
   },
   "nhl/parlays/": {
    "hash": "40d6bb4c7002a30d3f3093eb033e1d6664675fef",
