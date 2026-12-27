@@ -1545,40 +1545,48 @@ async function tgSend(env, text, to) {
   }
 }
 
-// the best 2nd-half number on each side and total, from each book's 2nd-half line or its live full-game line minus the score
+// The consensus 2nd-half number (Chris, Dec 27: "I'd like to use a consensus line to where it has to be 2 to 3 books"; not one
+// book's outlier): one number per book (its 2nd-half line, else its live full-game line minus the score), then the number
+// most books have, at least HT_MIN of them (a tie: the one nearest the middle), at the median price. The same rule as
+// scripts/second_half.py consensus(), which the backtest and the record use.
+const HT_MIN = 2;
+function htMedian(xs) { const a = xs.slice().sort((x, y) => x - y); return a.length ? (a[(a.length - 1) >> 1] + a[a.length >> 1]) / 2 : null; }
+function htCons(rows) {   // [{book, line, pa, pb}]
+  const mid = htMedian(rows.map((r) => r.line)), n = new Map();
+  rows.forEach((r) => n.set(r.line, (n.get(r.line) || 0) + 1));
+  const top = Math.max(0, ...n.values());
+  if (top < HT_MIN) return null;
+  const line = [...n.keys()].filter((l) => n.get(l) === top).sort((x, y) => Math.abs(x - mid) - Math.abs(y - mid) || x - y)[0];
+  const at = rows.filter((r) => r.line === line);
+  const price = (k) => { const xs = at.map((r) => r[k]).filter(Boolean).sort((x, y) => amPay(x) - amPay(y)); return xs.length ? xs[(xs.length - 1) >> 1] : null; };
+  return { line, pa: price("pa"), pb: price("pb"), books: at.map((r) => r.book), of: rows.length };
+}
 function htBest(odds, g, as, hs) {
-  const best = { home: null, away: null, over: null, under: null }, all = [];
-  const keep = (k, c) => {
-    all.push(Object.assign({ side: k }, c));
-    const b = best[k];
-    const better = !b || (k === "over" ? c.line < b.line : c.line > b.line) || (c.line === b.line && amPay(c.price) > amPay(b.price));
-    if (better && Number(c.price) >= -150) best[k] = c;   // never a price worse than -150
-  };
+  const sp = { h2: new Map(), live: new Map() }, tot = { h2: new Map(), live: new Map() };
   for (const bk of (odds && odds.bookmakers) || []) {
     const book = BOOK_NAME[bk.key] || bk.title || bk.key;
     for (const m of bk.markets || []) {
-      const h2 = /_h2$/.test(m.key), kind = h2 ? "2nd-half line" : "live full-game line";
+      const h2 = /_h2$/.test(m.key), src = h2 ? "h2" : "live", os = m.outcomes || [];
       if (/^spreads/.test(m.key)) {
-        for (const o of m.outcomes || []) {
-          const home = nrm(o.name) === nrm(odds.home_team), side = home ? "home" : "away";
-          if (o.point == null) continue;
-          const line = h2 ? o.point : o.point + (home ? hs - as : as - hs);
-          keep(side, { book, kind, line: Math.round(line * 2) / 2, price: o.price, raw: o.point });
-        }
+        const h = os.find((o) => nrm(o.name) === nrm(odds.home_team)), a = os.find((o) => o !== h);
+        if (!h || !a || h.point == null) continue;
+        sp[src].set(book, { book, line: Math.round((h2 ? h.point : h.point + hs - as) * 2) / 2, pa: h.price, pb: a.price });
       } else if (/^totals/.test(m.key)) {
-        for (const o of m.outcomes || []) {
-          if (o.point == null) continue;
-          const line = h2 ? o.point : o.point - (as + hs), side = /over/i.test(o.name) ? "over" : "under";
-          keep(side, { book, kind, line: Math.round(line * 2) / 2, price: o.price, raw: o.point });
-        }
+        const o = os.find((x) => /over/i.test(x.name)), u = os.find((x) => /under/i.test(x.name));
+        if (!o || !u || o.point == null) continue;
+        tot[src].set(book, { book, line: Math.round((h2 ? o.point : o.point - (as + hs)) * 2) / 2, pa: o.price, pb: u.price });
       }
     }
   }
-  return { best, n: all.length };
+  const one = (x) => [...new Map([...x.live, ...x.h2]).values()];   // a book's own 2nd-half line wins over its live line
+  const S = one(sp), T = one(tot), cs = S.length ? htCons(S) : null, ct = T.length ? htCons(T) : null;
+  const c = (x, line, price) => ({ line, price, books: x.books, of: x.of });
+  return { best: { home: cs && c(cs, cs.line, cs.pa), away: cs && c(cs, cs.line ? -cs.line : 0, cs.pb),
+    over: ct && c(ct, ct.line, ct.pa), under: ct && c(ct, ct.line, ct.pb) }, n: S.length + T.length, all: { spread: S, total: T } };
 }
 
 // PLAY or PASS for one game at halftime
-function htCall(sp, g, best) {
+function htCall(sp, g, best, as, hs) {
   const rules = sp.rules || [], plays = [], near = [];
   const edges = {
     home: best.home && g.base != null ? Math.round((best.home.line - g.base) * 10) / 10 : null,
@@ -1588,7 +1596,7 @@ function htCall(sp, g, best) {
   };
   const name = (side) => side === "home" ? g.hn : g.an, slug = (side) => side === "home" ? g.home : g.away;
   const fired = (side) => {
-    const e = edges[side]; if (e == null) return [];
+    const e = edges[side]; if (e == null || Number(best[side].price) < -150) return [];   // never a price worse than -150
     const mk = side === "home" || side === "away" ? "side" : side;
     return rules.filter((r) => {
       if (r.kind === "any") return r.market === mk && e >= r.min;
@@ -1603,20 +1611,19 @@ function htCall(sp, g, best) {
       .sort((a, b) => (edges[b.side] || 0) - (edges[a.side] || 0));
     if (!cand.length) {
       const top = pair.filter((s) => edges[s] != null && edges[s] > 0)[0];
-      if (top) near.push(`${top === "home" || top === "away" ? name(top) : (top === "over" ? "Over" : "Under")} ${edges[top]} better than the baseline, no proven angle at that size`);
+      if (top) near.push(`${top === "home" || top === "away" ? name(top) : (top === "over" ? "Over" : "Under")} ${edges[top]} points better than expected, not enough for a play`);
       continue;
     }
     const c = cand[0], b = best[c.side], e = edges[c.side], mk = pair[0] === "home" ? "side" : c.side;
     const strong = c.rs.length >= 2 || c.rs.some((r) => e >= r.min + 1.5);
     const bet = mk === "side" ? `${name(c.side)} 2H ${sgn(b.line)}` : `2H ${c.side === "over" ? "Over" : "Under"} ${b.line}`;
-    const ticket = b.kind === "live full-game line"
-      ? (mk === "side" ? `${name(c.side)} ${sgn(b.raw)} full game (live)` : `${c.side === "over" ? "Over" : "Under"} ${b.raw} full game (live)`)
-      : (mk === "side" ? `${name(c.side)} ${sgn(b.raw)} 2nd half` : `2nd half ${c.side === "over" ? "Over" : "Under"} ${b.raw}`);
-    plays.push({ market: mk, side: mk === "side" ? c.side : c.side, team: mk === "side" ? slug(c.side) : null, bet, ticket,
-      book: b.book, kind: b.kind, line: b.line, price: b.price, edge: e, size: strong ? 1 : 0.5,
+    const half = (x) => Math.round(x * 2) / 2;
+    const live = mk === "side" ? `${name(c.side)} ${sgn(half(b.line + (c.side === "home" ? as - hs : hs - as)))}` : `${c.side === "over" ? "Over" : "Under"} ${half(b.line + as + hs)}`;
+    plays.push({ market: mk, side: c.side, team: mk === "side" ? slug(c.side) : null, bet, ticket: `${live} full game (live)`, cons: 1,
+      books: b.books.length, of: b.of, at: b.books, line: b.line, price: b.price, edge: e, size: strong ? 1 : 0.5,
       rule: c.rs[0].name, rules: c.rs.map((r) => `${r.name} (${r.rec[0]}-${r.rec[1]}, ${sgn(r.rec[2])}u)`) });
   }
-  return { plays, edges, pass: plays.length ? null : (near.join("; ") || "no better number than the baseline on any side or total") };
+  return { plays, edges, pass: plays.length ? null : (near.join("; ") || (best.home || best.over ? "no better number than expected on any side or total" : "no two books shared a line")) };
 }
 
 // The Odds API's own count of what a call cost (x-requests-last) and what's left, kept on the day's halftime file
@@ -1690,16 +1697,20 @@ async function halftimeScan(env) {
       try { odds = await oddsGet(`https://api.the-odds-api.com/v4/sports/${sp.oddsapi}/events/${ev.id}/odds?apiKey=${env.ODDS_API_KEY}&regions=us,us2&markets=spreads,totals,spreads_h2,totals_h2&oddsFormat=american`, spent); }
       catch (e) { console.log(`halftime odds ${g.id}: ${e.message}`); continue; }
       odds.home_team = ev.home_team;
-      const { best, n } = htBest(odds, g, as, hs);
+      const { best, n, all } = htBest(odds, g, as, hs);
       if (!n) continue;   // no live line yet: try again next scan
-      const call = htCall(sp, g, best);
+      const was = store.games[g.id] || {}, tries = (was.tries || 0) + 1;
+      if (!best.home && !best.over && tries < 3) {   // no two books agree yet: two more looks before it's a pass
+        store.games[g.id] = { sport: key, label: `${g.an} @ ${g.hn}`, tries, done: false }; changed = true; continue;
+      }
+      const call = htCall(sp, g, best, as, hs);
       store.games[g.id] = { sport: key, label: `${g.an} @ ${g.hn}`, at: new Date().toISOString(), score: [as, hs], base: g.base, btot: g.btot,
-        best, edges: call.edges, plays: call.plays, pass: call.pass, done: true };
+        best, all, edges: call.edges, plays: call.plays, pass: call.pass, done: true };
       changed = true;
       const head = `${sp.label} · ${g.an} ${as}, ${g.hn} ${hs} at the half`;
       if (call.plays.length) {
         msgs.push(`✅ PLAY · ${head}\n` + call.plays.map((p) =>
-          `${p.bet} (${p.edge} better than the baseline)\nBet: ${p.ticket} at ${p.book} (${pr(p.price)}), ${p.size === 1 ? "1 unit" : "½ unit"}\nWhy: ${p.rules.join("; ")}`).join("\n\n"));
+          `${p.bet} (${pr(p.price)}), ${p.size === 1 ? "1 unit" : "½ unit"}\nSame as ${p.ticket}\nConsensus: ${p.books} of ${p.of} books (${p.at.slice(0, 4).join(", ")})\nWhy: ${p.edge} points better than expected. ${p.rules.join("; ")}`).join("\n\n"));
       } else {
         msgs.push(`❌ PASS · ${head}: ${call.pass}`);
       }

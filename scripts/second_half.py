@@ -20,7 +20,8 @@ period / First 5). Settings: config/second_half.json.
 import json
 import os
 import re
-from collections import defaultdict
+import statistics
+from collections import Counter, defaultdict
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
@@ -85,6 +86,41 @@ def _tot(seg):
     return t.get('line'), t.get('over'), t.get('under')
 
 
+CONS_MIN = 2            # books that must share the number (Chris, Dec 27: "a consensus line... it has to be 2 to 3 books")
+
+
+def consensus(rows):
+    """[(line, price a, price b)] one per book -> (line, median price a, median price b, books on it, books in all): the
+    number most books have, at least CONS_MIN of them; a tie goes to the one nearest the middle of the market. None
+    when no two books agree. The Worker's htCons does the same at halftime."""
+    rows = [r for r in rows if r[0] is not None]
+    if not rows:
+        return None
+    mid, n = statistics.median(r[0] for r in rows), Counter(r[0] for r in rows)
+    top = max(n.values())
+    if top < CONS_MIN:
+        return None
+    line = min((x for x, k in n.items() if k == top), key=lambda x: (abs(x - mid), x))
+    at = [r for r in rows if r[0] == line]
+
+    def price(i):
+        xs = sorted((r[i] for r in at if r[i]), key=pay)
+        return xs[(len(xs) - 1) // 2] if xs else None
+    return line, price(1), price(2), top, len(rows)
+
+
+def _cons_2h(g):
+    """(spread consensus from the home side, total consensus) from each book's saved 2nd-half line."""
+    bk = ((g.get('half') or {}).get('books') or {}).get('2h') or {}
+
+    def v(x, *ks):
+        for k in ks:
+            x = (x or {}).get(k)
+        return x
+    return (consensus([(v(b, 'home', 'line'), v(b, 'home', 'price'), v(b, 'away', 'price')) for b in (bk.get('ats') or {}).values()]),
+            consensus([(v(b, 'line'), v(b, 'over', 'price'), v(b, 'under', 'price')) for b in (bk.get('total') or {}).values()]))
+
+
 def neutral_index(slug):
     """(away, home, start) and (away, home) -> neutral, from the season files ESPN fills."""
     idx = {}
@@ -123,6 +159,7 @@ def rows(key, today=None):
             base_t = (gt - ft) if gt is not None and ft is not None else None
             lh, ph, pa = _ats(half)
             lt, po, pu = _tot(half)
+            ca, ct = _cons_2h(g)
             sc = g.get('score') or {}
             s1, s2 = sc.get('1h'), sc.get('2h')
             final = g.get('state') == 'final' and s2 and s1 and None not in s2 and None not in s1
@@ -142,6 +179,11 @@ def rows(key, today=None):
                      'base': (base_h * sgn) if base_h is not None else None, 'btot': base_t,
                      'line': (lh * sgn) if lh is not None else None, 'tot': lt, 'real': lh is not None,
                      'price': ph if side == 'home' else pa, 'oprice': pa if side == 'home' else ph, 'po': po, 'pu': pu,
+                     # the consensus 2nd-half line (2+ books): what the rules, the backtest and every record use
+                     'cline': ca[0] * sgn if ca else None, 'cprice': (ca[1] if side == 'home' else ca[2]) if ca else None,
+                     'coprice': (ca[2] if side == 'home' else ca[1]) if ca else None, 'cbooks': ca[3] if ca else 0,
+                     'ctot': ct[0] if ct else None, 'cpo': ct[1] if ct else None, 'cpu': ct[2] if ct else None,
+                     'ctbooks': ct[3] if ct else 0,
                      'final': bool(final)}
                 if final:
                     i, j = (1, 0) if side == 'home' else (0, 1)
@@ -219,26 +261,26 @@ def flags(p, s, key):
 
 
 def grade(spot, r):
-    """(result W / L / P, units, the halftime line agreed with the list) at the real 2nd-half line; None without one."""
+    """(result W / L / P, units, the halftime line agreed with the list, points better than the baseline) at the
+    consensus 2nd-half line and price; None when no two books shared a number."""
     lst = spot['list']
     if lst in ('back', 'due_back', 'fade', 'due_fade'):
-        if not r['real'] or not r.get('ats'):
+        if r.get('cline') is None:
             return None
         back = lst in ('back', 'due_back')
-        res = r['ats'] if back else {'W': 'L', 'L': 'W', 'P': 'P'}[r['ats']]
-        price = r['price'] if back else r['oprice']
-        agree = None if r['base'] is None else ((r['line'] < r['base']) if back else (r['line'] > r['base']))
-        edge = None if r['base'] is None else ((r['line'] - r['base']) if back else (r['base'] - r['line']))
+        v = (r['m2'] + r['cline']) * (1 if back else -1)
+        price = r['cprice'] if back else r['coprice']
+        edge = None if r['base'] is None else (r['cline'] - r['base']) * (1 if back else -1)
     else:
-        if r['tot'] is None or not r.get('ou'):
+        if r.get('ctot') is None:
             return None
         over = lst in ('over', 'due_over')
-        res = 'P' if r['ou'] == 'P' else ('W' if (r['ou'] == 'O') == over else 'L')
-        price = r['po'] if over else r['pu']
-        agree = None if r['btot'] is None else ((r['tot'] > r['btot']) if over else (r['tot'] < r['btot']))
-        edge = None if r['btot'] is None else ((r['btot'] - r['tot']) if over else (r['tot'] - r['btot']))
+        v = (r['t2'] - r['ctot']) * (1 if over else -1)
+        price = r['cpo'] if over else r['cpu']
+        edge = None if r['btot'] is None else (r['ctot'] - r['btot']) * (-1 if over else 1)
+    res = 'W' if v > 0 else 'L' if v < 0 else 'P'
     u = pay(price) if res == 'W' else (-1.0 if res == 'L' else 0.0)
-    return res, round(u, 2), agree, (round(edge, 1) if edge is not None else None)
+    return res, round(u, 2), (None if edge is None else edge < 0), (round(edge, 1) if edge is not None else None)
 
 
 def tally(graded):
@@ -299,10 +341,10 @@ def angles(key, rs):
         if not r['final']:
             continue
         cand = []
-        if r['real'] and r['base'] is not None and r.get('ats'):
-            cand.append(('side', 'back', r['line'] - r['base']))
-        if r['side'] == 'home' and r['tot'] is not None and r['btot'] is not None and r.get('ou'):
-            cand += [('over', 'over', r['btot'] - r['tot']), ('under', 'under', r['tot'] - r['btot'])]
+        if r['cline'] is not None and r['base'] is not None:
+            cand.append(('side', 'back', r['cline'] - r['base']))
+        if r['side'] == 'home' and r['ctot'] is not None and r['btot'] is not None:
+            cand += [('over', 'over', r['btot'] - r['ctot']), ('under', 'under', r['ctot'] - r['btot'])]
         for m, lst, e in cand:
             g = None
             for n in THRESH:
@@ -313,6 +355,29 @@ def angles(key, rs):
                         t[0 if g[0] == 'W' else 1] += 1
                         t[2] = round(t[2] + g[1], 2)
     return {m: {str(n): dict(v) for n, v in d.items()} for m, d in out.items()}
+
+
+OPP = {'back': 'fade', 'fade': 'back', 'over': 'under', 'under': 'over'}
+
+
+def fade_leaders(key, rs, s):
+    """Chris, Dec 27 ("that's what we'll be looking to fade"): bet AGAINST every team on a tendency list (60%+ for the
+    season and its last 10), only the games before that day counting. {spread | total: {season: {all, better}}}, each
+    [w, l, u]; better = the fade also got a better number than the baseline."""
+    out = {'spread': {}, 'total': {}}
+    for (season, _), xs in by_team([r for r in rs if r['final']]).items():
+        xs.sort(key=lambda r: (r['d'], r['st'] or ''))
+        for i, r in enumerate(xs):
+            past = [x for x in xs[:i] if x.get('ats') or x.get('ou')]
+            for lst in flags(profile(past), s, key) if past else ():
+                g = grade({'list': OPP[lst]}, r) if lst in OPP else None
+                if not g or g[0] == 'P':
+                    continue
+                t = out['spread' if lst in ('back', 'fade') else 'total'].setdefault(season, {'all': [0, 0, 0.0], 'better': [0, 0, 0.0]})
+                for k in ('all', 'better') if (g[3] or 0) > 0 else ('all',):
+                    t[k][0 if g[0] == 'W' else 1] += 1
+                    t[k][2] = round(t[k][2] + g[1], 2)
+    return out
 
 
 def leaders(key, rs):
@@ -443,9 +508,10 @@ def build_sport(key, now=None, keep=None, rs_keep=None):
            'day': now.astimezone(ET).date().isoformat(), 'weekly': key in WEEKLY, 'settings': s,
            'lists': LIST_NAME, 'spots': spots, 'profiles': prof, 'names': names(key),
            'backtest': backtest(key, rs, s), 'log': log_update(key, spots, rs, now),
-           'angles': angles(key, rs), 'leaders': leaders(key, rs), 'live': live_slate(key, rs, now),
+           'angles': angles(key, rs), 'leaders': leaders(key, rs), 'fade_leaders': fade_leaders(key, rs, s), 'live': live_slate(key, rs, now),
            'games': {'final': sum(1 for r in rs if r['final']) // 2,
-                     'real_line': sum(1 for r in rs if r['final'] and r['real']) // 2}}
+                     'real_line': sum(1 for r in rs if r['final'] and r['real']) // 2,
+                     'consensus': sum(1 for r in rs if r['final'] and (r['cline'] is not None or r['ctot'] is not None)) // 2}}
     os.makedirs(OUT, exist_ok=True)
     with open(os.path.join(OUT, f'{key}.json'), 'w', encoding='utf-8') as fh:
         json.dump(doc, fh, separators=(',', ':'))
@@ -521,7 +587,7 @@ def halftime_feed(docs, now):
 
 
 def halftime_results(rs_by, now):
-    """Grade the Worker's plays (premium/halftime/{day}.json) against the finals; premium/second_half/halftime_results.json."""
+    """Grade the Worker's plays (premium/halftime/{day}.json) at the consensus 2nd-half line against the finals; premium/second_half/halftime_results.json."""
     plays, credits = [], {}
     if os.path.isdir(HALF_DIR):
         for f in sorted(os.listdir(HALF_DIR)):
@@ -541,10 +607,24 @@ def halftime_results(rs_by, now):
         r = byk.get((pl.get('sport'), pl['id']))
         if not r:
             continue
+        side = pl.get('side')
+        if not pl.get('cons'):   # called before Dec 27 at the best single book: graded at the consensus line instead
+            pl['one_book'] = {'line': pl.get('line'), 'price': pl.get('price'), 'book': pl.get('book'), 'edge': pl.get('edge')}
+            if pl.get('market') == 'side':
+                c = None if r['cline'] is None else (r['cline'] if side == 'home' else -r['cline'],
+                                                     r['cprice'] if side == 'home' else r['coprice'], r['cbooks'])
+                base = None if r['base'] is None else (r['base'] if side == 'home' else -r['base'])
+            else:
+                c = None if r['ctot'] is None else (r['ctot'], r['cpo'] if side == 'over' else r['cpu'], r['ctbooks'])
+                base = r['btot']
+            if not c:
+                pl['no_cons'] = 1
+                continue
+            pl['line'], pl['price'], pl['books'] = c
+            pl['edge'] = None if base is None else round((c[0] - base) * (-1 if side == 'over' else 1), 1)
         line, price = pl.get('line'), pl.get('price')
         if pl.get('market') == 'side':
-            m2 = r['m2'] if pl.get('side') == 'home' else -r['m2']
-            v = m2 + line
+            v = (r['m2'] if side == 'home' else -r['m2']) + line
         else:
             v = (r['t2'] - line) if pl.get('market') == 'over' else (line - r['t2'])
         res = 'W' if v > 0 else 'L' if v < 0 else 'P'
@@ -563,7 +643,7 @@ def halftime_results(rs_by, now):
            'windows': {k: tal([p for p in plays if f(p['day'])]) for k, f in win.items()},
            'by_rule': {k: tal([p for p in plays if p.get('rule') == k]) for k in sorted({p.get('rule') for p in plays if p.get('rule')})},
            'by_sport': {k: tal([p for p in plays if p.get('sport') == k]) for k in sorted({p.get('sport') for p in plays if p.get('sport')})},
-           'plays': sorted(plays, key=lambda p: (p['day'], p.get('at') or ''), reverse=True)[:200],
+           'plays': sorted(plays, key=lambda p: (p['day'], p.get('at') or ''), reverse=True)[:1500],
            'credits': {k: sum((c.get('used') or 0) for d, c in credits.items() if f(d)) for k, f in
                        dict(win, **{'this month': lambda d: d[:7] == td.isoformat()[:7]}).items()}}
     with open(os.path.join(OUT, 'halftime_results.json'), 'w', encoding='utf-8') as fh:

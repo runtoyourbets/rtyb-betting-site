@@ -1296,6 +1296,21 @@ a soft purple band (`--title-bg`) across the top with the title in label style
   report's period end times) to data_feed/oddsapi/nhl_breaks/. history's live_p1 lines are not usable for this: taken about
   35 minutes after the listed start, often before the 1st period ended (a fake edge).
 
+## Live Betting (admin only; Chris, Dec 27: was 2nd Half)
+
+- Admin's tab: features first (Plays · Results · Angles · Leaders to fade · Calculator · How it works), small sport pills under
+  them (Spread Sports: NBA, College Basketball, NFL, College Football, WNBA | Moneyline Sports: NHL in testing, MLB nothing
+  saved yet). Every page is one sport only. Plays: today's calls, then the number each game to come needs at halftime.
+  Results: a month calendar (W-L and units a day), a day opens its plays; category pills (Spreads, Unders, Overs); Yesterday,
+  Last 7 days, Since Dec 20. Plain words, few notes.
+- One consensus line everywhere (second_half.consensus, the Worker's htCons): the number most books have, at least 2 books on
+  it, at their median price; no two books agree: no call, no grade. The rules, the backtest, the calls and the record all use
+  it. The first week's 131 calls went out at the best single book (89-42, +28.0u); at the consensus 62-39, +9.5u, 30 with no
+  shared line (halftime_results keeps the old number in `one_book`). Fewer calls from here on.
+- Leaders to fade: second_half.fade_leaders, the record of betting against teams at 60%+ for the season and the last 10.
+- Next: a Follow / Fade log (Marzano, Franco: every sport; Brian Edwards: College Basketball), graded by person, sport and bet
+  type; a fade never makes a play by itself. NHL: check this season's two angles on last season's intermission prices.
+
 ## Live scores (Chris, Dec 17; canvas "Live scores on Odds and Matchups", option A)
 - Odds and Matchups pages only (sport.js lvStart / lvPoll / lvApply; template.html .lv*): ESPN's public scoreboard
   (site.api.espn.com, CORS open) every 30 seconds from the visitor's browser, only while a game on today's slate is

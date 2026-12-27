@@ -34,8 +34,8 @@ def main(n=5):
         res += f' ({u:+.2f}u)' if isinstance(u, (int, float)) and p.get('res') else ''
         size = '1 unit' if (p.get('size') or 1) == 1 else '½ unit'
         out.append(f"PLAY · {sp.get('label', p.get('sport', ''))} · {p.get('game', '')} · {p.get('day', '')}\n"
-                   f"{p.get('bet', '')} ({p.get('edge', '')} better than the baseline)\n"
-                   f"Bet: {p.get('ticket', '')} at {p.get('book', '')} ({pr(p.get('price'))}), {size}\n"
+                   f"{p.get('bet', '')} ({p.get('edge', '')} points better than expected)\n"
+                   f"Same as {p.get('ticket', '')} ({pr(p.get('price'))}), {size}, {p.get('books') or 0} books\n"
                    f"Why: {'; '.join(p.get('rules') or [])}\nResult: {res}")
     text = '\n\n---\n\n'.join(out)
     telegram_post.api('sendMessage', {'chat_id': chat, 'text': text[:3900], 'disable_web_page_preview': 'true'})
