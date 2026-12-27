@@ -170,7 +170,7 @@
    },
    {
     "label": "NBA · Indiana Pacers at Denver Nuggets · 8:00 PM ET",
-    "trends": 10,
+    "trends": 13,
     "value": "nba:401910203"
    },
    {
@@ -180,12 +180,12 @@
    },
    {
     "label": "NBA · Minnesota Timberwolves at Golden State Warriors · 8:30 PM ET",
-    "trends": 6,
+    "trends": 8,
     "value": "nba:401910204"
    },
    {
     "label": "NBA · Memphis Grizzlies at Los Angeles Lakers · 9:00 PM ET",
-    "trends": 19,
+    "trends": 20,
     "value": "nba:401910206"
    },
    {
@@ -267,17 +267,17 @@
    },
    {
     "label": "Indiana Pacers at Denver Nuggets · 8:00 PM ET",
-    "trends": 10,
+    "trends": 13,
     "value": "nba:401910203"
    },
    {
     "label": "Minnesota Timberwolves at Golden State Warriors · 8:30 PM ET",
-    "trends": 6,
+    "trends": 8,
     "value": "nba:401910204"
    },
    {
     "label": "Memphis Grizzlies at Los Angeles Lakers · 9:00 PM ET",
-    "trends": 19,
+    "trends": 20,
     "value": "nba:401910206"
    },
    {
