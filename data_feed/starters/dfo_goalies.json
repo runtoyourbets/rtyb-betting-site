@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-27T20:43Z",
+ "fetched": "2026-12-27T21:01Z",
  "days": {
   "2026-12-27": [
    {
@@ -31,9 +31,9 @@
     },
     "hg": {
      "name": "Joel Hofer",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Hofer will start vs. New York on Sunday.",
+     "src": "Lou Korac"
     }
    },
    {

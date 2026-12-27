@@ -39332,13 +39332,117 @@
    "sel": "home",
    "sport": "nfl",
    "start": "2026-12-27T18:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider",
     "Due"
    ],
+   "tier": "B",
+   "units": 0.9524
+  },
+  "nfl|401873152|1h|ml|home": {
+   "against": 0,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "ten",
+   "close": {
+    "line": null,
+    "price": -139
+   },
+   "clv": 0.0035,
+   "date": "2026-12-27",
+   "evidence": [
+    "E5",
+    "E1",
+    "E7"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401873152",
+   "home": "lv",
+   "id": "nfl|401873152|1h|ml|home",
+   "line": null,
+   "lines": [
+    "League: Back home favorites 68% (87-40) +2.45u",
+    "TEN 1H ml, leans L 12 of 14",
+    "Due: league 1H ml fav 53% lately vs 65% season"
+   ],
+   "mkt": "ml",
+   "net": 4,
+   "other": null,
+   "pick": "LV 1H ML",
+   "posted": "2026-12-22T04:49Z",
+   "price": -137,
+   "says": [
+    "League trend: backing home favorites is 87-40 (68%) this season.",
+    "TEN has lost the 1st half in 12 of 14 this season.",
+    "Due: league-wide, 1st half favorites have hit 53% last week, against 65% on the season."
+   ],
+   "seg": "1h",
+   "sel": "home",
+   "sport": "nfl",
+   "start": "2026-12-27T21:05Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Due"
+   ],
    "tier": "B"
+  },
+  "nfl|401873152|1q|total|hi": {
+   "against": 0,
+   "agree": 5,
+   "align": "Mixed",
+   "away": "ten",
+   "close": {
+    "line": 9.5,
+    "price": -150
+   },
+   "clv": 0.0082,
+   "clv_line": 0.0,
+   "date": "2026-12-27",
+   "evidence": [
+    "E5",
+    "E1",
+    "E1",
+    "E2",
+    "E7"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "401873152",
+   "home": "lv",
+   "id": "nfl|401873152|1q|total|hi",
+   "line": 9.5,
+   "lines": [
+    "League: Over: conference games 54% (44-37) +7.36u",
+    "TEN 1Q total, leans O 9 of 14",
+    "LV 1Q total, leans O 8 of 14"
+   ],
+   "mkt": "total",
+   "net": 6,
+   "other": null,
+   "pick": "1Q Over 9.5",
+   "posted": "2026-12-21T05:20Z",
+   "price": -145,
+   "says": [
+    "League trend: conference games have gone Over, 44-37 (54%) this season.",
+    "TEN has gone Over in the 1st quarter in 9 of 14 this season.",
+    "LV has gone Over in the 1st quarter in 8 of 14 this season.",
+    "Matchup: both teams lean Over in the 1st quarter (Fireworks).",
+    "Due: league-wide, 1st quarter Overs have hit 33% last week, against 49% on the season."
+   ],
+   "seg": "1q",
+   "sel": "hi",
+   "sport": "nfl",
+   "start": "2026-12-27T21:05Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Due"
+   ],
+   "tier": "A"
   },
   "nhl|2026020436|game|total|lo": {
    "against": 1,
