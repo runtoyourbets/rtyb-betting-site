@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-27T01:35Z",
+ "fetched": "2026-12-27T01:55Z",
  "days": {
   "2026-12-26": [
    {
@@ -37,57 +37,6 @@
     }
    },
    {
-    "away": "PIT",
-    "home": "CAR",
-    "start": "2026-12-27T00:00:00.000Z",
-    "ag": {
-     "name": "Arturs Silovs",
-     "status": "confirmed",
-     "news": "Silovs will start in Carolina on Saturday.",
-     "src": "Josh Getzoff"
-    },
-    "hg": {
-     "name": "Pyotr Kochetkov",
-     "status": "confirmed",
-     "news": "Kochetkov led the Hurricanes onto the ice for warmups.",
-     "src": "Josh Getzoff"
-    }
-   },
-   {
-    "away": "NYI",
-    "home": "BOS",
-    "start": "2026-12-27T00:00:00.000Z",
-    "ag": {
-     "name": "Semyon Varlamov",
-     "status": "confirmed",
-     "news": "Varlamov will start in Boston on Saturday.",
-     "src": "Stefen Rosner"
-    },
-    "hg": {
-     "name": "Michael DiPietro",
-     "status": "confirmed",
-     "news": "DiPietro will start Saturday vs. NYI.",
-     "src": "Russ Macias"
-    }
-   },
-   {
-    "away": "DET",
-    "home": "NSH",
-    "start": "2026-12-27T00:00:00.000Z",
-    "ag": {
-     "name": "Michal Postava",
-     "status": "confirmed",
-     "news": "Postava will start Saturday in Nashville.",
-     "src": "Detroit Red Wings"
-    },
-    "hg": {
-     "name": "Juuse Saros",
-     "status": "confirmed",
-     "news": "Saros led the Predators onto the ice for warmups.",
-     "src": "Brooks Bratten"
-    }
-   },
-   {
     "away": "TOR",
     "home": "MTL",
     "start": "2026-12-27T00:00:00.000Z",
@@ -119,6 +68,57 @@
      "status": "confirmed",
      "news": "Wallstedt will start Saturday vs. Winnipeg.",
      "src": "Michael Russo"
+    }
+   },
+   {
+    "away": "NYI",
+    "home": "BOS",
+    "start": "2026-12-27T00:00:00.000Z",
+    "ag": {
+     "name": "Semyon Varlamov",
+     "status": "confirmed",
+     "news": "Varlamov will start in Boston on Saturday.",
+     "src": "Stefen Rosner"
+    },
+    "hg": {
+     "name": "Michael DiPietro",
+     "status": "confirmed",
+     "news": "DiPietro will start Saturday vs. NYI.",
+     "src": "Russ Macias"
+    }
+   },
+   {
+    "away": "PIT",
+    "home": "CAR",
+    "start": "2026-12-27T00:00:00.000Z",
+    "ag": {
+     "name": "Arturs Silovs",
+     "status": "confirmed",
+     "news": "Silovs will start in Carolina on Saturday.",
+     "src": "Josh Getzoff"
+    },
+    "hg": {
+     "name": "Pyotr Kochetkov",
+     "status": "confirmed",
+     "news": "Kochetkov led the Hurricanes onto the ice for warmups.",
+     "src": "Josh Getzoff"
+    }
+   },
+   {
+    "away": "DET",
+    "home": "NSH",
+    "start": "2026-12-27T00:00:00.000Z",
+    "ag": {
+     "name": "Michal Postava",
+     "status": "confirmed",
+     "news": "Postava will start Saturday in Nashville.",
+     "src": "Detroit Red Wings"
+    },
+    "hg": {
+     "name": "Juuse Saros",
+     "status": "confirmed",
+     "news": "Saros led the Predators onto the ice for warmups.",
+     "src": "Brooks Bratten"
     }
    },
    {
