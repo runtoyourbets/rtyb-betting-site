@@ -55426,13 +55426,14 @@
    "sel": "lo",
    "sport": "nhl",
    "start": "2026-12-27T03:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Rider",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.5263
   },
   "nhl|2026020611|1p|ml|away": {
    "against": 0,
