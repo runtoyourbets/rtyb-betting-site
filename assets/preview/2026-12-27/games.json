@@ -110,7 +110,7 @@
    },
    {
     "label": "NHL · Edmonton Oilers at Columbus Blue Jackets · 6:00 PM ET",
-    "trends": 9,
+    "trends": 10,
     "value": "nhl:2026020613"
    },
    {
@@ -120,7 +120,7 @@
    },
    {
     "label": "NBA · Charlotte Hornets at Miami Heat · 6:00 PM ET",
-    "trends": 19,
+    "trends": 22,
     "value": "nba:401910197"
    },
    {
@@ -237,7 +237,7 @@
    },
    {
     "label": "Charlotte Hornets at Miami Heat · 6:00 PM ET",
-    "trends": 19,
+    "trends": 22,
     "value": "nba:401910197"
    },
    {
@@ -540,7 +540,7 @@
    },
    {
     "label": "Edmonton Oilers at Columbus Blue Jackets · 6:00 PM ET",
-    "trends": 9,
+    "trends": 10,
     "value": "nhl:2026020613"
    },
    {
