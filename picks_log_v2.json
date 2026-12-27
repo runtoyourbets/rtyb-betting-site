@@ -11775,6 +11775,332 @@
    "tier": "B",
    "units": 0.6452
   },
+  "nba|401910197|game|ats|away": {
+   "against": 0,
+   "agree": 6,
+   "align": "Aligned",
+   "away": "cha",
+   "close": {
+    "line": 10.5,
+    "price": -110
+   },
+   "clv": 0.0116,
+   "clv_line": -1.0,
+   "date": "2026-12-27",
+   "evidence": [
+    "E5",
+    "E3",
+    "E4",
+    "E1",
+    "E3",
+    "E4"
+   ],
+   "evidence_against": [],
+   "for": 7,
+   "game": "401910197",
+   "home": "mia",
+   "id": "nba|401910197|game|ats|away",
+   "line": 9.5,
+   "lines": [
+    "League: Back road underdogs 56% (151-119) +22.41u",
+    "CHA GAME ats, Last 10 70% (7-3) +3.56u",
+    "CHA GAME ats, 3 straight W"
+   ],
+   "mkt": "ats",
+   "net": 7,
+   "other": null,
+   "pick": "CHA Game Spread +9.5",
+   "posted": "2026-12-27T05:15Z",
+   "price": -105,
+   "says": [
+    "League trend: backing road underdogs is 151-119 (56%) this season.",
+    "MIA has failed to cover in 19 of 31 this season.",
+    "CHA has covered in 7 of its last 10 (70%).",
+    "MIA has covered in just 3 of its last 10 (30%).",
+    "CHA has covered 3 straight.",
+    "MIA has failed to cover 4 straight."
+   ],
+   "seg": "game",
+   "sel": "away",
+   "sport": "nba",
+   "start": "2026-12-27T23:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "A"
+  },
+  "nba|401910198|1h|total|lo": {
+   "against": 0,
+   "agree": 4,
+   "align": "Aligned",
+   "away": "bkn",
+   "close": {
+    "line": 109.5,
+    "price": -110
+   },
+   "clv": -0.0216,
+   "clv_line": 3.0,
+   "date": "2026-12-27",
+   "evidence": [
+    "E4",
+    "E3",
+    "E1",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401910198",
+   "home": "ny",
+   "id": "nba|401910198|1h|total|lo",
+   "line": 112.5,
+   "lines": [
+    "BKN 1H total, 5 straight U",
+    "BKN 1H total, Last 10 90% (9-1) +7.33u",
+    "NY 1H total, leans U 20 of 31"
+   ],
+   "mkt": "total",
+   "net": 5,
+   "other": null,
+   "pick": "1H Under 112.5",
+   "posted": "2026-12-27T11:37Z",
+   "price": -120,
+   "says": [
+    "BKN has gone Under in 5 straight 1st halfs.",
+    "NY has gone Under in the 1st half in 20 of 31 this season.",
+    "BKN has gone Under in the 1st half in 9 of its last 10 (90%).",
+    "NY has gone Under in the 1st half in 7 of its last 10 (70%)."
+   ],
+   "seg": "1h",
+   "sel": "lo",
+   "sport": "nba",
+   "start": "2026-12-27T23:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "nba|401910198|game|ats|away": {
+   "against": 0,
+   "agree": 5,
+   "align": "Aligned",
+   "away": "bkn",
+   "close": {
+    "line": 10.5,
+    "price": -105
+   },
+   "clv": -0.0116,
+   "clv_line": 1.0,
+   "date": "2026-12-27",
+   "evidence": [
+    "E5",
+    "E1",
+    "E3",
+    "E4",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "401910198",
+   "home": "ny",
+   "id": "nba|401910198|game|ats|away",
+   "line": 11.5,
+   "lines": [
+    "League: Back road underdogs 56% (151-119) +22.41u",
+    "BKN GAME ats, leans W 19 of 31",
+    "BKN GAME ats, Last 10 70% (7-3) +3.60u"
+   ],
+   "mkt": "ats",
+   "net": 6,
+   "other": null,
+   "pick": "BKN Game Spread +11.5",
+   "posted": "2026-12-27T05:15Z",
+   "price": -110,
+   "says": [
+    "League trend: backing road underdogs is 151-119 (56%) this season.",
+    "BKN has covered in 19 of 31 this season.",
+    "BKN has covered in 7 of its last 10 (70%).",
+    "NY has covered in just 3 of its last 10 (30%).",
+    "BKN has covered 4 straight."
+   ],
+   "seg": "game",
+   "sel": "away",
+   "sport": "nba",
+   "start": "2026-12-27T23:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "A"
+  },
+  "nba|401910199|1h|total|lo": {
+   "against": 0,
+   "agree": 5,
+   "align": "Aligned",
+   "away": "mil",
+   "close": {
+    "line": 108.5,
+    "price": -112
+   },
+   "clv": 0.0045,
+   "clv_line": 5.0,
+   "date": "2026-12-27",
+   "evidence": [
+    "E4",
+    "E1",
+    "E3",
+    "E6",
+    "E8"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "401910199",
+   "home": "orl",
+   "id": "nba|401910199|1h|total|lo",
+   "line": 113.5,
+   "lines": [
+    "MIL 1H total, 7 straight U",
+    "MIL 1H total, leans U 22 of 32",
+    "MIL 1H total, Last 10 80% (8-2) +5.31u"
+   ],
+   "mkt": "total",
+   "net": 6,
+   "other": null,
+   "pick": "1H Under 113.5",
+   "posted": "2026-12-27T11:37Z",
+   "price": -110,
+   "says": [
+    "MIL has gone Under in 7 straight 1st halfs.",
+    "MIL has gone Under in the 1st half in 22 of 32 this season.",
+    "MIL has gone Under in the 1st half in 8 of its last 10 (80%).",
+    "MIL has gone Over in the 1st half in just 4 of 15 on the road.",
+    "Season scoring averages project 108.9 in the 1st half, against a total of 113.5."
+   ],
+   "seg": "1h",
+   "sel": "lo",
+   "sport": "nba",
+   "start": "2026-12-27T23:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Rider",
+    "Hot",
+    "Road Weary"
+   ],
+   "tier": "A"
+  },
+  "nba|401910200|1h|ats|away": {
+   "against": 0,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "utah",
+   "close": {
+    "line": -1.5,
+    "price": -102
+   },
+   "clv": -0.0072,
+   "clv_line": 1.0,
+   "date": "2026-12-27",
+   "evidence": [
+    "E1",
+    "E5",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401910200",
+   "home": "sac",
+   "id": "nba|401910200|1h|ats|away",
+   "line": -0.5,
+   "lines": [
+    "SAC 1H ats, season badge 24% (7-22) +13.20u",
+    "League: Back road favorites 56% (110-85) +15.92u",
+    "SAC 1H ats, Last 10 30% (3-7) +3.51u"
+   ],
+   "mkt": "ats",
+   "net": 5,
+   "other": null,
+   "pick": "UTA 1H Spread -0.5",
+   "posted": "2026-12-27T11:37Z",
+   "price": -105,
+   "says": [
+    "SAC has covered the 1st-half spread in just 7 of 29 this season (24%).",
+    "League trend: backing road favorites is 110-85 (56%) this season.",
+    "SAC has covered the 1st-half spread in just 3 of its last 10 (30%)."
+   ],
+   "seg": "1h",
+   "sel": "away",
+   "sport": "nba",
+   "start": "2026-12-27T23:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "nba|401910200|1q|total|lo": {
+   "against": 0,
+   "agree": 5,
+   "align": "Aligned",
+   "away": "utah",
+   "close": {
+    "line": 57.5,
+    "price": -112
+   },
+   "clv": 0.0185,
+   "clv_line": -1.0,
+   "date": "2026-12-27",
+   "evidence": [
+    "E1",
+    "E4",
+    "E1",
+    "E3",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401910200",
+   "home": "sac",
+   "id": "nba|401910200|1q|total|lo",
+   "line": 56.5,
+   "lines": [
+    "UTA 1Q total, leans U 20 of 32",
+    "UTA 1Q total, 4 straight U",
+    "SAC 1Q total, leans U 20 of 29"
+   ],
+   "mkt": "total",
+   "net": 5,
+   "other": null,
+   "pick": "1Q Under 56.5",
+   "posted": "2026-12-27T11:37Z",
+   "price": -104,
+   "says": [
+    "UTA has gone Under in the 1st quarter in 20 of 32 this season.",
+    "SAC has gone Under in the 1st quarter in 20 of 29 this season.",
+    "Matchup: both teams lean Under in the 1st quarter (Lockdown).",
+    "SAC has gone Under in the 1st quarter in 9 of its last 10 (90%).",
+    "UTA has gone Under in 4 straight 1st quarters."
+   ],
+   "seg": "1q",
+   "sel": "lo",
+   "sport": "nba",
+   "start": "2026-12-27T23:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "B"
+  },
   "nba|401937079|1h|ats|away": {
    "against": 0,
    "agree": 3,
@@ -56181,6 +56507,61 @@
    ],
    "tier": "A",
    "units": -1.0
+  },
+  "nhl|2026020613|game|ml|away": {
+   "against": 0,
+   "agree": 5,
+   "align": "Aligned",
+   "away": "EDM",
+   "close": {
+    "line": null,
+    "price": -169
+   },
+   "clv": 0.0283,
+   "date": "2026-12-27",
+   "evidence": [
+    "E5",
+    "E1",
+    "E3",
+    "E4",
+    "E6"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "2026020613",
+   "home": "CBJ",
+   "id": "nhl|2026020613|game|ml|away",
+   "line": null,
+   "lines": [
+    "League: Fade big underdogs 72% (147-58) +11.66u",
+    "EDM GAME ml, leans W 27 of 39",
+    "EDM GAME ml, Last 10 90% (9-1) +7.17u"
+   ],
+   "mkt": "ml",
+   "net": 6,
+   "other": null,
+   "pick": "EDM Game ML",
+   "posted": "2026-12-27T05:15Z",
+   "price": -150,
+   "says": [
+    "League trend: fading big underdogs is 147-58 (72%) this season.",
+    "EDM has won in 27 of 39 this season.",
+    "EDM has won in 9 of its last 10 (90%).",
+    "EDM has won 3 straight games.",
+    "EDM has won in 7 of 8 with more rest than the opponent."
+   ],
+   "seg": "game",
+   "sel": "away",
+   "sport": "nhl",
+   "start": "2026-12-27T23:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider",
+    "Hot",
+    "Fresh"
+   ],
+   "tier": "A"
   },
   "nhl|2026020614|1p|btts|lo": {
    "against": 0,
