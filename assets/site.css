@@ -4737,11 +4737,25 @@
   .rc-bbw { display: flex; align-items: center; gap: 12px; padding: 10px 12px; background: var(--cell); border-radius: var(--cell-radius); text-decoration: none; color: var(--text); }
   .rc-body .rc-bbw:hover { text-decoration: none; }   /* no highlight on hover (Chris, Dec 27) */
   .rc-bbl { display: flex; gap: 2px; flex: none; }
+  .rc-dogs.rc-fill { display: flex; flex-wrap: wrap; }   /* 5 cards: the last row fills the width */
+  .rc-dogs.rc-fill > * { flex: 1 1 230px; }
+  @media (min-width: 641px) { .rc-dogs.rc-two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .rc-body h2.rc-hs { margin-bottom: 0.2em; }   /* the team under its heading, with the logo (Chris, Dec 27) */
+  .rc-body .rc-sub { display: flex; align-items: center; gap: 8px; margin: 0 0 0.7em; font-family: var(--ff-body); font-size: var(--fs-read); font-weight: var(--fw-team); line-height: 1.3; color: var(--text); }
+  .rc-body .rc-sub > :not(span:last-child) { flex: none; }
+  .rc-body .rc-sub a { color: inherit; }
   .rc-won { display: inline-block; margin-left: 4px; padding: 1px 8px; border-radius: 999px; background: var(--win-bg); border: 1px solid var(--win-line); font-size: var(--fs-label); font-weight: var(--fw-label); color: var(--text); }
   .rc-rk { flex: none; font-size: var(--fs-label); font-weight: var(--fw-label); color: var(--text-muted); }
+  .rc-tab.rc-b2b { border-collapse: separate; border-spacing: 0 var(--cell-gap); background: none; border: 0; border-radius: 0; margin-top: 4px; }   /* space between the cells (Chris, Dec 27) */
+  .rc-b2b td { border-bottom: 0; }
+  .rc-b2b .rc-who { vertical-align: middle; }
+  .rc-b2b td[class] { border: 1px solid var(--card-border); border-radius: var(--cell-radius); background: var(--cell); }
+  .rc-b2b td.res-win { background: var(--win-bg); border-color: var(--win-line); }
+  .rc-b2b td.res-loss { background: var(--loss-bg); border-color: var(--loss-line); }
   .rc-b2b td { white-space: nowrap; }
   .rc-b2b td:nth-child(1), .rc-b2b td:nth-child(2) { text-align: left; }
-  .rc-b2b td:nth-child(3), .rc-b2b td:nth-child(4) { text-align: center; }
+  .rc-b2b td:nth-child(3), .rc-b2b td:nth-child(5) { text-align: center; }
+  .rc-tab.rc-b2b td:nth-child(4) { width: var(--cell-gap); padding: 0; }
   @media (max-width: 640px) { .rc-b2b td:nth-child(2) .rc-who a { display: none; } }
   .rc-body .rc-box .rc-bh { margin: 0 0 10px; padding: 0; border: 0; font-size: var(--fs-section); color: var(--text); }
   .rc-due td { text-align: center; }

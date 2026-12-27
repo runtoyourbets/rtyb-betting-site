@@ -55904,6 +55904,66 @@
    ],
    "tier": "B",
    "units": 0.5882
+  },
+  "nhl|2026020612|game|ats|away": {
+   "against": 2,
+   "agree": 6,
+   "align": "Mixed",
+   "away": "PHI",
+   "close": {
+    "line": -1.5,
+    "price": 175
+   },
+   "clv": -0.0013,
+   "clv_line": 0.0,
+   "date": "2026-12-27",
+   "evidence": [
+    "E4",
+    "E5",
+    "E1",
+    "E3",
+    "E3",
+    "E7"
+   ],
+   "evidence_against": [
+    "E5"
+   ],
+   "for": 8,
+   "game": "2026020612",
+   "home": "CHI",
+   "id": "nhl|2026020612|game|ats|away",
+   "line": -1.5,
+   "lines": [
+    "PHI GAME ats, 8 straight W",
+    "League: Fade teams off a blowout 55% (101-81) +15.57u",
+    "PHI GAME ats, leans W 27 of 39"
+   ],
+   "mkt": "ats",
+   "net": 6,
+   "other": "League trend: backing small underdogs is 252-111 (69%) this season.",
+   "pick": "PHI Game Puck Line -1.5",
+   "posted": "2026-12-27T05:15Z",
+   "price": 174,
+   "says": [
+    "PHI has covered 8 straight.",
+    "League trend: fading teams off a blowout is 101-81 (55%) this season.",
+    "PHI has covered in 27 of 39 this season.",
+    "PHI has covered in 9 of its last 10 (90%).",
+    "CHI has covered in just 3 of its last 10 (30%).",
+    "Due: league-wide, full-game road teams have hit 45% over the last 7 days, against 56% on the season."
+   ],
+   "seg": "game",
+   "sel": "away",
+   "sport": "nhl",
+   "start": "2026-12-27T20:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider",
+    "Hot",
+    "Due"
+   ],
+   "tier": "A"
   }
  },
  "v": 2

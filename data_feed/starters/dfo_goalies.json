@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-27T19:34Z",
+ "fetched": "2026-12-27T19:55Z",
  "days": {
   "2026-12-27": [
    {
@@ -24,10 +24,10 @@
     "home": "STL",
     "start": "2026-12-27T22:00:00.000Z",
     "ag": {
-     "name": "Dylan Garand",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "name": "Joonas Korpisalo",
+     "status": "confirmed",
+     "news": "Korpisalo will start in St. Louis on Sunday.",
+     "src": "Mollie Walker"
     },
     "hg": {
      "name": "Joel Hofer",
