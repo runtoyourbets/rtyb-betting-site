@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-27T15:03Z",
+ "fetched": "2026-12-27T15:25Z",
  "days": {
   "2026-12-27": [
    {
@@ -42,9 +42,9 @@
     "start": "2026-12-27T23:00:00.000Z",
     "ag": {
      "name": "Devon Levi",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Levi will start in Columbus on Sunday.",
+     "src": "Mark Scheig"
     },
     "hg": {
      "name": "Cam Talbot",
