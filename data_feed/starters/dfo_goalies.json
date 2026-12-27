@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-27T13:30Z",
+ "fetched": "2026-12-27T13:53Z",
  "days": {
   "2026-12-27": [
    {
@@ -13,7 +13,7 @@
      "src": null
     },
     "hg": {
-     "name": "Drew Commesso",
+     "name": "Spencer Knight",
      "status": "projected",
      "news": null,
      "src": null
@@ -24,7 +24,7 @@
     "home": "STL",
     "start": "2026-12-27T22:00:00.000Z",
     "ag": {
-     "name": "Joonas Korpisalo",
+     "name": "Dylan Garand",
      "status": "projected",
      "news": null,
      "src": null
@@ -47,7 +47,7 @@
      "src": null
     },
     "hg": {
-     "name": "Jet Greaves",
+     "name": "Cam Talbot",
      "status": "projected",
      "news": null,
      "src": null
@@ -64,7 +64,7 @@
      "src": null
     },
     "hg": {
-     "name": "Connor Hellebuyck",
+     "name": "Jake Allen",
      "status": "projected",
      "news": null,
      "src": null
@@ -81,7 +81,7 @@
      "src": null
     },
     "hg": {
-     "name": "Jakub Dobes",
+     "name": "Jacob Fowler",
      "status": "projected",
      "news": null,
      "src": null
