@@ -65,8 +65,8 @@ def slot(d):
 
 
 def tag(d):
-    """Week 15 / Season in Review."""
-    return KINDS[d['kind']] if d.get('kind') else f"Week {d['week']}"
+    """Week 15 / Season in Review; a week's own name when it has one ("label": Bowl Week 2, Chris, Dec 27)."""
+    return KINDS[d['kind']] if d.get('kind') else d.get('label') or f"Week {d['week']}"
 
 
 def rel(d):
@@ -79,9 +79,14 @@ def _sp(d):
 
 # ---- the numbers -------------------------------------------------------------------------------------------------
 
+def _data(slug):
+    """The sport's games file: hockey's is sport.json, the others' shape (Chris, Dec 27: the first NHL recap)."""
+    return os.path.join(ROOT, slug, 'sport.json' if slug == 'nhl' else 'data.json')
+
+
 def _games(slug):
     try:
-        data = json.load(open(os.path.join(ROOT, slug, 'data.json'), encoding='utf-8'))
+        data = json.load(open(_data(slug), encoding='utf-8'))
     except (OSError, ValueError):
         return []
     return [x for v in data.get('games', {}).values() for x in v]
@@ -104,7 +109,7 @@ def _seg(x, s):
 def _home_line(x, s, ml=False):
     """The home spread; ml=True (baseball): -1 / +1 from the moneyline, the favorite by price."""
     o = (x.get('odds') or {}).get(s) or (x.get('fo') or {}).get(s) or {}
-    if ml:
+    if ml or (s == '1p' and not o.get('ats')):   # the 1st period has no puck line: the favorite is the moneyline's
         m = o.get('ml') or {}
         if isinstance(m.get('home'), (int, float)) and isinstance(m.get('away'), (int, float)) and m['home'] != m['away']:
             return -1 if m['home'] < m['away'] else 1
@@ -254,7 +259,7 @@ def results_block(d):
     on = segs[0][0] if segs else 'game'   # opens on the first segment (Chris, Dec 22)
     pills = ''.join(f'<button type="button" class="seg-btn" data-rcs="{uid}-{k}" aria-pressed="{"true" if k == on else "false"}">{esc(n)}</button>'
                     for k, n in segs)
-    cols = ([('Regular Season', week)] + ([('Postseason', post)] if post else [])) if kind else [(f'Week {d["week"]}', week), ('Season', season)]
+    cols = ([('Regular Season', week)] + ([('Postseason', post)] if post else [])) if kind else [(tag(d), week), ('Season', season)]
     boxes = ''
     for k, n in segs:
         ts = [tally(g, k, ml) for _, g in cols]
@@ -264,7 +269,7 @@ def results_block(d):
         boxes += (f'<div data-rcp="{uid}-{k}"{"" if k == on else " hidden"}><table class="rc-tab"><thead><tr><th scope="col">{esc(n)}</th>'
                   f'{head}</tr></thead><tbody>{rows}</tbody></table></div>')
     note = (f'The {esc(season_word(_sp(d), str(d["season"])))} season, every lined game.' if kind
-            else f'Week {esc(d["week"])} and the season through it.')
+            else f'{esc(tag(d))} and the season through it.')
     return (f'<div class="rc-res rc-pu"><div class="rc-tg"><div class="seg-toggle" role="group" aria-label="Segment">{pills}</div>{pu_toggle(uid)}</div>{boxes}'
             f'<p class="rc-note">{note} Ties and pushes are the third number. Units: 1 unit a bet at the posted price, from the first side named.</p></div>')
 
@@ -369,10 +374,12 @@ def due_block(d, root):
         cls = ' class="res-push"' if cn.get(a, 0) == cn.get(b, 0) else ' class="res-win"' if cn.get(a, 0) > cn.get(b, 0) else ' class="res-loss"'
         return f'<td{cls}><span class="nw">{rec(cn, a, b)}</span>{p}</td>'
     panes = ''
+    every = cols
     for k, n in segs:
         rows = ''
-        for lab, g in wk:
-            c = tally(g, k, ml)
+        done = [(lab, tally(g, k, ml)) for lab, g in wk]
+        cols = [z for z in every if any(sum(c[z[1]].values()) for _, c in done)]   # no puck line in the 1st period: no empty column
+        for lab, c in done:
             if not any(sum(c[key].values()) for _, key, _a, _b in cols):
                 continue
             rows += f'<tr><th scope="row">{esc(lab.replace("Week ", ""))}</th>' + ''.join(cell(c[key], a, b) for _, key, a, b in cols) + '</tr>'
@@ -392,7 +399,7 @@ def due_block(d, root):
 
 def _teams(d):
     try:
-        return json.load(open(os.path.join(ROOT, d['_slug'], 'data.json'), encoding='utf-8')).get('teams', {})
+        return json.load(open(_data(d['_slug']), encoding='utf-8')).get('teams', {})
     except (OSError, ValueError):
         return {}
 

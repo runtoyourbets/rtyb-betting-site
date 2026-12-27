@@ -591,7 +591,7 @@ function rcClean(d) {
   if (!rcKey(d._slug, d.season, d.week, d.kind)) return "sport, season and week (or a season recap type) required";
   if (!["draft", "live", "down"].includes(d.status)) return "status must be draft, live or down";
   const str = (k, max) => (typeof (d[k] ?? "") === "string" && String(d[k] ?? "").length <= max);
-  if (!str("headline", 200) || !str("dek", 400) || !str("body", 40000)) return "text too long";
+  if (!str("headline", 200) || !str("dek", 400) || !str("body", 40000) || !str("label", 40)) return "text too long";
   if (!["cd", "dj", "staff"].includes(d.author || "staff")) return "author must be cd, dj or staff";
   if (d.end != null && !ISO_DAY.test(String(d.end))) return "the week's last day must be a date";
   if (d.status === "live" && (!String(d.headline || "").trim() || !String(d.body || "").trim() || !d.end)) return "a headline, the text and the week's last day are needed to publish";
@@ -632,17 +632,87 @@ async function rcImage(env, body) {
   return { ok: true, v: Date.now().toString(36) };
 }
 
-// every article from 10 days ago on: {ok, articles: [...]}
+// --- Delete (Chris, Dec 27: "I need to be able to delete old ones we didn't publish"): drafts only, never anything that was
+// published (those have Take down). One commit however many go, so a clear-out starts one build, not 30; git keeps the history.
+const DEL_MAX = 25;   // a request: each draft is read first, and the free plan allows 50 fetches
+
+async function deletePaths(env, paths, message) {
+  let detail = "";
+  for (let go = 0; go < 3; go++) {   // the refresh may push in between: start again from the new head
+    const ref = await ghRequest(env, `git/ref/heads/${BRANCH}`, { method: "GET" });
+    if (ref.status !== 200) return { ok: false, status: ref.status, detail: `GET ref: ${(await ref.text()).slice(0, 300)}` };
+    const head = (await ref.json()).object.sha;
+    const com = await ghRequest(env, `git/commits/${head}`, { method: "GET" });
+    if (com.status !== 200) return { ok: false, status: com.status, detail: `GET commit: ${(await com.text()).slice(0, 300)}` };
+    const tree = await ghRequest(env, "git/trees", { method: "POST", body: JSON.stringify({
+      base_tree: (await com.json()).tree.sha, tree: paths.map((path) => ({ path, mode: "100644", type: "blob", sha: null })) }) });
+    if (tree.status !== 201) return { ok: false, status: tree.status, detail: `POST tree: ${(await tree.text()).slice(0, 300)}` };
+    const made = await ghRequest(env, "git/commits", { method: "POST", body: JSON.stringify({ message, tree: (await tree.json()).sha, parents: [head] }) });
+    if (made.status !== 201) return { ok: false, status: made.status, detail: `POST commit: ${(await made.text()).slice(0, 300)}` };
+    const put = await ghRequest(env, `git/refs/heads/${BRANCH}`, { method: "PATCH", body: JSON.stringify({ sha: (await made.json()).sha, force: false }) });
+    if (put.status === 200) return { ok: true };
+    detail = (await put.text()).slice(0, 300);
+    if (put.status !== 422 && put.status !== 409) return { ok: false, status: put.status, detail: `PATCH ref: ${detail}` };
+  }
+  return { ok: false, status: 409, detail: `The site was updating. Try again in a minute. ${detail}` };
+}
+
+// the photos saved under a draft's folder: [paths]
+async function imagesOf(env, dir, names) {
+  const r = await ghRequest(env, `contents/${dir}?ref=${BRANCH}`, { method: "GET" });
+  if (r.status !== 200) return [];
+  return (await r.json()).filter((f) => f.type === "file" && names.includes(f.name)).map((f) => f.path);
+}
+
+const neverUp = (d) => d && d.status === "draft" && !d.published;
+
+async function bbDelete(env, body) {
+  const ids = [...new Set((body && Array.isArray(body.ids) ? body.ids : []).map(String))];
+  if (!ids.length || ids.length > DEL_MAX || ids.some((id) => !BB_ID.test(id))) return { ok: false, status: 400, detail: `1 to ${DEL_MAX} drafts` };
+  const dirs = await ghRequest(env, `contents/assets/best-bets?ref=${BRANCH}`, { method: "GET" });
+  const withPhoto = dirs.status === 200 ? (await dirs.json()).filter((f) => f.type === "dir").map((f) => f.name) : [];
+  const paths = [], gone = [], kept = [];
+  let photos = 6;   // folders read for photos; past that the pictures stay (nothing links them)
+  for (const id of ids) {
+    const got = await getFile(env, `${BB_DIR}/${id}.json`);
+    if (!got.ok) { if (got.status === 404) { gone.push(id); continue; } return got; }
+    let a = null;
+    try { a = JSON.parse(got.text); } catch { /* unreadable: kept */ }
+    if (!neverUp(a)) { kept.push(id); continue; }
+    paths.push(`${BB_DIR}/${id}.json`); gone.push(id);
+    if (withPhoto.includes(id) && photos-- > 0) paths.push(...await imagesOf(env, `assets/best-bets/${id}`, BB_IMG));
+  }
+  if (kept.length && ids.length === 1) return { ok: false, status: 400, detail: "Only a draft that was never published can be deleted. A live one has Take down." };
+  if (paths.length) {
+    const r = await deletePaths(env, paths, `Best Bets: delete ${gone.length === 1 ? gone[0] : gone.length + " drafts"} (admin)`);
+    if (!r.ok) return r;
+  }
+  return { ok: true, gone, kept };
+}
+
+async function rcDelete(env, body) {
+  const key = rcKey(body && body.sport, body && body.season, body && body.week, body && body.kind);
+  if (!key) return { ok: false, status: 400, detail: "sport, season and week (or a season recap type) required" };
+  const got = await getFile(env, `${RC_DIR}/${key}.json`);
+  if (got.status === 404) return { ok: true };
+  if (!got.ok) return got;
+  let d = null;
+  try { d = JSON.parse(got.text); } catch { /* unreadable: kept */ }
+  if (!neverUp(d)) return { ok: false, status: 400, detail: "Only a draft that was never published can be deleted. A live one has Take down." };
+  return deletePaths(env, [`${RC_DIR}/${key}.json`, ...await imagesOf(env, `assets/recaps/${key}`, RC_IMG)], `Recaps: delete ${key} (admin)`);
+}
+
+// every article from 10 days ago on: {ok, articles: [...], ids: [every article's id, so admin drops deleted ones the last build still lists]}
 async function bbList(env) {
   const resp = await ghRequest(env, `contents/${BB_DIR}?ref=${BRANCH}`, { method: "GET" });
-  if (resp.status === 404) return { ok: true, articles: [] };
+  if (resp.status === 404) return { ok: true, articles: [], ids: [] };
   if (resp.status !== 200) return { ok: false, status: resp.status, detail: `GET ${BB_DIR}: ${(await resp.text()).slice(0, 300)}` };
   // Yesterday on (Chris, Dec 19: 54 files in 10 days broke the free plan's 50 fetches per request, so the list failed).
   // Older articles come from the build's bestbets.json, which admin merges first.
   const since = new Date(Date.now() - 1 * 86400000).toISOString().slice(0, 10);
-  const out = [];
+  const out = [], files = await resp.json(), ids = files.filter((f) => f.type === "file" && f.name.endsWith(".json")).map((f) => f.name.slice(0, -5));
   let left = 45;
-  for (const f of await resp.json()) {
+  for (const f of files) {
     const id = f.type === "file" && f.name.endsWith(".json") ? f.name.slice(0, -5) : "";
     const m = BB_ID.exec(id);
     if (!m || m[2] < since) continue;
@@ -650,7 +720,7 @@ async function bbList(env) {
     const got = await getFile(env, f.path);
     if (got.ok) { try { out.push(JSON.parse(got.text)); } catch { /* a broken file is skipped */ } }
   }
-  return { ok: true, articles: out };
+  return { ok: true, articles: out, ids };
 }
 
 function bbClean(a) {
@@ -2412,7 +2482,7 @@ export default {
       }
       case "/bestbets/list": {
         const r = await bbList(env);
-        if (r.ok) return json({ ok: true, articles: r.articles });
+        if (r.ok) return json({ ok: true, articles: r.articles, ids: r.ids });
         result = r;
         break;
       }
@@ -2420,6 +2490,14 @@ export default {
         const r = await bbSave(env, body);
         if (r.ok) return json({ ok: true, article: r.article });
         if (r.status === 400) return json({ ok: false, error: r.detail }, 400);
+        result = r;
+        break;
+      }
+      case "/bestbets/delete":
+      case "/recaps/delete": {
+        const r = await (url.pathname === "/bestbets/delete" ? bbDelete : rcDelete)(env, body);
+        if (r.ok) return json(r);
+        if (r.status === 400 || r.status === 409) return json({ ok: false, error: r.detail }, r.status);
         result = r;
         break;
       }

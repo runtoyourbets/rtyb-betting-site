@@ -664,8 +664,9 @@
           <div class="bb-top"><h2>Best Bets</h2><span class="bb-cap" id="bbCap"></span>
             <span class="bb-acts"><button class="save" type="button" id="bbReload">Reload</button><button class="publish" type="button" id="bbNew">+ Write one for any game</button></span></div>
           <p class="sub" style="margin-bottom:0">One article per game from the Run To Your Bets Betting Staff, by CD: the Quick Summary, our bets, Beyond the Numbers (the story) and the numbers behind our lean. Every morning the drafter ranks the next days&rsquo; games (trends, Line Check moves, bowls) and drafts the best ones up to the daily cap. Nothing goes live until you Publish.</p>
-          <div class="seg-tabs" id="bbFilter"><button type="button" data-f="today" aria-pressed="true">Today</button><button type="button" data-f="tomorrow" aria-pressed="false">Tomorrow</button><button type="button" data-f="week" aria-pressed="false">Next 7 days</button><button type="button" data-f="sched" aria-pressed="false">Scheduled</button><button type="button" data-f="live" aria-pressed="false">Live</button><button type="button" data-f="past" aria-pressed="false">Graded</button></div>
+          <div class="seg-tabs" id="bbFilter"><button type="button" data-f="today" aria-pressed="true">Today</button><button type="button" data-f="tomorrow" aria-pressed="false">Tomorrow</button><button type="button" data-f="week" aria-pressed="false">Next 7 days</button><button type="button" data-f="sched" aria-pressed="false">Scheduled</button><button type="button" data-f="live" aria-pressed="false">Live</button><button type="button" data-f="past" aria-pressed="false">Graded</button><button type="button" data-f="old" aria-pressed="false">Old drafts</button></div>
           <div class="seg-tabs bb-sports" id="bbSports"></div>
+          <div id="bbOldBar"></div>
           <p class="status" id="bbStatus"></p>
           <table class="bb-q"><thead><tr><th>Sport</th><th>Game</th><th>Kickoff ET</th><th>Status</th><th>Why it&rsquo;s suggested</th><th></th></tr></thead><tbody id="bbBody"><tr><td colspan="6" class="empty">Loading&hellip;</td></tr></tbody></table>
         </div>
@@ -4141,12 +4142,13 @@
   function load() {
     status($('bbStatus'), 'Loading…');
     var built = fetch('bestbets.json?t=' + Date.now(), { cache: 'no-store' }).then(function(r) { return r.ok ? r.json() : null; }).catch(function() { return null; });
-    var live = call('/bestbets/list').then(function(j) { return j.articles; }).catch(function(e) { return { error: e.message }; });
+    var live = call('/bestbets/list').then(function(j) { var xs = j.articles; xs.ids = j.ids; return xs; }).catch(function(e) { return { error: e.message }; });
     return Promise.all([built, live]).then(function(x) {
       D = x[0] || { sports: {}, games: [], articles: [], settings: {}, urls: {} };
       ARTS = {};
       (D.articles || []).forEach(function(a) { ARTS[a.id] = a; });
       if (Array.isArray(x[1])) x[1].forEach(function(a) { ARTS[a.id] = a; });
+      if (Array.isArray(x[1]) && x[1].ids) Object.keys(ARTS).forEach(function(id) { if (x[1].ids.indexOf(id) < 0) delete ARTS[id]; });   // deleted since the last build
       status($('bbStatus'), x[1] && x[1].error ? 'Couldn’t read the latest saves (' + x[1].error + '); showing the last build’s. If it says Unknown endpoint, the Worker needs a redeploy.' : '', x[1] && x[1].error ? 'err' : '');
       renderSettings();
       render();
@@ -4172,6 +4174,8 @@
     if (!(a.take || '').trim()) return ['Needs Beyond the Numbers', 's-take'];
     return [(a.drafted ? 'Drafted' : 'Draft') + ((r.g && r.g.bowl) ? ' · bowl' : ''), 's-draft'];
   }
+  function neverUp(a) { return a.status === 'draft' && !a.published; }   // only these can be deleted (Chris, Dec 27)
+  function oldDrafts() { var t0 = todayET(0); return Object.keys(ARTS).filter(function(id) { return neverUp(ARTS[id]) && ARTS[id].date < t0; }); }
   function dateOf(r) { return (r.a && r.a.date) || (r.g && r.g.date) || ''; }
   function startOf(r) { return (r.a && r.a.start) || (r.g && r.g.start) || ''; }
 
@@ -4185,6 +4189,7 @@
       if (FILTER === 'week') return d >= t0 && d <= t7;
       if (FILTER === 'sched') return a && a.status === 'live' && a.go_live && new Date(a.go_live) > now;
       if (FILTER === 'live') return a && a.status === 'live' && (!st || new Date(st) > now);
+      if (FILTER === 'old') return a && neverUp(a) && d < t0;
       if (FILTER === 'past') return a && a.status === 'live' && st && new Date(st) <= now;
       return true;
     });
@@ -4203,6 +4208,8 @@
     });
     var capN = (D.settings || {}).cap || 6;
     var today = Object.keys(ARTS).filter(function(id) { var a = ARTS[id]; return a.date === t0 && a.status === 'live'; }).length;
+    var old = oldDrafts();
+    $('bbOldBar').innerHTML = FILTER === 'old' && old.length ? '<div class="bb-top" style="margin:10px 0"><span class="note">' + old.length + ' draft' + (old.length === 1 ? '' : 's') + ' never published, for games before today.</span><button type="button" class="bb-danger" id="bbDelOld">Delete all ' + old.length + '</button></div>' : '';
     $('bbCap').innerHTML = 'Today: <b>' + today + ' of ' + capN + '</b> live or scheduled';
     $('bbBody').innerHTML = rows.length ? rows.map(function(r) {
       var g = r.g, a = r.a, sp = (a && a.sport) || g.sport, lab = ((D.sports || {})[sp] || {}).label || sp.toUpperCase();
@@ -4210,6 +4217,7 @@
       var st = stateOf(r, now);
       var key = a ? a.id : g.aid;
       var acts = a ? '<button class="bb-link" data-open="' + esc(key) + '">' + (st[1] === 's-take' ? 'Write it' : 'Edit') + '</button>' +
+        (neverUp(a) ? ' <button class="bb-link bb-del" data-del-draft="' + esc(key) + '">Delete</button>' : '') +
         (a.status === 'live' ? ' <a class="bb-link" target="_blank" href="../' + esc(pageOf(a)) + '">View</a>' : '')
         : '<button class="bb-link" data-write="' + esc(g.aid) + '">Write one</button> <button class="bb-link" data-ai="' + esc(g.aid) + '">Draft with AI</button>';
       return '<tr><td><span class="bb-sp">' + esc(lab) + '</span></td><td><b>' + esc(name) + '</b></td><td>' + esc(whenET(startOf(r))) + '</td>' +
@@ -4347,7 +4355,8 @@
       '<label class="bb-tg"><input type="checkbox" id="bbPin"' + (ED.pin ? ' checked' : '') + '> Pin first on Home</label>' +
       '<label class="bb-tg"><input type="checkbox" id="bbTeams"' + (ED.team_pages !== false ? ' checked' : '') + '> Link it from both team pages and the matchup page</label>' +
       '<div class="actions" style="flex-wrap:wrap"><button class="save" type="button" id="bbSave">Save draft</button>' +
-      '<button class="publish" type="button" id="bbPublish">' + (ED.status === 'live' ? 'Update' : 'Publish') + '</button></div>' +
+      '<button class="publish" type="button" id="bbPublish">' + (ED.status === 'live' ? 'Update' : 'Publish') + '</button>' +
+      (neverUp(ED) && ARTS[ED.id] ? '<button class="bb-danger" type="button" data-del-draft="' + esc(ED.id) + '">Delete draft</button>' : '') + '</div>' +
       '<p class="note">' + (ok ? 'Live on the next refresh, within about 10 minutes.' : 'Publish turns on once every box is checked.') + '</p>' +
       '<p class="status' + (ED.held ? ' err' : '') + '" id="bbEdStatus">' + (ED.held ? 'Held, not posted. ' + esc(ED.held) + '. Update the bet (and the story if it needs it), then Publish.' : '') + '</p></div>' +
       '<div class="card"><h2>Card preview</h2><div class="bb-card-prev">' + (imgSrc() ? '<img src="' + imgSrc() + '" alt="">' : '') + '<div><span class="note">' + esc((sp.label || '') + ' · ' + whenET(ED.start)) + '</span><br><b>' + esc((ED.headline || '').split(':')[0]) + '</b>' +
@@ -4521,6 +4530,8 @@
     if (!v || v.hidden || !t.closest) return;
     var spb = t.closest('#bbSports [data-sp]');
     if (spb) { SPORT = spb.getAttribute('data-sp'); render(); return; }
+    var dl = t.closest('[data-del-draft], #bbDelOld');
+    if (dl) { delDrafts(dl, dl.id === 'bbDelOld' ? oldDrafts() : [dl.getAttribute('data-del-draft')]); return; }
     var f = t.closest('#bbFilter [data-f]');
     if (f) { FILTER = f.getAttribute('data-f'); document.querySelectorAll('#bbFilter [data-f]').forEach(function(x) { x.setAttribute('aria-pressed', String(x === f)); }); render(); return; }
     if (t.closest('#bbReload')) { load(); return; }
@@ -4588,6 +4599,34 @@
       return;
     }
   });
+  // Delete drafts we never published (Chris, Dec 27): the first click asks, the second deletes; 25 at a time (the Worker's limit)
+  function delDrafts(btn, ids) {
+    if (!ids.length) return;
+    if (btn.getAttribute('data-sure') !== '1') {
+      btn.setAttribute('data-sure', '1'); btn.textContent = ids.length === 1 ? 'Delete for good?' : 'Delete all ' + ids.length + ' for good?';
+      setTimeout(function() { if (btn.isConnected && !btn.disabled) { btn.removeAttribute('data-sure'); btn.textContent = btn.id === 'bbDelOld' ? 'Delete all ' + ids.length : btn.className === 'bb-danger' ? 'Delete draft' : 'Delete'; } }, 5000);
+      return;
+    }
+    btn.disabled = true;
+    var el = $('bbStatus'), done = 0, kept = 0, left = ids.slice();
+    var step = function() {
+      if (!left.length) return Promise.resolve();
+      var some = left.splice(0, 25);
+      btn.textContent = 'Deleting...';
+      return call('/bestbets/delete', { ids: some }).then(function(j) {
+        (j.gone || []).forEach(function(id) { delete ARTS[id]; }); done += (j.gone || []).length; kept += (j.kept || []).length;
+        return step();
+      });
+    };
+    step().then(function() {
+      if (ED && ids.indexOf(ED.id) >= 0) { ED = null; IMG = null; $('bbEditor').hidden = true; $('bbQueue').hidden = false; }
+      render(); status(el, 'Deleted ' + done + ' draft' + (done === 1 ? '' : 's') + (kept ? '; kept ' + kept + ' that had been published' : '') + '.', 'ok');
+    }).catch(function(x) {
+      if (x.message === 'unauthorized') return;
+      render(); if (btn.isConnected) { btn.disabled = false; btn.removeAttribute('data-sure'); btn.textContent = 'Delete'; }
+      status(ED ? $('bbEdStatus') : el, 'Failed: ' + x.message + (/Unknown endpoint/.test(x.message) ? ' (the Worker is still updating: try again in a minute)' : ''), 'err');
+    });
+  }
   function confirmDown() {
     var el = $('bbEdStatus');
     if (el.getAttribute('data-sure') === '1') { el.removeAttribute('data-sure'); return true; }
@@ -4721,7 +4760,7 @@
   var KINDS = [['', 'Weekly'], ['early-season', 'Early Season'], ['midseason', 'Midseason'], ['all-star-break', 'All-Star Break'], ['stretch-run', 'Stretch Run'],
                ['playoffs', 'Playoffs'], ['bowls', 'Bowl Season'], ['march-madness', 'March Madness'], ['season-review', 'Season in Review']];
   var KNAME = {}; KINDS.forEach(function(k) { KNAME[k[0]] = k[1]; });
-  function tag(d) { return d.kind ? KNAME[d.kind] : 'Week ' + d.week; }
+  function tag(d) { return d.kind ? KNAME[d.kind] : d.label || 'Week ' + d.week; }
   var R = { list: [], sport: 'all', ed: null, img: null, loaded: false };
   var SITE = 'https://runtoyourbets.com/';
   function esc(x) { return String(x == null ? '' : x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
@@ -4758,7 +4797,8 @@
       return '<div class="rc-row"><div><b>' + esc(NAME[d._slug] || d._slug) + ' \u00b7 ' + esc(d.season) + ' \u00b7 ' + esc(tag(d)) + '</b><div>' + esc(d.headline || '(no headline yet)') + '</div>' +
         '<div class="rc-meta">' + (d.image && (d.image.v || d.image.file) ? 'Photo \u2713' : 'No photo') + (d.published ? ' \u00b7 Published ' + esc(String(d.published).slice(0, 10)) : '') + '</div></div>' +
         '<span class="bb-st ' + st + '">' + esc(d.status) + '</span><span><button type="button" class="bb-link" data-rcopen="' + R.list.indexOf(d) + '">Edit</button>' +
-        (d.status === 'live' ? ' <a class="bb-link" target="_blank" href="' + SITE + rel(d) + '">View</a>' : '') + '</span></div>';
+        (d.status === 'live' ? ' <a class="bb-link" target="_blank" href="' + SITE + rel(d) + '">View</a>' : '') +
+        (d.status === 'draft' && !d.published ? ' <button type="button" class="bb-link bb-del" data-rcdel="' + R.list.indexOf(d) + '">Delete</button>' : '') + '</span></div>';
     }).join('') || '<p class="empty">Nothing here yet.</p>';
   }
   function open(d) {
@@ -4867,6 +4907,20 @@
     };
     return R.img ? sendImage(el).then(function(ok) { if (ok) return go(); }) : go();
   }
+  function del(btn, d) {   // a draft we never published (Chris, Dec 27): click twice
+    if (btn.getAttribute('data-sure') !== '1') {
+      btn.setAttribute('data-sure', '1'); btn.textContent = 'Delete for good?';
+      setTimeout(function() { if (btn.isConnected && !btn.disabled) { btn.removeAttribute('data-sure'); btn.textContent = 'Delete'; } }, 5000);
+      return;
+    }
+    btn.disabled = true; btn.textContent = 'Deleting...';
+    call('/recaps/delete', { sport: d._slug, season: d.season, week: d.week, kind: d.kind }).then(function() {
+      R.list.splice(R.list.indexOf(d), 1); drawList(); status($('rcStatus'), 'Deleted ' + NAME[d._slug] + ' ' + tag(d) + '.', 'ok');
+    }).catch(function(e) {
+      btn.disabled = false; btn.removeAttribute('data-sure'); btn.textContent = 'Delete';
+      if (e.message !== 'unauthorized') status($('rcStatus'), 'Failed: ' + e.message, 'err');
+    });
+  }
   function insert(ta, before, after) {
     var a = ta.selectionStart, b = ta.selectionEnd, v = ta.value;
     ta.value = v.slice(0, a) + before + v.slice(a, b) + (after || '') + v.slice(b);
@@ -4878,6 +4932,7 @@
     if (!v || v.hidden || !t.closest) return;
     var sp = t.closest('[data-rcsp]'); if (sp) { R.sport = sp.getAttribute('data-rcsp'); drawList(); return; }
     if (t.closest('#rcReload')) { load(); return; }
+    var x = t.closest('[data-rcdel]'); if (x) { del(x, R.list[Number(x.getAttribute('data-rcdel'))]); return; }
     var o = t.closest('[data-rcopen]'); if (o) { open(R.list[Number(o.getAttribute('data-rcopen'))]); return; }
     if (t.closest('#rcNew')) {
       var s = R.sport === 'all' ? 'nfl' : R.sport, mine = R.list.filter(function(x) { return x._slug === s; });
