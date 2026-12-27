@@ -85,7 +85,7 @@
    },
    {
     "label": "NHL · Philadelphia Flyers at Chicago Blackhawks · 3:00 PM ET",
-    "trends": 12,
+    "trends": 11,
     "value": "nhl:2026020612"
    },
    {
@@ -105,7 +105,7 @@
    },
    {
     "label": "NHL · New York Rangers at St. Louis Blues · 5:00 PM ET",
-    "trends": 9,
+    "trends": 8,
     "value": "nhl:2026020614"
    },
    {
@@ -145,7 +145,7 @@
    },
    {
     "label": "NHL · Dallas Stars at Montreal Canadiens · 7:00 PM ET",
-    "trends": 12,
+    "trends": 11,
     "value": "nhl:2026020615"
    },
    {
@@ -185,12 +185,12 @@
    },
    {
     "label": "NBA · Memphis Grizzlies at Los Angeles Lakers · 9:00 PM ET",
-    "trends": 13,
+    "trends": 19,
     "value": "nba:401910206"
    },
    {
     "label": "NBA · Philadelphia 76ers at LA Clippers · 9:00 PM ET",
-    "trends": 7,
+    "trends": 17,
     "value": "nba:401910205"
    }
   ],
@@ -277,12 +277,12 @@
    },
    {
     "label": "Memphis Grizzlies at Los Angeles Lakers · 9:00 PM ET",
-    "trends": 13,
+    "trends": 19,
     "value": "nba:401910206"
    },
    {
     "label": "Philadelphia 76ers at LA Clippers · 9:00 PM ET",
-    "trends": 7,
+    "trends": 17,
     "value": "nba:401910205"
    }
   ],
@@ -530,12 +530,12 @@
   "games": [
    {
     "label": "Philadelphia Flyers at Chicago Blackhawks · 3:00 PM ET",
-    "trends": 12,
+    "trends": 11,
     "value": "nhl:2026020612"
    },
    {
     "label": "New York Rangers at St. Louis Blues · 5:00 PM ET",
-    "trends": 9,
+    "trends": 8,
     "value": "nhl:2026020614"
    },
    {
@@ -550,7 +550,7 @@
    },
    {
     "label": "Dallas Stars at Montreal Canadiens · 7:00 PM ET",
-    "trends": 12,
+    "trends": 11,
     "value": "nhl:2026020615"
    },
    {
