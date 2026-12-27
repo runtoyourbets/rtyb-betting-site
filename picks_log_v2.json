@@ -39228,13 +39228,14 @@
    "sel": "hi",
    "sport": "nfl",
    "start": "2026-12-27T18:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Plus",
     "Due"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 1.11
   },
   "nfl|401873150|1h|ml|away": {
    "against": 1,
@@ -56179,6 +56180,115 @@
     "Due"
    ],
    "tier": "A"
+  },
+  "nhl|2026020614|1p|btts|lo": {
+   "against": 0,
+   "agree": 6,
+   "align": "Aligned",
+   "away": "NYR",
+   "close": {
+    "line": null,
+    "price": -190
+   },
+   "clv": 0.0,
+   "date": "2026-12-27",
+   "evidence": [
+    "E1",
+    "E4",
+    "E3",
+    "E6",
+    "E1",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 8,
+   "game": "2026020614",
+   "home": "STL",
+   "id": "nhl|2026020614|1p|btts|lo",
+   "line": null,
+   "lines": [
+    "NYR 1P btts, season badge 79% (30-8) +6.08u",
+    "NYR 1P btts, 10 straight N",
+    "NYR 1P btts, Last 10 100% (10-0) +4.91u"
+   ],
+   "mkt": "btts",
+   "net": 8,
+   "other": null,
+   "pick": "1P BTTS No",
+   "posted": "2026-12-27T10:14Z",
+   "price": -190,
+   "says": [
+    "NYR has seen a team held scoreless in the 1st period in 30 of 38 this season (79%).",
+    "NYR has seen a team held scoreless in 10 straight 1st periods.",
+    "STL has seen a team held scoreless in the 1st period in 25 of 39 this season.",
+    "Matchup: both teams lean No in the 1st period (Lockdown).",
+    "NYR has seen a team held scoreless in the 1st period in 10 of its last 10 (100%).",
+    "NYR has seen both teams score in the 1st period in just 3 of 18 on the road."
+   ],
+   "seg": "1p",
+   "sel": "lo",
+   "sport": "nhl",
+   "start": "2026-12-27T22:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Rider",
+    "Hot",
+    "Road Weary"
+   ],
+   "tier": "A"
+  },
+  "nhl|2026020614|1p|ml|home": {
+   "against": 0,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "NYR",
+   "close": {
+    "line": null,
+    "price": -120
+   },
+   "clv": -0.0101,
+   "date": "2026-12-27",
+   "evidence": [
+    "E3",
+    "E3",
+    "E7",
+    "E9"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "2026020614",
+   "home": "STL",
+   "id": "nhl|2026020614|1p|ml|home",
+   "line": null,
+   "lines": [
+    "NYR 1P ml, Last 10 30% (3-7) +1.92u",
+    "STL 1P ml, Last 10 70% (7-3) +4.66u",
+    "Due: league 1P ml fav 35% lately vs 56% season"
+   ],
+   "mkt": "ml",
+   "net": 4,
+   "other": null,
+   "pick": "STL 1P ML",
+   "posted": "2026-12-27T05:15Z",
+   "price": -125,
+   "says": [
+    "NYR has won the 1st period in just 3 of its last 10 (30%).",
+    "STL has won the 1st period in 7 of its last 10 (70%).",
+    "Due: league-wide, 1st period favorites have hit 35% over the last 7 days, against 56% on the season.",
+    "With Korpisalo in goal, NYR is 2-5 in 1st periods."
+   ],
+   "seg": "1p",
+   "sel": "home",
+   "sport": "nhl",
+   "start": "2026-12-27T22:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Hot",
+    "Due"
+   ],
+   "tier": "B"
   }
  },
  "v": 2
