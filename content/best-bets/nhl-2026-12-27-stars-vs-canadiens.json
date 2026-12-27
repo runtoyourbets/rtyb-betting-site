@@ -1,0 +1,49 @@
+{
+ "id": "nhl-2026-12-27-stars-vs-canadiens",
+ "sport": "nhl",
+ "game": "2026020615",
+ "date": "2026-12-27",
+ "away": "DAL",
+ "home": "MTL",
+ "start": "2026-12-28T00:00:00Z",
+ "status": "draft",
+ "headline": "Stars vs Canadiens Best Bets, Picks & Predictions: 1st Period (Dec 27)",
+ "dek": "Stars vs Canadiens on Sunday: Montreal has lost the 1st period just 4 times in 39 games this season, and a tie gets our money back. Here's our bet.",
+ "summary": [
+  "The Stars visit the Canadiens on Sunday at 7:00 PM ET. Montreal beat Toronto in overtime last night, and Dallas hasn't played since Tuesday.",
+  "Key number: Montreal has trailed after the 1st period 4 times in 39 games.",
+  "Expect a tight, careful start. More than half of Montreal's 1st periods end tied."
+ ],
+ "take": "Nobody is harder to beat in the 1st period than Montreal, and I don't think people have noticed.\n\nThe Canadiens are 19-20, so nothing about their record jumps off the page. But look at the first 20 minutes. They've played 39 games and they've been behind at the first intermission four times. Four. They don't blow teams out early. They just don't give you anything.\n\nAnd here's why I like this bet: if the 1st period ends tied, we get our money back. With Montreal, that happens a lot. So we're really asking one question. Can Dallas win the period outright? Almost nobody has.\n\nDallas has a rest edge and Jake Oettinger is expected in net. Montreal played last night, and two of its forwards, Dylan Larkin and Juraj Slafkovsky, got hurt and are doubtful. That's real. The price hasn't moved off -105, though, so you're still getting this close to even money.\n\nBut the Canadiens saved Jacob Fowler for tonight, they're at home, and they already beat Dallas this season. They led that one 3-1 after the 1st. Give me Montreal early, with the tie in our pocket.",
+ "angle": "### How the 1st period plays\n\nMontreal is **11-4-24** in the 1st period this season. The bet is the 2-way moneyline, so those 24 ties are pushes. At home, the Canadiens are 5-2-13.\n\nThe Canadiens haven't trailed after the 1st in **12 straight games**, winning 5 of those periods and tying 7. They've held the other team scoreless in the 1st in 17 of 39.\n\n### The first meeting\n\nMontreal beat the Stars 5-2 in Dallas in October and led 3-1 after the 1st period.\n\n### What's working against us\n\nLarkin and Slafkovsky were both hurt last night, and coach Martin St. Louis said he'd be surprised if they play. Dallas is good early too: the Stars are 14-9-13 in the 1st period and 6-2-2 in their last 10. They're also fresh, while Montreal is on a back-to-back. And with this many ties, the most likely result might be a refund.",
+ "bets": [
+  {
+   "seg": "1p",
+   "mk": "ml",
+   "side": "home",
+   "line": null,
+   "price": -105,
+   "u": 1
+  }
+ ],
+ "bf_off": [],
+ "image": null,
+ "go_live": null,
+ "show": "kickoff",
+ "pin": false,
+ "team_pages": true,
+ "published": null,
+ "updated": "2026-12-27T17:37:47Z",
+ "drafted": {
+  "model": "claude-opus-5-6",
+  "at": "2026-12-27T17:37:47Z",
+  "bets": [
+   {
+    "seg": "1p",
+    "mk": "ml",
+    "side": "home"
+   }
+  ]
+ },
+ "author": "cd"
+}
