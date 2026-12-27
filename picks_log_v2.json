@@ -54739,13 +54739,14 @@
    "sel": "away",
    "sport": "nhl",
    "start": "2026-12-27T00:00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Plus",
     "Rider",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nhl|2026020602|1p|total|hi": {
    "against": 1,
@@ -54794,14 +54795,15 @@
    "sel": "hi",
    "sport": "nhl",
    "start": "2026-12-27T00:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Rider",
     "Hot",
     "Home Cooking"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.7407
   },
   "nhl|2026020603|1p|ml3|tie": {
    "against": 0,
@@ -54844,12 +54846,13 @@
    "sel": "tie",
    "sport": "nhl",
    "start": "2026-12-27T00:00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Plus",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nhl|2026020603|1p|ml|away": {
    "against": 0,
@@ -54893,12 +54896,13 @@
    "sel": "away",
    "sport": "nhl",
    "start": "2026-12-27T00:00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nhl|2026020603|game|total|hi": {
    "against": 0,
@@ -54943,14 +54947,15 @@
    "sel": "hi",
    "sport": "nhl",
    "start": "2026-12-27T00:00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Over",
     "Rider",
     "Hot",
     "Road Weary"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nhl|2026020604|1p|ml3|tie": {
    "against": 0,
@@ -55202,12 +55207,13 @@
    "sel": "tie",
    "sport": "nhl",
    "start": "2026-12-27T00:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Plus",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 1.9
   },
   "nhl|2026020607|game|ml|home": {
    "against": 0,
@@ -55251,12 +55257,13 @@
    "sel": "home",
    "sport": "nhl",
    "start": "2026-12-27T00:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Due"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.6897
   },
   "nhl|2026020608|1p|total|hi": {
    "against": 0,
