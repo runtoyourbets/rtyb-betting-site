@@ -1,195 +1,6 @@
 {
- "fetched": "2026-12-27T04:34Z",
+ "fetched": "2026-12-27T05:03Z",
  "days": {
-  "2026-12-26": [
-   {
-    "away": "TB",
-    "home": "FLA",
-    "start": "2026-12-26T23:00:00.000Z",
-    "ag": {
-     "name": "Andrei Vasilevskiy",
-     "status": "confirmed",
-     "news": "Vasilevskiy led the Lightning onto the ice for warmups.",
-     "src": "Gabby Shirley"
-    },
-    "hg": {
-     "name": "Jacob Markstrom",
-     "status": "confirmed",
-     "news": "Markstrom will start Saturday vs. Tampa Bay.",
-     "src": "Florida Panthers"
-    }
-   },
-   {
-    "away": "TOR",
-    "home": "MTL",
-    "start": "2026-12-27T00:00:00.000Z",
-    "ag": {
-     "name": "Anthony Stolarz",
-     "status": "confirmed",
-     "news": "Stolarz led the Maple Leafs onto the ice for warmups.",
-     "src": "David Alter"
-    },
-    "hg": {
-     "name": "Jakub Dobes",
-     "status": "confirmed",
-     "news": "Dobes will start Saturday in Toronto.",
-     "src": "Eric Engels"
-    }
-   },
-   {
-    "away": "WPG",
-    "home": "MIN",
-    "start": "2026-12-27T00:00:00.000Z",
-    "ag": {
-     "name": "Stuart Skinner",
-     "status": "confirmed",
-     "news": "Skinner will start in Minnesota on Saturday.",
-     "src": "Winnipeg Free Press"
-    },
-    "hg": {
-     "name": "Jesper Wallstedt",
-     "status": "confirmed",
-     "news": "Wallstedt will start Saturday vs. Winnipeg.",
-     "src": "Michael Russo"
-    }
-   },
-   {
-    "away": "NYI",
-    "home": "BOS",
-    "start": "2026-12-27T00:00:00.000Z",
-    "ag": {
-     "name": "Semyon Varlamov",
-     "status": "confirmed",
-     "news": "Varlamov will start in Boston on Saturday.",
-     "src": "Stefen Rosner"
-    },
-    "hg": {
-     "name": "Michael DiPietro",
-     "status": "confirmed",
-     "news": "DiPietro will start Saturday vs. NYI.",
-     "src": "Russ Macias"
-    }
-   },
-   {
-    "away": "PIT",
-    "home": "CAR",
-    "start": "2026-12-27T00:00:00.000Z",
-    "ag": {
-     "name": "Arturs Silovs",
-     "status": "confirmed",
-     "news": "Silovs will start in Carolina on Saturday.",
-     "src": "Josh Getzoff"
-    },
-    "hg": {
-     "name": "Pyotr Kochetkov",
-     "status": "confirmed",
-     "news": "Kochetkov led the Hurricanes onto the ice for warmups.",
-     "src": "Josh Getzoff"
-    }
-   },
-   {
-    "away": "DET",
-    "home": "NSH",
-    "start": "2026-12-27T00:00:00.000Z",
-    "ag": {
-     "name": "Michal Postava",
-     "status": "confirmed",
-     "news": "Postava will start Saturday in Nashville.",
-     "src": "Detroit Red Wings"
-    },
-    "hg": {
-     "name": "Juuse Saros",
-     "status": "confirmed",
-     "news": "Saros led the Predators onto the ice for warmups.",
-     "src": "Brooks Bratten"
-    }
-   },
-   {
-    "away": "NJ",
-    "home": "BUF",
-    "start": "2026-12-27T00:00:00.000Z",
-    "ag": {
-     "name": "Connor Hellebuyck",
-     "status": "confirmed",
-     "news": "Hellebuyck will start Saturday in Buffalo.",
-     "src": "Amanda Stein"
-    },
-    "hg": {
-     "name": "Colten Ellis",
-     "status": "confirmed",
-     "news": "Ellis led the Sabres onto the ice for warmups.",
-     "src": "Heather Engel"
-    }
-   },
-   {
-    "away": "CBJ",
-    "home": "WSH",
-    "start": "2026-12-27T01:00:00.000Z",
-    "ag": {
-     "name": "Jet Greaves",
-     "status": "confirmed",
-     "news": "Greaves will start in Washington on Saturday.",
-     "src": "Aaron Portzline"
-    },
-    "hg": {
-     "name": "Logan Thompson",
-     "status": "confirmed",
-     "news": "Thompson will start Saturday vs. Columbus.",
-     "src": "Sammi Silber"
-    }
-   },
-   {
-    "away": "UTA",
-    "home": "LA",
-    "start": "2026-12-27T03:00:00.000Z",
-    "ag": {
-     "name": "Karel Vejmelka",
-     "status": "confirmed",
-     "news": "Vejmelka led the Mammoth onto the ice for warmups.",
-     "src": "Catherine Bogart"
-    },
-    "hg": {
-     "name": "Anton Forsberg",
-     "status": "confirmed",
-     "news": "Forsberg led the Kings onto the ice for warmups.",
-     "src": "Zach Dooley"
-    }
-   },
-   {
-    "away": "VGK",
-    "home": "SJ",
-    "start": "2026-12-27T03:00:00.000Z",
-    "ag": {
-     "name": "Adin Hill",
-     "status": "confirmed",
-     "news": "Hill led the Golden Knights onto the ice for warmups.",
-     "src": "Max Miller"
-    },
-    "hg": {
-     "name": "Alex Nedeljkovic",
-     "status": "confirmed",
-     "news": "Nedeljkovic will start vs. Vegas on Saturday.",
-     "src": "Max Miller"
-    }
-   },
-   {
-    "away": "VAN",
-    "home": "CGY",
-    "start": "2026-12-27T03:00:00.000Z",
-    "ag": {
-     "name": "Leevi Merilainen",
-     "status": "confirmed",
-     "news": "Merilainen led the Canucks onto the ice for warmups.",
-     "src": "Ryan Pike"
-    },
-    "hg": {
-     "name": "Dustin Wolf",
-     "status": "confirmed",
-     "news": "Wolf will start vs. Vancouver on Saturday.",
-     "src": "Pat Steinberg"
-    }
-   }
-  ],
   "2026-12-27": [
    {
     "away": "PHI",
@@ -305,6 +116,127 @@
     },
     "hg": {
      "name": "Ville Husso",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   }
+  ],
+  "2026-12-28": [
+   {
+    "away": "VGK",
+    "home": "MIN",
+    "start": "2026-12-28T19:00:00.000Z",
+    "ag": {
+     "name": "Adin Hill",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Jesper Wallstedt",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
+    "away": "SJ",
+    "home": "WPG",
+    "start": "2026-12-29T00:00:00.000Z",
+    "ag": {
+     "name": "Alex Nedeljkovic",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Stuart Skinner",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
+    "away": "NSH",
+    "home": "FLA",
+    "start": "2026-12-29T00:00:00.000Z",
+    "ag": {
+     "name": "Juuse Saros",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Jacob Markstrom",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
+    "away": "EDM",
+    "home": "WSH",
+    "start": "2026-12-29T00:00:00.000Z",
+    "ag": {
+     "name": "Devon Levi",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Logan Thompson",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
+    "away": "DET",
+    "home": "BUF",
+    "start": "2026-12-29T00:00:00.000Z",
+    "ag": {
+     "name": "Michal Postava",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Colten Ellis",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
+    "away": "TB",
+    "home": "CAR",
+    "start": "2026-12-29T00:00:00.000Z",
+    "ag": {
+     "name": "Andrei Vasilevskiy",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Pyotr Kochetkov",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
+    "away": "LA",
+    "home": "VAN",
+    "start": "2026-12-29T02:30:00.000Z",
+    "ag": {
+     "name": "Anton Forsberg",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Leevi Merilainen",
      "status": "projected",
      "news": null,
      "src": null
