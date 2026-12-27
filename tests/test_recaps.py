@@ -28,6 +28,20 @@ class RecapsTest(unittest.TestCase):
         h = recaps.body_html(ds[-1], '../../../../')
         self.assertNotIn('[[', h)
 
+    def test_team_under_its_heading(self):
+        d = next((x for x in recaps.docs(live_only=False) if x['_slug'] == 'nhl'), None)
+        if not d:
+            self.skipTest('no NHL recap')
+        h = recaps.subheads('<h2>Team of the week: St. Louis</h2><h2>Our Best Bets</h2>', d, '/')
+        self.assertIn('St. Louis Blues', h)
+        self.assertIn('<h2 class="rc-hs">Team of the week</h2>', h)
+        self.assertIn('<h2>Our Best Bets</h2>', h)
+
+    def test_five_upsets_at_most(self):
+        for d in recaps.docs(live_only=False):
+            if not d.get('kind'):
+                self.assertLessEqual(recaps.dogs_block(d, '/').count('class="rc-dog"'), 5)
+
 
 if __name__ == '__main__':
     unittest.main()

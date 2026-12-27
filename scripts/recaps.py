@@ -270,7 +270,8 @@ def results_block(d):
                   f'{head}</tr></thead><tbody>{rows}</tbody></table></div>')
     note = (f'The {esc(season_word(_sp(d), str(d["season"])))} season, every lined game.' if kind
             else f'{esc(tag(d))} and the season through it.')
-    return (f'<div class="rc-res rc-pu"><div class="rc-tg"><div class="seg-toggle" role="group" aria-label="Segment">{pills}</div>{pu_toggle(uid)}</div>{boxes}'
+    title = 'The season by the numbers' if kind else f'{esc(tag(d))} by the numbers'   # a heading of its own (Chris, Dec 27)
+    return (f'<h2>{title}</h2><div class="rc-res rc-pu"><div class="rc-tg"><div class="seg-toggle" role="group" aria-label="Segment">{pills}</div>{pu_toggle(uid)}</div>{boxes}'
             f'<p class="rc-note">{note} Ties and pushes are the third number. Units: 1 unit a bet at the posted price, from the first side named.</p></div>')
 
 
@@ -310,7 +311,10 @@ def dogs_block(d, root):
     if not rows:
         return ''
     rows.sort(key=lambda r: -r[0])
-    return f'<div class="rc-box"><h3 class="rc-bh">Dogs that barked</h3><div class="rc-dogs">{"".join(r for _, r in rows)}</div></div>'
+    n, top = len(rows), rows[:5]   # five, not every one (Chris, Dec 27: "you got 16 dogs here")
+    note = f'<p class="rc-note">{n} underdogs won outright this week. These paid the most.</p>' if n > 5 else ''
+    return (f'<div class="rc-box"><h3 class="rc-bh">{"Top 5 upsets" if n >= 5 else "Upsets of the week"}</h3>'
+            f'<div class="rc-dogs rc-fill">{"".join(r for _, r in top)}</div>{note}</div>')
 
 
 SEASON_ROWS = [('Favorites ATS', 'ats_fav', 'W', 'L'), ('Road favorites ATS', 'rfav_ats', 'W', 'L'),
@@ -810,10 +814,10 @@ def bestbets_block(d, root):
             dt_ = Date.fromisoformat(a['date'])
             cards.append(f'<a class="rc-bbw" href="{root}{best_bets.page_dir(a)}"><span class="rc-bbl">{logos}</span><span class="rc-dt">'
                          f'<span class="rc-dn">{esc(lab)}{prt} <span class="rc-won">Won</span></span>'
-                         f'<span class="rc-dr">{nm(a["away"])} at {nm(a["home"])}, {DAYS[dt_.weekday()][:3]} {dt_.strftime("%b")} {dt_.day}</span></span></a>')
+                         f'<span class="rc-dr">{nm(a["away"])} at {nm(a["home"])}, <span class="nw">{DAYS[dt_.weekday()][:3]} {dt_.strftime("%b")} {dt_.day}</span></span></span></a>')
     if not cards:
         return ''
-    return f'<div class="rc-box"><h3 class="rc-bh">Best Bets that cashed</h3><div class="rc-dogs">{"".join(cards)}</div></div>'
+    return f'<div class="rc-box"><h3 class="rc-bh">Best Bets that cashed</h3><div class="rc-dogs{" rc-two" if len(cards) in (2, 4) else " rc-fill"}">{"".join(cards)}</div></div>'
 
 
 B2B_SPORTS = ('nba', 'wnba', 'nhl', 'ncaab')
@@ -856,7 +860,7 @@ def b2b_block(d, root):
             me, op = (x['as'], x['hs']) if side == 'away' else (x['hs'], x['as'])
             if grp == 'rest':
                 rows.append((_day(x), f'<tr><td>{_who(S, x[side], root, 22)}</td><td>{"at" if side == "away" else "vs"} {_who(S, x[other], root, 22)}</td>'
-                                      f'<td class="{"res-win" if su == "W" else "res-loss" if su == "L" else ""}"><span class="nw">{me}-{op}</span></td>'
+                                      f'<td class="{"res-win" if su == "W" else "res-loss" if su == "L" else ""}"><span class="nw">{me}-{op}</span></td><td aria-hidden="true"></td>'
                                       f'<td class="{"res-win" if ats == "W" else "res-loss" if ats == "L" else ""}">{esc(words(d, "ATS"))} {"W" if ats == "W" else "L" if ats == "L" else "P"}</td></tr>'))
         if len(tired) == 2:
             c = tags['both'].setdefault('ou', Counter()); c[r.get('tot')] += 1
@@ -1046,6 +1050,50 @@ def stale_dirs(live):
     return out
 
 
+def _team_names(d):
+    """{a name the writers use: team}, longest first: Boston Bruins, Bruins, Boston; a city two teams share is left out."""
+    names, twice = {}, set()
+    for t, v in _teams(d).items():
+        full, short = v.get('name') or '', v.get('short') or ''
+        city = full[:-len(short)].strip() if short and full.endswith(short) and full != short else ''
+        for n in {full, short, city} - {''}:
+            if n in names and names[n] != t:
+                twice.add(n)
+            names[n] = t
+    return sorted(((n, t) for n, t in names.items() if n not in twice), key=lambda z: -len(z[0]))
+
+
+def subheads(html, d, root):
+    """"Team of the week: St. Louis" as the heading, then the team under it, smaller, with its logo (Chris, Dec 27);
+    a game's line ("Kings 9, Wild 3") gets both logos, a line with no team no logo."""
+    names = None
+    S = _sport_obj(d)
+
+    def one(m):
+        nonlocal names
+        lab, rest = m.group(1), m.group(2)
+        if names is None:
+            names = _team_names(d)
+        found, left = [], rest
+        for n, t in names:
+            hit = re.search(r'(?<![\w-])' + re.escape(esc(n)) + r'(?![\w-])', left)
+            if hit:
+                found.append((hit.start(), t, esc(n)))
+                left = left[:hit.start()] + '\0' * (hit.end() - hit.start()) + left[hit.end():]
+        found.sort()
+        found = found[:2]
+        text = rest
+        if S and len(found) == 1:
+            _, t, n = found[0]
+            v = S.team(t)
+            college = S.key in sports.COLLEGE
+            full = esc((v.get('short') if college else v.get('name')) or n)
+            text = rest.replace(n, S.link(t, full, root, cls=''), 1)
+        logos = ''.join(S.badge(t, 28, root) for _, t, _n in found) if S else ''
+        return f'<h2 class="rc-hs">{lab}</h2><p class="rc-sub">{logos}<span>{text[:1].upper() + text[1:]}</span></p>'
+    return re.sub(r'<h2>([^<:]+):\s+([^<]+)</h2>', one, html)
+
+
 def body_html(d, root):
     import daily
     import guides
@@ -1069,7 +1117,7 @@ def body_html(d, root):
         elif part == 'links':
             out.append(links_block(d, root))
         elif part.strip():
-            out.append(guides.rooted(daily.to_html(part.strip()), root))
+            out.append(subheads(guides.rooted(daily.to_html(part.strip()), root), d, root))
     return ''.join(out)
 
 
