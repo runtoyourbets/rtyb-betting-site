@@ -268,10 +268,10 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   Baseball game shows on Odds, Matchups, the slates and the conference blocks only once 2+ books
   post a line for it (data.json `nb`, sport_build.book_count; sport.js enoughBooks; front.game_lined).
   Lower-division games never get lines; Game Logs and team pages keep every game.
-  Matchups is the exception (Chris, Dec 26: "build out the schedules"): the college Matchups pages and the
-  conference pages' Next Matchups list every game still to play or underway, all conferences, lines or not
-  ("-" cells until books post; sport.js onSchedule). Bracket spots with neither team set stay off. Once a
-  game is over it needs its 2+ books again. Odds, the slates and Trends keep the two-book rule.
+  Matchups (college, and the conference pages' Next Matchups; sport.js onSchedule): today only games with their 2+
+  books (Chris, Dec 28: "it should only show matchups that have odds"). The days ahead keep the schedule built out
+  (Chris, Dec 26), "-" cells until books post, but only when both teams have a team page; a smaller school's game
+  (no logo, almost never a line) waits for its odds. Bracket spots with neither team set stay off.
 - 3-way ML exists for NHL only (no 3-way tab, record or data anywhere else,
   including MLB's F5).
   Weekly: NFL, NCAAF (date bars, calendars and day records become weeks).

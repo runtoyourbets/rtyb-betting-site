@@ -349,7 +349,11 @@ def future_games(sport, members, now):
 
 
 def matchups_block(sp, sport, members, name, slug, today, now, root):
-    xs = future_games(sport, members, now)   # the whole schedule, lines or not (Chris, Dec 26)
+    # like the Matchups page (sport.js onSchedule; Chris, Dec 28): today's games need odds, the days ahead show the schedule
+    # when both teams are ours, a smaller school's game only once it has odds
+    teams = sport.doc.get('teams') or {}
+    ours = lambda g: all(t in teams or str(t).startswith('espn--') for t in (g['away'], g['home']))
+    xs = [(d, g) for d, g in future_games(sport, members, now) if front.game_lined(sport, g) or (d > today and ours(g))]
     conf = [x for x in xs if x[1]['away'] in members and x[1]['home'] in members]
     pick = (conf or xs)[:MATCHUPS]
     if not pick:

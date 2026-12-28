@@ -45,10 +45,19 @@ class ConferenceTest(unittest.TestCase):
         self.assertEqual(len(rm), 1)
         self.assertEqual(rm[0][1][0], '2026-12-01')   # the first meeting
 
-    def test_matchups_list_the_whole_schedule(self):
-        # lines or not (Chris, Dec 26): the college Matchups pages and the conference pages' Next Matchups
-        import inspect
-        self.assertNotIn('MIN_BOOKS', inspect.getsource(C.matchups_block))
+    def test_matchups_today_needs_odds_ahead_needs_our_teams(self):
+        # Chris, Dec 28: today only games with odds; the days ahead keep the schedule (Dec 26) for two of our teams
+        from unittest import mock
+        g = lambda a, h, nb: {'away': a, 'home': h, 'nb': nb, 'state': 'pre'}
+        xs = [('2026-12-28', g('zz', 'a', 0)), ('2026-12-28', g('b', 'a', 0)), ('2026-12-28', g('x', 'a', 9)),
+              ('2026-12-29', g('zz', 'a', 0)), ('2026-12-29', g('zz', 'a', 9)), ('2026-12-29', g('x', 'a', 0))]
+        S = type('S', (), {'doc': {'teams': {'a': {}, 'b': {}, 'x': {}}}, 'matchups': 'm/'})()
+        seen = []
+        with mock.patch.object(C, 'future_games', return_value=xs), mock.patch.object(C, 'MATCHUPS', 9), \
+                mock.patch.object(C.front, 'game_lined', lambda s, x: x['nb'] >= 2), \
+                mock.patch.object(C.front, 'slate_card', lambda s, d, x, *r, **k: seen.append((d[-2:], x['away'], x['nb'])) or ''):
+            C.matchups_block({}, S, ['a'], 'SEC', 'sec', '2026-12-28', None, '')
+        self.assertEqual(seen, [('28', 'x', 9), ('29', 'zz', 9), ('29', 'x', 0)])
         with open(os.path.join(C.ROOT, 'assets', 'sport.js'), encoding='utf-8') as f:
             js = f.read()
         self.assertIn('return enoughBooks(g.nb) || onSchedule(g);', js)

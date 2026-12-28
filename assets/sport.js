@@ -527,10 +527,14 @@
   // 2+ books post a line for it (lower-division games never get one); Game Logs keep every game
   var MIN_BOOKS = { ncaab: 2, ncaaf: 2, ncaabase: 2 };
   function enoughBooks(n) { var need = MIN_BOOKS[D.sport]; return !need || (n || 0) >= need; }
-  // Matchups lists the whole college schedule, lines or not (Chris, Dec 26): every game still to play
-  // or underway, "-" until books post. Not a bracket spot with neither team set (ESPN's stand-ins espn--1, espn--2)
+  // Matchups, college (Chris, Dec 28: "it should only show matchups that have odds"): today a game needs its 2+ books, like
+  // everywhere. The days ahead keep the schedule built out (Chris, Dec 26), "-" until books post, but only when both teams
+  // are ours (a team page, a logo): a smaller school's game waits for its odds. A bracket spot shows once one team is set
+  // (ESPN's stand-ins espn--1, espn--2)
   function onSchedule(g) {
-    return !!MIN_BOOKS[D.sport] && (g.state === 'pre' || g.state === 'in') && !(/^espn--/.test(g.away) && /^espn--/.test(g.home));
+    function open(t) { return /^espn--/.test(t); }
+    return !!MIN_BOOKS[D.sport] && g.state === 'pre' && etDay(g.start) > todayET() && !(open(g.away) && open(g.home)) &&
+      [g.away, g.home].every(function(t) { return open(t) || !!(D.teams || {})[t]; });
   }
   function oddsBookCount(og) {
     var seen = {};
@@ -912,7 +916,7 @@
           && mine.some(function(g) { return g.state !== 'final' && segLined(g, 'game'); })) {
         autoGame = seg(k).label; k = 'game';
       }
-      games = games.filter(function(g) { return (k === '2h' ? h2Past(g, lined(g, '2h')) : g.state === 'pre' || (g.state === 'in' && onSchedule(g)) || lined(g, k)) && confGame(g); });
+      games = games.filter(function(g) { return (k === '2h' ? h2Past(g, lined(g, '2h')) : g.state === 'pre' || (g.state === 'in' && !!MIN_BOOKS[D.sport]) || lined(g, k)) && confGame(g); });
       games = games.filter(function(g) { return enoughBooks(g.nb) || onSchedule(g); });
       games = favFirst(games);
       var fbUsed = k !== 'game' && k !== '2h' && games.some(function(g) { return cardFallback(g, k) === 'game'; });
