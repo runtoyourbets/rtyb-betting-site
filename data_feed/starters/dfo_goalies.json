@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-28T17:03Z",
+ "fetched": "2026-12-28T17:21Z",
  "days": {
   "2026-12-28": [
    {
@@ -42,9 +42,9 @@
     "start": "2026-12-29T00:00:00.000Z",
     "ag": {
      "name": "Alex Nedeljkovic",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Nedeljkovic will start in Winnipeg on Monday.",
+     "src": "Sheng Peng"
     },
     "hg": {
      "name": "Stuart Skinner",
