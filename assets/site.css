@@ -4770,7 +4770,7 @@
   .rg-n { width: 18px; flex: none; text-align: right; color: var(--text-muted); }
   .rg-r { margin-left: auto; white-space: nowrap; }
   .rg-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  @media (max-width: 760px) { .rg-two { grid-template-columns: 1fr; } .rg-facts { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 760px) { .rg-two { grid-template-columns: minmax(0, 1fr); } .rc-body .rg-mv li { flex-wrap: wrap; gap: 4px 8px; } .rg-facts { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 520px) { .rc-facts.rg-facts { grid-template-columns: 1fr; } }
   @media (max-width: 640px) {   /* phones: each conference is a block, its name on top, the grades in a grid under it */
     .rg-tab thead { display: none; }
