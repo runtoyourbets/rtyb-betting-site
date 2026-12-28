@@ -11824,13 +11824,14 @@
    "sel": "away",
    "sport": "nba",
    "start": "2026-12-27T23:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Plus",
     "Rider",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.9524
   },
   "nba|401910198|1h|total|lo": {
    "against": 0,
@@ -11877,13 +11878,14 @@
    "sel": "lo",
    "sport": "nba",
    "start": "2026-12-27T23:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Under",
     "Rider",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nba|401910198|game|ats|away": {
    "against": 0,
@@ -11932,13 +11934,14 @@
    "sel": "away",
    "sport": "nba",
    "start": "2026-12-27T23:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Plus",
     "Rider",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.9091
   },
   "nba|401910199|1h|total|lo": {
    "against": 0,
@@ -11987,14 +11990,15 @@
    "sel": "lo",
    "sport": "nba",
    "start": "2026-12-27T23:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Rider",
     "Hot",
     "Road Weary"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.9091
   },
   "nba|401910200|1h|ats|away": {
    "against": 0,
@@ -12039,12 +12043,13 @@
    "sel": "away",
    "sport": "nba",
    "start": "2026-12-27T23:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.9524
   },
   "nba|401910200|1q|total|lo": {
    "against": 0,
@@ -12093,13 +12098,14 @@
    "sel": "lo",
    "sport": "nba",
    "start": "2026-12-27T23:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Under",
     "Rider",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nba|401910202|1h|total|lo": {
    "against": 0,
@@ -56771,14 +56777,15 @@
    "sel": "away",
    "sport": "nhl",
    "start": "2026-12-27T23:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider",
     "Hot",
     "Fresh"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.6667
   },
   "nhl|2026020614|1p|btts|lo": {
    "against": 0,
