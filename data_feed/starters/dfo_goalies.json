@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-28T18:05Z",
+ "fetched": "2026-12-28T18:33Z",
  "days": {
   "2026-12-28": [
    {
@@ -8,9 +8,9 @@
     "start": "2026-12-28T19:00:00.000Z",
     "ag": {
      "name": "Carter Hart",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Hart will start in Minnesota on Monday.",
+     "src": "Dylan Loucks"
     },
     "hg": {
      "name": "Filip Gustavsson",
