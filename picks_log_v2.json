@@ -57427,6 +57427,61 @@
    ],
    "tier": "B",
    "units": -1.0
+  },
+  "nhl|2026020619|1p|total|hi": {
+   "against": 0,
+   "agree": 5,
+   "align": "Aligned",
+   "away": "VGK",
+   "close": {
+    "line": 1.5,
+    "price": -135
+   },
+   "clv": 0.0093,
+   "clv_line": 0.0,
+   "date": "2026-12-28",
+   "evidence": [
+    "E1",
+    "E4",
+    "E6",
+    "E2",
+    "E8"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "2026020619",
+   "home": "MIN",
+   "id": "nhl|2026020619|1p|total|hi",
+   "line": 1.5,
+   "lines": [
+    "VGK 1P total, leans O 24 of 39",
+    "VGK 1P total, 3 straight O",
+    "MIN 1P total, Home 14-4"
+   ],
+   "mkt": "total",
+   "net": 5,
+   "other": null,
+   "pick": "1P Over 1.5",
+   "posted": "2026-12-28T05:05Z",
+   "price": -130,
+   "says": [
+    "VGK has gone Over in the 1st period in 24 of 39 this season.",
+    "Matchup: both teams lean Over in the 1st period (Fireworks).",
+    "VGK has gone Over in 3 straight 1st periods.",
+    "MIN has gone Over in the 1st period in 14 of 18 at home.",
+    "Season scoring averages project 2.0 in the 1st period, against a total of 1.5."
+   ],
+   "seg": "1p",
+   "sel": "hi",
+   "sport": "nhl",
+   "start": "2026-12-28T19:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Rider",
+    "Home Cooking"
+   ],
+   "tier": "B"
   }
  },
  "v": 2
