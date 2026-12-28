@@ -12267,6 +12267,111 @@
    ],
    "tier": "B"
   },
+  "nba|401910205|1q|ats|home": {
+   "against": 0,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "phi",
+   "close": {
+    "line": 3.5,
+    "price": -104
+   },
+   "clv": -0.0163,
+   "clv_line": -1.0,
+   "date": "2026-12-27",
+   "evidence": [
+    "E5",
+    "E1",
+    "E3",
+    "E6"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401910205",
+   "home": "lac",
+   "id": "nba|401910205|1q|ats|home",
+   "line": 2.5,
+   "lines": [
+    "League: Fade big favorites 57% (127-96) +21.89u",
+    "PHI 1Q ats, leans L 21 of 31",
+    "PHI 1Q ats, Last 10 30% (3-7) +3.44u"
+   ],
+   "mkt": "ats",
+   "net": 5,
+   "other": null,
+   "pick": "LAC 1Q Spread +2.5",
+   "posted": "2026-12-27T10:37Z",
+   "price": -111,
+   "says": [
+    "League trend: fading big favorites is 127-96 (57%) this season.",
+    "PHI has failed to cover the 1st-quarter spread in 21 of 31 this season.",
+    "PHI has covered the 1st-quarter spread in just 3 of its last 10 (30%).",
+    "PHI has covered the 1st-quarter spread in just 4 of 14 on the road."
+   ],
+   "seg": "1q",
+   "sel": "home",
+   "sport": "nba",
+   "start": "2026-12-28T02:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Hot",
+    "Road Weary"
+   ],
+   "tier": "B"
+  },
+  "nba|401910206|1h|ats|away": {
+   "against": 0,
+   "agree": 4,
+   "align": "Aligned",
+   "away": "mem",
+   "close": {
+    "line": 0.5,
+    "price": -108
+   },
+   "clv": -0.0135,
+   "clv_line": 0.0,
+   "date": "2026-12-27",
+   "evidence": [
+    "E5",
+    "E1",
+    "E4",
+    "E4"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401910206",
+   "home": "lal",
+   "id": "nba|401910206|1h|ats|away",
+   "line": 0.5,
+   "lines": [
+    "League: Back road underdogs 56% (151-120) +17.73u",
+    "MEM 1H ats, leans W 22 of 33",
+    "MEM 1H ats, 3 straight W"
+   ],
+   "mkt": "ats",
+   "net": 5,
+   "other": null,
+   "pick": "MEM 1H Spread +0.5",
+   "posted": "2026-12-27T08:21Z",
+   "price": -114,
+   "says": [
+    "League trend: backing road underdogs is 151-120 (56%) this season.",
+    "MEM has covered the 1st-half spread in 22 of 33 this season.",
+    "MEM has covered 3 straight 1st-half spreads.",
+    "LAL has failed to cover 3 straight 1st-half spreads."
+   ],
+   "seg": "1h",
+   "sel": "away",
+   "sport": "nba",
+   "start": "2026-12-28T02:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Rider"
+   ],
+   "tier": "B"
+  },
   "nba|401937079|1h|ats|away": {
    "against": 0,
    "agree": 3,
