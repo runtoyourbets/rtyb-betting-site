@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-28T12:43Z",
+ "fetched": "2026-12-28T13:01Z",
  "days": {
   "2026-12-28": [
    {
@@ -17,6 +17,23 @@
      "status": "confirmed",
      "news": "Gustavsson will start vs. Vegas on Monday.",
      "src": "Joe Smith"
+    }
+   },
+   {
+    "away": "TB",
+    "home": "CAR",
+    "start": "2026-12-29T00:00:00.000Z",
+    "ag": {
+     "name": "Andrei Vasilevskiy",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Pyotr Kochetkov",
+     "status": "projected",
+     "news": null,
+     "src": null
     }
    },
    {
@@ -65,23 +82,6 @@
     },
     "hg": {
      "name": "Logan Thompson",
-     "status": "projected",
-     "news": null,
-     "src": null
-    }
-   },
-   {
-    "away": "TB",
-    "home": "CAR",
-    "start": "2026-12-29T00:00:00.000Z",
-    "ag": {
-     "name": "Andrei Vasilevskiy",
-     "status": "projected",
-     "news": null,
-     "src": null
-    },
-    "hg": {
-     "name": "Pyotr Kochetkov",
      "status": "projected",
      "news": null,
      "src": null
