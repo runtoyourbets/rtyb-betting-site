@@ -39,6 +39,20 @@ class Consensus(unittest.TestCase):
         self.assertIsNone(S.grade({'list': 'over'}, row(ctot=None)))
 
 
+class Fades(unittest.TestCase):
+    def test_two_teams_on_one_bet_count_once(self):
+        rs = []
+        for n in range(1, 13):   # both teams go Over every time; the line is 5 higher than expected, so the fade is the Under
+            for side, t, o in (('home', 'a', 'b'), ('away', 'b', 'a')):
+                rs.append(row(id=f'g{n}', d=f'2026-12-{n:02d}', st=f'2026-12-{n:02d}T20:00:00Z', season='2026-27', side=side, team=t, opp=o,
+                              ha=side, gfav=None, line=None, tot=110.0, real=False, half=0, ats='W', am=1, ou='O', om=9, t2=119,
+                              ctot=110.0, btot=105.0))
+        rec, log = S.fade_leaders('nba', rs, S.settings(), {'a': ['Aces'], 'b': ['Bees']})
+        self.assertEqual(rec['total']['2026-27']['better'][:2], [0, 4])   # 8 games to qualify, then 4 games, one bet each
+        self.assertEqual(len([x for x in log if x['market'] == 'under']), 4)
+        self.assertEqual(log[-1]['game'], 'Bees @ Aces')
+
+
 class Results(unittest.TestCase):
     def test_old_calls_move_to_the_consensus(self):
         was = S.OUT, S.HALF_DIR

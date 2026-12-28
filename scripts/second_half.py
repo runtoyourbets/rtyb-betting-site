@@ -305,11 +305,19 @@ def by_team(rs):
     return t
 
 
+def bet_side(lst, r):
+    """The side a list bets in one game: home | away | over | under, so two teams' lists on the same bet count once."""
+    if 'back' in lst or 'fade' in lst:
+        other = 'away' if r['side'] == 'home' else 'home'
+        return r['side'] if 'back' in lst else other
+    return 'over' if 'over' in lst else 'under'
+
+
 def backtest(key, rs, s):
     """Every past day, every list: the spots the rules gave from the games before that day, graded."""
     teams = by_team([r for r in rs if r['final']])
     out = defaultdict(lambda: defaultdict(list))
-    recent = []
+    recent, seen = [], set()   # one bet a game (Dec 27): both teams on the Over list is still one Over
     for (season, team), xs in teams.items():
         xs.sort(key=lambda r: (r['d'], r['st'] or ''))
         for i, r in enumerate(xs):
@@ -317,8 +325,9 @@ def backtest(key, rs, s):
             if not past:
                 continue
             for lst in flags(profile(past), s, key):
-                g = grade({'list': lst}, r)
-                if g:
+                g, k = grade({'list': lst}, r), (lst, r['id'], bet_side(lst, r))
+                if g and k not in seen:
+                    seen.add(k)
                     out[lst][season].append(g)
                     recent.append((r['d'], lst, g))
     res = {lst: {season: tally(v) for season, v in sorted(out[lst].items())} for lst in LISTS}
@@ -360,24 +369,52 @@ def angles(key, rs):
 OPP = {'back': 'fade', 'fade': 'back', 'over': 'under', 'under': 'over'}
 
 
-def fade_leaders(key, rs, s):
-    """Chris, Dec 27 ("that's what we'll be looking to fade"): bet AGAINST every team on a tendency list (60%+ for the
-    season and its last 10), only the games before that day counting. {spread | total: {season: {all, better}}}, each
-    [w, l, u]; better = the fade also got a better number than the baseline."""
-    out = {'spread': {}, 'total': {}}
-    for (season, _), xs in by_team([r for r in rs if r['final']]).items():
+def fade_leaders(key, rs, s, nm=None):
+    """Chris, Dec 27 ("that's what we'll be looking to fade... we want to view all of these"): bet AGAINST every team on a
+    tendency list (60%+ for the season and its last 10), only the games before that day counting, one bet a game.
+    -> ({spread | total: {season: {all, better}}}, each [w, l, u]; better = the fade also got a better number than the
+    baseline), and this season's fades at a better number, shaped like a play, for the Results calendar. Tracked, never
+    sent: a fade is no play until its angle is up every season (rules_of)."""
+    out, seen, log = {'spread': {}, 'total': {}}, set(), []
+    nm = nm or {}
+    done = [r for r in rs if r['final']]
+    now = max((r['season'] for r in done), default=None)
+
+    def name(t):
+        return (nm.get(t) or [t])[0]
+    for (season, _), xs in by_team(done).items():
         xs.sort(key=lambda r: (r['d'], r['st'] or ''))
         for i, r in enumerate(xs):
             past = [x for x in xs[:i] if x.get('ats') or x.get('ou')]
             for lst in flags(profile(past), s, key) if past else ():
-                g = grade({'list': OPP[lst]}, r) if lst in OPP else None
-                if not g or g[0] == 'P':
+                if lst not in OPP:
                     continue
-                t = out['spread' if lst in ('back', 'fade') else 'total'].setdefault(season, {'all': [0, 0, 0.0], 'better': [0, 0, 0.0]})
-                for k in ('all', 'better') if (g[3] or 0) > 0 else ('all',):
-                    t[k][0 if g[0] == 'W' else 1] += 1
-                    t[k][2] = round(t[k][2] + g[1], 2)
-    return out
+                bet, side = OPP[lst], bet_side(OPP[lst], r)
+                g = grade({'list': bet}, r)
+                if not g or (r['id'], side) in seen:
+                    continue
+                seen.add((r['id'], side))
+                spread, better = lst in ('back', 'fade'), (g[3] or 0) > 0
+                if g[0] != 'P':
+                    t = out['spread' if spread else 'total'].setdefault(season, {'all': [0, 0, 0.0], 'better': [0, 0, 0.0]})
+                    for k in ('all', 'better') if better else ('all',):
+                        t[k][0 if g[0] == 'W' else 1] += 1
+                        t[k][2] = round(t[k][2] + g[1], 2)
+                if better and season == now:
+                    home, away = (r['team'], r['opp']) if r['side'] == 'home' else (r['opp'], r['team'])
+                    if spread:
+                        mine = bet == 'back'
+                        line, price, n = (r['cline'] if mine else -r['cline']), (r['cprice'] if mine else r['coprice']), r['cbooks']
+                        text = f"{name(home if side == 'home' else away)} 2H {line:+g}"
+                    else:
+                        line, price, n = r['ctot'], (r['cpo'] if side == 'over' else r['cpu']), r['ctbooks']
+                        text = f'2H {side.title()} {line:g}'
+                    log.append({'day': r['d'], 'at': r['st'], 'id': r['id'], 'sport': key, 'market': 'side' if spread else side,
+                                'side': side, 'bet': text, 'line': line, 'price': price, 'books': n, 'edge': g[3], 'size': 1,
+                                'res': g[0], 'u': g[1], 'score2h': [r['t2'], r['m2'] if r['side'] == 'home' else -r['m2']],
+                                'game': f'{name(away)} @ {name(home)}', 'fades': name(r['team'])})
+    log.sort(key=lambda x: (x['day'], x['at'] or ''))
+    return out, log
 
 
 def leaders(key, rs):
@@ -504,11 +541,13 @@ def build_sport(key, now=None, keep=None, rs_keep=None):
     if not rs:
         return None
     spots, prof = today_spots(key, rs, s, now)
+    nm = names(key)
+    fade_rec, fades = fade_leaders(key, rs, s, nm)
     doc = {'sport': key, 'label': LABEL[key], 'built': now.isoformat(timespec='minutes'),
            'day': now.astimezone(ET).date().isoformat(), 'weekly': key in WEEKLY, 'settings': s,
-           'lists': LIST_NAME, 'spots': spots, 'profiles': prof, 'names': names(key),
+           'lists': LIST_NAME, 'spots': spots, 'profiles': prof, 'names': nm,
            'backtest': backtest(key, rs, s), 'log': log_update(key, spots, rs, now),
-           'angles': angles(key, rs), 'leaders': leaders(key, rs), 'fade_leaders': fade_leaders(key, rs, s), 'live': live_slate(key, rs, now),
+           'angles': angles(key, rs), 'leaders': leaders(key, rs), 'fade_leaders': fade_rec, 'fades': fades, 'live': live_slate(key, rs, now),
            'games': {'final': sum(1 for r in rs if r['final']) // 2,
                      'real_line': sum(1 for r in rs if r['final'] and r['real']) // 2,
                      'consensus': sum(1 for r in rs if r['final'] and (r['cline'] is not None or r['ctot'] is not None)) // 2}}

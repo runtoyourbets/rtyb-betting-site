@@ -1298,7 +1298,7 @@ a soft purple band (`--title-bg`) across the top with the title in label style
 
 ## Live Betting (admin only; Chris, Dec 27: was 2nd Half)
 
-- Admin's tab: features first (Plays · Results · Angles · Leaders to fade · Calculator · How it works), small sport pills under
+- Admin's tab: features first (Plays · Results · Angles · Fades · Calculator · How it works), small sport pills under
   them (Spread Sports: NBA, College Basketball, NFL, College Football, WNBA | Moneyline Sports: NHL in testing, MLB nothing
   saved yet). Every page is one sport only. Plays: today's calls, then the number each game to come needs at halftime.
   Results: a month calendar (W-L and units a day), a day opens its plays; category pills (Spreads, Unders, Overs); Yesterday,
@@ -1307,7 +1307,11 @@ a soft purple band (`--title-bg`) across the top with the title in label style
   it, at their median price; no two books agree: no call, no grade. The rules, the backtest, the calls and the record all use
   it. The first week's 131 calls went out at the best single book (89-42, +28.0u); at the consensus 62-39, +9.5u, 30 with no
   shared line (halftime_results keeps the old number in `one_book`). Fewer calls from here on.
-- Leaders to fade: second_half.fade_leaders, the record of betting against teams at 60%+ for the season and the last 10.
+- Fades (Chris, Dec 27: "we want to view all of these"; second_half.fade_leaders): bet against teams at 60%+ (or 40% and under)
+  for the season and the last 10. The Fades page: the record, today's (football: the week's) fades with the number each needs,
+  the leaders; Results has Spread fades and Total fades (this season, day by day, only at a better number). Tracked, never sent
+  as plays. One bet a game (bet_side): both teams on a list is one bet; the first count doubled them (College Football totals
+  87-59 was really 68-51, +6.6u, last season -0.2u).
 - Next: a Follow / Fade log (Marzano, Franco: every sport; Brian Edwards: College Basketball), graded by person, sport and bet
   type; a fade never makes a play by itself. NHL: check this season's two angles on last season's intermission prices.
 

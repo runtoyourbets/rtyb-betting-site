@@ -2949,7 +2949,7 @@
   var shLoaded = false, shSport = 'nba', shDoc = null, shTab = 'plays', shCat = 'all', shDay = '', shMonth = '', shAllGames = false;
   var SH_GROUPS = [['Spread Sports', [['nba', 'NBA'], ['ncaab', 'College Basketball', 'NCAAB'], ['nfl', 'NFL'], ['ncaaf', 'College Football', 'NCAAF'], ['wnba', 'WNBA']]],
     ['Moneyline Sports', [['nhl', 'NHL'], ['mlb', 'MLB']]]];
-  var SH_TABS = [['plays', 'Plays'], ['results', 'Results'], ['angles', 'Angles'], ['leaders', 'Leaders to fade'], ['calc', 'Calculator'], ['how', 'How it works']];
+  var SH_TABS = [['plays', 'Plays'], ['results', 'Results'], ['angles', 'Angles'], ['leaders', 'Fades'], ['calc', 'Calculator'], ['how', 'How it works']];
   var SH_LABEL = {}; SH_GROUPS.forEach(function(g) { g[1].forEach(function(x) { SH_LABEL[x[0]] = x[1]; }); });
   function shNum(x, sign) { if (x == null) return '-'; var v = Math.round(x * 10) / 10; return (sign && v > 0 ? '+' : '') + (sign && v === 0 ? 'PK' : v); }
   function shU(u) { return '<span class="' + (u > 0 ? 'sh-good' : u < 0 ? 'sh-bad' : '') + '">' + shU1(u) + '</span>'; }
@@ -3006,7 +3006,7 @@
     var tag = p.no_cons ? 'No line' : word || 'Pending';
     return '<div class="lb-row"><span class="lb-res ' + cls + '">' + tag + '</span><div class="lb-main"><b>' + escHtml(shBetText(p)) + ' <i>' + shPrice(p.price) + '</i></b>' +
       '<span>' + escHtml(p.game || '') + (what ? ' · ' + what : '') + '</span>' +
-      (p.edge != null && p.edge > 0 ? '<span>' + shNum(p.edge) + ' points better than expected' + (p.books ? ' · ' + p.books + ' books' : '') + '</span>' : (p.books ? '<span>' + p.books + ' books</span>' : '')) +
+      (p.edge != null && p.edge > 0 ? '<span>' + shNum(p.edge) + ' points better than expected' + (p.fades ? ' · fading ' + escHtml(p.fades) : '') + (p.books ? ' · ' + p.books + ' books' : '') + '</span>' : (p.books ? '<span>' + p.books + ' books</span>' : '')) +
       '</div><span class="lb-u">' + (p.res ? shU(p.u || 0) : (p.size === 1 ? '1 unit' : '½ unit')) + '</span></div>';
   }
 
@@ -3051,17 +3051,19 @@
   }
 
   // Results: a month of wins and losses, one sport, one category; a day opens its plays
-  var SH_CATS = [['all', 'All plays'], ['side', 'Spreads'], ['under', 'Unders'], ['over', 'Overs']];
+  var SH_CATS = [['all', 'All plays'], ['side', 'Spreads'], ['under', 'Unders'], ['over', 'Overs'], ['f_side', 'Spread fades'], ['f_total', 'Total fades']];
+  function shFades(k) { return ((shDoc && shDoc.fades) || []).filter(function(p) { return (p.market === 'side') === (k === 'f_side'); }); }
   function shResults() {
-    var today = shToday(), all = shCalls(), mine = all.filter(function(p) { return shCat === 'all' || p.market === shCat; });
+    var today = shToday(), calls = shCalls(), fade = /^f_/.test(shCat), all = fade ? shFades(shCat) : calls, mine = all.filter(function(p) { return fade || shCat === 'all' || p.market === shCat; });
     var by = {}; mine.forEach(function(p) { (by[p.day] = by[p.day] || []).push(p); });
     var days = Object.keys(by).sort();
-    if (!all.length) return '<p class="lb-empty">No ' + escHtml(SH_LABEL[shSport]) + ' plays have been called yet.</p>';
     var done = days.filter(function(d) { return by[d].some(function(p) { return p.res; }); });
     var sel = shDay || done[done.length - 1] || days[days.length - 1] || today, month = shMonth || sel.slice(0, 7);
     var y = shPlus(today, -1), wk = shPlus(today, -6);
-    var out = '<div class="lb-cats">' + SH_CATS.map(function(c) { return '<button type="button" data-lb-cat="' + c[0] + '" aria-pressed="' + (c[0] === shCat) + '">' + c[1] + '</button>'; }).join('') + '</div>' +
-      '<div class="lb-tiles">' + shTile('Yesterday', shTal(by[y] || [])) + shTile('Last 7 days', shTal(mine.filter(function(p) { return p.day >= wk; }))) + shTile('Since Dec 20', shTal(mine)) + '</div>';
+    var out = '<div class="lb-cats">' + SH_CATS.map(function(c) { return '<button type="button" data-lb-cat="' + c[0] + '" aria-pressed="' + (c[0] === shCat) + '">' + c[1] + '</button>'; }).join('') + '</div>';
+    if (!all.length) return out + '<p class="lb-empty">No ' + escHtml(SH_LABEL[shSport]) + (fade ? ' fades to grade yet.' : ' plays have been called yet.') + '</p>';
+    if (fade) out += '<p class="sh-note">Every fade that got a better number at halftime. Tracked only, 1 unit each: these aren\u2019t sent as plays.</p>';
+    out += '<div class="lb-tiles">' + shTile('Yesterday', shTal(by[y] || [])) + shTile('Last 7 days', shTal(mine.filter(function(p) { return p.day >= wk; }))) + shTile(fade ? 'This season' : 'Since Dec 20', shTal(mine)) + '</div>';
     var first = new Date(month + '-01T12:00:00Z'), n = new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth() + 1, 0)).getUTCDate(), cells = '';
     for (var i = 0; i < first.getUTCDay(); i++) cells += '<i></i>';
     for (var k = 1; k <= n; k++) {
@@ -3078,7 +3080,7 @@
     out += '<h3 class="lb-h">' + shLong(sel) + ' · 2nd half' + (dt[0] + dt[1] + dt[2] ? ' <span>' + shTalText(dt) + ' · ' + shU(dt[3]) + '</span>' : '') + '</h3>' +
       (counted.length ? '<div class="lb-list">' + counted.map(shPlayRow).join('') + '</div>' : '<p class="lb-empty">Nothing to grade that day.</p>');
     if (counted.length < list.length) out += '<p class="sh-note">' + (list.length - counted.length) + ' more left out: no two books shared a 2nd-half line.</p>';
-    out += '<h3 class="lb-h">By category</h3><div class="lb-tiles">' + SH_CATS.slice(1).map(function(c) { return shTile(c[1], shTal(all.filter(function(p) { return p.market === c[0]; }))); }).join('') + '</div>';
+    out += '<h3 class="lb-h">By category</h3><div class="lb-tiles">' + SH_CATS.slice(1).map(function(c) { return shTile(c[1], shTal(/^f_/.test(c[0]) ? shFades(c[0]) : calls.filter(function(p) { return p.market === c[0]; }))); }).join('') + '</div>';
     return out + '<p class="sh-note">Graded at the consensus line: the number most books had at halftime, with at least 2 books on it.</p>';
   }
 
@@ -3132,8 +3134,29 @@
     if (fs.length) {
       var a = sum('all'), b = sum('better'), ok = function(k) { return fs.length > 1 && fs.every(function(s) { return fd[s][k][2] > 0; }); };
       out += '<div class="lb-tiles lb-two"><div class="lb-tile"><span>Fading them every time</span><b>' + a[0] + '-' + a[1] + '</b><em>' + shU(a[2]) + '</em></div><div class="lb-tile"><span>Fading them at a better number</span><b>' + b[0] + '-' + b[1] + '</b><em>' + shU(b[2]) + '</em></div></div>' +
-        '<p class="sh-note">Past seasons, betting against any team at 60% or more for the season and its last 10. ' + (ok('all') ? 'Up every season.' : ok('better') ? 'Only worth it with a better number, which was up every season.' : 'Not up every season yet, so it isn\u2019t used for plays.') + '</p>';
+        '<p class="sh-note">Last season and this one: betting against teams on a run (60% or more one way, for the season and the last 10). ' + (ok('all') ? 'Up every season.' : ok('better') ? 'Only worth it with a better number, which was up every season.' : 'Not up every season yet, so it isn\u2019t used for plays.') + '</p>';
     }
+    var today = shToday(), up = {}, order = [];
+    (shDoc.spots || []).forEach(function(x) {
+      var sp = x.list === 'back' || x.list === 'fade', to = x.list === 'over' || x.list === 'under', bet, k, why;
+      if (!(shLead === 'ats' ? sp : to) || (shDoc.weekly ? x.d < today : x.d !== today)) return;
+      if (sp) {
+        if (x.base == null) return;
+        var mine = x.list === 'fade'; k = mine ? x.team : x.opp;
+        bet = shName(k) + ', if better than ' + shNum(mine ? x.base : -x.base, true); why = 'Fading ' + shName(x.team) + ': ' + cell(x.ats.season) + ' covering';
+      } else {
+        if (x.btot == null) return;
+        k = x.list === 'over' ? 'Under' : 'Over'; bet = k + ', if the total is ' + (k === 'Under' ? 'above ' : 'below ') + shNum(x.btot); why = 'Fading ' + shName(x.team) + ': ' + cell(x.ou.season) + ' to the Over';
+      }
+      var id = x.id + k;
+      if (up[id]) { up[id].why += ' · ' + why.replace('Fading ', ''); return; }
+      up[id] = { x: x, bet: bet, why: why }; order.push(id);
+    });
+    out += '<h3 class="lb-h">Fades ' + (shDoc.weekly ? 'this week' : 'today') + '</h3>' + (order.length ? '<p class="sh-note">Check the 2nd-half line at halftime. Same or worse: skip it.</p><div class="lb-list">' + order.sort(function(a, b) { return (up[a].x.st || '').localeCompare(up[b].x.st || ''); }).map(function(id) {
+      var u = up[id], x = u.x, home = x.ha === 'away' ? x.opp : x.team, away = x.ha === 'away' ? x.team : x.opp;
+      return '<div class="lb-row lb-up"><span class="lb-time">' + escHtml(shWhen(x)) + '</span><div class="lb-main"><b>' + escHtml(u.bet) + '</b><span>' + escHtml(shName(away)) + (x.ha === 'neutral' ? ' vs ' : ' @ ') + escHtml(shName(home)) + ' · ' + escHtml(u.why) + '</span></div><button type="button" class="sh-tocalc" data-sh-calc="' + escHtml(x.id) + '">Calculator</button></div>';
+    }).join('') + '</div>' : '<p class="lb-empty">No team here is at 60% or more for the season and its last 10.</p>') +
+      '<button type="button" class="lb-more" data-lb-fades="' + (shLead === 'ats' ? 'f_side' : 'f_total') + '">See every result this season</button>';
     var ts = (ld.teams && ld.teams[shLead] || []).filter(function(t) { var r = t.seasons[cur]; return r && r[0] + r[1] >= mn; });
     ts.sort(function(x, y) { return pct(y.seasons[cur]) - pct(x.seasons[cur]); });
     function tbl(list, title, how) {
@@ -3290,7 +3313,8 @@
     var t = e.target.closest('[data-sh-tab]'); if (t) { shTab = t.getAttribute('data-sh-tab'); shRender(); return; }
     var cb = e.target.closest('[data-sh-calc]'); if (cb) { shCalc = { id: cb.getAttribute('data-sh-calc'), hand: false }; shTab = 'calc'; shRender(); return; }
     var ld = e.target.closest('[data-sh-lead]'); if (ld) { shLead = ld.getAttribute('data-sh-lead'); shRender(); return; }
-    var ct = e.target.closest('[data-lb-cat]'); if (ct) { shCat = ct.getAttribute('data-lb-cat'); shRender(); return; }
+    var ct = e.target.closest('[data-lb-cat]'); if (ct) { shCat = ct.getAttribute('data-lb-cat'); shDay = shMonth = ''; shRender(); return; }
+    var fb = e.target.closest('[data-lb-fades]'); if (fb) { shCat = fb.getAttribute('data-lb-fades'); shDay = shMonth = ''; shTab = 'results'; shRender(); return; }
     var dy = e.target.closest('[data-lb-day]'); if (dy) { shDay = dy.getAttribute('data-lb-day'); shMonth = shDay.slice(0, 7); shRender(); return; }
     var mo = e.target.closest('[data-lb-month]'); if (mo) { shMonth = mo.getAttribute('data-lb-month'); shRender(); return; }
     if (e.target.closest('[data-lb-all]')) { shAllGames = true; shRender(); }
