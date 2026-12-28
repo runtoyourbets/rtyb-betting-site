@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-28T15:36Z",
+ "fetched": "2026-12-28T15:59Z",
  "days": {
   "2026-12-28": [
    {
@@ -65,9 +65,9 @@
     },
     "hg": {
      "name": "Akira Schmid",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Schmid will start vs. Nashville on Monday.",
+     "src": "Jameson Olive"
     }
    },
    {
