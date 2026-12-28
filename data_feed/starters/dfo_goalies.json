@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-28T14:53Z",
+ "fetched": "2026-12-28T15:14Z",
  "days": {
   "2026-12-28": [
    {
@@ -7,7 +7,7 @@
     "home": "MIN",
     "start": "2026-12-28T19:00:00.000Z",
     "ag": {
-     "name": "Adin Hill",
+     "name": "Carter Hart",
      "status": "projected",
      "news": null,
      "src": null
@@ -75,7 +75,7 @@
     "home": "WSH",
     "start": "2026-12-29T00:00:00.000Z",
     "ag": {
-     "name": "Devon Levi",
+     "name": "Tristan Jarry",
      "status": "projected",
      "news": null,
      "src": null
@@ -213,7 +213,7 @@
     "home": "CHI",
     "start": "2026-12-30T01:00:00.000Z",
     "ag": {
-     "name": "Adin Hill",
+     "name": "Carter Hart",
      "status": "projected",
      "news": null,
      "src": null
