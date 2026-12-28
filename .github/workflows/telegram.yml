@@ -10,12 +10,15 @@ on:
   workflow_dispatch:
     inputs:
       kind:
-        description: "publish: post today's morning card; draft: make it again; test; text; updates: list chats; plays: the last 5 Halftime Plays to the plays group"
+        description: "publish: post today's morning card; draft: make it again; test; text; updates: list chats; plays: the last 5 Halftime Plays to the plays group; card: a picture and its caption; card-review: the same, to Chris only"
         type: choice
-        options: [publish, draft, test, text, updates, plays]
+        options: [publish, draft, test, text, updates, plays, card, card-review]
         default: publish
       text:
-        description: "The post (text kind only; Telegram HTML: <b>, <i>, <a href>)"
+        description: "The post (text, or a card's caption; Telegram HTML: <b>, <i>, <a href>)"
+        default: ""
+      photo:
+        description: "The picture's public https link (card kinds)"
         default: ""
 
 permissions:
@@ -43,11 +46,14 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           KIND: ${{ github.event.inputs.kind || 'draft' }}
           TEXT: ${{ github.event.inputs.text }}
+          PHOTO: ${{ github.event.inputs.photo }}
         run: |
           case "$KIND" in
             test) python3 scripts/telegram_post.py --test ;;
             updates) python3 scripts/telegram_post.py --updates ;;
             plays) python3 scripts/halftime_resend.py ;;
+            card) python3 scripts/telegram_post.py --photo "$PHOTO" --text "$TEXT" ;;
+            card-review) python3 scripts/telegram_post.py --photo "$PHOTO" --text "$TEXT" --review ;;
             draft) python3 scripts/telegram_card.py --draft ;;
             publish) git pull -q --rebase origin main; python3 scripts/telegram_card.py --publish ;;   # the newest draft (Dec 10: a run started from main before the draft was saved)
             *) python3 scripts/telegram_post.py --text "$TEXT" ;;

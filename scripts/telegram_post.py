@@ -6,6 +6,7 @@ with its token, the TELEGRAM_BOT_TOKEN secret on GitHub; the token never sits in
 the repo. Run from .github/workflows/telegram.yml.
 
   python3 scripts/telegram_post.py --text "..."      a plain post
+  python3 scripts/telegram_post.py --photo URL --text "..."   a social card with its caption (Chris, Dec 28)
   python3 scripts/telegram_post.py --test            a test post (Chris deletes it after)
 
 Every post goes to data_feed/telegram_log.json (when, kind, message id), so a
@@ -59,9 +60,22 @@ def post(text, kind='post', chat=CHANNEL):
     return msg
 
 
+def photo(url, text, kind='card', chat=CHANNEL):
+    """Send a picture (a public https link; Telegram fetches it) with its caption, 1,024 characters at most."""
+    if not url.startswith('https://'):
+        sys.exit('the picture needs a public https link')
+    if len(text) > 1024:
+        sys.exit(f'the caption is {len(text)} characters; Telegram takes 1,024')
+    msg = api('sendPhoto', {'chat_id': chat, 'photo': url, 'caption': text, 'parse_mode': 'HTML'})
+    log_post(kind, msg)
+    return msg
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--text')
+    ap.add_argument('--photo', help='a public https link to a picture; --text is its caption')
+    ap.add_argument('--review', action='store_true', help='send it to Chris privately (review_chat), not the channel')
     ap.add_argument('--test', action='store_true')
     ap.add_argument('--updates', action='store_true', help="print the chats that messaged the bot (Chris's chat id for review_chat)")
     a = ap.parse_args()
@@ -81,11 +95,15 @@ def main():
         return
     if a.test:
         msg = post('✅ Test post from the Run To Your Bets bot. This one gets deleted.', kind='test')
-    elif a.text:
-        msg = post(a.text)
+    elif a.photo or a.text:
+        chat = CHANNEL
+        if a.review:
+            with open(os.path.join(ROOT, 'config', 'telegram.json'), encoding='utf-8') as f:
+                chat = json.load(f)['review_chat']
+        msg = photo(a.photo, a.text or '', chat=chat) if a.photo else post(a.text, chat=chat)
     else:
         sys.exit('nothing to post: --text or --test')
-    print(f"posted message {msg.get('message_id')} to {CHANNEL}")
+    print(f"posted message {msg.get('message_id')} to {'Chris privately' if a.review else CHANNEL}")
 
 
 if __name__ == '__main__':
