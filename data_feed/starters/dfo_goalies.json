@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-28T21:32Z",
+ "fetched": "2026-12-28T22:27Z",
  "days": {
   "2026-12-28": [
    {
@@ -31,9 +31,9 @@
     },
     "hg": {
      "name": "Pyotr Kochetkov",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Kochetkov will start vs. Tampa Bay on Monday.",
+     "src": "Cory Lavalette"
     }
    },
    {
