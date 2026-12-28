@@ -1,0 +1,48 @@
+{
+ "id": "nhl-2026-12-28-oilers-vs-capitals",
+ "sport": "nhl",
+ "game": "2026020622",
+ "date": "2026-12-28",
+ "away": "EDM",
+ "home": "WSH",
+ "start": "2026-12-29T00:00:00Z",
+ "status": "draft",
+ "headline": "Oilers vs Capitals Best Bets, Picks & Predictions: 1st Period (Dec 28)",
+ "dek": "Oilers vs Capitals on Monday: Edmonton has trailed after the 1st period in only 4 of 21 road games, and we're getting plus money on the better starting team.",
+ "summary": [
+  "The Oilers visit the Capitals on Monday at 7:00 PM ET, a night after winning in Columbus.",
+  "Key number: Edmonton has allowed a 1st period goal in only 6 of 21 road games.",
+  "Expect the Oilers to be careful early and Washington to need some time to find its game."
+ ],
+ "take": "Everybody thinks of the Oilers as a track meet. Not this year, and not early.\n\nEdmonton goes on the road and shuts the door for 20 minutes. They've allowed 11 goals in 21 1st periods away from home. When you have Connor McDavid, you only need one good shift to turn that into a lead.\n\nWashington is the opposite at home. The Capitals have led after the 1st period four times in 19 home games. They're a comeback team. They were down 3-1 to Columbus on Saturday and scored four in the 2nd to win it. That's fun to watch, and it's no way to win a 1st period bet.\n\nThese teams met on December 3 in Edmonton. It was 0-0 after one, and the Oilers won 4-2.\n\nThe Oilers played last night and the Capitals didn't. That's why the price is what it is, and I'll take it. If it's tied after 20 minutes, we get our money back.",
+ "angle": "### How the 1st period plays\n\nEdmonton is **12-4-5** in 1st periods on the road. The Oilers have scored 27 goals in them and allowed 11.\n\nWashington is **4-8-7** in 1st periods at home and has been outscored 28-19. The Capitals have led after the 1st period once in their last 10 games, home or away.\n\nThis is the 2-way moneyline, so a tie is a push.\n\n### The back-to-back\n\nThe Oilers have played four road games on no rest this season. They led after the 1st period in three of them: 2-0, 3-0 and 1-0.\n\n### What's working against us\n\nWashington is the rested team and the favorite. A lot of these end in a push, too: the Capitals have been tied after one in 6 of their last 10. Edmonton only scored one goal in the 1st period last night, and Columbus answered it. If the Oilers have heavy legs, this is where it shows.",
+ "bets": [
+  {
+   "seg": "1p",
+   "mk": "ml",
+   "side": "away",
+   "line": null,
+   "price": 118,
+   "u": 1
+  }
+ ],
+ "bf_off": [],
+ "image": null,
+ "go_live": null,
+ "show": "kickoff",
+ "pin": false,
+ "team_pages": true,
+ "published": null,
+ "updated": "2026-12-28T15:20:59Z",
+ "drafted": {
+  "model": "claude-opus-5-6",
+  "at": "2026-12-28T15:20:59Z",
+  "bets": [
+   {
+    "seg": "1p",
+    "mk": "ml",
+    "side": "away"
+   }
+  ]
+ }
+}

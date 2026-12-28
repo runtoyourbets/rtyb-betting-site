@@ -1,0 +1,48 @@
+{
+ "id": "ncaaf-2026-12-30-miami-vs-utah",
+ "sport": "ncaaf",
+ "game": "401874299",
+ "date": "2026-12-30",
+ "away": "miami-hurricanes",
+ "home": "utah-utes",
+ "start": "2026-12-31T00:30Z",
+ "status": "draft",
+ "headline": "Fiesta Bowl Best Bets: Miami vs Utah Picks & Predictions (Dec 30)",
+ "dek": "Miami vs Utah in the Fiesta Bowl: the Utes are 13-0 and have led after the 1st quarter in 10 of 13 games. We're on the faster starter in the quarterfinal.",
+ "summary": [
+  "Miami and Utah meet in the Fiesta Bowl on Wednesday at 7:30 PM ET, with a semifinal spot on the line.",
+  "Key number: Utah has led after the 1st quarter in 10 of 13 games this season.",
+  "Expect Devon Dampier and Utah to move the ball early while Miami settles in."
+ ],
+ "take": "Utah is 13-0, and they're the underdog. Somebody has to explain that one to me.\n\nI understand it, sort of. Miami has the name and the talent, and the Hurricanes survived Texas Tech 35-33 in double overtime to get here. But look at how that game started. It was 0-0 after one quarter. That's been Miami lately. They've led after the 1st quarter once in their last six games.\n\nUtah doesn't wait around. The Utes have led after one in 10 of 13 games. They got TCU 10-0 and West Virginia 10-0 down the stretch. Devon Dampier runs it, throws it, and makes you defend the whole field from the first snap.\n\nMiami might be the better team by the 4th quarter. They've proved they can win late.\n\nSo let's bet the part of the game Utah owns.",
+ "angle": "### How the 1st quarter plays\n\nUtah is **10-2-1** in 1st quarters this season and 10-3 against the spread in them. The Utes have shut out eight of 13 opponents in the 1st quarter.\n\nMiami is 0-6 against the 1st quarter spread in its last six games. The Hurricanes scored 17 points in those six 1st quarters combined.\n\nThe bet is the 2-way moneyline.\n\n### What's working against us\n\nMiami has only trailed after the 1st quarter twice in 14 games. A tie is very possible, and four of their games were tied after one. Utah hasn't played since the first weekend of December, and that's a long time to sit. Two of the Utes' last five opponents before that, Arizona and Texas Tech, shut them out in the 1st quarter. And the market still has Miami as the favorite.",
+ "bets": [
+  {
+   "seg": "1q",
+   "mk": "ml",
+   "side": "home",
+   "line": null,
+   "price": -114,
+   "u": 1
+  }
+ ],
+ "bf_off": [],
+ "image": null,
+ "go_live": null,
+ "show": "kickoff",
+ "pin": false,
+ "team_pages": true,
+ "published": null,
+ "updated": "2026-12-28T15:20:59Z",
+ "drafted": {
+  "model": "claude-opus-5-6",
+  "at": "2026-12-28T15:20:59Z",
+  "bets": [
+   {
+    "seg": "1q",
+    "mk": "ml",
+    "side": "home"
+   }
+  ]
+ }
+}
