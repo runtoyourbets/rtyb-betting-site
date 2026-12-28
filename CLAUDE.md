@@ -1011,6 +1011,10 @@ is open to everyone; conference pages too) and one Join free card (build_site.GU
 and every Stats page (GUEST_JOIN_ON). A Best Bets article whose game has started opens with "This game is underway or over. Today's
 {sport} Best Bets ->" (best_bets.article_html .bb-over: shown at the build after the start, else by the page's clock).
 
+Odds pages (Chris, Dec 27; build_site.ODDS_JOIN, template.html .gj-odds): guests only, a slim "See your books first" box over the
+odds table on every sport's Odds page and its segment Odds pages; Join free goes to /register/?next=/{slug}/odds/. Why: Dec 20-26, 172
+visits started on NBA odds and none signed up from there. No dashes, no units, one line on phones.
+
 ## Google One Tap
 
 Chris, Dec 18 (scripts/onetap_client.js in assets/access.js): Google's "Continue as ..." box for guests signed in to Google,

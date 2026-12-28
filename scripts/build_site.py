@@ -1074,6 +1074,14 @@ GUEST_JOIN = ('<div class="pf-hint gj-card"><div class="pf-hint-t"><b>Get more w
               '<span>More of today&rsquo;s picks and trends, 2nd-half numbers, past days&rsquo; odds and matchups, and your teams and books first. '
               'No card needed.</span></div><a class="pf-card-go" rel="nofollow" href="__ROOT__register/">Join free</a></div>')
 
+# guests only (Chris, Dec 27): the odds pages brought the most visits and no sign-ups; a slim box over every sport's odds
+# table (and its segment Odds pages) with what an account does there: your books first, the best price among them
+ODDS_JOIN = ('<div class="pf-hint gj-card gj-odds"><span class="gj-ic" aria-hidden="true">'
+             + ''.join(f'<img src="__ROOT__assets/books/{f}" alt="" width="26" height="26">' for f in ('1.webp', '2.webp', '4.webp'))
+             + '</span><div class="pf-hint-t"><b>See your books first</b><span class="gj-l">Pick your sportsbooks and get the best price at the ones you use. '
+               'Free, no card.</span><span class="gj-s">Free, no card needed</span></div>'
+               '<a class="pf-card-go" rel="nofollow" href="__ROOT__register/?next=/__SLUG__/odds/">Join free</a></div>')
+
 
 def sport_app_body(sp, section, after=''):
     """A section page's body: the app assets/sport.js draws into, then the
@@ -1090,7 +1098,7 @@ def sport_app_body(sp, section, after=''):
     under = (bn + (bignums.ODDS_JS if bn else '') + bignums.top_moves([sp], '__ROOT__/', link=True)) if section == 'odds' else ''
     # guests only (Chris, Dec 20): the pages ChatGPT sends people to (Teams lists and Stats) get one Join free card under the app
     join = GUEST_JOIN if section in GUEST_JOIN_ON else ''
-    return (chips + (trends_tabs_html(sp, 'trends') if section == 'trends' else '') + f'<div id="sportApp" data-section="{section}"><div class="no-games-note">Loading&hellip;</div>'
+    return (chips + (ODDS_JOIN.replace('__SLUG__', sp['slug']) if section == 'odds' else '') + (trends_tabs_html(sp, 'trends') if section == 'trends' else '') + f'<div id="sportApp" data-section="{section}"><div class="no-games-note">Loading&hellip;</div>'
             f'<noscript>This page needs JavaScript.</noscript></div>' + under + after + join + odds_words(sp, section) + how_to_read_html(sp, section)
             + (front.running_tab() if section == 'trends' else ''))   # the Get the Tab lock's signup box
 
