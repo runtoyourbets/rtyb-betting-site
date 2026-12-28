@@ -1,0 +1,49 @@
+{
+ "id": "ncaaf-2026-12-30-louisville-vs-auburn",
+ "sport": "ncaaf",
+ "game": "401874427",
+ "date": "2026-12-30",
+ "away": "louisville-cardinals",
+ "home": "auburn-tigers",
+ "start": "2026-12-30T16:30Z",
+ "status": "draft",
+ "headline": "TaxSlayer Gator Bowl Best Bets: Louisville vs Auburn Picks & Predictions (Dec 30)",
+ "dek": "Louisville vs Auburn in the Gator Bowl: the Cardinals are down eight starters and their quarterback, and Auburn has been stingy early. We like a slow start.",
+ "summary": [
+  "Louisville and Auburn meet in the Gator Bowl on Wednesday at 11:30 AM ET in Jacksonville.",
+  "Key number: Auburn has allowed 3 points or fewer in the 1st quarter in 9 of 12 games.",
+  "Expect Louisville to need some time with a new quarterback and a patched-up lineup."
+ ],
+ "take": "This isn't the Louisville team you watched all year.\n\nQuarterback Lincoln Kienholz is out. So are the Cardinals' top receiver, running back Isaac Brown and an all-conference guard. Jeff Brohm is expected to be without eight starters, and Davin Wydner gets the ball after throwing five passes all season.\n\nAuburn is the opposite. The Tigers beat Georgia and Alabama, they've won four straight, and they expect to have a full roster.\n\nBrohm is as good a play-caller as you'll find, and I wouldn't be shocked if Louisville scores some points by the end. I just don't think it comes easy at the start. New quarterback, new faces around him, an 11:30 kickoff.\n\nA field goal doesn't beat us. We need Auburn to keep them out of the end zone for one quarter, and that's what the Tigers have done most of the year.",
+ "angle": "### How the 1st quarter plays\n\nAuburn has held its opponent to 3 points or fewer in the 1st quarter in **9 of 12** games. Louisville scored 3 or fewer in 5 of its 12, and that was mostly with its regular offense.\n\n### Who's missing\n\nKienholz, Brown, the leading wideout and a starting guard are all out on offense. Most bowl teams lose somebody. Louisville is losing the players who move the ball.\n\n### What's working against us\n\nWe're laying -135, so this has to win about 57% of the time. Louisville scored a touchdown or more in the 1st quarter in 7 of 12 games this season. Georgia, LSU and Florida all reached the end zone early on Auburn too, and one short field after a turnover can beat this bet.",
+ "bets": [
+  {
+   "seg": "1q",
+   "mk": "tt",
+   "side": "away",
+   "ou": "under",
+   "line": 3.5,
+   "price": -135,
+   "u": 1
+  }
+ ],
+ "bf_off": [],
+ "image": null,
+ "go_live": null,
+ "show": "kickoff",
+ "pin": false,
+ "team_pages": true,
+ "published": null,
+ "updated": "2026-12-28T15:58:49Z",
+ "drafted": {
+  "model": "claude-opus-5-6",
+  "at": "2026-12-28T15:58:49Z",
+  "bets": [
+   {
+    "seg": "1q",
+    "mk": "tt",
+    "side": "away"
+   }
+  ]
+ }
+}

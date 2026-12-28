@@ -1,0 +1,48 @@
+{
+ "id": "ncaaf-2027-01-01-iowa-vs-notre-dame",
+ "sport": "ncaaf",
+ "game": "401874320",
+ "date": "2027-01-01",
+ "away": "iowa-hawkeyes",
+ "home": "notre-dame-fighting-irish",
+ "start": "2027-01-01T17:00Z",
+ "status": "draft",
+ "headline": "Cotton Bowl Best Bets: Iowa vs Notre Dame Picks & Predictions (Jan 1)",
+ "dek": "Iowa vs Notre Dame in the Cotton Bowl: the Hawkeyes have trailed by a touchdown at the half once in 13 games. We're taking the points against the bye team.",
+ "summary": [
+  "Iowa and Notre Dame meet in the Cotton Bowl on Friday at 12:00 PM ET, with a semifinal spot on the line.",
+  "Key number: Iowa has allowed 6.2 points per 1st half this season.",
+  "Expect a tight, low-scoring 1st half, with Notre Dame needing time after a month off."
+ ],
+ "take": "Nobody blows out Iowa in a half. Nobody.\n\nOK, one team did. The Hawkeyes trailed by 11 at the break one time back in the fall. In their other 12 games, they were ahead, tied or within a touchdown. That includes Michigan, and that includes Tennessee a week and a half ago, when they won 25-24 on the road.\n\nNotre Dame is really good. The Irish have led after the 1st quarter in 11 of 12 games. If this were a normal Saturday in October, I'd leave it alone.\n\nBut it's not. Notre Dame hasn't played since Thanksgiving weekend, and Iowa played on December 19. Teams coming off the bye have been slow in these quarterfinals. They're 0-for-8 at leading after the 1st quarter, and six of the eight trailed at the half.\n\nIowa doesn't have to win. It just has to do what it does every week for 30 minutes.",
+ "angle": "### How the 1st half plays\n\nIowa has trailed at the half in 2 of 13 games, and by 7 or more in only **1 of 13**. The Hawkeyes allow 6.2 points in the 1st half and shut out four opponents before the break.\n\n### The bye week\n\nThe eight bye teams in the 12-team Playoff are 2-6 against the 1st half spread in the quarterfinals. Notre Dame knows the other side of it. The Irish beat a rested Georgia team at this stage two years ago and led 13-3 at the half.\n\n### What's working against us\n\nNotre Dame has led by 7 or more at the half in **9 of 12** games, so on a normal day this number is fair. Iowa doesn't score a lot, and falling behind by 10 is hard to fix. The bye trend is only eight games.",
+ "bets": [
+  {
+   "seg": "1h",
+   "mk": "ats",
+   "side": "away",
+   "line": 6.5,
+   "price": -102,
+   "u": 1
+  }
+ ],
+ "bf_off": [],
+ "image": null,
+ "go_live": null,
+ "show": "kickoff",
+ "pin": false,
+ "team_pages": true,
+ "published": null,
+ "updated": "2026-12-28T15:58:49Z",
+ "drafted": {
+  "model": "claude-opus-5-6",
+  "at": "2026-12-28T15:58:49Z",
+  "bets": [
+   {
+    "seg": "1h",
+    "mk": "ats",
+    "side": "away"
+   }
+  ]
+ }
+}

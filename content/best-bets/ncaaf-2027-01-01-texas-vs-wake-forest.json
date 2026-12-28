@@ -1,0 +1,48 @@
+{
+ "id": "ncaaf-2027-01-01-texas-vs-wake-forest",
+ "sport": "ncaaf",
+ "game": "401874321",
+ "date": "2027-01-01",
+ "away": "texas-longhorns",
+ "home": "wake-forest-demon-deacons",
+ "start": "2027-01-02T01:00Z",
+ "status": "draft",
+ "headline": "Rose Bowl Best Bets: Texas vs Wake Forest Picks & Predictions (Jan 1)",
+ "dek": "Texas vs Wake Forest in the Rose Bowl: Texas has led after the 1st quarter in 10 of 14 games, and Wake is off a month-long bye. We like the Longhorns early.",
+ "summary": [
+  "Texas and Wake Forest meet in the Rose Bowl on Friday at 8:00 PM ET in Pasadena.",
+  "Key number: Texas has led after the 1st quarter in 10 of 14 games this season.",
+  "Expect Texas to be the sharper team early, with Wake Forest adjusting to a new voice on the sideline."
+ ],
+ "take": "I love what Wake Forest did this year. I don't love the month they've had since.\n\nThe Demon Deacons won the ACC, and then Jake Dickert took the Michigan job. So they've had an interim coach, a cross-country trip and four weeks without a game. That's a lot to deal with before the biggest game in school history.\n\nTexas has been playing. The Longhorns beat Boise State 44-18 on December 19 and led 24-0 at the half. They've seen Ohio State and Georgia this season. This stage isn't new to them.\n\nGio Lopez can play, and I expect Wake to hang around in this one. But teams off the bye haven't led after the 1st quarter in any of the eight quarterfinals so far. They usually need a quarter to wake up.\n\nGive me Texas to get there first, at plus money.",
+ "angle": "### How the 1st quarter plays\n\nTexas is **10-3-1** in 1st quarters this season. At -0.5, we need the Longhorns ahead after 15 minutes. A tie loses.\n\n### The bye week\n\nThe eight bye teams in the 12-team Playoff trailed after the 1st quarter of the quarterfinal five times and were tied three times. Texas was on the other end of one: the Longhorns led Arizona State 14-3 after one two years ago.\n\n### What's working against us\n\nWake Forest has trailed after the 1st quarter **once** in 13 games, and five of them were tied. A tie is the most likely way we lose this. Texas was also slow in both of its biggest tests: down 10-0 to Ohio State and 10-3 to Georgia after one. And the bye history is only eight games.",
+ "bets": [
+  {
+   "seg": "1q",
+   "mk": "ats",
+   "side": "away",
+   "line": -0.5,
+   "price": 110,
+   "u": 1
+  }
+ ],
+ "bf_off": [],
+ "image": null,
+ "go_live": null,
+ "show": "kickoff",
+ "pin": false,
+ "team_pages": true,
+ "published": null,
+ "updated": "2026-12-28T15:58:49Z",
+ "drafted": {
+  "model": "claude-opus-5-6",
+  "at": "2026-12-28T15:58:49Z",
+  "bets": [
+   {
+    "seg": "1q",
+    "mk": "ats",
+    "side": "away"
+   }
+  ]
+ }
+}
