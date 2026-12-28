@@ -57312,12 +57312,13 @@
    "sel": "tie",
    "sport": "nhl",
    "start": "2026-12-28T01:00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Plus",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nhl|2026020618|1p|total|hi": {
    "against": 0,
@@ -57364,14 +57365,15 @@
    "sel": "hi",
    "sport": "nhl",
    "start": "2026-12-28T01:00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Over",
     "Hot",
     "Tired",
     "Home Cooking"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nhl|2026020618|game|ml|away": {
    "against": 0,
@@ -57415,12 +57417,13 @@
    "sel": "away",
    "sport": "nhl",
    "start": "2026-12-28T01:00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Due"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   }
  },
  "v": 2
