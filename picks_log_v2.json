@@ -12261,13 +12261,14 @@
    "sel": "away",
    "sport": "nba",
    "start": "2026-12-28T01:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Plus",
     "Rider",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nba|401910205|1q|ats|home": {
    "against": 0,
