@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-28T16:41Z",
+ "fetched": "2026-12-28T17:03Z",
  "days": {
   "2026-12-28": [
    {
@@ -124,23 +124,6 @@
   ],
   "2026-12-29": [
    {
-    "away": "CBJ",
-    "home": "MTL",
-    "start": "2026-12-30T00:00:00.000Z",
-    "ag": {
-     "name": "Jet Greaves",
-     "status": "projected",
-     "news": null,
-     "src": null
-    },
-    "hg": {
-     "name": "Jacob Fowler",
-     "status": "projected",
-     "news": null,
-     "src": null
-    }
-   },
-   {
     "away": "NSH",
     "home": "TB",
     "start": "2026-12-30T00:00:00.000Z",
@@ -152,23 +135,6 @@
     },
     "hg": {
      "name": "Andrei Vasilevskiy",
-     "status": "projected",
-     "news": null,
-     "src": null
-    }
-   },
-   {
-    "away": "DAL",
-    "home": "OTT",
-    "start": "2026-12-30T00:00:00.000Z",
-    "ag": {
-     "name": "Jake Oettinger",
-     "status": "projected",
-     "news": null,
-     "src": null
-    },
-    "hg": {
-     "name": "Linus Ullmark",
      "status": "projected",
      "news": null,
      "src": null
@@ -192,6 +158,40 @@
     }
    },
    {
+    "away": "CBJ",
+    "home": "MTL",
+    "start": "2026-12-30T00:00:00.000Z",
+    "ag": {
+     "name": "Jet Greaves",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Jacob Fowler",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
+    "away": "DAL",
+    "home": "OTT",
+    "start": "2026-12-30T00:00:00.000Z",
+    "ag": {
+     "name": "Jake Oettinger",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Linus Ullmark",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
     "away": "CAR",
     "home": "PIT",
     "start": "2026-12-30T00:00:00.000Z",
@@ -202,7 +202,7 @@
      "src": null
     },
     "hg": {
-     "name": "Arturs Silovs",
+     "name": "Sergei Murashov",
      "status": "projected",
      "news": null,
      "src": null
