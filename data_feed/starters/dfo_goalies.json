@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-28T19:11Z",
+ "fetched": "2026-12-28T19:33Z",
  "days": {
   "2026-12-28": [
    {
@@ -209,23 +209,6 @@
     }
    },
    {
-    "away": "VGK",
-    "home": "CHI",
-    "start": "2026-12-30T01:00:00.000Z",
-    "ag": {
-     "name": "Carter Hart",
-     "status": "projected",
-     "news": null,
-     "src": null
-    },
-    "hg": {
-     "name": "Spencer Knight",
-     "status": "projected",
-     "news": null,
-     "src": null
-    }
-   },
-   {
     "away": "SJ",
     "home": "CGY",
     "start": "2026-12-30T01:00:00.000Z",
@@ -237,6 +220,23 @@
     },
     "hg": {
      "name": "Devin Cooley",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
+    "away": "VGK",
+    "home": "CHI",
+    "start": "2026-12-30T01:00:00.000Z",
+    "ag": {
+     "name": "Carter Hart",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Spencer Knight",
      "status": "projected",
      "news": null,
      "src": null
