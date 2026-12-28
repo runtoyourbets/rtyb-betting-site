@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-28T02:33Z",
+ "fetched": "2026-12-28T02:54Z",
  "days": {
   "2026-12-27": [
    {
@@ -54,6 +54,23 @@
     }
    },
    {
+    "away": "OTT",
+    "home": "NYI",
+    "start": "2026-12-28T00:00:00.000Z",
+    "ag": {
+     "name": "Linus Ullmark",
+     "status": "confirmed",
+     "news": "Ullmark will start on Long Island on Sunday.",
+     "src": "Andrew Wilimek"
+    },
+    "hg": {
+     "name": "Semyon Varlamov",
+     "status": "confirmed",
+     "news": "Varlamov will start vs. Ottawa on Sunday.",
+     "src": "Ethan Sears"
+    }
+   },
+   {
     "away": "DAL",
     "home": "MTL",
     "start": "2026-12-28T00:00:00.000Z",
@@ -85,23 +102,6 @@
      "status": "confirmed",
      "news": "Allen will start vs. Boston on Sunday.",
      "src": "James Nichols"
-    }
-   },
-   {
-    "away": "OTT",
-    "home": "NYI",
-    "start": "2026-12-28T00:00:00.000Z",
-    "ag": {
-     "name": "Linus Ullmark",
-     "status": "confirmed",
-     "news": "Ullmark will start on Long Island on Sunday.",
-     "src": "Andrew Wilimek"
-    },
-    "hg": {
-     "name": "Semyon Varlamov",
-     "status": "confirmed",
-     "news": "Varlamov will start vs. Ottawa on Sunday.",
-     "src": "Ethan Sears"
     }
    },
    {
