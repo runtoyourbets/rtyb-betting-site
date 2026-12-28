@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-28T15:14Z",
+ "fetched": "2026-12-28T15:36Z",
  "days": {
   "2026-12-28": [
    {
@@ -48,9 +48,9 @@
     },
     "hg": {
      "name": "Stuart Skinner",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Skinner will start vs. San Jose on Monday.",
+     "src": "Connor Hrabchak"
     }
    },
    {
@@ -64,7 +64,7 @@
      "src": null
     },
     "hg": {
-     "name": "Jacob Markstrom",
+     "name": "Akira Schmid",
      "status": "projected",
      "news": null,
      "src": null
@@ -76,15 +76,15 @@
     "start": "2026-12-29T00:00:00.000Z",
     "ag": {
      "name": "Tristan Jarry",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Jarry will start in Washington on Monday.",
+     "src": "Jack Michaels"
     },
     "hg": {
      "name": "Logan Thompson",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "likely",
+     "news": "Thompson is expected to start vs. Edmonton on Monday.",
+     "src": "Tom Gulitti"
     }
    },
    {
@@ -99,9 +99,9 @@
     },
     "hg": {
      "name": "Colten Ellis",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "likely",
+     "news": "Ellis is in the starter's crease at Buffalo's morning skate on Monday.",
+     "src": "Rachel Lenzi"
     }
    },
    {
