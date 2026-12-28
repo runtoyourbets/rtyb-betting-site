@@ -12206,6 +12206,61 @@
    ],
    "tier": "B"
   },
+  "nba|401910203|game|ats|away": {
+   "against": 1,
+   "agree": 4,
+   "align": "Split",
+   "away": "ind",
+   "close": {
+    "line": 11.5,
+    "price": -105
+   },
+   "clv": 0.0,
+   "clv_line": -2.0,
+   "date": "2026-12-27",
+   "evidence": [
+    "E5",
+    "E1",
+    "E3",
+    "E4"
+   ],
+   "evidence_against": [
+    "E4"
+   ],
+   "for": 5,
+   "game": "401910203",
+   "home": "den",
+   "id": "nba|401910203|game|ats|away",
+   "line": 9.5,
+   "lines": [
+    "League: Back road underdogs 56% (151-119) +22.41u",
+    "IND GAME ats, leans W 18 of 31",
+    "IND GAME ats, Last 10 80% (8-2) +5.35u"
+   ],
+   "mkt": "ats",
+   "net": 4,
+   "other": "DEN has covered 3 straight.",
+   "pick": "IND Game Spread +9.5",
+   "posted": "2026-12-27T05:15Z",
+   "price": -105,
+   "says": [
+    "League trend: backing road underdogs is 151-119 (56%) this season.",
+    "IND has covered in 18 of 31 this season.",
+    "IND has covered in 8 of its last 10 (80%).",
+    "IND has covered 4 straight."
+   ],
+   "seg": "game",
+   "sel": "away",
+   "sport": "nba",
+   "start": "2026-12-28T01:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "B"
+  },
   "nba|401937079|1h|ats|away": {
    "against": 0,
    "agree": 3,
@@ -56720,14 +56775,15 @@
    "sel": "lo",
    "sport": "nhl",
    "start": "2026-12-27T22:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Rider",
     "Hot",
     "Road Weary"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.5263
   },
   "nhl|2026020614|1p|ml|home": {
    "against": 0,
@@ -56773,13 +56829,14 @@
    "sel": "home",
    "sport": "nhl",
    "start": "2026-12-27T22:00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Hot",
     "Due"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nhl|2026020615|1p|ml3|tie": {
    "against": 0,
@@ -57033,6 +57090,158 @@
    "sel": "away",
    "sport": "nhl",
    "start": "2026-12-28T00:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Due"
+   ],
+   "tier": "B"
+  },
+  "nhl|2026020618|1p|ml3|tie": {
+   "against": 0,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "COL",
+   "close": {
+    "line": null,
+    "price": 195
+   },
+   "clv": -0.0247,
+   "date": "2026-12-27",
+   "evidence": [
+    "E3",
+    "E3",
+    "E3",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "2026020618",
+   "home": "ANH",
+   "id": "nhl|2026020618|1p|ml3|tie",
+   "line": null,
+   "lines": [
+    "COL 1P ml3, Last 10 50% (5-5) +3.75u",
+    "ANH 1P ml3, Last 10 50% (5-5) +4.55u",
+    "COL 1P ml3, Last 10 50% (5-5) +3.75u"
+   ],
+   "mkt": "ml3",
+   "net": 4,
+   "other": null,
+   "pick": "1P Tie (3-Way)",
+   "posted": "2026-12-27T05:15Z",
+   "price": 175,
+   "says": [
+    "COL has been tied after the 1st period in 5 of its last 10 (50%).",
+    "ANH has been tied after the 1st period in 5 of its last 10 (50%)."
+   ],
+   "seg": "1p",
+   "sel": "tie",
+   "sport": "nhl",
+   "start": "2026-12-28T01:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "nhl|2026020618|1p|total|hi": {
+   "against": 0,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "COL",
+   "close": {
+    "line": 1.5,
+    "price": -160
+   },
+   "clv": 0.0154,
+   "clv_line": 0.0,
+   "date": "2026-12-27",
+   "evidence": [
+    "E1",
+    "E3",
+    "E6",
+    "E6"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "2026020618",
+   "home": "ANH",
+   "id": "nhl|2026020618|1p|total|hi",
+   "line": 1.5,
+   "lines": [
+    "ANH 1P total, season badge 72% (28-11) +7.64u",
+    "ANH 1P total, Last 10 80% (8-2) +3.04u",
+    "ANH 1P total, Home 14-4"
+   ],
+   "mkt": "total",
+   "net": 5,
+   "other": null,
+   "pick": "1P Over 1.5",
+   "posted": "2026-12-27T05:15Z",
+   "price": -150,
+   "says": [
+    "ANH has gone Over in the 1st period in 28 of 39 this season (72%).",
+    "ANH has gone Over in the 1st period in 8 of its last 10 (80%).",
+    "ANH has gone Over in the 1st period in 14 of 18 at home.",
+    "ANH has gone Over in the 1st period in 11 of 11 with less rest than the opponent."
+   ],
+   "seg": "1p",
+   "sel": "hi",
+   "sport": "nhl",
+   "start": "2026-12-28T01:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Hot",
+    "Tired",
+    "Home Cooking"
+   ],
+   "tier": "B"
+  },
+  "nhl|2026020618|game|ml|away": {
+   "against": 0,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "COL",
+   "close": {
+    "line": null,
+    "price": -172
+   },
+   "clv": 0.0027,
+   "date": "2026-12-27",
+   "evidence": [
+    "E5",
+    "E1",
+    "E7"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "2026020618",
+   "home": "ANH",
+   "id": "nhl|2026020618|game|ml|away",
+   "line": null,
+   "lines": [
+    "League: Fade big underdogs 72% (148-58) +12.25u",
+    "COL GAME ml, leans W 22 of 36",
+    "Due: league GAME ml away 37% lately vs 47% season"
+   ],
+   "mkt": "ml",
+   "net": 4,
+   "other": null,
+   "pick": "COL Game ML",
+   "posted": "2026-12-27T05:54Z",
+   "price": -170,
+   "says": [
+    "League trend: fading big underdogs is 148-58 (72%) this season.",
+    "COL has won in 22 of 36 this season.",
+    "Due: league-wide, full-game road teams have hit 37% over the last 7 days, against 47% on the season."
+   ],
+   "seg": "game",
+   "sel": "away",
+   "sport": "nhl",
+   "start": "2026-12-28T01:00:00Z",
    "status": "pending",
    "tags": [
     "Chalk",
