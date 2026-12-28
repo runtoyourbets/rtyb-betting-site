@@ -12150,13 +12150,14 @@
    "sel": "lo",
    "sport": "nba",
    "start": "2026-12-28T00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Rider",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.8772
   },
   "nba|401910202|game|ml|home": {
    "against": 1,
@@ -12204,13 +12205,14 @@
    "sel": "home",
    "sport": "nba",
    "start": "2026-12-28T00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider",
     "Home Cooking"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.4444
   },
   "nba|401910203|game|ats|away": {
    "against": 1,
