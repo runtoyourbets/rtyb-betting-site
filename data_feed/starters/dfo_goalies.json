@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-28T17:44Z",
+ "fetched": "2026-12-28T18:05Z",
  "days": {
   "2026-12-28": [
    {
@@ -93,9 +93,9 @@
     "start": "2026-12-29T00:00:00.000Z",
     "ag": {
      "name": "Michal Postava",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Postava will start in Buffalo on Monday.",
+     "src": "Jonathan Mills"
     },
     "hg": {
      "name": "Colten Ellis",
