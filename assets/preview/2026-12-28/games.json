@@ -125,7 +125,7 @@
    },
    {
     "label": "NBA · Cleveland Cavaliers at Boston Celtics · 8:00 PM ET",
-    "trends": 14,
+    "trends": 16,
     "value": "nba:401910208"
    },
    {
@@ -145,7 +145,7 @@
    },
    {
     "label": "NBA · Golden State Warriors at Phoenix Suns · 9:00 PM ET",
-    "trends": 20,
+    "trends": 21,
     "value": "nba:401910209"
    },
    {
@@ -165,7 +165,7 @@
    },
    {
     "label": "NBA · Minnesota Timberwolves at Denver Nuggets · 10:30 PM ET",
-    "trends": 12,
+    "trends": 13,
     "value": "nba:401910210"
    }
   ],
@@ -191,17 +191,17 @@
    },
    {
     "label": "Cleveland Cavaliers at Boston Celtics · 8:00 PM ET",
-    "trends": 14,
+    "trends": 16,
     "value": "nba:401910208"
    },
    {
     "label": "Golden State Warriors at Phoenix Suns · 9:00 PM ET",
-    "trends": 20,
+    "trends": 21,
     "value": "nba:401910209"
    },
    {
     "label": "Minnesota Timberwolves at Denver Nuggets · 10:30 PM ET",
-    "trends": 12,
+    "trends": 13,
     "value": "nba:401910210"
    }
   ],
