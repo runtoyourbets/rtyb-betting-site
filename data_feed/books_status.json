@@ -188,7 +188,7 @@
     "ncaab": 15,
     "ncaaf": 56,
     "nfl": 100,
-    "nhl": 67
+    "nhl": 69
    },
    "group": "Offshore",
    "last_seen": "2026-12-28",
@@ -223,11 +223,11 @@
   },
   "betus": {
    "coverage": {
-    "nba": 91,
+    "nba": 100,
     "ncaab": 0,
     "ncaaf": 100,
     "nfl": 100,
-    "nhl": 81
+    "nhl": 100
    },
    "group": "Offshore",
    "last_seen": "2026-12-28",
@@ -236,8 +236,8 @@
   },
   "bovada": {
    "coverage": {
-    "nba": 91,
-    "ncaab": 84,
+    "nba": 98,
+    "ncaab": 91,
     "ncaaf": 100,
     "nfl": 100,
     "nhl": 100
