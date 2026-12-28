@@ -11,7 +11,7 @@
     "Twelve games, and the favorites mostly held serve. In the 1st Quarter **favorites (ML) went 8-4 (67%)** and the Over went 8-4 (67%), the most profitable market of the night at **+3.49 units**. At the half it was the dogs' turn, with underdogs 7-5 ATS (58%). By the final, **favorites (ML) went 10-2 (83%)** and favorites went 7-4 ATS (64%), a lot like Saturday's 6-2 ATS (75%).",
     "The upset of the night was huge. The **Thunder** were +1050 at the Rockets, trailed 60-56 at the half, then won the 2nd half 63-42 to take it **119-102**. As +17.5 dogs they covered by **34.5**. On the other end, the **Spurs** were only -4.5 against the Hawks and won 132-96, leading after the 1st Quarter, at the half and at the end.",
     "That's a tough beat if you had the **Grizzlies**. They led the Lakers by 8 at the half as +1.5 dogs, then got outscored 61-41 in the 2nd half and lost **110-98**. The **Lakers** are now **7-0 on Sundays**, and they play at the Raptors next Sunday (Jan 3).",
-    "The Over and the Under went 6-6 (50%), but the edges were wild. **Hornets** at Heat put up **252 points on a total of 216.5**, Over by 35.5, and the Hornets won 129-123 as +360 dogs after the Heat took the 1st Quarter 38-27. The Timberwolves and **Warriors** went the other way with 209 points on a 230 total, **Under by 21**, and the Warriors' 105-104 win pushed the spread."
+    "Totals went 6-6 (50%), but the edges were wild. **Hornets** at Heat put up **252 points on a total of 216.5**, Over by 35.5, and the Hornets won 129-123 as +360 dogs after the Heat took the 1st Quarter 38-27. The Timberwolves and **Warriors** went the other way with 209 points on a 230 total, **Under by 21**, and the Warriors' 105-104 win pushed the spread."
    ]
   },
   "nhl": {
@@ -45,7 +45,7 @@
     "first_segment": "1st Quarter",
     "say_it": [
      "Favorites 7-4 ATS (64%)",
-     "Over 6-6 (50%)",
+     "Totals 6-6 (50%)",
      "Favorites (ML) 10-2 (83%)"
     ]
    },
@@ -284,7 +284,7 @@
      "records": [
       "Favorites (ML) 10-2 (83%)",
       "Favorites 7-4 ATS (64%)",
-      "Over 6-6 (50%)"
+      "Totals 6-6 (50%)"
      ]
     }
    ],
@@ -773,7 +773,75 @@
      ]
     }
    ],
-   "results_tries": 8
+   "results_tries": 8,
+   "streaks": [
+    {
+     "kind": "going",
+     "team": "Kings",
+     "slug": "sac",
+     "n": 16,
+     "good": false,
+     "market": "su",
+     "text": "Kings lost the 1st Half again at home",
+     "sub": "Fell to 1-16 (ML) in the 1st Half at home this season",
+     "pill": "16 straight"
+    },
+    {
+     "kind": "going",
+     "team": "Bucks",
+     "slug": "mil",
+     "n": 10,
+     "good": false,
+     "market": "su",
+     "text": "Bucks lost again",
+     "sub": "Fell to 5-28 (ML) this season",
+     "pill": "10 straight"
+    },
+    {
+     "kind": "going",
+     "team": "Spurs",
+     "slug": "sa",
+     "n": 8,
+     "good": true,
+     "market": "su",
+     "text": "Spurs won the 1st Half again",
+     "sub": "Improved to 24-11 (ML) in the 1st Half this season",
+     "pill": "8 straight"
+    },
+    {
+     "kind": "going",
+     "team": "Hornets",
+     "slug": "cha",
+     "n": 8,
+     "good": true,
+     "market": "tt",
+     "text": "Hornets went Over their team total again",
+     "sub": "Team total Over is 17-14 (55%) this season",
+     "pill": "8 straight"
+    },
+    {
+     "kind": "ended",
+     "team": "Clippers",
+     "slug": "lac",
+     "n": 7,
+     "good": false,
+     "market": "ats",
+     "text": "Clippers' run of 2nd Half games without a cover is over",
+     "sub": "Improved to 8-23 ATS in the 2nd Half this season",
+     "pill": "Ended at 7"
+    },
+    {
+     "kind": "ended",
+     "team": "Timberwolves",
+     "slug": "min",
+     "n": 7,
+     "good": true,
+     "market": "tot",
+     "text": "Timberwolves' run of 1st Quarter Overs is over",
+     "sub": "Over is 18-15 (55%) in the 1st Quarter this season",
+     "pill": "Ended at 7"
+    }
+   ]
   },
   "nhl": {
    "sport": "nhl",
@@ -1366,6 +1434,74 @@
       0,
       1
      ]
+    }
+   ],
+   "streaks": [
+    {
+     "kind": "going",
+     "team": "Bruins",
+     "slug": "BOS",
+     "n": 17,
+     "good": true,
+     "market": "tot",
+     "text": "Bruins went Over 1.5 again in the 1st Period",
+     "sub": "Over 1.5 is 30-9 (77%) in the 1st Period this season",
+     "pill": "17 straight"
+    },
+    {
+     "kind": "going",
+     "team": "Rangers",
+     "slug": "NYR",
+     "n": 11,
+     "good": false,
+     "market": "btts",
+     "text": "Rangers hit BTTS No again in the 1st Period",
+     "sub": "BTTS No is 31-8 (79%) in the 1st Period this season",
+     "pill": "11 straight"
+    },
+    {
+     "kind": "going",
+     "team": "Senators",
+     "slug": "OTT",
+     "n": 11,
+     "good": false,
+     "market": "btts",
+     "text": "Senators hit BTTS No again in the 1st Period on the road",
+     "sub": "BTTS No is 16-3 (84%) in the 1st Period on the road this season",
+     "pill": "11 straight"
+    },
+    {
+     "kind": "going",
+     "team": "Ducks",
+     "slug": "ANH",
+     "n": 8,
+     "good": true,
+     "market": "ats",
+     "text": "Ducks covered the puck line again",
+     "sub": "Improved to 26-14 on the puck line this season",
+     "pill": "8 straight"
+    },
+    {
+     "kind": "ended",
+     "team": "Flyers",
+     "slug": "PHI",
+     "n": 8,
+     "good": true,
+     "market": "ats",
+     "text": "Flyers' run of covers is over",
+     "sub": "Fell to 27-13 on the puck line this season",
+     "pill": "Ended at 8"
+    },
+    {
+     "kind": "ended",
+     "team": "Stars",
+     "slug": "DAL",
+     "n": 9,
+     "good": true,
+     "market": "tot",
+     "text": "Stars' run of Overs on the road is over",
+     "sub": "Over is 10-7 (59%) on the road this season",
+     "pill": "Ended at 9"
     }
    ]
   },
@@ -2163,7 +2299,86 @@
      ]
     }
    ],
-   "results_tries": 8
+   "results_tries": 8,
+   "streaks": [
+    {
+     "kind": "going",
+     "team": "Falcons",
+     "slug": "atl",
+     "n": 10,
+     "good": false,
+     "market": "ats",
+     "text": "Falcons failed to cover the 1st Half again",
+     "sub": "Fell to 3-12 ATS in the 1st Half this season",
+     "pill": "10 straight"
+    },
+    {
+     "kind": "going",
+     "team": "Dolphins",
+     "slug": "mia",
+     "n": 9,
+     "good": false,
+     "market": "su",
+     "text": "Dolphins lost again",
+     "sub": "Fell to 1-14 (ML) this season",
+     "pill": "9 straight"
+    },
+    {
+     "kind": "going",
+     "team": "Jets",
+     "slug": "nyj",
+     "n": 8,
+     "good": true,
+     "market": "ats",
+     "text": "Jets covered the 1st Half again",
+     "sub": "Improved to 12-3 ATS in the 1st Half this season",
+     "pill": "8 straight"
+    },
+    {
+     "kind": "going",
+     "team": "Panthers",
+     "slug": "car",
+     "n": 6,
+     "good": true,
+     "market": "ats",
+     "text": "Panthers covered the 2nd Half again",
+     "sub": "Improved to 11-4 ATS in the 2nd Half this season",
+     "pill": "6 straight"
+    },
+    {
+     "kind": "ended",
+     "team": "49ers",
+     "slug": "sf",
+     "n": 7,
+     "good": true,
+     "market": "su",
+     "text": "49ers' run of wins is over",
+     "sub": "Fell to 13-2 (ML) this season",
+     "pill": "Ended at 7"
+    },
+    {
+     "kind": "ended",
+     "team": "Saints",
+     "slug": "no",
+     "n": 7,
+     "good": false,
+     "market": "ats",
+     "text": "Saints' run of games without a cover at home is over",
+     "sub": "Improved to 1-7 ATS at home this season",
+     "pill": "Ended at 7"
+    },
+    {
+     "kind": "improved",
+     "team": "Jaguars",
+     "slug": "jax",
+     "n": null,
+     "good": true,
+     "market": "su",
+     "text": "Jaguars improved to 11-4 (ML)",
+     "sub": "This season",
+     "pill": "73%"
+    }
+   ]
   }
  },
  "hot": {

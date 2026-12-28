@@ -5120,6 +5120,7 @@
   .rb-loss { background: var(--loss-bg); border: 1px solid var(--loss-line); }
   .rb-over { background: var(--warm-bg); border: 1px solid var(--warm-line); }
   .rb-under { background: var(--cool-bg); border: 1px solid var(--cool-line); }
+  .rb-gone { border: 1px solid var(--card-border); color: var(--text-muted); }
   .rb-hot { margin-top: 10px; }
   .rb-hot .hh { max-width: 420px; }
   .rb-picks { margin: 10px 0 0; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); color: var(--text); }

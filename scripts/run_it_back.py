@@ -53,6 +53,9 @@ GLARING = 0.75       # a conference side at 75%+ ...
 GLARING_N = 3        # ... over 3+ games
 DOW_MIN = 4          # Day of Week: 4+ games on that weekday to mention
 MATINEE_ET = 17      # a game starting before 5 PM ET
+STREAK_MIN = 5       # Streaks (Chris, Dec 28): 5+ straight, still going or ended that night
+STREAK_N, ENDED_N, IMPROVED_N = 4, 2, 2   # rows: still going, ended, football's season records
+IMPROVED_PCT, IMPROVED_MIN = 0.7, 8       # "Jaguars improved to 11-4 (ML)": 70%+ over 8+ games
 NAMED_NIGHTS = {('ncaab', 0): 'Big Monday', ('ncaab', 1): 'Super Tuesday'}   # January to March only
 NAMED_MONTHS = (1, 2, 3)
 
@@ -109,6 +112,8 @@ def framed(label, rec):
     if who.startswith('O/U') or who.startswith('Over'):
         line = who.split(' ', 1)[1] if who.startswith('O/U') and ' ' in who else ''
         who, mk = 'Over', ''
+    if w == l and who == 'Over':   # Chris, Dec 28: "Totals went 6-6", never "the Over and the Under went 6-6"
+        return f"{'Over-Under ' + line if line else 'Totals'} {w}-{l} (50%)"
     if l > w:
         who = OPPOSITE.get(who) or OPPOSITE.get(who.replace(' teams', ''))
         if not who:
@@ -119,6 +124,42 @@ def framed(label, rec):
         who, mk = f'{who} (ML)', ''
     word = {'ATS': 'ATS', 'ML': '(ML)', 'Puck Line': 'on the puck line', 'Run Line': 'on the run line'}.get(mk, mk)
     return f"{who}{' ' + line if line else ''} {w}-{l}{' ' + word if word else ''} ({round(100 * w / (w + l))}%)"
+
+
+def streak_words(key, team, kind, seg, m, v, kd, n, vals):
+    """{'text', 'sub', 'pill'} of a Streaks row: "Bruins went Over 1.5 again in the 1st Period", "Over is 30-9 (77%)
+    this season", "17 straight"."""
+    at = {'home': ' at home', 'away': ' on the road'}.get(v, '')
+    of, inn = (f' the {seg}', f' in the {seg}') if seg else ('', '')
+    num = ' 1.5' if key == 'nhl' and seg else ''
+    line = {'nhl': 'puck line', 'mlb': 'run line', 'ncaabase': 'run line'}.get(key)
+    cover = f' the {line}{inn}' if line else of
+    ou = {'O': 'Over', 'U': 'Under'}.get(kd)
+    did = {'su': f"{'won' if kd == 'W' else 'lost'}{of} again", 'ats': f"{'covered' if kd == 'W' else 'failed to cover'}{cover} again",
+           'tot': f'went {ou}{num} again{inn}', 'tt': f'went {ou} their team total again{inn}',
+           'btts': f"hit BTTS {'Yes' if kd == 'Y' else 'No'} again{inn}", 'rfi': f"hit {'YRFI' if kd == 'Y' else 'NRFI'} again"}[m]
+    pre = f'{seg} ' if seg else ''
+    run = {'su': f"{pre}{'wins' if kd == 'W' else 'losses'}", 'ats': f"{pre}{'covers' if kd == 'W' else 'games without a cover'}",
+           'tot': f'{pre}{ou}{num}' + ('' if num else 's'), 'tt': f'{pre}team total {ou}s',
+           'btts': f"{pre}BTTS {'Yes' if kd == 'Y' else 'No'}", 'rfi': 'YRFI' if kd == 'Y' else 'NRFI'}[m]
+    # the season's record in that market, home or road only when the run is
+    if m in ('su', 'ats'):
+        w, l, p = (sum(x in c for x in vals) for c in (('W',), ('L',), ('T', 'P')))
+        mk = '(ML)' if m == 'su' else f'on the {line}' if line else 'ATS'
+        rec = f"{w}-{l}{f'-{p}' if p else ''} {mk}{inn}{at}"
+        sub = f"{'Improved' if vals[-1] == 'W' else 'Fell' if vals[-1] == 'L' else 'Now'}{'' if vals[-1] not in 'WL' else ' to'} {rec} this season"
+    else:
+        yes, no = ('O', 'U') if m in ('tot', 'tt') else ('Y', 'N')
+        a, b = vals.count(yes), vals.count(no)
+        top, x, y = (yes, a, b) if a >= b else (no, b, a)
+        word = {'O': 'Over', 'U': 'Under'}.get(top) or {'btts': {'Y': 'BTTS Yes', 'N': 'BTTS No'}, 'rfi': {'Y': 'YRFI', 'N': 'NRFI'}}[m][top]
+        sub = f"{'Team total ' if m == 'tt' else ''}{word}{num if m == 'tot' else ''} is {x}-{y} ({round(100 * x / (x + y))}%){inn}{at} this season"
+    if kind == 'improved':
+        w, l = vals.count('W'), vals.count('L')
+        return {'text': f'{team} improved to {rec}', 'sub': 'This season', 'pill': f'{round(100 * w / (w + l))}%'}
+    if kind == 'ended':
+        return {'text': f"{team}{chr(39) if team.endswith('s') else chr(39) + 's'} run of {run}{at} is over", 'sub': sub, 'pill': f'Ended at {n}'}
+    return {'text': f'{team} {did}{at}', 'sub': sub, 'pill': f'{n} straight'}
 
 
 def price(p):
@@ -478,6 +519,43 @@ class Night:
         rows.sort(key=lambda r: -sum(map(int, r['record_on'].split()[0].split('-'))))
         return rows[:5]
 
+    def streaks(self):
+        """Streaks (Chris, Dec 28: "that Bruins Over streak continued again, it's something to note"): the night's longest
+        runs still going, the ones that ended, and in football who improved to what. One row a team, longest first; a home
+        or road run counts two shorter and a team total one, so a team's overall run leads. Counted through this night only."""
+        import streaks as st
+        after = (Date.fromisoformat(self.night) + timedelta(days=1)).isoformat()
+        seqs = st.sequences(self.sp, st.before(self.S.doc, after))
+        order = {m: i for i, m in enumerate(('ats', 'su', 'tot', 'rfi', 'btts', 'tt'))}   # a tie in length: the bigger bet first,
+        big = lambda m, k: -1 if (m, k) == ('su', 'game') else order[m]                   # a win or losing streak before all
+        segs = {x[0]: x[1] for x in st.segments(self.sp)}
+        going, ended, better = [], [], []
+        for (t, k, m, v), seq in seqs.items():
+            if m not in order or seq[-1][1] != self.night:
+                continue
+            rank = lambda n: (-(n - (0 if v == 'all' else 2) - (m == 'tt')), big(m, k), k != 'game', t, k, v)
+            now, was = st.runs(seq), st.runs(seq[:-1])
+            if now and now[-1]['alive'] and now[-1]['n'] >= STREAK_MIN:
+                going.append((rank(now[-1]['n']), t, k, m, v, now[-1]['kd'], now[-1]['n'], seq))
+            if was and was[-1]['alive'] and was[-1]['n'] >= STREAK_MIN and seq[-1][0] != was[-1]['kd']:
+                ended.append((rank(was[-1]['n']), t, k, m, v, was[-1]['kd'], was[-1]['n'], seq))
+            if self.sp.get('schedule') == 'week' and v == 'all' and k != '2h' and m in ('su', 'ats') and seq[-1][0] == 'W':
+                w, l = (sum(x[0] == c for x in seq) for c in 'WL')
+                if w + l >= IMPROVED_MIN and w / (w + l) >= IMPROVED_PCT:
+                    better.append(((k != 'game', -w / (w + l), order[m], t), t, k, m, v, 'W', None, seq))
+        out, seen = [], set()
+        for kind, found, most in (('going', going, STREAK_N), ('ended', ended, ENDED_N), ('improved', better, IMPROVED_N)):
+            n = 0
+            for _, t, k, m, v, kd, length, seq in sorted(found, key=lambda x: x[0]):
+                if t in seen or n >= most:
+                    continue
+                seen.add(t)
+                n += 1
+                seg = '' if k == 'game' else segs[k]
+                out.append({'kind': kind, 'team': self.name(t), 'slug': t, 'n': length, 'good': kd in ('W', 'O', 'Y'), 'market': m,
+                            **streak_words(self.key, self.name(t), kind, seg, m, v, kd, length, [x[0] for x in seq])})
+        return out
+
     def prior_day(self):
         """The sport's game day before this one, to compare ("the Over went 8-3 after 4-2 on Sunday")."""
         days = sorted(d for d in (self.S.doc.get('games') or {}) if d < self.night)
@@ -702,7 +780,7 @@ class Night:
         board, best = self.board(res)
         extra = {'results': res, 'board': board, 'best_market': best, 'links': self.links(xs),
                  'pairings': self.pairings(xs), 'day_of_week': self.day_of_week(xs),
-                 'prior_day': self.prior_day(), 'named_night': self.named_night()}
+                 'streaks': self.streaks(), 'prior_day': self.prior_day(), 'named_night': self.named_night()}
         if self.key == 'nhl':
             extra['nhl'] = self.nhl_stories(xs)
         elif self.key not in ('mlb', 'ncaabase'):
@@ -1013,6 +1091,18 @@ def quick_hits(f, S, sp, root):
     return f'<div class="rb-hits"><h3 class="rb-bh">Quick hits</h3><ul class="rb-hit-l">{lis}</ul></div>'
 
 
+def streaks_box(f, S, root):
+    """Streaks (Chris, Dec 28), the first box under the write-up: still going (green a run of wins, covers or Overs, red or
+    blue the other way), ended, and football's season records."""
+    lis = ''
+    for r in f.get('streaks') or []:
+        cls = ('gone' if r['kind'] == 'ended' else ('over' if r['good'] else 'under') if r['market'] in ('tot', 'tt', 'btts', 'rfi')
+               else 'win' if r['good'] else 'loss')
+        lis += (f'<li class="rb-row"><span class="rb-logos">{S.badge(r["slug"], 22, root)}</span><span class="rb-t"><b>{esc(r["text"])}</b>'
+                f'<span class="rb-mu">{esc(r["sub"])}</span></span><span class="rb-pill rb-{cls}">{esc(r["pill"])}</span></li>')
+    return f'<div class="rb-box"><h3 class="rb-bh">Streaks</h3><ul class="rb-rows">{lis}</ul></div>' if lis else ''
+
+
 def chips_line(label, names):
     return f'<p class="rb-chips"><span class="rb-ck">{esc(label)}</span> {", ".join(esc(n) for n in names)}</p>' if names else ''
 
@@ -1029,7 +1119,7 @@ def sport_section(doc, key, root):
     sp = sports.BY_KEY[key]
     paras = ''.join(f'<p>{daily.inline(x)}</p>' for x in link_names(sec.get('lines') or [], f.get('links') or {}))   # inline escapes
     quick = quick_hits(f, S, sp, root)
-    boxes = ''
+    boxes = streaks_box(f, S, root)
     for k, title in BOX_TITLES:
         rows = f['boxes'].get(k) or []
         if not rows:
@@ -1050,7 +1140,7 @@ def sport_section(doc, key, root):
     links = [(f'{root}{sp["slug"]}/matchups/', f'{f["label"]} results')]
     if key not in ('mlb',):
         links.append((f'{root}{sp["slug"]}/stats/combos/', 'Combos'))
-    links += [(f'{root}{sp["slug"]}/stats/day-of-week/', 'Day of Week'), (f'{root}{sp["slug"]}/due-factor/', 'Due Factor')]
+    links += [(f'{root}{sp["slug"]}/streaks/', 'Streaks'), (f'{root}{sp["slug"]}/stats/day-of-week/', 'Day of Week'), (f'{root}{sp["slug"]}/due-factor/', 'Due Factor')]
     more = ' '.join(f'<a class="fr-more" href="{h}">{esc(t)} &rarr;</a>' for h, t in links)
     return (f'<section class="rb-sec" id="{esc(sp["slug"])}"><h2 class="rb-h">{icons.sport_icon(sp)}<span>{esc(f["label"])}</span></h2>'
             f'{results_html(f, key)}<div class="rb-body">{paras}</div>{lead}{quick}<div class="rb-boxes">{boxes}</div><p class="rb-links">{more}</p></section>')

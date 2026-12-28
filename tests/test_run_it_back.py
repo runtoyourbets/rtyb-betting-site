@@ -60,6 +60,29 @@ class Stories(unittest.TestCase):
         self.assertEqual(r.framed('Home (ML)', '4-8-1'), 'Road teams (ML) 8-4 (67%)')
         self.assertEqual(r.framed('O/U 1.5', '4-0'), 'Over 1.5 4-0 (100%)')
 
+    def test_even_totals_say_totals(self):   # Chris, Dec 28
+        self.assertEqual(R.framed('Over/Under', '6-6-0'), 'Totals 6-6 (50%)')
+        self.assertEqual(R.framed('O/U 1.5', '3-3'), 'Over-Under 1.5 3-3 (50%)')
+
+    def test_streak_words(self):   # Chris, Dec 28
+        w = lambda *a: R.streak_words(*a)
+        x = w('nhl', 'Bruins', 'going', '1st Period', 'tot', 'all', 'O', 3, ['U', 'O', 'O', 'O'])
+        self.assertEqual((x['text'], x['sub'], x['pill']), ('Bruins went Over 1.5 again in the 1st Period',
+                                                            'Over 1.5 is 3-1 (75%) in the 1st Period this season', '3 straight'))
+        x = w('nfl', '49ers', 'ended', '', 'su', 'all', 'W', 7, ['W'] * 7 + ['L'])
+        self.assertEqual((x['text'], x['sub'], x['pill']), ("49ers' run of wins is over", 'Fell to 7-1 (ML) this season', 'Ended at 7'))
+        x = w('nfl', 'Jaguars', 'improved', '', 'ats', 'all', 'W', None, ['W'] * 8 + ['L'] * 2 + ['W'])
+        self.assertEqual((x['text'], x['pill']), ('Jaguars improved to 9-2 ATS', '82%'))
+
+    def test_streaks_stop_at_the_night(self):
+        n = object.__new__(R.Night)
+        n.key, n.night, n.sp = 'nba', '2026-12-06', R.sports.BY_KEY['nba']
+        n.S = type('S', (FakeS,), {'doc': {'teams': {'bos': {}}, 'games': {
+            f'2026-12-{d:02d}': [{'id': str(d), 'away': 'bos', 'home': 'zz', 'state': 'final',
+                                  'fr': {'game': {'sc': [100, 90], 'su': 'W'}}}] for d in range(1, 9)}}})()
+        rows = n.streaks()
+        self.assertEqual([(r['text'], r['pill']) for r in rows], [('Bos won again', '6 straight')])
+
     def test_late_flip_from_play_by_play(self):
         n = night()
         n.pbp = {'1': {'pre2': [110, 112], 'late': [[4, '0:03', 115, 112, 'Brunson three']], 'leaders': []}}
