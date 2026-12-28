@@ -40208,12 +40208,13 @@
    "sel": "away",
    "sport": "nfl",
    "start": "2026-12-28T01:20Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.5291
   },
   "nhl|2026020436|game|total|lo": {
    "against": 1,
