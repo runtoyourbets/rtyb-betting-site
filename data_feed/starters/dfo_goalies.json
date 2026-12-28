@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-28T00:23Z",
+ "fetched": "2026-12-28T00:41Z",
  "days": {
   "2026-12-27": [
    {
@@ -110,15 +110,15 @@
     "start": "2026-12-28T01:00:00.000Z",
     "ag": {
      "name": "Scott Wedgewood",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Wedgewood will start in Anaheim on Sunday.",
+     "src": "Phil Hulett"
     },
     "hg": {
      "name": "Ville Husso",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Husso will start vs. Colorado on Sunday.",
+     "src": "Derek Lee"
     }
    }
   ],
