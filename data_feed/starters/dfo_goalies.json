@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-28T19:33Z",
+ "fetched": "2026-12-28T19:54Z",
  "days": {
   "2026-12-28": [
    {
@@ -110,9 +110,9 @@
     "start": "2026-12-29T02:30:00.000Z",
     "ag": {
      "name": "Anton Forsberg",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "likely",
+     "news": "Forsberg is expected to start vs. Vancouver on Monday.",
+     "src": "Zach Dooley"
     },
     "hg": {
      "name": "Kevin Lankinen",
