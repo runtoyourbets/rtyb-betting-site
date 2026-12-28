@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-28T17:21Z",
+ "fetched": "2026-12-28T17:44Z",
  "days": {
   "2026-12-28": [
    {
@@ -115,10 +115,10 @@
      "src": null
     },
     "hg": {
-     "name": "Leevi Merilainen",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "name": "Kevin Lankinen",
+     "status": "likely",
+     "news": "Lankinen is in the starter's crease at Vancouver's morning skate on Monday.",
+     "src": "Jeff Paterson"
     }
    }
   ],
