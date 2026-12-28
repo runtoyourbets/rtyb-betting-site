@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-27T23:37Z",
+ "fetched": "2026-12-28T00:03Z",
  "days": {
   "2026-12-27": [
    {
@@ -99,9 +99,9 @@
     },
     "hg": {
      "name": "Jacob Fowler",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Fowler will start vs. Dallas on Sunday.",
+     "src": "JF Chaumont"
     }
    },
    {
