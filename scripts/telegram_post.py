@@ -79,6 +79,7 @@ def main():
     ap.add_argument('--test', action='store_true')
     ap.add_argument('--updates', action='store_true', help="print the chats that messaged the bot (Chris's chat id for review_chat)")
     a = ap.parse_args()
+    a.text = (a.text or '').replace('\\n', '\n') or None   # GitHub's form is one line: \\n makes a line break
     me = api('getMe', {})
     print(f"bot: @{me.get('username')}")
     if a.updates:

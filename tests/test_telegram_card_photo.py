@@ -23,6 +23,9 @@ class Card(unittest.TestCase):
         self.assertNotEqual(p['chat_id'], T.CHANNEL)
         self.assertEqual(self.run_main('--text', 'words')[0], 'sendMessage')
 
+    def test_line_breaks_from_githubs_one_line_form(self):
+        self.assertEqual(self.run_main('--photo', 'https://x/y.jpg', '--text', 'a\\n\\nb')[1]['caption'], 'a\n\nb')
+
     def test_long_caption_and_local_file_stop(self):
         for a in (('https://x/y.jpg', 'a' * 1025), ('card.jpg', 'a')):
             with self.assertRaises(SystemExit):
