@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-28T22:27Z",
+ "fetched": "2026-12-28T22:53Z",
  "days": {
   "2026-12-28": [
    {
@@ -82,8 +82,8 @@
     },
     "hg": {
      "name": "Logan Thompson",
-     "status": "likely",
-     "news": "Thompson is expected to start vs. Edmonton on Monday.",
+     "status": "confirmed",
+     "news": "Thompson will start vs. Edmonton on Monday.",
      "src": "Tom Gulitti"
     }
    },
