@@ -1,0 +1,254 @@
+"""Midseason report cards by team (Chris, Dec 27-28: "comparing the first 21 games to the second 21 games... different scores for
+each market, and then an overall grade... improved the most, fell the most"). NHL first; NBA next (CFG). The letters are
+report_card's: profit per bet at the posted price. Totals never make a grade: they have their own section."""
+from collections import Counter, defaultdict
+
+import report_card as RC
+
+# per sport: how many games the first stretch is, and the graded markets (segment, market, pill / column name)
+CFG = {'nhl': {'first': 21, 'm': [('1p', 'ml', '1st Period'), ('game', 'ml', 'Moneyline'), ('game', 'ats', 'Puck Line')],
+               'tot': [('1p', '1st Period'), ('game', 'Game')]}}
+STEP = 10
+MIN_STARTS = 12
+
+
+def _cfg(d):
+    import recaps
+    return CFG[(recaps._sp(d) or {}).get('key')]
+
+
+def games(d):
+    """{team: [(game, side)] in order} for the regular season through the card's end date."""
+    import recaps
+    T = recaps._teams(d)
+    _, season = recaps.numbers(d)
+    by = defaultdict(list)
+    for x in sorted({x['id']: x for x in season if not x.get('post')}.values(), key=lambda x: x['start']):
+        for s in ('away', 'home'):
+            if x[s] in T:
+                by[x[s]].append((x, s))
+    return by
+
+
+def wlo(g):
+    """Won-Lost-OT, the standings' way."""
+    c = Counter('W' if (x['as'] > x['hs']) == (s == 'away') else 'O' if x.get('ot') else 'L' for x, s in g)
+    return f"{c['W']}-{c['L']}-{c['O']}"
+
+
+def part(d, g):
+    """One stretch: each market's result and letter, the overall letter, units and profit per bet."""
+    m = {}
+    for k, mk, _n in _cfg(d)['m']:
+        z = m[k, mk] = RC.result(g, k, mk)
+        z['g'], z['u'] = RC.letter(z['roi']), z['cu']
+    n = sum(z['n'] for z in m.values())
+    u = sum(z['u'] for z in m.values())
+    return {'m': m, 'all': RC.average([z['g'] for z in m.values()]), 'u': u, 'roi': 100 * u / n if n else 0}
+
+
+def rows(d):
+    first = _cfg(d)['first']
+    out = [{'t': t, 'wlo': wlo(g), 's': part(d, g), 'a': part(d, g[:first]), 'b': part(d, g[first:])} for t, g in games(d).items()]
+    return sorted(out, key=lambda r: (-sum('FDCBA'.find(z['g']) for z in r['s']['m'].values()), -r['s']['u']))
+
+
+def grades_block(d, root):
+    """Overall | a pill per market. Overall: a letter per market, the first stretch, since and the season. A market: its record in
+    the first stretch, since and the season, and the letter; a % | Units switch (Units re-ranks). 10 rows, then 10 more."""
+    import recaps
+    rs, c, S = rows(d), _cfg(d), recaps._sport_obj(d)
+    if not rs:
+        return ''
+    uid, f = f'rt{d.get("kind") or "x"}', f'First {c["first"]}'
+    who = lambda t: f'<th scope="row">{recaps._who(S, t, root, 22)}</th>'
+
+    def tab(head, body):
+        h = ''.join(f'<th scope="col">{t}</th>' for t in head)
+        b = ''.join(f'<tr data-i="{i}" data-u="{u:.2f}"{" hidden" if i >= STEP else ""}>{r}</tr>' for i, (u, r) in enumerate(body))
+        return f'<table class="rc-tab rg-tab"><thead><tr>{h}</tr></thead><tbody>{b}</tbody></table>'
+    ms = [((k, mk), n) for k, mk, n in c['m']]
+    panes = recaps._pane(uid, 'all', tab(['Team'] + [n for _, n in ms] + [f, 'Since', 'Overall'], [
+        (r['s']['u'], who(r['t']).replace('</th>', f' <span class="rg-s nw">{r["wlo"]}</span></th>') + ''.join(f'<td data-l="{n}">{RC.badge(r["s"]["m"][z]["g"])}</td>' for z, n in ms)
+         + f'<td data-l="{f}">{RC.badge(r["a"]["all"])}</td><td data-l="Since">{RC.badge(r["b"]["all"])}</td>'
+         + f'<td data-l="Overall">{RC.badge(r["s"]["all"])}</td>') for r in rs]), 'all')
+    cell = lambda z, lab: f'<td data-l="{lab}">{RC.rec_pct(z, True)} {recaps._u(z["u"])}</td>'
+    for z, n in ms:
+        order = sorted(rs, key=lambda r: -(r['s']['m'][z]['roi'] or 0))
+        panes += recaps._pane(uid, ''.join(z), tab(['Team', f, 'Since', 'Season', 'Grade'], [
+            (r['s']['m'][z]['u'], who(r['t']) + cell(r['a']['m'][z], f) + cell(r['b']['m'][z], 'Since') + cell(r['s']['m'][z], 'Season')
+             + f'<td data-l="Grade">{RC.badge(r["s"]["m"][z]["g"])}</td>') for r in order]), 'all')
+    pills = recaps._pills(uid, [('all', 'Overall')] + [(''.join(z), n) for z, n in ms], 'all')
+    return (f'<div class="rc-res rc-pu rg-conf" data-n="{STEP}"><div class="rc-tg">{pills}{recaps.pu_toggle(uid)}</div>{panes}'
+            f'<div class="rg-btns"><button type="button" class="lm-btn" data-rgmore>{STEP} more</button>'
+            f'<button type="button" class="lm-btn" data-rgless hidden>{STEP} less</button></div>'
+            f'<p class="rc-note">{RC.SCALE} A tied 1st period is a push and gets your money back. Totals don\'t count toward a grade.</p></div>')
+
+
+def movers(d):
+    """(most improved, fell the most): the change in profit per bet since the first stretch, five each."""
+    rs = sorted(rows(d), key=lambda r: r['a']['roi'] - r['b']['roi'])
+    return rs[:5], rs[::-1][:5]
+
+
+def movers_block(d, root):
+    import recaps
+    S, up_down = recaps._sport_obj(d), movers(d)
+
+    def box(title, xs):
+        li = ''.join(f'<li><span class="rg-n">{i}</span>{recaps._who(S, r["t"], root, 22)}<span class="rg-r">{RC.badge(r["a"]["all"])} {recaps._u(r["a"]["u"])} '
+                     f'&rarr; {RC.badge(r["b"]["all"])} {recaps._u(r["b"]["u"])}</span></li>' for i, r in enumerate(xs, 1))
+        return f'<div class="rc-box"><h3 class="rc-bh">{title}</h3><ol class="rg-top">{li}</ol></div>'
+    return (f'<div class="rg-two rg-mv">{box("Most improved", up_down[0])}{box("Fell the most", up_down[1])}</div>'
+            f'<p class="rc-note">The first {_cfg(d)["first"]} games, then every game since, ranked by the change in profit per bet.</p>')
+
+
+def totals_block(d, root):
+    import recaps
+    S, by = recaps._sport_obj(d), games(d)
+    uid = f'rtt{d.get("kind") or "x"}'
+    who = lambda t: recaps._who(S, t, root, 22)
+    panes, segs = '', _cfg(d)['tot']
+    for k, _n in segs:
+        q = lambda mk: sorted(((t, RC.result(g, k, mk)) for t, g in by.items()), key=lambda z: -z[1]['u'])[:5]
+        panes += recaps._pane(uid, k, f'<div class="rg-two">{RC._list("Best Over teams", q("over"), who)}{RC._list("Best Under teams", q("under"), who)}</div>', segs[0][0])
+    return f'<div class="rc-res">{recaps._pills(uid, segs, segs[0][0])}{panes}<p class="rc-note">Ranked by units: 1 unit a bet at the posted price.</p></div>'
+
+
+def goalie_rows(d):
+    """{goalie id: {name, team, ml, under, over1p: [w, l, units]}}, by who started."""
+    import recaps
+    _, season = recaps.numbers(d)
+    P = {}
+    for x in sorted({x['id']: x for x in season if not x.get('post')}.values(), key=lambda x: x['start']):
+        g, p1 = recaps._seg(x, 'game') or {}, recaps._seg(x, '1p') or {}
+        for i, (side, key) in enumerate((('away', 'ag'), ('home', 'hg'))):
+            who = x.get(key) or {}
+            if not who.get('name'):
+                continue
+            p = P.setdefault(who.get('id') or who['name'], {'ml': [0, 0, 0.0], 'under': [0, 0, 0.0], 'over1p': [0, 0, 0.0]})
+            p['name'], p['team'] = who['name'], x[side]
+            u, u1 = g.get('u') or {}, p1.get('u') or {}
+            if g.get('su') in ('W', 'L') and u.get('su'):
+                won = (g['su'] == 'W') == (side == 'away')
+                p['ml'][0 if won else 1] += 1
+                p['ml'][2] += u['su'][i]
+            if g.get('tot') in ('O', 'U') and u.get('tot'):
+                p['under'][0 if g['tot'] == 'U' else 1] += 1
+                p['under'][2] += u['tot'][1]
+            if p1.get('tot') in ('O', 'U') and u1.get('tot'):
+                p['over1p'][0 if p1['tot'] == 'O' else 1] += 1
+                p['over1p'][2] += u1['tot'][0]
+    return {k: p for k, p in P.items() if sum(p['ml'][:2]) >= MIN_STARTS}
+
+
+def goalies_block(d, root):
+    import recaps
+    P, S = goalie_rows(d), recaps._sport_obj(d)
+    if len(P) < 8:
+        return ''
+    cards = ''
+    for lab, mk, f in (('Best moneyline goalie', 'ml', max), ('Worst moneyline goalie', 'ml', min), ('Best Under goalie', 'under', max),
+                       ('Best 1st Period Over goalie', 'over1p', max)):
+        p = f(P.values(), key=lambda z: z[mk][2])
+        w, l, u = p[mk]
+        cards += (f'<div class="rc-lc"><div class="rc-lh">{lab}</div><div class="rc-lb"><span class="rc-pn">{recaps.esc(p["name"])}</span>'
+                  f'{recaps._who(S, p["team"], root, 22)}</div><div class="rc-lr"><span class="nw">{w}-{l}</span> ({RC.pct(w, l)}) {recaps._u(u)}</div></div>')
+    return f'<div class="rc-lgrid rc-ln4">{cards}</div><p class="rc-note">{MIN_STARTS} or more starts. The record is his team\'s in the games he started.</p>'
+
+
+def roll_block(d, root, good):
+    """Honor Roll / Detention: the graded markets added together, the most and the fewest units."""
+    import recaps
+    S = recaps._sport_obj(d)
+    rs = sorted(rows(d), key=lambda r: -r['s']['u'])
+    li = ''
+    for i, r in enumerate((rs if good else rs[::-1])[:5], 1):
+        segs = ''.join(f'<span><i>{n}</i> <span class="nw">{r["s"]["m"][k, mk]["rec"]}</span></span>' for k, mk, n in _cfg(d)['m'])
+        li += (f'<li><span class="rg-n">{i}</span>{recaps._who(S, r["t"], root, 32)}<span class="rg-sg">{segs}</span>'
+               f'<span class="rg-r">{RC.badge(r["s"]["all"])} {recaps._u(r["s"]["u"])}</span></li>')
+    return (f'<div class="rc-box rg-roll {"rg-good" if good else "rg-bad"}"><ol class="rg-top">{li}</ol></div>'
+            f'<p class="rc-note">The 1st Period moneyline, the full-game moneyline and the puck line added together.</p>')
+
+
+def superlatives(d):
+    """[(label, game, the bold line)], hockey's: the third number in a 1st period record is ties."""
+    import recaps
+    _, season = recaps.numbers(d)
+    xs = list({x['id']: x for x in season if not x.get('post')}.values())
+    won = lambda x: 'away' if x['as'] > x['hs'] else 'home'
+    fo = lambda x: (x.get('fo') or {}).get('game') or {}
+    p1 = lambda x: (x['als'][0], x['hls'][0]) if x.get('als') and x.get('hls') else None
+    out = []
+
+    def best(label, f, text):
+        z = [(f(x), x) for x in xs]
+        z = [q for q in z if q[0] is not None]
+        if z:
+            v, x = max(z, key=lambda q: q[0])
+            out.append((label, x, text(v, x)))
+    best('Biggest upset', lambda x: (fo(x).get('ml') or x.get('fml') or {}).get(won(x)), lambda v, x: f'+{v} on the moneyline')
+    best('Biggest blowout', lambda x: abs(x['as'] - x['hs']) + (x['as'] + x['hs']) / 100, lambda v, x: f'Won by {abs(x["as"] - x["hs"])}')
+    best('Biggest comeback', lambda x: abs(p1(x)[0] - p1(x)[1]) if p1(x) and (p1(x)[0] - p1(x)[1]) * (x['as'] - x['hs']) < 0 else None,
+         lambda v, x: f'Down {v} after the 1st period')
+    best('Most goals', lambda x: x['as'] + x['hs'], lambda v, x: f'{v} goals')
+    best('Wildest 1st period', lambda x: sum(p1(x)) if p1(x) else None, lambda v, x: f'{v} goals in 20 minutes')
+    line = lambda x: ((fo(x).get('ats') or {}).get(won(x)) or {}).get('line')
+    best('Easiest puck line cover', lambda x: abs(x['as'] - x['hs']) + line(x) if line(x) else None, lambda v, x: f'{line(x):+g}, covered by {v:g}')
+    return out
+
+
+def facts_block(d, root):
+    import recaps
+    S, li = recaps._sport_obj(d), ''
+    for label, x, text in superlatives(d):
+        w, l = ('away', 'home') if x['as'] > x['hs'] else ('home', 'away')
+        sc, day = {'away': x['as'], 'home': x['hs']}, recaps._day(x)
+        li += (f'<div class="rc-fact"><span class="rc-lh">{label}</span>{recaps._who(S, x[w], root, 28)}<span class="rc-ft2">beat the '
+               f'{recaps.esc(S.team(x[l]).get("short") or x[l])} <span class="nw">{sc[w]}-{sc[l]}</span>, <span class="nw">{day.strftime("%b")} {day.day}</span></span>'
+               f'<span class="rc-ft2"><b>{recaps.esc(text)}</b></span></div>')
+    return f'<div class="rc-facts rg-facts">{li}</div>' if li else ''
+
+
+def dress(html, d, root):
+    """"### Oilers" draws the team's logo, name and overall grade; the first mention of each team in a section links to its page."""
+    import re
+    import recaps
+    S, T = recaps._sport_obj(d), recaps._teams(d)
+    grade = {r['t']: r['s']['all'] for r in rows(d)}
+    short = {recaps.esc(v['short']): t for t, v in T.items() if v.get('short')}
+
+    def head(m):
+        t = short.get(m.group(1))
+        return (f'<h3 class="rg-h">{S.badge(t, 40, root)}<span>{S.link(t, m.group(1), root, cls="")}</span>{RC.badge(grade.get(t, "-"))}</h3>'
+                if t else m.group(0))
+    html = re.sub(r'<h3>([^<]+)</h3>', head, html)
+    words = re.compile(r"(?<![\w&-])(" + '|'.join(re.escape(n) for n in sorted(short, key=len, reverse=True)) + r")(?![\w-])")
+    out, seen, deep = [], set(), 0
+    for tok in re.split(r'(<[^>]+>)', html):
+        if tok.startswith('<'):
+            if re.match(r'<h2', tok):
+                seen = set()
+            if re.match(r'<(a|h2|h3)\b', tok):
+                deep += 1
+            elif re.match(r'</(a|h2|h3)>', tok):
+                deep -= 1
+            out.append(tok)
+            continue
+
+        def link(m):
+            n = m.group(1)
+            if deep or n in seen:
+                return n
+            seen.add(n)
+            return S.link(short[n], n, root, cls='rg-tl')
+        out.append(words.sub(link, tok))
+    return ''.join(out)
+
+
+BLOCKS = {'teamgrades': grades_block, 'movers': movers_block, 'teamtotals': totals_block, 'goalies': goalies_block, 'teamfacts': facts_block,
+          'teamhonor': lambda d, r: roll_block(d, r, True), 'teamdetention': lambda d, r: roll_block(d, r, False)}
+
+
+def block(name, d, root):
+    return BLOCKS[name](d, root)

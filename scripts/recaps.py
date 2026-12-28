@@ -1120,6 +1120,9 @@ def body_html(d, root):
         elif part in ('confgrades_power', 'confgrades_mid', 'topten_power', 'topten_mid', 'runshoot', 'superlatives', 'honorroll', 'detention'):
             import report_card   # College Basketball's report card (Chris, Dec 27)
             out.append(report_card.block(part, d, root))
+        elif part in ('teamgrades', 'movers', 'teamtotals', 'goalies', 'teamfacts', 'teamhonor', 'teamdetention'):
+            import report_teams   # the midseason report cards by team (Chris, Dec 28): NHL first
+            out.append(report_teams.block(part, d, root))
         elif part == 'links':
             out.append(links_block(d, root))
         elif part.strip():
@@ -1127,6 +1130,9 @@ def body_html(d, root):
             if '[[confgrades' in (d.get('body') or ''):
                 import report_card
                 h = report_card.dress(h, d, root)
+            elif '[[teamgrades' in (d.get('body') or ''):
+                import report_teams
+                h = report_teams.dress(h, d, root)
             out.append(h)
     return ''.join(out)
 
@@ -1164,7 +1170,7 @@ TOGGLE_JS = ('<script>document.querySelectorAll(".rc-body [data-tabs]").forEach(
 
 
 def report_card_js(d):
-    if '[[confgrades' not in (d.get('body') or ''):
+    if not re.search(r'\[\[(conf|team)grades', d.get('body') or ''):
         return ''
     import report_card
     return report_card.CARD_JS

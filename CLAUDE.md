@@ -908,6 +908,11 @@ lost, the mid-majors 5 at a time with the top 5 written up, Run and Shoot ([[run
 three segments together), [[superlatives]], the Cupcake Award with runners-up, What to watch. The first mention of a team in a section links.
 Every section's text sits under its heading, above its table (Chris, Dec 27); a segment tab shows ATS, Moneyline and one Grade (Units adds Total units);
 the Results rows read SU: Faves-Dogs, SU: Home-Away (every recap).
+NHL Midseason (Chris, Dec 28: "something similar to NCAAB"; scripts/report_teams.py, tests/test_report_teams.py; NBA Midseason next, one more
+entry in CFG): every team graded on the 1st Period moneyline, the moneyline and the puck line, then Overall; first 21 games against every game
+since. Blocks: [[teamgrades]] (Overall | a pill per market, % | Units, 10 then 10 more), [[movers]] (most improved / fell the most), [[teamtotals]],
+[[goalies]] (12+ starts), [[teamhonor]], [[teamdetention]], [[teamfacts]]. Totals never count toward a grade. Its numbers in the text are typed:
+recheck them against `end` the morning it goes live.
 Delete in admin (Chris, Dec 27: "I need to be able to delete old ones we didn't publish"; Worker /bestbets/delete and /recaps/delete,
 tests/test_admin_delete.py): only a draft that was never published, two clicks; Best Bets has an Old drafts pill (games before
 today) with Delete all; one commit however many go. /bestbets/list returns every article's id, so a deleted one drops off before the next build.
