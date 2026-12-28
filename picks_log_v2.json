@@ -40046,6 +40046,59 @@
    "tier": "B",
    "units": -1.0
   },
+  "nfl|401873154|game|ml|away": {
+   "against": 0,
+   "agree": 5,
+   "align": "Aligned",
+   "away": "jax",
+   "close": {
+    "line": null,
+    "price": -162
+   },
+   "clv": -0.0357,
+   "date": "2026-12-27",
+   "evidence": [
+    "E5",
+    "E1",
+    "E1",
+    "E4",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "401873154",
+   "home": "dal",
+   "id": "nfl|401873154|game|ml|away",
+   "line": null,
+   "lines": [
+    "League: Back big favorites 72% (123-49) +0.13u",
+    "JAX GAME ml, leans W 10 of 14",
+    "DAL GAME ml, leans L 9 of 14"
+   ],
+   "mkt": "ml",
+   "net": 6,
+   "other": null,
+   "pick": "JAX Game ML",
+   "posted": "2026-12-21T05:20Z",
+   "price": -189,
+   "says": [
+    "League trend: backing big favorites is 123-49 (72%) this season.",
+    "JAX has won in 10 of 14 this season.",
+    "DAL has lost in 9 of 14 this season.",
+    "Matchup: JAX usually wins and DAL usually doesn't (Mismatch).",
+    "DAL has lost 3 straight games."
+   ],
+   "seg": "game",
+   "sel": "away",
+   "sport": "nfl",
+   "start": "2026-12-28T01:20Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider"
+   ],
+   "tier": "A"
+  },
   "nhl|2026020436|game|total|lo": {
    "against": 1,
    "agree": 5,
