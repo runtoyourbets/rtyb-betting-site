@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-28T00:03Z",
+ "fetched": "2026-12-28T00:23Z",
  "days": {
   "2026-12-27": [
    {
@@ -54,20 +54,20 @@
     }
    },
    {
-    "away": "OTT",
-    "home": "NYI",
+    "away": "DAL",
+    "home": "MTL",
     "start": "2026-12-28T00:00:00.000Z",
     "ag": {
-     "name": "Linus Ullmark",
+     "name": "Jake Oettinger",
      "status": "confirmed",
-     "news": "Ullmark will start on Long Island on Sunday.",
-     "src": "Andrew Wilimek"
+     "news": "Oettinger will start in Montreal on Sunday.",
+     "src": "Mike Heika"
     },
     "hg": {
-     "name": "Semyon Varlamov",
+     "name": "Jacob Fowler",
      "status": "confirmed",
-     "news": "Varlamov will start vs. Ottawa on Sunday.",
-     "src": "Ethan Sears"
+     "news": "Fowler will start vs. Dallas on Sunday.",
+     "src": "JF Chaumont"
     }
    },
    {
@@ -88,20 +88,20 @@
     }
    },
    {
-    "away": "DAL",
-    "home": "MTL",
+    "away": "OTT",
+    "home": "NYI",
     "start": "2026-12-28T00:00:00.000Z",
     "ag": {
-     "name": "Jake Oettinger",
+     "name": "Linus Ullmark",
      "status": "confirmed",
-     "news": "Oettinger will start in Montreal on Sunday.",
-     "src": "Mike Heika"
+     "news": "Ullmark will start on Long Island on Sunday.",
+     "src": "Andrew Wilimek"
     },
     "hg": {
-     "name": "Jacob Fowler",
+     "name": "Semyon Varlamov",
      "status": "confirmed",
-     "news": "Fowler will start vs. Dallas on Sunday.",
-     "src": "JF Chaumont"
+     "news": "Varlamov will start vs. Ottawa on Sunday.",
+     "src": "Ethan Sears"
     }
    },
    {

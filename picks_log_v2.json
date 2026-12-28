@@ -39929,13 +39929,14 @@
    "sel": "hi",
    "sport": "nfl",
    "start": "2026-12-27T21:25Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Over",
     "Rider",
     "Due"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nfl|401873153|game|ats|away": {
    "against": 2,
@@ -39982,12 +39983,13 @@
    "sel": "away",
    "sport": "nfl",
    "start": "2026-12-27T21:25Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Rider"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nhl|2026020436|game|total|lo": {
    "against": 1,
