@@ -1,0 +1,48 @@
+{
+ "id": "ncaab-2026-12-29-drake-vs-indiana-state",
+ "sport": "ncaab",
+ "game": "401922521",
+ "date": "2026-12-29",
+ "away": "drake-bulldogs",
+ "home": "indiana-state-sycamores",
+ "start": "2026-12-30T00:00Z",
+ "status": "draft",
+ "headline": "Drake vs Indiana State Best Bets, Picks & Predictions: 1st Half (Dec 29)",
+ "dek": "Drake vs Indiana State on Tuesday: the Sycamores have trailed by 9 or more at the half in four straight games. We like the Bulldogs before the break.",
+ "summary": [
+  "Drake visits Indiana State on Tuesday at 7:00 PM ET in Terre Haute.",
+  "Key number: Indiana State has trailed by 9 or more at the half in four straight games.",
+  "Expect Drake to defend well enough to be in front at the break."
+ ],
+ "take": "Indiana State has been digging itself a hole every night, and it's always in the same place.\n\nLook at the last four halftime scores. Down 11 at Oregon. Down 9 at UIC. Down 20 to Murray State at home. Down 20 at Kansas. You can excuse Oregon and Kansas. You can't really excuse the other two.\n\nThe Sycamores have lost five in a row, and they've been giving up points in bunches in the 1st half.\n\nDrake isn't flashy. The Bulldogs are 8-6, and they've lost a few they'd like back. But they defend early, and they're usually ahead or close to it at the half. They held Davidson to 21 before the break on December 18.\n\nWe don't need them to run away with it. We need a three-point lead at halftime against a team that's been down a lot more than that.",
+ "angle": "### How the 1st half plays\n\nIndiana State has allowed 43, 41, 50 and 46 points in its last four 1st halves. That's **45 a game**.\n\nDrake allows **29.9** in the 1st half. The Bulldogs have led at the break in 10 of 14 games, and they're **8-2** against the 1st half spread in their last 10.\n\n### The number\n\nAt -2.5, we need Drake up by 3 or more. Indiana State has been down by at least that much at the half in 6 of 14 games, including the last four.\n\n### What's working against us\n\nDrake wins a lot of 1st halves by a point or two. The Bulldogs have led by 3 or more in only **6 of 14**. They also trailed at the half in their last true road game, at Evansville. And Indiana State has been better at home, where Murray State and Milwaukee are the only teams to lead at the break.",
+ "bets": [
+  {
+   "seg": "1h",
+   "mk": "ats",
+   "side": "away",
+   "line": -2.5,
+   "price": 100,
+   "u": 1
+  }
+ ],
+ "bf_off": [],
+ "image": null,
+ "go_live": null,
+ "show": "kickoff",
+ "pin": false,
+ "team_pages": true,
+ "published": null,
+ "updated": "2026-12-29T14:28:22Z",
+ "drafted": {
+  "model": "claude-opus-5-6",
+  "at": "2026-12-29T14:28:22Z",
+  "bets": [
+   {
+    "seg": "1h",
+    "mk": "ats",
+    "side": "away"
+   }
+  ]
+ }
+}

@@ -8,21 +8,21 @@
  "start": "2026-12-31T20:45Z",
  "status": "draft",
  "headline": "Las Vegas Bowl Best Bets: USC vs Ole Miss Picks & Predictions (Dec 31)",
- "dek": "USC vs Ole Miss in the Las Vegas Bowl: the Trojans are missing most of their cornerbacks, and Trinidad Chambliss is playing. We like Ole Miss and the points.",
+ "dek": "USC vs Ole Miss in the Las Vegas Bowl: 21 of their 24 1st halves this season finished with 34 points or fewer. We're taking the 1st half Under on Thursday.",
  "summary": [
   "USC and Ole Miss meet in the Las Vegas Bowl on Thursday at 3:45 PM ET.",
-  "Key number: USC will be without 75% of the cornerback snaps from its regular-season finale.",
-  "Expect Ole Miss to throw it early and often, and plenty of points on both sides."
+  "Key number: 21 of the 24 1st halves these teams played had 34 points or fewer.",
+  "Expect plenty of offense by the end, but this is a big number to reach by halftime."
  ],
- "take": "Would you want to cover Ole Miss without your cornerbacks?\n\nThat's where USC is. Between opt-outs, the portal and injuries, the Trojans are missing three-quarters of the cornerback snaps they had in their last game. A starting linebacker and an edge rusher are gone too, along with the left tackle.\n\nMeanwhile, Trinidad Chambliss says he's 100% playing. This is his last college game, and he threw 26 touchdown passes this year. You don't have to be a genius to see where the ball is going.\n\nUSC can score too. Jayden Maiava is playing, and this might turn into a track meet. If it does, I want the team with the quarterback who's saying goodbye and the defense that still has people in it.\n\nWe usually bet the first part of the game. This time I want all of it, because a thin secondary gets worse as the day goes on.",
- "angle": "### How the game plays\n\nOle Miss scored **40 or more** in 6 of its 12 games this season. USC gave up 24 or more in 6 of 12, and that was with its corners.\n\nThe game total has climbed from 58.5 to 65.5, so the market sees what we see on that side. The spread hasn't moved with it: Ole Miss is still getting 1.5.\n\n### Against the number\n\nUSC is 4-8 against the spread this season. Ole Miss is 5-6.\n\n### What's working against us\n\nOle Miss isn't whole, either. Its offensive coordinator took the Baylor job, the starting right tackle is in the portal, and running back Kewan Lacy has been out since October. The Rebels also lost three of their last six. USC closed with a 45-10 win over UCLA, so the Trojans are playing well with the people they have.",
+ "take": "Everybody wants points in this one, and I understand why.\n\nTrinidad Chambliss is playing his last game for Ole Miss. Jayden Maiava is back in Las Vegas, where he went to high school and played for UNLV. USC is missing most of its cornerbacks. The game total opened at 58.5, and it's 66.5 now.\n\nThat's how you end up with a 1st half number of 34.5. Do you know what that takes? Five touchdowns in 30 minutes, or close to it.\n\nThese teams haven't been doing that. They've scored plenty this year, and a lot of it came after halftime. Ole Miss also has a new play-caller for this one, since John David Baker left for Baylor.\n\nI'm not saying it's a boring game. It could be 38-35 by the end. I just don't think it's 21-17 at the half.\n\nWhen a number climbs this much, I'd rather take what everybody else is leaving behind.",
+ "angle": "### How the 1st half plays\n\nThe number is 34.5. USC's 1st halves have finished with 34 points or fewer in **11 of 12** games. Ole Miss is at **10 of 12**, and the two that went past it were blowouts of Vanderbilt and Wofford.\n\nThe average 1st half for both teams has been just under 28 points.\n\n### Against the number\n\nOle Miss is **9-3** to the 1st half Under this season. USC is 6-6.\n\n### What's working against us\n\nThe money is all on the other side. The game total has gone up eight points since it opened, and the reason is real: USC will be without 75% of the cornerback snaps from its last game. Both starting quarterbacks are playing, and they're indoors. One quick score each way and we're sweating.",
  "bets": [
   {
-   "seg": "game",
-   "mk": "ats",
-   "side": "home",
-   "line": 1.5,
-   "price": -108,
+   "seg": "1h",
+   "mk": "total",
+   "side": "under",
+   "line": 34.5,
+   "price": -110,
    "u": 1
   }
  ],
@@ -33,15 +33,15 @@
  "pin": false,
  "team_pages": true,
  "published": null,
- "updated": "2026-12-28T15:58:49Z",
+ "updated": "2026-12-29T14:28:22Z",
  "drafted": {
   "model": "claude-opus-5-6",
-  "at": "2026-12-28T15:58:49Z",
+  "at": "2026-12-29T14:28:22Z",
   "bets": [
    {
-    "seg": "game",
-    "mk": "ats",
-    "side": "home"
+    "seg": "1h",
+    "mk": "total",
+    "side": "under"
    }
   ]
  }

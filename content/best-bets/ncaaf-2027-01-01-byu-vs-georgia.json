@@ -15,14 +15,14 @@
   "Expect Georgia to take control at some point. We don't think it's in the first 15 minutes."
  ],
  "take": "Georgia is the best team in the country, and I'm betting against them. Only for 15 minutes.\n\nThis is a 17-point spread, and I don't want any part of that. By the 4th quarter, the Bulldogs might be up 20. But look at how they've come out of this bye. Two years ago against Notre Dame, zero points in the 1st quarter. Last year against Ole Miss, zero points in the 1st quarter. They lost both games.\n\nThey've been sitting since the SEC championship game, almost four weeks. BYU just played two weeks ago, and the Cougars beat Indiana 31-21 and led 14-0 after one.\n\nBYU is a hard team to jump on. They were down more than a field goal after the 1st quarter one time all season.\n\nGive me a tight game after one, and then everybody can enjoy watching Georgia do its thing.",
- "angle": "### How the 1st quarter plays\n\nThe number is 3.5. BYU has trailed after the 1st quarter in 3 of 13 games and by 4 or more in only **1 of 13**. The Cougars allow 3.1 points in the 1st quarter.\n\n### The bye week\n\nTeams off the bye have never led after the 1st quarter of a quarterfinal in the 12-team Playoff. They've trailed in five and tied in three. Two of those eight were Georgia.\n\n### What's working against us\n\nThis Georgia team starts fast. The Bulldogs have led by 4 or more after the 1st quarter in **10 of 13** games and haven't trailed after one all season. A normal Georgia start beats us by itself. The bye history is eight games, and this is a big step up in class for BYU.",
+ "angle": "### How the 1st quarter plays\n\nThe number is 4.5. BYU has trailed after the 1st quarter in 3 of 13 games and by 5 or more in only **1 of 13**. The Cougars allow 3.1 points in the 1st quarter.\n\n### The bye week\n\nTeams off the bye have never led after the 1st quarter of a quarterfinal in the 12-team Playoff. They've trailed in five and tied in three. Two of those eight were Georgia.\n\n### What's working against us\n\nThis Georgia team starts fast. The Bulldogs have led by 5 or more after the 1st quarter in **10 of 13** games and haven't trailed after one all season. A normal Georgia start beats us by itself. The bye history is eight games, and this is a big step up in class for BYU.",
  "bets": [
   {
    "seg": "1q",
    "mk": "ats",
    "side": "away",
-   "line": 3.5,
-   "price": -105,
+   "line": 4.5,
+   "price": -118,
    "u": 1
   }
  ],
@@ -33,7 +33,7 @@
  "pin": false,
  "team_pages": true,
  "published": null,
- "updated": "2026-12-28T15:58:49Z",
+ "updated": "2026-12-29T15:30:00Z",
  "drafted": {
   "model": "claude-opus-5-6",
   "at": "2026-12-28T15:58:49Z",

@@ -8,21 +8,21 @@
  "start": "2026-12-31T19:00Z",
  "status": "draft",
  "headline": "Old El Paso Sun Bowl Best Bets: SMU vs UCLA Picks & Predictions (Dec 31)",
- "dek": "SMU vs UCLA in the Sun Bowl: the Mustangs are missing six starters and UCLA's 1st halves have been low-scoring all season. We like the 1st half Under.",
+ "dek": "SMU vs UCLA in the Sun Bowl: the Bruins have won nine games by 8 or more this season, and SMU is missing several starters. We like UCLA to finish strong.",
  "summary": [
   "SMU and UCLA meet in the Sun Bowl on Thursday at 2:00 PM ET in El Paso.",
-  "Key number: UCLA's 1st halves have finished with 24 points or fewer in 9 of 13 games.",
-  "Expect a slow 1st half, with questions at quarterback on both sides."
+  "Key number: UCLA has won by 8 or more in 9 of 13 games this season.",
+  "Expect UCLA to run the ball and let its defense wear down a thin SMU offense."
  ],
- "take": "There are a lot of moving parts in this one, and most of them point to a slow start.\n\nSMU has lost six starters to the transfer portal, including its center, its running back and two receivers. Quarterback Kevin Jennings wants to play, but he's dealing with an ankle injury. The Mustangs' defensive coordinator is gone too.\n\nUCLA has its own quarterback situation. Ty Dieffenbach has been working his way back, and he looked healthier in bowl practice. The Bruins started 10-0 and then lost three in a row, so they need this one.\n\nWhen UCLA was winning, this is how it won. The defense took the ball away and the 1st half stayed close to the vest. The San Diego State game was 0-0 at the break.\n\nThis is a game with two banged-up offenses on New Year's Eve afternoon. I'll take the Under for a half and go get ready for the party.",
- "angle": "### How the 1st half plays\n\nUCLA's 1st halves have averaged 20.8 points this season and stayed at 24 or fewer in **9 of 13** games. The Bruins had a stretch of eight straight like that before their last two.\n\nThe game total is 49.5, and SMU is getting 6.5 points.\n\n### Who's missing for SMU\n\nThe starting center, running back, two receivers, a corner and a defensive end have all entered the portal. That's a new look on offense, with or without Jennings.\n\n### What's working against us\n\nSMU's 1st halves went the other way: only 4 of 12 finished with 24 or fewer. UCLA's last two had 31 points each. The Mustangs are missing people on defense as well, and we're laying -125. If Jennings is close to healthy, this gets a lot less comfortable.",
+ "take": "Both of these teams lost their last three. Only one of them still looks like itself.\n\nUCLA started 10-0. Then came Michigan, USC and Indiana, and it got rough. But most of the Bruins are here and practicing, and this is their chance to finish a really good first season under Bob Chesney.\n\nSMU has been coming apart. The starting center and the top running back are headed to the transfer portal, along with others. Quarterback Kevin Jennings hurt both ankles against Notre Dame. He's back at practice and he wants to play, but he'd be doing it without a lot of his help.\n\nUCLA doesn't need to get fancy. Hand it to running back Wayne Knight, play defense, and make SMU drive the whole field.\n\nWe usually get in and out early. This time I want all four quarters, because the team with more healthy bodies should look better as the day goes on.",
+ "angle": "### How the game plays\n\nUCLA is **10-3** against the spread this season. SMU is **3-7-2**.\n\nThe number is 7.5, and the Bruins have won by 8 or more in **9 of 13** games. SMU's last three losses were by 42, 21 and 1.\n\n### Where the money went\n\nUCLA opened at -4.5. It's -7.5 now, and we can still get even money.\n\n### What's working against us\n\nWe're late to this number, and 7.5 is on the wrong side of a touchdown. UCLA is 1-3 against the spread in its last four and lost to USC by 35. SMU was only beaten by 8 or more in 3 of 12 games. If Jennings is close to healthy, he can keep the Mustangs in it.",
  "bets": [
   {
-   "seg": "1h",
-   "mk": "total",
-   "side": "under",
-   "line": 24.5,
-   "price": -125,
+   "seg": "game",
+   "mk": "ats",
+   "side": "home",
+   "line": -7.5,
+   "price": 100,
    "u": 1
   }
  ],
@@ -33,15 +33,15 @@
  "pin": false,
  "team_pages": true,
  "published": null,
- "updated": "2026-12-28T15:58:49Z",
+ "updated": "2026-12-29T14:28:22Z",
  "drafted": {
   "model": "claude-opus-5-6",
-  "at": "2026-12-28T15:58:49Z",
+  "at": "2026-12-29T14:28:22Z",
   "bets": [
    {
-    "seg": "1h",
-    "mk": "total",
-    "side": "under"
+    "seg": "game",
+    "mk": "ats",
+    "side": "home"
    }
   ]
  }
