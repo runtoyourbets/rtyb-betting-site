@@ -266,7 +266,7 @@
    },
    {
     "label": "NBA · Orlando Magic at Charlotte Hornets · 7:00 PM ET",
-    "trends": 8,
+    "trends": 7,
     "value": "nba:401910212"
    },
    {
@@ -536,7 +536,7 @@
    },
    {
     "label": "NBA · Houston Rockets at Los Angeles Lakers · 10:30 PM ET",
-    "trends": 20,
+    "trends": 18,
     "value": "nba:401910219"
    }
   ],
@@ -577,7 +577,7 @@
    },
    {
     "label": "Orlando Magic at Charlotte Hornets · 7:00 PM ET",
-    "trends": 8,
+    "trends": 7,
     "value": "nba:401910212"
    },
    {
@@ -607,7 +607,7 @@
    },
    {
     "label": "Houston Rockets at Los Angeles Lakers · 10:30 PM ET",
-    "trends": 20,
+    "trends": 18,
     "value": "nba:401910219"
    }
   ],
