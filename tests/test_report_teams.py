@@ -31,6 +31,13 @@ class ReportTeamsTest(unittest.TestCase):
                 self.assertEqual(z['n'], r['a']['m'][k]['n'] + r['b']['m'][k]['n'])
                 self.assertEqual(z['g'], report_card.letter(z['roi']))
 
+    def test_bounce(self):
+        for way in ('up', 'down'):
+            for r in report_teams.bounce_rows(self.d, way):
+                self.assertTrue(all(0 < r[k] < 100 for k in ('a', 'b', 'exp', 'be')), r)
+                z = (r['a'] + r['b']) / 2   # the estimate always sits closer to normal than the season so far
+                self.assertTrue(r['exp'] > z if way == 'up' else r['exp'] < z, r)
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -210,6 +210,75 @@ def facts_block(d, root):
     return f'<div class="rc-facts rg-facts">{li}</div>' if li else ''
 
 
+# [[bounce]] (Chris, Dec 29: "this is who we expect to bounce back"): how much of a team's distance from the price carried over from games
+# 1-42 to the rest of the season, 2024-25 and 2025-26 (63 team seasons; both to score: 32, 2025-26 only). 0 = all of it goes away.
+CARRY = {('1p', 'ml'): 0.13, ('1p', 'over'): 0.12, ('1p', 'btts'): 0.14, ('game', 'ml'): 0.33, ('game', 'ats'): 0.18, ('game', 'over'): 0.02,
+         ('game', 'tt'): 0.11}
+BET = {('1p', 'ml'): '1st Period moneyline', ('1p', 'over'): '1st Period Over 1.5', ('1p', 'btts'): '1st Period both teams score',
+       ('game', 'ml'): 'Moneyline', ('game', 'ats'): 'Puck line', ('game', 'over'): 'Game Over', ('game', 'tt'): 'Team total Over'}
+
+# the teams on each card (sport, season): bad or great in one market through both of the first two quarters. Kept here, not in the
+# recap's file: a save in admin keeps only the fields it knows.
+BOUNCE = {('nhl', 2026): {
+    'up': [('SJ', '1p', 'ml'), ('VAN', 'game', 'tt'), ('NSH', 'game', 'over'),
+           ('PIT', 'game', 'tt'), ('NYR', '1p', 'btts'), ('EDM', '1p', 'btts'),
+           ('DET', 'game', 'ml'), ('TOR', 'game', 'ml')],
+    'down': [('SEA', '1p', 'over'), ('BOS', '1p', 'over'), ('ANH', '1p', 'over'),
+           ('MTL', '1p', 'ml'), ('CAR', 'game', 'ml'), ('EDM', 'game', 'ml')]}}
+
+
+def _chance(p):
+    return 100 / (p + 100) if p > 0 else -p / (-p + 100)
+
+
+def rate(g, k, mk):
+    """{won, n, pct, exp (the no-vig chance), be (the win rate the average price needs)} for one team's bets in one market."""
+    import recaps
+    w = n = 0
+    exp, need = [], []
+    for x, side in g:
+        i, opp = (0, 'home') if side == 'away' else (1, 'away')
+        f, j, name = {'ml': ('su', i, 'ml'), 'ats': ('ats', i, 'ats'), 'over': ('tot', 0, 'total'), 'btts': ('btts', 0, 'btts'), 'tt': ('tt', 2 * i, 'tt')}[mk]
+        q = ((recaps._seg(x, k) or {}).get('u') or {}).get(f)
+        o = (((x.get('fo') if k == 'game' else x.get('odds')) or {}).get(k) or {}).get(name) or {}
+        if mk == 'ml':
+            a, b = o.get(side), o.get(opp)
+        elif mk == 'ats':
+            a, b = (o.get(side) or {}).get('price'), (o.get(opp) or {}).get('price')
+        elif mk == 'tt':
+            a, b = (o.get(side) or {}).get('over'), (o.get(side) or {}).get('under')
+        else:
+            a, b = (o.get('yes'), o.get('no')) if mk == 'btts' else (o.get('over'), o.get('under'))
+        if not q or a is None or b is None:
+            continue
+        need.append(_chance(a))
+        if q[j]:   # a push has no winner
+            n, w = n + 1, w + (q[j] > 0)
+            exp.append(_chance(a) / (_chance(a) + _chance(b)))
+    return {'w': w, 'n': n, 'pct': 100 * w / n if n else None, 'exp': 100 * sum(exp) / n if n else None, 'be': 100 * sum(need) / len(need) if need else None}
+
+
+def bounce_rows(d, way):
+    """The card's BOUNCE list with each one's first stretch, since, expected and needed %."""
+    import recaps
+    by, first, out = games(d), _cfg(d)['first'], []
+    for t, k, mk in BOUNCE.get(((recaps._sp(d) or {}).get('key'), d.get('season')), {}).get(way, []):
+        a, b, z = rate(by[t][:first], k, mk), rate(by[t][first:], k, mk), rate(by[t], k, mk)
+        out.append({'t': t, 'bet': BET[k, mk], 'a': a['pct'], 'b': b['pct'], 'exp': z['exp'] + CARRY[k, mk] * (z['pct'] - z['exp']), 'be': z['be']})
+    return out
+
+
+def bounce_block(d, root, way):
+    import recaps
+    S, first = recaps._sport_obj(d), _cfg(d)['first']
+    p = lambda v: '-' if v is None else f'{v:.0f}%'
+    tr = ''.join(f'<tr><th scope="row">{recaps._who(S, r["t"], root, 22)}<span class="rg-bet">{r["bet"]}</span></th><td>{p(r["a"])}</td><td>{p(r["b"])}</td>'
+                 f'<td>{p(r["exp"])}</td><td>{p(r["be"])}</td></tr>' for r in bounce_rows(d, way))
+    return (f'<table class="rc-tab rg-bn"><thead><tr><th scope="col">{"Due to bounce back" if way == "up" else "Due to cool off"}</th>'
+            f'<th scope="col">First {first}</th><th scope="col">Since</th><th scope="col">Expect</th><th scope="col">Needs</th></tr></thead><tbody>{tr}</tbody></table>'
+            '<p class="rc-note">Expect: our estimate for the rest of the season. Needs: the win rate that breaks even at the average price so far.</p>')
+
+
 def dress(html, d, root):
     """"### Oilers" draws the team's logo, name and overall grade; the first mention of each team in a section links to its page."""
     import re
@@ -246,7 +315,8 @@ def dress(html, d, root):
     return ''.join(out)
 
 
-BLOCKS = {'teamgrades': grades_block, 'movers': movers_block, 'teamtotals': totals_block, 'goalies': goalies_block, 'teamfacts': facts_block,
+BLOCKS = {'bounceup': lambda d, r: bounce_block(d, r, 'up'), 'bouncedown': lambda d, r: bounce_block(d, r, 'down'),
+          'teamgrades': grades_block, 'movers': movers_block, 'teamtotals': totals_block, 'goalies': goalies_block, 'teamfacts': facts_block,
           'teamhonor': lambda d, r: roll_block(d, r, True), 'teamdetention': lambda d, r: roll_block(d, r, False)}
 
 

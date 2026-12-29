@@ -947,7 +947,9 @@ the Results rows read SU: Faves-Dogs, SU: Home-Away (every recap).
 NHL Midseason (Chris, Dec 28: "something similar to NCAAB"; scripts/report_teams.py, tests/test_report_teams.py; NBA Midseason next, one more
 entry in CFG): every team graded on the 1st Period moneyline, the moneyline and the puck line, then Overall; first 21 games against every game
 since. Blocks: [[teamgrades]] (Overall | a pill per market, % | Units, 10 then 10 more), [[movers]] (most improved / fell the most), [[teamtotals]],
-[[goalies]] (12+ starts), [[teamhonor]], [[teamdetention]], [[teamfacts]]. Totals never count toward a grade. Its numbers in the text are typed:
+[[goalies]] (12+ starts), [[teamhonor]], [[teamdetention]], [[teamfacts]]. [[bounceup]] / [[bouncedown]] (Chris, Dec 29: "who we expect
+to bounce back"): the teams in report_teams.BOUNCE, bad or great in one market through both of the first two quarters: First 21, Since, Expect (the price
+plus CARRY, how much carried over in 2024-25 and 2025-26) and Needs (break-even at the average price). Grade both lists after game 63. Totals never count toward a grade. Its numbers in the text are typed:
 recheck them against `end` the morning it goes live.
 Delete in admin (Chris, Dec 27: "I need to be able to delete old ones we didn't publish"; Worker /bestbets/delete and /recaps/delete,
 tests/test_admin_delete.py): only a draft that was never published, two clicks; Best Bets has an Old drafts pill (games before

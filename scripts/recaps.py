@@ -1120,7 +1120,7 @@ def body_html(d, root):
         elif part in ('confgrades_power', 'confgrades_mid', 'topten_power', 'topten_mid', 'runshoot', 'superlatives', 'honorroll', 'detention'):
             import report_card   # College Basketball's report card (Chris, Dec 27)
             out.append(report_card.block(part, d, root))
-        elif part in ('teamgrades', 'movers', 'teamtotals', 'goalies', 'teamfacts', 'teamhonor', 'teamdetention'):
+        elif part in ('bounceup', 'bouncedown', 'teamgrades', 'movers', 'teamtotals', 'goalies', 'teamfacts', 'teamhonor', 'teamdetention'):
             import report_teams   # the midseason report cards by team (Chris, Dec 28): NHL first
             out.append(report_teams.block(part, d, root))
         elif part == 'links':
