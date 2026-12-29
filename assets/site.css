@@ -4752,6 +4752,9 @@
   .rg-D, .rg-F { color: var(--bad); }
   .rg-n, .rg-s { color: var(--text-muted); }
   .rc-tab.rg-tab td { text-align: center; }
+  .rg-bn .rg-bet { display: block; margin-top: 2px; font-size: var(--fs-price); font-weight: var(--fw-body); color: var(--text-muted); }
+  .rg-bn .rg-rec { color: var(--text-muted); }
+  @media (max-width: 640px) { .rc-body .rg-bn thead th { white-space: normal; } .rg-bn .nw { white-space: nowrap; } .rg-bn .rg-rec { display: block; font-size: var(--fs-price); } }
   .rg-tab thead th:not(:first-child) { text-align: center; }
   .rg-conf:has([data-rcs$="-all"][aria-pressed="true"]) .rc-vt { display: none; }   /* Overall is grades only: nothing to switch */
   .rg-tab .rg-uc { display: none; }
@@ -4852,7 +4855,9 @@
   .rc-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--cell-gap); margin: 12px 0 8px; }
   .rc-fact { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; background: var(--cell); border-radius: var(--cell-radius); }
   .rc-ft2 { font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); line-height: 1.5; color: var(--text); }
-  .rc-ft2 b { font-weight: var(--fw-title); color: var(--gold); }
+  .rc-ft2 b, .rg-big b { font-weight: var(--fw-title); color: var(--chip-gold-text); }   /* light mode: dark ink, never gold (Chris, Dec 29) */
+  .rg-big { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; font-family: var(--ff-body); font-size: var(--fs-section); color: var(--text); }
+  .rc-tab.rg-rolls.rg-good { border-color: var(--win-line); } .rc-tab.rg-rolls.rg-bad { border-color: var(--loss-line); }
   .rc-body .rc-tab td { white-space: nowrap; }
   @media (max-width: 760px) { .rc-combos, .rc-facts { grid-template-columns: 1fr 1fr; } .rc-dow, .rc-po { display: block; overflow-x: auto; } }
   /* Recaps in gold (Chris, Dec 22: "too much purple"; the team links stay purple): the H1 and the section headings.
