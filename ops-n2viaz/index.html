@@ -96,17 +96,30 @@
   .back-link:hover { text-decoration: underline; }
   .seg-tabs { display: flex; gap: 6px; margin-top: 14px; flex-wrap: wrap; }
   /* Members tab */
-  /* New sign-ups (Chris, Dec 29): today first, the last 7 days, tap a day for its list */
+  /* New sign-ups (Chris, Dec 29): Daily | Weekly | Monthly like the Due Factor, Free and Premium columns, the best one marked; tap a row for its list */
   .mb-new { margin-top: 14px; background: var(--panel-2); border: 1px solid var(--border-soft); border-radius: 10px; padding: 14px; }
   .mb-new h3 { margin: 0; font-size: 1rem; }
   .mb-new-top { display: flex; align-items: baseline; gap: 10px; margin-top: 6px; flex-wrap: wrap; }
   .mb-new-n { font-size: 2.2rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
   .mb-new-s { font-size: 0.82rem; color: var(--text-muted); }
-  .mb-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin-top: 12px; }
-  .mb-day { text-transform: none; letter-spacing: 0; font-weight: 400; font-family: inherit; background: transparent; color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 6px 2px; cursor: pointer; text-align: center; min-width: 0; }
-  .mb-day span { display: block; font-size: 0.7rem; color: var(--text-muted); }
-  .mb-day b { display: block; font-size: 1.05rem; font-weight: 600; font-variant-numeric: tabular-nums; }
-  .mb-day[aria-pressed="true"] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, transparent); }
+  .mb-best { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+  .mb-best div { border: 1px solid var(--border-soft); border-radius: 8px; padding: 8px 10px; min-width: 0; }
+  .mb-best span { display: block; font-size: 0.75rem; color: var(--text-muted); }
+  .mb-best b { display: block; font-size: 0.95rem; font-weight: 600; }
+  .mb-sv { display: table; width: 100%; border-collapse: separate; border-spacing: 0 4px; margin-top: 8px; table-layout: fixed; }
+  .mb-sv th { font-size: 0.75rem; font-weight: 600; color: var(--text-muted); text-align: center; padding: 2px 4px; }
+  .mb-sv th:first-child { width: 46%; text-align: left; }
+  .mb-sv td { text-align: center; padding: 9px 4px; background: var(--panel); border: solid var(--border-soft); border-width: 1px 0; font-variant-numeric: tabular-nums; cursor: pointer; }
+  .mb-sv td:first-child { text-align: left; padding-left: 10px; border-left-width: 1px; border-radius: 8px 0 0 8px; }
+  .mb-sv td:last-child { border-right-width: 1px; border-radius: 0 8px 8px 0; }
+  .mb-sv td button { all: unset; cursor: pointer; }
+  .mb-sv td button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  .mb-sv tr.zero td { color: var(--text-muted); }
+  .mb-sv tr.best td { border-color: var(--gold); background: color-mix(in srgb, var(--gold) 14%, var(--panel)); }
+  .mb-sv tr.on td { border-color: var(--accent); }
+  .mb-bt { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px; background: var(--gold); color: #0B0F15; font-size: 0.7rem; font-weight: 600; white-space: nowrap; }
+  @media (max-width: 480px) { .mb-new .seg-tabs button { padding: 6px 9px; } .mb-best div { padding: 8px; } }
+  .mb-new h4 { margin: 14px 0 0; font-size: 0.92rem; font-weight: 600; }
   .mb-new-list { list-style: none; margin: 12px 0 0; padding: 0; }
   .mb-new-list li { border-top: 1px solid var(--border-soft); }
   .mb-new-list button { text-transform: none; letter-spacing: 0; font-weight: 400; font-family: inherit; font-size: 0.88rem; width: 100%; text-align: left; background: transparent; border: 0; color: var(--text); padding: 9px 2px; cursor: pointer; display: flex; gap: 4px 12px; flex-wrap: wrap; align-items: baseline; }
@@ -4035,40 +4048,78 @@
     var p = mbDay(new Date().toISOString()).split('-');
     return new Date(Date.UTC(+p[0], p[1] - 1, +p[2] - n, 12)).toISOString().slice(0, 10);
   }
-  function mbDayName(day, n, long) {
-    if (n === 0) return 'Today';
-    if (n === 1 && long) return 'Yesterday';
-    return new Date(day + 'T12:00:00Z').toLocaleDateString('en-US', long ? { weekday: 'long', month: 'short', day: 'numeric', timeZone: 'UTC' } : { weekday: 'short', timeZone: 'UTC' });
+  // each day's counts: Free = joined and didn't go Premium that day; Premium = went Premium that day (new, or up from Free)
+  function mbEvents() {
+    var out = [];
+    MB.rows.filter(function(r) { return !mbMe(r); }).forEach(function(r) {
+      var j = mbDay(r.created_at), p = mbPaying(r) ? mbDay(r.premium_since) : '';
+      if (j) out.push({ d: j, k: p === j ? 'premium' : 'free', at: r.created_at, r: r });
+      if (p && p !== j) out.push({ d: p, k: 'premium', at: r.premium_since, r: r, up: true });
+    });
+    return out;
+  }
+  function mbFmt(d, o) { o.timeZone = 'UTC'; return new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', o); }
+  function mbAdd(d, n) { var p = d.split('-'); return new Date(Date.UTC(+p[0], p[1] - 1, +p[2] + n, 12)).toISOString().slice(0, 10); }
+  function mbWeekOf(d) { return mbAdd(d, -((new Date(d + 'T12:00:00Z').getUTCDay() + 6) % 7)); }   // calendar weeks, Monday to Sunday
+  // every day, week or month from the first sign-up to today, newest first
+  function mbPeriods(view, ev) {
+    var today = mbDayBack(0), first = ev.reduce(function(m, e) { return e.d < m ? e.d : m; }, today);
+    var key = view === 'weekly' ? mbWeekOf : view === 'monthly' ? function(d) { return d.slice(0, 7); } : function(d) { return d; };
+    var rows = [], at = {}, d, k;
+    for (d = today; d >= first; d = mbAdd(d, -1)) {
+      k = key(d);
+      if (!at[k]) {
+        at[k] = { k: k, free: 0, premium: 0, ev: [], now: !rows.length };
+        if (view === 'weekly') { var e = mbAdd(k, 6); at[k].label = mbFmt(k, { month: 'short', day: 'numeric' }) + '-' + mbFmt(e, k.slice(0, 7) === e.slice(0, 7) ? { day: 'numeric' } : { month: 'short', day: 'numeric' }); }
+        else if (view === 'monthly') at[k].label = mbFmt(k + '-15', { month: 'long', year: 'numeric' });
+        else at[k].label = k === today ? 'Today' : k === mbDayBack(1) ? 'Yesterday' : mbFmt(k, { weekday: 'short', month: 'short', day: 'numeric' });
+        rows.push(at[k]);
+      }
+    }
+    ev.forEach(function(e) { var x = at[key(e.d)]; if (x) { x[e.k]++; x.ev.push(e); } });
+    return rows;
+  }
+  // the best one: the most Free + Premium, then the most Premium, then the newest
+  function mbTop(rows, f) {
+    f = f || function(x) { return x.free + x.premium; };
+    return rows.reduce(function(b, x) { return f(x) > 0 && (!b || f(x) > f(b) || (f(x) === f(b) && x.premium > b.premium)) ? x : b; }, null);
   }
   function mbNew() {
-    var real = MB.rows.filter(function(r) { return !mbMe(r); }), days = [], n;
-    for (n = 6; n >= 0; n--) days.push({ n: n, d: mbDayBack(n), rows: [] });
-    real.forEach(function(r) { var k = mbDay(r.created_at); days.forEach(function(x) { if (x.d === k) x.rows.push(r); }); });
-    var on = days.filter(function(x) { return x.d === MB.day; })[0] || days[6];
-    var prem = real.filter(function(r) { return mbPaying(r) && mbDay(r.premium_since) === on.d; }).length;
-    var count = function(k) { return on.rows.filter(k).length; };
-    var goog = count(function(r) { return r.provider === 'google'; }), mail = count(function(r) { return r.provider === 'email'; });
-    var bits = [];
-    if (on.rows.length) bits.push(goog + ' Google, ' + mail + ' email');
-    if (on.n === 0) bits.push(days[5].rows.length + ' yesterday');
-    bits.push(prem + ' new Premium');
-    var list = on.rows.slice().sort(function(a, b) { return a.created_at < b.created_at ? 1 : -1; }).map(function(r) {
-      var t = new Date(r.created_at).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' });
-      var st = mbStatus(r);
+    var ev = mbEvents(), view = MB.view || 'daily', rows = mbPeriods(view, ev);
+    var days = view === 'daily' ? rows : mbPeriods('daily', ev), weeks = view === 'weekly' ? rows : mbPeriods('weekly', ev);
+    var best = rows.length > 1 ? mbTop(rows) : null, on = rows.filter(function(x) { return x.k === MB.day; })[0] || rows[0];
+    var lim = MB.svLim || 7, shown = rows.slice(0, lim), llim = MB.evLim || 10;
+    if (best && shown.indexOf(best) < 0) shown = shown.concat([best]);   // an older best stays in sight
+    var tile = function(k, x, v) { return '<div><span>' + k + '</span><b>' + (x ? x.label : '-') + '</b><span>' + (x ? v(x) : '&nbsp;') + '</span></div>'; };
+    var both = function(x) { return x.free + ' Free, ' + x.premium + ' Premium'; };
+    var ups = days[0].ev.filter(function(e) { return e.up; }).length;
+    var evs = on.ev.slice().sort(function(a, b) { return a.at < b.at ? 1 : -1; });
+    var list = evs.slice(0, llim).map(function(e) {
+      var r = e.r, t = new Date(e.at).toLocaleString('en-US', view === 'daily' ? { hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' } : { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' });
       return '<li><button type="button" data-new="' + escapeHtml(r.id) + '"><span class="em">' + escapeHtml(r.email || '-') + '</span><span class="how">' + t + ' ET</span>' +
-        '<span class="how">' + ({ google: 'Google', email: 'Email' }[r.provider] || '-') + (r.confirmed === false ? ', not confirmed' : '') + '</span>' +
-        '<span class="mb-chip' + (st === 'premium' ? ' prem' : '') + '">' + MB_NAMES[st] + '</span></button></li>';
+        '<span class="how">' + (e.up ? 'Upgraded from Free' : ({ google: 'Google', email: 'Email' }[r.provider] || '-') + (r.confirmed === false ? ', not confirmed' : '')) + '</span>' +
+        '<span class="mb-chip' + (e.k === 'premium' ? ' prem' : '') + '">' + (e.k === 'premium' ? 'Premium' : mbStatus(r) === 'comp' ? 'Comp' : 'Free') + '</span></button></li>';
     }).join('');
-    document.getElementById('mbNew').innerHTML = '<h3>New sign-ups: ' + mbDayName(on.d, on.n, true) + '</h3>' +
-      '<div class="mb-new-top"><span class="mb-new-n">' + on.rows.length + '</span><span class="mb-new-s">' + bits.join(' &middot; ') + '</span></div>' +
-      '<div class="mb-days" role="group" aria-label="Last 7 days">' + days.map(function(x) {
-        return '<button type="button" class="mb-day" data-day="' + x.d + '" aria-pressed="' + (x === on) + '"><span>' + mbDayName(x.d, x.n) + '</span><b>' + x.rows.length + '</b></button>';
-      }).join('') + '</div>' +
-      (list ? '<ul class="mb-new-list">' + list + '</ul>' : '<p class="mb-new-none">No sign-ups ' + (on.n === 0 ? 'yet today' : 'that day') + '.</p>');
+    document.getElementById('mbNew').innerHTML = '<h3>New sign-ups</h3>' +
+      '<div class="mb-new-top"><span class="mb-new-n">' + (days[0].ev.length - ups) + '</span><span class="mb-new-s">today &middot; ' + both(days[0]) + (ups ? ' (' + ups + ' upgraded from Free)' : '') + '</span></div>' +
+      '<div class="mb-best">' + tile('Best day', mbTop(days), both) + tile('Best week', mbTop(weeks), both) + tile('Best Premium day', mbTop(days, function(x) { return x.premium; }), function(x) { return x.premium + ' Premium'; }) + '</div>' +
+      '<div class="seg-tabs" role="group" aria-label="Show sign-ups by">' + [['daily', 'Daily'], ['weekly', 'Weekly'], ['monthly', 'Monthly']].map(function(v) {
+        return '<button type="button" data-view="' + v[0] + '" aria-pressed="' + (v[0] === view) + '">' + v[1] + '</button>'; }).join('') + '</div>' +
+      '<table class="mb-sv"><thead><tr><th>' + { daily: 'Day', weekly: 'Week', monthly: 'Month' }[view] + '</th><th>Free</th><th>Premium</th></tr></thead><tbody>' + shown.map(function(x) {
+        return '<tr data-day="' + x.k + '" class="' + (x === best ? 'best ' : '') + (x === on ? 'on ' : '') + (x.free + x.premium ? '' : 'zero') + '"><td><button type="button" aria-pressed="' + (x === on) + '">' + x.label + (x.now && view !== 'daily' ? ' so far' : '') + '</button>' +
+          (x === best ? '<span class="mb-bt">Best</span>' : '') + '</td><td>' + x.free + '</td><td>' + x.premium + '</td></tr>';
+      }).join('') + '</tbody></table>' +
+      (rows.length > lim ? '<button type="button" class="bb-link" data-svmore>Show more</button>' : '') +
+      '<h4>' + on.label + '</h4>' +
+      (list ? '<ul class="mb-new-list">' + list + '</ul>' : '<p class="mb-new-none">No sign-ups' + (on.now ? ' yet' : '') + '.</p>') +
+      (evs.length > llim ? '<button type="button" class="bb-link" data-evmore>Show all ' + evs.length + '</button>' : '');
   }
   document.getElementById('mbNew').addEventListener('click', function(e) {
-    var d = e.target.closest('[data-day]'), m = e.target.closest('[data-new]');
-    if (d) { MB.day = d.getAttribute('data-day') === mbDayBack(0) ? '' : d.getAttribute('data-day'); mbNew(); return; }
+    var d = e.target.closest('[data-day]'), m = e.target.closest('[data-new]'), v = e.target.closest('[data-view]');
+    if (v) { MB.view = v.getAttribute('data-view'); MB.day = ''; MB.svLim = 7; MB.evLim = 10; mbNew(); return; }
+    if (e.target.closest('[data-svmore]')) { MB.svLim = (MB.svLim || 7) + 14; mbNew(); return; }
+    if (e.target.closest('[data-evmore]')) { MB.evLim = 1e6; mbNew(); return; }
+    if (d) { MB.day = d.getAttribute('data-day'); MB.evLim = 10; mbNew(); return; }
     if (!m) return;   // a name opens that member in the table below
     var id = m.getAttribute('data-new'), r = MB.rows.filter(function(x) { return x.id === id; })[0]; if (!r) return;
     MB.plan = mbStatus(r); MB.open = id;
