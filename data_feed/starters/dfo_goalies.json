@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-29T18:24Z",
+ "fetched": "2026-12-29T18:54Z",
  "days": {
   "2026-12-29": [
    {
@@ -127,15 +127,15 @@
     "start": "2026-12-30T02:00:00.000Z",
     "ag": {
      "name": "Connor Hellebuyck",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "likely",
+     "news": "Hellebuyck is in the starter's crease at New Jersey's morning skate on Tuesday.",
+     "src": "Amanda Stein"
     },
     "hg": {
      "name": "Karel Vejmelka",
-     "status": "likely",
-     "news": "Vejmelka was the first goalie off the ice at Utah's morning skate on Tuesday.",
-     "src": "Brogan Houston"
+     "status": "confirmed",
+     "news": "Vejmelka will start vs. New Jersey on Tuesday.",
+     "src": "Cole Bagley"
     }
    },
    {
@@ -161,9 +161,9 @@
     "start": "2026-12-30T02:40:00.000Z",
     "ag": {
      "name": "Dan Vladar",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Vladar will start at Seattle on Tuesday.",
+     "src": "Kevin Kurz"
     },
     "hg": {
      "name": "Philipp Grubauer",
@@ -184,9 +184,9 @@
     },
     "hg": {
      "name": "Lukas Dostal",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Dostal will start vs. Toronto on Tuesday.",
+     "src": "Zach Cavanagh"
     }
    }
   ],
