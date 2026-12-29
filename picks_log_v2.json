@@ -27095,6 +27095,61 @@
    "tier": "A",
    "units": 0.9091
   },
+  "ncaab|401921092|game|total|lo": {
+   "against": 0,
+   "agree": 5,
+   "align": "Aligned",
+   "away": "coppin-state-eagles",
+   "close": {
+    "line": 133.5,
+    "price": -109
+   },
+   "clv": -0.0023,
+   "clv_line": 2.5,
+   "date": "2026-12-29",
+   "evidence": [
+    "E1",
+    "E4",
+    "E1",
+    "E3",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 7,
+   "game": "401921092",
+   "home": "umbc-retrievers",
+   "id": "ncaab|401921092|game|total|lo",
+   "line": 136.0,
+   "lines": [
+    "UMBC GAME total, season badge 85% (11-2) +8.29u",
+    "UMBC GAME total, 7 straight U",
+    "COPP GAME total, leans U 9 of 14"
+   ],
+   "mkt": "total",
+   "net": 7,
+   "other": null,
+   "pick": "Game Under 136",
+   "posted": "2026-12-29T05:06Z",
+   "price": -110,
+   "says": [
+    "UMBC has gone Under in 11 of 13 this season (85%).",
+    "UMBC has gone Under in 7 straight games.",
+    "COPP has gone Under in 9 of 14 this season.",
+    "Matchup: both teams lean Under (Lockdown).",
+    "UMBC has gone Under in 9 of its last 10 (90%)."
+   ],
+   "seg": "game",
+   "sel": "lo",
+   "sport": "ncaab",
+   "start": "2026-12-29T23:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "A"
+  },
   "ncaab|401921099|game|ats|home": {
    "against": 1,
    "agree": 3,

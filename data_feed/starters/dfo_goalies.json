@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-29T22:47Z",
+ "fetched": "2026-12-29T23:07Z",
  "days": {
   "2026-12-29": [
    {
@@ -25,9 +25,9 @@
     "start": "2026-12-30T00:00:00.000Z",
     "ag": {
      "name": "Daniil Tarasov",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Tarasov will start in New York on Tuesday.",
+     "src": "Helene St. James"
     },
     "hg": {
      "name": "Dylan Garand",
@@ -93,9 +93,9 @@
     "start": "2026-12-30T01:00:00.000Z",
     "ag": {
      "name": "Eric Comrie",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Comrie will start in Calgary on Tuesday.",
+     "src": "Curtis Pashelka"
     },
     "hg": {
      "name": "Dustin Wolf",

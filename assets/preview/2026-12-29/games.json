@@ -241,7 +241,7 @@
    },
    {
     "label": "NHL · Dallas Stars at Ottawa Senators · 7:00 PM ET",
-    "trends": 7,
+    "trends": 8,
     "value": "nhl:2026020627"
    },
    {
@@ -266,7 +266,7 @@
    },
    {
     "label": "NBA · Orlando Magic at Charlotte Hornets · 7:00 PM ET",
-    "trends": 7,
+    "trends": 8,
     "value": "nba:401910212"
    },
    {
@@ -486,7 +486,7 @@
    },
    {
     "label": "NHL · Toronto Maple Leafs at Anaheim Ducks · 10:00 PM ET",
-    "trends": 4,
+    "trends": 7,
     "value": "nhl:2026020636"
    },
    {
@@ -577,7 +577,7 @@
    },
    {
     "label": "Orlando Magic at Charlotte Hornets · 7:00 PM ET",
-    "trends": 7,
+    "trends": 8,
     "value": "nba:401910212"
    },
    {
@@ -1294,7 +1294,7 @@
    },
    {
     "label": "Dallas Stars at Ottawa Senators · 7:00 PM ET",
-    "trends": 7,
+    "trends": 8,
     "value": "nhl:2026020627"
    },
    {
@@ -1334,7 +1334,7 @@
    },
    {
     "label": "Toronto Maple Leafs at Anaheim Ducks · 10:00 PM ET",
-    "trends": 4,
+    "trends": 7,
     "value": "nhl:2026020636"
    }
   ],
