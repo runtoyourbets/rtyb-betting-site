@@ -16,7 +16,7 @@
   "105": {
    "coverage": {
     "nba": 100,
-    "ncaab": 69,
+    "ncaab": 77,
     "ncaaf": 100,
     "nfl": 100,
     "nhl": 100
@@ -55,7 +55,7 @@
   "121": {
    "coverage": {
     "nba": 100,
-    "ncaab": 44,
+    "ncaab": 63,
     "ncaaf": 100,
     "nfl": 100,
     "nhl": 100
@@ -81,7 +81,7 @@
   "20": {
    "coverage": {
     "nba": 100,
-    "ncaab": 70,
+    "ncaab": 72,
     "ncaaf": 100,
     "nfl": 100,
     "nhl": 100
@@ -133,7 +133,7 @@
   "66": {
    "coverage": {
     "nba": 100,
-    "ncaab": 93,
+    "ncaab": 97,
     "ncaaf": 94,
     "nfl": 100,
     "nhl": 0
@@ -159,7 +159,7 @@
   "89": {
    "coverage": {
     "nba": 100,
-    "ncaab": 80,
+    "ncaab": 96,
     "ncaaf": 94,
     "nfl": 100,
     "nhl": 0

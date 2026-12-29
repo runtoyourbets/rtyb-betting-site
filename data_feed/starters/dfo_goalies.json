@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-29T17:16Z",
+ "fetched": "2026-12-29T17:39Z",
  "days": {
   "2026-12-29": [
    {
@@ -59,9 +59,9 @@
     "start": "2026-12-30T00:00:00.000Z",
     "ag": {
      "name": "Jake Oettinger",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Oettinger will start Tuesday in Ottawa.",
+     "src": "Mike Heika"
     },
     "hg": {
      "name": "Linus Ullmark",
@@ -149,10 +149,10 @@
      "src": null
     },
     "hg": {
-     "name": "Ilya Nabokov",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "name": "Scott Wedgewood",
+     "status": "confirmed",
+     "news": "Wedgewood will start vs. St. Louis on Tuesday.",
+     "src": "Jesse Montano"
     }
    },
    {
