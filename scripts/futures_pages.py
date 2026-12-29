@@ -244,7 +244,7 @@ def updated_txt(doc):
                 late = (datetime.now(front.ET).date() - d.date()).days > STALE_DAYS
                 out.append(f'{book_name(doc, b)} as of {d.strftime("%b ")}{d.day}' + (' (may be out of date)' if late else ''))
             return 'Odds: ' + ', '.join(out)
-        books = ' and '.join((doc.get('books') or {}).values())
+        books = words_and((doc.get('books') or {}).values())
         old = manual_age(doc, datetime.now(front.ET).date()) > STALE_DAYS
         return f'{books} odds as of {when}' + (' (may be out of date)' if old else '')
     try:

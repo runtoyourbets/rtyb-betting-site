@@ -660,8 +660,9 @@ Dec 18 (Chris): the "Your books first" box only on /futures/; sport futures page
 data-fu-books: the setup's books step for a member, Join free for a guest). Phones: once a member has picked books
 (prefs_client futures() sets .fu-mine), every book shows and the table scrolls left and right, the team column pinned.
 
-Dec 29 (Chris: "update that page"): College Baseball has three typed-in books (FanDuel Dec 14, BetOnline Dec 17, BetMGM Dec 29, top 9 only);
-manual files can carry `as_of_by` {book: date}, shown under the table; a typed-in page's "as of" and title date are its newest set's, never
+Dec 29 (Chris: "save this URL"): College Baseball's prices come from Oddschecker, read in Chris's open browser tab
+(https://www.oddschecker.com/us/baseball/college-baseball/college-world-series/winner, saved as `source_url`): DraftKings, BetMGM, Caesars,
+Fanatics (Borgata copies BetMGM: left out; FanDuel is blank there), only teams at +15000 or shorter at any book. Manual files can carry `as_of_by` {book: date}, shown under the table; a typed-in page's "as of" and title date are its newest set's, never
 today's; the best-book lines count only teams 2+ books price. futures_pages.STORY: "What to know for the 2027 season" (update or drop it
 each season).
 
