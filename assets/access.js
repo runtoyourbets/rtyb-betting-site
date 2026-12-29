@@ -1508,6 +1508,8 @@
     if (document.querySelector('[data-plans-page]')) return '';
     if (document.querySelector('[data-fu-hub]')) return 'futures';
     if (document.querySelector('.lm-page') || /\/line-moves\/(?:index\.html)?$/.test(location.pathname)) return 'linemoves';   // /line-moves/ and each sport's (Chris, Dec 21)
+    var lt = document.querySelector('[data-lr-tool]');
+    if (lt) return lt.getAttribute('data-lr-tool');   // the betting tools (Chris, Dec 28)
     if (document.querySelector('.pl-page')) return 'parlays';   // every parlay page and the calculators (Chris, Dec 18)   // the /futures/ index only (Chris, Dec 15)
     var path = location.pathname;
     if (document.getElementById('mx-h2h') || document.getElementById('mx-about')) return 'matchup';

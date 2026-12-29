@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-29T02:23Z",
+ "fetched": "2026-12-29T03:39Z",
  "days": {
   "2026-12-28": [
    {
@@ -20,20 +20,20 @@
     }
    },
    {
-    "away": "DET",
-    "home": "BUF",
+    "away": "NSH",
+    "home": "FLA",
     "start": "2026-12-29T00:00:00.000Z",
     "ag": {
-     "name": "Michal Postava",
+     "name": "Justus Annunen",
      "status": "confirmed",
-     "news": "Postava will start in Buffalo on Monday.",
-     "src": "Jonathan Mills"
+     "news": "Annunen led the Predators onto the ice for warmups.",
+     "src": "@PredsNHL"
     },
     "hg": {
-     "name": "Colten Ellis",
+     "name": "Akira Schmid",
      "status": "confirmed",
-     "news": "Ellis will start vs. Detroit on Monday.",
-     "src": "Paul Hamilton"
+     "news": "Schmid will start vs. Nashville on Monday.",
+     "src": "Jameson Olive"
     }
    },
    {
@@ -54,6 +54,23 @@
     }
    },
    {
+    "away": "SJ",
+    "home": "WPG",
+    "start": "2026-12-29T00:00:00.000Z",
+    "ag": {
+     "name": "Alex Nedeljkovic",
+     "status": "confirmed",
+     "news": "Nedeljkovic will start in Winnipeg on Monday.",
+     "src": "Sheng Peng"
+    },
+    "hg": {
+     "name": "Stuart Skinner",
+     "status": "confirmed",
+     "news": "Skinner will start vs. San Jose on Monday.",
+     "src": "Connor Hrabchak"
+    }
+   },
+   {
     "away": "EDM",
     "home": "WSH",
     "start": "2026-12-29T00:00:00.000Z",
@@ -71,37 +88,20 @@
     }
    },
    {
-    "away": "NSH",
-    "home": "FLA",
+    "away": "DET",
+    "home": "BUF",
     "start": "2026-12-29T00:00:00.000Z",
     "ag": {
-     "name": "Justus Annunen",
+     "name": "Michal Postava",
      "status": "confirmed",
-     "news": "Annunen led the Predators onto the ice for warmups.",
-     "src": "@PredsNHL"
+     "news": "Postava will start in Buffalo on Monday.",
+     "src": "Jonathan Mills"
     },
     "hg": {
-     "name": "Akira Schmid",
+     "name": "Colten Ellis",
      "status": "confirmed",
-     "news": "Schmid will start vs. Nashville on Monday.",
-     "src": "Jameson Olive"
-    }
-   },
-   {
-    "away": "SJ",
-    "home": "WPG",
-    "start": "2026-12-29T00:00:00.000Z",
-    "ag": {
-     "name": "Alex Nedeljkovic",
-     "status": "confirmed",
-     "news": "Nedeljkovic will start in Winnipeg on Monday.",
-     "src": "Sheng Peng"
-    },
-    "hg": {
-     "name": "Stuart Skinner",
-     "status": "confirmed",
-     "news": "Skinner will start vs. San Jose on Monday.",
-     "src": "Connor Hrabchak"
+     "news": "Ellis will start vs. Detroit on Monday.",
+     "src": "Paul Hamilton"
     }
    },
    {

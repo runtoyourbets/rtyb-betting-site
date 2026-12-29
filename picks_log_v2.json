@@ -12424,14 +12424,15 @@
    "sel": "lo",
    "sport": "nba",
    "start": "2026-12-29T00:30Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Hot",
     "Due",
     "Road Weary"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.9259
   },
   "nba|401910208|1q|total|lo": {
    "against": 0,
@@ -12540,6 +12541,59 @@
     "Rider",
     "Hot",
     "Due"
+   ],
+   "tier": "B"
+  },
+  "nba|401910210|game|total|lo": {
+   "against": 0,
+   "agree": 4,
+   "align": "Aligned",
+   "away": "min",
+   "close": {
+    "line": 229.5,
+    "price": -105
+   },
+   "clv": 0.0,
+   "clv_line": 0.0,
+   "date": "2026-12-28",
+   "evidence": [
+    "E5",
+    "E4",
+    "E1",
+    "E6"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401910210",
+   "home": "den",
+   "id": "nba|401910210|game|total|lo",
+   "line": 229.5,
+   "lines": [
+    "League: Under: divisional games 59% (55-39) +12.33u",
+    "MIN GAME total, 3 straight U",
+    "DEN GAME total, leans U 19 of 30"
+   ],
+   "mkt": "total",
+   "net": 5,
+   "other": null,
+   "pick": "Game Under 229.5",
+   "posted": "2026-12-28T07:18Z",
+   "price": -105,
+   "says": [
+    "League trend: divisional games have gone Under, 55-39 (59%) this season.",
+    "DEN has gone Under in 19 of 30 this season.",
+    "MIN has gone Under in 3 straight games.",
+    "DEN has gone Over in just 1 of 8 when the opponent is on the 2nd night of a back-to-back."
+   ],
+   "seg": "game",
+   "sel": "lo",
+   "sport": "nba",
+   "start": "2026-12-29T03:30Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Rider",
+    "Fresh"
    ],
    "tier": "B"
   },
@@ -21657,14 +21711,15 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-29T00:30Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Plus",
     "Hot",
     "Road Weary"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 1.0
   },
   "ncaab|401917957|1h|total|lo": {
    "against": 2,
@@ -58079,12 +58134,13 @@
    "sel": "tie",
    "sport": "nhl",
    "start": "2026-12-29T00:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Plus",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 1.7
   },
   "nhl|2026020620|1p|total|hi": {
    "against": 0,
@@ -58131,13 +58187,14 @@
    "sel": "hi",
    "sport": "nhl",
    "start": "2026-12-29T00:00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Over",
     "Rider",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nhl|2026020620|game|ml|home": {
    "against": 1,
@@ -58187,14 +58244,15 @@
    "sel": "home",
    "sport": "nhl",
    "start": "2026-12-29T00:00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Rider",
     "Hot",
     "Due"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "nhl|2026020621|1p|btts|lo": {
    "against": 0,
@@ -58240,14 +58298,15 @@
    "sel": "lo",
    "sport": "nhl",
    "start": "2026-12-29T00:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Rider",
     "Hot",
     "Road Weary"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.5263
   },
   "nhl|2026020621|1p|total|hi": {
    "against": 1,
@@ -58298,12 +58357,13 @@
    "sel": "hi",
    "sport": "nhl",
    "start": "2026-12-29T00:00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Over",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nhl|2026020621|game|total|lo": {
    "against": 0,
@@ -58350,14 +58410,15 @@
    "sel": "lo",
    "sport": "nhl",
    "start": "2026-12-29T00:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Rider",
     "Hot",
     "Road Weary"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.8333
   },
   "nhl|2026020622|1p|btts|lo": {
    "against": 1,
@@ -58405,13 +58466,14 @@
    "sel": "lo",
    "sport": "nhl",
    "start": "2026-12-29T00:00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Under",
     "Hot",
     "Road Weary"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nhl|2026020622|1p|ml3|tie": {
    "against": 0,
@@ -58457,12 +58519,13 @@
    "sel": "tie",
    "sport": "nhl",
    "start": "2026-12-29T00:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Plus",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 1.65
   },
   "nhl|2026020623|1p|ml3|tie": {
    "against": 0,
@@ -58505,12 +58568,13 @@
    "sel": "tie",
    "sport": "nhl",
    "start": "2026-12-29T00:00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Plus",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nhl|2026020623|1p|ml|home": {
    "against": 0,
@@ -58560,14 +58624,15 @@
    "sel": "home",
    "sport": "nhl",
    "start": "2026-12-29T00:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Hot",
     "Due",
     "Home Cooking"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.625
   },
   "nhl|2026020624|1p|ml|home": {
    "against": 0,
@@ -58615,14 +58680,15 @@
    "sel": "home",
    "sport": "nhl",
    "start": "2026-12-29T00:00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Hot",
     "Due",
     "Road Weary"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "nhl|2026020625|1p|ml|away": {
    "against": 0,

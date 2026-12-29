@@ -115,9 +115,13 @@ Key facts:
 
 ## Betting tools
 
-- [Let It Ride calculator](https://runtoyourbets.com/let-it-ride/): what a bet becomes when every win rolls into the next one, with house limits and real team streaks
+- [Betting tools](https://runtoyourbets.com/betting-tools/): every calculator in one place
+- [Let It Ride calculator](https://runtoyourbets.com/betting-tools/let-it-ride/): what a bet becomes when every win rolls into the next one, with house limits and real team streaks
 - [Sudden Death calculator](https://runtoyourbets.com/futures/sudden-death/): take the future or roll the moneyline: every team in the NFL playoffs, the College Football Playoff and March Madness
-- [Bet size simulator](https://runtoyourbets.com/bet-size-simulator/): flat betting, Martingale, Fibonacci and Paroli compared on real seasons or your own numbers
+- [Bet size simulator](https://runtoyourbets.com/betting-tools/bet-size-simulator/): flat betting, Martingale, Fibonacci and Paroli compared on real seasons or your own numbers
+- [Martingale calculator](https://runtoyourbets.com/betting-tools/martingale-calculator/): the next bet after every win or loss, and how it did on every team this season
+- [Fibonacci calculator](https://runtoyourbets.com/betting-tools/fibonacci-calculator/): the next bet after every win or loss, and how it did on every team this season
+- [Paroli calculator](https://runtoyourbets.com/betting-tools/paroli-calculator/): the next bet after every win or loss, and how it did on every team this season
 
 ## Best Bets
 
