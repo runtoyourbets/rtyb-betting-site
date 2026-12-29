@@ -246,7 +246,7 @@
    },
    {
     "label": "NHL · Detroit Red Wings at New York Rangers · 7:00 PM ET",
-    "trends": 12,
+    "trends": 11,
     "value": "nhl:2026020629"
    },
    {
@@ -286,7 +286,7 @@
    },
    {
     "label": "NCAAB · Marist at Mount St. Mary's · 7:00 PM ET",
-    "trends": 6,
+    "trends": 8,
     "value": "ncaab:401920929"
    },
    {
@@ -441,7 +441,7 @@
    },
    {
     "label": "NHL · New Jersey Devils at Utah Mammoth · 9:00 PM ET",
-    "trends": 13,
+    "trends": 10,
     "value": "nhl:2026020634"
    },
    {
@@ -496,7 +496,7 @@
    },
    {
     "label": "NBA · Philadelphia 76ers at Sacramento Kings · 10:00 PM ET",
-    "trends": 18,
+    "trends": 19,
     "value": "nba:401910218"
    },
    {
@@ -536,7 +536,7 @@
    },
    {
     "label": "NBA · Houston Rockets at Los Angeles Lakers · 10:30 PM ET",
-    "trends": 19,
+    "trends": 20,
     "value": "nba:401910219"
    }
   ],
@@ -602,12 +602,12 @@
    },
    {
     "label": "Philadelphia 76ers at Sacramento Kings · 10:00 PM ET",
-    "trends": 18,
+    "trends": 19,
     "value": "nba:401910218"
    },
    {
     "label": "Houston Rockets at Los Angeles Lakers · 10:30 PM ET",
-    "trends": 19,
+    "trends": 20,
     "value": "nba:401910219"
    }
   ],
@@ -815,7 +815,7 @@
    },
    {
     "label": "Marist at Mount St. Mary's · 7:00 PM ET",
-    "trends": 6,
+    "trends": 8,
     "value": "ncaab:401920929"
    },
    {
@@ -1299,7 +1299,7 @@
    },
    {
     "label": "Detroit Red Wings at New York Rangers · 7:00 PM ET",
-    "trends": 12,
+    "trends": 11,
     "value": "nhl:2026020629"
    },
    {
@@ -1319,7 +1319,7 @@
    },
    {
     "label": "New Jersey Devils at Utah Mammoth · 9:00 PM ET",
-    "trends": 13,
+    "trends": 10,
     "value": "nhl:2026020634"
    },
    {
