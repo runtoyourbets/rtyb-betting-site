@@ -1450,7 +1450,7 @@ def write_betting_tools(now_utc):
         if not body:   # no tournament to roll right now: the address goes to Futures
             write_stub(rel, 'futures/')
             continue
-        out = home.page(title, desc, body, status, depth=d, current='futures' if rel == ride_tools.SDC else None).replace('__LOGO_SVG__', LOGO_SVG)
+        out = home.page(title, desc, body, status, depth=d, current='tools:' + rel).replace('__LOGO_SVG__', LOGO_SVG)
         os.makedirs(os.path.join(ROOT, rel), exist_ok=True)
         with open(os.path.join(ROOT, rel, 'index.html'), 'w', encoding='utf-8') as f:
             f.write(out)
@@ -1677,7 +1677,7 @@ def write_parlay_hub(now_utc):
     for rel, (h1, _, sub) in parlay_hub.CALC_PAGES.items():   # the tools' own pages under /parlays/ (Chris, Dec 18)
         d = '../' * rel.count('/')
         cout = home.page(f'{h1} | Run To Your Bets', html_lib.unescape(sub), parlay_hub.calc_page_body(rel, d), status,
-                         depth=d).replace('__LOGO_SVG__', LOGO_SVG)
+                         depth=d, current='tools:' + rel).replace('__LOGO_SVG__', LOGO_SVG)
         os.makedirs(os.path.join(ROOT, rel), exist_ok=True)
         with open(os.path.join(ROOT, rel, 'index.html'), 'w', encoding='utf-8') as f:
             f.write(cout)

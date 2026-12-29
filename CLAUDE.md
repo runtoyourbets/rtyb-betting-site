@@ -686,6 +686,11 @@ flat-betting, max-wager) link them. Don't use "rollover" as a search word: on Go
   numbers in the text are checked by tests/test_ride_tools.py test_systems).
 - RTYB 101 keys letitride, suddendeath, betsize (the simulator and the three systems), parlaycalc, roundrobin ([data-lr-tool]); a Betting
   tools group on /how-to-use/.
+- Nav and hub (Chris, Dec 29: "looks terrible, nav, etc"): Tools in the desktop menu after Stats; a Betting Tools row under it on every
+  tool page, Sudden Death and the three parlay tools included (nav.tools_row, home.page current='tools:' + path), the current page gold,
+  two lines on phones; no tool pills or breadcrumb on the pages. The hub opens on two gold cards built from real games every build
+  (ride_tools.features: the biggest ride still alive this season, last season's Super Bowl champion both ways); Which one do I need? sits
+  beside the FAQ. A new tool page's CSS only reaches the site with a refresh: never commit a built page ahead of its assets/site.css.
 - Next: a public second half calculator (the math only, never the plays or angles), hedge / no-vig / odds converter, and a series-price
   version of Sudden Death for the NBA, NHL and MLB (and college baseball's regionals, super regionals and CWS).
 - The calculators are open to everyone; a real team takes a free account (access.json actions ride-real, [data-lr-real]); a guest

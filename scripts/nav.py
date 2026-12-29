@@ -158,6 +158,22 @@ def _sub_has(key, sp):
     return True   # the Parlays pages' row (Chris, Dec 18: the Picks row, sports to their parlays)
 
 
+TOOLS_ROW = (('', 'All'), ('let-it-ride/', 'Let It Ride'), ('futures/sudden-death/', 'Sudden Death'), ('bet-size-simulator/', 'Bet Size'),
+             ('martingale-calculator/', 'Martingale'), ('fibonacci-calculator/', 'Fibonacci'), ('paroli-calculator/', 'Paroli'),
+             ('parlays/parlay-calculator/', 'Parlay'), ('parlays/round-robin-calculator/', 'Round Robin'), ('parlays/payouts/', 'Payouts'))
+
+
+def tools_row(base, on):
+    """Row 2 on every Betting Tools page (Chris, Dec 29): the hub, then each tool, the current one gold.
+    on: the page's path. Phones: two lines, never a sideways scroll."""
+    links = ''
+    for rel, name in TOOLS_ROW:
+        path = rel if rel.startswith(('futures/', 'parlays/')) else 'betting-tools/' + rel
+        links += f'<a class="hr2-link" href="{base}{path}"{CUR if path == on else ""}>{name}</a>'
+    return (f'<div class="hr2 hr2-tools"><div class="hr2-inner"><a class="hr2-label" href="{base}betting-tools/">Betting Tools</a>'
+            f'<nav class="hr2-links" aria-label="Betting tools">{links}</nav></div></div>')
+
+
 def index_row(base, key, sps):
     """Row 2 on an index page: the section's name, then All and the sports.
     Phones keep only the sports in season (sports.IN_SEASON). Parlays (/parlays/, /parlays/multi-sport/) use the
@@ -218,6 +234,9 @@ def header(base, status, sport=None, section=None, home_href=None, current=None)
     'stats', 'picks')."""
     home_href = home_href or base or './'
     sps = [x[0] for x in status]
+    tool = current[6:] if (current or '').startswith('tools:') else None   # a Betting Tools page: 'tools:' + its path
+    if tool is not None:
+        current = 'tools'
     tab = SECTION_TAB.get(current, current) if current else (SECTION_TAB.get(section) if sport else None)
     desk = ''
     for key, label in sports.MAIN_MENU:
@@ -226,9 +245,11 @@ def header(base, status, sport=None, section=None, home_href=None, current=None)
         else:
             desk += (f'<a class="hn-link{" hn-gold" if key == "picks" else ""}" href="{index_href(base, key)}"'
                      f'{CUR if key == tab else ""}>{esc(label)}</a>')
+    if _built('betting-tools'):   # Chris, Dec 29: a way in from the top menu
+        desk += f'<a class="hn-link" href="{base}betting-tools/"{CUR if tab == "tools" else ""}>Tools</a>'
     phone = ''.join(_phone_sport(base, sp, i) for i, sp in enumerate(sps))
     premium = f'{base}#premium'
-    row2 = sport_row(base, sport, section) if sport else index_row(base, current, sps) if current in INDEX_SECTION or current in PARLAY_ON or current in ODDS_SUB else ''
+    row2 = tools_row(base, tool) if tool is not None else sport_row(base, sport, section) if sport else index_row(base, current, sps) if current in INDEX_SECTION or current in PARLAY_ON or current in ODDS_SUB else ''
     return f'''
 <header class="hn">
   <div class="hn-inner">
