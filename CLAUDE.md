@@ -662,7 +662,7 @@ data-fu-books: the setup's books step for a member, Join free for a guest). Phon
 
 Dec 29 (Chris: "save this URL"): College Baseball's prices come from Oddschecker, read in Chris's open browser tab
 (https://www.oddschecker.com/us/baseball/college-baseball/college-world-series/winner, saved as `source_url`): DraftKings, BetMGM, Caesars,
-Fanatics (Borgata copies BetMGM: left out; FanDuel is blank there), only teams at +15000 or shorter at any book. Manual files can carry `as_of_by` {book: date}, shown under the table; a typed-in page's "as of" and title date are its newest set's, never
+Fanatics (Borgata copies BetMGM: left out; FanDuel is blank there and its site is blocked for Claude: Chris pastes its page with Ctrl+A, Ctrl+C), only teams at +15000 or shorter at any book. Manual files can carry `as_of_by` {book: date}, shown under the table; a typed-in page's "as of" and title date are its newest set's, never
 today's; the best-book lines count only teams 2+ books price. futures_pages.STORY: "What to know for the 2027 season" (update or drop it
 each season).
 

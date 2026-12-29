@@ -1,10 +1,11 @@
 {
- "_note": "Futures odds typed in by hand (Chris, Dec 14): used only while The Odds API has no prices for this sport. Dec 29 (Chris): from Oddschecker, every book the same day; teams at +15000 or shorter at any book. Borgata is left out (the same prices as BetMGM). Update as_of with every new set.",
+ "_note": "Futures odds typed in by hand (Chris, Dec 14): used only while The Odds API has no prices for this sport. Dec 29 (Chris): from Oddschecker, every book the same day; teams at +15000 or shorter at any book. FanDuel from its own page (Chris pasted it). Borgata is left out (the same prices as BetMGM). Update as_of with every new set.",
  "source_url": "https://www.oddschecker.com/us/baseball/college-baseball/college-world-series/winner",
  "as_of": "2026-12-29",
  "title": "College World Series",
  "books": {
   "draftkings": "DraftKings",
+  "fanduel": "FanDuel",
   "betmgm": "BetMGM",
   "williamhill_us": "Caesars",
   "fanatics": "Fanatics"
@@ -14,37 +15,43 @@
    "draftkings": 1000,
    "betmgm": 800,
    "williamhill_us": 900,
-   "fanatics": 900
+   "fanatics": 900,
+   "fanduel": 700
   },
   "LSU Tigers": {
    "draftkings": 1000,
    "betmgm": 800,
    "williamhill_us": 1000,
-   "fanatics": 850
+   "fanatics": 850,
+   "fanduel": 700
   },
   "Texas Longhorns": {
    "draftkings": 1200,
    "betmgm": 1000,
    "williamhill_us": 850,
-   "fanatics": 925
+   "fanatics": 925,
+   "fanduel": 850
   },
   "North Carolina Tar Heels": {
    "draftkings": 950,
    "betmgm": 900,
    "williamhill_us": 1200,
-   "fanatics": 850
+   "fanatics": 850,
+   "fanduel": 850
   },
   "Florida Gators": {
    "draftkings": 1900,
    "betmgm": 1600,
    "williamhill_us": 1500,
-   "fanatics": 1400
+   "fanatics": 1400,
+   "fanduel": 1500
   },
   "Georgia Bulldogs": {
    "draftkings": 1700,
    "betmgm": 2000,
    "williamhill_us": 1200,
-   "fanatics": 1600
+   "fanatics": 1600,
+   "fanduel": 2000
   },
   "Arkansas Razorbacks": {
    "draftkings": 2000,
@@ -56,25 +63,29 @@
    "draftkings": 1800,
    "betmgm": 2000,
    "williamhill_us": 1600,
-   "fanatics": 1600
+   "fanatics": 1600,
+   "fanduel": 2000
   },
   "Tennessee Volunteers": {
    "draftkings": 1800,
    "betmgm": 1600,
    "williamhill_us": 2200,
-   "fanatics": 1100
+   "fanatics": 1100,
+   "fanduel": 950
   },
   "Oklahoma Sooners": {
    "draftkings": 2500,
    "betmgm": 2000,
    "williamhill_us": 2500,
-   "fanatics": 1100
+   "fanatics": 1100,
+   "fanduel": 700
   },
   "Vanderbilt Commodores": {
    "draftkings": 3000,
    "betmgm": 3000,
    "williamhill_us": 2800,
-   "fanatics": 3000
+   "fanatics": 3000,
+   "fanduel": 2500
   },
   "Texas A&M Aggies": {
    "draftkings": 2800,
@@ -86,37 +97,43 @@
    "draftkings": 3000,
    "betmgm": 3500,
    "williamhill_us": 1800,
-   "fanatics": 3500
+   "fanatics": 3500,
+   "fanduel": 3000
   },
   "Georgia Tech Yellow Jackets": {
    "draftkings": 2500,
    "betmgm": 3500,
    "williamhill_us": 2500,
-   "fanatics": 3500
+   "fanatics": 3500,
+   "fanduel": 4000
   },
   "Florida State Seminoles": {
    "draftkings": 2500,
    "betmgm": 3500,
    "williamhill_us": 2200,
-   "fanatics": 3250
+   "fanatics": 3250,
+   "fanduel": 4000
   },
   "UCLA Bruins": {
    "draftkings": 3500,
    "betmgm": 3500,
    "williamhill_us": 3500,
-   "fanatics": 3250
+   "fanatics": 3250,
+   "fanduel": 3000
   },
   "Virginia Cavaliers": {
    "draftkings": 4000,
    "betmgm": 4000,
    "williamhill_us": 3300,
-   "fanatics": 3500
+   "fanatics": 3500,
+   "fanduel": 3000
   },
   "Wake Forest Demon Deacons": {
    "draftkings": 5000,
    "betmgm": 5000,
    "williamhill_us": 4000,
-   "fanatics": 5000
+   "fanatics": 5000,
+   "fanduel": 4000
   },
   "Kentucky Wildcats": {
    "draftkings": 5000,
@@ -128,19 +145,22 @@
    "draftkings": 3500,
    "betmgm": 5000,
    "williamhill_us": 3000,
-   "fanatics": 4750
+   "fanatics": 4750,
+   "fanduel": 6000
   },
   "Oregon State Beavers": {
    "draftkings": 4000,
    "betmgm": 5000,
    "williamhill_us": 4000,
-   "fanatics": 4500
+   "fanatics": 4500,
+   "fanduel": 4000
   },
   "Alabama Crimson Tide": {
    "draftkings": 5000,
    "betmgm": 4000,
    "williamhill_us": 4000,
-   "fanatics": 6000
+   "fanatics": 6000,
+   "fanduel": 8000
   },
   "TCU Horned Frogs": {
    "draftkings": 6500,
@@ -152,55 +172,64 @@
    "draftkings": 5000,
    "betmgm": 6600,
    "williamhill_us": 6000,
-   "fanatics": 7000
+   "fanatics": 7000,
+   "fanduel": 10000
   },
   "Oklahoma State Cowboys": {
    "draftkings": 7500,
    "betmgm": 6000,
    "williamhill_us": 6000,
-   "fanatics": 6000
+   "fanatics": 6000,
+   "fanduel": 4000
   },
   "Clemson Tigers": {
    "draftkings": 7500,
    "betmgm": 6600,
    "williamhill_us": 6000,
-   "fanatics": 7500
+   "fanatics": 7500,
+   "fanduel": 6000
   },
   "Oregon Ducks": {
    "draftkings": 6500,
    "betmgm": 6000,
    "williamhill_us": 5000,
-   "fanatics": 8000
+   "fanatics": 8000,
+   "fanduel": 10000
   },
   "Southern Miss Golden Eagles": {
    "draftkings": 6000,
    "betmgm": 8000,
    "williamhill_us": 7500,
-   "fanatics": 8000
+   "fanatics": 8000,
+   "fanduel": 10000
   },
   "Miami Hurricanes": {
    "draftkings": 6000,
    "betmgm": 6600,
    "williamhill_us": 4500,
-   "fanatics": 8500
+   "fanatics": 8500,
+   "fanduel": 10000
   },
   "USC Trojans": {
    "draftkings": 5000,
    "betmgm": 8000,
    "williamhill_us": 5000,
-   "fanatics": 8500
+   "fanatics": 8500,
+   "fanduel": 15000
   },
   "South Carolina Gamecocks": {
    "draftkings": 9000,
    "betmgm": 8000,
    "williamhill_us": 7500,
-   "fanatics": 7000
+   "fanatics": 7000,
+   "fanduel": 5000
   },
   "Louisville Cardinals": {
    "draftkings": 5000,
    "betmgm": 8000,
    "williamhill_us": 7500,
-   "fanatics": 9000
+   "fanatics": 9000,
+   "fanduel": 25000
   },
   "UCF Knights": {
    "draftkings": 10000,
@@ -212,25 +241,29 @@
    "draftkings": 10000,
    "betmgm": 12500,
    "williamhill_us": 7500,
-   "fanatics": 12000
+   "fanatics": 12000,
+   "fanduel": 10000
   },
   "Nebraska Cornhuskers": {
    "draftkings": 10000,
    "betmgm": 12500,
    "williamhill_us": 10000,
-   "fanatics": 12000
+   "fanatics": 12000,
+   "fanduel": 10000
   },
   "East Carolina Pirates": {
    "draftkings": 10000,
    "betmgm": 12500,
    "williamhill_us": 7500,
-   "fanatics": 14000
+   "fanatics": 14000,
+   "fanduel": 20000
   },
   "Arizona State Sun Devils": {
    "draftkings": 9000,
    "betmgm": 10000,
    "williamhill_us": 7500,
-   "fanatics": 14000
+   "fanatics": 14000,
+   "fanduel": 10000
   },
   "UTSA Roadrunners": {
    "draftkings": 15000,
@@ -242,7 +275,8 @@
    "draftkings": 9000,
    "betmgm": 15000,
    "williamhill_us": 15000,
-   "fanatics": 14000
+   "fanatics": 14000,
+   "fanduel": 20000
   },
   "Virginia Tech Hokies": {
    "draftkings": 15000,
@@ -266,31 +300,36 @@
    "draftkings": 15000,
    "betmgm": 15000,
    "williamhill_us": 20000,
-   "fanatics": 14000
+   "fanatics": 14000,
+   "fanduel": 10000
   },
   "Troy Trojans": {
    "draftkings": 20000,
    "betmgm": 20000,
    "williamhill_us": 15000,
-   "fanatics": 16000
+   "fanatics": 16000,
+   "fanduel": 10000
   },
   "Duke Blue Devils": {
    "draftkings": 15000,
    "betmgm": 20000,
    "williamhill_us": 15000,
-   "fanatics": 18000
+   "fanatics": 18000,
+   "fanduel": 20000
   },
   "Coastal Carolina Chanticleers": {
    "draftkings": 20000,
    "betmgm": 10000,
    "williamhill_us": 15000,
-   "fanatics": 8500
+   "fanatics": 8500,
+   "fanduel": 4000
   },
   "UC Santa Barbara Gauchos": {
    "draftkings": 20000,
    "betmgm": 20000,
    "williamhill_us": 15000,
-   "fanatics": 16000
+   "fanatics": 16000,
+   "fanduel": 10000
   }
  }
 }
