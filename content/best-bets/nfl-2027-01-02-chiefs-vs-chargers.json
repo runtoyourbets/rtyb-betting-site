@@ -27,7 +27,14 @@
   }
  ],
  "bf_off": [],
- "image": null,
+ "image": {
+  "v": "my95ig1m",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "alt": "The Chiefs are playing the Chargers on Saturday night."
+ },
  "go_live": null,
  "show": "kickoff",
  "pin": false,

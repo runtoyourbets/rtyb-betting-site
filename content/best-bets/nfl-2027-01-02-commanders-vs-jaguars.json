@@ -28,7 +28,14 @@
   }
  ],
  "bf_off": [],
- "image": null,
+ "image": {
+  "v": "my95ifxo",
+  "focus": [
+   0.5,
+   0.2
+  ],
+  "alt": "The Commanders are playing the Jaguars on Saturday."
+ },
  "go_live": null,
  "show": "kickoff",
  "pin": false,

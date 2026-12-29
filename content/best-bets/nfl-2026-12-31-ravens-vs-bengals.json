@@ -27,7 +27,14 @@
   }
  ],
  "bf_off": [],
- "image": null,
+ "image": {
+  "v": "my95ifts",
+  "focus": [
+   0.5,
+   0.25
+  ],
+  "alt": "The Ravens are playing the Bengals on Thursday night."
+ },
  "go_live": null,
  "show": "kickoff",
  "pin": false,
