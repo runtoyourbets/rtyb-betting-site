@@ -256,17 +256,17 @@
    },
    {
     "label": "NBA · Chicago Bulls at Atlanta Hawks · 7:00 PM ET",
-    "trends": 16,
+    "trends": 17,
     "value": "nba:401910211"
    },
    {
     "label": "NBA · LA Clippers at Indiana Pacers · 7:00 PM ET",
-    "trends": 9,
+    "trends": 10,
     "value": "nba:401910213"
    },
    {
     "label": "NBA · Orlando Magic at Charlotte Hornets · 7:00 PM ET",
-    "trends": 7,
+    "trends": 8,
     "value": "nba:401910212"
    },
    {
@@ -346,7 +346,7 @@
    },
    {
     "label": "NBA · Milwaukee Bucks at Oklahoma City Thunder · 8:00 PM ET",
-    "trends": 18,
+    "trends": 19,
     "value": "nba:401910216"
    },
    {
@@ -491,7 +491,7 @@
    },
    {
     "label": "NBA · Brooklyn Nets at Portland Trail Blazers · 10:00 PM ET",
-    "trends": 7,
+    "trends": 8,
     "value": "nba:401910217"
    },
    {
@@ -567,17 +567,17 @@
   "games": [
    {
     "label": "Chicago Bulls at Atlanta Hawks · 7:00 PM ET",
-    "trends": 16,
+    "trends": 17,
     "value": "nba:401910211"
    },
    {
     "label": "LA Clippers at Indiana Pacers · 7:00 PM ET",
-    "trends": 9,
+    "trends": 10,
     "value": "nba:401910213"
    },
    {
     "label": "Orlando Magic at Charlotte Hornets · 7:00 PM ET",
-    "trends": 7,
+    "trends": 8,
     "value": "nba:401910212"
    },
    {
@@ -587,7 +587,7 @@
    },
    {
     "label": "Milwaukee Bucks at Oklahoma City Thunder · 8:00 PM ET",
-    "trends": 18,
+    "trends": 19,
     "value": "nba:401910216"
    },
    {
@@ -597,7 +597,7 @@
    },
    {
     "label": "Brooklyn Nets at Portland Trail Blazers · 10:00 PM ET",
-    "trends": 7,
+    "trends": 8,
     "value": "nba:401910217"
    },
    {
@@ -1213,7 +1213,7 @@
    },
    {
     "label": "New York Giants at Dallas Cowboys · 1:00 PM ET",
-    "trends": 17,
+    "trends": 18,
     "value": "nfl:401873165"
    },
    {
@@ -1243,7 +1243,7 @@
    },
    {
     "label": "Denver Broncos at New England Patriots · 8:20 PM ET",
-    "trends": 20,
+    "trends": 19,
     "value": "nfl:401873157"
    },
    {

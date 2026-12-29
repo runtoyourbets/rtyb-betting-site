@@ -12591,13 +12591,14 @@
    "sel": "lo",
    "sport": "nba",
    "start": "2026-12-29T03:30Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Rider",
     "Fresh"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.9524
   },
   "nba|401937079|1h|ats|away": {
    "against": 0,
