@@ -3,7 +3,7 @@
   "1": {
    "coverage": {
     "nba": 100,
-    "ncaab": 80,
+    "ncaab": 81,
     "ncaaf": 100,
     "nfl": 100,
     "nhl": 100
@@ -16,7 +16,7 @@
   "105": {
    "coverage": {
     "nba": 100,
-    "ncaab": 77,
+    "ncaab": 73,
     "ncaaf": 100,
     "nfl": 100,
     "nhl": 100
@@ -55,7 +55,7 @@
   "121": {
    "coverage": {
     "nba": 100,
-    "ncaab": 63,
+    "ncaab": 69,
     "ncaaf": 100,
     "nfl": 100,
     "nhl": 100
@@ -94,7 +94,7 @@
   "36": {
    "coverage": {
     "nba": 100,
-    "ncaab": 80,
+    "ncaab": 83,
     "ncaaf": 100,
     "nfl": 100,
     "nhl": 100
@@ -107,7 +107,7 @@
   "4": {
    "coverage": {
     "nba": 100,
-    "ncaab": 77,
+    "ncaab": 81,
     "ncaaf": 100,
     "nfl": 100,
     "nhl": 100
@@ -133,7 +133,7 @@
   "66": {
    "coverage": {
     "nba": 100,
-    "ncaab": 97,
+    "ncaab": 92,
     "ncaaf": 94,
     "nfl": 100,
     "nhl": 0
@@ -146,7 +146,7 @@
   "86": {
    "coverage": {
     "nba": 100,
-    "ncaab": 97,
+    "ncaab": 92,
     "ncaaf": 100,
     "nfl": 100,
     "nhl": 100
@@ -159,7 +159,7 @@
   "89": {
    "coverage": {
     "nba": 100,
-    "ncaab": 96,
+    "ncaab": 91,
     "ncaaf": 94,
     "nfl": 100,
     "nhl": 0
@@ -171,7 +171,7 @@
   },
   "ballybet": {
    "coverage": {
-    "nba": 85,
+    "nba": 100,
     "ncaab": 0,
     "ncaaf": 81,
     "nfl": 100,
@@ -184,11 +184,11 @@
   },
   "betonlineag": {
    "coverage": {
-    "nba": 60,
-    "ncaab": 17,
+    "nba": 77,
+    "ncaab": 53,
     "ncaaf": 69,
     "nfl": 100,
-    "nhl": 69
+    "nhl": 100
    },
    "group": "Offshore",
    "last_seen": "2026-12-29",
@@ -197,7 +197,7 @@
   },
   "betparx": {
    "coverage": {
-    "nba": 85,
+    "nba": 100,
     "ncaab": 0,
     "ncaaf": 81,
     "nfl": 100,
@@ -211,7 +211,7 @@
   "betrivers": {
    "coverage": {
     "nba": 100,
-    "ncaab": 14,
+    "ncaab": 68,
     "ncaaf": 81,
     "nfl": 100,
     "nhl": 97
@@ -223,11 +223,11 @@
   },
   "betus": {
    "coverage": {
-    "nba": 83,
+    "nba": 100,
     "ncaab": 0,
     "ncaaf": 100,
     "nfl": 100,
-    "nhl": 69
+    "nhl": 100
    },
    "group": "Offshore",
    "last_seen": "2026-12-29",
@@ -236,8 +236,8 @@
   },
   "bovada": {
    "coverage": {
-    "nba": 83,
-    "ncaab": 32,
+    "nba": 100,
+    "ncaab": 79,
     "ncaaf": 100,
     "nfl": 100,
     "nhl": 100
@@ -249,7 +249,7 @@
   },
   "fliff": {
    "coverage": {
-    "nba": 79,
+    "nba": 89,
     "ncaab": 0,
     "ncaaf": 100,
     "nfl": 100,
@@ -263,7 +263,7 @@
   "hardrockbet": {
    "coverage": {
     "nba": 100,
-    "ncaab": 27,
+    "ncaab": 95,
     "ncaaf": 100,
     "nfl": 100,
     "nhl": 100

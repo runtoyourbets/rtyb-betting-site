@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-29T17:39Z",
+ "fetched": "2026-12-29T17:57Z",
  "days": {
   "2026-12-29": [
    {
@@ -42,9 +42,9 @@
     "start": "2026-12-30T00:00:00.000Z",
     "ag": {
      "name": "Jet Greaves",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Greaves will start in Montreal on Tuesday.",
+     "src": "Dave Maetzold"
     },
     "hg": {
      "name": "Jakub Dobes",
@@ -166,10 +166,10 @@
      "src": null
     },
     "hg": {
-     "name": "Joey Daccord",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "name": "Philipp Grubauer",
+     "status": "likely",
+     "news": "Grubauer is in the starter's crease at Seattle's morning skate on Tuesday.",
+     "src": "Mike Benton"
     }
    },
    {
