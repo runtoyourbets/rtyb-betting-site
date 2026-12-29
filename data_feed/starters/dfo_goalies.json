@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-29T02:02Z",
+ "fetched": "2026-12-29T02:23Z",
  "days": {
   "2026-12-28": [
    {
@@ -110,8 +110,8 @@
     "start": "2026-12-29T02:30:00.000Z",
     "ag": {
      "name": "Anton Forsberg",
-     "status": "likely",
-     "news": "Forsberg is expected to start vs. Vancouver on Monday.",
+     "status": "confirmed",
+     "news": "Forsberg led the Kings onto the ice for warmups.",
      "src": "Zach Dooley"
     },
     "hg": {

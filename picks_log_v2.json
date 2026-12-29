@@ -27403,14 +27403,15 @@
    "sel": "lo",
    "sport": "ncaab",
    "start": "2026-12-29T00:30Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Under",
     "Rider",
     "Hot",
     "Road Weary"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "ncaab|401921143|1h|ml|away": {
    "against": 0,
@@ -58620,6 +58621,60 @@
     "Hot",
     "Due",
     "Road Weary"
+   ],
+   "tier": "A"
+  },
+  "nhl|2026020625|1p|ml|away": {
+   "against": 0,
+   "agree": 5,
+   "align": "Mixed",
+   "away": "LA",
+   "close": {
+    "line": null,
+    "price": -170
+   },
+   "clv": 0.0,
+   "date": "2026-12-28",
+   "evidence": [
+    "E1",
+    "E5",
+    "E3",
+    "E7",
+    "E9"
+   ],
+   "evidence_against": [],
+   "for": 7,
+   "game": "2026020625",
+   "home": "VAN",
+   "id": "nhl|2026020625|1p|ml|away",
+   "line": null,
+   "lines": [
+    "VAN 1P ml, season badge 30% (8-19) +3.68u",
+    "League: Fade big underdogs 72% (39-15) +4.46u",
+    "VAN 1P ml, Last 10 30% (3-7) +0.99u"
+   ],
+   "mkt": "ml",
+   "net": 7,
+   "other": null,
+   "pick": "LA 1P ML",
+   "posted": "2026-12-28T05:05Z",
+   "price": -170,
+   "says": [
+    "VAN has won the 1st period in just 8 of 27 this season (30%).",
+    "League trend: fading big underdogs is 39-15 (72%) this season.",
+    "VAN has won the 1st period in just 3 of its last 10 (30%).",
+    "Due: league-wide, 1st period favorites have hit 32% over the last 7 days, against 56% on the season.",
+    "With Forsberg in goal, LA is 8-3 in 1st periods."
+   ],
+   "seg": "1p",
+   "sel": "away",
+   "sport": "nhl",
+   "start": "2026-12-29T02:30:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Hot",
+    "Due"
    ],
    "tier": "A"
   }
