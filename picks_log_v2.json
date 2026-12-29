@@ -20367,6 +20367,61 @@
    "tier": "B",
    "units": 1.05
   },
+  "ncaab|401916302|1h|ats|away": {
+   "against": 0,
+   "agree": 5,
+   "align": "Aligned",
+   "away": "radford-highlanders",
+   "close": {
+    "line": 11.5,
+    "price": -110
+   },
+   "clv": 0.0238,
+   "clv_line": 0.0,
+   "date": "2026-12-29",
+   "evidence": [
+    "E1",
+    "E4",
+    "E1",
+    "E3",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 7,
+   "game": "401916302",
+   "home": "maryland-terrapins",
+   "id": "ncaab|401916302|1h|ats|away",
+   "line": 11.5,
+   "lines": [
+    "MD 1H ats, season badge 15% (2-11) +8.07u",
+    "MD 1H ats, 9 straight L",
+    "RAD 1H ats, leans W 7 of 11"
+   ],
+   "mkt": "ats",
+   "net": 7,
+   "other": null,
+   "pick": "RAD 1H Spread +11.5",
+   "posted": "2026-12-29T05:06Z",
+   "price": 100,
+   "says": [
+    "MD has covered the 1st-half spread in just 2 of 13 this season (15%).",
+    "MD has failed to cover 9 straight 1st-half spreads.",
+    "RAD has covered the 1st-half spread in 7 of 11 this season.",
+    "Matchup: RAD usually covers the 1st half and MD usually doesn't (Mismatch).",
+    "MD has covered the 1st-half spread in just 1 of its last 10 (10%)."
+   ],
+   "seg": "1h",
+   "sel": "away",
+   "sport": "ncaab",
+   "start": "2026-12-29T23:30Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "A"
+  },
   "ncaab|401916311|1h|ats|home": {
    "against": 0,
    "agree": 3,
@@ -31145,6 +31200,62 @@
    ],
    "tier": "B",
    "units": 0.9615
+  },
+  "ncaab|401923321|game|ml|away": {
+   "against": 1,
+   "agree": 5,
+   "align": "Split",
+   "away": "columbia-lions",
+   "close": {
+    "line": null,
+    "price": -300
+   },
+   "clv": 0.0382,
+   "date": "2026-12-29",
+   "evidence": [
+    "E4",
+    "E1",
+    "E1",
+    "E2",
+    "E7"
+   ],
+   "evidence_against": [
+    "E7"
+   ],
+   "for": 6,
+   "game": "401923321",
+   "home": "ualbany-great-danes",
+   "id": "ncaab|401923321|game|ml|away",
+   "line": null,
+   "lines": [
+    "UALB GAME ml, 9 straight L",
+    "COLU GAME ml, leans W 9 of 13",
+    "UALB GAME ml, leans L 11 of 15"
+   ],
+   "mkt": "ml",
+   "net": 5,
+   "other": "Due: league-wide, full-game underdogs have hit 9% over the last 7 days, against 24% on the season.",
+   "pick": "COLU Game ML",
+   "posted": "2026-12-29T05:06Z",
+   "price": -247,
+   "says": [
+    "UALB has lost 9 straight games.",
+    "COLU has won in 9 of 13 this season.",
+    "UALB has lost in 11 of 15 this season.",
+    "Matchup: COLU usually wins and UALB usually doesn't (Mismatch).",
+    "Due: league-wide, full-game road teams have hit 17% over the last 7 days, against 29% on the season."
+   ],
+   "seg": "game",
+   "sel": "away",
+   "sport": "ncaab",
+   "start": "2026-12-29T23:30Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider",
+    "Due"
+   ],
+   "tier": "B"
   },
   "ncaab|401923404|1h|total|lo": {
    "against": 0,
