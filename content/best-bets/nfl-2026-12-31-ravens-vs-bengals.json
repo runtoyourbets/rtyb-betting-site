@@ -1,0 +1,47 @@
+{
+ "id": "nfl-2026-12-31-ravens-vs-bengals",
+ "sport": "nfl",
+ "game": "401873156",
+ "date": "2026-12-31",
+ "away": "bal",
+ "home": "cin",
+ "start": "2027-01-01T01:15Z",
+ "status": "draft",
+ "headline": "Ravens vs Bengals Best Bets, Picks & Predictions: 1st Quarter & 1st Half (Dec 31)",
+ "dek": "Ravens vs Bengals on Thursday night: Cincinnati has won only 3 of its 15 1st quarters by more than 2 points. We like Baltimore to hang around early.",
+ "summary": [
+  "The Ravens visit the Bengals on Thursday at 8:15 PM ET in Cincinnati.",
+  "Key number: the Bengals have won a 1st quarter by 3 or more only 3 times in 15 games.",
+  "Expect Baltimore to be right there after one, whatever happens later."
+ ],
+ "take": "The Bengals are a weird team. I mean that in a nice way.\n\nThey won five in a row in the middle of the season, and they haven't won two straight since. Win, loss, win, loss. They beat Kansas City, then gave up 45 in Carolina. They just put 41 on the Colts, so good luck guessing what shows up on Thursday.\n\nThere's a lot on the line for them. Beat Baltimore and the AFC North is theirs. The Ravens are out of it, and Jacoby Brissett is the quarterback with Lamar Jackson done for the year.\n\nSo why would I want any part of the Ravens? Because Cincinnati takes a while to get going. When these teams met in October, Baltimore was up 13-0 at the half. Then the Bengals scored 35 and won by 22.\n\nThat's the whole idea here. Joe Burrow can have the last three quarters. I want the first one, with Derrick Henry getting the ball and Baltimore keeping it close.",
+ "angle": "### How the 1st quarter plays\n\nThe Ravens have stayed within 2 points or led after the 1st quarter in **10 of 15** games. They haven't trailed after one in their last five.\n\nThe Bengals score **4.5** points in the 1st quarter and allow 6.3. They've won one by 3 or more in only **3 of 15**.\n\n### In the division\n\nCincinnati is 2-2 against the AFC North this season, and trailed after the 1st quarter in three of the four: at Pittsburgh, at Baltimore and at Cleveland.\n\n### What's working against us\n\nAll three of those 1st quarter wins by 3 or more came at home, in six games there. Cincinnati is **5-1** in this building. The Ravens have nothing to play for in the standings. And this line was +3.5 earlier in the week, so we've lost the field goal. We're getting plus money for it.",
+ "bets": [
+  {
+   "seg": "1q",
+   "mk": "ats",
+   "side": "away",
+   "line": 2.5,
+   "price": 108,
+   "u": 1
+  }
+ ],
+ "bf_off": [],
+ "image": null,
+ "go_live": null,
+ "show": "kickoff",
+ "pin": false,
+ "team_pages": true,
+ "updated": "2026-12-29T19:55:00Z",
+ "drafted": {
+  "model": "claude-opus-5-6",
+  "at": "2026-12-29T19:55:00Z",
+  "bets": [
+   {
+    "seg": "1q",
+    "mk": "ats",
+    "side": "away"
+   }
+  ]
+ }
+}
