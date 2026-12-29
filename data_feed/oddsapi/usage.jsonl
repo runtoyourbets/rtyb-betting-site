@@ -195768,3 +195768,11 @@
 {"credits": 0, "endpoint": "/sports/americanfootball_ncaaf/events", "job": "live", "remaining": 1624428, "sport": "ncaaf", "time": "2026-12-29T22:27:14+00:00"}
 {"credits": 9, "endpoint": "/sports/americanfootball_ncaaf/events/c19bc0f5ff3f1da6ee3a1f6bc9ea570d/odds", "job": "live", "remaining": 1624419, "sport": "ncaaf", "time": "2026-12-29T22:27:14+00:00"}
 {"credits": 3, "endpoint": "/sports/americanfootball_ncaaf/events/c19bc0f5ff3f1da6ee3a1f6bc9ea570d/odds", "job": "live", "remaining": 1624416, "sport": "ncaaf", "time": "2026-12-29T22:27:14+00:00"}
+{"credits": 0, "endpoint": "/sports/americanfootball_nfl/events", "job": "live", "remaining": 1624408, "sport": "nfl", "time": "2026-12-29T22:50:09+00:00"}
+{"credits": 0, "endpoint": "/sports/basketball_ncaab/events", "job": "live", "remaining": 1624408, "sport": "ncaab", "time": "2026-12-29T22:50:09+00:00"}
+{"credits": 6, "endpoint": "/sports/basketball_ncaab/events/789fc672a7e1bc02e67870a13c325d88/odds", "job": "live", "remaining": 1624402, "sport": "ncaab", "time": "2026-12-29T22:50:09+00:00"}
+{"credits": 6, "endpoint": "/sports/basketball_ncaab/events/2e3854e1509bb52a433c352e3d493560/odds", "job": "live", "remaining": 1624396, "sport": "ncaab", "time": "2026-12-29T22:50:09+00:00"}
+{"credits": 6, "endpoint": "/sports/basketball_ncaab/events/35931a43d787307ffa531a7a3e48c54f/odds", "job": "live", "remaining": 1624390, "sport": "ncaab", "time": "2026-12-29T22:50:09+00:00"}
+{"credits": 5, "endpoint": "/sports/basketball_ncaab/events/6dd0539bcb9f818dbb4662981615c3c5/odds", "job": "live", "remaining": 1624385, "sport": "ncaab", "time": "2026-12-29T22:50:10+00:00"}
+{"credits": 6, "endpoint": "/sports/basketball_ncaab/events/32b9775f096e2a7e0f7c41d7e35d20de/odds", "job": "live", "remaining": 1624379, "sport": "ncaab", "time": "2026-12-29T22:50:10+00:00"}
+{"credits": 6, "endpoint": "/sports/basketball_ncaab/events/601b196e9b664b194e2ec3718a77dbfb/odds", "job": "live", "remaining": 1624373, "sport": "ncaab", "time": "2026-12-29T22:50:10+00:00"}
