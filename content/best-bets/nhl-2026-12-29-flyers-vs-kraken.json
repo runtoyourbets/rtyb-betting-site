@@ -6,7 +6,7 @@
  "away": "PHI",
  "home": "SEA",
  "start": "2026-12-30T02:40:00Z",
- "status": "draft",
+ "status": "live",
  "headline": "Flyers vs Kraken Best Bets, Picks & Predictions: 1st Period (Dec 29)",
  "dek": "Flyers vs Kraken on Tuesday night: Seattle's 1st periods have gone Over 1.5 in 13 straight games and 29 of 36 this season. We're staying with it at home.",
  "summary": [
@@ -14,8 +14,8 @@
   "Key number: the 1st period Over 1.5 has hit in 13 straight Kraken games.",
   "Expect early chances at both ends, because that's how nearly every Seattle game starts."
  ],
- "take": "At some point this has to stop. I don't think I want to be the one who calls it.\n\nEvery Kraken game since November 28 has had at least two goals in the 1st period. All of them. Home, road, good opponents, bad ones. It hasn't mattered.\n\nHere's why I believe it. It isn't one side doing the work. Seattle scores early, and Seattle gets scored on early. You don't have to know who's going to play well. You just need the puck to go in twice.\n\nThe Kraken have lost four straight, and they've given up at least four goals in every one. They've been off for a week, so they've had time to think about it.\n\nPhiladelphia is the quieter team here, and I know that. But the Flyers have been scoring more in December, and this isn't a building where 1st periods stay quiet.\n\nTwo goals in 20 minutes. Seattle has been giving us that for a month.",
- "angle": "### How the 1st period plays\n\nThe 1st period Over 1.5 is **29-7** in Seattle's games this season and **15-4** at home. The last 13 have all gone Over. The last 10 averaged 2.9 goals in the 1st period.\n\n### The Flyers\n\nPhiladelphia is 18-22 to the Over, but 5 of its last 8 have gone Over.\n\n### The price\n\nAt -135, this has to hit about 57% of the time. These two teams together are at 62%.\n\n### What's working against us\n\nMost of that 62% is Seattle. The Flyers are **8-12** to the Over on the road, and their last two games went Under, with a scoreless 1st period in Chicago on Sunday. When these teams met in October, it was 1-0 after one. The Kraken could also be a little rusty after a week off.",
+ "take": "We're riding this one until it stops.\n\nNHL 1st period Overs have been fantastic this season, and nobody does it like Seattle. Every Kraken game since November 28 has had at least two goals in the 1st period. All of them. Home, road, good opponents, bad ones. Why would I go against it now? Especially at home.\n\nThe Kraken play fast, and it isn't one side doing the work. Seattle scores early, and Seattle gets scored on early. You don't have to know who's going to play well. You just need the puck to go in twice.\n\nThey've also lost four straight and given up at least four goals in every one. They've been off for a week, so Jordan Eberle and the rest of them have had plenty of time to think about it.\n\nPhiladelphia is the quieter team here, and I know that. But this isn't a building where 1st periods stay quiet.\n\nTwo goals in 20 minutes. Seattle has been giving us that for a month.",
+ "angle": "### How the 1st period plays\n\nThe 1st period Over 1.5 is **29-7** in Seattle's games this season and **15-4** at home. The last 13 have all gone Over. The last 10 averaged 2.9 goals in the 1st period.\n\n### Around the league\n\nThe 1st period Over 1.5 has hit in **59%** of all NHL games this season (369-256).\n\n### The Flyers\n\nPhiladelphia is 18-22 to the Over, but 5 of its last 8 have gone Over.\n\n### The price\n\nAt -135, this has to hit about 57% of the time. These two teams together are at 62%.\n\n### What's working against us\n\nMost of that 62% is Seattle. The Flyers are **8-12** to the Over on the road, and their last two games went Under, with a scoreless 1st period in Chicago on Sunday. When these teams met in October, it was 1-0 after one. The Kraken could also be a little rusty after a week off.",
  "bets": [
   {
    "seg": "1p",
@@ -27,13 +27,20 @@
   }
  ],
  "bf_off": [],
- "image": null,
+ "image": {
+  "v": "my8ywesh",
+  "focus": [
+   0.47,
+   0.35
+  ],
+  "alt": "Jordan Eberle and the Kraken host the Flyers on Tuesday night."
+ },
  "go_live": null,
  "show": "kickoff",
  "pin": false,
  "team_pages": true,
- "published": null,
- "updated": "2026-12-29T14:28:21Z",
+ "published": "2026-12-29T17:15:58Z",
+ "updated": "2026-12-29T17:15:58Z",
  "drafted": {
   "model": "claude-opus-5-6",
   "at": "2026-12-29T14:28:21Z",
@@ -44,5 +51,6 @@
     "side": "over"
    }
   ]
- }
+ },
+ "lines_at": "2026-12-29T17:15:58Z"
 }
