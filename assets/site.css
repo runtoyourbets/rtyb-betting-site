@@ -52,6 +52,7 @@
     --card-radius: 14px;
     --section-gap: 24px;   /* phones: between home and hub sections, the hero and the Slate included */
     --nav-gap: 24px;       /* the nav to the home page's H1 (16px phone) */
+    --fs-lr: 60px;         /* Let It Ride: the one big payout (phones 46px) */
     --fs-big: 26px;        /* a big yellow number line (Barlow Condensed): TREND TO WATCH, a streak */
     --fs-odds-label: 18px; /* BEST ODDS (Barlow Condensed) */
     --book-tile-w: 72px;   /* a book's logo tile beside its odds cell: the cell's size */
@@ -59,7 +60,7 @@
   }
   :root { --fs-sg-big: 36px; --fs-sg-tile: 30px; }   /* segment pages' big numbers (Barlow Condensed) */
   @media (max-width: 640px) { :root { --fs-sg-big: 28px; --fs-sg-tile: 24px; } }
-  @media (max-width: 640px) { :root { --nav-gap: 16px; --fs-big: 22px; --fs-title: 26px; --fs-section: 18px; --fs-hero: 30px; --fs-read: 17px; --fs-dek: 18px; --fs-lede: 16px; --fs-ab-h: 24px; --fs-ab-quote: 27px; --fs-ab-card: 19px; } }
+  @media (max-width: 640px) { :root { --nav-gap: 16px; --fs-lr: 46px; --fs-big: 22px; --fs-title: 26px; --fs-section: 18px; --fs-hero: 30px; --fs-read: 17px; --fs-dek: 18px; --fs-lede: 16px; --fs-ab-h: 24px; --fs-ab-quote: 27px; --fs-ab-card: 19px; } }
   .t-title { font-family: var(--ff-display); font-size: var(--fs-title); font-weight: var(--fw-title); }
   .t-section { font-family: var(--ff-display); font-size: var(--fs-section); font-weight: var(--fw-section); }
   .t-team { font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); }
@@ -180,7 +181,7 @@
     --bad-dim: rgba(248, 113, 113, 0.13);
     --neutral-chip: #2A3542;
     --warn: #FF8A3D;
-    --pl-wheel: #60A5FA;   /* the Wheel parlay's icon and card edge only (Chris, Dec 18) */
+    --lr-pink: #F472B6; --pl-wheel: #60A5FA;   /* the Wheel parlay's icon and card edge only (Chris, Dec 18) */
     --warn-dim: #4A2A12;
     --trend: var(--accent);
     --trend-dim: var(--accent-dim);
@@ -277,7 +278,7 @@
     --loss-line: #EFA3A3;
     --neutral-chip: #EEF1F5;
     --warn: #D9601A;
-    --pl-wheel: #2563EB;
+    --lr-pink: #BE185D; --pl-wheel: #2563EB;
     --warn-dim: #FDEBDD;
     --trend: var(--accent);
     --trend-dim: var(--accent-dim);
@@ -359,7 +360,7 @@
       --loss-line: #EFA3A3;
       --neutral-chip: #EEF1F5;
       --warn: #D9601A;
-      --pl-wheel: #2563EB;
+      --lr-pink: #BE185D; --pl-wheel: #2563EB;
       --warn-dim: #FDEBDD;
       --trend: var(--accent);
       --trend-dim: var(--accent-dim);
@@ -4995,6 +4996,115 @@
   .bb-au-about { margin-top: 28px; }
   /* Futures odds (scripts/futures_pages.py, Chris Dec 14; Dec 15: every book side by side, a right rail of the other
      sports' top 3, a search, icon pills). Book columns show 7 on a computer, 5 on a tablet, 3 on phones (data-k); no Best odds column (Dec 15): the green outline. */
+  /* Let It Ride, Bet Size Simulator, Sudden Death (Chris, Dec 28; scripts/ride_tools.py, ride_client.js) */
+  .lr { min-width: 0; --lr0: var(--text-muted); --lr1: var(--warn); --lr2: var(--accent-purple-text); --lr3: var(--lr-pink); }
+  .lr [data-lr-app] { scroll-margin-top: 90px; }
+  .lr [hidden] { display: none; }
+  .lr-pills { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+  .lr-pills .seg-btn { min-height: 38px; }
+  .lr-two { display: grid; grid-template-columns: minmax(0, 330px) minmax(0, 1fr); gap: 16px; align-items: start; }
+  .lr-in, .lr-out { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .lr-f { display: flex; flex-direction: column; gap: 5px; min-width: 0; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-team); color: var(--text-muted); }
+  .lr-f small, .lr-house small { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
+  .lr-f input[type="text"], .lr-f select, .lr-pr input { width: 100%; min-width: 0; min-height: 44px; padding: 8px 11px; border: 1px solid var(--card-border); border-radius: 8px; background: var(--cell); color: var(--accent-purple-text); font-family: var(--ff-body); font-size: var(--fs-read); font-weight: var(--fw-num); }
+  .lr-f select { color: var(--text); }
+  .lr-f input[type="range"] { width: 100%; height: 30px; margin: 0; accent-color: var(--gold); }
+  .lr-rl { display: flex; justify-content: space-between; gap: 8px; }
+  .lr-rl b { font-weight: var(--fw-team); color: var(--text); }
+  .lr-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+  .lr-pr { display: flex; min-width: 0; }
+  .lr-pr button { flex: none; width: 42px; border: 1px solid var(--card-border); border-right: 0; border-radius: 8px 0 0 8px; background: var(--panel); color: var(--accent-purple-text); font-family: var(--ff-body); font-size: var(--fs-read); font-weight: var(--fw-team); cursor: pointer; }
+  .lr-pr input { border-radius: 0 8px 8px 0; }
+  .lr-rd { display: grid; grid-template-columns: minmax(0, 1fr) 132px; gap: 10px; align-items: center; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
+  .lr-rd b { display: block; font-size: var(--fs-team); font-weight: var(--fw-team); color: var(--text); }
+  .lr-lead { margin: 0; font-family: var(--ff-body); font-size: var(--fs-read); font-weight: var(--fw-team); line-height: 1.35; color: var(--text); }
+  .lr-p, .lr-ul { margin: 0; max-width: 760px; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); line-height: 1.5; color: var(--text-muted); }
+  .lr-p a { color: var(--accent-purple-text); }
+  .fu-pills + .lr-jump { margin: -12px 0 18px; font-weight: var(--fw-team); }
+  .lr-ul { padding-left: 18px; }
+  .lr-ul li { margin: 0 0 6px; }
+  .lr-ul b { color: var(--text); font-weight: var(--fw-team); }
+  .lr-note { margin: 0; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
+  .lr-big { font-family: var(--ff-display); font-size: var(--fs-lr); font-weight: var(--fw-title); line-height: 1; color: var(--good); overflow-wrap: anywhere; }
+  .lr-big.lr-zero, .lr-dn { color: var(--bad); }
+  .lr-up { color: var(--good); }
+  .lr em { font-style: normal; }
+  .lr-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .lr-facts div { padding: 9px 12px; border-radius: 8px; background: var(--cell); }
+  .lr-facts span { display: block; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
+  .lr-facts b { font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); color: var(--text); }
+  .lr-house { display: grid; gap: 3px; padding: 12px 14px; border: 1px solid var(--chip-gold-line); border-radius: 10px; background: var(--chip-gold-bg); }
+  .lr-house span { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-team); color: var(--chip-gold-text); }
+  .lr-house b { font-family: var(--ff-display); font-size: var(--fs-ab-h); font-weight: var(--fw-title); line-height: 1.1; color: var(--text); }
+  .lr-house p { margin: 0; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); color: var(--text); }
+  .lr-lad { list-style: none; display: grid; gap: 4px; max-height: 330px; margin: 0; padding: 0; overflow-y: auto; }
+  .lr-lad li { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 6px 10px; border: 1px solid transparent; border-radius: 6px; background: var(--cell); font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-num); color: var(--text); }
+  .lr-lad i, .lr-lad em { font-style: normal; color: var(--text-muted); }
+  .lr-lad b { font-weight: var(--fw-team); }
+  .lr-lad .off { opacity: 0.45; }
+  .lr-lad .cash { border-color: var(--chip-gold-line); }
+  .lr-lad .dead b { color: var(--bad); }
+  .lr-sec { margin-top: 30px; scroll-margin-top: 90px; }
+  .lr-sec > h2 { margin: 0 0 6px; font-family: var(--ff-display); font-size: var(--fs-section); font-weight: var(--fw-section); text-transform: none; letter-spacing: 0; color: var(--text); }
+  .lr-sec > .lr-p { margin-bottom: 12px; }
+  .lr-onfut > .lr-p:last-child { margin-top: 14px; }
+  .lr-rolls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .lr-roll { display: grid; gap: 2px; padding: 13px 15px; border: 1px solid var(--card-border); border-radius: 12px; background: var(--panel); color: var(--text); text-align: left; cursor: pointer; }
+  .lr-roll:hover { border-color: var(--accent); }
+  .lr-roll b { font-family: var(--ff-display); font-size: var(--fs-big); font-weight: var(--fw-title); line-height: 1.1; color: var(--good); }
+  .lr-roll strong { font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); }
+  .lr-roll span { font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
+  .lr-join { min-height: 44px; padding: 8px 14px; border-radius: 8px; font-family: var(--ff-body); font-size: var(--fs-team); font-weight: var(--fw-team); cursor: pointer; }
+  .lr-meth { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .lr-m { padding: 12px 14px; border: 1px solid var(--card-border); border-top: 3px solid var(--lrc); border-radius: 10px; background: var(--panel); }
+  .lr-m0 { --lrc: var(--lr0); } .lr-m1 { --lrc: var(--lr1); } .lr-m2 { --lrc: var(--lr2); } .lr-m3 { --lrc: var(--lr3); }
+  .lr-m h3, .lr-sys h3 { margin: 0; font-family: var(--ff-display); font-size: var(--fs-section); font-weight: var(--fw-section); color: var(--lrc); }
+  .lr-m > b { font-family: var(--ff-display); font-size: var(--fs-ab-h); font-weight: var(--fw-title); line-height: 1.15; }
+  .lr-m dl { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; margin: 6px 0 0; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); }
+  .lr-m dt { color: var(--text-muted); }
+  .lr-m dd { margin: 0; font-weight: var(--fw-num); color: var(--text); }
+  .lr-sys { gap: 6px; border-left: 3px solid var(--lrc); }
+  .lr-sys p { margin: 0; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-body); color: var(--text); }
+  .lr-sys b { font-weight: var(--fw-team); }
+  .lr-learn { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .lr-gold { margin-top: 12px; padding: 12px 14px; border: 1px solid var(--chip-gold-line); border-radius: 10px; background: var(--chip-gold-bg); }
+  .lr-chart { display: block; width: 100%; height: 230px; margin-bottom: 8px; }
+  .lr-chart text { fill: var(--text-muted); font-family: var(--ff-body); font-size: var(--fs-label); font-weight: var(--fw-price); }
+  .lr-chart polyline { fill: none; stroke-width: 2.2; }
+  .lr-chart .lr-base { stroke: var(--card-border); stroke-dasharray: 4 4; }
+  .lr-chart polyline.lr-l0 { stroke: var(--lr0); } .lr-chart polyline.lr-l1 { stroke: var(--lr1); } .lr-chart polyline.lr-l2 { stroke: var(--lr2); } .lr-chart polyline.lr-l3 { stroke: var(--lr3); }
+  .lr-chart circle.lr-l0 { fill: var(--lr0); } .lr-chart circle.lr-l1 { fill: var(--lr1); } .lr-chart circle.lr-l2 { fill: var(--lr2); } .lr-chart circle.lr-l3 { fill: var(--lr3); }
+  .lr-tabw { margin-top: 22px; }
+  .lr-tabw > h3, .lr-h3 { margin: 0 0 4px; font-family: var(--ff-display); font-size: var(--fs-section); font-weight: var(--fw-section); color: var(--text); }
+  .lr-h3 { margin: 24px 0 10px; }
+  .lr-tab { width: 100%; min-width: 0; margin-top: 10px; border-collapse: separate; border-spacing: 0; border: 1px solid var(--card-border); border-radius: var(--card-radius); background: var(--panel); font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-num); color: var(--text); }
+  .lr-tab th, .lr-tab td { padding: 9px 12px; text-align: left; border-top: 1px solid var(--border-soft); }
+  .lr-tab thead th { border-top: 0; font-size: var(--fs-label); font-weight: var(--fw-label); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--text-muted); }
+  .lr-tab tbody th { font-weight: var(--fw-team); }
+  .lr-tab tbody tr:first-child th, .lr-tab tbody tr:first-child td { border-top: 1px solid var(--card-border); }
+  .lr-tab tr[data-sd-row] { cursor: pointer; }
+  .lr-tab tr[data-sd-row]:hover > * { background: var(--cell); }
+  .lr-tab th button { padding: 0; border: 0; background: none; color: inherit; font-family: inherit; font-size: inherit; font-weight: inherit; text-align: left; cursor: pointer; }
+  .lr-t0 { color: var(--lr0); } .lr-t1 { color: var(--lr1); } .lr-t2 { color: var(--lr2); } .lr-t3 { color: var(--lr3); }
+  .lr-vs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .lr-box { padding: 12px 14px; border: 1px solid var(--card-border); border-radius: 10px; background: var(--cell); }
+  .lr-box span { display: block; font-family: var(--ff-body); font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
+  .lr-box b { font-family: var(--ff-display); font-size: var(--fs-hero); font-weight: var(--fw-title); line-height: 1.1; color: var(--text); }
+  .lr-win { border-color: var(--win-line); background: var(--win-bg); }
+  .lr-win b { color: var(--good); }
+  .lr-champ { max-width: 640px; gap: 12px; }
+  .lr-champ h3 { margin: 0; font-family: var(--ff-display); font-size: var(--fs-section); font-weight: var(--fw-section); color: var(--chip-gold-text); }
+  @media (max-width: 820px) {
+    .lr-two { grid-template-columns: minmax(0, 1fr); }
+    .lr-meth { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .lr-rolls, .lr-learn { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (min-width: 821px) and (max-width: 1240px) { .lr-onfut .lr-two { grid-template-columns: minmax(0, 290px) minmax(0, 1fr); } }
+  @media (max-width: 480px) {
+    .lr-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .lr-m { padding: 10px; }
+    .lr-tab th, .lr-tab td { padding: 8px 7px; }
+  }
   .fu-page .fu-top { padding-top: 0; }   /* the Futures row sits above it now (Chris, Dec 19) */
   .fu-page .fu-top .bb-hub-sub { margin-bottom: 6px; }
   .fu-page .fu-top .tv-intro { margin: 2px 0 6px; max-width: 62ch; }
