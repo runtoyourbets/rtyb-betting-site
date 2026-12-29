@@ -1236,9 +1236,8 @@ def hub_body(all_docs, root):
     have.sort(key=lambda sp: 0 if by.get(sp['slug']) else 1)
     import icons
     ic = lambda sp, n=18: f'<span class="rc-sic" aria-hidden="true">{icons.sport_icon(sp)}</span>'   # the sport's icon (Chris, Dec 22)
-    # Chris, Dec 22: small cards like Home's, one grid: each sport's newest recap (newest first), then the rest
-    newest = sorted((by[sp['slug']] for sp in have if by.get(sp['slug'])), key=lambda xs: str(xs[0].get('published') or xs[0].get('end') or ''), reverse=True)
-    order = [xs[0] for xs in newest] + sorted((d for xs in newest for d in xs[1:]), key=lambda d: str(d.get('published') or d.get('end') or ''), reverse=True)
+    # Chris, Dec 22: small cards like Home's, one grid; Dec 29: strictly by date, the newest published first
+    order = sorted(all_docs, key=lambda d: str(d.get('published') or d.get('end') or ''), reverse=True)
     grid = f'<div class="rcx-grid">{"".join(_recap_card(d, root) for d in order)}</div>'
     links = ''.join(f'<a class="bb-pill rc-pill" href="{root}{sp["slug"]}/recaps/">{ic(sp)}{sports.pill_name(sp)}</a>' for sp in have if by.get(sp['slug']))
     soon = ''.join(f'<li><span class="rc-sic" aria-hidden="true">{icons.sport_icon(sp)}</span>{esc(sports.seo_name(sp))}: '
