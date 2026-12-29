@@ -47,3 +47,4 @@ No. First half totals settle at halftime.
 
 - [Today's odds](/odds/), best price outlined in green
 - [Spread explained](/betting-guides/spread/) · [BTTS explained](/betting-guides/btts/) · [Glossary](/betting-guides/glossary/)
+- [Betting tools](/betting-tools/): Let It Ride, parlay and bet size calculators

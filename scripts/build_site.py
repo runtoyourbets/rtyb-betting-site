@@ -1455,6 +1455,8 @@ def write_betting_tools(now_utc):
         with open(os.path.join(ROOT, rel, 'index.html'), 'w', encoding='utf-8') as f:
             f.write(out)
         n += 1
+    for old, new in ride_tools.OLD.items():
+        write_stub(old, new)
     return {'pages': n}
 
 

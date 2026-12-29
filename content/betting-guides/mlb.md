@@ -104,3 +104,4 @@ A 2-way F5 moneyline usually pushes. On the F5 run line, the +0.5 side wins.
 - [NRFI and YRFI explained](/betting-guides/nrfi-yrfi/) · [First five explained](/betting-guides/first-five/) · [Moneyline explained](/betting-guides/moneyline/)
 - [Bet by persona](/betting-guides/bet-by-persona/): what kind of bettor are you?
 - [How to bet parlays](/betting-guides/parlays/): how they pay and how we build ours
+- [Betting tools](/betting-tools/): Let It Ride, parlay and bet size calculators

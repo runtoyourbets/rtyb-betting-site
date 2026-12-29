@@ -124,6 +124,11 @@ def _tab_svg(key, cls=''):
     return f'<svg class="{cls}" viewBox="0 0 24 24" aria-hidden="true">{ic}</svg>' if ic else ''
 
 
+def _tools_item(base):
+    """Betting Tools under Betting Guides in the phone menu (Chris, Dec 28)."""
+    return f'<a class="hm-item" href="{base}betting-tools/">Betting Tools</a>' if _built('betting-tools') else ''
+
+
 def _howto_item(base):
     """RTYB 101 under Betting Guides in the phone menu (Chris, Dec 11), once /how-to-use/ is live."""
     import howto_page
@@ -249,6 +254,7 @@ def header(base, status, sport=None, section=None, home_href=None, current=None)
     <p class="hm-label">More</p>
     <a class="hm-item hm-login" rel="nofollow" href="{base}login/">Log in</a>
     <a class="hm-item" href="{base}betting-guides/">Betting Guides</a>
+    {_tools_item(base)}
     {_howto_item(base)}
     {_tab_item(premium)}
   </div>
@@ -357,10 +363,10 @@ def footer_rows():
     learn = [(t, f'/betting-guides/{p}') for t, p in LEARN]
     learn[1:1] = [(t, f'/betting-guides/{p}') for t, p in LEARN_LATER if _built(f'betting-guides/{p}')]
     resources = [(t, h) for t, h in (('RTYB 101: How to Use', '/how-to-use/'), ('Glossary', '/betting-guides/glossary/'),
-                                    ('Parlay Calculator', '/parlays/parlay-calculator/'),
+                                    ('Betting Tools', '/betting-tools/'), ('Parlay Calculator', '/parlays/parlay-calculator/'),
                                     ('Round Robin Calculator', '/parlays/round-robin-calculator/'),
-                                    ('Parlay Payouts', '/parlays/payouts/'), ('Let It Ride Calculator', '/let-it-ride/'),
-                                    ('Sudden Death Calculator', '/futures/sudden-death/'), ('Bet Size Simulator', '/bet-size-simulator/'), ('Site Map', '/site-map/'))
+                                    ('Parlay Payouts', '/parlays/payouts/'), ('Let It Ride Calculator', '/betting-tools/let-it-ride/'),
+                                    ('Sudden Death Calculator', '/futures/sudden-death/'), ('Bet Size Simulator', '/betting-tools/bet-size-simulator/'), ('Site Map', '/site-map/'))
                  if h == '/site-map/' or _built(h)]
     import about_page
     rtyb = ([('About', '/about/')] if about_page.live() else []) + [(t, h) for t, h in (('Betting Staff', '/betting-staff/'),) if _built(h)]

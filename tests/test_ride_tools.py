@@ -98,12 +98,28 @@ class PagesTest(unittest.TestCase):
                 self.assertTrue(title.endswith('| Run To Your Bets'))
                 self.assertNotIn('RTYB', title + desc)
 
+    def test_systems(self):
+        lose = [-1] * 6
+        self.assertEqual(T.play(1, lose, roll=5000)[0], -630)
+        self.assertEqual(T.play(2, lose, roll=5000)[0], -200)
+        self.assertEqual(T.play(0, lose)[0], -60)
+        self.assertAlmostEqual(T.play(1, [-1] * 4 + [100 / 110])[0], -4.5454, 2)     # the Martingale page's "still down about $5"
+        self.assertAlmostEqual(T.play(2, [-1] * 5 + [100 / 110])[0], -47.27, 1)      # the Fibonacci page's $47
+        self.assertAlmostEqual(T.play(3, [100 / 110] * 3)[0], 63.64, 1)              # the Paroli page's $64
+        self.assertAlmostEqual(T.play(3, [100 / 110] * 2 + [-1])[0], -12.73, 1)      # and its $13
+        self.assertEqual(T.play(1, [-1] * 9, roll=500), (-310, True))                # five losses, then $320 with $190 left
+
+    def test_every_tool_has_a_card(self):
+        rels = {r for _h, _l, g in T.HUB_GROUPS for r in g}
+        self.assertEqual(rels, set(T.CARDS))
+        self.assertTrue({p[0] for p in T.PAGES} - {T.HUB} <= rels)
+
     def test_no_book_is_named(self):   # Chris, Dec 28: "don't give attribution to anybody"
         names = ['betonline', 'draftkings', 'fanduel', 'betmgm', 'caesars', 'bovada', 'circa', 'betrivers', 'thescore', 'kalshi', 'polymarket', 'bet365']
         with open(T.CLIENT, encoding='utf-8') as f:
             text = f.read()
         kinds = S.all_built()
-        text += T.ride_page('/') + T.sim_page('/') + (T.sudden_page('/') if kinds else '') + ''.join(T.sudden_section(k, '/') for k in kinds)
+        text += T.ride_page('/') + T.sim_page('/') + T.hub_page('/') + ''.join(T.system_page(r, '/') for r in T.SYS) + (T.sudden_page('/') if kinds else '') + ''.join(T.sudden_section(k, '/') for k in kinds)
         for n in names:
             self.assertNotIn(n, text.lower())
 

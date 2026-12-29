@@ -660,12 +660,16 @@ Dec 18 (Chris): the "Your books first" box only on /futures/; sport futures page
 data-fu-books: the setup's books step for a member, Join free for a guest). Phones: once a member has picked books
 (prefs_client futures() sets .fu-mine), every book shows and the table scrolls left and right, the team column pinned.
 
-## Betting tools: Let It Ride, Sudden Death, Bet Size Simulator
+## Betting Tools
 
 Chris, Dec 28 (scripts/ride_tools.py, sudden_death.py, ride_client.js -> assets/ride.js; tests/test_ride_tools.py; template.html
-.lr-*; mockup artifact "Let It Ride mockup"). Three pages with one pill row between them, in the footer's Resources, the site map
-and llms.txt. What-ifs only, never "bet this tonight"; the 21+ line on each.
-- /let-it-ride/: Count wins, Hit a goal, Real streak (a team's best run on a bet, every price posted, a cash out slider), a Max
+.lr-*; mockup artifact "Let It Ride mockup"). The hub /betting-tools/ (Chris, Dec 28: one page for every calculator;
+ride_tools.CARDS / HUB_GROUPS), each tool under it with a breadcrumb and a pill row of its group; Sudden Death stays under /futures/ and
+the parlay tools under /parlays/. The first night's /let-it-ride/ and /bet-size-simulator/ forward (OLD). In the footer's Resources, the
+phone menu, the site map and llms.txt; ride_tools.strip puts tool pills at the bottom of every futures page (futures_pages.tools) and
+Streaks page (streaks.tools_strip); the guides' Where to go next and the glossary (martingale, fibonacci-betting, paroli, let-it-ride,
+flat-betting, max-wager) link them. Don't use "rollover" as a search word: on Google it means a bonus's wagering requirement. What-ifs only, never "bet this tonight"; the 21+ line on each.
+- /betting-tools/let-it-ride/: Count wins, Hit a goal, Real streak (a team's best run on a bet, every price posted, a cash out slider), a Max
   wager field (0 = no limit) and the gold box: what's left once a book stops you (typical limits, ride_tools.LIMITS; none for a
   market: $1,000). Chris, Dec 28: never name a book or prediction market on these pages (the futures price too): "Every betting
   shop and prediction market sets its own limits, and they are always changing." Biggest rides per sport, moneylines too; in-season sports first.
@@ -675,7 +679,15 @@ and llms.txt. What-ifs only, never "bet this tonight"; the 21+ line on each.
   come from the standings until the Wild Card games are set; a played round and a knocked-out team drop off. March Madness is a
   made-up bracket and steps aside once the real one is out: wire in the real bracket by Selection Sunday (Mar 14, 2027).
   Last year's champions: content/tools/champions.json (Seahawks, Indiana, Michigan; add each new champion).
-- /bet-size-simulator/: flat, Martingale, Fibonacci, Paroli on your own numbers or a real team's season (bet it or fade it).
+- /betting-tools/bet-size-simulator/: flat, Martingale, Fibonacci, Paroli on your own numbers or a real team's season (bet it or fade
+  it), a stop and a max wager, and What's your next bet? (Won / Lost buttons, every system's next amount).
+- /betting-tools/martingale-calculator/, fibonacci-calculator/, paroli-calculator/ (ride_tools.SYS): the next bet, the losing-streak
+  (Paroli: winning) table, how it works, the good and the bad, and the system run on every team and bet this season (real_results; the
+  numbers in the text are checked by tests/test_ride_tools.py test_systems).
+- RTYB 101 keys letitride, suddendeath, betsize (the simulator and the three systems), parlaycalc, roundrobin ([data-lr-tool]); a Betting
+  tools group on /how-to-use/.
+- Next: a public second half calculator (the math only, never the plays or angles), hedge / no-vig / odds converter, and a series-price
+  version of Sudden Death for the NBA, NHL and MLB (and college baseball's regionals, super regionals and CWS).
 - The calculators are open to everyone; a real team takes a free account (access.json actions ride-real, [data-lr-real]); a guest
   can replay the biggest ride. Data: assets/ride/{slug}.json, every build. GA event betting_tool.
 

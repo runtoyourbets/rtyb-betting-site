@@ -1,4 +1,4 @@
-"""The betting tools (Chris, Dec 28): Let It Ride (/let-it-ride/), the Bet Size Simulator (/bet-size-simulator/) and
+"""The betting tools (Chris, Dec 28): the hub (/betting-tools/), Let It Ride, the Bet Size Simulator, a page a system, and
 Sudden Death (/futures/sudden-death/, and on the NFL, College Football and College Basketball futures pages).
 Let It Ride: what a bet becomes if every win rides on the next one: count the wins, hit a goal, or replay a real team's
 streak at the prices the books posted, with a max wager field (0 = none) and a gold box for what a house limit leaves.
@@ -21,8 +21,26 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CLIENT = os.path.join(ROOT, 'scripts', 'ride_client.js')
 OUT = os.path.join(ROOT, 'assets', 'ride')
 esc = html.escape
-LIR, BSS, SDC = 'let-it-ride/', 'bet-size-simulator/', 'futures/sudden-death/'
-TOOLS = [(LIR, 'Let It Ride'), (SDC, 'Sudden Death'), (BSS, 'Bet Size Simulator')]
+HUB = 'betting-tools/'   # Chris, Dec 28: one Betting Tools page; the new tools live under it
+LIR, BSS, SDC = HUB + 'let-it-ride/', HUB + 'bet-size-simulator/', 'futures/sudden-death/'
+MAR, FIB, PAR = HUB + 'martingale-calculator/', HUB + 'fibonacci-calculator/', HUB + 'paroli-calculator/'
+PLC, RRC, PAY = 'parlays/parlay-calculator/', 'parlays/round-robin-calculator/', 'parlays/payouts/'   # they stay under Parlays
+OLD = {'let-it-ride/': LIR, 'bet-size-simulator/': BSS}   # the first night's addresses forward
+# page -> (name, the hub card's line, its icon)
+CARDS = {
+    LIR: ('Let It Ride', 'What your bet becomes if every win rides on the next one. Play back real streaks.', '<path d="M4 17l5-5 4 4 7-8"/><path d="M15 8h5v5"/>'),
+    SDC: ('Sudden Death', 'Take the future or roll the moneyline? NFL playoffs, CFP and March Madness.', '<path d="M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8"/>'),
+    BSS: ('Bet Size Simulator', 'Flat, Martingale, Fibonacci and Paroli on the same bets, side by side.', '<path d="M5 20V11M10 20V5M15 20v-8M20 20V8"/>'),
+    MAR: ('Martingale', 'Double after a loss. See your next bet and when it blows up.', '<path d="M4 20h4v-3H4zM10 20h4v-7h-4zM16 20h4V5h-4z"/>'),
+    FIB: ('Fibonacci', 'Climb 1, 1, 2, 3, 5, 8 after losses. Step back two after a win.', '<path d="M12 12a2 2 0 1 1 2 2 4 4 0 0 1-4-4 6 6 0 0 1 6-6 8 8 0 0 1 4 12"/>'),
+    PAR: ('Paroli', 'Double after a win. Three straight and you take the money.', '<path d="M4 16l5-5 3 3 8-9"/><path d="M14 5h6v6"/><path d="M4 21h16"/>'),
+    PLC: ('Parlay Calculator', 'What any parlay pays, the true odds and how much the book keeps.', '<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>'),
+    RRC: ('Round Robin Calculator', 'Every ticket, the cost and what comes back when some legs lose.', '<circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16"/>'),
+    PAY: ('Parlay Payouts', 'What 2 to 10 team parlays pay, next to the true odds.', '<path d="M4 6h16M4 12h16M4 18h16M10 6v12"/>'),
+}
+HUB_GROUPS = [('Streaks and futures', 'Ride a hot team, or a whole playoff run.', [LIR, SDC]),
+              ('Bet sizing', 'Same bets, different amounts. See what each system does to your bankroll.', [BSS, MAR, FIB, PAR]),
+              ('Parlays', 'Price the ticket before you bet it.', [PLC, RRC, PAY])]
 # sport -> its segments, first one first
 SEGS = {'nhl': ('1p', 'game'), 'mlb': ('1i', 'f5', 'game'), 'nba': ('1q', '1h', 'game'), 'wnba': ('1q', '1h', 'game'),
         'nfl': ('1q', '1h', 'game'), 'ncaaf': ('1q', '1h', 'game'), 'ncaab': ('1h', 'game')}
@@ -187,8 +205,30 @@ def inline(kind, data):
 
 
 def tool_pills(root, on):
-    out = ''.join(f'<a class="bb-pill{" on" if on == p else ""}" href="{root}{p}">{esc(n)}</a>' for p, n in TOOLS)
+    """All tools, then the tools like this one."""
+    group = next((g for _h, _l, g in HUB_GROUPS if on in g), [])
+    out = f'<a class="bb-pill" href="{root}{HUB}">All tools</a>' + ''.join(
+        f'<a class="bb-pill{" on" if on == p else ""}" href="{root}{p}">{esc(CARDS[p][0])}</a>' for p in group)
     return f'<nav class="bb-pills" aria-label="Betting tools">{out}</nav>'
+
+
+def crumb(name, root, rel):
+    import seo
+    base = seo.site_url()
+    ld = {'@context': 'https://schema.org', '@graph': [
+        {'@type': 'BreadcrumbList', 'itemListElement': [
+            {'@type': 'ListItem', 'position': 1, 'name': 'Betting Tools', 'item': base + HUB},
+            {'@type': 'ListItem', 'position': 2, 'name': name, 'item': base + rel}]},
+        {'@type': 'WebApplication', 'name': name, 'url': base + rel, 'applicationCategory': 'UtilitiesApplication', 'operatingSystem': 'Any',
+         'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'}}]}
+    return (f'<nav class="gd-crumb" aria-label="Breadcrumb"><a href="{root}{HUB}">Betting Tools</a><span aria-hidden="true">&rsaquo;</span><span aria-current="page">{esc(name)}</span></nav>'
+            f'<script type="application/ld+json">{json.dumps(ld).replace("</", "<" + chr(92) + "/")}</script>')
+
+
+def strip(root, keys, title='Betting tools', line=''):
+    """A row of tool pills for any page (Chris, Dec 28: "everything across the site")."""
+    pl = ''.join(f'<a class="gd-pill" href="{root}{k}">{esc(CARDS[k][0])}</a>' for k in keys) + f'<a class="gd-pill" href="{root}{HUB}">All betting tools</a>'
+    return (f'<section class="lr-strip"><h2>{esc(title)}</h2>' + (f'<p class="lr-p">{esc(line)}</p>' if line else '') + f'<div class="gd-pills">{pl}</div></section>')
 
 
 def head(h1, sub):
@@ -237,9 +277,9 @@ def ride_words():
 def ride_page(root):
     qa = [('What does let it ride mean in sports betting?', 'You put the whole payout from one win, your bet and the profit, on the next bet. Keep winning and it grows fast. Lose once and it is all gone.'),
           ('How much does $100 become after 5 straight wins at -110?', f'About {money(100 * (1 + 100 / 110) ** 5)}. You would hit five straight about 1 time in 32.'),
-          ('Is a rollover the same as a parlay?', 'The math is close to the same. The difference is that you can stop, cash out some or shop for a better price between games. A parlay is locked the moment you bet it.'),
-          ('Will a sportsbook let you keep rolling it over?', 'Not forever. Every betting shop and prediction market sets its own max wager, and they are always changing. Expect a lower one on quarters, periods and halves, often around $500 to $1,000, and a higher one on full games.')]
-    return (f'<div class="lr hp-sec" data-lr-root="{root}">{head("Let It Ride Calculator", "Roll every win into the next bet and see where it takes you.")}'
+          ('Is letting it ride the same as a parlay?', 'The math is close to the same. The difference is that you can stop, cash out some or shop for a better price between games. A parlay is locked the moment you bet it.'),
+          ('Will a sportsbook let you keep letting it ride?', 'Not forever. Every betting shop and prediction market sets its own max wager, and they are always changing. Expect a lower one on quarters, periods and halves, often around $500 to $1,000, and a higher one on full games.')]
+    return (f'<div class="lr hp-sec" data-lr-tool="letitride" data-lr-root="{root}">{crumb("Let It Ride Calculator", root, LIR)}{head("Let It Ride Calculator", "Roll every win into the next bet and see where it takes you.")}'
             f'{tool_pills(root, LIR)}{inline("lr-sports", tool_sports())}<div data-lr-app="ride"><noscript><p>Turn on JavaScript to use the calculator.</p></noscript></div>'
             f'<section class="lr-sec"><h2>Each sport&rsquo;s biggest ride</h2><p class="lr-p">The best run by any team on any bet, rolled over at the prices the books posted. '
             f'No book would take the last few bets at that size.</p>{ride_words()}</section>'
@@ -256,14 +296,16 @@ SYSTEMS = [('Flat', 'Bet the same amount every time.', 'You always know what you
 
 
 def sim_page(root):
-    cards = ''.join(f'<div class="st-card lr-sys lr-m{i}"><h3>{n}</h3><p>{esc(w)}</p><p><b class="lr-up">Good:</b> {esc(g)}</p><p><b class="lr-dn">Bad:</b> {esc(b)}</p></div>'
+    links = ['', MAR, FIB, PAR]
+    cards = ''.join(f'<div class="st-card lr-sys lr-m{i}"><h3>{f"<a href={chr(34)}{root}{links[i]}{chr(34)}>{n} &rarr;</a>" if links[i] else n}</h3><p>{esc(w)}</p><p><b class="lr-up">Good:</b> {esc(g)}</p><p><b class="lr-dn">Bad:</b> {esc(b)}</p></div>'
                     for i, (n, w, g, b) in enumerate(SYSTEMS))
     qa = [('Does the Martingale system work in sports betting?', 'It wins small a lot and loses big once in a while. If your picks lose at the price you are laying, doubling up loses too, and the bad streak gets here sooner than you think.'),
           ('What is the Paroli system?', 'The opposite of Martingale: you double after a win instead of a loss, up to three wins in a row, then go back to your first bet.'),
           ('What is Fibonacci betting?', 'You size your bets by the Fibonacci numbers: 1, 1, 2, 3, 5, 8. Move up one after a loss and back two after a win.'),
-          ('Which bet sizing system is best?', 'None of them turns a losing bet into a winning one. Flat betting is the easiest on your bankroll and the easiest to track, which is why our records count every pick at the same size.')]
-    return (f'<div class="lr hp-sec" data-lr-root="{root}">{head("Bet Size Simulator", "Same bets, four ways to size them: flat, Martingale, Fibonacci and Paroli. See who ends up ahead.")}'
+          ('What is the best bet sizing system?', 'None of them turns a losing bet into a winning one. Flat betting is the easiest on your bankroll and the easiest to track, which is why our records count every pick at the same size.')]
+    return (f'<div class="lr hp-sec" data-lr-tool="betsize" data-lr-root="{root}">{crumb("Bet Size Simulator", root, BSS)}{head("Bet Size Simulator", "Same bets, four ways to size them: flat, Martingale, Fibonacci and Paroli. See who ends up ahead.")}'
             f'{tool_pills(root, BSS)}{inline("lr-sports", tool_sports())}<div data-lr-app="sim"><noscript><p>Turn on JavaScript to use the simulator.</p></noscript></div>'
+            f'<section class="lr-sec"><h2>What&rsquo;s your next bet?</h2><p class="lr-p">Tap Won or Lost after each game and every system tells you what to bet next.</p><div data-lr-app="next"></div></section>'
             f'<section class="lr-sec"><h2>The four systems</h2><div class="lr-learn">{cards}</div>'
             f'<p class="lr-lead lr-gold">None of these turn a losing bet into a winning one. They only change how it feels on the way.</p></section>{faq(qa)}{FOOT}</div>{script_tag(root)}')
 
@@ -357,13 +399,165 @@ def sudden_page(root):
           ('Why can the future pay more than rolling it over?', 'When a team keeps winning big, every moneyline after that gets more expensive. The future locked its price before any of that happened.'),
           ('When does rolling it over pay more?', 'When your team is an underdog, or close to it, along the way. You also get to shop for the best price each game and stop whenever you want.'),
           ('Why only the NFL, the College Football Playoff and March Madness?', 'One loss ends it in all three, so a future is really a string of single games. The NBA, NHL and MLB play series, so there is no single moneyline to roll each round.')]
-    return (f'<div class="hp-sec lr-page">{head("Sudden Death Calculator", "Win or go home. Take the future, or roll the moneyline game by game?")}{tool_pills(root, SDC)}'
+    return (f'<div class="hp-sec lr-page" data-lr-tool="suddendeath">{crumb("Sudden Death Calculator", root, SDC)}{head("Sudden Death Calculator", "Win or go home. Take the future, or roll the moneyline game by game?")}{tool_pills(root, SDC)}'
             f'{sd_app(kinds, root)}<section class="lr lr-sec"><h2>Future or roll it?</h2>{PROS}</section>{faq(qa)}{FOOT}</div>')
 
 
-PAGES = [(LIR, 'Let It Ride Calculator: Roll Over Your Winning Bets | Run To Your Bets',
+# ---------------------------------------------------------------- a page a system
+FIBS = [1, 1]
+while len(FIBS) < 40:
+    FIBS.append(FIBS[-1] + FIBS[-2])
+
+
+def play(m, seq, base=10.0, roll=500.0, lim=0):
+    """The simulator's rules (ride_client.js play), never quitting a chase: (profit, ran out?)."""
+    money, step, wins = roll, 0, 0
+    for r in seq:
+        stake = base * (1 if m == 0 else 2 ** step if m == 1 else FIBS[min(step, 39)] if m == 2 else 2 ** wins)
+        if lim:
+            stake = min(stake, lim)
+        if stake > money + 1e-9:
+            return money - roll, True
+        if r > 0:
+            money += stake * r
+            step = 0 if m == 1 else max(0, step - 2)
+            wins = 0 if wins >= 2 else wins + 1
+        elif r < 0:
+            money -= stake
+            step, wins = step + 1, 0
+    return money - roll, False
+
+
+_REAL = {}
+SHORT = {'college-basketball': 'NCAAB', 'college-football': 'NCAAF'}   # phones
+
+
+def real_results(m):
+    """Every team on every bet, $10 to start and a $500 bankroll: [(sport, seasons, % ahead, % ran out, average, flat's average)]."""
+    if not _REAL:
+        for s in order():
+            d = _DOCS[s]
+            seqs = []
+            for _n, rows in d['teams'].values():
+                for i in range(len(d['bets'])):
+                    q = [z[2 + 2 * i] / 1000 for z in rows if z[2 + 2 * i] is not None]
+                    if len(q) >= 10:
+                        seqs.append(q)
+            if len(seqs) >= 50:
+                _REAL[s] = (d['name'], d['when'], [[play(k, q) for q in seqs] for k in range(4)])
+    out = []
+    for s, (name, when, res) in _REAL.items():
+        x, n = res[m], len(res[m])
+        out.append((name, when, n, sum(1 for e, _ in x if e > 0.5) / n, sum(1 for _, b in x if b) / n, sum(e for e, _ in x) / n, sum(e for e, _ in res[0]) / n, SHORT.get(s, name)))
+    return out
+
+
+def signed(v):
+    v = int(round(v))
+    return f'{"+" if v > 0 else "-" if v < 0 else ""}${abs(v):,}'
+
+
+def results_table(m, name):
+    rows = real_results(m)
+    if not rows:
+        return ''
+    n = sum(r[2] for r in rows)
+    ahead, bust = sum(r[3] * r[2] for r in rows) / n, sum(r[4] * r[2] for r in rows) / n
+    avg, flat = sum(r[5] * r[2] for r in rows) / n, sum(r[6] * r[2] for r in rows) / n
+    tone = lambda v: 'lr-up' if v > 0.5 else 'lr-dn' if v < -0.5 else ''
+    body = ''.join(f'<tr><th scope="row"><span class="nm-full">{esc(r[0])}</span><span class="nm-abbr">{esc(r[7])}</span>{"*" if r[1] == "last season" else ""}</th><td>{r[3] * 100:.0f}%</td><td>{r[4] * 100:.0f}%</td>'
+                   f'<td class="{tone(r[5])}">{signed(r[5])}</td><td class="{tone(r[6])}">{signed(r[6])}</td></tr>' for r in rows)
+    verdict = ('That is worse than betting $10 every time' if avg < flat - 1 else 'That is better than betting $10 every time' if avg > flat + 1 else 'That is about the same as betting $10 every time')
+    return (f'<section class="lr-sec"><h2>{name} on real games</h2><p class="lr-p">We ran {name} on every team and every bet we track: {n:,} runs at the prices the books posted, '
+            f'starting at $10 with a $500 bankroll. It finished ahead {ahead * 100:.0f}% of the time and ran out of money {bust * 100:.0f}% of the time. '
+            f'The average run ended at {signed(avg)}. {verdict} ({signed(flat)}).</p>'
+            f'<div class="lr-tabw"><table class="lr-tab"><thead><tr><th scope="col">Sport</th><th scope="col">Ahead</th><th scope="col">Ran out</th><th scope="col">Average</th>'
+            f'<th scope="col">Flat</th></tr></thead><tbody>{body}</tbody></table>'
+            + ('<p class="lr-note">* Last season.</p>' if any(r[1] == "last season" for r in rows) else '') + '</div></section>')
+
+
+SYS = {
+    MAR: (1, 'Martingale', 'Double after every loss, go back to your first bet after a win. See your next bet, and how fast it gets big.', [
+        ('How the Martingale works', ['Start with your normal bet. Win, and you bet the same amount again. Lose, and you double it. Keep doubling until you win, then start over at the first bet.',
+                                      'A $10 bettor goes 10, 20, 40, 80, 160, 320, 640. Six losses in a row and you are down $630, with a $640 bet next just to climb out.']),
+        ('The part nobody tells you', ['Doubling only gets you all the way back at even money. At -110 every win pays a little less than you bet, so the hole grows while you chase. Lose four straight, win the fifth, and a $10 bettor is still down about $5.',
+                                       'Then there is the max wager. With a $500 limit, a $10 Martingale is finished after six losses because it can&rsquo;t place the seventh bet.']),
+        ('The good and the bad', ['<b class="lr-up">Good:</b> most runs end in a small win, and it is simple to follow.', '<b class="lr-dn">Bad:</b> one long losing streak takes back all of those small wins and more. Every team has one of those streaks in it.'])],
+        [('Does the Martingale work in sports betting?', 'It wins small a lot and loses big once in a while. It does not turn losing picks into winning ones, and the max wager stops it when you need it most.'),
+         ('How many losses in a row can a Martingale take?', 'With a $10 first bet and a $500 bankroll, five. After five losses you are down $310, and the next bet is $320 with only $190 left.'),
+         ('What is a safer way to use it?', 'Set a stop before you start, like four losses in a row, and take the loss. Four losses at $10 is $150. You can also bet flat, which is how we track every pick.'),
+         ('What is a reverse Martingale?', 'Doubling after a win instead of a loss. The three-win version of it is called Paroli.')]),
+    FIB: (2, 'Fibonacci', 'Move up the line after a loss: 1, 1, 2, 3, 5, 8. Move back two after a win. See your next bet and how deep it gets.', [
+        ('How Fibonacci betting works', ['Your bets follow the Fibonacci numbers: 1, 1, 2, 3, 5, 8, 13. Each number is the last two added together. Lose, and you move up one spot. Win, and you move back two.',
+                                         'A $10 bettor goes 10, 10, 20, 30, 50, 80 on a losing streak. Six losses costs $200. The Martingale would be down $630 by then.']),
+        ('What one win does', ['One win doesn&rsquo;t clear the hole. It moves you back two spots, so you need more wins to get all the way back. Lose five straight and you are down $120. Win the next one at -110 and you are still down about $47.',
+                               'The bright side is time. The bets grow slower, so your bankroll and the max wager both last longer.']),
+        ('The good and the bad', ['<b class="lr-up">Good:</b> it is gentler than the Martingale, and it can take a longer losing streak.', '<b class="lr-dn">Bad:</b> you can win almost as often as you lose and still be stuck in the hole, betting more than you ever planned to.'])],
+        [('Does Fibonacci betting work for sports?', 'It spreads the pain out, but it is still chasing. If your picks lose at the price you are laying, bigger bets lose more.'),
+         ('What is the Fibonacci betting sequence?', '1, 1, 2, 3, 5, 8, 13, 21, 34. Multiply each number by your first bet. Move up one after a loss and back two after a win.'),
+         ('Is Fibonacci better than Martingale?', 'It is slower and safer. After six straight losses at $10, Fibonacci is down $200 and Martingale is down $630. Martingale gets even faster when it works.'),
+         ('When do you start over?', 'When you get back to the first number, or when you hit the stop you set before you started.')]),
+    PAR: (3, 'Paroli', 'Double after a win. Win three straight and take the money. Any loss sends you back to your first bet.', [
+        ('How the Paroli works', ['Start with your normal bet. Win, and you double it. Win again, and you double it again. After three straight wins you stop, keep it all and go back to your first bet. Any loss sends you back too.',
+                                  'A $10 bettor goes 10, 20, 40. Hit all three at -110 and you are up about $64.']),
+        ('What you are risking', ['You are pressing with money you just won, so a cold streak only costs your normal bet each time. The catch is the third bet. Win two and lose the third, and you gave back everything you won plus about $13.',
+                                  'If every bet is a coin flip, you hit three in a row about 1 time in 8.']),
+        ('The good and the bad', ['<b class="lr-up">Good:</b> it loves a hot team, and it never has you chasing a loss.', '<b class="lr-dn">Bad:</b> win, win, lose feels terrible, and it happens as often as hitting all three.'])],
+        [('Does the Paroli system work for sports betting?', 'It does best when wins come in bunches. It still needs winning picks. What it gets right is that you never raise your bet after a loss.'),
+         ('What is the difference between Paroli and letting it ride?', 'Paroli stops after three wins and banks the money. Letting it ride keeps going until you cash out or lose.'),
+         ('How many wins in a row should you press?', 'Three is the classic number. Each extra win you go for pays double but comes in about half as often.'),
+         ('Is Paroli the same as a reverse Martingale?', 'It is the most common version of it. Both double after a win, and Paroli caps it at three.')]),
+}
+
+
+def system_page(rel, root):
+    m, name, sub, secs, qa = SYS[rel]
+    h1 = f'{name} Calculator'
+    text = ''.join(f'<section class="lr-sec lr-text"><h2>{h}</h2>{"".join(f"<p>{p}</p>" for p in ps)}</section>' for h, ps in secs)
+    return (f'<div class="lr hp-sec" data-lr-tool="betsize" data-lr-root="{root}">{crumb(h1, root, rel)}{head(h1, sub)}{tool_pills(root, rel)}'
+            f'<div data-lr-app="next" data-lr-sys="{m}"><noscript><p>Turn on JavaScript to use the calculator.</p></noscript></div>'
+            f'{text}{results_table(m, name)}<p class="lr-p lr-next"><a href="{root}{BSS}">Try {name} against the other systems in the Bet Size Simulator &rarr;</a></p>'
+            f'{faq(qa)}{FOOT}</div>{script_tag(root)}')
+
+
+# ---------------------------------------------------------------- the hub
+
+def tool_card(rel, root):
+    n, line, ic = CARDS[rel]
+    return (f'<a class="lr-tool" href="{root}{rel}"><span class="lr-tic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" '
+            f'stroke-linejoin="round">{ic}</svg></span><span><b>{esc(n)}</b><span>{esc(line)}</span></span></a>')
+
+
+def hub_page(root):
+    import seo
+    base = seo.site_url()
+    secs = ''.join(f'<section class="lr-sec"><h2>{esc(h)}</h2><p class="lr-p">{esc(l)}</p><div class="lr-tools">{"".join(tool_card(r, root) for r in g)}</div></section>' for h, l, g in HUB_GROUPS)
+    pick = [('My team is hot. What if I keep riding them?', LIR), ('Should I bet them to win it all, or go game by game?', SDC), ('How much should I bet after a loss?', BSS),
+            ('What does this parlay pay, and is the price fair?', PLC), ('I like five games but I don&rsquo;t trust all five.', RRC)]
+    ask = ''.join(f'<li><span>{q}</span><a href="{root}{r}">{esc(CARDS[r][0])} &rarr;</a></li>' for q, r in pick)
+    items = [r for _h, _l, g in HUB_GROUPS for r in g]
+    ld = {'@context': 'https://schema.org', '@type': 'ItemList', 'name': 'Betting Tools', 'itemListElement': [
+        {'@type': 'ListItem', 'position': i, 'name': CARDS[r][0], 'url': base + r} for i, r in enumerate(items, 1)]}
+    qa = [('Are these betting tools free?', 'Yes. Every calculator is free. Using a real team&rsquo;s season or streak takes a free account.'.replace('&rsquo;', "'")),
+          ('What makes these different from other betting calculators?', 'They run on real games. Let It Ride plays back actual streaks at the prices that were posted, and the bet sizing tools test each system on every team we track.'),
+          ('Which betting calculator should I start with?', 'If you bet parlays, start with the Parlay Calculator. It shows the true odds next to what you are being paid. If you bet one game at a time, try the Bet Size Simulator.'),
+          ('Can a betting system make me a winner?', 'No. Bet sizing changes how your wins and losses feel. Better picks and better prices change your results.')]
+    return (f'<div class="lr hp-sec" data-lr-root="{root}">{head("Betting Tools", "Free calculators that show what a bet really pays, what it risks and what happens if you keep going.")}'
+            f'{secs}<section class="lr-sec"><h2>Which one do I need?</h2><ul class="lr-ask">{ask}</ul></section>'
+            f'<script type="application/ld+json">{json.dumps(ld)}</script>{faq(qa)}{FOOT}</div>')
+
+
+PAGES = [(HUB, 'Free Sports Betting Tools & Calculators | Run To Your Bets',
+          'Free betting tools: parlay, round robin, Martingale, Fibonacci and Paroli calculators, plus Let It Ride and Sudden Death, all built on real games.', hub_page),
+         (LIR, 'Let It Ride Calculator: What a Winning Streak Pays | Run To Your Bets',
           'See what a bet becomes if you let every win ride: count the wins, hit a goal or replay a real team\'s streak at real prices, with house limits built in.', ride_page),
          (BSS, 'Bet Size Simulator: Martingale, Fibonacci & Paroli vs Flat | Run To Your Bets',
           'Test Martingale, Fibonacci, Paroli and flat betting on a real team\'s season or your own numbers. See the profit, the biggest bet and how often each goes broke.', sim_page),
-         (SDC, 'Sudden Death: Super Bowl, CFP & March Madness Future or Rollover? | Run To Your Bets',
+         (MAR, 'Martingale Calculator for Sports Betting | Run To Your Bets',
+          'Free Martingale calculator: your next bet after every win or loss, how much you are down, where the max wager stops you and how it did on real games.', lambda root: system_page(MAR, root)),
+         (FIB, 'Fibonacci Betting Calculator for Sports | Run To Your Bets',
+          'Free Fibonacci betting calculator: your next bet after every win or loss, how deep a losing streak gets and how the system did on this season\'s real games.', lambda root: system_page(FIB, root)),
+         (PAR, 'Paroli Betting System Calculator for Sports | Run To Your Bets',
+          'Free Paroli calculator: double after a win, stop at three straight. See your next bet, what a hot streak pays and how it did on this season\'s real games.', lambda root: system_page(PAR, root)),
+         (SDC, 'Sudden Death: Super Bowl, CFP & March Madness Future or Moneyline? | Run To Your Bets',
           'Should you bet the future or roll the moneyline? Compare both for every team in the NFL playoffs, the College Football Playoff and March Madness.', sudden_page)]

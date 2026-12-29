@@ -1143,6 +1143,413 @@
      }
     ]
    }
+  },
+  "letitride": {
+   "label": "Let It Ride",
+   "show": true,
+   "new": true,
+   "title": "Let It Ride",
+   "steps": [
+    {
+     "title": "Pick a way to play",
+     "text": "Count wins shows what a streak pays. Hit a goal tells you how many straight wins you need. Real streak plays back a team's actual run."
+    },
+    {
+     "title": "Set your bet and price",
+     "text": "Put in what you start with and the price on each bet. Tap the sign in front of the price to switch between - and +."
+    },
+    {
+     "title": "Pocket some as you go",
+     "text": "Slide Pocket after each win to take part of the profit off the table. A loss ends the ride, but the pocket money stays yours."
+    },
+    {
+     "title": "Add your max wager",
+     "text": "Leave it at 0 for the dream. Type 500 and you see what you could really win once the house stops you."
+    },
+    {
+     "title": "Read the gold box",
+     "text": "That is the real number: what is left once your bet hits the limit and the rest stays in your pocket."
+    },
+    {
+     "title": "Slide the cash out",
+     "text": "On a real streak, slide to the game where you would have quit. Go one too far and it drops to $0."
+    }
+   ],
+   "tips": [
+    {
+     "text": "Tap any card under Biggest rides to play that streak back.",
+     "sports": []
+    },
+    {
+     "text": "The odds of hitting it are right under the payout. Six straight at -110 is about 1 in 64.",
+     "sports": []
+    },
+    {
+     "text": "A streak that already happened does not make the next game more likely to win.",
+     "sports": []
+    }
+   ],
+   "live": {
+    "show": true,
+    "new": true,
+    "title": "Let It Ride",
+    "steps": [
+     {
+      "title": "Pick a way to play",
+      "text": "Count wins shows what a streak pays. Hit a goal tells you how many straight wins you need. Real streak plays back a team's actual run."
+     },
+     {
+      "title": "Set your bet and price",
+      "text": "Put in what you start with and the price on each bet. Tap the sign in front of the price to switch between - and +."
+     },
+     {
+      "title": "Pocket some as you go",
+      "text": "Slide Pocket after each win to take part of the profit off the table. A loss ends the ride, but the pocket money stays yours."
+     },
+     {
+      "title": "Add your max wager",
+      "text": "Leave it at 0 for the dream. Type 500 and you see what you could really win once the house stops you."
+     },
+     {
+      "title": "Read the gold box",
+      "text": "That is the real number: what is left once your bet hits the limit and the rest stays in your pocket."
+     },
+     {
+      "title": "Slide the cash out",
+      "text": "On a real streak, slide to the game where you would have quit. Go one too far and it drops to $0."
+     }
+    ],
+    "tips": [
+     {
+      "text": "Tap any card under Biggest rides to play that streak back.",
+      "sports": []
+     },
+     {
+      "text": "The odds of hitting it are right under the payout. Six straight at -110 is about 1 in 64.",
+      "sports": []
+     },
+     {
+      "text": "A streak that already happened does not make the next game more likely to win.",
+      "sports": []
+     }
+    ]
+   }
+  },
+  "suddendeath": {
+   "label": "Sudden Death",
+   "show": true,
+   "new": true,
+   "title": "Sudden Death",
+   "steps": [
+    {
+     "title": "Pick a tournament and a team",
+     "text": "NFL, CFP or March Madness. One loss ends it in all three, so a future is really a string of single games."
+    },
+    {
+     "title": "Check the future",
+     "text": "The price is the best one we found today. Change it if yours is different."
+    },
+    {
+     "title": "Look at each round",
+     "text": "A game marked posted uses the real moneyline. The rest are our guess, so change any price you like."
+    },
+    {
+     "title": "Compare the two boxes",
+     "text": "Future is what you get if they win it all. Roll it is what you get if you put every win on the next game. The bigger one is green."
+    },
+    {
+     "title": "Scan every team",
+     "text": "The table shows both ways for the whole field. Tap a team to load it."
+    }
+   ],
+   "tips": [
+    {
+     "text": "If your team wins big, the next moneyline gets more expensive. That is how the Seahawks and Indiana futures beat rolling it last season.",
+     "sports": []
+    },
+    {
+     "text": "Rolling it lets you stop or shop for a better price between games. A future locks your price today.",
+     "sports": []
+    },
+    {
+     "text": "Max wagers on futures are usually lower than on a single game.",
+     "sports": []
+    }
+   ],
+   "live": {
+    "show": true,
+    "new": true,
+    "title": "Sudden Death",
+    "steps": [
+     {
+      "title": "Pick a tournament and a team",
+      "text": "NFL, CFP or March Madness. One loss ends it in all three, so a future is really a string of single games."
+     },
+     {
+      "title": "Check the future",
+      "text": "The price is the best one we found today. Change it if yours is different."
+     },
+     {
+      "title": "Look at each round",
+      "text": "A game marked posted uses the real moneyline. The rest are our guess, so change any price you like."
+     },
+     {
+      "title": "Compare the two boxes",
+      "text": "Future is what you get if they win it all. Roll it is what you get if you put every win on the next game. The bigger one is green."
+     },
+     {
+      "title": "Scan every team",
+      "text": "The table shows both ways for the whole field. Tap a team to load it."
+     }
+    ],
+    "tips": [
+     {
+      "text": "If your team wins big, the next moneyline gets more expensive. That is how the Seahawks and Indiana futures beat rolling it last season.",
+      "sports": []
+     },
+     {
+      "text": "Rolling it lets you stop or shop for a better price between games. A future locks your price today.",
+      "sports": []
+     },
+     {
+      "text": "Max wagers on futures are usually lower than on a single game.",
+      "sports": []
+     }
+    ]
+   }
+  },
+  "betsize": {
+   "label": "Bet Size Simulator",
+   "show": true,
+   "new": true,
+   "title": "Bet sizing",
+   "steps": [
+    {
+     "title": "Start with your numbers",
+     "text": "Put in how often you win, the price you usually lay, your first bet and your bankroll."
+    },
+    {
+     "title": "Compare the four systems",
+     "text": "Flat bets the same every time. Martingale doubles after a loss. Fibonacci climbs slower. Paroli doubles after a win."
+    },
+    {
+     "title": "Look past the profit",
+     "text": "Run out of money is the one to watch. A system can win most of the time and still go broke."
+    },
+    {
+     "title": "Set a stop and a max wager",
+     "text": "Pick how many losses in a row you will take, and the most your book lets you bet. Both change who comes out ahead."
+    },
+    {
+     "title": "Try a real team",
+     "text": "Run all four on a team's actual season, betting them or fading them every game."
+    },
+    {
+     "title": "Get your next bet",
+     "text": "Tap Won or Lost after each game and it tells you what each system bets next."
+    }
+   ],
+   "tips": [
+    {
+     "text": "No system turns losing picks into winning ones. It only changes how you get there.",
+     "sports": []
+    },
+    {
+     "text": "At -110 you need to win 52.4% to break even, whatever you bet.",
+     "sports": []
+    },
+    {
+     "text": "New to this? Bet the same amount every time until you know how often you win.",
+     "sports": []
+    }
+   ],
+   "live": {
+    "show": true,
+    "new": true,
+    "title": "Bet sizing",
+    "steps": [
+     {
+      "title": "Start with your numbers",
+      "text": "Put in how often you win, the price you usually lay, your first bet and your bankroll."
+     },
+     {
+      "title": "Compare the four systems",
+      "text": "Flat bets the same every time. Martingale doubles after a loss. Fibonacci climbs slower. Paroli doubles after a win."
+     },
+     {
+      "title": "Look past the profit",
+      "text": "Run out of money is the one to watch. A system can win most of the time and still go broke."
+     },
+     {
+      "title": "Set a stop and a max wager",
+      "text": "Pick how many losses in a row you will take, and the most your book lets you bet. Both change who comes out ahead."
+     },
+     {
+      "title": "Try a real team",
+      "text": "Run all four on a team's actual season, betting them or fading them every game."
+     },
+     {
+      "title": "Get your next bet",
+      "text": "Tap Won or Lost after each game and it tells you what each system bets next."
+     }
+    ],
+    "tips": [
+     {
+      "text": "No system turns losing picks into winning ones. It only changes how you get there.",
+      "sports": []
+     },
+     {
+      "text": "At -110 you need to win 52.4% to break even, whatever you bet.",
+      "sports": []
+     },
+     {
+      "text": "New to this? Bet the same amount every time until you know how often you win.",
+      "sports": []
+     }
+    ]
+   }
+  },
+  "parlaycalc": {
+   "label": "Parlay Calculator",
+   "show": true,
+   "new": true,
+   "title": "Parlay Calculator",
+   "steps": [
+    {
+     "title": "Put in your bet",
+     "text": "Type how much you are putting on the ticket."
+    },
+    {
+     "title": "Add each leg's price",
+     "text": "Tap the sign to switch between - and +. Add a leg for every game on the ticket."
+    },
+    {
+     "title": "Add the other side",
+     "text": "Put in the price on the other side of each leg. That is how we take the book's cut out."
+    },
+    {
+     "title": "Tap Calculate",
+     "text": "You get the parlay's price, what it pays and your chance to win it."
+    },
+    {
+     "title": "Check the book's edge",
+     "text": "True odds is what the ticket should pay. The gap between that and your price is what the book keeps."
+    }
+   ],
+   "tips": [
+    {
+     "text": "Every leg you add gives the book a bigger edge.",
+     "sports": []
+    },
+    {
+     "text": "Shop each leg first. A better price on every leg adds up fast on a parlay.",
+     "sports": []
+    }
+   ],
+   "live": {
+    "show": true,
+    "new": true,
+    "title": "Parlay Calculator",
+    "steps": [
+     {
+      "title": "Put in your bet",
+      "text": "Type how much you are putting on the ticket."
+     },
+     {
+      "title": "Add each leg's price",
+      "text": "Tap the sign to switch between - and +. Add a leg for every game on the ticket."
+     },
+     {
+      "title": "Add the other side",
+      "text": "Put in the price on the other side of each leg. That is how we take the book's cut out."
+     },
+     {
+      "title": "Tap Calculate",
+      "text": "You get the parlay's price, what it pays and your chance to win it."
+     },
+     {
+      "title": "Check the book's edge",
+      "text": "True odds is what the ticket should pay. The gap between that and your price is what the book keeps."
+     }
+    ],
+    "tips": [
+     {
+      "text": "Every leg you add gives the book a bigger edge.",
+      "sports": []
+     },
+     {
+      "text": "Shop each leg first. A better price on every leg adds up fast on a parlay.",
+      "sports": []
+     }
+    ]
+   }
+  },
+  "roundrobin": {
+   "label": "Round Robin Calculator",
+   "show": true,
+   "new": true,
+   "title": "Round Robin Calculator",
+   "steps": [
+    {
+     "title": "Add three to eight legs",
+     "text": "Put in the price for each team you like."
+    },
+    {
+     "title": "Pick your parlay sizes",
+     "text": "By 2s makes every two-team parlay from your list. By 3s makes every three-team one."
+    },
+    {
+     "title": "Set the bet per ticket",
+     "text": "This is the amount on each parlay, not the total. The calculator shows what the whole thing costs."
+    },
+    {
+     "title": "Tap Calculate",
+     "text": "See how many tickets you have, the cost and what comes back if all, most or only some of your legs win."
+    }
+   ],
+   "tips": [
+    {
+     "text": "A round robin lets you lose a leg and still get paid. The price is more tickets to buy.",
+     "sports": []
+    },
+    {
+     "text": "Check the cost before you bet. Five legs by 2s, 3s, 4s and all 5 is 26 tickets.",
+     "sports": []
+    }
+   ],
+   "live": {
+    "show": true,
+    "new": true,
+    "title": "Round Robin Calculator",
+    "steps": [
+     {
+      "title": "Add three to eight legs",
+      "text": "Put in the price for each team you like."
+     },
+     {
+      "title": "Pick your parlay sizes",
+      "text": "By 2s makes every two-team parlay from your list. By 3s makes every three-team one."
+     },
+     {
+      "title": "Set the bet per ticket",
+      "text": "This is the amount on each parlay, not the total. The calculator shows what the whole thing costs."
+     },
+     {
+      "title": "Tap Calculate",
+      "text": "See how many tickets you have, the cost and what comes back if all, most or only some of your legs win."
+     }
+    ],
+    "tips": [
+     {
+      "text": "A round robin lets you lose a leg and still get paid. The price is more tickets to buy.",
+      "sports": []
+     },
+     {
+      "text": "Check the cost before you bet. Five legs by 2s, 3s, 4s and all 5 is 26 tickets.",
+      "sports": []
+     }
+    ]
+   }
   }
  },
  "on_index": [

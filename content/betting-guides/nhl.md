@@ -106,3 +106,4 @@ This season, {{nhl.1p.top_score:season}}.
 - [What a 3-way moneyline is](/betting-guides/3-way-moneyline/) · [How BTTS works](/betting-guides/btts/) · [Totals explained](/betting-guides/totals/)
 - [Bet by persona](/betting-guides/bet-by-persona/): what kind of bettor are you?
 - [How to bet parlays](/betting-guides/parlays/): how they pay and how we build ours
+- [Betting tools](/betting-tools/): Let It Ride, parlay and bet size calculators

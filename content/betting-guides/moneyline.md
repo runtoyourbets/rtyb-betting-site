@@ -54,3 +54,4 @@ No. A 2-way pushes on a tie. A 3-way makes the tie its own bet, and Team A and T
 
 - [Today's odds](/odds/), best price outlined in green
 - [Spread explained](/betting-guides/spread/) · [3-way explained](/betting-guides/3-way-moneyline/) · [Glossary](/betting-guides/glossary/)
+- [Let It Ride](/betting-tools/let-it-ride/) · [Sudden Death](/futures/sudden-death/) · [All betting tools](/betting-tools/)

@@ -97,3 +97,4 @@ No. Most bettors switch depending on the night. Whatever works for you, works fo
 - [How to Bet Parlays](/betting-guides/parlays/)
 - [Trends](/trends/) · [Streaks](/streaks/)
 - [Line Moves](/betting-guides/glossary/#line-check) · [Units](/betting-guides/units/)
+- [Betting tools](/betting-tools/): Let It Ride, parlay and bet size calculators

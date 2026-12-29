@@ -3697,6 +3697,108 @@
    "long": "",
    "status": "live",
    "edited": "2026-12-19"
+  },
+  "term:martingale": {
+   "name": "Martingale",
+   "category": "terms",
+   "sports": [
+    "nhl",
+    "nba",
+    "wnba",
+    "mlb",
+    "ncaab",
+    "nfl",
+    "ncaaf"
+   ],
+   "short": "Doubling your bet after every loss and going back to the first bet after a win. Most runs end in a small win, but one long losing streak costs more than all of them.",
+   "long": "",
+   "status": "live",
+   "edited": "2026-12-28"
+  },
+  "term:fibonacci-betting": {
+   "name": "Fibonacci Betting",
+   "category": "terms",
+   "sports": [
+    "nhl",
+    "nba",
+    "wnba",
+    "mlb",
+    "ncaab",
+    "nfl",
+    "ncaaf"
+   ],
+   "short": "Sizing bets by 1, 1, 2, 3, 5, 8: up one spot after a loss, back two after a win. It chases slower than the Martingale.",
+   "long": "",
+   "status": "live",
+   "edited": "2026-12-28"
+  },
+  "term:paroli": {
+   "name": "Paroli",
+   "category": "terms",
+   "sports": [
+    "nhl",
+    "nba",
+    "wnba",
+    "mlb",
+    "ncaab",
+    "nfl",
+    "ncaaf"
+   ],
+   "short": "Doubling your bet after a win, up to three straight, then starting over. A loss only costs the first bet, unless it comes after you have pressed.",
+   "long": "",
+   "status": "live",
+   "edited": "2026-12-28"
+  },
+  "term:let-it-ride": {
+   "name": "Let It Ride",
+   "category": "terms",
+   "sports": [
+    "nhl",
+    "nba",
+    "wnba",
+    "mlb",
+    "ncaab",
+    "nfl",
+    "ncaaf"
+   ],
+   "short": "Putting the whole payout from one win on the next bet. It grows fast, and one loss ends it.",
+   "long": "",
+   "status": "live",
+   "edited": "2026-12-28"
+  },
+  "term:flat-betting": {
+   "name": "Flat Betting",
+   "category": "terms",
+   "sports": [
+    "nhl",
+    "nba",
+    "wnba",
+    "mlb",
+    "ncaab",
+    "nfl",
+    "ncaaf"
+   ],
+   "short": "Betting the same amount on every game, win or lose. It is how every record on Run To Your Bets is counted.",
+   "long": "",
+   "status": "live",
+   "edited": "2026-12-28"
+  },
+  "term:max-wager": {
+   "name": "Max Wager",
+   "category": "terms",
+   "sports": [
+    "nhl",
+    "nba",
+    "wnba",
+    "mlb",
+    "ncaab",
+    "nfl",
+    "ncaaf"
+   ],
+   "short": "The most you can bet on one game. Every betting shop and prediction market sets its own, and quarters, periods and halves are usually lower than full games.",
+   "long": "",
+   "status": "live",
+   "edited": "2026-12-28"
   }
  }
 }

@@ -118,3 +118,4 @@ Every leg is one of our picks, one leg per game (except a Game Script), with no 
 - [Parlay Payouts](/parlays/payouts/)
 - [Today's Picks](/picks/)
 - [Units](/betting-guides/units/)
+- [All betting tools](/betting-tools/)

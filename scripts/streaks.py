@@ -630,7 +630,13 @@ def page_body(sp, today, tabs=''):
     note = off_note(sp, today)
     bar = f'<div class="df2-off" role="note">{esc(note)}</div>' if note else ''
     return (tabs + bar + '<div id="sportApp" data-section="streaks"><div class="no-games-note">Loading&hellip;</div>'
-            '<noscript>This page needs JavaScript.</noscript></div>')
+            '<noscript>This page needs JavaScript.</noscript></div>' + tools_strip('__ROOT__/'))
+
+
+def tools_strip(root):
+    """Let It Ride and friends under every Streaks page (Chris, Dec 28)."""
+    import ride_tools as T
+    return T.strip(root, [T.LIR, T.PAR, T.BSS], 'What if you let it ride?', 'Take a real streak and see what $100 would have turned into.')
 
 
 def page_meta(sp):

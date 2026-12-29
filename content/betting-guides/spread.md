@@ -47,3 +47,4 @@ Only on a whole number, if the margin lands exactly on it. Spreads with a half p
 
 - [Today's odds](/odds/), best price outlined in green
 - [Moneyline explained](/betting-guides/moneyline/) · [Totals explained](/betting-guides/totals/) · [Glossary](/betting-guides/glossary/)
+- [Betting tools](/betting-tools/): Let It Ride, parlay and bet size calculators

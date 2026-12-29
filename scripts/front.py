@@ -2341,7 +2341,7 @@ def streaks_index_body(S, now_utc, h1, root='../'):
         wk = week_label([(x['day'], x['game']) for x in xs]) if sport.weekly else ''
         out += index_section(sport, inner, f'{root}{sports.section_path(sport.sp, "streaks").lstrip("/")}', f'More {esc(sport.label)} Streaks', wk)
     return (f'<div class="ix" id="ix-top"><div class="ix-head"><h1>{esc(h1)}</h1><span class="sl-date">{esc(day_label(day))}</span>{ix_sub("streaks")}</div>'
-            f'{_strip(S, now_utc, root)}{out}</div>')
+            f'{_strip(S, now_utc, root)}{out}{__import__('streaks').tools_strip(root)}</div>')
 
 
 def index_body(S, now_utc, kind, root='../'):

@@ -49,6 +49,8 @@ Our records grade everything flat at 1 unit, so there's zero fluff: Picks at the
 
 Everybody chases. I've chased. And I learned the hard way that it rarely ends well. After a brutal beat, the worst thing you can do is double down to win it all back in one swing. Know when to take a lap around the track, cool off and walk away from the screen before your next play.
 
+Want to see what chasing does to a bankroll? The [Martingale Calculator](/betting-tools/martingale-calculator/) doubles every loss for you, and it gets ugly fast.
+
 ## FAQ
 
 ### What is a unit in sports betting?
@@ -67,3 +69,4 @@ We don't have enough saved prices for that team or market yet.
 
 - [Trends](/trends/): every trend's record and units, graded every night
 - [Moneyline explained](/betting-guides/moneyline/) · [Glossary](/betting-guides/glossary/)
+- [Bet Size Simulator](/betting-tools/bet-size-simulator/) · [Martingale](/betting-tools/martingale-calculator/) · [Fibonacci](/betting-tools/fibonacci-calculator/) · [Paroli](/betting-tools/paroli-calculator/)

@@ -60,6 +60,7 @@
 
     if (kind === 'ride') rideApp();
     else if (kind === 'sim') simApp();
+    else if (kind === 'next') nextApp();
     else suddenApp();
 
     /* ================================================= Let It Ride */
@@ -177,16 +178,17 @@
 
     /* ========================================= Bet Size Simulator */
     function simApp() {
-      var SP = sportsList(), S = { mode: 'own', sp: SP.length ? SP[0][0] : '', team: null, bet: 0, side: 0, b: 10, r: 500, cap: 4 };
+      var SP = sportsList(), S = { mode: 'own', sp: SP.length ? SP[0][0] : '', team: null, bet: 0, side: 0, b: 10, r: 500, cap: 4, max: 0 };
       var M = ['Flat', 'Martingale', 'Fibonacci', 'Paroli'], F = [1, 1];
       while (F.length < 40) F.push(F[F.length - 1] + F[F.length - 2]);
       app.innerHTML = pills('smode', [['own', 'Make your own']].concat(SP.length ? [['real', 'Use a real team', 'data-lr-real']] : []), 'own') +
         '<div class="lr-two"><div class="st-card lr-in" data-el="in"></div><div class="lr-out" data-el="out" aria-live="polite"></div></div><div data-el="lg"></div>';
       /* seq: payout on a win, -1 a loss, 0 a push. cap: losses in a row before a chase quits (0 = never) */
-      function play(m, seq, base, roll, cap, line) {
-        var money = roll, low = roll, max = 0, step = 0, wins = 0, lost = 0, bust = 0, L = line ? [roll] : null;
+      function play(m, seq, base, roll, cap, line, lim) {
+        var money = roll, low = roll, max = 0, step = 0, wins = 0, lost = 0, bust = 0, hit = 0, L = line ? [roll] : null;
         for (var i = 0; i < seq.length; i++) {
           var stake = m === 0 ? base : m === 1 ? base * Math.pow(2, step) : m === 2 ? base * F[Math.min(step, 39)] : base * Math.pow(2, wins);
+          if (lim && stake > lim) { stake = lim; if (!hit) hit = i + 1; }
           if (stake > money + 1e-9) { bust = i + 1; break; }
           var r = seq[i];
           if (stake > max) max = stake;
@@ -196,7 +198,7 @@
           if (r > 0) { lost = 0; if (m === 1) step = 0; if (m === 2) step = Math.max(0, step - 2); if (m === 3) wins = wins >= 2 ? 0 : wins + 1; }
           else if (r < 0) { lost++; wins = 0; if (m === 1 || m === 2) { step++; if (cap && lost >= cap) { step = 0; lost = 0; } } }
         }
-        return { end: money - roll, max: max, low: low, bust: bust, line: L };
+        return { end: money - roll, max: max, low: low, bust: bust, hit: hit, line: L };
       }
       function rng(s) { return function() { s |= 0; s = s + 0x6D2B79F5 | 0; var t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
       function mean(a) { return a.reduce(function(x, y) { return x + y; }, 0) / a.length; }
@@ -214,7 +216,7 @@
       }
       function moneyFields() {
         return '<div class="lr-row">' + field('base', 'First bet ($)', S.b) + field('roll', 'Bankroll ($)', S.r) + '</div>' +
-          sel('cap', 'When you\'re chasing, get out after', [[3, '3 losses in a row'], [4, '4 losses in a row'], [5, '5 losses in a row'], [6, '6 losses in a row'], [0, 'Never, keep chasing']], S.cap);
+          sel('cap', 'When you\'re chasing, get out after', [[3, '3 losses in a row'], [4, '4 losses in a row'], [5, '5 losses in a row'], [6, '6 losses in a row'], [0, 'Never, keep chasing']], S.cap) + field('max', 'Max wager ($)', S.max, '0 means no limit. Try 500 to see what a house limit does to each system.');
       }
       function inputs() {
         el('lg').innerHTML = '';
@@ -234,14 +236,14 @@
         });
       }
       function draw() {
-        var base = S.b = Math.max(1, val('base', 10)), roll = S.r = Math.max(base, val('roll', 500)), cap = S.cap = val('cap', 4);
-        if (S.mode === 'real') return drawReal(base, roll, cap);
+        var base = S.b = Math.max(1, val('base', 10)), roll = S.r = Math.max(base, val('roll', 500)), cap = S.cap = val('cap', 4), lim = S.max = val('max', 0);
+        if (S.mode === 'real') return drawReal(base, roll, cap, lim);
         var wr = val('w', 50), pm = pay(price('p')), n = val('n', 100), be = 100 / (1 + pm), N = 1000, R = rng(1919), A = [[], [], [], []];
         out('w', wr + '%'); out('n', n);
         for (var k = 0; k < N; k++) {
           var s = [];
           for (var i = 0; i < n; i++) s.push(R() * 100 < wr ? pm : -1);
-          for (var m = 0; m < 4; m++) A[m].push(play(m, s, base, roll, cap));
+          for (var m = 0; m < 4; m++) A[m].push(play(m, s, base, roll, cap, false, lim));
         }
         var rs = A.map(function(a) {
           var e = a.map(function(r) { return r.end; }).sort(function(x, y) { return x - y; });
@@ -252,16 +254,16 @@
           cards(rs, function(r) { return [['Finish ahead', pc(r.ahead)], ['Run out of money', pc(r.bust)], ['Bad luck', sgn(r.lo)], ['Good luck', sgn(r.hi)]]; }) +
           '<p class="lr-note">The average of 1,000 tries at ' + n + ' bets each. Bad luck and good luck are the worst and best 1 in 20.</p>';
       }
-      function drawReal(base, roll, cap) {
+      function drawReal(base, roll, cap, lim) {
         var d = files[S.sp], seq = seqOf(d, S.team), nm = d.teams[S.team][0], lab = d.bets[S.bet][0];
         if (!seq.length) { el('out').innerHTML = '<p class="lr-lead">No saved prices for that bet.</p>'; el('lg').innerHTML = ''; return; }
         var w = seq.filter(function(x) { return x > 0; }).length, l = seq.filter(function(x) { return x < 0; }).length, p = seq.length - w - l;
-        var rs = M.map(function(_, i) { return play(i, seq, base, roll, cap, true); }), b = -1, top = 0;
+        var rs = M.map(function(_, i) { return play(i, seq, base, roll, cap, true, lim); }), b = -1, top = 0;
         rs.forEach(function(r, i) { if (r.end > rs[top].end) top = i; if (r.bust && b < 0) b = i; });
         el('out').innerHTML = '<p class="lr-lead">' + (S.side ? 'Fading' : 'Betting') + ' the ' + esc(nm) + ' ' + esc(lab) + ' every game: <span class="nw">' + w + '-' + l + (p ? '-' + p : '') + '</span>. ' + (rs[top].end > 0 ? M[top] + ' did best at ' + sgn(rs[top].end) + '.' : 'Every system lost money.') + (b >= 0 ? ' ' + M[b] + ' ran out of money at game ' + rs[b].bust + '.' : '') + '</p>' +
-          cards(rs, function(r) { return [['Biggest bet', usd(r.max)], ['Lowest point', usd(r.low)], r.bust ? ['Out of money', 'Game ' + r.bust] : ['Finished with', usd(roll + r.end)]]; }) +
+          cards(rs, function(r) { return [['Biggest bet', usd(r.max)], ['Lowest point', usd(r.low)], r.bust ? ['Out of money', 'Game ' + r.bust] : ['Finished with', usd(roll + r.end)]].concat(lim ? [['Hit the max', r.hit ? 'Game ' + r.hit : 'Never']] : []); }) +
           '<div class="st-card">' + chart(rs, seq.length, roll) + '<p class="lr-note">Your bankroll after each game. A dot means it couldn\'t cover the next bet.</p></div>';
-        var ts = Object.keys(d.teams), A = M.map(function(_, i) { return ts.map(function(t) { return play(i, seqOf(d, t), base, roll, cap); }); });
+        var ts = Object.keys(d.teams), A = M.map(function(_, i) { return ts.map(function(t) { return play(i, seqOf(d, t), base, roll, cap, false, lim); }); });
         el('lg').innerHTML = '<section class="lr-sec"><h2>Same bet, every ' + esc(d.name) + ' team</h2><p class="lr-p">' + (S.side ? 'Fading' : 'Betting') + ' the ' + esc(lab) + ' every game ' + d.when + ', team by team, with the same first bet and bankroll.</p><div class="lr-tabw"><table class="lr-tab"><thead><tr><th scope="col">System</th><th scope="col">Teams ahead</th><th scope="col">Ran out</th><th scope="col">Average</th><th scope="col">Worst</th></tr></thead><tbody>' +
           A.map(function(a, i) { var e = a.map(function(r) { return r.end; }), m = mean(e); return '<tr><th scope="row" class="lr-t' + i + '">' + M[i] + '</th><td>' + e.filter(function(x) { return x > 0; }).length + ' of ' + ts.length + '</td><td>' + a.filter(function(r) { return r.bust; }).length + '</td><td class="' + (m > 0 ? 'lr-up' : 'lr-dn') + '">' + sgn(m) + '</td><td>' + sgn(Math.min.apply(null, e)) + '</td></tr>'; }).join('') + '</tbody></table></div></section>';
       }
@@ -283,6 +285,52 @@
       var wide = 0;
       window.addEventListener('resize', function() { var w = el('out').clientWidth; if (S.mode === 'real' && w !== wide && files[S.sp]) { wide = w; draw(); } });
       inputs();
+    }
+
+    /* ================================================ Your next bet */
+    function nextApp() {
+      var one = app.getAttribute('data-lr-sys'), N = ['Flat', 'Martingale', 'Fibonacci', 'Paroli'], log = [], F = [1, 1];
+      while (F.length < 40) F.push(F[F.length - 1] + F[F.length - 2]);
+      var show = one ? [+one] : [0, 1, 2, 3];
+      app.innerHTML = '<div class="lr-two"><div class="st-card lr-in">' + field('base', 'First bet ($)', 10) + pfield('p', 'Price on each bet', -110) + field('max', 'Max wager ($)', 500, 'The most your book will take. 0 means no limit.') +
+        '<div class="lr-wl"><button type="button" class="lr-w" data-wl="1">Won</button><button type="button" class="lr-l" data-wl="0">Lost</button></div>' +
+        '<div class="lr-pills"><button type="button" class="seg-btn" data-undo>Undo</button><button type="button" class="seg-btn" data-reset>Start over</button></div></div><div class="lr-out" data-el="out" aria-live="polite"></div></div><div data-el="tab"></div>';
+      function mult(m, st) { return m === 0 ? 1 : m === 1 ? Math.pow(2, st.step) : m === 2 ? F[Math.min(st.step, 39)] : Math.pow(2, st.wins); }
+      function run(m, seq, base, w, lim) {   /* st: where the system stands after these results */
+        var st = { step: 0, wins: 0, net: 0, capped: 0 };
+        function bet() { var b = base * mult(m, st); if (lim && b > lim) { b = lim; st.capped = 1; } return b; }
+        seq.forEach(function(x) { var b = bet(); if (x) { st.net += b * w; st.step = m === 1 ? 0 : Math.max(0, st.step - 2); st.wins = st.wins >= 2 ? 0 : st.wins + 1; } else { st.net -= b; st.step++; st.wins = 0; } });
+        st.capped = 0; st.next = bet();
+        return st;
+      }
+      function draw() {
+        var base = Math.max(1, val('base', 10)), w = pay(price('p')), lim = val('max', 0);
+        var chips = log.length ? '<p class="lr-chips" aria-label="Your results">' + log.map(function(x) { return '<span class="' + (x ? 'lr-cw' : 'lr-cl') + '">' + (x ? 'W' : 'L') + '</span>'; }).join('') + '</p>' : '<p class="lr-p">Your first bet is ' + usd(base) + '. Tap Won or Lost after each game.</p>';
+        el('out').innerHTML = (one ? '' : chips) + '<div class="lr-meth' + (one ? ' lr-one' : '') + '">' + show.map(function(m) {
+          var s = run(m, log, base, w, lim), t = run(m, log.concat([1]), base, w, lim).net;
+          return '<div class="lr-m lr-m' + m + '"><h3>' + (one ? 'Your next bet' : N[m]) + '</h3><b>' + usd(s.next) + '</b><dl><dt>So far</dt><dd class="' + (s.net > 0.5 ? 'lr-up' : s.net < -0.5 ? 'lr-dn' : '') + '">' + sgn(s.net) + '</dd><dt>If it wins</dt><dd>' + sgn(t) + '</dd><dt>If it loses</dt><dd>' + sgn(s.net - s.next) + '</dd></dl>' +
+            (s.capped ? '<small>Your max wager stops it here.</small>' : '') + '</div>';
+        }).join('') + '</div>' + (one ? chips : '');
+        if (!one) return;
+        var m = +one, up = m === 3, rows = '';
+        for (var i = 0; i < (up ? 3 : 10); i++) {
+          var seq = [];
+          for (var j = 0; j < i; j++) seq.push(up ? 1 : 0);
+          var s = run(m, seq, base, w, lim), a = run(m, seq.concat([1]), base, w, lim).net;
+          rows += '<tr><th scope="row">' + (i + 1) + '</th><td>' + usd(s.next) + (s.capped ? ' <em class="lr-dn">max</em>' : '') + '</td><td class="' + (a > 0.5 ? 'lr-up' : a < -0.5 ? 'lr-dn' : '') + '">' + sgn(a) + '</td><td class="' + (s.net - s.next < 0 ? 'lr-dn' : 'lr-up') + '">' + sgn(s.net - s.next) + '</td></tr>';
+        }
+        el('tab').innerHTML = '<div class="lr-tabw"><h3>' + (up ? 'If you keep winning' : 'If you keep losing') + '</h3><p class="lr-p">' + (up ? 'Three straight wins and you take the money.' : 'Every bet on a losing streak, and where a win or a loss leaves you.') + '</p><table class="lr-tab"><thead><tr><th scope="col">Bet</th><th scope="col">Amount</th><th scope="col">If it wins</th><th scope="col">If it loses</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+      }
+      app.addEventListener('click', function(e) {
+        var b = e.target.closest('button');
+        if (!b) return;
+        if (b.hasAttribute('data-wl')) { if (log.length < 60) log.push(+b.getAttribute('data-wl')); if (log.length === 1) track('next-bet', one ? N[+one] : 'all'); draw(); }
+        else if (b.hasAttribute('data-undo')) { log.pop(); draw(); }
+        else if (b.hasAttribute('data-reset')) { log = []; draw(); }
+      });
+      app.addEventListener('input', draw);
+      signs(draw);
+      draw();
     }
 
     /* ================================================ Sudden Death */

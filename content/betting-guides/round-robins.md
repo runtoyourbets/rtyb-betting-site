@@ -89,3 +89,4 @@ At most books the push drops out of each ticket it's in, and those tickets pay a
 - [Today's Parlays](/parlays/)
 - [Parlay Payouts](/parlays/payouts/)
 - [Units](/betting-guides/units/)
+- [All betting tools](/betting-tools/)

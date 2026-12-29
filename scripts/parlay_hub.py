@@ -136,6 +136,7 @@ def sport_pills(root, on=''):
 
 def tool_pills(root, on=''):
     out = ''.join(f'<a class="bb-pill{" on" if on == path else ""}" href="{root}{path}">{esc(n)}</a>' for path, n in TOOLS)
+    out += f'<a class="bb-pill" href="{root}betting-tools/">All betting tools</a>'   # Chris, Dec 28
     return f'<nav class="bb-pills pl-tpills" aria-label="Parlay tools">{out}</nav>'
 
 
@@ -337,7 +338,7 @@ def calc_page_body(rel, depth):
                 f'prices multiplied; a Vegas card pays a fixed table.</p>{table_html()}</section>')
     else:
         tool = PC_HTML if k == 'calc' else RR_HTML
-    html_ = (f'<div class="ix pl-page pl-calcpage" id="pl">{head(h1, sub)}{tool_pills("__ROOT__/", rel)}'
+    html_ = (f'<div class="ix pl-page pl-calcpage" id="pl"{' data-lr-tool="parlaycalc"' if k == 'calc' else ' data-lr-tool="roundrobin"' if k == 'rr' else ''}>{head(h1, sub)}{tool_pills("__ROOT__/", rel)}'
              f'<section class="ix-group">{tool}</section>'
              f'<p class="pcx-open"><a href="__ROOT__/{DIR}">Today&rsquo;s parlay picks &rarr;</a></p>'
              f'<p class="dp-21">21+ only. Gambling problem? Call 1-800-GAMBLER.</p></div>{CALC_JS if k != "pay" else ""}')

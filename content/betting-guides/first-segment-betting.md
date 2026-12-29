@@ -83,3 +83,4 @@ On each sport's Odds page: every sportsbook's 1st quarter, 1st half and 1st peri
 - [Today's odds](/odds/), every first segment line with the best price outlined in green
 - [Trends](/trends/), graded every night
 - [Glossary](/betting-guides/glossary/): every term on Run To Your Bets
+- [Betting tools](/betting-tools/): Let It Ride, parlay and bet size calculators
