@@ -22426,12 +22426,13 @@
    "sel": "away",
    "sport": "ncaab",
    "start": "2026-12-29T17:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "ncaab|401918095|1h|total|lo": {
    "against": 2,
@@ -22482,13 +22483,14 @@
    "sel": "lo",
    "sport": "ncaab",
    "start": "2026-12-29T17:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Under",
     "Rider",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "ncaab|401918460|1h|total|hi": {
    "against": 0,
