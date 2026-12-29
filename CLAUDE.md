@@ -991,8 +991,9 @@ force-push; restore steps in HANDOFF.md.
 ## New sign-ups (admin's Members tab; Chris, Dec 29)
 
 A box at the top of Members (ops-n2viaz/index.html mbNew / mbEvents / mbPeriods, from /members/list; no Worker change): today's count, Best day /
-Best week / Best Premium day, then Daily | Weekly | Monthly like the Due Factor (Eastern days, calendar weeks Monday to Sunday, from the first
-sign-up), Free and Premium columns, the best row in gold; tap a row for its members, a member to open them in the table. Free = joined and
+Best week / Best Premium day, then Daily (the last 7 days) | Weekly (the last 7 weeks, Monday to Sunday, with the calendar week number: Dec 28-Jan 3
+is 53, then 1) | Monthly (a month calendar, Free then Premium in gold each day, arrows between months). Counts only (Chris: "I don't need to see
+the users"): no names, no Show more, nothing opens; the members are in the table below. Eastern days. The best one is in gold. Free = joined and
 didn't go Premium that day; Premium = went Premium that day (an upgrade counts on the day they pay). Chris's own accounts are left out. A member
 who cancels drops out of the Premium history (the Worker reads premium_since for current members only).
 

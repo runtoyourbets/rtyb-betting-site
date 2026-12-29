@@ -96,7 +96,7 @@
   .back-link:hover { text-decoration: underline; }
   .seg-tabs { display: flex; gap: 6px; margin-top: 14px; flex-wrap: wrap; }
   /* Members tab */
-  /* New sign-ups (Chris, Dec 29): Daily | Weekly | Monthly like the Due Factor, Free and Premium columns, the best one marked; tap a row for its list */
+  /* New sign-ups (Chris, Dec 29): Daily | Weekly | Monthly like the Due Factor, the last 7 days, the last 7 weeks (with the week number), a month calendar; counts only, no names */
   .mb-new { margin-top: 14px; background: var(--panel-2); border: 1px solid var(--border-soft); border-radius: 10px; padding: 14px; }
   .mb-new h3 { margin: 0; font-size: 1rem; }
   .mb-new-top { display: flex; align-items: baseline; gap: 10px; margin-top: 6px; flex-wrap: wrap; }
@@ -109,24 +109,33 @@
   .mb-sv { display: table; width: 100%; border-collapse: separate; border-spacing: 0 4px; margin-top: 8px; table-layout: fixed; }
   .mb-sv th { font-size: 0.75rem; font-weight: 600; color: var(--text-muted); text-align: center; padding: 2px 4px; }
   .mb-sv th:first-child { width: 46%; text-align: left; }
-  .mb-sv td { text-align: center; padding: 9px 4px; background: var(--panel); border: solid var(--border-soft); border-width: 1px 0; font-variant-numeric: tabular-nums; cursor: pointer; }
+  .mb-sv td { text-align: center; padding: 9px 4px; background: var(--panel); border: solid var(--border-soft); border-width: 1px 0; font-variant-numeric: tabular-nums; }
   .mb-sv td:first-child { text-align: left; padding-left: 10px; border-left-width: 1px; border-radius: 8px 0 0 8px; }
   .mb-sv td:last-child { border-right-width: 1px; border-radius: 0 8px 8px 0; }
-  .mb-sv td button { all: unset; cursor: pointer; }
-  .mb-sv td button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  .mb-sv.wk th:first-child { width: 17%; }
+  .mb-sv.wk th:nth-child(2) { width: 43%; text-align: left; }
+  .mb-sv.wk td:nth-child(2) { text-align: left; }
   .mb-sv tr.zero td { color: var(--text-muted); }
   .mb-sv tr.best td { border-color: var(--gold); background: color-mix(in srgb, var(--gold) 14%, var(--panel)); }
-  .mb-sv tr.on td { border-color: var(--accent); }
   .mb-bt { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px; background: var(--gold); color: #0B0F15; font-size: 0.7rem; font-weight: 600; white-space: nowrap; }
   @media (max-width: 480px) { .mb-new .seg-tabs button { padding: 6px 9px; } .mb-best div { padding: 8px; } }
-  .mb-new h4 { margin: 14px 0 0; font-size: 0.92rem; font-weight: 600; }
-  .mb-new-list { list-style: none; margin: 12px 0 0; padding: 0; }
-  .mb-new-list li { border-top: 1px solid var(--border-soft); }
-  .mb-new-list button { text-transform: none; letter-spacing: 0; font-weight: 400; font-family: inherit; font-size: 0.88rem; width: 100%; text-align: left; background: transparent; border: 0; color: var(--text); padding: 9px 2px; cursor: pointer; display: flex; gap: 4px 12px; flex-wrap: wrap; align-items: baseline; }
-  .mb-new-list button:hover .em { text-decoration: underline; }
-  .mb-new-list .em { flex: 1 1 200px; min-width: 0; overflow-wrap: anywhere; }
-  .mb-new-list .how { color: var(--text-muted); font-size: 0.8rem; }
-  .mb-new-none { margin: 12px 0 0; color: var(--text-muted); font-size: 0.88rem; }
+  .mb-cal-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; }
+  .mb-cal-h b { font-size: 1rem; font-weight: 600; }
+  .mb-cal-h span { font-size: 0.82rem; color: var(--text-muted); }
+  .mb-cal-h div { text-align: center; }
+  .mb-cal-h div span { display: block; }
+  .mb-cal-h button { background: transparent; color: var(--text); border: 1px solid var(--border); padding: 6px 12px; }
+  .mb-cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin-top: 10px; }
+  .mb-cal .wd { font-size: 0.72rem; font-weight: 600; color: var(--text-muted); text-align: center; }
+  .mb-cal .d { min-height: 62px; border: 1px solid var(--border-soft); border-radius: 8px; background: var(--panel); padding: 4px 6px; font-variant-numeric: tabular-nums; }
+  .mb-cal .d small { display: block; font-size: 0.72rem; color: var(--text-muted); }
+  .mb-cal .d.off { opacity: 0.45; }
+  .mb-cal .d.today { border-color: var(--accent); }
+  .mb-cal .d.best { border-color: var(--gold); background: color-mix(in srgb, var(--gold) 14%, var(--panel)); }
+  .mb-cal .n { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 4px; font-size: 1rem; }
+  .mb-p { display: inline-block; min-width: 20px; padding: 0 5px; border-radius: 999px; background: var(--gold); color: #0B0F15; text-align: center; font-size: 0.85rem; line-height: 1.45; }
+  .mb-key { margin: 8px 0 0; font-size: 0.78rem; color: var(--text-muted); }
+  @media (max-width: 480px) { .mb-sv th { letter-spacing: 0; padding: 2px 1px; } .mb-cal { gap: 3px; } .mb-cal .d { padding: 3px 4px; min-height: 66px; } }
   .mb-totals { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-top: 14px; }
   .mb-tot { background: var(--panel-2); border: 1px solid var(--border-soft); border-radius: 10px; padding: 10px 12px; }
   .mb-tot .k { font-size: 0.7rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
@@ -4061,6 +4070,9 @@
   function mbFmt(d, o) { o.timeZone = 'UTC'; return new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', o); }
   function mbAdd(d, n) { var p = d.split('-'); return new Date(Date.UTC(+p[0], p[1] - 1, +p[2] + n, 12)).toISOString().slice(0, 10); }
   function mbWeekOf(d) { return mbAdd(d, -((new Date(d + 'T12:00:00Z').getUTCDay() + 6) % 7)); }   // calendar weeks, Monday to Sunday
+  function mbWeekNo(mon) {   // the calendar's week number (1-53): the week belongs to its Thursday's year
+    var th = mbAdd(mon, 3); return 1 + Math.floor((Date.parse(th) - Date.parse(th.slice(0, 4) + '-01-01')) / 6048e5);
+  }
   // every day, week or month from the first sign-up to today, newest first
   function mbPeriods(view, ev) {
     var today = mbDayBack(0), first = ev.reduce(function(m, e) { return e.d < m ? e.d : m; }, today);
@@ -4084,50 +4096,43 @@
     f = f || function(x) { return x.free + x.premium; };
     return rows.reduce(function(b, x) { return f(x) > 0 && (!b || f(x) > f(b) || (f(x) === f(b) && x.premium > b.premium)) ? x : b; }, null);
   }
+  // Monthly: the month as a calendar, Monday first, Free then Premium (gold) in each day; nothing to click but the months
+  function mbCal(days, months, best) {
+    var m = months.filter(function(x) { return x.k === MB.month; })[0] || months[0], i = months.indexOf(m), by = {}, out = '';
+    days.forEach(function(x) { by[x.k] = x; });
+    var first = m.k + '-01', next = mbAdd(m.k + '-28', 7).slice(0, 7) + '-01', d = mbWeekOf(first);
+    for (; d < next; d = mbAdd(d, 1)) {
+      if (d < first) { out += '<span></span>'; continue; }
+      var x = by[d], n = x ? x.free + x.premium : 0;
+      out += '<div class="d' + (x ? '' : ' off') + (x && x.now ? ' today' : '') + (x && x === best ? ' best' : '') + '"' + (x ? ' title="' + mbFmt(d, { month: 'short', day: 'numeric' }) + ': ' + x.free + ' Free, ' + x.premium + ' Premium"' : '') + '><small>' + +d.slice(8) + '</small>' +
+        (n ? '<div class="n"><span>' + x.free + '</span>' + (x.premium ? '<span class="mb-p">' + x.premium + '</span>' : '') + '</div>' : '') + '</div>';
+    }
+    return '<div class="mb-cal-h"><button type="button" data-month="' + (months[i + 1] || m).k + '" aria-label="Earlier month"' + (months[i + 1] ? '' : ' disabled') + '>&lsaquo;</button><div><b>' + m.label + '</b><span>' + m.free + ' Free, ' + m.premium + ' Premium' + (m.now ? ' so far' : '') + '</span></div>' +
+      '<button type="button" data-month="' + (months[i - 1] || m).k + '" aria-label="Later month"' + (months[i - 1] ? '' : ' disabled') + '>&rsaquo;</button></div>' +
+      '<div class="mb-cal">' + ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(function(w) { return '<span class="wd">' + w + '</span>'; }).join('') + out + '</div>' +
+      '<p class="mb-key">Each day: Free, then Premium in <span class="mb-p">gold</span>. The best day has the gold box.</p>';
+  }
   function mbNew() {
-    var ev = mbEvents(), view = MB.view || 'daily', rows = mbPeriods(view, ev);
-    var days = view === 'daily' ? rows : mbPeriods('daily', ev), weeks = view === 'weekly' ? rows : mbPeriods('weekly', ev);
-    var best = rows.length > 1 ? mbTop(rows) : null, on = rows.filter(function(x) { return x.k === MB.day; })[0] || rows[0];
-    var lim = MB.svLim || 7, shown = rows.slice(0, lim), llim = MB.evLim || 10;
-    if (best && shown.indexOf(best) < 0) shown = shown.concat([best]);   // an older best stays in sight
-    var tile = function(k, x, v) { return '<div><span>' + k + '</span><b>' + (x ? x.label : '-') + '</b><span>' + (x ? v(x) : '&nbsp;') + '</span></div>'; };
-    var both = function(x) { return x.free + ' Free, ' + x.premium + ' Premium'; };
+    var ev = mbEvents(), view = MB.view || 'daily', days = mbPeriods('daily', ev), weeks = mbPeriods('weekly', ev);
+    var bestD = mbTop(days), bestW = mbTop(weeks), rows = (view === 'weekly' ? weeks : days).slice(0, 7), wk = view === 'weekly';
     var ups = days[0].ev.filter(function(e) { return e.up; }).length;
-    var evs = on.ev.slice().sort(function(a, b) { return a.at < b.at ? 1 : -1; });
-    var list = evs.slice(0, llim).map(function(e) {
-      var r = e.r, t = new Date(e.at).toLocaleString('en-US', view === 'daily' ? { hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' } : { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' });
-      return '<li><button type="button" data-new="' + escapeHtml(r.id) + '"><span class="em">' + escapeHtml(r.email || '-') + '</span><span class="how">' + t + ' ET</span>' +
-        '<span class="how">' + (e.up ? 'Upgraded from Free' : ({ google: 'Google', email: 'Email' }[r.provider] || '-') + (r.confirmed === false ? ', not confirmed' : '')) + '</span>' +
-        '<span class="mb-chip' + (e.k === 'premium' ? ' prem' : '') + '">' + (e.k === 'premium' ? 'Premium' : mbStatus(r) === 'comp' ? 'Comp' : 'Free') + '</span></button></li>';
-    }).join('');
+    var both = function(x) { return x.free + ' Free, ' + x.premium + ' Premium'; };
+    var tile = function(k, x, v) { return '<div><span>' + k + '</span><b>' + (x ? x.label : '-') + '</b><span>' + (x ? v(x) : '&nbsp;') + '</span></div>'; };
     document.getElementById('mbNew').innerHTML = '<h3>New sign-ups</h3>' +
       '<div class="mb-new-top"><span class="mb-new-n">' + (days[0].ev.length - ups) + '</span><span class="mb-new-s">today &middot; ' + both(days[0]) + (ups ? ' (' + ups + ' upgraded from Free)' : '') + '</span></div>' +
-      '<div class="mb-best">' + tile('Best day', mbTop(days), both) + tile('Best week', mbTop(weeks), both) + tile('Best Premium day', mbTop(days, function(x) { return x.premium; }), function(x) { return x.premium + ' Premium'; }) + '</div>' +
+      '<div class="mb-best">' + tile('Best day', bestD, both) + tile('Best week', bestW, both) + tile('Best Premium day', mbTop(days, function(x) { return x.premium; }), function(x) { return x.premium + ' Premium'; }) + '</div>' +
       '<div class="seg-tabs" role="group" aria-label="Show sign-ups by">' + [['daily', 'Daily'], ['weekly', 'Weekly'], ['monthly', 'Monthly']].map(function(v) {
         return '<button type="button" data-view="' + v[0] + '" aria-pressed="' + (v[0] === view) + '">' + v[1] + '</button>'; }).join('') + '</div>' +
-      '<table class="mb-sv"><thead><tr><th>' + { daily: 'Day', weekly: 'Week', monthly: 'Month' }[view] + '</th><th>Free</th><th>Premium</th></tr></thead><tbody>' + shown.map(function(x) {
-        return '<tr data-day="' + x.k + '" class="' + (x === best ? 'best ' : '') + (x === on ? 'on ' : '') + (x.free + x.premium ? '' : 'zero') + '"><td><button type="button" aria-pressed="' + (x === on) + '">' + x.label + (x.now && view !== 'daily' ? ' so far' : '') + '</button>' +
-          (x === best ? '<span class="mb-bt">Best</span>' : '') + '</td><td>' + x.free + '</td><td>' + x.premium + '</td></tr>';
-      }).join('') + '</tbody></table>' +
-      (rows.length > lim ? '<button type="button" class="bb-link" data-svmore>Show more</button>' : '') +
-      '<h4>' + on.label + '</h4>' +
-      (list ? '<ul class="mb-new-list">' + list + '</ul>' : '<p class="mb-new-none">No sign-ups' + (on.now ? ' yet' : '') + '.</p>') +
-      (evs.length > llim ? '<button type="button" class="bb-link" data-evmore>Show all ' + evs.length + '</button>' : '');
+      (view === 'monthly' ? mbCal(days, mbPeriods('monthly', ev), bestD) :
+      '<table class="mb-sv' + (wk ? ' wk' : '') + '"><thead><tr>' + (wk ? '<th>Week</th><th>Dates</th>' : '<th>Day</th>') + '<th>Free</th><th>Premium</th></tr></thead><tbody>' + rows.map(function(x) {
+        var best = x === (wk ? bestW : bestD);
+        return '<tr class="' + (best ? 'best ' : '') + (x.free + x.premium ? '' : 'zero') + '">' + (wk ? '<td>' + mbWeekNo(x.k) + '</td>' : '') + '<td>' + x.label + (best ? '<span class="mb-bt">Best</span>' : '') + '</td><td>' + x.free + '</td><td>' + x.premium + '</td></tr>';
+      }).join('') + '</tbody></table>');
   }
   document.getElementById('mbNew').addEventListener('click', function(e) {
-    var d = e.target.closest('[data-day]'), m = e.target.closest('[data-new]'), v = e.target.closest('[data-view]');
-    if (v) { MB.view = v.getAttribute('data-view'); MB.day = ''; MB.svLim = 7; MB.evLim = 10; mbNew(); return; }
-    if (e.target.closest('[data-svmore]')) { MB.svLim = (MB.svLim || 7) + 14; mbNew(); return; }
-    if (e.target.closest('[data-evmore]')) { MB.evLim = 1e6; mbNew(); return; }
-    if (d) { MB.day = d.getAttribute('data-day'); MB.evLim = 10; mbNew(); return; }
-    if (!m) return;   // a name opens that member in the table below
-    var id = m.getAttribute('data-new'), r = MB.rows.filter(function(x) { return x.id === id; })[0]; if (!r) return;
-    MB.plan = mbStatus(r); MB.open = id;
-    document.querySelectorAll('#mbPlan [data-plan]').forEach(function(b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-plan') === MB.plan)); });
-    MB.lim = Math.max(10, mbShown().indexOf(r) + 1);
-    mbRender();
-    var row = document.querySelector('#mbBody tr[data-row="' + id + '"]');
-    if (row) row.scrollIntoView({ block: 'center' });
+    var v = e.target.closest('[data-view]'), m = e.target.closest('[data-month]');
+    if (v) { MB.view = v.getAttribute('data-view'); MB.month = ''; mbNew(); }
+    else if (m) { MB.month = m.getAttribute('data-month'); mbNew(); }
   });
   function mbRender() {
     mbNew();
