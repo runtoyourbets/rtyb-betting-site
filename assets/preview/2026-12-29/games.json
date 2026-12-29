@@ -341,7 +341,7 @@
    },
    {
     "label": "NBA · Miami Heat at Dallas Mavericks · 8:00 PM ET",
-    "trends": 12,
+    "trends": 13,
     "value": "nba:401910214"
    },
    {
@@ -351,7 +351,7 @@
    },
    {
     "label": "NBA · San Antonio Spurs at Memphis Grizzlies · 8:00 PM ET",
-    "trends": 27,
+    "trends": 28,
     "value": "nba:401910215"
    },
    {
@@ -491,7 +491,7 @@
    },
    {
     "label": "NBA · Brooklyn Nets at Portland Trail Blazers · 10:00 PM ET",
-    "trends": 8,
+    "trends": 7,
     "value": "nba:401910217"
    },
    {
@@ -582,7 +582,7 @@
    },
    {
     "label": "Miami Heat at Dallas Mavericks · 8:00 PM ET",
-    "trends": 12,
+    "trends": 13,
     "value": "nba:401910214"
    },
    {
@@ -592,12 +592,12 @@
    },
    {
     "label": "San Antonio Spurs at Memphis Grizzlies · 8:00 PM ET",
-    "trends": 27,
+    "trends": 28,
     "value": "nba:401910215"
    },
    {
     "label": "Brooklyn Nets at Portland Trail Blazers · 10:00 PM ET",
-    "trends": 8,
+    "trends": 7,
     "value": "nba:401910217"
    },
    {

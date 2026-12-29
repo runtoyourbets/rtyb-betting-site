@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-29T12:44Z",
+ "fetched": "2026-12-29T13:13Z",
  "days": {
   "2026-12-29": [
    {
@@ -13,7 +13,7 @@
      "src": null
     },
     "hg": {
-     "name": "Andrei Vasilevskiy",
+     "name": "Dennis Hildeby",
      "status": "projected",
      "news": null,
      "src": null
@@ -24,7 +24,7 @@
     "home": "NYR",
     "start": "2026-12-30T00:00:00.000Z",
     "ag": {
-     "name": "Michal Postava",
+     "name": "Daniil Tarasov",
      "status": "projected",
      "news": null,
      "src": null
@@ -47,7 +47,7 @@
      "src": null
     },
     "hg": {
-     "name": "Jacob Fowler",
+     "name": "Jakub Dobes",
      "status": "projected",
      "news": null,
      "src": null
@@ -75,10 +75,10 @@
     "home": "PIT",
     "start": "2026-12-30T00:00:00.000Z",
     "ag": {
-     "name": "Pyotr Kochetkov",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "name": "Brandon Bussi",
+     "status": "likely",
+     "news": "Bussi will likely start Tuesday in Pittsburgh.",
+     "src": "Walt Ruff"
     },
     "hg": {
      "name": "Sergei Murashov",
@@ -92,7 +92,7 @@
     "home": "CGY",
     "start": "2026-12-30T01:00:00.000Z",
     "ag": {
-     "name": "Alex Nedeljkovic",
+     "name": "Eric Comrie",
      "status": "projected",
      "news": null,
      "src": null
@@ -109,7 +109,7 @@
     "home": "CHI",
     "start": "2026-12-30T01:00:00.000Z",
     "ag": {
-     "name": "Carter Hart",
+     "name": "Adin Hill",
      "status": "projected",
      "news": null,
      "src": null
@@ -126,7 +126,7 @@
     "home": "UTA",
     "start": "2026-12-30T02:00:00.000Z",
     "ag": {
-     "name": "Jake Allen",
+     "name": "Connor Hellebuyck",
      "status": "projected",
      "news": null,
      "src": null
@@ -149,7 +149,7 @@
      "src": null
     },
     "hg": {
-     "name": "Scott Wedgewood",
+     "name": "Ilya Nabokov",
      "status": "projected",
      "news": null,
      "src": null
@@ -160,13 +160,13 @@
     "home": "SEA",
     "start": "2026-12-30T02:40:00.000Z",
     "ag": {
-     "name": "Joseph Woll",
+     "name": "Dan Vladar",
      "status": "projected",
      "news": null,
      "src": null
     },
     "hg": {
-     "name": "Philipp Grubauer",
+     "name": "Joey Daccord",
      "status": "projected",
      "news": null,
      "src": null
@@ -247,7 +247,7 @@
     "home": "VAN",
     "start": "2026-12-31T02:30:00.000Z",
     "ag": {
-     "name": "Philipp Grubauer",
+     "name": "Joey Daccord",
      "status": "projected",
      "news": null,
      "src": null
