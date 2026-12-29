@@ -1,5 +1,5 @@
 """The betting tools (Chris, Dec 28): the hub (/betting-tools/), Let It Ride, the Bet Size Simulator, a page a system, and
-Sudden Death (/futures/sudden-death/, and on the NFL, College Football and College Basketball futures pages).
+Sudden Death (/futures/sudden-death/).
 Let It Ride: what a bet becomes if every win rides on the next one: count the wins, hit a goal, or replay a real team's
 streak at the prices the books posted, with a max wager field (0 = none) and a gold box for what a house limit leaves.
 Bet Size Simulator: flat, Martingale, Fibonacci and Paroli on the same bets, a real team's season or your own numbers.
@@ -369,17 +369,6 @@ PROS = ('<div class="lr-learn"><div class="st-card lr-sys lr-m1"><h3>Take the fu
         '<p><b class="lr-dn">Bad:</b> Your money is tied up until the end, and the book keeps a bigger cut on futures than on a single game.</p></div>'
         '<div class="st-card lr-sys lr-m2"><h3>Roll the moneyline</h3><p><b class="lr-up">Good:</b> You can shop every game for the best price, pocket some along the way or stop whenever you want.</p>'
         "<p><b class=\"lr-dn\">Bad:</b> You don't know the prices yet. If your team starts blowing people out, the next moneyline costs more.</p></div></div>")
-
-
-def sudden_section(kind, root):
-    """The Sudden Death block on a sport's futures page ('' when there's nothing to roll)."""
-    import sudden_death as S
-    t = S.all_built().get(kind)
-    if not t:
-        return ''
-    return (f'<section class="lr-sec lr-onfut" id="sudden-death"><h2>Sudden Death: take the future or roll it?</h2>'
-            f'<p class="lr-p">Win or go home. Bet {esc(t["prize"])} odds today, or put it on the moneyline and roll every win into the next game?</p>'
-            f'{sd_app({kind: t}, root)}<p class="lr-p"><a href="{root}{SDC}">Every tournament in Sudden Death &rarr;</a></p></section>')
 
 
 def sudden_page(root):

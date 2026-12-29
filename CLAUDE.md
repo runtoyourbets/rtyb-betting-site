@@ -682,8 +682,8 @@ flat-betting, max-wager) link them. Don't use "rollover" as a search word: on Go
   wager field (0 = no limit) and the gold box: what's left once a book stops you (typical limits, ride_tools.LIMITS; none for a
   market: $1,000). Chris, Dec 28: never name a book or prediction market on these pages (the futures price too): "Every betting
   shop and prediction market sets its own limits, and they are always changing." Biggest rides per sport, moneylines too; in-season sports first.
-- /futures/sudden-death/ (Chris named it) and a section on the NFL, College Football and College Basketball futures pages (under
-  the odds, a gold Sudden Death pill with the tool's icon at the end of the sport pills, no sentence, to /futures/sudden-death/#{kind}; /futures/ has it too; futures_pages.sd_pill, Chris, Dec 29): the future against rolling the moneyline. One-and-done only: never NBA, NHL, MLB. A game
+- /futures/sudden-death/ (Chris named it) linked from the NFL, College Football and College Basketball futures pages (no
+  calculator on them since Dec 29; a gold Sudden Death pill with the tool's icon at the end of the sport pills, no sentence, to /futures/sudden-death/#{kind}; /futures/ has it too; futures_pages.sd_pill, Chris, Dec 29): the future against rolling the moneyline. One-and-done only: never NBA, NHL, MLB. A game
   the books posted uses their price; the rest are our guess (ratings from the season's spreads, the bracket played out). NFL seeds
   come from the standings until the Wild Card games are set; a played round and a knocked-out team drop off. March Madness is a
   made-up bracket and steps aside once the real one is out: wire in the real bracket by Selection Sunday (Mar 14, 2027).

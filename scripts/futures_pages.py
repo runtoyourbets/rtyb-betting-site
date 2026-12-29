@@ -331,7 +331,8 @@ def sd_pill(key, root):
     try:
         import ride_tools as T
         import sudden_death
-        if not (sudden(key, root) if key else sudden_death.all_built()):
+        built = sudden_death.all_built()
+        if not (built.get(sudden_death.KINDS.get(key)) if key else built):
             return ''
         at = f'#{sudden_death.KINDS[key]}' if key else ''
         return (f'<a class="bb-pill fu-pill fu-sd" href="{root}{T.SDC}{at}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
@@ -613,17 +614,6 @@ def faq_block(items):
     return html + '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace('</', '<\\/') + '</script>'
 
 
-def sudden(key, root):
-    """Sudden Death on the NFL, College Football and College Basketball pages (Chris, Dec 28; scripts/ride_tools.py)."""
-    try:
-        import ride_tools
-        import sudden_death
-        return ride_tools.sudden_section(sudden_death.KINDS[key], root) if key in sudden_death.KINDS else ''
-    except Exception as e:   # noqa: BLE001  the odds still build without it
-        print(f'Sudden Death on {key} futures: skipped ({e!r})')
-        return ''
-
-
 def short(sp, name, slug):
     if slug:
         t = sp.team(slug)
@@ -691,7 +681,7 @@ def pages(now_utc=None):
                 f'<div class="tv-foot fu-foot"><p class="fu-upd">{"" if doc.get("manual") else "Updated "}{esc(updated_txt(doc))}.</p>'
                 f'<p>{"Odds and team availability are subject to change." if k in ("ncaab", "ncaabase") else "Odds are subject to change."}</p>'
                 f'<p>Chance is the implied probability of the best price.</p></div>'
-                f'{sudden(k, root)}{seo_block(k, rows, doc, root, Y, dk)}{faq_block(faq)}{tools(root, k)}</div>{rail(root, k, data, today)}</div></div>')
+                f'{seo_block(k, rows, doc, root, Y, dk)}{faq_block(faq)}{tools(root, k)}</div>{rail(root, k, data, today)}</div></div>')
         out.append((f'{slug}/futures/', f'{title.format(Y=Y)} ({dk}) | Run To Your Bets', desc, body))
     if keys:
         def hub(root):

@@ -119,7 +119,7 @@ class PagesTest(unittest.TestCase):
         with open(T.CLIENT, encoding='utf-8') as f:
             text = f.read()
         kinds = S.all_built()
-        text += T.ride_page('/') + T.sim_page('/') + T.hub_page('/') + ''.join(T.system_page(r, '/') for r in T.SYS) + (T.sudden_page('/') if kinds else '') + ''.join(T.sudden_section(k, '/') for k in kinds)
+        text += T.ride_page('/') + T.sim_page('/') + T.hub_page('/') + ''.join(T.system_page(r, '/') for r in T.SYS) + (T.sudden_page('/') if kinds else '')
         for n in names:
             self.assertNotIn(n, text.lower())
 
