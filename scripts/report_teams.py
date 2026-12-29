@@ -1,6 +1,7 @@
 """Midseason report cards by team (Chris, Dec 27-28: "comparing the first 21 games to the second 21 games... different scores for
 each market, and then an overall grade... improved the most, fell the most"). NHL first; NBA next (CFG). The letters are
 report_card's: profit per bet at the posted price. Totals never make a grade: they have their own section."""
+import re
 from collections import Counter, defaultdict
 
 import report_card as RC
@@ -121,15 +122,16 @@ def movers_block(d, root):
 
 
 def totals_block(d, root):
+    """Four cards, all on the page (Chris, Dec 29: "break that into 4 cards"): the best Over and Under teams of each segment."""
     import recaps
     S, by = recaps._sport_obj(d), games(d)
-    uid = f'rtt{d.get("kind") or "x"}'
     who = lambda t: recaps._who(S, t, root, 22)
-    panes, segs = '', _cfg(d)['tot']
-    for k, _n in segs:
-        q = lambda mk: sorted(((t, RC.result(g, k, mk)) for t, g in by.items()), key=lambda z: -z[1]['u'])[:5]
-        panes += recaps._pane(uid, k, f'<div class="rg-two">{RC._list("Best Over teams", q("over"), who)}{RC._list("Best Under teams", q("under"), who)}</div>', segs[0][0])
-    return f'<div class="rc-res">{recaps._pills(uid, segs, segs[0][0])}{panes}<p class="rc-note">Ranked by units: 1 unit a bet at the posted price.</p></div>'
+    cards = ''
+    for k, n in _cfg(d)['tot']:
+        for mk in ('over', 'under'):
+            q = sorted(((t, RC.result(g, k, mk)) for t, g in by.items()), key=lambda z: -z[1]['u'])[:5]
+            cards += RC._list(f'{n} {mk.title()}', q, who)
+    return f'<div class="rg-two">{cards}</div><p class="rc-note">Ranked by units: 1 unit a bet at the posted price.</p>'
 
 
 def goalie_rows(d):
@@ -175,55 +177,69 @@ def goalies_block(d, root):
 
 
 def roll_block(d, root, good):
-    """Honor Roll / Detention: the graded markets added together, the most and the fewest units."""
+    """Honor Roll / Detention: the graded markets added together, the most and the fewest units; a column per market (Chris, Dec 29)."""
     import recaps
-    S = recaps._sport_obj(d)
+    S, ms = recaps._sport_obj(d), _cfg(d)['m']
     rs = sorted(rows(d), key=lambda r: -r['s']['u'])
-    li = ''
-    for i, r in enumerate((rs if good else rs[::-1])[:5], 1):
-        segs = ''.join(f'<span><i>{n}</i> <span class="nw">{r["s"]["m"][k, mk]["rec"]}</span></span>' for k, mk, n in _cfg(d)['m'])
-        li += (f'<li><span class="rg-n">{i}</span>{recaps._who(S, r["t"], root, 32)}<span class="rg-sg">{segs}</span>'
-               f'<span class="rg-r">{RC.badge(r["s"]["all"])} {recaps._u(r["s"]["u"])}</span></li>')
-    return (f'<div class="rc-box rg-roll {"rg-good" if good else "rg-bad"}"><ol class="rg-top">{li}</ol></div>'
-            f'<p class="rc-note">The 1st Period moneyline, the full-game moneyline and the puck line added together.</p>')
+    head = ''.join(f'<th scope="col">{n}</th>' for n in ['Team'] + [n for _k, _mk, n in ms] + ['Grade'])
+    tr = ''
+    for r in (rs if good else rs[::-1])[:5]:
+        tr += (f'<tr><th scope="row">{recaps._who(S, r["t"], root, 28)}</th>'
+               + ''.join(f'<td data-l="{n}">{RC.rec_pct(r["s"]["m"][k, mk], True)}</td>' for k, mk, n in ms)
+               + f'<td data-l="Grade">{RC.badge(r["s"]["all"])}</td><td class="cf-units-pill" data-l="Units">{recaps._u(r["s"]["u"])}</td></tr>')
+    return (f'<table class="rc-tab rg-tab rg-rolls {"rg-good" if good else "rg-bad"}"><thead><tr>{head}<th scope="col" class="cf-units-pill">Units</th></tr></thead>'
+            f'<tbody>{tr}</tbody></table><p class="rc-note">Units: the three bets added together. A tied 1st period stays in the record, not the percentage.</p>')
 
 
 def superlatives(d):
-    """[(label, game, the bold line)], hockey's: the third number in a 1st period record is ties."""
+    """[(label, game, the big line, team shown (None: no team in the big line), the small line)], hockey's. The number leads
+    (Chris, Dec 29: "Canucks, +375"; "7 goals in 20 minutes, I would put that first")."""
     import recaps
     _, season = recaps.numbers(d)
+    S = recaps._sport_obj(d)
     xs = list({x['id']: x for x in season if not x.get('post')}.values())
     won = lambda x: 'away' if x['as'] > x['hs'] else 'home'
     fo = lambda x: (x.get('fo') or {}).get('game') or {}
     p1 = lambda x: (x['als'][0], x['hls'][0]) if x.get('als') and x.get('hls') else None
+    ml = lambda x: (fo(x).get('ml') or x.get('fml') or {}).get(won(x))
+    sg = lambda v: '' if v is None else f'{v:+g}'
+    short = lambda t: S.team(t).get('short') or t
+    lose = lambda x: x['home' if won(x) == 'away' else 'away']
+
+    def beat(x, full=False):
+        a, b = max(x['as'], x['hs']), min(x['as'], x['hs'])
+        return f"{short(x[won(x)]) + ' ' if full else ''}beat the {short(lose(x))} {a}-{b}"
+    total = lambda x: (lambda t: f' (the total was {t:g})' if t else '')((fo(x).get('total') or {}).get('line'))
     out = []
 
-    def best(label, f, text):
-        z = [(f(x), x) for x in xs]
-        z = [q for q in z if q[0] is not None]
+    def best(label, f, big, team, small):
+        z = [q for q in ((f(x), x) for x in xs) if q[0] is not None]
         if z:
             v, x = max(z, key=lambda q: q[0])
-            out.append((label, x, text(v, x)))
-    best('Biggest upset', lambda x: (fo(x).get('ml') or x.get('fml') or {}).get(won(x)), lambda v, x: f'+{v} on the moneyline')
-    best('Biggest blowout', lambda x: abs(x['as'] - x['hs']) + (x['as'] + x['hs']) / 100, lambda v, x: f'Won by {abs(x["as"] - x["hs"])}')
+            out.append((label, x, big(v, x), x[won(x)] if team else None, small(v, x)))
+    best('Biggest upset', ml, lambda v, x: sg(v), True, lambda v, x: beat(x))
+    best('Biggest blowout', lambda x: abs(x['as'] - x['hs']) + (x['as'] + x['hs']) / 100, lambda v, x: sg(ml(x)), True,
+         lambda v, x: beat(x))
     best('Biggest comeback', lambda x: abs(p1(x)[0] - p1(x)[1]) if p1(x) and (p1(x)[0] - p1(x)[1]) * (x['as'] - x['hs']) < 0 else None,
-         lambda v, x: f'Down {v} after the 1st period')
-    best('Most goals', lambda x: x['as'] + x['hs'], lambda v, x: f'{v} goals')
-    best('Wildest 1st period', lambda x: sum(p1(x)) if p1(x) else None, lambda v, x: f'{v} goals in 20 minutes')
+         lambda v, x: sg(ml(x)), True, lambda v, x: f'Down {v} after the 1st period, {beat(x)}')
+    best('Most goals', lambda x: x['as'] + x['hs'], lambda v, x: f'{v} goals', False, lambda v, x: beat(x, True) + total(x))
+    best('Wildest 1st period', lambda x: sum(p1(x)) if p1(x) else None, lambda v, x: f'{v} goals in 20 minutes', False,
+         lambda v, x: f'{short(x[won(x)])} led {max(p1(x))}-{min(p1(x))}, {beat(x)}' if (p1(x)[0] > p1(x)[1]) == (x['as'] > x['hs']) else beat(x, True))
     line = lambda x: ((fo(x).get('ats') or {}).get(won(x)) or {}).get('line')
-    best('Easiest puck line cover', lambda x: abs(x['as'] - x['hs']) + line(x) if line(x) else None, lambda v, x: f'{line(x):+g}, covered by {v:g}')
+    best('Easiest puck line cover', lambda x: abs(x['as'] - x['hs']) + line(x) if line(x) else None, lambda v, x: sg(line(x)), True,
+         lambda v, x: f'{beat(x)}, covered by {v:g}')
     return out
 
 
 def facts_block(d, root):
     import recaps
     S, li = recaps._sport_obj(d), ''
-    for label, x, text in superlatives(d):
-        w, l = ('away', 'home') if x['as'] > x['hs'] else ('home', 'away')
-        sc, day = {'away': x['as'], 'home': x['hs']}, recaps._day(x)
-        li += (f'<div class="rc-fact"><span class="rc-lh">{label}</span>{recaps._who(S, x[w], root, 28)}<span class="rc-ft2">beat the '
-               f'{recaps.esc(S.team(x[l]).get("short") or x[l])} <span class="nw">{sc[w]}-{sc[l]}</span>, <span class="nw">{day.strftime("%b")} {day.day}</span></span>'
-               f'<span class="rc-ft2"><b>{recaps.esc(text)}</b></span></div>')
+    for label, x, big, team, small in superlatives(d):
+        day = recaps._day(x)
+        who = recaps._who(S, team, root, 28) if team else ''
+        txt = re.sub(r'(?<!\d)(\d+-\d+)(?!\d)', r'<span class="nw">\1</span>', recaps.esc(small[0].upper() + small[1:]))
+        li += (f'<div class="rc-fact"><span class="rc-lh">{label}</span><span class="rg-big">{who}<b>{recaps.esc(big)}</b></span>'
+               f'<span class="rc-ft2">{txt}, <span class="nw">{day.strftime("%b")} {day.day}</span></span></div>')
     return f'<div class="rc-facts rg-facts">{li}</div>' if li else ''
 
 
@@ -290,12 +306,13 @@ def bounce_block(d, root, way):
     S = recaps._sport_obj(d)
     s1, s2 = (x.replace('Games ', 'Games <span class="nw">') + '</span>' for x in spans(d))   # phones: "Games" over "22-42"
     p = lambda v: '-' if v is None else f'{v:.0f}%'
+    tone = lambda r: ' rc-g' if round(r['exp']) > round(r['be']) else ' rc-r' if round(r['exp']) < round(r['be']) else ''
     rec = lambda v, w: f'{p(v)} <span class="rg-rec">({w})</span>'   # the record beside the % (Chris, Dec 29)
     tr = ''.join(f'<tr><th scope="row">{recaps._who(S, r["t"], root, 22)}<span class="rg-bet">{r["bet"]}</span></th><td>{rec(r["a"], r["ra"])}</td><td>{rec(r["b"], r["rb"])}</td>'
-                 f'<td>{p(r["exp"])}</td><td>{p(r["be"])}</td></tr>' for r in bounce_rows(d, way))
+                 f'<td><span class="rc-pc{tone(r)}">{p(r["exp"])}</span></td><td>{p(r["be"])}</td></tr>' for r in bounce_rows(d, way))
     return (f'<table class="rc-tab rg-bn"><thead><tr><th scope="col">{"Due to bounce back" if way == "up" else "Due to cool off"}</th>'
-            f'<th scope="col">{s1}</th><th scope="col">{s2}</th><th scope="col">Expect</th><th scope="col">Needs</th></tr></thead><tbody>{tr}</tbody></table>'
-            '<p class="rc-note">Expect: our estimate for the rest of the season. Needs: the win rate that breaks even at the average price so far.</p>')
+            f'<th scope="col">{s1}</th><th scope="col">{s2}</th><th scope="col">Expect</th><th scope="col">Breaks even</th></tr></thead><tbody>{tr}</tbody></table>'
+            '<p class="rc-note">Expect: our estimate for the rest of the season, green when it beats the break-even, red when it falls short. Breaks even: how often the bet has to win at its average price so far.</p>')
 
 
 def dress(html, d, root):

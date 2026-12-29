@@ -986,6 +986,17 @@ def awards_block(d, root):
         return ''
 
 
+def weekly_block(d, root):
+    """The sport's newest live weekly recaps and its archive (Chris, Dec 29: "stay on top of the weekly recaps")."""
+    sp = _sp(d)
+    ws = sorted((x for x in docs() if x['_slug'] == d['_slug'] and x.get('week')), key=lambda x: x.get('end') or '', reverse=True)[:4]
+    if not ws:
+        return ''
+    pill = lambda t, h: f'<a class="gd-pill" href="{root}{h}"><span>{esc(t)}</span></a>'
+    return (f'<div class="gd-pills">{"".join(pill(f"{tag(x)}: {card_text(x)}", rel(x)) for x in ws)}'
+            f'{pill(f"All {sports.seo_name(sp)} recaps", d["_slug"] + "/recaps/")}</div>')
+
+
 def links_block(d, root):
     s = d['_slug']
     items = [('Best Bets', f'{s}/best-bets/'), ('Picks', f'{s}/picks/'), ('Parlays', f'{s}/parlays/'), ('Odds', f'{s}/odds/'),
@@ -1123,6 +1134,8 @@ def body_html(d, root):
         elif part in ('bounceup', 'bouncedown', 'teamgrades', 'movers', 'teamtotals', 'goalies', 'teamfacts', 'teamhonor', 'teamdetention'):
             import report_teams   # the midseason report cards by team (Chris, Dec 28): NHL first
             out.append(report_teams.block(part, d, root))
+        elif part == 'weekly':
+            out.append(weekly_block(d, root))
         elif part == 'links':
             out.append(links_block(d, root))
         elif part.strip():
