@@ -41,7 +41,7 @@
   },
   "111": {
    "coverage": {
-    "nba": 90,
+    "nba": 96,
     "ncaab": 0,
     "ncaaf": 0,
     "nfl": 100,
@@ -108,12 +108,12 @@
    "coverage": {
     "nba": 86,
     "ncaab": 28,
-    "ncaaf": 81,
+    "ncaaf": 100,
     "nfl": 100,
     "nhl": 69
    },
    "group": "Sportsbook",
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-29",
    "name": "BetMGM",
    "source": "Unabated + The Odds API"
   },

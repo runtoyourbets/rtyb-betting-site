@@ -58741,13 +58741,14 @@
    "sel": "away",
    "sport": "nhl",
    "start": "2026-12-29T02:30:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Hot",
     "Due"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   }
  },
  "v": 2
