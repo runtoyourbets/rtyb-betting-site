@@ -2174,5 +2174,61 @@
    "start": "2026-12-29T00:00:00Z",
    "trend": "EDM has gone BTTS No"
   }
+ },
+ "2026-12-29": {
+  "all": {
+   "away": "houston-christian-huskies",
+   "chip": "HCU OVER 1H TOTAL · 10 OF 10",
+   "home": "oklahoma-state-cowboys",
+   "id": "401919046",
+   "sport": "ncaab",
+   "start": "2026-12-29T19:00Z",
+   "trend": "HCU has gone Over the 1st half total"
+  },
+  "nba": {
+   "away": "mil",
+   "chip": "MIL UNDER 1Q TOTAL · 25 OF 33",
+   "home": "okc",
+   "id": "401910216",
+   "sport": "nba",
+   "start": "2026-12-30T01:00Z",
+   "trend": "MIL has gone Under the 1st quarter total"
+  },
+  "ncaab": {
+   "away": "houston-christian-huskies",
+   "chip": "HCU OVER 1H TOTAL · 10 OF 10",
+   "home": "oklahoma-state-cowboys",
+   "id": "401919046",
+   "sport": "ncaab",
+   "start": "2026-12-29T19:00Z",
+   "trend": "HCU has gone Over the 1st half total"
+  },
+  "ncaaf": {
+   "away": "east-carolina-pirates",
+   "chip": "ECU UNDER 1Q TOTAL · 11 OF 12",
+   "home": "south-carolina-gamecocks",
+   "id": "401874424",
+   "sport": "ncaaf",
+   "start": "2026-12-29T19:00Z",
+   "trend": "ECU has gone Under the 1st quarter total"
+  },
+  "nfl": {
+   "away": "min",
+   "chip": "NYJ COVERED 1H SPREAD · 12 OF 15",
+   "home": "nyj",
+   "id": "401873163",
+   "sport": "nfl",
+   "start": "2027-01-03T18:00Z",
+   "trend": "NYJ has covered the 1st half spread"
+  },
+  "nhl": {
+   "away": "PHI",
+   "chip": "SEA OVER 1.5 1P · 29 OF 36",
+   "home": "SEA",
+   "id": "2026020635",
+   "sport": "nhl",
+   "start": "2026-12-30T02:40:00Z",
+   "trend": "SEA has gone Over 1.5"
+  }
  }
 }

@@ -12536,14 +12536,15 @@
    "sel": "lo",
    "sport": "nba",
    "start": "2026-12-29T02:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Rider",
     "Hot",
     "Due"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.8475
   },
   "nba|401910210|game|total|lo": {
    "against": 0,

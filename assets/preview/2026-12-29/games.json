@@ -1,0 +1,1344 @@
+{
+ "all": {
+  "codes": [
+   "AFA",
+   "ALA",
+   "ALCN",
+   "AMCC",
+   "ANH",
+   "ARK",
+   "ASU",
+   "ATL",
+   "AUB",
+   "BAY",
+   "BCU",
+   "BELM",
+   "BKN",
+   "BOIS",
+   "BRAD",
+   "BRWN",
+   "BRY",
+   "CAR",
+   "CBJ",
+   "CGY",
+   "CHA",
+   "CHI",
+   "CHST",
+   "CIN",
+   "CLEM",
+   "COL",
+   "COLO",
+   "COLU",
+   "COPP",
+   "DAL",
+   "DART",
+   "DEN",
+   "DET",
+   "DRKE",
+   "DSU",
+   "ECU",
+   "ETAM",
+   "EVAN",
+   "FAIR",
+   "FDU",
+   "FLA",
+   "FRES",
+   "FSU",
+   "HARV",
+   "HCU",
+   "HOU",
+   "ILL",
+   "ILST",
+   "IND",
+   "INST",
+   "IONA",
+   "IOWA",
+   "ISU",
+   "KSU",
+   "KU",
+   "LAC",
+   "LAL",
+   "LAM",
+   "LIU",
+   "LMU",
+   "MAIN",
+   "MD",
+   "MEM",
+   "MIA",
+   "MIL",
+   "MINN",
+   "MORG",
+   "MRMK",
+   "MRST",
+   "MSM",
+   "MSU",
+   "MTL",
+   "MURR",
+   "MVSU",
+   "NCSU",
+   "NEV",
+   "NJ",
+   "NOLA",
+   "NORF",
+   "NSH",
+   "NU",
+   "NWST",
+   "NYR",
+   "OKC",
+   "OKST",
+   "OMA",
+   "ORE",
+   "ORL",
+   "ORU",
+   "OTT",
+   "PAC",
+   "PENN",
+   "PEPP",
+   "PHI",
+   "PIT",
+   "POR",
+   "PRIN",
+   "PV",
+   "QUIN",
+   "RAD",
+   "RGV",
+   "RID",
+   "RUTG",
+   "SA",
+   "SAC",
+   "SAMF",
+   "SC",
+   "SCST",
+   "SDAK",
+   "SDST",
+   "SDSU",
+   "SEA",
+   "SF",
+   "SFA",
+   "SIEN",
+   "SIU",
+   "SJ",
+   "SMC",
+   "STL",
+   "STON",
+   "SYR",
+   "TAMU",
+   "TB",
+   "TCU",
+   "TENN",
+   "TEX",
+   "TOR",
+   "UALB",
+   "UCI",
+   "UCLA",
+   "UGA",
+   "UIC",
+   "UMBC",
+   "UNF",
+   "UNH",
+   "UNI",
+   "USU",
+   "UTA",
+   "UTAH",
+   "UTSA",
+   "UVA",
+   "VALP",
+   "VAN",
+   "VGK",
+   "VILL",
+   "YALE"
+  ],
+  "games": [
+   {
+    "label": "NCAAB · Virginia at Clemson · 12:00 PM ET",
+    "trends": 8,
+    "value": "ncaab:401918095"
+   },
+   {
+    "label": "NCAAB · Harvard at Bryant · 2:00 PM ET",
+    "trends": 6,
+    "value": "ncaab:401920361"
+   },
+   {
+    "label": "NCAAB · Houston Christian at Oklahoma State · 2:00 PM ET",
+    "trends": 4,
+    "value": "ncaab:401919046"
+   },
+   {
+    "label": "NCAAB · Stonehill at Dartmouth · 2:00 PM ET",
+    "trends": 4,
+    "value": "ncaab:401919855"
+   },
+   {
+    "label": "NCAAB · Texas A&M-Corpus Christi at Houston · 2:00 PM ET",
+    "trends": 3,
+    "value": "ncaab:401925102"
+   },
+   {
+    "label": "NCAAF · East Carolina at South Carolina · 2:00 PM ET",
+    "trends": 5,
+    "value": "ncaaf:401874424"
+   },
+   {
+    "label": "NCAAB · Bethune-Cookman at Cincinnati · 5:00 PM ET",
+    "trends": 5,
+    "value": "ncaab:401921752"
+   },
+   {
+    "label": "NCAAF · Oklahoma State at Clemson · 5:30 PM ET",
+    "trends": 11,
+    "value": "ncaaf:401874425"
+   },
+   {
+    "label": "NCAAB · Coppin State at UMBC · 6:00 PM ET",
+    "trends": 4,
+    "value": "ncaab:401921092"
+   },
+   {
+    "label": "NCAAB · Delaware State at Rutgers · 6:00 PM ET",
+    "trends": 2,
+    "value": "ncaab:401926137"
+   },
+   {
+    "label": "NCAAB · Long Island University at Florida · 6:00 PM ET",
+    "trends": 5,
+    "value": "ncaab:401906778"
+   },
+   {
+    "label": "NCAAB · Maine at Brown · 6:00 PM ET",
+    "trends": 3,
+    "value": "ncaab:401911318"
+   },
+   {
+    "label": "NCAAB · South Carolina State at South Carolina · 6:00 PM ET",
+    "trends": 2,
+    "value": "ncaab:401921824"
+   },
+   {
+    "label": "NCAAB · Syracuse at Florida State · 6:00 PM ET",
+    "trends": 9,
+    "value": "ncaab:401918093"
+   },
+   {
+    "label": "NCAAB · Columbia at UAlbany · 6:30 PM ET",
+    "trends": 3,
+    "value": "ncaab:401923321"
+   },
+   {
+    "label": "NCAAB · Radford at Maryland · 6:30 PM ET",
+    "trends": 6,
+    "value": "ncaab:401916302"
+   },
+   {
+    "label": "NHL · Carolina Hurricanes at Pittsburgh Penguins · 7:00 PM ET",
+    "trends": 16,
+    "value": "nhl:2026020630"
+   },
+   {
+    "label": "NHL · Columbus Blue Jackets at Montreal Canadiens · 7:00 PM ET",
+    "trends": 6,
+    "value": "nhl:2026020626"
+   },
+   {
+    "label": "NHL · Dallas Stars at Ottawa Senators · 7:00 PM ET",
+    "trends": 8,
+    "value": "nhl:2026020627"
+   },
+   {
+    "label": "NHL · Detroit Red Wings at New York Rangers · 7:00 PM ET",
+    "trends": 12,
+    "value": "nhl:2026020629"
+   },
+   {
+    "label": "NHL · Nashville Predators at Tampa Bay Lightning · 7:00 PM ET",
+    "trends": 15,
+    "value": "nhl:2026020628"
+   },
+   {
+    "label": "NBA · Chicago Bulls at Atlanta Hawks · 7:00 PM ET",
+    "trends": 16,
+    "value": "nba:401910211"
+   },
+   {
+    "label": "NBA · LA Clippers at Indiana Pacers · 7:00 PM ET",
+    "trends": 9,
+    "value": "nba:401910213"
+   },
+   {
+    "label": "NBA · Orlando Magic at Charlotte Hornets · 7:00 PM ET",
+    "trends": 7,
+    "value": "nba:401910212"
+   },
+   {
+    "label": "NCAAB · Drake at Indiana State · 7:00 PM ET",
+    "trends": 7,
+    "value": "ncaab:401922521"
+   },
+   {
+    "label": "NCAAB · Fairleigh Dickinson at Villanova · 7:00 PM ET",
+    "trends": 7,
+    "value": "ncaab:401928839"
+   },
+   {
+    "label": "NCAAB · Iona at Merrimack · 7:00 PM ET",
+    "trends": 5,
+    "value": "ncaab:401921196"
+   },
+   {
+    "label": "NCAAB · Marist at Mount St. Mary's · 7:00 PM ET",
+    "trends": 6,
+    "value": "ncaab:401920929"
+   },
+   {
+    "label": "NCAAB · Mississippi Valley State at Baylor · 7:00 PM ET",
+    "trends": 7,
+    "value": "ncaab:401909758"
+   },
+   {
+    "label": "NCAAB · Norfolk State at Tennessee · 7:00 PM ET",
+    "trends": 1,
+    "value": "ncaab:401906859"
+   },
+   {
+    "label": "NCAAB · North Florida at Georgia · 7:00 PM ET",
+    "trends": 3,
+    "value": "ncaab:401906790"
+   },
+   {
+    "label": "NCAAB · Northern Iowa at Belmont · 7:00 PM ET",
+    "trends": 4,
+    "value": "ncaab:401922524"
+   },
+   {
+    "label": "NCAAB · Quinnipiac at Rider · 7:00 PM ET",
+    "trends": 7,
+    "value": "ncaab:401924864"
+   },
+   {
+    "label": "NCAAB · Seattle U at Illinois · 7:00 PM ET",
+    "trends": 1,
+    "value": "ncaab:401913534"
+   },
+   {
+    "label": "NCAAB · Siena at Fairfield · 7:00 PM ET",
+    "trends": 7,
+    "value": "ncaab:401924767"
+   },
+   {
+    "label": "NCAAB · Northwestern State at Stephen F. Austin · 7:30 PM ET",
+    "trends": 9,
+    "value": "ncaab:401925082"
+   },
+   {
+    "label": "NHL · San Jose Sharks at Calgary Flames · 8:00 PM ET",
+    "trends": 12,
+    "value": "nhl:2026020632"
+   },
+   {
+    "label": "NHL · Vegas Golden Knights at Chicago Blackhawks · 8:00 PM ET",
+    "trends": 13,
+    "value": "nhl:2026020631"
+   },
+   {
+    "label": "NBA · Miami Heat at Dallas Mavericks · 8:00 PM ET",
+    "trends": 12,
+    "value": "nba:401910214"
+   },
+   {
+    "label": "NBA · Milwaukee Bucks at Oklahoma City Thunder · 8:00 PM ET",
+    "trends": 18,
+    "value": "nba:401910216"
+   },
+   {
+    "label": "NBA · San Antonio Spurs at Memphis Grizzlies · 8:00 PM ET",
+    "trends": 28,
+    "value": "nba:401910215"
+   },
+   {
+    "label": "NCAAB · Alcorn State at Vanderbilt · 8:00 PM ET",
+    "trends": 2,
+    "value": "ncaab:401921830"
+   },
+   {
+    "label": "NCAAB · Chicago State at Northwestern · 8:00 PM ET",
+    "trends": 0,
+    "value": "ncaab:401919743"
+   },
+   {
+    "label": "NCAAB · Denver at Colorado · 8:00 PM ET",
+    "trends": 4,
+    "value": "ncaab:401909770"
+   },
+   {
+    "label": "NCAAB · East Texas A&M at Texas · 8:00 PM ET",
+    "trends": 4,
+    "value": "ncaab:401906875"
+   },
+   {
+    "label": "NCAAB · Illinois State at Evansville · 8:00 PM ET",
+    "trends": 9,
+    "value": "ncaab:401922522"
+   },
+   {
+    "label": "NCAAB · LSU New Orleans at Kansas · 8:00 PM ET",
+    "trends": 0,
+    "value": "ncaab:401909795"
+   },
+   {
+    "label": "NCAAB · NC State at Miami · 8:00 PM ET",
+    "trends": 6,
+    "value": "ncaab:401918094"
+   },
+   {
+    "label": "NCAAB · New Hampshire at Iowa State · 8:00 PM ET",
+    "trends": 4,
+    "value": "ncaab:401909782"
+   },
+   {
+    "label": "NCAAB · Omaha at Kansas State · 8:00 PM ET",
+    "trends": 2,
+    "value": "ncaab:401909806"
+   },
+   {
+    "label": "NCAAB · Oral Roberts at TCU · 8:00 PM ET",
+    "trends": 4,
+    "value": "ncaab:401919055"
+   },
+   {
+    "label": "NCAAB · Pennsylvania at Michigan State · 8:00 PM ET",
+    "trends": 0,
+    "value": "ncaab:401921190"
+   },
+   {
+    "label": "NCAAB · Prairie View A&M at Texas A&M · 8:00 PM ET",
+    "trends": 3,
+    "value": "ncaab:401920815"
+   },
+   {
+    "label": "NCAAB · UIC at Murray State · 8:00 PM ET",
+    "trends": 8,
+    "value": "ncaab:401922523"
+   },
+   {
+    "label": "NCAAB · UT Rio Grande Valley at Arkansas · 8:00 PM ET",
+    "trends": 4,
+    "value": "ncaab:401925111"
+   },
+   {
+    "label": "NCAAB · UTSA at Minnesota · 8:00 PM ET",
+    "trends": 4,
+    "value": "ncaab:401916312"
+   },
+   {
+    "label": "NCAAB · Morgan State at Auburn · 8:30 PM ET",
+    "trends": 4,
+    "value": "ncaab:401920805"
+   },
+   {
+    "label": "NCAAB · South Dakota at Iowa · 8:30 PM ET",
+    "trends": 5,
+    "value": "ncaab:401920731"
+   },
+   {
+    "label": "NHL · New Jersey Devils at Utah Mammoth · 9:00 PM ET",
+    "trends": 13,
+    "value": "nhl:2026020634"
+   },
+   {
+    "label": "NHL · St. Louis Blues at Colorado Avalanche · 9:00 PM ET",
+    "trends": 6,
+    "value": "nhl:2026020633"
+   },
+   {
+    "label": "NCAAB · Fresno State at UC Irvine · 9:00 PM ET",
+    "trends": 4,
+    "value": "ncaab:401929183"
+   },
+   {
+    "label": "NCAAB · Lamar at Boise State · 9:00 PM ET",
+    "trends": 5,
+    "value": "ncaab:401925019"
+   },
+   {
+    "label": "NCAAB · Pacific at Utah State · 9:00 PM ET",
+    "trends": 3,
+    "value": "ncaab:401917592"
+   },
+   {
+    "label": "NCAAB · Southern Illinois at Arizona State · 9:00 PM ET",
+    "trends": 6,
+    "value": "ncaab:401920958"
+   },
+   {
+    "label": "NCAAB · Valparaiso at Bradley · 9:00 PM ET",
+    "trends": 6,
+    "value": "ncaab:401922525"
+   },
+   {
+    "label": "NCAAF · Houston at Oregon · 9:00 PM ET",
+    "trends": 4,
+    "value": "ncaaf:401874426"
+   },
+   {
+    "label": "NHL · Philadelphia Flyers at Seattle Kraken · 9:40 PM ET",
+    "trends": 13,
+    "value": "nhl:2026020635"
+   },
+   {
+    "label": "NHL · Toronto Maple Leafs at Anaheim Ducks · 10:00 PM ET",
+    "trends": 7,
+    "value": "nhl:2026020636"
+   },
+   {
+    "label": "NBA · Brooklyn Nets at Portland Trail Blazers · 10:00 PM ET",
+    "trends": 7,
+    "value": "nba:401910217"
+   },
+   {
+    "label": "NBA · Philadelphia 76ers at Sacramento Kings · 10:00 PM ET",
+    "trends": 15,
+    "value": "nba:401910218"
+   },
+   {
+    "label": "NCAAB · Air Force at Utah · 10:00 PM ET",
+    "trends": 2,
+    "value": "ncaab:401911344"
+   },
+   {
+    "label": "NCAAB · Pepperdine at Loyola Marymount · 10:00 PM ET",
+    "trends": 7,
+    "value": "ncaab:401917594"
+   },
+   {
+    "label": "NCAAB · Princeton at Saint Mary's · 10:00 PM ET",
+    "trends": 4,
+    "value": "ncaab:401917591"
+   },
+   {
+    "label": "NCAAB · Samford at Alabama · 10:00 PM ET",
+    "trends": 4,
+    "value": "ncaab:401906768"
+   },
+   {
+    "label": "NCAAB · San Diego State at UCLA · 10:00 PM ET",
+    "trends": 3,
+    "value": "ncaab:401926140"
+   },
+   {
+    "label": "NCAAB · South Dakota State at Nevada · 10:00 PM ET",
+    "trends": 2,
+    "value": "ncaab:401911464"
+   },
+   {
+    "label": "NCAAB · Yale at San Francisco · 10:00 PM ET",
+    "trends": 2,
+    "value": "ncaab:401921070"
+   },
+   {
+    "label": "NBA · Houston Rockets at Los Angeles Lakers · 10:30 PM ET",
+    "trends": 15,
+    "value": "nba:401910219"
+   }
+  ],
+  "lead": "ncaab:401919046",
+  "motd": null
+ },
+ "nba": {
+  "codes": [
+   "ATL",
+   "BKN",
+   "CHA",
+   "CHI",
+   "DAL",
+   "HOU",
+   "IND",
+   "LAC",
+   "LAL",
+   "MEM",
+   "MIA",
+   "MIL",
+   "OKC",
+   "ORL",
+   "PHI",
+   "POR",
+   "SA",
+   "SAC"
+  ],
+  "games": [
+   {
+    "label": "Chicago Bulls at Atlanta Hawks · 7:00 PM ET",
+    "trends": 16,
+    "value": "nba:401910211"
+   },
+   {
+    "label": "LA Clippers at Indiana Pacers · 7:00 PM ET",
+    "trends": 9,
+    "value": "nba:401910213"
+   },
+   {
+    "label": "Orlando Magic at Charlotte Hornets · 7:00 PM ET",
+    "trends": 7,
+    "value": "nba:401910212"
+   },
+   {
+    "label": "Miami Heat at Dallas Mavericks · 8:00 PM ET",
+    "trends": 12,
+    "value": "nba:401910214"
+   },
+   {
+    "label": "Milwaukee Bucks at Oklahoma City Thunder · 8:00 PM ET",
+    "trends": 18,
+    "value": "nba:401910216"
+   },
+   {
+    "label": "San Antonio Spurs at Memphis Grizzlies · 8:00 PM ET",
+    "trends": 28,
+    "value": "nba:401910215"
+   },
+   {
+    "label": "Brooklyn Nets at Portland Trail Blazers · 10:00 PM ET",
+    "trends": 7,
+    "value": "nba:401910217"
+   },
+   {
+    "label": "Philadelphia 76ers at Sacramento Kings · 10:00 PM ET",
+    "trends": 15,
+    "value": "nba:401910218"
+   },
+   {
+    "label": "Houston Rockets at Los Angeles Lakers · 10:30 PM ET",
+    "trends": 15,
+    "value": "nba:401910219"
+   }
+  ],
+  "lead": "nba:401910216",
+  "motd": null
+ },
+ "ncaab": {
+  "codes": [
+   "AFA",
+   "ALA",
+   "ALCN",
+   "AMCC",
+   "ARK",
+   "ASU",
+   "AUB",
+   "BAY",
+   "BCU",
+   "BELM",
+   "BOIS",
+   "BRAD",
+   "BRWN",
+   "BRY",
+   "CHST",
+   "CIN",
+   "CLEM",
+   "COLO",
+   "COLU",
+   "COPP",
+   "DART",
+   "DEN",
+   "DRKE",
+   "DSU",
+   "ETAM",
+   "EVAN",
+   "FAIR",
+   "FDU",
+   "FLA",
+   "FRES",
+   "FSU",
+   "HARV",
+   "HCU",
+   "HOU",
+   "ILL",
+   "ILST",
+   "INST",
+   "IONA",
+   "IOWA",
+   "ISU",
+   "KSU",
+   "KU",
+   "LAM",
+   "LIU",
+   "LMU",
+   "MAIN",
+   "MD",
+   "MIA",
+   "MINN",
+   "MORG",
+   "MRMK",
+   "MRST",
+   "MSM",
+   "MSU",
+   "MURR",
+   "MVSU",
+   "NCSU",
+   "NEV",
+   "NOLA",
+   "NORF",
+   "NU",
+   "NWST",
+   "OKST",
+   "OMA",
+   "ORU",
+   "PAC",
+   "PENN",
+   "PEPP",
+   "PRIN",
+   "PV",
+   "QUIN",
+   "RAD",
+   "RGV",
+   "RID",
+   "RUTG",
+   "SAMF",
+   "SC",
+   "SCST",
+   "SDAK",
+   "SDST",
+   "SDSU",
+   "SEA",
+   "SF",
+   "SFA",
+   "SIEN",
+   "SIU",
+   "SMC",
+   "STON",
+   "SYR",
+   "TAMU",
+   "TCU",
+   "TENN",
+   "TEX",
+   "UALB",
+   "UCI",
+   "UCLA",
+   "UGA",
+   "UIC",
+   "UMBC",
+   "UNF",
+   "UNH",
+   "UNI",
+   "USU",
+   "UTAH",
+   "UTSA",
+   "UVA",
+   "VALP",
+   "VAN",
+   "VILL",
+   "YALE"
+  ],
+  "games": [
+   {
+    "label": "Virginia at Clemson · 12:00 PM ET",
+    "trends": 8,
+    "value": "ncaab:401918095"
+   },
+   {
+    "label": "Harvard at Bryant · 2:00 PM ET",
+    "trends": 6,
+    "value": "ncaab:401920361"
+   },
+   {
+    "label": "Houston Christian at Oklahoma State · 2:00 PM ET",
+    "trends": 4,
+    "value": "ncaab:401919046"
+   },
+   {
+    "label": "Stonehill at Dartmouth · 2:00 PM ET",
+    "trends": 4,
+    "value": "ncaab:401919855"
+   },
+   {
+    "label": "Texas A&M-Corpus Christi at Houston · 2:00 PM ET",
+    "trends": 3,
+    "value": "ncaab:401925102"
+   },
+   {
+    "label": "Bethune-Cookman at Cincinnati · 5:00 PM ET",
+    "trends": 5,
+    "value": "ncaab:401921752"
+   },
+   {
+    "label": "Coppin State at UMBC · 6:00 PM ET",
+    "trends": 4,
+    "value": "ncaab:401921092"
+   },
+   {
+    "label": "Delaware State at Rutgers · 6:00 PM ET",
+    "trends": 2,
+    "value": "ncaab:401926137"
+   },
+   {
+    "label": "Long Island University at Florida · 6:00 PM ET",
+    "trends": 5,
+    "value": "ncaab:401906778"
+   },
+   {
+    "label": "Maine at Brown · 6:00 PM ET",
+    "trends": 3,
+    "value": "ncaab:401911318"
+   },
+   {
+    "label": "South Carolina State at South Carolina · 6:00 PM ET",
+    "trends": 2,
+    "value": "ncaab:401921824"
+   },
+   {
+    "label": "Syracuse at Florida State · 6:00 PM ET",
+    "trends": 9,
+    "value": "ncaab:401918093"
+   },
+   {
+    "label": "Columbia at UAlbany · 6:30 PM ET",
+    "trends": 3,
+    "value": "ncaab:401923321"
+   },
+   {
+    "label": "Radford at Maryland · 6:30 PM ET",
+    "trends": 6,
+    "value": "ncaab:401916302"
+   },
+   {
+    "label": "Drake at Indiana State · 7:00 PM ET",
+    "trends": 7,
+    "value": "ncaab:401922521"
+   },
+   {
+    "label": "Fairleigh Dickinson at Villanova · 7:00 PM ET",
+    "trends": 7,
+    "value": "ncaab:401928839"
+   },
+   {
+    "label": "Iona at Merrimack · 7:00 PM ET",
+    "trends": 5,
+    "value": "ncaab:401921196"
+   },
+   {
+    "label": "Marist at Mount St. Mary's · 7:00 PM ET",
+    "trends": 6,
+    "value": "ncaab:401920929"
+   },
+   {
+    "label": "Mississippi Valley State at Baylor · 7:00 PM ET",
+    "trends": 7,
+    "value": "ncaab:401909758"
+   },
+   {
+    "label": "Norfolk State at Tennessee · 7:00 PM ET",
+    "trends": 1,
+    "value": "ncaab:401906859"
+   },
+   {
+    "label": "North Florida at Georgia · 7:00 PM ET",
+    "trends": 3,
+    "value": "ncaab:401906790"
+   },
+   {
+    "label": "Northern Iowa at Belmont · 7:00 PM ET",
+    "trends": 4,
+    "value": "ncaab:401922524"
+   },
+   {
+    "label": "Quinnipiac at Rider · 7:00 PM ET",
+    "trends": 7,
+    "value": "ncaab:401924864"
+   },
+   {
+    "label": "Seattle U at Illinois · 7:00 PM ET",
+    "trends": 1,
+    "value": "ncaab:401913534"
+   },
+   {
+    "label": "Siena at Fairfield · 7:00 PM ET",
+    "trends": 7,
+    "value": "ncaab:401924767"
+   },
+   {
+    "label": "Northwestern State at Stephen F. Austin · 7:30 PM ET",
+    "trends": 9,
+    "value": "ncaab:401925082"
+   },
+   {
+    "label": "Alcorn State at Vanderbilt · 8:00 PM ET",
+    "trends": 2,
+    "value": "ncaab:401921830"
+   },
+   {
+    "label": "Chicago State at Northwestern · 8:00 PM ET",
+    "trends": 0,
+    "value": "ncaab:401919743"
+   },
+   {
+    "label": "Denver at Colorado · 8:00 PM ET",
+    "trends": 4,
+    "value": "ncaab:401909770"
+   },
+   {
+    "label": "East Texas A&M at Texas · 8:00 PM ET",
+    "trends": 4,
+    "value": "ncaab:401906875"
+   },
+   {
+    "label": "Illinois State at Evansville · 8:00 PM ET",
+    "trends": 9,
+    "value": "ncaab:401922522"
+   },
+   {
+    "label": "LSU New Orleans at Kansas · 8:00 PM ET",
+    "trends": 0,
+    "value": "ncaab:401909795"
+   },
+   {
+    "label": "NC State at Miami · 8:00 PM ET",
+    "trends": 6,
+    "value": "ncaab:401918094"
+   },
+   {
+    "label": "New Hampshire at Iowa State · 8:00 PM ET",
+    "trends": 4,
+    "value": "ncaab:401909782"
+   },
+   {
+    "label": "Omaha at Kansas State · 8:00 PM ET",
+    "trends": 2,
+    "value": "ncaab:401909806"
+   },
+   {
+    "label": "Oral Roberts at TCU · 8:00 PM ET",
+    "trends": 4,
+    "value": "ncaab:401919055"
+   },
+   {
+    "label": "Pennsylvania at Michigan State · 8:00 PM ET",
+    "trends": 0,
+    "value": "ncaab:401921190"
+   },
+   {
+    "label": "Prairie View A&M at Texas A&M · 8:00 PM ET",
+    "trends": 3,
+    "value": "ncaab:401920815"
+   },
+   {
+    "label": "UIC at Murray State · 8:00 PM ET",
+    "trends": 8,
+    "value": "ncaab:401922523"
+   },
+   {
+    "label": "UT Rio Grande Valley at Arkansas · 8:00 PM ET",
+    "trends": 4,
+    "value": "ncaab:401925111"
+   },
+   {
+    "label": "UTSA at Minnesota · 8:00 PM ET",
+    "trends": 4,
+    "value": "ncaab:401916312"
+   },
+   {
+    "label": "Morgan State at Auburn · 8:30 PM ET",
+    "trends": 4,
+    "value": "ncaab:401920805"
+   },
+   {
+    "label": "South Dakota at Iowa · 8:30 PM ET",
+    "trends": 5,
+    "value": "ncaab:401920731"
+   },
+   {
+    "label": "Fresno State at UC Irvine · 9:00 PM ET",
+    "trends": 4,
+    "value": "ncaab:401929183"
+   },
+   {
+    "label": "Lamar at Boise State · 9:00 PM ET",
+    "trends": 5,
+    "value": "ncaab:401925019"
+   },
+   {
+    "label": "Pacific at Utah State · 9:00 PM ET",
+    "trends": 3,
+    "value": "ncaab:401917592"
+   },
+   {
+    "label": "Southern Illinois at Arizona State · 9:00 PM ET",
+    "trends": 6,
+    "value": "ncaab:401920958"
+   },
+   {
+    "label": "Valparaiso at Bradley · 9:00 PM ET",
+    "trends": 6,
+    "value": "ncaab:401922525"
+   },
+   {
+    "label": "Air Force at Utah · 10:00 PM ET",
+    "trends": 2,
+    "value": "ncaab:401911344"
+   },
+   {
+    "label": "Pepperdine at Loyola Marymount · 10:00 PM ET",
+    "trends": 7,
+    "value": "ncaab:401917594"
+   },
+   {
+    "label": "Princeton at Saint Mary's · 10:00 PM ET",
+    "trends": 4,
+    "value": "ncaab:401917591"
+   },
+   {
+    "label": "Samford at Alabama · 10:00 PM ET",
+    "trends": 4,
+    "value": "ncaab:401906768"
+   },
+   {
+    "label": "San Diego State at UCLA · 10:00 PM ET",
+    "trends": 3,
+    "value": "ncaab:401926140"
+   },
+   {
+    "label": "South Dakota State at Nevada · 10:00 PM ET",
+    "trends": 2,
+    "value": "ncaab:401911464"
+   },
+   {
+    "label": "Yale at San Francisco · 10:00 PM ET",
+    "trends": 2,
+    "value": "ncaab:401921070"
+   }
+  ],
+  "lead": "ncaab:401919046",
+  "motd": null
+ },
+ "ncaaf": {
+  "codes": [
+   "AUB",
+   "BAY",
+   "BYU",
+   "CLEM",
+   "ECU",
+   "FLA",
+   "HOU",
+   "IOWA",
+   "ISU",
+   "LOU",
+   "LSU",
+   "LT",
+   "MEM",
+   "MIA",
+   "MISS",
+   "MIZ",
+   "ND",
+   "NDSU",
+   "NEB",
+   "OHIO",
+   "OKST",
+   "ORE",
+   "OU",
+   "PSU",
+   "SC",
+   "SMU",
+   "TEX",
+   "UCLA",
+   "UGA",
+   "UK",
+   "USC",
+   "UTAH",
+   "WAKE",
+   "WIS"
+  ],
+  "games": [
+   {
+    "label": "East Carolina at South Carolina · 2:00 PM ET",
+    "trends": 5,
+    "value": "ncaaf:401874424"
+   },
+   {
+    "label": "Oklahoma State at Clemson · 5:30 PM ET",
+    "trends": 11,
+    "value": "ncaaf:401874425"
+   },
+   {
+    "label": "Houston at Oregon · 9:00 PM ET",
+    "trends": 4,
+    "value": "ncaaf:401874426"
+   },
+   {
+    "label": "Louisville at Auburn · 11:30 AM ET",
+    "trends": 5,
+    "value": "ncaaf:401874427"
+   },
+   {
+    "label": "Penn State at Kentucky · 3:00 PM ET",
+    "trends": 6,
+    "value": "ncaaf:401874428"
+   },
+   {
+    "label": "Miami at Utah · 7:30 PM ET",
+    "trends": 6,
+    "value": "ncaaf:401874299"
+   },
+   {
+    "label": "Florida at Nebraska · 12:00 PM ET",
+    "trends": 4,
+    "value": "ncaaf:401874429"
+   },
+   {
+    "label": "SMU at UCLA · 2:00 PM ET",
+    "trends": 5,
+    "value": "ncaaf:401874396"
+   },
+   {
+    "label": "USC at Ole Miss · 3:45 PM ET",
+    "trends": 3,
+    "value": "ncaaf:401874430"
+   },
+   {
+    "label": "Baylor at Missouri · 7:30 PM ET",
+    "trends": 5,
+    "value": "ncaaf:401874431"
+   },
+   {
+    "label": "Iowa at Notre Dame · 12:00 PM ET",
+    "trends": 5,
+    "value": "ncaaf:401874320"
+   },
+   {
+    "label": "BYU at Georgia · 4:00 PM ET",
+    "trends": 5,
+    "value": "ncaaf:401874342"
+   },
+   {
+    "label": "Texas at Wake Forest · 8:00 PM ET",
+    "trends": 5,
+    "value": "ncaaf:401874321"
+   },
+   {
+    "label": "Oklahoma at Wisconsin · 12:00 PM ET",
+    "trends": 4,
+    "value": "ncaaf:401874432"
+   },
+   {
+    "label": "Memphis at Louisiana Tech · 3:30 PM ET",
+    "trends": 4,
+    "value": "ncaaf:401874433"
+   },
+   {
+    "label": "Ohio at North Dakota State · 4:30 PM ET",
+    "trends": 8,
+    "value": "ncaaf:401923399"
+   },
+   {
+    "label": "Iowa State at LSU · 7:30 PM ET",
+    "trends": 3,
+    "value": "ncaaf:401874395"
+   }
+  ],
+  "lead": "ncaaf:401874424",
+  "motd": null,
+  "week": null
+ },
+ "nfl": {
+  "codes": [
+   "ARI",
+   "ATL",
+   "BAL",
+   "BUF",
+   "CAR",
+   "CHI",
+   "CIN",
+   "CLE",
+   "DAL",
+   "DEN",
+   "DET",
+   "GB",
+   "HOU",
+   "IND",
+   "JAX",
+   "KC",
+   "LAC",
+   "LAR",
+   "LV",
+   "MIA",
+   "MIN",
+   "NE",
+   "NO",
+   "NYG",
+   "NYJ",
+   "PHI",
+   "PIT",
+   "SEA",
+   "SF",
+   "TB",
+   "TEN",
+   "WSH"
+  ],
+  "games": [
+   {
+    "label": "Baltimore Ravens at Cincinnati Bengals · 8:15 PM ET",
+    "trends": 22,
+    "value": "nfl:401873156"
+   },
+   {
+    "label": "Washington Commanders at Jacksonville Jaguars · 4:30 PM ET",
+    "trends": 25,
+    "value": "nfl:401873160"
+   },
+   {
+    "label": "Kansas City Chiefs at Los Angeles Chargers · 8:00 PM ET",
+    "trends": 16,
+    "value": "nfl:401873158"
+   },
+   {
+    "label": "Los Angeles Rams at Tampa Bay Buccaneers · 1:00 PM ET",
+    "trends": 21,
+    "value": "nfl:401873159"
+   },
+   {
+    "label": "Buffalo Bills at Miami Dolphins · 1:00 PM ET",
+    "trends": 23,
+    "value": "nfl:401873161"
+   },
+   {
+    "label": "Indianapolis Colts at Cleveland Browns · 1:00 PM ET",
+    "trends": 19,
+    "value": "nfl:401873162"
+   },
+   {
+    "label": "Minnesota Vikings at New York Jets · 1:00 PM ET",
+    "trends": 27,
+    "value": "nfl:401873163"
+   },
+   {
+    "label": "New Orleans Saints at Atlanta Falcons · 1:00 PM ET",
+    "trends": 28,
+    "value": "nfl:401873164"
+   },
+   {
+    "label": "New York Giants at Dallas Cowboys · 1:00 PM ET",
+    "trends": 17,
+    "value": "nfl:401873165"
+   },
+   {
+    "label": "Pittsburgh Steelers at Tennessee Titans · 1:00 PM ET",
+    "trends": 15,
+    "value": "nfl:401873166"
+   },
+   {
+    "label": "Seattle Seahawks at Carolina Panthers · 1:00 PM ET",
+    "trends": 21,
+    "value": "nfl:401873167"
+   },
+   {
+    "label": "Las Vegas Raiders at Arizona Cardinals · 4:05 PM ET",
+    "trends": 23,
+    "value": "nfl:401873168"
+   },
+   {
+    "label": "Detroit Lions at Chicago Bears · 4:25 PM ET",
+    "trends": 25,
+    "value": "nfl:401873169"
+   },
+   {
+    "label": "Philadelphia Eagles at San Francisco 49ers · 4:25 PM ET",
+    "trends": 23,
+    "value": "nfl:401873170"
+   },
+   {
+    "label": "Denver Broncos at New England Patriots · 8:20 PM ET",
+    "trends": 20,
+    "value": "nfl:401873157"
+   },
+   {
+    "label": "Houston Texans at Green Bay Packers · 8:15 PM ET",
+    "trends": 22,
+    "value": "nfl:401873171"
+   }
+  ],
+  "lead": "nfl:401873163",
+  "motd": null,
+  "week": 17
+ },
+ "nhl": {
+  "codes": [
+   "ANH",
+   "CAR",
+   "CBJ",
+   "CGY",
+   "CHI",
+   "COL",
+   "DAL",
+   "DET",
+   "MTL",
+   "NJ",
+   "NSH",
+   "NYR",
+   "OTT",
+   "PHI",
+   "PIT",
+   "SEA",
+   "SJ",
+   "STL",
+   "TB",
+   "TOR",
+   "UTA",
+   "VGK"
+  ],
+  "games": [
+   {
+    "label": "Carolina Hurricanes at Pittsburgh Penguins · 7:00 PM ET",
+    "trends": 16,
+    "value": "nhl:2026020630"
+   },
+   {
+    "label": "Columbus Blue Jackets at Montreal Canadiens · 7:00 PM ET",
+    "trends": 6,
+    "value": "nhl:2026020626"
+   },
+   {
+    "label": "Dallas Stars at Ottawa Senators · 7:00 PM ET",
+    "trends": 8,
+    "value": "nhl:2026020627"
+   },
+   {
+    "label": "Detroit Red Wings at New York Rangers · 7:00 PM ET",
+    "trends": 12,
+    "value": "nhl:2026020629"
+   },
+   {
+    "label": "Nashville Predators at Tampa Bay Lightning · 7:00 PM ET",
+    "trends": 15,
+    "value": "nhl:2026020628"
+   },
+   {
+    "label": "San Jose Sharks at Calgary Flames · 8:00 PM ET",
+    "trends": 12,
+    "value": "nhl:2026020632"
+   },
+   {
+    "label": "Vegas Golden Knights at Chicago Blackhawks · 8:00 PM ET",
+    "trends": 13,
+    "value": "nhl:2026020631"
+   },
+   {
+    "label": "New Jersey Devils at Utah Mammoth · 9:00 PM ET",
+    "trends": 13,
+    "value": "nhl:2026020634"
+   },
+   {
+    "label": "St. Louis Blues at Colorado Avalanche · 9:00 PM ET",
+    "trends": 6,
+    "value": "nhl:2026020633"
+   },
+   {
+    "label": "Philadelphia Flyers at Seattle Kraken · 9:40 PM ET",
+    "trends": 13,
+    "value": "nhl:2026020635"
+   },
+   {
+    "label": "Toronto Maple Leafs at Anaheim Ducks · 10:00 PM ET",
+    "trends": 7,
+    "value": "nhl:2026020636"
+   }
+  ],
+  "lead": "nhl:2026020635",
+  "motd": null
+ }
+}
