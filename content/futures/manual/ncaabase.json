@@ -1,73 +1,101 @@
 {
- "_note": "Futures odds typed in by hand (Chris, Dec 14): used only while The Odds API has no prices for this sport. Update as_of with every new set.",
- "as_of": "2026-12-14",
+ "_note": "Futures odds typed in by hand (Chris, Dec 14): used only while The Odds API has no prices for this sport. as_of = the newest set; as_of_by = each book's own date, shown under the table. Dec 29: BetMGM from its College Baseball page (top 9 only, decimal prices converted), BetOnline from VegasOdds (checked Dec 17).",
+ "as_of": "2026-12-29",
  "title": "College World Series",
  "books": {
-  "fanduel": "FanDuel"
+  "fanduel": "FanDuel",
+  "betmgm": "BetMGM",
+  "betonlineag": "BetOnline"
  },
  "prices": {
   "Mississippi State Bulldogs": {
-   "fanduel": 700
+   "fanduel": 700,
+   "betonlineag": 850,
+   "betmgm": 800
   },
   "Oklahoma Sooners": {
-   "fanduel": 700
+   "fanduel": 700,
+   "betonlineag": 1000
   },
   "LSU Tigers": {
-   "fanduel": 700
+   "fanduel": 700,
+   "betonlineag": 900,
+   "betmgm": 800
   },
   "Texas Longhorns": {
-   "fanduel": 850
+   "fanduel": 850,
+   "betonlineag": 950,
+   "betmgm": 1000
   },
   "North Carolina Tar Heels": {
-   "fanduel": 850
+   "fanduel": 850,
+   "betonlineag": 800,
+   "betmgm": 900
   },
   "Tennessee Volunteers": {
-   "fanduel": 950
+   "fanduel": 950,
+   "betonlineag": 1000,
+   "betmgm": 1600
   },
   "Florida Gators": {
-   "fanduel": 1500
+   "fanduel": 1500,
+   "betonlineag": 1200,
+   "betmgm": 1600
   },
   "Auburn Tigers": {
-   "fanduel": 2000
+   "fanduel": 2000,
+   "betonlineag": 1800,
+   "betmgm": 2000
   },
   "Georgia Bulldogs": {
-   "fanduel": 2000
+   "fanduel": 2000,
+   "betonlineag": 1400,
+   "betmgm": 2000
   },
   "Vanderbilt Commodores": {
-   "fanduel": 2500
+   "fanduel": 2500,
+   "betonlineag": 3300
   },
   "Virginia Cavaliers": {
-   "fanduel": 3000
+   "fanduel": 3000,
+   "betonlineag": 3300
   },
   "UCLA Bruins": {
-   "fanduel": 3000
+   "fanduel": 3000,
+   "betonlineag": 3300
   },
   "Ole Miss Rebels": {
-   "fanduel": 3000
+   "fanduel": 3000,
+   "betonlineag": 2800
   },
   "Oklahoma State Cowboys": {
    "fanduel": 4000
   },
   "Georgia Tech Yellow Jackets": {
-   "fanduel": 4000
+   "fanduel": 4000,
+   "betonlineag": 3300
   },
   "Coastal Carolina Chanticleers": {
    "fanduel": 4000
   },
   "Florida State Seminoles": {
-   "fanduel": 4000
+   "fanduel": 4000,
+   "betonlineag": 3300
   },
   "Wake Forest Demon Deacons": {
-   "fanduel": 4000
+   "fanduel": 4000,
+   "betonlineag": 5000
   },
   "Oregon State Beavers": {
-   "fanduel": 4000
+   "fanduel": 4000,
+   "betonlineag": 4500
   },
   "South Carolina Gamecocks": {
    "fanduel": 5000
   },
   "West Virginia Mountaineers": {
-   "fanduel": 6000
+   "fanduel": 6000,
+   "betonlineag": 4000
   },
   "Clemson Tigers": {
    "fanduel": 6000
@@ -79,7 +107,8 @@
    "fanduel": 10000
   },
   "Troy Trojans": {
-   "fanduel": 10000
+   "fanduel": 10000,
+   "betonlineag": 15000
   },
   "Kansas Jayhawks": {
    "fanduel": 10000
@@ -155,6 +184,14 @@
   },
   "Northeastern Huskies": {
    "fanduel": 25000
+  },
+  "Arkansas Razorbacks": {
+   "betmgm": 1600
   }
+ },
+ "as_of_by": {
+  "fanduel": "2026-12-14",
+  "betmgm": "2026-12-29",
+  "betonlineag": "2026-12-17"
  }
 }

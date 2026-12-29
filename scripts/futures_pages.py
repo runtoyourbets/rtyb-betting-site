@@ -224,6 +224,11 @@ def manual_age(doc, today):
         return 0
 
 
+def words_and(xs):
+    xs = list(xs)
+    return ', '.join(xs[:-1]) + ' and ' + xs[-1] if len(xs) > 1 else ''.join(xs)
+
+
 def updated_txt(doc):
     if doc.get('manual'):
         try:
@@ -231,6 +236,14 @@ def updated_txt(doc):
             when = d.strftime('%a, %b ') + str(d.day)
         except Exception:
             when = ''
+        by = doc.get('as_of_by') or {}   # each book's own date, newest first
+        if len(set(by.values())) > 1:
+            out = []
+            for b in sorted(by, key=lambda b: by[b], reverse=True):
+                d = datetime.strptime(by[b], '%Y-%m-%d')
+                late = (datetime.now(front.ET).date() - d.date()).days > STALE_DAYS
+                out.append(f'{book_name(doc, b)} as of {d.strftime("%b ")}{d.day}' + (' (may be out of date)' if late else ''))
+            return 'Odds: ' + ', '.join(out)
         books = ' and '.join((doc.get('books') or {}).values())
         old = manual_age(doc, datetime.now(front.ET).date()) > STALE_DAYS
         return f'{books} odds as of {when}' + (' (may be out of date)' if old else '')
@@ -427,6 +440,18 @@ ABOUT = {
 }
 
 
+# This season's story (Chris, Dec 29: College Baseball first); every fact checked on that date. Update or drop it each season
+STORY = {
+    'ncaabase': ('What to know for the 2027 season',
+                 'The season opens Friday, Feb. 19, 2027. Two of the favorites start at the Shriners Children\'s College Showdown at Globe '
+                 'Life Field in Arlington, Texas: Oklahoma gets Arizona, Clemson and TCU, and Texas gets Clemson, TCU and Virginia.',
+                 'An SEC team has won the last seven titles, and the books expect more of the same. North Carolina is the one team from '
+                 'outside the SEC near the top of the board, after losing to Oklahoma in last year\'s final.',
+                 'Oklahoma is also the case for a long shot. The Sooners were +15000 when the 2026 regionals started, so $10 would have '
+                 'paid $1,500 on the eventual champion. Most +15000 teams go home in the first weekend, so bet those small.'),
+}
+
+
 # How each market's prices move through the year (Chris, Dec 15: VegasInsider's sections, in our voice)
 SEASON = {
     'ncaaf': ('Books open next season\'s prices right after the title game. They move with the transfer portal and spring '
@@ -512,6 +537,8 @@ def seo_block(key, rows, doc, root, Y, md):
              f'<p>As of {esc(md)}, the favorites to {esc(verb)} are {favs}. Each price is the best one we found across the books, and the chance next to it is what that price implies.</p>']
     if ABOUT.get(key):
         paras += [f'<h2>How the {esc(PILL.get(key, prize))} works</h2>', f'<p>{esc(ABOUT[key])}</p>']
+    if STORY.get(key):
+        paras += [f'<h2>{esc(STORY[key][0])}</h2>'] + [f'<p>{esc(x)}</p>' for x in STORY[key][1:]]
     paras.append(history_block(key, root))
     f = rows[0]
     if f[2] > 0:
@@ -531,6 +558,9 @@ def seo_block(key, rows, doc, root, Y, md):
         d = by[r[3]] - by[lo]
         if r[2] > 0 and by[lo] > 0 and (not gap or d > gap[0]):
             gap = (d, r, lo)
+    ds = sorted((doc.get('as_of_by') or {}).values())   # typed-in books read more than a week apart: no fair comparison
+    if ds and (datetime.strptime(ds[-1], '%Y-%m-%d') - datetime.strptime(ds[0], '%Y-%m-%d')).days > 7:
+        gap = None
     if gap and gap[0] > 0:
         d, r, lo = gap
         paras += ['<h2>Why the best price matters</h2>',
@@ -538,13 +568,13 @@ def seo_block(key, rows, doc, root, Y, md):
                   f'{esc(book_name(doc, lo))}: ${d:,} more on the same $100 bet, for the same team. The best price for each team is outlined in green.</p>']
     cnt = {}
     for r in rows:
-        for b, v in r[5].items():
+        for b, v in (r[5].items() if len(r[5]) > 1 else ()):   # only teams priced by 2+ books
             if v == r[2]:
                 cnt[b] = cnt.get(b, 0) + 1
     if cnt and len(doc.get('books') or {}) > 1:
         b = max(cnt, key=cnt.get)
         tot = sum(implied(r[2]) for r in rows) * 100
-        paras.append(f'<p>Today {esc(book_name(doc, b))} has the best price on more teams than any other book. '
+        paras.append(f'<p>{"As of " + esc(md) + "," if doc.get("manual") else "Today"} {esc(book_name(doc, b))} has the best price on more teams than any other book. '
                      + (f'Added up, the best prices imply a {round(tot)}% chance for the field. Anything over 100% is the books&rsquo; margin, '
                         'so the true chances are a little lower than the ones shown.</p>' if tot > 100 else '</p>'))
     # movers since we started saving prices (once there's a week of them)
@@ -621,35 +651,39 @@ def pages(now_utc=None):
         rows, doc = data[k]
         sp = sport(k)
         Y = year(k, today)
+        dk = md   # typed-in prices carry their own newest date, never today's
+        if doc.get('manual') and doc.get('as_of'):
+            _d = datetime.strptime(doc['as_of'], '%Y-%m-%d')
+            dk = f"{_d.strftime('%b')} {_d.day}"
         prize, title, h1, verb = WORDS[k]
         f1 = rows[0][:5]
         fav, fav_p = short(sp, f1[0], f1[1]), price_txt(f1[2])
         second = f' and {short(sp, rows[1][0], rows[1][1])} at {price_txt(rows[1][2])}' if len(rows) > 1 else ''
         nb = len(doc.get('books') or {})
         lead = 'leads' if k in sports.COLLEGE else 'lead'
-        how = 'updated daily' if not doc.get('manual') else 'from ' + ' and '.join((doc.get('books') or {}).values())
-        desc = f"{h1.format(Y=Y)} for every team, {how}: {fav} {lead} at {fav_p}{second}. The best price across {nb} sportsbooks and how it moved."
+        how = 'updated daily' if not doc.get('manual') else 'from ' + words_and((doc.get('books') or {}).values())
+        desc = f"{h1.format(Y=Y)} for every team, {how}: {fav} {lead} at {fav_p}{second}. The best price across {nb} sportsbook{"s" if nb != 1 else ""}{"" if doc.get("manual") else " and how it moved"}."
         if len(desc) > 165:
             desc = f"{h1.format(Y=Y)}, {how}: {fav} {lead} at {fav_p}. The best price for every team across {nb} sportsbook{"s" if nb != 1 else ""}{"" if doc.get("manual") else " and how it moved"}."
         if len(desc) < 110:
             desc += ' Free on Run To Your Bets.'
         longest = rows[-1]
-        faq = [(f'Who is the favorite to {verb} in {Y}?', f'{fav}, at {fav_p} ({pct(implied(f1[2]))} implied) at the best price we found, as of {md}.'),
-               (f'How are these {prize} odds set?', f'Each team\'s price is the best one across {nb} sportsbook{"s" if nb != 1 else ""}, ' + ('updated every 6 hours.' if not doc.get('manual') else 'as of ' + updated_txt(doc).split(' as of ')[-1] + '.') + f' The chance is what the price implies, before the book\'s margin comes out, so they add up to more than 100%.'),
+        faq = [(f'Who is the favorite to {verb} in {Y}?', f'{fav}, at {fav_p} ({pct(implied(f1[2]))} implied) at the best price we found, as of {dk}.'),
+               (f'How are these {prize} odds set?', f'Each team\'s price is the best one across {nb} sportsbook{"s" if nb != 1 else ""}, ' + ('updated every 6 hours.' if not doc.get('manual') else ('with each book\'s date listed under the table.' if doc.get('as_of_by') else 'as of ' + updated_txt(doc).split(' as of ')[-1] + '.')) + f' The chance is what the price implies, before the book\'s margin comes out, so they add up to more than 100%.'),
                (f'Who has the longest odds to {verb}?', f'{short(sp, longest[0], longest[1])}, at {price_txt(longest[2])}.')]
         slug = sports.BY_KEY[k]['slug']
         bestb = {}
-        for r in rows:
+        for r in [x for x in rows if len(x[5]) > 1] or rows:   # teams more than one book prices
             bestb[r[3]] = bestb.get(r[3], 0) + 1
         bb = max(bestb, key=bestb.get)
-        faq += [(f'Which sportsbook has the best {prize} odds?', f'It changes team by team. As of {md}, {book_name(doc, bb)} had the best price on the most teams; the table shows every book side by side, with the best price for each team outlined in green.'),
+        faq += [(f'Which sportsbook has the best {prize} odds?', f'It changes team by team. As of {dk}, {book_name(doc, bb)} had the best price on the most teams; the table shows every book side by side, with the best price for each team outlined in green.'),
                 ('What is a futures bet?', f'A bet on something decided later in the season, here who will {verb}. It stays open until the champion is crowned, and it pays at the price you took.'),
                 ('Do futures odds change after I bet?', 'The odds keep moving all season, but your bet is locked at the price you took. That is why getting the best price on the day you bet matters.')]
         hh = (history(k).get('rows') or [])
         last = next((r for r in hh if not str(r[1]).startswith('Canceled')), None)
         if last:
             faq.append((f'Who won the {history(k).get("label") or prize} last year?', f'The {last[1]}, in {last[0]}.'))
-        body = (lambda root, k=k, rows=rows, doc=doc, h1=h1, Y=Y, faq=faq, slug=slug:
+        body = (lambda root, k=k, rows=rows, doc=doc, h1=h1, Y=Y, faq=faq, slug=slug, dk=dk:
                 f'<div class="bb-hub tv-page fu-page"><header class="fu-top"><h1 class="pv-h1 bb-hub-h1">{esc(h1.format(Y=Y))}</h1>'
                 + (intro(slug) or f'<p class="ix-sub bb-hub-sub">Every team&rsquo;s odds to {esc(WORDS[k][3])}, every book side by side.</p>')
                 + f'{pills(root, k, keys)}{sd_jump(k, root)}</header>'
@@ -657,8 +691,8 @@ def pages(now_utc=None):
                 f'<div class="tv-foot fu-foot"><p class="fu-upd">{"" if doc.get("manual") else "Updated "}{esc(updated_txt(doc))}.</p>'
                 f'<p>{"Odds and team availability are subject to change." if k in ("ncaab", "ncaabase") else "Odds are subject to change."}</p>'
                 f'<p>Chance is the implied probability of the best price.</p></div>'
-                f'{sudden(k, root)}{seo_block(k, rows, doc, root, Y, md)}{faq_block(faq)}{tools(root, k)}</div>{rail(root, k, data, today)}</div></div>')
-        out.append((f'{slug}/futures/', f'{title.format(Y=Y)} ({md}) | Run To Your Bets', desc, body))
+                f'{sudden(k, root)}{seo_block(k, rows, doc, root, Y, dk)}{faq_block(faq)}{tools(root, k)}</div>{rail(root, k, data, today)}</div></div>')
+        out.append((f'{slug}/futures/', f'{title.format(Y=Y)} ({dk}) | Run To Your Bets', desc, body))
     if keys:
         def hub(root):
             cards = ''
