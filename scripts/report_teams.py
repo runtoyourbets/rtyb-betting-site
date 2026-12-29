@@ -264,7 +264,7 @@ def bounce_rows(d, way):
     by, first, out = games(d), _cfg(d)['first'], []
     for t, k, mk in BOUNCE.get(((recaps._sp(d) or {}).get('key'), d.get('season')), {}).get(way, []):
         a, b, z = rate(by[t][:first], k, mk), rate(by[t][first:], k, mk), rate(by[t], k, mk)
-        out.append({'t': t, 'bet': BET[k, mk], 'a': a['pct'], 'b': b['pct'], 'exp': z['exp'] + CARRY[k, mk] * (z['pct'] - z['exp']), 'be': z['be']})
+        out.append({'t': t, 'bet': BET[k, mk], 'a': a['pct'], 'b': b['pct'], 'ra': f"{a['w']}-{a['n'] - a['w']}", 'rb': f"{b['w']}-{b['n'] - b['w']}", 'exp': z['exp'] + CARRY[k, mk] * (z['pct'] - z['exp']), 'be': z['be']})
     return out
 
 
@@ -272,7 +272,8 @@ def bounce_block(d, root, way):
     import recaps
     S, first = recaps._sport_obj(d), _cfg(d)['first']
     p = lambda v: '-' if v is None else f'{v:.0f}%'
-    tr = ''.join(f'<tr><th scope="row">{recaps._who(S, r["t"], root, 22)}<span class="rg-bet">{r["bet"]}</span></th><td>{p(r["a"])}</td><td>{p(r["b"])}</td>'
+    rec = lambda v, w: f'{p(v)} <span class="rg-rec">({w})</span>'   # the record beside the % (Chris, Dec 29)
+    tr = ''.join(f'<tr><th scope="row">{recaps._who(S, r["t"], root, 22)}<span class="rg-bet">{r["bet"]}</span></th><td>{rec(r["a"], r["ra"])}</td><td>{rec(r["b"], r["rb"])}</td>'
                  f'<td>{p(r["exp"])}</td><td>{p(r["be"])}</td></tr>' for r in bounce_rows(d, way))
     return (f'<table class="rc-tab rg-bn"><thead><tr><th scope="col">{"Due to bounce back" if way == "up" else "Due to cool off"}</th>'
             f'<th scope="col">First {first}</th><th scope="col">Since</th><th scope="col">Expect</th><th scope="col">Needs</th></tr></thead><tbody>{tr}</tbody></table>'
