@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-29T15:44Z",
+ "fetched": "2026-12-29T16:14Z",
  "days": {
   "2026-12-29": [
    {
@@ -13,7 +13,7 @@
      "src": null
     },
     "hg": {
-     "name": "Dennis Hildeby",
+     "name": "Andrei Vasilevskiy",
      "status": "projected",
      "news": null,
      "src": null
@@ -31,8 +31,8 @@
     },
     "hg": {
      "name": "Dylan Garand",
-     "status": "likely",
-     "news": "Garand is expected to start vs. Detroit on Tuesday.",
+     "status": "confirmed",
+     "news": "Garand will start vs. Detroit on Tuesday.",
      "src": "Vince Mercogliano"
     }
    },
@@ -48,9 +48,9 @@
     },
     "hg": {
      "name": "Jakub Dobes",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "likely",
+     "news": "Dobes was the first goalie off the ice at Montreal's morning skate.",
+     "src": "Marco D'Amico"
     }
    },
    {
@@ -65,9 +65,9 @@
     },
     "hg": {
      "name": "Linus Ullmark",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Ullmark will start vs. Dallas on Tuesday.",
+     "src": "Bruce Garrioch"
     }
    },
    {
@@ -82,9 +82,9 @@
     },
     "hg": {
      "name": "Sergei Murashov",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Murashov will start vs. Carolina on Tuesday.",
+     "src": "Dan Potash"
     }
    },
    {
