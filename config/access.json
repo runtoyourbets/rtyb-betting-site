@@ -329,6 +329,12 @@
       "cta": "Sign up free",
       "dismiss": "Not now"
     },
+    "rideGuest": {
+      "title": "Ride any team's streak free",
+      "body": "Every team, every bet and every streak this season is free with an account.",
+      "cta": "Sign up free",
+      "dismiss": "Not now"
+    },
     "segGuest2h": {
       "title": "See 2nd Half results free",
       "body": "2nd Half results are free with an account.",
@@ -711,6 +717,12 @@
       ],
       "selector": "#pageSeg[data-past] [data-seg=\"game\"], #pageSeg[data-past] [data-seg=\"2h\"]",
       "copy": "segGuest"
+    },
+    "ride-real": {
+      "_about": "Let It Ride and the Bet Size Simulator (Chris, Dec 28): the calculators are open to everyone; a real team's streak or season takes a free account (scripts/ride_client.js marks the controls data-lr-real). The biggest ride stays open to guests.",
+      "need": "free",
+      "selector": "[data-lr-real]",
+      "copy": "rideGuest"
     },
     "teams-pills": {
       "_about": "Teams index (Chris, Dec 2): a guest sees the first segment, first market and All, with the Streak column blurred behind locks; any other pill or Today asks them to sign up free. Free and Premium see everything.",

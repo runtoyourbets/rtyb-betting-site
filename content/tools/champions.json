@@ -1,0 +1,8 @@
+{
+  "nfl": {"team": "Seattle Seahawks", "short": "Seahawks", "season": "2025-26", "title": "Super Bowl LX", "future": 350, "book": "DraftKings", "when": "going into the playoffs",
+    "games": [["Divisional", "49ers", -274], ["Conference title", "Rams", -136], ["Super Bowl", "Patriots", -220]]},
+  "cfp": {"team": "Indiana Hoosiers", "short": "Indiana", "season": "2025-26", "title": "the College Football Playoff", "future": 300, "book": "FanDuel", "when": "going into the quarterfinals",
+    "games": [["Quarterfinal", "Alabama", -245], ["Semifinal", "Oregon", -168], ["Title game", "Miami", -300]]},
+  "mm": {"team": "Michigan Wolverines", "short": "Michigan", "season": "2025-26", "title": "March Madness", "future": 350, "book": "DraftKings", "when": "on Selection Sunday",
+    "games": [["1st Round", "Howard", -10000], ["2nd Round", "Saint Louis", -700], ["Sweet 16", "Alabama", -485], ["Elite 8", "Tennessee", -400], ["Final Four", "Arizona", -105], ["Title game", "UConn", -285]]}
+}

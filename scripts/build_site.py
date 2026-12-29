@@ -1436,6 +1436,28 @@ def write_futures(now_utc):
     return {'pages': n}
 
 
+def write_betting_tools(now_utc):
+    """Let It Ride, the Bet Size Simulator and Sudden Death (scripts/ride_tools.py, Chris Dec 28)."""
+    import ride_tools
+    import sudden_death
+    status = [(sp, '', True, '') for sp in sports.LAUNCHED]
+    ride_tools.write_data()
+    sudden_death.all_built(now_utc)
+    n = 0
+    for rel, title, desc, build in ride_tools.PAGES:
+        d = '../' * rel.count('/')
+        body = build(d)
+        if not body:   # no tournament to roll right now: the address goes to Futures
+            write_stub(rel, 'futures/')
+            continue
+        out = home.page(title, desc, body, status, depth=d, current='futures' if rel == ride_tools.SDC else None).replace('__LOGO_SVG__', LOGO_SVG)
+        os.makedirs(os.path.join(ROOT, rel), exist_ok=True)
+        with open(os.path.join(ROOT, rel, 'index.html'), 'w', encoding='utf-8') as f:
+            f.write(out)
+        n += 1
+    return {'pages': n}
+
+
 def write_line_moves(now_utc):
     """Line Moves (scripts/line_moves.py, Chris Dec 19): /line-moves/ and /{sport}/line-moves/ from each linecheck.json."""
     import line_moves
@@ -2207,10 +2229,14 @@ def main():
         print(f'Line Moves pages: skipped ({e!r})')
     try:   # Futures odds (Chris, Dec 14): a search play
         print('Futures pages:', write_futures(now_utc))
+    except Exception as e:   # noqa: BLE001
+        print(f'Futures pages: skipped ({e!r})')
+    try:
+        print('Betting tools:', write_betting_tools(now_utc))
     except Exception as e:   # never stops the build
         import traceback
         traceback.print_exc()
-        print(f'Futures pages: skipped ({e!r})')
+        print(f'Betting tools: skipped ({e!r})')
     try:   # Games on TV (Chris, Dec 14): a search play
         print('TV pages:', write_tv(now_utc))
     except Exception as e:   # never stops the build

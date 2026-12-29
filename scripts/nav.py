@@ -359,7 +359,8 @@ def footer_rows():
     resources = [(t, h) for t, h in (('RTYB 101: How to Use', '/how-to-use/'), ('Glossary', '/betting-guides/glossary/'),
                                     ('Parlay Calculator', '/parlays/parlay-calculator/'),
                                     ('Round Robin Calculator', '/parlays/round-robin-calculator/'),
-                                    ('Parlay Payouts', '/parlays/payouts/'), ('Site Map', '/site-map/'))
+                                    ('Parlay Payouts', '/parlays/payouts/'), ('Let It Ride Calculator', '/let-it-ride/'),
+                                    ('Sudden Death Calculator', '/futures/sudden-death/'), ('Bet Size Simulator', '/bet-size-simulator/'), ('Site Map', '/site-map/'))
                  if h == '/site-map/' or _built(h)]
     import about_page
     rtyb = ([('About', '/about/')] if about_page.live() else []) + [(t, h) for t, h in (('Betting Staff', '/betting-staff/'),) if _built(h)]

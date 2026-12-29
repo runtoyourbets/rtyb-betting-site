@@ -660,6 +660,24 @@ Dec 18 (Chris): the "Your books first" box only on /futures/; sport futures page
 data-fu-books: the setup's books step for a member, Join free for a guest). Phones: once a member has picked books
 (prefs_client futures() sets .fu-mine), every book shows and the table scrolls left and right, the team column pinned.
 
+## Betting tools: Let It Ride, Sudden Death, Bet Size Simulator
+
+Chris, Dec 28 (scripts/ride_tools.py, sudden_death.py, ride_client.js -> assets/ride.js; tests/test_ride_tools.py; template.html
+.lr-*; mockup artifact "Let It Ride mockup"). Three pages with one pill row between them, in the footer's Resources, the site map
+and llms.txt. What-ifs only, never "bet this tonight"; the 21+ line on each.
+- /let-it-ride/: Count wins, Hit a goal, Real streak (a team's best run on a bet, every price posted, a cash out slider), a Max
+  wager field (0 = no limit) and the gold box: what's left once a book stops you (BetOnline's posted limits, ride_tools.LIMITS,
+  read Dec 28; a market it doesn't list: $1,000, marked our guess). Biggest rides per sport, moneylines too; in-season sports first.
+- /futures/sudden-death/ (Chris named it) and a section on the NFL, College Football and College Basketball futures pages (under
+  the odds, a jump link under the pills): the future against rolling the moneyline. One-and-done only: never NBA, NHL, MLB. A game
+  the books posted uses their price; the rest are our guess (ratings from the season's spreads, the bracket played out). NFL seeds
+  come from the standings until the Wild Card games are set; a played round and a knocked-out team drop off. March Madness is a
+  made-up bracket and steps aside once the real one is out: wire in the real bracket by Selection Sunday (Mar 14, 2027).
+  Last year's champions: content/tools/champions.json (Seahawks, Indiana, Michigan; add each new champion).
+- /bet-size-simulator/: flat, Martingale, Fibonacci, Paroli on your own numbers or a real team's season (bet it or fade it).
+- The calculators are open to everyone; a real team takes a free account (access.json actions ride-real, [data-lr-real]); a guest
+  can replay the biggest ride. Data: assets/ride/{slug}.json, every build. GA event betting_tool.
+
 ## About page
 
 /about/ "Why Run To Your Bets" (Chris, Dec 8; project "About RTYB"): Chris's own story in his

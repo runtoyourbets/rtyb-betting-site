@@ -302,6 +302,23 @@ def pills(root, cur, keys):
     return f'<nav class="bb-pills fu-pills" aria-label="Futures">{"".join(out)}</nav>'
 
 
+def sd_jump(key, root):
+    """Under the pills on a sport with Sudden Death: down to it (it sits below the odds table)."""
+    return ('<p class="lr-p lr-jump"><a href="#sudden-death">Sudden Death: take the future or roll it? &darr;</a></p>'
+            if sudden(key, root) else '')
+
+
+def sd_link(root):
+    try:
+        import sudden_death
+        if not sudden_death.all_built():
+            return ''
+    except Exception:   # noqa: BLE001
+        return ''
+    return ('<p class="lr-p">Not sure if you should take the future or roll the moneyline each game? '
+            f'<a href="{root}futures/sudden-death/">Try the Sudden Death calculator &rarr;</a></p>')
+
+
 def has_page(key):
     """Whether the sport has a futures page (saved prices or Chris's typed-in ones), for the Odds pages' Futures pill."""
     try:
@@ -558,6 +575,17 @@ def faq_block(items):
     return html + '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace('</', '<\\/') + '</script>'
 
 
+def sudden(key, root):
+    """Sudden Death on the NFL, College Football and College Basketball pages (Chris, Dec 28; scripts/ride_tools.py)."""
+    try:
+        import ride_tools
+        import sudden_death
+        return ride_tools.sudden_section(sudden_death.KINDS[key], root) if key in sudden_death.KINDS else ''
+    except Exception as e:   # noqa: BLE001  the odds still build without it
+        print(f'Sudden Death on {key} futures: skipped ({e!r})')
+        return ''
+
+
 def short(sp, name, slug):
     if slug:
         t = sp.team(slug)
@@ -614,12 +642,12 @@ def pages(now_utc=None):
         body = (lambda root, k=k, rows=rows, doc=doc, h1=h1, Y=Y, faq=faq, slug=slug:
                 f'<div class="bb-hub tv-page fu-page"><header class="fu-top"><h1 class="pv-h1 bb-hub-h1">{esc(h1.format(Y=Y))}</h1>'
                 + (intro(slug) or f'<p class="ix-sub bb-hub-sub">Every team&rsquo;s odds to {esc(WORDS[k][3])}, every book side by side.</p>')
-                + f'{pills(root, k, keys)}</header>'
+                + f'{pills(root, k, keys)}{sd_jump(k, root)}</header>'
                 f'<div class="fu-grid"><div class="fu-main">{table(k, rows, doc, root, search=True)}'
                 f'<div class="tv-foot fu-foot"><p class="fu-upd">{"" if doc.get("manual") else "Updated "}{esc(updated_txt(doc))}.</p>'
                 f'<p>{"Odds and team availability are subject to change." if k in ("ncaab", "ncaabase") else "Odds are subject to change."}</p>'
                 f'<p>Chance is the implied probability of the best price.</p></div>'
-                f'{seo_block(k, rows, doc, root, Y, md)}{faq_block(faq)}</div>{rail(root, k, data, today)}</div></div>')
+                f'{sudden(k, root)}{seo_block(k, rows, doc, root, Y, md)}{faq_block(faq)}</div>{rail(root, k, data, today)}</div></div>')
         out.append((f'{slug}/futures/', f'{title.format(Y=Y)} ({md}) | Run To Your Bets', desc, body))
     if keys:
         def hub(root):
@@ -632,7 +660,7 @@ def pages(now_utc=None):
                           f'<a class="fr-more fu-sec-more" href="{root}{sports.BY_KEY[k]["slug"]}/futures/">All {esc(PILL.get(k, WORDS[k][0]))} odds &rarr;</a></section>')
             return (f'<div class="bb-hub tv-page fu-page" data-fu-hub><header class="fu-top"><h1 class="pv-h1 bb-hub-h1">Futures Odds</h1>'
                     f'<p class="ix-sub bb-hub-sub">Odds to win it all in every sport we cover: the Super Bowl, the NBA title, the Stanley Cup, March Madness and the College Football Playoff. Every book side by side, updated every 6 hours.</p>'
-                    f'{intro("futures")}{pills(root, None, keys)}</header>{books_box(root)}{cards}<div class="tv-foot fu-foot"><p>Odds are subject to change.</p><p>Chance is the implied probability of the best price.</p></div></div>')
+                    f'{intro("futures")}{pills(root, None, keys)}{sd_link(root)}</header>{books_box(root)}{cards}<div class="tv-foot fu-foot"><p>Odds are subject to change.</p><p>Chance is the implied probability of the best price.</p></div></div>')
         out.append((HUB, f'Futures Odds {today.year}-{str(today.year + 1)[2:]}: Super Bowl, NBA, Stanley Cup & March Madness ({md}) | Run To Your Bets',
                     'Futures odds for every sport we cover, updated daily: the Super Bowl, NBA title, Stanley Cup, March Madness and College Football Playoff. Best price per team.', hub))
     return out

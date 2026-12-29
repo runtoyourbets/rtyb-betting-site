@@ -64,6 +64,11 @@ def text(base):
                 link(base, 'parlays/parlay-calculator/', 'Parlay calculator', 'what any parlay pays, with the true odds and the book\'s edge when you add the other side of each leg'),
                 link(base, 'parlays/round-robin-calculator/', 'Round robin calculator', 'tickets, cost and the average return for 3 to 8 legs and any parlay sizes'),
                 link(base, 'parlays/payouts/', 'Parlay payouts', 'what 2 to 10 team parlays pay at apps vs a Vegas parlay card vs true odds')]
+    if os.path.exists(os.path.join(ROOT, 'let-it-ride', 'index.html')):   # the betting tools (Chris, Dec 28)
+        out += ['', '## Betting tools', '',
+                link(base, 'let-it-ride/', 'Let It Ride calculator', 'what a bet becomes when every win rolls into the next one, with house limits and real team streaks'),
+                link(base, 'futures/sudden-death/', 'Sudden Death calculator', 'take the future or roll the moneyline: every team in the NFL playoffs, the College Football Playoff and March Madness'),
+                link(base, 'bet-size-simulator/', 'Bet size simulator', 'flat betting, Martingale, Fibonacci and Paroli compared on real seasons or your own numbers')]
     out += ['', '## Best Bets', '',
             link(base, 'best-bets/', 'Best Bets', 'one article per game: our bets, the story and the numbers behind them, graded at the posted price'),
             link(base, 'best-bets/cd/', 'CD', 'an author of the pro sports Best Bets')]
