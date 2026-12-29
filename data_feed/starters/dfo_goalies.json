@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-28T23:33Z",
+ "fetched": "2026-12-28T23:53Z",
  "days": {
   "2026-12-28": [
    {
@@ -25,9 +25,9 @@
     "start": "2026-12-29T00:00:00.000Z",
     "ag": {
      "name": "Andrei Vasilevskiy",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Vasilevskiy led the Lightning onto the ice for warmups.",
+     "src": "Gabby Shirley"
     },
     "hg": {
      "name": "Pyotr Kochetkov",
@@ -58,10 +58,10 @@
     "home": "FLA",
     "start": "2026-12-29T00:00:00.000Z",
     "ag": {
-     "name": "Juuse Saros",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "name": "Justus Annunen",
+     "status": "confirmed",
+     "news": "Annunen led the Predators onto the ice for warmups.",
+     "src": "@PredsNHL"
     },
     "hg": {
      "name": "Akira Schmid",
