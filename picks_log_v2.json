@@ -12377,6 +12377,113 @@
    "tier": "B",
    "units": 0.8772
   },
+  "nba|401910207|1q|total|lo": {
+   "against": 0,
+   "agree": 5,
+   "align": "Mixed",
+   "away": "no",
+   "close": {
+    "line": 57.5,
+    "price": -112
+   },
+   "clv": 0.0091,
+   "clv_line": 0.0,
+   "date": "2026-12-28",
+   "evidence": [
+    "E1",
+    "E3",
+    "E6",
+    "E3",
+    "E7"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401910207",
+   "home": "tor",
+   "id": "nba|401910207|1q|total|lo",
+   "line": 57.5,
+   "lines": [
+    "NO 1Q total, leans U 20 of 33",
+    "NO 1Q total, Last 10 80% (8-2) +5.49u",
+    "NO 1Q total, Away 4-10"
+   ],
+   "mkt": "total",
+   "net": 5,
+   "other": null,
+   "pick": "1Q Under 57.5",
+   "posted": "2026-12-28T05:44Z",
+   "price": -108,
+   "says": [
+    "NO has gone Under in the 1st quarter in 20 of 33 this season.",
+    "NO has gone Under in the 1st quarter in 8 of its last 10 (80%).",
+    "TOR has gone Under in the 1st quarter in 8 of its last 10 (80%).",
+    "NO has gone Over in the 1st quarter in just 4 of 14 on the road.",
+    "Due: league-wide, 1st quarter Unders have hit 43% over the last 7 days, against 56% on the season."
+   ],
+   "seg": "1q",
+   "sel": "lo",
+   "sport": "nba",
+   "start": "2026-12-29T00:30Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Hot",
+    "Due",
+    "Road Weary"
+   ],
+   "tier": "B"
+  },
+  "nba|401910208|1q|total|lo": {
+   "against": 0,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "cle",
+   "close": {
+    "line": 54.5,
+    "price": -108
+   },
+   "clv": -0.0157,
+   "clv_line": 0.0,
+   "date": "2026-12-28",
+   "evidence": [
+    "E1",
+    "E6",
+    "E7"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401910208",
+   "home": "bos",
+   "id": "nba|401910208|1q|total|lo",
+   "line": 54.5,
+   "lines": [
+    "BOS 1Q total, season badge 72% (23-9) +12.22u",
+    "BOS 1Q total, 2+ days rest 2-8",
+    "Due: league 1Q total lo 43% lately vs 56% season"
+   ],
+   "mkt": "total",
+   "net": 4,
+   "other": null,
+   "pick": "1Q Under 54.5",
+   "posted": "2026-12-28T07:18Z",
+   "price": -115,
+   "says": [
+    "BOS has gone Under in the 1st quarter in 23 of 32 this season (72%).",
+    "BOS has gone Over in the 1st quarter in just 2 of 10 on 2+ days of rest.",
+    "Due: league-wide, 1st quarter Unders have hit 43% over the last 7 days, against 56% on the season."
+   ],
+   "seg": "1q",
+   "sel": "lo",
+   "sport": "nba",
+   "start": "2026-12-29T01:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Due",
+    "Fresh"
+   ],
+   "tier": "B"
+  },
   "nba|401937079|1h|ats|away": {
    "against": 0,
    "agree": 3,
@@ -21336,6 +21443,60 @@
    "tier": "A",
    "units": -1.0
   },
+  "ncaab|401917946|1h|total|hi": {
+   "against": 0,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "stetson-hatters",
+   "close": {
+    "line": 74.5,
+    "price": -115
+   },
+   "clv": 0.0349,
+   "clv_line": -1.0,
+   "date": "2026-12-28",
+   "evidence": [
+    "E1",
+    "E5",
+    "E3",
+    "E6"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "401917946",
+   "home": "central-arkansas-bears",
+   "id": "ncaab|401917946|1h|total|hi",
+   "line": 75.5,
+   "lines": [
+    "STET 1H total, season badge 73% (8-3) +4.53u",
+    "League: Over: conference games 54% (94-81) +4.86u",
+    "STET 1H total, Last 10 70% (7-3) +3.62u"
+   ],
+   "mkt": "total",
+   "net": 6,
+   "other": null,
+   "pick": "1H Over 75.5",
+   "posted": "2026-12-28T05:05Z",
+   "price": 100,
+   "says": [
+    "STET has gone Over in the 1st half in 8 of 11 this season (73%).",
+    "League trend: conference games have gone Over, 94-81 (54%) this season.",
+    "STET has gone Over in the 1st half in 7 of its last 10 (70%).",
+    "STET has gone Over in the 1st half in 7 of 9 on the road."
+   ],
+   "seg": "1h",
+   "sel": "hi",
+   "sport": "ncaab",
+   "start": "2026-12-29T00:30Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Plus",
+    "Hot",
+    "Road Weary"
+   ],
+   "tier": "A"
+  },
   "ncaab|401917957|1h|total|lo": {
    "against": 2,
    "agree": 5,
@@ -27021,6 +27182,66 @@
    ],
    "tier": "A",
    "units": 0.9524
+  },
+  "ncaab|401921138|game|total|lo": {
+   "against": 0,
+   "agree": 7,
+   "align": "Aligned",
+   "away": "mississippi-valley-state-delta-devils",
+   "close": {
+    "line": 133.5,
+    "price": -110
+   },
+   "clv": 0.0116,
+   "clv_line": 0.0,
+   "date": "2026-12-28",
+   "evidence": [
+    "E1",
+    "E4",
+    "E1",
+    "E3",
+    "E6",
+    "E3",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 10,
+   "game": "401921138",
+   "home": "texas-tech-red-raiders",
+   "id": "ncaab|401921138|game|total|lo",
+   "line": 133.5,
+   "lines": [
+    "MVSU GAME total, season badge 82% (9-2) +6.54u",
+    "MVSU GAME total, 5 straight U",
+    "TTU GAME total, season badge 91% (10-1) +8.30u"
+   ],
+   "mkt": "total",
+   "net": 10,
+   "other": null,
+   "pick": "Game Under 133.5",
+   "posted": "2026-12-28T05:05Z",
+   "price": -105,
+   "says": [
+    "MVSU has gone Under in 9 of 11 this season (82%).",
+    "TTU has gone Under in 10 of 11 this season (91%).",
+    "MVSU has gone Under in 5 straight games.",
+    "Matchup: both teams lean Under (Lockdown).",
+    "MVSU has gone Under in 8 of its last 10 (80%).",
+    "TTU has gone Under in 9 of its last 10 (90%).",
+    "MVSU has gone Over in just 2 of 11 on the road."
+   ],
+   "seg": "game",
+   "sel": "lo",
+   "sport": "ncaab",
+   "start": "2026-12-29T00:30Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Rider",
+    "Hot",
+    "Road Weary"
+   ],
+   "tier": "A"
   },
   "ncaab|401921143|1h|ml|away": {
    "against": 0,
@@ -40318,6 +40539,62 @@
    ],
    "tier": "A",
    "units": 0.5291
+  },
+  "nfl|401873155|1h|ats|home": {
+   "against": 0,
+   "agree": 5,
+   "align": "Aligned",
+   "away": "nyg",
+   "close": {
+    "line": -4.5,
+    "price": 102
+   },
+   "clv": -0.0355,
+   "clv_line": 1.0,
+   "date": "2026-12-28",
+   "evidence": [
+    "E4",
+    "E5",
+    "E1",
+    "E6",
+    "E7"
+   ],
+   "evidence_against": [],
+   "for": 7,
+   "game": "401873155",
+   "home": "det",
+   "id": "nfl|401873155|1h|ats|home",
+   "line": -3.5,
+   "lines": [
+    "DET 1H ats, 6 straight W",
+    "League: Fade big underdogs 56% (66-51) +10.05u",
+    "DET 1H ats, leans W 9 of 14"
+   ],
+   "mkt": "ats",
+   "net": 7,
+   "other": null,
+   "pick": "DET 1H Spread -3.5",
+   "posted": "2026-12-22T05:15Z",
+   "price": -113,
+   "says": [
+    "DET has covered 6 straight 1st-half spreads.",
+    "League trend: fading big underdogs is 66-51 (56%) this season.",
+    "DET has covered the 1st-half spread in 9 of 14 this season.",
+    "DET has covered the 1st-half spread in 6 of 8 at home.",
+    "Due: league-wide, 1st half home teams have hit 44% last week, against 55% on the season."
+   ],
+   "seg": "1h",
+   "sel": "home",
+   "sport": "nfl",
+   "start": "2026-12-29T01:15Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider",
+    "Due",
+    "Home Cooking"
+   ],
+   "tier": "A"
   },
   "nhl|2026020436|game|total|lo": {
    "against": 1,
