@@ -22381,6 +22381,115 @@
    "tier": "A",
    "units": 0.9091
   },
+  "ncaab|401918095|1h|ats|away": {
+   "against": 0,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "virginia-cavaliers",
+   "close": {
+    "line": -5.5,
+    "price": -114
+   },
+   "clv": 0.0089,
+   "clv_line": 0.0,
+   "date": "2026-12-29",
+   "evidence": [
+    "E1",
+    "E1",
+    "E3",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401918095",
+   "home": "clemson-tigers",
+   "id": "ncaab|401918095|1h|ats|away",
+   "line": -5.5,
+   "lines": [
+    "CLEM 1H ats, season badge 29% (4-10) +5.07u",
+    "UVA 1H ats, leans W 8 of 13",
+    "CLEM 1H ats, Last 10 30% (3-7) +3.39u"
+   ],
+   "mkt": "ats",
+   "net": 5,
+   "other": null,
+   "pick": "UVA 1H Spread -5.5",
+   "posted": "2026-12-29T05:06Z",
+   "price": -110,
+   "says": [
+    "CLEM has covered the 1st-half spread in just 4 of 14 this season (29%).",
+    "UVA has covered the 1st-half spread in 8 of 13 this season.",
+    "Matchup: UVA usually covers the 1st half and CLEM usually doesn't (Mismatch).",
+    "CLEM has covered the 1st-half spread in just 3 of its last 10 (30%)."
+   ],
+   "seg": "1h",
+   "sel": "away",
+   "sport": "ncaab",
+   "start": "2026-12-29T17:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "ncaab|401918095|1h|total|lo": {
+   "against": 2,
+   "agree": 5,
+   "align": "Mixed",
+   "away": "virginia-cavaliers",
+   "close": {
+    "line": 65.5,
+    "price": -110
+   },
+   "clv": -0.0111,
+   "clv_line": 1.0,
+   "date": "2026-12-29",
+   "evidence": [
+    "E4",
+    "E4",
+    "E1",
+    "E3",
+    "E3"
+   ],
+   "evidence_against": [
+    "E5"
+   ],
+   "for": 7,
+   "game": "401918095",
+   "home": "clemson-tigers",
+   "id": "ncaab|401918095|1h|total|lo",
+   "line": 66.5,
+   "lines": [
+    "UVA 1H total, 6 straight U",
+    "CLEM 1H total, 6 straight U",
+    "UVA 1H total, leans U 9 of 13"
+   ],
+   "mkt": "total",
+   "net": 5,
+   "other": "League trend: conference games have gone Over, 95-81 (54%) this season.",
+   "pick": "1H Under 66.5",
+   "posted": "2026-12-29T05:06Z",
+   "price": -115,
+   "says": [
+    "UVA has gone Under in 6 straight 1st halfs.",
+    "CLEM has gone Under in 6 straight 1st halfs.",
+    "UVA has gone Under in the 1st half in 9 of 13 this season.",
+    "UVA has gone Under in the 1st half in 7 of its last 10 (70%).",
+    "CLEM has gone Under in the 1st half in 8 of its last 10 (80%)."
+   ],
+   "seg": "1h",
+   "sel": "lo",
+   "sport": "ncaab",
+   "start": "2026-12-29T17:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "B"
+  },
   "ncaab|401918460|1h|total|hi": {
    "against": 0,
    "agree": 4,
