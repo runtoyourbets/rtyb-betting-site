@@ -945,10 +945,10 @@ three segments together), [[superlatives]], the Cupcake Award with runners-up, W
 Every section's text sits under its heading, above its table (Chris, Dec 27); a segment tab shows ATS, Moneyline and one Grade (Units adds Total units);
 the Results rows read SU: Faves-Dogs, SU: Home-Away (every recap).
 NHL Midseason (Chris, Dec 28: "something similar to NCAAB"; scripts/report_teams.py, tests/test_report_teams.py; NBA Midseason next, one more
-entry in CFG): every team graded on the 1st Period moneyline, the moneyline and the puck line, then Overall; first 21 games against every game
-since. Blocks: [[teamgrades]] (Overall | a pill per market, % | Units, 10 then 10 more), [[movers]] (most improved / fell the most), [[teamtotals]],
+entry in CFG): every team graded on the 1st Period moneyline, the moneyline and the puck line, then Overall; games 1-21 against games 22-42
+(Chris, Dec 29: never "since"; the card stops at CFG `half`, spans() names both everywhere). Blocks: [[teamgrades]] (Overall | a pill per market, % | Units, 10 then 10 more), [[movers]] (most improved / fell the most), [[teamtotals]],
 [[goalies]] (12+ starts), [[teamhonor]], [[teamdetention]], [[teamfacts]]. [[bounceup]] / [[bouncedown]] (Chris, Dec 29: "who we expect
-to bounce back"): the teams in report_teams.BOUNCE, bad or great in one market through both of the first two quarters: First 21, Since, Expect (the price
+to bounce back"): the teams in report_teams.BOUNCE, bad or great in one market through both of the first two quarters: Games 1-21, Games 22-42, Expect (the price
 plus CARRY, how much carried over in 2024-25 and 2025-26) and Needs (break-even at the average price). Grade both lists after game 63. Totals never count toward a grade. Its numbers in the text are typed:
 recheck them against `end` the morning it goes live.
 Delete in admin (Chris, Dec 27: "I need to be able to delete old ones we didn't publish"; Worker /bestbets/delete and /recaps/delete,

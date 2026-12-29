@@ -5,8 +5,8 @@ from collections import Counter, defaultdict
 
 import report_card as RC
 
-# per sport: how many games the first stretch is, and the graded markets (segment, market, pill / column name)
-CFG = {'nhl': {'first': 21, 'm': [('1p', 'ml', '1st Period'), ('game', 'ml', 'Moneyline'), ('game', 'ats', 'Puck Line')],
+# per sport: how many games the first stretch is, where the card stops (half the season: Chris, Dec 29, "from game 22 to game..."), and the graded markets (segment, market, pill / column name)
+CFG = {'nhl': {'first': 21, 'half': 42, 'm': [('1p', 'ml', '1st Period'), ('game', 'ml', 'Moneyline'), ('game', 'ats', 'Puck Line')],
                'tot': [('1p', '1st Period'), ('game', 'Game')]}}
 STEP = 10
 MIN_STARTS = 12
@@ -27,7 +27,24 @@ def games(d):
         for s in ('away', 'home'):
             if x[s] in T:
                 by[x[s]].append((x, s))
-    return by
+    half = _cfg(d)['half']
+    return {t: g[:half] for t, g in by.items()}
+
+
+def spans(d):
+    """('Games 1-21', 'Games 22-42'): the two stretches' names, everywhere on the card."""
+    c = _cfg(d)
+    return f"Games 1-{c['first']}", f"Games {c['first'] + 1}-{c['half']}"
+
+
+def short_note(d):
+    """While some teams haven't reached the half: how many games they've played."""
+    n = [len(g) for g in games(d).values()]
+    half = _cfg(d)['half']
+    if not n or min(n) >= half:
+        return ''
+    lo, hi = min(n), max(n)
+    return f" Teams have played {lo if lo == hi else f'{lo} to {hi}'} games so far, so the second stretch isn't finished for everyone."
 
 
 def wlo(g):
@@ -60,7 +77,7 @@ def grades_block(d, root):
     rs, c, S = rows(d), _cfg(d), recaps._sport_obj(d)
     if not rs:
         return ''
-    uid, f = f'rt{d.get("kind") or "x"}', f'First {c["first"]}'
+    uid, (f, f2) = f'rt{d.get("kind") or "x"}', spans(d)
     who = lambda t: f'<th scope="row">{recaps._who(S, t, root, 22)}</th>'
 
     def tab(head, body):
@@ -68,21 +85,21 @@ def grades_block(d, root):
         b = ''.join(f'<tr data-i="{i}" data-u="{u:.2f}"{" hidden" if i >= STEP else ""}>{r}</tr>' for i, (u, r) in enumerate(body))
         return f'<table class="rc-tab rg-tab"><thead><tr>{h}</tr></thead><tbody>{b}</tbody></table>'
     ms = [((k, mk), n) for k, mk, n in c['m']]
-    panes = recaps._pane(uid, 'all', tab(['Team'] + [n for _, n in ms] + [f, 'Since', 'Overall'], [
+    panes = recaps._pane(uid, 'all', tab(['Team'] + [n for _, n in ms] + [f, f2, 'Overall'], [
         (r['s']['u'], who(r['t']).replace('</th>', f' <span class="rg-s nw">{r["wlo"]}</span></th>') + ''.join(f'<td data-l="{n}">{RC.badge(r["s"]["m"][z]["g"])}</td>' for z, n in ms)
-         + f'<td data-l="{f}">{RC.badge(r["a"]["all"])}</td><td data-l="Since">{RC.badge(r["b"]["all"])}</td>'
+         + f'<td data-l="{f}">{RC.badge(r["a"]["all"])}</td><td data-l="{f2}">{RC.badge(r["b"]["all"])}</td>'
          + f'<td data-l="Overall">{RC.badge(r["s"]["all"])}</td>') for r in rs]), 'all')
     cell = lambda z, lab: f'<td data-l="{lab}">{RC.rec_pct(z, True)} {recaps._u(z["u"])}</td>'
     for z, n in ms:
         order = sorted(rs, key=lambda r: -(r['s']['m'][z]['roi'] or 0))
-        panes += recaps._pane(uid, ''.join(z), tab(['Team', f, 'Since', 'Season', 'Grade'], [
-            (r['s']['m'][z]['u'], who(r['t']) + cell(r['a']['m'][z], f) + cell(r['b']['m'][z], 'Since') + cell(r['s']['m'][z], 'Season')
+        panes += recaps._pane(uid, ''.join(z), tab(['Team', f, f2, 'Season', 'Grade'], [
+            (r['s']['m'][z]['u'], who(r['t']) + cell(r['a']['m'][z], f) + cell(r['b']['m'][z], f2) + cell(r['s']['m'][z], 'Season')
              + f'<td data-l="Grade">{RC.badge(r["s"]["m"][z]["g"])}</td>') for r in order]), 'all')
     pills = recaps._pills(uid, [('all', 'Overall')] + [(''.join(z), n) for z, n in ms], 'all')
     return (f'<div class="rc-res rc-pu rg-conf" data-n="{STEP}"><div class="rc-tg">{pills}{recaps.pu_toggle(uid)}</div>{panes}'
             f'<div class="rg-btns"><button type="button" class="lm-btn" data-rgmore>{STEP} more</button>'
             f'<button type="button" class="lm-btn" data-rgless hidden>{STEP} less</button></div>'
-            f'<p class="rc-note">{RC.SCALE} A tied 1st period is a push and gets your money back. Totals don\'t count toward a grade.</p></div>')
+            f'<p class="rc-note">{RC.SCALE} A tied 1st period is a push and gets your money back. Totals don\'t count toward a grade.{short_note(d)}</p></div>')
 
 
 def movers(d):
@@ -100,7 +117,7 @@ def movers_block(d, root):
                      f'&rarr; {RC.badge(r["b"]["all"])} {recaps._u(r["b"]["u"])}</span></li>' for i, r in enumerate(xs, 1))
         return f'<div class="rc-box"><h3 class="rc-bh">{title}</h3><ol class="rg-top">{li}</ol></div>'
     return (f'<div class="rg-two rg-mv">{box("Most improved", up_down[0])}{box("Fell the most", up_down[1])}</div>'
-            f'<p class="rc-note">The first {_cfg(d)["first"]} games, then every game since, ranked by the change in profit per bet.</p>')
+            f'<p class="rc-note">{spans(d)[0]}, then {spans(d)[1].lower()}, ranked by the change in profit per bet.</p>')
 
 
 def totals_block(d, root):
@@ -270,13 +287,14 @@ def bounce_rows(d, way):
 
 def bounce_block(d, root, way):
     import recaps
-    S, first = recaps._sport_obj(d), _cfg(d)['first']
+    S = recaps._sport_obj(d)
+    s1, s2 = (x.replace('Games ', 'Games <span class="nw">') + '</span>' for x in spans(d))   # phones: "Games" over "22-42"
     p = lambda v: '-' if v is None else f'{v:.0f}%'
     rec = lambda v, w: f'{p(v)} <span class="rg-rec">({w})</span>'   # the record beside the % (Chris, Dec 29)
     tr = ''.join(f'<tr><th scope="row">{recaps._who(S, r["t"], root, 22)}<span class="rg-bet">{r["bet"]}</span></th><td>{rec(r["a"], r["ra"])}</td><td>{rec(r["b"], r["rb"])}</td>'
                  f'<td>{p(r["exp"])}</td><td>{p(r["be"])}</td></tr>' for r in bounce_rows(d, way))
     return (f'<table class="rc-tab rg-bn"><thead><tr><th scope="col">{"Due to bounce back" if way == "up" else "Due to cool off"}</th>'
-            f'<th scope="col">First {first}</th><th scope="col">Since</th><th scope="col">Expect</th><th scope="col">Needs</th></tr></thead><tbody>{tr}</tbody></table>'
+            f'<th scope="col">{s1}</th><th scope="col">{s2}</th><th scope="col">Expect</th><th scope="col">Needs</th></tr></thead><tbody>{tr}</tbody></table>'
             '<p class="rc-note">Expect: our estimate for the rest of the season. Needs: the win rate that breaks even at the average price so far.</p>')
 
 
