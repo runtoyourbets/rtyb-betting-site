@@ -1361,6 +1361,15 @@ a soft purple band (`--title-bg`) across the top with the title in label style
 - Next: a Follow / Fade log (Marzano, Franco: every sport; Brian Edwards: College Basketball), graded by person, sport and bet
   type; a fade never makes a play by itself. NHL: check this season's two angles on last season's intermission prices.
 
+## Line Moves tracker (admin only; Chris, Dec 29)
+
+- scripts/move_tracker.py (every build, about 5 seconds; never stops it) -> premium/second_half/linemoves.json; admin's Line Moves tab
+  (The four · Records · Our picks) reads it through the Worker's /second/get, sport "linemoves". Every move over the site's bar, both
+  seasons, follow and fade, 1 unit at the close and the best price.
+- The four (SIGNALS, picked Dec 28 from about 190 cuts, so partly luck): follow NBA 1Q spreads, NBA game total down = Under, fade NFL 1H
+  totals, follow NHL 1P totals. `new` counts from SINCE (Dec 29) on: judge them on that only. No due effect after a bad day.
+- Our picks by the move (with / none / against, and fits / goes against the four). Tracked only: no pick changes until Chris says so.
+
 ## Live scores (Chris, Dec 17; canvas "Live scores on Odds and Matchups", option A)
 - Odds and Matchups pages only (sport.js lvStart / lvPoll / lvApply; template.html .lv*): ESPN's public scoreboard
   (site.api.espn.com, CORS open) every 30 seconds from the visitor's browser, only while a game on today's slate is

@@ -336,8 +336,8 @@
   .df-hint { color: var(--text-muted); font-size: 0.8rem; text-transform: none; letter-spacing: 0; font-weight: 400; }
   @media (max-width: 900px) { .df-list { max-height: 40vh; border-right: 0; padding-right: 0; } }
   /* Live Betting (Dec 27): features, then sports, then the page */
-  #secondView .lb-tabs button, #secondView .lb-sports button, #secondView .lb-cats button, #secondView .lb-days button, #secondView .sh-tocalc, #secondView .lb-more { text-transform: none; letter-spacing: 0; border-radius: 999px; }
-  #secondView .lb-tabs button { border-radius: 0; } #secondView .lb-days button { border-radius: 9px; }
+  #secondView .lb-tabs button, #movesView .lb-tabs button, #secondView .lb-sports button, #movesView .lb-sports button, #secondView .lb-cats button, #movesView .lb-cats button, #secondView .lb-days button, #movesView .lb-days button, #secondView .sh-tocalc, #movesView .sh-tocalc, #secondView .lb-more, #movesView .lb-more { text-transform: none; letter-spacing: 0; border-radius: 999px; }
+  #secondView .lb-tabs button, #movesView .lb-tabs button { border-radius: 0; } #secondView .lb-days button { border-radius: 9px; }
   .lb-ab { display: none; }
   #secondView .sh-calc input, #secondView .sh-calc select { width: 100%; min-width: 0; box-sizing: border-box; }
   #secondView .lb-calh button { padding: 0; display: inline-flex; align-items: center; justify-content: center; line-height: 1; }
@@ -382,6 +382,8 @@
   .lb-how { padding-left: 20px; line-height: 1.7; max-width: 700px; }
   @media (max-width: 640px) { .lb-cols { grid-template-columns: 1fr; } .lb-tabs { gap: 2px 16px; } .lb-tabs button { font-size: 0.94rem; padding: 6px 0 7px; } .lb-tiles { gap: 6px; } .lb-tile { padding: 9px 9px; } .lb-tile b { font-size: 1.15rem; } .lb-tile em { font-size: 0.76rem; } .lb-days { gap: 3px; } .lb-days button { min-height: 56px; } .lb-days b { font-size: 0.84rem; } .lb-days em { font-size: 0.66rem; }
     .lb-res { flex-basis: 54px; } .lb-time { flex-basis: 62px; } .lb-row { gap: 9px; } .lb-up { flex-wrap: wrap; gap: 2px 9px; } .lb-up .lb-time { flex: 1; } .lb-up .lb-main { order: 3; flex: 1 0 100%; } .lb-nm { display: none; } .lb-ab { display: inline; } .lb-calh b { min-width: 0; } .lb-calh > span { white-space: nowrap; } .lb-cats button { padding: 5px 10px; font-size: 0.8rem; } .sh-tbl th, .sh-tbl td { white-space: normal; padding: 5px 4px; font-size: 0.78rem; } }
+  #movesView .lb-tabs { margin-bottom: 14px; } #movesView .lb-time { flex-basis: 96px; }
+  @media (max-width: 640px) { #movesView .sh-tbl th, #movesView .sh-tbl td { white-space: normal; padding: 6px 4px; font-size: 0.78rem; vertical-align: top; } #movesView .sh-tbl th { font-size: 0.66rem; letter-spacing: 0; } #movesView .lb-time { flex-basis: 62px; } #movesView .lb-tile b { font-size: 1.02rem; white-space: nowrap; } }
   /* its calculator and tables (Dec 19) */
   .sh-pills { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0; }
   .sh-pills button, .sh-tabs button { background: var(--panel-2); color: var(--text-muted); border: 1px solid var(--border); padding: 6px 12px; border-radius: 999px; font-size: 0.85rem; cursor: pointer; }
@@ -568,7 +570,7 @@
       <button type="button" data-view="books" aria-pressed="false">Books</button>
       <button type="button" data-view="goalies" aria-pressed="false">Goalies</button>
       <button type="button" data-view="edge" aria-pressed="false">Edge</button>
-      <button type="button" data-view="second" aria-pressed="false">Live Betting</button><!-- Dec 19, renamed Dec 27 (Chris): admin only -->
+      <button type="button" data-view="second" aria-pressed="false">Live Betting</button><button type="button" data-view="moves" aria-pressed="false">Line Moves</button><!-- Dec 29 (Chris): private tracker --><!-- Dec 19, renamed Dec 27 (Chris): admin only -->
       <button type="button" data-view="defs" aria-pressed="false">Definitions</button>
       <button type="button" data-view="r101" aria-pressed="false">RTYB 101</button>
       <button type="button" data-view="site" aria-pressed="false">Site settings</button>
@@ -676,6 +678,16 @@
         <div id="shBody"><p class="empty">Loading&hellip;</p></div>
         <div class="actions"><button class="save" id="shReload" type="button">Reload</button></div>
         <p class="status" id="shStatus"></p>
+      </div>
+    </div>
+
+    <div id="movesView" hidden>
+      <div class="card">
+        <h2>Line Moves</h2>
+        <div class="lb-tabs" id="mvTabs"></div>
+        <div id="mvBody"><p class="empty">Loading&hellip;</p></div>
+        <div class="actions"><button class="save" id="mvReload" type="button">Reload</button></div>
+        <p class="status" id="mvStatus"></p>
       </div>
     </div>
 
@@ -3329,6 +3341,90 @@
     if (!e.target.hasAttribute || !e.target.hasAttribute('data-shc-game')) return;
     var v = e.target.value; shCalc = v === '__hand' ? { id: shCalc.id, hand: true } : { id: v, hand: false }; shRender();
   });
+  // ---- Line Moves (Chris, Dec 29; admin only): scripts/move_tracker.py -> the private repo's second_half/linemoves.json
+  // (worker /second/get, sport "linemoves"). The four moves being watched, every sport's records, our picks and the line.
+  var mvLoaded = false, mvDoc = null, mvTab = 'four', mvSport = '', mvWay = 'follow';
+  var MV_TABS = [['four', 'The four'], ['records', 'Records'], ['picks', 'Our picks']];
+  var MV_SEG = { '1q': '1st Quarter', '1h': '1st Half', '1p': '1st Period', '1i': '1st Inning', f5: 'First 5', game: 'Game' }, MV_MK = { ats: 'Spread', total: 'Total', ml: 'Moneyline' };
+  var MV_SP = { nba: 'NBA', nhl: 'NHL', nfl: 'NFL', ncaab: 'College Basketball', ncaaf: 'College Football', mlb: 'MLB', ncaabase: 'College Baseball', wnba: 'WNBA' };
+  function mvRec(a) { var n = a ? a[0] + a[1] : 0; return n || (a && a[2]) ? '<span class="sh-nw">' + a[0] + '-' + a[1] + (a[2] ? '-' + a[2] : '') + '</span>' + (n ? ' <span class="sh-nw">(' + Math.round(100 * a[0] / n) + '%)</span> <span class="sh-nw">' + shU(a[3]) + '</span>' : '') : '-'; }
+  function mvWayOf(a) { return !a ? null : mvWay === 'follow' ? [a[0], a[1], a[2], a[3]] : [a[1], a[0], a[2], a[4]]; }   // a: [W, L, P, follow units, fade units]
+  function mvSum(xs) { return xs.reduce(function(t, a) { return a ? t.map(function(v, i) { return Math.round((v + a[i]) * 100) / 100; }) : t; }, [0, 0, 0, 0, 0]); }
+  function mvLine(r) {   // open -> now, in the numbers people read
+    var o = r.o || [], n = r.n || [];
+    if (r.kind === 'price') return 'Price moved on the same number';
+    if (r.tot) return 'Total ' + shNum(o[0]) + ' to ' + shNum(n[0]);
+    return 'Home line ' + shNum(o[0], true) + ' to ' + shNum(n[0], true);
+  }
+  function mvWhen(r) { try { return new Date(r.st).toLocaleString('en-US', { timeZone: 'America/New_York', weekday: 'short', hour: 'numeric', minute: '2-digit' }); } catch (e) { return ''; } }
+  function mvRow(r) {
+    var word = { W: 'Won', L: 'Lost', P: 'Push' }[r.res], cls = { W: 'lb-w', L: 'lb-l', P: 'lb-p' }[r.res] || '';
+    return '<div class="lb-row">' + (r.res ? '<span class="lb-res ' + cls + '">' + word + '</span>' : '<span class="lb-time">' + escHtml(mvWhen(r)) + '</span>') + '<div class="lb-main"><b>' + escHtml((r.seg ? { '1q': '1Q ', '1h': '1H ', '1p': '1P ' }[r.seg] || '' : '') + (r.bet || r.pick || '')) + ' <i>' + shPrice(r.price) + '</i></b><span>' +
+      escHtml(r.game || '') + (r.res ? ' · ' + shLong(r.d, { month: 'short', day: 'numeric' }) : '') + ' · ' + mvLine(r) + '</span></div>' + (r.res ? '<span class="lb-u">' + shU(r.u) + '</span>' : '') + '</div>';
+  }
+  function mvFour() {
+    var now = [], out = '<p class="sh-note">Four line moves that made money both last season and this one. They were picked on Dec 28 from about 190 combinations, so some of it is luck. Only the "Since Dec 29" column is a fair test.</p>';
+    out += '<div class="sh-scroll"><table class="sh-tbl"><tr><th>Move</th><th>Since Dec 29</th><th>This season</th><th>Last season</th></tr>' + (mvDoc.signals || []).map(function(s) {
+      var ks = Object.keys(s.seasons).sort(), cur = ks[ks.length - 1], prev = ks[ks.length - 2];
+      s.now.forEach(function(r) { now.push([s, r]); });
+      return '<tr><td><b>' + escHtml(s.name) + '</b><br><span class="sh-note">' + escHtml(s.rule) + '</span></td><td>' + (s.new[0] + s.new[1] ? mvRec(s.new) : 'No games yet') + '</td><td>' + mvRec(s.seasons[cur]) + '</td><td>' + mvRec(s.seasons[prev]) + '</td></tr>';
+    }).join('') + '</table></div>';
+    out += '<h3 class="lb-h">On the board now</h3>' + (now.length ? '<p class="sh-note">These can still change before the game starts. The record uses the line right before the start.</p><div class="lb-list">' + now.map(function(x) { return mvRow(x[1]); }).join('') + '</div>' : '<p class="lb-empty">None of the four is showing right now.</p>');
+    (mvDoc.signals || []).forEach(function(s) {
+      if (s.log.length) out += '<details class="lb-det"><summary>' + escHtml(s.name) + ': last ' + Math.min(20, s.log.length) + '</summary><div class="lb-list">' + s.log.slice(0, 20).map(mvRow).join('') + '</div></details>';
+    });
+    return out;
+  }
+  function mvRecords() {
+    var sp = mvDoc.sports || {}, ks = Object.keys(sp).filter(function(k) { return k !== 'ncaabase'; }); if (!sp[mvSport]) mvSport = ks[0];
+    var d = sp[mvSport], ss = Object.keys(d.seasons).sort().slice(-2).reverse(), days = Object.keys(d.days).sort().reverse(), all = {};
+    ss.forEach(function(s) { Object.keys(d.seasons[s]).forEach(function(k) { all[k] = 1; }); });
+    var sg = ['1q', '1p', '1i', 'f5', '1h', 'game'], mk = ['ats', 'total', 'ml'];
+    var rows = Object.keys(all).sort(function(a, b) { a = a.split('|'); b = b.split('|'); return sg.indexOf(a[0]) - sg.indexOf(b[0]) || mk.indexOf(a[1]) - mk.indexOf(b[1]); });
+    function since(k, n) { return mvSum(days.slice(0, n).map(function(x) { return d.days[x][k]; })); }
+    var out = '<div class="lb-cats">' + ks.map(function(k) { return '<button type="button" data-mv-sport="' + k + '" aria-pressed="' + (k === mvSport) + '">' + escHtml(MV_SP[k] || sp[k].label) + '</button>'; }).join('') + '</div>' +
+      '<div class="lb-cats">' + [['follow', 'Follow the move'], ['fade', 'Fade the move']].map(function(w) { return '<button type="button" data-mv-way="' + w[0] + '" aria-pressed="' + (w[0] === mvWay) + '">' + w[1] + '</button>'; }).join('') + '</div>';
+    var tot = function(o) { return mvWayOf(mvSum(Object.keys(o || {}).map(function(k) { return o[k]; }))); };
+    out += '<div class="lb-tiles">' + [['Last game day', tot(d.days[days[0]])], ['Last 7 game days', mvWayOf(mvSum(days.slice(0, 7).map(function(x) { return mvSum(Object.keys(d.days[x]).map(function(k) { return d.days[x][k]; })); })))], [ss[0], tot(d.seasons[ss[0]])]].map(function(t) { return shTile(escHtml(t[0]), t[1]); }).join('') + '</div>';
+    out += '<div class="sh-scroll" style="margin-top:14px"><table class="sh-tbl"><tr><th>Market</th><th>Last 7 game days</th>' + ss.map(function(s) { return '<th>' + escHtml(s) + '</th>'; }).join('') + '</tr>' + rows.map(function(k) {
+      var p = k.split('|'); return '<tr><td>' + (MV_SEG[p[0]] || p[0]) + ' ' + (p[1] === 'ats' && mvSport === 'nhl' ? 'Puck Line' : p[1] === 'ats' && mvSport === 'mlb' ? 'Run Line' : MV_MK[p[1]]) + '</td><td>' + mvRec(mvWayOf(since(k, 7))) + '</td>' + ss.map(function(s) { return '<td>' + mvRec(mvWayOf(d.seasons[s][k])) + '</td>'; }).join('') + '</tr>'; }).join('') + '</table></div>';
+    out += '<h3 class="lb-h">Day by day</h3><div class="sh-scroll"><table class="sh-tbl"><tr><th>Day</th><th>All</th><th>Spread</th><th>Total</th><th>Moneyline</th></tr>' + days.slice(0, 21).map(function(x) {
+      var by = function(m) { return mvWayOf(mvSum(Object.keys(d.days[x]).filter(function(k) { return !m || k.split('|')[1] === m; }).map(function(k) { return d.days[x][k]; }))); };
+      return '<tr><td>' + shLong(x, { weekday: 'short', month: 'short', day: 'numeric' }) + '</td><td>' + mvRec(by()) + '</td><td>' + mvRec(by('ats')) + '</td><td>' + mvRec(by('total')) + '</td><td>' + mvRec(by('ml')) + '</td></tr>'; }).join('') + '</table></div>';
+    return out + '<p class="sh-note">1 unit on every move, at the closing line and the best price. "Follow" bets the side the line moved toward; "Fade" bets the other side.</p>';
+  }
+  function mvPicks() {
+    var p = mvDoc.picks || {}, s = p.split || {}, tile = function(n, k) { return shTile(n, s[k] || [0, 0, 0, 0]); };
+    var four = (p.open || []).filter(function(r) { return r.four; }), rest = (p.open || []).filter(function(r) { return !r.four; });
+    var grp = function(t, xs) { return xs.length ? '<h3 class="lb-h">' + t + '</h3><div class="lb-list">' + xs.map(mvRow).join('') + '</div>' : ''; };
+    return '<p class="sh-note">Our graded picks since ' + (p.from ? shLong(p.from, { month: 'short', day: 'numeric' }) : 'the start') + ', by where the line went from the open to the start of the game.</p><div class="lb-tiles">' + tile('Moved with us', 'with') + tile('No real move', 'none') + tile('Moved against us', 'against') + '</div>' +
+      '<h3 class="lb-h">Our picks and the four</h3><div class="lb-tiles lb-two">' + tile('Pick fits the move', 'fits') + tile('Pick goes against it', 'opposite') + '</div>' +
+      grp('Today: fits one of the four', four.filter(function(r) { return r.four === 'fits'; })) + grp('Today: goes against one of the four', four.filter(function(r) { return r.four === 'opposite'; })) +
+      grp('Today: line moved with us', rest.filter(function(r) { return r.mv === 'with'; })) + grp('Today: line moved against us', rest.filter(function(r) { return r.mv === 'against'; })) +
+      ((p.open || []).length ? '' : '<h3 class="lb-h">Today</h3><p class="lb-empty">No line on today\u2019s picks has moved enough to count yet.</p>') +
+      grp('Past picks that met one of the four', (p.four || []).slice(0, 20)) + '<p class="sh-note">Tracked only. Nothing here changes which picks go on the site.</p>';
+  }
+  function mvRender() {
+    document.getElementById('mvTabs').innerHTML = MV_TABS.map(function(t) { return '<button type="button" data-mv-tab="' + t[0] + '" aria-pressed="' + (t[0] === mvTab) + '">' + t[1] + '</button>'; }).join('');
+    var b = document.getElementById('mvBody');
+    if (!mvDoc) { b.innerHTML = '<p class="lb-empty">Loading\u2026</p>'; return; }
+    if (mvDoc.missing || !mvDoc.signals) { b.innerHTML = '<p class="lb-empty">Nothing here yet. The next refresh fills it in.</p>'; return; }
+    b.innerHTML = mvTab === 'four' ? mvFour() : mvTab === 'records' ? mvRecords() : mvPicks();
+  }
+  function mvLoad() {
+    var st = document.getElementById('mvStatus'); mvDoc = null; mvRender();
+    callWorker('/second/get', { sport: 'linemoves' }, st, document.getElementById('mvReload'), 'Loading', '').then(function(res) {
+      mvDoc = res.body || {}; mvRender();
+      st.textContent = mvDoc.built ? 'Updated ' + new Date(mvDoc.built).toLocaleString('en-US', { timeZone: 'America/New_York', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' ET' : '';
+    }).catch(function() {});
+  }
+  document.getElementById('mvReload').addEventListener('click', mvLoad);
+  document.getElementById('movesView').addEventListener('click', function(e) {
+    var t = e.target.closest('[data-mv-tab]'); if (t) { mvTab = t.getAttribute('data-mv-tab'); mvRender(); return; }
+    var s = e.target.closest('[data-mv-sport]'); if (s) { mvSport = s.getAttribute('data-mv-sport'); mvRender(); return; }
+    var w = e.target.closest('[data-mv-way]'); if (w) { mvWay = w.getAttribute('data-mv-way'); mvRender(); }
+  });
+
   // ---- RTYB Edge (Chris, Dec 11; scripts/nhl_edge_today.py -> the private repo's edge/nhl.json, worker /edge/get) ----
   var edgeLoaded = false;
   function edgePrice(p) { return p == null ? '' : (p > 0 ? '+' + p : String(p)); }
@@ -4065,6 +4161,8 @@
     document.getElementById('goaliesView').hidden = v !== 'goalies';
     document.getElementById('edgeView').hidden = v !== 'edge';
     document.getElementById('secondView').hidden = v !== 'second';
+    document.getElementById('movesView').hidden = v !== 'moves';
+    if (v === 'moves' && !mvLoaded) { mvLoaded = true; mvLoad(); }
     if (v === 'second' && !shLoaded) { shLoaded = true; shLoad(); }
     document.getElementById('bbView').hidden = v !== 'bestbets';
     document.getElementById('ribView').hidden = v !== 'rib';

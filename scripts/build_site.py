@@ -2217,6 +2217,11 @@ def main():
         print('2nd Half Spots:', second_half.build())
     except Exception as e:   # never stops the build
         print(f'2nd Half Spots: skipped ({e})')
+    try:   # Line Moves tracker (Chris, Dec 29): admin only, private repo (premium/second_half/linemoves.json)
+        import move_tracker
+        print('Line Moves tracker:', move_tracker.build())
+    except Exception as e:   # never stops the build
+        print(f'Line Moves tracker: skipped ({e})')
     try:   # Best Bets (Chris, Dec 13): Bet it or fade it, the articles, hubs and author page, the admin's queue
         print('Best Bets:', write_best_bets(template, now_utc))
     except Exception as e:   # never stops the build
