@@ -86,7 +86,7 @@ HINTS = {
               'of pills, your teams\' games sit on top of Matchups and Odds, and Odds shows your books first.'),
     'futures': ('Want to see your books?',
                 'Pick the sportsbooks you use, and futures put your books first, with the best price among them outlined. '
-                'Phones show 3 books: don\'t see yours? Pick it, and it moves to the front.'),
+                'On a phone, swipe the table to see every book.'),
     'odds': ('Want to see your books?',
              'Pick the sportsbooks you use, and this page shows the best price at your books, with their logos. '
              'Every sport\'s Odds page puts them first.'),

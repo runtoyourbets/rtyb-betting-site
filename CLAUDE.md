@@ -667,7 +667,7 @@ today's; the best-book lines count only teams 2+ books price. futures_pages.STOR
 each season).
 
 Dec 29 (Chris): phones show every book on every futures table, for everyone: the table scrolls left and right, the team column pinned
-(3 books before; tables with 1 or 2 books don't scroll).
+(3 books before; the books box says to swipe; tables with 1 or 2 books don't scroll).
 
 ## Betting Tools
 
@@ -683,7 +683,7 @@ flat-betting, max-wager) link them. Don't use "rollover" as a search word: on Go
   market: $1,000). Chris, Dec 28: never name a book or prediction market on these pages (the futures price too): "Every betting
   shop and prediction market sets its own limits, and they are always changing." Biggest rides per sport, moneylines too; in-season sports first.
 - /futures/sudden-death/ (Chris named it) and a section on the NFL, College Football and College Basketball futures pages (under
-  the odds, a link under the pills to /futures/sudden-death/#{kind}, opened on that sport; Chris, Dec 29): the future against rolling the moneyline. One-and-done only: never NBA, NHL, MLB. A game
+  the odds, a gold Sudden Death pill with the tool's icon at the end of the sport pills, no sentence, to /futures/sudden-death/#{kind}; /futures/ has it too; futures_pages.sd_pill, Chris, Dec 29): the future against rolling the moneyline. One-and-done only: never NBA, NHL, MLB. A game
   the books posted uses their price; the rest are our guess (ratings from the season's spreads, the bracket played out). NFL seeds
   come from the standings until the Wild Card games are set; a played round and a knocked-out team drop off. March Madness is a
   made-up bracket and steps aside once the real one is out: wire in the real bracket by Selection Sunday (Mar 14, 2027).
