@@ -984,6 +984,12 @@ Auth account (no passwords) to the private repo's backups/supabase/{day}.json, k
 admin Members tab: the last saved day + Back up now (Worker /backup/run); refresh.yml keeps backups/ through its
 force-push; restore steps in HANDOFF.md.
 
+## New sign-ups (admin's Members tab; Chris, Dec 29)
+
+A box at the top of Members (ops-n2viaz/index.html mbNew, from /members/list; no Worker change): today's count (Eastern days, Chris's own
+accounts left out), Google / email, yesterday, new Premium, the last 7 days (tap a day), each new member's email, time and status (tap: opens
+them in the table).
+
 ## The Running Tab for members
 
 Newsletter boxes off (Chris, Dec 21: a friend typed his email in the footer box and never got an account): signup.ON False drops
