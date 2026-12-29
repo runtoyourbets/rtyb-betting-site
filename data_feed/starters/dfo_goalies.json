@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-29T16:14Z",
+ "fetched": "2026-12-29T16:33Z",
  "days": {
   "2026-12-29": [
    {
@@ -13,10 +13,10 @@
      "src": null
     },
     "hg": {
-     "name": "Andrei Vasilevskiy",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "name": "Dennis Hildeby",
+     "status": "confirmed",
+     "news": "Hildeby will start vs. Nashville on Tuesday.",
+     "src": "Eduardo Encina"
     }
    },
    {
@@ -99,9 +99,9 @@
     },
     "hg": {
      "name": "Dustin Wolf",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Wolf will start vs. San Jose on Tuesday.",
+     "src": "Pat Steinberg"
     }
    },
    {
@@ -237,9 +237,9 @@
     },
     "hg": {
      "name": "Michael DiPietro",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "DiPietro will start vs. Columbus on Wednesday.",
+     "src": "Scott McLaughlin"
     }
    },
    {
