@@ -28713,6 +28713,61 @@
    "tier": "A",
    "units": 0.8333
   },
+  "ncaab|401921752|1h|total|lo": {
+   "against": 0,
+   "agree": 5,
+   "align": "Mixed",
+   "away": "bethune-cookman-wildcats",
+   "close": {
+    "line": 70.5,
+    "price": -115
+   },
+   "clv": -0.0106,
+   "clv_line": 0.0,
+   "date": "2026-12-29",
+   "evidence": [
+    "E1",
+    "E1",
+    "E3",
+    "E6",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "401921752",
+   "home": "cincinnati-bearcats",
+   "id": "ncaab|401921752|1h|total|lo",
+   "line": 70.5,
+   "lines": [
+    "CIN 1H total, season badge 77% (10-3) +6.15u",
+    "BCU 1H total, leans U 8 of 12",
+    "CIN 1H total, Last 10 70% (7-3) +3.39u"
+   ],
+   "mkt": "total",
+   "net": 6,
+   "other": null,
+   "pick": "1H Under 70.5",
+   "posted": "2026-12-29T05:06Z",
+   "price": -120,
+   "says": [
+    "CIN has gone Under in the 1st half in 10 of 13 this season (77%).",
+    "BCU has gone Under in the 1st half in 8 of 12 this season.",
+    "Matchup: both teams lean Under in the 1st half (Lockdown).",
+    "CIN has gone Under in the 1st half in 7 of its last 10 (70%).",
+    "CIN has gone Over in the 1st half in just 1 of 9 at home."
+   ],
+   "seg": "1h",
+   "sel": "lo",
+   "sport": "ncaab",
+   "start": "2026-12-29T22:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Hot",
+    "Home Cooking"
+   ],
+   "tier": "A"
+  },
   "ncaab|401921758|1h|ats|home": {
    "against": 0,
    "agree": 2,
