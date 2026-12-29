@@ -24269,12 +24269,13 @@
    "sel": "home",
    "sport": "ncaab",
    "start": "2026-12-29T19:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Plus",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "ncaab|401920375|1h|ats|home": {
    "against": 0,
