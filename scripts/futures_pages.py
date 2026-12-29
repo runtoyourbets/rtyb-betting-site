@@ -326,9 +326,12 @@ def tools(root, key):
 
 
 def sd_jump(key, root):
-    """Under the pills on a sport with Sudden Death: down to it (it sits below the odds table)."""
-    return ('<p class="lr-p lr-jump"><a href="#sudden-death">Sudden Death: take the future or roll it? &darr;</a></p>'
-            if sudden(key, root) else '')
+    """Under the pills on a sport with Sudden Death: straight to its page, on this sport's tournament (Chris, Dec 29)."""
+    if not sudden(key, root):
+        return ''
+    import sudden_death
+    return (f'<p class="lr-p lr-jump"><a href="{root}futures/sudden-death/#{sudden_death.KINDS[key]}">'
+            'Sudden Death: take the future or roll it? &rarr;</a></p>')
 
 
 def sd_link(root):

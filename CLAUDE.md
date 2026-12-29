@@ -666,6 +666,9 @@ Fanatics (Borgata copies BetMGM: left out; FanDuel is blank there and its site i
 today's; the best-book lines count only teams 2+ books price. futures_pages.STORY: "What to know for the 2027 season" (update or drop it
 each season).
 
+Dec 29 (Chris): phones show every book on every futures table, for everyone: the table scrolls left and right, the team column pinned
+(3 books before; tables with 1 or 2 books don't scroll).
+
 ## Betting Tools
 
 Chris, Dec 28 (scripts/ride_tools.py, sudden_death.py, ride_client.js -> assets/ride.js; tests/test_ride_tools.py; template.html
@@ -680,7 +683,7 @@ flat-betting, max-wager) link them. Don't use "rollover" as a search word: on Go
   market: $1,000). Chris, Dec 28: never name a book or prediction market on these pages (the futures price too): "Every betting
   shop and prediction market sets its own limits, and they are always changing." Biggest rides per sport, moneylines too; in-season sports first.
 - /futures/sudden-death/ (Chris named it) and a section on the NFL, College Football and College Basketball futures pages (under
-  the odds, a jump link under the pills): the future against rolling the moneyline. One-and-done only: never NBA, NHL, MLB. A game
+  the odds, a link under the pills to /futures/sudden-death/#{kind}, opened on that sport; Chris, Dec 29): the future against rolling the moneyline. One-and-done only: never NBA, NHL, MLB. A game
   the books posted uses their price; the rest are our guess (ratings from the season's spreads, the bracket played out). NFL seeds
   come from the standings until the Wild Card games are set; a played round and a knocked-out team drop off. March Madness is a
   made-up bracket and steps aside once the real one is out: wire in the real bracket by Selection Sunday (Mar 14, 2027).
