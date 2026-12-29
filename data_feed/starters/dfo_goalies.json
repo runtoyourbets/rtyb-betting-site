@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-29T15:23Z",
+ "fetched": "2026-12-29T15:44Z",
  "days": {
   "2026-12-29": [
    {
@@ -30,10 +30,10 @@
      "src": null
     },
     "hg": {
-     "name": "Joonas Korpisalo",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "name": "Dylan Garand",
+     "status": "likely",
+     "news": "Garand is expected to start vs. Detroit on Tuesday.",
+     "src": "Vince Mercogliano"
     }
    },
    {
@@ -202,10 +202,10 @@
      "src": null
     },
     "hg": {
-     "name": "Semyon Varlamov",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "name": "Ilya Sorokin",
+     "status": "likely",
+     "news": "Sorokin is expected to start vs. Washington on Wednesday.",
+     "src": "Andrew Gross"
     }
    },
    {
