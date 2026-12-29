@@ -12477,13 +12477,14 @@
    "sel": "lo",
    "sport": "nba",
    "start": "2026-12-29T01:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Under",
     "Due",
     "Fresh"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nba|401910209|1q|total|lo": {
    "against": 2,
