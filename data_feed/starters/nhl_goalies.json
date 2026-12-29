@@ -1,7 +1,11 @@
 {
- "date": "2026-12-28",
+ "date": "2026-12-29",
  "teams": {
   "ANA": [
+   {
+    "id": 8476316,
+    "name": "L. Brossoit"
+   },
    {
     "id": 8480843,
     "name": "L. Dostal"
@@ -19,10 +23,6 @@
    {
     "id": 8480280,
     "name": "J. Swayman"
-   },
-   {
-    "id": 8485538,
-    "name": "S. Zajicek"
    }
   ],
   "BUF": [
@@ -180,10 +180,6 @@
    }
   ],
   "NYI": [
-   {
-    "id": 8486136,
-    "name": "J. Kotai"
-   },
    {
     "id": 8478009,
     "name": "I. Sorokin"

@@ -1,127 +1,6 @@
 {
- "fetched": "2026-12-29T04:53Z",
+ "fetched": "2026-12-29T05:13Z",
  "days": {
-  "2026-12-28": [
-   {
-    "away": "VGK",
-    "home": "MIN",
-    "start": "2026-12-28T19:00:00.000Z",
-    "ag": {
-     "name": "Carter Hart",
-     "status": "confirmed",
-     "news": "Hart will start in Minnesota on Monday.",
-     "src": "Dylan Loucks"
-    },
-    "hg": {
-     "name": "Filip Gustavsson",
-     "status": "confirmed",
-     "news": "Gustavsson will start vs. Vegas on Monday.",
-     "src": "Joe Smith"
-    }
-   },
-   {
-    "away": "NSH",
-    "home": "FLA",
-    "start": "2026-12-29T00:00:00.000Z",
-    "ag": {
-     "name": "Justus Annunen",
-     "status": "confirmed",
-     "news": "Annunen led the Predators onto the ice for warmups.",
-     "src": "@PredsNHL"
-    },
-    "hg": {
-     "name": "Akira Schmid",
-     "status": "confirmed",
-     "news": "Schmid will start vs. Nashville on Monday.",
-     "src": "Jameson Olive"
-    }
-   },
-   {
-    "away": "TB",
-    "home": "CAR",
-    "start": "2026-12-29T00:00:00.000Z",
-    "ag": {
-     "name": "Andrei Vasilevskiy",
-     "status": "confirmed",
-     "news": "Vasilevskiy led the Lightning onto the ice for warmups.",
-     "src": "Gabby Shirley"
-    },
-    "hg": {
-     "name": "Pyotr Kochetkov",
-     "status": "confirmed",
-     "news": "Kochetkov will start vs. Tampa Bay on Monday.",
-     "src": "Cory Lavalette"
-    }
-   },
-   {
-    "away": "SJ",
-    "home": "WPG",
-    "start": "2026-12-29T00:00:00.000Z",
-    "ag": {
-     "name": "Alex Nedeljkovic",
-     "status": "confirmed",
-     "news": "Nedeljkovic will start in Winnipeg on Monday.",
-     "src": "Sheng Peng"
-    },
-    "hg": {
-     "name": "Stuart Skinner",
-     "status": "confirmed",
-     "news": "Skinner will start vs. San Jose on Monday.",
-     "src": "Connor Hrabchak"
-    }
-   },
-   {
-    "away": "EDM",
-    "home": "WSH",
-    "start": "2026-12-29T00:00:00.000Z",
-    "ag": {
-     "name": "Tristan Jarry",
-     "status": "confirmed",
-     "news": "Jarry will start in Washington on Monday.",
-     "src": "Jack Michaels"
-    },
-    "hg": {
-     "name": "Logan Thompson",
-     "status": "confirmed",
-     "news": "Thompson will start vs. Edmonton on Monday.",
-     "src": "Tom Gulitti"
-    }
-   },
-   {
-    "away": "DET",
-    "home": "BUF",
-    "start": "2026-12-29T00:00:00.000Z",
-    "ag": {
-     "name": "Michal Postava",
-     "status": "confirmed",
-     "news": "Postava will start in Buffalo on Monday.",
-     "src": "Jonathan Mills"
-    },
-    "hg": {
-     "name": "Colten Ellis",
-     "status": "confirmed",
-     "news": "Ellis will start vs. Detroit on Monday.",
-     "src": "Paul Hamilton"
-    }
-   },
-   {
-    "away": "LA",
-    "home": "VAN",
-    "start": "2026-12-29T02:30:00.000Z",
-    "ag": {
-     "name": "Anton Forsberg",
-     "status": "confirmed",
-     "news": "Forsberg led the Kings onto the ice for warmups.",
-     "src": "Zach Dooley"
-    },
-    "hg": {
-     "name": "Kevin Lankinen",
-     "status": "confirmed",
-     "news": "Lankinen will start vs. Los Angeles on Monday.",
-     "src": "Jeff Paterson"
-    }
-   }
-  ],
   "2026-12-29": [
    {
     "away": "NSH",
@@ -305,6 +184,93 @@
     },
     "hg": {
      "name": "Laurent Brossoit",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   }
+  ],
+  "2026-12-30": [
+   {
+    "away": "WSH",
+    "home": "NYI",
+    "start": "2026-12-30T21:00:00.000Z",
+    "ag": {
+     "name": "Logan Thompson",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Semyon Varlamov",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
+    "away": "BUF",
+    "home": "FLA",
+    "start": "2026-12-31T00:00:00.000Z",
+    "ag": {
+     "name": "Colten Ellis",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Akira Schmid",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
+    "away": "EDM",
+    "home": "BOS",
+    "start": "2026-12-31T00:30:00.000Z",
+    "ag": {
+     "name": "Tristan Jarry",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Michael DiPietro",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
+    "away": "SEA",
+    "home": "VAN",
+    "start": "2026-12-31T02:30:00.000Z",
+    "ag": {
+     "name": "Philipp Grubauer",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Kevin Lankinen",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
+    "away": "TOR",
+    "home": "LA",
+    "start": "2026-12-31T03:00:00.000Z",
+    "ag": {
+     "name": "Anthony Stolarz",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Anton Forsberg",
      "status": "projected",
      "news": null,
      "src": null
