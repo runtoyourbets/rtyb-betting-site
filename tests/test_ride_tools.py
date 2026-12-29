@@ -98,6 +98,15 @@ class PagesTest(unittest.TestCase):
                 self.assertTrue(title.endswith('| Run To Your Bets'))
                 self.assertNotIn('RTYB', title + desc)
 
+    def test_no_book_is_named(self):   # Chris, Dec 28: "don't give attribution to anybody"
+        names = ['betonline', 'draftkings', 'fanduel', 'betmgm', 'caesars', 'bovada', 'circa', 'betrivers', 'thescore', 'kalshi', 'polymarket', 'bet365']
+        with open(T.CLIENT, encoding='utf-8') as f:
+            text = f.read()
+        kinds = S.all_built()
+        text += T.ride_page('/') + T.sim_page('/') + (T.sudden_page('/') if kinds else '') + ''.join(T.sudden_section(k, '/') for k in kinds)
+        for n in names:
+            self.assertNotIn(n, text.lower())
+
     def test_guests_need_an_account_for_real_teams(self):
         with open(os.path.join(ROOT, 'config', 'access.json'), encoding='utf-8') as f:
             c = json.load(f)

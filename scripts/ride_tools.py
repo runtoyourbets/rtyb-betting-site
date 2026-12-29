@@ -27,8 +27,8 @@ TOOLS = [(LIR, 'Let It Ride'), (SDC, 'Sudden Death'), (BSS, 'Bet Size Simulator'
 SEGS = {'nhl': ('1p', 'game'), 'mlb': ('1i', 'f5', 'game'), 'nba': ('1q', '1h', 'game'), 'wnba': ('1q', '1h', 'game'),
         'nfl': ('1q', '1h', 'game'), 'ncaaf': ('1q', '1h', 'game'), 'ncaab': ('1h', 'game')}
 SEG = {'1p': '1st Period', '1i': '1st Inning', 'f5': 'First 5', '1q': '1st Quarter', '1h': '1st Half', 'game': 'Game'}
-# BetOnline's posted max wager: (spread, moneyline, total). help.betonline.ag "Wagering Limits", read Dec 28, 2026; a
-# market it doesn't list has none here and the page says $1,000 is our guess
+# A typical max wager: (spread, moneyline, total), read Dec 28, 2026. Never name a book or prediction market on these pages
+# (Chris, Dec 28); a market with none here uses $1,000
 LIMITS = {'nhl': {'1p': (500, 500, 500), 'game': (3000, 6000, 6000)},
           'nba': {'1q': (1000, 1000, 1000), '1h': (3000, 3000, 3000), 'game': (30000, 10000, 5000)},
           'nfl': {'1h': (5000, 2500, 2500), 'game': (50000, 20000, 20000)},
@@ -62,7 +62,7 @@ def limit_of(key, seg, mk):
 
 
 def sport_doc(sp):
-    """One sport's file: {name, label, bets: [[label, market, posted limit]], teams: {slug: [name, [[day, opponent, bet 1's payout,
+    """One sport's file: {name, label, bets: [[label, market, typical limit]], teams: {slug: [name, [[day, opponent, bet 1's payout,
     its fade's, bet 2's...]]]}} for the latest season with games, regular season only."""
     import recaps as R
     key = sp['key']
@@ -204,8 +204,8 @@ def faq(items):
     return F.faq_block(items)
 
 
-FOOT = ('<p class="dp-21">These are what-ifs, not a plan for tonight. House limits are the ones BetOnline posts; every book sets its own and '
-        'can lower yours. 21+ only. Gambling problem? Call <span class="nw">1-800-GAMBLER</span>.</p>')
+FOOT = ('<p class="dp-21">These are what-ifs, not a plan for tonight. Every betting shop and prediction market sets its own limits, and '
+        'they are always changing. 21+ only. Gambling problem? Call <span class="nw">1-800-GAMBLER</span>.</p>')
 
 
 def order():
@@ -238,7 +238,7 @@ def ride_page(root):
     qa = [('What does let it ride mean in sports betting?', 'You put the whole payout from one win, your bet and the profit, on the next bet. Keep winning and it grows fast. Lose once and it is all gone.'),
           ('How much does $100 become after 5 straight wins at -110?', f'About {money(100 * (1 + 100 / 110) ** 5)}. You would hit five straight about 1 time in 32.'),
           ('Is a rollover the same as a parlay?', 'The math is close to the same. The difference is that you can stop, cash out some or shop for a better price between games. A parlay is locked the moment you bet it.'),
-          ('Will a sportsbook let you keep rolling it over?', 'Not forever. Every book has a max wager, and it is small on quarters, periods and halves. BetOnline, one of the few that posts its limits, lists $500 for an NHL 1st Period bet and $1,000 for an NBA quarter.')]
+          ('Will a sportsbook let you keep rolling it over?', 'Not forever. Every betting shop and prediction market sets its own max wager, and they are always changing. Expect a lower one on quarters, periods and halves, often around $500 to $1,000, and a higher one on full games.')]
     return (f'<div class="lr hp-sec" data-lr-root="{root}">{head("Let It Ride Calculator", "Roll every win into the next bet and see where it takes you.")}'
             f'{tool_pills(root, LIR)}{inline("lr-sports", tool_sports())}<div data-lr-app="ride"><noscript><p>Turn on JavaScript to use the calculator.</p></noscript></div>'
             f'<section class="lr-sec"><h2>Each sport&rsquo;s biggest ride</h2><p class="lr-p">The best run by any team on any bet, rolled over at the prices the books posted. '
@@ -297,7 +297,7 @@ def champ_box(kind, c):
     return (f'<article class="st-card lr-champ"><h3>{who}, {esc(c["season"])}</h3><p class="lr-lead">{verdict}</p>'
             f'<div class="lr-vs"><div class="lr-box{" lr-win" if fut >= a else ""}"><span>Future at {ptxt(c["future"])}</span><b>{money(fut)}</b></div>'
             f'<div class="lr-box{" lr-win" if a > fut else ""}"><span>Rolled every game</span><b>{money(a)}</b></div></div>'
-            f'<ol class="lr-lad">{rows}</ol><p class="lr-note">$100 on {who} to win {esc(c["title"])}. The future is {esc(c["book"])}&rsquo;s price {esc(c["when"])}; '
+            f'<ol class="lr-lad">{rows}</ol><p class="lr-note">$100 on {who} to win {esc(c["title"])}. The future is the price {esc(c["when"])}; '
             f'the moneylines are the best we saved for each game.</p></article>')
 
 

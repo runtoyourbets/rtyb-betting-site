@@ -95,7 +95,7 @@
         if (!n) { el('out').innerHTML = head; return; }
         el('out').innerHTML = head + '<div class="lr-facts"><div><span>Odds you hit it</span><b>' + oneIn(Math.pow(fair, n)) + '</b></div><div><span>' + (S.mode === 'goal' ? 'You end with' : 'Your profit') + '</span><b>' +
           usd(S.mode === 'goal' ? tot : tot - st) + '</b></div><div><span>' + (k ? 'In your pocket' : 'Biggest bet') + '</span><b>' + usd(k ? pocket : rows[rows.length - 1][1]) + '</b></div></div>' +
-          (k ? '' : limits(st, ws, max, 'BetOnline posts $500 for an NHL 1st Period bet. Type your own book\'s limit in Max wager.')) +
+          (k ? '' : limits(st, ws, max, 'Limits are different everywhere and always changing. Type yours in Max wager.')) +
           '<ol class="lr-lad">' + rows.slice(0, 60).map(function(r) { return '<li><i>' + r[0] + '</i><span>Bet ' + usd(r[1]) + '</span><b>' + usd(r[2]) + '</b></li>'; }).join('') + '</ol>' +
           '<p class="lr-note">The odds assume a fair bet at that price with the book\'s cut taken out: about ' + Math.round(fair * 100) + '% to win each one.' + (k ? ' A loss ends the ride, but the pocket money stays yours.' : ' Lose any one and the ride is over.') + '</p>';
       }
@@ -123,7 +123,7 @@
         el('out').innerHTML = '<p class="lr-lead">' + esc(d.teams[S.team][0]) + ', ' + esc(d.bets[i][0]) + ': ' + N + ' straight' + (b.end === null ? ' and <b class="lr-up">still going</b>' : '') + '</p><div class="lr-big' + (bust ? ' lr-zero' : '') + '">' + usd(bust ? 0 : st * grow(b.g, i, n)) + '</div>' +
           '<p class="lr-p">' + (bust ? 'One game too many. ' + usd(full) + ' the night before, nothing after.' : n < N ? 'You cashed out early. Riding all ' + N + ' was worth ' + usd(full) + '.' : died ? 'The top. The next game, ' + b.end[0] + ' ' + esc(b.end[1]) + ', lost.' : b.end === null ? 'Would you let it ride one more?' : 'The run stops there because the next game had no saved price.') + '</p>' +
           '<div class="lr-house"><span>What the house would let you win</span><b>' + usd(h.m) + '</b><p>' + (h.hit ? 'You hit the ' + usd(lim) + ' limit at game ' + h.hit + '. After that you\'re betting ' + usd(lim) + ' a game and banking the rest' + (bust ? ', so the loss only costs you one bet' : '') + '.' : 'You never reach the ' + usd(lim) + ' limit on this one.') + '</p><small>' +
-          (max ? 'Your max wager.' : posted ? 'BetOnline posts a ' + usd(posted) + ' limit for this bet. Your book may be higher or lower.' : 'Books rarely post a limit for this bet, so $1,000 is our guess.') + '</small></div><ol class="lr-lad">' + rows + '</ol>';
+          (max ? 'Your max wager.' : usd(lim) + ' is our estimate for this bet. Limits are different everywhere and always changing.') + '</small></div><ol class="lr-lad">' + rows + '</ol>';
       }
       function topOf(d, kind) {
         var L = [];
@@ -291,7 +291,7 @@
       app.innerHTML = '<div class="lr-two"><div class="st-card lr-in" data-el="in"></div><div class="lr-out" data-el="out" aria-live="polite"></div></div>';
       function inputs() {
         var K = X[S.k], t = K.teams[S.t] || K.teams[S.t = 0];
-        el('in').innerHTML = sel('t', 'Team', K.teams.map(function(v, i) { return [i, v.n]; }), S.t) + '<div class="lr-row">' + field('s', 'Your bet ($)', S.s) + pfield('f', 'Future price', t.f) + '</div><p class="lr-note">Best future today: ' + esc(t.b) + ', ' + esc(K.prize) + '.</p>' +
+        el('in').innerHTML = sel('t', 'Team', K.teams.map(function(v, i) { return [i, v.n]; }), S.t) + '<div class="lr-row">' + field('s', 'Your bet ($)', S.s) + pfield('f', 'Future price', t.f) + '</div><p class="lr-note">Best ' + esc(K.prize) + ' price we found today.</p>' +
           t.r.map(function(z, i) { return '<label class="lr-rd"><span><b>' + esc(z[0]) + '</b>' + (z[3] === 2 ? 'likely ' : 'vs ') + esc(z[2]) + (z[3] === 1 ? ', posted' : '') + '</span>' + pbox('r' + i, z[1]) + '</label>'; }).join('') + field('m', 'Max wager per game ($)', 0, '0 means no limit.') + '<p class="lr-note">' + esc(K.note) + '</p>';
         draw();
       }
@@ -302,7 +302,7 @@
         el('out').innerHTML = '<p class="lr-lead">' + who + ': ' + (Math.round(d) === 0 ? 'both ways pay the same.' : (roll ? 'rolling it' : 'the future') + ' pays ' + usd(d) + ' more at these prices.') + '</p>' +
           '<div class="lr-vs"><div class="lr-box' + (roll ? '' : ' lr-win') + '"><span>Future at ' + am(f) + '</span><b>' + usd(fv) + '</b></div><div class="lr-box' + (roll ? ' lr-win' : '') + '"><span>Roll it, like ' + (a > st ? am(a / st - 1) : '-') + '</span><b>' + usd(a) + '</b></div></div>' +
           '<div class="st-card"><p class="lr-p">' + (ws.length === 1 ? 'One win to go.' : ws.length + ' wins in a row, and one loss ends it either way.') + '</p><ol class="lr-lad">' + rows + '</ol></div>' +
-          '<div class="lr-house"><span>House limits</span><p>BetOnline posts a ' + usd(K.flim) + ' limit on futures and ' + usd(K.glim) + ' on ' + esc(K.gwhat) + '.' + (over ? ' You couldn\'t get ' + usd(st) + ' down on the future there.' : '') + '</p></div>';
+          '<div class="lr-house"><span>House limits</span><p>Futures limits are usually lower, often around ' + usd(K.flim) + ', against about ' + usd(K.glim) + ' on ' + esc(K.gwhat) + '.' + (over ? ' You may not get all ' + usd(st) + ' down on the future in one place.' : '') + '</p><small>Every betting shop and prediction market sets its own limits, and they are always changing.</small></div>';
       }
       app.addEventListener('input', function(e) {
         if (e.target.getAttribute('data-f') === 't') { S.t = +e.target.value; return inputs(); }

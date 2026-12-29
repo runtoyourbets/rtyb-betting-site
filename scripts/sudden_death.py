@@ -24,7 +24,7 @@ PRIZE = {'nfl': 'Super Bowl', 'cfp': 'National Championship', 'mm': 'National Ch
 RUNS = {'nfl': 4000, 'cfp': 4000, 'mm': 2000}
 SD = {'nfl': 13.0, 'cfp': 15.5, 'mm': 10.8}    # points between a spread and the result: turns a spread into a win chance
 HOME = {'nfl': 1.7, 'cfp': 2.5, 'mm': 3.0}
-# BetOnline's posted limits (help.betonline.ag, Wagering Limits): futures, then a moneyline that round
+# Typical limits (never name a book on these pages: Chris, Dec 28): futures, then a moneyline that round
 LIMIT = {'nfl': (1000, 20000, 'a weekend NFL moneyline'), 'cfp': (1000, 5000, 'a weekend college football moneyline'),
          'mm': (1000, 2000, 'a college basketball moneyline')}
 
@@ -227,7 +227,7 @@ def note(kind, teams):
 
 
 def build(key, now_utc=None):
-    """One tournament for the page: {name, prize, teams: [{n, f (future), b (book), r: [[round, price, opponent, 0 | 1 posted
+    """One tournament for the page: {name, prize, teams: [{n, f (future), r: [[round, price, opponent, 0 | 1 posted
     | 2 likely]]}], note, limits, champ}, or None when there's nothing left to roll."""
     import futures_pages as F
     kind = KINDS[key]
@@ -235,20 +235,20 @@ def build(key, now_utc=None):
     doc = sp.doc
     games = games_of(doc)
     today = (now_utc or datetime.now(timezone.utc)).astimezone(front.ET).date()
-    rows, fdoc = F.rows_of(key)
+    rows, _ = F.rows_of(key)
     out = []
     if rows and games:
         r = ratings(games, HOME[kind], today)
         b = Bracket(kind, r, games)
         ids = {'nfl': play_nfl, 'cfp': play_cfp, 'mm': play_mm}[kind](b, doc, games)
-        price = {s: (p, bk) for _n, s, p, bk, _w, _by in rows if s}
+        price = {s: p for _n, s, p, _bk, _w, _by in rows if s}
         nm = lambda t: (doc['teams'].get(t) or {}).get('short') or t
         for t in ids:
             if t not in price:
                 continue   # no future left on them: they're out
             rs = b.rounds(t, ROUNDS[kind], nm, None)
             if rs:
-                out.append({'n': nm(t), 'f': int(price[t][0]), 'b': F.book_name(fdoc, price[t][1]), 'r': rs})
+                out.append({'n': nm(t), 'f': int(price[t]), 'r': rs})
         out.sort(key=lambda t: (t['f'], t['n']))
     if len(out) < 2:
         return None
