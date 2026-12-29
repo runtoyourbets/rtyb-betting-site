@@ -665,6 +665,8 @@ def pages(now_utc=None):
         desc = f"{h1.format(Y=Y)} for every team, {how}: {fav} {lead} at {fav_p}{second}. The best price across {nb} sportsbook{"s" if nb != 1 else ""}{"" if doc.get("manual") else " and how it moved"}."
         if len(desc) > 165:
             desc = f"{h1.format(Y=Y)}, {how}: {fav} {lead} at {fav_p}. The best price for every team across {nb} sportsbook{"s" if nb != 1 else ""}{"" if doc.get("manual") else " and how it moved"}."
+        if len(desc) > 165:   # five book names run long: the count alone
+            desc = f"{h1.format(Y=Y)} for every team: {fav} {lead} at {fav_p}{second}. The best price for every team across {nb} sportsbooks."
         if len(desc) < 110:
             desc += ' Free on Run To Your Bets.'
         longest = rows[-1]
