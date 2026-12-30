@@ -13032,14 +13032,15 @@
    "sel": "lo",
    "sport": "nba",
    "start": "2026-12-30T01:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Rider",
     "Hot",
     "Road Weary"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.9434
   },
   "nba|401910217|1q|total|lo": {
    "against": 0,
@@ -13249,6 +13250,112 @@
     "Under",
     "Hot",
     "Due"
+   ],
+   "tier": "B"
+  },
+  "nba|401910219|1h|ats|away": {
+   "against": 0,
+   "agree": 4,
+   "align": "Aligned",
+   "away": "hou",
+   "close": {
+    "line": -0.5,
+    "price": -104
+   },
+   "clv": -0.0185,
+   "clv_line": 0.0,
+   "date": "2026-12-29",
+   "evidence": [
+    "E5",
+    "E1",
+    "E3",
+    "E4"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401910219",
+   "home": "lal",
+   "id": "nba|401910219|1h|ats|away",
+   "line": -0.5,
+   "lines": [
+    "League: Back road favorites 56% (111-87) +14.90u",
+    "HOU 1H ats, leans W 21 of 31",
+    "HOU 1H ats, Last 10 70% (7-3) +3.48u"
+   ],
+   "mkt": "ats",
+   "net": 5,
+   "other": null,
+   "pick": "HOU 1H Spread -0.5",
+   "posted": "2026-12-29T07:01Z",
+   "price": -112,
+   "says": [
+    "League trend: backing road favorites is 111-87 (56%) this season.",
+    "HOU has covered the 1st-half spread in 21 of 31 this season.",
+    "HOU has covered the 1st-half spread in 7 of its last 10 (70%).",
+    "LAL has failed to cover 4 straight 1st-half spreads."
+   ],
+   "seg": "1h",
+   "sel": "away",
+   "sport": "nba",
+   "start": "2026-12-30T03:30Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "nba|401910219|1h|total|hi": {
+   "against": 0,
+   "agree": 4,
+   "align": "Aligned",
+   "away": "hou",
+   "close": {
+    "line": 109.5,
+    "price": -108
+   },
+   "clv": 0.0,
+   "clv_line": 0.0,
+   "date": "2026-12-29",
+   "evidence": [
+    "E3",
+    "E4",
+    "E3",
+    "E8"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401910219",
+   "home": "lal",
+   "id": "nba|401910219|1h|total|hi",
+   "line": 109.5,
+   "lines": [
+    "HOU 1H total, Last 10 80% (8-2) +5.22u",
+    "HOU 1H total, 4 straight O",
+    "LAL 1H total, Last 10 70% (7-3) +3.63u"
+   ],
+   "mkt": "total",
+   "net": 4,
+   "other": null,
+   "pick": "1H Over 109.5",
+   "posted": "2026-12-29T07:01Z",
+   "price": -108,
+   "says": [
+    "HOU has gone Over in the 1st half in 8 of its last 10 (80%).",
+    "LAL has gone Over in the 1st half in 7 of its last 10 (70%).",
+    "HOU has gone Over in 4 straight 1st halfs.",
+    "Season scoring averages project 114.3 in the 1st half, against a total of 109.5."
+   ],
+   "seg": "1h",
+   "sel": "hi",
+   "sport": "nba",
+   "start": "2026-12-30T03:30Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Rider",
+    "Hot"
    ],
    "tier": "B"
   },
@@ -16182,14 +16289,15 @@
    "sel": "home",
    "sport": "ncaab",
    "start": "2026-12-30T01:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Hot",
     "Home Cooking",
     "Road Weary"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "ncaab|401906875|1h|total|hi": {
    "against": 0,
@@ -16236,14 +16344,15 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-30T01:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Hot",
     "Home Cooking",
     "Road Weary"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.9524
   },
   "ncaab|401909519|1h|ats|home": {
    "against": 0,
@@ -18268,12 +18377,13 @@
    "sel": "away",
    "sport": "ncaab",
    "start": "2026-12-30T01:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Plus",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.9524
   },
   "ncaab|401909780|1h|ats|away": {
    "against": 0,
@@ -18425,12 +18535,13 @@
    "sel": "lo",
    "sport": "ncaab",
    "start": "2026-12-30T01:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.8333
   },
   "ncaab|401909790|game|ats|home": {
    "against": 0,
@@ -23513,13 +23624,14 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-30T01:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Rider",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.9091
   },
   "ncaab|401918095|1h|ats|away": {
    "against": 0,
@@ -24429,12 +24541,13 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-30T01:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Over",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "ncaab|401919208|game|ml|home": {
    "against": 0,
@@ -26604,12 +26717,13 @@
    "sel": "away",
    "sport": "ncaab",
    "start": "2026-12-30T01:30Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Plus",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "ncaab|401920731|1h|total|lo": {
    "against": 1,
@@ -26660,13 +26774,14 @@
    "sel": "lo",
    "sport": "ncaab",
    "start": "2026-12-30T01:30Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Hot",
     "Home Cooking"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.9091
   },
   "ncaab|401920745|game|ats|home": {
    "against": 1,
@@ -27132,12 +27247,13 @@
    "sel": "lo",
    "sport": "ncaab",
    "start": "2026-12-30T01:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Under",
     "Home Cooking"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "ncaab|401920821|1h|total|hi": {
    "against": 0,
@@ -30719,13 +30835,14 @@
    "sel": "home",
    "sport": "ncaab",
    "start": "2026-12-30T01:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Hot",
     "Road Weary"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.8696
   },
   "ncaab|401921830|1h|total|lo": {
    "against": 0,
@@ -30772,13 +30889,14 @@
    "sel": "lo",
    "sport": "ncaab",
    "start": "2026-12-30T01:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Hot",
     "Road Weary"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.9091
   },
   "ncaab|401921874|game|ats|away": {
    "against": 0,
@@ -61286,14 +61404,15 @@
    "sel": "away",
    "sport": "nhl",
    "start": "2026-12-30T00:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Plus",
     "Rider",
     "Hot",
     "Due"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.6061
   },
   "nhl|2026020628|game|total|lo": {
    "against": 0,
@@ -61340,14 +61459,15 @@
    "sel": "lo",
    "sport": "nhl",
    "start": "2026-12-30T00:00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Under",
     "Rider",
     "Hot",
     "Road Weary"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nhl|2026020630|1p|ml3|tie": {
    "against": 0,

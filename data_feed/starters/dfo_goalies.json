@@ -1,24 +1,7 @@
 {
- "fetched": "2026-12-30T02:53Z",
+ "fetched": "2026-12-30T03:24Z",
  "days": {
   "2026-12-29": [
-   {
-    "away": "DET",
-    "home": "NYR",
-    "start": "2026-12-30T00:00:00.000Z",
-    "ag": {
-     "name": "Daniil Tarasov",
-     "status": "confirmed",
-     "news": "Tarasov will start in New York on Tuesday.",
-     "src": "Helene St. James"
-    },
-    "hg": {
-     "name": "Dylan Garand",
-     "status": "confirmed",
-     "news": "Garand will start vs. Detroit on Tuesday.",
-     "src": "Vince Mercogliano"
-    }
-   },
    {
     "away": "NSH",
     "home": "TB",
@@ -34,6 +17,23 @@
      "status": "confirmed",
      "news": "Hildeby will start vs. Nashville on Tuesday.",
      "src": "Eduardo Encina"
+    }
+   },
+   {
+    "away": "DET",
+    "home": "NYR",
+    "start": "2026-12-30T00:00:00.000Z",
+    "ag": {
+     "name": "Daniil Tarasov",
+     "status": "confirmed",
+     "news": "Tarasov will start in New York on Tuesday.",
+     "src": "Helene St. James"
+    },
+    "hg": {
+     "name": "Dylan Garand",
+     "status": "confirmed",
+     "news": "Garand will start vs. Detroit on Tuesday.",
+     "src": "Vince Mercogliano"
     }
    },
    {
@@ -88,23 +88,6 @@
     }
    },
    {
-    "away": "SJ",
-    "home": "CGY",
-    "start": "2026-12-30T01:00:00.000Z",
-    "ag": {
-     "name": "Eric Comrie",
-     "status": "confirmed",
-     "news": "Comrie will start in Calgary on Tuesday.",
-     "src": "Curtis Pashelka"
-    },
-    "hg": {
-     "name": "Dustin Wolf",
-     "status": "confirmed",
-     "news": "Wolf will start vs. San Jose on Tuesday.",
-     "src": "Pat Steinberg"
-    }
-   },
-   {
     "away": "VGK",
     "home": "CHI",
     "start": "2026-12-30T01:00:00.000Z",
@@ -119,6 +102,23 @@
      "status": "confirmed",
      "news": "Knight led the Blackhawks onto the ice for warmups.",
      "src": "Ben Pope"
+    }
+   },
+   {
+    "away": "SJ",
+    "home": "CGY",
+    "start": "2026-12-30T01:00:00.000Z",
+    "ag": {
+     "name": "Eric Comrie",
+     "status": "confirmed",
+     "news": "Comrie will start in Calgary on Tuesday.",
+     "src": "Curtis Pashelka"
+    },
+    "hg": {
+     "name": "Dustin Wolf",
+     "status": "confirmed",
+     "news": "Wolf will start vs. San Jose on Tuesday.",
+     "src": "Pat Steinberg"
     }
    },
    {
