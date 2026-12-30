@@ -23,6 +23,7 @@ OUT = os.path.join(ROOT, 'assets', 'ride')
 esc = html.escape
 HUB = 'betting-tools/'   # Chris, Dec 28: one Betting Tools page; the new tools live under it
 LIR, BSS, SDC = HUB + 'let-it-ride/', HUB + 'bet-size-simulator/', 'futures/sudden-death/'
+MYL = HUB + 'make-your-own-line/'   # scripts/power_ratings.py
 MAR, FIB, PAR = HUB + 'martingale-calculator/', HUB + 'fibonacci-calculator/', HUB + 'paroli-calculator/'
 PLC, RRC, PAY = 'parlays/parlay-calculator/', 'parlays/round-robin-calculator/', 'parlays/payouts/'   # they stay under Parlays
 OLD = {'let-it-ride/': LIR, 'bet-size-simulator/': BSS}   # the first night's addresses forward
@@ -30,6 +31,7 @@ OLD = {'let-it-ride/': LIR, 'bet-size-simulator/': BSS}   # the first night's ad
 CARDS = {
     LIR: ('Let It Ride', 'What your bet becomes if every win rides on the next one. Play back real streaks.', '<path d="M4 17l5-5 4 4 7-8"/><path d="M15 8h5v5"/>'),
     SDC: ('Sudden Death', 'Take the future or roll the moneyline? NFL playoffs, CFP and March Madness.', '<path d="M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8"/>'),
+    MYL: ('Make Your Own Line', 'Pick two teams, move our power ratings and see your spread and total.', '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>'),
     BSS: ('Bet Size Simulator', 'Four ways to size the same bets, side by side.', '<path d="M5 20V11M10 20V5M15 20v-8M20 20V8"/>'),
     MAR: ('Martingale', 'Double after a loss. See your next bet and when it blows up.', '<path d="M4 20h4v-3H4zM10 20h4v-7h-4zM16 20h4V5h-4z"/>'),
     FIB: ('Fibonacci', 'Climb 1, 1, 2, 3, 5, 8 after losses. Step back two after a win.', '<path d="M12 12a2 2 0 1 1 2 2 4 4 0 0 1-4-4 6 6 0 0 1 6-6 8 8 0 0 1 4 12"/>'),
@@ -39,6 +41,7 @@ CARDS = {
     PAY: ('Parlay Payouts', 'What 2 to 10 team parlays pay, next to the true odds.', '<path d="M4 6h16M4 12h16M4 18h16M10 6v12"/>'),
 }
 HUB_GROUPS = [('Streaks and futures', 'Ride a hot team, or a whole playoff run.', [LIR, SDC]),
+              ('Lines', 'Build your own number, then check it against the books.', [MYL]),   # Chris, Dec 29
               ('Bet sizing', 'Same bets, different amounts. See what each system does to your bankroll.', [BSS, MAR, FIB, PAR]),
               ('Parlays', 'Price the ticket before you bet it.', [PLC, RRC, PAY])]
 # sport -> its segments, first one first
@@ -546,11 +549,16 @@ def features(root):
     return f'<div class="lr-feats">{out}</div>'
 
 
+def line_page(root):
+    import power_ratings
+    return power_ratings.line_page(root)
+
+
 def hub_page(root):
     import seo
     base = seo.site_url()
     secs = ''.join(f'<section class="lr-sec"><h2>{esc(h)}</h2><p class="lr-p">{esc(l)}</p><div class="lr-tools lr-tools{len(g)}">{"".join(tool_card(r, root) for r in g)}</div></section>' for h, l, g in HUB_GROUPS[1:])   # the first group is the two featured cards
-    pick = [('My team is hot. What if I keep riding them?', LIR), ('Should I bet them to win it all, or go game by game?', SDC), ('How much should I bet after a loss?', BSS),
+    pick = [('My team is hot. What if I keep riding them?', LIR), ('Should I bet them to win it all, or go game by game?', SDC), ('I think a team is better than the line says.', MYL), ('How much should I bet after a loss?', BSS),
             ('What does this parlay pay, and is the price fair?', PLC), ('I like five games but I don&rsquo;t trust all five.', RRC)]
     ask = ''.join(f'<li><span>{q}</span><a href="{root}{r}">{esc(CARDS[r][0])} &rarr;</a></li>' for q, r in pick)
     items = [r for _h, _l, g in HUB_GROUPS for r in g]
@@ -569,6 +577,8 @@ PAGES = [(HUB, 'Free Sports Betting Tools & Calculators | Run To Your Bets',
           'Free betting tools: parlay, round robin, Martingale, Fibonacci and Paroli calculators, plus Let It Ride and Sudden Death, all built on real games.', hub_page),
          (LIR, 'Let It Ride Calculator: What a Winning Streak Pays | Run To Your Bets',
           'See what a bet becomes if you let every win ride: count the wins, hit a goal or replay a real team\'s streak at real prices, with house limits built in.', ride_page),
+         (MYL, 'Make Your Own Line: Point Spread & Total Calculator | Run To Your Bets',
+          'Make your own point spread and total. Pick any two NBA or NFL teams, change the power ratings and home edge, and see your line next to the books.', line_page),
          (BSS, 'Bet Size Simulator: Martingale, Fibonacci & Paroli vs Flat | Run To Your Bets',
           'Test Martingale, Fibonacci, Paroli and flat betting on a real team\'s season or your own numbers. See the profit, the biggest bet and how often each goes broke.', sim_page),
          (MAR, 'Martingale Calculator for Sports Betting | Run To Your Bets',

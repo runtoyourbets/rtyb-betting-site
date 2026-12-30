@@ -3799,6 +3799,30 @@
    "long": "",
    "status": "live",
    "edited": "2026-12-28"
+  },
+  "term:power-rating": {
+   "name": "Power Rating",
+   "category": "terms",
+   "sports": [
+    "nba",
+    "nfl"
+   ],
+   "short": "One number that says how good a team is right now, in points. At Run To Your Bets 100 is an average team, and the gap between two teams is the point spread on a neutral site.",
+   "long": "",
+   "status": "live",
+   "edited": "2026-12-29"
+  },
+  "term:home-court-edge": {
+   "name": "Home Court Edge (Home Field Edge)",
+   "category": "terms",
+   "sports": [
+    "nba",
+    "nfl"
+   ],
+   "short": "How many points playing at home is worth. We use one number for the whole league and update it all season.",
+   "long": "",
+   "status": "live",
+   "edited": "2026-12-29"
   }
  }
 }

@@ -27,16 +27,16 @@ SPORT_PAGES = [('Home', ''), ('Odds', 'odds/'), ('1st Quarter Odds', 'odds/first
                ('Streaks', 'streaks/'), ('Due Factor', 'due-factor/'), ('Stats', 'stats/'), ('Splits', 'stats/splits/'),
                ('Day of Week', 'stats/day-of-week/'), ('Combos', 'stats/combos/'), ('Edges', 'stats/edges/'),
                ('Teams', 'teams/'), ('Conferences', 'conferences/'), ('Picks', 'picks/'), ('Parlays', 'parlays/'),
-               ('Best Bets', 'best-bets/'), ('Line Moves', 'line-moves/'), ('Futures', 'futures/'), ('Betting Guide', 'betting-guide/')]
+               ('Best Bets', 'best-bets/'), ('Power Ratings', 'power-ratings/'), ('Line Moves', 'line-moves/'), ('Futures', 'futures/'), ('Betting Guide', 'betting-guide/')]
 
 SITE = [
     ('Picks & Parlays', [('Picks', 'picks/'), ('Parlays', 'parlays/'), ('Multi-Sport Parlays', 'parlays/multi-sport/'),
                          ('Best Bets', 'best-bets/'), ('Run It Back', 'run-it-back/'), ('Betting Recaps', 'recaps/'), ('Matchups', 'matchups/')]),
     ('Odds & TV', [('Odds', 'odds/'), ('Line Moves', 'line-moves/'), ('Futures Odds', 'futures/'), ('Trends', 'trends/'), ('Streaks', 'streaks/'),
-                   ('Stats', 'stats/'), ('Games on TV', 'tv/'), ('Games on TV Tomorrow', 'tv/tomorrow/'),
+                   ('Stats', 'stats/'), ('Power Ratings', 'power-ratings/'), ('Games on TV', 'tv/'), ('Games on TV Tomorrow', 'tv/tomorrow/'),
                    ('Bowl Games on TV', 'tv/bowl-games/')]),
     ('Resources', [('RTYB 101: How to Use', 'how-to-use/'), ('Glossary', 'betting-guides/glossary/'),
-                   ('Betting Tools', 'betting-tools/'), ('Parlay Calculator', 'parlays/parlay-calculator/'),
+                   ('Betting Tools', 'betting-tools/'), ('Make Your Own Line', 'betting-tools/make-your-own-line/'), ('Parlay Calculator', 'parlays/parlay-calculator/'),
                    ('Round Robin Calculator', 'parlays/round-robin-calculator/'), ('Parlay Payouts', 'parlays/payouts/'),
                    ('Let It Ride Calculator', 'betting-tools/let-it-ride/'), ('Sudden Death Calculator', 'futures/sudden-death/'),
                    ('Bet Size Simulator', 'betting-tools/bet-size-simulator/'), ('Martingale Calculator', 'betting-tools/martingale-calculator/'),

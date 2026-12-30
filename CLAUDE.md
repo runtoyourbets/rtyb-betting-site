@@ -705,6 +705,22 @@ flat-betting, max-wager) link them. Don't use "rollover" as a search word: on Go
 - The calculators are open to everyone; a real team takes a free account (access.json actions ride-real, [data-lr-real]); a guest
   can replay the biggest ride. Data: assets/ride/{slug}.json, every build. GA event betting_tool.
 
+## Power Ratings (Chris, Dec 29)
+
+scripts/power_ratings.py, power_client.js -> assets/power.js, tests/test_power_ratings.py, template.html .pwr-*; canvas "Power Ratings".
+100 = an average team; the gap between two teams = the point spread on a neutral court. Power = half "how good the books think they
+are" (closing spreads, 21-day half-life; gold) + half "how good they've really been" (final margins capped at 20, NBA 40 / NFL 60 days;
+purple). Never write "ahead of the line" (it confused Chris). Total = points a team adds to or takes off an average game (both teams
+add up; never "split the middle"). One home edge a league (a team's own made it worse). Tested: it misses the final margin by 11.2 (NBA)
+/ 10.1 (NFL), the closing line by 10.8 / 9.6: a tool to read a line, never a pick by itself.
+- Pages: /power-ratings/, /nba/power-ratings/, /nfl/power-ratings/ (Power | Totals; 15 rows then Show all; by the ratings vs the books;
+  biggest movers), /betting-tools/make-your-own-line/ (never name a book), /betting-guides/power-ratings/. In the sport row after Teams
+  ("Ratings" on phones; sports.RATINGS_SPORTS). Footer: Power Ratings under Trends & Stats; the single calculators are off it.
+- Team pages end with the season chart (team_block): two lines, tiles, "The spread said... They've really...". Numbered notes come from
+  content/power-notes/{slug}.json ({team: [{date, label, text}]}): only notes Chris has approved.
+- Next: 1Q / 1H Premium pages (the RTYB Edge), notes in admin, the Edge as an info icon in the Analytical persona (never picks or
+  counts toward Stacked until it proves itself), college (last season's final rating as the start; "Confs" leaves the phone row), hockey.
+
 ## About page
 
 /about/ "Why Run To Your Bets" (Chris, Dec 8; project "About RTYB"): Chris's own story in his

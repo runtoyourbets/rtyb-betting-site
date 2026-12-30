@@ -892,7 +892,13 @@ def team_detail_html(sport, team, teams=None):
     # the conference chip next to the picker, above Last Game (Chris, Dec 7)
     chip = conferences.team_chip(sport, team, '__ROOT__/')
     top = f'<div class="tp-top">{team_picker(sport, team, teams or [team])}{chip}</div>' if chip else team_picker(sport, team, teams or [team])
-    return (top + f'<div id="tmBody"{attrs}>{html}</div>'
+    try:   # the season chart, last on the page (Chris, Dec 29: "on the bottom of the team page")
+        import power_ratings
+        season = power_ratings.team_block(sport['key'], team['slug'], '__ROOT__/')
+    except Exception as e:   # never stops a team page
+        print(f'Power rating chart {team["slug"]}: skipped ({e!r})')
+        season = ''
+    return (top + f'<div id="tmBody"{attrs}>{html}</div>{season}'
             + f'<script src="__ROOT__/assets/team_trends.js?v={h2h.script_version()}" defer></script>'
             + f'<script src="__ROOT__/assets/matchup.js?v={h2h.script_version()}" defer></script>')
 
@@ -1431,6 +1437,23 @@ def write_futures(now_utc):
         out = home.page(t, desc[:300], build(depth), status, depth=depth, current='futures', sport=sp, section='odds').replace('__LOGO_SVG__', LOGO_SVG)
         os.makedirs(os.path.join(ROOT, d), exist_ok=True)
         with open(os.path.join(ROOT, d, 'index.html'), 'w', encoding='utf-8') as f:
+            f.write(out)
+        n += 1
+    return {'pages': n}
+
+
+def write_power_ratings(now_utc):
+    """Power Ratings (scripts/power_ratings.py, Chris Dec 29): /power-ratings/ and /{sport}/power-ratings/."""
+    import power_ratings
+    power_ratings.write_script()
+    status = [(sp, '', True, '') for sp in sports.LAUNCHED]
+    n = 0
+    for rel, title, desc, build, key in power_ratings.pages(now_utc):
+        d = '../' * rel.count('/')
+        out = home.page(title, desc, build(d), status, depth=d, current='power-ratings', sport=sports.BY_KEY[key] if key else None,
+                        section='ratings').replace('__LOGO_SVG__', LOGO_SVG)
+        os.makedirs(os.path.join(ROOT, rel), exist_ok=True)
+        with open(os.path.join(ROOT, rel, 'index.html'), 'w', encoding='utf-8') as f:
             f.write(out)
         n += 1
     return {'pages': n}
@@ -2238,6 +2261,12 @@ def main():
         print('Futures pages:', write_futures(now_utc))
     except Exception as e:   # noqa: BLE001
         print(f'Futures pages: skipped ({e!r})')
+    try:   # Power Ratings (Chris, Dec 29); before the tools: Make Your Own Line uses its script
+        print('Power ratings:', write_power_ratings(now_utc))
+    except Exception as e:   # never stops the build
+        import traceback
+        traceback.print_exc()
+        print(f'Power ratings: skipped ({e!r})')
     try:
         print('Betting tools:', write_betting_tools(now_utc))
     except Exception as e:   # never stops the build

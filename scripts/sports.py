@@ -553,6 +553,7 @@ def section_path(sport, section):
 
 # college sports with conference pages (scripts/conferences.py LAUNCH's keys)
 CONF_SPORTS = ('ncaab', 'ncaaf', 'ncaabase')
+RATINGS_SPORTS = ('nba', 'nfl')   # Power Ratings next to Teams (Chris, Dec 29; power_ratings.CFG); college next
 # Run To Your Bets' social accounts (Chris, Dec 9): the footer's links and the home page's
 # Organization sameAs (seo_text); add X, Instagram... here as they open
 SOCIALS = [('X', 'https://x.com/RunToYourBets'), ('Instagram', 'https://www.instagram.com/runtoyourbets/'),
@@ -579,6 +580,8 @@ def page_links(sport):
             out.append((sec, x.get('label') or SECTION_LABELS[sec], section_path(s, sec)))
             if sec == 'teams' and s['key'] in CONF_SPORTS:   # Conferences next to Teams (Chris, Dec 7)
                 out.append(('conferences', 'Conferences', f"/{s['slug']}/conferences/"))
+            if sec == 'teams' and s['key'] in RATINGS_SPORTS:
+                out.append(('ratings', 'Power Ratings', f"/{s['slug']}/power-ratings/"))
     return out
 
 

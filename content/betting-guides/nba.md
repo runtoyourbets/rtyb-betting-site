@@ -91,3 +91,4 @@ Close. It's usually about half the full game spread, rounded to a half point.
 - [Bet by persona](/betting-guides/bet-by-persona/): what kind of bettor are you?
 - [How to bet parlays](/betting-guides/parlays/): how they pay and how we build ours
 - [Betting tools](/betting-tools/): Let It Ride, parlay and bet size calculators
+- [How power ratings work](/betting-guides/power-ratings/) · [NBA power ratings](/nba/power-ratings/)

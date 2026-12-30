@@ -171,6 +171,7 @@ class HubTest(unittest.TestCase):
                 self.assertEqual(names, [label for _, label, _ in sports.page_links(sp)])
                 # college sports with conference pages add Conferences next to Teams (Chris, Dec 7)
                 want = ['Picks', 'Matchups', 'Odds', 'Trends', 'Streaks', 'Stats', 'Teams'] + (['Conferences'] if sp['key'] in sports.CONF_SPORTS else [])
+                want += ['Power Ratings'] if sp['key'] in sports.RATINGS_SPORTS else []   # Chris, Dec 29
                 self.assertEqual(sorted(names), sorted(want))
 
     def test_full_run_flag_matches_sport_js(self):

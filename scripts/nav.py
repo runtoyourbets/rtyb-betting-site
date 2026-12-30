@@ -42,7 +42,7 @@ import sports
 
 # a sport page's section -> the main-menu item it lights up
 SECTION_TAB = {'futures': 'odds', 'line-moves': 'odds', 'parlays': 'picks', 'parlays-multi': 'picks', 'games': 'matchups', 'odds': 'odds', 'trends': 'trends', 'due': 'trends', 'streaks': 'streaks', 'stats': 'stats', 'picks': 'picks', 'preview': None, 'bestbets': 'picks',
-               'hub': 'sports', 'teams': 'sports', 'conferences': 'sports', 'guide': 'sports'}
+               'hub': 'sports', 'teams': 'sports', 'conferences': 'sports', 'guide': 'sports', 'ratings': 'sports', 'power-ratings': 'sports'}
 # the sport page each index page's sports row opens
 INDEX_SECTION = {'matchups': 'games', 'odds': 'odds', 'trends': 'trends', 'streaks': 'streaks', 'stats': 'stats', 'picks': 'picks', 'preview': 'preview'}
 
@@ -148,18 +148,21 @@ def bottom_bar(base, current=None):
 
 PARLAY_ON = {'parlays': 'all', 'parlays-multi': 'multi'}
 # Odds' own index pages (Chris, Dec 19: the Streaks-style row): All, then each sport's page of the same kind
-ODDS_SUB = {'futures': ('Futures', 'futures/'), 'line-moves': ('Line Moves', 'line-moves/')}
+ODDS_SUB = {'futures': ('Futures', 'futures/'), 'line-moves': ('Line Moves', 'line-moves/'),
+            'power-ratings': ('Power Ratings', 'power-ratings/')}
 
 
 def _sub_has(key, sp):
     if key == 'futures':
         import futures_pages
         return futures_pages.has_page(sp['key'])
+    if key == 'power-ratings':
+        return sp['key'] in sports.RATINGS_SPORTS
     return True   # the Parlays pages' row (Chris, Dec 18: the Picks row, sports to their parlays)
 
 
-TOOLS_ROW = (('', 'All'), ('let-it-ride/', 'Let It Ride'), ('futures/sudden-death/', 'Sudden Death'), ('bet-size-simulator/', 'Bet Size'),
-             ('martingale-calculator/', 'Martingale'), ('fibonacci-calculator/', 'Fibonacci'), ('paroli-calculator/', 'Paroli'),
+TOOLS_ROW = (('', 'All'), ('let-it-ride/', 'Let It Ride'), ('futures/sudden-death/', 'Sudden Death'), ('make-your-own-line/', 'Your Line'), ('bet-size-simulator/', 'Bet Size'),
+             ('paroli-calculator/', 'Paroli'), ('martingale-calculator/', 'Martingale'), ('fibonacci-calculator/', 'Fibonacci'),
              ('parlays/parlay-calculator/', 'Parlay'), ('parlays/round-robin-calculator/', 'Round Robin'), ('parlays/payouts/', 'Payouts'))
 
 
@@ -204,7 +207,7 @@ def index_row(base, key, sps):
             f'<nav class="hr2-links hr2-sports{" hr2-many" if n > 5 else ""}" aria-label="Sports">{links}</nav></div></div>')
 
 
-PHONE_PAGE_NAMES = {'conferences': 'Confs'}   # the sport row on phones: a shorter name for a page, when one needs it
+PHONE_PAGE_NAMES = {'conferences': 'Confs', 'ratings': 'Ratings'}   # the sport row on phones: a shorter name for a page, when one needs it
 
 
 def _page_name(sec, label):
@@ -361,7 +364,7 @@ LEARN = [('Betting Guides', ''), ('First-Segment Betting', 'first-segment-bettin
          ('Moneyline', 'moneyline/'), ('Spread', 'spread/'), ('Totals', 'totals/'), ('NRFI & YRFI', 'nrfi-yrfi/'),
          ('Both Teams to Score', 'btts/'), ('Bet by Persona', 'bet-by-persona/'), ('Units', 'units/')]
 # the parlay guides join Learn the day their files exist (Chris, Dec 18: How to Bet Parlays, Round Robins)
-LEARN_LATER = [('How to Bet Parlays', 'parlays/'), ('Round Robins', 'round-robins/')]
+LEARN_LATER = [('How Power Ratings Work', 'power-ratings/'), ('How to Bet Parlays', 'parlays/'), ('Round Robins', 'round-robins/')]
 
 _SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -377,6 +380,7 @@ def footer_rows():
     odds = [(f"{sports.seo_name(sp)}{'' if sp['key'] in sports.COLLEGE else ' ' + seg_short(sp)} Odds", f"/{sp['slug']}/odds/") for sp in live]
     odds += [(t, h) for t, h in (('Line Moves', '/line-moves/'), ('Futures Odds', '/futures/'), ('Games on TV', '/tv/')) if _built(h)]
     trends = [(f"{sports.seo_name(sp)} Trends", f"/{sp['slug']}/trends/") for sp in live] + [('Streaks', '/streaks/'), ('Stats', '/stats/')]
+    trends += [('Power Ratings', '/power-ratings/')] if _built('/power-ratings/') else []   # Chris, Dec 29
     picks = ([('Picks', '/picks/')] if sports.PICKS_LIVE else []) + [('Parlays', '/parlays/'), ('Best Bets', '/best-bets/')]
     picks += [(t, h) for t, h in (('Run It Back', '/run-it-back/'), ('Betting Recaps', '/recaps/'), ('Matchups', '/matchups/')) if _built(h)]
     row1 = [('Sports', [(sports.seo_name(sp), f"/{sp['slug']}/") for sp in live]), ('Lines & Odds', odds),   # "Lines" (Chris, Dec 19)
@@ -384,10 +388,7 @@ def footer_rows():
     learn = [(t, f'/betting-guides/{p}') for t, p in LEARN]
     learn[1:1] = [(t, f'/betting-guides/{p}') for t, p in LEARN_LATER if _built(f'betting-guides/{p}')]
     resources = [(t, h) for t, h in (('RTYB 101: How to Use', '/how-to-use/'), ('Glossary', '/betting-guides/glossary/'),
-                                    ('Betting Tools', '/betting-tools/'), ('Parlay Calculator', '/parlays/parlay-calculator/'),
-                                    ('Round Robin Calculator', '/parlays/round-robin-calculator/'),
-                                    ('Parlay Payouts', '/parlays/payouts/'), ('Let It Ride Calculator', '/betting-tools/let-it-ride/'),
-                                    ('Sudden Death Calculator', '/futures/sudden-death/'), ('Bet Size Simulator', '/betting-tools/bet-size-simulator/'), ('Site Map', '/site-map/'))
+                                    ('Betting Tools', '/betting-tools/'), ('Site Map', '/site-map/'))   # each tool is on the hub (Chris, Dec 29)
                  if h == '/site-map/' or _built(h)]
     import about_page
     rtyb = ([('About', '/about/')] if about_page.live() else []) + [(t, h) for t, h in (('Betting Staff', '/betting-staff/'),) if _built(h)]

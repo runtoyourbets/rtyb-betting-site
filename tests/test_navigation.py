@@ -35,8 +35,8 @@ class NavTest(unittest.TestCase):
     def test_page_order(self):
         # the order is Chris's to set in admin Site settings (sport_pages); every page is in it
         got = [s for s, _, _ in sports.page_links('nba')]
-        self.assertEqual(got, [x['key'] for x in sports.SETTINGS['sport_pages'] if x['key'] in got])
-        self.assertEqual(sorted(got), sorted(['picks', 'games', 'odds', 'trends', 'streaks', 'stats', 'teams']))
+        self.assertEqual(got, [x['key'] for x in sports.SETTINGS['sport_pages'] if x['key'] in got] + ['ratings'])   # Power Ratings after Teams (Chris, Dec 29)
+        self.assertEqual(sorted(got), sorted(['picks', 'games', 'odds', 'trends', 'streaks', 'stats', 'teams', 'ratings']))
 
     def test_main_menu(self):
         # the order is Chris's to set in admin Site settings; every page is in it

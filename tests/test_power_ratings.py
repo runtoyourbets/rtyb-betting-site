@@ -1,0 +1,72 @@
+"""Power Ratings (Chris, Dec 29; scripts/power_ratings.py)."""
+import os
+import re
+import sys
+import unittest
+from datetime import date, timedelta
+
+ROOT = os.path.join(os.path.dirname(__file__), '..')
+sys.path.insert(0, os.path.join(ROOT, 'scripts'))
+import power_ratings as P  # noqa: E402
+import sports  # noqa: E402
+
+
+class PowerRatingsTest(unittest.TestCase):
+    def test_fit_finds_the_teams_and_the_home_edge(self):
+        true, d0, obs, tot = {'a': 6, 'b': 1, 'c': -2, 'd': -5}, date(2026, 11, 1), [], []
+        T = {'a': 4, 'b': -4, 'c': 3, 'd': -3}
+        for i in range(20):
+            for x in true:
+                for y in true:
+                    if x != y:
+                        obs.append((x, y, true[y] - true[x] + 2, d0 + timedelta(days=i), False))
+                        tot.append((x, y, 220 + T[x] + T[y], d0 + timedelta(days=i)))
+        r, edge = P.fit(obs, 21, d0 + timedelta(days=21))
+        self.assertAlmostEqual(edge, 2, delta=0.1)
+        for t in true:
+            self.assertAlmostEqual(r[t], true[t], delta=0.4)
+        x, avg = P.fit_total(tot, 21, d0 + timedelta(days=21))
+        self.assertAlmostEqual(avg, 220, delta=0.1)
+        self.assertAlmostEqual(x['a'], 4, delta=0.4)
+
+    def test_every_sport_with_ratings_is_in_the_menu(self):
+        self.assertEqual(set(P.CFG), set(sports.RATINGS_SPORTS))
+        for k in P.CFG:
+            self.assertIn('ratings', [s for s, _l, _p in sports.page_links(k)])
+
+    def test_ratings_add_up(self):
+        for k in P.KEYS:
+            doc = P.load(k)
+            if not doc:
+                continue
+            T = doc['now']['teams']
+            self.assertAlmostEqual(sum(x['power'] for x in T.values()) / len(T), 0, delta=0.05)   # 100 is the average team
+            for x in T.values():
+                self.assertAlmostEqual(x['off'] + x['def'], x['power'])
+                self.assertAlmostEqual(x['off'] - x['def'], x['total'])
+                self.assertAlmostEqual((x['books'] + x['played']) / 2, x['power'])
+
+    def test_pages(self):
+        for rel, title, desc, build, _k in P.pages():
+            body = build('../')
+            self.assertLessEqual(len(desc), 165, rel)
+            self.assertNotRegex(body, '[\u2013\u2014\u2212]')
+            self.assertNotIn('RTYB', re.sub(r'<[^>]+>', ' ', body))
+            self.assertNotIn('nan', re.sub(r'<[^>]+>', ' ', body))
+
+    def test_notes_are_for_real_teams(self):
+        for k in P.KEYS:
+            doc = P.load(k)
+            import json
+            p = os.path.join(P.NOTES, P.slug(k) + '.json')
+            if doc and os.path.exists(p):
+                with open(p, encoding='utf-8') as f:
+                    for t, ns in json.load(f).items():
+                        self.assertIn(t, doc['now']['teams'])
+                        for n in ns:
+                            date.fromisoformat(n['date'])
+                            self.assertTrue(n['label'] and n['text'])
+
+
+if __name__ == '__main__':
+    unittest.main()
