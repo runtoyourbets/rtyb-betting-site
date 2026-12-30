@@ -1165,6 +1165,7 @@
     document.body.appendChild(d);
   }
 
+  gateColumns();   // before the page draws, so a guest's Join free box is in from the start instead of pushing the page down (Dec 30)
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
   window.matchMedia('(max-width: 640px)').addEventListener('change', function() { apply(); });
 })();

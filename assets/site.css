@@ -5959,6 +5959,10 @@
   /* guests only (Chris, Dec 20): the Join free card under Teams lists and Stats, and the Teams list's Find your team box */
   html:not([data-access="guest"]) .gj-card, html:not([data-access="guest"]) .tl-find { display: none; }
   .gj-card { margin-top: 18px; }
+  /* Odds pages hold their space while they load (Dec 30: the table opened from a one-line "Loading" and pushed the page down): the board a
+     screen tall until sport.js draws it (its noscript goes then), and the RTYB 101 pill's row until the pill is in. */
+  #sportApp[data-section="odds"]:has(> noscript) { min-height: 100vh; }
+  main:has(> #sportApp[data-section="odds"]) > .page-head:not(:has(.r101-row))::after { content: ""; display: block; height: 36px; margin: 10px 0 2px; }
   .gj-odds { flex-wrap: nowrap; margin: 0 0 12px; padding: 10px 14px; gap: 8px 14px; }   /* over the odds table (Chris, Dec 27) */
   .gj-odds .gj-ic { display: flex; gap: 4px; flex: none; }
   .gj-odds .gj-ic img { width: 26px; height: 26px; border-radius: 6px; }
