@@ -1,195 +1,6 @@
 {
- "fetched": "2026-12-30T04:43Z",
+ "fetched": "2026-12-30T05:14Z",
  "days": {
-  "2026-12-29": [
-   {
-    "away": "NSH",
-    "home": "TB",
-    "start": "2026-12-30T00:00:00.000Z",
-    "ag": {
-     "name": "Juuse Saros",
-     "status": "confirmed",
-     "news": "Saros led the Predators onto the ice for warmups.",
-     "src": "Brooks Bratten"
-    },
-    "hg": {
-     "name": "Dennis Hildeby",
-     "status": "confirmed",
-     "news": "Hildeby will start vs. Nashville on Tuesday.",
-     "src": "Eduardo Encina"
-    }
-   },
-   {
-    "away": "DET",
-    "home": "NYR",
-    "start": "2026-12-30T00:00:00.000Z",
-    "ag": {
-     "name": "Daniil Tarasov",
-     "status": "confirmed",
-     "news": "Tarasov will start in New York on Tuesday.",
-     "src": "Helene St. James"
-    },
-    "hg": {
-     "name": "Dylan Garand",
-     "status": "confirmed",
-     "news": "Garand will start vs. Detroit on Tuesday.",
-     "src": "Vince Mercogliano"
-    }
-   },
-   {
-    "away": "CAR",
-    "home": "PIT",
-    "start": "2026-12-30T00:00:00.000Z",
-    "ag": {
-     "name": "Brandon Bussi",
-     "status": "confirmed",
-     "news": "Bussi led the Hurricanes onto the ice for warmups.",
-     "src": "Josh Getzoff"
-    },
-    "hg": {
-     "name": "Sergei Murashov",
-     "status": "confirmed",
-     "news": "Murashov will start vs. Carolina on Tuesday.",
-     "src": "Dan Potash"
-    }
-   },
-   {
-    "away": "CBJ",
-    "home": "MTL",
-    "start": "2026-12-30T00:00:00.000Z",
-    "ag": {
-     "name": "Jet Greaves",
-     "status": "confirmed",
-     "news": "Greaves will start in Montreal on Tuesday.",
-     "src": "Dave Maetzold"
-    },
-    "hg": {
-     "name": "Jakub Dobes",
-     "status": "confirmed",
-     "news": "Dobes will start vs. Columbus on Tuesday.",
-     "src": "Eric Engels"
-    }
-   },
-   {
-    "away": "DAL",
-    "home": "OTT",
-    "start": "2026-12-30T00:00:00.000Z",
-    "ag": {
-     "name": "Jake Oettinger",
-     "status": "confirmed",
-     "news": "Oettinger will start Tuesday in Ottawa.",
-     "src": "Mike Heika"
-    },
-    "hg": {
-     "name": "Linus Ullmark",
-     "status": "confirmed",
-     "news": "Ullmark will start vs. Dallas on Tuesday.",
-     "src": "Bruce Garrioch"
-    }
-   },
-   {
-    "away": "SJ",
-    "home": "CGY",
-    "start": "2026-12-30T01:00:00.000Z",
-    "ag": {
-     "name": "Eric Comrie",
-     "status": "confirmed",
-     "news": "Comrie will start in Calgary on Tuesday.",
-     "src": "Curtis Pashelka"
-    },
-    "hg": {
-     "name": "Dustin Wolf",
-     "status": "confirmed",
-     "news": "Wolf will start vs. San Jose on Tuesday.",
-     "src": "Pat Steinberg"
-    }
-   },
-   {
-    "away": "VGK",
-    "home": "CHI",
-    "start": "2026-12-30T01:00:00.000Z",
-    "ag": {
-     "name": "Adin Hill",
-     "status": "confirmed",
-     "news": "Hill led the Golden Knights onto the ice for warmups.",
-     "src": "@GoldenKnights"
-    },
-    "hg": {
-     "name": "Spencer Knight",
-     "status": "confirmed",
-     "news": "Knight led the Blackhawks onto the ice for warmups.",
-     "src": "Ben Pope"
-    }
-   },
-   {
-    "away": "NJ",
-    "home": "UTA",
-    "start": "2026-12-30T02:00:00.000Z",
-    "ag": {
-     "name": "Connor Hellebuyck",
-     "status": "confirmed",
-     "news": "Hellebuyck led the Devils onto the ice for warmups.",
-     "src": "Amanda Stein"
-    },
-    "hg": {
-     "name": "Karel Vejmelka",
-     "status": "confirmed",
-     "news": "Vejmelka will start vs. New Jersey on Tuesday.",
-     "src": "Cole Bagley"
-    }
-   },
-   {
-    "away": "STL",
-    "home": "COL",
-    "start": "2026-12-30T02:00:00.000Z",
-    "ag": {
-     "name": "Joel Hofer",
-     "status": "confirmed",
-     "news": "Hofer will start Tuesday in Colorado.",
-     "src": "NHL.com"
-    },
-    "hg": {
-     "name": "Scott Wedgewood",
-     "status": "confirmed",
-     "news": "Wedgewood will start vs. St. Louis on Tuesday.",
-     "src": "Jesse Montano"
-    }
-   },
-   {
-    "away": "PHI",
-    "home": "SEA",
-    "start": "2026-12-30T02:40:00.000Z",
-    "ag": {
-     "name": "Dan Vladar",
-     "status": "confirmed",
-     "news": "Vladar will start at Seattle on Tuesday.",
-     "src": "Kevin Kurz"
-    },
-    "hg": {
-     "name": "Philipp Grubauer",
-     "status": "confirmed",
-     "news": "Grubauer led the Kraken onto the ice for warmups.",
-     "src": "@CirclingSports"
-    }
-   },
-   {
-    "away": "TOR",
-    "home": "ANH",
-    "start": "2026-12-30T03:00:00.000Z",
-    "ag": {
-     "name": "Anthony Stolarz",
-     "status": "confirmed",
-     "news": "Stolarz will start Tuesday in Anaheim.",
-     "src": "David Alter"
-    },
-    "hg": {
-     "name": "Lukas Dostal",
-     "status": "confirmed",
-     "news": "Dostal will start vs. Toronto on Tuesday.",
-     "src": "Zach Cavanagh"
-    }
-   }
-  ],
   "2026-12-30": [
    {
     "away": "WSH",
@@ -271,6 +82,144 @@
     },
     "hg": {
      "name": "Anton Forsberg",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   }
+  ],
+  "2026-12-31": [
+   {
+    "away": "WSH",
+    "home": "CBJ",
+    "start": "2026-12-31T19:00:00.000Z",
+    "ag": {
+     "name": "Charlie Lindgren",
+     "status": "confirmed",
+     "news": "Lindgren will start in Columbus on Wednesday.",
+     "src": "Sammi Silber"
+    },
+    "hg": {
+     "name": "Jet Greaves",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
+    "away": "PIT",
+    "home": "OTT",
+    "start": "2026-12-31T19:00:00.000Z",
+    "ag": {
+     "name": "Sergei Murashov",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Linus Ullmark",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
+    "away": "MTL",
+    "home": "TB",
+    "start": "2026-12-31T19:00:00.000Z",
+    "ag": {
+     "name": "Jakub Dobes",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Dennis Hildeby",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
+    "away": "CAR",
+    "home": "DET",
+    "start": "2026-12-31T19:00:00.000Z",
+    "ag": {
+     "name": "Brandon Bussi",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Daniil Tarasov",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
+    "away": "STL",
+    "home": "VGK",
+    "start": "2026-12-31T20:00:00.000Z",
+    "ag": {
+     "name": "Joel Hofer",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Adin Hill",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
+    "away": "COL",
+    "home": "UTA",
+    "start": "2026-12-31T23:00:00.000Z",
+    "ag": {
+     "name": "Scott Wedgewood",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Karel Vejmelka",
+     "status": "confirmed",
+     "news": "Vejmelka will start the Winter Classic vs. Colorado on Thursday.",
+     "src": "Cole Bagley"
+    }
+   },
+   {
+    "away": "WPG",
+    "home": "CGY",
+    "start": "2027-01-01T01:00:00.000Z",
+    "ag": {
+     "name": "Stuart Skinner",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Dustin Wolf",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
+   {
+    "away": "NYR",
+    "home": "DAL",
+    "start": "2027-01-01T02:00:00.000Z",
+    "ag": {
+     "name": "Dylan Garand",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Jake Oettinger",
      "status": "projected",
      "news": null,
      "src": null

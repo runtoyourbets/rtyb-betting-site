@@ -61866,12 +61866,13 @@
    "sel": "lo",
    "sport": "nhl",
    "start": "2026-12-30T02:00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Under",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nhl|2026020635|1p|ml3|tie": {
    "against": 0,
