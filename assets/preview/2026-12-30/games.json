@@ -130,7 +130,7 @@
    },
    {
     "label": "NCAAB · Army at Holy Cross · 2:00 PM ET",
-    "trends": 7,
+    "trends": 8,
     "value": "ncaab:401921291"
    },
    {
@@ -170,7 +170,7 @@
    },
    {
     "label": "NCAAB · Lafayette at Navy · 4:00 PM ET",
-    "trends": 5,
+    "trends": 7,
     "value": "ncaab:401921248"
    },
    {
@@ -200,7 +200,7 @@
    },
    {
     "label": "NCAAB · East Tennessee State at Mercer · 6:00 PM ET",
-    "trends": 7,
+    "trends": 9,
     "value": "ncaab:401911835"
    },
    {
@@ -215,7 +215,7 @@
    },
    {
     "label": "NCAAB · St. John's at Providence · 6:00 PM ET",
-    "trends": 5,
+    "trends": 4,
     "value": "ncaab:401920581"
    },
    {
@@ -230,7 +230,7 @@
    },
    {
     "label": "NHL · Buffalo Sabres at Florida Panthers · 7:00 PM ET",
-    "trends": 9,
+    "trends": 8,
     "value": "nhl:2026020638"
    },
    {
@@ -245,12 +245,12 @@
    },
    {
     "label": "NCAAB · Davidson at Duquesne · 7:00 PM ET",
-    "trends": 12,
+    "trends": 11,
     "value": "ncaab:401927334"
    },
    {
     "label": "NCAAB · Green Bay at Oakland · 7:00 PM ET",
-    "trends": 8,
+    "trends": 7,
     "value": "ncaab:401919214"
    },
    {
@@ -305,7 +305,7 @@
    },
    {
     "label": "NBA · Washington Wizards at Toronto Raptors · 7:30 PM ET",
-    "trends": 14,
+    "trends": 15,
     "value": "nba:401910221"
    },
    {
@@ -325,7 +325,7 @@
    },
    {
     "label": "NBA · Boston Celtics at Chicago Bulls · 8:00 PM ET",
-    "trends": 18,
+    "trends": 19,
     "value": "nba:401910222"
    },
    {
@@ -335,7 +335,7 @@
    },
    {
     "label": "NCAAB · George Washington at Loyola Chicago · 8:00 PM ET",
-    "trends": 6,
+    "trends": 5,
     "value": "ncaab:401927335"
    },
    {
@@ -370,7 +370,7 @@
    },
    {
     "label": "NBA · Philadelphia 76ers at Phoenix Suns · 9:00 PM ET",
-    "trends": 14,
+    "trends": 15,
     "value": "nba:401910223"
    },
    {
@@ -400,7 +400,7 @@
    },
    {
     "label": "NBA · Houston Rockets at Golden State Warriors · 10:00 PM ET",
-    "trends": 22,
+    "trends": 23,
     "value": "nba:401910225"
    }
   ],
@@ -430,12 +430,12 @@
    },
    {
     "label": "Washington Wizards at Toronto Raptors · 7:30 PM ET",
-    "trends": 14,
+    "trends": 15,
     "value": "nba:401910221"
    },
    {
     "label": "Boston Celtics at Chicago Bulls · 8:00 PM ET",
-    "trends": 18,
+    "trends": 19,
     "value": "nba:401910222"
    },
    {
@@ -445,12 +445,12 @@
    },
    {
     "label": "Philadelphia 76ers at Phoenix Suns · 9:00 PM ET",
-    "trends": 14,
+    "trends": 15,
     "value": "nba:401910223"
    },
    {
     "label": "Houston Rockets at Golden State Warriors · 10:00 PM ET",
-    "trends": 22,
+    "trends": 23,
     "value": "nba:401910225"
    }
   ],
@@ -559,7 +559,7 @@
    },
    {
     "label": "Army at Holy Cross · 2:00 PM ET",
-    "trends": 7,
+    "trends": 8,
     "value": "ncaab:401921291"
    },
    {
@@ -589,7 +589,7 @@
    },
    {
     "label": "Lafayette at Navy · 4:00 PM ET",
-    "trends": 5,
+    "trends": 7,
     "value": "ncaab:401921248"
    },
    {
@@ -619,7 +619,7 @@
    },
    {
     "label": "East Tennessee State at Mercer · 6:00 PM ET",
-    "trends": 7,
+    "trends": 9,
     "value": "ncaab:401911835"
    },
    {
@@ -634,7 +634,7 @@
    },
    {
     "label": "St. John's at Providence · 6:00 PM ET",
-    "trends": 5,
+    "trends": 4,
     "value": "ncaab:401920581"
    },
    {
@@ -654,12 +654,12 @@
    },
    {
     "label": "Davidson at Duquesne · 7:00 PM ET",
-    "trends": 12,
+    "trends": 11,
     "value": "ncaab:401927334"
    },
    {
     "label": "Green Bay at Oakland · 7:00 PM ET",
-    "trends": 8,
+    "trends": 7,
     "value": "ncaab:401919214"
    },
    {
@@ -724,7 +724,7 @@
    },
    {
     "label": "George Washington at Loyola Chicago · 8:00 PM ET",
-    "trends": 6,
+    "trends": 5,
     "value": "ncaab:401927335"
    },
    {
@@ -1020,7 +1020,7 @@
    },
    {
     "label": "Buffalo Sabres at Florida Panthers · 7:00 PM ET",
-    "trends": 9,
+    "trends": 8,
     "value": "nhl:2026020638"
    },
    {
