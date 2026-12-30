@@ -1422,6 +1422,12 @@ a soft purple band (`--title-bg`) across the top with the title in label style
   seasons, follow and fade, 1 unit at the close and the best price.
 - The four (SIGNALS, picked Dec 28 from about 190 cuts, so partly luck): follow NBA 1Q spreads, NBA game total down = Under, fade NFL 1H
   totals, follow NHL 1P totals. `new` counts from SINCE (Dec 29) on: judge them on that only. No due effect after a bad day.
+- All moves (Chris, Dec 30: "some of them will go into the top 4 and some of them won't"): the first tab ranks every move (sport, segment,
+  market; totals also moving up / down) by units the way that made money, follow or fade: green = up in both seasons with 30+ games in each,
+  a gold number = the top 4 now (move_tracker.ranked), pills Made money both seasons | Every move and the sports, then the green moves on the
+  board with the bet. The first four (SIGNALS) stay fixed in a closed box for the fair test. Records: All sports first, green / red cells
+  (20+ games). Our picks: green tiles = bet it, red = fade it; the fade is graded at the closing line and best price (picks_block `at`,
+  `sports`), never the flipped record (11% on 1-8 was 7-2 the other way), and today's picks show the side to bet.
 - Our picks by the move (with / none / against, and fits / goes against the four). Tracked only: no pick changes until Chris says so.
 
 ## Live scores (Chris, Dec 17; canvas "Live scores on Odds and Matchups", option A)

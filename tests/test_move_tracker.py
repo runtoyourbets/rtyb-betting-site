@@ -30,6 +30,20 @@ class MoveTracker(unittest.TestCase):
         self.assertEqual(M.bet_words(g, 'ats', -1, x, n), 'Nets +2.5')
         self.assertEqual(M.bet_words(g, 'total', -1, {'n': [212.5]}, n), 'Under 212.5')
 
+    def test_ranked(self):   # Chris, Dec 30: every move, the top 4 worked out each build
+        t = lambda a, b: {'s': {'2026-27': a, '2025-26': b}, 'new': [0, 0, 0, 0.0, 0.0]}
+        got = M.ranked({('nba', '1q', 'ats', ''): t([40, 30, 0, 8.0, -12.0], [40, 35, 0, 2.0, -9.0]),
+                        ('nba', 'game', 'total', ''): t([40, 30, 0, 9.0, -12.0], [40, 35, 0, 9.0, -9.0]),
+                        ('nba', 'game', 'total', 'down'): t([20, 15, 0, 7.0, -9.0], [20, 15, 0, 7.0, -9.0]),
+                        ('nfl', '1h', 'total', ''): t([30, 40, 0, -12.0, 7.0], [30, 35, 0, -9.0, 3.0]),
+                        ('nhl', '1p', 'ml', ''): t([5, 1, 0, 4.0, -5.0], [40, 35, 0, 2.0, -9.0])}, {}, {k: '2026-27' for k in ('nba', 'nfl', 'nhl')})
+        by = {(r['sport'], r['seg'], r['m'], r['dir']): r for r in got}
+        self.assertEqual(by[('nba', 'game', 'total', '')]['top'], 1)
+        self.assertNotIn('top', by[('nba', 'game', 'total', 'down')])   # the same market takes one place
+        self.assertEqual((by[('nfl', '1h', 'total', '')]['do'], by[('nfl', '1h', 'total', '')]['both']), ('fade', True))
+        self.assertTrue(by[('nhl', '1p', 'ml', '')]['few'])             # too few games this season to turn green
+        self.assertFalse(by[('nhl', '1p', 'ml', '')]['both'])
+
     def test_private(self):
         self.assertIn(os.path.join('premium', 'second_half'), M.OUT)   # never a public path
 

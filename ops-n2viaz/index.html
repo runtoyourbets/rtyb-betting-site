@@ -425,6 +425,14 @@
   #movesView .lb-tabs { margin-bottom: 14px; } #movesView .lb-time { flex-basis: 96px; }
   @media (max-width: 640px) { #movesView .sh-tbl th, #movesView .sh-tbl td { white-space: normal; padding: 6px 4px; font-size: 0.78rem; vertical-align: top; } #movesView .sh-tbl th { font-size: 0.66rem; letter-spacing: 0; } #movesView .lb-time { flex-basis: 62px; } #movesView .lb-tile b { font-size: 1.02rem; white-space: nowrap; } }
   /* its calculator and tables (Dec 19) */
+  .lb-tile.mv-g, .sh-tbl td.mv-g { background: rgba(34,197,94,0.16); } .lb-tile.mv-r, .sh-tbl td.mv-r { background: rgba(248,113,113,0.15); }
+  .lb-tile.mv-g { box-shadow: inset 0 0 0 1px rgba(74,222,128,0.55); } .lb-tile.mv-r { box-shadow: inset 0 0 0 1px rgba(248,113,113,0.6); }
+  #movesView .lb-tile .mv-do span { display: inline; color: inherit; font-size: inherit; } #movesView .lb-tile .mv-do .sh-good { color: var(--good); } #movesView .lb-tile .mv-do .sh-bad { color: var(--bad); }
+  .mv-do { margin-top: 8px; font-size: 0.82rem; line-height: 1.45; color: var(--text); } .mv-do strong { display: block; font-size: 0.95rem; }
+  .sh-tbl tr.mv-g > td:first-child { box-shadow: inset 4px 0 0 var(--good); padding-left: 12px; } .sh-tbl tr.mv-r > td:first-child { box-shadow: inset 4px 0 0 var(--bad); padding-left: 12px; }
+  .sh-tbl tr.mv-g > td { background: rgba(34,197,94,0.08); }
+  .mv-t { border-radius: 6px; padding: 1px 7px; font-size: 0.78rem; font-weight: 600; background: var(--panel-2); } .mv-t.mv-g { background: rgba(34,197,94,0.2); } .mv-t.mv-r { background: rgba(248,113,113,0.2); }
+  .mv-n { display: inline-block; min-width: 20px; text-align: center; border-radius: 6px; background: #F5C542; color: #0B0F15; font-weight: 700; font-size: 0.8rem; padding: 1px 4px; }
   .sh-pills { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0; }
   .sh-pills button, .sh-tabs button { background: var(--panel-2); color: var(--text-muted); border: 1px solid var(--border); padding: 6px 12px; border-radius: 999px; font-size: 0.85rem; cursor: pointer; }
   .sh-pills button[aria-pressed="true"], .sh-tabs button[aria-pressed="true"] { color: var(--text); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
@@ -3384,8 +3392,8 @@
   });
   // ---- Line Moves (Chris, Dec 29; admin only): scripts/move_tracker.py -> the private repo's second_half/linemoves.json
   // (worker /second/get, sport "linemoves"). The four moves being watched, every sport's records, our picks and the line.
-  var mvLoaded = false, mvDoc = null, mvTab = 'four', mvSport = '', mvWay = 'follow';
-  var MV_TABS = [['four', 'The four'], ['records', 'Records'], ['picks', 'Our picks']];
+  var mvLoaded = false, mvDoc = null, mvTab = 'four', mvSport = '*', mvWay = 'follow', mvShow = 'good', mvList = '*';
+  var MV_TABS = [['four', 'All moves'], ['records', 'Records'], ['picks', 'Our picks']];
   var MV_SEG = { '1q': '1st Quarter', '1h': '1st Half', '1p': '1st Period', '1i': '1st Inning', f5: 'First 5', game: 'Game' }, MV_MK = { ats: 'Spread', total: 'Total', ml: 'Moneyline' };
   var MV_SP = { nba: 'NBA', nhl: 'NHL', nfl: 'NFL', ncaab: 'College Basketball', ncaaf: 'College Football', mlb: 'MLB', ncaabase: 'College Baseball', wnba: 'WNBA' };
   function mvRec(a) { var n = a ? a[0] + a[1] : 0; return n || (a && a[2]) ? '<span class="sh-nw">' + a[0] + '-' + a[1] + (a[2] ? '-' + a[2] : '') + '</span>' + (n ? ' <span class="sh-nw">(' + Math.round(100 * a[0] / n) + '%)</span> <span class="sh-nw">' + shU(a[3]) + '</span>' : '') : '-'; }
@@ -3400,8 +3408,32 @@
   function mvWhen(r) { try { return new Date(r.st).toLocaleString('en-US', { timeZone: 'America/New_York', weekday: 'short', hour: 'numeric', minute: '2-digit' }); } catch (e) { return ''; } }
   function mvRow(r) {
     var word = { W: 'Won', L: 'Lost', P: 'Push' }[r.res], cls = { W: 'lb-w', L: 'lb-l', P: 'lb-p' }[r.res] || '';
-    return '<div class="lb-row">' + (r.res ? '<span class="lb-res ' + cls + '">' + word + '</span>' : '<span class="lb-time">' + escHtml(mvWhen(r)) + '</span>') + '<div class="lb-main"><b>' + escHtml((r.seg ? { '1q': '1Q ', '1h': '1H ', '1p': '1P ' }[r.seg] || '' : '') + (r.bet || r.pick || '')) + ' <i>' + shPrice(r.price) + '</i></b><span>' +
-      escHtml(r.game || '') + (r.res ? ' · ' + shLong(r.d, { month: 'short', day: 'numeric' }) : '') + ' · ' + mvLine(r) + '</span></div>' + (r.res ? '<span class="lb-u">' + shU(r.u) + '</span>' : '') + '</div>';
+    return '<div class="lb-row ' + (r.cls || '') + '">' + (r.res ? '<span class="lb-res ' + cls + '">' + word + '</span>' : '<span class="lb-time">' + escHtml(mvWhen(r)) + '</span>') + '<div class="lb-main"><b>' + (r.tag ? '<span class="mv-t ' + (r.cls || '') + '">' + escHtml(r.tag) + '</span> ' : '') + escHtml((r.seg ? { '1q': '1Q ', '1h': '1H ', '1p': '1P ', '1i': '1st Inning ', f5: 'F5 ' }[r.seg] || '' : '') + (r.bet || r.pick || '')) + ' <i>' + shPrice(r.price) + '</i></b><span>' +
+      escHtml(r.game || '') + (r.res ? ' · ' + shLong(r.d, { month: 'short', day: 'numeric' }) : '') + ' · ' + mvLine(r) + (r.sub ? '<br>' + r.sub : '') + '</span></div>' + (r.res ? '<span class="lb-u">' + shU(r.u) + '</span>' : '') + '</div>';
+  }
+  // every move, best first (Chris, Dec 30): green made money both seasons; a gold number is the top 4 right now
+  function mvMk(sport, m) { return m === 'ats' ? (sport === 'nhl' ? 'Puck Line' : sport === 'mlb' || sport === 'ncaabase' ? 'Run Line' : 'Spread') : MV_MK[m]; }
+  function mvDo(r) {
+    if (r.m === 'total' && r.dir) { var up = r.dir === 'up'; return (r.do === 'follow' ? 'Follow' : 'Fade') + ': bet the ' + ((up === (r.do === 'follow')) ? 'Over' : 'Under'); }
+    return r.do === 'follow' ? 'Follow the move' : 'Fade the move';
+  }
+  function mvPick(a, how) { return !a ? null : how === 'follow' ? [a[0], a[1], a[2], a[3]] : [a[1], a[0], a[2], a[4]]; }
+  function mvAll() {
+    var all = mvDoc.all; if (!all) return mvFour();
+    var has = {}; all.forEach(function(r) { has[r.sport] = 1; });
+    var btn = function(attr, v, on, t) { return '<button type="button" ' + attr + '="' + v + '" aria-pressed="' + on + '">' + t + '</button>'; };
+    var xs = all.filter(function(r) { return (mvShow !== 'good' || r.both) && (mvList === '*' || r.sport === mvList); }), now = [];
+    all.forEach(function(r) { if (r.both && (mvList === '*' || r.sport === mvList)) (r.now || []).forEach(function(x) { var k = x.sp + x.game + x.bet + x.seg; if (!now.some(function(y) { return y.k === k; })) now.push({ k: k, r: x }); }); });
+    now.sort(function(a, b) { return (a.r.st || '') < (b.r.st || '') ? -1 : 1; });
+    var out = '<p class="sh-note">Every line move we track, the most units first. <b class="mv-t mv-g">Green</b> made money last season and this one. A gold number is the top 4 right now; it changes as games finish.</p>' +
+      '<div class="lb-cats">' + btn('data-mv-show', 'good', mvShow === 'good', 'Made money both seasons') + btn('data-mv-show', 'all', mvShow === 'all', 'Every move') + '</div>' +
+      '<div class="lb-cats">' + btn('data-mv-list', '*', mvList === '*', 'All sports') + Object.keys(MV_SP).filter(function(k) { return has[k]; }).map(function(k) { return btn('data-mv-list', k, mvList === k, MV_SP[k]); }).join('') + '</div>';
+    out += xs.length ? '<div class="sh-scroll"><table class="sh-tbl mv-all"><tr><th>Move</th><th>Both seasons</th><th>This season</th><th>Last season</th><th>Since Dec 29</th></tr>' + xs.map(function(r) {
+      return '<tr class="' + (r.both ? 'mv-g' : r.u < 0 ? 'mv-r' : '') + '"><td>' + (r.top ? '<span class="mv-n">' + r.top + '</span> ' : '') + '<b>' + (MV_SP[r.sport] || r.sport) + ' ' + (MV_SEG[r.seg] || r.seg) + ' ' + mvMk(r.sport, r.m) + (r.dir ? ', moving ' + r.dir : '') + '</b><br><span class="sh-note">' + mvDo(r) + (r.watch ? ' \u00b7 one of the first four' : '') + (r.few ? ' \u00b7 ' + (r.last ? 'few games' : 'one season only') : '') + '</span></td><td>' + shU(r.u) + '</td><td>' + mvRec(mvPick(r.this, r.do)) + '</td><td>' + mvRec(mvPick(r.last, r.do)) + '</td><td>' + mvRec(mvPick(r.new, r.do)) + '</td></tr>';
+    }).join('') + '</table></div>' : '<p class="lb-empty">No move here has made money in both seasons.</p>';
+    out += '<p class="sh-note">1 unit on every move at the closing line and the best price. A move needs 30 or more games in each season to turn green. We looked at about 90 of them, so some green is luck; "Since Dec 29" is the fair test.</p>';
+    out += '<h3 class="lb-h">On the board now <span>the green moves</span></h3>' + (now.length ? '<p class="sh-note">What to bet for each one. A line can still move before the start.</p><div class="lb-list">' + now.map(function(x) { return mvRow(Object.assign({ tag: MV_SP[x.r.sp], cls: 'mv-g' }, x.r)); }).join('') + '</div>' : '<p class="lb-empty">None of the green moves is on the board right now.</p>');
+    return out + '<details class="lb-det"><summary>The first four, picked Dec 28</summary>' + mvFour() + '</details>';
   }
   function mvFour() {
     var now = [], out = '<p class="sh-note">Four line moves that made money both last season and this one. They were picked on Dec 28 from about 190 combinations, so some of it is luck. Only the "Since Dec 29" column is a fair test.</p>';
@@ -3416,41 +3448,76 @@
     });
     return out;
   }
+  // every sport in one: each sport's newest season is "This season", the one before it "Last season"
+  function mvEvery(sp, ks) {
+    var d = { seasons: { 'This season': {}, 'Last season': {} }, days: {} }, put = function(o, k, a) { o[k] = o[k] ? mvSum([o[k], a]) : a; };
+    ks.forEach(function(k) {
+      Object.keys(sp[k].seasons).sort().slice(-2).reverse().forEach(function(s, i) { var o = d.seasons[i ? 'Last season' : 'This season']; Object.keys(sp[k].seasons[s]).forEach(function(m) { put(o, m, sp[k].seasons[s][m]); }); });
+      Object.keys(sp[k].days).forEach(function(x) { d.days[x] = d.days[x] || {}; Object.keys(sp[k].days[x]).forEach(function(m) { put(d.days[x], m, sp[k].days[x][m]); }); });
+    });
+    return d;
+  }
+  function mvCell(a) { return a && a[0] + a[1] >= 20 ? (a[3] > 0.5 ? ' class="mv-g"' : a[3] < -0.5 ? ' class="mv-r"' : '') : ''; }
   function mvRecords() {
-    var sp = mvDoc.sports || {}, ks = Object.keys(sp).filter(function(k) { return k !== 'ncaabase'; }); if (!sp[mvSport]) mvSport = ks[0];
-    var d = sp[mvSport], ss = Object.keys(d.seasons).sort().slice(-2).reverse(), days = Object.keys(d.days).sort().reverse(), all = {};
+    var sp = mvDoc.sports || {}, ks = Object.keys(sp).filter(function(k) { return k !== 'ncaabase'; }), every = mvSport === '*' || !sp[mvSport]; if (every) mvSport = '*';
+    var d = every ? mvEvery(sp, ks) : sp[mvSport], ss = every ? ['This season', 'Last season'] : Object.keys(d.seasons).sort().slice(-2).reverse(), days = Object.keys(d.days).sort().reverse(), all = {};
     ss.forEach(function(s) { Object.keys(d.seasons[s]).forEach(function(k) { all[k] = 1; }); });
     var sg = ['1q', '1p', '1i', 'f5', '1h', 'game'], mk = ['ats', 'total', 'ml'];
     var rows = Object.keys(all).sort(function(a, b) { a = a.split('|'); b = b.split('|'); return sg.indexOf(a[0]) - sg.indexOf(b[0]) || mk.indexOf(a[1]) - mk.indexOf(b[1]); });
     function since(k, n) { return mvSum(days.slice(0, n).map(function(x) { return d.days[x][k]; })); }
-    var out = '<div class="lb-cats">' + ks.map(function(k) { return '<button type="button" data-mv-sport="' + k + '" aria-pressed="' + (k === mvSport) + '">' + escHtml(MV_SP[k] || sp[k].label) + '</button>'; }).join('') + '</div>' +
+    var out = '<div class="lb-cats"><button type="button" data-mv-sport="*" aria-pressed="' + every + '">All sports</button>' + ks.map(function(k) { return '<button type="button" data-mv-sport="' + k + '" aria-pressed="' + (k === mvSport) + '">' + escHtml(MV_SP[k] || sp[k].label) + '</button>'; }).join('') + '</div>' +
       '<div class="lb-cats">' + [['follow', 'Follow the move'], ['fade', 'Fade the move']].map(function(w) { return '<button type="button" data-mv-way="' + w[0] + '" aria-pressed="' + (w[0] === mvWay) + '">' + w[1] + '</button>'; }).join('') + '</div>';
     var tot = function(o) { return mvWayOf(mvSum(Object.keys(o || {}).map(function(k) { return o[k]; }))); };
     out += '<div class="lb-tiles">' + [['Last game day', tot(d.days[days[0]])], ['Last 7 game days', mvWayOf(mvSum(days.slice(0, 7).map(function(x) { return mvSum(Object.keys(d.days[x]).map(function(k) { return d.days[x][k]; })); })))], [ss[0], tot(d.seasons[ss[0]])]].map(function(t) { return shTile(escHtml(t[0]), t[1]); }).join('') + '</div>';
+    if (every) out += '<div class="sh-scroll" style="margin-top:14px"><table class="sh-tbl"><tr><th>Sport</th><th>Last 7 game days</th><th>This season</th><th>Last season</th></tr>' + ks.map(function(k) {
+      var x = sp[k], sx = Object.keys(x.seasons).sort().reverse(), dx = Object.keys(x.days).sort().reverse().slice(0, 7), flat = function(o) { return mvSum(Object.keys(o || {}).map(function(m) { return o[m]; })); };
+      var c = [mvWayOf(mvSum(dx.map(function(y) { return flat(x.days[y]); }))), mvWayOf(flat(x.seasons[sx[0]])), mvWayOf(flat(x.seasons[sx[1]]))];
+      return '<tr><td><b>' + escHtml(MV_SP[k] || x.label) + '</b></td>' + c.map(function(a) { return '<td' + mvCell(a) + '>' + mvRec(a) + '</td>'; }).join('') + '</tr>'; }).join('') + '</table></div>';
     out += '<div class="sh-scroll" style="margin-top:14px"><table class="sh-tbl"><tr><th>Market</th><th>Last 7 game days</th>' + ss.map(function(s) { return '<th>' + escHtml(s) + '</th>'; }).join('') + '</tr>' + rows.map(function(k) {
-      var p = k.split('|'); return '<tr><td>' + (MV_SEG[p[0]] || p[0]) + ' ' + (p[1] === 'ats' && mvSport === 'nhl' ? 'Puck Line' : p[1] === 'ats' && mvSport === 'mlb' ? 'Run Line' : MV_MK[p[1]]) + '</td><td>' + mvRec(mvWayOf(since(k, 7))) + '</td>' + ss.map(function(s) { return '<td>' + mvRec(mvWayOf(d.seasons[s][k])) + '</td>'; }).join('') + '</tr>'; }).join('') + '</table></div>';
+      var p = k.split('|'); return '<tr><td>' + (MV_SEG[p[0]] || p[0]) + ' ' + (p[1] === 'ats' && mvSport === 'nhl' ? 'Puck Line' : p[1] === 'ats' && mvSport === 'mlb' ? 'Run Line' : MV_MK[p[1]]) + '</td><td' + mvCell(mvWayOf(since(k, 7))) + '>' + mvRec(mvWayOf(since(k, 7))) + '</td>' + ss.map(function(s) { var a = mvWayOf(d.seasons[s][k]); return '<td' + mvCell(a) + '>' + mvRec(a) + '</td>'; }).join('') + '</tr>'; }).join('') + '</table></div>';
     out += '<h3 class="lb-h">Day by day</h3><div class="sh-scroll"><table class="sh-tbl"><tr><th>Day</th><th>All</th><th>Spread</th><th>Total</th><th>Moneyline</th></tr>' + days.slice(0, 21).map(function(x) {
       var by = function(m) { return mvWayOf(mvSum(Object.keys(d.days[x]).filter(function(k) { return !m || k.split('|')[1] === m; }).map(function(k) { return d.days[x][k]; }))); };
       return '<tr><td>' + shLong(x, { weekday: 'short', month: 'short', day: 'numeric' }) + '</td><td>' + mvRec(by()) + '</td><td>' + mvRec(by('ats')) + '</td><td>' + mvRec(by('total')) + '</td><td>' + mvRec(by('ml')) + '</td></tr>'; }).join('') + '</table></div>';
-    return out + '<p class="sh-note">1 unit on every move, at the closing line and the best price. "Follow" bets the side the line moved toward; "Fade" bets the other side.</p>';
+    return out + '<p class="sh-note">1 unit on every move, at the closing line and the best price. "Follow" bets the side the line moved toward; "Fade" bets the other side. Green made money, red lost it (20 or more games).</p>';
+  }
+  // our picks by what the line did: green = bet it, red = fade it (both at the number on the board at the start)
+  function mvCall(k, at) {
+    var x = at[k], n = x ? x.now[0] + x.now[1] : 0; if (!n) return null;
+    var by = x.now[3] >= x.fade[3] ? 'bet' : 'fade', a = by === 'bet' ? x.now : x.fade;
+    if (a[3] < 2) return { cls: '', word: 'No edge', a: a, by: by, n: n };
+    return { cls: by === 'bet' ? 'mv-g' : 'mv-r', word: by === 'bet' ? 'Bet our pick' : 'Fade our pick', a: a, by: by, n: n };
   }
   function mvPicks() {
-    var p = mvDoc.picks || {}, s = p.split || {}, tile = function(n, k) { return shTile(n, s[k] || [0, 0, 0, 0]); };
+    var p = mvDoc.picks || {}, s = p.split || {}, at = p.at || {};
+    var tile = function(n, k) {
+      var c = mvCall(k, at), t = s[k] || [0, 0, 0, 0], m = t[0] + t[1];
+      return '<div class="lb-tile ' + (c ? c.cls : '') + '"><span>' + n + '</span><b>' + (m ? Math.round(100 * t[0] / m) + '%' : '-') + '</b><em>' + (m ? t[0] + '-' + t[1] + ' \u00b7 ' + shU(t[3]) : 'No plays') + '</em>' +
+        (c && c.cls ? '<div class="mv-do"><strong>' + c.word + '</strong> ' + (c.by === 'fade' ? 'The other side: ' : 'At the last line: ') + mvRec(c.a) + (c.n < 40 ? '<br>Small sample' : '') + '</div>' : m ? '<div class="mv-do"><strong>No edge</strong></div>' : '') + '</div>';
+    };
+    var row = function(r) {
+      var c = (r.four && mvCall(r.four, at)) || mvCall(r.mv, at), f = r.fade || {};
+      if (!c || !c.cls) return mvRow(r);
+      return mvRow(c.by === 'fade' && f.bet ? Object.assign({}, r, { cls: 'mv-r', tag: 'Fade', bet: f.bet, price: f.price, sub: 'Our pick was ' + escHtml(r.pick || '') }) : Object.assign({}, r, { cls: c.cls, tag: c.by === 'bet' ? 'Bet' : 'Fade' }));
+    };
     var four = (p.open || []).filter(function(r) { return r.four; }), rest = (p.open || []).filter(function(r) { return !r.four; });
-    var grp = function(t, xs) { return xs.length ? '<h3 class="lb-h">' + t + '</h3><div class="lb-list">' + xs.map(mvRow).join('') + '</div>' : ''; };
-    return '<p class="sh-note">Our graded picks since ' + (p.from ? shLong(p.from, { month: 'short', day: 'numeric' }) : 'the start') + ', by where the line went from the open to the start of the game.</p><div class="lb-tiles">' + tile('Moved with us', 'with') + tile('No real move', 'none') + tile('Moved against us', 'against') + '</div>' +
-      '<h3 class="lb-h">Our picks and the four</h3><div class="lb-tiles lb-two">' + tile('Pick fits the move', 'fits') + tile('Pick goes against it', 'opposite') + '</div>' +
+    var grp = function(t, xs, fn) { return xs.length ? '<h3 class="lb-h">' + t + '</h3><div class="lb-list">' + xs.map(fn || row).join('') + '</div>' : ''; };
+    var by = p.sports || {}, cell = function(x, k) { return !x ? '<td>-</td>' : '<td' + mvCell(x[k]) + '>' + mvRec(x[k]) + '</td>'; };
+    var bs = Object.keys(MV_SP).filter(function(k) { return by[k]; });
+    return '<p class="sh-note">Our graded picks since ' + (p.from ? shLong(p.from, { month: 'short', day: 'numeric' }) : 'the start') + ', by where the line went from the open to the start of the game. <b class="mv-t mv-g">Green</b> is one to bet, <b class="mv-t mv-r">red</b> is one to fade.</p><div class="lb-tiles">' + tile('Moved with us', 'with') + tile('No real move', 'none') + tile('Moved against us', 'against') + '</div>' +
+      '<h3 class="lb-h">Our picks and the first four</h3><div class="lb-tiles lb-two">' + tile('Pick fits the move', 'fits') + tile('Pick goes against it', 'opposite') + '</div>' +
+      '<p class="sh-note">The big number is our pick at the line we posted. "The other side" is graded at the last line and best price, the number you could still get, so it isn\u2019t always the exact opposite.</p>' +
+      (bs.length ? '<h3 class="lb-h">By sport</h3><div class="sh-scroll"><table class="sh-tbl"><tr><th>Sport</th><th>Moved with us: our pick</th><th>Moved against us: our pick</th><th>Moved against us: the other side</th></tr>' + bs.map(function(k) { return '<tr><td><b>' + MV_SP[k] + '</b></td>' + cell(by[k].with, 'pick') + cell(by[k].against, 'pick') + cell(by[k].against, 'fade') + '</tr>'; }).join('') + '</table></div>' : '') +
       grp('Today: fits one of the four', four.filter(function(r) { return r.four === 'fits'; })) + grp('Today: goes against one of the four', four.filter(function(r) { return r.four === 'opposite'; })) +
       grp('Today: line moved with us', rest.filter(function(r) { return r.mv === 'with'; })) + grp('Today: line moved against us', rest.filter(function(r) { return r.mv === 'against'; })) +
       ((p.open || []).length ? '' : '<h3 class="lb-h">Today</h3><p class="lb-empty">No line on today\u2019s picks has moved enough to count yet.</p>') +
-      grp('Past picks that met one of the four', (p.four || []).slice(0, 20)) + '<p class="sh-note">Tracked only. Nothing here changes which picks go on the site.</p>';
+      grp('Past picks that met one of the four', (p.four || []).slice(0, 20), mvRow) + '<p class="sh-note">Tracked only. Nothing here changes which picks go on the site.</p>';
   }
   function mvRender() {
     document.getElementById('mvTabs').innerHTML = MV_TABS.map(function(t) { return '<button type="button" data-mv-tab="' + t[0] + '" aria-pressed="' + (t[0] === mvTab) + '">' + t[1] + '</button>'; }).join('');
     var b = document.getElementById('mvBody');
     if (!mvDoc) { b.innerHTML = '<p class="lb-empty">Loading\u2026</p>'; return; }
     if (mvDoc.missing || !mvDoc.signals) { b.innerHTML = '<p class="lb-empty">Nothing here yet. The next refresh fills it in.</p>'; return; }
-    b.innerHTML = mvTab === 'four' ? mvFour() : mvTab === 'records' ? mvRecords() : mvPicks();
+    b.innerHTML = mvTab === 'four' ? mvAll() : mvTab === 'records' ? mvRecords() : mvPicks();
   }
   function mvLoad() {
     var st = document.getElementById('mvStatus'); mvDoc = null; mvRender();
@@ -3463,6 +3530,8 @@
   document.getElementById('movesView').addEventListener('click', function(e) {
     var t = e.target.closest('[data-mv-tab]'); if (t) { mvTab = t.getAttribute('data-mv-tab'); mvRender(); return; }
     var s = e.target.closest('[data-mv-sport]'); if (s) { mvSport = s.getAttribute('data-mv-sport'); mvRender(); return; }
+    var sh = e.target.closest('[data-mv-show]'); if (sh) { mvShow = sh.getAttribute('data-mv-show'); mvRender(); return; }
+    var li = e.target.closest('[data-mv-list]'); if (li) { mvList = li.getAttribute('data-mv-list'); mvRender(); return; }
     var w = e.target.closest('[data-mv-way]'); if (w) { mvWay = w.getAttribute('data-mv-way'); mvRender(); }
   });
 

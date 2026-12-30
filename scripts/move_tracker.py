@@ -7,6 +7,9 @@ Every move that clears the site's bar (linecheck.qualifies) in every finished ga
   - the four (SIGNALS): the moves that made money in both seasons when they were picked on Dec 28, from about 190 cuts,
     so some of it is luck. `new` counts only games from SINCE on, the ones nobody had seen when they were picked;
   - today's games (football: this week's) where one of the four is on right now;
+  - every move (Chris, Dec 30: "I'd like to see all the line moves... some of them will go into the top 4 and some won't"):
+    `all`, one row per sport, segment and market (totals also Up only / Down only), the way that made money (follow or fade),
+    each season, since SINCE, and the games on the board now for the ones up in both seasons;
   - our picks: with the move, against it, no move, and the ones that fit or go against one of the four.
 
 Written to premium/second_half/linemoves.json (the private repo; admin's Line Moves tab reads it through the Worker's
@@ -38,6 +41,8 @@ SIGNALS = [
 CALENDAR = {'mlb', 'wnba', 'ncaabase'}   # a season inside one calendar year
 MARKETS = ('ats', 'total', 'ml')
 WEEKLY = {'nfl', 'ncaaf'}
+MIN_SEASON = 30   # a move needs this many decided games in each season to be ranked
+TOP = 4
 
 
 def season(key, d):
@@ -114,10 +119,47 @@ def side_of(sel):
     return 1 if sel in ('home', 'over', 'hi') else -1 if sel in ('away', 'under', 'lo') else 0
 
 
-def picks_block(index, log):
-    """Our graded picks by what the line did from the open to the close, and against the four."""
+def ranked(tally, now_rows, newest):
+    """Every move with games in it, best first: the ones up in both seasons, then the rest by units. `newest`: {sport: its
+    newest season}. Only the best row of a market takes a top-4 place (a total and its Down only are one move)."""
+    out = []
+    for (key, seg, m, way), t in tally.items():
+        ss = sorted(t['s'], reverse=True)[:2]
+        this, last = t['s'][ss[0]], (t['s'][ss[1]] if len(ss) > 1 else None)
+        if ss[0] != newest.get(key):
+            continue
+        tot = [this[3] + (last[3] if last else 0), this[4] + (last[4] if last else 0)]
+        follow = tot[0] >= tot[1]
+        i = 3 if follow else 4
+        enough = last is not None and min(this[0] + this[1], last[0] + last[1]) >= MIN_SEASON
+        out.append({'sport': key, 'seg': seg, 'm': m, 'dir': way, 'do': 'follow' if follow else 'fade', 'labels': ss,
+                    'this': this, 'last': last, 'new': t['new'], 'u': round(tot[0] if follow else tot[1], 2),
+                    'both': bool(enough and this[i] > 0 and last[i] > 0), 'few': not enough,
+                    'watch': any(x[1:4] == (key, seg, m) and {None: '', 1: 'up', -1: 'down'}[x[5]] == way for x in SIGNALS)})
+    out.sort(key=lambda r: (not r['both'], r['few'], -r['u']))
+    seen, n = set(), 0
+    for r in out:
+        k = (r['sport'], r['seg'], r['m'])
+        if r['both'] and k not in seen and n < TOP:
+            n += 1
+            r['top'] = n
+        seen.add(k)
+        if r['both']:
+            side = 1 if r['do'] == 'follow' else -1
+            r['now'] = [row(side) for d, row in now_rows.get(k, []) if r['dir'] in ('', 'up' if d > 0 else 'down')]
+    return out
+
+
+def picks_block(index, log, names_for=None):
+    """Our graded picks by what the line did from the open to the close, and against the four. `now` / `fade`: the same
+    picks bet at the closing number instead (what's on the board right before the start), and the other side of them."""
     split = {k: [0, 0, 0, 0.0] for k in ('with', 'none', 'against', 'fits', 'opposite')}
-    rows, today = [], []
+    at = {k: {'now': [0, 0, 0, 0.0], 'fade': [0, 0, 0, 0.0]} for k in ('with', 'against', 'fits', 'opposite')}
+    sport_rows, rows, today = {}, [], []
+
+    def count(t, res, u):
+        t[{'W': 0, 'L': 1, 'P': 2}[res]] += 1
+        t[3] = round(t[3] + u, 2)
     for p in log:
         m = {'spread': 'ats'}.get(p.get('mkt'), p.get('mkt'))
         side = side_of(p.get('sel'))
@@ -140,12 +182,25 @@ def picks_block(index, log):
                 if k:
                     split[k][{'W': 0, 'L': 1, 'P': 2}[res]] += 1
                     split[k][3] = round(split[k][3] + u, 2)
+            r = L.grade(m, x, (g.get('score') or {}).get(p['seg'])) if d else None
+            if r:
+                best = linecheck._merge(g, 'best', p['seg'])
+                mine = r if d == side else flip(r)
+                for k in (lab, four):
+                    if k:
+                        count(at[k]['now'], mine, unit(mine, price(best, m, side > 0)))
+                        count(at[k]['fade'], flip(mine), unit(flip(mine), price(best, m, side < 0)))
+                by = sport_rows.setdefault(p['sport'], {}).setdefault(lab, {'pick': [0, 0, 0, 0.0], 'fade': [0, 0, 0, 0.0]})
+                count(by['pick'], res, u)
+                count(by['fade'], flip(mine), unit(flip(mine), price(best, m, side < 0)))
             if four:
                 rows.append(dict(row, res=res, u=round(u, 2)))
         elif d:
+            best, nm = linecheck._merge(g, 'best', p['seg']), (names_for(p['sport']) if names_for else {})
+            row['fade'] = {'bet': bet_words(g, m, -side, x, nm), 'price': price(best, m, side < 0)}
             today.append(row)
     rows.sort(key=lambda r: r['d'], reverse=True)
-    return {'split': split, 'four': rows[:60], 'open': sorted(today, key=lambda r: (r['four'] is None, r['st'] or ''))}
+    return {'split': split, 'at': at, 'sports': sport_rows, 'four': rows[:60], 'open': sorted(today, key=lambda r: (r['four'] is None, r['st'] or ''))}
 
 
 def build(now=None, write=True):
@@ -156,6 +211,12 @@ def build(now=None, write=True):
     import picks_v2
     log = (picks_v2.read_json(picks_v2.log_path(), {}) or {}).get('picks') or {}
     log = list(log.values()) if isinstance(log, dict) else log
+    tally, ahead_rows, newest, name_cache = {}, {}, {}, {}
+
+    def names_for(key):
+        if key not in name_cache:
+            name_cache[key] = names_of(next(x['slug'] for x in sports.SPORTS if x['key'] == key))
+        return name_cache[key]
     ours = {(p['sport'], p['date']) for p in log}   # only these days' games stay in memory
     index = {}
     for sp in sports.SPORTS:
@@ -190,6 +251,19 @@ def build(now=None, write=True):
                         uf, ua = unit(r, price(best, m, x['d'] > 0)), unit(flip(r), price(best, m, x['d'] < 0))
                         add(recs.setdefault(s, {}).setdefault(f'{seg}|{m}', [0, 0, 0, 0.0, 0.0]), r, uf, ua)
                         add(days.setdefault(d, {}).setdefault(f'{seg}|{m}', [0, 0, 0, 0.0, 0.0]), r, uf, ua)
+                        newest[key] = max(newest.get(key, ''), s)
+                        for way in ('',) + ((('up' if x['d'] > 0 else 'down'),) if m == 'total' else ()):
+                            t = tally.setdefault((key, seg, m, way), {'s': {}, 'new': [0, 0, 0, 0.0, 0.0]})
+                            add(t['s'].setdefault(s, [0, 0, 0, 0.0, 0.0]), r, uf, ua)
+                            if d >= SINCE:
+                                add(t['new'], r, uf, ua)
+                    else:
+                        def mk(way, d=d, g=g, seg=seg, m=m, x=x, best=best, key=key):
+                            nm, side = names_for(key), way * (1 if x['d'] > 0 else -1)
+                            return {'d': d, 'st': g.get('start'), 'game': f"{nm.get(g['away'], g['away'].upper())} @ {nm.get(g['home'], g['home'].upper())}",
+                                    'bet': bet_words(g, m, side, x, nm), 'price': price(best, m, side > 0), 'o': x['o'], 'n': x['n'],
+                                    'kind': x['kind'], 'tot': int(m == 'total'), 'seg': seg, 'sp': key}
+                        ahead_rows.setdefault((key, seg, m), []).append((x['d'], mk))
                     if not hit:
                         continue
                     if names is None:
@@ -215,7 +289,8 @@ def build(now=None, write=True):
         t['log'] = [r for r in sorted(t['log'], key=lambda r: (r['d'], r['st'] or ''), reverse=True) if season(t['sport'], r['d']) == cur[k]][:80]
         t['now'].sort(key=lambda r: r['st'] or '')
         out['signals'].append(t)
-    out['picks'] = picks_block(index, log)
+    out['all'] = ranked(tally, ahead_rows, newest)
+    out['picks'] = picks_block(index, log, names_for)
     out['picks']['from'] = min((p['date'] for p in log if p.get('date')), default=None)
     if write:
         os.makedirs(os.path.dirname(OUT), exist_ok=True)
