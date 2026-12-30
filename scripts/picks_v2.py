@@ -41,7 +41,8 @@ E4 on 1P markets; MLB waits for its odds feed.
 Tiers: A net 6+, B 4-5; at most 2 per game and 12 per sport per day.
 
 The log (picks_log_v2.json) keeps every pick at its posted line and price;
-a posted pick is never withdrawn; it is graded at that price once its
+a posted pick is never withdrawn (its reasons and records keep up until the
+game starts; nothing posts until last night's games are final); it is graded at that price once its
 segment is final, with the closing price and CLV saved.
 
   python3 scripts/picks_v2.py dry [YYYY-MM-DD]     today's picks, printed, nothing saved
@@ -1072,9 +1073,40 @@ def live_sports(R, now):
     return out
 
 
+STUCK = timedelta(hours=12)   # a game still not final this long after its start never holds the picks
+
+
+def held(season, g, d, now):
+    """True while last night isn't over (Chris, Dec 30: a pick posted at midnight said "SEA 13 straight" while Seattle was
+    still playing the game that ended it). Daily sports: every earlier day's game in the sport is final first, so the team,
+    league and Due numbers are all complete. Football posts days ahead: both teams' earlier games are final first."""
+    teams = {g['away'], g['home']}
+    for h in season.games:
+        if h['_d'] >= d or h.get('state') == 'final':
+            continue
+        if season.weekly and not teams & {h['away'], h['home']}:
+            continue
+        if now - datetime.fromisoformat(h['start'].replace('Z', '+00:00')) < STUCK:
+            return True
+    return False
+
+
+# what a pick says, never what it is: the bet, its line, price and posted time stay as posted
+WORDS = ('tier', 'net', 'for', 'against', 'tags', 'align', 'agree', 'lines', 'says', 'other', 'evidence', 'evidence_against')
+
+
+def freshen(q, p):
+    """A posted pick still to start gets today's reasons and records (Chris, Dec 30): a football pick posted days ahead, or
+    one from before a late game ended, never shows an old streak."""
+    changed = [k for k in WORDS if k in p and q.get(k) != p[k]]
+    for k in changed:
+        q[k] = p[k]
+    return bool(changed)
+
+
 def todays_picks(now, R=None):
     """[pick] that qualify now on games still to start (daily sports today,
-    football the next 7 days), before the caps."""
+    football the next 7 days), before the caps. None until last night is final (held)."""
     R = R or rules()
     out = []
     for sp in live_sports(R, now):
@@ -1082,13 +1114,14 @@ def todays_picks(now, R=None):
         season = Season(sp, doc)
         today = now.astimezone(ET).date()
         days = [(today + timedelta(days=i)).isoformat() for i in range(7 if season.weekly else 1)]
-        days = [d for d in days if any(g['_d'] == d and not started(g, now) for g in season.games)]
+        ready = {d: [g for g in season.games if g['_d'] == d and not started(g, now) and not held(season, g, d, now)] for d in days}
+        days = [d for d in days if ready[d]]
         if not days:
             continue
         node = run_node(sp, data_path(sp), tt_markets(sp), days)
         lg = League(sp, doc)
         for d in days:
-            games = [g for g in season.games if g['_d'] == d and not started(g, now)]
+            games = ready[d]
             snap = season.snap(d)
             cards = lg.cards([g['id'] for g in games])
             for p in evaluate(season, games, d, snap, node.get(d) or {}, cards, R, now=now, live=True):
@@ -1105,11 +1138,11 @@ def update(now=None):
     log = read_json(log_path(), None) or {'v': 2, 'picks': {}}
     taken = list(log['picks'].values())
     today = todays_picks(now, R)
-    # a pick posted before its story was written (Dec 1) gets its reasons once, the pick unchanged
+    # a posted pick's reasons and records keep up until its game starts; the bet itself never changes
     for p in today:
         q = log['picks'].get(p['id'])
-        if q and not q.get('says') and p.get('says'):
-            q['says'], q['other'] = p['says'], p.get('other')
+        if q and q.get('status') in ('pending', None):
+            freshen(q, p)
     fresh = cap([p for p in today if p['id'] not in log['picks']], R, taken)
     for p in fresh:
         p['status'] = 'pending'

@@ -276,6 +276,37 @@ class AllDayTest(unittest.TestCase):
         self.assertEqual(picks_pages.narratives(p), ['Under', 'Hot', 'Rider'])   # Spot dropped; 3, so not Stacked
 
 
+class LateGamesTest(unittest.TestCase):
+    """Chris, Dec 30: a midnight pick said "SEA 13 straight" while Seattle was playing the game that ended it."""
+    NOW = P.datetime(2026, 12, 30, 5, 6, tzinfo=P.timezone.utc)   # 12:06 AM ET
+
+    def season(self, state, weekly=False, start='2026-12-30T02:40:00Z', team='SEA'):
+        s = P.Season.__new__(P.Season)
+        s.weekly = weekly
+        s.games = [{'id': 1, 'away': 'PHI', 'home': team, 'start': start, 'state': state, '_d': '2026-12-29'}]
+        return s
+
+    TONIGHT = {'id': 2, 'away': 'SEA', 'home': 'VAN', 'start': '2026-12-31T02:30:00Z', 'state': 'pre', '_d': '2026-12-30'}
+
+    def test_waits_for_last_night(self):
+        self.assertTrue(P.held(self.season('in'), self.TONIGHT, '2026-12-30', self.NOW))
+        self.assertFalse(P.held(self.season('final'), self.TONIGHT, '2026-12-30', self.NOW))
+
+    def test_daily_sports_wait_for_the_whole_night_football_for_its_teams(self):
+        self.assertTrue(P.held(self.season('in', team='ANH'), self.TONIGHT, '2026-12-30', self.NOW))
+        self.assertFalse(P.held(self.season('in', weekly=True, team='ANH'), self.TONIGHT, '2026-12-30', self.NOW))
+        self.assertTrue(P.held(self.season('pre', weekly=True, start='2026-12-31T18:00:00Z'), self.TONIGHT, '2026-12-30', self.NOW))
+
+    def test_a_stuck_game_never_holds_the_picks(self):
+        self.assertFalse(P.held(self.season('in', start='2026-12-29T00:00:00Z'), self.TONIGHT, '2026-12-30', self.NOW))
+
+    def test_reasons_keep_up_the_bet_stays(self):
+        q = {'pick': '1P Over 1.5', 'line': 1.5, 'price': -145, 'posted': 'x', 'net': 9, 'says': ['SEA 13 straight']}
+        self.assertTrue(P.freshen(q, {'pick': '1P Over 2', 'line': 2, 'price': -140, 'posted': 'y', 'net': 7, 'says': ['SEA 29 of 37']}))
+        self.assertEqual((q['pick'], q['line'], q['price'], q['posted']), ('1P Over 1.5', 1.5, -145, 'x'))
+        self.assertEqual((q['net'], q['says']), (7, ['SEA 29 of 37']))
+
+
 class PublicLogTest(__import__('unittest').TestCase):
     """Premium lockdown (Dec 11): a pick joins the public record once its game starts."""
     def test_unstarted_picks_stay_private(self):
