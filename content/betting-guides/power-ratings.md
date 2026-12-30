@@ -7,7 +7,7 @@ A power rating is one number that says how good a team is right now. Put two of 
 
 ## What is a power rating?
 
-At Run To Your Bets, 100 is an average team. A 105 is 5 points better than average. A 97 is 3 points worse. It works the same way in every sport we rate.
+At Run To Your Bets, 100 is the baseline, right in the middle of the league. A 105 is 5 points better than that. A 97 is 3 points worse. It works the same way in every sport we rate.
 
 A ranking only tells you who's first and who's second. A rating tells you how far apart they are, and that's what a spread is.
 
@@ -46,7 +46,7 @@ Half of a team's rating is **how good the books think it is**. We get that from 
 
 The other half is **how good it's really been**. We get that from the final scores and who the team played. Beating a good team by 10 counts for more than beating a bad one by 10, and a blowout only counts for so much.
 
-Recent games count more than old ones, and the ratings update after every game.
+Recent games count more than old ones, and the ratings update every day.
 
 We tested it on past seasons. Using both halves came closer to the final score than using either one alone. The closing line was still better than our number.
 
@@ -66,7 +66,7 @@ It isn't automatic money. By the time it's easy to see, the books usually see it
 ## FAQ
 
 ### What is a good power rating?
-Anything over 100 is better than an average team. The best teams in the league are usually well over 105, and the worst are well under 95.
+Anything over 100 is better than the middle of the league. The best teams in the league are usually well over 105, and the worst are well under 95.
 
 ### Are power ratings and power rankings the same thing?
 No. Power rankings put teams in order. Power ratings give each team a number you can turn into a point spread.
@@ -79,7 +79,7 @@ Yes. Ratings are the starting point for a line. Oddsmakers adjust it for injurie
 
 ## Where to go next
 
-- [Power ratings](/power-ratings/): every team, updated after every game
+- [Power ratings](/power-ratings/): every team, updated every day
 - [NBA power ratings](/nba/power-ratings/) · [NFL power ratings](/nfl/power-ratings/)
 - [Make your own line](/betting-tools/make-your-own-line/): move the ratings and see your number
 - [Spread explained](/betting-guides/spread/) · [Totals explained](/betting-guides/totals/)

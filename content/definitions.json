@@ -3807,7 +3807,7 @@
     "nba",
     "nfl"
    ],
-   "short": "One number that says how good a team is right now, in points. At Run To Your Bets 100 is an average team, and the gap between two teams is the point spread on a neutral site.",
+   "short": "One number that says how good a team is right now, in points. At Run To Your Bets 100 is the baseline, and the gap between two teams is the point spread on a neutral site.",
    "long": "",
    "status": "live",
    "edited": "2026-12-29"

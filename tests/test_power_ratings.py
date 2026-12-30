@@ -54,6 +54,20 @@ class PowerRatingsTest(unittest.TestCase):
             self.assertNotIn('RTYB', re.sub(r'<[^>]+>', ' ', body))
             self.assertNotIn('nan', re.sub(r'<[^>]+>', ' ', body))
 
+    def test_a_game_stays_up_after_it_ends(self):
+        # Chris, Dec 29: "the logic shouldn't take down the games after they start"
+        from datetime import datetime, timezone
+        for k in P.KEYS:
+            doc = P.load(k)
+            if not doc:
+                continue
+            d = doc['last']   # that night, just before midnight ET
+            old = P.load(k, datetime(d.year, d.month, d.day, 23, 50, tzinfo=P.front.ET).astimezone(timezone.utc))
+            if old:
+                self.assertIn('Final:', P.tonight(k, old, P.sport(k), '../'))
+                self.assertLess(old['last'], d)   # and its result doesn't move the ratings until morning
+            P._CACHE.clear()
+
     def test_notes_are_for_real_teams(self):
         for k in P.KEYS:
             doc = P.load(k)
