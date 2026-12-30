@@ -29149,13 +29149,14 @@
    "sel": "lo",
    "sport": "ncaab",
    "start": "2026-12-29T22:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Hot",
     "Home Cooking"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.8333
   },
   "ncaab|401921758|1h|ats|home": {
    "against": 0,
@@ -33567,6 +33568,109 @@
    ],
    "tier": "B",
    "units": 0.8696
+  },
+  "ncaab|401925082|1h|ats|away": {
+   "against": 0,
+   "agree": 3,
+   "align": "Aligned",
+   "away": "northwestern-state-demons",
+   "close": {
+    "line": 4.5,
+    "price": -105
+   },
+   "clv": 0.0244,
+   "clv_line": -2.0,
+   "date": "2026-12-29",
+   "evidence": [
+    "E1",
+    "E4",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401925082",
+   "home": "stephen-f-austin-lumberjacks",
+   "id": "ncaab|401925082|1h|ats|away",
+   "line": 2.5,
+   "lines": [
+    "NWST 1H ats, season badge 82% (9-2) +6.30u",
+    "NWST 1H ats, 9 straight W",
+    "NWST 1H ats, Last 10 90% (9-1) +7.30u"
+   ],
+   "mkt": "ats",
+   "net": 5,
+   "other": null,
+   "pick": "NWST 1H Spread +2.5",
+   "posted": "2026-12-29T05:06Z",
+   "price": 105,
+   "says": [
+    "NWST has covered the 1st-half spread in 9 of 11 this season (82%).",
+    "NWST has covered 9 straight 1st-half spreads.",
+    "NWST has covered the 1st-half spread in 9 of its last 10 (90%)."
+   ],
+   "seg": "1h",
+   "sel": "away",
+   "sport": "ncaab",
+   "start": "2026-12-30T00:30Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "ncaab|401925082|game|total|hi": {
+   "against": 0,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "northwestern-state-demons",
+   "close": {
+    "line": 137.5,
+    "price": -105
+   },
+   "clv": -0.0116,
+   "clv_line": -1.0,
+   "date": "2026-12-29",
+   "evidence": [
+    "E1",
+    "E5",
+    "E3",
+    "E8"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "401925082",
+   "home": "stephen-f-austin-lumberjacks",
+   "id": "ncaab|401925082|game|total|hi",
+   "line": 138.5,
+   "lines": [
+    "SFA GAME total, season badge 73% (8-3) +4.40u",
+    "League: Over: conference games 59% (103-73) +22.99u",
+    "SFA GAME total, Last 10 70% (7-3) +3.49u"
+   ],
+   "mkt": "total",
+   "net": 6,
+   "other": null,
+   "pick": "Game Over 138.5",
+   "posted": "2026-12-29T05:06Z",
+   "price": -110,
+   "says": [
+    "SFA has gone Over in 8 of 11 this season (73%).",
+    "League trend: conference games have gone Over, 103-73 (59%) this season.",
+    "SFA has gone Over in 7 of its last 10 (70%).",
+    "Season scoring averages project 147.7, against a total of 138.5."
+   ],
+   "seg": "game",
+   "sel": "hi",
+   "sport": "ncaab",
+   "start": "2026-12-30T00:30Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Hot"
+   ],
+   "tier": "A"
   },
   "ncaab|401925093|game|total|hi": {
    "against": 0,

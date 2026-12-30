@@ -1,22 +1,22 @@
 {
- "fetched": "2026-12-29T23:55Z",
+ "fetched": "2026-12-30T00:24Z",
  "days": {
   "2026-12-29": [
    {
-    "away": "NSH",
-    "home": "TB",
+    "away": "CBJ",
+    "home": "MTL",
     "start": "2026-12-30T00:00:00.000Z",
     "ag": {
-     "name": "Juuse Saros",
+     "name": "Jet Greaves",
      "status": "confirmed",
-     "news": "Saros led the Predators onto the ice for warmups.",
-     "src": "Brooks Bratten"
+     "news": "Greaves will start in Montreal on Tuesday.",
+     "src": "Dave Maetzold"
     },
     "hg": {
-     "name": "Dennis Hildeby",
+     "name": "Jakub Dobes",
      "status": "confirmed",
-     "news": "Hildeby will start vs. Nashville on Tuesday.",
-     "src": "Eduardo Encina"
+     "news": "Dobes will start vs. Columbus on Tuesday.",
+     "src": "Eric Engels"
     }
    },
    {
@@ -37,20 +37,20 @@
     }
    },
    {
-    "away": "CBJ",
-    "home": "MTL",
+    "away": "NSH",
+    "home": "TB",
     "start": "2026-12-30T00:00:00.000Z",
     "ag": {
-     "name": "Jet Greaves",
+     "name": "Juuse Saros",
      "status": "confirmed",
-     "news": "Greaves will start in Montreal on Tuesday.",
-     "src": "Dave Maetzold"
+     "news": "Saros led the Predators onto the ice for warmups.",
+     "src": "Brooks Bratten"
     },
     "hg": {
-     "name": "Jakub Dobes",
+     "name": "Dennis Hildeby",
      "status": "confirmed",
-     "news": "Dobes will start vs. Columbus on Tuesday.",
-     "src": "Eric Engels"
+     "news": "Hildeby will start vs. Nashville on Tuesday.",
+     "src": "Eduardo Encina"
     }
    },
    {

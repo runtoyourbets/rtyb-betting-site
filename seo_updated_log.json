@@ -8,16 +8,16 @@
   "updated": "2026-12-29T05:07:21Z"
  },
  "ncaab": {
-  "hash": "cec25dadf79c7ddb33899ce7e1b6f03d81dd781a",
-  "updated": "2026-12-30T00:11:30Z"
+  "hash": "9ec035f3d0f658f05b3eedb931b19e47f4676d8d",
+  "updated": "2026-12-30T00:38:23Z"
  },
  "ncaabase": {
   "hash": "581654529239b00b2aba2b63602a8dd492890eb9",
   "updated": "2026-12-11T22:09:32Z"
  },
  "ncaaf": {
-  "hash": "9eb7a313f75c6e845ddf0844bd581a4063c92d15",
-  "updated": "2026-12-29T23:47:42Z"
+  "hash": "ee482a7273ec6c73159aad5a6e9958553ac169f5",
+  "updated": "2026-12-30T00:38:23Z"
  },
  "nfl": {
   "hash": "9a773d2f09fd5ebf458ed000138f34dd5fb59965",
@@ -29,8 +29,8 @@
  },
  "pages": {
   "/": {
-   "hash": "31d93f0c8c2fc55c47d2638ea9de5528706aa82b",
-   "updated": "2026-12-30T00:11:30Z"
+   "hash": "bd3ea3029b1b998fb6d7b3b9d948db337d406693",
+   "updated": "2026-12-30T00:38:23Z"
   },
   "college-baseball/": {
    "hash": "8e176a1ba4c69c4c05b8fc4616a8090ea2f2e023",
@@ -45,20 +45,20 @@
    "updated": "2026-12-30T00:11:30Z"
   },
   "college-basketball/": {
-   "hash": "e816e21138dc35ffac34153ccd272c9970009f97",
-   "updated": "2026-12-30T00:11:30Z"
+   "hash": "6ca3f6ceca261ac3f3062f9d71fa9d081ceda285",
+   "updated": "2026-12-30T00:38:23Z"
   },
   "college-basketball/parlays/": {
-   "hash": "23873a860fb03baa61f7fe14144559cfd295dd0e",
-   "updated": "2026-12-30T00:11:30Z"
+   "hash": "4b9014b279d453f71ca9263f358f743f4b2c0716",
+   "updated": "2026-12-30T00:38:23Z"
   },
   "college-basketball/picks/": {
-   "hash": "5e7eae8caa855da203fe0aaca25b3aa3a16a21df",
-   "updated": "2026-12-30T00:11:30Z"
+   "hash": "dac72eb607c5d5e48f645bbfd19753dd48e3677c",
+   "updated": "2026-12-30T00:38:23Z"
   },
   "college-football/": {
-   "hash": "20eea3c645db3eaac4db9a84cece62b3ba68557e",
-   "updated": "2026-12-30T00:11:30Z"
+   "hash": "eeadfd5a7369db06846c737d901128172708a526",
+   "updated": "2026-12-30T00:38:23Z"
   },
   "college-football/parlays/": {
    "hash": "e4ad9212891c035c49d088018d37b148fdc88081",
@@ -81,20 +81,20 @@
    "updated": "2026-12-30T00:11:30Z"
   },
   "nba/": {
-   "hash": "04b051b6a24b7c0805044dec59694cee4ab9a7df",
-   "updated": "2026-12-30T00:11:30Z"
+   "hash": "24c185915e9a49bde0c2624262195abef39820f7",
+   "updated": "2026-12-30T00:38:23Z"
   },
   "nba/parlays/": {
-   "hash": "01a779e6d9f25a34c8c493f48fcc17181be86aef",
-   "updated": "2026-12-30T00:11:30Z"
+   "hash": "041302e5a96d6e3702933787114a25cf19701189",
+   "updated": "2026-12-30T00:38:23Z"
   },
   "nba/picks/": {
-   "hash": "8eb2490f334ce311de491f4cbdd8fef48f5109f0",
-   "updated": "2026-12-30T00:11:30Z"
+   "hash": "2d46b17466e3c85b50f2ebe207836f7d0108c0da",
+   "updated": "2026-12-30T00:38:23Z"
   },
   "nfl/": {
-   "hash": "a791a3d37e71262b87e4da77b59d62f82f56db1b",
-   "updated": "2026-12-30T00:11:30Z"
+   "hash": "8651554c420a2cb009f4bfef182352644d004d62",
+   "updated": "2026-12-30T00:38:23Z"
   },
   "nfl/parlays/": {
    "hash": "7ba9dc08ac2defd65fd527762d46c2d0824088c0",
@@ -105,8 +105,8 @@
    "updated": "2026-12-30T00:11:30Z"
   },
   "nhl/": {
-   "hash": "0bb59b3dc36f1275527c40d051c5b1533cd7cba4",
-   "updated": "2026-12-30T00:11:30Z"
+   "hash": "1f92680d2c66150124b27497db1714d1ed35b390",
+   "updated": "2026-12-30T00:38:23Z"
   },
   "nhl/parlays/": {
    "hash": "f256555dfb112478dfac25ec2b64f1c2bd51ed3a",
@@ -117,16 +117,16 @@
    "updated": "2026-12-30T00:11:30Z"
   },
   "parlays/": {
-   "hash": "5fd2a9544e75398ebf1727eb1d6280e72d6504c0",
-   "updated": "2026-12-30T00:11:30Z"
+   "hash": "014851071757884afdcb062186fdd2c3d913b840",
+   "updated": "2026-12-30T00:38:23Z"
   },
   "parlays/multi-sport/": {
-   "hash": "3270ca2543f8fc973c2f4d08e5df686feb653f70",
-   "updated": "2026-12-30T00:11:30Z"
+   "hash": "984fb0dbb89ccbe5e323fe345bf11d430d903a01",
+   "updated": "2026-12-30T00:38:23Z"
   },
   "picks/": {
-   "hash": "a8120464c86221275aa78dc80d5d6706545bf573",
-   "updated": "2026-12-30T00:11:30Z"
+   "hash": "dd3ca3d945e07d8f382979905b28b9e5dbf6025e",
+   "updated": "2026-12-30T00:38:23Z"
   },
   "wnba/": {
    "hash": "4dae3b0a9e935120993c8c273b001180fe7478ed",
