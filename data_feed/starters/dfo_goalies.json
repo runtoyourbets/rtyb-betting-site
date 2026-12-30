@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-30T17:13Z",
+ "fetched": "2026-12-30T17:43Z",
  "days": {
   "2026-12-30": [
    {
@@ -65,9 +65,9 @@
     },
     "hg": {
      "name": "Leevi Merilainen",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "likely",
+     "news": "Merilainen is in the starter's crease at Vancouver's morning skate.",
+     "src": "Jeff Paterson"
     }
    },
    {
@@ -89,6 +89,23 @@
    }
   ],
   "2026-12-31": [
+   {
+    "away": "CAR",
+    "home": "DET",
+    "start": "2026-12-31T19:00:00.000Z",
+    "ag": {
+     "name": "Pyotr Kochetkov",
+     "status": "projected",
+     "news": null,
+     "src": null
+    },
+    "hg": {
+     "name": "Michal Postava",
+     "status": "projected",
+     "news": null,
+     "src": null
+    }
+   },
    {
     "away": "PIT",
     "home": "OTT",
@@ -135,23 +152,6 @@
     },
     "hg": {
      "name": "Jet Greaves",
-     "status": "projected",
-     "news": null,
-     "src": null
-    }
-   },
-   {
-    "away": "CAR",
-    "home": "DET",
-    "start": "2026-12-31T19:00:00.000Z",
-    "ag": {
-     "name": "Pyotr Kochetkov",
-     "status": "projected",
-     "news": null,
-     "src": null
-    },
-    "hg": {
-     "name": "Michal Postava",
      "status": "projected",
      "news": null,
      "src": null
