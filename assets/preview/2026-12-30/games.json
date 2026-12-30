@@ -215,7 +215,7 @@
    },
    {
     "label": "NCAAB · St. John's at Providence · 6:00 PM ET",
-    "trends": 4,
+    "trends": 5,
     "value": "ncaab:401920581"
    },
    {
@@ -240,12 +240,12 @@
    },
    {
     "label": "NCAAB · Colgate at Bucknell · 7:00 PM ET",
-    "trends": 8,
+    "trends": 7,
     "value": "ncaab:401920780"
    },
    {
     "label": "NCAAB · Davidson at Duquesne · 7:00 PM ET",
-    "trends": 11,
+    "trends": 10,
     "value": "ncaab:401927334"
    },
    {
@@ -265,7 +265,7 @@
    },
    {
     "label": "NCAAB · Milwaukee at Detroit Mercy · 7:00 PM ET",
-    "trends": 5,
+    "trends": 7,
     "value": "ncaab:401919215"
    },
    {
@@ -385,7 +385,7 @@
    },
    {
     "label": "NHL · Seattle Kraken at Vancouver Canucks · 9:30 PM ET",
-    "trends": 10,
+    "trends": 7,
     "value": "nhl:2026020640"
    },
    {
@@ -395,7 +395,7 @@
    },
    {
     "label": "NHL · Toronto Maple Leafs at Los Angeles Kings · 10:00 PM ET",
-    "trends": 11,
+    "trends": 10,
     "value": "nhl:2026020641"
    },
    {
@@ -634,7 +634,7 @@
    },
    {
     "label": "St. John's at Providence · 6:00 PM ET",
-    "trends": 4,
+    "trends": 5,
     "value": "ncaab:401920581"
    },
    {
@@ -649,12 +649,12 @@
    },
    {
     "label": "Colgate at Bucknell · 7:00 PM ET",
-    "trends": 8,
+    "trends": 7,
     "value": "ncaab:401920780"
    },
    {
     "label": "Davidson at Duquesne · 7:00 PM ET",
-    "trends": 11,
+    "trends": 10,
     "value": "ncaab:401927334"
    },
    {
@@ -674,7 +674,7 @@
    },
    {
     "label": "Milwaukee at Detroit Mercy · 7:00 PM ET",
-    "trends": 5,
+    "trends": 7,
     "value": "ncaab:401919215"
    },
    {
@@ -1030,12 +1030,12 @@
    },
    {
     "label": "Seattle Kraken at Vancouver Canucks · 9:30 PM ET",
-    "trends": 10,
+    "trends": 7,
     "value": "nhl:2026020640"
    },
    {
     "label": "Toronto Maple Leafs at Los Angeles Kings · 10:00 PM ET",
-    "trends": 11,
+    "trends": 10,
     "value": "nhl:2026020641"
    }
   ],
