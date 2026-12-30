@@ -310,6 +310,20 @@
      "name": "1st Half",
      "rows": [
       {
+       "label": "Home (ML)",
+       "rec": "1-1-0",
+       "pct": 0.5,
+       "u": -0.52,
+       "n": 2
+      },
+      {
+       "label": "Favorites (ML)",
+       "rec": "2-0-0",
+       "pct": 1.0,
+       "u": 1.37,
+       "n": 2
+      },
+      {
        "label": "Favorites (ATS)",
        "rec": "1-1-0",
        "pct": 0.5,
@@ -329,6 +343,20 @@
      "k": "game",
      "name": "Game",
      "rows": [
+      {
+       "label": "Home (ML)",
+       "rec": "1-1-0",
+       "pct": 0.5,
+       "u": -0.64,
+       "n": 2
+      },
+      {
+       "label": "Favorites (ML)",
+       "rec": "2-0-0",
+       "pct": 1.0,
+       "u": 1.22,
+       "n": 2
+      },
       {
        "label": "Favorites (ATS)",
        "rec": "2-0-0",

@@ -159,5 +159,16 @@ class Holds(unittest.TestCase):
         self.assertEqual((saved[-1]['status'], w.call_count, bool(saved[-1]['held'])), ('draft', 2, True))
 
 
+class CollegeStraightUp(unittest.TestCase):
+    def test_college_shows_favorites_straight_up_here_only(self):
+        # Chris, Dec 30: "people probably want to see what favorites did straight up"
+        import front
+        n = R.Night('ncaab', '2026-12-29')
+        got = {r['k']: [x['label'] for x in r['rows']] for r in n.results()}
+        for k in ('1h', 'game'):
+            self.assertIn('Favorites (ML)', got.get(k) or ['Favorites (ML)'])
+            self.assertFalse([x for x in front.result_rows(n.S, n.night_games, k) if 'ML' in x.label])
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -323,7 +323,7 @@ class Night:
         out = []
         for k in front.result_segments(self.S):
             try:
-                rows = front.result_rows(self.S, self.night_games, k)
+                rows = front.result_rows(self.S, self.night_games, k, college_ml=True)
             except Exception:   # noqa: BLE001
                 rows = []
             if rows:

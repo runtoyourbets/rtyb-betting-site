@@ -321,7 +321,8 @@ def seg_fav(g, k):
     return ('home' if g['fs'] < 0 else 'away') if g.get('fs') else None
 
 
-def result_rows(sport, games, k):
+def result_rows(sport, games, k, college_ml=False):
+    """college_ml: college's straight-up rows too, 1st Half and Game (Run It Back only, Chris, Dec 30)."""
     def done(g, key):
         r = (g.get('res') or {}).get(key)
         return r if g.get('state') == 'final' and r and r.get('sc') and not r.get('na') else None
@@ -384,7 +385,7 @@ def result_rows(sport, games, k):
                 fo.add({'O': 'W', 'U': 'L'}.get(r['tot'], 'T'), u_at(u, 'tot', 0))
     if full or not (sport.key == 'nhl' or sport.doc.get('sportType') == 'baseball'):
         seg = next((s for s in sport.segments if s['key'] == k), {})
-        ml = 'ML' in (seg.get('markets') or ['ML']) and sport.key not in sports.COLLEGE_NO_ML   # college: no moneyline here
+        ml = 'ML' in (seg.get('markets') or ['ML']) and (sport.key not in sports.COLLEGE_NO_ML or (college_ml and k in ('1h', 'game')))   # college: no moneyline here
         sh = Row('Home (ML)') if ml else None   # short labels (Chris, Dec 6)
         sf = Row('Favorites (ML)') if ml else None
         spread = {'nhl': 'Puck Line', 'mlb': 'Run Line', 'ncaabase': 'Run Line'}.get(sport.key, 'ATS')
@@ -395,7 +396,7 @@ def result_rows(sport, games, k):
             if not r:
                 continue
             u, o = r.get('u') or {}, (g.get('odds') or {}).get(k) or {}
-            if ml:
+            if ml and not (college_ml and not o.get('ats') and not o.get('ml')):   # no line that segment: not in the box
                 sh.add(su_side(r, True), u_at(u, 'su', 1))
                 f = seg_fav(g, k)
                 if f:

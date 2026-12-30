@@ -1454,6 +1454,20 @@
      "name": "1st Half",
      "rows": [
       {
+       "label": "Home (ML)",
+       "rec": "31-10-2",
+       "pct": 0.7560975609756098,
+       "u": -2.27,
+       "n": 43
+      },
+      {
+       "label": "Favorites (ML)",
+       "rec": "33-8-2",
+       "pct": 0.8048780487804879,
+       "u": -0.06,
+       "n": 43
+      },
+      {
        "label": "Favorites (ATS)",
        "rec": "23-20-0",
        "pct": 0.5348837209302325,
@@ -1473,6 +1487,20 @@
      "k": "game",
      "name": "Game",
      "rows": [
+      {
+       "label": "Home (ML)",
+       "rec": "34-10-0",
+       "pct": 0.7727272727272727,
+       "u": -4.16,
+       "n": 44
+      },
+      {
+       "label": "Favorites (ML)",
+       "rec": "38-6-0",
+       "pct": 0.8636363636363636,
+       "u": 1.58,
+       "n": 44
+      },
       {
        "label": "Favorites (ATS)",
        "rec": "18-26-0",
@@ -2732,6 +2760,20 @@
      "name": "1st Half",
      "rows": [
       {
+       "label": "Home (ML)",
+       "rec": "1-0-0",
+       "pct": 1.0,
+       "u": 0.74,
+       "n": 1
+      },
+      {
+       "label": "Favorites (ML)",
+       "rec": "1-0-0",
+       "pct": 1.0,
+       "u": 0.74,
+       "n": 1
+      },
+      {
        "label": "Favorites (ATS)",
        "rec": "1-0-0",
        "pct": 1.0,
@@ -2751,6 +2793,20 @@
      "k": "game",
      "name": "Game",
      "rows": [
+      {
+       "label": "Home (ML)",
+       "rec": "1-0-0",
+       "pct": 1.0,
+       "u": 0.77,
+       "n": 1
+      },
+      {
+       "label": "Favorites (ML)",
+       "rec": "1-0-0",
+       "pct": 1.0,
+       "u": 0.77,
+       "n": 1
+      },
       {
        "label": "Favorites (ATS)",
        "rec": "1-0-0",
