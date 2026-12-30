@@ -250,7 +250,22 @@ jobs:
           # below, which would otherwise fail with a plain rejection. Retry a
           # few times, rebasing onto whatever's newly on the remote each
           # time, instead of just failing the whole run.
+          # The Best Bets articles this run built its pages from: if one was published meanwhile, this run's older
+          # Best Bets pages would win the rebase and drop it from /best-bets/ (Dec 30: Knicks vs Jazz), so they're
+          # built again from the newest articles before the push.
+          built=$(git rev-parse HEAD:content/best-bets)
           for attempt in 1 2 3 4 5; do
+            newest=$(git rev-parse HEAD:content/best-bets)
+            if [ "$newest" != "$built" ]; then
+              if python3 scripts/publish_best_bets.py; then
+                git add -A
+                git diff --cached --quiet || git commit -q --amend --no-edit
+              else
+                echo "::warning::Best Bets pages could not be rebuilt; the next refresh writes them."
+                git reset -q --hard HEAD
+              fi
+              built=$newest
+            fi
             if git push; then
               break
             fi

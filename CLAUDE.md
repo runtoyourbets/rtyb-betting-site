@@ -834,6 +834,8 @@ Preview is retired (site_settings PREVIEW_LIVE false): every /preview/ and /{spo
   (build_site.write_best_bets, BB_DIRS) and seo.finish(only=...) for those pages and sitemap-news.xml, about a minute,
   then Publish site (pages.yml's workflow_run list). Home's and the hubs' rows, the sitemaps and llms.txt come with the
   next refresh.
+  Dec 30: a refresh that started before an article went live used to put its older /best-bets/ page back over the new one; its push
+  step now rebuilds the Best Bets pages when the rebase brought in newer articles (refresh.yml, `built` / `newest`).
 - Analytics (scripts/betfade_client.js, the old name): GA on every page; articles send best_bets_view and
   best_bets_click, cards best_bets_card.
 - Post at the line now (Chris, Dec 23: a reader caught Mavericks +3.5 posted after the line flipped): admin shows "The best line
