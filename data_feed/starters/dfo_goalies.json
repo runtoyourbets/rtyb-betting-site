@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-30T19:14Z",
+ "fetched": "2026-12-30T19:44Z",
  "days": {
   "2026-12-30": [
    {
@@ -14,9 +14,9 @@
     },
     "hg": {
      "name": "Ilya Sorokin",
-     "status": "likely",
-     "news": "Sorokin is expected to start vs. Washington on Wednesday.",
-     "src": "Andrew Gross"
+     "status": "confirmed",
+     "news": "Sorokin will start vs. Washington on Wednesday.",
+     "src": "Stefen Rosner"
     }
    },
    {
@@ -82,9 +82,9 @@
     },
     "hg": {
      "name": "Anton Forsberg",
-     "status": "likely",
-     "news": "Forsberg was the first goalie off the ice at Los Angeles' morning skate on Wednesday.",
-     "src": "Zach Dooley"
+     "status": "confirmed",
+     "news": "Forsberg will start vs. Toronto on Wednesday.",
+     "src": "Alexander Legget"
     }
    }
   ],
