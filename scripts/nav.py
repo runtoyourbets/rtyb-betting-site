@@ -330,6 +330,7 @@ JS = '''
     r.addEventListener('scroll', edge, { passive: true });
     window.addEventListener('resize', edge);
     edge();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(edge);   // measured again in the real font (Dec 29: Ratings looked cut off)
   });
   // dark is the default; the choice is kept on the device
   var root = document.documentElement, tb = document.querySelector('.hn-theme');

@@ -353,7 +353,7 @@ def movers(key, doc, sp, root):
         w, l, p, e, g, _n = R[t]
         beat += (f'<section class="st-card pwr-box"><h2>{esc(nick(sp, t))} {h}</h2><div class="pwr-two">'
                  f'<div><span>The spread said they&rsquo;d {"win" if e >= 0 else "lose"} by</span><b class="pwr-bk">{abs(e):.1f} a game</b></div>'
-                 f'<div><span>They&rsquo;ve really {"broken" if abs(g) < 0.05 else "won by" if g > 0 else "lost by"}</span><b class="pwr-pl">{"even" if abs(g) < 0.05 else f"{abs(g):.1f} a game"}</b></div></div>'
+                 f'<div><span>They&rsquo;ve really {"" if abs(g) < 0.05 else "won by" if g > 0 else "lost by"}</span><b class="pwr-pl">{"broken even" if abs(g) < 0.05 else f"{abs(g):.1f} a game"}</b></div></div>'
                  f'<p>They&rsquo;ve covered <b class="nw">{rec(w, l, p)}</b>. <a href="{sp.team_href(t, root)}#power-rating">See their whole season &rarr;</a></p></section>')
     beat = f'<div class="pwr-beat">{beat}</div>' if beat else ''
     return (f'<section class="pwr-sec"><h2 class="pwr-h">The books don&rsquo;t always get it right</h2><div class="pwr-half"><section class="st-card pwr-box">'
