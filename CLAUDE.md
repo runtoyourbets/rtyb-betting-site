@@ -1420,6 +1420,13 @@ a soft purple band (`--title-bg`) across the top with the title in label style
   the leaders; Results has Spread fades and Total fades (this season, day by day, only at a better number). Tracked, never sent
   as plays. One bet a game (bet_side): both teams on a list is one bet; the first count doubled them (College Football totals
   87-59 was really 68-51, +6.6u, last season -0.2u).
+- Second Wind (the name for the outlier and line-move halftime plays; Chris, Dec 30: "I just want this automatically done... through Telegram"; second_half.TAGS / pregame /
+  tag_rules, the Worker's htTagged): a tag from before the game + the halftime number. College Basketball 2H Under (a total 10+ above a team's
+  usual, not a season high, 155+): 74-34, 37-14 at the baseline or better; NBA side 4+ better with no pregame spread move 62-36 (moved: 48-41);
+  NBA 2H Over at the baseline or lower when the 1st half total moved up 62-42; College Football 2H Over 1+ better when the total moved down
+  40-21. Season-high outliers have nothing after halftime (99-94). A tag that loses money in either season drops out on its own. Telegram:
+  bets only, never a PASS (saved, not sent), the live full-game number first (his books post live lines, not 2nd halves). Every play is
+  1 unit (no more halves).
 - Next: a Follow / Fade log (Marzano, Franco: every sport; Brian Edwards: College Basketball), graded by person, sport and bet
   type; a fade never makes a play by itself. NHL: check this season's two angles on last season's intermission prices.
 

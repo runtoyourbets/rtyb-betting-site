@@ -140,13 +140,14 @@ def rows(key, today=None):
     slug = SPORTS[key]
     odir = os.path.join(ROOT, slug, 'odds')
     neu = neutral_index(slug)
-    out = []
+    out, tots, seen = [], defaultdict(list), set()   # tots: (season, team) -> its game totals so far
     for f in sorted(os.listdir(odir)) if os.path.isdir(odir) else []:
         if not re.fullmatch(r'\d{4}-\d{2}-\d{2}\.json', f):
             continue
         day = f[:-5]
         if today and day > (today + timedelta(days=7)).isoformat():
             continue
+        se, pend = season_of(key, day), []
         for g in (_read(os.path.join(odir, f), {}) or {}).get('games') or []:
             full = ((g.get('full') or {}).get('best') or {}).get('game')
             first = (g.get('best') or {}).get('1h')
@@ -160,6 +161,11 @@ def rows(key, today=None):
             lh, ph, pa = _ats(half)
             lt, po, pu = _tot(half)
             ca, ct = _cons_2h(g)
+            pre = pregame(key, g, gt, [tots[(se, g.get(k))] for k in ('away', 'home')])
+            gk = (day, g.get('away'), g.get('home'))
+            if gt is not None and gk not in seen:
+                seen.add(gk)
+                pend.append((g.get('away'), g.get('home'), gt))
             sc = g.get('score') or {}
             s1, s2 = sc.get('1h'), sc.get('2h')
             final = g.get('state') == 'final' and s2 and s1 and None not in s2 and None not in s1
@@ -184,7 +190,7 @@ def rows(key, today=None):
                      'coprice': (ca[2] if side == 'home' else ca[1]) if ca else None, 'cbooks': ca[3] if ca else 0,
                      'ctot': ct[0] if ct else None, 'cpo': ct[1] if ct else None, 'cpu': ct[2] if ct else None,
                      'ctbooks': ct[3] if ct else 0,
-                     'final': bool(final)}
+                     'final': bool(final), 'pre': pre}
                 if final:
                     i, j = (1, 0) if side == 'home' else (0, 1)
                     r['m2'] = s2[i] - s2[j]                 # the team's 2nd-half margin
@@ -201,6 +207,63 @@ def rows(key, today=None):
                         r['ou'] = 'O' if v > 0 else 'U' if v < 0 else 'P'
                         r['om'] = round(v, 1)
                 out.append(r)
+        for a, h, t in pend:   # after the day's games: a total never counts toward its own average
+            tots[(se, a)].append(t)
+            tots[(se, h)].append(t)
+    return out
+
+
+# ---- Tagged 2nd half plays (Chris, Dec 30: "these are also outlier games, or these are also line move games") ----
+# What a game looked like before it started, joined to the halftime number. From about 300 cuts over two seasons, so
+# some of it is luck; a tag that stops making money in either season drops out on its own (rules_of).
+OUT_MIN, OUT_TOTAL = 6, 155   # an outlier needs 6+ earlier games; College Basketball's total 155+
+TAGS = [   # sport, tag, market, points better than the baseline it needs, the name
+    ('ncaab', 'high', 'under', 0, 'Second Wind, outlier: total 10+ above a team\'s usual, not a season high'),
+    ('nba', 'still', 'side', 4, 'Second Wind, line move: the spread never moved before the game'),
+    ('nba', 'up1h', 'over', 0, 'Second Wind, line move: the 1st half total moved up'),
+    ('ncaaf', 'down', 'over', 1, 'Second Wind, line move: the total moved down'),
+]
+
+
+def pregame(key, g, gt, past):
+    """[tag] a game carries before it starts. past: each team's earlier game totals this season."""
+    if key not in ('ncaab', 'nba', 'ncaaf'):
+        return []
+    if key == 'ncaab':
+        if gt is None or gt < OUT_TOTAL:
+            return []
+        q = [p for p in past if len(p) >= OUT_MIN]
+        return ['high'] if any(gt - sum(p) / len(p) >= 10 for p in q) and not any(gt > max(p) for p in q) else []
+    import move_tracker
+    mv = {(s, m): x['d'] for s, m, x, _ in move_tracker.moves(key, g)}
+    t = [mv.get((s, 'total')) for s in ('1h', 'game')]
+    if key == 'nba':
+        return (['still'] if gt is not None and not any(mv.get((s, 'ats')) for s in ('1h', 'game')) else []) + (['up1h'] if t[0] == 1 else [])
+    return ['down'] if -1 in t and 1 not in t else []
+
+
+def tag_rules(key, rs):
+    """[rule] for the Worker: each of the sport's tags that made money in every season (RULE_MIN+ decisions)."""
+    out = []
+    for k, tag, mk, need, name in TAGS:
+        if k != key:
+            continue
+        per, seen = defaultdict(lambda: [0, 0, 0.0]), set()
+        for r in rs:
+            if not r['final'] or tag not in (r.get('pre') or []) or (mk != 'side' and r['side'] != 'home'):
+                continue
+            if (r['id'], r['side']) in seen:
+                continue
+            seen.add((r['id'], r['side']))
+            g = grade({'list': 'back' if mk == 'side' else mk}, r)
+            if not g or g[0] not in 'WL' or g[3] is None or g[3] < need:
+                continue
+            t = per[r['season']]
+            t[0 if g[0] == 'W' else 1] += 1
+            t[2] += g[1]
+        ok, w, l, u = _held(list(per.values()))
+        if ok and w + l >= RULE_MIN:
+            out.append({'kind': 'tag', 'tag': tag, 'market': mk, 'min': need, 'name': name, 'rec': [w, l, u]})
     return out
 
 
@@ -529,7 +592,7 @@ def live_slate(key, rs, now):
     out = []
     for r in rs:
         if r['d'] in days and not r['final'] and r['side'] == 'home' and (r['base'] is not None or r['btot'] is not None):
-            out.append({k: r[k] for k in ('d', 'st', 'id', 'team', 'opp', 'ha', 'gline', 'gtot', 'line1h', 'tot1h', 'base', 'btot')})
+            out.append({k: r[k] for k in ('d', 'st', 'id', 'team', 'opp', 'ha', 'gline', 'gtot', 'line1h', 'tot1h', 'base', 'btot', 'pre')})
     out.sort(key=lambda x: x['st'] or '')
     return out
 
@@ -547,7 +610,7 @@ def build_sport(key, now=None, keep=None, rs_keep=None):
            'day': now.astimezone(ET).date().isoformat(), 'weekly': key in WEEKLY, 'settings': s,
            'lists': LIST_NAME, 'spots': spots, 'profiles': prof, 'names': nm,
            'backtest': backtest(key, rs, s), 'log': log_update(key, spots, rs, now),
-           'angles': angles(key, rs), 'leaders': leaders(key, rs), 'fade_leaders': fade_rec, 'fades': fades, 'live': live_slate(key, rs, now),
+           'angles': angles(key, rs), 'leaders': leaders(key, rs), 'fade_leaders': fade_rec, 'fades': fades, 'live': live_slate(key, rs, now), 'tag_rules': tag_rules(key, rs),
            'games': {'final': sum(1 for r in rs if r['final']) // 2,
                      'real_line': sum(1 for r in rs if r['final'] and r['real']) // 2,
                      'consensus': sum(1 for r in rs if r['final'] and (r['cline'] is not None or r['ctot'] is not None)) // 2}}
@@ -598,7 +661,7 @@ def rules_of(doc):
                 out.append({'kind': 'any', 'market': m, 'min': float(n), 'rec': [w, l, u],
                             'name': {'side': 'Side', 'over': 'Over', 'under': 'Under'}[m] + f' {n}+ points better'})
                 break   # the smallest size that holds; bigger edges only add to it
-    return out
+    return out + (doc.get('tag_rules') or [])
 
 
 def halftime_feed(docs, now):
@@ -618,7 +681,7 @@ def halftime_feed(docs, now):
                        'hn': (nm.get(g['team']) or [g['team']])[0], 'an': (nm.get(g['opp']) or [g['opp']])[0],
                        'hfull': (nm.get(g['team']) or [None, None, None])[-1], 'afull': (nm.get(g['opp']) or [None, None, None])[-1],
                        'base': g['base'], 'btot': g['btot'], 'gline': g['gline'], 'gtot': g['gtot'],
-                       'spots': spots.get(g['id'], [])} for g in games]}
+                       'tags': g.get('pre') or [], 'spots': spots.get(g['id'], [])} for g in games]}
     os.makedirs(OUT, exist_ok=True)
     with open(os.path.join(OUT, 'halftime_feed.json'), 'w', encoding='utf-8') as fh:
         json.dump(feed, fh, separators=(',', ':'))

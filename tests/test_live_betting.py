@@ -85,5 +85,30 @@ class Page(unittest.TestCase):
         self.assertIn('Moneyline Sports', html)
 
 
+class Tagged(unittest.TestCase):
+    """Outlier and line-move games (Chris, Dec 30)."""
+    def test_outlier_tag(self):
+        six = [140, 142, 144, 146, 148, 170]   # average 148.3, high 170
+        self.assertEqual(S.pregame('ncaab', {}, 160, [six, []]), ['high'])
+        self.assertEqual(S.pregame('ncaab', {}, 171, [six, []]), [])      # a season high
+        self.assertEqual(S.pregame('ncaab', {}, 154.5, [six, []]), [])    # under 155
+        self.assertEqual(S.pregame('ncaab', {}, 160, [six[:5], []]), [])  # five games only
+        self.assertEqual(S.pregame('nfl', {}, 50, [[], []]), [])
+
+    def test_a_tag_needs_both_seasons(self):
+        def many(season, w, l):
+            return [row(id=f'{season}{i}', season=season, pre=['high'], t2=100 if i < w else 120) for i in range(w + l)]
+        ok = S.tag_rules('ncaab', many('2025-26', 20, 8) + many('2026-27', 12, 6))
+        self.assertEqual([(r['kind'], r['tag'], r['market'], r['rec'][:2]) for r in ok], [('tag', 'high', 'under', [32, 14])])
+        self.assertEqual(S.tag_rules('ncaab', many('2025-26', 20, 8) + many('2026-27', 6, 12)), [])
+
+    def test_worker_reads_tags_and_bets_one_unit(self):
+        js = open(os.path.join(ROOT, 'worker', 'rtyb-admin-worker.js'), encoding='utf-8').read()
+        self.assertIn('r.kind === "tag"', js)
+        self.assertNotIn('strong ? 1 : 0.5', js)
+        self.assertNotIn('PASS · ', js)   # passes are saved, never sent
+        self.assertIn('SECOND WIND', js)
+
+
 if __name__ == '__main__':
     unittest.main()

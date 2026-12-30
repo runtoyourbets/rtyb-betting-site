@@ -1600,6 +1600,7 @@ function htCall(sp, g, best, as, hs) {
     const mk = side === "home" || side === "away" ? "side" : side;
     return rules.filter((r) => {
       if (r.kind === "any") return r.market === mk && e >= r.min;
+      if (r.kind === "tag") return r.market === mk && e >= r.min && (g.tags || []).includes(r.tag);   // outliers and line moves (Dec 30)
       if (e < r.min) return false;
       return (g.spots || []).some((x) => x.list === r.list && (mk === "side"
         ? ((/back/.test(x.list) && x.team === slug(side)) || (/fade/.test(x.list) && x.team !== slug(side)))
@@ -1611,17 +1612,18 @@ function htCall(sp, g, best, as, hs) {
       .sort((a, b) => (edges[b.side] || 0) - (edges[a.side] || 0));
     if (!cand.length) {
       const top = pair.filter((s) => edges[s] != null && edges[s] > 0)[0];
-      if (top) near.push(`${top === "home" || top === "away" ? name(top) : (top === "over" ? "Over" : "Under")} ${edges[top]} points better than expected, not enough for a play`);
+      if (top && edges[top] > 0) near.push(`${top === "home" || top === "away" ? name(top) : (top === "over" ? "Over" : "Under")} ${edges[top]} points better than expected, not enough for a play`);
       continue;
     }
     const c = cand[0], b = best[c.side], e = edges[c.side], mk = pair[0] === "home" ? "side" : c.side;
-    const strong = c.rs.length >= 2 || c.rs.some((r) => e >= r.min + 1.5);
+    c.rs.sort((x, y) => (y.kind === "tag") - (x.kind === "tag"));   // the tagged reason first
     const bet = mk === "side" ? `${name(c.side)} 2H ${sgn(b.line)}` : `2H ${c.side === "over" ? "Over" : "Under"} ${b.line}`;
     const half = (x) => Math.round(x * 2) / 2;
     const live = mk === "side" ? `${name(c.side)} ${sgn(half(b.line + (c.side === "home" ? as - hs : hs - as)))}` : `${c.side === "over" ? "Over" : "Under"} ${half(b.line + as + hs)}`;
     plays.push({ market: mk, side: c.side, team: mk === "side" ? slug(c.side) : null, bet, ticket: `${live} full game (live)`, cons: 1,
-      books: b.books.length, of: b.of, at: b.books, line: b.line, price: b.price, edge: e, size: strong ? 1 : 0.5,
-      rule: c.rs[0].name, rules: c.rs.map((r) => `${r.name} (${r.rec[0]}-${r.rec[1]}, ${sgn(r.rec[2])}u)`) });
+      books: b.books.length, of: b.of, at: b.books, line: b.line, price: b.price, edge: e, size: 1,   // Chris, Dec 30: 1 unit all around
+     
+      wind: c.rs.some((r) => r.kind === "tag"), rule: c.rs[0].name, rules: c.rs.map((r) => `${r.name} (${r.rec[0]}-${r.rec[1]}, ${sgn(r.rec[2])}u)`) });
   }
   return { plays, edges, pass: plays.length ? null : (near.join("; ") || (best.home || best.over ? "no better number than expected on any side or total" : "no two books shared a line")) };
 }
@@ -1632,6 +1634,21 @@ async function oddsGet(url, spent) {
   const last = Number(r.headers.get("x-requests-last")) || 0, left = r.headers.get("x-requests-remaining");
   spent.used += last; spent.calls += 1; if (left != null) spent.remaining = Number(left);
   return r.json();
+}
+
+// one line a tagged game still to play (Dec 30): the game, what I'm looking for at the half, and why
+function htTagged(sp, now, day) {
+  const out = [];
+  for (const g of sp.games || []) {
+    if (g.d !== day || !g.st || Date.parse(g.st) < now) continue;
+    for (const r of (sp.rules || []).filter((r) => r.kind === "tag" && (g.tags || []).includes(r.tag))) {
+      if (r.market === "side" ? g.base == null : g.btot == null) continue;
+      const want = r.market === "side" ? `${g.hn} 2H ${sgn(g.base + r.min)} or ${g.an} 2H ${sgn(-g.base + r.min)}, or better`
+        : r.market === "over" ? `2H Over ${g.btot - r.min} or lower` : `2H Under ${g.btot + r.min} or higher`;
+      out.push(`• ${etTime(g.st)} ${g.an} @ ${g.hn}: ${want} (${r.name}; ${r.rec[0]}-${r.rec[1]})`);
+    }
+  }
+  return out;
 }
 
 async function halftimeScan(env) {
@@ -1649,6 +1666,7 @@ async function halftimeScan(env) {
     for (const [key, sp] of Object.entries(feed.sports)) {
       const rules = sp.rules || [];
       if (!rules.length) { lines.push(`\n${sp.label}: no proven angle, nothing to watch`); continue; }
+      const tagged = htTagged(sp, now, et.day);
       const listRules = rules.filter((r) => r.kind === "list"), anyRules = rules.filter((r) => r.kind === "any");
       const todays = (sp.games || []).filter((g) => g.d === et.day || g.st && Date.parse(g.st) > now - 3600e3);
       const hits = [];
@@ -1660,9 +1678,10 @@ async function halftimeScan(env) {
       }
       lines.push(`\n${sp.label} (${todays.length} games)`);
       lines.push(...(hits.length ? hits : ["• no list spots today"]));
+      lines.push(...tagged);
       if (anyRules.length) lines.push(`Every game: ${anyRules.map((r) => r.name).join(", ")}`);
     }
-    lines.push("\nI'll call PLAY or PASS at each halftime.");
+    lines.push("\nI'll send a message at the half only when there's a bet.");
     msgs.push(lines.join("\n"));
     store.watch_sent = true; changed = true;
   }
@@ -1709,11 +1728,11 @@ async function halftimeScan(env) {
       changed = true;
       const head = `${sp.label} · ${g.an} ${as}, ${g.hn} ${hs} at the half`;
       if (call.plays.length) {
-        msgs.push(`✅ PLAY · ${head}\n` + call.plays.map((p) =>
-          `${p.bet} (${pr(p.price)}), ${p.size === 1 ? "1 unit" : "½ unit"}\nSame as ${p.ticket}\nConsensus: ${p.books} of ${p.of} books (${p.at.slice(0, 4).join(", ")})\nWhy: ${p.edge} points better than expected. ${p.rules.join("; ")}`).join("\n\n"));
-      } else {
-        msgs.push(`❌ PASS · ${head}: ${call.pass}`);
-      }
+        // Second Wind (Chris, Dec 30): the outlier and line-move plays' name; the rest are just BET
+        const wind = call.plays.some((p) => p.wind);
+        msgs.push(`${wind ? "🏃 SECOND WIND" : "✅ BET"} · ${head}\n` + call.plays.map((p) =>
+          `BET 1 UNIT: ${p.ticket.replace(" full game (live)", "")} or better, on the live full-game line\nIf your book has a 2nd half line: ${p.bet} (${pr(p.price)}) or better\nConsensus: ${p.books} of ${p.of} books (${p.at.slice(0, 4).join(", ")})\nWhy: ${p.edge > 0 ? `${p.edge} points better than expected` : "the number held"}. ${p.rules.join("; ")}`).join("\n\n"));
+      }   // a pass is saved but never sent (Chris, Dec 30: "I don't want my Telegram to be filled with passes")
     }
   }
   if (spent.calls) {   // the day's credit count (Chris, Dec 20): every Odds API call this feature made, by sport too
