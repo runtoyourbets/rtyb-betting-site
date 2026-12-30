@@ -35,7 +35,14 @@
   }
  ],
  "bf_off": [],
- "image": null,
+ "image": {
+  "v": "myafzy7z",
+  "focus": [
+   0.66,
+   0.38
+  ],
+  "alt": "The Canucks host the Kraken at Rogers Arena on Wednesday night."
+ },
  "go_live": null,
  "show": "kickoff",
  "pin": false,
