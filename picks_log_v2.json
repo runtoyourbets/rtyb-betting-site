@@ -31285,6 +31285,57 @@
    "tier": "A",
    "units": -1.0
   },
+  "ncaab|401921891|game|total|hi": {
+   "against": 0,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "oregon-ducks",
+   "close": {
+    "line": 160.5,
+    "price": 100
+   },
+   "clv": -0.0122,
+   "clv_line": 1.0,
+   "date": "2026-12-30",
+   "evidence": [
+    "E1",
+    "E5",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401921891",
+   "home": "ohio-state-buckeyes",
+   "id": "ncaab|401921891|game|total|hi",
+   "line": 159.5,
+   "lines": [
+    "ORE GAME total, season badge 75% (9-3) +5.38u",
+    "League: Over: conference games 57% (109-81) +20.63u",
+    "ORE GAME total, Last 10 70% (7-3) +3.55u"
+   ],
+   "mkt": "total",
+   "net": 5,
+   "other": null,
+   "pick": "Game Over 159.5",
+   "posted": "2026-12-30T05:29Z",
+   "price": -105,
+   "says": [
+    "ORE has gone Over in 9 of 12 this season (75%).",
+    "League trend: conference games have gone Over, 109-81 (57%) this season.",
+    "ORE has gone Over in 7 of its last 10 (70%)."
+   ],
+   "seg": "game",
+   "sel": "hi",
+   "sport": "ncaab",
+   "start": "2026-12-30T21:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Plus",
+    "Hot"
+   ],
+   "tier": "B"
+  },
   "ncaab|401922026|game|total|hi": {
    "against": 0,
    "agree": 7,
@@ -37243,12 +37294,13 @@
    "sel": "home",
    "sport": "ncaab",
    "start": "2026-12-30T19:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Plus",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 1.0
   },
   "ncaab|401927750|game|total|hi": {
    "against": 0,
@@ -37295,12 +37347,13 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-30T19:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Over",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "ncaab|401928362|game|total|hi": {
    "against": 0,
@@ -62313,6 +62366,54 @@
    ],
    "tier": "B",
    "units": -1.0
+  },
+  "nhl|2026020637|1p|ml3|tie": {
+   "against": 0,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "WSH",
+   "close": {
+    "line": null,
+    "price": 170
+   },
+   "clv": -0.0142,
+   "date": "2026-12-30",
+   "evidence": [
+    "E1",
+    "E3",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "2026020637",
+   "home": "NYI",
+   "id": "nhl|2026020637|1p|ml3|tie",
+   "line": null,
+   "lines": [
+    "WSH 1P ml3, season badge 44% (16-20) +9.50u",
+    "WSH 1P ml3, Last 10 60% (6-4) +6.95u",
+    "WSH 1P ml3, Last 10 60% (6-4) +6.95u"
+   ],
+   "mkt": "ml3",
+   "net": 4,
+   "other": null,
+   "pick": "1P Tie (3-Way)",
+   "posted": "2026-12-30T05:29Z",
+   "price": 160,
+   "says": [
+    "WSH has been tied after the 1st period in 16 of 36 this season (44%).",
+    "WSH has been tied after the 1st period in 6 of its last 10 (60%)."
+   ],
+   "seg": "1p",
+   "sel": "tie",
+   "sport": "nhl",
+   "start": "2026-12-30T21:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Hot"
+   ],
+   "tier": "B"
   }
  },
  "v": 2
