@@ -20460,6 +20460,167 @@
    "tier": "B",
    "units": -1.0
   },
+  "ncaab|401911835|1h|ats|home": {
+   "against": 0,
+   "agree": 5,
+   "align": "Mixed",
+   "away": "east-tennessee-state-buccaneers",
+   "close": {
+    "line": -0.5,
+    "price": -104
+   },
+   "clv": -0.0315,
+   "clv_line": 1.0,
+   "date": "2026-12-30",
+   "evidence": [
+    "E1",
+    "E3",
+    "E1",
+    "E3",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401911835",
+   "home": "mercer-bears",
+   "id": "ncaab|401911835|1h|ats|home",
+   "line": 0.5,
+   "lines": [
+    "ETSU 1H ats, leans L 8 of 13",
+    "ETSU 1H ats, Last 10 30% (3-7) +3.21u",
+    "MER 1H ats, leans W 8 of 13"
+   ],
+   "mkt": "ats",
+   "net": 5,
+   "other": null,
+   "pick": "MER 1H Spread +0.5",
+   "posted": "2026-12-30T09:37Z",
+   "price": -118,
+   "says": [
+    "ETSU has failed to cover the 1st-half spread in 8 of 13 this season.",
+    "MER has covered the 1st-half spread in 8 of 13 this season.",
+    "Matchup: MER usually covers the 1st half and ETSU usually doesn't (Mismatch).",
+    "ETSU has covered the 1st-half spread in just 3 of its last 10 (30%).",
+    "MER has covered the 1st-half spread in 7 of its last 10 (70%)."
+   ],
+   "seg": "1h",
+   "sel": "home",
+   "sport": "ncaab",
+   "start": "2026-12-30T23:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "ncaab|401911835|game|total|hi": {
+   "against": 0,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "east-tennessee-state-buccaneers",
+   "close": {
+    "line": 155.5,
+    "price": -105
+   },
+   "clv": -0.0047,
+   "clv_line": 1.0,
+   "date": "2026-12-30",
+   "evidence": [
+    "E5",
+    "E3",
+    "E1"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401911835",
+   "home": "mercer-bears",
+   "id": "ncaab|401911835|game|total|hi",
+   "line": 154.5,
+   "lines": [
+    "League: Over: conference games 57% (109-81) +20.63u",
+    "ETSU GAME total, Last 10 70% (7-3) +3.37u",
+    "MER GAME total, leans O 8 of 13"
+   ],
+   "mkt": "total",
+   "net": 4,
+   "other": null,
+   "pick": "Game Over 154.5",
+   "posted": "2026-12-30T05:29Z",
+   "price": -107,
+   "says": [
+    "League trend: conference games have gone Over, 109-81 (57%) this season.",
+    "MER has gone Over in 8 of 13 this season.",
+    "ETSU has gone Over in 7 of its last 10 (70%)."
+   ],
+   "seg": "game",
+   "sel": "hi",
+   "sport": "ncaab",
+   "start": "2026-12-30T23:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "ncaab|401911838|1h|ats|away": {
+   "against": 0,
+   "agree": 6,
+   "align": "Aligned",
+   "away": "tennessee-tech-golden-eagles",
+   "close": {
+    "line": -5.5,
+    "price": -110
+   },
+   "clv": -0.0111,
+   "clv_line": 0.0,
+   "date": "2026-12-30",
+   "evidence": [
+    "E4",
+    "E1",
+    "E3",
+    "E1",
+    "E3",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 7,
+   "game": "401911838",
+   "home": "wofford-terriers",
+   "id": "ncaab|401911838|1h|ats|away",
+   "line": -5.5,
+   "lines": [
+    "WOFF 1H ats, 5 straight L",
+    "TNTC 1H ats, leans W 8 of 12",
+    "TNTC 1H ats, Last 10 70% (7-3) +3.47u"
+   ],
+   "mkt": "ats",
+   "net": 7,
+   "other": null,
+   "pick": "TNTC 1H Spread -5.5",
+   "posted": "2026-12-30T05:29Z",
+   "price": -115,
+   "says": [
+    "WOFF has failed to cover 5 straight 1st-half spreads.",
+    "TNTC has covered the 1st-half spread in 8 of 12 this season.",
+    "WOFF has failed to cover the 1st-half spread in 8 of 12 this season.",
+    "Matchup: TNTC usually covers the 1st half and WOFF usually doesn't (Mismatch).",
+    "TNTC has covered the 1st-half spread in 7 of its last 10 (70%).",
+    "WOFF has covered the 1st-half spread in just 3 of its last 10 (30%)."
+   ],
+   "seg": "1h",
+   "sel": "away",
+   "sport": "ncaab",
+   "start": "2026-12-30T23:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "A"
+  },
   "ncaab|401911946|game|total|hi": {
    "against": 0,
    "agree": 6,
@@ -26089,6 +26250,58 @@
    "tier": "B",
    "units": -1.0
   },
+  "ncaab|401920581|1h|total|hi": {
+   "against": 0,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "st-johns-red-storm",
+   "close": {
+    "line": 72.5,
+    "price": -113
+   },
+   "clv": -0.0044,
+   "clv_line": 0.0,
+   "date": "2026-12-30",
+   "evidence": [
+    "E5",
+    "E1",
+    "E3",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401920581",
+   "home": "providence-friars",
+   "id": "ncaab|401920581|1h|total|hi",
+   "line": 72.5,
+   "lines": [
+    "League: Over: conference games 55% (104-86) +8.86u",
+    "SJU 1H total, leans O 9 of 14",
+    "SJU 1H total, Last 10 70% (7-3) +3.30u"
+   ],
+   "mkt": "total",
+   "net": 5,
+   "other": null,
+   "pick": "1H Over 72.5",
+   "posted": "2026-12-30T05:29Z",
+   "price": -115,
+   "says": [
+    "League trend: conference games have gone Over, 104-86 (55%) this season.",
+    "SJU has gone Over in the 1st half in 9 of 14 this season.",
+    "SJU has gone Over in the 1st half in 7 of its last 10 (70%).",
+    "PROV has gone Over in the 1st half in 7 of its last 10 (70%)."
+   ],
+   "seg": "1h",
+   "sel": "hi",
+   "sport": "ncaab",
+   "start": "2026-12-30T23:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Hot"
+   ],
+   "tier": "B"
+  },
   "ncaab|401920688|1h|ats|away": {
    "against": 0,
    "agree": 2,
@@ -31328,11 +31541,62 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-30T21:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Plus",
     "Hot"
+   ],
+   "tier": "B",
+   "units": 0.9524
+  },
+  "ncaab|401921892|game|ml|away": {
+   "against": 0,
+   "agree": 3,
+   "align": "Aligned",
+   "away": "usc-trojans",
+   "close": {
+    "line": null,
+    "price": 127
+   },
+   "clv": -0.0224,
+   "date": "2026-12-30",
+   "evidence": [
+    "E4",
+    "E1",
+    "E7"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401921892",
+   "home": "purdue-boilermakers",
+   "id": "ncaab|401921892|game|ml|away",
+   "line": null,
+   "lines": [
+    "USC GAME ml, 6 straight W",
+    "USC GAME ml, leans W 13 of 14",
+    "Due: league GAME ml dog 12% lately vs 24% season"
+   ],
+   "mkt": "ml",
+   "net": 4,
+   "other": null,
+   "pick": "USC Game ML",
+   "posted": "2026-12-30T05:29Z",
+   "price": 116,
+   "says": [
+    "USC has won 6 straight games.",
+    "USC has won in 13 of 14 this season.",
+    "Due: league-wide, full-game underdogs have hit 12% over the last 7 days, against 24% on the season."
+   ],
+   "seg": "game",
+   "sel": "away",
+   "sport": "ncaab",
+   "start": "2026-12-30T23:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Rider",
+    "Due"
    ],
    "tier": "B"
   },

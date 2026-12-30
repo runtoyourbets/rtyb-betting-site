@@ -53,6 +53,9 @@
   Microsoft Clarity (Chris, Dec 21; project "Run To Your Bets", id zwqfq6a7hm, on the Run To Your Bets account):
   heatmaps and session recordings, started only where Google Analytics starts (never for internal browsers),
   never on admin. Clarity masks typed text and sensitive content by default (its Masking settings).
+  Bots (Chris, Dec 30): BOTS lists the Clarity user IDs (the start of the _clck cookie) of automated browsers; they
+  send nothing, like an internal browser. 11o57ak: Ubuntu Chrome, Yuma AZ, College Football 1st half Unders every
+  5 minutes, half of all sessions Dec 28-30. It still sees the page.
 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RNCMC2241C"></script>
 <script>
@@ -67,6 +70,8 @@
       var m = /[?&]rtyb_internal=([01])/.exec(location.search);
       if (m) { if (m[1] === '1') localStorage.setItem(k, '1'); else localStorage.removeItem(k); }
       u = JSON.parse(localStorage.getItem('rtyb-user') || 'null');
+      var BOTS = ['11o57ak'], ck = /(?:^|;\s*)_clck=([a-z0-9]+)/i.exec(document.cookie);
+      if (ck && BOTS.indexOf(ck[1]) >= 0) localStorage.setItem(k, '1');
       off = localStorage.getItem(k) === '1';
     } catch (e) {}
     window.rtybInternal = off;
@@ -370,7 +375,7 @@
 <p>In 2026-27, Southland teams are <span class="nw">54-61</span> straight up and <span class="nw">49-47-0</span> against the 1st Half spread in non-conference games, No. 15 of 31 conferences on Run To Your Bets.</p>
 <p>Conference play tightens Southland lines: teams know each other, and home court matters more than it does in November. Run To Your Bets tracks the 1st Half spread, total and moneyline next to the full game for every Southland game, so you can see which teams start fast and which close, and whether the 1st Half or the game is the better bet.</p>
 <h3>Southland by the numbers, 2026-27</h3>
-<ul><li><strong>Best 1st Half spread team:</strong> <a href="../../../college-basketball/teams/northwestern-state-demons/">Northwestern State</a>, 83% (<span class="nw">10-2-0</span>)</li><li><strong>Best 1st Half Over team:</strong> <a href="../../../college-basketball/teams/houston-christian-huskies/">Houston Christian</a>, Overs 91% of the time (<span class="nw">10-1</span>)</li><li><strong>Wins the 1st Half most:</strong> <a href="../../../college-basketball/teams/mcneese-cowboys/">McNeese</a>, 69% (<span class="nw">9-4</span>)</li><li><strong>Against other conferences:</strong> 51% against the 1st Half spread (<span class="nw">49-47-0</span>), No. 15 of the 31 conferences here; Overs 55% (<span class="nw">53-43</span>)</li><li><strong>2025-26 Southland Tournament champion:</strong> <a href="../../../college-basketball/teams/mcneese-cowboys/">McNeese</a>, <span class="nw">76-59</span> over Stephen F. Austin in the final</li><li><strong>Biggest win:</strong> <a href="../../../college-basketball/teams/lamar-cardinals/">Lamar</a> <span class="nw">104-74</span> over Omaha (Nov 17)</li></ul>
+<ul><li><strong>Best 1st Half spread team:</strong> <a href="../../../college-basketball/teams/northwestern-state-demons/">Northwestern State</a>, 83% (<span class="nw">10-2-0</span>)</li><li><strong>Best 1st Half Over team:</strong> <a href="../../../college-basketball/teams/houston-christian-huskies/">Houston Christian</a>, Overs 91% of the time (<span class="nw">10-1</span>)</li><li><strong>Wins the 1st Half most:</strong> <a href="../../../college-basketball/teams/houston-christian-huskies/">Houston Christian</a>, 69% (<span class="nw">9-4</span>)</li><li><strong>Against other conferences:</strong> 51% against the 1st Half spread (<span class="nw">49-47-0</span>), No. 15 of the 31 conferences here; Overs 55% (<span class="nw">53-43</span>)</li><li><strong>2025-26 Southland Tournament champion:</strong> <a href="../../../college-basketball/teams/mcneese-cowboys/">McNeese</a>, <span class="nw">76-59</span> over Stephen F. Austin in the final</li><li><strong>Biggest win:</strong> <a href="../../../college-basketball/teams/lamar-cardinals/">Lamar</a> <span class="nw">104-74</span> over Omaha (Nov 17)</li></ul>
 <h3>How to read this page</h3>
 <p>Standings is the Teams index for all 12 Southland teams: pick a segment, a market and Home or Away, and switch between conference games, all games and non-conference games. Under it: the next Southland matchups, the best prices, current streaks and trends, each with a link to the full page for Southland teams. Records are graded at the closing line; pushes count in the record, not the %.</p>
 <h2 class="gd-sh">More Basketball conferences</h2>

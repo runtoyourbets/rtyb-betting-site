@@ -53,6 +53,9 @@
   Microsoft Clarity (Chris, Dec 21; project "Run To Your Bets", id zwqfq6a7hm, on the Run To Your Bets account):
   heatmaps and session recordings, started only where Google Analytics starts (never for internal browsers),
   never on admin. Clarity masks typed text and sensitive content by default (its Masking settings).
+  Bots (Chris, Dec 30): BOTS lists the Clarity user IDs (the start of the _clck cookie) of automated browsers; they
+  send nothing, like an internal browser. 11o57ak: Ubuntu Chrome, Yuma AZ, College Football 1st half Unders every
+  5 minutes, half of all sessions Dec 28-30. It still sees the page.
 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RNCMC2241C"></script>
 <script>
@@ -67,6 +70,8 @@
       var m = /[?&]rtyb_internal=([01])/.exec(location.search);
       if (m) { if (m[1] === '1') localStorage.setItem(k, '1'); else localStorage.removeItem(k); }
       u = JSON.parse(localStorage.getItem('rtyb-user') || 'null');
+      var BOTS = ['11o57ak'], ck = /(?:^|;\s*)_clck=([a-z0-9]+)/i.exec(document.cookie);
+      if (ck && BOTS.indexOf(ck[1]) >= 0) localStorage.setItem(k, '1');
       off = localStorage.getItem(k) === '1';
     } catch (e) {}
     window.rtybInternal = off;
@@ -355,7 +360,7 @@
 <p>No Sun Belt team made the 2026 playoff.</p>
 <p>Where the schools are: Louisiana (3), Alabama (2), Georgia (2), Virginia (2), Arkansas, Mississippi, North Carolina, South Carolina, West Virginia.</p>
 <h3>Sun Belt by the numbers, 2026</h3>
-<ul><li><strong>Best 1st Quarter spread team:</strong> <a href="../../../college-football/teams/south-alabama-jaguars/">South Alabama</a>, 85% (<span class="nw">11-2-0</span>)</li><li><strong>Best 1st Quarter Over team:</strong> <a href="../../../college-football/teams/georgia-state-panthers/">Georgia State</a>, Overs 75% of the time (<span class="nw">9-3</span>)</li><li><strong>Wins the 1st Quarter most:</strong> <a href="../../../college-football/teams/louisiana-ragin-cajuns/">Louisiana</a>, 88% (<span class="nw">7-1</span>)</li><li><strong>Against other conferences:</strong> 48% against the 1st Quarter spread (<span class="nw">27-29-0</span>), No. 5 of the 10 conferences here; Overs 54% (<span class="nw">30-26</span>)</li><li><strong>Last title game:</strong> <a href="../../../college-football/teams/georgia-southern-eagles/">Georgia Southern</a> beat <a href="../../../college-football/teams/louisiana-tech-bulldogs/">Louisiana Tech</a> <span class="nw">41-17</span> (Dec 4, 2026)</li><li><strong>Biggest win:</strong> <a href="../../../college-football/teams/james-madison-dukes/">James Madison</a> <span class="nw">66-10</span> over Coastal Carolina (Nov 28)</li></ul>
+<ul><li><strong>Best 1st Quarter spread team:</strong> <a href="../../../college-football/teams/south-alabama-jaguars/">South Alabama</a>, 85% (<span class="nw">11-2-0</span>)</li><li><strong>Best 1st Quarter Over team:</strong> <a href="../../../college-football/teams/old-dominion-monarchs/">Old Dominion</a>, Overs 75% of the time (<span class="nw">9-3</span>)</li><li><strong>Wins the 1st Quarter most:</strong> <a href="../../../college-football/teams/louisiana-ragin-cajuns/">Louisiana</a>, 88% (<span class="nw">7-1</span>)</li><li><strong>Against other conferences:</strong> 48% against the 1st Quarter spread (<span class="nw">27-29-0</span>), No. 5 of the 10 conferences here; Overs 54% (<span class="nw">30-26</span>)</li><li><strong>Last title game:</strong> <a href="../../../college-football/teams/georgia-southern-eagles/">Georgia Southern</a> beat <a href="../../../college-football/teams/louisiana-tech-bulldogs/">Louisiana Tech</a> <span class="nw">41-17</span> (Dec 4, 2026)</li><li><strong>Biggest win:</strong> <a href="../../../college-football/teams/james-madison-dukes/">James Madison</a> <span class="nw">66-10</span> over Coastal Carolina (Nov 28)</li></ul>
 <h3>How to read this page</h3>
 <p>Standings is the Teams index for all 14 Sun Belt teams: pick a segment, a market and Home or Away, and switch between conference games, all games and non-conference games. Under it: the next Sun Belt matchups, the best prices, current streaks and trends, each with a link to the full page for Sun Belt teams. Records are graded at the closing line; pushes count in the record, not the %.</p>
 <h2 class="gd-sh">More Football conferences</h2>
