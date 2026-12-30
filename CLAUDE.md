@@ -829,6 +829,7 @@ Preview is retired (site_settings PREVIEW_LIVE false): every /preview/ and /{spo
   a format bar over Quick Summary, Beyond the Numbers and The Numbers Behind Our Lean: **bold**, *italic*, ++underline++,
   ==highlight== (daily.inline renders them site-wide). Refresh: a Best Bets-only push starts a normal (not full) build right away;
   the AP polls are fetched on the first run of each hour.
+- Pace (Chris, Dec 30): 1 or 2 new Best Bets a day, not 3 to 7, posted the day before the game, each with a real angle; published ones stay up.
 - Drafts: OFF since Dec 16 (Chris: he picks the games later; settings auto_draft false, also the default); Draft with AI
   in admin drafts the game he picks. When on, the refresh runs best_bets_draft.py after the build (from draft_time ET): today and the next draft_days
   days' best games by the queue's score (trends, Line Check moves, bowls), up to cap per day, 2 a run; the headline is
