@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-30T03:44Z",
+ "fetched": "2026-12-30T04:14Z",
  "days": {
   "2026-12-29": [
    {
@@ -213,13 +213,13 @@
     "home": "FLA",
     "start": "2026-12-31T00:00:00.000Z",
     "ag": {
-     "name": "Colten Ellis",
+     "name": "Ukko-Pekka Luukkonen",
      "status": "projected",
      "news": null,
      "src": null
     },
     "hg": {
-     "name": "Akira Schmid",
+     "name": "Jacob Markstrom",
      "status": "projected",
      "news": null,
      "src": null
@@ -230,7 +230,7 @@
     "home": "BOS",
     "start": "2026-12-31T00:30:00.000Z",
     "ag": {
-     "name": "Tristan Jarry",
+     "name": "Devon Levi",
      "status": "projected",
      "news": null,
      "src": null
@@ -247,13 +247,13 @@
     "home": "VAN",
     "start": "2026-12-31T02:30:00.000Z",
     "ag": {
-     "name": "Philipp Grubauer",
+     "name": "Joey Daccord",
      "status": "projected",
      "news": null,
      "src": null
     },
     "hg": {
-     "name": "Kevin Lankinen",
+     "name": "Leevi Merilainen",
      "status": "projected",
      "news": null,
      "src": null
@@ -264,7 +264,7 @@
     "home": "LA",
     "start": "2026-12-31T03:00:00.000Z",
     "ag": {
-     "name": "Anthony Stolarz",
+     "name": "Sergei Bobrovsky",
      "status": "projected",
      "news": null,
      "src": null
