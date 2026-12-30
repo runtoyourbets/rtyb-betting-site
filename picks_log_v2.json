@@ -36053,13 +36053,14 @@
    "sel": "home",
    "sport": "ncaab",
    "start": "2026-12-30T19:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.9524
   },
   "ncaab|401926075|1h|ats|home": {
    "against": 0,
