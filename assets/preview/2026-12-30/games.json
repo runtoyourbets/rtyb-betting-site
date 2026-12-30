@@ -370,7 +370,7 @@
    },
    {
     "label": "NBA · Philadelphia 76ers at Phoenix Suns · 9:00 PM ET",
-    "trends": 5,
+    "trends": 11,
     "value": "nba:401910223"
    },
    {
@@ -385,7 +385,7 @@
    },
    {
     "label": "NHL · Seattle Kraken at Vancouver Canucks · 9:30 PM ET",
-    "trends": 10,
+    "trends": 7,
     "value": "nhl:2026020640"
    },
    {
@@ -395,7 +395,7 @@
    },
    {
     "label": "NHL · Toronto Maple Leafs at Los Angeles Kings · 10:00 PM ET",
-    "trends": 7,
+    "trends": 11,
     "value": "nhl:2026020641"
    },
    {
@@ -445,7 +445,7 @@
    },
    {
     "label": "Philadelphia 76ers at Phoenix Suns · 9:00 PM ET",
-    "trends": 5,
+    "trends": 11,
     "value": "nba:401910223"
    },
    {
@@ -1030,12 +1030,12 @@
    },
    {
     "label": "Seattle Kraken at Vancouver Canucks · 9:30 PM ET",
-    "trends": 10,
+    "trends": 7,
     "value": "nhl:2026020640"
    },
    {
     "label": "Toronto Maple Leafs at Los Angeles Kings · 10:00 PM ET",
-    "trends": 7,
+    "trends": 11,
     "value": "nhl:2026020641"
    }
   ],
