@@ -15581,13 +15581,14 @@
    "sel": "lo",
    "sport": "ncaab",
    "start": "2026-12-30T00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Under",
     "Rider",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "ncaab|401906796|game|total|hi": {
    "against": 0,
@@ -15909,14 +15910,15 @@
    "sel": "home",
    "sport": "ncaab",
    "start": "2026-12-30T00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Hot",
     "Home Cooking",
     "Road Weary"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "ncaab|401906875|1h|ats|home": {
    "against": 0,
@@ -32128,12 +32130,13 @@
    "sel": "away",
    "sport": "ncaab",
    "start": "2026-12-30T00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "ncaab|401923266|1h|ats|home": {
    "against": 0,
@@ -33405,12 +33408,13 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-30T00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Over",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "ncaab|401924878|1h|ats|away": {
    "against": 0,
@@ -34278,6 +34282,58 @@
    ],
    "tier": "A",
    "units": -1.0
+  },
+  "ncaab|401925019|1h|ats|home": {
+   "against": 0,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "lamar-cardinals",
+   "close": {
+    "line": -10.5,
+    "price": -110
+   },
+   "clv": -0.0111,
+   "clv_line": 0.0,
+   "date": "2026-12-29",
+   "evidence": [
+    "E1",
+    "E3",
+    "E1",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401925019",
+   "home": "boise-state-broncos",
+   "id": "ncaab|401925019|1h|ats|home",
+   "line": -10.5,
+   "lines": [
+    "LAM 1H ats, season badge 30% (3-7) +3.43u",
+    "LAM 1H ats, Last 10 30% (3-7) +3.43u",
+    "BOIS 1H ats, leans W 8 of 13"
+   ],
+   "mkt": "ats",
+   "net": 5,
+   "other": null,
+   "pick": "BOIS 1H Spread -10.5",
+   "posted": "2026-12-29T05:06Z",
+   "price": -115,
+   "says": [
+    "LAM has covered the 1st-half spread in just 3 of 10 this season (30%).",
+    "BOIS has covered the 1st-half spread in 8 of 13 this season.",
+    "Matchup: BOIS usually covers the 1st half and LAM usually doesn't (Mismatch).",
+    "LAM has covered the 1st-half spread in just 3 of its last 10 (30%)."
+   ],
+   "seg": "1h",
+   "sel": "home",
+   "sport": "ncaab",
+   "start": "2026-12-30T02:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Hot"
+   ],
+   "tier": "B"
   },
   "ncaab|401925034|1h|total|hi": {
    "against": 0,
@@ -37001,6 +37057,58 @@
    ],
    "tier": "B",
    "units": -1.0
+  },
+  "ncaab|401929183|game|total|hi": {
+   "against": 0,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "fresno-state-bulldogs",
+   "close": {
+    "line": 147.5,
+    "price": -110
+   },
+   "clv": 0.0,
+   "clv_line": -2.0,
+   "date": "2026-12-29",
+   "evidence": [
+    "E1",
+    "E1",
+    "E3",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401929183",
+   "home": "uc-irvine-anteaters",
+   "id": "ncaab|401929183|game|total|hi",
+   "line": 149.5,
+   "lines": [
+    "UCI GAME total, season badge 70% (7-3) +3.54u",
+    "FRES GAME total, leans O 8 of 13",
+    "UCI GAME total, Last 10 70% (7-3) +3.54u"
+   ],
+   "mkt": "total",
+   "net": 5,
+   "other": null,
+   "pick": "Game Over 149.5",
+   "posted": "2026-12-29T05:06Z",
+   "price": -110,
+   "says": [
+    "UCI has gone Over in 7 of 10 this season (70%).",
+    "FRES has gone Over in 8 of 13 this season.",
+    "Matchup: both teams lean Over (Fireworks).",
+    "UCI has gone Over in 7 of its last 10 (70%)."
+   ],
+   "seg": "game",
+   "sel": "hi",
+   "sport": "ncaab",
+   "start": "2026-12-30T02:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Hot"
+   ],
+   "tier": "B"
   },
   "ncaab|401929194|game|total|hi": {
    "against": 0,
@@ -61357,6 +61465,57 @@
     "Rider",
     "Hot",
     "Due"
+   ],
+   "tier": "B"
+  },
+  "nhl|2026020633|1p|btts|lo": {
+   "against": 0,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "STL",
+   "close": {
+    "line": null,
+    "price": -190
+   },
+   "clv": 0.0,
+   "date": "2026-12-29",
+   "evidence": [
+    "E1",
+    "E1",
+    "E3",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "2026020633",
+   "home": "COL",
+   "id": "nhl|2026020633|1p|btts|lo",
+   "line": null,
+   "lines": [
+    "STL 1P btts, leans N 26 of 40",
+    "COL 1P btts, leans N 23 of 37",
+    "COL 1P btts, Last 10 70% (7-3) +0.64u"
+   ],
+   "mkt": "btts",
+   "net": 4,
+   "other": null,
+   "pick": "1P BTTS No",
+   "posted": "2026-12-29T08:16Z",
+   "price": -190,
+   "says": [
+    "STL has seen a team held scoreless in the 1st period in 26 of 40 this season.",
+    "COL has seen a team held scoreless in the 1st period in 23 of 37 this season.",
+    "Matchup: both teams lean No in the 1st period (Lockdown).",
+    "COL has seen a team held scoreless in the 1st period in 7 of its last 10 (70%)."
+   ],
+   "seg": "1p",
+   "sel": "lo",
+   "sport": "nhl",
+   "start": "2026-12-30T02:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Hot"
    ],
    "tier": "B"
   }

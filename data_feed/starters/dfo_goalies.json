@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-30T01:34Z",
+ "fetched": "2026-12-30T02:03Z",
  "days": {
   "2026-12-29": [
    {
@@ -54,23 +54,6 @@
     }
    },
    {
-    "away": "DAL",
-    "home": "OTT",
-    "start": "2026-12-30T00:00:00.000Z",
-    "ag": {
-     "name": "Jake Oettinger",
-     "status": "confirmed",
-     "news": "Oettinger will start Tuesday in Ottawa.",
-     "src": "Mike Heika"
-    },
-    "hg": {
-     "name": "Linus Ullmark",
-     "status": "confirmed",
-     "news": "Ullmark will start vs. Dallas on Tuesday.",
-     "src": "Bruce Garrioch"
-    }
-   },
-   {
     "away": "CAR",
     "home": "PIT",
     "start": "2026-12-30T00:00:00.000Z",
@@ -85,6 +68,23 @@
      "status": "confirmed",
      "news": "Murashov will start vs. Carolina on Tuesday.",
      "src": "Dan Potash"
+    }
+   },
+   {
+    "away": "DAL",
+    "home": "OTT",
+    "start": "2026-12-30T00:00:00.000Z",
+    "ag": {
+     "name": "Jake Oettinger",
+     "status": "confirmed",
+     "news": "Oettinger will start Tuesday in Ottawa.",
+     "src": "Mike Heika"
+    },
+    "hg": {
+     "name": "Linus Ullmark",
+     "status": "confirmed",
+     "news": "Ullmark will start vs. Dallas on Tuesday.",
+     "src": "Bruce Garrioch"
     }
    },
    {
@@ -144,9 +144,9 @@
     "start": "2026-12-30T02:00:00.000Z",
     "ag": {
      "name": "Joel Hofer",
-     "status": "likely",
-     "news": "Hofer is expected to start Tuesday in Colorado.",
-     "src": "St. Louis Blues"
+     "status": "confirmed",
+     "news": "Hofer will start Tuesday in Colorado.",
+     "src": "NHL.com"
     },
     "hg": {
      "name": "Scott Wedgewood",
