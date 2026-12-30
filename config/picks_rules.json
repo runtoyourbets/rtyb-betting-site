@@ -110,6 +110,23 @@
  "per_game": 3,
  "one_per_side": true,
  "one_per_side_note": "Chris, Dec 14: one pick per game per side (a team across every market and segment; each total side once).",
+ "moved_our_way": {
+  "on": true,
+  "from": "2026-12-31",
+  "sports": [
+   "nba",
+   "wnba",
+   "ncaab",
+   "nfl",
+   "ncaaf"
+  ],
+  "bar": {
+   "game": 1.5,
+   "1h": 1.0,
+   "1q": 0.5
+  },
+  "_about": "Chris, Dec 30: a spread or total whose line already moved our way by this much isn't posted (we'd take the worse number). December: 40% (34-52, -20.1u). Skipped picks are kept in the private log's `late`."
+ },
  "per_sport_day": 30,
  "free": 3,
  "drop_evidence": [],

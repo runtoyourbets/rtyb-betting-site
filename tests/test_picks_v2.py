@@ -57,6 +57,25 @@ class RulesTest(unittest.TestCase):
         self.assertEqual([p['id'] for p in out], ['3', '4'])
 
 
+    def test_a_line_that_already_moved_our_way_is_skipped(self):
+        # Chris, Dec 30: those picks went 34-52 in December; against us, or no move, still posts
+        import os
+        p = lambda mkt, sel, line, seg='1h', **k: dict({'sport': 'nba', 'date': '2027-01-05', 'away': 'NO', 'home': 'DET', 'seg': seg, 'mkt': mkt, 'sel': sel, 'line': line}, **k)
+        f = os.path.join(P.ROOT, 'nba', 'odds', '2027-01-05.json')
+        og = {'away': 'NO', 'home': 'DET', 'open': {'1h': {'ats': {'away': {'line': 5.5}, 'home': {'line': -5.5}}, 'total': {'line': 113.5}}}}
+        c = {f: {('no', 'det'): og}}
+        late = lambda q: P.too_late(q, R, dict(c))
+        self.assertEqual(late(p('ats', 'home', -7)), 1.5)      # we'd lay more than the open
+        self.assertEqual(late(p('ats', 'away', 4.5)), 1.0)     # we'd get less
+        self.assertIsNone(late(p('ats', 'away', 7)))           # moved against us: a better number
+        self.assertIsNone(late(p('ats', 'home', -6)))          # under the bar
+        self.assertEqual(late(p('total', 'hi', 115)), 1.5)
+        self.assertEqual(late(p('total', 'lo', 112)), 1.5)
+        self.assertIsNone(late(p('total', 'lo', 115)))
+        self.assertIsNone(late(p('ats', 'home', -7, date='2026-12-30')))   # from Dec 31 on
+        self.assertNotIn('late', P.public_log({'picks': {}, 'late': {'x': 1}}, __import__('datetime').datetime(2027, 1, 5)))
+
+
 class GradeTest(unittest.TestCase):
     def test_results(self):
         x = g(res={'1q': {'sc': [30, 27], 'su': 'W', 'ats': 'L', 'tot': 'O'}})

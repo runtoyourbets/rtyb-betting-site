@@ -457,6 +457,10 @@ how to push safely and what's still open: HANDOFF.md (read it first).
   LateGamesTest): daily sports post nothing until every earlier game in the sport is final (about 1 to 1:30 AM ET), football until both
   teams' earlier games are; a game stuck 12+ hours never holds them. A posted pick's reasons, records, tags and tier keep up until its
   game starts; the bet, line, price and posted time never change. Before: 23 of 1,144 picks (Dec 1-29) posted before a team's last game ended.
+- Picks: no late ones (Chris, Dec 30; config picks_rules.json moved_our_way, picks_v2.too_late): from Dec 31 a spread or total (NBA, WNBA,
+  college, NFL) isn't posted once its line has already moved our way from the open by the bar (game 1.5, half 1, quarter 0.5): those went 40%
+  (34-52, -20.1u) in December. Lines that moved against us still post (52-50), and they're not relabeled Contrarian: fading every move loses more
+  than following. Skipped picks are kept in the private log's `late`, never the public one. Next: is Stacked (it needs the move) picking late lines?
 - Streaks index (/streaks/) and the conference pages' Streaks (Chris, Dec 7,
   front.streaks_ahead): the coming slate's runs of 3+ in the first segments;
   none there, every market; fewer than 3, the next games fill in, day by day

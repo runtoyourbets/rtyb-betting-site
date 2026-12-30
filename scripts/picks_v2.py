@@ -82,7 +82,7 @@ def public_log(log, now):
     stamp = now.strftime('%Y-%m-%dT%H:%M')
     keep = {k: p for k, p in (log.get('picks') or {}).items()
             if p.get('status') not in ('pending', None) or p.get('close') or (p.get('start') or '9999')[:16] <= stamp}
-    return dict(log, picks=keep)
+    return dict({k: v for k, v in log.items() if k != 'late'}, picks=keep)   # `late` (skipped picks) stays private
 NODE_HELPER = os.path.join(ROOT, 'scripts', 'picks_v2_node.js')
 FULL = ('game', '2h')
 SIT_MARKETS = {'nba': ['ats', 'tot', 'su'], 'wnba': ['ats', 'tot', 'su'], 'ncaab': ['ats', 'tot'],
@@ -1130,6 +1130,33 @@ def todays_picks(now, R=None):
     return out
 
 
+def too_late(p, R, cache=None):
+    """How far the line had already moved our way before we post, when that clears the bar (config moved_our_way); else None.
+    Chris, Dec 30: those picks took the worse number and went 40% (34-52, -20.1u) in December; a line that moved against us,
+    or not at all, is fine (52-50 and 327-291). Spreads and totals of the spread sports only, what the test covered."""
+    c = R.get('moved_our_way') or {}
+    bar = (c.get('bar') or {}).get(p.get('seg'))
+    if not c.get('on') or not bar or p.get('mkt') not in ('ats', 'total') or p['sport'] not in (c.get('sports') or ()) or p['date'] < c.get('from', ''):
+        return None
+    f = os.path.join(ROOT, sports.BY_KEY[p['sport']]['slug'], 'odds', f"{p['date']}.json")
+    cache = {} if cache is None else cache
+    if f not in cache:
+        cache[f] = {(str(g.get('away')).lower(), str(g.get('home')).lower()): g for g in (read_json(f, {}) or {}).get('games') or []}
+    g = cache[f].get((str(p['away']).lower(), str(p['home']).lower())) or {}
+    import linecheck
+    o = linecheck._merge(g, 'open', p['seg']).get(p['mkt']) if g else None
+    if p['mkt'] == 'ats':
+        o = (o or {}).get(p['sel']) or {}
+        o = o[0] if isinstance(o, (list, tuple)) and o else o.get('line') if isinstance(o, dict) else None
+    else:
+        o = (o or {}).get('line')
+    if not num(o) or not num(p.get('line')):
+        return None
+    # our side's number got worse: a spread went down for our team, a total went up on an Over or down on an Under
+    d = (o - p['line']) if p['mkt'] == 'ats' else (p['line'] - o) if p['sel'] == 'hi' else (o - p['line'])
+    return round(d, 1) if d >= bar else None
+
+
 def update(now=None):
     """The build's step: post new picks (posted picks never change), save the
     closing line and CLV once a game starts, grade finished ones."""
@@ -1143,7 +1170,17 @@ def update(now=None):
         q = log['picks'].get(p['id'])
         if q and q.get('status') in ('pending', None):
             freshen(q, p)
-    fresh = cap([p for p in today if p['id'] not in log['picks']], R, taken)
+    new, late, files = [], log.setdefault('late', {}), {}
+    for p in today:
+        if p['id'] in log['picks']:
+            continue
+        d = too_late(p, R, files)
+        if d is None:
+            late.pop(p['id'], None)   # it came back: it can post again
+            new.append(p)
+        else:   # not posted; kept in the private log so the morning report can say how these would have done
+            late[p['id']] = dict({k: p.get(k) for k in ('id', 'sport', 'game', 'date', 'start', 'away', 'home', 'seg', 'mkt', 'sel', 'line', 'price', 'pick', 'posted')}, moved=d)
+    fresh = cap(new, R, taken)
     for p in fresh:
         p['status'] = 'pending'
         log['picks'][p['id']] = p
