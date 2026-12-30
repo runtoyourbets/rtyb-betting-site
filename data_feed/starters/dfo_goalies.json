@@ -1,24 +1,7 @@
 {
- "fetched": "2026-12-30T02:22Z",
+ "fetched": "2026-12-30T02:53Z",
  "days": {
   "2026-12-29": [
-   {
-    "away": "CBJ",
-    "home": "MTL",
-    "start": "2026-12-30T00:00:00.000Z",
-    "ag": {
-     "name": "Jet Greaves",
-     "status": "confirmed",
-     "news": "Greaves will start in Montreal on Tuesday.",
-     "src": "Dave Maetzold"
-    },
-    "hg": {
-     "name": "Jakub Dobes",
-     "status": "confirmed",
-     "news": "Dobes will start vs. Columbus on Tuesday.",
-     "src": "Eric Engels"
-    }
-   },
    {
     "away": "DET",
     "home": "NYR",
@@ -54,23 +37,6 @@
     }
    },
    {
-    "away": "DAL",
-    "home": "OTT",
-    "start": "2026-12-30T00:00:00.000Z",
-    "ag": {
-     "name": "Jake Oettinger",
-     "status": "confirmed",
-     "news": "Oettinger will start Tuesday in Ottawa.",
-     "src": "Mike Heika"
-    },
-    "hg": {
-     "name": "Linus Ullmark",
-     "status": "confirmed",
-     "news": "Ullmark will start vs. Dallas on Tuesday.",
-     "src": "Bruce Garrioch"
-    }
-   },
-   {
     "away": "CAR",
     "home": "PIT",
     "start": "2026-12-30T00:00:00.000Z",
@@ -88,20 +54,37 @@
     }
    },
    {
-    "away": "VGK",
-    "home": "CHI",
-    "start": "2026-12-30T01:00:00.000Z",
+    "away": "CBJ",
+    "home": "MTL",
+    "start": "2026-12-30T00:00:00.000Z",
     "ag": {
-     "name": "Adin Hill",
+     "name": "Jet Greaves",
      "status": "confirmed",
-     "news": "Hill led the Golden Knights onto the ice for warmups.",
-     "src": "@GoldenKnights"
+     "news": "Greaves will start in Montreal on Tuesday.",
+     "src": "Dave Maetzold"
     },
     "hg": {
-     "name": "Spencer Knight",
+     "name": "Jakub Dobes",
      "status": "confirmed",
-     "news": "Knight led the Blackhawks onto the ice for warmups.",
-     "src": "Ben Pope"
+     "news": "Dobes will start vs. Columbus on Tuesday.",
+     "src": "Eric Engels"
+    }
+   },
+   {
+    "away": "DAL",
+    "home": "OTT",
+    "start": "2026-12-30T00:00:00.000Z",
+    "ag": {
+     "name": "Jake Oettinger",
+     "status": "confirmed",
+     "news": "Oettinger will start Tuesday in Ottawa.",
+     "src": "Mike Heika"
+    },
+    "hg": {
+     "name": "Linus Ullmark",
+     "status": "confirmed",
+     "news": "Ullmark will start vs. Dallas on Tuesday.",
+     "src": "Bruce Garrioch"
     }
    },
    {
@@ -119,6 +102,23 @@
      "status": "confirmed",
      "news": "Wolf will start vs. San Jose on Tuesday.",
      "src": "Pat Steinberg"
+    }
+   },
+   {
+    "away": "VGK",
+    "home": "CHI",
+    "start": "2026-12-30T01:00:00.000Z",
+    "ag": {
+     "name": "Adin Hill",
+     "status": "confirmed",
+     "news": "Hill led the Golden Knights onto the ice for warmups.",
+     "src": "@GoldenKnights"
+    },
+    "hg": {
+     "name": "Spencer Knight",
+     "status": "confirmed",
+     "news": "Knight led the Blackhawks onto the ice for warmups.",
+     "src": "Ben Pope"
     }
    },
    {
