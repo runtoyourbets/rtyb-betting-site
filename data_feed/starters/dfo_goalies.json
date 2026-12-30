@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-30T16:14Z",
+ "fetched": "2026-12-30T16:44Z",
  "days": {
   "2026-12-30": [
    {
@@ -25,9 +25,9 @@
     "start": "2026-12-31T00:00:00.000Z",
     "ag": {
      "name": "Ukko-Pekka Luukkonen",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "likely",
+     "news": "Luukkonen is in the starter's crease at Buffalo's morning skate.",
+     "src": "Mike Harrington"
     },
     "hg": {
      "name": "Jacob Markstrom",
@@ -42,9 +42,9 @@
     "start": "2026-12-31T00:30:00.000Z",
     "ag": {
      "name": "Devon Levi",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "likely",
+     "news": "Levi is expected to start in Boston on Wednesday.",
+     "src": "Bob Stauffer"
     },
     "hg": {
      "name": "Michael DiPietro",
