@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-29T23:30Z",
+ "fetched": "2026-12-29T23:55Z",
  "days": {
   "2026-12-29": [
    {
@@ -8,9 +8,9 @@
     "start": "2026-12-30T00:00:00.000Z",
     "ag": {
      "name": "Juuse Saros",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Saros led the Predators onto the ice for warmups.",
+     "src": "Brooks Bratten"
     },
     "hg": {
      "name": "Dennis Hildeby",
@@ -76,9 +76,9 @@
     "start": "2026-12-30T00:00:00.000Z",
     "ag": {
      "name": "Brandon Bussi",
-     "status": "likely",
-     "news": "Bussi will likely start Tuesday in Pittsburgh.",
-     "src": "Walt Ruff"
+     "status": "confirmed",
+     "news": "Bussi led the Hurricanes onto the ice for warmups.",
+     "src": "Josh Getzoff"
     },
     "hg": {
      "name": "Sergei Murashov",

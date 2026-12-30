@@ -280,11 +280,6 @@
     "value": "ncaab:401928839"
    },
    {
-    "label": "NCAAB · Iona at Merrimack · 7:00 PM ET",
-    "trends": 5,
-    "value": "ncaab:401921196"
-   },
-   {
     "label": "NCAAB · Marist at Mount St. Mary's · 7:00 PM ET",
     "trends": 8,
     "value": "ncaab:401920929"
@@ -323,6 +318,11 @@
     "label": "NCAAB · Siena at Fairfield · 7:00 PM ET",
     "trends": 7,
     "value": "ncaab:401924767"
+   },
+   {
+    "label": "NCAAB · Iona at Merrimack · 7:30 PM ET",
+    "trends": 5,
+    "value": "ncaab:401921196"
    },
    {
     "label": "NCAAB · Northwestern State at Stephen F. Austin · 7:30 PM ET",
@@ -809,11 +809,6 @@
     "value": "ncaab:401928839"
    },
    {
-    "label": "Iona at Merrimack · 7:00 PM ET",
-    "trends": 5,
-    "value": "ncaab:401921196"
-   },
-   {
     "label": "Marist at Mount St. Mary's · 7:00 PM ET",
     "trends": 8,
     "value": "ncaab:401920929"
@@ -852,6 +847,11 @@
     "label": "Siena at Fairfield · 7:00 PM ET",
     "trends": 7,
     "value": "ncaab:401924767"
+   },
+   {
+    "label": "Iona at Merrimack · 7:30 PM ET",
+    "trends": 5,
+    "value": "ncaab:401921196"
    },
    {
     "label": "Northwestern State at Stephen F. Austin · 7:30 PM ET",

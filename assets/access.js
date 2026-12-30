@@ -2213,7 +2213,7 @@
           t = 'Your books first';
           x = 'Your sportsbooks lead the table, in your order, and the best price among them is outlined in green. Don\'t see a book? Change books to add it.';
           btn = 'Change books';
-        } else { t = 'Want to see your books?'; x = 'Pick the sportsbooks you use, and futures put your books first, with the best price among them outlined. Phones show 3 books: don\'t see yours? Pick it, and it moves to the front.'; btn = 'Pick your books'; }
+        } else { t = 'Want to see your books?'; x = 'Pick the sportsbooks you use, and futures put your books first, with the best price among them outlined. On a phone, swipe the table to see every book.'; btn = 'Pick your books'; }
       } else if (kind === 'odds') {
         if (p.books.length) {
           t = 'The best price at your books';
