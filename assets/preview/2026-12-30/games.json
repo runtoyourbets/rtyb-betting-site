@@ -325,7 +325,7 @@
    },
    {
     "label": "NBA · Boston Celtics at Chicago Bulls · 8:00 PM ET",
-    "trends": 19,
+    "trends": 18,
     "value": "nba:401910222"
    },
    {
@@ -370,7 +370,7 @@
    },
    {
     "label": "NBA · Philadelphia 76ers at Phoenix Suns · 9:00 PM ET",
-    "trends": 15,
+    "trends": 14,
     "value": "nba:401910223"
    },
    {
@@ -400,7 +400,7 @@
    },
    {
     "label": "NBA · Houston Rockets at Golden State Warriors · 10:00 PM ET",
-    "trends": 23,
+    "trends": 22,
     "value": "nba:401910225"
    }
   ],
@@ -435,7 +435,7 @@
    },
    {
     "label": "Boston Celtics at Chicago Bulls · 8:00 PM ET",
-    "trends": 19,
+    "trends": 18,
     "value": "nba:401910222"
    },
    {
@@ -445,12 +445,12 @@
    },
    {
     "label": "Philadelphia 76ers at Phoenix Suns · 9:00 PM ET",
-    "trends": 15,
+    "trends": 14,
     "value": "nba:401910223"
    },
    {
     "label": "Houston Rockets at Golden State Warriors · 10:00 PM ET",
-    "trends": 23,
+    "trends": 22,
     "value": "nba:401910225"
    }
   ],
