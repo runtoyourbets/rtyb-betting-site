@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-30T15:00Z",
+ "fetched": "2026-12-30T15:24Z",
  "days": {
   "2026-12-30": [
    {
@@ -111,7 +111,7 @@
     "home": "OTT",
     "start": "2026-12-31T19:00:00.000Z",
     "ag": {
-     "name": "Sergei Murashov",
+     "name": "Arturs Silovs",
      "status": "projected",
      "news": null,
      "src": null
@@ -145,7 +145,7 @@
     "home": "DET",
     "start": "2026-12-31T19:00:00.000Z",
     "ag": {
-     "name": "Brandon Bussi",
+     "name": "Pyotr Kochetkov",
      "status": "projected",
      "news": null,
      "src": null
