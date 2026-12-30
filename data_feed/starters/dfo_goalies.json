@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-30T14:14Z",
+ "fetched": "2026-12-30T14:39Z",
  "days": {
   "2026-12-30": [
    {
@@ -128,7 +128,7 @@
     "home": "TB",
     "start": "2026-12-31T19:00:00.000Z",
     "ag": {
-     "name": "Jakub Dobes",
+     "name": "Jacob Fowler",
      "status": "projected",
      "news": null,
      "src": null
@@ -151,7 +151,7 @@
      "src": null
     },
     "hg": {
-     "name": "Daniil Tarasov",
+     "name": "Michal Postava",
      "status": "projected",
      "news": null,
      "src": null
