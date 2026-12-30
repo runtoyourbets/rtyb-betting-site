@@ -34667,12 +34667,13 @@
    "sel": "home",
    "sport": "ncaab",
    "start": "2026-12-30T02:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Chalk",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "ncaab|401925034|1h|total|hi": {
    "against": 0,
