@@ -150,16 +150,23 @@ def ranked(tally, now_rows, newest):
     return out
 
 
-def picks_block(index, log, names_for=None):
-    """Our graded picks by what the line did from the open to the close, and against the four. `now` / `fade`: the same
-    picks bet at the closing number instead (what's on the board right before the start), and the other side of them."""
-    split = {k: [0, 0, 0, 0.0] for k in ('with', 'none', 'against', 'fits', 'opposite')}
-    at = {k: {'now': [0, 0, 0, 0.0], 'fade': [0, 0, 0, 0.0]} for k in ('with', 'against', 'fits', 'opposite')}
-    sport_rows, rows, today = {}, [], []
+GROUPS = ('with', 'none', 'against', 'fits', 'opposite')
+SHOW = 150   # graded games kept in each group's list
+
+
+def picks_block(index, log, names_for=None, since=None):
+    """Our picks by what the line did from the open to the start, and against the first four. For each group: `split` (our
+    pick at the posted line), `at` (`now` / `fade`: our pick, and the other side, at the closing number and best price: what's
+    on the board right before the start), and the games (Chris, Dec 30: "I want to see that 7 and 2... then it just says 5
+    pending"): `open` still to finish (from `since` on), `rows` graded, newest first. A row's g lists its groups."""
+    split = {k: [0, 0, 0, 0.0] for k in GROUPS}
+    at = {k: {'now': [0, 0, 0, 0.0], 'fade': [0, 0, 0, 0.0]} for k in GROUPS}
+    sport_rows, rows, pending = {}, [], []
 
     def count(t, res, u):
         t[{'W': 0, 'L': 1, 'P': 2}[res]] += 1
         t[3] = round(t[3] + u, 2)
+
     for p in log:
         m = {'spread': 'ats'}.get(p.get('mkt'), p.get('mkt'))
         side = side_of(p.get('sel'))
@@ -173,34 +180,41 @@ def picks_block(index, log, names_for=None):
         sig = signal_of(p['sport'], p['seg'], m, d) if d else None
         lab = 'none' if not d else 'with' if d == side else 'against'
         four = None if not sig else 'fits' if sig[1] == side else 'opposite'
-        row = {'d': p['date'], 'sp': p['sport'], 'pick': p.get('pick'), 'price': p.get('price'), 'mv': lab, 'four': four,
-               'game': f"{str(p['away']).upper()} @ {str(p['home']).upper()}", 'st': p.get('start'), 'o': x.get('o'), 'n': x.get('n'), 'kind': x.get('kind'), 'tot': int(m == 'total')}
+        groups = [k for k in (lab, four) if k]
+        best, nm = linecheck._merge(g, 'best', p['seg']), (names_for(p['sport']) if names_for else {})
+        row = {'d': p['date'], 'sp': p['sport'], 'pick': p.get('pick'), 'price': p.get('price'), 'g': groups, 'sg': p['seg'],
+               'game': f"{nm.get(g['away'], g['away'].upper())} @ {nm.get(g['home'], g['home'].upper())}", 'st': p.get('start') or g.get('start'), 'o': x.get('o'), 'n': x.get('n'),
+               'kind': x.get('kind'), 'tot': int(m == 'total')}
+        sides = {'now': side, 'fade': -side} if d else {}
+        for k, sd in sides.items():
+            row[k] = {'bet': bet_words(g, m, sd, x, nm), 'price': price(best, m, sd > 0)}
         res = p.get('status')
         if res in ('W', 'L', 'P'):
             u = unit(res, p.get('price'))
-            for k in (lab, four):
-                if k:
-                    split[k][{'W': 0, 'L': 1, 'P': 2}[res]] += 1
-                    split[k][3] = round(split[k][3] + u, 2)
+            row.update(res=res, u=round(u, 2))
+            for k in groups:
+                count(split[k], res, u)
             r = L.grade(m, x, (g.get('score') or {}).get(p['seg'])) if d else None
+            for k, sd in (sides.items() if r else ()):
+                rr = r if d == sd else flip(r)
+                row[k].update(res=rr, u=round(unit(rr, row[k]['price']), 2))
+                for q in groups:
+                    count(at[q][k], rr, unit(rr, row[k]['price']))
             if r:
-                best = linecheck._merge(g, 'best', p['seg'])
-                mine = r if d == side else flip(r)
-                for k in (lab, four):
-                    if k:
-                        count(at[k]['now'], mine, unit(mine, price(best, m, side > 0)))
-                        count(at[k]['fade'], flip(mine), unit(flip(mine), price(best, m, side < 0)))
                 by = sport_rows.setdefault(p['sport'], {}).setdefault(lab, {'pick': [0, 0, 0, 0.0], 'fade': [0, 0, 0, 0.0]})
                 count(by['pick'], res, u)
-                count(by['fade'], flip(mine), unit(flip(mine), price(best, m, side < 0)))
-            if four:
-                rows.append(dict(row, res=res, u=round(u, 2)))
-        elif d:
-            best, nm = linecheck._merge(g, 'best', p['seg']), (names_for(p['sport']) if names_for else {})
-            row['fade'] = {'bet': bet_words(g, m, -side, x, nm), 'price': price(best, m, side < 0)}
-            today.append(row)
-    rows.sort(key=lambda r: r['d'], reverse=True)
-    return {'split': split, 'at': at, 'sports': sport_rows, 'four': rows[:60], 'open': sorted(today, key=lambda r: (r['four'] is None, r['st'] or ''))}
+                count(by['fade'], row['fade']['res'], unit(row['fade']['res'], row['fade']['price']))
+            rows.append(row)
+        elif res in ('pending', None) and p['date'] >= (since or ''):
+            pending.append(row)
+    rows.sort(key=lambda r: (r['d'], r['st'] or ''), reverse=True)
+    seen, keep = {}, []
+    for r in rows:
+        if any(seen.get(k, 0) < SHOW for k in r['g']):
+            keep.append(r)
+        for k in r['g']:
+            seen[k] = seen.get(k, 0) + 1
+    return {'split': split, 'at': at, 'sports': sport_rows, 'rows': keep, 'open': sorted(pending, key=lambda r: r['st'] or '')}
 
 
 def build(now=None, write=True):
@@ -290,7 +304,7 @@ def build(now=None, write=True):
         t['now'].sort(key=lambda r: r['st'] or '')
         out['signals'].append(t)
     out['all'] = ranked(tally, ahead_rows, newest)
-    out['picks'] = picks_block(index, log, names_for)
+    out['picks'] = picks_block(index, log, names_for, (today - timedelta(days=1)).isoformat())
     out['picks']['from'] = min((p['date'] for p in log if p.get('date')), default=None)
     if write:
         os.makedirs(os.path.dirname(OUT), exist_ok=True)

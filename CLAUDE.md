@@ -1427,7 +1427,8 @@ a soft purple band (`--title-bg`) across the top with the title in label style
   a gold number = the top 4 now (move_tracker.ranked), pills Made money both seasons | Every move and the sports, then the green moves on the
   board with the bet. The first four (SIGNALS) stay fixed in a closed box for the fair test. Records: All sports first, green / red cells
   (20+ games). Our picks: green tiles = bet it, red = fade it; the fade is graded at the closing line and best price (picks_block `at`,
-  `sports`), never the flipped record (11% on 1-8 was 7-2 the other way), and today's picks show the side to bet.
+  `sports`), never the flipped record (11% on 1-8 was 7-2 the other way). Each tile leads with the bet to make and its record (Fade our
+  pick 7-2), then "N pending"; a tap opens its games, pending first, then finished, each row the side to bet (picks `open` / `rows`, `g`).
 - Our picks by the move (with / none / against, and fits / goes against the four). Tracked only: no pick changes until Chris says so.
 
 ## Live scores (Chris, Dec 17; canvas "Live scores on Odds and Matchups", option A)

@@ -44,6 +44,21 @@ class MoveTracker(unittest.TestCase):
         self.assertTrue(by[('nhl', '1p', 'ml', '')]['few'])             # too few games this season to turn green
         self.assertFalse(by[('nhl', '1p', 'ml', '')]['both'])
 
+    def test_picks_groups(self):   # a pending pick counts as pending; the fade is graded at the last line, not flipped
+        g = {'away': 'aaa', 'home': 'bbb', 'score': {'game': [100, 101]}}
+        P = lambda st: {'sport': 'nba', 'date': '2026-12-30', 'away': 'aaa', 'home': 'bbb', 'seg': 'game', 'mkt': 'total', 'sel': 'over', 'price': -110, 'status': st, 'pick': 'Game Over 202.5'}
+        was = M.linecheck.game_moves, M.linecheck._merge
+        M.linecheck.game_moves = lambda *a: {'game': {'total': {'d': -1, 'o': [203.5], 'n': [200.5], 'kind': 'line'}}}
+        M.linecheck._merge = lambda *a: {'total': {'line': 200.5, 'over': {'price': -110}, 'under': {'price': -110}}}
+        try:
+            got = M.picks_block({('nba', '2026-12-30', 'aaa', 'bbb'): g}, [P('L'), P('pending'), P('NA')], None, '2026-12-29')
+        finally:
+            M.linecheck.game_moves, M.linecheck._merge = was
+        self.assertEqual((len(got['open']), len(got['rows'])), (1, 1))
+        self.assertEqual(got['rows'][0]['g'], ['against', 'opposite'])
+        self.assertEqual(got['split']['against'][:2], [0, 1])           # our Over 202.5 lost
+        self.assertEqual(got['at']['against']['fade'][:2], [0, 1])      # and so did Under 200.5: 201 landed between
+
     def test_private(self):
         self.assertIn(os.path.join('premium', 'second_half'), M.OUT)   # never a public path
 

@@ -427,8 +427,11 @@
   /* its calculator and tables (Dec 19) */
   .lb-tile.mv-g, .sh-tbl td.mv-g { background: rgba(34,197,94,0.16); } .lb-tile.mv-r, .sh-tbl td.mv-r { background: rgba(248,113,113,0.15); }
   .lb-tile.mv-g { box-shadow: inset 0 0 0 1px rgba(74,222,128,0.55); } .lb-tile.mv-r { box-shadow: inset 0 0 0 1px rgba(248,113,113,0.6); }
-  #movesView .lb-tile .mv-do span { display: inline; color: inherit; font-size: inherit; } #movesView .lb-tile .mv-do .sh-good { color: var(--good); } #movesView .lb-tile .mv-do .sh-bad { color: var(--bad); }
-  .mv-do { margin-top: 8px; font-size: 0.82rem; line-height: 1.45; color: var(--text); } .mv-do strong { display: block; font-size: 0.95rem; }
+  .mv-tiles { grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: none; }
+  #movesView .mv-tile { border: 0; text-align: left; color: var(--text); cursor: pointer; font: inherit; text-transform: none; letter-spacing: 0; display: flex; flex-direction: column; align-items: flex-start; }
+  #movesView .mv-tile strong { font-size: 0.95rem; margin-top: 6px; } #movesView .mv-tile b { font-size: 1.7rem; } .mv-tile i { font-style: normal; font-size: 0.78rem; color: var(--text-muted); margin-top: 6px; }
+  #movesView .mv-tile[aria-pressed="true"] { box-shadow: inset 0 0 0 2px #F5C542; } .mv-h4 { margin: 14px 0 6px; font-size: 0.95rem; }
+  @media (max-width: 900px) { .mv-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mv-tile:last-child { grid-column: 1 / -1; } }
   .sh-tbl tr.mv-g > td:first-child { box-shadow: inset 4px 0 0 var(--good); padding-left: 12px; } .sh-tbl tr.mv-r > td:first-child { box-shadow: inset 4px 0 0 var(--bad); padding-left: 12px; }
   .sh-tbl tr.mv-g > td { background: rgba(34,197,94,0.08); }
   .mv-t { border-radius: 6px; padding: 1px 7px; font-size: 0.78rem; font-weight: 600; background: var(--panel-2); } .mv-t.mv-g { background: rgba(34,197,94,0.2); } .mv-t.mv-r { background: rgba(248,113,113,0.2); }
@@ -3392,7 +3395,7 @@
   });
   // ---- Line Moves (Chris, Dec 29; admin only): scripts/move_tracker.py -> the private repo's second_half/linemoves.json
   // (worker /second/get, sport "linemoves"). The four moves being watched, every sport's records, our picks and the line.
-  var mvLoaded = false, mvDoc = null, mvTab = 'four', mvSport = '*', mvWay = 'follow', mvShow = 'good', mvList = '*';
+  var mvLoaded = false, mvDoc = null, mvTab = 'four', mvSport = '*', mvWay = 'follow', mvShow = 'good', mvList = '*', mvGrp = 'against', mvMore = 20;
   var MV_TABS = [['four', 'All moves'], ['records', 'Records'], ['picks', 'Our picks']];
   var MV_SEG = { '1q': '1st Quarter', '1h': '1st Half', '1p': '1st Period', '1i': '1st Inning', f5: 'First 5', game: 'Game' }, MV_MK = { ats: 'Spread', total: 'Total', ml: 'Moneyline' };
   var MV_SP = { nba: 'NBA', nhl: 'NHL', nfl: 'NFL', ncaab: 'College Basketball', ncaaf: 'College Football', mlb: 'MLB', ncaabase: 'College Baseball', wnba: 'WNBA' };
@@ -3401,6 +3404,7 @@
   function mvSum(xs) { return xs.reduce(function(t, a) { return a ? t.map(function(v, i) { return Math.round((v + a[i]) * 100) / 100; }) : t; }, [0, 0, 0, 0, 0]); }
   function mvLine(r) {   // open -> now, in the numbers people read
     var o = r.o || [], n = r.n || [];
+    if ((r.g || [])[0] === 'none' || (o[0] == null && n[0] == null)) return 'No real move';
     if (r.kind === 'price') return 'Price moved on the same number';
     if (r.tot) return 'Total ' + shNum(o[0]) + ' to ' + shNum(n[0]);
     return 'Home line ' + shNum(o[0], true) + ' to ' + shNum(n[0], true);
@@ -3480,37 +3484,39 @@
       return '<tr><td>' + shLong(x, { weekday: 'short', month: 'short', day: 'numeric' }) + '</td><td>' + mvRec(by()) + '</td><td>' + mvRec(by('ats')) + '</td><td>' + mvRec(by('total')) + '</td><td>' + mvRec(by('ml')) + '</td></tr>'; }).join('') + '</table></div>';
     return out + '<p class="sh-note">1 unit on every move, at the closing line and the best price. "Follow" bets the side the line moved toward; "Fade" bets the other side. Green made money, red lost it (20 or more games).</p>';
   }
-  // our picks by what the line did: green = bet it, red = fade it (both at the number on the board at the start)
-  function mvCall(k, at) {
-    var x = at[k], n = x ? x.now[0] + x.now[1] : 0; if (!n) return null;
-    var by = x.now[3] >= x.fade[3] ? 'bet' : 'fade', a = by === 'bet' ? x.now : x.fade;
-    if (a[3] < 2) return { cls: '', word: 'No edge', a: a, by: by, n: n };
-    return { cls: by === 'bet' ? 'mv-g' : 'mv-r', word: by === 'bet' ? 'Bet our pick' : 'Fade our pick', a: a, by: by, n: n };
+  // our picks by what the line did (Chris, Dec 30: "I want to see that 7 and 2... open them up... 5 pending"): each tile leads
+  // with the bet to make and its record at the last line; a tap opens its games, the ones to come first
+  var MV_GRP = { with: 'Line moved with us', none: 'No real move', against: 'Line moved against us', fits: 'Pick fits one of the four', opposite: 'Pick goes against one of the four' };
+  function mvCall(k, p) {
+    var at = (p.at || {})[k] || {}, now = at.now || [0, 0, 0, 0], fade = at.fade || [0, 0, 0, 0], n = now[0] + now[1];
+    var by = now[3] >= fade[3] ? 'now' : 'fade', a = by === 'now' ? now : fade;
+    if (k === 'none' || !n || a[3] < 2) return { cls: '', word: 'No edge', by: '', a: (p.split || {})[k] || [0, 0, 0, 0] };
+    return { cls: by === 'now' ? 'mv-g' : 'mv-r', word: by === 'now' ? 'Bet our pick' : 'Fade our pick', by: by, a: a };
   }
   function mvPicks() {
-    var p = mvDoc.picks || {}, s = p.split || {}, at = p.at || {};
-    var tile = function(n, k) {
-      var c = mvCall(k, at), t = s[k] || [0, 0, 0, 0], m = t[0] + t[1];
-      return '<div class="lb-tile ' + (c ? c.cls : '') + '"><span>' + n + '</span><b>' + (m ? Math.round(100 * t[0] / m) + '%' : '-') + '</b><em>' + (m ? t[0] + '-' + t[1] + ' \u00b7 ' + shU(t[3]) : 'No plays') + '</em>' +
-        (c && c.cls ? '<div class="mv-do"><strong>' + c.word + '</strong> ' + (c.by === 'fade' ? 'The other side: ' : 'At the last line: ') + mvRec(c.a) + (c.n < 40 ? '<br>Small sample' : '') + '</div>' : m ? '<div class="mv-do"><strong>No edge</strong></div>' : '') + '</div>';
+    var p = mvDoc.picks || {}, s = p.split || {}, open = (p.open || []).filter(function(r) { return r.g; }), done = p.rows || [];
+    var has = function(k) { return function(r) { return r.g.indexOf(k) >= 0; }; };
+    var tile = function(k) {
+      var c = mvCall(k, p), t = s[k] || [0, 0, 0, 0], m = t[0] + t[1], n = c.a[0] + c.a[1], w = open.filter(has(k)).length;
+      return '<button type="button" class="lb-tile mv-tile ' + c.cls + '" data-mv-grp="' + k + '" aria-pressed="' + (k === mvGrp) + '"><span>' + MV_GRP[k] + '</span><strong>' + c.word + '</strong>' +
+        '<b>' + (n ? c.a[0] + '-' + c.a[1] : '-') + '</b><em>' + (n ? Math.round(100 * c.a[0] / n) + '% \u00b7 ' + shU(c.a[3]) : 'No games yet') + '</em>' +
+        '<i>' + (w ? w + ' pending' : 'None pending') + (c.by === 'fade' ? ' \u00b7 our picks ' + t[0] + '-' + t[1] : '') + (c.by && n < 40 ? ' \u00b7 small sample' : '') + '</i></button>';
     };
-    var row = function(r) {
-      var c = (r.four && mvCall(r.four, at)) || mvCall(r.mv, at), f = r.fade || {};
-      if (!c || !c.cls) return mvRow(r);
-      return mvRow(c.by === 'fade' && f.bet ? Object.assign({}, r, { cls: 'mv-r', tag: 'Fade', bet: f.bet, price: f.price, sub: 'Our pick was ' + escHtml(r.pick || '') }) : Object.assign({}, r, { cls: c.cls, tag: c.by === 'bet' ? 'Bet' : 'Fade' }));
+    var c = mvCall(mvGrp, p), row = function(r) {
+      var x = c.by && r[c.by];
+      if (!x) return mvRow(Object.assign({ tag: MV_SP[r.sp] }, r));
+      return mvRow(Object.assign({}, r, { tag: MV_SP[r.sp], bet: x.bet, price: x.price, res: x.res, u: x.u, seg: r.sg, sub: c.by === 'fade' ? 'Our pick: ' + escHtml(r.pick || '') : '' }));
     };
-    var four = (p.open || []).filter(function(r) { return r.four; }), rest = (p.open || []).filter(function(r) { return !r.four; });
-    var grp = function(t, xs, fn) { return xs.length ? '<h3 class="lb-h">' + t + '</h3><div class="lb-list">' + xs.map(fn || row).join('') + '</div>' : ''; };
+    var o = open.filter(has(mvGrp)), d = done.filter(has(mvGrp)).filter(function(r) { return !c.by || (r[c.by] && r[c.by].res); });
     var by = p.sports || {}, cell = function(x, k) { return !x ? '<td>-</td>' : '<td' + mvCell(x[k]) + '>' + mvRec(x[k]) + '</td>'; };
     var bs = Object.keys(MV_SP).filter(function(k) { return by[k]; });
-    return '<p class="sh-note">Our graded picks since ' + (p.from ? shLong(p.from, { month: 'short', day: 'numeric' }) : 'the start') + ', by where the line went from the open to the start of the game. <b class="mv-t mv-g">Green</b> is one to bet, <b class="mv-t mv-r">red</b> is one to fade.</p><div class="lb-tiles">' + tile('Moved with us', 'with') + tile('No real move', 'none') + tile('Moved against us', 'against') + '</div>' +
-      '<h3 class="lb-h">Our picks and the first four</h3><div class="lb-tiles lb-two">' + tile('Pick fits the move', 'fits') + tile('Pick goes against it', 'opposite') + '</div>' +
-      '<p class="sh-note">The big number is our pick at the line we posted. "The other side" is graded at the last line and best price, the number you could still get, so it isn\u2019t always the exact opposite.</p>' +
+    return '<p class="sh-note">Since ' + (p.from ? shLong(p.from, { month: 'short', day: 'numeric' }) : 'the start') + '. <b class="mv-t mv-g">Green</b> bet our pick, <b class="mv-t mv-r">red</b> bet the other side. Tap one to see its games.</p>' +
+      '<div class="lb-tiles mv-tiles">' + ['against', 'with', 'opposite', 'fits', 'none'].map(tile).join('') + '</div>' +
+      '<h3 class="lb-h">' + MV_GRP[mvGrp] + ' <span>' + (c.by === 'fade' ? 'bet the other side' : c.by ? 'bet our pick' : 'no edge') + '</span></h3>' +
+      '<h4 class="mv-h4">' + (o.length ? o.length + ' pending' : 'None pending') + '</h4>' + (o.length ? '<div class="lb-list">' + o.map(row).join('') + '</div><p class="sh-note">A line can still move before the start, so a game can change groups.</p>' : '') +
+      '<h4 class="mv-h4">Finished</h4>' + (d.length ? '<div class="lb-list">' + d.slice(0, mvMore).map(row).join('') + '</div>' + (d.length > mvMore ? '<button type="button" class="lb-more" data-mv-more>More</button>' : '') : '<p class="lb-empty">No finished games yet.</p>') +
       (bs.length ? '<h3 class="lb-h">By sport</h3><div class="sh-scroll"><table class="sh-tbl"><tr><th>Sport</th><th>Moved with us: our pick</th><th>Moved against us: our pick</th><th>Moved against us: the other side</th></tr>' + bs.map(function(k) { return '<tr><td><b>' + MV_SP[k] + '</b></td>' + cell(by[k].with, 'pick') + cell(by[k].against, 'pick') + cell(by[k].against, 'fade') + '</tr>'; }).join('') + '</table></div>' : '') +
-      grp('Today: fits one of the four', four.filter(function(r) { return r.four === 'fits'; })) + grp('Today: goes against one of the four', four.filter(function(r) { return r.four === 'opposite'; })) +
-      grp('Today: line moved with us', rest.filter(function(r) { return r.mv === 'with'; })) + grp('Today: line moved against us', rest.filter(function(r) { return r.mv === 'against'; })) +
-      ((p.open || []).length ? '' : '<h3 class="lb-h">Today</h3><p class="lb-empty">No line on today\u2019s picks has moved enough to count yet.</p>') +
-      grp('Past picks that met one of the four', (p.four || []).slice(0, 20), mvRow) + '<p class="sh-note">Tracked only. Nothing here changes which picks go on the site.</p>';
+      '<p class="sh-note">Green and red records are at the last line before the start and the best price, the number you could still bet. Tracked only: nothing here changes which picks go on the site.</p>';
   }
   function mvRender() {
     document.getElementById('mvTabs').innerHTML = MV_TABS.map(function(t) { return '<button type="button" data-mv-tab="' + t[0] + '" aria-pressed="' + (t[0] === mvTab) + '">' + t[1] + '</button>'; }).join('');
@@ -3532,6 +3538,8 @@
     var s = e.target.closest('[data-mv-sport]'); if (s) { mvSport = s.getAttribute('data-mv-sport'); mvRender(); return; }
     var sh = e.target.closest('[data-mv-show]'); if (sh) { mvShow = sh.getAttribute('data-mv-show'); mvRender(); return; }
     var li = e.target.closest('[data-mv-list]'); if (li) { mvList = li.getAttribute('data-mv-list'); mvRender(); return; }
+    var gr = e.target.closest('[data-mv-grp]'); if (gr) { mvGrp = gr.getAttribute('data-mv-grp'); mvMore = 20; mvRender(); return; }
+    if (e.target.closest('[data-mv-more]')) { mvMore += 40; mvRender(); return; }
     var w = e.target.closest('[data-mv-way]'); if (w) { mvWay = w.getAttribute('data-mv-way'); mvRender(); }
   });
 
