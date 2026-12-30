@@ -1,22 +1,22 @@
 {
- "fetched": "2026-12-30T00:50Z",
+ "fetched": "2026-12-30T01:13Z",
  "days": {
   "2026-12-29": [
    {
-    "away": "DET",
-    "home": "NYR",
+    "away": "CBJ",
+    "home": "MTL",
     "start": "2026-12-30T00:00:00.000Z",
     "ag": {
-     "name": "Daniil Tarasov",
+     "name": "Jet Greaves",
      "status": "confirmed",
-     "news": "Tarasov will start in New York on Tuesday.",
-     "src": "Helene St. James"
+     "news": "Greaves will start in Montreal on Tuesday.",
+     "src": "Dave Maetzold"
     },
     "hg": {
-     "name": "Dylan Garand",
+     "name": "Jakub Dobes",
      "status": "confirmed",
-     "news": "Garand will start vs. Detroit on Tuesday.",
-     "src": "Vince Mercogliano"
+     "news": "Dobes will start vs. Columbus on Tuesday.",
+     "src": "Eric Engels"
     }
    },
    {
@@ -71,37 +71,20 @@
     }
    },
    {
-    "away": "CBJ",
-    "home": "MTL",
+    "away": "DET",
+    "home": "NYR",
     "start": "2026-12-30T00:00:00.000Z",
     "ag": {
-     "name": "Jet Greaves",
+     "name": "Daniil Tarasov",
      "status": "confirmed",
-     "news": "Greaves will start in Montreal on Tuesday.",
-     "src": "Dave Maetzold"
+     "news": "Tarasov will start in New York on Tuesday.",
+     "src": "Helene St. James"
     },
     "hg": {
-     "name": "Jakub Dobes",
+     "name": "Dylan Garand",
      "status": "confirmed",
-     "news": "Dobes will start vs. Columbus on Tuesday.",
-     "src": "Eric Engels"
-    }
-   },
-   {
-    "away": "SJ",
-    "home": "CGY",
-    "start": "2026-12-30T01:00:00.000Z",
-    "ag": {
-     "name": "Eric Comrie",
-     "status": "confirmed",
-     "news": "Comrie will start in Calgary on Tuesday.",
-     "src": "Curtis Pashelka"
-    },
-    "hg": {
-     "name": "Dustin Wolf",
-     "status": "confirmed",
-     "news": "Wolf will start vs. San Jose on Tuesday.",
-     "src": "Pat Steinberg"
+     "news": "Garand will start vs. Detroit on Tuesday.",
+     "src": "Vince Mercogliano"
     }
    },
    {
@@ -119,6 +102,23 @@
      "status": "confirmed",
      "news": "Knight led the Blackhawks onto the ice for warmups.",
      "src": "Ben Pope"
+    }
+   },
+   {
+    "away": "SJ",
+    "home": "CGY",
+    "start": "2026-12-30T01:00:00.000Z",
+    "ag": {
+     "name": "Eric Comrie",
+     "status": "confirmed",
+     "news": "Comrie will start in Calgary on Tuesday.",
+     "src": "Curtis Pashelka"
+    },
+    "hg": {
+     "name": "Dustin Wolf",
+     "status": "confirmed",
+     "news": "Wolf will start vs. San Jose on Tuesday.",
+     "src": "Pat Steinberg"
     }
    },
    {
@@ -144,9 +144,9 @@
     "start": "2026-12-30T02:00:00.000Z",
     "ag": {
      "name": "Joel Hofer",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "likely",
+     "news": "Hofer is expected to start Tuesday in Colorado.",
+     "src": "St. Louis Blues"
     },
     "hg": {
      "name": "Scott Wedgewood",
@@ -178,9 +178,9 @@
     "start": "2026-12-30T03:00:00.000Z",
     "ag": {
      "name": "Anthony Stolarz",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Stolarz will start Tuesday in Anaheim.",
+     "src": "David Alter"
     },
     "hg": {
      "name": "Lukas Dostal",

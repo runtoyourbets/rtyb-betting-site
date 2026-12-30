@@ -28229,13 +28229,14 @@
    "sel": "lo",
    "sport": "ncaab",
    "start": "2026-12-29T23:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Under",
     "Rider",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "ncaab|401921099|game|ats|home": {
    "against": 1,
