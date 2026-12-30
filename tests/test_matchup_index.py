@@ -30,6 +30,15 @@ class MatchupIndexTest(unittest.TestCase):
         self.assertTrue(h2h.lined({'state': 'final', 'fo': {'game': {'ml': {'away': 120, 'home': -140}}}}))
         self.assertFalse(h2h.lined({'state': 'final'}))
 
+    def test_google_window(self):
+        from datetime import date
+        t, line = date(2026, 12, 30), {'state': 'final', 'nb': 3}
+        for d, g, want in (('2027-01-09', {'state': 'pre'}, True), ('2027-01-10', {'state': 'pre'}, False),
+                           ('2026-12-30', {'state': 'pre'}, True), ('2026-12-28', line, True), ('2026-12-27', line, False),
+                           ('2026-12-29', {'state': 'final', 'nb': 0}, False)):
+            self.assertEqual(h2h.google_window([(d, g)], t), want, d)
+        self.assertFalse(h2h.google_window([], t))
+
 
 if __name__ == '__main__':
     unittest.main()

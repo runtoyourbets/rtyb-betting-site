@@ -42,6 +42,7 @@ COLLEGE = ('ncaab', 'ncaaf', 'ncaabase')
 ANGLE_DAYS = 4     # the angle: games in the next 4 days
 ANGLE_BETS = 4     # bets per game
 ANGLE_ROWS = 4     # trends per bet
+GOOGLE_AHEAD, GOOGLE_AFTER = 10, 2   # days a matchup page is in Google around its game (google_window)
 RENDER_LOG = os.path.join(ROOT, 'data_feed', 'matchup_render.json')   # {page path: [unix time, state]}
 FULL_EVERY = 3600  # a window page's sections are redrawn at most this often (seconds)
 
@@ -303,9 +304,10 @@ def write_pages(sp, shell, now_utc=None):
         last = log.get(key)
         # a window page: redrawn at most once an hour unless its game's state changed
         idx = indexed(sp, cur)
+        goog = idx and google_window(cur, (now_utc or datetime.now(timezone.utc)).astimezone(ET).date())
         hg = head[1] if head and head[2] == 'next' else {}
         goalies = '-'.join(str((hg.get(k) or {}).get('id') or '') + (hg.get(k) or {}).get('status', '')[:1] for k in ('ag', 'hg'))   # a newly confirmed starter redraws the page (Dec 11)
-        state = f"{ver}|p{premium.VERSION}|{r.get('state')}|{(r.get('game') or {}).get('state')}|{int(idx)}|{goalies}"
+        state = f"{ver}|p{premium.VERSION}|{r.get('state')}|{(r.get('game') or {}).get('state')}|{int(idx) + int(goog)}|{goalies}"
         if r.get('full') and last and last[1] == state and now - last[0] < FULL_EVERY and os.path.exists(dest) \
                 and premium_kept(folder, slug, dest):
             want.update((slug, f'{team_part(doc, b)}-vs-{team_part(doc, a)}'))
@@ -315,6 +317,8 @@ def write_pages(sp, shell, now_utc=None):
         premium.write_bundle(folder, slug, items)
         page = shell.replace(TOKENS[0], esc(m['title'])).replace(TOKENS[1], esc(m['h1']))
         page = re.sub(r'<meta name="description" content="[^"]*">', lambda x: f'<meta name="description" content="{esc(m["desc"])}">', page, count=1)
+        if idx and not goog:   # out of Google only (seo.finish leaves any noindex page out of the sitemap)
+            page = page.replace('<meta name="description"', '<meta name="googlebot" content="noindex"><meta name="description"', 1)
         if not idx:   # on the site, out of Google's index and the sitemap (seo.finish skips noindex pages)
             page = page.replace('<meta name="description"', '<meta name="robots" content="noindex"><meta name="description"', 1)
         page = page.replace('<div class="page-head">', crumb(sp, f'{name(doc, a)} vs {name(doc, b)}', root) + '<div class="page-head">', 1)
@@ -360,6 +364,15 @@ def indexed(sp, cur):
     if sp['key'] not in COLLEGE:
         return True
     return any(lined(g) or g.get('state') == 'pre' for _, g in cur)
+
+
+def google_window(cur, today):
+    """Google only (Chris, Dec 30: Google showed the site 2,511 times on Dec 23 and 15 on Dec 28; 8,169 of the
+    9,501 pages we asked it to read were matchups, with 2 clicks between them): every sport's matchup page is
+    in Google from GOOGLE_AHEAD days before a game until GOOGLE_AFTER days after a lined one. The rest stay on
+    the site and in Bing (ChatGPT reads it), out of the sitemap. today: a date."""
+    lo, hi = (today - timedelta(days=GOOGLE_AFTER)).isoformat(), (today + timedelta(days=GOOGLE_AHEAD)).isoformat()
+    return any(lo <= d <= hi and (lined(g) or g.get('state') == 'pre') for d, g in cur)
 
 
 def write(p, text):
