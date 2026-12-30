@@ -1,0 +1,3560 @@
+{
+ "night": "2026-12-29",
+ "status": "live",
+ "headline": "Oklahoma State Rolls Clemson in the Pop-Tarts Bowl, NHL Overs Go 9-2",
+ "dek": "NHL Overs went 9-2 (82%), college hoops favorites (ML) went 45-10 (82%) and Oklahoma State won the Pop-Tarts Bowl as a dog.",
+ "card": "Oklahoma State Rolls Past Clemson",
+ "sports": {
+  "nba": {
+   "on": true,
+   "lines": [
+    "It was a chalky night on the moneyline: **favorites (ML) went 7-2 (78%)**, but **underdogs went 5-4 ATS (56%)**. The Under went 6-3 (67%) in both the 1st Quarter and the 1st Half. The 2nd half warmed up, and the full-game Under went 5-4 (56%). Home teams (ML) went **7-2 (78%)**, the most profitable market of the night at **+2.37 units**.",
+    "The **76ers** won every segment against the Kings. They led 33-11 after the 1st Quarter and 62-32 at the half, then won 128-85. That's a 43-point win as a 10.5-point favorite, covering by **32.5**. It also made it 17 straight 1st Half losses at home for the Kings.",
+    "What a collapse by the **Clippers**. They led the Pacers by **19** at the half, got outscored 72-51 after the break and lost 120-118. If you had them at +8.5, they still covered by 6.5. The **Bucks** trailed the Thunder by 15 at the half and covered +12.5 by half a point in a 116-104 loss.",
+    "The **Trail Blazers** beat the Nets 132-118, and the game put up 250 points on a total of 222.5, Over by **27.5**. On the other end, the **Hornets** held the Magic to 33 points in the 2nd half. Their 102-79 win stayed Under 203.5 by **22.5**."
+   ]
+  },
+  "nhl": {
+   "on": true,
+   "lines": [
+    "A busy 1st Period: **the Over 1.5 went 9-2 (82%)** and **17 of 22 teams scored** in the 1st. Favorites (ML) went 6-3 (67%) in the period, and **BTTS Yes went 7-4 (64%)**. One of the two quiet ones was Flyers at Kraken, 0-0 after one, which ended the **Kraken's** run of 1st Period Over 1.5 at 13.",
+    "Favorites (ML) went 8-3 (73%), and **favorites went 7-4 on the puck line (64%)**, the most profitable market of the night at **+8.24 units**. That flips Monday, when underdogs went 5-2 on the puck line (71%). Road teams picked up five wins, including the **Predators**, who beat the Lightning 5-4 as a +104 dog. The **Kraken** beat the Flyers 3-1 at +117 and covered +1.5 by 3.5.",
+    "**The Over went 9-2 (82%)**. The **Hurricanes** led the Penguins 4-2 after one and won 7-4: 11 goals on a total of 6.5, Over by **4.5**. Predators-Lightning and Red Wings-Rangers both landed 9 goals on a total of 5.5. Two 5-2 road wins sneaked Over 6.5 by half a goal."
+   ]
+  },
+  "ncaab": {
+   "on": true,
+   "lines": [
+    "Chalk ruled the moneyline in college hoops: **favorites (ML) went 45-10 (82%)** across 55 games, after going 11-0 on Monday. Against the number it split by half. **Favorites went 30-25 ATS (55%)** in the 1st Half, the most profitable market of the night at **+2.98 units**. Then the 2nd half flipped it, and underdogs went 29-26 ATS (53%) for the game.",
+    "The Power 5 was all chalk, with **favorites (ML) 31-2 (94%)** and the Over 19-14 (58%), while Mid-Majors leaned the other way: underdogs 12-10 ATS (55%) and the Under 13-9 (59%). **Southeastern** home teams (ML) went **10-0 (100%)**, and **Big Ten** home teams went 8-0 (100%). Eight ranked teams won but didn't cover, including No. 1 Illinois in a 99-76 win over Seattle U and No. 2 Texas in a 97-66 win over East Texas A&M.",
+    "The upset of the night: **Air Force** won 98-95 at Utah as a **+525** dog, after trailing by 1 at the half. The bad beat belonged to **Marist**. They led Mount St. Mary's 39-26 at the half as a 2.5-point favorite, got outscored 45-27 after the break and lost 71-66.",
+    "The Over went 28-27 (51%), but the extremes were wild. **Boise State** and Lamar combined for 224 points on a total of 170, Over by **54**. The Mid-Eastern Athletic went Over 5-0 (100%). On the other end, **Stonehill** won 55-47 at Dartmouth as a +275 dog, and those 102 points stayed Under 136.5 by 34.5."
+   ]
+  },
+  "ncaaf": {
+   "on": true,
+   "lines": [
+    "Bowl season gave us an upset: **Oklahoma State** beat Clemson 44-21 in the Pop-Tarts Bowl as a **+190** dog. They led 24-10 at the half and covered +5.5 by 28.5. **Underdogs went 2-1 ATS (67%)** on the day. No. 16 **Houston** lost 38-16 at Oregon and didn't cover.",
+    "**The Over went 2-1 (67%)**, and the JLab Birmingham Bowl was the wild one. **East Carolina** led South Carolina 21-7 after the 1st Quarter, and the 1st half had 45 points before the 2nd half produced just 17. East Carolina lost 35-27 but covered +14.5, and the 62 points still cleared the total of 47.5 by **14.5**."
+   ]
+  }
+ },
+ "facts": {
+  "nba": {
+   "sport": "nba",
+   "label": "NBA",
+   "summary": {
+    "games": 9,
+    "favorites_ats": "4-5",
+    "overs": "4-5",
+    "dogs_straight_up": "2-7",
+    "first_segment": "1st Quarter",
+    "say_it": [
+     "Underdogs 5-4 ATS (56%)",
+     "Under 5-4 (56%)",
+     "Favorites (ML) 7-2 (78%)"
+    ]
+   },
+   "boxes": {
+    "easy": [
+     {
+      "away": "phi",
+      "home": "sac",
+      "matchup": "76ers at Kings",
+      "text": "76ers -10.5 won by 43",
+      "pill": [
+       "win",
+       "Covered by 32.5"
+      ],
+      "side": "away",
+      "note": null
+     },
+     {
+      "away": "orl",
+      "home": "cha",
+      "matchup": "Magic at Hornets",
+      "text": "Hornets -1.5 won by 23",
+      "pill": [
+       "win",
+       "Covered by 21.5"
+      ],
+      "side": "home",
+      "note": null
+     },
+     {
+      "away": "hou",
+      "home": "lal",
+      "matchup": "Rockets at Lakers",
+      "text": "Lakers +1.5 won by 18",
+      "pill": [
+       "win",
+       "Covered by 19.5"
+      ],
+      "side": "home",
+      "note": null
+     }
+    ],
+    "beats": [],
+    "dogs": [],
+    "totals": [
+     {
+      "away": "bkn",
+      "home": "por",
+      "matchup": "Nets at Trail Blazers",
+      "text": "250 points on a total of 222.5",
+      "pill": [
+       "over",
+       "Over by 27.5"
+      ],
+      "side": null,
+      "note": null
+     },
+     {
+      "away": "orl",
+      "home": "cha",
+      "matchup": "Magic at Hornets",
+      "text": "181 points on a total of 203.5",
+      "pill": [
+       "under",
+       "Under by 22.5"
+      ],
+      "side": null,
+      "note": null
+     }
+    ],
+    "swings": [
+     {
+      "away": "lac",
+      "home": "ind",
+      "matchup": "Clippers at Pacers",
+      "text": "Pacers were down 19 at the half and won",
+      "pill": [
+       "win",
+       "Comeback"
+      ],
+      "side": "home",
+      "note": null
+     }
+    ],
+    "late": []
+   },
+   "leaders": [],
+   "results": [
+    {
+     "k": "1q",
+     "name": "1st Quarter",
+     "rows": [
+      {
+       "label": "Home (ML)",
+       "rec": "5-3-1",
+       "pct": 0.625,
+       "u": 0.82,
+       "n": 9
+      },
+      {
+       "label": "Favorites (ML)",
+       "rec": "5-3-1",
+       "pct": 0.625,
+       "u": -0.04,
+       "n": 9
+      },
+      {
+       "label": "Favorites (ATS)",
+       "rec": "4-5-0",
+       "pct": 0.4444444444444444,
+       "u": -1.15,
+       "n": 9
+      },
+      {
+       "label": "Over/Under",
+       "rec": "3-6-0",
+       "pct": 0.3333333333333333,
+       "u": -3.24,
+       "n": 9
+      }
+     ]
+    },
+    {
+     "k": "1h",
+     "name": "1st Half",
+     "rows": [
+      {
+       "label": "Home (ML)",
+       "rec": "5-4-0",
+       "pct": 0.5555555555555556,
+       "u": -0.39,
+       "n": 9
+      },
+      {
+       "label": "Favorites (ML)",
+       "rec": "5-4-0",
+       "pct": 0.5555555555555556,
+       "u": -1.42,
+       "n": 9
+      },
+      {
+       "label": "Favorites (ATS)",
+       "rec": "5-4-0",
+       "pct": 0.5555555555555556,
+       "u": 0.61,
+       "n": 9
+      },
+      {
+       "label": "Over/Under",
+       "rec": "3-6-0",
+       "pct": 0.3333333333333333,
+       "u": -3.23,
+       "n": 9
+      }
+     ]
+    },
+    {
+     "k": "game",
+     "name": "Game",
+     "rows": [
+      {
+       "label": "Home (ML)",
+       "rec": "7-2-0",
+       "pct": 0.7777777777777778,
+       "u": 2.37,
+       "n": 9
+      },
+      {
+       "label": "Favorites (ML)",
+       "rec": "7-2-0",
+       "pct": 0.7777777777777778,
+       "u": 0.86,
+       "n": 9
+      },
+      {
+       "label": "Favorites (ATS)",
+       "rec": "4-5-0",
+       "pct": 0.4444444444444444,
+       "u": -1.2,
+       "n": 9
+      },
+      {
+       "label": "Over/Under",
+       "rec": "4-5-0",
+       "pct": 0.4444444444444444,
+       "u": -1.3,
+       "n": 9
+      }
+     ]
+    }
+   ],
+   "board": [
+    {
+     "segment": "1st Quarter",
+     "records": [
+      "Favorites (ML) 5-3 (62%)",
+      "Underdogs 5-4 ATS (56%)",
+      "Under 6-3 (67%)"
+     ]
+    },
+    {
+     "segment": "1st Half",
+     "records": [
+      "Favorites (ML) 5-4 (56%)",
+      "Favorites 5-4 ATS (56%)",
+      "Under 6-3 (67%)"
+     ]
+    },
+    {
+     "segment": "Game",
+     "records": [
+      "Favorites (ML) 7-2 (78%)",
+      "Underdogs 5-4 ATS (56%)",
+      "Under 5-4 (56%)"
+     ]
+    }
+   ],
+   "best_market": {
+    "what": "Game: Home teams (ML) 7-2 (78%), +2.37 units, the most profitable market of the night"
+   },
+   "links": {
+    "Bulls": "/nba/teams/chi/",
+    "Hawks": "/nba/teams/atl/",
+    "Magic": "/nba/teams/orl/",
+    "Hornets": "/nba/teams/cha/",
+    "Clippers": "/nba/teams/lac/",
+    "Pacers": "/nba/teams/ind/",
+    "Heat": "/nba/teams/mia/",
+    "Mavericks": "/nba/teams/dal/",
+    "Spurs": "/nba/teams/sa/",
+    "Grizzlies": "/nba/teams/mem/",
+    "Bucks": "/nba/teams/mil/",
+    "Thunder": "/nba/teams/okc/",
+    "Nets": "/nba/teams/bkn/",
+    "Trail Blazers": "/nba/teams/por/",
+    "76ers": "/nba/teams/phi/",
+    "Kings": "/nba/teams/sac/",
+    "Rockets": "/nba/teams/hou/",
+    "Lakers": "/nba/teams/lal/"
+   },
+   "pairings": {
+    "Favorite + Over": [
+     "Spurs",
+     "Trail Blazers"
+    ],
+    "Favorite + Under": [
+     "Hornets",
+     "76ers"
+    ],
+    "Dog + Over": [
+     "Clippers",
+     "Lakers"
+    ],
+    "Dog + Under": [
+     "Bulls",
+     "Mavericks",
+     "Bucks"
+    ]
+   },
+   "day_of_week": [],
+   "streaks": [
+    {
+     "kind": "going",
+     "team": "Kings",
+     "slug": "sac",
+     "n": 17,
+     "good": false,
+     "market": "su",
+     "text": "Kings lost the 1st Half again at home",
+     "sub": "Fell to 1-17 (ML) in the 1st Half at home this season",
+     "pill": "17 straight"
+    },
+    {
+     "kind": "going",
+     "team": "Bucks",
+     "slug": "mil",
+     "n": 11,
+     "good": false,
+     "market": "su",
+     "text": "Bucks lost again",
+     "sub": "Fell to 5-29 (ML) this season",
+     "pill": "11 straight"
+    },
+    {
+     "kind": "going",
+     "team": "Spurs",
+     "slug": "sa",
+     "n": 9,
+     "good": true,
+     "market": "su",
+     "text": "Spurs won the 1st Half again",
+     "sub": "Improved to 25-11 (ML) in the 1st Half this season",
+     "pill": "9 straight"
+    },
+    {
+     "kind": "going",
+     "team": "Heat",
+     "slug": "mia",
+     "n": 6,
+     "good": false,
+     "market": "ats",
+     "text": "Heat failed to cover again",
+     "sub": "Fell to 12-21 ATS this season",
+     "pill": "6 straight"
+    },
+    {
+     "kind": "ended",
+     "team": "Mavericks",
+     "slug": "dal",
+     "n": 9,
+     "good": true,
+     "market": "su",
+     "text": "Mavericks' run of 2nd Half wins is over",
+     "sub": "Fell to 21-9-1 (ML) in the 2nd Half this season",
+     "pill": "Ended at 9"
+    },
+    {
+     "kind": "ended",
+     "team": "Clippers",
+     "slug": "lac",
+     "n": 9,
+     "good": false,
+     "market": "tot",
+     "text": "Clippers' run of Unders on the road is over",
+     "sub": "Under is 10-6 (62%) on the road this season",
+     "pill": "Ended at 9"
+    }
+   ],
+   "prior_day": {
+    "games": 4,
+    "favorites_ats": "2-2",
+    "overs": "1-3",
+    "dogs_straight_up": "1-3",
+    "first_segment": "1st Quarter",
+    "say_it": [
+     "Favorites 2-2 ATS (50%)",
+     "Under 3-1 (75%)",
+     "Favorites (ML) 3-1 (75%)"
+    ],
+    "day": "Monday"
+   },
+   "named_night": null,
+   "segments": {
+    "boat_races": [
+     "Hornets",
+     "Trail Blazers",
+     "76ers",
+     "Lakers"
+    ],
+    "best_boat": {
+     "team": "76ers",
+     "slug": "phi",
+     "by": 43,
+     "line": -10.5,
+     "opponent": "Kings"
+    },
+    "came_up_short": [
+     {
+      "team": "Thunder",
+      "opponent": "Bucks",
+      "led_half_by": 15,
+      "line": -12.5,
+      "won_by": 12,
+      "final": "116-104"
+     }
+    ],
+    "collapses": [
+     {
+      "team": "Clippers",
+      "opponent": "Pacers",
+      "where": "at",
+      "led_half_by": 19,
+      "second_half": "51-72",
+      "final": "118-120",
+      "won": false
+     }
+    ],
+    "surges": [
+     {
+      "team": "Hornets",
+      "second_half_pts": 52,
+      "outscored_by": 19
+     },
+     {
+      "team": "Pacers",
+      "second_half_pts": 72,
+      "outscored_by": 21
+     },
+     {
+      "team": "76ers",
+      "second_half_pts": 66,
+      "outscored_by": 13
+     },
+     {
+      "team": "Lakers",
+      "second_half_pts": 71,
+      "outscored_by": 17
+     }
+    ],
+    "first_segment_winner_lost": [
+     {
+      "won_first": "Bulls",
+      "first": "28-22",
+      "lost_game": true
+     }
+    ]
+   },
+   "games": [
+    {
+     "an": "Magic",
+     "hn": "Hornets",
+     "as": 79,
+     "hs": 102,
+     "note": null,
+     "tags": [
+      "easy",
+      "total_big"
+     ],
+     "spread": {
+      "away_line": 1.5,
+      "cover": -21.5,
+      "fav": "home",
+      "covered": "home"
+     },
+     "total": {
+      "line": 203.5,
+      "pts": 181,
+      "diff": -22.5
+     },
+     "ml": {
+      "away": -103,
+      "home": -110,
+      "dog": "away",
+      "winner": "home"
+     },
+     "first": {
+      "seg": "1st Quarter",
+      "sc": [
+       23,
+       31
+      ],
+      "su": "L",
+      "ats": "L",
+      "tot": "O"
+     },
+     "halves": [
+      [
+       46,
+       50
+      ],
+      [
+       33,
+       52
+      ]
+     ]
+    },
+    {
+     "an": "Clippers",
+     "hn": "Pacers",
+     "as": 118,
+     "hs": 120,
+     "note": null,
+     "tags": [
+      "comeback"
+     ],
+     "spread": {
+      "away_line": 8.5,
+      "cover": 6.5,
+      "fav": "home",
+      "covered": "away"
+     },
+     "total": {
+      "line": 220.5,
+      "pts": 238,
+      "diff": 17.5
+     },
+     "ml": {
+      "away": 300,
+      "home": -320,
+      "dog": "away",
+      "winner": "home"
+     },
+     "first": {
+      "seg": "1st Quarter",
+      "sc": [
+       30,
+       30
+      ],
+      "su": "T",
+      "ats": "W",
+      "tot": "O"
+     },
+     "halves": [
+      [
+       67,
+       48
+      ],
+      [
+       51,
+       72
+      ]
+     ]
+    },
+    {
+     "an": "Heat",
+     "hn": "Mavericks",
+     "as": 99,
+     "hs": 115,
+     "note": null,
+     "tags": [
+      "easy"
+     ],
+     "spread": {
+      "away_line": -2.5,
+      "cover": -18.5,
+      "fav": "away",
+      "covered": "home"
+     },
+     "total": {
+      "line": 230.5,
+      "pts": 214,
+      "diff": -16.5
+     },
+     "ml": {
+      "away": -127,
+      "home": 115,
+      "dog": "home",
+      "winner": "home"
+     },
+     "first": {
+      "seg": "1st Quarter",
+      "sc": [
+       17,
+       41
+      ],
+      "su": "L",
+      "ats": "L",
+      "tot": "U"
+     },
+     "halves": [
+      [
+       43,
+       69
+      ],
+      [
+       56,
+       46
+      ]
+     ]
+    },
+    {
+     "an": "Bucks",
+     "hn": "Thunder",
+     "as": 104,
+     "hs": 116,
+     "note": null,
+     "tags": [
+      "beat_spread"
+     ],
+     "spread": {
+      "away_line": 12.5,
+      "cover": 0.5,
+      "fav": "home",
+      "covered": "away"
+     },
+     "total": {
+      "line": 226.5,
+      "pts": 220,
+      "diff": -6.5
+     },
+     "ml": {
+      "away": 475,
+      "home": -575,
+      "dog": "away",
+      "winner": "home"
+     },
+     "first": {
+      "seg": "1st Quarter",
+      "sc": [
+       25,
+       30
+      ],
+      "su": "L",
+      "ats": "L",
+      "tot": "U"
+     },
+     "halves": [
+      [
+       47,
+       62
+      ],
+      [
+       57,
+       54
+      ]
+     ]
+    },
+    {
+     "an": "Nets",
+     "hn": "Trail Blazers",
+     "as": 118,
+     "hs": 132,
+     "note": null,
+     "tags": [
+      "total_big"
+     ],
+     "spread": {
+      "away_line": 9.5,
+      "cover": -4.5,
+      "fav": "home",
+      "covered": "home"
+     },
+     "total": {
+      "line": 222.5,
+      "pts": 250,
+      "diff": 27.5
+     },
+     "ml": {
+      "away": 340,
+      "home": -360,
+      "dog": "away",
+      "winner": "home"
+     },
+     "first": {
+      "seg": "1st Quarter",
+      "sc": [
+       28,
+       29
+      ],
+      "su": "L",
+      "ats": "W",
+      "tot": "U"
+     },
+     "halves": [
+      [
+       58,
+       71
+      ],
+      [
+       60,
+       61
+      ]
+     ]
+    },
+    {
+     "an": "76ers",
+     "hn": "Kings",
+     "as": 128,
+     "hs": 85,
+     "note": null,
+     "tags": [
+      "easy"
+     ],
+     "spread": {
+      "away_line": -10.5,
+      "cover": 32.5,
+      "fav": "away",
+      "covered": "away"
+     },
+     "total": {
+      "line": 228.5,
+      "pts": 213,
+      "diff": -15.5
+     },
+     "ml": {
+      "away": -420,
+      "home": 390,
+      "dog": "home",
+      "winner": "away"
+     },
+     "first": {
+      "seg": "1st Quarter",
+      "sc": [
+       33,
+       11
+      ],
+      "su": "W",
+      "ats": "W",
+      "tot": "U"
+     },
+     "halves": [
+      [
+       62,
+       32
+      ],
+      [
+       66,
+       53
+      ]
+     ]
+    },
+    {
+     "an": "Rockets",
+     "hn": "Lakers",
+     "as": 113,
+     "hs": 131,
+     "note": null,
+     "tags": [
+      "easy"
+     ],
+     "spread": {
+      "away_line": -1.5,
+      "cover": -19.5,
+      "fav": "away",
+      "covered": "home"
+     },
+     "total": {
+      "line": 226.5,
+      "pts": 244,
+      "diff": 17.5
+     },
+     "ml": {
+      "away": -111,
+      "home": 105,
+      "dog": "home",
+      "winner": "home"
+     },
+     "first": {
+      "seg": "1st Quarter",
+      "sc": [
+       27,
+       36
+      ],
+      "su": "L",
+      "ats": "L",
+      "tot": "O"
+     },
+     "halves": [
+      [
+       59,
+       60
+      ],
+      [
+       54,
+       71
+      ]
+     ]
+    }
+   ],
+   "results_tries": 1
+  },
+  "nhl": {
+   "sport": "nhl",
+   "label": "NHL",
+   "summary": {
+    "games": 11,
+    "favorites_ats": "7-4",
+    "overs": "9-2",
+    "dogs_straight_up": "3-8",
+    "first_segment": "1st Period",
+    "say_it": [
+     "Favorites 7-4 on the puck line (64%)",
+     "Over 9-2 (82%)",
+     "Favorites (ML) 8-3 (73%)"
+    ]
+   },
+   "boxes": {
+    "easy": [
+     {
+      "away": "PHI",
+      "home": "SEA",
+      "matchup": "Flyers at Kraken",
+      "text": "Kraken +1.5 won by 2",
+      "pill": [
+       "win",
+       "Covered by 3.5"
+      ],
+      "side": "home",
+      "note": null
+     }
+    ],
+    "beats": [],
+    "dogs": [],
+    "totals": [
+     {
+      "away": "CAR",
+      "home": "PIT",
+      "matchup": "Hurricanes at Penguins",
+      "text": "11 goals on a total of 6.5",
+      "pill": [
+       "over",
+       "Over by 4.5"
+      ],
+      "side": null,
+      "note": null
+     },
+     {
+      "away": "NSH",
+      "home": "TB",
+      "matchup": "Predators at Lightning",
+      "text": "9 goals on a total of 5.5",
+      "pill": [
+       "over",
+       "Over by 3.5"
+      ],
+      "side": null,
+      "note": null
+     }
+    ],
+    "swings": [],
+    "late": []
+   },
+   "leaders": [],
+   "results": [
+    {
+     "k": "1p",
+     "name": "1st Period",
+     "rows": [
+      {
+       "label": "Home (ML)",
+       "rec": "6-3-2",
+       "pct": 0.6666666666666666,
+       "u": 2.15,
+       "n": 11
+      },
+      {
+       "label": "Favorites (ML)",
+       "rec": "6-3-2",
+       "pct": 0.6666666666666666,
+       "u": 1.52,
+       "n": 11
+      },
+      {
+       "label": "O/U 1.5",
+       "rec": "9-2",
+       "pct": 0.8181818181818182,
+       "u": 4.97,
+       "n": 11
+      },
+      {
+       "label": "BTTS Yes",
+       "rec": "7-4",
+       "pct": 0.6363636363636364,
+       "u": 7.58,
+       "n": 11
+      },
+      {
+       "label": "Tie · 3-Way (period tied)",
+       "rec": "2-9",
+       "pct": 0.18181818181818182,
+       "u": -5.45,
+       "n": 11
+      }
+     ]
+    },
+    {
+     "k": "game",
+     "name": "Game",
+     "rows": [
+      {
+       "label": "Home (ML)",
+       "rec": "6-5-0",
+       "pct": 0.5454545454545454,
+       "u": -0.34,
+       "n": 11
+      },
+      {
+       "label": "Favorites (ML)",
+       "rec": "8-3-0",
+       "pct": 0.7272727272727273,
+       "u": 2.58,
+       "n": 11
+      },
+      {
+       "label": "Favorites (Puck Line)",
+       "rec": "7-4-0",
+       "pct": 0.6363636363636364,
+       "u": 8.24,
+       "n": 11
+      },
+      {
+       "label": "Over/Under",
+       "rec": "9-2-0",
+       "pct": 0.8181818181818182,
+       "u": 6.36,
+       "n": 11
+      }
+     ]
+    }
+   ],
+   "board": [
+    {
+     "segment": "1st Period",
+     "records": [
+      "Favorites (ML) 6-3 (67%)",
+      "Over 1.5 9-2 (82%)",
+      "BTTS Yes 7-4 (64%)"
+     ]
+    },
+    {
+     "segment": "Game",
+     "records": [
+      "Favorites (ML) 8-3 (73%)",
+      "Favorites 7-4 on the puck line (64%)",
+      "Over 9-2 (82%)"
+     ]
+    }
+   ],
+   "best_market": {
+    "what": "Game: Favorites 7-4 on the puck line (64%), +8.24 units, the most profitable market of the night"
+   },
+   "links": {
+    "Blue Jackets": "/nhl/teams/cbj/",
+    "Canadiens": "/nhl/teams/mtl/",
+    "Stars": "/nhl/teams/dal/",
+    "Senators": "/nhl/teams/ott/",
+    "Predators": "/nhl/teams/nsh/",
+    "Lightning": "/nhl/teams/tb/",
+    "Red Wings": "/nhl/teams/det/",
+    "Rangers": "/nhl/teams/nyr/",
+    "Hurricanes": "/nhl/teams/car/",
+    "Penguins": "/nhl/teams/pit/",
+    "Golden Knights": "/nhl/teams/vgk/",
+    "Blackhawks": "/nhl/teams/chi/",
+    "Sharks": "/nhl/teams/sj/",
+    "Flames": "/nhl/teams/cgy/",
+    "Blues": "/nhl/teams/stl/",
+    "Avalanche": "/nhl/teams/col/",
+    "Devils": "/nhl/teams/nj/",
+    "Mammoth": "/nhl/teams/uta/",
+    "Flyers": "/nhl/teams/phi/",
+    "Kraken": "/nhl/teams/sea/",
+    "Maple Leafs": "/nhl/teams/tor/",
+    "Ducks": "/nhl/teams/anh/"
+   },
+   "pairings": {
+    "Favorite + Over": [
+     "Senators",
+     "Hurricanes",
+     "Golden Knights",
+     "Avalanche",
+     "Mammoth",
+     "Maple Leafs"
+    ],
+    "Favorite + Under": [
+     "Flames"
+    ],
+    "Dog + Over": [
+     "Blue Jackets",
+     "Predators",
+     "Red Wings"
+    ],
+    "Dog + Under": [
+     "Kraken"
+    ]
+   },
+   "day_of_week": [
+    {
+     "team": "Flyers",
+     "slug": "PHI",
+     "record_on": "1-5 on Tuesdays",
+     "won_last_night": false,
+     "next_same_day": "at Predators next Tuesday (Jan 12)"
+    }
+   ],
+   "streaks": [
+    {
+     "kind": "going",
+     "team": "Blue Jackets",
+     "slug": "CBJ",
+     "n": 8,
+     "good": true,
+     "market": "tot",
+     "text": "Blue Jackets went Over again",
+     "sub": "Over is 21-17 (55%) this season",
+     "pill": "8 straight"
+    },
+    {
+     "kind": "going",
+     "team": "Stars",
+     "slug": "DAL",
+     "n": 10,
+     "good": true,
+     "market": "tot",
+     "text": "Stars went Over 1.5 again in the 1st Period on the road",
+     "sub": "Over 1.5 is 11-7 (61%) in the 1st Period on the road this season",
+     "pill": "10 straight"
+    },
+    {
+     "kind": "going",
+     "team": "Flames",
+     "slug": "CGY",
+     "n": 8,
+     "good": false,
+     "market": "btts",
+     "text": "Flames hit BTTS No again in the 1st Period",
+     "sub": "BTTS No is 29-11 (72%) in the 1st Period this season",
+     "pill": "8 straight"
+    },
+    {
+     "kind": "going",
+     "team": "Lightning",
+     "slug": "TB",
+     "n": 9,
+     "good": false,
+     "market": "ats",
+     "text": "Lightning failed to cover the puck line again at home",
+     "sub": "Fell to 7-13 on the puck line at home this season",
+     "pill": "9 straight"
+    },
+    {
+     "kind": "ended",
+     "team": "Kraken",
+     "slug": "SEA",
+     "n": 13,
+     "good": true,
+     "market": "tot",
+     "text": "Kraken's run of 1st Period Over 1.5 is over",
+     "sub": "Over 1.5 is 29-8 (78%) in the 1st Period this season",
+     "pill": "Ended at 13"
+    },
+    {
+     "kind": "ended",
+     "team": "Rangers",
+     "slug": "NYR",
+     "n": 11,
+     "good": false,
+     "market": "btts",
+     "text": "Rangers' run of 1st Period BTTS No is over",
+     "sub": "BTTS No is 31-9 (78%) in the 1st Period this season",
+     "pill": "Ended at 11"
+    }
+   ],
+   "prior_day": {
+    "games": 7,
+    "favorites_ats": "2-5",
+    "overs": "3-4",
+    "dogs_straight_up": "2-5",
+    "first_segment": "1st Period",
+    "say_it": [
+     "Underdogs 5-2 on the puck line (71%)",
+     "Under 4-3 (57%)",
+     "Favorites (ML) 5-2 (71%)"
+    ],
+    "day": "Monday"
+   },
+   "named_night": null,
+   "nhl": {
+    "first_period_scorers": "17 of 22 teams scored in the 1st Period",
+    "matinee": null,
+    "comebacks": [],
+    "held_on": [
+     {
+      "team": "Blue Jackets",
+      "first_period": "2-0"
+     },
+     {
+      "team": "Senators",
+      "first_period": "4-1"
+     },
+     {
+      "team": "Rangers",
+      "first_period": "3-1"
+     },
+     {
+      "team": "Hurricanes",
+      "first_period": "4-2"
+     },
+     {
+      "team": "Flames",
+      "first_period": "2-0"
+     },
+     {
+      "team": "Avalanche",
+      "first_period": "2-1"
+     },
+     {
+      "team": "Maple Leafs",
+      "first_period": "2-1"
+     }
+    ],
+    "road_wins": [
+     {
+      "team": "Blue Jackets",
+      "ot": false
+     },
+     {
+      "team": "Predators",
+      "ot": false
+     },
+     {
+      "team": "Hurricanes",
+      "ot": false
+     },
+     {
+      "team": "Golden Knights",
+      "ot": false
+     },
+     {
+      "team": "Maple Leafs",
+      "ot": false
+     }
+    ],
+    "shootouts": []
+   },
+   "games": [
+    {
+     "an": "Predators",
+     "hn": "Lightning",
+     "as": 5,
+     "hs": 4,
+     "note": null,
+     "tags": [
+      "total_big"
+     ],
+     "spread": {
+      "away_line": 1.5,
+      "cover": 2.5,
+      "fav": "home",
+      "covered": "away"
+     },
+     "total": {
+      "line": 5.5,
+      "pts": 9,
+      "diff": 3.5
+     },
+     "ml": {
+      "away": 104,
+      "home": -117,
+      "dog": "away",
+      "winner": "away"
+     },
+     "first": {
+      "seg": "1st Period",
+      "sc": [
+       1,
+       2
+      ],
+      "su": "L",
+      "ats": null,
+      "tot": "O"
+     },
+     "p1": [
+      1,
+      2
+     ]
+    },
+    {
+     "an": "Red Wings",
+     "hn": "Rangers",
+     "as": 4,
+     "hs": 5,
+     "note": null,
+     "tags": [
+      "beat_spread",
+      "total_big"
+     ],
+     "spread": {
+      "away_line": 1.5,
+      "cover": 0.5,
+      "fav": "home",
+      "covered": "away"
+     },
+     "total": {
+      "line": 5.5,
+      "pts": 9,
+      "diff": 3.5
+     },
+     "ml": {
+      "away": 148,
+      "home": -150,
+      "dog": "away",
+      "winner": "home"
+     },
+     "first": {
+      "seg": "1st Period",
+      "sc": [
+       1,
+       3
+      ],
+      "su": "L",
+      "ats": null,
+      "tot": "O"
+     },
+     "p1": [
+      1,
+      3
+     ]
+    },
+    {
+     "an": "Hurricanes",
+     "hn": "Penguins",
+     "as": 7,
+     "hs": 4,
+     "note": null,
+     "tags": [
+      "total_big"
+     ],
+     "spread": {
+      "away_line": -1.5,
+      "cover": 1.5,
+      "fav": "away",
+      "covered": "away"
+     },
+     "total": {
+      "line": 6.5,
+      "pts": 11,
+      "diff": 4.5
+     },
+     "ml": {
+      "away": -195,
+      "home": 185,
+      "dog": "home",
+      "winner": "away"
+     },
+     "first": {
+      "seg": "1st Period",
+      "sc": [
+       4,
+       2
+      ],
+      "su": "W",
+      "ats": null,
+      "tot": "O"
+     },
+     "p1": [
+      4,
+      2
+     ]
+    },
+    {
+     "an": "Golden Knights",
+     "hn": "Blackhawks",
+     "as": 5,
+     "hs": 2,
+     "note": null,
+     "tags": [
+      "beat_total"
+     ],
+     "spread": {
+      "away_line": -1.5,
+      "cover": 1.5,
+      "fav": "away",
+      "covered": "away"
+     },
+     "total": {
+      "line": 6.5,
+      "pts": 7,
+      "diff": 0.5
+     },
+     "ml": {
+      "away": -150,
+      "home": 143,
+      "dog": "home",
+      "winner": "away"
+     },
+     "first": {
+      "seg": "1st Period",
+      "sc": [
+       0,
+       1
+      ],
+      "su": "L",
+      "ats": null,
+      "tot": "U"
+     },
+     "p1": [
+      0,
+      1
+     ]
+    },
+    {
+     "an": "Sharks",
+     "hn": "Flames",
+     "as": 1,
+     "hs": 5,
+     "note": null,
+     "tags": [
+      "beat_total"
+     ],
+     "spread": {
+      "away_line": 1.5,
+      "cover": -2.5,
+      "fav": "home",
+      "covered": "home"
+     },
+     "total": {
+      "line": 6.5,
+      "pts": 6,
+      "diff": -0.5
+     },
+     "ml": {
+      "away": 116,
+      "home": -125,
+      "dog": "away",
+      "winner": "home"
+     },
+     "first": {
+      "seg": "1st Period",
+      "sc": [
+       0,
+       2
+      ],
+      "su": "L",
+      "ats": null,
+      "tot": "O"
+     },
+     "p1": [
+      0,
+      2
+     ]
+    },
+    {
+     "an": "Blues",
+     "hn": "Avalanche",
+     "as": 3,
+     "hs": 5,
+     "note": null,
+     "tags": [
+      "beat_spread"
+     ],
+     "spread": {
+      "away_line": 1.5,
+      "cover": -0.5,
+      "fav": "home",
+      "covered": "home"
+     },
+     "total": {
+      "line": 6.5,
+      "pts": 8,
+      "diff": 1.5
+     },
+     "ml": {
+      "away": 180,
+      "home": -196,
+      "dog": "away",
+      "winner": "home"
+     },
+     "first": {
+      "seg": "1st Period",
+      "sc": [
+       1,
+       2
+      ],
+      "su": "L",
+      "ats": null,
+      "tot": "O"
+     },
+     "p1": [
+      1,
+      2
+     ]
+    },
+    {
+     "an": "Devils",
+     "hn": "Mammoth",
+     "as": 2,
+     "hs": 5,
+     "note": null,
+     "tags": [
+      "beat_total"
+     ],
+     "spread": {
+      "away_line": 1.5,
+      "cover": -1.5,
+      "fav": "home",
+      "covered": "home"
+     },
+     "total": {
+      "line": 6.0,
+      "pts": 7,
+      "diff": 1.0
+     },
+     "ml": {
+      "away": 108,
+      "home": -120,
+      "dog": "away",
+      "winner": "home"
+     },
+     "first": {
+      "seg": "1st Period",
+      "sc": [
+       1,
+       1
+      ],
+      "su": "T",
+      "ats": null,
+      "tot": "O"
+     },
+     "p1": [
+      1,
+      1
+     ]
+    },
+    {
+     "an": "Flyers",
+     "hn": "Kraken",
+     "as": 1,
+     "hs": 3,
+     "note": null,
+     "tags": [
+      "easy"
+     ],
+     "spread": {
+      "away_line": -1.5,
+      "cover": -3.5,
+      "fav": "away",
+      "covered": "home"
+     },
+     "total": {
+      "line": 6.5,
+      "pts": 4,
+      "diff": -2.5
+     },
+     "ml": {
+      "away": -130,
+      "home": 117,
+      "dog": "home",
+      "winner": "home"
+     },
+     "first": {
+      "seg": "1st Period",
+      "sc": [
+       0,
+       0
+      ],
+      "su": "T",
+      "ats": null,
+      "tot": "U"
+     },
+     "p1": [
+      0,
+      0
+     ]
+    },
+    {
+     "an": "Maple Leafs",
+     "hn": "Ducks",
+     "as": 5,
+     "hs": 2,
+     "note": null,
+     "tags": [
+      "beat_total"
+     ],
+     "spread": {
+      "away_line": -1.5,
+      "cover": 1.5,
+      "fav": "away",
+      "covered": "away"
+     },
+     "total": {
+      "line": 6.5,
+      "pts": 7,
+      "diff": 0.5
+     },
+     "ml": {
+      "away": -109,
+      "home": 100,
+      "dog": "home",
+      "winner": "away"
+     },
+     "first": {
+      "seg": "1st Period",
+      "sc": [
+       2,
+       1
+      ],
+      "su": "W",
+      "ats": null,
+      "tot": "O"
+     },
+     "p1": [
+      2,
+      1
+     ]
+    }
+   ]
+  },
+  "ncaab": {
+   "sport": "ncaab",
+   "label": "College Basketball",
+   "summary": {
+    "games": 55,
+    "favorites_ats": "26-29",
+    "overs": "28-27",
+    "dogs_straight_up": "10-45",
+    "first_segment": "1st Half",
+    "say_it": [
+     "Underdogs 29-26 ATS (53%)",
+     "Over 28-27 (51%)",
+     "Favorites (ML) 45-10 (82%)"
+    ]
+   },
+   "boxes": {
+    "easy": [
+     {
+      "away": "fresno-state-bulldogs",
+      "home": "uc-irvine-anteaters",
+      "matchup": "Fresno State at UC Irvine",
+      "text": "UC Irvine -11.5 won by 46",
+      "pill": [
+       "win",
+       "Covered by 34.5"
+      ],
+      "side": "home",
+      "note": null
+     },
+     {
+      "away": "mississippi-valley-state-delta-devils",
+      "home": "baylor-bears",
+      "matchup": "Mississippi Valley State at Baylor",
+      "text": "Baylor -35.5 won by 63",
+      "pill": [
+       "win",
+       "Covered by 27.5"
+      ],
+      "side": "home",
+      "note": null
+     },
+     {
+      "away": "uic-flames",
+      "home": "murray-state-racers",
+      "matchup": "UIC at Murray State",
+      "text": "Murray State -12.5 won by 38",
+      "pill": [
+       "win",
+       "Covered by 25.5"
+      ],
+      "side": "home",
+      "note": null
+     }
+    ],
+    "beats": [
+     {
+      "away": "marist-red-foxes",
+      "home": "mount-st-marys-mountaineers",
+      "matchup": "Marist at Mount St. Mary's",
+      "text": "Marist -2.5 led Mount St. Mary's by 13 at the half and didn't cover",
+      "pill": [
+       "loss",
+       "Missed by 7.5"
+      ],
+      "side": "away",
+      "note": null
+     },
+     {
+      "away": "quinnipiac-bobcats",
+      "home": "rider-broncs",
+      "matchup": "Quinnipiac at Rider",
+      "text": "Rider +7.5 led Quinnipiac by 1 at the half and didn't cover",
+      "pill": [
+       "loss",
+       "Missed by 1.5"
+      ],
+      "side": "home",
+      "note": null
+     }
+    ],
+    "dogs": [
+     {
+      "away": "air-force-falcons",
+      "home": "utah-utes",
+      "matchup": "Air Force at Utah",
+      "text": "Air Force +525 won 98-95",
+      "pill": [
+       "win",
+       "Dog won"
+      ],
+      "side": "away",
+      "note": null
+     },
+     {
+      "away": "northwestern-state-demons",
+      "home": "stephen-f-austin-lumberjacks",
+      "matchup": "Northwestern State at Stephen F. Austin",
+      "text": "Northwestern State +300 won 74-73",
+      "pill": [
+       "win",
+       "Dog won"
+      ],
+      "side": "away",
+      "note": null
+     },
+     {
+      "away": "stonehill-skyhawks",
+      "home": "dartmouth-big-green",
+      "matchup": "Stonehill at Dartmouth",
+      "text": "Stonehill +275 won 55-47",
+      "pill": [
+       "win",
+       "Dog won"
+      ],
+      "side": "away",
+      "note": null
+     }
+    ],
+    "totals": [
+     {
+      "away": "lamar-cardinals",
+      "home": "boise-state-broncos",
+      "matchup": "Lamar at Boise State",
+      "text": "224 points on a total of 170",
+      "pill": [
+       "over",
+       "Over by 54"
+      ],
+      "side": null,
+      "note": null
+     },
+     {
+      "away": "stonehill-skyhawks",
+      "home": "dartmouth-big-green",
+      "matchup": "Stonehill at Dartmouth",
+      "text": "102 points on a total of 136.5",
+      "pill": [
+       "under",
+       "Under by 34.5"
+      ],
+      "side": null,
+      "note": null
+     }
+    ],
+    "swings": [
+     {
+      "away": "syracuse-orange",
+      "home": "florida-state-seminoles",
+      "matchup": "Syracuse at Florida State",
+      "text": "49 points in the 1st half, 71 in the 2nd",
+      "pill": [
+       "over",
+       "2nd half up"
+      ],
+      "side": null,
+      "note": null
+     },
+     {
+      "away": "marist-red-foxes",
+      "home": "mount-st-marys-mountaineers",
+      "matchup": "Marist at Mount St. Mary's",
+      "text": "Mount St. Mary's were down 13 at the half and won",
+      "pill": [
+       "win",
+       "Comeback"
+      ],
+      "side": "home",
+      "note": null
+     },
+     {
+      "away": "drake-bulldogs",
+      "home": "indiana-state-sycamores",
+      "matchup": "Drake at Indiana State",
+      "text": "55 points in the 1st half, 85 in the 2nd",
+      "pill": [
+       "over",
+       "2nd half up"
+      ],
+      "side": null,
+      "note": null
+     },
+     {
+      "away": "east-texas-aandm-lions",
+      "home": "texas-longhorns",
+      "matchup": "East Texas A&M at Texas",
+      "text": "97 points in the 1st half, 66 in the 2nd",
+      "pill": [
+       "under",
+       "2nd half down"
+      ],
+      "side": null,
+      "note": null
+     }
+    ],
+    "late": []
+   },
+   "leaders": [],
+   "results": [
+    {
+     "k": "1h",
+     "name": "1st Half",
+     "rows": [
+      {
+       "label": "Favorites (ATS)",
+       "rec": "30-25-0",
+       "pct": 0.5454545454545454,
+       "u": 2.98,
+       "n": 55
+      },
+      {
+       "label": "Over/Under",
+       "rec": "28-27-0",
+       "pct": 0.509090909090909,
+       "u": -1.35,
+       "n": 55
+      }
+     ]
+    },
+    {
+     "k": "game",
+     "name": "Game",
+     "rows": [
+      {
+       "label": "Favorites (ATS)",
+       "rec": "26-29-0",
+       "pct": 0.4727272727272727,
+       "u": -4.31,
+       "n": 55
+      },
+      {
+       "label": "Over/Under",
+       "rec": "28-27-0",
+       "pct": 0.509090909090909,
+       "u": -0.83,
+       "n": 55
+      }
+     ]
+    }
+   ],
+   "board": [
+    {
+     "segment": "1st Half",
+     "records": [
+      "Favorites 30-25 ATS (55%)",
+      "Over 28-27 (51%)"
+     ]
+    },
+    {
+     "segment": "Game",
+     "records": [
+      "Underdogs 29-26 ATS (53%)",
+      "Over 28-27 (51%)"
+     ]
+    }
+   ],
+   "best_market": {
+    "what": "1st Half: Favorites 30-25 ATS (55%), +2.98 units, the most profitable market of the night"
+   },
+   "links": {
+    "Virginia": "/college-basketball/teams/virginia-cavaliers/",
+    "Clemson": "/college-basketball/teams/clemson-tigers/",
+    "Atlantic Coast": "/college-basketball/conferences/acc/",
+    "Houston Christian": "/college-basketball/teams/houston-christian-huskies/",
+    "Oklahoma State": "/college-basketball/teams/oklahoma-state-cowboys/",
+    "Southland": "/college-basketball/conferences/southland/",
+    "Big 12": "/college-basketball/conferences/big-12/",
+    "Stonehill": "/college-basketball/teams/stonehill-skyhawks/",
+    "Dartmouth": "/college-basketball/teams/dartmouth-big-green/",
+    "Northeast": "/college-basketball/conferences/northeast/",
+    "Ivy League": "/college-basketball/conferences/ivy-league/",
+    "Harvard": "/college-basketball/teams/harvard-crimson/",
+    "Bryant": "/college-basketball/teams/bryant-bulldogs/",
+    "America East": "/college-basketball/conferences/america-east/",
+    "Texas A&M-Corpus Christi": "/college-basketball/teams/texas-aandm-corpus-christi-islanders/",
+    "Houston": "/college-basketball/teams/houston-cougars/",
+    "Bethune-Cookman": "/college-basketball/teams/bethune-cookman-wildcats/",
+    "Cincinnati": "/college-basketball/teams/cincinnati-bearcats/",
+    "Southwestern Athletic": "/college-basketball/conferences/southwestern-athletic/",
+    "Long Island University": "/college-basketball/teams/long-island-university-sharks/",
+    "Florida": "/college-basketball/teams/florida-gators/",
+    "Southeastern": "/college-basketball/conferences/sec/",
+    "Maine": "/college-basketball/teams/maine-black-bears/",
+    "Brown": "/college-basketball/teams/brown-bears/",
+    "Syracuse": "/college-basketball/teams/syracuse-orange/",
+    "Florida State": "/college-basketball/teams/florida-state-seminoles/",
+    "Coppin State": "/college-basketball/teams/coppin-state-eagles/",
+    "UMBC": "/college-basketball/teams/umbc-retrievers/",
+    "Mid-Eastern Athletic": "/college-basketball/conferences/mid-eastern-athletic/",
+    "South Carolina State": "/college-basketball/teams/south-carolina-state-bulldogs/",
+    "South Carolina": "/college-basketball/teams/south-carolina-gamecocks/",
+    "Delaware State": "/college-basketball/teams/delaware-state-hornets/",
+    "Rutgers": "/college-basketball/teams/rutgers-scarlet-knights/",
+    "Big Ten": "/college-basketball/conferences/big-ten/",
+    "Radford": "/college-basketball/teams/radford-highlanders/",
+    "Maryland": "/college-basketball/teams/maryland-terrapins/",
+    "Big South": "/college-basketball/conferences/big-south/",
+    "Columbia": "/college-basketball/teams/columbia-lions/",
+    "UAlbany": "/college-basketball/teams/ualbany-great-danes/",
+    "North Florida": "/college-basketball/teams/north-florida-ospreys/",
+    "Georgia": "/college-basketball/teams/georgia-bulldogs/",
+    "Atlantic Sun": "/college-basketball/conferences/atlantic-sun/",
+    "Norfolk State": "/college-basketball/teams/norfolk-state-spartans/",
+    "Tennessee": "/college-basketball/teams/tennessee-volunteers/",
+    "Mississippi Valley State": "/college-basketball/teams/mississippi-valley-state-delta-devils/",
+    "Baylor": "/college-basketball/teams/baylor-bears/",
+    "Seattle U": "/college-basketball/teams/seattle-u-redhawks/",
+    "Illinois": "/college-basketball/teams/illinois-fighting-illini/",
+    "West Coast": "/college-basketball/conferences/west-coast/",
+    "Marist": "/college-basketball/teams/marist-red-foxes/",
+    "Mount St. Mary's": "/college-basketball/teams/mount-st-marys-mountaineers/",
+    "Metro": "/college-basketball/conferences/metro/",
+    "Drake": "/college-basketball/teams/drake-bulldogs/",
+    "Indiana State": "/college-basketball/teams/indiana-state-sycamores/",
+    "Missouri Valley": "/college-basketball/conferences/missouri-valley/",
+    "Northern Iowa": "/college-basketball/teams/northern-iowa-panthers/",
+    "Belmont": "/college-basketball/teams/belmont-bruins/",
+    "Siena": "/college-basketball/teams/siena-saints/",
+    "Fairfield": "/college-basketball/teams/fairfield-stags/",
+    "Quinnipiac": "/college-basketball/teams/quinnipiac-bobcats/",
+    "Rider": "/college-basketball/teams/rider-broncs/",
+    "Fairleigh Dickinson": "/college-basketball/teams/fairleigh-dickinson-knights/",
+    "Villanova": "/college-basketball/teams/villanova-wildcats/",
+    "Big East": "/college-basketball/conferences/big-east/",
+    "Iona": "/college-basketball/teams/iona-gaels/",
+    "Merrimack": "/college-basketball/teams/merrimack-warriors/",
+    "Northwestern State": "/college-basketball/teams/northwestern-state-demons/",
+    "Stephen F. Austin": "/college-basketball/teams/stephen-f-austin-lumberjacks/",
+    "East Texas A&M": "/college-basketball/teams/east-texas-aandm-lions/",
+    "Texas": "/college-basketball/teams/texas-longhorns/",
+    "Denver": "/college-basketball/teams/denver-pioneers/",
+    "Colorado": "/college-basketball/teams/colorado-buffaloes/",
+    "Summit League": "/college-basketball/conferences/summit-league/",
+    "New Hampshire": "/college-basketball/teams/new-hampshire-wildcats/",
+    "Iowa State": "/college-basketball/teams/iowa-state-cyclones/",
+    "LSU New Orleans": "/college-basketball/teams/lsu-new-orleans-privateers/",
+    "Kansas": "/college-basketball/teams/kansas-jayhawks/",
+    "Omaha": "/college-basketball/teams/omaha-mavericks/",
+    "Kansas State": "/college-basketball/teams/kansas-state-wildcats/",
+    "UTSA": "/college-basketball/teams/utsa-roadrunners/",
+    "Minnesota": "/college-basketball/teams/minnesota-golden-gophers/",
+    "American": "/college-basketball/conferences/american/",
+    "NC State": "/college-basketball/teams/nc-state-wolfpack/",
+    "Miami": "/college-basketball/teams/miami-hurricanes/",
+    "Oral Roberts": "/college-basketball/teams/oral-roberts-golden-eagles/",
+    "TCU": "/college-basketball/teams/tcu-horned-frogs/",
+    "Chicago State": "/college-basketball/teams/chicago-state-cougars/",
+    "Northwestern": "/college-basketball/teams/northwestern-wildcats/",
+    "Prairie View A&M": "/college-basketball/teams/prairie-view-aandm-panthers/",
+    "Texas A&M": "/college-basketball/teams/texas-aandm-aggies/",
+    "Pennsylvania": "/college-basketball/teams/pennsylvania-quakers/",
+    "Michigan State": "/college-basketball/teams/michigan-state-spartans/",
+    "Alcorn State": "/college-basketball/teams/alcorn-state-braves/",
+    "Vanderbilt": "/college-basketball/teams/vanderbilt-commodores/",
+    "Illinois State": "/college-basketball/teams/illinois-state-redbirds/",
+    "Evansville": "/college-basketball/teams/evansville-purple-aces/",
+    "UIC": "/college-basketball/teams/uic-flames/",
+    "Murray State": "/college-basketball/teams/murray-state-racers/",
+    "UT Rio Grande Valley": "/college-basketball/teams/ut-rio-grande-valley-vaqueros/",
+    "Arkansas": "/college-basketball/teams/arkansas-razorbacks/",
+    "South Dakota": "/college-basketball/teams/south-dakota-coyotes/",
+    "Iowa": "/college-basketball/teams/iowa-hawkeyes/",
+    "Morgan State": "/college-basketball/teams/morgan-state-bears/",
+    "Auburn": "/college-basketball/teams/auburn-tigers/",
+    "Pacific": "/college-basketball/teams/pacific-tigers/",
+    "Utah State": "/college-basketball/teams/utah-state-aggies/",
+    "Mountain West": "/college-basketball/conferences/mountain-west/",
+    "Southern Illinois": "/college-basketball/teams/southern-illinois-salukis/",
+    "Arizona State": "/college-basketball/teams/arizona-state-sun-devils/",
+    "Valparaiso": "/college-basketball/teams/valparaiso-beacons/",
+    "Bradley": "/college-basketball/teams/bradley-braves/",
+    "Lamar": "/college-basketball/teams/lamar-cardinals/",
+    "Boise State": "/college-basketball/teams/boise-state-broncos/",
+    "Fresno State": "/college-basketball/teams/fresno-state-bulldogs/",
+    "UC Irvine": "/college-basketball/teams/uc-irvine-anteaters/",
+    "Big West": "/college-basketball/conferences/big-west/",
+    "Samford": "/college-basketball/teams/samford-bulldogs/",
+    "Alabama": "/college-basketball/teams/alabama-crimson-tide/",
+    "Southern": "/college-basketball/conferences/southern/",
+    "Air Force": "/college-basketball/teams/air-force-falcons/",
+    "Utah": "/college-basketball/teams/utah-utes/",
+    "South Dakota State": "/college-basketball/teams/south-dakota-state-jackrabbits/",
+    "Nevada": "/college-basketball/teams/nevada-wolf-pack/",
+    "Princeton": "/college-basketball/teams/princeton-tigers/",
+    "Saint Mary's": "/college-basketball/teams/saint-marys-gaels/",
+    "Pepperdine": "/college-basketball/teams/pepperdine-waves/",
+    "Loyola Marymount": "/college-basketball/teams/loyola-marymount-lions/",
+    "Yale": "/college-basketball/teams/yale-bulldogs/",
+    "San Francisco": "/college-basketball/teams/san-francisco-dons/",
+    "San Diego State": "/college-basketball/teams/san-diego-state-aztecs/",
+    "UCLA": "/college-basketball/teams/ucla-bruins/"
+   },
+   "pairings": {
+    "Favorite + Over": [
+     "Houston",
+     "Cincinnati",
+     "South Carolina",
+     "Rutgers",
+     "Baylor",
+     "Iowa State",
+     "Miami",
+     "Northwestern",
+     "Texas A&M",
+     "Michigan State",
+     "Murray State",
+     "Auburn",
+     "Arizona State"
+    ],
+    "Favorite + Under": [
+     "Oklahoma State",
+     "Harvard",
+     "Brown",
+     "Georgia",
+     "Siena",
+     "Quinnipiac",
+     "Minnesota",
+     "Illinois State",
+     "Iowa",
+     "Utah State",
+     "UC Irvine",
+     "Nevada",
+     "San Francisco"
+    ],
+    "Dog + Over": [
+     "Coppin State",
+     "UAlbany",
+     "Norfolk State",
+     "Seattle U",
+     "Mount St. Mary's",
+     "Northwestern State",
+     "East Texas A&M",
+     "Alcorn State",
+     "UT Rio Grande Valley",
+     "Bradley",
+     "Lamar",
+     "Air Force",
+     "Princeton",
+     "Loyola Marymount",
+     "San Diego State"
+    ],
+    "Dog + Under": [
+     "Clemson",
+     "Stonehill",
+     "Long Island University",
+     "Florida State",
+     "Radford",
+     "Indiana State",
+     "Northern Iowa",
+     "Fairleigh Dickinson",
+     "Iona",
+     "Denver",
+     "LSU New Orleans",
+     "Omaha",
+     "Oral Roberts",
+     "Samford"
+    ]
+   },
+   "day_of_week": [
+    {
+     "team": "Villanova",
+     "slug": "villanova-wildcats",
+     "record_on": "5-1 on Tuesdays",
+     "won_last_night": true,
+     "next_same_day": "vs Seton Hall next Tuesday (Jan 12)"
+    },
+    {
+     "team": "Arkansas",
+     "slug": "arkansas-razorbacks",
+     "record_on": "5-1 on Tuesdays",
+     "won_last_night": true,
+     "next_same_day": "at Texas A&M next Tuesday (Jan 12)"
+    },
+    {
+     "team": "Auburn",
+     "slug": "auburn-tigers",
+     "record_on": "5-1 on Tuesdays",
+     "won_last_night": true,
+     "next_same_day": "at Texas next Tuesday (Jan 12)"
+    },
+    {
+     "team": "Virginia",
+     "slug": "virginia-cavaliers",
+     "record_on": "5-0 on Tuesdays",
+     "won_last_night": true,
+     "next_same_day": null
+    },
+    {
+     "team": "Florida",
+     "slug": "florida-gators",
+     "record_on": "4-1 on Tuesdays",
+     "won_last_night": true,
+     "next_same_day": null
+    }
+   ],
+   "streaks": [
+    {
+     "kind": "going",
+     "team": "Northwestern State",
+     "slug": "northwestern-state-demons",
+     "n": 10,
+     "good": true,
+     "market": "ats",
+     "text": "Northwestern State covered the 1st Half again",
+     "sub": "Improved to 10-2 ATS in the 1st Half this season",
+     "pill": "10 straight"
+    },
+    {
+     "kind": "going",
+     "team": "San Diego State",
+     "slug": "san-diego-state-aztecs",
+     "n": 7,
+     "good": true,
+     "market": "ats",
+     "text": "San Diego State covered again",
+     "sub": "Improved to 10-3 ATS this season",
+     "pill": "7 straight"
+    },
+    {
+     "kind": "going",
+     "team": "Clemson",
+     "slug": "clemson-tigers",
+     "n": 7,
+     "good": false,
+     "market": "tot",
+     "text": "Clemson went Under again",
+     "sub": "Under is 10-5 (67%) this season",
+     "pill": "7 straight"
+    },
+    {
+     "kind": "going",
+     "team": "Virginia",
+     "slug": "virginia-cavaliers",
+     "n": 7,
+     "good": false,
+     "market": "tot",
+     "text": "Virginia went Under again",
+     "sub": "Over is 7-7 (50%) this season",
+     "pill": "7 straight"
+    },
+    {
+     "kind": "ended",
+     "team": "Houston Christian",
+     "slug": "houston-christian-huskies",
+     "n": 10,
+     "good": true,
+     "market": "tot",
+     "text": "Houston Christian's run of 1st Half Overs is over",
+     "sub": "Over is 10-1 (91%) in the 1st Half this season",
+     "pill": "Ended at 10"
+    },
+    {
+     "kind": "ended",
+     "team": "Maryland",
+     "slug": "maryland-terrapins",
+     "n": 9,
+     "good": false,
+     "market": "ats",
+     "text": "Maryland's run of 1st Half games without a cover is over",
+     "sub": "Improved to 3-11 ATS in the 1st Half this season",
+     "pill": "Ended at 9"
+    }
+   ],
+   "prior_day": {
+    "games": 11,
+    "favorites_ats": "5-6",
+    "overs": "5-6",
+    "dogs_straight_up": "0-11",
+    "first_segment": "1st Half",
+    "say_it": [
+     "Underdogs 6-5 ATS (55%)",
+     "Under 6-5 (55%)",
+     "Favorites (ML) 11-0 (100%)"
+    ],
+    "day": "Monday"
+   },
+   "named_night": null,
+   "segments": {
+    "boat_races": [
+     "Oklahoma State",
+     "Stonehill",
+     "Harvard",
+     "Houston",
+     "Cincinnati",
+     "Florida",
+     "Brown",
+     "Florida State",
+     "South Carolina",
+     "Rutgers",
+     "Maryland",
+     "Georgia",
+     "Baylor",
+     "Indiana State",
+     "Northern Iowa",
+     "Siena",
+     "Villanova",
+     "Texas",
+     "Iowa State",
+     "Kansas",
+     "Kansas State",
+     "Minnesota",
+     "Miami",
+     "Northwestern",
+     "Texas A&M",
+     "Michigan State",
+     "Vanderbilt",
+     "Illinois State",
+     "Murray State",
+     "Arkansas",
+     "Iowa",
+     "Auburn",
+     "Utah State",
+     "Arizona State",
+     "Boise State",
+     "UC Irvine",
+     "Nevada",
+     "San Francisco"
+    ],
+    "best_boat": {
+     "team": "Baylor",
+     "slug": "baylor-bears",
+     "by": 63,
+     "line": -35.5,
+     "opponent": "Mississippi Valley State"
+    },
+    "came_up_short": [
+     {
+      "team": "Marist",
+      "opponent": "Mount St. Mary's",
+      "led_half_by": 13,
+      "line": -2.5,
+      "won_by": -5,
+      "final": "66-71"
+     },
+     {
+      "team": "Merrimack",
+      "opponent": "Iona",
+      "led_half_by": 8,
+      "line": -3.5,
+      "won_by": 3,
+      "final": "64-61"
+     },
+     {
+      "team": "Valparaiso",
+      "opponent": "Bradley",
+      "led_half_by": 8,
+      "line": -6.5,
+      "won_by": -4,
+      "final": "78-82"
+     }
+    ],
+    "collapses": [
+     {
+      "team": "Clemson",
+      "opponent": "Virginia",
+      "where": "vs",
+      "led_half_by": 4,
+      "second_half": "29-42",
+      "final": "65-74",
+      "won": false
+     },
+     {
+      "team": "UMBC",
+      "opponent": "Coppin State",
+      "where": "vs",
+      "led_half_by": 1,
+      "second_half": "31-44",
+      "final": "63-75",
+      "won": false
+     },
+     {
+      "team": "Norfolk State",
+      "opponent": "Tennessee",
+      "where": "at",
+      "led_half_by": 6,
+      "second_half": "18-42",
+      "final": "62-80",
+      "won": false
+     },
+     {
+      "team": "Marist",
+      "opponent": "Mount St. Mary's",
+      "where": "at",
+      "led_half_by": 13,
+      "second_half": "27-45",
+      "final": "66-71",
+      "won": false
+     },
+     {
+      "team": "Valparaiso",
+      "opponent": "Bradley",
+      "where": "at",
+      "led_half_by": 8,
+      "second_half": "41-53",
+      "final": "78-82",
+      "won": false
+     }
+    ],
+    "surges": [
+     {
+      "team": "Virginia",
+      "second_half_pts": 42,
+      "outscored_by": 13
+     },
+     {
+      "team": "Oklahoma State",
+      "second_half_pts": 39,
+      "outscored_by": 13
+     },
+     {
+      "team": "Harvard",
+      "second_half_pts": 40,
+      "outscored_by": 16
+     },
+     {
+      "team": "Houston",
+      "second_half_pts": 48,
+      "outscored_by": 16
+     },
+     {
+      "team": "Cincinnati",
+      "second_half_pts": 50,
+      "outscored_by": 16
+     },
+     {
+      "team": "Coppin State",
+      "second_half_pts": 44,
+      "outscored_by": 13
+     },
+     {
+      "team": "South Carolina",
+      "second_half_pts": 51,
+      "outscored_by": 18
+     },
+     {
+      "team": "Rutgers",
+      "second_half_pts": 55,
+      "outscored_by": 22
+     },
+     {
+      "team": "Georgia",
+      "second_half_pts": 58,
+      "outscored_by": 33
+     },
+     {
+      "team": "Tennessee",
+      "second_half_pts": 42,
+      "outscored_by": 24
+     },
+     {
+      "team": "Baylor",
+      "second_half_pts": 54,
+      "outscored_by": 23
+     },
+     {
+      "team": "Mount St. Mary's",
+      "second_half_pts": 45,
+      "outscored_by": 18
+     },
+     {
+      "team": "Villanova",
+      "second_half_pts": 46,
+      "outscored_by": 15
+     },
+     {
+      "team": "Texas",
+      "second_half_pts": 44,
+      "outscored_by": 22
+     },
+     {
+      "team": "Iowa State",
+      "second_half_pts": 59,
+      "outscored_by": 38
+     },
+     {
+      "team": "Kansas State",
+      "second_half_pts": 40,
+      "outscored_by": 14
+     },
+     {
+      "team": "Minnesota",
+      "second_half_pts": 41,
+      "outscored_by": 16
+     },
+     {
+      "team": "Northwestern",
+      "second_half_pts": 40,
+      "outscored_by": 13
+     },
+     {
+      "team": "Texas A&M",
+      "second_half_pts": 55,
+      "outscored_by": 19
+     },
+     {
+      "team": "Michigan State",
+      "second_half_pts": 49,
+      "outscored_by": 14
+     },
+     {
+      "team": "Alcorn State",
+      "second_half_pts": 50,
+      "outscored_by": -1
+     },
+     {
+      "team": "Vanderbilt",
+      "second_half_pts": 51,
+      "outscored_by": 1
+     },
+     {
+      "team": "Illinois State",
+      "second_half_pts": 42,
+      "outscored_by": 12
+     },
+     {
+      "team": "Murray State",
+      "second_half_pts": 56,
+      "outscored_by": 36
+     },
+     {
+      "team": "Iowa",
+      "second_half_pts": 36,
+      "outscored_by": 12
+     },
+     {
+      "team": "Auburn",
+      "second_half_pts": 54,
+      "outscored_by": 19
+     },
+     {
+      "team": "Utah State",
+      "second_half_pts": 50,
+      "outscored_by": 13
+     },
+     {
+      "team": "Bradley",
+      "second_half_pts": 53,
+      "outscored_by": 12
+     },
+     {
+      "team": "Lamar",
+      "second_half_pts": 59,
+      "outscored_by": -6
+     },
+     {
+      "team": "Boise State",
+      "second_half_pts": 65,
+      "outscored_by": 6
+     },
+     {
+      "team": "UC Irvine",
+      "second_half_pts": 45,
+      "outscored_by": 17
+     },
+     {
+      "team": "Air Force",
+      "second_half_pts": 62,
+      "outscored_by": 4
+     },
+     {
+      "team": "Utah",
+      "second_half_pts": 58,
+      "outscored_by": -4
+     },
+     {
+      "team": "Nevada",
+      "second_half_pts": 49,
+      "outscored_by": 16
+     },
+     {
+      "team": "Princeton",
+      "second_half_pts": 54,
+      "outscored_by": 3
+     },
+     {
+      "team": "Saint Mary's",
+      "second_half_pts": 51,
+      "outscored_by": -3
+     }
+    ],
+    "first_segment_winner_lost": [
+     {
+      "won_first": "Clemson",
+      "first": "36-32",
+      "lost_game": true
+     },
+     {
+      "won_first": "UMBC",
+      "first": "32-31",
+      "lost_game": true
+     },
+     {
+      "won_first": "Norfolk State",
+      "first": "44-38",
+      "lost_game": true
+     },
+     {
+      "won_first": "Marist",
+      "first": "39-26",
+      "lost_game": true
+     },
+     {
+      "won_first": "Rider",
+      "first": "29-28",
+      "lost_game": true
+     },
+     {
+      "won_first": "Denver",
+      "first": "34-33",
+      "lost_game": true
+     },
+     {
+      "won_first": "Valparaiso",
+      "first": "37-29",
+      "lost_game": true
+     },
+     {
+      "won_first": "Utah",
+      "first": "37-36",
+      "lost_game": true
+     }
+    ]
+   },
+   "conferences": {
+    "groups": {
+     "Power 5": {
+      "games": 33,
+      "favorites_ats": "16-17",
+      "overs": "19-14",
+      "dogs_straight_up": "2-31",
+      "first_segment": "1st Half",
+      "say_it": [
+       "Underdogs 17-16 ATS (52%)",
+       "Over 19-14 (58%)",
+       "Favorites (ML) 31-2 (94%)"
+      ]
+     },
+     "Mid-Majors": {
+      "games": 22,
+      "favorites_ats": "10-12",
+      "overs": "9-13",
+      "dogs_straight_up": "8-14",
+      "first_segment": "1st Half",
+      "say_it": [
+       "Underdogs 12-10 ATS (55%)",
+       "Under 13-9 (59%)",
+       "Favorites (ML) 14-8 (64%)"
+      ]
+     }
+    },
+    "glaring": [
+     {
+      "conference": "Big 12",
+      "line": "Home teams 10-1 straight up (91%)",
+      "games": 11
+     },
+     {
+      "conference": "Southeastern",
+      "line": "Home teams 10-0 straight up (100%)",
+      "games": 10
+     },
+     {
+      "conference": "Big Ten",
+      "line": "Home teams 8-0 straight up (100%)",
+      "games": 8
+     },
+     {
+      "conference": "Southland",
+      "line": "Home teams 6-1 straight up (86%)",
+      "games": 7
+     },
+     {
+      "conference": "Mountain West",
+      "line": "Home teams 5-1 straight up (83%)",
+      "games": 6
+     },
+     {
+      "conference": "Mid-Eastern Athletic",
+      "line": "Home teams 4-1 straight up (80%)",
+      "games": 5
+     },
+     {
+      "conference": "Mid-Eastern Athletic",
+      "line": "The Over 5-0 (100%)",
+      "games": 5
+     },
+     {
+      "conference": "Summit League",
+      "line": "Home teams 5-0 straight up (100%)",
+      "games": 5
+     }
+    ],
+    "ranked": [
+     {
+      "team": "No. 7 Virginia",
+      "lost": false,
+      "failed_to_cover": true,
+      "final": "74-65",
+      "game": "Virginia at Clemson"
+     },
+     {
+      "team": "No. 8 Florida",
+      "lost": false,
+      "failed_to_cover": true,
+      "final": "48-77",
+      "game": "Long Island University at Florida"
+     },
+     {
+      "team": "No. 24 Tennessee",
+      "lost": false,
+      "failed_to_cover": true,
+      "final": "62-80",
+      "game": "Norfolk State at Tennessee"
+     },
+     {
+      "team": "No. 1 Illinois",
+      "lost": false,
+      "failed_to_cover": true,
+      "final": "76-99",
+      "game": "Seattle U at Illinois"
+     },
+     {
+      "team": "No. 2 Texas",
+      "lost": false,
+      "failed_to_cover": true,
+      "final": "66-97",
+      "game": "East Texas A&M at Texas"
+     },
+     {
+      "team": "No. 12 Kansas",
+      "lost": false,
+      "failed_to_cover": true,
+      "final": "58-93",
+      "game": "LSU New Orleans at Kansas"
+     },
+     {
+      "team": "No. 8 Vanderbilt",
+      "lost": false,
+      "failed_to_cover": true,
+      "final": "71-106",
+      "game": "Alcorn State at Vanderbilt"
+     },
+     {
+      "team": "No. 10 UCLA",
+      "lost": false,
+      "failed_to_cover": true,
+      "final": "84-85",
+      "game": "San Diego State at UCLA"
+     }
+    ]
+   },
+   "games": [
+    {
+     "an": "Virginia",
+     "hn": "Clemson",
+     "as": 74,
+     "hs": 65,
+     "note": null,
+     "tags": [
+      "beat_total"
+     ],
+     "spread": {
+      "away_line": -10.5,
+      "cover": -1.5,
+      "fav": "away",
+      "covered": "home"
+     },
+     "total": {
+      "line": 139.5,
+      "pts": 139,
+      "diff": -0.5
+     },
+     "ml": {
+      "away": -580,
+      "home": 475,
+      "dog": "home",
+      "winner": "away"
+     },
+     "first": {
+      "seg": "1st Half",
+      "sc": [
+       32,
+       36
+      ],
+      "su": "L",
+      "ats": "L",
+      "tot": "O"
+     },
+     "halves": [
+      [
+       32,
+       36
+      ],
+      [
+       42,
+       29
+      ]
+     ]
+    },
+    {
+     "an": "Stonehill",
+     "hn": "Dartmouth",
+     "as": 55,
+     "hs": 47,
+     "note": null,
+     "tags": [
+      "easy",
+      "total_big",
+      "dog"
+     ],
+     "spread": {
+      "away_line": 7.5,
+      "cover": 15.5,
+      "fav": "home",
+      "covered": "away"
+     },
+     "total": {
+      "line": 136.5,
+      "pts": 102,
+      "diff": -34.5
+     },
+     "ml": {
+      "away": 275,
+      "home": -275,
+      "dog": "away",
+      "winner": "away"
+     },
+     "first": {
+      "seg": "1st Half",
+      "sc": [
+       24,
+       21
+      ],
+      "su": "W",
+      "ats": "W",
+      "tot": "U"
+     },
+     "halves": [
+      [
+       24,
+       21
+      ],
+      [
+       31,
+       26
+      ]
+     ]
+    },
+    {
+     "an": "Harvard",
+     "hn": "Bryant",
+     "as": 75,
+     "hs": 51,
+     "note": null,
+     "tags": [
+      "easy"
+     ],
+     "spread": {
+      "away_line": -1.5,
+      "cover": 22.5,
+      "fav": "away",
+      "covered": "away"
+     },
+     "total": {
+      "line": 132.5,
+      "pts": 126,
+      "diff": -6.5
+     },
+     "ml": {
+      "away": -115,
+      "home": 105,
+      "dog": "home",
+      "winner": "away"
+     },
+     "first": {
+      "seg": "1st Half",
+      "sc": [
+       35,
+       27
+      ],
+      "su": "W",
+      "ats": "W",
+      "tot": "O"
+     },
+     "halves": [
+      [
+       35,
+       27
+      ],
+      [
+       40,
+       24
+      ]
+     ]
+    },
+    {
+     "an": "Long Island University",
+     "hn": "Florida",
+     "as": 48,
+     "hs": 77,
+     "note": null,
+     "tags": [
+      "total_big"
+     ],
+     "spread": {
+      "away_line": 41.5,
+      "cover": 12.5,
+      "fav": "home",
+      "covered": "away"
+     },
+     "total": {
+      "line": 146.5,
+      "pts": 125,
+      "diff": -21.5
+     },
+     "ml": {
+      "away": 20000,
+      "home": -100000,
+      "dog": "away",
+      "winner": "home"
+     },
+     "first": {
+      "seg": "1st Half",
+      "sc": [
+       17,
+       37
+      ],
+      "su": "L",
+      "ats": "W",
+      "tot": "U"
+     },
+     "halves": [
+      [
+       17,
+       37
+      ],
+      [
+       31,
+       40
+      ]
+     ]
+    },
+    {
+     "an": "Maine",
+     "hn": "Brown",
+     "as": 46,
+     "hs": 62,
+     "note": null,
+     "tags": [
+      "total_big"
+     ],
+     "spread": {
+      "away_line": 9.5,
+      "cover": -6.5,
+      "fav": "home",
+      "covered": "home"
+     },
+     "total": {
+      "line": 134.5,
+      "pts": 108,
+      "diff": -26.5
+     },
+     "ml": {
+      "away": 425,
+      "home": -450,
+      "dog": "away",
+      "winner": "home"
+     },
+     "first": {
+      "seg": "1st Half",
+      "sc": [
+       21,
+       28
+      ],
+      "su": "L",
+      "ats": "L",
+      "tot": "U"
+     },
+     "halves": [
+      [
+       21,
+       28
+      ],
+      [
+       25,
+       34
+      ]
+     ]
+    },
+    {
+     "an": "Syracuse",
+     "hn": "Florida State",
+     "as": 53,
+     "hs": 67,
+     "note": null,
+     "tags": [
+      "easy",
+      "total_big",
+      "half_flip"
+     ],
+     "spread": {
+      "away_line": -1.5,
+      "cover": -15.5,
+      "fav": "away",
+      "covered": "home"
+     },
+     "total": {
+      "line": 152.5,
+      "pts": 120,
+      "diff": -32.5
+     },
+     "ml": {
+      "away": -120,
+      "home": 106,
+      "dog": "home",
+      "winner": "home"
+     },
+     "first": {
+      "seg": "1st Half",
+      "sc": [
+       23,
+       26
+      ],
+      "su": "L",
+      "ats": "L",
+      "tot": "U"
+     },
+     "halves": [
+      [
+       23,
+       26
+      ],
+      [
+       30,
+       41
+      ]
+     ]
+    },
+    {
+     "an": "Coppin State",
+     "hn": "UMBC",
+     "as": 75,
+     "hs": 63,
+     "note": null,
+     "tags": [
+      "easy",
+      "dog"
+     ],
+     "spread": {
+      "away_line": 7.5,
+      "cover": 19.5,
+      "fav": "home",
+      "covered": "away"
+     },
+     "total": {
+      "line": 133.5,
+      "pts": 138,
+      "diff": 4.5
+     },
+     "ml": {
+      "away": 265,
+      "home": -295,
+      "dog": "away",
+      "winner": "away"
+     },
+     "first": {
+      "seg": "1st Half",
+      "sc": [
+       31,
+       32
+      ],
+      "su": "L",
+      "ats": "W",
+      "tot": "O"
+     },
+     "halves": [
+      [
+       31,
+       32
+      ],
+      [
+       44,
+       31
+      ]
+     ]
+    },
+    {
+     "an": "South Carolina State",
+     "hn": "South Carolina",
+     "as": 63,
+     "hs": 99,
+     "note": null,
+     "tags": [
+      "total_big"
+     ],
+     "spread": {
+      "away_line": 25.5,
+      "cover": -10.5,
+      "fav": "home",
+      "covered": "home"
+     },
+     "total": {
+      "line": 141.5,
+      "pts": 162,
+      "diff": 20.5
+     },
+     "ml": {
+      "away": 4500,
+      "home": -9400,
+      "dog": "away",
+      "winner": "home"
+     },
+     "first": {
+      "seg": "1st Half",
+      "sc": [
+       30,
+       48
+      ],
+      "su": "L",
+      "ats": "L",
+      "tot": "O"
+     },
+     "halves": [
+      [
+       30,
+       48
+      ],
+      [
+       33,
+       51
+      ]
+     ]
+    },
+    {
+     "an": "Delaware State",
+     "hn": "Rutgers",
+     "as": 51,
+     "hs": 104,
+     "note": null,
+     "tags": [
+      "easy"
+     ],
+     "spread": {
+      "away_line": 28.5,
+      "cover": -24.5,
+      "fav": "home",
+      "covered": "home"
+     },
+     "total": {
+      "line": 149.5,
+      "pts": 155,
+      "diff": 5.5
+     },
+     "ml": {
+      "away": 5000,
+      "home": -10000,
+      "dog": "away",
+      "winner": "home"
+     },
+     "first": {
+      "seg": "1st Half",
+      "sc": [
+       18,
+       49
+      ],
+      "su": "L",
+      "ats": "L",
+      "tot": "U"
+     },
+     "halves": [
+      [
+       18,
+       49
+      ],
+      [
+       33,
+       55
+      ]
+     ]
+    },
+    {
+     "an": "Radford",
+     "hn": "Maryland",
+     "as": 53,
+     "hs": 70,
+     "note": null,
+     "tags": [
+      "total_big"
+     ],
+     "spread": {
+      "away_line": 21.5,
+      "cover": 4.5,
+      "fav": "home",
+      "covered": "away"
+     },
+     "total": {
+      "line": 143.5,
+      "pts": 123,
+      "diff": -20.5
+     },
+     "ml": {
+      "away": 2500,
+      "home": -4900,
+      "dog": "away",
+      "winner": "home"
+     },
+     "first": {
+      "seg": "1st Half",
+      "sc": [
+       21,
+       35
+      ],
+      "su": "L",
+      "ats": "L",
+      "tot": "U"
+     },
+     "halves": [
+      [
+       21,
+       35
+      ],
+      [
+       32,
+       35
+      ]
+     ]
+    },
+    {
+     "an": "North Florida",
+     "hn": "Georgia",
+     "as": 61,
+     "hs": 106,
+     "note": null,
+     "tags": [
+      "easy"
+     ],
+     "spread": {
+      "away_line": 25.5,
+      "cover": -19.5,
+      "fav": "home",
+      "covered": "home"
+     },
+     "total": {
+      "line": 169.5,
+      "pts": 167,
+      "diff": -2.5
+     },
+     "ml": {
+      "away": 3000,
+      "home": -7300,
+      "dog": "away",
+      "winner": "home"
+     },
+     "first": {
+      "seg": "1st Half",
+      "sc": [
+       36,
+       48
+      ],
+      "su": "L",
+      "ats": "W",
+      "tot": "O"
+     },
+     "halves": [
+      [
+       36,
+       48
+      ],
+      [
+       25,
+       58
+      ]
+     ]
+    },
+    {
+     "an": "Mississippi Valley State",
+     "hn": "Baylor",
+     "as": 49,
+     "hs": 112,
+     "note": null,
+     "tags": [
+      "easy"
+     ],
+     "spread": {
+      "away_line": 35.5,
+      "cover": -27.5,
+      "fav": "home",
+      "covered": "home"
+     },
+     "total": {
+      "line": 143.5,
+      "pts": 161,
+      "diff": 17.5
+     },
+     "ml": {
+      "away": 12000,
+      "home": -100000,
+      "dog": "away",
+      "winner": "home"
+     },
+     "first": {
+      "seg": "1st Half",
+      "sc": [
+       18,
+       58
+      ],
+      "su": "L",
+      "ats": "L",
+      "tot": "O"
+     },
+     "halves": [
+      [
+       18,
+       58
+      ],
+      [
+       31,
+       54
+      ]
+     ]
+    }
+   ],
+   "results_tries": 1
+  },
+  "ncaaf": {
+   "sport": "ncaaf",
+   "label": "College Football",
+   "summary": {
+    "games": 3,
+    "favorites_ats": "1-2",
+    "overs": "2-1",
+    "dogs_straight_up": "1-2",
+    "first_segment": "1st Quarter",
+    "say_it": [
+     "Underdogs 2-1 ATS (67%)",
+     "Over 2-1 (67%)",
+     "Favorites (ML) 2-1 (67%)"
+    ]
+   },
+   "boxes": {
+    "easy": [
+     {
+      "away": "oklahoma-state-cowboys",
+      "home": "clemson-tigers",
+      "matchup": "Oklahoma State at Clemson",
+      "text": "Oklahoma State +5.5 won by 23",
+      "pill": [
+       "win",
+       "Covered by 28.5"
+      ],
+      "side": "away",
+      "note": "Pop-Tarts Bowl"
+     }
+    ],
+    "beats": [],
+    "dogs": [
+     {
+      "away": "oklahoma-state-cowboys",
+      "home": "clemson-tigers",
+      "matchup": "Oklahoma State at Clemson",
+      "text": "Oklahoma State +190 won 44-21",
+      "pill": [
+       "win",
+       "Dog won"
+      ],
+      "side": "away",
+      "note": "Pop-Tarts Bowl"
+     }
+    ],
+    "totals": [],
+    "swings": [
+     {
+      "away": "east-carolina-pirates",
+      "home": "south-carolina-gamecocks",
+      "matchup": "East Carolina at South Carolina",
+      "text": "45 points in the 1st half, 17 in the 2nd",
+      "pill": [
+       "under",
+       "2nd half down"
+      ],
+      "side": null,
+      "note": "JLab Birmingham Bowl"
+     }
+    ],
+    "late": []
+   },
+   "leaders": [],
+   "results": [
+    {
+     "k": "1q",
+     "name": "1st Quarter",
+     "rows": [
+      {
+       "label": "Favorites (ATS)",
+       "rec": "1-2-0",
+       "pct": 0.3333333333333333,
+       "u": -1.09,
+       "n": 3
+      },
+      {
+       "label": "Over/Under",
+       "rec": "1-2-0",
+       "pct": 0.3333333333333333,
+       "u": -1.31,
+       "n": 3
+      }
+     ]
+    },
+    {
+     "k": "1h",
+     "name": "1st Half",
+     "rows": [
+      {
+       "label": "Favorites (ATS)",
+       "rec": "1-2-0",
+       "pct": 0.3333333333333333,
+       "u": -1.09,
+       "n": 3
+      },
+      {
+       "label": "Over/Under",
+       "rec": "2-1-0",
+       "pct": 0.6666666666666666,
+       "u": 0.79,
+       "n": 3
+      }
+     ]
+    },
+    {
+     "k": "game",
+     "name": "Game",
+     "rows": [
+      {
+       "label": "Favorites (ATS)",
+       "rec": "1-2-0",
+       "pct": 0.3333333333333333,
+       "u": -1.05,
+       "n": 3
+      },
+      {
+       "label": "Over/Under",
+       "rec": "2-1-0",
+       "pct": 0.6666666666666666,
+       "u": 0.86,
+       "n": 3
+      }
+     ]
+    }
+   ],
+   "board": [
+    {
+     "segment": "1st Quarter",
+     "records": [
+      "Underdogs 2-1 ATS (67%)",
+      "Under 2-1 (67%)"
+     ]
+    },
+    {
+     "segment": "1st Half",
+     "records": [
+      "Underdogs 2-1 ATS (67%)",
+      "Over 2-1 (67%)"
+     ]
+    },
+    {
+     "segment": "Game",
+     "records": [
+      "Underdogs 2-1 ATS (67%)",
+      "Over 2-1 (67%)"
+     ]
+    }
+   ],
+   "best_market": {
+    "what": "Game: Over 2-1 (67%), +0.86 units, the most profitable market of the night"
+   },
+   "links": {
+    "East Carolina": "/college-football/teams/east-carolina-pirates/",
+    "South Carolina": "/college-football/teams/south-carolina-gamecocks/",
+    "American": "/college-football/conferences/american/",
+    "Southeastern": "/college-football/conferences/sec/",
+    "Oklahoma State": "/college-football/teams/oklahoma-state-cowboys/",
+    "Clemson": "/college-football/teams/clemson-tigers/",
+    "Big 12": "/college-football/conferences/big-12/",
+    "Atlantic Coast": "/college-football/conferences/acc/",
+    "Houston": "/college-football/teams/houston-cougars/",
+    "Oregon": "/college-football/teams/oregon-ducks/",
+    "Big Ten": "/college-football/conferences/big-ten/"
+   },
+   "pairings": {
+    "Favorite + Under": [
+     "Oregon"
+    ],
+    "Dog + Over": [
+     "East Carolina",
+     "Oklahoma State"
+    ]
+   },
+   "day_of_week": [],
+   "streaks": [
+    {
+     "kind": "going",
+     "team": "Houston",
+     "slug": "houston-cougars",
+     "n": 7,
+     "good": false,
+     "market": "ats",
+     "text": "Houston failed to cover again",
+     "sub": "Fell to 3-10 ATS this season",
+     "pill": "7 straight"
+    },
+    {
+     "kind": "going",
+     "team": "Oklahoma State",
+     "slug": "oklahoma-state-cowboys",
+     "n": 7,
+     "good": true,
+     "market": "tot",
+     "text": "Oklahoma State went Over again in the 1st Half",
+     "sub": "Over is 9-4 (69%) in the 1st Half this season",
+     "pill": "7 straight"
+    },
+    {
+     "kind": "going",
+     "team": "Clemson",
+     "slug": "clemson-tigers",
+     "n": 5,
+     "good": false,
+     "market": "tot",
+     "text": "Clemson went Under again in the 1st Quarter",
+     "sub": "Under is 9-4 (69%) in the 1st Quarter this season",
+     "pill": "5 straight"
+    },
+    {
+     "kind": "ended",
+     "team": "East Carolina",
+     "slug": "east-carolina-pirates",
+     "n": 5,
+     "good": false,
+     "market": "tot",
+     "text": "East Carolina's run of Unders is over",
+     "sub": "Under is 10-3 (77%) this season",
+     "pill": "Ended at 5"
+    },
+    {
+     "kind": "ended",
+     "team": "South Carolina",
+     "slug": "south-carolina-gamecocks",
+     "n": 5,
+     "good": false,
+     "market": "tot",
+     "text": "South Carolina's run of 1st Quarter Unders is over",
+     "sub": "Under is 8-5 (62%) in the 1st Quarter this season",
+     "pill": "Ended at 5"
+    }
+   ],
+   "prior_day": {
+    "games": 2,
+    "favorites_ats": "1-1",
+    "overs": "1-1",
+    "dogs_straight_up": "0-2",
+    "first_segment": "1st Quarter",
+    "say_it": [
+     "Favorites 1-1 ATS (50%)",
+     "Totals 1-1 (50%)",
+     "Favorites (ML) 2-0 (100%)"
+    ],
+    "day": "Monday"
+   },
+   "named_night": null,
+   "segments": {
+    "boat_races": [
+     "Oklahoma State",
+     "Oregon"
+    ],
+    "best_boat": {
+     "team": "Oklahoma State",
+     "slug": "oklahoma-state-cowboys",
+     "by": 23,
+     "line": 5.5,
+     "opponent": "Clemson"
+    },
+    "came_up_short": [],
+    "collapses": [],
+    "surges": [],
+    "first_segment_winner_lost": [
+     {
+      "won_first": "East Carolina",
+      "first": "21-7",
+      "lost_game": true
+     }
+    ]
+   },
+   "conferences": {
+    "groups": {
+     "Power 4": {
+      "games": 3,
+      "favorites_ats": "1-2",
+      "overs": "2-1",
+      "dogs_straight_up": "1-2",
+      "first_segment": "1st Quarter",
+      "say_it": [
+       "Underdogs 2-1 ATS (67%)",
+       "Over 2-1 (67%)",
+       "Favorites (ML) 2-1 (67%)"
+      ]
+     }
+    },
+    "glaring": [],
+    "ranked": [
+     {
+      "team": "No. 16 Houston",
+      "lost": true,
+      "failed_to_cover": true,
+      "final": "16-38",
+      "game": "Houston at Oregon"
+     }
+    ]
+   },
+   "games": [
+    {
+     "an": "East Carolina",
+     "hn": "South Carolina",
+     "as": 27,
+     "hs": 35,
+     "note": "JLab Birmingham Bowl",
+     "tags": [
+      "half_flip"
+     ],
+     "spread": {
+      "away_line": 14.5,
+      "cover": 6.5,
+      "fav": "home",
+      "covered": "away"
+     },
+     "total": {
+      "line": 47.5,
+      "pts": 62,
+      "diff": 14.5
+     },
+     "ml": {
+      "away": 525,
+      "home": -675,
+      "dog": "away",
+      "winner": "home"
+     },
+     "first": {
+      "seg": "1st Quarter",
+      "sc": [
+       21,
+       7
+      ],
+      "su": "W",
+      "ats": "W",
+      "tot": "O"
+     },
+     "halves": [
+      [
+       24,
+       21
+      ],
+      [
+       3,
+       14
+      ]
+     ]
+    },
+    {
+     "an": "Oklahoma State",
+     "hn": "Clemson",
+     "as": 44,
+     "hs": 21,
+     "note": "Pop-Tarts Bowl",
+     "tags": [
+      "easy",
+      "dog"
+     ],
+     "spread": {
+      "away_line": 5.5,
+      "cover": 28.5,
+      "fav": "home",
+      "covered": "away"
+     },
+     "total": {
+      "line": 48.5,
+      "pts": 65,
+      "diff": 16.5
+     },
+     "ml": {
+      "away": 190,
+      "home": -218,
+      "dog": "away",
+      "winner": "away"
+     },
+     "first": {
+      "seg": "1st Quarter",
+      "sc": [
+       7,
+       0
+      ],
+      "su": "W",
+      "ats": "W",
+      "tot": "U"
+     },
+     "halves": [
+      [
+       24,
+       10
+      ],
+      [
+       20,
+       11
+      ]
+     ]
+    }
+   ],
+   "results_tries": 1
+  }
+ },
+ "hot": {
+  "w": 4,
+  "l": 1,
+  "p": 0,
+  "u": 1.93,
+  "sport": "nhl",
+  "angle": [
+   "1p",
+   "total",
+   "hi"
+  ],
+  "name": "NHL 1st Period Overs",
+  "window": 0,
+  "label": "Yesterday"
+ },
+ "made": "2026-12-30T06:31Z",
+ "drafted": {
+  "model": "claude-opus-5-5",
+  "at": "2026-12-30T06:31Z"
+ },
+ "published": "2026-12-30T06:31Z"
+}

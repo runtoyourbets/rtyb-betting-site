@@ -370,7 +370,7 @@
    },
    {
     "label": "NBA · Philadelphia 76ers at Phoenix Suns · 9:00 PM ET",
-    "trends": 11,
+    "trends": 14,
     "value": "nba:401910223"
    },
    {
@@ -400,7 +400,7 @@
    },
    {
     "label": "NBA · Houston Rockets at Golden State Warriors · 10:00 PM ET",
-    "trends": 16,
+    "trends": 19,
     "value": "nba:401910225"
    }
   ],
@@ -445,12 +445,12 @@
    },
    {
     "label": "Philadelphia 76ers at Phoenix Suns · 9:00 PM ET",
-    "trends": 11,
+    "trends": 14,
     "value": "nba:401910223"
    },
    {
     "label": "Houston Rockets at Golden State Warriors · 10:00 PM ET",
-    "trends": 16,
+    "trends": 19,
     "value": "nba:401910225"
    }
   ],
