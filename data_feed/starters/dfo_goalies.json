@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-30T02:03Z",
+ "fetched": "2026-12-30T02:22Z",
  "days": {
   "2026-12-29": [
    {
@@ -54,23 +54,6 @@
     }
    },
    {
-    "away": "CAR",
-    "home": "PIT",
-    "start": "2026-12-30T00:00:00.000Z",
-    "ag": {
-     "name": "Brandon Bussi",
-     "status": "confirmed",
-     "news": "Bussi led the Hurricanes onto the ice for warmups.",
-     "src": "Josh Getzoff"
-    },
-    "hg": {
-     "name": "Sergei Murashov",
-     "status": "confirmed",
-     "news": "Murashov will start vs. Carolina on Tuesday.",
-     "src": "Dan Potash"
-    }
-   },
-   {
     "away": "DAL",
     "home": "OTT",
     "start": "2026-12-30T00:00:00.000Z",
@@ -85,6 +68,23 @@
      "status": "confirmed",
      "news": "Ullmark will start vs. Dallas on Tuesday.",
      "src": "Bruce Garrioch"
+    }
+   },
+   {
+    "away": "CAR",
+    "home": "PIT",
+    "start": "2026-12-30T00:00:00.000Z",
+    "ag": {
+     "name": "Brandon Bussi",
+     "status": "confirmed",
+     "news": "Bussi led the Hurricanes onto the ice for warmups.",
+     "src": "Josh Getzoff"
+    },
+    "hg": {
+     "name": "Sergei Murashov",
+     "status": "confirmed",
+     "news": "Murashov will start vs. Carolina on Tuesday.",
+     "src": "Dan Potash"
     }
    },
    {
@@ -167,9 +167,9 @@
     },
     "hg": {
      "name": "Philipp Grubauer",
-     "status": "likely",
-     "news": "Grubauer is in the starter's crease at Seattle's morning skate on Tuesday.",
-     "src": "Mike Benton"
+     "status": "confirmed",
+     "news": "Grubauer led the Kraken onto the ice for warmups.",
+     "src": "@CirclingSports"
     }
    },
    {

@@ -94,7 +94,7 @@
 </script><!--/seo--></head>
 <body data-team-code="" data-sport="ncaab">
 <title>Kent State vs Omaha Head to Head: First Half Results &amp; Trends | Run To Your Bets</title>
-<link rel="stylesheet" href="../../../assets/site.css?v=ee3d5462ec">
+<link rel="stylesheet" href="../../../assets/site.css?v=3b58bff437">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Source+Sans+3:wght@400;500;600&display=swap">
@@ -186,6 +186,7 @@
     r.addEventListener('scroll', edge, { passive: true });
     window.addEventListener('resize', edge);
     edge();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(edge);   // measured again in the real font (Dec 29: Ratings looked cut off)
   });
   // dark is the default; the choice is kept on the device
   var root = document.documentElement, tb = document.querySelector('.hn-theme');
