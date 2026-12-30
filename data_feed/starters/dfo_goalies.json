@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-30T01:13Z",
+ "fetched": "2026-12-30T01:34Z",
  "days": {
   "2026-12-29": [
    {
@@ -17,6 +17,23 @@
      "status": "confirmed",
      "news": "Dobes will start vs. Columbus on Tuesday.",
      "src": "Eric Engels"
+    }
+   },
+   {
+    "away": "DET",
+    "home": "NYR",
+    "start": "2026-12-30T00:00:00.000Z",
+    "ag": {
+     "name": "Daniil Tarasov",
+     "status": "confirmed",
+     "news": "Tarasov will start in New York on Tuesday.",
+     "src": "Helene St. James"
+    },
+    "hg": {
+     "name": "Dylan Garand",
+     "status": "confirmed",
+     "news": "Garand will start vs. Detroit on Tuesday.",
+     "src": "Vince Mercogliano"
     }
    },
    {
@@ -71,23 +88,6 @@
     }
    },
    {
-    "away": "DET",
-    "home": "NYR",
-    "start": "2026-12-30T00:00:00.000Z",
-    "ag": {
-     "name": "Daniil Tarasov",
-     "status": "confirmed",
-     "news": "Tarasov will start in New York on Tuesday.",
-     "src": "Helene St. James"
-    },
-    "hg": {
-     "name": "Dylan Garand",
-     "status": "confirmed",
-     "news": "Garand will start vs. Detroit on Tuesday.",
-     "src": "Vince Mercogliano"
-    }
-   },
-   {
     "away": "VGK",
     "home": "CHI",
     "start": "2026-12-30T01:00:00.000Z",
@@ -127,8 +127,8 @@
     "start": "2026-12-30T02:00:00.000Z",
     "ag": {
      "name": "Connor Hellebuyck",
-     "status": "likely",
-     "news": "Hellebuyck is in the starter's crease at New Jersey's morning skate on Tuesday.",
+     "status": "confirmed",
+     "news": "Hellebuyck led the Devils onto the ice for warmups.",
      "src": "Amanda Stein"
     },
     "hg": {
