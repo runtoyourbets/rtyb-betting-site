@@ -6,7 +6,7 @@
  "away": "mia",
  "home": "okc",
  "start": "2027-01-01T01:00Z",
- "status": "draft",
+ "status": "live",
  "headline": "Heat vs Thunder Best Bets, Picks & Predictions: Moneyline & Team Total (Dec 31)",
  "dek": "Heat vs Thunder on New Year's Eve: Miami has lost four straight and Oklahoma City has won four straight. The last time each streak got to four, it ended.",
  "summary": [
@@ -56,5 +56,16 @@
     "ou": "over"
    }
   ]
- }
+ },
+ "image": {
+  "v": "mybvwcik",
+  "focus": [
+   0.52,
+   0.4
+  ],
+  "alt": "Davion Mitchell and the Heat visit the Thunder on New Year's Eve."
+ },
+ "published": "2026-12-31T18:15:49Z",
+ "updated": "2026-12-31T18:15:49Z",
+ "lines_at": "2026-12-31T18:15:49Z"
 }
