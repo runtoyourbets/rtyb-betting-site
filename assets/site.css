@@ -5175,7 +5175,7 @@
   .pwr-main { min-width: 0; }
   .pwr-half { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-items: start; }
   @media (min-width: 760px) { .pwr-half { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (min-width: 1024px) { .pwr-grid { grid-template-columns: minmax(0, 1fr) 340px; } }
+  @media (min-width: 1024px) { .pwr-grid { grid-template-columns: minmax(0, 1fr) 364px; } }
   .st-card.pwr-card { padding: 0; overflow: hidden; }
   .pwr-tab, .pwr-mini { width: 100%; min-width: 0; border-collapse: collapse; font-family: var(--ff-body); font-size: var(--fs-body); font-weight: var(--fw-num); color: var(--text); }
   .pwr-tab th, .pwr-tab td { padding: 9px 12px; text-align: right; border-top: 1px solid var(--border-soft); }
@@ -5234,6 +5234,8 @@
   .pwr-stp select { min-height: 40px; max-width: 100%; padding: 6px 8px; border: 1px solid var(--card-border); border-radius: 8px; background: var(--cell); color: var(--text); font-family: var(--ff-body); font-size: var(--fs-read); font-weight: var(--fw-team); }
   .pwr-au { color: var(--good); } .pwr-ad { color: var(--bad); }
   .pwr-go th a { display: block; color: inherit; text-decoration: none; }
+  .pwr-gm { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 6px; } .pwr-gm i { font-style: normal; color: var(--text-muted); }
+  .pwr-gt { display: inline-flex; align-items: center; gap: 6px; color: var(--text-muted); } .pwr-fav { color: var(--text); font-weight: var(--fw-team); }
   .pwr-go tbody tr:hover > * { background: var(--cell); }
   .pwr-go small { display: block; font-size: var(--fs-price); font-weight: var(--fw-price); color: var(--text-muted); }
   .pwr-flip { margin: 0 0 12px; } .pwr-flip .seg-btn { min-height: 38px; }

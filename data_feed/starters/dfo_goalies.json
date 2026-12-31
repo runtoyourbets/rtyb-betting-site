@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-31T19:17Z",
+ "fetched": "2026-12-31T19:45Z",
  "days": {
   "2026-12-31": [
    {
@@ -75,16 +75,16 @@
     "home": "VGK",
     "start": "2026-12-31T20:00:00.000Z",
     "ag": {
-     "name": "Joel Hofer",
+     "name": "Jordan Binnington",
      "status": "confirmed",
-     "news": "Hofer will start in Vegas on Thursday.",
-     "src": "Lou Korac"
+     "news": "Binnington will start in Vegas on Thursday.",
+     "src": "Danny Webster"
     },
     "hg": {
      "name": "Carter Hart",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Hart will start vs. St. Louis on Thursday.",
+     "src": "Danny Webster"
     }
    },
    {

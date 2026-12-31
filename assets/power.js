@@ -61,6 +61,12 @@
         pane = w.closest('.pwr-box'); pane.classList.add('pwr-open');
         all('tbody tr[hidden]', pane).forEach(function (r) { r.hidden = false; }); w.remove();
       }
+      var gp = e.target.closest('[data-pwr-g]');
+      if (gp) {   // the day's matchups: Spread | Total
+        pane = gp.closest('.pwr-box');
+        all('[data-pwr-g]', pane).forEach(function (x) { x.setAttribute('aria-pressed', String(x === gp)); });
+        all('[data-g]', pane).forEach(function (x) { x.hidden = x.getAttribute('data-g') !== gp.getAttribute('data-pwr-g'); });
+      }
       if (u) {   // Biggest movers: Up | Down
         pane = u.closest('.pwr-box');
         all('[data-pwr-ud]', pane).forEach(function (x) { x.setAttribute('aria-pressed', String(x === u)); });
