@@ -98,7 +98,7 @@ Key facts:
 
 ## Power ratings
 
-- [Power ratings](https://runtoyourbets.com/power-ratings/): every NBA and NFL team rated in points, 100 is the baseline, updated every day
+- [Power ratings](https://runtoyourbets.com/power-ratings/): every NBA, NFL, WNBA, college basketball and college football team rated in points, 100 is the baseline, updated every day
 - [Make Your Own Line](https://runtoyourbets.com/betting-tools/make-your-own-line/): pick two teams, change the ratings and see the spread and total
 
 ## Futures odds

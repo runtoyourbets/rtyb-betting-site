@@ -16,7 +16,7 @@
       all('[data-pwr-p]', page).forEach(function (p) { p.hidden = p.getAttribute('data-pwr-p') !== v; });
     };
     page.addEventListener('click', function (e) {
-      var b = e.target.closest('[data-pwr-v]'), m = e.target.closest('[data-pwr-all]'), f = e.target.closest('[data-pwr-f]'), pane, tab, rows;
+      var b = e.target.closest('[data-pwr-v]'), m = e.target.closest('[data-pwr-all]'), w = e.target.closest('[data-pwr-rows]'), u = e.target.closest('[data-pwr-ud]'), f = e.target.closest('[data-pwr-f]'), pane, tab, rows;
       if (b) {
         show(b.getAttribute('data-pwr-v'));
         try { history.replaceState(null, '', b.getAttribute('data-pwr-v') === 'totals' ? '#totals' : location.pathname + location.search); } catch (x) { /* the view still switches */ }
@@ -25,11 +25,21 @@
         tab = $('.pwr-tab', m.closest('.pwr-main')); tab.classList.add('pwr-open');
         all('tr[hidden]', tab).forEach(function (r) { r.hidden = false; }); m.remove();
       }
+      if (w) {   // every game, or every mover of the pill that's on
+        pane = w.closest('.pwr-box'); pane.classList.add('pwr-open');
+        all('tbody tr[hidden]', pane).forEach(function (r) { r.hidden = false; }); w.remove();
+      }
+      if (u) {   // Biggest movers: Up | Down
+        pane = u.closest('.pwr-box');
+        all('[data-pwr-ud]', pane).forEach(function (x) { x.setAttribute('aria-pressed', String(x === u)); });
+        all('[data-pwr-m]', pane).forEach(function (b) { b.hidden = b.getAttribute('data-pwr-m') !== u.getAttribute('data-pwr-ud'); });
+      }
       if (f && f.getAttribute('aria-pressed') !== 'true') {   // totals: most points added, or most taken off
         pane = f.closest('.pwr-main'); tab = $('.pwr-tab', pane); rows = all('tbody tr', tab).reverse();
+        var btn = $('[data-pwr-all]', pane), top = btn ? +btn.getAttribute('data-top') : rows.length;
         all('[data-pwr-f]', pane).forEach(function (x) { x.setAttribute('aria-pressed', String(x === f)); });
         rows.forEach(function (r, i) {
-          r.parentNode.appendChild(r); $('.pwr-n', r).textContent = i + 1; r.hidden = !tab.classList.contains('pwr-open') && i >= 15;
+          r.parentNode.appendChild(r); $('.pwr-n', r).textContent = i + 1; r.hidden = !tab.classList.contains('pwr-open') && i >= top;
         });
       }
     });
