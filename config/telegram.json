@@ -4,5 +4,7 @@
   "bot": "@RunToYourBetsBot",
   "review_chat": 9103550977,
   "plays_chat": -5549453146,
+  "recap_chat": 9103550977,
+  "_recap": "The night and morning recap of the bot's bets (Worker betsRecap; Chris, Dec 31): Chris's own chat. Put the plays_chat number here to send it to the group.",
   "_plays": "The Halftime Plays and the daily watch list (Worker halftimeScan) go to plays_chat: the group 'Run To Your Bets and Dan Berube' (Chris, Dec 21). To add someone, add them to that group in Telegram. Morning drafts and alerts stay in review_chat."
 }

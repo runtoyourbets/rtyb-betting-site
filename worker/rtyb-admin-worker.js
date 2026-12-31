@@ -1536,8 +1536,8 @@ const BOOK_NAME = { draftkings: "DraftKings", fanduel: "FanDuel", betmgm: "BetMG
 // "Run To Your Bets and Dan Berube"), else Chris's private review chat; alerts always go to the review chat
 async function tgSend(env, text, to) {
   if (!env.TELEGRAM_BOT_TOKEN) { console.log("halftime: no TELEGRAM_BOT_TOKEN"); return; }
-  let chat = to === "plays" ? null : env.TELEGRAM_CHAT_ID;
-  if (!chat) { try { const f = await getFile(env, "config/telegram.json"); const c = JSON.parse(f.text); chat = (to === "plays" && c.plays_chat) || c.review_chat; } catch (e) { console.log(`halftime: chat ${e.message}`); } }
+  let chat = to ? null : env.TELEGRAM_CHAT_ID;
+  if (!chat) { try { const f = await getFile(env, "config/telegram.json"); const c = JSON.parse(f.text); chat = (to && c[`${to}_chat`]) || c.review_chat; } catch (e) { console.log(`halftime: chat ${e.message}`); } }
   if (!chat) return;
   for (let i = 0; i < text.length; i += 3800) {
     await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, { method: "POST", headers: { "Content-Type": "application/json" },
@@ -1752,6 +1752,86 @@ async function halftimeScan(env) {
     }
   }
   if (msgs.length) await tgSend(env, msgs.join("\n\n---\n\n"), "plays");
+}
+
+// ---- The bets, recapped (Chris, Dec 31: "a recap each night of the bets and first thing in the morning too... yesterday,
+// last 3 days") ---- Every bet the bot sent, graded by the refresh (second_half/halftime_results.json). Night: once the
+// day's games are over and graded, or 12:30 AM ET with what's in so far. Morning: 6:45 AM ET, yesterday in full. Each
+// goes once (the private repo's halftime/recap.json), to config/telegram.json recap_chat (Chris's own chat).
+// recap:start
+function rcDay(day, n) { const d = new Date(`${day}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
+function rcName(day) { return new Date(`${day}T12:00:00Z`).toLocaleDateString("en-US", { timeZone: "UTC", weekday: "short", month: "short", day: "numeric" }); }
+function rcOf(p) { return /^\d{4}-\d\d-\d\d\|/.test(String(p.id || "")) ? p.id.slice(0, 10) : p.day; }   // the game's own day, so a half after midnight stays with its night
+function rcTally(xs) {
+  const w = xs.filter((p) => p.res === "W").length, l = xs.filter((p) => p.res === "L").length, t = xs.filter((p) => p.res === "P").length;
+  if (!(w + l + t)) return null;
+  const u = Math.round(xs.reduce((n, p) => n + (p.res ? Number(p.u) || 0 : 0), 0) * 100) / 100;
+  return `${w + l ? Math.round(100 * w / (w + l)) : 0}% (${w}-${l}${t ? `-${t}` : ""}), ${u > 0 ? "+" : ""}${u.toFixed(2)} units`;
+}
+// the graded plays plus any the refresh hasn't read yet (sent, still playing)
+function rcAll(results, stores) {
+  const rows = (results && results.plays) || [], key = (p) => `${p.id}|${p.side}|${p.market}`, seen = new Set(rows.map(key));
+  const plays = rows.filter((p) => !p.no_cons);   // no shared line that week: never graded
+  for (const st of stores) for (const [id, g] of Object.entries((st && st.games) || {})) for (const p of g.plays || []) {
+    const x = { ...p, id, sport: g.sport, game: g.label, at: g.at, day: st.day };
+    if (!seen.has(key(x))) { seen.add(key(x)); plays.push(x); }
+  }
+  return plays;
+}
+function rcText(all, day, night, names) {
+  const mine = all.filter((p) => rcOf(p) === day).sort((a, b) => String(a.at || "").localeCompare(String(b.at || "")));
+  const since = (n) => all.filter((p) => rcOf(p) > rcDay(day, -n) && rcOf(p) <= day), upTo = all.filter((p) => rcOf(p) <= day);
+  const out = [`${night ? "🌙 Tonight's bets" : "☀️ Yesterday's bets"}, ${rcName(day)}`], open = mine.filter((p) => !p.res).length;
+  if (!mine.length) out.push("No bets.");
+  else {
+    out.push(rcTally(mine) || "Nothing graded yet");
+    if (open) out.push(`${open} still to be graded`);
+    out.push("");
+    for (const p of mine) {
+      const u = Number(p.u) || 0;
+      out.push(`${{ W: "✅", L: "❌", P: "➖" }[p.res] || "⏳"}${p.wind ? "🏃" : ""} ${names[p.sport] || p.sport} · ${p.game}: ${p.bet} (${p.price > 0 ? "+" : ""}${p.price})${p.res ? ` ${u > 0 ? "+" : ""}${u.toFixed(2)}u` : ""}`);
+    }
+  }
+  const row = (name, xs) => { const t = rcTally(xs); if (t) out.push(`${name}: ${t}`); };
+  out.push("", "THE RUNNING RECORD");
+  row("Last 3 days", since(3)); row("Last 7 days", since(7)); row("All bets since Dec 20", upTo);
+  const wk = since(7);
+  if (rcTally(wk)) {
+    out.push("", "LAST 7 DAYS BY BET");
+    row("Spreads", wk.filter((p) => p.market === "side")); row("Overs", wk.filter((p) => p.market === "over")); row("Unders", wk.filter((p) => p.market === "under"));
+    row("🏃 Second Wind", wk.filter((p) => p.wind));
+    out.push("", "LAST 7 DAYS BY SPORT");
+    for (const k of [...new Set(wk.map((p) => p.sport))]) row(names[k] || k, wk.filter((p) => p.sport === k));
+  }
+  return out.join("\n");
+}
+// what's due: {kind, day} or null. min: minutes into the Eastern day
+function rcDue(today, min, sent) {
+  const yest = rcDay(today, -1);
+  if (min >= 405 && min < 600) return sent.morning === yest ? null : { kind: "morning", day: yest };
+  const day = min < 180 ? yest : min >= 1260 ? today : null;
+  return !day || sent.night === day ? null : { kind: "night", day };
+}
+// recap:end
+async function betsRecap(env) {
+  if (!env.PREMIUM_TOKEN) return;
+  const et = etParts(), min = et.hour * 60 + et.minute;
+  if (min >= 600 && min < 1260 || min >= 180 && min < 405) return;   // nothing is due: no reads
+  const r = await premiumGet(env, "halftime/recap.json"), sent = r.data || {}, due = rcDue(et.day, min, sent);
+  if (!due) return;
+  const night = due.kind === "night";
+  const [results, feed, a, b] = (await Promise.all([premiumGet(env, "second_half/halftime_results.json"), premiumGet(env, "second_half/halftime_feed.json"),
+    premiumGet(env, `halftime/${due.day}.json`), premiumGet(env, `halftime/${rcDay(due.day, 1)}.json`)])).map((x) => x.data);
+  const all = rcAll(results, [a, b]), sports = (feed && feed.sports) || {};
+  if (night && !(min >= 30 && min < 180)) {   // before 12:30 AM only once every game is over and every bet is graded
+    const now = Date.now();
+    if (Object.values(sports).some((sp) => (sp.games || []).some((g) => g.d === due.day && g.st && Date.parse(g.st) > now - 3 * 3600e3))) return;
+    if (all.some((p) => rcOf(p) === due.day && !p.res)) return;
+  }
+  const names = { nba: "NBA", ncaab: "NCAAB", nfl: "NFL", ncaaf: "NCAAF", wnba: "WNBA", nhl: "NHL" };
+  sent[due.kind] = due.day;
+  await premiumPut(env, "halftime/recap.json", sent, r.sha, `Bets recap ${due.kind} ${due.day}`);   // saved first: a second run at the same moment fails here, so it never goes twice
+  await tgSend(env, rcText(all, due.day, night, names), "recap");
 }
 
 // ---- Supabase backups (Chris, Dec 20): Supabase's free plan keeps no backups, so once a day the Worker saves every
@@ -2300,6 +2380,7 @@ export default {
   async scheduled(event, env, ctx) {
     if (event.cron === "*/2 * * * *") {   // Halftime Plays (Chris, Dec 20)
       ctx.waitUntil(halftimeScan(env).catch((e) => console.log(`halftime: ${e.message}`)));
+      ctx.waitUntil(betsRecap(env).catch((e) => console.log(`recap: ${e.message}`)));   // night and morning (Dec 31)
       return;
     }
     ctx.waitUntil(startRefresh(env));
