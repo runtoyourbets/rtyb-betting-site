@@ -1502,3 +1502,9 @@ a soft purple band (`--title-bg`) across the top with the title in label style
   Dec 18 (Chris: "on 1st Quarter it shows 42-17"): the live scores follow the card's pill: a segment pill shows that
   segment's score from ESPN's linescores (2H: the periods after the half), the corner "Final · 1Q" once it's over; the
   "1Q FINAL · ..." line is gone. Best Bets articles' TV channel is plain text (no link to Games on TV).
+
+## Reddit cheat sheets (Chris, Dec 31)
+
+scripts/cheat_sheets.py OUT_DIR [first start, e.g. 14:00]: a 1200x1350 card each for NHL, NBA and College Basketball (the 10 best 1st period / quarter /
+half bets by last 10; last 5, season, the running streak, best odds; logo and runtoyourbets.com), for one post in r/RunToYourBets, the title "Cheat Sheets
+for ...". Never part of the site build. Dec 30's got 271 views. Chris posts by hand. Informative, never bragging: no "Best Bets went 8-1" posts.
