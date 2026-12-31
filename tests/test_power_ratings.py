@@ -103,6 +103,21 @@ class PowerRatingsTest(unittest.TestCase):
                     self.assertNotIn(gone, body)
                 self.assertNotIn('RTYB', body.split('<script')[0])
 
+    def test_how_a_total_is_made_adds_up(self):
+        """Chris, Dec 31: the average game, plus or minus each team, on every sport's Totals view."""
+        import re
+        import power_ratings as P
+        for key in P.KEYS:
+            doc = P.load(key)
+            if not doc:
+                continue
+            page = P.sport_page(key, doc, '../../')
+            self.assertIn('How a Total (Over-Under) Is Made', page, key)
+            m = re.search(r'The math:</b> <span class="nw">([\d.]+) ([+-]) ([\d.]+) ([+-]) ([\d.]+) = ([\d.]+)', page)
+            a, s1, b, s2, c, out = m.groups()
+            self.assertAlmostEqual(float(a) + float(s1 + b) + float(s2 + c), float(out), 1, key)
+            self.assertIn('<th scope="col">Change</th>', page, key)
+
     def test_every_pro_team_and_the_college_top_25(self):
         """Chris, Dec 31: pros show every team on a computer; college 25, then 10 more, with a conference and a search; 10 games."""
         import re

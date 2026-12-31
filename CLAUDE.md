@@ -769,6 +769,9 @@ add up; never "split the middle"). One home edge a league (a team's own made it 
   conference shows all its teams with their national rank. The day's games: 10, then Show all. College's "Why is ...?" card uses the best teams' game
   among the ones we're close to the books on.
 - Names (Chris, Dec 31): pro teams read in full on a computer (Boston Celtics) in the tables and Biggest movers, the code on phones; the day's games keep nicknames (two teams a line); college the school.
+- Totals (Chris, Dec 31): every sport's Totals view has two cards (power_ratings.total_lesson): "How a Total (Over-Under) Is Made" (the average game, what each team adds or
+  takes off, the projected total, the books') and "Same team, three different totals". The words start "We always start with the average score". The table's sort reads
+  Shootouts | Rock Fights. Biggest movers: Open | Current ("Now" on phones) | Change, the note "The open rating is from the start of the 2026-27 season."
 - Next: 1Q / 1H Premium pages (the RTYB Edge), notes in admin, "where the books got it right and wrong" in each Season in Review (Chris, Dec 29), the Edge as an info icon in the Analytical persona (never picks or
   counts toward Stacked until it proves itself), last season's final rating as the start of a season.
 

@@ -457,8 +457,8 @@ def totals_board(key, doc, sp, root):
                  f'<td class="pwr-p {"pwr-ov" if x["total"] > 0 else "pwr-un"}">{sgn(x["total"])}</td>'
                  f'<td data-l="Game average">{real:.1f}</td>'
                  f'<td data-l="Over-Under" class="pwr-r"><span class="nw">{side} {rec(a, b, p)}</span></td></tr>')
-    sw = ('<div class="seg-toggle pwr-flip" role="group" aria-label="Sort"><button type="button" class="seg-btn" data-pwr-f="add" aria-pressed="true">High scoring first</button>'
-          '<button type="button" class="seg-btn" data-pwr-f="off" aria-pressed="false">Low scoring first</button></div>')
+    sw = ('<div class="seg-toggle pwr-flip" role="group" aria-label="Sort"><button type="button" class="seg-btn" data-pwr-f="add" aria-pressed="true">Shootouts</button>'
+          '<button type="button" class="seg-btn" data-pwr-f="off" aria-pressed="false">Rock Fights</button></div>')
     return sw + table('to', [('#', ''), ('Team', ''), ('Goals added' if is_ml(key) else 'Points added', ''), ('Game average', ''), ('Over-Under', '')], rows, len(T), top, key in sports.COLLEGE)
 
 
@@ -547,14 +547,13 @@ def movers(key, doc, sp, root, totals=False):
         return ''
     def body(xs, k, off):
         return (f'<tbody data-pwr-m="{k}"{" hidden" if off else ""}>' + ''.join(
-            f'<tr{" hidden" if i >= MOVES else ""}><th scope="row">{cell(sp, t, root)}</th><td class="pwr-mut">{show(a[t][f])}</td><td class="{"" if totals else "pwr-au" if k == "up" else "pwr-ad"}">{show(b[t][f])}</td></tr>'
+            f'<tr{" hidden" if i >= MOVES else ""}><th scope="row">{cell(sp, t, root)}</th><td class="pwr-mut">{show(a[t][f])}</td><td>{show(b[t][f])}</td><td class="{"pwr-au" if k == "up" else "pwr-ad"}">{sgn(_c)}</td></tr>'
             for i, (_c, t) in enumerate(xs)) + '</tbody>')
-    d = doc['weeks'][0][0]
     return (f'<section class="st-card pwr-box pwr-move"><h2>Biggest movers</h2><div class="seg-toggle" role="group" aria-label="Which way"><button type="button" class="seg-btn" data-pwr-ud="up" aria-pressed="true">Up</button>'
             f'<button type="button" class="seg-btn" data-pwr-ud="dn" aria-pressed="false">Down</button></div>'
-            f'<table class="pwr-mini"><thead><tr><th scope="col">Team</th><th scope="col">Open</th><th scope="col">Current</th></tr></thead>{body(up, "up", False)}{body(dn, "dn", True)}</table>'
-            f'<button type="button" class="seg-btn pwr-all" data-pwr-rows>Show all</button>'
-            f'<p>Open is {"what each team added" if totals else "each team&rsquo;s rating"} on {d.strftime("%b")} {d.day}, after the first games of the season.</p></section>')
+            f'<table class="pwr-mini"><thead><tr><th scope="col">Team</th><th scope="col">Open</th><th scope="col"><span class="pwr-l">Current</span><span class="pwr-s">Now</span></th><th scope="col">Change</th></tr></thead>{body(up, "up", False)}{body(dn, "dn", True)}</table>'
+            + ('<button type="button" class="seg-btn pwr-all" data-pwr-rows>Show all</button>' if max(len(up), len(dn)) > MOVES else '') +
+            f'<p>The open rating is from the start of the {doc["season"]} season.</p></section>')
 
 
 def best(key, doc, sp):
@@ -686,17 +685,59 @@ def lesson(key, doc, sp, root):
             f'<p><b>To do it yourself:</b> a 60% team is 60 divided by 40, times 100. That&rsquo;s -150. <a href="{root}betting-guides/moneyline/">More on the moneyline</a></p></section></div>')
 
 
+def total_example(key, doc, sp):
+    """(away, home, parts, the books' total or None): the day's game we're close to the books on, one team adding and one taking off if there is one."""
+    best, T = None, doc['now']['teams']
+    for g, _ln, tl, d in slate(key, doc)[1]:
+        if tl is None:
+            continue
+        p = parts(pre(doc, key, d), g)
+        off = abs(p['total'] - tl)
+        k = (off > (0.5 if is_ml(key) else 2), p['ta'] * p['th'] >= 0, -min(abs(p['ta']), abs(p['th'])) if key not in sports.COLLEGE else -sum(T[t]['power'] for t in (g['away'], g['home'])), off)
+        if best is None or k < best[0]:
+            best = (k, g['away'], g['home'], p, tl)
+    if best:
+        return best[1:]
+    by = sorted(T, key=lambda t: -T[t]['total'])
+    return by[0], by[-1], parts(doc['now'], {'away': by[0], 'home': by[-1]}), None
+
+
+def total_lesson(key, doc, sp):
+    """How a total is made (Chris, Dec 31: "we're showing this. This is how a total is made"): one game added up, then one team in three games."""
+    a, h, p, tl = total_example(key, doc, sp)
+    lab, T, avg = label(key), doc['now']['teams'], round(doc['now']['avg'], 1)
+    unit = 'goals' if is_ml(key) else 'points'
+    tr = lambda n, v, c='': f'<tr{c}><th scope="row">{n}</th><td>{v}</td></tr>'
+    does = lambda t, v: f'{who(sp, t)} {vb(sp, "add", "adds") if v >= 0 else vb(sp, "take off", "takes off")}'
+    raw = round(p['avg'] + p['ta'] + p['th'], 1)
+    math_ = f'{p["avg"]:.1f} {"+" if p["ta"] >= 0 else "-"} {abs(p["ta"]):.1f} {"+" if p["th"] >= 0 else "-"} {abs(p["th"]):.1f} = {raw:.1f}'
+    rows = (tr(f'The average {lab} game', f'{p["avg"]:.1f}') + tr(does(a, p['ta']), sgn(p['ta'])) + tr(does(h, p['th']), sgn(p['th']))
+            + tr('Add it up', f'{raw:.1f}') + tr('Projected total', num(p['total']), ' class="pwr-res"') + (tr('Books&rsquo; total', num(tl)) if tl else ''))
+    by = sorted(T, key=lambda t: -T[t]['total'])
+    x = by[-1]
+    v = round(T[x]['total'], 1)
+    opp = ''
+    for t in (by[0], by[len(by) // 2], by[-2]):
+        o = round(T[t]['total'], 1)
+        opp += f'<tr><th scope="row">{esc(nick(sp, t))}</th><td>{sgn(o)}</td><td class="pwr-p">{num(half(round(avg + v + o, 1)))}</td></tr>'
+    return (f'<div class="pwr-half pwr-learn"><section class="st-card pwr-box"><h2>How a Total (Over-Under) Is Made</h2><p>Start with the average score. Then ask what each team does to it.</p>'
+            f'<table class="pwr-mini"><tbody>{rows}</tbody></table><p><b>The math:</b> <span class="nw">{math_}</span>, rounded to the nearest half {unit[:-1]}.</p></section>'
+            f'<section class="st-card pwr-box"><h2>Same team, three different totals</h2><p>{who(sp, x)} {vb(sp, "take", "takes")} {abs(v):.1f} off the average game, so {vb(sp, "their", "its")} games start at {avg + v:.1f}. Then it depends who {vb(sp, "they", "it")} {vb(sp, "play", "plays")}.</p>'
+            f'<table class="pwr-mini pwr-conv3"><thead><tr><th scope="col">Opponent</th><th scope="col">What they do</th><th scope="col">Projected total</th></tr></thead><tbody>{opp}</tbody></table>'
+            f'<p><b>To do it yourself:</b> the average game, plus or minus one team, plus or minus the other.</p></section></div>')
+
+
 def over_under(key, doc, sp):
-    """The Totals view's words: the average game and the two ends of the table."""
+    """The Totals view's words: the average score first, then the two ends of the table."""
     T, lab = doc['now']['teams'], label(key)
     by = sorted(T, key=lambda t: -T[t]['total'])
     n, N, avg = (lambda t: who(sp, t, False)), (lambda t: who(sp, t)), doc['now']['avg']
-    add, take = vb(sp, 'add', 'adds'), vb(sp, 'take', 'takes')
+    add, take, unit = vb(sp, 'add', 'adds'), vb(sp, 'take', 'takes'), 'goals' if is_ml(key) else 'points'
     a, b = by[0], by[-1]
     tot = lambda x, y: num(half(round(avg + T[x]['total'] + T[y]['total'], 1)))
     return (f'<section class="fu-about"><h2>Which {lab} teams play the highest scoring games?</h2>'
-            f'<p>The average {lab} game is {avg:.1f} {"goals" if is_ml(key) else "points"} right now. {N(a)} {add} the most, {abs(T[a]["total"]):.1f} {"goals" if is_ml(key) else "points"}, and {n(b)} {take} off the most, {abs(T[b]["total"]):.1f}. '
-            f'Put {n(a)} against {n(by[1])} and our total is {tot(a, by[1])}. {N(b)} against {n(by[-2])} is {tot(b, by[-2])}.</p></section>')
+            f'<p>We always start with the average score. {"The season ended at" if over(doc) else "Right now it&rsquo;s"} {avg:.1f} {unit}. {N(a)} {add} the most, {abs(T[a]["total"]):.1f}. {N(b)} {take} off the most, {abs(T[b]["total"]):.1f}.</p>'
+            f'<p>Put {n(a)} against {n(by[1])} and our total is {tot(a, by[1])}. {N(b)} against {n(by[-2])} is {tot(b, by[-2])}.</p></section>')
 
 
 def words(key, doc, sp, root):
@@ -764,7 +805,7 @@ def sport_page(key, doc, root):
             f'<div class="pwr-bar"><div class="seg-toggle pwr-tabs" role="group" aria-label="View"><button type="button" class="seg-btn" data-pwr-v="spread" aria-pressed="true">{"Moneyline" if is_ml(key) else "Spread"}</button>'
             f'<button type="button" class="seg-btn" data-pwr-v="totals" aria-pressed="false">Totals</button></div>{finder(key, doc, sp)}</div>'
             f'{pane("spread", board(key, doc, sp, root), False)}{pane("totals", totals_board(key, doc, sp, root), True)}'
-            f'<div data-pwr-p="spread">{lesson(key, doc, sp, root)}</div>'
+            f'<div data-pwr-p="spread">{lesson(key, doc, sp, root)}</div><div data-pwr-p="totals" hidden>{total_lesson(key, doc, sp)}</div>'
             f'<div class="pwr-words"><div><div data-pwr-p="spread">{best(key, doc, sp)}</div><div data-pwr-p="totals" hidden>{over_under(key, doc, sp)}</div>{words(key, doc, sp, root)}</div>'
             f'<div>{futures_pages.faq_block(qa(key, doc, sp))}</div></div>{pills(key, root)}</div>{script_tag(root)}')
 
