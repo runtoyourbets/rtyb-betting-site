@@ -6440,7 +6440,7 @@
       if (x.state === 'none') return '<div class="df2-day df2-none">' + n + '<span class="df2-rec">-</span></div>';
       var c = x.c, rec = c ? '<span class="df2-rec">' + dfRec(c) + '</span>' + (dfRate(c) == null ? '' : '<span class="df2-pct">' + dfRate(c) + '%</span>') : '';
       if (x.state === 'today') return '<a class="df2-day df2-today ' + dfDayTint(c, m) + '" href="' + mu + '">' + n + rec +
-        '<span class="df2-tl"><span class="df2-wide">Today &middot; Matchups &rarr;</span><span class="df2-narrow">today</span></span></a>';
+        '<span class="df2-tl">Today</span></a>';
       return '<a class="df2-day ' + dfDayTint(c, m) + '" href="' + mu + '?date=' + x.day + '" aria-label="' + esc(dfDayLabel(x.day) + ': ' + m.a + ' ' + dfRec(c)) + '">' + n + rec + '<span class="df2-go">Matchups &rarr;</span></a>';
     }).join('');
     var y = ym.slice(0, 4), name = DF_MONTHS[+ym.slice(5, 7) - 1] + ' ' + y;

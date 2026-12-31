@@ -95,6 +95,37 @@
   .back-link { display: inline-block; font-size: 0.82rem; font-weight: 600; color: var(--accent); text-decoration: none; margin-bottom: 14px; }
   .back-link:hover { text-decoration: underline; }
   .seg-tabs { display: flex; gap: 6px; margin-top: 14px; flex-wrap: wrap; }
+  /* Cup of Coffee (Chris, Dec 31: "give it a different color"): the Dashboard's report, coffee brown, used nowhere else */
+  .cf { --cf: #6F4427; --cf-soft: rgba(111, 68, 39, 0.09); --cf-line: rgba(111, 68, 39, 0.35); border: 1px solid var(--cf-line); padding: 0 0 8px; overflow: hidden; }
+  :root[data-theme="dark"] .cf { --cf: #D9A97C; --cf-soft: rgba(217, 169, 124, 0.10); --cf-line: rgba(217, 169, 124, 0.35); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .cf { --cf: #D9A97C; --cf-soft: rgba(217, 169, 124, 0.10); --cf-line: rgba(217, 169, 124, 0.35); } }
+  .cf-top { display: flex; align-items: center; gap: 12px; padding: 14px 20px; background: #4A2C1A; color: #F6E7D8; }
+  .cf-top h2 { margin: 0; font-size: 1.35rem; }
+  .cf-top button { margin-left: auto; background: transparent; color: #F6E7D8; border-color: rgba(246, 231, 216, 0.45); }
+  .cf-day { margin: 0; font-size: 0.85rem; color: #E3C9B1; }
+  .cf .status { padding: 0 20px; }
+  .cf-b { padding: 4px 20px; }
+  .cf-b > h3 { font-family: 'Barlow Condensed', sans-serif; font-size: 1.2rem; text-transform: uppercase; letter-spacing: 0.02em; color: var(--cf); margin: 20px 0 8px; padding-bottom: 4px; border-bottom: 2px solid var(--cf-line); }
+  .cf-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+  .cf-t { background: var(--cf-soft); border-radius: 10px; padding: 10px 12px; min-width: 0; }
+  .cf-t > span { display: block; font-size: 0.78rem; color: var(--text-muted); }
+  .cf-t b { display: block; font-size: 1.2rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .cf-t em { font-style: normal; font-size: 0.85rem; }
+  .cf-g { columns: 2; column-gap: 28px; }
+  .cf-g > div { break-inside: avoid; padding-bottom: 6px; }
+  .cf-b h4 { margin: 14px 0 4px; font-size: 0.95rem; font-weight: 600; }
+  .cf-b ul { list-style: none; margin: 0; padding: 0; }
+  .cf-b li { padding: 7px 0; border-bottom: 1px solid var(--border-soft); font-size: 0.9rem; line-height: 1.4; }
+  .cf-b li:last-child { border-bottom: 0; }
+  .cf-b li small { display: block; color: var(--text-muted); font-size: 0.8rem; }
+  .cf-b li b { font-weight: 600; }
+  .cf-ag { border: 1px solid var(--cf-line); background: var(--cf-soft); border-radius: 10px; padding: 12px 14px; }
+  .cf-ag + .cf-ag { margin-top: 8px; }
+  .cf-ag > b { font-size: 1.02rem; font-weight: 600; }
+  .cf-up { color: var(--good); } .cf-dn { color: var(--bad); }
+  .cf-note { font-size: 0.8rem; color: var(--text-muted); margin: 6px 0 0; }
+  .cf-nw { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  @media (max-width: 680px) { .cf-g { columns: 1; } .cf-top, .cf-b { padding-left: 14px; padding-right: 14px; } }
   /* Members tab */
   /* New sign-ups (Chris, Dec 29): Daily | Weekly | Monthly like the Due Factor, the last 7 days, the last 7 weeks (with the week number), a month calendar; counts only, no names */
   .mb-new { margin-top: 14px; background: var(--panel-2); border: 1px solid var(--border-soft); border-radius: 10px; padding: 14px; }
@@ -629,9 +660,12 @@
     </div>
 
     <div id="adminView" hidden>
-      <div class="card">
-        <h2>Dashboard</h2>
-        <p class="sub" style="margin-bottom:0">Nothing here yet.</p>
+      <div class="card cf">
+        <div class="cf-top"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3c-1 1.200 1 2.300 0 3.500M12 3c-1 1.200 1 2.300 0 3.500"/></svg>
+          <div><h2>Cup of Coffee Report</h2><p class="cf-day" id="cfDay">Loading&hellip;</p></div>
+          <button class="save" id="cfReload" type="button">Reload</button></div>
+        <div id="cfBody"></div>
+        <p class="status" id="cfStatus"></p>
       </div>
     </div>
 
@@ -3543,6 +3577,85 @@
     var w = e.target.closest('[data-mv-way]'); if (w) { mvWay = w.getAttribute('data-mv-way'); mvRender(); }
   });
 
+  // ---- Cup of Coffee (Chris, Dec 30-31; admin only): scripts/coffee.py -> the private repo's second_half/coffee.json
+  // (worker /second/get, sport "coffee"). Last night, hot or due, today: his own handicapping report.
+  var cfLoaded = false, CF_MK = { ats: 'spread', tot: 'total', total: 'total', su: 'moneyline', ml: 'moneyline' };
+  var CF_PER = { stacked: 'Stacked', momentum: 'Momentum', contrarian: 'Contrarian', situational: 'Situational', matchup: 'Matchup', analytical: 'Analytical', market: 'Market', season: 'Season' };
+  function cfE(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function(c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function cfU(u) { u = Math.round((u || 0) * 10) / 10; return '<span class="cf-nw ' + (u > 0 ? 'cf-up' : u < 0 ? 'cf-dn' : '') + '">' + (u > 0 ? '+' : '') + u.toFixed(1) + 'u</span>'; }
+  function cfP(a) { var n = a[0] + a[1]; return n ? Math.round(100 * a[0] / n) + '%' : '-'; }
+  function cfR(a, u) { return !a || !(a[0] + a[1] + (a[2] || 0)) ? '-' : '<span class="cf-nw">' + cfP(a) + ' (' + a[0] + '-' + a[1] + (a[2] ? '-' + a[2] : '') + ')</span>' + (u && a.length > 3 ? ' ' + cfU(a[3]) : ''); }
+  function cfPr(p) { return p == null ? '' : ' (' + (p > 0 ? '+' : '') + p + ')'; }
+  function cfSp(k) { return MV_SP[k] || k; }
+  function cfUl(xs) { return '<ul>' + xs.join('') + '</ul>'; }
+  function cfLi(a, b) { return '<li>' + a + (b ? '<small>' + b + '</small>' : '') + '</li>'; }
+  function cfBox(h, body) { return body ? '<div><h4>' + h + '</h4>' + body + '</div>' : ''; }
+  function cfTile(l, a, extra) { return a && a[0] + a[1] ? '<div class="cf-t"><span>' + l + '</span><b>' + a[0] + '-' + a[1] + (a[2] ? '-' + a[2] : '') + '</b><em>' + cfP(a) + (a.length > 3 ? ' &middot; ' + cfU(a[3]) : '') + (extra ? ' &middot; ' + extra : '') + '</em></div>' : ''; }
+  function cfRender(d) {
+    var nice = function(x) { return new Date(x + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' }); };
+    var b = document.getElementById('cfBody'), h = '';
+    if (!d || d.missing || !d.day) { document.getElementById('cfDay').textContent = 'Nothing here yet'; b.innerHTML = '<div class="cf-b"><p class="cf-note">The next refresh fills it in.</p></div>'; return; }
+    document.getElementById('cfDay').textContent = nice(d.today);
+    var p = d.picks || {}, o = d.outliers || {}, pl = d.parlays, lv = d.live, mv = d.moves || {}, dw = d.dow || {};
+    var ea = d.early || [];   // afternoon games first (Chris, Dec 31)
+    if (ea.length) h += '<h3>Afternoon games today</h3><div class="cf-tiles">' + ea.map(function(r) { return '<div class="cf-t"><span>' + cfE(cfSp(r.sport)) + '</span><b>' + r.n + '</b><em>of ' + r.of + ' start before 5 PM ET</em></div>'; }).join('') + '</div><div class="cf-g">' + ea.map(function(r) {
+      var row = function(x) { return cfLi('<b>' + cfE(x.team) + '</b> ' + cfR(x.rec) + ' ' + cfE(x.what), cfE(x.game) + ', ' + cfE(x.time) + ' ET'); };
+      return cfBox(cfE(cfSp(r.sport)) + ' in the afternoon', '<p class="cf-note">This season: ' + cfR(r.league.first) + ' to the Over in the ' + cfE(r.seg) + ', ' + cfR(r.league.game) + ' for the game.</p>' + cfUl((r.good || []).map(row).concat((r.bad || []).map(row))));
+    }).join('') + '</div>';
+    // where the signals agree
+    h += '<h3>Where it agrees today</h3>' + ((d.agree || []).length ? d.agree.map(function(r) {
+      return '<div class="cf-ag"><b>' + cfE(r.bet) + '</b>' + cfPr(r.price) + '<br><span class="cf-note">' + cfE(cfSp(r.sport)) + ' &middot; ' + cfE(r.game) + ' &middot; ' + cfE(r.time) + ' ET</span>' +
+        cfUl(r.why.map(function(w) { return cfLi('<b>' + cfE(w[0]) + ':</b> ' + cfE(w[1])); })) + '</div>';
+    }).join('') : '<p class="cf-note">Nothing lines up on one side today.</p>');
+    h += '<h3>Last night: ' + nice(d.day) + '</h3><div class="cf-tiles">' + cfTile('Our picks', p.day) + cfTile('Best Bets', (d.best || {}).day) + cfTile('Parlays', pl && pl.day) +
+      cfTile('Live betting', lv && lv.day) + cfTile('Outliers', o.tally) + cfTile('The four line moves', mv.four) + '</div>';
+    var ps = Object.keys(p.sports || {}).map(function(k) { return cfLi('<b>' + cfE(cfSp(k)) + '</b> ' + cfR(p.sports[k], 1)); });
+    if (p.week) ps.push(cfLi('<b>Last 7 days</b> ' + cfR(p.week, 1)), cfLi('<b>Season</b> ' + cfR(p.season, 1)));
+    var per = Object.keys(CF_PER).filter(function(k) { return (p.personas || {})[k]; }).map(function(k) { return cfLi('<b>' + CF_PER[k] + '</b> ' + cfR(p.personas[k], 1)); });
+    var ms = (mv.rows || []).map(function(r) { return cfLi('<b>' + r.do + '</b> ' + cfE(cfSp(r.sport)) + ' ' + cfE(r.seg) + ' ' + (CF_MK[r.mk] || r.mk) + ' moves: ' + cfR(r.rec, 1)); });
+    var ls = lv ? Object.keys(lv.sports || {}).map(function(k) { return cfLi('<b>' + cfE(cfSp(k)) + '</b> ' + cfR(lv.sports[k], 1), (lv.by_sport || {})[k] ? 'Since Dec 20: ' + cfR(lv.by_sport[k], 1) : ''); }) : [];
+    if (lv && lv.week) ls.push(cfLi('<b>Last 7 days</b> ' + cfR(lv.week, 1)));
+    var os = (o.day || []).map(function(r) { return cfLi('<b class="' + (r.res === 'W' ? 'cf-up' : r.res === 'L' ? 'cf-dn' : '') + '">' + ({ W: 'Won', L: 'Lost', P: 'Push' })[r.res] + '</b> ' + cfE(r.bet) + ', ' + cfE(r.game) + ' ' + (r.score || []).join('-')); });
+    h += '<div class="cf-g">' + cfBox('Picks by sport', ps.length ? cfUl(ps) : '') + cfBox('How the personas did', per.length ? cfUl(per) : '') + cfBox('Line moves', ms.length ? cfUl(ms) : '') +
+      cfBox('Live betting', ls.length ? cfUl(ls) : lv ? '<p class="cf-note">No graded plays last night.</p>' : '') + cfBox('Outliers', os.length ? cfUl(os) : '') + '</div>';
+    if (pl && pl.all) {
+      h += '<h3>Parlays' + (pl.since ? ' since ' + nice(pl.since) : '') + '</h3><div class="cf-tiles">' + cfTile('All parlays', pl.all) + (pl.types || []).map(function(t) { return cfTile(cfE(t[0]), t[1]); }).join('') + '</div>' +
+        ((pl.hits || []).length ? '<h4>Hit last night</h4>' + cfUl(pl.hits.map(function(x) { return cfLi('<b>' + cfE(x.type) + '</b>' + cfPr(x.price), x.legs.map(cfE).join(' &middot; ')); })) : '') +
+        '<p class="cf-note">1 unit on each, at the price we posted. A pushed leg drops out. The Wheel counts as a win when its 26 tickets made money.' + (pl.open ? ' ' + pl.open + ' not graded yet.' : '') + '</p>';
+    }
+    h += '<h3>Hot or due</h3>' + ((d.due || []).length ? cfUl(d.due.map(function(r) {
+      return cfLi('<b>' + cfE(cfSp(r.sport)) + ' ' + cfE(r.seg) + ' ' + cfE(r.name) + ': ' + cfE(r.hot) + '</b> ' + cfR(r.last) + ' over the last 7 days of games', 'Season ' + cfR(r.season) + (r.run >= 2 ? ' &middot; ' + r.run + ' days in a row' : '') + (r.day ? ' &middot; last night ' + r.day[0] + '-' + r.day[1] : '') + (r.gap >= 8 ? ' &middot; ' + cfE(r.due) + ' could be due' : ''));
+    })) : '<p class="cf-note">Nothing is far from its season number.</p>');
+    h += '<h3>Today</h3>';
+    var by = {}; (o.now || []).forEach(function(r) { (by[r.rule] = by[r.rule] || []).push(r); });
+    var od = (o.rules || []).map(function(r) {
+      var g = by[r.key] || [];
+      return cfLi('<b>' + cfE(cfSp(r.sport)) + ': ' + cfE(r.text) + '</b><br>Bet: ' + cfE(r.bet) + ' &middot; ' + cfR(r.rec, 1) + ' &middot; up in ' + r.up + ' of ' + r.of + ' seasons',
+        g.length ? g.map(function(x) { return cfE(x.game) + ', <b>' + cfE(x.bet) + '</b>' + cfPr(x.price) + ', ' + cfE(x.time) + ' ET (' + cfE(x.why[0]) + ' ' + Math.abs(x.why[1]) + (x.why[1] < 0 ? ' under' : r.bet === 'Favorite' ? ' more' : ' over') + ' its usual)'; }).join('<br>') : 'None today');
+    });
+    h += '<h4>Outliers</h4>' + cfUl(od);
+    var rs = (d.rest || []).map(function(r) {
+      var c = r.rec || {}, x = [];
+      if (c.su) x.push('straight up ' + cfR(c.su)); if (c.ats && r.sport !== 'nhl') x.push('spread ' + cfR(c.ats)); if (c.tot) x.push('Over-Under ' + cfR(c.tot));
+      return cfLi('<b>' + cfE(r.team) + '</b> ' + r.ha + ' ' + cfE(r.opp) + ', ' + cfE(r.time) + ' ET &middot; ' + cfE(r.kind) + (r.both ? ' (both teams)' : ''), 'In this spot: ' + x.join(' &middot; '));
+    });
+    var dl = function(xs) { return cfUl(xs.map(function(r) { return cfLi('<b>' + cfE(r.team) + '</b> ' + cfR(r.rec) + ' ' + cfE(r.what), cfE(cfSp(r.sport)) + ' &middot; ' + cfE(r.game) + ', ' + cfE(r.time) + ' ET'); })); };
+    var st = (d.streaks || []).map(function(r) { return cfLi('<b>' + cfE(r.team) + '</b> ' + cfE(r.what) + ' <b>' + r.n + '</b> straight, ' + cfE(r.seg) + (r.mk === 'tot' ? ' total' : ''), cfE(cfSp(r.sport)) + ' &middot; ' + cfE(r.game) + ', ' + cfE(r.time) + ' ET'); });
+    var nw = (mv.now || []).map(function(r) { return cfLi('<b>' + cfE(r.bet) + '</b>' + cfPr(r.price), cfE(r.name) + ' &middot; ' + cfE(r.game)); });
+    h += '<div class="cf-g">' + cfBox('No rest, and long rest', rs.length ? cfUl(rs) : '<p class="cf-note">Nobody played last night.</p>') + cfBox('Tracked line moves on now', nw.length ? cfUl(nw) : '<p class="cf-note">None right now.</p>') +
+      cfBox('Best on ' + cfE(dw.day) + 's', (dw.best || []).length ? dl(dw.best) : '') + cfBox('Worst on ' + cfE(dw.day) + 's', (dw.worst || []).length ? dl(dw.worst) : '') + cfBox('Longest streaks playing today', st.length ? cfUl(st) : '') + '</div>';
+    if ((d.skipped || []).length) h += '<p class="cf-note">Left out this time: ' + d.skipped.map(cfE).join('; ') + '</p>';
+    b.innerHTML = '<div class="cf-b">' + h + '</div>';
+  }
+  function cfLoad() {
+    var st = document.getElementById('cfStatus');
+    callWorker('/second/get', { sport: 'coffee' }, st, document.getElementById('cfReload'), 'Loading', '').then(function(res) {
+      var d = res.body || {}; cfRender(d);
+      st.textContent = d.built ? 'Updated ' + new Date(d.built).toLocaleString('en-US', { timeZone: 'America/New_York', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' ET' : '';
+    }).catch(function() { cfLoaded = false; document.getElementById('cfDay').textContent = 'It did not load. Try Reload.'; });
+  }
+  document.getElementById('cfReload').addEventListener('click', cfLoad);
+
   // ---- RTYB Edge (Chris, Dec 11; scripts/nhl_edge_today.py -> the private repo's edge/nhl.json, worker /edge/get) ----
   var edgeLoaded = false;
   function edgePrice(p) { return p == null ? '' : (p > 0 ? '+' + p : String(p)); }
@@ -4380,6 +4493,7 @@
     if (v === 'edge' && !edgeLoaded) { edgeLoaded = true; loadEdge(); }
     if (v === 'goalies' && !glLoaded) { glLoaded = true; loadGoalies(); }
     document.getElementById('adminView').hidden = v !== 'admin';
+    if (v === 'admin' && !cfLoaded) { cfLoaded = true; cfLoad(); }   // Cup of Coffee (Dec 31)
     document.getElementById('membersView').hidden = v !== 'members';
     if (v === 'members' && !mbLoaded) { mbLoaded = true; mbLoad(); }
     if (v === 'tools' && !toolsLoaded) { toolsLoaded = true; loadAll(); loadSports(); }   // Dec 4: the hidden tab's big files load only when it opens

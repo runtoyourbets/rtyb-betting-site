@@ -1459,6 +1459,19 @@ a soft purple band (`--title-bg`) across the top with the title in label style
   pick 7-2), then "N pending"; a tap opens its games, pending first, then finished, each row the side to bet (picks `open` / `rows`, `g`).
 - Our picks by the move (with / none / against, and fits / goes against the four). Tracked only: no pick changes until Chris says so.
 
+## Cup of Coffee report (admin's Dashboard; Chris, Dec 30-31)
+
+- scripts/coffee.py (every build, about 6 seconds; never stops it) -> premium/second_half/coffee.json; the Admin tab reads it through the
+  Worker's /second/get, sport "coffee" (cfLoad / cfRender). His own handicapping report, never the public site; coffee brown (.cf), used nowhere else.
+- In order: afternoon games (before 5 PM ET: how many, how teams do in them), where it agrees (2+ kinds of evidence on one side, nothing against),
+  last night (picks, Best Bets, parlays, live betting, outliers, the four moves, personas), parlays since launch, hot or due (last 7 game days 8+ points off
+  the season, or 4+ days in a row), today (outliers, no rest / long rest, tracked moves, best and worst on this weekday, streaks).
+- Outliers (coffee.OUT, tested Dec 31 over three seasons; records recounted every build): College Basketball total 10+ above a team's usual: a season high
+  = Over (363-301), seen before = Under (257-191); NBA favorite laying 12+ more than usual (116-80); College Football total under both teams' season low =
+  Under (32-19); NFL favorite laying 8+ more than usual (33-21). Picked from about 60 cuts, so some of it is luck: judge them on games from Dec 31 on.
+- Parlays: every posted ticket in premium/parlays/ (the All set, a ticket on two pages once), 1 unit at the posted price, a push drops out.
+- Next: injuries, and the pace question (who dictates it).
+
 ## Live scores (Chris, Dec 17; canvas "Live scores on Odds and Matchups", option A)
 - Odds and Matchups pages only (sport.js lvStart / lvPoll / lvApply; template.html .lv*): ESPN's public scoreboard
   (site.api.espn.com, CORS open) every 30 seconds from the visitor's browser, only while a game on today's slate is

@@ -2245,6 +2245,11 @@ def main():
         print('Line Moves tracker:', move_tracker.build())
     except Exception as e:   # never stops the build
         print(f'Line Moves tracker: skipped ({e})')
+    try:   # The Cup of Coffee report (Chris, Dec 31): admin's Dashboard, private repo; after the two it reads
+        import coffee
+        print('Cup of Coffee:', coffee.build())
+    except Exception as e:   # never stops the build
+        print(f'Cup of Coffee: skipped ({e!r})')
     try:   # Best Bets (Chris, Dec 13): Bet it or fade it, the articles, hubs and author page, the admin's queue
         print('Best Bets:', write_best_bets(template, now_utc))
     except Exception as e:   # never stops the build
