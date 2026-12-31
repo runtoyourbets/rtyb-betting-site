@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-31T19:45Z",
+ "fetched": "2026-12-31T20:14Z",
  "days": {
   "2026-12-31": [
    {
@@ -202,10 +202,10 @@
      "src": null
     },
     "hg": {
-     "name": "Lukas Dostal",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "name": "Laurent Brossoit",
+     "status": "confirmed",
+     "news": "Brossoit will start vs. New Jersey on Friday.",
+     "src": "Derek Lee"
     }
    },
    {

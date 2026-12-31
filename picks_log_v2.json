@@ -16026,13 +16026,14 @@
    "sel": "lo",
    "sport": "ncaab",
    "start": "2026-12-31T18:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Rider",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.9091
   },
   "ncaab|401905213|game|ats|home": {
    "against": 0,
@@ -21795,12 +21796,13 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-31T18:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.9091
   },
   "ncaab|401911958|1h|ats|away": {
    "against": 0,
@@ -21951,12 +21953,13 @@
    "sel": "home",
    "sport": "ncaab",
    "start": "2026-12-31T18:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.8333
   },
   "ncaab|401911960|1h|total|hi": {
    "against": 0,
@@ -22007,12 +22010,13 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-31T18:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.8696
   },
   "ncaab|401911963|game|total|hi": {
    "against": 0,
