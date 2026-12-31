@@ -157,7 +157,7 @@
    },
    {
     "label": "NHL · Montreal Canadiens at Tampa Bay Lightning · 2:00 PM ET",
-    "trends": 8,
+    "trends": 5,
     "value": "nhl:2026020644"
    },
    {
@@ -237,7 +237,7 @@
    },
    {
     "label": "NCAAB · Jacksonville at UT Arlington · 3:00 PM ET",
-    "trends": 4,
+    "trends": 5,
     "value": "ncaab:401920885"
    },
    {
@@ -282,7 +282,7 @@
    },
    {
     "label": "NCAAB · Florida International at New Mexico State · 4:00 PM ET",
-    "trends": 8,
+    "trends": 9,
     "value": "ncaab:401905603"
    },
    {
@@ -427,7 +427,7 @@
    },
    {
     "label": "NBA · New York Knicks at Phoenix Suns · 9:00 PM ET",
-    "trends": 7,
+    "trends": 8,
     "value": "nba:401910234"
    },
    {
@@ -503,7 +503,7 @@
    },
    {
     "label": "New York Knicks at Phoenix Suns · 9:00 PM ET",
-    "trends": 7,
+    "trends": 8,
     "value": "nba:401910234"
    }
   ],
@@ -651,7 +651,7 @@
    },
    {
     "label": "Jacksonville at UT Arlington · 3:00 PM ET",
-    "trends": 4,
+    "trends": 5,
     "value": "ncaab:401920885"
    },
    {
@@ -686,7 +686,7 @@
    },
    {
     "label": "Florida International at New Mexico State · 4:00 PM ET",
-    "trends": 8,
+    "trends": 9,
     "value": "ncaab:401905603"
    },
    {
@@ -1032,7 +1032,7 @@
    },
    {
     "label": "Montreal Canadiens at Tampa Bay Lightning · 2:00 PM ET",
-    "trends": 8,
+    "trends": 5,
     "value": "nhl:2026020644"
    },
    {
