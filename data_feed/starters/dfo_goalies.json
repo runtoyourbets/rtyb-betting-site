@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-31T18:26Z",
+ "fetched": "2026-12-31T18:47Z",
  "days": {
   "2026-12-31": [
    {
@@ -8,15 +8,15 @@
     "start": "2026-12-31T19:00:00.000Z",
     "ag": {
      "name": "Pyotr Kochetkov",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Kochetkov will start in Detroit on Thursday.",
+     "src": "Carolina Hurricanes"
     },
     "hg": {
      "name": "Michal Postava",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Postava will start vs. Carolina on Thursday.",
+     "src": "Michael Whitaker"
     }
    },
    {
@@ -42,15 +42,15 @@
     "start": "2026-12-31T19:00:00.000Z",
     "ag": {
      "name": "Jacob Fowler",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Fowler will start in Tampa Bay on Thursday.",
+     "src": "Eric Engels"
     },
     "hg": {
      "name": "Andrei Vasilevskiy",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Vasilevskiy will start vs. Montreal on Thursday.",
+     "src": "Benjamin Pierce"
     }
    },
    {
