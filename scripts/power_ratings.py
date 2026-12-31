@@ -457,8 +457,8 @@ def totals_board(key, doc, sp, root):
                  f'<td class="pwr-p {"pwr-ov" if x["total"] > 0 else "pwr-un"}">{sgn(x["total"])}</td>'
                  f'<td data-l="Game average">{real:.1f}</td>'
                  f'<td data-l="Over-Under" class="pwr-r"><span class="nw">{side} {rec(a, b, p)}</span></td></tr>')
-    sw = ('<div class="seg-toggle pwr-flip" role="group" aria-label="Sort"><button type="button" class="seg-btn" data-pwr-f="add" aria-pressed="true">Shootouts</button>'
-          '<button type="button" class="seg-btn" data-pwr-f="off" aria-pressed="false">Rock Fights</button></div>')
+    sw = ('<div class="seg-toggle pwr-flip" role="group" aria-label="Sort"><button type="button" class="seg-btn" data-pwr-f="add" aria-pressed="true">High scoring first</button>'
+          '<button type="button" class="seg-btn" data-pwr-f="off" aria-pressed="false">Low scoring first</button></div>')
     return sw + table('to', [('#', ''), ('Team', ''), ('Goals added' if is_ml(key) else 'Points added', ''), ('Game average', ''), ('Over-Under', '')], rows, len(T), top, key in sports.COLLEGE)
 
 
