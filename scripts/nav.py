@@ -161,20 +161,23 @@ def _sub_has(key, sp):
     return True   # the Parlays pages' row (Chris, Dec 18: the Picks row, sports to their parlays)
 
 
-TOOLS_ROW = (('', 'All'), ('let-it-ride/', 'Let It Ride'), ('futures/sudden-death/', 'Sudden Death'), ('make-your-own-line/', 'Your Line'), ('bet-size-simulator/', 'Bet Size'),
-             ('paroli-calculator/', 'Paroli'), ('martingale-calculator/', 'Martingale'), ('fibonacci-calculator/', 'Fibonacci'),
-             ('parlays/parlay-calculator/', 'Parlay'), ('parlays/round-robin-calculator/', 'Round Robin'), ('parlays/payouts/', 'Payouts'))
+# Chris, Dec 30: six links, not eleven; a group's own tools are the pills under the row
+TOOLS_ROW = (('betting-tools/', 'All'), ('betting-tools/let-it-ride/', 'Let It Ride'), ('futures/sudden-death/', 'Sudden Death'), ('betting-tools/make-your-own-line/', 'Your Line'),
+             ('betting-tools/bet-size-simulator/', 'Bet Size'), ('parlays/parlay-calculator/', 'Parlays'))
+TOOL_GROUPS = ((('betting-tools/bet-size-simulator/', 'Simulator'), ('betting-tools/martingale-calculator/', 'Martingale'), ('betting-tools/fibonacci-calculator/', 'Fibonacci'),
+                ('betting-tools/paroli-calculator/', 'Paroli')),
+               (('parlays/parlay-calculator/', 'Parlay'), ('parlays/round-robin-calculator/', 'Round Robin'), ('parlays/payouts/', 'Payouts')))
 
 
 def tools_row(base, on):
-    """Row 2 on every Betting Tools page (Chris, Dec 29): the hub, then each tool, the current one gold.
-    on: the page's path. Phones: two lines, never a sideways scroll."""
-    links = ''
-    for rel, name in TOOLS_ROW:
-        path = rel if rel.startswith(('futures/', 'parlays/')) else 'betting-tools/' + rel
-        links += f'<a class="hr2-link" href="{base}{path}"{CUR if path == on else ""}>{name}</a>'
+    """Row 2 on every Betting Tools page (Chris, Dec 29): the hub, then each tool, the current one gold, and the pills of the
+    group it's in. on: the page's path. Phones: two lines, never a sideways scroll."""
+    grp = next((g for g in TOOL_GROUPS if on in dict(g)), ())
+    links = ''.join(f'<a class="hr2-link" href="{base}{p}"{CUR if p == on or (grp and p == grp[0][0]) else ""}>{name}</a>' for p, name in TOOLS_ROW)
+    pills = ''.join(f'<a class="seg-btn" href="{base}{p}"{CUR if p == on else ""}>{name}</a>' for p, name in grp)
     return (f'<div class="hr2 hr2-tools"><div class="hr2-inner"><a class="hr2-label" href="{base}betting-tools/">Betting Tools</a>'
-            f'<nav class="hr2-links" aria-label="Betting tools">{links}</nav></div></div>')
+            f'<nav class="hr2-links" aria-label="Betting tools">{links}</nav></div></div>'
+            + (f'<nav class="tool-pills" aria-label="{"Bet sizing" if grp[0][1] == "Simulator" else "Parlay"} tools">{pills}</nav>' if grp else ''))
 
 
 def index_row(base, key, sps):

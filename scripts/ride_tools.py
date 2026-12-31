@@ -40,8 +40,7 @@ CARDS = {
     RRC: ('Round Robin Calculator', 'Every ticket, the cost and what comes back when some legs lose.', '<circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16"/>'),
     PAY: ('Parlay Payouts', 'What 2 to 10 team parlays pay, next to the true odds.', '<path d="M4 6h16M4 12h16M4 18h16M10 6v12"/>'),
 }
-HUB_GROUPS = [('Streaks and futures', 'Ride a hot team, or a whole playoff run.', [LIR, SDC]),
-              ('Lines', 'Build your own number, then check it against the books.', [MYL]),   # Chris, Dec 29
+HUB_GROUPS = [('Streaks, futures and lines', 'Ride a hot team, compare a future, or make your own number.', [LIR, SDC, MYL]),
               ('Bet sizing', 'Same bets, different amounts. See what each system does to your bankroll.', [BSS, MAR, FIB, PAR]),
               ('Parlays', 'Price the ticket before you bet it.', [PLC, RRC, PAY])]
 # sport -> its segments, first one first
@@ -512,43 +511,6 @@ def tool_card(rel, root):
             f'stroke-linejoin="round">{ic}</svg></span><span><b>{esc(n)}</b><span>{esc(line)}</span></span></a>')
 
 
-def live_ride():
-    """The hub's featured ride: the biggest one still alive this season, else the season's biggest."""
-    best = None
-    for s, d in _DOCS.items():
-        if d['when'] != 'this season':
-            continue
-        for amt, t, i, n, end in top_rides(d, 12):
-            x = ((end is None, amt), d['teams'][t][0], d['bets'][i][0], n, end is None)
-            if best is None or x[0] > best[0]:
-                best = x
-    return best and (best[0][1],) + best[1:]
-
-
-def feature(rel, root, kick, big, line, cta):
-    return (f'<a class="lr-feat" href="{root}{rel}"><span class="lr-fk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" '
-            f'aria-hidden="true">{CARDS[rel][2]}</svg>{esc(CARDS[rel][0])}</span><span class="lr-fl">{kick}</span>{big}<span class="lr-fp">{line}</span><span class="lr-fc">{cta} &rarr;</span></a>')
-
-
-def features(root):
-    """Two real examples on top of the hub (Chris, Dec 29), fresh every build."""
-    out, r = '', live_ride()
-    if r:
-        amt, team, bet, n, alive = r
-        out += feature(LIR, root, f'{esc(team)} {esc(bet)}: {n} straight{", still going" if alive else ""}', f'<b class="lr-fb">{money(amt)}</b>',
-                       'What $100 becomes if every win rides on the next one. No house would let you bet that much, and the calculator shows where the limits stop you.', 'Play it back')
-    else:
-        out += feature(LIR, root, 'Roll every win into the next bet', f'<b class="lr-fb">{money(100 * (1 + 100 / 110) ** 5)}</b>', 'What $100 becomes after five straight wins at -110.', 'Try it')
-    c = json.load(open(os.path.join(ROOT, 'content', 'tools', 'champions.json'), encoding='utf-8'))['nfl']
-    import sudden_death as S
-    fut, a = 100 * (1 + c['future'] / 100), 100.0
-    for _rd, _opp, p in c['games']:
-        a *= 1 + S.payout(p)
-    out += feature(SDC, root, f'The {esc(c["short"])}, last season', f'<b class="lr-fb">{money(fut)} <i>vs</i> {money(a)}</b>',
-                   f'$100 on the future {esc(c["when"])}, against rolling $100 through every playoff game. See which one fits your team.', 'Try your team')
-    return f'<div class="lr-feats">{out}</div>'
-
-
 def line_page(root):
     import power_ratings
     return power_ratings.line_page(root)
@@ -557,7 +519,7 @@ def line_page(root):
 def hub_page(root):
     import seo
     base = seo.site_url()
-    secs = ''.join(f'<section class="lr-sec"><h2>{esc(h)}</h2><p class="lr-p">{esc(l)}</p><div class="lr-tools lr-tools{len(g)}">{"".join(tool_card(r, root) for r in g)}</div></section>' for h, l, g in HUB_GROUPS[1:])   # the first group is the two featured cards
+    secs = ''.join(f'<section class="lr-sec"><h2>{esc(h)}</h2><p class="lr-p">{esc(l)}</p><div class="lr-tools lr-tools{len(g)}">{"".join(tool_card(r, root) for r in g)}</div></section>' for h, l, g in HUB_GROUPS)   # plain cards (Chris, Dec 30: "it's just an index page")
     pick = [('My team is hot. What if I keep riding them?', LIR), ('Should I bet them to win it all, or go game by game?', SDC), ('I think a team is better than the line says.', MYL), ('How much should I bet after a loss?', BSS),
             ('What does this parlay pay, and is the price fair?', PLC), ('I like five games but I don&rsquo;t trust all five.', RRC)]
     ask = ''.join(f'<li><span>{q}</span><a href="{root}{r}">{esc(CARDS[r][0])} &rarr;</a></li>' for q, r in pick)
@@ -569,7 +531,7 @@ def hub_page(root):
           ('Which betting calculator should I start with?', 'If you bet parlays, start with the Parlay Calculator. It shows the true odds next to what you are being paid. If you bet one game at a time, try the Bet Size Simulator.'),
           ('Can a betting system make me a winner?', 'No. Bet sizing changes how your wins and losses feel. Better picks and better prices change your results.')]
     return (f'<div class="lr hp-sec" data-lr-root="{root}">{head("Betting Tools", "Free calculators that show what a bet really pays, what it risks and what happens if you keep going.")}'
-            f'{features(root)}{secs}<div class="lr-split"><section class="lr-sec"><h2>Which one do I need?</h2><ul class="lr-ask">{ask}</ul></section>'
+            f'{secs}<div class="lr-split"><section class="lr-sec"><h2>Which one do I need?</h2><ul class="lr-ask">{ask}</ul></section>'
             f'<div class="lr-hfaq">{faq(qa)}</div></div><script type="application/ld+json">{json.dumps(ld)}</script>{FOOT}</div>')
 
 
@@ -578,7 +540,7 @@ PAGES = [(HUB, 'Free Sports Betting Tools & Calculators | Run To Your Bets',
          (LIR, 'Let It Ride Calculator: What a Winning Streak Pays | Run To Your Bets',
           'See what a bet becomes if you let every win ride: count the wins, hit a goal or replay a real team\'s streak at real prices, with house limits built in.', ride_page),
          (MYL, 'Make Your Own Line: Point Spread & Total Calculator | Run To Your Bets',
-          'Make your own point spread and total. Pick any two NBA or NFL teams, change the power ratings and home edge, and see your line next to the books.', line_page),
+          'Make your own point spread and total. Pick any two pro or college teams, change the power ratings and home edge, and see your line next to the books.', line_page),
          (BSS, 'Bet Size Simulator: Martingale, Fibonacci & Paroli vs Flat | Run To Your Bets',
           'Test Martingale, Fibonacci, Paroli and flat betting on a real team\'s season or your own numbers. See the profit, the biggest bet and how often each goes broke.', sim_page),
          (MAR, 'Martingale Calculator for Sports Betting | Run To Your Bets',

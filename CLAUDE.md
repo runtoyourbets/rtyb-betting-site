@@ -713,6 +713,9 @@ flat-betting, max-wager) link them. Don't use "rollover" as a search word: on Go
   two lines on phones; no tool pills or breadcrumb on the pages. The hub opens on two gold cards built from real games every build
   (ride_tools.features: the biggest ride still alive this season, last season's Super Bowl champion both ways); Which one do I need? sits
   beside the FAQ. A new tool page's CSS only reaches the site with a refresh: never commit a built page ahead of its assets/site.css.
+- Dec 30 (Chris: "its just an index page... don't need it to be sexy"): the hub is plain cards in three groups, no gold cards. The Betting Tools row is six links
+  (All, Let It Ride, Sudden Death, Your Line, Bet Size, Parlays); Bet Size and Parlays carry small pills under the row for their own tools
+  (nav.TOOL_GROUPS). Then each page, one by one, with him.
 - Next: a public second half calculator (the math only, never the plays or angles), hedge / no-vig / odds converter, and a series-price
   version of Sudden Death for the NBA, NHL and MLB (and college baseball's regionals, super regionals and CWS).
 - The calculators are open to everyone; a real team takes a free account (access.json actions ride-real, [data-lr-real]); a guest
