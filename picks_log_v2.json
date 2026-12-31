@@ -64241,12 +64241,13 @@
    "sel": "tie",
    "sport": "nhl",
    "start": "2026-12-31T03:00:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Plus",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nhl|2026020641|game|ml|home": {
    "against": 1,
@@ -64294,13 +64295,14 @@
    "sel": "home",
    "sport": "nhl",
    "start": "2026-12-31T03:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.5714
   }
  },
  "v": 2
