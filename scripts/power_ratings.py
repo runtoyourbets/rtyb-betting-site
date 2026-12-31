@@ -490,50 +490,46 @@ def tool(root, key, g):
 
 
 def tonight(key, doc, sp, root, totals=False):
-    """The day's games, our number next to the books'. A game stays up all night; a tap opens it in Make Your Own Line."""
+    """Today's matchups (Chris, Dec 31): the day's games, our number next to the odds now, Spread | Total on top, both logos. A game
+    stays up all night; a tap opens it in Make Your Own Line. totals: the view it opens on."""
     head, rows = slate(key, doc)
     if key in sports.COLLEGE:   # a long card: the best teams' games first
         T = doc['now']['teams']
         rows = sorted(rows, key=lambda x: -sum(T[t]['power'] for t in (x[0]['home'], x[0]['away']) if t in T))
-    out, n = '', 0
-    for g, ln, tl, d in rows:
+    side = 'Moneyline' if is_ml(key) else 'Spread'
+    off = lambda total: '' if total == totals else ' hidden'
+    out = ''
+    for n, (g, ln, tl, d) in enumerate(rows, 1):
         a, h = g['away'], g['home']
         p = parts(pre(doc, key, d), g)
-        if totals:
-            if tl is None:
-                continue
-            name, ours, books = f'<b>{esc(nick(sp, a))} at {esc(nick(sp, h))}</b>', num(p['total']), num(tl)
-        elif is_ml(key):
+        if is_ml(key):
             m = g['fo']['game']['ml']
             fav = h if m['home'] <= m['away'] else a   # the books' favorite, both prices from its side
             q = chance(key, p['gap'])
-            name = f'<b>{esc(nick(sp, fav))}</b> <i>{"vs" if fav == h else "at"} {esc(nick(sp, a if fav == h else h))}</i>'
-            ours, books = fair(q if fav == h else 1 - q), f"{m['home'] if fav == h else m['away']:+d}"
+            ours, odds = fair(q if fav == h else 1 - q), f"{m['home'] if fav == h else m['away']:+d}"
         else:
             fav = h if ln < 0 or (ln == 0 and p['spread'] >= 0) else a   # the books' favorite, both numbers from its side
             k = -1 if fav == h else 1
             tx = lambda v: 'PK' if v == 0 else f'{v:+g}'
-            name = f'<b>{esc(nick(sp, fav))}</b> <i>{"vs" if fav == h else "at"} {esc(nick(sp, a if fav == h else h))}</i>'
-            ours, books = tx(p['spread'] * k), tx(ln * -k)
-        n += 1
-        out += f'<tr{" hidden" if n > GAMES else ""}><th scope="row"><a href="{tool(root, key, g)}">{name}{final(sp, g)}</a></th><td>{ours}</td><td class="pwr-mut">{books}</td></tr>'
+            ours, odds = tx(p['spread'] * k), tx(ln * -k)
+        t = lambda x, c='': f'<span class="pwr-gt{c}">{sp.badge(x, 20, root)}<span class="pwr-l">{esc(nick(sp, x))}</span><span class="pwr-s">{esc(sp.code(x))}</span></span>'
+        name = f'<span class="pwr-gm">{t(fav, " pwr-fav")}<i>{"vs" if fav == h else "at"}</i>{t(a if fav == h else h)}</span>'
+        cells = lambda o, b, total: f'<td data-g="{int(total)}"{off(total)}>{o}</td><td data-g="{int(total)}" class="pwr-mut"{off(total)}>{b}</td>'
+        out += (f'<tr{" hidden" if n > GAMES else ""}><th scope="row"><a href="{tool(root, key, g)}">{name}{final(sp, g)}</a></th>'
+                f'{cells(ours, odds, False)}{cells(num(p["total"]), num(tl) if tl is not None else "-", True)}</tr>')
     if not out:
         return ''
-    more = f'<button type="button" class="seg-btn pwr-all" data-pwr-rows>Show all {n} games</button>' if n > GAMES else ''
-    if totals:
-        say = '<b>Ours</b> is the projected total from our ratings. <b>Books</b> is the total they posted.'
-    elif is_ml(key):
-        say = ('<b>Ours</b> is the projected moneyline from our ratings, with nobody&rsquo;s cut in it. <b>Books</b> is the best price posted.</p><p>We don&rsquo;t rate tonight&rsquo;s goalie. '
-               'If we&rsquo;re far apart, check who is starting first.')
-    else:
-        say = ('<b>Ours</b> is the projected spread from our ratings. <b>Books</b> is the spread they posted.</p><p>If we&rsquo;re far apart, find out why first. It&rsquo;s usually an injury or rest.')
-        if key == 'ncaaf' and head and doc['today'].month in (12, 1):
-            say += ' In bowl games, it is often players sitting out.'
-    word = 'totals' if totals else 'moneylines' if is_ml(key) else 'spreads'
-    title = {'Tonight': f'Tonight&rsquo;s {word}', 'Tomorrow': f'Tomorrow&rsquo;s {word}', 'This week': f'This week&rsquo;s {word}'}.get(head, f'{word.capitalize()}, {esc(head)}')
-    return (f'<section class="st-card pwr-box"><h2>{title}</h2><table class="pwr-mini pwr-go"><thead><tr><th scope="col">{"Game" if totals else "Favorite"}</th>'
-            f'<th scope="col">Ours</th><th scope="col">Books</th></tr></thead><tbody>{out}</tbody></table>{more}'
-            f'<p>{say}</p><p>Tap a game to change the numbers yourself in <a href="{root}{MYL}#{key}">Make Your Own Line</a>.</p></section>')
+    more = f'<button type="button" class="seg-btn pwr-all" data-pwr-rows>Show all {len(rows)} games</button>' if len(rows) > GAMES else ''
+    far = ' We don&rsquo;t rate the goalie, so check who is starting.' if is_ml(key) else ' If we&rsquo;re far apart, check for injuries and rest first.'
+    if key == 'ncaaf' and doc['today'].month in (12, 1):
+        far = ' In bowl games, a big difference is often players sitting out.'
+    title = {'Tonight': 'Today&rsquo;s matchups', 'Tomorrow': 'Tomorrow&rsquo;s matchups', 'This week': 'This week&rsquo;s matchups'}.get(head, f'Matchups, {esc(head)}')
+    btn = lambda total, w: f'<button type="button" class="seg-btn" data-pwr-g="{int(total)}" aria-pressed="{str(total == totals).lower()}">{w}</button>'
+    note = lambda total, w, x: f'<p data-g="{int(total)}"{off(total)}><b>RTYB</b> is the projected {w} from our ratings. <b>Odds</b> is the current {w}.{x}</p>'
+    return (f'<section class="st-card pwr-box pwr-day"><h2>{title}</h2><div class="seg-toggle" role="group" aria-label="Which number">{btn(False, side)}{btn(True, "Total")}</div>'
+            f'<table class="pwr-mini pwr-go"><thead><tr><th scope="col">Matchup</th><th scope="col">RTYB</th><th scope="col">Odds</th></tr></thead><tbody>{out}</tbody></table>{more}'
+            f'{note(False, side.lower(), " The favorite is listed first." + far)}{note(True, "total", "")}'
+            f'<p>Tap a game to change the numbers yourself in <a href="{root}{MYL}#{key}">Make Your Own Line</a>.</p></section>')
 
 
 def movers(key, doc, sp, root, totals=False):

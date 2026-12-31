@@ -772,6 +772,8 @@ add up; never "split the middle"). One home edge a league (a team's own made it 
 - Totals (Chris, Dec 31): every sport's Totals view has two cards (power_ratings.total_lesson): "How a Total (Over-Under) Is Made" (the average game, what each team adds or
   takes off, the projected total, the books') and "Same team, three different totals". The words start "We always start with the average score". The table's sort
   reads Highest | Lowest (plain words here, never cute ones). Biggest movers: Open | Current ("Now" on phones) | Change, the note "The open rating is from the start of the 2026-27 season."
+- Today's matchups (Chris, Dec 31; power_ratings.tonight, .pwr-day): the box beside the table is never "Tonight's spreads": Today's / Tomorrow's / This week's matchups, a
+  Spread | Total toggle (NHL Moneyline | Total) that opens on the page's own view, columns RTYB | Odds (current odds), both teams' logos, the favorite first and bright; phones the codes.
 - Next: 1Q / 1H Premium pages (the RTYB Edge), notes in admin, "where the books got it right and wrong" in each Season in Review (Chris, Dec 29), the Edge as an info icon in the Analytical persona (never picks or
   counts toward Stacked until it proves itself), last season's final rating as the start of a season.
 

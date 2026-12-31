@@ -52,7 +52,7 @@ class PowerRatingsTest(unittest.TestCase):
             body = build('../')
             self.assertLessEqual(len(desc), 165, rel)
             self.assertNotRegex(body, '[\u2013\u2014\u2212]')
-            self.assertNotIn('RTYB', re.sub(r'<[^>]+>', ' ', body))
+            self.assertNotIn('RTYB', re.sub(r'<[^>]+>', ' ', re.sub(r'>RTYB</(?:th|b)>', '>', body)))   # only the matchups' column (Chris, Dec 31)
             self.assertNotIn('nan', re.sub(r'<[^>]+>', ' ', body))
 
     def test_a_game_stays_up_after_it_ends(self):
@@ -101,7 +101,9 @@ class PowerRatingsTest(unittest.TestCase):
                 self.assertIn('Projected moneyline', body)
                 for gone in ('We tested', 'lost money', 'coin flip', 'covered <span class="nw">'):   # Chris, Dec 31: no test records on these pages
                     self.assertNotIn(gone, body)
-                self.assertNotIn('RTYB', body.split('<script')[0])
+                self.assertNotIn('RTYB', body.split('<script')[0].replace('>RTYB</th>', '').replace('<b>RTYB</b>', ''))
+                if 'pwr-day' in body:
+                    self.assertIn('data-pwr-g="1"', body)   # Spread | Total on the day's matchups
 
     def test_how_a_total_is_made_adds_up(self):
         """Chris, Dec 31: the average game, plus or minus each team, on every sport's Totals view."""
