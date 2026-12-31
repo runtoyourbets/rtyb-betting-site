@@ -553,7 +553,7 @@ def section_path(sport, section):
 
 # college sports with conference pages (scripts/conferences.py LAUNCH's keys)
 CONF_SPORTS = ('ncaab', 'ncaaf', 'ncaabase')
-RATINGS_SPORTS = ('nba', 'nfl', 'ncaab', 'ncaaf', 'wnba')   # Power Ratings next to Teams (Chris, Dec 29-30; power_ratings.CFG)
+RATINGS_SPORTS = ('nba', 'nfl', 'ncaab', 'ncaaf', 'wnba', 'nhl')   # Power Ratings next to Teams (Chris, Dec 29-30; power_ratings.CFG)
 # Run To Your Bets' social accounts (Chris, Dec 9): the footer's links and the home page's
 # Organization sameAs (seo_text); add X, Instagram... here as they open
 SOCIALS = [('X', 'https://x.com/RunToYourBets'), ('Instagram', 'https://www.instagram.com/runtoyourbets/'),

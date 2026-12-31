@@ -44,7 +44,8 @@ class PowerRatingsTest(unittest.TestCase):
             for x in T.values():
                 self.assertAlmostEqual(x['off'] + x['def'], x['power'])
                 self.assertAlmostEqual(x['off'] - x['def'], x['total'])
-                self.assertAlmostEqual((x['books'] + x['played']) / 2, x['power'])
+                mix = P.CFG[k].get('mix', 0.5)
+                self.assertAlmostEqual(x['books'] * (1 - mix) + x['played'] * mix, x['power'])
 
     def test_pages(self):
         for rel, title, desc, build, _k in P.pages():
@@ -78,6 +79,27 @@ class PowerRatingsTest(unittest.TestCase):
             slope = sum(x * y for x, y in xy) / sum(x * x for x, _ in xy)
             self.assertGreater(slope, 0.7, k)
             self.assertLess(slope, 1.3, k)
+
+    def test_the_moneyline(self):
+        # Chris, Dec 31: the gap, the chance to win, the price
+        self.assertAlmostEqual(P.implied(-195), 0.661, places=3)
+        self.assertAlmostEqual(P.implied(175), 0.364, places=3)
+        self.assertEqual([P.fair(p) for p in (0.5, 0.6, 0.4)], ['Even', '-150', '+150'])
+        for k in P.KEYS:
+            self.assertAlmostEqual(P.chance(k, 0), 0.5)
+            self.assertAlmostEqual(P.chance(k, 6) + P.chance(k, -6), 1)
+            self.assertGreater(P.chance(k, 10), P.chance(k, 5))
+        self.assertAlmostEqual(P.chance('nhl', 1), 0.51, places=3)   # a point is 1% in a close game
+        self.assertLess(P.by_two('nhl', 0.65), 0.5)
+
+    def test_every_page_teaches_the_moneyline(self):
+        for k in P.KEYS:
+            doc = P.load(k)
+            if doc:
+                body = P.sport_page(k, doc, '../../')
+                self.assertIn('Chance to win', body)
+                self.assertIn('Fair moneyline', body)
+                self.assertNotIn('RTYB', body.split('<script')[0])
 
     def test_the_sport_page(self):
         for k in P.KEYS:

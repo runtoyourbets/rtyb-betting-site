@@ -79,10 +79,10 @@ class NavTest(unittest.TestCase):
         html = nav.header('../', status(), current='odds')
         self.assertIn('<p class="hr2-label">Odds</p>', html)
         self.assertIn('href="../nhl/odds/"', html)
-        # a sport page: its seven links, the current one marked; Due Factor
+        # a sport page: its eight links (Power Ratings since Dec 31), the current one marked; Due Factor
         # lights Trends (its hub card), Streaks its own link (Chris, Nov 29)
         row = nav.sport_row('/', sports.BY_KEY['nhl'], 'games')
-        self.assertEqual(len(re.findall(r'class="hr2-link[ "]', row)), 7)
+        self.assertEqual(len(re.findall(r'class="hr2-link[ "]', row)), 8)
         self.assertIn('href="/nhl/matchups/" aria-current="page"', row)
         for section, lit in (('trends', 'trends'), ('due', 'trends'), ('streaks', 'streaks')):
             row = nav.sport_row('/', sports.BY_KEY['nhl'], section)

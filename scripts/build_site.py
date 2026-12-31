@@ -894,7 +894,7 @@ def team_detail_html(sport, team, teams=None):
     top = f'<div class="tp-top">{team_picker(sport, team, teams or [team])}{chip}</div>' if chip else team_picker(sport, team, teams or [team])
     try:   # the season chart, last on the page (Chris, Dec 29: "on the bottom of the team page")
         import power_ratings
-        season = power_ratings.team_block(sport['key'], team['slug'], '__ROOT__/')
+        season = power_ratings.team_block(sport['key'], key, '__ROOT__/')
     except Exception as e:   # never stops a team page
         print(f'Power rating chart {team["slug"]}: skipped ({e!r})')
         season = ''

@@ -751,8 +751,16 @@ add up; never "split the middle"). One home edge a league (a team's own made it 
   number); under it the words and FAQ side by side. Totals: Points added, Game average, Over-Under. No "The books don't always get it
   right" section (two sentences instead), no How to read it box (RTYB 101 page key `power`). Index: cards read NBA / College Basketball, full
   team names on a computer, "All NBA teams". "Confs" leaves the phone row where a sport has ratings.
-- Next: 1Q / 1H Premium pages (the RTYB Edge), notes in admin, "where the books got it right and wrong" in each Season in Review (Chris, Dec 29), the Edge as an info icon in the Analytical persona (never picks or
-  counts toward Stacked until it proves itself), last season's final rating as the start of a season, hockey on the moneyline.
+- The moneyline (Chris, Dec 31: "show users how the lines are made"; "keep the baseline of 100 consistent, and then teach people about
+  probabilities and money lines on those pages too"): NHL joined on the same 100. Hockey's ratings are fitted on the no-vig moneyline (75%) and
+  the goal margin (25%, overtime = 1 goal); 25 points = 1 on the log-odds scale, so a point is about 1% of win chance in a close game; no
+  offense / defense there, Chance to win and Fair price instead. Spread sports turn a gap into a chance with a bell curve (CFG sd: NBA 12.75, NFL
+  11, NCAAB 11.5, NCAAF 14.25, WNBA 12; three seasons of closing spreads vs no-vig moneylines, about 1.4% off). Every sport's page has two cards
+  (power_ratings.lesson): "Why are the Senators -195?" (the day's game we're closest to the books on: ratings, gap, home edge, chance, fair price,
+  the books' cut) and the gap / spread to moneyline chart. Puck line: by_two, fitted on 3,134 games. Make Your Own Line shows the moneyline
+  everywhere, the puck line for the NHL. No edge: 5+ points off the books went 211-319, and the page says so. MLB and College Baseball next.
+- Next: Series Price (best of 3 / 5 / 7, home court, next to Sudden Death; NBA and NHL first; test it on real playoff series before it goes up), 1Q / 1H Premium pages (the RTYB Edge), notes in admin, "where the books got it right and wrong" in each Season in Review (Chris, Dec 29), the Edge as an info icon in the Analytical persona (never picks or
+  counts toward Stacked until it proves itself), last season's final rating as the start of a season.
 
 ## About page
 

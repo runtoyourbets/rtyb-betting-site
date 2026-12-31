@@ -52,7 +52,7 @@ def text(base):
     if os.path.exists(os.path.join(ROOT, 'line-moves', 'index.html')):   # Line Moves (Chris, Dec 19)
         out += ['', '## Line moves', '', link(base, 'line-moves/', 'Line moves', 'every line move since the open today, 1st quarter, 1st half, 1st period and full game, by sport')]
     if os.path.exists(os.path.join(ROOT, 'power-ratings', 'index.html')):   # Power Ratings (Chris, Dec 29)
-        out += ['', '## Power ratings', '', link(base, 'power-ratings/', 'Power ratings', 'every NBA, NFL, WNBA, college basketball and college football team rated in points, 100 is the baseline, updated every day'),
+        out += ['', '## Power ratings', '', link(base, 'power-ratings/', 'Power ratings', 'every NBA, NFL, NHL, WNBA, college basketball and college football team rated, 100 is the baseline, with the chance to win and fair moneyline, updated every day'),
                 link(base, 'betting-tools/make-your-own-line/', 'Make Your Own Line', 'pick two teams, change the ratings and see the spread and total')]
     if os.path.exists(os.path.join(ROOT, 'futures', 'index.html')):   # written by the build before llms.txt
         out += ['', '## Futures odds', '', link(base, 'futures/', 'Futures odds', 'odds to win the Super Bowl, the NBA title, the Stanley Cup, March Madness and the College Football Playoff, best price per team')]

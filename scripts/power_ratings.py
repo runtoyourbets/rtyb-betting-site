@@ -7,10 +7,17 @@ been" (its final scores against who it played). Tested Dec 29 on three seasons: 
 less than either one alone (NBA 11.2 points, NFL 10.1; the closing line 10.8 and 9.6), so this is a tool, not a pick maker.
 A total works the same way: an average game, plus the points each team adds or takes off. One home edge per league (a team's
 own home edge made the lines no better). Plain Python: the refresh has no numpy.
+
+The moneyline (Chris, Dec 31: "show users how the lines are made... keep the baseline of 100 consistent, and then teach people
+about probabilities and money lines"): every sport's gap turns into a chance to win and a fair price (chance, fair). Spread
+sports go through the bell curve (sd: how far a final lands from the spread, fitted on three seasons of closing spreads against
+the same games' no-vig moneylines). Hockey is priced on the moneyline, so its ratings are fitted on the no-vig price itself, on a
+scale where a point is about 1% of win chance in a close game (PT).
 """
 import hashlib
 import html
 import json
+import math
 import os
 from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone
@@ -28,11 +35,16 @@ GUIDE = 'betting-guides/power-ratings/'
 # closing line); gap: our side's record against the spread when our number was 3+ points off the books'. Tested Dec 30 on three
 # seasons a sport. Chris, Dec 30: "our spreads look too small": they were, by 23% to 39%, from holding teams back twice as hard as
 # the scores supported (hold 2) and capping blowouts at 20; now a point here is a point on the closing line (within 6%).
-CFG = {'nba': {'books': 21, 'scores': 40, 'cap': 30, 'hold': 0.5, 'warm': 12, 'miss': ('11.2', '10.9'), 'gap': (526, 536), 'court': 'court', 'n': 30},
-       'ncaab': {'books': 21, 'scores': 60, 'cap': 30, 'hold': 0.25, 'warm': 14, 'miss': ('9.1', '8.9'), 'gap': (875, 782), 'court': 'court', 'n': 365},
-       'nfl': {'books': 21, 'scores': 60, 'cap': 20, 'hold': 0.5, 'warm': 14, 'miss': ('9.9', '9.4'), 'gap': (88, 92), 'court': 'field', 'n': 32},
-       'ncaaf': {'books': 21, 'scores': 60, 'cap': 40, 'hold': 0.5, 'warm': 21, 'miss': ('12.2', '11.9'), 'gap': (318, 291), 'court': 'field', 'n': 138},
-       'wnba': {'books': 21, 'scores': 40, 'cap': 30, 'hold': 0.5, 'warm': 12, 'miss': ('9.9', '9.7'), 'gap': (125, 125), 'court': 'court', 'n': 15}}
+CFG = {'nba': {'books': 21, 'sd': 12.75, 'scores': 40, 'cap': 30, 'hold': 0.5, 'warm': 12, 'miss': ('11.2', '10.9'), 'gap': (526, 536), 'court': 'court', 'n': 30},
+       'ncaab': {'books': 21, 'sd': 11.5, 'scores': 60, 'cap': 30, 'hold': 0.25, 'warm': 14, 'miss': ('9.1', '8.9'), 'gap': (875, 782), 'court': 'court', 'n': 365},
+       'nfl': {'books': 21, 'sd': 11.0, 'scores': 60, 'cap': 20, 'hold': 0.5, 'warm': 14, 'miss': ('9.9', '9.4'), 'gap': (88, 92), 'court': 'field', 'n': 32},
+       'ncaaf': {'books': 21, 'sd': 14.25, 'scores': 60, 'cap': 40, 'hold': 0.5, 'warm': 21, 'miss': ('12.2', '11.9'), 'gap': (318, 291), 'court': 'field', 'n': 138},
+       'wnba': {'books': 21, 'sd': 12.0, 'scores': 40, 'cap': 30, 'hold': 0.5, 'warm': 12, 'miss': ('9.9', '9.7'), 'gap': (125, 125), 'court': 'court', 'n': 15},
+       # hockey: books on the no-vig moneyline, scores on the goal margin (an overtime win is 1, capped at 3; per: points a goal);
+       # mix: how much the scores count; puck: a favorite's chance to win by 2+ from its chance to win (fitted on 3,134 puck lines)
+       'nhl': {'ml': True, 'books': 10, 'scores': 60, 'cap': 3, 'hold': 0.1, 'shold': 4, 'mix': 0.25, 'per': 13.75, 'warm': 14, 'court': 'rink', 'edge': 'ice', 'n': 32,
+               'puck': (-0.8813, 0.9689), 'said': (61, 70), 'gap': (211, 319)}}
+PT = 25   # hockey's scale: 25 points = 1 on the log-odds scale
 KEYS = tuple(CFG)
 esc = lambda s: html.escape(str(s), quote=True)
 _CACHE = {}
@@ -48,7 +60,11 @@ def label(key):
 
 
 def has_page(key):
-    return key in CFG and os.path.exists(os.path.join(ROOT, slug(key), 'data.json'))
+    return key in CFG and os.path.exists(data_file(key))
+
+
+def data_file(key):
+    return os.path.join(ROOT, slug(key), 'sport.json' if key == 'nhl' else 'data.json')
 
 
 def path(key):
@@ -61,8 +77,57 @@ def day_of(g):
     return datetime.fromisoformat(g['start'].replace('Z', '+00:00')).astimezone(front.ET).date()
 
 
-def row(g):
-    """(home spread, total, (away, home) final) of the full game; None where it isn't posted or played."""
+def implied(price):
+    """The chance a price stands for, the book's cut still in it: -195 is 66.1%."""
+    return 100 / (price + 100) if price > 0 else -price / (100 - price)
+
+
+def fair(p):
+    """The moneyline for a chance to win, nobody's cut in it."""
+    p = min(0.999, max(0.001, p))
+    v = round(100 * p / (1 - p)) if p >= 0.5 else round(100 * (1 - p) / p)
+    return 'Even' if v == 100 else f'-{v}' if p > 0.5 else f'+{v}'
+
+
+def novig(g):
+    """The home team's chance by the books' two moneylines, their cut taken out; None with no price."""
+    m = ((g.get('fo') or {}).get('game') or {}).get('ml') or {}
+    if not m.get('home') or not m.get('away'):
+        return None
+    a, h = implied(m['away']), implied(m['home'])
+    return h / (a + h)
+
+
+def chance(key, gap):
+    """The chance to win for a team this many rating points better."""
+    if CFG[key].get('ml'):
+        return 1 / (1 + math.exp(-gap / PT))
+    return 0.5 * (1 + math.erf(gap / CFG[key]['sd'] / math.sqrt(2)))
+
+
+def by_two(key, p):
+    """Hockey: the favorite's chance to win by 2 or more (-1.5) from its chance to win."""
+    a, b = CFG[key]['puck']
+    return 1 / (1 + math.exp(-(a + b * math.log(p / (1 - p)))))
+
+
+def is_ml(key):
+    return bool(CFG[key].get('ml'))
+
+
+def edge(key):
+    """Home court, home field, home ice."""
+    return CFG[key].get('edge', CFG[key]['court'])
+
+
+def row(g, key=None):
+    """(home spread, total, (away, home) final) of the full game; None where it isn't posted or played. Hockey's "spread" is the
+    gap its no-vig moneyline stands for, in rating points, so everything after it works the same."""
+    if key and is_ml(key):
+        p = novig(g)
+        o = (g.get('fo') or {}).get('game') or {}
+        sc = (g['as'], g['hs']) if g.get('state') == 'final' and g.get('as') is not None else None
+        return None if p is None else -PT * math.log(p / (1 - p)), (o.get('total') or {}).get('line'), sc
     o = (g.get('fo') or {}).get('game') or {}
     r = (g.get('fr') or {}).get('game') or {}
     line = ((o.get('ats') or {}).get('home') or {}).get('line')
@@ -139,26 +204,30 @@ def rate(games, key, day):
             break
         a, h, n = g['away'], g['home'], bool(g.get('neutral'))
         lines.append((a, h, -ln, d, n))
-        scores.append((a, h, max(-c['cap'], min(c['cap'], sc[1] - sc[0])), d, n))
+        m = sc[1] - sc[0]
+        if c.get('ml') and g.get('ot'):   # overtime and shootouts: a 1-goal game, whoever won
+            m = 1 if m > 0 else -1
+        scores.append((a, h, max(-c['cap'], min(c['cap'], m)) * c.get('per', 1), d, n))
         if tl is not None:
             lt.append((a, h, tl, d))
             st.append((a, h, sum(sc), d))
     A, ha = fit(lines, c['books'], day, c['hold'])
-    B, hb = fit(scores, c['scores'], day, c['hold'])
+    B, hb = fit(scores, c['scores'], day, c.get('shold', c['hold']))
     TA, ta = fit_total(lt, c['books'], day, c['hold'])
-    TB, tb = fit_total(st, c['scores'], day, c['hold'])
+    TB, tb = fit_total(st, c['scores'], day, c.get('shold', c['hold']))
+    mix = c.get('mix', 0.5)
     out = {}
     for t in A:
-        p = (A[t] + B.get(t, 0)) / 2
+        p = A[t] * (1 - mix) + B.get(t, 0) * mix
         x = (TA.get(t, 0) + TB.get(t, 0)) / 2
         out[t] = {'power': p, 'books': A[t], 'played': B.get(t, 0), 'total': x, 'tbooks': TA.get(t, 0), 'tplayed': TB.get(t, 0), 'off': (p + x) / 2, 'def': (p - x) / 2}
-    return {'teams': out, 'home': (ha + hb) / 2, 'avg': (ta + tb) / 2, 'bavg': ta}
+    return {'teams': out, 'home': ha * (1 - mix) + hb * mix, 'avg': (ta + tb) / 2, 'bavg': ta}
 
 
 def load(key, now=None):
     """The sport's ratings now, a week ago and week by week. None before enough games."""
     now = now or datetime.now(timezone.utc)
-    p = os.path.join(ROOT, slug(key), 'data.json')
+    p = data_file(key)
     if not has_page(key):
         return None
     stamp = (os.path.getmtime(p), now.astimezone(front.ET).date())
@@ -172,7 +241,7 @@ def load(key, now=None):
             if g['id'] in seen or g['home'] not in doc['teams'] or g['away'] not in doc['teams']:
                 continue
             seen.add(g['id'])
-            ln, tl, sc = row(g)
+            ln, tl, sc = row(g, key)
             if ln is None:
                 continue
             d = day_of(g)
@@ -212,7 +281,7 @@ def parts(R, g):
     p = {'ra': round(100 + T[a]['power'], 1), 'rh': round(100 + T[h]['power'], 1), 'e': 0.0 if g.get('neutral') else round(R['home'], 1),
          'ta': round(T[a]['total'], 1), 'th': round(T[h]['total'], 1), 'avg': round(R['avg'], 1)}
     m = round(p['rh'] - p['ra'] + p['e'], 1)
-    return dict(p, spread=half(m), total=half(round(p['avg'] + p['ta'] + p['th'], 1)))
+    return dict(p, gap=m, spread=half(m), total=half(round(p['avg'] + p['ta'] + p['th'], 1)))
 
 
 def half(v):
@@ -227,6 +296,10 @@ def num(v):
 
 def an(v):
     return f'{"an" if num(v).startswith(("8", "11", "18")) and not num(v).startswith(("110", "180")) else "a"} {num(v)}'
+
+
+def pc(p):
+    return f'{100 * p:.0f}%'
 
 
 def r100(v):
@@ -332,12 +405,14 @@ def board(key, doc, sp, root):
     rows, top = '', fits(key, doc, len(T))
     for i, t in enumerate(sorted(T, key=lambda t: -T[t]['power']), 1):
         x = T[t]
+        q = chance(key, round(x['power'], 1))
         ch = round(x['power'] - W[t]['power'], 1) + 0.0 if t in W else 0.0
         tone = ' pwr-up' if ch >= 0.5 else ' pwr-dn' if ch <= -0.5 else ''
         rows += (f'<tr{" hidden" if i > top else ""}><td class="pwr-n">{i}</td><th scope="row">{cell(sp, t, root)}</th><td class="pwr-p">{r100(x["power"])}</td>'
-                 f'<td data-l="Offense">{r100(x["off"])}</td><td data-l="Defense">{r100(x["def"])}</td><td data-l="Total">{sgn(x["total"])}</td>'
+                 + (f'<td data-l="Win">{pc(q)}</td><td data-l="Price">{fair(q)}</td><td data-l="Total">{sgn(x["total"])}</td>' if is_ml(key) else
+                    f'<td data-l="Offense">{r100(x["off"])}</td><td data-l="Defense">{r100(x["def"])}</td><td data-l="Total">{sgn(x["total"])}</td>')
                  + ('' if end else f'<td data-l="This week" class="pwr-w{tone}">{sgn(ch)}</td>') + '</tr>')
-    return table('sp', [(h, '') for h in ('#', 'Team', 'Power', 'Offense', 'Defense', 'Total') + (() if end else ('This week',))], rows, len(T), top)
+    return table('sp', [(h, '') for h in ('#', 'Team', 'Power') + (('Chance to win', 'Fair price') if is_ml(key) else ('Offense', 'Defense')) + ('Total',) + (() if end else ('This week',))], rows, len(T), top)
 
 
 def totals_board(key, doc, sp, root):
@@ -356,7 +431,7 @@ def totals_board(key, doc, sp, root):
                  f'<td data-l="Over-Under" class="pwr-r"><span class="nw">{side} {rec(a, b, p)}</span></td></tr>')
     sw = ('<div class="seg-toggle pwr-flip" role="group" aria-label="Sort"><button type="button" class="seg-btn" data-pwr-f="add" aria-pressed="true">High scoring first</button>'
           '<button type="button" class="seg-btn" data-pwr-f="off" aria-pressed="false">Low scoring first</button></div>')
-    return sw + table('to', [('#', ''), ('Team', ''), ('Points added', ''), ('Game average', ''), ('Over-Under', '')], rows, len(T), top)
+    return sw + table('to', [('#', ''), ('Team', ''), ('Goals added' if is_ml(key) else 'Points added', ''), ('Game average', ''), ('Over-Under', '')], rows, len(T), top)
 
 
 def slate(key, doc):
@@ -400,6 +475,12 @@ def tonight(key, doc, sp, root, totals=False):
             if tl is None:
                 continue
             name, ours, books = f'<b>{esc(nick(sp, a))} at {esc(nick(sp, h))}</b>', num(p['total']), num(tl)
+        elif is_ml(key):
+            m = g['fo']['game']['ml']
+            fav = h if m['home'] <= m['away'] else a   # the books' favorite, both prices from its side
+            q = chance(key, p['gap'])
+            name = f'<b>{esc(nick(sp, fav))}</b> <i>{"vs" if fav == h else "at"} {esc(nick(sp, a if fav == h else h))}</i>'
+            ours, books = fair(q if fav == h else 1 - q), f"{m['home'] if fav == h else m['away']:+d}"
         else:
             fav = h if ln < 0 or (ln == 0 and p['spread'] >= 0) else a   # the books' favorite, both numbers from its side
             k = -1 if fav == h else 1
@@ -413,6 +494,10 @@ def tonight(key, doc, sp, root, totals=False):
     more = f'<button type="button" class="seg-btn pwr-all" data-pwr-rows>Show all {n} games</button>' if n > GAMES else ''
     if totals:
         say = '<b>Ours</b> is the total our ratings come up with. <b>Books</b> is the total they posted.'
+    elif is_ml(key):
+        w, l = CFG[key]['gap']
+        say = (f'<b>Ours</b> is the fair moneyline from our ratings, with nobody&rsquo;s cut in it. <b>Books</b> is the best price posted.</p><p><b>Is a gap an edge?</b> No. When our chance to win was 5 or more '
+               f'points off the books, our side went <span class="nw">{round(100 * w / (w + l))}% ({w}-{l})</span> since 2024 and lost money. We don&rsquo;t rate tonight&rsquo;s goalie, so check who is starting first.')
     else:
         w, l = CFG[key]['gap']
         pc = round(100 * w / (w + l))
@@ -420,7 +505,7 @@ def tonight(key, doc, sp, root, totals=False):
                f'our side covered <span class="nw">{pc}% ({w}-{l})</span> over three seasons. {"That is a coin flip" if pc <= 51 else "That is about what it takes to break even"}, so find out why there is a gap before you bet it.')
         if key == 'ncaaf' and head and doc['today'].month in (12, 1):
             say += ' In bowl games, it is often players sitting out.'
-    word = 'totals' if totals else 'spreads'
+    word = 'totals' if totals else 'moneylines' if is_ml(key) else 'spreads'
     title = {'Tonight': f'Tonight&rsquo;s {word}', 'Tomorrow': f'Tomorrow&rsquo;s {word}', 'This week': f'This week&rsquo;s {word}'}.get(head, f'{word.capitalize()}, {esc(head)}')
     return (f'<section class="st-card pwr-box"><h2>{title}</h2><table class="pwr-mini pwr-go"><thead><tr><th scope="col">{"Game" if totals else "Favorite"}</th>'
             f'<th scope="col">Ours</th><th scope="col">Books</th></tr></thead><tbody>{out}</tbody></table>{more}'
@@ -460,8 +545,8 @@ def best(key, doc, sp):
             f'{N(off)} {have} the best offense at {r100(T[off]["off"])}. {N(dfn)} {have} the best defense at {r100(T[dfn]["def"])}.')
     return (f'<section class="fu-about"><h2>Who has the best {lab} power rating?</h2>'
             f'<p>{N(by[0])} {are} first at {v(by[0])}, then {n(by[1])} at {v(by[1])} and {n(by[2])} at {v(by[2])}. {N(by[-1])} {are} last at {v(by[-1])}. '
-            f'On a neutral {cw}, our ratings would make {n(by[0])} {an(half(gap))}-point favorite over {n(by[-1])}.</p>'
-            f'<p>{ends}</p>{against(doc, sp)}</section>')
+            + (f'On neutral ice, our ratings give {n(by[0])} a {pc(chance(key, gap))} chance to beat {n(by[-1])}. That&rsquo;s a fair price of {fair(chance(key, gap))}.</p>{against_ml(doc, sp)}</section>' if is_ml(key) else
+               f'On a neutral {cw}, our ratings would make {n(by[0])} {an(half(gap))}-point favorite over {n(by[-1])}.</p><p>{ends}</p>{against(doc, sp)}</section>'))
 
 
 def against(doc, sp):
@@ -479,6 +564,100 @@ def against(doc, sp):
     return f'<h2>Who keeps beating the spread?</h2>{out}' if out else ''
 
 
+def wins(doc, team):
+    """Hockey: (wins, losses, the wins the books' prices expected)."""
+    w = l = 0
+    e = 0.0
+    for g, ln, _tl, sc, _d in doc['games']:
+        if team not in (g['home'], g['away']):
+            continue
+        k = 1 if g['home'] == team else -1
+        e += 1 / (1 + math.exp(ln * k / PT))
+        won = (sc[1] - sc[0]) * k > 0
+        w, l = w + won, l + (not won)
+    return w, l, e
+
+
+def against_ml(doc, sp):
+    """Hockey's version of who keeps beating the spread: wins against what the prices expected."""
+    R = {t: wins(doc, t) for t in doc['now']['teams']}
+    R = {t: r for t, r in R.items() if r[0] + r[1] >= 10}
+    if not R:
+        return ''
+    d = lambda t: R[t][0] - R[t][2]
+    hi, lo = max(R, key=d), min(R, key=d)
+    line = lambda t, k: (f'<p>{who(sp, t)} have won {k} than the books expected by the most. Their prices added up to about {R[t][2]:.0f} wins and they have {R[t][0]}, '
+                         f'for a record of <b class="nw">{rec(*R[t][:2])}</b> with overtime counted.</p>')
+    return '<h2>Who keeps beating the price?</h2>' + (line(hi, 'more') if d(hi) > 0.5 else '') + (line(lo, 'less') if d(lo) < -0.5 else '')
+
+
+# ------------------------------------------------------------------ how a moneyline is made (Chris, Dec 31)
+CHART = {'nba': (1, 3, 5, 7, 10, 14), 'wnba': (1, 3, 5, 7, 10, 14), 'ncaab': (1, 3, 5, 7, 10, 15), 'nfl': (1, 3, 6, 7, 10, 14), 'ncaaf': (1, 3, 7, 10, 14, 21),
+         'nhl': (0, 5, 10, 15, 20, 25)}
+
+
+def example(key, doc, sp):
+    """(away, home, parts, (away, home) prices or None): the day's game our number is closest to the books on, a clear favorite."""
+    best = None
+    for g, _ln, _tl, d in slate(key, doc)[1]:
+        b = novig(g)
+        if b is None:
+            continue
+        p = parts(pre(doc, key, d), g)
+        q = chance(key, p['gap'])
+        if not 0.55 <= max(q, 1 - q) <= 0.85 or (q > 0.5) != (b > 0.5):
+            continue
+        if best is None or abs(q - b) < best[0]:
+            m = g['fo']['game']['ml']
+            best = (abs(q - b), g['away'], g['home'], p, (m['away'], m['home']), bool(g.get('neutral')))
+    if best:
+        return best[1:]
+    T = doc['now']['teams']
+    by = sorted(T, key=lambda t: -T[t]['power'])
+    h, a = by[0], by[len(by) // 3]
+    return a, h, parts(doc['now'], {'away': a, 'home': h}), None, False
+
+
+def lesson(key, doc, sp, root):
+    """Two cards: one real game from the ratings to the price, and the chart that turns any gap into a price."""
+    a, h, p, ml, neutral = example(key, doc, sp)
+    cw, ic = CFG[key]['court'], edge(key)
+    q = chance(key, p['gap'])
+    fav, dog = (h, a) if q >= 0.5 else (a, h)
+    k = 1 if fav == h else -1
+    q = max(q, 1 - q)
+    F, D = esc(nick(sp, fav)), esc(nick(sp, dog))
+    r = lambda t: p['rh'] if t == h else p['ra']
+    price = None if ml is None else ml[1] if fav == h else ml[0]
+    other = None if ml is None else ml[0] if fav == h else ml[1]
+    tr = lambda n, v, c='': f'<tr{c}><th scope="row">{n}</th><td>{v}</td></tr>'
+    rows = (tr(f'{F} rating', f'{r(fav):.1f}') + tr(f'{D} rating', f'{r(dog):.1f}') + tr('The gap', sgn(r(fav) - r(dog)))
+            + ('' if neutral else tr(f'Home {ic} edge for {"the " if key not in sports.COLLEGE else ""}{esc(nick(sp, h))}', sgn(p['e'] * k)))
+            + tr(f'{F} by' if not is_ml(key) else 'Total gap', f'{abs(p["gap"]):.1f}', ' class="pwr-res"') + tr('Chance to win', f'{100 * q:.1f}%') + tr('Fair moneyline', fair(q), ' class="pwr-res"')
+            + (tr('Books&rsquo; price', f'{price:+d}') if price else ''))
+    cut = ''
+    if price:
+        x, y = 100 * implied(price), 100 * implied(other)
+        cut = (f'<p><b>The books&rsquo; cut:</b> {price:+d} stands for {x:.1f}% and {other:+d} on {who(sp, dog, False)} stands for {y:.1f}%. That adds up to {x + y:.1f}%, and everything over 100 is theirs. '
+               f'Take it out and the books have {who(sp, fav, False)} at {100 * x / (x + y):.1f}%.</p>')
+    title = f'Why {"are" if key not in sports.COLLEGE else "is"} {who(sp, fav, False)} {price:+d}?' if price else 'How a moneyline is made'
+    chart = ''
+    for g in CHART[key]:
+        c = chance(key, g)
+        first = (str(g) if is_ml(key) else f'-{g}')
+        chart += f'<tr><th scope="row">{first}</th><td>{pc(c)}</td><td>{fair(c)}</td><td>{fair(1 - c)}</td></tr>'
+    if is_ml(key):
+        e = by_two(key, q)
+        after = (f'<p>The gap is one rating minus the other, with home ice added. In a close game, 1 point is about 1% of win chance.</p><p><b>What about the puck line?</b> It asks one more thing: how often does the favorite win by 2 or more? '
+                 f'{who(sp, fav)} are {pc(q)} to win but only {pc(e)} to win by 2, so -1.5 is a fair {fair(e)} instead of {fair(q)}.</p>')
+    else:
+        after = ('<p>The bigger the spread, the safer the favorite, and the more you pay to take it straight up. We got these from three seasons of closing spreads and moneylines.</p>')
+    return (f'<div class="pwr-half pwr-learn"><section class="st-card pwr-box"><h2>{title}</h2><table class="pwr-mini"><tbody>{rows}</tbody></table>{cut}</section>'
+            f'<section class="st-card pwr-box"><h2>{"From the gap to a moneyline" if is_ml(key) else "From a spread to a moneyline"}</h2><table class="pwr-mini pwr-conv"><thead><tr><th scope="col">{"Gap" if is_ml(key) else "Spread"}</th><th scope="col">Chance to win</th>'
+            f'<th scope="col">Favorite</th><th scope="col">Underdog</th></tr></thead><tbody>{chart}</tbody></table>{after}'
+            f'<p><b>To do it yourself:</b> a 60% team is 60 divided by 40, times 100. That&rsquo;s -150. <a href="{root}betting-guides/moneyline/">More on the moneyline</a></p></section></div>')
+
+
 def over_under(key, doc, sp):
     """The Totals view's words: the average game and the two ends of the table."""
     T, lab = doc['now']['teams'], label(key)
@@ -488,12 +667,21 @@ def over_under(key, doc, sp):
     a, b = by[0], by[-1]
     tot = lambda x, y: num(half(round(avg + T[x]['total'] + T[y]['total'], 1)))
     return (f'<section class="fu-about"><h2>Which {lab} teams play the highest scoring games?</h2>'
-            f'<p>The average {lab} game is {avg:.1f} points right now. {N(a)} {add} the most, {abs(T[a]["total"]):.1f} points, and {n(b)} {take} off the most, {abs(T[b]["total"]):.1f}. '
+            f'<p>The average {lab} game is {avg:.1f} {"goals" if is_ml(key) else "points"} right now. {N(a)} {add} the most, {abs(T[a]["total"]):.1f} {"goals" if is_ml(key) else "points"}, and {n(b)} {take} off the most, {abs(T[b]["total"]):.1f}. '
             f'Put {n(a)} against {n(by[1])} and our total is {tot(a, by[1])}. {N(b)} against {n(by[-2])} is {tot(b, by[-2])}.</p></section>')
 
 
 def words(key, doc, sp, root):
     lab = label(key)
+    if is_ml(key):
+        x, y = CFG[key]['said']
+        return (f'<section class="fu-about">'
+                f'<h2>How we make these ratings</h2><p>Hockey is priced on the moneyline, so that&rsquo;s where we start. Most of a team&rsquo;s rating is how good the books think it is, from the moneylines they post with their cut taken out. '
+                f'The rest is how good it&rsquo;s really been, from the final scores and who it played. An overtime win counts as one goal, and recent games count more.</p>'
+                f'<p>We tested it on three seasons. When our number gave a team a 60 to 65% chance, it won {x}% of the time. At 65 to 70%, it won {y}%. The closing price was still a little better than our number, '
+                f'so use the ratings to understand a price and not as a pick by themselves.</p>'
+                f'<h2>Is this how the books do it?</h2><p>Not exactly, and they don&rsquo;t share their formula. But the steps are the same: rate both teams, turn the difference into a chance to win, turn the chance into a price and add a cut. '
+                f'Then goalies, injuries and the money that comes in move it from there.</p></section>')
     ours, close = CFG[key]['miss']
     return (f'<section class="fu-about">'
             f'<h2>How we make these ratings</h2><p>Half of a team&rsquo;s rating is how good the books think they are, from the spreads they post. The other half is how good they&rsquo;ve really been, '
@@ -517,9 +705,18 @@ def qa(key, doc, sp):
     lab, cw = label(key), CFG[key]['court']
     a, b = by[0], by[9]
     d = T[a]['power'] - T[b]['power']
+    if is_ml(key):
+        c = chance(key, d)
+        return [('What does a 100 power rating mean in hockey?', '100 is the baseline, the middle of the league. Hockey has no point spread, so a rating over 100 means a better chance to win. A 110 beats a 100 about 60% of the time on neutral ice.'),
+                ('How do I turn power ratings into a moneyline?', f'Subtract one team from the other, then add home ice, which is worth {doc["now"]["home"]:.1f} right now. {who(sp, a)} ({r100(T[a]["power"])}) and {who(sp, b, False)} ({r100(T[b]["power"])}) are {d:.1f} apart. '
+                 f'On neutral ice that is a {pc(c)} chance to win, or {fair(c)}.'),
+                ('Why is the books\' price higher than the fair price?', 'That is how they make money. Add up what both prices stand for and you get more than 100%. The extra is their cut.'),
+                ('Does the rating know who is in goal?', 'No. It is the whole team over the season. A backup goalie can move the price a lot, so check the starters before you bet.'),
+                (f'How often are the {lab} power ratings updated?', 'Every day. Last night\'s games are in by the morning, and the numbers hold still until the next day so you can compare them to the price.')]
     return [(f'What does a 100 power rating mean?', '100 is the baseline, the middle of the league. A 105 is 5 points better than that, and a 95 is 5 points worse.'),
             ('How do I turn power ratings into a point spread?', f'Subtract one team from the other, then add the home {cw} edge. {who(sp, a)} ({r100(T[a]["power"])}) and {who(sp, b, False)} ({r100(T[b]["power"])}) are {d:.1f} points apart on a neutral {cw}. '
              f'The home team gets about {doc["now"]["home"]:.1f} more.'),
+            ('How do I turn a point spread into a moneyline?', f'Start with the chance to win. In {lab if key in sports.COLLEGE else "the " + lab}, a 7-point favorite wins about {pc(chance(key, 7))} of the time, and {pc(chance(key, 7))} is a fair price of about {fair(round(chance(key, 7), 2))}. The books charge a little more than that.'),
             (f'How often are the {lab} power ratings updated?', 'Every day. Last night&rsquo;s games are in by the morning, and the numbers hold still until the next day so you can compare them to the line.'.replace('&rsquo;', "'")),
             ('Should I bet every game where the rating and the line disagree?', 'No. In our tests the closing line was still closer than our number. A big gap is a reason to look closer: check injuries and who is playing first.')]
 
@@ -530,16 +727,19 @@ def sport_page(key, doc, root):
     sp = sport(key)
     lab, cw = label(key), CFG[key]['court']
     import futures_pages
+    vs = 'Chance to win and Fair price are against a 100 team on neutral ice.<br>' if is_ml(key) else ''
     upd = f'<p class="fu-upd pwr-upd">{esc(updated(doc))}</p>'
     def pane(v, main, totals):
-        return (f'<div data-pwr-p="{v}"{" hidden" if totals else ""}><div class="pwr-grid"><div class="pwr-main">{main}{upd}</div>'
+        return (f'<div data-pwr-p="{v}"{" hidden" if totals else ""}><div class="pwr-grid"><div class="pwr-main">{main}{upd if totals or not vs else upd.replace('pwr-upd">', 'pwr-upd">' + vs)}</div>'
                 f'<div class="pwr-rail">{tonight(key, doc, sp, root, totals)}{movers(key, doc, sp, root, totals)}</div></div></div>')
-    sub = (f'The season is over, so these are the final {doc["season"]} ratings.' if over(doc) else f'100 is the baseline. The gap between two teams is the point spread on a neutral {cw}.')
+    sub = (f'The season is over, so these are the final {doc["season"]} ratings.' if over(doc) else '100 is the baseline. The gap between two teams turns into a chance to win, and that&rsquo;s the moneyline.' if is_ml(key)
+           else f'100 is the baseline. The gap between two teams is the point spread on a neutral {cw}.')
     return (f'<div class="bb-hub tv-page fu-page pwr-page" data-pwr><header class="fu-top"><h1 class="pv-h1 bb-hub-h1">{lab} Power Ratings</h1>'
             f'<p class="ix-sub bb-hub-sub">{sub}</p></header>'
-            f'<div class="seg-toggle pwr-tabs" role="group" aria-label="View"><button type="button" class="seg-btn" data-pwr-v="spread" aria-pressed="true">Spread</button>'
+            f'<div class="seg-toggle pwr-tabs" role="group" aria-label="View"><button type="button" class="seg-btn" data-pwr-v="spread" aria-pressed="true">{"Moneyline" if is_ml(key) else "Spread"}</button>'
             f'<button type="button" class="seg-btn" data-pwr-v="totals" aria-pressed="false">Totals</button></div>'
             f'{pane("spread", board(key, doc, sp, root), False)}{pane("totals", totals_board(key, doc, sp, root), True)}'
+            f'<div data-pwr-p="spread">{lesson(key, doc, sp, root)}</div>'
             f'<div class="pwr-words"><div><div data-pwr-p="spread">{best(key, doc, sp)}</div><div data-pwr-p="totals" hidden>{over_under(key, doc, sp)}</div>{words(key, doc, sp, root)}</div>'
             f'<div>{futures_pages.faq_block(qa(key, doc, sp))}</div></div>{pills(key, root)}</div>{script_tag(root)}')
 
@@ -547,6 +747,19 @@ def sport_page(key, doc, root):
 def names(docs):
     x = [label(k) for k in docs]
     return ', '.join(x[:-1]) + ' and ' + x[-1] if len(x) > 1 else x[0]
+
+
+def hub_ml(docs):
+    """The hub's second half of the lesson: a spread is a chance to win, and so is hockey's gap."""
+    c = chance('nba', 7)
+    out = f'<p><b>What about the moneyline?</b> Every gap is also a chance to win. A 7-point NBA favorite wins about {pc(c)} of the time, and that&rsquo;s a fair moneyline of about {fair(round(c, 2))}.</p>'
+    if 'nhl' in docs:
+        sp, T = sport('nhl'), docs['nhl']['now']['teams']
+        by = sorted(T, key=lambda t: -T[t]['power'])
+        a, b = by[0], by[len(by) // 2]
+        q = chance('nhl', T[a]['power'] - T[b]['power'])
+        out += (f'<p>Hockey skips the spread and goes straight to the chance. {who(sp, a)} are {r100(T[a]["power"])} and {who(sp, b, False)} are {r100(T[b]["power"])}. On neutral ice that&rsquo;s a {pc(q)} chance to win, or {fair(q)}.</p>')
+    return out
 
 
 def hub_page(docs, root):
@@ -564,15 +777,16 @@ def hub_page(docs, root):
     sp, T = sport(k0), docs[k0]['now']['teams']
     by = sorted(T, key=lambda t: -T[t]['power'])
     a, b = by[0], by[len(by) // 2]
-    faq = [('What are power ratings in betting?', 'A number for every team that says how good it is right now, in points. Take two teams, subtract, add the home edge, and you have a point spread.'),
+    faq = [('What are power ratings in betting?', 'A number for every team that says how good it is right now, and 100 is the middle. Take two teams, subtract, add the home edge, and you have a point spread. In hockey, you have a chance to win and a moneyline.'),
            ('Why is 100 the middle?', 'It keeps every number easy to read. Over 100 is better than the middle of the league, and under 100 is worse. It means the same thing in every sport.'),
-           ('Are power ratings the same as power rankings?', 'No. Rankings only give you an order. Ratings tell you how far apart two teams are, and that is what a point spread is.'),
-           ('Which sports have power ratings?', f'{names(docs)}. Hockey and baseball are priced on the moneyline, so they need a different kind of rating.')]
+           ('Are power ratings the same as power rankings?', 'No. Rankings only give you an order. Ratings tell you how far apart two teams are, and that is what a betting line is.'),
+           ('Which sports have power ratings?', f'{names(docs)}. Hockey is priced on the moneyline, so its gap turns into a chance to win instead of points. Baseball is next.')]
     return (f'<div class="bb-hub tv-page fu-page pwr-page"><header class="fu-top"><h1 class="pv-h1 bb-hub-h1">Power Ratings</h1>'
-            f'<p class="ix-sub bb-hub-sub">Every team gets a number. 100 is the baseline, and the gap between two teams is the point spread on a neutral site.</p></header>'
-            f'<div class="pwr-hub">{cards}<section class="st-card pwr-box"><h2>How a rating turns into a spread</h2>'
-            f'<p>{who(sp, a)} {vb(sp, "are", "is")} {r100(T[a]["power"])} and {who(sp, b, False)} {vb(sp, "are", "is")} {r100(T[b]["power"])}. That makes {who(sp, a, False)} about {T[a]["power"] - T[b]["power"]:.1f} points better on a neutral {CFG[k0]["court"]}. '
+            f'<p class="ix-sub bb-hub-sub">Every team gets a number. 100 is the baseline, and the gap between two teams is what makes the line.</p></header>'
+            f'<div class="pwr-hub">{cards}<section class="st-card pwr-box pwr-wide"><h2>How a rating turns into a line</h2>'
+            f'<p>{who(sp, a)} {vb(sp, "are", "is")} {r100(T[a]["power"])} and {who(sp, b, False)} {vb(sp, "are", "is")} {r100(T[b]["power"])}. That makes {who(sp, a, False)} about {round(T[a]["power"], 1) - round(T[b]["power"], 1):.1f} points better on a neutral {CFG[k0]["court"]}. '
             f'Give the home team its edge, and that&rsquo;s your line. Now check it against what the books posted.</p>'
+            f'{hub_ml(docs)}'
             f'<div class="gd-pills"><a class="gd-pill" href="{root}{MYL}">Make Your Own Line</a><a class="gd-pill" href="{root}{GUIDE}">How Power Ratings Work</a><a class="gd-pill" href="{root}odds/">Odds</a>'
             f'<a class="gd-pill" href="{root}line-moves/">Line Moves</a></div></section></div><div class="pwr-hubfaq">{futures_pages.faq_block(faq)}</div></div>')
 
@@ -582,15 +796,17 @@ def pages(now=None):
     docs = {k: d for k in KEYS for d in [load(k, now)] if d}
     if not docs:
         return []
-    out = [(HUB, 'Power Ratings Today: NBA, NFL & College Point Spreads | Run To Your Bets',
-            'Power ratings for every NBA, NFL, WNBA and college team, updated daily. 100 is the baseline, and the gap between two teams is the point spread on a neutral site.',
+    out = [(HUB, 'Power Ratings Today: NBA, NFL, NHL & College | Run To Your Bets',
+            'Power ratings for every NBA, NFL, NHL, WNBA and college team, updated daily. 100 is the baseline, and the gap between two teams makes the spread or the moneyline.',
             lambda root: hub_page(docs, root), None)]
     for k, doc in docs.items():
         sp, T = sport(k), doc['now']['teams']
         lab = label(k)
         by = sorted(T, key=lambda t: -T[t]['power'])
         desc = (f'{lab} power ratings for every team: {nick(sp, by[0])} {"leads" if k in sports.COLLEGE else "lead"} at {r100(T[by[0]]["power"])}. Offense, defense, totals and what each rating says about the point spread.')
-        out.append((path(k), f'{lab} Power Ratings Today: Every Team\'s Point Spread Rating | Run To Your Bets', desc, (lambda root, k=k, doc=doc: sport_page(k, doc, root)), k))
+        if is_ml(k):
+            desc = f'{lab} power ratings for every team: {nick(sp, by[0])} lead at {r100(T[by[0]]["power"])}. See each team\'s chance to win, the fair moneyline and how the price is made.'
+        out.append((path(k), f'{lab} Power Ratings Today: Every Team\'s {"Moneyline" if is_ml(k) else "Point Spread"} Rating | Run To Your Bets', desc, (lambda root, k=k, doc=doc: sport_page(k, doc, root)), k))
     return out
 
 
@@ -606,15 +822,18 @@ def line_page(root):
         games = []
         for g, ln, tl, d in slate(k, doc)[1]:
             p = parts(pre(doc, k, d), g)
-            games.append([g['away'], g['home'], ln, tl, p['ra'], p['rh'], p['e'], p['ta'], p['th'], p['avg']])
-        data[k] = {'name': label(k), 'home': round(doc['now']['home'], 1), 'avg': round(doc['now']['avg'], 1), 'court': CFG[k]['court'],
+            games.append([g['away'], g['home'], ln, tl, p['ra'], p['rh'], p['e'], p['ta'], p['th'], p['avg'], *([m['away'], m['home']] if (m := ((g.get('fo') or {}).get('game') or {}).get('ml') or {}).get('home') and m.get('away') else [None, None])])
+        data[k] = {'name': label(k), 'home': round(doc['now']['home'], 1), 'avg': round(doc['now']['avg'], 1), 'court': CFG[k]['court'], 'edge': edge(k),
+                   **({'ml': PT, 'puck': CFG[k]['puck']} if is_ml(k) else {'sd': CFG[k]['sd']}),
                    'teams': {t: [nick(sp, t), round(100 + x['power'], 1), round(x['total'], 1), sp.badge(t, 40, root)] for t, x in T.items()}, 'games': games}
-    faq = [('How do I make my own betting line?', 'Start with a power rating for each team. Subtract one from the other, then give the home team its edge. That is your spread. For the total, start with an average game and add what each team does to it.'),
-           ('How much is an injury worth?', 'There is no set number. Move the rating by what you think the player is worth in points, and watch what it does to the line.'),
+    faq = [('How do I make my own betting line?', 'Start with a power rating for each team. Subtract one from the other, then give the home team its edge. That is your spread, and in hockey it is a chance to win. For the total, start with an average game and add what each team does to it.'),
+           ('How does a spread turn into a moneyline?', 'Through the chance to win. A 7-point favorite in the NBA wins about 71% of the time, and 71 divided by 29 is a fair price of about -245. The books charge a little more than the fair price, and that is their cut.'),
+           ('How much is an injury worth?', 'There is no set number. Move the rating by what you think the player is worth, and watch what it does to the line.'),
            ('What do I do when my line is different from the books?', 'Find out why. It could be an injury, a back-to-back or a team the books see differently. In our tests the closing line was still closer than our ratings, so treat a gap as a question.')]
-    return (f'<div class="lr hp-sec" data-lr-root="{root}">{R.head("Make Your Own Line", "Pick two teams, move the ratings and see your spread and total next to the books.")}'
+    return (f'<div class="lr hp-sec" data-lr-root="{root}">{R.head("Make Your Own Line", "Pick two teams, move the ratings and see your spread, moneyline and total next to the books.")}'
             f'<div data-pwr-line>{R.inline("pwr-data", data)}<noscript>This tool needs JavaScript.</noscript></div>'
-            f'<section class="lr-sec lr-text"><h2>How it works</h2><p>Both teams start at our power rating, where 100 is the baseline. The gap between them is the spread on a neutral court or field.</p>'
+            f'<section class="lr-sec lr-text"><h2>How it works</h2><p>Both teams start at our power rating, where 100 is the baseline. The gap between them is the spread on a neutral court or field. That gap is also a chance to win, and the chance is what makes the moneyline.</p>'
+            f'<p>Hockey has no point spread to start from, so its gap goes straight to the chance to win. In a close game, 1 point is about 1%. The puck line asks how often the favorite wins by 2 or more.</p>'
             f'<p>Somebody hurt? Think a team is better than we do? Move the number and the line moves with it. Set the home edge to 0 for a neutral site.</p>'
             f'<div class="gd-pills">' + ''.join(f'<a class="gd-pill" href="{root}{path(k)}">{label(k)} Power Ratings</a>' for k in docs)
             + f'<a class="gd-pill" href="{root}{GUIDE}">How Power Ratings Work</a></div></section>{R.faq(faq)}{R.FOOT}</div>{script_tag(root)}')
@@ -685,24 +904,33 @@ def team_block(key, team, root):
     ds = [d for d, _ in wk]
     bk, pl = [round(100 + x['books'], 1) for _, x in wk], [round(100 + x['played'], 1) for _, x in wk]
     ns = notes(key, team)
-    w, l, p, e, g, _n = ats(doc, team)
+    w, l, p, e, g, _n = (*wins(doc, team)[:2], 0, 0, 0, 0) if is_ml(key) else ats(doc, team)
     x = doc['now']['teams'][team]
     rank = 1 + sum(1 for t in doc['now']['teams'].values() if t['power'] > x['power'])
     nm, lab = esc(nick(sp, team)), label(key)
     say = lambda v, a, b: (a if v >= 0 else b) + f' by {abs(v):.1f} a game'
+    if is_ml(key):
+        xw = wins(doc, team)[2]
+        told = f'The prices said they&rsquo;d win <b class="pwr-bk">about {xw:.0f} of {w + l}</b>. They&rsquo;ve really won <b class="pwr-pl">{w}</b>.'
+        q = chance(key, round(x['power'], 1))
+        more = f' That&rsquo;s a {pc(q)} chance to beat a middle of the league team on neutral ice, a fair price of {fair(q)}.'
+    else:
+        told = f'The spread said they&rsquo;d <b class="pwr-bk">{say(e, "win", "lose")}</b>. They&rsquo;ve really <b class="pwr-pl">{say(g, "won", "lost")}</b>.'
+        more = ''
     marks = [date.fromisoformat(n['date']) for n in ns]
     side = ''
     if ns:
         side = ('<div class="pwr-notes"><h3>What happened</h3><ol>' + ''.join(f'<li><b>{esc(n["label"])}</b><span>{esc(n["text"])}</span></li>' for n in ns) + '</ol></div>')
     better = 'better' if pl[-1] > bk[-1] else 'worse'
     gap = abs(pl[-1] - bk[-1])
-    read = (f'{who(sp, team)} {vb(sp, "have", "has")} played about as well as the books think.' if gap < 1 else f'{who(sp, team)} {vb(sp, "have", "has")} played {gap:.1f} points {better} than the books think.')
+    # hockey: the wins line under the chart says it; its goal margin is held back too hard to call better or worse
+    read = '' if is_ml(key) else (f'{who(sp, team)} {vb(sp, "have", "has")} played about as well as the books think.' if gap < 1 else f'{who(sp, team)} {vb(sp, "have", "has")} played {gap:.1f} points {better} than the books think.')
     return (f'<section class="mx-sec pwr-season" id="power-rating"><div class="mx-head"><h2>{nm} Power Rating, {esc(doc["season"])} Season</h2></div>'
-            f'<p class="pwr-line">Our rating is <b>{r100(x["power"])}</b>, No. {rank} of {len(doc["now"]["teams"])} in {lab.lower() if key in sports.COLLEGE else 'the ' + lab}. That&rsquo;s {abs(x["power"]):.1f} points {"above" if x["power"] >= 0 else "below"} the 100 baseline. {read}</p>'
+            f'<p class="pwr-line">Our rating is <b>{r100(x["power"])}</b>, No. {rank} of {len(doc["now"]["teams"])} in {lab.lower() if key in sports.COLLEGE else 'the ' + lab}. That&rsquo;s {abs(x["power"]):.1f} points {"above" if x["power"] >= 0 else "below"} the 100 baseline.{more} {read}</p>'
             f'<div class="pwr-tiles"><div><span>Books, start of season</span><b class="pwr-bk">{bk[0]:.1f}</b></div><div><span>Books, now</span><b class="pwr-bk">{bk[-1]:.1f}</b></div>'
-            f'<div><span>How they&rsquo;ve played</span><b class="pwr-pl">{pl[-1]:.1f}</b></div><div><span>Against the spread</span><b class="nw">{rec(w, l, p)}</b></div></div>'
+            f'<div><span>How they&rsquo;ve played</span><b class="pwr-pl">{pl[-1]:.1f}</b></div><div><span>{"Record, overtime counted" if is_ml(key) else "Against the spread"}</span><b class="nw">{rec(w, l, p)}</b></div></div>'
             f'<div class="pwr-seas{" pwr-has" if ns else ""}"><div class="st-card pwr-chart"><div class="pwr-key"><span class="pwr-kb">How good the books think they are</span><span class="pwr-kp">How good they&rsquo;ve really been</span></div>'
             f'<div role="img" aria-label="{nm} rating by week. The books went from {bk[0]:.1f} to {bk[-1]:.1f}. Their play went from {pl[0]:.1f} to {pl[-1]:.1f}.">'
             f'{chart(ds, bk, pl, marks, 760 if ns else 1100, 340, False)}{chart(ds, bk, pl, marks, 340, 260, True)}</div>'
-            f'<p>The spread said they&rsquo;d <b class="pwr-bk">{say(e, "win", "lose")}</b>. They&rsquo;ve really <b class="pwr-pl">{say(g, "won", "lost")}</b>.</p></div>{side}</div>'
+            f'<p>{told}</p></div>{side}</div>'
             f'<p class="pwr-more"><a href="{root}{path(key)}">All {lab} power ratings &rarr;</a></p></section>')
