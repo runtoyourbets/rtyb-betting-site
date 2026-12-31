@@ -13642,6 +13642,57 @@
    "tier": "B",
    "units": -1.0
   },
+  "nba|401910226|1h|total|lo": {
+   "against": 0,
+   "agree": 3,
+   "align": "Aligned",
+   "away": "sa",
+   "close": {
+    "line": 105.5,
+    "price": -102
+   },
+   "clv": -0.0278,
+   "clv_line": 2.0,
+   "date": "2026-12-31",
+   "evidence": [
+    "E4",
+    "E1",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401910226",
+   "home": "cha",
+   "id": "nba|401910226|1h|total|lo",
+   "line": 107.5,
+   "lines": [
+    "SA 1H total, 8 straight U",
+    "SA 1H total, leans U 24 of 36",
+    "SA 1H total, Last 10 90% (9-1) +7.34u"
+   ],
+   "mkt": "total",
+   "net": 4,
+   "other": null,
+   "pick": "1H Under 107.5",
+   "posted": "2026-12-31T05:45Z",
+   "price": -114,
+   "says": [
+    "SA has gone Under in 8 straight 1st halfs.",
+    "SA has gone Under in the 1st half in 24 of 36 this season.",
+    "SA has gone Under in the 1st half in 9 of its last 10 (90%)."
+   ],
+   "seg": "1h",
+   "sel": "lo",
+   "sport": "nba",
+   "start": "2026-12-31T18:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "B"
+  },
   "nba|401937079|1h|ats|away": {
    "against": 0,
    "agree": 3,
@@ -15766,6 +15817,65 @@
    ],
    "tier": "B",
    "units": -1.0
+  },
+  "ncaab|401905212|1h|total|lo": {
+   "against": 2,
+   "agree": 6,
+   "align": "Mixed",
+   "away": "monmouth-hawks",
+   "close": {
+    "line": 63.5,
+    "price": -110
+   },
+   "clv": 0.0,
+   "clv_line": 0.0,
+   "date": "2026-12-31",
+   "evidence": [
+    "E1",
+    "E4",
+    "E1",
+    "E3",
+    "E3",
+    "E2"
+   ],
+   "evidence_against": [
+    "E5"
+   ],
+   "for": 9,
+   "game": "401905212",
+   "home": "stony-brook-seawolves",
+   "id": "ncaab|401905212|1h|total|lo",
+   "line": 63.5,
+   "lines": [
+    "MONM 1H total, season badge 71% (10-4) +5.03u",
+    "MONM 1H total, 7 straight U",
+    "STBK 1H total, season badge 73% (8-3) +4.29u"
+   ],
+   "mkt": "total",
+   "net": 7,
+   "other": "League trend: conference games have gone Over, 127-100 (56%) this season.",
+   "pick": "1H Under 63.5",
+   "posted": "2026-12-31T11:14Z",
+   "price": -110,
+   "says": [
+    "MONM has gone Under in the 1st half in 10 of 14 this season (71%).",
+    "STBK has gone Under in the 1st half in 8 of 11 this season (73%).",
+    "MONM has gone Under in 7 straight 1st halfs.",
+    "Matchup: both teams lean Under in the 1st half (Lockdown).",
+    "MONM has gone Under in the 1st half in 8 of its last 10 (80%).",
+    "STBK has gone Under in the 1st half in 8 of its last 10 (80%)."
+   ],
+   "seg": "1h",
+   "sel": "lo",
+   "sport": "ncaab",
+   "start": "2026-12-31T18:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "A"
   },
   "ncaab|401906763|game|ats|home": {
    "against": 0,
@@ -21322,6 +21432,170 @@
    ],
    "tier": "B",
    "units": -1.0
+  },
+  "ncaab|401911957|game|total|hi": {
+   "against": 1,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "troy-trojans",
+   "close": {
+    "line": 135.5,
+    "price": -105
+   },
+   "clv": -0.0116,
+   "clv_line": 0.0,
+   "date": "2026-12-31",
+   "evidence": [
+    "E5",
+    "E1",
+    "E3",
+    "E8"
+   ],
+   "evidence_against": [
+    "E1"
+   ],
+   "for": 5,
+   "game": "401911957",
+   "home": "app-state-mountaineers",
+   "id": "ncaab|401911957|game|total|hi",
+   "line": 135.5,
+   "lines": [
+    "League: Over: conference games 58% (131-96) +26.05u",
+    "TROY GAME total, leans O 8 of 12",
+    "TROY GAME total, Last 10 70% (7-3) +3.51u"
+   ],
+   "mkt": "total",
+   "net": 4,
+   "other": "APP has gone Under in 7 of 11 this season.",
+   "pick": "Game Over 135.5",
+   "posted": "2026-12-31T11:14Z",
+   "price": -110,
+   "says": [
+    "League trend: conference games have gone Over, 131-96 (58%) this season.",
+    "TROY has gone Over in 8 of 12 this season.",
+    "TROY has gone Over in 7 of its last 10 (70%).",
+    "Season scoring averages project 142.2, against a total of 135.5."
+   ],
+   "seg": "game",
+   "sel": "hi",
+   "sport": "ncaab",
+   "start": "2026-12-31T18:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "ncaab|401911960|1h|ats|home": {
+   "against": 0,
+   "agree": 5,
+   "align": "Mixed",
+   "away": "southern-miss-golden-eagles",
+   "close": {
+    "line": -3.5,
+    "price": -110
+   },
+   "clv": -0.0216,
+   "clv_line": 0.0,
+   "date": "2026-12-31",
+   "evidence": [
+    "E1",
+    "E3",
+    "E1",
+    "E3",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "401911960",
+   "home": "georgia-state-panthers",
+   "id": "ncaab|401911960|1h|ats|home",
+   "line": -3.5,
+   "lines": [
+    "USM 1H ats, season badge 23% (3-10) +5.55u",
+    "USM 1H ats, Last 10 20% (2-8) +4.81u",
+    "GAST 1H ats, leans W 9 of 13"
+   ],
+   "mkt": "ats",
+   "net": 6,
+   "other": null,
+   "pick": "GAST 1H Spread -3.5",
+   "posted": "2026-12-31T11:14Z",
+   "price": -120,
+   "says": [
+    "USM has covered the 1st-half spread in just 3 of 13 this season (23%).",
+    "GAST has covered the 1st-half spread in 9 of 13 this season.",
+    "Matchup: GAST usually covers the 1st half and USM usually doesn't (Mismatch).",
+    "USM has covered the 1st-half spread in just 2 of its last 10 (20%).",
+    "GAST has covered the 1st-half spread in 7 of its last 10 (70%)."
+   ],
+   "seg": "1h",
+   "sel": "home",
+   "sport": "ncaab",
+   "start": "2026-12-31T18:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Hot"
+   ],
+   "tier": "A"
+  },
+  "ncaab|401911960|1h|total|hi": {
+   "against": 0,
+   "agree": 6,
+   "align": "Mixed",
+   "away": "southern-miss-golden-eagles",
+   "close": {
+    "line": 69.5,
+    "price": -105
+   },
+   "clv": -0.0227,
+   "clv_line": 0.0,
+   "date": "2026-12-31",
+   "evidence": [
+    "E5",
+    "E1",
+    "E3",
+    "E1",
+    "E2",
+    "E8"
+   ],
+   "evidence_against": [],
+   "for": 7,
+   "game": "401911960",
+   "home": "georgia-state-panthers",
+   "id": "ncaab|401911960|1h|total|hi",
+   "line": 69.5,
+   "lines": [
+    "League: Over: conference games 56% (127-100) +15.94u",
+    "USM 1H total, leans O 9 of 13",
+    "USM 1H total, Last 10 70% (7-3) +3.09u"
+   ],
+   "mkt": "total",
+   "net": 7,
+   "other": null,
+   "pick": "1H Over 69.5",
+   "posted": "2026-12-31T11:14Z",
+   "price": -115,
+   "says": [
+    "League trend: conference games have gone Over, 127-100 (56%) this season.",
+    "USM has gone Over in the 1st half in 9 of 13 this season.",
+    "GAST has gone Over in the 1st half in 8 of 13 this season.",
+    "Matchup: both teams lean Over in the 1st half (Fireworks).",
+    "USM has gone Over in the 1st half in 7 of its last 10 (70%).",
+    "Season scoring averages project 72.7 in the 1st half, against a total of 69.5."
+   ],
+   "seg": "1h",
+   "sel": "hi",
+   "sport": "ncaab",
+   "start": "2026-12-31T18:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Hot"
+   ],
+   "tier": "A"
   },
   "ncaab|401912218|1h|ats|away": {
    "against": 0,
