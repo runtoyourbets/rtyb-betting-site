@@ -103,6 +103,23 @@ class PowerRatingsTest(unittest.TestCase):
                     self.assertNotIn(gone, body)
                 self.assertNotIn('RTYB', body.split('<script')[0])
 
+    def test_every_pro_team_and_the_college_top_25(self):
+        """Chris, Dec 31: pros show every team on a computer; college 25, then 10 more, with a conference and a search; 10 games."""
+        import re
+        import power_ratings as P
+        for key in P.KEYS:
+            doc = P.load(key)
+            if not doc:
+                continue
+            page = P.sport_page(key, doc, '../../')
+            for tab in re.findall(r'<table class="pwr-tab.*?</table>', page, re.S):
+                body = tab.split('<tbody>')[1]
+                shown = len(re.findall(r'<tr(?! hidden)[^>]*><td class="pwr-n">', body))
+                n = len(doc['now']['teams'])
+                self.assertEqual(shown, 25 if key.startswith('ncaa') else n, key)
+            self.assertEqual('data-pwr-conf' in page, key.startswith('ncaa'), key)
+            self.assertEqual('data-pwr-ten' in page, key.startswith('ncaa'), key)
+
     def test_the_sport_page(self):
         for k in P.KEYS:
             doc = P.load(k)

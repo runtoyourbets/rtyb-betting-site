@@ -385,34 +385,62 @@ def updated(doc):
     return f'Through games of {d.strftime("%A, %b")} {d.day}. Updated every day.'
 
 
-def fits(key, doc, total):
-    """How many teams the table opens with on a computer: as tall as the cards beside it, so neither side sits empty."""
-    n = min(len(slate(key, doc)[1]), GAMES)
-    return max(15, min(total, round(((n * 35 + 340 if n else 0) + MOVES * 41 + 165) / 43.5) - 1))
+def opens(key, total):
+    """How many teams the table opens with on a computer (Chris, Dec 31): every one in the pros; college the top 25, then 10 more a tap."""
+    return min(total, TOP) if key in sports.COLLEGE else total
 
 
-GAMES, MOVES = 16, 10   # rows a side card opens with
+GAMES, MOVES = 10, 10   # rows a side card opens with (Chris, Dec 31: 10 games, then Show all)
+TOP, STEP = 25, 10
 
 
-def table(kind, heads, rows, n, top):
+def table(kind, heads, rows, n, top, col=False):
+    """col: college, where the page's script keeps the count, the conference and the search."""
     th = ''.join(f'<th scope="col"{c}>{h}</th>' for h, c in heads)
-    return (f'<div class="st-card pwr-card"><table class="pwr-tab pwr-{kind}"><thead><tr>{th}</tr></thead><tbody>{rows}</tbody></table></div>'
-            + (f'<button type="button" class="seg-btn pwr-all{" pwr-pho" if top >= n else ""}" data-pwr-all data-top="{top}">Show all teams</button>' if n > 10 else ''))
+    return (f'<div class="st-card pwr-card"><table class="pwr-tab pwr-{kind}"{" data-pwr-col" if col else ""}><thead><tr>{th}</tr></thead><tbody>{rows}</tbody></table></div>'
+            + (f'<p class="pwr-none" data-pwr-none hidden>No team matches that.</p><button type="button" class="seg-btn pwr-all" data-pwr-ten>Show {STEP} more</button>' if col else '')
+            + (f'<button type="button" class="seg-btn pwr-all{" pwr-pho" if top >= n else ""}" data-pwr-all data-top="{top}">Show all teams</button>' if n > 10 and not col else ''))
+
+
+def find_attrs(key, sp, t):
+    """College rows carry their conference and names, for the dropdown and the search."""
+    if key not in sports.COLLEGE:
+        return ''
+    import line_moves
+    x = sp.team(t)
+    c = x.get('conference') or ''
+    tm = ' '.join(str(x.get(k) or '') for k in ('short', 'name', 'code')).lower()
+    return f' data-cf="|{"g:p" if line_moves.is_power(key, c) else "g:m"}|{esc(line_moves.conf_short(c))}|" data-tm="{esc(tm)}"'
+
+
+def finder(key, doc, sp):
+    """College: pick a conference or search a team (Chris, Dec 31). It drives both tables; a team keeps its national rank."""
+    if key not in sports.COLLEGE:
+        return ''
+    import conferences, line_moves
+    cs = {line_moves.conf_short(sp.team(t).get('conference') or '') for t in doc['now']['teams']} - {''}
+    power = [c for c in (line_moves.conf_short(x) for x in conferences.POWER.get(key, [])) if c in cs]
+    pw, mid = conferences.GROUPS[key]
+    og = lambda lab, xs: (f'<optgroup label="{esc(lab)}">' + ''.join(f'<option value="{esc(c)}">{esc(c)}</option>' for c in xs) + '</optgroup>') if xs else ''
+    return ('<div class="lm-filt"><select class="conf-select" data-pwr-conf aria-label="Conference">'
+            f'<option value="">All conferences</option><option value="g:p">{esc(pw)}</option><option value="g:m">{esc(mid)}</option>'
+            + og(pw, power) + og(mid, sorted(c for c in cs if c not in power)) + '</select>'
+            '<input type="search" class="lm-q" data-pwr-q placeholder="Find a team" aria-label="Find a team" autocomplete="off"></div>')
 
 
 def board(key, doc, sp, root):
     T, W, end = doc['now']['teams'], doc['week'], over(doc)
-    rows, top = '', fits(key, doc, len(T))
+    rows, top = '', opens(key, len(T))
     for i, t in enumerate(sorted(T, key=lambda t: -T[t]['power']), 1):
         x = T[t]
         q = chance(key, round(x['power'], 1))
         ch = round(x['power'] - W[t]['power'], 1) + 0.0 if t in W else 0.0
         tone = ' pwr-up' if ch >= 0.5 else ' pwr-dn' if ch <= -0.5 else ''
-        rows += (f'<tr{" hidden" if i > top else ""}><td class="pwr-n">{i}</td><th scope="row">{cell(sp, t, root)}</th><td class="pwr-p">{r100(x["power"])}</td>'
+        rows += (f'<tr{" hidden" if i > top else ""}{find_attrs(key, sp, t)}><td class="pwr-n">{i}</td><th scope="row">{cell(sp, t, root)}</th><td class="pwr-p">{r100(x["power"])}</td>'
                  + (f'<td data-l="Win">{pc(q)}</td><td data-l="Price">{fair(q)}</td><td data-l="Total">{sgn(x["total"])}</td>' if is_ml(key) else
                     f'<td data-l="Offense">{r100(x["off"])}</td><td data-l="Defense">{r100(x["def"])}</td><td data-l="Total">{sgn(x["total"])}</td>')
                  + ('' if end else f'<td data-l="This week" class="pwr-w{tone}">{sgn(ch)}</td>') + '</tr>')
-    return table('sp', [(h, '') for h in ('#', 'Team', 'Power') + (('Chance to win', 'Projected price') if is_ml(key) else ('Offense', 'Defense')) + ('Total',) + (() if end else ('This week',))], rows, len(T), top)
+    return table('sp', [(h, '') for h in ('#', 'Team', 'Power') + (('Chance to win', 'Projected price') if is_ml(key) else ('Offense', 'Defense')) + ('Total',) + (() if end else ('This week',))], rows, len(T), top, key in sports.COLLEGE)
 
 
 def totals_board(key, doc, sp, root):
@@ -420,18 +448,18 @@ def totals_board(key, doc, sp, root):
     Dec 30: "I don't understand those columns at all" (books early, books now, really played): now the points, what its games
     really average and its Over-Under record, all one size."""
     T = doc['now']['teams']
-    rows, top = '', fits(key, doc, len(T))
+    rows, top = '', opens(key, len(T))
     for i, t in enumerate(sorted(T, key=lambda t: -T[t]['total']), 1):
         x = T[t]
         o, u, p, _l, real = ou(doc, t)
         side, a, b = ('Even', o, u) if o == u else ('Over', o, u) if o > u else ('Under', u, o)
-        rows += (f'<tr{" hidden" if i > top else ""}><td class="pwr-n">{i}</td><th scope="row">{cell(sp, t, root)}</th>'
+        rows += (f'<tr{" hidden" if i > top else ""}{find_attrs(key, sp, t)}><td class="pwr-n">{i}</td><th scope="row">{cell(sp, t, root)}</th>'
                  f'<td class="pwr-p {"pwr-ov" if x["total"] > 0 else "pwr-un"}">{sgn(x["total"])}</td>'
                  f'<td data-l="Game average">{real:.1f}</td>'
                  f'<td data-l="Over-Under" class="pwr-r"><span class="nw">{side} {rec(a, b, p)}</span></td></tr>')
     sw = ('<div class="seg-toggle pwr-flip" role="group" aria-label="Sort"><button type="button" class="seg-btn" data-pwr-f="add" aria-pressed="true">High scoring first</button>'
           '<button type="button" class="seg-btn" data-pwr-f="off" aria-pressed="false">Low scoring first</button></div>')
-    return sw + table('to', [('#', ''), ('Team', ''), ('Goals added' if is_ml(key) else 'Points added', ''), ('Game average', ''), ('Over-Under', '')], rows, len(T), top)
+    return sw + table('to', [('#', ''), ('Team', ''), ('Goals added' if is_ml(key) else 'Points added', ''), ('Game average', ''), ('Over-Under', '')], rows, len(T), top, key in sports.COLLEGE)
 
 
 def slate(key, doc):
@@ -603,9 +631,13 @@ def example(key, doc, sp):
         q = chance(key, p['gap'])
         if not 0.55 <= max(q, 1 - q) <= 0.85 or (q > 0.5) != (b > 0.5):
             continue
-        if best is None or abs(q - b) < best[0]:
+        off = abs(q - b)
+        if key in sports.COLLEGE:   # the best teams' game among the ones we're close on (Chris, Dec 31: "Why is Charlotte -146?")
+            R = doc['now']['teams']
+            off = (off > 0.03, -sum(R[t]['power'] for t in (g['away'], g['home']) if t in R) if off <= 0.03 else off)
+        if best is None or off < best[0]:
             m = g['fo']['game']['ml']
-            best = (abs(q - b), g['away'], g['home'], p, (m['away'], m['home']), bool(g.get('neutral')))
+            best = (off, g['away'], g['home'], p, (m['away'], m['home']), bool(g.get('neutral')))
     if best:
         return best[1:]
     T = doc['now']['teams']
@@ -729,8 +761,8 @@ def sport_page(key, doc, root):
            else f'100 is the baseline. The gap between two teams is the point spread on a neutral {cw}.')
     return (f'<div class="bb-hub tv-page fu-page pwr-page" data-pwr><header class="fu-top"><h1 class="pv-h1 bb-hub-h1">{lab} Power Ratings</h1>'
             f'<p class="ix-sub bb-hub-sub">{sub}</p></header>'
-            f'<div class="seg-toggle pwr-tabs" role="group" aria-label="View"><button type="button" class="seg-btn" data-pwr-v="spread" aria-pressed="true">{"Moneyline" if is_ml(key) else "Spread"}</button>'
-            f'<button type="button" class="seg-btn" data-pwr-v="totals" aria-pressed="false">Totals</button></div>'
+            f'<div class="pwr-bar"><div class="seg-toggle pwr-tabs" role="group" aria-label="View"><button type="button" class="seg-btn" data-pwr-v="spread" aria-pressed="true">{"Moneyline" if is_ml(key) else "Spread"}</button>'
+            f'<button type="button" class="seg-btn" data-pwr-v="totals" aria-pressed="false">Totals</button></div>{finder(key, doc, sp)}</div>'
             f'{pane("spread", board(key, doc, sp, root), False)}{pane("totals", totals_board(key, doc, sp, root), True)}'
             f'<div data-pwr-p="spread">{lesson(key, doc, sp, root)}</div>'
             f'<div class="pwr-words"><div><div data-pwr-p="spread">{best(key, doc, sp)}</div><div data-pwr-p="totals" hidden>{over_under(key, doc, sp)}</div>{words(key, doc, sp, root)}</div>'

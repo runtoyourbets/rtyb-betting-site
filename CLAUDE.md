@@ -764,6 +764,10 @@ add up; never "split the middle"). One home edge a league (a team's own made it 
   game at each building, how long it goes. In the Betting Tools row, the hub, the three futures pages (futures_pages.series_pill), the ratings pages'
   Keep going, site map, llms.txt. Checked on 51 real NBA / WNBA series (favorites said 75% / 67%, won 70% / 71%); 2026 Finals ours -195, books -205;
   none of it on the page. MLB and College Baseball join when they have ratings (the World Series is 2-3-2, the Wild Card all at one park).
+- Table lengths (Chris, Dec 31): pro sports show every team on a computer (phones 10, then Show all teams). College opens on the top 25 (phones 10), then
+  10 more a tap, with a conference dropdown and Find a team that drive both the Spread and Totals tables (power_ratings.finder, data-pwr-col); a picked
+  conference shows all its teams with their national rank. The day's games: 10, then Show all. College's "Why is ...?" card uses the best teams' game
+  among the ones we're close to the books on.
 - Next: 1Q / 1H Premium pages (the RTYB Edge), notes in admin, "where the books got it right and wrong" in each Season in Review (Chris, Dec 29), the Edge as an info icon in the Analytical persona (never picks or
   counts toward Stacked until it proves itself), last season's final rating as the start of a season.
 

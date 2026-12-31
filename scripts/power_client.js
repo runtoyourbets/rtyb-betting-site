@@ -28,7 +28,26 @@
       all('[data-pwr-v]', page).forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-pwr-v') === v)); });
       all('[data-pwr-p]', page).forEach(function (p) { p.hidden = p.getAttribute('data-pwr-p') !== v; });
     };
+    // college: the conference, the search and 25 rows, then 10 more, on both tables (Chris, Dec 31)
+    var cols = all('[data-pwr-col]', page), cSel = $('[data-pwr-conf]', page), cQ = $('[data-pwr-q]', page);
+    var first = function () { return window.matchMedia && matchMedia('(max-width: 640px)').matches ? 10 : 25; };
+    var draw = function (tab) {
+      var cf = cSel ? cSel.value : '', q = cQ ? cQ.value.trim().toLowerCase() : '', main = tab.closest('.pwr-main');
+      var cap = cf && cf.slice(0, 2) !== 'g:' && !q ? 999 : tab._n || (tab._n = first()), hit = 0;
+      all('tbody tr', tab).forEach(function (r) {
+        var ok = (!cf || (r.getAttribute('data-cf') || '').indexOf('|' + cf + '|') > -1) && (!q || (r.getAttribute('data-tm') || '').indexOf(q) > -1);
+        if (ok) hit++;
+        r.hidden = !ok || hit > cap;
+      });
+      $('[data-pwr-ten]', main).hidden = hit <= cap; $('[data-pwr-none]', main).hidden = hit > 0;
+    };
+    var redraw = function () { cols.forEach(function (t) { t._n = first(); draw(t); }); };
+    cols.forEach(function (t) { t.classList.add('pwr-open'); draw(t); });
+    if (cSel) cSel.addEventListener('change', redraw);
+    if (cQ) cQ.addEventListener('input', redraw);
     page.addEventListener('click', function (e) {
+      var ten = e.target.closest('[data-pwr-ten]');
+      if (ten) { var ct = $('.pwr-tab', ten.closest('.pwr-main')); ct._n += 10; draw(ct); return; }
       var b = e.target.closest('[data-pwr-v]'), m = e.target.closest('[data-pwr-all]'), w = e.target.closest('[data-pwr-rows]'), u = e.target.closest('[data-pwr-ud]'), f = e.target.closest('[data-pwr-f]'), pane, tab, rows;
       if (b) {
         show(b.getAttribute('data-pwr-v'));
@@ -54,6 +73,7 @@
         rows.forEach(function (r, i) {
           r.parentNode.appendChild(r); $('.pwr-n', r).textContent = i + 1; r.hidden = !tab.classList.contains('pwr-open') && i >= top;
         });
+        if (tab.hasAttribute('data-pwr-col')) draw(tab);
       }
     });
     if (location.hash === '#totals') show('totals');
