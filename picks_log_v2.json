@@ -13519,13 +13519,14 @@
    "sel": "away",
    "sport": "nba",
    "start": "2026-12-31T00:30Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Plus",
     "Rider",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nba|401910222|1q|total|lo": {
    "against": 0,
@@ -13578,14 +13579,15 @@
    "sel": "lo",
    "sport": "nba",
    "start": "2026-12-31T01:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Hot",
     "Tired",
     "Road Weary"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.885
   },
   "nba|401910225|1h|ats|away": {
    "against": 0,
@@ -28712,13 +28714,14 @@
    "sel": "lo",
    "sport": "ncaab",
    "start": "2026-12-31T01:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Rider",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.8696
   },
   "ncaab|401920910|1h|ats|away": {
    "against": 0,
@@ -32907,13 +32910,14 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-31T01:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Over",
     "Hot",
     "Road Weary"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "ncaab|401922265|1h|total|hi": {
    "against": 0,
@@ -38309,12 +38313,13 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-31T01:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.8696
   },
   "ncaab|401927343|game|total|lo": {
    "against": 1,
@@ -38798,13 +38803,14 @@
    "sel": "home",
    "sport": "ncaab",
    "start": "2026-12-31T01:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.8333
   },
   "ncaab|401928362|game|total|hi": {
    "against": 0,
@@ -64068,12 +64074,13 @@
    "sel": "tie",
    "sport": "nhl",
    "start": "2026-12-31T00:30:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Plus",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nhl|2026020640|1p|total|hi": {
    "against": 0,
