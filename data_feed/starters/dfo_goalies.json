@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-31T03:34Z",
+ "fetched": "2026-12-31T04:14Z",
  "days": {
   "2026-12-30": [
    {
@@ -180,9 +180,9 @@
     "start": "2026-12-31T23:00:00.000Z",
     "ag": {
      "name": "Scott Wedgewood",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Wedgewood will start the Winter Classic on Thursday.",
+     "src": "Aarif Deen"
     },
     "hg": {
      "name": "Karel Vejmelka",
