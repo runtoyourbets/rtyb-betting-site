@@ -267,7 +267,7 @@
    },
    {
     "label": "NBA · Denver Nuggets at Minnesota Timberwolves · 4:00 PM ET",
-    "trends": 17,
+    "trends": 16,
     "value": "nba:401910230"
    },
    {
@@ -392,7 +392,7 @@
    },
    {
     "label": "NBA · Miami Heat at Oklahoma City Thunder · 8:00 PM ET",
-    "trends": 14,
+    "trends": 15,
     "value": "nba:401910233"
    },
    {
@@ -422,12 +422,12 @@
    },
    {
     "label": "NHL · New York Rangers at Dallas Stars · 9:00 PM ET",
-    "trends": 8,
+    "trends": 9,
     "value": "nhl:2026020649"
    },
    {
     "label": "NBA · New York Knicks at Phoenix Suns · 9:00 PM ET",
-    "trends": 11,
+    "trends": 10,
     "value": "nba:401910234"
    },
    {
@@ -483,7 +483,7 @@
    },
    {
     "label": "Denver Nuggets at Minnesota Timberwolves · 4:00 PM ET",
-    "trends": 17,
+    "trends": 16,
     "value": "nba:401910230"
    },
    {
@@ -498,12 +498,12 @@
    },
    {
     "label": "Miami Heat at Oklahoma City Thunder · 8:00 PM ET",
-    "trends": 14,
+    "trends": 15,
     "value": "nba:401910233"
    },
    {
     "label": "New York Knicks at Phoenix Suns · 9:00 PM ET",
-    "trends": 11,
+    "trends": 10,
     "value": "nba:401910234"
    }
   ],
@@ -1062,7 +1062,7 @@
    },
    {
     "label": "New York Rangers at Dallas Stars · 9:00 PM ET",
-    "trends": 8,
+    "trends": 9,
     "value": "nhl:2026020649"
    }
   ],
