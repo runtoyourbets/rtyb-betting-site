@@ -1757,7 +1757,7 @@ async function halftimeScan(env) {
 // ---- The bets, recapped (Chris, Dec 31: "a recap each night of the bets and first thing in the morning too... yesterday,
 // last 3 days") ---- Every bet the bot sent, graded by the refresh (second_half/halftime_results.json). Night: once the
 // day's games are over and graded, or 12:30 AM ET with what's in so far. Morning: 6:45 AM ET, yesterday in full. Each
-// goes once (the private repo's halftime/recap.json), to config/telegram.json recap_chat (Chris's own chat).
+// goes once (the private repo's halftime/recap.json), to config/telegram.json recap_chat (Chris's own chat); the morning one to the plays group too.
 // recap:start
 function rcDay(day, n) { const d = new Date(`${day}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
 function rcName(day) { return new Date(`${day}T12:00:00Z`).toLocaleDateString("en-US", { timeZone: "UTC", weekday: "short", month: "short", day: "numeric" }); }
@@ -1831,7 +1831,9 @@ async function betsRecap(env) {
   const names = { nba: "NBA", ncaab: "NCAAB", nfl: "NFL", ncaaf: "NCAAF", wnba: "WNBA", nhl: "NHL" };
   sent[due.kind] = due.day;
   await premiumPut(env, "halftime/recap.json", sent, r.sha, `Bets recap ${due.kind} ${due.day}`);   // saved first: a second run at the same moment fails here, so it never goes twice
-  await tgSend(env, rcText(all, due.day, night, names), "recap");
+  const text = rcText(all, due.day, night, names);
+  await tgSend(env, text, "recap");
+  if (!night) await tgSend(env, text, "plays");   // the group gets the morning one only (Chris, Dec 31)
 }
 
 // ---- Supabase backups (Chris, Dec 20): Supabase's free plan keeps no backups, so once a day the Worker saves every
