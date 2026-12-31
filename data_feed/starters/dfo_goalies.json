@@ -1,24 +1,7 @@
 {
- "fetched": "2026-12-31T21:36Z",
+ "fetched": "2026-12-31T22:03Z",
  "days": {
   "2026-12-31": [
-   {
-    "away": "PIT",
-    "home": "OTT",
-    "start": "2026-12-31T19:00:00.000Z",
-    "ag": {
-     "name": "Arturs Silovs",
-     "status": "confirmed",
-     "news": "Silovs will start in Ottawa on Thursday.",
-     "src": "Josh Getzoff"
-    },
-    "hg": {
-     "name": "Linus Ullmark",
-     "status": "confirmed",
-     "news": "Ullmark will start Thursday vs. Pittsburgh.",
-     "src": "Bruce Garrioch"
-    }
-   },
    {
     "away": "MTL",
     "home": "TB",
@@ -51,6 +34,23 @@
      "status": "confirmed",
      "news": "Postava will start vs. Carolina on Thursday.",
      "src": "Michael Whitaker"
+    }
+   },
+   {
+    "away": "PIT",
+    "home": "OTT",
+    "start": "2026-12-31T19:00:00.000Z",
+    "ag": {
+     "name": "Arturs Silovs",
+     "status": "confirmed",
+     "news": "Silovs will start in Ottawa on Thursday.",
+     "src": "Josh Getzoff"
+    },
+    "hg": {
+     "name": "Linus Ullmark",
+     "status": "confirmed",
+     "news": "Ullmark will start Thursday vs. Pittsburgh.",
+     "src": "Bruce Garrioch"
     }
    },
    {
