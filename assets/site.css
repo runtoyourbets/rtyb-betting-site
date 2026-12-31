@@ -5216,7 +5216,9 @@
   @media (min-width: 700px) { .pwr-hub { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (min-width: 1100px) { .pwr-hub { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   .pwr-hub .gd-pills { margin-top: 12px; }
-  @media (min-width: 700px) { .pwr-hub .pwr-wide { grid-column: 1 / -1; } }
+  /* the words fill the rest of the last row: beside an odd card out, else a row of their own */
+  @media (min-width: 700px) and (max-width: 1099px) { .pwr-hub .pwr-wide:nth-child(odd) { grid-column: 1 / -1; } }
+  @media (min-width: 1100px) { .pwr-hub .pwr-wide { grid-column: 1 / -1; } .pwr-hub .pwr-wide:nth-child(3n + 2) { grid-column: 2 / -1; } }
   .pwr-opt { flex-wrap: wrap; } .pwr-box .pwr-opt .seg-toggle { margin: 0; } .pwr-opt .seg-btn { min-height: 40px; }
   .pwr-ser th, .pwr-ser td { width: 20%; } .pwr-half + .gd-pills { margin-top: 16px; }
   @media (max-width: 640px) { .pwr-stp:has(select) { flex-wrap: wrap; } .pwr-stp:has(select) .pwr-sl { flex: 1 1 calc(100% - 60px); } .pwr-stp:has(select) .pwr-st { margin-left: 50px; } }

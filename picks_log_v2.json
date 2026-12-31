@@ -16293,12 +16293,13 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-31T19:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.9091
   },
   "ncaab|401905603|1h|ats|home": {
    "against": 0,
@@ -21374,6 +21375,65 @@
    ],
    "tier": "A",
    "units": -1.0
+  },
+  "ncaab|401911547|game|total|hi": {
+   "against": 0,
+   "agree": 7,
+   "align": "Mixed",
+   "away": "southeast-missouri-state-redhawks",
+   "close": {
+    "line": 139.5,
+    "price": -106
+   },
+   "clv": -0.0092,
+   "clv_line": -2.0,
+   "date": "2026-12-31",
+   "evidence": [
+    "E1",
+    "E5",
+    "E3",
+    "E6",
+    "E1",
+    "E2",
+    "E8"
+   ],
+   "evidence_against": [],
+   "for": 9,
+   "game": "401911547",
+   "home": "eastern-illinois-panthers",
+   "id": "ncaab|401911547|game|total|hi",
+   "line": 141.5,
+   "lines": [
+    "SEMO GAME total, season badge 82% (9-2) +6.31u",
+    "League: Over: conference games 58% (131-96) +26.05u",
+    "SEMO GAME total, Last 10 80% (8-2) +5.40u"
+   ],
+   "mkt": "total",
+   "net": 9,
+   "other": null,
+   "pick": "Game Over 141.5",
+   "posted": "2026-12-31T11:14Z",
+   "price": -110,
+   "says": [
+    "SEMO has gone Over in 9 of 11 this season (82%).",
+    "League trend: conference games have gone Over, 131-96 (58%) this season.",
+    "EIU has gone Over in 8 of 12 this season.",
+    "Matchup: both teams lean Over (Fireworks).",
+    "SEMO has gone Over in 8 of its last 10 (80%).",
+    "SEMO has gone Over in 7 of 8 on the road.",
+    "Season scoring averages project 151.5, against a total of 139.5."
+   ],
+   "seg": "game",
+   "sel": "hi",
+   "sport": "ncaab",
+   "start": "2026-12-31T21:30Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Hot",
+    "Road Weary"
+   ],
+   "tier": "A"
   },
   "ncaab|401911563|1h|ats|away": {
    "against": 0,
@@ -65827,13 +65887,14 @@
    "sel": "hi",
    "sport": "nhl",
    "start": "2026-12-31T19:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Rider",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.7692
   },
   "nhl|2026020642|game|ml|home": {
    "against": 1,
@@ -65883,12 +65944,13 @@
    "sel": "home",
    "sport": "nhl",
    "start": "2026-12-31T19:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.5051
   },
   "nhl|2026020643|1p|ml3|tie": {
    "against": 0,
@@ -66152,13 +66214,14 @@
    "sel": "hi",
    "sport": "nhl",
    "start": "2026-12-31T19:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Rider",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.7143
   },
   "nhl|2026020646|1p|btts|lo": {
    "against": 0,
