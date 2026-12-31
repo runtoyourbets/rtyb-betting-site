@@ -412,7 +412,7 @@ def board(key, doc, sp, root):
                  + (f'<td data-l="Win">{pc(q)}</td><td data-l="Price">{fair(q)}</td><td data-l="Total">{sgn(x["total"])}</td>' if is_ml(key) else
                     f'<td data-l="Offense">{r100(x["off"])}</td><td data-l="Defense">{r100(x["def"])}</td><td data-l="Total">{sgn(x["total"])}</td>')
                  + ('' if end else f'<td data-l="This week" class="pwr-w{tone}">{sgn(ch)}</td>') + '</tr>')
-    return table('sp', [(h, '') for h in ('#', 'Team', 'Power') + (('Chance to win', 'Fair price') if is_ml(key) else ('Offense', 'Defense')) + ('Total',) + (() if end else ('This week',))], rows, len(T), top)
+    return table('sp', [(h, '') for h in ('#', 'Team', 'Power') + (('Chance to win', 'Projected price') if is_ml(key) else ('Offense', 'Defense')) + ('Total',) + (() if end else ('This week',))], rows, len(T), top)
 
 
 def totals_board(key, doc, sp, root):
@@ -493,16 +493,12 @@ def tonight(key, doc, sp, root, totals=False):
         return ''
     more = f'<button type="button" class="seg-btn pwr-all" data-pwr-rows>Show all {n} games</button>' if n > GAMES else ''
     if totals:
-        say = '<b>Ours</b> is the total our ratings come up with. <b>Books</b> is the total they posted.'
+        say = '<b>Ours</b> is the projected total from our ratings. <b>Books</b> is the total they posted.'
     elif is_ml(key):
-        w, l = CFG[key]['gap']
-        say = (f'<b>Ours</b> is the fair moneyline from our ratings, with nobody&rsquo;s cut in it. <b>Books</b> is the best price posted.</p><p><b>Is a gap an edge?</b> No. When our chance to win was 5 or more '
-               f'points off the books, our side went <span class="nw">{round(100 * w / (w + l))}% ({w}-{l})</span> since 2024 and lost money. We don&rsquo;t rate tonight&rsquo;s goalie, so check who is starting first.')
+        say = ('<b>Ours</b> is the projected moneyline from our ratings, with nobody&rsquo;s cut in it. <b>Books</b> is the best price posted.</p><p>We don&rsquo;t rate tonight&rsquo;s goalie. '
+               'If we&rsquo;re far apart, check who is starting first.')
     else:
-        w, l = CFG[key]['gap']
-        pc = round(100 * w / (w + l))
-        say = (f'<b>Ours</b> is the spread our ratings come up with. <b>Books</b> is the spread they posted.</p><p><b>Is a gap an edge?</b> Not by itself. When we were 3 or more points off the books, '
-               f'our side covered <span class="nw">{pc}% ({w}-{l})</span> over three seasons. {"That is a coin flip" if pc <= 51 else "That is about what it takes to break even"}, so find out why there is a gap before you bet it.')
+        say = ('<b>Ours</b> is the projected spread from our ratings. <b>Books</b> is the spread they posted.</p><p>If we&rsquo;re far apart, find out why first. It&rsquo;s usually an injury or rest.')
         if key == 'ncaaf' and head and doc['today'].month in (12, 1):
             say += ' In bowl games, it is often players sitting out.'
     word = 'totals' if totals else 'moneylines' if is_ml(key) else 'spreads'
@@ -633,7 +629,7 @@ def lesson(key, doc, sp, root):
     tr = lambda n, v, c='': f'<tr{c}><th scope="row">{n}</th><td>{v}</td></tr>'
     rows = (tr(f'{F} rating', f'{r(fav):.1f}') + tr(f'{D} rating', f'{r(dog):.1f}') + tr('The gap', sgn(r(fav) - r(dog)))
             + ('' if neutral else tr(f'Home {ic} edge for {"the " if key not in sports.COLLEGE else ""}{esc(nick(sp, h))}', sgn(p['e'] * k)))
-            + tr(f'{F} by' if not is_ml(key) else 'Total gap', f'{abs(p["gap"]):.1f}', ' class="pwr-res"') + tr('Chance to win', f'{100 * q:.1f}%') + tr('Fair moneyline', fair(q), ' class="pwr-res"')
+            + tr(f'{F} by' if not is_ml(key) else 'Total gap', f'{abs(p["gap"]):.1f}', ' class="pwr-res"') + tr('Chance to win', f'{100 * q:.1f}%') + tr('Projected moneyline', fair(q), ' class="pwr-res"')
             + (tr('Books&rsquo; price', f'{price:+d}') if price else ''))
     cut = ''
     if price:
@@ -674,20 +670,16 @@ def over_under(key, doc, sp):
 def words(key, doc, sp, root):
     lab = label(key)
     if is_ml(key):
-        x, y = CFG[key]['said']
         return (f'<section class="fu-about">'
                 f'<h2>How we make these ratings</h2><p>Hockey is priced on the moneyline, so that&rsquo;s where we start. Most of a team&rsquo;s rating is how good the books think it is, from the moneylines they post with their cut taken out. '
                 f'The rest is how good it&rsquo;s really been, from the final scores and who it played. An overtime win counts as one goal, and recent games count more.</p>'
-                f'<p>We tested it on three seasons. When our number gave a team a 60 to 65% chance, it won {x}% of the time. At 65 to 70%, it won {y}%. The closing price was still a little better than our number, '
-                f'so use the ratings to understand a price and not as a pick by themselves.</p>'
+                f'<p>Use them to understand a price, not as a pick by themselves.</p>'
                 f'<h2>Is this how the books do it?</h2><p>Not exactly, and they don&rsquo;t share their formula. But the steps are the same: rate both teams, turn the difference into a chance to win, turn the chance into a price and add a cut. '
                 f'Then goalies, injuries and the money that comes in move it from there.</p></section>')
-    ours, close = CFG[key]['miss']
     return (f'<section class="fu-about">'
             f'<h2>How we make these ratings</h2><p>Half of a team&rsquo;s rating is how good the books think they are, from the spreads they post. The other half is how good they&rsquo;ve really been, '
             f'from the final scores and who they played. Recent games count more, and a blowout only counts for so much.</p>'
-            f'<p>We tested it on past seasons. Our number missed the final margin by {ours} points a game on average, and the closing line missed by {close}. The closing line is still the better number, '
-            f'so use the ratings to understand a line and not as a pick by themselves.</p>'
+            f'<p>Use them to understand a line, not as a pick by themselves.</p>'
             f'<h2>Power ratings or power rankings?</h2><p>Power rankings put teams in order. Power ratings put a number on every team, so you can take two of them and get a point spread.</p>'
             f'</section>')
 
@@ -718,7 +710,7 @@ def qa(key, doc, sp):
              f'The home team gets about {doc["now"]["home"]:.1f} more.'),
             ('How do I turn a point spread into a moneyline?', f'Start with the chance to win. In {lab if key in sports.COLLEGE else "the " + lab}, a 7-point favorite wins about {pc(chance(key, 7))} of the time, and {pc(chance(key, 7))} is a fair price of about {fair(round(chance(key, 7), 2))}. The books charge a little more than that.'),
             (f'How often are the {lab} power ratings updated?', 'Every day. Last night&rsquo;s games are in by the morning, and the numbers hold still until the next day so you can compare them to the line.'.replace('&rsquo;', "'")),
-            ('Should I bet every game where the rating and the line disagree?', 'No. In our tests the closing line was still closer than our number. A big gap is a reason to look closer: check injuries and who is playing first.')]
+            ('Should I bet every game where the rating and the line disagree?', 'No. A big gap is a reason to look closer. Check injuries, rest and who is playing first.')]
 
 
 def sport_page(key, doc, root):
@@ -727,7 +719,7 @@ def sport_page(key, doc, root):
     sp = sport(key)
     lab, cw = label(key), CFG[key]['court']
     import futures_pages
-    vs = 'Chance to win and Fair price are against a 100 team on neutral ice.<br>' if is_ml(key) else ''
+    vs = 'Chance to win and Projected price are against a 100 team on neutral ice.<br>' if is_ml(key) else ''
     upd = f'<p class="fu-upd pwr-upd">{esc(updated(doc))}</p>'
     def pane(v, main, totals):
         return (f'<div data-pwr-p="{v}"{" hidden" if totals else ""}><div class="pwr-grid"><div class="pwr-main">{main}{upd if totals or not vs else upd.replace('pwr-upd">', 'pwr-upd">' + vs)}</div>'
@@ -829,8 +821,8 @@ def line_page(root):
     faq = [('How do I make my own betting line?', 'Start with a power rating for each team. Subtract one from the other, then give the home team its edge. That is your spread, and in hockey it is a chance to win. For the total, start with an average game and add what each team does to it.'),
            ('How does a spread turn into a moneyline?', 'Through the chance to win. A 7-point favorite in the NBA wins about 71% of the time, and 71 divided by 29 is a fair price of about -245. The books charge a little more than the fair price, and that is their cut.'),
            ('How much is an injury worth?', 'There is no set number. Move the rating by what you think the player is worth, and watch what it does to the line.'),
-           ('What do I do when my line is different from the books?', 'Find out why. It could be an injury, a back-to-back or a team the books see differently. In our tests the closing line was still closer than our ratings, so treat a gap as a question.')]
-    return (f'<div class="lr hp-sec" data-lr-root="{root}">{R.head("Make Your Own Line", "Pick two teams, move the ratings and see your spread, moneyline and total next to the books.")}'
+           ('What do I do when my line is different from the books?', 'Find out why. It could be an injury, a back-to-back or a team the books see differently. Treat a gap as a question, not a bet.')]
+    return (f'<div class="lr hp-sec" data-lr-root="{root}">{R.head("Make Your Own Line", "Pick two teams, move the ratings and see the projected spread, moneyline and total next to the books.")}'
             f'<div data-pwr-line>{R.inline("pwr-data", data)}<noscript>This tool needs JavaScript.</noscript></div>'
             f'<section class="lr-sec lr-text"><h2>How it works</h2><p>Both teams start at our power rating, where 100 is the baseline. The gap between them is the spread on a neutral court or field. That gap is also a chance to win, and the chance is what makes the moneyline.</p>'
             f'<p>Hockey has no point spread to start from, so its gap goes straight to the chance to win. In a close game, 1 point is about 1%. The puck line asks how often the favorite wins by 2 or more.</p>'

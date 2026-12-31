@@ -746,7 +746,7 @@ add up; never "split the middle"). One home edge a league (a team's own made it 
 - Dec 30 rebuild (Chris: "our spreads look too small... give it another run"): College Basketball, College Football and WNBA joined (WNBA: its final
   ratings until May). The old fit held teams back too hard (`hold` 2 -> 0.5, college basketball 0.25; blowout cap 20 -> 30 / 40): spreads ran
   23% to 39% short; a point here is now a point on the closing line (tested on 3 seasons a sport, CFG). A gap of 3+ points to the books is no
-  edge (NBA 526-536, NFL 88-92, College Basketball 875-782, College Football 318-291, WNBA 125-125): the page says so. The sport page: the table
+  edge (NBA 526-536, NFL 88-92, College Basketball 875-782, College Football 318-291, WNBA 125-125). The sport page: the table
   (one type size), beside it the day's spreads (Ours | Books) and Biggest movers (Open | Current, Up | Down pills, every team, the table's own
   number); under it the words and FAQ side by side. Totals: Points added, Game average, Over-Under. No "The books don't always get it
   right" section (two sentences instead), no How to read it box (RTYB 101 page key `power`). Index: cards read NBA / College Basketball, full
@@ -758,7 +758,7 @@ add up; never "split the middle"). One home edge a league (a team's own made it 
   11, NCAAB 11.5, NCAAF 14.25, WNBA 12; three seasons of closing spreads vs no-vig moneylines, about 1.4% off). Every sport's page has two cards
   (power_ratings.lesson): "Why are the Senators -195?" (the day's game we're closest to the books on: ratings, gap, home edge, chance, fair price,
   the books' cut) and the gap / spread to moneyline chart. Puck line: by_two, fitted on 3,134 games. Make Your Own Line shows the moneyline
-  everywhere, the puck line for the NHL. No edge: 5+ points off the books went 211-319, and the page says so. MLB and College Baseball next.
+  everywhere, the puck line for the NHL. No edge: 5+ points off the books went 211-319. The test records stay in CFG and here, never on the pages (Chris, Dec 31: "we don't need to show those records"); the numbers are called projected spread / moneyline / total. MLB and College Baseball next.
 - Next: Series Price (best of 3 / 5 / 7, home court, next to Sudden Death; NBA and NHL first; test it on real playoff series before it goes up), 1Q / 1H Premium pages (the RTYB Edge), notes in admin, "where the books got it right and wrong" in each Season in Review (Chris, Dec 29), the Edge as an info icon in the Analytical persona (never picks or
   counts toward Stacked until it proves itself), last season's final rating as the start of a season.
 

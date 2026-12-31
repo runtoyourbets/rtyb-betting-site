@@ -97,20 +97,20 @@
     if (g && g[10] != null) bm = 'The books: ' + (g[11] <= g[10] ? esc(H) + ' ' + px(g[11]) : esc(A) + ' ' + px(g[10]));
     if (d.ml) pl = 1 / (1 + Math.exp(-(d.puck[0] + d.puck[1] * Math.log(q / (1 - q)))));
     var box = function (n, v, sub) { return '<div class="lr-box"><span>' + n + '</span><b>' + v + '</b><span>' + sub + '</span></div>'; };
-    var money = box('Your moneyline', esc(fav) + ' ' + fair(q), bm);
-    $('[data-res]', tool).innerHTML = '<div class="lr-vs pwr-three">' + (d.ml ? money + box('The puck line', esc(fav) + ' -1.5<br>' + fair(pl), 'Wins by 2 or more ' + Math.round(100 * pl) + '%')
-      : box('Your spread', x ? esc(fav) + ' -' + x : 'Pick&rsquo;em', bs) + money)
-      + '<div class="lr-box"><span>The total</span><b>' + tot + '</b><span>' + bt + '</span></div></div>'
+    var money = box('Projected moneyline', esc(fav) + ' ' + fair(q), bm);
+    $('[data-res]', tool).innerHTML = '<div class="lr-vs pwr-three">' + (d.ml ? money + box('Projected puck line', esc(fav) + ' -1.5<br>' + fair(pl), 'Wins by 2 or more ' + Math.round(100 * pl) + '%')
+      : box('Projected spread', x ? esc(fav) + ' -' + x : 'Pick&rsquo;em', bs) + money)
+      + '<div class="lr-box"><span>Projected total</span><b>' + tot + '</b><span>' + bt + '</span></div></div>'
       + '<div class="st-card pwr-box"><h2>How we got there</h2><table class="pwr-mini"><tbody>'
       + '<tr><th scope="row">' + esc(H) + ' minus ' + esc(A) + '</th><td>' + sg(S.rh - S.ra) + '</td></tr>'
       + '<tr><th scope="row">Home ' + d.edge + ' edge for ' + (/^ncaa/.test(S.k) ? '' : 'the ') + esc(H) + '</th><td>' + sg(S.e) + '</td></tr>'
       + '<tr class="pwr-res"><th scope="row">' + (d.ml ? 'Total gap' : m ? esc(fav) + ' by' : 'Even') + '</th><td>' + Math.abs(m).toFixed(1) + '</td></tr>'
       + '<tr><th scope="row">' + esc(fav) + ' chance to win</th><td>' + (100 * q).toFixed(1) + '%</td></tr>'
-      + '<tr class="pwr-res"><th scope="row">Fair moneyline</th><td>' + fair(q) + '</td></tr>'
+      + '<tr class="pwr-res"><th scope="row">Projected moneyline</th><td>' + fair(q) + '</td></tr>'
       + '<tr><th scope="row">Average game</th><td>' + S.avg.toFixed(1) + '</td></tr>'
       + '<tr><th scope="row">' + esc(A) + '</th><td>' + sg(S.ta) + '</td></tr><tr><th scope="row">' + esc(H) + '</th><td>' + sg(S.th) + '</td></tr>'
       + '<tr class="pwr-res"><th scope="row">Total</th><td>' + r1(S.avg + S.ta + S.th).toFixed(1) + '</td></tr></tbody></table>'
-      + '<p>' + (d.ml ? 'We don&rsquo;t rate tonight&rsquo;s goalie. If a backup is in, take some points off that team.' : 'We round the spread and the total to the nearest half point.') + ' The fair moneyline has no cut in it, so the books&rsquo; favorite usually costs a little more.</p></div>';
+      + '<p>' + (d.ml ? 'We don&rsquo;t rate tonight&rsquo;s goalie. If a backup is in, take some points off that team.' : 'We round the spread and the total to the nearest half point.') + ' The projected moneyline has no cut in it, so the books&rsquo; favorite usually costs a little more.</p></div>';
   }
   function draw() {
     var d = D[S.k], T = d.teams;

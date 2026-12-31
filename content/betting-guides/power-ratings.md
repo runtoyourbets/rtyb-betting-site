@@ -70,8 +70,6 @@ The other half is **how good it's really been**. We get that from the final scor
 
 Recent games count more than old ones, and the ratings update every day.
 
-We tested it on past seasons. Using both halves came closer to the final score than using either one alone. The closing line was still better than our number.
-
 ## Can the books be wrong about a team?
 
 Yes, for a while. Sometimes a team is playing better or worse than the books have it, and it takes a few weeks for the line to catch up. You can see it at the bottom of every [NBA](/nba/teams/) and [NFL](/nfl/teams/) team page: one line for how good the books think they are, one line for how good they've really been.

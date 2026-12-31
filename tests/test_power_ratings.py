@@ -98,7 +98,9 @@ class PowerRatingsTest(unittest.TestCase):
             if doc:
                 body = P.sport_page(k, doc, '../../')
                 self.assertIn('Chance to win', body)
-                self.assertIn('Fair moneyline', body)
+                self.assertIn('Projected moneyline', body)
+                for gone in ('We tested', 'lost money', 'coin flip', 'covered <span class="nw">'):   # Chris, Dec 31: no test records on these pages
+                    self.assertNotIn(gone, body)
                 self.assertNotIn('RTYB', body.split('<script')[0])
 
     def test_the_sport_page(self):
