@@ -267,7 +267,7 @@
    },
    {
     "label": "NBA · Denver Nuggets at Minnesota Timberwolves · 4:00 PM ET",
-    "trends": 16,
+    "trends": 17,
     "value": "nba:401910230"
    },
    {
@@ -406,11 +406,6 @@
     "value": "ncaab:401927753"
    },
    {
-    "label": "NCAAB · Utah Tech at Idaho · 8:00 PM ET",
-    "trends": 2,
-    "value": "ncaab:401913427"
-   },
-   {
     "label": "NFL · Baltimore Ravens at Cincinnati Bengals · 8:15 PM ET",
     "trends": 22,
     "value": "nfl:401873156"
@@ -434,6 +429,11 @@
     "label": "NCAAB · UC Santa Barbara at California Baptist · 9:00 PM ET",
     "trends": 2,
     "value": "ncaab:401917389"
+   },
+   {
+    "label": "NCAAB · Utah Tech at Idaho · 9:00 PM ET",
+    "trends": 2,
+    "value": "ncaab:401913427"
    }
   ],
   "lead": "ncaab:401920582",
@@ -483,7 +483,7 @@
    },
    {
     "label": "Denver Nuggets at Minnesota Timberwolves · 4:00 PM ET",
-    "trends": 16,
+    "trends": 17,
     "value": "nba:401910230"
    },
    {
@@ -780,11 +780,6 @@
     "value": "ncaab:401927753"
    },
    {
-    "label": "Utah Tech at Idaho · 8:00 PM ET",
-    "trends": 2,
-    "value": "ncaab:401913427"
-   },
-   {
     "label": "Tennessee State at Southern Indiana · 8:30 PM ET",
     "trends": 4,
     "value": "ncaab:401911711"
@@ -793,6 +788,11 @@
     "label": "UC Santa Barbara at California Baptist · 9:00 PM ET",
     "trends": 2,
     "value": "ncaab:401917389"
+   },
+   {
+    "label": "Utah Tech at Idaho · 9:00 PM ET",
+    "trends": 2,
+    "value": "ncaab:401913427"
    }
   ],
   "lead": "ncaab:401920582",
