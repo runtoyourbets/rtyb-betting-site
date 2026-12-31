@@ -65,6 +65,19 @@ class BoardTest(unittest.TestCase):
                 total = sum(sum(int(x) for x in r if x) for r in re.findall(r'sx-rec nw">\(?(\d+)-(\d+)(?:-(\d+))?\)?<', m.group(1)))
                 self.assertEqual(total, d['games'][k], f'{sport} {k}: Totals day strip counts {total}, {d["games"][k]} games')
 
+    def test_start_time_windows(self):
+        # Chris, Dec 31: College Basketball and the NHL split at 3, 6 and 9 PM ET, both modes, every game once
+        for sport in ('ncaab', 'nhl'):
+            for k, b in board(sport)['boards'].items():
+                if not board(sport)['games'][k]:
+                    continue
+                for side in ('sides', 'totals'):
+                    t = text(b[side])
+                    for w in ('3 to 5:59 PM ET', '6 to 8:59 PM ET', '9 PM ET or later'):
+                        self.assertIn(w, t, f'{sport} {k} {side}')
+                    self.assertNotIn('Matinee', t)
+                    self.assertNotIn('Afternoon', t)
+
     def test_no_zero_tie_column(self):
         # a view whose ties / pushes are all zero shows W-L, never 144-151-0
         # (when some row has a tie the column stays, and its zeros with it)

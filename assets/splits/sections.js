@@ -101,7 +101,7 @@
     oppT: [card('Alignment', ['conf', 'nonconf', 'pvm']), card('Rankings', ['rvu', 'rvr']), card('Records', ['vo500', 'vu500'])],
     mom: [card('Last game', ['pw', 'pl', 'pl15', 'pseg']), card('Streaks', ['ws', 'ls'])],
     formT: ['pw', 'pl', 'pl15', '$phigh'],
-    times: ['aft', 'night'], cal: ['nov', 'ctour', 'march'], venue: ['neutral'],
+    times: ['t3', 't36', 't69', 't9'], cal: ['nov', 'ctour', 'march'], venue: ['neutral'],
     schedTitle: 'Schedule, Tip-Off & Calendar',
   });
   S.nfl = spread({
@@ -142,7 +142,7 @@
       sec('price', [card('Home / Away', ['home', 'away']), card('Favorite', ['fav', '$mlFav']), card('Underdog', ['dog', '$mlDog'])]),
       sec('series', [card('Alignment', ['div', 'conf', 'nonconf']), card('Opponent record', ['vo500', 'vu500', '$better', '$worse']), card('Series', ['$ser1', '$ser2'])],
         'Opponent & Series Context'),
-      sec('sched', [card('Start time', ['mat', 'early', 'late', 'west']), DOW], 'Schedule, Start Time & Day'),
+      sec('sched', [card('Start time', ['t3', 't36', 't69', 't9']), DOW], 'Schedule, Start Time & Day'),
       sec('mom', [card('Last game', ['pw', 'pl', 'pl3', 'pot', 'pshut', 'pshutw', 'pseg1p', 'pfirst', 'pfirsta']), card('Streaks', ['$ws', '$ls']), card('Goalie', ['starter', 'backup'])]),
     ],
     totals: [
@@ -150,7 +150,7 @@
       sec('restT', [REST, card('Fatigue', ['anyb2b', 'nob2b', 'three']), card('Travel', ['trip3', 'tz'])]),
       sec('form', [card('Last game', ['eloss', 'eloss3', 'pot', 'p5', 'pa5', 'pshut']), card('Streaks', ['$ws', '$ls'])]),
       sec('oppT', [card('Alignment', ['div', 'conf', 'nonconf']), card('Records', ['vo500', 'vu500'])]),
-      sec('sched', [card('Start time', ['mat', 'early', 'late', 'west']), DOW], 'Schedule, Start Time & Day'),
+      sec('sched', [card('Start time', ['t3', 't36', 't69', 't9']), DOW], 'Schedule, Start Time & Day'),
     ],
   };
   S.mlb = {

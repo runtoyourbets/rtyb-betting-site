@@ -1130,6 +1130,11 @@ vsLabel / shortOf, VS.conf set by table / sxPool / tags); with no team or confer
 Pro sports' league Splits board and Stats tables get a conference dropdown (All · East · West; AFC · NFC; AL · NL), REG.conferences
 from the teams' two conferences: pick East and the row reads "vs West" for every Eastern team's games. WNBA has the row now too.
 
+## Start-time windows on Splits (Chris, Dec 31)
+
+College Basketball and the NHL: Before 3 PM ET · 3 to 5:59 · 6 to 8:59 · 9 or later (assets/splits/ncaab.js, nhl.js; ids t3, t36, t69, t9; the same
+glossary entries), instead of Afternoon / Night and Matinee / Early / Late / West Coast late. The NBA keeps its own (36 games before 6 PM by Dec 31).
+
 ## Guest landing pages (Chris, Dec 20: ChatGPT sends people to Teams lists and Stats)
 
 Analytics, Dec 4-20: AI Assistant (ChatGPT) visits land on the Teams lists (/{sport}/teams/, 4-25 seconds, mostly bounces: guests

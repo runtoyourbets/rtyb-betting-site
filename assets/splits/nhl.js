@@ -44,10 +44,10 @@
     { id: 'conf', label: 'Conference', short: 'Conf', group: 'opp', def: 'Same conference, other division.', test: function(c) { return c.ti && c.oi && c.ti.conference === c.oi.conference && c.ti.division !== c.oi.division; } },
     { id: 'nonconf', label: 'East vs West', short: 'E vs W', vs: 1, group: 'opp', def: 'Against the other conference.', test: function(c) { return c.ti && c.oi && c.ti.conference !== c.oi.conference; } },
 
-    { id: 'mat', label: 'Matinee (before 5 PM ET)', short: 'Matinee', group: 'drop', def: 'Puck drop before 5:00 PM ET.', test: function(c) { return c.mins < 17 * 60; } },
-    { id: 'early', label: 'Early (5 to 7:59 PM ET)', short: 'Early', group: 'drop', def: 'Puck drop 5:00 to 7:59 PM ET.', test: function(c) { return c.mins >= 17 * 60 && c.mins < 20 * 60; } },
-    { id: 'late', label: 'Late (8 to 9:59 PM ET)', short: 'Late', group: 'drop', def: 'Puck drop 8:00 to 9:59 PM ET.', test: function(c) { return c.mins >= 20 * 60 && c.mins < 22 * 60; } },
-    { id: 'west', label: 'West Coast late (10 PM ET+)', short: 'West late', group: 'drop', def: 'Puck drop at 10:00 PM ET or later.', test: function(c) { return c.mins >= 22 * 60; } },
+    { id: 't3', label: 'Before 3 PM ET', short: 'Before 3', group: 'drop', def: 'Puck drop before 3:00 PM ET.', test: function(c) { return c.mins < 15 * 60; } },
+    { id: 't36', label: '3 to 5:59 PM ET', short: '3 to 6', group: 'drop', def: 'Puck drop from 3:00 to 5:59 PM ET.', test: function(c) { return c.mins >= 15 * 60 && c.mins < 18 * 60; } },
+    { id: 't69', label: '6 to 8:59 PM ET', short: '6 to 9', group: 'drop', def: 'Puck drop from 6:00 to 8:59 PM ET.', test: function(c) { return c.mins >= 18 * 60 && c.mins < 21 * 60; } },
+    { id: 't9', label: '9 PM ET or later', short: '9 or later', group: 'drop', def: 'Puck drop at 9:00 PM ET or later.', test: function(c) { return c.mins >= 21 * 60; } },
 
     { id: 'wkday', label: 'Weekday', short: 'Weekday', group: 'drop', def: 'Monday through Friday.', test: function(c) { return c.dow >= 1 && c.dow <= 5; } },
     { id: 'sat', label: 'Saturday', short: 'Saturday', group: 'drop', def: 'Saturday games.', test: function(c) { return c.dow === 6; } },

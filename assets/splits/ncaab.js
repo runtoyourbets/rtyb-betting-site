@@ -61,8 +61,10 @@
     { id: 'wkday', label: 'Weekday', short: 'Weekday', group: 'tip', def: 'Monday through Friday.', test: function(c) { return c.dow >= 1 && c.dow <= 5; } },
     { id: 'sat', label: 'Saturday', short: 'Saturday', group: 'tip', def: 'Saturday games.', test: function(c) { return c.dow === 6; } },
     { id: 'sun', label: 'Sunday', short: 'Sunday', group: 'tip', def: 'Sunday games.', test: function(c) { return c.dow === 0; } },
-    { id: 'aft', label: 'Afternoon (before 6 PM ET)', short: 'Afternoon', group: 'tip', def: 'Tip-off before 6:00 PM ET.', test: function(c) { return c.mins < 18 * 60; } },
-    { id: 'night', label: 'Night (6 PM ET+)', short: 'Night', group: 'tip', def: 'Tip-off at 6:00 PM ET or later.', test: function(c) { return c.mins >= 18 * 60; } },
+    { id: 't3', label: 'Before 3 PM ET', short: 'Before 3', group: 'tip', def: 'Tip-off before 3:00 PM ET.', test: function(c) { return c.mins < 15 * 60; } },
+    { id: 't36', label: '3 to 5:59 PM ET', short: '3 to 6', group: 'tip', def: 'Tip-off from 3:00 to 5:59 PM ET.', test: function(c) { return c.mins >= 15 * 60 && c.mins < 18 * 60; } },
+    { id: 't69', label: '6 to 8:59 PM ET', short: '6 to 9', group: 'tip', def: 'Tip-off from 6:00 to 8:59 PM ET.', test: function(c) { return c.mins >= 18 * 60 && c.mins < 21 * 60; } },
+    { id: 't9', label: '9 PM ET or later', short: '9 or later', group: 'tip', def: 'Tip-off at 9:00 PM ET or later.', test: function(c) { return c.mins >= 21 * 60; } },
 
     { id: 'r4', label: 'After 4+ days off', short: '4+ days off', group: 'rest', own: true, def: 'Four or more days off before the game.', test: function(c) { return c.restDays != null && c.restDays >= 4; } },
     { id: 'g2in3', label: '2nd game in 3 days', short: '2nd in 3 days', group: 'rest', own: true, def: 'Played within the last two days (tournament and holiday stretches).', test: function(c) { return c.restDays != null && c.restDays <= 1; } },

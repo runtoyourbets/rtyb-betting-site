@@ -490,7 +490,6 @@
    "sports": [
     "nba",
     "wnba",
-    "ncaab",
     "ncaaf"
    ],
    "short": "Tip-off before 6:00 PM ET.",
@@ -806,12 +805,11 @@
    "name": "Early (5 to 7:59 PM ET)",
    "category": "splits",
    "sports": [
-    "nhl",
     "nba",
     "wnba",
     "nfl"
    ],
-   "short": "Puck drop 5:00 to 7:59 PM ET.",
+   "short": "Starts 5:00 to 7:59 PM ET.",
    "long": "",
    "status": "live",
    "edited": "2026-11-19"
@@ -1095,13 +1093,12 @@
    "name": "Late (8 to 9:59 PM ET)",
    "category": "splits",
    "sports": [
-    "nhl",
     "nba",
     "wnba",
     "nfl",
     "ncaaf"
    ],
-   "short": "Puck drop 8:00 to 9:59 PM ET.",
+   "short": "Starts 8:00 to 9:59 PM ET.",
    "long": "",
    "status": "live",
    "edited": "2026-11-19"
@@ -1148,17 +1145,6 @@
     "ncaab"
    ],
    "short": "Every game played in March.",
-   "long": "",
-   "status": "live",
-   "edited": "2026-11-19"
-  },
-  "split:mat": {
-   "name": "Matinee (before 5 PM ET)",
-   "category": "splits",
-   "sports": [
-    "nhl"
-   ],
-   "short": "Puck drop before 5:00 PM ET.",
    "long": "",
    "status": "live",
    "edited": "2026-11-19"
@@ -1214,10 +1200,9 @@
    "name": "Night (6 PM ET+)",
    "category": "splits",
    "sports": [
-    "ncaab",
     "ncaaf"
    ],
-   "short": "Tip-off at 6:00 PM ET or later.",
+   "short": "Kickoff at 6:00 PM ET or later.",
    "long": "",
    "status": "live",
    "edited": "2026-11-19"
@@ -2019,17 +2004,6 @@
     "ncaaf"
    ],
    "short": "The opponent is not in that week’s AP Top 25.",
-   "long": "",
-   "status": "live",
-   "edited": "2026-11-19"
-  },
-  "split:west": {
-   "name": "West Coast late (10 PM ET+)",
-   "category": "splits",
-   "sports": [
-    "nhl"
-   ],
-   "short": "Puck drop at 10:00 PM ET or later.",
    "long": "",
    "status": "live",
    "edited": "2026-11-19"
@@ -3823,6 +3797,54 @@
    "long": "",
    "status": "live",
    "edited": "2026-12-29"
+  },
+  "split:t3": {
+   "name": "Before 3 PM ET",
+   "category": "splits",
+   "sports": [
+    "nhl",
+    "ncaab"
+   ],
+   "short": "Starts before 3:00 PM ET.",
+   "long": "",
+   "status": "live",
+   "edited": "2026-12-31"
+  },
+  "split:t36": {
+   "name": "3 to 5:59 PM ET",
+   "category": "splits",
+   "sports": [
+    "nhl",
+    "ncaab"
+   ],
+   "short": "Starts from 3:00 to 5:59 PM ET.",
+   "long": "",
+   "status": "live",
+   "edited": "2026-12-31"
+  },
+  "split:t69": {
+   "name": "6 to 8:59 PM ET",
+   "category": "splits",
+   "sports": [
+    "nhl",
+    "ncaab"
+   ],
+   "short": "Starts from 6:00 to 8:59 PM ET.",
+   "long": "",
+   "status": "live",
+   "edited": "2026-12-31"
+  },
+  "split:t9": {
+   "name": "9 PM ET or later",
+   "category": "splits",
+   "sports": [
+    "nhl",
+    "ncaab"
+   ],
+   "short": "Starts at 9:00 PM ET or later.",
+   "long": "",
+   "status": "live",
+   "edited": "2026-12-31"
   }
  }
 }
