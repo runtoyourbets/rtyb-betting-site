@@ -7,21 +7,30 @@
  "home": "okc",
  "start": "2027-01-01T01:00Z",
  "status": "draft",
- "headline": "Heat vs Thunder Best Bets, Picks & Predictions: Full Game Total (Dec 31)",
- "dek": "Heat vs Thunder on New Year's Eve: Miami has lost four in a row, Oklahoma City has won four straight, and the total is down two points to 228.5.",
+ "headline": "Heat vs Thunder Best Bets, Picks & Predictions: Moneyline & Team Total (Dec 31)",
+ "dek": "Heat vs Thunder on New Year's Eve: Miami has lost four straight and Oklahoma City has won four straight. The last time each streak got to four, it ended.",
  "summary": [
-  "The Heat visit the Thunder on Thursday at 8:00 PM ET, looking to stop a four-game losing streak.",
-  "Key number: the total opened at 230.5 and is down to 228.5.",
-  "Expect a slower, tighter game than the first meeting, with the Thunder leaning on their defense again."
+  "The Heat visit the Thunder on Thursday at 8:00 PM ET, looking to end a four-game losing streak.",
+  "Key number: neither streak has made it to five this season. Miami hasn't lost five in a row and Oklahoma City hasn't won five in a row.",
+  "Expect Miami's offense to wake up after scoring 85 and 99 in two of its last three games."
  ],
- "take": "The first time these two played, they combined for 236. Miami won it 123-113 back in November. So why is the total going down?\n\nBecause the Thunder are winning a different way now. They've won four straight, and nobody they beat got past 107. New Orleans had 98. Houston had 102. All four of those games finished with 221 points or fewer.\n\n**Shai Gilgeous-Alexander** is the reason they can play like that. He had 40 on Tuesday, his first game back from an ankle sprain. But this team is still missing a lot of its other scoring, so it has to win with defense, and it has.\n\nMiami is the harder one to figure out. The Heat have **Giannis Antetokounmpo** and just about everybody healthy, and they've still lost four in a row. They scored 85 in Boston on Christmas and 99 in Dallas on Tuesday. When this team struggles on the road, it struggles to score.\n\nThe total opened at 230.5 and somebody bet it down two points. I'm on the same side. I think this one gets played at Oklahoma City's speed.",
- "angle": "### The line move\n\nThe total opened at **230.5** and sits at **228.5**. When an NBA total drops by 1.5 points or more, the Under is **61% (78-50)** over this season and last.\n\n### Oklahoma City's defense\n\nThe Thunder give up **110.2** points a game. Eight of their last **10 opponents** scored 110 or fewer, and the last four averaged about **103**.\n\n### Miami on the road\n\nHeat road games are **67% (10-5)** to the Under this season. Two of their last three games finished with 216 points or fewer.\n\n### What's working against us\n\nThe Thunder's games lean Over: 18-14-1 this season and 6-4 in the last 10. The first meeting went for 236. Miami's defense has been bad during the losing streak, giving up at least 115 in all four losses. And the best number is gone. If you got 230.5, you have two points on us.",
+ "take": "Two teams going in different directions, and I like the one going the wrong way.\n\nThe Heat have lost four in a row. We've seen this before. They opened the season 0-4, and everybody was ready to write them off. Then they went to Atlanta and won 129-117, and two nights later they put up 145 on Indiana. They haven't lost five in a row all year.\n\nThe offense is in a funk right now. They scored 85 in Boston on Christmas, their worst night of the season. They answered with 123 against Charlotte and still lost. Then came 99 in Dallas, their second worst. I'm looking for the same kind of answer tonight. This is one of the best offenses in the league, and **Giannis Antetokounmpo** and the rest of the regulars are all healthy.\n\nNow look at the other side. This isn't the Thunder team we're used to. They've had some big wins, and **Shai Gilgeous-Alexander** just dropped 40, but they're 19-14 and missing a lot of players. They've won four in a row twice this season. Both times they lost the next one, and both times they got torched: 120 in Dallas and 123 in Portland.\n\nThat's the tendency. Miami doesn't lose five, and Oklahoma City doesn't win five. A Heat team with this much talent should walk in there with confidence. I like them to score, and I like them to win it.",
+ "angle": "### The streaks\n\nMiami's only other four-game losing streak ended with a **129-117** win in Atlanta. Oklahoma City's two other four-game winning streaks ended with losses of **120-96** in Dallas and **123-103** in Portland. Both of those teams scored well past tonight's number.\n\n### Miami's offense\n\nThe Heat average **117.0** points a game, second in the NBA. They've scored 114 or more in **19 of 33** games. Before this, they'd been held under 100 once all season, and they came back with **123** the next game.\n\n### The first meeting\n\nMiami won **123-113** on November 22 without Giannis. Shai didn't play for the Thunder either.\n\n### What's working against us\n\nThe Thunder are defending. Nobody has scored more than 107 on them during this streak. Miami has gone Under its team total in **12 of 15** road games this season, and it's just 7-8 on the road.",
  "bets": [
   {
    "seg": "game",
-   "mk": "total",
-   "side": "under",
-   "line": 228.5,
+   "mk": "ml",
+   "side": "away",
+   "line": null,
+   "price": 115,
+   "u": 1
+  },
+  {
+   "seg": "game",
+   "mk": "tt",
+   "side": "away",
+   "ou": "over",
+   "line": 113.5,
    "price": -108,
    "u": 1
   }
@@ -33,12 +42,18 @@
  "team_pages": true,
  "drafted": {
   "model": "claude-opus-5-6",
-  "at": "2026-12-31T18:00:20Z",
+  "at": "2026-12-31T18:13:01Z",
   "bets": [
    {
     "seg": "game",
-    "mk": "total",
-    "side": "under"
+    "mk": "ml",
+    "side": "away"
+   },
+   {
+    "seg": "game",
+    "mk": "tt",
+    "side": "away",
+    "ou": "over"
    }
   ]
  }
