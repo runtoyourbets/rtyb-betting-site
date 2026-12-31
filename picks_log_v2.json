@@ -13739,14 +13739,15 @@
    "sel": "lo",
    "sport": "nba",
    "start": "2026-12-31T20:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Rider",
     "Hot",
     "Road Weary"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.9434
   },
   "nba|401910227|1q|ats|away": {
    "against": 0,
@@ -13793,13 +13794,14 @@
    "sel": "away",
    "sport": "nba",
    "start": "2026-12-31T20:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Plus",
     "Rider",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "nba|401910228|1h|ats|away": {
    "against": 0,
@@ -13844,12 +13846,13 @@
    "sel": "away",
    "sport": "nba",
    "start": "2026-12-31T20:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Plus",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.8475
   },
   "nba|401910230|game|total|lo": {
    "against": 0,
@@ -22281,13 +22284,14 @@
    "sel": "away",
    "sport": "ncaab",
    "start": "2026-12-31T20:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.9091
   },
   "ncaab|401911958|1h|total|lo": {
    "against": 0,
@@ -22332,13 +22336,14 @@
    "sel": "lo",
    "sport": "ncaab",
    "start": "2026-12-31T20:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Under",
     "Rider",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "ncaab|401911960|1h|ats|home": {
    "against": 0,
@@ -24805,13 +24810,14 @@
    "sel": "away",
    "sport": "ncaab",
    "start": "2026-12-31T20:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Plus",
     "Rider",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "ncaab|401917911|game|total|hi": {
    "against": 1,
@@ -24858,12 +24864,13 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-31T20:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Over",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "ncaab|401917943|1h|ats|home": {
    "against": 0,
