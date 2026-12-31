@@ -68,6 +68,30 @@ class PowerRatingsTest(unittest.TestCase):
                 self.assertLess(old['last'], d)   # and its result doesn't move the ratings until morning
             P._CACHE.clear()
 
+    def test_a_point_here_is_a_point_on_the_line(self):
+        # Chris, Dec 30: "our spreads look too small". This season's closing lines against each game's rating gap, near 1 to 1
+        for k in ('nba', 'nfl'):
+            doc = P.load(k)
+            if not doc:
+                continue
+            xy = [(P.parts(doc['now'], g)['spread'], -ln) for g, ln, _tl, _sc, d in doc['games'] if (doc['last'] - d).days <= 14]
+            slope = sum(x * y for x, y in xy) / sum(x * x for x, _ in xy)
+            self.assertGreater(slope, 0.7, k)
+            self.assertLess(slope, 1.3, k)
+
+    def test_the_sport_page(self):
+        for k in P.KEYS:
+            doc = P.load(k)
+            if not doc:
+                continue
+            body = P.sport_page(k, doc, '../../')
+            for gone in ('Books early', 'Really played', 'always get it right', 'How do totals work'):   # Chris, Dec 30
+                self.assertNotIn(gone, body)
+            m = P.movers(k, doc, P.sport(k), '../../')
+            if m:   # Current is the table's own number
+                top = max((t for t in doc['weeks'][0][1] if t in doc['now']['teams']), key=lambda t: round(doc['now']['teams'][t]['power'], 1) - round(doc['weeks'][0][1][t]['power'], 1))
+                self.assertIn(P.r100(doc['now']['teams'][top]['power']), m)
+
     def test_notes_are_for_real_teams(self):
         for k in P.KEYS:
             doc = P.load(k)

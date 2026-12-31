@@ -224,7 +224,9 @@ def sport_row(base, sp, section):
     """Row 2 on a sport page: the sport (its hub), then its pages (Trends
     stays lit on Streaks and Due Factor)."""
     on = ROW_PARENT.get(section, section)
-    links = ''.join(f'<a class="hr2-link" href="{href}"{CUR if sec == on else ""}>{_page_name(sec, label)}</a>'
+    # nine pages don't fit a phone: Confs steps out where a sport has Power Ratings (Chris, Dec 29); it's a pill on Teams
+    off = lambda sec: ' hr2-nophone' if sec == 'conferences' and on != sec and sp['key'] in sports.RATINGS_SPORTS else ''
+    links = ''.join(f'<a class="hr2-link{off(sec)}" href="{href}"{CUR if sec == on else ""}>{_page_name(sec, label)}</a>'
                     for sec, label, href in _pages(base, sp))
     return (f'<div class="hr2"><div class="hr2-inner"><a class="hr2-label hr2-sport" href="{base}{sp["slug"]}/">{icons.sport_icon(sp)}{_names(sp)}</a>'
             f'<nav class="hr2-links hr2-pages" aria-label="{esc(sp["menu_label"])} pages">{links}</nav></div></div>')

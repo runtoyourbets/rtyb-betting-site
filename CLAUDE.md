@@ -738,8 +738,16 @@ add up; never "split the middle"). One home edge a league (a team's own made it 
   (#nba:hou:lal) on the same numbers (power_ratings.parts).
 - Team pages end with the season chart (team_block): two lines, tiles, "The spread said... They've really...". Numbered notes come from
   content/power-notes/{slug}.json ({team: [{date, label, text}]}): only notes Chris has approved.
+- Dec 30 rebuild (Chris: "our spreads look too small... give it another run"): College Basketball, College Football and WNBA joined (WNBA: its final
+  ratings until May). The old fit held teams back too hard (`hold` 2 -> 0.5, college basketball 0.25; blowout cap 20 -> 30 / 40): spreads ran
+  23% to 39% short; a point here is now a point on the closing line (tested on 3 seasons a sport, CFG). A gap of 3+ points to the books is no
+  edge (NBA 526-536, NFL 88-92, College Basketball 875-782, College Football 318-291, WNBA 125-125): the page says so. The sport page: the table
+  (one type size), beside it the day's spreads (Ours | Books) and Biggest movers (Open | Current, Up | Down pills, every team, the table's own
+  number); under it the words and FAQ side by side. Totals: Points added, Game average, Over-Under. No "The books don't always get it
+  right" section (two sentences instead), no How to read it box (RTYB 101 page key `power`). Index: cards read NBA / College Basketball, full
+  team names on a computer, "All NBA teams". "Confs" leaves the phone row where a sport has ratings.
 - Next: 1Q / 1H Premium pages (the RTYB Edge), notes in admin, "where the books got it right and wrong" in each Season in Review (Chris, Dec 29), the Edge as an info icon in the Analytical persona (never picks or
-  counts toward Stacked until it proves itself), college (last season's final rating as the start; "Confs" leaves the phone row), hockey.
+  counts toward Stacked until it proves itself), last season's final rating as the start of a season, hockey on the moneyline.
 
 ## About page
 

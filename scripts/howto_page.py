@@ -46,6 +46,7 @@ ICONS = {
     'futures': '<path d="M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9 17h6"/>',
     'linemoves': '<path d="M3 17l5-5 4 4 9-9"/><path d="M16 7h5v5"/><path d="M3 21h18"/>',
     'parlays': '<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
+    'power': '<path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M3 20h18"/>',
     'letitride': '<path d="M4 17l5-5 4 4 7-8"/><path d="M15 8h5v5"/>',
     'suddendeath': '<path d="M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8"/>',
     'betsize': '<path d="M5 20V11M10 20V5M15 20v-8M20 20V8"/>',
@@ -60,18 +61,18 @@ ICONS = {
 NAMES = {'hub': 'Sport home', 'odds': 'Odds', 'matchups': 'Matchups', 'picks': 'Picks', 'trends': 'Trends', 'streaks': 'Streaks',
          'due': 'Due Factor', 'stats': 'Stats', 'splits': 'Splits', 'days': 'Day of Week', 'combos': 'Combos',
          'teams': 'Team records', 'team': 'Team pages', 'matchup': 'Matchup pages', 'conferences': 'Conference pages',
-         'futures': 'Futures', 'parlays': 'Parlays', 'linemoves': 'Line Moves',
+         'futures': 'Futures', 'parlays': 'Parlays', 'linemoves': 'Line Moves', 'power': 'Power Ratings',
          'letitride': 'Let It Ride', 'suddendeath': 'Sudden Death', 'betsize': 'Bet Size Simulator', 'parlaycalc': 'Parlay Calculator', 'roundrobin': 'Round Robin Calculator'}
 # the page under a sport's slug (team / matchup pages open from these lists)
 PATHS = {'hub': '', 'odds': 'odds/', 'matchups': 'matchups/', 'picks': 'picks/', 'trends': 'trends/', 'streaks': 'streaks/',
          'due': 'due-factor/', 'stats': 'stats/', 'splits': 'stats/splits/', 'days': 'stats/day-of-week/', 'combos': 'stats/combos/',
-         'teams': 'teams/', 'team': 'teams/', 'matchup': 'matchups/', 'conferences': 'conferences/', 'futures': 'futures/', 'parlays': 'parlays/', 'linemoves': 'line-moves/',
+         'teams': 'teams/', 'team': 'teams/', 'matchup': 'matchups/', 'conferences': 'conferences/', 'futures': 'futures/', 'parlays': 'parlays/', 'linemoves': 'line-moves/', 'power': 'power-ratings/',
          'letitride': 'betting-tools/let-it-ride/', 'suddendeath': 'futures/sudden-death/', 'betsize': 'betting-tools/bet-size-simulator/', 'parlaycalc': 'parlays/parlay-calculator/', 'roundrobin': 'parlays/round-robin-calculator/'}
 TOOLS = ('letitride', 'suddendeath', 'betsize', 'parlaycalc', 'roundrobin')   # one page each, no sport (Chris, Dec 28)
-INDEX = ('picks', 'trends', 'streaks', 'matchups', 'odds', 'stats', 'futures', 'parlays', 'linemoves') + TOOLS   # the all-sports pages
+INDEX = ('picks', 'trends', 'streaks', 'matchups', 'odds', 'stats', 'futures', 'parlays', 'linemoves', 'power') + TOOLS   # the all-sports pages
 GROUPS = [('before-you-bet', 'Before you bet', 'The board, the games and the best number', ['hub', 'odds', 'matchups', 'linemoves', 'futures']),   # Chris, Dec 11: by how you bet
           ('find-a-play', 'Find a play', "What keeps hitting, and what's due", ['picks', 'parlays', 'trends', 'streaks', 'due']),
-          ('do-your-homework', 'Do your homework', 'The numbers every other way', ['stats', 'splits', 'days', 'combos']),
+          ('do-your-homework', 'Do your homework', 'The numbers every other way', ['stats', 'power', 'splits', 'days', 'combos']),
           ('teams-and-conferences', 'Teams and conferences', 'One team, one game, one conference', ['teams', 'team', 'matchup', 'conferences']),
           ('betting-tools', 'Betting tools', 'Do the math before you bet', list(TOOLS))]
 START = [('Pick your sport', "Open your sport. Today's games, The Big Numbers and the top cards are on one page.", 'hub'),

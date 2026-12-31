@@ -1144,6 +1144,89 @@
     ]
    }
   },
+  "power": {
+   "label": "Power Ratings",
+   "show": true,
+   "new": true,
+   "title": "Power Ratings",
+   "steps": [
+    {
+     "title": "100 is the middle",
+     "text": "Every team gets one number. 100 is a middle of the pack team. Higher is better, lower is worse."
+    },
+    {
+     "title": "Subtract to get a spread",
+     "text": "Take one team's Power from the other's. A 105 against a 100 is a 5-point favorite on a neutral court or field. Then give the home team a little more."
+    },
+    {
+     "title": "Offense and Defense",
+     "text": "The two halves of Power. Over 100 is better than the middle on that side of the ball."
+    },
+    {
+     "title": "Total",
+     "text": "How many points a team adds to an average game or takes off it. The Totals pill ranks every team by it, with its Over-Under record."
+    },
+    {
+     "title": "Ours and Books",
+     "text": "Ours is the spread or total our ratings come up with. Books is what they posted. Tap a game to change the numbers yourself."
+    },
+    {
+     "title": "Biggest movers",
+     "text": "Open is a team's rating after its first few games. Current is its rating now. Up and Down show who changed the most."
+    }
+   ],
+   "tips": [
+    {
+     "text": "A gap between our number and the books isn't a bet by itself. Look for the reason first: an injury, a back-to-back or a team the books see differently.",
+     "sports": []
+    },
+    {
+     "text": "Think a player being out is worth 4 points? Take 4 off in Make Your Own Line and see where the spread should be.",
+     "sports": []
+    }
+   ],
+   "live": {
+    "show": true,
+    "new": true,
+    "title": "Power Ratings",
+    "steps": [
+     {
+      "title": "100 is the middle",
+      "text": "Every team gets one number. 100 is a middle of the pack team. Higher is better, lower is worse."
+     },
+     {
+      "title": "Subtract to get a spread",
+      "text": "Take one team's Power from the other's. A 105 against a 100 is a 5-point favorite on a neutral court or field. Then give the home team a little more."
+     },
+     {
+      "title": "Offense and Defense",
+      "text": "The two halves of Power. Over 100 is better than the middle on that side of the ball."
+     },
+     {
+      "title": "Total",
+      "text": "How many points a team adds to an average game or takes off it. The Totals pill ranks every team by it, with its Over-Under record."
+     },
+     {
+      "title": "Ours and Books",
+      "text": "Ours is the spread or total our ratings come up with. Books is what they posted. Tap a game to change the numbers yourself."
+     },
+     {
+      "title": "Biggest movers",
+      "text": "Open is a team's rating after its first few games. Current is its rating now. Up and Down show who changed the most."
+     }
+    ],
+    "tips": [
+     {
+      "text": "A gap between our number and the books isn't a bet by itself. Look for the reason first: an injury, a back-to-back or a team the books see differently.",
+      "sports": []
+     },
+     {
+      "text": "Think a player being out is worth 4 points? Take 4 off in Make Your Own Line and see where the spread should be.",
+      "sports": []
+     }
+    ]
+   }
+  },
   "letitride": {
    "label": "Let It Ride",
    "show": true,

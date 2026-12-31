@@ -72,7 +72,7 @@ Anything over 100 is better than the middle of the league. The best teams in the
 No. Power rankings put teams in order. Power ratings give each team a number you can turn into a point spread.
 
 ### How much is home court worth?
-Less than it used to be. We use one number for the whole league and update it all season. You'll find the current one on the NBA and NFL power ratings pages.
+Less than it used to be. We use one number for the whole league and update it all season. You'll find the current one on each sport's power ratings page.
 
 ### Do sportsbooks use power ratings?
 Yes. Ratings are the starting point for a line. Oddsmakers adjust it for injuries, rest and matchups, and the betting moves it from there.
