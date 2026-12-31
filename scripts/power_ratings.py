@@ -512,7 +512,10 @@ def tonight(key, doc, sp, root, totals=False):
             k = -1 if fav == h else 1
             tx = lambda v: 'PK' if v == 0 else f'{v:+g}'
             ours, odds = tx(p['spread'] * k), tx(ln * -k)
-        t = lambda x, c='': f'<span class="pwr-gt{c}">{sp.badge(x, 20, root)}<span class="pwr-l">{esc(nick(sp, x))}</span><span class="pwr-s">{esc(sp.code(x))}</span></span>'
+        # college: the code everywhere, so every game is one line (Chris, Dec 31)
+        word = lambda x: (f'<span title="{esc(nick(sp, x))}">{esc(sp.code(x))}</span>' if key in sports.COLLEGE else
+                          f'<span class="pwr-l">{esc(nick(sp, x))}</span><span class="pwr-s">{esc(sp.code(x))}</span>')
+        t = lambda x, c='': f'<span class="pwr-gt{c}">{sp.badge(x, 20, root)}{word(x)}</span>'
         name = f'<span class="pwr-gm">{t(fav, " pwr-fav")}<i>{"vs" if fav == h else "at"}</i>{t(a if fav == h else h)}</span>'
         cells = lambda o, b, total: f'<td data-g="{int(total)}"{off(total)}>{o}</td><td data-g="{int(total)}" class="pwr-mut"{off(total)}>{b}</td>'
         out += (f'<tr{" hidden" if n > GAMES else ""}><th scope="row"><a href="{tool(root, key, g)}">{name}{final(sp, g)}</a></th>'
