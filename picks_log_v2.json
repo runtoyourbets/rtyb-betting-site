@@ -16187,12 +16187,13 @@
    "sel": "home",
    "sport": "ncaab",
    "start": "2026-12-31T19:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.9434
   },
   "ncaab|401905213|game|total|hi": {
    "against": 0,
@@ -16241,12 +16242,13 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-31T19:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.9091
   },
   "ncaab|401905215|game|total|hi": {
    "against": 0,
@@ -22378,12 +22380,13 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-31T19:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Over",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "ncaab|401912218|1h|ats|away": {
    "against": 0,
