@@ -13474,6 +13474,57 @@
    ],
    "tier": "B"
   },
+  "nba|401910221|1q|ats|away": {
+   "against": 0,
+   "agree": 3,
+   "align": "Aligned",
+   "away": "wsh",
+   "close": {
+    "line": 2.5,
+    "price": -108
+   },
+   "clv": -0.0262,
+   "clv_line": 0.0,
+   "date": "2026-12-30",
+   "evidence": [
+    "E4",
+    "E5",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401910221",
+   "home": "tor",
+   "id": "nba|401910221|1q|ats|away",
+   "line": 2.5,
+   "lines": [
+    "TOR 1Q ats, 5 straight L",
+    "League: Fade big favorites 56% (135-104) +21.38u",
+    "WSH 1Q ats, Last 10 70% (7-3) +3.33u"
+   ],
+   "mkt": "ats",
+   "net": 5,
+   "other": null,
+   "pick": "WSH 1Q Spread +2.5",
+   "posted": "2026-12-30T05:29Z",
+   "price": -120,
+   "says": [
+    "TOR has failed to cover 5 straight 1st-quarter spreads.",
+    "League trend: fading big favorites is 135-104 (56%) this season.",
+    "WSH has covered the 1st-quarter spread in 7 of its last 10 (70%)."
+   ],
+   "seg": "1q",
+   "sel": "away",
+   "sport": "nba",
+   "start": "2026-12-31T00:30Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Rider",
+    "Hot"
+   ],
+   "tier": "B"
+  },
   "nba|401937079|1h|ats|away": {
    "against": 0,
    "agree": 3,
@@ -39977,6 +40028,111 @@
    "tier": "B",
    "units": -1.0
   },
+  "ncaaf|401874299|game|ml|home": {
+   "against": 1,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "miami-hurricanes",
+   "close": {
+    "line": null,
+    "price": -108
+   },
+   "clv": 0.0,
+   "date": "2026-12-30",
+   "evidence": [
+    "E4",
+    "E5",
+    "E1"
+   ],
+   "evidence_against": [
+    "E1"
+   ],
+   "for": 5,
+   "game": "401874299",
+   "home": "utah-utes",
+   "id": "ncaaf|401874299|game|ml|home",
+   "line": null,
+   "lines": [
+    "UTAH GAME ml, 13 straight W",
+    "League: Back home favorites 81% (500-116) +5.12u",
+    "UTAH GAME ml, leans W 13 of 13"
+   ],
+   "mkt": "ml",
+   "net": 4,
+   "other": "MIA has won in 12 of 14 this season.",
+   "pick": "UTAH Game ML",
+   "posted": "2026-12-29T18:12Z",
+   "price": -108,
+   "says": [
+    "UTAH has won 13 straight games.",
+    "League trend: backing home favorites is 500-116 (81%) this season.",
+    "UTAH has won in 13 of 13 this season."
+   ],
+   "seg": "game",
+   "sel": "home",
+   "sport": "ncaaf",
+   "start": "2026-12-31T00:30Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider"
+   ],
+   "tier": "B"
+  },
+  "ncaaf|401874299|game|total|hi": {
+   "against": 0,
+   "agree": 5,
+   "align": "Aligned",
+   "away": "miami-hurricanes",
+   "close": {
+    "line": 60.5,
+    "price": -107
+   },
+   "clv": 0.0071,
+   "clv_line": 1.0,
+   "date": "2026-12-30",
+   "evidence": [
+    "E1",
+    "E4",
+    "E1",
+    "E4",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "401874299",
+   "home": "utah-utes",
+   "id": "ncaaf|401874299|game|total|hi",
+   "line": 59.5,
+   "lines": [
+    "MIA GAME total, season badge 85% (11-2) +8.32u",
+    "MIA GAME total, 3 straight O",
+    "UTAH GAME total, leans O 9 of 13"
+   ],
+   "mkt": "total",
+   "net": 6,
+   "other": null,
+   "pick": "Game Over 59.5",
+   "posted": "2026-12-24T05:09Z",
+   "price": -104,
+   "says": [
+    "MIA has gone Over in 11 of 13 this season (85%).",
+    "UTAH has gone Over in 9 of 13 this season.",
+    "Matchup: both teams lean Over (Fireworks).",
+    "MIA has gone Over in 3 straight games.",
+    "UTAH has gone Over in 4 straight games."
+   ],
+   "seg": "game",
+   "sel": "hi",
+   "sport": "ncaaf",
+   "start": "2026-12-31T00:30Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Rider"
+   ],
+   "tier": "A"
+  },
   "ncaaf|401874403|1h|ml|away": {
    "against": 0,
    "agree": 3,
@@ -63369,6 +63525,54 @@
    "tags": [
     "Over",
     "Road Weary"
+   ],
+   "tier": "B"
+  },
+  "nhl|2026020639|1p|ml3|tie": {
+   "against": 0,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "EDM",
+   "close": {
+    "line": null,
+    "price": 180
+   },
+   "clv": -0.0132,
+   "date": "2026-12-30",
+   "evidence": [
+    "E5",
+    "E3",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "2026020639",
+   "home": "BOS",
+   "id": "nhl|2026020639|1p|ml3|tie",
+   "line": null,
+   "lines": [
+    "League: Tie: non-conference games 39% (107-170) +24.11u",
+    "EDM 1P ml3, Last 10 40% (4-6) +0.85u",
+    "EDM 1P ml3, Last 10 40% (4-6) +0.85u"
+   ],
+   "mkt": "ml3",
+   "net": 4,
+   "other": null,
+   "pick": "1P Tie (3-Way)",
+   "posted": "2026-12-30T05:29Z",
+   "price": 170,
+   "says": [
+    "League trend: non-conference games have ended tied, 107-170 (39%) this season.",
+    "EDM has been tied after the 1st period in 4 of its last 10 (40%)."
+   ],
+   "seg": "1p",
+   "sel": "tie",
+   "sport": "nhl",
+   "start": "2026-12-31T00:30:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Hot"
    ],
    "tier": "B"
   }

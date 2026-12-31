@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-30T23:59Z",
+ "fetched": "2026-12-31T00:24Z",
  "days": {
   "2026-12-30": [
    {
@@ -42,9 +42,9 @@
     "start": "2026-12-31T00:30:00.000Z",
     "ag": {
      "name": "Devon Levi",
-     "status": "likely",
-     "news": "Levi is expected to start in Boston on Wednesday.",
-     "src": "Bob Stauffer"
+     "status": "confirmed",
+     "news": "Levi led the Oilers onto the ice for warmups.",
+     "src": "Conor Ryan"
     },
     "hg": {
      "name": "Michael DiPietro",
