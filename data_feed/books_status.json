@@ -2,7 +2,7 @@
  "books": {
   "1": {
    "coverage": {
-    "nba": 83,
+    "nba": 100,
     "ncaab": 76,
     "ncaaf": 100,
     "nfl": 100,
@@ -54,11 +54,11 @@
   },
   "121": {
    "coverage": {
-    "nba": 100,
-    "ncaab": 44,
-    "ncaaf": 100,
+    "nba": 87,
+    "ncaab": 43,
+    "ncaaf": 76,
     "nfl": 100,
-    "nhl": 100
+    "nhl": 84
    },
    "group": "Exchange",
    "last_seen": "2026-12-31",
@@ -158,7 +158,7 @@
   },
   "89": {
    "coverage": {
-    "nba": 98,
+    "nba": 100,
     "ncaab": 67,
     "ncaaf": 100,
     "nfl": 100,
@@ -210,7 +210,7 @@
   },
   "betrivers": {
    "coverage": {
-    "nba": 92,
+    "nba": 100,
     "ncaab": 54,
     "ncaaf": 53,
     "nfl": 100,
