@@ -13906,6 +13906,163 @@
    ],
    "tier": "B"
   },
+  "nba|401910231|1h|ats|away": {
+   "against": 0,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "bkn",
+   "close": {
+    "line": -2.5,
+    "price": -110
+   },
+   "clv": 0.0,
+   "clv_line": 1.0,
+   "date": "2026-12-31",
+   "evidence": [
+    "E1",
+    "E5",
+    "E3",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 6,
+   "game": "401910231",
+   "home": "sac",
+   "id": "nba|401910231|1h|ats|away",
+   "line": -1.5,
+   "lines": [
+    "SAC 1H ats, season badge 23% (7-24) +15.03u",
+    "League: Back road favorites 56% (114-91) +13.56u",
+    "BKN 1H ats, Last 10 80% (8-2) +5.40u"
+   ],
+   "mkt": "ats",
+   "net": 6,
+   "other": null,
+   "pick": "BKN 1H Spread -1.5",
+   "posted": "2026-12-31T05:45Z",
+   "price": -110,
+   "says": [
+    "SAC has covered the 1st-half spread in just 7 of 31 this season (23%).",
+    "League trend: backing road favorites is 114-91 (56%) this season.",
+    "BKN has covered the 1st-half spread in 8 of its last 10 (80%).",
+    "SAC has covered the 1st-half spread in just 3 of its last 10 (30%)."
+   ],
+   "seg": "1h",
+   "sel": "away",
+   "sport": "nba",
+   "start": "2026-12-31T23:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Hot"
+   ],
+   "tier": "A"
+  },
+  "nba|401910231|1q|total|lo": {
+   "against": 0,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "bkn",
+   "close": {
+    "line": 57.5,
+    "price": 100
+   },
+   "clv": -0.0556,
+   "clv_line": 1.0,
+   "date": "2026-12-31",
+   "evidence": [
+    "E3",
+    "E1",
+    "E3",
+    "E8"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401910231",
+   "home": "sac",
+   "id": "nba|401910231|1q|total|lo",
+   "line": 58.5,
+   "lines": [
+    "BKN 1Q total, Last 10 70% (7-3) +3.77u",
+    "SAC 1Q total, leans U 21 of 31",
+    "SAC 1Q total, Last 10 80% (8-2) +5.67u"
+   ],
+   "mkt": "total",
+   "net": 4,
+   "other": null,
+   "pick": "1Q Under 58.5",
+   "posted": "2026-12-31T07:47Z",
+   "price": -125,
+   "says": [
+    "SAC has gone Under in the 1st quarter in 21 of 31 this season.",
+    "BKN has gone Under in the 1st quarter in 7 of its last 10 (70%).",
+    "SAC has gone Under in the 1st quarter in 8 of its last 10 (80%).",
+    "Season scoring averages project 55.7 in the 1st quarter, against a total of 58.5."
+   ],
+   "seg": "1q",
+   "sel": "lo",
+   "sport": "nba",
+   "start": "2026-12-31T23:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "nba|401910231|game|total|hi": {
+   "against": 0,
+   "agree": 4,
+   "align": "Aligned",
+   "away": "bkn",
+   "close": {
+    "line": 224.5,
+    "price": -110
+   },
+   "clv": -0.0045,
+   "clv_line": 0.0,
+   "date": "2026-12-31",
+   "evidence": [
+    "E5",
+    "E1",
+    "E4",
+    "E6"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401910231",
+   "home": "sac",
+   "id": "nba|401910231|game|total|hi",
+   "line": 224.5,
+   "lines": [
+    "League: Over: non-conference games 53% (78-69) +3.45u",
+    "BKN GAME total, leans O 21 of 33",
+    "BKN GAME total, 3 straight O"
+   ],
+   "mkt": "total",
+   "net": 5,
+   "other": null,
+   "pick": "Game Over 224.5",
+   "posted": "2026-12-31T05:45Z",
+   "price": -112,
+   "says": [
+    "League trend: non-conference games have gone Over, 78-69 (53%) this season.",
+    "BKN has gone Over in 21 of 33 this season.",
+    "BKN has gone Over in 3 straight games.",
+    "BKN has gone Over in 12 of 17 on the road."
+   ],
+   "seg": "game",
+   "sel": "hi",
+   "sport": "nba",
+   "start": "2026-12-31T23:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Rider",
+    "Road Weary"
+   ],
+   "tier": "B"
+  },
   "nba|401937079|1h|ats|away": {
    "against": 0,
    "agree": 3,
@@ -16076,12 +16233,13 @@
    "sel": "away",
    "sport": "ncaab",
    "start": "2026-12-31T21:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Plus",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "ncaab|401905212|1h|total|lo": {
    "against": 2,
@@ -22499,12 +22657,13 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-31T21:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Over",
     "Rider"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "ncaab|401911963|game|total|hi": {
    "against": 0,
@@ -22974,12 +23133,13 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-31T21:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Over",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": -1.0
   },
   "ncaab|401913532|game|total|hi": {
    "against": 0,
@@ -40425,6 +40585,56 @@
    ],
    "tier": "B",
    "units": 0.8333
+  },
+  "ncaab|401927752|game|total|hi": {
+   "against": 0,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "charlotte-49ers",
+   "close": {
+    "line": 151.5,
+    "price": -106
+   },
+   "clv": 0.0,
+   "clv_line": 0.0,
+   "date": "2026-12-31",
+   "evidence": [
+    "E5",
+    "E1",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401927752",
+   "home": "florida-atlantic-owls",
+   "id": "ncaab|401927752|game|total|hi",
+   "line": 151.5,
+   "lines": [
+    "League: Over: conference games 58% (131-96) +26.05u",
+    "FAU GAME total, leans O 7 of 11",
+    "FAU GAME total, Last 10 70% (7-3) +3.36u"
+   ],
+   "mkt": "total",
+   "net": 4,
+   "other": null,
+   "pick": "Game Over 151.5",
+   "posted": "2026-12-31T11:14Z",
+   "price": -106,
+   "says": [
+    "League trend: conference games have gone Over, 131-96 (58%) this season.",
+    "FAU has gone Over in 7 of 11 this season.",
+    "FAU has gone Over in 7 of its last 10 (70%)."
+   ],
+   "seg": "game",
+   "sel": "hi",
+   "sport": "ncaab",
+   "start": "2026-12-31T23:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Hot"
+   ],
+   "tier": "B"
   },
   "ncaab|401928362|game|total|hi": {
    "against": 0,
@@ -66565,6 +66775,55 @@
    ],
    "tier": "B",
    "units": -1.0
+  },
+  "nhl|2026020647|game|ml|away": {
+   "against": 0,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "COL",
+   "close": {
+    "line": null,
+    "price": -127
+   },
+   "clv": 0.0039,
+   "date": "2026-12-31",
+   "evidence": [
+    "E5",
+    "E1",
+    "E7"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "2026020647",
+   "home": "UTA",
+   "id": "nhl|2026020647|game|ml|away",
+   "line": null,
+   "lines": [
+    "League: Back road favorites 60% (145-96) +6.31u",
+    "COL GAME ml, leans W 23 of 38",
+    "Due: league GAME ml away 34% lately vs 47% season"
+   ],
+   "mkt": "ml",
+   "net": 4,
+   "other": null,
+   "pick": "COL Game ML",
+   "posted": "2026-12-31T06:07Z",
+   "price": -125,
+   "says": [
+    "League trend: backing road favorites is 145-96 (60%) this season.",
+    "COL has won in 23 of 38 this season.",
+    "Due: league-wide, full-game road teams have hit 34% over the last 7 days, against 47% on the season."
+   ],
+   "seg": "game",
+   "sel": "away",
+   "sport": "nhl",
+   "start": "2026-12-31T23:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Due"
+   ],
+   "tier": "B"
   }
  },
  "v": 2
