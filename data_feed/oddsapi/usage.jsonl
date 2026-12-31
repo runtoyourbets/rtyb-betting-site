@@ -197126,3 +197126,12 @@
 {"credits": 18, "endpoint": "/sports/americanfootball_nfl/events/f2e03f9b857485bb13211ee0f5eb5935/odds", "job": "live", "remaining": 1615041, "sport": "nfl", "time": "2026-12-31T01:17:53+00:00"}
 {"credits": 3, "endpoint": "/sports/americanfootball_nfl/events/f2e03f9b857485bb13211ee0f5eb5935/odds", "job": "live", "remaining": 1615038, "sport": "nfl", "time": "2026-12-31T01:17:53+00:00"}
 {"credits": 0, "endpoint": "/sports/basketball_ncaab/events", "job": "live", "remaining": 1615038, "sport": "ncaab", "time": "2026-12-31T01:17:53+00:00"}
+{"credits": 0, "endpoint": "/sports/basketball_nba/events", "job": "live", "remaining": 1615022, "sport": "nba", "time": "2026-12-31T01:45:21+00:00"}
+{"credits": 9, "endpoint": "/sports/basketball_nba/events/3a1916abebfd93832e2e4509c09135a8/odds", "job": "live", "remaining": 1615013, "sport": "nba", "time": "2026-12-31T01:45:21+00:00"}
+{"credits": 3, "endpoint": "/sports/basketball_nba/events/3a1916abebfd93832e2e4509c09135a8/odds", "job": "live", "remaining": 1615010, "sport": "nba", "time": "2026-12-31T01:45:21+00:00"}
+{"credits": 9, "endpoint": "/sports/basketball_nba/events/2067f17f6f4960ab53cebd83111bac60/odds", "job": "live", "remaining": 1615001, "sport": "nba", "time": "2026-12-31T01:45:21+00:00"}
+{"credits": 3, "endpoint": "/sports/basketball_nba/events/2067f17f6f4960ab53cebd83111bac60/odds", "job": "live", "remaining": 1614998, "sport": "nba", "time": "2026-12-31T01:45:21+00:00"}
+{"credits": 0, "endpoint": "/sports/americanfootball_nfl/events", "job": "live", "remaining": 1614998, "sport": "nfl", "time": "2026-12-31T01:45:21+00:00"}
+{"credits": 0, "endpoint": "/sports/basketball_ncaab/events", "job": "live", "remaining": 1614998, "sport": "ncaab", "time": "2026-12-31T01:45:22+00:00"}
+{"credits": 6, "endpoint": "/sports/basketball_ncaab/events/05fba81f657a7476a1c21368034063a0/odds", "job": "live", "remaining": 1614992, "sport": "ncaab", "time": "2026-12-31T01:45:22+00:00"}
+{"credits": 6, "endpoint": "/sports/basketball_ncaab/events/fdb88538dbdb99b3b20d4597662d98dc/odds", "job": "live", "remaining": 1614986, "sport": "ncaab", "time": "2026-12-31T01:45:22+00:00"}

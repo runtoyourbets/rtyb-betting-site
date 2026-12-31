@@ -32187,13 +32187,14 @@
    "sel": "away",
    "sport": "ncaab",
    "start": "2026-12-30T23:00Z",
-   "status": "pending",
+   "status": "L",
    "tags": [
     "Plus",
     "Rider",
     "Due"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": -1.0
   },
   "ncaab|401922026|game|total|hi": {
    "against": 0,
