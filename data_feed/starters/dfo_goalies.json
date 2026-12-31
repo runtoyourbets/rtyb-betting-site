@@ -1,24 +1,7 @@
 {
- "fetched": "2026-12-31T18:47Z",
+ "fetched": "2026-12-31T19:17Z",
  "days": {
   "2026-12-31": [
-   {
-    "away": "CAR",
-    "home": "DET",
-    "start": "2026-12-31T19:00:00.000Z",
-    "ag": {
-     "name": "Pyotr Kochetkov",
-     "status": "confirmed",
-     "news": "Kochetkov will start in Detroit on Thursday.",
-     "src": "Carolina Hurricanes"
-    },
-    "hg": {
-     "name": "Michal Postava",
-     "status": "confirmed",
-     "news": "Postava will start vs. Carolina on Thursday.",
-     "src": "Michael Whitaker"
-    }
-   },
    {
     "away": "PIT",
     "home": "OTT",
@@ -54,6 +37,23 @@
     }
    },
    {
+    "away": "CAR",
+    "home": "DET",
+    "start": "2026-12-31T19:00:00.000Z",
+    "ag": {
+     "name": "Pyotr Kochetkov",
+     "status": "confirmed",
+     "news": "Kochetkov will start in Detroit on Thursday.",
+     "src": "Carolina Hurricanes"
+    },
+    "hg": {
+     "name": "Michal Postava",
+     "status": "confirmed",
+     "news": "Postava will start vs. Carolina on Thursday.",
+     "src": "Michael Whitaker"
+    }
+   },
+   {
     "away": "WSH",
     "home": "CBJ",
     "start": "2026-12-31T19:00:00.000Z",
@@ -76,9 +76,9 @@
     "start": "2026-12-31T20:00:00.000Z",
     "ag": {
      "name": "Joel Hofer",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Hofer will start in Vegas on Thursday.",
+     "src": "Lou Korac"
     },
     "hg": {
      "name": "Carter Hart",
@@ -179,7 +179,7 @@
     "home": "SJ",
     "start": "2027-01-01T21:00:00.000Z",
     "ag": {
-     "name": "Dan Vladar",
+     "name": "Joseph Woll",
      "status": "projected",
      "news": null,
      "src": null
