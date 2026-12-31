@@ -692,7 +692,7 @@ phone menu, the site map and llms.txt; ride_tools.strip puts tool pills at the b
 Streaks page (streaks.tools_strip); the guides' Where to go next and the glossary (martingale, fibonacci-betting, paroli, let-it-ride,
 flat-betting, max-wager) link them. Don't use "rollover" as a search word: on Google it means a bonus's wagering requirement. What-ifs only, never "bet this tonight"; the 21+ line on each.
 - /betting-tools/let-it-ride/: Count wins, Hit a goal, Real streak (a team's best run on a bet, every price posted, a cash out slider), a Max
-  wager field (0 = no limit) and the gold box: what's left once a book stops you (typical limits, ride_tools.LIMITS; none for a
+  wager field (0 = no limit) and one plain line: what's left once a book stops you (typical limits, ride_tools.LIMITS; none for a
   market: $1,000). Chris, Dec 28: never name a book or prediction market on these pages (the futures price too): "Every betting
   shop and prediction market sets its own limits, and they are always changing." Biggest rides per sport, moneylines too; in-season sports first.
 - /futures/sudden-death/ (Chris named it) linked from the NFL, College Football and College Basketball futures pages (no
@@ -702,7 +702,7 @@ flat-betting, max-wager) link them. Don't use "rollover" as a search word: on Go
   made-up bracket and steps aside once the real one is out: wire in the real bracket by Selection Sunday (Mar 14, 2027).
   Last year's champions: content/tools/champions.json (Seahawks, Indiana, Michigan; add each new champion).
 - /betting-tools/bet-size-simulator/: flat, Martingale, Fibonacci, Paroli on your own numbers or a real team's season (bet it or fade
-  it), a stop and a max wager, and What's your next bet? (Won / Lost buttons, every system's next amount).
+  it), a stop and a max wager. The next bet (Won / Lost buttons) lives on the three system pages only.
 - /betting-tools/martingale-calculator/, fibonacci-calculator/, paroli-calculator/ (ride_tools.SYS): the next bet, the losing-streak
   (Paroli: winning) table, how it works, the good and the bad, and the system run on every team and bet this season (real_results; the
   numbers in the text are checked by tests/test_ride_tools.py test_systems).
@@ -718,6 +718,8 @@ flat-betting, max-wager) link them. Don't use "rollover" as a search word: on Go
   (nav.TOOL_GROUPS). Then each page, one by one, with him.
 - Next: a public second half calculator (the math only, never the plays or angles), hedge / no-vig / odds converter, and a series-price
   version of Sudden Death for the NBA, NHL and MLB (and college baseball's regionals, super regionals and CWS).
+- Page layouts (Chris, Dec 30): inputs left, answer right, on every tool; Let It Ride has no "Each sport's biggest ride" list; Sudden Death puts last
+  year's champion beside Future or roll it?; the system pages' streak table sits beside the inputs; FAQs in two columns on a computer; one text size.
 - The calculators are open to everyone; a real team takes a free account (access.json actions ride-real, [data-lr-real]); a guest
   can replay the biggest ride. Data: assets/ride/{slug}.json, every build. GA event betting_tool.
 
@@ -1090,7 +1092,7 @@ Numbers, Top Moves, Leaders and Yesterday's Best are off Home (the arenas and Od
 Picks, Today's Parlays (front.hub_parlays: the hub's three, parlay_hub.grid; tiers as the Parlays pages; Premium
 bundle {slug}/teams/hubparlays, access_client premiumFill; config where home/hub front.parlays), The Big Numbers, Top
 Moves, Streaks & Trends, Best Bets, Leaders, Yesterday's Results, the conferences row, the futures box. Phones: 2 cards a block.
-Calculators (Dec 18): a Calculate button (results wait for it, then follow every change), the prices in purple.
+Calculators: the answer sits beside the inputs and follows every change, no Calculate button (Chris, Dec 30); the prices in purple.
 Dec 19 (Chris): no switch anywhere. Home's sport pills are off ("users can find sports"), sport pages have no 1st Quarter /
 1st Half / Game switch (each block keeps its own pills; the Slate shows 1Q, 1H and Game rows, front.complete_markets
 with_game) and no Yesterday's Best (Home only). front.switch_bar returns only Run It Back (right of the row on Home; level

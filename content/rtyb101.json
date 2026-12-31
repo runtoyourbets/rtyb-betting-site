@@ -1247,11 +1247,7 @@
     },
     {
      "title": "Add your max wager",
-     "text": "Leave it at 0 for the dream. Type 500 and you see what you could really win once the house stops you."
-    },
-    {
-     "title": "Read the gold box",
-     "text": "That is the real number: what is left once your bet hits the limit and the rest stays in your pocket."
+     "text": "Leave it at 0 for the dream. Under the payout, one line tells you what you'd really end with once your book's limit stops you."
     },
     {
      "title": "Slide the cash out",
@@ -1291,11 +1287,7 @@
      },
      {
       "title": "Add your max wager",
-      "text": "Leave it at 0 for the dream. Type 500 and you see what you could really win once the house stops you."
-     },
-     {
-      "title": "Read the gold box",
-      "text": "That is the real number: what is left once your bet hits the limit and the rest stays in your pocket."
+      "text": "Leave it at 0 for the dream. Under the payout, one line tells you what you'd really end with once your book's limit stops you."
      },
      {
       "title": "Slide the cash out",
@@ -1429,7 +1421,7 @@
     },
     {
      "title": "Get your next bet",
-     "text": "Tap Won or Lost after each game and it tells you what each system bets next."
+     "text": "Open Martingale, Fibonacci or Paroli, tap Won or Lost after each game and it tells you what to bet next."
     }
    ],
    "tips": [
@@ -1473,7 +1465,7 @@
      },
      {
       "title": "Get your next bet",
-      "text": "Tap Won or Lost after each game and it tells you what each system bets next."
+      "text": "Open Martingale, Fibonacci or Paroli, tap Won or Lost after each game and it tells you what to bet next."
      }
     ],
     "tips": [
@@ -1511,7 +1503,7 @@
      "text": "Put in the price on the other side of each leg. That is how we take the book's cut out."
     },
     {
-     "title": "Tap Calculate",
+     "title": "Read the answer",
      "text": "You get the parlay's price, what it pays and your chance to win it."
     },
     {
@@ -1547,7 +1539,7 @@
       "text": "Put in the price on the other side of each leg. That is how we take the book's cut out."
      },
      {
-      "title": "Tap Calculate",
+      "title": "Read the answer",
       "text": "You get the parlay's price, what it pays and your chance to win it."
      },
      {
@@ -1586,7 +1578,7 @@
      "text": "This is the amount on each parlay, not the total. The calculator shows what the whole thing costs."
     },
     {
-     "title": "Tap Calculate",
+     "title": "Read the answer",
      "text": "See how many tickets you have, the cost and what comes back if all, most or only some of your legs win."
     }
    ],
@@ -1618,7 +1610,7 @@
       "text": "This is the amount on each parlay, not the total. The calculator shows what the whole thing costs."
      },
      {
-      "title": "Tap Calculate",
+      "title": "Read the answer",
       "text": "See how many tickets you have, the cost and what comes back if all, most or only some of your legs win."
      }
     ],

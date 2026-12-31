@@ -1,7 +1,7 @@
 """The betting tools (Chris, Dec 28): the hub (/betting-tools/), Let It Ride, the Bet Size Simulator, a page a system, and
 Sudden Death (/futures/sudden-death/).
 Let It Ride: what a bet becomes if every win rides on the next one: count the wins, hit a goal, or replay a real team's
-streak at the prices the books posted, with a max wager field (0 = none) and a gold box for what a house limit leaves.
+streak at the prices the books posted, with a max wager field (0 = none) and a line for what a house limit leaves.
 Bet Size Simulator: flat, Martingale, Fibonacci and Paroli on the same bets, a real team's season or your own numbers.
 Both read assets/ride/{slug}.json: every team's games this season, each bet's payout per $1 (1000 = even money,
 -1000 lost, 0 a push, null no price), the bet and the fade. The calculators are open to everyone; picking a real team
@@ -254,20 +254,6 @@ def tool_sports():
     return [[s, _DOCS[s]['name']] for s in order()]
 
 
-def ride_words():
-    """A sentence on each sport's biggest ride, in the built page (crawlers read it)."""
-    out = ''
-    for s in order():
-        d = _DOCS[s]
-        r = top_rides(d, 1)
-        if not r:
-            continue
-        amt, t, i, n, end = r[0]
-        tail = 'and it is still alive' if end is None else f'before it lost on {end[0]}' if end != 'gap' else 'before a game with no price'
-        out += f'<li><b>{esc(d["name"])}:</b> {esc(d["teams"][t][0])}, {esc(d["bets"][i][0])}. {n} straight {esc(d["when"])}, {tail}. $100 became {money(amt)}.</li>'
-    return f'<ul class="lr-ul">{out}</ul>' if out else ''
-
-
 def ride_page(root):
     qa = [('What does let it ride mean in sports betting?', 'You put the whole payout from one win, your bet and the profit, on the next bet. Keep winning and it grows fast. Lose once and it is all gone.'),
           ('How much does $100 become after 5 straight wins at -110?', f'About {money(100 * (1 + 100 / 110) ** 5)}. You would hit five straight about 1 time in 32.'),
@@ -275,8 +261,6 @@ def ride_page(root):
           ('Will a sportsbook let you keep letting it ride?', 'Not forever. Every betting shop and prediction market sets its own max wager, and they are always changing. Expect a lower one on quarters, periods and halves, often around $500 to $1,000, and a higher one on full games.')]
     return (f'<div class="lr hp-sec" data-lr-tool="letitride" data-lr-root="{root}">{crumb("Let It Ride Calculator", root, LIR)}{head("Let It Ride Calculator", "Roll every win into the next bet and see where it takes you.")}'
             f'{inline("lr-sports", tool_sports())}<div data-lr-app="ride"><noscript><p>Turn on JavaScript to use the calculator.</p></noscript></div>'
-            f'<section class="lr-sec"><h2>Each sport&rsquo;s biggest ride</h2><p class="lr-p">The best run by any team on any bet, rolled over at the prices the books posted. '
-            f'No book would take the last few bets at that size.</p>{ride_words()}</section>'
             f'{faq(qa)}{FOOT}</div>{script_tag(root)}')
 
 
@@ -299,9 +283,8 @@ def sim_page(root):
           ('What is the best bet sizing system?', 'None of them turns a losing bet into a winning one. Flat betting is the easiest on your bankroll and the easiest to track, which is why our records count every pick at the same size.')]
     return (f'<div class="lr hp-sec" data-lr-tool="betsize" data-lr-root="{root}">{crumb("Bet Size Simulator", root, BSS)}{head("Bet Size Simulator", "Same bets, four ways to size them: flat, Martingale, Fibonacci and Paroli. See who ends up ahead.")}'
             f'{inline("lr-sports", tool_sports())}<div data-lr-app="sim"><noscript><p>Turn on JavaScript to use the simulator.</p></noscript></div>'
-            f'<section class="lr-sec"><h2>What&rsquo;s your next bet?</h2><p class="lr-p">Tap Won or Lost after each game and every system tells you what to bet next.</p><div data-lr-app="next"></div></section>'
             f'<section class="lr-sec"><h2>The four systems</h2><div class="lr-learn">{cards}</div>'
-            f'<p class="lr-lead lr-gold">None of these turn a losing bet into a winning one. They only change how it feels on the way.</p></section>{faq(qa)}{FOOT}</div>{script_tag(root)}')
+            f'<p class="lr-p lr-after">None of these turn a losing bet into a winning one. They only change how it feels on the way. Open Martingale, Fibonacci or Paroli to track your own bets and get your next one.</p></section>{faq(qa)}{FOOT}</div>{script_tag(root)}')
 
 
 # ---------------------------------------------------------------- Sudden Death
@@ -362,7 +345,7 @@ def sd_app(kinds, root, champs=True):
         tabs = '<div class="lr-pills" role="group" aria-label="Tournament">' + ''.join(
             f'<button type="button" class="seg-btn" data-sd-kind="{k}" aria-pressed="{"true" if k == first else "false"}">{esc(t["name"])}</button>' for k, t in kinds.items()) + '</div>'
     tables = ''.join(f'<div data-sd-pane="{k}"{"" if k == first else " hidden"}>{sd_table(k, t)}'
-                     + (f'<h3 class="lr-h3">Last year&rsquo;s champion</h3>{champ_box(k, t.get("champ"))}' if champs and t.get('champ') else '') + '</div>'
+                     + (f'<div class="lr-lastyr"><section><h3 class="lr-h3">Last year&rsquo;s champion</h3>{champ_box(k, t["champ"])}</section><section><h3 class="lr-h3">Future or roll it?</h3>{PROS}</section></div>' if champs and t.get('champ') else '') + '</div>'
                      for k, t in kinds.items())
     return f'<div class="lr" data-lr-root="{root}">{inline("sd-data", data)}{tabs}<div data-lr-app="sudden"></div>{tables}</div>{script_tag(root)}'
 
@@ -383,7 +366,7 @@ def sudden_page(root):
           ('When does rolling it over pay more?', 'When your team is an underdog, or close to it, along the way. You also get to shop for the best price each game and stop whenever you want.'),
           ('Why only the NFL, the College Football Playoff and March Madness?', 'One loss ends it in all three, so a future is really a string of single games. The NBA, NHL and MLB play series, so there is no single moneyline to roll each round.')]
     return (f'<div class="hp-sec lr-page" data-lr-tool="suddendeath">{crumb("Sudden Death Calculator", root, SDC)}{head("Sudden Death Calculator", "Win or go home. Take the future, or roll the moneyline game by game?")}'
-            f'{sd_app(kinds, root)}<section class="lr lr-sec"><h2>Future or roll it?</h2>{PROS}</section>{faq(qa)}{FOOT}</div>')
+            f'{sd_app(kinds, root)}{faq(qa)}{FOOT}</div>')
 
 
 # ---------------------------------------------------------------- a page a system
@@ -499,7 +482,7 @@ def system_page(rel, root):
     text = ''.join(f'<section class="lr-sec lr-text"><h2>{h}</h2>{"".join(f"<p>{p}</p>" for p in ps)}</section>' for h, ps in secs)
     return (f'<div class="lr hp-sec" data-lr-tool="betsize" data-lr-root="{root}">{crumb(h1, root, rel)}{head(h1, sub)}'
             f'<div data-lr-app="next" data-lr-sys="{m}"><noscript><p>Turn on JavaScript to use the calculator.</p></noscript></div>'
-            f'{text}{results_table(m, name)}<p class="lr-p lr-next"><a href="{root}{BSS}">Try {name} against the other systems in the Bet Size Simulator &rarr;</a></p>'
+            f'<div class="lr-texts">{text}</div>{results_table(m, name)}<p class="lr-p lr-next"><a href="{root}{BSS}">Try {name} against the other systems in the Bet Size Simulator &rarr;</a></p>'
             f'{faq(qa)}{FOOT}</div>{script_tag(root)}')
 
 
