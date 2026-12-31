@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-31T16:14Z",
+ "fetched": "2026-12-31T16:44Z",
  "days": {
   "2026-12-31": [
    {
@@ -64,10 +64,10 @@
      "src": "Sammi Silber"
     },
     "hg": {
-     "name": "Jet Greaves",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "name": "Cam Talbot",
+     "status": "confirmed",
+     "news": "Talbot will start on Thursday vs. Washington.",
+     "src": "Wes Minke"
     }
    },
    {
@@ -214,9 +214,9 @@
     "start": "2027-01-01T23:00:00.000Z",
     "ag": {
      "name": "Jesper Wallstedt",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Wallstedt will start in Pittsburgh on Friday.",
+     "src": "Kevin Falness"
     },
     "hg": {
      "name": "Arturs Silovs",

@@ -41261,6 +41261,103 @@
    "tier": "B",
    "units": -1.0
   },
+  "ncaaf|401874429|1q|total|lo": {
+   "against": 0,
+   "agree": 2,
+   "align": "Aligned",
+   "away": "florida-gators",
+   "close": {
+    "line": 9.5,
+    "price": 114
+   },
+   "clv": -0.0565,
+   "clv_line": 0.0,
+   "date": "2026-12-31",
+   "evidence": [
+    "E1",
+    "E4"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401874429",
+   "home": "nebraska-cornhuskers",
+   "id": "ncaaf|401874429|1q|total|lo",
+   "line": 9.5,
+   "lines": [
+    "FLA 1Q total, season badge 82% (9-2) +6.23u",
+    "FLA 1Q total, 6 straight U"
+   ],
+   "mkt": "total",
+   "net": 4,
+   "other": null,
+   "pick": "1Q Under 9.5",
+   "posted": "2026-12-28T17:57Z",
+   "price": -110,
+   "says": [
+    "FLA has gone Under in the 1st quarter in 9 of 11 this season (82%).",
+    "FLA has gone Under in 6 straight 1st quarters."
+   ],
+   "seg": "1q",
+   "sel": "lo",
+   "sport": "ncaaf",
+   "start": "2026-12-31T17:00Z",
+   "status": "pending",
+   "tags": [
+    "Under",
+    "Plus",
+    "Rider"
+   ],
+   "tier": "B"
+  },
+  "ncaaf|401874429|game|ml|away": {
+   "against": 0,
+   "agree": 3,
+   "align": "Aligned",
+   "away": "florida-gators",
+   "close": {
+    "line": null,
+    "price": -117
+   },
+   "clv": -0.0442,
+   "date": "2026-12-31",
+   "evidence": [
+    "E5",
+    "E1",
+    "E4"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "401874429",
+   "home": "nebraska-cornhuskers",
+   "id": "ncaaf|401874429|game|ml|away",
+   "line": null,
+   "lines": [
+    "League: Back road favorites 71% (202-84) +2.43u",
+    "FLA GAME ml, leans W 8 of 12",
+    "FLA GAME ml, 3 straight W"
+   ],
+   "mkt": "ml",
+   "net": 4,
+   "other": null,
+   "pick": "FLA Game ML",
+   "posted": "2026-12-25T05:19Z",
+   "price": -140,
+   "says": [
+    "League trend: backing road favorites is 202-84 (71%) this season.",
+    "FLA has won in 8 of 12 this season.",
+    "FLA has won 3 straight games."
+   ],
+   "seg": "game",
+   "sel": "away",
+   "sport": "ncaaf",
+   "start": "2026-12-31T17:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider"
+   ],
+   "tier": "B"
+  },
   "ncaaf|401915245|game|total|hi": {
    "against": 1,
    "agree": 4,
