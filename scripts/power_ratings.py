@@ -364,10 +364,10 @@ def vb(sp, many, one):
     return one if sp.key in sports.COLLEGE else many
 
 
-def cell(sp, t, root, full=False):
-    """The logo and the name, linked. full: the whole name on a computer (San Antonio Spurs; Chris, Dec 30), short on phones."""
+def cell(sp, t, root):
+    """The logo and the name, linked: the whole name on a computer (San Antonio Spurs), the code on phones (Chris, Dec 31); college the school."""
     n, f = esc(nick(sp, t)), esc(sp.full_name(t))
-    name = f'<span class="pwr-l">{f}</span><span class="pwr-s">{n}</span>' if full and f != n else f'<span>{n}</span>'
+    name = f'<span class="pwr-l">{f}</span><span class="pwr-s">{esc(sp.code(t))}</span>' if sp.key not in sports.COLLEGE else f'<span>{n}</span>'
     href = sp.team_href(t, root)
     inner = f'{sp.badge(t, 24, root)}{name}'
     return f'<a class="gm-team pwr-team" href="{href}" title="{f}">{inner}</a>' if href else f'<span class="pwr-team" title="{f}">{inner}</span>'
@@ -794,7 +794,7 @@ def hub_page(docs, root):
     for k, doc in docs.items():
         sp, T = sport(k), doc['now']['teams']
         lab = label(k)
-        rows = ''.join(f'<tr><td class="pwr-n">{i}</td><th scope="row">{cell(sp, t, root, True)}</th><td class="pwr-p">{r100(T[t]["power"])}</td></tr>'
+        rows = ''.join(f'<tr><td class="pwr-n">{i}</td><th scope="row">{cell(sp, t, root)}</th><td class="pwr-p">{r100(T[t]["power"])}</td></tr>'
                        for i, t in enumerate(sorted(T, key=lambda t: -T[t]['power'])[:5], 1))
         cards += (f'<section class="st-card pwr-box"><h2>{icons.sport_icon(k)}<a href="{root}{path(k)}">{lab}</a>{f"<small>Final {doc['season']}</small>" if over(doc) else ""}</h2><table class="pwr-mini pwr-hubt"><tbody>{rows}</tbody></table>'
                   f'<p><a href="{root}{path(k)}">All {lab} teams &rarr;</a></p></section>')
