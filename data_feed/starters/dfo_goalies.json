@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-31T17:08Z",
+ "fetched": "2026-12-31T17:34Z",
  "days": {
   "2026-12-31": [
    {
@@ -116,9 +116,9 @@
     },
     "hg": {
      "name": "Dustin Wolf",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Wolf will start on Thursday vs. Winnipeg.",
+     "src": "Pat Steinberg"
     }
    },
    {
