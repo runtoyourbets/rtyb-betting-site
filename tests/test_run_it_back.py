@@ -170,5 +170,22 @@ class CollegeStraightUp(unittest.TestCase):
             self.assertFalse([x for x in front.result_rows(n.S, n.night_games, k) if 'ML' in x.label])
 
 
+class AllFinal(unittest.TestCase):
+    """Dec 30: the feed left Akron at UMass on 'pre' all night, and the report never got written."""
+    def check(self, state, now):
+        import front
+        g = {'state': state, 'start': '2026-12-30T23:00Z', 'odds': {'1h': {}}}
+        with mock.patch.object(R.sports, 'SPORTS', [{'key': 'ncaab', 'launched': True}]), \
+                mock.patch.object(front, 'Sport', return_value=mock.Mock(games=lambda d: [g])):
+            return R.all_final('2026-12-30', now)
+
+    def test_dead_feed_stops_holding(self):
+        self.assertTrue(self.check('pre', datetime(2026, 12, 31, 12, tzinfo=timezone.utc)))
+
+    def test_late_or_live_game_still_holds(self):
+        self.assertFalse(self.check('pre', datetime(2026, 12, 31, 1, tzinfo=timezone.utc)))
+        self.assertFalse(self.check('in', datetime(2026, 12, 31, 12, tzinfo=timezone.utc)))
+
+
 if __name__ == '__main__':
     unittest.main()

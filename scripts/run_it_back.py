@@ -808,14 +808,26 @@ def night_facts(night):
     return out
 
 
-def all_final(night):
-    """Every game of the night with a line is final (nothing still on or postponed-pending)."""
+STALE_H = 6   # a game still "not started" this long after its start time is a dead feed, not a late game
+
+
+def all_final(night, now_utc=None):
+    """Every game of the night with a line is final (nothing still on or postponed-pending). A game the feed never
+    started (Dec 30: Akron at UMass sat at 'pre' all night and held the whole report) stops counting after STALE_H hours."""
     import front
+    now = now_utc or datetime.now(timezone.utc)
+
+    def dead(g):
+        try:
+            start = datetime.fromisoformat(g['start'].replace('Z', '+00:00'))
+        except (KeyError, AttributeError, ValueError):
+            return False
+        return g.get('state') == 'pre' and now - start > timedelta(hours=STALE_H)
     for sp in sports.SPORTS:
         if not sp.get('launched'):
             continue
         for g in front.Sport(sp).games(night):
-            if ((g.get('fo') or {}).get('game') or g.get('odds')) and g.get('state') in ('pre', 'in'):
+            if ((g.get('fo') or {}).get('game') or g.get('odds')) and g.get('state') in ('pre', 'in') and not dead(g):
                 return False
     return True
 
@@ -902,7 +914,7 @@ def draft(night=None, now_utc=None, force=False):
         return cur
     if cur and cur.get('status') not in ('redraft',) and not force:
         return None
-    if not force and ((now.hour, now.minute) < DRAFT_AT or not all_final(night)):
+    if not force and ((now.hour, now.minute) < DRAFT_AT or not all_final(night, now_utc)):
         return None
     facts = cur['facts'] if cur and cur.get('facts') else night_facts(night)
     if not facts:
