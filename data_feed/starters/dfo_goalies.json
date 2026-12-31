@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-31T02:04Z",
+ "fetched": "2026-12-31T02:33Z",
  "days": {
   "2026-12-30": [
    {
@@ -59,15 +59,15 @@
     "start": "2026-12-31T02:30:00.000Z",
     "ag": {
      "name": "Joey Daccord",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Daccord will start Wednesday in Vancouver.",
+     "src": "Seattle Kraken"
     },
     "hg": {
      "name": "Leevi Merilainen",
-     "status": "likely",
-     "news": "Merilainen is in the starter's crease at Vancouver's morning skate.",
-     "src": "Jeff Paterson"
+     "status": "confirmed",
+     "news": "Merilainen will start Wednesday vs. the Kraken.",
+     "src": "Brendan Batchelor"
     }
    },
    {
@@ -76,9 +76,9 @@
     "start": "2026-12-31T03:00:00.000Z",
     "ag": {
      "name": "Sergei Bobrovsky",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Bobrovsky led the Maple Leafs onto the ice for warmups.",
+     "src": "Zach Dooley"
     },
     "hg": {
      "name": "Anton Forsberg",

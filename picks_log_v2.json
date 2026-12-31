@@ -25251,13 +25251,14 @@
    "sel": "away",
    "sport": "ncaab",
    "start": "2026-12-31T00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Plus",
     "Rider",
     "Hot"
    ],
-   "tier": "A"
+   "tier": "A",
+   "units": 0.9091
   },
   "ncaab|401919218|1h|ats|away": {
    "against": 0,
@@ -38203,12 +38204,13 @@
    "sel": "hi",
    "sport": "ncaab",
    "start": "2026-12-31T00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Hot"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.9259
   },
   "ncaab|401927340|1h|total|hi": {
    "against": 0,
@@ -38486,6 +38488,112 @@
    ],
    "tier": "A",
    "units": -1.0
+  },
+  "ncaab|401927749|game|ats|home": {
+   "against": 0,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "east-carolina-pirates",
+   "close": {
+    "line": -17.5,
+    "price": -105
+   },
+   "clv": 0.0,
+   "clv_line": -2.0,
+   "date": "2026-12-30",
+   "evidence": [
+    "E1",
+    "E3",
+    "E1",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401927749",
+   "home": "memphis-tigers",
+   "id": "ncaab|401927749|game|ats|home",
+   "line": -19.5,
+   "lines": [
+    "ECU GAME ats, season badge 25% (3-9) +5.40u",
+    "ECU GAME ats, Last 10 20% (2-8) +5.40u",
+    "MEM GAME ats, leans W 8 of 13"
+   ],
+   "mkt": "ats",
+   "net": 5,
+   "other": null,
+   "pick": "MEM Game Spread -19.5",
+   "posted": "2026-12-30T05:29Z",
+   "price": -105,
+   "says": [
+    "ECU has covered in just 3 of 12 this season (25%).",
+    "MEM has covered in 8 of 13 this season.",
+    "Matchup: MEM usually covers and ECU usually doesn't (Mismatch).",
+    "ECU has covered in just 2 of its last 10 (20%)."
+   ],
+   "seg": "game",
+   "sel": "home",
+   "sport": "ncaab",
+   "start": "2026-12-31T02:30Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "ncaab|401927749|game|total|hi": {
+   "against": 0,
+   "agree": 5,
+   "align": "Mixed",
+   "away": "east-carolina-pirates",
+   "close": {
+    "line": 156.5,
+    "price": -110
+   },
+   "clv": 0.0023,
+   "clv_line": -2.0,
+   "date": "2026-12-30",
+   "evidence": [
+    "E1",
+    "E5",
+    "E3",
+    "E1",
+    "E2"
+   ],
+   "evidence_against": [],
+   "for": 7,
+   "game": "401927749",
+   "home": "memphis-tigers",
+   "id": "ncaab|401927749|game|total|hi",
+   "line": 158.5,
+   "lines": [
+    "ECU GAME total, season badge 75% (9-3) +5.31u",
+    "League: Over: conference games 57% (109-81) +20.63u",
+    "ECU GAME total, Last 10 70% (7-3) +3.49u"
+   ],
+   "mkt": "total",
+   "net": 7,
+   "other": null,
+   "pick": "Game Over 158.5",
+   "posted": "2026-12-30T05:29Z",
+   "price": -109,
+   "says": [
+    "ECU has gone Over in 9 of 12 this season (75%).",
+    "League trend: conference games have gone Over, 109-81 (57%) this season.",
+    "MEM has gone Over in 8 of 13 this season.",
+    "Matchup: both teams lean Over (Fireworks).",
+    "ECU has gone Over in 7 of its last 10 (70%)."
+   ],
+   "seg": "game",
+   "sel": "hi",
+   "sport": "ncaab",
+   "start": "2026-12-31T02:30Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Hot"
+   ],
+   "tier": "A"
   },
   "ncaab|401927750|game|ats|home": {
    "against": 1,
@@ -63909,6 +64017,116 @@
    "tags": [
     "Plus",
     "Hot"
+   ],
+   "tier": "B"
+  },
+  "nhl|2026020640|1p|total|hi": {
+   "against": 0,
+   "agree": 6,
+   "align": "Mixed",
+   "away": "SEA",
+   "close": {
+    "line": 1.5,
+    "price": -145
+   },
+   "clv": 0.0,
+   "clv_line": 0.0,
+   "date": "2026-12-30",
+   "evidence": [
+    "E1",
+    "E3",
+    "E6",
+    "E1",
+    "E2",
+    "E8"
+   ],
+   "evidence_against": [],
+   "for": 7,
+   "game": "2026020640",
+   "home": "VAN",
+   "id": "nhl|2026020640|1p|total|hi",
+   "line": 1.5,
+   "lines": [
+    "SEA 1P total, season badge 78% (29-8) +12.26u",
+    "SEA 1P total, Last 10 90% (9-1) +4.91u",
+    "SEA 1P total, Away 14-3"
+   ],
+   "mkt": "total",
+   "net": 7,
+   "other": null,
+   "pick": "1P Over 1.5",
+   "posted": "2026-12-30T05:29Z",
+   "price": -145,
+   "says": [
+    "SEA has gone Over in the 1st period in 29 of 37 this season (78%).",
+    "VAN has gone Over in the 1st period in 24 of 39 this season.",
+    "Matchup: both teams lean Over in the 1st period (Fireworks).",
+    "SEA has gone Over in the 1st period in 9 of its last 10 (90%).",
+    "SEA has gone Over in the 1st period in 14 of 17 on the road.",
+    "Season scoring averages project 2.1 in the 1st period, against a total of 1.5."
+   ],
+   "seg": "1p",
+   "sel": "hi",
+   "sport": "nhl",
+   "start": "2026-12-31T02:30:00Z",
+   "status": "pending",
+   "tags": [
+    "Over",
+    "Hot",
+    "Road Weary"
+   ],
+   "tier": "A"
+  },
+  "nhl|2026020640|game|ats|away": {
+   "against": 0,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "SEA",
+   "close": {
+    "line": -1.5,
+    "price": 209
+   },
+   "clv": -0.3907,
+   "clv_line": 3.0,
+   "date": "2026-12-30",
+   "evidence": [
+    "E5",
+    "E1",
+    "E3",
+    "E7"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "2026020640",
+   "home": "VAN",
+   "id": "nhl|2026020640|game|ats|away",
+   "line": 1.5,
+   "lines": [
+    "League: Back road underdogs 65% (257-141) +8.62u",
+    "SEA GAME ats, leans W 23 of 37",
+    "SEA GAME ats, Last 10 80% (8-2) +3.57u"
+   ],
+   "mkt": "ats",
+   "net": 5,
+   "other": null,
+   "pick": "SEA Game Puck Line +1.5",
+   "posted": "2026-12-30T05:58Z",
+   "price": -250,
+   "says": [
+    "League trend: backing road underdogs is 257-141 (65%) this season.",
+    "SEA has covered in 23 of 37 this season.",
+    "SEA has covered in 8 of its last 10 (80%).",
+    "Due: league-wide, full-game road teams have hit 42% over the last 7 days, against 56% on the season."
+   ],
+   "seg": "game",
+   "sel": "away",
+   "sport": "nhl",
+   "start": "2026-12-31T02:30:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Hot",
+    "Due"
    ],
    "tier": "B"
   }
