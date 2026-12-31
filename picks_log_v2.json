@@ -13412,13 +13412,14 @@
    "sel": "home",
    "sport": "nba",
    "start": "2026-12-31T00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Chalk",
     "Rider",
     "Fresh"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.5
   },
   "nba|401910220|1q|total|lo": {
    "against": 0,
@@ -13465,14 +13466,15 @@
    "sel": "lo",
    "sport": "nba",
    "start": "2026-12-31T00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Under",
     "Hot",
     "Home Cooking",
     "Road Weary"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.9615
   },
   "nba|401910221|1q|ats|away": {
    "against": 0,
@@ -13584,6 +13586,58 @@
     "Road Weary"
    ],
    "tier": "A"
+  },
+  "nba|401910225|1h|ats|away": {
+   "against": 0,
+   "agree": 4,
+   "align": "Mixed",
+   "away": "hou",
+   "close": {
+    "line": -2.5,
+    "price": -118
+   },
+   "clv": 0.0221,
+   "clv_line": -1.0,
+   "date": "2026-12-30",
+   "evidence": [
+    "E5",
+    "E1",
+    "E3",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 5,
+   "game": "401910225",
+   "home": "gs",
+   "id": "nba|401910225|1h|ats|away",
+   "line": -3.5,
+   "lines": [
+    "League: Back teams on a back-to-back 57% (63-47) +10.80u",
+    "HOU 1H ats, leans W 21 of 32",
+    "HOU 1H ats, Last 10 70% (7-3) +3.48u"
+   ],
+   "mkt": "ats",
+   "net": 5,
+   "other": null,
+   "pick": "HOU 1H Spread -3.5",
+   "posted": "2026-12-30T07:27Z",
+   "price": -108,
+   "says": [
+    "League trend: backing teams on a back-to-back is 63-47 (57%) this season.",
+    "HOU has covered the 1st-half spread in 21 of 32 this season.",
+    "HOU has covered the 1st-half spread in 7 of its last 10 (70%).",
+    "GS has covered the 1st-half spread in just 2 of its last 10 (20%)."
+   ],
+   "seg": "1h",
+   "sel": "away",
+   "sport": "nba",
+   "start": "2026-12-31T03:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Hot"
+   ],
+   "tier": "B"
   },
   "nba|401937079|1h|ats|away": {
    "against": 0,
@@ -63965,12 +64019,13 @@
    "sel": "hi",
    "sport": "nhl",
    "start": "2026-12-31T00:00:00Z",
-   "status": "pending",
+   "status": "W",
    "tags": [
     "Over",
     "Road Weary"
    ],
-   "tier": "B"
+   "tier": "B",
+   "units": 0.7407
   },
   "nhl|2026020639|1p|ml3|tie": {
    "against": 0,
@@ -64127,6 +64182,108 @@
     "Plus",
     "Hot",
     "Due"
+   ],
+   "tier": "B"
+  },
+  "nhl|2026020641|1p|ml3|tie": {
+   "against": 0,
+   "agree": 3,
+   "align": "Mixed",
+   "away": "TOR",
+   "close": {
+    "line": null,
+    "price": 175
+   },
+   "clv": -0.0137,
+   "date": "2026-12-30",
+   "evidence": [
+    "E5",
+    "E3",
+    "E3"
+   ],
+   "evidence_against": [],
+   "for": 4,
+   "game": "2026020641",
+   "home": "LA",
+   "id": "nhl|2026020641|1p|ml3|tie",
+   "line": null,
+   "lines": [
+    "League: Tie: non-conference games 39% (107-170) +24.11u",
+    "TOR 1P ml3, Last 10 50% (5-5) +3.95u",
+    "TOR 1P ml3, Last 10 50% (5-5) +3.95u"
+   ],
+   "mkt": "ml3",
+   "net": 4,
+   "other": null,
+   "pick": "1P Tie (3-Way)",
+   "posted": "2026-12-30T05:29Z",
+   "price": 165,
+   "says": [
+    "League trend: non-conference games have ended tied, 107-170 (39%) this season.",
+    "TOR has been tied after the 1st period in 5 of its last 10 (50%)."
+   ],
+   "seg": "1p",
+   "sel": "tie",
+   "sport": "nhl",
+   "start": "2026-12-31T03:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Plus",
+    "Hot"
+   ],
+   "tier": "B"
+  },
+  "nhl|2026020641|game|ml|home": {
+   "against": 1,
+   "agree": 4,
+   "align": "Split",
+   "away": "TOR",
+   "close": {
+    "line": null,
+    "price": -149
+   },
+   "clv": -0.038,
+   "date": "2026-12-30",
+   "evidence": [
+    "E5",
+    "E1",
+    "E3",
+    "E4"
+   ],
+   "evidence_against": [
+    "E7"
+   ],
+   "for": 5,
+   "game": "2026020641",
+   "home": "LA",
+   "id": "nhl|2026020641|game|ml|home",
+   "line": null,
+   "lines": [
+    "League: Back opponents of a back-to-back team 63% (72-42) +10.77u",
+    "TOR GAME ml, leans L 28 of 41",
+    "TOR GAME ml, Last 10 20% (2-8) +3.74u"
+   ],
+   "mkt": "ml",
+   "net": 4,
+   "other": "Due: league-wide, full-game road teams have hit 33% over the last 7 days, against 47% on the season.",
+   "pick": "LA Game ML",
+   "posted": "2026-12-30T05:29Z",
+   "price": -175,
+   "says": [
+    "League trend: backing opponents of a back-to-back team is 72-42 (63%) this season.",
+    "TOR has lost in 28 of 41 this season.",
+    "TOR has won in just 2 of its last 10 (20%).",
+    "LA has won 3 straight games."
+   ],
+   "seg": "game",
+   "sel": "home",
+   "sport": "nhl",
+   "start": "2026-12-31T03:00:00Z",
+   "status": "pending",
+   "tags": [
+    "Chalk",
+    "Rider",
+    "Hot"
    ],
    "tier": "B"
   }
