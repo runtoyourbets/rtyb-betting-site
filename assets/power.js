@@ -222,7 +222,7 @@
     if (d.ml) pl = 1 / (1 + Math.exp(-(d.puck[0] + d.puck[1] * Math.log(q / (1 - q)))));
     var box = function (n, v, sub) { return '<div class="lr-box"><span>' + n + '</span><b>' + v + '</b><span>' + sub + '</span></div>'; };
     var money = box('Projected moneyline', esc(fav) + ' ' + fair(q), bm);
-    $('[data-res]', tool).innerHTML = '<div class="lr-vs pwr-three">' + (d.ml ? money + box('Projected puck line', esc(fav) + ' -1.5<br>' + fair(pl), 'Wins by 2 or more ' + Math.round(100 * pl) + '%')
+    $('[data-res]', tool).innerHTML = '<div class="lr-vs pwr-three">' + (d.ml ? money + box('Projected ' + d.w.line, esc(fav) + ' -1.5<br>' + fair(pl), 'Wins by 2 or more ' + Math.round(100 * pl) + '%')
       : box('Projected spread', x ? esc(fav) + ' -' + x : 'Pick&rsquo;em', bs) + money)
       + '<div class="lr-box"><span>Projected total</span><b>' + tot + '</b><span>' + bt + '</span></div></div>'
       + '<div class="st-card pwr-box"><h2>How we got there</h2><table class="pwr-mini"><tbody>'
@@ -234,7 +234,7 @@
       + '<tr><th scope="row">Average game</th><td>' + S.avg.toFixed(1) + '</td></tr>'
       + '<tr><th scope="row">' + esc(A) + '</th><td>' + sg(S.ta) + '</td></tr><tr><th scope="row">' + esc(H) + '</th><td>' + sg(S.th) + '</td></tr>'
       + '<tr class="pwr-res"><th scope="row">Total</th><td>' + r1(S.avg + S.ta + S.th).toFixed(1) + '</td></tr></tbody></table>'
-      + '<p>' + (d.ml ? 'We don&rsquo;t rate tonight&rsquo;s goalie. If a backup is in, take some points off that team.' : 'We round the spread and the total to the nearest half point.') + ' The projected moneyline has no cut in it, so the books&rsquo; favorite usually costs a little more.</p></div>';
+      + '<p>' + (d.ml ? 'We don&rsquo;t rate the ' + d.w.who + '. If a weaker one is starting, take some points off that team.' : 'We round the spread and the total to the nearest half point.') + ' The projected moneyline has no cut in it, so the books&rsquo; favorite usually costs a little more.</p></div>';
   }
   function draw() {
     var d = D[S.k], T = d.teams;
@@ -244,7 +244,7 @@
         return '<option value="' + i + '"' + (g[0] === S.a && g[1] === S.h ? ' selected' : '') + '>' + esc(T[g[0]][0]) + ' at ' + esc(T[g[1]][0]) + '</option>'; }).join('') + '</select></label>' : '')
       + row('ra', sel('a', S.a), S.ra, 'Away. We have them at ' + S.oa.toFixed(1), T[S.a][3])
       + row('rh', sel('h', S.h), S.rh, 'Home. We have them at ' + S.oh.toFixed(1), T[S.h][3])
-      + row('e', '<b>Home ' + d.edge + ' edge</b>', S.e, 'Set it to 0 for ' + (d.ml ? 'neutral ice' : 'a neutral ' + d.court))
+      + row('e', '<b>Home ' + d.edge + ' edge</b>', S.e, 'Set it to 0 for ' + (d.ml ? d.w.off : 'a neutral ' + d.court))
       + '<button type="button" class="seg-btn pwr-rst" data-reset>Back to our ratings</button></div><div data-res aria-live="polite"></div></div>';
     out();
   }

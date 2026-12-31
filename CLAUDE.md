@@ -757,13 +757,16 @@ add up; never "split the middle"). One home edge a league (a team's own made it 
   11, NCAAB 11.5, NCAAF 14.25, WNBA 12; three seasons of closing spreads vs no-vig moneylines, about 1.4% off). Every sport's page has two cards
   (power_ratings.lesson): "Why are the Senators -195?" (the day's game we're closest to the books on: ratings, gap, home edge, chance, fair price,
   the books' cut) and the gap / spread to moneyline chart. Puck line: by_two, fitted on 3,134 games. Make Your Own Line shows the moneyline
-  everywhere, the puck line for the NHL. No edge: 5+ points off the books went 211-319. The test records stay in CFG and here, never on the pages (Chris, Dec 31: "we don't need to show those records"); the numbers are called projected spread / moneyline / total. MLB and College Baseball next.
+  everywhere, the puck line for the NHL. No edge: 5+ points off the books went 211-319. The test records stay in CFG and here, never on the pages (Chris, Dec 31: "we don't need to show those records"); the numbers are called projected spread / moneyline / total.
 - Series Price (Chris, Dec 31: "if the Spurs were to meet the Knicks in the finals right now... you could also just say it's a guesstimate"):
   /betting-tools/series-price/ (scripts/series_price.py, the [data-pwr-series] part of power_client.js, tests/test_series_price.py). NBA, NHL, WNBA:
   two teams, their ratings, home court (the better record unless changed), best of 3 / 5 / 7, games won so far; the projected series price, one
   game at each building, how long it goes. In the Betting Tools row, the hub, the three futures pages (futures_pages.series_pill), the ratings pages'
   Keep going, site map, llms.txt. Checked on 51 real NBA / WNBA series (favorites said 75% / 67%, won 70% / 71%); 2026 Finals ours -195, books -205;
   none of it on the page. MLB and College Baseball join when they have ratings (the World Series is 2-3-2, the Wild Card all at one park).
+- College Baseball (Chris, Dec 31: "last year's ratings for power conferences"; CFG `only`): /college-baseball/power-ratings/, the 63 SEC, ACC, Big 12 and Big Ten teams, 100 = the middle
+  of those; the open rating (Mar 6), the final and the change; the moneyline like hockey, a run line (-1.5) in Make Your Own Line, runs for totals. Words per moneyline sport: CFG `w`. Not rated: the starting
+  pitcher. Off-season pages say Final instead of Current. Books' prices count 60%, scores 40%, tested on 851 games. MLB is next, the same way.
 - Table lengths (Chris, Dec 31): pro sports show every team on a computer (phones 10, then Show all teams). College opens on the top 25 (phones 10), then
   10 more a tap, with a conference dropdown and Find a team that drive both the Spread and Totals tables (power_ratings.finder, data-pwr-col); a picked
   conference shows all its teams with their national rank. The day's games: 10, then Show all. College's "Why is ...?" card uses the best teams' game

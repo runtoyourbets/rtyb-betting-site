@@ -7,7 +7,7 @@ A power rating is one number that says how good a team is right now. Put two of 
 
 ## What is a power rating?
 
-At Run To Your Bets, 100 is the baseline, right in the middle of the league. A 105 is 5 points better than that. A 97 is 3 points worse. Hockey uses the same 100, but a point there is about 1% of win chance, because hockey is priced on the moneyline.
+At Run To Your Bets, 100 is the baseline, right in the middle of the league. A 105 is 5 points better than that. A 97 is 3 points worse. Hockey and college baseball use the same 100, but a point there is about 1% of win chance, because they're priced on the moneyline.
 
 A ranking only tells you who's first and who's second. A rating tells you how far apart they are, and that's what a spread is.
 
@@ -64,7 +64,7 @@ Then the line goes up and people bet it. If a lot of respected money comes in on
 
 ## How we make our ratings
 
-Half of a team's rating is **how good the books think it is**. We get that from the spreads they post. In hockey, we use the moneylines with the cut taken out, and that side counts for more. If a team keeps getting favored by more against the same kind of opponent, its rating goes up.
+Half of a team's rating is **how good the books think it is**. We get that from the spreads they post. In hockey and college baseball, we use the moneylines with the cut taken out, and that side counts for more. If a team keeps getting favored by more against the same kind of opponent, its rating goes up.
 
 The other half is **how good it's really been**. We get that from the final scores and who the team played. Beating a good team by 10 counts for more than beating a bad one by 10, and a blowout only counts for so much.
 
@@ -103,7 +103,7 @@ Yes. Ratings are the starting point for a line. Oddsmakers adjust it for injurie
 ## Where to go next
 
 - [Power ratings](/power-ratings/): every team, updated every day
-- [NBA power ratings](/nba/power-ratings/) · [NFL power ratings](/nfl/power-ratings/) · [NHL power ratings](/nhl/power-ratings/)
+- [NBA power ratings](/nba/power-ratings/) · [NFL power ratings](/nfl/power-ratings/) · [NHL power ratings](/nhl/power-ratings/) · [College Baseball power ratings](/college-baseball/power-ratings/)
 - [Make your own line](/betting-tools/make-your-own-line/): move the ratings and see your number
 - [Series Price](/betting-tools/series-price/): what a best of 3, 5 or 7 should cost
 - [Spread explained](/betting-guides/spread/) · [Totals explained](/betting-guides/totals/)
