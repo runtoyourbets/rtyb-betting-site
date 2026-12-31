@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-31T16:44Z",
+ "fetched": "2026-12-31T17:08Z",
  "days": {
   "2026-12-31": [
    {
@@ -25,15 +25,15 @@
     "start": "2026-12-31T19:00:00.000Z",
     "ag": {
      "name": "Arturs Silovs",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Silovs will start in Ottawa on Thursday.",
+     "src": "Josh Getzoff"
     },
     "hg": {
      "name": "Linus Ullmark",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Ullmark will start Thursday vs. Pittsburgh.",
+     "src": "Bruce Garrioch"
     }
    },
    {
@@ -132,10 +132,10 @@
      "src": null
     },
     "hg": {
-     "name": "Jake Oettinger",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "name": "Casey DeSmith",
+     "status": "confirmed",
+     "news": "DeSmith will start on Thursday vs. NYR.",
+     "src": "Bruce LeVine"
     }
    }
   ],
