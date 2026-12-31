@@ -1,0 +1,45 @@
+{
+ "id": "nhl-2026-12-31-jets-vs-flames",
+ "sport": "nhl",
+ "game": "2026020648",
+ "date": "2026-12-31",
+ "away": "WPG",
+ "home": "CGY",
+ "start": "2027-01-01T01:00:00Z",
+ "status": "draft",
+ "headline": "Jets vs Flames Best Bets, Picks & Predictions: 1st Period (Dec 31)",
+ "dek": "Jets vs Flames on New Year's Eve: Winnipeg just got shut out 5-0, and Calgary has scored in the 1st period in 13 of its 18 home games this season.",
+ "summary": [
+  "The Jets visit the Flames on Thursday at 8:00 PM ET, three days after a 5-0 loss to San Jose.",
+  "Key number: the 1st period has gone Over 1.5 in 12 of Calgary's 18 home games.",
+  "Expect Winnipeg to come out pushing, against a Flames team that starts faster in its own building."
+ ],
+ "take": "The Jets got embarrassed on Monday. San Jose beat them 5-0 in their own building, and it was 3-0 after one. They've had two days to sit with it.\n\nI expect them to come out pushing. Sometimes that works, and sometimes you get caught going the other way. I don't care which one it is. I just want two goals.\n\nCalgary is the right place for it. The Flames aren't a great team, but they're a different team at home in the 1st period. They've scored in 13 of 18 there. On the road, it's 8 of 22.\n\n**Stuart Skinner** and the Jets have had trouble early all season. They've given up a 1st period goal in 26 of 41 games. So you have a home team that starts fast and a road team that gives one up most nights.\n\nThat could be one goal right there. Now we need one more, and I think the Jets have something to prove.",
+ "angle": "### Calgary at home\n\nThe 1st period has gone Over 1.5 in **67% (12-6)** of the Flames' home games. They've scored in **13 of 18** and allowed one in 9 of 18.\n\n### Winnipeg early\n\nJets games are **59% (24-17)** to the 1st period Over, and **70% (7-3)** in the last 10. On the road they've given up a 1st period goal in **13 of 21**.\n\n### After a shutout\n\nOver the last three seasons, when a team comes off a shutout loss, its next 1st period has gone Over **56% (175-138)** of the time.\n\n### What's working against us\n\nThe price. At -129, this has to hit about 56% of the time just to break even. The Flames have also gone cold early. They were scoreless in the 1st period in six of their last seven games. And the Jets have scored in the 1st in only 10 of 21 road games.",
+ "bets": [
+  {
+   "seg": "1p",
+   "mk": "total",
+   "side": "over",
+   "line": 1.5,
+   "price": -129,
+   "u": 1
+  }
+ ],
+ "bf_off": [],
+ "go_live": null,
+ "show": "kickoff",
+ "pin": false,
+ "team_pages": true,
+ "drafted": {
+  "model": "claude-opus-5-6",
+  "at": "2026-12-31T18:00:20Z",
+  "bets": [
+   {
+    "seg": "1p",
+    "mk": "total",
+    "side": "over"
+   }
+  ]
+ }
+}
