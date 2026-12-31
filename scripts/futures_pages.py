@@ -312,7 +312,7 @@ def pills(root, cur, keys):
     for k in keys:
         out.append(f'<a class="bb-pill fu-pill{" on" if cur == k else ""}" href="{root}{sports.BY_KEY[k]["slug"]}/futures/">'
                    f'{icons.sport_icon(k)}<span>{sports.pill_name(k, PILL.get(k, WORDS[k][0]))}</span></a>')
-    return f'<nav class="bb-pills fu-pills" aria-label="Futures">{"".join(out)}{sd_pill(cur, root)}</nav>'
+    return f'<nav class="bb-pills fu-pills" aria-label="Futures">{"".join(out)}{sd_pill(cur, root)}{series_pill(cur, root)}</nav>'
 
 
 def tools(root, key):
@@ -323,6 +323,16 @@ def tools(root, key):
         return T.strip(root, keys, 'Betting tools', 'See what a run pays before you bet on one.')
     except Exception:   # noqa: BLE001
         return ''
+
+
+def series_pill(key, root):
+    """The Series Price tool, on the futures pages of the leagues that play series (Chris, Dec 31)."""
+    import ride_tools as T
+    import series_price
+    if key not in series_price.LENGTHS or not os.path.exists(os.path.join(ROOT, sports.BY_KEY[key]['slug'], 'power-ratings')):
+        return ''
+    return (f'<a class="bb-pill fu-pill fu-sd" href="{root}{T.SER}#{key}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
+            f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{T.CARDS[T.SER][2]}</svg><span>Series Price</span></a>')
 
 
 def sd_pill(key, root):

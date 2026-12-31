@@ -53,7 +53,9 @@ def text(base):
         out += ['', '## Line moves', '', link(base, 'line-moves/', 'Line moves', 'every line move since the open today, 1st quarter, 1st half, 1st period and full game, by sport')]
     if os.path.exists(os.path.join(ROOT, 'power-ratings', 'index.html')):   # Power Ratings (Chris, Dec 29)
         out += ['', '## Power ratings', '', link(base, 'power-ratings/', 'Power ratings', 'every NBA, NFL, NHL, WNBA, college basketball and college football team rated, 100 is the baseline, with the chance to win and fair moneyline, updated every day'),
-                link(base, 'betting-tools/make-your-own-line/', 'Make Your Own Line', 'pick two teams, change the ratings and see the spread and total')]
+                link(base, 'betting-tools/make-your-own-line/', 'Make Your Own Line', 'pick two teams, change the ratings and see the projected spread, moneyline and total')]
+    if os.path.exists(os.path.join(ROOT, 'betting-tools', 'series-price', 'index.html')):
+        out.append(link(base, 'betting-tools/series-price/', 'Series Price Calculator', 'the projected series price for any two NBA, NHL or WNBA teams, best of 3, 5 or 7, with home court'))
     if os.path.exists(os.path.join(ROOT, 'futures', 'index.html')):   # written by the build before llms.txt
         out += ['', '## Futures odds', '', link(base, 'futures/', 'Futures odds', 'odds to win the Super Bowl, the NBA title, the Stanley Cup, March Madness and the College Football Playoff, best price per team')]
     if os.path.exists(os.path.join(ROOT, 'tv', 'index.html')):   # written by the build before llms.txt (tests run on committed pages)

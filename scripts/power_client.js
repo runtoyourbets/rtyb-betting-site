@@ -59,6 +59,104 @@
     if (location.hash === '#totals') show('totals');
   }
 
+  /* Series Price (scripts/series_price.py; Chris, Dec 31): H is the team with home court. */
+  (function () {
+    var box = $('[data-pwr-series]');
+    if (!box) return;
+    var D = JSON.parse($('script[data-pwr-sdata]', box).textContent), keys = Object.keys(D), ORDER = { 7: 'HHAAHAH', 5: 'HHAAH', 3: 'HAH' }, S = {};
+    function pick(k, a, b) {
+      var T = D[k].teams;
+      S = { k: k, a: a, b: b, ra: T[a][1], rb: T[b][1], home: T[b][2] > T[a][2] ? 'b' : 'a', n: S.n || 7, wa: 0, wb: 0 };
+    }
+    function play(ph, pr, n, w0, l0) {   // every way it can end: {'4-2': chance}
+      var need = (n + 1) / 2, st = {}, end = {};
+      st[w0 + '-' + l0] = 1;
+      ORDER[n].slice(w0 + l0).split('').forEach(function (g) {
+        var p = g === 'H' ? ph : pr, nx = {};
+        Object.keys(st).forEach(function (s) {
+          var w = +s.split('-')[0], l = +s.split('-')[1];
+          [[w + 1, l, p], [w, l + 1, 1 - p]].forEach(function (x) {
+            var t = x[0] === need || x[1] === need ? end : nx, key = x[0] + '-' + x[1];
+            t[key] = (t[key] || 0) + st[s] * x[2];
+          });
+        });
+        st = nx;
+      });
+      return end;
+    }
+    function sel(side, cur) {
+      var T = D[S.k].teams;
+      return '<select data-s="' + side + '" aria-label="' + (side === 'a' ? 'First' : 'Second') + ' team">' + Object.keys(T).sort(function (x, y) { return T[x][0].localeCompare(T[y][0]); }).map(function (t) {
+        return '<option value="' + t + '"' + (t === cur ? ' selected' : '') + '>' + esc(T[t][0]) + '</option>'; }).join('') + '</select>';
+    }
+    function step(f, name, v, sub, logo, d) {
+      return '<div class="pwr-stp">' + (logo || '') + '<div class="pwr-sl">' + name + '<small>' + sub + '</small></div><div class="pwr-st"><button type="button" data-f="' + f + '" data-d="-' + d + '" aria-label="Down">-</button><b data-v="' + f + '">'
+        + (d < 1 ? v.toFixed(1) : v) + '</b><button type="button" data-f="' + f + '" data-d="' + d + '" aria-label="Up">+</button></div></div>';
+    }
+    function seg(attr, items, cur) {
+      return '<div class="seg-toggle">' + items.map(function (x) { return '<button type="button" class="seg-btn" ' + attr + '="' + x[0] + '" aria-pressed="' + (String(x[0]) === String(cur)) + '">' + x[1] + '</button>'; }).join('') + '</div>';
+    }
+    function out() {
+      var d = D[S.k], T = d.teams, A = esc(T[S.a][0]), B = esc(T[S.b][0]), hA = S.home === 'a';
+      var gap = r1((hA ? S.ra - S.rb : S.rb - S.ra)), H = hA ? A : B, V = hA ? B : A, ph = chance(d, r1(gap + d.home)), pr = chance(d, r1(gap - d.home));
+      var w = hA ? S.wa : S.wb, l = hA ? S.wb : S.wa, end = play(ph, pr, S.n, w, l), need = (S.n + 1) / 2, win = 0;
+      Object.keys(end).forEach(function (k) { if (+k.split('-')[0] === need) win += end[k]; });
+      var fav = win >= 0.5 ? H : V, q = Math.max(win, 1 - win), dog = fav === H ? V : H;
+      var bx = function (n, v, s) { return '<div class="lr-box"><span>' + n + '</span><b>' + v + '</b><span>' + s + '</span></div>'; };
+      var len = {};
+      Object.keys(end).forEach(function (k) { var g = +k.split('-')[0] + +k.split('-')[1]; len[g] = len[g] || [0, 0]; len[g][+k.split('-')[0] === need ? 0 : 1] += end[k]; });
+      var one = function (p) { return p >= 0.5 ? H + ' ' + fair(p) : V + ' ' + fair(1 - p); };
+      $('[data-sout]', box).innerHTML = '<div class="lr-vs">' + bx('Projected series price', fav + ' ' + fair(q), Math.round(100 * q) + '% to win the series') + bx('The other side', dog + ' ' + fair(1 - q), Math.round(100 * (1 - q)) + '% to win the series') + '</div>'
+        + '<div class="st-card pwr-box"><h2>One game</h2><table class="pwr-mini"><tbody><tr><th scope="row">At the ' + H + '</th><td>' + one(ph) + '</td></tr><tr><th scope="row">At the ' + V + '</th><td>' + one(pr) + '</td></tr></tbody></table>'
+        + '<p>Home ' + d.edge + ' is worth ' + d.home.toFixed(1) + ' points. ' + (w + l ? 'The series is ' + S.wa + '-' + S.wb + ', ' + A + ' first.' : 'The ' + H + ' have home ' + d.edge + '.') + '</p></div>'
+        + '<div class="st-card pwr-box"><h2>How long will it go?</h2><table class="pwr-mini"><thead><tr><th scope="col">Ends in</th><th scope="col">' + H + '</th><th scope="col">' + V + '</th><th scope="col">Either</th></tr></thead><tbody>'
+        + Object.keys(len).sort().map(function (g) { return '<tr><th scope="row">' + g + ' games</th><td>' + Math.round(100 * len[g][0]) + '%</td><td>' + Math.round(100 * len[g][1]) + '%</td><td>' + Math.round(100 * (len[g][0] + len[g][1])) + '%</td></tr>'; }).join('') + '</tbody></table></div>';
+    }
+    function draw() {
+      var d = D[S.k], T = d.teams;
+      box.innerHTML = '';
+      box.insertAdjacentHTML('beforeend', '<div class="lr-pills">' + keys.map(function (k) { return '<button type="button" class="seg-btn" data-sk="' + k + '" aria-pressed="' + (k === S.k) + '">' + D[k].name + '</button>'; }).join('') + '</div>'
+        + '<div class="pwr-lines"><div class="st-card pwr-box">' + step('ra', sel('a', S.a), S.ra, 'We have them at ' + T[S.a][1].toFixed(1), T[S.a][3], 0.5) + step('rb', sel('b', S.b), S.rb, 'We have them at ' + T[S.b][1].toFixed(1), T[S.b][3], 0.5)
+        + '<div class="pwr-stp pwr-opt"><div class="pwr-sl"><b>Home ' + d.edge + '</b><small>The better record, unless you change it</small></div>' + seg('data-sh', [['a', esc(T[S.a][0])], ['b', esc(T[S.b][0])]], S.home) + '</div>'
+        + '<div class="pwr-stp pwr-opt"><div class="pwr-sl"><b>Best of</b><small>' + d.round + '</small></div>' + seg('data-sn', [[3, '3'], [5, '5'], [7, '7']], S.n) + '</div>'
+        + step('wa', '<b>' + esc(T[S.a][0]) + ' wins</b>', S.wa, 'Games won so far', '', 1) + step('wb', '<b>' + esc(T[S.b][0]) + ' wins</b>', S.wb, 'Games won so far', '', 1)
+        + '<button type="button" class="seg-btn pwr-rst" data-sreset>Start over</button></div><div data-sout data-res aria-live="polite"></div></div>');
+      out();
+    }
+    function first(k) { S.n = 7; pick(k, D[k].open[0], D[k].open[1]); }
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest('button');
+      if (!b) return;
+      if (b.hasAttribute('data-sk')) first(b.getAttribute('data-sk'));
+      else if (b.hasAttribute('data-sh')) S.home = b.getAttribute('data-sh');
+      else if (b.hasAttribute('data-sn')) { S.n = +b.getAttribute('data-sn'); S.wa = S.wb = 0; }
+      else if (b.hasAttribute('data-sreset')) { var n = S.n; pick(S.k, S.a, S.b); S.n = n; }
+      else if (b.hasAttribute('data-f')) {
+        var f = b.getAttribute('data-f');
+        S[f] = r1(S[f] + +b.getAttribute('data-d'));
+        if (f === 'wa' || f === 'wb') S[f] = Math.max(0, Math.min((S.n - 1) / 2, S[f]));
+        $('[data-v="' + f + '"]', box).textContent = f.charAt(0) === 'r' ? S[f].toFixed(1) : S[f];
+        out();
+        return;
+      }
+      draw();
+    });
+    box.addEventListener('change', function (e) {
+      var s = e.target.closest('[data-s]');
+      if (!s) return;
+      var a = s.getAttribute('data-s') === 'a' ? s.value : S.a, b = s.getAttribute('data-s') === 'b' ? s.value : S.b;
+      if (a === b) { if (s.getAttribute('data-s') === 'a') b = S.a; else a = S.b; }
+      pick(S.k, a, b); draw();
+    });
+    function open() {   // #nhl, or #nba:sa:ny
+      var p = location.hash.slice(1).split(':'), k = D[p[0]] ? p[0] : keys[0], T = D[k].teams;
+      if (T[p[1]] && T[p[2]] && p[1] !== p[2]) { S.n = 7; pick(k, p[1], p[2]); } else first(k);
+      draw();
+    }
+    window.addEventListener('hashchange', open);
+    open();
+  })();
+
   var tool = $('[data-pwr-line]');
   if (!tool) return;
   var D = JSON.parse($('script[data-pwr-data]', tool).textContent), keys = Object.keys(D), S = {};

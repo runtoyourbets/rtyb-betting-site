@@ -686,8 +686,9 @@ def words(key, doc, sp, root):
 
 def pills(key, root):
     lab = label(key)
+    series = f'<a class="gd-pill" href="{root}betting-tools/series-price/#{key}">Series Price</a>' if key in ('nba', 'nhl', 'wnba') else ''
     return (f'<section class="fu-about pwr-keep"><h2>Keep going</h2><div class="gd-pills"><a class="gd-pill" href="{root}{MYL}">Make Your Own Line</a><a class="gd-pill" href="{root}{GUIDE}">How Power Ratings Work</a>'
-            f'<a class="gd-pill" href="{root}{slug(key)}/odds/">{lab} Odds</a><a class="gd-pill" href="{root}{slug(key)}/line-moves/">{lab} Line Moves</a>'
+            f'{series}<a class="gd-pill" href="{root}{slug(key)}/odds/">{lab} Odds</a><a class="gd-pill" href="{root}{slug(key)}/line-moves/">{lab} Line Moves</a>'
             f'<a class="gd-pill" href="{root}{slug(key)}/teams/">{lab} Teams</a><a class="gd-pill" href="{root}{HUB}">All Power Ratings</a></div></section>')
 
 

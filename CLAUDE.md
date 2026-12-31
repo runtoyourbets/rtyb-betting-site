@@ -716,8 +716,7 @@ flat-betting, max-wager) link them. Don't use "rollover" as a search word: on Go
 - Dec 30 (Chris: "its just an index page... don't need it to be sexy"): the hub is plain cards in three groups, no gold cards. The Betting Tools row is six links
   (All, Let It Ride, Sudden Death, Your Line, Bet Size, Parlays); Bet Size and Parlays carry small pills under the row for their own tools
   (nav.TOOL_GROUPS). Then each page, one by one, with him.
-- Next: a public second half calculator (the math only, never the plays or angles), hedge / no-vig / odds converter, and a series-price
-  version of Sudden Death for the NBA, NHL and MLB (and college baseball's regionals, super regionals and CWS).
+- Next: a public second half calculator (the math only, never the plays or angles), hedge / no-vig / odds converter. (Series Price: built Dec 31.)
 - Page layouts (Chris, Dec 30): inputs left, answer right, on every tool; Let It Ride has no "Each sport's biggest ride" list; Sudden Death puts last
   year's champion beside Future or roll it?; the system pages' streak table sits beside the inputs; FAQs in two columns on a computer; one text size.
 - The calculators are open to everyone; a real team takes a free account (access.json actions ride-real, [data-lr-real]); a guest
@@ -759,7 +758,13 @@ add up; never "split the middle"). One home edge a league (a team's own made it 
   (power_ratings.lesson): "Why are the Senators -195?" (the day's game we're closest to the books on: ratings, gap, home edge, chance, fair price,
   the books' cut) and the gap / spread to moneyline chart. Puck line: by_two, fitted on 3,134 games. Make Your Own Line shows the moneyline
   everywhere, the puck line for the NHL. No edge: 5+ points off the books went 211-319. The test records stay in CFG and here, never on the pages (Chris, Dec 31: "we don't need to show those records"); the numbers are called projected spread / moneyline / total. MLB and College Baseball next.
-- Next: Series Price (best of 3 / 5 / 7, home court, next to Sudden Death; NBA and NHL first; test it on real playoff series before it goes up), 1Q / 1H Premium pages (the RTYB Edge), notes in admin, "where the books got it right and wrong" in each Season in Review (Chris, Dec 29), the Edge as an info icon in the Analytical persona (never picks or
+- Series Price (Chris, Dec 31: "if the Spurs were to meet the Knicks in the finals right now... you could also just say it's a guesstimate"):
+  /betting-tools/series-price/ (scripts/series_price.py, the [data-pwr-series] part of power_client.js, tests/test_series_price.py). NBA, NHL, WNBA:
+  two teams, their ratings, home court (the better record unless changed), best of 3 / 5 / 7, games won so far; the projected series price, one
+  game at each building, how long it goes. In the Betting Tools row, the hub, the three futures pages (futures_pages.series_pill), the ratings pages'
+  Keep going, site map, llms.txt. Checked on 51 real NBA / WNBA series (favorites said 75% / 67%, won 70% / 71%); 2026 Finals ours -195, books -205;
+  none of it on the page. MLB and College Baseball join when they have ratings (the World Series is 2-3-2, the Wild Card all at one park).
+- Next: 1Q / 1H Premium pages (the RTYB Edge), notes in admin, "where the books got it right and wrong" in each Season in Review (Chris, Dec 29), the Edge as an info icon in the Analytical persona (never picks or
   counts toward Stacked until it proves itself), last season's final rating as the start of a season.
 
 ## About page

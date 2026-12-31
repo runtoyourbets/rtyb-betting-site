@@ -162,7 +162,7 @@ def _sub_has(key, sp):
 
 
 # Chris, Dec 30: six links, not eleven; a group's own tools are the pills under the row
-TOOLS_ROW = (('betting-tools/', 'All'), ('betting-tools/let-it-ride/', 'Let It Ride'), ('futures/sudden-death/', 'Sudden Death'), ('betting-tools/make-your-own-line/', 'Your Line'),
+TOOLS_ROW = (('betting-tools/', 'All'), ('betting-tools/let-it-ride/', 'Let It Ride'), ('futures/sudden-death/', 'Sudden Death'), ('betting-tools/series-price/', 'Series Price'), ('betting-tools/make-your-own-line/', 'Your Line'),
              ('betting-tools/bet-size-simulator/', 'Bet Size'), ('parlays/parlay-calculator/', 'Parlays'))
 TOOL_GROUPS = ((('betting-tools/bet-size-simulator/', 'Simulator'), ('betting-tools/martingale-calculator/', 'Martingale'), ('betting-tools/fibonacci-calculator/', 'Fibonacci'),
                 ('betting-tools/paroli-calculator/', 'Paroli')),

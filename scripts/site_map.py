@@ -38,7 +38,7 @@ SITE = [
     ('Resources', [('RTYB 101: How to Use', 'how-to-use/'), ('Glossary', 'betting-guides/glossary/'),
                    ('Betting Tools', 'betting-tools/'), ('Make Your Own Line', 'betting-tools/make-your-own-line/'), ('Parlay Calculator', 'parlays/parlay-calculator/'),
                    ('Round Robin Calculator', 'parlays/round-robin-calculator/'), ('Parlay Payouts', 'parlays/payouts/'),
-                   ('Let It Ride Calculator', 'betting-tools/let-it-ride/'), ('Sudden Death Calculator', 'futures/sudden-death/'),
+                   ('Let It Ride Calculator', 'betting-tools/let-it-ride/'), ('Sudden Death Calculator', 'futures/sudden-death/'), ('Series Price Calculator', 'betting-tools/series-price/'),
                    ('Bet Size Simulator', 'betting-tools/bet-size-simulator/'), ('Martingale Calculator', 'betting-tools/martingale-calculator/'),
                    ('Fibonacci Calculator', 'betting-tools/fibonacci-calculator/'), ('Paroli Calculator', 'betting-tools/paroli-calculator/')]),
     ('Run To Your Bets', [('About', 'about/'), ('Betting Staff', 'betting-staff/'), ('CD', 'best-bets/cd/'),
