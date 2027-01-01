@@ -84,6 +84,13 @@ class Page(unittest.TestCase):
         self.assertLess(html.index('id="shTabs"'), html.index('id="shSports"'))
         self.assertIn('Moneyline Sports', html)
 
+    def test_results_has_every_sport_and_second_wind(self):   # Chris, Jan 1
+        html = open(os.path.join(ROOT, 'ops-n2viaz', 'index.html'), encoding='utf-8').read()
+        self.assertIn('data-sh-sport="all"', html)
+        self.assertIn("['wind', 'Second Wind']", html)
+        for sport, tag, *_ in S.TAGS:   # the page explains every Second Wind bet the engine has
+            self.assertIn(f"['{sport}', '{tag}',", html)
+
 
 class Tagged(unittest.TestCase):
     """Outlier and line-move games (Chris, Dec 30)."""

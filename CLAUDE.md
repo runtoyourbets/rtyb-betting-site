@@ -1486,6 +1486,8 @@ a soft purple band (`--title-bg`) across the top with the title in label style
 - Bets recap on Telegram (Chris, Dec 31: "a recap each night of the bets and first thing in the morning"; the Worker's betsRecap, rcText; tests/test_bets_recap.py): every bet the bot
   sent. Night: once the day's games are final and graded, else 12:30 AM ET with what's in; morning: 6:45 AM ET, yesterday in full. Each bet with its result, then the last 3 days, last 7
   days, since Dec 20, the week by bet (spreads, Overs, Unders, Second Wind) and by sport. Sent once each (private halftime/recap.json) to config/telegram.json recap_chat, Chris's own chat; the morning one goes to the plays group too (Chris, Dec 31: "in the morning only").
+- Results opens on All (Chris, Jan 1: "I want to see an all"): every sport's plays together (Results only; the other tabs are one sport), By sport tiles, the sport
+  on each row; a Second Wind category (the play's `wind`, since Dec 30) with its reason on the row; How it works explains Second Wind and its four bets (SH_WIND, keep it in step with second_half.TAGS).
 - Next: a Follow / Fade log (Marzano, Franco: every sport; Brian Edwards: College Basketball), graded by person, sport and bet
   type; a fade never makes a play by itself. NHL: check this season's two angles on last season's intermission prices.
 
