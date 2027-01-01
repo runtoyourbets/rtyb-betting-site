@@ -1,5 +1,5 @@
 {
- "fetched": "2027-01-01T18:04Z",
+ "fetched": "2027-01-01T18:34Z",
  "days": {
   "2027-01-01": [
    {
@@ -14,9 +14,9 @@
     },
     "hg": {
      "name": "Justus Annunen",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "confirmed",
+     "news": "Annunen led the Predators onto the ice for warmups.",
+     "src": "Brooks Bratten"
     }
    },
    {
@@ -82,9 +82,9 @@
     },
     "hg": {
      "name": "Sergei Murashov",
-     "status": "projected",
-     "news": null,
-     "src": null
+     "status": "likely",
+     "news": "Murashov is expected to start Friday vs. the Wild.",
+     "src": "Hunter Hodies"
     }
    }
   ],
